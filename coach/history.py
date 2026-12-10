@@ -1,0 +1,113 @@
+"""Persist user-selected measurement snapshots, without audio samples."""
+from contextlib import closing, contextmanager
+from pathlib import Path
+import json
+import math
+import sqlite3
+from typing import Iterator
+
+from .audio import Report
+
+
+@contextmanager
+def database(path: Path) -> Iterator[sqlite3.Connection]:
+    with closing(sqlite3.connect(path)) as conn, conn:
+        conn.execute("PRAGMA foreign_keys=ON")
+        conn.execute("""CREATE TABLE IF NOT EXISTS versions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            project TEXT NOT NULL, version TEXT NOT NULL, saved TEXT NOT NULL
+            DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now')), metrics TEXT NOT NULL,
+            UNIQUE(project, version))""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS listening_reviews (
+            baseline INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,
+            revision INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,
+            note TEXT NOT NULL, PRIMARY KEY(baseline, revision), CHECK(baseline != revision))""")
+        yield conn
+
+
+def snapshot(report: Report) -> dict[str, float | int | None]:
+    def db(value: float) -> float | None:
+        return 20 * math.log10(value) if value > 0 else None
+
+    return {
+        "Duration (s)": len(report.samples) / report.rate,
+        "Sample rate (Hz)": report.rate, "Channels": report.samples.shape[1],
+        "Sample peak (dBFS)": db(report.peak), "RMS (dBFS)": db(report.rms),
+        "Integrated loudness (LUFS)": report.lufs, "Rail hits (samples)": report.rail_hits,
+        **{f"{band} (%)": share for band, share in report.bands.items()},
+    }
+
+
+def save(path: Path, project: str, version: str, report: Report) -> None:
+    labels = [project.strip(), version.strip()]
+    if any(not name or len(name) > 100 for name in labels):
+        raise ValueError("Tên dự án và phiên bản cần có từ 1 đến 100 ký tự.")
+    with database(path) as conn:
+        try:
+            conn.execute("INSERT INTO versions(project,version,metrics) VALUES(?,?,?)",
+                         (*labels, json.dumps(snapshot(report), allow_nan=False)))
+        except sqlite3.IntegrityError as exc:
+            raise ValueError("Phiên bản này đã tồn tại. Hãy chọn tên khác.") from exc
+
+
+def projects(path: Path) -> list[str]:
+    with database(path) as conn:
+        return [row[0] for row in conn.execute("SELECT DISTINCT project FROM versions ORDER BY project")]
+
+
+def latest_project_metrics(path: Path) -> list[tuple[str, str, dict]]:
+    """Newest saved take per project, in reverse save order."""
+    with database(path) as conn:
+        rows = conn.execute("""SELECT project, version, metrics FROM versions
+            WHERE id IN (SELECT MAX(id) FROM versions GROUP BY project) ORDER BY id DESC""")
+        return [(project, version, json.loads(metrics)) for project, version, metrics in rows]
+
+
+def versions(path: Path, project: str) -> list[sqlite3.Row]:
+    with database(path) as conn:
+        conn.row_factory = sqlite3.Row
+        return conn.execute("SELECT * FROM versions WHERE project=? ORDER BY id DESC", (project,)).fetchall()
+
+
+def delete(path: Path, version_id: int) -> None:
+    with database(path) as conn:
+        conn.execute("DELETE FROM versions WHERE id=?", (version_id,))
+
+
+def compare(before: dict, after: dict) -> list[dict]:
+    rows = []
+    for key in dict.fromkeys([*before, *after]):
+        left, right = before.get(key), after.get(key)
+        delta = None if left is None or right is None else right - left
+        rows.append({"Chỉ số": key, "A": left, "B": right, "B − A": delta})
+    return rows
+
+
+def review_note(path: Path, baseline: int, revision: int) -> str:
+    with database(path) as conn:
+        row = conn.execute("SELECT note FROM listening_reviews WHERE baseline=? AND revision=?",
+                           (baseline, revision)).fetchone()
+        return row[0] if row else ""
+
+
+def project_reviews(path: Path, project: str) -> list[dict]:
+    with database(path) as conn:
+        conn.row_factory = sqlite3.Row
+        return [dict(row) for row in conn.execute("""SELECT a.version AS baseline, b.version AS revision, r.note
+            FROM listening_reviews r JOIN versions a ON a.id=r.baseline JOIN versions b ON b.id=r.revision
+            WHERE b.project=? ORDER BY b.id DESC, a.id DESC""", (project,))]
+
+
+def save_review(path: Path, baseline: int, revision: int, note: str) -> None:
+    note = note.strip()
+    if len(note) > 4000:
+        raise ValueError("Nhận xét dài tối đa 4.000 ký tự.")
+    with database(path) as conn:
+        if not conn.execute("""SELECT 1 FROM versions a JOIN versions b ON a.project=b.project
+                WHERE a.id=? AND b.id=? AND a.id!=b.id""", (baseline, revision)).fetchone():
+            raise ValueError("Hãy chọn hai phiên bản khác nhau của cùng dự án.")
+        if note:
+            conn.execute("""INSERT INTO listening_reviews VALUES(?,?,?) ON CONFLICT(baseline, revision)
+                         DO UPDATE SET note=excluded.note""", (baseline, revision, note))
+        else:
+            conn.execute("DELETE FROM listening_reviews WHERE baseline=? AND revision=?", (baseline, revision))

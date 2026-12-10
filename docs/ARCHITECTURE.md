@@ -1,0 +1,2 @@
+# Architecture
+One Windows process serves a loopback Streamlit UI. The upload service validates the decoded header before allocating samples. A typed report carries measurements from DSP to deterministic evaluation and presentation. The DSP layer has no UI imports. Future SQLite repositories belong behind application services; future providers receive structured results with consent. Files are processed in memory. Short clips, silence, malformed data and memory pressure require explicit handling.

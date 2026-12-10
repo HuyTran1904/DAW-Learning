@@ -1,0 +1,94 @@
+from pathlib import Path
+import sqlite3
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from coach.audio import analyze, Report, supports_mp3
+from coach.feedback import feedback
+from coach.history_ui import history_page, save_form
+from coach.curriculum_ui import curriculum_page
+from coach.reference_ui import reference_page
+from coach.stems_ui import stems_page
+from coach.planner_ui import planner_page
+from coach.tutor_ui import tutor_panel
+from coach.portfolio_ui import portfolio_page
+from coach.overview_ui import dashboard, weekly_page
+
+
+def db(value: float) -> str:
+    return f"{20 * np.log10(value):.2f} dBFS" if value else "−∞ dBFS"
+
+
+def display(report: Report) -> None:
+    x = report.samples
+    st.caption(f"{report.subtype} · {report.rate:,} Hz · {x.shape[1]} kênh · {len(x)/report.rate:.3f} s")
+    for column, label, value in zip(st.columns(4), ["Sample peak", "RMS", "Integrated LUFS", "Mẫu chạm ngưỡng"],
+                                     [db(report.peak), db(report.rms), "N/A" if report.lufs is None else f"{report.lufs:.1f}", report.rail_hits]):
+        column.metric(label, value)
+    st.subheader("Waveform")
+    step = max(1, int(np.ceil(len(x) / 1200)))
+    starts = np.arange(0, len(x), step)
+    envelope = {}
+    for channel in range(x.shape[1]):
+        signal = x[:, channel]
+        envelope[f"CH{channel+1} min"] = np.minimum.reduceat(signal, starts)
+        envelope[f"CH{channel+1} max"] = np.maximum.reduceat(signal, starts)
+    st.line_chart(pd.DataFrame(envelope, index=starts/report.rate), x_label="Thời gian (s)", y_label="FS")
+    st.subheader("Phổ tần số")
+    st.line_chart(pd.DataFrame({"PSD": 10*np.log10(np.maximum(report.power, 1e-16))}, index=report.frequencies),
+                  x_label="Hz", y_label="dBFS²/Hz")
+    st.caption("Welch · cửa sổ Hann · trung bình công suất các kênh · sàn hiển thị −160 dB.")
+    st.table(pd.DataFrame({"Dải tần": report.bands.keys(), "Năng lượng (%)": report.bands.values()}))
+    st.caption("Tỷ lệ trên toàn phổ. Các dải kết thúc ở Nyquist nếu sample rate thấp. Đây là dữ liệu để nghe đối chiếu, không phải mục tiêu EQ.")
+    st.subheader("Gợi ý thực hành")
+    for note in feedback(report):
+        st.write(note)
+    tutor_panel(report)
+    st.caption("RMS tính trên tất cả mẫu. Sample peak lấy trị tuyệt đối lớn nhất. LUFS dùng pyloudnorm BS.1770-4 với gating.")
+
+
+st.set_page_config(page_title="Music Production Coach", layout="wide")
+history_path = Path(__file__).resolve().with_name("practice.sqlite3")
+pages = {"Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page}
+page = st.sidebar.radio("Không gian luyện tập", ["Audio Analyzer", "Lịch sử dự án", "Cây kỹ năng", "So sánh tham chiếu", "Phân tích stem", "Lịch học ngày", *pages], key="page")
+if page in pages:
+    try:
+        pages[page](history_path)
+    except sqlite3.Error:
+        st.error("Không thể truy cập dữ liệu luyện tập trong practice.sqlite3.")
+    st.stop()
+if page == "Lịch học ngày":
+    try:
+        planner_page(history_path)
+    except sqlite3.Error:
+        st.error("Không thể truy cập lịch học trong practice.sqlite3.")
+    st.stop()
+if page == "Phân tích stem":
+    stems_page()
+    st.stop()
+if page == "So sánh tham chiếu":
+    reference_page()
+    st.stop()
+if page == "Cây kỹ năng":
+    curriculum_page(history_path)
+    st.stop()
+if page == "Lịch sử dự án":
+    try:
+        history_page(history_path)
+    except sqlite3.Error:
+        st.error("Không thể truy cập lịch sử. Hãy kiểm tra quyền truy cập tệp practice.sqlite3.")
+    st.stop()
+st.title("Audio Analyzer")
+formats = ["wav", "mp3"] if supports_mp3() else ["wav"]
+upload = st.file_uploader(f"Chọn bản thu {' / '.join(formats).upper()} mono hoặc stereo", type=formats)
+if upload is not None:
+    try:
+        report = analyze(upload.getvalue())
+    except ValueError as exc:
+        st.error(str(exc))
+    else:
+        st.audio(upload.getvalue(), format=report.mime_type)
+        display(report)
+        save_form(history_path, report)

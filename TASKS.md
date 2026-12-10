@@ -1,0 +1,17 @@
+# Milestones
+- Delivered: portfolio, dashboard and weekly practice review. Thirty-three tests passed on Windows, including existing project discovery, independent deletion, local week boundaries and cross-screen navigation.
+- Delivered: up to three explainable practice priorities with prerequisite checks, latest-version evidence and lesson navigation. Twenty-seven tests passed on Windows.
+- Delivered: follow-up tutor assessments and local listening reviews for ordered pairs of project versions. Twenty-five tests passed on Windows, including fresh-session retrieval, cascading deletion, mismatched formats and silent takes.
+- Verified on Windows with Python 3.11: local WAV analyzer, charts and evidence-based feedback. Eight tests passed; Streamlit health returned OK. Playback control rendered; listening has not been manually assessed.
+- Verified on Windows: SQLite project history, version comparison and confirmed deletion. Ten tests passed including a fresh Streamlit session reopening saved versions.
+- Verified on Windows: five-skill curriculum with prerequisite and follow-up navigation. All twelve tests passed, including graph integrity and navigation across both branches.
+- Delivered: learner-entered course references, three-step checklist and evidence notes per skill. The Windows UI test saves two takes, compares them, records progress and verifies the journal in a fresh session. All twelve tests passed.
+- Verified: local MP3 upload, player rendering, decoded metrics and WAV-only fallback. Fourteen tests passed on Windows with libsndfile 1.2.2.
+- Not Implemented: mastery tracking.
+- Delivered: local two-file reference listening, optional integrated loudness matching, spectrum overlay and seven-band comparison. Sixteen tests passed on Windows.
+- Delivered: paired waveform envelopes and time-frequency power views on shared axes at playback gain. Seventeen tests passed on Windows, including an opposite-phase stereo recording that changes pitch halfway through.
+- Delivered: two-to-nine stem level and band comparison, with up to three evidence-based listening checks. Nineteen tests passed on Windows, including mono tones at distinct levels, shared and disjoint bands, silence and the Streamlit entry point.
+- Delivered: time-local stem overlap with DAW loop timestamps. Twenty tests passed on Windows, including sequential notes in the same band, mixed sample rates, low-level signals and partial windows.
+- Delivered: offline tutor cards for silence, full-scale hits and level practice. The optional Ollama adapter selects a vetted question. Twenty-four tests passed, including simulated local/remote model metadata and invalid answers. Live model inference has not been verified.
+- Delivered: daily practice budgets, a Monday–Sunday goal and up to three production blocks. Thirty tests passed on Windows, including rejected overspending, week boundaries and fresh-session retrieval.
+- Not Implemented: time-aligned A/B switching, deadline-aware rescheduling and open-ended tutor dialogue.

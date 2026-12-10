@@ -1,0 +1,85 @@
+from datetime import datetime
+from pathlib import Path
+
+import streamlit as st
+
+from .curriculum import BY_ID
+from .history import latest_project_metrics
+from .planner import load_plan, practice_blocks
+from .portfolio import catalog
+from .priorities import prioritize
+from .progress import load_progress
+from .weekly import LOCAL_ZONE, record_day, week
+
+
+def go(page: str) -> None:
+    st.session_state["page"] = page
+
+
+def dashboard(path: Path) -> None:
+    st.title("Tổng quan luyện tập")
+    today = datetime.now(LOCAL_ZONE).date()
+    days = week(path, today)
+    current = days[today.weekday()]
+    _, goal = load_plan(path, today)
+    if goal:
+        st.write(f"Mục tiêu tuần: {goal}")
+    progress = load_progress(path)
+    takes = latest_project_metrics(path)
+    tasks = prioritize(progress, takes)
+    a, b, c = st.columns(3)
+    a.metric("Checklist hoàn tất", f"{sum(p.steps == 3 for p in progress.values())}/{len(BY_ID)}")
+    b.metric("Bản xuất đã lưu tuần này", sum(len(d.exports) for d in days))
+    c.metric("Production hôm nay", f"{current.budget.production} phút" if current.budget else "Chưa lên lịch")
+    st.subheader("Buổi học hôm nay")
+    durations = dict((task.skill, minutes) for task, minutes in practice_blocks(current.budget, tasks)) if current.budget else {}
+    for task in tasks:
+        if current.budget and task.skill not in durations:
+            continue
+        minutes = f" · {durations[task.skill]} phút" if task.skill in durations else ""
+        st.write(f"**{BY_ID[task.skill].title}{minutes}**")
+        st.write(task.action)
+        st.caption(task.reason)
+    if not tasks:
+        st.write("Bạn đã hoàn tất các checklist hiện có. Chọn một dự án để áp dụng lại kỹ năng.")
+    elif current.budget and not durations:
+        st.write("Hôm nay chưa dành phút nào cho Music Production.")
+    st.button("Mở lịch học ngày", on_click=go, args=("Lịch học ngày",))
+    profiles = catalog(path)
+    revisions = [(name, p) for name, p in profiles.items() if p and p.status == "Cần sửa"]
+    if revisions:
+        st.subheader("Sản phẩm cần sửa")
+        for name, profile in revisions:
+            st.write(f"**{name}** · {profile.reflection or profile.objective or profile.kind}")
+    if profiles:
+        st.button("Xem portfolio", on_click=go, args=("Portfolio",))
+    st.button("Xem tổng kết tuần", on_click=go, args=("Tổng kết tuần",))
+
+
+def weekly_page(path: Path) -> None:
+    st.title("Tổng kết tuần")
+    day = st.date_input("Chọn ngày trong tuần", datetime.now(LOCAL_ZONE).date())
+    days = week(path, day)
+    current = days[day.weekday()]
+    _, goal = load_plan(path, day)
+    st.caption(f"{days[0].day:%d/%m/%Y} – {days[-1].day:%d/%m/%Y} · {goal or 'Chưa đặt mục tiêu tuần'}")
+    with st.form(f"log_{day.isoformat()}"):
+        minutes = st.number_input("Số phút Production thực học trong ngày", 0, 1440, value=current.actual)
+        note = st.text_area("Đã làm được gì?", current.note, max_chars=2000)
+        if st.form_submit_button("Lưu nhật ký ngày"):
+            try:
+                record_day(path, day, minutes, note)
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.success("Đã cập nhật nhật ký.")
+                days = week(path, day)
+    a, b, c = st.columns(3)
+    a.metric("Đã lên lịch", f"{sum(d.budget.production for d in days if d.budget)} phút")
+    actuals = [d.actual for d in days if d.actual is not None]
+    b.metric("Thực học đã ghi", f"{sum(actuals)} phút" if actuals else "Chưa ghi")
+    c.metric("Bản xuất đã lưu", sum(len(d.exports) for d in days))
+    st.dataframe([{"Ngày": d.day, "Production dự kiến (phút)": d.budget.production if d.budget else None,
+                   "Thực học (phút)": d.actual, "Phiên bản": ", ".join(f"{p} · {v}" for p, v in d.exports),
+                   "Nhật ký": d.note} for d in days], hide_index=True)
+    st.caption("Số phút thực học do bạn nhập. Các bản xuất được xếp theo thời điểm lưu ở múi giờ Việt Nam.")

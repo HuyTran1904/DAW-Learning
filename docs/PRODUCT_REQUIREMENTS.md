@@ -1,0 +1,2 @@
+# Product requirements
+A beginner exports a practice take, measures it, listens, changes one variable and measures again. Success for slice one is a playable WAV, measured levels, a waveform, spectrum and actionable feedback without a remote service. Full MVP also requires a prerequisite roadmap and SQLite version history. Paid APIs, generation, cloud accounts and source separation are outside MVP.

@@ -1,0 +1,51 @@
+"""Local learner-owned checklist and course notes, keyed by stable skill ID."""
+from contextlib import closing
+from dataclasses import dataclass
+from pathlib import Path
+import sqlite3
+
+from .curriculum import BY_ID
+
+
+@dataclass(frozen=True)
+class LessonProgress:
+    studied: bool = False
+    practiced: bool = False
+    reviewed: bool = False
+    resources: str = ""
+    evidence: str = ""
+
+    @property
+    def steps(self) -> int:
+        return sum((self.studied, self.practiced, self.reviewed))
+
+
+SCHEMA = """CREATE TABLE IF NOT EXISTS lesson_progress (
+    skill TEXT PRIMARY KEY, studied INTEGER NOT NULL, practiced INTEGER NOT NULL,
+    reviewed INTEGER NOT NULL, resources TEXT NOT NULL, evidence TEXT NOT NULL
+)"""
+
+
+def load_progress(path: Path) -> dict[str, LessonProgress]:
+    with closing(sqlite3.connect(path)) as conn:
+        conn.execute(SCHEMA)
+        rows = conn.execute("SELECT skill, studied, practiced, reviewed, resources, evidence FROM lesson_progress")
+        return {key: LessonProgress(bool(a), bool(b), bool(c), resources, evidence)
+                for key, a, b, c, resources, evidence in rows if key in BY_ID}
+
+
+def save_progress(path: Path, skill: str, entry: LessonProgress) -> None:
+    if skill not in BY_ID:
+        raise ValueError("Kỹ năng không tồn tại.")
+    if max(len(entry.resources), len(entry.evidence)) > 4000:
+        raise ValueError("Mỗi phần ghi chú có thể chứa tối đa 4.000 ký tự.")
+    with closing(sqlite3.connect(path)) as conn, conn:
+        conn.execute(SCHEMA)
+        if entry.steps == 0 and not (entry.resources.strip() or entry.evidence.strip()):
+            conn.execute("DELETE FROM lesson_progress WHERE skill=?", (skill,))
+        else:
+            conn.execute("""INSERT INTO lesson_progress VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT(skill) DO UPDATE SET studied=excluded.studied, practiced=excluded.practiced,
+                reviewed=excluded.reviewed, resources=excluded.resources, evidence=excluded.evidence""",
+                         (skill, entry.studied, entry.practiced, entry.reviewed,
+                          entry.resources.strip(), entry.evidence.strip()))
