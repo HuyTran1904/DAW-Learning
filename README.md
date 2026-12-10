@@ -17,6 +17,8 @@ Open http://127.0.0.1:8501 and select a WAV or MP3. Read peak, RMS, LUFS and the
 
 ## Scope
 
+**Cây kỹ năng** now includes twelve lessons. Follow pulse and piano triads into voice leading, or combine rhythm and signal flow in a drum-and-bass exercise. Arrangement, vocal comping and EQ feed into a final Pop demo. In each lesson, open **Đánh giá qua các lần thực hành** to rate execution and explanation against that lesson's listening criterion. Select a saved project version and enter specific evidence. Return with a fresh take to compare reviews; editing the same take updates its existing review.
+
 **Portfolio** lists existing analysis projects and accepts projects before their first export. Record type, genre, key, BPM, status, objective, file references and reflection. Use the same project name when saving analyzer versions. Download JSON to export the profile, measurements and reviews. Removing a profile preserves its analysis history.
 
 **Tổng quan** combines today's budget, suggested practice and products marked for revision. **Tổng kết tuần** compares planned production minutes with minutes you enter and versions saved each day. Weeks start on Monday in Vietnam time. A blank entry means unreported time; enter zero for a rest day. Clear both daily fields and save to delete a log.

@@ -8,6 +8,7 @@ from .curriculum import BY_ID, SKILLS, Skill, next_skills
 from .progress import LessonProgress, load_progress, save_progress
 from .history import latest_project_metrics
 from .priorities import prioritize
+from .assessment_ui import assessment_panel
 
 
 def navigate(skill_id: str) -> None:
@@ -85,6 +86,10 @@ def curriculum_page(path: Path) -> None:
         st.error("Không thể mở nhật ký học tập trong practice.sqlite3.")
     else:
         practice_form(path, current, progress)
+        try:
+            assessment_panel(path, current)
+        except sqlite3.Error:
+            st.error("Không thể đọc hoặc ghi đánh giá của bài này.")
         with priorities:
             st.markdown("**Nên luyện gì tiếp theo**")
             try:

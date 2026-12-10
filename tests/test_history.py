@@ -11,6 +11,7 @@ from streamlit.testing.v1 import AppTest
 
 from coach import history
 from coach.audio import analyze
+from coach.curriculum import SKILLS
 from coach.reassessment import reassess
 
 
@@ -82,8 +83,8 @@ def test_save_compare_delete_through_ui(tmp_path):
     app.selectbox[0].set_value("gain_staging").run()
     assert all(item.value for item in app.checkbox)
     assert "lesson 2" in app.text_area[0].value and "6.02" in app.text_area[1].value
-    assert any("1/5" in item.value for item in app.caption)
-    app.radio[0].set_value("Lịch sử dự án").run()
+    assert any(f"1/{len(SKILLS)}" in item.value for item in app.caption)
+    app.radio(key="page").set_value("Lịch sử dự án").run()
     assert app.text_area[0].value == "Compared at matched playback level."
     assert app.button(key="delete_version").disabled
     app.checkbox[0].check().run()

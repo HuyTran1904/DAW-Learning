@@ -1,4 +1,5 @@
 # Milestones
+- Delivered: expanded the catalog from five to twelve lessons; each skill accepts repeated human rubric reviews tied to saved project versions. Thirty-five tests passed on Windows, including persisted ratings, edits, deletion and independent attempts.
 - Delivered: portfolio, dashboard and weekly practice review. Thirty-three tests passed on Windows, including existing project discovery, independent deletion, local week boundaries and cross-screen navigation.
 - Delivered: up to three explainable practice priorities with prerequisite checks, latest-version evidence and lesson navigation. Twenty-seven tests passed on Windows.
 - Delivered: follow-up tutor assessments and local listening reviews for ordered pairs of project versions. Twenty-five tests passed on Windows, including fresh-session retrieval, cascading deletion, mismatched formats and silent takes.

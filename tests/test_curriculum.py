@@ -24,7 +24,7 @@ def test_navigate_branches_and_prerequisites(tmp_path):
     app.button(key="open_spectrum").click().run()
     app.button(key="open_eq").click().run()
     assert app.subheader[0].value == "EQ trong bản phối"
-    assert {item.key for item in app.button if (item.key or "").startswith("open_")} == {"open_spectrum", "open_level_balance"}
+    assert {item.key for item in app.button if (item.key or "").startswith("open_")} == {"open_spectrum", "open_level_balance", "open_demo_qc"}
     app.button(key="open_level_balance").click().run()
     assert app.selectbox[0].value == "level_balance"
     app.button(key="priority_signal_flow").click().run()

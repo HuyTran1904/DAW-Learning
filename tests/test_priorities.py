@@ -22,7 +22,7 @@ def test_fix_replaces_old_evidence_in_same_project(tmp_path):
 
 def test_ranking_respects_prerequisites_and_caps_the_list():
     takes = [("Song", "A", {"Rail hits (samples)": 15}), ("Demo", "B", {"Sample peak (dBFS)": None})]
-    assert [task.skill for task in prioritize({}, takes)] == ["signal_flow"]
+    assert [task.skill for task in prioritize({}, takes)] == ["signal_flow", "pulse"]
     complete = LessonProgress(True, True, True)
     tasks = prioritize({"signal_flow": complete, "gain_staging": complete,
                         "spectrum": LessonProgress(True)}, takes)

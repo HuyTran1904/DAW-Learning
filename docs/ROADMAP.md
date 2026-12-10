@@ -14,4 +14,4 @@
 13. Delivered: portfolio profiles, version measurements, listening reviews and JSON export.
 14. Delivered: dashboard with today's budget, practice priorities and products marked for revision.
 15. Delivered: weekly comparison of planned production time, self-reported practice and saved takes in Vietnam local time.
-16. Extend the five-skill curriculum and assess repeated practice with human-reviewed rubrics.
+16. Delivered: twelve skills from foundations to a Pop demo and human rubric reviews across saved takes.
