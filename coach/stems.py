@@ -6,6 +6,7 @@ import math
 import numpy as np
 
 from .audio import BAND_LIMITS, Report
+from .acoustics import stereo
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,8 @@ class Stem:
     lufs: float | None
     bands: dict[str, float | None]
     local_shares: np.ndarray
+    stereo_metrics: dict
+    level_curve: np.ndarray
 
 
 WINDOW_SECONDS = 0.25
@@ -49,8 +52,11 @@ def summarize(name: str, report: Report) -> Stem:
     def db(value: float) -> float | None:
         return 20 * math.log10(value) if value else None
 
+    starts = (np.arange((len(report.samples)*4-1)//report.rate+1)*report.rate)//4
+    energy = np.add.reduceat(np.mean(report.samples**2, axis=1), starts)/np.diff(np.r_[starts, len(report.samples)])
+    levels = 10*np.log10(np.maximum(energy, 1e-16))
     return Stem(name, len(report.samples) / report.rate, report.rate,
-                db(report.rms), db(report.peak), report.lufs, report.bands, window_shares(report))
+                db(report.rms), db(report.peak), report.lufs, report.bands, window_shares(report), stereo(report), levels)
 
 
 @dataclass(frozen=True)

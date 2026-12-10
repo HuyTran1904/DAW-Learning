@@ -5,4 +5,4 @@ The starter catalog in `coach/curriculum.py` uses stable English IDs and Vietnam
 
 For gain staging, identify the input meter, record 30 seconds dry, locate full-scale hits, lower input gain and record a second take. Compare measurements and listen at matched playback level. Save the explanation and repeat on a fresh take before human mastery review.
 
-The lesson_progress table stores one current journal entry per skill in practice.sqlite3. Learners map their own course references to a skill, record evidence and mark study, practice and self-review independently. All three checks count toward checklist completion. Mastery assessment remains a separate future activity.
+The expanded graph contains 26 skills with stable identifiers. The lesson_progress table stores one current journal entry per skill. Study, practice and review count toward checklist completion. Syllabus entries associate source lessons and dates with skills. The mastery table references two distinct performance reviews and a human-written rationale. Editing or deleting referenced evidence revokes confirmation through foreign keys.

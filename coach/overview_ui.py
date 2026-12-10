@@ -4,7 +4,8 @@ from pathlib import Path
 import streamlit as st
 
 from .curriculum import BY_ID
-from .history import latest_project_metrics
+from .course import mappings, deadlines
+from .history import latest_project_metrics, practice_patterns
 from .planner import load_plan, practice_blocks
 from .portfolio import catalog
 from .priorities import prioritize
@@ -26,7 +27,7 @@ def dashboard(path: Path) -> None:
         st.write(f"Mục tiêu tuần: {goal}")
     progress = load_progress(path)
     takes = latest_project_metrics(path)
-    tasks = prioritize(progress, takes)
+    tasks = prioritize(progress, takes, deadlines(mappings(path)))
     a, b, c = st.columns(3)
     a.metric("Checklist hoàn tất", f"{sum(p.steps == 3 for p in progress.values())}/{len(BY_ID)}")
     b.metric("Bản xuất đã lưu tuần này", sum(len(d.exports) for d in days))
@@ -54,6 +55,11 @@ def dashboard(path: Path) -> None:
     if profiles:
         st.button("Xem portfolio", on_click=go, args=("Portfolio",))
     st.button("Xem tổng kết tuần", on_click=go, args=("Tổng kết tuần",))
+    patterns = practice_patterns(path)
+    if patterns:
+        st.subheader("Dấu hiệu lặp lại trong lịch sử")
+        st.dataframe(patterns, hide_index=True)
+        st.caption("Tính trên phiên bản đã lưu. Nhiều phiên bản của cùng một bài có thể cùng ghi nhận một sự kiện.")
 
 
 def weekly_page(path: Path) -> None:

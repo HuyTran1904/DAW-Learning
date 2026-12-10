@@ -12,7 +12,8 @@ class Task:
     reason: str
 
 
-def prioritize(progress: dict[str, LessonProgress], takes: list[tuple[str, str, dict]]) -> list[Task]:
+def prioritize(progress: dict[str, LessonProgress], takes: list[tuple[str, str, dict]],
+               due_dates: dict[str,str] | None = None) -> list[Task]:
     evidence: dict[str, list[str]] = {"signal_flow": [], "gain_staging": []}
     for project, version, metrics in takes:
         if "Sample peak (dBFS)" in metrics and metrics["Sample peak (dBFS)"] is None:
@@ -21,6 +22,11 @@ def prioritize(progress: dict[str, LessonProgress], takes: list[tuple[str, str, 
             evidence["gain_staging"].append(f"{project} · {version}: {metrics['Rail hits (samples)']} mẫu chạm ngưỡng")
 
     done = {key for key, value in progress.items() if value.steps == 3}
+    due = dict(due_dates or {})
+    for item in reversed(SKILLS):
+        if item.id in due and item.id not in done:
+            for parent in item.prerequisites:
+                due[parent] = min(due[item.id], due.get(parent,due[item.id]))
     ranked = []
     for skill in SKILLS:
         if not set(skill.prerequisites) <= done:
@@ -45,5 +51,7 @@ def prioritize(progress: dict[str, LessonProgress], takes: list[tuple[str, str, 
                       "Đã hoàn tất checklist các bài tiên quyết." if skill.prerequisites else
                       "Bài nền tảng có thể bắt đầu ngay.")
             priority = (1 if saved.steps else 2, -saved.steps)
-        ranked.append((priority, Task(skill.id, action, reason)))
+        if skill.id in due:
+            reason += f" Hạn của bài hoặc bài phụ thuộc: {due[skill.id]}."
+        ranked.append(((due.get(skill.id, "9999-12-31"), priority), Task(skill.id, action, reason)))
     return [task for _, task in sorted(ranked, key=lambda item: item[0])[:3]]

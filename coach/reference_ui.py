@@ -1,9 +1,13 @@
 import pandas as pd
+import math
 import streamlit as st
+import streamlit.components.v1 as components
 
 from .audio import BAND_LIMITS, Report, analyze, supports_mp3
 from .reference import matching_gains, preview, spectrum_pair
 from .time_views import spectrogram, waveform
+from .acoustics import stereo
+from .ab_player import loop_html
 
 
 def time_views(reports: list[Report], gains: tuple[float, float]) -> None:
@@ -35,7 +39,7 @@ def time_views(reports: list[Report], gains: tuple[float, float]) -> None:
 def reference_page() -> None:
     st.title("So sánh tham chiếu")
     st.caption("Chọn hai đoạn cùng vai trò, ví dụ điệp khúc với điệp khúc. Các số đo dùng toàn bộ đoạn đã tải.")
-    formats = ["wav", "mp3"] if supports_mp3() else ["wav"]
+    formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
     a_file = st.file_uploader("A · Bản của bạn", type=formats)
     b_file = st.file_uploader("B · Bản tham chiếu", type=formats)
     if a_file is None or b_file is None:
@@ -74,3 +78,11 @@ def reference_page() -> None:
                      "A − B (điểm %)": first - second if comparable else None})
     st.dataframe(rows, hide_index=True)
     st.caption("Chênh lệch chỉ tính cho dải đo được đầy đủ ở cả hai bản. Chọn một dải khác biệt, nghe lại cùng câu nhạc rồi quyết định có cần chỉnh EQ.")
+    with st.expander("Stereo và độ động"):
+        st.dataframe([{"Bản": name, "Crest factor (dB)": 20*math.log10(r.peak/r.rms) if r.rms else None,
+                       **stereo(r)} for name, r in zip(("A","B"), reports)], hide_index=True)
+    if st.checkbox("Nghe A/B đồng bộ theo mốc giây"):
+        latest = min((len(r.samples)-1)/r.rate for r in reports)
+        start = st.number_input("Bắt đầu đoạn lặp (giây)", 0., latest, 0.) if latest else 0.
+        components.html(loop_html(a,b,start,playback), height=65)
+        st.caption("Hai bản dùng chung đồng hồ phát, lặp tối đa 8 giây. Mốc 0 là đầu tệp; hãy cắt cùng đoạn trước khi so sánh.")

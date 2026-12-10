@@ -56,7 +56,7 @@ class QuestionProvider(Protocol):
 
 class LocalOllama:
     def _post(self, path: str, body: dict) -> dict:
-        conn = HTTPConnection("127.0.0.1", 11434, timeout=30)
+        conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
         try:
             conn.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
             response = conn.getresponse()
@@ -69,14 +69,19 @@ class LocalOllama:
         finally:
             conn.close()
 
+    def _require_local(self, model: str) -> None:
+        info = self._post("/api/show", {"model": model})
+        if info.get("remote_model") or info.get("remote_host") or "cloud" in model.lower() or not info.get("model_info"):
+            raise ValueError("Hãy chọn model có trọng số cài trên máy.")
+
     def choose(self, model: str, evidence: dict, lesson: Lesson) -> str:
         try:
-            info = self._post("/api/show", {"model": model})
-            if info.get("remote_model") or info.get("remote_host") or "cloud" in model.lower() or not info.get("model_info"):
-                raise ValueError("Hãy chọn model có trọng số cài trên máy.")
+            self._require_local(model)
             prompt = json.dumps({"measurements": evidence, "lesson": lesson.title,
                                  "questions": lesson.questions}, ensure_ascii=False)
-            reply = self._post("/api/chat", {"model": model, "stream": False, "format": "json",
+            schema = {"type":"object","properties":{"index":{"type":"integer","enum":[0,1]}},"required":["index"]}
+            reply = self._post("/api/chat", {"model": model, "stream": False, "format": schema,
+                "options":{"temperature":0,"num_predict":64,"num_ctx":2048},
                 "messages": [{"role": "system", "content": 'Select a reflection question using the evidence. Return {"index":0} or {"index":1}.'},
                              {"role": "user", "content": prompt}]})
             index = json.loads(reply["message"]["content"])["index"]
@@ -85,3 +90,34 @@ class LocalOllama:
             return lesson.questions[index]
         except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError("Không nhận được lựa chọn hợp lệ từ Ollama trên máy.") from exc
+
+    def route(self, model: str, question: str, evidence: dict, topics: list[str]) -> str:
+        """A local model may select evidence, never author measurement values."""
+        try:
+            self._require_local(model)
+            payload = {"question":question, "measurements":evidence, "topics":topics}
+            schema = {"type":"object","properties":{"topic":{"type":"string","enum":topics}},"required":["topic"]}
+            reply = self._post("/api/chat", {"model":model, "stream":False, "format":schema,
+                "options":{"temperature":0,"num_predict":100,"num_ctx":2048},"messages":[
+                {"role":"system","content":"Choose the single best topic for the question. Return JSON with key topic, using an exact topic from the list."},
+                {"role":"user","content":json.dumps(payload,ensure_ascii=False)}]})
+            topic = json.loads(reply["message"]["content"])["topic"]
+            if topic not in topics:
+                raise ValueError("Model chưa chọn được chủ đề có bằng chứng.")
+            return topic
+        except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("Không đọc được phản hồi từ Ollama.") from exc
+
+
+def answers(report: Report) -> dict[str,str]:
+    lesson = lesson_for(report)
+    bands = [(name,value) for name,value in report.bands.items() if value is not None]
+    dominant = max(bands,key=lambda pair:pair[1]) if bands else None
+    loudness = "Chưa đo được integrated LUFS." if report.lufs is None else f"Loudness tích hợp là {report.lufs:.1f} LUFS."
+    return {
+        "Peak và clipping": f"Peak {report.peak:.4g} FS; {report.rail_hits} mẫu chạm ngưỡng. So với WAV gốc và nghe đoạn lớn nhất ở cùng mức phát.",
+        "Loudness": loudness + " Dùng loudness matching trước khi so với reference.",
+        "Phân bố phổ": (f"Dải {dominant[0]} chiếm {dominant[1]:.1f}% tổng năng lượng." if dominant else "Chưa đo được tỷ lệ năng lượng dải.") + " Thử mute từng stem rồi nghe trong bản phối.",
+        "Bài tập và kiểm chứng": lesson.exercise + " " + lesson.verify,
+        "Giới hạn phép đo": "Các số đo mô tả file đã giải mã. Khả năng truyền cảm, chất lượng sáng tác và kỹ thuật thanh nhạc cần người nghe đánh giá.",
+    }

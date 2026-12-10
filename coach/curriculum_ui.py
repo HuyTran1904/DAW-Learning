@@ -9,6 +9,7 @@ from .progress import LessonProgress, load_progress, save_progress
 from .history import latest_project_metrics
 from .priorities import prioritize
 from .assessment_ui import assessment_panel
+from .course import mappings, deadlines
 
 
 def navigate(skill_id: str) -> None:
@@ -82,9 +83,13 @@ def curriculum_page(path: Path) -> None:
             st.write("Đây là bài cuối trong lộ trình hiện tại.")
     try:
         progress = load_progress(path)
+        courses = mappings(path)
     except sqlite3.Error:
         st.error("Không thể mở nhật ký học tập trong practice.sqlite3.")
     else:
+        for lesson, skill_id, resource, due in courses:
+            if skill_id == current.id:
+                st.text(" · ".join(x for x in (lesson,resource,due) if x))
         practice_form(path, current, progress)
         try:
             assessment_panel(path, current)
@@ -97,7 +102,7 @@ def curriculum_page(path: Path) -> None:
             except sqlite3.Error:
                 takes = []
                 st.caption("Chưa đọc được lịch sử dự án. Gợi ý hiện dựa trên checklist.")
-            tasks = prioritize(progress, takes)
+            tasks = prioritize(progress, takes, deadlines(courses))
             for task in tasks:
                 st.button(BY_ID[task.skill].title, key=f"priority_{task.skill}", on_click=navigate, args=(task.skill,))
                 st.write(task.action)

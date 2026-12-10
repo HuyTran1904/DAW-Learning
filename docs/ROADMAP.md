@@ -15,3 +15,6 @@
 14. Delivered: dashboard with today's budget, practice priorities and products marked for revision.
 15. Delivered: weekly comparison of planned production time, self-reported practice and saved takes in Vietnam local time.
 16. Delivered: twelve skills from foundations to a Pop demo and human rubric reviews across saved takes.
+17. Delivered: extended seven-domain curriculum, syllabus mapping with deadlines, human-confirmed mastery, assignment overview and historical practice patterns.
+18. Delivered: advanced local audio lab, FLAC, monophonic melody assessment, time-domain stereo and dynamics, Mel analysis, synchronized A/B loops and stem activity estimates.
+19. Delivered: grounded local question routing and privacy settings including backup and deletion. See TESTING.md for acceptance evidence and outstanding user-side checks.

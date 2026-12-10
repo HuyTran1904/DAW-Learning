@@ -1,6 +1,6 @@
 # Music Production Coach AI
 
-A local practice tool for measuring a DAW export, listening back and choosing the next revision. Analyze mono/stereo WAV and, when supported by the local decoder, MP3. No API key is required.
+A local Windows practice tool for measuring DAW exports, listening back and choosing the next revision. Analyze WAV, FLAC and locally supported MP3. All learning workflows run without a paid API.
 
 ## Run on Windows
 
@@ -17,7 +17,11 @@ Open http://127.0.0.1:8501 and select a WAV or MP3. Read peak, RMS, LUFS and the
 
 ## Scope
 
-**Cây kỹ năng** now includes twelve lessons. Follow pulse and piano triads into voice leading, or combine rhythm and signal flow in a drum-and-bass exercise. Arrangement, vocal comping and EQ feed into a final Pop demo. In each lesson, open **Đánh giá qua các lần thực hành** to rate execution and explanation against that lesson's listening criterion. Select a saved project version and enter specific evidence. Return with a fresh take to compare reviews; editing the same take updates its existing review.
+**Cây kỹ năng** contains 26 lessons across theory, keyboards, DAW, production, vocals, mixing and mastering. Each has a prerequisite path, a concrete deliverable and a listening criterion. **Giáo trình của tôi** accepts a CSV with the header `lesson,skill,resource,due`; the page lists valid skill IDs. Dates are ISO dates or blank. Reimporting updates matching lesson names. Deadlines propagate to prerequisite tasks within the planner's existing time budget.
+
+**Bài tập và tiến độ** summarizes assignments, checklist steps, reviewed performances and human-confirmed mastery. In a lesson, review execution and explanation on separately saved takes. Confirmation requires two independent-rated versions, an explicit reviewer decision and written evidence. Replacing or deleting a supporting review invalidates its confirmation.
+
+**Phòng phân tích nâng cao**, inside Audio Analyzer, offers mono/stereo diagnostics, interpolated peak, rolling loudness, linear and Mel spectrograms, onset timing with a user-set grid, and monophonic pitch and note estimates. Compare an aligned melody with a CSV containing `start_s,end_s,midi`. See [measurement assumptions and limits](docs/AUDIO_ANALYSIS_SPEC.md).
 
 **Portfolio** lists existing analysis projects and accepts projects before their first export. Record type, genre, key, BPM, status, objective, file references and reflection. Use the same project name when saving analyzer versions. Download JSON to export the profile, measurements and reviews. Removing a profile preserves its analysis history.
 
@@ -29,11 +33,11 @@ At the top of **Cây kỹ năng**, **Nên luyện gì tiếp theo** shows up to 
 
 In **Lịch sử dự án**, choose the original take as A and the revised take as B. The practice review uses A to identify the exercise and B to check the result. Listen in your DAW, enter a reflection and save it for this ordered pair. Clear the field and save to remove the note. Deleting either version also removes the associated reviews.
 
-After analyzing a take, expand **Gia sư thực hành** for the measured evidence, possible cause, practice task and verification step. This works offline. To enable optional question selection, start your own local Ollama service and set `$env:COACH_OLLAMA_MODEL = "your-installed-model"` in PowerShell before launching Streamlit. The button sends a small metric summary, lesson title and two approved questions to the loopback service. Only the selected question is rendered. The application does not install models or require an API key.
+After analyzing a take, expand **Gia sư thực hành** for evidence, a practice task and a verification step. For optional natural-language questions, start Ollama and enter an installed model name in **Dữ liệu và quyền riêng tư** (or supply `COACH_OLLAMA_MODEL` as the environment default). Sending a question is explicit. The local model selects the relevant explanation and the application fills in the measurements. The settings page also exports a consistent SQLite backup and supports confirmed local study-data deletion.
 
 Open **Phân tích stem** with two to nine tracks exported over the same timeline. The app compares original levels and per-track band shares and names up to three pairs to audition in your DAW. Each file follows the analyzer limits, with a combined limit of 96 MiB. Whole-file spectral overlap alone cannot establish audible masking.
 
-Open **So sánh tham chiếu** to compare similar passages from two local files. Listen to each player in turn. The checkbox applies constant preview gains based on integrated LUFS and the higher adjusted sample peak. The chart follows the playback gains. Band percentages describe the share of each file's total power. File positions are independent.
+Open **So sánh tham chiếu** to compare similar passages from two local files. Level matching applies constant preview gains. Compare both full-length players or enable synchronized A/B listening for an eight-second loop. The two loop sources share a Web Audio clock. Matching assumes a common export origin, not automatic beat alignment. Spectra follow playback gains; band percentages describe the share of each file's total power.
 
 In the skill viewer, use **Nhật ký thực hành** to enter course references, mark practice steps and record evidence such as the project and take labels. Select **Lưu tiến độ** before switching lessons. To clear a lesson, uncheck all steps, clear both text fields and save.
 

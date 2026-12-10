@@ -29,7 +29,7 @@ class Report:
 
     @property
     def mime_type(self) -> str:
-        return "audio/mpeg" if self.container == "MP3" else "audio/wav"
+        return {"MP3": "audio/mpeg", "FLAC": "audio/flac"}.get(self.container, "audio/wav")
 
 
 def supports_mp3() -> bool:
@@ -44,7 +44,7 @@ def analyze(data: bytes) -> Report:
             rate, subtype = source.samplerate, source.subtype
             container = source.format
             is_mp3 = source.format == "MP3" and subtype == "MPEG_LAYER_III"
-            if source.format not in {"WAV", "WAVEX"} and not is_mp3:
+            if source.format not in {"WAV", "WAVEX", "FLAC"} and not is_mp3:
                 raise ValueError("Định dạng âm thanh không được hỗ trợ.")
             if source.channels not in (1, 2):
                 raise ValueError("Hãy chọn bản thu mono hoặc stereo.")

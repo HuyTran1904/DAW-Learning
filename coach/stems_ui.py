@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 from .audio import analyze, supports_mp3
 from .stems import listening_checks, summarize, timed_checks
@@ -7,7 +8,7 @@ from .stems import listening_checks, summarize, timed_checks
 def stems_page() -> None:
     st.title("Phân tích stem")
     st.caption("Xuất từng track từ cùng điểm bắt đầu đến cùng điểm kết thúc và giữ mức âm lượng trong bản phối.")
-    formats = ["wav", "mp3"] if supports_mp3() else ["wav"]
+    formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
     uploads = st.file_uploader("Chọn 2–9 stem", type=formats, accept_multiple_files=True)
     if len(uploads) < 2:
         return
@@ -30,6 +31,13 @@ def stems_page() -> None:
     st.dataframe([{"Stem": s.name, **s.bands} for s in stems], hide_index=True)
     st.caption("Tỷ lệ tính riêng trên toàn phổ mỗi stem. Ô trống là giá trị không đo được.")
     st.subheader("Kiểm tra bằng tai")
+    with st.expander("Stereo và mật độ phối khí"):
+        st.dataframe([{"Stem": s.name, **s.stereo_metrics} for s in stems], hide_index=True)
+        levels = pd.DataFrame({s.name: pd.Series(s.level_curve) for s in stems})
+        levels.index = levels.index * .25
+        st.line_chart(levels, x_label="Giây", y_label="RMS dBFS")
+        st.line_chart((levels >= -60).sum(axis=1).rename("Stem hoạt động"), x_label="Giây")
+        st.caption("Đếm stem có RMS từ −60 dBFS trong mỗi 0,25 giây. Stereo chỉ đo khi tệp có hai kênh.")
     st.caption("Chọn tối đa ba cặp có từ 20% năng lượng mỗi stem trong cùng một dải. Đây là ngưỡng gợi ý nghe; phép đo toàn đoạn không xác định hai âm có vang cùng lúc hay che lấp nhau.")
     checks = listening_checks(stems)
     for check in checks:

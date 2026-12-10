@@ -63,6 +63,27 @@ def latest_project_metrics(path: Path) -> list[tuple[str, str, dict]]:
         return [(project, version, json.loads(metrics)) for project, version, metrics in rows]
 
 
+def practice_patterns(path: Path) -> list[dict]:
+    """Count saved observations and distinguish current findings from past ones."""
+    with database(path) as conn:
+        rows = conn.execute("SELECT project, metrics FROM versions ORDER BY id DESC")
+        seen = set()
+        counts = {}
+        for project, payload in rows:
+            metrics = json.loads(payload)
+            silent = "Sample peak (dBFS)" in metrics and metrics["Sample peak (dBFS)"] is None
+            for label, observed in (("Bản xuất im lặng", silent),
+                                    ("Mẫu chạm ngưỡng", (metrics.get("Rail hits (samples)") or 0)>0)):
+                if observed:
+                    count = counts.setdefault(label, [0,set(),0])
+                    count[0] += 1
+                    count[1].add(project)
+                    count[2] += project not in seen
+            seen.add(project)
+    return [{"Quan sát": label, "Phiên bản đã gặp": n, "Dự án đã gặp": len(projects),
+             "Dự án còn gặp ở bản mới nhất": current} for label,(n,projects,current) in counts.items()]
+
+
 def versions(path: Path, project: str) -> list[sqlite3.Row]:
     with database(path) as conn:
         conn.row_factory = sqlite3.Row

@@ -4,6 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 from .curriculum import BY_ID
+from .course import mappings, deadlines
 from .history import latest_project_metrics
 from .planner import Budget, load_plan, practice_blocks, save_plan
 from .priorities import prioritize
@@ -32,7 +33,7 @@ def planner_page(path: Path) -> None:
             budget = proposed
             st.success("Đã lưu quỹ thời gian và mục tiêu tuần.")
     st.subheader(f"Music Production · {budget.production} phút")
-    tasks = prioritize(load_progress(path), latest_project_metrics(path))
+    tasks = prioritize(load_progress(path), latest_project_metrics(path), deadlines(mappings(path)))
     blocks = practice_blocks(budget, tasks)
     if not budget.production:
         st.write("Ngày này đã dành hết thời gian cho các phần khác.")
