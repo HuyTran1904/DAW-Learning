@@ -1,4 +1,8 @@
 # Milestones
+- Verified on Linux: 69 automated tests and a Chromium audio acceptance run. The browser played a WAV, switched between 440 Hz and 880 Hz references and stopped to silence. Added Windows pull-request validation for the same flow.
+- Delivered: reject truncated WAV data and unrepresentable analysis levels, identify invalid syllabus or melody CSV rows and avoid unsupported tutor claims.
+- Delivered: date-aware practice priorities across the daily planner, dashboard and skill tree. Deadlines within seven days or overdue outrank measured audio issues. Verified 45 tests on Linux with Python 3.11 and Streamlit server health.
+- Delivered: confirmed mastery shows both cited versions and their current evidence. Repeat saves and note edits preserve eligible confirmations. Downgrading or deleting a cited review invalidates its confirmation. Verified with 44 passing tests on Linux/Python 3.11 and a healthy Streamlit startup.
 - Delivered: expanded the catalog from five to twelve lessons; each skill accepts repeated human rubric reviews tied to saved project versions. Thirty-five tests passed on Windows, including persisted ratings, edits, deletion and independent attempts.
 - Delivered: portfolio, dashboard and weekly practice review. Thirty-three tests passed on Windows, including existing project discovery, independent deletion, local week boundaries and cross-screen navigation.
 - Delivered: up to three explainable practice priorities with prerequisite checks, latest-version evidence and lesson navigation. Twenty-seven tests passed on Windows.
@@ -8,11 +12,11 @@
 - Verified on Windows: five-skill curriculum with prerequisite and follow-up navigation. All twelve tests passed, including graph integrity and navigation across both branches.
 - Delivered: learner-entered course references, three-step checklist and evidence notes per skill. The Windows UI test saves two takes, compares them, records progress and verifies the journal in a fresh session. All twelve tests passed.
 - Verified: local MP3 upload, player rendering, decoded metrics and WAV-only fallback. Fourteen tests passed on Windows with libsndfile 1.2.2.
-- Not Implemented: mastery tracking.
+- Delivered: human-confirmed mastery based on two eligible reviews.
 - Delivered: local two-file reference listening, optional integrated loudness matching, spectrum overlay and seven-band comparison. Sixteen tests passed on Windows.
 - Delivered: paired waveform envelopes and time-frequency power views on shared axes at playback gain. Seventeen tests passed on Windows, including an opposite-phase stereo recording that changes pitch halfway through.
 - Delivered: two-to-nine stem level and band comparison, with up to three evidence-based listening checks. Nineteen tests passed on Windows, including mono tones at distinct levels, shared and disjoint bands, silence and the Streamlit entry point.
 - Delivered: time-local stem overlap with DAW loop timestamps. Twenty tests passed on Windows, including sequential notes in the same band, mixed sample rates, low-level signals and partial windows.
-- Delivered: offline tutor cards for silence, full-scale hits and level practice. The optional Ollama adapter selects a vetted question. Twenty-four tests passed, including simulated local/remote model metadata and invalid answers. Live model inference has not been verified.
+- Delivered: offline tutor cards for silence, full-scale hits and level practice. The optional Ollama adapter selects a vetted question. Twenty-four tests passed, including simulated local/remote model metadata and invalid answers. Verified local CPU inference with Ollama 0.6.8 and qwen2.5:0.5b, including reflection selection and routing a question about integrated loudness.
 - Delivered: daily practice budgets, a Monday–Sunday goal and up to three production blocks. Thirty tests passed on Windows, including rejected overspending, week boundaries and fresh-session retrieval.
-- Not Implemented: time-aligned A/B switching, deadline-aware rescheduling and open-ended tutor dialogue.
+- Delivered: synchronized A/B playback with a shared clock and date-aware task ranking. Full calendar rescheduling and open-ended tutor dialogue remain outside this release.

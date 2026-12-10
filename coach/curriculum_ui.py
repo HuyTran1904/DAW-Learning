@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 from pathlib import Path
 import sqlite3
@@ -9,6 +10,7 @@ from .progress import LessonProgress, load_progress, save_progress
 from .history import latest_project_metrics
 from .priorities import prioritize
 from .assessment_ui import assessment_panel
+from .weekly import LOCAL_ZONE
 from .course import mappings, deadlines
 
 
@@ -102,7 +104,8 @@ def curriculum_page(path: Path) -> None:
             except sqlite3.Error:
                 takes = []
                 st.caption("Chưa đọc được lịch sử dự án. Gợi ý hiện dựa trên checklist.")
-            tasks = prioritize(progress, takes, deadlines(courses))
+            tasks = prioritize(progress, takes, deadlines(courses),
+                               study_day=datetime.now(LOCAL_ZONE).date())
             for task in tasks:
                 st.button(BY_ID[task.skill].title, key=f"priority_{task.skill}", on_click=navigate, args=(task.skill,))
                 st.write(task.action)

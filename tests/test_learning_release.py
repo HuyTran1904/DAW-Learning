@@ -34,3 +34,12 @@ def test_mastery_requires_human_and_two_current_reviews(tmp_path):
     assert assessments.mastery(path,"pulse") == "Repeated independently"
     assessments.save(path,"pulse",1,assessments.RATINGS[0],highest,"changed judgment")
     assert assessments.mastery(path,"pulse") is None
+
+
+def test_syllabus_rejects_duplicate_headers_and_identifies_invalid_date_row(tmp_path):
+    path = tmp_path / "practice.sqlite3"
+    with pytest.raises(ValueError, match="tiêu đề"):
+        import_course(path, "lesson,skill,resource,due,due\nTempo,pulse,,2027-01-01,")
+    with pytest.raises(ValueError, match="Dòng 3"):
+        import_course(path, "lesson,skill,resource,due\nTempo,pulse,,\nGroove,pulse,,2027-02-30")
+    assert mappings(path) == []

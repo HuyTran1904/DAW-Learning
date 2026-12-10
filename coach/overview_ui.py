@@ -27,7 +27,7 @@ def dashboard(path: Path) -> None:
         st.write(f"Mục tiêu tuần: {goal}")
     progress = load_progress(path)
     takes = latest_project_metrics(path)
-    tasks = prioritize(progress, takes, deadlines(mappings(path)))
+    tasks = prioritize(progress, takes, deadlines(mappings(path)), study_day=today)
     a, b, c = st.columns(3)
     a.metric("Checklist hoàn tất", f"{sum(p.steps == 3 for p in progress.values())}/{len(BY_ID)}")
     b.metric("Bản xuất đã lưu tuần này", sum(len(d.exports) for d in days))

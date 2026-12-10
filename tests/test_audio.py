@@ -87,3 +87,24 @@ def test_uploaded_wav_renders():
     assert len(app.metric) == 4
     assert len(app.get("audio")) == 1
     assert len(app.table) == 1
+
+
+@pytest.mark.parametrize("repair_outer_size", [False, True])
+def test_truncated_pcm_rejected_even_when_decoder_can_read_prefix(repair_outer_size):
+    data = bytearray(wav(np.ones(4800), "PCM_16")[:-96])
+    if repair_outer_size:
+        data[4:8] = (len(data) - 8).to_bytes(4, "little")
+    with pytest.raises(ValueError, match="WAV"):
+        analyze(bytes(data))
+
+
+def test_extreme_float64_rejected_before_dsp_overflows():
+    with np.errstate(over="raise", invalid="raise"):
+        with pytest.raises(ValueError):
+            analyze(wav(np.array([1e200, -1e200]), "DOUBLE"))
+
+
+def test_float_headroom_is_preserved():
+    report = analyze(wav(np.array([-2., 0., 1.5]), "DOUBLE"))
+    assert report.peak == 2.
+    assert report.rail_hits == 2

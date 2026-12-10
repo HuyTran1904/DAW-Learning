@@ -51,3 +51,37 @@ def test_pitch_reference_and_rhythm():
     silent = recording(np.zeros(16000))
     assert pitch_contour(silent) == [] and transients(silent)[1] is None and stereo(silent) == {}
     assert acoustic_metrics(silent)["Quiet duration (s, RMS < −60 dBFS)"] == 1
+
+
+@pytest.mark.parametrize("bad_row", [
+    "1,2", "1,2,69,70", "x,2,69", "1,,69", "1,2,69.5", "1,2,128",
+    "nan,2,69", "1,inf,69", "1,1,69", "0.5,2,69", '1,2,"69', '1,2,"69"x',
+])
+def test_reference_csv_reports_bad_line(bad_row):
+    with pytest.raises(ValueError, match="Dòng 3"):
+        score_melody([], f"start_s,end_s,midi\n0,1,69\n{bad_row}")
+
+
+def test_reference_csv_accepts_spreadsheet_bom_and_blank_lines():
+    result = score_melody([], '\ufeffstart_s,end_s,midi\r\n\r\n"0","1","69"')
+    assert len(result) == 1 and result[0]["voiced_frames"] == 0
+
+
+def test_pitch_ui_recovers_after_invalid_csv(tmp_path):
+    from pathlib import Path
+    from shutil import copyfile
+    from unittest.mock import patch
+    from streamlit.testing.v1 import AppTest
+
+    entry = tmp_path / "app.py"
+    copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
+    buf = BytesIO()
+    sf.write(buf, .2 * np.sin(2 * np.pi * 440 * np.arange(16000) / 16000), 16000, format="WAV")
+    with patch("streamlit.file_uploader", return_value=buf):
+        app = AppTest.from_file(str(entry), default_timeout=30).run()
+        next(x for x in app.selectbox if x.label == "Chọn phép đo").set_value("Cao độ đơn âm").run()
+        app.text_area[0].set_value('start_s,end_s,midi\n0,1,"69').run()
+        assert not app.exception and "Dòng 2" in app.error[0].value
+        app.text_area[0].set_value("start_s,end_s,midi\n0,1,69").run()
+        assert not app.exception and not app.error
+        assert app.dataframe[-1].value["within_50_cents_pct"][0] == 100

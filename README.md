@@ -17,9 +17,9 @@ Open http://127.0.0.1:8501 and select a WAV or MP3. Read peak, RMS, LUFS and the
 
 ## Scope
 
-**Cây kỹ năng** contains 26 lessons across theory, keyboards, DAW, production, vocals, mixing and mastering. Each has a prerequisite path, a concrete deliverable and a listening criterion. **Giáo trình của tôi** accepts a CSV with the header `lesson,skill,resource,due`; the page lists valid skill IDs. Dates are ISO dates or blank. Reimporting updates matching lesson names. Deadlines propagate to prerequisite tasks within the planner's existing time budget.
+**Cây kỹ năng** contains 26 lessons across theory, keyboards, DAW, production, vocals, mixing and mastering. Each has a prerequisite path, a concrete deliverable and a listening criterion. **Giáo trình của tôi** accepts a CSV with the header `lesson,skill,resource,due`; the page lists valid skill IDs. Dates are ISO dates or blank. Reimporting updates matching lesson names. Deadlines propagate to unfinished prerequisite tasks within the daily budget. Overdue tasks and deadlines within seven days of the selected study date take priority over measured audio issues.
 
-**Bài tập và tiến độ** summarizes assignments, checklist steps, reviewed performances and human-confirmed mastery. In a lesson, review execution and explanation on separately saved takes. Confirmation requires two independent-rated versions, an explicit reviewer decision and written evidence. Replacing or deleting a supporting review invalidates its confirmation.
+**Bài tập và tiến độ** summarizes assignments, checklist steps, reviewed performances and human-confirmed mastery. In a lesson, review execution and explanation on separately saved takes. Confirmation requires two independent-rated versions, an explicit reviewer decision and written evidence. The confirmation lists its two supporting takes. Editing their notes preserves the confirmation. Lowering either rating below independent performance or deleting a supporting review revokes it.
 
 **Phòng phân tích nâng cao**, inside Audio Analyzer, offers mono/stereo diagnostics, interpolated peak, rolling loudness, linear and Mel spectrograms, onset timing with a user-set grid, and monophonic pitch and note estimates. Compare an aligned melody with a CSV containing `start_s,end_s,midi`. See [measurement assumptions and limits](docs/AUDIO_ANALYSIS_SPEC.md).
 

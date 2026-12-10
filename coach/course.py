@@ -17,7 +17,11 @@ def mappings(path: Path) -> list[tuple]:
 
 def import_course(path: Path, source: str) -> int:
     try:
-        rows = list(csv.DictReader(StringIO(source.strip().lstrip("\ufeff")), strict=True))
+        reader = csv.DictReader(StringIO(source.strip().lstrip("\ufeff")), strict=True)
+        fields = reader.fieldnames or []
+        if sorted(fields) != ["due", "lesson", "resource", "skill"]:
+            raise ValueError("Dòng tiêu đề cần đúng bốn cột lesson,skill,resource,due, mỗi cột một lần.")
+        rows = list(reader)
     except csv.Error as exc:
         raise ValueError("CSV không hợp lệ. Kiểm tra dấu ngoặc kép và độ dài trường.") from exc
     if not 1 <= len(rows) <= 500:
@@ -30,7 +34,10 @@ def import_course(path: Path, source: str) -> int:
         if not lesson or skill not in BY_ID or len(lesson)>200 or len(resource)>2000:
             raise ValueError(f"Dòng {i}: kiểm tra tên bài, mã kỹ năng hoặc tài liệu.")
         if due:
-            due = date.fromisoformat(due).isoformat()
+            try:
+                due = date.fromisoformat(due).isoformat()
+            except ValueError as exc:
+                raise ValueError(f"Dòng {i}: nhập hạn học theo dạng YYYY-MM-DD.") from exc
         prepared.append((lesson,skill,resource,due))
     if len({r[0] for r in prepared}) != len(rows):
         raise ValueError("Tên bài trong đề cương phải khác nhau.")

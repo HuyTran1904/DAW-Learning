@@ -46,3 +46,33 @@ def test_rubric_reopens_in_curriculum(tmp_path):
     reopened = open_lesson()
     assert reopened.text_area[-1].value == "Second chord transition arrived late."
     assert len(reopened.dataframe[0].value) == 1 and not reopened.exception
+
+
+def test_confirmed_evidence_survives_edits_and_reopens(tmp_path):
+    path = tmp_path / "practice.sqlite3"
+    with history.database(path) as conn:
+        conn.executemany("INSERT INTO versions(project,version,metrics) VALUES('Song',?, '{}')",
+                         [("First",), ("Second",), ("Third",)])
+    highest = assessments.RATINGS[-1]
+    for take in (1, 2, 3):
+        assessments.save(path, "pulse", take, highest, highest, f"Practice {take}")
+    assessments.confirm_mastery(path, "pulse", 2, 1, "Repeated at two tempos")
+
+    assessments.save(path, "pulse", 1, highest, highest, "Practice 1")
+    assessments.save(path, "pulse", 2, highest, highest, "Counted bars 5 and 6")
+    assessments.save(path, "pulse", 3, highest, assessments.RATINGS[0], "Try again")
+
+    assert assessments.mastery(path, "pulse") == "Repeated at two tempos"
+    entry = tmp_path / "app.py"
+    copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
+    app = AppTest.from_file(str(entry)).run()
+    app.radio(key="page").set_value("Cây kỹ năng").run()
+    app.selectbox(key="selected_skill").set_value("pulse").run()
+    assert not app.exception
+    cited = app.table[0].value
+    assert list(cited["Phiên bản"]) == ["Second", "First"]
+    assert list(cited["Minh chứng"]) == ["Counted bars 5 and 6", "Practice 1"]
+
+    history.delete(path, 2)
+    assert assessments.mastery(path, "pulse") is None
+    assert assessments.mastery_evidence(path, "pulse") == []
