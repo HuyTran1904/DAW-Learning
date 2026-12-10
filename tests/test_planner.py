@@ -49,3 +49,29 @@ def test_planner_reopens_saved_day(tmp_path):
     reopened = open_day()
     assert reopened.text_input[0].value == "Record piano"
     assert reopened.subheader[0].value == "Music Production · 45 phút"
+
+
+def test_selected_day_changes_priority_before_and_after_deadline(tmp_path):
+    from coach.course import import_course
+    from coach.history import database
+
+    entry = tmp_path / "app.py"
+    copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
+    path = tmp_path / "practice.sqlite3"
+    import_course(path, "lesson,skill,resource,due\nTriads,piano_triads,,2027-02-10")
+    with database(path) as conn:
+        conn.execute("""INSERT INTO versions(project,version,metrics)
+                        VALUES('Solo','V1','{"Sample peak (dBFS)":null}')""")
+    app = AppTest.from_file(str(entry)).run()
+    app.radio[0].set_value("Lịch học ngày").run()
+    for day, expected, first_reason in [
+        (date(2027, 2, 2), "Còn 8 ngày", "Solo"),
+        (date(2027, 2, 3), "Còn 7 ngày", "2027-02-10"),
+        (date(2027, 2, 10), "Đến hạn trong ngày học này", "2027-02-10"),
+        (date(2027, 2, 12), "Đã quá hạn 2 ngày", "2027-02-10"),
+    ]:
+        app.date_input[0].set_value(day).run()
+        assert not app.exception
+        reasons = [c.value for c in app.caption if "2027-02-10" in c.value or "Solo" in c.value]
+        assert first_reason in reasons[0]
+        assert any(expected in reason for reason in reasons)

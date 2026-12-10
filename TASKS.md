@@ -1,4 +1,5 @@
 # Milestones
+- Delivered: date-aware practice priorities across the daily planner, dashboard and skill tree. Deadlines within seven days or overdue outrank measured audio issues. Verified 45 tests on Linux with Python 3.11 and Streamlit server health.
 - Delivered: confirmed mastery shows both cited versions and their current evidence. Repeat saves and note edits preserve eligible confirmations. Downgrading or deleting a cited review invalidates its confirmation. Verified with 44 passing tests on Linux/Python 3.11 and a healthy Streamlit startup.
 - Delivered: expanded the catalog from five to twelve lessons; each skill accepts repeated human rubric reviews tied to saved project versions. Thirty-five tests passed on Windows, including persisted ratings, edits, deletion and independent attempts.
 - Delivered: portfolio, dashboard and weekly practice review. Thirty-three tests passed on Windows, including existing project discovery, independent deletion, local week boundaries and cross-screen navigation.

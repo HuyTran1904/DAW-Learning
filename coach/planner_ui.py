@@ -33,7 +33,7 @@ def planner_page(path: Path) -> None:
             budget = proposed
             st.success("Đã lưu quỹ thời gian và mục tiêu tuần.")
     st.subheader(f"Music Production · {budget.production} phút")
-    tasks = prioritize(load_progress(path), latest_project_metrics(path), deadlines(mappings(path)))
+    tasks = prioritize(load_progress(path), latest_project_metrics(path), deadlines(mappings(path)), study_day=day)
     blocks = practice_blocks(budget, tasks)
     if not budget.production:
         st.write("Ngày này đã dành hết thời gian cho các phần khác.")
