@@ -18,3 +18,7 @@ Verified on Linux with Chromium 158.0.8127.0 and Node 24.22.3.
 ## Windows acceptance workflow
 
 Pull requests and manual dispatches run the Python suite on Windows with Python 3.11, followed by the browser audio smoke test with Node 22 and Edge. The workflow starts Streamlit, waits for its health endpoint and shuts it down after the browser exits. The GitHub run result is the Windows acceptance record for each revision.
+
+## Optional tutor acceptance
+
+Run `python tests/live_ollama.py MODEL` with a running local Ollama service and installed weights. On Linux, Ollama 0.6.8 and qwen2.5:0.5b passed both inference requests. The generated 440 Hz fixture measured −17.72 LUFS and the router selected the loudness topic.

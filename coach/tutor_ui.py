@@ -19,16 +19,20 @@ def tutor_panel(report: Report, model: str, provider: QuestionProvider | None = 
         topic = st.selectbox("Điều bạn muốn hiểu về bản thu", list(topics))
         st.write(topics[topic])
         if model:
+            local = provider or LocalOllama()
             question = st.text_input("Hỏi bằng lời của bạn", max_chars=500)
             if st.button("Gửi câu hỏi và số đo tới Ollama trên máy", disabled=not question.strip()):
                 try:
-                    routed = LocalOllama().route(model, question, evidence, list(topics))
-                    st.info(topics[routed])
+                    routed = local.route(model, question, evidence, list(topics))
+                    if routed is None:
+                        st.info("Số đo hiện có chưa đủ để trả lời câu hỏi này. Bạn có thể hỏi về peak, loudness hoặc phân bố phổ.")
+                    else:
+                        st.info(topics[routed])
                 except ValueError as exc:
                     st.warning(str(exc))
             if st.button("Gửi số đo cho Ollama trên máy để chọn câu hỏi"):
                 try:
-                    st.info((provider or LocalOllama()).choose(model, evidence, lesson))
+                    st.info(local.choose(model, evidence, lesson))
                 except ValueError as exc:
                     st.warning(str(exc))
         else:

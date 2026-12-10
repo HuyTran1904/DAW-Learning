@@ -50,8 +50,12 @@ def measurements(report: Report) -> dict:
             "full_scale_samples": report.rail_hits, "integrated_lufs": report.lufs}
 
 
+UNSUPPORTED_TOPIC = "__unsupported__"
+
+
 class QuestionProvider(Protocol):
     def choose(self, model: str, evidence: dict, lesson: Lesson) -> str: ...
+    def route(self, model: str, question: str, evidence: dict, topics: list[str]) -> str | None: ...
 
 
 class LocalOllama:
@@ -62,7 +66,10 @@ class LocalOllama:
             response = conn.getresponse()
             if response.status != 200:
                 raise ValueError("Ollama chưa sẵn sàng hoặc chưa có model đã chọn.")
-            data = json.loads(response.read(2_000_000))
+            payload = response.read(2_000_001)
+            if len(payload) > 2_000_000:
+                raise ValueError("Phản hồi Ollama vượt giới hạn dung lượng.")
+            data = json.loads(payload)
             if not isinstance(data, dict):
                 raise ValueError("Phản hồi Ollama không hợp lệ.")
             return data
@@ -91,17 +98,19 @@ class LocalOllama:
         except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError) as exc:
             raise ValueError("Không nhận được lựa chọn hợp lệ từ Ollama trên máy.") from exc
 
-    def route(self, model: str, question: str, evidence: dict, topics: list[str]) -> str:
+    def route(self, model: str, question: str, evidence: dict, topics: list[str]) -> str | None:
         """A local model may select evidence, never author measurement values."""
         try:
             self._require_local(model)
             payload = {"question":question, "measurements":evidence, "topics":topics}
-            schema = {"type":"object","properties":{"topic":{"type":"string","enum":topics}},"required":["topic"]}
+            schema = {"type":"object","properties":{"topic":{"type":"string","enum":[*topics, UNSUPPORTED_TOPIC]}},"required":["topic"]}
             reply = self._post("/api/chat", {"model":model, "stream":False, "format":schema,
                 "options":{"temperature":0,"num_predict":100,"num_ctx":2048},"messages":[
-                {"role":"system","content":"Choose the single best topic for the question. Return JSON with key topic, using an exact topic from the list."},
+                {"role":"system","content":f"Select an exact listed topic only when it answers the question with available evidence. For unsupported requests, such as identifying chords or judging a performance, return {UNSUPPORTED_TOPIC}. Respond with JSON key topic."},
                 {"role":"user","content":json.dumps(payload,ensure_ascii=False)}]})
             topic = json.loads(reply["message"]["content"])["topic"]
+            if topic == UNSUPPORTED_TOPIC:
+                return None
             if topic not in topics:
                 raise ValueError("Model chưa chọn được chủ đề có bằng chứng.")
             return topic
@@ -112,7 +121,7 @@ class LocalOllama:
 def answers(report: Report) -> dict[str,str]:
     lesson = lesson_for(report)
     bands = [(name,value) for name,value in report.bands.items() if value is not None]
-    dominant = max(bands,key=lambda pair:pair[1]) if bands else None
+    dominant = max((band for band in bands if band[1] > 0), key=lambda band: band[1], default=None)
     loudness = "Chưa đo được integrated LUFS." if report.lufs is None else f"Loudness tích hợp là {report.lufs:.1f} LUFS."
     return {
         "Peak và clipping": f"Peak {report.peak:.4g} FS; {report.rail_hits} mẫu chạm ngưỡng. So với WAV gốc và nghe đoạn lớn nhất ở cùng mức phát.",
