@@ -1,4 +1,5 @@
 """Conservative monophonic pitch and transient estimates for practice material."""
+from collections.abc import Iterator
 from math import gcd
 import csv
 from io import StringIO
@@ -8,20 +9,39 @@ from scipy.signal import correlate, find_peaks, resample_poly
 from .audio import Report
 
 
+def _reference_notes(reference: str) -> Iterator[tuple[float, float, int]]:
+    reader = csv.reader(StringIO(reference.strip().lstrip("\ufeff")), strict=True)
+    previous_end = 0.0
+    try:
+        if next(reader, None) != ["start_s", "end_s", "midi"]:
+            raise ValueError("Dòng 1: cần ba cột start_s,end_s,midi.")
+        for fields in reader:
+            if not fields:
+                continue
+            line = reader.line_num
+            if len(fields) != 3:
+                raise ValueError(f"Dòng {line}: cần đúng ba giá trị start_s,end_s,midi.")
+            try:
+                start, end = float(fields[0]), float(fields[1])
+                midi = int(fields[2])
+            except ValueError as exc:
+                raise ValueError(f"Dòng {line}: nhập thời điểm bằng số và MIDI bằng số nguyên.") from exc
+            if not np.isfinite([start, end]).all() or not previous_end <= start < end:
+                raise ValueError(f"Dòng {line}: kiểm tra thời gian bắt đầu, kết thúc và các nốt chồng nhau.")
+            if not 0 <= midi <= 127:
+                raise ValueError(f"Dòng {line}: MIDI phải trong khoảng 0–127.")
+            previous_end = end
+            yield start, end, midi
+    except csv.Error as exc:
+        raise ValueError(f"Dòng {reader.line_num}: CSV không hợp lệ. Kiểm tra dấu ngoặc kép.") from exc
+
+
 def score_melody(rows: list[dict], reference: str) -> list[dict]:
     """Score voiced estimates only against learner-aligned monophonic note intervals."""
-    reader = csv.DictReader(StringIO(reference.strip()))
-    if reader.fieldnames != ["start_s","end_s","midi"]:
-        raise ValueError("Cần ba cột start_s,end_s,midi.")
     result = []
-    previous_end = 0.
     times = np.array([r["time_s"] for r in rows])
     hz = np.array([r["f0_hz"] for r in rows])
-    for note in reader:
-        start, end, midi = float(note["start_s"]), float(note["end_s"]), int(note["midi"])
-        if not np.isfinite([start,end]).all() or not previous_end <= start < end or not 0 <= midi <= 127:
-            raise ValueError("Nốt phải theo thứ tự thời gian, không chồng nhau; MIDI trong khoảng 0–127.")
-        previous_end = end
+    for start, end, midi in _reference_notes(reference):
         left, right = np.searchsorted(times, [start,end])
         cents = 1200*np.log2(hz[left:right]/(440*2**((midi-69)/12)))
         result.append({"start_s": start, "end_s": end, "midi": midi, "voiced_frames": len(cents),
