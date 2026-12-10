@@ -1,4 +1,4 @@
-// Optional Windows acceptance check: run the app, then node tests/browser_audio_smoke.cjs.
+// Run the app locally, then use Node 22+ to run this script. See docs/TESTING.md.
 const {spawn} = require('node:child_process');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -15,27 +15,80 @@ async function until(read, timeout = 20000) {
   throw new Error('Timed out waiting for browser state');
 }
 
+async function writeTone(file, frequency) {
+  const rate = 16000;
+  const wav = Buffer.alloc(44 + rate * 2);
+  wav.write('RIFF'); wav.writeUInt32LE(wav.length-8,4); wav.write('WAVEfmt ',8);
+  wav.writeUInt32LE(16,16); wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22);
+  wav.writeUInt32LE(rate,24); wav.writeUInt32LE(rate*2,28); wav.writeUInt16LE(2,32);
+  wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(rate*2,40);
+  for (let i=0; i<rate; i++) {
+    wav.writeInt16LE(Math.round(6000*Math.sin(2*Math.PI*frequency*i/rate)),44+2*i);
+  }
+  await fs.writeFile(file,wav);
+}
+
+// Install a passive Web Audio meter alongside the connections to the actual
+// destination. Both stems feed the same meter, including the player's gains.
+function installMeter() {
+  const frame = Array.from(document.querySelectorAll('iframe'))
+    .find(f => f.getAttribute('srcdoc')?.includes('createBufferSource')).contentWindow;
+  const original = frame.AudioNode.prototype.connect;
+  let meter;
+  frame.AudioNode.prototype.connect = function(destination, ...ports) {
+    const output = original.call(this, destination, ...ports);
+    if (destination === this.context.destination) {
+      if (!meter) {
+        meter = this.context.createAnalyser();
+        meter.fftSize = 4096;
+        meter.smoothingTimeConstant = 0;
+      }
+      original.call(this, meter);
+    }
+    return output;
+  };
+  window.measuredPeakHz = () => {
+    if (!meter) return 0;
+    const bins = new Float32Array(meter.frequencyBinCount);
+    meter.getFloatFrequencyData(bins);
+    let peak = 0;
+    for (let i=1; i<bins.length; i++) if (bins[i] > bins[peak]) peak = i;
+    return bins[peak] > -60 ? peak*meter.context.sampleRate/meter.fftSize : 0;
+  };
+}
+
 async function main() {
   const portNumber=Number(process.env.COACH_PORT || 8501);
   if(!Number.isInteger(portNumber) || portNumber<1 || portNumber>65535)throw Error('Invalid port');
   const appUrl='http://127.0.0.1:'+portNumber;
+  await until(async () => {
+    try {
+      const health = await fetch(appUrl+'/_stcore/health', {signal: AbortSignal.timeout(1500)});
+      return health.ok && (await health.text()).trim() === 'ok';
+    } catch { return false; }
+  });
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'coach-browser-'));
   const profile = path.join(dir, 'profile');
   const sample = path.join(dir, 'smoke-tone.wav');
-  const wav = Buffer.alloc(44 + 16000 * 2);
-  wav.write('RIFF'); wav.writeUInt32LE(wav.length-8,4); wav.write('WAVEfmt ',8);
-  wav.writeUInt32LE(16,16); wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22);
-  wav.writeUInt32LE(16000,24); wav.writeUInt32LE(32000,28); wav.writeUInt16LE(2,32);
-  wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(32000,40);
-  for(let i=0;i<16000;i++) wav.writeInt16LE(Math.round(6000*Math.sin(2*Math.PI*440*i/16000)),44+2*i);
-  await fs.writeFile(sample,wav);
-  const edge = process.env.COACH_EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-  const proc = spawn(edge,['--headless','--disable-gpu','--mute-audio','--no-first-run',
+  const reference = path.join(dir, 'smoke-reference.wav');
+  await writeTone(sample,440);
+  await writeTone(reference,880);
+  const defaults = {
+    win32: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    linux: 'chromium',
+  };
+  const browser = process.env.COACH_BROWSER || process.env.COACH_EDGE || defaults[process.platform];
+  const proc = spawn(browser,['--headless','--disable-gpu','--mute-audio','--no-first-run',
     '--disable-extensions','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0',
     '--user-data-dir='+profile,appUrl],{stdio:'ignore',windowsHide:true});
+  let launchError;
+  proc.on('error', error => { launchError = error; });
   let ws, send;
   try {
     const port = await until(async()=> {
+      if (launchError) throw launchError;
+      if (proc.exitCode !== null || proc.signalCode) throw Error('Browser exited before startup: '+browser);
       try { return (await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0].trim(); }
       catch { return null; }
     });
@@ -57,31 +110,42 @@ async function main() {
       if(result.error)throw Error(result.error.message);
       return result.result;
     };
-    const evaluate=async(expression)=>(await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.value;
-    async function upload(index) {
+    async function evaluate(expression) {
+      const reply = await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+      if (reply.exceptionDetails) throw Error(reply.exceptionDetails.exception?.description || reply.exceptionDetails.text);
+      return reply.result.value;
+    }
+    async function upload(index, file) {
       const element=await until(async()=> (await send('Runtime.evaluate',{
         expression:"document.querySelectorAll('input[type=file]')["+index+"]"})).result.objectId);
-      await send('DOM.setFileInputFiles',{objectId:element,files:[sample]});
+      await send('DOM.setFileInputFiles',{objectId:element,files:[file]});
     }
-    await upload(0);
+    await upload(0,sample);
     await until(()=>evaluate("document.querySelector('audio')?.readyState>=2"));
     await evaluate("document.querySelector('audio').play().then(()=>true)");
     await until(()=>evaluate("document.querySelector('audio')?.currentTime>0.1"));
     console.log('Upload and browser playback passed.');
     await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='So sánh tham chiếu').click()");
     await until(()=>evaluate("document.querySelectorAll('input[type=file]').length===2"));
-    await upload(0);
+    await upload(0,sample);
     await until(()=>evaluate("document.body.innerText.includes('smoke-tone.wav')"));
-    await upload(1);
+    await upload(1,reference);
     await until(()=>evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.includes('Nghe A/B đồng bộ'))?.textContent"));
     await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.includes('Nghe A/B đồng bộ')).click()");
     const iframe = "Array.from(document.querySelectorAll('iframe')).find(f=>f.getAttribute('srcdoc')?.includes('createBufferSource'))?.contentDocument";
     await until(()=>evaluate(iframe+"?.querySelector('#play')?.textContent"));
+    await evaluate("("+installMeter.toString()+")()");
     await evaluate(iframe+".querySelector('#play').click()");
     await until(()=>evaluate(iframe+"?.querySelector('#play')?.textContent==='Dừng'"));
+    await until(()=>evaluate("Math.abs(window.measuredPeakHz()-440)<20"));
     await evaluate(iframe+".querySelector('#b').click()");
     await until(()=>evaluate(iframe+"?.querySelector('#b')?.getAttribute('aria-pressed')==='true'"));
-    console.log('Dual-buffer A/B playback and switching passed.');
+    await until(()=>evaluate("Math.abs(window.measuredPeakHz()-880)<20"));
+    await evaluate(iframe+".querySelector('#a').click()");
+    await until(()=>evaluate("Math.abs(window.measuredPeakHz()-440)<20"));
+    await evaluate(iframe+".querySelector('#play').click()");
+    await until(()=>evaluate("window.measuredPeakHz()===0"));
+    console.log('A/B output passed: 440 Hz → 880 Hz → 440 Hz → silence.');
   } catch (error) {
     if (send) {
       const state=await send('Runtime.evaluate',{expression:"JSON.stringify({text:document.body.innerText.slice(-1800),frames:[...document.querySelectorAll('iframe')].map(f=>[f.title,f.contentDocument?.body?.innerText?.slice(-250)])})",returnByValue:true});

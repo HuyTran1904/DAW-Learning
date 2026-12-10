@@ -1,0 +1,47 @@
+name: Windows acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-win311.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: python -m pip install -c requirements-win311.lock -e ".[test]"
+      - name: Run test suite
+        run: python -m pytest -q
+      - name: Verify playback and reference switching
+        shell: pwsh
+        run: |
+          $server = Start-Process python -ArgumentList '-m','streamlit','run','app.py','--server.headless=true','--server.port=8501' -PassThru
+          try {
+            $ready = $false
+            for ($attempt = 0; $attempt -lt 30; $attempt++) {
+              if ($server.HasExited) { throw "Streamlit exited during startup" }
+              try {
+                $ready = (Invoke-RestMethod 'http://127.0.0.1:8501/_stcore/health' -TimeoutSec 2) -eq 'ok'
+              } catch { $ready = $false }
+              if ($ready) { break }
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "Streamlit startup timed out" }
+            node tests/browser_audio_smoke.cjs
+            if ($LASTEXITCODE -ne 0) { throw "Browser acceptance failed" }
+          } finally {
+            if (-not $server.HasExited) { Stop-Process -Id $server.Id }
+          }
