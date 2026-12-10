@@ -13,11 +13,13 @@ def assessment_panel(path: Path, skill: Skill) -> None:
             st.caption("Lưu bản thực hành trong Audio Analyzer để đánh giá theo phiên bản.")
             return
         records = assessments.reviews(path, skill.id)
-        confirmed = assessments.mastery(path, skill.id)
+        confirmed = assessments.mastery_evidence(path, skill.id)
         eligible = {r["take"]: f"{r['project']} · {r['version']}" for r in records
                     if r["execution"] == r["explanation"] == assessments.RATINGS[-1]}
         if confirmed:
-            st.success(f"Đã xác nhận thành thạo qua thực hành: {confirmed}")
+            st.success(f"Đã xác nhận thành thạo qua thực hành: {confirmed[0]['rationale']}")
+            st.table([{"Dự án": row["project"], "Phiên bản": row["version"],
+                       "Minh chứng": row["evidence"]} for row in confirmed])
             if st.button("Thu hồi xác nhận", key=f"revoke_{skill.id}"):
                 assessments.revoke_mastery(path, skill.id)
                 st.rerun()
@@ -30,8 +32,12 @@ def assessment_panel(path: Path, skill: Skill) -> None:
                     if len(attempts) != 2 or not why.strip():
                         st.error("Chọn hai bản và ghi minh chứng trước khi xác nhận.")
                     else:
-                        assessments.confirm_mastery(path, skill.id, *attempts, why)
-                        st.rerun()
+                        try:
+                            assessments.confirm_mastery(path, skill.id, *attempts, why)
+                        except ValueError as exc:
+                            st.error(str(exc))
+                        else:
+                            st.rerun()
         if records:
             st.dataframe([{"Dự án": r["project"], "Phiên bản": r["version"], "Thực hiện": r["execution"],
                            "Giải thích": r["explanation"], "Minh chứng": r["evidence"]} for r in records],

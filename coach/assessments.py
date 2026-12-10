@@ -28,11 +28,27 @@ def mastery(path: Path, skill: str) -> str | None:
         return row[0] if row else None
 
 
+def mastery_evidence(path: Path, skill: str) -> list[sqlite3.Row]:
+    """Return the cited takes in the order selected by the learner."""
+    with database(path) as conn:
+        _schema(conn)
+        conn.row_factory = sqlite3.Row
+        return conn.execute("""
+            SELECT m.rationale, v.project, v.version, r.evidence
+            FROM mastery m
+            JOIN skill_reviews r ON r.skill=m.skill AND r.take IN (m.first, m.second)
+            JOIN versions v ON v.id=r.take
+            WHERE m.skill=?
+            ORDER BY CASE WHEN r.take=m.first THEN 0 ELSE 1 END
+        """, (skill,)).fetchall()
+
+
 def confirm_mastery(path: Path, skill: str, first: int, second: int, rationale: str) -> None:
     if first == second or not 0 < len(rationale.strip()) <= 2000:
         raise ValueError("Chọn hai lần thực hành riêng và ghi lý do xác nhận.")
     with database(path) as conn:
         _schema(conn)
+        conn.execute("BEGIN IMMEDIATE")
         count, = conn.execute("""SELECT COUNT(*) FROM skill_reviews WHERE skill=? AND take IN (?,?)
               AND execution=? AND explanation=?""", (skill, first, second, RATINGS[-1], RATINGS[-1])).fetchone()
         if count != 2:
@@ -71,8 +87,14 @@ def save(path: Path, skill: str, take: int, execution: str, explanation: str, ev
     with database(path) as conn:
         _schema(conn)
         try:
-            conn.execute("INSERT OR REPLACE INTO skill_reviews VALUES(?,?,?,?,?)",
+            conn.execute("""INSERT INTO skill_reviews(skill,take,execution,explanation,evidence)
+                         VALUES(?,?,?,?,?) ON CONFLICT(skill,take) DO UPDATE SET
+                         execution=excluded.execution, explanation=excluded.explanation,
+                         evidence=excluded.evidence""",
                          (skill, take, execution, explanation, evidence))
+            if execution != RATINGS[-1] or explanation != RATINGS[-1]:
+                conn.execute("DELETE FROM mastery WHERE skill=? AND ? IN (first,second)",
+                             (skill, take))
         except sqlite3.IntegrityError as exc:
             raise ValueError("Phiên bản đã bị xóa. Hãy chọn một phiên bản khác.") from exc
 
