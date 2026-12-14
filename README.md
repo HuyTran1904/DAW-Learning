@@ -17,6 +17,8 @@ Open http://127.0.0.1:8501 and select a WAV or MP3. Read peak, RMS, LUFS and the
 
 ## Scope
 
+**Chấm bài sản xuất** nhận WAV A/B, marker verse–chorus cho Pop, stem đã căn với beat grid cho R&B và stem kick/808 cho Trap. Gia sư hiển thị số đo, mốc nghe, giới hạn, thao tác trong FL Studio và nguồn theo mục tài liệu. Lưu ca trong SQLite hoặc tải JSONL. [Hướng dẫn, bộ nguồn và kết quả nghiệm thu](docs/GRADING.md).
+
 **Cây kỹ năng** contains 26 lessons across theory, keyboards, DAW, production, vocals, mixing and mastering. Each has a prerequisite path, a concrete deliverable and a listening criterion. **Giáo trình của tôi** accepts a CSV with the header `lesson,skill,resource,due`; the page lists valid skill IDs. Dates are ISO dates or blank. Reimporting updates matching lesson names. Deadlines propagate to unfinished prerequisite tasks within the daily budget. Overdue tasks and deadlines within seven days of the selected study date take priority over measured audio issues.
 
 **Bài tập và tiến độ** summarizes assignments, checklist steps, reviewed performances and human-confirmed mastery. In a lesson, review execution and explanation on separately saved takes. Confirmation requires two independent-rated versions, an explicit reviewer decision and written evidence. The confirmation lists its two supporting takes. Editing their notes preserves the confirmation. Lowering either rating below independent performance or deleting a supporting review revokes it.

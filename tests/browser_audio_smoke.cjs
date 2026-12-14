@@ -147,6 +147,41 @@ async function main() {
     await evaluate(iframe+".querySelector('#play').click()");
     await until(()=>evaluate("window.measuredPeakHz()===0"));
     console.log('A/B output passed: 440 Hz → 880 Hz → 440 Hz → silence.');
+    await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Chấm bài sản xuất').click()");
+    await until(()=>evaluate("document.body.innerText.includes('Tải bản A để nghe')"));
+    await upload(0,sample);
+    await until(()=>evaluate("document.body.innerText.includes('Chưa đủ dữ liệu để đánh giá') && document.body.innerText.includes('Ưu tiên nghe lại')"));
+    await upload(1,reference);
+    await until(()=>evaluate("document.body.innerText.includes('A và B cùng mốc bắt đầu')"));
+    await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.includes('A và B cùng mốc bắt đầu')).click()");
+    await until(()=>evaluate(iframe+"?.querySelector('#play')?.textContent"));
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+    await send('Page.bringToFront');
+    await until(()=>evaluate(iframe+"?.querySelector('#play')?.isConnected"));
+    await evaluate(iframe+".querySelector('#play').focus()");
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await until(()=>evaluate(iframe+"?.activeElement?.id==='a'"));
+    if(!await evaluate("document.documentElement.scrollWidth<=window.innerWidth+1"))throw Error('Horizontal overflow');
+    for(const [label,value] of [['Dự án','Smoke project'],['Bài gốc','Smoke work'],['Tên lượt so sánh','Smoke A/B']]){
+      const field="Array.from(document.querySelectorAll('input')).find(e=>e.getAttribute('aria-label')==="+JSON.stringify(label)+")";
+      await until(()=>evaluate("Boolean("+field+")"));
+      await evaluate(field+".focus()");
+      await send('Input.insertText',{text:value});
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+      await until(()=>evaluate(field+".value==="+JSON.stringify(value)));
+    }
+    await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:dir});
+    const download="Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Xuất ca đánh giá JSONL'))";
+    await until(()=>evaluate("Boolean("+download+")"));
+    await evaluate(download+".click()");
+    const review=await until(async()=>{
+      try{return JSON.parse(await fs.readFile(path.join(dir,'ca-cham.jsonl'),'utf8'));}
+      catch{return null;}
+    });
+    if(review.project!=='Smoke project' || !review.revision?.sha256 || !review.grade.sources.length)throw Error('Invalid downloaded case');
+    console.log('Grading passed on desktop and at 390px, including Tab navigation and JSONL download.');
   } catch (error) {
     if (send) {
       const state=await send('Runtime.evaluate',{expression:"JSON.stringify({text:document.body.innerText.slice(-1800),frames:[...document.querySelectorAll('iframe')].map(f=>[f.title,f.contentDocument?.body?.innerText?.slice(-250)])})",returnByValue:true});

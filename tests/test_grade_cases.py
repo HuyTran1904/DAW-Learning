@@ -4,41 +4,30 @@ from pathlib import Path
 from shutil import copyfile
 from unittest.mock import patch
 
-import numpy as np
 import pytest
-import soundfile as sf
 from streamlit.testing.v1 import AppTest
 
 from coach.audio import analyze
 from coach.grade_cases import digest, make_case, partition, save_case, stored, training_rows, validate
-from coach.grading import Exercise, grade
+from coach.grading import grade
 from coach.grading_library import CATALOG, citation, index, retrieve
 from coach.history import database
 
-RATE = 16000
+from coach.grading_examples import example, examples
 
 
-def wav(signal: np.ndarray) -> bytes:
-    buffer = BytesIO()
-    sf.write(buffer, np.column_stack([signal,signal]), RATE, format="WAV", subtype="PCM_16")
-    return buffer.getvalue()
-
-
-def example(skill: str) -> tuple[Exercise, bytes, bytes, dict[str,bytes]]:
-    t = np.arange(2*RATE)/RATE
-    tone = np.sin(2*np.pi*220*t)
-    if skill == "arrangement":
-        task = Exercise(skill,["Pop ballad"],"Nhận ra chorus","Arrangement",sections=(0.,1.,1.,2.))
-        return task,wav(tone*np.where(t<1,.1,.2)),wav(tone*np.where(t<1,.07,.2)),{}
-    if skill == "pocket":
-        task = Exercise(skill,["Pop R&B"],"Giữ cảm giác sau nhịp","Demo",bpm=120,origin=0.,aligned=True)
-        pulse = .22*tone*((t-.03)%.5 < .05)
-        backing = .03*np.sin(2*np.pi*330*t)
-        return task,wav(pulse+backing),wav(.22*tone*((t-.01)%.5<.05)+backing),{"pulse":wav(pulse)}
-    task = Exercise(skill,["Melodic trap"],"Nghe attack kick trên đuôi 808","Mix",aligned=True)
-    kick = .2*np.sin(2*np.pi*48*t)*((t>=.5)&(t<1))
-    bass = .15*np.sin(2*np.pi*53*t)
-    return task,wav(kick+bass),wav(kick+.8*bass),{"kick":wav(kick),"808":wav(bass)}
+def test_synthetic_holdout(tmp_path: Path) -> None:
+    with database(tmp_path/"test.db") as conn:
+        cases = examples(conn)
+        assert len(cases) == 7 and {c["split"] for c in cases} == {"test"}
+        for c in cases:
+            g = c["grade"]
+            assert (g["window_s"] is not None) == (c["take"] == "context")
+            assert len({s["author"] for s in g["sources"]}) == 2
+            if c["take"] == "mix-only":
+                assert "Chưa đủ dữ liệu" in g["priority"]
+            if c["take"] == "separated":
+                assert "Giữ cân bằng hiện tại" in g["priority"] and "shared_band" not in g["measurements"]
 
 
 @pytest.mark.parametrize("skill",["arrangement","pocket","lowend"])
@@ -59,7 +48,9 @@ def test_end_to_end(tmp_path: Path, skill: str) -> None:
         for widget,value in zip(app.number_input,task.sections or (task.bpm,task.origin)):
             widget.set_value(value)
         app.run()
-        app.checkbox[-1].check()
+        app.checkbox[-1].check().run()
+        if skill == "arrangement":
+            next(w for w in app.checkbox if w.label=="B giữ nguyên các mốc verse và chorus").check()
         for label,value in [("Dự án","project"),("Bài gốc",skill),("Tên lượt so sánh","01")]:
             next(w for w in app.text_input if w.label==label).set_value(value)
         app.run()
@@ -75,6 +66,7 @@ def test_end_to_end(tmp_path: Path, skill: str) -> None:
         assert all(s["skill"]==skill and "#" in citation(s) for s in result["sources"])
         assert result["action"] and result["check"] and result["limitation"]
         if skill == "arrangement":
+            assert case["revision"]["section_rms"]["verse_rms"] < m["verse_rms"]
             assert m["chorus_rms"]/m["verse_rms"] == pytest.approx(2,abs=.002)
             assert result["window_s"] == [1,2]
         elif skill == "pocket":
@@ -115,8 +107,19 @@ def test_abstention_and_dataset(tmp_path: Path) -> None:
             validate([case,clone])
         with pytest.raises(ValueError):
             validate([case,case])
+        broken = deepcopy(case)
+        broken["grade"]["sources"][0]["section"] = "unverified"
+        with pytest.raises(ValueError):
+            validate([broken])
+        misplaced = dict(case,split="validation" if case["split"]=="train" else "train")
+        with pytest.raises(ValueError):
+            validate([misplaced])
         approved = deepcopy(case)
         approved.update(rights="training-authorized",review="approved",reviewers=["fixture reviewer"])
-        exported, = training_rows([approved])
+        with pytest.raises(ValueError):
+            list(training_rows([approved]))
+        approved["rights_basis"] = "Test fixture permission"
+        exported, = training_rows([approved],approved["split"])
+        assert not list(training_rows([approved],"train" if approved["split"] != "train" else "test"))
         assert "note" not in exported["grade"]["sources"][0]
 

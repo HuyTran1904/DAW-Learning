@@ -1,7 +1,9 @@
+from io import BytesIO
 from pathlib import Path
 import sqlite3
 
 import streamlit as st
+import soundfile as sf
 from streamlit.components.v1 import html
 from streamlit.runtime.uploaded_file_manager import UploadedFile
 
@@ -9,8 +11,11 @@ from .ab_player import loop_html
 from .audio import analyze, Report
 from .grade_cases import digest, line, make_case, save_case, stored, validate
 from .grading import Exercise, GENRES, RUBRICS, grade
-from .grading_library import citation, index
+from .grading_library import citation, ensure_index
 from .history import database, snapshot
+from .reference import matching_gains
+from .preferences import model_name
+from .tutor import LocalOllama
 
 
 def read_upload(file: UploadedFile) -> Report:
@@ -31,12 +36,12 @@ def grading_page(path: Path) -> None:
             else:
                 st.caption("Chưa lưu ca chấm nào.")
         try:
-            panel(conn)
+            panel(conn, model_name(path))
         except ValueError as exc:
             st.error(str(exc))
 
 
-def panel(conn: sqlite3.Connection) -> None:
+def panel(conn: sqlite3.Connection, model: str) -> None:
     tags = st.multiselect("Thể loại", GENRES, default=["Mainstream pop"])
     skill = st.selectbox("Kỹ năng", list(RUBRICS), format_func=RUBRICS.get)
     col1,col2 = st.columns(2)
@@ -69,7 +74,7 @@ def panel(conn: sqlite3.Connection) -> None:
         task.aligned = st.checkbox("Các stem xuất cùng vùng Playlist với mix A" +
                                    (" và bè chơi theo phách đen" if skill == "pocket" else ""))
     with st.spinner("Đang đối chiếu số đo và tài liệu…"):
-        index(conn)
+        ensure_index(conn)
         result = grade(conn,report,task)
     st.subheader("Điểm nên giữ")
     st.write(result["keep"])
@@ -78,7 +83,10 @@ def panel(conn: sqlite3.Connection) -> None:
     st.caption("Mục tiêu · "+goal)
     window = result["window_s"]
     if window:
-        st.audio(a.getvalue(),format="audio/wav",start_time=window[0],end_time=window[1])
+        clip = BytesIO()
+        first, last = (round(t * report.rate) for t in window)
+        sf.write(clip, report.samples[first:max(first+1,last)], report.rate, format="WAV", subtype="FLOAT")
+        st.audio(clip.getvalue(),format="audio/wav")
         st.caption(f"Đoạn A · {window[0]:.2f}–{window[1]:.2f} s")
     st.write("**Thử trong FL Studio**",result["action"])
     st.write("**Kiểm tra bản B**",result["check"])
@@ -88,7 +96,20 @@ def panel(conn: sqlite3.Connection) -> None:
         for source in result["sources"]:
             st.write(source["note"])
             st.markdown(f"[{source['author']} · {source['title']} · {source['section']}]({citation(source)})")
-    st.subheader("Đối chiếu bản B")
+    if model:
+        with st.expander("Hỏi gia sư về lượt chấm này"):
+            question = st.text_input("Câu hỏi cho Ollama trên máy", max_chars=500)
+            if st.button("Gửi câu hỏi và bằng chứng", disabled=not question.strip()):
+                topics = {"Bằng chứng cho mục tiêu":result["priority"], "Giới hạn phép đo":result["limitation"],
+                          "Thử trong FL Studio":result["action"], "Kiểm tra bản B":result["check"]}
+                evidence = {"rubric":result["rubric"], "goal":goal, "observation":result["priority"],
+                            "measurements":snapshot(report),"notes":[s["note"] for s in result["sources"]]}
+                try:
+                    topic = LocalOllama().route(model,question,evidence,list(topics))
+                    st.info(topics.get(topic,"Chưa đủ dữ liệu để đánh giá câu hỏi này."))
+                except ValueError as exc:
+                    st.warning(str(exc))
+    st.subheader("Đối chiếu bản B", divider="violet")
     b = st.file_uploader("Bản B · WAV",type=["wav"],key="grade_b")
     revision = None
     reflection = ""
@@ -98,8 +119,18 @@ def panel(conn: sqlite3.Connection) -> None:
         aligned = st.checkbox("A và B cùng mốc bắt đầu")
         start = window[0] if window else 0.
         if aligned and start < min(len(r.samples)/r.rate for r in (report,second)):
-            html(loop_html(report,second,start,(0.,0.)),height=95)
+            gains = matching_gains(report,second)
+            html(loop_html(report,second,start,gains or (0.,0.)),height=95)
+            st.caption("Vòng lặp A/B đã cân loudness." if gains else "Chưa đo đủ LUFS để cân mức vòng lặp.")
         revision = dict(sha256=digest(b.getvalue()),measurements=snapshot(second),aligned=aligned)
+        if aligned and task.skill == "arrangement" and task.sections:
+            if task.sections[-1] <= len(second.samples)/second.rate and st.checkbox("B giữ nguyên các mốc verse và chorus"):
+                other = grade(conn,second,task)["measurements"]
+                revision["section_rms"] = {part:other[part] for part in ("verse_rms","chorus_rms")}
+                st.bar_chart({"A":[result["measurements"][k] for k in revision["section_rms"]],
+                              "B":list(revision["section_rms"].values()),"Đoạn":["Verse","Chorus"]},
+                             x="Đoạn",y=["A","B"],stack=False,color=["#52d9ae","#b7a2f7"],
+                             y_label="RMS (FS)")
         reflection = st.text_area("Sau khi nghe A/B, bạn chọn bản nào và vì sao?")
     with st.expander("Lưu và xuất ca chấm",expanded=True):
         project = st.text_input("Dự án")

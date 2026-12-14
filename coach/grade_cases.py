@@ -9,7 +9,8 @@ import sqlite3
 from typing import Iterable
 
 from .grading import Exercise, RUBRICS
-from .grading_library import index
+from .grading_library import citation, ensure_index, index, retrieve, CATALOG
+import csv
 from .history import database
 
 SCHEMA = 1
@@ -27,18 +28,32 @@ def partition(work: str) -> str:
 def make_case(work: str, project: str, take: str, task: Exercise, result: dict,
               assets: dict[str, str], revision: dict | None, reflection: str,
               provenance: str = "user-submission") -> dict:
+    groups = set()
+    for genre in task.genres:
+        label = genre.casefold()
+        if "pop" in label:
+            groups.add("Pop")
+        if "r&b" in label or "soul" in label:
+            groups.add("R&B")
+        if "trap" in label:
+            groups.add("Trap")
     return dict(schema=SCHEMA, analyzer="coach.audio+grading/1", original_work=work.strip(),
                 project=project.strip(), take=take.strip(), split=partition(work), genres=task.genres,
+                genre_groups=sorted(groups),
                 market=task.market, language=task.language, skill=task.skill, stage=task.stage, goal=task.goal,
                 bpm=task.bpm, grid_origin_s=task.origin, aligned=task.aligned, sections_s=list(task.sections),
-                inputs=assets, grade=result, revision=revision, reflection=reflection, provenance=provenance,
-                rights="local-only", review="draft", reviewers=[], agreement=None)
+                inputs=assets, input_types=sorted([*assets, *(["section-markers"] if task.sections else []),
+                    *(["beat-grid"] if task.bpm and task.origin is not None and task.aligned else [])]),
+                grade=result, revision=revision, reflection=reflection, provenance=provenance,
+                rights="local-only", rights_basis=None, review="draft", reviewers=[], agreement=None)
 
 
 def validate(cases: Iterable[dict]) -> None:
     assets: dict[str, str] = {}
     projects: dict[str, str] = {}
     seen = set()
+    with CATALOG.open(encoding="utf-8-sig") as stream:
+        catalog = {(s["id"],s["url"],s["section"]) for s in csv.DictReader(stream,delimiter="\t")}
     for c in cases:
         required = {"analyzer","genres","market","language","stage","goal","bpm","grid_origin_s","aligned",
                     "sections_s","inputs","grade","revision","reflection","rights","review","reviewers","agreement",
@@ -59,9 +74,18 @@ def validate(cases: Iterable[dict]) -> None:
             raise ValueError("Thiếu thông tin người duyệt.")
         if c["rights"] not in {"local-only","training-authorized"}:
             raise ValueError("Quyền ca chấm chưa hợp lệ.")
+        if c["rights"] == "training-authorized" and not (c.get("rights_basis") or "").strip():
+            raise ValueError("Cần dẫn chiếu giấy phép hoặc chấp thuận huấn luyện.")
         grade = c["grade"]
         if not {"rubric","window_s","measurements","keep","priority","limitation","action","check","sources"} <= grade.keys() or not grade["sources"]:
             raise ValueError("Ca thiếu bằng chứng hoặc nguồn.")
+        for source in grade["sources"]:
+            if (source.get("id"),source.get("url"),source.get("section")) not in catalog:
+                raise ValueError("Trích dẫn chưa khớp mục tài liệu đã kiểm tra.")
+        interval = grade["window_s"]
+        duration = grade["measurements"].get("Duration (s)",0)
+        if interval is not None and not (len(interval) == 2 and 0 <= interval[0] < interval[1] <= duration):
+            raise ValueError("Mốc nghe nằm ngoài WAV.")
         if "mix" not in c["inputs"]:
             raise ValueError("Thiếu tham chiếu mix.")
         fingerprints = list(c["inputs"].values())
@@ -91,10 +115,10 @@ def line(case: dict) -> str:
     return json.dumps(case, ensure_ascii=False, allow_nan=False, sort_keys=True)
 
 
-def training_rows(cases: list[dict]) -> Iterable[dict]:
+def training_rows(cases: list[dict], split: str = "train") -> Iterable[dict]:
     validate(cases)
     for case in cases:
-        if case["rights"] == "training-authorized" and case["review"] == "approved":
+        if case["split"] == split and case["rights"] == "training-authorized" and case["review"] == "approved":
             # Include reference identifiers only in material for model training.
             sources = [{k: s[k] for k in ("id","url","section")} for s in case["grade"]["sources"]]
             yield {**case,"grade":{**case["grade"],"sources":sources}}
@@ -102,15 +126,25 @@ def training_rows(cases: list[dict]) -> Iterable[dict]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["index","validate","export","coverage"])
+    p.add_argument("command", choices=["index","search","validate","export","coverage"])
     p.add_argument("--db", type=Path, default=Path("practice.sqlite3"))
     p.add_argument("--input", type=Path, help="Reviewed case JSONL for validation or export")
     p.add_argument("--out", type=Path)
+    p.add_argument("--split", choices=["train","validation","test"], default="train")
+    p.add_argument("--query")
+    p.add_argument("--skill", help="arrangement, pocket, lowend, vocal, voicing")
     args = p.parse_args()
     with database(args.db) as conn:
         if args.command == "index":
             index(conn)
             print(conn.execute("SELECT count(DISTINCT id) FROM grade_sources").fetchone()[0], "sources")
+            return
+        if args.command == "search":
+            if not args.query:
+                p.error("search requires --query")
+            ensure_index(conn)
+            for source in retrieve(conn,args.query,args.skill,5):
+                print(source["id"],source["section"],source["note"],citation(source),sep=" | ")
             return
         cases = ([json.loads(s) for s in args.input.read_text(encoding="utf-8-sig").splitlines() if s.strip()]
                  if args.input else stored(conn))
@@ -119,10 +153,10 @@ def main() -> None:
             if not args.out:
                 p.error("export requires --out")
             with args.out.open("x",encoding="utf-8") as stream:
-                for c in training_rows(cases):
+                for c in training_rows(cases,args.split):
                     stream.write(line(c)+"\n")
         elif args.command == "coverage":
-            counts = Counter((g,c["skill"],"+".join(sorted(c["inputs"])),c["review"]) for c in cases for g in c["genres"])
+            counts = Counter((g,c["skill"],"+".join(c.get("input_types",sorted(c["inputs"]))),c["review"]) for c in cases for g in c["genres"])
             for key, n in sorted(counts.items()):
                 print(*key,n,sep=" | ")
         else:

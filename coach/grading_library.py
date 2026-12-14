@@ -1,5 +1,6 @@
 """Search local editorial notes. Original media never enters the index."""
 import csv
+import hashlib
 import json
 import re
 import sqlite3
@@ -25,11 +26,16 @@ def words(value: str) -> set[str]:
 def index(conn: sqlite3.Connection, catalog: Path = CATALOG) -> None:
     """Rebuild the small derived table atomically from one row per verified section."""
     with catalog.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream, delimiter="\t"))
+        reader = csv.DictReader(stream, delimiter="\t")
+        fields = {"id","author","title","url","section","skill","genres","topics","note","locator",
+                  "checked","language","rights","rag","training","redistribution"}
+        if set(reader.fieldnames or ()) != fields or len(reader.fieldnames or ()) != len(fields):
+            raise ValueError("Danh mục chỉ nhận metadata và ghi chú tự viết.")
+        rows = list(reader)
     keys, urls = {}, {}
     records = []
     for row in rows:
-        if not all(row.values()) or urlsplit(row["url"]).scheme != "https":
+        if None in row or not all(row.values()) or urlsplit(row["url"]).scheme != "https":
             raise ValueError("Nguồn thiếu metadata hoặc URL.")
         date.fromisoformat(row["checked"])
         key, url = row["id"], row["url"]
@@ -40,13 +46,37 @@ def index(conn: sqlite3.Connection, catalog: Path = CATALOG) -> None:
         records.append((key, row["section"], row["skill"], json.dumps(row, ensure_ascii=False)))
     with conn:
         conn.execute("CREATE TABLE IF NOT EXISTS grade_sources(id TEXT, section TEXT, skill TEXT, doc TEXT, PRIMARY KEY(id,section))")
+        conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS grade_terms USING fts5(terms)")
+        conn.execute("CREATE TABLE IF NOT EXISTS grade_index_version(singleton INTEGER PRIMARY KEY, digest TEXT)")
+        conn.execute("DELETE FROM grade_terms")
         conn.execute("DELETE FROM grade_sources")
         conn.executemany("INSERT INTO grade_sources VALUES(?,?,?,?)", records)
+        for rowid, payload in conn.execute("SELECT rowid,doc FROM grade_sources"):
+            doc = json.loads(payload)
+            terms = words(" ".join(doc[k] for k in ("title","section","skill","topics","genres","note")))
+            conn.execute("INSERT INTO grade_terms(rowid,terms) VALUES(?,?)",(rowid," ".join(sorted(terms))))
+        conn.execute("INSERT OR REPLACE INTO grade_index_version VALUES(1,?)",(fingerprint(catalog),))
+
+
+def fingerprint(catalog: Path) -> str:
+    return "fts5-v1-" + hashlib.sha256(catalog.read_bytes()).hexdigest()
+
+
+def ensure_index(conn: sqlite3.Connection) -> None:
+    exists = conn.execute("SELECT 1 FROM sqlite_master WHERE name='grade_index_version'").fetchone()
+    if exists and conn.execute("SELECT digest FROM grade_index_version WHERE singleton=1").fetchone() == (fingerprint(CATALOG),):
+        return
+    index(conn)
 
 
 def retrieve(conn: sqlite3.Connection, query: str, skill: str | None = None, limit: int = 2) -> list[dict]:
     query_words = words(query)
-    rows = conn.execute("SELECT doc FROM grade_sources WHERE ? IS NULL OR skill=? ORDER BY id,section", (skill, skill))
+    if not query_words:
+        return []
+    expression = " OR ".join(f'"{term}"' for term in sorted(query_words))
+    rows = conn.execute("""SELECT doc FROM grade_terms JOIN grade_sources ON grade_sources.rowid=grade_terms.rowid
+                           WHERE grade_terms MATCH ? AND (? IS NULL OR skill=?) ORDER BY id,section""",
+                        (expression,skill,skill))
     ranked = []
     for (payload,) in rows:
         row = json.loads(payload)

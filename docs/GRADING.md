@@ -1,0 +1,47 @@
+# Chấm bài trên máy
+
+Mở **Chấm bài sản xuất** trong thanh bên, chọn nhiều nhãn thể loại nếu cần rồi chọn một kỹ năng và mô tả mục tiêu. Tải WAV A. Đọc điểm nên giữ, nghe đoạn trích và thử đúng một thay đổi trong FL Studio. Tải WAV B, xác nhận hai take có chung mốc đầu để chuyển A/B trên cùng đồng hồ. Trình phát riêng giữ mức gốc. Vòng lặp cân loudness khi đo được LUFS cho cả hai bản. Ghi quyết định nghe rồi lưu hoặc tải JSONL. Có thể mở lại ca đã lưu qua phiên mới. Muốn phát lại ở phiên mới cần chọn lại WAV.
+
+DSP xử lý mẫu audio trên máy. Luật kết hợp số đo, bằng chứng do người học xác nhận và ghi chú được truy hồi. Ollama là tùy chọn để chọn một lời giải thích đã có cho câu hỏi tiếp nối. Model nhận câu hỏi, mục tiêu, số đo và ghi chú khi bấm gửi. Ca chấm, kể cả phản hồi không dùng model, bắt đầu ở trạng thái nháp.
+
+## Bộ nguồn
+
+Danh mục `coach/grading_sources.tsv` chứa 22 URL gốc và mục đã kiểm tra, bao gồm 6 mục arrangement, 4 pocket, 7 low end, 3 vocal và 2 voicing. Các mục vocal và voicing dùng để tra cứu và chuẩn bị rubric tương lai. Ví dụ của Dixon và Reitzas có vocal Pop/R&B. Ví dụ của Palladino cho phép bàn về vị trí sau phách. Với Trap, Shimazu đối chiếu cách đi bass còn Potila bàn về cân mức. Tài liệu Image-Line cung cấp thao tác trong DAW.
+
+Mỗi dòng là một đoạn theo chủ đề. Khi thêm đoạn trong cùng tài liệu, giữ ID và URL, thay mục, chuỗi định vị và ghi chú tự viết. Ghi chú nêu điều đáng nghe hoặc thử, cũng là lý do chọn mục đó. Git lưu lịch sử tuyển chọn. Ca đã lưu giữ snapshot trích dẫn của lần chấm. Với mục đổi tên, giữ mục lịch sử còn được ca cũ dẫn chiếu. Nguồn bên ngoài có quyền chưa xác nhận chỉ có đường dẫn, metadata và ghi chú tự viết. Các trường quyền tách việc tra cứu ghi chú khỏi quyền dùng nội dung gốc cho huấn luyện và phân phối. Bộ nhập chỉ nhận các cột đã khai báo. Không chép văn bản, transcript hoặc media vào cột ghi chú.
+
+SQLite FTS5 giữ chỉ mục dẫn về từng đoạn. Truy vấn chuẩn hóa dấu, mở rộng một số cụm Việt–Anh, lọc kỹ năng và ưu tiên hai tác giả khi có kết quả. Ba truy vấn hồi quy là “điệp khúc”, “sau nhịp”, “đuôi bass”. Tập nhỏ này chưa đo được recall trên mọi cách diễn đạt. TikTok và Facebook chặn công cụ qua robots.txt. Các video YouTube tìm được và một số bài Sound On Sound không mở được trực tiếp trong lần kiểm tra này, nên không tính vào 22 nguồn.
+
+## Dữ liệu và lệnh tái lập
+
+Chạy từ gốc repo trong môi trường Python 3.11 của dự án. Thư mục `.local-grading` được Git bỏ qua. Các lệnh xuất tạo tệp mới để tránh ghi đè bản đã duyệt.
+
+```powershell
+New-Item -ItemType Directory -Force .local-grading | Out-Null
+.\.venv\Scripts\python -m coach.grade_cases index
+.\.venv\Scripts\python -m coach.grade_cases search --query "sau nhịp" --skill pocket
+.\.venv\Scripts\python -m coach.grading_examples .local-grading/evaluation.jsonl
+.\.venv\Scripts\python -m coach.grade_cases validate --input .local-grading/evaluation.jsonl
+.\.venv\Scripts\python -m coach.grade_cases coverage --input .local-grading/evaluation.jsonl
+.\.venv\Scripts\python -m coach.grade_cases export --input .local-grading/evaluation.jsonl --out .local-grading/training.jsonl
+```
+
+Không truyền `--input` để đọc các ca đã lưu trong SQLite. Dùng `--db` để chỉ định bản sao thư viện. Schema 1 lưu ID bài gốc, dự án, take, mục tiêu, rubric, ngữ cảnh đầu vào, dấu vân tay từng tệp, phiên bản analyzer, số đo, mốc nghe, nguồn và phản hồi. Nếu có bản B, ca lưu SHA-256, số đo, thông tin căn mốc và phản tư. Audio không được ghi vào SQLite.
+
+Người duyệt có thể xuất JSONL từ UI, nghe audio được cấp phép, sửa nhận xét trong bản sao rồi điền `reviewers`, `review` (`approved` hoặc `disputed`) và `agreement` (điểm đồng thuận hoặc lý do hai người chọn khác nhau). Lưu lựa chọn thay thế và lý do trong `reflection`. Ghi `rights=training-authorized` cùng căn cứ ở `rights_basis` khi có quyền cho dữ liệu đó. Export huấn luyện chỉ nhận ca đã duyệt có căn cứ quyền và giữ ID, URL, mục tài liệu cho nguồn. Mặc định lệnh xuất chỉ lấy train. Dùng `--split validation` hoặc `--split test` để xuất riêng từng tập. Bộ fixture đánh giá nằm toàn bộ ở test. Với 7 ca nháp, kết quả export huấn luyện là 0 dòng.
+
+Hash ID bài gốc quyết định train, validation hoặc test. Cùng dự án phải cùng bài gốc. Validator kiểm tra khóa dự án/take, trích dẫn, mốc nghe, split và SHA-256 trên cả A, B và stem. Remix hoặc audio được mã hóa lại cần được gán đúng ID bài gốc khi nhập. SHA-256 chỉ phát hiện bản trùng ở mức byte. Khi thêm dữ liệu, chạy validate trên **toàn bộ** ca trước khi tách tập.
+
+## Kết quả kiểm tra ban đầu
+
+| Ca tổng hợp | Bằng chứng và vị trí | Giới hạn và kiểm tra B |
+|---|---|---|
+| Pop ballad, mix stereo và hai marker | Verse 0–1 s có RMS 0,0707 FS. Chorus 1–2 s có RMS 0,1414 FS. | RMS mô tả độ lớn. Nghe chuyển tiếp sau khi giảm lớp đệm trước chorus. Xác nhận lại marker trước khi so RMS B. |
+| Pop R&B, mix và bè phách đen đã căn, 120 BPM, mốc 0 s | Bốn attack ước lượng, trung vị +30 ms so với phách. | Cửa sổ dò 10 ms. Thử một vị trí gần phách hơn trong Piano roll, nghe cùng click rồi tắt click. Chơi trễ có thể hợp ý đồ. |
+| Melodic trap, mix và hai stem cùng vùng xuất | Kick và 808 cùng tập trung ở 20–60 Hz từ 0,50 đến 1,00 s. | Chưa xác định được masking. Hạ riêng mức 808, nghe attack của kick trên A/B đã cân mức. |
+| Ba ca chỉ có mix | Mỗi ca chỉ ra marker, grid hoặc stem còn thiếu. Cả ba không gắn mốc nghe. | Bổ sung đúng đầu vào; một WAV stereo không đủ để quy lỗi cho một bè cụ thể. |
+| Trap có khoảng trống đã biết | Hai stem có năng lượng dải trầm nhưng phát lệch nhau theo thời gian. Không gắn cờ chồng dải. | Nghe phiên bản hiện tại trước khi quyết định chỉnh. |
+
+Ba ca đủ ngữ cảnh khớp vị trí đã tạo. Cả ba ca thiếu ngữ cảnh từ chối phán đoán đúng tiêu chí. Ca âm tính không bị báo lỗi chồng dải. Kiểm thử riêng loại trường hợp hai stem chỉ trùng dải cao. Các ca kiểm tra trích dẫn có ID, URL, mục thật và thao tác trong DAW; chưa có điểm chuyên gia cho tính phù hợp hoặc mức dễ thực hiện của lời khuyên. Khi có bài thật, người duyệt ghi riêng vị trí đúng/sai, bằng chứng có hỗ trợ nhận xét, đoạn nguồn có hỗ trợ nguyên tắc, thao tác thực hiện được và có bắt lỗi vô cớ hay không. Giữ nguyên các ý kiến bất đồng khi cả hai cách xử lý đều hợp mục tiêu.
+
+Ba luồng chính đi qua Streamlit AppTest với WAV stereo tự sinh, bản B, lưu SQLite và tạo nút xuất. Edge headless trên Windows đã tải và phát WAV thật, đo đầu ra A/B 440/880 Hz, mở trang chấm, tải hai WAV, kiểm tra chiều rộng 390 px và Tab trong trình phát. Chưa có buổi nghe trên loa/tai nghe với người học hoặc người duyệt.

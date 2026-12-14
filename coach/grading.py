@@ -61,7 +61,16 @@ def grade(conn: sqlite3.Connection, mix: Report, task: Exercise) -> dict:
             window = [c,d]
             action = "Trong Playlist, thử mute một clip đệm ngay trước chorus rồi xuất B."
     elif task.skill == "pocket":
-        priority = missing + ". Cần BPM, mốc một phách, và stem một bè đánh theo phách đen đã căn với mix."
+        needs = []
+        if task.bpm is None:
+            needs.append("BPM")
+        if task.origin is None:
+            needs.append("thời gian của một phách")
+        if "pulse" not in task.stems:
+            needs.append("stem của bè chơi theo phách đen")
+        if not task.aligned:
+            needs.append("xác nhận căn lưới và cùng vùng xuất")
+        priority = missing + ". Cần " + ", ".join(needs) + "."
         action = "Xuất riêng bè nhịp từ cùng điểm đầu Playlist và xác nhận các nốt dự kiến rơi vào phách đen."
         check = "Nghe A/B cùng click, sau đó tắt click và chọn vị trí hỗ trợ groove mong muốn."
         if task.aligned and "pulse" in task.stems and task.bpm and task.origin is not None:
@@ -82,28 +91,46 @@ def grade(conn: sqlite3.Connection, mix: Report, task: Exercise) -> dict:
                 priority = missing + ". Cần ít nhất ba attack tách được trên stem."
             limits += " Bộ dò dùng khung 10 ms. Attack mềm và đảo phách làm phép đối chiếu kém tin cậy."
     else:
-        priority = missing + ". Cần hai stem kick và 808 ghi đúng vai trò, cùng mốc với WAV."
+        needs = [f"stem {role}" for role in ("kick","808") if role not in task.stems]
+        if not task.aligned:
+            needs.append("xác nhận các stem cùng mốc với WAV")
+        priority = missing + ". Cần " + ", ".join(needs) + "."
         action = "Trong Playlist, xuất kick và 808 từ cùng vùng chọn với bản mix."
         check = "Loop cùng đoạn A/B, nghe attack của kick và độ ngân 808 trong cả mix ở mức nghe tương đương."
         if task.aligned and {"kick","808"} <= task.stems.keys():
             stems = [summarize(name,task.stems[name]) for name in ("kick","808")]
-            checks = timed_checks(stems)
+            checks = timed_checks(stems,max_band_hz=250)
             if checks:
                 hit = checks[0]
-                window = [hit.start, hit.end]
+                window = [hit.start, min(duration,hit.end)]
                 measured.update(shared_band=hit.band, mean_smaller_share_pct=hit.share, overlap_s=window)
                 priority = f"Hai stem cùng tập trung năng lượng ở {hit.band} trong {hit.start:.2f}–{hit.end:.2f} s. Nghe xem kick có giữ được attack."
                 action = "Trong Mixer, hạ riêng fader 808 một chút rồi xuất B."
             else:
-                priority = "Chưa thấy cửa sổ 0,25 s đạt tiêu chí chung dải. Giữ cân bằng hiện tại để nghe đối chiếu."
+                priority = "Chưa thấy cửa sổ 0,25 s đạt tiêu chí chung dải trong 20–250 Hz. Giữ cân bằng hiện tại để nghe đối chiếu."
                 action = "Trong Mixer, solo kick và 808 cùng nhau rồi nghe lại trong toàn mix."
             limits += " Hai stem cùng dải chưa chứng minh masking hay sai tuning."
     if task.aligned and any(abs(len(s.samples)/s.rate-duration) > max(1/s.rate,1/mix.rate) for s in task.stems.values()):
         raise ValueError("Stem và mix phải xuất từ cùng vùng chọn và có cùng thời lượng.")
-    sources = retrieve(conn, " ".join([task.skill,task.goal,*task.genres]), task.skill)
+    if task.stems:
+        measured["stem_levels"] = {name: snapshot(stem) for name, stem in task.stems.items()}
+    if mix.peak == 0:
+        keep = missing + " điểm nên giữ. WAV chỉ có mẫu bằng 0."
+        priority = "Kiểm tra đường xuất âm trước khi đánh giá mục tiêu âm nhạc."
+        limits = "Mix im lặng nên chưa thể nghe quan hệ giữa các bè."
+        action = "Kiểm tra mute và routing đến Master trong Mixer, sau đó xuất lại cùng vùng Playlist."
+        check = "Phát bản B và đo lại peak để xác nhận tín hiệu đã trở lại."
+        kind, window = "Số đo", None
+    evidence_terms = {"arrangement": "verse chorus hook" if task.sections else "marker",
+                      "pocket": "pocket timing groove" if "median_ms" in measured else "grid timing",
+                      "lowend": "808 kick balance mix" if window else "aligned stem export"}
+    sources = retrieve(conn, " ".join([task.skill, task.goal, task.stage, *task.genres, evidence_terms[task.skill]]), task.skill)
     if not sources:
         raise ValueError("Chưa có tài liệu cho kỹ năng này.")
     return dict(rubric=RUBRICS[task.skill], goal=task.goal, keep=keep, priority=priority, kind=kind,
                 window_s=window, measurements=measured, limitation=limits, action=action, check=check,
-                next_exercise="Lặp lại trên một đoạn khác và ghi lựa chọn A hoặc B cùng lý do.", sources=sources)
+                next_exercise={"arrangement":"Chọn một lần hook trở lại. Ghi một chi tiết giúp bạn nhận ra nó.",
+                               "pocket":"Thử vị trí của một nốt khác. Ghi lại vị trí bạn chọn sau khi tắt click.",
+                               "lowend":"Chọn thêm một điểm kick vào khi 808 đang ngân. So attack khi solo và khi bật cả mix."}[task.skill],
+                sources=sources)
 
