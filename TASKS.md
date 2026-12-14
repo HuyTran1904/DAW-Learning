@@ -1,4 +1,6 @@
 # Milestones
+
+- Core meter validation slice: 70 tests passed on Windows and Edge verified WAV playback, FL Studio guidance and the A/B signal. Independent FFmpeg 7.1 comparison on PCM16 A/B, opposite-polarity stereo and silence gave maximum observed differences of about 0.00027 dB peak/RMS and 0.066 LU. Audio Analyzer now shows measured evidence, limitations and a concrete FL Studio check, with explicit unavailable loudness for silence or insufficient input. See [measurement record](docs/TESTING.md). Next: link the gain-staging task from the dashboard/planner to the lesson, Analyzer and ordered A/B evidence saved to the skill. Labelled real recording validation and physical listening remain open.
 - Verified on Linux: 69 automated tests and a Chromium audio acceptance run. The browser played a WAV, switched between 440 Hz and 880 Hz references and stopped to silence. Added Windows pull-request validation for the same flow.
 - Delivered: reject truncated WAV data and unrepresentable analysis levels, identify invalid syllabus or melody CSV rows and avoid unsupported tutor claims.
 - Delivered: date-aware practice priorities across the daily planner, dashboard and skill tree. Deadlines within seven days or overdue outrank measured audio issues. Verified 45 tests on Linux with Python 3.11 and Streamlit server health.

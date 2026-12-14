@@ -62,7 +62,8 @@ def test_grounded_router_can_decline_unsupported_questions(selected, expected):
 def test_tutor_does_not_report_a_zero_energy_band_as_dominant():
     report = analyze(wav(np.zeros(256)))
     report.bands = {"20–60 Hz": 0.0, "60–250 Hz": 0.0}
-    assert "Chưa đo được" in answers(report)["Phân bố phổ"]
+    assert "Chưa đủ dữ liệu để đánh giá" in answers(report)["Phân bố phổ"]
+    assert "Tệp im lặng" in answers(report)["Loudness"]
 
 
 def test_oversized_ollama_reply_rejected_even_with_valid_json_prefix():

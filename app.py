@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from coach.audio import analyze, Report, supports_mp3
-from coach.feedback import feedback
+from coach.feedback import level_check, loudness_note
 from coach.history_ui import history_page, save_form
 from coach.curriculum_ui import curriculum_page
 from coach.reference_ui import reference_page
@@ -29,9 +29,20 @@ def db(value: float) -> str:
 def display(report: Report, model: str) -> None:
     x = report.samples
     st.caption(f"{report.subtype} · {report.rate:,} Hz · {x.shape[1]} kênh · {len(x)/report.rate:.3f} s")
-    for column, label, value in zip(st.columns(4), ["Sample peak", "RMS", "Integrated LUFS", "Mẫu chạm ngưỡng"],
-                                     [db(report.peak), db(report.rms), "N/A" if report.lufs is None else f"{report.lufs:.1f}", report.rail_hits]):
+    st.subheader("Số đo")
+    for column, label, value in zip(st.columns(4), ["Sample peak", "RMS", "Loudness tích hợp", "Mẫu chạm ngưỡng"],
+                                     [db(report.peak), db(report.rms), "Chưa đo được" if report.lufs is None else f"{report.lufs:.1f} LUFS", report.rail_hits]):
         column.metric(label, value)
+    st.caption("Peak là biên độ mẫu lớn nhất. RMS là mức hiệu dụng trên mọi mẫu và kênh. "
+               "Cả hai lấy toàn thang (FS) làm mốc. Loudness tích hợp dùng BS.1770-4 có gating.")
+    st.subheader("Gợi ý cần nghe lại")
+    check = level_check(report)
+    st.markdown(f"**{check.title}**")
+    st.write(f"**Bằng chứng.** {check.evidence}")
+    st.write(f"**Giới hạn.** {check.limitation}")
+    st.write(f"**Kiểm tra trong FL Studio.** {check.action}")
+    with st.expander("Đọc số đo loudness"):
+        st.write(loudness_note(report))
     st.subheader("Waveform")
     step = max(1, int(np.ceil(len(x) / 1200)))
     starts = np.arange(0, len(x), step)
@@ -41,17 +52,15 @@ def display(report: Report, model: str) -> None:
         envelope[f"CH{channel+1} min"] = np.minimum.reduceat(signal, starts)
         envelope[f"CH{channel+1} max"] = np.maximum.reduceat(signal, starts)
     st.line_chart(pd.DataFrame(envelope, index=starts/report.rate), x_label="Thời gian (s)", y_label="FS")
-    st.subheader("Phổ tần số")
+    st.subheader("Ước lượng phổ tần số")
     st.line_chart(pd.DataFrame({"PSD": 10*np.log10(np.maximum(report.power, 1e-16))}, index=report.frequencies),
                   x_label="Hz", y_label="dBFS²/Hz")
     st.caption("Welch · cửa sổ Hann · trung bình công suất các kênh · sàn hiển thị −160 dB.")
     st.table(pd.DataFrame({"Dải tần": report.bands.keys(), "Năng lượng (%)": report.bands.values()}))
-    st.caption("Tỷ lệ trên toàn phổ. Các dải kết thúc ở Nyquist nếu sample rate thấp. Đây là dữ liệu để nghe đối chiếu, không phải mục tiêu EQ.")
-    st.subheader("Gợi ý thực hành")
-    for note in feedback(report):
-        st.write(note)
+    st.caption("Tỷ lệ tính trên toàn phổ. Các dải kết thúc ở Nyquist nếu sample rate thấp. "
+               "Nếu một dải nổi bật, thử solo rồi mute từng track trong FL Studio để tìm nguồn. "
+               "Tỷ lệ năng lượng không xác định dải nào cần chỉnh EQ.")
     tutor_panel(report, model)
-    st.caption("RMS tính trên tất cả mẫu. Sample peak lấy trị tuyệt đối lớn nhất. LUFS dùng pyloudnorm BS.1770-4 với gating.")
 
 
 st.set_page_config(page_title="Music Production Coach", layout="wide")

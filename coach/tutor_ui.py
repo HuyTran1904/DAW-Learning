@@ -1,6 +1,7 @@
 import streamlit as st
 
 from .audio import Report
+from .feedback import INSUFFICIENT_EVIDENCE
 from .tutor import LocalOllama, QuestionProvider, answers, lesson_for, measurements
 
 
@@ -25,7 +26,7 @@ def tutor_panel(report: Report, model: str, provider: QuestionProvider | None = 
                 try:
                     routed = local.route(model, question, evidence, list(topics))
                     if routed is None:
-                        st.info("Số đo hiện có chưa đủ để trả lời câu hỏi này. Bạn có thể hỏi về peak, loudness hoặc phân bố phổ.")
+                        st.info(f"{INSUFFICIENT_EVIDENCE}. Bạn có thể hỏi về peak, loudness hoặc phân bố phổ.")
                     else:
                         st.info(topics[routed])
                 except ValueError as exc:

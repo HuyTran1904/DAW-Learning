@@ -122,6 +122,7 @@ async function main() {
     }
     await upload(0,sample);
     await until(()=>evaluate("document.querySelector('audio')?.readyState>=2"));
+    await until(()=>evaluate("document.body.innerText.includes('Gợi ý cần nghe lại') && document.body.innerText.includes('Fruity Balance')"));
     await evaluate("document.querySelector('audio').play().then(()=>true)");
     await until(()=>evaluate("document.querySelector('audio')?.currentTime>0.1"));
     console.log('Upload and browser playback passed.');
