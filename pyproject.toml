@@ -7,5 +7,7 @@ dependencies = ["streamlit==1.46.1", "numpy==2.2.6", "scipy==1.15.3", "soundfile
 test = ["pytest==8.4.1"]
 [tool.setuptools]
 packages = ["coach"]
+[tool.setuptools.package-data]
+coach = ["grading_sources.tsv"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]

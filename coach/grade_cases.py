@@ -1,0 +1,134 @@
+"""Versioned local case storage and reproducible dataset export."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sqlite3
+from typing import Iterable
+
+from .grading import Exercise, RUBRICS
+from .grading_library import index
+from .history import database
+
+SCHEMA = 1
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def partition(work: str) -> str:
+    bucket = int(digest(work.strip().casefold().encode())[:8], 16) % 10
+    return "test" if bucket == 0 else "validation" if bucket == 1 else "train"
+
+
+def make_case(work: str, project: str, take: str, task: Exercise, result: dict,
+              assets: dict[str, str], revision: dict | None, reflection: str,
+              provenance: str = "user-submission") -> dict:
+    return dict(schema=SCHEMA, analyzer="coach.audio+grading/1", original_work=work.strip(),
+                project=project.strip(), take=take.strip(), split=partition(work), genres=task.genres,
+                market=task.market, language=task.language, skill=task.skill, stage=task.stage, goal=task.goal,
+                bpm=task.bpm, grid_origin_s=task.origin, aligned=task.aligned, sections_s=list(task.sections),
+                inputs=assets, grade=result, revision=revision, reflection=reflection, provenance=provenance,
+                rights="local-only", review="draft", reviewers=[], agreement=None)
+
+
+def validate(cases: Iterable[dict]) -> None:
+    assets: dict[str, str] = {}
+    projects: dict[str, str] = {}
+    seen = set()
+    for c in cases:
+        required = {"analyzer","genres","market","language","stage","goal","bpm","grid_origin_s","aligned",
+                    "sections_s","inputs","grade","revision","reflection","rights","review","reviewers","agreement",
+                    "schema","project","take","original_work","split","skill","provenance"}
+        if not required <= c.keys() or c["schema"] != SCHEMA:
+            raise ValueError("Schema ca chấm không hợp lệ.")
+        if not all(isinstance(c[k],str) and c[k].strip() for k in ("project","take","original_work","goal","stage")):
+            raise ValueError("Thiếu ID bài gốc, dự án, take, giai đoạn hoặc mục tiêu.")
+        group = c["original_work"].casefold()
+        project = c["project"].casefold()
+        key = (project,c["take"].casefold())
+        if key in seen or projects.setdefault(project,group) != group or partition(group) != c["split"]:
+            raise ValueError("Trùng ca hoặc rò rỉ nhóm bài gốc.")
+        seen.add(key)
+        if c["skill"] not in RUBRICS or not c["genres"] or c["provenance"] not in {"synthetic","self-produced","user-submission","expert-reviewed"}:
+            raise ValueError("Kiểm tra rubric, thể loại và nguồn gốc.")
+        if c["review"] not in {"draft","approved","disputed"} or (c["review"] == "approved" and not c["reviewers"]):
+            raise ValueError("Thiếu thông tin người duyệt.")
+        if c["rights"] not in {"local-only","training-authorized"}:
+            raise ValueError("Quyền ca chấm chưa hợp lệ.")
+        grade = c["grade"]
+        if not {"rubric","window_s","measurements","keep","priority","limitation","action","check","sources"} <= grade.keys() or not grade["sources"]:
+            raise ValueError("Ca thiếu bằng chứng hoặc nguồn.")
+        if "mix" not in c["inputs"]:
+            raise ValueError("Thiếu tham chiếu mix.")
+        fingerprints = list(c["inputs"].values())
+        if c["revision"]:
+            fingerprints.append(c["revision"]["sha256"])
+        for h in fingerprints:
+            if not re.fullmatch("[0-9a-f]{64}",h) or assets.setdefault(h,group) != group:
+                raise ValueError("Audio trùng giữa hai bài gốc hoặc SHA-256 sai.")
+
+
+def stored(conn: sqlite3.Connection) -> list[dict]:
+    conn.execute("CREATE TABLE IF NOT EXISTS grade_cases(project TEXT, take TEXT, payload TEXT NOT NULL, PRIMARY KEY(project,take))")
+    return [json.loads(row[0]) for row in conn.execute("SELECT payload FROM grade_cases ORDER BY project,take")]
+
+
+def save_case(conn: sqlite3.Connection, case: dict) -> None:
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        existing = stored(conn)
+        if case in existing:
+            return
+        validate([*existing,case])
+        conn.execute("INSERT INTO grade_cases VALUES(?,?,?)", (case["project"],case["take"],line(case)))
+
+
+def line(case: dict) -> str:
+    return json.dumps(case, ensure_ascii=False, allow_nan=False, sort_keys=True)
+
+
+def training_rows(cases: list[dict]) -> Iterable[dict]:
+    validate(cases)
+    for case in cases:
+        if case["rights"] == "training-authorized" and case["review"] == "approved":
+            # Include reference identifiers only in material for model training.
+            sources = [{k: s[k] for k in ("id","url","section")} for s in case["grade"]["sources"]]
+            yield {**case,"grade":{**case["grade"],"sources":sources}}
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("command", choices=["index","validate","export","coverage"])
+    p.add_argument("--db", type=Path, default=Path("practice.sqlite3"))
+    p.add_argument("--input", type=Path, help="Reviewed case JSONL for validation or export")
+    p.add_argument("--out", type=Path)
+    args = p.parse_args()
+    with database(args.db) as conn:
+        if args.command == "index":
+            index(conn)
+            print(conn.execute("SELECT count(DISTINCT id) FROM grade_sources").fetchone()[0], "sources")
+            return
+        cases = ([json.loads(s) for s in args.input.read_text(encoding="utf-8-sig").splitlines() if s.strip()]
+                 if args.input else stored(conn))
+        validate(cases)
+        if args.command == "export":
+            if not args.out:
+                p.error("export requires --out")
+            with args.out.open("x",encoding="utf-8") as stream:
+                for c in training_rows(cases):
+                    stream.write(line(c)+"\n")
+        elif args.command == "coverage":
+            counts = Counter((g,c["skill"],"+".join(sorted(c["inputs"])),c["review"]) for c in cases for g in c["genres"])
+            for key, n in sorted(counts.items()):
+                print(*key,n,sep=" | ")
+        else:
+            print(len(cases),"valid cases")
+
+
+if __name__ == "__main__":
+    main()
+

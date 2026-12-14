@@ -20,6 +20,7 @@ from coach.practice_ui import practice_page
 from coach.preferences import model_name
 from coach.portfolio_ui import portfolio_page
 from coach.overview_ui import dashboard, weekly_page
+from coach.grading_ui import grading_page
 
 
 def db(value: float) -> str:
@@ -65,7 +66,7 @@ def display(report: Report, model: str) -> None:
 
 st.set_page_config(page_title="Music Production Coach", layout="wide")
 history_path = Path(__file__).resolve().with_name("practice.sqlite3")
-pages = {"Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page,
+pages = {"Chấm bài sản xuất": grading_page, "Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page,
          "Giáo trình của tôi": course_page, "Bài tập và tiến độ": practice_page,
          "Dữ liệu và quyền riêng tư": settings_page}
 page = st.sidebar.radio("Không gian luyện tập", ["Audio Analyzer", "Lịch sử dự án", "Cây kỹ năng", "So sánh tham chiếu", "Phân tích stem", "Lịch học ngày", *pages], key="page")

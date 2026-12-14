@@ -43,7 +43,7 @@ def settings_page(path: Path) -> None:
 
 
 def erase_library(path: Path) -> None:
-    tables = ("mastery","skill_reviews","listening_reviews","versions","syllabus","portfolio","lesson_progress",
+    tables = ("grade_cases","mastery","skill_reviews","listening_reviews","versions","syllabus","portfolio","lesson_progress",
               "practice_days","week_goals","day_budgets","preferences")
     with database(path) as conn:
         existing = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
