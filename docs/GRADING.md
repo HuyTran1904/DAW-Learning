@@ -1,5 +1,26 @@
 # Chấm bài trên máy
 
+## M0 · Mốc đối chiếu ngày 16/12/2026
+
+Đã giải nén snapshot sạch từ Git `127b18a36eb5eeb53c6914e56e4fd0ad55ef84c7`, chạy 77 test và dựng lại 7 ca từ 4 bài gốc tổng hợp. Trên Windows x64, Python 3.11.9, SQLite 3.45.1 FTS5, Streamlit 1.46.1, NumPy 2.2.6, SciPy 1.15.3 và SoundFile 0.13.1, SHA-256 của JSONL trùng với bản nghiệm thu ngày 14/12. Dùng lệnh dựng fixture bên dưới và `Get-FileHash` để đối chiếu trên cùng môi trường. Khi khác hệ điều hành, đối chiếu thêm mốc nghe, số đo trong sai số của test và ID nguồn vì ký tự xuống dòng hoặc phép tính dấu phẩy động có thể khác.
+
+| Thành phần | Mốc đối chiếu |
+|---|---|
+| Schema, analyzer và rubric | Schema 1, coach.audio+grading/1, arrangement, pocket, lowend tại commit trên, luật local và FTS5, không gọi model |
+| grading_sources.tsv · 22 nguồn | `C1306DF7F5FB2A020B792575AB5A7147516F8AD8C7A3FF94F9ACE374ABCCC506` |
+| JSONL · 7 ca test | `A8DF812C7C0AC0918FD58972540122CC4B602779C10903B2D39E0D0CDEB5D11B` |
+
+### Ma trận thu bài pilot
+
+Mỗi nhóm có ba vị trí dự kiến cho ba bài gốc khác nhau, gồm một bài đã ổn, một bài có vấn đề định vị được và một bài có nhiều cách xử lý hợp lý. Từ mỗi bài có thể tạo thêm ca chỉ có mix để kiểm tra từ chối. Mỗi hàng cần ít nhất một bài được hai người nghe độc lập. Chủ audio phụ trách xác nhận quyền đánh giá, người phụ trách dự án ghi ID gốc, producer duyệt nhận xét. Các vai trò này đang chờ người tham gia.
+
+| Nhóm và kỹ năng | Đầu vào cần thu | Ca tổng hợp nháp đủ ngữ cảnh / chỉ mix | Bài thật đã duyệt / dự kiến | Quyền và người duyệt |
+|---|---|---|---|---|
+| Pop có vocal, ưu tiên V-Pop · arrangement | WAV, marker verse và chorus | 0 / 0 | 0 / 3 | Chờ chủ audio và producer |
+| Pop ballad · arrangement | WAV, marker verse và chorus | 1 / 1 | 0 / 3 | Chờ chủ audio và producer |
+| Contemporary hoặc Pop R&B · pocket | WAV, stem phách đen căn cùng mốc, BPM và gốc grid | 1 / 1 | 0 / 3 | Chờ chủ audio và producer |
+| Melodic trap · lowend | WAV, kick và 808 cùng vùng xuất | 2 / 1 | 0 / 3 | Chờ chủ audio và producer |
+
 Mở **Chấm bài sản xuất** trong thanh bên, chọn nhiều nhãn thể loại nếu cần rồi chọn một kỹ năng và mô tả mục tiêu. Tải WAV A. Đọc điểm nên giữ, nghe đoạn trích và thử đúng một thay đổi trong FL Studio. Tải WAV B, xác nhận hai take có chung mốc đầu để chuyển A/B trên cùng đồng hồ. Trình phát riêng giữ mức gốc. Vòng lặp cân loudness khi đo được LUFS cho cả hai bản. Ghi quyết định nghe rồi lưu hoặc tải JSONL. Có thể mở lại ca đã lưu qua phiên mới. Muốn phát lại ở phiên mới cần chọn lại WAV.
 
 DSP xử lý mẫu audio trên máy. Luật kết hợp số đo, bằng chứng do người học xác nhận và ghi chú được truy hồi. Ollama là tùy chọn để chọn một lời giải thích đã có cho câu hỏi tiếp nối. Model nhận câu hỏi, mục tiêu, số đo và ghi chú khi bấm gửi. Ca chấm, kể cả phản hồi không dùng model, bắt đầu ở trạng thái nháp.

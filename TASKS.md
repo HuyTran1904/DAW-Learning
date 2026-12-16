@@ -1,5 +1,9 @@
 # Milestones
 
+- 2026-12-16 · M0 hoàn tất trên snapshot sạch 127b18a. 77 test đạt, 1 cảnh báo Altair. 22 nguồn và 7 ca tổng hợp nháp, SHA-256 JSONL khớp lần nghiệm thu trước. [Ma trận thu bài](docs/GRADING.md) ghi 0/12 bài thật được duyệt. M1 tiếp tục với phiếu nghe độc lập và kiểm tra nhập lại.
+
+- 2026-12-16 · Đã lập [roadmap nâng cấp gia sư](docs/ROADMAP.md) với lịch pilot, trách nhiệm, tiêu chí phát hành từng rubric và backlog phiên đầu. Baseline Windows chạy lại đạt 77 test, 1 cảnh báo Altair. Dữ liệu hiện có là 22 nguồn, 7 ca tổng hợp và 0 ca người duyệt. Mốc tiếp theo là cố định baseline, lập ma trận độ phủ và thiết kế phiếu duyệt độc lập.
+
 - 2026-12-14 · Mốc nghiệm thu chấm bài. 22 nguồn đã kiểm tra theo đoạn (6 arrangement, 4 pocket, 7 low end, 3 vocal, 2 voicing). SQLite FTS5 dựng lại từ ghi chú Việt và metadata Anh, không cần dịch vụ mạng. 7 ca tổng hợp nháp thuộc 4 bài gốc giữ ở test, 0 ca người duyệt, 0 dòng đủ điều kiện huấn luyện. Kiểm tra trên Windows đạt 77 test. Edge desktop và 390 px đã tải WAV, phát/đổi A/B, di chuyển focus bằng Tab và tải lại JSONL đúng dự án, có bản B và nguồn. Ollama chạy được nhưng danh sách model trống. [Hướng dẫn tái lập, số đo và giới hạn](docs/GRADING.md).
 - Khi tiếp tục: đọc trạng thái nhánh và chạy validate/coverage. Ưu tiên thu bài vocal Pop/V-Pop, pop ballad, Pop R&B và melodic trap có quyền và người duyệt. Đánh giá riêng độ chính xác vị trí, bằng chứng, nguồn, thao tác và báo lỗi vô cớ trên bài mới. Mở rộng tra cứu tiếng Việt theo các truy vấn thực tế bị bỏ sót. Voicing, vocal, hi-hat và tuning hiện cần thêm rubric và đầu vào phù hợp. Fine-tune chờ tập có quyền, đã duyệt và có đối chứng.
 
