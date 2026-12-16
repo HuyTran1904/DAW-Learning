@@ -1,6 +1,7 @@
 """Versioned local case storage and reproducible dataset export."""
 import argparse
 from collections import Counter
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,6 @@ from typing import Iterable
 
 from .grading import Exercise, RUBRICS
 from .grading_library import citation, ensure_index, index, retrieve, CATALOG
-import csv
 from .history import database
 
 SCHEMA = 1
@@ -90,7 +90,17 @@ def validate(cases: Iterable[dict]) -> None:
             raise ValueError("Thiếu tham chiếu mix.")
         fingerprints = list(c["inputs"].values())
         if c["revision"]:
-            fingerprints.append(c["revision"]["sha256"])
+            revision = c["revision"]
+            fingerprints.append(revision["sha256"])
+            if revision.get("choice") is not None:
+                if revision["choice"] not in {"Giữ A","Chọn B","Chưa nghe rõ khác biệt"} or not c["reflection"].strip():
+                    raise ValueError("Lựa chọn A/B cần có lý do.")
+            loop = revision.get("loop_s")
+            if loop is not None:
+                common = min(duration,revision["measurements"]["Duration (s)"])
+                if (not revision.get("aligned") or len(loop) != 2 or
+                        not 0 <= loop[0] < loop[1] <= common or loop[1]-loop[0] > 8.000001):
+                    raise ValueError("Vòng lặp A/B cần nằm trong cả hai bản đã căn và dài tối đa 8 giây.")
         for h in fingerprints:
             if not re.fullmatch("[0-9a-f]{64}",h) or assets.setdefault(h,group) != group:
                 raise ValueError("Audio trùng giữa hai bài gốc hoặc SHA-256 sai.")

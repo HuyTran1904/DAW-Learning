@@ -3,9 +3,13 @@ from pathlib import Path
 import sqlite3
 
 import streamlit as st
+from streamlit.components.v1 import html
 
 from . import history
-from .audio import Report
+from .ab_player import loop_html
+from .audio import Report, analyze
+from .grade_cases import digest, stored
+from .reference import matching_gains
 from .reassessment import reassess
 
 
@@ -25,16 +29,75 @@ def save_form(path: Path, report: Report) -> None:
                 st.success(f"Đã lưu {project.strip()} · {version.strip()}.")
 
 
+def grading_history(cases: list[dict]) -> None:
+    st.subheader("Lượt chấm và bài luyện tiếp theo")
+    case = st.selectbox("Lượt chấm",cases,format_func=lambda item:item["take"])
+    grade = case["grade"]
+    revision = case["revision"]
+    st.text(case["goal"])
+    st.text(grade["priority"])
+    st.caption(grade["limitation"])
+    st.write("**Thao tác đã đề xuất**")
+    st.text(grade["action"])
+    if revision:
+        st.write("**Lựa chọn sau khi nghe**")
+        st.text(revision.get("choice") or "Chưa ghi lựa chọn")
+        if case["reflection"]:
+            st.text(case["reflection"])
+    st.write("**Luyện tiếp**")
+    if not revision:
+        st.text(grade["check"])
+        return
+    if revision.get("choice") == "Chưa nghe rõ khác biệt":
+        st.text("Nghe lại đúng đoạn ở mức tương đương, đổi A/B và ghi một chi tiết bạn nhận ra.")
+        st.text(grade["check"])
+    else:
+        st.text(grade.get("next_exercise",grade["check"]))
+    with st.expander("Nghe lại cặp WAV gốc"):
+        st.caption("Chọn lại WAV từ máy. Bạn vẫn xem được kết quả và ghi chú khi thiếu tệp.")
+        reports = []
+        for label,expected in (("A",case["inputs"]["mix"]),("B",revision["sha256"])):
+            upload = st.file_uploader(f"Bản {label} gốc",type=["wav"],key=f"history-{label}-{expected}")
+            if upload:
+                data = upload.getvalue()
+                if digest(data) != expected:
+                    st.warning(f"Bản {label} khác tệp đã lưu mã kiểm tra.")
+                    continue
+                try:
+                    reports.append(analyze(data))
+                except ValueError as exc:
+                    st.error(str(exc))
+                    continue
+                st.audio(data,format="audio/wav")
+        if len(reports) == 2 and revision.get("aligned"):
+            a,b = reports
+            loop = revision.get("loop_s") or grade["window_s"]
+            common = min(len(r.samples)/r.rate for r in reports)
+            start,stop = loop or [0.,common]
+            if not 0 <= start < stop <= common:
+                st.info("Hai tệp không bao phủ cùng đoạn đã đánh dấu.")
+                return
+            gains = matching_gains(a,b)
+            html(loop_html(a,b,start,gains or (0.,0.),end=min(start+8,stop)),height=95)
+            st.caption("Đã cân loudness." if gains else "Phát mức gốc vì thiếu số đo LUFS.")
+
+
 def history_page(path: Path) -> None:
     st.title("Lịch sử dự án")
-    names = history.projects(path)
+    with history.database(path) as conn:
+        cases = [c for c in stored(conn) if c["provenance"] != "synthetic"]
+    names = sorted(set(history.projects(path)) | {case["project"] for case in cases})
     if not names:
         st.info("Phân tích một bản WAV và chọn Lưu kết quả để tạo phiên bản đầu tiên.")
         return
     project = st.selectbox("Dự án", names)
+    graded = [case for case in cases if case["project"] == project]
+    if graded:
+        grading_history(graded)
     entries = {row["version"]: row for row in history.versions(path, project)}
     if not entries:
-        st.info("Dự án này hiện chưa có phiên bản.")
+        if not graded:
+            st.info("Dự án này hiện chưa có phiên bản.")
         return
     names = list(entries)
     selected = st.selectbox("Phiên bản B", names)

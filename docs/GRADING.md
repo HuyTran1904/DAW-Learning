@@ -1,5 +1,9 @@
 # Chấm bài trên máy
 
+## M5 · Học tiếp qua phiên mới
+
+Chọn **Lịch sử dự án**, chọn dự án và lượt chấm để xem mục tiêu, đề xuất, lựa chọn và phản tư. Với lựa chọn chưa nghe rõ, ứng dụng đề nghị kiểm tra lại cùng đoạn. **Nghe lại cặp WAV gốc** kiểm tra SHA-256 từng tệp trước khi mở trình phát. Chỉ những lượt đã xác nhận căn mốc mới phát đồng bộ. Tệp sao lưu SQLite bao gồm ca và lịch sử duyệt, phần WAV gốc do người học giữ riêng.
+
 ## M3 và M4 · Báo cáo và tra cứu
 
 Mở **Duyệt nhận xét → Báo cáo pilot**. Mỗi nhóm đầu vào tính riêng bài gốc và take, một bài có thể góp mặt ở nhiều nhóm. Chỉ phiếu đã đối chiếu mới được tính vào năm tiêu chí. Các câu trả lời chưa thể kiểm tra được loại khỏi mẫu số. Báo cáo dùng đánh giá mới nhất của từng mã, giữ phiên bản cũ trong lịch sử. Bật tùy chọn ca tổng hợp để thử với dữ liệu mẫu.

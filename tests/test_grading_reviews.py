@@ -1,12 +1,15 @@
 from copy import deepcopy
 from pathlib import Path
 from shutil import copyfile
+from io import BytesIO
+import sqlite3
+from unittest.mock import patch
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
 from coach.grade_cases import save_case, stored, training_rows
-from coach.grading_examples import examples
+from coach.grading_examples import example, examples
 from coach.grading_reviews import (
     CRITERIA, DECISIONS, LABELS, RATINGS, bundle, history, import_bundle,
     pilot_report, revoke_training, submit, summary,
@@ -111,3 +114,33 @@ def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:
     with database(tmp_path/"practice.sqlite3") as conn:
         case, = stored(conn)
         assert summary(history(conn,case))["completed"] == 1
+
+
+def test_reopen_restored_pair_with_missing_or_wrong_audio(tmp_path: Path) -> None:
+    entry = tmp_path/"app.py"
+    copyfile(Path(__file__).resolve().parents[1]/"app.py",entry)
+    original = tmp_path/"old.db"
+    with database(original) as conn:
+        case = examples(conn)[0]
+        case.update(provenance="self-produced",reflection="Nghe chưa rõ khi giảm mức.")
+        case["revision"].update(choice="Chưa nghe rõ khác biệt",loop_s=[1.,2.])
+        save_case(conn,case)
+        submit(conn,case,"a",NOTE,None,0)
+        target = sqlite3.connect(tmp_path/"practice.sqlite3")
+        try:
+            conn.backup(target)
+        finally:
+            target.close()
+    with database(tmp_path/"practice.sqlite3") as restored:
+        assert history(restored,case)["a"][0]["note"] == NOTE
+    _,a,b,_ = example("arrangement")
+    app = AppTest.from_file(str(entry),default_timeout=30).run()
+    app.radio(key="page").set_value("Lịch sử dự án").run()
+    assert any(case["reflection"] == element.value for element in app.text)
+    assert any("Nghe lại đúng đoạn" in element.value for element in app.text)
+    with patch("streamlit.file_uploader",side_effect=[BytesIO(b),BytesIO(a)]):
+        app.run()
+        assert len(app.warning) == 2 and not app.get("iframe")
+    with patch("streamlit.file_uploader",side_effect=[BytesIO(a),BytesIO(b)]):
+        app.run()
+        assert app.get("iframe") and not app.exception
