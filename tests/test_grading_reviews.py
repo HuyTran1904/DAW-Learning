@@ -9,7 +9,7 @@ from coach.grade_cases import save_case, stored, training_rows
 from coach.grading_examples import examples
 from coach.grading_reviews import (
     CRITERIA, DECISIONS, LABELS, RATINGS, bundle, history, import_bundle,
-    revoke_training, submit, summary,
+    pilot_report, revoke_training, submit, summary,
 )
 from coach.history import database
 from coach.settings_ui import erase_library
@@ -36,6 +36,10 @@ def test_independent_notes_and_roundtrip(tmp_path: Path) -> None:
         records = history(conn,case)
         assert summary(records)["agreement"] == "Có bất đồng"
         assert summary(records)["completed"] == 2
+        totals, details = pilot_report(conn,stored(conn))
+        assert totals[0]["Phiếu"] == 2 and totals[0]["Ca bất đồng"] == 1
+        assert totals[0]["Bắt lỗi oan trên bài đã ổn"] == "0/2"
+        assert details[0]["Giao / hợp"] == pytest.approx(.333)
         with pytest.raises(ValueError):
             submit(conn,case,"b",NOTE,AUDIT,2)
         with pytest.raises(ValueError):
@@ -100,6 +104,10 @@ def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:
     app.text_input[0].set_value("Nam").run()
     assert not any("Đối chiếu với gia sư" in s.value for s in app.subheader)
     assert all(not w.value for w in app.text_area)
+    next(r for r in app.radio if r.label=="Nguồn bài").set_value("Báo cáo pilot").run()
+    assert not app.dataframe
+    app.checkbox[0].check().run()
+    assert len(app.dataframe) == 2 and not app.exception
     with database(tmp_path/"practice.sqlite3") as conn:
         case, = stored(conn)
         assert summary(history(conn,case))["completed"] == 1

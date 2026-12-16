@@ -10,7 +10,7 @@ from .grading_examples import example, examples
 from .grading_library import citation
 from .grading_reviews import (
     CRITERIA, DECISIONS, LABELS, RATINGS, bundle, case_id, history, import_bundle,
-    reviewer_id, revoke_training, submit, summary,
+    pilot_report, reviewer_id, revoke_training, submit, summary,
 )
 from .history import database
 
@@ -129,7 +129,24 @@ def review_panel(conn: sqlite3.Connection) -> None:
             st.success("Đã nhập. Chọn ca trong thư viện để xem lại.")
     demos = demo_cases()
     saved = stored(conn)
-    source = st.radio("Nguồn bài",["Ca mẫu","Ca đã lưu"],horizontal=True)
+    source = st.radio("Nguồn bài",["Ca mẫu","Ca đã lưu","Báo cáo pilot"],horizontal=True)
+    if source == "Báo cáo pilot":
+        st.subheader("Độ phủ và kết quả duyệt")
+        include_demo = st.checkbox("Bao gồm ca tổng hợp")
+        cases = [case for case in saved if include_demo or case["provenance"] != "synthetic"]
+        if not cases:
+            st.info("Chưa có ca phù hợp. Lưu ca từ màn hình chấm bài để bắt đầu.")
+            return
+        totals,details = pilot_report(conn,cases)
+        st.caption("Mỗi mã đóng góp một phiếu mới nhất trên mỗi ca. Tỷ số tính trên các phiếu đã đánh giá tiêu chí. "
+                   "Dấu — nghĩa là chưa có đánh giá. Cột cuối đếm số lần bắt lỗi oan trên các phiếu xác nhận bài đã ổn.")
+        st.dataframe(totals,hide_index=True,use_container_width=True)
+        if details:
+            st.subheader("Tra cứu phiếu")
+            st.caption("Giao / hợp là tỷ lệ thời gian hai đoạn trùng nhau trên tổng vùng được đánh dấu. "
+                       "Ô trống nghĩa là thiếu ít nhất một mốc. Dùng dự án và take để mở lại ở Ca đã lưu.")
+            st.dataframe(details,hide_index=True,use_container_width=True)
+        return
     demo = source == "Ca mẫu"
     if demo:
         case = st.selectbox("Bài luyện",demos,format_func=lambda c:DEMO_NAMES[c["skill"]])

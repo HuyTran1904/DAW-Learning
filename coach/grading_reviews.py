@@ -93,6 +93,53 @@ def summary(records: dict[str,list[dict]]) -> dict:
             "ratings":{k:dict(Counter(r["audit"]["ratings"][k] for r in latest)) for k in CRITERIA}}
 
 
+def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict],list[dict]]:
+    """Count the latest completed audit per reviewer and take, including abstentions."""
+    groups: dict[tuple,dict] = {}
+    details = []
+    for case in cases:
+        inputs = " + ".join(sorted(case.get("input_types",case["inputs"])))
+        key = (case["provenance"],case["skill"],inputs)
+        group = groups.setdefault(key,{"works":set(),"cases":0,"disputed":0,"votes":0,
+                                       "rated":Counter(),"passed":Counter()})
+        group["works"].add(case["original_work"].strip().casefold())
+        group["cases"] += 1
+        records = history(conn,case)
+        group["disputed"] += int(summary(records)["agreement"] == "Có bất đồng")
+        for name, entries in records.items():
+            latest = entries[-1]
+            audit = latest["audit"]
+            if not audit:
+                continue
+            note = latest["note"]
+            group["votes"] += 1
+            for field,rating in audit["ratings"].items():
+                if rating == RATINGS[2]:
+                    continue
+                group["passed"][field] += int(rating == RATINGS[0])
+                group["rated"][field] += 1
+            if note["label"] == LABELS[0] and audit["ratings"]["restraint"] != RATINGS[2]:
+                group["rated"]["false_alarm"] += 1
+                group["passed"]["false_alarm"] += int(audit["ratings"]["restraint"] == RATINGS[1])
+            human, machine = note["window_s"],case["grade"]["window_s"]
+            overlap = None
+            if human and machine:
+                intersection = max(0.,min(human[1],machine[1])-max(human[0],machine[0]))
+                overlap = round(intersection/(max(human[1],machine[1])-min(human[0],machine[0])),3)
+            details.append({"Dự án":case["project"],"Take":case["take"],"Mã":name,"Nhãn":note["label"],
+                            "Kết luận":audit["decision"],"Lý do":audit["reason"],"Giao / hợp":overlap,
+                            **{CRITERIA[k]:v for k,v in audit["ratings"].items()}})
+    totals = []
+    for (origin,skill,inputs),group in sorted(groups.items()):
+        ratios = {}
+        for field,title in {**CRITERIA,"false_alarm":"Bắt lỗi oan trên bài đã ổn"}.items():
+            rated = group["rated"][field]
+            ratios[title] = f"{group['passed'][field]}/{rated}" if rated else "—"
+        totals.append({"Nguồn":origin,"Kỹ năng":skill,"Đầu vào":inputs,"Bài gốc":len(group["works"]),
+                       "Ca":group["cases"],"Phiếu":group["votes"],"Ca bất đồng":group["disputed"],**ratios})
+    return totals,details
+
+
 def _merge(conn: sqlite3.Connection, case: dict, incoming: dict[str,list[dict]]) -> None:
     """Append a compatible history, rejecting divergent versions without partial writes."""
     validate([case])
