@@ -2,6 +2,7 @@ from io import BytesIO
 from pathlib import Path
 import sqlite3
 
+import pandas as pd
 import streamlit as st
 import soundfile as sf
 from streamlit.components.v1 import html
@@ -16,10 +17,60 @@ from .history import database, snapshot
 from .reference import matching_gains
 from .preferences import model_name
 from .tutor import LocalOllama
+from .time_views import waveform
 
 
 def read_upload(file: UploadedFile) -> Report:
     return analyze(file.getvalue())
+
+
+def mark_sections(report: Report, identity: str) -> tuple[float, ...]:
+    duration = len(report.samples) / report.rate
+    keys = [f"marker-{identity}-{i}" for i in range(4)]
+    st.caption("Kéo trên dạng sóng rồi gán vùng cho verse hoặc chorus. Bạn cũng có thể nhập giây bên dưới.")
+    chart = {
+        "mark":{"type":"area","color":"#52d9ae","opacity":.8}, "height":120,
+        "params":[{"name":"region","select":{"type":"interval","encodings":["x"],"zoom":False,
+                                             "mark":{"fill":"#bc9aff","fillOpacity":.45}}}],
+        "encoding":{
+            "x":{"field":"start","type":"quantitative","title":"Giây","scale":{"domain":[0,duration],"nice":False}},
+            "y":{"field":"low","type":"quantitative","title":"FS"},
+            "y2":{"field":"high"},
+        },
+    }
+    event = st.vega_lite_chart(pd.DataFrame(waveform(report,0.,duration)),chart,
+                               key="mark-"+identity,use_container_width=True,on_select="rerun")
+    selection = event.selection.get("region",{}).get("start",[])
+    if len(selection) == 2:
+        start,end = sorted(max(0.,min(duration,t)) for t in selection)
+        st.caption(f"Đang chọn {start:.3f}–{end:.3f} s")
+        for i,(column,name) in enumerate(zip(st.columns(2),("verse","chorus"))):
+            if column.button("Gán cho "+name):
+                st.session_state[keys[2*i]] = start
+                st.session_state[keys[2*i+1]] = end
+    values = []
+    for i,label in enumerate(("Verse bắt đầu (s)","Verse kết thúc (s)","Chorus bắt đầu (s)","Chorus kết thúc (s)")):
+        if i % 2 == 0:
+            columns = st.columns(2)
+        values.append(columns[i%2].number_input(label,min_value=0.,step=.01,format="%.3f",key=keys[i]))
+    return tuple(values)
+
+
+def comparison(a: Report, b: Report, window: list[float] | None, key: str) -> list[float] | None:
+    common = min(len(r.samples)/r.rate for r in (a,b))
+    if window and window[1] > common:
+        st.warning("B thiếu một phần đoạn được đánh dấu. Xuất lại B cùng vùng Playlist để so đoạn này.")
+        return None
+    start,stop = window or (0.,common)
+    end = min(start+8,stop)
+    if stop-start > 8:
+        start = st.slider("Đầu vòng lặp 8 giây (s)",start,stop-8,start,step=.01,key="loop-"+key)
+        end = min(stop,start+8)
+    gains = matching_gains(a,b)
+    html(loop_html(a,b,start,gains or (0.,0.),end=end),height=95)
+    level = "Đã cân loudness" if gains else "Chưa đo đủ LUFS để cân mức"
+    st.caption(f"{level} · {start:.3f}–{end:.3f} s")
+    return [start,end]
 
 
 def grading_page(path: Path) -> None:
@@ -32,6 +83,11 @@ def grading_page(path: Path) -> None:
                 n = st.selectbox("Dự án và take", range(len(history)), format_func=lambda i: history[i]["project"]+" · "+history[i]["take"])
                 previous = history[n]
                 st.write(previous["grade"]["priority"])
+                if previous["revision"]:
+                    st.text(previous["revision"].get("choice") or "Chưa ghi lựa chọn")
+                if previous["reflection"]:
+                    st.text(previous["reflection"])
+                st.text(previous["grade"]["next_exercise"])
                 st.download_button("Xuất ca đã lưu", line(previous)+"\n", "ca-da-luu.jsonl")
             else:
                 st.caption("Chưa lưu ca chấm nào.")
@@ -58,12 +114,14 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
     st.audio(a.getvalue(),format="audio/wav")
     task = Exercise(skill,tags,goal,stage,market,language)
     assets = {"mix": digest(a.getvalue())}
-    if skill == "arrangement" and st.checkbox("Tôi đã đánh dấu verse và chorus"):
-        task.sections = tuple(st.number_input(label, min_value=0.,step=.1,value=0.) for label in
-                              ("Verse bắt đầu (s)","Verse kết thúc (s)","Chorus bắt đầu (s)","Chorus kết thúc (s)"))
+    if skill == "arrangement" and st.checkbox("Tôi đã đánh dấu verse và chorus",key="sections-"+assets["mix"]):
+        task.sections = mark_sections(report,assets["mix"])
+        if not task.sections[1] or not task.sections[3]:
+            st.info("Đặt mốc cho cả verse và chorus để đối chiếu hai đoạn.")
+            return
     if skill == "pocket":
-        task.bpm = st.number_input("BPM",min_value=20.,max_value=400.,value=None)
-        task.origin = st.number_input("Vị trí một phách đã biết (s)",min_value=0.,value=None)
+        task.bpm = st.number_input("BPM",min_value=20.,max_value=400.,value=None,key="bpm-"+assets["mix"])
+        task.origin = st.number_input("Vị trí một phách đã biết (s)",min_value=0.,value=None,key="origin-"+assets["mix"])
     if skill != "arrangement":
         names = {"pulse":"Bè chơi theo phách đen"} if skill == "pocket" else {"kick":"Kick","808":"808"}
         for role,label in names.items():
@@ -72,7 +130,8 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
                 task.stems[role] = read_upload(f)
                 assets[role] = digest(f.getvalue())
         task.aligned = st.checkbox("Các stem xuất cùng vùng Playlist với mix A" +
-                                   (" và bè chơi theo phách đen" if skill == "pocket" else ""))
+                                   (" và bè chơi theo phách đen" if skill == "pocket" else ""),
+                                   key="stem-align-"+digest(str(assets).encode()))
     with st.spinner("Đang đối chiếu số đo và tài liệu…"):
         ensure_index(conn)
         result = grade(conn,report,task)
@@ -116,22 +175,25 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
     if b:
         second = read_upload(b)
         st.audio(b.getvalue(),format="audio/wav")
-        aligned = st.checkbox("A và B cùng mốc bắt đầu")
-        start = window[0] if window else 0.
-        if aligned and start < min(len(r.samples)/r.rate for r in (report,second)):
-            gains = matching_gains(report,second)
-            html(loop_html(report,second,start,gains or (0.,0.)),height=95)
-            st.caption("Vòng lặp A/B đã cân loudness." if gains else "Chưa đo đủ LUFS để cân mức vòng lặp.")
-        revision = dict(sha256=digest(b.getvalue()),measurements=snapshot(second),aligned=aligned)
+        b_id = digest(b.getvalue())
+        pair = digest(str((assets,b_id,skill,task.sections,task.origin,task.bpm,task.aligned)).encode())
+        aligned = st.checkbox("A và B cùng mốc bắt đầu",key="align-"+pair)
+        loop = comparison(report,second,window,pair) if aligned else None
+        revision = dict(sha256=b_id,measurements=snapshot(second),aligned=aligned,loop_s=loop)
         if aligned and task.skill == "arrangement" and task.sections:
-            if task.sections[-1] <= len(second.samples)/second.rate and st.checkbox("B giữ nguyên các mốc verse và chorus"):
+            if task.sections[-1] <= len(second.samples)/second.rate and st.checkbox("B giữ nguyên các mốc verse và chorus",key="same-"+pair):
                 other = grade(conn,second,task)["measurements"]
                 revision["section_rms"] = {part:other[part] for part in ("verse_rms","chorus_rms")}
                 st.bar_chart({"A":[result["measurements"][k] for k in revision["section_rms"]],
                               "B":list(revision["section_rms"].values()),"Đoạn":["Verse","Chorus"]},
                              x="Đoạn",y=["A","B"],stack=False,color=["#52d9ae","#b7a2f7"],
                              y_label="RMS (FS)")
-        reflection = st.text_area("Sau khi nghe A/B, bạn chọn bản nào và vì sao?")
+        revision["choice"] = st.radio("Sau khi nghe A/B",["Giữ A","Chọn B","Chưa nghe rõ khác biệt"],
+                                      index=None,horizontal=True,key="choice-"+pair)
+        reflection = st.text_area("Vì sao bạn chọn như vậy?",key="reason-"+pair)
+        if revision["choice"] and not reflection.strip():
+            st.info("Ghi lý do để lưu lựa chọn cùng lượt nghe.")
+            return
     with st.expander("Lưu và xuất ca chấm",expanded=True):
         project = st.text_input("Dự án")
         work = st.text_input("Bài gốc",help="Dùng cùng ID cho mọi take, stem và remix của bài.")

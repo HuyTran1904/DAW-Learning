@@ -182,6 +182,32 @@ async function main() {
     });
     if(review.project!=='Smoke project' || !review.revision?.sha256 || !review.grade.sources.length)throw Error('Invalid downloaded case');
     console.log('Grading passed on desktop and at 390px, including Tab navigation and JSONL download.');
+    await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.includes('Tôi đã đánh dấu verse')).click()");
+    const canvas = "document.querySelector('canvas.marks, .vega-embed canvas, .vega-embed svg.marks')";
+    await until(()=>evaluate("document.body.innerText.includes('Chorus bắt đầu')"));
+    await until(()=>evaluate(canvas+"?.width>0"));
+    async function markSection(start, end, section) {
+      await evaluate(canvas+".scrollIntoView({block:'center',behavior:'instant'})");
+      await delay(450);
+      const box=await evaluate(canvas+".getBoundingClientRect().toJSON()");
+      const y=box.y+box.height*.32;
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x+box.width*start,y});
+      await send('Input.dispatchMouseEvent',{type:'mousePressed',x:box.x+box.width*start,y,button:'left',buttons:1,clickCount:1});
+      for(let i=1;i<=8;i++){
+        await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x+box.width*(start+(end-start)*i/8),y,button:'left',buttons:1});
+        await delay(30);
+      }
+      await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:box.x+box.width*end,y,button:'left',clickCount:1});
+      const assign="Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Gán cho "+section+"'))";
+      await delay(600);
+      await until(()=>evaluate("Boolean("+assign+")"),4000);
+      await evaluate(assign+".click()");
+    }
+    await markSection(.25,.45,'verse');
+    await until(()=>evaluate("Number(document.querySelector('input[aria-label=\"Verse kết thúc (s)\"]')?.value)>0"));
+    await markSection(.62,.82,'chorus');
+    await until(()=>evaluate("document.body.innerText.includes('Verse có RMS')"));
+    console.log('Assigned verse and chorus by dragging the waveform at 390px.');
     await send('Emulation.clearDeviceMetricsOverride');
     await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Duyệt nhận xét').click()");
     await until(()=>evaluate("document.body.innerText.includes('Mã người duyệt') && document.querySelector('audio')?.readyState>=2"));

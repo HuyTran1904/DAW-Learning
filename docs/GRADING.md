@@ -1,5 +1,9 @@
 # Chấm bài trên máy
 
+## M2 · Chọn đoạn và so A/B
+
+Đánh dấu verse và chorus bằng cách kéo trên dạng sóng rồi nhấn nút gán vùng tương ứng, hoặc nhập thời gian theo giây. Sau khi nạp B, chỉ xác nhận cùng mốc đầu nếu hai take đã căn. Vòng lặp dùng vùng có bằng chứng. Với vùng dài hơn 8 giây, kéo thanh trượt để chọn phần cần nghe. Nếu B bị cắt mất phần cuối của vùng, xuất lại cùng vùng Playlist. Lựa chọn giữ A, chọn B hoặc chưa nghe rõ khác biệt đi kèm lý do được lưu với ca và hiển thị lại trong lịch sử. Đổi file, mốc hoặc grid sẽ yêu cầu xác nhận lại cặp so sánh.
+
 ## M1 · Duyệt độc lập
 
 Trong **Duyệt nhận xét**, chọn một trong ba ca mẫu có WAV và stem được tạo tại chỗ, hoặc chọn ca đã lưu rồi nạp đúng WAV gốc của từng bè. Ứng dụng so SHA-256 với lần chấm. Mỗi người dùng một mã riêng. Mã này giúp tách phiếu trên máy dùng chung và không xác thực danh tính. Khi cần nghe độc lập, tránh mở lịch sử gia sư trước khi ghi phiếu.

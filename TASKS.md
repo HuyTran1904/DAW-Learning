@@ -1,5 +1,7 @@
 # Milestones
 
+- 2026-12-16 · M2 đã chạy bằng Edge. Kéo waveform và gán hai đoạn ở 390 px, Tab trong trình phát, phát A/B và tải JSONL. 81 test đạt, 1 cảnh báo Altair. Vòng lặp theo vùng bằng chứng, tối đa 8 s, lưu lựa chọn và lý do. Baseline 22 nguồn, 7 ca tổng hợp nháp, 0 bài thật đã duyệt. Còn buổi thử với người mới dùng FL Studio và thu bài thật M3.
+
 - 2026-12-16 · M1 đã triển khai [Duyệt nhận xét](docs/GRADING.md). Kiểm tra hai mã duyệt độc lập, bất đồng, lịch sử, xung đột, thu hồi quyền và nhập lại JSONL trong DB tạm. 80 test Windows đạt, 1 cảnh báo Altair. Edge đã phát ca mẫu khi gợi ý còn ẩn. 22 nguồn, 7 ca tổng hợp nháp và 0 ca bài thật có người duyệt. Cần người nghe thật để đánh giá lời khuyên. M2 tiếp theo là waveform, vòng lặp và lựa chọn A/B.
 
 - 2026-12-16 · M0 hoàn tất trên snapshot sạch 127b18a. 77 test đạt, 1 cảnh báo Altair. 22 nguồn và 7 ca tổng hợp nháp, SHA-256 JSONL khớp lần nghiệm thu trước. [Ma trận thu bài](docs/GRADING.md) ghi 0/12 bài thật được duyệt. M1 tiếp tục với phiếu nghe độc lập và kiểm tra nhập lại.

@@ -1,19 +1,36 @@
 from copy import deepcopy
+import base64
+import json
 from io import BytesIO
 from pathlib import Path
 from shutil import copyfile
 from unittest.mock import patch
 
 import pytest
+import soundfile as sf
 from streamlit.testing.v1 import AppTest
 
 from coach.audio import analyze
+from coach.ab_player import loop_html
 from coach.grade_cases import digest, make_case, partition, save_case, stored, training_rows, validate
 from coach.grading import grade
 from coach.grading_library import CATALOG, citation, index, retrieve
 from coach.history import database
 
 from coach.grading_examples import example, examples
+
+
+def test_ab_stops_at_marked_end() -> None:
+    _, a, b, _ = example("lowend")
+    first,second = analyze(a),analyze(b)
+    player = loop_html(first,second,.5,(0.,0.),end=1.)
+    clips = json.loads(player.split("const clips = ")[1].split(";")[0])
+    for clip in clips:
+        with sf.SoundFile(BytesIO(base64.b64decode(clip))) as media:
+            assert media.frames == media.samplerate//2
+    with pytest.raises(ValueError):
+        loop_html(first,second,1.,(0.,0.),end=2.1)
+
 
 
 def test_synthetic_holdout(tmp_path: Path) -> None:
@@ -49,6 +66,8 @@ def test_end_to_end(tmp_path: Path, skill: str) -> None:
             widget.set_value(value)
         app.run()
         app.checkbox[-1].check().run()
+        next(w for w in app.radio if w.label=="Sau khi nghe A/B").set_value("Giữ A")
+        app.text_area[-1].set_value("A gần mục tiêu hơn")
         if skill == "arrangement":
             next(w for w in app.checkbox if w.label=="B giữ nguyên các mốc verse và chorus").check()
         for label,value in [("Dự án","project"),("Bài gốc",skill),("Tên lượt so sánh","01")]:
@@ -63,6 +82,8 @@ def test_end_to_end(tmp_path: Path, skill: str) -> None:
         result = case["grade"]
         m = result["measurements"]
         assert case["revision"]["sha256"] == digest(b)
+        assert case["revision"]["choice"] == "Giữ A" and case["reflection"] == "A gần mục tiêu hơn"
+        assert case["revision"]["loop_s"] == result["window_s"]
         assert all(s["skill"]==skill and "#" in citation(s) for s in result["sources"])
         assert result["action"] and result["check"] and result["limitation"]
         if skill == "arrangement":
