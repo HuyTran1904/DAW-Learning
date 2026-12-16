@@ -12,7 +12,7 @@ from .ab_player import loop_html
 from .audio import analyze, Report
 from .grade_cases import digest, line, make_case, save_case, stored, validate
 from .grading import Exercise, GENRES, RUBRICS, grade
-from .grading_library import citation, ensure_index
+from .grading_library import citation, ensure_index, retrieve
 from .history import database, snapshot
 from .reference import matching_gains
 from .preferences import model_name
@@ -77,6 +77,16 @@ def grading_page(path: Path) -> None:
     st.title("Chấm bài sản xuất")
     st.caption("Gia sư dùng số đo trên máy và ghi chú có nguồn. Bạn quyết định lựa chọn âm nhạc sau khi nghe.")
     with database(path) as conn:
+        ensure_index(conn)
+        with st.expander("Tra cứu tài liệu trên máy"):
+            query = st.text_input("Tìm nguyên tắc hoặc thao tác",max_chars=300,placeholder="Ví dụ · đuôi bass")
+            if query.strip():
+                hits = retrieve(conn,query,limit=3)
+                if not hits:
+                    st.info("Chưa tìm thấy mục phù hợp. Thử tên thao tác hoặc kỹ năng.")
+                for source in hits:
+                    st.text(source["note"])
+                    st.link_button(source["author"]+" · "+source["section"],citation(source))
         with st.expander("Ca đã lưu trên máy"):
             history = stored(conn)
             if history:
@@ -133,7 +143,6 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
                                    (" và bè chơi theo phách đen" if skill == "pocket" else ""),
                                    key="stem-align-"+digest(str(assets).encode()))
     with st.spinner("Đang đối chiếu số đo và tài liệu…"):
-        ensure_index(conn)
         result = grade(conn,report,task)
     st.subheader("Điểm nên giữ")
     st.write(result["keep"])

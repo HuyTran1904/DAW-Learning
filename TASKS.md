@@ -1,5 +1,7 @@
 # Milestones
 
+- 2026-12-16 · M4 đã sửa tìm tiếng Việt có dấu và không dấu, thêm ô tra cứu trực tiếp trong Chấm bài sản xuất. Trong 8 câu hồi quy tự soạn, số lần tài liệu đích xuất hiện ở top 3 tăng từ 2 lên 8. Một câu ngoài chủ đề đã trả danh sách trống. Đây là bộ dùng để phát triển. Chờ tập câu hỏi độc lập của người học và chấm nguồn theo ngữ cảnh. 82 test đạt, 1 cảnh báo Altair, 22 nguồn và 7 ca tổng hợp nháp, 0 ca người duyệt.
+
 - 2026-12-16 · M3 có báo cáo tại Duyệt nhận xét → Báo cáo pilot. Lọc riêng fixture, đếm bài gốc, phiếu mới nhất, bất đồng, năm tiêu chí, bắt lỗi oan và mức giao vùng nghe. Đã kiểm tra bằng dữ liệu tạm, 81 test đạt, 1 cảnh báo Altair. 22 nguồn, 7 ca tổng hợp nháp. Thư viện hiện có 0 ca đã lưu, 0 bài thật được duyệt. Phần nghiệm thu M3 chờ audio có quyền và producer.
 
 - 2026-12-16 · M2 đã chạy bằng Edge. Kéo waveform và gán hai đoạn ở 390 px, Tab trong trình phát, phát A/B và tải JSONL. 81 test đạt, 1 cảnh báo Altair. Vòng lặp theo vùng bằng chứng, tối đa 8 s, lưu lựa chọn và lý do. Baseline 22 nguồn, 7 ca tổng hợp nháp, 0 bài thật đã duyệt. Còn buổi thử với người mới dùng FL Studio và thu bài thật M3.

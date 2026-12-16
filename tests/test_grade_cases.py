@@ -111,6 +111,18 @@ def test_rebuild_and_rights(tmp_path: Path) -> None:
         assert retrieve(conn,"điệp khúc")
 
 
+def test_vietnamese_retrieval_regressions(tmp_path: Path) -> None:
+    targets = {"điệp khúc nghe vẫn ngang":"pop-contrast", "bass hơi kéo nhịp":"rb-pino",
+               "kick bị chìm":"trap-potila", "diep khuc":"pop-contrast", "sau nhip":"rb-pino",
+               "duoi bass":"trap-splice", "lời hát bị chìm":"rb-earned","độ trễ của bè":"rb-toledo"}
+    with database(tmp_path/"test.db") as conn:
+        index(conn)
+        for query,expected in targets.items():
+            assert expected in [r["id"] for r in retrieve(conn,query,limit=3)]
+        assert not retrieve(conn,"màu sắc của bầu trời")
+        assert [s["id"] for s in retrieve(conn,"đuôi bass")] == [s["id"] for s in retrieve(conn,"duoi bass")]
+
+
 def test_abstention_and_dataset(tmp_path: Path) -> None:
     with database(tmp_path/"test.db") as conn:
         index(conn)

@@ -1,5 +1,11 @@
 # Chấm bài trên máy
 
+## M3 và M4 · Báo cáo và tra cứu
+
+Mở **Duyệt nhận xét → Báo cáo pilot**. Mỗi nhóm đầu vào tính riêng bài gốc và take, một bài có thể góp mặt ở nhiều nhóm. Chỉ phiếu đã đối chiếu mới được tính vào năm tiêu chí. Các câu trả lời chưa thể kiểm tra được loại khỏi mẫu số. Báo cáo dùng đánh giá mới nhất của từng mã, giữ phiên bản cũ trong lịch sử. Bật tùy chọn ca tổng hợp để thử với dữ liệu mẫu.
+
+Trong **Chấm bài sản xuất → Tra cứu tài liệu trên máy**, nhập từ khóa có dấu hoặc không dấu trước khi nộp WAV. Chỉ mục FTS5 v2 chuẩn hóa dấu trước khi mở rộng cụm từ, lọc bớt từ thông dụng và bỏ kết quả chỉ khớp một từ rời trong ghi chú. Xem các ID nguồn đích trong `test_vietnamese_retrieval_regressions`. Chưa có bộ câu hỏi do người học cung cấp và producer đánh giá độc lập.
+
 ## M2 · Chọn đoạn và so A/B
 
 Đánh dấu verse và chorus bằng cách kéo trên dạng sóng rồi nhấn nút gán vùng tương ứng, hoặc nhập thời gian theo giây. Sau khi nạp B, chỉ xác nhận cùng mốc đầu nếu hai take đã căn. Vòng lặp dùng vùng có bằng chứng. Với vùng dài hơn 8 giây, kéo thanh trượt để chọn phần cần nghe. Nếu B bị cắt mất phần cuối của vùng, xuất lại cùng vùng Playlist. Lựa chọn giữ A, chọn B hoặc chưa nghe rõ khác biệt đi kèm lý do được lưu với ca và hiển thị lại trong lịch sử. Đổi file, mốc hoặc grid sẽ yêu cầu xác nhận lại cặp so sánh.

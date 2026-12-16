@@ -10,17 +10,23 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 CATALOG = Path(__file__).with_name("grading_sources.tsv")
-ALIASES = {"điệp khúc": "chorus arrangement", "phối khí": "arrangement", "sau nhịp": "pocket timing",
-           "lệch nhịp": "pocket timing", "trống trầm": "kick bass", "đuôi bass": "808 bass"}
+ALIASES = {"diep khuc": "chorus arrangement", "phoi khi": "arrangement", "sau nhip": "pocket timing",
+           "lech nhip": "pocket timing", "trong tram": "kick bass", "duoi bass": "808 bass",
+           "keo nhip":"pocket timing groove", "loi hat":"vocal", "do tre":"timing",
+           "giong hat":"vocal", "hat be":"backing vocal", "hop am":"chord voicing"}
+COMMON_WORDS = set("cua va cho khi nhu bi van hoi voi co la nghe mot lam nao minh toi trong the de o cac nay".split())
 
 
 def words(value: str) -> set[str]:
-    value = value.casefold()
+    value = unicodedata.normalize("NFKD", value.casefold().replace("đ","d"))
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    tokens = re.findall(r"[a-z0-9]+", value)
+    phrase_text = " " + " ".join(tokens) + " "
+    terms = set(tokens)
     for phrase, equivalent in ALIASES.items():
-        if phrase in value:
-            value += " " + equivalent
-    value = unicodedata.normalize("NFKD", value.replace("đ", "d"))
-    return set(re.findall(r"[a-z0-9]+", value))
+        if " " + phrase + " " in phrase_text:
+            terms.update(equivalent.split())
+    return terms - COMMON_WORDS
 
 
 def index(conn: sqlite3.Connection, catalog: Path = CATALOG) -> None:
@@ -59,7 +65,7 @@ def index(conn: sqlite3.Connection, catalog: Path = CATALOG) -> None:
 
 
 def fingerprint(catalog: Path) -> str:
-    return "fts5-v1-" + hashlib.sha256(catalog.read_bytes()).hexdigest()
+    return "fts5-v2-" + hashlib.sha256(catalog.read_bytes()).hexdigest()
 
 
 def ensure_index(conn: sqlite3.Connection) -> None:
@@ -70,7 +76,7 @@ def ensure_index(conn: sqlite3.Connection) -> None:
 
 
 def retrieve(conn: sqlite3.Connection, query: str, skill: str | None = None, limit: int = 2) -> list[dict]:
-    query_words = words(query)
+    query_words = words(query[:1000])
     if not query_words:
         return []
     expression = " OR ".join(f'"{term}"' for term in sorted(query_words))
@@ -80,9 +86,10 @@ def retrieve(conn: sqlite3.Connection, query: str, skill: str | None = None, lim
     ranked = []
     for (payload,) in rows:
         row = json.loads(payload)
-        score = len(query_words & words(" ".join(row[k] for k in ("title","section","skill","topics","genres","note"))))
-        if score:
-            ranked.append((score, row))
+        metadata = words(" ".join(row[k] for k in ("title","section","skill","topics","genres")))
+        matches = query_words & (metadata | words(row["note"]))
+        if matches & metadata or len(matches) >= 2:
+            ranked.append((len(matches), row))
     ranked.sort(key=lambda item: -item[0])
     ordered = [row for _, row in ranked]
     authors = set()
