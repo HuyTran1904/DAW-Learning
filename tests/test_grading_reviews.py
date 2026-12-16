@@ -1,0 +1,105 @@
+from copy import deepcopy
+from pathlib import Path
+from shutil import copyfile
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from coach.grade_cases import save_case, stored, training_rows
+from coach.grading_examples import examples
+from coach.grading_reviews import (
+    CRITERIA, DECISIONS, LABELS, RATINGS, bundle, history, import_bundle,
+    revoke_training, submit, summary,
+)
+from coach.history import database
+from coach.settings_ui import erase_library
+
+NOTE = dict(label=LABELS[0],window_s=[.5,1.5],evidence="Hai đoạn khác mức",
+            limitation="Cần nghe cùng lời",check="Loop lại ở mức nghe tương đương.")
+AUDIT = dict(decision=DECISIONS[0],reason="Có đoạn đối chiếu",alternative="",
+             ratings={k:RATINGS[0] for k in CRITERIA})
+
+
+def test_independent_notes_and_roundtrip(tmp_path: Path) -> None:
+    path = tmp_path/"old.sqlite3"
+    with database(path) as conn:
+        case = examples(conn)[0]
+        save_case(conn,case)
+        submit(conn,case,"A",NOTE,None,0)
+        submit(conn,case," a ",NOTE,None,0)
+        submit(conn,case,"a",NOTE,AUDIT,1)
+        submit(conn,case,"b",NOTE,None,0)
+        submit(conn,case,"b",NOTE,AUDIT,1)
+        assert summary(history(conn,case))["agreement"] == "Cùng nhãn và kết luận"
+        changed = dict(AUDIT,decision=DECISIONS[1],alternative="Giữ chorus tối giản")
+        submit(conn,case,"b",NOTE,changed,2)
+        records = history(conn,case)
+        assert summary(records)["agreement"] == "Có bất đồng"
+        assert summary(records)["completed"] == 2
+        with pytest.raises(ValueError):
+            submit(conn,case,"b",NOTE,AUDIT,2)
+        with pytest.raises(ValueError):
+            submit(conn,case,"b",dict(NOTE,evidence="Sửa sau khi thấy đáp án"),AUDIT,3)
+        assert stored(conn) == [case] and case["review"] == "draft"
+        payload = bundle(case,records).encode()
+    with database(tmp_path/"new.sqlite3") as conn:
+        import_bundle(conn,payload)
+        import_bundle(conn,payload)
+        assert stored(conn) == [case]
+        assert history(conn,case) == records
+        assert bundle(case,history(conn,case)).encode() == payload
+        conflict = deepcopy(records)
+        conflict["a"][1]["audit"]["reason"] = "Có sửa"
+        with pytest.raises(ValueError):
+            import_bundle(conn,bundle(case,conflict).encode())
+        assert history(conn,case) == records
+    erase_library(path)
+    with database(path) as conn:
+        assert not history(conn,case) and not stored(conn)
+
+
+def test_atomic_rejection_and_training_withdrawal(tmp_path: Path) -> None:
+    with database(tmp_path/"db") as conn:
+        case = examples(conn)[0]
+        for window in ([1.,1.],[0.,3.],[-.1,.1],[float("nan"),1.]):
+            with pytest.raises(ValueError):
+                submit(conn,case,"x",dict(NOTE,window_s=window),None,0)
+        assert not stored(conn)
+        row = {"saved":"2026-12-16T12:00:00+00:00","note":NOTE,"audit":None}
+        with pytest.raises(ValueError):
+            import_bundle(conn,bundle(case,{"a":[row],"b":[None]}).encode())
+        assert not stored(conn)
+        permitted = dict(case,rights="training-authorized",rights_basis="Test fixture",
+                         review="approved",reviewers=["test"])
+        save_case(conn,permitted)
+        assert len(list(training_rows(stored(conn),"test"))) == 1
+        revoke_training(conn,permitted)
+        with pytest.raises(ValueError):
+            import_bundle(conn,bundle(permitted,{"x":[row]}).encode())
+        assert not list(training_rows(stored(conn),"test"))
+
+
+def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:
+    entry = tmp_path/"app.py"
+    copyfile(Path(__file__).resolve().parents[1]/"app.py",entry)
+    app = AppTest.from_file(str(entry),default_timeout=25).run()
+    app.radio(key="page").set_value("Duyệt nhận xét").run()
+    app.text_input[0].set_value("Thu").run()
+    assert not app.exception and not app.error
+    assert not any("Đối chiếu với gia sư" in s.value for s in app.subheader)
+    for widget,value in zip(app.text_area,[NOTE["evidence"],NOTE["limitation"],NOTE["check"]]):
+        widget.set_value(value)
+    app.selectbox[-1].set_value(LABELS[0])
+    next(b for b in app.button if b.label=="Lưu phiếu nghe").click().run()
+    assert any("Đối chiếu với gia sư" in s.value for s in app.subheader)
+    app.selectbox[-1].set_value(DECISIONS[0])
+    app.text_area[0].set_value("Đúng mục tiêu")
+    next(b for b in app.button if b.label=="Lưu đối chiếu").click().run()
+    assert not app.exception and not app.error
+    assert app.get("download_button")
+    app.text_input[0].set_value("Nam").run()
+    assert not any("Đối chiếu với gia sư" in s.value for s in app.subheader)
+    assert all(not w.value for w in app.text_area)
+    with database(tmp_path/"practice.sqlite3") as conn:
+        case, = stored(conn)
+        assert summary(history(conn,case))["completed"] == 1

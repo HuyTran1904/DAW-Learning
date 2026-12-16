@@ -1,5 +1,15 @@
 # Chấm bài trên máy
 
+## M1 · Duyệt độc lập
+
+Trong **Duyệt nhận xét**, chọn một trong ba ca mẫu có WAV và stem được tạo tại chỗ, hoặc chọn ca đã lưu rồi nạp đúng WAV gốc của từng bè. Ứng dụng so SHA-256 với lần chấm. Mỗi người dùng một mã riêng. Mã này giúp tách phiếu trên máy dùng chung và không xác thực danh tính. Khi cần nghe độc lập, tránh mở lịch sử gia sư trước khi ghi phiếu.
+
+1. Nghe A theo mục tiêu, chọn nhãn và nhập đoạn nghe nếu định vị được. Ghi bằng chứng, giới hạn và cách kiểm tra trong FL Studio. Lưu phiếu để mở nhận xét máy.
+2. Đọc nguồn và đối chiếu năm tiêu chí. Chọn kết luận, ghi lý do và phương án khác nếu có. Các lần sửa tạo phiên bản mới. Phiếu nghe ban đầu được giữ nguyên. Tổng hợp so nhãn và kết luận mới nhất của từng mã đã hoàn tất, hiển thị riêng phân bố từng tiêu chí.
+3. Nút **Xuất ca và phiếu duyệt** tạo gói JSONL một ca nháp local, gồm lịch sử các mã, dấu vân tay tệp và quyền. Chọn **Nhập phiếu từ máy khác** để ghép các lịch sử tương thích. Nếu cùng mã có hai phiên bản mâu thuẫn, toàn bộ lần nhập bị hủy. Gói này khác JSONL dùng cho lệnh train. Người phụ trách cần duyệt nhãn cuối và đối chiếu quyền trước khi xuất dữ liệu huấn luyện. Thu hồi quyền trên máy chỉ ảnh hưởng các lần xuất tiếp theo từ thư viện đó.
+
+Ca tổng hợp được ghi vào thư viện khi lưu phiếu đầu tiên. Khi xóa thư viện trong cài đặt, các phiếu và ca chấm được xóa cùng nhau.
+
 ## M0 · Mốc đối chiếu ngày 16/12/2026
 
 Đã giải nén snapshot sạch từ Git `127b18a36eb5eeb53c6914e56e4fd0ad55ef84c7`, chạy 77 test và dựng lại 7 ca từ 4 bài gốc tổng hợp. Trên Windows x64, Python 3.11.9, SQLite 3.45.1 FTS5, Streamlit 1.46.1, NumPy 2.2.6, SciPy 1.15.3 và SoundFile 0.13.1, SHA-256 của JSONL trùng với bản nghiệm thu ngày 14/12. Dùng lệnh dựng fixture bên dưới và `Get-FileHash` để đối chiếu trên cùng môi trường. Khi khác hệ điều hành, đối chiếu thêm mốc nghe, số đo trong sai số của test và ID nguồn vì ký tự xuống dòng hoặc phép tính dấu phẩy động có thể khác.

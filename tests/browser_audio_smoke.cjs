@@ -182,6 +182,18 @@ async function main() {
     });
     if(review.project!=='Smoke project' || !review.revision?.sha256 || !review.grade.sources.length)throw Error('Invalid downloaded case');
     console.log('Grading passed on desktop and at 390px, including Tab navigation and JSONL download.');
+    await send('Emulation.clearDeviceMetricsOverride');
+    await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Duyệt nhận xét').click()");
+    await until(()=>evaluate("document.body.innerText.includes('Mã người duyệt') && document.querySelector('audio')?.readyState>=2"));
+    await evaluate("document.querySelector('input[aria-label=\"Mã người duyệt\"]').focus()");
+    await send('Input.insertText',{text:'browser-fixture'});
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await until(()=>evaluate("document.body.innerText.includes('Lưu phiếu nghe')"));
+    if(await evaluate("document.body.innerText.includes('Đối chiếu với gia sư')"))throw Error('Grade shown before independent note');
+    await evaluate("document.querySelector('audio').play().then(()=>true)");
+    await until(()=>evaluate("document.querySelector('audio')?.currentTime>0.1"));
+    console.log('Independent review opened and played synthetic audio before revealing the grade.');
   } catch (error) {
     if (send) {
       const state=await send('Runtime.evaluate',{expression:"JSON.stringify({text:document.body.innerText.slice(-1800),frames:[...document.querySelectorAll('iframe')].map(f=>[f.title,f.contentDocument?.body?.innerText?.slice(-250)])})",returnByValue:true});
