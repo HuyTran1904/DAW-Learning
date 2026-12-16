@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import streamlit as st
+from .ui.components import render_item_card, render_page_header
 
 from .assessments import review_summary
 from .curriculum import SKILLS
@@ -8,7 +9,7 @@ from .progress import LessonProgress, load_progress
 
 
 def practice_page(path: Path) -> None:
-    st.title("Bài tập và tiến độ kỹ năng")
+    render_page_header("Bài tập và tiến độ kỹ năng", "Xem checklist và bằng chứng thực hành của từng kỹ năng.", "LỘ TRÌNH HỌC TẬP", "learn")
     entries = load_progress(path)
     evidence = review_summary(path)
     stage = st.selectbox("Lọc bài", ["Tất cả","Có thể luyện","Đã có bản đánh giá","Đã xác nhận thành thạo"])
@@ -27,13 +28,17 @@ def practice_page(path: Path) -> None:
     if not rows:
         st.info("Chưa có bài phù hợp bộ lọc này.")
         return
-    st.dataframe(rows, hide_index=True)
+    with render_item_card("practice-progress", "Tiến độ theo kỹ năng"):
+        st.dataframe(rows, hide_index=True)
     titles = {s.title:s for s in SKILLS}
-    selected = st.selectbox("Bài muốn luyện", [r["Kỹ năng"] for r in rows])
-    skill = titles[selected]
-    st.write(skill.assignment)
-    st.caption(skill.assessment)
-    def open_lesson() -> None:
-        st.session_state["selected_skill"] = skill.id
-        st.session_state["page"] = "Cây kỹ năng"
-    st.button("Mở bài và ghi minh chứng", on_click=open_lesson)
+    with render_item_card("practice-lesson"):
+        selected = st.selectbox("Bài muốn luyện", [r["Kỹ năng"] for r in rows])
+        skill = titles[selected]
+        st.write(skill.assignment)
+        st.caption(skill.assessment)
+
+        def open_lesson() -> None:
+            st.session_state["selected_skill"] = skill.id
+            st.session_state["page"] = "Cây kỹ năng"
+
+        st.button("Mở bài và ghi minh chứng", on_click=open_lesson)

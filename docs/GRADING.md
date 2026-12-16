@@ -8,6 +8,15 @@ Chọn **Lịch sử dự án**, chọn dự án và lượt chấm để xem m�
 
 Mở **Duyệt nhận xét → Báo cáo pilot**. Mỗi nhóm đầu vào tính riêng bài gốc và take, một bài có thể góp mặt ở nhiều nhóm. Chỉ phiếu đã đối chiếu mới được tính vào năm tiêu chí. Các câu trả lời chưa thể kiểm tra được loại khỏi mẫu số. Báo cáo dùng đánh giá mới nhất của từng mã, giữ phiên bản cũ trong lịch sử. Bật tùy chọn ca tổng hợp để thử với dữ liệu mẫu.
 
+Để gom nhiều phiếu vào thư viện pilot, chọn các gói JSONL trong **Duyệt nhận xét → Nhập phiếu từ máy khác**. Có thể chạy cùng quy trình bằng lệnh bên dưới. Nếu một gói lỗi hoặc mâu thuẫn với lịch sử, toàn bộ lượt nhập bị hủy. Nhập lại gói cũ giữ nguyên số phiếu. Một ca chỉ được tính là có hai phiếu khi ít nhất hai mã đã hoàn tất đối chiếu trên chính ca đó. Các take của cùng bài chỉ đếm một lần ở cột bài gốc trong từng nhóm.
+
+```powershell
+.\.venv\Scripts\python -m coach.grading_reviews --db .local-grading/pilot.sqlite3 import .local-grading/nguoi-a.jsonl .local-grading/nguoi-b.jsonl
+.\.venv\Scripts\python -m coach.grading_reviews --db .local-grading/pilot.sqlite3 report --out .local-grading/pilot-report.json
+```
+
+Lệnh báo cáo đọc bản chụp SQLite, mặc định lọc ca tổng hợp và chỉ xuất số liệu theo nhóm, không kèm mã người duyệt hoặc ghi chú. Thêm `--include-synthetic` để kiểm tra bằng fixture. Giữ WAV gốc riêng trên máy theo quyền đã thỏa thuận.
+
 Trong **Chấm bài sản xuất → Tra cứu tài liệu trên máy**, nhập từ khóa có dấu hoặc không dấu trước khi nộp WAV. Chỉ mục FTS5 v2 chuẩn hóa dấu trước khi mở rộng cụm từ, lọc bớt từ thông dụng và bỏ kết quả chỉ khớp một từ rời trong ghi chú. Xem các ID nguồn đích trong `test_vietnamese_retrieval_regressions`. Chưa có bộ câu hỏi do người học cung cấp và producer đánh giá độc lập.
 
 ## M2 · Chọn đoạn và so A/B

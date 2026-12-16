@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+body {color:#f1f5f9;font:400 14.5px/1.6 'Be Vietnam Pro','Segoe UI',sans-serif;margin:4px}
+button {font:inherit}
+button {background:#141a26;color:inherit;border:1px solid #384255;border-radius:7px;padding:.6rem 1rem;margin-right:.4rem;cursor:pointer}
+#play {border-color:#2dd4bf}
+button[aria-pressed=true] {background:#173b36;color:#9cf4df}
+#b[aria-pressed=true] {background:#302941;color:#ddc8ff}
+button:focus-visible {outline:2px solid #2dd4bf;outline-offset:2px}

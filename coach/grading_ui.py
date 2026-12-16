@@ -4,6 +4,7 @@ import sqlite3
 
 import pandas as pd
 import streamlit as st
+from .ui.components import card_grid, render_item_card, render_page_header
 import soundfile as sf
 from streamlit.components.v1 import html
 from streamlit.runtime.uploaded_file_manager import UploadedFile
@@ -18,6 +19,7 @@ from .reference import matching_gains
 from .preferences import model_name
 from .tutor import LocalOllama
 from .time_views import waveform
+from .studio_ui import CHART_STYLE
 
 
 def read_upload(file: UploadedFile) -> Report:
@@ -29,6 +31,7 @@ def mark_sections(report: Report, identity: str) -> tuple[float, ...]:
     keys = [f"marker-{identity}-{i}" for i in range(4)]
     st.caption("Kéo trên dạng sóng rồi gán vùng cho verse hoặc chorus. Bạn cũng có thể nhập giây bên dưới.")
     chart = {
+        **CHART_STYLE,
         "mark":{"type":"area","color":"#52d9ae","opacity":.8}, "height":120,
         "params":[{"name":"region","select":{"type":"interval","encodings":["x"],"zoom":False,
                                              "mark":{"fill":"#bc9aff","fillOpacity":.45}}}],
@@ -74,8 +77,7 @@ def comparison(a: Report, b: Report, window: list[float] | None, key: str) -> li
 
 
 def grading_page(path: Path) -> None:
-    st.title("Chấm bài sản xuất")
-    st.caption("Gia sư dùng số đo trên máy và ghi chú có nguồn. Bạn quyết định lựa chọn âm nhạc sau khi nghe.")
+    render_page_header("Chấm bài sản xuất", "Gia sư dùng số đo trên máy và ghi chú có nguồn. Bạn quyết định lựa chọn âm nhạc sau khi nghe.", "SẢN XUẤT & ĐÁNH GIÁ", "produce")
     with database(path) as conn:
         ensure_index(conn)
         with st.expander("Tra cứu tài liệu trên máy"):
@@ -84,21 +86,22 @@ def grading_page(path: Path) -> None:
                 hits = retrieve(conn,query,limit=3)
                 if not hits:
                     st.info("Chưa tìm thấy mục phù hợp. Thử tên thao tác hoặc kỹ năng.")
-                for source in hits:
-                    st.text(source["note"])
-                    st.link_button(source["author"]+" · "+source["section"],citation(source))
+                for column, (index, source) in card_grid(list(enumerate(hits))):
+                    with column, render_item_card(f"source-{index}", description=source["note"]):
+                        st.link_button(source["author"]+" · "+source["section"], citation(source),
+                                       use_container_width=True)
         with st.expander("Ca đã lưu trên máy"):
             history = stored(conn)
             if history:
                 n = st.selectbox("Dự án và take", range(len(history)), format_func=lambda i: history[i]["project"]+" · "+history[i]["take"])
                 previous = history[n]
-                st.write(previous["grade"]["priority"])
-                if previous["revision"]:
-                    st.text(previous["revision"].get("choice") or "Chưa ghi lựa chọn")
-                if previous["reflection"]:
-                    st.text(previous["reflection"])
-                st.text(previous["grade"]["next_exercise"])
-                st.download_button("Xuất ca đã lưu", line(previous)+"\n", "ca-da-luu.jsonl")
+                with render_item_card("stored-grade", "Ưu tiên nghe lại", previous["grade"]["priority"]):
+                    if previous["revision"]:
+                        st.text(previous["revision"].get("choice") or "Chưa ghi lựa chọn")
+                    if previous["reflection"]:
+                        st.text(previous["reflection"])
+                with render_item_card("stored-practice", "Bài luyện tiếp theo", previous["grade"]["next_exercise"]):
+                    st.download_button("Xuất ca đã lưu", line(previous)+"\n", "ca-da-luu.jsonl")
             else:
                 st.caption("Chưa lưu ca chấm nào.")
         try:
@@ -144,26 +147,31 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
                                    key="stem-align-"+digest(str(assets).encode()))
     with st.spinner("Đang đối chiếu số đo và tài liệu…"):
         result = grade(conn,report,task)
-    st.subheader("Điểm nên giữ")
-    st.write(result["keep"])
-    st.subheader("Ưu tiên nghe lại")
-    st.write(result["priority"])
-    st.caption("Mục tiêu · "+goal)
+    keep, priority = st.columns(2, gap="small")
+    with keep:
+        render_item_card("grade-keep", "Điểm nên giữ", result["keep"])
+    with priority, render_item_card("grade-priority", "Ưu tiên nghe lại", result["priority"]):
+        st.caption("Mục tiêu · "+goal)
     window = result["window_s"]
     if window:
         clip = BytesIO()
         first, last = (round(t * report.rate) for t in window)
         sf.write(clip, report.samples[first:max(first+1,last)], report.rate, format="WAV", subtype="FLOAT")
-        st.audio(clip.getvalue(),format="audio/wav")
-        st.caption(f"Đoạn A · {window[0]:.2f}–{window[1]:.2f} s")
-    st.write("**Thử trong FL Studio**",result["action"])
-    st.write("**Kiểm tra bản B**",result["check"])
+        with render_item_card("grade-listen", "Nghe lại đoạn đã chọn"):
+            st.audio(clip.getvalue(),format="audio/wav")
+            st.caption(f"Đoạn A · {window[0]:.2f}–{window[1]:.2f} s")
+    for column, (key, title, description) in card_grid((
+        ("grade-action", "Thử trong FL Studio", result["action"]),
+        ("grade-check", "Kiểm tra bản B", result["check"]),
+    ), 2):
+        with column:
+            render_item_card(key, title, description)
     with st.expander("Bằng chứng, giới hạn và tài liệu"):
         st.write(result["kind"], result["measurements"])
         st.write("**Nhận định cần nghe lại**",result["limitation"])
-        for source in result["sources"]:
-            st.write(source["note"])
-            st.markdown(f"[{source['author']} · {source['title']} · {source['section']}]({citation(source)})")
+        for column, (index, source) in card_grid(list(enumerate(result["sources"])), 2):
+            with column, render_item_card(f"grade-citation-{index}", description=source["note"]):
+                st.markdown(f"[{source['author']} · {source['title']} · {source['section']}]({citation(source)})")
     if model:
         with st.expander("Hỏi gia sư về lượt chấm này"):
             question = st.text_input("Câu hỏi cho Ollama trên máy", max_chars=500)
@@ -218,5 +226,5 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
             st.download_button("Xuất ca đánh giá JSONL",line(case)+"\n","ca-cham.jsonl","application/x-ndjson")
         else:
             st.caption("Nhập dự án, bài gốc và tên lượt để lưu hoặc xuất JSONL.")
-    st.write("**Bài luyện tiếp theo**",result["next_exercise"])
+    render_item_card("next-exercise", "Bài luyện tiếp theo", result["next_exercise"])
 

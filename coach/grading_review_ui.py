@@ -4,12 +4,13 @@ from pathlib import Path
 import sqlite3
 
 import streamlit as st
+from .ui.components import card_grid, render_item_card, render_page_header
 
 from .grade_cases import digest, stored
 from .grading_examples import example, examples
 from .grading_library import citation
 from .grading_reviews import (
-    CRITERIA, DECISIONS, LABELS, RATINGS, bundle, case_id, history, import_bundle,
+    CRITERIA, DECISIONS, LABELS, RATINGS, bundle, case_id, history, import_bundles,
     pilot_report, reviewer_id, revoke_training, submit, summary,
 )
 from .history import database
@@ -79,15 +80,13 @@ def audit_form(conn: sqlite3.Connection, case: dict, name: str, rows: list[dict]
     note = rows[0]["note"]
     st.subheader("Đối chiếu với gia sư",divider="violet")
     left,right = st.columns(2)
-    with left:
-        st.markdown("**Phiếu nghe của bạn**")
+    with left, render_item_card("audit-listener", "Phiếu nghe của bạn"):
         st.text(note["label"])
         if note["window_s"]:
             st.caption("–".join(map(str,note["window_s"]))+" s")
         for field in ("evidence","limitation","check"):
             st.text(note[field])
-    with right:
-        st.markdown("**Gợi ý của gia sư**")
+    with right, render_item_card("audit-tutor", "Gợi ý của gia sư"):
         grade = case["grade"]
         if grade["window_s"]:
             st.caption("–".join(map(str,grade["window_s"]))+" s")
@@ -113,7 +112,7 @@ def audit_form(conn: sqlite3.Connection, case: dict, name: str, rows: list[dict]
 
 
 def review_page(path: Path) -> None:
-    st.title("Duyệt nhận xét")
+    render_page_header("Duyệt nhận xét", "Nghe bản A và ghi phiếu trước khi đối chiếu với gia sư.", "SẢN XUẤT & ĐÁNH GIÁ", "produce")
     with database(path) as conn:
         try:
             review_panel(conn)
@@ -123,10 +122,10 @@ def review_page(path: Path) -> None:
 
 def review_panel(conn: sqlite3.Connection) -> None:
     with st.expander("Nhập phiếu từ máy khác"):
-        file = st.file_uploader("Gói phiếu duyệt JSONL",type=["jsonl"])
-        if file and st.button("Nhập ca và lịch sử duyệt"):
-            import_bundle(conn,file.getvalue())
-            st.success("Đã nhập. Chọn ca trong thư viện để xem lại.")
+        files = st.file_uploader("Gói phiếu duyệt JSONL", type=["jsonl"], accept_multiple_files=True)
+        if files and st.button("Nhập ca và lịch sử duyệt"):
+            count = import_bundles(conn, (file.getvalue() for file in files))
+            st.success(f"Đã xử lý {count} gói. Chọn ca trong thư viện để xem lại.")
     demos = demo_cases()
     saved = stored(conn)
     source = st.radio("Nguồn bài",["Ca mẫu","Ca đã lưu","Báo cáo pilot"],horizontal=True)
@@ -138,14 +137,15 @@ def review_panel(conn: sqlite3.Connection) -> None:
             st.info("Chưa có ca phù hợp. Lưu ca từ màn hình chấm bài để bắt đầu.")
             return
         totals,details = pilot_report(conn,cases)
-        st.caption("Mỗi mã đóng góp một phiếu mới nhất trên mỗi ca. Tỷ số tính trên các phiếu đã đánh giá tiêu chí. "
-                   "Dấu — nghĩa là chưa có đánh giá. Cột cuối đếm số lần bắt lỗi oan trên các phiếu xác nhận bài đã ổn.")
-        st.dataframe(totals,hide_index=True,use_container_width=True)
+        with render_item_card("pilot-totals"):
+            st.caption("Mỗi mã đóng góp một phiếu mới nhất trên mỗi ca. Tỷ số tính trên các phiếu đã đánh giá tiêu chí. "
+                       "Dấu — nghĩa là chưa có đánh giá. Cột cuối đếm số lần bắt lỗi oan trên các phiếu xác nhận bài đã ổn.")
+            st.dataframe(totals,hide_index=True,use_container_width=True)
         if details:
-            st.subheader("Tra cứu phiếu")
-            st.caption("Giao / hợp là tỷ lệ thời gian hai đoạn trùng nhau trên tổng vùng được đánh dấu. "
-                       "Ô trống nghĩa là thiếu ít nhất một mốc. Dùng dự án và take để mở lại ở Ca đã lưu.")
-            st.dataframe(details,hide_index=True,use_container_width=True)
+            with render_item_card("pilot-details", "Tra cứu phiếu"):
+                st.caption("Giao / hợp là tỷ lệ thời gian hai đoạn trùng nhau trên tổng vùng được đánh dấu. "
+                           "Ô trống nghĩa là thiếu ít nhất một mốc. Dùng dự án và take để mở lại ở Ca đã lưu.")
+                st.dataframe(details,hide_index=True,use_container_width=True)
         return
     demo = source == "Ca mẫu"
     if demo:
@@ -161,7 +161,8 @@ def review_panel(conn: sqlite3.Connection) -> None:
         revoke_training(conn,case)
         st.rerun()
     name = st.text_input("Mã người duyệt",max_chars=80,placeholder="Mỗi người dùng một mã riêng")
-    ready = listen(case,demo)
+    with render_item_card("review-listen"):
+        ready = listen(case,demo)
     if not name.strip():
         st.caption("Nhập mã để ghi phiếu nghe độc lập.")
         return
@@ -179,9 +180,9 @@ def review_panel(conn: sqlite3.Connection) -> None:
         report = summary(records)
         st.success(f"Đã lưu · {report['completed']} người hoàn tất · {report['agreement']}")
         with st.expander("Lịch sử và các ý kiến khác"):
-            for reviewer, entries in records.items():
-                if entries[-1]["audit"]:
-                    st.text(reviewer)
+            completed = [(reviewer, entries) for reviewer, entries in records.items() if entries[-1]["audit"]]
+            for column, (index, (reviewer, entries)) in card_grid(list(enumerate(completed)), 2):
+                with column, render_item_card(f"review-log-{index}", reviewer):
                     st.json(entries,expanded=False)
             st.json(report["ratings"],expanded=False)
         if case["rights"] == "local-only" and case["review"] == "draft":

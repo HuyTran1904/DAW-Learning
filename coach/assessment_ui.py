@@ -2,6 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from .ui.components import render_item_card
 from . import assessments, history
 from .curriculum import Skill
 
@@ -42,13 +43,13 @@ def assessment_panel(path: Path, skill: Skill) -> None:
             st.dataframe([{"Dự án": r["project"], "Phiên bản": r["version"], "Thực hiện": r["execution"],
                            "Giải thích": r["explanation"], "Minh chứng": r["evidence"]} for r in records],
                          hide_index=True)
-        st.write(skill.assessment)
-        st.caption("Chấm từng bản sau khi nghe. Để kiểm tra khả năng lặp lại, thử một take mới hoặc ứng dụng vào đoạn nhạc khác.")
-        project = st.selectbox("Dự án thực hành", names)
-        takes = {r["id"]: r["version"] for r in history.versions(path, project)}
-        if not takes:
-            return
-        take = st.selectbox("Phiên bản để đánh giá", list(takes), format_func=takes.get)
+        with render_item_card("rubric-context", "Điều cần nghe", skill.assessment):
+            st.caption("Chấm từng bản sau khi nghe. Để kiểm tra khả năng lặp lại, thử một take mới hoặc ứng dụng vào đoạn nhạc khác.")
+            project = st.selectbox("Dự án thực hành", names)
+            takes = {r["id"]: r["version"] for r in history.versions(path, project)}
+            if not takes:
+                return
+            take = st.selectbox("Phiên bản để đánh giá", list(takes), format_func=takes.get)
         previous = next((r for r in records if r["take"] == take), None)
         levels = assessments.RATINGS
         with st.form(f"rubric_{skill.id}_{take}"):

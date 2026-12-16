@@ -120,6 +120,24 @@ async function main() {
         expression:"document.querySelectorAll('input[type=file]')["+index+"]"})).result.objectId);
       await send('DOM.setFileInputFiles',{objectId:element,files:[file]});
     }
+    if(process.env.COACH_CAPTURE){
+      for(const pageName of ['Audio Analyzer','Giáo trình của tôi']){
+        await until(()=>evaluate("Array.from(document.querySelectorAll('label')).some(e=>e.textContent.trim()==="+JSON.stringify(pageName)+")"));
+        await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(pageName)+").click()");
+        await until(()=>evaluate("document.querySelector('h1')?.textContent.includes("+JSON.stringify(pageName)+")"));
+      for(const width of [1440,390]){
+        await send('Emulation.setDeviceMetricsOverride',{width,height:960,deviceScaleFactor:1,mobile:false});
+        await delay(700);
+        const shot=await send('Page.captureScreenshot',{format:'png'});
+        await fs.mkdir('.local-grading',{recursive:true});
+        const screen=pageName==='Audio Analyzer'?'analyzer':'course';
+        await fs.writeFile(path.join('.local-grading',process.env.COACH_CAPTURE+'-'+screen+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+      }
+      await send('Emulation.clearDeviceMetricsOverride');
+      }
+      if(process.env.COACH_CAPTURE.endsWith('before'))return;
+      await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Audio Analyzer').click()");
+    }
     await upload(0,sample);
     await until(()=>evaluate("document.querySelector('audio')?.readyState>=2"));
     await until(()=>evaluate("document.body.innerText.includes('Gợi ý cần nghe lại') && document.body.innerText.includes('Fruity Balance')"));

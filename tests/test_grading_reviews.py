@@ -1,8 +1,11 @@
 from copy import deepcopy
+import json
 from pathlib import Path
 from shutil import copyfile
 from io import BytesIO
 import sqlite3
+import subprocess
+import sys
 from unittest.mock import patch
 
 import pytest
@@ -12,7 +15,7 @@ from coach.grade_cases import save_case, stored, training_rows
 from coach.grading_examples import example, examples
 from coach.grading_reviews import (
     CRITERIA, DECISIONS, LABELS, RATINGS, bundle, history, import_bundle,
-    pilot_report, revoke_training, submit, summary,
+    import_bundles, pilot_report, revoke_training, submit, summary,
 )
 from coach.history import database
 from coach.settings_ui import erase_library
@@ -84,6 +87,45 @@ def test_atomic_rejection_and_training_withdrawal(tmp_path: Path) -> None:
         with pytest.raises(ValueError):
             import_bundle(conn,bundle(permitted,{"x":[row]}).encode())
         assert not list(training_rows(stored(conn),"test"))
+
+
+def test_merge_pilot_bundles_and_export_coverage(tmp_path: Path) -> None:
+    path = tmp_path / "pilot thư viện.sqlite3"
+    with database(path) as conn:
+        fixtures = examples(conn)
+        pop = fixtures[0]
+        pop = dict(pop, provenance="self-produced")
+        second_take = dict(pop, take="repeat-take")
+        blind = {"saved": "2026-12-16T01:00:00+00:00", "note": NOTE, "audit": None}
+        audit = {**blind, "saved": "2026-12-16T01:01:00+00:00", "audit": AUDIT}
+        alternative = {**AUDIT, "decision": DECISIONS[1], "alternative": "Giữ bản A"}
+        first = bundle(pop, {"a": [blind, audit]}).encode()
+        second = bundle(pop, {"b": [blind, dict(audit, audit=alternative)]}).encode()
+        other = bundle(second_take, {"a": [blind]}).encode()
+        conflict = bundle(pop, {"a": [blind, dict(audit, audit=alternative)]}).encode()
+        import_bundles(conn, (first,))
+        with pytest.raises(ValueError, match="Gói thứ 3"):
+            import_bundles(conn, (second, other, conflict))
+        assert stored(conn) == [pop]
+        assert list(history(conn, pop)) == ["a"]
+        assert import_bundles(conn, (first, second, other, second)) == 4
+        assert len(stored(conn)) == 2
+        assert len(history(conn, pop)["b"]) == 2
+        trap = next(case for case in fixtures if case["skill"] == "lowend" and case["take"] == "context")
+        import_bundle(conn, bundle(trap, {"a": [blind, audit], "b": [blind, audit]}).encode())
+
+    snapshot = path.read_bytes()
+    result = subprocess.run(
+        [sys.executable, "-m", "coach.grading_reviews", "--db", str(path), "report"],
+        check=True, capture_output=True,
+    )
+    report = json.loads(result.stdout)
+    row, = report["groups"]
+    assert row["Ca"] == 2 and row["Bài gốc"] == 1
+    assert row["Ca đã đối chiếu"] == 1 and row["Ca có ít nhất hai phiếu"] == 1
+    assert row["Bài gốc có ca hai phiếu"] == 1 and row["Ca bất đồng"] == 1
+    assert path.read_bytes() == snapshot
+    assert "Giữ bản A" not in json.dumps(report, ensure_ascii=False)
 
 
 def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:

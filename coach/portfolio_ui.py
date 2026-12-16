@@ -3,13 +3,14 @@ import json
 from pathlib import Path
 
 import streamlit as st
+from .ui.components import card_grid, render_item_card, render_page_header
 
 from .history import project_reviews, versions
 from .portfolio import Profile, STATUSES, TYPES, catalog, delete_profile, save_profile
 
 
 def portfolio_page(path: Path) -> None:
-    st.title("Portfolio")
+    render_page_header("Portfolio", "Theo dõi mục tiêu và bản xuất của từng dự án.", "SẢN XUẤT & ĐÁNH GIÁ", "produce")
     entries = catalog(path)
     create = st.checkbox("Tạo dự án mới", value=not entries)
     if create:
@@ -26,15 +27,21 @@ def portfolio_page(path: Path) -> None:
         return
     profile = entries.get(project) or Profile()
     saved = versions(path, project)
-    if saved:
-        st.caption(f"{len(saved)} phiên bản đã phân tích · Mới nhất: {saved[0]['version']}")
     reviews = project_reviews(path, project)
     if saved:
-        with st.expander("Phiên bản và nhận xét đã lưu"):
-            for row in saved:
-                st.text(f"{row['version']} · {row['saved']} UTC")
-            for review in reviews:
-                st.text(f"{review['baseline']} → {review['revision']} · {review['note']}")
+        with render_item_card("portfolio-versions", project):
+            st.caption(f"{len(saved)} phiên bản đã phân tích · Mới nhất: {saved[0]['version']}")
+            with st.expander("Phiên bản và nhận xét đã lưu"):
+                for column, (index, row) in card_grid(list(enumerate(saved))):
+                    with column, render_item_card(f"portfolio-version-{index}", row["version"]):
+                        st.caption(f"{row['saved']} UTC")
+                if reviews:
+                    st.markdown("**Nhận xét A/B**")
+                for column, (index, review) in card_grid(list(enumerate(reviews)), 2):
+                    with column, render_item_card(
+                        f"portfolio-review-{index}", f"{review['baseline']} → {review['revision']}", review["note"]
+                    ):
+                        pass
     with st.form(f"profile_{project}"):
         a, b = st.columns(2)
         kind = a.selectbox("Loại sản phẩm", TYPES, index=TYPES.index(profile.kind))
@@ -60,9 +67,10 @@ def portfolio_page(path: Path) -> None:
         document = {"project": project, "profile": asdict(profile), "reviews": reviews,
                     "versions": [{"version": r["version"], "saved_utc": r["saved"],
                                   "measurements": json.loads(r["metrics"])} for r in saved]}
-        st.download_button("Xuất hồ sơ JSON", json.dumps(document, ensure_ascii=False, indent=2),
-                           file_name="portfolio-project.json", mime="application/json")
-        confirmed = st.checkbox("Xác nhận xóa hồ sơ portfolio", key=f"confirm_profile_{project}")
-        if st.button("Xóa hồ sơ", disabled=not confirmed):
-            delete_profile(path, project)
-            st.rerun()
+        with render_item_card("portfolio-actions"):
+            st.download_button("Xuất hồ sơ JSON", json.dumps(document, ensure_ascii=False, indent=2),
+                               file_name="portfolio-project.json", mime="application/json")
+            confirmed = st.checkbox("Xác nhận xóa hồ sơ portfolio", key=f"confirm_profile_{project}")
+            if st.button("Xóa hồ sơ", disabled=not confirmed):
+                delete_profile(path, project)
+                st.rerun()

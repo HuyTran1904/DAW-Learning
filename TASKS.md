@@ -1,5 +1,19 @@
 # Milestones
 
+- 2026-12-16 · Pilot chấm bài hỗ trợ nhập nhiều gói duyệt trong một giao dịch SQLite qua ứng dụng và CLI. Báo cáo tổng hợp đếm ca đã đối chiếu, ca có ít nhất hai mã duyệt và bài gốc tương ứng. Báo cáo mặc định lọc dữ liệu tổng hợp. Windows đã kiểm tra 6 gói phiếu tổng hợp cho Pop, R&B và Trap, nhập lặp, xung đột phải hoàn tác cả lô và xuất báo cáo mà nguồn SQLite giữ nguyên. 84 test đạt, 1 cảnh báo Altair. Bộ chuẩn vẫn có 22 nguồn và 7 ca nháp tổng hợp hợp lệ. Thư viện hiện có 0 bài thật để duyệt. Pilot người học, truy vấn RAG độc lập và nghiệm thu chất lượng nhận xét theo từng rubric còn mở.
+
+- 2026-12-16 · Đồng bộ card cho các trang tổng quan, tiến độ, chấm bài, duyệt, lịch sử, portfolio và các khối kết quả phân tích. 83 test đạt với một cảnh báo Altair. Edge xác nhận ba font, Material Symbols, chiều cao card cùng hàng tại 1440 px và lưới một cột tại 390 px. Sơ đồ đủ 26 nút, cuộn ngang tại 390 px, bộ chọn cập nhật khi mở bài từ card. Quy trình WAV và A/B tổng hợp 440/880 Hz, Tab, kéo mốc và xuất JSONL đạt. Ảnh kiểm tra nằm trong `.local-grading`.
+
+- 2026-12-16 · Lịch học ngày có thanh phân bổ theo quỹ phút và card bài luyện. Cây kỹ năng có lưới gợi ý và sơ đồ Graphviz tối theo trạng thái checklist. 83 test đạt, gồm lưu lại lịch, ưu tiên theo hạn và mở kỹ năng ở cả hai nhánh.
+
+- 2026-12-16 · Hoàn thành CSS typography tiếng Việt và component card, grid, pill, callout dùng chung. 83 test đạt với một cảnh báo Altair. Kiểm tra hiển thị font trong trình duyệt sẽ đi cùng các màn hình áp dụng component.
+
+- 2026-12-16 · Aurora Studio áp dụng hero theo nhóm trang, nền đa sắc, thẻ kính, trạng thái focus và pill hướng dẫn nhập CSV. 83 test đạt với một cảnh báo Altair. Edge đã chụp Analyzer và Giáo trình tại 1440 px và 390 px, kiểm tra phát A/B, kéo marker, điều hướng Tab và xuất JSONL.
+
+- 2026-12-16 · Modern Dark Studio: sidebar chia bốn nhóm, Analyzer có dropzone và bốn thẻ giới thiệu, lối mở nhanh phiên bản gần đây, CSS tách thành asset cho app và iframe A/B. 83 test đạt, Edge đã phát WAV, kéo marker, kiểm tra Tab và xuất JSONL tại 390 px. Ảnh trước/sau desktop và cửa sổ hẹp nằm trong .local-grading.
+
+- 2026-12-16 · Nâng cấp UI studio với nền than chì, điểm nhấn teal và tím, thanh điều hướng có trạng thái đang chọn, khối tải WAV và phản hồi nổi bật hơn. 83 test đạt. Edge kiểm tra tải WAV, chọn marker, phát A/B, Tab và tải JSONL ở 390 px.
+
 - 2026-12-16 · M6 kiểm tra kỹ thuật trên Windows, 83 test đạt, 1 cảnh báo Altair. Edge chạy lại với app mới, tra cứu không dấu, gán verse/chorus bằng kéo ở 390 px, điều hướng Tab, kiểm tra A/B, tải JSONL và nghe ca mẫu trước khi mở gợi ý. Cả 7 ca test tổng hợp đều hợp lệ. So với M0, số đo và mốc nghe trùng trên 7 ca, danh sách nguồn thay đổi ở 2 ca pocket và 1 ca lowend. 22 nguồn, 7 ca nháp, 0 bài thật đã duyệt. Chưa phát hành bản 1.0.
 - Phiên tiếp theo cần audio đã được phép dùng và người duyệt cho M3, câu hỏi do học viên cung cấp cho M4, phiên thực hành FL Studio với người mới và producer cho M2/M6. Thử 1 bài mỗi nhóm trước khi mở rộng tới 12 bài. Nhập ca, đối chiếu báo cáo và ghi quyết định riêng từng rubric. Git push chờ xác nhận đích GitHub theo lần kiểm duyệt tự động trước.
 

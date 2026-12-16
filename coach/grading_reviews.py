@@ -1,11 +1,16 @@
 """Local listening notes and independent audits of a saved grade."""
+import argparse
 from collections import Counter
+from collections.abc import Iterable
+from contextlib import closing
 from datetime import datetime, timezone
 import json
 import math
+from pathlib import Path
 import sqlite3
 
 from .grade_cases import digest, line, stored, validate
+from .history import database
 
 CRITERIA = {
     "location": "Mốc nghe đúng đoạn",
@@ -100,12 +105,19 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
     for case in cases:
         inputs = " + ".join(sorted(case.get("input_types",case["inputs"])))
         key = (case["provenance"],case["skill"],inputs)
-        group = groups.setdefault(key,{"works":set(),"cases":0,"disputed":0,"votes":0,
+        group = groups.setdefault(key,{"works":set(),"paired_works":set(),"cases":0,"disputed":0,"votes":0,
+                                       "audited":0,"paired":0,
                                        "rated":Counter(),"passed":Counter()})
-        group["works"].add(case["original_work"].strip().casefold())
+        work = case["original_work"].strip().casefold()
+        group["works"].add(work)
         group["cases"] += 1
         records = history(conn,case)
-        group["disputed"] += int(summary(records)["agreement"] == "Có bất đồng")
+        outcome = summary(records)
+        group["disputed"] += int(outcome["agreement"] == "Có bất đồng")
+        group["audited"] += int(outcome["completed"] > 0)
+        if outcome["completed"] >= 2:
+            group["paired"] += 1
+            group["paired_works"].add(work)
         for name, entries in records.items():
             latest = entries[-1]
             audit = latest["audit"]
@@ -136,60 +148,61 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
             rated = group["rated"][field]
             ratios[title] = f"{group['passed'][field]}/{rated}" if rated else "—"
         totals.append({"Nguồn":origin,"Kỹ năng":skill,"Đầu vào":inputs,"Bài gốc":len(group["works"]),
-                       "Ca":group["cases"],"Phiếu":group["votes"],"Ca bất đồng":group["disputed"],**ratios})
+                       "Ca":group["cases"],"Ca đã đối chiếu":group["audited"],"Phiếu":group["votes"],
+                       "Ca có ít nhất hai phiếu":group["paired"],"Bài gốc có ca hai phiếu":len(group["paired_works"]),
+                       "Ca bất đồng":group["disputed"],**ratios})
     return totals,details
 
 
 def _merge(conn: sqlite3.Connection, case: dict, incoming: dict[str,list[dict]]) -> None:
-    """Append a compatible history, rejecting divergent versions without partial writes."""
-    validate([case])
-    with conn:
-        conn.execute("BEGIN IMMEDIATE")
-        cases = stored(conn)
-        if case not in cases:
-            validate([*cases,case])
-            conn.execute("INSERT INTO grade_cases VALUES(?,?,?)",(case["project"],case["take"],line(case)))
-        current = history(conn,case)
-        for name, rows in incoming.items():
-            if reviewer_id(name) != name or not isinstance(rows,list) or not rows:
-                raise ValueError("Mã người duyệt hoặc lịch sử không hợp lệ.")
-            previous = current.get(name,[])
-            shared = min(len(rows),len(previous))
-            if previous[:shared] != rows[:shared]:
-                raise ValueError("Hai phiên có nội dung khác nhau. Mở lại lịch sử trước khi lưu.")
-            for number, row in enumerate(rows[len(previous):],start=len(previous)+1):
-                if set(row) != {"saved","note","audit"} or row["note"] != rows[0]["note"]:
-                    raise ValueError("Phải giữ nguyên phiếu nghe ban đầu.")
-                datetime.fromisoformat(row["saved"])
-                check_note(row["note"],case["grade"]["measurements"]["Duration (s)"])
-                if number > 1:
-                    check_audit(row["audit"])
-                elif row["audit"] is not None:
-                    raise ValueError("Phiếu đầu tiên chỉ ghi nhận xét nghe độc lập.")
-                conn.execute("INSERT INTO grading_reviews VALUES(?,?,?,?,?)",
-                             (case["project"],case["take"],name,number,line(row)))
+    """Append compatible history inside the caller's write transaction."""
+    cases = stored(conn)
+    if case not in cases:
+        validate([*cases,case])
+        conn.execute("INSERT INTO grade_cases VALUES(?,?,?)",(case["project"],case["take"],line(case)))
+    current = history(conn,case)
+    for name, rows in incoming.items():
+        if reviewer_id(name) != name or not isinstance(rows,list) or not rows:
+            raise ValueError("Mã người duyệt hoặc lịch sử không hợp lệ.")
+        previous = current.get(name,[])
+        shared = min(len(rows),len(previous))
+        if previous[:shared] != rows[:shared]:
+            raise ValueError("Hai phiên có nội dung khác nhau. Mở lại lịch sử trước khi lưu.")
+        for number, row in enumerate(rows[len(previous):],start=len(previous)+1):
+            if set(row) != {"saved","note","audit"} or row["note"] != rows[0]["note"]:
+                raise ValueError("Phải giữ nguyên phiếu nghe ban đầu.")
+            datetime.fromisoformat(row["saved"])
+            check_note(row["note"],case["grade"]["measurements"]["Duration (s)"])
+            if number > 1:
+                check_audit(row["audit"])
+            elif row["audit"] is not None:
+                raise ValueError("Phiếu đầu tiên chỉ ghi nhận xét nghe độc lập.")
+            conn.execute("INSERT INTO grading_reviews VALUES(?,?,?,?,?)",
+                         (case["project"],case["take"],name,number,line(row)))
 
 
 def submit(conn: sqlite3.Connection, case: dict, name: str, note: dict,
            audit: dict | None, expected_version: int) -> None:
-    key = reviewer_id(name)
-    rows = history(conn,case).get(key,[])
-    if rows and audit is None and rows[-1]["audit"] is not None:
-        raise ValueError("Đã mở đối chiếu. Phiếu nghe đầu tiên được giữ nguyên.")
-    if rows and rows[-1]["note"] == note and rows[-1]["audit"] == audit:
-        return
-    if len(rows) != expected_version:
-        raise ValueError("Phiếu đã thay đổi. Tải lại trước khi lưu.")
-    record = {"saved":datetime.now(timezone.utc).isoformat(), "note":note, "audit":audit}
-    _merge(conn,case,{key:[*rows,record]})
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        key = reviewer_id(name)
+        rows = history(conn,case).get(key,[])
+        if rows and audit is None and rows[-1]["audit"] is not None:
+            raise ValueError("Đã mở đối chiếu. Phiếu nghe đầu tiên được giữ nguyên.")
+        if rows and rows[-1]["note"] == note and rows[-1]["audit"] == audit:
+            return
+        if len(rows) != expected_version:
+            raise ValueError("Phiếu đã thay đổi. Tải lại trước khi lưu.")
+        record = {"saved":datetime.now(timezone.utc).isoformat(), "note":note, "audit":audit}
+        _merge(conn,case,{key:[*rows,record]})
 
 
 def bundle(case: dict, records: dict[str,list[dict]]) -> str:
     return line({"format":"listening-reviews/1","case":case,"case_id":case_id(case),"records":records})+"\n"
 
 
-def import_bundle(conn: sqlite3.Connection, data: bytes) -> None:
-    """Only restore drafts. A bundle cannot grant rights or certify training labels."""
+def _import_bundle(conn: sqlite3.Connection, data: bytes) -> None:
+    """Validate and merge a local draft within the active transaction."""
     try:
         packet = json.loads(data.decode("utf-8-sig"))
         case = packet["case"]
@@ -211,3 +224,59 @@ def import_bundle(conn: sqlite3.Connection, data: bytes) -> None:
         _merge(conn,case,packet["records"])
     except (KeyError,TypeError,AttributeError,OverflowError,UnicodeError,json.JSONDecodeError,RecursionError) as exc:
         raise ValueError("Tệp phiếu duyệt không hợp lệ.") from exc
+
+
+def import_bundles(conn: sqlite3.Connection, packets: Iterable[bytes]) -> int:
+    """Merge draft review packets together or roll back the whole batch."""
+    count = 0
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        for count, packet in enumerate(packets, start=1):
+            try:
+                _import_bundle(conn, packet)
+            except ValueError as exc:
+                raise ValueError(f"Gói thứ {count}. {exc}") from exc
+    return count
+
+
+def import_bundle(conn: sqlite3.Connection, data: bytes) -> None:
+    import_bundles(conn, (data,))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Import draft listening reviews or export aggregate pilot results.")
+    parser.add_argument("--db", type=Path, required=True)
+    subcommands = parser.add_subparsers(dest="command", required=True)
+    importer = subcommands.add_parser("import", help="Import review bundles as one transaction")
+    importer.add_argument("packets", nargs="+", type=Path)
+    reporter = subcommands.add_parser("report", help="Read a local SQLite snapshot and summarize the pilot")
+    reporter.add_argument("--include-synthetic", action="store_true")
+    reporter.add_argument("--out", type=Path, help="Create a new UTF-8 JSON file")
+    args = parser.parse_args()
+
+    try:
+        if args.command == "import":
+            with database(args.db) as conn:
+                count = import_bundles(conn, (path.read_bytes() for path in args.packets))
+            print(f"{count} bundles processed")
+            return
+
+        uri = args.db.resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as source, closing(sqlite3.connect(":memory:")) as snapshot:
+            source.backup(snapshot)
+            cases = [case for case in stored(snapshot) if args.include_synthetic or case["provenance"] != "synthetic"]
+            validate(cases)
+            totals, _ = pilot_report(snapshot, cases)
+        report = {"format": "grading-pilot/1", "includes_synthetic": args.include_synthetic, "groups": totals}
+        if args.out:
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(report, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+        else:
+            print(json.dumps(report, indent=2))
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        parser.exit(1, f"{exc}\n")
+
+
+if __name__ == "__main__":
+    main()
