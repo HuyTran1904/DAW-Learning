@@ -1,5 +1,8 @@
 # Milestones
 
+- 2026-12-16 · M6 kiểm tra kỹ thuật trên Windows, 83 test đạt, 1 cảnh báo Altair. Edge chạy lại với app mới, tra cứu không dấu, gán verse/chorus bằng kéo ở 390 px, điều hướng Tab, kiểm tra A/B, tải JSONL và nghe ca mẫu trước khi mở gợi ý. Cả 7 ca test tổng hợp đều hợp lệ. So với M0, số đo và mốc nghe trùng trên 7 ca, danh sách nguồn thay đổi ở 2 ca pocket và 1 ca lowend. 22 nguồn, 7 ca nháp, 0 bài thật đã duyệt. Chưa phát hành bản 1.0.
+- Phiên tiếp theo cần audio đã được phép dùng và người duyệt cho M3, câu hỏi do học viên cung cấp cho M4, phiên thực hành FL Studio với người mới và producer cho M2/M6. Thử 1 bài mỗi nhóm trước khi mở rộng tới 12 bài. Nhập ca, đối chiếu báo cáo và ghi quyết định riêng từng rubric. Git push chờ xác nhận đích GitHub theo lần kiểm duyệt tự động trước.
+
 - 2026-12-16 · M5 nối Lịch sử dự án với ca chấm A/B, lý do và bài luyện tiếp. Đã kiểm tra mở lại sau backup/restore SQLite trong thư mục tạm, thiếu WAV, tệp bị đảo và phát cặp đúng mã. 83 test Windows đạt, 1 cảnh báo Altair. 22 nguồn, 7 ca tổng hợp nháp, 0 ca người duyệt. M6 còn phiên thử thực tế với người học và producer.
 
 - 2026-12-16 · M4 đã sửa tìm tiếng Việt có dấu và không dấu, thêm ô tra cứu trực tiếp trong Chấm bài sản xuất. Trong 8 câu hồi quy tự soạn, số lần tài liệu đích xuất hiện ở top 3 tăng từ 2 lên 8. Một câu ngoài chủ đề đã trả danh sách trống. Đây là bộ dùng để phát triển. Chờ tập câu hỏi độc lập của người học và chấm nguồn theo ngữ cảnh. 82 test đạt, 1 cảnh báo Altair, 22 nguồn và 7 ca tổng hợp nháp, 0 ca người duyệt.

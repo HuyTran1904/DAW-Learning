@@ -149,6 +149,16 @@ async function main() {
     console.log('A/B output passed: 440 Hz → 880 Hz → 440 Hz → silence.');
     await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Chấm bài sản xuất').click()");
     await until(()=>evaluate("document.body.innerText.includes('Tải bản A để nghe')"));
+    await evaluate("Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('Tra cứu tài liệu trên máy')).click()");
+    const searchBox="document.querySelector('input[aria-label=\"Tìm nguyên tắc hoặc thao tác\"]')";
+    await until(()=>evaluate("Boolean("+searchBox+")"));
+    await evaluate(searchBox+".focus()");
+    await send('Input.insertText',{text:'diep khuc'});
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+    await until(()=>evaluate("document.body.innerText.includes('Vocal rhythm and pitch')"));
+    console.log('Unaccented Vietnamese search found the target section.');
+    await evaluate("Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('Tra cứu tài liệu trên máy')).click()");
     await upload(0,sample);
     await until(()=>evaluate("document.body.innerText.includes('Chưa đủ dữ liệu để đánh giá') && document.body.innerText.includes('Ưu tiên nghe lại')"));
     await upload(1,reference);
