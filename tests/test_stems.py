@@ -40,6 +40,12 @@ def test_stems_screen():
     assert any("0.00–1.00 s" in message.value for message in app.markdown)
 
 
+def test_low_end_rubric_excludes_shared_high_band() -> None:
+    stems = [summarize(name, analyze(recording(name, 2500).getvalue())) for name in ("kick","808")]
+    assert timed_checks(stems)
+    assert not timed_checks(stems,max_band_hz=250)
+
+
 def test_local_overlap_uses_common_time_and_activity():
     def gated(name, rate, start, end, duration, gain=.25):
         t = np.arange(int(rate * duration)) / rate

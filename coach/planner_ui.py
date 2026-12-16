@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import streamlit as st
+from .ui.components import card_grid, render_item_card, render_page_header, render_task_card, render_tip_callout
 
 from .curriculum import BY_ID
 from .course import mappings, deadlines
@@ -11,8 +12,32 @@ from .priorities import prioritize
 from .progress import load_progress
 
 
+def budget_summary(budget: Budget) -> None:
+    allocations = (
+        ("IT", budget.it, "it"),
+        ("Piano", budget.piano, "piano"),
+        ("Luyện thanh", budget.vocal, "vocal"),
+        ("Music Production", budget.production, "production"),
+    )
+    segments = "".join(
+        f'<span class="budget-{tone}" style="flex:{minutes}"></span>'
+        for _, minutes, tone in allocations if minutes > 0
+    )
+    legend = "".join(
+        f'<span class="budget-{tone}"><i aria-hidden="true"></i>{name} '
+        f'<b class="mono">{minutes} phút</b></span>'
+        for name, minutes, tone in allocations
+    )
+    with render_item_card("day-budget"):
+        st.html(
+            f'<div class="budget-total">Tổng quỹ học <span class="mono">{budget.total} phút</span></div>'
+            f'<div class="budget-track" aria-hidden="true">{segments}</div>'
+            f'<div class="budget-legend">{legend}</div>'
+        )
+
+
 def planner_page(path: Path) -> None:
-    st.title("Lịch học ngày")
+    render_page_header("Lịch học ngày", "Phân bổ thời gian và chọn bài luyện cho hôm nay.", "LỘ TRÌNH HỌC TẬP", "learn")
     day = st.date_input("Ngày học", datetime.now(timezone(timedelta(hours=7))).date())
     budget, goal = load_plan(path, day)
     with st.form(f"budget_{day.isoformat()}"):
@@ -32,19 +57,21 @@ def planner_page(path: Path) -> None:
                 return
             budget = proposed
             st.success("Đã lưu quỹ thời gian và mục tiêu tuần.")
+    budget_summary(budget)
     st.subheader(f"Music Production · {budget.production} phút")
     tasks = prioritize(load_progress(path), latest_project_metrics(path), deadlines(mappings(path)), study_day=day)
     blocks = practice_blocks(budget, tasks)
     if not budget.production:
-        st.write("Ngày này đã dành hết thời gian cho các phần khác.")
+        render_item_card("no-production", description="Ngày này đã dành hết thời gian cho các phần khác.")
     elif not tasks:
-        st.write("Các checklist đã hoàn tất. Bạn có thể dùng thời gian này cho dự án tự chọn.")
-    for task, minutes in blocks:
-        st.write(f"**{minutes} phút · {BY_ID[task.skill].title}**")
-        st.write(task.action)
-        st.caption(task.reason)
+        render_item_card("no-tasks", description="Các checklist đã hoàn tất. Bạn có thể dùng thời gian này cho dự án tự chọn.")
+    for column, (task, minutes) in card_grid(blocks, 2):
+        skill = BY_ID[task.skill]
+        with column:
+            render_task_card(task.skill, skill.title, task.action, task.reason, skill.level, minutes=minutes)
     if budget.piano and blocks:
-        st.caption("Gợi ý nối hai buổi: thu một câu ngắn ở cuối phần piano rồi dùng chính bản thu đó cho bài Production.")
+        render_tip_callout("💡 Gợi ý liên kết buổi học",
+                           "Thu một câu ngắn ở cuối phần piano rồi dùng chính bản thu đó cho bài Production.")
     free = budget.production - sum(minutes for _, minutes in blocks)
     if free and blocks:
-        st.caption(f"Còn {free} phút tự chọn hoặc nghỉ.")
+        render_tip_callout("Thời gian còn lại", f"Còn {free} phút tự chọn hoặc nghỉ.")

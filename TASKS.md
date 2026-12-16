@@ -1,4 +1,42 @@
 # Milestones
+
+- 2026-12-16 · Pilot chấm bài hỗ trợ nhập nhiều gói duyệt trong một giao dịch SQLite qua ứng dụng và CLI. Báo cáo tổng hợp đếm ca đã đối chiếu, ca có ít nhất hai mã duyệt và bài gốc tương ứng. Báo cáo mặc định lọc dữ liệu tổng hợp. Windows đã kiểm tra 6 gói phiếu tổng hợp cho Pop, R&B và Trap, nhập lặp, xung đột phải hoàn tác cả lô và xuất báo cáo mà nguồn SQLite giữ nguyên. 84 test đạt, 1 cảnh báo Altair. Bộ chuẩn vẫn có 22 nguồn và 7 ca nháp tổng hợp hợp lệ. Thư viện hiện có 0 bài thật để duyệt. Pilot người học, truy vấn RAG độc lập và nghiệm thu chất lượng nhận xét theo từng rubric còn mở.
+
+- 2026-12-16 · Đồng bộ card cho các trang tổng quan, tiến độ, chấm bài, duyệt, lịch sử, portfolio và các khối kết quả phân tích. 83 test đạt với một cảnh báo Altair. Edge xác nhận ba font, Material Symbols, chiều cao card cùng hàng tại 1440 px và lưới một cột tại 390 px. Sơ đồ đủ 26 nút, cuộn ngang tại 390 px, bộ chọn cập nhật khi mở bài từ card. Quy trình WAV và A/B tổng hợp 440/880 Hz, Tab, kéo mốc và xuất JSONL đạt. Ảnh kiểm tra nằm trong `.local-grading`.
+
+- 2026-12-16 · Lịch học ngày có thanh phân bổ theo quỹ phút và card bài luyện. Cây kỹ năng có lưới gợi ý và sơ đồ Graphviz tối theo trạng thái checklist. 83 test đạt, gồm lưu lại lịch, ưu tiên theo hạn và mở kỹ năng ở cả hai nhánh.
+
+- 2026-12-16 · Hoàn thành CSS typography tiếng Việt và component card, grid, pill, callout dùng chung. 83 test đạt với một cảnh báo Altair. Kiểm tra hiển thị font trong trình duyệt sẽ đi cùng các màn hình áp dụng component.
+
+- 2026-12-16 · Aurora Studio áp dụng hero theo nhóm trang, nền đa sắc, thẻ kính, trạng thái focus và pill hướng dẫn nhập CSV. 83 test đạt với một cảnh báo Altair. Edge đã chụp Analyzer và Giáo trình tại 1440 px và 390 px, kiểm tra phát A/B, kéo marker, điều hướng Tab và xuất JSONL.
+
+- 2026-12-16 · Modern Dark Studio: sidebar chia bốn nhóm, Analyzer có dropzone và bốn thẻ giới thiệu, lối mở nhanh phiên bản gần đây, CSS tách thành asset cho app và iframe A/B. 83 test đạt, Edge đã phát WAV, kéo marker, kiểm tra Tab và xuất JSONL tại 390 px. Ảnh trước/sau desktop và cửa sổ hẹp nằm trong .local-grading.
+
+- 2026-12-16 · Nâng cấp UI studio với nền than chì, điểm nhấn teal và tím, thanh điều hướng có trạng thái đang chọn, khối tải WAV và phản hồi nổi bật hơn. 83 test đạt. Edge kiểm tra tải WAV, chọn marker, phát A/B, Tab và tải JSONL ở 390 px.
+
+- 2026-12-16 · M6 kiểm tra kỹ thuật trên Windows, 83 test đạt, 1 cảnh báo Altair. Edge chạy lại với app mới, tra cứu không dấu, gán verse/chorus bằng kéo ở 390 px, điều hướng Tab, kiểm tra A/B, tải JSONL và nghe ca mẫu trước khi mở gợi ý. Cả 7 ca test tổng hợp đều hợp lệ. So với M0, số đo và mốc nghe trùng trên 7 ca, danh sách nguồn thay đổi ở 2 ca pocket và 1 ca lowend. 22 nguồn, 7 ca nháp, 0 bài thật đã duyệt. Chưa phát hành bản 1.0.
+- Phiên tiếp theo cần audio đã được phép dùng và người duyệt cho M3, câu hỏi do học viên cung cấp cho M4, phiên thực hành FL Studio với người mới và producer cho M2/M6. Thử 1 bài mỗi nhóm trước khi mở rộng tới 12 bài. Nhập ca, đối chiếu báo cáo và ghi quyết định riêng từng rubric. Git push chờ xác nhận đích GitHub theo lần kiểm duyệt tự động trước.
+
+- 2026-12-16 · M5 nối Lịch sử dự án với ca chấm A/B, lý do và bài luyện tiếp. Đã kiểm tra mở lại sau backup/restore SQLite trong thư mục tạm, thiếu WAV, tệp bị đảo và phát cặp đúng mã. 83 test Windows đạt, 1 cảnh báo Altair. 22 nguồn, 7 ca tổng hợp nháp, 0 ca người duyệt. M6 còn phiên thử thực tế với người học và producer.
+
+- 2026-12-16 · M4 đã sửa tìm tiếng Việt có dấu và không dấu, thêm ô tra cứu trực tiếp trong Chấm bài sản xuất. Trong 8 câu hồi quy tự soạn, số lần tài liệu đích xuất hiện ở top 3 tăng từ 2 lên 8. Một câu ngoài chủ đề đã trả danh sách trống. Đây là bộ dùng để phát triển. Chờ tập câu hỏi độc lập của người học và chấm nguồn theo ngữ cảnh. 82 test đạt, 1 cảnh báo Altair, 22 nguồn và 7 ca tổng hợp nháp, 0 ca người duyệt.
+
+- 2026-12-16 · M3 có báo cáo tại Duyệt nhận xét → Báo cáo pilot. Lọc riêng fixture, đếm bài gốc, phiếu mới nhất, bất đồng, năm tiêu chí, bắt lỗi oan và mức giao vùng nghe. Đã kiểm tra bằng dữ liệu tạm, 81 test đạt, 1 cảnh báo Altair. 22 nguồn, 7 ca tổng hợp nháp. Thư viện hiện có 0 ca đã lưu, 0 bài thật được duyệt. Phần nghiệm thu M3 chờ audio có quyền và producer.
+
+- 2026-12-16 · M2 đã chạy bằng Edge. Kéo waveform và gán hai đoạn ở 390 px, Tab trong trình phát, phát A/B và tải JSONL. 81 test đạt, 1 cảnh báo Altair. Vòng lặp theo vùng bằng chứng, tối đa 8 s, lưu lựa chọn và lý do. Baseline 22 nguồn, 7 ca tổng hợp nháp, 0 bài thật đã duyệt. Còn buổi thử với người mới dùng FL Studio và thu bài thật M3.
+
+- 2026-12-16 · M1 đã triển khai [Duyệt nhận xét](docs/GRADING.md). Kiểm tra hai mã duyệt độc lập, bất đồng, lịch sử, xung đột, thu hồi quyền và nhập lại JSONL trong DB tạm. 80 test Windows đạt, 1 cảnh báo Altair. Edge đã phát ca mẫu khi gợi ý còn ẩn. 22 nguồn, 7 ca tổng hợp nháp và 0 ca bài thật có người duyệt. Cần người nghe thật để đánh giá lời khuyên. M2 tiếp theo là waveform, vòng lặp và lựa chọn A/B.
+
+- 2026-12-16 · M0 hoàn tất trên snapshot sạch 127b18a. 77 test đạt, 1 cảnh báo Altair. 22 nguồn và 7 ca tổng hợp nháp, SHA-256 JSONL khớp lần nghiệm thu trước. [Ma trận thu bài](docs/GRADING.md) ghi 0/12 bài thật được duyệt. M1 tiếp tục với phiếu nghe độc lập và kiểm tra nhập lại.
+
+- 2026-12-16 · Đã lập [roadmap nâng cấp gia sư](docs/ROADMAP.md) với lịch pilot, trách nhiệm, tiêu chí phát hành từng rubric và backlog phiên đầu. Baseline Windows chạy lại đạt 77 test, 1 cảnh báo Altair. Dữ liệu hiện có là 22 nguồn, 7 ca tổng hợp và 0 ca người duyệt. Mốc tiếp theo là cố định baseline, lập ma trận độ phủ và thiết kế phiếu duyệt độc lập.
+
+- 2026-12-14 · Mốc nghiệm thu chấm bài. 22 nguồn đã kiểm tra theo đoạn (6 arrangement, 4 pocket, 7 low end, 3 vocal, 2 voicing). SQLite FTS5 dựng lại từ ghi chú Việt và metadata Anh, không cần dịch vụ mạng. 7 ca tổng hợp nháp thuộc 4 bài gốc giữ ở test, 0 ca người duyệt, 0 dòng đủ điều kiện huấn luyện. Kiểm tra trên Windows đạt 77 test. Edge desktop và 390 px đã tải WAV, phát/đổi A/B, di chuyển focus bằng Tab và tải lại JSONL đúng dự án, có bản B và nguồn. Ollama chạy được nhưng danh sách model trống. [Hướng dẫn tái lập, số đo và giới hạn](docs/GRADING.md).
+- Khi tiếp tục: đọc trạng thái nhánh và chạy validate/coverage. Ưu tiên thu bài vocal Pop/V-Pop, pop ballad, Pop R&B và melodic trap có quyền và người duyệt. Đánh giá riêng độ chính xác vị trí, bằng chứng, nguồn, thao tác và báo lỗi vô cớ trên bài mới. Mở rộng tra cứu tiếng Việt theo các truy vấn thực tế bị bỏ sót. Voicing, vocal, hi-hat và tuning hiện cần thêm rubric và đầu vào phù hợp. Fine-tune chờ tập có quyền, đã duyệt và có đối chứng.
+
+- 2026-12-14 · Chấm bài local, mốc luồng đầu. 8 nguồn đã kiểm tra. Ba lượt tổng hợp A/B qua Streamlit AppTest (Pop ballad với hai marker, Pop R&B với stem nhịp, melodic trap với hai stem). Cả ba lưu được ca nháp, 0 ca người duyệt. Windows: 75 test đạt. Tiếp theo mở rộng nguồn, kiểm tra trình duyệt và đóng gói bộ ca tái tạo được.
+
+- Core meter validation slice: 70 tests passed on Windows and Edge verified WAV playback, FL Studio guidance and the A/B signal. Independent FFmpeg 7.1 comparison on PCM16 A/B, opposite-polarity stereo and silence gave maximum observed differences of about 0.00027 dB peak/RMS and 0.066 LU. Audio Analyzer now shows measured evidence, limitations and a concrete FL Studio check, with explicit unavailable loudness for silence or insufficient input. See [measurement record](docs/TESTING.md). Next: link the gain-staging task from the dashboard/planner to the lesson, Analyzer and ordered A/B evidence saved to the skill. Labelled real recording validation and physical listening remain open.
 - Verified on Linux: 69 automated tests and a Chromium audio acceptance run. The browser played a WAV, switched between 440 Hz and 880 Hz references and stopped to silence. Added Windows pull-request validation for the same flow.
 - Delivered: reject truncated WAV data and unrepresentable analysis levels, identify invalid syllabus or melody CSV rows and avoid unsupported tutor claims.
 - Delivered: date-aware practice priorities across the daily planner, dashboard and skill tree. Deadlines within seven days or overdue outrank measured audio issues. Verified 45 tests on Linux with Python 3.11 and Streamlit server health.

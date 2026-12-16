@@ -5,6 +5,7 @@ import json
 from typing import Protocol
 
 from .audio import Report
+from .feedback import INSUFFICIENT_EVIDENCE, level_check, loudness_note
 
 
 @dataclass(frozen=True)
@@ -120,13 +121,15 @@ class LocalOllama:
 
 def answers(report: Report) -> dict[str,str]:
     lesson = lesson_for(report)
+    level = level_check(report)
     bands = [(name,value) for name,value in report.bands.items() if value is not None]
     dominant = max((band for band in bands if band[1] > 0), key=lambda band: band[1], default=None)
-    loudness = "Chưa đo được integrated LUFS." if report.lufs is None else f"Loudness tích hợp là {report.lufs:.1f} LUFS."
     return {
-        "Peak và clipping": f"Peak {report.peak:.4g} FS; {report.rail_hits} mẫu chạm ngưỡng. So với WAV gốc và nghe đoạn lớn nhất ở cùng mức phát.",
-        "Loudness": loudness + " Dùng loudness matching trước khi so với reference.",
-        "Phân bố phổ": (f"Dải {dominant[0]} chiếm {dominant[1]:.1f}% tổng năng lượng." if dominant else "Chưa đo được tỷ lệ năng lượng dải.") + " Thử mute từng stem rồi nghe trong bản phối.",
+        "Peak và clipping": " ".join((level.evidence, level.limitation, level.action)),
+        "Loudness": loudness_note(report),
+        "Phân bố phổ": (f"Dải {dominant[0]} chiếm {dominant[1]:.1f}% tổng năng lượng. "
+                        "Tỷ lệ cả đoạn không cho biết hai track có che nhau. Thử mute từng stem rồi nghe trong bản phối." if dominant else
+                        f"{INSUFFICIENT_EVIDENCE} phân bố năng lượng trong các dải hiển thị."),
         "Bài tập và kiểm chứng": lesson.exercise + " " + lesson.verify,
         "Giới hạn phép đo": "Các số đo mô tả file đã giải mã. Khả năng truyền cảm, chất lượng sáng tác và kỹ thuật thanh nhạc cần người nghe đánh giá.",
     }

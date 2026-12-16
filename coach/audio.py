@@ -73,7 +73,7 @@ def analyze(data: bytes) -> Report:
             if source.channels not in (1, 2):
                 raise ValueError("Hãy chọn bản thu mono hoặc stereo.")
             if not 8000 <= rate <= 192000 or not 0 < source.frames * source.channels <= 10_000_000:
-                raise ValueError("Use 8–192 kHz and at most 10 million channel samples.")
+                raise ValueError("Tệp cần có ít nhất một khung mẫu, tần số lấy mẫu 8–192 kHz và tối đa 10 triệu mẫu gộp các kênh.")
             if container in {"WAV", "WAVEX"}:
                 _validate_wave_chunks(data)
             expected_frames = source.frames
@@ -83,7 +83,7 @@ def analyze(data: bytes) -> Report:
     except sf.LibsndfileError as exc:
         raise ValueError("Không giải mã được tệp âm thanh.") from exc
     if not len(samples) or not np.isfinite(samples).all():
-        raise ValueError("Empty or non-finite audio.")
+        raise ValueError("Tệp không có mẫu hoặc chứa giá trị mẫu không hữu hạn.")
     peak = float(np.abs(samples).max())
     # Preserve ordinary floating-point headroom; bound DOUBLE files before
     # squaring, filtering and comparing stereo energy downstream.

@@ -93,7 +93,7 @@ class TimedCheck:
     share: float
 
 
-def timed_checks(stems: list[Stem]) -> list[TimedCheck]:
+def timed_checks(stems: list[Stem], *, max_band_hz: float | None = None) -> list[TimedCheck]:
     """Return the strongest sustained shared band per pair, up to three pairs."""
     checks = []
     for a, b in combinations(stems, 2):
@@ -101,6 +101,8 @@ def timed_checks(stems: list[Stem]) -> list[TimedCheck]:
         shared = np.minimum(a.local_shares[:count], b.local_shares[:count])
         best = None
         for band, values in zip(BAND_LIMITS, shared.T):
+            if max_band_hz is not None and BAND_LIMITS[band][1] > max_band_hz:
+                continue
             boundaries = np.flatnonzero(np.diff(values >= 20, prepend=False, append=False))
             for start, end in boundaries.reshape(-1, 2):
                 strength = float(values[start:end].mean())

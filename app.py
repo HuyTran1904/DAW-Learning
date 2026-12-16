@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from coach.audio import analyze, Report, supports_mp3
-from coach.feedback import feedback
+from coach.feedback import level_check, loudness_note
 from coach.history_ui import history_page, save_form
 from coach.curriculum_ui import curriculum_page
 from coach.reference_ui import reference_page
@@ -20,6 +20,11 @@ from coach.practice_ui import practice_page
 from coach.preferences import model_name
 from coach.portfolio_ui import portfolio_page
 from coach.overview_ui import dashboard, weekly_page
+from coach.grading_ui import grading_page
+from coach.grading_review_ui import review_page
+from coach.studio_ui import navigation, studio_style
+from coach.analyzer_ui import analyzer_header, analyzer_empty
+from coach.ui.components import render_item_card
 
 
 def db(value: float) -> str:
@@ -28,11 +33,23 @@ def db(value: float) -> str:
 
 def display(report: Report, model: str) -> None:
     x = report.samples
-    st.caption(f"{report.subtype} · {report.rate:,} Hz · {x.shape[1]} kênh · {len(x)/report.rate:.3f} s")
-    for column, label, value in zip(st.columns(4), ["Sample peak", "RMS", "Integrated LUFS", "Mẫu chạm ngưỡng"],
-                                     [db(report.peak), db(report.rms), "N/A" if report.lufs is None else f"{report.lufs:.1f}", report.rail_hits]):
-        column.metric(label, value)
-    st.subheader("Waveform")
+    with render_item_card("analyzer-metrics"):
+        st.caption(f"{report.subtype} · {report.rate:,} Hz · {x.shape[1]} kênh · {len(x)/report.rate:.3f} s")
+        st.subheader("Số đo")
+        for column, label, value in zip(st.columns(4), ["Sample peak", "RMS", "Loudness tích hợp", "Mẫu chạm ngưỡng"],
+                                         [db(report.peak), db(report.rms), "Chưa đo được" if report.lufs is None else f"{report.lufs:.1f} LUFS", report.rail_hits]):
+            column.metric(label, value)
+        st.caption("Peak là biên độ mẫu lớn nhất. RMS là mức hiệu dụng trên mọi mẫu và kênh. "
+                   "Cả hai lấy toàn thang (FS) làm mốc. Loudness tích hợp dùng BS.1770-4 có gating.")
+    with render_item_card("analyzer-listen"):
+        st.subheader("Gợi ý cần nghe lại")
+        check = level_check(report)
+        st.markdown(f"**{check.title}**")
+        st.write(f"**Bằng chứng.** {check.evidence}")
+        st.write(f"**Giới hạn.** {check.limitation}")
+        st.write(f"**Kiểm tra trong FL Studio.** {check.action}")
+    with st.expander("Đọc số đo loudness"):
+        st.write(loudness_note(report))
     step = max(1, int(np.ceil(len(x) / 1200)))
     starts = np.arange(0, len(x), step)
     envelope = {}
@@ -40,26 +57,28 @@ def display(report: Report, model: str) -> None:
         signal = x[:, channel]
         envelope[f"CH{channel+1} min"] = np.minimum.reduceat(signal, starts)
         envelope[f"CH{channel+1} max"] = np.maximum.reduceat(signal, starts)
-    st.line_chart(pd.DataFrame(envelope, index=starts/report.rate), x_label="Thời gian (s)", y_label="FS")
-    st.subheader("Phổ tần số")
-    st.line_chart(pd.DataFrame({"PSD": 10*np.log10(np.maximum(report.power, 1e-16))}, index=report.frequencies),
-                  x_label="Hz", y_label="dBFS²/Hz")
-    st.caption("Welch · cửa sổ Hann · trung bình công suất các kênh · sàn hiển thị −160 dB.")
-    st.table(pd.DataFrame({"Dải tần": report.bands.keys(), "Năng lượng (%)": report.bands.values()}))
-    st.caption("Tỷ lệ trên toàn phổ. Các dải kết thúc ở Nyquist nếu sample rate thấp. Đây là dữ liệu để nghe đối chiếu, không phải mục tiêu EQ.")
-    st.subheader("Gợi ý thực hành")
-    for note in feedback(report):
-        st.write(note)
+    with render_item_card("analyzer-waveform", "Waveform"):
+        st.line_chart(pd.DataFrame(envelope, index=starts/report.rate), x_label="Thời gian (s)", y_label="FS")
+    with render_item_card("analyzer-spectrum"):
+        st.subheader("Ước lượng phổ tần số")
+        st.line_chart(pd.DataFrame({"PSD": 10*np.log10(np.maximum(report.power, 1e-16))}, index=report.frequencies),
+                      x_label="Hz", y_label="dBFS²/Hz")
+        st.caption("Welch · cửa sổ Hann · trung bình công suất các kênh · sàn hiển thị −160 dB.")
+        st.table(pd.DataFrame({"Dải tần": report.bands.keys(), "Năng lượng (%)": report.bands.values()}))
+        st.caption("Tỷ lệ tính trên toàn phổ. Các dải kết thúc ở Nyquist nếu sample rate thấp. "
+                   "Nếu một dải nổi bật, thử solo rồi mute từng track trong FL Studio để tìm nguồn. "
+                   "Tỷ lệ năng lượng không xác định dải nào cần chỉnh EQ.")
     tutor_panel(report, model)
-    st.caption("RMS tính trên tất cả mẫu. Sample peak lấy trị tuyệt đối lớn nhất. LUFS dùng pyloudnorm BS.1770-4 với gating.")
 
 
-st.set_page_config(page_title="Music Production Coach", layout="wide")
+st.set_page_config(page_title="DAW Learning Studio", layout="wide")
+studio_style()
 history_path = Path(__file__).resolve().with_name("practice.sqlite3")
-pages = {"Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page,
+pages = {"Chấm bài sản xuất": grading_page, "Duyệt nhận xét": review_page,
+         "Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page,
          "Giáo trình của tôi": course_page, "Bài tập và tiến độ": practice_page,
          "Dữ liệu và quyền riêng tư": settings_page}
-page = st.sidebar.radio("Không gian luyện tập", ["Audio Analyzer", "Lịch sử dự án", "Cây kỹ năng", "So sánh tham chiếu", "Phân tích stem", "Lịch học ngày", *pages], key="page")
+page = navigation()
 if page in pages:
     try:
         pages[page](history_path)
@@ -87,9 +106,12 @@ if page == "Lịch sử dự án":
     except sqlite3.Error:
         st.error("Không thể truy cập lịch sử. Hãy kiểm tra quyền truy cập tệp practice.sqlite3.")
     st.stop()
-st.title("Audio Analyzer")
 formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
-upload = st.file_uploader(f"Chọn bản thu {' / '.join(formats).upper()} mono hoặc stereo", type=formats)
+analyzer_header(formats)
+with st.container(key="analyzer-drop"):
+    upload = st.file_uploader(f"Chọn bản thu {' / '.join(formats).upper()} mono hoặc stereo", type=formats)
+if upload is None:
+    analyzer_empty(history_path)
 if upload is not None:
     try:
         report = analyze(upload.getvalue())

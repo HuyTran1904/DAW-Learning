@@ -1,6 +1,7 @@
 """Browser-local, synchronized A/B loop backed by two bounded PCM previews."""
 import base64
 from io import BytesIO
+from pathlib import Path
 import json
 
 import soundfile as sf
@@ -8,21 +9,24 @@ import soundfile as sf
 from .audio import Report
 
 
-def loop_html(a: Report, b: Report, start: float, gains: tuple[float, float]) -> str:
+def loop_html(a: Report, b: Report, start: float, gains: tuple[float, float],
+              end: float | None = None) -> str:
     common_end = min(len(r.samples)/r.rate for r in (a,b))
+    if end is not None:
+        if not start < end <= common_end or end-start > 8.000001:
+            raise ValueError("Chọn vùng nghe tối đa 8 giây nằm trong cả hai bản.")
+        common_end = end
     length = min(8., common_end-start)
     if start < 0 or length <= 0:
         raise ValueError("Mốc nghe phải nằm trong cả hai tệp.")
     sources = []
     for report, gain in zip((a,b), gains):
-        first = int(start*report.rate)
-        count = max(1, int(length*report.rate))
+        first = min(len(report.samples)-1,round(start*report.rate))
+        count = max(1, round((start+length)*report.rate)-first)
         buf = BytesIO()
         sf.write(buf, report.samples[first:first+count]*10**(gain/20), report.rate, format="WAV", subtype="FLOAT")
         sources.append(base64.b64encode(buf.getvalue()).decode("ascii"))
     return """
-    <style>body{font:16px system-ui;color:#ddd}button{padding:.5em 1em;margin-right:.5em}
-    [aria-pressed=true]{background:#8edec6}</style>
     <button id="play">Phát vòng lặp</button><button id="a" aria-pressed="true">A</button>
     <button id="b" aria-pressed="false">B</button><span id="state" role="status"></span>
     <script>
@@ -54,4 +58,5 @@ def loop_html(a: Report, b: Report, start: float, gains: tuple[float, float]) ->
       }catch(e){status.textContent='Không phát được đoạn lặp trong trình duyệt này.';}
       finally{play.disabled=false;}
     };
-    </script>""".replace("DATA", json.dumps(sources))
+    </script>
+    <style>PLAYER_STYLE</style>""".replace("PLAYER_STYLE", Path(__file__).with_name("assets").joinpath("player.css").read_text(encoding="utf-8")).replace("DATA", json.dumps(sources))
