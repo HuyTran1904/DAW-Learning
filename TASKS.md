@@ -436,3 +436,6 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 
 ### CI d6d4e4a · 50311724631
 - Test hòa âm đã qua, lượt ZIP còn 4 lỗi AppTest vượt 3 giây ở ear_mixing và ear_practice, 793 đạt. Cập nhật 27 chỗ mở ứng dụng mặc định ở 19 tệp dùng default_timeout 20 giây. Không thêm lần thử, không bỏ qua kết quả. 111 kiểm thử ear_mixing và ear_practice đạt cục bộ trong 9,64 giây.
+
+### CI d7fa6dd · 50314122327
+- Bộ test nguồn và ABX qua. Edge báo thiếu nguồn của Pattern 2 khi đọc DOM một lần. Chờ kết quả render và đối chiếu toàn bộ URL Image-Line thay cho so đuôi URL. Chạy --questions tại máy đạt 6/6, log ci-source-recheck.log.

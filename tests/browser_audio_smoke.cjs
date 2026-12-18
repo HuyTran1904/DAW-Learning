@@ -247,15 +247,15 @@ async function main() {
         await until(()=>evaluate("document.querySelector('.st-key-goal-question input')?.value==="+JSON.stringify(query)));
         await until(()=>textPresent("Chưa giải quyết được"));
         await idle();
-        if(!await textPresent(term))throw Error("Missing first action for "+query);
-        const urls=await evaluate("Array.from(document.querySelectorAll('a[href]')).map(link=>link.href)");
-        if(!urls.some(url=>url.endsWith('/'+page+'.htm')))throw Error("Missing source for "+query);
+        await until(()=>textPresent(term));
+        const expected="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/"+page+".htm";
+        await until(()=>evaluate("Array.from(document.querySelectorAll('a[href]')).some(link=>link.href==="+JSON.stringify(expected)+")"));
         if(lesson){
-          if(!await textPresent('· '+lesson))throw Error("Incorrect lesson for "+query);
+          await until(()=>textPresent('· '+lesson));
           await click('Xem bài và nghe mẫu A/B');
           await until(()=>textPresent('Thử ngay'));
           await idle();
-          if(!await evaluate("Boolean(document.querySelector('.st-key-selected_skill'))"))throw Error("Lesson not open");
+          await until(()=>evaluate("Boolean(document.querySelector('.st-key-selected_skill'))"));
         }else{
           if(await textPresent("Chọn bài để áp dụng"))throw Error("Unnecessary lesson");
           await click("Chưa giải quyết được");
