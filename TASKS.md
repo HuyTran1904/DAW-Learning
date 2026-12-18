@@ -433,3 +433,6 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 
 ### CI 6e64f18 · lượt 50309491986
 - Đạt 797/797 trên cây nguồn, qua tất cả kịch bản Edge kể cả --full và khôi phục. ZIP đã cài, pytest ngoại tuyến 796 đạt, một lỗi test_harmony.py dòng 53 do AppTest chờ tối đa 3 giây. Đặt default_timeout 20 giây riêng ca mở Analyzer. Giữ kiểm tra C trưởng và C thứ tại 2,25 giây. pytest tests/test_harmony.py đạt 4, một cảnh báo Altair.
+
+### CI d6d4e4a · 50311724631
+- Test hòa âm đã qua, lượt ZIP còn 4 lỗi AppTest vượt 3 giây ở ear_mixing và ear_practice, 793 đạt. Cập nhật 27 chỗ mở ứng dụng mặc định ở 19 tệp dùng default_timeout 20 giây. Không thêm lần thử, không bỏ qua kết quả. 111 kiểm thử ear_mixing và ear_practice đạt cục bộ trong 9,64 giây.

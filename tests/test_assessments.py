@@ -33,7 +33,7 @@ def test_rubric_reopens_in_curriculum(tmp_path):
     with history.database(tmp_path / "practice.sqlite3") as conn:
         conn.execute("INSERT INTO versions(project,version,metrics) VALUES('Song','A','{}')")
     def open_lesson():
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         app.radio(key="page").set_value("Cây kỹ năng").run()
         app.selectbox(key="selected_skill").set_value("piano_triads").run()
         return app
@@ -65,7 +65,7 @@ def test_confirmed_evidence_survives_edits_and_reopens(tmp_path):
     assert assessments.mastery(path, "pulse") == "Repeated at two tempos"
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio(key="page").set_value("Cây kỹ năng").run()
     app.selectbox(key="selected_skill").set_value("pulse").run()
     assert not app.exception

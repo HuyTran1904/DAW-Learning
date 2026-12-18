@@ -12,7 +12,7 @@ def test_starter_reopens_without_audio(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     def open_page() -> AppTest:
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         return app.radio[0].set_value("Buổi học đầu tiên").run()
 
     app = open_page()

@@ -183,7 +183,7 @@ def test_quiz_reopens_without_marking_practice(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     def open_skill() -> AppTest:
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         return app.sidebar.radio[0].set_value("Cây kỹ năng").run()
     check = CHECKS["signal_flow"]
     app = open_skill()
@@ -203,7 +203,7 @@ def test_planner_recommends_current_mistake_and_opens_lesson(tmp_path: Path) -> 
     check = CHECKS["pulse"]
     path = tmp_path / "practice.sqlite3"
     save_response(path, check.skill, check.alternative)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Lịch học ngày").run()
     buttons = [b for b in app.button if (b.key or "").startswith("planned-")]
     assert buttons[0].key == "planned-pulse"
