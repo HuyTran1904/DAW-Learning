@@ -426,3 +426,7 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 ### Mẫu luyện cao độ · sau 5abc95f
 - Edge cục bộ đã tải và nhập MIDI, nhưng --full còn báo WAV 404 khi rời trang luyện cao độ. SHA-224 của mẫu đầu 96044 byte và MIME khớp URL lỗi. Nhúng mẫu tổng hợp hiện tại và lịch sử trong ear_training_ui, xác minh cả hai trình phát sẵn sàng trước khi rời trang. Tệp người học vẫn xử lý như cũ.
 - 51 test ear_training, imitation, first_session đạt trong 6,17 giây. Edge qua bước lưu cao độ, nghe lại và chuyển sang cây kỹ năng. Log ci-midi-recheck.log và ci-pitch-recheck.log.
+
+### Đồng bộ giao diện trên CI · sau c1ed65e
+- 50307385423 hết thời gian chờ CSV tuần, 50307883066 đã qua bước này và MIDI nhưng hết thời gian khi phần nghe bài giảm âm xì còn đóng. Đợi Streamlit hoàn tất, kiểm tra đúng trạng thái nút khi bấm và xác nhận trình phát hiện trong phần mở. Edge --weekly đạt, --full đã qua cả bài giảm âm xì và stereo trên máy. Giữ các kiểm tra nội dung tải xuống và tín hiệu âm thanh.
+- ZIP accuracy-c1ed65e có SHA-256 75b0d09d2d5f1629f29ccaf1b3e2449ed553096662b709d6be5cbf71199ac270. CRC và byte của 296 mục đạt, cài ngoại tuyến và 797 test đạt trong 79,43 giây, một cảnh báo Altair. Bản sửa tiếp theo chỉ cập nhật kịch bản kiểm thử và biên bản.

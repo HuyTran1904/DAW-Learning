@@ -360,8 +360,8 @@ async function main() {
     if(process.env.COACH_ONLY_WEEKLY==='1'){
       const button=label=>"Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+JSON.stringify(label)+")";
       async function click(label){
-        await until(()=>evaluate(button(label)+"?.disabled===false"));
-        await evaluate(button(label)+".click()");
+        await idle();
+        await until(()=>evaluate("(()=>{const b="+button(label)+";if(!b?.offsetWidth||b.disabled)return false;b.click();return true;})()"));
       }
       const contains=label=>until(()=>evaluate("document.body?.innerText.includes("+JSON.stringify(label)+")"));
       await contains('Tổng kết tuần');
@@ -1096,9 +1096,12 @@ async function main() {
     console.log('Global search opened the signal flow lesson without accents.');
     if(process.env.COACH_TEST_EXPORTS==='1'){
 
-      const pressButton = name => until(()=>evaluate(
-        "(()=>{const button=Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+
-        JSON.stringify(name)+" && !b.disabled); if(!button)return false; button.click(); return true;})()"));
+      async function pressButton(name){
+        await idle();
+        await until(()=>evaluate(
+          "(()=>{const button=Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+
+          JSON.stringify(name)+" && !b.disabled); if(!button)return false; button.click(); return true;})()"));
+      }
       await navTo('Audio Analyzer');
       await upload(0,sample);
       await until(()=>evaluate("document.body.innerText.includes('Lưu phiên bản')"));
@@ -1157,6 +1160,7 @@ async function main() {
       await until(()=>evaluate("!document.body.innerText.includes('Tạo dự án mới')"));
       await fillNoteField('Tìm trong Studio','dem xuan');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Đêm xuân')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.querySelector('textarea[aria-label=\"Mục tiêu luyện tập\"]')?.value==='Nghe lại bè chính'"));
       console.log('Search opened the correct portfolio profile before its first export.');
@@ -1244,19 +1248,28 @@ async function main() {
       console.log('Retrieved all 24 source sections and abstained on four unrelated queries.');
       await fillNoteField('Tìm trong Studio','dorian');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Điệu thức Dorian')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       const lessonPanel = "Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('Nghe mẫu và kiểm tra kiến thức'))";
+      async function openLessonPreview(){
+        // A previous lesson's expander can survive until the last render delta.
+        await idle();
+        await until(()=>evaluate("(()=>{const panel="+lessonPanel+";if(!panel?.offsetWidth)return false;"+
+          "if(!panel.closest('details').open){panel.click();return false;}"+
+          "return Boolean(panel.closest('details').querySelector('audio')?.offsetWidth);})()"));
+      }
       await until(()=>evaluate("Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Tải MIDI khớp với WAV') && document.querySelector('audio')?.readyState>=2"));
       await evaluate("document.querySelector('audio').play().then(()=>true)");
       await until(()=>evaluate("document.querySelector('audio')?.currentTime>0.1"));
       console.log('Opened Dorian lesson and played the local A/B example.');
       await fillNoteField('Tìm trong Studio','cat va dao thu tu sample');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Cắt và đảo thứ tự sample')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Chia một câu theo phách') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('A có bốn lát')"));
       await idle();
       await pressButton('Tải MIDI khớp với WAV');
@@ -1301,9 +1314,10 @@ async function main() {
       console.log('Verified MIDI holds, CC64 sustain CSV and synchronized pedal playback.');
       await fillNoteField('Tìm trong Studio','cc64');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Pedal ngân và thời điểm nhả CC64')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Phân biệt thời điểm nhả phím') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Hai bản nhả phím sau 250 ms')"));
       await pressButton('Tải MIDI khớp với WAV');
       const lessonPedal=path.join(dir,'piano_pedal-AB.mid');
@@ -1315,18 +1329,20 @@ async function main() {
       console.log('Opened the CC64 lesson and checked its second bar.');
       await fillNoteField('Tìm trong Studio','giam am xi tren vocal');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Giảm âm xì trên vocal')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Giảm phần xì') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('B giảm tiếng xì tổng hợp') && document.querySelector('audio')?.readyState>=2"));
       await evaluate("document.querySelector('audio').play().then(()=>true)");
       await until(()=>evaluate("document.querySelector('audio')?.currentTime>2.4"));
       console.log('Played both segments of the vocal de-essing lesson.');
       await fillNoteField('Tìm trong Studio','do rong stereo');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Độ rộng stereo và kiểm tra mono')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Tách phần âm chung') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Gộp mono để nghe thử') && document.querySelector('audio')?.readyState>=2"));
       await evaluate("window.stereoDemo=document.querySelector('audio').currentSrc;true");
       await evaluate("Array.from(document.querySelectorAll('label')).find(el=>el.innerText.includes('Gộp mono để nghe thử')).click()");
@@ -1341,9 +1357,10 @@ async function main() {
       console.log('Switched to mono preview and downloaded the original stereo WAV.');
       await fillNoteField('Tìm trong Studio','true peak va dinh');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('True peak và đỉnh giữa các mẫu')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Nhận ra trường hợp sample peak') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Đo riêng từng đoạn A/B') && document.body.innerText.includes('Đỉnh nội suy 4× (dBFS)')"));
       for (const label of ['A','B']) {
         await evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Tải riêng WAV "+label+"')).click()");
@@ -1386,6 +1403,7 @@ async function main() {
       }
       await fillNoteField('Tìm trong Studio','vong ii v i');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Hòa thanh chức năng và hợp âm mở rộng')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở phòng hòa âm ii–V–I')"));
       await navTo('Mở phòng hòa âm ii–V–I');
@@ -1413,6 +1431,7 @@ async function main() {
       console.log('Compared the ninth-chord MIDI with the three-bar target and switched playback.');
       await fillNoteField('Tìm trong Studio','ban synth');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Chọn âm, tổng hợp và layering')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bàn synth và phối lớp')"));
       const synthReady = async field => {
@@ -1475,6 +1494,7 @@ async function main() {
       console.log('Isolated D2 and checked the WAV duration after a one-second hold.');
       await fillNoteField('Tìm trong Studio','ghep cau vocal');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Thu và ghép câu vocal')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bàn ghép hai take vocal')"));
       await navTo('Mở bàn ghép hai take vocal');
@@ -1526,6 +1546,7 @@ async function main() {
       console.log('Joined two WAVs, reloaded the cuts and verified the exported PCM24 against the comparison CSV.');
       await fillNoteField('Tìm trong Studio','lap trinh groove');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Lập trình groove trống và bass')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bộ tạo nhịp 16 bước')"));
       await navTo('Mở bộ tạo nhịp 16 bước');
@@ -1607,9 +1628,10 @@ async function main() {
       console.log('Selected the revised bar and downloaded the 75% practice kit.');
       await fillNoteField('Tìm trong Studio','sidechain giua kick');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Sidechain giữa kick và bass')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Dùng kick điều khiển mức bass') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Luyện tai · Nhận biết sidechain')"));
       await pressButton('Luyện tai · Nhận biết sidechain');
       await until(()=>evaluate("document.body.innerText.includes('A giảm bass theo click') && document.body.innerText.includes('Kiểm tra')"));
