@@ -430,3 +430,6 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 ### Đồng bộ giao diện trên CI · sau c1ed65e
 - 50307385423 hết thời gian chờ CSV tuần, 50307883066 đã qua bước này và MIDI nhưng hết thời gian khi phần nghe bài giảm âm xì còn đóng. Đợi Streamlit hoàn tất, kiểm tra đúng trạng thái nút khi bấm và xác nhận trình phát hiện trong phần mở. Edge --weekly đạt, --full đã qua cả bài giảm âm xì và stereo trên máy. Giữ các kiểm tra nội dung tải xuống và tín hiệu âm thanh.
 - ZIP accuracy-c1ed65e có SHA-256 75b0d09d2d5f1629f29ccaf1b3e2449ed553096662b709d6be5cbf71199ac270. CRC và byte của 296 mục đạt, cài ngoại tuyến và 797 test đạt trong 79,43 giây, một cảnh báo Altair. Bản sửa tiếp theo chỉ cập nhật kịch bản kiểm thử và biên bản.
+
+### CI 6e64f18 · lượt 50309491986
+- Đạt 797/797 trên cây nguồn, qua tất cả kịch bản Edge kể cả --full và khôi phục. ZIP đã cài, pytest ngoại tuyến 796 đạt, một lỗi test_harmony.py dòng 53 do AppTest chờ tối đa 3 giây. Đặt default_timeout 20 giây riêng ca mở Analyzer. Giữ kiểm tra C trưởng và C thứ tại 2,25 giây. pytest tests/test_harmony.py đạt 4, một cảnh báo Altair.

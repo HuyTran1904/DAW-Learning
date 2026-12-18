@@ -50,7 +50,8 @@ def test_academy_demo_in_analyzer(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     with patch("streamlit.file_uploader", return_value=BytesIO(lesson_demo("harmony"))):
-        app = AppTest.from_file(str(entry)).run()
+        # A fresh Windows install can take over three seconds to load the DSP stack.
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         next(s for s in app.selectbox if s.label == "Chọn phép đo").set_value("Hợp âm ba giữ đều").run()
         assert any("C trưởng" in m.value for m in app.markdown)
         next(n for n in app.number_input if n.label == "Bắt đầu đoạn hợp âm (giây)").set_value(2.25).run()
