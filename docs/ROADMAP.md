@@ -1,5 +1,7 @@
 # Delivery plan
 
+[Đối chiếu Phase 0–8 và kết quả 18/12/2026](BIG_UPGRADE_STATUS.md). Các số liệu ban đầu bên dưới là mốc lịch sử.
+
 ## Roadmap nâng cấp gia sư DAW-Learning · 16/12/2026
 
 **Đích của bản 1.0** là để người mới hoàn thành một vòng học trên bản nhạc của mình. Người học chọn mục tiêu, nộp A, nghe đúng đoạn, hiểu bằng chứng và giới hạn, thử một thay đổi trong FL Studio, so với B ở mức nghe tương đương, lưu quyết định và nhận bài luyện tiếp theo. Người học có thể chọn giữ A và giải thích vì sao.

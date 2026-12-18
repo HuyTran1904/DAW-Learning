@@ -12,3 +12,17 @@ Each waveform cell preserves decoded extrema across channels. Spectrogram cells 
 # Stem listening intervals
 
 Analyze complete quarter-second windows relative to each export's time zero. Apply a Hann window, average one-sided FFT power across channels and divide each fully available band's power by total power. A pair qualifies when each stem reaches -60 dBFS RMS and at least 20% band share in the same window. Merge adjacent qualifying windows per band. Rank intervals by duration, breaking ties by mean of the smaller share. Display one interval per pair and at most three pairs. Silence, incomplete final windows and time beyond the shorter stem are excluded. These timestamps guide listening and depend on aligned exports.
+
+## Constant pulse on tapping exercises
+
+The rhythm view fits a line through detected onsets indexed by the nearest integer number of median intervals. It requires four events, a median spacing of 0.25–1.5 seconds, gaps of one to four periods, and at least 75% single steps. At least 85% of all onsets (minimum four) must lie within the smaller of 50 ms and 10% of the fitted period. The displayed offset is an estimate for the first detected pulse. The user can edit BPM and origin when checking a different metrical interpretation. This is intended for steady tapping, with no bar or downbeat classification.
+
+## Sustained keyboard triads
+
+Select up to one second of a sustained isolated chord, minimum 0.6 s. Both halves must independently yield the same MIDI notes. Each half uses Hann-windowed channel power, local peaks above 4% of maximum peak power, and a minimum 80% spectral energy share around these peaks. Upper partials near integer multiples of a lower candidate are discarded. Remaining frequencies must fall within 30 cents of equal-tempered notes (A4 = 440 Hz, MIDI 36–96). Exactly three pitch classes must match a major or minor triad. Low-energy segments are withheld. This experiment can miss open voicings, weak notes and rich piano timbres. Check the suggested notes separately against the Piano roll.
+
+## MIDI melody comparison
+
+The monophonic pitch view accepts Standard MIDI Files type 0 and 1 up to 512 KiB, with positive PPQ timing. The timeline starts at 120 BPM and integrates set-tempo events across tracks. Select one track/channel with non-overlapping key presses. Note-on with zero velocity releases the note. The comparison ignores pitch bends, tuning, pedal extensions and plugin latency. The offset shifts MIDI relative to audio, clipping notes at time zero. Scores use only voiced frames whose centers fall in each half-open key interval. Check the first and last note against the audio before interpreting cents.
+
+For CSV and MIDI, whole-note targets 36 through 83 fall within the nominal lag search (8 to 127 samples at 8 kHz). Outside this range, in_pitch_range is false. The table retains voiced frame counts but withholds cents and percentages because the detector may follow another octave. Solo the target on the Piano roll and compare it with the take. Near the limits, check for octave errors even on supported notes.

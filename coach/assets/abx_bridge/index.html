@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Lưu kết quả ABX</title>
+<style>body{margin:0}iframe{width:100%;height:320px;border:none}</style>
+<iframe title="Phát và trả lời ABX"></iframe>
+<script>
+const player = document.querySelector('iframe');
+const send = (type, fields) => parent.postMessage({isStreamlitMessage:true, type, ...fields},location.origin);
+let current;
+window.addEventListener('message', event=>{
+  if(event.origin!==location.origin) return;
+  const data=event.data;
+  if(event.source===parent && data?.type==='streamlit:render'){
+    if(current!==data.args.identity){
+      current=data.args.identity;
+      player.srcdoc=data.args.player;
+    }
+    send('streamlit:setFrameHeight',{height:330});
+  }else if(event.source===player.contentWindow && data?.type==='abx.save' &&
+           typeof data.report==='string' && data.report.length<=8192){
+    send('streamlit:setComponentValue',{dataType:'json',value:data.report});
+  }
+});
+send('streamlit:componentReady',{apiVersion:1});
+</script>
+</html>

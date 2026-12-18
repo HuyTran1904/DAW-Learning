@@ -1,7 +1,8 @@
 """Conservative monophonic pitch and transient estimates for practice material."""
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from math import gcd
 import csv
+from dataclasses import dataclass
 from io import StringIO
 import numpy as np
 from scipy.signal import correlate, find_peaks, resample_poly
@@ -38,13 +39,24 @@ def _reference_notes(reference: str) -> Iterator[tuple[float, float, int]]:
 
 def score_melody(rows: list[dict], reference: str) -> list[dict]:
     """Score voiced estimates only against learner-aligned monophonic note intervals."""
+    return score_intervals(rows, _reference_notes(reference))
+
+
+# At 8 kHz the estimator searches lags 8..127. Use whole MIDI
+# semitones inside that nominal frequency range.
+MIN_TARGET_MIDI, MAX_TARGET_MIDI = 36, 83
+
+
+def score_intervals(rows: list[dict], notes: Iterable[tuple[float, float, int]]) -> list[dict]:
     result = []
     times = np.array([r["time_s"] for r in rows])
     hz = np.array([r["f0_hz"] for r in rows])
-    for start, end, midi in _reference_notes(reference):
+    for start, end, midi in notes:
         left, right = np.searchsorted(times, [start,end])
-        cents = 1200*np.log2(hz[left:right]/(440*2**((midi-69)/12)))
-        result.append({"start_s": start, "end_s": end, "midi": midi, "voiced_frames": len(cents),
+        supported = MIN_TARGET_MIDI <= midi <= MAX_TARGET_MIDI
+        cents = 1200*np.log2(hz[left:right]/(440*2**((midi-69)/12))) if supported else np.empty(0)
+        result.append({"start_s": start, "end_s": end, "midi": midi, "voiced_frames": int(right-left),
+                       "in_pitch_range": supported,
                        "median_cents": float(np.median(cents)) if len(cents) else None,
                        "within_50_cents_pct": float(100*np.mean(abs(cents)<=50)) if len(cents) else None})
     if not result:
@@ -86,22 +98,53 @@ def pitch_contour(report: Report) -> list[dict]:
     return rows
 
 
-def transients(report: Report) -> tuple[np.ndarray, float | None]:
+def onset_times(report: Report) -> np.ndarray:
     width = max(1, round(report.rate*.01))
     starts = np.arange(0, len(report.samples), width)
     energy = np.add.reduceat(np.mean(report.samples**2, axis=1), starts)/np.diff(np.r_[starts, len(report.samples)])
     novelty = np.maximum(0, np.diff(np.sqrt(energy), prepend=0.0))
     threshold = max(.001, .05*novelty.max(), 3*np.median(novelty))
     events, _ = find_peaks(np.r_[0, novelty, 0], height=threshold, distance=8)
-    times = (events-1)*width/report.rate
+    return (events-1)*width/report.rate
+
+
+@dataclass(frozen=True)
+class PulseGrid:
+    bpm: float
+    origin_s: float
+    matched: int
+    tolerance_s: float
+    median_error_s: float
+
+
+def fit_pulse(times: np.ndarray) -> PulseGrid | None:
+    """Fit a constant grid to predominantly consecutive onsets in a tapping exercise."""
+    if times.ndim != 1 or len(times) < 4 or not np.isfinite(times).all() or times[0] < 0:
+        return None
     intervals = np.diff(times)
-    regular = intervals[(intervals >= .25) & (intervals <= 1.5)]
-    if len(regular) < 3 or len(regular) < .75*len(intervals):
-        return times, None
-    period = np.median(regular)
-    if np.mean(np.abs(regular-period) < .12*period) < .75:
-        return times, None
-    return times, float(60/period)
+    period = float(np.median(intervals))
+    if not .25 <= period <= 1.5 or np.any(intervals <= 0):
+        return None
+    steps = np.rint(intervals / period)
+    if np.any((steps < 1) | (steps > 4)) or np.mean(steps == 1) < .75:
+        return None
+    beat_numbers = np.r_[0., np.cumsum(steps)]
+    slope, offset = np.polyfit(beat_numbers, times, 1)
+    if not 0.249 <= slope <= 1.501:
+        return None
+    origin = max(0., float(offset))
+    residuals = np.abs(times - (origin + beat_numbers * slope))
+    tolerance = min(.05, .10 * slope)
+    matched = int(np.count_nonzero(residuals <= tolerance))
+    if matched < max(4, .85 * len(times)):
+        return None
+    return PulseGrid(float(60 / slope), origin, matched, float(tolerance), float(np.median(residuals)))
+
+
+def transients(report: Report) -> tuple[np.ndarray, float | None]:
+    times = onset_times(report)
+    grid = fit_pulse(times)
+    return times, grid.bpm if grid else None
 
 
 def note_events(rows: list[dict]) -> list[dict]:

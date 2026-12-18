@@ -31,10 +31,32 @@ def practice_blocks(budget: Budget, tasks: list[Task]) -> list[tuple[Task, int]]
     remaining = budget.production
     if not remaining or not tasks:
         return []
-    # Keep short sessions focused; cap each suggestion at one 25-minute block.
-    count = min(len(tasks), 3, max(1, remaining // 10))
-    base, extra = divmod(min(remaining, 25 * count), count)
-    return [(task, base + int(index < extra)) for index, task in enumerate(tasks[:count])]
+    # Reserve up to ten minutes per task. A nearly finished lesson can release
+    # enough time for the next task even in a short session.
+    selected: list[Task] = []
+    caps: list[int] = []
+    minutes: list[int] = []
+    for task in tasks:
+        cap = 25 if task.remaining is None else min(25, task.remaining)
+        if cap <= 0:
+            continue
+        minimum = min(10, cap)
+        if selected and remaining < minimum:
+            break
+        selected.append(task)
+        caps.append(cap)
+        minutes.append(min(minimum, remaining))
+        remaining -= minutes[-1]
+        if not remaining or len(selected) == 3:
+            break
+    # Only three blocks of up to 25 minutes, with stable priority for ties.
+    while remaining:
+        available = [i for i, limit in enumerate(caps) if minutes[i] < limit]
+        if not available:
+            break
+        minutes[min(available, key=minutes.__getitem__)] += 1
+        remaining -= 1
+    return list(zip(selected, minutes))
 
 
 def _schema(conn: sqlite3.Connection) -> None:
@@ -53,7 +75,14 @@ def load_plan(path: Path, day: date) -> tuple[Budget, str]:
         _schema(conn)
         row = conn.execute("SELECT total,it,piano,vocal FROM day_budgets WHERE day=?", (day.isoformat(),)).fetchone()
         goal = conn.execute("SELECT goal FROM week_goals WHERE week=?", (week_start(day),)).fetchone()
-        return Budget(*row) if row else Budget(), goal[0] if goal else ""
+        budget = Budget(*row) if row else Budget()
+        if row is None and conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='first_session'").fetchone():
+            profile = conn.execute("SELECT value FROM first_session WHERE key='minutes'").fetchone()
+            if profile and profile[0].isascii() and profile[0].isdigit() and len(profile[0]) <= 3:
+                minutes = int(profile[0])
+                if 1 <= minutes <= 240:
+                    budget = Budget(minutes, 0, 0, 0)
+        return budget, goal[0] if goal else ""
 
 
 def save_plan(path: Path, day: date, budget: Budget, goal: str) -> None:

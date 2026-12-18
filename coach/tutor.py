@@ -18,6 +18,7 @@ class Lesson:
     exercise: str
     verify: str
     questions: tuple[str, str]
+    skill: str
 
 
 def lesson_for(report: Report) -> Lesson:
@@ -28,7 +29,7 @@ def lesson_for(report: Report) -> Lesson:
                       "Phát đoạn thu và kiểm tra meter từ track đến master.",
                       "Xuất riêng một câu nghe rõ trong DAW.",
                       "Mở lại bản xuất, nghe câu vừa chọn và kiểm tra peak khác 0.",
-                      ("Meter nào đầu tiên ngừng phản ứng?", "Vùng export có chứa câu vừa nghe không?"))
+                      ("Meter nào đầu tiên ngừng phản ứng?", "Vùng export có chứa câu vừa nghe không?"), "signal_flow")
     if report.rail_hits:
         return Lesson("Gain staging", "Mẫu giải mã có chạm hoặc vượt toàn thang.",
                       "Đỉnh có thể xuất hiện khi thu, khi cộng track hoặc khi mã hóa.",
@@ -36,14 +37,14 @@ def lesson_for(report: Report) -> Lesson:
                       "Đối chiếu meter đầu vào, track và master trước khi đổi gain.",
                       "Xuất lại đoạn lớn nhất sau khi chỉnh một tầng gain; dùng WAV để kiểm tra nguồn.",
                       "So số mẫu chạm ngưỡng rồi cân mức nghe hai bản trước khi chọn.",
-                      ("Tầng gain nào xuất hiện đỉnh đầu tiên?", "Khi cân mức nghe, bạn có còn nghe tiếng vỡ không?"))
+                      ("Tầng gain nào xuất hiện đỉnh đầu tiên?", "Khi cân mức nghe, bạn có còn nghe tiếng vỡ không?"), "gain_staging")
     return Lesson("Cân bằng âm lượng", "Không thấy mẫu giải mã chạm toàn thang.",
                   "Mức fader và độ mạnh khi biểu diễn đều có thể góp phần vào mức đo.",
                   "Cùng một bản phối có thể nghe khác khi mức phát thay đổi.",
                   "Giữ nguyên processing và chỉ thay đổi gain đầu ra.",
                   "Xuất phiên bản thứ hai với gain giảm 6 dB.",
                   "Lưu hai phiên bản và kiểm tra chênh lệch RMS có gần −6 dB không.",
-                  ("Peak và RMS thay đổi thế nào khi chỉ đổi gain?", "Bạn còn thích bản nào hơn sau khi cân mức nghe?"))
+                  ("Peak và RMS thay đổi thế nào khi chỉ đổi gain?", "Bạn còn thích bản nào hơn sau khi cân mức nghe?"), "level_balance")
 
 
 def measurements(report: Report) -> dict:
@@ -60,10 +61,39 @@ class QuestionProvider(Protocol):
 
 
 class LocalOllama:
+    def __init__(self, *, cpu_only: bool = False) -> None:
+        self.cpu_only = cpu_only
+
     def _post(self, path: str, body: dict) -> dict:
+        if path == "/api/chat" and self.cpu_only:
+            body = {**body, "options": {**body.get("options", {}), "num_gpu": 0}}
+        return self._request(path, body)
+
+    def installed(self) -> list[str]:
+        """Discover model names only. Check actual local weights again before inference."""
+        try:
+            rows = self._request("/api/tags").get("models")
+            if not isinstance(rows, list):
+                raise ValueError("Không đọc được danh sách mô hình.")
+            names = set()
+            for row in rows:
+                if not isinstance(row, dict):
+                    raise ValueError("Mục mô hình không hợp lệ.")
+                name = row.get("name")
+                if (isinstance(name, str) and 0 < len(name) <= 150 and not any(c.isspace() for c in name)
+                        and "cloud" not in name.lower() and not row.get("remote_model") and not row.get("remote_host")):
+                    names.add(name)
+            return sorted(names)
+        except (OSError, HTTPException, json.JSONDecodeError, UnicodeError) as exc:
+            raise ValueError("Không đọc được danh sách Ollama tại 127.0.0.1. Kiểm tra ứng dụng Ollama.") from exc
+
+    def _request(self, path: str, body: dict | None = None) -> dict:
         conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
         try:
-            conn.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+            if body is None:
+                conn.request("GET", path)
+            else:
+                conn.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
             response = conn.getresponse()
             if response.status != 200:
                 raise ValueError("Ollama chưa sẵn sàng hoặc chưa có model đã chọn.")
@@ -78,8 +108,10 @@ class LocalOllama:
             conn.close()
 
     def _require_local(self, model: str) -> None:
+        if not model or "cloud" in model.lower() or any(c.isspace() for c in model):
+            raise ValueError("Hãy chọn tên mô hình cục bộ.")
         info = self._post("/api/show", {"model": model})
-        if info.get("remote_model") or info.get("remote_host") or "cloud" in model.lower() or not info.get("model_info"):
+        if info.get("remote_model") or info.get("remote_host") or not info.get("model_info"):
             raise ValueError("Hãy chọn model có trọng số cài trên máy.")
 
     def choose(self, model: str, evidence: dict, lesson: Lesson) -> str:
@@ -96,7 +128,9 @@ class LocalOllama:
             if type(index) is not int or index not in (0, 1):
                 raise ValueError("Model chưa chọn được câu hỏi hợp lệ.")
             return lesson.questions[index]
-        except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError) as exc:
+        except TimeoutError as exc:
+            raise ValueError("Ollama phản hồi quá chậm. Thử chế độ CPU hoặc dùng giải thích offline.") from exc
+        except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError, UnicodeError) as exc:
             raise ValueError("Không nhận được lựa chọn hợp lệ từ Ollama trên máy.") from exc
 
     def route(self, model: str, question: str, evidence: dict, topics: list[str]) -> str | None:
@@ -115,7 +149,9 @@ class LocalOllama:
             if topic not in topics:
                 raise ValueError("Model chưa chọn được chủ đề có bằng chứng.")
             return topic
-        except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError) as exc:
+        except TimeoutError as exc:
+            raise ValueError("Ollama phản hồi quá chậm. Thử chế độ CPU hoặc dùng giải thích offline.") from exc
+        except (OSError, HTTPException, KeyError, TypeError, json.JSONDecodeError, UnicodeError) as exc:
             raise ValueError("Không đọc được phản hồi từ Ollama.") from exc
 
 

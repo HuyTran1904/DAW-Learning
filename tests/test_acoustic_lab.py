@@ -8,12 +8,24 @@ from coach.acoustics import acoustic_metrics, loudness_curve, stereo
 from coach.musical_analysis import pitch_contour, score_melody, transients
 from coach.time_views import spectrogram
 from coach.ab_player import loop_html
+from coach.grading import master_metrics
 
 
 def recording(x, rate=16000, fmt="WAV"):
     buf = BytesIO()
     sf.write(buf, x, rate, format=fmt, subtype="PCM_24")
     return analyze(buf.getvalue())
+
+
+def test_master_peak_across_block_boundary_and_silence() -> None:
+    x = np.zeros((70000,2))
+    x[65536,1] = .75
+    x[65535,0] = .5
+    metrics = master_metrics(recording(x))
+    assert metrics["peak_channel"] == 2
+    assert metrics["peak_4x_s"] == 65536/16000
+    assert metrics["peak_4x_dbfs"] == pytest.approx(20*np.log10(.75), abs=.01)
+    assert all(value is None for value in master_metrics(recording(np.zeros(16000))).values())
 
 
 def test_flac_stereo_and_loudness():
@@ -80,8 +92,8 @@ def test_pitch_ui_recovers_after_invalid_csv(tmp_path):
     with patch("streamlit.file_uploader", return_value=buf):
         app = AppTest.from_file(str(entry), default_timeout=30).run()
         next(x for x in app.selectbox if x.label == "Chọn phép đo").set_value("Cao độ đơn âm").run()
-        app.text_area[0].set_value('start_s,end_s,midi\n0,1,"69').run()
+        next(w for w in app.text_area if "Giai điệu tham chiếu" in w.label).set_value('start_s,end_s,midi\n0,1,"69').run()
         assert not app.exception and "Dòng 2" in app.error[0].value
-        app.text_area[0].set_value("start_s,end_s,midi\n0,1,69").run()
+        next(w for w in app.text_area if "Giai điệu tham chiếu" in w.label).set_value("start_s,end_s,midi\n0,1,69").run()
         assert not app.exception and not app.error
         assert app.dataframe[-1].value["within_50_cents_pct"][0] == 100

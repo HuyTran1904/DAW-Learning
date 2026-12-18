@@ -8,6 +8,8 @@ import subprocess
 import wave
 
 from coach.audio import analyze
+from coach.grading import master_metrics
+from coach.grading_examples import example
 
 
 def pcm_wave(channels: tuple[list[int], ...]) -> bytes:
@@ -59,6 +61,16 @@ def main(binary: str) -> None:
             assert actual[2] is None and external[2] == -70.0, name
         else:
             assert actual[2] is not None and abs(actual[2] - external[2]) <= .2, name
+    for label, data in zip(("A", "B"), example("mastering")[1:3], strict=True):
+        result = subprocess.run(
+            [binary, "-hide_banner", "-nostats", "-i", "pipe:0", "-af", "ebur128=peak=true",
+             "-f", "null", "-"], input=data, capture_output=True, check=True, timeout=20,
+        )
+        summary = result.stderr.decode(errors="replace").rsplit("True peak:", 1)[-1]
+        expected = float(re.search(r"Peak:\s*(-?\d+\.\d+)\s+dBFS", summary)[1])
+        measured = master_metrics(analyze(data))["peak_4x_dbfs"]
+        print(f"Master {label} 4x {measured:.4f} dBFS, FFmpeg {expected:.1f} dBFS")
+        assert abs(measured-expected) <= .1, label
 
 
 if __name__ == "__main__":

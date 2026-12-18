@@ -1,6 +1,7 @@
 """Decode bounded local audio uploads and measure sample-domain properties."""
 from dataclasses import dataclass
 from io import BytesIO
+from typing import BinaryIO
 import warnings
 
 import numpy as np
@@ -9,6 +10,7 @@ import soundfile as sf
 from scipy.signal import welch
 
 
+MAX_AUDIO_BYTES = 32 * 1024**2
 _EDGES = (20, 60, 250, 500, 2000, 4000, 6000, 20000)
 BAND_LIMITS = {f"{low}–{high} Hz": (low, high) for low, high in zip(_EDGES, _EDGES[1:])}
 
@@ -26,6 +28,7 @@ class Report:
     power: np.ndarray
     bands: dict[str, float | None]
     container: str = "WAV"
+    peak_location: tuple[int, int] | None = None
 
     @property
     def mime_type(self) -> str:
@@ -36,22 +39,26 @@ def supports_mp3() -> bool:
     return "MPEG_LAYER_III" in sf.available_subtypes("MP3")
 
 
-def _validate_wave_chunks(data: bytes) -> None:
-    """Catch truncated RIFF chunks before libsndfile silently shortens the signal."""
-    if data[:4] not in (b"RIFF", b"RIFX") or data[8:12] != b"WAVE":
+def validate_wave_stream(stream: BinaryIO) -> None:
+    """Check RIFF boundaries without loading the full audio payload into memory."""
+    length = stream.seek(0, 2)
+    stream.seek(0)
+    header = stream.read(12)
+    if header[:4] not in (b"RIFF", b"RIFX") or header[8:12] != b"WAVE":
         return
-    order = "little" if data[:4] == b"RIFF" else "big"
-    declared = int.from_bytes(data[4:8], order)
+    order = "little" if header[:4] == b"RIFF" else "big"
+    declared = int.from_bytes(header[4:8], order)
     # WAV streams written to a pipe can use an unknown RIFF and data length.
-    end = len(data) if declared == 0xffffffff else declared + 8
-    if end > len(data):
+    end = length if declared == 0xffffffff else declared + 8
+    if end > length:
         raise ValueError("Tệp WAV thiếu dữ liệu so với kích thước đã khai báo.")
     offset = 12
     while offset < end:
         if end - offset < 8:
             raise ValueError("Phần đầu của khối WAV bị thiếu.")
-        kind = data[offset:offset + 4]
-        size = int.from_bytes(data[offset + 4:offset + 8], order)
+        stream.seek(offset)
+        kind = stream.read(4)
+        size = int.from_bytes(stream.read(4), order)
         if kind == b"data" and size == 0xffffffff and declared == 0xffffffff:
             return
         stop = offset + 8 + size
@@ -61,7 +68,7 @@ def _validate_wave_chunks(data: bytes) -> None:
 
 
 def analyze(data: bytes) -> Report:
-    if len(data) > 32 * 1024**2:
+    if len(data) > MAX_AUDIO_BYTES:
         raise ValueError("Tệp vượt giới hạn 32 MiB.")
     try:
         with sf.SoundFile(BytesIO(data)) as source:
@@ -75,16 +82,32 @@ def analyze(data: bytes) -> Report:
             if not 8000 <= rate <= 192000 or not 0 < source.frames * source.channels <= 10_000_000:
                 raise ValueError("Tệp cần có ít nhất một khung mẫu, tần số lấy mẫu 8–192 kHz và tối đa 10 triệu mẫu gộp các kênh.")
             if container in {"WAV", "WAVEX"}:
-                _validate_wave_chunks(data)
+                validate_wave_stream(BytesIO(data))
             expected_frames = source.frames
             samples = source.read(expected_frames, dtype="float64", always_2d=True)
             if len(samples) != expected_frames:
                 raise ValueError("Tệp âm thanh bị thiếu dữ liệu.")
     except sf.LibsndfileError as exc:
         raise ValueError("Không giải mã được tệp âm thanh.") from exc
+    return _measure(samples, rate, subtype, container)
+
+
+def excerpt(report: Report, start: float, duration: float) -> Report:
+    """Recompute every measurement from the selected source frames, without re-encoding."""
+    if not (0 <= start and 0.5 <= duration and start + duration <= len(report.samples)/report.rate + 1e-10):
+        raise ValueError("Chọn đoạn dài ít nhất 0,5 giây và nằm trọn trong tệp.")
+    first = round(start * report.rate)
+    stop = round((start + duration) * report.rate)
+    if first == 0 and stop == len(report.samples):
+        return report
+    return _measure(report.samples[first:stop], report.rate, report.subtype, report.container)
+
+
+def _measure(samples: np.ndarray, rate: int, subtype: str, container: str) -> Report:
     if not len(samples) or not np.isfinite(samples).all():
         raise ValueError("Tệp không có mẫu hoặc chứa giá trị mẫu không hữu hạn.")
-    peak = float(np.abs(samples).max())
+    frame, channel = divmod(int(np.abs(samples).argmax()), samples.shape[1])
+    peak = abs(float(samples[frame, channel]))
     # Preserve ordinary floating-point headroom; bound DOUBLE files before
     # squaring, filtering and comparing stereo energy downstream.
     if peak > np.finfo(np.float32).max.item():
@@ -108,4 +131,5 @@ def analyze(data: bytes) -> Report:
     for band, (low, high) in BAND_LIMITS.items():
         bins = (frequencies >= low) & (frequencies < high)
         bands[band] = float(100 * power[bins].sum() / total) if total and bins.any() else None
-    return Report(samples, rate, subtype, rms, peak, hits, lufs, frequencies, power, bands, container)
+    return Report(samples, rate, subtype, rms, peak, hits, lufs, frequencies, power, bands, container,
+                  (frame, channel) if peak else None)

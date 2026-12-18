@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import sqlite3
+from statistics import median
 
 from .grade_cases import digest, line, stored, validate
 from .history import database
@@ -22,6 +23,7 @@ CRITERIA = {
 RATINGS = ("Đạt", "Chưa đạt", "Chưa thể kiểm tra")
 DECISIONS = ("Đồng ý", "Có cách khác hợp lý", "Bác bỏ", "Thiếu dữ liệu")
 LABELS = ("Đã đạt mục tiêu", "Cần sửa", "Nhiều lựa chọn hợp lý", "Thiếu dữ liệu")
+FL_RESULTS = ("Chưa quan sát", "Tự làm được", "Làm được khi có trợ giúp", "Chưa làm được")
 
 
 def case_id(case: dict) -> str:
@@ -50,7 +52,7 @@ def check_note(note: dict, duration: float) -> None:
 
 
 def check_audit(audit: dict) -> None:
-    if set(audit) != {"decision","reason","alternative","ratings"} or audit["decision"] not in DECISIONS:
+    if not isinstance(audit, dict) or set(audit) - {"fl_trial"} != {"decision","reason","alternative","ratings"} or audit["decision"] not in DECISIONS:
         raise ValueError("Thiếu kết luận đối chiếu.")
     if not isinstance(audit["reason"],str) or not 1 <= len(audit["reason"].strip()) <= 2000:
         raise ValueError("Ghi lý do cho kết luận, tối đa 2.000 ký tự.")
@@ -60,6 +62,13 @@ def check_audit(audit: dict) -> None:
     ratings = audit["ratings"]
     if not isinstance(ratings,dict) or ratings.keys() != CRITERIA.keys() or any(v not in RATINGS for v in ratings.values()):
         raise ValueError("Cần đánh giá cả năm tiêu chí.")
+    if "fl_trial" in audit:
+        trial = audit["fl_trial"]
+        if (not isinstance(trial, dict) or set(trial) != {"result", "observation"}
+                or trial["result"] not in FL_RESULTS[1:]
+                or not isinstance(trial["observation"], str)
+                or not 1 <= len(trial["observation"].strip()) <= 2000):
+            raise ValueError("Chọn kết quả thử trong FL Studio và ghi điều đã quan sát, tối đa 2.000 ký tự.")
 
 
 def history(conn: sqlite3.Connection, case: dict) -> dict[str,list[dict]]:
@@ -106,7 +115,7 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
         inputs = " + ".join(sorted(case.get("input_types",case["inputs"])))
         key = (case["provenance"],case["skill"],inputs)
         group = groups.setdefault(key,{"works":set(),"paired_works":set(),"cases":0,"disputed":0,"votes":0,
-                                       "audited":0,"paired":0,
+                                       "audited":0,"paired":0,"overlaps":[],"trials":Counter(),
                                        "rated":Counter(),"passed":Counter()})
         work = case["original_work"].strip().casefold()
         group["works"].add(work)
@@ -125,6 +134,9 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
                 continue
             note = latest["note"]
             group["votes"] += 1
+            trial = audit.get("fl_trial", {})
+            outcome_fl = trial.get("result", FL_RESULTS[0])
+            group["trials"][outcome_fl] += 1
             for field,rating in audit["ratings"].items():
                 if rating == RATINGS[2]:
                     continue
@@ -137,9 +149,13 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
             overlap = None
             if human and machine:
                 intersection = max(0.,min(human[1],machine[1])-max(human[0],machine[0]))
-                overlap = round(intersection/(max(human[1],machine[1])-min(human[0],machine[0])),3)
+                union = human[1]-human[0]+machine[1]-machine[0]-intersection
+                overlap = intersection/union
+                group["overlaps"].append(overlap)
+                overlap = round(overlap, 3)
             details.append({"Dự án":case["project"],"Take":case["take"],"Mã":name,"Nhãn":note["label"],
                             "Kết luận":audit["decision"],"Lý do":audit["reason"],"Giao / hợp":overlap,
+                            "Thử trong FL Studio":outcome_fl,"Quan sát":trial.get("observation",""),
                             **{CRITERIA[k]:v for k,v in audit["ratings"].items()}})
     totals = []
     for (origin,skill,inputs),group in sorted(groups.items()):
@@ -147,11 +163,24 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
         for field,title in {**CRITERIA,"false_alarm":"Bắt lỗi oan trên bài đã ổn"}.items():
             rated = group["rated"][field]
             ratios[title] = f"{group['passed'][field]}/{rated}" if rated else "—"
+        overlaps = group["overlaps"]
+        trials = group["trials"]
+        observed = group["votes"] - trials[FL_RESULTS[0]]
         totals.append({"Nguồn":origin,"Kỹ năng":skill,"Đầu vào":inputs,"Bài gốc":len(group["works"]),
                        "Ca":group["cases"],"Ca đã đối chiếu":group["audited"],"Phiếu":group["votes"],
                        "Ca có ít nhất hai phiếu":group["paired"],"Bài gốc có ca hai phiếu":len(group["paired_works"]),
-                       "Ca bất đồng":group["disputed"],**ratios})
+                       "Ca bất đồng":group["disputed"],
+                       "Phiếu đủ hai mốc":len(overlaps),
+                       "Trung vị giao / hợp":round(median(overlaps), 3) if overlaps else None,
+                       "Phiếu đã thử FL Studio":observed,
+                       "Tự làm / đã thử":f"{trials[FL_RESULTS[1]]}/{observed}" if observed else "—",
+                       "Cần trợ giúp":trials[FL_RESULTS[2]], "Chưa làm được":trials[FL_RESULTS[3]],
+                       **ratios})
     return totals,details
+
+
+def aggregate_report(totals: list[dict], include_synthetic: bool) -> dict:
+    return {"format": "grading-pilot/1", "includes_synthetic": include_synthetic, "groups": totals}
 
 
 def _merge(conn: sqlite3.Connection, case: dict, incoming: dict[str,list[dict]]) -> None:
@@ -267,7 +296,7 @@ def main() -> None:
             cases = [case for case in stored(snapshot) if args.include_synthetic or case["provenance"] != "synthetic"]
             validate(cases)
             totals, _ = pilot_report(snapshot, cases)
-        report = {"format": "grading-pilot/1", "includes_synthetic": args.include_synthetic, "groups": totals}
+        report = aggregate_report(totals, args.include_synthetic)
         if args.out:
             with args.out.open("x", encoding="utf-8") as stream:
                 json.dump(report, stream, ensure_ascii=False, indent=2)

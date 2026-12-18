@@ -1,0 +1,66 @@
+skill	source	evidence
+signal_flow	fl-mixer	Ảnh hoặc sơ đồ đường đi từ nguồn tới Master và mốc nghe khi tắt đúng kênh.
+gain_staging	fl-mixer	Hai mức đỉnh đầu vào, thời điểm lớn nhất và cách tránh quá tải khi thu lại.
+level_balance	fl-balance	Chênh lệch fader đã thử và một từ nghe rõ hơn hoặc bị che ở cùng mốc.
+spectrum	fl-peq2	Phổ của hai nốt có ghi tần số cơ bản và một họa âm ở mỗi nốt.
+eq	fl-peq2	Tần số, Q, gain và mốc nghe khi bypass ở cùng mức.
+pulse	fl-piano	Bốn phách trên lưới và bản gõ có đánh dấu phách một.
+piano_triads	rb-voicing	Ba tên nốt và bản chơi lại có xác định nốt bậc ba.
+voice_leading	rb-voicing	Hai cách xếp hợp âm và đường đi của từng bè qua điểm đổi.
+groove	fl-quant	Hai vòng cùng tempo và độ lệch của một nốt so với kick.
+vocal_comp	fl-playlist	Mã hai take, vị trí cắt và đoạn nghe xuyên qua điểm nối.
+arrangement	pop-form	Sơ đồ số ô của verse và chorus kèm một thay đổi nghe được.
+demo_qc	fl-export	Tên hai phiên bản và nhận xét trước, sau tại cùng ba mốc.
+keys	fl-piano	Âm chủ dự đoán, quãng đã thử và câu nhạc kiểm tra trên bàn phím.
+reading	fl-piano	Đoạn đọc có ghi phách vào và hợp âm đã đối chiếu với bản ký âm.
+sevenths	rb-voicing	Tên hợp âm và hai bè dẫn về hợp âm đích.
+band_keys	rb-voicing	Hai bản đệm và mốc kiểm tra xung đột với bass hoặc lead.
+midi_edit	fl-quant	Bản MIDI, hai âm sắc đã thử và vị trí cắt hoặc crossfade trong WAV.
+routing	fl-mixer	Sơ đồ send, return và kết quả khi tắt riêng từng đường.
+sound_design	live-instruments/Operator	Hai patch chỉ đổi một tham số và một đặc điểm phổ đã kiểm tra.
+melody	fl-piano	Câu gốc và câu biến tấu có ghi phần giữ nguyên.
+reharm	rb-voicing	Hai vòng hợp âm, một nốt chung và chỗ giai điệu đổi cảm giác.
+vocal_edit	pop-doubles	Mốc phụ âm, nguyên âm và đối chiếu take trước sau chỉnh.
+compression	fl-limiter	Threshold, attack, release và mốc so transient sau cân mức.
+space	fl-mixer	Mức send, độ dài đuôi và kết quả thử mono tại câu kế tiếp.
+bus_mix	fl-shaper	Một mốc nghe stereo và mono với nhận xét về đầu trống hoặc bè trầm.
+mastering	itu-1770	Số đo trước và sau xử lý kèm mốc nghe lại ở đoạn lớn và nhỏ.
+sample_log	kit	Mỗi track có tên file, mã nguồn và nơi lưu bằng chứng hoặc trạng thái chưa rõ.
+release_plan	kit	Lịch có phiên bản, ngày dự kiến, người duyệt và hạng mục chưa xong.
+modes	fl-piano	Hai câu trên nền D và vị trí B hoặc B♭ đã nghe lại.
+modulation	rb-voicing	Vị trí D7 về G và câu tiếp theo dùng để kiểm tra tâm giọng.
+substitution	rb-voicing	Hai nốt giữ nguyên, nốt trầm thay đổi và nhận xét sau khi bật lại bass.
+improvisation	fl-piano	Ba câu thu có đánh dấu phách nghỉ trước khi chỉnh lưới.
+bass_808	fl-sampler	Nốt gốc, cửa sổ đo ổn định và kết quả khi bật lại kick.
+sample_chop	fl-playlist	Thứ tự bốn lát, độ dài vòng và kết quả nghe tại ba điểm nối.
+hook_writing	pop-contrast	Cùng lời trên hai nốt kết và một từ đã thử hát lại.
+countermelody	fl-piano	Phách vào của từng bè và một mốc đối chiếu sau khi mute.
+transitions	pop-drop	Mốc đầu chorus và bản nghe qua khoảng nghỉ với return đang bật.
+mic_placement	fl-mixer	Vị trí micro của hai lần thử, mốc tiếng bật hơi và lần thu kiểm tra.
+vocal_eq	fl-peq2	Thông số bell và cùng một chữ được so ở solo lẫn trong mix.
+de_essing	fl-automation	Hai mốc âm xì, mức giảm và nhận xét độ rõ của nguyên âm sau đó.
+delay_throw	fl-automation	Điểm mở send, mốc đầu tiếng lặp và khoảng cách đo được.
+vocal_arrangement	pop-bvs	Mã take cho từng bè, nốt hát và kết quả kiểm tra mono.
+transient_shape	fl-balance	Độ dài vùng thay đổi và một mốc kiểm tra phần đuôi giữ nguyên.
+sidechain	fl-limiter	Sơ đồ tín hiệu điều khiển, hai giá trị release và mốc bass hồi.
+stereo_width	fl-shaper	Bản stereo và nhận xét sau gộp mono tại cùng một điểm.
+mix_automation	fl-automation	Đường gain và mức bè ở ba mốc trước, trong và sau câu.
+reference_mix	fl-balance	Hai mốc tương ứng, cách cân mức và kết quả thử trên hệ thống thứ hai.
+saturation	live-instruments/Operator	Phổ trước sau, mức bù và vị trí nghe lại đầu âm.
+crest_factor	itu-1770	Peak, RMS, LUFS và crest của hai đoạn với mốc thời gian.
+intersample_peak	itu-1770	Chênh lệch hai loại đỉnh ở A và B kèm tên meter và sample rate.
+limiter_chain	fl-limiter	Hai thứ tự xử lý, mức đỉnh cuối mỗi chuỗi và mốc nghe sau cân mức.
+translation	live-utility	Hai hệ thống nghe, cùng mốc nhạc và kết quả so với tham chiếu.
+export_qc	fl-export	Thông số hai tệp đã mở lại và mốc đuôi cuối cùng còn nghe được.
+rights_inventory	kit	Tách mã tác phẩm và mã bản ghi, kèm một điểm cần xác minh.
+sample_terms	kit	Đối chiếu từng mã với mục đích sử dụng và ghi dòng chứng cứ còn thiếu.
+song_credits	kit	Bảng tên, vai trò, mã liên quan và trạng thái xác nhận tên.
+distribution	kit	Kết quả kiểm phiếu trên cả hai WAV và ghi chú phần còn chờ duyệt.
+portfolio_case	kit	Hồ sơ đã mở lại được, hai tên tệp và một nhận xét có mốc nghe.
+finger_crossing	fl-piano	Hai lần chơi có vị trí nốt Fa và ghi chú về cách chuyển ngón.
+broken_chords	rb-voicing	Hai mẫu đệm Đô trưởng có cùng ba bậc và tiết tấu khác nhau.
+lead_sheet_comp	rb-voicing	Bản đệm C và G ghi rõ phách đổi hợp âm cùng hai khoảng nghỉ.
+keyboard_timing	fl-quant	Bản MIDI gốc, bản sửa và độ dịch đầu nốt theo phách.
+piano_velocity	fl-piano	Hai tệp MIDI có cùng đầu nốt và bảng velocity từng phách.
+piano_gate	fl-piano	Hai thời lượng giữ phím và phép tính khoảng nghỉ tới nốt kế.
+piano_pedal	fl-piano	Mốc nhả phím, thời gian ngân thêm và nhận xét trước khi bật lại pedal.

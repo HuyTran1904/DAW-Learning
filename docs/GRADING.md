@@ -1,5 +1,61 @@
 # Chấm bài trên máy
 
+## Nghe A/B theo thể loại
+
+Chọn thẻ thể loại trước khi chấm. Khi có mốc nghe, mỗi nhóm được chọn có một câu hỏi cho kỹ năng hiện tại. V-Pop thuộc nhóm Pop. Pop ballad có cả Pop và Ballad. Trap Soul có cả Trap và R&B. Với bài pha trộn, chọn câu hỏi phù hợp với các bè thực sự có trong bài.
+
+Ví dụ, khi nghe bè đôi, thử tắt rồi bật bè ở cùng một câu với mức phát cố định. Với Pop, ghi chữ ở hook khó nghe hơn. Với Ballad, so thời điểm ngắt âm cuối. Với R&B, nghe đường nét chỗ luyến. Với Trap, kiểm tra phụ âm ở câu rap nhanh. Ghi lại mốc nghe và lý do chọn A, B hoặc chưa nghe rõ khác biệt.
+
+**Độ tin cậy** cho biết căn cứ của nhận xét. Số đo trực tiếp mô tả tín hiệu. Ước lượng phụ thuộc cách dò nốt, attack hoặc nội suy đỉnh. Khi thiếu dữ liệu, bổ sung đầu vào theo hướng dẫn. Nếu đã kiểm tra kick và 808 mà chưa tìm thấy đoạn trùng dải, nghe lại cùng đoạn với từng stem rồi bật cả hai để kiểm tra. Mỗi kết quả chỉ áp dụng cho lượt nộp đó.
+
+Các câu hỏi là gợi ý thực hành do ứng dụng cung cấp. Đổi thẻ giữ nguyên phép đo và mốc nghe. Lịch sử và JSONL lưu câu hỏi cùng căn cứ của lượt chấm. Người duyệt chỉ xem phần này sau khi lưu phiếu nghe độc lập.
+
+## Bài thực hành với stem vocal và đàn
+
+Mỗi kỹ năng có gói WAV mẫu ở đầu trang **Chấm bài sản xuất**. Dùng A.wav làm mix, tải các stem theo hướng dẫn rồi xác nhận cùng vùng xuất. Dùng B.wav để đối chiếu. Các tệp mẫu nguyên gốc được nhận diện bằng SHA-256 và tự gắn nhãn tổng hợp. Nếu đã chỉnh sửa hoặc mã hóa lại toàn bộ tệp mẫu, chọn nguồn **Tín hiệu tổng hợp** khi lưu.
+
+**Giọng chính và bè đôi** dùng lead.wav và double.wav với mức tương đối được giữ nguyên. Trong các cửa sổ đủ 0,5 giây, mỗi stem phải có RMS ít nhất 0,001 FS và 5% mức RMS lớn nhất của chính nó. Chọn cửa sổ có giá trị RMS nhỏ hơn giữa hai stem cao nhất. Đo 20 log10 của tỷ số RMS bè đôi trên giọng chính. Mẫu dùng hai âm sin và cho khoảng −6,02 dB từ 0,5 đến 1 giây. Hai tiếng có thể nằm ở các thời điểm khác nhau trong cửa sổ. Nghe lại trong mix, thử hạ bè đôi 2 dB rồi so cùng một chữ trên A/B. Chưa kiểm định khả năng nghe rõ lời trên giọng thật.
+
+**Cách xếp hợp âm ba** dùng keys.wav. Đặt mốc trong phần đàn giữ đều. Bộ dò xem tối đa một giây, cần ít nhất 0,6 giây và cùng ba nốt ở hai nửa đoạn. Với mẫu ở mốc 0, kiểm tra MIDI 60, 64, 67 trên Piano roll. B nâng 64 lên 76. So nốt cao và nghe lại với bass. Họa âm, pedal và nốt lướt có thể làm sai ước lượng. Không áp dụng cho hợp âm mở rộng.
+
+## Chọn âm và thiết kế âm thanh
+
+Tải ZIP của từng bài. Nạp A.wav và patch.wav rồi xác nhận cùng vùng xuất. Đặt mốc ở 0 giây với mẫu hoặc ở đầu một nốt riêng khi dùng bản thu của bạn. Nạp B.wav và B-patch.wav để đo lại đúng 0,5 giây đó. Nghe riêng nhạc cụ rồi nghe cùng phần đệm ở mức âm tương đương.
+
+**Chọn âm cho bè chính** đo tỷ lệ năng lượng từ 2 đến dưới 4 kHz trong dải từ 80 Hz đến dưới 4 kHz, cộng công suất các kênh. Với mẫu, tăng họa âm 2,4 kHz làm tỷ lệ tăng từ 20% lên 50%. Đổi preset với cùng MIDI và velocity rồi nghe xem giai điệu có rõ hơn khi bật phần đệm. Cao độ và EQ cũng ảnh hưởng đến tỷ lệ này. Xem [Fruity Parametric EQ 2](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm) và phần Operator trong [Live Instrument Reference](https://www.ableton.com/en/manual/live-instrument-reference/).
+
+**Thiết kế âm thanh** so RMS ở 300–500 ms với 100 ms đầu. Mẫu A cho −6,02 dB và B cho −12,04 dB. Giữ độ dài MIDI và hiệu ứng, thay Decay rồi nghe khoảng nghỉ trước nốt tiếp theo. Đuôi im lặng được ghi riêng. Reverb và nốt chồng có thể làm đổi số đo nên không thể suy ra giá trị Release. Xem [The release envelope](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm) và phần Simpler trong [Live Instrument Reference](https://www.ableton.com/en/manual/live-instrument-reference/).
+
+Bộ thử hiện có 19 ca thuộc 11 bài tổng hợp, gồm mười ca đủ đầu vào, tám ca thiếu dữ liệu bổ sung và một ca kick và 808 tách thời gian. Các số liệu 7 ca bên dưới thuộc lần nghiệm thu cũ.
+
+### Nghe độ hụt khi chuyển stereo sang mono
+
+Tải gói ZIP rồi mở A.wav. Trong đoạn 0,5–1 giây, đổi giữa **Stereo** và **Mono**. Bè 660 Hz của A ngược cực ở hai kênh nên mất đi khi cộng mono. Bè 220 Hz vẫn còn. Nạp B.wav và xác nhận cùng mốc để nghe lại đúng đoạn đó. Bản B giữ cả hai bè khi chuyển mono. Kết quả dự kiến là −6,99 dB ở A và 0 dB ở B.
+
+Ứng dụng lấy trung bình trái và phải theo công thức Mid trong [Fruity Stereo Shaper](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Stereo%20Shaper.htm). Mỗi lượt nghe stereo và mono của một bản dùng chung hệ số phát để giữ chênh lệch. Vòng lặp A/B giữa hai bản xuất có thể cân loudness riêng.
+
+Máy đo so RMS mono với RMS gộp hai kênh trong từng đoạn 0,5 giây, kể cả đoạn kết thúc ở mẫu cuối. Bỏ qua đoạn dưới −60 dBFS RMS hoặc dưới 5% RMS lớn nhất trong các đoạn. Tỷ lệ thấp nhất xác định mốc nghe của A. B được đo ở đúng mốc đó khi đủ tín hiệu. Pan lệch hoặc hiệu ứng tạo chiều rộng cũng có thể làm thay đổi mức. Bypass từng hiệu ứng rồi so lại cả bản phối. Thử kiểm tra riêng phần trầm theo gợi ý về Bass Mono trong [Ableton Utility](https://www.ableton.com/en/manual/live-audio-effect-reference/#utility).
+
+### Kiểm tra đỉnh và độ động của bản master
+
+Chỉ cần WAV A. Mở bài mastering, tải ZIP rồi nghe A ở mức nhỏ. Ứng dụng chọn tối đa hai giây quanh đỉnh nội suy lớn nhất. Với mẫu A, đỉnh mẫu khoảng −2,03 dBFS và đỉnh nội suy khoảng +1,00 dBFS ở 1,1 giây. Nạp B và xác nhận cùng điểm đầu để so đầu âm. Bảng dùng WAV gốc, còn bộ phát A/B cân mức khi đo được loudness ở cả hai bản. Hai bản có thể đạt đỉnh ở các mốc khác nhau.
+
+Thử thay đổi GAIN trên trang LIMIT theo [hướng dẫn Fruity Limiter](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm), xuất lại cùng vùng và so ở mức nghe tương đương. Crest là chênh lệch đỉnh mẫu và RMS toàn tệp. Đỉnh nội suy 4× chỉ là ước lượng. Hãy đối chiếu bằng máy đo true peak độc lập trước khi giao tệp. [ITU-R BS.1770-5](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en) là tài liệu tham khảo về phép đo. Các phép thử này chưa xác nhận ứng dụng đạt chuẩn hay kết luận bản xuất có méo nghe được.
+
+### Đối chiếu giai điệu đơn âm với MIDI
+
+Tải ZIP của bài giai điệu. Chọn A.wav, reference.mid và solo.wav. Kiểm tra bè MIDI và xác nhận các tệp cùng mốc. Trong mẫu, nốt MIDI 69 dài từ 2,25 đến 4,25 giây. Nghe luân phiên stem và nốt đích trước khi chọn B.wav và B-solo.wav để đo lại. Độ lệch dự kiến đi từ khoảng +100 cent đến gần 0 cent.
+
+Ứng dụng chọn nốt có trị tuyệt đối của độ lệch trung vị lớn nhất. Chỉ xét nốt MIDI 36–83 nằm trọn trong stem, có ít nhất 5 khung và số khung nhận ra tương ứng tối thiểu nửa thời lượng nốt ở bước 32 ms. B được đo tại cùng nốt, cùng mốc. Mức lệch có thể do luyến, vibrato, nhận nhầm quãng tám hoặc MIDI không cùng thời gian. Kiểm tra mốc đầu và cuối trong Piano roll, nghe lại cả câu rồi ghi lý do chọn bản. Kết quả chỉ mô tả cao độ so với nốt đích.
+
+Giữ tệp gốc để duyệt độc lập. Ứng dụng kiểm tra SHA-256 của MIDI và WAV, lưu nhãn bè đã chọn và số đo trong ca. Phần duyệt cho phép tải lại MIDI đã đối chiếu để mở trong DAW.
+
+### Đo lại sau khi chỉnh
+
+Khi A đã có đoạn nghe, tải B.wav và xác nhận hai bản cùng mốc bắt đầu. Chọn **Đo lại stem B tại mốc A**, nạp các tệp có tiền tố B- trong ZIP vào đúng vai trò rồi xác nhận chúng cùng vùng xuất với B. Với bản thu riêng, giữ nguyên mốc thời gian của câu nhạc. Nếu đã cắt hoặc dời câu, vị trí này có thể trỏ tới nội dung khác.
+
+Mẫu vocal có mức tương đối đi từ −6,02 đến −7,96 dB. Mẫu đàn có nốt ngoài cùng cách nhau 7 rồi 16 bán âm. Nghe cùng một đoạn trước khi quyết định giữ bản nào. Nếu không đủ tín hiệu tại mốc A, ứng dụng sẽ báo thiếu dữ liệu. Số đo và SHA-256 của stem B nằm trong revision.stem_recheck khi lưu thành công. Mở **Lịch sử dự án** và bật **Hiện cả bài thực hành tổng hợp** để xem lại mẫu. Tệp WAV do bạn giữ riêng.
+
 ## M5 · Học tiếp qua phiên mới
 
 Chọn **Lịch sử dự án**, chọn dự án và lượt chấm để xem mục tiêu, đề xuất, lựa chọn và phản tư. Với lựa chọn chưa nghe rõ, ứng dụng đề nghị kiểm tra lại cùng đoạn. **Nghe lại cặp WAV gốc** kiểm tra SHA-256 từng tệp trước khi mở trình phát. Chỉ những lượt đã xác nhận căn mốc mới phát đồng bộ. Tệp sao lưu SQLite bao gồm ca và lịch sử duyệt, phần WAV gốc do người học giữ riêng.
@@ -7,6 +63,17 @@ Chọn **Lịch sử dự án**, chọn dự án và lượt chấm để xem m�
 ## M3 và M4 · Báo cáo và tra cứu
 
 Mở **Duyệt nhận xét → Báo cáo pilot**. Mỗi nhóm đầu vào tính riêng bài gốc và take, một bài có thể góp mặt ở nhiều nhóm. Chỉ phiếu đã đối chiếu mới được tính vào năm tiêu chí. Các câu trả lời chưa thể kiểm tra được loại khỏi mẫu số. Báo cáo dùng đánh giá mới nhất của từng mã, giữ phiên bản cũ trong lịch sử. Bật tùy chọn ca tổng hợp để thử với dữ liệu mẫu.
+
+### Quan sát áp dụng hướng dẫn trong FL Studio
+
+1. Người duyệt nghe độc lập bản A và đánh dấu đoạn cần nghe trước khi đọc gợi ý. Nếu chưa xác định được đoạn, để trống cả hai mốc.
+2. Sau khi lưu phiếu nghe, đánh giá tính khả thi của thao tác. Nếu chỉ đọc hướng dẫn, giữ **Chưa quan sát** và để trống ô quan sát.
+3. Khi có dự án được phép sử dụng, để người học thử thao tác trên bản sao. Giữ cùng vùng xuất, nghe A/B ở mức phát tương đương và ghi bước đã làm, trợ giúp cần thiết hoặc điểm dừng. Không ghi thông tin cá nhân. Chọn **Tự làm được**, **Làm được khi có trợ giúp** hoặc **Chưa làm được** rồi lưu đối chiếu.
+4. Mở **Báo cáo pilot** và đối chiếu lại số phiếu với nhật ký. Mỗi người duyệt đóng góp kết quả mới nhất cho từng ca. Nếu nhiều người cùng quan sát một buổi, số phiếu có thể lớn hơn số lượt thử độc lập. Để kiểm tra khả năng áp dụng lại, cho người học thực hiện trên một bài khác ở phiên sau.
+
+**Tự làm / đã thử** loại các phiếu chưa quan sát, kể cả phiếu cũ. **Trung vị giao / hợp** tính trên các phiếu có cả đoạn người duyệt và đoạn ứng dụng chọn. Chẳng hạn, hai đoạn 0,5–1,5 giây và 1–2 giây trùng nhau 0,5 giây trên tổng 1,5 giây, cho tỷ lệ 0,333. Đoạn rời nhau tính 0. Thiếu một đoạn thì bỏ qua. Hai đoạn trùng nhau chưa chứng minh góp ý đúng về âm nhạc.
+
+**Tải báo cáo tổng hợp JSON** xuất cùng cấu trúc với lệnh report bên dưới. Tệp tổng hợp không chứa mã người duyệt, tên dự án hoặc ghi chú quan sát. Gói phiếu JSONL có lịch sử đầy đủ, gồm ghi chú quan sát. Ca tổng hợp mặc định bị loại khỏi báo cáo.
 
 Để gom nhiều phiếu vào thư viện pilot, chọn các gói JSONL trong **Duyệt nhận xét → Nhập phiếu từ máy khác**. Có thể chạy cùng quy trình bằng lệnh bên dưới. Nếu một gói lỗi hoặc mâu thuẫn với lịch sử, toàn bộ lượt nhập bị hủy. Nhập lại gói cũ giữ nguyên số phiếu. Một ca chỉ được tính là có hai phiếu khi ít nhất hai mã đã hoàn tất đối chiếu trên chính ca đó. Các take của cùng bài chỉ đếm một lần ở cột bài gốc trong từng nhóm.
 
@@ -99,3 +166,15 @@ Hash ID bài gốc quyết định train, validation hoặc test. Cùng dự án
 Ba ca đủ ngữ cảnh khớp vị trí đã tạo. Cả ba ca thiếu ngữ cảnh từ chối phán đoán đúng tiêu chí. Ca âm tính không bị báo lỗi chồng dải. Kiểm thử riêng loại trường hợp hai stem chỉ trùng dải cao. Các ca kiểm tra trích dẫn có ID, URL, mục thật và thao tác trong DAW; chưa có điểm chuyên gia cho tính phù hợp hoặc mức dễ thực hiện của lời khuyên. Khi có bài thật, người duyệt ghi riêng vị trí đúng/sai, bằng chứng có hỗ trợ nhận xét, đoạn nguồn có hỗ trợ nguyên tắc, thao tác thực hiện được và có bắt lỗi vô cớ hay không. Giữ nguyên các ý kiến bất đồng khi cả hai cách xử lý đều hợp mục tiêu.
 
 Ba luồng chính đi qua Streamlit AppTest với WAV stereo tự sinh, bản B, lưu SQLite và tạo nút xuất. Edge headless trên Windows đã tải và phát WAV thật, đo đầu ra A/B 440/880 Hz, mở trang chấm, tải hai WAV, kiểm tra chiều rộng 390 px và Tab trong trình phát. Chưa có buổi nghe trên loa/tai nghe với người học hoặc người duyệt.
+
+## Kiểm tra truy xuất với câu hỏi độc lập
+
+Trong **Duyệt nhận xét → Đánh giá truy xuất nguồn**, mở danh mục ID và section. Người duyệt gán mục chấp nhận cho từng câu trước khi xem kết quả. Dùng CSV UTF-8 có dòng đầu `question,source_id,section`. Có thể lặp câu với nhiều mục chấp nhận. Để trống hai cột cuối khi kho hiện tại thiếu nguồn phù hợp. Trang chấm tối đa 200 câu khác nhau, hiển thị thứ hạng theo đúng mục và đếm riêng câu ngoài phạm vi. Dùng tập dành riêng cho nghiệm thu; ghi ngày và phiên bản mã khi đối chiếu kết quả giữa các lần chạy.
+
+### Kiểm tra tìm kiếm tiếng Việt và tiếng Anh
+
+Tải **mẫu câu hỏi CSV** và **danh mục nguồn CSV** từ màn hình đánh giá. Giữ nguyên ID và tên mục. Một ID có thể có nhiều mục. Ví dụ, nguồn `live-instruments` có mục Operator và Simpler. Người duyệt chọn đúng mục trước khi xem kết quả. Giữ riêng một bộ câu hỏi mới để nghiệm thu sau khi điều chỉnh thuật toán.
+
+Bộ lọc **Chỉ xem câu cần kiểm tra lại** hiện câu có nguồn đúng ở hạng hai hoặc ba, câu không tìm được nguồn đúng và câu ngoài phạm vi nhưng vẫn nhận được kết quả. Các tỷ lệ phía trên và JSON luôn tính trên toàn bộ câu hỏi khác nhau trong tệp. Trong JSON, `missed` đếm câu có nhãn nhưng không tìm được mục đúng trong ba kết quả đầu. `unexpected_results` đếm câu ngoài phạm vi vẫn trả về tài liệu. Giữ tệp CSV gốc riêng để chạy lại cùng bộ câu hỏi.
+
+Chỉ mục FTS5 phiên bản 3 bổ sung cụm từ tương đương cho thuật ngữ sản xuất nhạc. Tra cứu tự do ưu tiên từ trùng tên, mục và chủ đề tài liệu. Việc cập nhật tự động dựng lại chỉ mục tìm kiếm khi mở kho. Những lượt chấm đã lưu vẫn giữ nguồn của lần chấm đó.

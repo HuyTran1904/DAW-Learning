@@ -14,7 +14,19 @@ ALIASES = {"diep khuc": "chorus arrangement", "phoi khi": "arrangement", "sau nh
            "lech nhip": "pocket timing", "trong tram": "kick bass", "duoi bass": "808 bass",
            "keo nhip":"pocket timing groove", "loi hat":"vocal", "do tre":"timing",
            "giong hat":"vocal", "hat be":"backing vocal", "hop am":"chord voicing"}
-COMMON_WORDS = set("cua va cho khi nhu bi van hoi voi co la nghe mot lam nao minh toi trong the de o cac nay".split())
+ALIASES.update({
+    "xuat rieng": "split export", "tung kenh": "tracks", "xuat stem": "stem export",
+    "dat moc": "marker", "danh dau doan": "marker section",
+    "tu dong hoa": "automation", "duong tu dong hoa": "automation clips",
+    "can not": "quantize quantizer", "vao luoi": "quantize grid", "luoi piano roll": "snap grid",
+    "sau phach": "behind timing", "xep be": "voicing voicings", "be doi": "double doubling tracking",
+    "thu chong": "double tracking", "dai tram": "bass", "do lon tich hop": "loudness lufs",
+    "dinh thuc": "true peak", "bo gioi han": "limiter limiting", "dat tran": "ceiling",
+    "cong hai kenh": "mono mid", "pho tan so": "spectrum",
+    "bo dao dong": "oscillator harmonics", "nha phim": "release", "duoi sample": "sampler decay",
+})
+COMMON_WORDS = set(("cua va cho khi nhu bi van hoi voi co la nghe mot lam nao minh toi trong the de o cac nay "
+                    "sao gi cach muon duoc a an of to in how is it for my on with").split())
 
 
 def words(value: str) -> set[str]:
@@ -65,7 +77,7 @@ def index(conn: sqlite3.Connection, catalog: Path = CATALOG) -> None:
 
 
 def fingerprint(catalog: Path) -> str:
-    return "fts5-v2-" + hashlib.sha256(catalog.read_bytes()).hexdigest()
+    return "fts5-v3-" + hashlib.sha256(catalog.read_bytes()).hexdigest()
 
 
 def ensure_index(conn: sqlite3.Connection) -> None:
@@ -89,7 +101,10 @@ def retrieve(conn: sqlite3.Connection, query: str, skill: str | None = None, lim
         metadata = words(" ".join(row[k] for k in ("title","section","skill","topics","genres")))
         matches = query_words & (metadata | words(row["note"]))
         if matches & metadata or len(matches) >= 2:
-            ranked.append((len(matches), row))
+            # A phrase in a learner question is more useful when it names a source topic.
+            # Keep the existing rubric selection order for skill-filtered grade evidence.
+            weight = 0 if skill else len(matches & metadata)
+            ranked.append((len(matches) + weight, row))
     ranked.sort(key=lambda item: -item[0])
     ordered = [row for _, row in ranked]
     authors = set()

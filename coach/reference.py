@@ -21,7 +21,8 @@ def matching_gains(a: Report, b: Report) -> tuple[float, float] | None:
 
 def preview(report: Report, gain_db: float) -> bytes:
     output = BytesIO()
-    sf.write(output, report.samples * 10**(gain_db/20), report.rate, format="WAV", subtype="PCM_24")
+    subtype = "FLOAT" if report.peak * 10**(gain_db/20) > 1 else "PCM_24"
+    sf.write(output, report.samples * 10**(gain_db/20), report.rate, format="WAV", subtype=subtype)
     return output.getvalue()
 
 

@@ -15,7 +15,7 @@ from coach.grade_cases import save_case, stored, training_rows
 from coach.grading_examples import example, examples
 from coach.grading_reviews import (
     CRITERIA, DECISIONS, LABELS, RATINGS, bundle, history, import_bundle,
-    import_bundles, pilot_report, revoke_training, submit, summary,
+    FL_RESULTS, aggregate_report, import_bundles, pilot_report, revoke_training, submit, summary,
 )
 from coach.history import database
 from coach.settings_ui import erase_library
@@ -24,6 +24,37 @@ NOTE = dict(label=LABELS[0],window_s=[.5,1.5],evidence="Hai đoạn khác mức"
             limitation="Cần nghe cùng lời",check="Loop lại ở mức nghe tương đương.")
 AUDIT = dict(decision=DECISIONS[0],reason="Có đoạn đối chiếu",alternative="",
              ratings={k:RATINGS[0] for k in CRITERIA})
+
+
+def test_trial_coverage_and_timing(tmp_path: Path) -> None:
+    with database(tmp_path/"pilot.db") as conn:
+        case = examples(conn)[0]
+        assert case["grade"]["window_s"] == [1., 2.]
+        for i, span in enumerate((None, [0.,1.], [1.,2.], None)):
+            note = dict(NOTE, window_s=span)
+            submit(conn, case, str(i), note, None, 0)
+            audit = dict(AUDIT)
+            if i:
+                audit["fl_trial"] = {"result": FL_RESULTS[i], "observation": "Nội dung riêng"}
+            submit(conn, case, str(i), note, audit, 1)
+        totals, details = pilot_report(conn, [case])
+        row, = totals
+        assert row["Phiếu"] == 4 and row["Phiếu đủ hai mốc"] == 2
+        assert row["Trung vị giao / hợp"] == .5
+        assert row["Tự làm / đã thử"] == "1/3" and row["Cần trợ giúp"] == row["Chưa làm được"] == 1
+        assert sum(d["Quan sát"] == "Nội dung riêng" for d in details) == 3
+        assert "Nội dung riêng" not in json.dumps(aggregate_report(totals, True), ensure_ascii=False)
+        for invalid in (None, {}, dict(result=FL_RESULTS[0], observation="abc"),
+                        dict(result=FL_RESULTS[1], observation=" ")):
+            with pytest.raises(ValueError, match="FL Studio"):
+                submit(conn, case, "0", dict(NOTE, window_s=None), dict(AUDIT, fl_trial=invalid), 2)
+        submit(conn, case, "3", note, dict(AUDIT, fl_trial=dict(result=FL_RESULTS[1], observation="Đã thử lại")), 2)
+        payload = bundle(case, history(conn,case)).encode()
+    with database(tmp_path/"copy.db") as conn:
+        import_bundle(conn, payload)
+        totals, _ = pilot_report(conn, stored(conn))
+        assert totals[0]["Tự làm / đã thử"] == "2/3"
+        assert totals[0]["Chưa làm được"] == 0
 
 
 def test_independent_notes_and_roundtrip(tmp_path: Path) -> None:
@@ -46,6 +77,7 @@ def test_independent_notes_and_roundtrip(tmp_path: Path) -> None:
         assert totals[0]["Phiếu"] == 2 and totals[0]["Ca bất đồng"] == 1
         assert totals[0]["Bắt lỗi oan trên bài đã ổn"] == "0/2"
         assert details[0]["Giao / hợp"] == pytest.approx(.333)
+        assert totals[0]["Tự làm / đã thử"] == "—"
         with pytest.raises(ValueError):
             submit(conn,case,"b",NOTE,AUDIT,2)
         with pytest.raises(ValueError):
@@ -136,13 +168,17 @@ def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:
     app.text_input[0].set_value("Thu").run()
     assert not app.exception and not app.error
     assert not any("Đối chiếu với gia sư" in s.value for s in app.subheader)
+    assert not any(c.value.startswith("Độ tin cậy") for c in app.caption)
     for widget,value in zip(app.text_area,[NOTE["evidence"],NOTE["limitation"],NOTE["check"]]):
         widget.set_value(value)
     app.selectbox[-1].set_value(LABELS[0])
     next(b for b in app.button if b.label=="Lưu phiếu nghe").click().run()
     assert any("Đối chiếu với gia sư" in s.value for s in app.subheader)
+    assert any(c.value.startswith("Độ tin cậy") for c in app.caption)
     app.selectbox[-1].set_value(DECISIONS[0])
     app.text_area[0].set_value("Đúng mục tiêu")
+    next(r for r in app.radio if r.label=="Kết quả người học thực hiện").set_value(FL_RESULTS[2])
+    next(t for t in app.text_area if t.label=="Điều quan sát được trong FL Studio").set_value("Cần chỉ vị trí Mixer")
     next(b for b in app.button if b.label=="Lưu đối chiếu").click().run()
     assert not app.exception and not app.error
     assert app.get("download_button")
@@ -153,6 +189,8 @@ def test_review_screen_hides_grade_until_saved(tmp_path: Path) -> None:
     assert not app.dataframe
     app.checkbox[0].check().run()
     assert len(app.dataframe) == 2 and not app.exception
+    assert app.dataframe[0].value.iloc[0]["Tự làm / đã thử"] == "0/1"
+    assert app.dataframe[1].value.iloc[0]["Quan sát"] == "Cần chỉ vị trí Mixer"
     with database(tmp_path/"practice.sqlite3") as conn:
         case, = stored(conn)
         assert summary(history(conn,case))["completed"] == 1

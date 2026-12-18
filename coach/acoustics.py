@@ -28,16 +28,26 @@ def stereo(report: Report) -> dict:
     }
 
 
+def interpolated_peak(samples: np.ndarray) -> tuple[float, int, int]:
+    """Return amplitude, frame on the 4x grid and zero-based channel."""
+    # Process with overlapping guards to preserve the interpolation filter at chunk edges.
+    peak = 0.0
+    frame = channel = 0
+    for start in range(0, len(samples), 65536):
+        end = min(start + 65536, len(samples))
+        lo = max(0, start-32)
+        up = resample_poly(samples[lo:end+32], 4, 1, axis=0)
+        block = np.abs(up[(start-lo)*4:(end-lo)*4])
+        pos, ch = divmod(int(block.argmax()), block.shape[1])
+        if block[pos, ch] > peak:
+            peak, frame, channel = float(block[pos, ch]), start*4+pos, ch
+    return peak, frame, channel
+
+
 def acoustic_metrics(report: Report) -> dict:
     hz, power = report.frequencies, report.power
     total = power.sum()
-    # Process with overlapping guards to preserve the interpolation filter at chunk edges.
-    peak = 0.0
-    for start in range(0, len(report.samples), 65536):
-        end = min(start + 65536, len(report.samples))
-        lo = max(0, start-32)
-        up = resample_poly(report.samples[lo:end+32], 4, 1, axis=0)
-        peak = max(peak, float(np.abs(up[(start-lo)*4:(end-lo)*4]).max()))
+    peak, _, _ = interpolated_peak(report.samples)
     width = max(1, round(.05*report.rate))
     starts = np.arange(0, len(report.samples), width)
     counts = np.diff(np.append(starts, len(report.samples)))

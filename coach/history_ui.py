@@ -7,11 +7,14 @@ from .ui.components import render_item_card, render_page_header
 from streamlit.components.v1 import html
 
 from . import history
+from .version_notes import delete_note, excerpt, project_notes, save_note
 from .ab_player import loop_html
 from .audio import Report, analyze
 from .grade_cases import digest, stored
 from .reference import matching_gains
 from .reassessment import reassess
+from .mono_check import describe_mono
+from .version_ui import history_trend, pair_panel, point_panel
 
 
 def save_form(path: Path, report: Report) -> None:
@@ -32,16 +35,30 @@ def save_form(path: Path, report: Report) -> None:
 
 def grading_history(cases: list[dict]) -> None:
     st.subheader("Lượt chấm và bài luyện tiếp theo")
-    case = st.selectbox("Lượt chấm",cases,format_func=lambda item:item["take"])
+    case = st.selectbox("Lượt chấm", cases, format_func=lambda item:item["take"], key="history_take")
     grade = case["grade"]
     revision = case["revision"]
     summary, next_step = st.columns(2, gap="small")
     with summary, render_item_card("history-grade", "Ưu tiên nghe lại", grade["priority"]):
         st.caption(case["goal"])
+        from .grading_ui import display_grade_context
         st.caption(grade["limitation"])
+        display_grade_context(grade)
         st.write("**Thao tác đã đề xuất**")
         st.text(grade["action"])
+        if case["skill"] == "mastering":
+            from .grading_ui import display_master
+            display_master(grade["measurements"], revision["measurements"] if revision else None)
         if revision:
+            if case["skill"] == "mixing" and "mono_check" in revision["measurements"]:
+                st.text("Bản B cùng mốc · "+describe_mono(revision["measurements"]["mono_check"]))
+                st.caption(grade["check"])
+            if case["skill"] == "arrangement" and "section_rms" in revision:
+                from .grading_ui import display_sections
+                display_sections(grade["measurements"], revision["section_rms"])
+            if "stem_recheck" in revision:
+                from .grading_ui import display_recheck
+                display_recheck(case["skill"], grade, revision["stem_recheck"]["measurements"])
             st.write("**Lựa chọn sau khi nghe**")
             st.text(revision.get("choice") or "Chưa ghi lựa chọn")
             if case["reflection"]:
@@ -85,11 +102,72 @@ def grading_history(cases: list[dict]) -> None:
             st.caption("Đã cân loudness." if gains else "Phát mức gốc vì thiếu số đo LUFS.")
 
 
+def note_panel(path: Path, project: str, version: str, version_id: int) -> None:
+    with history.database(path) as conn:
+        notes = {n["id"]: n for n in project_notes(conn, project) if n["version"] == version}
+        signal = conn.execute("SELECT digest FROM version_signals WHERE version_id=?", (version_id,)).fetchone()
+    st.subheader("Ghi chú theo thời gian")
+    st.caption(f"{version} · Ghi điều bạn nghe được, thay đổi muốn thử và cách nghe lại.")
+    saved = st.session_state.pop("note_saved", None)
+    if saved and saved[0] == version_id and saved[1] in notes:
+        st.session_state[f"cue_{version_id}"] = saved[1]
+        st.success("Đã cập nhật ghi chú.")
+    selected = None
+    if notes:
+        def label(key: int) -> str:
+            if key == 0:
+                return "Thêm ghi chú"
+            n = notes[key]
+            return f"{n['seconds']:.3f} s · {n['note'][:70]}"
+
+        selected = st.selectbox("Mốc đã lưu", [0, *notes], format_func=label, key=f"cue_{version_id}") or None
+    item = notes.get(selected)
+    key = f"note_{version_id}_{selected}"
+    with st.form(key):
+        seconds = st.number_input("Mốc nghe (giây)", min_value=0., value=item["seconds"] if item else 0.,
+                                  step=.1, format="%.3f", key=key+"_seconds")
+        text = st.text_area("Ghi chú phiên bản", value=item["note"] if item else "", max_chars=4000,
+                            key=key+"_text", placeholder="Ví dụ: Kick bị mờ khi 808 vào. Solo hai bè rồi bật lại mix.")
+        if st.form_submit_button("Cập nhật ghi chú" if item else "Lưu ghi chú"):
+            try:
+                with history.database(path) as conn:
+                    saved_id = save_note(conn, version_id, seconds, text, selected)
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.session_state["note_saved"] = (version_id, saved_id)
+                st.rerun()
+    if not item:
+        return
+    if signal:
+        with st.expander("Nghe từ mốc đã lưu"):
+            st.caption("Chọn lại đúng bản xuất để nghe tối đa 5 giây. Ứng dụng chỉ lưu mã kiểm tra tín hiệu.")
+            upload = st.file_uploader("Bản xuất của phiên bản này", type=["wav","flac","mp3"],
+                                      key=f"note_audio_{version_id}")
+            if upload:
+                try:
+                    clip = excerpt(analyze(upload.getvalue()), signal[0], item["seconds"])
+                except ValueError as exc:
+                    st.warning(str(exc))
+                else:
+                    st.audio(clip, format="audio/wav")
+    else:
+        st.caption("Bản lưu cũ chưa có mã kiểm tra tín hiệu. Nghe lại mốc này trong DAW.")
+    confirmed = st.checkbox("Xác nhận xóa ghi chú này", key=key+"_confirm")
+    if st.button("Xóa ghi chú", disabled=not confirmed, key=key+"_remove"):
+        with history.database(path) as conn:
+            delete_note(conn, version_id, selected)
+        st.rerun()
+
+
 def history_page(path: Path) -> None:
     render_page_header("Lịch sử dự án", "Mở lại các take, số đo và lựa chọn A/B.", "SẢN XUẤT & ĐÁNH GIÁ", "produce")
     with history.database(path) as conn:
-        cases = [c for c in stored(conn) if c["provenance"] != "synthetic"]
+        cases = stored(conn)
+    if any(c["provenance"] == "synthetic" for c in cases) and not st.checkbox("Hiện cả bài thực hành tổng hợp"):
+        cases = [c for c in cases if c["provenance"] != "synthetic"]
     names = sorted(set(history.projects(path)) | {case["project"] for case in cases})
+    take = st.session_state.pop("studio_take", None)
     if not names:
         st.info("Phân tích một bản WAV và chọn Lưu kết quả để tạo phiên bản đầu tiên.")
         return
@@ -99,6 +177,10 @@ def history_page(path: Path) -> None:
     project = st.selectbox("Dự án", names, key="history_project")
     graded = [case for case in cases if case["project"] == project]
     if graded:
+        if take and recent and recent[0] == project:
+            match = next((case for case in graded if case["take"] == take), None)
+            if match:
+                st.session_state["history_take"] = match
         grading_history(graded)
     entries = {row["version"]: row for row in history.versions(path, project)}
     if not entries:
@@ -138,7 +220,13 @@ def history_page(path: Path) -> None:
                     st.error(str(exc))
                 else:
                     st.success("Đã cập nhật nhận xét cho cặp phiên bản này.")
+    note_panel(path, project, selected, row["id"])
+    point_panel(after, row["id"])
+    history_trend(project, entries)
+    if others:
+        pair_panel(path, entries[baseline], row)
     with render_item_card("history-remove"):
+        st.caption("Xóa phiên bản cũng xóa ghi chú theo thời gian và nhận xét A/B liên quan.")
         confirm = st.checkbox(f"Xác nhận xóa {project} · {selected}", key=f"delete-{row['id']}")
         if st.button("Xóa phiên bản", key="delete_version", disabled=not confirm):
             history.delete(path, row["id"])

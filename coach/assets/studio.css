@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root { --bg:#0B0E14; --side:#0F131C; --surface:#141A26; --text:#F1F5F9; --muted:#94A3B8; --accent:#2DD4BF; --edge:rgba(255,255,255,.08); --body-font:'Be Vietnam Pro','Segoe UI',sans-serif; --heading-font:'Bricolage Grotesque','Be Vietnam Pro','Segoe UI',sans-serif; --mono:'JetBrains Mono',Consolas,monospace; }
 /* Preserve Streamlit's Material Symbols and other icon families. */
 :where(:root, html, body, .stApp, [class*="css"], [data-testid="stAppViewContainer"],
