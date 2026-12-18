@@ -29,8 +29,8 @@ def test_overlap_and_relative_levels():
     assert min(check.first_share, check.second_share) > 99
 
 
-def test_stems_screen():
-    app = AppTest.from_file("app.py").run()
+def test_stems_screen(isolated_app: str):
+    app = AppTest.from_file(isolated_app).run()
     files = [recording("bass.wav", 100), recording("keys.wav", 150)]
     with patch("streamlit.file_uploader", return_value=files):
         app.radio[0].set_value("Phân tích stem").run()

@@ -61,14 +61,14 @@ def test_save_compare_delete_through_ui(tmp_path):
             app.button[0].click().run()
             assert app.success and not app.exception
     app = AppTest.from_file(str(entry), default_timeout=30).run()
-    app.radio[0].set_value("Lịch sử dự án").run()
+    app.sidebar.radio[0].set_value("Lịch sử dự án").run()
     assert [box.value for box in app.selectbox] == ["Demo", "V2", "V1"]
     assert "B − A" in app.dataframe[0].value.columns
     assert any("+6.02 dB" in item.value for item in app.markdown)
     app.text_area[0].set_value("Compared at matched playback level.")
     app.button[0].click().run()
     assert app.success and not app.exception
-    app.radio[0].set_value("Cây kỹ năng").run()
+    app.sidebar.radio[0].set_value("Cây kỹ năng").run()
     app.selectbox[0].set_value("gain_staging").run()
     app.text_area[0].set_value("Recording course, lesson 2")
     app.text_area[1].set_value("Demo V1 and V2: RMS increased by 6.02 dB.")
@@ -77,7 +77,7 @@ def test_save_compare_delete_through_ui(tmp_path):
     app.button(key="FormSubmitter:practice_gain_staging-Lưu tiến độ").click().run()
     assert app.success
     app = AppTest.from_file(str(entry), default_timeout=30).run()
-    app.radio[0].set_value("Cây kỹ năng").run()
+    app.sidebar.radio[0].set_value("Cây kỹ năng").run()
     assert not any(item.value for item in app.checkbox)
     assert app.text_area[0].value == ""
     app.selectbox[0].set_value("gain_staging").run()

@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 from .studio_ui import CHART_STYLE
 import math
@@ -7,6 +8,7 @@ import streamlit.components.v1 as components
 
 from .audio import BAND_LIMITS, Report, analyze, supports_mp3
 from .reference import matching_gains, preview, spectrum_pair
+from .reference_passage_ui import comparison_cues, select_passages
 from .time_views import spectrogram, waveform
 from .acoustics import stereo
 from .ab_player import loop_html
@@ -18,7 +20,7 @@ def time_views(reports: list[Report], gains: tuple[float, float]) -> None:
     peak = max(0.001, *(r.peak * 10**(g / 20) for r, g in zip(reports, gains)))
     with render_item_card("reference-time-hint"):
         st.subheader("Dạng sóng và phổ theo thời gian")
-        st.caption("Hai bản bắt đầu ở giây 0 của từng tệp. Khoảng trống sau bản ngắn hơn là phần không có dữ liệu.")
+        st.caption("Trục thời gian tính từ đầu vùng đo. Khoảng trống sau bản ngắn hơn là phần không có dữ liệu.")
     for column, name, report, gain in zip(st.columns(2), ("A", "B"), reports, gains):
         with column, render_item_card(f"reference-time-{name}"):
             for is_frequency in (False, True):
@@ -40,8 +42,8 @@ def time_views(reports: list[Report], gains: tuple[float, float]) -> None:
         st.caption("Waveform bao phủ mẫu nhỏ nhất và lớn nhất ở mọi kênh. Màu phổ biểu diễn mật độ công suất trung bình trong từng ô; chi tiết ngắn có thể bị làm mờ.")
 
 
-def reference_page() -> None:
-    render_page_header("So sánh tham chiếu", "Chọn hai đoạn cùng vai trò, ví dụ điệp khúc với điệp khúc. Các số đo dùng toàn bộ đoạn đã tải.", "STUDIO & PHÂN TÍCH", "studio")
+def reference_page(path: Path | None = None) -> None:
+    render_page_header("So sánh tham chiếu", "Chọn hai đoạn cùng vai trò, ví dụ điệp khúc với điệp khúc. Bạn có thể đặt mốc riêng cho mỗi tệp.", "STUDIO & PHÂN TÍCH", "studio")
     formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
     a_file = st.file_uploader("A · Bản của bạn", type=formats)
     b_file = st.file_uploader("B · Bản tham chiếu", type=formats)
@@ -54,19 +56,28 @@ def reference_page() -> None:
         except ValueError as exc:
             st.error(f"Bản {label}: {exc}")
             return
-    a, b = reports
+    selected = select_passages(reports[0], reports[1])
+    if selected is None:
+        return
+    a, b, starts = selected
+    trimmed = a is not reports[0] or b is not reports[1]
+    reports = [a, b]
     gains = matching_gains(a, b)
     match = st.checkbox("Cân loudness khi nghe", value=gains is not None, disabled=gains is None)
     if gains is None:
-        st.info("Đang phát file gốc vì ít nhất một bản chưa đo được integrated LUFS.")
+        st.info("Giữ mức gốc vì ít nhất một đoạn chưa đo được integrated LUFS.")
     matched = match and gains is not None
     playback = gains if matched else (0.0, 0.0)
     for column, label, report, upload, gain in zip(st.columns(2), ("A", "B"), reports, (a_file, b_file), playback):
         with column, render_item_card(f"reference-audio-{label}"):
             loudness = "N/A" if report.lufs is None else f"{report.lufs:.1f} LUFS"
             st.markdown(f"**{label}** · {loudness} gốc · gain nghe {gain:+.1f} dB")
-            st.audio(preview(report, gain) if matched else upload.getvalue(),
-                     format="audio/wav" if matched else report.mime_type)
+            st.audio(preview(report, gain) if matched or trimmed else upload.getvalue(),
+                     format="audio/wav" if matched or trimmed else report.mime_type)
+    show_cues = st.checkbox("Tìm và nghe mốc khác biệt")
+    if show_cues:
+        with render_item_card("reference-cues", "Đối chiếu theo thời gian"):
+            comparison_cues(a, b, starts, playback, path=path, matched=matched)
     time_views(reports, playback)
     frequencies, left, right = spectrum_pair(a, b, playback)
     with render_item_card("reference-spectrum"):
@@ -85,9 +96,9 @@ def reference_page() -> None:
     with st.expander("Stereo và độ động"):
         st.dataframe([{"Bản": name, "Crest factor (dB)": 20*math.log10(r.peak/r.rms) if r.rms else None,
                        **stereo(r)} for name, r in zip(("A","B"), reports)], hide_index=True)
-    if st.checkbox("Nghe A/B đồng bộ theo mốc giây"):
+    if not show_cues and st.checkbox("Nghe A/B đồng bộ theo mốc giây"):
         with render_item_card("reference-ab", "Nghe A/B tại cùng mốc"):
             latest = min((len(r.samples)-1)/r.rate for r in reports)
             start = st.number_input("Bắt đầu đoạn lặp (giây)", 0., latest, 0.) if latest else 0.
             components.html(loop_html(a,b,start,playback), height=65)
-            st.caption("Hai bản dùng chung đồng hồ phát, lặp tối đa 8 giây. Mốc 0 là đầu tệp; hãy cắt cùng đoạn trước khi so sánh.")
+            st.caption(f"Hai bản dùng chung đồng hồ phát, lặp tối đa 8 giây. Mốc gốc A {starts[0]+start:.3f} s · B {starts[1]+start:.3f} s.")

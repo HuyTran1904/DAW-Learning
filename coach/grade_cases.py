@@ -9,7 +9,9 @@ import re
 import sqlite3
 from typing import Iterable
 
-from .grading import Exercise, RUBRICS
+from .genre_checks import genre_groups
+from .pocket import valid_beats
+from .grading import RECHECK_SKILLS, Exercise, RUBRICS, STEM_LABELS
 from .grading_library import citation, ensure_index, index, retrieve, CATALOG
 from .history import database
 
@@ -28,18 +30,9 @@ def partition(work: str) -> str:
 def make_case(work: str, project: str, take: str, task: Exercise, result: dict,
               assets: dict[str, str], revision: dict | None, reflection: str,
               provenance: str = "user-submission") -> dict:
-    groups = set()
-    for genre in task.genres:
-        label = genre.casefold()
-        if "pop" in label:
-            groups.add("Pop")
-        if "r&b" in label or "soul" in label:
-            groups.add("R&B")
-        if "trap" in label:
-            groups.add("Trap")
     return dict(schema=SCHEMA, analyzer="coach.audio+grading/1", original_work=work.strip(),
                 project=project.strip(), take=take.strip(), split=partition(work), genres=task.genres,
-                genre_groups=sorted(groups),
+                genre_groups=genre_groups(task.genres),
                 market=task.market, language=task.language, skill=task.skill, stage=task.stage, goal=task.goal,
                 bpm=task.bpm, grid_origin_s=task.origin, aligned=task.aligned, sections_s=list(task.sections),
                 inputs=assets, input_types=sorted([*assets, *(["section-markers"] if task.sections else []),
@@ -83,6 +76,13 @@ def validate(cases: Iterable[dict]) -> None:
             if (source.get("id"),source.get("url"),source.get("section")) not in catalog:
                 raise ValueError("Trích dẫn chưa khớp mục tài liệu đã kiểm tra.")
         interval = grade["window_s"]
+        if "genre_checks" in grade or "confidence" in grade:
+            prompts = grade.get("genre_checks")
+            groups = genre_groups(c["genres"])
+            if (not isinstance(grade.get("confidence"), str) or not grade["confidence"].strip()
+                    or not isinstance(prompts, dict) or sorted(prompts) != (groups if interval else [])
+                    or not all(isinstance(q, str) and q.strip() for q in prompts.values())):
+                raise ValueError("Kiểm tra độ tin cậy và câu hỏi nghe theo thể loại.")
         duration = grade["measurements"].get("Duration (s)",0)
         if interval is not None and not (len(interval) == 2 and 0 <= interval[0] < interval[1] <= duration):
             raise ValueError("Mốc nghe nằm ngoài WAV.")
@@ -92,6 +92,91 @@ def validate(cases: Iterable[dict]) -> None:
         if c["revision"]:
             revision = c["revision"]
             fingerprints.append(revision["sha256"])
+            if "mono_check" in revision["measurements"]:
+                mono = revision["measurements"]["mono_check"]
+                if (c["skill"] != "mixing" or not revision.get("aligned") or not interval
+                        or not isinstance(mono, dict) or mono.get("window_s") != interval
+                        or interval[1] > revision["measurements"]["Duration (s)"]
+                        or not isinstance(mono.get("cancelled"), bool)
+                        or (not mono["cancelled"] and not isinstance(mono.get("mono_delta_db"), (float,int)))):
+                    raise ValueError("Kiểm tra thời gian và số đo mono của B tại mốc A.")
+            if "section_rms" in revision:
+                marks = c["sections_s"]
+                if (c["skill"] != "arrangement" or not revision.get("aligned")
+                        or not isinstance(marks, list) or len(marks) != 4
+                        or not all(type(x) in (int, float) for x in marks)
+                        or marks != grade["measurements"].get("sections_s")
+                        or not 0 <= marks[0] < marks[1] <= marks[2] < marks[3] <= min(
+                            duration, revision["measurements"]["Duration (s)"])):
+                    raise ValueError("Mốc verse và chorus phải nằm trong cả hai bản đã căn.")
+                for levels in (grade["measurements"], revision["section_rms"]):
+                    if not isinstance(levels, dict) or not all(
+                            type(levels.get(k)) in (float, int) and 0 <= levels[k] < 1e39
+                            for k in ("verse_rms", "chorus_rms")):
+                        raise ValueError("Kiểm tra RMS của verse và chorus.")
+            if "stem_recheck" in revision:
+                check = revision["stem_recheck"]
+                if (c["skill"] not in RECHECK_SKILLS or not revision.get("aligned") or not interval
+                        or not isinstance(check, dict) or not isinstance(check.get("inputs"), dict)
+                        or set(check["inputs"]) != set(STEM_LABELS[c["skill"]])
+                        or not isinstance(check.get("measurements"), dict)
+                        or check["measurements"].get("window_s") != interval
+                        or interval[1] > revision["measurements"]["Duration (s)"]):
+                    raise ValueError("Đối chiếu stem B cần đúng vai trò và cùng mốc với A.")
+                fingerprints.extend(check["inputs"].values())
+                for values in (grade["measurements"], check["measurements"]):
+                    if c["skill"] == "pocket":
+                        if ("pulse" not in c["inputs"] or not c["aligned"]
+                                or not valid_beats(values, c["bpm"], c["grid_origin_s"], interval,
+                                                   grade["measurements"].get("first_beat"))):
+                            raise ValueError("Kiểm tra lưới phách và sai lệch của bè nhịp.")
+                    elif c["skill"] == "melody":
+                        if (not {"solo","midi"} <= c["inputs"].keys() or not c["aligned"]
+                                or values.get("midi") != grade["measurements"].get("midi")
+                                or values.get("midi") not in range(36,84)
+                                or [values.get("start_s"),values.get("end_s")] != interval
+                                or not isinstance(values.get("median_cents"), (int,float))
+                                or not -10000 < values["median_cents"] < 10000
+                                or not isinstance(values.get("within_50_cents_pct"), (int,float))
+                                or not 0 <= values["within_50_cents_pct"] <= 100):
+                            raise ValueError("Đối chiếu giai điệu cần cùng nốt MIDI và cùng mốc.")
+                    elif c["skill"] in ("selection", "design"):
+                        if ("patch" not in c["inputs"] or not c["aligned"] or values.get("window_s") != interval
+                                or abs(interval[1]-interval[0]-.5) > 1e-8):
+                            raise ValueError("Cần stem nhạc cụ cùng mốc 0,5 giây.")
+                        if c["skill"] == "selection":
+                            share = values.get("upper_share_pct")
+                            if type(share) not in (int, float) or not 0 <= share <= 100:
+                                raise ValueError("Kiểm tra tỷ lệ năng lượng phổ.")
+                        else:
+                            import math
+                            front, tail = values.get("front_rms"), values.get("tail_rms")
+                            db = values.get("tail_db")
+                            if (not all(type(v) in (float,int) and math.isfinite(v) for v in (front,tail))
+                                    or front < .001 or tail < 0 or "tail_db" not in values
+                                    or (tail == 0 and db is not None)
+                                    or (tail > 0 and (type(db) not in (int,float)
+                                        or not math.isclose(db, 20*math.log10(tail/front), abs_tol=1e-6)))):
+                                raise ValueError("Kiểm tra mức đầu và đuôi nốt.")
+                    elif c["skill"] == "lowend":
+                        kick, bass = values.get("kick_dbfs"), values.get("bass_dbfs")
+                        delta = values.get("bass_minus_kick_db")
+                        if (not {"kick", "808"} <= c["inputs"].keys() or not c["aligned"]
+                                or values.get("window_s") != interval
+                                or grade["measurements"].get("overlap_s") != interval
+                                or not all(type(x) in (float, int) and -80 <= x < 800 for x in (kick, bass))
+                                or type(delta) not in (float, int) or not abs(bass-kick-delta) < 1e-6):
+                            raise ValueError("Kiểm tra mức RMS của kick và 808 tại cùng mốc.")
+                    elif c["skill"] == "vocal":
+                        delta = values.get("double_minus_lead_db")
+                        if not isinstance(delta, (int, float)) or not -1000 < delta < 1000:
+                            raise ValueError("Thiếu mức chênh giọng chính và bè đôi.")
+                    else:
+                        notes = values.get("chord_midi")
+                        if (not isinstance(notes, list) or len(notes) != 3
+                                or not all(isinstance(n, int) and 0 <= n <= 127 for n in notes)
+                                or values.get("span_semitones") != notes[-1]-notes[0]):
+                            raise ValueError("Kiểm tra các nốt MIDI và khoảng cách hai bè ngoài.")
             if revision.get("choice") is not None:
                 if revision["choice"] not in {"Giữ A","Chọn B","Chưa nghe rõ khác biệt"} or not c["reflection"].strip():
                     raise ValueError("Lựa chọn A/B cần có lý do.")
@@ -142,7 +227,7 @@ def main() -> None:
     p.add_argument("--out", type=Path)
     p.add_argument("--split", choices=["train","validation","test"], default="train")
     p.add_argument("--query")
-    p.add_argument("--skill", help="arrangement, pocket, lowend, vocal, voicing")
+    p.add_argument("--skill", choices=list(RUBRICS))
     args = p.parse_args()
     with database(args.db) as conn:
         if args.command == "index":

@@ -13,17 +13,22 @@ from coach.reference_ui import reference_page
 from coach.stems_ui import stems_page
 from coach.planner_ui import planner_page
 from coach.tutor_ui import tutor_panel
+from coach.tutor import lesson_for
+from coach.mentor_ui import mentor_page, practice_panel
 from coach.lab_ui import laboratory
 from coach.course_ui import course_page
 from coach.settings_ui import settings_page
 from coach.practice_ui import practice_page
+from coach.first_session_ui import first_session_page
+from coach.ear_training_ui import ear_page
+from coach.diagnostic_ui import diagnostic_page
 from coach.preferences import model_name
 from coach.portfolio_ui import portfolio_page
-from coach.overview_ui import dashboard, weekly_page
+from coach.overview_ui import dashboard, monthly_page, weekly_page
 from coach.grading_ui import grading_page
 from coach.grading_review_ui import review_page
 from coach.studio_ui import navigation, studio_style
-from coach.analyzer_ui import analyzer_header, analyzer_empty
+from coach.analyzer_ui import analyzer_header, analyzer_empty, analyzer_input
 from coach.ui.components import render_item_card
 
 
@@ -74,11 +79,11 @@ def display(report: Report, model: str) -> None:
 st.set_page_config(page_title="DAW Learning Studio", layout="wide")
 studio_style()
 history_path = Path(__file__).resolve().with_name("practice.sqlite3")
-pages = {"Chấm bài sản xuất": grading_page, "Duyệt nhận xét": review_page,
-         "Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page,
+pages = {"Gia sư sản xuất nhạc": mentor_page, "Khảo sát kiến thức": diagnostic_page, "Luyện tai": ear_page, "Buổi học đầu tiên": first_session_page, "Chấm bài sản xuất": grading_page, "Duyệt nhận xét": review_page,
+         "Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page, "Tổng kết tháng": monthly_page,
          "Giáo trình của tôi": course_page, "Bài tập và tiến độ": practice_page,
          "Dữ liệu và quyền riêng tư": settings_page}
-page = navigation()
+page = navigation(history_path)
 if page in pages:
     try:
         pages[page](history_path)
@@ -95,7 +100,7 @@ if page == "Phân tích stem":
     stems_page()
     st.stop()
 if page == "So sánh tham chiếu":
-    reference_page()
+    reference_page(history_path)
     st.stop()
 if page == "Cây kỹ năng":
     curriculum_page(history_path)
@@ -108,17 +113,16 @@ if page == "Lịch sử dự án":
     st.stop()
 formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
 analyzer_header(formats)
-with st.container(key="analyzer-drop"):
-    upload = st.file_uploader(f"Chọn bản thu {' / '.join(formats).upper()} mono hoặc stereo", type=formats)
-if upload is None:
+audio_data = analyzer_input(formats)
+if audio_data is None:
     analyzer_empty(history_path)
-if upload is not None:
+else:
     try:
-        report = analyze(upload.getvalue())
+        report = analyze(audio_data)
     except ValueError as exc:
         st.error(str(exc))
     else:
-        st.audio(upload.getvalue(), format=report.mime_type)
+        st.audio(audio_data, format=report.mime_type)
         try:
             model = model_name(history_path)
         except sqlite3.Error:
@@ -126,3 +130,9 @@ if upload is not None:
         display(report, model)
         laboratory(report)
         save_form(history_path, report)
+        lesson = lesson_for(report)
+        with st.expander(f"Luyện tiếp từ kết quả phân tích · {lesson.title}"):
+            try:
+                practice_panel(history_path, lesson.skill)
+            except sqlite3.Error:
+                st.info("Chưa đọc được hồ sơ học. Bạn vẫn có thể làm bài tập trong Gia sư thực hành.")

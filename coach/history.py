@@ -7,6 +7,8 @@ import sqlite3
 from typing import Iterator
 
 from .audio import Report
+from .version_notes import create_tables, signal_id
+from .version_analysis import version_metrics, PEAK, CANCELLED, FOLD
 
 
 @contextmanager
@@ -22,6 +24,7 @@ def database(path: Path) -> Iterator[sqlite3.Connection]:
             baseline INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,
             revision INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,
             note TEXT NOT NULL, PRIMARY KEY(baseline, revision), CHECK(baseline != revision))""")
+        create_tables(conn)
         yield conn
 
 
@@ -42,12 +45,20 @@ def save(path: Path, project: str, version: str, report: Report) -> None:
     labels = [project.strip(), version.strip()]
     if any(not name or len(name) > 100 for name in labels):
         raise ValueError("Tên dự án và phiên bản cần có từ 1 đến 100 ký tự.")
+    metrics = snapshot(report)
+    metrics.update(version_metrics(report))
+    if report.peak_location is not None:
+        frame, channel = report.peak_location
+        metrics["First sample peak (s)"] = frame / report.rate
+        metrics["Sample peak channel"] = channel + 1
     with database(path) as conn:
         try:
-            conn.execute("INSERT INTO versions(project,version,metrics) VALUES(?,?,?)",
-                         (*labels, json.dumps(snapshot(report), allow_nan=False)))
+            saved = conn.execute("INSERT INTO versions(project,version,metrics) VALUES(?,?,?)",
+                         (*labels, json.dumps(metrics, allow_nan=False)))
         except sqlite3.IntegrityError as exc:
             raise ValueError("Phiên bản này đã tồn tại. Hãy chọn tên khác.") from exc
+        conn.execute("INSERT INTO version_signals(version_id, digest) VALUES(?,?)",
+                     (saved.lastrowid, signal_id(report)))
 
 
 def projects(path: Path) -> list[str]:
@@ -73,7 +84,10 @@ def practice_patterns(path: Path) -> list[dict]:
             metrics = json.loads(payload)
             silent = "Sample peak (dBFS)" in metrics and metrics["Sample peak (dBFS)"] is None
             for label, observed in (("Bản xuất im lặng", silent),
-                                    ("Mẫu chạm ngưỡng", (metrics.get("Rail hits (samples)") or 0)>0)):
+                                    ("Mẫu chạm ngưỡng", (metrics.get("Rail hits (samples)") or 0)>0),
+                                    ("Đỉnh nội suy 4× vượt 0 dBFS", (metrics.get(PEAK) or 0) > 0),
+                                    ("Gộp mono giảm từ 6 dB trong 0,5 giây",
+                                     metrics.get(CANCELLED) or (metrics.get(FOLD) or 0) <= -6)):
                 if observed:
                     count = counts.setdefault(label, [0,set(),0])
                     count[0] += 1

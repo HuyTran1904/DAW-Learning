@@ -1,0 +1,66 @@
+skill	terms
+signal_flow	signal flow|audio routing basics|đường tín hiệu|mất tiếng đầu ra
+gain_staging	gain staging|input gain|mức thu đầu vào|chỉnh gain
+level_balance	volume balance|level balance|cân mức|cân âm lượng|fruity balance
+spectrum	frequency spectrum|spectrum analyzer|đọc phổ|phổ tần
+eq	equalizer|parametric eq|chỉnh eq|frequency balance
+pulse	beat recognition|time signature|đếm phách|nhịp 4/4
+piano_triads	piano triads|hợp âm ba|triad chords
+voice_leading	voice leading|chord inversions|thế đảo|dẫn bè
+groove	drum programming|beat making|lập trình trống|groove|swing
+vocal_comp	vocal comping|ghép take|ghép vocal|thu vocal|ghép câu vocal|crossfade vocal|ghép hai take
+arrangement	song arrangement|phối đoạn|verse và chorus|cấu trúc bài
+demo_qc	demo quality control|hoàn thiện demo|kiểm tra demo
+keys	musical intervals|major scale|minor scale|âm giai|quãng nhạc
+reading	sight reading|lead sheet|đọc khuông nhạc|đọc bản nhạc
+sevenths	seventh chords|functional harmony|hợp âm bảy|hợp âm 7|chord progression|ii v i|vòng ii v i|bậc chín|hợp âm mở rộng|extended chords|add9
+band_keys	band keyboard|keyboard voicing|đệm trong ban nhạc
+midi_edit	midi editing|piano roll|sửa midi|chỉnh midi|audio editing
+routing	mixer routing|send return|định tuyến mixer|đường send
+sound_design	sound design|sound selection|synthesis|tổng hợp âm|layering|bàn synth|phối lớp|oscillator|adsr|thiết kế âm thanh
+melody	melody writing|viết giai điệu|sáng tác giai điệu
+reharm	reharmonization|tái hòa âm|hòa âm lại
+vocal_edit	vocal tuning|pitch correction|chỉnh phô|chỉnh cao độ|vocal timing
+compression	compression|compressor|nén động|attack release
+space	reverb|panning|không gian bản phối|tiếng vang
+bus_mix	bus processing|bus mixing|đảo cực|triệt pha
+mastering	mastering|bản master|limiting
+sample_log	sample log|nguồn sample|quản lý sample
+release_plan	release planning|lịch phát hành|kế hoạch phát hành
+modes	dorian|natural minor|thứ tự nhiên|điệu thức
+modulation	key modulation|key change|chuyển giọng|đổi giọng
+substitution	chord substitution|thay hợp âm|hợp âm thay thế
+improvisation	piano improvisation|ứng tấu|ngẫu hứng piano
+bass_808	808 tuning|808 bass|bass 808|chỉnh tông 808
+sample_chop	sample chopping|chop sample|cắt sample|đảo sample
+hook_writing	hook writing|songwriting|viết hook|viết lời|phát triển hook
+countermelody	countermelody|counter melody|bè đối đáp|giai điệu phụ
+transitions	song transitions|chuyển đoạn|khoảng nghỉ
+mic_placement	microphone placement|mic placement|đặt micro|đặt mic|bật hơi
+vocal_eq	vocal eq|eq vocal|eq giọng hát|eq cho vocal
+de_essing	de essing|de esser|deesser|âm xì|tiếng xì|sibilance
+delay_throw	delay throw|delay cuối câu|delay chữ cuối|delay riêng
+vocal_arrangement	vocal arrangement|backing vocals|hát đôi|bè hòa âm
+transient_shape	transient shaping|transient shaper|đầu âm trống|đầu snare
+sidechain	sidechain|side chain|ducking|kick đè bass
+stereo_width	stereo width|stereo imaging|độ rộng stereo|mở rộng stereo
+mix_automation	mix automation|volume automation|tự động hóa mức|automation âm lượng
+reference_mix	reference mixing|reference track|bản tham chiếu|so sánh tham chiếu
+saturation	saturation|harmonic distortion|méo hài
+crest_factor	crest factor|dynamic range|loudness|lufs|độ tương phản động
+intersample_peak	true peak|intersample peak|đỉnh nội suy|đỉnh giữa các mẫu
+limiter_chain	mastering chain|limiter chain|thứ tự xử lý|sau limiter
+translation	mix translation|nhiều hệ thống nghe|loa nhỏ
+export_qc	export formats|đuôi bản xuất|định dạng xuất|đuôi bị cắt
+rights_inventory	copyright basics|bản quyền|nguồn bản thu
+sample_terms	sample licensing|sample license|giấy phép sample|quyền sử dụng sample
+song_credits	song credits|songwriting credits|lập credit|ghi credit
+distribution	music distribution|nhà phân phối|bàn giao master|phiếu bàn giao
+portfolio_case	portfolio development|hồ sơ dự án|quá trình hoàn thiện
+finger_crossing	piano fingering|ngón tay piano|luồn ngón cái|thumb under|đổi ngón
+broken_chords	broken chords|arpeggio|hợp âm rải|đệm piano|piano accompaniment
+lead_sheet_comp	lead sheet comping|đệm theo ký hiệu hợp âm|đệm theo hợp âm|chord symbols
+keyboard_timing	midi performance|piano hai tay|hands together|phối hợp hai tay|chơi midi hai tay
+piano_velocity	midi velocity|velocity piano|nhấn phách piano|note velocity
+piano_gate	note length|piano articulation|độ dài nốt|thời gian giữ phím|piano staccato
+piano_pedal	sustain pedal|pedal piano|pedal ngân|cc64|nhả pedal
