@@ -843,6 +843,8 @@ async function main() {
         await evaluate(compare+".querySelector('#play').click()");
         await evaluate("Array.from(document.querySelectorAll('button')).find(e=>e.innerText.includes('Lưu số đo')).click()");
         await until(()=>evaluate("document.body.innerText.includes('Lượt 2') && document.body.innerText.includes('Cần ôn')"));
+        await idle();
+        await until(()=>evaluate("document.querySelectorAll('audio').length>=2 && Array.from(document.querySelectorAll('audio')).every(a=>a.readyState>=2 && a.currentSrc.startsWith('data:audio/wav;base64,'))"));
         console.log('Pitch response measured, saved and reviewed.');
       }
     }

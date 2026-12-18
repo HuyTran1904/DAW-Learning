@@ -422,3 +422,7 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 
 ### CI Windows · lượt 72e9ad8
 - 50305846503 qua giao diện, WAV dài, zoom và phiếu thử. --full dừng khi chờ sample_chop-AB.mid tại dòng 1260. Chờ Streamlit kết thúc cập nhật và nút tải bật trước khi bấm. Giữ điều kiện kiểm tra MThd, tên bài và nhập lại MIDI. node --check đạt.
+
+### Mẫu luyện cao độ · sau 5abc95f
+- Edge cục bộ đã tải và nhập MIDI, nhưng --full còn báo WAV 404 khi rời trang luyện cao độ. SHA-224 của mẫu đầu 96044 byte và MIME khớp URL lỗi. Nhúng mẫu tổng hợp hiện tại và lịch sử trong ear_training_ui, xác minh cả hai trình phát sẵn sàng trước khi rời trang. Tệp người học vẫn xử lý như cũ.
+- 51 test ear_training, imitation, first_session đạt trong 6,17 giây. Edge qua bước lưu cao độ, nghe lại và chuyển sang cây kỹ năng. Log ci-midi-recheck.log và ci-pitch-recheck.log.
