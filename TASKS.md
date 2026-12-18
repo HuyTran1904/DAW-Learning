@@ -419,3 +419,6 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 
 ### CI Windows · lượt đầu b0726a0
 - Actions 50304587148 đạt bộ test, ABX và sáu câu hỏi. Lỗi tại dòng 563 của kịch bản trình duyệt, trang trống sau 20 giây. Thêm bước chờ sidebar trước mọi kịch bản và tải lại một lần khi trang trống. Giữ nguyên các kiểm tra giao diện. Node --check và Edge --capture after đạt cục bộ. Xác nhận Tcl/Tk 8.6.12 và check_install của ZIP hoạt động ngoài sandbox. Windows nhận FL Studio 26.2.1.5875, WinMM báo 0 đầu vào MIDI.
+
+### CI Windows · lượt 72e9ad8
+- 50305846503 qua giao diện, WAV dài, zoom và phiếu thử. --full dừng khi chờ sample_chop-AB.mid tại dòng 1260. Chờ Streamlit kết thúc cập nhật và nút tải bật trước khi bấm. Giữ điều kiện kiểm tra MThd, tên bài và nhập lại MIDI. node --check đạt.

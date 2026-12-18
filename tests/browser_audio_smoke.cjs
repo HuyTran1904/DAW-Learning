@@ -1256,7 +1256,8 @@ async function main() {
       await until(()=>evaluate("document.body.innerText.includes('Chia một câu theo phách') && Boolean("+lessonPanel+")"));
       await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
       await until(()=>evaluate("document.body.innerText.includes('A có bốn lát')"));
-      await evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Tải MIDI khớp với WAV')).click()");
+      await idle();
+      await pressButton('Tải MIDI khớp với WAV');
       await until(async()=>{
         try {
           const file=await fs.readFile(path.join(dir,'sample_chop-AB.mid'));
