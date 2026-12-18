@@ -146,6 +146,23 @@ async function main() {
       if (reply.exceptionDetails) throw Error(reply.exceptionDetails.exception?.description || reply.exceptionDetails.text);
       return reply.result.value;
     }
+    // The health endpoint can respond before the first Streamlit client renders.
+    const ready = () => evaluate("Boolean(document.querySelector('[data-testid=stSidebar] label'))");
+    try {
+      await until(ready, 30000);
+    } catch (error) {
+      if (await evaluate("Boolean(document.body?.innerText.trim() || document.querySelector('[data-testid=stException]'))"))
+        throw error;
+      console.warn("Empty Streamlit client on initial load, reloading once");
+      await send("Page.reload", {ignoreCache:true});
+      await until(async()=>{
+        try { return await ready(); }
+        catch (err) {
+          if (!/context.*destroyed|Cannot find context/i.test(err.message)) throw err;
+          return false;
+        }
+      }, 45000);
+    }
     async function idle(){
       await until(()=>evaluate("document.querySelector('[data-testid=stApp]')?.getAttribute('data-test-script-state')==='notRunning'"));
     }

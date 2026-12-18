@@ -416,3 +416,6 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 ### Kiểm tra CI Windows trên nhánh validation/accuracy-ux
 - Đối chiếu origin/main 28ae06e với 92b4d96 cho cùng cây tệp. Thêm trigger push chỉ cho validation/accuracy-ux, giữ pull_request và workflow_dispatch. PyYAML xác nhận 15 bước và tham số pip. git diff --check đạt. pytest tests/test_release_windows.py tests/test_learning_release.py tests/test_install.py -q đạt 15 trong 4,32 giây. Chờ kết quả GitHub Actions trên commit mới.
 - Bản ZIP accuracy-audio đã kiểm thử trước thay đổi workflow. Thư viện, mẫu nhạc cá nhân và dist không thuộc nhánh kiểm tra. Để bỏ chạy theo push, bỏ ba dòng cấu hình push mới.
+
+### CI Windows · lượt đầu b0726a0
+- Actions 50304587148 đạt bộ test, ABX và sáu câu hỏi. Lỗi tại dòng 563 của kịch bản trình duyệt, trang trống sau 20 giây. Thêm bước chờ sidebar trước mọi kịch bản và tải lại một lần khi trang trống. Giữ nguyên các kiểm tra giao diện. Node --check và Edge --capture after đạt cục bộ. Xác nhận Tcl/Tk 8.6.12 và check_install của ZIP hoạt động ngoài sandbox. Windows nhận FL Studio 26.2.1.5875, WinMM báo 0 đầu vào MIDI.

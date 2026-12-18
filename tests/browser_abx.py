@@ -62,7 +62,7 @@ def main() -> None:
             cwd=root, env=env, stdout=subprocess.DEVNULL)
         try:
             subprocess.run(["node", str(ROOT/"tests/browser_audio_smoke.cjs")],
-                           env=env, cwd=ROOT, timeout=720 if args.full or args.long or args.zoom else 120, check=True)
+                           env=env, cwd=ROOT, timeout=720 if args.full or args.long or args.zoom else 210, check=True)
         finally:
             if os.name == "nt" and server.poll() is None:
                 # A venv launcher can own a second Python process with the temporary cwd.
