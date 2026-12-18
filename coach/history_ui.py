@@ -195,10 +195,16 @@ def history_page(path: Path) -> None:
         row = entries[selected]
         st.caption(f"Thời điểm lưu (UTC) · {row['saved']}")
         after = json.loads(row["metrics"])
+        if "Source start (s)" in after:
+            offset = after["Source start (s)"]
+            st.write(f"Đoạn đã chọn · {offset:.3f}–{offset+after['Duration (s)']:.3f} s trên bản gốc {after['Source duration (s)']:.3f} s")
+            st.caption("Khi nghe lại, nạp đúng đoạn này. Các mốc đo bên dưới tính từ đầu đoạn.")
         others = [name for name in names if name != selected]
         if others:
             baseline = st.selectbox("So với phiên bản A", others)
             before = json.loads(entries[baseline]["metrics"])
+            if before.get("Source start (s)", 0) != after.get("Source start (s)", 0):
+                st.warning("Hai bản bắt đầu ở mốc gốc khác nhau. Hãy chọn cùng vùng trước khi kết luận.")
             st.dataframe(history.compare(before, after), hide_index=True)
             st.caption("B − A là thay đổi từ A sang B. Với LUFS, chênh lệch tính bằng LU; với tỷ lệ năng lượng, bằng điểm phần trăm.")
         else:

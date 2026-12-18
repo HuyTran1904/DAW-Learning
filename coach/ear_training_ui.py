@@ -9,7 +9,7 @@ from .curriculum import BY_ID
 from . import abx_ui
 from .ear_round import Answer, Item, confusions, next_question, plan
 from .weekly import LOCAL_ZONE
-from .ab_player import wav_loop_html
+from .ab_player import lesson_audio_uri, wav_loop_html
 from .ear_practice import EXERCISES
 from .ear_training import CHOICES, TOPICS, Trial, attempt_history, contrast_example, difficulty, make_trial, record, trial_choices
 from .planner_ui import open_task
@@ -22,7 +22,7 @@ def trial_player(trial: Trial, label: str) -> None:
         html(wav_loop_html(*trial.wav_pair()), height=80)
         st.caption("Nhấn Phát vòng lặp rồi đổi A hoặc B. Hai đoạn dùng chung đồng hồ phát.")
     else:
-        st.audio(trial.audio, format="audio/wav")
+        st.audio(lesson_audio_uri(trial.audio), format="audio/wav")
 
 
 def imitation_page(path: Path, topic: str) -> None:

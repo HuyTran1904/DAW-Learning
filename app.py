@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from coach.audio import analyze, Report, supports_mp3
+from coach.audio import Report, supports_mp3
 from coach.feedback import level_check, loudness_note
 from coach.history_ui import history_page, save_form
 from coach.curriculum_ui import curriculum_page
@@ -28,7 +28,7 @@ from coach.overview_ui import dashboard, monthly_page, weekly_page
 from coach.grading_ui import grading_page
 from coach.grading_review_ui import review_page
 from coach.studio_ui import navigation, studio_style
-from coach.analyzer_ui import analyzer_header, analyzer_empty, analyzer_input
+from coach.analyzer_ui import analyzer_header, analyzer_empty, analyzer_input, analyze_selection
 from coach.ui.components import render_item_card
 
 
@@ -84,6 +84,8 @@ pages = {"Gia sư sản xuất nhạc": mentor_page, "Khảo sát kiến thức"
          "Giáo trình của tôi": course_page, "Bài tập và tiến độ": practice_page,
          "Dữ liệu và quyền riêng tư": settings_page}
 page = navigation(history_path)
+if page != "Audio Analyzer":
+    st.session_state.pop("analysis_current", None)
 if page in pages:
     try:
         pages[page](history_path)
@@ -113,16 +115,19 @@ if page == "Lịch sử dự án":
     st.stop()
 formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
 analyzer_header(formats)
+welcome = st.container()
 audio_data = analyzer_input(formats)
 if audio_data is None:
-    analyzer_empty(history_path)
+    st.session_state.pop("analysis_current", None)
+    with welcome:
+        analyzer_empty(history_path)
 else:
     try:
-        report = analyze(audio_data)
+        report, playback, mime = analyze_selection(audio_data)
     except ValueError as exc:
         st.error(str(exc))
     else:
-        st.audio(audio_data, format=report.mime_type)
+        st.audio(playback, format=mime)
         try:
             model = model_name(history_path)
         except sqlite3.Error:

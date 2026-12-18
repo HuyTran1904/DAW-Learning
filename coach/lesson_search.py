@@ -5,6 +5,7 @@ import re
 import unicodedata
 
 from .curriculum import BY_ID
+from .goal_questions import first_action
 
 
 def normalize(text: str) -> str:
@@ -34,6 +35,9 @@ TERMS = load_terms()
 
 def lesson_matches(query: str) -> list[str]:
     """Prefer whole titles and longer expressions without matching substrings inside words."""
+    action = first_action(query)
+    if action:
+        return [action.lesson] if action.lesson else []
     phrase = normalize(query)
     if not phrase:
         return []

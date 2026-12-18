@@ -11,6 +11,7 @@ from streamlit.runtime.uploaded_file_manager import UploadedFile
 
 from .ab_player import loop_html, wav_loop_html
 from .audio import analyze, Report
+from .bass_pitch import compare_sustain
 from .grade_cases import digest, line, make_case, save_case, stored, validate
 from .grading import section_contrast, RECHECK_SKILLS, Exercise, GENRES, RUBRICS, STEM_LABELS, grade, recheck_stems, master_metrics
 from .grading_library import citation, ensure_index, retrieve
@@ -238,11 +239,36 @@ def display_master(a: dict, b: dict | None = None) -> None:
 def display_grade_context(result: dict) -> None:
     if result.get("confidence"):
         st.caption("Độ tin cậy · " + result["confidence"])
+    if result.get("window_s"):
+        st.caption("Giả thuyết cần nghe · dùng đoạn đánh dấu để kiểm tra theo mục tiêu của bạn.")
     if result.get("genre_checks"):
         st.write("**Nghe A/B theo thể loại**")
         st.caption("Giữ cùng mức nghe. Chọn câu hỏi phù hợp với các bè có trong bài của bạn.")
         for group, prompt in result["genre_checks"].items():
             st.write(f"**{group}** · {prompt}")
+
+
+def bass_panel(task: Exercise, assets: dict[str, str]) -> None:
+    with st.expander("Kiểm tông 808 · thử nghiệm"):
+        if not task.aligned or "808" not in task.stems:
+            st.info("Chưa xác định cao độ từ mix. Nạp stem 808 cùng mốc, xác nhận căn chỉnh rồi chọn nốt đích.")
+            return
+        key = digest(str(assets).encode())
+        start = st.number_input("Đầu phần ngân 808 (giây)", min_value=0., step=.05, key="bass-start-"+key)
+        target = st.number_input("Nốt đích MIDI (33 tương ứng 55 Hz)", 16, 51, value=None, key="bass-midi-"+key)
+        if target is None:
+            st.info("Cần số nốt tham chiếu từ Piano roll.")
+            return
+        try:
+            result = compare_sustain(task.stems["808"], start, target)
+        except ValueError as exc:
+            st.info(str(exc))
+            return
+        st.write(f"Ước lượng · {start:.3f}–{start+.5:.3f} s · {result.hz:.2f} Hz · {result.cents:+.0f} cent so với MIDI {target}")
+        st.caption("Bốn cửa sổ tự tương quan trên stem gộp mono. Hài mạnh, glide hoặc hai kênh ngược pha có thể làm sai kết quả. "
+                   "Nghe A và nốt chuẩn B ở mức nhỏ, rồi thử đổi một nốt trong Piano roll và so với hợp âm. "
+                   "Chỉ dùng để nghe thử, không ghi kết quả này vào điểm chấm.")
+        html(wav_loop_html(result.original, result.reference, labels=("A · 808", "B · Nốt đích")), height=108)
 
 
 def panel(conn: sqlite3.Connection, model: str) -> None:
@@ -254,9 +280,15 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
     stage = col1.selectbox("Giai đoạn", ["Demo","Arrangement","Mix","Master"],
                            index={"mastering":3,"mixing":2}.get(skill,0))
     goal = col2.text_input("Mục tiêu của lần sửa", RUBRICS[skill], key="goal_"+skill)
+    st.caption("Hãy lưu quyết định và lý do trước khi chuyển trang. Cần nạp lại WAV khi mở lại phiên.")
     with st.expander("Ngôn ngữ và thị trường"):
         language = st.text_input("Ngôn ngữ lời hát")
         market = st.text_input("Thị trường", placeholder="V-Pop, C-Pop…")
+    from .audio import DIRECT_LIMIT
+    st.caption("Mỗi bản và stem (tệp riêng của một bè) tối đa " + DIRECT_LIMIT)
+    if skill in ("pocket", "voicing"):
+        from .midi_context_ui import midi_panel
+        midi_panel(skill)
     a = st.file_uploader("Bản A · WAV",type=["wav"],key="grade_a")
     if a is None:
         st.info("Tải bản A để nghe và bắt đầu chấm.")
@@ -307,11 +339,17 @@ def panel(conn: sqlite3.Connection, model: str) -> None:
         return
     with st.spinner("Đang đối chiếu số đo và tài liệu…"):
         result = grade(conn,report,task)
+    if skill == "lowend":
+        bass_panel(task, assets)
     keep, priority = st.columns(2, gap="small")
     with keep:
         render_item_card("grade-keep", "Điểm nên giữ", result["keep"])
     with priority, render_item_card("grade-priority", "Ưu tiên nghe lại", result["priority"]):
         st.caption("Mục tiêu · "+goal)
+        label = ("Thiếu dữ liệu" if result["confidence"].startswith("Chưa đủ") else
+                 "Ước lượng" if result["kind"] == "Ước lượng" else "Đo trực tiếp")
+        st.write(f"**{label}**")
+        st.write("**Điều chưa biết** · " + result["limitation"])
     window = result["measurements"].get("transition_s", result["window_s"]) if result["window_s"] else None
     if window:
         clip = BytesIO()

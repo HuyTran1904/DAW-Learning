@@ -313,3 +313,106 @@ P0–P8 · 18/12/2026 · Báo cáo docs/BIG_UPGRADE_STATUS.md đối chiếu bas
 P8 · 18/12/2026 · ZIP cài mới đạt 740 kiểm thử trong 69,37 giây. Edge ABX và tuần đạt trên môi trường cài từ ZIP, gồm đối chiếu số liệu sau phục hồi. Phát hiện tệp lệnh --console từng trả mã 0 khi đường dẫn sai. Đã sửa cả hai launcher, kiểm tra mã 1 với đường dẫn sai và 0 khi hủy. 742 kiểm thử đạt trong 65,14 giây với một cảnh báo Altair. Chưa có đánh giá người dùng thật.
 
 P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng phát hiện thư viện rỗng xuất hiện cạnh app.py sau pytest. Tách 7 ca tải audio, reference và stem bằng fixture isolated_app trong tests/conftest.py. 26 kiểm thử liên quan đạt trong 4,43 giây với cảnh báo Altair. Thêm bước CI chạy pytest từ ZIP và kiểm tra không tạo practice.sqlite3 cạnh ứng dụng.
+
+### 18/12/2026 · Accuracy P0.1 · 92b4d96a
+- milestone/local-coach-validation, Windows 10.0.26300 x64, Python 3.11.9, Node 22.22.0. Ban đầu chỉ docs/DAW-Learning-Accuracy-UX.md chưa theo dõi. Đã đọc yêu cầu và đối chiếu tài liệu audit, grading, roadmap và pilot.
+- PyYAML 6.0.3 tái hiện ScannerError dòng 35 cột 75. Đổi run sang khối literal, giữ tham số pip. yaml.BaseLoader đọc được jobs.test.steps và hai trigger pull_request, workflow_dispatch. Không có actionlint. Chưa xác minh GitHub Actions, ZIP mới hay restore cho đợt này.
+- coach.check_install đạt 65 bài, 30 mục nguồn, Tcl/Tk không khả dụng trong sandbox. grading_examples, validate, coverage, export chạy trong thư mục GUID tạm với 19 ca nháp. FFmpeg 7.1 đối chiếu PCM đạt, im lặng LUFS None so với -70 của FFmpeg, đỉnh nội suy A/B +0,9994/-1,9230 so với +1,0/-1,9 dBFS. Chưa phải hiệu chuẩn.
+- pytest tests/test_goal_questions.py ban đầu 6 lỗi. Bốn bài sai sound_design, level_balance, signal_flow và gain_staging. Hai bài đúng nhưng thiếu hướng dẫn hoặc nút thử tiếp. Dùng AppTest trên bản sao tạm.
+
+### 18/12/2026 · P0.2 · 92b4d96a
+- coach/goal_questions.py xử lý ý định, nguồn Image-Line, câu hỏi thiếu dữ liệu, bước nghe và thử tiếp. lesson_search dùng chung phân loại, mentor_ui giữ FTS cho câu kiến thức. Đối chiếu manual trực tuyến menu_patterns, playlist, envsettings_midi, channelrack, pianoroll, recording_scores, fformats_save_export, mixer, EQ 2. Chưa bấm phím trên FL thật.
+- 36 kiểm thử chọn lọc đạt, gồm 6/6 câu giao diện AppTest trên hồ sơ trống, nguồn và bài mở. Ca mới đổi chuột sang MIDI rồi bấm thử tiếp ban đầu mất ngữ cảnh, sửa và chạy lại tests/test_goal_questions.py đạt 8/8. Bộ 60 câu độc lập chưa đánh giá. Không dùng API hay thêm mô hình.
+
+### 18/12/2026 · P0.3 · 92b4d96a
+- Hai ca đỏ ban đầu với giới hạn 10 triệu mẫu và thiếu inspect_audio. coach/audio.py đọc metadata, đọc khối 65.536 khung, đo nguyên đoạn, 11,52 triệu mẫu. Analyzer và thư mục xuất nhận 96 MiB. WAV dài chọn đoạn, chấm và stem vẫn cần tệp trực tiếp tối đa 32 MiB. Lịch sử lưu mốc gốc trong metrics, không lưu audio.
+- 64 kiểm thử trọng tâm đạt. python tests/browser_abx.py --long trên Edge với thư viện tạm đạt PCM16 stereo 120 s 44,1 kHz, PCM24 stereo 300 s 48 kHz, phát hết 10 giây cuối, giải mã mẫu cuối kênh phải −0,75, lưu và khôi phục mốc 290 s. Chưa đánh giá trên máy RAM thấp. Đoạn không đại diện LUFS toàn bài.
+
+### 18/12/2026 · P1.1 · 92b4d96a
+- tests/test_accuracy_studio.py trước sửa lỗi cả hai ca. Thay nhãn CSS theo vị trí bằng 5 nhóm, 19 đích và phím tắt chọn trang, đưa A/B bốn giây lên màn hình đầu, mở bài dở, thu gọn sơ đồ và giới hạn ba bài tiếp. 53 kiểm thử đạt. Edge --capture before tạo tám ảnh rồi báo WinError 32 khi dọn máy chủ. Sửa launcher dừng cây tiến trình thử trên Windows. --capture after đạt, ghi được tín hiệu A/B rồi im sau dừng ở 390 px. Từ ảnh thấy mẫu còn nằm thấp nên chuyển trước ô tải và thu banner. Cần chụp lại bố cục cuối, thử zoom và bàn phím. Ảnh nằm ngoài Git.
+
+### 18/12/2026 · P1.2 · 92b4d96a
+- Ca tests/test_intent_checks.py -k pocket ban đầu sai do hai mục tiêu có cùng câu nghe. Sau sửa grading và grading_ui, một ca đạt. Giữ số đo và mốc, đổi câu đối chiếu cho bám click hoặc giữ độ thả. Stem chưa căn không có median. Cần đối chiếu producer.
+- Edge --full đạt các bước đầu, đến thao tác nạp MIDI thì hết thời gian chờ ở 1/1 nốt. Đã thêm chờ đúng ô nạp. Lần chạy lại bị hệ thống duyệt tự động từ chối vì workspace hết credit. Chưa xác minh luồng sau sửa.
+
+### 18/12/2026 · P2 · 92b4d96a
+- Trước sửa phiếu bổ sung bị từ chối tiêu đề. Thêm giay_nghe_dau, buoc_dung, số tự hoàn thành không trợ giúp và mẫu số theo nhánh. Đọc cả mẫu cũ. 21 kiểm thử tests/test_first_pilot.py và tests/test_intent_checks.py đạt trên dữ liệu tổng hợp. Chưa có kết quả từ học viên.
+
+### 18/12/2026 · P1.1 và P1.2 · hồi quy
+- Lần chạy toàn bộ đầu tiên 745 đạt, 11 lỗi nhãn Độ tin cậy. Khôi phục nhãn sau khi đã lưu phiếu nghe mù. Chạy lại 55 ca grade_cases, grading_reviews, restore và abx_history đạt, một cảnh báo Altair.
+- Ca legacy cho thấy thứ tự rowid mở sai bài khi sửa. Thêm cột updated UTC khi lưu checklist lần tới, dữ liệu cũ chưa có thời điểm vẫn đọc được. Hiển thị bước tiếp theo và ước lượng phút còn lại theo 7 ngày. 5 ca accuracy_studio và first_session đạt. Để quay lại bản trước, dùng bản sao SQLite trước nâng cấp.
+
+### 18/12/2026 · P0.2 · đo hành động
+- coach.goal_eval.respond dùng chung cho giao diện và chấm CSV khóa bằng SHA-256. Báo riêng ý định, bài, hỏi lại, ngoài phạm vi, bài từ FTS đầu tiên và số dòng sai. 34 ca chọn lọc đạt gồm phát hiện nhãn đổi, cố ý gán sai một dòng và câu phủ định. Không đưa nội dung câu vào JSON. Tập độc lập chưa đánh giá.
+
+### 18/12/2026 · Đối chứng và RAM · 92b4d96a
+- 764 kiểm thử đạt trong 68,95 giây, một cảnh báo Altair. Thêm biên khối 65535–65537, xung đảo cực và MP3/FLAC giải mã dài. Phiếu duyệt tính số máy từ chối được xác nhận trên số phiếu độc lập ghi thiếu dữ liệu, giữ riêng ca chưa duyệt. Ca thiếu trường báo cáo ban đầu lỗi rồi đạt.
+- python -m tests.benchmark_long 120 và 300 trên Windows Intel Family 6 Model 151, 12 luồng. Trước/sau chia 64 cửa sổ Welch mỗi lô, đỉnh tiến trình gồm fixture 680,5 → 357,4 MiB cho 120 s, 3,294 → 3,289 s. Đo đuôi 10 s bản 300 s đạt 250,5 → 248,7 MiB, 0,079 → 0,085 s. Mỗi mốc đo một lần. Ca so SciPy ban đầu lỗi giới hạn lô, sau sửa đạt sai số tương đối 1e-12. Không lấy trung bình LUFS.
+
+### 18/12/2026 · P1.2 · kiểm tông 808
+- Từ câu hỏi 808 mở thẳng lowend, chọn stem cùng mốc và nốt MIDI. coach/bass_pitch.py đo bốn cửa sổ trên phần ngân nửa giây, kiểm tra biến thiên trước khi so và phát A/B. Ca ban đầu thiếu module. Hai ca DSP và UI đạt trên âm 55 Hz, đổi nốt đích, im lặng, glide, 440 Hz, thiếu đích và đổi mốc. Chưa kiểm trên 808 thật. Chỉ là công cụ thử nghiệm, không sửa điểm hoặc ghi audio.
+
+### 18/12/2026 · Bàn giao Accuracy UX · bản thử trên 92b4d96a
+- dist/accuracy-preview chứa ZIP tách khỏi RC cũ. SHA-256 65cbec3b316438d9d5b4b82b9bc0050632e8b1f9b81d0cf7a156995522c2db99. 293 mục khớp byte khi đóng gói, 48 wheel, kiểm CRC đạt. Cài offline install.cmd --no-pause trong đường dẫn mới có khoảng trắng, pip check đạt, 767 đạt / 0 lỗi / 0 bỏ qua trong 75,61 s, 1 cảnh báo Altair, không tạo practice.sqlite3 cạnh ứng dụng. Đã kiểm YAML 12 bước, node --check và git diff --check. GitHub Actions chưa xác minh.
+- Trên sáu câu phát triển, action 6/6, bài 4/4 so với 1/4 khi ánh xạ từ nguồn FTS đầu tiên. Hai thao tác không bắt chọn bài. Trung vị 20 vòng trên 6 câu khi đã có index, FTS 0,258 ms so với respond 0,012 ms, đỉnh chung 112,75 MiB, tắt model. Chưa có 60 câu độc lập. Chạy lại bộ tổng hợp 19 ca hợp lệ, tệp training 0 byte. FFmpeg 7.1 đạt sau tối ưu.
+- AppTest trên ứng dụng tạm bấm 19/19 nút trang đúng, chuyển đuôi từ 290 sang 285 s khi đổi 10 thành 15 s, tệp hỏng không còn số đo hay audio. Thử thư viện cũ, thêm updated, backup, restore, undo. Lần đầu WinError 32 lúc dọn do đoạn thử giữ kết nối. Chạy lại với closing đã đạt cả dọn thư mục.
+- Chưa xong kiểm tra Edge trên bố cục cuối và --full tại MIDI. Duyệt tự động không chạy được do hết credit. Khi có điều kiện, chạy --capture after, --long, --weekly, mặc định và --full, kiểm tra bàn phím/zoom 200%, đối chiếu với FL Studio. Chưa xác nhận các ca nhạc thật, hòa âm mở rộng, hi-hat MIDI theo ý đồ và producer. Hướng dẫn, điều kiện thử và quay lui trong docs/ACCURACY_CHECKS.md.
+
+### Accuracy UX · MIDI và hồi quy Edge · 92b4d96
+- Edge --full lần đầu dừng sau chọn Chia đôi. Chờ Streamlit trả notRunning đã qua bước này. Lần sau kẹt ở MIDI trong Analyzer, giữ vị trí spinner bằng container kể cả khi đã có cache và chờ trước khi chọn MIDI. Edge xác nhận âm A 440 Hz và tham chiếu 220 Hz, sau đó đi qua tìm nguồn, giáo trình, lưu phiên bản và stem. Bước cuối bị chờ ô BPM khi đổi rubric, thêm điều kiện đợi đúng mục tiêu pocket trước khi tải WAV.
+- 12 ca MIDI ban đầu lỗi. Sau triển khai midi_context, midi_context_ui và performance_map, 28 kiểm thử MIDI đạt, một cảnh báo Altair. Tập nốt đầy đủ từ maj7 đến 11/13, thế đảo, nhiều cách gọi, pedal, nhả nốt, khoảng gõ, lực đánh, chia ba, chia đều và thay đổi tempo. Không tự gán ý đồ hoặc điểm chấm từ MIDI. Thử thêm MIDI người chơi thật, pedal nửa hành trình, pitch bend và hợp âm lược nốt chưa xác nhận.
+
+### Accuracy UX · Edge và bàn phím · 92b4d96
+- Edge --full --ollama đạt sau khi đợi đúng mục tiêu pocket. Đã kiểm tra 440→220 Hz, tải A/B, stem +30/+10 ms, Ollama với hai yêu cầu tổng hợp, xuất và đối chiếu khôi phục. Log có cảnh báo thiếu media tạm khi chuyển trang. Chưa xác định mọi nguồn phát sinh cảnh báo.
+- Ảnh ở 390 px phát hiện chồng tiêu đề. Sửa khoảng cách và đo khoảng cách tiêu đề, thử mở đóng menu, đo âm A/B và dừng. Khắc phục mất focus do disabled khi bấm phát bằng aria-busy. --capture after đạt 1440×900, 1366×768, 768×1024, 390×844. Tab, Shift+Tab, Enter đạt trong khung 720×450 CSS hệ số 2, chưa thay cho kiểm tra zoom trình duyệt thật. Ảnh trong .local-grading. Edge mặc định, --weekly và --long đều đạt. 780 ca pytest đạt trong 89,77 giây, một cảnh báo Altair.
+
+### Accuracy UX · Hỏi nhanh và mở lại quyết định
+- Hai ca AppTest ban đầu thiếu quick-question và last-decision. Thêm ô hỏi ngay trên trang đầu, chuyển tới gia sư mà không thay mục tiêu đã lưu. Mở lại lượt có lựa chọn và lý do, bỏ qua ca tổng hợp. 19 kiểm thử accuracy_studio, mentor, goal_questions đạt, 1 cảnh báo Altair. Thứ tự dựa trên lượt thêm vào thư viện, có thể khác ngày thu hoặc ngày nghe nếu nhập gói cũ.
+
+### Accuracy UX · Sáu câu qua Edge
+- Bổ sung tests/browser_abx.py --questions chạy Edge trên thư viện trống. Lần đầu bị kẹt nút điều hướng trong menu thu gọn, chỉnh kịch bản mở sidebar và chọn đích hiển thị. Cả 6/6 câu đã đạt, kiểm tra thao tác, liên kết, mở bài khi có và thử bước tiếp khi không yêu cầu bài. Thêm kịch bản này và --capture after vào workflow. Chưa có CI trên commit mới hoặc bộ câu độc lập. Hướng dẫn MIDI và chạy lại trong docs/ACCURACY_CHECKS.md.
+
+### Accuracy UX · Đóng gói kiểm tra Windows · 92b4d96
+- Cài ZIP ở thư mục mới bằng install.cmd --no-pause. 48 wheel, pip check đạt, 65 bài và 30 mục tài liệu. 782/782 kiểm thử đạt trong 79,39 giây, một cảnh báo Altair. Không tạo practice.sqlite3 trong thư mục ứng dụng. Kiểm tra Edge --full không dùng Ollama đạt và đối chiếu số bản ghi sau khôi phục. --capture after đạt sau khi thêm ô hỏi nhanh.
+- --long có lần lỗi do đã hiện mốc nhưng audio mới chưa sẵn sàng. Chờ nguồn phát khác đoạn đầu và readyState trước khi lấy mẫu. Chạy lại đạt 120 s PCM16, 300 s PCM24 và khôi phục mốc gốc. Đồng bộ kịch bản và nhật ký vào ZIP trong dist/accuracy-midi. Ứng dụng, wheel và bộ pytest giữ nguyên.
+- Kiểm tra tiếp khi có điều kiện gồm GitHub Actions đúng commit, zoom thực 200% và trình đọc màn hình, 60 câu độc lập, pilot người mới và producer có quyền dùng bản gốc. Chưa có kết quả thật để kết luận đạt mục tiêu chất lượng.
+
+### 18/12/2026 · Zoom Edge và bàn phím · 92b4d96 + thay đổi cục bộ
+- Windows Python 3.11.9, tests/browser_abx.py --zoom. Lần đầu so chiều rộng cửa sổ 1440 với nội dung đã tính cả viền nên báo sai. Đo lại PNG 1416 px, CSS 708 px, DPR 2, pinch 1. Đã qua hai lượt, lượt cuối gồm hộp thoại hướng dẫn của Analyzer. Esc trả focus đúng nút. Tab, Shift+Tab và Enter đổi A/B, kiểm tra tín hiệu và dừng.
+- WAV 120 giây có thể phát. Dùng bàn phím nhập 290, lưu và phục hồi đúng mốc 290–300 giây trên WAV PCM24. Nạp bằng CDP, giải mã kiểm tra mẫu cuối kênh phải −0,75 và phát 0,25 giây cuối đến hết bằng API trình duyệt. Chưa xác minh loa thật.
+- PyYAML đọc 15 bước với pull_request và workflow_dispatch. Chưa chạy CI từ xa. Có thể bỏ bước --zoom và nút hướng dẫn mà không đổi dữ liệu.
+
+### 18/12/2026 · Phủ định và mất tiếng · 92b4d96 + thay đổi cục bộ
+- Ban đầu 7/10 ca mới thất bại. Sửa coach/goal_questions.py để loại thao tác bị phủ định, hỏi lại khi thu và xuất MIDI cùng xuất hiện, thử WAV khi chuột cũng mất tiếng. Bổ sung phân biệt thử xuất và không ghi được. Không đổi dữ liệu lưu.
+- pytest tests/test_goal_questions.py tests/test_lesson_search.py tests/test_mentor.py tests/test_retrieval_eval.py đạt 44, một cảnh báo Altair. Edge --questions đạt 6/6. Thêm hai ca cuối rồi chạy riêng test_goal_questions.py đạt 21/21. Đây là ca phát triển, chưa xác minh với người học. Câu không dấu thu/thử còn mơ hồ.
+
+### 18/12/2026 · Khóa bộ câu hỏi độc lập · 92b4d96 + thay đổi cục bộ
+- Trước sửa, test_holdout_validates_before_scoring lỗi vì chưa có chế độ independent. Sau sửa coach/goal_eval.py và hướng dẫn docs/ACCURACY_CHECKS.md, pytest tests/test_goal_questions.py đạt 22/22. Kiểm tra SHA-256, nhãn, tách nhóm dev/test, cơ cấu 40/10/10 và nguồn trước khi chấm. Giữ CSV ba cột cho phát triển.
+- Bộ sinh chỉ kiểm tra công cụ, chưa có 60 câu thật đã khóa. Mỗi câu hỗ trợ một cặp nguồn kỳ vọng, kiểm tra ba nguồn đầu. Cần người duyệt xác minh nhóm tương đương và nội dung. Dữ liệu chỉ trong bộ nhớ.
+
+### 18/12/2026 · Nghiệm thu cục bộ bản accuracy-zoom · milestone/local-coach-validation 92b4d96 + thay đổi chưa commit
+- ZIP win64 1.0.0rc1 trong dist/accuracy-zoom, SHA-256 347fe3bef6706cf8f42ad09913b58d001252f2e0ac18f03a96c9e0f23cb94e15. CRC và nội dung 296 mục đạt tại thời điểm đóng gói. Giải nén mới, install.cmd --no-pause với 48 wheel ngoại tuyến, pip check đạt, 65 bài, 30 mục. Máy thiếu Tcl/Tk, dùng restore.cmd --console và start-exports.cmd --console nếu cần. Python 3.11.9 Windows, pytest -q --tb=short đạt 795 trong 89,22 giây, một cảnh báo Altair, không tạo practice.sqlite3 ở gốc bản thử.
+- Edge trên bản cài sạch, --questions lỗi một lượt khi có tác vụ khác chạy, log đầu bị cắt nên chưa kết luận nguyên nhân. Bốn lượt sau mỗi lượt đạt 6/6. --weekly, --zoom và ABX mặc định đạt cả phục hồi. Từ mã nguồn, --capture after, --long và --full đạt, một URL WAV không còn trong bộ nhớ Streamlit khi chạy --full, chưa xác định nguyên nhân. Kiểm tra lại truy cập media khi chuyển trang trước phát hành.
+- Chạy lại grading_examples rồi grade_cases validate, coverage, export trong thư mục mới, 19 ca hợp lệ, training 0 byte. Lệnh mặc định compare_ffmpeg thiếu binary trong PATH. Chỉ đường dẫn FFmpeg 7.1 trong imageio_ffmpeg, đối chiếu PCM đạt, im lặng LUFS None so với −70, đỉnh nội suy A/B +0,9994 và −1,9230 so với +1,0 và −1,9 dBFS.
+- Giữ bản cài trước để quay lại. Chưa chạy Actions đúng commit, chưa xác minh thiết bị thật, bộ 60 câu độc lập, 10 người học sau 48 giờ hoặc nhạc có quyền và đánh giá độc lập của producer.
+
+### 18/12/2026 · WAV khi chuyển trang và câu hỏi nhanh · 92b4d96 + thay đổi cục bộ
+- Thêm giám sát HTTP trong tests/browser_audio_smoke.cjs. Trước sửa, --full lỗi WAV 404 ở bước từ buổi đầu sang luyện tai. So SHA-224 của WAV kèm MIME với URL lỗi xác nhận mẫu A và xác định thêm URL lần trước là câu sidechain 0. Log nội bộ edge-media-before.log.
+- Nhúng mẫu tổng hợp tối đa 512 KiB trong trình phát Buổi đầu, Luyện tai, Cây kỹ năng. WAV do người học nạp giữ nguyên. Test round-trip và giới hạn trong test_first_session.py ban đầu lỗi thiếu hàm, đã qua sau sửa. Edge --questions kiểm tra trạng thái ô nhập và đúng nội dung gửi sang gia sư, đạt 6/6 trong lúc chạy --full. Lỗi cũ không có đủ log để khẳng định nguyên nhân.
+- 87 test đạt trong 8,24 giây ở test_goal_questions, test_first_session, test_first_pilot và test_ear_training. Không đổi schema. Nếu cần hoàn tác trình phát mẫu, truyền lại WAV bytes vào st.audio.
+
+### 18/12/2026 · Nghiệm thu giao diện chấm độc lập và mẫu WAV · 92b4d96 + thay đổi cục bộ
+- Thêm bảng chấm tùy chọn ở Dữ liệu và quyền riêng tư, có CSV trống, danh mục cặp nguồn, bộ nhớ SQLite tạm và tải JSON không chứa câu hỏi. Trước khi có bảng, test_independent_panel_rejects_changed_file_and_clears_report lỗi import. Sau sửa đã đạt cùng bộ 87 test. Tắt công tắc để đóng.
+- Edge --weekly xác minh tải mẫu, nhập SHA-256, nạp bộ giả có một nguồn gán sai, báo đúng dòng 42, 39/40 và không lộ chuỗi riêng trong JSON. Đây là phép thử công cụ. Chưa đánh giá 60 câu thật. Đã qua cả phiếu 48 giờ tổng hợp và khôi phục lịch. Log edge-week-holdout.log.
+- Edge --full sau sửa đạt cả khôi phục, không còn phản hồi lỗi WAV trong lượt chạy. Log edge-media-after.log. Tệp tải lên vẫn dùng cơ chế lưu tạm của Streamlit. Chưa chứng minh mọi tình huống chuyển trang ngoài kịch bản.
+
+### 18/12/2026 · Windows accuracy-audio · milestone/local-coach-validation 92b4d96a + thay đổi chưa commit
+- Bản thử dist/accuracy-audio/DAW-Learning-1.0.0rc1-win64.zip 132294438 byte, SHA-256 3e5af31acc86ac367ec800520eafa8e241747010a12690ebf2424f917d51d90c. 296 mục gồm 48 wheel, CRC và đối chiếu từng byte đạt trước khi ghi biên bản này. Windows Python 3.11.9, giải nén vào thư mục mới có dấu cách, install.cmd --no-pause và pip check đạt. Streamlit 1.46.1, 65 bài, 30 mục, WAV/MIDI/SQLite đạt. Thiếu Tcl/Tk, dùng restore.cmd --console hoặc start-exports.cmd --console. pytest -q --tb=short đạt 797, không bỏ qua, một cảnh báo Altair, 103,53 giây. Không tạo thư viện tại gốc bản thử.
+- Bản cài sạch chạy tests/browser_abx.py --questions đạt 6/6, --zoom đạt 200% và focus, --long đạt WAV 120 giây và đoạn cuối 290–300 giây, --weekly đạt phiếu 48 giờ cùng bài thử CSV khóa, mặc định đạt 8 lượt ABX và phục hồi. Log .local-grading/accuracy-audio-*.log. Từ mã nguồn --capture after, --full và --full --ollama đạt, qwen2.5:0.5b xử lý hai yêu cầu tổng hợp. Không thấy 404 WAV ở hai lần --full sau sửa. Thử tín hiệu bên trong Edge, chưa xác minh thiết bị phát thật.
+- tests.benchmark_long 120 đo đủ 120 giây trong 3,607 giây, đỉnh tiến trình 357,8 MiB kể cả mẫu. 300 đo 10 giây cuối trong 0,101 giây, 249,3 MiB. Đo khi chạy song song với kiểm thử khác. tests.compare_ffmpeg dùng FFmpeg 7.1 có sẵn, đạt. Im lặng LUFS trống so với −70, đỉnh nội suy +0,9994 và −1,9230 so với +1,0 và −1,9 dBFS.
+- Phieu-nghiem-thu.zip gồm 12 mục, đã kiểm CRC, 65 mã bài, mẫu 01 và 05–08 chỉ có tiêu đề. Không có kết quả người thật. PyYAML đọc 15 bước và tham số pip, hai trigger pull_request và workflow_dispatch. git diff --check đạt. Chưa có actionlint, chưa đẩy thay đổi hay chạy Actions cho đúng bản. Không gán tỷ lệ hoàn thành thực tế.
+- Tiếp theo cần xác minh thao tác FL Studio, thiết bị MIDI và đầu ra thực, người duyệt khóa 60 câu mới và kiểm nguồn, 5+5 người học sau 48 giờ, 12 bài có quyền và hai producer nghe độc lập tối thiểu một bài mỗi nhóm. Giữ nhãn Thử nghiệm. Quay lại bản cài cũ và bản sao thư viện trước nâng cấp nếu cần.
+
+### Kiểm tra CI Windows trên nhánh validation/accuracy-ux
+- Đối chiếu origin/main 28ae06e với 92b4d96 cho cùng cây tệp. Thêm trigger push chỉ cho validation/accuracy-ux, giữ pull_request và workflow_dispatch. PyYAML xác nhận 15 bước và tham số pip. git diff --check đạt. pytest tests/test_release_windows.py tests/test_learning_release.py tests/test_install.py -q đạt 15 trong 4,32 giây. Chờ kết quả GitHub Actions trên commit mới.
+- Bản ZIP accuracy-audio đã kiểm thử trước thay đổi workflow. Thư viện, mẫu nhạc cá nhân và dist không thuộc nhánh kiểm tra. Để bỏ chạy theo push, bỏ ba dòng cấu hình push mới.
