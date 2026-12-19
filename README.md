@@ -1,5 +1,22 @@
 # Music Production Coach AI
 
+## DAW Learning 2.0 · bản thử riêng trên Windows
+
+Giữ `start.cmd` cho V1 và thư viện `practice.sqlite3` cạnh app.py. Bản thử React cần Python 3.11, Node 22.22.0 và mạng khi cài từ mã nguồn. Chạy trong PowerShell ở gốc dự án, sau khi đã cài V1 bằng install.cmd.
+
+```powershell
+.venv/Scripts/python -m pip install -r requirements-v2.txt
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+.\start-v2.cmd
+```
+
+Mở http://127.0.0.1:8765/today và dùng Ctrl+C để dừng. Nếu cổng bận, đóng đúng phiên V2 cũ. Nếu báo build_required, build lại trước khi mở máy chủ. Mặc định dữ liệu thử ở `.local-grading/v2/preview.sqlite3`. Biến DAW_LIBRARY trên tiến trình server cho phép chọn một **bản sao thử riêng**. Không đặt thành đường dẫn DB cá nhân. Khi thử nâng cấp, đóng ứng dụng ghi dữ liệu, tạo bản sao qua mục Dữ liệu và quyền riêng tư V1, dùng coach.restore.restore để phục hồi sang vị trí thử mới. Giữ nguyên bản gốc. Bản sao V2 chưa được xác nhận cho triển khai thật.
+
+Trong frontend dùng npm.cmd run lint, typecheck, test:unit, build rồi test:e2e (Edge). E2E tự tạo thư viện tạm và cổng riêng. Chạy `.venv/Scripts/python -m pytest tests/test_classroom.py tests/test_v2_baseline.py` từ gốc cho API và SQLite. Xem docs/v2/ACCEPTANCE.md.
+
 **Windows 1.0.0rc1** · [Thay đổi, bằng chứng kiểm thử và giới hạn](docs/BIG_UPGRADE_STATUS.md)
 
 A local Windows practice tool for measuring DAW exports, listening back and choosing the next revision. Analyze WAV, FLAC and locally supported MP3. All learning workflows run without a paid API.

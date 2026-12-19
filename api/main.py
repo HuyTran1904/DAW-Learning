@@ -1,0 +1,113 @@
+"""Serve the built classroom on loopback. Never default to the V1 library."""
+from datetime import datetime
+import os
+from pathlib import Path
+import sqlite3
+
+from fastapi import APIRouter, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from coach.curriculum import BY_ID
+from coach.history import database
+from coach.weekly import LOCAL_ZONE, add_minutes
+from . import classroom as service
+
+
+BUILD = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+
+
+class Minutes(service.Model):
+    expected: int | None
+    minutes: int = Field(gt=0, le=1440)
+    skill: str
+
+
+def error(status: int, code: str) -> JSONResponse:
+    return JSONResponse({"code": code}, status)
+
+
+def create_app(path: Path) -> FastAPI:
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url="/api/v1/openapi.json")
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    api = APIRouter(prefix="/api/v1")
+
+    @app.middleware("http")
+    async def protect(request: Request, call_next):
+        origin = request.headers.get("origin")
+        if origin and origin not in {f"http://{request.headers.get('host')}", "http://127.0.0.1:5173"}:
+            return error(403, "origin")
+        if request.method not in {"GET", "HEAD"}:
+            if request.headers.get("x-classroom") != "1":
+                return error(403, "local_only")
+            size = request.headers.get("content-length", "")
+            if not size.isdecimal() or len(size)>6 or int(size)>65536:
+                return error(413, "size")
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.exception_handler(sqlite3.Error)
+    async def storage(_: Request, exc: Exception) -> JSONResponse:
+        return error(503, "library")
+
+    @app.exception_handler(service.Conflict)
+    async def conflict(_: Request, exc: Exception) -> JSONResponse:
+        return error(409, "conflict")
+
+    @app.exception_handler(RequestValidationError)
+    @app.exception_handler(ValueError)
+    async def invalid(_: Request, exc: Exception) -> JSONResponse:
+        return error(422, "invalid")
+
+    @api.get("/health")
+    def health() -> dict[str, int]:
+        service.migrate(path)
+        return {"schema": 1}
+
+    @api.get("/home")
+    def home() -> service.Library:
+        service.migrate(path)
+        return service.library(path)
+
+    @api.put("/draft")
+    def draft(item: service.Draft) -> service.Draft:
+        return service.save(path, item)
+
+    @api.post("/attempts")
+    def submit(item: service.Submission) -> service.Result:
+        return service.submit(path, item)
+
+    @api.put("/goal/{skill}")
+    def goal(skill: str) -> dict[str, str]:
+        if skill not in BY_ID:
+            raise ValueError
+        with database(path) as db:
+            db.execute("UPDATE classroom_meta SET goal=? WHERE version=1", (skill,))
+        return {"goal": skill}
+
+    @api.post("/minutes")
+    def minutes(item: Minutes) -> dict[str, int]:
+        return {"total": add_minutes(path, datetime.now(LOCAL_ZONE).date(),
+                                     item.minutes, item.expected, skill=item.skill)}
+
+    app.include_router(api)
+    if BUILD.is_dir():
+        app.mount("/assets", StaticFiles(directory=BUILD/"assets"), name="assets")
+
+    @app.get("/{route:path}", include_in_schema=False)
+    def spa(route: str):
+        if route.split("/")[0] == "api":
+            return error(404, "missing")
+        if not (BUILD/"index.html").is_file():
+            return error(503, "build_required")
+        return FileResponse(BUILD/"index.html")
+
+    return app
+
+
+def factory() -> FastAPI:
+    return create_app(Path(os.environ["DAW_LIBRARY"]).resolve())

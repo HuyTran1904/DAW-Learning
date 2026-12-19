@@ -1,0 +1,79 @@
+from pathlib import Path
+from uuid import uuid4
+
+import pytest
+
+pytest.importorskip("fastapi")
+pytest.importorskip("httpx")
+from fastapi.testclient import TestClient
+
+from api.main import create_app
+from api.classroom import example, feedback
+from coach.curriculum import SKILLS
+from coach.learning_path import learning_path
+from coach.progress import LessonProgress, save_progress
+from coach.restore import restore
+from coach.settings_ui import checked_backup
+
+
+def client(path: Path) -> TestClient:
+    return TestClient(create_app(path), base_url="http://127.0.0.1/api/v1/",
+                      headers={"x-classroom":"1"})
+
+
+def test_contract(tmp_path: Path) -> None:
+    path = tmp_path/"test.sqlite3"
+    save_progress(path,"pulse",LessonProgress(True))
+    api = client(path)
+    assert api.get("health").json() == {"schema":1}
+    assert api.get("health").status_code == 200
+    assert api.put("goal/bass_808").is_success
+    home = api.get("home").json()
+    assert home["path"] == list(learning_path("bass_808"))
+    assert [s["id"] for s in home["lessons"]] == [s.id for s in SKILLS]
+    assert next(s for s in home["lessons"] if s["id"]=="pulse")["steps"] == 1
+    assert api.get("missing").status_code == 404
+    assert api.put("goal/nope").status_code == 422
+    assert api.put("draft", json={}).status_code == 422
+    assert api.put("draft", json={},headers={"origin":"https://outside.example"}).status_code == 403
+    draft = home["draft"]
+    new = dict(draft,score=home["target"],step=1)
+    saved = api.put("draft",json=new).json()
+    assert saved["revision"]==1
+    assert api.put("draft",json=new).json()==saved
+    assert api.put("draft",json=draft).status_code==409
+    assert client(path).get("home").json()["draft"]==saved
+    body = dict(attempt_id=str(uuid4()),draft=saved,lesson="midi_edit",exercise="clap",content=1)
+    result = api.post("attempts",json=body).json()
+    assert result["passed"]
+    assert api.post("attempts",json=body).json()==result
+    assert api.post("attempts",json=dict(body,draft=draft)).status_code==409
+    snapshot=tmp_path/"copy.sqlite3"
+    snapshot.write_bytes(checked_backup(path)[0])
+    reopened=tmp_path/"other.sqlite3"
+    restore(snapshot,reopened)
+    assert client(reopened).get("home").json()["results"]==[result]
+
+
+def test_bad_library(tmp_path: Path) -> None:
+    db=tmp_path/"private.sqlite3"
+    db.write_bytes(b"not a real database"*10)
+    response=client(db).get("health")
+    assert response.status_code==503 and "private" not in response.text
+
+
+def test_measurements() -> None:
+    score=example(True)
+    assert "trễ 150 ms" in feedback(score)[1]
+    score.notes[-1].tick=6600
+    assert "sớm 150 ms" in feedback(score)[1]
+    score.notes[-1].tick=7240
+    assert feedback(score)[0]
+    score.notes[-1].tick+=1
+    assert not feedback(score)[0]
+    score.notes[-1].pitch=40
+    assert "MIDI 40" in feedback(score)[1]
+    score.notes.append(score.notes[-1])
+    assert "thừa" in feedback(score)[1]
+    score.notes.clear()
+    assert "thiếu" in feedback(score)[1]

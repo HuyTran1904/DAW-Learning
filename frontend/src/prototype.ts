@@ -42,6 +42,7 @@ export const prototype: Store = {
   async submit(_, d) {
     const diff = (d.score.notes[3].tick - 7200) / 4;
     const result = {
+      revision:d.revision+1,
       message: diff
         ? "Clap thứ hai " +
           (diff > 0 ? "trễ " : "sớm ") +

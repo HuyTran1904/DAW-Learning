@@ -1,0 +1,33 @@
+"""Playwright child with a private socket and shutdown on parent disconnect."""
+from pathlib import Path
+import socket
+import sys
+import threading
+import time
+
+import uvicorn
+
+from .main import create_app
+
+
+def main() -> None:
+    root = Path(sys.argv[1]).resolve()
+    if not root.name.startswith("daw-react-"):
+        raise ValueError("test directory required")
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", int(sys.argv[2])))
+        server = uvicorn.Server(uvicorn.Config(create_app(root/"test.sqlite3"), log_level="error"))
+
+        def monitor() -> None:
+            while not server.started:
+                time.sleep(.01)
+            print(sock.getsockname()[1], flush=True)
+            sys.stdin.read()
+            server.should_exit = True
+
+        threading.Thread(target=monitor, daemon=True).start()
+        server.run(sockets=[sock])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
 import {
   AudioLines,
@@ -234,6 +234,7 @@ function Editor({
     [busy, wait] = useState(false);
   const { score } = draft;
   const index = score.notes.map((n) => n.track).lastIndexOf("Clap");
+  const attempt = useRef("")
   useEffect(() => {
     const lane = document.querySelector(".scroll");
     const note = lane?.querySelectorAll(".Clap");
@@ -249,6 +250,7 @@ function Editor({
   async function save(next: Score, phase: number) {
     if (busy) return;
     stop();
+    attempt.current=""
     const d = { ...draft, score: next, step: phase };
     setDraft(d);
     wait(true);
@@ -257,8 +259,8 @@ function Editor({
       setDraft(await store.save(d));
       setStatus("Đã lưu nháp");
       refresh();
-    } catch {
-      setStatus("Chưa lưu");
+    } catch (e) {
+      setStatus(e instanceof Error && e.message==="conflict"?"Xung đột bản nháp":"Chưa lưu");
     } finally {
       wait(false);
     }
@@ -270,13 +272,14 @@ function Editor({
     stop();
     wait(true);
     try {
-      const r = await store.submit(crypto.randomUUID(), draft);
+      attempt.current ||= crypto.randomUUID()
+      const r = await store.submit(attempt.current, draft);
       show(r);
-      setDraft({ ...draft, step: 4 });
+      setDraft({ ...draft, step: 4,revision:r.revision });
       refresh();
       setStatus("Đã lưu kết quả");
-    } catch {
-      setStatus("Lỗi nộp bài");
+    } catch (e) {
+      setStatus(e instanceof Error && e.message==="conflict"?"Xung đột bản nháp":"Lỗi nộp bài · Thử lại");
     } finally {
       wait(false);
     }
@@ -323,6 +326,7 @@ function Editor({
             <button onClick={() => save(score, draft.step)}>Thử lại</button>
           )}
         </div>
+        {status==="Xung đột bản nháp"&&<button onClick={()=>location.reload()}>Bỏ thay đổi ở tab này và tải bản đã lưu</button>}
         <div className="scroll">
           <div className="grid">
             <span />
@@ -406,7 +410,7 @@ function Editor({
       ) : (
         <button
           className="cta"
-          disabled={busy || status === "Chưa lưu"}
+          disabled={busy || status === "Chưa lưu"||status==="Xung đột bản nháp"}
           onClick={submit}
         >
           Kiểm tra bài <ArrowRight />

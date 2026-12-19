@@ -35,7 +35,7 @@ export type Lesson = {
   objective: string;
 };
 export type Draft = { score: Score; revision: number; step: number };
-export type Result = { message: string; passed: boolean; score: Score };
+export type Result = { message: string; passed: boolean; score: Score; revision: number; saved?: string };
 export type Library = {
   target: Score;
   draft: Draft;

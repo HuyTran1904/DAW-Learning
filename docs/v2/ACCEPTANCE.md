@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P2 · sau f5a7293
+
+pytest tests/test_classroom.py đạt 3, cảnh báo Starlette. So ID, đường bass_808, tiến độ, khôi phục, draft và submission chống trùng, DB hỏng. Build thật trên Uvicorn, mỗi ca Playwright dùng thư mục và cổng tạm. 5/5 kích thước qua tải lại sai → sửa → nghe → nộp đúng → tải lại. 390 px khởi động lại Python. Chạy riêng test:e2e -- recovery đạt 1/1, dừng backend khi sửa, thử lại, tab cũ bị từ chối, làm rơi phản hồi sau commit rồi gửi lại vẫn 1 bản ghi. Log .local-grading/react.log ghi đè mỗi lần. Nút nhãn bè đã bỏ cố định để tránh che nốt. Chưa kiểm tra zoom gốc, thử người thật, CI hay installer.
+
 ## P1 · thử trong bộ nhớ trên 31146a2
 
 Trong frontend, npm ci, npm run typecheck, lint, build, test:unit (2 đạt), test:e2e (5 đạt). 1440×900, 1366×768, 768×1024, 390×844 cảm ứng và 720×450 DPR 2 mô phỏng không gian 200%. Chưa đo zoom gốc. Hai thao tác từ Hôm nay, y nút nghe 315 và 264 px ở 1366 và 390. Thử sai +150 ms, sửa bằng nút và nộp đúng qua Edge. Đo PCM 48 kHz 115200 mẫu. Xem ảnh 390 trước và sau tự cuộn, nốt 14 hiện ra nhưng nhãn cố định che một phần bước 9. Xem DESIGN.md cho đường dẫn. Chưa đo tương phản toàn bộ.
