@@ -1,5 +1,5 @@
 import { move, type Library, type Store } from "./score";
-const target = {
+const target:Library['target'] = {
   ppq: 2400,
   bpm: 100,
   beats: 4,
@@ -13,18 +13,21 @@ const target = {
   })),
 };
 const data: Library = {
+  goal:"",path:[],minutes:0,today:null,
   target,
   draft: { score: move(target, 3, 7800), revision: 0, step: 0 },
   results: [],
   lessons: [
     {
       id: "pulse",
+      steps:0,due:false,minutes:10,confirmed:false,reason:"",
       title: "Giữ phách",
       prerequisites: [],
       objective: "Đếm bốn phách",
     },
     {
       id: "midi_edit",
+      steps:0,due:false,minutes:10,confirmed:false,reason:"",
       title: "Sửa tiếng clap vào trễ",
       prerequisites: ["pulse"],
       objective: "Đặt clap ở phách 2 và 4",
@@ -39,22 +42,5 @@ export const prototype: Store = {
     data.draft = { ...d, revision: d.revision + 1 };
     return data.draft;
   },
-  async submit(_, d) {
-    const diff = (d.score.notes[3].tick - 7200) / 4;
-    const result = {
-      revision:d.revision+1,
-      message: diff
-        ? "Clap thứ hai " +
-          (diff > 0 ? "trễ " : "sớm ") +
-          Math.abs(diff) +
-          " ms. Dịch sang " +
-          (diff > 0 ? "trái" : "phải") +
-          " rồi nghe lại."
-        : "Clap trùng phách 2 và 4.",
-      passed: !diff,
-      score: d.score,
-    };
-    data.results.unshift(result);
-    return result;
-  },
+  async submit(){throw Error('Test fixture only')}
 };

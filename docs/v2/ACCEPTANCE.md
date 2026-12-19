@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P3 · sau 9a6ff92
+
+pytest tests/test_classroom.py tests/test_v2_baseline.py đạt 8, gồm DB chỉ đọc, so OpenAPI với models.ts, daily_tasks, toàn bộ tiên quyết, chống thêm phút lặp. npm run typecheck và lint đạt. Playwright lần đầu 5 đạt, 3 lỗi do bộ chọn trùng và phím gửi lúc đang lưu. Chọn theo vai trò link, đợi nút bật, xác nhận bước 13, chạy lại đạt 8/8 trong 30,1 giây. Hai ca mới tại 1366 và 390 kiểm tra bass_808, tìm không dấu, Back, ID hỏng, tải lại, ghi 15 phút chung và 15 phút theo bài. Workflow Windows thêm job classroom chưa chạy từ xa.
+
 ## P2 · sau f5a7293
 
 pytest tests/test_classroom.py đạt 3, cảnh báo Starlette. So ID, đường bass_808, tiến độ, khôi phục, draft và submission chống trùng, DB hỏng. Build thật trên Uvicorn, mỗi ca Playwright dùng thư mục và cổng tạm. 5/5 kích thước qua tải lại sai → sửa → nghe → nộp đúng → tải lại. 390 px khởi động lại Python. Chạy riêng test:e2e -- recovery đạt 1/1, dừng backend khi sửa, thử lại, tab cũ bị từ chối, làm rơi phản hồi sau commit rồi gửi lại vẫn 1 bản ghi. Log .local-grading/react.log ghi đè mỗi lần. Nút nhãn bè đã bỏ cố định để tránh che nốt. Chưa kiểm tra zoom gốc, thử người thật, CI hay installer.

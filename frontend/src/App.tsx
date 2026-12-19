@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import {Journey,Journal,Preview} from "./Journey"
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
 import {
   AudioLines,
@@ -144,6 +145,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                   </div>
                   <Cover />
                 </section>
+                <Journal data={data} refresh={reload}/>
                 <h3>Góc tự luyện</h3>
                 <Link className="row" to="/learn">
                   <Map />
@@ -160,19 +162,9 @@ export function App({ store, label }: { store: Store; label: string }) {
           />
           <Route
             path="/learn"
-            element={
-              <>
-                <h1>Hành trình của tôi</h1>
-                {listen}
-                {data.lessons.map((l) => (
-                  <details key={l.id}>
-                    <summary>{l.title}</summary>
-                    <p>{l.objective}</p>
-                  </details>
-                ))}
-              </>
-            }
+            element={<Journey data={data} refresh={reload}/>}
           />
+          <Route path="/learn/:id" element={<Preview data={data} refresh={reload}/>}/>
           <Route
             path="/practice"
             element={
@@ -197,6 +189,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Tiến độ</h1>
+                <Journal data={data} refresh={reload}/>
                 {!data.results.length && (
                   <p>Chưa có lần nộp. Hãy thử chỉnh một nốt đầu tiên.</p>
                 )}
@@ -316,6 +309,7 @@ function Editor({
       <div className="tools">
         {player("Nghe mẫu", data.target)}
         {player("Bản của tôi", score)}
+        {data.results[draft.step===4?1:0]&&player("Lần trước",data.results[draft.step===4?1:0].score)}
         <small>{score.bpm} BPM · 4/4</small>
       </div>
       <section>
@@ -394,6 +388,7 @@ function Editor({
             )}
           </h3>
           <p>{result.message}</p>
+          <p>{data.results.length<2?"Lần luyện đầu tiên": "Lần trước: "+data.results[1].message}</p>
           <p>
             Chỉ xét lưới thẳng của bài này. Nghe lại hai bản và đếm bốn phách.
           </p>

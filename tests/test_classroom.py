@@ -1,4 +1,5 @@
 from pathlib import Path
+import sqlite3
 from uuid import uuid4
 
 import pytest
@@ -8,8 +9,12 @@ pytest.importorskip("httpx")
 from fastapi.testclient import TestClient
 
 from api.main import create_app
+from api.contracts import models
 from api.classroom import example, feedback
 from coach.curriculum import SKILLS
+from coach.daily_practice import daily_tasks
+from coach.weekly import LOCAL_ZONE
+from datetime import datetime
 from coach.learning_path import learning_path
 from coach.progress import LessonProgress, save_progress
 from coach.restore import restore
@@ -19,6 +24,11 @@ from coach.settings_ui import checked_backup
 def client(path: Path) -> TestClient:
     return TestClient(create_app(path), base_url="http://127.0.0.1/api/v1/",
                       headers={"x-classroom":"1"})
+
+
+def test_contract_types() -> None:
+    target=Path(__file__).resolve().parents[1]/"frontend/src/models.ts"
+    assert target.read_text(encoding="utf-8")==models()
 
 
 def test_contract(tmp_path: Path) -> None:
@@ -77,3 +87,29 @@ def test_measurements() -> None:
     assert "thừa" in feedback(score)[1]
     score.notes.clear()
     assert "thiếu" in feedback(score)[1]
+
+
+def test_read_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    db=tmp_path/"fixture.sqlite3"
+    api=client(db)
+    home=api.get("home").json()
+    connect=sqlite3.connect
+    monkeypatch.setattr(sqlite3,"connect",lambda *a, **kw: connect(db.as_uri()+"?mode=ro",uri=True))
+    assert api.put("draft",json=dict(home["draft"],step=1)).status_code==503
+
+
+def test_journal(tmp_path: Path) -> None:
+    db=tmp_path/"fixture.sqlite3"
+    api=client(db)
+    home=api.get("home").json()
+    assert home["today"] is None
+    tasks=daily_tasks(db,datetime.now(LOCAL_ZONE).date())
+    reasons={t.skill:t.reason for t in tasks}
+    for lesson in home["lessons"]:
+        assert lesson["reason"]==reasons.get(lesson["id"],"")
+        assert lesson["prerequisites"]==list(next(s.prerequisites for s in SKILLS if s.id==lesson["id"]))
+    body=dict(expected=None,skill="",minutes=15)
+    assert api.post("minutes",json=body).is_success
+    assert api.post("minutes",json=body).status_code==422
+    assert api.post("minutes",json=dict(body,expected=15,skill="pulse")).is_success
+    assert api.get("home").json()["minutes"]==30

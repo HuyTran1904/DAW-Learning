@@ -12,7 +12,7 @@ from pydantic import Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from coach.curriculum import BY_ID
-from coach.history import database
+from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
 
@@ -85,8 +85,7 @@ def create_app(path: Path) -> FastAPI:
     def goal(skill: str) -> dict[str, str]:
         if skill not in BY_ID:
             raise ValueError
-        with database(path) as db:
-            db.execute("UPDATE classroom_meta SET goal=? WHERE version=1", (skill,))
+        save_session(path, {"target":skill})
         return {"goal": skill}
 
     @api.post("/minutes")

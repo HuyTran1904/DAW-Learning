@@ -45,7 +45,9 @@ for (const [width, height] of [
     await page.reload()
     await expect(page.getByText(/trễ 150 ms/)).toBeVisible()
     await press("Sửa và nghe lại");
+    await expect(page.getByRole("button",{name:"Sang trái"})).toBeEnabled()
     await page.getByRole("button", { name: "Sang trái" }).press("Enter");
+    await expect(page.getByText(/Clap 2 · Bước 13/)).toBeVisible()
     await expect(page.getByText("Đã lưu nháp")).toBeVisible()
     await press("Bản của tôi")
     await press("Kiểm tra bài");

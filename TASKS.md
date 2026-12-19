@@ -8,9 +8,9 @@ Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 |---|---|---|
 |P0|Đạt|20 trang, 65 bài, 481 điểm kiểm tra. 800 pytest + 9 ca riêng, 5 lượt Edge, restore thử. Không dùng DB cá nhân.|
 |P1|Đang làm|Prototype có nhãn, 5 ca Edge và 2 ca Vitest. Cần kiểm tra zoom gốc và lỗi kết nối trên API.|
-|P2|Đang làm|API thật, restart, hai tab, thử lại mất phản hồi đạt. Còn DB chỉ đọc và CI hợp đồng.|
-|P3|Đang làm|Điều hướng, mục tiêu, nhật ký.|
-|P4|Chưa làm|Vòng học clap và đo PCM.|
+|P2|Đang làm|API thật, restart, hai tab, thử lại mất phản hồi, DB chỉ đọc, hợp đồng đạt cục bộ. CI mới chưa chạy, thiếu kiểm tra tệp nhập.|
+|P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký có và không gắn bài đạt. Thiếu bản xuất gần nhất và thử thách nghe.|
+|P4|Đang làm|Vòng học clap và PCM đã chạy, hoàn thiện so sánh, sửa và hoàn tác.|
 |P5|Chưa làm|Hành trình, thưởng, phản hồi.|
 |P6|Chưa làm|Piano Roll và phòng DAW.|
 |P7|Chưa làm|Đối chiếu toàn bộ V1.|

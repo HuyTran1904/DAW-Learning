@@ -9,6 +9,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from coach.curriculum import SKILLS
 from coach.history import database
+from coach.daily_practice import daily_tasks
+from coach.first_session import load_session
+from coach.lesson_checks import CHECKS, due_quizzes
+from coach.assessments import review_summary
 from coach.learning_path import learning_path
 from coach.progress import load_progress
 from coach.weekly import LOCAL_ZONE, logged_minutes, week
@@ -74,6 +78,10 @@ class Lesson(Model):
     objective: str
     prerequisites: list[str]
     steps: int
+    minutes: int
+    due: bool
+    confirmed: bool
+    reason: str
 
 
 class Library(Model):
@@ -136,11 +144,16 @@ def write(db: sqlite3.Connection, draft: Draft) -> Draft:
 def library(path: Path) -> Library:
     progress = load_progress(path)
     today = datetime.now(LOCAL_ZONE).date()
+    due = due_quizzes(path, today)
+    evidence = review_summary(path)
+    reasons = {task.skill:task.reason for task in daily_tasks(path, today)}
     lessons = [Lesson(id=s.id, title=s.title, objective=s.objective, prerequisites=list(s.prerequisites),
+                      minutes=CHECKS[s.id].minutes, due=s.id in due, reason=reasons.get(s.id, ""),
+                      confirmed=evidence.get(s.id, (0,0,False))[2],
                       steps=progress[s.id].steps if s.id in progress else 0) for s in SKILLS]
+    goal = load_session(path).get("target", "")
     with database(path) as db:
         db.execute("BEGIN")
-        goal = db.execute("SELECT goal FROM classroom_meta WHERE version=1").fetchone()[0]
         draft = current(db)
         results = [Result.model_validate_json(row[0]) for row in db.execute(
             "SELECT result FROM classroom_attempts ORDER BY rowid DESC LIMIT 50")]
