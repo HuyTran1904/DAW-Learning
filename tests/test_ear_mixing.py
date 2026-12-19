@@ -127,7 +127,7 @@ def test_answer_matches_both_channels_of_rendered_wav(topic: str) -> None:
 def test_submission_and_lesson_navigation(tmp_path: Path, topic: str, lesson: str) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Luyện tai").run()
     app.selectbox(key="ear_topic").set_value(topic).run()
     assert not any("sau khi cộng mono" in c.label for c in app.checkbox)

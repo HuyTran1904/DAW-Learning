@@ -6,6 +6,7 @@ import numpy as np
 
 from .audio import Report
 from .pocket import choose_beats, remeasure
+from .lesson_search import normalize
 from .acoustics import db, interpolated_peak
 from .history import snapshot
 from .harmony import sustained_triad
@@ -239,6 +240,8 @@ def grade(conn: sqlite3.Connection, mix: Report, task: Exercise) -> dict:
             measured.update(verse_rms=values[0], chorus_rms=values[1], sections_s=list(task.sections))
             priority = f"Verse có RMS {values[0]:.4f} FS, chorus {values[1]:.4f} FS. Nghe xem bước chuyển có phục vụ mục tiêu của bạn."
             limits += " RMS chưa cho biết hook có dễ nhớ hay chorus cần dày hơn."
+            if "toi gian" in normalize(task.goal):
+                check = "Cân mức A/B và nghe qua điểm vào chorus. Bản thưa hơn có giữ được hook mà bạn muốn nhấn không?"
             # Include real lead-in (possibly a bridge or silence) without splicing the song.
             measured["transition_s"] = [max(a, c-4.), min(d, c+4.)]
             window = [c, d]
@@ -271,7 +274,14 @@ def grade(conn: sqlite3.Connection, mix: Report, task: Exercise) -> dict:
                 window = chosen["window_s"]
                 kind = "Ước lượng"
                 priority = f"{len(times)} attack ước lượng, độ lệch trung vị {mid:+.0f} ms so với phách gần nhất (+ là sau phách). Nghe độ thả của bè."
-                action = "Trong Piano roll, dịch một nốt của bè gần phách hơn rồi xuất B."
+                action = "Giữ A. Trong Piano roll, dịch một nốt của bè gần phách hơn, giữ tiếng và lực đánh rồi xuất B."
+                aim = normalize(task.goal)
+                steady = any(word in aim for word in ("bam click", "dung luoi", "sat phach", "dung phach"))
+                loose = any(word in aim for word in ("giu do tre", "sau nhip", "sau phach", "giu do tha"))
+                if steady != loose and "khong" not in aim.split():
+                    check = ("Nghe cùng mốc với click. Bản nào khớp cú gõ hơn khi bật click và vẫn đều khi tắt click?"
+                             if steady else "Nghe cùng mốc với snare và hát theo. A hay B giữ độ thả mà vẫn dễ hát theo?")
+                limits += " Độ trễ có thể do cách chơi, attack hoặc mốc lưới. Trễ đều chưa đủ để kết luận sai nhịp."
             else:
                 priority = missing + ". Cần ba phách liên tiếp, mỗi phách có đúng một tiếng tách được trên stem."
             limits += " Bộ dò dùng khung 10 ms. Attack mềm và đảo phách làm phép đối chiếu kém tin cậy."
@@ -344,6 +354,7 @@ def grade(conn: sqlite3.Connection, mix: Report, task: Exercise) -> dict:
         priority = missing + ". Cần " + ", ".join(needs) + "."
         action = "Trong Playlist, xuất kick và 808 từ cùng vùng chọn với bản mix."
         check = "Loop cùng đoạn A/B, nghe attack của kick và độ ngân 808 trong cả mix ở mức nghe tương đương."
+        limits += " Trùng dải chưa chứng minh che lấp hoặc sai tông. Kiểm tông cần stem ngân ổn định và nốt đích."
         if task.aligned and {"kick","808"} <= task.stems.keys():
             stems = [summarize(name,task.stems[name]) for name in ("kick","808")]
             checks = timed_checks(stems,max_band_hz=250)

@@ -33,6 +33,8 @@ def snapshot(report: Report) -> dict[str, float | int | None]:
         return 20 * math.log10(value) if value > 0 else None
 
     return {
+        **({"Source start (s)": report.source_start, "Source duration (s)": report.source_duration}
+           if report.source_duration is not None else {}),
         "Duration (s)": len(report.samples) / report.rate,
         "Sample rate (Hz)": report.rate, "Channels": report.samples.shape[1],
         "Sample peak (dBFS)": db(report.peak), "RMS (dBFS)": db(report.rms),
@@ -59,6 +61,24 @@ def save(path: Path, project: str, version: str, report: Report) -> None:
             raise ValueError("Phiên bản này đã tồn tại. Hãy chọn tên khác.") from exc
         conn.execute("INSERT INTO version_signals(version_id, digest) VALUES(?,?)",
                      (saved.lastrowid, signal_id(report)))
+
+
+def latest_decision(path: Path) -> tuple[str, str] | None:
+    """Last inserted non-synthetic take with a saved listening decision."""
+    with database(path) as conn:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='grade_cases'").fetchone():
+            return None
+        for project, take, raw in conn.execute("SELECT project,take,payload FROM grade_cases ORDER BY rowid DESC"):
+            try:
+                case = json.loads(raw)
+            except (ValueError, TypeError):
+                continue
+            if not isinstance(case, dict) or case.get("provenance") not in ("self-produced","user-submission","expert-reviewed"):
+                continue
+            revision = case.get("revision")
+            if isinstance(revision, dict) and revision.get("choice") and str(case.get("reflection") or "").strip():
+                return project, take
+    return None
 
 
 def projects(path: Path) -> list[str]:

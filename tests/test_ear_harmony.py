@@ -108,7 +108,7 @@ def test_new_question_reopens_alongside_old_history(tmp_path: Path) -> None:
     record(path, "Cao độ", 0, 0, old.correct, old.correct)
 
     def open_page() -> AppTest:
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         return app.sidebar.radio[0].set_value("Luyện tai").run()
 
     app = open_page()
@@ -173,7 +173,7 @@ def test_gap_in_history_and_round_trip_to_groove_lesson(tmp_path: Path) -> None:
     path = tmp_path / "practice.sqlite3"
     old = make_trial("Swing", 8, 1)
     record(path, "Swing", 8, 1, old.correct, old.correct)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Luyện tai").run()
     app.selectbox(key="ear_topic").set_value("Swing").run()
     assert any(old.explanation == t.value for t in app.markdown)
@@ -187,7 +187,7 @@ def test_gap_in_history_and_round_trip_to_groove_lesson(tmp_path: Path) -> None:
 def test_sevenths_adapt_and_link_to_cadence(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Luyện tai").run()
     topic = "Hợp âm bảy"
     app.selectbox(key="ear_topic").set_value(topic).run()

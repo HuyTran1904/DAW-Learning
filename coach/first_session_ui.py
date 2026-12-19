@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import streamlit as st
+from .ab_player import lesson_audio_uri
 
 from .first_session import LEVELS, STEPS, initial_goal, load_session, profile_minutes, save_session, starter_audio
 from .starter_project import project_zip
@@ -62,7 +63,7 @@ def first_session_page(path: Path) -> None:
         for revised, name in ((False, "A"), (True, "B")):
             data = starter_audio(revised)
             st.write(f"Bản {name}")
-            st.audio(data, format="audio/wav")
+            st.audio(lesson_audio_uri(data), format="audio/wav")
             st.download_button(f"Tải WAV {name}", data, f"Buoi-01-{name}.wav", "audio/wav")
         st.write("Mất tiếng? Phát WAV A để thử đầu ra. Trong FL Studio, kiểm tra Options → Audio settings, thiết bị phát và meter Master. MIDI chưa nhận? Vào Options → MIDI settings, chọn thiết bị Input và bật Enable. Có thể vẽ nốt bằng chuột.")
     done = sum(saved.get(key) == "1" for key, _, _ in STEPS)

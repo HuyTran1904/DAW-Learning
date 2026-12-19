@@ -9,7 +9,7 @@ from .curriculum import BY_ID
 from . import abx_ui
 from .ear_round import Answer, Item, confusions, next_question, plan
 from .weekly import LOCAL_ZONE
-from .ab_player import wav_loop_html
+from .ab_player import lesson_audio_uri, wav_loop_html
 from .ear_practice import EXERCISES
 from .ear_training import CHOICES, TOPICS, Trial, attempt_history, contrast_example, difficulty, make_trial, record, trial_choices
 from .planner_ui import open_task
@@ -22,7 +22,7 @@ def trial_player(trial: Trial, label: str) -> None:
         html(wav_loop_html(*trial.wav_pair()), height=80)
         st.caption("Nhấn Phát vòng lặp rồi đổi A hoặc B. Hai đoạn dùng chung đồng hồ phát.")
     else:
-        st.audio(trial.audio, format="audio/wav")
+        st.audio(lesson_audio_uri(trial.audio), format="audio/wav")
 
 
 def imitation_page(path: Path, topic: str) -> None:
@@ -36,7 +36,7 @@ def imitation_page(path: Path, topic: str) -> None:
     else:
         st.write(f"Nghe rồi gõ lại {len(task.target)} tiếng. Sau khi căn tiếng đầu, từng tiếng cần nằm trong ±{task.tolerance} ms.")
         st.caption("Số dương là gõ muộn. Tiếng vang có thể tạo thêm mốc. Gõ trên mặt bàn ít vang rồi so khoảng cách giữa các tiếng.")
-    st.audio(task.wav(), format="audio/wav")
+    st.audio(lesson_audio_uri(task.wav()), format="audio/wav")
     key = f"imitate-{topic}-{index}"
     source = st.radio("Cách nộp", ("Tải bản thu", "Thu tại chỗ"), horizontal=True, key=key)
     if source == "Thu tại chỗ":
@@ -64,7 +64,7 @@ def imitation_page(path: Path, topic: str) -> None:
                                 key=f"previous-{topic}-{index}")
             level, answer, correct = history[past]
             st.write(("Đạt ngưỡng. " if answer == correct else "Cần ôn. ") + details.get(past, ""))
-            st.audio(exercise(topic, past, level).wav(), format="audio/wav")
+            st.audio(lesson_audio_uri(exercise(topic, past, level).wav()), format="audio/wav")
     skill = LESSONS[topic]
     st.button(f"Mở bài {BY_ID[skill].title}", on_click=open_task, args=(skill,))
 

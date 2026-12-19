@@ -89,12 +89,19 @@ async function main() {
     linux: 'chromium',
   };
   const browser = process.env.COACH_BROWSER || process.env.COACH_EDGE || defaults[process.platform];
-  const proc = spawn(browser,['--headless','--disable-gpu','--mute-audio','--no-first-run',
+  const zoom=process.env.COACH_ZOOM==="1";
+  if(zoom){
+    await fs.mkdir(path.join(profile,"Default"),{recursive:true});
+    const prefs={partition:{default_zoom_level:{x:Math.log(2)/Math.log(1.2)}}};
+    await fs.writeFile(path.join(profile,"Default","Preferences"),JSON.stringify(prefs));
+  }
+  const proc = spawn(browser,[...(zoom?["--window-size=1440,900","--force-device-scale-factor=1"]:[]),'--headless' ,'--disable-gpu','--mute-audio','--no-first-run',
     '--disable-extensions','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0',
     '--user-data-dir='+profile,appUrl],{stdio:'ignore',windowsHide:true});
   let launchError;
   proc.on('error', error => { launchError = error; });
   let ws, send;
+  const failedMedia = [];
   try {
     const port = await until(async()=> {
       if (launchError) throw launchError;
@@ -110,6 +117,13 @@ async function main() {
     const waiting=new Map();
     ws.onmessage=({data})=>{
       const msg=JSON.parse(data);
+      if(msg.method==="Network.responseReceived"){
+        const {status,url}=msg.params.response;
+        if(status>=400 && /\/media\/[^/]+\.wav(?:\?|$)/i.test(url)){
+          failedMedia.push(status);
+          console.error("WAV response failed", status, new URL(url).pathname);
+        }
+      }
       if(waiting.has(msg.id)){waiting.get(msg.id)(msg);waiting.delete(msg.id);}
     };
     send=async(method,params={})=>{
@@ -126,10 +140,31 @@ async function main() {
       if(result.error)throw Error(result.error.message);
       return result.result;
     };
+    await send("Network.enable",{maxTotalBufferSize:1048576,maxResourceBufferSize:65536});
     async function evaluate(expression) {
       const reply = await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
       if (reply.exceptionDetails) throw Error(reply.exceptionDetails.exception?.description || reply.exceptionDetails.text);
       return reply.result.value;
+    }
+    // The health endpoint can respond before the first Streamlit client renders.
+    const ready = () => evaluate("Boolean(document.querySelector('[data-testid=stSidebar] label'))");
+    try {
+      await until(ready, 30000);
+    } catch (error) {
+      if (await evaluate("Boolean(document.body?.innerText.trim() || document.querySelector('[data-testid=stException]'))"))
+        throw error;
+      console.warn("Empty Streamlit client on initial load, reloading once");
+      await send("Page.reload", {ignoreCache:true});
+      await until(async()=>{
+        try { return await ready(); }
+        catch (err) {
+          if (!/context.*destroyed|Cannot find context/i.test(err.message)) throw err;
+          return false;
+        }
+      }, 45000);
+    }
+    async function idle(){
+      await until(()=>evaluate("document.querySelector('[data-testid=stApp]')?.getAttribute('data-test-script-state')==='notRunning'"));
     }
     async function upload(index, file) {
       const element=await until(async()=> (await send('Runtime.evaluate',{
@@ -154,7 +189,8 @@ async function main() {
       await until(()=>evaluate("document.body.innerText.includes('Nghe vị trí bè so với phách')"));
       for(const type of ['keyDown','keyUp'])
         await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-      await until(()=>evaluate("document.body.innerText.includes('Tải bản A để nghe')"));
+      await until(()=>evaluate("document.querySelector('.st-key-goal_pocket') && document.body.innerText.includes('Tải bản A để nghe')"));
+      await idle();
       const pulses=[path.join(dir,'pulse-a.wav'),path.join(dir,'pulse-b.wav')];
       await writeTone(pulses[0],440,false,480);
       await writeTone(pulses[1],440,false,160);
@@ -188,11 +224,144 @@ async function main() {
       await evaluate(pulseFrame+".querySelector('#play').click()");
       console.log('Pocket recheck played two stems against one grid at +30 and +10 ms.');
     }
+    if(process.env.COACH_QUESTIONS){
+      await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+      const cases=JSON.parse(process.env.COACH_QUESTIONS);
+      const textPresent=text=>evaluate("document.body.innerText.includes("+JSON.stringify(text)+")");
+      const click=async label=>{
+        const button="Array.from(document.querySelectorAll('button')).find(e=>e.offsetWidth>0 && e.innerText.trim()==="+JSON.stringify(label)+")";
+        await until(()=>evaluate("Boolean("+button+"?.offsetWidth) && !"+button+".disabled"));
+        await evaluate(button+".click()");
+      };
+      for(const [query,lesson,term,page] of cases){
+        await until(()=>evaluate("Boolean(document.querySelector('.st-key-quick-question input'))"));
+        await idle();
+        const input="document.querySelector('.st-key-quick-question input')";
+        await until(()=>evaluate(input+"?.disabled===false"));
+        await evaluate(input+".select()");
+        await until(()=>evaluate("document.activeElement==="+input));
+        console.log("Submitting", query);
+        await send("Input.insertText",{text:query});
+        await until(()=>evaluate(input+"?.value==="+JSON.stringify(query)));
+        await click("Tìm cách xử lý");
+        await until(()=>evaluate("document.querySelector('.st-key-goal-question input')?.value==="+JSON.stringify(query)));
+        await until(()=>textPresent("Chưa giải quyết được"));
+        await idle();
+        await until(()=>textPresent(term));
+        const expected="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/"+page+".htm";
+        await until(()=>evaluate("Array.from(document.querySelectorAll('a[href]')).some(link=>link.href==="+JSON.stringify(expected)+")"));
+        if(lesson){
+          await until(()=>textPresent('· '+lesson));
+          await click('Xem bài và nghe mẫu A/B');
+          await until(()=>textPresent('Thử ngay'));
+          await idle();
+          await until(()=>evaluate("Boolean(document.querySelector('.st-key-selected_skill'))"));
+        }else{
+          if(await textPresent("Chọn bài để áp dụng"))throw Error("Unnecessary lesson");
+          await click("Chưa giải quyết được");
+          await idle();
+        }
+        console.log("Verified "+query);
+        const sidebar="document.querySelector('[data-testid=stSidebar]')";
+        if(await evaluate(sidebar+".getAttribute('aria-expanded')==='false'")){
+          await evaluate("document.querySelector('[data-testid=stExpandSidebarButton]').click()");
+        }
+        await click("Audio Analyzer");
+      }
+      await until(()=>textPresent("Tìm cách xử lý"));
+      return;
+    }
+    if(process.env.COACH_LONG==='1'){
+      if(zoom){
+        await until(()=>evaluate("Boolean(document.querySelector('h1'))"));
+        const sizes=await evaluate("({outer:outerWidth,inner:innerWidth,dpr:devicePixelRatio,pinch:visualViewport.scale})");
+        // Compare against the content bitmap. outerWidth includes native window borders.
+        const png=Buffer.from((await send("Page.captureScreenshot",{format:"png"})).data,"base64");
+        const pixels=png.readUInt32BE(16);
+        console.log("Edge zoom measurements",sizes,"content pixels",pixels);
+        if(Math.abs(sizes.dpr-2)>.01 || Math.abs(sizes.inner*2-pixels)>2 || sizes.pinch!==1)
+          throw Error("Browser did not apply 200% zoom");
+        await keyboardSample();
+      }
+      const has = text => evaluate("document.body.innerText.includes("+JSON.stringify(text)+")");
+      const click = label => evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+JSON.stringify(label)+").click()");
+      for(const [seconds,rate,size] of [[120,44100,2],[300,48000,3]]){
+        const stride=size*2, wav=Buffer.alloc(44+rate*seconds*stride);
+        (await fs.readFile(sample)).copy(wav,0,0,44);
+        wav.writeUInt32LE(wav.length-8,4); wav.writeUInt16LE(2,22);
+        wav.writeUInt32LE(rate,24); wav.writeUInt32LE(rate*stride,28); wav.writeUInt16LE(stride,32);
+        wav.writeUInt16LE(size*8,34); wav.writeUInt32LE(wav.length-44,40);
+        for(let i=0;i<rate/10;i++){
+          wav.writeIntLE(Math.round(2**(size*8-2)*Math.sin(i*2*Math.PI*440/rate)),44+i*stride,size);
+        }
+        wav.writeIntLE(-3*2**(size*8-3),wav.length-size,size);
+        const song=path.join(dir,'song-'+seconds+'.wav');
+        await fs.writeFile(song,wav);
+        await upload(0,song);
+        if(seconds===120){
+          await until(()=>has("Toàn bài · 0–120.000"),90000);
+          await until(()=>evaluate("Array.from(document.querySelectorAll('audio')).some(a=>a.duration===120)"),30000);
+          console.log("120s PCM16 stereo measured and playable.");
+        }
+      }
+      await until(()=>has("Nghe đoạn cuối"),60000);
+      await idle();
+      const readyClip="Array.from(document.querySelectorAll('audio')).find(a=>a.duration===10 && a.readyState>=2 && a.currentSrc)";
+      const beforeTail=await until(()=>evaluate(readyClip+"?.currentSrc"),30000);
+      if(zoom){
+        const guide="document.activeElement?.innerText?.trim()==='Cách chọn và lưu đoạn'";
+        await tabTo(guide);
+        await pressKey("Enter");
+        const modal="document.querySelector('[role=dialog]')";
+        await until(()=>evaluate(modal+"?.innerText.includes('nạp lại WAV')"),10000);
+        await pressKey("Escape");
+        await until(()=>evaluate("!"+modal+" && "+guide),5000);
+        console.log("Escape closed the dialog and returned focus to its trigger.");
+        await tabTo("document.activeElement?.getAttribute('aria-label')==='Bắt đầu trên bản gốc (giây)'");
+        await pressKey("a",2);
+        await send("Input.insertText",{text:"290"});
+        await pressKey("Enter");
+      }else await click("Nghe đoạn cuối");
+      await until(()=>has("290.000–300.000"),30000);
+      await until(()=>has("299.999979"),30000);
+      await idle();
+      await until(async()=>{
+        const source=await evaluate(readyClip+"?.currentSrc");
+        return source && source!==beforeTail;
+      },30000);
+      const peak=await evaluate(`(async()=>{
+        const a=${readyClip};
+        const ctx=new AudioContext({sampleRate:48000});
+        const pcm=await ctx.decodeAudioData(await (await fetch(a.src)).arrayBuffer());
+        const tail=pcm.getChannelData(1).at(-1);
+        a.currentTime=9.75;
+        await a.play();
+        await ctx.close();
+        return tail;
+      })()`);
+      if(Math.abs(peak+.75)>1e-5) throw Error("Incorrect pulse "+peak);
+      await until(()=>evaluate("Array.from(document.querySelectorAll('audio')).some(a=>a.duration===10 && a.ended)"));
+      if(zoom){
+        for(const [name,text] of [["Tên dự án","Long test"],["Phiên bản","Tail"]]){
+          await tabTo("document.activeElement?.getAttribute('aria-label')==="+JSON.stringify(name));
+          await send("Input.insertText",{text});
+        }
+        await tabTo("document.activeElement?.innerText?.trim()==='Lưu kết quả'");
+        await pressKey("Enter");
+      }else{
+        await fillNoteField('Tên dự án','Long test');
+        await fillNoteField('Phiên bản','Tail');
+        await click('Lưu kết quả');
+      }
+      await until(()=>has("Đã lưu Long test · Tail"));
+      console.log("300s PCM24 stereo, last ten seconds played to end, final sample verified and saved.");
+      return;
+    }
     if(process.env.COACH_ONLY_WEEKLY==='1'){
       const button=label=>"Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+JSON.stringify(label)+")";
       async function click(label){
-        await until(()=>evaluate(button(label)+"?.disabled===false"));
-        await evaluate(button(label)+".click()");
+        await idle();
+        await until(()=>evaluate("(()=>{const b="+button(label)+";if(!b?.offsetWidth||b.disabled)return false;b.click();return true;})()"));
       }
       const contains=label=>until(()=>evaluate("document.body?.innerText.includes("+JSON.stringify(label)+")"));
       await contains('Tổng kết tuần');
@@ -305,7 +474,7 @@ async function main() {
                  (await fs.readFile(followFile,'utf8')).includes('xuat_lai');
         } catch { return false; }
       });
-      await fs.appendFile(baseFile,'private1,mau,1,14,0,2,0,1,,,\r\nprivate2,mau,0,5,0,1,0,0,,,private-note\r\n');
+      await fs.appendFile(baseFile,'private1,mau,1,14,0,2,0,1,,,,15,\r\nprivate2,mau,0,5,0,1,0,0,,,private-note,,tiep_tuc\r\n');
       await fs.appendFile(followFile,'PRIVATE1,1,0,1,1\r\n');
       await upload(0,baseFile);
       await contains('Các bước cần trợ giúp');
@@ -323,6 +492,38 @@ async function main() {
         }catch{return false;}
       });
       console.log('First-session observer CSVs, follow-up and aggregate-only JSON passed.');
+      await evaluate("Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('60 câu độc lập')).click()");
+      await until(()=>evaluate("Boolean(document.querySelector('.st-key-enable-holdout input'))"));
+      await evaluate("document.querySelector('.st-key-enable-holdout input').click()");
+      await contains('Tải CSV trống');
+      await click('Tải CSV trống');
+      const csvFile=path.join(dir,'nhan-gia-su.csv');
+      await until(async()=>{
+        try{return (await fs.readFile(csvFile,'utf8')).includes('split,family,source_id,section');}
+        catch{return false;}
+      });
+      const rows=['pattern 1,pattern,,dev,old,,'];
+      for(let i=2;i<=41;i++)rows.push('pattern '+i+',pattern,,test,new,manual,'+(i===41?'mixer':'playlist'));
+      for(let i=0;i<10;i++)rows.push('ko co tieng '+i+',clarify,,test,silent,,','privatezzz'+i+',outside,,test,unknown,,');
+      await fs.appendFile(csvFile,rows.join('\r\n'));
+      const digest=require('node:crypto').createHash('sha256').update(await fs.readFile(csvFile)).digest('hex');
+      await fillNoteField('SHA-256 đã khóa',digest);
+      await idle();
+      const labels=await until(async()=> (await send('Runtime.evaluate',{
+        expression:"document.querySelector('.st-key-holdout-labels input[type=file]')"})).result.objectId);
+      await send('DOM.setFileInputFiles',{objectId:labels,files:[csvFile]});
+      await contains('Đối chiếu nguồn ở dòng 42');
+      await click('Tải báo cáo không kèm câu hỏi');
+      await until(async()=>{
+        try{
+          const raw=await fs.readFile(path.join(dir,'ket-qua-gia-su.json'),'utf8');
+          const report=JSON.parse(raw);
+          return !raw.includes('privatezzz') && report.sha256===digest && report.manual_audit==='pending' &&
+            report.counts.action.join(',')==='40,40' && report.counts.source_top3.join(',')==='39,40' &&
+            report.source_failed_lines.join(',')==='42';
+        }catch{return false;}
+      });
+      console.log('Synthetic locked CSV, intentional source miss and private-text exclusion passed.');
       return;
     }
     if(process.env.COACH_ONLY_POCKET==='1'){
@@ -330,22 +531,107 @@ async function main() {
       await checkPocket();
       return;
     }
+    async function tabTo(condition){
+      for(let count=0;count<90;count++){
+        if(await evaluate(condition))return;
+        await pressKey("Tab");
+      }
+      throw Error("Unreachable by keyboard: "+condition);
+    }
+    async function pressKey(key, modifiers=0){
+      const code={Enter:13,Tab:9,Escape:27,a:65}[key];
+      for (const type of ["keyDown","keyUp"])
+        await send("Input.dispatchKeyEvent",{type,key,code:key==="a"?"KeyA":key,modifiers,windowsVirtualKeyCode:code,
+          ...(key==="Enter" && type==="keyDown" ? {text:"\r",unmodifiedText:"\r"} : {})});
+    }
+    async function keyboardSample(){
+      const frame="Array.from(document.querySelectorAll('iframe')).find(f=>f.getAttribute('srcdoc')?.includes('createBufferSource'))?.contentDocument";
+      if(!zoom)await send("Emulation.setDeviceMetricsOverride",{width:720,height:450,deviceScaleFactor:2,mobile:false});
+      await delay(600);
+      await until(()=>evaluate("Boolean("+frame+"?.querySelector('#play'))"));
+      if(!await evaluate("typeof window.measuredPeakHz==='function'"))await evaluate("("+installMeter.toString()+")()");
+      if(zoom)await tabTo("document.activeElement?.tagName==='IFRAME' && "+frame+"?.activeElement?.id==='play'");
+      else await evaluate(frame+".querySelector('#play').focus()");
+      const focus = id=>until(()=>evaluate(frame+"?.activeElement?.id==="+JSON.stringify(id)));
+      await focus("play");
+      await pressKey("Enter");
+      await until(()=>evaluate(frame+".querySelector('#play').textContent==='Dừng'"),5000);
+      await until(()=>evaluate("window.measuredPeakHz()>0"));
+      await pressKey("Tab");
+      await focus("a");
+      await pressKey("Tab");
+      await focus("b");
+      await pressKey("Enter");
+      await until(()=>evaluate(frame+".querySelector('#b').getAttribute('aria-pressed')==='true'"));
+      await pressKey("Tab",8);
+      await focus("a");
+      await pressKey("Enter");
+      await until(()=>evaluate(frame+".querySelector('#a').getAttribute('aria-pressed')==='true'"));
+      await pressKey("Tab",8);
+      await focus("play");
+      await pressKey("Enter");
+      await until(()=>evaluate("window.measuredPeakHz()===0"));
+      if(!await evaluate("document.documentElement.scrollWidth<=innerWidth+1"))throw Error("Overflow at 720 CSS pixels");
+      console.log("Keyboard Tab, Shift+Tab, Enter, A/B, output and stop passed.",zoom?"Browser zoom 200%":"720x450 CSS pixels at scale factor 2");
+      if(!zoom)await send("Emulation.clearDeviceMetricsOverride");
+    }
     if(process.env.COACH_CAPTURE){
       for(const pageName of ['Audio Analyzer','Giáo trình của tôi']){
         await until(()=>evaluate("Array.from(document.querySelectorAll('label')).some(e=>e.textContent.trim()==="+JSON.stringify(pageName)+")"));
         await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(pageName)+").click()");
         await until(()=>evaluate("document.querySelector('h1')?.textContent.includes("+JSON.stringify(pageName)+")"));
-      for(const width of [1440,390]){
-        await send('Emulation.setDeviceMetricsOverride',{width,height:960,deviceScaleFactor:1,mobile:false});
+      for(const [width,height] of [[1440,900],[1366,768],[768,1024],[390,844]]){
+        await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
         await delay(700);
-        const shot=await send('Page.captureScreenshot',{format:'png'});
+        if(process.env.COACH_CAPTURE==='after'){
+          const gap=await evaluate(`(()=>{
+            const hero=document.querySelector('[class*="st-key-hero-"]');
+            const h=hero?.querySelector('h1'), sub=hero?.querySelector('[data-testid=stCaptionContainer] p');
+            return h && sub ? sub.getBoundingClientRect().top-h.getBoundingClientRect().bottom : null;
+          })()`);
+          if(gap!==null && gap<0)throw Error("Header overlap "+width+" "+gap);
+          const bounds=await evaluate('[document.documentElement.scrollWidth,window.innerWidth]');
+          if(bounds[0]>bounds[1]+1)throw Error("Overflow "+pageName+" "+bounds);
+          if(pageName==='Audio Analyzer'){
+            const layout=await evaluate("Array.from(document.querySelectorAll('[data-testid=stSidebar] h3')).map(el=>el.innerText)");
+            if(layout.length!==5)throw Error("Missing group headings: "+layout);
+            if(width===390 || width===768){
+              const toggle="document.querySelector('[data-testid=stExpandSidebarButton]')";
+              if(!await evaluate("document.querySelector('[data-testid=stSidebar]')?.getAttribute('aria-expanded')==='true'")){
+                await until(()=>evaluate("Boolean("+toggle+"?.offsetWidth)"));
+                await evaluate(toggle+".click()");
+              }
+              await until(()=>evaluate("document.querySelector('[data-testid=stSidebar]')?.getAttribute('aria-expanded')==='true'"));
+              await delay(350);
+              await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:108,y:65});
+              const close="document.querySelector('[data-testid=stSidebarCollapseButton] button')";
+              await until(()=>evaluate("Boolean("+close+"?.offsetWidth)"));
+              await evaluate(close+".click()");
+              await until(()=>evaluate("document.querySelector('[data-testid=stSidebar]')?.getAttribute('aria-expanded')==='false'"));
+            }
+          }
+          if(width===390 && pageName==='Audio Analyzer'){
+            const player="Array.from(document.querySelectorAll('iframe')).find(f=>f.getAttribute('srcdoc')?.includes('createBufferSource'))?.contentDocument";
+            await until(()=>evaluate("Boolean("+player+"?.querySelector('#play'))"));
+            await evaluate("("+installMeter.toString()+")()");
+            await evaluate(player+".querySelector('#play').click()");
+            await until(()=>evaluate("window.measuredPeakHz()>0"));
+            await evaluate(player+".querySelector('#b').click()");
+            await until(()=>evaluate(player+".querySelector('#b').getAttribute('aria-pressed')==='true' && window.measuredPeakHz()>0"));
+            await evaluate(player+".querySelector('#play').click()");
+            await until(()=>evaluate("window.measuredPeakHz()===0"));
+            console.log('Starter output A/B and stop passed at 390 px.');
+          }
+        }
+        const shot=await send('Page.captureScreenshot' ,{format:'png'});
         await fs.mkdir('.local-grading',{recursive:true});
         const screen=pageName==='Audio Analyzer'?'analyzer':'course';
         await fs.writeFile(path.join('.local-grading',process.env.COACH_CAPTURE+'-'+screen+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
       }
       await send('Emulation.clearDeviceMetricsOverride');
+      if(pageName==='Audio Analyzer' && process.env.COACH_CAPTURE==='after')await keyboardSample();
       }
-      if(process.env.COACH_CAPTURE.endsWith('before'))return;
+      if(['before','after'].includes(process.env.COACH_CAPTURE))return;
       await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Audio Analyzer').click()");
     }
     const iframe = "Array.from(document.querySelectorAll('iframe')).find(f=>f.getAttribute('srcdoc')?.includes('createBufferSource'))?.contentDocument";
@@ -465,6 +751,8 @@ async function main() {
       await until(() => evaluate("document.querySelector('audio')?.readyState>=2"));
       await evaluate("document.querySelector('audio').play().then(()=>true)");
       await until(() => evaluate("document.querySelector('audio')?.currentTime>0.1"));
+      if(!await evaluate("document.querySelector('audio').currentSrc.startsWith('data:audio/wav;base64,')"))
+        throw Error("Short lesson preview depends on temporary media storage: "+page);
       console.log(page + ' played local lesson audio.');
       if (page === 'Cây kỹ năng') {
         await until(()=>evaluate("document.body.innerText.includes('Thử ngay') && document.body.innerText.includes('Lỗi thường gặp')"));
@@ -499,6 +787,7 @@ async function main() {
         await until(()=>evaluate("document.body.innerText.includes('Chia đôi')"));
         const subdivision = "Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Chia đôi')";
         await until(()=>evaluate("Boolean("+subdivision+"?.querySelector('input:not(:disabled)'))"));
+        await idle();
         await evaluate(subdivision+".click()");
         await until(()=>evaluate("Boolean("+subdivision+"?.querySelector('input:checked'))"));
         await until(()=>evaluate("Array.from(document.querySelectorAll('button')).some(e=>e.innerText.trim()==='Kiểm tra' && !e.disabled)"));
@@ -511,6 +800,7 @@ async function main() {
         for(const type of ['keyDown','keyUp'])
           await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
         await until(()=>evaluate("document.body.innerText.includes('A là mono')"));
+        await idle();
         await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='A là mono').click()");
         await until(()=>evaluate("Array.from(document.querySelectorAll('button')).some(e=>e.innerText.trim()==='Kiểm tra' && !e.disabled)"));
         await evaluate("Array.from(document.querySelectorAll('button')).find(e=>e.innerText.trim()==='Kiểm tra').click()");
@@ -553,6 +843,8 @@ async function main() {
         await evaluate(compare+".querySelector('#play').click()");
         await evaluate("Array.from(document.querySelectorAll('button')).find(e=>e.innerText.includes('Lưu số đo')).click()");
         await until(()=>evaluate("document.body.innerText.includes('Lượt 2') && document.body.innerText.includes('Cần ôn')"));
+        await idle();
+        await until(()=>evaluate("document.querySelectorAll('audio').length>=2 && Array.from(document.querySelectorAll('audio')).every(a=>a.readyState>=2 && a.currentSrc.startsWith('data:audio/wav;base64,'))"));
         console.log('Pitch response measured, saved and reviewed.');
       }
     }
@@ -613,7 +905,11 @@ async function main() {
     await clickText('Cao độ đơn âm');
     const midiChoice = "Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='MIDI')";
     await until(()=>evaluate("Boolean("+midiChoice+")"));
+    await idle();
+    if (!await evaluate(midiChoice+".offsetWidth>0"))throw Error("Pitch controls collapsed on rerun");
     await evaluate(midiChoice+".click()");
+    await until(()=>evaluate("document.body.innerText.includes('Giai điệu MIDI (.mid hoặc .midi)') && document.querySelectorAll('input[type=file]').length===2"));
+    await idle();
     await upload(1,midi);
     await until(()=>evaluate("document.body.innerText.includes('1/1 nốt')"));
     const playMidi = "Array.from(document.querySelectorAll('label')).find(e=>e.textContent.includes('Nghe A/B với giai điệu MIDI'))";
@@ -800,9 +1096,12 @@ async function main() {
     console.log('Global search opened the signal flow lesson without accents.');
     if(process.env.COACH_TEST_EXPORTS==='1'){
 
-      const pressButton = name => until(()=>evaluate(
-        "(()=>{const button=Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+
-        JSON.stringify(name)+" && !b.disabled); if(!button)return false; button.click(); return true;})()"));
+      async function pressButton(name){
+        await idle();
+        await until(()=>evaluate(
+          "(()=>{const button=Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+
+          JSON.stringify(name)+" && !b.disabled); if(!button)return false; button.click(); return true;})()"));
+      }
       await navTo('Audio Analyzer');
       await upload(0,sample);
       await until(()=>evaluate("document.body.innerText.includes('Lưu phiên bản')"));
@@ -861,6 +1160,7 @@ async function main() {
       await until(()=>evaluate("!document.body.innerText.includes('Tạo dự án mới')"));
       await fillNoteField('Tìm trong Studio','dem xuan');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Đêm xuân')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.querySelector('textarea[aria-label=\"Mục tiêu luyện tập\"]')?.value==='Nghe lại bè chính'"));
       console.log('Search opened the correct portfolio profile before its first export.');
@@ -948,21 +1248,31 @@ async function main() {
       console.log('Retrieved all 24 source sections and abstained on four unrelated queries.');
       await fillNoteField('Tìm trong Studio','dorian');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Điệu thức Dorian')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       const lessonPanel = "Array.from(document.querySelectorAll('summary')).find(e=>e.textContent.includes('Nghe mẫu và kiểm tra kiến thức'))";
+      async function openLessonPreview(){
+        // A previous lesson's expander can survive until the last render delta.
+        await idle();
+        await until(()=>evaluate("(()=>{const panel="+lessonPanel+";if(!panel?.offsetWidth)return false;"+
+          "if(!panel.closest('details').open){panel.click();return false;}"+
+          "return Boolean(panel.closest('details').querySelector('audio')?.offsetWidth);})()"));
+      }
       await until(()=>evaluate("Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Tải MIDI khớp với WAV') && document.querySelector('audio')?.readyState>=2"));
       await evaluate("document.querySelector('audio').play().then(()=>true)");
       await until(()=>evaluate("document.querySelector('audio')?.currentTime>0.1"));
       console.log('Opened Dorian lesson and played the local A/B example.');
       await fillNoteField('Tìm trong Studio','cat va dao thu tu sample');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Cắt và đảo thứ tự sample')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Chia một câu theo phách') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('A có bốn lát')"));
-      await evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Tải MIDI khớp với WAV')).click()");
+      await idle();
+      await pressButton('Tải MIDI khớp với WAV');
       await until(async()=>{
         try {
           const file=await fs.readFile(path.join(dir,'sample_chop-AB.mid'));
@@ -1004,9 +1314,10 @@ async function main() {
       console.log('Verified MIDI holds, CC64 sustain CSV and synchronized pedal playback.');
       await fillNoteField('Tìm trong Studio','cc64');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Pedal ngân và thời điểm nhả CC64')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Phân biệt thời điểm nhả phím') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Hai bản nhả phím sau 250 ms')"));
       await pressButton('Tải MIDI khớp với WAV');
       const lessonPedal=path.join(dir,'piano_pedal-AB.mid');
@@ -1018,22 +1329,24 @@ async function main() {
       console.log('Opened the CC64 lesson and checked its second bar.');
       await fillNoteField('Tìm trong Studio','giam am xi tren vocal');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Giảm âm xì trên vocal')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Giảm phần xì') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('B giảm tiếng xì tổng hợp') && document.querySelector('audio')?.readyState>=2"));
       await evaluate("document.querySelector('audio').play().then(()=>true)");
       await until(()=>evaluate("document.querySelector('audio')?.currentTime>2.4"));
       console.log('Played both segments of the vocal de-essing lesson.');
       await fillNoteField('Tìm trong Studio','do rong stereo');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Độ rộng stereo và kiểm tra mono')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Tách phần âm chung') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Gộp mono để nghe thử') && document.querySelector('audio')?.readyState>=2"));
-      const stereoUrl = await evaluate("document.querySelector('audio').currentSrc");
+      await evaluate("window.stereoDemo=document.querySelector('audio').currentSrc;true");
       await evaluate("Array.from(document.querySelectorAll('label')).find(el=>el.innerText.includes('Gộp mono để nghe thử')).click()");
-      await until(()=>evaluate("document.body.innerText.includes('Đang nghe trung bình hai kênh') && document.querySelector('audio')?.readyState>=2 && document.querySelector('audio').currentSrc!=="+JSON.stringify(stereoUrl)));
+      await until(()=>evaluate("document.body.innerText.includes('Đang nghe trung bình hai kênh') && document.querySelector('audio')?.readyState>=2 && document.querySelector('audio').currentSrc!==window.stereoDemo" ));
       await evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Tải WAV để thử')).click()");
       await until(async()=>{
         try {
@@ -1044,9 +1357,10 @@ async function main() {
       console.log('Switched to mono preview and downloaded the original stereo WAV.');
       await fillNoteField('Tìm trong Studio','true peak va dinh');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('True peak và đỉnh giữa các mẫu')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Nhận ra trường hợp sample peak') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Đo riêng từng đoạn A/B') && document.body.innerText.includes('Đỉnh nội suy 4× (dBFS)')"));
       for (const label of ['A','B']) {
         await evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.includes('Tải riêng WAV "+label+"')).click()");
@@ -1089,6 +1403,7 @@ async function main() {
       }
       await fillNoteField('Tìm trong Studio','vong ii v i');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Hòa thanh chức năng và hợp âm mở rộng')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở phòng hòa âm ii–V–I')"));
       await navTo('Mở phòng hòa âm ii–V–I');
@@ -1116,6 +1431,7 @@ async function main() {
       console.log('Compared the ninth-chord MIDI with the three-bar target and switched playback.');
       await fillNoteField('Tìm trong Studio','ban synth');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Chọn âm, tổng hợp và layering')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bàn synth và phối lớp')"));
       const synthReady = async field => {
@@ -1178,6 +1494,7 @@ async function main() {
       console.log('Isolated D2 and checked the WAV duration after a one-second hold.');
       await fillNoteField('Tìm trong Studio','ghep cau vocal');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Thu và ghép câu vocal')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bàn ghép hai take vocal')"));
       await navTo('Mở bàn ghép hai take vocal');
@@ -1229,6 +1546,7 @@ async function main() {
       console.log('Joined two WAVs, reloaded the cuts and verified the exported PCM24 against the comparison CSV.');
       await fillNoteField('Tìm trong Studio','lap trinh groove');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Lập trình groove trống và bass')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Mở bộ tạo nhịp 16 bước')"));
       await navTo('Mở bộ tạo nhịp 16 bước');
@@ -1310,9 +1628,10 @@ async function main() {
       console.log('Selected the revised bar and downloaded the 75% practice kit.');
       await fillNoteField('Tìm trong Studio','sidechain giua kick');
       await until(()=>evaluate(openStudioResult+"?.disabled===false && document.body.innerText.includes('Sidechain giữa kick và bass')"));
+      await idle();
       await evaluate(openStudioResult+".click()");
       await until(()=>evaluate("document.body.innerText.includes('Dùng kick điều khiển mức bass') && Boolean("+lessonPanel+")"));
-      await evaluate("if (!"+lessonPanel+".closest('details').open) "+lessonPanel+".click()");
+      await openLessonPreview();
       await until(()=>evaluate("document.body.innerText.includes('Luyện tai · Nhận biết sidechain')"));
       await pressButton('Luyện tai · Nhận biết sidechain');
       await until(()=>evaluate("document.body.innerText.includes('A giảm bass theo click') && document.body.innerText.includes('Kiểm tra')"));
@@ -1458,6 +1777,7 @@ async function main() {
     if(path.dirname(target)===path.resolve(os.tmpdir()) && path.basename(target).startsWith('coach-browser-'))
       await fs.rm(target,{recursive:true,force:true,maxRetries:10,retryDelay:200});
   }
+  if(failedMedia.length)throw Error("WAV requests failed: "+failedMedia.join(", "));
 }
 process.exitCode = 1;
 main().then(() => { process.exitCode = 0; }).catch(e=>{console.error(e.stack);});

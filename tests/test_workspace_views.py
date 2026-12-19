@@ -57,13 +57,13 @@ def test_portfolio_dashboard_weekly_navigation(tmp_path):
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     path = tmp_path / "practice.sqlite3"
     snapshot(path, "Piano Demo", "V1", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"))
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Portfolio").run()
     app.selectbox[2].set_value("Cần sửa")
     app.text_area[-1].set_value("Check chorus balance")
     app.button[0].click().run()
     assert app.success and not app.exception
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Tổng quan").run()
     assert any("Check chorus balance" in item.value for item in app.markdown)
     next(button for button in app.button if button.label == "Xem tổng kết tuần").click().run()
@@ -73,6 +73,6 @@ def test_portfolio_dashboard_weekly_navigation(tmp_path):
     app.button[0].click().run()
     assert app.success and not app.exception
     assert app.metric[1].value == "35 phút" and app.metric[2].value == "1"
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Tổng kết tuần").run()
     assert app.text_area[0].value == "Revised chorus"

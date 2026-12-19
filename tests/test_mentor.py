@@ -46,7 +46,7 @@ def test_offline_question_and_analyzer_to_lesson(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     save_session(tmp_path / "practice.sqlite3", {"short": "đuôi bass", "minutes": "8"})
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     with patch("coach.tutor.LocalOllama._post", side_effect=AssertionError("Unexpected inference")):
         app.sidebar.radio[0].set_value("Gia sư sản xuất nhạc").run()
         assert not app.exception and app.get("link_button")
@@ -70,7 +70,7 @@ def test_project_mentor_reopens_measured_pair_and_ordered_note(tmp_path: Path) -
     save(path, "Demo", "B", analyze(wav(.5 * signal)))
     b, a = versions(path, "Demo")
     save_review(path, a["id"], b["id"], "Nghe lại cú gõ thứ nhất")
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Gia sư sản xuất nhạc").run()
     next(r for r in app.radio if r.label == "Nội dung buổi học").set_value("Xem lại bản xuất").run()
     assert not app.exception

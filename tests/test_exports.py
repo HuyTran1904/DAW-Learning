@@ -5,7 +5,7 @@ from unittest.mock import patch
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from coach.audio import MAX_AUDIO_BYTES
+from coach.audio import MAX_UPLOAD_BYTES
 from coach.exports import recent_exports, read_export
 from launch_exports import main
 
@@ -43,12 +43,12 @@ def test_export_replaced_during_read(tmp_path: Path) -> None:
         read_export(item)
 
 
-@pytest.mark.parametrize("size", [0, MAX_AUDIO_BYTES+1])
+@pytest.mark.parametrize("size", [0, MAX_UPLOAD_BYTES+1])
 def test_invalid_size_rejected_before_read(tmp_path: Path, size: int) -> None:
     with (tmp_path / "mix.wav").open("wb") as output:
         output.truncate(size)
     item, = recent_exports(tmp_path, ["wav"])
-    with patch.object(Path, "open", side_effect=AssertionError), pytest.raises(ValueError, match="32 MiB"):
+    with patch.object(Path, "open", side_effect=AssertionError), pytest.raises(ValueError, match="96 MiB"):
         read_export(item)
 
 

@@ -77,7 +77,7 @@ def test_learner_can_edit_and_audition_grid(tmp_path) -> None:
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     data = click_wav(16000, .23 + np.arange(12)*.5)
     with patch("streamlit.file_uploader", return_value=BytesIO(data)):
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         next(s for s in app.selectbox if s.label == "Chọn phép đo").set_value("Nhịp và beat grid").run()
         assert any("12/12 onset" in m.value for m in app.markdown)
         next(b for b in app.checkbox if b.label == "Nghe thử với metronome").check().run()

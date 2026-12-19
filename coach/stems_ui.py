@@ -7,7 +7,7 @@ from .ui.components import card_grid, render_item_card, render_page_header, rend
 import pandas as pd
 
 from .ab_player import wav_loop_html
-from .audio import BAND_LIMITS, analyze, supports_mp3
+from .audio import DIRECT_LIMIT, BAND_LIMITS, analyze, supports_mp3
 from .stem_loop import stem_loop
 from .stems import Stem, listening_checks, summarize, timed_checks
 
@@ -15,6 +15,7 @@ from .stems import Stem, listening_checks, summarize, timed_checks
 def stems_page() -> None:
     render_page_header("Phân tích stem", "Xuất từng track từ cùng điểm bắt đầu đến cùng điểm kết thúc và giữ mức âm lượng trong bản phối.", "STUDIO & PHÂN TÍCH", "studio")
     formats = ["wav", "flac", "mp3"] if supports_mp3() else ["wav", "flac"]
+    st.caption("Stem là tệp âm thanh riêng của một bè. Tổng tối đa 96 MiB. Mỗi tệp tối đa " + DIRECT_LIMIT)
     uploads = st.file_uploader("Chọn 2–9 stem", type=formats, accept_multiple_files=True)
     if len(uploads) < 2:
         return

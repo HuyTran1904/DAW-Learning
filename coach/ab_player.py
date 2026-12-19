@@ -10,6 +10,13 @@ import soundfile as sf
 from .audio import Report
 
 
+def lesson_audio_uri(wav: bytes) -> str | bytes:
+    """Keep short generated demos playable while Streamlit retires the old page."""
+    if len(wav) > 512 * 1024:
+        return wav
+    return "data:audio/wav;base64," + base64.b64encode(wav).decode("ascii")
+
+
 def loop_html(a: Report, b: Report, start: float, gains: tuple[float, float],
               end: float | None = None, *, abx_offsets: tuple[float, float] | None = None,
               abx_context: tuple[str, bool] | None = None) -> str:
@@ -79,7 +86,8 @@ def wav_loop_html(a: bytes, b: bytes, labels: tuple[str, str] = ("A", "B"), *,
     play.onclick=async()=>{
       if(nodes.length){nodes.splice(0).forEach(n=>{n.stop();n.disconnect()});gains.splice(0).forEach(g=>g.disconnect());
         play.textContent='Phát vòng lặp';return;}
-      play.disabled=true;
+      if(play.getAttribute('aria-busy')==='true')return;
+      play.setAttribute('aria-busy','true');
       try{
         context ??= new AudioContext(); await context.resume();
         buffers ??= await Promise.all(clips.map(s=>context.decodeAudioData(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)));
@@ -89,7 +97,7 @@ def wav_loop_html(a: bytes, b: bytes, labels: tuple[str, str] = ("A", "B"), *,
           n.connect(g).connect(context.destination);nodes.push(n);gains.push(g);n.start(when);});
         play.textContent='Dừng';listen();
       }catch(e){status.textContent='Không phát được đoạn lặp trong trình duyệt này.';}
-      finally{play.disabled=false;}
+      finally{play.removeAttribute('aria-busy');}
     };
     </script>
     <style>PLAYER_STYLE</style>""".replace("PLAYER_STYLE", Path(__file__).with_name("assets").joinpath("player.css").read_text(encoding="utf-8")).replace("DATA", json.dumps(sources)).replace("ABX_SETUP", setup)
