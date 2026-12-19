@@ -1,5 +1,21 @@
 # Milestones
 
+## DAW Learning 2.0 · 19/12/2026
+
+Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
+
+|Mốc|Trạng thái|Bằng chứng, rủi ro và bước tiếp|
+|---|---|---|
+|P0|Đạt|20 trang, 65 bài, 481 điểm kiểm tra. 800 pytest + 9 ca riêng, 5 lượt Edge, restore thử. Không dùng DB cá nhân.|
+|P1|Đang làm|React strict, đo nghe và chỉnh clap trên Edge.|
+|P2|Chưa làm|API, SQLite riêng, chống ghi đè.|
+|P3|Chưa làm|Điều hướng, mục tiêu, nhật ký.|
+|P4|Chưa làm|Vòng học clap và đo PCM.|
+|P5|Chưa làm|Hành trình, thưởng, phản hồi.|
+|P6|Chưa làm|Piano Roll và phòng DAW.|
+|P7|Chưa làm|Đối chiếu toàn bộ V1.|
+|P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|
+
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)
 
 - 2026-12-19 · Phòng học là trang mở đầu. Thẻ bài học ưu tiên bài lưu dở gần nhất, gợi ý theo lịch, hiển thị phút còn lại dựa trên thời gian gắn với bài trong bảy ngày. Nhật ký theo giờ Việt Nam. Đã thử ghi thêm 15 phút, lưu một bước, về đầu trang, tải lại và học tiếp trong Chromium với thư viện trắng.
