@@ -16,6 +16,7 @@ import {
   Play,
   Repeat2,
 } from "lucide-react";
+import { MIN_PLAY_MS, sources } from "./playback";
 import { Deck, initial, keys, pads, type Band } from "./deck";
 import type { Library, DailyTrial as Trial } from "./models";
 import { request } from "./http";
@@ -319,6 +320,9 @@ function Equalizer({
   );
 }
 export function Daily({ data }: { data: Library }) {
+  const [restored, resetNotice] = useState(
+    () => !!sessionStorage.getItem("dailyEQ"),
+  );
   const [id, next] = useState(
     () => sessionStorage.getItem("dailyEQ") || crypto.randomUUID(),
   );
@@ -329,12 +333,41 @@ export function Daily({ data }: { data: Library }) {
   const [playing, mark] = useState(-1),
     [loop, repeat] = useState(true),
     [bounds, range] = useState([0, 4]);
+  const retries = useRef(new Map<number, () => void>());
   const seek = useRef<HTMLInputElement>(null),
     clock = useRef<HTMLOutputElement>(null),
     line = useRef<HTMLDivElement>(null),
     [waves, show] = useState<string[]>([]);
   useEffect(() => {
-    const d = new Deck();
+    const d = new Deck((i) => {
+      if (!alive) return;
+      const source = sources[i];
+      const send = () =>
+        request<Trial>("daily/" + id + "/played", "POST", {
+          source,
+          milliseconds: MIN_PLAY_MS,
+        })
+          .then((t) => {
+            if (!alive) return;
+            set((old) =>
+              old?.answer
+                ? old
+                : old
+                  ? { ...old, heard: [...new Set([...old.heard, ...t.heard])] }
+                  : t,
+            );
+            retries.current.delete(i);
+            if (!retries.current.size) say("");
+          })
+          .catch(() => {
+            if (alive) {
+              retries.current.set(i, send);
+              say("Chưa lưu được lượt phát.");
+            }
+          });
+      void send();
+    });
+    retries.current.clear();
     let alive = true;
     sessionStorage.setItem("dailyEQ", id);
     request<Trial>("daily/" + id, "POST")
@@ -384,12 +417,12 @@ export function Daily({ data }: { data: Library }) {
     window.addEventListener("blur", stop);
     window.addEventListener("pagehide", stop);
     return () => {
+      d.close();
       alive = false;
       window.clearTimeout(timer);
       window.removeEventListener("focus", sync);
       window.removeEventListener("pagehide", stop);
       window.removeEventListener("blur", stop);
-      d.close();
     };
   }, [id]);
   function paint(t: number) {
@@ -404,6 +437,7 @@ export function Daily({ data }: { data: Library }) {
     if (!deck || playing < 0) return;
     let frame = 0;
     function tick() {
+      deck!.measure();
       paint(deck!.position());
       frame = requestAnimationFrame(tick);
     }
@@ -419,10 +453,17 @@ export function Daily({ data }: { data: Library }) {
   }
   function play(i: number) {
     window.dispatchEvent(new Event("deckstop"));
-    deck!.play(i, () => {
-      mark(-1);
-      paint(deck!.left);
-    });
+    deck!.play(
+      i,
+      () => {
+        mark(-1);
+        paint(deck!.left);
+      },
+      () => {
+        mark(-1);
+        say("Trình duyệt chặn âm thanh. Bấm phát để thử lại.");
+      },
+    );
     mark(i);
   }
   function move(t: number) {
@@ -432,7 +473,7 @@ export function Daily({ data }: { data: Library }) {
     if (playing >= 0) play(playing);
   }
   async function answer(guess: string) {
-    if (busy) return;
+    if (busy || (guess !== "study" && trial?.heard.length !== 3)) return;
     wait(true);
     say("");
     pause();
@@ -447,7 +488,7 @@ export function Daily({ data }: { data: Library }) {
         } catch {
           say("Tải lại để mở kết quả ở tab khác.");
         }
-      } else say("Chưa lưu được. Tải lại để kiểm tra lượt này.");
+      } else say("Chưa lưu được. Chọn lại để thử hoặc tải lại để kiểm tra.");
     } finally {
       wait(false);
     }
@@ -457,6 +498,7 @@ export function Daily({ data }: { data: Library }) {
     correct = trial.guess === trial.answer;
   const due = data.lessons.find((l) => l.due);
   const clap = trial.clap;
+  const missing = sources.filter((n) => !trial.heard.includes(n));
   return (
     <div className="daily">
       <section className="wave">
@@ -559,10 +601,19 @@ export function Daily({ data }: { data: Library }) {
               aria-label="Âm lượng"
               type="range"
               defaultValue={64}
-              onChange={(e) => (deck.out.gain.value = +e.target.value / 100)}
+              onChange={(e) => deck.volume(+e.target.value / 100)}
             />
           </div>
         </div>
+        {!done && (
+          <div className="listenHint" role="status">
+            Nghe A và B, rồi nghe X. Chọn bản giống X.{" "}
+            <span>
+              Đã phát {trial.heard.length}/3 ·{" "}
+              {missing.length ? "Còn " + missing.join(", ") : "Đủ lượt"}
+            </span>
+          </div>
+        )}
         <div className="sources">
           {" "}
           {["A", "B", "X"].map((n, i) => (
@@ -572,7 +623,7 @@ export function Daily({ data }: { data: Library }) {
               aria-pressed={playing === i}
               onClick={() => play(i)}
             >
-              Nghe {n}{" "}
+              {trial.heard.includes(n) ? "✓ " : ""}Nghe {n}{" "}
               <small>{["Bản gốc", "Bản chỉnh EQ", "Bản bí mật"][i]}</small>
             </button>
           ))}
@@ -627,6 +678,8 @@ export function Daily({ data }: { data: Library }) {
               <button
                 className="cta"
                 onClick={() => {
+                  resetNotice(false);
+                  say("");
                   ready(undefined);
                   repeat(true);
                   range([0, 4]);
@@ -639,9 +692,13 @@ export function Daily({ data }: { data: Library }) {
             </>
           ) : (
             <>
-              <b>X giống bản nào?</b>
+              <small>Xem lời giải sẽ không tính lượt</small>
               {["A", "B"].map((n) => (
-                <button key={n} disabled={busy} onClick={() => answer(n)}>
+                <button
+                  key={n}
+                  disabled={busy || missing.length > 0}
+                  onClick={() => answer(n)}
+                >
                   X giống {n}
                 </button>
               ))}
@@ -651,7 +708,16 @@ export function Daily({ data }: { data: Library }) {
             </>
           )}
         </div>
-        {error && <p role="alert">{error}</p>}
+        {error && (
+          <p role="alert">
+            {error}
+            {retries.current.size > 0 && (
+              <button onClick={() => retries.current.forEach((fn) => fn())}>
+                Thử lại
+              </button>
+            )}
+          </p>
+        )}
       </section>
       <section className="coach">
         <h2>
@@ -730,7 +796,7 @@ export function Daily({ data }: { data: Library }) {
           <Medal />
           Skill Mastery
         </h2>
-        <b>Phân biệt EQ</b>
+        <b>EQ · Mẫu này · Từ đầu</b>
         <progress
           aria-label="Lượt đúng trên tổng lượt EQ"
           value={trial.correct}
@@ -742,6 +808,12 @@ export function Daily({ data }: { data: Library }) {
             : "Chưa có lượt chấm"}
         </p>
         <small>
+          {restored && !done && missing.length > 0 && (
+            <span>Nghe lại nguồn chưa đủ 0,5 giây. </span>
+          )}
+          {trial.legacy > 0 && (
+            <span>{trial.legacy} lượt cũ chưa xác minh. </span>
+          )}
           {trial.total < 3
             ? "Cần thêm lượt luyện. Thử lại với X."
             : "Kết quả chỉ áp dụng cho mẫu này. Thử lại với tệp khác để kiểm tra."}

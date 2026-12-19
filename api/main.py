@@ -94,6 +94,14 @@ def create_app(path: Path) -> FastAPI:
         service.migrate(path)
         return service.library(path)
 
+    @app.exception_handler(daily.MissingPlayback)
+    async def missing_playback(_: Request, exc: Exception) -> JSONResponse:
+        return error(422, "playback_required")
+
+    @api.post("/daily/{key}/played")
+    def played(key: UUID, item: daily.Playback) -> daily.DailyTrial:
+        return daily.trial(path, key, playback=item)
+
     @api.post("/daily/{key}")
     def daily_trial(key: UUID, item: daily.DailyAnswer | None = None) -> daily.DailyTrial:
         return daily.trial(path, key, item)

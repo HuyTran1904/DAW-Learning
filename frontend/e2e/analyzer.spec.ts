@@ -28,51 +28,55 @@ function source(seconds: number) {
   return data;
 }
 for (const width of [1366, 390])
-  test("analyzer " + width, async ({ server, page }, info) => {
-    const fs = await import("node:fs/promises");
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto(server.url + "/studio/analyze");
-    for (const seconds of width === 390 ? [12] : [120, 300]) {
-      const path = info.outputPath("test-" + seconds + ".wav");
-      await fs.writeFile(path, source(seconds));
-      await page.locator("input[type=file]").setInputFiles(path);
-      const response = page.waitForResponse((r) =>
-        r.url().includes("/api/v1/analyze"),
-      );
-      await page
-        .getByText(seconds === 120 ? "Đo âm thanh" : "Đo 10 giây cuối", {
-          exact: true,
-        })
-        .click();
-      expect((await response).status()).toBe(200);
+  test(
+    "analyzer " + width,
+    { tag: width >= 1280 ? "@pc" : "@compact" },
+    async ({ server, page }, info) => {
+      const fs = await import("node:fs/promises");
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(server.url + "/studio/analyze");
+      for (const seconds of width === 390 ? [12] : [120, 300]) {
+        const path = info.outputPath("test-" + seconds + ".wav");
+        await fs.writeFile(path, source(seconds));
+        await page.locator("input[type=file]").setInputFiles(path);
+        const response = page.waitForResponse((r) =>
+          r.url().includes("/api/v1/analyze"),
+        );
+        await page
+          .getByText(seconds === 120 ? "Đo âm thanh" : "Đo 10 giây cuối", {
+            exact: true,
+          })
+          .click();
+        expect((await response).status()).toBe(200);
+        await expect(
+          page.getByText(
+            seconds === 120
+              ? /0.000–120.000/
+              : seconds === 300
+                ? /290.000–300.000/
+                : /2.000–12.000/,
+          ),
+        ).toBeVisible();
+        await page.getByText("Nghe đoạn đã đo").click();
+        await expect
+          .poll(() =>
+            page.locator("audio").evaluate((el: HTMLAudioElement) => el.paused),
+          )
+          .toBe(false);
+        await page.getByText("Dừng", { exact: true }).click();
+      }
+      await page.getByLabel("Tên dự án").fill("Thư viện thử");
+      await page.getByLabel("Phiên bản", { exact: true }).fill("Bản một");
+      await page.getByText("Lưu phiên bản").click();
+      await expect(page.getByRole("status")).toHaveText("Đã lưu phiên bản");
+      await page.getByText("Lịch sử dự án →").click();
       await expect(
-        page.getByText(
-          seconds === 120
-            ? /0.000–120.000/
-            : seconds === 300
-              ? /290.000–300.000/
-              : /2.000–12.000/,
-        ),
-      ).toBeVisible();
-      await page.getByText("Nghe đoạn đã đo").click();
-      await expect
-        .poll(() =>
-          page.locator("audio").evaluate((el: HTMLAudioElement) => el.paused),
-        )
-        .toBe(false);
-      await page.getByText("Dừng", { exact: true }).click();
-    }
-    await page.getByLabel("Tên dự án").fill("Thư viện thử");
-    await page.getByLabel("Phiên bản", { exact: true }).fill("Bản một");
-    await page.getByText("Lưu phiên bản").click();
-    await expect(page.getByRole("status")).toHaveText("Đã lưu phiên bản");
-    await page.getByText("Lịch sử dự án →").click();
-    await expect(
-      page.getByRole("combobox", { name: "Bản B", exact: true }),
-    ).toContainText("Bản một");
-    await page.reload();
-    await expect(page.getByText("Sample peak (dBFS)")).toBeVisible();
-    await page.screenshot({
-      path: "../.local-grading/history-v2-" + width + ".png",
-    });
-  });
+        page.getByRole("combobox", { name: "Bản B", exact: true }),
+      ).toContainText("Bản một");
+      await page.reload();
+      await expect(page.getByText("Sample peak (dBFS)")).toBeVisible();
+      await page.screenshot({
+        path: "../.local-grading/history-v2-" + width + ".png",
+      });
+    },
+  );

@@ -113,3 +113,11 @@ Trong frontend, npm ci, npm run typecheck, lint, build, test:unit (2 đạt), te
 - Trên bản sao, python tests/browser_abx.py lần lượt --capture before, --full, --weekly, --long, --questions đều exit 0 (.local-grading/v2-browser.log và v2--*.log). Full kiểm tra xuất và khôi phục. Long đo PCM 120/300 giây và giữ mốc 290 giây. Không kiểm tra mô hình.
 - Chạy thêm --capture before với đo DOM trên profile tạm. 24 ảnh .local-grading/before-{home,course,lesson,ear,analyzer,history}-{1440,1366,768,390}.png và v2-metrics.log. Nghe nhanh từ Phòng học 1 lần bấm. Tại 1366 và 390, nút phát y=549/492 px. Cây kỹ năng cao 2189/2946 px, lưu y=1696/2223 px. Không tìm thấy nút Web Audio #play trên Cây kỹ năng.
 - Chưa xác minh với người học, chưa nghe bởi người thử. Kịch bản thử là mở Hôm nay, nghe, sửa clap, mô tả thay đổi, mở lại. Ghi giây tới nghe, phút tới kết quả, điểm vướng và số lần trợ giúp. Mục tiêu 30 giây và 3–5 phút.
+
+## 2.1.1 · Phạm vi PC
+
+Tại f33743a, cùng bản ghi clap/1 đã cấp 10 XP nhưng nhiệm vụ dùng khóa clap. Hai ca clap-pc thất bại với 0/1 cả sau F5. guess-pc bấm chọn A ở ba ID chưa phát và được tính 3/3, tình cờ đúng cả ba. Đối chiếu before.log trong .local-grading/pc-2.1.1-2.2. Không suy ra tỷ lệ đúng từ tiến độ ngày.
+
+Dùng LOCAL_ZONE khi cấp thưởng và đọc kết quả đúng đã lưu. Giữ ID clap/1 của 2.1. Thêm bảng daily_playback nếu chưa có, không đổi hàng daily_eq_v1. Mỗi nguồn chỉ lưu một lần khi đạt 500 ms. Đây là ngưỡng kỹ thuật để loại bấm lướt, không phải đo tai người. Clock của AudioContext đo khi phát và có gain, giới hạn đoạn không lặp theo độ dài còn lại chia tốc độ. Tua và dừng chốt khoảng cũ. Phần dưới mốc chưa lưu mất khi tải lại. API tin vào báo cáo của client cục bộ, kiểm tra ID đã mở, nguồn, ngưỡng và trạng thái chưa trả lời. Không chống giả mạo client chủ động. Lượt cũ thiếu bằng chứng chỉ giữ lịch sử. Bản 2.1 không biết lọc bảng mới, nên phục hồi bằng bản sao riêng khi cần quay lại.
+
+Chạy npm.cmd --prefix frontend run test:e2e:pc -- --list trước khi chạy bộ PC. Playwright lọc tag @pc, giữ @compact cho đợt khác. Mỗi ca dùng server cổng động và SQLite tạm. Xem tests/test_classroom_daily.py để lặp đo RMS và tỷ lệ 2,5 kHz so với 55 Hz. Đó là phép kiểm tra chênh lệch tương đối của bộ lọc, không đo chất lượng cảm nhận.

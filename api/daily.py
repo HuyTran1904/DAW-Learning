@@ -14,7 +14,22 @@ import soundfile as sf
 from coach.first_session import starter_audio
 from coach.history import database
 from coach.weekly import LOCAL_ZONE
+from pydantic import Field
+
+from .rewards import clap_passed
 from .classroom import Model, Conflict
+
+
+MIN_PLAY_MS = 500
+
+
+class Playback(Model):
+    source: Literal["A", "B", "X"]
+    milliseconds: int = Field(strict=True, ge=MIN_PLAY_MS, le=86400000)
+
+
+class MissingPlayback(ValueError):
+    pass
 
 
 class DailyAnswer(Model):
@@ -29,6 +44,8 @@ class DailyTrial(Model):
     today: int
     clap: bool
     spectrum: list[float]
+    heard: list[str]
+    legacy: int
 
 
 @lru_cache(maxsize=1)
@@ -55,28 +72,49 @@ def local_day() -> str:
     return datetime.now(LOCAL_ZONE).date().isoformat()
 
 
-def trial(path: Path, key: UUID, item: DailyAnswer | None = None) -> DailyTrial:
+def trial(path: Path, key: UUID, item: DailyAnswer | None = None, *, playback: Playback | None = None) -> DailyTrial:
     with database(path) as db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("""CREATE TABLE IF NOT EXISTS daily_eq_v1(
             id TEXT PRIMARY KEY, x TEXT NOT NULL, guess TEXT DEFAULT '', day TEXT DEFAULT '')""")
         uid = str(key)
-        db.execute("INSERT OR IGNORE INTO daily_eq_v1(id,x) VALUES (?,?)", (uid,choice("AB")))
-        x, guess = db.execute("SELECT x,guess FROM daily_eq_v1 WHERE id=?", (uid,)).fetchone()
+        db.execute("""CREATE TABLE IF NOT EXISTS daily_playback(
+            id TEXT REFERENCES daily_eq_v1(id), source TEXT CHECK(source IN ('A','B','X')),
+            milliseconds INTEGER NOT NULL, PRIMARY KEY(id,source))""")
+        row = db.execute("SELECT x,guess FROM daily_eq_v1 WHERE id=?", (uid,)).fetchone()
+        if row is None:
+            if playback or (item and item.guess != "study"):
+                raise MissingPlayback
+            x, guess = choice("AB"), ""
+            db.execute("INSERT INTO daily_eq_v1(id,x) VALUES (?,?)", (uid,x))
+        else:
+            x, guess = row
+        if playback and not guess:
+            db.execute("INSERT OR IGNORE INTO daily_playback VALUES (?,?,?)",
+                       (uid, playback.source, playback.milliseconds))
+        heard = [r[0] for r in db.execute(
+            "SELECT source FROM daily_playback WHERE id=? AND milliseconds>=? ORDER BY source",
+            (uid, MIN_PLAY_MS))]
         today = local_day()
         if item:
             if guess and item.guess != guess:
                 raise Conflict
             if not guess:
+                if item.guess != 'study' and len(heard) != 3:
+                    raise MissingPlayback
                 guess = item.guess
                 db.execute("UPDATE daily_eq_v1 SET guess=?,day=? WHERE id=?", (guess,today,uid))
-        clap = bool(db.execute("""SELECT 1 FROM classroom_practice
-            WHERE day=? AND exercise='clap' AND passed=1 LIMIT 1""",(today,)).fetchone()) if db.execute(
-            "SELECT 1 FROM sqlite_master WHERE name='classroom_practice'").fetchone() else False
-        total, correct, count = db.execute("""SELECT count(*), count(*) FILTER(WHERE x=guess),
-            count(*) FILTER(WHERE day=?) FROM daily_eq_v1 WHERE guess IN ('A','B')""",(today,)).fetchone()
+        clap = clap_passed(db, today)
+        total, correct, count, legacy = db.execute("""
+            WITH valid AS (
+                SELECT id FROM daily_playback WHERE milliseconds>=? GROUP BY id HAVING count(*)=3
+            )
+            SELECT count(v.id), count(v.id) FILTER(WHERE x=guess),
+                   count(v.id) FILTER(WHERE day=?), count(*)-count(v.id)
+            FROM daily_eq_v1 t LEFT JOIN valid v ON t.id=v.id
+            WHERE guess IN ('A','B')""", (MIN_PLAY_MS, today)).fetchone()
     return DailyTrial(answer=x if guess else "", guess=guess, total=total, correct=correct,
-                 today=count, clap=clap, spectrum=pair()[2])
+                 today=min(count,3), heard=heard, legacy=legacy, clap=clap, spectrum=pair()[2])
 
 
 def wave(path: Path, key: UUID, source: str) -> bytes:

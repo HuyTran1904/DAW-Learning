@@ -8,7 +8,7 @@ from uuid import uuid4
 import pytest
 pytest.importorskip("fastapi")
 from api import classroom as c
-from api.rewards import summary
+from api.rewards import summary, clap_passed
 from coach.restore import restore
 from coach.settings_ui import checked_backup
 from coach.weekly import LOCAL_ZONE
@@ -34,6 +34,11 @@ def test_rewards(tmp_path: Path) -> None:
         results=list(pool.map(lambda x:c.submit(path,x,now=START),[item,item]))
     assert results[0]==results[1] and results[0].xp==5
     assert not c.submit(path,edit(path,7200),now=START).practiced
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute("SELECT exercise,passed FROM classroom_practice ORDER BY rowid").fetchall()==[("clap/1",0),("clap/1",1)]
+        assert clap_passed(db, "2026-12-19")
+        assert not clap_passed(db, "2026-12-20")
+        assert db.execute("SELECT count(*) FROM classroom_schedule").fetchone()==(1,)
     second=START+timedelta(minutes=2)
     assert c.submit(path,edit(path,8400),now=second).xp==0
     assert c.submit(path,edit(path,7200),now=second).xp==0

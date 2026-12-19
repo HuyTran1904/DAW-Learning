@@ -84,6 +84,8 @@ export type DailyTrial = {
   today: number;
   clap: boolean;
   spectrum: Array<number>;
+  heard: Array<string>;
+  legacy: number;
 };
 export type Day = {
   date: string;
@@ -242,6 +244,10 @@ export type Plan = {
   vocal: number;
   goal: string;
 };
+export type Playback = {
+  source: "A" | "B" | "X";
+  milliseconds: number;
+};
 export type Profile = {
   kind: string;
   status: string;
@@ -359,6 +365,7 @@ export type Summary = {
   achievements: Array<string>;
   review: string | null;
   days: number;
+  clap_today: boolean;
 };
 export type Syllabus = {
   lesson: string;

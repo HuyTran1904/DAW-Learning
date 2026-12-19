@@ -1,3 +1,4 @@
+import { PlaybackMeter } from "./playback";
 export type Band = { hz: number; db: number; q: number };
 export const initial: Band = { hz: 2500, db: -6, q: 1 };
 export const pads = [
@@ -48,7 +49,10 @@ export class Deck {
   started = 0;
   loop = true;
   selected = 0;
-  constructor() {
+  private resumeTimer?: number;
+  private meter: PlaybackMeter;
+  constructor(report: (index: number) => void = () => {}) {
+    this.meter = new PlaybackMeter(report);
     this.filter.type = "peaking";
     this.filter.connect(this.out);
 
@@ -82,21 +86,37 @@ export class Deck {
       ? this.left + ((t - this.left) % (this.right - this.left))
       : Math.min(this.right, t);
   }
+  measure() {
+    if (this.source)
+      this.meter.sample(
+        this.ctx.currentTime,
+        this.out.gain.value > 0 && this.ctx.state === "running",
+      );
+  }
+  volume(value: number) {
+    this.measure();
+    this.out.gain.value = value;
+  }
   stop() {
+    window.clearTimeout(this.resumeTimer);
     this.offset = this.position();
     if (this.source) {
+      this.meter.stop(
+        this.ctx.currentTime,
+        this.out.gain.value > 0 && this.ctx.state === "running",
+      );
       this.source.onended = null;
       this.source.stop();
       this.source.disconnect();
       this.source = undefined;
     }
   }
-  play(i: number, end: () => void) {
+  play(i: number, end: () => void, blocked: () => void) {
     this.stop();
     this.silence();
     if (this.offset >= this.right || this.offset < this.left)
       this.offset = this.left;
-    void this.ctx.resume();
+    const resume = this.ctx.resume();
     const s = (this.source = this.ctx.createBufferSource());
     this.selected = i;
     s.buffer = this.clips[i === 3 ? 0 : i];
@@ -106,13 +126,32 @@ export class Deck {
     s.loopEnd = this.right;
     s.connect(i === 3 ? this.filter : this.out);
     this.started = this.ctx.currentTime;
+    const failed = () => {
+      if (this.source === s) {
+        this.stop();
+        blocked();
+      }
+    };
+    void resume.catch(failed);
     s.onended = () => {
+      if (this.source !== s) return;
       this.stop();
       this.offset = this.left;
       end();
     };
     if (this.loop) s.start(0, this.offset);
     else s.start(0, this.offset, this.right - this.offset);
+    this.meter.start(
+      i,
+      this.started,
+      this.right - this.offset,
+      this.speed,
+      this.loop,
+    );
+    if (this.ctx.state !== "running")
+      this.resumeTimer = window.setTimeout(() => {
+        if (this.output?.state !== "running") failed();
+      }, 1200);
   }
   hit(i: number, when = this.ctx.currentTime) {
     void this.ctx.resume();

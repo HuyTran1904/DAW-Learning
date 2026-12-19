@@ -278,7 +278,7 @@ def submit(path: Path, item: Submission, *, now: datetime | None = None) -> Resu
             return sorted((n.track,n.pitch,n.tick/score.ppq,n.length/score.ppq) for n in score.notes)
         if edited and saved.score.notes and signature(saved.score)!=signature(initial):
             result.practiced = True
-            result.xp = rewards.grant(db,key,f"{item.exercise}/{item.content}",
+            result.xp = rewards.grant(db,key,rewards.exercise_key(item.exercise, item.content),
                                       when.astimezone(LOCAL_ZONE).date(),passed)
             db.execute("UPDATE classroom_attempts SET result=? WHERE id=?", (result.model_dump_json(),key))
         return result

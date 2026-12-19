@@ -661,3 +661,61 @@ aside strong > svg {
     display: block;
   }
 }
+
+.listenHint {
+  font-size: 13px;
+  text-align: center;
+  color: var(--sub);
+}
+.listenHint span {
+  color: var(--mint);
+  margin-left: 8px;
+}
+@media (min-width: 1280px) and (max-height: 800px) {
+  .daily .wave {
+    gap: 0;
+  }
+  .daily .monitor .waves svg {
+    height: 38px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .daily .sources {
+    margin-top: 4px;
+  }
+  .daily .listenHint {
+    margin-top: 3px;
+    line-height: 18px;
+  }
+  .daily .answers button:disabled {
+    color: #b8c5d6;
+    background: #1a2433;
+    border-style: dashed;
+    cursor: not-allowed;
+  }
+  .daily .answers small {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1280px) and (max-height: 740px) {
+  #root main:has(.daily) header {
+    margin-bottom: 8px;
+    min-height: 60px;
+    height: 60px;
+  }
+  .daily .wave,
+  .daily .drums,
+  .daily .eq,
+  .daily .coach,
+  .daily .quests,
+  .daily .master {
+    padding: 8px 12px;
+  }
+  .daily .wave .monitor .waves svg {
+    height: 32px;
+  }
+  .daily {
+    gap: 10px;
+  }
+}

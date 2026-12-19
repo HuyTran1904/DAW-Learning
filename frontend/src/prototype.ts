@@ -23,6 +23,7 @@ const data: Library = {
     achievements: [],
     days: 0,
     review: null,
+    clap_today: false,
   },
   goal: "",
   path: [],

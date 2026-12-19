@@ -7,6 +7,21 @@ from pydantic import BaseModel
 from coach.lesson_checks import INTERVALS
 
 
+def exercise_key(name: str, content: int) -> str:
+    return f"{name}/{content}"
+
+
+CLAP = exercise_key("clap", 1)
+
+
+def clap_passed(db: sqlite3.Connection, day: str | None = None) -> bool:
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='classroom_practice'").fetchone():
+        return False
+    return bool(db.execute("""SELECT 1 FROM classroom_practice
+        WHERE exercise=? AND passed=1 AND (? IS NULL OR day=?) LIMIT 1""",
+        (CLAP, day, day)).fetchone())
+
+
 class Award(BaseModel):
     day: str
     reason: str
@@ -21,6 +36,7 @@ class Summary(BaseModel):
     achievements: list[str]
     review: str | None
     days: int
+    clap_today: bool
 
 
 def schema(db: sqlite3.Connection) -> None:
@@ -77,10 +93,10 @@ def summary(db: sqlite3.Connection, today: date) -> Summary:
         achievements.append("Thực hành lần đầu")
     if best>=3:
         achievements.append("Ba ngày liên tiếp")
-    if db.execute("SELECT 1 FROM classroom_practice WHERE exercise='clap/1' AND passed=1").fetchone():
+    if clap_passed(db):
         achievements.append("Sửa đúng clap")
     if any(a.reason=="Ôn đúng lịch" for a in awards):
         achievements.append("Trở lại đúng hẹn")
-    schedule=db.execute("SELECT due FROM classroom_schedule WHERE exercise='clap/1'").fetchone()
-    return Summary(total=sum(a.xp for a in awards),streak=streak,best=best,awards=awards,
+    schedule=db.execute("SELECT due FROM classroom_schedule WHERE exercise=?", (CLAP,)).fetchone()
+    return Summary(clap_today=clap_passed(db,today.isoformat()),total=sum(a.xp for a in awards),streak=streak,best=best,awards=awards,
                    achievements=achievements,review=schedule[0] if schedule else None,days=len(days))

@@ -56,6 +56,8 @@ def test_contract(tmp_path: Path) -> None:
     body = dict(attempt_id=str(uuid4()),draft=saved,lesson="midi_edit",exercise="clap",content=1)
     result = api.post("attempts",json=body).json()
     assert result["passed"]
+    assert result["xp"] == 10
+    assert api.post(f"daily/{uuid4()}").json()["clap"]
     assert api.post("attempts",json=body).json()==result
     assert api.post("attempts",json=dict(body,draft=draft)).status_code==409
     snapshot=tmp_path/"copy.sqlite3"
@@ -63,6 +65,9 @@ def test_contract(tmp_path: Path) -> None:
     reopened=tmp_path/"other.sqlite3"
     restore(snapshot,reopened)
     assert client(reopened).get("home").json()["results"]==[result]
+    assert client(reopened).post(f"daily/{uuid4()}").json()["clap"]
+    assert client(reopened).post("attempts", json=body).json()==result
+    assert client(reopened).get("home").json()["rewards"]["total"]==10
 
 
 def test_bad_library(tmp_path: Path) -> None:

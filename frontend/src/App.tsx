@@ -140,6 +140,25 @@ export function App({ store, label }: { store: Store; label: string }) {
       });
   }
   useEffect(reload, [store]);
+  useEffect(() => {
+    let timer = 0;
+    function schedule() {
+      const day = 86400000;
+      timer = window.setTimeout(
+        () => {
+          reload();
+          schedule();
+        },
+        day - ((Date.now() + 7 * 3600000) % day) + 100,
+      );
+    }
+    schedule();
+    window.addEventListener("focus", reload);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", reload);
+    };
+  }, [store]);
   if (!data)
     return (
       <main>
@@ -383,6 +402,10 @@ export function App({ store, label }: { store: Store; label: string }) {
                   </Link>
                 )}
                 <Journal data={data} refresh={reload} />
+                <Link className="row" to="/practice/clap">
+                  Sửa đúng clap hôm nay ·{" "}
+                  {data.rewards.clap_today ? "✓ 1/1" : "0/1"}
+                </Link>
                 <h3>Góc tự luyện</h3>
                 <div className="homeLinks">
                   <Link to="/progress/calendar" className="row">

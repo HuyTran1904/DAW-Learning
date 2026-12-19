@@ -499,3 +499,12 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 ### 19/12/2026 · Ánh sáng studio cho cả năm tab
 - Sau 0f30678, dùng chung khung desktop, phím tắt, tiến độ và lịch ngày. Thêm minh họa đàn MIDI, dải sóng trang trí đầu trang, màu nguồn phát và thanh tua đồng bộ với bài nghe. Không thay DSP, AI, cơ sở dữ liệu hay launcher.
 - Chụp Edge trước/sau trong .local-grading, tên base21- và glow- kèm tên tab và chiều rộng 1366 hoặc 390. Sửa ảnh đàn bị che trên điện thoại và viền nút A còn sáng khi chưa phát. Kiểm tra cả hai chiều rộng bằng visual.spec.ts, kiểm tra vị trí tua ở giây 1/4 bằng daily.spec.ts. Xem docs/v2/ACCEPTANCE.md để đối chiếu kết quả và giới hạn.
+
+### PC 0 · 2.1.1–2.2
+Nhánh feature/daw-learning-2-frontend f33743acb6e37848febe3b28ebfdfac264728da4, trước đó chỉ ba prompt docs chưa theo dõi. Windows 10.0.26300, Python 3.11.9, Node 22.22.0, npm 10.9.4, Edge 159.0.4402.55. npm ci tách riêng 221 gói. npm.cmd --prefix frontend run test:e2e:pc -- --list có 24 ca cũ và 3 ca mới. Build và chạy clap-pc guess-pc, 3 thất bại dự kiến. 10 XP nhưng clap 0/1 ở 1366 và 1920 cả sau F5, đoán ba lượt không phát vẫn được 3/3, ngẫu nhiên đúng 3. Ảnh và log .local-grading/pc-2.1.1-2.2/before*. Chưa chạy ngoài PC. Tiếp theo thống nhất khóa clap.
+
+### PC 1 · clap
+Khóa chính xác clap/1 cho ghi, lịch, huy hiệu và truy vấn theo ngày. Thêm clap_today và làm mới khi focus, nửa đêm UTC+7. api.contracts, pytest tests/test_classroom{,_rewards,_daily}.py đạt 16, build và test:e2e:pc -- clap-pc rewards.spec recovery.spec đạt 4. Đã xem clap-quest-1366.png với 1/1 và 10 XP. Bản sao kiểm tra là SQLite tạm. Tiếp theo khóa đoán ABX.
+
+### PC 2 · 2.1.1
+Bằng chứng phát theo lượt và nguồn, mốc 500 ms theo audio clock. Giữ lịch sử, tách tự học và lượt cũ. api.contracts, pytest -q 824 đạt 2 cảnh báo, lint/typecheck/build, test:unit 4 đạt. Lượt Edge p2 lỗi 3 ca do chữ trạng thái đẩy bảng xuống. Sửa và chạy test:e2e:pc -- --workers=3 đạt 30/30 (v211.log). Ảnh v211-silent và v211-complete-1366/1920 đối chiếu 0/3 và 3/3. Phần mềm không xác minh người nghe. Tiếp theo Hôm nay và hệ thống UI PC.
