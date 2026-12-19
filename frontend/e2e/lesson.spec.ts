@@ -18,6 +18,7 @@ for (const [width, height] of [
     await page.goto("/today");
     const press = async (text: string) => {
       const el = page.getByText(text, { exact: true }).first();
+      await expect(el).toBeEnabled()
       if (width === 390) await el.tap();
       else {
         await el.focus();
@@ -52,6 +53,7 @@ for (const [width, height] of [
     await press("Bản của tôi")
     await press("Kiểm tra bài");
     await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible();
+    await expect(page.getByText(/150 ms → 0 ms/)).toBeVisible()
     if(width===390)await server.restart()
     await page.reload()
     await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible()

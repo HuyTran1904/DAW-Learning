@@ -71,12 +71,14 @@ function Cover() {
 export function App({ store, label }: { store: Store; label: string }) {
   const [data, set] = useState<Library>(),
     [error, fail] = useState(false);
+  const sequence=useRef(0)
   function reload() {
+    const token=++sequence.current
     fail(false);
     store
       .load()
-      .then(set)
-      .catch(() => fail(true));
+      .then(value=>{if(sequence.current===token)set(value)})
+      .catch(() => {if(sequence.current===token)fail(true)});
   }
   useEffect(reload, [store]);
   if (!data)
@@ -138,8 +140,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </b>
                     <h2>{title}</h2>
                     <p>
-                      Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về
-                      đúng chỗ.
+                      {active? (data.draft.step===4?data.results[0]?.message:"Bạn đang ở bước "+steps[data.draft.step]+". Clap thứ hai ở ô "+(1+data.draft.score.notes[3].tick/600)+"."):"Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về đúng chỗ."}
                     </p>
                     {launch}
                   </div>
@@ -228,6 +229,11 @@ function Editor({
   const { score } = draft;
   const index = score.notes.map((n) => n.track).lastIndexOf("Clap");
   const attempt = useRef("")
+  const [history,record]=useState<number[]>([])
+  const [future,redo]=useState<number[]>([])
+  const [drag,preview]=useState<number>()
+  const pointer=useRef<number|undefined>(undefined)
+  const previous=data.results[draft.step===4?1:0]
   useEffect(() => {
     const lane = document.querySelector(".scroll");
     const note = lane?.querySelectorAll(".Clap");
@@ -240,9 +246,9 @@ function Editor({
   }, [score]);
   const step = score.ppq / 4,
     current = score.notes[index].tick / step;
-  async function save(next: Score, phase: number) {
+  async function save(next: Score, phase: number,keepPlaying=false) {
     if (busy) return;
-    stop();
+    if(!keepPlaying)stop();
     attempt.current=""
     const d = { ...draft, score: next, step: phase };
     setDraft(d);
@@ -259,7 +265,17 @@ function Editor({
     }
   }
   function shift(i: number) {
-    if (i >= 0 && i <= 15) void save(move(score, index, i * step), 1);
+    if (i >= 0 && i <= 15 && i!==current && !busy) {
+      record([...history.slice(-99),current]);redo([])
+      void save(move(score, index, i * step), 1);
+    }
+  }
+  function travel(back:boolean){
+    const stack=back?history:future
+    if(!stack.length||busy)return
+    record(back?history.slice(0,-1):[...history,current])
+    redo(back?[...future,current]:future.slice(0,-1))
+    void save(move(score,index,stack[stack.length-1]*step),1)
   }
   async function submit() {
     stop();
@@ -282,7 +298,10 @@ function Editor({
       <button
         className={playing === name ? "on" : ""}
         aria-pressed={playing === name}
-        onClick={() => play(s, name)}
+        onClick={() => {
+          play(s, name)
+          if(name==="Bản của tôi" && draft.step===1 && status==="Đã lưu nháp")void save(score,2,true)
+        }}
       >
         {playing === name ? <Square /> : <Play />}
         {name}
@@ -309,7 +328,7 @@ function Editor({
       <div className="tools">
         {player("Nghe mẫu", data.target)}
         {player("Bản của tôi", score)}
-        {data.results[draft.step===4?1:0]&&player("Lần trước",data.results[draft.step===4?1:0].score)}
+        {previous&&player("Lần trước",previous.score)}
         <small>{score.bpm} BPM · 4/4</small>
       </div>
       <section>
@@ -332,8 +351,9 @@ function Editor({
                 <small>{track}</small>
                 {Array.from({ length: 16 }, (_, i) => {
                   const note = score.notes.find(
-                    (n) => n.track === track && n.tick === i * step,
+                    (n,j) => n.track === track && (j===index && drag!==undefined?drag*step:n.tick) === i * step,
                   );
+                  const selected=track==="Clap"&&current===i
                   return (
                     <button
                       key={i}
@@ -341,6 +361,29 @@ function Editor({
                       aria-label={track + " bước " + (i + 1)}
                       aria-pressed={!!note}
                       className={note ? track : ""}
+                      style={selected?{touchAction:"none",cursor:"grab"}:undefined}
+                      onPointerDown={e=>{
+                        if(!selected||e.button!==0)return
+                        pointer.current=e.pointerId
+                        e.currentTarget.setPointerCapture(e.pointerId)
+                        e.currentTarget.focus({preventScroll:true})
+                      }}
+                      onPointerMove={e=>{
+                        if(pointer.current!==e.pointerId)return
+                        const rect=e.currentTarget.getBoundingClientRect()
+                        preview(Math.min(15,Math.max(0,current+Math.round((e.clientX-rect.left-rect.width/2)/(rect.width+3)))))
+                      }}
+                      onPointerCancel={()=>{pointer.current=undefined;preview(undefined)}}
+                      onPointerUp={e=>{
+                        if(pointer.current!==e.pointerId)return
+                        pointer.current=undefined
+                        if(drag!==undefined)shift(drag)
+                        preview(undefined)
+                      }}
+                      onKeyDown={e=>{
+                        if(e.key==="Escape"){pointer.current=undefined;preview(undefined)}
+                        if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();shift(current+(e.key==="ArrowLeft"?-1:1))}
+                      }}
                       onClick={() => shift(i)}
                     >
                       {note && "●"}
@@ -374,6 +417,8 @@ function Editor({
           >
             <ChevronRight />
           </button>
+          <button disabled={busy||!history.length} onClick={()=>travel(true)}>Hoàn tác</button>
+          <button disabled={busy||!future.length} onClick={()=>travel(false)}>Làm lại</button>
         </div>
       </section>
       {draft.step === 4 && result ? (
@@ -388,12 +433,13 @@ function Editor({
             )}
           </h3>
           <p>{result.message}</p>
-          <p>{data.results.length<2?"Lần luyện đầu tiên": "Lần trước: "+data.results[1].message}</p>
+          <p>{!previous?"Lần luyện đầu tiên": "Lần trước: "+previous.message}</p>
+          {previous&&<p>Độ lệch tuyệt đối của nốt đã sửa: {Math.abs(previous.score.notes[3].tick-7200)/4} ms → {Math.abs(score.notes[3].tick-7200)/4} ms.</p>}
           <p>
-            Chỉ xét lưới thẳng của bài này. Nghe lại hai bản và đếm bốn phách.
+            Chỉ xét lưới thẳng của bài này (±10 ms), không đánh giá swing. Nghe lại hai bản và đếm bốn phách.
           </p>
           {result.passed ? (
-            <Link className="cta" to="/learn">
+            <Link className="cta" to={data.lessons.some(l=>l.id==="groove")?"/learn/groove":"/learn"}>
               Học bài tiếp theo
             </Link>
           ) : (

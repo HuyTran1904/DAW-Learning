@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P4 · sau 73591f3
+
+npm run build, npm run test:e2e đạt 9/9 trong 32,4 giây. Đọc trực tiếp AudioBuffer ở Edge khi phát, RMS > 0,01 và dài 2,4 giây. Kéo 14 → 13, hoàn tác → 14, làm lại → 13, chuyển về Hôm nay xác nhận AudioContext đóng. Tại 5 kích thước nộp sai, tải lại, sửa, nghe, nộp, đo 150 ms → 0 ms, tải lại. Desktop 1366 và mobile 390 đã xem ảnh. Test Python kiểm tra biên ±10 ms, sớm, trễ, pitch, thừa và trống. Giới hạn bài đầu là lưới 1/16, chỉ sửa vị trí clap thứ hai. Chưa nghe bằng tai.
+
 ## P3 · sau 9a6ff92
 
 pytest tests/test_classroom.py tests/test_v2_baseline.py đạt 8, gồm DB chỉ đọc, so OpenAPI với models.ts, daily_tasks, toàn bộ tiên quyết, chống thêm phút lặp. npm run typecheck và lint đạt. Playwright lần đầu 5 đạt, 3 lỗi do bộ chọn trùng và phím gửi lúc đang lưu. Chọn theo vai trò link, đợi nút bật, xác nhận bước 13, chạy lại đạt 8/8 trong 30,1 giây. Hai ca mới tại 1366 và 390 kiểm tra bass_808, tìm không dấu, Back, ID hỏng, tải lại, ghi 15 phút chung và 15 phút theo bài. Workflow Windows thêm job classroom chưa chạy từ xa.
