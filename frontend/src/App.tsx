@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
+import { Daily } from "./Daily";
 import { Calendar } from "./Calendar";
 import { FirstSession } from "./Starter";
 import { Course, Portfolio } from "./Projects";
@@ -36,6 +37,14 @@ const tabs = [
   ["progress", "Tiến độ", ChartNoAxesColumn],
 ] as const;
 const title = "Sửa tiếng clap vào trễ";
+function HomeListen({ score }: { score: Score }) {
+  const { play, playing } = usePlayer();
+  return (
+    <button aria-pressed={!!playing} onClick={() => play(score, "Mẫu", false)}>
+      {playing ? "Dừng mẫu" : "Nghe mẫu"}
+    </button>
+  );
+}
 function Cover() {
   return (
     <svg viewBox="0 0 360 260" aria-hidden="true" className="cover">
@@ -105,9 +114,44 @@ export function App({ store, label }: { store: Store; label: string }) {
       </main>
     );
   const active = data.draft.revision > 0;
+  const passed = data.results[0]?.passed && data.draft.step === 4;
+  const unfinished = data.lessons.find(
+    (l) => l.id === data.resume && l.steps < 3,
+  );
+  const due = data.lessons.find((l) => l.due);
+  const suggestion = [
+    ...data.suggested,
+    "groove",
+    ...data.path,
+    ...data.lessons.map((l) => l.id),
+  ]
+    .map((id) =>
+      data.lessons.find(
+        (l) => l.id === id && l.steps < 3 && l.id !== "midi_edit",
+      ),
+    )
+    .find(Boolean);
+  const nextLesson =
+    active && !passed
+      ? undefined
+      : unfinished || due || (passed ? suggestion : undefined);
+  const free = passed && !nextLesson;
+  const destination = nextLesson
+    ? "/learn/" + nextLesson.id
+    : free
+      ? "/practice"
+      : "/practice/clap";
+
   const launch = (
-    <Link className="cta" to="/practice/clap">
-      {active ? "Học tiếp" : "Bắt đầu học"} <ArrowRight />
+    <Link className="cta" to={destination}>
+      {free
+        ? "Chọn bài tự luyện"
+        : nextLesson?.due
+          ? "Ôn lại"
+          : active || nextLesson
+            ? "Học tiếp"
+            : "Bắt đầu học"}{" "}
+      <ArrowRight />
     </Link>
   );
   const listen = (
@@ -121,7 +165,7 @@ export function App({ store, label }: { store: Store; label: string }) {
     <>
       <aside>
         <strong>
-          <AudioLines /> DAW Learning
+          <AudioLines /> DAW Learning <small>2.1</small>
         </strong>
         <nav>
           {tabs.map(([path, name, Icon]) => (
@@ -134,9 +178,34 @@ export function App({ store, label }: { store: Store; label: string }) {
       </aside>
       <main>
         <header>
-          <span>PHÒNG HỌC</span>
+          <span className="chapter">
+            <Routes>
+              <Route
+                path="/practice"
+                element="Luyện tai · Nhận biết thay đổi EQ"
+              />
+              <Route
+                path="/practice/clap"
+                element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
+              />
+              <Route path="/studio" element="Studio · Phòng thực hành" />
+              <Route
+                path="*"
+                element={
+                  <>
+                    Phòng học ·{" "}
+                    {data.lessons.find((l) => l.id === data.resume)?.title ||
+                      "Nhạc nền tảng"}
+                  </>
+                }
+              />
+            </Routes>
+          </span>
+          <span className="scoreline">
+            {data.rewards.streak} ngày　·　{data.rewards.total} XP
+          </span>
           <Link to="/profile">
-            <small>{label} · Hồ sơ</small>
+            <small title={label}>Hồ sơ</small>
           </Link>
         </header>
         <Routes>
@@ -145,37 +214,66 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Hôm nay</h1>
-                {data.rewards.days > 0 && (
-                  <p>
-                    {data.rewards.total} XP · Chuỗi {data.rewards.streak} ngày{" "}
-                    {data.rewards.review && " · Ôn clap " + data.rewards.review}
-                  </p>
+                {data.rewards.review && (
+                  <Link to="/practice/clap">
+                    Lịch ôn clap · {data.rewards.review}
+                  </Link>
                 )}
-                <section className="hero">
-                  <div>
-                    <b>
-                      {active
-                        ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
-                        : "BÀI ĐẦU TIÊN"}{" "}
-                      / 100 BPM
-                    </b>
-                    <h2>{title}</h2>
-                    <p>
-                      {active
-                        ? data.draft.step === 4
-                          ? data.results[0]?.message
-                          : "Bạn đang ở bước " +
-                            steps[data.draft.step] +
-                            ". Clap thứ hai ở ô " +
-                            (1 + data.draft.score.notes[3].tick / 600) +
-                            "."
-                        : "Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về đúng chỗ."}
-                    </p>
-                    {launch}
-                  </div>
-                  <Cover />
-                </section>
-                {data.resume && (
+                {nextLesson || free ? (
+                  <section className="hero">
+                    <div>
+                      <b>
+                        {nextLesson
+                          ? nextLesson.minutes +
+                            " phút · " +
+                            nextLesson.steps +
+                            "/3 bước"
+                          : "Tự luyện"}
+                      </b>
+                      <h2>{nextLesson?.title || "Chọn thử thách tiếp theo"}</h2>
+                      <p>
+                        {nextLesson?.objective ||
+                          "Thử phân biệt hai bản phối bằng tai."}
+                      </p>
+                      {launch}
+                    </div>
+                    <Cover />
+                  </section>
+                ) : (
+                  <section className="hero">
+                    <div>
+                      <b>
+                        {active
+                          ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
+                          : "BÀI ĐẦU TIÊN"}{" "}
+                        / 100 BPM
+                      </b>
+                      <h2>{title}</h2>
+                      <p>
+                        {active
+                          ? data.draft.step === 4
+                            ? data.results[0]?.message
+                            : "Bạn đang ở bước " +
+                              steps[data.draft.step] +
+                              ". Clap thứ hai ở ô " +
+                              (1 + data.draft.score.notes[3].tick / 600) +
+                              "."
+                          : "Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về đúng chỗ."}
+                      </p>
+                      <div className="tools">
+                        {launch}
+                        <HomeListen score={data.target} />
+                      </div>
+                    </div>
+                    <Cover />
+                  </section>
+                )}
+                <Link className="row" to="/practice">
+                  <AudioLines />
+                  Thử thách nghe · Nhận biết thay đổi EQ
+                  <ChevronRight />
+                </Link>
+                {data.resume && !nextLesson && (
                   <Link className="row" to={"/learn/" + data.resume}>
                     Tiếp tục ·{" "}
                     {data.lessons.find((l) => l.id === data.resume)?.title}
@@ -213,7 +311,9 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/practice"
             element={
               <>
-                <h1>Luyện tập</h1>
+                <h1 id="daily">Luyện tập hằng ngày</h1>
+                <Daily data={data} />
+                <h3>Bài tập khác</h3>
                 <Link className="row" to="/practice/ear">
                   <AudioLines />
                   Luyện tai
@@ -250,6 +350,26 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Tiến độ</h1>
+                <section>
+                  <b>Hành trình kỹ năng</b>
+                  <p>
+                    {data.lessons.filter((l) => l.steps === 3).length}/
+                    {data.lessons.length} bài đủ bước ·{" "}
+                    {data.lessons.filter((l) => l.confirmed).length} kỹ năng có
+                    minh chứng
+                  </p>
+                  <progress
+                    aria-label="Bài đủ bước"
+                    max={data.lessons.length}
+                    value={data.lessons.filter((l) => l.steps === 3).length}
+                  />
+                  {due && (
+                    <Link to={"/learn/" + due.id}>
+                      Đến hạn ôn · {due.title}
+                    </Link>
+                  )}
+                  {data.results[0] && <p>{data.results[0].message}</p>}
+                </section>
                 <Link to="/progress/calendar" className="row">
                   Lịch học và tổng kết tháng <ChevronRight />
                 </Link>
@@ -380,7 +500,7 @@ function Editor({
     if (lane && note?.length) {
       const rect = note[note.length - 1].getBoundingClientRect();
       const area = lane.getBoundingClientRect();
-      if (rect.right > area.right || rect.left < area.left + 60)
+      if (rect.right > area.right || rect.left < area.left + 3)
         lane.scrollLeft += rect.left - area.left - area.width * 0.6;
     }
   }, [score]);
@@ -498,95 +618,99 @@ function Editor({
             Bỏ thay đổi ở tab này và tải bản đã lưu
           </button>
         )}
-        <div className="scroll">
-          <div className="grid">
-            <span />
-            {Array.from({ length: 16 }, (_, i) => (
-              <small key={i}>{i + 1}</small>
-            ))}
-            {["Kick", "Clap"].map((track) => (
-              <div className="lane" key={track}>
-                <small>{track}</small>
-                {Array.from({ length: 16 }, (_, i) => {
-                  const note = score.notes.find(
-                    (n, j) =>
-                      n.track === track &&
-                      (j === index && drag !== undefined
-                        ? drag * step
-                        : n.tick) ===
-                        i * step,
-                  );
-                  const selected = track === "Clap" && current === i;
-                  return (
-                    <button
-                      key={i}
-                      disabled={track === "Kick" || busy}
-                      aria-label={track + " bước " + (i + 1)}
-                      aria-pressed={!!note}
-                      className={note ? track : ""}
-                      style={
-                        selected
-                          ? { touchAction: "none", cursor: "grab" }
-                          : undefined
-                      }
-                      onPointerDown={(e) => {
-                        if (!selected || e.button !== 0) return;
-                        pointer.current = e.pointerId;
-                        e.currentTarget.setPointerCapture(e.pointerId);
-                        e.currentTarget.focus({ preventScroll: true });
-                      }}
-                      onPointerMove={(e) => {
-                        if (pointer.current !== e.pointerId) return;
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        preview(
-                          Math.min(
-                            15,
-                            Math.max(
-                              0,
-                              current +
-                                Math.round(
-                                  (e.clientX - rect.left - rect.width / 2) /
-                                    (rect.width + 3),
-                                ),
+        <div className="beatEditor">
+          <div className="trackNames">
+            <small>Kick</small>
+            <small>Clap</small>
+          </div>
+          <div className="scroll">
+            <div className="grid">
+              {Array.from({ length: 16 }, (_, i) => (
+                <small key={i}>{i + 1}</small>
+              ))}
+              {["Kick", "Clap"].map((track) => (
+                <div className="lane" key={track}>
+                  {Array.from({ length: 16 }, (_, i) => {
+                    const note = score.notes.find(
+                      (n, j) =>
+                        n.track === track &&
+                        (j === index && drag !== undefined
+                          ? drag * step
+                          : n.tick) ===
+                          i * step,
+                    );
+                    const selected = track === "Clap" && current === i;
+                    return (
+                      <button
+                        key={i}
+                        disabled={track === "Kick" || busy}
+                        aria-label={track + " bước " + (i + 1)}
+                        aria-pressed={!!note}
+                        className={note ? track : ""}
+                        style={
+                          selected
+                            ? { touchAction: "none", cursor: "grab" }
+                            : undefined
+                        }
+                        onPointerDown={(e) => {
+                          if (!selected || e.button !== 0) return;
+                          pointer.current = e.pointerId;
+                          e.currentTarget.setPointerCapture(e.pointerId);
+                          e.currentTarget.focus({ preventScroll: true });
+                        }}
+                        onPointerMove={(e) => {
+                          if (pointer.current !== e.pointerId) return;
+                          const rect = e.currentTarget.getBoundingClientRect();
+                          preview(
+                            Math.min(
+                              15,
+                              Math.max(
+                                0,
+                                current +
+                                  Math.round(
+                                    (e.clientX - rect.left - rect.width / 2) /
+                                      (rect.width + 3),
+                                  ),
+                              ),
                             ),
-                          ),
-                        );
-                      }}
-                      onPointerCancel={() => {
-                        pointer.current = undefined;
-                        preview(undefined);
-                      }}
-                      onPointerUp={(e) => {
-                        if (pointer.current !== e.pointerId) return;
-                        pointer.current = undefined;
-                        if (drag !== undefined) shift(drag);
-                        preview(undefined);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === "Escape") {
+                          );
+                        }}
+                        onPointerCancel={() => {
                           pointer.current = undefined;
                           preview(undefined);
-                        }
-                        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-                          e.preventDefault();
-                          shift(current + (e.key === "ArrowLeft" ? -1 : 1));
-                        }
-                      }}
-                      onClick={() => shift(i)}
-                    >
-                      {note && "●"}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-            {playing && (
-              <i
-                style={{
-                  left: "calc(56px + (100% - 56px) * " + position + ")",
-                }}
-              />
-            )}
+                        }}
+                        onPointerUp={(e) => {
+                          if (pointer.current !== e.pointerId) return;
+                          pointer.current = undefined;
+                          if (drag !== undefined) shift(drag);
+                          preview(undefined);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            pointer.current = undefined;
+                            preview(undefined);
+                          }
+                          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                            e.preventDefault();
+                            shift(current + (e.key === "ArrowLeft" ? -1 : 1));
+                          }
+                        }}
+                        onClick={() => shift(i)}
+                      >
+                        {note && "●"}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+              {playing && (
+                <i
+                  style={{
+                    left: position * 100 + "%",
+                  }}
+                />
+              )}
+            </div>
           </div>
         </div>
         <div className="tools">

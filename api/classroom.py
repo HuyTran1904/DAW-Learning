@@ -78,6 +78,7 @@ class Result(Model):
 class Lesson(Model):
     id: str
     title: str
+    level: str
     objective: str
     prerequisites: list[str]
     steps: int
@@ -211,7 +212,7 @@ def library(path: Path) -> Library:
     tasks = daily_tasks(path,today)
     reasons = {task.skill:task.reason for task in tasks}
     resume = next((key for key,value in progress.items() if value.steps<3),"")
-    lessons = [Lesson(id=s.id, title=s.title, objective=s.objective, prerequisites=list(s.prerequisites),
+    lessons = [Lesson(id=s.id, title=s.title, level=s.level, objective=s.objective, prerequisites=list(s.prerequisites),
                       minutes=CHECKS[s.id].minutes, due=s.id in due, reason=reasons.get(s.id, ""),
                       confirmed=evidence.get(s.id, (0,0,False))[2],
                       steps=progress[s.id].steps if s.id in progress else 0) for s in SKILLS]

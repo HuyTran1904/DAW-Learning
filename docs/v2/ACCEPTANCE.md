@@ -1,3 +1,15 @@
+# Kiểm chứng 2.1 · Windows, Edge, Python 3.11
+
+Từ 86fd3c8 trên feature/daw-learning-2-frontend. Mỗi máy chủ api.e2e dùng SQLite tạm. Ảnh và log dưới .local-grading, không đưa vào Git.
+
+- P0 và P1 chạy npm.cmd run test:e2e -- lesson.spec trong frontend. Mỗi lượt 5/5. Ảnh p0-390.png, p1-390.png và hai ảnh 1366 cùng tên. Trang đầu trên 1366 có nút nghe trong bài ở y=269 px sau thay đổi.
+- P2 chạy daily.spec. Lần đầu thanh tua chưa gắn ref, có 3 lỗi khi đang thay bản build. Chạy độc lập lại 6/6 đạt (p2fix.log). tests/test_classroom_daily.py so RMS với sai số tương đối 0,0001, tỷ lệ phổ 2,5 kHz so 55 Hz giảm 6 dB ±0,1 dB. Kiểm tra cùng X, gửi lặp, 409 và tự học. Phép đo không thay cho nghe.
+- P3 chạy lesson, journey, rewards, studio đạt 11/11 (p3design.log), sửa trễ 150 ms về 0 ms, mở lại, đi tiếp và kiểm tra CTA. Ảnh today-390.png và studio-390.png.
+- P4 pytest -q -rs trên bản sao mã cô lập đạt 818, bỏ qua 2 launcher do thiếu .venv, 2 cảnh báo (p4python.log). Chạy riêng test_install.py đạt 7/7 gồm 2 launcher. Edge đạt 36/39 lần đầu. Hai ca profile thấy XP lặp và transport phát hiện mở AudioContext ngay khi vào trang. Đã bỏ dòng lặp và dùng OfflineAudioContext để giải mã. Ảnh 390 cho thấy nhãn che bước 9 nên tách hẳn tên hàng ra ngoài vùng cuộn.
+- P5 chạy lại npm.cmd run test:e2e, 39/39 trong 2,6 phút (p5design.log). Thử thêm daily-controls.spec riêng 1/1 (p5controls.log), so đoạn PCM đầu của 12 pad, Tap Tempo, Swing, kéo EQ và đặt lại. npm.cmd run lint, typecheck, build, test:unit 2/2 đạt. Sau khi bổ sung level chạy lại api.contracts và 17/17 pytest classroom, rewards, starter, daily và v2_baseline, một cảnh báo Starlette (p5python.log). Chưa chạy lại toàn bộ Python sau bổ sung level.
+- Sáu vùng đều nằm trong màn 1366 × 768 (đáy 755) và 1440 × 900 (đáy 805). Kiểm tra thêm 1024 × 768, 768 × 1024, 390 × 844 và 720 × 450. Ảnh before-practice-1366.png và after-practice-1366.png dùng gói 2.0 starter và bản mới, tương tự với 390. Xem playing-1366.png, correct-1366.png, wrong-1366.png, eq-explore.png, lanes-390.png. 720 × 450 với DPR 2 mô phỏng không gian hiển thị khi zoom, chưa thử zoom gốc 200% hoặc bàn phím ảo thật.
+- Đối chiếu độ sáng tương đối sRGB. Chữ chính trên panel 13,72:1, phụ trên Coach 7,38:1, chữ trên nền đào 9,44:1, đường điều khiển trên nền nâng 4,43:1, sóng A trên panel 7,68:1. Chưa kiểm toán mọi trạng thái từng trang. Không có ảnh tham chiếu gốc để so từng điểm ảnh. Chưa thử người học, MIDI thật hoặc CI từ xa.
+
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
 ## P7g · buổi học đầu tiên trên 44f4ea6

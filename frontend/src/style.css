@@ -218,6 +218,7 @@ summary {
   overflow: auto;
   padding: 6px;
 }
+.beatEditor .grid {grid-template-columns:repeat(16,1fr)}
 .grid {
   display: grid;
   grid-template-columns: 54px repeat(16, 1fr);
@@ -236,7 +237,7 @@ summary {
   padding: 0;
   background: #2b2a36;
 }
-.grid button:nth-child(4n + 2) {
+.room .grid button:nth-child(4n + 2),.beatEditor .grid button:nth-child(4n + 1) {
   border-left: 2px solid #756c8a;
 }
 .grid .Kick {
@@ -368,8 +369,12 @@ h2 {
 .grid i {
   z-index: 0;
 }
-.lane small {
-  position: static;
+.beatEditor {display:grid;grid-template-columns:48px minmax(0,1fr)}
+.trackNames {display:grid;grid-template-rows:repeat(2,52px);gap:3px;align-items:center;padding-top:calc(9px + 1.6 * var(--small))}
+@media(max-width:700px){
+ main:has(.beatEditor) section{padding:10px 12px;margin:8px 0}
+ main:has(.beatEditor) .tools{margin:6px 0}
+ main:has(.beatEditor) .cta{margin-top:5px}
 }
 select,
 input {

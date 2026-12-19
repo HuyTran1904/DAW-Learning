@@ -69,8 +69,13 @@ export function usePlayer() {
     setPosition(0);
   }
   useEffect(() => {
+    function exclusive(event: Event) {
+      if ((event as CustomEvent).detail !== audio) stop();
+    }
+    window.addEventListener("daw-play", exclusive);
     window.addEventListener("blur", stop);
     return () => {
+      window.removeEventListener("daw-play", exclusive);
       window.removeEventListener("blur", stop);
       stop();
       void audio.current?.close();
@@ -88,6 +93,7 @@ export function usePlayer() {
       stop();
       return;
     }
+    window.dispatchEvent(new CustomEvent("daw-play", { detail: audio }));
     const ctx = (audio.current ??= new AudioContext());
     void ctx.resume();
     const pcm = render(score, ctx.sampleRate),

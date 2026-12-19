@@ -34,6 +34,7 @@ const data: Library = {
   lessons: [
     {
       id: "pulse",
+      level: "Cơ bản",
       steps: 0,
       due: false,
       minutes: 10,
@@ -45,6 +46,7 @@ const data: Library = {
     },
     {
       id: "midi_edit",
+      level: "Cơ bản",
       steps: 0,
       due: false,
       minutes: 10,

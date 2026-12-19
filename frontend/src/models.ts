@@ -73,6 +73,18 @@ export type Cue = {
   gain_b: number;
   matched: boolean;
 };
+export type DailyAnswer = {
+  guess: "A" | "B" | "study";
+};
+export type DailyTrial = {
+  answer: string;
+  guess: string;
+  total: number;
+  correct: number;
+  today: number;
+  clap: boolean;
+  spectrum: Array<number>;
+};
 export type Day = {
   date: string;
   budget: number | null;
@@ -131,6 +143,7 @@ export type Journal = {
 export type Lesson = {
   id: string;
   title: string;
+  level: string;
   objective: string;
   prerequisites: Array<string>;
   steps: number;

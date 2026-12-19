@@ -1,5 +1,17 @@
 # Milestones
 
+## DAW Learning 2.1 · P0–P5
+
+Edge lesson.spec 5/5 trên DB tạm. Ảnh .local-grading/p0-390.png và p0-1366.png. V2 còn CTA cố định và tên hàng mất khi cuộn.
+
+2.1 P1 · Edge 5/5, p1-390.png và p1-1366.png. Màu xanh đêm, sửa sticky. Chưa kiểm toàn bộ trạng thái tương phản.
+2.1 P2 · daily.spec 6/6 sau sửa ref thanh tua. Kiểm tra RMS, EQ, gửi lặp và tự học đạt. Còn tinh chỉnh đáy màn hình laptop.
+2.1 P3 · Sửa điều hướng sau clap và groove, thẻ Hôm nay, công cụ Studio và tiến độ. Xem p3design.log và today-390.png.
+
+2.1 P4 · 818 pytest, 2 launcher test lại trong 7/7 kiểm tra cài đặt. Bộ Edge lần đầu 36/39, sửa XP trùng, khởi tạo đầu ra âm thanh khi cần và tách cột Kick/Clap. Ảnh lanes-390.png.
+
+2.1 P5 · Kiểm thử lại 39/39 Edge, thêm 1/1 daily-controls, 17 pytest liên quan đạt sau cập nhật cấp độ bài, Vitest 2/2, lint, typecheck, build đạt. Mở /practice qua start-v2.cmd. Xem docs/v2/ACCEPTANCE.md cho ảnh, giới hạn và kết quả từng nhóm.
+
 ## DAW Learning 2.0 · 19/12/2026
 
 P7g trên 44f4ea6 đã thêm /learn/start, kiểm tra lưu qua V1, hai tab và hai WAV. 16 pytest liên quan, 2 Vitest, lint, build và 33/33 Edge trên source đạt. Gói mới trong dist/starter cài riêng, 23/23 pytest đạt. Tiếp theo Duyệt nhận xét và các phần còn thiếu ở PARITY.md.

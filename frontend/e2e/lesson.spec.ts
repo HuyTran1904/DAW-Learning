@@ -41,6 +41,19 @@ for (const [width, height] of [
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    if (width === 390) {
+      const grid = page.locator(".scroll");
+      await expect
+        .poll(() => grid.evaluate((el) => el.scrollLeft))
+        .toBeGreaterThan(0);
+      for (const label of ["Kick", "Clap"])
+        await expect(
+          page.locator(".trackNames").getByText(label, { exact: true }),
+        ).toBeInViewport({
+          ratio: 1,
+        });
+      await page.screenshot({ path: "../.local-grading/lanes-390.png" });
+    }
     await press("Kiểm tra bài");
     await expect(page.getByText(/trễ 150 ms/)).toBeVisible();
     await page.reload();
@@ -57,6 +70,15 @@ for (const [width, height] of [
     if (width === 390) await server.restart();
     await page.reload();
     await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible();
+    await page.getByText("Học bài tiếp theo").click();
+    await expect(page.locator("a.cta[href='/practice/clap']")).toHaveCount(0);
+    await page.locator("nav").getByText("Hôm nay").click();
+    await page.reload();
+    await expect(page.locator(".hero a.cta")).toBeVisible();
+    await expect(page.locator(".hero a.cta")).not.toHaveAttribute(
+      "href",
+      "/practice/clap",
+    );
     await page.close();
   });
 }

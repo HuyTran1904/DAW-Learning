@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import type { Library } from "./score";
 import { request } from "./http";
@@ -140,20 +140,23 @@ export function Journey({ data, refresh }: Props) {
       )}
       {!visible.length && <p>Không tìm thấy bài. Thử từ khóa ngắn hơn.</p>}
       {visible.map((l, i) => (
-        <Link key={l.id} to={"/learn/" + l.id} className="row">
-          <b>{String(i + 1).padStart(2, "0")}</b>
-          <div>
-            {l.title}
-            <br />
-            <small>
-              {l.minutes} phút ·{" "}
-              {l.steps === 3 ? "Đã lưu đủ bước" : l.steps + "/3 bước"}
-              {l.due ? " · Đến hạn ôn" : ""}
-              {l.confirmed ? " · Có minh chứng thành thạo" : ""}
-            </small>
-          </div>
-          <ChevronRight />
-        </Link>
+        <Fragment key={l.id}>
+          {l.level !== visible[i - 1]?.level && <h3>{l.level}</h3>}
+          <Link to={"/learn/" + l.id} className="row">
+            <b>{String(i + 1).padStart(2, "0")}</b>
+            <div>
+              {l.title}
+              <br />
+              <small>
+                {l.minutes} phút ·{" "}
+                {l.steps === 3 ? "Đã lưu đủ bước" : l.steps + "/3 bước"}
+                {l.due ? " · Đến hạn ôn" : ""}
+                {l.confirmed ? " · Có minh chứng thành thạo" : ""}
+              </small>
+            </div>
+            <ChevronRight />
+          </Link>
+        </Fragment>
       ))}
     </>
   );
@@ -172,7 +175,12 @@ export function Preview({ data, refresh }: Props) {
       <h1>{l.title}</h1>
       <b>{l.minutes} PHÚT</b>
       <p>{l.objective}</p>
-      {["groove", "midi_edit"].includes(l.id) && (
+      {l.id === "groove" && (
+        <Link className="cta" to="/studio?task=split">
+          Luyện nhịp với hi-hat
+        </Link>
+      )}
+      {l.id === "midi_edit" && (
         <Link className="cta" to="/practice/clap">
           Sửa tiếng clap vào trễ
         </Link>

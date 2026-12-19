@@ -41,13 +41,13 @@ export function Studio({ refresh }: { refresh: () => void }) {
   return (
     <>
       <Link to="/practice">← Luyện tập</Link>
-      <div className="tools">
+      <div className="tools studioLinks">
         <Link to="/studio/analyze">Phân tích âm thanh</Link>
         <Link to="/studio/history">Lịch sử dự án</Link>
+        <Link to="/studio/compare">Đối chiếu A/B và ABX</Link>
+        <Link to="/studio/stems">Phân tích stem</Link>
+        <Link to="/studio/portfolio">Portfolio và bàn giao</Link>
       </div>
-      <Link to="/studio/compare">Đối chiếu A/B và ABX</Link>
-      <Link to="/studio/stems">Phân tích stem</Link>
-      <Link to="/studio/portfolio">Portfolio và bàn giao</Link>
       <h1>Thực hành DAW</h1>
       <small>
         Mô phỏng để học · Không đọc hoặc ghi FLP. Mẫu chỉ là yêu cầu của bài.

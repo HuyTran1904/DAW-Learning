@@ -21,7 +21,8 @@ from . import classroom as service
 from . import lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from . import calendar
-from . import projects, starter
+from . import projects, starter, daily
+from uuid import UUID
 from coach import first_session, starter_project
 from coach import course
 from coach.progress import ProgressConflict
@@ -92,6 +93,14 @@ def create_app(path: Path) -> FastAPI:
     def home() -> service.Library:
         service.migrate(path)
         return service.library(path)
+
+    @api.post("/daily/{key}")
+    def daily_trial(key: UUID, item: daily.DailyAnswer | None = None) -> daily.DailyTrial:
+        return daily.trial(path, key, item)
+
+    @api.get("/daily/{key}/{source}")
+    def daily_audio(key: UUID, source: str) -> Response:
+        return Response(daily.wave(path,key,source), media_type="audio/wav")
 
     @api.get("/starter")
     def first_lesson() -> starter.Starter:
