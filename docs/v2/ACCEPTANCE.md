@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P1 · thử trong bộ nhớ trên 31146a2
+
+Trong frontend, npm ci, npm run typecheck, lint, build, test:unit (2 đạt), test:e2e (5 đạt). 1440×900, 1366×768, 768×1024, 390×844 cảm ứng và 720×450 DPR 2 mô phỏng không gian 200%. Chưa đo zoom gốc. Hai thao tác từ Hôm nay, y nút nghe 315 và 264 px ở 1366 và 390. Thử sai +150 ms, sửa bằng nút và nộp đúng qua Edge. Đo PCM 48 kHz 115200 mẫu. Xem ảnh 390 trước và sau tự cuộn, nốt 14 hiện ra nhưng nhãn cố định che một phần bước 9. Xem DESIGN.md cho đường dẫn. Chưa đo tương phản toàn bộ.
+
 ## P0 · e7e3b93
 
 - git archive HEAD giải nén trong .local-grading/v2-base, không có practice.sqlite3. Dùng Python của .venv gốc chạy python -X utf8 -m pytest -q -rs. 800 đạt, 0 lỗi, 2 bỏ qua do bản sao thiếu launcher .venv, 1 cảnh báo Altair (.local-grading/v2-base.log). Chạy riêng tests/test_install.py và tests/test_v2_baseline.py tại checkout với tmp_path, 9 đạt gồm cả 2 launcher.

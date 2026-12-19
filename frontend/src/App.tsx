@@ -1,0 +1,424 @@
+import { useEffect, useState } from "react";
+import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
+import {
+  AudioLines,
+  House,
+  Map,
+  ChartNoAxesColumn,
+  SlidersHorizontal,
+  Piano,
+  ArrowRight,
+  ArrowLeft,
+  Play,
+  Square,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+} from "lucide-react";
+import { move, type Library, type Store, type Score } from "./score";
+import { usePlayer } from "./audio";
+
+const tabs = [
+  ["today", "Hôm nay", House],
+  ["learn", "Học tập", Map],
+  ["practice", "Luyện tập", Piano],
+  ["studio", "Studio", SlidersHorizontal],
+  ["progress", "Tiến độ", ChartNoAxesColumn],
+] as const;
+const title = "Sửa tiếng clap vào trễ";
+function Cover() {
+  return (
+    <svg viewBox="0 0 360 260" aria-hidden="true" className="cover">
+      <circle cx="180" cy="130" r="119" fill="#514478" />
+      <g transform="translate(52 54) rotate(-12 120 80)">
+        <rect width="250" height="174" y="9" rx="18" fill="#181521" />
+        <rect width="250" height="174" rx="18" fill="#bca8ff" />
+        <rect x="14" y="14" width="222" height="42" rx="9" fill="#2a233b" />
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <circle cx={37 + i * 35} cy="35" r="12" fill="#81749f" />
+            <path
+              d={"M" + (37 + i * 35) + " 35 l5 -9"}
+              stroke="white"
+              strokeWidth="3"
+            />
+          </g>
+        ))}
+        <path
+          d="M170 35h9l5 -9 6 18 7 -23 7 19 5 -5h13"
+          stroke="#8eead0"
+          strokeWidth="3"
+          fill="none"
+        />
+        {Array.from({ length: 16 }, (_, i) => (
+          <rect
+            key={i}
+            x={15 + (i % 8) * 28}
+            y={70 + Math.floor(i / 8) * 46}
+            width="24"
+            height="40"
+            rx="5"
+            fill={
+              i === 4 || i === 12 ? "#ffac87" : i % 3 ? "#493b69" : "#766297"
+            }
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+export function App({ store, label }: { store: Store; label: string }) {
+  const [data, set] = useState<Library>(),
+    [error, fail] = useState(false);
+  function reload() {
+    fail(false);
+    store
+      .load()
+      .then(set)
+      .catch(() => fail(true));
+  }
+  useEffect(reload, [store]);
+  if (!data)
+    return (
+      <main>
+        {error ? (
+          <button onClick={reload}>Không mở được thư viện · Thử lại</button>
+        ) : (
+          "Đang mở phòng học…"
+        )}
+      </main>
+    );
+  const active = data.draft.revision > 0;
+  const launch = (
+    <Link className="cta" to="/practice/clap">
+      {active ? "Học tiếp" : "Bắt đầu học"} <ArrowRight />
+    </Link>
+  );
+  const listen = (
+    <Link to="/practice/clap" className="row">
+      <Piano />
+      {title}
+      <ChevronRight />
+    </Link>
+  );
+  return (
+    <>
+      <aside>
+        <strong>
+          <AudioLines /> DAW Learning
+        </strong>
+        <nav>
+          {tabs.map(([path, name, Icon]) => (
+            <NavLink key={path} to={"/" + path}>
+              <Icon />
+              {name}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+      <main>
+        <header>
+          <span>PHÒNG HỌC</span>
+          <small>{label}</small>
+        </header>
+        <Routes>
+          <Route
+            path="/today"
+            element={
+              <>
+                <h1>Hôm nay</h1>
+                <section className="hero">
+                  <div>
+                    <b>
+                      {active
+                        ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
+                        : "BÀI ĐẦU TIÊN"}{" "}
+                      / 100 BPM
+                    </b>
+                    <h2>{title}</h2>
+                    <p>
+                      Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về
+                      đúng chỗ.
+                    </p>
+                    {launch}
+                  </div>
+                  <Cover />
+                </section>
+                <h3>Góc tự luyện</h3>
+                <Link className="row" to="/learn">
+                  <Map />
+                  Hành trình của tôi
+                  <ChevronRight />
+                </Link>
+                <Link className="row" to="/progress">
+                  <ChartNoAxesColumn />
+                  Nhật ký luyện tập
+                  <ChevronRight />
+                </Link>
+              </>
+            }
+          />
+          <Route
+            path="/learn"
+            element={
+              <>
+                <h1>Hành trình của tôi</h1>
+                {listen}
+                {data.lessons.map((l) => (
+                  <details key={l.id}>
+                    <summary>{l.title}</summary>
+                    <p>{l.objective}</p>
+                  </details>
+                ))}
+              </>
+            }
+          />
+          <Route
+            path="/practice"
+            element={
+              <>
+                <h1>Luyện tập</h1>
+                {listen}
+              </>
+            }
+          />
+          <Route
+            path="/studio"
+            element={
+              <>
+                <h1>Studio</h1>
+                <p>Nghe và so sánh hai bản trống trên cùng lưới nhịp.</p>
+                {listen}
+              </>
+            }
+          />
+          <Route
+            path="/progress"
+            element={
+              <>
+                <h1>Tiến độ</h1>
+                {!data.results.length && (
+                  <p>Chưa có lần nộp. Hãy thử chỉnh một nốt đầu tiên.</p>
+                )}
+                {data.results.map((r, i) => (
+                  <p key={i}>{r.message}</p>
+                ))}
+                {listen}
+              </>
+            }
+          />
+          <Route
+            path="/practice/clap"
+            element={<Editor data={data} store={store} refresh={reload} />}
+          />
+          <Route path="*" element={<Navigate to="/today" replace />} />
+        </Routes>
+      </main>
+    </>
+  );
+}
+const steps = ["Nghe mẫu", "Tự làm", "So sánh", "Sửa", "Kết quả"];
+function Editor({
+  data,
+  store,
+  refresh,
+}: {
+  data: Library;
+  store: Store;
+  refresh: () => void;
+}) {
+  const { play, playing, stop, position } = usePlayer();
+  const [draft, setDraft] = useState(data.draft),
+    [status, setStatus] = useState(""),
+    [result, show] = useState(data.results[0]),
+    [busy, wait] = useState(false);
+  const { score } = draft;
+  const index = score.notes.map((n) => n.track).lastIndexOf("Clap");
+  useEffect(() => {
+    const lane = document.querySelector(".scroll");
+    const note = lane?.querySelectorAll(".Clap");
+    if (lane && note?.length) {
+      const rect = note[note.length-1].getBoundingClientRect();
+      const area = lane.getBoundingClientRect();
+      if (rect.right > area.right || rect.left < area.left + 60)
+        lane.scrollLeft += rect.left - area.left - area.width * .6;
+    }
+  }, [score]);
+  const step = score.ppq / 4,
+    current = score.notes[index].tick / step;
+  async function save(next: Score, phase: number) {
+    if (busy) return;
+    stop();
+    const d = { ...draft, score: next, step: phase };
+    setDraft(d);
+    wait(true);
+    setStatus("Đang lưu…");
+    try {
+      setDraft(await store.save(d));
+      setStatus("Đã lưu nháp");
+      refresh();
+    } catch {
+      setStatus("Chưa lưu");
+    } finally {
+      wait(false);
+    }
+  }
+  function shift(i: number) {
+    if (i >= 0 && i <= 15) void save(move(score, index, i * step), 1);
+  }
+  async function submit() {
+    stop();
+    wait(true);
+    try {
+      const r = await store.submit(crypto.randomUUID(), draft);
+      show(r);
+      setDraft({ ...draft, step: 4 });
+      refresh();
+      setStatus("Đã lưu kết quả");
+    } catch {
+      setStatus("Lỗi nộp bài");
+    } finally {
+      wait(false);
+    }
+  }
+  function player(name: string, s: Score) {
+    return (
+      <button
+        className={playing === name ? "on" : ""}
+        aria-pressed={playing === name}
+        onClick={() => play(s, name)}
+      >
+        {playing === name ? <Square /> : <Play />}
+        {name}
+      </button>
+    );
+  }
+  return (
+    <>
+      <Link to="/today">
+        <ArrowLeft />
+        Hôm nay
+      </Link>
+      <h1>{title}</h1>
+      <div className="steps">
+        {steps.map((name, i) => (
+          <span key={name} aria-current={i === draft.step ? "step" : undefined}>
+            {i + 1}. {name}
+          </span>
+        ))}
+      </div>
+      <p>
+        Clap là tiếng vỗ tay. Nghe xem tiếng thứ hai có rơi đúng phách 4 không.
+      </p>
+      <div className="tools">
+        {player("Nghe mẫu", data.target)}
+        {player("Bản của tôi", score)}
+        <small>{score.bpm} BPM · 4/4</small>
+      </div>
+      <section>
+        <div className="tools">
+          <b>PIANO ROLL</b>
+          <small role="status">{status}</small>
+          {status === "Chưa lưu" && (
+            <button onClick={() => save(score, draft.step)}>Thử lại</button>
+          )}
+        </div>
+        <div className="scroll">
+          <div className="grid">
+            <span />
+            {Array.from({ length: 16 }, (_, i) => (
+              <small key={i}>{i + 1}</small>
+            ))}
+            {["Kick", "Clap"].map((track) => (
+              <div className="lane" key={track}>
+                <small>{track}</small>
+                {Array.from({ length: 16 }, (_, i) => {
+                  const note = score.notes.find(
+                    (n) => n.track === track && n.tick === i * step,
+                  );
+                  return (
+                    <button
+                      key={i}
+                      disabled={track === "Kick" || busy}
+                      aria-label={track + " bước " + (i + 1)}
+                      aria-pressed={!!note}
+                      className={note ? track : ""}
+                      onClick={() => shift(i)}
+                    >
+                      {note && "●"}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+            {playing && (
+              <i
+                style={{
+                  left: "calc(56px + (100% - 56px) * " + position + ")",
+                }}
+              />
+            )}
+          </div>
+        </div>
+        <div className="tools">
+          <button
+            aria-label="Sang trái"
+            disabled={busy || current <= 0}
+            onClick={() => shift(current - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          Clap 2 · Bước {current + 1}
+          <button
+            aria-label="Sang phải"
+            disabled={busy || current >= 15}
+            onClick={() => shift(current + 1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      </section>
+      {draft.step === 4 && result ? (
+        <section aria-live="polite">
+          <h3>
+            {result.passed ? (
+              <>
+                <CheckCircle2 /> Đạt mục tiêu bài này
+              </>
+            ) : (
+              "Cần thử lại"
+            )}
+          </h3>
+          <p>{result.message}</p>
+          <p>
+            Chỉ xét lưới thẳng của bài này. Nghe lại hai bản và đếm bốn phách.
+          </p>
+          {result.passed ? (
+            <Link className="cta" to="/learn">
+              Học bài tiếp theo
+            </Link>
+          ) : (
+            <button className="cta" onClick={() => save(score, 3)}>
+              Sửa và nghe lại
+            </button>
+          )}
+        </section>
+      ) : (
+        <button
+          className="cta"
+          disabled={busy || status === "Chưa lưu"}
+          onClick={submit}
+        >
+          Kiểm tra bài <ArrowRight />
+        </button>
+      )}
+      <details>
+        <summary>Gợi ý và cách làm trong FL Studio</summary>
+        <p>
+          Trong Piano Roll, chọn Snap để nốt bám lưới 1/16. Kéo clap thứ hai tới
+          bước 13 rồi phát lại. Tên lệnh có thể khác theo phiên bản.
+        </p>
+      </details>
+    </>
+  );
+}
