@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7c · sau 8c0d520
+
+27 pytest (test_classroom, test_restore, test_v2_baseline, test_classroom_rewards) đạt. Dùng lại checked_backup đã tách sang coach.restore, kiểm tra inventory và model mới, xác nhận theo digest. Test tạo bản riêng sau khi đổi mục tiêu trên DB đang mở, đọc bản phục hồi rồi so DB gốc từng byte. Edge test:e2e -- profile đạt 2/2, tải snapshot có XP, phục hồi, từ chối tệp hỏng, vẫn mở được Hôm nay. Log .local-grading/profile.log. Chỉ kiểm tra trên thư viện tạm.
+
 ## P7b · sau 0fb30ff
 
 npm run build, test:e2e -- compare đạt 2/2 ở 1366 và 390. WAV pulse và signal_flow, nghe A/B/X ở mỗi lượt, chọn 8 lần, lưu bằng coach.abx_history, tải CSV rồi nhập lại không tăng số phiên. Kiểm tra tên tệp ẩn trong thử thách. .local-grading/compare.log. Chưa đối chiếu tất cả biểu đồ, mốc và phím tắt V1 hoặc xác nhận tai người.

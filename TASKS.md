@@ -13,7 +13,7 @@ Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 |P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
 |P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
 |P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|
-|P7|Đang làm|Analyzer, lịch sử, A/B, ABX, CSV đã có luồng chính. Còn đối chiếu chuyên sâu, công cụ và quản lý dữ liệu.|
+|P7|Đang làm|Analyzer, lịch sử, A/B, ABX, CSV và sao lưu có luồng chính. Còn đối chiếu chuyên sâu, công cụ, cài đặt và nâng cao.|
 |P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|
 
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)

@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 import sqlite3
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from .abx_history import entries as abx_entries
 from .weekly_goals import validate_records as validate_targets
 from .weekly import validate_lesson_minutes
@@ -102,6 +102,16 @@ def inventory(conn: sqlite3.Connection) -> dict[str, int]:
                          ("grading_reviews", "Bản ghi duyệt")):
         counts[title] = conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0] if table in tables else 0
     return counts
+
+
+def checked_backup(path: Path) -> tuple[bytes, dict[str, int]]:
+    with TemporaryDirectory() as folder:
+        copy = Path(folder)/"practice.sqlite3"
+        uri = path.resolve().as_uri()+"?mode=ro"
+        with closing(sqlite3.connect(copy)) as target, closing(sqlite3.connect(uri, uri=True)) as conn:
+            conn.backup(target)
+            counts = inventory(target)
+        return copy.read_bytes(), counts
 
 
 def restore(source: Path, destination: Path, *,

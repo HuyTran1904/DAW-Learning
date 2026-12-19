@@ -2,6 +2,8 @@
 
 ## DAW Learning 2.0 · bản thử riêng trên Windows
 
+Trong **Hồ sơ**, chọn **Tải bản sao** để tạo snapshot. Để thử khôi phục, chọn tệp SQLite tin cậy, kiểm tra số bản ghi và xác nhận tạo bản riêng. Ứng dụng tạo tệp recovered-… cạnh thư viện thử và hiển thị lệnh mở bằng `start-v2.cmd --copy` kèm mã bản sao. Dừng phiên V2 trước khi mở lại. Chạy `start-v2.cmd` không tham số để về thư viện trước đó.
+
 Giữ `start.cmd` cho V1 và thư viện `practice.sqlite3` cạnh app.py. Bản thử React cần Python 3.11, Node 22.22.0 và mạng khi cài từ mã nguồn. Chạy trong PowerShell ở gốc dự án, sau khi đã cài V1 bằng install.cmd.
 
 ```powershell

@@ -28,6 +28,10 @@ export type Clip = {
   bar: number;
   length: number;
 };
+export type Count = {
+  title: string;
+  count: number;
+};
 export type Cue = {
   start_a: number;
   start_b: number;
@@ -172,6 +176,11 @@ export type Score = {
   ppq: number;
   beats: 4;
   unit: 4;
+};
+export type Snapshot = {
+  digest: string;
+  counts: Array<Count>;
+  identifier: string | null;
 };
 export type State = {
   project: Project;

@@ -201,3 +201,23 @@ def test_analyzer_parity(tmp_path: Path) -> None:
     assert api.get("versions").json()[0]["version"]=="B"
     for bad in (b"",audio[:60]):
         assert api.post("analyze",content=bad).status_code==422
+
+
+def test_confirm_only_separate_copy(tmp_path: Path) -> None:
+    db=tmp_path/"active.sqlite3"
+    api=client(db)
+    home=api.get("home").json()
+    assert api.put("draft",json=dict(home["draft"],step=1,score=home["target"])).is_success
+    data=api.post("backup",json={}).content
+    info=api.post("recover",content=data).json()
+    assert not info["identifier"] and not list(tmp_path.glob("recovered-*"))
+    assert api.post("recover?confirm=wrong",content=data).status_code==422
+    assert api.put("goal/groove").is_success
+    before=db.read_bytes()
+    result=api.post("recover",params={"confirm":info["digest"]},content=data).json()
+    copy=tmp_path/("recovered-"+result["identifier"]+".sqlite3")
+    assert copy.exists()
+    restored=client(copy).get("home").json()
+    assert restored["draft"]["score"]==home["target"]
+    assert restored["goal"]==""
+    assert db.read_bytes()==before

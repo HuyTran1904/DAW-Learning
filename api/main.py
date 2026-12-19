@@ -18,7 +18,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons, midi, studio, analyzer, listening
+from . import lessons, midi, studio, analyzer, listening, backups
 from coach import abx_history
 from coach.progress import ProgressConflict
 
@@ -53,6 +53,8 @@ def create_app(path: Path) -> FastAPI:
             limit=MAX_UPLOAD_BYTES if request.url.path=="/api/v1/analyze" else 65536
             if request.url.path=="/api/v1/pair":
                 limit=2*MAX_UPLOAD_BYTES
+            if request.url.path=="/api/v1/recover":
+                limit=128*1024**2
             if not size.isdecimal() or len(size)>9 or int(size)>limit:
                 return error(413, "size")
         response = await call_next(request)
@@ -198,6 +200,14 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/abx/import")
     async def csv_import(request: Request) -> bool:
         return await run_in_threadpool(abx_history.save,path,await request.body())
+
+    @api.post("/backup")
+    def backup() -> Response:
+        return Response(backups.backup(path),media_type="application/vnd.sqlite3")
+
+    @api.post("/recover")
+    async def recover(request: Request, confirm: str="") -> backups.Snapshot:
+        return await run_in_threadpool(backups.recover,path.parent,await request.body(),confirm)
 
     app.include_router(api)
     if BUILD.is_dir():

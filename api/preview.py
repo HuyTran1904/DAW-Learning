@@ -3,6 +3,7 @@ from pathlib import Path
 import os
 from tempfile import TemporaryDirectory
 import sys
+from uuid import UUID
 
 import uvicorn
 
@@ -19,4 +20,11 @@ if __name__ == "__main__":
         with TemporaryDirectory(prefix="daw-e2e-") as root:
             run(Path(root) / "test.sqlite3", 4173)
     else:
-        run(Path(os.getenv("DAW_LIBRARY", ".local-grading/v2/preview.sqlite3")).resolve(), 8765)
+        database=Path(os.getenv("DAW_LIBRARY", ".local-grading/v2/preview.sqlite3")).resolve()
+        if len(sys.argv)==3 and sys.argv[1]=="--copy":
+            database=database.with_name("recovered-"+UUID(sys.argv[2]).hex+".sqlite3")
+            if not database.is_file():
+                raise SystemExit("Missing recovery copy")
+        elif len(sys.argv)>1:
+            raise SystemExit("Usage: start-v2.cmd [--copy ID]")
+        run(database,8765)

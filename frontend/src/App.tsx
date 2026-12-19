@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
 import {Analyzer,History} from "./Analyzer"
 import {Compare} from "./Compare"
+import {Profile} from "./Profile"
 import { Roll } from "./Roll";
 import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
@@ -130,7 +131,7 @@ export function App({ store, label }: { store: Store; label: string }) {
       <main>
         <header>
           <span>PHÒNG HỌC</span>
-          <small>{label}</small>
+          <Link to="/profile"><small>{label} · Hồ sơ</small></Link>
         </header>
         <Routes>
           <Route
@@ -224,6 +225,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route path="/studio/analyze" element={<Analyzer/>}/>
           <Route path="/studio/history" element={<History/>}/>
           <Route path="/studio/compare" element={<Compare/>}/>
+          <Route path="/profile" element={<Profile/>}/>
           <Route
             path="/progress"
             element={
