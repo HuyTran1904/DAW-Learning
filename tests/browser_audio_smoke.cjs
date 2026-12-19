@@ -171,7 +171,12 @@ async function main() {
         expression:"document.querySelectorAll('input[type=file]')["+index+"]"})).result.objectId);
       await send('DOM.setFileInputFiles',{objectId:element,files:[file]});
     }
-    const navTo = name => evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(name)+").click()");
+    const navTo = name => until(()=>evaluate(`(()=>{
+      const target=Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()===${JSON.stringify(name)});
+      if(!target)return false;
+      target.click();
+      return true;
+    })()`));
     async function fillNoteField(label,text){
       const field="document.querySelector('[aria-label="+JSON.stringify(label)+"]')";
       await until(()=>evaluate("Boolean("+field+")"));
@@ -266,7 +271,7 @@ async function main() {
         if(await evaluate(sidebar+".getAttribute('aria-expanded')==='false'")){
           await evaluate("document.querySelector('[data-testid=stExpandSidebarButton]').click()");
         }
-        await click("Audio Analyzer");
+        await click("Phòng học");
       }
       await until(()=>textPresent("Tìm cách xử lý"));
       return;
@@ -285,6 +290,8 @@ async function main() {
       }
       const has = text => evaluate("document.body.innerText.includes("+JSON.stringify(text)+")");
       const click = label => evaluate("Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim()==="+JSON.stringify(label)+").click()");
+      await navTo("Audio Analyzer");
+      await until(()=>evaluate("Boolean(document.querySelector('.st-key-analyzer-drop input[type=file]'))"));
       for(const [seconds,rate,size] of [[120,44100,2],[300,48000,3]]){
         const stride=size*2, wav=Buffer.alloc(44+rate*seconds*stride);
         (await fs.readFile(sample)).copy(wav,0,0,44);
@@ -325,20 +332,18 @@ async function main() {
       await until(()=>has("290.000–300.000"),30000);
       await until(()=>has("299.999979"),30000);
       await idle();
-      await until(async()=>{
-        const source=await evaluate(readyClip+"?.currentSrc");
-        return source && source!==beforeTail;
-      },30000);
-      const peak=await evaluate(`(async()=>{
+      // A rerun can replace the audio tag between a readiness check and playback.
+      const {peak}=await until(()=>evaluate(`(async()=>{
         const a=${readyClip};
+        if(!a || a.currentSrc===${JSON.stringify(beforeTail)})return null;
         const ctx=new AudioContext({sampleRate:48000});
         const pcm=await ctx.decodeAudioData(await (await fetch(a.src)).arrayBuffer());
         const tail=pcm.getChannelData(1).at(-1);
         a.currentTime=9.75;
         await a.play();
         await ctx.close();
-        return tail;
-      })()`);
+        return {peak:tail};
+      })()`),30000);
       if(Math.abs(peak+.75)>1e-5) throw Error("Incorrect pulse "+peak);
       await until(()=>evaluate("Array.from(document.querySelectorAll('audio')).some(a=>a.duration===10 && a.ended)"));
       if(zoom){
@@ -576,7 +581,7 @@ async function main() {
       if(!zoom)await send("Emulation.clearDeviceMetricsOverride");
     }
     if(process.env.COACH_CAPTURE){
-      for(const pageName of ['Audio Analyzer','Giáo trình của tôi']){
+      for(const pageName of ['Phòng học','Audio Analyzer','Giáo trình của tôi']){
         await until(()=>evaluate("Array.from(document.querySelectorAll('label')).some(e=>e.textContent.trim()==="+JSON.stringify(pageName)+")"));
         await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(pageName)+").click()");
         await until(()=>evaluate("document.querySelector('h1')?.textContent.includes("+JSON.stringify(pageName)+")"));
@@ -610,7 +615,7 @@ async function main() {
               await until(()=>evaluate("document.querySelector('[data-testid=stSidebar]')?.getAttribute('aria-expanded')==='false'"));
             }
           }
-          if(width===390 && pageName==='Audio Analyzer'){
+          if(width===390 && pageName==='Phòng học'){
             const player="Array.from(document.querySelectorAll('iframe')).find(f=>f.getAttribute('srcdoc')?.includes('createBufferSource'))?.contentDocument";
             await until(()=>evaluate("Boolean("+player+"?.querySelector('#play'))"));
             await evaluate("("+installMeter.toString()+")()");
@@ -625,11 +630,11 @@ async function main() {
         }
         const shot=await send('Page.captureScreenshot' ,{format:'png'});
         await fs.mkdir('.local-grading',{recursive:true});
-        const screen=pageName==='Audio Analyzer'?'analyzer':'course';
+        const screen=pageName==='Phòng học'?'home':pageName==='Audio Analyzer'?'analyzer':'course';
         await fs.writeFile(path.join('.local-grading',process.env.COACH_CAPTURE+'-'+screen+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
       }
       await send('Emulation.clearDeviceMetricsOverride');
-      if(pageName==='Audio Analyzer' && process.env.COACH_CAPTURE==='after')await keyboardSample();
+      if(pageName==='Phòng học' && process.env.COACH_CAPTURE==='after')await keyboardSample();
       }
       if(['before','after'].includes(process.env.COACH_CAPTURE))return;
       await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==='Audio Analyzer').click()");

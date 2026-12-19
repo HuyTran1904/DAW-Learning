@@ -2,6 +2,7 @@ from pathlib import Path
 
 import streamlit as st
 from .ab_player import lesson_audio_uri
+from .ui.components import render_page_header
 
 from .first_session import LEVELS, STEPS, initial_goal, load_session, profile_minutes, save_session, starter_audio
 from .starter_project import project_zip
@@ -16,7 +17,7 @@ def _choose_goal(path: Path, skill: str) -> None:
 
 
 def first_session_page(path: Path) -> None:
-    st.title("Buổi học đầu tiên")
+    render_page_header("Buổi học đầu tiên", "Tạo hai ô nhịp, thử thay đổi tiếng kick và nghe lại hai phiên bản.", "Bắt đầu với FL Studio", "learn")
     saved = load_session(path)
     with st.expander("Hồ sơ và mục tiêu", expanded="minutes" not in saved):
         with st.form("starter_profile"):

@@ -5,3 +5,12 @@ button {background:#141a26;color:inherit;border:1px solid #384255;border-radius:
 button[aria-pressed=true] {background:#173b36;color:#9cf4df}
 #b[aria-pressed=true] {background:#302941;color:#ddc8ff}
 button:focus-visible {outline:2px solid #2dd4bf;outline-offset:2px}
+
+body:has(#wave){display:grid;grid-template-columns:46px minmax(0,1fr) 40px 40px;align-items:center;gap:8px;margin:3px}
+#wave{grid-area:1/2;width:100%;height:56px}
+body:has(#wave) button{padding:0;margin:0;height:40px;min-width:36px;border-radius:12px;font-weight:600}
+body:has(#wave) #play{grid-area:1/1;font-size:0;background:#c6adff;color:#20132f;border:0;height:46px;border-radius:50%}
+body:has(#wave) #play::after{content:"";display:block;width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;margin:auto;transform:translateX(6px)}
+body:has(#wave) #play[data-playing]::after{width:14px;height:14px;border:0;border-radius:3px;transform:none;background:currentColor}
+body:has(#wave) #state{grid-column:1/-1;font-size:12px}
+body:has(#wave) button[aria-pressed=true]{background:#432f65;color:#efe5ff;border-color:#b493fa}

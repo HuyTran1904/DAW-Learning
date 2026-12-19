@@ -91,6 +91,7 @@ def test_pitch_ui_recovers_after_invalid_csv(tmp_path):
     sf.write(buf, .2 * np.sin(2 * np.pi * 440 * np.arange(16000) / 16000), 16000, format="WAV")
     with patch("streamlit.file_uploader", return_value=buf):
         app = AppTest.from_file(str(entry), default_timeout=30).run()
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
         next(x for x in app.selectbox if x.label == "Chọn phép đo").set_value("Cao độ đơn âm").run()
         next(w for w in app.text_area if "Giai điệu tham chiếu" in w.label).set_value('start_s,end_s,midi\n0,1,"69').run()
         assert not app.exception and "Dòng 2" in app.error[0].value

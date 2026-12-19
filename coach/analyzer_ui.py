@@ -11,16 +11,8 @@ from time import monotonic
 import streamlit as st
 from .ui.components import card_grid, render_item_card, render_page_header
 
-from .history import latest_project_metrics, latest_decision
-from .ab_player import wav_loop_html
-from .starter_project import starter_audio
-from .progress import load_progress
-from .curriculum import BY_ID
-from .lesson_checks import CHECKS
-from .weekly import LOCAL_ZONE, recent_minutes
+from .history import latest_project_metrics
 from .studio_ui import go_to
-from .planner_ui import open_task
-from streamlit.components.v1 import html
 from .audio import MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, DIRECT_LIMIT, MAX_SAMPLES, analyze, inspect_audio, Report
 from .exports import recent_exports, read_export
 from .studio_ui import card, tags
@@ -154,69 +146,13 @@ def open_take(project: str, version: str) -> None:
     st.session_state["studio_recent"] = (project, version)
 
 
-def _ask_now() -> None:
-    st.session_state["goal-context"] = ""
-    st.session_state["incoming-question"] = st.session_state["quick-question"].strip()
-    go_to("Gia sư sản xuất nhạc")
-
-
-def _reopen_decision(project: str, take: str) -> None:
-    st.session_state["studio_recent"] = (project, None)
-    st.session_state["studio_take"] = take
-    go_to("Lịch sử dự án")
-
-
 def analyzer_empty(path: Path) -> None:
     try:
-        progress = load_progress(path)
         recent = latest_project_metrics(path)[:3]
     except sqlite3.Error:
-        progress, recent = {}, []
-        st.warning("Chưa đọc được lịch sử. Bạn vẫn có thể nghe thử.")
-    pending = next(((k, v) for k, v in progress.items() if v.steps < 3), None)
-    if pending:
-        skill, record = pending
-        st.subheader(BY_ID[skill].title)
-        step = next(label for label, done in (("Học lý thuyết", record.studied), ("Thực hành", record.practiced),
-                                             ("Tự kiểm tra", record.reviewed)) if not done)
-        st.caption(f"Đã tự đánh dấu {record.steps}/3 bước · Tiếp theo · {step}")
-        if record.updated:
-            st.caption(f"Cập nhật {record.updated[:19].replace('T', ' ')} UTC")
-        try:
-            used = recent_minutes(path, datetime.now(LOCAL_ZONE).date()).get(skill, 0)
-            left = max(0, CHECKS[skill].minutes-used)
-            st.caption(f"Còn khoảng {left} phút theo thời lượng bài trừ số phút đã ghi trong 7 ngày qua.")
-        except sqlite3.Error:
-            st.caption("Chưa đọc được số phút đã ghi.")
-        st.button("Học tiếp", key="studio-resume", type="primary", on_click=open_task, args=(skill,))
-    elif recent:
-        project, version, metrics = recent[0]
-        start = metrics.get("Source start (s)", 0)
-        st.subheader(f"{project} · {version}")
-        st.caption(f"So cùng đoạn từ {start:.3f} s. Bạn cần nạp lại hai bản âm thanh.")
-        st.button("So sánh A/B", type="primary", on_click=go_to, args=("So sánh tham chiếu",))
-    def sample() -> None:
-        st.subheader("Nghe hai bản trống. Bản nào làm bạn dễ gõ theo hơn?")
-        st.caption("Mỗi vòng 4 giây. Bấm phát rồi chuyển A và B. Bản B hạ riêng tiếng kick.")
-        html(wav_loop_html(starter_audio(False), starter_audio(True)), height=112)
-        st.button("Lưu mục tiêu và bắt đầu", on_click=go_to, args=("Buổi học đầu tiên",))
-    if pending or recent:
-        with st.expander("Dùng bản mẫu"):
-            sample()
-    else:
-        sample()
-    with st.form("ask-studio"):
-        st.text_input("Bạn muốn hỏi gì về FL Studio?", placeholder="Ví dụ · MIDI mất tiếng, 808 sai tông",
-                      key="quick-question", max_chars=500)
-        st.form_submit_button("Tìm cách xử lý", on_click=_ask_now)
-    try:
-        decision = latest_decision(path)
-    except sqlite3.Error:
-        st.caption("Chưa mở được lịch sử quyết định A/B.")
-    else:
-        if decision:
-            st.button("Xem quyết định A/B, lý do và bài luyện tiếp theo", key="last-decision",
-                      on_click=_reopen_decision, args=decision)
+        recent = []
+        st.warning("Chưa đọc được lịch sử. Bạn vẫn có thể phân tích âm thanh.")
+    st.button("Dùng bản mẫu", on_click=go_to, args=("Phòng học",))
     with st.expander("Các phép đo trong Analyzer"):
         _capabilities()
     if recent:

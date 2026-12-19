@@ -125,11 +125,10 @@ div[class*="st-key-hero-"] [data-testid="stElementContainer"]:has(.hero-eq){posi
 
 /* Cards built with native containers keep Streamlit widgets in the same surface. */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(> div[class*="st-key-item-card-"]) {
-  background: linear-gradient(145deg, #1b2439e8, #111729ea);
-  border: 1px solid #a3b3dc29;
-  border-radius: 14px;
-  box-shadow: inset 0 1px #ffffff12, 0 8px 24px #0003;
-  backdrop-filter: blur(18px);
+  background: #1a1a28;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  box-shadow: none;
 }
 div[data-testid="stVerticalBlock"][class*="st-key-item-card-"] {
   gap: 7px;
@@ -253,3 +252,113 @@ div[class*="st-key-hero-"] [data-testid="stHeadingWithActionElements"] {margin-b
 div[class*="st-key-hero-"] h1 {font-size:clamp(1.55rem,3vw,2rem);padding:4px 0;line-height:1.25}
 div[class*="st-key-hero-"] [data-testid="stVerticalBlock"] {gap:4px}
 @media(max-width:650px){.hero-badge,.hero-eq{display:none}.format-tags{flex-wrap:wrap}}
+
+/* Learning workspace */
+:root { --bg:#101018; --side:#15151f; --surface:#1c1c2b; --muted:#b5b5ca; --accent:#c4aeff; --edge:#323244;
+  --body-font:'Be Vietnam Pro','Segoe UI','Open Sans',sans-serif; --heading-font:var(--body-font); }
+.stApp,[data-testid="stAppViewContainer"] {background:var(--bg);animation:none}
+.stApp [data-testid="stMainBlockContainer"] {max-width:78rem;padding:2.8rem clamp(22px,4vw,68px) 5rem}
+[data-testid="stSidebar"] {background:var(--side);border-color:#282838}
+[data-testid="stSidebarUserContent"] {padding:0 16px 32px}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:3px}
+.studio-brand {display:flex;align-items:center;gap:5px;padding:5px 4px 18px;font-size:20px}
+.studio-brand span {color:#f7f5ff;background:none}
+.studio-brand b {display:flex;gap:2px;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:#bda1ff;box-shadow:none}
+.studio-brand i {width:2.5px;border-radius:4px;height:8px;background:#231940}
+.studio-brand i:nth-child(2) {height:15px}.studio-brand i:nth-child(3){height:22px}.studio-brand i:nth-child(4){height:13px}
+[data-testid="stSidebar"] [data-testid="stElementContainer"]:has(h3){margin:16px 0 8px}
+.stApp [data-testid="stSidebar"] h3 {font-size:11px;line-height:1.6;letter-spacing:.09em;padding:0 8px;color:#a6a3bd;text-transform:uppercase}
+[data-testid="stSidebar"] [class*="st-key-studio-page-"] button {padding:7px 12px;min-height:37px;border:0;border-radius:9px;color:#d1d1df}
+.stApp [data-testid="stSidebar"] button p {font-size:14px}
+.stApp [data-testid="stSidebar"] [class*="st-key-studio-page-"] button[kind="primary"] {background:#382d56;color:#d6c5ff;box-shadow:inset 3px 0 0 #bc9aff}
+.stApp [data-testid="stSidebar"] [class*="st-key-studio-page-"] button:hover {background:#2a293c;color:white}
+.stApp [data-testid="stSidebar"] details {margin-top:6px;border:0;background:none;box-shadow:none}
+.stApp [data-testid="stSidebar"] details summary {padding:4px 2px;color:#b8b5d3}
+.stApp [data-testid="stSidebar"] details summary p {font-size:12px}
+.stApp :is(.studio-card,[data-testid="stForm"],[data-testid="stMetric"],[data-testid="stExpander"] details) {background:#1a1a28;border:1px solid var(--edge);box-shadow:none;backdrop-filter:none;transform:none}
+.stApp .stButton>button[kind="primary"],.stApp [data-testid="stFormSubmitButton"]>button {background:#c4abff;color:#201535;border:0;box-shadow:none;font-weight:700;border-radius:10px}
+.stApp .stButton>button[kind="primary"]:hover,.stApp [data-testid="stFormSubmitButton"]>button:hover {background:#dccdff;color:#100d1b}
+.stApp button[data-testid="stBaseButton-secondary"] {background:#252537;border-color:#41415a;border-radius:10px}
+.stApp button[data-testid="stBaseButton-secondary"]:hover {border-color:#bda3ff;background:#342e50;color:#fff}
+.stApp :is([data-testid="stMain"],[data-testid="stSidebar"]) :focus-visible {outline-color:#c4abff}
+.stApp [data-testid="stMain"] [data-testid="stCaptionContainer"] p {color:#b6b6cc;line-height:1.55}
+.stApp div[class*="st-key-hero-"] {background:linear-gradient(110deg,#242339,#211e33);border:1px solid #403658;padding:22px 26px;box-shadow:none}
+.stApp div[class*="st-key-hero-"] h1 {background:none;color:#f6f4ff}
+.stApp div[class*="st-key-hero-"]::after {display:none}
+.stApp .hero-eq i {animation:none;opacity:.75}
+.stApp :is([class*="st-key-hero-"],.st-key-lesson-cover) [data-testid="stCaptionContainer"],
+.stApp :is([class*="st-key-hero-"],.st-key-lesson-cover) [data-testid="stCaptionContainer"] p {color:#dfd9ef;opacity:1}
+.stApp .st-key-lesson-cover [data-testid="stCaptionContainer"] {max-width:52%}
+.home-heading,.card-heading,.lesson-meta,.week-days,.pace,.lesson-steps {display:flex;align-items:center;justify-content:space-between}
+.home-heading {margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.stApp .home-heading h1 {font-size:30px;line-height:1.35;padding:0;margin:0;color:#faf9ff}
+.home-heading span {font-size:14px;color:#b3b3c8;font-weight:500}
+.st-key-lesson-cover {position:relative;isolation:isolate;overflow:hidden;border:1px solid #55437b;border-radius:23px;
+  padding:clamp(24px,3vw,42px);background:radial-gradient(ellipse at 85% 115%,#ac638a,transparent 43%),linear-gradient(115deg,#242043 5%,#403071 60%,#644994)}
+.st-key-lesson-cover::before {content:"";position:absolute;z-index:-1;inset:0 0 0 51%;background-position:center right;background-repeat:no-repeat;background-size:contain;pointer-events:none}
+.lesson-meta {justify-content:flex-start;gap:16px;flex-wrap:wrap;color:#e0d9f7;font-size:14px}
+.lesson-meta b {letter-spacing:.08em;font-size:11px;text-transform:uppercase;color:#ffdaac;background:#ffcc8714;border:1px solid #ffcd8738;border-radius:100px;padding:5px 10px}
+.stApp [data-testid="stMainBlockContainer"] .cover-title {max-width:57%;font-size:clamp(29px,3vw,42px);color:#fff;line-height:1.22;margin:19px 0 10px;padding:0;letter-spacing:-.035em}
+.stApp .cover-copy {font-size:16px;max-width:51%;color:#e2ddf6;line-height:1.56;margin:0 0 9px}
+.stApp .st-key-lesson-cover button[kind="primary"] {min-height:46px;padding:10px 23px;background:#ffd1a1;color:#302132;box-shadow:0 5px 18px #20163840}
+.stApp .st-key-lesson-cover button[kind="primary"]::before {content:"";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:6px}
+.stApp .st-key-lesson-cover button[kind="primary"]:hover {background:#ffe2c1}
+.st-key-home-row [data-testid="stHorizontalBlock"] {align-items:stretch;gap:18px}
+.st-key-home-row :is([data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"]) {height:100%}
+.st-key-home-listen,.st-key-home-week {background:#1b1b29;border:1px solid #333344;border-radius:18px;padding:23px 25px;gap:10px}
+.stApp [data-testid="stMainBlockContainer"] .card-title {font-size:21px;letter-spacing:-.02em;line-height:1.45;margin:0;padding:0}
+.sample-length {color:#c6b3f9;font-size:11px;letter-spacing:.055em;padding:4px 8px;background:#352c4d;border-radius:7px;white-space:nowrap}
+.stApp .listen-task {margin:12px 0 0;color:#ecebf7;font-size:16px}
+.st-key-home-listen [data-testid="stCaptionContainer"] p {margin:0}
+.st-key-home-row .st-key-listen-choices {display:flex;flex-direction:row;gap:10px;height:auto;margin-top:auto}
+.st-key-listen-choices > div {flex:1}
+.week-days {margin:18px 0 15px;gap:2px}
+.week-days span {display:grid;justify-items:center;gap:8px;font-size:12px;color:#bcbace}
+.week-days b {display:grid;place-items:center;width:clamp(28px,2.6vw,38px);aspect-ratio:1;color:#e1e1f0;border-radius:50%;background:#2b2b3c;font-size:14px;font-weight:500}
+.week-days .current b {box-shadow:0 0 0 2px #bb9aff;color:white;background:#4b3775}
+.week-days .active b {background:#a3e9cd;color:#172832}
+.week-count,.pace {color:#c6c4d9;font-size:14px}
+.week-count strong,.pace b {color:#faf9ff}
+.week-count i {margin:0 4px}
+.pace {margin:12px 0 4px;font-size:13px}
+.course-meter {width:100%;height:6px;display:block;border:none;background:#36364b;border-radius:10px;overflow:hidden}
+.course-meter::-webkit-progress-bar {background:#36364b}
+.course-meter::-webkit-progress-value {background:#b69aff}
+.st-key-home-week .st-key-home-log {margin-top:auto}
+.lesson-steps {padding:14px 22px;gap:12px;border-radius:14px;background:#1d1c2b;border:1px solid var(--edge)}
+.lesson-steps span {color:#dad8ed;font-size:14px;display:flex;gap:8px;align-items:center}
+.lesson-steps b {display:grid;place-items:center;background:#443466;color:#d6c4ff;border-radius:50%;width:27px;height:27px}
+.lesson-steps .done b {background:#acebca;color:#192925}
+@media(max-width:1080px) {
+ .st-key-home-row [data-testid="stHorizontalBlock"] {flex-direction:column}
+ .st-key-home-row [data-testid="stColumn"] {width:100%;flex:auto}
+ .st-key-home-listen,.st-key-home-week {padding:19px}
+}
+@media(max-width:740px) {
+ .stApp [data-testid="stMainBlockContainer"] {padding:3.3rem 16px 4rem}
+ .stApp .home-heading h1 {font-size:23px}
+ .home-heading span {font-size:12px}
+ .st-key-lesson-cover {padding:22px 20px;border-radius:18px}
+ .st-key-lesson-cover::before {inset:auto -12px 4px auto;width:45%;height:105px}
+ .stApp [data-testid="stMainBlockContainer"] .cover-title,.stApp .cover-copy {max-width:100%}
+ .stApp .cover-copy {font-size:15px;margin-bottom:18px}
+ .stApp .st-key-lesson-cover [data-testid="stCaptionContainer"] {max-width:100%;margin-bottom:16px}
+ .lesson-meta {gap:10px;font-size:12px}
+ .stApp .st-key-lesson-cover button[kind="primary"] {padding:8px 14px}
+ .stApp [data-testid="stMainBlockContainer"] .card-title {font-size:18px}
+ .lesson-steps {padding:12px;gap:5px}
+ .lesson-steps span {flex-direction:column;font-size:12px;text-align:center}
+}
+.stApp [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(h3) {margin:16px 0 2px;min-height:22px}
+.stApp [data-testid="stSidebar"] h3 {line-height:1.5;letter-spacing:.1em;color:#bca7ed;font-size:11px;font-weight:700}
+.stApp .listen-hint {font-size:14px;color:#c5c1d9;line-height:1.5;margin:0 0 2px}
+.stApp [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.studio-brand) {margin-top:-18px}
+.stApp .st-key-home-listen,.stApp .st-key-home-week {gap:12px}
+.stApp .st-key-listen-choices {gap:10px}
+.stApp [data-testid="stMain"] .st-key-lesson-cover button p {font-weight:700}
+.st-key-home-explore {margin-top:14px}
+.stApp .st-key-home-explore button {min-height:64px;text-align:left;justify-content:space-between;padding:14px 20px;background:#1b1b29}
+.stApp .st-key-home-explore button::after {content:"↗";font-size:21px;color:#cbb3ff}
+.stApp .st-key-explore-groove button {border-left:4px solid #eead81}
+.stApp .st-key-explore-piano_triads button {border-left:4px solid #b79cf9}
+.stApp .st-key-explore-bass_808 button {border-left:4px solid #87cdb7}

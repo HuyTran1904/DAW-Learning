@@ -6,8 +6,9 @@ from coach.progress import LessonProgress, save_progress
 
 def test_navigation_and_sample(isolated_app: str) -> None:
     pages = [page for group in GROUPS.values() for page in group]
-    assert len(GROUPS) == 5 and len(set(pages)) == len(pages) == 19
+    assert len(GROUPS) == 5 and len(set(pages)) == len(pages) == 20
     app = AppTest.from_file(isolated_app, default_timeout=20).run()
+    assert app.radio(key="page").value == "Phòng học"
     assert app.get("iframe") and not app.exception
     assert all(any(title in h.value for h in app.sidebar.subheader) for title in GROUPS)
     app.button(key="studio-page-Cây kỹ năng").click().run()
@@ -74,3 +75,72 @@ def test_latest_decision_ignores_synthetic_and_reopens_take(isolated_app: str) -
     assert app.selectbox(key="history_take").value["take"] == case["take"]
     assert any(t.value == "Review kick" for t in app.text)
     assert not app.exception
+
+
+def test_room_opens_lesson_and_reuses_progress(isolated_app: str) -> None:
+    from coach.progress import load_progress
+    db = Path(isolated_app).with_name("practice.sqlite3")
+    app = AppTest.from_file(isolated_app, default_timeout=30).run()
+    app.button(key="explore-groove").click().run()
+    assert app.selectbox(key="selected_skill").value == "groove"
+    assert not app.exception
+    next(c for c in app.checkbox if c.label == "Đã học phần kiến thức").check()
+    app.button(key="FormSubmitter:practice_groove-Lưu tiến độ").click().run()
+    assert load_progress(db)["groove"].steps == 1
+    app.button(key="after-save-home").click().run()
+    assert app.button(key="studio-resume").label == "Học tiếp"
+    app.button(key="studio-resume").click().run()
+    assert app.selectbox(key="selected_skill").value == "groove" and not app.exception
+
+
+def test_daily_comparison_feedback_does_not_complete_lessons(isolated_app: str) -> None:
+    from coach.progress import load_progress
+    app = AppTest.from_file(isolated_app, default_timeout=30).run()
+    results = []
+    for answer in ("A", "B"):
+        app.button(key=f"answer-{answer}").click().run()
+        assert not app.exception
+        results.append(bool(app.success))
+    assert sum(results) == 1
+    assert not load_progress(Path(isolated_app).with_name("practice.sqlite3"))
+    app.button(key="home-ear").click().run()
+    assert app.radio(key="page").value == "Luyện tai" and not app.exception
+
+
+def test_completed_learner_has_practical_exit() -> None:
+    from coach.learning_home import choose_lesson
+    assert choose_lesson({"pulse": LessonProgress(True, True, True)}, []) is None
+    assert choose_lesson({}, ["groove", "pulse"]) == "groove"
+
+
+def test_listening_preview_keeps_same_envelope_after_swapping_takes() -> None:
+    import json
+    import re
+    from coach.ab_player import wav_loop_html
+    from coach.starter_project import starter_audio
+
+    def peaks(a: bytes, b: bytes) -> list[float]:
+        rendered = wav_loop_html(a, b, waveform=True)
+        return json.loads(re.search(r'data-peaks="(.*?)"', rendered).group(1))
+
+    original, revised = starter_audio(False), starter_audio(True)
+    envelope = peaks(original, revised)
+    assert envelope == peaks(revised, original)
+    assert max(envelope) > max(peaks(revised, revised))
+    assert 'data-peaks="' not in wav_loop_html(original, revised)
+
+
+def test_room_credits_only_minutes_for_resumed_lesson(isolated_app: str) -> None:
+    from datetime import datetime
+    from coach.lesson_checks import CHECKS
+    from coach.weekly import LOCAL_ZONE, add_minutes
+
+    db = Path(isolated_app).with_name("practice.sqlite3")
+    save_progress(db, "signal_flow", LessonProgress(True))
+    today = datetime.now(LOCAL_ZONE).date()
+    add_minutes(db, today, 5, None, skill="signal_flow")
+    add_minutes(db, today, 3, 5)
+    app = AppTest.from_file(isolated_app, default_timeout=25).run()
+    remaining = CHECKS["signal_flow"].minutes - 5
+    assert not app.exception
+    assert any(f"Còn khoảng {remaining} phút" in block.proto.body for block in app.get("html"))

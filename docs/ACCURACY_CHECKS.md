@@ -4,7 +4,9 @@ Bản thử từ nhánh milestone/local-coach-validation sau 92b4d96a. Sao lưu 
 
 ## Thử nhanh trên máy
 
-- Mở Audio Analyzer khi chưa nạp tệp. Phát mẫu bốn giây, đổi A/B, dừng, rồi chọn bản giúp bạn dễ gõ theo. Kick của B có mức thấp hơn. Cảm giác dễ gõ theo tùy người nghe. Mở Buổi học đầu tiên để lưu nhận xét.
+- Mở **Phòng học** khi chưa nạp tệp. Phát mẫu bốn giây, đổi A/B rồi dừng. Chọn mỗi đáp án một lần. Chỉ một đáp án đúng, vị trí bản giảm kick đổi theo ngày. Kiểm tra số bài đã hoàn tất không đổi. Mở **Buổi học đầu tiên** để lưu nhận xét riêng.
+- Mở một bài qua **Bắt đầu học** hoặc **Học tiếp**. Đánh dấu bước đầu, lưu, về Phòng học rồi tải lại. Kiểm tra đúng tên bài, bước tiếp theo và thời gian theo UTC+7. Mở lại và đối chiếu các ô đã đánh dấu.
+- Trong thư viện thử nghiệm, ghi thêm 15 phút ở **Tuần của bạn**. Kiểm tra tổng mới trong **Tổng kết tuần** và xác nhận ghi chú ngày cũ còn nguyên.
 - Trong Gia sư sản xuất nhạc, thử “Sao 808 nghe sai tông?”. Mở bài hoặc chọn **Kiểm tông với stem 808**. Trên trang chấm, nạp mix A và riêng bè 808 cùng vùng Playlist, xác nhận căn chỉnh. Mở **Kiểm tông 808 · thử nghiệm**, nhập thời điểm bắt đầu nửa giây ngân đều và số nốt MIDI. Nốt 33 tương ứng 55 Hz với A4 = 440 Hz. Nghe ở mức nhỏ. Hai tín hiệu xem trước được chỉnh đỉnh riêng để so tông. Tránh so âm lượng từ cặp này.
 - Bộ ước lượng dùng tự tương quan trên bốn cửa sổ, 20–160 Hz. Nếu phần ngân không ổn định, chọn vùng sau glide. Hài mạnh có thể gây nhầm quãng tám. Quay lại Piano roll, đổi một nốt, xuất B cùng vùng rồi so với A trong cả bản phối và lưu lý do. Kết quả kiểm tông thử nghiệm không tham gia chấm.
 - Thử “chuột có tiếng”, tiếp theo “MIDI”. Nút **Chưa giải quyết được** đưa ra phép kiểm khác. **Xóa ngữ cảnh** xóa câu hỏi trong phiên. Câu không rõ cần mô tả thêm. Bộ từ khóa có thể hiểu sai phủ định và câu hỏi nhiều mục đích.

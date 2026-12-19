@@ -26,6 +26,7 @@ from .lesson_checks import CHECKS, LESSON_GUIDES, due_quizzes, needs_review, res
 from .ear_training import TOPICS
 from .imitation import LESSONS
 from .planner_ui import open_review
+from .studio_ui import go_to
 
 
 def navigate(skill_id: str) -> None:
@@ -159,6 +160,7 @@ def skill_graph(selected: str, progress: dict[str, LessonProgress]) -> None:
 def practice_form(path: Path, skill: Skill, progress: dict[str, LessonProgress]) -> None:
     st.caption("Lưu checklist và ghi chú trước khi chuyển bài để có thể học tiếp.")
     saved = progress.get(skill.id, LessonProgress())
+    just_saved = False
     with st.form(f"practice_{skill.id}"):
         st.markdown("**Nhật ký thực hành**")
         resources = st.text_area("Tài liệu của bài", saved.resources, max_chars=4000,
@@ -177,6 +179,9 @@ def practice_form(path: Path, skill: Skill, progress: dict[str, LessonProgress])
             else:
                 progress[skill.id] = saved = entry
                 st.success("Đã lưu tiến độ của bài.")
+                just_saved = True
+    if just_saved:
+        st.button("Về Phòng học", key="after-save-home", on_click=go_to, args=("Phòng học",))
     complete = sum(record.steps == 3 for record in progress.values())
     with render_item_card("skill-checklist-summary"):
         st.caption(f"Bài này: {saved.steps}/3 bước · Toàn lộ trình: {complete}/{len(SKILLS)} bài đã hoàn tất checklist.")
@@ -184,24 +189,23 @@ def practice_form(path: Path, skill: Skill, progress: dict[str, LessonProgress])
 
 def curriculum_page(path: Path) -> None:
     render_page_header("Cây kỹ năng", "Chọn kỹ năng để mở bài học và bài thực hành.", "LỘ TRÌNH HỌC TẬP", "learn")
-    priorities = st.container()
     progress = {}
     try:
         progress = load_progress(path)
         courses = mappings(path)
     except sqlite3.Error:
         courses = None
-    with render_item_card("skill-graph", "Sơ đồ kỹ năng"):
-        render_badges(("Hoàn tất checklist", "emerald"), ("Sẵn sàng", "cyan"), ("Chưa mở", "slate"))
-        st.caption("Mở một bài được gợi ý ở trên. Mũi tên dẫn từ bài nên học trước tới bài sử dụng kiến thức đó. Viền đậm đánh dấu bài đang xem.")
+    with st.container(key="skill-chooser"):
         selected = st.selectbox("Khám phá kỹ năng", list(BY_ID), format_func=lambda key: BY_ID[key].title,
                                 key="selected_skill")
         with st.expander(f"Toàn bộ {len(BY_ID)} bài · sơ đồ"):
+            render_badges(("Hoàn tất checklist", "emerald"), ("Sẵn sàng", "cyan"), ("Chưa mở", "slate"))
             st.caption("Gõ tên trong ô Khám phá kỹ năng để tìm bài. Cuộn ngang bên trong sơ đồ.")
             zoom = st.slider("Phóng to sơ đồ (%)", 100, 250, 100, 25)
-            st.html(f"<style>.st-key-item-card-skill-graph [data-testid=stGraphVizChart] svg {{ min-width:{zoom*10}px }}</style>")
+            st.html(f"<style>.st-key-skill-chooser [data-testid=stGraphVizChart] svg {{ min-width:{zoom*10}px }}</style>")
             graph = st.container()
     current = BY_ID[selected]
+    track = st.container(key="lesson-track")
     with render_item_card("selected-skill"):
         render_badges((current.level, "violet"))
         st.subheader(current.title)
@@ -230,6 +234,7 @@ def curriculum_page(path: Path) -> None:
                 with column, render_item_card(f"course-resource-{index}", lesson, resource or ""):
                     if due:
                         st.caption(due)
+    quiz = st.container()
     for column, (key, title, description) in card_grid((
         ("assignment", "Bài thực hành", current.assignment),
         ("assessment", "Tự kiểm tra", current.assessment),
@@ -268,7 +273,7 @@ def curriculum_page(path: Path) -> None:
             assessment_panel(path, current)
         except sqlite3.Error:
             st.error("Không thể đọc hoặc ghi đánh giá của bài này.")
-        with priorities:
+        with st.container(key="next-lessons"):
             st.html('<h2 class="section-title">Nên luyện gì tiếp theo</h2>')
             try:
                 takes = latest_project_metrics(path)
@@ -287,9 +292,16 @@ def curriculum_page(path: Path) -> None:
                               use_container_width=True)
             if not tasks:
                 render_item_card("priority-complete", description="Các checklist hiện tại đã hoàn tất. Hãy thử áp dụng chúng vào một bản thu mới.")
+    with track:
+        saved = progress.get(selected, LessonProgress())
+        steps = (("Học lý thuyết", saved.studied), ("Thực hành", saved.practiced), ("Tự kiểm tra", saved.reviewed))
+        st.html('<div class="lesson-steps">' + "".join(
+            f'<span class="{"done" if checked else ""}"><b>{"✓" if checked else n}</b>{title}</span>'
+            for n, (title, checked) in enumerate(steps, 1)) + "</div>")
     with graph:
         skill_graph(selected, progress)
     try:
-        knowledge_check(path, current)
+        with quiz:
+            knowledge_check(path, current)
     except sqlite3.Error:
         st.error("Chưa đọc hoặc lưu được kết quả câu hỏi. Hãy kiểm tra quyền truy cập SQLite.")
