@@ -134,6 +134,10 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
                 continue
             note = latest["note"]
             group["votes"] += 1
+            if note["label"] == LABELS[3]:
+                group["rated"]["abstention"] += 1
+                abstained = case["grade"].get("confidence", "").startswith("Chưa đủ bằng chứng")
+                group["passed"]["abstention"] += int(abstained and audit["decision"] == DECISIONS[0])
             trial = audit.get("fl_trial", {})
             outcome_fl = trial.get("result", FL_RESULTS[0])
             group["trials"][outcome_fl] += 1
@@ -160,7 +164,7 @@ def pilot_report(conn: sqlite3.Connection, cases: list[dict]) -> tuple[list[dict
     totals = []
     for (origin,skill,inputs),group in sorted(groups.items()):
         ratios = {}
-        for field,title in {**CRITERIA,"false_alarm":"Bắt lỗi oan trên bài đã ổn"}.items():
+        for field,title in {**CRITERIA,"abstention":"Từ chối đúng / phiếu thiếu dữ liệu","false_alarm":"Bắt lỗi oan trên bài đã ổn"}.items():
             rated = group["rated"][field]
             ratios[title] = f"{group['passed'][field]}/{rated}" if rated else "—"
         overlaps = group["overlaps"]

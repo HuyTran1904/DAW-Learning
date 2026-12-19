@@ -36,7 +36,7 @@ def test_retry_and_adaptation(tmp_path: Path) -> None:
 def test_play_answer_and_review(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Luyện tai").run()
     next(r for r in app.radio if r.label == "Bạn nghe thấy gì?").set_value(CHOICES["Cao độ"][1])
     app.button[0].click().run()

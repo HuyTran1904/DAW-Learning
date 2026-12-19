@@ -40,6 +40,10 @@ class KeyEvent(NoteEvent):
 
 
 def midi_performances(data: bytes) -> dict[Voice, list[KeyEvent | PedalEvent]]:
+    return performance_map(data)[0]
+
+
+def performance_map(data: bytes) -> tuple[dict[Voice, list[KeyEvent | PedalEvent]], list[tuple[float, float]]]:
     """Keep CC64 in event order within its original track/channel."""
     if len(data) > 512 * 1024:
         raise ValueError("MIDI vượt 512 KiB. Xuất riêng track giai điệu cần so.")
@@ -63,6 +67,7 @@ def midi_performances(data: bytes) -> dict[Voice, list[KeyEvent | PedalEvent]]:
                 break
     # Tempo often lives on a conductor track. Integrate it across all voices.
     tempo = 500_000
+    changes: list[tuple[float, float]] = []
     previous = 0
     seconds = 0.
     voices: dict[Voice, list[KeyEvent | PedalEvent]] = {}
@@ -75,6 +80,7 @@ def midi_performances(data: bytes) -> dict[Voice, list[KeyEvent | PedalEvent]]:
             if message.tempo <= 0:
                 raise ValueError("Tempo MIDI không hợp lệ.")
             tempo = message.tempo
+            changes.append((seconds, 60_000_000 / tempo))
             continue
         voice = Voice(track_id, message.channel, names[track_id])
         if message.type == "control_change":
@@ -85,7 +91,7 @@ def midi_performances(data: bytes) -> dict[Voice, list[KeyEvent | PedalEvent]]:
         voices.setdefault(voice, []).append(KeyEvent(seconds, message.note, pressed, message.velocity))
     if not keyed:
         raise ValueError("Tệp MIDI chưa có nốt để so sánh.")
-    return {voice: rows for voice, rows in voices.items() if voice in keyed}
+    return {voice: rows for voice, rows in voices.items() if voice in keyed}, changes
 
 
 def midi_voices(data: bytes) -> dict[Voice, list[NoteEvent]]:

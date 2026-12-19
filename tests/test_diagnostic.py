@@ -20,7 +20,7 @@ def test_diagnostic_saves_and_resumes(tmp_path: Path) -> None:
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     def open_test() -> AppTest:
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         return app.sidebar.radio[0].set_value("Khảo sát kiến thức").run()
     app = open_test()
     check = CHECKS["keys"]

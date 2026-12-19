@@ -31,7 +31,7 @@ def test_matched_previews_and_spectrum():
 
 
 def test_reference_page(isolated_app: str):
-    app = AppTest.from_file(isolated_app).run()
+    app = AppTest.from_file(isolated_app, default_timeout=20).run()
     with patch("streamlit.file_uploader", side_effect=[BytesIO(tone(.2)), BytesIO(tone(.4))]):
         app.radio[0].set_value("So sánh tham chiếu").run()
     assert not app.exception and len(app.get("audio")) == 2

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from stat import S_ISREG
 
-from .audio import MAX_AUDIO_BYTES
+from .audio import MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB
 
 
 @dataclass(frozen=True)
@@ -38,8 +38,8 @@ def recent_exports(folder: Path, formats: list[str]) -> list[Export]:
 
 def read_export(item: Export) -> bytes:
     changed = "Tệp đã thay đổi. Chờ bản xuất ổn định rồi mở lại."
-    if not 0 < item.size <= MAX_AUDIO_BYTES:
-        raise ValueError("Chọn tệp có dữ liệu và tối đa 32 MiB.")
+    if not 0 < item.size <= MAX_UPLOAD_BYTES:
+        raise ValueError(f"Chọn tệp có dữ liệu và tối đa {MAX_UPLOAD_MIB} MiB.")
     if inspect_export(item.path) != item:
         raise ValueError(changed)
     with item.path.open("rb") as stream:

@@ -8,12 +8,12 @@ import streamlit as st
 from .curriculum import BY_ID
 from .curriculum_ui import knowledge_check
 from .first_session import load_session
-from .grading_library import citation, ensure_index, retrieve
+from .grading_library import citation, ensure_index
 from .history import database, projects, review_note, versions
 from .lesson_checks import LESSON_GUIDES
-from .lesson_search import lesson_matches
+from .goal_eval import respond
 from .lesson_resources import RESOURCES
-from .mentor import mentor_day, planned_practice, practice_for, saved_skill, source_skill
+from .mentor import mentor_day, planned_practice, practice_for, saved_skill
 from .reassessment import reassess
 from .planner import load_plan
 from .planner_ui import open_review, open_task
@@ -130,6 +130,11 @@ def daily_panel(path: Path) -> None:
     quick_log(path, today, plan, "mentor")
 
 
+def _clear_question() -> None:
+    st.session_state["goal-question"] = ""
+    st.session_state.pop("goal-context", None)
+
+
 def mentor_page(path: Path) -> None:
     st.title("Gia sư sản xuất nhạc")
     view = st.radio("Nội dung buổi học", ("Hỏi theo mục tiêu", "Luyện theo lịch hôm nay", "Xem lại bản xuất"), horizontal=True)
@@ -142,23 +147,48 @@ def mentor_page(path: Path) -> None:
     st.write("Hỏi về một thao tác sản xuất nhạc để tìm ghi chú có nguồn và bài thực hành liên quan.")
     profile = load_session(path)
     _, goal = load_plan(path, datetime.now(LOCAL_ZONE).date())
-    query = st.text_input("Bạn muốn luyện điều gì?", value=goal or profile.get("short", "") or profile.get("long", ""),
-                          max_chars=500, placeholder="Ví dụ · đặt kick và bass hay dịch nốt sau phách")
+    if "incoming-question" in st.session_state:
+        st.session_state["goal-question"] = st.session_state.pop("incoming-question")
+    if "goal-question" not in st.session_state:
+        st.session_state["goal-question"] = goal or profile.get("short", "") or profile.get("long", "")
+    query = st.text_input("Bạn muốn luyện điều gì?",
+                          key="goal-question", max_chars=500, placeholder="Ví dụ · đặt kick và bass hay dịch nốt sau phách")
     if not query.strip():
         st.caption("Bạn cũng có thể nhập mục tiêu tuần trong Lịch học ngày để dùng làm câu hỏi ban đầu.")
         return
-    matches = lesson_matches(query)
+    st.button("Xóa ngữ cảnh", on_click=_clear_question)
+    context = st.session_state.get("goal-context", "")
     try:
         with database(path) as conn:
             ensure_index(conn)
-            sources = retrieve(conn, query, limit=3)
+            response = respond(conn, query, context)
     except (OSError, ValueError, sqlite3.Error):
         st.warning("Chưa mở được chỉ mục tài liệu. Bạn vẫn có thể tìm bài trong giáo trình cục bộ.")
-        sources = []
-    if not sources and not matches:
+        response = respond(None, query, context)
+    action, skills, sources = response.action, response.lessons, response.notes
+    st.session_state["goal-context"] = action.intent if action else ""
+    if action:
+        st.write(action.answer)
+        if action.missing:
+            st.info(action.missing)
+        st.write(action.check)
+        for page, url in zip(action.pages, action.sources):
+            st.link_button(f"Image-Line · {page.replace('%20', ' ')}", url)
+        if st.button("Chưa giải quyết được", key="goal-retry"):
+            st.write(action.retry)
+        if action.intent == "tune_808":
+            from .studio_ui import open_target
+            from .studio_search import Target
+            st.button("Kiểm tông với stem 808", on_click=open_target,
+                      args=(Target("Bài chấm", "808", "Chấm bài sản xuất", "lowend"),))
+        if action.intent == "grade":
+            from .studio_ui import go_to
+            st.button("Mở Chấm bài sản xuất", on_click=go_to, args=("Chấm bài sản xuất",))
+        if not action.lesson:
+            return
+    if not skills:
         st.info("Chưa tìm thấy mục liên quan. Thử nêu tên thao tác như chỉnh EQ, voicing hoặc điệp khúc.")
         return
-    skills = list(dict.fromkeys(matches + [source_skill(source) for source in sources]))
     selected = st.selectbox("Chọn bài để áp dụng", skills, format_func=lambda key: BY_ID[key].title)
     lesson, guide, resource = BY_ID[selected], LESSON_GUIDES[selected], RESOURCES[selected]
     st.subheader(lesson.title)

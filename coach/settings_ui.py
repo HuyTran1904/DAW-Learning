@@ -8,7 +8,7 @@ import streamlit as st
 from .ui.components import render_item_card, render_page_header
 
 from .history import database
-from .first_pilot import FOLLOW_TEMPLATE, TEMPLATE, evaluate
+from .first_pilot import FOLLOW_TEMPLATE, EXTENDED_TEMPLATE, evaluate
 from .preferences import model_name, set_model
 from .restore import inventory
 from .tutor import LocalOllama
@@ -85,6 +85,9 @@ def settings_page(path: Path) -> None:
         pilot_panel()
     with st.expander("Đánh giá câu hỏi Analyzer"):
         question_panel(names or [])
+    with st.expander("Đánh giá gia sư trên 60 câu độc lập"):
+        if st.toggle("Mở bộ kiểm tra hành động đầu tiên", key="enable-holdout"):
+            independent_panel()
     with st.form("erase_library", clear_on_submit=True):
         st.caption("Thao tác này chỉ xóa thư viện đang mở. Các bản sao tải về và tệp before-restore vẫn còn trên máy.")
         text = st.text_input("Để xóa toàn bộ dữ liệu học tập local, nhập XÓA DỮ LIỆU")
@@ -100,12 +103,55 @@ def settings_page(path: Path) -> None:
                     st.success("Đã xóa dữ liệu học tập khỏi thư viện hiện tại.")
 
 
+def independent_panel() -> None:
+    from .goal_eval import HOLDOUT_HEADER, INTENTS, MANUAL_PAGES, evaluate as evaluate_actions
+    from .grading_library import index
+    from .retrieval_eval import source_catalog
+
+    st.caption("Dùng mã nhóm family riêng cho dev và test. Tập test cần 40 câu có đáp án, "
+               "10 câu cần hỏi lại và 10 câu ngoài phạm vi. Khóa SHA-256 trước khi chấm. "
+               "Câu hỏi chỉ được xử lý trên máy, không ghi vào thư viện.")
+    st.download_button("Tải CSV trống", (",".join(HOLDOUT_HEADER) + "\r\n").encode("utf-8-sig"),
+                       "nhan-gia-su.csv", "text/csv", on_click="ignore")
+    st.caption("Mã hành động · " + ", ".join(sorted(INTENTS)))
+    with closing(sqlite3.connect(":memory:")) as conn:
+        index(conn)
+        catalog = source_catalog(conn) + "".join(f"manual,{page}\r\n" for page in sorted(MANUAL_PAGES)).encode()
+        st.download_button("Tải danh mục ID và mục nguồn", catalog, "nguon-gia-su.csv",
+                           "text/csv", on_click="ignore")
+        digest = st.text_input("SHA-256 đã khóa", max_chars=64, key="holdout-digest").strip()
+        labels = st.file_uploader("CSV đã khóa · tối đa 128 KiB", type=["csv"], key="holdout-labels")
+        if not digest or labels is None:
+            return
+        if labels.getbuffer().nbytes > 128 * 1024:
+            st.error("Tệp vượt 128 KiB.")
+            return
+        try:
+            report = evaluate_actions(conn, labels.getvalue(), digest, independent=True)
+        except ValueError as exc:
+            st.error(str(exc))
+            return
+    names = {"action": "Hành động đầu tiên", "lesson": "Bài học đầu tiên", "clarify": "Hỏi lại",
+             "outside": "Ngoài phạm vi", "fts_first_lesson": "Bài theo nguồn FTS đầu tiên",
+             "source_top3": "Nguồn trong ba kết quả đầu"}
+    st.table([{"Tiêu chí": names[key], "Đúng / tổng": f"{hits}/{total}" if total else "Chưa đánh giá"}
+              for key, (hits, total) in report["counts"].items()])
+    for key, description in (("failed_lines", "hành động hoặc bài"), ("source_failed_lines", "nguồn")):
+        if report[key]:
+            st.warning(f"Đối chiếu {description} ở dòng " + ", ".join(map(str, report[key])))
+    st.info("Thử nghiệm · Cần người duyệt kiểm tra cách chia nhóm, nội dung trích dẫn, thao tác và mốc nghe.")
+    st.download_button("Tải báo cáo không kèm câu hỏi", json.dumps(report, indent=2).encode(),
+                       "ket-qua-gia-su.json", "application/json", on_click="ignore")
+
+
 def pilot_panel() -> None:
     st.caption("Mỗi dòng là một mã phiên ẩn danh. Dùng nhánh mau hoặc tu_xuat. "
                "Nhập 1 khi đã lưu nhận xét A/B, 0 khi dừng và ghi lý do. Ghi số phút và số lần trợ giúp tại bốn bước.")
     st.caption("Sau 48 giờ, cập nhật phiếu gốc hoặc dùng phiếu riêng. Trên phiếu gốc, để trống nếu chưa đánh giá, "
                "nhập 0 nếu không quay lại, 1 nếu quay lại và ghi 0–3 bước tự làm.")
-    st.download_button("Tải phiếu CSV trống", TEMPLATE, "buoi-dau.csv", "text/csv", on_click="ignore")
+    st.caption("Mẫu mới nhận giay_nghe_dau tính từ lúc bắt đầu và buoc_dung (bat_dau, tiep_tuc, san_pham, so_sanh). "
+               "Để trống nếu chưa quan sát được. Vẫn nhận mẫu cũ.")
+    st.download_button("Tải phiếu CSV trống", EXTENDED_TEMPLATE, "buoi-dau.csv", "text/csv", on_click="ignore")
     st.download_button("Tải phiếu theo dõi 48 giờ", FOLLOW_TEMPLATE, "sau-48h.csv", "text/csv", on_click="ignore")
     pilot = st.file_uploader("Phiếu quan sát CSV tối đa 1 MiB", type=["csv"], key="pilot-start")
     if pilot is None:

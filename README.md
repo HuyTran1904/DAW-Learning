@@ -4,6 +4,8 @@
 
 A local Windows practice tool for measuring DAW exports, listening back and choosing the next revision. Analyze WAV, FLAC and locally supported MP3. All learning workflows run without a paid API.
 
+[Hướng dẫn thử gia sư tiếng Việt, kiểm tông 808, WAV dài và pilot](docs/ACCURACY_CHECKS.md)
+
 ## Cài đặt và cập nhật trên Windows
 
 1. Cài Python 3.11 bản 64-bit kèm pip và Tcl/Tk. Giải nén dự án vào thư mục bạn có quyền ghi.
@@ -41,7 +43,7 @@ Open http://127.0.0.1:8501 and select a WAV or MP3. Read peak, RMS, LUFS and the
 
 1. Nhấp đúp **start-exports.cmd** và chọn một thư mục cục bộ dành riêng cho bản xuất. Chọn **Cancel** để thoát. Nếu Python thiếu Tcl/Tk, dùng **start.cmd** để tải tệp thủ công.
 2. Vào **Audio Analyzer** và xuất WAV từ FL Studio trực tiếp vào thư mục đã chọn. Khi chưa mở bản thu, danh sách tự cập nhật mỗi 4 giây và hiển thị tối đa 10 tệp mới nhất. Ứng dụng bỏ qua thư mục con và liên kết. FLAC và MP3 cũng dùng được nếu định dạng xuất hiện trên trang.
-3. Chờ FL Studio hoàn tất rồi nhấn **Mở**. Nút này xuất hiện sau hai lần quét thấy thông tin tệp ổn định. Tệp tối đa 32 MiB. Nếu quá trình xuất tạm dừng lâu, tệp có thể vẫn chưa hoàn chỉnh. Hãy kiểm tra thời lượng và nghe cuối bản thu.
+3. Chờ FL Studio hoàn tất rồi nhấn **Mở**. Nút này xuất hiện sau hai lần quét thấy thông tin tệp ổn định. Analyzer nhận tệp tối đa 96 MiB. Với WAV vượt 32 MiB hoặc 11,52 triệu mẫu gộp hai kênh, chọn đoạn trong bản dài tối đa 5 phút. Nếu quá trình xuất tạm dừng lâu, tệp có thể vẫn chưa hoàn chỉnh. Hãy kiểm tra thời lượng và nghe cuối bản thu.
 4. Nếu xuất lại cùng tên, bản đang nghe vẫn giữ nguyên. Nhấn **Đóng bản xuất** để quét lại và chọn phiên bản mới. Với tệp tải thủ công, xóa tệp khỏi ô tải lên để trở về danh sách.
 
 Ứng dụng chỉ đọc nội dung khi bạn chọn mở tệp. Thư mục áp dụng cho các phiên kết nối đến cùng máy chủ cục bộ. Dừng máy chủ bằng Ctrl+C và chạy lại để đổi thư mục. Lựa chọn này không được lưu vào SQLite.

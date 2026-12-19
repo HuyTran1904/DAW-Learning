@@ -9,6 +9,8 @@ from statistics import median
 STEPS = ("bat_dau", "tiep_tuc", "san_pham", "so_sanh")
 FIELDS = ("ma", "nhanh", "hoan_thanh", "phut", *STEPS, "sau_48h", "tu_lam", "ly_do_dung")
 TEMPLATE = (",".join(FIELDS)+"\r\n").encode("utf-8-sig")
+EXTENDED_FIELDS = (*FIELDS, "giay_nghe_dau", "buoc_dung")
+EXTENDED_TEMPLATE = (",".join(EXTENDED_FIELDS)+"\r\n").encode("utf-8-sig")
 FOLLOW_STEPS = ("tim_mixer", "doi_muc", "xuat_lai")
 FOLLOW_FIELDS = ("ma", "sau_48h", *FOLLOW_STEPS)
 FOLLOW_TEMPLATE = (",".join(FOLLOW_FIELDS)+"\r\n").encode("utf-8-sig")
@@ -40,7 +42,8 @@ def _read(data: bytes) -> dict[str, list[Row]]:
         raise ValueError("CSV vượt 1 MiB.")
     try:
         reader = csv.reader(StringIO(data.decode("utf-8-sig"), newline=""), strict=True)
-        if tuple(next(reader, [])) != FIELDS:
+        header = tuple(next(reader, []))
+        if header not in (FIELDS, EXTENDED_FIELDS):
             raise ValueError("Dùng đúng tiêu đề CSV trong mẫu.")
         groups: dict[str, list[Row]] = {key: [] for key in BRANCHES}
         seen = set()
@@ -48,9 +51,11 @@ def _read(data: bytes) -> dict[str, list[Row]]:
             if not values:
                 continue
             error = f"Kiểm tra dòng {reader.line_num}."
-            if len(values) != len(FIELDS):
+            if len(values) != len(header):
                 raise ValueError(error + " Số cột không đúng.")
-            row = dict(zip(FIELDS, (value.strip() for value in values)))
+            row = dict(zip(header, (value.strip() for value in values)))
+            if row.get("buoc_dung") and (row["buoc_dung"] not in STEPS or row["hoan_thanh"] != "0"):
+                raise ValueError(error + " Bước dừng không hợp lệ.")
             code = row["ma"].casefold()
             if not code or code in seen:
                 raise ValueError(error + " Mã phiên trống hoặc trùng.")
@@ -61,6 +66,10 @@ def _read(data: bytes) -> dict[str, list[Row]]:
                 raise ValueError(error + " Cần lý do dừng.")
             try:
                 minutes = float(row["phut"])
+                if row.get("giay_nghe_dau"):
+                    seconds = float(row["giay_nghe_dau"])
+                    if not isfinite(seconds) or not 0 <= seconds <= minutes*60:
+                        raise ValueError
                 if not isfinite(minutes) or minutes <= 0 or any(not 0 <= int(row[k]) <= 2**31-1 for k in STEPS):
                     raise ValueError
             except ValueError as exc:
@@ -121,11 +130,14 @@ def evaluate(data: bytes, follow_up: bytes | None = None) -> PilotReport:
             continue
         finished = [float(row["phut"]) for row in rows if row["hoan_thanh"] == "1"]
         follow = [int(row["tu_lam"]) for row in rows if row["sau_48h"] == "1"]
+        times = [float(r["giay_nghe_dau"]) for r in rows if r.get("giay_nghe_dau")]
+        independent = sum(r["hoan_thanh"] == "1" and all(int(r[k]) == 0 for k in STEPS) for r in rows)
         reached = sum(bool(row["sau_48h"]) for row in rows)
         observed = [r for r in rows if r["sau_48h"] == "1" and FOLLOW_STEPS[0] in r]
         for key, label in STAGES.items():
             helped = [r for r in rows if int(r[key]) > 0]
             stages.append({"Nhánh": BRANCHES[branch], "Bước": label, "Phiên cần giúp": len(helped),
+                           "Dừng ở bước này": sum(r.get("buoc_dung") == key for r in rows),
                            "Tổng lượt giúp": sum(int(r[key]) for r in helped),
                            "Phiên cần giúp nhiều lần": sum(int(r[key]) > 1 for r in helped)})
         for key, label in FOLLOW_NAMES.items():
@@ -136,6 +148,11 @@ def evaluate(data: bytes, follow_up: bytes | None = None) -> PilotReport:
             "Nhánh": BRANCHES[branch],
             "Bắt đầu": len(rows), "Hoàn thành": len(finished),
             "Dừng": len(rows)-len(finished),
+            "Dừng chưa rõ bước": sum(r["hoan_thanh"] == "0" and not r.get("buoc_dung") for r in rows),
+            "Tự hoàn thành không trợ giúp": independent,
+            "Tự hoàn thành trên số bắt đầu": f"{independent}/{len(rows)}",
+            "Có mốc nghe đầu": len(times),
+            "Trung vị giây đến lần nghe đầu": _median(times) if times else None,
             "Hoàn thành (%)": round(100*len(finished)/len(rows), 1),
             "Trung vị phút hoàn thành": _median(finished) if finished else None,
             "Có kết quả liên hệ 48h": reached,

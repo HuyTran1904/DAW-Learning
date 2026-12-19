@@ -5,6 +5,7 @@ import sqlite3
 from textwrap import wrap
 
 import streamlit as st
+from .ab_player import lesson_audio_uri
 from .ui.components import card_grid, render_badges, render_item_card, render_page_header, render_task_card
 
 from .curriculum import BY_ID, SKILLS, Skill, next_skills
@@ -65,7 +66,7 @@ def knowledge_check(path: Path, skill: Skill, *, in_schedule: bool = False) -> N
         if check.demo in STEREO_DEMOS and st.toggle("Gộp mono để nghe thử", key=f"mono-{skill.id}"):
             preview = lesson_demo(check.demo, mono=True)
             st.caption("Đang nghe trung bình hai kênh. WAV tải về vẫn là stereo.")
-        st.audio(preview, format="audio/wav")
+        st.audio(lesson_audio_uri(preview), format="audio/wav")
         st.download_button("Tải WAV để thử trong Analyzer hoặc FL Studio", demo,
                            f"{skill.id}-AB.wav", "audio/wav")
         if check.demo in MASTER_GUIDES or skill.id == "mastering":
@@ -156,6 +157,7 @@ def skill_graph(selected: str, progress: dict[str, LessonProgress]) -> None:
 
 
 def practice_form(path: Path, skill: Skill, progress: dict[str, LessonProgress]) -> None:
+    st.caption("Lưu checklist và ghi chú trước khi chuyển bài để có thể học tiếp.")
     saved = progress.get(skill.id, LessonProgress())
     with st.form(f"practice_{skill.id}"):
         st.markdown("**Nhật ký thực hành**")
@@ -194,8 +196,11 @@ def curriculum_page(path: Path) -> None:
         st.caption("Mở một bài được gợi ý ở trên. Mũi tên dẫn từ bài nên học trước tới bài sử dụng kiến thức đó. Viền đậm đánh dấu bài đang xem.")
         selected = st.selectbox("Khám phá kỹ năng", list(BY_ID), format_func=lambda key: BY_ID[key].title,
                                 key="selected_skill")
-        st.html('<p class="graph-scroll-note">Cuộn ngang trong sơ đồ để xem các nhánh.</p>')
-        graph = st.container()
+        with st.expander(f"Toàn bộ {len(BY_ID)} bài · sơ đồ"):
+            st.caption("Gõ tên trong ô Khám phá kỹ năng để tìm bài. Cuộn ngang bên trong sơ đồ.")
+            zoom = st.slider("Phóng to sơ đồ (%)", 100, 250, 100, 25)
+            st.html(f"<style>.st-key-item-card-skill-graph [data-testid=stGraphVizChart] svg {{ min-width:{zoom*10}px }}</style>")
+            graph = st.container()
     current = BY_ID[selected]
     with render_item_card("selected-skill"):
         render_badges((current.level, "violet"))
@@ -252,7 +257,7 @@ def curriculum_page(path: Path) -> None:
     with after, render_item_card("skill-after", "Bài dùng kỹ năng này"):
         successors = next_skills(selected)
         if successors:
-            links(successors)
+            links(successors[:3])
         else:
             st.write("Đây là bài cuối trong lộ trình hiện tại.")
     if courses is None:

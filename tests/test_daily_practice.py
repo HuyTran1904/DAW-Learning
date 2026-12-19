@@ -52,7 +52,7 @@ def test_dashboard_and_planner_allocate_same_review(tmp_path: Path) -> None:
     record(path, "Tiết tấu", 0, 0, 1, 0)
     with database(path) as conn:
         conn.execute("UPDATE ear_attempts SET saved=?", ((today-timedelta(days=3)).isoformat()+" 00:00:00",))
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     for name in ("Tổng quan", "Lịch học ngày"):
         app.sidebar.radio[0].set_value(name).run()
         assert not app.exception

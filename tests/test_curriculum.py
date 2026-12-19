@@ -17,7 +17,7 @@ def test_catalog_has_unique_ids_and_reachable_prerequisites():
 def test_navigate_branches_and_prerequisites(tmp_path):
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Cây kỹ năng").run()
     assert app.subheader[0].value == "Đường đi tín hiệu"
     assert app.button(key="priority_signal_flow")

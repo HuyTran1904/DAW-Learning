@@ -11,11 +11,17 @@ CHART_STYLE = {"background":"transparent","config":{"axis":{"gridColor":"rgba(25
                "labelFont":"JetBrains Mono, monospace","labelColor":"#94A3B8"},
                "view":{"stroke":None}}}
 GROUPS = {
-    "Studio & phân tích": ["Audio Analyzer","Phân tích stem","So sánh tham chiếu","Gia sư sản xuất nhạc"],
-    "Lộ trình học tập": ["Buổi học đầu tiên","Khảo sát kiến thức","Luyện tai","Tổng quan","Lịch học ngày","Giáo trình của tôi","Bài tập và tiến độ","Cây kỹ năng"],
-    "Sản xuất & đánh giá": ["Chấm bài sản xuất","Duyệt nhận xét","Tổng kết tuần","Tổng kết tháng","Lịch sử dự án","Portfolio"],
-    "Hệ thống": ["Dữ liệu và quyền riêng tư"],
+    "Hôm nay": ["Tổng quan", "Buổi học đầu tiên", "Lịch học ngày", "Gia sư sản xuất nhạc"],
+    "Học & luyện tai": ["Cây kỹ năng", "Giáo trình của tôi", "Luyện tai", "Khảo sát kiến thức", "Bài tập và tiến độ"],
+    "Phân tích & chấm bài": ["Audio Analyzer", "Chấm bài sản xuất", "Phân tích stem", "So sánh tham chiếu"],
+    "Dự án": ["Lịch sử dự án", "Portfolio", "Tổng kết tuần", "Tổng kết tháng"],
+    "Cài đặt": ["Dữ liệu và quyền riêng tư", "Duyệt nhận xét"],
 }
+ICONS = ("◷", "♫", "≋", "▤", "⚙")
+
+
+def go_to(page: str) -> None:
+    st.session_state["page"] = page
 
 
 def studio_style() -> None:
@@ -58,7 +64,18 @@ def navigation(path: Path) -> str:
                     st.caption("Hiện tối đa 12 mục. Gõ thêm từ để thu hẹp.")
             else:
                 st.caption("Chưa có kết quả. Thử một phần tên bài hoặc dự án.")
-        return st.radio("Không gian luyện tập", pages, key="page")
+        with st.expander("Chuyển nhanh bằng phím mũi tên"):
+            page = st.radio("Không gian luyện tập", pages, index=pages.index("Audio Analyzer"), key="page")
+        if not query.strip():
+            for icon, (group, destinations) in zip(ICONS, GROUPS.items(), strict=True):
+                st.subheader(f"{icon}  {group}", anchor=False)
+                for destination in destinations:
+                    if destination == "Duyệt nhận xét":
+                        st.caption("Nâng cao · dành cho người duyệt")
+                    st.button(destination, key="studio-page-"+destination, use_container_width=True,
+                              type="primary" if destination == page else "tertiary",
+                              on_click=go_to, args=(destination,))
+        return page
 
 
 def tags(values: list[str]) -> str:

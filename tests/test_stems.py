@@ -30,7 +30,7 @@ def test_overlap_and_relative_levels():
 
 
 def test_stems_screen(isolated_app: str):
-    app = AppTest.from_file(isolated_app).run()
+    app = AppTest.from_file(isolated_app, default_timeout=20).run()
     files = [recording("bass.wav", 100), recording("keys.wav", 150)]
     with patch("streamlit.file_uploader", return_value=files):
         app.radio[0].set_value("Phân tích stem").run()

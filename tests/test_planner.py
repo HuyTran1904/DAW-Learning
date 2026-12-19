@@ -37,7 +37,7 @@ def test_planner_reopens_saved_day(tmp_path):
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     def open_day():
-        app = AppTest.from_file(str(entry)).run()
+        app = AppTest.from_file(str(entry), default_timeout=20).run()
         app.radio[0].set_value("Lịch học ngày").run()
         return app
     app = open_day()
@@ -62,7 +62,7 @@ def test_selected_day_changes_priority_before_and_after_deadline(tmp_path):
     with database(path) as conn:
         conn.execute("""INSERT INTO versions(project,version,metrics)
                         VALUES('Solo','V1','{"Sample peak (dBFS)":null}')""")
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.radio[0].set_value("Lịch học ngày").run()
     for day, expected, first_reason in [
         (date(2027, 2, 2), "Còn 8 ngày", "Solo"),

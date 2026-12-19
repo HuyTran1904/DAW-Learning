@@ -1,6 +1,6 @@
 [server]
 address = "127.0.0.1"
-maxUploadSize = 32
+maxUploadSize = 96
 [browser]
 gatherUsageStats = false
 [theme]

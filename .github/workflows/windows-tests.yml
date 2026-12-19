@@ -1,6 +1,9 @@
 name: Windows acceptance
 
 on:
+  push:
+    branches:
+      - validation/accuracy-ux
   pull_request:
   workflow_dispatch:
 
@@ -27,12 +30,21 @@ jobs:
         run: .\.venv\Scripts\python.exe -m pytest -q
       - name: Verify playback and blind comparisons
         run: .\.venv\Scripts\python.exe tests/browser_abx.py
+      - name: Verify Vietnamese first actions on a blank profile
+        run: .\.venv\Scripts\python.exe tests/browser_abx.py --questions
+      - name: Verify responsive layouts and keyboard playback
+        run: .\.venv\Scripts\python.exe tests/browser_abx.py --capture after
+      - name: Verify long WAV playback and restore
+        run: .\.venv\Scripts\python.exe tests/browser_abx.py --long
+      - name: Verify keyboard navigation and audio at 200% browser zoom
+        run: .\.venv\Scripts\python.exe tests/browser_abx.py --zoom
       - name: Verify weekly practice and pilot forms
         run: .\.venv\Scripts\python.exe tests/browser_abx.py --weekly
       - name: Verify Studio and restore in an isolated library
         run: .\.venv\Scripts\python.exe tests/browser_abx.py --full
       - name: Download locked binaries
-        run: .\.venv\Scripts\python.exe -m pip download --only-binary=:all: -r requirements-win311.lock -d .local-grading/rc-wheels
+        run: |
+          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: -r requirements-win311.lock -d .local-grading/rc-wheels
       - name: Build Windows kit
         run: .\.venv\Scripts\python.exe release_windows.py
       - name: Verify checksum and offline installation

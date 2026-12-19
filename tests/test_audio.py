@@ -80,7 +80,7 @@ def test_mp3_upload_and_measurements(isolated_app: str):
 
 def test_wav_only_uploader_without_mp3_codec(isolated_app: str):
     with patch("coach.audio.supports_mp3", return_value=False), patch("streamlit.file_uploader", return_value=None) as uploader:
-        app = AppTest.from_file(isolated_app).run()
+        app = AppTest.from_file(isolated_app, default_timeout=20).run()
     assert not app.exception
     assert uploader.call_args.kwargs["type"] == ["wav", "flac"]
 

@@ -224,3 +224,14 @@ def test_reopen_restored_pair_with_missing_or_wrong_audio(tmp_path: Path) -> Non
     with patch("streamlit.file_uploader",side_effect=[BytesIO(a),BytesIO(b)]):
         app.run()
         assert app.get("iframe") and not app.exception
+
+
+def test_independent_abstentions_distinct_from_unreviewed(tmp_path: Path) -> None:
+    with database(tmp_path/"pilot.db") as conn:
+        case = next(row for row in examples(conn) if row["grade"]["confidence"].startswith("Chưa đủ"))
+        assert pilot_report(conn, [case])[0][0]["Từ chối đúng / phiếu thiếu dữ liệu"] == "—"
+        note = dict(NOTE, label=LABELS[3], window_s=None)
+        submit(conn, case, "p1", note, None, 0)
+        submit(conn, case, "p1", note, AUDIT, 1)
+        totals, _ = pilot_report(conn, [case])
+        assert totals[0]["Từ chối đúng / phiếu thiếu dữ liệu"] == "1/1"

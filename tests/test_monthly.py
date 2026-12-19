@@ -37,7 +37,7 @@ def test_monthly_report_navigation(tmp_path: Path) -> None:
     path = tmp_path / "practice.sqlite3"
     day = date(2026, 12, 31)
     record_day(path, day, 35, "Sửa gain")
-    app = AppTest.from_file(str(entry)).run()
+    app = AppTest.from_file(str(entry), default_timeout=20).run()
     app.sidebar.radio[0].set_value("Tổng quan").run()
     next(b for b in app.button if b.label == "Xem tổng kết tháng").click().run()
     app.date_input[0].set_value(day).run()

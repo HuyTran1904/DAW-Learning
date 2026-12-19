@@ -10,7 +10,14 @@ import soundfile as sf
 from scipy.signal import welch
 
 
-MAX_AUDIO_BYTES = 32 * 1024**2
+MAX_DIRECT_MIB = 32
+MAX_AUDIO_BYTES = MAX_DIRECT_MIB * 1024**2
+MAX_UPLOAD_MIB = 96
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MIB * 1024**2
+MAX_SAMPLES = 11_520_000
+MAX_SOURCE_SECONDS = 300
+DIRECT_LIMIT = (f"{MAX_DIRECT_MIB} MiB và {MAX_SAMPLES/1e6:g} triệu mẫu gộp kênh. "
+                "Với bản dài hơn, chọn đoạn trong Audio Analyzer.").replace(".", ",", 1)
 _EDGES = (20, 60, 250, 500, 2000, 4000, 6000, 20000)
 BAND_LIMITS = {f"{low}–{high} Hz": (low, high) for low, high in zip(_EDGES, _EDGES[1:])}
 
@@ -29,6 +36,9 @@ class Report:
     bands: dict[str, float | None]
     container: str = "WAV"
     peak_location: tuple[int, int] | None = None
+
+    source_start: float = 0.0
+    source_duration: float | None = None
 
     @property
     def mime_type(self) -> str:
@@ -67,29 +77,70 @@ def validate_wave_stream(stream: BinaryIO) -> None:
         offset = stop + size % 2
 
 
-def analyze(data: bytes) -> Report:
-    if len(data) > MAX_AUDIO_BYTES:
-        raise ValueError("Tệp vượt giới hạn 32 MiB.")
+@dataclass(frozen=True)
+class AudioInfo:
+    frames: int
+    rate: int
+    channels: int
+    container: str
+    subtype: str
+    needs_selection: bool
+
+    @property
+    def seconds(self) -> float:
+        return self.frames/self.rate
+
+
+def inspect_audio(data: bytes) -> AudioInfo:
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ValueError(f"Tệp vượt giới hạn {MAX_UPLOAD_MIB} MiB.")
     try:
         with sf.SoundFile(BytesIO(data)) as source:
-            rate, subtype = source.samplerate, source.subtype
-            container = source.format
-            is_mp3 = source.format == "MP3" and subtype == "MPEG_LAYER_III"
-            if source.format not in {"WAV", "WAVEX", "FLAC"} and not is_mp3:
+            if source.format not in {"WAV", "WAVEX", "FLAC"} and not (
+                    source.format == "MP3" and source.subtype == "MPEG_LAYER_III"):
                 raise ValueError("Định dạng âm thanh không được hỗ trợ.")
             if source.channels not in (1, 2):
                 raise ValueError("Hãy chọn bản thu mono hoặc stereo.")
-            if not 8000 <= rate <= 192000 or not 0 < source.frames * source.channels <= 10_000_000:
-                raise ValueError("Tệp cần có ít nhất một khung mẫu, tần số lấy mẫu 8–192 kHz và tối đa 10 triệu mẫu gộp các kênh.")
-            if container in {"WAV", "WAVEX"}:
+            if not 8000 <= source.samplerate <= 192000 or source.frames <= 0:
+                raise ValueError("Tệp cần có ít nhất một khung mẫu, tần số lấy mẫu 8–192 kHz.")
+            if source.format in {"WAV", "WAVEX"}:
                 validate_wave_stream(BytesIO(data))
-            expected_frames = source.frames
-            samples = source.read(expected_frames, dtype="float64", always_2d=True)
-            if len(samples) != expected_frames:
-                raise ValueError("Tệp âm thanh bị thiếu dữ liệu.")
-    except sf.LibsndfileError as exc:
+            needs = source.frames * source.channels > MAX_SAMPLES or len(data) > MAX_AUDIO_BYTES
+            if needs and (source.frames > source.samplerate*MAX_SOURCE_SECONDS or
+                          source.format not in {"WAV", "WAVEX"}):
+                raise ValueError("Xuất WAV tối đa 5 phút hoặc chia đoạn ngắn hơn trong DAW.")
+            return AudioInfo(source.frames, source.samplerate, source.channels, source.format, source.subtype, needs)
+    except (sf.LibsndfileError, RuntimeError) as exc:
         raise ValueError("Không giải mã được tệp âm thanh.") from exc
-    return _measure(samples, rate, subtype, container)
+
+
+def analyze(data: bytes, *, start: float = 0., duration: float | None = None) -> Report:
+    info = inspect_audio(data)
+    if duration is None:
+        if info.needs_selection or start != 0:
+            raise ValueError("Phân tích trực tiếp tối đa " + DIRECT_LIMIT)
+        first, stop = 0, info.frames
+    else:
+        if not (0 <= start and 0.5 <= duration and start + duration <= info.seconds + 1e-10):
+            raise ValueError("Chọn đoạn từ 0,5 giây nằm trọn trong tệp.")
+        first, stop = round(start * info.rate), round((start + duration) * info.rate)
+    if (stop-first)*info.channels > MAX_SAMPLES:
+        raise ValueError("Hãy chọn đoạn ngắn hơn. " + DIRECT_LIMIT)
+    samples = np.empty((stop-first, info.channels), dtype=np.float64)
+    try:
+        with sf.SoundFile(BytesIO(data)) as source:
+            if first and source.seek(first) != first:
+                raise ValueError("Không thể đến đúng mốc đã chọn.")
+            for pos in range(0, len(samples), 65536):
+                block = samples[pos:pos+65536]
+                if len(source.read(out=block)) != len(block):
+                    raise ValueError("Tệp âm thanh bị thiếu dữ liệu.")
+    except RuntimeError as exc:
+        raise ValueError("Không giải mã được đoạn âm thanh.") from exc
+    result = _measure(samples, info.rate, info.subtype, info.container)
+    if first or stop != info.frames:
+        result.source_start, result.source_duration = first/info.rate, info.seconds
+    return result
 
 
 def excerpt(report: Report, start: float, duration: float) -> Report:
@@ -100,7 +151,24 @@ def excerpt(report: Report, start: float, duration: float) -> Report:
     stop = round((start + duration) * report.rate)
     if first == 0 and stop == len(report.samples):
         return report
-    return _measure(report.samples[first:stop], report.rate, report.subtype, report.container)
+    result = _measure(report.samples[first:stop], report.rate, report.subtype, report.container)
+    result.source_start = report.source_start + first/report.rate
+    result.source_duration = report.source_duration or len(report.samples)/report.rate
+    return result
+
+
+def _spectrum(samples: np.ndarray, rate: int) -> tuple[np.ndarray, np.ndarray]:
+    """Batch overlapping Welch windows without changing the hop or dropping a boundary."""
+    width = min(4096, len(samples))
+    hop = width - width//2
+    count = 1 + (len(samples)-width)//hop
+    total = np.zeros(width//2 + 1)
+    for first in range(0, count, 64):
+        windows = min(64, count-first)
+        block = samples[first*hop:(first+windows-1)*hop+width]
+        frequencies, density = welch(block, fs=rate, axis=0, nperseg=width, detrend=False, window="hann")
+        total += density.mean(axis=1)*windows
+    return frequencies, total/count
 
 
 def _measure(samples: np.ndarray, rate: int, subtype: str, container: str) -> Report:
@@ -123,9 +191,7 @@ def _measure(samples: np.ndarray, rate: int, subtype: str, container: str) -> Re
             level = pyloudnorm.Meter(rate).integrated_loudness(samples)
         if np.isfinite(level):
             lufs = float(level)
-    frequencies, density = welch(samples, fs=rate, axis=0, nperseg=min(4096, len(samples)),
-                                 detrend=False, window="hann")
-    power = density.mean(axis=1)
+    frequencies, power = _spectrum(samples, rate)
     total = power.sum()
     bands = {}
     for band, (low, high) in BAND_LIMITS.items():
