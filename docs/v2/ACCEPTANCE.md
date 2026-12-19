@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7f · sau 94cc74d
+
+30 pytest liên quan đến API, kế hoạch, lịch, bàn giao, tìm kiếm và workspace đạt (.local-grading/portfolio-python.log). Build đạt. Hai ca Edge -- projects ban đầu chọn trùng đoạn mô tả và nút. Dùng vai trò button, chạy lại 2/2 đạt. Nhập đề cương CSV, mở đúng pulse, tạo và tải lại Portfolio, lập phiếu JSON từ WAV tổng hợp và kiểm tra khớp tệp tại 1366 và 390 (.local-grading/projects.log). Chưa kiểm tra xóa và liên kết toàn bộ lịch sử.
+
 ## P7e · sau c14bc14
 
 17 pytest test_classroom và test_weekly_goals đạt. Build và hai ca Edge -- calendar đạt, 1366 và 390 px. Ghi 30 phút kèm ghi chú, đổi mục tiêu và chỉ tiêu 90 phút, tải lại vẫn hiện 30/90, xuất CSV 8 tuần. Xem .local-grading/calendar.log và calendar-390.png. Chưa đối chiếu đầy đủ màn tổng kết tháng.

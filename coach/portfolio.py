@@ -40,7 +40,12 @@ def catalog(path: Path) -> dict[str, Profile | None]:
         return dict(sorted(entries.items()))
 
 
-def save_profile(path: Path, project: str, profile: Profile) -> None:
+class StaleProfile(ValueError):
+    """Another editor updated this portfolio."""
+
+
+def save_profile(path: Path, project: str, profile: Profile, *,
+                 expected: Profile | None = None, require_match: bool = False) -> None:
     project = project.strip()
     if not 1 <= len(project) <= 100:
         raise ValueError("Tên dự án cần có từ 1 đến 100 ký tự.")
@@ -53,6 +58,12 @@ def save_profile(path: Path, project: str, profile: Profile) -> None:
         raise ValueError("Mỗi trường tối đa 4.000 ký tự.")
     with database(path) as conn:
         _schema(conn)
+        if require_match:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("""SELECT kind,status,genre,bpm,musical_key,objective,refs,files,reflection
+                                  FROM portfolio WHERE project=?""", (project,)).fetchone()
+            if (Profile(*row) if row else None) != expected:
+                raise StaleProfile
         conn.execute("INSERT OR REPLACE INTO portfolio VALUES(?,?,?,?,?,?,?,?,?,?)", (project, *values.values()))
 
 

@@ -42,6 +42,11 @@ export type Calendar = {
   reviews: Array<string>;
   free: number;
 };
+export type Catalog = {
+  kinds: Array<string>;
+  statuses: Array<string>;
+  items: Array<Entry>;
+};
 export type Check = {
   state: State;
   attempt_id: string;
@@ -101,6 +106,10 @@ export type Draft = {
   revision: number;
   score: Score;
   step: number;
+};
+export type Entry = {
+  project: string;
+  profile: Profile | null;
 };
 export type Exercise = {
   draft: Draft;
@@ -220,6 +229,17 @@ export type Plan = {
   vocal: number;
   goal: string;
 };
+export type Profile = {
+  kind: string;
+  status: string;
+  genre: string;
+  bpm: number | null;
+  musical_key: string;
+  objective: string;
+  references: string;
+  files: string;
+  reflection: string;
+};
 export type Project = {
   style: "R&B" | "Trap";
   patterns: Array<Part>;
@@ -239,6 +259,10 @@ export type Question = {
   past: Array<Past>;
   explanation: string;
   suggested: Array<string>;
+};
+export type Receipt = {
+  document: string;
+  differences: Array<string>;
 };
 export type Response = {
   choice: string;
@@ -295,6 +319,12 @@ export type Summary = {
   review: string | null;
   days: number;
 };
+export type Syllabus = {
+  lesson: string;
+  skill: string;
+  resource: string;
+  due: string;
+};
 export type Target = {
   minutes: number;
   active: number;
@@ -315,6 +345,11 @@ export type Trial = {
   actual: Array<"A" | "B">;
   choices: Array<"A" | "B">;
   metric: "rms" | "crest" | "bass" | "side";
+};
+export type Update = {
+  project: string;
+  profile: Profile;
+  expected: Profile | null;
 };
 export type Version = {
   id: number;

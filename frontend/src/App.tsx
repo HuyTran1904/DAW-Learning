@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
-import {Calendar} from "./Calendar"
+import { Calendar } from "./Calendar";
+import { Course, Portfolio } from "./Projects";
 import { Analyzer, History } from "./Analyzer";
 import { Compare } from "./Compare";
 import { Profile } from "./Profile";
@@ -182,7 +183,9 @@ export function App({ store, label }: { store: Store; label: string }) {
                 )}
                 <Journal data={data} refresh={reload} />
                 <h3>Góc tự luyện</h3>
-                <Link to="/progress/calendar" className="row">Lịch học ngày và tuần <ChevronRight/></Link>
+                <Link to="/progress/calendar" className="row">
+                  Lịch học ngày và tuần <ChevronRight />
+                </Link>
                 <History latest />
                 <Link className="row" to="/learn">
                   <Map />
@@ -246,7 +249,9 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Tiến độ</h1>
-                <Link to="/progress/calendar" className="row">Lịch học và tổng kết tháng <ChevronRight/></Link>
+                <Link to="/progress/calendar" className="row">
+                  Lịch học và tổng kết tháng <ChevronRight />
+                </Link>
                 <Journal data={data} refresh={reload} />
                 <section>
                   <b>THỰC HÀNH CÓ KIỂM TRA</b>
@@ -327,7 +332,15 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/practice/bass"
             element={<Roll key="bass" kind="bass" refresh={reload} />}
           />
-          <Route path="/progress/calendar" element={<Calendar refresh={reload}/>}/>
+          <Route
+            path="/progress/calendar"
+            element={<Calendar refresh={reload} />}
+          />
+          <Route
+            path="/learn/course"
+            element={<Course lessons={data.lessons} refresh={reload} />}
+          />
+          <Route path="/studio/portfolio" element={<Portfolio />} />
         </Routes>
       </main>
     </>

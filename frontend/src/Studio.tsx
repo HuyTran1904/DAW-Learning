@@ -47,6 +47,7 @@ export function Studio({ refresh }: { refresh: () => void }) {
       </div>
       <Link to="/studio/compare">Đối chiếu A/B và ABX</Link>
       <Link to="/studio/stems">Phân tích stem</Link>
+      <Link to="/studio/portfolio">Portfolio và bàn giao</Link>
       <h1>Thực hành DAW</h1>
       <small>
         Mô phỏng để học · Không đọc hoặc ghi FLP. Mẫu chỉ là yêu cầu của bài.

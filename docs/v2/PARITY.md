@@ -10,7 +10,7 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 |Lịch học ngày|/progress/calendar|gợi ý, quỹ ngày, thiết lập lịch|soát đề xuất và ôn|Đang làm|weekly|calendar|
 |Gia sư sản xuất nhạc|/learn/tutor|—|hỏi đáp, nguồn, mô hình cục bộ|Chưa làm|full|—|
 |Cây kỹ năng|/learn/:id|tiên quyết, checklist, ghi chú, mẫu, ôn|quản lý minh chứng, tài nguyên|Đang làm|capture|curriculum|
-|Giáo trình của tôi|/learn/course|—|nhập CSV, đề cương, mở bài|Chưa làm|capture|—|
+|Giáo trình của tôi|/learn/course|nhập CSV, đề cương, mở bài|xóa và quản lý đề cương|Đang làm|capture|projects|
 |Luyện tai|/practice/ear|âm thanh, đáp án, lịch sử|nhại, thu âm, xen kẽ đầy đủ|Đang làm|full|practice|
 |Khảo sát kiến thức|/learn/check|câu hỏi và bài nền|đối chiếu đủ 8 lĩnh vực qua UI|Đang làm|full|practice|
 |Bài tập và tiến độ|/practice|beat, hợp âm, MIDI, mở lại|bàn phím thật, xuất stem, toàn bộ bài cũ|Đang làm|full|roll, studio|
@@ -19,7 +19,7 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 |Phân tích stem|/studio/stems|tệp, đo từng bè, cảnh báo|phát đồng bộ, A/B lặp|Đang làm|full|practice|
 |So sánh tham chiếu|/studio/compare|A/B, ABX, cân mức, CSV|phổ, mốc gợi ý, ghi chú|Đang làm|full|compare|
 |Lịch sử dự án|/studio/history|phiên bản, chênh lệch|mốc, ghi chú, xuất|Đang làm|full|analyzer|
-|Portfolio|/studio/portfolio|—|hồ sơ, xuất phiếu|Chưa làm|full|—|
+|Portfolio|/studio/portfolio|hồ sơ, xuất và kiểm tra phiếu|xóa hồ sơ, lịch sử, bộ mẫu|Đang làm|full|projects|
 |Tổng kết tuần|/progress/calendar|phút theo bài, mục tiêu, ghi chú ngày, CSV|phân bổ và đối chiếu tuần|Đang làm|weekly|journey, calendar|
 |Tổng kết tháng|/progress/calendar|lịch và số phút|tổng hợp, so sánh tháng|Đang làm|full|calendar|
 |Dữ liệu và quyền riêng tư|/profile|snapshot, restore riêng|pilot, cấu hình và kiểm tra mô hình hiện có|Đang làm|full|profile|

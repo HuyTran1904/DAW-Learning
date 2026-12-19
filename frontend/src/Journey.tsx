@@ -75,6 +75,7 @@ export function Journey({ data, refresh }: Props) {
     <>
       <h1>Hành trình của tôi</h1>
       <Link to="/learn/check">Khảo sát kiến thức →</Link>
+      <Link to="/learn/course">Giáo trình của tôi →</Link>
       <label>
         Mục tiêu học
         <select

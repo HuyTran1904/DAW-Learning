@@ -16,13 +16,11 @@ for (const width of [1366, 390])
     await page.getByText("Xác nhận tạo bản phục hồi riêng").click();
     await expect(page.getByText("Đã tạo thư viện riêng.")).toBeVisible();
     await expect(page.locator("code")).toContainText(/--copy [0-9a-f]{32}/);
-    await page
-      .getByLabel("Kiểm tra bản sao")
-      .setInputFiles({
-        name: "bad.sqlite3",
-        mimeType: "application/vnd.sqlite3",
-        buffer: Buffer.from("corrupt"),
-      });
+    await page.getByLabel("Kiểm tra bản sao").setInputFiles({
+      name: "bad.sqlite3",
+      mimeType: "application/vnd.sqlite3",
+      buffer: Buffer.from("corrupt"),
+    });
     await expect(page.getByText(/Không thể xử lý/)).toBeVisible();
     await page.goto(server.url + "/today");
     await expect(page.getByText(/10 XP/)).toBeVisible();

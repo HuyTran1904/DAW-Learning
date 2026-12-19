@@ -21,6 +21,8 @@ from . import classroom as service
 from . import lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from . import calendar
+from . import projects
+from coach import course
 from coach.progress import ProgressConflict
 
 
@@ -56,6 +58,10 @@ def create_app(path: Path) -> FastAPI:
                 limit=2*MAX_UPLOAD_BYTES
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
+            if request.url.path=="/api/v1/delivery":
+                limit=32*1024**2+65536
+            if request.url.path=="/api/v1/course":
+                limit=4*1024**2
             if not size.isdecimal() or len(size)>9 or int(size)>limit:
                 return error(413, "size")
         response = await call_next(request)
@@ -249,6 +255,27 @@ def create_app(path: Path) -> FastAPI:
     @api.get("/calendar/csv")
     def weeks(day: str) -> Response:
         return Response(calendar.csv(path,day),media_type="text/csv")
+
+    @api.get("/portfolio")
+    def catalog() -> projects.Catalog:
+        return projects.catalog(path)
+
+    @api.put("/portfolio")
+    def update_profile(item: projects.Update) -> projects.Catalog:
+        return projects.update(path,item)
+
+    @api.get("/course")
+    def syllabus() -> list[projects.Syllabus]:
+        return projects.syllabus(path)
+
+    @api.post("/course")
+    async def import_csv(request: Request) -> int:
+        data=await request.body()
+        return await run_in_threadpool(course.import_course,path,data.decode("utf-8-sig"))
+
+    @api.post("/delivery")
+    async def manifest(request: Request, split: int) -> projects.Receipt:
+        return await run_in_threadpool(projects.receipt,await request.body(),split)
 
     app.include_router(api)
     if BUILD.is_dir():
