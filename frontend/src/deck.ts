@@ -39,6 +39,7 @@ export class Deck {
   clips: AudioBuffer[] = [];
   hits = new Set<AudioBufferSourceNode>();
   beat?: number;
+  speed = 1;
   rate = 100;
   swing = 0;
   left = 0;
@@ -76,7 +77,7 @@ export class Deck {
   }
   position() {
     if (!this.source) return this.offset;
-    const t = this.offset + this.ctx.currentTime - this.started;
+    const t = this.offset + (this.ctx.currentTime - this.started) * this.speed;
     return this.loop
       ? this.left + ((t - this.left) % (this.right - this.left))
       : Math.min(this.right, t);
@@ -99,6 +100,7 @@ export class Deck {
     const s = (this.source = this.ctx.createBufferSource());
     this.selected = i;
     s.buffer = this.clips[i === 3 ? 0 : i];
+    s.playbackRate.value = this.speed;
     s.loop = this.loop;
     s.loopStart = this.left;
     s.loopEnd = this.right;

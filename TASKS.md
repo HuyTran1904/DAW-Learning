@@ -2,6 +2,8 @@
 
 ## DAW Learning 2.1 · P0–P5
 
+Đã căn lại /practice theo ảnh gốc 1344 × 756. Khung studio, biểu tượng, bộ phát, mốc lặp, tốc độ, cột tiến độ và lịch cá nhân. Edge 17/17 cùng 1/1 đúng kích thước ảnh, Vitest 2/2, lint, typecheck và build đạt. Xem .local-grading/daily-1344.png. Chưa đánh giá với người học thật.
+
 Sau c78d36e · Đã kiểm mốc 00:00 UTC+7, khôi phục X, xung đột hai tab, sửa trục Hz và thêm thang dB. Pytest daily 2/2, Edge daily và profile 10/10. Mở http://127.0.0.1:8765/practice.
 
 Edge lesson.spec 5/5 trên DB tạm. Ảnh .local-grading/p0-390.png và p0-1366.png. V2 còn CTA cố định và tên hàng mất khi cuộn.

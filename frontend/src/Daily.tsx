@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Headphones,
+  SkipBack,
+  Rewind,
+  FastForward,
+  Volume2,
+  Music2,
+  ChartNoAxesColumn,
   AudioLines,
   SlidersHorizontal,
   Grid3X3,
@@ -15,6 +20,7 @@ import { Deck, initial, keys, pads, type Band } from "./deck";
 import type { Library, DailyTrial as Trial } from "./models";
 import { request } from "./http";
 import "./daily.css";
+import "./console.css";
 
 function wave(clip: AudioBuffer) {
   const d = clip.getChannelData(0);
@@ -452,78 +458,123 @@ export function Daily({ data }: { data: Library }) {
     <div className="daily">
       <section className="wave">
         <h2>
-          <AudioLines />
-          Nhận biết thay đổi EQ <small>Cơ bản</small>
+          <Music2 />
+          Nhận biết thay đổi EQ · ABX <small>Cơ bản</small>
         </h2>
-        <div className="waves">
-          {waves.map((w, i) => (
-            <div key={i}>
-              <b>{"AB"[i]}</b>
-              <svg viewBox="0 0 480 56" preserveAspectRatio="none">
-                <path
-                  d={w}
-                  stroke={i ? "var(--lav)" : "var(--a)"}
-                  strokeWidth=".8"
-                />
-              </svg>
-            </div>
-          ))}
-          <div className="needle" ref={line} />
+        <div className="monitor">
+          <div className="waves">
+            {waves.map((w, i) => (
+              <div key={i}>
+                <b>{"AB"[i]}</b>
+                <svg viewBox="0 0 480 56" preserveAspectRatio="none">
+                  <path
+                    d={w}
+                    stroke={i ? "var(--lav)" : "var(--a)"}
+                    strokeWidth=".8"
+                  />
+                </svg>
+              </div>
+            ))}
+            <i className="inMark" style={{ left: bounds[0] * 25 + "%" }} />
+            <i
+              className="outMark"
+              style={{ right: (4 - bounds[1]) * 25 + "%" }}
+            />
+            <div className="needle" ref={line} />
+          </div>
+          <input
+            ref={seek}
+            aria-label="Tua"
+            type="range"
+            min={0}
+            max={4}
+            step={0.01}
+            defaultValue={0}
+            onChange={(e) =>
+              move(Math.max(deck.left, Math.min(deck.right, +e.target.value)))
+            }
+          />
+          <div className="ticks timeScale">
+            0 s<span>1</span>
+            <span>2</span>
+            <span>3</span>4 s
+          </div>
+          <div className="strip transport">
+            <output ref={clock}>0.00 / 4 s</output>
+            <button aria-label="Về đầu đoạn" onClick={() => move(deck.left)}>
+              <SkipBack />
+            </button>
+            <button
+              aria-label="Lùi nửa giây"
+              onClick={() => move(Math.max(deck.left, deck.position() - 0.5))}
+            >
+              <Rewind />
+            </button>
+            <button
+              className="cta"
+              aria-label={playing >= 0 ? "Tạm dừng" : "Phát mẫu"}
+              onClick={() => (playing >= 0 ? pause() : play(deck.selected))}
+            >
+              {playing >= 0 ? <Pause /> : <Play />}
+            </button>
+            <button
+              aria-label="Tiến nửa giây"
+              onClick={() =>
+                move(Math.min(deck.right - 0.01, deck.position() + 0.5))
+              }
+            >
+              <FastForward />
+            </button>{" "}
+            <button
+              aria-label="Lặp đoạn"
+              aria-pressed={loop}
+              onClick={() => {
+                deck.loop = !loop;
+                repeat(!loop);
+                move(deck.position());
+              }}
+            >
+              <Repeat2 />
+            </button>
+            <select
+              aria-label="Tốc độ phát"
+              defaultValue="1"
+              onChange={(e) => {
+                pause();
+                deck.speed = Number(e.target.value);
+                if (playing >= 0) play(playing);
+              }}
+            >
+              {[0.75, 1, 1.25].map((v) => (
+                <option key={v} value={v}>
+                  {v}×
+                </option>
+              ))}
+            </select>
+            <Volume2 />
+            <input
+              aria-label="Âm lượng"
+              type="range"
+              defaultValue={64}
+              onChange={(e) => (deck.out.gain.value = +e.target.value / 100)}
+            />
+          </div>
         </div>
-        <input
-          ref={seek}
-          aria-label="Tua"
-          type="range"
-          min={0}
-          max={4}
-          step={0.01}
-          defaultValue={0}
-          onChange={(e) =>
-            move(Math.max(deck.left, Math.min(deck.right, +e.target.value)))
-          }
-        />
-        <div className="ticks">
-          0 s<span>1</span>
-          <span>2</span>
-          <span>3</span>4 s
-        </div>
-        <div className="strip transport">
-          <button
-            className="cta"
-            aria-label={playing >= 0 ? "Tạm dừng" : "Phát mẫu"}
-            onClick={() => (playing >= 0 ? pause() : play(deck.selected))}
-          >
-            {playing >= 0 ? <Pause /> : <Play />}
-          </button>
+        <div className="sources">
+          {" "}
           {["A", "B", "X"].map((n, i) => (
             <button
               key={n}
+              aria-label={"Nghe " + n}
               aria-pressed={playing === i}
               onClick={() => play(i)}
             >
-              Nghe {n}
+              Nghe {n}{" "}
+              <small>{["Bản gốc", "Bản chỉnh EQ", "Bản bí mật"][i]}</small>
             </button>
           ))}
-          <output ref={clock}>0.00 / 4 s</output>
-          <button
-            aria-label="Lặp đoạn"
-            aria-pressed={loop}
-            onClick={() => {
-              deck.loop = !loop;
-              repeat(!loop);
-              move(deck.position());
-            }}
-          >
-            <Repeat2 />
-          </button>
-          <input
-            aria-label="Âm lượng"
-            type="range"
-            defaultValue={64}
-            onChange={(e) => (deck.out.gain.value = +e.target.value / 100)}
-          />
         </div>
-        <div className="strip">
+        <div className="strip limits">
           {bounds.map((v, i) => (
             <label key={i}>
               {i ? "Cuối" : "Đầu"} (s)
@@ -601,14 +652,52 @@ export function Daily({ data }: { data: Library }) {
       </section>
       <section className="coach">
         <h2>
-          <Headphones />
+          <svg className="robot" viewBox="0 0 80 68" aria-hidden="true">
+            <defs>
+              <linearGradient id="visor" x2="0.7" y2="1">
+                <stop stopColor="#94d8dc" />
+                <stop offset="1" stopColor="#aa96d9" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M40 16V6M12 35Q12 10 40 10T68 35"
+              stroke="url(#visor)"
+              fill="none"
+              strokeWidth="3"
+            />
+            <circle cx="40" cy="5" r="4" fill="var(--lav)" />
+            <rect
+              x="5"
+              y="30"
+              width="70"
+              height="18"
+              rx="7"
+              fill="url(#visor)"
+            />
+            <rect
+              x="13"
+              y="16"
+              width="54"
+              height="46"
+              rx="19"
+              fill="url(#visor)"
+            />
+            <rect x="19" y="23" width="42" height="30" rx="13" fill="#18283d" />
+            <path
+              d="M30 34v5m20-5v5m-14 4q4 4 8 0"
+              stroke="#9ce1eb"
+              strokeLinecap="round"
+              strokeWidth="3"
+              fill="none"
+            />
+          </svg>
           AI Coach
         </h2>
         <small>Gợi ý theo bài</small>
         <p>
           {done
             ? "B giảm 6 dB tại 2,5 kHz (Q 1) trước cân mức. Hãy so độ sáng của tiếng vỗ tay với A."
-            : "EQ thay đổi độ sáng của âm. Nghe tiếng vỗ tay ở giây 0,5 rồi so A và B với X."}
+            : "Nghe tiếng vỗ tay ở giây 0,5. So độ sáng của A và B với X."}
         </p>
         <button
           onClick={() => {
@@ -628,6 +717,11 @@ export function Daily({ data }: { data: Library }) {
           Skill Mastery
         </h2>
         <b>Phân biệt EQ</b>
+        <progress
+          aria-label="Lượt đúng trên tổng lượt EQ"
+          value={trial.correct}
+          max={trial.total || 1}
+        />
         <p>
           {trial.total
             ? trial.correct + "/" + trial.total + " lượt đúng"
@@ -635,7 +729,7 @@ export function Daily({ data }: { data: Library }) {
         </p>
         <small>
           {trial.total < 3
-            ? "Cần thêm lượt luyện · So tiếng vỗ tay trong cả ba nguồn."
+            ? "Cần thêm lượt luyện. Thử lại với X."
             : "Kết quả chỉ áp dụng cho mẫu này. Thử lại với tệp khác để kiểm tra."}
         </small>
         <Link to="/progress">
@@ -660,6 +754,16 @@ export function Daily({ data }: { data: Library }) {
           </Link>
         )}
       </section>
+      <footer className="weekPanel">
+        <h2>
+          <ChartNoAxesColumn />
+          Tuần này
+        </h2>
+        <Link to="/progress/calendar">
+          <AudioLines />
+          {data.minutes} phút đã ghi · Xem lịch →
+        </Link>
+      </footer>
     </div>
   );
 }

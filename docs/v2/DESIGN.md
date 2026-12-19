@@ -1,10 +1,10 @@
 # Phòng học 2.1
 
-Không tìm thấy image(20261219-094759).webp trong phiên làm việc. Dùng sơ đồ sáu vùng và bảng màu trong tài liệu 2.1. Mở /practice để xem Waveform, AI Coach, EQ Analyzer, Drum Pad, Skill Mastery và Daily Quests. Desktop đặt cột hướng dẫn bên phải. Màn nhỏ đưa gợi ý lên ngay sau bài nghe. Màu trong night.css bổ sung style.css, daily.css bố trí lưới và nhóm điều khiển. Dùng Be Vietnam Pro cục bộ. Nút chính màu đào, hai sóng xanh và tím, vạch phát trung tính.
+Đã đối chiếu ảnh gốc 1344 × 756 gửi trong hội thoại. Giữ khung studio, thanh chương, thanh trái, thứ tự nghe và trả lời, hai bảng dưới, robot và cột tiến độ. Dùng màu dịu theo tài liệu 2.1. Vị trí bảng xếp hạng hiển thị thời gian học cá nhân trong tuần. Mở /practice để xem Waveform, AI Coach, EQ Analyzer, Drum Pad, Skill Mastery và Daily Quests. Desktop đặt cột hướng dẫn bên phải. Màn nhỏ đưa gợi ý lên ngay sau bài nghe. Màu trong night.css bổ sung style.css, daily.css bố trí lưới và nhóm điều khiển. console.css căn bố cục theo ảnh. Các tốc độ 0,75×, 1× và 1,25× dùng chung cho A/B/X, thay đổi cao độ theo tốc độ phát của Web Audio. Dùng Be Vietnam Pro cục bộ. Nút chính màu đào, hai sóng xanh và tím, vạch phát trung tính.
 
 Nguồn A là dự án mở đầu bốn giây. B dùng peaking EQ trước cân RMS. Trong lượt mù chỉ hiện phổ A. X do server chọn một lần cho từng UUID. Mở lời giải sớm kết thúc dưới dạng tự học, không thêm lượt chấm. Các lượt EQ không cấp XP. AI Coach dùng hướng dẫn cục bộ. Thử với tệp riêng qua Studio. Mẫu gốc và tín hiệu dùng khi kiểm tra giữ nguyên khi chỉnh EQ sau lượt.
 
-So sánh ảnh Edge tại .local-grading/before-practice-1366.png và after-practice-1366.png, tương tự với 390. Chưa đánh giá khả năng tập trung của người học.
+So sánh ảnh Edge tại .local-grading/before-practice-1366.png và daily-1366.png, tương tự với 390. Chưa đánh giá khả năng tập trung của người học.
 
 # Phòng học 2.0
 

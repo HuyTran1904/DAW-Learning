@@ -4,7 +4,7 @@ Nhánh feature/daw-learning-2-frontend. Mốc c78d36e và bd1de1b. Hai prompt 2.
 
 Sáu vùng, EQ, âm pad, lượt mù, lịch sử, kiểm tra hai tab, khôi phục và UTC+7 đã có trong mã. Không cấp XP cho ABX. Chi tiết số ca, giới hạn và ảnh trong ACCEPTANCE.md. npm.cmd run build trong frontend trước khi mở lại. Test Edge dùng DB tạm qua api.e2e. Chưa đóng lại ZIP 2.1, gói dist/starter thuộc 2.0.
 
-Bước tiếp theo khi có ảnh gốc image(20261219-094759).webp là đối chiếu bố cục và màu. Cần thử zoom gốc 200%, bàn phím ảo và người học thật. Kiểm tra thủ công các trang phụ, nhất là chuyển từ bài khác về bài clap đang dở. Nếu tiếp tục phạm vi V1 xem PARITY.md. Không có thay đổi AI, không push.
+Đã nhận ảnh gốc và đối chiếu bố cục qua Edge trong đợt chỉnh sau 62b7e22. Xem ảnh daily-1366.png và daily-390.png trong .local-grading. Cần thử zoom gốc 200%, bàn phím ảo và người học thật. Kiểm tra thủ công các trang phụ, nhất là chuyển từ bài khác về bài clap đang dở. Nếu tiếp tục phạm vi V1 xem PARITY.md. Không có thay đổi AI, không push.
 
 # Ghi chép lịch sử 2.0 · 19/12/2026
 

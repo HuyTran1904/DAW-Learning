@@ -1,6 +1,7 @@
 import { test } from "./server";
 import { expect } from "@playwright/test";
 for (const [width, height] of [
+  [1344, 756],
   [1366, 768],
   [390, 844],
   [1440, 900],
@@ -40,6 +41,11 @@ for (const [width, height] of [
     await page.getByLabel("Đầu (s)").press("Enter");
     await page.getByLabel("Cuối (s)").fill("2.5");
     await page.getByLabel("Cuối (s)").press("Enter");
+    await page.getByLabel("Tốc độ phát").selectOption("0.75");
+    await btn("Tiến nửa giây").click();
+    await expect(page.getByLabel("Tua", { exact: true })).toHaveValue("1");
+    await btn("Lùi nửa giây").click();
+    await expect(page.getByLabel("Tua", { exact: true })).toHaveValue("0.5");
     await btn("Nghe A").click();
     await page.waitForFunction(
       () =>

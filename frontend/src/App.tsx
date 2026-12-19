@@ -1,6 +1,8 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
 import { Daily } from "./Daily";
+import { request } from "./http";
+import type { Calendar as CalendarData } from "./models";
 import { Calendar } from "./Calendar";
 import { FirstSession } from "./Starter";
 import { Course, Portfolio } from "./Projects";
@@ -13,6 +15,13 @@ import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
 import {
   AudioLines,
+  Box,
+  Flame,
+  Zap,
+  CircleUserRound,
+  Headphones,
+  Drum,
+  LibraryBig,
   House,
   Map,
   ChartNoAxesColumn,
@@ -84,6 +93,72 @@ function Cover() {
         ))}
       </g>
     </svg>
+  );
+}
+function DailyTime() {
+  const [day, set] = useState<CalendarData>();
+  useEffect(() => {
+    let live = true;
+    request<CalendarData>("calendar?day=")
+      .then((d) => {
+        if (live) set(d);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  const today = day?.week.find((d) => d.date === day.today);
+  const minutes = today?.actual ?? 0,
+    goal = today?.budget;
+  return (
+    <Link className="timeToday" to="/progress/calendar">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle
+          cx="24"
+          cy="24"
+          r="20"
+          fill="none"
+          stroke="#464d68"
+          strokeWidth="5"
+        />
+        {goal && goal > 0 ? (
+          <circle
+            cx="24"
+            cy="24"
+            r="20"
+            fill="none"
+            stroke="var(--lav)"
+            strokeLinecap="round"
+            strokeWidth="5"
+            pathLength="100"
+            strokeDasharray={Math.min(100, (minutes / goal) * 100) + " 100"}
+            transform="rotate(-90 24 24)"
+          />
+        ) : (
+          <path
+            d="M24 11v13l9 5"
+            fill="none"
+            stroke="var(--a)"
+            strokeWidth="3"
+          />
+        )}
+      </svg>
+      <span>
+        Hôm nay
+        <br />
+        {today && (
+          <>
+            <b>
+              {minutes}
+              {goal ? " / " + goal : ""} phút
+            </b>
+            <br />
+          </>
+        )}
+        Mở lịch học
+      </span>
+    </Link>
   );
 }
 export function App({ store, label }: { store: Store; label: string }) {
@@ -165,7 +240,25 @@ export function App({ store, label }: { store: Store; label: string }) {
     <>
       <aside>
         <strong>
-          <AudioLines /> DAW Learning <small>2.1</small>
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandWave">
+                <stop stopColor="#80c8dc" />
+                <stop offset="1" stopColor="#c3a7ed" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M1 20h5l4-8 5 17 5-25 5 31 5-21 4 6h5"
+              fill="none"
+              stroke="url(#brandWave)"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span>
+            DAW Learning<small>Studio · 2.1</small>
+          </span>
         </strong>
         <nav>
           {tabs.map(([path, name, Icon]) => (
@@ -175,6 +268,36 @@ export function App({ store, label }: { store: Store; label: string }) {
             </NavLink>
           ))}
         </nav>
+        <Routes>
+          <Route
+            path="/practice"
+            element={
+              <div className="practiceExtras">
+                <Link to="/practice/ear">
+                  <Headphones />
+                  Luyện tai
+                </Link>
+                <Link to="/practice/clap">
+                  <Drum />
+                  Nhịp và groove
+                </Link>
+                <Link to="/practice/triad">
+                  <Piano />
+                  Piano Roll
+                </Link>
+                <Link to="/studio/compare">
+                  <AudioLines />
+                  So sánh ABX
+                </Link>
+                <Link to="/studio/portfolio">
+                  <LibraryBig />
+                  Portfolio
+                </Link>
+                <DailyTime />
+              </div>
+            }
+          />
+        </Routes>
       </aside>
       <main>
         <header>
@@ -182,7 +305,24 @@ export function App({ store, label }: { store: Store; label: string }) {
             <Routes>
               <Route
                 path="/practice"
-                element="Luyện tai · Nhận biết thay đổi EQ"
+                element={
+                  <span className="module">
+                    <Box />
+                    <span>
+                      Luyện tập hằng ngày · Luyện tai
+                      <small>
+                        {data.lessons.filter((l) => l.steps === 3).length}/
+                        {data.lessons.length} bài đủ bước{" "}
+                        <progress
+                          max={data.lessons.length}
+                          value={
+                            data.lessons.filter((l) => l.steps === 3).length
+                          }
+                        />
+                      </small>
+                    </span>
+                  </span>
+                }
               />
               <Route
                 path="/practice/clap"
@@ -202,9 +342,17 @@ export function App({ store, label }: { store: Store; label: string }) {
             </Routes>
           </span>
           <span className="scoreline">
-            {data.rewards.streak} ngày　·　{data.rewards.total} XP
+            <span>
+              <Flame />
+              {data.rewards.streak} ngày
+            </span>
+            <span>
+              <Zap />
+              {data.rewards.total} XP
+            </span>
           </span>
           <Link to="/profile">
+            <CircleUserRound />
             <small title={label}>Hồ sơ</small>
           </Link>
         </header>
