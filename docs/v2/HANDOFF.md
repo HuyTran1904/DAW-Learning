@@ -1,4 +1,12 @@
-# Bàn giao DAW Learning 2.0 · 19/12/2026
+# Bàn giao DAW Learning 2.1 · 19/12/2026
+
+Nhánh feature/daw-learning-2-frontend. Mốc c78d36e và bd1de1b. Hai prompt 2.0 và 2.1 trong docs do người dùng thêm, chưa theo dõi. Chạy git status -sb và đọc AGENTS.md cùng docs/DAW-Learning-2.1-Design-Prompt.md. Lệnh start-v2.cmd, mở http://127.0.0.1:8765/practice. Phiên thử gần nhất dùng .local-grading/v2/preview.sqlite3, PID 25824 và launcher 14016. Kiểm tra tiến trình thực trước khi thao tác. V1 vẫn mặc định.
+
+Sáu vùng, EQ, âm pad, lượt mù, lịch sử, kiểm tra hai tab, khôi phục và UTC+7 đã có trong mã. Không cấp XP cho ABX. Chi tiết số ca, giới hạn và ảnh trong ACCEPTANCE.md. npm.cmd run build trong frontend trước khi mở lại. Test Edge dùng DB tạm qua api.e2e. Chưa đóng lại ZIP 2.1, gói dist/starter thuộc 2.0.
+
+Bước tiếp theo khi có ảnh gốc image(20261219-094759).webp là đối chiếu bố cục và màu. Cần thử zoom gốc 200%, bàn phím ảo và người học thật. Kiểm tra thủ công các trang phụ, nhất là chuyển từ bài khác về bài clap đang dở. Nếu tiếp tục phạm vi V1 xem PARITY.md. Không có thay đổi AI, không push.
+
+# Ghi chép lịch sử 2.0 · 19/12/2026
 
 Nhánh feature/daw-learning-2-frontend. Commit kỹ thuật gần nhất f44469a sau 44f4ea6. Đọc AGENTS.md, docs/DAW-Learning-2.0-Codex.md, TASKS.md, docs/v2/ACCEPTANCE.md và PARITY.md. Kiểm tra git status -sb và git log -5. Khi viết chỉ còn HANDOFF.md và tài liệu gốc docs/DAW-Learning-2.0-Codex.md chưa theo dõi do người dùng thêm. Không stage tài liệu gốc. Không push, không đổi mặc định, không mở DB cá nhân bằng fixture, không thêm AI.
 
