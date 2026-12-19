@@ -113,3 +113,28 @@ def test_journal(tmp_path: Path) -> None:
     assert api.post("minutes",json=body).status_code==422
     assert api.post("minutes",json=dict(body,expected=15,skill="pulse")).is_success
     assert api.get("home").json()["minutes"]==30
+
+
+def test_curriculum(tmp_path: Path) -> None:
+    from coach.lesson_checks import CHECKS
+    from coach.progress import load_progress
+    db=tmp_path/"library.sqlite3"
+    api=client(db)
+    known=set()
+    for skill in SKILLS:
+        assert not set(skill.prerequisites)-known
+        known.add(skill.id)
+        detail=api.get("lessons/"+skill.id).json()
+        assert detail["task"]==skill.assignment
+        assert detail["question"]==CHECKS[skill.id].question
+    assert api.get("lessons/missing").status_code==404
+    url="lessons/pulse"
+    assert api.get(url+"/audio").content.startswith(b"RIFF")
+    draft=api.get(url).json()["notes"]
+    assert api.put(url,json=dict(draft,studied=True,evidence="Nghe phách")).is_success
+    assert api.put(url,json=draft).status_code==409
+    assert load_progress(db)["pulse"].evidence=="Nghe phách"
+    assert api.get("home").json()["resume"]=="pulse"
+    assert api.post(url+"/answer",json={"choice":CHECKS["pulse"].answer}).json()["correct"]
+    assert load_progress(db)["pulse"].steps==1
+    assert api.get("home").json()["rewards"]["total"]==0

@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P5b · sau 16114cc
+
+Checkout sao chép không DB vào .local-grading/suite-d81_pjp4. python -X utf8 -m pytest -q -rs --tb=short đạt 811, 2 launcher bỏ qua, 2 cảnh báo Altair và Starlette (.local-grading/python-v2.log). Test API duyệt 65 ID, kiểm tra thứ tự bài nền, câu hỏi, bài tập, xung đột ghi chú. Build, lint và 2 Vitest đạt. Playwright 11 đạt, 2 lỗi checkbox khi gợi ý đổi vị trí. Chuyển gợi ý xuống dưới và phân biệt key theo component. Chạy lại curriculum --repeat-each=2 đạt 4/4 (.local-grading/course-*.png), phát WAV pulse qua HTML Audio, trả lời, đánh dấu một bước, lưu và trở về qua Hôm nay. Chưa đo hết tài nguyên hoặc xác minh với người học.
+
 ## P5a · sau 93eaa9e
 
 pytest tests/test_classroom.py tests/test_classroom_rewards.py đạt 8. Lượt sửa thật và khác đề gốc mới tính ngày. Cố định 23:59 và 00:01 UTC+7, 5 sai + 5 sửa đúng + 0 gửi lặp + 0 luyện lại + 5 ôn đúng sau hai ngày. Khôi phục 15 XP và bốn thành tích. Kiểm tra hai luồng, ngày nghỉ, trigger SQLite chặn ghi thưởng hoàn tác cả lượt, sự kiện và nháp. npm run build và test:e2e đạt 11/11 trong 37 giây, gồm hai ca kiểm tra lịch sử và 10 XP sau reload ở 1366 và 390 (.local-grading/rewards-*.png). Lịch thực hành clap riêng áp dụng khoảng cách INTERVALS của coach.lesson_checks. Chưa có thưởng cho DAW.

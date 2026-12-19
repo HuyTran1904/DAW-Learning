@@ -88,6 +88,8 @@ class Lesson(Model):
 
 
 class Library(Model):
+    resume: str
+    suggested: list[str]
     rewards: rewards.Summary
     target: Score
     draft: Draft
@@ -152,7 +154,9 @@ def library(path: Path) -> Library:
     today = datetime.now(LOCAL_ZONE).date()
     due = due_quizzes(path, today)
     evidence = review_summary(path)
-    reasons = {task.skill:task.reason for task in daily_tasks(path, today)}
+    tasks = daily_tasks(path,today)
+    reasons = {task.skill:task.reason for task in tasks}
+    resume = next((key for key,value in progress.items() if value.steps<3),"")
     lessons = [Lesson(id=s.id, title=s.title, objective=s.objective, prerequisites=list(s.prerequisites),
                       minutes=CHECKS[s.id].minutes, due=s.id in due, reason=reasons.get(s.id, ""),
                       confirmed=evidence.get(s.id, (0,0,False))[2],
@@ -164,7 +168,8 @@ def library(path: Path) -> Library:
         totals = rewards.summary(db,today)
         results = [Result.model_validate_json(row[0]) for row in db.execute(
             "SELECT result FROM classroom_attempts ORDER BY rowid DESC LIMIT 50")]
-    return Library(rewards=totals,target=example(), draft=draft, lessons=lessons, results=results, goal=goal,
+    return Library(resume=resume,suggested=list(dict.fromkeys(t.skill for t in tasks))[:3],
+                   rewards=totals,target=example(), draft=draft, lessons=lessons, results=results, goal=goal,
                    path=list(learning_path(goal)), today=logged_minutes(path, today),
                    minutes=sum(day.actual or 0 for day in week(path, today)))
 

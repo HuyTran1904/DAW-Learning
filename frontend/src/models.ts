@@ -4,10 +4,27 @@ export type Award = {
   reason: string;
   xp: number;
 };
+export type Detail = {
+  notes: Notes;
+  theory: string;
+  example: string;
+  mistake: string;
+  task: string;
+  criteria: string;
+  listen: string;
+  question: string;
+  options: Array<string>;
+  review: string | null;
+};
 export type Draft = {
   revision: number;
   score: Score;
   step: number;
+};
+export type Explanation = {
+  correct: boolean;
+  explanation: string;
+  review: string;
 };
 export type Lesson = {
   id: string;
@@ -21,6 +38,8 @@ export type Lesson = {
   reason: string;
 };
 export type Library = {
+  resume: string;
+  suggested: Array<string>;
   rewards: Summary;
   target: Score;
   draft: Draft;
@@ -42,6 +61,17 @@ export type Note = {
   length: number;
   velocity: number;
   track: "Kick" | "Clap";
+};
+export type Notes = {
+  studied: boolean;
+  practiced: boolean;
+  reviewed: boolean;
+  resources: string;
+  evidence: string;
+  updated: string;
+};
+export type Response = {
+  choice: string;
 };
 export type Result = {
   xp?: number;

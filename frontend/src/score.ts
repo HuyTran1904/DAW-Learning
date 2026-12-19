@@ -1,5 +1,5 @@
-import type {Score,Library,Draft,Result} from './models'
-export type * from './models'
+import type { Score, Library, Draft, Result } from "./models";
+export type * from "./models";
 export function move(score: Score, index: number, tick: number): Score {
   return {
     ...score,

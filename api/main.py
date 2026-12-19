@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, FastAPI, Request, Response, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -15,6 +15,8 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
+from . import lessons
+from coach.progress import ProgressConflict
 
 
 BUILD = Path(__file__).resolve().parents[1] / "frontend" / "dist"
@@ -54,6 +56,7 @@ def create_app(path: Path) -> FastAPI:
     async def storage(_: Request, exc: Exception) -> JSONResponse:
         return error(503, "library")
 
+    @app.exception_handler(ProgressConflict)
     @app.exception_handler(service.Conflict)
     async def conflict(_: Request, exc: Exception) -> JSONResponse:
         return error(409, "conflict")
@@ -92,6 +95,27 @@ def create_app(path: Path) -> FastAPI:
     def minutes(item: Minutes) -> dict[str, int]:
         return {"total": add_minutes(path, datetime.now(LOCAL_ZONE).date(),
                                      item.minutes, item.expected, skill=item.skill)}
+
+    def checked(skill: str) -> str:
+        if skill not in BY_ID:
+            raise HTTPException(404, "missing")
+        return skill
+
+    @api.get("/lessons/{skill}")
+    def detail(skill: str) -> lessons.Detail:
+        return lessons.read(path,checked(skill))
+
+    @api.put("/lessons/{skill}")
+    def update(skill: str, value: lessons.Notes) -> lessons.Notes:
+        return lessons.save(path,checked(skill),value)
+
+    @api.post("/lessons/{skill}/answer")
+    def answer(skill: str, item: lessons.Response) -> lessons.Explanation:
+        return lessons.answer(path,checked(skill),item)
+
+    @api.get("/lessons/{skill}/audio")
+    def audio(skill: str) -> Response:
+        return Response(lessons.audio(checked(skill)),media_type="audio/wav")
 
     app.include_router(api)
     if BUILD.is_dir():

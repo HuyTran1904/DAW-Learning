@@ -1,5 +1,5 @@
 import { move, type Library, type Store } from "./score";
-const target:Library['target'] = {
+const target: Library["target"] = {
   ppq: 2400,
   bpm: 100,
   beats: 4,
@@ -13,22 +13,43 @@ const target:Library['target'] = {
   })),
 };
 const data: Library = {
-  rewards:{total:0,streak:0,best:0,awards:[],achievements:[],days:0,review:null},
-  goal:"",path:[],minutes:0,today:null,
+  resume: "",
+  suggested: [],
+  rewards: {
+    total: 0,
+    streak: 0,
+    best: 0,
+    awards: [],
+    achievements: [],
+    days: 0,
+    review: null,
+  },
+  goal: "",
+  path: [],
+  minutes: 0,
+  today: null,
   target,
   draft: { score: move(target, 3, 7800), revision: 0, step: 0 },
   results: [],
   lessons: [
     {
       id: "pulse",
-      steps:0,due:false,minutes:10,confirmed:false,reason:"",
+      steps: 0,
+      due: false,
+      minutes: 10,
+      confirmed: false,
+      reason: "",
       title: "Giữ phách",
       prerequisites: [],
       objective: "Đếm bốn phách",
     },
     {
       id: "midi_edit",
-      steps:0,due:false,minutes:10,confirmed:false,reason:"",
+      steps: 0,
+      due: false,
+      minutes: 10,
+      confirmed: false,
+      reason: "",
       title: "Sửa tiếng clap vào trễ",
       prerequisites: ["pulse"],
       objective: "Đặt clap ở phách 2 và 4",
@@ -43,5 +64,7 @@ export const prototype: Store = {
     data.draft = { ...d, revision: d.revision + 1 };
     return data.draft;
   },
-  async submit(){throw Error('Test fixture only')}
+  async submit() {
+    throw Error("Test fixture only");
+  },
 };

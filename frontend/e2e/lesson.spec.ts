@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import {test} from "./server"
+import { test } from "./server";
 for (const [width, height] of [
   [1440, 900],
   [1366, 768],
@@ -7,7 +7,7 @@ for (const [width, height] of [
   [390, 844],
   [720, 450],
 ]) {
-  test("clap " + width, async ({ browser,server }) => {
+  test("clap " + width, async ({ browser, server }) => {
     const page = await browser.newPage({
       viewport: { width, height },
       hasTouch: width === 390,
@@ -18,7 +18,7 @@ for (const [width, height] of [
     await page.goto("/today");
     const press = async (text: string) => {
       const el = page.getByText(text, { exact: true }).first();
-      await expect(el).toBeEnabled()
+      await expect(el).toBeEnabled();
       if (width === 390) await el.tap();
       else {
         await el.focus();
@@ -43,20 +43,20 @@ for (const [width, height] of [
     ).toBeLessThanOrEqual(width);
     await press("Kiểm tra bài");
     await expect(page.getByText(/trễ 150 ms/)).toBeVisible();
-    await page.reload()
-    await expect(page.getByText(/trễ 150 ms/)).toBeVisible()
+    await page.reload();
+    await expect(page.getByText(/trễ 150 ms/)).toBeVisible();
     await press("Sửa và nghe lại");
-    await expect(page.getByRole("button",{name:"Sang trái"})).toBeEnabled()
+    await expect(page.getByRole("button", { name: "Sang trái" })).toBeEnabled();
     await page.getByRole("button", { name: "Sang trái" }).press("Enter");
-    await expect(page.getByText(/Clap 2 · Bước 13/)).toBeVisible()
-    await expect(page.getByText("Đã lưu nháp")).toBeVisible()
-    await press("Bản của tôi")
+    await expect(page.getByText(/Clap 2 · Bước 13/)).toBeVisible();
+    await expect(page.getByText("Đã lưu nháp")).toBeVisible();
+    await press("Bản của tôi");
     await press("Kiểm tra bài");
     await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible();
-    await expect(page.getByText(/150 ms → 0 ms/)).toBeVisible()
-    if(width===390)await server.restart()
-    await page.reload()
-    await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible()
+    await expect(page.getByText(/150 ms → 0 ms/)).toBeVisible();
+    if (width === 390) await server.restart();
+    await page.reload();
+    await expect(page.getByText(/Đạt mục tiêu/)).toBeVisible();
     await page.close();
   });
 }

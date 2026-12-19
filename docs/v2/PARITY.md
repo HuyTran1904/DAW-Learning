@@ -27,4 +27,6 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 
 ## Chuyển đổi
 
+Tới P5, các hàng Phòng học, Cây kỹ năng, Tổng kết tuần và Bài tập và tiến độ đã chuyển một phần. Xem tests/test_classroom.py và frontend/e2e cho phạm vi kiểm tra. Các hành vi còn lại trong bảng vẫn cần đối chiếu.
+
 V1 dùng Python 3.11, requirements-win311.lock và practice.sqlite3 cạnh app.py. start.cmd chạy Streamlit loopback. install.cmd và release_windows.py cùng workflow Windows giữ nguyên cho đến P8. API sẽ dùng DB riêng theo biến môi trường, bảng bổ sung, không ghi đồng thời từ V1. Trước chuyển thật phải đóng tiến trình ghi, backup SQLite, kiểm kê, phục hồi sang thư mục khác, mở lại bằng V1 và V2. Khi cần quay về, dừng V2 rồi chạy start.cmd trên thư viện tương thích. Không ghi snapshot cũ lên dữ liệu mới.
