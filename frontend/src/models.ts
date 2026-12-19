@@ -28,6 +28,14 @@ export type Clip = {
   bar: number;
   length: number;
 };
+export type Cue = {
+  start_a: number;
+  start_b: number;
+  duration: number;
+  gain_a: number;
+  gain_b: number;
+  matched: boolean;
+};
 export type Detail = {
   notes: Notes;
   theory: string;
@@ -80,6 +88,13 @@ export type Library = {
   today: number | null;
   minutes: number;
 };
+export type Log = {
+  token: string;
+  origin: string;
+  saved: string;
+  score: number;
+  csv: string;
+};
 export type Metric = {
   name: string;
   value: number | null;
@@ -114,6 +129,11 @@ export type Outcome = {
   message: string;
   saved: string;
   xp: number;
+};
+export type Pair = {
+  a: string;
+  b: string;
+  cue: Cue;
 };
 export type Part = {
   name: string;
@@ -172,6 +192,13 @@ export type Summary = {
   achievements: Array<string>;
   review: string | null;
   days: number;
+};
+export type Trial = {
+  token: string;
+  cue: Cue;
+  actual: Array<"A" | "B">;
+  choices: Array<"A" | "B">;
+  metric: "rms" | "crest" | "bass" | "side";
 };
 export type Version = {
   id: number;

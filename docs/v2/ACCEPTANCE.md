@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7b · sau 0fb30ff
+
+npm run build, test:e2e -- compare đạt 2/2 ở 1366 và 390. WAV pulse và signal_flow, nghe A/B/X ở mỗi lượt, chọn 8 lần, lưu bằng coach.abx_history, tải CSV rồi nhập lại không tăng số phiên. Kiểm tra tên tệp ẩn trong thử thách. .local-grading/compare.log. Chưa đối chiếu tất cả biểu đồ, mốc và phím tắt V1 hoặc xác nhận tai người.
+
 ## P7a · sau a8eedd1
 
 pytest -k analyzer đối chiếu toàn bộ snapshot của mẫu gain, so bằng tuyệt đối vì cùng hàm Python. npm run build và test:e2e -- analyzer đạt 2/2 sau khi dùng hai đường dẫn WAV riêng và định vị combobox theo tên trợ năng. Edge nhận tệp PCM16 120 giây, PCM24 300 giây, trả HTTP 200, hiển thị 290–300 s, phát HTML audio, lưu và mở lại lịch sử. Mobile thử 10 giây cuối của nguồn 12 giây. .local-grading/analyzer.log và history-v2-*.png. Chưa xác minh mẫu cuối qua đầu ra thiết bị, chưa đủ tính năng Analyzer V1.

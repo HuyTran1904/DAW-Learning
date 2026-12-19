@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
 import {Analyzer,History} from "./Analyzer"
+import {Compare} from "./Compare"
 import { Roll } from "./Roll";
 import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
@@ -222,6 +223,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route path="/studio" element={<Studio refresh={reload} />} />
           <Route path="/studio/analyze" element={<Analyzer/>}/>
           <Route path="/studio/history" element={<History/>}/>
+          <Route path="/studio/compare" element={<Compare/>}/>
           <Route
             path="/progress"
             element={
