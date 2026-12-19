@@ -53,6 +53,7 @@ def test_save_compare_delete_through_ui(tmp_path):
     entry = tmp_path / "app.py"
     copyfile(Path(__file__).resolve().parents[1] / "app.py", entry)
     app = AppTest.from_file(str(entry), default_timeout=30)
+    app.run().button(key="studio-page-Audio Analyzer").click().run()
     for version, gain in [("V1", 0.1), ("V2", 0.2)]:
         with patch("streamlit.file_uploader", return_value=BytesIO(take(gain))):
             app.run()

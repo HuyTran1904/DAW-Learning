@@ -7,6 +7,7 @@ from streamlit.components.v1 import html
 
 from .curriculum import BY_ID
 from . import abx_ui
+from .ui.components import render_page_header
 from .ear_round import Answer, Item, confusions, next_question, plan
 from .weekly import LOCAL_ZONE
 from .ab_player import lesson_audio_uri, wav_loop_html
@@ -70,7 +71,7 @@ def imitation_page(path: Path, topic: str) -> None:
 
 
 def ear_page(path: Path) -> None:
-    st.title("Luyện tai")
+    render_page_header("Luyện tai", "Nghe trước, chọn câu trả lời rồi thử lại với gợi ý.", "Học & luyện tai", "learn")
     mixed = "Ôn xen kẽ 5 câu"
     topic = st.selectbox("Chọn bài nghe", [*CHOICES, *LESSONS, mixed, abx_ui.PAGE], key="ear_topic",
                          help="Chọn Ôn xen kẽ 5 câu để luyện theo lịch và những câu vừa nhầm.")

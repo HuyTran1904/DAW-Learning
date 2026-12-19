@@ -74,6 +74,7 @@ def test_mp3_upload_and_measurements(isolated_app: str):
     assert report.lufs is not None and "MP3 sau giải mã" in level_check(report).evidence
     with patch("streamlit.file_uploader", return_value=encoded) as uploader:
         app = AppTest.from_file(isolated_app).run(timeout=30)
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
     assert "mp3" in uploader.call_args.kwargs["type"]
     assert not app.exception and not app.error and len(app.get("audio")) == 1
 
@@ -81,6 +82,7 @@ def test_mp3_upload_and_measurements(isolated_app: str):
 def test_wav_only_uploader_without_mp3_codec(isolated_app: str):
     with patch("coach.audio.supports_mp3", return_value=False), patch("streamlit.file_uploader", return_value=None) as uploader:
         app = AppTest.from_file(isolated_app, default_timeout=20).run()
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
     assert not app.exception
     assert uploader.call_args.kwargs["type"] == ["wav", "flac"]
 
@@ -89,6 +91,7 @@ def test_uploaded_wav_renders(isolated_app: str):
     data = BytesIO(wav(np.sin(np.arange(RATE)*0.2)*0.2))
     with patch("streamlit.file_uploader", return_value=data):
         app = AppTest.from_file(isolated_app).run(timeout=30)
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
     assert not app.exception and not app.error
     assert len(app.metric) == 4
     assert len(app.get("audio")) == 1
@@ -100,6 +103,7 @@ def test_uploaded_wav_renders(isolated_app: str):
 def test_silent_upload_withholds_loudness_and_explains_next_check(isolated_app: str):
     with patch("streamlit.file_uploader", return_value=BytesIO(wav(np.zeros(RATE)))):
         app = AppTest.from_file(isolated_app).run(timeout=30)
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
     assert not app.exception and not app.error
     assert app.metric[2].value == "Chưa đo được"
     content = [item.value for item in app.markdown]

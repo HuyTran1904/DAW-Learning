@@ -6,11 +6,18 @@ A local Windows practice tool for measuring DAW exports, listening back and choo
 
 [Hướng dẫn thử gia sư tiếng Việt, kiểm tông 808, WAV dài và pilot](docs/ACCURACY_CHECKS.md)
 
+## Học từ Phòng học
+
+- Bấm **Bắt đầu học** để mở bài được gợi ý theo lịch. Nếu có bài đang học, **Học tiếp** mở bài chưa hoàn tất được lưu gần nhất. Xem mục tiêu, nghe mẫu rồi làm bài trong FL Studio. Đánh dấu từng bước, bấm **Lưu tiến độ** và **Về Phòng học**.
+- Ở **Thử thách luyện tai**, bấm phát, nghe A rồi chuyển sang B. Chọn bản có kick nhỏ hơn bằng hai nút phía dưới. Cả hai bản dùng chung hình sóng. Vị trí đáp án thay đổi theo ngày. Chọn **Luyện thêm với âm thanh khác** để luyện tiếp.
+- **Tuần của bạn** đếm những ngày có ghi phút từ thứ hai đến chủ nhật theo giờ Việt Nam. Chọn **Ghi thời gian học** để cộng số phút vừa luyện. Thanh tiến độ đếm bài đủ ba bước trong toàn bộ lộ trình. Đáp án đúng trong thử thách không tự hoàn thành bài.
+- Để phân tích bản xuất, mở **Phân tích & chấm bài → Audio Analyzer**. Muốn làm quen từ đầu với bộ WAV, chọn **Hôm nay → Buổi học đầu tiên**.
+
 ## Cài đặt và cập nhật trên Windows
 
 1. Cài Python 3.11 bản 64-bit kèm pip và Tcl/Tk. Giải nén dự án vào thư mục bạn có quyền ghi.
 2. Nhấp đúp **install.cmd**. ZIP Windows có sẵn thư mục `wheels` và `offline.lock` để cài ngoại tuyến. Bản mã nguồn cần mạng để tải thư viện. Chờ thông báo thành công sau khi kiểm tra giáo trình, WAV, MIDI và SQLite.
-3. Nhấp đúp **start.cmd**. Mở http://127.0.0.1:8501 nếu trình duyệt chưa tự mở. Chọn **Buổi học đầu tiên** để thử âm thanh mẫu. Dừng máy chủ bằng Ctrl+C.
+3. Nhấp đúp **start.cmd**. Mở http://127.0.0.1:8501 nếu trình duyệt chưa tự mở. Mở **Phòng học** để nghe hai bản mẫu hoặc bắt đầu bài gợi ý. Dừng máy chủ bằng Ctrl+C.
 
 **Cập nhật**. Tải bản sao từ **Dữ liệu và quyền riêng tư**, lưu ngoài thư mục dự án và dừng máy chủ. Cập nhật mã nguồn, giữ lại practice.sqlite3 và các bản xuất. Chạy lại **install.cmd** rồi mở **start.cmd**. Nếu giải nén vào thư mục khác, tạo môi trường mới bằng **install.cmd** trong thư mục đó và dùng **restore.cmd** để khôi phục bản sao.
 

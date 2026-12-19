@@ -27,6 +27,7 @@ from coach.portfolio_ui import portfolio_page
 from coach.overview_ui import dashboard, monthly_page, weekly_page
 from coach.grading_ui import grading_page
 from coach.grading_review_ui import review_page
+from coach.learning_home import learning_home
 from coach.studio_ui import navigation, studio_style
 from coach.analyzer_ui import analyzer_header, analyzer_empty, analyzer_input, analyze_selection
 from coach.ui.components import render_item_card
@@ -79,7 +80,7 @@ def display(report: Report, model: str) -> None:
 st.set_page_config(page_title="DAW Learning Studio", layout="wide")
 studio_style()
 history_path = Path(__file__).resolve().with_name("practice.sqlite3")
-pages = {"Gia sư sản xuất nhạc": mentor_page, "Khảo sát kiến thức": diagnostic_page, "Luyện tai": ear_page, "Buổi học đầu tiên": first_session_page, "Chấm bài sản xuất": grading_page, "Duyệt nhận xét": review_page,
+pages = {"Phòng học": learning_home, "Gia sư sản xuất nhạc": mentor_page, "Khảo sát kiến thức": diagnostic_page, "Luyện tai": ear_page, "Buổi học đầu tiên": first_session_page, "Chấm bài sản xuất": grading_page, "Duyệt nhận xét": review_page,
          "Tổng quan": dashboard, "Portfolio": portfolio_page, "Tổng kết tuần": weekly_page, "Tổng kết tháng": monthly_page,
          "Giáo trình của tôi": course_page, "Bài tập và tiến độ": practice_page,
          "Dữ liệu và quyền riêng tư": settings_page}

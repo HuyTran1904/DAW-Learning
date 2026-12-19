@@ -85,6 +85,7 @@ def test_analyzer_recovers_and_compares_midi(tmp_path: Path) -> None:
 
     with patch("streamlit.file_uploader", side_effect=upload):
         app = AppTest.from_file(str(entry), default_timeout=30).run()
+        app.button(key="studio-page-Audio Analyzer").click().run(timeout=30)
         next(x for x in app.selectbox if x.label == "Chọn phép đo").set_value("Cao độ đơn âm").run()
         next(x for x in app.radio if x.label == "Nguồn giai điệu tham chiếu").set_value("MIDI").run()
         assert app.error and not app.exception
