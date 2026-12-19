@@ -138,3 +138,28 @@ def test_curriculum(tmp_path: Path) -> None:
     assert api.post(url+"/answer",json={"choice":CHECKS["pulse"].answer}).json()["correct"]
     assert load_progress(db)["pulse"].steps==1
     assert api.get("home").json()["rewards"]["total"]==0
+
+
+def test_roll_and_midi(tmp_path: Path) -> None:
+    api=client(tmp_path/"roll.sqlite3")
+    api.get("home")
+    for key,lesson in (("bass","bass_808"),("triad","piano_triads")):
+        url="exercises/"+key
+        data=api.get(url).json()
+        score=data["target"]
+        score["notes"][0]["tick"]=7
+        score["notes"][0]["length"]-=7
+        score["notes"][0]["velocity"]=51
+        binary=api.post("midi/export",json=score)
+        assert binary.content.startswith(b"MThd")
+        # MIDI events are serialized chronologically, independent of editor insertion order.
+        assert api.post("midi",content=binary.content).json()==dict(
+            score,notes=sorted(score["notes"],key=lambda note:(note["tick"],note["pitch"])))
+        draft=api.put(url,json=dict(data["draft"],step=1,score=score)).json()
+        result=api.post("attempts",json=dict(lesson=lesson,exercise=key,attempt_id=str(uuid4()),draft=draft,content=1))
+        assert result.json()["passed"] and result.json()["xp"]==10
+        assert api.get(url).json()["results"]==[result.json()]
+    assert api.get("home").json()["results"]==[]
+    for bad in (b"",b"not midi",binary.content[:20]):
+        assert api.post("midi",content=bad).status_code==422
+    assert api.post("midi",content=b"x"*65537).status_code==413

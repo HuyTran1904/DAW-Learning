@@ -15,7 +15,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons
+from . import lessons, midi
 from coach.progress import ProgressConflict
 
 
@@ -116,6 +116,24 @@ def create_app(path: Path) -> FastAPI:
     @api.get("/lessons/{skill}/audio")
     def audio(skill: str) -> Response:
         return Response(lessons.audio(checked(skill)),media_type="audio/wav")
+
+    @api.get("/exercises/{key}")
+    def exercise(key: str) -> service.Exercise:
+        if key not in service.LESSONS:
+            raise HTTPException(404,"missing")
+        return service.exercise(path,key)
+
+    @api.put("/exercises/{key}")
+    def save_exercise(key: str, item: service.Draft) -> service.Draft:
+        return service.save(path,item,key)
+
+    @api.post("/midi")
+    async def read_midi(request: Request) -> service.Score:
+        return midi.decode(await request.body())
+
+    @api.post("/midi/export")
+    def write_midi(score: service.Score) -> Response:
+        return Response(midi.encode(score),media_type="audio/midi")
 
     app.include_router(api)
     if BUILD.is_dir():

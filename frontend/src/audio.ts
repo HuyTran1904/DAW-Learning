@@ -8,6 +8,17 @@ export function render(score: Score, rate: number) {
   let seed = 41;
   for (const n of score.notes) {
     const start = Math.round((n.tick / score.ppq) * seconds * rate);
+    if(n.track==="Piano"||n.track==="Bass"){
+      const size=Math.min(pcm.length-start,Math.round(n.length/score.ppq*seconds*rate))
+      const f=440*2**((n.pitch-69)/12)
+      for(let i=0;i<size;i++){
+        const phase=2*Math.PI*i*f/rate
+        const envelope=Math.min(1,i/(rate*.005),(size-i)/(rate*.015))
+        const wave=Math.sin(phase)+.22*Math.sin(phase*2)
+        pcm[start+i]+=envelope*wave*n.velocity/440*(n.track==="Piano"?Math.exp(-2*i/rate):1)
+      }
+      continue
+    }
     for (let i = 0; i < rate * 0.23 && start + i < pcm.length; i++) {
       const t = i / rate;
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -18,7 +29,7 @@ export function render(score: Score, rate: number) {
       const kick =
         Math.sin(2 * Math.PI * (53 * t + 2 * (1 - Math.exp(-55 * t)))) *
         Math.exp(-15 * t);
-      pcm[start + i] += ((n.track === "Clap" ? clap : kick) * n.velocity) / 180;
+      pcm[start + i] += ((n.track==="HiHat"?clap*Math.exp(-65*t):n.track === "Clap" ? clap : kick) * n.velocity) / 180;
     }
   }
   return pcm;
@@ -47,7 +58,7 @@ export function usePlayer() {
       audio.current = null;
     };
   }, []);
-  function play(score: Score, name: string) {
+  function play(score: Score, name: string,loop=true,region?:[number,number],click=false) {
     if (playing === name) {
       stop();
       return;
@@ -57,20 +68,31 @@ export function usePlayer() {
     const pcm = render(score, ctx.sampleRate),
       buffer = ctx.createBuffer(1, pcm.length, ctx.sampleRate);
     buffer.copyToChannel(pcm, 0);
-    const offset = source.current
+    if(click){
+      for(let beat=0;beat<score.beats;beat++){
+        const start=Math.round(beat*60/score.bpm*ctx.sampleRate)
+        for(let i=0;i<ctx.sampleRate*.03;i++)buffer.getChannelData(0)[start+i]+=.22*Math.sin(i*2*Math.PI*(beat?900:1350)/ctx.sampleRate)*Math.exp(-i*160/ctx.sampleRate)
+      }
+    }
+    const offset = source.current && loop
       ? (ctx.currentTime - start.current) % buffer.duration
       : 0;
     stop();
     const node = ctx.createBufferSource();
     node.buffer = buffer;
-    node.loop = true;
+    node.loop = loop;
+    const from=(region?.[0]??0)*buffer.duration,to=(region?.[1]??1)*buffer.duration
+    node.loopStart=from
+    node.loopEnd=to
+    node.onended=()=>{if(source.current===node)stop()}
     node.connect(ctx.destination);
     source.current = node;
-    start.current = ctx.currentTime - offset;
-    node.start(0, offset);
+    const at=offset>=from&&offset<to?offset:from
+    start.current = ctx.currentTime - at;
+    node.start(0, at);
     setPlaying(name);
     function update() {
-      setPosition(((ctx.currentTime - start.current) / buffer.duration) % 1);
+      setPosition((from+(ctx.currentTime-start.current-from)%(to-from))/buffer.duration);
       frame.current = requestAnimationFrame(update);
     }
     update();

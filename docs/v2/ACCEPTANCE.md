@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P6a · sau 44c8279
+
+npm run build, test:e2e -- roll đạt 2/2 ở 1366 và 390. Dựng hợp âm, cắt bass, nghe, nộp và mở lại, tải MIDI và chọn nhập. Xem .local-grading/triad-390.png, thanh dưới che một phần lưới trên ảnh toàn trang. Test API -k roll ban đầu khác thứ tự nốt, so lại tất cả trường theo thứ tự thời gian MIDI đạt, kể cả tick 7 ngoài lưới, velocity 51, tệp hỏng và quá 64 KiB. Chưa xác minh MIDI vật lý. Hỗ trợ một ô 4/4 và kênh giới hạn ghi tại màn hình.
+
 ## P5b · sau 16114cc
 
 Checkout sao chép không DB vào .local-grading/suite-d81_pjp4. python -X utf8 -m pytest -q -rs --tb=short đạt 811, 2 launcher bỏ qua, 2 cảnh báo Altair và Starlette (.local-grading/python-v2.log). Test API duyệt 65 ID, kiểm tra thứ tự bài nền, câu hỏi, bài tập, xung đột ghi chú. Build, lint và 2 Vitest đạt. Playwright 11 đạt, 2 lỗi checkbox khi gợi ý đổi vị trí. Chuyển gợi ý xuống dưới và phân biệt key theo component. Chạy lại curriculum --repeat-each=2 đạt 4/4 (.local-grading/course-*.png), phát WAV pulse qua HTML Audio, trả lời, đánh dấu một bước, lưu và trở về qua Hôm nay. Chưa đo hết tài nguyên hoặc xác minh với người học.

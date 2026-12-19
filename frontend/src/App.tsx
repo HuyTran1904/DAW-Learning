@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
+import {Roll} from "./Roll"
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
 import {
   AudioLines,
@@ -200,6 +201,8 @@ export function App({ store, label }: { store: Store; label: string }) {
               <>
                 <h1>Luyện tập</h1>
                 {listen}
+                <Link className="row" to="/practice/triad"><Piano/>Dựng hợp âm Đô trưởng</Link>
+                <Link className="row" to="/practice/bass"><Piano/>Rút ngắn nốt bass</Link>
               </>
             }
           />
@@ -290,6 +293,8 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={<Editor data={data} store={store} refresh={reload} />}
           />
           <Route path="*" element={<Navigate to="/today" replace />} />
+          <Route path="/practice/triad" element={<Roll key="triad" kind="triad" refresh={reload}/>}/>
+          <Route path="/practice/bass" element={<Roll key="bass" kind="bass" refresh={reload}/>}/>
         </Routes>
       </main>
     </>

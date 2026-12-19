@@ -21,6 +21,12 @@ export type Draft = {
   score: Score;
   step: number;
 };
+export type Exercise = {
+  draft: Draft;
+  initial: Score;
+  target: Score;
+  results: Array<Result>;
+};
 export type Explanation = {
   correct: boolean;
   explanation: string;
@@ -60,7 +66,7 @@ export type Note = {
   tick: number;
   length: number;
   velocity: number;
-  track: "Kick" | "Clap";
+  track: "Kick" | "Clap" | "HiHat" | "Bass" | "Piano";
 };
 export type Notes = {
   studied: boolean;
@@ -93,8 +99,8 @@ export type Score = {
 export type Submission = {
   attempt_id: string;
   draft: Draft;
-  lesson: "midi_edit";
-  exercise: "clap";
+  lesson: "midi_edit" | "piano_triads" | "bass_808";
+  exercise: "clap" | "triad" | "bass";
   content: 1;
 };
 export type Summary = {
