@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7a · sau a8eedd1
+
+pytest -k analyzer đối chiếu toàn bộ snapshot của mẫu gain, so bằng tuyệt đối vì cùng hàm Python. npm run build và test:e2e -- analyzer đạt 2/2 sau khi dùng hai đường dẫn WAV riêng và định vị combobox theo tên trợ năng. Edge nhận tệp PCM16 120 giây, PCM24 300 giây, trả HTTP 200, hiển thị 290–300 s, phát HTML audio, lưu và mở lại lịch sử. Mobile thử 10 giây cuối của nguồn 12 giây. .local-grading/analyzer.log và history-v2-*.png. Chưa xác minh mẫu cuối qua đầu ra thiết bị, chưa đủ tính năng Analyzer V1.
+
 ## P6b · sau c1a928f
 
 Edge trên build thật test:e2e đạt 17/17 trong 58,9 giây. Thử 5 nhiệm vụ R&B tại 1366 và 390, đổi PAT/SONG, kiểm tra nộp và tải lại, xuất WAV mono PCM16 dài 9,6 s có tín hiệu sau giây 8, MIDI và mở lại bốn clip. Ảnh .local-grading/studio-390.png. Mobile đã tách thanh điều hướng khỏi vùng cuộn. pytest -k studio kiểm tra cả R&B và Trap, so tick, độ dài, pitch, velocity và chống cộng lại XP. Hai test bổ sung -- transport đạt 2/2 sau khi sửa truy vấn combobox, đo 20 lần quay playhead và 20 lần đóng AudioContext (.local-grading/transport.log). Không thay thế phép đo click tại điểm nối hoặc thử thiết bị thật.

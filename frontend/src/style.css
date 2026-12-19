@@ -571,3 +571,4 @@ textarea {
     padding-bottom: 24px;
   }
 }
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.metrics div{background:var(--panel);padding:16px;border-radius:14px}.metrics dt{font-size:14px;color:var(--sub)}.metrics dd{margin:8px 0;font-size:19px}.plot{width:100%;height:auto;background:var(--panel);border-radius:12px}main{overflow-wrap:anywhere}

@@ -3,6 +3,9 @@ from datetime import datetime
 import os
 from pathlib import Path
 import sqlite3
+from urllib.parse import unquote
+from starlette.concurrency import run_in_threadpool
+from coach.audio import MAX_UPLOAD_BYTES
 
 from fastapi import APIRouter, FastAPI, Request, Response, HTTPException
 from fastapi.exceptions import RequestValidationError
@@ -15,7 +18,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons, midi, studio
+from . import lessons, midi, studio, analyzer
 from coach.progress import ProgressConflict
 
 
@@ -46,7 +49,8 @@ def create_app(path: Path) -> FastAPI:
             if request.headers.get("x-classroom") != "1":
                 return error(403, "local_only")
             size = request.headers.get("content-length", "")
-            if not size.isdecimal() or len(size)>6 or int(size)>65536:
+            limit=MAX_UPLOAD_BYTES if request.url.path=="/api/v1/analyze" else 65536
+            if not size.isdecimal() or len(size)>9 or int(size)>limit:
                 return error(413, "size")
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
@@ -163,6 +167,18 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/studio/import/project")
     def project_import(item: studio.Project) -> studio.Project:
         return item
+
+    @api.post("/analyze")
+    async def analyze(request: Request, start: float=0, duration: float | None=None,
+                      end: bool=False, save: bool=False) -> analyzer.Analysis:
+        labels=None
+        if save:
+            labels=(unquote(request.headers.get("x-project","")),unquote(request.headers.get("x-version","")))
+        return await run_in_threadpool(analyzer.measure,await request.body(),start,duration,end,path,labels)
+
+    @api.get("/versions")
+    def versions() -> list[analyzer.Version]:
+        return analyzer.versions(path)
 
     app.include_router(api)
     if BUILD.is_dir():

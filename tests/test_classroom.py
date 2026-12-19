@@ -186,3 +186,18 @@ def test_studio_round_trip(tmp_path: Path) -> None:
                 return sorted((n.tick,n.pitch,n.length,n.velocity) for n in events(Project.model_validate(project)))
             assert hits(target)==hits(decoded.json())
     assert api.get("home").json()["rewards"]["total"]==50
+
+
+def test_analyzer_parity(tmp_path: Path) -> None:
+    from coach.audio import analyze
+    from coach.history import snapshot
+    from coach.lesson_audio import lesson_demo
+    api=client(tmp_path/"metrics.sqlite3")
+    audio=lesson_demo("gain")
+    expected=snapshot(analyze(audio))
+    response=api.post("analyze?save=true",content=audio,headers={"x-project":"A","x-version":"B"})
+    assert response.status_code==200
+    assert {m["name"]:m["value"] for m in response.json()["metrics"]}==expected
+    assert api.get("versions").json()[0]["version"]=="B"
+    for bad in (b"",audio[:60]):
+        assert api.post("analyze",content=bad).status_code==422
