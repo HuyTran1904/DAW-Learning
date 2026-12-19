@@ -163,3 +163,26 @@ def test_roll_and_midi(tmp_path: Path) -> None:
     for bad in (b"",b"not midi",binary.content[:20]):
         assert api.post("midi",content=bad).status_code==422
     assert api.post("midi",content=b"x"*65537).status_code==413
+
+
+def test_studio_round_trip(tmp_path: Path) -> None:
+    from api.studio import Project, events
+    api=client(tmp_path/"studio.sqlite3")
+    api.get("home")
+    for style in ("R&B","Trap"):
+        for key in ("clap","bass","mute","split","arrange"):
+            url="studio/"+key
+            room=api.get(url,params={"style":style}).json()
+            target=room["target"]
+            state=api.put(url,json={"project":target,"revision":0}).json()
+            attempt={"state":state,"attempt_id":str(uuid4())}
+            result=api.post(url+"/check",json=attempt).json()
+            assert result["passed"] and result["xp"]==(10 if style=="R&B" else 0)
+            assert api.post(url+"/check",json=attempt).json()==result
+            assert api.get(url,params={"style":style}).json()["last"]==result
+            midi=api.post("studio/export/midi",json=target)
+            decoded=api.post("studio/import/midi",params={"style":style},content=midi.content)
+            def hits(project: dict) -> list[tuple[int,int,int,int]]:
+                return sorted((n.tick,n.pitch,n.length,n.velocity) for n in events(Project.model_validate(project)))
+            assert hits(target)==hits(decoded.json())
+    assert api.get("home").json()["rewards"]["total"]==50

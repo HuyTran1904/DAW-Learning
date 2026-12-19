@@ -172,8 +172,16 @@ export function Preview({ data, refresh }: Props) {
           Sửa tiếng clap vào trễ
         </Link>
       )}
-      {l.id==="piano_triads"&&<Link className="cta" to="/practice/triad">Dựng hợp âm Đô trưởng</Link>}
-      {l.id==="bass_808"&&<Link className="cta" to="/practice/bass">Rút ngắn nốt bass</Link>}
+      {l.id === "piano_triads" && (
+        <Link className="cta" to="/practice/triad">
+          Dựng hợp âm Đô trưởng
+        </Link>
+      )}
+      {l.id === "bass_808" && (
+        <Link className="cta" to="/practice/bass">
+          Rút ngắn nốt bass
+        </Link>
+      )}
       <LessonBody key={l.id} id={l.id} refresh={refresh} />
       {l.reason && <p>{l.reason}</p>}
       {!!l.prerequisites.length && <h3>Bài nền</h3>}
@@ -182,7 +190,7 @@ export function Preview({ data, refresh }: Props) {
           {data.lessons.find((x) => x.id === id)?.title}
         </Link>
       ))}
-      <Journal key={"minutes-"+id} data={data} refresh={refresh} skill={id} />
+      <Journal key={"minutes-" + id} data={data} refresh={refresh} skill={id} />
     </>
   );
 }

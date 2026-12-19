@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P6b · sau c1a928f
+
+Edge trên build thật test:e2e đạt 17/17 trong 58,9 giây. Thử 5 nhiệm vụ R&B tại 1366 và 390, đổi PAT/SONG, kiểm tra nộp và tải lại, xuất WAV mono PCM16 dài 9,6 s có tín hiệu sau giây 8, MIDI và mở lại bốn clip. Ảnh .local-grading/studio-390.png. Mobile đã tách thanh điều hướng khỏi vùng cuộn. pytest -k studio kiểm tra cả R&B và Trap, so tick, độ dài, pitch, velocity và chống cộng lại XP. Hai test bổ sung -- transport đạt 2/2 sau khi sửa truy vấn combobox, đo 20 lần quay playhead và 20 lần đóng AudioContext (.local-grading/transport.log). Không thay thế phép đo click tại điểm nối hoặc thử thiết bị thật.
+
 ## P6a · sau 44c8279
 
 npm run build, test:e2e -- roll đạt 2/2 ở 1366 và 390. Dựng hợp âm, cắt bass, nghe, nộp và mở lại, tải MIDI và chọn nhập. Xem .local-grading/triad-390.png, thanh dưới che một phần lưới trên ảnh toàn trang. Test API -k roll ban đầu khác thứ tự nốt, so lại tất cả trường theo thứ tự thời gian MIDI đạt, kể cả tick 7 ngoài lưới, velocity 51, tệp hỏng và quá 64 KiB. Chưa xác minh MIDI vật lý. Hỗ trợ một ô 4/4 và kênh giới hạn ghi tại màn hình.

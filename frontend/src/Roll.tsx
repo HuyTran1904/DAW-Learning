@@ -1,149 +1,632 @@
-import {useEffect,useState,useRef} from 'react'
-import {Link} from 'react-router-dom'
-import {usePlayer} from './audio'
-import {request} from './http'
-import type {Exercise,Note,Score,Result} from './models'
+import { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
+import { usePlayer } from "./audio";
+import { request } from "./http";
+import type { Exercise, Note, Score, Result } from "./models";
 
-type Kind='bass'|'triad'
-const name=(p:number)=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][p%12]+(Math.floor(p/12)-1)
-const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,Math.round(n)))
-export async function download(url:string,body:unknown,file:string){
- const response=await fetch('/api/v1/'+url,{method:'POST',headers:{'x-classroom':'1','content-type':'application/json'},body:JSON.stringify(body)})
- if(!response.ok)throw Error()
- const link=document.createElement('a')
- link.href=URL.createObjectURL(await response.blob());link.download=file
- link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+type Kind = "bass" | "triad";
+const name = (p: number) =>
+  ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][p % 12] +
+  (Math.floor(p / 12) - 1);
+const clamp = (n: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, Math.round(n)));
+export async function download(url: string, body: unknown, file: string) {
+  const response = await fetch("/api/v1/" + url, {
+    method: "POST",
+    headers: { "x-classroom": "1", "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw Error();
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(await response.blob());
+  link.download = file;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-export function Roll({kind,refresh}:{kind:Kind,refresh:()=>void}){
- const url='exercises/'+kind
- const [data,set]=useState<Exercise>(),[status,say]=useState(''),[busy,wait]=useState(false)
- const attempt=useRef('')
- const bass=kind==='bass'
- function load(){request<Exercise>(url).then(set).catch(()=>say("Không mở được bài"))}
- useEffect(load,[url])
- if(!data)return status?<button onClick={load}>Thử lại</button>:<p>Đang mở bài…</p>
- const {draft,target,initial,results}=data
- async function save(score:Score){
- if(busy||!data)return
- const local={...draft,score,step:1}
- attempt.current='';wait(true);set({...data,draft:local});say('Đang lưu…')
- try{const saved=await request<typeof draft>(url,'PUT',local);set({...data,draft:saved});say("Đã lưu nháp")}
- catch(e){say(e instanceof Error&&e.message==='conflict'?'Tab khác đã lưu. Hãy xuất MIDI trước khi tải lại.':'Chưa lưu')}
- finally{wait(false)}
- }
- async function submit(){
- if(!data)return
- wait(true);attempt.current ||= crypto.randomUUID()
- try{const r=await request<Result>('attempts','POST',{attempt_id:attempt.current,lesson:bass?'bass_808':'piano_triads',exercise:kind,content:1,draft})
- set({...data,results:[r,...results],draft:{...draft,step:4,revision:r.revision}});say("Đã lưu kết quả");refresh()}
- catch(e){say(e instanceof Error&&e.message==="conflict"?"Tab khác đã lưu. Hãy xuất MIDI trước khi tải lại.":"Chưa nộp được. Thử lại.")}
- finally{wait(false)}
- }
- const result=draft.step===4?results[0]:null
- return <><Link to="/practice">← Luyện tập</Link><h1>{bass?"Rút ngắn nốt bass":"Dựng hợp âm Đô trưởng"}</h1>
- <p>{bass?'Cắt đuôi nốt La để không chồng lên Đô ở phách 2. Giữ nguyên điểm đầu và cao độ.':'Thêm Mi và Sol vào nốt Đô. Ba nốt cùng bắt đầu ở phách 1 và dài hai phách.'}</p>
- <Piano score={draft.score} initial={initial} target={target} previous={results[result?1:0]?.score} save={save} busy={busy} />
- <p role="status">{status}</p>{status==='Chưa lưu'&&<button onClick={()=>save(draft.score)}>Thử lưu lại</button>}
- {result?<section><h3>{result.passed?"Đạt mục tiêu bài này":"Cần thử lại"}</h3><p>{result.message}</p><p>Chỉ xét mẫu này. Nghe lại hai bản ở cùng tempo. {result.xp?"+"+result.xp+" XP":""}</p><Link className="cta" to="/practice">Về Luyện tập</Link></section>:<button className="cta" disabled={busy||status==='Chưa lưu'||status.startsWith("Tab khác")} onClick={submit}>Kiểm tra bài</button>}
- <details><summary>Gợi ý · FL Studio</summary><p>{bass?'Trong Piano Roll, kéo mép phải nốt MIDI 33 về đúng phách 2.':'Trong Piano Roll, vẽ 60, 64 và 67 ở tick 0, dài 2 × PPQ.'} Đối chiếu số MIDI vì tên quãng tám có thể khác. Dung sai ±10 ms.</p></details></>
+export function Roll({ kind, refresh }: { kind: Kind; refresh: () => void }) {
+  const url = "exercises/" + kind;
+  const [data, set] = useState<Exercise>(),
+    [status, say] = useState(""),
+    [busy, wait] = useState(false);
+  const attempt = useRef("");
+  const bass = kind === "bass";
+  function load() {
+    request<Exercise>(url)
+      .then(set)
+      .catch(() => say("Không mở được bài"));
+  }
+  useEffect(load, [url]);
+  if (!data)
+    return status ? (
+      <button onClick={load}>Thử lại</button>
+    ) : (
+      <p>Đang mở bài…</p>
+    );
+  const { draft, target, initial, results } = data;
+  async function save(score: Score) {
+    if (busy || !data) return;
+    const local = { ...draft, score, step: 1 };
+    attempt.current = "";
+    wait(true);
+    set({ ...data, draft: local });
+    say("Đang lưu…");
+    try {
+      const saved = await request<typeof draft>(url, "PUT", local);
+      set({ ...data, draft: saved });
+      say("Đã lưu nháp");
+    } catch (e) {
+      say(
+        e instanceof Error && e.message === "conflict"
+          ? "Tab khác đã lưu. Hãy xuất MIDI trước khi tải lại."
+          : "Chưa lưu",
+      );
+    } finally {
+      wait(false);
+    }
+  }
+  async function submit() {
+    if (!data) return;
+    wait(true);
+    attempt.current ||= crypto.randomUUID();
+    try {
+      const r = await request<Result>("attempts", "POST", {
+        attempt_id: attempt.current,
+        lesson: bass ? "bass_808" : "piano_triads",
+        exercise: kind,
+        content: 1,
+        draft,
+      });
+      set({
+        ...data,
+        results: [r, ...results],
+        draft: { ...draft, step: 4, revision: r.revision },
+      });
+      say("Đã lưu kết quả");
+      refresh();
+    } catch (e) {
+      say(
+        e instanceof Error && e.message === "conflict"
+          ? "Tab khác đã lưu. Hãy xuất MIDI trước khi tải lại."
+          : "Chưa nộp được. Thử lại.",
+      );
+    } finally {
+      wait(false);
+    }
+  }
+  const result = draft.step === 4 ? results[0] : null;
+  return (
+    <>
+      <Link to="/practice">← Luyện tập</Link>
+      <h1>{bass ? "Rút ngắn nốt bass" : "Dựng hợp âm Đô trưởng"}</h1>
+      <p>
+        {bass
+          ? "Cắt đuôi nốt La để không chồng lên Đô ở phách 2. Giữ nguyên điểm đầu và cao độ."
+          : "Thêm Mi và Sol vào nốt Đô. Ba nốt cùng bắt đầu ở phách 1 và dài hai phách."}
+      </p>
+      <Piano
+        score={draft.score}
+        initial={initial}
+        target={target}
+        previous={results[result ? 1 : 0]?.score}
+        save={save}
+        busy={busy}
+      />
+      <p role="status">{status}</p>
+      {status === "Chưa lưu" && (
+        <button onClick={() => save(draft.score)}>Thử lưu lại</button>
+      )}
+      {result ? (
+        <section>
+          <h3>{result.passed ? "Đạt mục tiêu bài này" : "Cần thử lại"}</h3>
+          <p>{result.message}</p>
+          <p>
+            Chỉ xét mẫu này. Nghe lại hai bản ở cùng tempo.{" "}
+            {result.xp ? "+" + result.xp + " XP" : ""}
+          </p>
+          <Link className="cta" to="/practice">
+            Về Luyện tập
+          </Link>
+        </section>
+      ) : (
+        <button
+          className="cta"
+          disabled={
+            busy || status === "Chưa lưu" || status.startsWith("Tab khác")
+          }
+          onClick={submit}
+        >
+          Kiểm tra bài
+        </button>
+      )}
+      <details>
+        <summary>Gợi ý · FL Studio</summary>
+        <p>
+          {bass
+            ? "Trong Piano Roll, kéo mép phải nốt MIDI 33 về đúng phách 2."
+            : "Trong Piano Roll, vẽ 60, 64 và 67 ở tick 0, dài 2 × PPQ."}{" "}
+          Đối chiếu số MIDI vì tên quãng tám có thể khác. Dung sai ±10 ms.
+        </p>
+      </details>
+    </>
+  );
 }
 
-type Props={score:Score,target:Score,initial:Score,previous?:Score,save:(score:Score)=>void,busy:boolean}
-export function Piano({score,target,initial,previous,save,busy}:Props){
- const player=usePlayer()
- const [ids,select]=useState<number[]>([0]),[undo,past]=useState<Score[]>([]),[redo,future]=useState<Score[]>([])
- const [snap,grid]=useState(16),[zoom,scale]=useState(1),[click,metro]=useState(false),[multi,toggle]=useState(false)
- const [from,start]=useState(1),[to,end]=useState(4),[error,warn]=useState('')
- const [ghost,drag]=useState<Score>()
- const origin=useRef<{x:number,y:number,index:number,resize:boolean}|null>(null)
- const {ppq,notes}=score,total=ppq*4,unit=snap?total/snap:1
- const chosen=notes[ids[0]], width=640*zoom, low=initial.notes[0].pitch-3,high=low+14
- function commit(next:Score,remember=true){
- if(busy||JSON.stringify(next)===JSON.stringify(score))return
- player.stop();warn('')
- if(remember){past([...undo.slice(-80),score]);future([])}
- save(next)
- }
- function travel(back:boolean){
- const stack=back?undo:redo
- if(!stack.length)return
- past(back?undo.slice(0,-1):[...undo,score]);future(back?[...redo,score]:redo.slice(0,-1))
- select([]);commit(stack[stack.length-1],false)
- }
- function change(patch:Partial<Note>){
- commit({...score,notes:notes.map((n,i)=>{
- if(!ids.includes(i))return n
- const updated={...n,...patch}
- updated.tick=clamp(updated.tick,0,total-1);updated.length=clamp(updated.length,1,total-updated.tick)
- return updated
- })})
- }
- function insert(pitch:number,tick:number){
- if(notes.length>=128||busy)return
- const note={pitch,tick,length:Math.min(ppq*2,total-tick),velocity:96,track:initial.notes[0].track}
- select([notes.length]);commit({...score,notes:[...notes,note]})
- }
- function remove(){commit({...score,notes:notes.filter((_,i)=>!ids.includes(i))});select([])}
- function copy(){
- const added=notes.filter((_,i)=>ids.includes(i)).map(n=>({...n,tick:clamp(n.tick+unit,0,total-n.length)}))
- if(notes.length+added.length>128)return
- select(added.map((_,i)=>notes.length+i));commit({...score,notes:[...notes,...added]})
- }
- function shifted(dx:number,dy:number,resize=false){
- return {...score,notes:notes.map((n,i)=>{
- if(!ids.includes(i))return n
- if(resize)return {...n,length:clamp(n.length+dx,1,total-n.tick)}
- return {...n,tick:clamp(n.tick+dx,0,total-n.length),pitch:clamp(n.pitch+dy,0,127)}
- })}
- }
- async function importFile(file:File){
- try{
- if(file.size>65536||!file.size)throw Error()
- const response=await fetch('/api/v1/midi',{method:'POST',headers:{'x-classroom':'1'},body:file})
- if(!response.ok)throw Error()
- const next:Score=await response.json()
- select([0]);commit(next)
- }catch{warn('Không đọc được MIDI. Kiểm tra giới hạn tệp bên dưới.')}
- }
- function listen(label:string,s:Score){
- return <button aria-pressed={player.playing===label} onClick={()=>player.play({...s,bpm:score.bpm},label,true,[(from-1)/4,to/4],click)}>{player.playing===label?"Dừng · ":"▶ "}{label}</button>
- }
- return <div className="roll" onKeyDown={e=>{
- if((e.target as HTMLElement).matches("input,textarea,select")||busy)return
- if(e.key==="Escape"){origin.current=null;drag(undefined);select([])}
- else if(e.key==="Delete")remove()
- else if(e.ctrlKey&&e.key==="z"){e.preventDefault();travel(!e.shiftKey)}
- else if(e.ctrlKey&&e.key==="d"){e.preventDefault();copy()}
- else if(e.key.startsWith('Arrow')&&ids.length){e.preventDefault();commit(shifted(e.key==='ArrowLeft'?-unit:e.key==='ArrowRight'?unit:0,e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0))}
- }}>
- <div className="tools">{listen("Nghe mẫu",target)}{listen("Bản của tôi",score)}{previous&&listen("Lần trước",previous)}<button onClick={player.stop}>Dừng</button></div>
- <fieldset disabled={busy}>
- <div className="tools">
- <label>BPM<input key={score.bpm} type="number" defaultValue={score.bpm} min="40" max="240" onBlur={e=>commit({...score,bpm:clamp(+e.target.value,40,240)})}/></label>
- <label>Snap<select value={snap} onChange={e=>grid(+e.target.value)}>{[4,8,16,32,0].map(i=><option key={i} value={i}>{i?'1/'+i:'Tự do'}</option>)}</select></label>
- <label>Zoom<select value={zoom} onChange={e=>scale(+e.target.value)}>{[1,1.5,2,3].map(n=><option key={n} value={n}>{n*100}%</option>)}</select></label>
- <label>Lặp từ<select value={from} onChange={e=>{start(+e.target.value);player.stop()}}>{[1,2,3,4].filter(i=>i<=to).map(i=><option key={i}>{i}</option>)}</select></label>
- <label>Đến<select value={to} onChange={e=>{end(+e.target.value);player.stop()}}>{[1,2,3,4].filter(i=>i>=from).map(i=><option key={i}>{i}</option>)}</select></label>
- <button aria-pressed={click} onClick={()=>{metro(!click);player.stop()}}>Metronome {click?'bật':'tắt'}</button></div>
- <div className="scroll"><div className="keys" style={{width:width+88}}><div className="beats">{[1,2,3,4].map(i=><b key={i}>{i}</b>)}</div>
- {Array.from({length:15},(_,i)=>high-i).map(pitch=><div className="pitch" key={pitch}>
- <button className="key" onClick={()=>player.play({...score,notes:[{pitch,tick:0,length:ppq,track:initial.notes[0].track,velocity:100}]},name(pitch),false)}>{name(pitch)} · {pitch}</button>
- <button className="strip" aria-label={'Thêm MIDI '+pitch} onClick={e=>{const dx=e.detail?e.clientX-e.currentTarget.getBoundingClientRect().left:0;insert(pitch,clamp(Math.floor(dx/width*total/unit)*unit,0,total-1))}}/>
- </div>)}
- {(ghost||score).notes.map((n,i)=>(n.pitch>=low&&n.pitch<=high)&&<button className="note" key={i} aria-label={'Nốt '+n.pitch+' tick '+n.tick} aria-pressed={ids.includes(i)} style={{left:88+n.tick/total*width,width:Math.max(7,n.length/total*width),top:31+(high-n.pitch)*32}}
- onPointerDown={e=>{if(e.shiftKey||multi)return; e.currentTarget.setPointerCapture(e.pointerId); if(!ids.includes(i))select([i]); origin.current={x:e.clientX,y:e.clientY,index:i,resize:e.currentTarget.getBoundingClientRect().right-e.clientX<14}}}
- onPointerMove={e=>{const o=origin.current;if(!o||o.index!==i)return;drag(shifted(Math.round((e.clientX-o.x)*total/width/unit)*unit,Math.round((o.y-e.clientY)/32),o.resize))}}
- onPointerCancel={()=>{origin.current=null;drag(undefined)}}
- onPointerUp={()=>{if(origin.current&&ghost)commit(ghost);origin.current=null;drag(undefined)}}
- onClick={e=>{if(e.shiftKey||multi)select(ids.includes(i)?ids.filter(id=>id!==i):[...ids,i]);else if(!ids.includes(i))select([i])}}>{name(n.pitch)}</button>)}
- {player.playing&&<i style={{left:88+player.position*width}}/>}</div></div>
- <div className="tools"><button aria-pressed={multi} onClick={()=>toggle(!multi)}>Chọn nhiều</button><button disabled={!chosen} onClick={copy}>Sao chép</button><button disabled={!chosen} onClick={remove}>Xóa nốt</button><button disabled={!undo.length} onClick={()=>travel(true)}>Hoàn tác</button><button disabled={!redo.length} onClick={()=>travel(false)}>Làm lại</button></div>
- <label>Chọn nốt<select value={chosen?ids[0]:-1} onChange={e=>select([+e.target.value])}><option value={-1} disabled>Chọn trên lưới</option>{notes.map((n,i)=><option key={i} value={i}>{n.track} · {name(n.pitch)} · tick {n.tick}</option>)}</select></label>
- {chosen&&<div className="tools">{([['pitch','MIDI',0,127],['tick','Bắt đầu',0,total-1],['length','Độ dài',1,total-chosen.tick],['velocity','Velocity',1,127]] as const).map(([key,label,min,max])=><label key={key}>{label}<input type="number" key={ids[0]+'-'+chosen[key]} min={min} max={max} defaultValue={chosen[key]} onBlur={e=>change({[key]:clamp(+e.target.value,min,max)})} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/></label>)}</div>}
- <small>{ppq} tick mỗi phách · MIDI 60 là C4. Snap giúp nốt bám lưới nhịp. Kéo mép phải để đổi độ dài.</small>
- <div className="tools"><button onClick={()=>download("midi/export",score,"practice.mid").catch(()=>warn("Không xuất được. Kiểm tra nốt trùng hoặc trống."))}>Xuất MIDI</button><button onClick={()=>{if(confirm("Đặt lại nốt của bài?")){select([0]);commit(initial)}}}>Đặt lại</button></div>
- <label>Nhập MIDI<input type="file" accept=".mid,.midi" onChange={e=>{const file=e.target.files?.[0];if(file)void importFile(file);e.target.value=""}}/></label>
- <small>1 ô 4/4, tối đa 64 KiB, 128 nốt, BPM nguyên 40–240. Kênh 1 piano, 2 bass, 10 trống (36/39/42). Không hỗ trợ pedal, automation hay nốt trùng cao độ chồng nhau. Nốt ngoài vùng hiển thị dùng danh sách chọn.</small>
- {error&&<p role="alert">{error}</p>}
- </fieldset></div>
+type Props = {
+  score: Score;
+  target: Score;
+  initial: Score;
+  previous?: Score;
+  save: (score: Score) => void;
+  busy: boolean;
+};
+export function Piano({ score, target, initial, previous, save, busy }: Props) {
+  const player = usePlayer();
+  const [ids, select] = useState<number[]>([0]),
+    [undo, past] = useState<Score[]>([]),
+    [redo, future] = useState<Score[]>([]);
+  const [snap, grid] = useState(16),
+    [zoom, scale] = useState(1),
+    [click, metro] = useState(false),
+    [multi, toggle] = useState(false);
+  const [from, start] = useState(1),
+    [to, end] = useState(4),
+    [error, warn] = useState("");
+  const bass = initial.notes.find((n) => n.track === "Bass");
+  const [ghost, drag] = useState<Score>();
+  const origin = useRef<{
+    x: number;
+    y: number;
+    index: number;
+    resize: boolean;
+  } | null>(null);
+  const { ppq, notes } = score,
+    total = ppq * 4,
+    unit = snap ? total / snap : 1;
+  const chosen = notes[ids[0]],
+    width = 640 * zoom,
+    low = (bass || initial.notes[0]).pitch - 3,
+    high = low + 14;
+  function commit(next: Score, remember = true) {
+    if (busy || JSON.stringify(next) === JSON.stringify(score)) return;
+    player.stop();
+    warn("");
+    if (remember) {
+      past([...undo.slice(-80), score]);
+      future([]);
+    }
+    save(next);
+  }
+  function travel(back: boolean) {
+    const stack = back ? undo : redo;
+    if (!stack.length) return;
+    past(back ? undo.slice(0, -1) : [...undo, score]);
+    future(back ? [...redo, score] : redo.slice(0, -1));
+    select([]);
+    commit(stack[stack.length - 1], false);
+  }
+  function change(patch: Partial<Note>) {
+    commit({
+      ...score,
+      notes: notes.map((n, i) => {
+        if (!ids.includes(i)) return n;
+        const updated = { ...n, ...patch };
+        updated.tick = clamp(updated.tick, 0, total - 1);
+        updated.length = clamp(updated.length, 1, total - updated.tick);
+        return updated;
+      }),
+    });
+  }
+  function insert(pitch: number, tick: number) {
+    if (notes.length >= 128 || busy) return;
+    const note = {
+      pitch,
+      tick,
+      length: Math.min(ppq * 2, total - tick),
+      velocity: 96,
+      track: initial.notes[0].track,
+    };
+    select([notes.length]);
+    commit({ ...score, notes: [...notes, note] });
+  }
+  function remove() {
+    commit({ ...score, notes: notes.filter((_, i) => !ids.includes(i)) });
+    select([]);
+  }
+  function copy() {
+    const added = notes
+      .filter((_, i) => ids.includes(i))
+      .map((n) => ({ ...n, tick: clamp(n.tick + unit, 0, total - n.length) }));
+    if (notes.length + added.length > 128) return;
+    select(added.map((_, i) => notes.length + i));
+    commit({ ...score, notes: [...notes, ...added] });
+  }
+  function shifted(dx: number, dy: number, resize = false) {
+    return {
+      ...score,
+      notes: notes.map((n, i) => {
+        if (!ids.includes(i)) return n;
+        if (resize)
+          return { ...n, length: clamp(n.length + dx, 1, total - n.tick) };
+        return {
+          ...n,
+          tick: clamp(n.tick + dx, 0, total - n.length),
+          pitch: clamp(n.pitch + dy, 0, 127),
+        };
+      }),
+    };
+  }
+  async function importFile(file: File) {
+    try {
+      if (file.size > 65536 || !file.size) throw Error();
+      const response = await fetch("/api/v1/midi", {
+        method: "POST",
+        headers: { "x-classroom": "1" },
+        body: file,
+      });
+      if (!response.ok) throw Error();
+      const next: Score = await response.json();
+      select([0]);
+      commit(next);
+    } catch {
+      warn("Không đọc được MIDI. Kiểm tra giới hạn tệp bên dưới.");
+    }
+  }
+  function listen(label: string, s: Score) {
+    return (
+      <button
+        aria-pressed={player.playing === label}
+        onClick={() =>
+          player.play(
+            { ...s, bpm: score.bpm },
+            label,
+            true,
+            [(from - 1) / 4, to / 4],
+            click,
+          )
+        }
+      >
+        {player.playing === label ? "Dừng · " : "▶ "}
+        {label}
+      </button>
+    );
+  }
+  return (
+    <div
+      className="roll"
+      onKeyDown={(e) => {
+        if ((e.target as HTMLElement).matches("input,textarea,select") || busy)
+          return;
+        if (e.key === "Escape") {
+          origin.current = null;
+          drag(undefined);
+          select([]);
+        } else if (e.key === "Delete") remove();
+        else if (e.ctrlKey && e.key === "z") {
+          e.preventDefault();
+          travel(!e.shiftKey);
+        } else if (e.ctrlKey && e.key === "d") {
+          e.preventDefault();
+          copy();
+        } else if (e.key.startsWith("Arrow") && ids.length) {
+          e.preventDefault();
+          commit(
+            shifted(
+              e.key === "ArrowLeft" ? -unit : e.key === "ArrowRight" ? unit : 0,
+              e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0,
+            ),
+          );
+        }
+      }}
+    >
+      <div className="tools">
+        {listen("Nghe mẫu", target)}
+        {listen("Bản của tôi", score)}
+        {previous && listen("Lần trước", previous)}
+        <button onClick={player.stop}>Dừng</button>
+      </div>
+      <fieldset disabled={busy}>
+        <div className="tools">
+          <label>
+            BPM
+            <input
+              key={score.bpm}
+              type="number"
+              defaultValue={score.bpm}
+              min="40"
+              max="240"
+              onBlur={(e) =>
+                commit({ ...score, bpm: clamp(+e.target.value, 40, 240) })
+              }
+            />
+          </label>
+          <label>
+            Snap
+            <select value={snap} onChange={(e) => grid(+e.target.value)}>
+              {[4, 8, 16, 32, 0].map((i) => (
+                <option key={i} value={i}>
+                  {i ? "1/" + i : "Tự do"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Zoom
+            <select value={zoom} onChange={(e) => scale(+e.target.value)}>
+              {[1, 1.5, 2, 3].map((n) => (
+                <option key={n} value={n}>
+                  {n * 100}%
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Lặp từ
+            <select
+              value={from}
+              onChange={(e) => {
+                start(+e.target.value);
+                player.stop();
+              }}
+            >
+              {[1, 2, 3, 4]
+                .filter((i) => i <= to)
+                .map((i) => (
+                  <option key={i}>{i}</option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Đến
+            <select
+              value={to}
+              onChange={(e) => {
+                end(+e.target.value);
+                player.stop();
+              }}
+            >
+              {[1, 2, 3, 4]
+                .filter((i) => i >= from)
+                .map((i) => (
+                  <option key={i}>{i}</option>
+                ))}
+            </select>
+          </label>
+          <button
+            aria-pressed={click}
+            onClick={() => {
+              metro(!click);
+              player.stop();
+            }}
+          >
+            Metronome {click ? "bật" : "tắt"}
+          </button>
+        </div>
+        <div className="scroll">
+          <div className="keys" style={{ width: width + 88 }}>
+            <div className="beats">
+              {[1, 2, 3, 4].map((i) => (
+                <b key={i}>{i}</b>
+              ))}
+            </div>
+            {Array.from({ length: 15 }, (_, i) => high - i).map((pitch) => (
+              <div className="pitch" key={pitch}>
+                <button
+                  className="key"
+                  onClick={() =>
+                    player.play(
+                      {
+                        ...score,
+                        notes: [
+                          {
+                            pitch,
+                            tick: 0,
+                            length: ppq,
+                            track: initial.notes[0].track,
+                            velocity: 100,
+                          },
+                        ],
+                      },
+                      name(pitch),
+                      false,
+                    )
+                  }
+                >
+                  {name(pitch)} · {pitch}
+                </button>
+                <button
+                  className="strip"
+                  aria-label={"Thêm MIDI " + pitch}
+                  onClick={(e) => {
+                    const dx = e.detail
+                      ? e.clientX - e.currentTarget.getBoundingClientRect().left
+                      : 0;
+                    insert(
+                      pitch,
+                      clamp(
+                        Math.floor(((dx / width) * total) / unit) * unit,
+                        0,
+                        total - 1,
+                      ),
+                    );
+                  }}
+                />
+              </div>
+            ))}
+            {(ghost || score).notes.map(
+              (n, i) =>
+                n.pitch >= low &&
+                n.pitch <= high && (
+                  <button
+                    className="note"
+                    key={i}
+                    aria-label={"Nốt " + n.pitch + " tick " + n.tick}
+                    aria-pressed={ids.includes(i)}
+                    style={{
+                      left: 88 + (n.tick / total) * width,
+                      width: Math.max(7, (n.length / total) * width),
+                      top: 31 + (high - n.pitch) * 32,
+                    }}
+                    onPointerDown={(e) => {
+                      if (e.shiftKey || multi) return;
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      if (!ids.includes(i)) select([i]);
+                      origin.current = {
+                        x: e.clientX,
+                        y: e.clientY,
+                        index: i,
+                        resize:
+                          e.currentTarget.getBoundingClientRect().right -
+                            e.clientX <
+                          14,
+                      };
+                    }}
+                    onPointerMove={(e) => {
+                      const o = origin.current;
+                      if (!o || o.index !== i) return;
+                      drag(
+                        shifted(
+                          Math.round(
+                            ((e.clientX - o.x) * total) / width / unit,
+                          ) * unit,
+                          Math.round((o.y - e.clientY) / 32),
+                          o.resize,
+                        ),
+                      );
+                    }}
+                    onPointerCancel={() => {
+                      origin.current = null;
+                      drag(undefined);
+                    }}
+                    onPointerUp={() => {
+                      if (origin.current && ghost) commit(ghost);
+                      origin.current = null;
+                      drag(undefined);
+                    }}
+                    onClick={(e) => {
+                      if (e.shiftKey || multi)
+                        select(
+                          ids.includes(i)
+                            ? ids.filter((id) => id !== i)
+                            : [...ids, i],
+                        );
+                      else if (!ids.includes(i)) select([i]);
+                    }}
+                  >
+                    {name(n.pitch)}
+                  </button>
+                ),
+            )}
+            {player.playing && (
+              <i style={{ left: 88 + player.position * width }} />
+            )}
+          </div>
+        </div>
+        <div className="tools">
+          <button aria-pressed={multi} onClick={() => toggle(!multi)}>
+            Chọn nhiều
+          </button>
+          <button disabled={!chosen} onClick={copy}>
+            Sao chép
+          </button>
+          <button disabled={!chosen} onClick={remove}>
+            Xóa nốt
+          </button>
+          <button disabled={!undo.length} onClick={() => travel(true)}>
+            Hoàn tác
+          </button>
+          <button disabled={!redo.length} onClick={() => travel(false)}>
+            Làm lại
+          </button>
+        </div>
+        <label>
+          Chọn nốt
+          <select
+            value={chosen ? ids[0] : -1}
+            onChange={(e) => select([+e.target.value])}
+          >
+            <option value={-1} disabled>
+              Chọn trên lưới
+            </option>
+            {notes.map((n, i) => (
+              <option key={i} value={i}>
+                {n.track} · {name(n.pitch)} · tick {n.tick}
+              </option>
+            ))}
+          </select>
+        </label>
+        {chosen && (
+          <div className="tools">
+            {(
+              [
+                ["pitch", "MIDI", 0, 127],
+                ["tick", "Bắt đầu", 0, total - 1],
+                ["length", "Độ dài", 1, total - chosen.tick],
+                ["velocity", "Velocity", 1, 127],
+              ] as const
+            ).map(([key, label, min, max]) => (
+              <label key={key}>
+                {label}
+                <input
+                  type="number"
+                  key={ids[0] + "-" + chosen[key]}
+                  min={min}
+                  max={max}
+                  defaultValue={chosen[key]}
+                  onBlur={(e) =>
+                    change({ [key]: clamp(+e.target.value, min, max) })
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") e.currentTarget.blur();
+                  }}
+                />
+              </label>
+            ))}
+          </div>
+        )}
+        <small>
+          {ppq} tick mỗi phách · MIDI 60 là C4. Snap giúp nốt bám lưới nhịp. Kéo
+          mép phải để đổi độ dài.
+        </small>
+        <div className="tools">
+          <button
+            onClick={() =>
+              download("midi/export", score, "practice.mid").catch(() =>
+                warn("Không xuất được. Kiểm tra nốt trùng hoặc trống."),
+              )
+            }
+          >
+            Xuất MIDI
+          </button>
+          <button
+            onClick={() => {
+              if (confirm("Đặt lại nốt của bài?")) {
+                select([0]);
+                commit(initial);
+              }
+            }}
+          >
+            Đặt lại
+          </button>
+        </div>
+        <label>
+          Nhập MIDI
+          <input
+            type="file"
+            accept=".mid,.midi"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void importFile(file);
+              e.target.value = "";
+            }}
+          />
+        </label>
+        <small>
+          1 ô 4/4, tối đa 64 KiB, 128 nốt, BPM nguyên 40–240. Kênh 1 piano, 2
+          bass, 10 trống (36/39/42). Không hỗ trợ pedal, automation hay nốt
+          trùng cao độ chồng nhau. Nốt ngoài vùng hiển thị dùng danh sách chọn.
+        </small>
+        {error && <p role="alert">{error}</p>}
+      </fieldset>
+    </div>
+  );
 }

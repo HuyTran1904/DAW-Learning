@@ -8,7 +8,7 @@ CHANNELS = {"Piano":0, "Bass":1, "Kick":9, "Clap":9, "HiHat":9}
 DRUMS = {36:"Kick",39:"Clap",42:"HiHat"}
 
 
-def encode(score: Score) -> bytes:
+def encode(score: Score, *, bars: int = 1) -> bytes:
     mid=mido.MidiFile(type=0,ticks_per_beat=score.ppq)
     track=mid.add_track()
     track.append(mido.MetaMessage("set_tempo",tempo=mido.bpm2tempo(score.bpm)))
@@ -35,13 +35,13 @@ def encode(score: Score) -> bytes:
         last=tick
     if not events:
         raise ValueError
-    track.append(mido.MetaMessage("end_of_track",time=score.ppq*4-last))
+    track.append(mido.MetaMessage("end_of_track",time=score.ppq*4*bars-last))
     out=BytesIO()
     mid.save(file=out)
     return out.getvalue()
 
 
-def decode(data: bytes) -> Score:
+def decode_bars(data: bytes, bars: int) -> list[Score]:
     if not 14<=len(data)<=65536 or data[:8]!=b"MThd\x00\x00\x00\x06":
         raise ValueError
     try:
@@ -53,7 +53,7 @@ def decode(data: bytes) -> Score:
         active: dict[tuple[int,int],tuple[int,int]]={}
         for msg in mido.merge_tracks(mid.tracks):
             tick+=msg.time
-            if tick>mid.ticks_per_beat*4:
+            if tick>mid.ticks_per_beat*4*bars:
                 raise ValueError
             if msg.type=="set_tempo":
                 if tick or not msg.tempo:
@@ -78,7 +78,15 @@ def decode(data: bytes) -> Score:
                 raise ValueError
         if active or not notes:
             raise ValueError
-        return Score(notes=sorted(notes,key=lambda n:(n.tick,n.pitch)),ppq=mid.ticks_per_beat,
-                     bpm=bpm,beats=4,unit=4)
+        width=mid.ticks_per_beat*4
+        buckets: list[list[Note]]=[[] for _ in range(bars)]
+        for note in sorted(notes,key=lambda n:(n.tick,n.pitch)):
+            bar, offset=divmod(note.tick,width)
+            buckets[bar].append(note.model_copy(update={"tick":offset}))
+        return [Score(notes=items,ppq=mid.ticks_per_beat,bpm=bpm,beats=4,unit=4) for items in buckets]
     except (EOFError,IndexError,KeyError,OSError,TypeError,OverflowError,ArithmeticError) as exc:
         raise ValueError("invalid MIDI") from exc
+
+
+def decode(data: bytes) -> Score:
+    return decode_bars(data,1)[0]

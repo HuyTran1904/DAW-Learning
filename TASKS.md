@@ -12,8 +12,8 @@ Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 |P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký có và không gắn bài đạt. Thiếu bản xuất gần nhất và thử thách nghe.|
 |P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
 |P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
-|P6|Đang làm|3 bài có kiểm tra, MIDI 1 ô và kéo nốt. Còn phòng DAW, kiểm tra lặp, MIDI vật lý.|
-|P7|Chưa làm|Đối chiếu toàn bộ V1.|
+|P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|
+|P7|Đang làm|Đối chiếu toàn bộ V1, trước hết Analyzer và phiên bản.|
 |P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|
 
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)

@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
-import {Roll} from "./Roll"
+import { Roll } from "./Roll";
+import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
 import {
   AudioLines,
@@ -200,22 +201,23 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Luyện tập</h1>
+                <Link className="row" to="/studio">
+                  <SlidersHorizontal />
+                  Thực hành DAW
+                </Link>
                 {listen}
-                <Link className="row" to="/practice/triad"><Piano/>Dựng hợp âm Đô trưởng</Link>
-                <Link className="row" to="/practice/bass"><Piano/>Rút ngắn nốt bass</Link>
+                <Link className="row" to="/practice/triad">
+                  <Piano />
+                  Dựng hợp âm Đô trưởng
+                </Link>
+                <Link className="row" to="/practice/bass">
+                  <Piano />
+                  Rút ngắn nốt bass
+                </Link>
               </>
             }
           />
-          <Route
-            path="/studio"
-            element={
-              <>
-                <h1>Studio</h1>
-                <p>Nghe và so sánh hai bản trống trên cùng lưới nhịp.</p>
-                {listen}
-              </>
-            }
-          />
+          <Route path="/studio" element={<Studio refresh={reload} />} />
           <Route
             path="/progress"
             element={
@@ -293,8 +295,14 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={<Editor data={data} store={store} refresh={reload} />}
           />
           <Route path="*" element={<Navigate to="/today" replace />} />
-          <Route path="/practice/triad" element={<Roll key="triad" kind="triad" refresh={reload}/>}/>
-          <Route path="/practice/bass" element={<Roll key="bass" kind="bass" refresh={reload}/>}/>
+          <Route
+            path="/practice/triad"
+            element={<Roll key="triad" kind="triad" refresh={reload} />}
+          />
+          <Route
+            path="/practice/bass"
+            element={<Roll key="bass" kind="bass" refresh={reload} />}
+          />
         </Routes>
       </main>
     </>

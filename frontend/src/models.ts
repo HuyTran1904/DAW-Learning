@@ -4,6 +4,15 @@ export type Award = {
   reason: string;
   xp: number;
 };
+export type Check = {
+  state: State;
+  attempt_id: string;
+};
+export type Clip = {
+  pattern: number;
+  bar: number;
+  length: number;
+};
 export type Detail = {
   notes: Notes;
   theory: string;
@@ -61,6 +70,11 @@ export type Minutes = {
   minutes: number;
   skill: string;
 };
+export type Mixer = {
+  mute: boolean;
+  solo: boolean;
+  volume: number;
+};
 export type Note = {
   pitch: number;
   tick: number;
@@ -76,6 +90,24 @@ export type Notes = {
   evidence: string;
   updated: string;
 };
+export type Outcome = {
+  passed: boolean;
+  message: string;
+  saved: string;
+  xp: number;
+};
+export type Part = {
+  name: string;
+  score: Score;
+};
+export type Project = {
+  style: "R&B" | "Trap";
+  patterns: Array<Part>;
+  clips: Array<Clip>;
+  mixer: Array<Mixer>;
+  active: number;
+  mode: "PAT" | "SONG";
+};
 export type Response = {
   choice: string;
 };
@@ -89,12 +121,22 @@ export type Result = {
   saved: string;
   attempt_id: string;
 };
+export type Room = {
+  draft: State;
+  target: Project;
+  initial: Project;
+  last: Outcome | null;
+};
 export type Score = {
   notes: Array<Note>;
   bpm: number;
   ppq: number;
   beats: 4;
   unit: 4;
+};
+export type State = {
+  project: Project;
+  revision: number;
 };
 export type Submission = {
   attempt_id: string;

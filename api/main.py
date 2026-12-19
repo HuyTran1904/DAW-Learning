@@ -15,7 +15,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons, midi
+from . import lessons, midi, studio
 from coach.progress import ProgressConflict
 
 
@@ -134,6 +134,35 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/midi/export")
     def write_midi(score: service.Score) -> Response:
         return Response(midi.encode(score),media_type="audio/midi")
+
+    def mission(key: str) -> str:
+        if key not in studio.MISSIONS:
+            raise HTTPException(404,"missing")
+        return key
+
+    @api.get("/studio/{key}")
+    def room(key: str, style: str="R&B") -> studio.Room:
+        return studio.room(path,mission(key),style)
+
+    @api.put("/studio/{key}")
+    def room_save(key: str, item: studio.State) -> studio.State:
+        return studio.save(path,mission(key),item)
+
+    @api.post("/studio/{key}/check")
+    def room_check(key: str, item: studio.Check) -> studio.Outcome:
+        return studio.check(path,mission(key),item)
+
+    @api.post("/studio/export/midi")
+    def room_export(item: studio.Project) -> Response:
+        return Response(studio.export(item),media_type="audio/midi")
+
+    @api.post("/studio/import/midi")
+    async def song_import(request: Request, style: str) -> studio.Project:
+        return studio.import_song(await request.body(),style)
+
+    @api.post("/studio/import/project")
+    def project_import(item: studio.Project) -> studio.Project:
+        return item
 
     app.include_router(api)
     if BUILD.is_dir():
