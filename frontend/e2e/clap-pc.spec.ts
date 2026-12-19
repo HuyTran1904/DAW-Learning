@@ -36,6 +36,10 @@ for (const [width, height] of [
       await capture("practice");
       await quest.click();
       await page.getByRole("button", { name: "Nghe mẫu", exact: true }).click();
+      await expect(page.locator("main button.cta")).toHaveCSS(
+        "background-color",
+        "rgb(233, 177, 141)",
+      );
       await capture("clap");
       await page.getByText("Kiểm tra bài", { exact: true }).click();
       await expect(page.getByText(/trễ 150 ms/).first()).toBeVisible();

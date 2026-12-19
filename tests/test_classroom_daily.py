@@ -125,3 +125,35 @@ def test_legacy_and_wrong(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> No
     for i in range(4):
         result=daily.trial(path,listen(path,uuid4()),daily.DailyAnswer(guess="A"))
         assert result.correct==0 and result.total==i+1 and result.today==min(i+1,3)
+
+
+def test_original_21_snapshot_migrates_twice(tmp_path: Path) -> None:
+    from api import backups, classroom
+    from contextlib import closing
+    import sqlite3
+
+    path = tmp_path / "original.sqlite3"
+    classroom.migrate(path)
+    draft = classroom.library(path).draft
+    draft.score.notes[-1].tick = 7200
+    draft.step = 1
+    saved = classroom.save(path, draft)
+    submission = classroom.Submission(attempt_id=uuid4(), lesson="midi_edit", exercise="clap",
+                                      content=1, draft=saved)
+    assert classroom.submit(path, submission).xp == 10
+    key = uuid4()
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("CREATE TABLE daily_eq_v1(id TEXT PRIMARY KEY, x TEXT NOT NULL, guess TEXT DEFAULT '', day TEXT DEFAULT '')")
+        db.execute("INSERT INTO daily_eq_v1 VALUES(?,?,?,?)", (str(key), "B", "A", daily.local_day()))
+    raw = backups.backup(path)
+    check = backups.recover(tmp_path, raw, "")
+    copy = backups.recover(tmp_path, raw, check.digest)
+    restored = tmp_path / f"recovered-{copy.identifier}.sqlite3"
+    for _ in range(2):
+        classroom.migrate(restored)
+        state = daily.trial(restored, key)
+        assert state.legacy == 1 and not state.total and state.answer == "B" and state.clap
+        assert classroom.submit(restored, submission).xp == 10
+        assert classroom.library(restored).rewards.total == 10
+    with closing(sqlite3.connect(path)) as db:
+        assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='daily_playback'").fetchone()

@@ -1,3 +1,14 @@
+# DAW Learning 2.2 trên PC · 19/12/2026
+
+Nhánh feature/daw-learning-2-frontend. Mốc trước nâng cấp f33743a, sửa nghiệp vụ 2.1.1 tại fa147f8. Không thay launcher mặc định V1. Giữ ba prompt chưa theo dõi trong docs. Các PID ghi trong lịch sử bên dưới không còn là căn cứ để dừng dịch vụ.
+
+- Mở http://127.0.0.1:8765/today nếu preview đã chạy. Khi chưa chạy, dùng .\start-v2.cmd từ thư mục dự án. Sau khi đổi backend phải chạy lại đúng phiên V2. Nếu tự build, dùng npm.cmd --prefix frontend run build trước khi mở. Phiên local 2.2 trong đợt này đã khởi động lại bằng launcher V2, cổng 8765, PID máy chủ lúc chạy 18532. Không khởi chạy thêm bản thứ hai trên cùng cổng.
+- Sao lưu từ Hồ sơ → Tải bản sao. Khôi phục bằng Kiểm tra bản sao → Xác nhận tạo bản phục hồi riêng. Đóng phiên V2 trước khi chạy .\start-v2.cmd --copy ID với mã hiện trên trang. Mở lại không tham số để về thư viện trước. Thư viện preview mặc định là .local-grading/v2/preview.sqlite3. Không ghi đè tệp gốc.
+- Để kiểm tra phiên bản cũ, dùng thư mục Git riêng tại fa147f8 hoặc f33743a, cài theo README, build lại frontend và dùng DAW_LIBRARY trỏ tới một bản sao riêng tương ứng phiên bản. Bản 2.1 đếm cả lịch sử ABX chưa xác minh. Không dùng bản cũ ghi tiếp vào thư viện mới.
+- Xem ACCEPTANCE.md phần 2.1.1 và 2.2 để chạy bộ PC. Ảnh .local-grading/pc-2.1.1-2.2/compare-pc.png đối chiếu Hôm nay, clap và nhiệm vụ. Bộ cũ ngoài PC giữ lại, hoãn đến khi có yêu cầu. Chưa nghiệm thu cảm nhận nghe hoặc theo dõi học viên dài hạn.
+
+---
+
 # Bàn giao DAW Learning 2.1 · 19/12/2026
 
 ## Giao diện chung · 19/12/2026

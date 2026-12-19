@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   SkipBack,
@@ -23,11 +23,11 @@ import { request } from "./http";
 import "./daily.css";
 import "./console.css";
 
-function wave(clip: AudioBuffer) {
+function wave(clip: AudioBuffer, scale: number) {
   const d = clip.getChannelData(0);
   return Array.from({ length: 480 }, (_, i) => {
     const slice = d.subarray((i * d.length) / 480, ((i + 1) * d.length) / 480);
-    const peak = Math.max(...slice, -Math.min(...slice)) * 27;
+    const peak = Math.max(...slice, -Math.min(...slice)) * scale;
     return "M" + i + " " + (28 - peak) + "v" + 2 * peak;
   }).join("");
 }
@@ -41,9 +41,10 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
     deck.rate = Math.min(220, Math.max(40, n));
     bpm(deck.rate);
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     function press(e: KeyboardEvent) {
       if (
+        e.shiftKey ||
         e.ctrlKey ||
         e.altKey ||
         e.metaKey ||
@@ -58,6 +59,7 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
         root.current?.querySelectorAll("button")[i]?.click();
     }
     function reset() {
+      root.current?.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       run(false);
     }
     window.addEventListener("keydown", press);
@@ -71,7 +73,8 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
     <section className="drums">
       <h2>
         <Grid3X3 />
-        Drum Pad <Link to="/studio">16 bước →</Link>
+        Drum Pad <small>{beat ? "Đang chạy" : "12 phím"}</small>{" "}
+        <Link to="/studio">16 bước →</Link>
       </h2>
       <div ref={root} className="pads">
         {pads.map((n, i) => (
@@ -79,6 +82,8 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
             key={n}
             onClick={(e) => {
               pause();
+              if (deck.beat !== undefined) deck.silence();
+              run(false);
               deck.hit(i);
               if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
                 e.currentTarget.animate(
@@ -94,7 +99,7 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
       </div>
       <div className="strip">
         <label>
-          Tempo{" "}
+          BPM{" "}
           <input
             aria-label="Tempo"
             type="number"
@@ -177,7 +182,10 @@ function Equalizer({
         ...band,
         hz: Math.round(
           20 *
-            Math.pow(11025 / 20, clamp((e.clientX - r.left) / r.width, 0, 1)),
+            Math.pow(
+              deck.nyquist / 20,
+              clamp((e.clientX - r.left) / r.width, 0, 1),
+            ),
         ),
         db:
           Math.round(
@@ -191,12 +199,12 @@ function Equalizer({
     <section className="eq">
       <h2>
         <SlidersHorizontal />
-        EQ Analyzer
+        EQ Analyzer <small>Hz · thang log</small>
       </h2>
       <small>
         {open
-          ? "Đáp ứng EQ (dB) · phổ A (dBFS)"
-          : "Phổ A · đỉnh từng dải (dBFS)"}
+          ? "EQ (dB) · phổ A toàn mẫu (dBFS)"
+          : "Phổ A toàn mẫu · đỉnh từng dải (dBFS)"}
       </small>
       <svg
         aria-label="Phổ tần số của A"
@@ -255,11 +263,15 @@ function Equalizer({
                 .join(" ")}
             />
             <circle
-              cx={(320 * Math.log(band.hz / 20)) / Math.log(11025 / 20)}
+              cx={(320 * Math.log(band.hz / 20)) / Math.log(deck.nyquist / 20)}
               cy={50 - (band.db * 50) / 12}
               r="5"
               fill="var(--peach)"
-            />
+            >
+              <title>
+                {band.hz} Hz · {band.db} dB · Q {band.q}
+              </title>
+            </circle>
           </>
         )}
       </svg>
@@ -269,13 +281,14 @@ function Equalizer({
           <span
             key={hz}
             style={{
-              left: (100 * Math.log(hz / 20)) / Math.log(11025 / 20) + "%",
+              left:
+                (100 * Math.log(hz / 20)) / Math.log(deck.nyquist / 20) + "%",
             }}
           >
             {hz === 2000 ? "2k" : hz}
           </span>
         ))}
-        <em>11k</em>
+        <em>{deck.nyquist.toLocaleString("vi-VN")} Hz</em>
       </div>
       <div className="strip">
         {(["hz", "db", "q"] as const).map((k, i) => (
@@ -285,7 +298,7 @@ function Equalizer({
               disabled={!open}
               type="number"
               min={[20, -12, 0.1][i]}
-              max={[11025, 12, 12][i]}
+              max={[deck.nyquist, 12, 12][i]}
               step={i ? 0.1 : 1}
               key={String(open) + band[k]}
               defaultValue={open ? band[k] : ""}
@@ -303,8 +316,18 @@ function Equalizer({
       </div>
       {open ? (
         <div className="strip">
-          <button onClick={() => play(3)}>Nghe EQ</button>
-          <button onClick={() => play(0)}>Bypass</button>
+          <button
+            aria-pressed={deck.selected === 3 && !!deck.source}
+            onClick={() => play(3)}
+          >
+            Nghe EQ
+          </button>
+          <button
+            aria-pressed={deck.selected === 0 && !!deck.source}
+            onClick={() => play(0)}
+          >
+            Bypass
+          </button>
           <button
             disabled={!undo.current.length}
             onClick={() => apply(undo.current.pop()!, false)}
@@ -312,9 +335,13 @@ function Equalizer({
             Hoàn tác
           </button>
           <button onClick={() => apply(initial)}>Đặt lại</button>
+          <small>
+            Q càng cao, dải tác động càng hẹp. Thử Q 1 rồi Q 4. Bypass phát A
+            gốc.
+          </small>
         </div>
       ) : (
-        <small>Mở chỉnh EQ sau khi trả lời</small>
+        <small>Khóa EQ để giữ bí mật X đến khi trả lời.</small>
       )}
     </section>
   );
@@ -323,6 +350,7 @@ export function Daily({ data }: { data: Library }) {
   const [restored, resetNotice] = useState(
     () => !!sessionStorage.getItem("dailyEQ"),
   );
+  const [attempt, retryLoad] = useState(0);
   const [id, next] = useState(
     () => sessionStorage.getItem("dailyEQ") || crypto.randomUUID(),
   );
@@ -376,7 +404,15 @@ export function Daily({ data }: { data: Library }) {
         await d.load(id);
         if (alive) {
           set(t);
-          show(d.clips.slice(0, 2).map(wave));
+          const pair = d.clips.slice(0, 2);
+          const peak = Math.max(
+            ...pair.map((clip) =>
+              clip
+                .getChannelData(0)
+                .reduce((v, x) => Math.max(v, Math.abs(x)), 0),
+            ),
+          );
+          show(pair.map((clip) => wave(clip, 26 / (peak || 1))));
           ready(d);
         }
       })
@@ -413,6 +449,13 @@ export function Daily({ data }: { data: Library }) {
       );
     }
     midnight();
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        stop();
+        paint(d.offset);
+      }
+    }
+    window.addEventListener("keydown", escape);
     window.addEventListener("focus", sync);
     window.addEventListener("blur", stop);
     window.addEventListener("pagehide", stop);
@@ -420,11 +463,12 @@ export function Daily({ data }: { data: Library }) {
       d.close();
       alive = false;
       window.clearTimeout(timer);
+      window.removeEventListener("keydown", escape);
       window.removeEventListener("focus", sync);
       window.removeEventListener("pagehide", stop);
       window.removeEventListener("blur", stop);
     };
-  }, [id]);
+  }, [id, attempt]);
   function paint(t: number) {
     if (seek.current) {
       seek.current.value = String(t);
@@ -445,13 +489,28 @@ export function Daily({ data }: { data: Library }) {
     return () => cancelAnimationFrame(frame);
   }, [deck, playing]);
   if (!deck || !trial)
-    return <p role="status">{error || "Đang chuẩn bị mẫu nghe…"}</p>;
+    return (
+      <p role="status">
+        {error || "Đang chuẩn bị mẫu nghe…"}
+        {error && (
+          <button
+            onClick={() => {
+              say("");
+              retryLoad((x) => x + 1);
+            }}
+          >
+            Thử lại
+          </button>
+        )}
+      </p>
+    );
   function pause() {
     deck!.stop();
     mark(-1);
     paint(deck!.offset);
   }
   function play(i: number) {
+    if (!retries.current.size) say("");
     window.dispatchEvent(new Event("deckstop"));
     deck!.play(
       i,
@@ -504,10 +563,24 @@ export function Daily({ data }: { data: Library }) {
       <section className="wave">
         <h2>
           <Music2 />
-          Nhận biết thay đổi EQ · ABX <small>Cơ bản</small>
+          Nhận biết thay đổi EQ · ABX <small>0,5 giây mỗi bản</small>
         </h2>
         <div className="monitor">
-          <div className="waves">
+          <div
+            className="waves"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #080d1999 " +
+                bounds[0] * 25 +
+                "%, transparent " +
+                bounds[0] * 25 +
+                "% " +
+                bounds[1] * 25 +
+                "%, #080d1999 " +
+                bounds[1] * 25 +
+                "%), repeating-linear-gradient(90deg,#7687aa29 0 1px,transparent 1px 6.25%)",
+            }}
+          >
             {waves.map((w, i) => (
               <div key={i}>
                 <b>{"AB"[i]}</b>
@@ -574,9 +647,12 @@ export function Daily({ data }: { data: Library }) {
               aria-label="Lặp đoạn"
               aria-pressed={loop}
               onClick={() => {
+                const position = deck.position();
+                pause();
                 deck.loop = !loop;
                 repeat(!loop);
-                move(deck.position());
+                deck.offset = position;
+                if (playing >= 0) play(playing);
               }}
             >
               <Repeat2 />
@@ -661,7 +737,11 @@ export function Daily({ data }: { data: Library }) {
               />
             </label>
           ))}
-          <small title="Hai bản có cùng mức năng lượng trung bình">
+          <small
+            tabIndex={0}
+            title="Hai bản có cùng mức năng lượng trung bình"
+            aria-label="RMS · Hai bản có cùng mức năng lượng trung bình"
+          >
             Cân mức RMS
           </small>
           <Link className="ownSource" to="/studio/compare">
@@ -776,7 +856,14 @@ export function Daily({ data }: { data: Library }) {
         <small>Gợi ý theo bài</small>
         <p>
           {done
-            ? "B giảm 6 dB tại 2,5 kHz (Q 1) trước cân mức. Hãy so độ sáng của tiếng vỗ tay với A."
+            ? (study
+                ? "Tự học. "
+                : correct
+                  ? "Đúng trên mẫu này. "
+                  : "Thử so lại. ") +
+              "B cắt 6 dB ở 2,5 kHz (Q 1) trước cân mức. So X với " +
+              trial.answer +
+              "."
             : "Nghe tiếng vỗ tay ở giây 0,5. So độ sáng của A và B với X."}
         </p>
         <button
@@ -822,18 +909,33 @@ export function Daily({ data }: { data: Library }) {
           {data.rewards.achievements.length || "Xem"} huy hiệu →
         </Link>
       </section>
-      <section className="quests">
+      <section className="quests" aria-live="polite">
         <h2>
           <ListChecks />
           Daily Quests
         </h2>
-        <a href="#daily">
+        <a
+          href="#daily"
+          onClick={() => {
+            document
+              .querySelector<HTMLButtonElement>(".sources button")
+              ?.focus();
+          }}
+        >
           {trial.today >= 3 ? "✓ " : ""}Luyện ABX{" "}
           <b>{Math.min(3, trial.today)}/3</b>
         </a>
+        <progress
+          aria-label="Lượt luyện ABX hôm nay"
+          max={3}
+          value={trial.today}
+        />
         <Link to="/practice/clap">
           {clap ? "✓ " : ""}Sửa đúng clap <b>{+clap}/1</b>
         </Link>
+        {clap && trial.today >= 3 && (
+          <Link to="/today">✓ Đủ hai nhiệm vụ · Kết thúc phiên</Link>
+        )}
         {due && (
           <Link to={"/learn/" + due.id}>
             Ôn · {due.title} <b>0/1</b>

@@ -121,3 +121,30 @@ Tại f33743a, cùng bản ghi clap/1 đã cấp 10 XP nhưng nhiệm vụ dùng
 Dùng LOCAL_ZONE khi cấp thưởng và đọc kết quả đúng đã lưu. Giữ ID clap/1 của 2.1. Thêm bảng daily_playback nếu chưa có, không đổi hàng daily_eq_v1. Mỗi nguồn chỉ lưu một lần khi đạt 500 ms. Đây là ngưỡng kỹ thuật để loại bấm lướt, không phải đo tai người. Clock của AudioContext đo khi phát và có gain, giới hạn đoạn không lặp theo độ dài còn lại chia tốc độ. Tua và dừng chốt khoảng cũ. Phần dưới mốc chưa lưu mất khi tải lại. API tin vào báo cáo của client cục bộ, kiểm tra ID đã mở, nguồn, ngưỡng và trạng thái chưa trả lời. Không chống giả mạo client chủ động. Lượt cũ thiếu bằng chứng chỉ giữ lịch sử. Bản 2.1 không biết lọc bảng mới, nên phục hồi bằng bản sao riêng khi cần quay lại.
 
 Chạy npm.cmd --prefix frontend run test:e2e:pc -- --list trước khi chạy bộ PC. Playwright lọc tag @pc, giữ @compact cho đợt khác. Mỗi ca dùng server cổng động và SQLite tạm. Xem tests/test_classroom_daily.py để lặp đo RMS và tỷ lệ 2,5 kHz so với 55 Hz. Đó là phép kiểm tra chênh lệch tương đối của bộ lọc, không đo chất lượng cảm nhận.
+
+## 2.2 · Nghiệm thu PC ngày 19/12/2026
+
+Máy Windows build 26300, Edge 159.0.4402.55, Node 22.22.0, npm 10.9.4, Python 3.11.9. HEAD đầu f33743a, mốc sửa nghiệp vụ fa147f8. Lệnh chạy từ gốc trong PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m api.contracts
+.\.venv\Scripts\python.exe -m pytest -q
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run test:unit
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:e2e:pc -- --list
+$env:PC_STAGE="repeat"
+npm.cmd --prefix frontend run test:e2e:pc -- --workers=3
+git diff --check
+```
+
+Chạy với SQLite tạm trên cổng động, không ghi bài vào thư viện cá nhân. Ảnh, số đo và log nằm trong .local-grading/pc-2.1.1-2.2. Vòng 0 before.log có 3 ca đỏ theo dự kiến. Giai đoạn 1 pyclap và clap đạt 16 Python, 4 Edge. Giai đoạn 2 p2py đạt 824 Python, v211 đạt 30 Edge, 4 Vitest. Giai đoạn 3 p3py và p3 đạt 18 Python và 12 Edge. Giai đoạn 4 p4 đạt 12 Edge. Các nhóm có ca trùng, không cộng dồn. Ca đến hạn dùng phản hồi home thay ngày trên trình duyệt, bộ Python kiểm tra cấp thưởng theo lịch riêng.
+
+Dùng before- và pc22- kèm today, practice, clap, result, quest rồi -1366.png hoặc -1920.png để đối chiếu trước sau. Thử với cùng dữ liệu khởi tạo, không so pixel động hoặc suy luận đáp án ngẫu nhiên. Ca controls-pc kiểm tra cả đúng và sai bằng cách đối chiếu bộ đệm X với A từ phía kiểm thử. Bộ thử tín hiệu 12 pad đo các đoạn PCM đầu khác nhau và so chuột với phím. Cần người nghe kiểm tra âm sắc và thiết bị phát. Không có kết luận về khả năng học lâu dài.
+
+Kiểm tra ma trận ở 100% đo bằng CSS pixel. Khung 1280 × 640 chỉ yêu cầu thao tác nghe và trả lời, cuộn tới công cụ dưới. Các khung 1280 × 720, 1344 × 756, 1366 × 768, 1440 × 900, 1536 × 864, 1920 × 1080 đo đủ sáu bảng và kiểm tra giao nhau. Zoom dùng cấu hình mặc định của Edge trong profile tạm với cửa sổ ngoài rộng 1920, xác minh devicePixelRatio 1,25 và 1,5 và đo lần lượt 1517 × 790 và 1264 × 659 trên máy thử. Đây là zoom trình duyệt. Không dùng giả lập cảm ứng. Đo sáu cặp chữ/nền từ computed style và viền ô nhập, không phải kiểm định mọi trạng thái hay mọi điểm chuyển sắc.
+
+Các lỗi tìm thấy khi chạy lại gồm liên kết ôn trùng bài ưu tiên, màu nền nút nộp bị ghi đè và bộ lắng nghe bàn phím gắn sau khi pad đã hiện. Giữ kiểm tra 12 âm và đổi sang gắn phím trước lần vẽ đầu. Dùng Page.captureScreenshot của Edge để lấy toàn bề mặt khi zoom vì thao tác chụp theo CSS pixel đã cắt mép phải. Kiểm tra thêm vị trí Coach và nút nghe lại. Giữ lại log cũ để đối chiếu.
+
+Kết quả giai đoạn 5. pytest -q đạt 825 với hai cảnh báo deprecation Starlette và Altair (finalpy.log), trong đó có khôi phục bản sao dựng đúng cấu trúc bảng EQ 2.1, chạy migration hai lần và kiểm tra XP. Lint, typecheck, build và 4 Vitest đạt. Sau các lượt 42/43 ở final.log và accepted.log, lượt pc22.log đạt 43/43, 0 bỏ qua. zoomfinal.log kiểm tra lại 2/2 sau khi đổi cách chụp. Hình compare-pc.png và zoom-and-session.png nằm trong thư mục chứng cứ. Có WinError 10054 khi đóng kết nối của server tạm, không mất bài ở ca recovery. Tương phản chữ đo 8,60–13,50:1 trên sáu cặp, viền ô nhập 4,43:1. Đáy sáu bảng tại 1280 × 720 là 678,125 px. Màn thấp và zoom cho phép cuộn dọc.

@@ -23,7 +23,7 @@ export class Deck {
     if (!this.output) {
       const { frequency, gain, Q } = this.filter;
       const volume = this.out.gain.value;
-      this.output = new AudioContext({ sampleRate: 22050 });
+      this.output = new AudioContext({ sampleRate: this.decoder.sampleRate });
       this.out = this.output.createGain();
       this.out.gain.value = volume;
       this.out.connect(this.output.destination);
@@ -67,13 +67,16 @@ export class Deck {
       }),
     );
   }
+  get nyquist() {
+    return this.decoder.sampleRate / 2;
+  }
   band(b: Band) {
     this.filter.frequency.value = b.hz;
     this.filter.gain.value = b.db;
     this.filter.Q.value = b.q;
     const f = Float32Array.from(
       { length: 161 },
-      (_, i) => 20 * Math.pow(11025 / 20, i / 160),
+      (_, i) => 20 * Math.pow(this.nyquist / 20, i / 160),
     );
     const mag = new Float32Array(f.length);
     this.filter.getFrequencyResponse(f, mag, new Float32Array(f.length));

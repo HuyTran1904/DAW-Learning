@@ -508,3 +508,12 @@ Khóa chính xác clap/1 cho ghi, lịch, huy hiệu và truy vấn theo ngày. 
 
 ### PC 2 · 2.1.1
 Bằng chứng phát theo lượt và nguồn, mốc 500 ms theo audio clock. Giữ lịch sử, tách tự học và lượt cũ. api.contracts, pytest -q 824 đạt 2 cảnh báo, lint/typecheck/build, test:unit 4 đạt. Lượt Edge p2 lỗi 3 ca do chữ trạng thái đẩy bảng xuống. Sửa và chạy test:e2e:pc -- --workers=3 đạt 30/30 (v211.log). Ảnh v211-silent và v211-complete-1366/1920 đối chiếu 0/3 và 3/3. Phần mềm không xác minh người nghe. Tiếp theo Hôm nay và hệ thống UI PC.
+
+### PC 3 · 2.2
+Kế hoạch và kết quả trên Hôm nay, bài phù hợp với nháp và lịch ôn, thao tác làm lại, bảng màu dịu cho PC. Dùng chung eq_counts và clap_passed. api.contracts, pytest nhóm classroom 18 đạt, build và 12 ca PC đạt trong p3.log (today-pc clap-pc guess-pc session-pc recovery.spec lesson.spec visual.spec roll.spec journey.spec). Xem p3-today-1366 và p3-passed. Ca đến hạn dùng phản hồi home điều chỉnh trong fixture, quy tắc ngày có test Python riêng. Server thử có một log đóng kết nối 10054. Tiếp theo kiểm tra sáu khu vực.
+
+### PC 4 · 2.2
+Dạng sóng PCM A/B cùng tỷ lệ đỉnh, phổ toàn mẫu và đáp ứng EQ dùng Nyquist của bộ giải mã, Q và bypass, phím tắt, thử lại tải, dừng bằng Escape và tiến độ ABX. Build và test:e2e:pc -- daily controls-pc audio-pc transport.spec session-pc --workers=3 đạt 12/12 (p4.log). Ảnh daily-1344.png đủ sáu vùng, đáy 718. Kiểm tra PCM 12 pad bằng chuột/phím, chuyển nguồn, đúng/sai, lỗi, 20 vòng và 20 lần đổi bài. Chưa thẩm âm bằng tai. Tiếp theo ma trận và hồi quy đầy đủ.
+
+### PC 5 · 2.2
+npm.cmd --prefix frontend run test:e2e:pc -- --list có 43 ca PC. Lượt đầu 42/43 do trùng liên kết ôn. Sau chỉnh, một lượt nhận thiếu âm đầu của pad. Chuyển đăng ký phím sang useLayoutEffect, sửa màu nút nộp và giữ assertion. Chạy lại --workers=3 đạt 43/43 (pc22.log), kiểm tra lại riêng ảnh zoom 2/2. pytest -q 825 đạt 2 cảnh báo, lint, typecheck, build, Vitest 4/4, diff --check đạt. Đã xem compare-pc.png và zoom-and-session.png. Chạy lại preview cục bộ bằng start-v2.cmd và kiểm tra đúng bản build trên 8765. Xem docs/v2/ACCEPTANCE.md và HANDOFF.md. Hoãn mobile, thẩm âm và quan sát người học thật.

@@ -5,6 +5,7 @@ import sqlite3
 from pydantic import BaseModel
 
 from coach.lesson_checks import INTERVALS
+from .quests import eq_counts
 
 
 def exercise_key(name: str, content: int) -> str:
@@ -37,6 +38,8 @@ class Summary(BaseModel):
     review: str | None
     days: int
     clap_today: bool
+    eq_today: int
+    review_due: bool
 
 
 def schema(db: sqlite3.Connection) -> None:
@@ -98,5 +101,7 @@ def summary(db: sqlite3.Connection, today: date) -> Summary:
     if any(a.reason=="Ôn đúng lịch" for a in awards):
         achievements.append("Trở lại đúng hẹn")
     schedule=db.execute("SELECT due FROM classroom_schedule WHERE exercise=?", (CLAP,)).fetchone()
-    return Summary(clap_today=clap_passed(db,today.isoformat()),total=sum(a.xp for a in awards),streak=streak,best=best,awards=awards,
+    return Summary(eq_today=min(3,eq_counts(db,today.isoformat())[2]),
+                   review_due=bool(schedule and schedule[0]<=today.isoformat()),
+                   clap_today=clap_passed(db,today.isoformat()),total=sum(a.xp for a in awards),streak=streak,best=best,awards=awards,
                    achievements=achievements,review=schedule[0] if schedule else None,days=len(days))

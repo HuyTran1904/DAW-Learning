@@ -24,6 +24,8 @@ const data: Library = {
     days: 0,
     review: null,
     clap_today: false,
+    eq_today: 0,
+    review_due: false,
   },
   goal: "",
   path: [],

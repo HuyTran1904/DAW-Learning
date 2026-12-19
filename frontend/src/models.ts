@@ -366,6 +366,8 @@ export type Summary = {
   review: string | null;
   days: number;
   clap_today: boolean;
+  eq_today: number;
+  review_due: boolean;
 };
 export type Syllabus = {
   lesson: string;

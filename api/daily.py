@@ -18,9 +18,7 @@ from pydantic import Field
 
 from .rewards import clap_passed
 from .classroom import Model, Conflict
-
-
-MIN_PLAY_MS = 500
+from .quests import MIN_PLAY_MS, eq_counts
 
 
 class Playback(Model):
@@ -105,14 +103,7 @@ def trial(path: Path, key: UUID, item: DailyAnswer | None = None, *, playback: P
                 guess = item.guess
                 db.execute("UPDATE daily_eq_v1 SET guess=?,day=? WHERE id=?", (guess,today,uid))
         clap = clap_passed(db, today)
-        total, correct, count, legacy = db.execute("""
-            WITH valid AS (
-                SELECT id FROM daily_playback WHERE milliseconds>=? GROUP BY id HAVING count(*)=3
-            )
-            SELECT count(v.id), count(v.id) FILTER(WHERE x=guess),
-                   count(v.id) FILTER(WHERE day=?), count(*)-count(v.id)
-            FROM daily_eq_v1 t LEFT JOIN valid v ON t.id=v.id
-            WHERE guess IN ('A','B')""", (MIN_PLAY_MS, today)).fetchone()
+        total, correct, count, legacy = eq_counts(db, today)
     return DailyTrial(answer=x if guess else "", guess=guess, total=total, correct=correct,
                  today=min(count,3), heard=heard, legacy=legacy, clap=clap, spectrum=pair()[2])
 

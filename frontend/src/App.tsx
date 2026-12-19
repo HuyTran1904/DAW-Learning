@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
 import { Cover } from "./Cover";
 import { useEffect, useState, useRef } from "react";
@@ -49,11 +50,17 @@ const tabs = [
   ["progress", "Tiến độ", ChartNoAxesColumn],
 ] as const;
 const title = "Sửa tiếng clap vào trễ";
-function HomeListen({ score }: { score: Score }) {
+function HomeListen({
+  score,
+  label = "Nghe mẫu",
+}: {
+  score: Score;
+  label?: string;
+}) {
   const { play, playing } = usePlayer();
   return (
     <button aria-pressed={!!playing} onClick={() => play(score, "Mẫu", false)}>
-      {playing ? "Dừng mẫu" : "Nghe mẫu"}
+      {playing ? "Dừng mẫu" : label}
     </button>
   );
 }
@@ -139,7 +146,10 @@ export function App({ store, label }: { store: Store; label: string }) {
         if (sequence.current === token) fail(true);
       });
   }
-  useEffect(reload, [store]);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    reload();
+  }, [store, pathname]);
   useEffect(() => {
     let timer = 0;
     function schedule() {
@@ -187,11 +197,17 @@ export function App({ store, label }: { store: Store; label: string }) {
       ),
     )
     .find(Boolean);
+  const reviewClap = passed && data.rewards.review_due && !unfinished;
+  const latest = data.results[0];
+  const previousResult = data.results[1];
+  const expectedMinutes = data.lessons.find(
+    (l) => l.id === "midi_edit",
+  )?.minutes;
   const nextLesson =
-    active && !passed
+    (active && !passed) || reviewClap
       ? undefined
       : unfinished || due || (passed ? suggestion : undefined);
-  const free = passed && !nextLesson;
+  const free = passed && !nextLesson && !reviewClap;
   const destination = nextLesson
     ? "/learn/" + nextLesson.id
     : free
@@ -202,7 +218,7 @@ export function App({ store, label }: { store: Store; label: string }) {
     <Link className="cta" to={destination}>
       {free
         ? "Chọn bài tự luyện"
-        : nextLesson?.due
+        : nextLesson?.due || reviewClap
           ? "Ôn lại"
           : active || nextLesson
             ? "Học tiếp"
@@ -238,7 +254,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             />
           </svg>
           <span>
-            DAW Learning<small>Studio · 2.1</small>
+            DAW Learning<small>Studio · 2.2</small>
           </span>
         </strong>
         <nav>
@@ -274,6 +290,12 @@ export function App({ store, label }: { store: Store; label: string }) {
         </div>
       </aside>
       <main>
+        {error && (
+          <div role="alert">
+            Chưa cập nhật tiến độ{" "}
+            <button onClick={reload}>Thử tải tiến độ</button>
+          </div>
+        )}
         <header>
           <span className="chapter">
             <span className="module">
@@ -335,77 +357,133 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Hôm nay</h1>
-                {data.rewards.review && (
-                  <Link to="/practice/clap">
-                    Lịch ôn clap · {data.rewards.review}
-                  </Link>
-                )}
-                {nextLesson || free ? (
-                  <section className="hero">
-                    <div>
-                      <b>
-                        {nextLesson
-                          ? nextLesson.minutes +
-                            " phút · " +
-                            nextLesson.steps +
-                            "/3 bước"
-                          : "Tự luyện"}
-                      </b>
-                      <h2>{nextLesson?.title || "Chọn thử thách tiếp theo"}</h2>
-                      <p>
-                        {nextLesson?.objective ||
-                          "Thử phân biệt hai bản phối bằng tai."}
-                      </p>
-                      {launch}
-                    </div>
-                    <Cover />
-                  </section>
-                ) : (
-                  <section className="hero">
-                    <div>
-                      <b>
-                        {active
-                          ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
-                          : "BÀI ĐẦU TIÊN"}{" "}
-                        / 100 BPM
-                      </b>
-                      <h2>{title}</h2>
-                      <p>
-                        {active
-                          ? data.draft.step === 4
-                            ? data.results[0]?.message
-                            : "Bạn đang ở bước " +
-                              steps[data.draft.step] +
-                              ". Clap thứ hai ở ô " +
-                              (1 + data.draft.score.notes[3].tick / 600) +
-                              "."
-                          : "Nghe nhịp trống, tìm tiếng vỗ tay lệch phách và kéo nó về đúng chỗ."}
-                      </p>
-                      <div className="tools">
+                <div className="todayGrid">
+                  {nextLesson || free ? (
+                    <section className="hero">
+                      <div>
+                        <b>
+                          {nextLesson
+                            ? "Dự kiến " +
+                              nextLesson.minutes +
+                              " phút · " +
+                              nextLesson.steps +
+                              "/3 bước"
+                            : "Tự luyện"}
+                        </b>
+                        <h2>
+                          {nextLesson?.title || "Chọn thử thách tiếp theo"}
+                        </h2>
+                        <p>
+                          {nextLesson?.objective ||
+                            "Thử phân biệt hai bản phối bằng tai."}
+                        </p>
                         {launch}
-                        <HomeListen score={data.target} />
                       </div>
+                      <Cover />
+                    </section>
+                  ) : (
+                    <section className="hero">
+                      <div>
+                        <b>
+                          {reviewClap
+                            ? "ĐẾN HẠN ÔN"
+                            : active
+                              ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
+                              : "BÀI ĐẦU TIÊN"}{" "}
+                          ·{" "}
+                          {expectedMinutes
+                            ? "Dự kiến " + expectedMinutes + " phút · "
+                            : ""}
+                          100 BPM
+                        </b>
+                        <h2>{title}</h2>
+                        <p>
+                          {reviewClap
+                            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
+                            : active
+                              ? data.draft.step === 4
+                                ? data.results[0]?.message
+                                : "Bạn đang ở bước " +
+                                  steps[data.draft.step] +
+                                  ". Clap thứ hai ở ô " +
+                                  (1 + data.draft.score.notes[3].tick / 600) +
+                                  "."
+                              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
+                        </p>
+                        <div className="tools">
+                          {launch}
+                          <HomeListen score={data.target} />
+                        </div>
+                      </div>
+                      <Cover />
+                    </section>
+                  )}
+                  <section className="plan">
+                    <h2>
+                      <CalendarDays /> Kế hoạch hôm nay
+                    </h2>
+                    <Link to="/practice/clap">
+                      Sửa đúng clap{" "}
+                      <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
+                    </Link>
+                    <Link to="/practice">
+                      Luyện nghe EQ · ABX{" "}
+                      <b>
+                        {data.rewards.eq_today === 3 ? "✓ " : ""}
+                        {data.rewards.eq_today}/3
+                      </b>
+                    </Link>
+                    {data.rewards.review && (
+                      <Link to="/practice/clap">
+                        {data.rewards.review_due
+                          ? "Đến hạn ôn clap"
+                          : "Lịch ôn clap"}{" "}
+                        · {data.rewards.review}
+                      </Link>
+                    )}
+                    {due && due.id !== nextLesson?.id && (
+                      <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>
+                    )}
+                    <small>Tự ghi hôm nay · {data.today ?? 0} phút</small>
+                    <Journal data={data} refresh={reload} />
+                  </section>
+                </div>
+                {latest && (
+                  <section className="recap">
+                    <div>
+                      <b>Clap thứ hai · Lần nộp gần nhất</b>
+                      <p>
+                        {previousResult &&
+                          "Độ lệch " +
+                            Math.abs(
+                              previousResult.score.notes[3].tick - 7200,
+                            ) /
+                              4 +
+                            " ms → " +
+                            Math.abs(latest.score.notes[3].tick - 7200) / 4 +
+                            " ms. "}
+                        {latest.message}
+                      </p>
+                      <small>
+                        {latest.passed
+                          ? "Chỉ xét nhịp thẳng trong bài này."
+                          : "Đếm bốn phách và đặt tiếng thứ hai vào ô 13."}
+                      </small>
                     </div>
-                    <Cover />
+                    <HomeListen score={latest.score} label="Nghe lại" />
+                    <Link to="/practice/clap">
+                      {latest.passed ? "Xem kết quả" : "Sửa bài"}{" "}
+                      <ChevronRight />
+                    </Link>
                   </section>
                 )}
-                <Link className="row" to="/practice">
-                  <AudioLines />
-                  Thử thách nghe · Nhận biết thay đổi EQ
-                  <ChevronRight />
-                </Link>
-                {data.resume && !nextLesson && (
+                {data.resume && !nextLesson && data.resume !== due?.id && (
                   <Link className="row" to={"/learn/" + data.resume}>
                     Tiếp tục ·{" "}
                     {data.lessons.find((l) => l.id === data.resume)?.title}
                     <ChevronRight />
                   </Link>
                 )}
-                <Journal data={data} refresh={reload} />
-                <Link className="row" to="/practice/clap">
-                  Sửa đúng clap hôm nay ·{" "}
-                  {data.rewards.clap_today ? "✓ 1/1" : "0/1"}
-                </Link>
                 <h3>Góc tự luyện</h3>
                 <div className="homeLinks">
                   <Link to="/progress/calendar" className="row">
@@ -874,7 +952,7 @@ function Editor({
         </div>
       </section>
       {draft.step === 4 && result ? (
-        <section aria-live="polite">
+        <section className="clapFeedback" aria-live="polite">
           <h3>
             {result.passed ? (
               <>
@@ -907,6 +985,14 @@ function Editor({
             Chỉ xét lưới thẳng của bài này (±10 ms), không đánh giá swing. Nghe
             lại hai bản và đếm bốn phách.
           </p>
+          {result.passed && (
+            <button
+              disabled={busy}
+              onClick={() => save(move(score, index, 7800), 0)}
+            >
+              Làm lại bài clap
+            </button>
+          )}
           {result.passed ? (
             <Link
               className="cta"

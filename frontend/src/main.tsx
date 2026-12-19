@@ -10,6 +10,6 @@ import "./night.css";
 import "./glow.css";
 createRoot(document.getElementById("root")!).render(
   <BrowserRouter>
-    <App store={http} label="2.1 · Thư viện cục bộ" />
+    <App store={http} label="2.2 · Thư viện cục bộ" />
   </BrowserRouter>,
 );
