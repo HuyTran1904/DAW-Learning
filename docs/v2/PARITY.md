@@ -6,7 +6,7 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 |---|---|---|---|---|---|---|
 |Phòng học|/today|Nghe, tiếp tục bài và tìm trong Học tập|hỏi, tìm toàn Studio|Đang làm|questions|lesson, journey|
 |Tổng quan|/progress|XP và lịch sử clap|tổng hợp toàn hồ sơ và kỹ năng|Đang làm|full|rewards|
-|Buổi học đầu tiên|/learn/start|—|thiết lập, xuất dự án, tiếp tục|Chưa làm|full|—|
+|Buổi học đầu tiên|/learn/start|hồ sơ, mục tiêu, 10 bước, A/B, ZIP, ghi chú, mở lại|hiển thị lộ trình ngay trong buổi đầu, thử với FL Studio|Đang làm|full|starter|
 |Lịch học ngày|/progress/calendar|gợi ý, quỹ ngày, thiết lập lịch|soát đề xuất và ôn|Đang làm|weekly|calendar|
 |Gia sư sản xuất nhạc|/learn/tutor|—|hỏi đáp, nguồn, mô hình cục bộ|Chưa làm|full|—|
 |Cây kỹ năng|/learn/:id|tiên quyết, checklist, ghi chú, mẫu, ôn|quản lý minh chứng, tài nguyên|Đang làm|capture|curriculum|
@@ -27,6 +27,6 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 
 ## Chuyển đổi
 
-Tới P7d, chưa có hàng nào được xác nhận tương đương toàn bộ V1. Xem tests/test_classroom.py và frontend/e2e cho phạm vi kiểm tra. Các hành vi còn lại trong bảng vẫn cần đối chiếu.
+Tới P7g, chưa có hàng nào được xác nhận tương đương toàn bộ V1. Xem tests/test_classroom.py và frontend/e2e cho phạm vi kiểm tra. Các hành vi còn lại trong bảng vẫn cần đối chiếu.
 
 V1 dùng Python 3.11, requirements-win311.lock và practice.sqlite3 cạnh app.py. start.cmd chạy Streamlit loopback. install.cmd và release_windows.py giữ nguyên. CI có thêm job classroom. API dùng DB riêng theo biến môi trường, bảng bổ sung, không ghi đồng thời từ V1. Trước chuyển thật phải đóng tiến trình ghi, backup SQLite, kiểm kê, phục hồi sang thư mục khác, mở lại bằng V1 và V2. Khi cần quay về, dừng V2 rồi chạy start.cmd trên thư viện tương thích. Không ghi snapshot cũ lên dữ liệu mới.

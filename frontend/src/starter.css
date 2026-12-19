@@ -1,0 +1,62 @@
+.starter {
+  max-width: 880px;
+  margin: auto;
+}
+.starter fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.starter .firstGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.starter audio,
+.starter progress {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  accent-color: #ffb48e;
+}
+.starter .checkStep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.starter .checkStep input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  accent-color: #ffb48e;
+}
+.starter .firstSave {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: sticky;
+  bottom: 8px;
+  background: #211f2b;
+  padding: 12px;
+  border-radius: 16px;
+  z-index: 2;
+  margin: 12px 0;
+}
+.starter .firstSave button {
+  flex-shrink: 0;
+}
+.starter details {
+  margin: 18px 0;
+}
+@media (max-width: 760px) {
+  .starter .firstSave {
+    bottom: 84px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

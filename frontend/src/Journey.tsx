@@ -74,8 +74,11 @@ export function Journey({ data, refresh }: Props) {
   return (
     <>
       <h1>Hành trình của tôi</h1>
-      <Link to="/learn/check">Khảo sát kiến thức →</Link>
-      <Link to="/learn/course">Giáo trình của tôi →</Link>
+      <div className="tools" role="group" aria-label="Công cụ học tập">
+        <Link to="/learn/start">Buổi học đầu tiên →</Link>
+        <Link to="/learn/check">Khảo sát kiến thức →</Link>
+        <Link to="/learn/course">Giáo trình của tôi →</Link>
+      </div>
       <label>
         Mục tiêu học
         <select

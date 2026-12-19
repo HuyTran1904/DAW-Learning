@@ -2,6 +2,8 @@
 
 ## DAW Learning 2.0 · 19/12/2026
 
+P7g trên 44f4ea6 đã thêm /learn/start, kiểm tra lưu qua V1, hai tab và hai WAV. 16 pytest liên quan, 2 Vitest, lint, build và 33/33 Edge trên source đạt. Gói mới trong dist/starter cài riêng, 23/23 pytest đạt. Tiếp theo Duyệt nhận xét và các phần còn thiếu ở PARITY.md.
+
 Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 
 Kiểm tra tích hợp d99c215 đạt 815 ca Python trên bản sao, 2 launcher chạy riêng, 2 Vitest và 31 Playwright. V2 thử riêng ở 127.0.0.1:8765. Các ca này chưa chứng minh đủ tính năng V1. Tiếp tục theo docs/v2/HANDOFF.md.
@@ -11,7 +13,7 @@ Kiểm tra tích hợp d99c215 đạt 815 ca Python trên bản sao, 2 launcher 
 |P0|Đạt|20 trang, 65 bài, 481 điểm kiểm tra. 800 pytest + 9 ca riêng, 5 lượt Edge, restore thử. Không dùng DB cá nhân.|
 |P1|Đang làm|Prototype có nhãn, 5 ca Edge và 2 ca Vitest. Cần kiểm tra zoom gốc và lỗi kết nối trên API.|
 |P2|Đang làm|API thật, restart, hai tab, thử lại mất phản hồi, DB chỉ đọc, hợp đồng đạt cục bộ. CI mới chưa chạy, thiếu kiểm tra tệp nhập.|
-|P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký có và không gắn bài đạt. Thiếu bản xuất gần nhất và thử thách nghe.|
+|P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký, hồ sơ buổi đầu, 10 bước, A/B, ZIP và mở lại. Thiếu bản xuất gần nhất và thử thách nghe.|
 |P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
 |P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
 |P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|

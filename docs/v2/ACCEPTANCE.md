@@ -1,5 +1,17 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7g · buổi học đầu tiên trên 44f4ea6
+
+Đặt DAW_TEST_ROOT đến thư mục Bản cài 2.0 starter/DAW-Learning-2-preview-win64 đã cài, chạy npm.cmd run test:e2e -- starter. Cả 2 ca đạt (.local-grading/kit-starter-edge.log).
+
+Chạy lại npm.cmd run test:e2e, 33/33 đạt sau 2,1 phút (.local-grading/starter-full.log), có WinError 10054 khi đóng kết nối. Cài từ gói mới qua install.cmd --no-pause tại Bản cài 2.0 starter, pip check đạt, pytest như dưới cộng tests/test_install.py đạt 23/23 với một cảnh báo Starlette (.local-grading/install-starter-v2.log và kit-starter-v2.log).
+
+Python 3.11 với tests/test_classroom.py, tests/test_classroom_rewards.py, tests/test_classroom_starter.py và tests/test_v2_baseline.py đạt 16/16, một cảnh báo Starlette (.local-grading/firstpython.log). Fixture gồm 30 phút, beat đã chọn và trường ngoài biểu mẫu. Đọc lại bằng V1 sau khi sửa, giữ trường riêng, ghi lặp thành công, tab cũ trả 409 và khóa lạ trả 422. PCM trong hai WAV khớp từng byte với Reference trong dự án ZIP. Đây là phép đối chiếu với bộ tạo âm V1, chưa nghe bởi người học.
+
+Trong frontend chạy npm.cmd run lint, run build và run test:unit đạt (2/2). Edge ở 390 và 1366, mở Học tập → Buổi học đầu tiên. Ban đầu audio chưa hiện thời lượng trước khi phát. Sau khi tải metadata, cả hai hiển thị 0:04 và phát B dừng A. Đánh dấu bước đầu, nhập ghi chú và tải lại còn dữ liệu. Ảnh .local-grading/starter-390.png và starter-1366.png. Lượt chạy chung đầu tiên 4 đạt, 2 lỗi do công cụ vào danh sách bài. Tách nhóm công cụ, giữ nguyên assertion hành trình.
+
+Gói riêng dist/starter/DAW-Learning-2-preview-win64.zip có SHA256 d2556f09950f5277a3043250bb95c4f3126541865bb0eb191f83a80c3919ea6c, 136127435 byte, 364 mục, 60 wheel. Đã kiểm CRC và loại trừ tệp SQLite, WAV, .env, node_modules, .venv, .local-grading. Gói được tạo trước khi ghi kết quả vào tài liệu này.
+
 ## P8 · bản thử đóng từ d99c215 với launcher và khóa wheel bổ sung
 
 Đặt DAW_TEST_ROOT trỏ tới thư mục đã cài, chạy npm run test:e2e từ frontend, Edge đạt 31/31 trong 1,9 phút (.local-grading/kit-edge.log). Mỗi ca khởi động api.e2e trên DB tạm.

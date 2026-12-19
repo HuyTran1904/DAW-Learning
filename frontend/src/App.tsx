@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
 import { Calendar } from "./Calendar";
+import { FirstSession } from "./Starter";
 import { Course, Portfolio } from "./Projects";
 import { Analyzer, History } from "./Analyzer";
 import { Compare } from "./Compare";
@@ -339,6 +340,10 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route
             path="/learn/course"
             element={<Course lessons={data.lessons} refresh={reload} />}
+          />
+          <Route
+            path="/learn/start"
+            element={<FirstSession lessons={data.lessons} refresh={reload} />}
           />
           <Route path="/studio/portfolio" element={<Portfolio />} />
         </Routes>

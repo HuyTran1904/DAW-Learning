@@ -299,6 +299,34 @@ export type Snapshot = {
   counts: Array<Count>;
   identifier: string | null;
 };
+export type Starter = {
+  version: string;
+  profile: StarterProfile;
+  steps: Array<StarterStep>;
+  choices: Array<string>;
+  suggested: string;
+  reason: string;
+};
+export type StarterProfile = {
+  levels: Array<string>;
+  genre: string;
+  gear: string;
+  short: string;
+  long: string;
+  minutes: number;
+  target: string;
+  checked: Array<string>;
+  reflection: string;
+};
+export type StarterStep = {
+  key: string;
+  title: string;
+  instruction: string;
+};
+export type StarterUpdate = {
+  version: string;
+  profile: StarterProfile;
+};
 export type State = {
   project: Project;
   revision: number;

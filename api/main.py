@@ -21,7 +21,8 @@ from . import classroom as service
 from . import lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from . import calendar
-from . import projects
+from . import projects, starter
+from coach import first_session, starter_project
 from coach import course
 from coach.progress import ProgressConflict
 
@@ -91,6 +92,24 @@ def create_app(path: Path) -> FastAPI:
     def home() -> service.Library:
         service.migrate(path)
         return service.library(path)
+
+    @api.get("/starter")
+    def first_lesson() -> starter.Starter:
+        return starter.read(first_session.load_session(path))
+
+    @api.put("/starter")
+    def save_first_lesson(item: starter.StarterUpdate) -> starter.Starter:
+        return starter.update(path, item)
+
+    @api.get("/starter/project.zip")
+    def starter_kit() -> Response:
+        return Response(starter_project.project_zip(), media_type="application/zip")
+
+    @api.get("/starter/{version}.wav")
+    def starter_wav(version: str) -> Response:
+        if version not in ("A", "B"):
+            raise ValueError
+        return Response(first_session.starter_audio(version == "B"), media_type="audio/wav")
 
     @api.put("/draft")
     def draft(item: service.Draft) -> service.Draft:
