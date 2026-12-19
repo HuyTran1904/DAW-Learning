@@ -517,3 +517,12 @@ Dạng sóng PCM A/B cùng tỷ lệ đỉnh, phổ toàn mẫu và đáp ứng 
 
 ### PC 5 · 2.2
 npm.cmd --prefix frontend run test:e2e:pc -- --list có 43 ca PC. Lượt đầu 42/43 do trùng liên kết ôn. Sau chỉnh, một lượt nhận thiếu âm đầu của pad. Chuyển đăng ký phím sang useLayoutEffect, sửa màu nút nộp và giữ assertion. Chạy lại --workers=3 đạt 43/43 (pc22.log), kiểm tra lại riêng ảnh zoom 2/2. pytest -q 825 đạt 2 cảnh báo, lint, typecheck, build, Vitest 4/4, diff --check đạt. Đã xem compare-pc.png và zoom-and-session.png. Chạy lại preview cục bộ bằng start-v2.cmd và kiểm tra đúng bản build trên 8765. Xem docs/v2/ACCEPTANCE.md và HANDOFF.md. Hoãn mobile, thẩm âm và quan sát người học thật.
+
+### Tiếp tục PC 2.2 · giai đoạn 3
+HEAD 5ce38bd. Hồi quy trước sửa loop-before.log tại 0,75× và 1,25×, tắt ở 0,86 s rồi cuối đoạn hiện 0,5 thay vì 1,5 s. Hover Lượt mới 1,14:1. Cả ba ca đều đỏ trước sửa. Nâng Hôm nay và Tiến độ với kế hoạch 4 bước, tỉ lệ EQ đã xác minh, độ lệch và nghe lại từ kết quả. pytest lớp học đạt 19. test:e2e:pc -- session-pc today-pc clap-pc lesson.spec rewards.spec recovery.spec có 8 đạt và một lỗi nhãn trùng, sửa câu hướng dẫn rồi chạy today-pc rewards.spec đạt 2. Đã xem learning-result và learning-progress-1366.png. Không đo mức độ thành thạo chung. Tiếp theo Loop và Drum Pad.
+
+### Tiếp tục PC 2.2 · giai đoạn 4
+Chụp vị trí trước khi đổi chế độ lặp, giữ playhead ở cuối đến lần phát mới. Lượt mới khi hover đạt 12,32:1. Pad sáng theo thời gian phát Web Audio, giảm sáng khi nghỉ, tách nhấn và phát. Đã xem loop-pads.png. loop-pc daily.spec controls-pc transport.spec đạt 11/11 (studiofix.log). daily-controls.spec controls-pc --fully-parallel --workers=4 --repeat-each=5 đạt 20/20 trong 44,2 s gồm 10 ca kiểm âm PCM 12 pad (pads4.log).
+
+### Tiếp tục PC 2.2 · giai đoạn 5
+pytest 825 đạt, hai cảnh báo thư viện. Lint, typecheck, build và Vitest 4/4 đạt. Edge 47/47 với 3 worker, không bỏ qua. Đã xem post-gallery.png, post-pc.png, post-zoom.png ở .local-grading/pc-2.1.1-2.2/. Đã chạy lại start-v2.cmd và kiểm tra /today, hash JS/CSS và trường EQ trên API ở 8765. Xem ACCEPTANCE.md và HANDOFF.md. Không thay schema, không phát triển thêm AI. Hoãn mobile và chưa thẩm âm chủ quan.

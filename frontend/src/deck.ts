@@ -38,7 +38,10 @@ export class Deck {
   filter = this.decoder.createBiquadFilter();
   source?: AudioBufferSourceNode;
   clips: AudioBuffer[] = [];
-  hits = new Set<AudioBufferSourceNode>();
+  private hits = new Map<
+    AudioBufferSourceNode,
+    { index: number; when: number }
+  >();
   beat?: number;
   speed = 1;
   rate = 100;
@@ -114,6 +117,12 @@ export class Deck {
       this.source = undefined;
     }
   }
+  setLoop(enabled: boolean) {
+    // Capture the wrapped position while the old loop bounds still apply.
+    this.stop();
+    this.loop = enabled;
+    return this.offset;
+  }
   play(i: number, end: () => void, blocked: () => void) {
     this.stop();
     this.silence();
@@ -139,7 +148,8 @@ export class Deck {
     s.onended = () => {
       if (this.source !== s) return;
       this.stop();
-      this.offset = this.left;
+      // A finished selection stays at its right marker. Only a new play rewinds.
+      this.offset = this.right;
       end();
     };
     if (this.loop) s.start(0, this.offset);
@@ -195,12 +205,23 @@ export class Deck {
     const s = this.ctx.createBufferSource();
     s.buffer = buf;
     s.connect(this.out);
-    this.hits.add(s);
+    this.hits.set(s, { index: i, when });
     s.onended = () => {
       s.disconnect();
       this.hits.delete(s);
     };
     s.start(when);
+  }
+  // Do not light scheduled hits before their Web Audio start time.
+  padLights() {
+    const now = this.output?.currentTime;
+    let mask = 0;
+    if (now !== undefined && this.output?.state === "running") {
+      for (const { index, when } of this.hits.values()) {
+        if (now >= when && now - when < 0.16) mask |= 1 << index;
+      }
+    }
+    return { mask, pending: this.hits.size > 0 || this.beat !== undefined };
   }
   sequence() {
     this.silence();
@@ -223,7 +244,7 @@ export class Deck {
   silence() {
     window.clearInterval(this.beat);
     this.beat = undefined;
-    for (const s of this.hits) {
+    for (const s of this.hits.keys()) {
       s.stop();
       s.disconnect();
     }

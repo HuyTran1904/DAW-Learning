@@ -25,6 +25,8 @@ const data: Library = {
     review: null,
     clap_today: false,
     eq_today: 0,
+    eq_total: 0,
+    eq_correct: 0,
     review_due: false,
   },
   goal: "",

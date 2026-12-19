@@ -533,20 +533,48 @@ fieldset.room {
     filter: none;
     box-shadow: none;
   }
+  .daily .answers button.cta:hover:enabled {
+    background: #ffd1aa;
+    color: #201821;
+    outline-color: #ffd1aa;
+    filter: none;
+  }
   .daily .pads button:nth-child(n) {
-    background: var(--raised);
+    background: #212d3d;
+    border-color: #71839a;
     box-shadow: none;
-    border-color: #76869e;
     text-shadow: none;
+    color: var(--ink);
+    transition:
+      background-color 120ms,
+      border-color 120ms;
   }
-  .daily .pads button:nth-child(3n + 1) {
-    border-color: var(--lav);
+  .daily .pads button:nth-child(n):hover {
+    background: #33465d;
+    border-color: #a7d6ed;
+    filter: none;
   }
-  .daily .pads button:nth-child(5n) {
-    border-color: var(--peach);
+  .daily .pads button:nth-child(n)[data-playing] {
+    background: #184a49;
+    border-color: #77d4bf;
+    box-shadow:
+      inset 0 -3px #77d4bf,
+      0 0 8px #77d4bf36;
+    transition: none;
   }
-  .daily .pads button:nth-child(9) {
-    border-color: var(--mint);
+  .daily .pads button[data-playing] small {
+    color: #cdfff3;
+  }
+  .daily .pads button:nth-child(n):is(:active, [data-held]) {
+    background: #d7c6f7;
+    border-color: #e5d8ff;
+    box-shadow: inset 0 3px 5px #151d3544;
+    transition: none;
+    color: #191629;
+    transform: translateY(1px);
+  }
+  .daily .pads button:nth-child(n):is(:active, [data-held]) small {
+    color: #383055;
   }
   main .hero .cta,
   main a.cta,
@@ -696,10 +724,6 @@ fieldset.room {
   .daily .eq .strip small {
     flex-basis: 100%;
   }
-  .daily .pads button:active {
-    background: var(--lav);
-    color: var(--bg);
-  }
   .daily .master b {
     float: none;
   }
@@ -734,5 +758,69 @@ fieldset.room {
   .recap + .row,
   .recap + h3 {
     margin-top: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .progressCards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-bottom: var(--gutter);
+  }
+  .progressCards section {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .progressCards h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    margin: 0;
+  }
+  .progressCards h2 svg {
+    color: var(--a);
+  }
+  .progressCards p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .progressCards a,
+  .milestones a {
+    margin-top: auto;
+    color: var(--lav);
+    min-height: 36px;
+  }
+  .progressCards small,
+  .planTip,
+  .feedbackListen small {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--sub);
+  }
+  .planTip {
+    margin: 8px 0 0;
+  }
+  .plan progress,
+  .progressCards progress {
+    display: block;
+    margin: 4px 0;
+  }
+  .clapFeedback {
+    scroll-margin: 32px;
+  }
+  .feedbackListen {
+    gap: 8px;
+  }
+  .feedbackListen button {
+    margin: 0;
+  }
+  .milestones {
+    padding: 20px;
   }
 }

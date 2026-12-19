@@ -44,7 +44,18 @@ for (const [width, height] of [
           width +
           ".png",
       });
+      const accuracy = await page.locator(".master p").innerText();
       await page.locator("nav a[href='/progress']").click();
+      await expect(page.locator(".progressCards")).toContainText(accuracy);
+      await expect(page.locator(".progressCards")).toContainText("4/4 bước");
+      await page.screenshot({
+        path:
+          "../.local-grading/pc-2.1.1-2.2/" +
+          process.env.PC_STAGE +
+          "-progress-" +
+          width +
+          ".png",
+      });
       await page.reload();
       await expect(page.locator("header")).toContainText("10 XP");
       expect(errors).toEqual([]);

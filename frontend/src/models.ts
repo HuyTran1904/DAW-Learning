@@ -367,6 +367,8 @@ export type Summary = {
   days: number;
   clap_today: boolean;
   eq_today: number;
+  eq_correct: number;
+  eq_total: number;
   review_due: boolean;
 };
 export type Syllabus = {

@@ -50,7 +50,10 @@ test(
     await expect(page.getByLabel("dB", { exact: true })).toHaveValue("6");
     await btn("Đặt lại").click();
     await expect(page.getByLabel("Hz", { exact: true })).toHaveValue("2500");
-    await page.screenshot({ path: "../.local-grading/eq-explore.png" });
+    const run = test.info().repeatEachIndex;
+    await page.screenshot({
+      path: "../.local-grading/eq-explore" + (run ? "-" + run : "") + ".png",
+    });
   },
 );
 test(

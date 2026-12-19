@@ -107,7 +107,10 @@ def test_api_evidence(tmp_path: Path) -> None:
     assert api.post(url,json={"guess":"B"}).status_code==409
     assert api.post(other,json={"guess":"study"}).json()["today"]==1
     assert api.post(other,json={"guess":"A"}).status_code==409
-    assert api.get("home").json()["rewards"]["total"]==0
+    summary = api.get("home").json()["rewards"]
+    assert summary["total"] == 0
+    assert summary["eq_total"] == summary["eq_today"] == 1
+    assert summary["eq_correct"] == first["correct"]
 
 
 def test_legacy_and_wrong(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

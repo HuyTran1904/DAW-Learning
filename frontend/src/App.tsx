@@ -199,6 +199,17 @@ export function App({ store, label }: { store: Store; label: string }) {
     .find(Boolean);
   const reviewClap = passed && data.rewards.review_due && !unfinished;
   const latest = data.results[0];
+  const { clap_today, eq_today, eq_correct, eq_total } = data.rewards;
+  const completed = Number(clap_today) + eq_today;
+  const remaining = 3 - eq_today;
+  const nextStep =
+    completed === 4
+      ? "Đã xong kế hoạch. Bạn có thể nghỉ hoặc nghe lại bài."
+      : !clap_today
+        ? "Đặt tiếng vỗ tay thứ hai vào phách 4."
+        : "Còn " +
+          remaining +
+          " lượt nghe. Đúng hay sai đều tính khi đã phát đủ ba bản.";
   const previousResult = data.results[1];
   const expectedMinutes = data.lessons.find(
     (l) => l.id === "midi_edit",
@@ -422,6 +433,11 @@ export function App({ store, label }: { store: Store; label: string }) {
                     <h2>
                       <CalendarDays /> Kế hoạch hôm nay
                     </h2>
+                    <progress
+                      aria-label="Số bước luyện hôm nay"
+                      value={completed}
+                      max={4}
+                    />
                     <Link to="/practice/clap">
                       Sửa đúng clap{" "}
                       <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
@@ -444,6 +460,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     {due && due.id !== nextLesson?.id && (
                       <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>
                     )}
+                    <p className="planTip">{nextStep}</p>
                     <small>Tự ghi hôm nay · {data.today ?? 0} phút</small>
                     <Journal data={data} refresh={reload} />
                   </section>
@@ -557,6 +574,80 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <StudioRibbon kind="progress" title="Tiến độ" />
+                <div className="progressCards">
+                  <section>
+                    <h2>
+                      <CalendarDays /> Hôm nay
+                    </h2>
+                    <p>
+                      {completed}/4 bước · {data.today ?? 0} phút tự ghi
+                    </p>
+                    <progress
+                      aria-label="Bước luyện hôm nay"
+                      value={completed}
+                      max={4}
+                    />
+                    <small>{nextStep}</small>
+                    <Link
+                      to={
+                        completed === 4
+                          ? "/today"
+                          : clap_today
+                            ? "/practice"
+                            : "/practice/clap"
+                      }
+                    >
+                      {completed === 4
+                        ? "Về Hôm nay"
+                        : clap_today
+                          ? "Nghe lượt tiếp"
+                          : "Luyện clap"}{" "}
+                      <ChevronRight />
+                    </Link>
+                  </section>
+                  <section>
+                    <h2>
+                      <AudioLines /> Phân biệt EQ
+                    </h2>
+                    <p>
+                      {eq_total
+                        ? eq_correct + "/" + eq_total + " lượt đúng"
+                        : "Chưa có lượt chấm"}
+                    </p>
+                    <small>
+                      Từ đầu · Chỉ xét mẫu EQ này.{" "}
+                      {eq_total
+                        ? "So độ sáng của tiếng vỗ tay ở giây 0,5."
+                        : "Phát A, B và X trước khi chọn."}
+                    </small>
+                    <Link to="/practice">
+                      Luyện nghe <ChevronRight />
+                    </Link>
+                  </section>
+                  <section>
+                    <h2>
+                      <Drum /> Nhịp clap
+                    </h2>
+                    <p>
+                      {latest
+                        ? "Độ lệch gần nhất · " +
+                          Math.abs(latest.score.notes[3].tick - 7200) / 4 +
+                          " ms"
+                        : "Chưa nộp bài"}
+                    </p>
+                    <small>
+                      {latest?.passed
+                        ? "Đạt trong bài này, giới hạn ±10 ms."
+                        : "Đếm bốn phách rồi so với mẫu."}{" "}
+                      {data.rewards.review &&
+                        "Ôn ngày " + data.rewards.review + "."}
+                    </small>
+                    <Link to="/practice/clap">
+                      {latest?.passed ? "Mở lại bài" : "Sửa nhịp"}{" "}
+                      <ChevronRight />
+                    </Link>
+                  </section>
+                </div>
                 <section className="milestones">
                   <b>Hành trình kỹ năng</b>
                   <p>
@@ -575,7 +666,11 @@ export function App({ store, label }: { store: Store; label: string }) {
                       Đến hạn ôn · {due.title}
                     </Link>
                   )}
-                  {data.results[0] && <p>{data.results[0].message}</p>}
+                  {!due && (
+                    <Link to="/learn">
+                      Xem lộ trình <ChevronRight />
+                    </Link>
+                  )}
                 </section>
                 <Link to="/progress/calendar" className="row">
                   <CalendarDays />
@@ -760,6 +855,9 @@ function Editor({
       setDraft({ ...draft, step: 4, revision: r.revision });
       refresh();
       setStatus("Đã lưu kết quả");
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLElement>(".clapFeedback")?.focus(),
+      );
     } catch (e) {
       setStatus(
         e instanceof Error && e.message === "conflict"
@@ -952,7 +1050,7 @@ function Editor({
         </div>
       </section>
       {draft.step === 4 && result ? (
-        <section className="clapFeedback" aria-live="polite">
+        <section className="clapFeedback" aria-live="polite" tabIndex={-1}>
           <h3>
             {result.passed ? (
               <>
@@ -963,6 +1061,15 @@ function Editor({
             )}
           </h3>
           <p>{result.message}</p>
+          <div className="tools feedbackListen">
+            {player("Nghe lại lần nộp", result.score)}
+            {previous && player("So với lần trước", previous.score)}
+            <small>
+              {result.passed
+                ? "Nghe lại khi đếm phách, rồi chuyển bài."
+                : "Đưa tiếng vỗ tay thứ hai về ô 13 rồi nghe lại."}
+            </small>
+          </div>
           <p>
             {result.practiced
               ? "Đã luyện"

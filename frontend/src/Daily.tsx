@@ -35,6 +35,17 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
   const [beat, run] = useState(false),
     [tempo, bpm] = useState(deck.rate),
     [swing, set] = useState(deck.swing);
+  const frame = useRef(0);
+  function light() {
+    cancelAnimationFrame(frame.current);
+    const { mask, pending } = deck.padLights();
+    root.current
+      ?.querySelectorAll("button")
+      .forEach((b, i) =>
+        b.toggleAttribute("data-playing", !!(mask & (1 << i))),
+      );
+    if (pending) frame.current = requestAnimationFrame(light);
+  }
   const tap = useRef(0),
     root = useRef<HTMLDivElement>(null);
   function rate(n: number) {
@@ -55,16 +66,30 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
       )
         return;
       const i = keys.indexOf(e.key.toLowerCase());
-      if (e.key.length === 1 && i >= 0)
-        root.current?.querySelectorAll("button")[i]?.click();
+      if (e.key.length === 1 && i >= 0) {
+        const button = root.current?.querySelectorAll("button")[i];
+        button?.setAttribute("data-held", "");
+        button?.click();
+      }
+    }
+    function release(e: KeyboardEvent) {
+      const i = keys.indexOf(e.key.toLowerCase());
+      root.current?.querySelectorAll("button")[i]?.removeAttribute("data-held");
     }
     function reset() {
-      root.current?.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      cancelAnimationFrame(frame.current);
+      root.current?.querySelectorAll("button").forEach((b) => {
+        b.removeAttribute("data-playing");
+        b.removeAttribute("data-held");
+      });
       run(false);
     }
+    window.addEventListener("keyup", release);
     window.addEventListener("keydown", press);
     window.addEventListener("deckstop", reset);
     return () => {
+      cancelAnimationFrame(frame.current);
+      window.removeEventListener("keyup", release);
       window.removeEventListener("keydown", press);
       window.removeEventListener("deckstop", reset);
     };
@@ -80,16 +105,13 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
         {pads.map((n, i) => (
           <button
             key={n}
-            onClick={(e) => {
+            aria-keyshortcuts={keys[i]}
+            onClick={() => {
               pause();
               if (deck.beat !== undefined) deck.silence();
               run(false);
               deck.hit(i);
-              if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-                e.currentTarget.animate(
-                  [{ background: "#526276" }, { background: "var(--raised)" }],
-                  160,
-                );
+              light();
             }}
           >
             <small>{keys[i].toUpperCase()}</small>
@@ -143,6 +165,7 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
             pause();
             if (beat) deck.silence();
             else deck.sequence();
+            light();
             run(!beat);
           }}
         >
@@ -516,7 +539,7 @@ export function Daily({ data }: { data: Library }) {
       i,
       () => {
         mark(-1);
-        paint(deck!.left);
+        paint(deck!.offset);
       },
       () => {
         mark(-1);
@@ -647,11 +670,8 @@ export function Daily({ data }: { data: Library }) {
               aria-label="Lặp đoạn"
               aria-pressed={loop}
               onClick={() => {
-                const position = deck.position();
-                pause();
-                deck.loop = !loop;
+                paint(deck.setLoop(!loop));
                 repeat(!loop);
-                deck.offset = position;
                 if (playing >= 0) play(playing);
               }}
             >
