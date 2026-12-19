@@ -219,6 +219,24 @@ function Equalizer({
             " L320 100"
           }
         />
+        <g fill="var(--sub)" fontSize="10">
+          <text x="3" y="11">
+            0
+          </text>
+          <text x="3" y="96">
+            −90
+          </text>
+          {open && (
+            <>
+              <text x="317" y="11" textAnchor="end">
+                +12
+              </text>
+              <text x="317" y="96" textAnchor="end">
+                −12
+              </text>
+            </>
+          )}
+        </g>
         {open && (
           <>
             <polyline
@@ -238,10 +256,19 @@ function Equalizer({
           </>
         )}
       </svg>
-      <div className="ticks">
-        20 Hz<span>100</span>
-        <span>500</span>
-        <span>2k</span>11k
+      <div className="ticks logTicks">
+        20 Hz
+        {[100, 500, 2000].map((hz) => (
+          <span
+            key={hz}
+            style={{
+              left: (100 * Math.log(hz / 20)) / Math.log(11025 / 20) + "%",
+            }}
+          >
+            {hz === 2000 ? "2k" : hz}
+          </span>
+        ))}
+        <em>11k</em>
       </div>
       <div className="strip">
         {(["hz", "db", "q"] as const).map((k, i) => (
@@ -323,10 +350,37 @@ export function Daily({ data }: { data: Library }) {
       mark(-1);
       window.dispatchEvent(new Event("deckstop"));
     }
+    let timer = 0;
+    let sequence = 0;
+    function sync() {
+      const current = ++sequence;
+      void request<Trial>("daily/" + id, "POST")
+        .then((t) => {
+          if (alive && current === sequence)
+            set((previous) => (previous?.answer && !t.answer ? previous : t));
+        })
+        .catch(() => {
+          if (alive) say("Chưa cập nhật được tiến độ. Hãy kiểm tra kết nối.");
+        });
+    }
+    function midnight() {
+      const day = 86400000;
+      timer = window.setTimeout(
+        () => {
+          sync();
+          midnight();
+        },
+        day - ((Date.now() + 7 * 3600000) % day) + 1000,
+      );
+    }
+    midnight();
+    window.addEventListener("focus", sync);
     window.addEventListener("blur", stop);
     window.addEventListener("pagehide", stop);
     return () => {
       alive = false;
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", sync);
       window.removeEventListener("pagehide", stop);
       window.removeEventListener("blur", stop);
       d.close();
@@ -375,8 +429,16 @@ export function Daily({ data }: { data: Library }) {
     pause();
     try {
       set(await request<Trial>("daily/" + id, "POST", { guess }));
-    } catch {
-      say("Chưa lưu được. Tải lại để kiểm tra lượt này.");
+    } catch (err) {
+      if (err instanceof Error && err.message === "conflict") {
+        say("Lượt này đã được trả lời ở tab khác. Đang đọc kết quả.");
+        try {
+          set(await request<Trial>("daily/" + id, "POST"));
+          say("Đã mở kết quả lưu ở tab khác.");
+        } catch {
+          say("Tải lại để mở kết quả ở tab khác.");
+        }
+      } else say("Chưa lưu được. Tải lại để kiểm tra lượt này.");
     } finally {
       wait(false);
     }
@@ -494,7 +556,12 @@ export function Daily({ data }: { data: Library }) {
               />
             </label>
           ))}
-          <small>Cân mức RMS</small>
+          <small title="Hai bản có cùng mức năng lượng trung bình">
+            Cân mức RMS
+          </small>
+          <Link className="ownSource" to="/studio/compare">
+            Dùng tệp của tôi →
+          </Link>
         </div>
         <div className="strip answers">
           {done ? (
@@ -567,7 +634,9 @@ export function Daily({ data }: { data: Library }) {
             : "Chưa có lượt chấm"}
         </p>
         <small>
-          Cần thêm lượt luyện · Thử lại với nguồn khác trước khi kết luận.
+          {trial.total < 3
+            ? "Cần thêm lượt luyện · So tiếng vỗ tay trong cả ba nguồn."
+            : "Kết quả chỉ áp dụng cho mẫu này. Thử lại với tệp khác để kiểm tra."}
         </small>
         <Link to="/progress">
           {data.rewards.achievements.length || "Xem"} huy hiệu →
@@ -585,8 +654,11 @@ export function Daily({ data }: { data: Library }) {
         <Link to="/practice/clap">
           {clap ? "✓ " : ""}Sửa đúng clap <b>{+clap}/1</b>
         </Link>
-        {due && <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>}
-        <Link to="/studio/compare">Dùng tệp của tôi →</Link>
+        {due && (
+          <Link to={"/learn/" + due.id}>
+            Ôn · {due.title} <b>0/1</b>
+          </Link>
+        )}
       </section>
     </div>
   );

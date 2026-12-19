@@ -58,3 +58,18 @@ test("daily controls, pad PCM, EQ dragging and enlarged layout", async ({
     await page.evaluate(() => document.body.scrollWidth),
   ).toBeLessThanOrEqual(720);
 });
+
+test("two tabs keep the first saved EQ answer",async({page,server,context})=>{
+ await page.goto(server.url+"/practice")
+ await expect(page.getByText("X giống A",{exact:true})).toBeVisible()
+ const id=await page.evaluate(()=>sessionStorage.getItem("dailyEQ")!)
+ const second=await context.newPage()
+ await second.addInitScript(value=>sessionStorage.setItem("dailyEQ",value),id)
+ await second.goto(server.url+"/practice")
+ await expect(second.getByText("X giống B",{exact:true})).toBeVisible()
+ await page.getByText("X giống A",{exact:true}).click()
+ await expect(page.getByText("Lượt mới",{exact:true})).toBeVisible()
+ await second.getByText("X giống B",{exact:true}).click()
+ await expect(second.locator(".answers b")).toHaveText(await page.locator(".answers b").innerText())
+ await expect(second.locator(".master p")).toHaveText(/^[01]\/1 lượt đúng$/)
+})

@@ -2,6 +2,8 @@
 
 ## DAW Learning 2.1 · P0–P5
 
+Sau c78d36e · Đã kiểm mốc 00:00 UTC+7, khôi phục X, xung đột hai tab, sửa trục Hz và thêm thang dB. Pytest daily 2/2, Edge daily và profile 10/10. Mở http://127.0.0.1:8765/practice.
+
 Edge lesson.spec 5/5 trên DB tạm. Ảnh .local-grading/p0-390.png và p0-1366.png. V2 còn CTA cố định và tên hàng mất khi cuộn.
 
 2.1 P1 · Edge 5/5, p1-390.png và p1-1366.png. Màu xanh đêm, sửa sticky. Chưa kiểm toàn bộ trạng thái tương phản.

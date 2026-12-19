@@ -256,3 +256,21 @@
     margin-left: 0;
   }
 }
+.logTicks {
+  position: relative;
+}
+.logTicks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.logTicks em {
+  font-style: normal;
+}
+.daily .ownSource {
+  margin-left: auto;
+  min-height: 36px;
+  font-size: 13px;
+}
+.daily .quests a {
+  min-height: 44px;
+}

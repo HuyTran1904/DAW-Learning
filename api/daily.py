@@ -51,6 +51,10 @@ def pair() -> tuple[bytes, bytes, list[float]]:
     return encode(x), encode(y), spectrum
 
 
+def local_day() -> str:
+    return datetime.now(LOCAL_ZONE).date().isoformat()
+
+
 def trial(path: Path, key: UUID, item: DailyAnswer | None = None) -> DailyTrial:
     with database(path) as db:
         db.execute("BEGIN IMMEDIATE")
@@ -59,7 +63,7 @@ def trial(path: Path, key: UUID, item: DailyAnswer | None = None) -> DailyTrial:
         uid = str(key)
         db.execute("INSERT OR IGNORE INTO daily_eq_v1(id,x) VALUES (?,?)", (uid,choice("AB")))
         x, guess = db.execute("SELECT x,guess FROM daily_eq_v1 WHERE id=?", (uid,)).fetchone()
-        today = datetime.now(LOCAL_ZONE).date().isoformat()
+        today = local_day()
         if item:
             if guess and item.guess != guess:
                 raise Conflict

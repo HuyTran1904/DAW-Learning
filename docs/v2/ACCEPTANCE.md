@@ -1,5 +1,7 @@
 # Kiểm chứng 2.1 · Windows, Edge, Python 3.11
 
+Sau c78d36e, pytest tests/test_classroom_daily.py đạt 2/2 gồm 23:59 → 00:00 UTC+7 bằng đồng hồ thử và phục hồi sang tệp khác, giữ X và thống kê. npm.cmd run build, lint và npm.cmd run test:e2e -- daily profile.spec đạt 10/10 trên Edge, gồm hai tab trả lời khác nhau cùng ID (.local-grading/p5sync.log). Sau khi chuyển liên kết tệp riêng lên thanh nghe và căn mốc tần số theo log, đáy 6 vùng ở y=720 trên 1366 và 771 trên 1440 với DB trống. Ảnh mới nhất daily-1366.png, daily-390.png, eq-explore.png. Chưa chạy lại toàn bộ hai bộ test sau thay đổi này.
+
 Từ 86fd3c8 trên feature/daw-learning-2-frontend. Mỗi máy chủ api.e2e dùng SQLite tạm. Ảnh và log dưới .local-grading, không đưa vào Git.
 
 - P0 và P1 chạy npm.cmd run test:e2e -- lesson.spec trong frontend. Mỗi lượt 5/5. Ảnh p0-390.png, p1-390.png và hai ảnh 1366 cùng tên. Trang đầu trên 1366 có nút nghe trong bài ở y=269 px sau thay đổi.

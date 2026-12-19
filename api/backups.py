@@ -35,6 +35,10 @@ def inspect(path: Path) -> list[Count]:
                             ("classroom_schedule","Lịch thực hành")):
             if table in tables:
                 counts[label]=db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+        if "daily_eq_v1" in tables:
+            counts["Lượt EQ đã chấm"] = db.execute(
+                "SELECT count(*) FROM daily_eq_v1 WHERE guess IN ('A','B')"
+            ).fetchone()[0]
         if "classroom_xp" in tables:
             counts["XP"]=db.execute("SELECT coalesce(sum(xp),0) FROM classroom_xp").fetchone()[0]
         if "classroom_drafts" in tables:
