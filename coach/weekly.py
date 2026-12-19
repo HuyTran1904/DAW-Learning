@@ -117,7 +117,8 @@ def add_minutes(path: Path, day: date, minutes: int, expected: int | None, *, sk
         return total
 
 
-def record_day(path: Path, day: date, minutes: int | None, note: str) -> None:
+def record_day(path: Path, day: date, minutes: int | None, note: str, *,
+               expected: tuple[int | None, str] | None = None) -> None:
     if minutes is not None and (type(minutes) is not int or not 0 <= minutes <= 1440):
         raise ValueError("Số phút thực hành phải trong khoảng từ 0 đến 1440.")
     if len(note) > 2000 or (minutes is None and note.strip()):
@@ -125,6 +126,10 @@ def record_day(path: Path, day: date, minutes: int | None, note: str) -> None:
     with database(path) as conn:
         _schema(conn)
         conn.execute("BEGIN IMMEDIATE")
+        if expected is not None:
+            current = conn.execute("SELECT actual,note FROM practice_days WHERE day=?", (day.isoformat(),)).fetchone()
+            if (current or (None, "")) != expected:
+                raise ValueError("Nhật ký đã thay đổi. Mở lại trước khi ghi.")
         if sum(_assigned(conn, day).values()) > (minutes or 0):
             raise ValueError("Giảm số phút đã gắn với bài trước khi giảm hoặc xóa tổng nhật ký.")
         if minutes is None:

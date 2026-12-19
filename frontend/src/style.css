@@ -598,3 +598,4 @@ textarea {
 main {
   overflow-wrap: anywhere;
 }
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px;margin:14px 0}.calendar button{padding:7px 0;flex-direction:column;gap:0;background:var(--panel)}.calendar button small{font-size:11px;color:var(--mint)}.calendar button[aria-current=date]{outline:2px solid var(--peach);color:var(--peach)}

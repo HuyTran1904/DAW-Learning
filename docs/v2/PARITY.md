@@ -7,7 +7,7 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 |Phòng học|/today|Nghe, tiếp tục bài và tìm trong Học tập|hỏi, tìm toàn Studio|Đang làm|questions|lesson, journey|
 |Tổng quan|/progress|XP và lịch sử clap|tổng hợp toàn hồ sơ và kỹ năng|Đang làm|full|rewards|
 |Buổi học đầu tiên|/learn/start|—|thiết lập, xuất dự án, tiếp tục|Chưa làm|full|—|
-|Lịch học ngày|/learn/day|gợi ý theo daily_tasks|ngân sách, thiết lập lịch|Đang làm|weekly|journey|
+|Lịch học ngày|/progress/calendar|gợi ý, quỹ ngày, thiết lập lịch|soát đề xuất và ôn|Đang làm|weekly|calendar|
 |Gia sư sản xuất nhạc|/learn/tutor|—|hỏi đáp, nguồn, mô hình cục bộ|Chưa làm|full|—|
 |Cây kỹ năng|/learn/:id|tiên quyết, checklist, ghi chú, mẫu, ôn|quản lý minh chứng, tài nguyên|Đang làm|capture|curriculum|
 |Giáo trình của tôi|/learn/course|—|nhập CSV, đề cương, mở bài|Chưa làm|capture|—|
@@ -20,8 +20,8 @@ GROUPS trong coach/studio_ui.py có 20 trang. coach.curriculum.SKILLS có 65 bà
 |So sánh tham chiếu|/studio/compare|A/B, ABX, cân mức, CSV|phổ, mốc gợi ý, ghi chú|Đang làm|full|compare|
 |Lịch sử dự án|/studio/history|phiên bản, chênh lệch|mốc, ghi chú, xuất|Đang làm|full|analyzer|
 |Portfolio|/studio/portfolio|—|hồ sơ, xuất phiếu|Chưa làm|full|—|
-|Tổng kết tuần|/progress|phút theo bài, tổng tuần|mục tiêu, ghi chú ngày|Đang làm|weekly|journey|
-|Tổng kết tháng|/progress/month|—|lịch và tổng hợp|Chưa làm|full|—|
+|Tổng kết tuần|/progress/calendar|phút theo bài, mục tiêu, ghi chú ngày, CSV|phân bổ và đối chiếu tuần|Đang làm|weekly|journey, calendar|
+|Tổng kết tháng|/progress/calendar|lịch và số phút|tổng hợp, so sánh tháng|Đang làm|full|calendar|
 |Dữ liệu và quyền riêng tư|/profile|snapshot, restore riêng|pilot, cấu hình và kiểm tra mô hình hiện có|Đang làm|full|profile|
 |Duyệt nhận xét|/profile/review|—|duyệt, xuất, mở ca|Chưa làm|full|—|
 

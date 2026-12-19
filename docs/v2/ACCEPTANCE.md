@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7e · sau c14bc14
+
+17 pytest test_classroom và test_weekly_goals đạt. Build và hai ca Edge -- calendar đạt, 1366 và 390 px. Ghi 30 phút kèm ghi chú, đổi mục tiêu và chỉ tiêu 90 phút, tải lại vẫn hiện 30/90, xuất CSV 8 tuần. Xem .local-grading/calendar.log và calendar-390.png. Chưa đối chiếu đầy đủ màn tổng kết tháng.
+
 ## Tích hợp P0–P7d tại d075855
 
 - git archive d075855 giải nén vào .local-grading/v2-check-d075855 không chứa DB gốc. Python 3.11 chạy -X utf8 -m pytest -q -rs --tb=short. 815 đạt, 0 lỗi, 2 bỏ qua do thiếu launcher ngay trong bản sao. Hai cảnh báo Starlette và Altair. Chạy lại tests/test_install.py -k windows_console_exit_status tại checkout có .venv, cả hai đạt. Xem .local-grading/final-python.log.

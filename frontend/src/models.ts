@@ -24,6 +24,24 @@ export type Award = {
   reason: string;
   xp: number;
 };
+export type Block = {
+  skill: string;
+  minutes: number;
+  action: string;
+  reason: string;
+};
+export type Calendar = {
+  selected: string;
+  today: string;
+  plan: Plan;
+  target: Target;
+  measures: Array<Measure>;
+  month: Array<Day>;
+  week: Array<Day>;
+  blocks: Array<Block>;
+  reviews: Array<string>;
+  free: number;
+};
 export type Check = {
   state: State;
   attempt_id: string;
@@ -49,6 +67,13 @@ export type Cue = {
   gain_a: number;
   gain_b: number;
   matched: boolean;
+};
+export type Day = {
+  date: string;
+  budget: number | null;
+  actual: number | null;
+  note: string;
+  exports: Array<string>;
 };
 export type Detail = {
   notes: Notes;
@@ -88,6 +113,12 @@ export type Explanation = {
   explanation: string;
   review: string;
 };
+export type Journal = {
+  actual: number;
+  note: string;
+  expected: number | null;
+  expected_note: string;
+};
 export type Lesson = {
   id: string;
   title: string;
@@ -118,6 +149,12 @@ export type Log = {
   saved: string;
   score: number;
   csv: string;
+};
+export type Measure = {
+  label: string;
+  recorded: number;
+  target: number;
+  available: number;
 };
 export type Metric = {
   name: string;
@@ -176,6 +213,13 @@ export type Past = {
   selected: string;
   correct: string;
 };
+export type Plan = {
+  total: number;
+  it: number;
+  piano: number;
+  vocal: number;
+  goal: string;
+};
 export type Project = {
   style: "R&B" | "Trap";
   patterns: Array<Part>;
@@ -215,6 +259,10 @@ export type Room = {
   initial: Project;
   last: Outcome | null;
 };
+export type SaveTarget = {
+  target: Target;
+  expected: Target;
+};
 export type Score = {
   notes: Array<Note>;
   bpm: number;
@@ -246,6 +294,13 @@ export type Summary = {
   achievements: Array<string>;
   review: string | null;
   days: number;
+};
+export type Target = {
+  minutes: number;
+  active: number;
+  ear: number;
+  quiz: number;
+  exports: number;
 };
 export type Track = {
   name: string;

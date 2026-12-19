@@ -20,6 +20,7 @@ from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
 from . import lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
+from . import calendar
 from coach.progress import ProgressConflict
 
 
@@ -228,6 +229,26 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/stems")
     async def stems(request: Request,sizes: str) -> practice.Comparison:
         return await run_in_threadpool(practice.compare,await request.body(),sizes)
+
+    @api.get("/calendar")
+    def schedule(day: str="") -> calendar.Calendar:
+        return calendar.calendar(path,day)
+
+    @api.put("/calendar/plan")
+    def plan(day: str,item: calendar.Plan) -> None:
+        calendar.save_plan(path,day,item)
+
+    @api.put("/calendar/target")
+    def target(day: str,item: calendar.SaveTarget) -> None:
+        calendar.save_target(path,day,item)
+
+    @api.put("/calendar/journal")
+    def journal(day: str,item: calendar.Journal) -> None:
+        calendar.journal(path,day,item)
+
+    @api.get("/calendar/csv")
+    def weeks(day: str) -> Response:
+        return Response(calendar.csv(path,day),media_type="text/csv")
 
     app.include_router(api)
     if BUILD.is_dir():

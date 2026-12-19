@@ -15,7 +15,7 @@ Kiểm tra tích hợp d075855 đạt 815 ca Python trên bản sao, 2 launcher 
 |P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
 |P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
 |P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|
-|P7|Đang làm|Analyzer, lịch sử, A/B, ABX, CSV, backup, luyện tai, khảo sát và stem có luồng chính. Còn đối chiếu chuyên sâu, công cụ, cài đặt và nâng cao.|
+|P7|Đang làm|Có lịch học, chỉ tiêu, CSV tuần, Analyzer, lịch sử, A/B, ABX, backup, luyện tai, khảo sát và stem. Tiếp tục theo PARITY.md.|
 |P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|
 
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)
