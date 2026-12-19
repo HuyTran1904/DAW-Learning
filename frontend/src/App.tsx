@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
-import {Analyzer,History} from "./Analyzer"
-import {Compare} from "./Compare"
-import {Profile} from "./Profile"
-import {Diagnostic,Ear,Stems} from "./Practice"
+import { Analyzer, History } from "./Analyzer";
+import { Compare } from "./Compare";
+import { Profile } from "./Profile";
+import { Diagnostic, Ear, Stems } from "./Practice";
 import { Roll } from "./Roll";
 import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
@@ -132,7 +132,9 @@ export function App({ store, label }: { store: Store; label: string }) {
       <main>
         <header>
           <span>PHÒNG HỌC</span>
-          <Link to="/profile"><small>{label} · Hồ sơ</small></Link>
+          <Link to="/profile">
+            <small>{label} · Hồ sơ</small>
+          </Link>
         </header>
         <Routes>
           <Route
@@ -179,7 +181,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                 )}
                 <Journal data={data} refresh={reload} />
                 <h3>Góc tự luyện</h3>
-                <History latest/>
+                <History latest />
                 <Link className="row" to="/learn">
                   <Map />
                   Hành trình của tôi
@@ -206,7 +208,10 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Luyện tập</h1>
-                <Link className="row" to="/practice/ear"><AudioLines/>Luyện tai</Link>
+                <Link className="row" to="/practice/ear">
+                  <AudioLines />
+                  Luyện tai
+                </Link>
                 <Link className="row" to="/studio">
                   <SlidersHorizontal />
                   Thực hành DAW
@@ -224,13 +229,16 @@ export function App({ store, label }: { store: Store; label: string }) {
             }
           />
           <Route path="/studio" element={<Studio refresh={reload} />} />
-          <Route path="/studio/analyze" element={<Analyzer/>}/>
-          <Route path="/studio/history" element={<History/>}/>
-          <Route path="/studio/compare" element={<Compare/>}/>
-          <Route path="/profile" element={<Profile/>}/>
-          <Route path="/practice/ear" element={<Ear/>}/>
-          <Route path="/studio/stems" element={<Stems/>}/>
-          <Route path="/learn/check" element={<Diagnostic refresh={reload}/>}/>
+          <Route path="/studio/analyze" element={<Analyzer />} />
+          <Route path="/studio/history" element={<History />} />
+          <Route path="/studio/compare" element={<Compare />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/practice/ear" element={<Ear />} />
+          <Route path="/studio/stems" element={<Stems />} />
+          <Route
+            path="/learn/check"
+            element={<Diagnostic refresh={reload} />}
+          />
           <Route
             path="/progress"
             element={

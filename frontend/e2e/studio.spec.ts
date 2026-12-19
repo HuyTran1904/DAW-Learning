@@ -66,13 +66,11 @@ for (const width of [1366, 390])
       } else {
         expect(bytes.toString("ascii", 0, 4)).toBe("MThd");
         page.once("dialog", (dialog) => dialog.accept());
-        await page
-          .getByLabel("Mở lại dự án hoặc MIDI")
-          .setInputFiles({
-            name: "export.mid",
-            mimeType: "audio/midi",
-            buffer: bytes,
-          });
+        await page.getByLabel("Mở lại dự án hoặc MIDI").setInputFiles({
+          name: "export.mid",
+          mimeType: "audio/midi",
+          buffer: bytes,
+        });
         await expect(page.getByText("Đã lưu dự án")).toBeVisible();
         await expect(page.locator(".clip")).toHaveCount(4);
       }

@@ -4,6 +4,8 @@
 
 Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 
+Kiểm tra tích hợp d075855 đạt 815 ca Python trên bản sao, 2 launcher chạy riêng, 2 Vitest và 27 Playwright. V2 thử riêng ở 127.0.0.1:8765. Các ca này chưa chứng minh đủ tính năng V1. Tiếp tục theo docs/v2/HANDOFF.md.
+
 |Mốc|Trạng thái|Bằng chứng, rủi ro và bước tiếp|
 |---|---|---|
 |P0|Đạt|20 trang, 65 bài, 481 điểm kiểm tra. 800 pytest + 9 ca riêng, 5 lượt Edge, restore thử. Không dùng DB cá nhân.|

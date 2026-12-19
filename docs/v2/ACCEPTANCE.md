@@ -1,5 +1,11 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## Tích hợp P0–P7d tại d075855
+
+- git archive d075855 giải nén vào .local-grading/v2-check-d075855 không chứa DB gốc. Python 3.11 chạy -X utf8 -m pytest -q -rs --tb=short. 815 đạt, 0 lỗi, 2 bỏ qua do thiếu launcher ngay trong bản sao. Hai cảnh báo Starlette và Altair. Chạy lại tests/test_install.py -k windows_console_exit_status tại checkout có .venv, cả hai đạt. Xem .local-grading/final-python.log.
+- Sau Prettier, npm run lint, typecheck, test:unit (2/2), build, test:e2e (27/27 trong 1,7 phút) đều đạt. Log .local-grading/final-*.log. Nút nghe ở y=336 và 291 px tại 1366 và 390, 2 thao tác. Edge thật, kích thước và cảm ứng mô phỏng. Chưa xác minh zoom trình duyệt gốc hay người học.
+- Khởi chạy riêng api.preview trên loopback 8765, kiểm tra HTTP 200 trang /today, health schema 1, home trả 65 bài. Không dùng DAW_LIBRARY, chỉ dùng .local-grading/v2/preview.sqlite3 mới. Không đổi start.cmd, không push GitHub hoặc phát hành. P8 chưa chạy.
+
 ## P7d · sau e564671
 
 pytest test_ear_round và test_classroom đạt 15, build và test:e2e -- practice đạt 2/2. Dùng chung lời dẫn cho 39 chủ đề. Trên 1366 và 390 phát mẫu Cao độ, trả lời và tải lại, xem câu tiếp, lưu khảo sát, phân tích hai WAV pulse và signal_flow. .local-grading/practice.log và stems-*.png. Chưa kiểm tra toàn bộ chủ đề qua UI, thu âm, bài nhại, A/B stem và phát lặp theo vùng.
