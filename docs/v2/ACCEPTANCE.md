@@ -1,5 +1,13 @@
 # Kiểm chứng 2.1 · Windows, Edge, Python 3.11
 
+## Giao diện năm tab · 431e4d2
+
+Edge với SQLite tạm. Lượt đầy đủ đạt 44/44 (glowfinal.log). Sau khi chỉnh thanh tua và khoảng cách Studio, chạy lại npm.cmd run test:e2e -- daily visual.spec studio.spec trong frontend, đạt 13/13 (glowseek.log). Build gồm TypeScript, lint và 2/2 Vitest đạt. Ở giây thứ 1, thanh tua hiển thị 25% trên cả 7 kích thước. Đáy vùng luyện tập cuối cùng ở y=726 cho 1344 × 756 và 1366 × 768, y=860 cho 1440 × 900. Không tràn ngang trên năm tab tại 1366 và 390 px.
+
+Xem .local-grading/base21-today-1366.png và glow-today-1366.png, thay today bằng learn, practice, studio, progress hoặc thay 1366 bằng 390. Ảnh glow-seek-1366.png ghi thời điểm tua. Đây là kiểm tra bằng Edge, chưa nghiệm thu cảm nhận với người học hoặc thiết bị di động thật. Không chạy lại toàn bộ Python cho đợt frontend này.
+
+---
+
 Đối chiếu ảnh gốc sau 62b7e22. Lượt đầu ngày luyện đếm cả tổng kết tuần là vùng thứ bảy và ảnh cho thấy phần dưới bị cắt. Chuyển tổng kết thành footer và chỉnh khoảng cách. Sau cùng chạy npm.cmd run test:e2e -- daily transport lesson.spec profile.spec đạt 17/17 (ref3.log), thêm daily.spec -g 1344 đạt 1/1 (refexact.log). Kiểm tra thao tác tua ±0,5 giây, chọn 0,75×, chuyển A/B/X, lặp, EQ, pad, lưu và mở lại. Sáu vùng nằm trong khung, đáy y=722 trên 1344 × 756 và 1366 × 768, y=860 trên 1440 × 900. Ảnh .local-grading/daily-1344.png, daily-390.png và eq-explore.png. Các số đo dùng thư viện trống. Lint, typecheck, build và 2 Vitest đạt. Không chạy lại toàn bộ Python vì đợt này chỉ sửa frontend. Chưa đo cảm nhận của người học.
 
 Sau c78d36e, pytest tests/test_classroom_daily.py đạt 2/2 gồm 23:59 → 00:00 UTC+7 bằng đồng hồ thử và phục hồi sang tệp khác, giữ X và thống kê. npm.cmd run build, lint và npm.cmd run test:e2e -- daily profile.spec đạt 10/10 trên Edge, gồm hai tab trả lời khác nhau cùng ID (.local-grading/p5sync.log). Sau khi chuyển liên kết tệp riêng lên thanh nghe và căn mốc tần số theo log, đáy 6 vùng ở y=720 trên 1366 và 771 trên 1440 với DB trống. Ảnh mới nhất daily-1366.png, daily-390.png, eq-explore.png. Chưa chạy lại toàn bộ hai bộ test sau thay đổi này.

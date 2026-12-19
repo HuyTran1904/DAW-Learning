@@ -1,5 +1,11 @@
 # Bàn giao DAW Learning 2.1 · 19/12/2026
 
+## Giao diện chung · 19/12/2026
+
+Commit 431e4d2 trên feature/daw-learning-2-frontend. Dùng start-v2.cmd rồi mở http://127.0.0.1:8765/today và lần lượt chuyển qua năm tab. Kiểm tra /practice bằng cách đặt điểm đầu ở 0,5 giây rồi tiến nửa giây, so với ảnh .local-grading/glow-seek-1366.png. Lượt kiểm tra và giới hạn được ghi ở đầu ACCEPTANCE.md. Các prompt vẫn nằm ngoài commit. Chưa push hoặc đổi launcher.
+
+---
+
 Nhánh feature/daw-learning-2-frontend. Mốc c78d36e và bd1de1b. Hai prompt 2.0 và 2.1 trong docs do người dùng thêm, chưa theo dõi. Chạy git status -sb và đọc AGENTS.md cùng docs/DAW-Learning-2.1-Design-Prompt.md. Lệnh start-v2.cmd, mở http://127.0.0.1:8765/practice. Phiên thử gần nhất dùng .local-grading/v2/preview.sqlite3, PID 25824 và launcher 14016. Kiểm tra tiến trình thực trước khi thao tác. V1 vẫn mặc định.
 
 Sáu vùng, EQ, âm pad, lượt mù, lịch sử, kiểm tra hai tab, khôi phục và UTC+7 đã có trong mã. Không cấp XP cho ABX. Chi tiết số ca, giới hạn và ảnh trong ACCEPTANCE.md. npm.cmd run build trong frontend trước khi mở lại. Test Edge dùng DB tạm qua api.e2e. Chưa đóng lại ZIP 2.1, gói dist/starter thuộc 2.0.
