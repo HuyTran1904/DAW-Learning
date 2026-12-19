@@ -1,3 +1,4 @@
+import { StudioRibbon } from "./StudioRibbon";
 import { Fragment, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import type { Library } from "./score";
@@ -73,7 +74,7 @@ export function Journey({ data, refresh }: Props) {
   }
   return (
     <>
-      <h1>Hành trình của tôi</h1>
+      <StudioRibbon kind="learn" title="Hành trình của tôi"/>
       <div className="tools" role="group" aria-label="Công cụ học tập">
         <Link to="/learn/start">Buổi học đầu tiên →</Link>
         <Link to="/learn/check">Khảo sát kiến thức →</Link>
@@ -142,7 +143,7 @@ export function Journey({ data, refresh }: Props) {
       {visible.map((l, i) => (
         <Fragment key={l.id}>
           {l.level !== visible[i - 1]?.level && <h3>{l.level}</h3>}
-          <Link to={"/learn/" + l.id} className="row">
+          <Link to={"/learn/" + l.id} className="row lessonNode">
             <b>{String(i + 1).padStart(2, "0")}</b>
             <div>
               {l.title}

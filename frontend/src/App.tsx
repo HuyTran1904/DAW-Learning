@@ -1,3 +1,5 @@
+import { StudioRibbon } from "./StudioRibbon";
+import { Cover } from "./Cover";
 import { useEffect, useState, useRef } from "react";
 import { Journey, Journal, Preview } from "./Journey";
 import { Daily } from "./Daily";
@@ -18,6 +20,7 @@ import {
   Box,
   Flame,
   Zap,
+  CalendarDays,
   CircleUserRound,
   Headphones,
   Drum,
@@ -52,47 +55,6 @@ function HomeListen({ score }: { score: Score }) {
     <button aria-pressed={!!playing} onClick={() => play(score, "Mẫu", false)}>
       {playing ? "Dừng mẫu" : "Nghe mẫu"}
     </button>
-  );
-}
-function Cover() {
-  return (
-    <svg viewBox="0 0 360 260" aria-hidden="true" className="cover">
-      <circle cx="180" cy="130" r="119" fill="#514478" />
-      <g transform="translate(52 54) rotate(-12 120 80)">
-        <rect width="250" height="174" y="9" rx="18" fill="#181521" />
-        <rect width="250" height="174" rx="18" fill="#bca8ff" />
-        <rect x="14" y="14" width="222" height="42" rx="9" fill="#2a233b" />
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i}>
-            <circle cx={37 + i * 35} cy="35" r="12" fill="#81749f" />
-            <path
-              d={"M" + (37 + i * 35) + " 35 l5 -9"}
-              stroke="white"
-              strokeWidth="3"
-            />
-          </g>
-        ))}
-        <path
-          d="M170 35h9l5 -9 6 18 7 -23 7 19 5 -5h13"
-          stroke="#8eead0"
-          strokeWidth="3"
-          fill="none"
-        />
-        {Array.from({ length: 16 }, (_, i) => (
-          <rect
-            key={i}
-            x={15 + (i % 8) * 28}
-            y={70 + Math.floor(i / 8) * 46}
-            width="24"
-            height="40"
-            rx="5"
-            fill={
-              i === 4 || i === 12 ? "#ffac87" : i % 3 ? "#493b69" : "#766297"
-            }
-          />
-        ))}
-      </g>
-    </svg>
   );
 }
 function DailyTime() {
@@ -268,78 +230,70 @@ export function App({ store, label }: { store: Store; label: string }) {
             </NavLink>
           ))}
         </nav>
-        <Routes>
-          <Route
-            path="/practice"
-            element={
-              <div className="practiceExtras">
-                <Link to="/practice/ear">
-                  <Headphones />
-                  Luyện tai
-                </Link>
-                <Link to="/practice/clap">
-                  <Drum />
-                  Nhịp và groove
-                </Link>
-                <Link to="/practice/triad">
-                  <Piano />
-                  Piano Roll
-                </Link>
-                <Link to="/studio/compare">
-                  <AudioLines />
-                  So sánh ABX
-                </Link>
-                <Link to="/studio/portfolio">
-                  <LibraryBig />
-                  Portfolio
-                </Link>
-                <DailyTime />
-              </div>
-            }
-          />
-        </Routes>
+        <div className="practiceExtras">
+          <Link to="/practice/ear">
+            <Headphones />
+            Luyện tai
+          </Link>
+          <Link to="/practice/clap">
+            <Drum />
+            Nhịp và groove
+          </Link>
+          <Link to="/practice/triad">
+            <Piano />
+            Piano Roll
+          </Link>
+          <Link to="/studio/compare">
+            <AudioLines />
+            So sánh ABX
+          </Link>
+          <Link to="/studio/portfolio">
+            <LibraryBig />
+            Portfolio
+          </Link>
+          <DailyTime key={data.today} />
+        </div>
       </aside>
       <main>
         <header>
           <span className="chapter">
-            <Routes>
-              <Route
-                path="/practice"
-                element={
-                  <span className="module">
-                    <Box />
-                    <span>
-                      Luyện tập hằng ngày · Luyện tai
-                      <small>
-                        {data.lessons.filter((l) => l.steps === 3).length}/
-                        {data.lessons.length} bài đủ bước{" "}
-                        <progress
-                          max={data.lessons.length}
-                          value={
-                            data.lessons.filter((l) => l.steps === 3).length
-                          }
-                        />
-                      </small>
-                    </span>
-                  </span>
-                }
-              />
-              <Route
-                path="/practice/clap"
-                element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
-              />
-              <Route path="/studio" element="Studio · Phòng thực hành" />
-              <Route
-                path="*"
-                element={
-                  <>
-                    Phòng học ·{" "}
-                    {data.lessons.find((l) => l.id === data.resume)?.title ||
-                      "Nhạc nền tảng"}
-                  </>
-                }
-              />
-            </Routes>
+            <span className="module">
+              <Box />
+              <span>
+                <Routes>
+                  <Route
+                    path="/practice"
+                    element="Luyện tập hằng ngày · Luyện tai"
+                  />
+                  <Route path="/learn" element="Phòng học · Lộ trình" />
+                  <Route path="/progress" element="Phòng học · Nhật ký" />
+                  <Route
+                    path="/practice/clap"
+                    element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
+                  />
+                  <Route path="/studio" element="Studio · Phòng thực hành" />
+                  <Route
+                    path="*"
+                    element={
+                      <>
+                        Phòng học ·{" "}
+                        {data.lessons.find((l) => l.id === data.resume)
+                          ?.title || "Nhạc nền tảng"}
+                      </>
+                    }
+                  />
+                </Routes>
+                <small>
+                  {data.lessons.filter((l) => l.steps === 3).length}/
+                  {data.lessons.length} bài đủ bước{" "}
+                  <progress
+                    aria-label="Tiến độ lộ trình"
+                    max={data.lessons.length}
+                    value={data.lessons.filter((l) => l.steps === 3).length}
+                  />
+                </small>
+              </span>
+            </span>
           </span>
           <span className="scoreline">
             <span>
@@ -430,20 +384,24 @@ export function App({ store, label }: { store: Store; label: string }) {
                 )}
                 <Journal data={data} refresh={reload} />
                 <h3>Góc tự luyện</h3>
-                <Link to="/progress/calendar" className="row">
-                  Lịch học ngày và tuần <ChevronRight />
-                </Link>
+                <div className="homeLinks">
+                  <Link to="/progress/calendar" className="row">
+                    <CalendarDays />
+                    Lịch học ngày và tuần <ChevronRight />
+                  </Link>
+
+                  <Link className="row" to="/learn">
+                    <Map />
+                    Hành trình của tôi
+                    <ChevronRight />
+                  </Link>
+                  <Link className="row" to="/progress">
+                    <ChartNoAxesColumn />
+                    Nhật ký luyện tập
+                    <ChevronRight />
+                  </Link>
+                </div>
                 <History latest />
-                <Link className="row" to="/learn">
-                  <Map />
-                  Hành trình của tôi
-                  <ChevronRight />
-                </Link>
-                <Link className="row" to="/progress">
-                  <ChartNoAxesColumn />
-                  Nhật ký luyện tập
-                  <ChevronRight />
-                </Link>
               </>
             }
           />
@@ -497,8 +455,8 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/progress"
             element={
               <>
-                <h1>Tiến độ</h1>
-                <section>
+                <StudioRibbon kind="progress" title="Tiến độ" />
+                <section className="milestones">
                   <b>Hành trình kỹ năng</b>
                   <p>
                     {data.lessons.filter((l) => l.steps === 3).length}/
@@ -519,10 +477,11 @@ export function App({ store, label }: { store: Store; label: string }) {
                   {data.results[0] && <p>{data.results[0].message}</p>}
                 </section>
                 <Link to="/progress/calendar" className="row">
+                  <CalendarDays />
                   Lịch học và tổng kết tháng <ChevronRight />
                 </Link>
                 <Journal data={data} refresh={reload} />
-                <section>
+                <section className="rewards">
                   <b>THỰC HÀNH CÓ KIỂM TRA</b>
                   <h3>
                     {data.rewards.total} XP · Chuỗi {data.rewards.streak} ngày
@@ -556,7 +515,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     "Sửa đúng clap",
                     "Trở lại đúng hẹn",
                   ].map((name) => (
-                    <div key={name}>
+                    <div className="achievement" key={name}>
                       {data.rewards.achievements.includes(name)
                         ? "✓ Đã đạt"
                         : "Chưa đạt"}{" "}

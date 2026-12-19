@@ -1,3 +1,4 @@
+import { StudioRibbon } from "./StudioRibbon";
 import { useEffect, useState, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { usePlayer } from "./audio";
@@ -41,6 +42,7 @@ export function Studio({ refresh }: { refresh: () => void }) {
   return (
     <>
       <Link to="/practice">← Luyện tập</Link>
+      <StudioRibbon kind="studio" title="Thực hành DAW" />
       <div className="tools studioLinks">
         <Link to="/studio/analyze">Phân tích âm thanh</Link>
         <Link to="/studio/history">Lịch sử dự án</Link>
@@ -48,7 +50,7 @@ export function Studio({ refresh }: { refresh: () => void }) {
         <Link to="/studio/stems">Phân tích stem</Link>
         <Link to="/studio/portfolio">Portfolio và bàn giao</Link>
       </div>
-      <h1>Thực hành DAW</h1>
+
       <small>
         Mô phỏng để học · Không đọc hoặc ghi FLP. Mẫu chỉ là yêu cầu của bài.
       </small>

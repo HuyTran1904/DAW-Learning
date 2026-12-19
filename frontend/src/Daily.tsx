@@ -393,7 +393,10 @@ export function Daily({ data }: { data: Library }) {
     };
   }, [id]);
   function paint(t: number) {
-    if (seek.current) seek.current.value = String(t);
+    if (seek.current) {
+      seek.current.value = String(t);
+      seek.current.style.setProperty("--played", t * 25 + "%");
+    }
     if (clock.current) clock.current.value = t.toFixed(2) + " / 4 s";
     if (line.current) line.current.style.left = t * 25 + "%";
   }
@@ -655,8 +658,10 @@ export function Daily({ data }: { data: Library }) {
           <svg className="robot" viewBox="0 0 80 68" aria-hidden="true">
             <defs>
               <linearGradient id="visor" x2="0.7" y2="1">
-                <stop stopColor="#94d8dc" />
-                <stop offset="1" stopColor="#aa96d9" />
+                <stop stopColor="#e4ffff" />
+                <stop offset=".34" stopColor="#82e4ff" />
+                <stop offset=".67" stopColor="#aba5ff" />
+                <stop offset="1" stopColor="#eda6ff" />
               </linearGradient>
             </defs>
             <path
@@ -682,7 +687,16 @@ export function Daily({ data }: { data: Library }) {
               rx="19"
               fill="url(#visor)"
             />
-            <rect x="19" y="23" width="42" height="30" rx="13" fill="#18283d" />
+            <rect
+              x="19"
+              y="23"
+              width="42"
+              height="30"
+              rx="13"
+              fill="#0d1c39"
+              stroke="#d1efff"
+              strokeWidth="1.2"
+            />
             <path
               d="M30 34v5m20-5v5m-14 4q4 4 8 0"
               stroke="#9ce1eb"

@@ -13,3 +13,11 @@ Dùng Be Vietnam Pro đóng gói cục bộ. Các biến CSS trong frontend/src/
 P1 dùng Store trong bộ nhớ để kiểm tra thao tác, có nhãn và không ghi DB. P2 thay bằng HTTP và dùng lại component. Web Audio phát PCM tổng hợp cục bộ, chuyển bản theo vị trí đồng hồ, dừng lúc blur hoặc unmount. Chưa kiểm tra thiết bị MIDI.
 
 Ảnh đối chứng trong .local-grading, chạy lại bằng browser_abx.py --capture before và npm run test:e2e trong frontend. So before-home-390.png với today-390.png, before-lesson-1366.png với clap-1366.png. Không đưa ảnh lớn vào Git.
+
+## Ánh sáng và độ sâu trên năm tab · 19/12/2026
+
+Khung studio từ 1280 px dùng chung cho mọi trang có thanh điều hướng. Trên màn nhỏ vẫn ưu tiên nội dung, thu gọn nhãn ở thanh trên và đưa hình đàn xuống dưới thao tác nghe. Nền xanh đêm, viền mảnh và màu chữ dùng biến trong glow.css. Tập trung ánh sáng ở logo, tab đang chọn, hình đàn, tiêu đề, pad và vị trí phát. Không tự chạy hoạt ảnh khi đang nghỉ. Tôn trọng reduced motion và dùng thanh tua gốc khi trình duyệt ép màu.
+
+Cover và StudioRibbon là SVG trang trí nội bộ, ẩn khỏi trình đọc màn hình. Dạng sóng A/B và phổ ở Luyện tập vẫn lấy từ tín hiệu. Vị trí sáng trên thanh tua tính theo thời gian của bài ABX 4 giây. Phần trăm bài đủ bước tách biệt với minh chứng kỹ năng. Chỉ tô nút nguồn đang phát theo aria-pressed.
+
+Kiểm tra độ tương phản bằng độ chói tương đối sRGB trên các cặp màu đặc. Chữ #f3f6ff trên #202d40 đạt 12,87:1, chữ nút #1b1422 trên #ffac82 đạt 9,81:1 và chữ gợi ý tìm kiếm #a8b6cd trên #242f40 đạt 6,58:1. Các phép tính này chưa kiểm tra mọi điểm trên nền chuyển sắc.

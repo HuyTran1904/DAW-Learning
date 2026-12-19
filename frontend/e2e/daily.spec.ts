@@ -44,6 +44,13 @@ for (const [width, height] of [
     await page.getByLabel("Tốc độ phát").selectOption("0.75");
     await btn("Tiến nửa giây").click();
     await expect(page.getByLabel("Tua", { exact: true })).toHaveValue("1");
+    await expect(page.getByLabel("Tua", { exact: true })).toHaveCSS(
+      "--played",
+      "25%",
+    );
+    if (width === 1366) {
+      await page.screenshot({ path: "../.local-grading/glow-seek-1366.png" });
+    }
     await btn("Lùi nửa giây").click();
     await expect(page.getByLabel("Tua", { exact: true })).toHaveValue("0.5");
     await btn("Nghe A").click();

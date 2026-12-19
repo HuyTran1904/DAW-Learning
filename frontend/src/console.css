@@ -336,7 +336,7 @@
   }
 }
 @media (min-width: 1280px) {
-  #root:has(.daily) {
+  #root:has(aside) {
     margin: 16px auto;
     width: calc(100% - 32px);
     max-width: 1700px;
@@ -348,19 +348,19 @@
     overflow: clip;
     box-shadow: 0 12px 30px #080e1980;
   }
-  body:has(.daily) {
+  body:has(aside) {
     background:
       radial-gradient(ellipse at top right, #232b47, transparent 56%), #0e141e;
     display: flow-root;
   }
-  #root:has(.daily) aside {
+  #root:has(aside) aside {
     position: sticky;
     top: 0;
     height: calc(100dvh - 34px);
     padding: 0 10px;
     background: #1a2432;
   }
-  #root:has(.daily) aside strong {
+  #root:has(aside) aside strong {
     height: 68px;
     margin: 0 -10px 12px;
     padding: 0 10px;
@@ -368,21 +368,21 @@
     text-transform: uppercase;
     font-size: 14px;
   }
-  #root:has(.daily) aside strong svg {
+  #root:has(aside) aside strong svg {
     color: var(--a);
   }
-  #root:has(.daily) main {
+  #root:has(aside) main {
     margin: 0;
     padding: 0 16px 20px;
     max-width: none;
   }
-  main:has(.daily) header {
+  #root main header {
     height: 68px;
     margin: 0 -16px 16px;
     padding: 0 18px;
     background: #1b2534;
   }
-  #root:has(.daily) nav a,
+  #root:has(aside) nav a,
   .practiceExtras a {
     font-size: 14px;
     min-height: 42px;
@@ -654,10 +654,10 @@ aside strong > svg {
   }
 }
 @media (min-width: 1280px) {
-  #root:has(.daily) aside strong {
+  #root:has(aside) aside strong {
     gap: 10px;
   }
-  #root:has(.daily) aside strong span small {
+  #root:has(aside) aside strong span small {
     display: block;
   }
 }
