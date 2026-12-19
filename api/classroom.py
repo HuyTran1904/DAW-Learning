@@ -16,6 +16,7 @@ from coach.assessments import review_summary
 from coach.learning_path import learning_path
 from coach.progress import load_progress
 from coach.weekly import LOCAL_ZONE, logged_minutes, week
+from . import rewards
 
 
 class Conflict(Exception):
@@ -64,6 +65,8 @@ class Submission(BaseModel):
 
 
 class Result(Model):
+    xp: int = 0
+    practiced: bool = False
     message: str
     passed: bool
     score: Score
@@ -85,6 +88,7 @@ class Lesson(Model):
 
 
 class Library(Model):
+    rewards: rewards.Summary
     target: Score
     draft: Draft
     lessons: list[Lesson]
@@ -128,6 +132,8 @@ def migrate(path: Path) -> None:
         db.execute("CREATE TABLE IF NOT EXISTS classroom_drafts(exercise TEXT PRIMARY KEY, payload TEXT NOT NULL)")
         db.execute("""CREATE TABLE IF NOT EXISTS classroom_attempts(
             id TEXT PRIMARY KEY, payload TEXT NOT NULL, result TEXT NOT NULL)""")
+        rewards.schema(db)
+        db.execute("CREATE TABLE IF NOT EXISTS classroom_edits(exercise TEXT PRIMARY KEY)")
 
 
 def current(db: sqlite3.Connection) -> Draft:
@@ -155,9 +161,10 @@ def library(path: Path) -> Library:
     with database(path) as db:
         db.execute("BEGIN")
         draft = current(db)
+        totals = rewards.summary(db,today)
         results = [Result.model_validate_json(row[0]) for row in db.execute(
             "SELECT result FROM classroom_attempts ORDER BY rowid DESC LIMIT 50")]
-    return Library(target=example(), draft=draft, lessons=lessons, results=results, goal=goal,
+    return Library(rewards=totals,target=example(), draft=draft, lessons=lessons, results=results, goal=goal,
                    path=list(learning_path(goal)), today=logged_minutes(path, today),
                    minutes=sum(day.actual or 0 for day in week(path, today)))
 
@@ -177,11 +184,14 @@ def save(path: Path, draft: Draft) -> Draft:
         if (draft.score.ppq != 2400 or draft.score.bpm != 100 or last.tick % 600
                 or last.model_copy(update={"tick":7200}) != reference.notes[-1]):
             raise ValueError
+        if draft.score != old.score:
+            db.execute("INSERT OR IGNORE INTO classroom_edits VALUES('clap')")
         return write(db, draft)
 
 
-def submit(path: Path, item: Submission) -> Result:
+def submit(path: Path, item: Submission, *, now: datetime | None = None) -> Result:
     key = str(item.attempt_id)
+    when = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     with database(path) as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT payload,result FROM classroom_attempts WHERE id=?", (key,)).fetchone()
@@ -194,7 +204,13 @@ def submit(path: Path, item: Submission) -> Result:
         passed, message = feedback(item.draft.score)
         saved = write(db, item.draft.model_copy(update={"step":4}))
         result = Result(message=message, passed=passed, score=saved.score, revision=saved.revision,
-                        attempt_id=key, saved=datetime.now(timezone.utc).isoformat())
+                        attempt_id=key, saved=when.isoformat())
         db.execute("INSERT INTO classroom_attempts VALUES(?,?,?)",
                    (key, item.model_dump_json(), result.model_dump_json()))
+        edited = db.execute("DELETE FROM classroom_edits WHERE exercise='clap'").rowcount
+        if edited and saved.score != example(True):
+            result.practiced = True
+            result.xp = rewards.grant(db,key,f"{item.exercise}/{item.content}",
+                                      when.astimezone(LOCAL_ZONE).date(),passed)
+            db.execute("UPDATE classroom_attempts SET result=? WHERE id=?", (result.model_dump_json(),key))
         return result

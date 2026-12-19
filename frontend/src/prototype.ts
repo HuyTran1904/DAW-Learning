@@ -13,6 +13,7 @@ const target:Library['target'] = {
   })),
 };
 const data: Library = {
+  rewards:{total:0,streak:0,best:0,awards:[],achievements:[],days:0,review:null},
   goal:"",path:[],minutes:0,today:null,
   target,
   draft: { score: move(target, 3, 7800), revision: 0, step: 0 },

@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P5a · sau 93eaa9e
+
+pytest tests/test_classroom.py tests/test_classroom_rewards.py đạt 8. Lượt sửa thật và khác đề gốc mới tính ngày. Cố định 23:59 và 00:01 UTC+7, 5 sai + 5 sửa đúng + 0 gửi lặp + 0 luyện lại + 5 ôn đúng sau hai ngày. Khôi phục 15 XP và bốn thành tích. Kiểm tra hai luồng, ngày nghỉ, trigger SQLite chặn ghi thưởng hoàn tác cả lượt, sự kiện và nháp. npm run build và test:e2e đạt 11/11 trong 37 giây, gồm hai ca kiểm tra lịch sử và 10 XP sau reload ở 1366 và 390 (.local-grading/rewards-*.png). Lịch thực hành clap riêng áp dụng khoảng cách INTERVALS của coach.lesson_checks. Chưa có thưởng cho DAW.
+
 ## P4 · sau 73591f3
 
 npm run build, npm run test:e2e đạt 9/9 trong 32,4 giây. Đọc trực tiếp AudioBuffer ở Edge khi phát, RMS > 0,01 và dài 2,4 giây. Kéo 14 → 13, hoàn tác → 14, làm lại → 13, chuyển về Hôm nay xác nhận AudioContext đóng. Tại 5 kích thước nộp sai, tải lại, sửa, nghe, nộp, đo 150 ms → 0 ms, tải lại. Desktop 1366 và mobile 390 đã xem ảnh. Test Python kiểm tra biên ±10 ms, sớm, trễ, pitch, thừa và trống. Giới hạn bài đầu là lưới 1/16, chỉ sửa vị trí clap thứ hai. Chưa nghe bằng tai.

@@ -11,7 +11,7 @@ Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 |P2|Đang làm|API thật, restart, hai tab, thử lại mất phản hồi, DB chỉ đọc, hợp đồng đạt cục bộ. CI mới chưa chạy, thiếu kiểm tra tệp nhập.|
 |P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký có và không gắn bài đạt. Thiếu bản xuất gần nhất và thử thách nghe.|
 |P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
-|P5|Đang làm|Hành trình, thưởng, phản hồi.|
+|P5|Đang làm|XP, chuỗi và 4 thành tích đã thử trên fixture. Tiếp tục lưu tiến độ, giáo trình và ôn.|
 |P6|Chưa làm|Piano Roll và phòng DAW.|
 |P7|Chưa làm|Đối chiếu toàn bộ V1.|
 |P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|

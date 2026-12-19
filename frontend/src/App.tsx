@@ -130,6 +130,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             element={
               <>
                 <h1>Hôm nay</h1>
+                {data.rewards.days>0&&<p>{data.rewards.total} XP · Chuỗi {data.rewards.streak} ngày {data.rewards.review&&" · Ôn clap "+data.rewards.review}</p>}
                 <section className="hero">
                   <div>
                     <b>
@@ -191,11 +192,23 @@ export function App({ store, label }: { store: Store; label: string }) {
               <>
                 <h1>Tiến độ</h1>
                 <Journal data={data} refresh={reload}/>
+                <section>
+                 <b>THỰC HÀNH CÓ KIỂM TRA</b>
+                 <h3>{data.rewards.total} XP · Chuỗi {data.rewards.streak} ngày</h3>
+                 <p>{data.rewards.days} ngày thực hành · Kỷ lục {data.rewards.best} ngày</p>
+                 <p>Chỉnh nốt rồi nộp để tính ngày theo giờ Việt Nam. Ghi phút riêng không cộng XP. XP không xác nhận thành thạo.</p>
+                 <p>+5 XP mỗi mốc: lần đầu thực hành, lần đầu đạt mục tiêu và mỗi kỳ ôn đến hạn làm đúng.</p>
+                 {data.rewards.review&&<Link to="/practice/clap">Ôn clap · {data.rewards.review} <ChevronRight/></Link>}
+                 {data.rewards.awards.map((a,i)=><p key={i}>{a.day} · {a.reason} · +{a.xp} XP</p>)}
+                 <h3>Thành tích</h3>
+                 {["Thực hành lần đầu","Ba ngày liên tiếp","Sửa đúng clap","Trở lại đúng hẹn"].map(name=><div key={name}>{data.rewards.achievements.includes(name)?"✓ Đã đạt":"Chưa đạt"} · {name}</div>)}
+                </section>
+                <h3>Lịch sử bài clap</h3>
                 {!data.results.length && (
                   <p>Chưa có lần nộp. Hãy thử chỉnh một nốt đầu tiên.</p>
                 )}
-                {data.results.map((r, i) => (
-                  <p key={i}>{r.message}</p>
+                {data.results.map((r) => (
+                  <details key={r.attempt_id}><summary>{new Date(r.saved).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · {r.passed?"Đạt mục tiêu":"Cần thử lại"} · {r.xp||0} XP</summary><p>{r.message}</p><p>Giới hạn ±10 ms trên nhịp thẳng. Nghe lại và đếm bốn phách.</p></details>
                 ))}
                 {listen}
               </>
@@ -433,6 +446,7 @@ function Editor({
             )}
           </h3>
           <p>{result.message}</p>
+          <p>{result.practiced?"Đã luyện":"Chưa có thay đổi mới để tính ngày luyện"}{result.xp?" · +"+result.xp+" XP":""}</p>
           <p>{!previous?"Lần luyện đầu tiên": "Lần trước: "+previous.message}</p>
           {previous&&<p>Độ lệch tuyệt đối của nốt đã sửa: {Math.abs(previous.score.notes[3].tick-7200)/4} ms → {Math.abs(score.notes[3].tick-7200)/4} ms.</p>}
           <p>
