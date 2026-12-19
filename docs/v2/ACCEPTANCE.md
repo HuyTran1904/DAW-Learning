@@ -1,5 +1,9 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P7d · sau e564671
+
+pytest test_ear_round và test_classroom đạt 15, build và test:e2e -- practice đạt 2/2. Dùng chung lời dẫn cho 39 chủ đề. Trên 1366 và 390 phát mẫu Cao độ, trả lời và tải lại, xem câu tiếp, lưu khảo sát, phân tích hai WAV pulse và signal_flow. .local-grading/practice.log và stems-*.png. Chưa kiểm tra toàn bộ chủ đề qua UI, thu âm, bài nhại, A/B stem và phát lặp theo vùng.
+
 ## P7c · sau 8c0d520
 
 27 pytest (test_classroom, test_restore, test_v2_baseline, test_classroom_rewards) đạt. Dùng lại checked_backup đã tách sang coach.restore, kiểm tra inventory và model mới, xác nhận theo digest. Test tạo bản riêng sau khi đổi mục tiêu trên DB đang mở, đọc bản phục hồi rồi so DB gốc từng byte. Edge test:e2e -- profile đạt 2/2, tải snapshot có XP, phục hồi, từ chối tệp hỏng, vẫn mở được Hôm nay. Log .local-grading/profile.log. Chỉ kiểm tra trên thư viện tạm.

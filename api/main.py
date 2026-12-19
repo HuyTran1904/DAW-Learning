@@ -18,7 +18,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons, midi, studio, analyzer, listening, backups
+from . import lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from coach.progress import ProgressConflict
 
@@ -50,7 +50,7 @@ def create_app(path: Path) -> FastAPI:
             if request.headers.get("x-classroom") != "1":
                 return error(403, "local_only")
             size = request.headers.get("content-length", "")
-            limit=MAX_UPLOAD_BYTES if request.url.path=="/api/v1/analyze" else 65536
+            limit=MAX_UPLOAD_BYTES if request.url.path in {"/api/v1/analyze","/api/v1/stems"} else 65536
             if request.url.path=="/api/v1/pair":
                 limit=2*MAX_UPLOAD_BYTES
             if request.url.path=="/api/v1/recover":
@@ -208,6 +208,26 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/recover")
     async def recover(request: Request, confirm: str="") -> backups.Snapshot:
         return await run_in_threadpool(backups.recover,path.parent,await request.body(),confirm)
+
+    @api.get("/ear")
+    def question(topic: str="Cao độ",index: int | None=None) -> practice.Question:
+        return practice.question(path,topic,index)
+
+    @api.get("/ear/audio")
+    def ear_audio(topic: str,index: int) -> Response:
+        return Response(practice.sound(path,topic,index),media_type="audio/wav")
+
+    @api.post("/ear")
+    def listen(item: practice.Answer) -> practice.Question:
+        return practice.record(path,item)
+
+    @api.get("/diagnostic")
+    def diagnostic() -> list[practice.Domain]:
+        return practice.survey(path)
+
+    @api.post("/stems")
+    async def stems(request: Request,sizes: str) -> practice.Comparison:
+        return await run_in_threadpool(practice.compare,await request.body(),sizes)
 
     app.include_router(api)
     if BUILD.is_dir():

@@ -14,6 +14,11 @@ export type Analysis = {
   frequencies: Array<number>;
   db: Array<number>;
 };
+export type Answer = {
+  topic: string;
+  index: number;
+  choice: string;
+};
 export type Award = {
   day: string;
   reason: string;
@@ -27,6 +32,11 @@ export type Clip = {
   pattern: number;
   bar: number;
   length: number;
+};
+export type Comparison = {
+  stems: Array<Track>;
+  overlaps: Array<Overlap>;
+  windows: Array<Window>;
 };
 export type Count = {
   title: string;
@@ -51,6 +61,16 @@ export type Detail = {
   question: string;
   options: Array<string>;
   review: string | null;
+};
+export type Domain = {
+  id: string;
+  title: string;
+  start: string;
+  question: string;
+  options: Array<string>;
+  selected: string;
+  explanation: string;
+  correct: boolean;
 };
 export type Draft = {
   revision: number;
@@ -134,6 +154,13 @@ export type Outcome = {
   saved: string;
   xp: number;
 };
+export type Overlap = {
+  first: string;
+  second: string;
+  band: string;
+  first_share: number;
+  second_share: number;
+};
 export type Pair = {
   a: string;
   b: string;
@@ -143,6 +170,12 @@ export type Part = {
   name: string;
   score: Score;
 };
+export type Past = {
+  index: number;
+  level: number;
+  selected: string;
+  correct: string;
+};
 export type Project = {
   style: "R&B" | "Trap";
   patterns: Array<Part>;
@@ -150,6 +183,18 @@ export type Project = {
   mixer: Array<Mixer>;
   active: number;
   mode: "PAT" | "SONG";
+};
+export type Question = {
+  topic: string;
+  topics: Array<string>;
+  skill: string;
+  index: number;
+  level: number;
+  prompt: string;
+  options: Array<string>;
+  past: Array<Past>;
+  explanation: string;
+  suggested: Array<string>;
 };
 export type Response = {
   choice: string;
@@ -202,6 +247,13 @@ export type Summary = {
   review: string | null;
   days: number;
 };
+export type Track = {
+  name: string;
+  duration: number;
+  rms: number | null;
+  peak: number | null;
+  lufs: number | null;
+};
 export type Trial = {
   token: string;
   cue: Cue;
@@ -215,4 +267,12 @@ export type Version = {
   version: string;
   saved: string;
   metrics: Array<Metric>;
+};
+export type Window = {
+  first: string;
+  second: string;
+  band: string;
+  start: number;
+  end: number;
+  share: number;
 };
