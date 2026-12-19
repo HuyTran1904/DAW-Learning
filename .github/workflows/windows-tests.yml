@@ -28,13 +28,14 @@ jobs:
           cache-dependency-path: |
             requirements-win311.lock
             requirements-v2.txt
+            requirements-v2-win311.lock
       - uses: actions/setup-node@v4
         with:
           node-version: "22.22.0"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: .\install.cmd --no-pause
-      - run: .\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt
+      - run: .\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
       - run: .\.venv\Scripts\python.exe -m pytest -q tests/test_classroom.py tests/test_v2_baseline.py tests/test_classroom_rewards.py
       - run: npm ci
         working-directory: frontend
@@ -46,6 +47,25 @@ jobs:
         working-directory: frontend
       - run: npm run test:e2e
         working-directory: frontend
+      - name: Package the optional classroom and install offline
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: --no-deps -r requirements-win311.lock -d .local-grading/rc-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: --no-deps -r requirements-v2-win311.lock -d .local-grading/v2-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe release_windows.py --preview-wheels .local-grading/v2-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $archive = Get-Item dist/DAW-Learning-2-preview-win64.zip
+          $expected = (Get-Content -LiteralPath "$($archive.FullName).sha256").Split(" ")[0]
+          if ((Get-FileHash -LiteralPath $archive.FullName).Hash -ne $expected) { throw "Preview checksum mismatch" }
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath 'Thử ngoại tuyến'
+          Set-Location -LiteralPath (Join-Path 'Thử ngoại tuyến' $archive.BaseName)
+          .\install.cmd --no-pause
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pytest -q tests/test_classroom.py tests/test_v2_baseline.py tests/test_classroom_rewards.py tests/test_install.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path -LiteralPath 'practice.sqlite3') { throw "Unexpected learner database" }
 
   source:
     name: Source tests
@@ -128,7 +148,7 @@ jobs:
           if (Test-Path -LiteralPath 'practice.sqlite3') { throw "Tests opened a learner library" }
 
   test:
-    needs: [source, browser, offline]
+    needs: [source, browser, offline, classroom]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -139,6 +159,7 @@ jobs:
           SOURCE_RESULT: ${{ needs.source.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           OFFLINE_RESULT: ${{ needs.offline.result }}
+          CLASSROOM_RESULT: ${{ needs.classroom.result }}
         run: |
           printf 'Source: %s\nBrowser: %s\nOffline: %s\n' "$SOURCE_RESULT" "$BROWSER_RESULT" "$OFFLINE_RESULT"
-          [[ "$SOURCE_RESULT" == success && "$BROWSER_RESULT" == success && "$OFFLINE_RESULT" == success ]]
+          [[ "$SOURCE_RESULT" == success && "$BROWSER_RESULT" == success && "$OFFLINE_RESULT" == success && "$CLASSROOM_RESULT" == success ]]

@@ -1,5 +1,13 @@
 # Kiểm chứng 2.0 · Windows 11, Python 3.11, Node 22.22.0, Edge
 
+## P8 · bản thử đóng từ d99c215 với launcher và khóa wheel bổ sung
+
+Đặt DAW_TEST_ROOT trỏ tới thư mục đã cài, chạy npm run test:e2e từ frontend, Edge đạt 31/31 trong 1,9 phút (.local-grading/kit-edge.log). Mỗi ca khởi động api.e2e trên DB tạm.
+
+Trên git archive d99c215, pytest -q -rs đạt 815, bỏ qua 2 launcher do thiếu .venv trong bản sao, 2 cảnh báo. Edge V1 --full đạt. npm ci, lint, typecheck, Vitest 2/2, build và Edge 31/31 đạt. Xem .local-grading/release-check-*.log. Không chạy CI từ xa.
+
+Đóng theo README. SHA256 f1eb2d07e238ac6e803743189e7335477a58080c6d89dbb6f02f2c3bba8c1e54, 136122383 byte. ZipFile.testzip và kiểm kê 362 mục đạt, gồm 60 wheel, không có SQLite, WAV hay .env. tar.exe gặp lỗi tên thư mục có dấu. Giải nén bằng .NET vào Bản cài 2.0 final, chạy install.cmd --no-pause với --no-index và kiểm tra hash. pip check đạt. Thiếu Tcl/Tk cho hai tiện ích GUI V1, dùng --console. Pytest classroom, rewards, baseline và install đạt 22/22 gồm cả launcher, 1 cảnh báo Starlette. Xem .local-grading/install-final-v2.log và kit-final-v2.log. Khi 8765 đang dùng, DAW_OPEN_BROWSER=0 và start-v2.cmd trả 1 kèm báo cổng bận, phiên đang dùng vẫn phục vụ 65 bài. Trên source, pytest tests/test_release_windows.py tests/test_install.py đạt 13/13 gồm từ chối WAV trong assets. Chưa thử rút mạng hoặc nhấp đúp trên máy sạch.
+
 ## P7f · sau 94cc74d
 
 30 pytest liên quan đến API, kế hoạch, lịch, bàn giao, tìm kiếm và workspace đạt (.local-grading/portfolio-python.log). Build đạt. Hai ca Edge -- projects ban đầu chọn trùng đoạn mô tả và nút. Dùng vai trò button, chạy lại 2/2 đạt. Nhập đề cương CSV, mở đúng pulse, tạo và tải lại Portfolio, lập phiếu JSON từ WAV tổng hợp và kiểm tra khớp tệp tại 1366 và 390 (.local-grading/projects.log). Chưa kiểm tra xóa và liên kết toàn bộ lịch sử.

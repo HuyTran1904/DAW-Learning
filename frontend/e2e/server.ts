@@ -22,7 +22,10 @@ export const test = base.extend<{
           ? ".venv/Scripts/python.exe"
           : ".venv/bin/python",
         ["-u", "-m", "api.e2e", root, port],
-        { cwd: "..", stdio: ["pipe", "pipe", "inherit"] },
+        {
+          cwd: process.env.DAW_TEST_ROOT || "..",
+          stdio: ["pipe", "pipe", "inherit"],
+        },
       );
       const lines = createInterface({ input: child.stdout });
       const [line] = await Promise.race([

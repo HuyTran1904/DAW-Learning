@@ -7,13 +7,15 @@ Trong **Hồ sơ**, chọn **Tải bản sao** để tạo snapshot. Để thử
 Giữ `start.cmd` cho V1 và thư viện `practice.sqlite3` cạnh app.py. Bản thử React cần Python 3.11, Node 22.22.0 và mạng khi cài từ mã nguồn. Chạy trong PowerShell ở gốc dự án, sau khi đã cài V1 bằng install.cmd.
 
 ```powershell
-.venv/Scripts/python -m pip install -r requirements-v2.txt
+.venv/Scripts/python -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
 Push-Location frontend
 npm.cmd ci
 npm.cmd run build
 Pop-Location
 .\start-v2.cmd
 ```
+
+Nếu có gói thử `DAW-Learning-2-preview-win64.zip`, giải nén sang thư mục mới. Dùng Python 3.11 64-bit, chạy `install.cmd` rồi `start-v2.cmd`. Bản này chứa sẵn giao diện, font và wheel, không cần Node khi chạy. Không giải nén đè lên thư viện cá nhân. Đặt `DAW_OPEN_BROWSER=0` nếu muốn tự mở trình duyệt. V1 vẫn dùng `start.cmd`. Bản thử chưa thay thế toàn bộ chức năng V1.
 
 Mở http://127.0.0.1:8765/today và dùng Ctrl+C để dừng. Nếu cổng bận, đóng đúng phiên V2 cũ. Nếu báo build_required, build lại trước khi mở máy chủ. Mặc định dữ liệu thử ở `.local-grading/v2/preview.sqlite3`. Biến DAW_LIBRARY trên tiến trình server cho phép chọn một **bản sao thử riêng**. Không đặt thành đường dẫn DB cá nhân. Khi thử nâng cấp, đóng ứng dụng ghi dữ liệu, tạo bản sao qua mục Dữ liệu và quyền riêng tư V1, dùng coach.restore.restore để phục hồi sang vị trí thử mới. Giữ nguyên bản gốc. Bản sao V2 chưa được xác nhận cho triển khai thật.
 

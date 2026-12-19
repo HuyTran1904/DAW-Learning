@@ -4,7 +4,7 @@
 
 Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
 
-Kiểm tra tích hợp d075855 đạt 815 ca Python trên bản sao, 2 launcher chạy riêng, 2 Vitest và 27 Playwright. V2 thử riêng ở 127.0.0.1:8765. Các ca này chưa chứng minh đủ tính năng V1. Tiếp tục theo docs/v2/HANDOFF.md.
+Kiểm tra tích hợp d99c215 đạt 815 ca Python trên bản sao, 2 launcher chạy riêng, 2 Vitest và 31 Playwright. V2 thử riêng ở 127.0.0.1:8765. Các ca này chưa chứng minh đủ tính năng V1. Tiếp tục theo docs/v2/HANDOFF.md.
 
 |Mốc|Trạng thái|Bằng chứng, rủi ro và bước tiếp|
 |---|---|---|
@@ -16,7 +16,7 @@ Kiểm tra tích hợp d075855 đạt 815 ca Python trên bản sao, 2 launcher 
 |P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
 |P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|
 |P7|Đang làm|Có lịch học, chỉ tiêu, CSV tuần, Analyzer, lịch sử, A/B, ABX, backup, luyện tai, khảo sát, stem, đề cương và Portfolio. Tiếp tục theo PARITY.md.|
-|P8|Chưa làm|Windows offline và quay lui trước khi đổi mặc định.|
+|P8|Đang làm|ZIP thử riêng 60 wheel, cài bằng --no-index trong đường dẫn tiếng Việt, 22 ca đạt, 13 ca release và install trên source đạt. Chưa chuyển mặc định, chưa thử máy ngắt mạng.|
 
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)
 

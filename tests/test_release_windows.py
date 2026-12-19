@@ -4,7 +4,23 @@ from zipfile import ZipFile
 
 import pytest
 
-from release_windows import FIXED, ROOT, build, locked_wheels
+from release_windows import FIXED, ROOT, build, locked_wheels, preview_files
+
+
+def test_preview_rejects_private_files_in_build(tmp_path: Path) -> None:
+    assets = tmp_path / "frontend/dist/assets"
+    assets.mkdir(parents=True)
+    for name in ("start-v2.cmd", "requirements-v2.txt", "requirements-v2-win311.lock",
+                 "frontend/dist/index.html", "frontend/src/models.ts", "frontend/THIRD_PARTY.txt"):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.touch()
+    for name in ("index-demo.js", "index-demo.css", "be-vietnam-pro-demo.woff2"):
+        (assets / name).touch()
+    assert assets / "index-demo.js" in preview_files(tmp_path)
+    (assets / "private.wav").touch()
+    with pytest.raises(ValueError, match="Unexpected frontend asset"):
+        preview_files(tmp_path)
 
 
 def test_kit_is_reproducible_and_excludes_private_data(tmp_path: Path) -> None:

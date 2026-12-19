@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from hashlib import file_digest
 from pathlib import Path
 import tomllib
+import re
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from packaging.tags import compatible_tags, cpython_tags
@@ -61,11 +62,37 @@ def locked_wheels(lock: Path, folder: Path) -> tuple[bytes, list[Path]]:
     return ("\n".join(lines)+"\n").encode(), sorted(matched.values())
 
 
-def build(root: Path, folder: Path, destination: Path) -> Path:
+def preview_files(root: Path) -> list[Path]:
+    files = [root / name for name in ("start-v2.cmd", "requirements-v2.txt", "requirements-v2-win311.lock",
+                                     "frontend/dist/index.html", "frontend/src/models.ts")]
+    files.append(root/"frontend/THIRD_PARTY.txt")
+    files.extend(sorted((root/"api").glob("*.py")))
+    files.extend(sorted((root/"docs/v2").glob("*.md")))
+    assets = sorted((root/"frontend/dist/assets").glob("*"))
+    if not {".woff2", ".js", ".css"} <= {file.suffix for file in assets}:
+        raise ValueError("Build frontend first")
+    for file in assets:
+        if not re.fullmatch(r"(?:index-[\w-]+\.(?:css|js)|be-vietnam-pro-[\w-]+\.woff2?)",file.name):
+            raise ValueError("Unexpected frontend asset")
+    for file in files+assets:
+        if not file.is_file() or file.resolve()!=file.absolute():
+            raise ValueError("Missing or redirected preview file")
+    return files + assets
+
+
+def build(root: Path, folder: Path, destination: Path, *, preview: Path | None = None) -> Path:
     source_files = sources(root)
     pins, wheels = locked_wheels(root/"requirements-win311.lock", folder)
     version = Version(tomllib.loads((root/"pyproject.toml").read_text(encoding="utf-8"))["project"]["version"])
     name = f"DAW-Learning-{version}-win64"
+    if preview is not None:
+        source_files += preview_files(root)
+        more_pins, extra = locked_wheels(root/"requirements-v2-win311.lock",preview)
+        if {file.name for file in wheels}.intersection(file.name for file in extra):
+            raise ValueError("Duplicate preview wheel")
+        pins += more_pins
+        wheels += extra
+        name = "DAW-Learning-2-preview-win64"
     destination.mkdir(parents=True, exist_ok=True)
     output = destination/(name+".zip")
     with ZipFile(output, "w") as archive:
@@ -89,5 +116,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--wheels", type=Path, default=ROOT/".local-grading"/"rc-wheels")
     parser.add_argument("--output", type=Path, default=ROOT/"dist")
+    parser.add_argument("--preview-wheels", type=Path, help="Include local React build and V2 wheels")
     args = parser.parse_args()
-    print(build(ROOT, args.wheels, args.output))
+    print(build(ROOT, args.wheels, args.output, preview=args.preview_wheels))
