@@ -7,11 +7,32 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
-  test:
+  source:
+    name: Source tests
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-win311.lock
+      - name: Install with the Windows launcher
+        run: .\install.cmd --no-pause
+      - name: Run test suite
+        run: .\.venv\Scripts\python.exe -m pytest -q
+
+  browser:
+    name: Browser and audio
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -26,8 +47,6 @@ jobs:
           node-version: "22"
       - name: Install with the Windows launcher
         run: .\install.cmd --no-pause
-      - name: Run test suite
-        run: .\.venv\Scripts\python.exe -m pytest -q
       - name: Verify playback and blind comparisons
         run: .\.venv\Scripts\python.exe tests/browser_abx.py
       - name: Verify Vietnamese first actions on a blank profile
@@ -42,11 +61,26 @@ jobs:
         run: .\.venv\Scripts\python.exe tests/browser_abx.py --weekly
       - name: Verify Studio and restore in an isolated library
         run: .\.venv\Scripts\python.exe tests/browser_abx.py --full
+
+  offline:
+    name: Windows ZIP and offline install
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-win311.lock
       - name: Download locked binaries
         run: |
-          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: -r requirements-win311.lock -d .local-grading/rc-wheels
+          python -m pip download --only-binary=:all: -r requirements-win311.lock -d .local-grading/rc-wheels
       - name: Build Windows kit
-        run: .\.venv\Scripts\python.exe release_windows.py
+        run: |
+          python -m pip install --no-index --no-deps --force-reinstall --find-links .local-grading/rc-wheels packaging
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python release_windows.py
       - name: Verify checksum and offline installation
         shell: pwsh
         run: |
@@ -60,3 +94,19 @@ jobs:
           .\.venv\Scripts\python.exe -m pytest -q
           if ($LASTEXITCODE -ne 0) { throw "Offline regression failed" }
           if (Test-Path -LiteralPath 'practice.sqlite3') { throw "Tests opened a learner library" }
+
+  test:
+    needs: [source, browser, offline]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all Windows checks to pass
+        shell: bash
+        env:
+          SOURCE_RESULT: ${{ needs.source.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+          OFFLINE_RESULT: ${{ needs.offline.result }}
+        run: |
+          printf 'Source: %s\nBrowser: %s\nOffline: %s\n' "$SOURCE_RESULT" "$BROWSER_RESULT" "$OFFLINE_RESULT"
+          [[ "$SOURCE_RESULT" == success && "$BROWSER_RESULT" == success && "$OFFLINE_RESULT" == success ]]
