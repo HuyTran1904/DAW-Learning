@@ -637,3 +637,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - 1df3c9e + diff · P2 · kiểm tra và tích hợp bảy bài Image-Line, 174/500 theo phân bổ. flPagesReady 50/50, instrumentsPreview qua 10 trang và 7 nguồn mới. Chỉ mục d6f165db3a17, MiniLM đo độc lập. Xem EVALUATION và MODEL-BENCHMARK. Suite · .local-grading/road35/. Tiếp theo · Kiểm tra nhầm hạt âm với hi-hat, thuật ngữ đồng bộ echo. Giữ nguyên tập held và chạy lại hồi quy cùng trình duyệt PC.
 
 - a80dc98 + diff · P3 · sửa ngữ nghĩa dấu tiếng Việt, phân biệt sync theo công cụ. accentGreen 27 qua. Xem EVALUATION và MODEL-BENCHMARK. 174/500 phân bổ, 8 bổ sung. Suite · .local-grading/road35/. Tiếp theo · P4 · mở rộng lập bài cục bộ có kiểm chứng ngoài 59 bài, giữ cách ly dữ liệu và kiểm tra Qwen thật. Chạy lại toàn bộ sau khi sửa cụm thời gian.
+
+- f5cd47a + diff · P4–P5 và PC · 122 bài đủ điều kiện lập bài. Kiểm tra Qwen thật và cột so sánh có nguồn. Xem QA-REPORT, ARCHITECTURE và BUGS. Suite · .local-grading/road35/. Tiếp theo · P6–P7 · hướng dẫn thế đảo bám ký hiệu, nghe trực tiếp, tách hoàn toàn khỏi nhận xét tệp. Giữ nguyên held, theo dõi P2, P3 và thẩm định.

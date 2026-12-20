@@ -60,3 +60,5 @@ MiniLM đa ngôn ngữ chạy CPU trên máy với 59 bài tự biên soạn đ�
 MiniLM thực chạy trên CPU với 59 bài được phép nhúng. Bộ 20 câu FL held đạt Hit@1 lần lượt FTS 18, dense 8, RRF 19, xếp lại 17, đường gọi ứng dụng 19. FTS giảm một so với preciseMini. Trên dev, truy xuất nhầm hạt với hi-hat và tác vụ đồng bộ echo với ví dụ Web Audio. Chưa sử dụng nhãn held để thay đổi thuật toán.
 
 P3 · spokenMini, MiniLM multilingual ONNX CPU 2 luồng và 59 bài có quyền. Trên 20 câu FL dev, FTS và luồng phục vụ đều đúng đầu 20/20. Trên 20 câu FL held tách riêng, FTS 18, dense 8, hybrid 19, rerank 17, phục vụ 19 (MRR 0,95). Trung vị 45,91 ms, p95 51,46 ms khi nóng, peak 538,17 MiB. Chưa đủ bằng chứng để đổi mặc định.
+
+Qwen2.5:0.5b trên CPU, teachLive có 12/12 phản hồi đúng định dạng từ Ollama qua API nội bộ Python ở bốn chủ đề. Lượt đầu mất 4,65 giây, các lượt tiếp theo 1,35–2,41 giây. lessonAligned xác nhận thêm bốn lượt trong Edge. Việc chọn nội dung có ràng buộc, không thể suy ra tính chính xác của giảng dạy chỉ từ tỷ lệ phản hồi.

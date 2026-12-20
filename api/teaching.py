@@ -4,6 +4,7 @@ import re
 
 from coach.intent import fold,parse
 from coach.knowledge import reference
+from .lesson_plan import comparison_key
 from .mix_coach import Advice,Claim,Question
 
 METRICS={"mono","peak","bass","level"}
@@ -81,6 +82,8 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
     r.topic=(q.previous if r.scope=="missing" else intent.skill or r.scope)
     if r.scope=="knowledge" and r.sources and r.topic not in FOLLOW:
         key=reference(r.sources[0].id.split(":",1)[0],r.sources[0].section)
+        if len(r.sources)==2 and r.model_id:
+            key=comparison_key([s.id.split(":",1)[0] for s in r.sources])
         if re.fullmatch("[a-z0-9-]{1,48}",key):
             r.topic=key
     if r.observations:
@@ -115,5 +118,5 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
     ids=[s.id for s in r.sources]
     r.claims=[Claim(kind="observed" if r.observations else "procedure" if intent.kind in {"procedure","device"} else "creative_option",
                     text=r.summary,scope=r.scope,evidence=[o.id for o in r.observations] or ids),
-              Claim(kind="creative_option",text=r.next_action,scope=r.scope,evidence=ids)]
+              Claim(kind="creative_option",text=r.next_action,scope=r.scope,evidence=ids), *r.claims]
     return r

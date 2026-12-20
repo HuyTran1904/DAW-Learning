@@ -39,7 +39,7 @@ Question = CoachQuestion
 
 
 class Claim(Model):
-    kind: Literal["observed","hypothesis","creative_option","unknown","procedure"]
+    kind: Literal["observed","hypothesis","creative_option","unknown","procedure","explanation","verification"]
     text: str
     scope: str
     evidence: list[str]

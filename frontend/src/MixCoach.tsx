@@ -8,6 +8,26 @@ import type { Advice, Analysis, Lesson } from "./models";
 import { StudioReview } from "./StudioReview";
 import "./mix.css";
 
+function comparisonSteps(answer: Advice) {
+  if (answer.scope !== "knowledge" || answer.sources?.length !== 2) return;
+  const steps = answer.sources.map((source) => {
+    const linked = answer.claims?.filter(
+      (c) => c.evidence.length === 1 && c.evidence[0] === source.id,
+    );
+    const explanation = linked?.find((c) => c.kind === "explanation")?.text;
+    const prefix = source.title + " · ";
+    return {
+      source,
+      explanation: explanation?.startsWith(prefix)
+        ? explanation.slice(prefix.length)
+        : explanation,
+      action: linked?.find((c) => c.kind === "procedure")?.text,
+      check: linked?.find((c) => c.kind === "verification")?.text,
+    };
+  });
+  if (steps.every((s) => s.explanation && s.action && s.check)) return steps;
+}
+
 export function MixCoach({
   file,
   data,
@@ -244,6 +264,7 @@ export function MixCoach({
   }
   const [rated, setRated] = useState(false);
   const skill = answer?.topic;
+  const comparison = answer && comparisonSteps(answer);
   function record(repeat: boolean) {
     if (!skill || rated) return;
     setRated(true);
@@ -252,7 +273,10 @@ export function MixCoach({
       attempts: [
         {
           skill,
-          title: answer?.sources?.[0]?.title.slice(0, 64),
+          title: (comparison
+            ? answer?.summary
+            : answer?.sources?.[0]?.title
+          )?.slice(0, 64),
           date: Date.now(),
           repeat,
         },
@@ -561,26 +585,34 @@ export function MixCoach({
               ))}
             </div>
           )}
-          {!ear && skill && answer.scope !== "missing" && (
-            <details>
-              <summary>Tự đánh giá sau khi luyện</summary>
-              <p>
-                Chọn sau khi nghe lại. Mỗi lượt chỉ ghi một lần, không cấp XP.
-              </p>
-              <div className="tools">
-                <button disabled={rated} onClick={() => record(true)}>
-                  Cần tập lại
-                </button>
-                <button disabled={rated} onClick={() => record(false)}>
-                  Đã tự kiểm tra
-                </button>
-              </div>
-              {rated && <small>Đã ghi vào lịch ôn trong phiên.</small>}
-            </details>
+          {comparison ? (
+            <div
+              className="coachComparison"
+              aria-label="So sánh từng công cụ"
+              role="group"
+            >
+              {comparison.map(({ source, explanation, action, check }) => (
+                <div key={source.id}>
+                  <h4>
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.title} ↗
+                    </a>
+                  </h4>
+                  <p>{explanation}</p>
+                  <small>Thử trong dự án</small>
+                  <p>{action}</p>
+                  <small>Nghe và kiểm tra</small>
+                  <p>{check}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              {answer.explanation && <p>{answer.explanation}</p>}
+              {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
+              <p>{answer.next_action}</p>
+            </>
           )}
-          {answer.explanation && <p>{answer.explanation}</p>}
-          {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
-          <p>{answer.next_action}</p>
           {(answer.listen_window ?? []).length > 0 && (
             <b>
               Nghe tại mốc ·{" "}
@@ -629,7 +661,7 @@ export function MixCoach({
               })}
             </details>
           )}
-          <p>{answer.verify}</p>
+          {!comparison && <p>{answer.verify}</p>}
           {answer.reflection && <b>{answer.reflection}</b>}
           {answer.practice && (
             <details>
@@ -656,6 +688,23 @@ export function MixCoach({
               >
                 Hẹn ôn ngày mai
               </button>
+            </details>
+          )}
+          {!ear && skill && answer.scope !== "missing" && (
+            <details>
+              <summary>Tự đánh giá sau khi luyện</summary>
+              <p>
+                Chọn sau khi nghe lại. Mỗi lượt chỉ ghi một lần, không cấp XP.
+              </p>
+              <div className="tools">
+                <button disabled={rated} onClick={() => record(true)}>
+                  Cần tập lại
+                </button>
+                <button disabled={rated} onClick={() => record(false)}>
+                  Đã tự kiểm tra
+                </button>
+              </div>
+              {rated && <small>Đã ghi vào lịch ôn trong phiên.</small>}
             </details>
           )}
           {(answer.missing_inputs ?? [])

@@ -35,3 +35,7 @@ sectionEval và suppEval có **239/240**, ca 19 validation yêu cầu voicing pi
 termsRed có 8 lỗi trong 10 ca từ viết gọn, termsGreen còn 1 do Peak Controller bị coi là thiết bị MIDI nếu trong câu có kick. Giữ thao tác MIDI khi người dùng nói rõ bàn phím hoặc MIDI, tách tên hiệu ứng khỏi controller độc lập. termsFixed 38/38. productPy qua 1199 ca trên bộ đã có lúc bắt đầu. Trong khi xem lại các truy vấn độc lập, workflowRed tái hiện 3 lỗi chuyển từ Web Audio hoặc Ableton Live sang FL Studio. Không dùng nhãn held để chỉnh từ điển.
 
 workflowGreen qua 29/29 ca sau khi dùng ngữ cảnh phần mềm ở cả hai bước chọn nguồn trực tiếp và tìm chỉ mục. Kiểm tra Web Audio chọn BiquadFilterNode, Peak Controller dùng đúng plugin, MIDI vẫn ra FPC. Một câu nêu Ableton mà không có tài liệu phù hợp sẽ không tự dùng thao tác FL Studio. Phạm vi lọc hiện có các tên DAW và công cụ đã hỗ trợ, chưa đủ cho tất cả phần mềm.
+
+## P4–P5 sau f5cd47a
+
+teacherRed tái hiện 9 ca gồm mất nguồn thứ hai, chỉ sinh câu hỏi cuối trên bài lý thuyết, nhầm hai tên với yêu cầu so sánh và lọt tên tệp hoặc URL trong mục tiêu sang mô hình trên máy. teacherGreen 25/25. lessonLabels 23/23 gồm kiểm tra hợp đồng, thu hồi nguồn và giới hạn từng bài. Các hướng dẫn đưa ra từ bài tập có sẵn, chưa xác minh khả năng phản biện của mô hình qua thẩm định độc lập.

@@ -73,7 +73,7 @@ export type Check = {
   attempt_id: string;
 };
 export type Claim = {
-  kind: "observed" | "hypothesis" | "creative_option" | "unknown" | "procedure";
+  kind: "observed" | "hypothesis" | "creative_option" | "unknown" | "procedure" | "explanation" | "verification";
   text: string;
   scope: string;
   evidence: Array<string>;

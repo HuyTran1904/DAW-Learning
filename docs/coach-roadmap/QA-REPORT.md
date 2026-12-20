@@ -74,3 +74,7 @@ studioLexPy 1259 ca, 2 cảnh báo. studioLexEval 240/240 trường ok cùng phi
 ## Nguồn FL Studio sau 1df3c9e
 
 flPagesRed 7 lỗi. flPagesGreen còn một trường hợp dùng tên Fruity Formula Controller để suy diễn nền tảng khi người học đã ghi rõ Ableton. Phân biệt tên hãng plugin với chỉ dẫn phần mềm, không coi Formula Controller là bàn phím MIDI. flPagesReady 50 qua. instrumentsQA audit và validate qua. instrumentsEval xác minh 240/240, cùng kết quả held với studioLexEval. instrumentsPreview cổng 8767 dùng DB riêng, xem 10 trang, hai lượt Simpler, ký hiệu hợp âm, số chỉ nhịp và 7 bài mới. Tệp sửa gồm coach_notes.json, references.tsv, coverage35.json, intent, knowledge và test_instrument_sources35.
+
+### Kiểm chứng P4–P5
+
+Sau f5cd47a, lessonPy 1287 qua với hai cảnh báo thư viện, lessonPC 75 qua với 2 worker Edge, lessonUnit 21 qua, lint và build thành công. lessonEval 240/240 offline, 50 hội thoại và 60 tình huống phạm vi, held vẫn FAIL 126, 138, 0,8778. lessonPreview 10 trang, 20 lượt Coach, 6 khung hiển thị PC không ghi lỗi, ô hỏi hiển thị được. Mở lại với node frontend/tools/lesson-ollama.mjs 8767 .local-grading/road35/lessonAligned trên bản xem trước có Ollama. Sau khi căn lại hai cột và gắn giới hạn, build và lessonLabels 23 qua, lessonAligned 4 lượt có Qwen, kiểm tra liên kết từng cột, vị trí hai hàng và đổi chủ đề. Xem ảnh teacher-1.png. Không chạy plugin FL thật.

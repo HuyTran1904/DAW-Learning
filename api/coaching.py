@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sqlite3
 from threading import BoundedSemaphore
+from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from .teaching import followup, resolve, teach
 
 SLOT=BoundedSemaphore(1)
@@ -74,7 +75,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
-    result=answer(resolved,a,b,start,duration,root,client)
+    result=answer(resolved,a,b,start,duration,root,client,followup(q) if resolved is not q else "")
     if (resolved is not q and result.scope=="knowledge" and result.sources
             and followup(q)=="review" and result.practice):
         result.summary="Ôn ngày mai · "+result.summary
@@ -83,7 +84,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     return teach(result,q,resolved)
 
 
-def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path, client: LocalOllama|None=None) -> Advice:
+def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path, client: LocalOllama|None=None, turn: str="") -> Advice:
     text=fold(q.question)
     intent=q.intent()
     if q.context=="ear":
@@ -130,23 +131,18 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 candidates=[]
         else:
             if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
-                version,candidates=kb.recall(q.previous,root)
+                recall=recall_tools if q.previous.startswith("ref-duo-") else kb.recall
+                version,candidates=recall(q.previous,root)
             else:
                 from coach.hybrid import search
                 version,candidates=search(q.question,root,q.genre)
         if not candidates:
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
         if result.scope=="knowledge":
-            # Only the primary note informs this instruction. Do not cite neighbours.
-            candidates=candidates[:1]
-            if q.local and candidates[0].get("explanation_author"):
-                # A second source is eligible only if the learner explicitly named both tools.
-                names=kb.phrases(q.question)
-                ids=tuple(r["id"] for r in kb.catalog() if r.get("explanation_author") and fold(r["title"]) in names)
-                if len(ids)==2 and candidates[0]["id"] in ids:
-                    generation,verified=kb.lookup(ids,root)
-                    if generation==version and len(verified)==2:
-                        candidates+= [r for r in verified if r["id"]!=candidates[0]["id"]]
+            if not (q.local and turn and q.previous.startswith("ref-duo-")):
+                candidates=candidates[:1]
+                if q.local and can_plan(candidates[0]):
+                    candidates=compare_tools(q.question,candidates[0],version,root)
         result.index_version=version
         primary=candidates[0]
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]
@@ -194,15 +190,17 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 result.verify=exercise["check"]+" Lỗi dễ gặp · "+exercise["pitfall"]
                 result.limitations=[exercise["exception"]]
                 result.explanation=primary["technical" if q.level=="deep" else "beginner"]
-        if q.local and result.scope!="ear":
+        if q.local and result.scope=="knowledge" and (private_text(q) or BLOCK.search(fold(q.goal))):
+            result.sources=result.sources[:1]
+            result.limitations.append("Đã dùng bài ngoại tuyến để giữ riêng nội dung câu hỏi và mục tiêu.")
+        elif q.local and result.scope!="ear":
             client=client or LocalOllama(cpu_only=True)
             try:
-                if result.scope=="knowledge" and primary.get("explanation_author"):
-                    from .lesson_plan import LocalPlanner, build_lesson
+                if result.scope=="knowledge" and can_plan(primary) and not result.missing_inputs:
                     if not SLOT.acquire(blocking=False):
                         raise ValueError("busy")
                     try:
-                        build_lesson(LocalPlanner(MODEL,client),q,result,candidates)
+                        build_lesson(LocalPlanner(MODEL,client),q,result,candidates,turn)
                     finally:
                         SLOT.release()
                 else:

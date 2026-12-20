@@ -35,3 +35,7 @@ coach/task_concepts.py nhận diện các nhóm từ không chồng lấn trong 
 ## Phân tích các bè theo phần
 
 Gửi tuần tự từng WAV trong cùng phiên về API nội bộ, tên tệp chỉ hiện ở máy. Kiểm tra sample rate, thời lượng và mốc theo frame. Đo từng giao giữa mốc và lưới 0,5 giây bằng tổng bình phương mẫu theo kênh, chia theo số mẫu kênh. Client so mức RMS đã làm tròn 0,01 dB với ngưỡng. Lấy tổng thời gian đạt ngưỡng của mọi bè chia thời lượng phần cho ra số bè hoạt động trung bình. Đổi ngưỡng dùng kết quả trong RAM. Không xác nhận căn chỉnh chỉ dựa trên thời lượng hoặc suy ra số nhạc cụ. Mỗi lần đổi tệp xóa kết quả và yêu cầu xác nhận lại.
+
+## Lập bài có kiểm chứng
+
+api/lesson_plan.py chọn từ 122 bài có hai độ sâu và bài tập riêng. 60 thẻ thực hành bổ sung giữ quy trình chẩn đoán hoặc yêu cầu đầu vào. Bộ lập bài nhận câu hỏi và mục tiêu khi bật cục bộ, loại lượt hỏi và trường bài học gốc. Không nhận tệp, số đo, lịch sử thô hoặc khóa hồ sơ. Chặn một số dạng URL, địa chỉ và tên tệp trong văn bản, không coi đó là bộ lọc thông tin cá nhân hoàn chỉnh. Kết quả model chỉ được chọn ID, độ sâu và hướng luyện. api/coaching.py kiểm tra quyền và phiên bản. api/teaching.py và api/mix_coach.py liên kết nội dung với từng nguồn và phát khóa ref-duo dựa trên hai ID cho lượt hỏi tiếp. Chỉ số hiệu hợp lệ mới được đọc lại từ chỉ mục. Không lưu hội thoại lên máy chủ. MixCoach.tsx và mix.css ghép từng hướng dẫn với nguồn hỗ trợ. Sinh models.ts bằng python -m api.contracts.

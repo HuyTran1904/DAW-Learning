@@ -58,3 +58,7 @@ Chọn Verse và hook → Đo toàn bài theo mốc. Chọn tên từng phần v
 ## Mật độ phần phối
 
 Trong Nộp bài → Verse và hook → Đo toàn bài theo mốc, đặt các mốc và đo WAV chính. Mở Mật độ từng phần, chọn từ 2 đến 16 WAV xuất từ cùng mốc. Xác nhận mốc rồi đo. Mặc định −45 dBFS là ngưỡng thử nghe, đổi tùy mức từng bản. Chọn phần để nghe bản phối, chọn bè để nghe riêng ở cùng mốc. So hai phần và kiểm tra các bè vào hoặc ngừng bằng tai. Tránh gộp kết quả từ bus và các kênh con. Chỉ mô tả tín hiệu của các tệp được chọn.
+
+## So sánh có nguồn trên máy
+
+Tại Studio → Analyzer, bật Dùng Ollama trên máy và hỏi “So sánh Harmless và Harmor”. Mỗi cột có nguồn, cách làm và phép kiểm tra. Hỏi tiếp “Tại sao lại như vậy?” để xem kỹ thuật, hoặc “Giải thích đơn giản hơn” để xem lại ở mức cơ bản. Cần hai tên rõ ràng và yêu cầu đối chiếu. Tắt Ollama để tra cứu một bài ngoại tuyến. Các nguồn đã gỡ phải được kiểm tra lại trước khi sử dụng.

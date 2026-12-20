@@ -67,6 +67,30 @@ main .mixCoach h2 {
   max-width: none;
   white-space: nowrap;
 }
+.mixCoach .coachComparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.coachComparison > div {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 16px 18px 10px;
+  background: #111d2d;
+  border-radius: 12px;
+  border: 1px solid #425c75;
+}
+.coachComparison h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.mixCoach .coachComparison small {
+  color: #d7c6fa;
+  font-weight: 600;
+}
 .mixCoach article h3 {
   margin: 10px 0;
 }
