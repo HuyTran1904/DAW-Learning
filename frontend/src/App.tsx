@@ -1,3 +1,5 @@
+import { nextAction } from "./plan";
+import { RouteFocus } from "./RouteFocus";
 import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
 import { Cover } from "./Cover";
@@ -171,7 +173,8 @@ export function App({ store, label }: { store: Store; label: string }) {
   }, [store]);
   if (!data)
     return (
-      <main>
+      <main tabIndex={-1}>
+        <RouteFocus />
         {error ? (
           <button onClick={reload}>Không mở được thư viện · Thử lại</button>
         ) : (
@@ -180,24 +183,12 @@ export function App({ store, label }: { store: Store; label: string }) {
       </main>
     );
   const active = data.draft.revision > 0;
-  const passed = data.results[0]?.passed && data.draft.step === 4;
-  const unfinished = data.lessons.find(
-    (l) => l.id === data.resume && l.steps < 3,
-  );
+  const plan = nextAction(data);
   const due = data.lessons.find((l) => l.due);
-  const suggestion = [
-    ...data.suggested,
-    "groove",
-    ...data.path,
-    ...data.lessons.map((l) => l.id),
-  ]
-    .map((id) =>
-      data.lessons.find(
-        (l) => l.id === id && l.steps < 3 && l.id !== "midi_edit",
-      ),
-    )
-    .find(Boolean);
-  const reviewClap = passed && data.rewards.review_due && !unfinished;
+  const reviewClap = plan.kind === "review";
+  const nextLesson = 'lesson' in plan ? plan.lesson : undefined;
+  const free = plan.to === "/practice";
+  const intent = plan.kind === "listen" ? { advance: true } : null;
   const latest = data.results[0];
   const { clap_today, eq_today, eq_correct, eq_total } = data.rewards;
   const completed = Number(clap_today) + eq_today;
@@ -214,26 +205,9 @@ export function App({ store, label }: { store: Store; label: string }) {
   const expectedMinutes = data.lessons.find(
     (l) => l.id === "midi_edit",
   )?.minutes;
-  const nextLesson =
-    (active && !passed) || reviewClap
-      ? undefined
-      : unfinished || due || (passed ? suggestion : undefined);
-  const free = passed && !nextLesson && !reviewClap;
-  const destination = nextLesson
-    ? "/learn/" + nextLesson.id
-    : free
-      ? "/practice"
-      : "/practice/clap";
-
   const launch = (
-    <Link className="cta" to={destination}>
-      {free
-        ? "Chọn bài tự luyện"
-        : nextLesson?.due || reviewClap
-          ? "Ôn lại"
-          : active || nextLesson
-            ? "Học tiếp"
-            : "Bắt đầu học"}{" "}
+    <Link className="cta" to={plan.to} state={intent}>
+      {plan.label}
       <ArrowRight />
     </Link>
   );
@@ -300,7 +274,8 @@ export function App({ store, label }: { store: Store; label: string }) {
           <DailyTime key={data.today} />
         </div>
       </aside>
-      <main>
+      <main tabIndex={-1}>
+        <RouteFocus />
         {error && (
           <div role="alert">
             Chưa cập nhật tiến độ{" "}
@@ -374,7 +349,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                       <div>
                         <b>
                           {nextLesson
-                            ? "Dự kiến " +
+                            ? "Bài theo lộ trình · Dự kiến " +
                               nextLesson.minutes +
                               " phút · " +
                               nextLesson.steps +
@@ -382,11 +357,14 @@ export function App({ store, label }: { store: Store; label: string }) {
                             : "Tự luyện"}
                         </b>
                         <h2>
-                          {nextLesson?.title || "Chọn thử thách tiếp theo"}
+                          {nextLesson?.title ||
+                            (intent
+                              ? "Phân biệt EQ · " + eq_today + "/3 lượt"
+                              : "Chọn thử thách tiếp theo")}
                         </h2>
                         <p>
                           {nextLesson?.objective ||
-                            "Thử phân biệt hai bản phối bằng tai."}
+                            "Nghe A và B rồi tìm bản giống X."}
                         </p>
                         {launch}
                       </div>
@@ -442,7 +420,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                       Sửa đúng clap{" "}
                       <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
                     </Link>
-                    <Link to="/practice">
+                    <Link to="/practice" state={{ advance: true }}>
                       Luyện nghe EQ · ABX{" "}
                       <b>
                         {data.rewards.eq_today === 3 ? "✓ " : ""}
@@ -588,20 +566,11 @@ export function App({ store, label }: { store: Store; label: string }) {
                       max={4}
                     />
                     <small>{nextStep}</small>
-                    <Link
-                      to={
-                        completed === 4
-                          ? "/today"
-                          : clap_today
-                            ? "/practice"
-                            : "/practice/clap"
-                      }
-                    >
-                      {completed === 4
-                        ? "Về Hôm nay"
-                        : clap_today
-                          ? "Nghe lượt tiếp"
-                          : "Luyện clap"}{" "}
+                    <small>
+                      4 bước luyện mỗi ngày khác với 65 bài trong lộ trình.
+                    </small>
+                    <Link to={plan.to} state={intent}>
+                      {plan.label}
                       <ChevronRight />
                     </Link>
                   </section>
@@ -620,7 +589,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                         ? "So độ sáng của tiếng vỗ tay ở giây 0,5."
                         : "Phát A, B và X trước khi chọn."}
                     </small>
-                    <Link to="/practice">
+                    <Link to="/practice" state={{ advance: true }}>
                       Luyện nghe <ChevronRight />
                     </Link>
                   </section>

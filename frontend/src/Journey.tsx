@@ -50,6 +50,19 @@ export function Journal({
   );
 }
 
+function PathMap({data}:{data:Library}){
+ const path=(data.path.length ? data.path : data.lessons.map(l=>l.id)).flatMap(id=>data.lessons.filter(l=>l.id===id))
+ const current=path.find(l=>l.id===data.resume&&l.steps<3)??path.find(l=>l.steps<3)
+ const due=data.lessons.filter(l=>l.due)
+ const name=(id:string)=>data.lessons.find(l=>l.id===id)?.title
+ return <section className="pathMap"><h2>Bạn đang ở đây</h2>
+ {current?<p>{current.title} · {current.objective} <Link to={"/learn/"+current.id}>Mở bài</Link></p>:<p>Đã đủ bước trong chặng này.</p>}
+ <small>Cần ôn · {due.map(l=>l.title).join(", ")||"Chưa có bài đến hạn"}</small>
+ <details><summary>Bản đồ lộ trình · {path.length} bài</summary>
+ {path.map(l=><details key={l.id}><summary>{l.title} · {l.due?"Đến hạn ôn":l.confirmed?"Có minh chứng":l.steps>=3?"Đủ bước":l.steps?"Đang học":"Chưa học"}</summary>
+ <p>Bài nền · {l.prerequisites.map(name).join(", ")||"Không yêu cầu"} <Link to={"/learn/"+l.id}>Học bài này</Link></p></details>)}
+ </details></section>
+}
 export function Journey({ data, refresh }: Props) {
   const [params, setParams] = useSearchParams();
   const [status, set] = useState("");
@@ -80,6 +93,7 @@ export function Journey({ data, refresh }: Props) {
         <Link to="/learn/check">Khảo sát kiến thức →</Link>
         <Link to="/learn/course">Giáo trình của tôi →</Link>
       </div>
+      {!q && <PathMap data={data}/>}
       <label>
         Mục tiêu học
         <select

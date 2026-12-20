@@ -50,6 +50,8 @@ test(
     await page.route("**/api/v1/home", async (route) => {
       const response = await route.fetch();
       const data = await response.json();
+      // Review follows the three daily listening rounds.
+      data.rewards.eq_today = 3;
       data.rewards.review_due = true;
       data.rewards.review = "2026-01-01";
       await route.fulfill({ response, json: data });

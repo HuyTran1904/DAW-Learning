@@ -1,5 +1,6 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { nextAction } from "./plan";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import {
   SkipBack,
   Rewind,
@@ -370,6 +371,9 @@ function Equalizer({
   );
 }
 export function Daily({ data }: { data: Library }) {
+  const location = useLocation();
+  const navigation = useNavigationType();
+  const advance = useRef(navigation === "PUSH" && location.state?.advance);
   const [restored, resetNotice] = useState(
     () => !!sessionStorage.getItem("dailyEQ"),
   );
@@ -424,6 +428,12 @@ export function Daily({ data }: { data: Library }) {
     request<Trial>("daily/" + id, "POST")
       .then(async (t) => {
         if (!alive) return;
+        if (advance.current && t.answer) {
+          advance.current = false;
+          newRound();
+          return;
+        }
+        advance.current = false;
         await d.load(id);
         if (alive) {
           set(t);
@@ -492,6 +502,16 @@ export function Daily({ data }: { data: Library }) {
       window.removeEventListener("blur", stop);
     };
   }, [id, attempt]);
+  function newRound() {
+    resetNotice(false);
+    say("");
+    ready(undefined);
+    set(undefined);
+    repeat(true);
+    range([0, 4]);
+    mark(-1);
+    next(crypto.randomUUID());
+  }
   function paint(t: number) {
     if (seek.current) {
       seek.current.value = String(t);
@@ -775,18 +795,7 @@ export function Daily({ data }: { data: Library }) {
                 {study ? "Tự học" : correct ? "Chính xác" : "Chưa đúng"} · X là{" "}
                 {trial.answer}
               </b>
-              <button
-                className="cta"
-                onClick={() => {
-                  resetNotice(false);
-                  say("");
-                  ready(undefined);
-                  repeat(true);
-                  range([0, 4]);
-                  mark(-1);
-                  next(crypto.randomUUID());
-                }}
-              >
+              <button className="cta" onClick={newRound}>
                 Lượt mới
               </button>
             </>
@@ -936,10 +945,34 @@ export function Daily({ data }: { data: Library }) {
         </h2>
         <a
           href="#daily"
-          onClick={() => {
-            document
-              .querySelector<HTMLButtonElement>(".sources button")
-              ?.focus();
+          aria-current={
+            nextAction({
+              ...data,
+              rewards: {
+                ...data.rewards,
+                eq_today: trial.today,
+                clap_today: clap,
+              },
+            }).kind === "listen"
+              ? "step"
+              : undefined
+          }
+          onClick={async (e) => {
+            e.preventDefault();
+            if (busy) return;
+            wait(true);
+            try {
+              const fresh = await request<Trial>("daily/" + id, "POST");
+              if (fresh.answer) newRound();
+              else
+                document
+                  .querySelector<HTMLButtonElement>(".sources button")
+                  ?.focus();
+            } catch {
+              say("Chưa mở được lượt. Hãy thử lại.");
+            } finally {
+              wait(false);
+            }
           }}
         >
           {trial.today >= 3 ? "✓ " : ""}Luyện ABX{" "}

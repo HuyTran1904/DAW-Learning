@@ -529,3 +529,6 @@ pytest 825 đạt, hai cảnh báo thư viện. Lint, typecheck, build và Vites
 
 ### 3.0 PC · P0
 20/12/2026 · feature/daw-learning-3-coach-pc từ 3c366a8133d61fc7fe01e1e89954c91cde8f4eac, 4 prompt chưa theo dõi. Windows Python 3.11.9 Node 22.22.0, lockfile npm hiện có, 12 luồng, RAM 34,14 GB, Ollama qwen2.5:0.5b. Không có ZIP Coach. FTS5 afc804de5363c31cfd2d93ffb55ffbf5d142a2dda6a571ab6184f802b79d53ed đạt 24/24 top1, 4/4 từ chối, 30 mục 29 URL và 65 liên kết bài. .local-grading/coach-3/ có list, base.build, base.log (47/47 PC), base.pylog (824 đạt, một AppTest quá 3 s khi chạy song song, chạy lại riêng đạt trong retry). Ảnh .local-grading/pc-2.1.1-2.2/v3base*.png. Tiếp theo sửa bốn lỗi FE theo red.log và red2.log.
+
+### 3.0 PC · P1
+Trước sửa, /learn và /studio giữ 650 và 630 px (red2.log). Session lưu kết quả ABX khi CTA cần lượt mới, Hôm nay chọn signal_flow sau clap, thiếu bản đồ. Đã khôi phục cuộn theo lịch sử, focus main, kiểm tra đáp án đã lưu trước khi mở lượt, dùng nextAction và cây bài nền. Xem plan.png. Edge path.log 8/8, Vitest 13/13. today-pc giả lập đến hạn sau 3 lượt theo ưu tiên mới. Đang chạy fe.log toàn PC. Tiếp theo đo WAV cục bộ.

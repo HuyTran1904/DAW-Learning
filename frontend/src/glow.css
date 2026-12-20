@@ -824,3 +824,10 @@ fieldset.room {
     padding: 20px;
   }
 }
+
+.pathMap {background:linear-gradient(110deg,#202f45,#192237);padding:16px 22px;margin-block:16px;border-radius:14px}
+.pathMap h2{font-size:20px;margin:0}
+.pathMap summary{padding:8px;cursor:pointer}
+.pathMap details details{margin-left:14px;border-top:1px solid #41526a}
+.pathMap a,.quests a[aria-current=step]{color:#88e4e2}
+main:focus{outline:none}
