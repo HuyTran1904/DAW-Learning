@@ -65,7 +65,7 @@ def parse(text: str) -> Intent:
         return lesson("timing","rb-toledo","concept")
     if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
         return lesson("vocal","pop-bvs","clarify")
-    if has("o nhip|giay thu|phach thu"):
+    if has(r"o nhip (?:thu )?\d+|giay thu|phach thu"):
         return Intent(text,"","clarify",clarify="Cho biết mốc giây từ đầu tệp, hoặc BPM, nhịp và phách đầu.")
     span=RANGE.search(q) if has("giay|tu") or re.search(r"\d+s\b",q) else None
     matches=list(POINT.finditer(q if not span else q[:span.start()]+" "+q[span.end():]))

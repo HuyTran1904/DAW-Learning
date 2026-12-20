@@ -25,8 +25,8 @@ def load(name: str) -> list[dict]:
     return json.loads(raw)
 
 
-def overlap() -> dict:
-    dev,locked=map(load,("development","locked"))
+def overlap(name: str="locked") -> dict:
+    dev,locked=map(load,("development",name))
     def features(rows: list[dict]) -> dict[str,set]:
         return dict(questions={fold(r["question"]) for r in rows},
                     families={r["family"] for r in rows},
@@ -81,13 +81,13 @@ def run(name: str, out: Path) -> dict:
                  "first_ms":rows[0]["ms"],"p50_ms":statistics.median(times),"p95_ms":times[int(.95*len(times))]}
         for key in ["outside","clarify","safety"]:
             metrics[key]=sum(r["ok"] for r in rows if r["intent"]==key)
-        exclusive(out/(name+".json"),dict(version=version,overlap=overlap(),metrics=metrics,answers=rows))
+        exclusive(out/(name+".json"),dict(version=version,overlap=overlap("fresh" if name=="fresh" else "locked"),metrics=metrics,answers=rows))
         return metrics
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--split",choices=["development","locked"],required=True)
+    parser.add_argument("--split",choices=["development","locked","fresh"],required=True)
     parser.add_argument("--output",type=Path,required=True)
     args=parser.parse_args()
-    print(overlap(),run(args.split,args.output))
+    print(overlap("fresh" if args.split=="fresh" else "locked"),run(args.split,args.output))

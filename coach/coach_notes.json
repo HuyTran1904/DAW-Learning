@@ -1067,7 +1067,17 @@
       "pitfall": "Đừng hiểu số dưới là tốc độ.",
       "exception": "6/8 thường được cảm nhận thành hai nhóm ba."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "số chỉ nhịp",
+      "ký hiệu nhịp",
+      "time signature",
+      "tử số",
+      "mẫu số",
+      "3/4",
+      "4/4",
+      "ô nhịp"
+    ]
   },
   {
     "id": "mt-durationalsymbols",
@@ -1109,7 +1119,16 @@
       "pitfall": "Đừng rút ngắn ô nhịp.",
       "exception": "Âm tắt nhanh có thể che độ dài ghi trên giấy."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "trường độ",
+      "nốt tròn",
+      "nốt trắng",
+      "nốt đen",
+      "móc đơn",
+      "móc kép",
+      "ký hiệu độ dài"
+    ]
   },
   {
     "id": "mt-dotsandties",
@@ -1151,7 +1170,15 @@
       "pitfall": "Đừng đánh lại nốt sau dấu nối.",
       "exception": "Dấu luyến qua hai cao độ có ý nghĩa khác."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chấm dôi",
+      "dấu nối",
+      "nốt nối",
+      "nối nốt",
+      "dotted note",
+      "tied notes"
+    ]
   },
   {
     "id": "mt-meter",
@@ -1193,7 +1220,18 @@
       "pitfall": "Đừng thay tốc độ giữa hai lượt.",
       "exception": "Đảo phách có thể làm mờ trọng âm."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "trọng âm",
+      "phân nhóm phách",
+      "sáu tám",
+      "ba bốn",
+      "6/8",
+      "nhịp kép",
+      "nhịp đơn",
+      "6/8 và 3/4",
+      "3/4 và 6/8"
+    ]
   },
   {
     "id": "mt-tuplets",
@@ -1235,7 +1273,18 @@
       "pitfall": "Đừng lấy ba vị trí đầu của lưới bốn.",
       "exception": "Swing không nhất thiết theo đúng tỉ lệ chia ba."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "liên ba",
+      "bộ ba tiết tấu",
+      "chia ba",
+      "triplet",
+      "ba nốt đều",
+      "tuplet",
+      "ba nốt trong một phách",
+      "chia phách",
+      "ba nốt mỗi phách"
+    ]
   },
   {
     "id": "mt-commonrhythmicnotationerrors",
@@ -1277,7 +1326,12 @@
       "pitfall": "Tránh thêm một lần đánh.",
       "exception": "Cách nhóm phụ thuộc loại nhịp."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chép nhịp",
+      "ghi tiết tấu",
+      "vạch nhịp"
+    ]
   },
   {
     "id": "mt-themajorscale",
@@ -1319,7 +1373,14 @@
       "pitfall": "Đừng bỏ nửa cung Mi đến Fa.",
       "exception": "Đổi nốt xuất phát có thể cần phím đen."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "gam trưởng",
+      "âm giai trưởng",
+      "nửa cung",
+      "thang âm trưởng",
+      "major scale"
+    ]
   },
   {
     "id": "mt-minorscales",
@@ -1361,7 +1422,15 @@
       "pitfall": "Đừng nâng cả Fa khi chỉ thử thứ hòa thanh.",
       "exception": "Giai điệu có thể dùng cả hai dạng."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "gam thứ",
+      "thứ tự nhiên",
+      "thứ hòa thanh",
+      "La thứ",
+      "Sol thăng",
+      "thứ giai điệu"
+    ]
   },
   {
     "id": "mt-intervalsintroduction",
@@ -1403,7 +1472,15 @@
       "pitfall": "Đếm cả tên nốt đầu khi gọi số quãng.",
       "exception": "Đồng âm khác tên có thể đổi cách ghi."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "quãng ba",
+      "quãng năm",
+      "quãng bốn",
+      "quãng sáu",
+      "quãng tám",
+      "độ rộng quãng"
+    ]
   },
   {
     "id": "mt-inversionofintervals",
@@ -1445,7 +1522,16 @@
       "pitfall": "Không dịch cả hai nốt.",
       "exception": "Đảo quãng và đảo hợp âm là hai thao tác riêng."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đảo quãng",
+      "quãng đảo",
+      "lật quãng",
+      "đảo một quãng",
+      "bù quãng",
+      "lật lại",
+      "đảo chiều quãng"
+    ]
   },
   {
     "id": "mt-augmentedanddiminishedintervals",
@@ -1487,7 +1573,14 @@
       "pitfall": "Đừng suy tên chỉ từ số phím.",
       "exception": "Cách viết phụ thuộc hướng giải quyết."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "quãng tăng",
+      "quãng giảm",
+      "năm giảm",
+      "bốn tăng",
+      "tritone"
+    ]
   },
   {
     "id": "mt-triadsintroduction",
@@ -1529,7 +1622,15 @@
       "pitfall": "Đừng hạ nốt gốc.",
       "exception": "Hợp âm bỏ bậc ba không cho dấu hiệu này."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm ba",
+      "bộ ba",
+      "ba nốt",
+      "triad",
+      "hợp âm trưởng",
+      "hợp âm thứ"
+    ]
   },
   {
     "id": "mt-leadsheetsymbols",
@@ -1571,7 +1672,14 @@
       "pitfall": "Tránh đọc m là trưởng.",
       "exception": "Các bản chép có thể dùng dấu trừ chỉ thứ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ký hiệu hợp âm",
+      "lead sheet",
+      "Cm",
+      "chữ m",
+      "chord symbol"
+    ]
   },
   {
     "id": "mt-invertedtriads",
@@ -1613,7 +1721,15 @@
       "pitfall": "Đừng gọi mọi nốt thấp nhất là gốc.",
       "exception": "Bass ngoài hợp âm cần thêm ngữ cảnh."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đảo hợp âm",
+      "thế đảo",
+      "đảo thứ nhất",
+      "đảo thứ hai",
+      "slash chord",
+      "nốt bass"
+    ]
   },
   {
     "id": "mt-simplesuschords",
@@ -1655,7 +1771,15 @@
       "pitfall": "Đừng giữ sẵn Mi nếu muốn nghe riêng sus4.",
       "exception": "Có thể giữ màu sus mà không giải."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "sus",
+      "sus2",
+      "sus4",
+      "Csus4",
+      "treo bốn",
+      "hợp âm treo"
+    ]
   },
   {
     "id": "mt-diatonicchordsinmajor",
@@ -1697,7 +1821,13 @@
       "pitfall": "Đừng lấy cùng một hình ngón cho mọi bậc.",
       "exception": "Hợp âm vay mượn có thể dùng nốt ngoài thang."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "bậc hai",
+      "hợp âm trong gam trưởng",
+      "Đô trưởng",
+      "hợp âm nội giọng"
+    ]
   },
   {
     "id": "mt-diatonicchordsinminor",
@@ -1739,7 +1869,13 @@
       "pitfall": "Tránh kết luận bài đã đổi giọng.",
       "exception": "Dùng Mi thứ cũng có thể phù hợp với ý đồ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm trong gam thứ",
+      "Mi trưởng",
+      "La thứ",
+      "át trưởng"
+    ]
   },
   {
     "id": "mt-cadences",
@@ -1781,7 +1917,16 @@
       "pitfall": "Đừng nhận diện chỉ bằng độ dài khoảng lặng.",
       "exception": "Giai điệu có thể làm cảm giác kết yếu hơn."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "kết câu",
+      "kết mở",
+      "kết đóng",
+      "kết trọn",
+      "kết lửng",
+      "hợp âm V",
+      "cadence"
+    ]
   },
   {
     "id": "mt-seventhchordsintroduction",
@@ -1823,7 +1968,16 @@
       "pitfall": "Không đổi bass khi so màu.",
       "exception": "Nếu bè khác đã chơi nốt bảy thì hiệu ứng có thể nhỏ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm bảy",
+      "nốt bảy",
+      "bậc bảy",
+      "Cmaj7",
+      "C7",
+      "maj7",
+      "dominant seventh"
+    ]
   },
   {
     "id": "mt-circleoffifths",
@@ -1865,7 +2019,13 @@
       "pitfall": "Tránh nhầm hướng của bè cao với gốc.",
       "exception": "Có thể đảo thế để bass đi gần hơn."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "vòng quãng năm",
+      "vòng quãng 5",
+      "circle of fifths",
+      "Am Dm G C"
+    ]
   },
   {
     "id": "mt-harmonicrhythm",
@@ -1907,7 +2067,14 @@
       "pitfall": "Đừng chỉnh BPM.",
       "exception": "Bass có thể di chuyển khi hợp âm vẫn giữ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nhịp hòa âm",
+      "tần suất đổi",
+      "đổi hợp âm",
+      "tốc độ đổi",
+      "harmonic rhythm"
+    ]
   },
   {
     "id": "mt-shorterprogressionsfromthecircleoffifths",
@@ -1949,7 +2116,13 @@
       "pitfall": "Đừng coi số La Mã là tên nốt cố định.",
       "exception": "Ở giọng thứ chất hợp âm có thể đổi."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ii V I",
+      "2 5 1",
+      "Dm G C",
+      "tiến trình ngắn"
+    ]
   },
   {
     "id": "mt-harmonicfunction",
@@ -1991,7 +2164,13 @@
       "pitfall": "Tránh gắn cảm xúc cố định cho từng hợp âm.",
       "exception": "Một vòng lặp có thể không tạo đích rõ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chức năng hòa âm",
+      "chủ âm",
+      "át âm",
+      "dominant tonic"
+    ]
   },
   {
     "id": "mt-subtonicviiinpopmusic",
@@ -2033,7 +2212,13 @@
       "pitfall": "Đừng thay bằng Si thứ.",
       "exception": "Sự xuất hiện riêng lẻ chưa chứng minh đổi giọng."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "bậc bảy hạ",
+      "bậc VII hạ",
+      "Bb",
+      "Si giáng trưởng"
+    ]
   },
   {
     "id": "mt-bestsellerprogression",
@@ -2075,7 +2260,13 @@
       "pitfall": "Tránh đổi cả tiết tấu khi so điểm đầu.",
       "exception": "Điểm bắt đầu không quyết định duy nhất âm chủ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "I V vi IV",
+      "C G Am F",
+      "Am F C G",
+      "vòng bốn hợp âm"
+    ]
   },
   {
     "id": "mt-i-vii-vi-vii",
@@ -2117,7 +2308,12 @@
       "pitfall": "Không thêm Sol thăng vào hợp âm Sol trưởng.",
       "exception": "Giai điệu có thể gợi trung tâm khác."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "i VII VI VII",
+      "Am G F G",
+      "bass đi xuống"
+    ]
   },
   {
     "id": "mt-passingtones",
@@ -2159,7 +2355,14 @@
       "pitfall": "Đừng mặc định nốt ngoài hợp âm là lỗi.",
       "exception": "Đổi hợp âm ở Rê có thể đổi cách phân tích."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt lướt",
+      "đi qua",
+      "lướt qua",
+      "passing tone",
+      "Đô Rê Mi"
+    ]
   },
   {
     "id": "mt-neighbortones",
@@ -2201,7 +2404,13 @@
       "pitfall": "Đừng bỏ qua nốt ngay sau Fa.",
       "exception": "Nếu hòa âm đổi thì vai trò Fa có thể khác."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt thêu",
+      "nốt kề",
+      "Mi Fa Mi",
+      "neighbor tone"
+    ]
   },
   {
     "id": "mt-appoggiatura",
@@ -2243,7 +2452,11 @@
       "pitfall": "Tránh giữ Rê mãi khi đang minh họa cách giải.",
       "exception": "Cần biết nền hòa âm để gọi tên."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "appoggiatura",
+      "nốt tựa"
+    ]
   },
   {
     "id": "mt-escapetone",
@@ -2285,7 +2498,11 @@
       "pitfall": "Đừng đảo trình tự bước và nhảy.",
       "exception": "Nếu Fa là nốt hợp âm thì cách gọi đổi."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt thoát",
+      "escape tone"
+    ]
   },
   {
     "id": "mt-doubleneighbor",
@@ -2327,7 +2544,11 @@
       "pitfall": "Đừng dừng ở Rê khi luyện trở về.",
       "exception": "Có thể đảo thứ tự hai nốt kề."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "thêu kép",
+      "double neighbor"
+    ]
   },
   {
     "id": "mt-anticipation",
@@ -2369,7 +2590,12 @@
       "pitfall": "Tránh dịch cả phần đệm.",
       "exception": "Phải nghe được hai hòa âm để nhận diện."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt báo trước",
+      "anticipation",
+      "nốt đến sớm"
+    ]
   },
   {
     "id": "mt-pedalpoint",
@@ -2411,7 +2637,18 @@
       "pitfall": "Đừng nhầm với đạp pedal vang toàn bộ đàn.",
       "exception": "Có thể đặt âm giữ ở bè cao."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "âm trì tục",
+      "âm nền giữ",
+      "pedal point",
+      "giữ bass",
+      "bass cố định",
+      "bass neo",
+      "neo ở",
+      "neo bass",
+      "giữ nguyên bass"
+    ]
   },
   {
     "id": "mt-suspension",
@@ -2453,7 +2690,12 @@
       "pitfall": "Đừng phát Fa lần đầu sau khi đã đổi hợp âm.",
       "exception": "Ký hiệu sus không bắt buộc cách dẫn này."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "giải xuống",
+      "nốt treo",
+      "suspension"
+    ]
   },
   {
     "id": "mt-retardation",
@@ -2495,7 +2737,12 @@
       "pitfall": "Đừng lẫn với nốt đến trước.",
       "exception": "Nếu Si được giữ như màu maj7 thì cách hiểu có thể khác."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "giải lên",
+      "giải treo lên",
+      "retardation"
+    ]
   },
   {
     "id": "mt-motivesection",
@@ -2537,7 +2784,14 @@
       "pitfall": "Đừng mặc định cả đoạn là một motif.",
       "exception": "Có motif chủ yếu dựa trên tiết tấu."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ý giai điệu",
+      "motif",
+      "motip",
+      "mô típ",
+      "nét nhạc lặp"
+    ]
   },
   {
     "id": "mt-melodicalteration",
@@ -2579,7 +2833,12 @@
       "pitfall": "Không thay đồng thời mọi đặc điểm.",
       "exception": "Đây là thử hướng, chưa yêu cầu đảo chính xác mọi quãng."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "biến đổi giai điệu",
+      "đảo hướng",
+      "biến tấu tiết tấu"
+    ]
   },
   {
     "id": "mt-fragmentsection",
@@ -2621,7 +2880,11 @@
       "pitfall": "Tránh sao chép nguyên câu ở mọi lần.",
       "exception": "Mảnh quá ngắn có thể khó nhận ra."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "mảnh motif",
+      "mảnh giai điệu"
+    ]
   },
   {
     "id": "mt-phrasesection",
@@ -2663,7 +2926,12 @@
       "pitfall": "Đừng cắt chỉ vì đủ bốn ô.",
       "exception": "Một câu có thể nối sang câu kế."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ranh giới câu",
+      "kết thúc câu",
+      "câu nhạc"
+    ]
   },
   {
     "id": "mt-subphrase",
@@ -2705,7 +2973,12 @@
       "pitfall": "Đừng ép hai phần dài bằng nhau.",
       "exception": "Có câu không có chỗ chia rõ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ý nhỏ",
+      "nửa câu",
+      "chia câu"
+    ]
   },
   {
     "id": "mt-aabaform",
@@ -2747,7 +3020,11 @@
       "pitfall": "Tránh dùng B chỉ bằng cách tăng âm lượng.",
       "exception": "Độ dài từng đoạn có thể khác nhau."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "AABA",
+      "A A B A"
+    ]
   },
   {
     "id": "mt-abacform",
@@ -2789,7 +3066,11 @@
       "pitfall": "Đừng gộp hai câu chỉ vì cùng hòa âm.",
       "exception": "Có thể biến tấu A khi trở lại."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "ABAC",
+      "A B A C"
+    ]
   },
   {
     "id": "mt-harmonicallyclosedandopensections",
@@ -2831,7 +3112,13 @@
       "pitfall": "Không dùng độ lớn để suy ra điểm kết.",
       "exception": "Nếu âm chủ mơ hồ cần nghe thêm đoạn sau."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đoạn mở",
+      "đoạn khép",
+      "khép hòa âm",
+      "đoạn khép về hòa âm"
+    ]
   },
   {
     "id": "mt-sentencestructure",
@@ -2873,7 +3160,11 @@
       "pitfall": "Đừng lặp y nguyên tới hết nếu đang tập phát triển.",
       "exception": "Đây là mẫu luyện, độ dài linh hoạt."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "sentence",
+      "câu phát triển"
+    ]
   },
   {
     "id": "mt-periodform",
@@ -2915,7 +3206,13 @@
       "pitfall": "Không cần đổi toàn bộ giai điệu.",
       "exception": "Câu đáp có thể bắt đầu khác câu hỏi."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "cặp câu",
+      "hỏi đáp",
+      "tiền đề",
+      "hậu đề"
+    ]
   },
   {
     "id": "mt-elision",
@@ -2957,7 +3254,12 @@
       "pitfall": "Đừng xóa phách chỉ để rút ngắn bài.",
       "exception": "Nối âm thanh đơn thuần chưa chắc là chồng ranh giới câu."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chồng ranh giới",
+      "nối hai câu",
+      "elision"
+    ]
   },
   {
     "id": "mt-modemixturesection",
@@ -2999,7 +3301,15 @@
       "pitfall": "Đừng đổi tất cả hợp âm thành thứ.",
       "exception": "Một hợp âm mượn không đủ xác nhận chuyển giọng."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm vay",
+      "hợp âm mượn",
+      "mượn hợp âm",
+      "vay mượn",
+      "Fa thứ",
+      "mode mixture"
+    ]
   },
   {
     "id": "mt-jazzchordbasics",
@@ -3041,7 +3351,14 @@
       "pitfall": "Đừng hạ Si khi muốn maj9.",
       "exception": "Bản phối thực tế có thể lược nốt."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt chín",
+      "bậc chín",
+      "Cmaj9",
+      "maj9",
+      "nốt 9"
+    ]
   },
   {
     "id": "mt-howtowritejazzchords",
@@ -3083,7 +3400,12 @@
       "pitfall": "Không thay Fa bằng Fa thăng.",
       "exception": "Có thể chia bè giữa nhiều nhạc cụ."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "G9",
+      "viết hợp âm jazz",
+      "xếp nốt"
+    ]
   },
   {
     "id": "mt-howtoanalyzejazzchords",
@@ -3125,7 +3447,13 @@
       "pitfall": "Đừng suy một tên duy nhất từ bốn nốt trên.",
       "exception": "Cần nghe cả đường bass trước và sau."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "phân tích hợp âm jazz",
+      "thiếu gốc",
+      "tìm gốc",
+      "Em7"
+    ]
   },
   {
     "id": "mt-jazzchordvoicings",
@@ -3167,6 +3495,12 @@
       "pitfall": "Đừng để thay đổi gain chi phối so sánh.",
       "exception": "Có bass riêng thì có thể thử bỏ gốc ở đàn."
     },
-    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html"
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "voicing rộng",
+      "thế rộng",
+      "thế gần",
+      "bè mở"
+    ]
   }
 ]

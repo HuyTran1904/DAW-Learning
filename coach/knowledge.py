@@ -12,6 +12,7 @@ from datetime import date
 from functools import lru_cache
 
 from . import grading_library as old
+from .intent import fold
 from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
@@ -36,6 +37,17 @@ def terms(text: str) -> set[str]:
     extra=" ".join(a for phrase,a in ALIASES.items() if " "+phrase+" " in " "+raw+" ")
     units=re.findall(r"-?\d+(?:[.,]\d+)?\s*(?:khz|hz|dbfs|db|ms|lufs)\b",raw)
     return (old.words(text+" "+extra)-STOP)|{u.replace(",",".").replace(" ","") for u in units}
+
+
+def phrases(text: str) -> set[str]:
+    """Keep meter, chord symbols and phrase boundaries before discarding stop words."""
+    words=re.findall(r"[a-z0-9]+(?:/[0-9]+)?",fold(text))
+    return {" ".join(words[i:i+n]) for n in range(1,6) for i in range(len(words)-n+1)}
+
+
+@lru_cache(maxsize=128)
+def vocabulary(concepts: tuple[str,...]) -> dict[str,str]:
+    return {k:"phrase"+hashlib.sha256(k.encode()).hexdigest()[:16] for k in concepts}
 
 
 def permitted(row: dict) -> bool:
@@ -95,7 +107,7 @@ def _build(root: Path) -> str:
     if not rows:
         raise ValueError("empty")
     manifest={"schema":SCHEMA,"catalog":digest(rows),"embedding":None,"count":len(rows),
-              "normalizer":digest([ALIASES,sorted(STOP),old.ALIASES]),"mode":"FTS5 BM25 + overlap","revoked":ban}
+              "normalizer":digest(["music-phrases-v1",ALIASES,sorted(STOP),old.ALIASES]),"mode":"FTS5 BM25 + overlap","revoked":ban}
     version=digest(manifest)
     dest=root/(version+".sqlite3")
     if dest.exists():
@@ -130,6 +142,7 @@ def _build(root: Path) -> str:
                 if stored.get(i)==digest(r):
                     continue
                 tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author"))+" "+r.get("exercise",{}).get("question",""))
+                tokens.update(vocabulary(tuple(fold(t) for t in r.get("concepts",[]))).values())
                 db.execute("INSERT OR REPLACE INTO chunks(rowid,terms,payload) VALUES(?,?,?)",
                            (i," ".join(sorted(tokens)),json.dumps(r)))
             db.execute("DELETE FROM chunks WHERE rowid>?",(len(rows),))
@@ -201,12 +214,17 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     tokens={t for t in terms(query[:500]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
-    if not tokens:
+    concepts=phrases(query)
+    if {"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts and not ({"nhac","hop am","am giai","gam"}&concepts):
+        return version,[]
+    dictionary=vocabulary(tuple(sorted({fold(t) for row in catalog() for t in row.get("concepts",[])})))
+    keys={dictionary[t] for t in concepts if t in dictionary}
+    if not tokens and not keys:
         return version,[]
     # Intersect with current rights even if an older generation was restored.
     ban=revoked(root)
     allowed={digest(r) for r in catalog() if r["id"] not in ban}
-    expression=" OR ".join('"'+t+'"' for t in sorted(tokens))
+    expression=" OR ".join('"'+t+'"' for t in sorted(tokens|keys))
     ranked=[]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         db.create_function("allowed",1,lambda raw:int(digest(json.loads(raw)) in allowed))
@@ -218,16 +236,24 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             if "fl" in old.words(query) and (r.get("daw")=="Audacity" or r["id"].startswith(("live-","web-"))):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
+            phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
             if r.get("exercise"):
+                if not phrases_found and not concepts&{"not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
+                    continue
                 specific=terms(r["exercise"]["question"])-STOP
                 meta=terms(r["section"])|specific
-                if len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
+                if not phrases_found and len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
                     continue
             matches=meta&tokens
             bonus=terms(r["note"])&tokens
-            if not matches and len(bonus)<3:
+            if not phrases_found and not matches and len(bonus)<3:
+                continue
+            if not phrases_found and not matches-{"trung","hoa","keo","dai","luu","dien","tinh","nhan","chon","vung","dan","ban","ten","trang","bo","choi","dem","tin","sang","thi","roi","van","di","noi","the","y","diem"}:
                 continue
             score=2*len(matches)+len(bonus-matches)-0.15*bm
+            score+=sum(6+len(term.split()) for term in phrases_found)
+            if phrases_found and phrases_found<={"do truong","la thu","ba not","bac hai"}:
+                score-=5
             if "voicing" in matches and "voicing" in terms(r["topics"]):
                 score+=2
             if "quantize" in matches and "quantizer" in matches and "piano" not in tokens:
@@ -250,6 +276,6 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 score+=2
             if genre and genre.lower() in str(r["genres"]).lower():
                 score+=.45
-            ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus)))
+            ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus|phrases_found)))
     ranked.sort(key=lambda r:-r["score"])
     return version,[r for r in ranked if r["score"]>=max(2,ranked[0]["score"]*.44)][:5]
