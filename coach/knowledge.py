@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sqlite3
 import tempfile
+from threading import Lock
 from contextlib import closing
 from datetime import date
 from functools import lru_cache
@@ -15,7 +16,7 @@ from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
 DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
-SCHEMA="coach-fts-3"
+SCHEMA="coach-fts-4"
 ALIASES={"ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
          "sau phach":"pocket groove","nhac cu ao":"midi","do tre":"latency",
          "che kick":"balance kick","giong chinh":"vocal","tieng vang":"reverb","lech nhip":"timing",
@@ -79,7 +80,15 @@ def revoked(root: Path) -> list[str]:
     return json.loads(f.read_text("utf8")) if f.exists() else []
 
 
+_building=Lock()
+
+
 def build(root: Path=DEFAULT) -> str:
+    with _building:
+        return _build(root)
+
+
+def _build(root: Path) -> str:
     root.mkdir(parents=True,exist_ok=True)
     ban=revoked(root)
     rows=[r for r in catalog() if r["id"] not in ban]
@@ -93,26 +102,25 @@ def build(root: Path=DEFAULT) -> str:
         try:
             verify(root,version)
         except (ValueError, OSError):
-            dest=root/(version+".sqlite3")
+            pass
         else:
             if active(root)!=version:
                 save(root/"state.json",{"active":version,"previous":active(root)})
             return version
-    if rows:
-        with tempfile.NamedTemporaryFile(dir=root,delete=False) as f:
+    with tempfile.NamedTemporaryFile(dir=root,delete=False) as f:
             tmp=Path(f.name)
-        try:
-            with closing(sqlite3.connect(tmp)) as db, db:
-                db.execute("CREATE VIRTUAL TABLE chunks USING fts5(terms,payload UNINDEXED)")
-                for r in rows:
-                    tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author")))
-                    db.execute("INSERT INTO chunks VALUES(?,?)",(" ".join(sorted(tokens)),json.dumps(r)))
-                if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
-                    raise ValueError("integrity")
-            tmp.replace(dest)
-        finally:
-            tmp.unlink(missing_ok=True)
-        save(root/(version+".json"),{**manifest,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest()})
+    try:
+        with closing(sqlite3.connect(tmp)) as db, db:
+            db.execute("CREATE VIRTUAL TABLE chunks USING fts5(terms,payload UNINDEXED)")
+            for r in rows:
+                tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author")))
+                db.execute("INSERT INTO chunks VALUES(?,?)",(" ".join(sorted(tokens)),json.dumps(r)))
+            if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
+                raise ValueError("integrity")
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+    save(root/(version+".json"),{**manifest,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest()})
     current=active(root)
     verify(root,version)
     if current!=version:
@@ -176,7 +184,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             if not matches and len(bonus)<3:
                 continue
             score=2*len(matches)+len(bonus-matches)-0.15*bm
-            if "quantize" in matches and "quantizer" in matches:
+            if "voicing" in matches and "voicing" in terms(r["topics"]):
+                score+=2
+            if "quantize" in matches and "quantizer" in matches and "piano" not in tokens:
                 score+=2
             if r["id"].startswith("fl-") and not tokens.intersection({"ableton","audacity","librosa","scipy","numpy","node","web"}):
                 score+=.85

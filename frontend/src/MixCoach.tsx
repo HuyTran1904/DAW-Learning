@@ -36,6 +36,7 @@ export function MixCoach({
   }
   function reset() {
     pending.current?.abort();
+    pending.current=null;
     silence();
     wait(false);
     say("");
@@ -75,10 +76,11 @@ export function MixCoach({
         (local ? " · Chờ mô hình cục bộ" : ""),
     );
     const timer = setTimeout(() => {
+      if(pending.current!==abort)return;
       abort.abort();
       wait(false);
       say("Quá thời gian. Thử lại ở chế độ ngoại tuyến.");
-    }, 90000);
+    }, 115000);
     try {
       const params = new URLSearchParams({ size: String(file?.size || 0) });
       if (data) {
@@ -104,6 +106,7 @@ export function MixCoach({
       });
       if (!response.ok) throw Error();
       const result: Advice = await response.json();
+      if(typeof result?.summary!=="string"||!Array.isArray(result.sources)||!Array.isArray(result.observations)||!Array.isArray(result.clips)|| result.sources.some(s=>!s.url.startsWith("https://")))throw Error()
       if (!abort.signal.aborted) {
         show(result);
         say("");
@@ -138,7 +141,7 @@ export function MixCoach({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void submit();
+          void submit(aligned?version:undefined);
         }}
       >
         <label>
@@ -168,7 +171,7 @@ export function MixCoach({
               />
             </label>
           )}
-          <label>
+          {!ear&&<label>
             <input
               type="checkbox"
               checked={local}
@@ -177,8 +180,8 @@ export function MixCoach({
                 enable(e.target.checked);
               }}
             />{" "}
-            Dùng Ollama trên máy
-          </label>
+            <span>Dùng Ollama trên máy</span>
+          </label>}
           {busy ? (
             <button type="button" onClick={reset}>
               Hủy

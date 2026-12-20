@@ -51,3 +51,6 @@ fe.log 51/51 PC. Tự triển khai vì thiếu ZIP. API không lưu WAV, sử d�
 
 ### 3.0 PC · P4
 Index FTS5 c1bf13de4fb3 (56 mục, không embedding). tests/test_knowledge.py cùng retrieval_eval và question_eval 20/20. CLI evaluate legacy 24/24 và 4/4. Validation cũ Hit@3 28/40, mới 40/40, Hit@1 38/40 và từ chối 10/10. Xem .local-grading/coach-3/val.json. Chưa dùng test giữ riêng. Tiếp theo tích hợp sinh phản hồi có ràng buộc.
+
+### 3.0 PC · P5
+API mix-coach nhận câu hỏi và WAV cục bộ, không lưu câu hỏi hoặc RAW. Bộ sinh giới hạn câu hướng dẫn theo ghi chú và ID đã duyệt, ghép câu hỏi nghe lại, không sinh số đo. 7 test coaching. GPU hết 90 s ở MIDI, tự dùng offline. CPU thực 9,05 s và 3,94 s cho MIDI và kick (cpu.log). Đổi sang CPU. Ảnh source.png cho thấy chữ dọc, đã sửa và đo lại chiều cao, xem coach.png. grounded.log 11/12 do Playwright xử lý hai lần lệnh hủy, cancel.log 2/2. ai.log 12/12 gồm hai phiên trọn vẹn. Chỉnh xếp hạng dựa trên validation, index 4b50dd7dd722. validation 40/40 top1 và 10/10 ngoài phạm vi. Tiếp theo đo tập test đóng băng.

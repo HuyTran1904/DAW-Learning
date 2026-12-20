@@ -1,5 +1,6 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { nextAction } from "./plan";
+import {MixCoach} from "./MixCoach"
 import { Link, useLocation, useNavigationType } from "react-router-dom";
 import {
   SkipBack,
@@ -374,6 +375,7 @@ export function Daily({ data }: { data: Library }) {
   const location = useLocation();
   const navigation = useNavigationType();
   const advance = useRef(navigation === "PUSH" && location.state?.advance);
+  const [asking,ask]=useState(false)
   const [restored, resetNotice] = useState(
     () => !!sessionStorage.getItem("dailyEQ"),
   );
@@ -503,7 +505,7 @@ export function Daily({ data }: { data: Library }) {
     };
   }, [id, attempt]);
   function newRound() {
-    resetNotice(false);
+    ask(false);resetNotice(false);
     say("");
     ready(undefined);
     set(undefined);
@@ -602,7 +604,7 @@ export function Daily({ data }: { data: Library }) {
   const clap = trial.clap;
   const missing = sources.filter((n) => !trial.heard.includes(n));
   return (
-    <div className="daily">
+    <><div className="daily">
       <section className="wave">
         <h2>
           <Music2 />
@@ -882,7 +884,10 @@ export function Daily({ data }: { data: Library }) {
           </svg>
           AI Coach
         </h2>
-        <small>Gợi ý theo bài</small>
+        <button className="askEar" aria-expanded={asking} onClick={()=>{
+ ask(!asking)
+ if(!asking) requestAnimationFrame(()=>document.querySelector<HTMLInputElement>(".mixCoach form input")?.focus())
+ }}>Hỏi về bài này</button>
         <p>
           {done
             ? (study
@@ -1006,5 +1011,10 @@ export function Daily({ data }: { data: Library }) {
         </Link>
       </footer>
     </div>
+    {asking&&<aside>
+      {done&&<p>{study?"Lượt tự học":correct?"Bạn chọn đúng mẫu này":"Hãy thử lại"} · X giống {trial.answer}. So lại độ sáng trước khi đổi mẫu.</p>}
+      <MixCoach ear key={id}/>
+      <button onClick={()=>{ask(false);document.querySelector<HTMLButtonElement>(".askEar")?.focus()}}>Về bài nghe</button>
+    </aside>}</>
   );
 }

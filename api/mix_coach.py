@@ -113,7 +113,7 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
         return result
     weakest = weakest_mono(r)
-    if re.search("mono|pha|stereo|triet", text):
+    if re.search(r"mono|\bpha\b|stereo|triet", text):
         topic = "mono"
     elif re.search("bass|kick|808|tram", text):
         topic = "bass"

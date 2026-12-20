@@ -54,5 +54,11 @@
 }
 
 main .mixCoach h2 {max-width:none;width:auto;margin-block:6px}
-.mixCoach label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;margin-block:12px}
+.mixCoach label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;margin-block:12px;width:max-content;max-width:none;white-space:nowrap}
 .mixCoach article h3 {margin:10px 0}
+
+main .mixCoach label input[type=checkbox]{flex:0 0 17px;min-width:17px;width:17px;height:17px;margin:0}
+.mixCoach .tools{flex-wrap:wrap}
+.mixCoach .tools label{flex:none}
+.mixCoach article a{display:inline}
+.daily .coach .askEar{position:static;display:inline-block;height:auto;min-height:0;max-width:100%;font-size:12px;padding:1px 5px;margin:0;border:0;background:transparent;color:#b9efff;box-shadow:none}

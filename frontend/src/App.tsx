@@ -239,7 +239,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             />
           </svg>
           <span>
-            DAW Learning<small>Studio · 2.2</small>
+            DAW Learning<small>Studio · 3.0</small>
           </span>
         </strong>
         <nav>

@@ -1,5 +1,6 @@
 import { test } from "./server";
 import { expect } from "@playwright/test";
+import {compareCoach} from "./coach-flow"
 import { listen } from "./listen";
 for (const [width, height] of [
   [1366, 768],
@@ -58,6 +59,12 @@ for (const [width, height] of [
       });
       await page.reload();
       await expect(page.locator("header")).toContainText("10 XP");
+      await page.locator("nav a[href='/studio']").click()
+      await page.getByText("AI Coach · Phân tích bài của tôi").click()
+      await compareCoach(page)
+      await page.reload()
+      await expect(page.locator(".mixCoach")).toContainText("Hỏi kiến thức")
+      await expect(page.locator(".mixCoach article")).toHaveCount(0)
       expect(errors).toEqual([]);
     },
   );
