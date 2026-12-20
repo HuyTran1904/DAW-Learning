@@ -526,3 +526,6 @@ Chụp vị trí trước khi đổi chế độ lặp, giữ playhead ở cuố
 
 ### Tiếp tục PC 2.2 · giai đoạn 5
 pytest 825 đạt, hai cảnh báo thư viện. Lint, typecheck, build và Vitest 4/4 đạt. Edge 47/47 với 3 worker, không bỏ qua. Đã xem post-gallery.png, post-pc.png, post-zoom.png ở .local-grading/pc-2.1.1-2.2/. Đã chạy lại start-v2.cmd và kiểm tra /today, hash JS/CSS và trường EQ trên API ở 8765. Xem ACCEPTANCE.md và HANDOFF.md. Không thay schema, không phát triển thêm AI. Hoãn mobile và chưa thẩm âm chủ quan.
+
+### 3.0 PC · P0
+20/12/2026 · feature/daw-learning-3-coach-pc từ 3c366a8133d61fc7fe01e1e89954c91cde8f4eac, 4 prompt chưa theo dõi. Windows Python 3.11.9 Node 22.22.0, lockfile npm hiện có, 12 luồng, RAM 34,14 GB, Ollama qwen2.5:0.5b. Không có ZIP Coach. FTS5 afc804de5363c31cfd2d93ffb55ffbf5d142a2dda6a571ab6184f802b79d53ed đạt 24/24 top1, 4/4 từ chối, 30 mục 29 URL và 65 liên kết bài. .local-grading/coach-3/ có list, base.build, base.log (47/47 PC), base.pylog (824 đạt, một AppTest quá 3 s khi chạy song song, chạy lại riêng đạt trong retry). Ảnh .local-grading/pc-2.1.1-2.2/v3base*.png. Tiếp theo sửa bốn lỗi FE theo red.log và red2.log.
