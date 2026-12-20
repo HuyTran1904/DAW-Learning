@@ -95,3 +95,7 @@ Sau 6517068 · soundRed thiếu cả năm nguồn mới trong tests/test_instrum
 renderFull 1318 qua, 2 cảnh báo ngừng hỗ trợ của Starlette và Altair. renderPC 76/76 trong 3,5 phút trên Edge 2 worker, có zoom 125% và 150%. Kiểm tra riêng reviewCheck 5/5 gồm thêm ca thống kê phiếu chưa điền sau khi suite chung đã bắt đầu. Không cộng các lần chạy trùng. renderReview tạo phiếu từ renderDialog thật. Edge đi qua 50 × 2 lượt, thử tải và mở phiếu tạm, từ chối tệp khác, không lỗi console, không gọi mạng ngoài. Chưa có đánh giá của con người. Xem EVALUATION. Tệp nguồn gồm tools/review_dialogues35.py, .html, tools/teacher_dialogues35.py và tests/test_live_dialogue_audit35.py.
 
 workFull 1329 qua, hai cảnh báo. phrasePreview kiểm tra Edge trên sáu chiều rộng và nguồn cho nốt chấm dôi, âm giai thứ, nốt lướt, Mid, đổi tần số lấy mẫu và marker. Đã xem ảnh Passing.png.
+
+prRed 13 lỗi khi chưa có bài, prCheck 35 qua. prAudit validate, audit và legacy mã 0. prFinalEval kiểm tra lại kết quả prEval sau sửa jazz và chỉ nhịp. Edge prPreview có đủ 13 liên kết, đã kiểm tra ảnh Snap. Kho mới da35241d5795.
+
+prFixed 1342 kiểm thử Python qua, 2 cảnh báo cũ. prUnit lint và 27 unit qua. prPC build và 76 kiểm thử Edge PC qua với 2 worker. sourcePreview đã xem ảnh Snap sau khi sửa, 13/13 liên kết bài mới đúng, kiểm tra sáu chiều rộng.

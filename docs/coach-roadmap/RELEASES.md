@@ -66,3 +66,5 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - ee2e6da truy hồi ký hiệu và quan hệ âm nhạc. 1df3c9e so mật độ stem, a80dc98 thêm bảy bài FL Studio, f5cd47a phân biệt dấu tiếng Việt, 47dfe65 mở rộng lập bài cục bộ và so sánh có nguồn. Các mốc này thuộc nhánh phát triển.
 
 - 6517068 nghe thế đảo có bass riêng. 910c190 bổ sung 5 bài thiết kế âm thanh. 0b5f23d đo mức tham gia thực tế của mô hình trên 50 hội thoại. Chưa phát hành.
+
+Sau 104284c có thêm 13 bài Piano roll, phân biệt số chỉ nhịp với vị trí thời gian, ưu tiên phân tích jazz khi cần xác minh bass và gốc. frontend/src/MixCoach.tsx dùng sourceLabel.ts để tránh lặp thành phần nhãn nguồn, không thay URL hay ID. Chưa phát hành.

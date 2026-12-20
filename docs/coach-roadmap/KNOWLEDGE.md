@@ -41,3 +41,5 @@ coach.collect nhóm ứng viên theo URL và đối chiếu từng locator khi t
 ### Thực hành xuất bản nghe
 
 Mục Song mode · Total Time dùng cùng trang Image-Line với tách Mixer và MIDI. Ba mục có đầu ra khác nhau. Kiểm tra tài liệu và vị trí trong audioExport/collection.json. Chỉ nhập văn bản bài học tự viết vào chỉ mục. Không gọi phần mềm FL Studio. renderAudit xác minh dữ liệu sau khi chỉnh yêu cầu kiểm tra một tệp WAV. Bản ghi có dữ liệu và vị trí nguồn, cần thẩm định sư phạm.
+
+Piano roll · xem danh mục 13 thao tác trong DATA-COVERAGE. Tệp coach/coach_notes.json, coach/references.tsv và tools/coverage35.json. Tài liệu nguồn chỉ lưu định vị và metadata. Không thay quyền embedding.

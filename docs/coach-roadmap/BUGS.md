@@ -45,3 +45,7 @@ teacherRed tái hiện 9 ca gồm mất nguồn thứ hai, chỉ sinh câu hỏi
 Câu “Xuất WAV trong FL Studio” trước đây dẫn tới Export MIDI file. Thêm bài về vùng chọn, Mode và Total Time. guidedRed có 7 lỗi trước thay đổi cả xuất tệp và lập bài. guidedGreen 50/50. guidedPy có 1313 qua và 2 lỗi ở teaching_goals35.tsv và teaching_studio35.tsv do khớp WAV trước mục đích tách kênh. Sửa coach/intent.py để xét các từ chỉ sự phân tách và đối tượng Mixer trước. guidedFix 39 qua, gồm các bộ phát triển, không sửa nhãn. Hướng dẫn tệp MIDI vẫn tách riêng.
 
 Đã tách Mid trong stereo khỏi xuất MIDI, xuất hiện khỏi xuất tệp và trọng âm khỏi cụm trong âm giai. Bổ sung ứng viên theo khái niệm khi BM25 xếp bài ngoài 20 vị trí đầu. Vẫn kiểm tra quyền khi tìm và khi trả về.
+
+Snap incoming MIDI bị chuyển tới thu âm chung và Randomizer bị chuyển tới tạo Pattern. Sửa ở coach/intent.py để truy xuất theo công cụ cụ thể. Xem tests/test_instrument_sources35.py. Ảnh prPreview/Snap.png cho thấy nhãn nguồn lặp tên tài liệu khi section đã bao gồm tiêu đề.
+
+prFull · 1 lỗi trong 1342 kiểm thử. BM25 trên kho lớn hơn đặt cách đọc ký hiệu trước phân tích bass khác gốc, chênh 0,012. Ưu tiên phân tích khi có ngữ cảnh jazz và quan hệ bass với gốc. prMeterRed tái hiện lỗi bỏ sót chỉ nhịp trong câu hỏi nghe bằng tai. Đã giới hạn việc hiểu từ tại là vị trí khi đứng trước số. Giữ nguyên các kiểm tra mốc thời gian mơ hồ.

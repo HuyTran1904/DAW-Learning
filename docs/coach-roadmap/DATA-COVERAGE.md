@@ -45,13 +45,13 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau 1df3c9e
+## Phân bổ theo mục tiêu chính sau 104284c
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
-| FL Studio và MIDI | 19 | 80 | 61 |
+| FL Studio và MIDI | 32 | 80 | 48 |
 | Nhạc lý và hòa âm | 39 | 70 | 31 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
@@ -62,9 +62,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 180 | 500 | 320 |
+| Tổng | 193 | 500 | 307 |
 
-188 bài có bài tập gồm 180 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+201 bài có bài tập gồm 193 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -96,3 +96,21 @@ Kiểm tra lại 5/5 trang cùng vị trí hướng dẫn, thời điểm và ch
 ### Xuất bản phối sau 0b5f23d
 
 Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm), vị trí Total Time, biên bản audioExport/collection.json. Chung trang với hai mục có thao tác và đầu ra khác nhau gồm dữ liệu nốt MIDI và kênh Mixer riêng lẻ. Xác minh bằng việc so đoạn được chọn với bài đầy đủ. Tổng 188 bài từ 183 URL, 180 bài có trong chỉ tiêu, 8 bài kỹ thuật riêng. Còn thiếu 320 bài theo phân bổ. Chưa thử xuất từ FL Studio trên máy.
+
+### Piano roll sau 104284c
+
+13 bài mới trên 12 trang Image-Line, tăng 11 URL riêng. Kiểm tra quyền, checksum và từng mục trong pianoManual/collection.json. Trang chính đã dùng cho chọn nốt. Hai bài bổ sung trên trang đó lần lượt thực hành ràng buộc cao độ đầu vào và xếp bè dưới giai điệu. Tách riêng mục tiêu, cách thử và giới hạn. Tổng 201 cặp URL và vị trí. Vẫn chỉ 59 bài được nhúng. Chưa chạy FL Studio để kiểm chứng bằng tai.
+
+- [Riff Machine](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_riff.htm) · Note Progression · Tạo hợp âm từ dòng nốt có sẵn và nhận ra bước thay đổi bè.
+- [Piano roll Chopper](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_chp.htm) · Time Multiplier · Đổi mật độ cắt mà giữ nhịp dự án cố định.
+- [Piano roll Arpeggiator](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_arpeggiate.htm) · Range pattern · Điều khiển hướng rải qua nhiều quãng tám.
+- [Piano roll Flam](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flam.htm) · Before · Đặt nốt phụ trước tiếng trống chính.
+- [Piano roll Claw Machine](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_claw.htm) · Trash every · Tạo khoảng nghỉ lặp lại và nhận ra sự thay đổi mật độ.
+- [Piano roll Limit](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_limit.htm) · Limit selector · Đưa dòng nốt vào âm vực dễ chơi và kiểm tra bước nhảy.
+- [Piano roll Flip](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flip.htm) · Flip Horizontally · Phân biệt đảo theo thời gian và đảo theo cao độ.
+- [Piano roll Randomizer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_random.htm) · Seed · Thử biến thể có kiểm soát mà giữ bản gốc.
+- [Piano roll Scale Levels](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_scale.htm) · Multiply · Dự đoán khác biệt giữa nhân tỉ lệ và cộng cùng một lượng.
+- [Piano roll LFO](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_lfo.htm) · Range · Vẽ chuyển động tuần hoàn đúng vùng và đổi số chu kỳ.
+- [Piano roll Snap to scale](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) · Snap incoming MIDI · Phân biệt ràng buộc cao độ khi sửa nốt và khi thu.
+- [Piano roll Chord Stamp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) · Chord Stamp · Giữ giai điệu trên cùng khi chèn hợp âm.
+- [Piano roll Articulate](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm) · Articulate · So tiếng ngắt và tiếng liền bằng công cụ chỉnh độ dài.

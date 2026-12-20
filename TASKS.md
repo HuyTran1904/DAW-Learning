@@ -651,3 +651,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - 064f224 + diff · P9 · phiếu đánh giá 50 hội thoại thực với 10 tiêu chí, tách trạng thái chưa điền và chưa rõ. renderFull 1318 qua, 2 cảnh báo. renderPC 76 qua. reviewCheck 5 qua. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P2 còn thiếu 320 bài theo 11 nhóm. P3 còn thiếu Hit@1 và MRR. P9 cần thẩm định độc lập. Xem EVALUATION và DATA-COVERAGE.
 
 - 7ce392e + diff · P3 · 166 câu phát triển mới, workFull 1329 qua, phrasePreview kiểm tra nguồn trên Edge. workEval held 128/150, 139/150, MRR 0,8878 FAIL, không thay bộ đo. Suite · .local-grading/road35/. Tiếp theo · P2 bổ sung bài Piano roll sau khi xác minh nguồn. P3 còn MRR, P9 cần người đánh giá.
+
+- 104284c + diff · P2, P3 và P8 · prFixed 1342 qua, prUnit 27, prPC 76, kiểm tra 13 nguồn Edge. 193/500 theo phân bổ. Xem DATA-COVERAGE, QA-REPORT và BUGS. prFinalEval MRR 0,8878 FAIL. Suite · .local-grading/road35/. Tiếp theo · P3 · 41/55 câu phát triển mới chưa khớp nguồn. Cần tách âm danh và thao tác khi người mới chưa gọi tên công cụ. P2 còn 307 bài, P9 chưa thẩm định độc lập.

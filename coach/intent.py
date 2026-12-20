@@ -66,9 +66,13 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("stems","fl-export")
         if audio or (has("ca bai|toan bai|bai hoan chinh|full song") and not has("midi")):
             return lesson("render","fl-render")
-    if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    # A named Piano roll tool is more specific than its target (a pattern,
+    # a selection or incoming MIDI). Let retrieval check the DAW and source.
+    roll_tool=has("riff machine|chopper|arpeggiator|range pattern|flam tool|claw machine|limit tool|flip (?:horizontally|vertically)|randomizer|scale levels|lfo tool|chord stamp|articulate|quick legato")
+    scale_snap=has("snap (?:to scale|incoming midi|pr notes)")
+    if not roll_tool and has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
-    if has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller")):
+    if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):
             return lesson("latency","fl-audio","device")
         if has("xuat|export"):
@@ -79,7 +83,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("record","fl-record")
         if has("input|enable|khong keu|khong co tieng|mat tieng|chuot"):
             return lesson("input","fl-midi","device")
-    if has("piano roll|pianoroll"):
+    if not (scale_snap or roll_tool) and has("piano roll|pianoroll"):
         if has("snap|luoi") and not has("keo dai|bo chon|chon vung"):
             return lesson("snap","fl-piano")
         for expr,key in [("bo chon","deselect"),("keo dai|do dai","length"),("to den|chon vung|chon not","select")]:
@@ -96,7 +100,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
 
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
-    if not has("giay|ms|s|o nhip|tai|luc|tu|den|mono|stereo|peak|file|tep"):
+    # Folded "tai" also occurs in "bằng tai" and "tại sao". It only
+    # introduces a position here when it actually precedes a number.
+    if not has(r"giay|ms|s|o nhip|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
     if has("giay am|thoi gian am"):

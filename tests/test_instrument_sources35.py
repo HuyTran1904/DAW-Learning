@@ -6,6 +6,19 @@ from coach import knowledge
 from coach.review import can_embed
 
 @pytest.mark.parametrize("q,sid",[
+    ("Riff Machine tạo hợp âm từ giai điệu thế nào?","fl-riff"),
+    ("Chopper trong Piano roll đổi tốc độ cắt nốt ở đâu?","fl-chopper"),
+    ("Arpeggiator ở Piano roll chơi từ cao xuống thấp cách nào?","fl-arp"),
+    ("Flam tool đặt nốt phụ trước snare ra sao?","fl-flam"),
+    ("Claw Machine bỏ bớt nốt lặp theo chu kỳ được không?","fl-claw"),
+    ("Limit tool trong Piano roll đổi vùng phím thế nào?","fl-pr-limit"),
+    ("Flip horizontally trong Piano roll có đổi cao độ không?","fl-flip"),
+    ("Randomizer đổi seed của pattern thế nào?","fl-random"),
+    ("Scale Levels trong Piano roll tăng velocity theo tỉ lệ ở đâu?","fl-levels"),
+    ("LFO tool của Piano roll chỉnh tốc độ dao động thế nào?","fl-pr-lfo"),
+    ("Snap incoming MIDI khi thu khác Snap to scale thế nào?","fl-pr-scale"),
+    ("Chord Stamp chọn nốt trên cùng bằng cách nào?","fl-stamp"),
+    ("Articulate ở Piano roll chuyển staccato thành legato thế nào?","fl-articulate"),
     ("Cách gảy và kéo vĩ trong Sakura khác nhau thế nào?","fl-sakura"),
     ("Sawer làm sắc tiếng bằng SYNC FREQ ra sao?","fl-sawer"),
     ("Trong Morphine, làm sao thay thời gian chuyển giữa các breakpoint?","fl-morphine"),

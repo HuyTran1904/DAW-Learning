@@ -156,8 +156,11 @@ def context_weight(section: str, concepts: set[str]) -> int:
             return -12
     if section=="Introduction to Seventh Chords" and concepts & {"voicing","be mo","jazz","extension"}:
         return -10
-    if section=="Lead-Sheet Symbols" and "jazz" in concepts and concepts & {"khong phai goc","thieu goc","thieu not goc","bo goc"}:
-        return -14
+    if section=="How to Analyze Jazz Chords" and "jazz" in concepts and concepts & {
+        "khong phai goc","khong phai am goc","khac goc","thieu goc","thieu not goc","bo goc",
+    }:
+        # Bass/root ambiguity requires analysis before reading a written symbol.
+        return 20
     if section=="Introduction to Triads" and concepts & {"tung bac","tren moi bac","moi bac"}:
         return -14
     if section=="Introduction to Triads" and concepts & {"xuong thap nhat","o bass","xuong bass","xuong duoi cung","the dao"}:

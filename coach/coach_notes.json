@@ -4991,5 +4991,749 @@
     "objective": "Xuất một bản nghe toàn bài và xác nhận đủ phần đầu, cuối",
     "beginner": "Hãy chọn phần nhạc muốn người khác nghe. Nếu đang chọn riêng một vùng trên thanh thời gian, tệp có thể chỉ chứa phần đó.",
     "technical": "Ở chế độ Song, vùng chọn thời gian được ưu tiên khi xác định độ dài xuất. Mode cho phép chọn Song hoặc Pattern. Mốc cuối và cách xử lý đuôi cũng có thể ảnh hưởng thời lượng."
+  },
+  {
+    "id": "fl-riff",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_riff.htm",
+    "locator": "Note Progression",
+    "publisher": "Image-Line",
+    "topics": "Riff Machine Work on existing score",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:31.776760+00:00",
+    "checksum": "d4ce9249f1f5fd2353dbe437e5a3326a2fcb1d6f33c330ba275e1bb7933e13ec",
+    "section": "Riff Machine · Note Progression",
+    "title": "Riff Machine",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhập chuỗi nốt dài vào Piano roll, mở Riff Machine và chọn Work on existing score. Giữ dòng nốt của mình rồi thử bước Chord Progression.",
+    "revision": "ad8668c91fad4ed88ffe53fbec383955a18e8d3da0b2995a9a0999b73d81665e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao sau khi tạo riff em không còn nhận ra giai điệu ban đầu?",
+      "condition": "Nhân đôi đoạn tám ô có mỗi ô một nốt dài. Dùng bản sao để so trước và sau bước tạo hợp âm, tắt bước rải và các biến đổi sau nó.",
+      "check": "Đếm số nốt cùng bắt đầu ở từng ô. Hát theo dòng gốc khi nghe bản có thêm bè, đánh dấu ô khó theo nhất.",
+      "pitfall": "Thay cả mẫu nốt và mẫu hợp âm trong cùng lượt.",
+      "exception": "Nốt gốc không nhất thiết là bè cao nhất. Công cụ chưa xác nhận lựa chọn hòa âm phù hợp với bài hát."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_riff.htm",
+    "concepts": [
+      "Riff Machine",
+      "Work on existing score"
+    ],
+    "prerequisites": [
+      "Trường độ"
+    ],
+    "related_skills": [
+      "Hợp âm ba"
+    ],
+    "objective": "Tạo hợp âm từ dòng nốt có sẵn và nhận ra bước thay đổi bè",
+    "beginner": "Hãy nghe riêng hai bước. Bước đầu đưa ra dòng nốt làm khung. Bước kế thêm các nốt vang cùng lúc, có thể làm tai bạn chú ý tới một bè khác.",
+    "technical": "Note Progression có thể tạo hoặc thay dòng nốt. Chord Progression xây hợp âm từ dòng đó. Arpeggiation tiếp tục phân bố các nốt theo thời gian."
+  },
+  {
+    "id": "fl-chopper",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_chp.htm",
+    "locator": "Time Multiplier",
+    "publisher": "Image-Line",
+    "topics": "Chopper Time Multiplier Chop tool",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:33.886875+00:00",
+    "checksum": "9a14f9f90a748810979817ae81809dbd4e39cb89dfdd15705a23c9d4fc23854e",
+    "section": "Piano roll Chopper · Time Multiplier",
+    "title": "Piano roll Chopper",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn một nốt dài trong Piano roll. Mở Chopper và xoay Time Multiplier sang trái để mẫu cắt chạy nhanh hơn, sang phải để mẫu chạy chậm lại.",
+    "revision": "1c745b183135b01146759b065313d0160614f176d35ad5ffc7f9eba298574e50",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao tạo nhịp ngắt dày dần mà vẫn giữ BPM?",
+      "condition": "Dùng tiếng có thể phát lại liên tiếp. Tạo nốt dài hai ô, thử cùng một mẫu cắt ở vị trí gốc rồi xoay núm một chút sang trái.",
+      "check": "Đếm số đầu nốt trong ô thứ nhất ở hai lượt và nghe cùng metronome. Kiểm tra BPM vẫn bằng nhau.",
+      "pitfall": "Đổi BPM để nghe thêm nhiều nhát cắt.",
+      "exception": "Âm có đuôi dài hoặc phát liền tiếng có thể che khoảng ngắt giữa các nốt."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_chp.htm",
+    "concepts": [
+      "Chopper",
+      "Time Multiplier",
+      "Chop tool"
+    ],
+    "prerequisites": [
+      "Độ dài nốt"
+    ],
+    "related_skills": [
+      "Chia phách"
+    ],
+    "objective": "Đổi mật độ cắt mà giữ nhịp dự án cố định",
+    "beginner": "Hình dung một con dấu tiết tấu lặp trên nốt dài. Mẫu chạy nhanh hơn sẽ có nhiều lượt in hơn trong cùng thời gian.",
+    "technical": "Chopper lấy mẫu chia từ dữ liệu score của FL Studio, chẳng hạn tệp .fsc. Time Multiplier thay tốc độ áp dụng mẫu trên nốt được chọn."
+  },
+  {
+    "id": "fl-arp",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_arpeggiate.htm",
+    "locator": "Range pattern",
+    "publisher": "Image-Line",
+    "topics": "Arpeggiator Range pattern Piano roll Arpeggiator",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:35.608191+00:00",
+    "checksum": "8abcb4f2094353fcd616da2af00a7ec99b03e00d20fee570bab391b894d53b07",
+    "section": "Piano roll Arpeggiator · Range pattern",
+    "title": "Piano roll Arpeggiator",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Arpeggiator của Piano roll, đặt Range qua nhiều quãng tám. Thử Range pattern ở Normal, Flip rồi Alternate để nghe hướng di chuyển giữa các vùng cao độ.",
+    "revision": "3c9187a0dad2641e6e637259be82c55e5172a8520fc2dc6a527f8d1e7ee42164",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm thế nào để tiếng rải đi từ trên xuống rồi đổi hướng?",
+      "condition": "Chọn hợp âm Đô Mi Sol ngân hai ô. Giữ mẫu rải, tốc độ và Gate giống nhau. Đặt Range hai quãng tám, lần lượt thử ba hướng.",
+      "check": "Đọc nốt thấp nhất trong mỗi nhóm để tìm lúc đổi vùng. So kết quả với dự đoán khi nghe chậm.",
+      "pitfall": "Giảm Gate để mong đổi chiều giai điệu.",
+      "exception": "Với một quãng tám hoặc đoạn quá ngắn, hướng qua các vùng có thể chưa lộ rõ."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_arpeggiate.htm",
+    "concepts": [
+      "Arpeggiator",
+      "Range pattern",
+      "Piano roll Arpeggiator"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Quãng tám"
+    ],
+    "objective": "Điều khiển hướng rải qua nhiều quãng tám",
+    "beginner": "Nghe xem mỗi nhóm tiếp theo cao hay thấp hơn nhóm trước. Normal đi lên, Flip đi xuống và Alternate luân phiên hai hướng.",
+    "technical": "Range giới hạn số quãng tám. Range pattern tổ chức thứ tự các vùng này. Pattern có thể đảo thứ tự nốt bên trong một mẫu, còn Gate rút ngắn nốt."
+  },
+  {
+    "id": "fl-flam",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flam.htm",
+    "locator": "Before",
+    "publisher": "Image-Line",
+    "topics": "Flam tool Flam Piano roll Flam",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:37.372962+00:00",
+    "checksum": "c5ec3b89f13a529e4588d5c793602e9e39a2a25234506f6ad5f8d5dcac6fb059",
+    "section": "Piano roll Flam · Before",
+    "title": "Piano roll Flam",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn một nốt snare ở giữa ô nhịp, mở Flam và bật Before. Chỉnh Time từng ít một rồi nghe hai lần chạm nối sát nhau.",
+    "revision": "fe3c2e91a45c9f8398bdba3f7db9b2376d60bedd631bc4c592d583f070597d6b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao tiếng snare dày thêm mà vẫn giữ phách chính?",
+      "condition": "Đặt snare ở phách ba. Trên bản sao thêm nét phụ nhỏ, thử hai giá trị Time với cùng Velocity và cùng BPM.",
+      "check": "Phóng to để tìm nốt nằm trước phách ba. Nghe cùng click, ghi vị trí mà bạn bắt đầu cảm thấy hai tiếng rời nhau.",
+      "pitfall": "Đẩy cả cặp nốt sớm lên khi muốn làm nét phụ tới trước.",
+      "exception": "Nếu mẫu trống đã có nhiều nhát đánh hoặc bỏ qua velocity, cảm giác lực phụ có thể khác dự đoán."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flam.htm",
+    "concepts": [
+      "Flam tool",
+      "Flam",
+      "Piano roll Flam"
+    ],
+    "prerequisites": [
+      "Phách"
+    ],
+    "related_skills": [
+      "Lực đánh"
+    ],
+    "objective": "Đặt nốt phụ trước tiếng trống chính",
+    "beginner": "Thử một cú chạm nhẹ rồi đến cú đánh chính. Khi kéo chúng ra quá xa, bạn sẽ nghe thành hai tiếng tách rời.",
+    "technical": "Before đặt nét phụ trước điểm bắt đầu ban đầu. Time chỉnh độ dài nét nhanh, Velocity chỉnh lực của nó. Absolute chuyển giữa thời gian tuyệt đối và thời gian theo tempo."
+  },
+  {
+    "id": "fl-claw",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_claw.htm",
+    "locator": "Trash every",
+    "publisher": "Image-Line",
+    "topics": "Claw Machine Trash every Time distortion",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:23:56.323923+00:00",
+    "checksum": "78345e1d49cfd0bb319c5a594f445eea5d54941314d128dac75b6cb14bbab728",
+    "section": "Piano roll Claw Machine · Trash every",
+    "title": "Piano roll Claw Machine",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Claw Machine, chọn Period rồi thay đổi Trash every trên một dãy nốt đều. Để Time distortion ở giữa khi kiểm tra các nốt bị bỏ.",
+    "revision": "b9a965963d348251e7de61fc384e2f9cf615d7de62414959e6c07e523124ff1f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Có cách tạo nhịp hụt đều đặn từ chuỗi hi-hat dày không?",
+      "condition": "Tạo hai ô hi-hat móc kép đều nhau. Sao chép trước khi thử hai mức Trash every. Giữ nguyên Period và tắt bù độ dài.",
+      "check": "Gõ tay ở các khoảng trống khi nghe. Nhìn lưới để kiểm tra các vị trí đó có lặp ở ô thứ hai hay không.",
+      "pitfall": "Vừa đổi chu kỳ vừa kéo Time distortion khiến khó truy nguyên khoảng trống.",
+      "exception": "Đây là thao tác với nốt trong Piano roll. Xử lý trực tiếp một bản âm thanh cần công cụ khác."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_claw.htm",
+    "concepts": [
+      "Claw Machine",
+      "Trash every",
+      "Time distortion"
+    ],
+    "prerequisites": [
+      "Nốt móc kép"
+    ],
+    "related_skills": [
+      "Biến tấu tiết tấu"
+    ],
+    "objective": "Tạo khoảng nghỉ lặp lại và nhận ra sự thay đổi mật độ",
+    "beginner": "Chia đoạn thành những chu kỳ bằng nhau. Thử bỏ bớt nốt theo một quy luật trong từng chu kỳ rồi nghe chỗ trống vừa xuất hiện.",
+    "technical": "Period xác định chu kỳ, Trash every đặt khoảng loại nốt theo đơn vị trong chu kỳ. Time distortion làm quá trình nghiêng về đầu hoặc cuối chu kỳ."
+  },
+  {
+    "id": "fl-pr-limit",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_limit.htm",
+    "locator": "Limit selector",
+    "publisher": "Image-Line",
+    "topics": "Limit tool Limit selector Key limiter Piano roll Limit",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:40.855326+00:00",
+    "checksum": "914904a92aeee1f30ca1b571834eabb58507bc4abb28d9c5591d625e9cff0c92",
+    "section": "Piano roll Limit · Limit selector",
+    "title": "Piano roll Limit",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Mở Limit trong Piano roll, kéo thước tên nốt phía trên bàn phím để giới hạn vùng. Nhìn các phím sáng và phím xám để nhận ra ranh giới.",
+    "revision": "01de3429f0543aa12b00e68f5616a3a0e589753718caa991590d5fcd7d90e86f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao chuyển một câu nhạc sang vùng thấp mà tránh nốt vượt tầm?",
+      "condition": "Tạo một câu lên dần qua hai quãng tám. Lưu bản gốc rồi giới hạn trong một quãng tám. Giữ nguyên thang âm, so hai trạng thái Wrap.",
+      "check": "Đọc lại nốt cao nhất và thấp nhất. Hát chậm qua chỗ câu nhạc bất ngờ nhảy xuống, so với hướng đi ban đầu.",
+      "pitfall": "Nhầm Limit của nốt với limiter chặn đỉnh âm thanh.",
+      "exception": "Đưa đủ nốt vào vùng chưa đảm bảo câu nhạc dễ hát hoặc phù hợp cách chơi nhạc cụ."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_limit.htm",
+    "concepts": [
+      "Limit tool",
+      "Limit selector",
+      "Key limiter",
+      "Piano roll Limit"
+    ],
+    "prerequisites": [
+      "Quãng tám"
+    ],
+    "related_skills": [
+      "Âm vực"
+    ],
+    "objective": "Đưa dòng nốt vào âm vực dễ chơi và kiểm tra bước nhảy",
+    "beginner": "Chọn vùng mà nhạc cụ phát rõ. Khi một nốt cao được đưa xuống quãng tám khác, khoảng cách tới nốt kế bên có thể đổi hẳn.",
+    "technical": "Limit selector tô sáng vùng cho phép. Phím xanh chỉ nốt gốc của phần dịch. Wrap to top / bottom thay cách đưa nốt về quãng tám trong vùng."
+  },
+  {
+    "id": "fl-flip",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flip.htm",
+    "locator": "Flip Horizontally",
+    "publisher": "Image-Line",
+    "topics": "Flip Horizontally Flip Vertically Flip tool Preserve Start Times",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:42.577890+00:00",
+    "checksum": "c767a8c2d0b37219cd98c23eeddff10ac9cfa8410aef4d44718ed902a20e1168",
+    "section": "Piano roll Flip · Flip Horizontally",
+    "title": "Piano roll Flip",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn một câu ngắn trong Piano roll. Mở Flip, chỉ bật Flip Horizontally để đảo theo thời gian. Hoàn tác rồi thử riêng Flip Vertically để đảo hướng cao độ.",
+    "revision": "6dc854e418ffce38e2fdc17c72a7dda769f541ed5004a18c909b540535ebc571",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Đảo thứ tự câu nhạc có làm đổi từng cao độ không?",
+      "condition": "Viết ba nốt đi lên, nốt cuối dài hơn hẳn. Sao chép thành hai bản, thử từng hướng riêng. Khi lật ngang, so thêm hai trạng thái Preserve Start Times.",
+      "check": "Theo dõi vị trí nốt dài, ghi thứ tự ba cao độ và khoảng cách giữa các đầu nốt sau mỗi lần thử.",
+      "pitfall": "Để trống vùng chọn rồi vô tình lật toàn bộ câu trong cửa sổ.",
+      "exception": "Đoạn đối xứng có thể nghe giống nhau sau khi đảo. Lật nốt chưa đảo ngược âm thanh bên trong từng nốt."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flip.htm",
+    "concepts": [
+      "Flip Horizontally",
+      "Flip Vertically",
+      "Flip tool",
+      "Preserve Start Times"
+    ],
+    "prerequisites": [
+      "Vị trí đầu nốt"
+    ],
+    "related_skills": [
+      "Biến tấu giai điệu"
+    ],
+    "objective": "Phân biệt đảo theo thời gian và đảo theo cao độ",
+    "beginner": "Khi lật ngang, nốt ở cuối có thể vang trước. Khi lật dọc, nét giai điệu đi lên có thể thành đi xuống.",
+    "technical": "Flip Horizontally phản chiếu theo trục thời gian. Tắt Preserve Start Times để lấy hình gương đầy đủ. Flip Vertically phản chiếu cao độ."
+  },
+  {
+    "id": "fl-random",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_random.htm",
+    "locator": "Seed",
+    "publisher": "Image-Line",
+    "topics": "Randomizer Piano roll Randomize Pattern Seed Levels Seed",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:44.289359+00:00",
+    "checksum": "26d878cb24f84b933971c3806c276a87ff87e983481d8350332a4237d8de8369",
+    "section": "Piano roll Randomizer · Seed",
+    "title": "Piano roll Randomizer",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Randomizer, dùng hai mũi tên Seed ở phần Pattern để thử cách sắp nốt khác. Nếu muốn giữ giai điệu và chỉ thay lực đánh, tắt Pattern rồi dùng Levels.",
+    "revision": "1458c2015cc8d3dccfa37883a7f8af68043be1accec61f985f45940b72e5fddb",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao thử nhiều cách nhấn trên cùng một giai điệu?",
+      "condition": "Nhân đôi bốn nốt khác cao độ. Chỉ bật phần Levels, để mức thay đổi pan bằng không và cho phép velocity thay đổi. Thử hai lần chuyển Seed.",
+      "check": "So vị trí, tên nốt và cột lực ở cả hai lượt. Nghe xem nốt nổi bật nhất có đổi không rồi thử quay về lượt trước.",
+      "pitfall": "Dùng Seed ở Pattern khi muốn giữ nguyên câu nhạc.",
+      "exception": "Nhạc cụ không phản hồi velocity có thể phát giống nhau dù cột lực đã đổi."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_random.htm",
+    "concepts": [
+      "Randomizer",
+      "Piano roll Randomize",
+      "Pattern Seed",
+      "Levels Seed"
+    ],
+    "prerequisites": [
+      "Vùng chọn"
+    ],
+    "related_skills": [
+      "Biến tấu lực đánh"
+    ],
+    "objective": "Thử biến thể có kiểm soát mà giữ bản gốc",
+    "beginner": "Tách hai việc. Một phần có thể viết lại nốt, phần kia giúp đổi cách các nốt hiện có được chơi.",
+    "technical": "Seed trong Pattern tạo biến thể dựa trên các thiết lập tạo nốt của vùng thời gian. Seed trong Levels thay thuộc tính của những nốt đã chọn."
+  },
+  {
+    "id": "fl-levels",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_scale.htm",
+    "locator": "Multiply",
+    "publisher": "Image-Line",
+    "topics": "Scale Levels Scale Level Piano roll Multiply",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:46.024941+00:00",
+    "checksum": "a96f8c0fa63f514f623e5fea733ae4fd555a3a88b2f222d6acb0f4dec6f95e6b",
+    "section": "Piano roll Scale Levels · Multiply",
+    "title": "Piano roll Scale Levels",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn thuộc tính velocity của các nốt. Trong Scale Levels, dùng Multiply để thay theo tỉ lệ hoặc Offset để cộng một lượng vào mỗi giá trị.",
+    "revision": "3e842f10f6ae22395aec989e6327bb511c43cb3a25ba2c86fb61f2e3c1e38625",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Khi giảm cả câu, vì sao chênh lệch lực giữa hai nốt cũng giảm?",
+      "condition": "Cho hai nốt lực 40% và 80%. Thử Multiply 50% với Offset bằng không. Hoàn tác và thử giảm cả hai cùng một lượng nhỏ bằng Offset, Multiply 100%.",
+      "check": "Ở phép nhân, tìm hai mức gần 20% và 40%. So độ chênh hai cột với phép cộng rồi nghe xem nốt nhấn còn rõ không.",
+      "pitfall": "Đọc mức velocity như số dB của âm thanh phát ra.",
+      "exception": "Sát trần hoặc sàn, giá trị có thể bị giới hạn. Phản hồi của nhạc cụ cũng có thể phi tuyến."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_scale.htm",
+    "concepts": [
+      "Scale Levels",
+      "Scale Level",
+      "Piano roll Multiply"
+    ],
+    "prerequisites": [
+      "Velocity"
+    ],
+    "related_skills": [
+      "Độ tương phản mạnh nhẹ"
+    ],
+    "objective": "Dự đoán khác biệt giữa nhân tỉ lệ và cộng cùng một lượng",
+    "beginner": "Nhân đôi thì số lớn tăng nhiều hơn số nhỏ. Cộng cùng một lượng vào cả hai lại giữ nguyên khoảng cách nếu còn đủ khoảng điều chỉnh.",
+    "technical": "Multiply chạy từ 0% đến 200%. Offset dịch giá trị lên hoặc xuống. Thử từng phép riêng với các điều khiển đường cong ở mức trung tính."
+  },
+  {
+    "id": "fl-pr-lfo",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_lfo.htm",
+    "locator": "Range",
+    "publisher": "Image-Line",
+    "topics": "LFO tool Piano roll LFO Event Editor LFO",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:47.885867+00:00",
+    "checksum": "1db12fecbf2f3a1e83083e476755bdd2a0d7c9358c130f59223881c25a151578",
+    "section": "Piano roll LFO · Range",
+    "title": "Piano roll LFO",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn vùng thời gian cùng tham số hỗ trợ trong Event Editor hoặc phần dưới Piano roll. Mở LFO, dùng Speed để đổi tốc độ và Range để đổi độ rộng dao động.",
+    "revision": "31af3e449af9dfa0c2f5ff5dedc209d5425dcbb452166aff92798dd108f0e7bb",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Muốn tham số chuyển động nhanh hơn mà không quét sâu hơn thì chỉnh gì?",
+      "condition": "Trên bản sao, chọn hai ô có âm giữ lâu và một tham số nghe rõ. Tắt phần End. Thử hai preset Speed khác nhau, giữ nguyên Range và Value.",
+      "check": "Đếm đỉnh trong hai ô, xem biên trên dưới có đổi không rồi nghe lại khi bỏ qua chuyển động.",
+      "pitfall": "Chỉnh Range khi muốn nhiều chu kỳ hơn.",
+      "exception": "Tham số chỉ được đọc ở đầu mỗi nốt có thể không bám đường cong liên tục. Kiểm tra loại tham số trước khi kết luận."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_lfo.htm",
+    "concepts": [
+      "LFO tool",
+      "Piano roll LFO",
+      "Event Editor LFO"
+    ],
+    "prerequisites": [
+      "Điều khiển tham số"
+    ],
+    "related_skills": [
+      "Chu kỳ"
+    ],
+    "objective": "Vẽ chuyển động tuần hoàn đúng vùng và đổi số chu kỳ",
+    "beginner": "Hãy nhìn số lần đồ thị đi lên rồi xuống trong một ô. Tăng tốc độ để có thêm lượt, giữ khoảng cách từ đáy tới đỉnh như cũ.",
+    "technical": "Range quy định khoảng giữa hai cực. Nhấp phải Speed để chọn tốc độ theo tempo. Khi chưa chọn vùng thời gian, công cụ tự chọn ô đầu tiên."
+  },
+  {
+    "id": "fl-pr-scale",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "locator": "Snap incoming MIDI",
+    "publisher": "Image-Line",
+    "topics": "Snap to scale Snap incoming MIDI Snap PR notes Snap PR notes to scale",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:50.013952+00:00",
+    "checksum": "2c6aecd4039f3bd312c9b0f0a2b93cdcbcfe40c45507a14895288eead511bb81",
+    "section": "Piano roll Snap to scale · Snap incoming MIDI",
+    "title": "Piano roll Snap to scale",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhấp phải Snap to scale, chọn thang âm trước rồi chọn Root note. Dùng Snap PR notes to scale cho nốt chỉnh trong Piano roll hoặc Snap incoming MIDI cho phím đang chơi và thu.",
+    "revision": "e549ea4e58c9853ee254bcd21eeca36524dd30507ac636976bbde3ce9bf8e7e9",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Sao vẽ nốt thì vào đúng gam nhưng thu từ bàn phím vẫn bị lệch?",
+      "condition": "Chọn Đô trưởng. Trên bản sao, vẽ một nốt ngoài gam rồi thu cùng phím với Snap incoming MIDI lần lượt tắt và bật. Giữ nguyên thiết lập sửa nốt.",
+      "check": "Đọc tên nốt ghi lại ở hai lượt, so với phím thực sự nhấn. Kiểm tra thêm một nốt cũ chưa được sửa.",
+      "pitfall": "Dùng Snap lưới thời gian để cố sửa cao độ.",
+      "exception": "Một nốt ngoài gam có thể là chủ ý. Không suy ra mọi nốt có sẵn đều đã được sửa khi bật tùy chọn."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "concepts": [
+      "Snap to scale",
+      "Snap incoming MIDI",
+      "Snap PR notes",
+      "Snap PR notes to scale"
+    ],
+    "prerequisites": [
+      "Âm giai"
+    ],
+    "related_skills": [
+      "Thu MIDI"
+    ],
+    "objective": "Phân biệt ràng buộc cao độ khi sửa nốt và khi thu",
+    "beginner": "FL Studio có công tắc riêng cho nốt đang sửa và cho tín hiệu bàn phím đi vào. Kiểm tra cả nguồn phím đang dùng.",
+    "technical": "Snap PR notes to scale đưa nốt được chỉnh về cao độ hợp lệ gần nhất. Snap incoming MIDI áp dụng cho đầu vào đã chọn, kể cả bàn phím máy tính nếu được bật."
+  },
+  {
+    "id": "fl-stamp",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "locator": "Chord Stamp",
+    "publisher": "Image-Line",
+    "topics": "Chord Stamp Automatic chord Top down chord",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:50.013952+00:00",
+    "checksum": "2c6aecd4039f3bd312c9b0f0a2b93cdcbcfe40c45507a14895288eead511bb81",
+    "section": "Piano roll Chord Stamp · Chord Stamp",
+    "title": "Piano roll Chord Stamp",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Mở Chord Stamp và chọn Automatic chord (top-down). Nhấp vào nốt muốn nghe trên cùng để công cụ thêm các bè phía dưới.",
+    "revision": "418c8a3f3e5abab0d7e7441d3db73441550608e06616de71b4e7c6ba8308eb1c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao đặt hợp âm dưới giai điệu mà vẫn nghe được bè cao mình chọn?",
+      "condition": "Trong Đô trưởng, thử chèn tại Mi rồi Sol trên hai phách. Sao chép bối cảnh ban đầu, thử lại hai cao độ với bottom-up.",
+      "check": "Đọc nốt trên cùng trong mỗi hợp âm rồi phát riêng bè đó. So với hai nốt đã định và nghe lại cùng các bè dưới.",
+      "pitfall": "Mặc định nốt vừa nhấp luôn là nốt gốc của hợp âm.",
+      "exception": "Hai cách có thể trùng kết quả với một số vị trí. Thử thêm một nốt khác trước khi rút kết luận."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "concepts": [
+      "Chord Stamp",
+      "Automatic chord",
+      "Top down chord"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Bè giai điệu"
+    ],
+    "objective": "Giữ giai điệu trên cùng khi chèn hợp âm",
+    "beginner": "Đặt đầu bút ở cao độ bạn đang hát. Chế độ từ trên xuống xem đó là đỉnh của chồng nốt.",
+    "technical": "Với top-down, nốt nhấp là nốt cao nhất. Với bottom-up, vị trí nhấp gợi ý vùng tạo hợp âm, kết quả có thể không chứa nốt vừa nhấp. Cả hai chịu ảnh hưởng của thiết lập thang âm."
+  },
+  {
+    "id": "fl-articulate",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "locator": "Articulate",
+    "publisher": "Image-Line",
+    "topics": "Articulate Quick legato Piano roll legato",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T16:21:51.755867+00:00",
+    "checksum": "d2da2badb2c8551556b6fd308bec729a377645c532866d83d4f3001de7d59e6c",
+    "section": "Piano roll Articulate · Articulate",
+    "title": "Piano roll Articulate",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn một nhóm nốt trong Piano roll rồi nhấn Alt+L để mở Articulate và thử staccato hoặc legato. Ctrl+L áp dụng nhanh thiết lập legato.",
+    "revision": "11a3cb219f31d2b64ce48c5ade65d2cd49a2db3664c0900e457b5d3a6d6c77fa",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Muốn câu nhạc bớt rời mà không thu lại thì thử gì?",
+      "condition": "Tạo bốn nốt cách đều với độ dài ngắn. Giữ tiếng đàn và lực đánh. So bản gốc, bản staccato và bản Quick legato từ cùng bản gốc.",
+      "check": "Phóng to chỗ kết thúc từng nốt và đo khoảng tới nốt tiếp theo. Nghe lại khi rút ngắn release trên bản sao.",
+      "pitfall": "Đổi tempo để cố thu hẹp khoảng nghỉ tương đối.",
+      "exception": "Âm phát trọn mẫu bất kể lúc nhả phím hoặc đuôi vang quá dài có thể che thay đổi trường độ."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "concepts": [
+      "Articulate",
+      "Quick legato",
+      "Piano roll legato"
+    ],
+    "prerequisites": [
+      "Trường độ"
+    ],
+    "related_skills": [
+      "Cách nhả nốt"
+    ],
+    "objective": "So tiếng ngắt và tiếng liền bằng công cụ chỉnh độ dài",
+    "beginner": "Hãy nghe khoảng im giữa các nốt. Khi nốt trước kéo gần tới nốt sau, tai thường cảm thấy câu nhạc liền hơn.",
+    "technical": "Articulate có nhiều cách nối và ngắt như portato và staccato. Quick legato là thiết lập nhanh của công cụ này. Có vùng chọn thì thao tác áp dụng vào vùng đó."
   }
 ]

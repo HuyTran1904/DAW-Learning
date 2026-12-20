@@ -6,6 +6,7 @@ import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
 import type { Advice, Analysis, Lesson } from "./models";
 import { StudioReview } from "./StudioReview";
+import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
 
 function comparisonSteps(answer: Advice) {
@@ -727,7 +728,7 @@ export function MixCoach({
             {(answer.sources ?? []).map((s) => (
               <p key={s.id}>
                 <a href={s.url} target="_blank" rel="noreferrer">
-                  {s.author} · {s.title} · {s.section}
+                  {sourceLabel(s)}
                 </a>
                 {!(answer.next_action + " " + answer.verify).includes(
                   s.note,

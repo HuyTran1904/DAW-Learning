@@ -59,4 +59,7 @@ def test_numbers_and_paths_do_not_count_as_music() -> None:
     assert not facets("Tôi cài app ở C/Documents")
     assert parse("Kiểm tra mono ở 3 và 6 giây").clarify
     assert not parse("Nhịp 3/4 và 6/8 nhấn khác nhau thế nào?").clarify
+    assert not parse("Phân biệt 3/4 và 6/8 bằng tai?").clarify
+    assert not parse("Tại sao 3/4 và 6/8 nghe khác nhau?").clarify
     assert parse("So mono ở 3/4 và 6/8 giây").clarify
+    assert parse("Tại 3/4 và 6/8 cần sửa gì?").clarify
