@@ -248,6 +248,10 @@ def create_app(path: Path) -> FastAPI:
     def project_import(item: studio.Project) -> studio.Project:
         return item
 
+    @api.post("/review-guidance")
+    def review_guidance(settings: review.ReviewContext) -> review.Guidance:
+        return review.guidance(settings)
+
     @api.post("/review-listen")
     def review_prompt(settings: review.ReviewContext) -> str:
         return review.listening_prompt(settings)

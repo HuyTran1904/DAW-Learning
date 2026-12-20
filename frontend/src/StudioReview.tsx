@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReviewResult, StrikeReading } from "./models";
+import type {
+  ReviewResult,
+  StrikeReading,
+  Guidance,
+  Criterion,
+} from "./models";
 import { MetricCard } from "./ReviewBook";
 import type { Entry } from "./submissionMetrics";
 import { CoachPlayer } from "./CoachPlayer";
@@ -36,28 +41,31 @@ export function StudioReview({
     genre: string;
     source: ReviewResult;
     message: string;
+    criteria: Criterion[];
   }>();
   useEffect(() => {
     if (!result || genre === measuredGenre) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch("/api/v1/review-listen", {
+        const res = await fetch("/api/v1/review-guidance", {
           method: "POST",
           headers: { "x-classroom": "1", "content-type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({ genre, kind }),
         });
         if (!res.ok) throw Error();
-        const message = await res.json();
-        if (typeof message !== "string") throw Error();
+        const { listen: message, criteria }: Guidance = await res.json();
+        if (typeof message !== "string" || !Array.isArray(criteria))
+          throw Error();
         if (!controller.signal.aborted)
-          setTip({ genre, source: result, message });
+          setTip({ genre, source: result, message, criteria });
       } catch {
         if (!controller.signal.aborted)
           setTip({
             genre,
             source: result,
+            criteria: [],
             message: "Chưa cập nhật được gợi ý nghe. Số đo vẫn giữ nguyên.",
           });
       }
@@ -135,6 +143,7 @@ export function StudioReview({
       genre,
       aligned: data.has("aligned"),
     };
+    if (kind === "voicing") opts.key = String(data.get("key") || "");
     for (const name of [
       "lane",
       "division",
@@ -183,9 +192,14 @@ export function StudioReview({
       if (pending.current === controller) wait(false);
     }
   }
+  const currentTip =
+    tip?.genre === genre && tip.source === result ? tip : undefined;
+  const criteria =
+    genre === measuredGenre ? result?.criteria : currentTip?.criteria;
   return (
     <details
       onToggle={(e) => {
+        if (e.target !== e.currentTarget) return;
         toggle(e.currentTarget.open);
         if (!e.currentTarget.open) clear();
       }}
@@ -279,6 +293,28 @@ export function StudioReview({
                       : "Hai stem cùng mốc xuất"}
                   </label>
                 </>
+              )}
+              {kind === "voicing" && (
+                <label>
+                  Giọng của bài
+                  <select name="key" defaultValue="">
+                    <option value="">Chưa xác định</option>
+                    {["major", "minor"].map((mode) => (
+                      <optgroup
+                        label={mode === "major" ? "Trưởng" : "Thứ"}
+                        key={mode}
+                      >
+                        {"C C# D D# E F F# G G# A A# B"
+                          .split(" ")
+                          .map((note) => (
+                            <option key={note} value={note + " " + mode}>
+                              {note} {mode === "major" ? "trưởng" : "thứ"}
+                            </option>
+                          ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </label>
               )}
               {kind === "reference" && (
                 <label>
@@ -390,7 +426,7 @@ export function StudioReview({
           <span aria-live="polite">{status}</span>
           {result && (
             <article>
-              <small>Lựa chọn phong cách · {kinds[kind]}</small>
+              <small>Kết quả đo · {kinds[kind]}</small>
               <h3>{result.evidence}</h3>
               <p>{result.limitation}</p>
               <p>{result.action}</p>
@@ -427,6 +463,19 @@ export function StudioReview({
                   stop={stop}
                 />
               )}
+              {!!result.findings?.length && (
+                <details className="readingSet">
+                  <summary>Đọc số đo · {result.findings.length}</summary>
+                  {result.findings.map((f) => (
+                    <section className="reviewPath" key={f.title}>
+                      <strong>{f.title}</strong>
+                      <span>{f.evidence}</span>
+                      <small>{f.limit}</small>
+                      <span>Nghe thử · {f.check}</span>
+                    </section>
+                  ))}
+                </details>
+              )}
               {result.metric && (
                 <MetricCard
                   metric={result.metric}
@@ -437,15 +486,51 @@ export function StudioReview({
               <b aria-live="polite">
                 {measuredGenre === genre
                   ? result.listen
-                  : tip?.genre === genre && tip.source === result
-                    ? tip.message
+                  : currentTip
+                    ? currentTip.message
                     : "Đang cập nhật gợi ý nghe…"}
               </b>
+              {criteria?.map((c) => (
+                <StyleStudy key={genre + c.family} c={c} />
+              ))}
             </article>
           )}
         </>
       )}
     </details>
+  );
+}
+
+function StyleStudy({ c }: { c: Criterion }) {
+  const [choice, select] = useState("");
+  return (
+    <section className="reviewPath styleStudy">
+      <small>Nghe theo phong cách · {c.family}</small>
+      <strong>{c.title}</strong>
+      <span>{c.experiment}</span>
+      <span>{c.listen_for}</span>
+      <small>{c.requires}</small>
+      <div className="tools" role="group" aria-label={"Tự nghe · " + c.family}>
+        {["Bản gốc", "Bản thử", "Chưa rõ"].map((option) => (
+          <button
+            type="button"
+            key={option}
+            aria-pressed={choice === option}
+            onClick={() => select(option === choice ? "" : option)}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      <span aria-live="polite">
+        {choice === "Chưa rõ"
+          ? "Rút ngắn đoạn nghe còn một ô nhịp. Cân mức và chỉ đổi một yếu tố."
+          : choice
+            ? choice +
+              " · Đảo thứ tự phát, nghe lại ở cùng mức âm. Ghi mốc bạn vẫn nghe ra khác biệt."
+            : ""}
+      </span>
+    </section>
   );
 }
 

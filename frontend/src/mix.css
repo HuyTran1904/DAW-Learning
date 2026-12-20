@@ -388,6 +388,7 @@ main .studioTitle + p {
   border: 1px solid #425976;
   border-radius: 12px;
 }
+.mixCoach .reviewPath strong,
 .mixCoach .measureCard strong {
   display: block;
   margin: 0;

@@ -7,6 +7,8 @@ import json
 import numpy as np
 from pydantic import Field
 
+from coach.music_readings import Finding, degree, harmony_readings, melodic_readings, rhythm_readings
+from coach.style_study import Criterion, criteria
 from coach.audio import analyze,inspect_audio,MAX_UPLOAD_BYTES
 from coach.genre_checks import listening_checks
 from coach.groove_review import Strike, _pair
@@ -35,6 +37,7 @@ class Submission(ReviewContext):
     hook: float=Field(default=4,ge=0,le=900)
     length: float=Field(default=4,ge=.5,le=30)
     aligned: bool=False
+    key: str=Field(default="",pattern=r"^(?:|(?:[A-G]|[ACDFG]#) (?:major|minor))$")
 
 
 class StrikeReading(Model):
@@ -66,7 +69,14 @@ def metric(kind: ReviewKind, setup: str, basis: object, value: float, used: int,
                         setup=setup,value=round(float(value),4),used=used,total=total,extra=extra)
 
 
+class Guidance(Model):
+    listen: str
+    criteria: list[Criterion]
+
+
 class ReviewResult(Model):
+    criteria: list[Criterion]=[]
+    findings: list[Finding]=[]
     metric: ReviewMetric | None=None
     evidence:str
     limitation:str
@@ -84,10 +94,14 @@ def listening_prompt(q: ReviewContext) -> str:
     return " ".join(prompts[:2]) or "Nghe lại bản gốc rồi bản thử. Bạn muốn giữ thay đổi nào?"
 
 
+def guidance(q: ReviewContext) -> Guidance:
+    return Guidance(listen=listening_prompt(q),criteria=criteria(q.kind,q.genre))
+
+
 def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
     if not a or max(len(a),len(b))>MAX_UPLOAD_BYTES:
         raise ValueError("Kích thước không hợp lệ.")
-    listen=listening_prompt(q)
+    guide=guidance(q)
     if q.kind in {"voicing","groove"} and len(a)>512*1024:
         raise ValueError("MIDI tối đa 512 KiB.")
     if q.kind in {"reference","melody"} and (not q.aligned or not b or len(b)>512*1024):
@@ -118,7 +132,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
             velocity=(f" Chênh lệch velocity lớn nhất theo trị tuyệt đối tại {when:.3f} s"
                       f" · chơi {actual}, đích {target}, lệch {diff:+d}.")
         return ReviewResult(evidence=f"{len(hits)}/{len(goals)} đích ghép được · {missed} thiếu · {extra} thừa."+velocity,
-            hits=hits,chords=unmatched,listen=listen,
+            hits=hits,chords=unmatched,listen=guide.listen,criteria=guide.criteria,
             metric=metric(q.kind,f"Lane {q.lane} · ±120 ms",
                           [q.lane,[(r.time,r.velocity) for r in goals]],
                           float(np.median([abs(r.delta) for r in hits])),len(hits),len(goals),extra)
@@ -152,7 +166,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         lo,hi,_=notes[first]
         hi=min(info.seconds,hi)
         return ReviewResult(evidence=f"Ước lượng được {len(measured)}/{len(notes)} nốt · 100 cent là một bán cung.",
-            tuning=values,chords=lines,listen=listen,window=[lo,hi] if measured else [],
+            findings=melodic_readings(notes),tuning=values,chords=lines,listen=guide.listen,criteria=guide.criteria,window=[lo,hi] if measured else [],
             metric=metric(q.kind,"Giọng đơn · MIDI đích",notes,
                           float(np.median([abs(v) for v in values if v is not None])),len(measured),len(notes))
                    if measured else None,
@@ -168,7 +182,8 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         med=float(np.median(values))
         spread=float(np.median(abs(values-med)))
         return ReviewResult(evidence=f"{len(unique)} vị trí · lệch trung vị {med:+.2f} ms · độ phân tán MAD {spread:.2f} ms · {len(rows)-len(unique)} nốt trùng vị trí."+timing_trend(list(unique.values())),
-            hits=[StrikeReading(**asdict(r)) for r in rows],listen=listen,
+            findings=rhythm_readings(list(unique.values())),
+            hits=[StrikeReading(**asdict(r)) for r in rows],listen=guide.listen,criteria=guide.criteria,
             metric=metric(q.kind,f"Lane {q.lane} · chia {q.division} · swing {q.swing*100:g}% · trễ {q.delay:g} ms · từ {q.origin:g} s",
                           [q.lane,q.division,q.swing,q.delay,q.origin,
                            sorted((r.bar,r.beat,round(r.goal,6)) for r in unique.values())],
@@ -187,17 +202,20 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
             labels.append(f"{t:.3f} s · MIDI {', '.join(map(str,chord))} · rộng {max(chord)-min(chord)} bán cung · giữ chung {shared or '—'}")
             possible=chord_choices(chord)
             if possible:
-                labels[-1]+=" · có thể là "+" hoặc ".join(possible)
+                labels[-1]+=" · có thể là "+" hoặc ".join(possible)+degree(chord,q.key)
             if previous_top is not None:
                 labels[-1]+=f" · nốt cao nhất {max(chord)-previous_top:+d} bán cung"
             previous_top=max(chord)
             last=set(chord)
         spans=[max(c)-min(c) for _,c in events if len(c)>1]
-        return ReviewResult(metric=metric(q.kind,"Tổng các kênh · tính pedal",
-                            [round(t,6) for t,_ in events],float(np.median(spans)),len(spans),len(events))
+        return ReviewResult(findings=harmony_readings(events),
+                            metric=metric(q.kind,"Tổng các kênh · tính pedal"+(" · "+q.key if q.key else ""),
+                            ([q.key] if q.key else [])+[round(t,6) for t,_ in events],float(np.median(spans)),len(spans),len(events))
                             if spans else None,evidence=f"{len(events)} mốc vào nốt, gồm âm đang ngân theo pedal.",chords=labels,
-            limitation="Gộp các kênh. Chỉ đối chiếu tập nốt đủ theo quãng, chưa xác định giọng hay đường đi từng bè. Nốt ngoài hợp âm, bè trống hoặc thiếu bass có thể làm tên hợp âm mơ hồ.",
-            action="Trong Piano Roll, sao chép đoạn, giữ nốt chung và thử chuyển riêng bè trên một quãng tám rồi hoàn tác.",listen=listen)
+            limitation=("Chỉ đối chiếu theo giọng bạn chọn. Bậc và hợp âm mượn là cách đọc có thể thử, chưa xác nhận chức năng."
+                        if q.key else "Chưa chọn giọng nên chỉ đối chiếu tập nốt.")+
+                       " Gộp các kênh. Nốt ngoài hợp âm, bè trống hoặc thiếu bass có thể làm tên hợp âm mơ hồ.",
+            action="Trong Piano Roll, sao chép đoạn, giữ nốt chung và thử chuyển riêng bè trên một quãng tám rồi hoàn tác.",listen=guide.listen,criteria=guide.criteria)
     if q.kind=="arrangement":
         change=contrast(a,q.origin,q.hook,q.length)
         x,y=[analyze(a,start=t,duration=q.length) for t in (q.origin,q.hook)]
@@ -206,7 +224,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         for clip,name in zip(clips,["Verse","Hook"]):
             clip.name=name
         return ReviewResult(evidence=f"Hook trừ verse · mức RMS {change['delta_db']:+.2f} dB · nửa tổng chênh lệch tuyệt đối tỷ trọng phổ {change['spectrum_change']:.2f} điểm %.",
-            clips=clips,window=[0,duration],listen=listen,
+            clips=clips,window=[0,duration],listen=guide.listen,criteria=guide.criteria,
             metric=metric(q.kind,f"Verse {q.origin:g} s · hook {q.hook:g} s · dài {q.length:g} s",
                           [q.origin,q.hook,q.length],change["delta_db"],2,2),
             limitation=f"Verse từ {q.origin:g} s và hook từ {q.hook:g} s, mỗi vùng {q.length:g} s. Thanh nghe tính từ đầu mỗi vùng. Phổ không xác nhận nhạc cụ hay độ hấp dẫn.",
@@ -228,7 +246,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
     for clip,name in zip(clips,(*names,"Ghép"),strict=True):
         clip.name=name
     return ReviewResult(evidence=(f"Cả hai cùng có ít nhất 20% năng lượng trong dải {checks[0].band} ở các ô 0,25 s này." if checks else "Không tìm thấy ô đủ ngưỡng chồng dải trong vùng đã chọn."),
-        clips=clips,window=[q.origin+start,q.origin+stop],listen=listen,
+        clips=clips,window=[q.origin+start,q.origin+stop],listen=guide.listen,criteria=guide.criteria,
         metric=metric(q.kind,f"Từ {q.origin:g} s · dài {q.length:g} s · {info.rate} Hz",
                       [q.origin,q.length,info.rate,info.channels],
                       checks[0].end-checks[0].start if checks else 0.,int(q.length*4),int(q.length*4)),

@@ -111,6 +111,13 @@ export type Count = {
   title: string;
   count: number;
 };
+export type Criterion = {
+  family: string;
+  title: string;
+  experiment: string;
+  listen_for: string;
+  requires: string;
+};
 export type Cue = {
   start_a: number;
   start_b: number;
@@ -181,6 +188,16 @@ export type Explanation = {
   correct: boolean;
   explanation: string;
   review: string;
+};
+export type Finding = {
+  title: string;
+  evidence: string;
+  limit: string;
+  check: string;
+};
+export type Guidance = {
+  listen: string;
+  criteria: Array<Criterion>;
 };
 export type Journal = {
   actual: number;
@@ -365,6 +382,8 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewResult = {
+  criteria?: Array<Criterion>;
+  findings?: Array<Finding>;
   metric?: ReviewMetric | null;
   evidence: string;
   limitation: string;

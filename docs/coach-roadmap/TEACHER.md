@@ -46,3 +46,7 @@ Với 59 bài có quyền riêng, khi bật Ollama, mô hình có thể chọn n
 Ở Tiến độ, chọn Nhật ký bài nộp Coach. Điền Hồ sơ Coach và Dự án học trước khi nộp. Nếu đã học, chọn Mở hồ sơ trước để lấy dữ liệu cũ. Nộp MIDI hoặc WAV trong Studio, chọn Ghi lần đo vào nhật ký. Nhập điều nghe được, chọn Hẹn luyện lại ngày mai nếu muốn rồi bấm Lưu mục tiêu và bài ôn. Lượt ghi trong phiên chưa tự lưu. Có thể bỏ từng lần đo, sửa ghi chú, lọc, sao lưu hoặc xóa cả dự án.
 
 Chỉ so thủ công cùng bài, cùng đích và điều kiện. Bảng từ chối tính chênh lệch nếu thiếu mốc hay có nốt thừa. Đổi phách, lane hay mẫu MIDI có thể làm mất cặp so sánh. Hỏi về tiến bộ khi không gắn tệp để đối chiếu hai ngày đã lưu. Lộ trình gợi ý nền tảng theo dữ liệu bài học có sẵn trên máy. Dữ liệu lộ trình dùng chung trong thư viện, không tự gán thành tích vào hồ sơ Coach.
+
+## Nghe theo thể loại
+
+Trong Nộp bài, chọn Nhịp MIDI để xem các mốc giữa phách, velocity và khoảng cách đầu nốt. Bè MIDI cho phép chọn giọng trưởng hoặc thứ, bỏ trống nếu chưa biết. Đối chiếu tập cao độ, giữ các cách gọi mơ hồ, chỉ gợi ý bậc khi có một cách khớp. Mục Giọng đơn so với MIDI tách mô-típ, âm vực và chỗ ngắt của mẫu khỏi kết quả giọng hát. Mở Đọc số đo để xem giới hạn và thử nghe. R&B, Trap và Pop có hướng nghe riêng cho cả bảy loại bài. Bản gốc, Bản thử và Chưa rõ là lựa chọn tự nghe tạm thời, không thay đổi số đo hay điểm.

@@ -44,3 +44,7 @@ workflowPy chạy toàn bộ sau lọc phần mềm, 1206 passed trong 106,19 gi
 ## P6 sau 1f9af68
 
 journalRed 7 ca thất bại trước bổ sung. journalAPI 52 qua. journalPC 9/10 do selector chọn hai thẻ, journalFix bắt nhầm cụm “so với lưới”, journalFix2 qua. recordPC build thất bại vì fixture Lesson thiếu trường, đã dùng đủ kiểu. recordsFE 18 unit và lint qua. recordsGreen build qua và 10/10 Edge, gồm thử hai ngày bằng đồng hồ kiểm thử, số đo MIDI từ 25 xuống 12,5 ms ở cùng thiết lập. Kiểm tra cô lập, lưu, xóa, đề xuất nền tảng, hẹn ôn và hỏi tiến độ. Đã xem ảnh journal.png. Không dùng các giá trị kiểm thử làm thành tích người học.
+
+## P7 · Từ 23f953a
+
+readingsRed 4 lỗi trước khi triển khai. readingsGreen lỗi khai báo lặp criteria, readingsFix 55 qua và một so khớp hậu tố I quá chặt khi sau bậc có thêm chuyển động bè. Giữ yêu cầu đúng bậc I với dấu phân cách. readingsLast 58/58, gồm chuyển giọng, tập nốt lặp, 21 tiêu chí, hỗn hợp thể loại và trường hợp thiếu dữ liệu. readingsPC Edge 8/8 hai worker. Ảnh style.png cho thấy khoảng trống thừa sau tiêu đề, đã sửa và xem lại ảnh readingsLastPC 1/1. readingsUI unit và lint qua. API, coach/music_readings.py, coach/style_study.py, models, StudioReview, mix.css và kiểm thử thay đổi. Không chạy model hoặc thêm nguồn ở bước này. Không chứng minh người mới hiểu hoặc nhận diện được khác biệt.
