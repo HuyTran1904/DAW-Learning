@@ -1,0 +1,177 @@
+"""Stateless coaching. Measurements and previews come from the same bounded decode."""
+from base64 import b64encode
+from io import BytesIO
+from math import log10
+import re
+import unicodedata
+from typing import Literal
+
+import numpy as np
+import soundfile as sf
+from pydantic import Field
+from coach.audio import Report, analyze, inspect_audio
+from coach.mono_check import mono_measurement, weakest_mono
+from .classroom import Model
+
+
+class Question(Model):
+    question: str = Field(min_length=1, max_length=500)
+    genre: str = Field(default="", max_length=60)
+    aligned: bool = False
+    local: bool = False
+    context: Literal["studio", "ear"] = "studio"
+
+
+class Observation(Model):
+    id: str
+    metric: str
+    value: float | None
+    unit: str
+    start: float
+    end: float
+
+
+class Source(Model):
+    id: str
+    author: str
+    title: str
+    url: str
+    section: str
+    note: str
+
+
+class CoachClip(Model):
+    name: str
+    wav: str
+
+
+class Advice(Model):
+    mode: str = "Tra cứu ngoại tuyến"
+    scope: str
+    summary: str
+    observations: list[Observation] = []
+    limitations: list[str] = []
+    next_action: str
+    verify: str
+    listen_window: list[float] = []
+    lesson_id: str | None = None
+    missing_inputs: list[str] = []
+    index_version: str = ""
+    model_id: str | None = None
+    sources: list[Source] = []
+    clips: list[CoachClip] = []
+
+
+def fold(text: str) -> str:
+    return unicodedata.normalize("NFD", text.lower().replace("đ", "d")).encode("ascii", "ignore").decode()
+
+
+def clarify(reason: str, need: str) -> Advice:
+    return Advice(scope="missing", summary=reason, missing_inputs=[need], next_action=need,
+                  verify="Kiểm tra lại dữ liệu trước khi kết luận.")
+
+
+def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[CoachClip]:
+    blocks = [r.samples[round(lo*r.rate):round(hi*r.rate)] for r in reports]
+    gain = .9 / max(.9, *(float(np.abs(x).max()) for x in blocks))
+    clips = []
+    for label, block, report in zip("AB", blocks, reports):
+        versions = [(label+" · Gốc", block)]
+        if mono:
+            versions.append((label+" · Mono", np.repeat(block.mean(axis=1, keepdims=True), 2, axis=1)))
+        for name, samples in versions:
+            buf = BytesIO()
+            sf.write(buf, samples*gain, report.rate, format="WAV", subtype="FLOAT")
+            clips.append(CoachClip(name=name, wav=b64encode(buf.getvalue()).decode("ascii")))
+    return clips
+
+
+def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | None) -> Advice:
+    text = fold(q.question)
+    if not a:
+        return clarify("Chưa có số đo của bài.", "Chọn WAV A và đo đoạn cần nghe.")
+    if b and not q.aligned:
+        return clarify("Chưa xác nhận cùng mốc.", "Xuất A và B từ cùng vị trí, cùng tempo, giữ khoảng lặng đầu.")
+    info = inspect_audio(a)
+    if b and abs(inspect_audio(b).seconds-info.seconds)>1e-5:
+        return clarify("Thời lượng A và B khác nhau.", "Xuất lại cùng vùng Playlist, không cắt đuôi.")
+    if duration is None and info.needs_selection:
+        return clarify("Bản dài cần chọn đoạn.", "Chọn Từ giây và Độ dài rồi bấm Đo đoạn.")
+    reports = [analyze(raw, start=start, duration=duration) for raw in (a,b) if raw]
+    r = reports[0]
+    start = r.source_start
+    length = len(r.samples)/r.rate
+    end = start+length
+    if any(abs(x.source_start-start)>1e-5 or abs(len(x.samples)/x.rate-length)>1e-5 for x in reports):
+        return clarify("Cửa sổ lệch mẫu.", "Xuất cùng sample rate và cùng mốc bắt đầu.")
+    at = re.search(r"giay\s*(\d+(?:[.,]\d+)?)",text)
+    if at and not start <= float(at[1].replace(",", ".")) < end:
+        return clarify(f"Ngoài đoạn {start:.3f}–{end:.3f} s.", "Chọn lại mốc nằm trong đoạn đã đo.")
+    if not r.peak:
+        result = clarify("Đoạn A im lặng.", "Kiểm tra mute và đường từ Insert đến Master rồi xuất lại.")
+        result.lesson_id = "signal_flow"
+        result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
+        return result
+    weakest = weakest_mono(r)
+    if re.search("mono|pha|stereo|triet", text):
+        topic = "mono"
+    elif re.search("bass|kick|808|tram", text):
+        topic = "bass"
+    elif re.search("lufs|loud|do lon|am luong", text):
+        topic = "level"
+    elif re.search("peak|clip|dinh|vo tieng|meo", text):
+        topic = "peak"
+    else:
+        topic = "mono" if weakest and (weakest["cancelled"] or weakest["mono_delta_db"] < -6) else "peak"
+    lo,hi = 0.,min(3.,length)
+    if topic == "mono":
+        if not weakest:
+            return clarify("Không có cửa sổ stereo đủ tín hiệu.", "Xuất WAV stereo có tiếng dài ít nhất 0,5 giây.")
+        lo,hi = weakest["window_s"]
+        result = Advice(scope=topic, lesson_id="stereo_width",
+            summary="Hai kênh trái và phải triệt tiêu hoàn toàn khi cộng. Bản mono A sẽ im lặng." if weakest["cancelled"]
+            else "Nghe đoạn có tỷ lệ RMS mono so với stereo thấp nhất trong các cửa sổ đã kiểm tra.",
+            next_action="Trong Mixer, xoay Stereo separation của Insert sang hết phải để thử mono rồi trả về ban đầu.",
+            limitations=["Quét cửa sổ 0,5 s đủ tín hiệu. Không xác định được plugin hay track gây ra từ bản mix."],
+            verify="So gốc và mono ở cùng hệ số phát. Tắt thử một hiệu ứng mở rộng stereo rồi xuất B.")
+    elif topic == "bass":
+        result = Advice(scope=topic,lesson_id="spectrum", summary="Tỷ lệ năng lượng trầm của cả đoạn không chứng minh bass che kick.",
+            limitations=["Phổ Welch gộp các nguồn, không tách từng nhạc cụ."],
+            next_action="Đưa kick và bass vào hai Insert riêng trong Mixer. Solo lần lượt rồi bật cả hai.",
+            verify="So cùng nhịp và mức phát, chú ý đầu kick khi thêm bass.",missing_inputs=["Stem kick và bass cùng mốc, kèm nhịp cần nghe."])
+    elif topic == "peak":
+        t = r.peak_location[0]/r.rate
+        lo = max(0.,min(t-0.5,length-1.))
+        hi = min(length,lo+1.)
+        result = Advice(scope=topic,lesson_id="gain_staging",summary=f"Đỉnh mẫu A đầu tiên ở {start+t:.3f} s.",
+            limitations=["Đỉnh mẫu không phải đỉnh nội suy và không chứng minh méo nghe được."],
+            next_action="Thử hạ mức Insert trước hiệu ứng quá tải trong Mixer.",verify="So tiếng vỡ tại mốc với bản giảm gain đã cân mức khi nghe.")
+    else:
+        result = Advice(scope=topic,lesson_id="mastering",summary="LUFS ước tính độ lớn cảm nhận. RMS mô tả mức hiệu dụng.",
+            limitations=["Đo trên đoạn đã chọn. LUFS có thể không xác định nếu quá ngắn hoặc dưới ngưỡng. Không có đích chung cho mọi bài."],
+            next_action="Kiểm tra Master trong Mixer và đối chiếu yêu cầu nơi phát hành.",verify="Cân độ lớn khi nghe và so độ rõ của giọng.")
+    for label,x in zip("AB", reports):
+        def add(key: str, name: str, value: float | None, unit: str) -> None:
+            local = topic=="mono"
+            result.observations.append(Observation(id=label+"."+key,metric=label+" · "+name,value=value,unit=unit,
+                start=start+lo if local else start,end=start+hi if local else end))
+        if topic=="mono":
+            try:
+                values = mono_measurement(x,[lo,hi])
+            except ValueError:
+                return clarify("B không đủ tín hiệu stereo tại mốc A.", "Kiểm tra bản B và căn lại mốc.")
+            add("stereo","RMS stereo",values["stereo_rms"],"FS")
+            add("mono","RMS mono",values["mono_rms"],"FS")
+        elif topic=="bass":
+            for band in list(x.bands)[:2]:
+                add(band,band,x.bands[band],"%")
+        elif topic=="peak":
+            add("peak","Đỉnh mẫu",20*log10(x.peak) if x.peak else None,"dBFS")
+        else:
+            add("level","Độ lớn tích hợp",x.lufs,"LUFS")
+            add("rms","RMS",20*log10(x.rms) if x.rms else None,"dBFS")
+    result.listen_window=[start+lo,start+hi]
+    result.clips=previews(reports,lo,hi,topic=="mono")
+    if b:
+        result.verify+=" Bạn thích bản nào? Chênh lệch kỹ thuật không quyết định chất lượng."
+    return result

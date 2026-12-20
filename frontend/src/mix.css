@@ -1,0 +1,58 @@
+.mixCoach {
+  margin: 18px 0;
+  padding: 22px 26px;
+  border: 1px solid #4a617d;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top right, #302e50, transparent 60%), #182537;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.mixCoach h2 {
+  font-size: 21px;
+  margin: 4px 0;
+}
+.mixCoach small,
+.mixCoach a,
+.mixCoach b {
+  color: #95e2e6;
+}
+.mixCoach form > label,
+.mixCoach form > label input {
+  display: block;
+  width: 100%;
+}
+.mixCoach input:not([type="checkbox"]) {
+  padding: 10px 14px;
+  margin: 6px 0;
+  background: #101b2b;
+  color: #f6f7fe;
+  border: 1px solid #536783;
+  border-radius: 9px;
+}
+.mixCoach input[type="checkbox"] {
+  width: auto;
+}
+.mixCoach details,
+.mixCoach article {
+  padding: 12px 0;
+  border-top: 1px solid #465673;
+  margin-top: 12px;
+}
+.mixCoach summary {
+  cursor: pointer;
+  color: #dfd1ff;
+  font-weight: 600;
+}
+.mixCoach p {
+  max-width: 85ch;
+  margin: 8px 0;
+}
+.mixCoach .tools {
+  margin: 10px 0;
+  align-items: center;
+}
+
+main .mixCoach h2 {max-width:none;width:auto;margin-block:6px}
+.mixCoach label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;margin-block:12px}
+.mixCoach article h3 {margin:10px 0}

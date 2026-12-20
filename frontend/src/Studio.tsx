@@ -44,7 +44,7 @@ export function Studio({ refresh }: { refresh: () => void }) {
       <Link to="/practice">← Luyện tập</Link>
       <StudioRibbon kind="studio" title="Thực hành DAW" />
       <div className="tools studioLinks">
-        <Link to="/studio/analyze">Phân tích âm thanh</Link>
+        <Link to="/studio/analyze">AI Coach · Phân tích bài của tôi</Link>
         <Link to="/studio/history">Lịch sử dự án</Link>
         <Link to="/studio/compare">Đối chiếu A/B và ABX</Link>
         <Link to="/studio/stems">Phân tích stem</Link>

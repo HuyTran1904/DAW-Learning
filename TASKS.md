@@ -532,3 +532,6 @@ pytest 825 đạt, hai cảnh báo thư viện. Lint, typecheck, build và Vites
 
 ### 3.0 PC · P1
 Trước sửa, /learn và /studio giữ 650 và 630 px (red2.log). Session lưu kết quả ABX khi CTA cần lượt mới, Hôm nay chọn signal_flow sau clap, thiếu bản đồ. Đã khôi phục cuộn theo lịch sử, focus main, kiểm tra đáp án đã lưu trước khi mở lượt, dùng nextAction và cây bài nền. Xem plan.png. Edge path.log 8/8, Vitest 13/13. today-pc giả lập đến hạn sau 3 lượt theo ưu tiên mới. Đang chạy fe.log toàn PC. Tiếp theo đo WAV cục bộ.
+
+### 3.0 PC · P2
+fe.log 51/51 PC. Tự triển khai vì thiếu ZIP. API không lưu WAV, sử dụng lại analyze, weakest_mono và mono_measurement. tests/test_mix_coach.py và nhóm liên quan 26/26, dsp.log 3/3 Edge. Ảnh v3dspmix1366.png xác nhận 4,000–4,500 s, RMS mono A bằng 0, B 0,34527 FS. Chủ đích căn mốc do người dùng xác nhận, chưa thẩm âm. Chưa nối nguồn và suy luận. Tiếp theo sổ quyền, thu thật và index riêng.

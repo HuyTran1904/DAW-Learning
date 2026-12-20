@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { MixCoach } from "./MixCoach";
 import { Link, useSearchParams } from "react-router-dom";
 import type { Analysis, Metric, Version } from "./models";
 import { request } from "./http";
@@ -80,6 +81,7 @@ export function Analyzer() {
     [length, duration] = useState(10),
     [project, name] = useState(""),
     [version, take] = useState("");
+  const [epoch,renew]=useState(0)
   const audio = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     if (!file) return;
@@ -89,6 +91,7 @@ export function Analyzer() {
   }, [file]);
   async function measure(mode: "full" | "end" | "range" | "save") {
     if (!file) return;
+    renew(n=>n+1)
     const saving = mode === "save";
     const query =
       saving && data
@@ -133,7 +136,7 @@ export function Analyzer() {
   }
   function play() {
     if (!audio.current || !data) return;
-    audio.current.currentTime = data.start;
+    window.dispatchEvent(new Event("stopcoach"));audio.current.currentTime = data.start;
     void audio.current
       .play()
       .catch(() => say("Trình duyệt không phát được định dạng này."));
@@ -153,6 +156,7 @@ export function Analyzer() {
             type="file"
             accept=".wav,.flac,.mp3"
             onChange={(e) => {
+              renew(n=>n+1);audio.current?.pause()
               const f = e.target.files?.[0];
               set(undefined);
               source("");
@@ -179,7 +183,7 @@ export function Analyzer() {
                   min={0}
                   step={0.1}
                   value={start}
-                  onChange={(e) => at(+e.target.value)}
+                  onChange={(e) => {renew(n=>n+1);audio.current?.pause();set(undefined);at(+e.target.value)}}
                 />
               </label>
               <label>
@@ -189,7 +193,7 @@ export function Analyzer() {
                   min={0.5}
                   step={0.5}
                   value={length}
-                  onChange={(e) => duration(+e.target.value)}
+                  onChange={(e) => {renew(n=>n+1);audio.current?.pause();set(undefined);duration(+e.target.value)}}
                 />
               </label>
               <button onClick={() => measure("range")}>Đo đoạn</button>
@@ -198,6 +202,7 @@ export function Analyzer() {
         )}
       </fieldset>
       <p role="status">{status}</p>
+      {!busy&&<MixCoach key={epoch} file={file} data={data} stop={()=>audio.current?.pause()} />}
       {src && (
         <audio
           ref={audio}

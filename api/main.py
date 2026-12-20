@@ -18,7 +18,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import lessons, midi, studio, analyzer, listening, backups, practice
+from . import mix_coach, lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from . import calendar
 from . import projects, starter, daily
@@ -56,7 +56,7 @@ def create_app(path: Path) -> FastAPI:
                 return error(403, "local_only")
             size = request.headers.get("content-length", "")
             limit=MAX_UPLOAD_BYTES if request.url.path in {"/api/v1/analyze","/api/v1/stems"} else 65536
-            if request.url.path=="/api/v1/pair":
+            if request.url.path in {"/api/v1/pair","/api/v1/mix-coach"}:
                 limit=2*MAX_UPLOAD_BYTES
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
@@ -215,6 +215,14 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/studio/import/project")
     def project_import(item: studio.Project) -> studio.Project:
         return item
+
+    @api.post("/mix-coach")
+    async def ask_coach(request: Request, size: int, start: float=0, duration: float | None=None) -> mix_coach.Advice:
+        raw=await request.body()
+        if not 0 <= size <= len(raw) or max(size,len(raw)-size)>MAX_UPLOAD_BYTES:
+            raise ValueError("size")
+        question=mix_coach.Question.model_validate_json(unquote(request.headers.get("x-question","")))
+        return await run_in_threadpool(mix_coach.measure,question,raw[:size],raw[size:],start,duration)
 
     @api.post("/analyze")
     async def analyze(request: Request, start: float=0, duration: float | None=None,
