@@ -159,3 +159,9 @@ Tại 910c190, chỉ mục d23b604373da, Qwen2.5:0.5b CPU. dialogueReal qua 50/5
 guidedDialog thuộc chỉ mục 98ee259ae5f1. Giữ nguyên 50 hội thoại như lần trước. 50/50 luồng có đúng ID và yêu cầu làm rõ, 90 câu có liên kết hợp lệ. 76 lượt dùng kế hoạch, 12 lượt AI gợi mở, 2 lượt ngoại tuyến và 10 lượt thiếu dữ liệu. Tách kết quả đo được khỏi đánh giá của người thật. Bộ này dùng để hồi quy qua nhiều lần chạy, không thay thế kiểm định mới.
 
 Dùng python -m tools.review_dialogues35 .local-grading/road35/guidedDialog/review .local-grading/road35/guidedReview/index.html tại thư mục gốc, chọn thư mục đầu ra mới khi chạy lại. Trang một tệp từ tools/review_dialogues35.html hiển thị hai lượt, 10 tiêu chí, cột dẫn chứng, nguồn có thể mở. Ẩn trạng thái dịch vụ, tên mô hình và kết quả kiểm thử. Không gửi phản hồi hoặc tự lưu bất kỳ nội dung nào. Phiếu JSON chỉ nạp cho đúng bộ câu trả lời. Đánh giá độc lập từng người, giữ các trường chưa rõ và bất đồng. Không tự tổng hợp điểm. Chưa nhận phản hồi của người học hay giáo viên.
+
+### Phiếu cục bộ cho chỉ mục 363a391b6cf6
+
+Chạy lại renderDialog sau chỉnh hướng dẫn WAV. 50/50 hội thoại đạt tiêu chí tự động, 90 câu có liên kết nguồn hợp lệ, 76 lượt lập bài, 12 gợi mở, 2 ngoại tuyến, 10 yêu cầu làm rõ. Qwen2.5:0.5b CPU. p95 trên 88 lượt có mô hình là 2,12 giây. Không có điểm giáo viên hoặc người học.
+
+Phiếu thật chưa điền ở .local-grading/road35/renderReview/index.html. Dữ liệu gốc ở .local-grading/road35/renderDialog/review. Mỗi lần chỉ đọc một phiếu đã điền, ví dụ `python -m tools.review_dialogues35 .local-grading/road35/renderDialog/review summary.json --sheet ratings.json` tại thư mục gốc với tên đầu ra mới và tệp đánh giá thật. Đầu ra tách từng tiêu chí thành đạt, cần sửa, chưa rõ, không áp dụng và bỏ trống. Chỉ liệt kê số thứ tự cần xem lại, không ghi nhận xét riêng vào báo cáo. Không tính điểm tổng hợp, không thay thế chuyên gia hoặc tự động xác nhận đủ điều kiện phát hành.

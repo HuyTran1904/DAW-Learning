@@ -66,3 +66,7 @@ Tại Studio → Analyzer, bật Dùng Ollama trên máy và hỏi “So sánh H
 ## Nghe thế đảo
 
 Hỏi “Hợp âm C/E và C/G khác gì?” trong Studio → Analyzer. Chọn Thế gốc, sau đó từng ký hiệu. Dừng rồi phát lại để nghe nốt trầm trước khi ba nốt phía trên cùng vang. Khi đang nghe, chuyển nút sẽ giữ vị trí đang phát. Hát lại nốt trầm rồi đối chiếu [bài thế đảo, mục 6.3.1](https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html). Thử đổi sang Dm/A hoặc B♭m/D♭. Nốt trầm ngoài hợp âm cần ngữ cảnh khác. Hỗ trợ một hoặc hai ký hiệu cùng hợp âm ba trưởng hoặc thứ, chữ cái viết hoa, dấu hóa đơn. Không đo bản thu và không chấm điểm.
+
+## Phiếu đọc thử
+
+Mở .local-grading/road35/renderReview/index.html trong Edge trên máy đã tạo phiếu. Đọc từng cặp, theo liên kết để kiểm tra nguồn khi cần. Ghi rõ lượt nào có lỗi, phần kiến thức nào cần xác minh và cách kiểm tra lại. Nút Lưu phiếu trên máy xuất JSON riêng. Mở lại bằng cùng bộ câu hỏi và phản hồi. Tránh lưu tên riêng hay thông tin cá nhân. Dữ liệu thử lưu và đọc tệp trong kiểm thử trình duyệt không được dùng làm ý kiến đánh giá.

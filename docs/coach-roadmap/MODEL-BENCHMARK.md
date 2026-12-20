@@ -66,3 +66,5 @@ Qwen2.5:0.5b trên CPU, teachLive có 12/12 phản hồi đúng định dạng t
 soundMini trên d23b604373da vẫn 59 bài được nhúng và MiniLM CPU 2 luồng. FTS, dense, hybrid, rerank, phục vụ đạt lần lượt 18, 8, 19, 17, 19 nguồn đầu trên 20 câu FL held. Dev phục vụ 20/20. Khi chạy cùng các suite, held phục vụ trung vị 51,23 ms, p95 87,16 ms và đỉnh 536,02 MiB. Giữ cấu hình mặc định.
 
 Sau 0b5f23d, guidedDialog dùng lại 50 hội thoại, Qwen2.5:0.5b CPU và phiên bản 98ee259ae5f1. 76 lượt lập bài thay vì 60 trong lần trước, 12 câu gợi mở, 2 dự phòng và 10 làm rõ. p95 trên 88 phản hồi có mô hình 2,67 giây khi chạy đồng thời nhiều chương trình kiểm thử. Không so tốc độ trực tiếp với máy rảnh. Trên guidedMini, 20 câu FL held có kết quả FTS 18, dense 8, hybrid 19, rerank 17 và phục vụ 19, p95 280,26 ms, peak 550,57 MiB, chạy song song với Qwen và hồi quy. Không đổi mặc định.
+
+Bản cuối 363a391b6cf6 · renderDialog 50/50 luồng, 88/100 lượt có đầu ra cục bộ được chấp nhận. p95 2,12 giây. renderMini FL held trên 20 câu, 18 FTS, 8 dense, 19 hybrid, 17 rerank, 19 phục vụ. p95 khi đã nạp 51,01 ms và peak 549,96 MiB. Có tải đồng thời, không coi các lần đo là so sánh hiệu năng kiểm soát.

@@ -13,12 +13,18 @@ from coach.tutor import LocalOllama
 from .conversations35 import cases
 
 
-def assess(answer: Advice, expected: str, known: dict, version: str) -> dict:
-    """Check reference identity and linkage only. Semantic review remains separate."""
+def valid_links(answer: Advice, known: dict) -> bool:
     ids = [s.id for s in answer.sources]
     linked = all(known.get(s.id) == s for s in answer.sources)
     linked &= all(bool(c.evidence) and set(c.evidence) <= set(ids)
                   for c in answer.claims if c.kind != "unknown")
+    return linked
+
+
+def assess(answer: Advice, expected: str, known: dict, version: str) -> dict:
+    """Check reference identity and linkage only. Semantic review remains separate."""
+    ids = [s.id for s in answer.sources]
+    linked = valid_links(answer, known)
     abstain = expected == "-"
     response = "clarification" if answer.scope == "missing" else "offline"
     if answer.model_id:

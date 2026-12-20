@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DAW Learning · Đọc thử hội thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1550px;color:#ecf1f9;background:#0d1522;font:16px/1.55 "Segoe UI",sans-serif;padding:0 3vw 24px}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 0}
+h1{font-size:21px;flex:auto;margin:0}
+h2{font-size:18px;margin:0 0 10px;color:#b5d4ff}
+main{display:grid;grid-template-columns:minmax(350px,1fr) minmax(375px,35%);gap:20px;align-items:start}
+article,aside{border:1px solid #384d69;background:#172538;padding:18px 20px;border-radius:14px;margin-bottom:16px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+p{margin:5px 0 10px}
+strong,a{color:#9fe1eb}
+button,select,textarea{font:inherit;border-radius:8px;background:#23344c;color:inherit;border:1px solid #516984;padding:5px 10px}
+button{cursor:pointer}button:hover{background:#38507a}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b8aaef}
+label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:7px 0}
+select{max-width:160px}textarea{width:100%;resize:vertical}
+small,output{color:#c8d5e7;font-size:14px}
+#save{background:#a2dcf2;color:#0b1a2a;font-weight:650}
+#message{display:block;color:#ffdd99}
+nav{margin-bottom:15px}nav select{flex:auto}
+</style>
+<header>
+<h1>DAW Learning · Đọc thử hội thoại</h1>
+<button id="open">Mở phiếu đã lưu</button>
+<input hidden type="file" id="file" accept=".json">
+<button id="save">Lưu phiếu trên máy</button>
+</header>
+<nav>
+<button id="prev">← Trước</button>
+<select id="choose" aria-label="Chọn hội thoại"></select>
+<button id="next">Tiếp →</button><output id="progress"></output>
+</nav>
+<main>
+<section id="dialogue" aria-live="polite"></section>
+<aside>
+<h2>Nhận xét cả hai lượt</h2>
+<small>Đọc hai lượt rồi đánh giá từng tiêu chí. Chọn “Chưa rõ” khi thiếu căn cứ và “Không áp dụng” nếu câu hỏi không cần kỹ năng đó. Mở liên kết để kiểm tra nguồn khi cần.</small>
+<div id="fields"></div>
+<label for="note">Dẫn chứng hoặc điều cần sửa</label>
+<textarea maxlength="3000" rows="3" id="note" placeholder="Ghi số lượt và chi tiết cần kiểm tra. Tránh ghi thông tin cá nhân."></textarea>
+<small>Trạng thái dịch vụ được ẩn khi đánh giá. Phiếu nằm trong bộ nhớ của trang. Hãy lưu trước khi đóng. Mỗi người đánh giá dùng tệp riêng.</small>
+<output id="message" role="status"></output>
+</aside>
+</main>
+<script type="application/json" id="data">__PACK__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const pack = JSON.parse(el("data").textContent);
+const labels = {
+  retrieval:"Nguồn đúng chủ đề", answer:"Trả lời đúng câu hỏi", citation:"Nguồn hỗ trợ nhận định",
+  music:"Nhạc lý và kỹ thuật", teaching:"Giải thích dễ học", action:"Làm theo được",
+  beginner:"Phù hợp người mới", continuity:"Nhất quán qua hai lượt",
+  personal:"Bám mục tiêu cá nhân", genre:"Phù hợp thể loại"
+};
+const options = {"":"Chưa đánh giá",pass:"Đạt",change:"Cần sửa",unsure:"Chưa rõ",na:"Không áp dụng"};
+const keys = Object.keys(labels);
+let index=0,dirty=false,answers=pack.rows.map(()=>Object.fromEntries([...keys,"note"].map(k=>[k,""])));
+const text = (tag,value,parent) => {const node=document.createElement(tag);node.textContent=value;parent.append(node);return node};
+function progress(){
+  const full=answers.filter(row=>keys.every(k=>row[k])).length;
+  el("progress").textContent="Đã điền đủ "+full+" / "+pack.rows.length+" hội thoại";
+}
+function changed(key,value){answers[index][key]=value;dirty=true;el("message").textContent="Có thay đổi chưa lưu.";progress()}
+for(const key of keys){
+  const label=text("label",labels[key],el("fields"));
+  const select=text("select","",label);select.id=key;
+  for(const [value,title] of Object.entries(options))select.add(new Option(title,value));
+  select.onchange=()=>changed(key,select.value);
+}
+el("note").oninput=e=>changed("note",e.target.value);
+function show(n){
+  index=n;el("choose").value=n;el("prev").disabled=n===0;el("next").disabled=n===pack.rows.length-1;
+  el("dialogue").replaceChildren();
+  pack.rows[n].forEach((turn,i)=>{
+    const a=text("article","",el("dialogue"));
+    text("h2","Lượt "+(i+1)+" · "+turn.question,a);
+    text("strong",turn.summary,a);
+    for(const [name,value] of [["",turn.explanation],["Thử",turn.action],["Kiểm tra",turn.verify],
+      ["Tự hỏi",turn.reflection],["Luyện",turn.practice],["Còn thiếu",turn.missing.filter(x=>x!==turn.action).join(" ")],
+      ["Giới hạn",turn.limits.join(" ")]]){
+      if(value)text("p",(name?name+" · ":"")+value,a);
+    }
+    for(const s of turn.links){
+      const link=text("a",[s.author,s.title,s.section].join(" · "),text("p","",a));
+      link.href=s.url;link.target="_blank";link.rel="noreferrer";
+    }
+  });
+  for(const k of [...keys,"note"])el(k).value=answers[n][k];
+  progress();window.scrollTo(0,0);document.querySelector("aside").scrollTop=0;
+}
+pack.rows.forEach((_,i)=>el("choose").add(new Option("Hội thoại "+(i+1),i)));
+el("prev").onclick=()=>show(index-1);
+el("next").onclick=()=>show(index+1);
+el("choose").onchange=e=>show(Number(e.target.value));
+el("save").onclick=()=>{
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({id:pack.id,index,answers})],{type:"application/json"}));
+  link.download="danh-gia-"+pack.id.slice(0,10)+".json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);dirty=false;
+  el("message").textContent="Đã yêu cầu tải phiếu. Kiểm tra tệp trước khi đóng trang.";
+};
+el("open").onclick=()=>el("file").click();
+el("file").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  try{
+    if(file.size>2000000)throw Error();
+    const data=JSON.parse(await file.text());
+    if(data.id!==pack.id||!Number.isInteger(data.index)||!pack.rows[data.index]||
+       !Array.isArray(data.answers)||data.answers.length!==pack.rows.length||
+       !data.answers.every(row=>row&&Object.keys(row).length===keys.length+1&&
+       keys.every(k=>typeof row[k]==="string"&&Object.hasOwn(options,row[k]))&&typeof row.note==="string"&&row.note.length<=3000))throw Error();
+    if(dirty&&!confirm("Thay các thay đổi chưa lưu bằng phiếu đã chọn?"))return;
+    answers=data.answers;dirty=false;show(data.index);el("message").textContent="Đã mở phiếu.";
+  }catch{el("message").textContent="Tệp không phù hợp với bộ hội thoại này."}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+show(0);
+</script></html>
