@@ -6,6 +6,7 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Fruity Delay 3 · Tempo Sync": "echo sync|tempo sync delay|delay sync|đồng bộ tiếng lặp",
     "Standing waves on strings": "sóng dừng|sóng đứng|phím 12|phím mười hai|nút sóng|chiều dài dây đàn",
     "Inharmonicity in stiff strings": "bồi âm không đều|bồi âm bị lệch|đỉnh phổ dây|sai lệch hài|inharmonic partials",
     "port · half-time": "port trong csound|trượt nốt csound|portamento csound",

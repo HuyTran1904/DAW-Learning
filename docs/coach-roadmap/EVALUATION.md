@@ -143,3 +143,7 @@ Bộ 300 câu giữ nguyên. Không dùng câu hoặc nhãn held để điều c
 | notationEval, studioLexEval | 126 | 138 | 0,8778 |
 
 studioLexEval dev 150/150, held 84% và 92%. Hit@3 đạt. Hit@1 còn thiếu ít nhất 2 câu và MRR còn thiếu 0,0222. FAIL. Câu trả lời dẫn đúng nguồn đầu 125, dẫn nguồn khác 20 và thiếu 5. Cả 145 mã có trong kho. 50/50 hội thoại, 60/60 phạm vi tự động. Không chạy LLM trong bước này.
+
+### P3 · ngữ cảnh nói tiếng Việt sau a80dc98
+
+Phát triển với câu riêng và bộ FL dev. coach/intent.py, knowledge.py, task_concepts.py và music_terms.py tách hạt, hát, lúc, lực, hi-hat và tiếng lặp bám tempo. spokenRed 5 lỗi, spokenOK 26 qua. accentRed bắt thêm lỗi mất cụm không cùng lúc, accentGreen 27 qua với tests/test_spoken_terms35.py và test_product_terms35.py. Trước sửa cụm cuối, spokenPy 1277 qua, 2 cảnh báo. spokenQA validate, audit và legacy trả 0. spokenEval dev 150/150, held 126/150 và 138/150, MRR@5 0,8778, FAIL. 125 trích dẫn đầu đúng mục tiêu, 20 khác và 5 thiếu. 50 hội thoại, 60 tình huống phạm vi và 240 câu offline qua. Không suy ra chất lượng giảng dạy từ kiểm tra ID. instrumentsPC 75/75 ở mốc a80dc98.

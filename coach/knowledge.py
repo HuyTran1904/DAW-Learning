@@ -366,7 +366,8 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
 def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
-    from .intent import parse
+    from .intent import parse, accented_non_drum
+    non_drum=accented_non_drum(query[:500])
     intent=parse(query[:500])
     if intent.clarify:
         return version,[]
@@ -377,6 +378,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
     def compatible(sid: str) -> bool:
+        if sid=="fl-velocity" and non_drum:
+            return False
         if sid.startswith("cs-"):
             return "csound" in original or not (fl or web or live or other or "supercollider" in original)
         if sid.startswith("sc-"):
@@ -438,7 +441,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             if r.get("explanation_author"):
                 # Product names and reviewed music concepts are stronger than incidental prose.
-                if not phrases_found & original:
+                if not phrases_found & original and not relation:
                     continue
                 # A general rhythm lesson cannot explain a genre-specific vocal mix.
                 if r["skill"]=="Rhythm" and tokens & {"vocal","giong"} and tokens & {"reverb","mixing","mix"}:

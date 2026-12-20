@@ -5,9 +5,12 @@ on the learner's own words only, never on expansion text or generated prose.
 """
 from functools import lru_cache
 from itertools import permutations
+import re
+import unicodedata
 
 from .music_terms import normalized
 from .chord_search import chord_topics
+from .intent import accented_non_drum
 
 _CHANGE="đổi hợp âm|thay hợp âm|chuyển hợp âm|hợp âm mới|hợp âm sau|hợp âm kế|đổi hòa âm|đổi hòa thanh|chuyển hòa âm"
 _CHORD="hợp âm|chord|hợp âm ba|bộ ba|triad"
@@ -121,10 +124,11 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Mixer Audio Routing":[("gửi|định tuyến|routing|route|send|dùng chung","insert|kênh|mixer|bus|track","reverb|vang|hiệu ứng|fx|chung|đường gửi|bus")],
     "Mixer Controls":[("mixer|insert","riêng|từng|độc lập|tách","âm lượng|mức|to nhỏ|balance|fader")],
     "Mixer · Mono vs Stereo":[(_DAW_MONO,"fl|fl studio|mixer|insert","kiểm tra|gộp|separation|nghe|nút nào")],
-    "Start knob":[("rải dây|quạt dây|guitar|đàn guitar","nốt|các âm","lệch|lần lượt|trước sau|rải"),(_CHORD,"vào lần lượt|lệch nhau|lần lượt|không cùng lúc|quạt dây|rải|quét dây|như guitar")],
+    "Start knob":[("rải dây|quạt dây|guitar|đàn guitar","nốt|các âm","lệch|lần lượt|trước sau|rải"),(_CHORD,"vào lần lượt|lệch nhau|lần lượt|không cùng lúc|không cùng thời điểm|quạt dây|rải|quét dây|như guitar")],
     "MIDI Settings · Input":[(_INSTRUMENT,"không ra âm|cắm|không nghe|không nhận|không có âm|không phát tiếng|im lặng|không phản hồi|không lên tiếng","phím|chuột|midi|fl studio")],
     "Note recording filter":[(_INSTRUMENT,"thu|record|ghi","bỏ qua|không lưu|không ghi|lọc|sự kiện|núm|không có nốt")],
-    "Graph Editor":[("channel rack|hi hat|hihat|hat|mỗi bước|step sequencer","độ lớn|độ mạnh|mạnh nhẹ|xen kẽ|to nhẹ|lực|to nhỏ|nhấn nhá|velocity|lực nhấn")],
+    "Fruity Delay 3 · Tempo Sync":[("echo|delay|tiếng lặp|tiếng vọng|tiếng dội","tốc độ|nhịp|phách|tempo|bpm","theo|bám|khớp|đồng bộ|sync|ăn với|đúng")],
+    "Graph Editor":[("channel rack|hi hat|hihat|mỗi bước|step sequencer","độ lớn|độ mạnh|mạnh nhẹ|xen kẽ|to nhẹ|lực|to nhỏ|nhấn nhá|velocity|lực nhấn")],
     "Audio Settings · Buffer Length":[("buffer|bộ đệm|đệm âm thanh|asio","trễ|độ trễ|chậm|phản hồi|rè|giật|nổ|lách tách")],
     "The release envelope":[("nhấc tay|thả phím|nhả tay|buông tay|nhả nốt|tắt nốt|nhả phím","đuôi|không ngắt|không tắt|còn kêu|còn vang|ngân|tắt|kéo dài")],
     "AudioBufferSourceNode · playbackRate":[(_WEB,_PLAY,"tăng tốc|nhanh|chậm lại|tốc độ|gấp đôi|phát chậm|cao độ")],
@@ -159,7 +163,9 @@ def definitions() -> dict[str,list[tuple[frozenset[str],...]]]:
 
 def facets(query:str) -> dict[str,tuple[str,...]]:
     """Select the most specific non-overlapping combination of short phrases per topic."""
-    words=normalized(query[:500]).split()
+    # Keep literal Vietnamese words distinct from drum names and velocity.
+    original=unicodedata.normalize("NFC",query[:500]).casefold()
+    words=normalized(re.sub(r"\blúc\b","thời điểm",original)).split()
     spans:dict[str,list[tuple[int,int]]]={}
     for start in range(len(words)):
         for end in range(start+1,min(start+6,len(words))+1):
@@ -190,4 +196,6 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
                 break
     for topic in chord_topics(query[:500]):
         found[topic]=("chord notation",)
+    if accented_non_drum(original):
+        found.pop("Graph Editor",None)
     return found
