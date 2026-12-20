@@ -21,6 +21,7 @@ class SectionLevel:
     end: float
     db: float | None
     delta: float | None
+    levels: list[float | None]
 
 
 def _level(power:float) -> float | None:
@@ -46,6 +47,7 @@ def arrangement_map(raw:bytes,markers:list[tuple[SectionName,float]]) -> tuple[l
         with sf.SoundFile(BytesIO(raw)) as wave:
             for i,(name,_) in enumerate(markers):
                 first,last=frames[i:i+2]
+                levels:list[float|None]=[]
                 cursor=first
                 total=0.
                 while cursor<last:
@@ -56,6 +58,9 @@ def arrangement_map(raw:bytes,markers:list[tuple[SectionName,float]]) -> tuple[l
                     if len(data)!=stop-cursor or not np.isfinite(data).all() or np.max(np.abs(data))>np.finfo(np.float32).max.item():
                         raise ValueError("Mẫu âm thanh không hợp lệ.")
                     value=float(np.sum(data*data))/info.channels
+                    # Retain exactly the intersection of this section and the 500 ms bin.
+                    part=_level(value/(stop-cursor))
+                    levels.append(None if part is None else round(part,2))
                     total+=value
                     energy+=value
                     cursor=stop
@@ -67,7 +72,7 @@ def arrangement_map(raw:bytes,markers:list[tuple[SectionName,float]]) -> tuple[l
                         bucket+=1
                 db=_level(total/(last-first))
                 delta=None if previous is None or db is None else round(db-previous,2)
-                sections.append(SectionLevel(name,first/rate,last/rate,None if db is None else round(db,2),delta))
+                sections.append(SectionLevel(name,first/rate,last/rate,None if db is None else round(db,2),delta,levels))
                 previous=db
     except RuntimeError as exc:
         raise ValueError("Không giải mã được WAV.") from exc

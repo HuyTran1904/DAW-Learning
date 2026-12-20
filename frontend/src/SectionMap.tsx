@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { StemActivity } from "./StemActivity";
 import type { SectionLevel } from "./models";
 
 const names: SectionLevel["name"][] = [
@@ -88,62 +89,81 @@ export function SectionMap({
   file,
   sections,
   curve,
+  rate,
   stop,
 }: {
   file: File;
   sections: SectionLevel[];
   curve: (number | null)[];
+  rate: number;
   stop?: () => void;
 }) {
   const duration = sections[sections.length - 1].end;
   const [at, move] = useState(0);
   const [status, say] = useState("");
   const audio = useRef<HTMLAudioElement | null>(null);
-  const elapsed = useRef(0);
+  const [playing, play] = useState<File | null>(null);
   const active = sections.filter((s) => s.start <= at).at(-1) ?? sections[0];
+  const release = useRef<(() => void) | null>(null);
   useEffect(() => {
-    const url = URL.createObjectURL(file);
-    const player = new Audio(url);
-    audio.current = player;
-    player.volume = 0.45;
     const halt = () => {
-      player.pause();
+      release.current?.();
+      play(null);
       say("");
     };
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") halt();
     };
-    player.ontimeupdate = () => {
-      if (!player.paused && player.currentTime >= elapsed.current) halt();
-    };
-    player.onended = halt;
     window.addEventListener("stopcoach", halt);
     window.addEventListener("keydown", escape);
     return () => {
       window.removeEventListener("stopcoach", halt);
       window.removeEventListener("keydown", escape);
+      release.current?.();
+    };
+  }, []);
+  function hear(t: number, source = file) {
+    stop?.();
+    window.dispatchEvent(new Event("stopcoach"));
+    move(t);
+    const url = URL.createObjectURL(source);
+    const player = new Audio(url);
+    player.volume = 0.45;
+    audio.current = player;
+    play(source);
+    release.current = () => {
+      release.current = null;
       audio.current = null;
-      player.ontimeupdate = null;
       player.onended = null;
+      player.ontimeupdate = null;
       player.pause();
       player.removeAttribute("src");
       player.load();
       URL.revokeObjectURL(url);
     };
-  }, [file]);
-  function hear(t: number) {
-    const player = audio.current;
-    if (!player) return;
-    stop?.();
-    window.dispatchEvent(new Event("stopcoach"));
-    move(t);
+    const end = () => {
+      if (audio.current !== player) return;
+      release.current?.();
+      play(null);
+      say("");
+    };
+    player.onended = end;
+    player.ontimeupdate = () => {
+      if (player.currentTime >= Math.min(duration, t + 2.5)) end();
+    };
     const start = Math.max(0, t - 1.5);
-    elapsed.current = Math.min(duration, t + 2.5);
     player.currentTime = start;
-    say("Đang nghe từ " + start.toFixed(3) + " s");
-    void player.play().catch((e) => {
-      if (e.name !== "AbortError" && audio.current === player)
+    say(
+      "Đang nghe từ " +
+        start.toFixed(3) +
+        " s" +
+        (source === file ? "" : " · " + source.name),
+    );
+    void player.play().catch(() => {
+      if (audio.current === player) {
+        end();
         say("Trình duyệt chưa đọc được WAV. Thử xuất PCM 16 bit.");
+      }
     });
   }
   return (
@@ -262,6 +282,16 @@ export function SectionMap({
           </button>
         ))}
       </div>
+      {rate > 0 && (
+        <StemActivity
+          sections={sections}
+          rate={rate}
+          active={active}
+          at={at}
+          hear={hear}
+          playing={playing}
+        />
+      )}
     </section>
   );
 }

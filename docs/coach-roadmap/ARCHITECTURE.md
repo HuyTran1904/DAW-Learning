@@ -31,3 +31,7 @@ API studio-review nhận danh sách markers tùy chọn cho arrangement. Khi kh�
 ## Truy xuất theo ý định học
 
 coach/task_concepts.py nhận diện các nhóm từ không chồng lấn trong câu người dùng. coach/chord_search.py giữ ký hiệu nốt gốc, chất hợp âm, đảo bass và so quan hệ quãng tương đối của chuỗi. Kết quả chỉ gợi ý các mục tra cứu đã đăng ký trong music_terms. Không tự kết luận giọng, nhạc cụ hoặc chấm điểm. coach/knowledge.py vẫn kiểm tra quyền hiện tại và phiên bản trước khi trả dẫn chứng. Từ điển chưa bao phủ toàn bộ ký pháp, câu lược chủ ngữ và giả thuyết hòa âm. Không thay đổi quyền nhúng hay huấn luyện.
+
+## Phân tích các bè theo phần
+
+Gửi tuần tự từng WAV trong cùng phiên về API nội bộ, tên tệp chỉ hiện ở máy. Kiểm tra sample rate, thời lượng và mốc theo frame. Đo từng giao giữa mốc và lưới 0,5 giây bằng tổng bình phương mẫu theo kênh, chia theo số mẫu kênh. Client so mức RMS đã làm tròn 0,01 dB với ngưỡng. Lấy tổng thời gian đạt ngưỡng của mọi bè chia thời lượng phần cho ra số bè hoạt động trung bình. Đổi ngưỡng dùng kết quả trong RAM. Không xác nhận căn chỉnh chỉ dựa trên thời lượng hoặc suy ra số nhạc cụ. Mỗi lần đổi tệp xóa kết quả và yêu cầu xác nhận lại.

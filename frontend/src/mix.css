@@ -455,3 +455,44 @@ main .studioTitle + p {
   width: 100%;
   accent-color: #ffd48e;
 }
+
+.mixCoach .stemActivity[open] {
+  max-height: none;
+  padding: 14px;
+  background: #101b2b;
+}
+.mixCoach .stemActivity > strong {
+  margin-top: 14px;
+}
+.mixCoach .stemActivity > [role="status"]:not(:empty) {
+  display: block;
+  margin-block: 8px;
+  color: #95e2e6;
+}
+.mixCoach .stemActivity > small {
+  display: block;
+  margin-block: 8px;
+}
+.mixCoach .stemTracks {
+  padding: 4px;
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  max-height: 280px;
+  overflow: auto;
+}
+.mixCoach .stemTracks button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 36%) 54px;
+  text-align: left;
+  gap: 12px;
+}
+.mixCoach .stemTracks progress {
+  width: 100%;
+  accent-color: #80deda;
+}
+.mixCoach .stemTracks span {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

@@ -83,6 +83,7 @@ class Guidance(Model):
 
 class ReviewResult(Model):
     sections: list[SectionLevel]=[]
+    section_rate: int=0
     curve: list[float|None]=[]
     criteria: list[Criterion]=[]
     findings: list[Finding]=[]
@@ -115,7 +116,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         if q.kind!="arrangement" or b:
             raise ValueError("Mốc chỉ dùng cho một bản phối.")
         sections,curve,findings=arrangement_map(a,[(m.name,m.start) for m in q.markers])
-        return ReviewResult(sections=sections,curve=curve,findings=findings,
+        return ReviewResult(section_rate=inspect_audio(a).rate,sections=sections,curve=curve,findings=findings,
             evidence=f"{len(sections)} phần theo mốc đã chọn · {sections[-1].end:.3f} s · RMS từng nửa giây.",
             limitation="Tính từ năng lượng mẫu trên các kênh. RMS không cho biết cảm nhận âm lượng hay số nhạc cụ. Muốn kiểm tra mật độ, cần stem hoặc MIDI từng bè.",
             action="Nghe qua từng mốc và đánh dấu bè nào vào hoặc rời bản phối. Thử tắt riêng bè đó rồi so hai lượt ở cùng mức.",

@@ -470,6 +470,7 @@ export function StudioReview({
                 !!result.curve?.length && (
                   <SectionMap
                     file={recording}
+                    rate={result.section_rate ?? 0}
                     sections={result.sections}
                     curve={result.curve}
                     stop={stop}

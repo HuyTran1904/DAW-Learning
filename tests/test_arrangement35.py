@@ -63,3 +63,27 @@ def test_five_minute_map_is_bounded_and_last_bin_counts_only_present_samples() -
     assert review(q,make(9.1)).curve==[-12.04]*19
     with pytest.raises(ValueError):
         review(q,make(301.))
+
+
+def test_stem_windows_are_cut_at_markers_even_when_straddling_silence() -> None:
+    result=review(Submission(kind="arrangement",markers=[{"name":"Intro","start":0.},
+                  {"name":"Verse","start":1.25},{"name":"Outro","start":4.25}]),recording())
+    assert result.section_rate==8000
+    intro,verse,outro=result.sections
+    assert intro.levels==[-18.06,-18.06,-12.04]
+    assert verse.levels==[-12.04,-12.04,-18.06,-18.06,-6.02,-6.02,None]
+    assert outro.levels==[None,None,-18.06,-18.06]
+    assert result.curve[8] is None
+
+
+def test_subsection_levels_do_not_include_other_sections() -> None:
+    f=BytesIO()
+    wave=np.zeros(16000)
+    wave[4000:6000]=.25
+    wave[6000:8000]=.5
+    sf.write(f,wave,8000,format="WAV")
+    result=review(Submission(kind="arrangement",markers=[{"name":"Verse","start":0.},
+                  {"name":"Hook","start":.75}]),f.getvalue())
+    assert result.sections[0].levels==[None,-12.04]
+    assert result.sections[1].levels==[-6.02,None,None]
+    assert result.curve[1]==round(10*np.log10((.25**2+.5**2)/2),2)

@@ -383,6 +383,7 @@ export type ReviewMetric = {
 };
 export type ReviewResult = {
   sections?: Array<SectionLevel>;
+  section_rate?: number;
   curve?: Array<number | null>;
   criteria?: Array<Criterion>;
   findings?: Array<Finding>;
@@ -420,6 +421,7 @@ export type SectionLevel = {
   end: number;
   db: number | null;
   delta: number | null;
+  levels: Array<number | null>;
 };
 export type Snapshot = {
   digest: string;
