@@ -63,12 +63,12 @@ def save(path: Path, data: object) -> None:
         temp.unlink(missing_ok=True)
 
 
-def collect(root: Path=ROOT, resume: bool=False) -> dict:
+def collect(root: Path=ROOT, resume: bool=False, *, candidates: list[dict] | None=None) -> dict:
     dest=root/"collection.json"
     log=json.loads(dest.read_text("utf8")) if dest.exists() else {}
     rules: dict[str,RobotFileParser]={}
     blocked=set()
-    for row in seeds():
+    for row in seeds() if candidates is None else candidates:
         url=row["url"]
         site=urlsplit(url).netloc
         prev=log.get(url,{})

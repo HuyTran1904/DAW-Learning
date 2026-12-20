@@ -25,7 +25,14 @@ def canonical(url: str) -> str:
 
 
 def can_embed(row: dict) -> bool:
-    return kb.permitted(row) and row.get("exercise_rights")=={"embed":True,"basis":"original exercise"}
+    return (kb.permitted(row) and bool(row.get("exercise")) and row.get("exercise_rights")=={"embed":True,"basis":"original exercise"})
+
+
+def passage(row: dict) -> str:
+    """Only the original exercise, never a source excerpt or the surrounding note."""
+    if not can_embed(row):
+        raise ValueError("exercise embedding refused")
+    return " ".join(row["exercise"][k] for k in ("question","condition","check"))
 
 
 def audit(rows: list[dict]) -> dict:
@@ -92,7 +99,7 @@ class Encoder:
         valid=[r for r in rows if can_embed(r)]
         if not valid:
             return []
-        vectors=np.asarray(self.encode([question]+[r["note"] for r in valid]),dtype=float)
+        vectors=np.asarray(self.encode([question]+[passage(r) for r in valid]),dtype=float)
         if vectors.shape!=(len(valid)+1,self.dimension) or not np.isfinite(vectors).all():
             raise ValueError("vector shape")
         norm=np.linalg.norm(vectors,axis=1,keepdims=True)

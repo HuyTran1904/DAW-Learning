@@ -84,3 +84,43 @@ mt-jazzchordbasics	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordBasics.h
 mt-howtowritejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToWriteJazzChords.html	How to Write Jazz Chords	How to Write Jazz Chords
 mt-howtoanalyzejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToAnalyzeJazzChords.html	How to Analyze Jazz Chords	How to Analyze Jazz Chords
 mt-jazzchordvoicings	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordVoicings.html	Jazz Chord Voicings	Jazz Chord Voicings
+fl-delay3	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm	Tempo Sync	delay theo nhịp Fruity Delay 3
+fl-verb2	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm	Diffusion	mật độ phản xạ Fruity Reeverb 2
+fl-chorus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Chorus.htm	Depth	độ sâu chorus Fruity Chorus
+fl-flanger	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flanger.htm	Feedback	hồi tiếp flanger Fruity Flanger
+fl-phaser	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Phaser.htm	Stages	tầng phaser Fruity Phaser
+fl-flangus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flangus.htm	Spread	flangus spread Fruity Flangus
+fl-convolver	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Convolver.htm	Impulse	đáp ứng xung Fruity Convolver
+fl-love	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Love%20Philter.htm	Pattern	đồng bộ love philter Fruity Love Philter
+fl-filter	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm	Cutoff	tần số cắt Fruity Filter
+fl-blood	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Blood%20Overdrive.htm	PreAmp	blood overdrive Fruity Blood Overdrive
+fl-fastdist	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Fast%20Dist.htm	Threshold	fast dist Fruity Fast Dist
+fl-waveshaper	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20WaveShaper.htm	Oversample	chống aliasing Fruity WaveShaper
+fl-crusher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Squeeze.htm	Squarize	giảm bit Fruity Squeeze
+fl-clipper	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Soft%20Clipper.htm	Threshold	soft clipping Fruity Soft Clipper
+fl-comp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Compressor.htm	Attack	thời gian attack compressor Fruity Compressor
+fl-maximus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Maximus.htm	Saturation	saturation maximus Maximus
+fl-peak	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Peak%20Controller.htm	Decay	peak controller decay Fruity Peak Controller
+fl-send	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Send.htm	Send	đích gửi tín hiệu Fruity Send
+fl-transient	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Transient%20Processor.htm	Attack	transient processor Transient Processor
+fl-pitcher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Speed	tốc độ sửa giọng Pitcher
+fl-newtone	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Variation	giữ rung giọng Newtone
+fl-vocodex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Vocodex.htm	Carrier	sóng mang vocoder Vocodex
+fl-vocode	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Vocoder.htm	Bands	số dải vocoder Fruity Vocoder
+fl-slicex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Slicex.htm	Regions	vùng cắt slicex Slicex
+fl-slicer	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm	Slice	đưa loop lên piano roll Fruity Slicer
+fl-gross	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm	Time	gross beat time Gross Beat
+fl-wavecandy	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Wave%20Candy.htm	Vectorscope	đọc vectorscope Wave Candy
+fl-tuner	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Tuner.htm	Pitch	so dây bằng tuner Tuner
+fl-stereo	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Stereo%20Enhancer.htm	Phase	độ lệch pha stereo Fruity Stereo Enhancer
+fl-3x	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/3x%20Osc.htm	Detune	detune stereo 3x Osc
+fl-sytrus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sytrus.htm	Operator	tổng hợp fm Sytrus
+fl-keys	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FL%20Keys.htm	Hardness	độ cứng piano FL Keys
+fl-dx	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm	Modulation	cao độ modulator Fruity DX10
+fl-drum	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Drumaxx.htm	Membrane	màng trống mô hình Drumaxx
+fl-patcher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Patcher.htm	Map	đường sự kiện patcher Patcher
+fl-midiout	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MIDI%20Out.htm	Port	cổng midi out MIDI Out
+fl-kepler	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Kepler.htm	Chorus	chorus noise Kepler
+fl-flex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FLEX.htm	Macros	macro flex FLEX
+fl-granulizer	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Granulizer.htm	Grain	khoảng cách hạt Fruity Granulizer
+fl-notebook	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20NoteBook%202.htm	Page	nhật ký phối khí Fruity NoteBook 2

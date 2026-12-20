@@ -1,0 +1,41 @@
+split	id	query
+dev	fl-delay3	Làm sao để tiếng echo bám vào tốc độ đang thay đổi trong project?
+dev	fl-verb2	Tôi muốn đuôi phòng mịn hơn mà không kéo dài thêm trong Reeverb 2.
+dev	fl-chorus	Nút nào làm các bản sao của tiếng đàn chao mạnh hơn trong Fruity Chorus?
+dev	fl-convolver	Mình có IR phòng thu, dùng plugin nào thử lên tiếng rap?
+dev	fl-filter	Cho âm pad bớt sáng bằng bộ lọc thông thấp ra sao?
+dev	fl-clipper	Mình muốn bo phần đỉnh cú kick, dùng Soft Clipper thế nào?
+dev	fl-comp	Khi dùng Fruity Compressor thì làm sao đừng làm bẹt đầu snare?
+dev	fl-peak	Bass bị nhấn xuống theo kick, cho nó hồi từ từ bằng Peak Controller làm sao?
+dev	fl-pitcher	Tôi dùng Pitcher, nên thử gì để đoạn chuyển nốt nghe tự nhiên?
+dev	fl-vocodex	Chữ qua Vocodex khó nghe, có nên đổi tiếng mang?
+dev	fl-slicer	Làm sao chuyển các lát trong Fruity Slicer thành nốt?
+dev	fl-wavecandy	Kiểm tra tương quan hai kênh trên Wave Candy như thế nào?
+dev	fl-3x	Trong 3x Osc có cách làm trái phải lệch cao độ một chút không?
+dev	fl-keys	Muốn màu đàn FL Keys bớt sáng mà không vẽ lại nốt.
+dev	fl-patcher	Mình nối dây âm thanh trong Patcher rồi mà đàn vẫn không nhận phím.
+dev	fl-midiout	MIDI Out cần trùng gì với cổng nhận của VST?
+dev	fl-flex	Các nút macro trong FLEX luôn có tác dụng như nhau à?
+dev	fl-granulizer	Khoảng cách hạt lúc phát liên quan gì đến tốc độ?
+dev	fl-flanger	Fruity Flanger rít như còi khi vặn Feed vì sao?
+dev	fl-newtone	Chữa vocal trong Newtone xong mất vibrato thì thử gì?
+held	fl-phaser	Thay số tầng trong Fruity Phaser thì nên nghe cái gì?
+held	fl-flangus	Làm sao cho nhiều tiếng quét của Flangus bớt đồng bộ?
+held	fl-love	Chạy Love Philter giữa bài, làm sao để đường bao bắt đúng phách?
+held	fl-blood	Vặn trước hay sau mạch Blood Overdrive để đổi màu tiếng bass?
+held	fl-fastdist	Ngưỡng của Fast Dist có đổi độ méo không?
+held	fl-waveshaper	WaveShaper tạo tiếng rít lạ trên quãng cao, có cách nào giảm aliasing?
+held	fl-crusher	Muốn giảm số bit cho tiếng chuông nghe vụn trong Fruity Squeeze.
+held	fl-maximus	Tôi muốn thêm saturation ở dải mid trong Maximus.
+held	fl-send	Vì sao insert reverb không hiện trong Send to của Fruity Send?
+held	fl-transient	Mình muốn tiếng tom ngắn hơn nhưng vẫn giữ phần gõ, dùng Transient Processor thế nào?
+held	fl-vocode	Số băng tần của Fruity Vocoder có liên quan tới độ rõ lời?
+held	fl-slicex	Tôi chỉ muốn nhấn phím gọi một tiếng trống trong Slicex.
+held	fl-gross	Làm sao chuyển qua kiểu lặp thời gian khác trong Gross Beat?
+held	fl-tuner	Có thể dùng Tuner để tập tự nhận ra dây guitar bị cao hay thấp không?
+held	fl-stereo	Sau khi mở rộng bằng Stereo Enhancer thì mất tiếng bè trên một loa, kiểm tra gì?
+held	fl-sytrus	Có thể làm tiếng Sytrus sáng hơn bằng cách điều biến tần số không?
+held	fl-dx	Muốn đổi tốc độ của bộ điều biến trong DX10.
+held	fl-drum	Drumaxx mô phỏng bộ phận nào của trống để đổi màu âm?
+held	fl-kepler	Có cách nào tắt nhiễu điệp khúc của Kepler lúc không có nốt?
+held	fl-notebook	Ghi chú quyết định phối khí ngay bên trong dự án FL bằng công cụ nào?

@@ -26,7 +26,8 @@ def test_rights_shape_and_fusion():
         calls.append(texts)
         return [[1.,0.] for _ in texts]
     model=Encoder("test-only","a"*64,"MIT",2,encode)
-    assert model.rank("query",kb.catalog())==[] and calls==[]
+    legacy=[r for r in kb.catalog() if not r.get("explanation_author")]
+    assert len(legacy)>=113 and model.rank("query",legacy)==[] and calls==[]
     row=dict(kb.catalog()[-1],exercise_rights={"embed":True,"basis":"original exercise"})
     assert model.rank("query",[row])[0]["id"]==row["id"]
     assert fuse([row],[row],{row["id"]})[0]["rrf"]==pytest.approx(2/61)

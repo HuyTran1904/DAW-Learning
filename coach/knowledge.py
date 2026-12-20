@@ -16,6 +16,7 @@ from .intent import fold
 from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
+STUDIO=Path(__file__).with_name('studio_exercises.json')
 DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
 SCHEMA="coach-fts-6"
 ALIASES={"scales":"scale","automate":"automation","hop am":"chord","ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
@@ -63,7 +64,7 @@ def permitted(row: dict) -> bool:
 
 def catalog() -> list[dict]:
     from .collect import CAT
-    signature=tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in (CAT,NOTES,old.CATALOG))
+    signature=tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in (CAT,NOTES,STUDIO,old.CATALOG))
     return [r for r in _catalog(signature) if permitted(r)]
 
 
@@ -74,7 +75,7 @@ def _catalog(signature: tuple) -> list[dict]:
         rows=[json.loads(d) for d, in db.execute("SELECT doc FROM grade_sources")]
     approved={s["id"]:s for s in seeds()}
     seen=set()
-    for r in json.loads(NOTES.read_text("utf8")):
+    for r in json.loads(NOTES.read_text("utf8"))+json.loads(STUDIO.read_text("utf8")):
         seed=approved[r["id"]]
         if not permitted(r):
             continue
@@ -237,7 +238,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
-            if r.get("exercise"):
+            if r.get("explanation_author"):
+                # Product names and reviewed music concepts are stronger than incidental prose.
+                if not phrases_found:
+                    continue
+            elif r.get("exercise"):
                 if not phrases_found and not concepts&{"not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
                     continue
                 specific=terms(r["exercise"]["question"])-STOP

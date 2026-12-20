@@ -70,11 +70,11 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         r.missing_inputs=["Để đo cần có MIDI, BPM, phách đầu và kiểu swing mong muốn."]
     if r.topic in GLOSSARY:
         r.explanation=GLOSSARY[r.topic][("new","basic","deep").index(q.level)]
-    elif q.level!="new":
+    elif not r.explanation and q.level!="new":
         r.explanation="Đối chiếu với cùng một đoạn, giữ nguyên các biến khác." if q.level=="basic" else "Ghi lại thiết lập ban đầu và so hai lượt theo thứ tự đảo ngược để kiểm tra thiên lệch."
     if not r.reflection:
         r.reflection="Bạn nghe thấy điều gì thay đổi khi quay về bản gốc?"
-    r.practice="Thử trong 5 phút trên bản sao. Đổi một yếu tố, nghe lại rồi hoàn tác. Ngày mai kiểm tra bằng đoạn khác."
+    r.practice=r.practice or "Thử trong 5 phút trên bản sao. Đổi một yếu tố, nghe lại rồi hoàn tác. Ngày mai kiểm tra bằng đoạn khác."
     ids=[s.id for s in r.sources]
     r.claims=[Claim(kind="observed" if r.observations else "procedure" if intent.kind in {"procedure","device"} else "creative_option",
                     text=r.summary,scope=r.scope,evidence=[o.id for o in r.observations] or ids),

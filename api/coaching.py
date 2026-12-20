@@ -131,7 +131,11 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             result.next_action=primary["note"]
             result.limitations=["Bài thử dựa trên tài liệu, chưa phải kết luận về bản thu."]
             if exercise:=primary.get("exercise"):
-                result.verify=exercise["pitfall"]+" So lại sau khi trả về bản đầu."
+                result.verify=exercise["check"]+" Lỗi dễ gặp · "+exercise["pitfall"]
+                result.practice=exercise["condition"]
+                if primary.get("beginner"):
+                    result.explanation=primary["technical" if q.level=="deep" else "beginner"]
+                    result.next_action=exercise["condition"]
                 result.limitations=[exercise["exception"]]
             elif intent.skill=="automation":
                 result.next_action="Nhấp phải núm điều khiển gốc của FL Studio → Create automation clip. "+primary["note"]
