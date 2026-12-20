@@ -7,6 +7,9 @@ from pydantic import Field
 
 from coach.audio import analyze,inspect_audio,MAX_UPLOAD_BYTES
 from coach.genre_checks import listening_checks
+from coach.groove_review import Strike, _pair
+from coach.midi_reference import melody, midi_voices
+from coach.musical_analysis import pitch_contour, score_intervals
 from coach.stems import summarize,timed_checks
 from coach.studio_review import grid,contrast,voicings
 from .classroom import Model
@@ -14,7 +17,7 @@ from .mix_coach import CoachClip,previews
 
 
 class Submission(Model):
-    kind: Literal["groove","voicing","lowend","vocal","arrangement"]
+    kind: Literal["groove","reference","melody","voicing","lowend","vocal","arrangement"]
     genre: str=Field(default="",max_length=60)
     lane: int=Field(default=36,ge=0,le=127)
     division: int=Field(default=2,ge=1,le=4)
@@ -46,15 +49,71 @@ class ReviewResult(Model):
     clips:list[CoachClip]=[]
     window:list[float]=[]
     chords:list[str]=[]
+    tuning:list[float | None]=[]
 
 
 def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
     if not a or max(len(a),len(b))>MAX_UPLOAD_BYTES:
         raise ValueError("Kích thước không hợp lệ.")
-    prompts=list(listening_checks("pocket" if q.kind=="groove" else q.kind,[q.genre]).values())
+    prompts=list(listening_checks("pocket" if q.kind in {"groove","reference"} else q.kind,[q.genre]).values())
     listen=" ".join(prompts[:2]) or "Nghe lại bản gốc rồi bản thử. Bạn muốn giữ thay đổi nào?"
     if q.kind in {"voicing","groove"} and len(a)>512*1024:
         raise ValueError("MIDI tối đa 512 KiB.")
+    if q.kind in {"reference","melody"} and (not q.aligned or not b or len(b)>512*1024):
+        raise ValueError("Cần mẫu MIDI cùng mốc.")
+    if q.kind=="reference":
+        played,goals=[grid(raw,q.lane,1,0,0) for raw in (a,b)]
+        if max(len(played),len(goals))>1024:
+            raise ValueError("Tách đoạn ngắn hơn.")
+        def strikes(rows: list) -> list[Strike]:
+            return [Strike(r.lane,r.time,r.velocity,r.bar,i) for i,r in enumerate(rows)]
+        pairs=_pair(strikes(goals),strikes(played),.120)
+        missed=sum(p.played is None for p in pairs)
+        extra=sum(p.goal is None for p in pairs)
+        hits=[]
+        unmatched=[]
+        for p in pairs:
+            if p.goal is None or p.played is None:
+                item=p.goal or p.played
+                unmatched.append(f"{p.status} · {item.time:.3f} s")
+                continue
+            hit=played[p.played.step]
+            hits.append(StrikeReading(**asdict(replace(hit,goal=p.goal.time,delta=p.ms))))
+        return ReviewResult(evidence=f"{len(hits)}/{len(goals)} đích ghép được · {missed} thiếu · {extra} thừa.",
+            hits=hits,chords=unmatched,listen=listen,
+            limitation="Ghép một lần mỗi nốt cùng lane trong ±120 ms theo tempo từng tệp. Ô và phách là lưới gần nhất của bản chơi. Ngoài ngưỡng có thể bị tính thành thiếu và thừa.",
+            action="Trong Piano Roll, nghe tiếng click ở thời điểm đích rồi so nốt chơi. Trước khi dịch nốt hãy kiểm tra mốc xuất.")
+    if q.kind=="melody":
+        voices=midi_voices(b)
+        info=inspect_audio(a)
+        if len(voices)!=1 or info.channels!=1 or info.seconds>30:
+            raise ValueError("Cần bè đơn âm một kênh tối đa 30 giây.")
+        notes=melody(next(iter(voices.values())))
+        if len(notes)>512 or notes[-1][1]>info.seconds+.001:
+            raise ValueError("Kiểm tra vùng tham chiếu.")
+        report=analyze(a)
+        frames=pitch_contour(report)
+        scores=score_intervals(frames,notes)
+        values=[]
+        lines=[]
+        for row in scores:
+            lo,hi=row["start_s"],row["end_s"]
+            pitches=[r["f0_hz"] for r in frames if lo+.032<=r["time_s"]<hi-.032]
+            stable=(len(pitches)>=max(3,(hi-lo)/.064) and
+                    np.ptp(1200*np.log2(pitches))<80)
+            value=row["median_cents"] if stable else None
+            values.append(value)
+            label="Chưa đủ dữ liệu" if value is None else f"{value:+.1f} cent"
+            lines.append(f"{lo:.3f}–{hi:.3f} s · MIDI {row['midi']} · {label}")
+        measured=[i for i,v in enumerate(values) if v is not None]
+        first=max(measured,key=lambda i:abs(values[i])) if measured else 0
+        lo,hi,_=notes[first]
+        hi=min(info.seconds,hi)
+        return ReviewResult(evidence=f"Ước lượng được {len(measured)}/{len(notes)} nốt · 100 cent là một bán cung.",
+            tuning=values,chords=lines,listen=listen,window=[lo,hi] if measured else [],
+            clips=previews([report],lo,hi,False) if measured else [],
+            limitation="Chỉ dùng giọng đơn khô. So trung vị khung hữu thanh với MIDI. Có thể nhầm quãng tám. Bỏ qua vùng ít khung hoặc dao động mạnh. Luyến có thể có chủ ý.",
+            action="Nghe riêng nốt ngân, hát lại với âm đích trên phím rồi so trước khi chỉnh cao độ.")
     if q.kind=="groove":
         rows=grid(a,q.lane,q.division,q.swing,q.delay,q.origin)
         unique={}

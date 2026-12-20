@@ -172,7 +172,7 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
     elif topic == "bass":
         result = Advice(scope=topic,lesson_id="spectrum", summary="Tỷ lệ năng lượng trầm của cả đoạn không chứng minh bass che kick.",
             limitations=["Phổ Welch gộp các nguồn, không tách từng nhạc cụ."],
-            next_action="Đưa kick và bass vào hai Insert riêng trong Mixer. Solo lần lượt rồi bật cả hai.",
+            next_action="Đưa hai stem (bè riêng) kick và bass vào hai Insert trong Mixer. Solo lần lượt rồi bật cả hai.",
             verify="So cùng nhịp và mức phát, chú ý đầu kick khi thêm bass.",missing_inputs=["Stem kick và bass cùng mốc, kèm nhịp cần nghe."])
     elif topic == "peak":
         t = r.peak_location[0]/r.rate

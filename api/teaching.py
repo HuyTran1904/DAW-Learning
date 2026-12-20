@@ -37,7 +37,8 @@ def resolve(q: Question) -> Question:
     if again:
         if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
             a,b=q.marker
-            return q.model_copy(update={"question":f"{q.previous} tu {a:.9f} den {b:.9f} giay"})
+            metric="LUFS" if q.previous=="level" else q.previous
+            return q.model_copy(update={"question":f"{metric} tu {a:.9f} den {b:.9f} giay"})
         if q.previous in FOLLOW and not text.startswith(("doan do","ban truoc")):
             return q.model_copy(update={"question":FOLLOW[q.previous]})
     return q

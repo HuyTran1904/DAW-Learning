@@ -92,3 +92,28 @@ def test_clips(kind,genre):
     assert len(waves[0])==round((b-a)*16000)
     if kind!="arrangement":
         np.testing.assert_allclose(waves[2],waves[0]+waves[1],atol=1e-6)
+
+
+def test_reference_assignment():
+    pytest.importorskip("fastapi")
+    from api.review import review,Submission
+    r=review(Submission(kind="reference",aligned=True),midi([24,48,960]),midi([0,480,960]))
+    assert [h.delta for h in r.hits]==[25,0]
+    assert "1 th" in r.evidence and len(r.chords)==2
+
+
+@pytest.mark.parametrize("cents",[-100,-50,0,30,80,110])
+def test_reference_pitch(cents):
+    pytest.importorskip("fastapi")
+    from api.review import review,Submission
+    song=mido.MidiFile(ticks_per_beat=480)
+    track=song.add_track()
+    track.append(mido.Message("note_on",note=69,velocity=80))
+    track.append(mido.Message("note_off",note=69,time=960))
+    ref=BytesIO()
+    song.save(file=ref)
+    tone=.15*np.sin(2*np.pi*440*(2**(cents/1200))*np.arange(16000)/16000)
+    r=review(Submission(kind="melody",aligned=True),render(tone),ref.getvalue())
+    assert r.tuning[0]==pytest.approx(cents,abs=3)
+    assert r.clips
+    assert review(Submission(kind="melody",aligned=True),render(tone*0),ref.getvalue()).tuning==[None]

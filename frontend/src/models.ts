@@ -356,6 +356,7 @@ export type ReviewResult = {
   clips?: Array<CoachClip>;
   window?: Array<number>;
   chords?: Array<string>;
+  tuning?: Array<number | null>;
 };
 export type Room = {
   draft: State;

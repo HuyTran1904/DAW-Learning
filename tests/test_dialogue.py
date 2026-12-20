@@ -23,6 +23,8 @@ def test_chain(tmp_path: Path):
 def test_marker_followup(tmp_path: Path):
     q=Question(question="đoạn đó thì sao?",previous="mono",marker=[1.,1.5])
     assert c.coach(q,wav(),root=tmp_path).listen_window==[1,1.5]
+    level=Question(question="đoạn đó",previous="level",marker=[1.,1.5])
+    assert c.coach(level,wav(),root=tmp_path).scope=="level"
     assert not c.coach(q,root=tmp_path).observations
     assert not c.coach(Question(question="đoạn đó"),wav(),root=tmp_path).clips
     assert len({c.coach(Question(question="mono tại 1s",level=l),wav(),root=tmp_path).explanation

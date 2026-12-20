@@ -63,6 +63,8 @@ def create_app(path: Path) -> FastAPI:
                     item=review.Submission.model_validate_json(unquote(request.headers.get("x-review","")))
                 except ValueError:
                     return error(422,"invalid")
+                if item.kind=="reference":
+                    limit=1024*1024
                 if item.kind in {"groove","voicing"}:
                     limit=512*1024
             if request.url.path=="/api/v1/recover":
@@ -227,7 +229,7 @@ def create_app(path: Path) -> FastAPI:
     async def studio_review(request: Request, size: int) -> review.ReviewResult:
         settings=review.Submission.model_validate_json(unquote(request.headers.get("x-review","")))
         raw=await request.body()
-        if not 0<size<=len(raw) or ((size<len(raw))!=(settings.kind in {"lowend","vocal"})):
+        if not 0<size<=len(raw) or ((size<len(raw))!=(settings.kind in {"lowend","vocal","reference","melody"})):
             raise ValueError("size")
         return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
 

@@ -3,6 +3,8 @@ import type { ReviewResult, StrikeReading } from "./models";
 import { CoachPlayer } from "./CoachPlayer";
 
 const kinds = {
+  reference: "So hai MIDI",
+  melody: "Giọng đơn và MIDI",
   groove: "Nhịp MIDI",
   voicing: "Bè MIDI",
   lowend: "Kick và bass",
@@ -25,8 +27,9 @@ export function StudioReview({
   const [busy, wait] = useState(false);
   const pending = useRef<AbortController | null>(null);
   const synth = useRef<AudioContext | null>(null);
-  const pair = kind === "lowend" || kind === "vocal";
-  const midi = kind === "groove" || kind === "voicing";
+  const refPair = kind === "reference" || kind === "melody";
+  const pair = kind === "lowend" || kind === "vocal" || refPair;
+  const midi = kind === "reference" || kind === "groove" || kind === "voicing";
   function clear() {
     pending.current?.abort();
     pending.current = null;
@@ -125,9 +128,11 @@ export function StudioReview({
         say(
           controller.signal.aborted
             ? "Quá thời gian. Thử đoạn ngắn hơn."
-            : midi
-              ? "Kiểm tra lane và MIDI loại 0 hoặc 1, tối đa 512 KiB."
-              : "Kiểm tra thời lượng, mốc và hai vùng. Stem cần cùng độ dài, số kênh và tần số lấy mẫu.",
+            : refPair
+              ? "Kiểm tra hai tệp cùng mốc, mẫu MIDI và số kênh."
+              : midi
+                ? "Kiểm tra lane và MIDI loại 0 hoặc 1, tối đa 512 KiB."
+                : "Kiểm tra thời lượng, mốc và hai vùng. Stem cần cùng độ dài, số kênh và tần số lấy mẫu.",
         );
     } finally {
       clearTimeout(timer);
@@ -163,7 +168,10 @@ export function StudioReview({
             key={kind}
             onChange={(e) => {
               clear();
-              if (e.target instanceof HTMLInputElement && e.target.type === "file") {
+              if (
+                e.target instanceof HTMLInputElement &&
+                e.target.type === "file"
+              ) {
                 const check =
                   e.currentTarget.querySelector<HTMLInputElement>(
                     "[name=aligned]",
@@ -177,21 +185,27 @@ export function StudioReview({
             }}
           >
             <p>
-              {midi
-                ? "Dùng MIDI nhiều ô nhịp từ File → Export → MIDI file. Giữ tempo và nhịp trong tệp."
-                : pair
-                  ? "Xuất từng bè từ cùng vùng Playlist, giữ cả khoảng trống đầu."
-                  : "Chọn hai vùng không chồng nhau trong cùng tệp WAV."}
+              {kind === "melody"
+                ? "Giọng khô, không có nhạc đệm, WAV một kênh tối đa 30 giây. MIDI một bè cùng mốc."
+                : kind === "reference"
+                  ? "Đưa bài chơi và mẫu đích MIDI cùng mốc, cùng số nốt của lane."
+                  : midi
+                    ? "Dùng MIDI nhiều ô nhịp từ File → Export → MIDI file. Giữ tempo và nhịp trong tệp."
+                    : pair
+                      ? "Xuất từng bè từ cùng vùng Playlist, giữ cả khoảng trống đầu."
+                      : "Chọn hai vùng không chồng nhau trong cùng tệp WAV."}
             </p>
             <div className="tools">
               <label>
                 {midi
                   ? "Bài MIDI"
-                  : pair
-                    ? kind === "vocal"
-                      ? "Stem lead"
-                      : "Stem kick"
-                    : "Bản phối WAV"}
+                  : kind === "melody"
+                    ? "Giọng đơn WAV"
+                    : pair
+                      ? kind === "vocal"
+                        ? "Stem lead"
+                        : "Stem kick"
+                      : "Bản phối WAV"}
                 <input
                   name="a"
                   type="file"
@@ -202,14 +216,38 @@ export function StudioReview({
               {pair && (
                 <>
                   <label>
-                    {kind === "vocal" ? "Stem backing" : "Stem bass"}
-                    <input name="b" type="file" required accept=".wav" />
+                    {refPair
+                      ? "Mẫu MIDI đích"
+                      : kind === "vocal"
+                        ? "Stem backing"
+                        : "Stem bass"}
+                    <input
+                      name="b"
+                      type="file"
+                      required
+                      accept={refPair ? ".mid,.midi" : ".wav"}
+                    />
                   </label>
                   <label>
                     <input type="checkbox" name="aligned" required />
-                    Hai stem cùng mốc xuất
+                    {refPair
+                      ? "Hai tệp cùng mốc xuất"
+                      : "Hai stem cùng mốc xuất"}
                   </label>
                 </>
+              )}
+              {kind === "reference" && (
+                <label>
+                  Lane MIDI
+                  <input
+                    type="number"
+                    name="lane"
+                    min={0}
+                    max={127}
+                    required
+                    defaultValue={36}
+                  />
+                </label>
               )}
               {kind === "groove" && (
                 <>
@@ -253,7 +291,7 @@ export function StudioReview({
                   </label>
                 </>
               )}
-              {kind !== "voicing" && (
+              {!refPair && kind !== "voicing" && (
                 <label>
                   {midi ? "Phách đầu" : pair ? "Từ giây" : "Đầu verse (s)"}
                   <input
@@ -280,7 +318,7 @@ export function StudioReview({
                   />
                 </label>
               )}
-              {!midi && (
+              {!refPair && !midi && (
                 <label>
                   Độ dài vùng (s)
                   <input
