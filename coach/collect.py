@@ -4,6 +4,8 @@ import hashlib
 import json
 import re
 import time
+import subprocess
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -64,7 +66,7 @@ def collect(root: Path=ROOT, resume: bool=False) -> dict:
         url=row["url"]
         site=urlsplit(url).netloc
         prev=log.get(url,{})
-        if resume and prev.get("checksum"):
+        if resume and prev.get("checksum") and prev.get("locator"):
             continue
         if site in blocked:
             continue
@@ -85,7 +87,7 @@ def collect(root: Path=ROOT, resume: bool=False) -> dict:
                 raise ValueError("unavailable")
             visible=re.sub(r"\s+"," ",re.sub("<[^>]*>"," ",raw))
             state.update(checksum=digest,status="metadata",locator=row["locator"].lower() in visible.lower(),
-                         changed=prev.get("checksum",digest)!=digest)
+                         changed=prev.get("checksum",digest)!=digest or (prev.get("changed",False) and prev.get("checksum")==digest))
         except (requests.RequestException, ValueError) as exc:
             state.update(status="excluded",reason=type(exc).__name__ if isinstance(exc,requests.RequestException) else str(exc))
             if site not in rules or str(exc).startswith("rate limit"):
@@ -103,14 +105,45 @@ def quarantine(path: Path) -> list[dict]:
     if path.suffix==".csv":
         with path.open(encoding="utf-8-sig") as f:
             rows=list(csv.DictReader(f))
+    elif path.suffix in {".xml",".rss",".atom"}:
+        raw=path.read_bytes()
+        if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper() or b"\0" in raw:
+            raise ValueError("entities")
+        tree=ET.fromstring(raw)
+        rows=[]
+        for node in tree.findall(".//{*}item")+tree.findall(".//{*}entry"):
+            link=node.find("{*}link")
+            if link is not None:
+                rows.append({"url":link.get("href") or link.text,"title":node.findtext("{*}title")})
+    elif path.suffix==".json":
+        rows=json.loads(path.read_text("utf8"))
+        if isinstance(rows,dict):
+            rows=rows["items"]
+    elif path.suffix==".pdf":
+        # Only inspect the specified page of an explicitly licensed local copy.
+        meta=json.loads(path.with_suffix(".rights.json").read_text("utf8"))
+        if meta.get("allow_read") is not True or not meta.get("license") or not meta.get("locator"):
+            raise ValueError("PDF rights")
+        page=str(int(meta["page"]))
+        if int(page)<1:
+            raise ValueError("page")
+        result=subprocess.run(["pdftotext","-f",page,"-l",page,"-enc","UTF-8",str(path.resolve()),"-"],
+                              check=True,timeout=8,capture_output=True)
+        rows=[{**meta,"locator_found":meta["locator"] in result.stdout.decode("utf8")}]
     elif path.suffix==".jsonl":
         rows=[json.loads(line) for line in path.read_text("utf8").splitlines()]
     else:
         raise ValueError("format")
+    if not isinstance(rows,list) or len(rows)>2000:
+        raise ValueError("row count")
     output=[]
     for r in rows:
         if not isinstance(r,dict) or not isinstance(r.get("url"),str):
             raise ValueError("metadata")
+        if urlsplit(r["url"]).scheme!="https":
+            raise ValueError("HTTPS required")
+        if r.get("timestamp") and not re.fullmatch(r"\d+:[0-5]\d:[0-5]\d",r["timestamp"]):
+            raise ValueError("timestamp")
         if any(item["url"]==r["url"] and item.get("locator")==r.get("locator") or
                r.get("note") and SequenceMatcher(None,item.get("note","")[:500],r["note"][:500]).ratio()>.94 for item in output):
             continue

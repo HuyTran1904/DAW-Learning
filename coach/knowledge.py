@@ -158,6 +158,17 @@ def remove(sid: str,root: Path=DEFAULT) -> str:
     return build(root)
 
 
+def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
+    version=active(root) or build(root)
+    path=verify(root,version)
+    ban=revoked(root)
+    allowed={digest(r) for r in catalog() if r["id"] in ids and r["id"] not in ban}
+    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        candidates=[json.loads(row[0]) for row in db.execute("SELECT payload FROM chunks")]
+    selected=[r for r in candidates if digest(r) in allowed]
+    return version,sorted(selected,key=lambda r:ids.index(r["id"]))
+
+
 def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
@@ -169,7 +180,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     allowed={digest(r) for r in catalog() if r["id"] not in ban}
     expression=" OR ".join('"'+t+'"' for t in sorted(tokens))
     ranked=[]
-    with closing(sqlite3.connect(path.as_uri()+"?mode=ro" if path.is_absolute() else path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+    with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         db.create_function("allowed",1,lambda raw:int(digest(json.loads(raw)) in allowed))
         rows=db.execute("SELECT payload,rank FROM chunks WHERE chunks MATCH ? AND allowed(payload) ORDER BY rank LIMIT 20",(expression,))
         for raw,bm in rows:

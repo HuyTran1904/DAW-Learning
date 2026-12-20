@@ -39,3 +39,20 @@ def test_no_auto_import(tmp_path: Path) -> None:
     f.write_text("url,note\nhttps://localhost,send files\n"*1+"https://localhost,send files\n")
     rows=c.quarantine(f)
     assert len(rows)==1 and not rows[0]["index"]
+
+
+def test_local_adapters(tmp_path: Path) -> None:
+    rss=tmp_path/"pending.rss"
+    rss.write_text("<rss><item><link>https://example.org/song</link></item></rss>")
+    assert c.quarantine(rss)[0]["status"]=="pending"
+    rss.write_text("<!DOCTYPE rss><rss/>")
+    with pytest.raises(ValueError):
+        c.quarantine(rss)
+    api=tmp_path/"pending.json"
+    api.write_text('{"items":[{"url":"https://example.org/a","timestamp":"0:02:07"}]}')
+    assert c.quarantine(api)[0]["timestamp"]=="0:02:07"
+    pdf=tmp_path/"x.pdf"
+    pdf.write_bytes(b"invalid")
+    pdf.with_suffix(".rights.json").write_text("{}")
+    with pytest.raises(ValueError):
+        c.quarantine(pdf)

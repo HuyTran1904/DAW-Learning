@@ -544,3 +544,6 @@ Index FTS5 c1bf13de4fb3 (56 mục, không embedding). tests/test_knowledge.py c�
 
 ### 3.0 PC · P5
 API mix-coach nhận câu hỏi và WAV cục bộ, không lưu câu hỏi hoặc RAW. Bộ sinh giới hạn câu hướng dẫn theo ghi chú và ID đã duyệt, ghép câu hỏi nghe lại, không sinh số đo. 7 test coaching. GPU hết 90 s ở MIDI, tự dùng offline. CPU thực 9,05 s và 3,94 s cho MIDI và kick (cpu.log). Đổi sang CPU. Ảnh source.png cho thấy chữ dọc, đã sửa và đo lại chiều cao, xem coach.png. grounded.log 11/12 do Playwright xử lý hai lần lệnh hủy, cancel.log 2/2. ai.log 12/12 gồm hai phiên trọn vẹn. Chỉnh xếp hạng dựa trên validation, index 4b50dd7dd722. validation 40/40 top1 và 10/10 ngoài phạm vi. Tiếp theo đo tập test đóng băng.
+
+### 3.0 PC · P6 · khóa lượt đánh giá bổ sung
+Bộ test đầu có 40/40 nguồn đầu và 40 lượt model thật. Ví dụ LUFS cũng liệt kê nguồn phụ về cấu trúc Pop. Do đã sửa cách hiển thị trích dẫn, chuyển bộ này thành hồi quy và chỉ giữ nguồn cần cho chỉ dẫn. Thêm adapter nhập cục bộ PDF có quyền, RSS và JSON. 22/22 test lõi đạt. Khóa 60 câu mới trong coach_holdout.json SHA256 Windows 425214af824fced32bce3925e7cbf0b01e7333d0ca54388504f0db7b7d77a5ff. Câu mới vẫn dùng chung lĩnh vực và nguồn, chưa có chuyên gia độc lập. Chạy python -m tools.coach_eval --split holdout và thêm --local để so sánh.

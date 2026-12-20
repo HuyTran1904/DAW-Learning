@@ -107,6 +107,8 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
     at = re.search(r"giay\s*(\d+(?:[.,]\d+)?)",text)
     if at and not start <= float(at[1].replace(",", ".")) < end:
         return clarify(f"Ngoài đoạn {start:.3f}–{end:.3f} s.", "Chọn lại mốc nằm trong đoạn đã đo.")
+    if at and not re.search("mono|bass|peak|dinh|lufs|kick",text):
+        return clarify("Mốc nằm trong đoạn nhưng chưa rõ đặc điểm cần đo.", "Chọn một đoạn quanh mốc và nêu vấn đề như mono hoặc đỉnh mẫu.")
     if not r.peak:
         result = clarify("Đoạn A im lặng.", "Kiểm tra mute và đường từ Insert đến Master rồi xuất lại.")
         result.lesson_id = "signal_flow"

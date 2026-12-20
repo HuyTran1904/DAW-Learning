@@ -61,6 +61,10 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         return clarify("Không chấm điểm tùy ý.","Cần bản thu, mục tiêu và tiêu chí nghe.")
     elif re.search(r"\b(ban b|file b)\b",text) and not (b and q.aligned):
         return clarify("Chưa có bản B đã căn.","Chọn Đo lại bản B và xác nhận cùng mốc.")
+    elif not a and re.search(r"che|mask",text) and re.search("kick|808|bass",text):
+        result=Advice(scope="bass",lesson_id="spectrum",summary="Không thể xác nhận che lấp từ bản mix.",
+            next_action="Solo kick và bass trên hai Insert rồi bật cả hai.",verify="So cùng vị trí và mức phát.",
+            missing_inputs=["Cần stem kick và bass xuất cùng mốc."])
     elif not a and re.search(r"giay\s*\d|bai toi|tep nay|file nay|ban mix nay|ban phoi cua toi|den dinh",text):
         return clarify("Chưa có số đo.","Chọn bản A và đoạn muốn kiểm tra.")
     elif a and (re.search(r"mono|bass|kick|808|tram|lufs|loud|do lon|peak|clip|dinh|meo|giay\s*\d|stereo|sua gi|bai toi|ban b|file b|am luong|triet",text)):
@@ -72,17 +76,17 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     try:
         if result.scope in LINKS:
             # Exact retrieval for verified DSP actions. Never fall back to an unrelated citation.
-            version=kb.active(root) or kb.build(root)
-            kb.verify(root,version)
             ids=LINKS[result.scope]
-            candidates=[r for r in kb.catalog() if r["id"] in ids and r["id"] not in kb.revoked(root)]
-            candidates.sort(key=lambda r:ids.index(r["id"]))
+            version,candidates=kb.lookup(ids,root)
             if not candidates or candidates[0]["id"]!=ids[0]:
                 candidates=[]
         else:
             version,candidates=kb.search(q.question,root,q.genre)
         if not candidates:
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
+        if result.scope=="knowledge":
+            # Only the primary note informs this instruction. Do not cite neighbours.
+            candidates=candidates[:1]
         result.index_version=version
         primary=candidates[0]
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]
@@ -109,7 +113,9 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
                 result.model_id=MODEL
             except (OSError,HTTPException,ValueError,KeyError,TypeError):
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")
-        if version!=kb.active(root) or any(r["id"] in kb.revoked(root) for r in candidates[:2]):
+        ban=kb.revoked(root)
+        current={source(r).id:source(r) for r in kb.catalog() if r["id"] not in ban}
+        if version!=kb.active(root) or any(current.get(s.id)!=s for s in result.sources):
             return clarify("Nguồn đã thay đổi.","Hãy hỏi lại để kiểm tra bản mới.")
         return result
     except (OSError,ValueError,sqlite3.Error,KeyError):
