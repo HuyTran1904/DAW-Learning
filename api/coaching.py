@@ -85,7 +85,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
     elif BLOCK.search(text+" "+fold(q.genre)):
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
     elif intent.clarify:
-        return clarify(intent.clarify, "Ghi rõ một khoảng giây từ đầu tệp.")
+        return clarify(intent.clarify, "Nêu thao tác cần học hoặc chọn WAV A và một mốc nghe.")
     elif "chấm" in q.question.lower() or re.search(r"cham diem|diem vocal|\d+/10",text):
         return clarify("Không chấm điểm tùy ý.","Cần bản thu, mục tiêu và tiêu chí nghe.")
     elif re.search(r"\b(ban b|file b)\b",text) and not (b and q.aligned):

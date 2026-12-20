@@ -34,6 +34,10 @@ def parse(text: str) -> Intent:
         return bool(re.search(r"\b(?:"+expr+r")\b",q))
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:
         return Intent(text,skill,kind,source)
+    if has("quantize|quantise|quantizer") and not has("ableton|swing|groove"):
+        return lesson("quantize","fl-quant")
+    if has("peq2|peq 2|fruity parametric eq 2"):
+        return lesson("eq","fl-peq2")
     if not has("fruity balance") and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
     if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc"):
@@ -76,6 +80,8 @@ def parse(text: str) -> Intent:
         if has(expr):
             kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
             return Intent(text,key,kind,time=points)
+    if not points and has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|van de|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua"):
+        return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")
     return Intent(text,"","measure" if points else "knowledge",time=points)
 
 
