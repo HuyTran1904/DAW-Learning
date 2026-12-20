@@ -46,6 +46,61 @@ def expand_music(text: str) -> str:
     def has(pattern: str) -> bool:
         return re.search(r"\b(?:"+pattern+r")\b",q) is not None
     hints=[]
+    # Bilingual vocabulary. Expand concepts, not individual evaluation questions.
+    glossary=(
+        ("cham sau|cham o ben phai","chấm dôi dotted note"),
+        ("noi (?:cung|hai not)|giu qua vach nhip","dấu nối tied notes"),
+        ("bo ba moc|ba moc don|tam lien","liên ba triplet"),
+        ("interval|ten quang|xac dinh quang|tinh chat quang","độ rộng quãng intervals"),
+        ("hop am treo","sus"),
+        ("nhip thay|toc do doi hop am","harmonic rhythm"),
+        ("nhom at|nhom chu|predominant","chức năng hòa âm"),
+        ("am tua","appoggiatura"),
+        ("hai am hang xom","thêu kép"),
+        ("tri hoan di len","retardation"),
+        ("bien the|bien doi giai dieu","melodic alteration"),
+        ("phrase","ranh giới câu"),
+        ("nam sau bon","I V vi IV"),
+        ("duong noi|duong gui|kenh nhan","routing"),
+        ("quay lai dung o|danh dau doan","playlist marker"),
+        ("stem[s]?|tung insert","stem"),
+        ("xuat|render","export"),
+        ("rai hop am|huong quet cac not","strum"),
+        ("mau trong tiep|mau trong moi","pattern"),
+        ("cau truc ca khuc|bo cuc ca khuc","song forms"),
+        ("be hat|be phu|be rieng","backing vocal"),
+        ("tiet tau loi|nhip loi","vocal rhythm contrast"),
+        ("hau am","reverb"),
+        ("trinh duyet|browser","web audio"),
+        ("nguong nen","compressor threshold"),
+        ("dang song","waveform"),
+        ("tich chap","convolution"),
+        ("da pha|doi tan so lay mau","resample poly"),
+        ("hann","hanning window"),
+        ("hop length","librosa"),
+    )
+    for pattern,hint in glossary:
+        if has(pattern):
+            hints.append(hint)
+    if has("hop am|diatonic") and has("giong thu|dieu thu|la thu|gam thu"):
+        hints.append("hợp âm trong gam thứ diatonic minor")
+    if has("not chin|them extension") and has("hop am|maj7") and not has("voicing|the rong"):
+        hints.append("bậc chín")
+    if has("bass") and has("giu|ngan") and has("nhieu hop am|doi hop am"):
+        hints.append("pedal point")
+    if has("buoc nhay") and has("giai lien bac"):
+        hints.append("appoggiatura")
+    if has("chuan bi") and has("dominant|am at"):
+        hints.append("chức năng hòa âm")
+    if has("bass") and has("trap") and has("chay|duong|viet|bassline"):
+        hints.append("bassline")
+    if has("gain") and has("fader|ve|tu dong"):
+        hints.append("fruity balance automation")
+    if has("giong|vocal|hat") and has("rnb|r&b") and has("trong|backbeat"):
+        hints.append("backbeat")
+    if has("chong nhau|chung diem|cung diem") and has("ranh gioi|cau nhac"):
+        hints.append("elision")
+
     if has("nhay|nhay quang") and has("buoc|lien bac"):
         if has("nhay vao|nhay toi|nhay len|nhay xuong") and has("phach manh|nhan manh"):
             hints.append("nốt tựa appoggiatura")
@@ -252,6 +307,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if intent.source:
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
+    original=phrases(query)
     query=expand_music(query[:500])
     tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
@@ -284,7 +340,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 if not phrases_found:
                     continue
             elif r.get("exercise"):
-                if not phrases_found and not concepts&{"not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
+                if not phrases_found and not concepts&{"interval","phrase","melodic","not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
                     continue
                 specific=terms(r["exercise"]["question"])-STOP
                 meta=terms(r["section"])|specific
@@ -297,6 +353,19 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             if not phrases_found and not matches-{"trung","hoa","keo","dai","luu","dien","tinh","nhan","chon","vung","dan","ban","ten","trang","bo","choi","dem","tin","sang","thi","roi","van","di","noi","the","y","diem"}:
                 continue
             score=2*len(matches)+len(bonus-matches)-0.15*bm
+            # An exact multi-word term should outweigh generic overlapping words.
+            if phrases_found:
+                score+=max(len(p.split()) for p in phrases_found)
+            if r["id"].startswith("web-") and fold(r["title"]) in original:
+                score+=24
+            if r["id"].startswith("web-") and "web audio" in concepts:
+                score+=6
+            if r["id"].startswith("fl-") and "strum" in matches:
+                score+=10
+            if "export" in matches and "stem" in matches:
+                score+=10
+            if "backing" in matches and "vocal" in matches:
+                score+=6
             score+=sum(6+len(term.split()) for term in phrases_found)
             if phrases_found and phrases_found<={"do truong","la thu","ba not","bac hai"}:
                 score-=5

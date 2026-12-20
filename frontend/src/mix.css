@@ -326,3 +326,54 @@ main .teacherDesk .askDesk > .tools {
 main .studioTitle + p {
   max-width: 100%;
 }
+
+/* Keep the ask field reachable on a desktop with text zoom. */
+@media (max-height: 660px) and (min-width: 880px) {
+  main .studioTitle {
+    display: inline;
+    margin-left: 16px;
+    font-size: 19px;
+  }
+  main .studioTitle + p {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  main .dropAudio {
+    padding: 4px 12px;
+  }
+  main .dropAudio > label:first-child {
+    margin: 0;
+    gap: 8px;
+  }
+  main .dropAudio input[type="file"] {
+    max-width: 300px;
+    margin: 0;
+    padding: 3px;
+  }
+  .teacherDesk {
+    padding: 10px 16px;
+    margin-top: 8px;
+  }
+  .teacherDesk > small {
+    display: none;
+  }
+  .teacherDesk > .tools {
+    margin-block: 4px;
+  }
+  .teacherDesk > .tools select {
+    padding: 5px;
+  }
+  .teacherDesk > .tools label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .teacherDesk .sessionActions {
+    right: 16px;
+    top: 6px;
+  }
+  .teacherDesk .sessionActions button {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}

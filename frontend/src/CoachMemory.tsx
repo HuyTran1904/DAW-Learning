@@ -1,5 +1,10 @@
 import { useState } from "react";
-export type Attempt = { skill: string; date: number; repeat: boolean };
+export type Attempt = {
+  skill: string;
+  title?: string;
+  date: number;
+  repeat: boolean;
+};
 export type Prefs = {
   attempts: Attempt[];
   longTerm: string;
@@ -51,13 +56,15 @@ function read(raw: string, key: string): Prefs {
       !a ||
       typeof a.skill !== "string" ||
       !/^[a-z0-9-]{1,48}$/.test(a.skill) ||
+      (a.title !== undefined &&
+        (typeof a.title !== "string" || a.title.length > 64)) ||
       typeof a.repeat !== "boolean" ||
       !Number.isSafeInteger(a.date) ||
       a.date < 0 ||
       a.date > 8640000000000000 - 604800000
     )
       throw Error();
-    return { skill: a.skill, date: a.date, repeat: a.repeat };
+    return { skill: a.skill, title: a.title, date: a.date, repeat: a.repeat };
   });
   return {
     ...base,
@@ -105,7 +112,8 @@ export function CoachMemory({
           <p>
             Đặt tên hồ sơ và dự án trước khi chọn mục tiêu. Dữ liệu trong trình
             duyệt này có thể được đọc bởi người dùng chung máy. Không lưu âm
-            thanh hay hội thoại.
+            thanh hay hội thoại. Khi lưu, lịch ôn chỉ giữ chủ đề, ngày và kết
+            quả tự đánh giá.
           </p>
           <div className="tools">
             <label>

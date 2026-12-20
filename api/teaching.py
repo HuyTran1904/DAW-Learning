@@ -45,11 +45,12 @@ def followup(q: Question) -> str:
     ):
         if re.search(r"\b(?:"+expr+r")\b",text):
             # Don't mistake an explicit switch of subject for a reference.
-            if kind=="reason" and not re.fullmatch(
-                    r"(?:(?:thay oi|nhung|the|vay|tai sao|vi sao|ly do|lai|the|vay|nhu|do|nay|la|gi|a|ha|thay|em|no|co|duoc|khong|nguyen nhan|dieu)\b[ ,?!.]*)+",text):
-                return ""
+            if kind=="reason":
+                generic=set("thay oi nhung the vay tai sao vi ly do lai nhu nay la gi a ha em no co duoc khong nguyen nhan dieu".split())
+                if set(re.findall("[a-z]+",text))-generic:
+                    return ""
             intent=parse(q.question)
-            if intent.source or intent.skill or re.search(r"\b(?:hop am|gam|giai dieu|fruity|compressor|reverb|delay|eq|synth)\b",text):
+            if intent.source or intent.skill or re.search(r"\b(?:hop am|gam|giai dieu|fruity|compressor|reverb|delay|eq|synth|tiet tau|be rieng|quang|hook|swing|motif|mo tip|mix|ky hieu|trong bai)\b",text):
                 return ""
             return kind
     return ""

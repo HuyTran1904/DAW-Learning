@@ -43,6 +43,12 @@ test(
     await click("Tự đánh giá sau khi luyện");
     await click("Cần tập lại");
     await expect(coach).toContainText("Lịch ôn · 1");
+    await input.fill("Em thường mắc lỗi nào nhất?");
+    await click("Hỏi Coach");
+    await expect(coach).toContainText("Chưa đủ lần tự đánh giá");
+    await input.fill("Ngày mai em nên học gì?");
+    await click("Hỏi Coach");
+    await expect(coach).toContainText("hãy ôn Fruity Delay 3");
     await click("Cuộc trò chuyện mới");
     await expect(coach).not.toContainText("Lịch sử phiên");
     await click("Tập trung");

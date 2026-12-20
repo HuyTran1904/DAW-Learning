@@ -35,3 +35,12 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - Không migration thư viện học. Tùy chọn Coach dùng localStorage v1 riêng theo hồ sơ và dự án. Bấm Quên phiên này để ngắt ngữ cảnh. Bản sao JSON có phiên bản, cho phép khôi phục thủ công. Xóa theo từng dự án. Người dùng chung trình duyệt không được cách ly bằng tài khoản.
 - Ollama mặc định tắt. Bỏ dấu chọn để chỉ dùng quy tắc và FTS. Chưa bật vector, không có model embedding đã xác minh hoặc quyền embed cho danh mục hiện tại. Phần nộp bài chuyên sâu nằm sau mục mở rộng, chưa có cờ phát hành độc lập.
 - Muốn quay lại phiên bản trước, giữ nguyên thư mục hiện hành. Tạo worktree mới với SHA cần thử và cấu hình DB thử riêng, chạy quy trình cài đặt, build của SHA đó. Dùng bản sao thư viện hợp lệ nếu cần. Không đưa index mới về bản cũ. Chỉ rollback index bằng công cụ quản trị trên bản sao nếu manifest hợp lệ. Kiểm lại nguồn bị thu hồi.
+
+
+## Sau 2553db1
+
+- f1c9b81 sửa 3.3.1 trên PC.
+- 8f74d9a thêm bài FL Studio và bộ kiểm tra chuyên đề.
+- 58409af bổ sung truy xuất thử nghiệm và lập bài qua Ollama.
+- 9ccf2f3 bổ sung hội thoại, hồ sơ, lưới MIDI và bộ 300 câu.
+- Trạng thái 3.4 đến 3.5 còn trong quá trình phát triển. Chưa phát hành, chưa bật dense mặc định và chưa merge main.

@@ -28,3 +28,8 @@ Tệp checkpoint riêng `.local-grading/road33/collect/collection.json` có 89 U
 [Ma trận kiểm kê](inventory.json) phân nhóm theo kỹ năng, nhãn, trình độ, ngôn ngữ nguồn và bằng chứng. Dấu hỏi là metadata thiếu. 16 host chưa phải 16 nhà xuất bản độc lập. 30 ghi chú kế thừa chưa có trường nhà xuất bản riêng. Bộ 51 bài mới có 6 nhịp, 34 hòa âm và 11 bố cục theo nhãn chính nội bộ, cùng một đơn vị xuất bản. Các bài học lý thuyết dùng ví dụ Việt do dự án viết, không gắn thể loại tùy tiện. Khoảng cách tới mục tiêu nếu chỉ đếm 51 bài có đủ trường là 449 bài, còn phải thẩm định chất lượng. Các nhóm còn thiếu gồm thu âm, xử lý vocal, mix, ba thị trường châu Á và phân tích ca khúc có credit.
 
 Không đổi quyền của nguồn sang cho phép embedding. Hiện can_embed chỉ kiểm tra quyền riêng của bài tập tự viết, không có bản nào được cấp. Adapter CPU ở coach/review.py là mã thử nghiệm tách khỏi tìm kiếm lúc học. Kiểm tra model thật, quyền tương ứng và đánh giá trên cùng snapshot là điều kiện còn thiếu trước khi đưa hybrid vào luồng chính. Chưa có công cụ tự xử lý mọi nghĩa vụ xóa bản lưu hoặc phân xử xung đột nguồn.
+
+
+## Bổ sung sau 3.3
+
+Xem [phạm vi dữ liệu](DATA-COVERAGE.md) và [kiểm thử MiniLM](MODEL-BENCHMARK.md). Chỉ kích hoạt xếp hạng thử nghiệm có chủ ý. Sau khi cập nhật mã và nguồn, chạy python -m tools.coach_kb build trên kho đích. Bản thử dùng DAW_KB riêng. Cần mở rộng nguồn ngoài Image-Line và Puget Sound, nhất là sản xuất giọng, bố cục và thực hành theo phong cách.

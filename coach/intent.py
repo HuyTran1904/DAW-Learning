@@ -50,7 +50,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("eq","fl-peq2")
     if not has("fruity balance") and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
-    if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc"):
+    if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if has("midi|controller|ban phim|keyboard"):
         if has("tre|latency|delay|buffer"):
@@ -69,9 +69,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         for expr,key in [("bo chon","deselect"),("keo dai|do dai","length"),("to den|chon vung|chon not","select")]:
             if has(expr):
                 return lesson(key,"fl-edit")
-    if has("hi[ -]?hat|hat") and "hát" not in text.lower() and has("groove|r&b|rnb|velocity"):
+    if has("hi[ -]?hat|hat") and not re.search(r"\bhát\b",text.lower()) and has("groove|r&b|rnb|velocity"):
         return lesson("hat","fl-velocity","creative")
-    if has("cham|lech nhip|metronome|sai nhip|dung bpm") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+    if has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
         return lesson("vocal","pop-bvs","clarify")

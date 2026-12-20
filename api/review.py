@@ -79,17 +79,24 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         extra=sum(p.goal is None for p in pairs)
         hits=[]
         unmatched=[]
+        accents=[]
         for p in pairs:
             if p.goal is None or p.played is None:
                 item=p.goal or p.played
                 unmatched.append(f"{p.status} · {item.time:.3f} s")
                 continue
             hit=played[p.played.step]
+            accents.append((hit.velocity-p.goal.velocity,hit.time,p.goal.velocity,hit.velocity))
             hits.append(StrikeReading(**asdict(replace(hit,goal=p.goal.time,delta=p.ms))))
-        return ReviewResult(evidence=f"{len(hits)}/{len(goals)} đích ghép được · {missed} thiếu · {extra} thừa.",
+        velocity=""
+        if accents:
+            diff,when,target,actual=max(accents,key=lambda a:abs(a[0]))
+            velocity=(f" Chênh lệch velocity lớn nhất theo trị tuyệt đối tại {when:.3f} s"
+                      f" · chơi {actual}, đích {target}, lệch {diff:+d}.")
+        return ReviewResult(evidence=f"{len(hits)}/{len(goals)} đích ghép được · {missed} thiếu · {extra} thừa."+velocity,
             hits=hits,chords=unmatched,listen=listen,
-            limitation="Ghép một lần mỗi nốt cùng lane trong ±120 ms theo tempo từng tệp. Ô và phách là lưới gần nhất của bản chơi. Ngoài ngưỡng có thể bị tính thành thiếu và thừa.",
-            action="Trong Piano Roll, nghe tiếng click ở thời điểm đích rồi so nốt chơi. Trước khi dịch nốt hãy kiểm tra mốc xuất.")
+            limitation="Ghép một lần mỗi nốt cùng lane trong ±120 ms theo tempo từng tệp. Ô và phách là lưới gần nhất của bản chơi. Ngoài ngưỡng có thể bị tính thành thiếu và thừa. Velocity là lực nhấn MIDI, độ lớn nghe được còn tùy nhạc cụ.",
+            action="Trong Piano Roll, nghe tiếng click ở thời điểm đích rồi so nốt chơi. Trước khi dịch nốt hãy kiểm tra mốc xuất. Thử riêng lực nhấn của mẫu trên bản sao với cùng bộ tiếng, rồi nghe lại trước khi quyết định giữ thay đổi.")
     if q.kind=="melody":
         voices=midi_voices(b)
         info=inspect_audio(a)

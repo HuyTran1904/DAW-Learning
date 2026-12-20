@@ -88,9 +88,51 @@ export function MixCoach({
       pending.current?.abort();
     };
   }, []);
+  function recall() {
+    const q = question
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replaceAll("đ", "d");
+    if (
+      ear ||
+      /\d|\b(midi|tap tin|mono|tep|stereo|bass|lufs|peak|thu am|vocal|beat|dap an)\b/.test(
+        q,
+      )
+    )
+      return false;
+    const repeated =
+      /\b(loi|sai|mac|yeu)\b/.test(q) &&
+      /\b(nhieu nhat|thuong|lap lai|hay|nhieu lan)\b/.test(q);
+    const next =
+      /\b(ngay mai|tiep theo|hom sau)\b/.test(q) &&
+      /\b(luyen|hoc|on)\b/.test(q);
+    if (!repeated && !(next && stats.length)) return false;
+    const frequent = stats
+      .filter((s) => s.repeat >= 2)
+      .sort((a, b) => b.repeat - a.repeat);
+    const summary = repeated
+      ? frequent.length
+        ? "Bạn đã chọn cần tập lại nhiều nhất ở " +
+          frequent
+            .filter((s) => s.repeat === frequent[0].repeat)
+            .map((s) => s.label + " (" + s.repeat + "/" + s.count + " lần)")
+            .join(", ") +
+          ". Đây là tự đánh giá. Hãy thử lại trên một đoạn khác."
+        : "Chưa đủ lần tự đánh giá để nhận ra lỗi lặp lại. Hãy luyện cùng kỹ năng ở buổi khác rồi ghi lại kết quả."
+      : "Theo lịch tự đánh giá, hãy ôn " +
+        stats[0].label +
+        " vào " +
+        new Date(stats[0].due).toLocaleDateString("vi-VN") +
+        ". Thử một đoạn mới rồi so với mục tiêu ban đầu.";
+    say(summary);
+    setTurns((t) => [...t.slice(-11), { question, summary }]);
+    return true;
+  }
   async function submit(b?: File) {
     if (busy) return;
     reset();
+    if (!b && recall()) return;
     const abort = new AbortController();
     pending.current = abort;
     wait(true);
@@ -193,10 +235,15 @@ export function MixCoach({
     setRated(true);
     setPrefs((p) => ({
       ...p,
-      attempts: [{ skill, date: Date.now(), repeat }, ...p.attempts].slice(
-        0,
-        32,
-      ),
+      attempts: [
+        {
+          skill,
+          title: answer?.sources?.[0]?.title.slice(0, 64),
+          date: Date.now(),
+          repeat,
+        },
+        ...p.attempts,
+      ].slice(0, 32),
     }));
   }
   const stats = Array.from(new Set(prefs.attempts.map((a) => a.skill)))
@@ -204,6 +251,7 @@ export function MixCoach({
       const items = prefs.attempts.filter((a) => a.skill === name);
       return {
         name,
+        label: items[0].title || name,
         count: items.length,
         repeat: items.filter((a) => a.repeat).length,
         due: items[0].date + 86400000 * (items[0].repeat ? 1 : 3),
@@ -440,7 +488,7 @@ export function MixCoach({
               </p>
               {stats.map((s) => (
                 <p key={s.name}>
-                  {s.name} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
+                  {s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
                   {new Date(s.due).toLocaleDateString("vi-VN")}
                 </p>
               ))}

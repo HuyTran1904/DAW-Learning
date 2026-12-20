@@ -58,3 +58,26 @@ npm.cmd --prefix frontend run test:e2e:pc -- --workers=1
 ```
 
 **Người nghe · NOT_RUN.** Gói đã tạo ở `.local-grading/road33/listen`, 4 đoạn tự viết cho mỗi nhóm R&B, Trap, Pop. Mỗi cặp A/B chỉ đổi cực tính kênh phải tại 4–4,5 giây. Gợi ý 1 và 2 đảo thứ tự hai mức diễn giải, không so sánh hai model. Giữ riêng organizer-only.json. Mỗi người nghe một mình, nghe ở mức dễ chịu, so gốc với mono rồi đánh dấu từng tiêu chí trong phiếu riêng. Có thể ghi đạt, không đạt, chưa rõ và mô tả lỗi. Giữ nguyên hai phiếu khi có bất đồng. Ba buổi tự động Edge không thay thế hai người nghe.
+
+
+## Đánh giá nội bộ 3.5
+
+Bộ knowledge35.tsv có 100 ID độc nhất, ba câu mới theo mỗi ID, 150 dev và 150 held tách theo ID. Đối chiếu không trùng câu sau chuẩn hóa với development, locked và fresh của 3.3. Cùng dự án soạn dữ liệu và câu hỏi nên không thể thay cho thẩm định bên ngoài. Câu hỏi có thể có nguồn khác phù hợp nhưng quy tắc chấm dùng một ID định trước.
+
+| Tập | Hit@1 | Hit@3 | MRR@5 | Nguồn đầu được dẫn |
+| --- | ---: | ---: | ---: | ---: |
+| dev trước mở rộng thuật ngữ | 104/150 | 113/150 | .7228 | 101/150 |
+| dev sau sửa | 146/150 | 149/150 | .9833 | 146/150 |
+| held sau khi khóa | 106/150 | 118/150 | .7444 | 105/150 |
+
+FAIL ở cả ba chỉ tiêu trên held. Không đổi nhãn, không dùng tập này để chỉnh trong lát này. So sánh 3.3 fresh từ 42/60 lên 58/60 chỉ là kiểm thử phát triển. Kết quả 50/50 trong c50 kiểm tra hai lượt, nguồn đầu, không tự phát sinh số đo và cách xử lý thiếu đầu vào. Thiếu thang điểm sư phạm độc lập. Bộ scope35 ban đầu 28/30 ngoài phạm vi và 27/30 thiếu dữ liệu. Sau sửa đạt 30/30 từng nhóm, được coi là hồi quy. Chưa chứng minh mọi trường hợp từ chối đúng về nội dung.
+
+Dùng thư mục output mới cho mỗi lần chạy, các lệnh không ghi đè báo cáo đã tồn tại.
+
+```powershell
+$env:DAW_KB="$PWD/.local-grading/road35/recheck/index"
+.venv/Scripts/python -m tools.knowledge35 --split held --output .local-grading/road35/recheck/held.json
+.venv/Scripts/python -m tools.conversations35 --output .local-grading/road35/recheck/dialogues.json
+.venv/Scripts/python -m tools.eval_scope35 --output .local-grading/road35/recheck/scope.json
+.venv/Scripts/python -m pytest -q tests/test_submission35.py
+```
