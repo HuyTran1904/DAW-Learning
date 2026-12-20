@@ -92,3 +92,16 @@ Chạy tools.check_retrieval35 với đường dẫn tới báo cáo held và --
 ## Sau b1795ea
 
 sectionEval dùng nguyên bộ đóng băng. Dev 150/150. Held vẫn 119/150, 131/150, MRR .8311. sectionPy 1184 ca qua, hai cảnh báo. sectionPC 8 ca qua, ảnh và kiểm tra sáu kích thước ở sectionPreview. Đã bổ sung các thuật ngữ theo bảng mục lục còn thiếu, không chỉnh theo nhãn held. Xem tests/test_recall_sections35.py.
+
+## P9 · Đánh giá nguồn sau đợt 170 bài
+
+verifiedEval, mã chỉ mục 24fce1c69c5e260f8e9eac840681621590c57c907860f21254a72b14991e8cb8. Đã đối chiếu cả 240 trường ok trong JSON, kiểm tra chỉ mục trùng nhau và mã thoát của từng lệnh. Validation, test, holdout, blind mỗi bộ 60/60. Bản trước sectionEval và suppEval chỉ qua 239/240 dù lệnh trả 0. verifiedQA legacy 24/24, ngoài phạm vi 4/4. Fresh 60/60 thuộc nhóm phát triển.
+
+| Chỉ số tập held | Kết quả | Yêu cầu |
+|---|---:|---:|
+| Hit@1 | 119/150 (79,33%) | ≥85% |
+| Hit@3 | 131/150 (87,33%) | ≥92% |
+| MRR@5 | 0,8311 | ≥0,90 |
+| Đúng nguồn đầu trong câu trả lời | 118/150 | Kiểm tra tách biệt |
+
+FAIL. 28 câu trả nguồn khác, 4 câu thiếu nguồn. Cả 146 mã dẫn đều có trong kho. Chưa thẩm định từng phát biểu theo nội dung gốc. 50/50 kiểm tra chuyển lượt và 60/60 kiểm tra phạm vi là kết quả theo chương trình, không đại diện cho hiệu quả học. Không bật dense mặc định.

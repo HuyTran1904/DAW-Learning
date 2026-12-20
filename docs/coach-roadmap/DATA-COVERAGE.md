@@ -30,3 +30,11 @@ Sau 9ac2938, kiểm tra lại bằng python -m tools.coach_kb audit và validate
 - 49 ghi chú cũ được bổ sung trong coach/practice_cards.json. Kiểm tra URL, định vị và nội dung ghi chú trước khi nối bài. Giữ nguyên quyền. 32 nguồn có dấu kiểm tra từ lần thu trước. Trong 18 nguồn được thử lại ở study/collection.json, 17 nguồn khớp định vị. Chưa đưa Utility vào nhóm nâng cấp.
 - Bổ sung hai mức giải thích, mục tiêu, kỹ năng và 51 bài tự luyện khác ví dụ ban đầu trong coach/coach_notes.json. Review ở mức biên tập, chưa có giáo viên xác nhận.
 - Nhóm theo tên nhà xuất bản trong metadata gồm Image-Line 64, University of Puget Sound 54, Ableton 22, MDN 9, SciPy 3, librosa 3, NumPy 2 và Audacity 2. Cần kiểm chứng tính độc lập của các đơn vị. Thiếu tối thiểu 341 bài và 7 đơn vị cho mục tiêu 500/15. Số trường hiện diện không phản ánh độ đúng về nhạc lý.
+
+## Bổ sung thực hành cho 11 ghi chú · 20/12/2026
+
+Sau 9a99c97, tổng vẫn là 172 bản ghi và 168 URL. Nhóm có bài giảng gồm **170 bài, 166 URL, 170 cặp URL và mục, 12 tên đơn vị xuất bản**. Gồm 64 Image-Line, 54 Puget Sound, 25 Ableton, 9 Mozilla MDN, 5 iZotope, 3 SciPy, 3 librosa, 2 NumPy, 2 Audacity và mỗi đơn vị Splice, Soundtrap, ITU-R có 1 bài. Thiếu ít nhất 330 bài và 3 đơn vị, chưa xác nhận độc lập ở cấp tổ chức. Số bài được nhúng vẫn là 59.
+
+Nguồn cập nhật được xác minh trong lastSource/collection.json và fixedSource/collection.json. Dùng [mục Simpler và Operator](https://www.ableton.com/en/manual/live-instrument-reference/) với hai định vị riêng. Điều chỉnh URL của [bài về verse và chorus](https://izotope.com/community/blog/music-production-tips-to-create-contrast-between-verse-and-chorus) sau HTTP 301 và điểm neo [phỏng vấn Reitzas](https://izotope.com/community/blog/david-reitzas-mixing-the-weeknds-earned-it), giữ khóa mục cũ để tương thích. Các mục khác gồm [Splice](https://splice.com/blog/how-to-make-basslines/), [Soundtrap](https://blog.soundtrap.com/producing-trap-music/), [ITU-R](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en) và các ghi chú phối giọng.
+
+Giữ rb-pino ở dạng ghi chú do HTTP 403 và rb-toledo do PDF chưa xác minh theo quy trình hiện tại. Không thu thập lại bằng cách né giới hạn. Nội dung hướng dẫn vẫn cần đánh giá khả năng nghe hiểu.

@@ -44,6 +44,11 @@ def run(split: str, local: bool=False, output: Path=ROOT) -> dict:
     return result
 
 
+def passed(report: dict) -> bool:
+    answers=report["answers"]
+    return bool(answers) and all(row["ok"] is True for row in answers)
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--split",choices=["test","validation","holdout","blind"],required=True)
@@ -56,3 +61,4 @@ if __name__=="__main__":
         cases=[a for a in report["answers"] if a["scope"]==scope]
         print(scope,len(cases),sum(a["ok"] for a in cases),"model",sum(bool(a["model"]) for a in cases),
               "errors",[a["case"] for a in cases if not a["ok"]])
+    raise SystemExit(0 if passed(report) else 1)

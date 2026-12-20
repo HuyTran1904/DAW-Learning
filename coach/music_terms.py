@@ -16,7 +16,7 @@ _TERMS = {
     "CHVRCHES": "chvrches|bury it",
     "Song forms": "song form|song forms|cấu trúc bài hát|hình thức bài hát|bố cục bài hát|sắp xếp các pattern",
     "Time markers": "time marker|time markers|đặt marker|mốc playlist|mốc thời gian trên playlist|đánh dấu đoạn|đặt tên đoạn",
-    "p. 64": "neo soul|neosoul|cách đặt trọng âm|trọng âm các bè",
+    "p. 64": "cách đặt trọng âm|trọng âm các bè|trọng âm neo soul|neo soul groove|groove neo soul",
     "ADSR & Filtering": "đuôi kick|đuôi sample|sampler adsr|adsr sampler|đường bao sampler",
     "Parametric EQ": "low shelf|kệ thấp|lọc kệ trầm|low shelving",
     "Split mixer tracks": "split mixer tracks|split mixer track|xuất từng insert|xuất từng kênh mixer|xuất stem|render stem|render từng track",

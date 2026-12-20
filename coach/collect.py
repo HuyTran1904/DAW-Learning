@@ -2,6 +2,7 @@
 import csv
 from email.utils import parsedate_to_datetime
 import hashlib
+from html.parser import HTMLParser
 import json
 import re
 import tempfile
@@ -20,6 +21,8 @@ ROOT=Path(".local-grading/coach-3")
 CAT=Path(__file__).with_name("references.tsv")
 AGENT="DAWLearningReferenceCheck/3.0"
 HOSTS={"developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
+       "www.ableton.com","www.allaboutjazz.com","splice.com","blog.soundtrap.com",
+       "izotope.com","www.izotope.com","www.itu.int",
        "learningmusic.ableton.com","www.image-line.com","www.w3.org","manual.audacityteam.org"}
 MAX_BYTES=3_000_000
 
@@ -63,16 +66,42 @@ def save(path: Path, data: object) -> None:
         temp.unlink(missing_ok=True)
 
 
+class PageText(HTMLParser):
+    """Keep page text in memory only, including image labels in manuals."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str]=[]
+        self.hidden=0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str,str | None]]) -> None:
+        if tag in {"script","style","template","noscript"}:
+            self.hidden+=1
+        if not self.hidden and tag=="img":
+            self.parts.append(dict(attrs).get("alt") or "")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script","style","template","noscript"}:
+            self.hidden=max(0,self.hidden-1)
+
+    def handle_data(self, data: str) -> None:
+        if not self.hidden:
+            self.parts.append(data)
+
+
 def collect(root: Path=ROOT, resume: bool=False, *, candidates: list[dict] | None=None) -> dict:
     dest=root/"collection.json"
     log=json.loads(dest.read_text("utf8")) if dest.exists() else {}
     rules: dict[str,RobotFileParser]={}
     blocked=set()
+    groups: dict[str,list[dict]]={}
     for row in seeds() if candidates is None else candidates:
-        url=row["url"]
+        groups.setdefault(row["url"],[]).append(row)
+    for url,group in groups.items():
+        labels={item["locator"] for item in group}
         site=urlsplit(url).netloc
         prev=log.get(url,{})
-        if resume and prev.get("checksum") and prev.get("locator"):
+        if (resume and prev.get("checksum") and prev.get("locator")
+                and all(prev.get("locators",{}).get(label) for label in labels)):
             continue
         if any(v.get("retry_at",0)>time.time() and urlsplit(k).netloc==site for k,v in log.items()):
             blocked.add(site)
@@ -93,8 +122,13 @@ def collect(root: Path=ROOT, resume: bool=False, *, candidates: list[dict] | Non
             title=re.search(r"<title[^>]*>(.*?)</title>",raw,re.I|re.S)
             if not title or re.search("captcha|access denied|just a moment",title[1],re.I):
                 raise ValueError("unavailable")
-            visible=re.sub(r"\s+"," ",re.sub("<[^>]*>"," ",raw))
-            state.update(checksum=digest,status="metadata",locator=row["locator"].lower() in visible.lower(),
+            page=PageText()
+            page.feed(raw)
+            page.close()
+            visible=" ".join(" ".join(page.parts).split()).casefold()
+            hits={label:bool(label.strip()) and " ".join(label.split()).casefold() in visible
+                  for label in sorted(labels)}
+            state.update(checksum=digest,status="metadata",locator=all(hits.values()),locators=hits,
                          changed=prev.get("checksum",digest)!=digest or (prev.get("changed",False) and prev.get("checksum")==digest))
         except (requests.RequestException, ValueError) as exc:
             state.update(status="excluded",reason=type(exc).__name__ if isinstance(exc,requests.RequestException) else str(exc))
@@ -117,7 +151,9 @@ def collect(root: Path=ROOT, resume: bool=False, *, candidates: list[dict] | Non
             state["history"]=prev["history"]
         log[url]=state
         save(dest,log)
-        print(row["id"],state["status"],state.get("reason",""),state.get("locator",""),flush=True)
+        for item in group:
+            print(item["id"],state["status"],state.get("reason",""),
+                  state.get("locators",{}).get(item["locator"],""),flush=True)
     return log
 
 

@@ -183,7 +183,7 @@ def _catalog(signature: tuple) -> list[dict]:
         seen.add(r["id"])
         rows.append(r)
     cards=json.loads(CARDS.read_text("utf8"))
-    return [with_practice(r,cards.get(r["id"])) for r in rows]
+    return [with_practice(r,cards.get(r["id"]+":"+r["section"],cards.get(r["id"]))) for r in rows]
 
 
 def with_practice(row: dict, card: dict | None) -> dict:
@@ -196,7 +196,7 @@ def with_practice(row: dict, card: dict | None) -> dict:
     fields={"level","objective","evidence","prerequisites","related_skills","beginner",
             "technical","exercise","retrieved_at","checksum"}
     exercise=card.get("exercise",{})
-    if (set(card)!=fields|{"section","binding"} or row.get("exercise")
+    if (set(card)-{"publisher"}!=fields|{"section","binding"} or row.get("exercise")
             or set(exercise)!={"question","condition","check","pitfall","exception"}
             or not all(isinstance(v,str) and v.strip() for v in exercise.values())
             or not re.fullmatch("[0-9a-f]{64}",card["checksum"])
@@ -204,7 +204,7 @@ def with_practice(row: dict, card: dict | None) -> dict:
                          json.dumps(card,ensure_ascii=False),re.I)):
         raise ValueError("invalid practice card "+row["id"])
     return dict(row,**{key:card[key] for key in sorted(fields)},practice_revision=digest(card),
-                publisher=row.get("publisher",row["author"]),
+                publisher=row.get("publisher",card.get("publisher",row["author"])),
                 review="Codex · locator and original practice, no expert review")
 
 

@@ -21,3 +21,11 @@
 ## P5 · Trùng mã tài liệu
 
 Hỏi về Ableton Simpler rồi hỏi vì sao đã trả lời từ Operator. Cả hai có cùng ID live-instruments. Phân giải mục theo cặp ID và section trong coach/knowledge.py. Nếu khóa cũ không duy nhất thì yêu cầu hỏi lại, áp dụng thu hồi như cũ. sectionRed 4 ca lỗi gồm hai lỗi truy xuất Web Audio, sectionGreen 39/39. sectionPreview/live.log xác nhận Simpler ở cả hai lượt qua Edge.
+
+## P2 · Một URL, nhiều mục
+
+Collector trước đây lưu một cờ locator cho cả trang. Với resume, Simpler có thể bị bỏ qua khi Operator đã có kết quả. Ca collectRed ban đầu thiếu id ở fixture, sửa fixture rồi collectRed2 tái hiện thiếu bản đồ locators. collectGreen 13 ca qua, lastSource xác nhận hai mục trên cùng phản hồi. Không thay đổi quy tắc chặn chuyển hướng, robots, kích thước và kiểu nội dung.
+
+## P3/P9 · Sai nguồn do thể loại và mã thoát bỏ sót lỗi
+
+sectionEval và suppEval có **239/240**, ca 19 validation yêu cầu voicing piano. Từ điển mới coi tên thể loại riêng lẻ là chỉ dấu của bài nhịp. Xóa ưu tiên này, chỉ dùng tổ hợp nêu rõ kỹ năng. tools.coach_eval nay trả mã 1 khi không có câu trả lời hoặc có ca sai. Lệnh cũ luôn trả mã 0 dù JSON ghi nhận ca sai. Không sửa nhãn. suppPy thất bại ở một ca do lời giải thích nâng cao chưa nêu tên Simpler. Đã bổ sung tên nhạc cụ vào lời giảng. fixRegression 17/17.

@@ -9,7 +9,7 @@ from coach.review import can_embed
 
 def test_existing_sources_keep_original_permissions_and_unique_exercises() -> None:
     rows=[r for r in kb.catalog() if r.get("practice_revision")]
-    assert len(rows)>=49
+    assert len(rows)>=60
     assert len({r["exercise"]["condition"] for r in rows})==len(rows)
     for r in rows:
         assert not can_embed(r) and "exercise_rights" not in r

@@ -33,3 +33,7 @@ Không đổi quyền của nguồn sang cho phép embedding. Hiện can_embed c
 ## Bổ sung sau 3.3
 
 Xem [phạm vi dữ liệu](DATA-COVERAGE.md) và [kiểm thử MiniLM](MODEL-BENCHMARK.md). Chỉ kích hoạt xếp hạng thử nghiệm có chủ ý. Sau khi cập nhật mã và nguồn, chạy python -m tools.coach_kb build trên kho đích. Bản thử dùng DAW_KB riêng. Cần mở rộng nguồn ngoài Image-Line và Puget Sound, nhất là sản xuất giọng, bố cục và thực hành theo phong cách.
+
+## Kiểm tra các mục chung URL
+
+coach.collect nhóm ứng viên theo URL và đối chiếu từng locator khi tải trang một lần. Dữ liệu lưu bao gồm locators với kết quả theo chuỗi, locator tổng hợp, checksum và thời gian lấy. Resume chỉ bỏ qua trang khi đủ bằng chứng cho mọi mục đang yêu cầu. Checkpoint cũ chưa có locators sẽ cần đối chiếu lại. Loại các khối script, style, template và noscript trước khi tìm. Có thể đối chiếu nhãn alt của ảnh mà không tải ảnh. Luôn đọc lại ngữ cảnh, quyền sử dụng và tác giả trước khi nhập. Không dùng việc tìm thấy chuỗi thay cho thẩm định chuyên môn.

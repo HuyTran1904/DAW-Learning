@@ -13,6 +13,7 @@ def test_recall_distinguishes_sections_of_one_manual(tmp_path: Path,name: str) -
     q=Question(question="Tại sao lại như vậy?",previous=a.topic)
     b=coach(q,root=tmp_path)
     assert a.sources==b.sources and a.topic==b.topic
+    assert b.explanation!=a.explanation and name in b.explanation and b.practice
     kb.remove("live-instruments",tmp_path)
     assert not coach(q,root=tmp_path).sources
 
@@ -39,3 +40,15 @@ def test_ambiguous_legacy_reference_requires_clarification(tmp_path: Path) -> No
 def test_section_language(tmp_path: Path,query: str,section: str) -> None:
     _,rows=kb.search(query,tmp_path)
     assert rows and rows[0]["section"]==section
+
+
+def test_musical_operation_outranks_genre_alone(tmp_path: Path) -> None:
+    r=coach(Question(question="Đổi voicing piano trong neo-soul"),root=tmp_path)
+    assert r.sources[0].section=="four possible voicings"
+
+
+def test_offline_report_fails_when_any_answer_is_wrong() -> None:
+    from tools.coach_eval import passed
+    assert not passed({"answers":[]})
+    assert not passed({"answers":[{"ok":True},{"ok":False}]})
+    assert passed({"answers":[{"ok":True}]})

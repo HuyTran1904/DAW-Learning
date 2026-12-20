@@ -1174,5 +1174,280 @@
       "pitfall": "Đo cả đuôi reverb rồi quy cho release.",
       "exception": "Pedal giữ tiếng có thể trì hoãn lúc bắt đầu nhả."
     }
+  },
+  "trap-splice": {
+    "publisher": "Splice",
+    "section": "How to write a bassline for trap",
+    "binding": "3ec7127d4c1af001d02c7c415f056ae8a53c0522e1d73aee255a4c5431abed1b",
+    "checksum": "6df26e891b4b58cc976386c7504960d72144a46e514065b87f3032a105d1577d",
+    "retrieved_at": "2026-12-20T12:55:21.028831+00:00",
+    "objective": "Hát bass ăn nhịp với kick",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Nhịp 4/4"
+    ],
+    "related_skills": [
+      "Groove"
+    ],
+    "beginner": "Thử cho hai bè cùng vào rồi nghe lại khi bass có nhịp riêng.",
+    "technical": "Giữ các điểm nhấn chính chung, dịch một khởi âm bass sang phần yếu của phách sẽ thay đổi mật độ điểm vào giữa hai bè.",
+    "exercise": {
+      "question": "Bass có nhất thiết phải đi cùng kick?",
+      "condition": "Giữ loop kick hai ô. Viết một bản bass cùng nhịp, một bản dời riêng nốt cuối đi một móc đơn.",
+      "check": "Gõ lại tiết tấu bass rồi bật kick, ghi đúng chỗ hai bè tách nhau.",
+      "pitfall": "Đổi cả mẫu trống khi thử câu bass.",
+      "exception": "Bass ngân dài có thể che điểm vào kế tiếp dù lưới đã tách."
+    }
+  },
+  "trap-potila": {
+    "publisher": "Soundtrap",
+    "section": "Mixing Your Trap Beat",
+    "binding": "0a1784f74f83aface85bcdc8e52abd63521292929b820f2455aa83c6a6e982ec",
+    "checksum": "f55812bef2ab3e37485fd1e9a9f2b5228021a098c6ba323cc52dcabf6506732e",
+    "retrieved_at": "2026-12-20T12:55:24.048347+00:00",
+    "objective": "Cân mức trầm theo tai",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Độ rõ của kick"
+    ],
+    "beginner": "Thử chỉnh riêng mức của một bè trước khi thêm hiệu ứng.",
+    "technical": "Quan hệ mức âm và thời lượng chồng nhau ảnh hưởng khả năng phân biệt đầu kick với phần ngân trầm. Muốn kết luận về từng bè cần đường riêng.",
+    "exercise": {
+      "question": "Làm sao nghe rõ cả kick và bass trong beat Trap?",
+      "condition": "Trên bản sao, tắt xử lý mới, giảm riêng bass 2 dB rồi nghe đoạn có kick dày ở mức vừa.",
+      "check": "Cân mức đầu ra khi so, kiểm tra từng cú kick và khả năng hát lại đường bass.",
+      "pitfall": "Chỉ nghe khi solo rồi kết luận về toàn bài.",
+      "exception": "Bản stereo duy nhất không đủ xác định chính xác đường nào gây che."
+    }
+  },
+  "pop-drop": {
+    "publisher": "iZotope",
+    "section": "Drop to silence",
+    "binding": "474e8fa304e66314838b08061050d224e52ed1a46a6eb311ecb9f107abf8e0eb",
+    "checksum": "c5bd7aed66670fd6dbbf39ecb107f0d6b46ceda351ba23c2c3027afd87292ce8",
+    "retrieved_at": "2026-12-20T12:55:27.588580+00:00",
+    "objective": "Tạo khoảng nghỉ trước giọng",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "beginner": "Thử bớt một âm ngay trước câu thay vì thêm tiếng nhấn.",
+    "technical": "Tạm ngắt bè đệm làm giảm mật độ trước khởi âm giọng. Điểm trở lại của bè đệm cũng có thể trở thành điểm nhấn.",
+    "exercise": {
+      "question": "Khoảng lặng trước câu hát có giúp nhận ra đoạn mới?",
+      "condition": "Tắt pad nửa phách trước câu điệp khúc trên bản sao, giữ nguyên giọng và trống.",
+      "check": "Nghe hai bản từ ô trước, chỉ điểm vào lời và ghi xem có mất mạch đếm không.",
+      "pitfall": "Cắt đuôi đột ngột làm phát sinh tiếng tách.",
+      "exception": "Với bài cần nền liên tục, khoảng trống có thể phá cảm giác liền mạch."
+    }
+  },
+  "rb-earned": {
+    "publisher": "iZotope",
+    "section": "What advice would you give to people mixing R&B",
+    "binding": "4525ffd360f4b4f70ff940e9247e16aef9f3c1fa9eb024e35bec2a2c0cf90bd1",
+    "checksum": "b37606cca104d68c30ffaf0b35ed0a88cd66fb578e900d968372901477b17391",
+    "retrieved_at": "2026-12-20T12:56:10.882583+00:00",
+    "objective": "Cân giọng với phần vang",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Nhịp trống"
+    ],
+    "related_skills": [
+      "Không gian giọng hát"
+    ],
+    "beginner": "Nghe cả câu với trống để biết tiếng vang có lấp chữ kế tiếp không.",
+    "technical": "Đuôi vang kéo qua khoảng nghỉ có thể trùng phụ âm hoặc nhịp nhấn tiếp theo. Cần so trên cùng take với mức tiếng trực tiếp cố định.",
+    "exercise": {
+      "question": "Giọng và nhịp nhấn có còn rõ khi bật reverb?",
+      "condition": "Chọn câu hát có khoảng nghỉ ngắn. Hạ riêng mức gửi vang rồi so lại cùng snare.",
+      "check": "Đọc lại chữ sau khoảng nghỉ và gõ theo snare ở cả hai lượt.",
+      "pitfall": "Tắt luôn bè trống khi so độ rõ của giọng với nhịp.",
+      "exception": "Một đuôi dài có thể là chủ ý tạo không gian."
+    }
+  },
+  "pop-contrast": {
+    "publisher": "iZotope",
+    "section": "Vocal rhythm and pitch",
+    "binding": "260ff8111a071fb97862032fbe560f26eee7efb736fe1b10c34ea9c81c897708",
+    "checksum": "a8c27566d3c0f2740b46bc951320a4eeec4487826f1308a3be55efe241967866",
+    "retrieved_at": "2026-12-20T12:56:13.485999+00:00",
+    "objective": "Tạo tương phản giữa hai phần",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Chia phách"
+    ],
+    "related_skills": [
+      "Viết hook"
+    ],
+    "beginner": "Giữ một nguyên âm lâu hơn có thể làm câu hát nổi bật sau phần lời dày.",
+    "technical": "Mật độ âm tiết và độ dài nốt có thể đổi độc lập với BPM. Giữ nguyên hòa âm giúp nghe riêng tác động của nhịp lời.",
+    "exercise": {
+      "question": "Điệp khúc có cần nhiều chữ như verse không?",
+      "condition": "Hát một câu tự viết với tám âm tiết rồi rút xuống bốn âm tiết trên cùng hai ô.",
+      "check": "Đếm điểm bắt đầu âm tiết và thử hát lại cả hai lượt không nhìn lời.",
+      "pitfall": "Thay đồng thời tông và tempo.",
+      "exception": "Một điệp khúc dày lời vẫn có thể nổi nhờ giai điệu."
+    }
+  },
+  "pop-bvs": {
+    "publisher": "iZotope",
+    "section": "Say Yes",
+    "binding": "5487c3c8f7e414cda5501d23fe418a7c1d831d08ac24fb21847d0ba45c63f9a5",
+    "checksum": "8ec27be8dd36a3820157adaee7726ed575e1af7df6c3992893ebce7c07cabfa3",
+    "retrieved_at": "2026-12-20T12:55:34.301998+00:00",
+    "objective": "Nghe vai trò bè phụ",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Cân mức"
+    ],
+    "related_skills": [
+      "Chỉnh bè"
+    ],
+    "beginner": "Nghe giọng chính trước, rồi thêm từng bè vào đúng câu đó.",
+    "technical": "Hai bè cùng phát phụ âm nhưng lệch thời điểm có thể tạo hai điểm vào. Giảm mức và chỉnh thời điểm là hai phép thử khác nhau.",
+    "exercise": {
+      "question": "Bè hát đang hỗ trợ hay làm mờ giọng chính?",
+      "condition": "Chọn hai giọng cùng lời. Tắt một bè, bật lại, rồi giảm riêng bè đó một nấc trong toàn mix.",
+      "check": "Ghi lại từ nghe thành hai lần và kiểm tra đúng vị trí đó khi solo từng bè.",
+      "pitfall": "Tăng treble giọng chính trước khi xác định bè nào lấn.",
+      "exception": "Bè đối đáp có thể được viết để nổi riêng ở cuối câu."
+    }
+  },
+  "pop-doubles": {
+    "publisher": "iZotope",
+    "section": "What double tracking sounds like in popular music",
+    "binding": "47f346f87656e4dd120ed68da61665e4a3125b819c77be5852c703e7048bbf2b",
+    "checksum": "3bf63d6575568ba78b32aadb30ac9fca49ec9f77052bf4aa3b5cf9cb0ac8b4d5",
+    "retrieved_at": "2026-12-20T12:55:37.268866+00:00",
+    "objective": "Phân biệt thu đúp và sao chép",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Thu giọng"
+    ],
+    "related_skills": [
+      "Thu đúp"
+    ],
+    "beginner": "Hát lại cùng câu tạo ra những khác biệt nhỏ ở chữ và cao độ.",
+    "technical": "Cộng hai bản sao đồng pha cùng mức ở cùng vị trí làm tăng biên độ. Hai lượt thu riêng có thể khác thời điểm và phổ theo từng âm tiết.",
+    "exercise": {
+      "question": "Vì sao chép cùng một take chưa cho màu thu đúp?",
+      "condition": "Thu hai lượt một câu tự viết. So một take nhân đôi ở giữa với hai take riêng cũng ở giữa, cân mức đầu ra.",
+      "check": "Nghe phụ âm đầu và đuôi nguyên âm, ghi hai chỗ khác nhau rồi đối chiếu từng take.",
+      "pitfall": "Mở rộng pan ở một bản duy nhất khi so.",
+      "exception": "Hiệu ứng tạo double nhân tạo có thể chủ động thêm sai khác."
+    }
+  },
+  "itu-1770": {
+    "publisher": "ITU-R",
+    "section": "Recommendation BS.1770-5",
+    "binding": "6c3db30f5ecdecc000d4dd3033766083cf713f723f97bed4dcba9b7f7238dc25",
+    "checksum": "e710e3f29d260bb8e636b8769c50076253dfe66cf2da3ab20480260846962821",
+    "retrieved_at": "2026-12-20T12:55:40.266283+00:00",
+    "objective": "Đối chiếu loudness với true peak",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mức đỉnh"
+    ],
+    "related_skills": [
+      "Đo đỉnh thực"
+    ],
+    "beginner": "Một con số mô tả độ lớn theo thời gian, con số kia giúp kiểm tra đỉnh tín hiệu.",
+    "technical": "Đo loudness tích hợp có trọng số và ngưỡng chọn khối. True peak ước lượng đỉnh dạng sóng tái tạo có thể nằm giữa các mẫu.",
+    "exercise": {
+      "question": "Vì sao cần xem cả LUFS và dBTP?",
+      "condition": "Chọn cùng một WAV và vùng đo toàn bài trên hai đồng hồ hỗ trợ BS.1770-5. Đặt lại đồng hồ trước mỗi lượt.",
+      "check": "Ghi LUFS tích hợp và dBTP riêng, đối chiếu cài đặt và nghe đoạn có đỉnh ở mức loa an toàn.",
+      "pitfall": "Đọc dBFS đỉnh mẫu như dBTP.",
+      "exception": "Chuẩn đo không tự đặt một mục tiêu phát hành cho mọi nền tảng."
+    }
+  },
+  "live-utility": {
+    "publisher": "Ableton",
+    "section": "30.40 Utility",
+    "binding": "502ed8d9af7443be714fe4436cf930502ab7c45d8cc92058f433537c36127eb5",
+    "checksum": "25eb8cc3b5ff254ac3009fb48ba010d5372f761a2a087b16a955997f6dfdd21c",
+    "retrieved_at": "2026-12-20T12:55:43.735109+00:00",
+    "objective": "Kiểm tra bass khi chuyển mono",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Stereo"
+    ],
+    "related_skills": [
+      "Tương thích mono"
+    ],
+    "beginner": "Một nút gộp cả hai kênh, nút kia chỉ thu gọn vùng trầm.",
+    "technical": "Trong Utility, Mono tác động lên toàn dải. Bass Mono dùng tần số phân chia để giới hạn vùng trầm chuyển sang mono.",
+    "exercise": {
+      "question": "Bass Mono khác chuyển toàn bài sang mono thế nào?",
+      "condition": "Dùng đoạn có bass và hi-hat lệch bên. So bản gốc, chỉ bật Bass Mono, rồi chỉ bật Mono.",
+      "check": "Chỉ hướng hi-hat và hát theo bass ở từng lượt. Trả cả hai nút về trạng thái ban đầu.",
+      "pitfall": "Để Mono bật trong lúc thử riêng Bass Mono.",
+      "exception": "Nếu nguồn đã mono thì có thể không nghe thay đổi."
+    }
+  },
+  "live-instruments:Operator": {
+    "publisher": "Ableton",
+    "section": "Operator",
+    "binding": "70e5ce5ecd56ae22c47b59a74665772bdce1ad4e40915048d316112325dfe9d6",
+    "checksum": "9f3820d17a4be9258167b746f343025a9390d45e405141d693c25c2649750863",
+    "retrieved_at": "2026-12-20T12:55:47.430754+00:00",
+    "objective": "Nghe họa âm trong Operator",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Sóng sin"
+    ],
+    "related_skills": [
+      "Tổng hợp cộng"
+    ],
+    "beginner": "Giữ cùng phím đàn rồi thay một phần tạo màu của tiếng.",
+    "technical": "Trong Operator, chỉnh biên độ một thành phần trong bộ soạn họa âm có thể đổi phổ khi tần số cơ bản của dao động vẫn giữ nguyên.",
+    "exercise": {
+      "question": "Thêm họa âm có làm đổi nốt gốc không?",
+      "condition": "Dùng một dao động phát trực tiếp. Giữ nốt La, bắt đầu với âm cơ bản rồi tăng nhẹ họa âm thứ ba ở mức nghe nhỏ.",
+      "check": "Hát lại nốt nền trước và sau, so đỉnh phổ tại ba lần tần số gốc.",
+      "pitfall": "Vô tình dùng dao động đang điều biến dao động khác.",
+      "exception": "Nếu âm cơ bản quá yếu, cảm nhận cao độ có thể đổi."
+    }
+  },
+  "live-instruments:Simpler": {
+    "publisher": "Ableton",
+    "section": "Simpler",
+    "binding": "9d66bd31a7b8d3ad129c8ba9b2ed268bfdcc5b1a642ffceff954efafb0af1ebc",
+    "checksum": "9f3820d17a4be9258167b746f343025a9390d45e405141d693c25c2649750863",
+    "retrieved_at": "2026-12-20T12:55:47.430754+00:00",
+    "objective": "Chỉnh độ mềm của đầu tiếng Simpler",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mẫu âm thanh"
+    ],
+    "related_skills": [
+      "Đường bao âm lượng"
+    ],
+    "beginner": "Attack là thời gian tiếng lớn dần sau khi bấm phím. Tăng nhẹ để thử làm mềm phần đầu.",
+    "technical": "Trong Simpler ở chế độ Classic, đường bao biên độ thay đổi mức theo thời gian. Attack dài có thể làm đầu tiếng yếu đi ngay cả khi mốc bắt đầu mẫu giữ nguyên.",
+    "exercise": {
+      "question": "Làm sao để tiếng mẫu vào nhẹ hơn trong Simpler?",
+      "condition": "Dùng mẫu ngân dài ở Classic, tắt lọc rồi thử Attack 5 ms và 100 ms với cùng nốt giữ một giây.",
+      "check": "Đảo thứ tự nghe, so tiếng đầu và mức phần ngân rồi kiểm tra mốc phát mẫu vẫn như cũ.",
+      "pitfall": "Kéo điểm bắt đầu của mẫu thay vì chỉnh Attack.",
+      "exception": "Mẫu quá ngắn có thể kết thúc trước khi âm lượng lên tới mức mong muốn."
+    }
   }
 }

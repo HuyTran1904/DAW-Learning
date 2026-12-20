@@ -27,3 +27,10 @@ Trạng thái chưa đủ điều kiện phát hành. Mã ứng dụng 205223b v
 - bilingualgate 1155 Python và 15 Edge qua. cancel35b ngắt yêu cầu thật tới Ollama sau khoảng 656 ms, lần sau có hai nguồn. Ở currentPreview, Edge đã mở 6 khung PC, hỏi so sánh hai plugin bằng qwen2.5:0.5b cục bộ.
 - cardsRed 6 lỗi trước bổ sung. cardsGreen 23 qua. theoryRed 4 lỗi gồm thiếu trường, hỏi vì sao và ôn ngày mai. theoryGreen qua 20. theoryFull qua 1168 Python và 11/12 Edge, bài thử đòi từ “gam” trong khi tiêu đề là “âm giai”. theoryPC qua 5/6 vì bài thử chưa mở mục Ghi nhớ trước khi kiểm tra trường hẹn.
 - Đã đối chiếu tiêu đề chính xác và URL, mở mục Ghi nhớ, kiểm tra nội dung hẹn thực tế. teachPC 16/16, ảnh theory.png không còn lặp kết quả nghe. teachUI build, lint, 13/13 unit qua, validate 172. teachEval giữ 119/150 nguồn đầu, 131/150 ở ba vị trí đầu và .8311 MRR. Bốn bộ cũ qua, 50 hội thoại theo tiêu chí tự động. Chưa có điểm do giáo viên chấm.
+
+## Sau 9a99c97 · 170 bài
+
+- verifiedPy 1187 qua, 2 cảnh báo thư viện, 100,73 giây. Trước đó suppPy 1184 qua và 1 lỗi thiếu tên Simpler trong phần giải thích kỹ thuật. Xem BUGS.md.
+- verifiedPC chạy lại 16/16 Edge sau thay đổi nội dung. Chỉ chạy nhóm Coach, hội thoại, cách ly và nghe. Lần chạy toàn bộ 70 ca trước đó ở clean35 diễn ra trước khi thêm ca lý thuyết.
+- verifiedPreview trên 8767, HTTP 200. Live.log với 6 kích thước PC, hai lượt hỏi Simpler giữ đúng mục và có giải thích kỹ thuật. Hỏi tiếp voicing neo-soul chuyển sang mục four possible voicings. nav.log ghi 10 trang ở 1366×768, không có lỗi console, pageerror hoặc yêu cầu HTTP ngoài máy. Đã xem ảnh bài tập và Coach. Kiểm tra điều hướng không thay cho thao tác đầy đủ.
+- verifiedEval kiểm tra từng JSON cùng phiên bản chỉ mục. Bộ cũ 240/240, 50 hội thoại, phạm vi 60/60. Held vẫn FAIL, xem EVALUATION.md. verifiedQA 172 bản ghi hợp lệ và legacy 24+4. Không tuyên bố chất lượng giảng dạy dựa trên các kiểm tra này.

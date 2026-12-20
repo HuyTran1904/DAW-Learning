@@ -49,3 +49,6 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - 1023b11 thêm 19 bài từ Ableton.
 - 9ac2938 thêm từ điển, tự cập nhật chỉ mục và hủy yêu cầu Ollama.
 - b1795ea nâng tổng số bài có thực hành lên 159, sửa lượt hỏi lý thuyết và hẹn ôn.
+
+- 9a99c97 giữ đúng mục được dẫn khi nhiều bài dùng chung một tài liệu, khóa cũ mơ hồ phải hỏi lại.
+- Sau 9a99c97 kiểm chứng từng mục của các trang chung, dạy 170 bài, chặn bộ hồi quy cũ báo thành công khi còn câu sai. Tình trạng phát hành vẫn bị chặn.
