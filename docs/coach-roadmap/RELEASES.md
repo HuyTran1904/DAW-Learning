@@ -60,3 +60,5 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - 84f8788 thêm đường RMS theo mốc trên WAV cục bộ.
 - 22d2137 thêm năm bài có nguồn, kiểm tra phạm vi, thử lại khi ghi báo cáo gặp khóa Windows.
 - Chưa đạt 3.5. Không đổi nhãn phát hành, không đẩy hoặc hợp nhất nhánh.
+
+- 5c29a8a bổ sung kiểm toán 11 nhóm kiến thức. Giữ riêng bài kỹ thuật bổ trợ và nội dung chưa phân loại.

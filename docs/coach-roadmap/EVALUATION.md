@@ -115,3 +115,16 @@ Kết quả cuối ở workflowEval. Giữ nguyên tập đã khóa. Bộ FL Stu
 ## P2/P3/P9 · preciseEval
 
 Trên chỉ mục f82a3b666f8f637d495b7cdf74a289ba90df9bfa295fbc857a0bcb824e69931b, dev 150/150, held FAIL 119/150 Hit@1, 131/150 Hit@3, MRR@5 0,8311. 118 câu đúng nguồn đầu, 24 câu dẫn nguồn khác và 8 câu không có nguồn. Cả 142 mã tồn tại. Chưa đánh giá độ đúng từng phát biểu. Không chỉnh nhãn. 50/50 hội thoại theo chương trình, 30/30 ngoài phạm vi, 30/30 thiếu dữ liệu. Đã kiểm tra đủ 240 trường ok và phiên bản chỉ mục của bốn bộ ngoại tuyến, 240/240. Fresh 60/60 thuộc nhóm phát triển. Độc lập với review chuyên gia.
+
+## Gói nghe 3.5 · Chưa có đánh giá của người nghe
+
+Gói mới độc lập với bộ 3.3 chỉ thay cực tính. Xem `.local-grading/road35/pilot35/DAW-Learning-PC-listening.zip`. Dữ liệu kiểm thử là 12 đoạn nhạc tổng hợp xác định trước, mỗi đoạn 8 giây, chia đều giữa R&B, Trap và Pop. Hai tệp A/B mỗi đoạn. Có bốn dạng thay đổi cho từng thể loại.
+
+- Đảo cực một kênh từ 4 đến 4,5 giây. Đối chiếu RMS sau khi gộp kênh.
+- Giảm biên độ một nửa. So thay đổi RMS dự kiến gần −6,02 dB.
+- Giới hạn đỉnh rồi khôi phục RMS. So đỉnh mẫu bằng PCM, không khẳng định dạng méo chỉ từ đỉnh.
+- Giảm trầm bằng lọc hai chiều kết hợp tín hiệu gốc và cân lại RMS. FFT trực tiếp và Welch dùng cửa sổ khác nhau nên chỉ đối chiếu hướng thay đổi trong 20–250 Hz.
+
+Đảo vị trí bản thay đổi giữa các thể loại và cân bằng 2A/2B trong từng thể loại. Mỗi thư mục có hai gợi ý Coach ngoại tuyến cho hai mức diễn giải. Giữ riêng organizer-only.json tại máy. Tệp ZIP chứa 24 WAV, 24 gợi ý, một hướng dẫn, hai phiếu trống. Chưa có kết quả của giáo viên hay người học. Không dùng kết quả tự đo để chứng nhận nhạc cảm hay mức dễ hiểu.
+
+Để tạo lại, chọn thư mục chưa tồn tại và chạy `.venv/Scripts/python -m tools.listening35 --output .local-grading/road35/another-pilot/pack --index .local-grading/road35/another-pilot/index`.
