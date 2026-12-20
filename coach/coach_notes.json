@@ -4930,5 +4930,66 @@
     "objective": "Kiểm tra hiện tượng triệt tiêu ở biên điều khiển độ rộng xung",
     "beginner": "Ở hai đầu hành trình, hai sóng tạo tiếng Pulse có thể triệt tiêu nhau. Thử kéo núm về giữa trước khi tăng âm lượng.",
     "technical": "Chế độ Pulse dùng một cặp sóng vuông. Modifier điều khiển độ rộng xung. Ở 0% và 100%, cặp sóng trong chế độ này triệt tiêu hoàn toàn."
+  },
+  {
+    "id": "fl-render",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm",
+    "locator": "Total Time",
+    "publisher": "Image-Line",
+    "topics": "xuất WAV export wav xuất mp3 render wav xuất cả bài xuất tệp âm thanh render toàn bài",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:33:20.479494+00:00",
+    "checksum": "6173119b488e527514d28667439539d05a0078a99c7148fdd07559c72e947df1",
+    "section": "Song mode · Total Time",
+    "title": "Exporting Audio & MIDI",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Lưu dự án, chọn Song và bỏ vùng chọn thời gian nếu muốn xuất cả bài. Trong File → Export, chọn định dạng âm thanh cần dùng (WAV, MP3, FLAC, OGG hoặc M4A). Kiểm tra Mode và Total Time trước khi bắt đầu xuất.",
+    "revision": "41e22fff943bfbfecc728d6e1d35c801722d79329c794845dfc8a1ba59b905cd",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao xuất bản nghe đầy đủ từ Playlist?",
+      "condition": "Dùng bản sao có hai đoạn khác nhau. Xuất một đoạn được chọn sang WAV rồi bỏ vùng chọn và xuất cả bài với tên khác. Giữ thiết lập đuôi như cũ.",
+      "check": "Mở tệp vừa xuất trong trình phát riêng. Nghe âm đầu, phần chuyển và đuôi cuối. Đối chiếu thời lượng với Total Time đã ghi trước khi xuất.",
+      "pitfall": "Chọn Pattern khi muốn nghe toàn bộ phần sắp xếp trên Playlist.",
+      "exception": "Bài thử này kiểm tra phạm vi xuất bản phối. Xuất MIDI hay tách từng đường Mixer cần quy trình khác."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm",
+    "concepts": [
+      "xuất WAV",
+      "export wav",
+      "xuất mp3",
+      "render wav",
+      "xuất cả bài",
+      "xuất tệp âm thanh",
+      "render toàn bài"
+    ],
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Kiểm tra vùng chọn"
+    ],
+    "objective": "Xuất một bản nghe toàn bài và xác nhận đủ phần đầu, cuối",
+    "beginner": "Hãy chọn phần nhạc muốn người khác nghe. Nếu đang chọn riêng một vùng trên thanh thời gian, tệp có thể chỉ chứa phần đó.",
+    "technical": "Ở chế độ Song, vùng chọn thời gian được ưu tiên khi xác định độ dài xuất. Mode cho phép chọn Song hoặc Pattern. Mốc cuối và cách xử lý đuôi cũng có thể ảnh hưởng thời lượng."
   }
 ]

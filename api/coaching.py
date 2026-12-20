@@ -202,7 +202,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         elif q.local and result.scope!="ear":
             client=client or LocalOllama(cpu_only=True)
             try:
-                if result.scope=="knowledge" and can_plan(primary) and not result.missing_inputs:
+                if (result.scope=="knowledge" and can_plan(primary) and not result.missing_inputs
+                        and intent.kind!="device" and intent.skill!="timing"):
                     if not SLOT.acquire(blocking=False):
                         raise ValueError("busy")
                     try:

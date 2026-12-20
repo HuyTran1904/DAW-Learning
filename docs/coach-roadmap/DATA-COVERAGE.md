@@ -51,7 +51,7 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
-| FL Studio và MIDI | 18 | 80 | 62 |
+| FL Studio và MIDI | 19 | 80 | 61 |
 | Nhạc lý và hòa âm | 39 | 70 | 31 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
@@ -62,9 +62,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 179 | 500 | 321 |
+| Tổng | 180 | 500 | 320 |
 
-187 bài có bài tập gồm 179 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+188 bài có bài tập gồm 180 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -92,3 +92,7 @@ Kiểm tra lại 5/5 trang cùng vị trí hướng dẫn, thời điểm và ch
 - [MiniSynth](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MiniSynth.htm) kiểm tra triệt tiêu trong chế độ Pulse khi Modifier chạm biên.
 
 189 bản ghi, 187 bài trên 183 URL. Theo phân bổ, 179 bài và 8 bài bổ trợ. Chưa tính bài nào hai lần. 15 tên tổ chức, chưa chứng minh đủ 15 đơn vị độc lập.
+
+### Xuất bản phối sau 0b5f23d
+
+Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm), vị trí Total Time, biên bản audioExport/collection.json. Chung trang với hai mục có thao tác và đầu ra khác nhau gồm dữ liệu nốt MIDI và kênh Mixer riêng lẻ. Xác minh bằng việc so đoạn được chọn với bài đầy đủ. Tổng 188 bài từ 183 URL, 180 bài có trong chỉ tiêu, 8 bài kỹ thuật riêng. Còn thiếu 320 bài theo phân bổ. Chưa thử xuất từ FL Studio trên máy.

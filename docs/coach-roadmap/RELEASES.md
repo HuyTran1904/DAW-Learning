@@ -64,3 +64,5 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - 5c29a8a bổ sung kiểm toán 11 nhóm kiến thức. Giữ riêng bài kỹ thuật bổ trợ và nội dung chưa phân loại.
 
 - ee2e6da truy hồi ký hiệu và quan hệ âm nhạc. 1df3c9e so mật độ stem, a80dc98 thêm bảy bài FL Studio, f5cd47a phân biệt dấu tiếng Việt, 47dfe65 mở rộng lập bài cục bộ và so sánh có nguồn. Các mốc này thuộc nhánh phát triển.
+
+- 6517068 nghe thế đảo có bass riêng. 910c190 bổ sung 5 bài thiết kế âm thanh. 0b5f23d đo mức tham gia thực tế của mô hình trên 50 hội thoại. Chưa phát hành.

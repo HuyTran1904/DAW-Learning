@@ -27,6 +27,22 @@ def packets(monkeypatch: pytest.MonkeyPatch) -> list[dict]:
     return calls
 
 
+@pytest.mark.parametrize("question, sid", [
+    ("Dùng GainNode trên Web Audio", "web-gain"),
+    ("Tạo automation clip trong FL Studio", "fl-automation"),
+    ("Thu nốt MIDI trong FL Studio", "fl-record"),
+])
+def test_practice_card_keeps_action(question: str, sid: str, tmp_path: Path, packets: list[dict]) -> None:
+    offline = coach(Question(question=question),root=tmp_path)
+    assert offline.sources[0].id.startswith(sid+":")
+    reply = coach(Question(question=question,local=True),root=tmp_path)
+    assert reply.model_id and packets[0]["evidence"].keys()=={sid}
+    assert reply.next_action == offline.next_action
+    assert reply.limitations == offline.limitations
+    assert offline.practice in reply.practice
+    assert reply.explanation == offline.explanation
+
+
 def test_chapter_depth_and_recall(tmp_path: Path, packets: list[dict]) -> None:
     q = Question(question="Hợp âm đảo là gì?", goal="nghe bass", local=True, level="deep")
     answer = coach(q, root=tmp_path)

@@ -11,8 +11,8 @@ from coach.tutor import LocalOllama
 
 
 def can_plan(row: dict) -> bool:
-    """Leave diagnostic and legacy responses with their own prerequisites."""
-    return bool(not row.get("practice_revision") and row.get("beginner")
+    """Only verified editorial fields, including reviewed supplemental exercises."""
+    return bool(row.get("beginner")
                 and row.get("technical") and row.get("exercise") and kb.permitted(row))
 
 
@@ -24,7 +24,8 @@ def private_text(q: Question) -> bool:
 
 
 def _tool(row: dict) -> bool:
-    return bool(row["id"].startswith("fl-") or row.get("explanation_author")) and can_plan(row)
+    return (not row.get("practice_revision") and can_plan(row)
+            and bool(row["id"].startswith("fl-") or row.get("explanation_author")))
 
 
 def compare_tools(question: str, primary: dict, version: str, root: Path) -> list[dict]:
@@ -100,7 +101,8 @@ def build_lesson(provider: LessonProvider, q: Question, result: Advice, rows: li
     order=sorted(rows,key=lambda row:row["id"]!=plan["first"])
     first=order[0]
     ex=first["exercise"]
-    result.summary=ex["question"] if len(order)==1 else "So sánh "+" và ".join(r["title"] for r in order)
+    if not first.get("practice_revision"):
+        result.summary=ex["question"] if len(order)==1 else "So sánh "+" và ".join(r["title"] for r in order)
     # A follow-up explicitly selecting another depth takes precedence over model preference.
     depth=plan["explain"]
     if q.level=="deep":
@@ -115,7 +117,10 @@ def build_lesson(provider: LessonProvider, q: Question, result: Advice, rows: li
     result.explanation=" ".join(explanations)
     result.claims=[Claim(kind="explanation",text=text,scope="knowledge",evidence=[source.id])
                    for text,source in zip(explanations,result.sources,strict=True)]
-    if not first.get("explanation_author") and len(order)==1:
+    if first.get("practice_revision"):
+        # Preserve the procedure selected by the evidence and intent checks.
+        practice=ex["condition"]
+    elif not first.get("explanation_author") and len(order)==1:
         result.next_action=first["note"].removesuffix(ex["check"]).strip()
         practice=ex["condition"]
     else:

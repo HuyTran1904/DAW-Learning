@@ -57,6 +57,14 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("eq","fl-peq2")
     if not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
+    if has("xuat|export|render"):
+        audio = has("wav|wave file|mp3|flac|ogg|m4a|audio file|tep am thanh|file am thanh")
+        split = (has("tung|moi|rieng|tach|roi|split|individual|separate|hang loat")
+                 and has("kenh|duong|tracks?|inserts?|mixer"))
+        if (has("stems?") or split) and (audio or not has("midi")):
+            return lesson("stems","fl-export")
+        if audio or (has("ca bai|toan bai|bai hoan chinh|full song") and not has("midi")):
+            return lesson("render","fl-render")
     if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller")):

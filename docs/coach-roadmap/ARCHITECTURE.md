@@ -43,3 +43,7 @@ api/lesson_plan.py chọn từ 122 bài có hai độ sâu và bài tập riêng
 ### Âm minh họa theo ký hiệu
 
 coach/inversion.py đọc ký hiệu, kiểm tra tên nốt và khoảng cách rồi tổng hợp ba bè trên cố định cùng nốt trầm. Tất cả âm sin, chuẩn A4 440 Hz và chia đều quãng tám. Bè trầm ở quãng tám MIDI 48–59, các bè trên vào sau 0,65 giây. api/inversion_lesson.py chỉ tạo ví dụ khi nguồn mt-invertedtriads đang hợp lệ. api/coaching.py và teaching.py giữ khóa ký hiệu đã kiểm tra để hỏi tiếp. demo_seconds qua api/mix_coach.py và models.ts, MixCoach.tsx gửi thời lượng này đến CoachPlayer mà không ghi mốc vào phiên đo WAV. Ví dụ tổng hợp cục bộ không phát sinh quan sát, kết quả ABX hay dữ liệu kỹ năng.
+
+### Bổ sung sau 0b5f23d
+
+Cả 188 bài có dữ liệu tiếng Việt để cung cấp cho bộ lập bài khi bật Ollama. Với thẻ practice_revision, giữ nguyên hành động và giới hạn đã chọn theo ngữ cảnh. Không dùng nhóm này để ghép hai tên công cụ. Khi thiếu đầu vào, gặp truy vấn thiết bị, timing hoặc số đo, giữ xử lý chuyên biệt. Trạng thái AI cục bộ chỉ được đặt sau khi qua kiểm tra. Số bài đủ trường không phải số bài đã thử hết trên mô hình.

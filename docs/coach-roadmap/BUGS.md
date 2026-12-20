@@ -39,3 +39,7 @@ workflowGreen qua 29/29 ca sau khi dùng ngữ cảnh phần mềm ở cả hai 
 ## P4–P5 sau f5cd47a
 
 teacherRed tái hiện 9 ca gồm mất nguồn thứ hai, chỉ sinh câu hỏi cuối trên bài lý thuyết, nhầm hai tên với yêu cầu so sánh và lọt tên tệp hoặc URL trong mục tiêu sang mô hình trên máy. teacherGreen 25/25. lessonLabels 23/23 gồm kiểm tra hợp đồng, thu hồi nguồn và giới hạn từng bài. Các hướng dẫn đưa ra từ bài tập có sẵn, chưa xác minh khả năng phản biện của mô hình qua thẩm định độc lập.
+
+### Mục tiêu xuất tệp
+
+Câu “Xuất WAV trong FL Studio” trước đây dẫn tới Export MIDI file. Thêm bài về vùng chọn, Mode và Total Time. guidedRed có 7 lỗi trước thay đổi cả xuất tệp và lập bài. guidedGreen 50/50. guidedPy có 1313 qua và 2 lỗi ở teaching_goals35.tsv và teaching_studio35.tsv do khớp WAV trước mục đích tách kênh. Sửa coach/intent.py để xét các từ chỉ sự phân tách và đối tượng Mixer trước. guidedFix 39 qua, gồm các bộ phát triển, không sửa nhãn. Hướng dẫn tệp MIDI vẫn tách riêng.
