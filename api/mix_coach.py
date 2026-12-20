@@ -13,12 +13,15 @@ from coach.mono_check import mono_measurement, weakest_mono
 from .classroom import Model
 
 
-class Question(Model):
+class CoachQuestion(Model):
     question: str = Field(min_length=1, max_length=500)
     genre: str = Field(default="", max_length=60)
     aligned: bool = False
     local: bool = False
     context: Literal["studio", "ear"] = "studio"
+
+
+Question = CoachQuestion
 
 
 class Observation(Model):

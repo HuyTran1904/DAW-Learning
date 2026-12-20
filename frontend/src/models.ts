@@ -76,6 +76,13 @@ export type CoachClip = {
   name: string;
   wav: string;
 };
+export type CoachQuestion = {
+  question: string;
+  genre?: string;
+  aligned?: boolean;
+  local?: boolean;
+  context?: "studio" | "ear";
+};
 export type Comparison = {
   stems: Array<Track>;
   overlaps: Array<Overlap>;
