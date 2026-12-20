@@ -101,3 +101,41 @@ main .mixCoach label input[type="checkbox"] {
   color: #b9efff;
   box-shadow: none;
 }
+
+.mixCoach [aria-pressed="true"] {
+  background: #32375b;
+  border-color: #ae9bff;
+  color: #fff;
+}
+.mixCoach select {
+  background: #142032;
+  border: 1px solid #566a83;
+  padding: 9px;
+  border-radius: 8px;
+  color: inherit;
+}
+.coachPlayer {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid #425874;
+  background: #0e1929;
+  border-radius: 12px;
+}
+.coachPlayer svg {
+  width: 100%;
+  height: 64px;
+  color: #78c8d9;
+  display: block;
+}
+.mixCoach .coachPlayer input[type="range"] {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: #d6bbff;
+}
+.mixCoach .coachPlayer .tools {
+  margin: 4px 0;
+}
+.mixCoach .coachPlayer label:has(input[type="checkbox"]) {
+  margin: 4px 0;
+}

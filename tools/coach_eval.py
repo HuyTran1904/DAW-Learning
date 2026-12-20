@@ -35,7 +35,7 @@ def run(split: str, local: bool=False, output: Path=ROOT) -> dict:
             found=expected in refs
             ok=(found if row["scope"]=="source" else r.scope=="missing" and not r.sources and not r.observations)
             result["answers"].append({"case":i,"scope":row["scope"],"ok":ok,"refs":refs,
-                "ms":round(ms,2),"model":r.model_id,"summary":r.summary,"action":r.next_action,
+                "ms":round(ms,2),"model":r.model_id,"summary":r.summary,"action":r.next_action,"reflection":r.reflection,
                 "primary":bool(refs) and refs[0]==expected,"missing":r.missing_inputs})
             save(report,result)
         result["latency"]={"first_ms":times[0],"warm_median":statistics.median(times[1:]),

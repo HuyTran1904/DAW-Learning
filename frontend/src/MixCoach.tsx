@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import type { Advice, Analysis, CoachClip } from "./models";
+import { CoachPlayer } from "./CoachPlayer";
+import { CoachMemory, blank, type Prefs } from "./CoachMemory";
+import type { Advice, Analysis } from "./models";
 import "./mix.css";
 
 export function MixCoach({
@@ -27,13 +29,18 @@ export function MixCoach({
   const [aligned, confirm] = useState(false);
   const bInput = useRef<HTMLInputElement>(null);
   const pending = useRef<AbortController | null>(null);
-  const player = useRef<HTMLAudioElement | null>(null);
-  function silence() {
-    if (player.current) {
-      player.current.pause();
-      player.current.removeAttribute("src");
-      player.current = null;
-    }
+  const [prefs, setPrefs] = useState<Prefs>(blank);
+  const [knowledge, readOnly] = useState(false);
+  const session = useRef<{ previous: string; marker: number[] }>({
+    previous: "",
+    marker: [],
+  });
+  function forget() {
+    removeB();
+    setPrefs(blank);
+    style("");
+    ask("");
+    session.current = { previous: "", marker: [] };
   }
   function removeB() {
     reset();
@@ -44,34 +51,16 @@ export function MixCoach({
   function reset() {
     pending.current?.abort();
     pending.current = null;
-    silence();
+    window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     say("");
     show(undefined);
   }
   useEffect(() => {
-    window.addEventListener("stopcoach", silence);
     return () => {
-      window.removeEventListener("stopcoach", silence);
       pending.current?.abort();
-      silence();
     };
   }, []);
-  function listen(c: CoachClip) {
-    silence();
-    stop?.();
-    const audio = new Audio("data:audio/wav;base64," + c.wav);
-    player.current = audio;
-    audio.onended = () => say("Đã nghe hết mốc");
-    void audio
-      .play()
-      .then(() => {
-        if (player.current === audio) say("Đang nghe " + c.name);
-      })
-      .catch(() => {
-        if (player.current === audio) say("Không phát được. Hãy bấm nghe lại.");
-      });
-  }
   async function submit(b?: File) {
     if (busy) return;
     reset();
@@ -92,13 +81,16 @@ export function MixCoach({
     try {
       const body = JSON.stringify({
         question,
+        goal: prefs.goal,
+        level: prefs.level,
+        ...session.current,
         genre,
         aligned: !!b && aligned,
         local,
         context: ear ? "ear" : "studio",
       });
-      let a = file;
-      if (file) {
+      let a = knowledge && !b ? undefined : file;
+      if (a) {
         const check = await fetch("/api/v1/coach-input", {
           method: "POST",
           signal: abort.signal,
@@ -139,6 +131,10 @@ export function MixCoach({
       )
         throw Error();
       if (!abort.signal.aborted) {
+        session.current = {
+          previous: result.topic ?? "",
+          marker: result.listen_window ?? [],
+        };
         show(result);
         say("");
       }
@@ -154,7 +150,7 @@ export function MixCoach({
   }
   return (
     <section className="mixCoach" aria-label="Trợ lý học nhạc">
-      <small>{ear ? "BÀI NGHE · EQ" : "STUDIO  /  COACH 3.0"}</small>
+      <small>{ear ? "BÀI NGHE · EQ" : "STUDIO  /  COACH"}</small>
       <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
       {!ear && (
         <p>
@@ -165,9 +161,51 @@ export function MixCoach({
                 " s · " +
                 data.duration.toFixed(3) +
                 " s"
-              : "Bản A · Toàn tệp"
+              : "Bản A · " + file.name.slice(0, 40) + " · Toàn tệp"
             : "Hỏi kiến thức ngay hoặc chọn âm thanh A ở trên để đo."}
         </p>
+      )}
+      {!ear && (
+        <>
+          <div className="tools">
+            <button
+              aria-pressed={knowledge}
+              onClick={() => {
+                removeB();
+                readOnly(true);
+              }}
+            >
+              Hỏi kiến thức
+            </button>
+            <button
+              aria-pressed={!knowledge}
+              onClick={() => {
+                reset();
+                readOnly(false);
+              }}
+            >
+              Phân tích bài
+            </button>
+            <label>
+              Cách giải thích{" "}
+              <select
+                value={prefs.level}
+                onChange={(e) => {
+                  reset();
+                  setPrefs({
+                    ...prefs,
+                    level: e.target.value as Prefs["level"],
+                  });
+                }}
+              >
+                <option value="new">Mới học</option>
+                <option value="basic">Đã biết cơ bản</option>
+                <option value="deep">Đi sâu</option>
+              </select>
+            </label>
+          </div>
+          <CoachMemory prefs={prefs} change={setPrefs} forget={forget} />
+        </>
       )}
       <form
         onSubmit={(e) => {
@@ -175,6 +213,20 @@ export function MixCoach({
           void submit();
         }}
       >
+        {!ear && (
+          <label>
+            Mục tiêu buổi học
+            <input
+              maxLength={120}
+              value={prefs.goal}
+              placeholder="Ví dụ · Giữ bass rõ khi nghe bằng một loa"
+              onChange={(e) => {
+                reset();
+                setPrefs({ ...prefs, goal: e.target.value });
+              }}
+            />
+          </label>
+        )}
         <label>
           Câu hỏi cho Coach
           <input
@@ -232,7 +284,10 @@ export function MixCoach({
           <small>
             {answer.mode} {answer.model_id}
           </small>
+          {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
           <h3>{answer.summary}</h3>
+          {answer.explanation && <p>{answer.explanation}</p>}
+          {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
           <p>{answer.next_action}</p>
           {(answer.listen_window ?? []).length > 0 && (
             <b>
@@ -241,25 +296,20 @@ export function MixCoach({
               s
             </b>
           )}
-          {!!(answer.clips ?? []).length && (
-            <div className="tools">
-              {(answer.clips ?? []).map((c) => (
-                <button key={c.name} onClick={() => listen(c)}>
-                  {c.name}
-                </button>
-              ))}
-              <button
-                onClick={() => {
-                  silence();
-                  say("Đã dừng");
-                }}
-              >
-                Dừng nghe
-              </button>
-            </div>
+          {!!answer.clips?.length && (
+            <CoachPlayer
+              clips={answer.clips}
+              range={answer.listen_window ?? []}
+              stop={stop}
+              say={say}
+            />
           )}
           {!!(answer.observations ?? []).length && (
-            <details open>
+            <details
+              open={(answer.observations ?? []).some((o) =>
+                o.id.startsWith("B."),
+              )}
+            >
               <summary>Vì sao? · Số đo trên tệp</summary>
               {(answer.observations ?? []).map((o) => {
                 const base = o.id.startsWith("B.")
@@ -288,6 +338,30 @@ export function MixCoach({
             </details>
           )}
           <p>{answer.verify}</p>
+          {answer.reflection && <b>{answer.reflection}</b>}
+          {answer.practice && (
+            <details>
+              <summary>Bài tập và lịch ôn</summary>
+              <p>{answer.practice}</p>
+              <button
+                onClick={() => {
+                  const date = new Date();
+                  date.setDate(date.getDate() + 1);
+                  setPrefs({
+                    ...prefs,
+                    review: (
+                      date.toLocaleDateString("vi-VN") +
+                      " · " +
+                      answer.next_action
+                    ).slice(0, 220),
+                  });
+                  say("Đã điền bài ôn. Mở Ghi nhớ trên máy để lưu.");
+                }}
+              >
+                Hẹn ôn ngày mai
+              </button>
+            </details>
+          )}
           {(answer.missing_inputs ?? [])
             .filter((m) => m !== answer.next_action)
             .map((m) => (
@@ -313,7 +387,7 @@ export function MixCoach({
           )}
         </article>
       )}
-      {file && (
+      {file && !knowledge && (
         <details
           onToggle={(e) => {
             expand(e.currentTarget.open);
@@ -322,8 +396,8 @@ export function MixCoach({
         >
           <summary>Đo lại bản B</summary>
           <p>
-            Xuất cùng vùng Playlist và cùng tempo, giữ khoảng lặng đầu. Chỉ thay
-            một yếu tố.
+            So sánh A/B · Xuất cùng vùng Playlist và cùng tempo, giữ khoảng lặng
+            đầu. Chỉ thay một yếu tố.
           </p>
           {expanded && (
             <label>

@@ -16,6 +16,10 @@ from .classroom import Model
 class CoachQuestion(Model):
     question: str = Field(min_length=1, max_length=500)
     genre: str = Field(default="", max_length=60)
+    goal: str = Field(default="", max_length=120)
+    level: Literal["new","basic","deep"] = "new"
+    previous: str = Field(default="",max_length=48,pattern="^[a-z0-9-]*$")
+    marker: list[float] = Field(default_factory=list,max_length=2)
     aligned: bool = False
     local: bool = False
     context: Literal["studio", "ear"] = "studio"
@@ -24,7 +28,15 @@ class CoachQuestion(Model):
 Question = CoachQuestion
 
 
+class Claim(Model):
+    kind: Literal["observed","hypothesis","creative_option","unknown","procedure"]
+    text: str
+    scope: str
+    evidence: list[str]
+
+
 class Observation(Model):
+    algorithm: str = "audio-3.0.1"
     id: str
     metric: str
     value: float | None
@@ -49,6 +61,11 @@ class CoachClip(Model):
 
 class Advice(Model):
     mode: str = "Tra cứu ngoại tuyến"
+    topic: str = ""
+    claims: list[Claim] = []
+    explanation: str = ""
+    reflection: str = ""
+    practice: str = ""
     scope: str
     summary: str
     observations: list[Observation] = []

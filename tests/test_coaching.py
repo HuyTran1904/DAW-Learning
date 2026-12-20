@@ -22,7 +22,7 @@ def test_verified_model_and_revoke(monkeypatch,tmp_path: Path) -> None:
     monkeypatch.setattr(c.LocalOllama,"_require_local",lambda *args:None)
     def post(self,path,body):
         assert path=="/api/chat" and "https:" not in str(body)
-        return {"message":{"content":json.dumps({k:v["enum"][0] for k,v in body["format"]["properties"].items()})}}
+        return {"message":{"content":json.dumps({"source":body["format"]["properties"]["source"]["enum"][0],"reflection":"Bạn nghe thấy gì khi thử lại?"})}}
     monkeypatch.setattr(c.LocalOllama,"_post",post)
     q=Question(question="MIDI keyboard không kêu",local=True)
     result=c.coach(q,root=tmp_path)
