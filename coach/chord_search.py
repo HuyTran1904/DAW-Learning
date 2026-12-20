@@ -32,6 +32,60 @@ def _match(chords:list[Symbol],positions:list[int],allowed:list[set[str]]) -> bo
                for c,step,options in zip(chords,positions,allowed))
 
 
+# Read written pitches only to select a lesson. Do not infer the key or
+# harmonic function of a recording from the pitch names in a question.
+_SOLFEGE={"do":0,"re":2,"mi":4,"fa":5,"sol":7,"la":9,"si":11}
+_SPOKEN=re.compile(r"(?<![\w:/])([Đđ]ô|[Rr]ê|[Mm]i|[Ff]a|[Ss]ol|[Ll]a|[Ss]i|Do|Re)"
+                   r"(?:\s+(thăng|giáng|thang|giang)|([#b]))?(?![\w:/])")
+_NAMED_CHORD=re.compile(r"\b(do|re|mi|fa|sol|la|si|[a-g]) (truong bay|truong 7|bay|7|major|minor)\b")
+
+
+def written_pitch_topics(text:str, query:str) -> set[str]:
+    """Recognize a notated example in any key, including Vietnamese fixed do."""
+    # In unaccented prose, "la hop am gi" asks a question about the
+    # preceding notes. Its first word is the verb "là", not another A.
+    spoken=[m for m in _SPOKEN.finditer(text)
+            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi)\b",text[m.end():]))]
+    if len(spoken)>=2:
+        pitches=[(_SOLFEGE[fold(m[1])]+({"thang":1,"giang":-1}.get(fold(m[2] or ""),0))
+                  +_ALTER[m[3] or ""])%12 for m in spoken]
+    else:
+        pitches=[(_NOTES[m[1]]+_ALTER[m[2]])%12 for m in _SYMBOL.finditer(text)
+                 if not m[3] and not m[4]]
+    names=list(_NAMED_CHORD.finditer(query))
+    if len(names)==2 and names[0][1]==names[1][1]:
+        qualities={m[2] for m in names}
+        if qualities=={"major","minor"} and " not " in query:
+            return {"Introduction to Triads"}
+        if qualities & {"truong bay","truong 7"} and qualities & {"bay","7"}:
+            return {"Introduction to Seventh Chords"}
+    if len(pitches)<2:
+        return set()
+    first=pitches[0]
+    offsets=tuple((pitch-first)%12 for pitch in pitches)
+    if len(pitches)==2 and re.search(r"\b(?:quang|ban am|cung|khoang tu|cach nhau|may bac)\b",query):
+        if " dao " in query:
+            return {"Inversion of Intervals Explained"}
+        if offsets[1]==6:
+            return {"Augmented and Diminished Intervals"}
+        return {"Introduction to Intervals"}
+    if len(pitches)==3 and offsets[1] in {1,2,10,11} and first==pitches[-1] and re.search(
+            r"\b(?:tro ve|quay lai|ve lai|tro lai|quay ve)\b",query):
+        return {"Neighbor Tones"}
+    if len(pitches)==3 and offsets[1] in {3,4,8,9} and offsets[2] in {1,2,10,11} and re.search(
+            r"\b(?:o giua|ghe|di qua|chen)\b",query) and (offsets[1]<6)==(offsets[2]<6):
+        return {"Passing Tones"}
+    if len(pitches) in (3,4,6,8) and (len(pitches)>4 or re.search(
+            r"\b(?:hop am|chord|bo ba|ba not|bam|chong)\b",query)):
+        size=len(pitches) if len(pitches)<5 else len(pitches)//2
+        def stack(notes:tuple[int,...]) -> bool:
+            return notes[:3] in {(0,3,6),(0,3,7),(0,4,7),(0,4,8)} and (
+                len(notes)==3 or notes[3] in {9,10,11})
+        if stack(offsets[:size]) and (size==len(pitches) or stack(offsets[size:])):
+            return {"Introduction to Triads" if size==3 else "Introduction to Seventh Chords"}
+    return set()
+
+
 def chord_topics(text:str) -> set[str]:
     text=text.replace("♯","#").replace("♭","b")
     query=" "+re.sub(r"[^a-z0-9]+"," ",fold(text))+" "
@@ -46,8 +100,6 @@ def chord_topics(text:str) -> set[str]:
         result.add("The Best-Seller Progression")
     if has("ket","ket thuc","cadence") and "i" in roman and ("v" in roman or "iv" in roman):
         result.add("Cadences")
-    if not symbols:
-        return result
     major={"","maj7"}
     minor={"m","m7"}
     dominant={"","7"}
@@ -59,12 +111,17 @@ def chord_topics(text:str) -> set[str]:
         result.add("The i–VII–VI–VII Progression")
     if len(symbols)>=4 and all((a.root-b.root)%12==7 for a,b in zip(symbols,symbols[1:])):
         result.add("The Circle of Fifths Progression")
-    if result:
+    # A full progression takes precedence over any smaller run of natural notes.
+    if not result and not any(c.inversion for c in symbols):
+        result.update(written_pitch_topics(text,query))
+    if result or not symbols:
         return result
     if any(c.inversion for c in symbols):
         result.add("Inverted Triads")
     if any(c.quality.startswith("sus") for c in symbols):
         result.add('Simple "Sus" Chords')
+    if len(symbols)==2 and symbols[0].root==symbols[1].root and {c.quality for c in symbols}=={"","m"}:
+        result.add("Introduction to Triads")
     if len(symbols)>=2:
         first=symbols[0]
         if first.quality in minor and any((c.root-first.root)%12==7 and c.quality in dominant for c in symbols[1:]) and has("thay","vi sao","giong thu","gam thu","trong"):

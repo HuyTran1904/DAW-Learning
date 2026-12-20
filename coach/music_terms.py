@@ -6,6 +6,27 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Learning Music · Adding more notes": "nửa cung liên tiếp|bán cung liên tiếp|từng bán cung|từng nửa cung|thang bán cung|âm giai chromatic",
+    "Learning Music · Modes": "chế độ dorian|âm giai dorian|thay đổi chủ âm|đổi nốt chủ",
+    "Learning Music · 19-tone": "19 cung bằng nhau|19 phần bằng nhau|19 tet|19 edo",
+    "Learning Music · Whole tone": "thang toàn cung|thang âm toàn cung|các bước nguyên cung",
+    "Learning Music · Octatonic": "thang bát âm|thang âm tám nốt|thang âm octatonic",
+    "Learning Music · Pentatonic": "thang năm nốt|thang âm năm nốt|thang âm 5 âm|thang âm ngũ cung",
+    "Learning Music · Beat and tempo": "gõ chân theo nhịp|phách đều đặn|xung nhịp nền",
+    "Learning Music · Tempo and genre": "dòng nhạc theo tempo|bpm theo thể loại",
+    "Learning Music · Backbeats": "phách 2 và 4|phách hai và bốn|phách thứ hai và thứ tư",
+    "Learning Music · Make melodies": "viết giai điệu|viết melody|viết câu melody",
+    "Learning Music · Make basslines": "viết đường bass|viết bè bass|sáng tác bè trầm",
+    "Learning Music · Ride variations": "dịch cả câu nhạc|dịch cả câu melody|dịch cả giai điệu",
+    "Piano roll Snap to scale · Snap incoming MIDI": "snap pr notes|snap incoming midi|snap to scale",
+    "Piano roll Chord Stamp · Chord Stamp": "chord stamp|đóng dấu hợp âm",
+    "Piano roll Flip · Flip Horizontally": "flip horizontally|flip vertically",
+    "Piano roll Flam · Before": "flam tool|piano roll flam",
+    "Piano roll Chopper · Time Multiplier": "chop tool|piano roll chopper",
+    "Piano roll Scale Levels · Multiply": "scale levels|piano roll multiply",
+    "Piano roll Articulate · Articulate": "quick legato|piano roll legato",
+    "Piano roll Limit · Limit selector": "piano roll limit|limit selector",
+    "Piano roll Arpeggiator · Range pattern": "piano roll arpeggiator|range pattern",
     "Fruity Delay 3 · Tempo Sync": "echo sync|tempo sync delay|delay sync|đồng bộ tiếng lặp",
     "Standing waves on strings": "sóng dừng|sóng đứng|phím 12|phím mười hai|nút sóng|chiều dài dây đàn",
     "Inharmonicity in stiff strings": "bồi âm không đều|bồi âm bị lệch|đỉnh phổ dây|sai lệch hài|inharmonic partials",
@@ -154,6 +175,8 @@ def context_weight(section: str, concepts: set[str]) -> int:
             return -20
         if section=="The Major Scale":
             return -12
+    if section=="Start knob" and concepts & {"quang tam","quang 8","octave"}:
+        return -18
     if section=="Introduction to Seventh Chords" and concepts & {"voicing","be mo","jazz","extension"}:
         return -10
     if section=="How to Analyze Jazz Chords" and "jazz" in concepts and concepts & {

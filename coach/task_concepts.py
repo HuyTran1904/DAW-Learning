@@ -12,9 +12,9 @@ from .music_terms import normalized
 from .chord_search import chord_topics
 from .intent import accented_non_drum
 
-_CHANGE="đổi hợp âm|thay hợp âm|chuyển hợp âm|hợp âm mới|hợp âm sau|hợp âm kế|đổi hòa âm|đổi hòa thanh|chuyển hòa âm"
+_CHANGE="đổi hợp âm|thay hợp âm|chuyển hợp âm|hợp âm mới|hợp âm sau|hợp âm kế|đổi hòa âm|đổi hòa thanh|chuyển hòa âm|hợp âm trước"
 _CHORD="hợp âm|chord|hợp âm ba|bộ ba|triad"
-_HOLD="giữ nốt|giữ âm|kéo nốt|nốt cũ|nốt treo|ngân qua|nối qua|giữ sang|ngân sang"
+_HOLD="giữ nốt|giữ âm|kéo nốt|nốt cũ|nốt treo|ngân qua|nối qua|giữ sang|ngân sang|còn ngân|vẫn ngân|còn vang"
 _BACK="về nốt cũ|quay lại|trở lại|trở về|quay về|về lại|về âm cũ|về nốt ban đầu"
 _UP="đi lên|lên một bậc|lên nửa cung|giải lên|tiến lên|nhích lên"
 _DOWN="đi xuống|xuống một bậc|xuống nửa cung|giải xuống|hạ xuống|lùi xuống"
@@ -32,9 +32,30 @@ _VOICING="bè|voicing|xếp nốt|xếp lại|thứ tự nốt|bố trí|xếp c
 _INSTRUMENT="midi|keyboard|bàn phím|phím đàn|controller|piano điện|đàn ngoài|đàn rời|đàn usb"
 _CADENCE="kết|kết câu|kết đoạn|dừng ở|kết thúc|kết ở|chốt|điểm nghỉ"
 _ROOT="chủ|chủ âm|hợp âm chủ|tonic|bậc i|bậc một|bậc 1"
-_BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp"
+_BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dưới"
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Learning Music · Adding more notes":[("liên tục|liên tiếp|lần lượt","từng bán cung|từng nửa cung|từng bán âm"),("phím trắng đen|phím đen trắng|phím đen và trắng|phím trắng và đen","liền nhau|liên tiếp|tuần tự|lần lượt")],
+    "Learning Music · Modes":[("phím trắng|cùng các nốt|cùng tập nốt|cùng bộ nốt","nốt chủ|âm chủ|nốt kết|chủ âm|nốt trung tâm")],
+    "Learning Music · 19-tone":[("19|mười chín","quãng tám|quãng 8|octave","chia|phần|bậc|bước|khoảng")],
+    "Learning Music · Whole tone":[("thang âm|gam|âm giai","từng một cung|chỉ có nguyên cung|mỗi bước một cung|toàn bước nguyên|toàn các bước nguyên")],
+    "Learning Music · Octatonic":[("thang âm|âm giai|gam|bước","nửa cung|bán âm|bán cung","một cung|nguyên cung|hai bán âm","luân phiên|lặp lại|xen kẽ|xen nhau")],
+    "Learning Music · Pentatonic":[("thang âm|gam|âm giai","năm nốt|5 nốt|năm âm|5 âm|năm bậc|5 bậc")],
+    "Learning Music · Beat and tempo":[("beat|phách","gõ chân|dậm chân|nhịp chân|đập chân|vỗ tay đều")],
+    "Learning Music · Tempo and genre":[("tempo|bpm|tốc độ","dòng nhạc|thể loại|thể nhạc|phong cách")],
+    "Learning Music · Backbeats":[("phách|nhịp","hai và bốn|2 và 4|hai bốn|2 4","vỗ|nhấn|clap|snare")],
+    "Learning Music · Make melodies":[("viết|sáng tác|làm|nghĩ|tạo","melody|giai điệu","dễ hát|đơn giản|đơn tuyến|ngân nga")],
+    "Learning Music · Make basslines":[("bass|bè trầm|bassline","hợp âm|hòa âm|hòa thanh","trống|nhịp trống|drum|tiết tấu")],
+    "Learning Music · Ride variations":[("melody|giai điệu|câu nhạc","muộn|sớm|lùi|dịch|trễ","một phách|1 phách|một beat")],
+    "Piano roll Snap to scale · Snap incoming MIDI":[(_FL,"midi|nốt|cao độ","đúng gam|theo gam|theo thang âm|vào gam|theo âm giai|vào thang âm")],
+    "Piano roll Chord Stamp · Chord Stamp":[(_FL,"chèn|tạo|đặt|thêm","hợp âm|chord","dưới|bè cao|trên cùng|cao nhất|bè trên")],
+    "Piano roll Flip · Flip Horizontally":[(_FL,"lật|đảo ngược|đọc ngược|chạy ngược|phát ngược","nốt|giai điệu|thứ tự|câu nhạc")],
+    "Piano roll Flam · Before":[(_FL,"snare|tiếng trống|cú đánh|trống con","sát nhau|nhát phụ|nốt phụ|cú phụ|liền sát|hai cú")],
+    "Piano roll Chopper · Time Multiplier":[(_FL,"nốt dài|một nốt|note dài","chia|cắt|chặt|tách","ngắn|mẫu|nhiều nốt|đều")],
+    "Piano roll Scale Levels · Multiply":[(_FL,"velocity|lực đánh|lực nhấn","nhân|tỉ lệ|tỷ lệ|gấp đôi|cùng một lượng|cộng thêm")],
+    "Piano roll Articulate · Articulate":[(_FL,"nốt|note|giai điệu","nối liền|liền tiếng|ngắt tiếng|nối đuôi|legato|staccato")],
+    "Piano roll Limit · Limit selector":[(_FL,"giới hạn|hạn chế|bó hẹp","âm vực|vùng phím|khoảng cao độ|tầm nốt|cao độ")],
+    "Piano roll Arpeggiator · Range pattern":[(_FL,"rải|arpeggio","quãng tám|quãng 8|octave")],
     "Find next empty":[(_FL,"mẫu nhịp|mẫu trống|mẫu mới","chỗ trống|mẫu tiếp|mẫu kế|tìm ô|tìm mẫu|vị trí trống"),(_FL,"mẫu mới|mẫu tiết tấu|mẫu trống|pattern","thêm|tạo|giữ mẫu|trống tiếp|mới")],
     "Deselect":[("piano roll|nốt midi","chiều dài|rút ngắn|chọn nhiều|một nốt|bỏ chọn|độ dài|bỏ vùng chọn")],
     "MIDI":[("tệp mid|file mid|file midi|tệp midi","tạo|xuất|ghi ra|lưu|chuyển|phần mềm khác")],
@@ -87,7 +108,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Cadences":[(_CADENCE,"kết tại|kết ở|hợp âm v|bậc v|bậc i|chủ âm|âm át|v và|v i|lửng|trọn|khép|chưa xong|chưa hết")],
     "Introduction to Seventh Chords":[(_CHORD,"trưởng bảy|bảy át|thứ bảy|bảy trưởng|bảy thứ|trưởng 7|thứ 7|át 7"),("bộ ba|hợp âm ba|triad|hợp âm 3","thêm quãng ba|thêm nốt|chồng thêm|thêm âm|thêm một quãng")],
     "The Circle of Fifths Progression":[("gốc|hợp âm|bass|gốc hợp âm","xuống quãng năm|xuống quãng 5|xuống từng quãng năm|xuống từng quãng 5|lên quãng bốn|lên quãng 4|xuống năm|lên bốn|cách quãng năm|theo quãng năm|giảm quãng năm")],
-    "Harmonic Rhythm":[("vòng hợp âm|hợp âm|hòa âm|chord","mấy phách|bao nhiêu phách|bao nhiêu ô|mấy ô|mấy lần","giữ|đổi|chuyển|thay|kéo dài"),("đổi hợp âm|thay hợp âm|chuyển hợp âm|hòa thanh|đổi chord|vòng hòa âm","ô|mỗi phách|theo phách|nhanh chậm|bao lâu|tốc độ|mấy lần|bao nhiêu lần|dày hơn")],
+    "Harmonic Rhythm":[("bao lâu|mấy phách|bao nhiêu ô","sang|chuyển sang|chuyển qua|đổi sang","hợp âm|chord|hòa âm"),("vòng hợp âm|hợp âm|hòa âm|chord","mấy phách|bao nhiêu phách|bao nhiêu ô|mấy ô|mấy lần","giữ|đổi|chuyển|thay|kéo dài"),("đổi hợp âm|thay hợp âm|chuyển hợp âm|hòa thanh|đổi chord|vòng hòa âm","ô|mỗi phách|theo phách|nhanh chậm|bao lâu|tốc độ|mấy lần|bao nhiêu lần|dày hơn")],
     "Harmonic Function":[("nhóm hợp âm|nhóm chức năng|chức năng|vai trò","sang át|hợp âm át|chuẩn bị át|đến át|về át|át âm|bậc v"),("hòa thanh|chức năng|hòa âm","t s d|t d s|chủ âm|hạ át"),("hòa thanh|hòa âm|hợp âm","ổn định|tạo căng|sức căng","nhóm|vai trò|chức năng|giải quyết"),(_ROOT,"át|âm át|át âm|dominant|hợp âm át|bậc v|tiền át|hạ át|về chủ")],
     "Mode Mixture":[("mượn|vay|vay mượn","giọng thứ|thứ cùng|hợp âm thứ|điệu thứ|giọng trưởng","chủ|âm chủ|cùng tên|cùng giọng|cùng gốc"),("đô trưởng|trưởng|gam trưởng|giọng trưởng","iv thứ|fa thứ|hợp âm mượn|mượn từ|thứ cùng tên|cùng chủ|mượn của")],
     "Suspension":[("nốt nghịch|âm nghịch|âm treo|âm giữ|nốt giữ","giải|đi|giải quyết","xuống|xuống dưới|đi xuống|hướng xuống"),(_HOLD,_CHANGE,_DOWN)],

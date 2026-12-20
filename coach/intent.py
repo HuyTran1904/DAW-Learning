@@ -69,7 +69,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # A named Piano roll tool is more specific than its target (a pattern,
     # a selection or incoming MIDI). Let retrieval check the DAW and source.
     roll_tool=has("riff machine|chopper|arpeggiator|range pattern|flam tool|claw machine|limit tool|flip (?:horizontally|vertically)|randomizer|scale levels|lfo tool|chord stamp|articulate|quick legato")
-    scale_snap=has("snap (?:to scale|incoming midi|pr notes)")
+    scale_snap=has("snap (?:to scale|incoming midi|pr notes)") or (
+        has("fl|fl studio|piano roll") and has("theo gam|theo thang am|dung gam|vao gam|theo am giai|vao thang am")
+    )
     if not roll_tool and has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
@@ -104,6 +106,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # introduces a position here when it actually precedes a number.
     if not has(r"giay|ms|s|o nhip|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
+        q=re.sub(r"\bphach (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
     if has("giay am|thoi gian am"):
         return unclear()
