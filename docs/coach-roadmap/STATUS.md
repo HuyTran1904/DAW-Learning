@@ -1,0 +1,8 @@
+
+# Coach PC 3.0.1 → 3.3
+
+- 5f99858 + diff · P0 IN_PROGRESS · Windows Py 3.11.9 Node 22.22. Baseline git archive 5f99858, .local-grading/road33/base/results.txt, pytest -q 849 pass. 3.0.1 A–C FAIL trước sửa · tests/test_teacher.py 38 fail 25 pass, Edge teacher-pc 1366 giây 1 sai, đóng B vẫn gửi 1024088 thay vì 512044 byte, Pattern 2 trả EQ 2. Tiếp theo · Sửa coach/intent.py, api/mix_coach.py, api/coaching.py, MixCoach.tsx. Chạy lại regression và kiểm tra Edge.
+
+- 5f99858 + diff · 3.0.1-A PASS có giới hạn · coach/intent.py và api/mix_coach.py chọn mốc trước decode. pytest tests/test_teacher.py tests/test_mix_coach.py -k 'not intent' 40 pass 28 deselect, marker.txt. Chưa xác nhận UI. Tiếp theo · Kiểm tra B và nguồn trên Edge, hồi quy toàn bộ.
+
+- 5f99858 + diff · P0 PASS baseline 5f99858 Windows Edge 54/54, FE 13/13, Python 849/849, legacy 24+4, blind 39/40, holdout 38/40 · base/results.txt và eval-*.log. 3.0.1-B/C IN_PROGRESS · 6 ghi chú Image-Line, POST /coach-input, bỏ B khi đóng, định tuyến chủ đề. pytest tests/test_{teacher,mix_coach,coaching,knowledge}.py 79 pass g2.txt. Edge --workers=1 path-pc teacher-pc 8 pass green/edge.log trước bổ sung kiểm tra bỏ B. Đã xem ảnh road33{red2,green}1366.png. Chưa đủ stress đa tab. Tiếp theo · Chạy suite trên snapshot, kiểm tra hồi quy, audit và validate riêng ở 3.1.

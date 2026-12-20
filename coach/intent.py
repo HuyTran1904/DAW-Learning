@@ -1,0 +1,98 @@
+"""Preserve the original Vietnamese question while matching whole musical concepts."""
+from dataclasses import dataclass
+import re
+import unicodedata
+
+
+def fold(text: str) -> str:
+    return unicodedata.normalize("NFD", text.lower().replace("đ","d")).encode("ascii","ignore").decode()
+
+
+@dataclass(frozen=True)
+class Intent:
+    original: str
+    skill: str
+    kind: str
+    source: str = ""
+    time: tuple[float,...] = ()
+    clarify: str = ""
+
+
+VALUE=r"-?(?:\d+:[0-5]\d|\d+)(?:[.,]\d+)?"
+POINT=re.compile(rf"(?:\bgiay\s*({VALUE})|(?<![\w:])({VALUE})\s*(?:s|giay)\b|(?<!\w)(\d+:[0-5]\d(?:[.,]\d+)?))")
+RANGE=re.compile(rf"\b(?:tu\s+)?(?:giay\s*)?({VALUE})\s*(?:s|giay)?\s*(?:den|toi|–|-)\s*(?:giay\s*)?({VALUE})\s*(?:s|giay)?\b")
+
+
+def seconds(raw: str) -> float:
+    parts=raw.replace(",",".").split(":")
+    return float(parts[-1])+(60*float(parts[0]) if len(parts)>1 else 0)
+
+
+def parse(text: str) -> Intent:
+    q=fold(text.replace("−","-").replace("–","-")).replace("patern","pattern").replace("automtion","automation")
+    def has(expr: str) -> bool:
+        return bool(re.search(r"\b(?:"+expr+r")\b",q))
+    def lesson(skill: str, source: str, kind: str="procedure") -> Intent:
+        return Intent(text,skill,kind,source)
+    if not has("fruity balance") and has("automation clips?|automation|tu dong hoa"):
+        return lesson("automation","fl-automation")
+    if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc"):
+        return lesson("pattern","fl-pattern")
+    if has("midi|controller|ban phim|keyboard"):
+        if has("tre|latency|delay|buffer"):
+            return lesson("latency","fl-audio","device")
+        if has("xuat|export"):
+            return lesson("export","fl-midi-export")
+        if has("pad|kick|hi[ -]?hat|bo trong"):
+            return lesson("pads","fl-fpc")
+        if has("ghi|luu|record|thu"):
+            return lesson("record","fl-record")
+        if has("input|enable|khong keu|khong co tieng|mat tieng|chuot"):
+            return lesson("input","fl-midi","device")
+    if has("piano roll|pianoroll"):
+        if has("snap|luoi") and not has("keo dai|bo chon|chon vung"):
+            return lesson("snap","fl-piano")
+        for expr,key in [("bo chon","deselect"),("keo dai|do dai","length"),("to den|chon vung|chon not","select")]:
+            if has(expr):
+                return lesson(key,"fl-edit")
+    if has("hi[ -]?hat|hat") and "hát" not in text.lower() and has("groove|r&b|rnb|velocity"):
+        return lesson("hat","fl-velocity","creative")
+    if has("cham|lech nhip|metronome|sai nhip|dung bpm") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+        return lesson("timing","rb-toledo","concept")
+    if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
+        return lesson("vocal","pop-bvs","clarify")
+    if has("o nhip|giay thu|phach thu"):
+        return Intent(text,"","clarify",clarify="Cho biết mốc giây từ đầu tệp, hoặc BPM, nhịp và phách đầu.")
+    span=RANGE.search(q) if has("giay|tu") or re.search(r"\d+s\b",q) else None
+    matches=list(POINT.finditer(q if not span else q[:span.start()]+" "+q[span.end():]))
+    points=tuple(seconds(next(s for s in m.groups() if s)) for m in matches)
+    if span:
+        points=tuple(map(seconds,span.groups()))+points
+    if len(matches)>1 or (span and matches) or any(t<0 for t in points) or (span and points[0]>=points[1]):
+        return Intent(text,"","clarify",clarify="Chọn một mốc không âm hoặc một khoảng có đầu nhỏ hơn cuối.")
+    for expr,key in [(r"mono|pha|stereo|triet","mono"),("bass|kick|808|tram","bass"),
+                     ("lufs|loudness|do lon|am luong|rms","level"),("peak|clip|clipping|dinh|vo tieng|meo","peak"),
+                     ("sua gi|bai toi|ban b|file b","overview")]:
+        if has(expr):
+            kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
+            return Intent(text,key,kind,time=points)
+    return Intent(text,"","measure" if points else "knowledge",time=points)
+
+
+def window(points: tuple[float,...], start: float, length: float, rate: int) -> tuple[float,float]:
+    """Half-open coordinates. Place point on a local half-second cell."""
+    if not points:
+        return start,length
+    t=points[0]
+    end=start+length
+    if not start<=t<end or (len(points)==2 and points[1]>end+1e-10):
+        raise ValueError(f"Ngoài đoạn {start:.3f}–{end:.3f} s.")
+    if len(points)==2:
+        lo,hi=points
+    else:
+        lo=max(start,min(start+int((t-start)*2)*.5,end-.5))
+        hi=min(end,lo+.5)
+    first,stop=round(lo*rate),round(hi*rate)
+    if stop-first<round(.5*rate):
+        raise ValueError("Đoạn này ngắn hơn cửa sổ đo tối thiểu 0,5 giây.")
+    return first/rate,(stop-first)/rate

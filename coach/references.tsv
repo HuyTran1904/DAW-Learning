@@ -27,3 +27,9 @@ mir-onset	librosa	https://librosa.org/doc/0.11.0/generated/librosa.onset.onset_d
 audio-spec	W3C	https://www.w3.org/TR/webaudio-1.0/	down-mixing	downmix stereo mono
 aud-norm	Audacity	https://manual.audacityteam.org/man/normalize.html	DC offset	normalize dc offset
 aud-click	Audacity	https://manual.audacityteam.org/man/click_removal.html	click	click removal
+fl-pattern	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm	Find next empty	Pattern playlist them mau moi
+fl-record	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm	Note recording filter	record notes ghi luu not MIDI
+fl-fpc	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm	MIDI note	FPC drum pads kick hi-hat MIDI
+fl-edit	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Deselect	select length snap chon vung bo chon keo dai not
+fl-velocity	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Graph Editor	velocity accent groove hi-hat
+fl-midi-export	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm	MIDI	MIDI file export xuat not

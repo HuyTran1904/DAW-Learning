@@ -2,8 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 from math import log10
-import re
-import unicodedata
+from coach.intent import parse, window
 from typing import Literal
 
 import numpy as np
@@ -62,10 +61,6 @@ class Advice(Model):
     clips: list[CoachClip] = []
 
 
-def fold(text: str) -> str:
-    return unicodedata.normalize("NFD", text.lower().replace("đ", "d")).encode("ascii", "ignore").decode()
-
-
 def clarify(reason: str, need: str) -> Advice:
     return Advice(scope="missing", summary=reason, missing_inputs=[need], next_action=need,
                   verify="Kiểm tra lại dữ liệu trước khi kết luận.")
@@ -87,7 +82,9 @@ def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[Co
 
 
 def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | None) -> Advice:
-    text = fold(q.question)
+    intent = parse(q.question)
+    if intent.clarify:
+        return clarify(intent.clarify, "Ghi rõ một khoảng giây từ đầu tệp.")
     if not a:
         return clarify("Chưa có số đo của bài.", "Chọn WAV A và đo đoạn cần nghe.")
     if b and not q.aligned:
@@ -97,6 +94,13 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         return clarify("Thời lượng A và B khác nhau.", "Xuất lại cùng vùng Playlist, không cắt đuôi.")
     if duration is None and info.needs_selection:
         return clarify("Bản dài cần chọn đoạn.", "Chọn Từ giây và Độ dài rồi bấm Đo đoạn.")
+    if intent.time:
+        try:
+            start,duration=window(intent.time,start,duration if duration is not None else info.seconds-start,info.rate)
+        except ValueError as exc:
+            return clarify(str(exc), "Chọn lại mốc nằm trong đoạn đã đo.")
+        if not intent.skill:
+            return clarify("Chưa rõ đặc điểm cần đo.", "Nêu vấn đề như mono hoặc đỉnh mẫu.")
     reports = [analyze(raw, start=start, duration=duration) for raw in (a,b) if raw]
     r = reports[0]
     start = r.source_start
@@ -104,37 +108,32 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
     end = start+length
     if any(abs(x.source_start-start)>1e-5 or abs(len(x.samples)/x.rate-length)>1e-5 for x in reports):
         return clarify("Cửa sổ lệch mẫu.", "Xuất cùng sample rate và cùng mốc bắt đầu.")
-    at = re.search(r"giay\s*(\d+(?:[.,]\d+)?)",text)
-    if at and not start <= float(at[1].replace(",", ".")) < end:
-        return clarify(f"Ngoài đoạn {start:.3f}–{end:.3f} s.", "Chọn lại mốc nằm trong đoạn đã đo.")
-    if at and not re.search("mono|bass|peak|dinh|lufs|kick",text):
-        return clarify("Mốc nằm trong đoạn nhưng chưa rõ đặc điểm cần đo.", "Chọn một đoạn quanh mốc và nêu vấn đề như mono hoặc đỉnh mẫu.")
     if not r.peak:
         result = clarify("Đoạn A im lặng.", "Kiểm tra mute và đường từ Insert đến Master rồi xuất lại.")
         result.lesson_id = "signal_flow"
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
         return result
-    weakest = weakest_mono(r)
-    if re.search(r"mono|\bpha\b|stereo|triet", text):
-        topic = "mono"
-    elif re.search("bass|kick|808|tram", text):
-        topic = "bass"
-    elif re.search("lufs|loud|do lon|am luong", text):
-        topic = "level"
-    elif re.search("peak|clip|dinh|vo tieng|meo", text):
-        topic = "peak"
-    else:
+    topic = intent.skill
+    weakest = None
+    if topic == "mono" and intent.time:
+        try:
+            weakest = mono_measurement(r,[0.,length])
+        except ValueError as exc:
+            return clarify(str(exc),"Chọn đoạn stereo có tiếng.")
+    elif topic not in {"peak","level","bass"}:
+        weakest = weakest_mono(r)
+    if topic not in {"peak","level","mono","bass"}:
         topic = "mono" if weakest and (weakest["cancelled"] or weakest["mono_delta_db"] < -6) else "peak"
-    lo,hi = 0.,min(3.,length)
+    lo,hi = 0.,length if intent.time else min(3.,length)
     if topic == "mono":
         if not weakest:
             return clarify("Không có cửa sổ stereo đủ tín hiệu.", "Xuất WAV stereo có tiếng dài ít nhất 0,5 giây.")
         lo,hi = weakest["window_s"]
         result = Advice(scope=topic, lesson_id="stereo_width",
-            summary="Hai kênh trái và phải triệt tiêu hoàn toàn khi cộng. Bản mono A sẽ im lặng." if weakest["cancelled"]
-            else "Nghe đoạn có tỷ lệ RMS mono so với stereo thấp nhất trong các cửa sổ đã kiểm tra.",
+            summary="Hai kênh trái và phải triệt tiêu hoàn toàn khi cộng. Chỉ đoạn này của A im khi gộp mono." if weakest["cancelled"]
+            else "So mức hiệu dụng (RMS) khi gộp mono ngay tại đoạn đã hỏi." if intent.time else "Tổng quan · Nghe đoạn có tỷ lệ RMS mono so với stereo thấp nhất trong các cửa sổ đã kiểm tra.",
             next_action="Trong Mixer, xoay Stereo separation của Insert sang hết phải để thử mono rồi trả về ban đầu.",
-            limitations=["Quét cửa sổ 0,5 s đủ tín hiệu. Không xác định được plugin hay track gây ra từ bản mix."],
+            limitations=[("Chỉ đo đoạn đã hỏi." if intent.time else "Tổng quan · Quét cửa sổ 0,5 s đủ tín hiệu.")+" Không xác định được plugin hay track gây ra từ bản mix."],
             verify="So gốc và mono ở cùng hệ số phát. Tắt thử một hiệu ứng mở rộng stereo rồi xuất B.")
     elif topic == "bass":
         result = Advice(scope=topic,lesson_id="spectrum", summary="Tỷ lệ năng lượng trầm của cả đoạn không chứng minh bass che kick.",
@@ -143,8 +142,9 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
             verify="So cùng nhịp và mức phát, chú ý đầu kick khi thêm bass.",missing_inputs=["Stem kick và bass cùng mốc, kèm nhịp cần nghe."])
     elif topic == "peak":
         t = r.peak_location[0]/r.rate
-        lo = max(0.,min(t-0.5,length-1.))
-        hi = min(length,lo+1.)
+        if not intent.time:
+            lo = max(0.,min(t-0.5,length-1.))
+            hi = min(length,lo+1.)
         result = Advice(scope=topic,lesson_id="gain_staging",summary=f"Đỉnh mẫu A đầu tiên ở {start+t:.3f} s.",
             limitations=["Đỉnh mẫu không phải đỉnh nội suy và không chứng minh méo nghe được."],
             next_action="Thử hạ mức Insert trước hiệu ứng quá tải trong Mixer.",verify="So tiếng vỡ tại mốc với bản giảm gain đã cân mức khi nghe.")

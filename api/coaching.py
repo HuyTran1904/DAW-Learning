@@ -8,7 +8,8 @@ import sqlite3
 from coach import knowledge as kb
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
-from .mix_coach import Advice, Question, Source, clarify, fold, measure
+from .mix_coach import Advice, Question, Source, clarify, measure
+from coach.intent import fold, parse
 
 
 MODEL="qwen2.5:0.5b"
@@ -48,26 +49,34 @@ def generate(client: LocalOllama, result: Advice, question: Question) -> str:
     return data["lead"]+" · "+data["instruction"]+" "+data["reflection"]
 
 
+def needs_audio(q: Question) -> bool:
+    return (q.context=="studio" and parse(q.question).kind=="measure"
+            and not BLOCK.search(fold(q.question+" "+q.genre)))
+
+
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
           root: Path=kb.DEFAULT) -> Advice:
     text=fold(q.question)
+    intent=parse(q.question)
     if q.context=="ear":
         result=Advice(scope="ear",summary="Nghe tiếng vỗ tay ở giây 0,5. Chú ý độ sáng của âm.",
                       next_action="Nghe A rồi B tại cùng mốc, sau đó thử X.",verify="Đổi thứ tự nghe và tự chọn bản giống X.",
                       lesson_id="spectrum")
     elif BLOCK.search(text+" "+fold(q.genre)):
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
-    elif re.search(r"cham|diem vocal|\d+/10",text):
+    elif intent.clarify:
+        return clarify(intent.clarify, "Ghi rõ một khoảng giây từ đầu tệp.")
+    elif "chấm" in q.question.lower() or re.search(r"cham diem|diem vocal|\d+/10",text):
         return clarify("Không chấm điểm tùy ý.","Cần bản thu, mục tiêu và tiêu chí nghe.")
     elif re.search(r"\b(ban b|file b)\b",text) and not (b and q.aligned):
         return clarify("Chưa có bản B đã căn.","Chọn Đo lại bản B và xác nhận cùng mốc.")
-    elif not a and re.search(r"che|mask",text) and re.search("kick|808|bass",text):
+    elif not a and intent.skill=="bass" and re.search(r"che|mask",text) and re.search("kick|808|bass",text):
         result=Advice(scope="bass",lesson_id="spectrum",summary="Không thể xác nhận che lấp từ bản mix.",
             next_action="Solo kick và bass trên hai Insert rồi bật cả hai.",verify="So cùng vị trí và mức phát.",
             missing_inputs=["Cần stem kick và bass xuất cùng mốc."])
-    elif not a and re.search(r"giay\s*\d|bai toi|tep nay|file nay|ban mix nay|ban phoi cua toi|den dinh",text):
+    elif not a and (intent.time or intent.skill=="overview" or re.search(r"giay\s*\d|bai toi|tep nay|file nay|ban mix nay|ban phoi cua toi|den dinh",text)):
         return clarify("Chưa có số đo.","Chọn bản A và đoạn muốn kiểm tra.")
-    elif a and (re.search(r"mono|bass|kick|808|tram|lufs|loud|do lon|peak|clip|dinh|meo|giay\s*\d|stereo|sua gi|bai toi|ban b|file b|am luong|triet",text)):
+    elif a and intent.kind=="measure":
         result=measure(q,a,b,start,duration)
         if result.scope=="missing":
             return result
@@ -95,7 +104,18 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
             result.summary=primary["title"]
             result.next_action=primary["note"]
             result.limitations=["Bài thử dựa trên tài liệu, chưa phải kết luận về bản thu."]
-            if re.search("808|bass|kick",text) and "che" in text:
+            if intent.skill=="automation":
+                result.next_action="Nhấp phải núm điều khiển gốc của FL Studio → Create automation clip. "+primary["note"]
+            elif intent.skill=="vocal":
+                result.summary="Giọng chính bị lấp ở câu nào? Hãy đánh dấu mốc nghe."
+                result.next_action="Giữ mức nghe cố định. So giọng chính riêng rồi cùng backing (phần đệm). Ghi lại từ nào khó nghe."
+                result.missing_inputs=["Cần mốc và hai stem lead, backing cùng điểm xuất để đối chiếu."]
+            elif intent.skill=="timing":
+                result.summary="BPM là tốc độ. Nếu độ lệch tăng dần, kiểm tra tempo. Nếu lệch đều, kiểm tra mốc đầu và độ trễ khi chơi."
+                result.next_action="Nghe bass với metronome. Thử bản sao tắt swing (độ đưa nhịp), rồi so với bản gốc xem cách đặt nốt hơi sau phách có tạo cảm giác mong muốn không."
+            elif intent.skill=="hat":
+                result.summary="Thử thay đổi lực đánh trước khi dịch nốt."
+            elif re.search("808|bass|kick",text) and "che" in text:
                 result.summary="Bản mix không đủ để xác nhận kick bị che."
                 result.missing_inputs=["Cần stem kick và bass cùng mốc. Solo từng bè rồi bật cả hai."]
             elif re.search("lufs|loudness",text):

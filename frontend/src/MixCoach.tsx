@@ -25,6 +25,7 @@ export function MixCoach({
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
+  const bInput = useRef<HTMLInputElement>(null);
   const pending = useRef<AbortController | null>(null);
   const player = useRef<HTMLAudioElement | null>(null);
   function silence() {
@@ -33,6 +34,12 @@ export function MixCoach({
       player.current.removeAttribute("src");
       player.current = null;
     }
+  }
+  function removeB() {
+    reset();
+    if (bInput.current) bInput.current.value = "";
+    choose(undefined);
+    confirm(false);
   }
   function reset() {
     pending.current?.abort();
@@ -66,6 +73,7 @@ export function MixCoach({
       });
   }
   async function submit(b?: File) {
+    if (busy) return;
     reset();
     const abort = new AbortController();
     pending.current = abort;
@@ -82,7 +90,31 @@ export function MixCoach({
       say("Quá thời gian. Thử lại ở chế độ ngoại tuyến.");
     }, 115000);
     try {
-      const params = new URLSearchParams({ size: String(file?.size || 0) });
+      const body = JSON.stringify({
+        question,
+        genre,
+        aligned: !!b && aligned,
+        local,
+        context: ear ? "ear" : "studio",
+      });
+      let a = file;
+      if (file) {
+        const check = await fetch("/api/v1/coach-input", {
+          method: "POST",
+          signal: abort.signal,
+          headers: { "x-classroom": "1", "content-type": "application/json" },
+          body,
+        });
+        if (!check.ok) throw Error();
+        if ((await check.json()) !== true) {
+          if (b) {
+            say("Hãy nêu phép đo cần đối chiếu, ví dụ mono hoặc đỉnh mẫu.");
+            return;
+          }
+          a = undefined;
+        }
+      }
+      const params = new URLSearchParams({ size: String(a?.size || 0) });
       if (data) {
         params.set("start", String(data.start));
         params.set("duration", String(data.duration));
@@ -92,17 +124,9 @@ export function MixCoach({
         signal: abort.signal,
         headers: {
           "x-classroom": "1",
-          "x-question": encodeURIComponent(
-            JSON.stringify({
-              question,
-              genre,
-              aligned,
-              local,
-              context: ear ? "ear" : "studio",
-            }),
-          ),
+          "x-question": encodeURIComponent(body),
         },
-        body: new Blob([...(file ? [file] : []), ...(b ? [b] : [])]),
+        body: new Blob([...(a ? [a] : []), ...(b ? [b] : [])]),
       });
       if (!response.ok) throw Error();
       const result: Advice = await response.json();
@@ -148,7 +172,7 @@ export function MixCoach({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void submit(aligned ? version : undefined);
+          void submit();
         }}
       >
         <label>
@@ -264,9 +288,11 @@ export function MixCoach({
             </details>
           )}
           <p>{answer.verify}</p>
-          {(answer.missing_inputs ?? []).map((m) => (
-            <p key={m}>{m}</p>
-          ))}
+          {(answer.missing_inputs ?? [])
+            .filter((m) => m !== answer.next_action)
+            .map((m) => (
+              <p key={m}>{m}</p>
+            ))}
           <details open>
             <summary>Nguồn và giới hạn</summary>
             {(answer.limitations ?? []).map((l) => (
@@ -278,7 +304,7 @@ export function MixCoach({
                   {s.author} · {s.title} · {s.section}
                 </a>
                 <br />
-                {s.note}
+                {s.note !== answer.next_action && s.note}
               </p>
             ))}
           </details>
@@ -288,7 +314,12 @@ export function MixCoach({
         </article>
       )}
       {file && (
-        <details onToggle={(e) => expand(e.currentTarget.open)}>
+        <details
+          onToggle={(e) => {
+            expand(e.currentTarget.open);
+            if (!e.currentTarget.open) removeB();
+          }}
+        >
           <summary>Đo lại bản B</summary>
           <p>
             Xuất cùng vùng Playlist và cùng tempo, giữ khoảng lặng đầu. Chỉ thay
@@ -298,6 +329,7 @@ export function MixCoach({
             <label>
               Chọn bản B
               <input
+                ref={bInput}
                 type="file"
                 accept=".wav,.flac,.mp3"
                 onChange={(e) => {
@@ -319,8 +351,13 @@ export function MixCoach({
             />{" "}
             Tôi đã căn cùng mốc
           </label>
+          {version && (
+            <button type="button" onClick={removeB}>
+              Bỏ B · {version.name.slice(0, 32)}
+            </button>
+          )}
           <button
-            disabled={busy || !version || !aligned}
+            disabled={busy || !expanded || !version || !aligned}
             onClick={() => submit(version)}
           >
             Đối chiếu tại mốc A

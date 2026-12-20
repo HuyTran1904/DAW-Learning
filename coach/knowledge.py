@@ -191,7 +191,12 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
 def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
-    tokens=terms(query[:500])
+    from .intent import parse
+    intent=parse(query[:500])
+    if intent.source:
+        generation,rows=lookup((intent.source,),root)
+        return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
+    tokens={t for t in terms(query[:500]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if not tokens:
         return version,[]
     # Intersect with current rights even if an older generation was restored.

@@ -216,6 +216,10 @@ def create_app(path: Path) -> FastAPI:
     def project_import(item: studio.Project) -> studio.Project:
         return item
 
+    @api.post("/coach-input")
+    def coach_input(item: mix_coach.Question) -> bool:
+        return coaching.needs_audio(item)
+
     @api.post("/mix-coach")
     async def ask_coach(request: Request, size: int, start: float=0, duration: float | None=None) -> mix_coach.Advice:
         raw=await request.body()
