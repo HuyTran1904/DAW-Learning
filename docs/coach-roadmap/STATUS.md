@@ -1,5 +1,22 @@
+# Coach PC · Trạng thái nghiệm thu
 
-# Coach PC 3.0.1 → 3.3
+**Chưa phát hành.** Mốc ứng dụng tích hợp `7cc0d64`. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
+
+| Nhóm | Trạng thái | Điểm còn mở |
+|---|---|---|
+| P0 | PASS | Dùng lại fixture và snapshot tách biệt. |
+| 3.0.1-A/B/C | PASS các lỗi tái hiện | Chưa đủ bằng chứng loại hết mốc nhiều nghĩa và mọi biến thể của tiếng Việt. |
+| 3.1-A | IN_PROGRESS | 51 bài đủ trường mới, 113 bản ghi tìm kiếm. Chưa đủ 500 bài hay xác minh 15 nhà xuất bản độc lập. |
+| 3.1-B | FAIL | Fresh 42/60 và 44/60. Không bật hybrid. Embedding thật BLOCKED vì thiếu model và quyền. |
+| 3.2-A/B | IN_PROGRESS | Lượt hỏi model giới hạn ở câu hỏi phản tư. Còn thiếu diễn giải tự do được kiểm chứng, kết quả ABX sau khi nộp theo lượt, lịch ôn tự động và lịch sử kỹ năng. |
+| 3.3-A/B/C/D | IN_PROGRESS | Có kiểm tra theo dữ liệu thật hoặc bài tự viết. Thiếu rubric đầy đủ, ước lượng trôi theo thời gian, biến đổi phối khí, so vị trí vào câu, kiểm tra bài người thật. |
+| Mục 8 | FAIL | Dưới ngưỡng retrieval, chưa chấm mức hỗ trợ hành động. Người nghe độc lập NOT_RUN. |
+
+## Bằng chứng mới nhất
+
+Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge PC. Ca bổ sung về sao lưu và cách ly hai tab chạy riêng 1/1. Xem [ca truy xuất](cases.csv), [hội thoại](turns.csv), [manifest và độ phủ](inventory.json), [thời gian](perf.json). Không dùng các con số này để suy ra tỷ lệ hoàn thành roadmap.
+
+## Nhật ký
 
 - 5f99858 + diff · P0 IN_PROGRESS · Windows Py 3.11.9 Node 22.22. Baseline git archive 5f99858, .local-grading/road33/base/results.txt, pytest -q 849 pass. 3.0.1 A–C FAIL trước sửa · tests/test_teacher.py 38 fail 25 pass, Edge teacher-pc 1366 giây 1 sai, đóng B vẫn gửi 1024088 thay vì 512044 byte, Pattern 2 trả EQ 2. Tiếp theo · Sửa coach/intent.py, api/mix_coach.py, api/coaching.py, MixCoach.tsx. Chạy lại regression và kiểm tra Edge.
 
@@ -7,7 +24,7 @@
 
 - 5f99858 + diff · P0 PASS baseline 5f99858 Windows Edge 54/54, FE 13/13, Python 849/849, legacy 24+4, blind 39/40, holdout 38/40 · base/results.txt và eval-*.log. 3.0.1-B/C IN_PROGRESS · 6 ghi chú Image-Line, POST /coach-input, bỏ B khi đóng, định tuyến chủ đề. pytest tests/test_{teacher,mix_coach,coaching,knowledge}.py 79 pass g2.txt. Edge --workers=1 path-pc teacher-pc 8 pass green/edge.log trước bổ sung kiểm tra bỏ B. Đã xem ảnh road33{red2,green}1366.png. Chưa đủ stress đa tab. Tiếp theo · Chạy suite trên snapshot, kiểm tra hồi quy, audit và validate riêng ở 3.1.
 
-- 455f504 + diff · 3.0.1-C FAIL survenu après génération OpenAPI · v301/typecheck.log nom Question dupliqué, build interrompu. Renommé CoachQuestion et régénéré models.ts, npm.cmd --prefix frontend run typecheck PASS. Tiếp theo · Reprendre tous les contrôles dans v301b.
+- 455f504 + diff · 3.0.1-C FAIL sau khi sinh OpenAPI · v301/typecheck.log trùng tên Question, build bị ngắt. Đổi thành CoachQuestion và tạo lại models.ts, npm.cmd --prefix frontend run typecheck PASS. Tiếp theo · Chạy lại toàn bộ trong v301b.
 
 - 8f2a8f9 + diff · 3.0.1 8f2a8f9 PASS suite v301b · Python 912, FE 13, Edge 58, legacy 24+4, holdout 39/40 thiếu automate gain. 3.1-A/B IN_PROGRESS · collect/collection.json, run31/audit.json validate.json 113 ghi chú / 109 URL / 51 bài mới, test_partial_build lỗi token hóa hai lần đã sửa, 86 pass pilot2.txt. coach/review.py và tools hỗ trợ phân quyền, kiểm tra, chống ghi đè, adapter CPU chưa có model embedding và quyền. Xem KNOWLEDGE.md. Tiếp theo · Chạy v31, bổ sung bằng chứng Coach 3.2 và nộp bài 3.3. Còn thiếu 500 mục và đánh giá khóa.
 
@@ -20,3 +37,5 @@
 - 2455a5a + diff · Mục 8 FAIL tại 2455a5a · locked 24/60 Hit@1, 27/60 Hit@3, MRR 0,4283, ngoài phạm vi 17. Đã chuyển thành hồi quy, sửa cụm nhạc lý trong coach/knowledge.py, regression4 56/60, 57/60, MRR 0,9417. Khóa lại fresh.json trước lượt mới. v33 938eb65 Edge 60/60, 4 bộ cũ mỗi bộ 40 nguồn 10 từ chối 10 thiếu đều qua. Tiếp theo · Chạy fresh một lần trên snapshot đã khóa, lưu báo cáo, tạo gói thử nghe và kiểm tra luồng thật.
 
 - 3ee74dd + diff · 3.2/3.3 IN_PROGRESS 3ee74dd · fresh FAIL Hit@1 42/60 Hit@3 44 MRR 0,725. Không chỉnh theo lỗi fresh. tools.coach_turns 16/20 trước sửa, chat2 20/20 mỗi chế độ offline, lỗi giả lập, local 39 lượt có model. tools.listening_pack 12 cặp, 2 phiếu trắng NOT_RUN. sessions/edge.log 3 buổi tự động qua. Thêm nộp hai MIDI và giọng đơn với MIDI. redref 7 fail, greenref 7 pass, alltarget 141 qua. refedge/edge.log 1 qua gồm giọng 440 Hz và 2 MIDI, chưa có giọng hát người. Tiếp theo · Chạy full snapshot cuối, chụp PC, ghi kết quả và kiểm tra preview. Còn dữ liệu, đánh giá độc lập, chỉ tiêu retrieval.
+
+- 7cc0d64 + diff · 3.0.1–3.3 · 7cc0d64 PASS suite kỹ thuật integrated/results.txt 974 Python, 13 FE unit, 63 Edge, legacy 24+4, bộ cũ 4 × 60, lint typecheck build, khớp mã sinh. coach-storage-pc riêng 1/1 kiểm tra 2 tab, JSON và mất mạng. Preview 8766 Edge 159, Patterns menu, 0 request ngoài. Xem docs/coach-roadmap/EVALUATION.md. FAIL nghiệm thu truy xuất 42/60 nguồn đầu, chưa đủ dữ liệu, đánh giá nghe NOT_RUN. Tiếp theo · Tách bộ đánh giá độc lập tiếp theo trước khi sửa theo fresh. Tiếp tục dữ liệu đã kiểm chứng và phần còn thiếu liệt kê trong STATUS.md.

@@ -20,3 +20,11 @@ $out = ".local-grading/coach-" + (Get-Date -Format yyyyMMdd-HHmmss)
 ```
 
 Trên bản sao index, thử remove fl-pattern rồi rollback. Danh sách thu hồi được áp dụng cả khi quay lại thế hệ trước. File SQLite cũ vẫn nằm trong thư mục quản trị nên cần xử lý riêng nếu có nghĩa vụ xóa.
+
+## Kiểm kê theo lớp
+
+Tệp checkpoint riêng `.local-grading/road33/collect/collection.json` có 89 URL lịch sử, trong đó 84 mục metadata có locator và 5 lượt loại, gồm một đường dẫn cũ sai. Đây là tập nguồn collector, không bao gồm toàn bộ 30 ghi chú cũ. So sánh checksum 83 bản có checksum với checkpoint không thấy sai khác. Ba URL librosa cũ từng trả về 404, một trang bị robots chặn và một liên kết Step Sequencer trả 404 đã được thay bằng [Channel Rack](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm). Không cộng URL lỗi hoặc lịch sử vào mục mới.
+
+[Ma trận kiểm kê](inventory.json) phân nhóm theo kỹ năng, nhãn, trình độ, ngôn ngữ nguồn và bằng chứng. Dấu hỏi là metadata thiếu. 16 host chưa phải 16 nhà xuất bản độc lập. 30 ghi chú kế thừa chưa có trường nhà xuất bản riêng. Bộ 51 bài mới có 6 nhịp, 34 hòa âm và 11 bố cục theo nhãn chính nội bộ, cùng một đơn vị xuất bản. Các bài học lý thuyết dùng ví dụ Việt do dự án viết, không gắn thể loại tùy tiện. Khoảng cách tới mục tiêu nếu chỉ đếm 51 bài có đủ trường là 449 bài, còn phải thẩm định chất lượng. Các nhóm còn thiếu gồm thu âm, xử lý vocal, mix, ba thị trường châu Á và phân tích ca khúc có credit.
+
+Không đổi quyền của nguồn sang cho phép embedding. Hiện can_embed chỉ kiểm tra quyền riêng của bài tập tự viết, không có bản nào được cấp. Adapter CPU ở coach/review.py là mã thử nghiệm tách khỏi tìm kiếm lúc học. Kiểm tra model thật, quyền tương ứng và đánh giá trên cùng snapshot là điều kiện còn thiếu trước khi đưa hybrid vào luồng chính. Chưa có công cụ tự xử lý mọi nghĩa vụ xóa bản lưu hoặc phân xử xung đột nguồn.

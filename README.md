@@ -1,5 +1,9 @@
 # Music Production Coach AI
 
+## Coach PC 3.0.1–3.3 đang thử nghiệm
+
+Xem [trạng thái và giới hạn](docs/coach-roadmap/STATUS.md), [cách chạy trên thư viện riêng](docs/coach-roadmap/RELEASES.md) và [bài học đầu tiên](docs/coach-roadmap/TEACHER.md). Khi nâng từ bản cũ, dựng lại kho với `.venv/Scripts/python -m tools.coach_kb build` và giao diện với `npm.cmd --prefix frontend run build`. Mở Studio → AI Coach để đo mono tại mốc, so A/B hoặc nộp MIDI và stem. Lượt hỏi thông thường dùng ngoại tuyến. Tìm nguồn và đánh giá sư phạm vẫn đang kiểm chứng.
+
 ## DAW Learning 3.0 trên PC
 
 Xem [hướng dẫn Coach, kho nguồn và nghiệm thu](docs/COACH-3.md). Sau khi build, mở bằng `start-v2.cmd`, chọn Studio → AI Coach. Tra cứu ngoại tuyến luôn sẵn có, Ollama là tùy chọn. Các bước V1 bên dưới được giữ nguyên.

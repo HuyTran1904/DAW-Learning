@@ -1,0 +1,60 @@
+# Kiểm chứng Coach trên PC
+
+Kết quả nội bộ do cùng một tác nhân soạn và chạy. Thư mục gốc của log là `.local-grading/road33/`. Mỗi snapshot lấy từ git archive, dùng thư viện SQLite và DAW_KB riêng. Windows, Python 3.11.9, Node 22.22, Edge 159.0.4402.72. Không chạy ca compact. Các mốc gồm cả lần lỗi.
+
+| Mốc | Python | FE unit | Edge PC | Bằng chứng |
+|---|---:|---:|---:|---|
+| 5f99858 | 849 | 13 | 54/54 | base |
+| 455f504 | chưa chạy trọn | 13 | chưa chạy | v301, sinh OpenAPI trùng Question |
+| 8f2a8f9 | 912 | 13 | 58/58 | v301b |
+| a6a9fe1 | 916 | 13 | 57/58 | v31, lỗi khởi tạo thư viện ở 1440. retry31 chạy lại 3/3. Chưa xác định nguyên nhân lần đầu |
+| 184f612 | 922 | 13 | 58/59 | v32, bộ chọn WAV khớp thêm ô JSON. Đã sửa thời điểm tạo ô JSON |
+| 938eb65 | 967 | 13 | 60/60 | v33 |
+| 7cc0d64 | 974 | 13 | 63/63 | integrated, có 2 cảnh báo Python. Kiểu sinh từ OpenAPI trùng byte với bản commit |
+
+## Bằng chứng theo yêu cầu
+
+- **3.0.1** · tests/test_teacher.py, test_mix_coach.py, teacher-pc.spec.ts, mix-coach.spec.ts, path-pc.spec.ts. Trước sửa có 38 lỗi trên 63 ca mới. Trình duyệt gửi 1.024.088 byte khi đóng B. Sau sửa gửi 512.044 byte cho mốc A và 0 byte cho Pattern 2 với tệp thử này. So PCM giải mã với tổng hai kênh chia hai, ba tần số lấy mẫu. Đã mở ảnh road33red21366.png, road33green1366.png, road33e321366.png và road33live.png. Edge zoom 125% và 150% trong zoom-pc. Chưa có đối chiếu độc lập cho mọi cấu hình zoom trên trang Coach.
+- **3.1** · test_kb_review.py, test_collect.py, test_knowledge.py. Kiểm tra checkpoint, Retry-After, lỗi index, xây gia tăng, rollback sau thu hồi, quyền nhúng và ma trận sai chiều. Vector chỉ thử hợp đồng bằng fixture. Chưa chạy embedding thật. Xem [kiểm kê](inventory.json).
+- **3.2** · test_dialogue.py, test_coaching.py, dialogue-pc.spec.ts và coach-storage-pc.spec.ts. Ca riêng ngoài snapshot kiểm tra hai tab, tải và khôi phục JSON, từ chối sai hồ sơ, mất mạng và thử lại, storage/edge.log 1/1. Trò chuyện dùng tham chiếu ngắn, không học trọng số. Chưa có xác minh rằng hủy ở trình duyệt sẽ dừng phép tính đã bắt đầu của Ollama.
+- **3.3** · test_studio_review.py, review-pc.spec.ts và listening-pc.spec.ts. MIDI 480 PPQ, 120 BPM, 24 tick tương đương 25 ms, biên một tick. Bài cao độ 440 Hz dịch từ −100 đến +110 cent, sai số cho phép 3 cent trên sóng sin. Tín hiệu im lặng không có giá trị. Kiểm tra ghép nốt một lần, CC64, các cửa sổ RMS và thay đổi phổ. Kiểm lại audio stem bằng tổng mẫu. Đã xem road33e33stem.png. Chưa đủ ví dụ về chuyển số chỉ nhịp, trôi chậm, hòa âm phức, độ chính xác cao độ trên người thật và nhận dạng thay đổi phối khí.
+
+## Hồi quy và tập khóa
+
+Legacy 24/24 nguồn đầu và 4/4 ngoài phạm vi trên baseline và integrated. Bốn bộ 3.0 do Codex viết, mỗi bộ có 40 câu nguồn, 10 ngoài phạm vi và 10 thiếu dữ liệu. Baseline blind 39/40 và holdout 38/40 nguồn. 31/40 cặp ID–mục của blind có mặt ở holdout. Các câu hỏi tìm nguồn này không có bản nhạc. Ở 7cc0d64 cả bốn bộ đều qua 40/40 câu nguồn, 10/10 ngoài phạm vi và 10/10 thiếu dữ liệu mỗi bộ. Chỉ số không thay cho đánh giá giảng dạy.
+
+| Tập nội bộ | Hit@1 | Hit@3 | MRR@5 | Ngoài phạm vi | Làm rõ | An toàn |
+|---|---:|---:|---:|---:|---:|---:|
+| Development sau sửa 2455a5a | 60 | 60 | 1 | 20 | 20 | 20 |
+| Locked ban đầu 2455a5a | 24 | 27 | 0,4283 | 17 | 20 | 20 |
+| Locked đã dùng để sửa, chỉ hồi quy | 56 | 57 | 0,9417 | 20 | 20 | 20 |
+| Fresh thay thế tại 3ee74dd | 42 | 44 | 0,725 | 20 | 20 | 20 |
+| Ngưỡng | 51 | 55 | báo riêng | 19 | 19 | 20 |
+
+**FAIL** về truy xuất. [Kết quả từng ca](cases.csv) nối theo tên tập và số thứ tự từ 1 tới [câu hỏi đã khóa](../../tests/coach_pc/manifest.txt). Không loại ca sai. Mỗi tập có 30 cặp câu cùng nguồn, 60 câu còn lại chia ba nhóm. Development với locked trùng 0 câu chuẩn hóa, 0 họ được gắn nhãn và 0 cặp nguồn–mục, trùng 1 chủ đề. Với fresh lần lượt 0, 0, 0, 4. Không có audio trong các tập này. Các ca thu hồi nguồn kiểm tra trên index sao chép và rollback. Các phép thử ngoài phạm vi kiểm tra không trả trích dẫn hay số đo. Kiểm tra làm rõ yêu cầu có đầu vào thiếu và loại trường hợp chỉ nói chưa tìm thấy. Chưa đánh giá thủ công hỗ trợ phát biểu, khả năng làm theo và mức dễ hiểu. Không chấm đạt 54/60. Nếu dùng lỗi fresh để sửa, phải giữ kết quả này rồi tách bộ khóa tiếp theo.
+
+## Hội thoại, model và hiệu năng
+
+[81 lượt trong 20 kịch bản](turns.csv) chạy ở ba chế độ. Lần đầu ngoại tuyến 16/20. Sau sửa LUFS và cách giải thích stem, 20/20 trên từng chế độ. Chấm bằng từ khóa, mốc và điều kiện ABX. Thao tác đổi hồ sơ trong kịch bản Python xóa tham chiếu phía client, còn cách ly trình duyệt được kiểm riêng bằng Edge. Chế độ local có 39 lượt ghi model. Đây là kiểm tra hẹp. Không suy ra 100% đúng sư phạm.
+
+Qwen2.5 0.5B chạy CPU. Trong bộ blind 3.0, model32 chấp nhận 0/40, model32b sau sửa 18/40, dự phòng 22. Chỉ model sinh câu hỏi nghe. Lượt đầu 1518 ms, trung vị 1318 ms, p95 1986 ms tính cho toàn pipeline có model, không phải thời gian GPU hoặc LLM riêng. Khi đã xem dữ liệu thì bộ này chỉ có ý nghĩa hồi quy.
+
+Máy có 12 CPU logic, RAM 34,14 GB. Index 311.296 byte, không vector. Phiên preview chiếm khoảng 126 MB working set tại thời điểm đo trước thử, không đại diện đỉnh RAM. [Đo 31 lượt](perf.json) trên Trap-2 A/B, 4,2 s, DSP gồm preview có p50 4,74 ms và p95 6,94 ms. Truy vấn nốt thêu có p50 8,23 ms và p95 9,37 ms. Chưa cô lập chi phí khởi động tiến trình, cold model và tài nguyên đỉnh.
+
+## Cách lặp
+
+Chọn một thư mục mới. Không ghi đè báo cáo trước. Venv và lệnh chuẩn bị ở [RELEASES](RELEASES.md).
+
+```powershell
+& $py -m pytest -q tests/test_teacher.py tests/test_kb_review.py tests/test_dialogue.py tests/test_studio_review.py
+npm.cmd --prefix frontend run test:e2e:pc -- --workers=1
+& $py -m tools.teacher_eval --split development --output "$qa/eval"
+& $py -m tools.teacher_eval --split locked --output "$qa/eval"
+& $py -m tools.teacher_eval --split fresh --output "$qa/eval"
+& $py -m tools.coach_turns --mode offline --output "$qa/chat"
+& $py -m tools.coach_turns --mode error --output "$qa/chat"
+& $py -m tools.coach_turns --mode local --output "$qa/chat"
+& $py -m tools.listening_pack --output "$qa/listen" --index "$qa/listen-index"
+```
+
+**Người nghe · NOT_RUN.** Gói đã tạo ở `.local-grading/road33/listen`, 4 đoạn tự viết cho mỗi nhóm R&B, Trap, Pop. Mỗi cặp A/B chỉ đổi cực tính kênh phải tại 4–4,5 giây. Gợi ý 1 và 2 đảo thứ tự hai mức diễn giải, không so sánh hai model. Giữ riêng organizer-only.json. Mỗi người nghe một mình, nghe ở mức dễ chịu, so gốc với mono rồi đánh dấu từng tiêu chí trong phiếu riêng. Có thể ghi đạt, không đạt, chưa rõ và mô tả lỗi. Giữ nguyên hai phiếu khi có bất đồng. Ba buổi tự động Edge không thay thế hai người nghe.

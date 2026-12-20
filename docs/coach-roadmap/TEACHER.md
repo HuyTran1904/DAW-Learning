@@ -1,0 +1,31 @@
+# Học với Coach trên PC
+
+Mở **Studio → AI Coach**. Khi cần tìm nút trong FL Studio, chọn **Hỏi kiến thức**. Ví dụ, nhập “Làm sao ghi nốt khi đánh MIDI?”. Thử thao tác ở phần đầu, mở **Nguồn và giới hạn** nếu muốn kiểm tra đúng mục tài liệu. Chỉ khi bấm liên kết thì trình duyệt mới mở trang của nhà xuất bản. Không đưa dự án riêng lên trang đó.
+
+## Nghe một điểm trong bài của bạn
+
+1. Xuất WAV của đoạn muốn kiểm tra. Giữ cả khoảng lặng đầu. Chọn âm thanh A phía trên Coach. Với bản dài, đo một đoạn trước. Đặt mục tiêu, chẳng hạn giữ tiếng bass khi nghe một loa.
+2. Chọn **Phân tích bài** rồi hỏi “Gộp mono tại 4,2s có mất tiếng không?”. Mốc tính từ đầu tệp, kể cả khi đã chọn một đoạn. Khoảng 4,000–4,500 giây gồm mẫu đầu, loại mẫu cuối. Nếu mốc nằm ngoài vùng, chọn lại hoặc sửa câu hỏi.
+3. Bấm **A · Gốc** và **A · Mono**. Bật **Lặp đoạn** khi cần, kéo thanh dưới dạng sóng để tua. Escape dừng nghe. Gộp mono lấy trung bình trái và phải. Hai kênh trái dấu có thể làm một phần âm nhỏ đi. Không thể biết plugin nào gây ra chỉ từ đoạn này.
+4. Lượt đầu để tắt **Cân RMS khi nghe** nhằm nghe cả chênh lệch mức. Bật lại để giảm mức bản lớn hơn khi so âm sắc. Hệ số chỉ áp dụng lúc nghe, không đổi số đo. Không thể cân một đoạn im lặng với đoạn có tiếng. Hệ thống có thể giảm đồng loạt mức của preview để tránh quá tải.
+5. Trong Mixer của FL Studio, thử tắt một hiệu ứng mở rộng stereo ở một Insert trên bản sao. So rồi bật lại để kiểm tra. Xuất B từ đúng điểm bắt đầu, cùng tempo, cùng độ dài với A. Mở **Đo lại bản B**, chọn B, xác nhận căn mốc rồi bấm **Đối chiếu tại mốc A**. Hỏi thông thường chỉ dùng A. Đóng phần B sẽ bỏ B và xóa kết quả đang xem.
+6. Mô tả điều bạn nghe trước khi mở số đo. Δ là B trừ A. Chênh lệch tỷ lệ dùng điểm phần trăm. B lớn hơn chưa chắc hợp với mục tiêu hơn. Nếu hai bản khác nhau quá nhiều, hệ thống có thể từ chối đối chiếu.
+
+## Nộp bài MIDI, stem và bố cục
+
+Mở **Nộp bài**. Các tệp ở đây tách biệt với tệp A và B của Coach.
+
+- **Nhịp MIDI** nhận tệp Standard MIDI 0 hoặc 1, tối đa 512 KiB. Chọn lane bằng số nốt thực tế trong nhạc cụ, chẳng hạn 36 nếu kick được gán vào nốt đó. Thanh nhịp lấy từ MIDI. Với nhịp lấy đà, đặt thời điểm phách đầu. Thử lưới thẳng rồi swing theo cặp, nhấn từng hàng để nghe âm cao chỉ đích và âm thấp chỉ thời điểm nốt chơi. Dấu cộng là muộn. Độ lệch ổn định có thể là chủ ý. Kiểm tra độ trễ thiết bị trước khi kéo nốt về lưới.
+- **So hai MIDI** dùng một bài chơi và một tệp đích căn cùng gốc. Nhập cùng lane ở hai bản. Mỗi nốt chỉ ghép một lần trong ±120 ms. Nốt quá xa có thể xuất hiện thành một thiếu và một thừa. Đối chiếu bằng Piano Roll trước khi sửa.
+- **Bè MIDI** liệt kê cao độ đang vang khi có nốt mới, gồm sustain. So nốt chung và khoảng cách bè. Nên tách trống khỏi phần hòa âm. Dữ liệu này chưa xác nhận tên hợp âm.
+- **Kick và bass**, **Lead và backing** cần hai WAV riêng cùng sample rate, kênh và độ dài. Solo rồi nghe ghép tại khoảng chỉ ra. Kiểm tra tiếng đầu nốt hoặc lời hát có còn nghe rõ. Hai bè cùng có năng lượng ở một dải chưa chứng minh chúng che nhau.
+- **Giọng đơn và MIDI** cần giọng khô một kênh tối đa 30 giây, không nhạc đệm và một đường MIDI đơn âm. Kiểm tra nốt ngân trước. 100 cent là một bán cung. Đoạn nhiễu, rung giọng, luyến hoặc trượt cao độ có thể cho kết quả sai hoặc thiếu. Đừng chỉnh giọng chỉ theo một con số.
+- **Verse và hook** nhận hai mốc do bạn xác nhận trong cùng WAV. Chọn độ dài bằng nhau, tránh chồng lấn. Cân mức để nghe xem giai điệu hoặc cách phối có tạo tương phản. Thanh nghe tính từ đầu mỗi vùng.
+
+## Quyền riêng tư và ôn tập
+
+Trong **Ghi nhớ trên máy**, đặt tên hồ sơ và dự án trước khi điền mục tiêu. Đổi tên sẽ xóa ngữ cảnh tạm. Sau khi học, chọn **Bài tập và lịch ôn → Hẹn ôn ngày mai** rồi trở lại phần ghi nhớ, xem nội dung và bấm **Lưu mục tiêu và bài ôn**. Đây là ghi chú ngày hẹn. Chưa có thông báo tự động. Lần tới điền đúng hai tên và bấm **Mở hồ sơ**. Hãy thử một ví dụ khác vào ngày khác.
+
+Lưu trữ dùng trình duyệt hiện tại, tách theo địa chỉ và cổng. Người dùng chung trình duyệt có thể đọc dữ liệu. Chỉ lưu mức giải thích, mục tiêu và nội dung ôn khi bấm lưu. Không nhập thông tin nhạy cảm. Xóa nội dung ô rồi lưu lại để bỏ từng ghi chú. **Quên phiên này** chỉ bỏ dữ liệu tạm. **Xóa dữ liệu dự án** xóa bản đã lưu của cặp tên đang chọn. Sao lưu JSON riêng, khôi phục đúng cặp tên rồi kiểm tra trước khi lưu. Bản sao SQLite của ứng dụng không chứa các ghi chú này.
+
+Ollama là tùy chọn. Lượt có nhãn AI cục bộ chỉ dùng model để đặt câu hỏi nghe được kiểm tra. Chế độ ngoại tuyến vẫn tìm ghi chú và đo bằng thuật toán. Không có điểm thưởng hoặc xác nhận thành thạo từ trò chuyện.

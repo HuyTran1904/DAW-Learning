@@ -1,0 +1,37 @@
+# Các mốc triển khai PC
+
+Nhánh cục bộ `feature/daw-learning-3-3-teacher-pc` bắt đầu ở `5f99858` sau khi đối chiếu nhánh gốc trên GitHub. Các bản dưới đây là mốc kiểm thử nội bộ. Chưa phát hành, chưa merge.
+
+| Mốc | Commit | Phạm vi |
+|---|---|---|
+| 3.0.1 | 455f504, 8f2a8f9 | Mốc tuyệt đối, kiểm tra dữ liệu trước khi gửi, bỏ B khi đóng, ghi chú FL. Đổi tên schema để tránh đụng Question của Luyện tập. |
+| 3.1 | a6a9fe1 | 51 bài nhạc lý, kiểm tra quyền, quản trị kho và nơi lưu kết quả theo lượt. |
+| 3.2 | 184f612 | Hội thoại theo chủ đề và mốc, ba mức giải thích, ghi nhớ tự chọn, waveform và chuyển bản nghe. |
+| 3.3 | 938eb65, 7cc0d64 | MIDI nhiều ô, tham chiếu MIDI, giọng đơn, cặp stem, verse và hook, buổi thử có bài ôn. |
+| Đánh giá | 2455a5a, 3ee74dd | Bộ nội bộ, bổ sung từ điển cụm nhạc lý, lưu lần khóa đầu và tạo bộ thay thế. |
+
+## Chạy tách biệt trên Windows
+
+Ở root sau khi cài theo README, dùng một cửa sổ PowerShell mới. Đoạn này tạo thư viện mới. Nếu đang mở bản thử trên cổng 8766 thì dùng cổng khác còn trống.
+
+```powershell
+$qa = Join-Path $PWD (".local-grading/teacher-" + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $qa | Out-Null
+$env:DAW_LIBRARY = Join-Path $qa "practice.sqlite3"
+$env:DAW_KB = Join-Path $qa "index"
+$py = ".venv/Scripts/python"
+& $py -m tools.coach_kb build
+if ($LASTEXITCODE) { throw "Lỗi kho" }
+npm.cmd --prefix frontend run build
+if ($LASTEXITCODE) { throw "Lỗi build" }
+& $py -c "from api.preview import run; from pathlib import Path; import os; run(Path(os.environ['DAW_LIBRARY']),8766)"
+```
+
+Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ vừa mở bằng Ctrl+C. Launcher cũ `start-v2.cmd` dùng cổng 8765. Nếu thư mục kho đã có index 3.0, chạy `tools.coach_kb build` trên đúng DAW_KB trước khi mở để dùng ghi chú vừa thêm.
+
+## Hợp đồng và quay lại
+
+- Giữ POST /api/v1/mix-coach. Các trường mới trong CoachQuestion có mặc định. POST /api/v1/coach-input phân loại trước khi đính kèm. POST /api/v1/studio-review nhận tối đa hai tệp qua body, phân ranh tại size, cấu hình ở x-review. Không nhận đường dẫn máy. Các kiểm tra Host, Origin, x-classroom và giới hạn kích thước vẫn áp dụng. Tạo lại models.ts bằng `python -m api.contracts`.
+- Không migration thư viện học. Tùy chọn Coach dùng localStorage v1 riêng theo hồ sơ và dự án. Bấm Quên phiên này để ngắt ngữ cảnh. Bản sao JSON có phiên bản, cho phép khôi phục thủ công. Xóa theo từng dự án. Người dùng chung trình duyệt không được cách ly bằng tài khoản.
+- Ollama mặc định tắt. Bỏ dấu chọn để chỉ dùng quy tắc và FTS. Chưa bật vector, không có model embedding đã xác minh hoặc quyền embed cho danh mục hiện tại. Phần nộp bài chuyên sâu nằm sau mục mở rộng, chưa có cờ phát hành độc lập.
+- Muốn quay lại phiên bản trước, giữ nguyên thư mục hiện hành. Tạo worktree mới với SHA cần thử và cấu hình DB thử riêng, chạy quy trình cài đặt, build của SHA đó. Dùng bản sao thư viện hợp lệ nếu cần. Không đưa index mới về bản cũ. Chỉ rollback index bằng công cụ quản trị trên bản sao nếu manifest hợp lệ. Kiểm lại nguồn bị thu hồi.
