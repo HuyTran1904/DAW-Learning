@@ -625,3 +625,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - db5413e + diff · P7/P8 · WAV theo 2–32 mốc và biểu đồ RMS tương tác, arrFinal 68, arrUI unit và lint, arrPC 3/3 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 xác minh nguồn độc lập qua collector. P3 giữ held nguyên trạng. Kiểm tra lại toàn bộ PC và Python. Chưa đủ điều kiện phát hành.
 
 - 84f8788 + diff · P2/P3 · thêm 5 bài có định vị, sửa truy xuất ngoài chủ đề và lỗi khóa tệp Windows. preciseGreen 29/29, preciseEval 240/240 ngoại tuyến, 50/50 hội thoại, 60/60 phạm vi, held FAIL. MiniLM chạy thật. Suite · .local-grading/road35/. Tiếp theo · Đối chiếu nhóm kỹ năng với 11 chỉ tiêu. Thu kết quả cuối precisePC, precisePy, precisePreview. Xem DATA-COVERAGE. Chưa phát hành.
+
+- 22d2137 + diff · P2/P9 · 175 bài có bài tập, phân bổ chính 167/500 và 8 bài kỹ thuật khác. coverageGreen 31/31, precisePC 74/74, precisePy 1243/1243, indepUI 18/18 + lint. Xem DATA-COVERAGE và QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · Xác minh gói nghe đa dạng cho người thẩm định. Đã chạy precisePreview cổng 8767. Thu kết quả coveragePy. Không nới điều kiện nghiệm thu.

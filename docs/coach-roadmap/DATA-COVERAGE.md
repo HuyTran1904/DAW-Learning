@@ -44,3 +44,33 @@ Giữ rb-pino ở dạng ghi chú do HTTP 403 và rb-toledo do PDF chưa xác mi
 Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checksum của năm trang. Hai nguồn về [sóng trên dây](https://newt.phys.unsw.edu.au/jw/strings.html) và [độ lệch bồi âm](https://newt.phys.unsw.edu.au/jw/harmonics.html) của UNSW. Hai bài về [CombN](https://doc.sccode.org/Classes/CombN.html) và [Pan2](https://doc.sccode.org/Classes/Pan2.html) của SuperCollider. Một bài về [port](https://csound.com/docs/manual/port.html) của Csound. Dùng metadata và hướng dẫn tiếng Việt tự viết. Ghi tên nhóm biên soạn đối với tài liệu cộng đồng. Không cấp quyền nhúng mới, không huấn luyện. Loại music21 do chuyển hướng 301 và W3C do robots.
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
+
+## Phân bổ theo mục tiêu chính từ 22d2137
+
+Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
+
+| Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
+| --- | ---: | ---: | ---: |
+| FL Studio và MIDI | 15 | 80 | 65 |
+| Nhạc lý và hòa âm | 39 | 70 | 31 |
+| Nhịp, groove và pocket | 22 | 60 | 38 |
+| Giai điệu và sáng tác | 11 | 45 | 34 |
+| Bố cục | 11 | 40 | 29 |
+| Thiết kế âm thanh | 26 | 35 | 9 |
+| Mixing | 17 | 55 | 38 |
+| Mastering | 5 | 25 | 20 |
+| Sản xuất giọng hát | 7 | 35 | 28 |
+| Luyện tai | 7 | 20 | 13 |
+| Sản xuất theo thể loại | 7 | 35 | 28 |
+| Tổng | 167 | 500 | 333 |
+
+175 bài có bài tập gồm 167 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+
+- fft:Discrete Fourier Transform · Implementation details
+- mir-rms:librosa.feature.rms
+- peak-find:scipy.signal.find_peaks
+- resample:scipy.signal.resample_poly
+- web-analyse:AnalyserNode · fftSize
+- web-gain:GainNode · gain
+- welch:scipy.signal.welch
+- window:numpy.hanning

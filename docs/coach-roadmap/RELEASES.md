@@ -52,3 +52,11 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 
 - 9a99c97 giữ đúng mục được dẫn khi nhiều bài dùng chung một tài liệu, khóa cũ mơ hồ phải hỏi lại.
 - Sau 9a99c97 kiểm chứng từng mục của các trang chung, dạy 170 bài, chặn bộ hồi quy cũ báo thành công khi còn câu sai. Tình trạng phát hành vẫn bị chặn.
+
+## Tiến độ cục bộ sau 1f9af68
+
+- 23f953a thêm nhật ký số đo cá nhân và so sánh theo mục tiêu.
+- db5413e thêm đọc nhịp, giai điệu mẫu, hợp âm và thực hành tự nghe theo thể loại.
+- 84f8788 thêm đường RMS theo mốc trên WAV cục bộ.
+- 22d2137 thêm năm bài có nguồn, kiểm tra phạm vi, thử lại khi ghi báo cáo gặp khóa Windows.
+- Chưa đạt 3.5. Không đổi nhãn phát hành, không đẩy hoặc hợp nhất nhánh.

@@ -56,3 +56,9 @@ arrRed thiếu đầu ra bản đồ ở hai ca. arrFinal 68 qua, gồm WAV 300 
 ## Từ 84f8788 · P2/P3
 
 Bổ sung năm nguồn trong coach_notes và references, cập nhật collect, knowledge, music_terms và test_acoustics35. indepRed 5 lỗi, indepGreen 1 lỗi do chặn từ số nguyên trong câu về bồi âm. indepEval có lỗi ngoài phạm vi do khử dấu, lỗi ghi holdout WinError 5. guardRed tái hiện 5 lỗi. Giữ tệp cũ, thử lại có giới hạn khi Windows khóa tệp và báo lỗi sau lần thứ năm. Tách cụm hướng dẫn khỏi từ đàn. guardGreen 26 qua. preciseRed 3 trường hợp nhầm cách chơi guitar với âm học. Giới hạn năm bài chuyên biệt theo khái niệm. preciseGreen 29 qua. Sửa lặp phần giải thích và hành động trên ảnh Inharmonicity.png. Xem kết quả cuối ở EVALUATION và MODEL-BENCHMARK. Không chạy Ollama trong bước truy xuất.
+
+## PC và kiểm toán sau 22d2137
+
+Bản build Vite thành công, indepUI 18/18 Vitest và lint. precisePC 74/74 Edge hai worker, gồm zoom trình duyệt 125% và 150%. precisePreview ở cổng 8767 dùng DB tách biệt. Điều hướng 10 trang ở 1366×768, ô hỏi nhìn thấy tại 1366×768, 1440×900, 1536×864, 1920×1080 và hai vùng hiển thị hẹp trên PC. Không ghi nhận console error, pageerror hoặc yêu cầu HTTP ra ngoài trong kịch bản này. Kiểm tra hai lượt Simpler, Web Audio, Peak Controller, neo soul và năm nguồn mới. Đã xem ảnh giao diện ở các bước đo nhịp, marker và tra cứu. Chưa đánh giá với người học thật.
+
+precisePy 1243 qua trước khi thêm hai kiểm thử kiểm toán. coverageRed chưa có mô-đun, coverageGreen 31 qua gồm hai kiểm thử mới. Phân loại kỹ năng theo mục tiêu thực hành bằng tools/coverage35.py, tools/coverage35.json và tests/test_coverage35.py. Xem DATA-COVERAGE.
