@@ -48,3 +48,7 @@ journalRed 7 ca thất bại trước bổ sung. journalAPI 52 qua. journalPC 9/
 ## P7 · Từ 23f953a
 
 readingsRed 4 lỗi trước khi triển khai. readingsGreen lỗi khai báo lặp criteria, readingsFix 55 qua và một so khớp hậu tố I quá chặt khi sau bậc có thêm chuyển động bè. Giữ yêu cầu đúng bậc I với dấu phân cách. readingsLast 58/58, gồm chuyển giọng, tập nốt lặp, 21 tiêu chí, hỗn hợp thể loại và trường hợp thiếu dữ liệu. readingsPC Edge 8/8 hai worker. Ảnh style.png cho thấy khoảng trống thừa sau tiêu đề, đã sửa và xem lại ảnh readingsLastPC 1/1. readingsUI unit và lint qua. API, coach/music_readings.py, coach/style_study.py, models, StudioReview, mix.css và kiểm thử thay đổi. Không chạy model hoặc thêm nguồn ở bước này. Không chứng minh người mới hiểu hoặc nhận diện được khác biệt.
+
+## P7/P8 · Từ db5413e
+
+arrRed thiếu đầu ra bản đồ ở hai ca. arrFinal 68 qua, gồm WAV 300 giây, mốc lẻ giữa hai cửa sổ, hai kênh ngược pha, khoảng im, lặp tên, mốc sai, trường hợp quá dài. arrUI unit và lint qua. arrPC Edge hai worker 3/3, đã xem energy.png, chọn chorus 4 s, kiểm tra đồng hồ phát, Escape, thao tác chuột và đổi mốc. Dữ liệu thử có kiểm soát, không chấm khả năng nghe của người mới. Sửa api/review, coach/arrangement_map, StudioReview, SectionMap, mix.css, models và kiểm thử. Không thêm nguồn hay dùng model.

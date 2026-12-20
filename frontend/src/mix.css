@@ -414,3 +414,44 @@ main .studioTitle + p {
 .mixCoach .reviewPath {
   border-left: 3px solid #82cec9;
 }
+
+.mixCoach .markerEditor {
+  border: 1px solid #425976;
+  border-radius: 12px;
+  min-width: 0;
+}
+.mixCoach .markerList,
+.mixCoach .sectionLevels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 8px;
+  max-height: 270px;
+  overflow: auto;
+}
+.mixCoach .markerList .tools {
+  margin: 0;
+  gap: 8px;
+}
+.mixCoach .markerList input[type="number"] {
+  width: 96px;
+}
+.mixCoach .sectionLevels {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.mixCoach .sectionLevels button {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.mixCoach .energyMap svg {
+  width: 100%;
+  height: 106px;
+  cursor: crosshair;
+  background: #0b1526;
+}
+.mixCoach .energyMap input[type="range"] {
+  padding: 0;
+  width: 100%;
+  accent-color: #ffd48e;
+}

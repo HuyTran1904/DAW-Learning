@@ -382,6 +382,8 @@ export type ReviewMetric = {
   extra?: number;
 };
 export type ReviewResult = {
+  sections?: Array<SectionLevel>;
+  curve?: Array<number | null>;
   criteria?: Array<Criterion>;
   findings?: Array<Finding>;
   metric?: ReviewMetric | null;
@@ -411,6 +413,13 @@ export type Score = {
   ppq: number;
   beats: 4;
   unit: 4;
+};
+export type SectionLevel = {
+  name: "Intro" | "Verse" | "Pre-Chorus" | "Chorus" | "Hook" | "Bridge" | "Outro" | "Interlude" | "Drop" | "Break" | "Kh\u00e1c";
+  start: number;
+  end: number;
+  db: number | null;
+  delta: number | null;
 };
 export type Snapshot = {
   digest: string;

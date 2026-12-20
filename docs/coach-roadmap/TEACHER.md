@@ -50,3 +50,7 @@ Chỉ so thủ công cùng bài, cùng đích và điều kiện. Bảng từ ch
 ## Nghe theo thể loại
 
 Trong Nộp bài, chọn Nhịp MIDI để xem các mốc giữa phách, velocity và khoảng cách đầu nốt. Bè MIDI cho phép chọn giọng trưởng hoặc thứ, bỏ trống nếu chưa biết. Đối chiếu tập cao độ, giữ các cách gọi mơ hồ, chỉ gợi ý bậc khi có một cách khớp. Mục Giọng đơn so với MIDI tách mô-típ, âm vực và chỗ ngắt của mẫu khỏi kết quả giọng hát. Mở Đọc số đo để xem giới hạn và thử nghe. R&B, Trap và Pop có hướng nghe riêng cho cả bảy loại bài. Bản gốc, Bản thử và Chưa rõ là lựa chọn tự nghe tạm thời, không thay đổi số đo hay điểm.
+
+## Bản đồ năng lượng
+
+Chọn Verse và hook → Đo toàn bài theo mốc. Chọn tên từng phần và nhập giây từ Playlist. Bắt đầu tại 0, giữ tối thiểu 0,5 giây cho mỗi phần, cho phép lặp tên, tối đa 32 mốc. Dùng WAV tối đa 5 phút, 96 MiB. Chọn phần hoặc kéo thanh thời gian rồi bấm nghe để nghe quanh mốc. Escape dừng phát. So RMS giữa các phần liền nhau có tín hiệu, kiểm tra lại ở cùng mức nghe. Gửi stem hoặc MIDI từng bè nếu muốn kiểm tra số lớp nhạc. Phần này không tự nhận dạng cấu trúc hay cấp điểm.

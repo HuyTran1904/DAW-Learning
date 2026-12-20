@@ -7,6 +7,7 @@ import json
 import numpy as np
 from pydantic import Field
 
+from coach.arrangement_map import SectionName, SectionLevel, arrangement_map
 from coach.music_readings import Finding, degree, harmony_readings, melodic_readings, rhythm_readings
 from coach.style_study import Criterion, criteria
 from coach.audio import analyze,inspect_audio,MAX_UPLOAD_BYTES
@@ -28,7 +29,13 @@ class ReviewContext(Model):
     genre: str=Field(default="",max_length=60)
 
 
+class Marker(Model):
+    name: SectionName
+    start: float=Field(ge=0,le=300,allow_inf_nan=False)
+
+
 class Submission(ReviewContext):
+    markers: list[Marker]=Field(default_factory=list,max_length=32)
     lane: int=Field(default=36,ge=0,le=127)
     division: int=Field(default=2,ge=1,le=4)
     swing: float=Field(default=0,ge=0,le=.75)
@@ -75,6 +82,8 @@ class Guidance(Model):
 
 
 class ReviewResult(Model):
+    sections: list[SectionLevel]=[]
+    curve: list[float|None]=[]
     criteria: list[Criterion]=[]
     findings: list[Finding]=[]
     metric: ReviewMetric | None=None
@@ -102,6 +111,15 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
     if not a or max(len(a),len(b))>MAX_UPLOAD_BYTES:
         raise ValueError("Kích thước không hợp lệ.")
     guide=guidance(q)
+    if q.markers:
+        if q.kind!="arrangement" or b:
+            raise ValueError("Mốc chỉ dùng cho một bản phối.")
+        sections,curve,findings=arrangement_map(a,[(m.name,m.start) for m in q.markers])
+        return ReviewResult(sections=sections,curve=curve,findings=findings,
+            evidence=f"{len(sections)} phần theo mốc đã chọn · {sections[-1].end:.3f} s · RMS từng nửa giây.",
+            limitation="Tính từ năng lượng mẫu trên các kênh. RMS không cho biết cảm nhận âm lượng hay số nhạc cụ. Muốn kiểm tra mật độ, cần stem hoặc MIDI từng bè.",
+            action="Nghe qua từng mốc và đánh dấu bè nào vào hoặc rời bản phối. Thử tắt riêng bè đó rồi so hai lượt ở cùng mức.",
+            listen=guide.listen,criteria=guide.criteria)
     if q.kind in {"voicing","groove"} and len(a)>512*1024:
         raise ValueError("MIDI tối đa 512 KiB.")
     if q.kind in {"reference","melody"} and (not q.aligned or not b or len(b)>512*1024):

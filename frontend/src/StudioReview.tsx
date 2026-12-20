@@ -5,6 +5,7 @@ import type {
   Guidance,
   Criterion,
 } from "./models";
+import { SectionMap, SectionEditor } from "./SectionMap";
 import { MetricCard } from "./ReviewBook";
 import type { Entry } from "./submissionMetrics";
 import { CoachPlayer } from "./CoachPlayer";
@@ -31,6 +32,8 @@ export function StudioReview({
   add: (row: Entry) => void;
   stop?: () => void;
 }) {
+  const [full, setFull] = useState(false);
+  const [recording, track] = useState<File>();
   const [open, toggle] = useState(false);
   const [kind, pick] = useState<Kind>("groove");
   const [result, show] = useState<ReviewResult>();
@@ -77,6 +80,7 @@ export function StudioReview({
   }, [result, genre, kind, measuredGenre]);
   const pending = useRef<AbortController | null>(null);
   const synth = useRef<AudioContext | null>(null);
+  const mapping = full && kind === "arrangement";
   const refPair = kind === "reference" || kind === "melody";
   const pair = kind === "lowend" || kind === "vocal" || refPair;
   const midi = kind === "reference" || kind === "groove" || kind === "voicing";
@@ -86,6 +90,7 @@ export function StudioReview({
     window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     show(undefined);
+    track(undefined);
     setTip(undefined);
     say("");
   }
@@ -154,6 +159,19 @@ export function StudioReview({
       "swing",
     ])
       if (data.has(name)) opts[name] = Number(data.get(name));
+    const times = data.getAll("second").map(Number);
+    if (mapping && times.some((v, i) => i > 0 && v - times[i - 1] < 0.499999)) {
+      say("Sắp xếp mốc tăng dần, cách nhau ít nhất 0,5 giây.");
+      return;
+    }
+    const settings = mapping
+      ? {
+          ...opts,
+          markers: data
+            .getAll("marker")
+            .map((name, i) => ({ name, start: times[i] })),
+        }
+      : opts;
     const controller = new AbortController();
     pending.current = controller;
     wait(true);
@@ -165,13 +183,14 @@ export function StudioReview({
         signal: controller.signal,
         headers: {
           "x-classroom": "1",
-          "x-review": encodeURIComponent(JSON.stringify(opts)),
+          "x-review": encodeURIComponent(JSON.stringify(settings)),
         },
         body: new Blob(b ? [a, b] : [a]),
       });
       if (!response.ok) throw Error();
       const r: ReviewResult = await response.json();
       if (!controller.signal.aborted) {
+        if (mapping) track(a);
         measured(genre);
         show(r);
         say("");
@@ -181,11 +200,13 @@ export function StudioReview({
         say(
           controller.signal.aborted
             ? "Quá thời gian. Thử đoạn ngắn hơn."
-            : refPair
-              ? "Kiểm tra hai tệp cùng mốc, mẫu MIDI và số kênh."
-              : midi
-                ? "Kiểm tra lane và MIDI loại 0 hoặc 1, tối đa 512 KiB."
-                : "Kiểm tra thời lượng, mốc và hai vùng. Stem cần cùng độ dài, số kênh và tần số lấy mẫu.",
+            : mapping
+              ? "Kiểm tra WAV tối đa 5 phút, 96 MiB. Mốc cuối phải cách đuôi tệp ít nhất 0,5 giây."
+              : refPair
+                ? "Kiểm tra hai tệp cùng mốc, mẫu MIDI và số kênh."
+                : midi
+                  ? "Kiểm tra lane và MIDI loại 0 hoặc 1, tối đa 512 KiB."
+                  : "Kiểm tra thời lượng, mốc và hai vùng. Stem cần cùng độ dài, số kênh và tần số lấy mẫu.",
         );
     } finally {
       clearTimeout(timer);
@@ -214,6 +235,7 @@ export function StudioReview({
                 aria-pressed={kind === k}
                 onClick={() => {
                   clear();
+                  setFull(false);
                   pick(k);
                 }}
               >
@@ -251,8 +273,21 @@ export function StudioReview({
                     ? "Dùng MIDI nhiều ô nhịp từ File → Export → MIDI file. Giữ tempo và nhịp trong tệp."
                     : pair
                       ? "Xuất từng bè từ cùng vùng Playlist, giữ cả khoảng trống đầu."
-                      : "Chọn hai vùng không chồng nhau trong cùng tệp WAV."}
+                      : mapping
+                        ? "Chọn WAV tối đa 5 phút, 96 MiB. Dùng các mốc từ Playlist."
+                        : "Chọn hai vùng không chồng nhau trong cùng tệp WAV."}
             </p>
+            {kind === "arrangement" && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={full}
+                  onChange={(e) => setFull(e.target.checked)}
+                />
+                Đo toàn bài theo mốc
+              </label>
+            )}
+            {mapping && <SectionEditor reset={clear} />}
             <div className="tools">
               <label>
                 {midi
@@ -371,7 +406,7 @@ export function StudioReview({
                   </label>
                 </>
               )}
-              {!refPair && kind !== "voicing" && (
+              {!mapping && !refPair && kind !== "voicing" && (
                 <label>
                   {midi ? "Phách đầu" : pair ? "Từ giây" : "Đầu verse (s)"}
                   <input
@@ -385,7 +420,7 @@ export function StudioReview({
                   />
                 </label>
               )}
-              {kind === "arrangement" && (
+              {!mapping && kind === "arrangement" && (
                 <label>
                   Đầu hook (s)
                   <input
@@ -398,7 +433,7 @@ export function StudioReview({
                   />
                 </label>
               )}
-              {!refPair && !midi && (
+              {!mapping && !refPair && !midi && (
                 <label>
                   Độ dài vùng (s)
                   <input
@@ -430,6 +465,16 @@ export function StudioReview({
               <h3>{result.evidence}</h3>
               <p>{result.limitation}</p>
               <p>{result.action}</p>
+              {recording &&
+                !!result.sections?.length &&
+                !!result.curve?.length && (
+                  <SectionMap
+                    file={recording}
+                    sections={result.sections}
+                    curve={result.curve}
+                    stop={stop}
+                  />
+                )}
               {!!result.hits?.length && (
                 <>
                   <p>

@@ -23,3 +23,7 @@ Khi api.preview khởi động, prepare xác minh thế hệ cũ trước khi n�
 ReviewMetric trong api/review.py chỉ chứa loại bài, mã đối chiếu, thiết lập, giá trị, số mốc dùng, tổng và số dư. Không đưa clip, tên tệp, đường dẫn, nốt riêng, hội thoại vào mục ghi. Mã đối chiếu tính từ thiết lập và mốc đích hoặc mẫu MIDI theo loại. Cùng mã không chứng minh cùng bản nhạc. Dùng thống kê mô tả, không chuyển thành điểm hoặc XP. Model TypeScript tái sinh qua python -m api.contracts.
 
 CoachMemory vẫn đọc v1/v2, ghi phiên bản 3 khi chọn Lưu. Tối đa 48 lần đo tự chọn, 100 ký tự ghi chú mỗi lần. Bản sao tối đa 64 KiB và khớp hồ sơ, dự án. Dữ liệu trong localStorage đọc được nếu dùng chung trình duyệt. Mở hồ sơ trước khi ghi để tránh ghi đè dữ liệu cũ. Nhật ký không tự gửi cho Ollama. Không thay đổi SQLite. Lịch dùng ngày Việt Nam.
+
+## Bản đồ theo mốc
+
+API studio-review nhận danh sách markers tùy chọn cho arrangement. Khi không có mốc vẫn giữ so sánh hai vùng. Đọc WAV nối tiếp theo ranh giới từng phần và lưới 0,5 giây. Cộng bình phương từng kênh trước khi lấy trung bình. Mức 0 tuyến tính trả null ở dB, giữ nguyên cửa sổ lẻ cuối tệp và không suy diễn độ lớn cảm nhận. Client nghe trực tiếp qua URL blob được thu hồi khi đổi dữ liệu. Không đưa WAV hay bản đồ vào nhật ký.
