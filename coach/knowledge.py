@@ -332,6 +332,25 @@ def remove(sid: str,root: Path=DEFAULT) -> str:
     return build(root)
 
 
+def reference(sid: str, section: str) -> str:
+    """Preserve existing conversation keys for unique sources and disambiguate chapters."""
+    if sum(r["id"]==sid for r in catalog())==1 and len(sid)<=44:
+        return "ref-"+sid
+    return "ref-section-"+digest([sid,section])[:32]
+
+
+def recall(key: str, root: Path=DEFAULT) -> tuple[str,list[dict]]:
+    if key.startswith("ref-section-"):
+        matches=[r for r in catalog() if "ref-section-"+digest([r["id"],r["section"]])[:32]==key]
+    else:
+        matches=[r for r in catalog() if "ref-"+r["id"]==key]
+    if len(matches)!=1:
+        return active(root) or build(root),[]
+    source=matches[0]
+    version,rows=lookup((source["id"],),root)
+    return version,[r for r in rows if r["section"]==source["section"]]
+
+
 def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)

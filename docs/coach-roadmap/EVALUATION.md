@@ -88,3 +88,7 @@ $env:DAW_KB="$PWD/.local-grading/road35/recheck/index"
 refine35 dùng cùng nhãn đã khóa. 150/150 dev, 119/150 Hit@1, 131/150 Hit@3 và .8311 MRR trên held, 118 phản hồi dẫn đúng nguồn đầu, 28 nguồn khác, 4 không dẫn. FAIL. Tập fresh đã dùng để phát triển lên 60/60. Đừng sử dụng kết quả trên dev hoặc fresh để xác nhận nghiệm thu. Không điều chỉnh trọng số dựa vào nhãn held.
 
 Chạy tools.check_retrieval35 với đường dẫn tới báo cáo held và --output mới để kiểm tra các mã trích dẫn và ngưỡng. Exit code 1 là FAIL. Không dùng lại báo cáo sau khi phiên bản dữ liệu đã thay đổi.
+
+## Sau b1795ea
+
+sectionEval dùng nguyên bộ đóng băng. Dev 150/150. Held vẫn 119/150, 131/150, MRR .8311. sectionPy 1184 ca qua, hai cảnh báo. sectionPC 8 ca qua, ảnh và kiểm tra sáu kích thước ở sectionPreview. Đã bổ sung các thuật ngữ theo bảng mục lục còn thiếu, không chỉnh theo nhãn held. Xem tests/test_recall_sections35.py.

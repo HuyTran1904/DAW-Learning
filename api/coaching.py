@@ -130,7 +130,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 candidates=[]
         else:
             if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
-                version,candidates=kb.lookup((q.previous[4:],),root)
+                version,candidates=kb.recall(q.previous,root)
             else:
                 from coach.hybrid import search
                 version,candidates=search(q.question,root,q.genre)

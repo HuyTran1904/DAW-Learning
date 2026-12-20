@@ -3,6 +3,7 @@ from math import isfinite
 import re
 
 from coach.intent import fold,parse
+from coach.knowledge import reference
 from .mix_coach import Advice,Claim,Question
 
 METRICS={"mono","peak","bass","level"}
@@ -79,7 +80,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
     intent=resolved.intent()
     r.topic=(q.previous if r.scope=="missing" else intent.skill or r.scope)
     if r.scope=="knowledge" and r.sources and r.topic not in FOLLOW:
-        key="ref-"+r.sources[0].id.split(":",1)[0]
+        key=reference(r.sources[0].id.split(":",1)[0],r.sources[0].section)
         if re.fullmatch("[a-z0-9-]{1,48}",key):
             r.topic=key
     if r.observations:

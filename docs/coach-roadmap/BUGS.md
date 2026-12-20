@@ -17,3 +17,7 @@
 
 - Kiểm tra hủy sau đợt sửa kết nối · tools.live_cancel35 quan sát socket của đúng worker đóng sau 656 ms, lượt tiếp trả Qwen và hai nguồn. Không có tín hiệu xác nhận thời điểm mô hình giải phóng CPU.
 - Khởi động bản cũ · prepare kiểm tra tính toàn vẹn, cập nhật khi đổi từ vựng và tôn trọng rollback được ghim từ bản này.
+
+## P5 · Trùng mã tài liệu
+
+Hỏi về Ableton Simpler rồi hỏi vì sao đã trả lời từ Operator. Cả hai có cùng ID live-instruments. Phân giải mục theo cặp ID và section trong coach/knowledge.py. Nếu khóa cũ không duy nhất thì yêu cầu hỏi lại, áp dụng thu hồi như cũ. sectionRed 4 ca lỗi gồm hai lỗi truy xuất Web Audio, sectionGreen 39/39. sectionPreview/live.log xác nhận Simpler ở cả hai lượt qua Edge.

@@ -28,7 +28,7 @@ Trong **Ghi nhớ trên máy**, đặt tên hồ sơ và dự án trước khi �
 
 Lưu trữ dùng trình duyệt hiện tại, tách theo địa chỉ và cổng. Người dùng chung trình duyệt có thể đọc dữ liệu. Chỉ lưu mức giải thích, mục tiêu và nội dung ôn khi bấm lưu. Không nhập thông tin nhạy cảm. Xóa nội dung ô rồi lưu lại để bỏ từng ghi chú. **Quên phiên này** chỉ bỏ dữ liệu tạm. **Xóa dữ liệu dự án** xóa bản đã lưu của cặp tên đang chọn. Sao lưu JSON riêng, khôi phục đúng cặp tên rồi kiểm tra trước khi lưu. Bản sao SQLite của ứng dụng không chứa các ghi chú này.
 
-Ollama là tùy chọn. Lượt có nhãn AI cục bộ chỉ dùng model để đặt câu hỏi nghe được kiểm tra. Chế độ ngoại tuyến vẫn tìm ghi chú và đo bằng thuật toán. Không có điểm thưởng hoặc xác nhận thành thạo từ trò chuyện.
+Ollama là tùy chọn. Lượt có nhãn AI cục bộ dùng model để chọn cách giảng từ nguồn phù hợp hoặc đặt câu hỏi nghe được kiểm tra. Chế độ ngoại tuyến vẫn tìm ghi chú và đo bằng thuật toán. Không có điểm thưởng hoặc xác nhận thành thạo từ trò chuyện.
 
 
 ## Trợ giảng PC thử nghiệm

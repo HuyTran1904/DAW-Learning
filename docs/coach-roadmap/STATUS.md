@@ -1,6 +1,19 @@
 # Coach PC · Trạng thái nghiệm thu
 
-**Chưa phát hành.** Mốc ứng dụng tích hợp `7cc0d64`. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
+**Chưa phát hành.** Xem bảng 3.3.1–3.5 và nhật ký cuối tệp. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
+
+## 3.3.1–3.5 trên PC
+
+| Giai đoạn | Trạng thái | Kết quả và giới hạn |
+|---|---|---|
+| P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
+| P2 | IN_PROGRESS | 172 bản ghi, 159 bài có trường giảng dạy, 156 URL của bài, 8 tên nhà xuất bản. Mục tiêu 500/15. Chưa có người thẩm định. |
+| P3 | FAIL | 119/150 Hit@1, 131/150 Hit@3, .8311 MRR@5. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
+| P4–P5 | IN_PROGRESS | Có lập bài giới hạn theo nguồn qua Ollama và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
+| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Còn thiếu tích hợp lịch sử bài nộp qua nhiều ngày, rubric thể loại đầy đủ và thẩm định thực tế. |
+| P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
+
+## Bảng lịch sử ở 7cc0d64
 
 | Nhóm | Trạng thái | Điểm còn mở |
 |---|---|---|
@@ -12,7 +25,7 @@
 | 3.3-A/B/C/D | IN_PROGRESS | Có kiểm tra theo dữ liệu thật hoặc bài tự viết. Thiếu rubric đầy đủ, ước lượng trôi theo thời gian, biến đổi phối khí, so vị trí vào câu, kiểm tra bài người thật. |
 | Mục 8 | FAIL | Dưới ngưỡng retrieval, chưa chấm mức hỗ trợ hành động. Người nghe độc lập NOT_RUN. |
 
-## Bằng chứng mới nhất
+## Bằng chứng ở 7cc0d64
 
 Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge PC. Ca bổ sung về sao lưu và cách ly hai tab chạy riêng 1/1. Xem [ca truy xuất](cases.csv), [hội thoại](turns.csv), [manifest và độ phủ](inventory.json), [thời gian](perf.json). Không dùng các con số này để suy ra tỷ lệ hoàn thành roadmap.
 
@@ -69,3 +82,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 9ac2938 + diff · P2 · cardsRed 6 ca chưa qua, cardsGreen 23/23. Nâng cấp 49 ghi chú thành bài luyện có câu hỏi, điều kiện, tự kiểm, lỗi và ngoại lệ. Giữ 172 bản ghi, 168 URL, 59 bài được nhúng, 159 bài có 5 trường thực hành, 8 đơn vị xuất bản theo metadata. cardsEval held vẫn FAIL 119/150, 131/150, .8311, 50 hội thoại qua, bốn bộ cũ qua. Edge cardPreview 6 khung PC, ảnh answer.png xác nhận dẫn nguồn MDN. Suite · .local-grading/road35/. Tiếp theo · theoryRed 4/11 FAIL. 51 mục lý thuyết chưa có hai mức giải thích. Sửa các nút hỏi vì sao và ôn ngày mai, kiểm tra lại với Edge và Python. Không thêm quyền.
 
 - 9ac2938 + diff · P2/P5 · 159 bài có hai mức giải thích, 51 ví dụ tự luyện lý thuyết mới. teachPy 1169 qua 2 cảnh báo, teachPC qua 16/16, teachUI qua 13, build, lint. teachEval 119/150 Hit@1, 131/150 Hit@3, .8311 MRR FAIL. Chưa đánh giá bởi giáo viên. Xem QA-REPORT, DATA-COVERAGE và TEACHER. Suite · .local-grading/road35/. Tiếp theo · sectionRed 4 lỗi gồm tham chiếu nhầm mục khi hai mục chung ID, fftSize và đáp ứng xung. Test mới tests/test_recall_sections35.py nằm ngoài commit này, tiếp tục sửa P3/P5 và kiểm tra lại.
+
+- b1795ea + diff · P3/P5 · 37 mục còn thiếu trong từ điển, sửa Simpler chuyển sang Operator, khóa cũ mơ hồ phải hỏi lại. sectionRed 4 lỗi, sectionGreen 39/39. sectionPy 1184 qua 2 cảnh báo. sectionPC 8/8, sectionPreview 6 khung Edge, Simpler qua hai lượt. sectionEval held vẫn FAIL. Giữ mặc định FTS5. Suite · .local-grading/road35/. Tiếp theo · P2 · kiểm tra các nguồn còn lại, khắc phục rủi ro kiểm tra hai locator trong một URL khi tiếp tục thu thập. Xem DATA-COVERAGE và bảng mới đầu STATUS. Chưa phát hành, chưa đổi main. 8767 dùng DB tách biệt.
