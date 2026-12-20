@@ -31,7 +31,7 @@ def seconds(raw: str) -> float:
 
 NON_TIME=re.compile(
     r"(?<![\w:])-?\d+(?:[.,]\d+)?(?:\s*(?:-|den|toi)\s*-?\d+(?:[.,]\d+)?)?"
-    r"\s*(?:k?hz|db(?:fs|tp)?|bpm|lufs|ms|bits?)\b"
+    r"\s*(?:k?hz|k|db(?:fs|tp)?|bpm|lufs|ms|bits?)\b"
 )
 BAR=re.compile(r"\bo nhip\s+(?:thu\s+)?(\d+)(?:\s*(?:den|toi|-)\s*(?:o nhip\s+)?(\d+))?\b")
 AMBIGUOUS="Chọn một mốc không âm hoặc một khoảng có đầu nhỏ hơn cuối."
@@ -47,6 +47,7 @@ def accented_non_drum(text: str) -> bool:
 def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
           beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
     q=fold(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
+    q=re.sub(r"\bxuat hien\b","hien ra",q)
     def has(expr: str) -> bool:
         return bool(re.search(r"\b(?:"+expr+r")\b",q))
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:

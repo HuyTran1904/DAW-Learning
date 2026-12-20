@@ -372,12 +372,22 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if intent.clarify:
         return version,[]
     original=phrases(query[:500])
+    # A port indicator appearing is not an export request. Mid is also a stereo component.
+    action=phrases(re.sub(r"\bxuat hien\b","hien ra",fold(query[:500])))
+    export_audio=bool(action & {"xuat","export","render","stems","stem","split mixer","tach kenh","tach tung","tach rieng","tach moi","tach cac kenh","tach mixer"})
+    export_notes=bool(action & {"midi","mid"}) and bool(
+        action & {"luu","xuat","export","ghi ra","file mid","tep mid","chuyen sang","midi file","phan mem khac"}
+        or re.search(r"\.mid\b",query,re.I))
     # Platform names restrict tool-specific procedures, not general music lessons.
     fl=bool(original & {"fl","fl studio","fruity loops"})
     web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio","javascript","audiocontext"})
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
     def compatible(sid: str) -> bool:
+        if sid=="fl-midi-export" and not export_notes:
+            return False
+        if sid in {"fl-export","fl-render"} and not export_audio:
+            return False
         if sid=="fl-velocity" and non_drum:
             return False
         if sid.startswith("cs-"):
@@ -398,6 +408,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
     matches_by_section=matching_sections(query[:500])
     relations=facets(query)
+    # "trong âm giai" means "in a scale". Folding also spells it "trọng âm" (accent).
+    if "trong am" in original and "trong âm" in query.casefold() and "trọng âm" not in query.casefold():
+        original.discard("trong am")
+        relations.pop("Meter",None)
     if web:
         if original & {"ir phong","ir reverb","reverb tich chap"}:
             matches_by_section.setdefault("ConvolverNode · buffer",set()).add("impulse response")
@@ -410,6 +424,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
     concepts=phrases(query)
+    if "trong am" not in original:
+        concepts.discard("trong am")
     math_terms={"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts
     harmonic_ratio=math_terms=={"so nguyen"} and bool({"boi am","hoa am bac","day hai am","harmonics"}&original)
     if math_terms and not harmonic_ratio and not ({"nhac","hop am","am giai","gam"}&concepts):
@@ -426,8 +442,17 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     ranked=[]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         db.create_function("allowed",1,lambda raw:int(digest(json.loads(raw)) in allowed))
-        rows=db.execute("SELECT payload,rank FROM chunks WHERE chunks MATCH ? AND allowed(payload) ORDER BY rank LIMIT 20",(expression,))
-        for raw,bm in rows:
+        # A rare verified concept can fall below the BM25 cutoff in a long question.
+        # Keep its candidates too, using the same rank expression and rights check.
+        sql="SELECT rowid,payload,rank FROM chunks WHERE chunks MATCH ? AND allowed(payload)"
+        rows=list(db.execute(sql+" ORDER BY rank LIMIT 20",(expression,)))
+        if keys and len(rows)==20:
+            precise=" OR ".join(sorted(keys))
+            seen={i for i,_,_ in rows}
+            rows.extend(row for row in db.execute(
+                sql+" AND rowid IN (SELECT rowid FROM chunks WHERE chunks MATCH ?) ORDER BY rank",
+                (expression,precise)) if row[0] not in seen)
+        for _,raw,bm in rows:
             r=json.loads(raw)
             if digest(r) not in allowed or not permitted(r):
                 continue

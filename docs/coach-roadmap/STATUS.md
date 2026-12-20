@@ -8,7 +8,7 @@
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
 | P2 | IN_PROGRESS | 190 bản ghi, 188 bài có trường giảng dạy, 183 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 180 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35. Thiếu 320 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
-| P3 | FAIL | 126/150 Hit@1, 138/150 Hit@3, .8778 MRR@5. Chỉ Hit@3 đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
+| P3 | FAIL | 128/150 Hit@1, 139/150 Hit@3, .8878 MRR@5. Hit@1 và Hit@3 đạt, MRR cần .90. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
 | P4–P5 | IN_PROGRESS | 188 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
 | P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe thế đảo từ ký hiệu. Chưa thẩm định thực tế nhiều ngày. |
 | P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
@@ -122,3 +122,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 0b5f23d + diff · P2–P5 · sửa nhầm WAV, kênh Mixer và MIDI. Đưa 60 thẻ thực hành vào luồng lập bài có kiểm chứng. 180/500 bài đúng nhóm, 8 bổ trợ. guidedDialog 50/50 luồng, 88 lượt có đóng góp được chấp nhận. Xem BUGS, QA-REPORT và MODEL-BENCHMARK. Suite · .local-grading/road35/. Tiếp theo · P9 · kiểm phiếu từ 50 hội thoại có nguồn sau chỉnh câu hướng dẫn xuất WAV. Giữ riêng kết quả tự động với kết quả của người thật. Chốt lần chạy renderFull và renderPC.
 
 - 064f224 + diff · P9 · phiếu đánh giá 50 hội thoại thực với 10 tiêu chí, tách trạng thái chưa điền và chưa rõ. renderFull 1318 qua, 2 cảnh báo. renderPC 76 qua. reviewCheck 5 qua. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P2 còn thiếu 320 bài theo 11 nhóm. P3 còn thiếu Hit@1 và MRR. P9 cần thẩm định độc lập. Xem EVALUATION và DATA-COVERAGE.
+
+- 7ce392e + diff · P3 · 166 câu phát triển mới, workFull 1329 qua, phrasePreview kiểm tra nguồn trên Edge. workEval held 128/150, 139/150, MRR 0,8878 FAIL, không thay bộ đo. Suite · .local-grading/road35/. Tiếp theo · P2 bổ sung bài Piano roll sau khi xác minh nguồn. P3 còn MRR, P9 cần người đánh giá.

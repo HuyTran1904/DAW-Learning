@@ -102,7 +102,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
         return clarify(intent.clarify, "Nêu thao tác cần học hoặc chọn WAV A và một mốc nghe.")
-    elif ("chấm" in q.question.lower() and not re.search(r"\b(cham doi|cham sau|not cham|dau cham)\b",text)
+    elif ("chấm" in q.question.lower() and not re.search(r"\b(cham doi|cham (?:phia |o phia |ngay )?sau not|cham sau|not cham|dau cham)\b",text)
           or re.search(r"cham diem|diem vocal|\d+/10",text)):
         return clarify("Không chấm điểm tùy ý.","Cần bản thu, mục tiêu và tiêu chí nghe.")
     elif re.search(r"\b(ban b|file b)\b",text) and not (b and q.aligned):

@@ -165,3 +165,7 @@ Dùng python -m tools.review_dialogues35 .local-grading/road35/guidedDialog/revi
 Chạy lại renderDialog sau chỉnh hướng dẫn WAV. 50/50 hội thoại đạt tiêu chí tự động, 90 câu có liên kết nguồn hợp lệ, 76 lượt lập bài, 12 gợi mở, 2 ngoại tuyến, 10 yêu cầu làm rõ. Qwen2.5:0.5b CPU. p95 trên 88 lượt có mô hình là 2,12 giây. Không có điểm giáo viên hoặc người học.
 
 Phiếu thật chưa điền ở .local-grading/road35/renderReview/index.html. Dữ liệu gốc ở .local-grading/road35/renderDialog/review. Mỗi lần chỉ đọc một phiếu đã điền, ví dụ `python -m tools.review_dialogues35 .local-grading/road35/renderDialog/review summary.json --sheet ratings.json` tại thư mục gốc với tên đầu ra mới và tệp đánh giá thật. Đầu ra tách từng tiêu chí thành đạt, cần sửa, chưa rõ, không áp dụng và bỏ trống. Chỉ liệt kê số thứ tự cần xem lại, không ghi nhận xét riêng vào báo cáo. Không tính điểm tổng hợp, không thay thế chuyên gia hoặc tự động xác nhận đủ điều kiện phát hành.
+
+### Truy vấn tự nhiên sau 7ce392e
+
+166 câu phát triển mới theo hai nhóm. Lượt đầu sai 37/106 và 12/60 theo từng thời điểm. Sau sửa, cả hai nhóm qua kiểm tra tìm bài và nguồn trong câu trả lời. workEval, chỉ mục d38a37c63566, dev 150/150. Held 128/150 Hit@1, 139/150 Hit@3, MRR@5 0,8878. Nguồn đầu khớp 127, 18 nguồn khác và 5 lượt thiếu. FAIL MRR, chưa thẩm định diễn giải và giảng dạy. Hội thoại 50/50, ngoài phạm vi 30, hỏi rõ 30, fresh 59/60 và 240/240 kiểm tra cũ.

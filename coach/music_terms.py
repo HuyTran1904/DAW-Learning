@@ -119,7 +119,7 @@ _TERMS = {
     "Click Removal": "click removal|xóa tiếng tách|khử click|tiếng click",
     "scipy.signal.welch": "welch|mật độ phổ|power spectral density",
     "scipy.signal.find_peaks": "prominence|find peaks|cực đại cục bộ",
-    "scipy.signal.resample_poly": "resample poly|đa pha|đổi tần số lấy mẫu",
+    "scipy.signal.resample_poly": "resample poly|resampling|đa pha|đổi tần số lấy mẫu",
     "Discrete Fourier Transform · Implementation details": "numpy fft|tần số âm|fourier|biến đổi fourier",
     "numpy.hanning": "hann|hanning|cửa sổ hann",
     "librosa.beat.beat_track": "beat track|beat tracking|theo dõi phách|tìm phách",
@@ -159,6 +159,10 @@ def context_weight(section: str, concepts: set[str]) -> int:
     if section=="Lead-Sheet Symbols" and "jazz" in concepts and concepts & {"khong phai goc","thieu goc","thieu not goc","bo goc"}:
         return -14
     if section=="Introduction to Triads" and concepts & {"tung bac","tren moi bac","moi bac"}:
+        return -14
+    if section=="Introduction to Triads" and concepts & {"xuong thap nhat","o bass","xuong bass","xuong duoi cung","the dao"}:
+        return -14
+    if section=="The Sentence" and concepts & {"lay duoi","lay dau","tach duoi","lap rieng","trich mot phan"}:
         return -14
     if section=="Fragment" and concepts & {"sentence","cau phat trien","tiep dien"}:
         return -12

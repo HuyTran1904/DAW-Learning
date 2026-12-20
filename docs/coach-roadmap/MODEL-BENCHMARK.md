@@ -68,3 +68,5 @@ soundMini trên d23b604373da vẫn 59 bài được nhúng và MiniLM CPU 2 lu�
 Sau 0b5f23d, guidedDialog dùng lại 50 hội thoại, Qwen2.5:0.5b CPU và phiên bản 98ee259ae5f1. 76 lượt lập bài thay vì 60 trong lần trước, 12 câu gợi mở, 2 dự phòng và 10 làm rõ. p95 trên 88 phản hồi có mô hình 2,67 giây khi chạy đồng thời nhiều chương trình kiểm thử. Không so tốc độ trực tiếp với máy rảnh. Trên guidedMini, 20 câu FL held có kết quả FTS 18, dense 8, hybrid 19, rerank 17 và phục vụ 19, p95 280,26 ms, peak 550,57 MiB, chạy song song với Qwen và hồi quy. Không đổi mặc định.
 
 Bản cuối 363a391b6cf6 · renderDialog 50/50 luồng, 88/100 lượt có đầu ra cục bộ được chấp nhận. p95 2,12 giây. renderMini FL held trên 20 câu, 18 FTS, 8 dense, 19 hybrid, 17 rerank, 19 phục vụ. p95 khi đã nạp 51,01 ms và peak 549,96 MiB. Có tải đồng thời, không coi các lần đo là so sánh hiệu năng kiểm soát.
+
+workMini · 59 bài có quyền, MiniLM ONNX CPU trên 20 câu FL dành riêng. FTS 18, dense 8, hybrid 19, rerank 17, serving 19. p95 42,47 ms và 551,51 MiB. Không thay mặc định.
