@@ -116,12 +116,21 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if not candidates or candidates[0]["id"]!=ids[0]:
                 candidates=[]
         else:
-            version,candidates=kb.search(q.question,root,q.genre)
+            from coach.hybrid import search
+            version,candidates=search(q.question,root,q.genre)
         if not candidates:
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
         if result.scope=="knowledge":
             # Only the primary note informs this instruction. Do not cite neighbours.
             candidates=candidates[:1]
+            if q.local and candidates[0].get("beginner"):
+                # A second source is eligible only if the learner explicitly named both tools.
+                names=kb.phrases(q.question)
+                ids=tuple(r["id"] for r in kb.catalog() if r.get("beginner") and fold(r["title"]) in names)
+                if len(ids)==2 and candidates[0]["id"] in ids:
+                    generation,verified=kb.lookup(ids,root)
+                    if generation==version and len(verified)==2:
+                        candidates+= [r for r in verified if r["id"]!=candidates[0]["id"]]
         result.index_version=version
         primary=candidates[0]
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]
@@ -160,11 +169,21 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 result.summary="Thử tạo tương phản cho hook. Đây là một lựa chọn phối khí."
         if q.local and result.scope!="ear":
             try:
-                instruction=generate(LocalOllama(cpu_only=True),result,q)
-                result.reflection=instruction
+                if result.scope=="knowledge" and primary.get("beginner"):
+                    from .lesson_plan import LocalPlanner, build_lesson
+                    if not SLOT.acquire(blocking=False):
+                        raise ValueError("busy")
+                    try:
+                        build_lesson(LocalPlanner(MODEL),q,result,candidates)
+                    finally:
+                        SLOT.release()
+                else:
+                    result.reflection=generate(LocalOllama(cpu_only=True),result,q)
                 result.mode="AI cục bộ"
                 result.model_id=MODEL
             except (OSError,HTTPException,ValueError,KeyError,TypeError):
+                if result.scope=="knowledge":
+                    result.sources=result.sources[:1]
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")
         ban=kb.revoked(root)
         current={source(r).id:source(r) for r in kb.catalog() if r["id"] not in ban}

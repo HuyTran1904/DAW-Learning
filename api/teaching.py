@@ -68,7 +68,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         elif "r&b" in text or "rnb" in text:
             r.summary="Với R&B, hãy thử nghe pocket giữa kick và bass trước khi sửa."
         r.missing_inputs=["Để đo cần có MIDI, BPM, phách đầu và kiểu swing mong muốn."]
-    if r.topic in GLOSSARY:
+    if not r.explanation and r.topic in GLOSSARY:
         r.explanation=GLOSSARY[r.topic][("new","basic","deep").index(q.level)]
     elif not r.explanation and q.level!="new":
         r.explanation="Đối chiếu với cùng một đoạn, giữ nguyên các biến khác." if q.level=="basic" else "Ghi lại thiết lập ban đầu và so hai lượt theo thứ tự đảo ngược để kiểm tra thiên lệch."

@@ -1,0 +1,39 @@
+from pathlib import Path
+import sqlite3
+import pytest
+
+from coach import hybrid, knowledge as kb
+from coach.review import can_embed, Encoder
+
+
+def test_cache_scope_revocation_and_restore(tmp_path: Path) -> None:
+    calls=[]
+    def encode(texts: list[str]) -> list[list[float]]:
+        calls.extend(texts)
+        return [[1.,0.] for _ in texts]
+    model=Encoder("fixture","0"*64,"MIT",2,encode)
+    query="Cách điều chỉnh Fruity Delay 3"
+    initial,results=hybrid.compare(query,tmp_path,model)
+    assert all(results.values()) and results["rerank"][0]["id"]=="fl-delay3"
+    allowed=[r for r in kb.catalog() if can_embed(r)]
+    assert len(calls)==len(allowed)+1
+    assert not any("https:" in c or any(r["note"] in c for r in allowed) for c in calls)
+    calls.clear()
+    hybrid.compare(query,tmp_path,model)
+    assert calls==[query]
+    kb.remove("fl-delay3",tmp_path)
+    assert kb.rollback(tmp_path)==initial
+    _,results=hybrid.compare(query,tmp_path,model)
+    assert not any(r["id"]=="fl-delay3" for rows in results.values() for r in rows)
+    with sqlite3.connect(tmp_path/"vectors.sqlite3") as db:
+        assert db.execute("SELECT count(*) FROM vectors").fetchone()[0]==len(allowed)-1
+
+
+def test_unverified_model_and_ambiguous_time(tmp_path: Path) -> None:
+    (tmp_path/"model_quantized.onnx").write_bytes(b"invalid")
+    with pytest.raises(ValueError,match="checksum"):
+        hybrid.minilm(tmp_path)
+    model=Encoder("fixture","0"*64,"MIT",2,lambda texts:[[0.,0.]])
+    assert not any(hybrid.compare("Mono giây 1 và 4",tmp_path,model)[1].values())
+    with pytest.raises(ValueError,match="invalid vector"):
+        hybrid.compare("Fruity Delay 3",tmp_path,model)

@@ -1,0 +1,129 @@
+"""Optional local-only search. The vector cache contains no learner text."""
+from functools import lru_cache
+import hashlib
+from pathlib import Path
+import sqlite3
+from contextlib import closing
+
+import numpy as np
+
+from . import knowledge as kb
+from .intent import fold, parse
+from .review import Encoder, can_embed, passage, fuse
+
+MODEL="Xenova/paraphrase-multilingual-MiniLM-L12-v2"
+REV="2c4055b12046f11709e9df2c122e59ffbdc2f900"
+FILES={"model_quantized.onnx":"66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc",
+       "tokenizer.json":"b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441"}
+MODES=("fts","dense","hybrid","rerank")
+
+
+@lru_cache(maxsize=1)
+def minilm(folder: Path) -> Encoder:
+    for name, expected in FILES.items():
+        path=folder/name
+        with path.open("rb") as f:
+            if path.is_symlink() or hashlib.file_digest(f,"sha256").hexdigest()!=expected:
+                raise ValueError("MiniLM file checksum")
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    tokenizer=Tokenizer.from_file(str(folder/"tokenizer.json"))
+    tokenizer.enable_truncation(max_length=128)
+    tokenizer.enable_padding(pad_id=1,pad_token="<pad>")
+    options=ort.SessionOptions()
+    options.intra_op_num_threads=2
+    options.inter_op_num_threads=1
+    session=ort.InferenceSession(str(folder/"model_quantized.onnx"),options,
+                                 providers=["CPUExecutionProvider"])
+
+    def encode(texts: list[str]) -> list[list[float]]:
+        output=[]
+        for text in texts:
+            encoded=tokenizer.encode(text)
+            ids=np.array([encoded.ids],dtype=np.int64)
+            mask=np.array([encoded.attention_mask],dtype=np.int64)
+            hidden=session.run(["last_hidden_state"],dict(input_ids=ids,attention_mask=mask,
+                                token_type_ids=np.zeros_like(ids)))[0]
+            output.append(((hidden[0]*mask[0,:,None]).sum(0)/mask.sum()).tolist())
+        return output
+
+    return Encoder(MODEL,kb.digest([REV,FILES,"mask-mean-v1"]),"Apache-2.0",384,encode)
+
+
+def normalized(data: np.ndarray, dim: int) -> np.ndarray:
+    mag=np.linalg.norm(data)
+    if data.shape!=(dim,) or not np.isfinite(mag) or not mag:
+        raise ValueError("invalid vector")
+    return data/mag
+
+
+def rank_dense(query: str, rows: list[dict], root: Path, model: Encoder) -> list[dict]:
+    if model.license not in {"MIT","Apache-2.0"} or len(model.revision)!=64 or not 1<=model.dimension<=4096:
+        raise ValueError("model manifest")
+    with closing(sqlite3.connect(root/"vectors.sqlite3",timeout=5)) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS vectors(key TEXT PRIMARY KEY, data BLOB, checksum TEXT)")
+        db.execute("PRAGMA secure_delete=ON")
+        keep=set()
+        items=[]
+        for row in rows:
+            if not can_embed(row):
+                continue
+            body=passage(row)
+            key=kb.digest([model.revision,model.dimension,body])
+            keep.add(key)
+            cached=db.execute("SELECT data,checksum FROM vectors WHERE key=?",(key,)).fetchone()
+            if cached and hashlib.sha256(cached[0]).hexdigest()==cached[1]:
+                vec=normalized(np.frombuffer(cached[0],dtype="<f4"),model.dimension)
+            else:
+                vec=normalized(np.asarray(model.encode([body])[0],dtype="<f4"),model.dimension)
+                blob=vec.tobytes()
+                db.execute("INSERT OR REPLACE INTO vectors VALUES(?,?,?)",(key,blob,hashlib.sha256(blob).hexdigest()))
+            items.append((row,vec))
+        db.executemany("DELETE FROM vectors WHERE key=?",[(k,) for k, in db.execute("SELECT key FROM vectors") if k not in keep])
+    if not items:
+        return []
+    q=normalized(np.asarray(model.encode([query])[0],dtype="<f4"),model.dimension)
+    return sorted([dict(row,cosine=float(q@vec)) for row,vec in items],key=lambda r:-r["cosine"])
+
+
+def search(query: str, root: Path, genre: str="") -> tuple[str,list[dict]]:
+    """Opt-in reranking only. Never turn an unsupported query into a citation."""
+    import os
+    folder=os.getenv("DAW_MINILM")
+    if folder and os.getenv("DAW_RETRIEVAL")=="rerank":
+        try:
+            version,variants=compare(query,root,minilm(Path(folder)),genre)
+            supported={(r["id"],r["section"]) for r in variants["fts"]}
+            return version,[r for r in variants["rerank"] if (r["id"],r["section"]) in supported] or variants["fts"]
+        except (OSError,ImportError,ValueError,RuntimeError,sqlite3.Error):
+            pass
+    return kb.search(query,root,genre)
+
+
+def compare(query: str, root: Path, encoder: Encoder, genre: str="") -> tuple[str,dict[str,list[dict]]]:
+    """Use a common snapshot for all variants. Never expand an exact DSP route."""
+    query=query[:500]
+    version,lex=kb.search(query,root,genre)
+    intent=parse(query)
+    empty={mode:[] for mode in MODES}
+    if intent.clarify or not query.strip():
+        return version,empty
+    generation,rows=kb.lookup(tuple(r["id"] for r in kb.catalog() if can_embed(r)),root)
+    if generation!=version:
+        return version,empty
+    dense=rank_dense(query,rows,root,encoder)
+    if intent.source:
+        dense=[r for r in dense if r["id"]==intent.source]
+    combined=fuse(lex,dense[:5],{r["id"] for r in rows+lex})
+    scores={r["id"]:r["cosine"] for r in dense}
+    def rerank(r: dict) -> float:
+        # Give explicit product names priority over nearby topics.
+        title=fold(r["title"])
+        exact=title in kb.phrases(query)
+        similarity=scores.get(r["id"],0.)
+        return 30*r["rrf"]+similarity+float(exact)
+    results=dict(fts=lex,dense=dense[:5],hybrid=combined[:5],rerank=sorted(combined,key=rerank,reverse=True)[:5])
+    if kb.active(root)!=version:
+        return version,empty
+    denied=kb.revoked(root)
+    return version,{k:[r for r in v if r["id"] not in denied and kb.permitted(r)] for k,v in results.items()}
