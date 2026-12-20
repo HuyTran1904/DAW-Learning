@@ -376,6 +376,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
     def compatible(sid: str) -> bool:
+        if sid.startswith("cs-"):
+            return "csound" in original or not (fl or web or live or other or "supercollider" in original)
+        if sid.startswith("sc-"):
+            return "supercollider" in original or not (fl or web or live or other or "csound" in original)
         if sid.startswith("fl-"):
             return fl or not (web or live or other)
         if sid.startswith("web-"):
@@ -394,12 +398,16 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             matches_by_section.setdefault("ConvolverNode · buffer",set()).add("impulse response")
         if original & {"loc thong thap","lowpass","lowpass filter","low pass"}:
             matches_by_section.setdefault("BiquadFilterNode · frequency",set()).add("lowpass filter")
-    query=expand_music(query[:500])
+    # A common request prefix folds to "huong dan". Its final word is not an instrument.
+    query=re.sub(r"(?i)\b(?:hướng\s+dẫn|huong\s+dan)\b"," ",query[:500])
+    query=expand_music(query)
     tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
     concepts=phrases(query)
-    if {"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts and not ({"nhac","hop am","am giai","gam"}&concepts):
+    math_terms={"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts
+    harmonic_ratio=math_terms=={"so nguyen"} and bool({"boi am","hoa am bac","day hai am","harmonics"}&original)
+    if math_terms and not harmonic_ratio and not ({"nhac","hop am","am giai","gam"}&concepts):
         return version,[]
     dictionary=vocabulary(tuple(sorted({fold(t) for row in catalog() for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
@@ -423,6 +431,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
             bilingual=matches_by_section.get(r["section"],set())
+            if r.get("require_concept") and not (phrases_found & original or bilingual):
+                continue
             if r.get("explanation_author"):
                 # Product names and reviewed music concepts are stronger than incidental prose.
                 if not phrases_found & original:

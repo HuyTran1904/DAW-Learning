@@ -20,7 +20,8 @@ import requests
 ROOT=Path(".local-grading/coach-3")
 CAT=Path(__file__).with_name("references.tsv")
 AGENT="DAWLearningReferenceCheck/3.0"
-HOSTS={"developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
+HOSTS={"doc.sccode.org","csound.com","newt.phys.unsw.edu.au",
+       "developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
        "www.ableton.com","www.allaboutjazz.com","splice.com","blog.soundtrap.com",
        "izotope.com","www.izotope.com","www.itu.int",
        "learningmusic.ableton.com","www.image-line.com","www.w3.org","manual.audacityteam.org"}
@@ -61,7 +62,16 @@ def save(path: Path, data: object) -> None:
         temp=Path(handle.name)
     try:
         temp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
-        temp.replace(path)
+        # A Windows scanner may briefly hold the prior checkpoint open.
+        # Never unlink the prior report or hide a persistent access error.
+        for attempt in range(5):
+            try:
+                temp.replace(path)
+                break
+            except PermissionError as exc:
+                if getattr(exc,"winerror",None) not in {5,32,33} or attempt==4:
+                    raise
+                time.sleep(.05*2**attempt)
     finally:
         temp.unlink(missing_ok=True)
 

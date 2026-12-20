@@ -38,3 +38,9 @@ Sau 9a99c97, tổng vẫn là 172 bản ghi và 168 URL. Nhóm có bài giảng 
 Nguồn cập nhật được xác minh trong lastSource/collection.json và fixedSource/collection.json. Dùng [mục Simpler và Operator](https://www.ableton.com/en/manual/live-instrument-reference/) với hai định vị riêng. Điều chỉnh URL của [bài về verse và chorus](https://izotope.com/community/blog/music-production-tips-to-create-contrast-between-verse-and-chorus) sau HTTP 301 và điểm neo [phỏng vấn Reitzas](https://izotope.com/community/blog/david-reitzas-mixing-the-weeknds-earned-it), giữ khóa mục cũ để tương thích. Các mục khác gồm [Splice](https://splice.com/blog/how-to-make-basslines/), [Soundtrap](https://blog.soundtrap.com/producing-trap-music/), [ITU-R](https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en) và các ghi chú phối giọng.
 
 Giữ rb-pino ở dạng ghi chú do HTTP 403 và rb-toledo do PDF chưa xác minh theo quy trình hiện tại. Không thu thập lại bằng cách né giới hạn. Nội dung hướng dẫn vẫn cần đánh giá khả năng nghe hiểu.
+
+## 175 bài có bài tập · 20/12/2026
+
+Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checksum của năm trang. Hai nguồn về [sóng trên dây](https://newt.phys.unsw.edu.au/jw/strings.html) và [độ lệch bồi âm](https://newt.phys.unsw.edu.au/jw/harmonics.html) của UNSW. Hai bài về [CombN](https://doc.sccode.org/Classes/CombN.html) và [Pan2](https://doc.sccode.org/Classes/Pan2.html) của SuperCollider. Một bài về [port](https://csound.com/docs/manual/port.html) của Csound. Dùng metadata và hướng dẫn tiếng Việt tự viết. Ghi tên nhóm biên soạn đối với tài liệu cộng đồng. Không cấp quyền nhúng mới, không huấn luyện. Loại music21 do chuyển hướng 301 và W3C do robots.
+
+Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.

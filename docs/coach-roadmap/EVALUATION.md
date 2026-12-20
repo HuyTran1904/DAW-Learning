@@ -111,3 +111,7 @@ FAIL. 28 câu trả nguồn khác, 4 câu thiếu nguồn. Cả 146 mã dẫn đ
 Kết quả cuối ở workflowEval. Giữ nguyên tập đã khóa. Bộ FL Studio chuyên đề 20 câu không thay thế bộ tổng quát. 150 câu dev đạt hết, 150 câu held vẫn FAIL 119/150 Hit@1, 131/150 Hit@3 và .8311 MRR@5. Số câu trả đúng nguồn đầu là 118, sai nguồn 24, không dẫn 8. So với verifiedEval có ít hơn 4 câu dẫn sai và nhiều hơn 4 câu thiếu nguồn. Không suy ra rằng các lượt không dẫn đều hợp lý. 142 mã đã đối chiếu đều tồn tại. Cần đánh giá độc lập xem mỗi lập luận có đúng với nguồn.
 
 Đã đối chiếu từng bản ghi của bốn tệp JSON offline, cùng chỉ mục với held, 240/240. workflowQA qua 24+4, 172 mục hợp lệ. C50 qua tiêu chí tự động 50/50 và 60/60 ca phạm vi. Bộ fresh đạt 60/60 nhưng đã dùng trong phát triển.
+
+## P2/P3/P9 · preciseEval
+
+Trên chỉ mục f82a3b666f8f637d495b7cdf74a289ba90df9bfa295fbc857a0bcb824e69931b, dev 150/150, held FAIL 119/150 Hit@1, 131/150 Hit@3, MRR@5 0,8311. 118 câu đúng nguồn đầu, 24 câu dẫn nguồn khác và 8 câu không có nguồn. Cả 142 mã tồn tại. Chưa đánh giá độ đúng từng phát biểu. Không chỉnh nhãn. 50/50 hội thoại theo chương trình, 30/30 ngoài phạm vi, 30/30 thiếu dữ liệu. Đã kiểm tra đủ 240 trường ok và phiên bản chỉ mục của bốn bộ ngoại tuyến, 240/240. Fresh 60/60 thuộc nhóm phát triển. Độc lập với review chuyên gia.

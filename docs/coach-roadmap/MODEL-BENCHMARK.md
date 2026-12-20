@@ -50,3 +50,7 @@ Trước khi giới hạn theo nền tảng, productMini trên cùng 20 câu chu
 ## Đo cuối trên đường gọi của ứng dụng
 
 workflowMini dùng chỉ mục a0aeeee77fc5c9566af03983eaf41bc293ba7824fe4dd01563048a94552f717f. Lọc ứng viên chỉ dẫn thao tác theo phần mềm được nêu rõ. Không sửa bộ câu hỏi đóng băng. Trên 20 câu FL Studio held, FTS5 và đường gọi opt-in đều 19/20 cho Hit@1 và Hit@3, MRR@5 .95. Dense 8/20, RRF 19/20, xếp lại độc lập 17/20 ở vị trí đầu. Thời gian gọi sau khi có cache, trung vị 50,21 ms và P95 72,71 ms, CPU 1,953 giây cho 20 câu. Đỉnh working set 549,61 MiB tính cả tiến trình. Chạy cùng lúc với kiểm thử, không dùng để suy ra tốc độ máy khác. Không thấy lợi ích số câu đúng khi bật embedding trên bộ này. Không đổi mặc định.
+
+## preciseMini · chỉ mục f82a3b666f8f
+
+MiniLM đa ngôn ngữ chạy CPU trên máy với 59 bài tự biên soạn được phép. Bộ 20 câu FL Studio held cho Hit@1 lần lượt FTS 19, dense 8, RRF 19, xếp lại 17, đường gọi ứng dụng 19. Đường gọi ứng dụng Hit@3 19/20, MRR@5 0,95. Lượt đã có cache mất trung vị 56,62 ms, p95 78,83 ms. Nạp mô hình 1125,8 ms. Đỉnh bộ nhớ toàn tiến trình trước và sau chạy là 47,37 và 535,32 MiB. Đo khi có nhiều kiểm thử chạy đồng thời. Không dùng kết quả chuyên đề để thay thế tập tổng quát hoặc bật mặc định.

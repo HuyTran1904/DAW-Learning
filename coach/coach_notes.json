@@ -3961,5 +3961,297 @@
     "objective": "Tách thế xếp bè khỏi tên hợp âm",
     "beginner": "Đổi chỗ một tiếng lên cao có thể làm cả khối âm thoáng hơn dù các tên nốt vẫn vậy.",
     "technical": "Đưa E lên trên B trong Cmaj7 giữ tập lớp cao độ C E G B và giữ bass C, nhưng thay quãng giữa các bè và nốt cao nhất."
+  },
+  {
+    "id": "unsw-wave",
+    "url": "https://newt.phys.unsw.edu.au/jw/strings.html",
+    "locator": "Travelling waves and standing waves",
+    "publisher": "UNSW Sydney",
+    "topics": "sóng dừng trên dây dây rung sóng đứng standing wave standing waves",
+    "author": "Joe Wolfe",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T13:42:31.634722+00:00",
+    "checksum": "6bfaf78847bf97fdcfd13bfd5d54176023d46d438b71b4d057759f35968ef752",
+    "section": "Standing waves on strings",
+    "title": "Strings, standing waves and harmonics",
+    "language": "en",
+    "daw": null,
+    "skill": "Ear Training",
+    "genres": [],
+    "note": "Chọn dây La. Nghe dây buông, sau đó nghe lại ở phím 12. Giữ nguyên dây, lực gảy và mức nghe để so màu âm khi lên một quãng tám.",
+    "revision": "b67c043eb872b115fc16c5b8153325bb060f9987b768e75ab4545ae46c4cb61c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Tại sao phím 12 trên đàn guitar cho nốt cao hơn dây buông một quãng tám?",
+      "condition": "Gảy một dây buông rồi bấm phím 12 trên cùng dây. Đo từng nốt bằng tuner sau khi tiếng gảy ban đầu lắng xuống.",
+      "check": "So tỉ lệ hai tần số với 2. Ngân nốt thấp và thử hát cùng tên nốt ở quãng tám trên.",
+      "pitfall": "Nhầm chiều dài cả dây với phần thực sự đang rung.",
+      "exception": "Khi bấm phím làm tăng sức căng, kết quả có thể chênh so với mô hình lý tưởng."
+    },
+    "rights_reference": "https://newt.phys.unsw.edu.au/jw/strings.html",
+    "concepts": [
+      "sóng dừng trên dây",
+      "dây rung",
+      "sóng đứng",
+      "standing wave",
+      "standing waves"
+    ],
+    "prerequisites": [
+      "Quãng tám"
+    ],
+    "related_skills": [
+      "Cao độ"
+    ],
+    "objective": "Liên hệ chiều dài phần dây rung với cao độ",
+    "beginner": "Sóng tới và sóng phản xạ trên dây giao thoa. Khi tạo thành sóng dừng, có những điểm gần như đứng yên gọi là nút.",
+    "technical": "Với hai đầu cố định, mode cơ bản có bước sóng gấp đôi chiều dài dây rung. Giữ vận tốc truyền sóng và giảm một nửa chiều dài thì tần số cơ bản tăng gấp đôi.",
+    "require_concept": true
+  },
+  {
+    "id": "unsw-stiff",
+    "url": "https://newt.phys.unsw.edu.au/jw/harmonics.html",
+    "locator": "harmonic series",
+    "publisher": "UNSW Sydney",
+    "topics": "inharmonicity bồi âm dây đàn độ cứng dây bồi âm lệch lệch bội nguyên",
+    "author": "Joe Wolfe",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T13:42:34.702596+00:00",
+    "checksum": "2029a19e13c99c4daf697cf70bc3f3f4eb8ecbf8583baddd785e6c554bead2f5",
+    "section": "Inharmonicity in stiff strings",
+    "title": "How harmonic are harmonics?",
+    "language": "en",
+    "daw": null,
+    "skill": "Ear Training",
+    "genres": [],
+    "note": "Đánh một nốt trầm rồi mở phổ ở đoạn ngân. Nếu nốt nền đo được là 110 Hz, tìm đỉnh gần 330 Hz và ghi lại độ chênh. Đừng chỉnh dây chỉ vì một đỉnh lệch.",
+    "revision": "e8d394975c440779d0877ef57368508b98ceb60701653cddb9611d456cc0af32",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao một số đỉnh phổ của dây đàn không nằm đúng bội nguyên?",
+      "condition": "Thu một nốt piano trầm, không pedal. Đọc tần số cơ bản cùng vài đỉnh phía trên ở phần ngân. So với một nốt tổng hợp có các thành phần đúng bội số.",
+      "check": "Lặp lại với cửa sổ phổ dài hơn. Chỉ ghi độ lệch nếu vẫn tách được đỉnh và đã xác định đúng thứ tự thành phần.",
+      "pitfall": "Gọi đỉnh mạnh nhất là tần số cơ bản mà chưa đối chiếu cao độ.",
+      "exception": "Dây đàn kéo vĩ có thể dao động tuần hoàn nhờ tương tác với vĩ. Một đỉnh lệch chưa xác định nguyên nhân."
+    },
+    "rights_reference": "https://newt.phys.unsw.edu.au/jw/harmonics.html",
+    "concepts": [
+      "inharmonicity",
+      "bồi âm dây đàn",
+      "độ cứng dây",
+      "bồi âm lệch",
+      "lệch bội nguyên"
+    ],
+    "prerequisites": [
+      "Tần số cơ bản"
+    ],
+    "related_skills": [
+      "Đọc phổ tần"
+    ],
+    "objective": "Phân biệt tần số thành phần đo được với dãy hài lý tưởng",
+    "beginner": "Trên một dây gảy thật, thành phần cao có thể hơi cao hơn vị trí dự đoán từ nốt nền.",
+    "technical": "Độ cứng khi uốn ảnh hưởng nhiều hơn tới các mode cao. So tần số thành phần thứ n với n lần tần số cơ bản trước khi kết luận có độ lệch.",
+    "require_concept": true
+  },
+  {
+    "id": "sc-comb",
+    "url": "https://doc.sccode.org/Classes/CombN.html",
+    "locator": "decaytime",
+    "publisher": "SuperCollider",
+    "topics": "CombN comb filter decay decaytime lọc răng lược",
+    "author": "SuperCollider documentation team",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T13:42:36.784083+00:00",
+    "checksum": "b9d48d80204a3003dd2903051bc83b18c6bbf3126129539e43b06f0dc16193b5",
+    "section": "CombN · decaytime",
+    "title": "CombN",
+    "language": "en",
+    "daw": "SuperCollider",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Chọn một tiếng gõ thưa trong SuperCollider. Giữ nguyên thời gian trễ của CombN và tăng decaytime. Nghe xem khoảng cách hay số tiếng lặp còn nghe rõ đã đổi.",
+    "revision": "95454073e0c5ff1f246e8e25f3a2848217757ba019e0f963f19cd338f0e3ff09",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Đổi decaytime có làm các tiếng lặp của CombN gần nhau hơn không?",
+      "condition": "Cho một tiếng click nhỏ đi qua CombN. Giữ delaytime 0,1 giây và so decaytime 0,5 với 1 giây. Nghe riêng tín hiệu hiệu ứng.",
+      "check": "Đếm khoảng cách các đỉnh trên dạng sóng. So mức đỉnh sau năm vòng với tiếng lặp đầu ở cả hai lượt.",
+      "pitfall": "Tăng delaytime khi chỉ muốn kéo dài đuôi âm.",
+      "exception": "Decaytime âm còn đổi dấu hệ số hồi tiếp, nên không dùng để so riêng độ dài đuôi."
+    },
+    "rights_reference": "https://doc.sccode.org/Classes/CombN.html",
+    "concepts": [
+      "CombN",
+      "comb filter decay",
+      "decaytime",
+      "lọc răng lược"
+    ],
+    "prerequisites": [
+      "Delay"
+    ],
+    "related_skills": [
+      "Phản hồi"
+    ],
+    "objective": "Phân biệt nhịp lặp của echo với thời gian tắt dần",
+    "beginner": "Thời gian trễ quyết định khoảng cách giữa hai tiếng lặp. Thời gian suy giảm cho biết đuôi âm kéo dài đến đâu.",
+    "technical": "Trong CombN, với decaytime dương, mức biên độ của chuỗi hồi tiếp giảm 60 dB sau khoảng thời gian đó. Độ trễ của CombN không được nội suy.",
+    "require_concept": true
+  },
+  {
+    "id": "sc-pan",
+    "url": "https://doc.sccode.org/Classes/Pan2.html",
+    "locator": "equal power",
+    "publisher": "SuperCollider",
+    "topics": "Pan2 equal power pan pan công suất không đổi pan đẳng công suất",
+    "author": "SuperCollider documentation team",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T13:42:46.037597+00:00",
+    "checksum": "e4838956cb0130bafa528b4f54a6f470187defe1021a7dc9d53341a640fea29b",
+    "section": "Pan2 · equal power",
+    "title": "Pan2",
+    "language": "en",
+    "daw": "SuperCollider",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Phát một nốt mono qua Pan2 trong SuperCollider. Nghe ở vị trí trái rồi giữa. Nhìn riêng đồng hồ bên trái để kiểm tra điều vừa nghe.",
+    "revision": "c7f87657a9b49a713cb9adcfff08df50a84e71434ed114e706707461466effee",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao đồng hồ từng kênh giảm khi xoay Pan2 vào giữa?",
+      "condition": "Dùng một sóng sin mono nhỏ. Trong Pan2 giữ level bằng 1, chuyển vị trí từ −1 đến 0, rồi sang 1.",
+      "check": "Đo RMS riêng từng kênh. Ở giữa, cả hai thấp hơn kênh đang phát tại biên khoảng 3 dB. Nghe lại ở cùng mức monitor.",
+      "pitfall": "Cộng trực tiếp hai mức dB để tính tổng công suất.",
+      "exception": "Kết quả khi gộp mono phụ thuộc quy tắc cộng kênh. Các bộ pan khác có thể dùng quy luật khác."
+    },
+    "rights_reference": "https://doc.sccode.org/Classes/Pan2.html",
+    "concepts": [
+      "Pan2",
+      "equal power pan",
+      "pan công suất không đổi",
+      "pan đẳng công suất"
+    ],
+    "prerequisites": [
+      "Stereo"
+    ],
+    "related_skills": [
+      "Định vị âm thanh"
+    ],
+    "objective": "Đo mức hai kênh khi đưa tín hiệu mono từ trái vào giữa",
+    "beginner": "Với Pan2, đưa âm vào giữa làm mức mỗi loa giảm so với khi chỉ phát ở một bên.",
+    "technical": "Ở tâm, mỗi kênh nhận hệ số xấp xỉ 0,707 so với tín hiệu vào. Tổng bình phương hai hệ số bằng 1. Đó là quy tắc phân bổ công suất tín hiệu.",
+    "require_concept": true
+  },
+  {
+    "id": "cs-port",
+    "url": "https://csound.com/docs/manual/port.html",
+    "locator": "half-time",
+    "publisher": "Csound",
+    "topics": "Csound port port opcode half-time port ihtim",
+    "author": "Csound manual contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T13:42:51.082073+00:00",
+    "checksum": "c4a81eecc1b1e4995d4ab031001cbb501146f6d1f7d184a75be3faeda591c2d5",
+    "section": "port · half-time",
+    "title": "port",
+    "language": "en",
+    "daw": "Csound",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Dùng port của Csound cho tần số một nốt giữ. Tăng ihtim từ 0,02 lên 0,1 giây. Nghe đường trượt ở mỗi lần đổi nốt, giữ nguyên hai cao độ đầu và cuối.",
+    "revision": "dde71039e4c5cbfdd7739f6e6abf9b9e029a31145eeda0e4b3e32f06da79c1df",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao đặt ihtim 100 ms mà sau 100 ms âm vẫn chưa tới nốt đích?",
+      "condition": "Giữ tín hiệu điều khiển ở 220 Hz đến khi ổn định, sau đó đổi đích sang 440 Hz. Đặt ihtim của port bằng 0,1 giây và theo dõi giá trị ra.",
+      "check": "Sau khoảng 100 và 200 ms, so lần lượt với 330 và 385 Hz. Nghe lại khi giảm một nửa ihtim.",
+      "pitfall": "Đọc ihtim như số mili giây hoặc như thời gian hoàn thành toàn bộ cú trượt.",
+      "exception": "Nếu thông số đầu vào là số nốt MIDI, phải tính theo khoảng cách trên thang số nốt trước khi đổi về Hz."
+    },
+    "rights_reference": "https://csound.com/docs/manual/port.html",
+    "concepts": [
+      "Csound port",
+      "port opcode",
+      "half-time port",
+      "ihtim"
+    ],
+    "prerequisites": [
+      "Điều khiển cao độ"
+    ],
+    "related_skills": [
+      "Portamento"
+    ],
+    "objective": "Dự đoán mức của tín hiệu điều khiển sau hai lần thời gian bán giảm",
+    "beginner": "Trong Csound, port làm mượt bước nhảy bằng cách tiến dần về giá trị mới.",
+    "technical": "Sau mỗi khoảng ihtim, sai khác với đích còn khoảng một nửa. Nếu điều khiển tần số bằng Hz, khoảng còn lại được tính trên Hz.",
+    "require_concept": true
   }
 ]

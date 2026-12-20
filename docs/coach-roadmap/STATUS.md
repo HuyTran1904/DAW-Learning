@@ -7,7 +7,7 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 172 bản ghi, 170 bài có trường giảng dạy, 166 URL của bài, 12 tên nhà xuất bản. Mục tiêu 500/15. Chưa có người thẩm định. |
+| P2 | IN_PROGRESS | 177 bản ghi, 175 bài có trường giảng dạy, 171 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. Còn thiếu ít nhất 325 bài và thẩm định. |
 | P3 | FAIL | 119/150 Hit@1, 131/150 Hit@3, .8311 MRR@5. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
 | P4–P5 | IN_PROGRESS | Có lập bài giới hạn theo nguồn qua Ollama và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
 | P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker. Chưa thẩm định thực tế nhiều ngày, chưa suy ra mật độ nhạc cụ từ stem riêng. |
@@ -96,3 +96,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 23f953a + diff · P7 · phân tích nhịp, bè, mô-típ, 21 tiêu chí tự nghe. readingsLast 58, readingsPC 8, readingsLastPC 1, readingsUI unit và lint qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P7/P8 bổ sung đường năng lượng theo marker, kiểm tra trình duyệt. P2 thiếu 330 bài, P3 chưa đạt. Giữ hai prompt ngoài commit và không sửa phiên cũ.
 
 - db5413e + diff · P7/P8 · WAV theo 2–32 mốc và biểu đồ RMS tương tác, arrFinal 68, arrUI unit và lint, arrPC 3/3 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 xác minh nguồn độc lập qua collector. P3 giữ held nguyên trạng. Kiểm tra lại toàn bộ PC và Python. Chưa đủ điều kiện phát hành.
+
+- 84f8788 + diff · P2/P3 · thêm 5 bài có định vị, sửa truy xuất ngoài chủ đề và lỗi khóa tệp Windows. preciseGreen 29/29, preciseEval 240/240 ngoại tuyến, 50/50 hội thoại, 60/60 phạm vi, held FAIL. MiniLM chạy thật. Suite · .local-grading/road35/. Tiếp theo · Đối chiếu nhóm kỹ năng với 11 chỉ tiêu. Thu kết quả cuối precisePC, precisePy, precisePreview. Xem DATA-COVERAGE. Chưa phát hành.

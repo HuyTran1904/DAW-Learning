@@ -623,3 +623,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - 23f953a + diff · P7 · phân tích nhịp, bè, mô-típ, 21 tiêu chí tự nghe. readingsLast 58, readingsPC 8, readingsLastPC 1, readingsUI unit và lint qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P7/P8 bổ sung đường năng lượng theo marker, kiểm tra trình duyệt. P2 thiếu 330 bài, P3 chưa đạt. Giữ hai prompt ngoài commit và không sửa phiên cũ.
 
 - db5413e + diff · P7/P8 · WAV theo 2–32 mốc và biểu đồ RMS tương tác, arrFinal 68, arrUI unit và lint, arrPC 3/3 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 xác minh nguồn độc lập qua collector. P3 giữ held nguyên trạng. Kiểm tra lại toàn bộ PC và Python. Chưa đủ điều kiện phát hành.
+
+- 84f8788 + diff · P2/P3 · thêm 5 bài có định vị, sửa truy xuất ngoài chủ đề và lỗi khóa tệp Windows. preciseGreen 29/29, preciseEval 240/240 ngoại tuyến, 50/50 hội thoại, 60/60 phạm vi, held FAIL. MiniLM chạy thật. Suite · .local-grading/road35/. Tiếp theo · Đối chiếu nhóm kỹ năng với 11 chỉ tiêu. Thu kết quả cuối precisePC, precisePy, precisePreview. Xem DATA-COVERAGE. Chưa phát hành.

@@ -143,3 +143,8 @@ lm-whole-tone	Ableton	https://learningmusic.ableton.com/advanced-topics/whole-to
 lm-octatonic	Ableton	https://learningmusic.ableton.com/advanced-topics/octatonic.html	octatonic	octatonic thang tám âm thang giảm Octatonic
 lm-pelog	Ableton	https://learningmusic.ableton.com/advanced-topics/pelog.html	pelog	pelog gamelan và cao độ Pelog
 lm-19-tone	Ableton	https://learningmusic.ableton.com/advanced-topics/19-tone.html	octave	19-tone chia quãng tám 19 edo 19-tone
+unsw-wave	UNSW Sydney	https://newt.phys.unsw.edu.au/jw/strings.html	Travelling waves and standing waves	sóng dừng trên dây dây rung sóng đứng standing wave standing waves
+unsw-stiff	UNSW Sydney	https://newt.phys.unsw.edu.au/jw/harmonics.html	harmonic series	inharmonicity bồi âm dây đàn độ cứng dây bồi âm lệch lệch bội nguyên
+sc-comb	SuperCollider	https://doc.sccode.org/Classes/CombN.html	decaytime	CombN comb filter decay decaytime lọc răng lược
+sc-pan	SuperCollider	https://doc.sccode.org/Classes/Pan2.html	equal power	Pan2 equal power pan pan công suất không đổi pan đẳng công suất
+cs-port	Csound	https://csound.com/docs/manual/port.html	half-time	Csound port port opcode half-time port ihtim

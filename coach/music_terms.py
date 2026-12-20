@@ -6,6 +6,11 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Standing waves on strings": "sóng dừng|sóng đứng|phím 12|phím mười hai|nút sóng|chiều dài dây đàn",
+    "Inharmonicity in stiff strings": "bồi âm không đều|bồi âm bị lệch|đỉnh phổ dây|sai lệch hài|inharmonic partials",
+    "port · half-time": "port trong csound|trượt nốt csound|portamento csound",
+    "Pan2 · equal power": "equal power panner|pan trong supercollider",
+    "CombN · decaytime": "độ trễ combn|comb trong supercollider",
     "Introduction to Intervals": "quãng nhạc|tên quãng|quãng ba trưởng|quãng ba thứ|quãng sáu|quãng đơn|major third|minor third|đếm quãng|độ rộng quãng",
     "Appoggiatura": "appoggiatura|nốt tựa|âm tựa|nhảy vào giải liền|nốt dựa",
     "Escape Tone": "escape tone|nốt thoát|âm thoát|nốt lánh|âm lánh",

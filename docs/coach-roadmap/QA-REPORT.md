@@ -52,3 +52,7 @@ readingsRed 4 lỗi trước khi triển khai. readingsGreen lỗi khai báo l�
 ## P7/P8 · Từ db5413e
 
 arrRed thiếu đầu ra bản đồ ở hai ca. arrFinal 68 qua, gồm WAV 300 giây, mốc lẻ giữa hai cửa sổ, hai kênh ngược pha, khoảng im, lặp tên, mốc sai, trường hợp quá dài. arrUI unit và lint qua. arrPC Edge hai worker 3/3, đã xem energy.png, chọn chorus 4 s, kiểm tra đồng hồ phát, Escape, thao tác chuột và đổi mốc. Dữ liệu thử có kiểm soát, không chấm khả năng nghe của người mới. Sửa api/review, coach/arrangement_map, StudioReview, SectionMap, mix.css, models và kiểm thử. Không thêm nguồn hay dùng model.
+
+## Từ 84f8788 · P2/P3
+
+Bổ sung năm nguồn trong coach_notes và references, cập nhật collect, knowledge, music_terms và test_acoustics35. indepRed 5 lỗi, indepGreen 1 lỗi do chặn từ số nguyên trong câu về bồi âm. indepEval có lỗi ngoài phạm vi do khử dấu, lỗi ghi holdout WinError 5. guardRed tái hiện 5 lỗi. Giữ tệp cũ, thử lại có giới hạn khi Windows khóa tệp và báo lỗi sau lần thứ năm. Tách cụm hướng dẫn khỏi từ đàn. guardGreen 26 qua. preciseRed 3 trường hợp nhầm cách chơi guitar với âm học. Giới hạn năm bài chuyên biệt theo khái niệm. preciseGreen 29 qua. Sửa lặp phần giải thích và hành động trên ảnh Inharmonicity.png. Xem kết quả cuối ở EVALUATION và MODEL-BENCHMARK. Không chạy Ollama trong bước truy xuất.
