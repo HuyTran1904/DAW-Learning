@@ -62,3 +62,7 @@ Trong Nộp bài → Verse và hook → Đo toàn bài theo mốc, đặt các m
 ## So sánh có nguồn trên máy
 
 Tại Studio → Analyzer, bật Dùng Ollama trên máy và hỏi “So sánh Harmless và Harmor”. Mỗi cột có nguồn, cách làm và phép kiểm tra. Hỏi tiếp “Tại sao lại như vậy?” để xem kỹ thuật, hoặc “Giải thích đơn giản hơn” để xem lại ở mức cơ bản. Cần hai tên rõ ràng và yêu cầu đối chiếu. Tắt Ollama để tra cứu một bài ngoại tuyến. Các nguồn đã gỡ phải được kiểm tra lại trước khi sử dụng.
+
+## Nghe thế đảo
+
+Hỏi “Hợp âm C/E và C/G khác gì?” trong Studio → Analyzer. Chọn Thế gốc, sau đó từng ký hiệu. Dừng rồi phát lại để nghe nốt trầm trước khi ba nốt phía trên cùng vang. Khi đang nghe, chuyển nút sẽ giữ vị trí đang phát. Hát lại nốt trầm rồi đối chiếu [bài thế đảo, mục 6.3.1](https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html). Thử đổi sang Dm/A hoặc B♭m/D♭. Nốt trầm ngoài hợp âm cần ngữ cảnh khác. Hỗ trợ một hoặc hai ký hiệu cùng hợp âm ba trưởng hoặc thứ, chữ cái viết hoa, dấu hóa đơn. Không đo bản thu và không chấm điểm.

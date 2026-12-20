@@ -79,8 +79,8 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         return r
     text=fold(q.question)
     intent=resolved.intent()
-    r.topic=(q.previous if r.scope=="missing" else intent.skill or r.scope)
-    if r.scope=="knowledge" and r.sources and r.topic not in FOLLOW:
+    r.topic=r.topic or (q.previous if r.scope=="missing" else intent.skill or r.scope)
+    if r.scope=="knowledge" and r.sources and r.topic not in FOLLOW and not r.demo_seconds:
         key=reference(r.sources[0].id.split(":",1)[0],r.sources[0].section)
         if len(r.sources)==2 and r.model_id:
             key=comparison_key([s.id.split(":",1)[0] for s in r.sources])

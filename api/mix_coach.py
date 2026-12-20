@@ -88,6 +88,7 @@ class Advice(Model):
     index_version: str = ""
     model_id: str | None = None
     sources: list[Source] = []
+    demo_seconds: float | None = None
     clips: list[CoachClip] = []
 
 

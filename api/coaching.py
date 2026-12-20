@@ -6,6 +6,8 @@ import re
 import sqlite3
 from threading import BoundedSemaphore
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
+from coach.inversion import recall_examples
+from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
 from .teaching import followup, resolve, teach
 
 SLOT=BoundedSemaphore(1)
@@ -76,6 +78,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
     result=answer(resolved,a,b,start,duration,root,client,followup(q) if resolved is not q else "")
+    illustrate(resolved,result)
     if (resolved is not q and result.scope=="knowledge" and result.sources
             and followup(q)=="review" and result.practice):
         result.summary="Ôn ngày mai · "+result.summary
@@ -131,8 +134,11 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 candidates=[]
         else:
             if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
-                recall=recall_tools if q.previous.startswith("ref-duo-") else kb.recall
-                version,candidates=recall(q.previous,root)
+                if q.previous.startswith("ref-bass-") and recall_examples(q.previous):
+                    version,candidates=kb.lookup((INVERSION_SOURCE,),root)
+                else:
+                    recall=recall_tools if q.previous.startswith("ref-duo-") else kb.recall
+                    version,candidates=recall(q.previous,root)
             else:
                 from coach.hybrid import search
                 version,candidates=search(q.question,root,q.genre)

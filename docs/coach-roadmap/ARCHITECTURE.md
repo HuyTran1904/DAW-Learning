@@ -39,3 +39,7 @@ Gửi tuần tự từng WAV trong cùng phiên về API nội bộ, tên tệp 
 ## Lập bài có kiểm chứng
 
 api/lesson_plan.py chọn từ 122 bài có hai độ sâu và bài tập riêng. 60 thẻ thực hành bổ sung giữ quy trình chẩn đoán hoặc yêu cầu đầu vào. Bộ lập bài nhận câu hỏi và mục tiêu khi bật cục bộ, loại lượt hỏi và trường bài học gốc. Không nhận tệp, số đo, lịch sử thô hoặc khóa hồ sơ. Chặn một số dạng URL, địa chỉ và tên tệp trong văn bản, không coi đó là bộ lọc thông tin cá nhân hoàn chỉnh. Kết quả model chỉ được chọn ID, độ sâu và hướng luyện. api/coaching.py kiểm tra quyền và phiên bản. api/teaching.py và api/mix_coach.py liên kết nội dung với từng nguồn và phát khóa ref-duo dựa trên hai ID cho lượt hỏi tiếp. Chỉ số hiệu hợp lệ mới được đọc lại từ chỉ mục. Không lưu hội thoại lên máy chủ. MixCoach.tsx và mix.css ghép từng hướng dẫn với nguồn hỗ trợ. Sinh models.ts bằng python -m api.contracts.
+
+### Âm minh họa theo ký hiệu
+
+coach/inversion.py đọc ký hiệu, kiểm tra tên nốt và khoảng cách rồi tổng hợp ba bè trên cố định cùng nốt trầm. Tất cả âm sin, chuẩn A4 440 Hz và chia đều quãng tám. Bè trầm ở quãng tám MIDI 48–59, các bè trên vào sau 0,65 giây. api/inversion_lesson.py chỉ tạo ví dụ khi nguồn mt-invertedtriads đang hợp lệ. api/coaching.py và teaching.py giữ khóa ký hiệu đã kiểm tra để hỏi tiếp. demo_seconds qua api/mix_coach.py và models.ts, MixCoach.tsx gửi thời lượng này đến CoachPlayer mà không ghi mốc vào phiên đo WAV. Ví dụ tổng hợp cục bộ không phát sinh quan sát, kết quả ABX hay dữ liệu kỹ năng.

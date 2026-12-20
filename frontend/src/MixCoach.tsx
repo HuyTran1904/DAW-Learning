@@ -620,10 +620,17 @@ export function MixCoach({
               s
             </b>
           )}
+          {answer.demo_seconds && (
+            <b>Âm minh họa từ ký hiệu · {answer.demo_seconds} giây mỗi lượt</b>
+          )}
           {!!answer.clips?.length && (
             <CoachPlayer
               clips={answer.clips}
-              range={answer.listen_window ?? []}
+              range={
+                answer.demo_seconds
+                  ? [0, answer.demo_seconds]
+                  : (answer.listen_window ?? [])
+              }
               stop={stop}
               say={say}
             />

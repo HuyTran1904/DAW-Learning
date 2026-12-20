@@ -639,3 +639,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - a80dc98 + diff · P3 · sửa ngữ nghĩa dấu tiếng Việt, phân biệt sync theo công cụ. accentGreen 27 qua. Xem EVALUATION và MODEL-BENCHMARK. 174/500 phân bổ, 8 bổ sung. Suite · .local-grading/road35/. Tiếp theo · P4 · mở rộng lập bài cục bộ có kiểm chứng ngoài 59 bài, giữ cách ly dữ liệu và kiểm tra Qwen thật. Chạy lại toàn bộ sau khi sửa cụm thời gian.
 
 - f5cd47a + diff · P4–P5 và PC · 122 bài đủ điều kiện lập bài. Kiểm tra Qwen thật và cột so sánh có nguồn. Xem QA-REPORT, ARCHITECTURE và BUGS. Suite · .local-grading/road35/. Tiếp theo · P6–P7 · hướng dẫn thế đảo bám ký hiệu, nghe trực tiếp, tách hoàn toàn khỏi nhận xét tệp. Giữ nguyên held, theo dõi P2, P3 và thẩm định.
+
+- 47dfe65 + diff · P6–P8 · hướng dẫn và nghe thế đảo trực tiếp theo ký hiệu. chordPy 1295 qua, chordUnit 21 qua và chordPC 76 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 · 5 mục thiết kế âm thanh qua kiểm tra HTTPS tại fiveSynth/collection.json. Biên soạn từng bài, kiểm tra lại theo nhóm. Không thay đổi quyền và tập held.

@@ -18,6 +18,7 @@ export type Advice = {
   index_version?: string;
   model_id?: string | null;
   sources?: Array<Source>;
+  demo_seconds?: number | null;
   clips?: Array<CoachClip>;
 };
 export type Analysis = {
