@@ -45,26 +45,26 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính từ 22d2137
+## Phân bổ theo mục tiêu chính sau 1df3c9e
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
-| FL Studio và MIDI | 15 | 80 | 65 |
+| FL Studio và MIDI | 18 | 80 | 62 |
 | Nhạc lý và hòa âm | 39 | 70 | 31 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
 | Bố cục | 11 | 40 | 29 |
-| Thiết kế âm thanh | 26 | 35 | 9 |
+| Thiết kế âm thanh | 30 | 35 | 5 |
 | Mixing | 17 | 55 | 38 |
 | Mastering | 5 | 25 | 20 |
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 167 | 500 | 333 |
+| Tổng | 174 | 500 | 326 |
 
-175 bài có bài tập gồm 167 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+182 bài có bài tập gồm 174 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -74,3 +74,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 - web-gain:GainNode · gain
 - welch:scipy.signal.welch
 - window:numpy.hanning
+
+## Bổ sung sau 1df3c9e
+
+Đối chiếu lại từng URL với công cụ thu thập và nội dung chỉ dẫn, lưu metadata ở imageExtra/collection.json. Bổ sung ba bài thao tác FL Studio về [thu trong Edison](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm), [nguồn điều khiển từ công thức](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm) và [hai trục XY](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm). Bốn bài thiết kế âm thanh về [Harmless](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm), [Harmor](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm), [Plucked!](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm) và [BooBass](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm). Các bài có hướng dẫn, giới hạn và phép thử riêng. Không sao chép nội dung gốc. Không tự động mua hay cài plugin. Chưa chạy FL Studio để kiểm tra bằng tai.
+
+Đã xác nhận 184 bản ghi hợp lệ, 182 bài có bài tập trên 178 URL, 15 tên đơn vị và 59 bài được phép nhúng. Còn 326 bài theo phân bổ.

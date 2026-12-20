@@ -70,3 +70,7 @@ coveragePy chạy toàn bộ trước khi bổ sung công cụ nghe, 1245 ca qua
 ## ee2e6da và đo hoạt động theo phần
 
 studioLexPy 1259 ca, 2 cảnh báo. studioLexEval 240/240 trường ok cùng phiên bản chỉ mục. Bỏ một mục từ điển trùng bị Python ghi đè, giữ nguyên mục đang dùng. densityRed 2 lỗi và activityRed thiếu mô-đun trước triển khai. densityGreen 25 qua. stemsPy 1261 qua, 2 cảnh báo deprecation trong Starlette và Streamlit/Altair. stemsPC, stemsUX đều 3/3 và stemsWrapped 1/1. Xem activity.png tại 1366, chỉnh khoảng cách và thanh điều khiển. wrapUI 21 Vitest và lint qua. Đã kiểm tra ngưỡng không tải lại tệp, ánh xạ mốc lẻ, im lặng, hủy nghe, thay tệp và lỗi không khớp thời lượng. api/review.py, coach/arrangement_map.py, models, StudioReview, SectionMap, StemActivity, activityMetrics, mix.css và kiểm thử. Không thêm nguồn hoặc chạy model để tính mật độ.
+
+## Nguồn FL Studio sau 1df3c9e
+
+flPagesRed 7 lỗi. flPagesGreen còn một trường hợp dùng tên Fruity Formula Controller để suy diễn nền tảng khi người học đã ghi rõ Ableton. Phân biệt tên hãng plugin với chỉ dẫn phần mềm, không coi Formula Controller là bàn phím MIDI. flPagesReady 50 qua. instrumentsQA audit và validate qua. instrumentsEval xác minh 240/240, cùng kết quả held với studioLexEval. instrumentsPreview cổng 8767 dùng DB riêng, xem 10 trang, hai lượt Simpler, ký hiệu hợp âm, số chỉ nhịp và 7 bài mới. Tệp sửa gồm coach_notes.json, references.tsv, coverage35.json, intent, knowledge và test_instrument_sources35.

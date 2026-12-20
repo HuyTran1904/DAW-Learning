@@ -54,3 +54,7 @@ workflowMini dùng chỉ mục a0aeeee77fc5c9566af03983eaf41bc293ba7824fe4dd0156
 ## preciseMini · chỉ mục f82a3b666f8f
 
 MiniLM đa ngôn ngữ chạy CPU trên máy với 59 bài tự biên soạn được phép. Bộ 20 câu FL Studio held cho Hit@1 lần lượt FTS 19, dense 8, RRF 19, xếp lại 17, đường gọi ứng dụng 19. Đường gọi ứng dụng Hit@3 19/20, MRR@5 0,95. Lượt đã có cache mất trung vị 56,62 ms, p95 78,83 ms. Nạp mô hình 1125,8 ms. Đỉnh bộ nhớ toàn tiến trình trước và sau chạy là 47,37 và 535,32 MiB. Đo khi có nhiều kiểm thử chạy đồng thời. Không dùng kết quả chuyên đề để thay thế tập tổng quát hoặc bật mặc định.
+
+## instrumentsMini · d6f165db3a17
+
+MiniLM thực chạy trên CPU với 59 bài được phép nhúng. Bộ 20 câu FL held đạt Hit@1 lần lượt FTS 18, dense 8, RRF 19, xếp lại 17, đường gọi ứng dụng 19. FTS giảm một so với preciseMini. Trên dev, truy xuất nhầm hạt với hi-hat và tác vụ đồng bộ echo với ví dụ Web Audio. Chưa sử dụng nhãn held để thay đổi thuật toán.

@@ -4253,5 +4253,402 @@
     "beginner": "Trong Csound, port làm mượt bước nhảy bằng cách tiến dần về giá trị mới.",
     "technical": "Sau mỗi khoảng ihtim, sai khác với đích còn khoảng một nửa. Nếu điều khiển tần số bằng Hz, khoảng còn lại được tính trên Hz.",
     "require_concept": true
+  },
+  {
+    "id": "fl-edison",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm",
+    "locator": "Recording Options",
+    "publisher": "Image-Line",
+    "topics": "Edison thu trong Edison thu bằng Edison",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:34.882001+00:00",
+    "checksum": "cf40b9d73b7326fa4f3c3da92c86b847d82b544cc227e024b353203f34177117",
+    "section": "Edison · Recording Options",
+    "title": "Edison",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trên Insert nhận tín hiệu, đặt Edison sau hiệu ứng muốn ghi. Chọn On play, bật ghi rồi phát một đoạn ngắn. Tắt ghi trước khi nghe lại.",
+    "revision": "1af76744283742a66dcfe91971635ca9d2d8bd43c065e5adbd9b4ece3c58a771",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Tại sao đoạn Edison vừa thu thiếu tiếng vang đang nghe?",
+      "condition": "Dùng một tiếng gõ trên Insert riêng, thêm reverb có đuôi rõ. Ghi một lượt trước reverb và một lượt sau. Bỏ qua reverb khi nghe lại hai đoạn thu để tránh xử lý hai lần.",
+      "check": "So phần ngay sau tiếng gõ. Ghi lại ở lượt nào đuôi vang nằm sẵn trong tệp.",
+      "pitfall": "Nghe lại qua chính chuỗi hiệu ứng đang bật rồi tưởng cả hai tệp đều có vang.",
+      "exception": "Nếu reverb ở một đường gửi riêng, vị trí thu trên Insert gốc không chứa tín hiệu trả về từ đường đó."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm",
+    "concepts": [
+      "Edison",
+      "thu trong Edison",
+      "thu bằng Edison"
+    ],
+    "prerequisites": [
+      "Định tuyến Mixer"
+    ],
+    "related_skills": [
+      "Ghi âm"
+    ],
+    "objective": "Chọn đúng vị trí ghi trên Mixer",
+    "beginner": "Edison thu tín hiệu tại chỗ bạn đặt nó. Nếu hiệu ứng nằm sau Edison, bạn có thể nghe thấy hiệu ứng khi phát mà đoạn thu vẫn khô.",
+    "technical": "Edison chạy ở một khe hiệu ứng của Mixer. Khi thu với On play, quá trình ghi đi theo lúc bắt đầu phát. Thứ tự các khe quyết định tín hiệu đi tới bộ ghi."
+  },
+  {
+    "id": "fl-harmless",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm",
+    "locator": "harmonic mask",
+    "publisher": "Image-Line",
+    "topics": "Harmless harmonic mask mặt nạ họa âm",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:37.403070+00:00",
+    "checksum": "26ee131eb0611713b7a785613e0665412c1cdf89b8ae5fb202079abd4cb64691",
+    "section": "Harmless · harmonic mask",
+    "title": "Harmless",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Harmless, mở Timbre. Giữ một nốt, giảm một thanh harmonic mask rồi hoàn tác. Giữ nguyên bộ lọc để nghe riêng tác dụng của thanh.",
+    "revision": "8d94cc4845c8e5703406b7c2f358a22764badc49ecb2e29b7aa6cb61b7d0906d",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao thay một thanh harmonic mask có thể đổi nhiều đỉnh phổ?",
+      "condition": "Chọn âm giàu họa âm, giữ một nốt dài, lưu bản gốc. Giảm một thanh rồi so phổ ở hai lượt với cùng cỡ FFT.",
+      "check": "Ghi các đỉnh cùng giảm, trả thanh về vị trí cũ và nghe xem âm sắc trở lại không.",
+      "pitfall": "Đọc số trên thanh như một tần số cố định tính bằng Hz.",
+      "exception": "Với nguồn gần sóng sin hoặc bật bảo vệ họa âm thấp, thay đổi có thể khó nghe."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm",
+    "concepts": [
+      "Harmless",
+      "harmonic mask",
+      "mặt nạ họa âm"
+    ],
+    "prerequisites": [
+      "Họa âm"
+    ],
+    "related_skills": [
+      "Luyện nghe âm sắc"
+    ],
+    "objective": "Nghe thay đổi khi giảm một nhóm họa âm",
+    "beginner": "Nốt đàn có thể giữ nguyên cao độ nhưng bớt sáng hoặc bớt dày khi giảm một số thành phần của tiếng.",
+    "technical": "Harmonic mask của Harmless có 12 thanh. Mỗi thanh tác động tới thành phần tương ứng và nhóm lặp ở các bậc cao hơn. Low Harmonic Protection có thể giữ lại các thành phần thấp."
+  },
+  {
+    "id": "fl-harmor",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm",
+    "locator": "Image Resynthesis",
+    "publisher": "Image-Line",
+    "topics": "Harmor Harmor IMG image resynthesis",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:39.468067+00:00",
+    "checksum": "737cb42f2b3d53c5c919249dca3a58ca75fd6dd674e8b72d32c83692c322f323",
+    "section": "Harmor · Image Resynthesis",
+    "title": "Harmor",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Harmor, chọn Part A, mở IMG rồi kéo một WAV ngắn tự thu vào. Phát một nốt và nghe xen kẽ với bản gốc. Tắt hiệu ứng phụ trước khi so.",
+    "revision": "0c429adadf2bc71d79d7b2c3cc1cde6111a902ca35ff05760785c35e3b3bb80d",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao kiểm tra Harmor giữ được phần nào của mẫu ban đầu?",
+      "condition": "Thu một tiếng gõ rồi một tiếng huýt sáo của chính bạn. Nạp lần lượt vào IMG cùng thiết lập, điều chỉnh cao độ để so gần với tiếng nguồn và cân mức nghe.",
+      "check": "So phần đầu của tiếng gõ và độ đều của tiếng huýt sáo với tệp gốc. Ghi một khác biệt nghe lại được.",
+      "pitfall": "Đánh giá độ sáng khi bản tái tạo đang lớn hơn hẳn.",
+      "exception": "Bản thử có giới hạn lưu dự án. Chỉ làm trong phiên riêng nếu chưa có giấy phép, không cần mua thêm."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm",
+    "concepts": [
+      "Harmor",
+      "Harmor IMG",
+      "image resynthesis"
+    ],
+    "prerequisites": [
+      "Mẫu âm thanh"
+    ],
+    "related_skills": [
+      "Tái tổng hợp"
+    ],
+    "objective": "So nguồn gốc và âm được tái tổng hợp trong Harmor",
+    "beginner": "Harmor có thể dựng lại một âm từ các thành phần của nó. Lúc nghe lại, chú ý cả tiếng đầu và phần ngân.",
+    "technical": "Mỗi Part có phần IMG nhận mẫu âm thanh hoặc hình ảnh. Chất âm tái tạo phụ thuộc vào phân tích và các thiết lập tổng hợp đang hoạt động."
+  },
+  {
+    "id": "fl-plucked",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm",
+    "locator": "Decay knob",
+    "publisher": "Image-Line",
+    "topics": "Plucked Plucked FL Plucked Gate",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:41.237096+00:00",
+    "checksum": "fdd29437ad38931998c154933d3d15c3d212c19000ac7a1928aa777f4880189e",
+    "section": "Plucked! · Decay and Gate",
+    "title": "Plucked!",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Plucked!, bật Gate và phát một nốt ngắn. Tắt Gate, giữ nguyên Decay và nghe lại chỗ nhả phím.",
+    "revision": "9cda9ddafb8b31ffa98a728b00f350b644e36bf37e819b80f68d9fe782f2e296",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Nốt MIDI đã ngắn, vì sao Plucked! vẫn ngân?",
+      "condition": "Tạo hai nốt cùng cao độ cách nhau một phách. Giữ Decay dài rồi so Gate tắt và bật. Lặp lại với nốt MIDI dài hơn.",
+      "check": "Nghe phần trống trước nốt thứ hai. So mốc tiếng tắt với đuôi thanh nốt trong Piano Roll.",
+      "pitfall": "Đổi cả Color khi đang thử độ dài khiến khó tách thay đổi âm sắc.",
+      "exception": "Reverb nằm sau nhạc cụ vẫn có thể ngân khi Gate đã chặn đầu ra của nhạc cụ."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm",
+    "concepts": [
+      "Plucked",
+      "Plucked FL",
+      "Plucked Gate"
+    ],
+    "prerequisites": [
+      "Độ dài nốt"
+    ],
+    "related_skills": [
+      "Đường bao"
+    ],
+    "objective": "Phân biệt thời gian tắt dần với ngắt khi nhả phím",
+    "beginner": "Tiếng dây gảy thường còn ngân khi bạn nhả phím. Gate cho phép thử cách ngắt ngay ở cuối nốt.",
+    "technical": "Plucked! mô phỏng dây gảy. Decay điều khiển độ dài suy giảm và Gate chặn tiếng khi thả. Normalize tác động đến độ đồng đều thời gian tắt giữa các cao độ."
+  },
+  {
+    "id": "fl-boobass",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm",
+    "locator": "Treble",
+    "publisher": "Image-Line",
+    "topics": "BooBass Boo Bass",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:42.985457+00:00",
+    "checksum": "e3a2354dd673aa2e426428f865775ddea5c35105f4b6dad54d163a3df23096f7",
+    "section": "BooBass · Bass Mid Treble",
+    "title": "BooBass",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong BooBass, giữ Bass và Mid, xoay nhẹ Treble rồi trả về. So tiếng bật ở đầu nốt với phần ngân.",
+    "revision": "6adf68dcf3dbc164f1f2b840e5a93dd42f2b44213b8f27819c327f08a6f1277e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao nghe rõ tác dụng của Treble trong BooBass?",
+      "condition": "Tạo câu bass bốn nốt tách nhau, xuất một bản ban đầu và một bản giảm Treble. Cân mức rồi nghe riêng và nghe cùng kick.",
+      "check": "Đếm xem có còn nhận ra thời điểm vào từng nốt khi bật kick hay không. Đảo thứ tự phát để kiểm tra.",
+      "pitfall": "Tăng Bass và Treble cùng lúc rồi quy thay đổi cho riêng vùng cao.",
+      "exception": "Cảm giác rõ đầu nốt còn phụ thuộc nhạc cụ chơi cùng và khả năng tái tạo của loa."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm",
+    "concepts": [
+      "BooBass",
+      "Boo Bass"
+    ],
+    "prerequisites": [
+      "Dải tần"
+    ],
+    "related_skills": [
+      "Âm sắc bass"
+    ],
+    "objective": "Tách phần thân và tiếng bật đầu của một nốt bass",
+    "beginner": "Một nốt trầm vẫn có chi tiết ở vùng cao. Thử giảm vùng này để nghe phần nào giúp nhận ra đầu nốt.",
+    "technical": "BooBass là nhạc cụ đơn âm, có điều chỉnh đáp tuyến ở vùng thấp, giữa và cao. Thay Treble tác động tới vùng cao của nguồn tiếng."
+  },
+  {
+    "id": "fl-formula",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm",
+    "locator": "Formula ctrl - Out",
+    "publisher": "Image-Line",
+    "topics": "Formula Controller Fruity Formula Controller formula ctrl",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:44.767608+00:00",
+    "checksum": "76eb9a1985fa8ba9ef9e7952ebcc4f221da2d9dd1b8718739ed05946ca7e3a29",
+    "section": "Formula Controller · Output",
+    "title": "Fruity Formula Controller",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Thêm Fruity Formula Controller vào Mixer. Chọn preset và kiểm tra công thức hợp lệ. Tại núm đích mở Link to controller, chọn Formula ctrl - Out.",
+    "revision": "8bb4b29cb549e7cddb4ad8515dddf2b7edaf585e9326e17ddcc4756a395c33ed",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Tại sao thêm Formula Controller vào Mixer mà tiếng chưa thay đổi?",
+      "condition": "Dùng bản sao dự án với bộ lọc trên một hợp âm ngân. Chọn preset có đầu ra thay đổi được, liên kết cutoff và so lúc có liên kết với lúc tháo liên kết.",
+      "check": "Quan sát đầu ra và núm cutoff cùng lúc. Xác minh thay đổi độ sáng đi cùng chuyển động của núm.",
+      "pitfall": "Chọn nhầm bộ điều khiển khi có nhiều phiên bản cùng tên.",
+      "exception": "Núm đích có thể đã được gán cho một nguồn khác. Dùng một tham số trống trong bản sao."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm",
+    "concepts": [
+      "Formula Controller",
+      "Fruity Formula Controller",
+      "formula ctrl"
+    ],
+    "prerequisites": [
+      "Liên kết núm"
+    ],
+    "related_skills": [
+      "Automation"
+    ],
+    "objective": "Xác minh đầu ra điều khiển trước khi gán cho tham số",
+    "beginner": "Công cụ này tạo giá trị điều khiển. Muốn nghe được thay đổi, hãy nối đầu ra tới một núm làm biến đổi tiếng.",
+    "technical": "Fruity Formula Controller tính tín hiệu điều khiển theo biểu thức hoặc preset. Nút đích cần liên kết với Formula ctrl - Out hoặc tên tương ứng sau khi đổi tên."
+  },
+  {
+    "id": "fl-surface",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm",
+    "locator": "XY",
+    "publisher": "Image-Line",
+    "topics": "Control Surface surface XY",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:05:46.597170+00:00",
+    "checksum": "dcc97be082819d1c92b28b126e0a91ca90f8ef7886f2453b71f96920caf4717d",
+    "section": "Control Surface · XY",
+    "title": "Control Surface",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Control Surface, thêm XY. Nối từng đầu ra tới một núm riêng. Thoát chế độ sửa rồi thử kéo chỉ theo chiều ngang.",
+    "revision": "ad19978fe3a938e7d6c7d8750488dc3028a9531f06d177e451125d00c0f8d9a4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao biết trục nào đang tác động đến núm nào?",
+      "condition": "Trong một bản sao, gán hai trục lần lượt cho tần số cắt và mức gửi tới một hiệu ứng vang. Phát một nốt dài rồi di chuyển dọc, ngang và cuối cùng theo đường chéo.",
+      "check": "Với từng đường thẳng, quan sát núm nào đổi và nghe xem độ sáng hay độ vang đổi theo. Trả con trỏ về điểm đầu.",
+      "pitfall": "Di chuyển chéo ngay từ đầu khiến khó nhận ra trục bị gán nhầm.",
+      "exception": "Hai tham số có thể tác động lẫn nhau về cảm nhận dù tín hiệu điều khiển độc lập."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm",
+    "concepts": [
+      "Control Surface",
+      "surface XY"
+    ],
+    "prerequisites": [
+      "Tham số hiệu ứng"
+    ],
+    "related_skills": [
+      "Điều khiển trực tiếp"
+    ],
+    "objective": "Kiểm tra hai chiều điều khiển độc lập trên cùng mặt XY",
+    "beginner": "Mỗi hướng kéo có thể điều khiển một việc riêng. Hãy nghe từng hướng trước khi kéo chéo.",
+    "technical": "Control Surface hỗ trợ điều khiển thời gian thực trong FL Studio hoặc Patcher. XY có hai giá trị đầu ra dùng để liên kết đến các tham số đích."
   }
 ]

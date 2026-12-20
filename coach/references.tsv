@@ -148,3 +148,10 @@ unsw-stiff	UNSW Sydney	https://newt.phys.unsw.edu.au/jw/harmonics.html	harmonic 
 sc-comb	SuperCollider	https://doc.sccode.org/Classes/CombN.html	decaytime	CombN comb filter decay decaytime lọc răng lược
 sc-pan	SuperCollider	https://doc.sccode.org/Classes/Pan2.html	equal power	Pan2 equal power pan pan công suất không đổi pan đẳng công suất
 cs-port	Csound	https://csound.com/docs/manual/port.html	half-time	Csound port port opcode half-time port ihtim
+fl-edison	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm	Recording Options	Edison thu trong Edison thu bằng Edison
+fl-harmless	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm	harmonic mask	Harmless harmonic mask mặt nạ họa âm
+fl-harmor	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm	Image Resynthesis	Harmor Harmor IMG image resynthesis
+fl-plucked	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm	Decay knob	Plucked Plucked FL Plucked Gate
+fl-boobass	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm	Treble	BooBass Boo Bass
+fl-formula	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm	Formula ctrl - Out	Formula Controller Fruity Formula Controller formula ctrl
+fl-surface	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm	XY	Control Surface surface XY

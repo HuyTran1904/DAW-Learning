@@ -7,7 +7,7 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 177 bản ghi, 175 bài có trường giảng dạy, 171 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 167 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiếu 333 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
+| P2 | IN_PROGRESS | 184 bản ghi, 182 bài có trường giảng dạy, 178 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 174 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiếu 326 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
 | P3 | FAIL | 126/150 Hit@1, 138/150 Hit@3, .8778 MRR@5. Chỉ Hit@3 đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
 | P4–P5 | IN_PROGRESS | Có lập bài giới hạn theo nguồn qua Ollama và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
 | P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Chưa thẩm định thực tế nhiều ngày. |
@@ -106,3 +106,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - c17788c + diff · P3 · từ 119 lên 126 đúng nguồn đầu và từ 131 lên 138 đúng trong ba kết quả. conceptFinish 44 qua. Xem EVALUATION. Chưa đạt Hit@1 và MRR. Suite · .local-grading/road35/. Tiếp theo · P7 đo hoạt động của stem theo mốc. P3 giữ nguyên tập nghiệm thu và chỉ dùng câu riêng khi phát triển. Tiếp tục P2 theo DATA-COVERAGE.
 
 - ee2e6da + diff · P7/P8 · nghe và đo 2–16 stem theo mốc, kiểm tra đầu vào, không lưu WAV. stemsPy 1261, wrapUI 21 và lint, stemsWrapped 1, stemsUX 3 qua. Suite · .local-grading/road35/. Tiếp theo · P2 · 7 trang FL Studio đã kiểm tra ở imageExtra/collection.json. Xem DATA-COVERAGE và EVALUATION. Đánh giá lại sau khi tích hợp, giữ tập held.
+
+- 1df3c9e + diff · P2 · kiểm tra và tích hợp bảy bài Image-Line, 174/500 theo phân bổ. flPagesReady 50/50, instrumentsPreview qua 10 trang và 7 nguồn mới. Chỉ mục d6f165db3a17, MiniLM đo độc lập. Xem EVALUATION và MODEL-BENCHMARK. Suite · .local-grading/road35/. Tiếp theo · Kiểm tra nhầm hạt âm với hi-hat, thuật ngữ đồng bộ echo. Giữ nguyên tập held và chạy lại hồi quy cùng trình duyệt PC.

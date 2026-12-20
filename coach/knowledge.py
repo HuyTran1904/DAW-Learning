@@ -372,7 +372,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return version,[]
     original=phrases(query[:500])
     # Platform names restrict tool-specific procedures, not general music lessons.
-    fl=bool(original & {"fl","fl studio","fruity","fruity loops"})
+    fl=bool(original & {"fl","fl studio","fruity loops"})
     web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio","javascript","audiocontext"})
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
