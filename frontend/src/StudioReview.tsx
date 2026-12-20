@@ -25,6 +25,42 @@ export function StudioReview({
   const [result, show] = useState<ReviewResult>();
   const [status, say] = useState("");
   const [busy, wait] = useState(false);
+  const [measuredGenre, measured] = useState("");
+  const [tip, setTip] = useState<{
+    genre: string;
+    source: ReviewResult;
+    message: string;
+  }>();
+  useEffect(() => {
+    if (!result || genre === measuredGenre) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch("/api/v1/review-listen", {
+          method: "POST",
+          headers: { "x-classroom": "1", "content-type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({ genre, kind }),
+        });
+        if (!res.ok) throw Error();
+        const message = await res.json();
+        if (typeof message !== "string") throw Error();
+        if (!controller.signal.aborted)
+          setTip({ genre, source: result, message });
+      } catch {
+        if (!controller.signal.aborted)
+          setTip({
+            genre,
+            source: result,
+            message: "Chưa cập nhật được gợi ý nghe. Số đo vẫn giữ nguyên.",
+          });
+      }
+    }, 180);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [result, genre, kind, measuredGenre]);
   const pending = useRef<AbortController | null>(null);
   const synth = useRef<AudioContext | null>(null);
   const refPair = kind === "reference" || kind === "melody";
@@ -36,6 +72,7 @@ export function StudioReview({
     window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     show(undefined);
+    setTip(undefined);
     say("");
   }
   useEffect(() => {
@@ -120,6 +157,7 @@ export function StudioReview({
       if (!response.ok) throw Error();
       const r: ReviewResult = await response.json();
       if (!controller.signal.aborted) {
+        measured(genre);
         show(r);
         say("");
       }
@@ -382,7 +420,13 @@ export function StudioReview({
                   stop={stop}
                 />
               )}
-              <b>{result.listen}</b>
+              <b aria-live="polite">
+                {measuredGenre === genre
+                  ? result.listen
+                  : tip?.genre === genre && tip.source === result
+                    ? tip.message
+                    : "Đang cập nhật gợi ý nghe…"}
+              </b>
             </article>
           )}
         </>

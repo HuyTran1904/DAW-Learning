@@ -2,7 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 from math import log10
-from coach.intent import parse, window
+from coach.intent import Intent, request_intent, window
 from typing import Literal
 
 import numpy as np
@@ -21,9 +21,18 @@ class CoachQuestion(Model):
     level: Literal["new","basic","deep"] = "new"
     previous: str = Field(default="",max_length=48,pattern="^[a-z0-9-]*$")
     marker: list[float] = Field(default_factory=list,max_length=2)
+    tempo: float | None = Field(default=None,gt=0,le=600)
+    beats: int | None = Field(default=None,ge=1,le=64)
+    beat_unit: int | None = Field(default=None,ge=1,le=32)
+    first_beat: float | None = Field(default=None,ge=0,le=36000)
     aligned: bool = False
     local: bool = False
     context: Literal["studio", "ear"] = "studio"
+
+
+    def intent(self) -> Intent:
+        return request_intent(self.question,self.goal,tempo=self.tempo,beats=self.beats,
+                              beat_unit=self.beat_unit,first_beat=self.first_beat)
 
 
 Question = CoachQuestion
@@ -103,7 +112,7 @@ def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[Co
 
 
 def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | None) -> Advice:
-    intent = parse(q.question)
+    intent = q.intent()
     if intent.clarify:
         return clarify(intent.clarify, "Ghi rõ một khoảng giây từ đầu tệp.")
     if not a:

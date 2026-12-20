@@ -225,6 +225,10 @@ def create_app(path: Path) -> FastAPI:
     def project_import(item: studio.Project) -> studio.Project:
         return item
 
+    @api.post("/review-listen")
+    def review_prompt(settings: review.ReviewContext) -> str:
+        return review.listening_prompt(settings)
+
     @api.post("/studio-review")
     async def studio_review(request: Request, size: int) -> review.ReviewResult:
         settings=review.Submission.model_validate_json(unquote(request.headers.get("x-review","")))

@@ -1,5 +1,6 @@
 """Preserve the original Vietnamese question while matching whole musical concepts."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from math import isfinite
 import re
 import unicodedata
 
@@ -28,8 +29,17 @@ def seconds(raw: str) -> float:
     return float(parts[-1])+(60*float(parts[0]) if len(parts)>1 else 0)
 
 
-def parse(text: str) -> Intent:
-    q=fold(text.replace("−","-").replace("–","-")).replace("patern","pattern").replace("automtion","automation")
+NON_TIME=re.compile(
+    r"(?<![\w:])-?\d+(?:[.,]\d+)?(?:\s*(?:-|den|toi)\s*-?\d+(?:[.,]\d+)?)?"
+    r"\s*(?:k?hz|db(?:fs|tp)?|bpm|lufs|ms|bits?)\b"
+)
+BAR=re.compile(r"\bo nhip\s+(?:thu\s+)?(\d+)(?:\s*(?:den|toi|-)\s*(?:o nhip\s+)?(\d+))?\b")
+AMBIGUOUS="Chọn một mốc không âm hoặc một khoảng có đầu nhỏ hơn cuối."
+
+
+def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
+          beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
+    q=fold(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
     def has(expr: str) -> bool:
         return bool(re.search(r"\b(?:"+expr+r")\b",q))
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:
@@ -65,24 +75,78 @@ def parse(text: str) -> Intent:
         return lesson("timing","rb-toledo","concept")
     if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
         return lesson("vocal","pop-bvs","clarify")
-    if has(r"o nhip (?:thu )?\d+|giay thu|phach thu"):
-        return Intent(text,"","clarify",clarify="Cho biết mốc giây từ đầu tệp, hoặc BPM, nhịp và phách đầu.")
-    span=RANGE.search(q) if has("giay|tu") or re.search(r"\d+s\b",q) else None
-    matches=list(POINT.finditer(q if not span else q[:span.start()]+" "+q[span.end():]))
-    points=tuple(seconds(next(s for s in m.groups() if s)) for m in matches)
-    if span:
-        points=tuple(map(seconds,span.groups()))+points
-    if len(matches)>1 or (span and matches) or any(t<0 for t in points) or (span and points[0]>=points[1]):
-        return Intent(text,"","clarify",clarify="Chọn một mốc không âm hoặc một khoảng có đầu nhỏ hơn cuối.")
+    def unclear(reason: str=AMBIGUOUS) -> Intent:
+        return Intent(text,"","clarify",clarify=reason)
+
+    # Keep units for retrieval, exclude them only when resolving the listening window.
+    q=NON_TIME.sub(" ",q)
+    if re.search(r"(?:^|\s)-\d+:",q) and not RANGE.search(q):
+        return unclear()
+    if has("giay thu|phach thu"):
+        return unclear("Cho biết mốc giây từ đầu tệp.")
+    bar=BAR.search(q)
+    points=()
+    if bar:
+        rest=q[:bar.start()]+" "+q[bar.end():]
+        if (not tempo or not beats or beat_unit not in (1,2,4,8,16,32)
+                or first_beat is None or first_beat<0 or tempo<=0 or beats<=0):
+            return unclear("Cần BPM nốt đen, số chỉ nhịp và thời gian phách đầu của ô 1. Nếu tempo thay đổi, hãy dùng giây.")
+        first,last=int(bar[1]),int(bar[2] or bar[1])
+        if first<1 or last<first or last>100000 or re.search(r"\d",rest):
+            return unclear()
+        width=60/tempo*beats*4/beat_unit
+        points=(first_beat+(first-1)*width,first_beat+last*width)
+    else:
+        spans=list(RANGE.finditer(q))
+        if len(spans)>1:
+            return unclear()
+        span=spans[0] if spans else None
+        if span and span.start()>0 and q[span.start()-1] in "-.:":
+            return unclear()
+        rest=q if not span else q[:span.start()]+" "+q[span.end():]
+        matches=list(POINT.finditer(rest))
+        if len(matches)>1 or (span and matches):
+            return unclear()
+        if span:
+            points=tuple(map(seconds,span.groups()))
+        elif matches:
+            match=matches[0]
+            points=(seconds(next(v for v in match.groups() if v)),)
+            rest=rest[:match.start()]+" "+rest[match.end():]
+        if (any(t<0 or not isfinite(t) for t in points) or len(points)==2 and points[0]>=points[1]
+                or re.search(r"\d:|:\d|[.,]\d|\d+\s*(?:va|hoac)\s*\d+",rest)
+                or points and re.search(r"(?:\b(?:va|hoac|toi|den)\s*\d|\d\s+(?:va|hoac)\b|-\s*\d)",rest)):
+            return unclear()
     for expr,key in [(r"mono|pha|stereo|triet","mono"),("bass|kick|808|tram","bass"),
                      ("lufs|loudness|do lon|am luong|rms","level"),("peak|clip|clipping|dinh|vo tieng|meo","peak"),
                      ("sua gi|bai toi|ban b|file b","overview")]:
         if has(expr):
+            if not points and re.search(r"\b(?:tai|o|giay)\s+\d+\b",q):
+                return unclear()
             kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
             return Intent(text,key,kind,time=points)
     if not points and has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|van de|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua"):
         return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")
     return Intent(text,"","measure" if points else "knowledge",time=points)
+
+
+def request_intent(text: str, goal: str, *,tempo:float|None=None, beats:int|None=None,
+                   beat_unit:int|None=None, first_beat:float|None=None) -> Intent:
+    intent=parse(text,tempo=tempo,beats=beats,beat_unit=beat_unit,first_beat=first_beat)
+    if intent.skill!="overview" or intent.clarify:
+        return intent
+    focus=fold(goal)
+    choices=[skill for skill,words in [
+        ("mono","mono|stereo|pha"),("level","loudness|lufs|do lon|am luong|rms"),
+        ("groove","groove|pocket|nhip|timing|swing"),("vocal","vocal|giong|loi hat|lead"),
+        ("peak","peak|clipping|dinh"),("bass","bass|kick|808")
+    ] if re.search(r"\b(?:"+words+r")\b",focus)]
+    if len(choices)>1:
+        return replace(intent,kind="clarify",clarify="Bạn muốn kiểm tra mục tiêu nào trước?")
+    if not choices:
+        return intent
+    skill=choices[0]
+    return replace(intent,skill=skill,kind="submission" if skill in {"groove","vocal"} else "measure")
 
 
 def window(points: tuple[float,...], start: float, length: float, rate: int) -> tuple[float,float]:

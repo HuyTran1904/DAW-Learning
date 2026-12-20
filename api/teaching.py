@@ -48,7 +48,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
     if q.context=="ear":
         return r
     text=fold(q.question)
-    intent=parse(resolved.question)
+    intent=resolved.intent()
     r.topic=(q.previous if r.scope=="missing" else intent.skill or r.scope)
     if r.observations:
         r.topic=r.scope

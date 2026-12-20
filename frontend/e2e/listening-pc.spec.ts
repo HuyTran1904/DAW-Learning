@@ -47,10 +47,10 @@ for (const [genre, name] of [
         await ui.getByLabel("Hồ sơ Coach").fill("Tai");
         await ui.getByLabel("Dự án học").fill(name);
       };
+      await identify();
       await page
         .getByLabel("Chọn âm thanh")
         .setInputFiles(join(work, "auditions", name, "A.wav"));
-      await identify();
       await ui.getByLabel("Mục tiêu buổi học").fill("Giữ tiếng ở loa mono");
       await ui.getByLabel("Thể loại (tùy chọn)").fill(genre);
       await ui.getByLabel("Câu hỏi cho Coach").fill("Gộp mono tại 4,2s");

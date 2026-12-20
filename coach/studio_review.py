@@ -1,6 +1,7 @@
 """Bounded PC review tools. No song names, audio or learner state persisted."""
 from dataclasses import dataclass
 from io import BytesIO
+from itertools import groupby
 from bisect import bisect_right
 from math import log10
 
@@ -61,7 +62,8 @@ def grid(raw: bytes, lane: int, division: int, swing: float, delay: float, origi
     unit=ppq*4/den
     for events in voices.values():
         active=None
-        for event in events:
+        # Release the preceding note before a retrigger at the same tick.
+        for event in sorted(events,key=lambda e:(e.seconds,isinstance(e,KeyEvent) and e.pressed)):
             if not isinstance(event,KeyEvent) or event.midi!=lane:
                 continue
             if event.pressed:
@@ -99,28 +101,30 @@ def voicings(raw: bytes) -> list[tuple[float,tuple[int,...]]]:
     sustained=set()
     pedal=set()
     attacks=[]
-    for sec,i,e in timeline:
-        if isinstance(e,PedalEvent):
-            if e.value>=64:
-                pedal.add(i)
-            else:
-                pedal.discard(i)
-                sustained={n for n in sustained if n[0]!=i}
-            continue
-        key=i,e.midi
-        if e.pressed:
-            held.add(key)
-            sustained.discard(key)
-            if len(held)+len(sustained)>128 or len(attacks)>4096:
+    for sec,group in groupby(timeline,key=lambda row:row[0]):
+        events=list(group)
+        # Resolve controller state for this tick, then releases, then attacks.
+        # Voice identity includes track and channel, even for unisons.
+        for _,i,e in events:
+            if isinstance(e,PedalEvent):
+                if e.value>=64:
+                    pedal.add(i)
+                else:
+                    pedal.discard(i)
+                    sustained={n for n in sustained if n[0]!=i}
+        for _,i,e in events:
+            if isinstance(e,KeyEvent) and not e.pressed:
+                key=i,e.midi
+                if key in held and i in pedal:
+                    sustained.add(key)
+                held.discard(key)
+        starts={(i,e.midi) for _,i,e in events if isinstance(e,KeyEvent) and e.pressed}
+        if starts:
+            held.update(starts)
+            sustained.difference_update(starts)
+            if len(held)+len(sustained)>128 or len(attacks)>=4096:
                 raise ValueError("Tách riêng bè cần nghe.")
-            chord=tuple(sorted(n for _,n in held|sustained))
-            if attacks and sec==attacks[-1][0]:
-                attacks.pop()
-            attacks.append((sec,chord))
-        else:
-            if i in pedal and key in held:
-                sustained.add(key)
-            held.discard(key)
+            attacks.append((sec,tuple(sorted(n for _,n in held|sustained))))
     return attacks
 
 

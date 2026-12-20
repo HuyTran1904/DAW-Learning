@@ -81,6 +81,23 @@ export function Analyzer() {
     [length, duration] = useState(10),
     [project, name] = useState(""),
     [version, take] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  function clearAttachment() {
+    measuring.current?.abort();
+    measuring.current = null;
+    audio.current?.pause();
+    if (input.current) input.current.value = "";
+    source("");
+    choose(undefined);
+    set(undefined);
+    at(0);
+    duration(10);
+    name("");
+    take("");
+    say("");
+    selectRange(false);
+    wait(false);
+  }
   const [epoch, renew] = useState(0);
   const [custom, selectRange] = useState(false);
   const measuring = useRef<AbortController | null>(null);
@@ -169,6 +186,7 @@ export function Analyzer() {
         <label>
           Chọn âm thanh
           <input
+            ref={input}
             type="file"
             accept=".wav,.flac,.mp3"
             onChange={(e) => {
@@ -245,14 +263,15 @@ export function Analyzer() {
           Hủy đo
         </button>
       )}
-      {!busy && !custom && (
+      <div hidden={busy || custom}>
         <MixCoach
-          key={epoch}
+          epoch={epoch}
+          clearAttachment={clearAttachment}
           file={file}
           data={data}
           stop={() => audio.current?.pause()}
         />
-      )}
+      </div>
       {src && (
         <audio
           ref={audio}

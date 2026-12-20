@@ -94,6 +94,10 @@ export type CoachQuestion = {
   level?: "new" | "basic" | "deep";
   previous?: string;
   marker?: Array<number>;
+  tempo?: number | null;
+  beats?: number | null;
+  beat_unit?: number | null;
+  first_beat?: number | null;
   aligned?: boolean;
   local?: boolean;
   context?: "studio" | "ear";
@@ -346,6 +350,10 @@ export type Result = {
   revision: number;
   saved: string;
   attempt_id: string;
+};
+export type ReviewContext = {
+  kind: "groove" | "reference" | "melody" | "voicing" | "lowend" | "vocal" | "arrangement";
+  genre?: string;
 };
 export type ReviewResult = {
   evidence: string;

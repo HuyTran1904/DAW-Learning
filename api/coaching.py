@@ -63,7 +63,7 @@ def generate(client: LocalOllama, result: Advice, question: Question) -> str:
 
 
 def needs_audio(q: Question) -> bool:
-    return (q.context=="studio" and parse(resolve(q).question).kind=="measure"
+    return (q.context=="studio" and resolve(q).intent().kind=="measure"
             and not BLOCK.search(fold(q.question+" "+q.genre)))
 
 
@@ -77,7 +77,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
 
 def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path) -> Advice:
     text=fold(q.question)
-    intent=parse(q.question)
+    intent=q.intent()
     if q.context=="ear":
         result=Advice(scope="ear",summary="Nghe tiếng vỗ tay ở giây 0,5. Chú ý độ sáng của âm.",
                       next_action="Nghe A rồi B tại cùng mốc, sau đó thử X.",verify="Đổi thứ tự nghe và tự chọn bản giống X.",
@@ -90,6 +90,12 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return clarify("Không chấm điểm tùy ý.","Cần bản thu, mục tiêu và tiêu chí nghe.")
     elif re.search(r"\b(ban b|file b)\b",text) and not (b and q.aligned):
         return clarify("Chưa có bản B đã căn.","Chọn Đo lại bản B và xác nhận cùng mốc.")
+    elif intent.kind=="submission":
+        if intent.skill=="groove":
+            return clarify("Cần so thời điểm nốt với phách đích để kiểm tra groove.",
+                           "Nộp MIDI ở Nhịp MIDI, chọn lane, phách đầu và swing mong muốn.")
+        return clarify("Cần nghe riêng lời hát và phần đệm trước khi kết luận.",
+                       "Nộp hai stem cùng mốc ở Lead và backing, chọn đoạn có từ khó nghe.")
     elif not a and intent.skill=="bass" and re.search(r"che|mask",text) and re.search("kick|808|bass",text):
         result=Advice(scope="bass",lesson_id="spectrum",summary="Không thể xác nhận che lấp từ bản mix.",
             next_action="Solo kick và bass trên hai Insert rồi bật cả hai.",verify="So cùng vị trí và mức phát.",

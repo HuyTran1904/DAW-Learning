@@ -16,9 +16,12 @@ from .classroom import Model
 from .mix_coach import CoachClip,previews
 
 
-class Submission(Model):
+class ReviewContext(Model):
     kind: Literal["groove","reference","melody","voicing","lowend","vocal","arrangement"]
     genre: str=Field(default="",max_length=60)
+
+
+class Submission(ReviewContext):
     lane: int=Field(default=36,ge=0,le=127)
     division: int=Field(default=2,ge=1,le=4)
     swing: float=Field(default=0,ge=0,le=.75)
@@ -52,11 +55,15 @@ class ReviewResult(Model):
     tuning:list[float | None]=[]
 
 
+def listening_prompt(q: ReviewContext) -> str:
+    prompts=list(listening_checks("pocket" if q.kind in {"groove","reference"} else q.kind,[q.genre]).values())
+    return " ".join(prompts[:2]) or "Nghe lại bản gốc rồi bản thử. Bạn muốn giữ thay đổi nào?"
+
+
 def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
     if not a or max(len(a),len(b))>MAX_UPLOAD_BYTES:
         raise ValueError("Kích thước không hợp lệ.")
-    prompts=list(listening_checks("pocket" if q.kind in {"groove","reference"} else q.kind,[q.genre]).values())
-    listen=" ".join(prompts[:2]) or "Nghe lại bản gốc rồi bản thử. Bạn muốn giữ thay đổi nào?"
+    listen=listening_prompt(q)
     if q.kind in {"voicing","groove"} and len(a)>512*1024:
         raise ValueError("MIDI tối đa 512 KiB.")
     if q.kind in {"reference","melody"} and (not q.aligned or not b or len(b)>512*1024):

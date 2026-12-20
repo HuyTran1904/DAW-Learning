@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
@@ -10,16 +10,19 @@ export function MixCoach({
   file,
   data,
   stop,
+  epoch = 0,
+  clearAttachment,
   ear = false,
 }: {
   file?: File;
   data?: Analysis;
   stop?: () => void;
+  epoch?: number;
+  clearAttachment?: () => void;
   ear?: boolean;
 }) {
-  const [question, ask] = useState(
-    ear ? "Cách nghe EQ trong bài này?" : "Sao gộp mono lại mất tiếng?",
-  );
+  const initialQuestion = ear ? "Cách nghe EQ trong bài này?" : "Sao gộp mono lại mất tiếng?";
+  const [question, ask] = useState(initialQuestion);
   const [genre, style] = useState("");
   const [answer, show] = useState<Advice>();
   const [status, say] = useState("");
@@ -36,12 +39,27 @@ export function MixCoach({
     previous: "",
     marker: [],
   });
-  function forget() {
+  const [scope, advance] = useState(0);
+  const [meter, setMeter] = useState({
+    tempo: "",
+    beats: "",
+    beat_unit: "",
+    first_beat: "",
+  });
+  function clearTurn() {
     removeB();
+    expand(false);
+    session.current = { previous: "", marker: [] };
+    setMeter({ tempo: "", beats: "", beat_unit: "", first_beat: "" });
+  }
+  useLayoutEffect(clearTurn, [epoch]);
+  function forget() {
+    advance((n) => n + 1);
+    clearAttachment?.();
+    clearTurn();
     setPrefs(blank);
     style("");
-    ask("");
-    session.current = { previous: "", marker: [] };
+    ask(initialQuestion);
   }
   function removeB() {
     reset();
@@ -85,6 +103,11 @@ export function MixCoach({
         goal: prefs.goal,
         level: prefs.level,
         ...session.current,
+        ...Object.fromEntries(
+          Object.entries(meter)
+            .filter(([, v]) => v !== "")
+            .map(([k, v]) => [k, Number(v)]),
+        ),
         genre,
         aligned: !!b && aligned,
         local,
@@ -208,7 +231,41 @@ export function MixCoach({
           <CoachMemory prefs={prefs} change={setPrefs} forget={forget} />
         </>
       )}
-      {!ear && <StudioReview key={genre} genre={genre} stop={stop} />}
+      {!ear && <StudioReview key={scope} genre={genre} stop={stop} />}
+      {file && !knowledge && (
+        <details key={"meter" + scope}>
+          <summary>Đo theo ô nhịp · tempo cố định</summary>
+          <p>
+            Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô 5.
+          </p>
+          <div className="tools">
+            {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
+              (key, i) => (
+                <label key={key}>
+                  {
+                    [
+                      "BPM nốt đen",
+                      "Tử số nhịp",
+                      "Mẫu số nhịp",
+                      "Đầu ô 1 (giây)",
+                    ][i]
+                  }
+                  <input
+                    type="number"
+                    step={i === 0 || i === 3 ? "any" : 1}
+                    min={i === 3 ? 0 : 1}
+                    value={meter[key]}
+                    onChange={(e) => {
+                      reset();
+                      setMeter({ ...meter, [key]: e.target.value });
+                    }}
+                  />
+                </label>
+              ),
+            )}
+          </div>
+        </details>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -391,6 +448,7 @@ export function MixCoach({
       )}
       {file && !knowledge && (
         <details
+          key={epoch + "-" + scope}
           onToggle={(e) => {
             expand(e.currentTarget.open);
             if (!e.currentTarget.open) removeB();

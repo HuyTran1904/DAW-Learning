@@ -1,3 +1,4 @@
+import { STUDIO_VERSION } from "./version";
 import { nextAction } from "./plan";
 import { RouteFocus } from "./RouteFocus";
 import { useLocation } from "react-router-dom";
@@ -186,7 +187,7 @@ export function App({ store, label }: { store: Store; label: string }) {
   const plan = nextAction(data);
   const due = data.lessons.find((l) => l.due);
   const reviewClap = plan.kind === "review";
-  const nextLesson = 'lesson' in plan ? plan.lesson : undefined;
+  const nextLesson = "lesson" in plan ? plan.lesson : undefined;
   const free = plan.to === "/practice";
   const intent = plan.kind === "listen" ? { advance: true } : null;
   const latest = data.results[0];
@@ -239,7 +240,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             />
           </svg>
           <span>
-            DAW Learning<small>Studio · 3.0</small>
+            DAW Learning<small>Studio · {STUDIO_VERSION}</small>
           </span>
         </strong>
         <nav>
