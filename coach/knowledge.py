@@ -16,14 +16,14 @@ from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
 DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
-SCHEMA="coach-fts-4"
+SCHEMA="coach-fts-6"
 ALIASES={"ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
          "sau phach":"pocket groove","nhac cu ao":"midi","do tre":"latency",
          "che kick":"balance kick","giong chinh":"vocal","tieng vang":"reverb","lech nhip":"timing",
          "may nen":"compressor","loi hat":"vocal","muc am":"gain","nhan doi":"doubling",
          "dieu khien":"controller","bo dem":"buffer","tieng tach":"click","do rong":"stereo",
          "luong tin hieu":"routing","ky thuat nghe":"spectrum","luoi":"snap","am sac":"harmonics"}
-STOP=set("so do hai thu nhat phuong mot tro duong dau cu viec thay dien tiep ngay de den moi len cung qua anh am dang dung xem thay muc khoa goi lai bao nhieu can ra du co dung chi cho nghe duoc khi lam sua hoc hoi moi du lieu hay them nay giua phai qua cai ban luc tung tra nao kiem tieng thi lai hon tai mot sai xem rieng cung tap nhac studio fl".split())
+STOP=set("khong mat phim tay doi lay vi them nay cach mot so do hai thu nhat phuong mot tro duong dau cu viec thay dien tiep ngay de den moi len cung qua anh am dang dung xem thay muc khoa goi lai bao nhieu can ra du co dung chi cho nghe duoc khi lam sua hoc hoi moi du lieu hay them nay giua phai qua cai ban luc tung tra nao kiem tieng thi lai hon tai mot sai xem rieng cung tap nhac studio fl".split())
 
 
 def digest(data: object) -> str:
@@ -187,7 +187,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             r=json.loads(raw)
             if digest(r) not in allowed or not permitted(r):
                 continue
-            if "fl studio" in query.lower() and (r.get("daw")=="Audacity" or r["id"].startswith("live-")):
+            if "fl" in old.words(query) and (r.get("daw")=="Audacity" or r["id"].startswith(("live-","web-"))):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             matches=meta&tokens
@@ -201,7 +201,13 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 score+=2
             if r["id"].startswith("fl-") and not tokens.intersection({"ableton","audacity","librosa","scipy","numpy","node","web"}):
                 score+=.85
+            # Specific multiword production techniques outweigh broad genre tags.
+            exact=set(r["topics"].lower().split()) & set(query.lower().split())
+            if len(exact)>=2:
+                score+=len(exact)
             if "hook" in tokens and "hook" in matches:
+                score+=1
+            if "fl" in old.words(query) and r["id"].startswith("fl-"):
                 score+=2
             if genre and genre.lower() in str(r["genres"]).lower():
                 score+=.45

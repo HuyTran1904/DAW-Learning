@@ -44,7 +44,7 @@ def run(split: str, local: bool=False) -> dict:
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--split",choices=["test","validation","holdout"],required=True)
+    parser.add_argument("--split",choices=["test","validation","holdout","blind"],required=True)
     parser.add_argument("--local",action="store_true")
     args=parser.parse_args()
     report=run(args.split,args.local)

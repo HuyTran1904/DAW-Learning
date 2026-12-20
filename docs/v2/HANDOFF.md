@@ -57,3 +57,6 @@ API mix-coach nhận câu hỏi và WAV cục bộ, không lưu câu hỏi hoặ
 
 ### 3.0 PC · P6 · khóa lượt đánh giá bổ sung
 Bộ test đầu có 40/40 nguồn đầu và 40 lượt model thật. Ví dụ LUFS cũng liệt kê nguồn phụ về cấu trúc Pop. Do đã sửa cách hiển thị trích dẫn, chuyển bộ này thành hồi quy và chỉ giữ nguồn cần cho chỉ dẫn. Thêm adapter nhập cục bộ PDF có quyền, RSS và JSON. 22/22 test lõi đạt. Khóa 60 câu mới trong coach_holdout.json SHA256 Windows 425214af824fced32bce3925e7cbf0b01e7333d0ca54388504f0db7b7d77a5ff. Câu mới vẫn dùng chung lĩnh vực và nguồn, chưa có chuyên gia độc lập. Chạy python -m tools.coach_eval --split holdout và thêm --local để so sánh.
+
+### 3.0 PC · P6 · kiểm tra lại từ chối
+Lượt holdout đầu Hit@3 39/40, ngoài phạm vi 8/10 do khớp một từ phổ thông. Chuyển thành hồi quy. Không mở rộng alias theo test. Giảm trọng số từ chung bằng bộ lọc từ dừng, ưu tiên cụm kỹ thuật trong trường chủ đề và đúng DAW, kiểm lại validation 40/40 và legacy 24/24. Khóa bộ blind bổ sung 40 câu cho 40 mục khác nhau + 20 câu âm tính, SHA256 Windows cb425ee956ecda2a989750d57299fb64ab175663a0bc26a67b7947f36dc42800. Lệnh tiếp theo tools.coach_eval --split blind --local. Có trùng kỹ năng giữa các tập, không coi là kiểm chứng ngoài dự án.

@@ -59,7 +59,7 @@ def main() -> None:
     parser.add_argument("--root",type=Path,default=kb.DEFAULT)
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--dry-run",action="store_true")
-    parser.add_argument("--split",choices=["legacy","validation","test","holdout"],default="validation")
+    parser.add_argument("--split",choices=["legacy","validation","test","holdout","blind"],default="validation")
     args=parser.parse_args()
     root=args.root
     cmd=args.command
