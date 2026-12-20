@@ -1,0 +1,22 @@
+# Vận hành kho Coach
+
+Bản 3.1 có 113 bản ghi tìm kiếm, 109 URL sau khi bỏ fragment và chuẩn hóa host. Không dùng con số này làm số bài hoàn chỉnh. 51 bài mới có đủ câu hỏi, điều kiện, thao tác, dấu hiệu, lỗi và ngoại lệ, cùng tác giả Robert Hutchinson, University of Puget Sound. Đã kiểm tra trang, locator, checksum và đọc mẫu theo nhóm. [Mục lục](https://musictheory.pugetsound.edu/mt21c/MusicTheory.html) và [điều kiện](https://musictheory.pugetsound.edu/mt21c/colophon-1.html). Ghi chú và bài luyện tiếng Việt tự viết. 6 ghi chú thao tác mới từ [Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm) trong 3.0.1. URL, ngày, locator và checksum chi tiết ở coach/coach_notes.json. Không lưu toàn văn, không nhập nhạc.
+
+Kiểm tra nội bộ bằng đúng câu của 51 bài tìm thấy 51 mục đầu, chỉ phản ánh khả năng tìm lại. Chưa xác minh độc lập 500 mục và 15 nhà xuất bản. Còn thiếu đặc biệt về nghệ sĩ Việt, Trung, Hàn, stem được phép dùng và bài tập theo thể loại. Các bài lập trình cũ không được tính vào chỉ tiêu. Các đường dẫn librosa trả 404, audio-spec bị robots chặn. Không nhập lại tự động. Mọi mục hiện bị loại khỏi embedding. Chưa đo được lợi ích của vector. FTS5 là mặc định.
+
+Dùng biến môi trường như mục 9 trong prompt. Chọn thư mục mới cho mỗi lượt. Lệnh collect duy nhất cần mạng. Dùng --resume với chính thư mục đó khi bị ngắt. Tách dữ liệu chờ khỏi ghi chú đã duyệt. Nếu checksum thay đổi cần đối chiếu lại, không tự xuất bản.
+
+```powershell
+$py = ".venv/Scripts/python"
+$out = ".local-grading/coach-" + (Get-Date -Format yyyyMMdd-HHmmss)
+& $py -m tools.coach_kb collect --dry-run
+& $py -m tools.coach_kb collect --resume --output $out
+& $py -m tools.coach_kb audit --output $out
+& $py -m tools.coach_kb validate --output $out
+& $py -m tools.coach_kb build
+& $py -m tools.coach_kb status
+& $py -m tools.coach_kb evaluate --split legacy --output $out
+& $py -m tools.coach_eval --split blind --output $out
+```
+
+Trên bản sao index, thử remove fl-pattern rồi rollback. Danh sách thu hồi được áp dụng cả khi quay lại thế hệ trước. File SQLite cũ vẫn nằm trong thư mục quản trị nên cần xử lý riêng nếu có nghĩa vụ xóa.

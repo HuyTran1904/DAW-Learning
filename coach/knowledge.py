@@ -17,7 +17,7 @@ from .collect import ROOT, seeds, save
 NOTES=Path(__file__).with_name("coach_notes.json")
 DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
 SCHEMA="coach-fts-6"
-ALIASES={"ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
+ALIASES={"scales":"scale","automate":"automation","hop am":"chord","ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
          "sau phach":"pocket groove","nhac cu ao":"midi","do tre":"latency",
          "che kick":"balance kick","giong chinh":"vocal","tieng vang":"reverb","lech nhip":"timing",
          "may nen":"compressor","loi hat":"vocal","muc am":"gain","nhan doi":"doubling",
@@ -129,7 +129,7 @@ def _build(root: Path) -> str:
             for i,r in enumerate(rows,1):
                 if stored.get(i)==digest(r):
                     continue
-                tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author")))
+                tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author"))+" "+r.get("exercise",{}).get("question",""))
                 db.execute("INSERT OR REPLACE INTO chunks(rowid,terms,payload) VALUES(?,?,?)",
                            (i," ".join(sorted(tokens)),json.dumps(r)))
             db.execute("DELETE FROM chunks WHERE rowid>?",(len(rows),))
@@ -214,6 +214,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             if "fl" in old.words(query) and (r.get("daw")=="Audacity" or r["id"].startswith(("live-","web-"))):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
+            if r.get("exercise"):
+                specific=terms(r["exercise"]["question"])-STOP
+                meta=terms(r["section"])|specific
+                if len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
+                    continue
             matches=meta&tokens
             bonus=terms(r["note"])&tokens
             if not matches and len(bonus)<3:
@@ -225,6 +230,12 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 score+=2
             if r["id"].startswith("fl-") and not tokens.intersection({"ableton","audacity","librosa","scipy","numpy","node","web"}):
                 score+=.85
+            if {"jazz","scale"} <= matches:
+                score+=8
+            if "gain" in tokens and tokens & {"automate","automation"} and {"gain","automation"}<=terms(r["topics"]):
+                score+=8
+            if r["id"] in tokens:
+                score+=8
             # Specific multiword production techniques outweigh broad genre tags.
             exact=set(r["topics"].lower().split()) & set(query.lower().split())
             if len(exact)>=2:

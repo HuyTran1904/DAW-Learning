@@ -101,10 +101,13 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]
         if result.scope=="knowledge":
             result.lesson_id=LESSONS.get(primary["id"])
-            result.summary=primary["title"]
+            result.summary=primary.get("exercise",{}).get("question",primary["title"])
             result.next_action=primary["note"]
             result.limitations=["Bài thử dựa trên tài liệu, chưa phải kết luận về bản thu."]
-            if intent.skill=="automation":
+            if exercise:=primary.get("exercise"):
+                result.verify=exercise["pitfall"]+" So lại sau khi trả về bản đầu."
+                result.limitations=[exercise["exception"]]
+            elif intent.skill=="automation":
                 result.next_action="Nhấp phải núm điều khiển gốc của FL Studio → Create automation clip. "+primary["note"]
             elif intent.skill=="vocal":
                 result.summary="Giọng chính bị lấp ở câu nào? Hãy đánh dấu mốc nghe."

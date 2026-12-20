@@ -33,3 +33,54 @@ fl-fpc	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/
 fl-edit	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Deselect	select length snap chon vung bo chon keo dai not
 fl-velocity	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Graph Editor	velocity accent groove hi-hat
 fl-midi-export	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm	MIDI	MIDI file export xuat not
+mt-timesignature	PU	https://musictheory.pugetsound.edu/mt21c/TimeSignature.html	Time Signature	Time Signature
+mt-durationalsymbols	PU	https://musictheory.pugetsound.edu/mt21c/DurationalSymbols.html	Durational Symbols	Durational Symbols
+mt-dotsandties	PU	https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html	Dots and Ties	Dots and Ties
+mt-meter	PU	https://musictheory.pugetsound.edu/mt21c/meter.html	Meter	Meter
+mt-tuplets	PU	https://musictheory.pugetsound.edu/mt21c/Tuplets.html	Tuplets	Tuplets
+mt-commonrhythmicnotationerrors	PU	https://musictheory.pugetsound.edu/mt21c/CommonRhythmicNotationErrors.html	Common Rhythmic Notation Errors	Common Rhythmic Notation Errors
+mt-themajorscale	PU	https://musictheory.pugetsound.edu/mt21c/TheMajorScale.html	The Major Scale	The Major Scale
+mt-minorscales	PU	https://musictheory.pugetsound.edu/mt21c/MinorScales.html	Minor Scales	Minor Scales
+mt-intervalsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html	Introduction to Intervals	Introduction to Intervals
+mt-inversionofintervals	PU	https://musictheory.pugetsound.edu/mt21c/InversionOfIntervals.html	Inversion of Intervals Explained	Inversion of Intervals Explained
+mt-augmentedanddiminishedintervals	PU	https://musictheory.pugetsound.edu/mt21c/AugmentedAndDiminishedIntervals.html	Augmented and Diminished Intervals	Augmented and Diminished Intervals
+mt-triadsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html	Introduction to Triads	Introduction to Triads
+mt-leadsheetsymbols	PU	https://musictheory.pugetsound.edu/mt21c/LeadSheetSymbols.html	Lead-Sheet Symbols	Lead-Sheet Symbols
+mt-invertedtriads	PU	https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html	Inverted Triads	Inverted Triads
+mt-simplesuschords	PU	https://musictheory.pugetsound.edu/mt21c/SimpleSusChords.html	Sus	Simple "Sus" Chords
+mt-diatonicchordsinmajor	PU	https://musictheory.pugetsound.edu/mt21c/DiatonicChordsInMajor.html	Diatonic Chords in Major	Diatonic Chords in Major
+mt-diatonicchordsinminor	PU	https://musictheory.pugetsound.edu/mt21c/DiatonicChordsInMinor.html	Diatonic Chords in Minor	Diatonic Chords in Minor
+mt-cadences	PU	https://musictheory.pugetsound.edu/mt21c/cadences.html	Cadences	Cadences
+mt-seventhchordsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/SeventhChordsIntroduction.html	Introduction to Seventh Chords	Introduction to Seventh Chords
+mt-circleoffifths	PU	https://musictheory.pugetsound.edu/mt21c/CircleOfFifths.html	The Circle of Fifths Progression	The Circle of Fifths Progression
+mt-harmonicrhythm	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicRhythm.html	Harmonic Rhythm	Harmonic Rhythm
+mt-shorterprogressionsfromthecircleoffifths	PU	https://musictheory.pugetsound.edu/mt21c/ShorterProgressionsFromTheCircleOfFifths.html	Shorter Progressions from the Circle of Fifths	Shorter Progressions from the Circle of Fifths
+mt-harmonicfunction	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html	Harmonic Function	Harmonic Function
+mt-subtonicviiinpopmusic	PU	https://musictheory.pugetsound.edu/mt21c/SubtonicVIIinPopMusic.html	The Subtonic VII Chord in Popular Music	The Subtonic VII Chord in Popular Music
+mt-bestsellerprogression	PU	https://musictheory.pugetsound.edu/mt21c/BestsellerProgression.html	The Best-Seller Progression	The Best-Seller Progression
+mt-i-vii-vi-vii	PU	https://musictheory.pugetsound.edu/mt21c/i-VII-VI-VII.html	Progression	The i–VII–VI–VII Progression
+mt-passingtones	PU	https://musictheory.pugetsound.edu/mt21c/PassingTones.html	Passing Tones	Passing Tones
+mt-neighbortones	PU	https://musictheory.pugetsound.edu/mt21c/NeighborTones.html	Neighbor Tones	Neighbor Tones
+mt-appoggiatura	PU	https://musictheory.pugetsound.edu/mt21c/Appoggiatura.html	Appoggiatura	Appoggiatura
+mt-escapetone	PU	https://musictheory.pugetsound.edu/mt21c/EscapeTone.html	Escape Tone	Escape Tone
+mt-doubleneighbor	PU	https://musictheory.pugetsound.edu/mt21c/DoubleNeighbor.html	Double Neighbor	Double Neighbor
+mt-anticipation	PU	https://musictheory.pugetsound.edu/mt21c/Anticipation.html	Anticipation	Anticipation
+mt-pedalpoint	PU	https://musictheory.pugetsound.edu/mt21c/PedalPoint.html	Pedal Point	Pedal Point
+mt-suspension	PU	https://musictheory.pugetsound.edu/mt21c/Suspension.html	Suspension	Suspension
+mt-retardation	PU	https://musictheory.pugetsound.edu/mt21c/Retardation.html	Retardation	Retardation
+mt-motivesection	PU	https://musictheory.pugetsound.edu/mt21c/MotiveSection.html	Motive	Motive
+mt-melodicalteration	PU	https://musictheory.pugetsound.edu/mt21c/MelodicAlteration.html	Melodic Alteration	Melodic Alteration
+mt-fragmentsection	PU	https://musictheory.pugetsound.edu/mt21c/FragmentSection.html	Fragment	Fragment
+mt-phrasesection	PU	https://musictheory.pugetsound.edu/mt21c/PhraseSection.html	Phrase	Phrase
+mt-subphrase	PU	https://musictheory.pugetsound.edu/mt21c/subphrase.html	Subphrase	Subphrase
+mt-aabaform	PU	https://musictheory.pugetsound.edu/mt21c/AABAForm.html	AABA Form	AABA Form
+mt-abacform	PU	https://musictheory.pugetsound.edu/mt21c/ABACForm.html	ABAC Form	ABAC Form
+mt-harmonicallyclosedandopensections	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicallyClosedAndOpenSections.html	Harmonically Closed and Open Sections	Harmonically Closed and Open Sections
+mt-sentencestructure	PU	https://musictheory.pugetsound.edu/mt21c/SentenceStructure.html	The Sentence	The Sentence
+mt-periodform	PU	https://musictheory.pugetsound.edu/mt21c/PeriodForm.html	The Period	The Period
+mt-elision	PU	https://musictheory.pugetsound.edu/mt21c/Elision.html	The Elision	The Elision
+mt-modemixturesection	PU	https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html	Mode Mixture	Mode Mixture
+mt-jazzchordbasics	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordBasics.html	Jazz Chord Basics	Jazz Chord Basics
+mt-howtowritejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToWriteJazzChords.html	How to Write Jazz Chords	How to Write Jazz Chords
+mt-howtoanalyzejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToAnalyzeJazzChords.html	How to Analyze Jazz Chords	How to Analyze Jazz Chords
+mt-jazzchordvoicings	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordVoicings.html	Jazz Chord Voicings	Jazz Chord Voicings

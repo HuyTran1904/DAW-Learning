@@ -1,5 +1,6 @@
 """Explicit public metadata refresh. Never run by the classroom."""
 import csv
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import re
@@ -73,6 +74,8 @@ def collect(root: Path=ROOT, resume: bool=False) -> dict:
         prev=log.get(url,{})
         if resume and prev.get("checksum") and prev.get("locator"):
             continue
+        if any(v.get("retry_at",0)>time.time() and urlsplit(k).netloc==site for k,v in log.items()):
+            blocked.add(site)
         if site in blocked:
             continue
         state={"retrieved_at":datetime.now(timezone.utc).isoformat(),"status":"pending"}
@@ -95,8 +98,23 @@ def collect(root: Path=ROOT, resume: bool=False) -> dict:
                          changed=prev.get("checksum",digest)!=digest or (prev.get("changed",False) and prev.get("checksum")==digest))
         except (requests.RequestException, ValueError) as exc:
             state.update(status="excluded",reason=type(exc).__name__ if isinstance(exc,requests.RequestException) else str(exc))
+            if str(exc).startswith("rate limit"):
+                retry=str(exc)[11:]
+                try:
+                    when=time.time()+int(retry) if retry.isdigit() else parsedate_to_datetime(retry).timestamp()
+                except (ValueError,TypeError,OverflowError):
+                    when=time.time()+60
+                state["retry_at"]=max(time.time()+1.2,when)
+            if isinstance(exc,requests.RequestException) and site in rules or str(exc).startswith("HTTP 5"):
+                state["failures"]=prev.get("failures",0)+1
+                state["retry_at"]=time.time()+2**min(10,state["failures"])
+                blocked.add(site)
             if site not in rules or str(exc).startswith("rate limit"):
                 blocked.add(site)
+        if prev and prev.get("checksum")!=state.get("checksum"):
+            state["history"]=[*prev.get("history",[]),{k:v for k,v in prev.items() if k!="history"}]
+        elif prev.get("history"):
+            state["history"]=prev["history"]
         log[url]=state
         save(dest,log)
         print(row["id"],state["status"],state.get("reason",""),state.get("locator",""),flush=True)

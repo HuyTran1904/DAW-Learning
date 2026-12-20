@@ -9,7 +9,7 @@ import sqlite3
 import time
 
 from coach import grading_library as baseline
-from coach import knowledge as kb
+from coach import knowledge as kb, review
 from coach.collect import collect, seeds, quarantine, ROOT, save
 
 
@@ -60,20 +60,23 @@ def main() -> None:
     parser.add_argument("--resume",action="store_true")
     parser.add_argument("--dry-run",action="store_true")
     parser.add_argument("--split",choices=["legacy","validation","test","holdout","blind"],default="validation")
+    parser.add_argument("--output",type=Path,help="Fresh directory for this run, reuse only with collect --resume")
     args=parser.parse_args()
+    out=args.output or ROOT
     root=args.root
     cmd=args.command
     result: object
     if cmd=="collect":
-        result=seeds() if args.dry_run else Counter(v["status"] for v in collect(resume=args.resume).values())
+        if not args.dry_run and not args.resume and (out/"collection.json").exists():
+            parser.error("existing checkpoint, use --resume or a new --output")
+        result=seeds() if args.dry_run else Counter(v["status"] for v in collect(out,resume=args.resume).values())
     elif cmd=="import":
         pending=quarantine(Path(args.value))
-        save(ROOT/"pending.json",pending)
+        review.exclusive(out/"pending.json",pending)
         result=len(pending)
     elif cmd in ("audit","validate"):
-        rows=kb.catalog()
-        result=dict(sections=len(rows),urls=len(set(r["url"] for r in rows)),
-                    coverage=Counter(str((r["skill"],r["genres"],r.get("publisher",r["author"]),r["language"])) for r in rows))
+        rows=[r for r in kb.catalog() if r["id"] not in kb.revoked(root)]
+        result=review.audit(rows) if cmd=="audit" else review.validate(rows)
     elif cmd=="build":
         result=kb.build(root)
     elif cmd=="evaluate":
@@ -90,6 +93,8 @@ def main() -> None:
         if version:
             kb.verify(root,version)
         result=dict(active=version,revoked=kb.revoked(root))
+    if args.output and cmd not in {"collect","import","query","remove","rollback","build"}:
+        review.exclusive(out/(cmd+("-"+args.split if cmd=="evaluate" else "")+".json"),result)
     print(json.dumps(result,ensure_ascii=True))
 
 

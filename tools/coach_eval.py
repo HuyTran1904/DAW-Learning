@@ -9,14 +9,16 @@ from tempfile import TemporaryDirectory
 from api.coaching import coach
 from api.mix_coach import Question
 from coach.collect import ROOT, save
+from coach.review import exclusive
 from coach.knowledge import build
 from tools.coach_kb import evaluate
 
 
-def run(split: str, local: bool=False) -> dict:
+def run(split: str, local: bool=False, output: Path=ROOT) -> dict:
     pack=json.loads(Path("tests/coach_"+split+".json").read_text("utf8"))
     suffix=split+("-model" if local else "-offline")
-    report=ROOT/(suffix+".json")
+    report=output/(suffix+".json")
+    exclusive(report,{"status":"starting"})
     with TemporaryDirectory() as tmp:
         root=Path(tmp)
         version=build(root)
@@ -46,8 +48,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--split",choices=["test","validation","holdout","blind"],required=True)
     parser.add_argument("--local",action="store_true")
+    parser.add_argument("--output",type=Path,default=ROOT)
     args=parser.parse_args()
-    report=run(args.split,args.local)
+    report=run(args.split,args.local,args.output)
     print(report["latency"])
     for scope in ["source","outside","missing"]:
         cases=[a for a in report["answers"] if a["scope"]==scope]
