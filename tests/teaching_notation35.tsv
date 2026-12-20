@@ -1,0 +1,48 @@
+source	goal
+mt-augmentedanddiminishedintervals	C–F# với C–Gb nghe giống nhưng vì sao tên quãng khác?
+mt-invertedtriads	C/E và C/G khác gì nhau?
+mt-intervalsintroduction	C lên E là khoảng cách mấy bậc?
+mt-themajorscale	Đi từ Đô tới Đô chỉ bằng các phím trắng cho ta gam nào?
+mt-simplesuschords	Gsus4 có bỏ âm bậc 3 hay không?
+mt-leadsheetsymbols	Dm có phải là rê thứ không, chữ m nghĩa là gì?
+mt-bestsellerprogression	Phân tích I–V–vi–IV trong pop
+mt-i-vii-vi-vii	i ♭VII ♭VI ♭VII trong giọng thứ
+mt-circleoffifths	Dm7 G7 Cmaj7 Fmaj7 thuộc chuỗi gốc nào?
+mt-shorterprogressionsfromthecircleoffifths	Học cách chơi ii7 V7 Imaj7
+mt-shorterprogressionsfromthecircleoffifths	Từ Dm7 qua G7 đến Cmaj7 là tiến trình nào?
+mt-howtowritejazzchords	Viết các âm từ gốc đến bậc 9 của D9
+mt-jazzchordbasics	Chất âm của Fmaj9 có gì khác Fmaj7?
+mt-seventhchordsintroduction	F7 so với Fmaj7 khác nốt nào?
+mt-subtonicviiinpopmusic	Trong bài pop dùng ♭VII để làm gì?
+mt-diatonicchordsinmajor	Xây bộ ba trên từng bậc của gam Đô trưởng
+mt-diatonicchordsinminor	Tại sao trong Am lại dùng E thay Em để về Am?
+mt-cadences	Âm kết V–I và IV–I có gì khác?
+mt-harmonicfunction	T S D trong chức năng hòa thanh có ý nghĩa gì?
+mt-harmonicrhythm	Giữ nguyên BPM mà đổi chord hai lần mỗi ô có hiệu quả gì?
+mt-modemixturesection	Ở giọng C, hợp âm Fm màu buồn có phải đi mượn không?
+mt-jazzchordvoicings	Close voicing và open voicing trong jazz
+mt-durationalsymbols	Giá trị của nốt móc kép so với nốt đen
+mt-timesignature	Chữ số bên dưới của 3/4 cho biết điều gì?
+mt-meter	Phân biệt cách nhấn 3/4 và 6/8
+mt-abacform	Đoạn thứ ba quay lại phần đầu, phần cuối là chất liệu mới trong ABAC
+mt-sentencestructure	Hình thức 2+2+4 trong một câu tám ô
+mt-periodform	Phân biệt câu nhạc tiền và hậu với hai kiểu kết
+fl-midi-export	Từ project FL tạo file MID rồi mở lại ở DAW khác
+fl-edit	Chỉnh chiều dài đúng một nốt trong piano roll
+fl-pattern	Thêm một mẫu tiết tấu trống trong FL mà vẫn giữ mẫu trước
+fl-limiter	Đẩy tín hiệu lên mà chặn đỉnh trong Fruity Limiter ở trang nào?
+live-utility	Trong Ableton Live làm sao gộp riêng dải trầm về giữa?
+live-instruments	Synth FM bốn bộ dao động của Live tên gì?
+live-instruments	Làm mềm phần đầu mẫu trong nhạc cụ chơi sample Simpler
+fl-peq2	Đọc phổ trên EQ hai trong Fruity bằng cách nào?
+jazz-scale	Tập ứng tác với thang Dorian trên hợp âm Dm7
+pop-bury	Trong Bury It chuyển sang phần mới có dấu hiệu gì?
+web-comp	Tham số threshold trên bộ nén WebAudio
+web-delay	node.delayTime trong WebAudio
+web-conv	WebAudio convolution reverb dùng buffer gì?
+web-source	WebAudio sample playback speed
+web-pan	WebAudio stereo panning trái phải
+web-analyse	WebAudio analyser FFT resolution
+web-gain	WebAudio đổi volume cho đoạn phát
+web-filter	WebAudio low-pass cutoff frequency
+web-wave	WebAudio waveform hình răng cưa

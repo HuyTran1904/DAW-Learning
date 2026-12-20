@@ -1,0 +1,63 @@
+source	goal
+mt-dotsandties	Nối hai nốt cùng cao độ qua hai ô, có cần đánh lại không?
+mt-tuplets	Chơi ba tiếng cách đều trong thời gian của hai tiếng
+mt-meter	Tại sao sáu móc đơn lại đếm thành hai phách lớn?
+mt-durationalsymbols	Nốt nào dài bằng hai nốt đen?
+mt-commonrhythmicnotationerrors	Chép nhạc thế nào để người đọc nhìn ra đầu phách?
+mt-themajorscale	Các bước cung và nửa cung của thang âm trưởng
+mt-minorscales	Nâng âm dẫn ở giọng thứ để tạo thang gì?
+mt-inversionofintervals	Chuyển nốt dưới lên một quãng tám thì quãng ba thành quãng nào?
+mt-augmentedanddiminishedintervals	Quãng nào chia đôi quãng tám thành sáu bán âm?
+mt-invertedtriads	Hợp âm C nhưng Mi nằm dưới cùng, gọi thế nào?
+mt-simplesuschords	Lấy nốt bốn thay nốt ba trong hợp âm sẽ nghe thế nào?
+mt-seventhchordsintroduction	Chồng thêm quãng ba trên bộ ba thì được hợp âm gì?
+mt-leadsheetsymbols	Đọc chữ m nhỏ sau tên hợp âm ra sao?
+mt-harmonicrhythm	Hai ô mới thay hợp âm một lần thì nhịp hòa thanh thay đổi ra sao?
+mt-harmonicfunction	Tại sao âm át muốn quay về chủ?
+mt-cadences	Kết ở V và kết ở I đem lại cảm giác khác nhau thế nào?
+mt-modemixturesection	Dùng Fa thứ giữa bài Đô trưởng là mượn từ đâu?
+mt-shorterprogressionsfromthecircleoffifths	Vòng hai năm một trong jazz đi như thế nào?
+mt-suspension	Giữ nốt từ hợp âm cũ sang hợp âm mới rồi đi xuống một bậc
+mt-retardation	Kéo nốt cũ qua lúc đổi hòa âm rồi đi lên một bậc
+mt-anticipation	Chơi trước một nốt của hợp âm kế tiếp
+mt-passingtones	Chèn một nốt ở giữa để nối hai âm cách nhau quãng ba
+mt-neighbortones	Bước lên một bậc rồi quay lại nốt ban đầu
+mt-doubleneighbor	Đi vòng qua cả nốt trên và nốt dưới trước khi trở về
+mt-pedalpoint	Giữ một âm trầm trong lúc các hợp âm bên trên thay nhau
+mt-melodicalteration	Giữ tiết tấu nhưng lật ngược hướng giai điệu
+mt-fragmentsection	Chỉ nhắc lại phần đầu của ý nhạc thay vì cả câu
+mt-periodform	Câu trước kết yếu còn câu sau kết mạnh, gọi cấu trúc gì?
+mt-sentencestructure	Lặp ý mở đầu rồi rút ngắn dần và đi tới kết
+mt-elision	Nốt cuối câu trước đồng thời mở đầu câu sau
+mt-aabaform	Hai đoạn giống nhau rồi một đoạn tương phản và quay về đoạn đầu
+mt-jazzchordvoicings	Chuyển một bè jazz lên quãng tám mà không đổi tên hợp âm
+pop-form	Làm sao lên sơ đồ các phần của một ca khúc?
+pop-contrast	Thử đổi nhịp của lời hát để chorus nổi hơn verse được không?
+pop-drop	Cắt hết nhạc đệm ngay trước điệp khúc có tác dụng gì?
+pop-doubles	So bản sao giọng với việc hát lại cùng một câu hai lần
+pop-bvs	Bè phụ nên hát cùng lời với giọng chính hay trả lời?
+rb-earned	Chọn độ vang cho vocal RnB sao cho không mờ lời
+rb-voicing	Giữ nguyên hợp âm R&B nhưng thay thứ tự nốt giữa các bè
+trap-splice	Tạo đường 808 đi theo trống kick cho trap
+trap-potila	Cân âm lượng kick và sub trong trap
+fl-export	Làm sao xuất riêng mỗi đường mixer thành file WAV?
+fl-playlist	Gắn tên intro và chorus trên thanh thời gian FL
+fl-velocity	Thay độ mạnh từng cú gõ ở Channel Rack
+fl-record	FL thu được núm xoay nhưng bỏ qua các phím đàn
+fl-audio	Tăng kích thước bộ đệm thì vì sao phím đàn phản hồi chậm?
+fl-route	Gửi nhiều kênh tới cùng một đường reverb trong FL
+fl-midi	Bàn phím đã cắm, bấm không ra âm nhưng nhấn chuột vẫn được
+fl-sampler	Rút ngắn đuôi tiếng trống trong Sampler bằng bao âm
+fl-strum	Muốn các nốt của hợp âm vào lần lượt như quạt dây trong FL
+fl-eq	Hạ đều toàn bộ vùng dưới tần số đã chọn bằng EQ
+web-source	Muốn phát mẫu nhanh gấp đôi bằng Web Audio thì chỉnh thuộc tính nào?
+web-pan	Trong trình duyệt, điều khiển vị trí trái phải của một âm thanh
+web-delay	Tạo tiếng vọng ngắn bằng nút trễ trong Web Audio
+web-comp	Nút nào đặt ngưỡng cho máy nén trên trình duyệt?
+web-gain	Làm âm lượng tăng dần trong Web Audio mà không có tiếng tách
+web-analyse	Tăng số điểm biến đổi để xem phổ kỹ hơn trong Web Audio
+welch	Lấy trung bình phổ của các đoạn chồng lấn để giảm dao động
+mir-onset	Tìm thời điểm một tiếng nhạc bắt đầu với librosa
+aud-norm	Làm sao đưa dạng sóng bị lệch khỏi đường giữa về tâm trong Audacity?
+aud-click	Xóa tiếng lách tách trên bản thu bằng Audacity
+itu-1770	Chuẩn nào đo LUFS và đỉnh thực khi phát sóng?

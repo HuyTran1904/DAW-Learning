@@ -27,3 +27,7 @@ CoachMemory vẫn đọc v1/v2, ghi phiên bản 3 khi chọn Lưu. Tối đa 48
 ## Bản đồ theo mốc
 
 API studio-review nhận danh sách markers tùy chọn cho arrangement. Khi không có mốc vẫn giữ so sánh hai vùng. Đọc WAV nối tiếp theo ranh giới từng phần và lưới 0,5 giây. Cộng bình phương từng kênh trước khi lấy trung bình. Mức 0 tuyến tính trả null ở dB, giữ nguyên cửa sổ lẻ cuối tệp và không suy diễn độ lớn cảm nhận. Client nghe trực tiếp qua URL blob được thu hồi khi đổi dữ liệu. Không đưa WAV hay bản đồ vào nhật ký.
+
+## Truy xuất theo ý định học
+
+coach/task_concepts.py nhận diện các nhóm từ không chồng lấn trong câu người dùng. coach/chord_search.py giữ ký hiệu nốt gốc, chất hợp âm, đảo bass và so quan hệ quãng tương đối của chuỗi. Kết quả chỉ gợi ý các mục tra cứu đã đăng ký trong music_terms. Không tự kết luận giọng, nhạc cụ hoặc chấm điểm. coach/knowledge.py vẫn kiểm tra quyền hiện tại và phiên bản trước khi trả dẫn chứng. Từ điển chưa bao phủ toàn bộ ký pháp, câu lược chủ ngữ và giả thuyết hòa âm. Không thay đổi quyền nhúng hay huấn luyện.

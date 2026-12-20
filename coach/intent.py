@@ -48,7 +48,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("quantize","fl-quant")
     if has("peq2|peq 2|fruity parametric eq 2"):
         return lesson("eq","fl-peq2")
-    if not has("fruity balance") and has("automation clips?|automation|tu dong hoa"):
+    if not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
     if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
@@ -80,6 +80,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
 
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
+    if not has("giay|ms|s|o nhip|tai|luc|tu|den|mono|stereo|peak|file|tep"):
+        q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
     if has("giay am|thoi gian am"):
         return unclear()

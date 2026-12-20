@@ -14,6 +14,7 @@ from functools import lru_cache
 from . import grading_library as old
 from .music_terms import dictionary as music_dictionary, matching_sections, context_weight
 from .intent import fold
+from .task_concepts import facets
 from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
@@ -372,7 +373,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     original=phrases(query[:500])
     # Platform names restrict tool-specific procedures, not general music lessons.
     fl=bool(original & {"fl","fl studio","fruity","fruity loops"})
-    web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio"})
+    web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio","javascript","audiocontext"})
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
     def compatible(sid: str) -> bool:
@@ -393,6 +394,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
     matches_by_section=matching_sections(query[:500])
+    relations=facets(query)
     if web:
         if original & {"ir phong","ir reverb","reverb tich chap"}:
             matches_by_section.setdefault("ConvolverNode · buffer",set()).add("impulse response")
@@ -411,7 +413,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return version,[]
     dictionary=vocabulary(tuple(sorted({fold(t) for row in catalog() for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
-    keys.update(vocabulary(tuple(sorted(matches_by_section))).values())
+    keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())
     if not tokens and not keys:
         return version,[]
     # Intersect with current rights even if an older generation was restored.
@@ -430,7 +432,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
-            bilingual=matches_by_section.get(r["section"],set())
+            relation=relations.get(r["section"],())
+            bilingual=matches_by_section.get(r["section"],set()) | set(relation)
             if r.get("require_concept") and not (phrases_found & original or bilingual):
                 continue
             if r.get("explanation_author"):
@@ -455,6 +458,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             score=2*len(matches)+len(bonus-matches)-0.15*bm
             score+=context_weight(r["section"],concepts)
+            if relation:
+                score+=32 if relation==("chord notation",) else 8+3*len(relation)
             if bilingual:
                 # Favour the longest expression. Avoid counting nested synonyms twice.
                 score+=max(4+3*len(v.split()) for v in bilingual)

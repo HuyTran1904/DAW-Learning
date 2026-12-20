@@ -1,0 +1,48 @@
+source	goal
+mt-timesignature	Hai con số viết chồng nhau ở ngay đầu bản nhạc có ý nghĩa gì?
+mt-themajorscale	Cấu tạo của âm giai Đô trưởng theo từng cung
+mt-harmonicfunction	Trong hòa thanh có nhóm ổn định và nhóm tạo sức căng nào?
+mt-circleoffifths	Tại sao gốc hợp âm cứ nhảy xuống năm rồi lại lên bốn?
+mt-anticipation	Khi hòa âm chưa đổi, giai điệu đã chạm nốt thuộc về ô sau
+mt-suspension	Treo nốt ở phách mạnh và giải quyết xuống dưới
+mt-retardation	Âm giữ được giải quyết theo hướng đi lên gọi là gì?
+mt-fragmentsection	Lấy riêng đuôi một mô-típ để phát triển thêm có được không?
+mt-sentencestructure	Trong sentence thì lúc nào ý nhạc bắt đầu ngắn dần?
+mt-periodform	Vì sao vế nhạc đầu giống câu hỏi còn vế sau giống câu trả lời?
+mt-elision	Điểm chấm hết của một câu lại là điểm xuất phát của câu kế
+mt-triadsintroduction	Phân biệt ba âm chồng quãng ba với bộ ba giảm
+mt-subtonicviiinpopmusic	Vì sao trong Đô trưởng lại có hợp âm Si giáng?
+mt-leadsheetsymbols	Chữ viết tắt trên bản nhạc cho biết tên hợp âm như thế nào?
+mt-i-vii-vi-vii	Vòng Am G F rồi trở lại G có bậc nào?
+mt-bestsellerprogression	Bốn hợp âm quen trong pop là Đô Sol La thứ Fa
+mt-jazzchordbasics	Thêm nốt Rê phía trên Cmaj7 thì gọi hợp âm jazz đó là gì?
+mt-howtoanalyzejazzchords	Bỏ âm gốc thì làm sao suy ra tên hợp âm trong jazz?
+mt-motivesection	Một nhóm mấy nốt cứ xuất hiện lại trong nhiều câu nhạc gọi là gì?
+mt-phrasesection	Dựa vào đâu để nghe chỗ một câu giai điệu kết thúc?
+mt-subphrase	Chia một câu dài thành hai ý ngắn để hát
+mt-invertedtriads	Nếu gốc không nằm dưới cùng có phải sang hợp âm khác?
+pop-verse	Điệp khúc và phần kể chuyện khác nhau ở đâu trong một bài pop?
+pop-blues	Đếm mười hai ô nhịp của blues như thế nào?
+pop-drop	Tạo một nhịp im trước hook để làm gì?
+rb-pino	Bass chơi hơi muộn trong neo soul là chủ ý hay lỗi?
+rb-toledo	Các bè nhấn khác vị trí tạo độ nhún thế nào trong neo soul?
+fl-balance	Muốn điều khiển mức bằng plugin riêng để không phải vẽ lên volume fader
+fl-midi-export	Xuất nốt ra file .mid để chuyển sang phần mềm khác
+fl-velocity	Điều chỉnh độ lớn từng bước trong step sequencer
+fl-automation	Tạo đường cho một núm tự chạy theo thời gian trong FL
+fl-piano	Hút nốt vào các vạch chia trong cửa sổ viết nốt FL
+fl-quant	Kéo nốt lệch về sát phách nhưng vẫn giữ một chút độ lơi
+fl-shaper	Lấy phần giữa của stereo bằng cách cộng trái và phải rồi chia hai
+fl-fold	Trong FL vặn nút nào trên Mixer để kiểm tra mono?
+fl-fpc	Gán phím nào để kích tiếng snare trên pad trống FL?
+fl-misc	Tại sao tiếng đàn không ngắt ngay sau khi nhấc tay khỏi phím?
+aud-click	Khử tiếng nổ lẻ trong đoạn thu vinyl với Audacity
+mir-rms	Trong librosa, đo độ lớn theo từng khung thay vì toàn tệp
+mir-beat	Trong librosa lấy vị trí nhịp đều chứ không lấy mọi đầu tiếng
+peak-find	Trong scipy, lọc cực đại quá sát bằng tham số nào?
+window	Dùng cửa sổ làm mềm hai đầu khung trước FFT vì sao?
+resample	Tăng từ 44,1 kHz lên 48 kHz mà không đổi cao độ bằng scipy
+fft	Nửa sau của phổ DFT hai phía đại diện cho gì?
+itu-1770	Đo mức to tích hợp theo khuyến nghị phát thanh nào?
+web-wave	Tạo tín hiệu hình sin trên trình duyệt bằng loại node nào?
+web-conv	Mô phỏng tiếng vang phòng trong Web Audio với mẫu IR

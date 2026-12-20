@@ -6,6 +6,7 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "behind the beat": "palladino|pino|behind the beat|laid back bass",
     "Standing waves on strings": "sóng dừng|sóng đứng|phím 12|phím mười hai|nút sóng|chiều dài dây đàn",
     "Inharmonicity in stiff strings": "bồi âm không đều|bồi âm bị lệch|đỉnh phổ dây|sai lệch hài|inharmonic partials",
     "port · half-time": "port trong csound|trượt nốt csound|portamento csound",
@@ -155,10 +156,24 @@ def context_weight(section: str, concepts: set[str]) -> int:
             return -12
     if section=="Introduction to Seventh Chords" and concepts & {"voicing","be mo","jazz","extension"}:
         return -10
+    if section=="Lead-Sheet Symbols" and "jazz" in concepts and concepts & {"khong phai goc","thieu goc","thieu not goc","bo goc"}:
+        return -14
+    if section=="Introduction to Triads" and concepts & {"tung bac","tren moi bac","moi bac"}:
+        return -14
+    if section=="Fragment" and concepts & {"sentence","cau phat trien","tiep dien"}:
+        return -12
     if section=="Motive" and concepts & {"fragment","bien doi","bien the","manh"}:
         return -12
     if section=="Phrase" and concepts & {"elision","subphrase","chong nhau","chia cau"}:
         return -12
     if section=="Verse-Chorus Form · 12.1" and concepts & {"tuong phan","nhip hat","intro","playlist"}:
         return -9
+    if section=="DelayNode · delayTime" and concepts & {"ir","impulse response","dap ung xung"}:
+        return -12
+    if section=="The release envelope" and concepts & {"sampler","fl sampler"}:
+        return -12
+    if section=="librosa.onset.onset_detect" and concepts & {"nhip deu","phach deu","beat tracking"}:
+        return -15
+    if section=="Mixer Controls" and concepts & {"ve gain","tu dong hoa","plugin rieng","automation"}:
+        return -15
     return 0

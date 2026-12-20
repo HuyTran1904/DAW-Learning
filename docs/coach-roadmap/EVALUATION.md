@@ -128,3 +128,18 @@ Gói mới độc lập với bộ 3.3 chỉ thay cực tính. Xem `.local-gradi
 Đảo vị trí bản thay đổi giữa các thể loại và cân bằng 2A/2B trong từng thể loại. Mỗi thư mục có hai gợi ý Coach ngoại tuyến cho hai mức diễn giải. Giữ riêng organizer-only.json tại máy. Tệp ZIP chứa 24 WAV, 24 gợi ý, một hướng dẫn, hai phiếu trống. Chưa có kết quả của giáo viên hay người học. Không dùng kết quả tự đo để chứng nhận nhạc cảm hay mức dễ hiểu.
 
 Để tạo lại, chọn thư mục chưa tồn tại và chạy `.venv/Scripts/python -m tools.listening35 --output .local-grading/road35/another-pilot/pack --index .local-grading/road35/another-pilot/index`.
+
+## P3 · Sau c17788c
+
+Bốn tệp tests/teaching_*35.tsv gồm 212 câu phát triển tự viết. Trước sửa tương ứng 28/62, 18/47, 23/47 và 31/56 theo từng mốc triển khai. Sau sửa 212/212 đúng nguồn đầu. Các câu này đã được dùng để phát triển, không dùng làm bằng chứng nghiệm thu. facetsRed, conceptsPy (nhầm dùng với dừng), notationRed ghi lại lỗi ban đầu. conceptFinish 44/44 kiểm thử tập trung. Hai ký hiệu nhịp không kèm yêu cầu đo thời gian không còn bị nhận nhầm thành mốc nghe.
+
+Bộ 300 câu giữ nguyên. Không dùng câu hoặc nhãn held để điều chỉnh. Cùng 150 câu held được đo lại nhiều lần nên cần thêm đánh giá mù bên ngoài.
+
+| Giai đoạn | Đúng đầu | Trong ba kết quả | MRR@5 |
+| --- | ---: | ---: | ---: |
+| preciseEval | 119 | 131 | 0,8311 |
+| conceptsEval | 125 | 136 | 0,8678 |
+| relationsEval | 125 | 137 | 0,8711 |
+| notationEval, studioLexEval | 126 | 138 | 0,8778 |
+
+studioLexEval dev 150/150, held 84% và 92%. Hit@3 đạt. Hit@1 còn thiếu ít nhất 2 câu và MRR còn thiếu 0,0222. FAIL. Câu trả lời dẫn đúng nguồn đầu 125, dẫn nguồn khác 20 và thiếu 5. Cả 145 mã có trong kho. 50/50 hội thoại, 60/60 phạm vi tự động. Không chạy LLM trong bước này.
