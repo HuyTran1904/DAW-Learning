@@ -2318,5 +2318,1103 @@
     "revision": "8aba35c6de3e7afa0d722d3332a3f39f33b8d1c7425a2744aa6af1d21ff08420",
     "checksum": "21f4cc36461e2385951a1814976b4739b154434f625a3f2352cba066c2e0e9c8",
     "retrieved_at": "2026-12-20T09:40:43.102603+00:00"
+  },
+  {
+    "id": "lm-what-are-these-sounds",
+    "url": "https://learningmusic.ableton.com/make-beats/what-are-these-sounds.html",
+    "title": "What are these sounds?",
+    "locator": "sounds",
+    "skill": "Sound Design",
+    "concepts": [
+      "thay bộ tiếng trống",
+      "bộ tiếng trống",
+      "kit trống",
+      "drum kit"
+    ],
+    "beginner": "Vị trí cú đánh và màu tiếng là hai thứ có thể luyện nghe riêng.",
+    "technical": "Đổi mẫu trong khi giữ nguyên chuỗi kích hoạt sẽ đổi phổ và đường bao của từng cú.",
+    "exercise": {
+      "question": "Vì sao cùng một nhịp lại cho cảm giác khác khi thay bộ tiếng?",
+      "condition": "Trong FPC, sao chép pattern rồi đổi riêng sample snare trên một kênh khác.",
+      "check": "Cân mức và gõ theo ở hai lượt nghe, ghi cú nào nổi hơn.",
+      "pitfall": "Đổi luôn vận tốc MIDI khi thay mẫu.",
+      "exception": "Hai sample có khoảng lặng đầu khác nhau có thể làm thay cả cảm giác thời điểm."
+    },
+    "section": "Learning Music · What are these sounds?",
+    "topics": "thay bộ tiếng trống kit trống drum kit What are these sounds?",
+    "note": "Vị trí cú đánh và màu tiếng là hai thứ có thể luyện nghe riêng. Đổi mẫu trong khi giữ nguyên chuỗi kích hoạt sẽ đổi phổ và đường bao của từng cú. Trong FPC, sao chép pattern rồi đổi riêng sample snare trên một kênh khác.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Sound Design",
+      "thay bộ tiếng trống"
+    ],
+    "objective": "thay bộ tiếng trống",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "2499bbe7582cbac8b6434aa1818bdeaee5b17e017a96ed7e96a28082ba3a7e3b",
+    "checksum": "040a09cf9fb8960b2918a90586795d15ccca52a0aa8e9c646a8b49cfe0c83185",
+    "retrieved_at": "2026-12-20T10:21:40.731904+00:00"
+  },
+  {
+    "id": "lm-beat-and-tempo",
+    "url": "https://learningmusic.ableton.com/make-beats/beat-and-tempo.html",
+    "title": "Beat and tempo",
+    "locator": "tempo",
+    "skill": "Rhythm",
+    "concepts": [
+      "xung đều",
+      "phách và tempo",
+      "nhịp đập đều"
+    ],
+    "beginner": "Có thể giữ nhịp chân đều khi tiếng trống chơi nhanh chậm khác nhau.",
+    "technical": "Một cách dùng beat là xung lặp nền, cách dùng khác chỉ cả mẫu tiết tấu. BPM đếm số đơn vị phách mỗi phút.",
+    "exercise": {
+      "question": "Beat là đường trống hay nhịp mình gõ chân?",
+      "condition": "Trong Channel Rack lập một hàng kick đều, thêm hi-hat xen giữa rồi tắt kick.",
+      "check": "Thử gõ chân trước và sau khi thêm hat. Bật lại kick để xác nhận điểm trùng.",
+      "pitfall": "Đếm mỗi hi-hat thành một phách.",
+      "exception": "Có thể cảm cùng một đoạn theo tốc độ gấp đôi hoặc một nửa."
+    },
+    "section": "Learning Music · Beat and tempo",
+    "topics": "xung đều phách và tempo nhịp đập đều Beat and tempo",
+    "note": "Có thể giữ nhịp chân đều khi tiếng trống chơi nhanh chậm khác nhau. Một cách dùng beat là xung lặp nền, cách dùng khác chỉ cả mẫu tiết tấu. BPM đếm số đơn vị phách mỗi phút. Trong Channel Rack lập một hàng kick đều, thêm hi-hat xen giữa rồi tắt kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "xung đều"
+    ],
+    "objective": "xung đều",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4602dca889edcaef5766e7f92c8950676dd8729b0824e3b14d833486d9b14fac",
+    "checksum": "d8157b607d36f3a18f714dc1eb7e62743db68763bcce2648f8b63824f75bdbcb",
+    "retrieved_at": "2026-12-20T10:21:44.051350+00:00"
+  },
+  {
+    "id": "lm-tempo-and-genre",
+    "url": "https://learningmusic.ableton.com/make-beats/tempo-and-genre.html",
+    "title": "Tempo and genre",
+    "locator": "genre",
+    "skill": "Genre",
+    "concepts": [
+      "tempo và thể loại",
+      "thể loại theo bpm",
+      "tempo and genre"
+    ],
+    "beginner": "Tốc độ gợi cảm giác nhưng còn có bộ tiếng và cách đặt nhịp.",
+    "technical": "Nhiều phong cách có khoảng tempo giao nhau nên BPM riêng lẻ không xác định thể loại.",
+    "exercise": {
+      "question": "Chỉ nhìn BPM có đoán được thể loại không?",
+      "condition": "Chép pattern trống sang hai kênh, thay kit ở bản B rồi thử cả hai ở cùng BPM.",
+      "check": "Ghi nhận xét trước khi nhìn tên kit. Đổi tempo cả hai và thử lại.",
+      "pitfall": "Chọn nhãn phong cách chỉ theo con số tempo.",
+      "exception": "Tên thể loại cũng có thể phản ánh bối cảnh văn hóa và cách sản xuất."
+    },
+    "section": "Learning Music · Tempo and genre",
+    "topics": "tempo và thể loại thể loại theo bpm tempo and genre Tempo and genre",
+    "note": "Tốc độ gợi cảm giác nhưng còn có bộ tiếng và cách đặt nhịp. Nhiều phong cách có khoảng tempo giao nhau nên BPM riêng lẻ không xác định thể loại. Chép pattern trống sang hai kênh, thay kit ở bản B rồi thử cả hai ở cùng BPM.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Genre",
+      "tempo và thể loại"
+    ],
+    "objective": "tempo và thể loại",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4a900bc7f9b12843a487e754d37664d02680d1e6f495028c95b610b95ba2dab3",
+    "checksum": "4f761a974f31a0efd3cd59f243d088f797b929bf11ec60b32ea8da04478f7733",
+    "retrieved_at": "2026-12-20T10:21:46.259483+00:00"
+  },
+  {
+    "id": "lm-backbeats",
+    "url": "https://learningmusic.ableton.com/make-beats/backbeats.html",
+    "title": "Backbeats",
+    "locator": "backbeat",
+    "skill": "Rhythm",
+    "concepts": [
+      "backbeat",
+      "vỗ phách hai bốn",
+      "clap phách nào"
+    ],
+    "beginner": "Đặt tiếng vỗ tay đều vào phách thứ hai và thứ tư tạo một điểm tựa để gõ theo.",
+    "technical": "Backbeat thường làm nổi các phách 2 và 4 trong nhịp bốn. Trên lưới 16 bước, chúng bắt đầu ở bước 5 và 13.",
+    "exercise": {
+      "question": "Làm sao nghe phách nhẹ được nhấn trong một ô bốn phách?",
+      "condition": "Trong Channel Rack tạo kick từng phách. Thêm clap ở bước 5 và 13, sau đó thử dời cả hai sớm một bước.",
+      "check": "Đếm thành tiếng bốn phách rồi kiểm tra clap trùng hay đến trước tiếng đếm.",
+      "pitfall": "Nhầm số thứ tự bước với số phách.",
+      "exception": "Nhấn khác vị trí có thể là đảo phách có chủ ý."
+    },
+    "section": "Learning Music · Backbeats",
+    "topics": "backbeat vỗ phách hai bốn clap phách nào Backbeats",
+    "note": "Đặt tiếng vỗ tay đều vào phách thứ hai và thứ tư tạo một điểm tựa để gõ theo. Backbeat thường làm nổi các phách 2 và 4 trong nhịp bốn. Trên lưới 16 bước, chúng bắt đầu ở bước 5 và 13. Trong Channel Rack tạo kick từng phách. Thêm clap ở bước 5 và 13, sau đó thử dời cả hai sớm một bước.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "backbeat"
+    ],
+    "objective": "backbeat",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "9c557eaaabac999098f7adeb2c7d46c25613f2d48920b28aaac9dd2eb0a6b504",
+    "checksum": "5005c94742f431fc1202ffbe3743a29940662a014be9855d2384be8a2f68c8c0",
+    "retrieved_at": "2026-12-20T10:21:48.508826+00:00"
+  },
+  {
+    "id": "lm-bars",
+    "url": "https://learningmusic.ableton.com/make-beats/bars.html",
+    "title": "Bars",
+    "locator": "bars",
+    "skill": "Rhythm",
+    "concepts": [
+      "đếm ô nhịp",
+      "ranh giới ô nhịp",
+      "đếm bar"
+    ],
+    "beginner": "Gom các phách thành nhóm rồi nghe xem chi tiết nào đánh dấu đầu nhóm.",
+    "technical": "Độ dài pattern và số phách trong ô là hai đại lượng khác nhau. Một vòng có thể dài nhiều ô.",
+    "exercise": {
+      "question": "Làm sao tìm điểm quay vòng trong mẫu trống dài hơn một ô?",
+      "condition": "Tạo hai ô 4/4 trong FL, thêm một cú tom ở cuối ô thứ hai.",
+      "check": "Đếm số lần trở lại phách một trước khi tom lặp và so với vạch ô trong Piano Roll.",
+      "pitfall": "Cứ gặp kick là bắt đầu đếm ô mới.",
+      "exception": "Nhịp khác 4/4 cần cách nhóm phách tương ứng."
+    },
+    "section": "Learning Music · Bars",
+    "topics": "đếm ô nhịp ranh giới ô nhịp đếm bar Bars",
+    "note": "Gom các phách thành nhóm rồi nghe xem chi tiết nào đánh dấu đầu nhóm. Độ dài pattern và số phách trong ô là hai đại lượng khác nhau. Một vòng có thể dài nhiều ô. Tạo hai ô 4/4 trong FL, thêm một cú tom ở cuối ô thứ hai.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "đếm ô nhịp"
+    ],
+    "objective": "đếm ô nhịp",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "9472ec0cdab3f1b333313fdc026184701916cd8a76aab4c88ce39e94c6264552",
+    "checksum": "81f8822d2ffb2b40951e98664b6e33bd9209bbfbb6537720be97de418709e23f",
+    "retrieved_at": "2026-12-20T10:21:50.694079+00:00"
+  },
+  {
+    "id": "lm-rock-and-house",
+    "url": "https://learningmusic.ableton.com/make-beats/rock-and-house.html",
+    "title": "Rock and house",
+    "locator": "house",
+    "skill": "Genre",
+    "concepts": [
+      "rock và house",
+      "house và rock",
+      "rock and house"
+    ],
+    "beginner": "Cùng lưới và một số điểm nhấn có thể tạo cảm giác khác khi đổi tiếng và tốc độ.",
+    "technical": "Có thể giữ backbeat để nghe riêng tác động của vị trí kick, tempo và màu bộ trống.",
+    "exercise": {
+      "question": "Muốn so nhịp rock và house thì nên tách những yếu tố nào?",
+      "condition": "Trong FL giữ snare, đổi kick từ hai phách sang cả bốn phách. Sau đó mới thử bộ tiếng khác.",
+      "check": "Đánh dấu phiên bản nào làm bạn gõ chân đều hơn trước và sau khi thay kit.",
+      "pitfall": "Đổi BPM cùng lúc với mọi vị trí nốt.",
+      "exception": "Một mẫu nhịp không đại diện cho hết một phong cách."
+    },
+    "section": "Learning Music · Rock and house",
+    "topics": "rock và house house và rock rock and house Rock and house",
+    "note": "Cùng lưới và một số điểm nhấn có thể tạo cảm giác khác khi đổi tiếng và tốc độ. Có thể giữ backbeat để nghe riêng tác động của vị trí kick, tempo và màu bộ trống. Trong FL giữ snare, đổi kick từ hai phách sang cả bốn phách. Sau đó mới thử bộ tiếng khác.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [
+      "Rock",
+      "House"
+    ],
+    "prerequisites": [],
+    "related_skills": [
+      "Genre",
+      "rock và house"
+    ],
+    "objective": "rock và house",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "24f1365e72d1789785df0c7232afa1a4b59b3111d77c154f7a1acce2ae17cea8",
+    "checksum": "7664abc9197ea9c20d9b670f1d92b42a0cdb48a010990f02f3911dc73db23756",
+    "retrieved_at": "2026-12-20T10:21:52.976296+00:00"
+  },
+  {
+    "id": "lm-make-patterns-with-pitch",
+    "url": "https://learningmusic.ableton.com/notes-and-scales/make-patterns-with-pitch.html",
+    "title": "Make patterns with pitch",
+    "locator": "pitches",
+    "skill": "Melody",
+    "concepts": [
+      "tiết tấu và cao độ",
+      "mẫu cao độ",
+      "pattern cao độ"
+    ],
+    "beginner": "Giữ thời điểm đánh rồi thử chuyển vài tiếng sang nốt khác.",
+    "technical": "Đường nét cao độ có thể thay đổi độc lập với chuỗi khoảng thời gian giữa các lần vào nốt.",
+    "exercise": {
+      "question": "Làm sao biến một mẫu tiết tấu thành nét nhạc có cao độ?",
+      "condition": "Trong Piano Roll viết một ô toàn nốt Đô. Chuyển hai nốt giữa lên Sol mà giữ nguyên độ dài.",
+      "check": "Hát theo và gõ tay đồng thời. Kiểm tra tay có giữ cùng nhịp ở cả hai bản không.",
+      "pitfall": "Dịch cả chiều ngang khi kéo nốt lên.",
+      "exception": "Một âm gõ không định cao rõ có thể khó dùng để hát theo."
+    },
+    "section": "Learning Music · Make patterns with pitch",
+    "topics": "tiết tấu và cao độ mẫu cao độ pattern cao độ Make patterns with pitch",
+    "note": "Giữ thời điểm đánh rồi thử chuyển vài tiếng sang nốt khác. Đường nét cao độ có thể thay đổi độc lập với chuỗi khoảng thời gian giữa các lần vào nốt. Trong Piano Roll viết một ô toàn nốt Đô. Chuyển hai nốt giữa lên Sol mà giữ nguyên độ dài.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "tiết tấu và cao độ"
+    ],
+    "objective": "tiết tấu và cao độ",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "8695f2ee658c76f9d64f2000e38a3e938a95502e11e12c56d9987f66d3b8ce0a",
+    "checksum": "a34c35302d4f0abb66cfe9f376b3d9d73301579ce014b64a6c8983f030b5c9b9",
+    "retrieved_at": "2026-12-20T10:21:55.171686+00:00"
+  },
+  {
+    "id": "lm-adding-more-notes",
+    "url": "https://learningmusic.ableton.com/notes-and-scales/adding-more-notes.html",
+    "title": "Adding more notes",
+    "locator": "chromatic",
+    "skill": "Theory",
+    "concepts": [
+      "chromatic scale",
+      "thang âm sắc",
+      "nửa cung liên tiếp"
+    ],
+    "beginner": "Chơi lần lượt cả phím trắng và đen để nghe các bước nhỏ liên tiếp.",
+    "technical": "Thang chromatic trong hệ bình quân 12 âm dùng mọi nửa cung trong một quãng tám.",
+    "exercise": {
+      "question": "Làm sao nghe chuyển động từng phím kề nhau trên đàn?",
+      "condition": "Vẽ một nét tăng từ Đô tới Đô kế tiếp trên Piano Roll, mỗi nốt lên đúng một hàng.",
+      "check": "Đếm số bước giữa hai Đô rồi so với bản chỉ dùng các phím trắng.",
+      "pitfall": "Đếm luôn cả nốt đầu như một bước đi lên.",
+      "exception": "Cách chia này không đại diện mọi hệ lên dây."
+    },
+    "section": "Learning Music · Adding more notes",
+    "topics": "chromatic scale thang âm sắc nửa cung liên tiếp Adding more notes",
+    "note": "Chơi lần lượt cả phím trắng và đen để nghe các bước nhỏ liên tiếp. Thang chromatic trong hệ bình quân 12 âm dùng mọi nửa cung trong một quãng tám. Vẽ một nét tăng từ Đô tới Đô kế tiếp trên Piano Roll, mỗi nốt lên đúng một hàng.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Theory",
+      "chromatic scale"
+    ],
+    "objective": "chromatic scale",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "33ee92e425f9ebee4086b2f9584f29465696811faaa43a9fa93e062ba57527d1",
+    "checksum": "54a85ffdde1ee047f2562ad8d8ce9187d35618cec752a42c83e944c1079b16b0",
+    "retrieved_at": "2026-12-20T10:21:57.515377+00:00"
+  },
+  {
+    "id": "lm-make-basslines",
+    "url": "https://learningmusic.ableton.com/make-basslines/make-basslines.html",
+    "title": "Make basslines",
+    "locator": "basslines",
+    "skill": "Rhythm",
+    "concepts": [
+      "vai trò bassline",
+      "viết bè trầm",
+      "make basslines"
+    ],
+    "beginner": "Bass có thể giúp nhận ra cả nền hòa âm và chuyển động của nhịp.",
+    "technical": "Mỗi lần vào nốt trầm đồng thời có vị trí tiết tấu và quan hệ cao độ với hợp âm.",
+    "exercise": {
+      "question": "Làm sao viết bass vừa gợi hợp âm vừa ăn với trống?",
+      "condition": "Viết nốt gốc bên dưới hai hợp âm. Giữ cao độ rồi đổi vị trí nốt thứ hai so với kick.",
+      "check": "Nghe cùng trống trước rồi thêm đàn. Ghi lúc cảm giác đẩy nhịp thay đổi.",
+      "pitfall": "Chỉ nghe riêng tiếng bass khi chọn nhịp.",
+      "exception": "Bè trầm có thể đi qua âm khác gốc một cách có chủ đích."
+    },
+    "section": "Learning Music · Make basslines",
+    "topics": "vai trò bassline viết bè trầm make basslines Make basslines",
+    "note": "Bass có thể giúp nhận ra cả nền hòa âm và chuyển động của nhịp. Mỗi lần vào nốt trầm đồng thời có vị trí tiết tấu và quan hệ cao độ với hợp âm. Viết nốt gốc bên dưới hai hợp âm. Giữ cao độ rồi đổi vị trí nốt thứ hai so với kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "vai trò bassline"
+    ],
+    "objective": "vai trò bassline",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "3c46d0c31f6dd57bd6005de34981e5936eb93e99c8a52aa9a6dc1b6bfd8e5d3f",
+    "checksum": "70beded777b7cf2591d25346be54dd0863b39a963b28b11acd255ba93a4ba4dd",
+    "retrieved_at": "2026-12-20T10:21:59.690935+00:00"
+  },
+  {
+    "id": "lm-around-the-world",
+    "url": "https://learningmusic.ableton.com/make-basslines/around-the-world.html",
+    "title": "Around the World",
+    "locator": "bassline",
+    "skill": "Melody",
+    "concepts": [
+      "around the world",
+      "bass hình bậc thang",
+      "bass gợi hợp âm"
+    ],
+    "beginner": "Đường đi của các nốt trầm có thể khiến ta chờ một nền hòa âm nhất định.",
+    "technical": "Một hình đi lên lặp lại tạo liên hệ giữa các điểm đến, nhưng mỗi âm bass vẫn có thể thuộc nhiều hợp âm.",
+    "exercise": {
+      "question": "Một đường bass có thể gợi hòa âm khi chưa thêm đàn không?",
+      "condition": "Viết một nét bass đi lên của riêng bạn, lặp và thay nốt đích ở lượt cuối. Thử hai nền hợp âm khác nhau.",
+      "check": "Hát nốt bạn chờ trước khi bật đàn, ghi nền nào khớp hơn.",
+      "pitfall": "Cho rằng bass quyết định duy nhất một cách đặt hợp âm.",
+      "exception": "Không thể xác định thiết bị gốc từ hình nốt này."
+    },
+    "section": "Learning Music · Around the World",
+    "topics": "around the world bass hình bậc thang bass gợi hợp âm Around the World",
+    "note": "Đường đi của các nốt trầm có thể khiến ta chờ một nền hòa âm nhất định. Một hình đi lên lặp lại tạo liên hệ giữa các điểm đến, nhưng mỗi âm bass vẫn có thể thuộc nhiều hợp âm. Viết một nét bass đi lên của riêng bạn, lặp và thay nốt đích ở lượt cuối. Thử hai nền hợp âm khác nhau.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "around the world"
+    ],
+    "objective": "around the world",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "7032ed9abb093b6bfd0d06dbf728bea337eba88a0a447e4af8c9323199f0c81d",
+    "checksum": "b912feae2db8650fa389bc602d8d072dc6feb8c8187828fd43f3f829139b3975",
+    "retrieved_at": "2026-12-20T10:22:01.817484+00:00"
+  },
+  {
+    "id": "lm-oblivion",
+    "url": "https://learningmusic.ableton.com/make-basslines/oblivion.html",
+    "title": "Oblivion",
+    "locator": "bassline",
+    "skill": "Melody",
+    "concepts": [
+      "oblivion",
+      "bass rải hợp âm",
+      "arpeggio bass"
+    ],
+    "beginner": "Giữ hình nhịp và chuyển các nốt để khớp nền khác.",
+    "technical": "Arpeggio lần lượt phát các âm thuộc hợp âm. Chuyển cùng số bán cung giữ quan hệ quãng của mẫu.",
+    "exercise": {
+      "question": "Làm sao di chuyển một mẫu rải trầm sang hợp âm mới?",
+      "condition": "Vẽ một mẫu rải La thứ ngắn trong Piano Roll. Chép sang ô kế và nâng cả nhóm lên hai bán cung.",
+      "check": "Hát nốt đầu mỗi ô rồi kiểm tra hình tiết tấu có giữ nguyên không.",
+      "pitfall": "Chỉ chuyển nốt đầu rồi cho rằng đã chuyển cả mẫu.",
+      "exception": "Khi nền đổi tính chất trưởng thứ, dịch đều có thể không đủ."
+    },
+    "section": "Learning Music · Oblivion",
+    "topics": "oblivion bass rải hợp âm arpeggio bass Oblivion",
+    "note": "Giữ hình nhịp và chuyển các nốt để khớp nền khác. Arpeggio lần lượt phát các âm thuộc hợp âm. Chuyển cùng số bán cung giữ quan hệ quãng của mẫu. Vẽ một mẫu rải La thứ ngắn trong Piano Roll. Chép sang ô kế và nâng cả nhóm lên hai bán cung.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "oblivion"
+    ],
+    "objective": "oblivion",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "5e255626db5e738dec61412f34df6f74f711957a18f98515177569b7773e1e0c",
+    "checksum": "867ac0f75aa86a7f5a5c8109ac845cef67c1cef95272805dcd42f268fd5745d7",
+    "retrieved_at": "2026-12-20T10:22:03.989728+00:00"
+  },
+  {
+    "id": "lm-make-melodies",
+    "url": "https://learningmusic.ableton.com/make-melodies/make-melodies.html",
+    "title": "Make melodies",
+    "locator": "melodies",
+    "skill": "Melody",
+    "concepts": [
+      "viết giai điệu đơn",
+      "tạo câu melody",
+      "make melodies"
+    ],
+    "beginner": "Một đường nốt có thể được hát hoặc chơi bởi nhạc cụ.",
+    "technical": "Với bài đơn tuyến, thay đổi quãng và khoảng nghỉ giúp kiểm tra đường nét mà chưa cần thêm hợp âm.",
+    "exercise": {
+      "question": "Bắt đầu viết câu giai điệu dễ hát bằng cách nào?",
+      "condition": "Trong FL chọn một tiếng đàn đơn giản, viết một câu ngắn trong âm vực bạn hát được, để trống cuối câu.",
+      "check": "Tắt đàn rồi hát lại. So nốt đầu và nốt cuối với Piano Roll.",
+      "pitfall": "Lấp mọi khoảng trống khiến khó lấy hơi.",
+      "exception": "Một đường nhạc viết cho nhạc cụ có thể vượt âm vực người hát."
+    },
+    "section": "Learning Music · Make melodies",
+    "topics": "viết giai điệu đơn tạo câu melody make melodies Make melodies",
+    "note": "Một đường nốt có thể được hát hoặc chơi bởi nhạc cụ. Với bài đơn tuyến, thay đổi quãng và khoảng nghỉ giúp kiểm tra đường nét mà chưa cần thêm hợp âm. Trong FL chọn một tiếng đàn đơn giản, viết một câu ngắn trong âm vực bạn hát được, để trống cuối câu.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "viết giai điệu đơn"
+    ],
+    "objective": "viết giai điệu đơn",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "870bf359674a26ec1edf37c6b634c5f60a88fc9d4ea90de19121668cabe69a07",
+    "checksum": "e2237d52678a2c964e8f0078e736bd164f47fd14ffed43d9c744d7112e2a2a42",
+    "retrieved_at": "2026-12-20T10:22:06.163990+00:00"
+  },
+  {
+    "id": "lm-ride-variations",
+    "url": "https://learningmusic.ableton.com/make-melodies/ride-variations.html",
+    "title": "Ride variations",
+    "locator": "kick",
+    "skill": "Rhythm",
+    "concepts": [
+      "dịch cả giai điệu",
+      "lệch một phách",
+      "ride variations"
+    ],
+    "beginner": "Nốt cũ có thể rơi vào điểm nhấn khác của trống.",
+    "technical": "Dịch cả mẫu một khoảng đều giữ các khoảng cách bên trong nhưng đổi quan hệ pha nhịp với kick.",
+    "exercise": {
+      "question": "Cùng chuỗi nốt nhưng bắt đầu muộn hơn một phách thì nghe thế nào?",
+      "condition": "Trong Playlist đặt hai bản của một nét nhạc tự viết, dời riêng bản B trễ một phách trên cùng vòng kick.",
+      "check": "Đếm và ghi nốt nào gặp kick ở từng bản. So thêm lúc đổi hợp âm.",
+      "pitfall": "Dời cả trống cùng giai điệu.",
+      "exception": "Một vòng hoàn toàn đối xứng có thể khiến hai bản nghe giống nhau."
+    },
+    "section": "Learning Music · Ride variations",
+    "topics": "dịch cả giai điệu lệch một phách ride variations Ride variations",
+    "note": "Nốt cũ có thể rơi vào điểm nhấn khác của trống. Dịch cả mẫu một khoảng đều giữ các khoảng cách bên trong nhưng đổi quan hệ pha nhịp với kick. Trong Playlist đặt hai bản của một nét nhạc tự viết, dời riêng bản B trễ một phách trên cùng vòng kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "dịch cả giai điệu"
+    ],
+    "objective": "dịch cả giai điệu",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "7ddede8435b09deb6c7fd5b2a7e3c7001b163191efea0d9c9bcb582ddde84849",
+    "checksum": "a86b080abe8c49b6e90609496d40c83c531f85f35c51fa897b03541004863a23",
+    "retrieved_at": "2026-12-20T10:22:08.351256+00:00"
+  },
+  {
+    "id": "lm-modes",
+    "url": "https://learningmusic.ableton.com/advanced-topics/modes.html",
+    "title": "Modes",
+    "locator": "modes",
+    "skill": "Theory",
+    "concepts": [
+      "điệu thức",
+      "modes",
+      "dorian"
+    ],
+    "beginner": "Thay đổi nốt được nghe như chỗ về có thể làm đổi cảm giác cả câu.",
+    "technical": "Dùng cùng tập nốt nhưng lấy tâm khác tạo quan hệ quãng khác với tâm. Đặt nốt đầu thôi chưa đủ để xác định điệu thức.",
+    "exercise": {
+      "question": "Cùng tập phím trắng có thể gợi màu khác nhau bằng cách nào?",
+      "condition": "Trong FL chơi một nét trên phím trắng lần lượt trên nền Đô rồi Rê ngân và kết vào nốt nền mỗi bản.",
+      "check": "Tắt nền giữa chừng rồi hát nốt bạn thấy ổn định nhất, so với nốt nền.",
+      "pitfall": "Quy điệu thức chỉ theo tên nốt mở đầu.",
+      "exception": "Cách kết và hòa âm còn có thể làm mờ trung tâm."
+    },
+    "section": "Learning Music · Modes",
+    "topics": "điệu thức modes dorian Modes",
+    "note": "Thay đổi nốt được nghe như chỗ về có thể làm đổi cảm giác cả câu. Dùng cùng tập nốt nhưng lấy tâm khác tạo quan hệ quãng khác với tâm. Đặt nốt đầu thôi chưa đủ để xác định điệu thức. Trong FL chơi một nét trên phím trắng lần lượt trên nền Đô rồi Rê ngân và kết vào nốt nền mỗi bản.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "điệu thức"
+    ],
+    "objective": "điệu thức",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "5be5fa268e418beb5a3bdc1c34a1e3c778e42565551dcc18b2d001f4b05763f8",
+    "checksum": "73db0833f12828f6d155e1a5477bfa818dba6401c689e39a46bed30f02375a2e",
+    "retrieved_at": "2026-12-20T10:22:10.585713+00:00"
+  },
+  {
+    "id": "lm-pentatonic",
+    "url": "https://learningmusic.ableton.com/advanced-topics/pentatonic.html",
+    "title": "Pentatonic",
+    "locator": "pentatonic",
+    "skill": "Theory",
+    "concepts": [
+      "ngũ cung",
+      "pentatonic",
+      "thang năm âm"
+    ],
+    "beginner": "Giới hạn số nốt giúp nghe rõ hơn vai trò nhịp và khoảng nghỉ.",
+    "technical": "Một thang ngũ cung có năm lớp cao độ. Có nhiều cách chọn năm âm khác nhau.",
+    "exercise": {
+      "question": "Tập đặt giai điệu với ít lựa chọn cao độ ra sao?",
+      "condition": "Chọn Đô Rê Mi Sol La trong Piano Roll, viết hai câu cùng nốt đích và thay đổi khoảng nghỉ.",
+      "check": "Hát lại không nhìn lưới và đánh dấu âm nào được nhắc nhiều nhất.",
+      "pitfall": "Đếm hai Đô cách quãng tám thành hai lớp cao độ.",
+      "exception": "Một tập năm nốt chưa xác định phong cách hay nguồn gốc văn hóa."
+    },
+    "section": "Learning Music · Pentatonic",
+    "topics": "ngũ cung pentatonic thang năm âm Pentatonic",
+    "note": "Giới hạn số nốt giúp nghe rõ hơn vai trò nhịp và khoảng nghỉ. Một thang ngũ cung có năm lớp cao độ. Có nhiều cách chọn năm âm khác nhau. Chọn Đô Rê Mi Sol La trong Piano Roll, viết hai câu cùng nốt đích và thay đổi khoảng nghỉ.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "ngũ cung"
+    ],
+    "objective": "ngũ cung",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "2d5ec8816f8e1e27193d6e7b9dca24cee220b370185a2c63ddf05eb3ed222c30",
+    "checksum": "93c993d110b669c2b912fbd35926017defc54f0f975637caa7f95daec4184833",
+    "retrieved_at": "2026-12-20T10:22:12.840246+00:00"
+  },
+  {
+    "id": "lm-whole-tone",
+    "url": "https://learningmusic.ableton.com/advanced-topics/whole-tone.html",
+    "title": "Whole tone",
+    "locator": "whole tone",
+    "skill": "Theory",
+    "concepts": [
+      "whole tone",
+      "toàn cung",
+      "thang sáu âm đều"
+    ],
+    "beginner": "Một chuỗi bước đều có thể làm chỗ dừng khó đoán hơn.",
+    "technical": "Thang toàn cung trong bình quân 12 âm có sáu lớp cao độ, các bậc kề cách hai bán cung.",
+    "exercise": {
+      "question": "Nếu mọi nốt kề đều cách nhau nguyên cung thì nghe thế nào?",
+      "condition": "Trong Piano Roll đi từ Đô lên từng hai hàng đến Đô kế. So với câu dùng gam trưởng có cùng tiết tấu.",
+      "check": "Hát nốt kết trước khi đàn chơi và nghe xem lựa chọn của mình có đổi giữa hai mẫu không.",
+      "pitfall": "Bỏ qua cả hai hàng thay vì di chuyển đúng hai hàng.",
+      "exception": "Nền bass và cách nhấn vẫn có thể tạo cảm giác về tâm."
+    },
+    "section": "Learning Music · Whole tone",
+    "topics": "whole tone toàn cung thang sáu âm đều Whole tone",
+    "note": "Một chuỗi bước đều có thể làm chỗ dừng khó đoán hơn. Thang toàn cung trong bình quân 12 âm có sáu lớp cao độ, các bậc kề cách hai bán cung. Trong Piano Roll đi từ Đô lên từng hai hàng đến Đô kế. So với câu dùng gam trưởng có cùng tiết tấu.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "whole tone"
+    ],
+    "objective": "whole tone",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "d53ce581e11c47c15a53db375cd6cbcf72434744fa71d97a956c98db52c94778",
+    "checksum": "6b4c39ef7aaa4332eaf9666b6557cd07afe81919e9d8c0cd17812a5840e1d1fe",
+    "retrieved_at": "2026-12-20T10:22:15.059924+00:00"
+  },
+  {
+    "id": "lm-octatonic",
+    "url": "https://learningmusic.ableton.com/advanced-topics/octatonic.html",
+    "title": "Octatonic",
+    "locator": "octatonic",
+    "skill": "Theory",
+    "concepts": [
+      "octatonic",
+      "thang tám âm",
+      "thang giảm"
+    ],
+    "beginner": "Có thể xây một vòng tám âm từ hai cỡ bước luân phiên.",
+    "technical": "Octatonic dạng giảm lặp cặp khoảng cách một và hai bán cung. Đổi thứ tự cặp làm thay tập nốt khi giữ mốc.",
+    "exercise": {
+      "question": "Tạo thang âm xen kẽ nửa cung và nguyên cung thế nào?",
+      "condition": "Trong FL vẽ tám bước, luân phiên lên một rồi hai hàng. Lặp với thứ tự đảo từ cùng cao độ.",
+      "check": "Đối chiếu hai nốt thứ hai và kiểm tra cả hai đường cùng lên một quãng tám.",
+      "pitfall": "Lặp hai lần cùng cỡ bước ở giữa mẫu.",
+      "exception": "Tên octatonic cũng có thể được dùng rộng hơn cho tập tám âm."
+    },
+    "section": "Learning Music · Octatonic",
+    "topics": "octatonic thang tám âm thang giảm Octatonic",
+    "note": "Có thể xây một vòng tám âm từ hai cỡ bước luân phiên. Octatonic dạng giảm lặp cặp khoảng cách một và hai bán cung. Đổi thứ tự cặp làm thay tập nốt khi giữ mốc. Trong FL vẽ tám bước, luân phiên lên một rồi hai hàng. Lặp với thứ tự đảo từ cùng cao độ.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "octatonic"
+    ],
+    "objective": "octatonic",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "02ac12c6fb684e6bf101b2c8fab8f396873457304ac2f71bbdb59503294ded93",
+    "checksum": "a9abf080f52cf1d24e47798ea06b2fe6a2bbb7b0e0f3ebc6363cfd564976f511",
+    "retrieved_at": "2026-12-20T10:22:17.495031+00:00"
+  },
+  {
+    "id": "lm-pelog",
+    "url": "https://learningmusic.ableton.com/advanced-topics/pelog.html",
+    "title": "Pelog",
+    "locator": "pelog",
+    "skill": "Ear Training",
+    "concepts": [
+      "pelog",
+      "gamelan và cao độ"
+    ],
+    "beginner": "Không phải mọi cách lên dây đều trùng các phím quen thuộc trên đàn.",
+    "technical": "Khoảng cách trong pelog có thể thay đổi theo bộ nhạc cụ. Ánh xạ vào lưới đều có thể làm mất khác biệt.",
+    "exercise": {
+      "question": "Khi so âm giai pelog với đàn phím cần thận trọng điều gì?",
+      "condition": "Nghe ví dụ tại nguồn rồi dùng giọng bắt chước một khoảng liền kề. Chỉ dùng piano làm mốc gần đúng.",
+      "check": "Luân phiên nghe hai âm đã chọn và ghi âm nào trên phím có vẻ cao hoặc thấp hơn.",
+      "pitfall": "Coi một bản mô phỏng là chuẩn cho mọi bộ nhạc cụ.",
+      "exception": "Không suy ra cách lên dây của một dàn cụ thể khi chưa đo."
+    },
+    "section": "Learning Music · Pelog",
+    "topics": "pelog gamelan và cao độ Pelog",
+    "note": "Không phải mọi cách lên dây đều trùng các phím quen thuộc trên đàn. Khoảng cách trong pelog có thể thay đổi theo bộ nhạc cụ. Ánh xạ vào lưới đều có thể làm mất khác biệt. Nghe ví dụ tại nguồn rồi dùng giọng bắt chước một khoảng liền kề. Chỉ dùng piano làm mốc gần đúng.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "pelog"
+    ],
+    "objective": "pelog",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "999ad312044ae63d83668b1a43441f8e1068325096d28605ddb3a17a069d8c9d",
+    "checksum": "e236d785191f22b5ee25eeb4d989b30f52673adad6df5e1f111e9ae9d8bf4f28",
+    "retrieved_at": "2026-12-20T10:22:19.809443+00:00"
+  },
+  {
+    "id": "lm-19-tone",
+    "url": "https://learningmusic.ableton.com/advanced-topics/19-tone.html",
+    "title": "19-tone",
+    "locator": "octave",
+    "skill": "Ear Training",
+    "concepts": [
+      "19-tone",
+      "chia quãng tám",
+      "19 edo"
+    ],
+    "beginner": "Giữ nguyên hai đầu quãng tám vẫn có thể thay đổi các nấc ở giữa.",
+    "technical": "Chia đều quãng tám thành 19 phần cho mỗi bước bằng 1200 chia 19 cent. Đó là một hệ khác với bình quân 12 âm.",
+    "exercise": {
+      "question": "Có nhất thiết phải chia quãng tám thành mười hai phần không?",
+      "condition": "Nghe ví dụ tại nguồn rồi thử trên nhạc cụ hỗ trợ chỉnh microtuning. So bước đầu tiên ở hai hệ từ cùng nốt xuất phát.",
+      "check": "Đo khoảng cent của cặp nốt đầu bằng công cụ phù hợp rồi kiểm tra điểm kết sau trọn quãng tám.",
+      "pitfall": "Dùng mười chín phím liên tiếp trên đàn lên dây chuẩn thay cho một quãng tám.",
+      "exception": "Nếu nhạc cụ chỉ hỗ trợ 12 âm đều, chỉ thực hành nghe trên ví dụ nguồn."
+    },
+    "section": "Learning Music · 19-tone",
+    "topics": "19-tone chia quãng tám 19 edo 19-tone",
+    "note": "Giữ nguyên hai đầu quãng tám vẫn có thể thay đổi các nấc ở giữa. Chia đều quãng tám thành 19 phần cho mỗi bước bằng 1200 chia 19 cent. Đó là một hệ khác với bình quân 12 âm. Nghe ví dụ tại nguồn rồi thử trên nhạc cụ hỗ trợ chỉnh microtuning. So bước đầu tiên ở hai hệ từ cùng nốt xuất phát.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "19-tone"
+    ],
+    "objective": "19-tone",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "b9495bfb7a34d41693527b15ebe424bb5ab7dae7109dbef930d2022e53c978a0",
+    "checksum": "a3daf0a55f7eec6118cec78a1079f274e5d3358db4521f0193514b1bb2d28a8d",
+    "retrieved_at": "2026-12-20T10:22:22.205225+00:00"
   }
 ]

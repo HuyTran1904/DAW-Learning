@@ -20,7 +20,7 @@ ROOT=Path(".local-grading/coach-3")
 CAT=Path(__file__).with_name("references.tsv")
 AGENT="DAWLearningReferenceCheck/3.0"
 HOSTS={"developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
-       "www.image-line.com","www.w3.org","manual.audacityteam.org"}
+       "learningmusic.ableton.com","www.image-line.com","www.w3.org","manual.audacityteam.org"}
 MAX_BYTES=3_000_000
 
 

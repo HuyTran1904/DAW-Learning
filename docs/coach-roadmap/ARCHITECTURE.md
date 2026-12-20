@@ -6,7 +6,7 @@
 2. coach-input và mix-coach đều dùng Question.intent và teaching.resolve. Đoạn nghe dùng giây tuyệt đối. Ô nhịp bắt đầu từ 1, gồm cả ô cuối, cần BPM nốt đen, tử, mẫu và mốc đầu. Dữ liệu hồ sơ không được dùng làm số đo.
 3. api/review.py đọc MIDI và các cặp tệp đã xác nhận mốc. coach/studio_review.py xử lý nhóm sự kiện đồng thời, pedal, đồ thị timing và tập lớp cao độ. Phép so với mẫu sử dụng một lane, cùng ngưỡng ghép ±120 ms. Bật nghe click đối chiếu và so giọng với bản gốc trước khi quyết định chỉnh.
 4. knowledge.py chọn thế hệ FTS5 đã xác minh. hybrid.py dùng bản sao SQLite riêng cho vector. So quyền hiện tại và danh sách gỡ ngay cả khi rollback. Bộ nhớ vector làm sạch các khóa ngoài quyền ở lượt truy xuất dense tiếp theo. Không lưu câu hỏi để tạo cache.
-5. Nếu người học chọn Ollama, lesson_plan.py chỉ gửi câu hỏi, mục tiêu, trình độ và bài tập đã duyệt tới loopback. Mô hình chọn thứ tự nguồn và phương pháp từ tập đóng. API dựng lại câu từ nội dung đã duyệt và kiểm tra nguồn lần cuối. Bản ghi ngoài 40 bài mới vẫn theo nhánh cũ. Khi phản hồi sai, trả ghi chú ngoại tuyến.
+5. Nếu người học chọn Ollama, lesson_plan.py chỉ gửi câu hỏi, mục tiêu, trình độ và bài tập đã duyệt tới loopback. Mô hình chọn thứ tự nguồn và phương pháp từ tập đóng. API dựng lại câu từ nội dung đã duyệt và kiểm tra nguồn lần cuối. Bản ghi ngoài 59 bài mới vẫn theo nhánh cũ. Khi phản hồi sai, trả ghi chú ngoại tuyến.
 6. CoachMemory chỉ ghi khi lưu. Bản sao v1 được nâng trong bộ nhớ khi đọc. V2 thêm DAW, mục tiêu dài hạn, thể loại và 32 lần tự đánh giá mới nhất. Không ghi tệp hay hội thoại vào localStorage. Không dùng tự đánh giá để xác nhận mastery.
 
 ## Kiểm tra

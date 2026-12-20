@@ -1,13 +1,13 @@
 # Phạm vi dữ liệu
 
-| Đơn vị đo | 2553db1 | Sau 8f74d9a |
-| --- | ---: | ---: |
-| Bản ghi tra cứu được | 113 | 153 |
-| URL khác nhau sau chuẩn hóa | 109 | 149 |
-| Có bộ năm trường bài tập | 51 | 91 |
-| Được phép nhúng riêng nội dung thực hành | 0 | 40 |
+| Đơn vị đo | 2553db1 | 8f74d9a | Sau Ableton |
+| --- | ---: | ---: | ---: |
+| Bản ghi tra cứu được | 113 | 153 | 172 |
+| URL khác nhau sau chuẩn hóa | 109 | 149 | 168 |
+| Có bộ năm trường bài tập | 51 | 91 | 110 |
+| Được phép nhúng riêng nội dung thực hành | 0 | 40 | 59 |
 
-Trong 91 bài có cấu trúc thực hành, 51 từ giáo trình [University of Puget Sound](https://musictheory.pugetsound.edu/mt21c/) và 40 từ hướng dẫn Image-Line. Chưa đạt 150 bài có cấu trúc. Còn thiếu ít nhất 409 bài và 13 nhà xuất bản độc lập để đạt mốc 500/15. Một host hoặc một trang plugin không tương đương một nhà xuất bản.
+Trong 110 bài có cấu trúc thực hành, 51 từ giáo trình [University of Puget Sound](https://musictheory.pugetsound.edu/mt21c/), 40 từ hướng dẫn Image-Line và 19 từ Ableton. Chưa đạt 150 bài có cấu trúc. Còn thiếu ít nhất 390 bài và 12 nhà xuất bản độc lập để đạt mốc 500/15. Một host hoặc một trang plugin không tương đương một nhà xuất bản.
 
 ## Đợt Image-Line
 
@@ -16,3 +16,9 @@ Trong 91 bài có cấu trúc thực hành, 51 từ giáo trình [University of 
 - 17 thiết kế âm thanh, 6 mixing, 4 tiết tấu, 4 giọng hát, 3 FL Studio, 2 mastering, 2 bố cục, 2 luyện tai.
 - Không lưu bản gốc, không huấn luyện. Chỉ nhúng ba trường question, condition, check của bài tự viết đã cấp quyền. Các trang tham khảo vẫn chặn embed.
 - Chạy python -m tools.coach_kb audit và validate để đếm lại. Trong .local-grading/road35/collection/collection.json kiểm tra locator và history trước khi xem xét nguồn thay đổi. Chưa đạt phân bổ các nhóm kiến thức, độ phủ ngôn ngữ nguồn và kiểm định độc lập.
+
+## Đợt Ableton
+
+Collector kiểm tra 19/19 mục từ [Learning Music](https://learningmusic.ableton.com/), đối chiếu từng bài và thêm 19 URL khác nhau. Các báo cáo lưu ở ableton/collection.json. Phân bổ gồm 5 bài tiết tấu, 5 lý thuyết, 4 giai điệu, 2 thể loại, 2 luyện tai và 1 thiết kế âm thanh. Không lưu bản ghi âm hay chép mẫu nốt của tác phẩm. Thử [backbeat](https://learningmusic.ableton.com/make-beats/backbeats.html), [thang ngũ cung](https://learningmusic.ableton.com/advanced-topics/pentatonic.html) hoặc [chia quãng tám](https://learningmusic.ableton.com/advanced-topics/19-tone.html). Các ví dụ thao tác trong FL do dự án biên soạn.
+
+Mốc 150 bản ghi gồm cả ghi chú ngắn. Mốc 150 bài có cấu trúc vẫn thiếu 40. Chưa có kiểm định chuyên môn và chưa xác nhận đủ từng trường theo toàn bộ schema cho các bài cũ.

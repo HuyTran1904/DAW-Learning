@@ -337,7 +337,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
             if r.get("explanation_author"):
                 # Product names and reviewed music concepts are stronger than incidental prose.
-                if not phrases_found:
+                if not phrases_found & original:
+                    continue
+                # A general rhythm lesson cannot explain a genre-specific vocal mix.
+                if r["skill"]=="Rhythm" and tokens & {"vocal","giong"} and tokens & {"reverb","mixing","mix"}:
                     continue
             elif r.get("exercise"):
                 if not phrases_found and not concepts&{"interval","phrase","melodic","not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:

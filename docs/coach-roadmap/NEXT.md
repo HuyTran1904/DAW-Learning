@@ -15,6 +15,6 @@ Chưa nghiệm thu đủ 500 mục, bộ đánh giá khóa và hai người nghe
 
 ## Trạng thái 3.5
 
-Nhánh feature/daw-learning-3-3-teacher-pc. Mốc trước lát gần nhất 9ccf2f3. Xem git status, git diff và phần cuối STATUS.md. Hai prompt docs/UPGRADE.md và docs/DAW-Learning-3.0.1-3.3-Codex-AI-Coach-PC.md nằm ngoài commit. Mọi log mới ở .local-grading/road35/. Chạy PowerShell tại root với .venv/Scripts/python và npm.cmd --prefix frontend, đặt DAW_LIBRARY, DAW_KB và PC_STAGE riêng cho từng lượt. Không thay đổi dữ liệu thật.
+Nhánh feature/daw-learning-3-3-teacher-pc. Mốc trước lát gần nhất 205223b. Xem git status, git diff và phần cuối STATUS.md. Hai prompt docs/UPGRADE.md và docs/DAW-Learning-3.0.1-3.3-Codex-AI-Coach-PC.md nằm ngoài commit. Mọi log mới ở .local-grading/road35/. Chạy PowerShell tại root với .venv/Scripts/python và npm.cmd --prefix frontend, đặt DAW_LIBRARY, DAW_KB và PC_STAGE riêng cho từng lượt. Không thay đổi dữ liệu thật.
 
-Chờ clean35/edge.log cho lượt 70 ca trên mã cuối và gate35/results.txt cho bốn bộ cũ. Đọc BUGS, ARCHITECTURE, DATA-COVERAGE, MODEL-BENCHMARK, EVALUATION. Hoàn tất QA-REPORT. Vẫn còn P2 bổ sung nguồn, P3 đạt chuẩn bộ mới, P4–7 và thẩm định sư phạm. Giữ nguyên main.
+Tiếp tục P3 theo thuật ngữ song ngữ và tính đặc hiệu của nguồn. Không dựa vào nhãn held để chỉnh, đánh giá lại trên tập nguyên trạng. P2 còn ít nhất 390 bài, 12 NXB. Kiểm tra 8767, trạng thái git và tránh thay đổi hồ sơ người dùng.

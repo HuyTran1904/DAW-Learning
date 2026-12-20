@@ -10,6 +10,6 @@
 | Nhãn bị cắt, khung lịch sử đè lên nội dung | Đã sửa | workspace35 kiểm tra elementFromPoint. Mở ảnh preview/live1366.png. |
 | Nhầm chuẩn BS.1770 với thời gian | Đã sửa | Hai lỗi test và holdout trước sửa. Xem probe35 và test_scope35. |
 | Nhiều sai khác trong cùng một bản MIDI | Đã thêm so velocity | compositeRed 30 lỗi trước sửa. Lực nhấn không quyết định chắc chắn âm lượng. |
-| Truy xuất tiếng Việt tự nhiên | FAIL | frozen35/held.json. Cần thêm đánh giá độc lập sau các lần thay đổi. |
+| Truy xuất tiếng Việt tự nhiên | FAIL | complete35/held.json. Cần thêm đánh giá độc lập sau các lần thay đổi. |
 | Hủy lượt suy luận | IN_PROGRESS | Đã chặn giao diện nhận phản hồi muộn. Chưa có tín hiệu hủy tới tiến trình Ollama. |
 | Nhận xét học thuật | BLOCKED | Chưa có thẩm định bởi giáo viên hoặc người mới học thực tế. |
