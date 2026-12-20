@@ -147,3 +147,9 @@ studioLexEval dev 150/150, held 84% và 92%. Hit@3 đạt. Hit@1 còn thiếu í
 ### P3 · ngữ cảnh nói tiếng Việt sau a80dc98
 
 Phát triển với câu riêng và bộ FL dev. coach/intent.py, knowledge.py, task_concepts.py và music_terms.py tách hạt, hát, lúc, lực, hi-hat và tiếng lặp bám tempo. spokenRed 5 lỗi, spokenOK 26 qua. accentRed bắt thêm lỗi mất cụm không cùng lúc, accentGreen 27 qua với tests/test_spoken_terms35.py và test_product_terms35.py. Trước sửa cụm cuối, spokenPy 1277 qua, 2 cảnh báo. spokenQA validate, audit và legacy trả 0. spokenEval dev 150/150, held 126/150 và 138/150, MRR@5 0,8778, FAIL. 125 trích dẫn đầu đúng mục tiêu, 20 khác và 5 thiếu. 50 hội thoại, 60 tình huống phạm vi và 240 câu offline qua. Không suy ra chất lượng giảng dạy từ kiểm tra ID. instrumentsPC 75/75 ở mốc a80dc98.
+
+### Hội thoại thật trên PC với Ollama
+
+tools/conversations35.py dùng chung hàm đọc 50 hội thoại đã khóa checksum. Chạy python -m tools.teacher_dialogues35 --output .local-grading/road35/dialogueReal/review với đường dẫn mới, DAW_KB riêng và Ollama có sẵn. Không tự tải model. Lưu phản hồi cho mỗi cặp câu, bỏ nội dung WAV. tests/test_live_dialogue_audit35.py kiểm tra trường hợp mất nguồn, đổi phiên bản, dữ liệu thiếu và không tính lượt ngoại tuyến cho mô hình.
+
+Tại 910c190, chỉ mục d23b604373da, Qwen2.5:0.5b CPU. dialogueReal qua 50/50 về nguồn và yêu cầu bổ sung. 90 câu trả lời có nguồn liên kết hợp lệ. 60 lượt lập bài, 21 câu gợi mở, 9 lượt chuyển sang tra cứu ngoại tuyến, 10 yêu cầu bổ sung. 81 lượt có đóng góp mô hình được chấp nhận, p95 từ đầu đến cuối 1,965 giây ở những lượt này. Không gán 100 lượt cho AI. Không chứng minh nội dung được tài liệu hỗ trợ hoàn toàn. Đánh giá âm nhạc và dễ hiểu vẫn NOT_RUN. offlineDialog 50/50. dialogueTests 17/17 gồm phân loại nguồn và bộ kiểm tra mới.

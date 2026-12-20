@@ -8,13 +8,18 @@ from coach import knowledge as kb
 from coach.review import exclusive
 
 
-def evaluate(output: Path) -> None:
+def cases() -> list[dict[str,str]]:
     data=Path(__file__).with_suffix(".tsv").read_bytes().replace(b"\r\n",b"\n")
     if hashlib.sha256(data).hexdigest()!="c35851b381f6ad19992891317e8f6bc9a7620727973e8c4cd424c5aead2979b0":
         raise ValueError("question integrity")
     rows=list(csv.DictReader(data.decode("utf8").splitlines(),delimiter="\t"))
     if len(rows)!=50:
         raise ValueError("dialogue count")
+    return rows
+
+
+def evaluate(output: Path) -> None:
+    rows=cases()
     version=kb.build()
     for i,r in enumerate(rows):
         first=coach(Question(question=r["first"]))

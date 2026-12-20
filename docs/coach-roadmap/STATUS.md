@@ -116,3 +116,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 47dfe65 + diff · P6–P8 · hướng dẫn và nghe thế đảo trực tiếp theo ký hiệu. chordPy 1295 qua, chordUnit 21 qua và chordPC 76 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 · 5 mục thiết kế âm thanh qua kiểm tra HTTPS tại fiveSynth/collection.json. Biên soạn từng bài, kiểm tra lại theo nhóm. Không thay đổi quyền và tập held.
 
 - 6517068 + diff · P2 · năm bài Image-Line có định vị, đạt số lượng 35/35 bài thiết kế âm thanh, 179/500 theo phân bổ. Kiểm tra 1300 Python, 76 Edge. Xem DATA-COVERAGE và QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P9 · kiểm tra hội thoại có bật Ollama và thống kê lượt phải tra cứu ngoại tuyến. P3 · tách yêu cầu xuất WAV với MIDI.
+
+- 910c190 + diff · P9 · chạy Qwen trên 100 lượt hội thoại. Đạt luồng 50/50, 81 phản hồi có mô hình được chấp nhận, 9 dự phòng và 10 làm rõ. Xem EVALUATION. Suite · .local-grading/road35/. Tiếp theo · P3 · sửa nhầm xuất WAV với MIDI, đã kiểm tra định vị trong audioExport. P4 · lập bài có kiểm chứng cho thẻ thực hành giữ nguyên quy trình chẩn đoán, đo lại trên cùng tập.
