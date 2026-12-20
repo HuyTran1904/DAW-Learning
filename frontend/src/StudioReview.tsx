@@ -1,0 +1,354 @@
+import { useEffect, useRef, useState } from "react";
+import type { ReviewResult, StrikeReading } from "./models";
+import { CoachPlayer } from "./CoachPlayer";
+
+const kinds = {
+  groove: "Nhịp MIDI",
+  voicing: "Bè MIDI",
+  lowend: "Kick và bass",
+  vocal: "Lead và backing",
+  arrangement: "Verse và hook",
+};
+type Kind = keyof typeof kinds;
+
+export function StudioReview({
+  genre,
+  stop,
+}: {
+  genre: string;
+  stop?: () => void;
+}) {
+  const [open, toggle] = useState(false);
+  const [kind, pick] = useState<Kind>("groove");
+  const [result, show] = useState<ReviewResult>();
+  const [status, say] = useState("");
+  const [busy, wait] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  const synth = useRef<AudioContext | null>(null);
+  const pair = kind === "lowend" || kind === "vocal";
+  const midi = kind === "groove" || kind === "voicing";
+  function clear() {
+    pending.current?.abort();
+    pending.current = null;
+    window.dispatchEvent(new Event("stopcoach"));
+    wait(false);
+    show(undefined);
+    say("");
+  }
+  useEffect(() => {
+    function halt() {
+      const ctx = synth.current;
+      synth.current = null;
+      if (ctx) void ctx.close();
+    }
+    window.addEventListener("stopcoach", halt);
+    return () => {
+      window.removeEventListener("stopcoach", halt);
+      pending.current?.abort();
+      halt();
+    };
+  }, []);
+  function hear(hit: StrikeReading) {
+    stop?.();
+    window.dispatchEvent(new Event("stopcoach"));
+    const ctx = new AudioContext();
+    synth.current = ctx;
+    const offset = hit.delta / 1000;
+    const t = ctx.currentTime + 0.08 + Math.max(0, -offset);
+    for (const [start, hz] of [
+      [t, 1046],
+      [t + offset, 330],
+    ]) {
+      const osc = ctx.createOscillator(),
+        gain = ctx.createGain();
+      osc.frequency.value = hz;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.09, start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+      osc.start(start);
+      osc.stop(start + 0.16);
+    }
+    window.setTimeout(
+      () => {
+        if (synth.current === ctx) {
+          synth.current = null;
+          void ctx.close();
+        }
+      },
+      (Math.abs(offset) + 0.5) * 1000,
+    );
+  }
+  async function submit(form: HTMLFormElement) {
+    clear();
+    const data = new FormData(form);
+    const a = data.get("a") as File,
+      b = data.get("b") as File | null;
+    const opts: Record<string, string | number | boolean> = {
+      kind,
+      genre,
+      aligned: data.has("aligned"),
+    };
+    for (const name of [
+      "lane",
+      "division",
+      "delay",
+      "origin",
+      "hook",
+      "length",
+      "swing",
+    ])
+      if (data.has(name)) opts[name] = Number(data.get(name));
+    const controller = new AbortController();
+    pending.current = controller;
+    wait(true);
+    say("Đang kiểm tra trên máy…");
+    const timer = setTimeout(() => controller.abort(), 60000);
+    try {
+      const response = await fetch("/api/v1/studio-review?size=" + a.size, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "x-classroom": "1",
+          "x-review": encodeURIComponent(JSON.stringify(opts)),
+        },
+        body: new Blob(b ? [a, b] : [a]),
+      });
+      if (!response.ok) throw Error();
+      const r: ReviewResult = await response.json();
+      if (!controller.signal.aborted) {
+        show(r);
+        say("");
+      }
+    } catch {
+      if (pending.current === controller)
+        say(
+          controller.signal.aborted
+            ? "Quá thời gian. Thử đoạn ngắn hơn."
+            : midi
+              ? "Kiểm tra lane và MIDI loại 0 hoặc 1, tối đa 512 KiB."
+              : "Kiểm tra thời lượng, mốc và hai vùng. Stem cần cùng độ dài, số kênh và tần số lấy mẫu.",
+        );
+    } finally {
+      clearTimeout(timer);
+      if (pending.current === controller) wait(false);
+    }
+  }
+  return (
+    <details
+      onToggle={(e) => {
+        toggle(e.currentTarget.open);
+        if (!e.currentTarget.open) clear();
+      }}
+    >
+      <summary>Nộp bài · MIDI, stem và bố cục</summary>
+      {open && (
+        <>
+          <div className="tools">
+            {(Object.keys(kinds) as Kind[]).map((k) => (
+              <button
+                key={k}
+                aria-pressed={kind === k}
+                onClick={() => {
+                  clear();
+                  pick(k);
+                }}
+              >
+                {kinds[k]}
+              </button>
+            ))}
+          </div>
+          <form
+            className="reviewForm"
+            key={kind}
+            onChange={(e) => {
+              clear();
+              if (e.target instanceof HTMLInputElement && e.target.type === "file") {
+                const check =
+                  e.currentTarget.querySelector<HTMLInputElement>(
+                    "[name=aligned]",
+                  );
+                if (check) check.checked = false;
+              }
+            }}
+            onSubmit={(e) => {
+              e.preventDefault();
+              void submit(e.currentTarget);
+            }}
+          >
+            <p>
+              {midi
+                ? "Dùng MIDI nhiều ô nhịp từ File → Export → MIDI file. Giữ tempo và nhịp trong tệp."
+                : pair
+                  ? "Xuất từng bè từ cùng vùng Playlist, giữ cả khoảng trống đầu."
+                  : "Chọn hai vùng không chồng nhau trong cùng tệp WAV."}
+            </p>
+            <div className="tools">
+              <label>
+                {midi
+                  ? "Bài MIDI"
+                  : pair
+                    ? kind === "vocal"
+                      ? "Stem lead"
+                      : "Stem kick"
+                    : "Bản phối WAV"}
+                <input
+                  name="a"
+                  type="file"
+                  required
+                  accept={midi ? ".mid,.midi" : ".wav"}
+                />
+              </label>
+              {pair && (
+                <>
+                  <label>
+                    {kind === "vocal" ? "Stem backing" : "Stem bass"}
+                    <input name="b" type="file" required accept=".wav" />
+                  </label>
+                  <label>
+                    <input type="checkbox" name="aligned" required />
+                    Hai stem cùng mốc xuất
+                  </label>
+                </>
+              )}
+              {kind === "groove" && (
+                <>
+                  <label>
+                    Lane MIDI
+                    <input
+                      type="number"
+                      name="lane"
+                      min={0}
+                      max={127}
+                      required
+                      defaultValue={36}
+                    />
+                  </label>
+                  <label>
+                    Chia mỗi phách
+                    <select name="division" defaultValue="2">
+                      <option>1</option>
+                      <option>2</option>
+                      <option>4</option>
+                    </select>
+                  </label>
+                  <label>
+                    Swing theo cặp
+                    <select name="swing">
+                      <option value="0">Thẳng</option>
+                      <option value=".6">60%</option>
+                      <option value=".667">Gần 2/3</option>
+                    </select>
+                  </label>
+                  <label>
+                    Độ trễ đích (ms)
+                    <input
+                      name="delay"
+                      type="number"
+                      min={-250}
+                      max={250}
+                      defaultValue={0}
+                      required
+                    />
+                  </label>
+                </>
+              )}
+              {kind !== "voicing" && (
+                <label>
+                  {midi ? "Phách đầu" : pair ? "Từ giây" : "Đầu verse (s)"}
+                  <input
+                    name="origin"
+                    type="number"
+                    min={0}
+                    max={900}
+                    step=".001"
+                    defaultValue={0}
+                    required
+                  />
+                </label>
+              )}
+              {kind === "arrangement" && (
+                <label>
+                  Đầu hook (s)
+                  <input
+                    name="hook"
+                    type="number"
+                    min={0}
+                    step=".001"
+                    defaultValue={4}
+                    required
+                  />
+                </label>
+              )}
+              {!midi && (
+                <label>
+                  Độ dài vùng (s)
+                  <input
+                    name="length"
+                    type="number"
+                    min=".5"
+                    max={30}
+                    step=".001"
+                    defaultValue={4}
+                    required
+                  />
+                </label>
+              )}
+              {busy ? (
+                <button type="button" onClick={clear}>
+                  Hủy kiểm tra
+                </button>
+              ) : (
+                <button className="cta" type="submit">
+                  Kiểm tra bài
+                </button>
+              )}
+            </div>
+          </form>
+          <span aria-live="polite">{status}</span>
+          {result && (
+            <article>
+              <small>Lựa chọn phong cách · {kinds[kind]}</small>
+              <h3>{result.evidence}</h3>
+              <p>{result.limitation}</p>
+              <p>{result.action}</p>
+              {!!result.hits?.length && (
+                <>
+                  <p>
+                    Âm cao là lưới đích, âm trầm là nốt đã chơi. Đây là âm minh
+                    họa thời điểm.
+                  </p>
+                  <div className="coachRows">
+                    {result.hits.map((r, i) => (
+                      <button key={i} onClick={() => hear(r)}>
+                        ▶ Ô {r.bar} · phách {r.beat} · {r.time.toFixed(3)} s ·{" "}
+                        {r.delta.toFixed(2)} ms · lực {r.velocity} · dài{" "}
+                        {r.duration.toFixed(3)} s
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              {!!result.chords?.length && (
+                <div className="coachRows" tabIndex={0}>
+                  {result.chords.map((s, i) => (
+                    <p key={i}>{s}</p>
+                  ))}
+                </div>
+              )}
+              {!!result.clips?.length && (
+                <CoachPlayer
+                  clips={result.clips}
+                  range={result.window ?? []}
+                  say={say}
+                  stop={stop}
+                />
+              )}
+              <b>{result.listen}</b>
+            </article>
+          )}
+        </>
+      )}
+    </details>
+  );
+}

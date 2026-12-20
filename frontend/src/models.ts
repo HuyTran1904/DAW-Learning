@@ -347,6 +347,16 @@ export type Result = {
   saved: string;
   attempt_id: string;
 };
+export type ReviewResult = {
+  evidence: string;
+  limitation: string;
+  action: string;
+  listen: string;
+  hits?: Array<StrikeReading>;
+  clips?: Array<CoachClip>;
+  window?: Array<number>;
+  chords?: Array<string>;
+};
 export type Room = {
   draft: State;
   target: Project;
@@ -408,6 +418,16 @@ export type StarterUpdate = {
 export type State = {
   project: Project;
   revision: number;
+};
+export type StrikeReading = {
+  bar: number;
+  beat: number;
+  time: number;
+  goal: number;
+  delta: number;
+  velocity: number;
+  duration: number;
+  lane: number;
 };
 export type Submission = {
   attempt_id: string;

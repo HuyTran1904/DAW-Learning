@@ -18,7 +18,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from . import classroom as service
-from . import coaching, mix_coach, lessons, midi, studio, analyzer, listening, backups, practice
+from . import review, coaching, mix_coach, lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
 from . import calendar
 from . import projects, starter, daily
@@ -56,8 +56,15 @@ def create_app(path: Path) -> FastAPI:
                 return error(403, "local_only")
             size = request.headers.get("content-length", "")
             limit=MAX_UPLOAD_BYTES if request.url.path in {"/api/v1/analyze","/api/v1/stems"} else 65536
-            if request.url.path in {"/api/v1/pair","/api/v1/mix-coach"}:
+            if request.url.path in {"/api/v1/pair","/api/v1/mix-coach","/api/v1/studio-review"}:
                 limit=2*MAX_UPLOAD_BYTES
+            if request.url.path=="/api/v1/studio-review":
+                try:
+                    item=review.Submission.model_validate_json(unquote(request.headers.get("x-review","")))
+                except ValueError:
+                    return error(422,"invalid")
+                if item.kind in {"groove","voicing"}:
+                    limit=512*1024
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
             if request.url.path=="/api/v1/delivery":
@@ -215,6 +222,14 @@ def create_app(path: Path) -> FastAPI:
     @api.post("/studio/import/project")
     def project_import(item: studio.Project) -> studio.Project:
         return item
+
+    @api.post("/studio-review")
+    async def studio_review(request: Request, size: int) -> review.ReviewResult:
+        settings=review.Submission.model_validate_json(unquote(request.headers.get("x-review","")))
+        raw=await request.body()
+        if not 0<size<=len(raw) or ((size<len(raw))!=(settings.kind in {"lowend","vocal"})):
+            raise ValueError("size")
+        return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
 
     @api.post("/coach-input")
     def coach_input(item: mix_coach.Question) -> bool:

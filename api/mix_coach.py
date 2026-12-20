@@ -8,6 +8,7 @@ from typing import Literal
 import numpy as np
 import soundfile as sf
 from pydantic import Field
+from coach.studio_review import compatible
 from coach.audio import Report, analyze, inspect_audio
 from coach.mono_check import mono_measurement, weakest_mono
 from .classroom import Model
@@ -90,7 +91,7 @@ def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[Co
     blocks = [r.samples[round(lo*r.rate):round(hi*r.rate)] for r in reports]
     gain = .9 / max(.9, *(float(np.abs(x).max()) for x in blocks))
     clips = []
-    for label, block, report in zip("AB", blocks, reports):
+    for label, block, report in zip("ABC"[:len(reports)], blocks, reports, strict=True):
         versions = [(label+" · Gốc", block)]
         if mono:
             versions.append((label+" · Mono", np.repeat(block.mean(axis=1, keepdims=True), 2, axis=1)))
@@ -128,6 +129,19 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
     end = start+length
     if any(abs(x.source_start-start)>1e-5 or abs(len(x.samples)/x.rate-length)>1e-5 for x in reports):
         return clarify("Cửa sổ lệch mẫu.", "Xuất cùng sample rate và cùng mốc bắt đầu.")
+    if b:
+        other=reports[1]
+        if r.rate==other.rate:
+            valid=compatible(r.samples,other.samples)
+        else:
+            from scipy.signal import resample_poly
+            from math import gcd
+            g=gcd(r.rate,other.rate)
+            if max(r.rate,other.rate)//g>2048:
+                return clarify("Tỷ lệ lấy mẫu không phù hợp.","Xuất lại A và B cùng sample rate.")
+            valid=compatible(r.samples,resample_poly(other.samples,r.rate//g,other.rate//g,axis=0))
+        if not valid:
+            return clarify("Không xác nhận được cùng nội dung tại mốc A.","Kiểm tra độ trễ, khoảng lặng đầu và bản xuất. Thay đổi lớn cũng có thể làm đối chiếu thất bại.")
     if not r.peak:
         result = clarify("Đoạn A im lặng.", "Kiểm tra mute và đường từ Insert đến Master rồi xuất lại.")
         result.lesson_id = "signal_flow"

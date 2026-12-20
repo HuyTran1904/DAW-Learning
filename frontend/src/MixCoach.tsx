@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
 import type { Advice, Analysis } from "./models";
+import { StudioReview } from "./StudioReview";
 import "./mix.css";
 
 export function MixCoach({
@@ -207,6 +208,7 @@ export function MixCoach({
           <CoachMemory prefs={prefs} change={setPrefs} forget={forget} />
         </>
       )}
+      {!ear && <StudioReview key={genre} genre={genre} stop={stop} />}
       <form
         onSubmit={(e) => {
           e.preventDefault();

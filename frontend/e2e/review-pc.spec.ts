@@ -1,0 +1,28 @@
+import {expect} from "@playwright/test"
+import {test} from "./server"
+import {fixture} from "./coach-flow"
+test("multi bar MIDI and stem review",{tag:"@pc"},async({page,server})=>{
+ await page.goto(server.url+"/studio/analyze")
+ const coach=page.locator(".mixCoach")
+ const click=(s:string)=>coach.getByText(s,{exact:true}).click()
+ await coach.getByText(/Nộp bài · MIDI/).click()
+ const bytes=Buffer.from("4d546864000000060000000101e04d54726b00000015189024530c8024008e749024530c80240000ff2f00","hex")
+ await coach.getByLabel("Bài MIDI").setInputFiles({name:"two-bars.mid",mimeType:"audio/midi",buffer:bytes})
+ await click("Kiểm tra bài")
+ await expect(coach.locator(".coachRows")).toContainText("Ô 2")
+ await expect(coach.locator(".coachRows")).toContainText("25.00 ms")
+ await coach.locator(".coachRows button").first().click()
+ await click("Kick và bass")
+ await coach.getByLabel("Stem kick").setInputFiles(fixture(false))
+ await coach.getByLabel("Stem bass").setInputFiles(fixture(true))
+ await coach.getByLabel("Hai stem cùng mốc xuất").check()
+ await click("Kiểm tra bài")
+ await click("Ghép")
+ await expect(coach).toContainText("Đang nghe Ghép")
+ await click("Dừng nghe")
+ await coach.screenshot({path:"../.local-grading/road33/"+process.env.PC_STAGE+"stem.png"})
+ await click("Verse và hook")
+ await coach.getByLabel("Bản phối WAV").setInputFiles(fixture(true))
+ await click("Kiểm tra bài")
+ await expect(coach).toContainText("Hook trừ verse")
+})

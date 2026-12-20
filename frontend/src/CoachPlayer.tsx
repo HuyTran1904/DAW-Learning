@@ -80,7 +80,7 @@ export function CoachPlayer({
   function listen(i: number) {
     const previous = player.current;
     const cursor = previous?.ended ? 0 : (previous?.currentTime ?? position);
-    previous?.pause();
+    window.dispatchEvent(new Event("stopcoach"));
     stop?.();
     const audio = new Audio("data:audio/wav;base64," + clips[i].wav);
     player.current = audio;

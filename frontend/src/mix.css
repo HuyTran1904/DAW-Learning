@@ -139,3 +139,8 @@ main .mixCoach label input[type="checkbox"] {
 .mixCoach .coachPlayer label:has(input[type="checkbox"]) {
   margin: 4px 0;
 }
+
+.coachRows{display:grid;gap:6px;max-height:250px;overflow:auto;padding:8px}
+.mixCoach .reviewForm input[type=number]{display:block;width:108px}
+.mixCoach .reviewForm select{display:block}
+.mixCoach .reviewForm .tools{align-items:flex-end}
