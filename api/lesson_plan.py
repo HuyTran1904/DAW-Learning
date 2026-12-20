@@ -50,7 +50,11 @@ def build_lesson(provider: LessonProvider, q: Question, result: Advice, rows: li
     first=order[0]
     ex=first["exercise"]
     result.summary=ex["question"] if len(order)==1 else "So sánh "+" và ".join(r["title"] for r in order)
-    result.explanation=" ".join(r["title"]+" · "+r[plan["explain"]] for r in order)
+    # A follow-up explicitly selecting another depth takes precedence over model preference.
+    depth=plan["explain"]
+    if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
+        depth={"new":"beginner","deep":"technical"}.get(q.level,depth)
+    result.explanation=" ".join(r["title"]+" · "+r[depth] for r in order)
     result.next_action=" ".join(r["exercise"]["condition"] for r in order)
     result.verify=" ".join(r["exercise"]["check"] for r in order)
     result.practice=("Lỗi dễ gặp · "+ex["pitfall"]+" " if plan["practice"]=="avoid" else "")+ex["check"]

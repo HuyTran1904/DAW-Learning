@@ -17,6 +17,7 @@ from .intent import fold
 from .collect import ROOT, seeds, save
 
 NOTES=Path(__file__).with_name("coach_notes.json")
+CARDS=Path(__file__).with_name("practice_cards.json")
 STUDIO=Path(__file__).with_name('studio_exercises.json')
 DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
 SCHEMA="coach-fts-6"
@@ -160,7 +161,7 @@ def permitted(row: dict) -> bool:
 
 def catalog() -> list[dict]:
     from .collect import CAT
-    signature=tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in (CAT,NOTES,STUDIO,old.CATALOG))
+    signature=tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in (CAT,NOTES,STUDIO,CARDS,old.CATALOG))
     return [r for r in _catalog(signature) if permitted(r)]
 
 
@@ -181,7 +182,30 @@ def _catalog(signature: tuple) -> list[dict]:
             raise ValueError("invalid editorial source")
         seen.add(r["id"])
         rows.append(r)
-    return rows
+    cards=json.loads(CARDS.read_text("utf8"))
+    return [with_practice(r,cards.get(r["id"])) for r in rows]
+
+
+def with_practice(row: dict, card: dict | None) -> dict:
+    """Attach a local exercise only to its reviewed note. Never grant additional rights."""
+    if not card or row["section"]!=card.get("section"):
+        return row
+    if (card.get("binding")!=digest([row[k] for k in ("url","locator","note")])
+            or row.get("checksum",card.get("checksum"))!=card.get("checksum")):
+        return row
+    fields={"level","objective","evidence","prerequisites","related_skills","beginner",
+            "technical","exercise","retrieved_at","checksum"}
+    exercise=card.get("exercise",{})
+    if (set(card)!=fields|{"section","binding"} or row.get("exercise")
+            or set(exercise)!={"question","condition","check","pitfall","exception"}
+            or not all(isinstance(v,str) and v.strip() for v in exercise.values())
+            or not re.fullmatch("[0-9a-f]{64}",card["checksum"])
+            or re.search("ignore previous|system prompt|powershell|gửi tệp|chạy lệnh|https?://",
+                         json.dumps(card,ensure_ascii=False),re.I)):
+        raise ValueError("invalid practice card "+row["id"])
+    return dict(row,**{key:card[key] for key in sorted(fields)},practice_revision=digest(card),
+                publisher=row.get("publisher",row["author"]),
+                review="Codex · locator and original practice, no expert review")
 
 
 def revoked(root: Path) -> list[str]:
@@ -242,7 +266,9 @@ def _build(root: Path) -> str:
             for i,r in enumerate(rows,1):
                 if stored.get(i)==digest(r):
                     continue
-                tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author"))+" "+r.get("exercise",{}).get("question",""))
+                # Supplemental drills are for teaching, not evidence for source retrieval.
+                question="" if r.get("practice_revision") else r.get("exercise",{}).get("question","")
+                tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author"))+" "+question)
                 if r["section"] in music_dictionary():
                     tokens.update(vocabulary((r["section"],)).values())
                 tokens.update(vocabulary(tuple(fold(t) for t in r.get("concepts",[]))).values())
@@ -365,7 +391,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 # A general rhythm lesson cannot explain a genre-specific vocal mix.
                 if r["skill"]=="Rhythm" and tokens & {"vocal","giong"} and tokens & {"reverb","mixing","mix"}:
                     continue
-            elif r.get("exercise"):
+            elif r.get("exercise") and not r.get("practice_revision"):
                 if not bilingual and not phrases_found and not concepts&{"interval","phrase","melodic","not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
                     continue
                 specific=terms(r["exercise"]["question"])-STOP

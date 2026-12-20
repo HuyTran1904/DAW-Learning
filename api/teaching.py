@@ -60,7 +60,7 @@ def resolve(q: Question) -> Question:
     act=followup(q)
     if not act:
         return q
-    changes={"level":"new"} if act=="simplify" else {}
+    changes={"level":"new"} if act=="simplify" else {"level":"deep"} if act=="reason" else {}
     if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
         a,b=q.marker
         metric="LUFS" if q.previous=="level" else q.previous

@@ -35,13 +35,32 @@ def passage(row: dict) -> str:
     return " ".join(row["exercise"][k] for k in ("question","condition","check"))
 
 
+def teaching_fields_present(row: dict) -> bool:
+    """Check minimum editorial fields. This does not certify instructional quality."""
+    exercise=row.get("exercise")
+    text_fields=("id","section","title","note","objective","beginner","technical","level",
+                 "author","publisher","url","locator","retrieved_at","review","evidence")
+    return (kb.permitted(row) and isinstance(exercise,dict)
+            and all(isinstance(row.get(k),str) and row[k].strip() for k in text_fields)
+            and row["beginner"].strip()!=row["technical"].strip()
+            and isinstance(row.get("prerequisites"),list)
+            and isinstance(row.get("related_skills"),list) and bool(row["related_skills"])
+            and "genres" in row and bool(re.fullmatch("[0-9a-f]{64}",row.get("checksum","")))
+            and all(isinstance(exercise.get(k),str) and exercise[k].strip()
+                    for k in ("question","condition","check","pitfall","exception")))
+
+
 def audit(rows: list[dict]) -> dict:
     eligible=[r for r in rows if kb.permitted(r)]
     urls=Counter(canonical(r["url"]) for r in eligible)
+    lessons=[r for r in eligible if teaching_fields_present(r)]
+    locators={(canonical(r["url"]),r["locator"].strip().casefold()) for r in lessons}
     return dict(eligible=len(eligible),urls=len(urls),shared_urls={u:n for u,n in urls.items() if n>1},
         locators=sum(bool(r.get("locator")) for r in eligible),
         hosts=Counter(urlsplit(r["url"]).hostname for r in eligible),
         exercises=sum(bool(r.get("exercise")) for r in eligible),
+        teaching_fields=len(lessons),lesson_urls=len({canonical(r["url"]) for r in lessons}),
+        lesson_locators=len(locators),lesson_publishers=Counter(r["publisher"] for r in lessons),
         denied_embedding=sum(not can_embed(r) for r in eligible),
         coverage=Counter(" / ".join([r["skill"],str(r["genres"]),r.get("level","?"),r["language"],
                         r.get("evidence","?")]) for r in eligible))

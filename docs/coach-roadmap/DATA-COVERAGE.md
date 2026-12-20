@@ -22,3 +22,11 @@ Trong 110 bài có cấu trúc thực hành, 51 từ giáo trình [University of
 Collector kiểm tra 19/19 mục từ [Learning Music](https://learningmusic.ableton.com/), đối chiếu từng bài và thêm 19 URL khác nhau. Các báo cáo lưu ở ableton/collection.json. Phân bổ gồm 5 bài tiết tấu, 5 lý thuyết, 4 giai điệu, 2 thể loại, 2 luyện tai và 1 thiết kế âm thanh. Không lưu bản ghi âm hay chép mẫu nốt của tác phẩm. Thử [backbeat](https://learningmusic.ableton.com/make-beats/backbeats.html), [thang ngũ cung](https://learningmusic.ableton.com/advanced-topics/pentatonic.html) hoặc [chia quãng tám](https://learningmusic.ableton.com/advanced-topics/19-tone.html). Các ví dụ thao tác trong FL do dự án biên soạn.
 
 Mốc 150 bản ghi gồm cả ghi chú ngắn. Mốc 150 bài có cấu trúc vẫn thiếu 40. Chưa có kiểm định chuyên môn và chưa xác nhận đủ từng trường theo toàn bộ schema cho các bài cũ.
+
+## Mốc 150 bài thực hành · 20/12/2026
+
+Sau 9ac2938, kiểm tra lại bằng python -m tools.coach_kb audit và validate. Trong 172 bản ghi, có 159 bài với trường giảng dạy và bài tập, 156 URL và 159 cặp URL–định vị khác nhau cho nhóm bài này. Ba trang chung nói về các thao tác khác nhau. Còn 13 bản ghi tra cứu chưa đủ trường bài tập. Chỉ 59 bài cho phép tạo embedding riêng.
+
+- 49 ghi chú cũ được bổ sung trong coach/practice_cards.json. Kiểm tra URL, định vị và nội dung ghi chú trước khi nối bài. Giữ nguyên quyền. 32 nguồn có dấu kiểm tra từ lần thu trước. Trong 18 nguồn được thử lại ở study/collection.json, 17 nguồn khớp định vị. Chưa đưa Utility vào nhóm nâng cấp.
+- Bổ sung hai mức giải thích, mục tiêu, kỹ năng và 51 bài tự luyện khác ví dụ ban đầu trong coach/coach_notes.json. Review ở mức biên tập, chưa có giáo viên xác nhận.
+- Nhóm theo tên nhà xuất bản trong metadata gồm Image-Line 64, University of Puget Sound 54, Ableton 22, MDN 9, SciPy 3, librosa 3, NumPy 2 và Audacity 2. Cần kiểm chứng tính độc lập của các đơn vị. Thiếu tối thiểu 341 bài và 7 đơn vị cho mục tiêu 500/15. Số trường hiện diện không phản ánh độ đúng về nhạc lý.

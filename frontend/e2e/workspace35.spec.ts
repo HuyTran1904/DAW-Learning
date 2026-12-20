@@ -78,3 +78,39 @@ test(
     expect(errors).toEqual([]);
   },
 );
+
+test(
+  "PC Coach explains why, simplifies and schedules the same theory topic",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const article = coach.locator("article");
+    const click = (s: string) => coach.getByText(s, { exact: true }).click();
+    await coach.getByLabel("Câu hỏi cho Coach").fill("gam trưởng");
+    await click("Hỏi Coach");
+    await expect(article).toContainText("hai bước ngắn");
+    await click("Tại sao lại như vậy?");
+    await click("Hỏi Coach");
+    await expect(article).toContainText("2, 2, 1, 2, 2, 2, 1");
+    await article.screenshot({ path: info.outputPath("theory.png") });
+    await click("Giải thích đơn giản hơn");
+    await click("Hỏi Coach");
+    await expect(article).toContainText("hai bước ngắn");
+    await click("Ngày mai em nên học gì?");
+    await click("Hỏi Coach");
+    await expect(article).toContainText("Ôn ngày mai");
+    await expect(article.locator("h3")).toHaveText(
+      "Ôn ngày mai · Làm sao dựng âm giai trưởng?",
+    );
+    await click("Bài tập và lịch ôn");
+    await expect(article).toContainText("Tự dựng gam từ Sol");
+    await click("Hẹn ôn ngày mai");
+    await coach.getByText(/Ghi nhớ trên máy ·/).click();
+    await expect(coach.getByLabel("Bài ôn và ngày hẹn")).toHaveValue(
+      /Tự dựng gam từ Sol/,
+    );
+    await expect(article.locator("a[href*='TheMajorScale']")).toHaveCount(1);
+  },
+);

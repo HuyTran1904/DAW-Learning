@@ -15,6 +15,6 @@ Chưa nghiệm thu đủ 500 mục, bộ đánh giá khóa và hai người nghe
 
 ## Trạng thái 3.5
 
-Nhánh feature/daw-learning-3-3-teacher-pc. Mốc trước lát gần nhất 1023b11. Xem git status, git diff và phần cuối STATUS.md. Hai prompt docs/UPGRADE.md và docs/DAW-Learning-3.0.1-3.3-Codex-AI-Coach-PC.md nằm ngoài commit. Mọi log mới ở .local-grading/road35/. Chạy PowerShell tại root với .venv/Scripts/python và npm.cmd --prefix frontend, đặt DAW_LIBRARY, DAW_KB và PC_STAGE riêng cho từng lượt. Không thay đổi dữ liệu thật.
+Nhánh feature/daw-learning-3-3-teacher-pc. Mốc trước lát gần nhất 9ac2938. Xem git status, git diff và phần cuối STATUS.md. Hai prompt docs/UPGRADE.md và docs/DAW-Learning-3.0.1-3.3-Codex-AI-Coach-PC.md nằm ngoài commit. Mọi log mới ở .local-grading/road35/. Chạy PowerShell tại root với .venv/Scripts/python và npm.cmd --prefix frontend, đặt DAW_LIBRARY, DAW_KB và PC_STAGE riêng cho từng lượt. Không thay đổi dữ liệu thật.
 
-P2 · nâng cấp ghi chú cũ thành bài luyện có điều kiện và phép tự kiểm, giữ nguyên quyền cũ. Vẫn thiếu dữ liệu và điểm held. Chạy lại đánh giá và ứng dụng.
+sectionRed 4 lỗi gồm tham chiếu nhầm mục khi hai mục chung ID, fftSize và đáp ứng xung. Test mới tests/test_recall_sections35.py nằm ngoài commit này, tiếp tục sửa P3/P5 và kiểm tra lại.

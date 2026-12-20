@@ -34,3 +34,9 @@ Ollama là tùy chọn. Lượt có nhãn AI cục bộ chỉ dùng model để 
 ## Trợ giảng PC thử nghiệm
 
 Lịch ôn dùng ngày gần nhất người học tự chọn, hẹn sau một ngày nếu muốn tập lại, ba ngày nếu tự kiểm tra được. Chỉ gọi một khó khăn lặp lại khi có từ hai lần tự báo cần tập lại. Cần tự đối chiếu bằng đoạn khác. Không suy ra mastery. Xem [kiến trúc](ARCHITECTURE.md) để biết dữ liệu nào nằm trong hồ sơ. Chưa nối bài nộp thật qua nhiều ngày, đo tiến bộ theo mục tiêu dài hạn hoặc lập lộ trình tiên quyết đầy đủ.
+
+## Học bằng câu hỏi tiếp theo
+
+Hỏi “gam trưởng”, chọn “Tại sao lại như vậy?” rồi bấm Hỏi Coach để xem khoảng cách theo bán âm. Chọn “Giải thích đơn giản hơn” để trở lại ví dụ phím trắng. Mở Bài tập và lịch ôn để thử dựng gam từ Sol. Hẹn ôn sẽ điền bài luyện vào phần ghi nhớ. Muốn lưu qua lần mở sau, đặt hồ sơ và dự án từ đầu buổi rồi lưu thủ công.
+
+Với 59 bài có quyền riêng, khi bật Ollama, mô hình có thể chọn nguồn và trình tự hướng dẫn trong giới hạn nội dung biên soạn. Các bài bổ sung giữ nguyên quyền sử dụng. Không chuyển ghi chú hạn chế quyền thành đầu vào mới cho mô hình.

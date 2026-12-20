@@ -1062,7 +1062,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đọc số chỉ nhịp 3/4 thế nào?",
-      "condition": "Trong một ô 3/4",
+      "condition": "Tự viết hai ô 3/4. Gõ liên tiếp và thu lại, đánh dấu lần nhấn thứ nhất và thứ tư.",
       "check": "Phách mạnh trở lại sau ba lần gõ.",
       "pitfall": "Đừng hiểu số dưới là tốc độ.",
       "exception": "6/8 thường được cảm nhận thành hai nhóm ba."
@@ -1077,7 +1077,16 @@
       "3/4",
       "4/4",
       "ô nhịp"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt đen"
+    ],
+    "related_skills": [
+      "Phân nhóm phách"
+    ],
+    "objective": "Đếm ba phách đen mỗi ô",
+    "beginner": "Mỗi ô có ba bước đếm đều. Nhấn nhẹ vào bước một để biết lúc bắt đầu lại.",
+    "technical": "Trong 3/4, tử số cho biết ba đơn vị mỗi ô, mẫu số 4 chỉ đơn vị nốt đen. Tốc độ do tempo quyết định."
   },
   {
     "id": "mt-durationalsymbols",
@@ -1114,7 +1123,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đổi trường độ có làm đổi BPM?",
-      "condition": "Giữ metronome ở cùng tốc độ",
+      "condition": "Viết hai ô cùng độ dài, một ô dùng nốt trắng và một ô dùng nốt đen. Đếm lần phát âm ở mỗi ô.",
       "check": "Hai phương án kết thúc cùng lúc, số lần đánh khác nhau.",
       "pitfall": "Đừng rút ngắn ô nhịp.",
       "exception": "Âm tắt nhanh có thể che độ dài ghi trên giấy."
@@ -1128,7 +1137,16 @@
       "móc đơn",
       "móc kép",
       "ký hiệu độ dài"
-    ]
+    ],
+    "prerequisites": [
+      "Phách"
+    ],
+    "related_skills": [
+      "Trường độ"
+    ],
+    "objective": "Chia nhỏ thời gian giữ nốt",
+    "beginner": "Chơi nhiều nốt hơn trong cùng một khoảng không bắt buộc phải tăng tốc độ đếm.",
+    "technical": "Nếu đơn vị phách là nốt đen thì nốt trắng chiếm hai phách. Hai nốt đen liên tiếp lấp đúng khoảng đó nhưng có hai lần khởi âm."
   },
   {
     "id": "mt-dotsandties",
@@ -1165,7 +1183,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Dấu chấm dôi và nối khác gì?",
-      "condition": "Dùng tiếng đàn ngân",
+      "condition": "Ghi hai cách kéo dài một nốt tới ba móc đơn. Nghe lại chậm, kiểm tra không có lần đánh thứ hai.",
       "check": "Cả hai dài ba móc đơn, chỉ có một lần phát âm.",
       "pitfall": "Đừng đánh lại nốt sau dấu nối.",
       "exception": "Dấu luyến qua hai cao độ có ý nghĩa khác."
@@ -1178,7 +1196,16 @@
       "nối nốt",
       "dotted note",
       "tied notes"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt móc đơn"
+    ],
+    "related_skills": [
+      "Ký âm"
+    ],
+    "objective": "Giữ âm qua ranh giới phách",
+    "beginner": "Chấm dôi thêm nửa độ dài nốt. Dấu nối cho phép kéo dài cùng một tiếng qua nốt sau.",
+    "technical": "Một nốt đen chấm dôi bằng ba móc đơn. Dấu nối cộng trường độ các nốt cùng cao độ và có thể đi qua vạch nhịp."
   },
   {
     "id": "mt-meter",
@@ -1215,7 +1242,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Phân biệt 3/4 và 6/8 bằng tai?",
-      "condition": "Với sáu móc đơn đều",
+      "condition": "Lập hai mẫu sáu tiếng gõ. Nhấn các tiếng 1, 3, 5 ở mẫu A và 1, 4 ở mẫu B rồi đảo thứ tự nghe.",
       "check": "Đếm được ba nhóm đôi rồi hai nhóm ba.",
       "pitfall": "Đừng thay tốc độ giữa hai lượt.",
       "exception": "Đảo phách có thể làm mờ trọng âm."
@@ -1231,7 +1258,16 @@
       "nhịp đơn",
       "6/8 và 3/4",
       "3/4 và 6/8"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt móc đơn"
+    ],
+    "related_skills": [
+      "Nhịp kép"
+    ],
+    "objective": "Nghe cách nhóm sáu nốt",
+    "beginner": "Sáu tiếng đều có thể thành ba cặp hoặc hai nhóm ba. Chú ý lúc muốn gõ chân.",
+    "technical": "3/4 thường có ba phách đen chia đôi. 6/8 thường có hai phách đen chấm dôi chia ba."
   },
   {
     "id": "mt-tuplets",
@@ -1268,7 +1304,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Chia ba đều một phách thế nào?",
-      "condition": "Dùng lưới một phách đen",
+      "condition": "Gõ xen kẽ một phách chia đôi và một phách chia ba. Kiểm tra tiếng đầu mỗi nhóm có gặp click không.",
       "check": "Ba khoảng cách bằng nhau tới cú cuối.",
       "pitfall": "Đừng lấy ba vị trí đầu của lưới bốn.",
       "exception": "Swing không nhất thiết theo đúng tỉ lệ chia ba."
@@ -1284,7 +1320,16 @@
       "ba nốt trong một phách",
       "chia phách",
       "ba nốt mỗi phách"
-    ]
+    ],
+    "prerequisites": [
+      "Đếm đều"
+    ],
+    "related_skills": [
+      "Chia phách"
+    ],
+    "objective": "Gõ ba phần bằng nhau trong một phách",
+    "beginner": "Đọc ba âm tiết đều nhau sao cho đến phách sau vừa kịp bắt đầu nhóm mới.",
+    "technical": "Bộ ba móc đơn chiếm thời gian của hai móc đơn thông thường. Ba điểm vào lần lượt ở đầu, một phần ba và hai phần ba phách đen."
   },
   {
     "id": "mt-commonrhythmicnotationerrors",
@@ -1321,7 +1366,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Vì sao bản chép tiết tấu khó đọc?",
-      "condition": "Với tiết tấu kéo qua giữa ô 4/4",
+      "condition": "Chép một câu đảo phách theo hai cách rồi nhờ metronome kiểm tra đầu ô kế tiếp có còn trùng nhau.",
       "check": "Tìm được phách nhanh hơn mà âm thanh vẫn như cũ.",
       "pitfall": "Tránh thêm một lần đánh.",
       "exception": "Cách nhóm phụ thuộc loại nhịp."
@@ -1331,7 +1376,16 @@
       "chép nhịp",
       "ghi tiết tấu",
       "vạch nhịp"
-    ]
+    ],
+    "prerequisites": [
+      "Dấu nối"
+    ],
+    "related_skills": [
+      "Đọc tiết tấu"
+    ],
+    "objective": "Làm rõ ranh giới phách khi chép nhạc",
+    "beginner": "Bản nhạc dễ đọc hơn khi mắt tìm được chỗ đếm tiếp dù tai vẫn nghe một tiếng dài.",
+    "technical": "Dùng dấu nối cùng cao độ tại ranh giới nhóm phách có thể bộc lộ cấu trúc nhịp mà vẫn giữ nguyên điểm khởi âm."
   },
   {
     "id": "mt-themajorscale",
@@ -1368,7 +1422,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Làm sao dựng âm giai trưởng?",
-      "condition": "Trên bàn phím từ Đô",
+      "condition": "Tự dựng gam từ Sol. Đếm các bước trên phím đàn rồi kiểm tra bước cuối lên Sol có đúng nửa cung.",
       "check": "Nghe lại được Đô trên, không cần phím đen ở ví dụ này.",
       "pitfall": "Đừng bỏ nửa cung Mi đến Fa.",
       "exception": "Đổi nốt xuất phát có thể cần phím đen."
@@ -1380,7 +1434,16 @@
       "nửa cung",
       "thang âm trưởng",
       "major scale"
-    ]
+    ],
+    "prerequisites": [
+      "Nửa cung"
+    ],
+    "related_skills": [
+      "Giọng trưởng"
+    ],
+    "objective": "Dựng gam trưởng từ một nốt bất kỳ",
+    "beginner": "Hãy nhớ vị trí hai bước ngắn trong thang đi lên. Từ Đô, đó là Mi sang Fa và Si sang Đô.",
+    "technical": "Gam trưởng có các khoảng liên tiếp 2, 2, 1, 2, 2, 2, 1 bán âm. Hai nửa cung nằm giữa bậc 3–4 và 7–8."
   },
   {
     "id": "mt-minorscales",
@@ -1417,7 +1480,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Thứ tự nhiên và thứ hòa thanh khác nhau đâu?",
-      "condition": "Bắt đầu từ La thứ",
+      "condition": "Đàn hai lượt La thứ lên và xuống. Hát riêng ba nốt cuối khi đi lên và chỉ nốt đã thay đổi.",
       "check": "Nghe bước cuối thu hẹp còn nửa cung.",
       "pitfall": "Đừng nâng cả Fa khi chỉ thử thứ hòa thanh.",
       "exception": "Giai điệu có thể dùng cả hai dạng."
@@ -1430,7 +1493,16 @@
       "La thứ",
       "Sol thăng",
       "thứ giai điệu"
-    ]
+    ],
+    "prerequisites": [
+      "Gam trưởng"
+    ],
+    "related_skills": [
+      "Âm dẫn"
+    ],
+    "objective": "Phân biệt thứ tự nhiên và thứ hòa thanh",
+    "beginner": "Khi nâng nốt ngay trước La, bước cuối trở nên gần hơn nên dễ nghe hướng về La.",
+    "technical": "Thứ hòa thanh nâng bậc 7 của thứ tự nhiên nửa cung. Trong La thứ, Sol thăng là âm dẫn và tạo quãng hai tăng từ Fa."
   },
   {
     "id": "mt-intervalsintroduction",
@@ -1467,7 +1539,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nhận biết quãng bằng tai thế nào?",
-      "condition": "Chọn Đô làm gốc",
+      "condition": "Thử nghe Fa–La và Fa–La giáng, hát nốt trên trước khi nhìn phím rồi kiểm tra lại.",
       "check": "Phân biệt được hai quãng ba có độ rộng khác nhau.",
       "pitfall": "Đếm cả tên nốt đầu khi gọi số quãng.",
       "exception": "Đồng âm khác tên có thể đổi cách ghi."
@@ -1480,7 +1552,16 @@
       "quãng sáu",
       "quãng tám",
       "độ rộng quãng"
-    ]
+    ],
+    "prerequisites": [
+      "Cao độ"
+    ],
+    "related_skills": [
+      "Hát quãng"
+    ],
+    "objective": "Phân biệt quãng ba trưởng và thứ",
+    "beginner": "Giữ nốt dưới rồi hát nốt trên. Nốt trên thấp đi một phím liền kề làm khoảng nghe hẹp hơn.",
+    "technical": "Cả Đô–Mi và Đô–Mi giáng đều bao ba tên nốt. Số bán âm tương ứng là bốn và ba, quyết định tính chất trưởng hoặc thứ."
   },
   {
     "id": "mt-inversionofintervals",
@@ -1517,7 +1598,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đảo một quãng là gì?",
-      "condition": "Với Đô dưới Mi",
+      "condition": "Đảo Rê–Fa bằng cách đưa Rê lên cao. Đếm tên nốt và nghe quãng trước và sau khi đảo.",
       "check": "Nghe Mi đến Đô thành quãng sáu thứ.",
       "pitfall": "Không dịch cả hai nốt.",
       "exception": "Đảo quãng và đảo hợp âm là hai thao tác riêng."
@@ -1531,7 +1612,16 @@
       "bù quãng",
       "lật lại",
       "đảo chiều quãng"
-    ]
+    ],
+    "prerequisites": [
+      "Tên quãng"
+    ],
+    "related_skills": [
+      "Chuyển bè"
+    ],
+    "objective": "Đảo quãng trong một quãng tám",
+    "beginner": "Đưa nốt thấp lên trên nốt kia đúng một quãng tám để nghe khoảng còn lại.",
+    "technical": "Với quãng đơn và quãng đảo trong một quãng tám, hai số quãng cộng thành 9. Trưởng đổi thành thứ, quãng đúng vẫn đúng."
   },
   {
     "id": "mt-augmentedanddiminishedintervals",
@@ -1568,7 +1658,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Quãng tăng khác quãng giảm ra sao?",
-      "condition": "Dùng cặp Đô và Sol",
+      "condition": "Viết Fa–Si và Fa–Đô giáng. Đếm tên nốt rồi kiểm tra hai phím trên đàn bình quân.",
       "check": "Độ rộng trùng nhau trên đàn bình quân nhưng tên là năm giảm và bốn tăng.",
       "pitfall": "Đừng suy tên chỉ từ số phím.",
       "exception": "Cách viết phụ thuộc hướng giải quyết."
@@ -1580,7 +1670,16 @@
       "năm giảm",
       "bốn tăng",
       "tritone"
-    ]
+    ],
+    "prerequisites": [
+      "Nửa cung"
+    ],
+    "related_skills": [
+      "Ghi tên nốt"
+    ],
+    "objective": "Phân biệt hai cách viết tritone",
+    "beginner": "Hai cách viết có thể cho cùng phím đàn. Hãy đếm tên nốt trước khi kết luận tên quãng.",
+    "technical": "Đô–Fa thăng là bốn tăng, Đô–Sol giáng là năm giảm. Trong hệ 12 bán âm đều, cả hai cách viết trải sáu bán âm."
   },
   {
     "id": "mt-triadsintroduction",
@@ -1617,7 +1716,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Hợp âm ba gồm những gì?",
-      "condition": "Trên đàn với Đô Mi Sol",
+      "condition": "Đàn Rê–Fa–La rồi nâng Fa nửa cung. Hát nốt giữa trước và sau khi đổi.",
       "check": "Nghe sự thay đổi trưởng sang thứ trong khi âm ngoài giữ nguyên.",
       "pitfall": "Đừng hạ nốt gốc.",
       "exception": "Hợp âm bỏ bậc ba không cho dấu hiệu này."
@@ -1630,7 +1729,16 @@
       "triad",
       "hợp âm trưởng",
       "hợp âm thứ"
-    ]
+    ],
+    "prerequisites": [
+      "Quãng ba"
+    ],
+    "related_skills": [
+      "Hòa âm"
+    ],
+    "objective": "Nhận ra vai trò nốt ba của hợp âm",
+    "beginner": "Giữ hai nốt ngoài và đổi nốt giữa để nghe màu trưởng đổi sang thứ.",
+    "technical": "Xếp từ gốc lên, hợp âm ba trưởng có ba trưởng rồi ba thứ. Hợp âm ba thứ đảo thứ tự hai loại quãng ba đó."
   },
   {
     "id": "mt-leadsheetsymbols",
@@ -1667,7 +1775,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đọc ký hiệu Cm thế nào?",
-      "condition": "Với ký hiệu hợp âm trên giai điệu",
+      "condition": "Ghi F và Fm vào hai ô. Tự chọn ba phím cho mỗi ô, đối chiếu riêng nốt La và La giáng.",
       "check": "Chỉ nốt Mi đổi thành Mi giáng ở thế gần.",
       "pitfall": "Tránh đọc m là trưởng.",
       "exception": "Các bản chép có thể dùng dấu trừ chỉ thứ."
@@ -1679,7 +1787,16 @@
       "Cm",
       "chữ m",
       "chord symbol"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Đọc bản hợp âm"
+    ],
+    "objective": "Đọc gốc và tính chất hợp âm",
+    "beginner": "Chữ đầu cho biết nốt gốc. Chữ m nhỏ sau C báo cần chơi hợp âm thứ.",
+    "technical": "Ký hiệu Cm chỉ Đô–Mi giáng–Sol. Ký hiệu không bắt buộc thứ tự các bè trên hoặc một quãng tám cụ thể."
   },
   {
     "id": "mt-invertedtriads",
@@ -1716,7 +1833,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Thế đảo hợp âm thay đổi bass ra sao?",
-      "condition": "Dùng bộ nốt Đô Mi Sol",
+      "condition": "Giữ bộ nốt Fa–La–Đô. Ghi âm ba lượt với ba nốt bass khác nhau rồi nhận dạng thế đảo khi nghe lại.",
       "check": "Bass đổi nhưng vẫn nghe đủ ba tên nốt.",
       "pitfall": "Đừng gọi mọi nốt thấp nhất là gốc.",
       "exception": "Bass ngoài hợp âm cần thêm ngữ cảnh."
@@ -1729,7 +1846,16 @@
       "đảo thứ hai",
       "slash chord",
       "nốt bass"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Đường bass"
+    ],
+    "objective": "Xác định thế đảo qua nốt thấp nhất",
+    "beginner": "Nghe nốt trầm nhất trước rồi xem đó là nốt nào trong hợp âm.",
+    "technical": "Thế gốc đặt âm gốc ở bass. Đảo một đặt âm ba ở bass, đảo hai đặt âm năm ở bass, bất kể thứ tự các bè trên."
   },
   {
     "id": "mt-simplesuschords",
@@ -1766,7 +1892,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Sus4 tạo cảm giác chờ thế nào?",
-      "condition": "Trên hợp âm Đô",
+      "condition": "Thử Gsus4 về G. Giữ Sol và Rê, hát nốt đi từ Đô về Si rồi kiểm tra trên đàn.",
       "check": "Hát lại được chuyển động Fa xuống Mi.",
       "pitfall": "Đừng giữ sẵn Mi nếu muốn nghe riêng sus4.",
       "exception": "Có thể giữ màu sus mà không giải."
@@ -1779,7 +1905,16 @@
       "Csus4",
       "treo bốn",
       "hợp âm treo"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm trưởng"
+    ],
+    "related_skills": [
+      "Giải quyết bè"
+    ],
+    "objective": "Nghe chuyển động 4 về 3",
+    "beginner": "Ở Csus4, Fa chiếm chỗ Mi. Thử đưa Fa xuống Mi trong khi giữ hai tiếng còn lại.",
+    "technical": "Csus4 gồm C F G. Chuyển F xuống E tạo đường 4–3 trên C. Ký hiệu sus4 tự nó không bắt buộc giải về bậc ba."
   },
   {
     "id": "mt-diatonicchordsinmajor",
@@ -1816,7 +1951,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Hợp âm nào nằm trong Đô trưởng?",
-      "condition": "Chỉ dùng nốt trong thang Đô trưởng",
+      "condition": "Xếp hợp âm ba từ Mi và Fa bằng phím trắng. Hát nốt giữa của mỗi hợp âm và đếm bán âm từ gốc.",
       "check": "Nghe Rê thứ và Sol trưởng.",
       "pitfall": "Đừng lấy cùng một hình ngón cho mọi bậc.",
       "exception": "Hợp âm vay mượn có thể dùng nốt ngoài thang."
@@ -1827,7 +1962,16 @@
       "hợp âm trong gam trưởng",
       "Đô trưởng",
       "hợp âm nội giọng"
-    ]
+    ],
+    "prerequisites": [
+      "Gam trưởng"
+    ],
+    "related_skills": [
+      "Xếp quãng ba"
+    ],
+    "objective": "Dựng hợp âm trong giọng trưởng",
+    "beginner": "Chọn một nốt rồi bỏ cách một nốt hai lần trong cùng gam để có ba tiếng.",
+    "technical": "Hợp âm ba trên bảy bậc gam trưởng lần lượt là trưởng, thứ, thứ, trưởng, trưởng, thứ, giảm."
   },
   {
     "id": "mt-diatonicchordsinminor",
@@ -1864,7 +2008,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Vì sao Mi trưởng có mặt trong La thứ?",
-      "condition": "Trong đoạn kết về La thứ",
+      "condition": "Thu hai cách kết Em–Am và E–Am. Không nhìn phím, xác định lượt nào có âm dẫn cách La nửa cung.",
       "check": "Hát được Sol thăng đi lên La.",
       "pitfall": "Tránh kết luận bài đã đổi giọng.",
       "exception": "Dùng Mi thứ cũng có thể phù hợp với ý đồ."
@@ -1875,7 +2019,16 @@
       "Mi trưởng",
       "La thứ",
       "át trưởng"
-    ]
+    ],
+    "prerequisites": [
+      "Thứ hòa thanh"
+    ],
+    "related_skills": [
+      "Hợp âm át"
+    ],
+    "objective": "Nghe bậc năm trưởng trong giọng thứ",
+    "beginner": "Ở La thứ, đổi Sol thành Sol thăng làm nốt này tiến về La bằng một bước rất gần.",
+    "technical": "Trong La thứ tự nhiên, v là Em. Nâng bậc 7 tạo hợp âm át E trưởng có âm ba G thăng hướng lên A."
   },
   {
     "id": "mt-cadences",
@@ -1912,7 +2065,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nghe kết câu mở và khép thế nào?",
-      "condition": "Ở cuối câu Đô trưởng",
+      "condition": "Viết hai câu có cùng mở đầu, một kết ở G và một kết G–C. Hát nốt muốn nghe tiếp sau mỗi lượt.",
       "check": "Mô tả cảm giác dừng ở hai điểm.",
       "pitfall": "Đừng nhận diện chỉ bằng độ dài khoảng lặng.",
       "exception": "Giai điệu có thể làm cảm giác kết yếu hơn."
@@ -1926,7 +2079,16 @@
       "kết lửng",
       "hợp âm V",
       "cadence"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm át"
+    ],
+    "related_skills": [
+      "Câu nhạc"
+    ],
+    "objective": "Phân biệt kết tạm và kết về chủ",
+    "beginner": "Dừng trên Sol rồi thử đi thêm tới Đô. Hãy chú ý lượt nào còn gợi ý hát tiếp.",
+    "technical": "Trong Đô trưởng, kết nửa dừng ở V. Chuyển V–I ở cuối câu có thể tạo kết chính cách, độ khép còn phụ thuộc thế đảo và bè cao."
   },
   {
     "id": "mt-seventhchordsintroduction",
@@ -1963,7 +2125,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Hợp âm bảy khác hợp âm ba ở đâu?",
-      "condition": "Dùng Đô Mi Sol",
+      "condition": "Thử Fmaj7 và F7 trên cùng bass Fa. Tắt ba nốt dưới để kiểm tra riêng Mi và Mi giáng.",
       "check": "Hát riêng được nốt phân biệt Cmaj7 với C7.",
       "pitfall": "Không đổi bass khi so màu.",
       "exception": "Nếu bè khác đã chơi nốt bảy thì hiệu ứng có thể nhỏ."
@@ -1977,7 +2139,16 @@
       "C7",
       "maj7",
       "dominant seventh"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Ký hiệu jazz"
+    ],
+    "objective": "Nghe bậc bảy lớn và nhỏ",
+    "beginner": "Giữ ba nốt nền rồi chỉ thay tiếng thứ tư để nghe hai màu của hợp âm bảy.",
+    "technical": "Trên hợp âm ba C trưởng, B cách gốc 11 bán âm tạo Cmaj7, còn B giáng cách gốc 10 bán âm tạo C7."
   },
   {
     "id": "mt-circleoffifths",
@@ -2014,7 +2185,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Vòng quãng năm nghe ra sao?",
-      "condition": "Trong Đô trưởng",
+      "condition": "Chơi Em–Am–Dm–G rồi hát bè gốc mà không có đàn. Đối chiếu từng bước bằng phím.",
       "check": "Nhận ra chuyển động xuống quãng năm hoặc lên quãng bốn.",
       "pitfall": "Tránh nhầm hướng của bè cao với gốc.",
       "exception": "Có thể đảo thế để bass đi gần hơn."
@@ -2025,7 +2196,16 @@
       "vòng quãng 5",
       "circle of fifths",
       "Am Dm G C"
-    ]
+    ],
+    "prerequisites": [
+      "Tên nốt gốc"
+    ],
+    "related_skills": [
+      "Tiến hành hòa âm"
+    ],
+    "objective": "Theo dõi gốc hợp âm theo quãng năm",
+    "beginner": "Bỏ bớt bè trên và hát mỗi nốt gốc để nghe quy luật của vòng.",
+    "technical": "Trong Am–Dm–G–C, mỗi bước gốc có thể hát xuống một quãng năm đúng hoặc lên một quãng bốn đúng."
   },
   {
     "id": "mt-harmonicrhythm",
@@ -2062,7 +2242,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nhịp hòa âm khác tempo thế nào?",
-      "condition": "Giữ một loop trống cố định",
+      "condition": "Tạo hai bản tám ô cùng BPM, đổi hợp âm mỗi ô hoặc mỗi hai ô. Đánh dấu tất cả điểm đổi trên lưới.",
       "check": "Đếm được số lần đổi khác nhau trên cùng số phách.",
       "pitfall": "Đừng chỉnh BPM.",
       "exception": "Bass có thể di chuyển khi hợp âm vẫn giữ."
@@ -2074,7 +2254,16 @@
       "đổi hợp âm",
       "tốc độ đổi",
       "harmonic rhythm"
-    ]
+    ],
+    "prerequisites": [
+      "Ô nhịp"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Tách tốc độ đổi hợp âm khỏi BPM",
+    "beginner": "Trống có thể giữ nguyên tốc độ trong khi phần đệm đổi hợp âm thưa hơn.",
+    "technical": "Nhịp hòa âm mô tả vị trí và thời lượng các lần đổi hòa âm. Ở 4/4, đổi mỗi hai ô kéo dài một hợp âm qua tám phách đen."
   },
   {
     "id": "mt-shorterprogressionsfromthecircleoffifths",
@@ -2111,7 +2300,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Tập vòng ii V I từ đâu?",
-      "condition": "Trong Đô trưởng",
+      "condition": "Thử Gm–C–F trong Fa trưởng. Chơi riêng các nốt gốc rồi kiểm tra cảm giác kết khi thêm bè.",
       "check": "Nhận ra điểm về Đô khi bỏ tiếng trống.",
       "pitfall": "Đừng coi số La Mã là tên nốt cố định.",
       "exception": "Ở giọng thứ chất hợp âm có thể đổi."
@@ -2122,7 +2311,16 @@
       "2 5 1",
       "Dm G C",
       "tiến trình ngắn"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm trong giọng"
+    ],
+    "related_skills": [
+      "Kết câu"
+    ],
+    "objective": "Nghe ii–V–I trong giọng trưởng",
+    "beginner": "Hát ba nốt bass Rê, Sol, Đô rồi thêm các bè để nghe cách về nhà của câu nhạc.",
+    "technical": "Trong Đô trưởng, ii là Dm, V là G và I là C. Hai bước gốc liên tiếp đi lên quãng bốn nếu xếp theo hướng lên."
   },
   {
     "id": "mt-harmonicfunction",
@@ -2159,7 +2357,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nghe chức năng hòa âm thế nào?",
-      "condition": "Trong câu ngắn ở Đô trưởng",
+      "condition": "Chơi C–Dm–G–C rồi bỏ Dm. Nghe điểm trước G và hát lại đường bass ở cả hai lượt.",
       "check": "Chỉ được vị trí dẫn vào Sol và lúc trở về Đô.",
       "pitfall": "Tránh gắn cảm xúc cố định cho từng hợp âm.",
       "exception": "Một vòng lặp có thể không tạo đích rõ."
@@ -2170,7 +2368,16 @@
       "chủ âm",
       "át âm",
       "dominant tonic"
-    ]
+    ],
+    "prerequisites": [
+      "Bậc âm giai"
+    ],
+    "related_skills": [
+      "Kết câu"
+    ],
+    "objective": "Nhận diện vai trò chuẩn bị hợp âm át",
+    "beginner": "Thêm Fa trước Sol rồi nghe xem hành trình trở về Đô thay đổi thế nào.",
+    "technical": "Trong C–F–G–C theo hòa âm chức năng, I giữ vai trò chủ, IV chuẩn bị át, V dẫn về I."
   },
   {
     "id": "mt-subtonicviiinpopmusic",
@@ -2207,7 +2414,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Dùng bậc bảy hạ trong Pop thế nào?",
-      "condition": "Ở Đô trưởng",
+      "condition": "Thử F–G và D–G trong Sol trưởng. So hai đường bass và xác định cặp có bước lên nguyên cung.",
       "check": "Theo dõi bass đi lên một cung ở phương án đầu.",
       "pitfall": "Đừng thay bằng Si thứ.",
       "exception": "Sự xuất hiện riêng lẻ chưa chứng minh đổi giọng."
@@ -2218,7 +2425,16 @@
       "bậc VII hạ",
       "Bb",
       "Si giáng trưởng"
-    ]
+    ],
+    "prerequisites": [
+      "Bậc bảy"
+    ],
+    "related_skills": [
+      "Hòa âm Pop"
+    ],
+    "objective": "Nghe chuyển động từ bậc bảy hạ lên chủ",
+    "beginner": "Trong Đô trưởng, hạ Si thành Si giáng để thử một đường bass mới trước khi về Đô.",
+    "technical": "Hợp âm ♭VII ở Đô trưởng là Si giáng trưởng. Gốc của nó đi lên nguyên cung về Đô, khác chuyển động gốc của V–I."
   },
   {
     "id": "mt-bestsellerprogression",
@@ -2255,7 +2471,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Tại sao cùng vòng bốn hợp âm lại nghe khác?",
-      "condition": "Khi thử I V vi IV",
+      "condition": "Đặt một câu hát ngắn lên C–G–Am–F rồi thử Am–F–C–G. Ghi lại nốt và hợp âm ở điểm kết câu.",
       "check": "Đánh dấu nốt hát kết câu ở mỗi lượt.",
       "pitfall": "Tránh đổi cả tiết tấu khi so điểm đầu.",
       "exception": "Điểm bắt đầu không quyết định duy nhất âm chủ."
@@ -2266,7 +2482,16 @@
       "C G Am F",
       "Am F C G",
       "vòng bốn hợp âm"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm trong giọng"
+    ],
+    "related_skills": [
+      "Viết hook"
+    ],
+    "objective": "Thay điểm bắt đầu một vòng hòa âm",
+    "beginner": "Cùng một chuỗi hợp âm có thể tạo cảm giác khác khi câu hát bắt đầu ở một chỗ khác.",
+    "technical": "Xoay I–V–vi–IV thành vi–IV–I–V giữ các cặp nối trong vòng. Vị trí phách mạnh và nốt kết câu có thể làm đổi cảm nhận âm chủ."
   },
   {
     "id": "mt-i-vii-vi-vii",
@@ -2303,7 +2528,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Viết bass đi xuống rồi quay lại ra sao?",
-      "condition": "Với vòng La thứ",
+      "condition": "Chơi Em–D–C–D trong Mi thứ. Hát bass khi bỏ tay trái rồi kiểm tra hướng ở bước cuối.",
       "check": "Nghe bước quay lên trước khi lặp.",
       "pitfall": "Không thêm Sol thăng vào hợp âm Sol trưởng.",
       "exception": "Giai điệu có thể gợi trung tâm khác."
@@ -2313,7 +2538,16 @@
       "i VII VI VII",
       "Am G F G",
       "bass đi xuống"
-    ]
+    ],
+    "prerequisites": [
+      "Gam thứ tự nhiên"
+    ],
+    "related_skills": [
+      "Bass"
+    ],
+    "objective": "Hát đường bass đi xuống rồi trở lại",
+    "beginner": "Đường bass đi xuống hai bước rồi quay lên một bước. Hát riêng trước khi thêm hợp âm.",
+    "technical": "Trong La thứ tự nhiên, Am–G–F–G dùng các gốc bậc 1, 7, 6, 7. Không cần nâng Sol khi chơi vòng này."
   },
   {
     "id": "mt-passingtones",
@@ -2350,7 +2584,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nốt lướt nối hai nốt thế nào?",
-      "condition": "Trên nền Đô trưởng",
+      "condition": "Trên hợp âm F, thêm Sol giữa Fa và La. Phát lại khi bỏ Sol rồi kiểm tra hai đầu câu có giữ nguyên.",
       "check": "Nghe nốt giữa đi từng bước cùng hướng.",
       "pitfall": "Đừng mặc định nốt ngoài hợp âm là lỗi.",
       "exception": "Đổi hợp âm ở Rê có thể đổi cách phân tích."
@@ -2362,7 +2596,16 @@
       "lướt qua",
       "passing tone",
       "Đô Rê Mi"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt hợp âm"
+    ],
+    "related_skills": [
+      "Viết giai điệu"
+    ],
+    "objective": "Nối hai nốt hợp âm bằng bước liền",
+    "beginner": "Đường hát đi qua một nốt ở giữa rồi tiếp tục theo cùng hướng.",
+    "technical": "Trên hợp âm C, D trong C–D–E nằm ngoài hợp âm, được tiếp cận và rời đi bằng hai bước liền cùng hướng."
   },
   {
     "id": "mt-neighbortones",
@@ -2399,7 +2642,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nốt thêu khác nốt lướt ở đâu?",
-      "condition": "Giữ hợp âm Đô",
+      "condition": "Hát Sol–La–Sol và Sol–La–Si trên G. Chỉ nốt cuối trước khi nhìn lại phím đàn.",
       "check": "Chỉ câu đầu trở lại đúng nốt xuất phát.",
       "pitfall": "Đừng bỏ qua nốt ngay sau Fa.",
       "exception": "Nếu hòa âm đổi thì vai trò Fa có thể khác."
@@ -2410,7 +2653,16 @@
       "nốt kề",
       "Mi Fa Mi",
       "neighbor tone"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt hợp âm"
+    ],
+    "related_skills": [
+      "Trang trí giai điệu"
+    ],
+    "objective": "Nhận ra chuyển động trở về nốt gốc của nét nhạc",
+    "beginner": "Nốt thêu đi sang nốt bên cạnh rồi quay lại đúng chỗ cũ.",
+    "technical": "Mi–Fa–Mi trên C dùng Fa làm nốt thêu trên. Mi–Fa–Sol tiếp tục đi lên nên Fa đóng vai trò nốt lướt."
   },
   {
     "id": "mt-appoggiatura",
@@ -2447,7 +2699,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Appoggiatura có tác dụng gì?",
-      "condition": "Trên nền Đô trưởng",
+      "condition": "Trên F trưởng, chơi Đô–Sol–La với Sol ở phách nhấn. Nghe lại khi thay Sol bằng La ngay từ đầu.",
       "check": "Nghe Rê tựa vào Mi trước khi ổn định.",
       "pitfall": "Tránh giữ Rê mãi khi đang minh họa cách giải.",
       "exception": "Cần biết nền hòa âm để gọi tên."
@@ -2456,7 +2708,16 @@
     "concepts": [
       "appoggiatura",
       "nốt tựa"
-    ]
+    ],
+    "prerequisites": [
+      "Phách mạnh"
+    ],
+    "related_skills": [
+      "Trang trí giai điệu"
+    ],
+    "objective": "Nghe nốt tựa trước khi giải",
+    "beginner": "Một cú nhảy có thể đưa giọng tới nốt căng rồi hạ cánh bằng một bước ngắn.",
+    "technical": "Trong ví dụ Sol–Rê–Mi trên C, Rê là nốt ngoài hợp âm ở vị trí nhấn, đến bằng bước nhảy và rời theo bước liền ngược hướng."
   },
   {
     "id": "mt-escapetone",
@@ -2493,7 +2754,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Escape tone đi hướng nào?",
-      "condition": "Giữ hợp âm Đô",
+      "condition": "Trên F trưởng, hát La–Si giáng–Fa. Tách bước đầu và bước sau để kiểm tra hướng và độ rộng.",
       "check": "Nhận ra Fa đi vào bằng bước và rời bằng nhảy ngược hướng.",
       "pitfall": "Đừng đảo trình tự bước và nhảy.",
       "exception": "Nếu Fa là nốt hợp âm thì cách gọi đổi."
@@ -2502,7 +2763,16 @@
     "concepts": [
       "nốt thoát",
       "escape tone"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt ngoài hợp âm"
+    ],
+    "related_skills": [
+      "Đường nét giai điệu"
+    ],
+    "objective": "Nghe bước liền rồi nhảy ngược hướng",
+    "beginner": "Hãy theo dõi nốt giữa. Giọng đi tới nó bằng một bước nhỏ rồi nhảy về phía kia.",
+    "technical": "Trong Mi–Fa–Đô trên C, Fa đi lên liền bậc từ Mi rồi nhảy xuống Đô. Cách tiếp cận này đảo thứ tự bước nhảy và bước liền của nốt tựa điển hình."
   },
   {
     "id": "mt-doubleneighbor",
@@ -2539,7 +2809,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Thêu kép quanh giai điệu thế nào?",
-      "condition": "Giữ Mi là nốt đích",
+      "condition": "Trên G trưởng, hát Si–Đô–La–Si. Ghi lại hai nốt nằm hai bên Si và nghe khi bỏ một nốt.",
       "check": "Nghe hai nốt kề ở hai phía rồi về Mi.",
       "pitfall": "Đừng dừng ở Rê khi luyện trở về.",
       "exception": "Có thể đảo thứ tự hai nốt kề."
@@ -2548,7 +2818,16 @@
     "concepts": [
       "thêu kép",
       "double neighbor"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt thêu"
+    ],
+    "related_skills": [
+      "Viết giai điệu"
+    ],
+    "objective": "Nhận biết hai nốt kề quanh một nốt chính",
+    "beginner": "Hát nốt chính, ghé cả hai phía rồi trở về nốt ban đầu.",
+    "technical": "Ở Mi–Fa–Rê–Mi, Fa và Rê là hai nốt kề trên và dưới Mi. Khoảng trực tiếp giữa hai nốt kề là quãng ba."
   },
   {
     "id": "mt-anticipation",
@@ -2585,7 +2864,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Cho nốt hát vào sớm trước hợp âm ra sao?",
-      "condition": "Khi chuyển Sol trưởng về Đô trưởng",
+      "condition": "Thu C–F, hát Fa ngay trước lúc đổi sang F. So với lượt hát đúng lúc đổi và đánh dấu độ sớm.",
       "check": "Nhận ra cao độ tới trước phần đệm.",
       "pitfall": "Tránh dịch cả phần đệm.",
       "exception": "Phải nghe được hai hòa âm để nhận diện."
@@ -2595,7 +2874,16 @@
       "nốt báo trước",
       "anticipation",
       "nốt đến sớm"
-    ]
+    ],
+    "prerequisites": [
+      "Đổi hợp âm"
+    ],
+    "related_skills": [
+      "Nhịp giai điệu"
+    ],
+    "objective": "Nghe giai điệu báo trước hòa âm",
+    "beginner": "Giọng hát có thể chạm nốt của hợp âm mới trước khi đàn đệm đổi theo.",
+    "technical": "Trong G–C, nốt C xuất hiện cuối hòa âm G rồi lặp trên C. Nó thuộc hợp âm đích và đến trước thời điểm đổi hợp âm."
   },
   {
     "id": "mt-pedalpoint",
@@ -2632,7 +2920,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Pedal point tạo độ căng thế nào?",
-      "condition": "Giữ bass Đô",
+      "condition": "Giữ Sol ở bass dưới G–Am–G. Tắt nốt giữ và so cảm giác ở hợp âm giữa.",
       "check": "Nhận ra bass vẫn đứng yên khi bè trên đổi.",
       "pitfall": "Đừng nhầm với đạp pedal vang toàn bộ đàn.",
       "exception": "Có thể đặt âm giữ ở bè cao."
@@ -2648,7 +2936,16 @@
       "neo ở",
       "neo bass",
       "giữ nguyên bass"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt bass"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Giữ một nốt qua nhiều hợp âm",
+    "beginner": "Bè trầm đứng yên trong khi các bè trên thay đổi sẽ tạo một điểm để tai bám vào.",
+    "technical": "Với C giữ ở bass dưới C–Dm–C, nốt C thuộc hai hợp âm ngoài nhưng nằm ngoài hợp âm ba Dm ở giữa."
   },
   {
     "id": "mt-suspension",
@@ -2685,7 +2982,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Treo nốt qua hợp âm mới thế nào?",
-      "condition": "Chuyển Fa trưởng sang Đô trưởng",
+      "condition": "Chơi C–G, giữ Đô ở bè trên qua điểm đổi rồi xuống Si. Hát riêng hai nốt cuối để kiểm tra chiều giải.",
       "check": "Nghe nốt được chuẩn bị, treo và giải xuống.",
       "pitfall": "Đừng phát Fa lần đầu sau khi đã đổi hợp âm.",
       "exception": "Ký hiệu sus không bắt buộc cách dẫn này."
@@ -2695,7 +2992,16 @@
       "giải xuống",
       "nốt treo",
       "suspension"
-    ]
+    ],
+    "prerequisites": [
+      "Dấu nối"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nghe quá trình chuẩn bị, treo và giải xuống",
+    "beginner": "Một nốt của hợp âm cũ ngân sang hợp âm mới, rồi đi xuống để hòa vào phần đệm.",
+    "technical": "Khi F chuyển sang C và bè trên giữ Fa rồi xuống Mi, Fa được chuẩn bị trước và tạo chuyển động treo 4–3 trên bass Đô."
   },
   {
     "id": "mt-retardation",
@@ -2732,7 +3038,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Giải treo đi lên nghe ra sao?",
-      "condition": "Từ Sol trưởng về Đô trưởng",
+      "condition": "Chơi C–F, giữ Mi ở bè trên rồi lên Fa sau khi đổi. So với lượt đưa Mi lên Fa ngay lúc đổi.",
       "check": "Nhận ra nửa cung đi lên sau khi hòa âm đã đổi.",
       "pitfall": "Đừng lẫn với nốt đến trước.",
       "exception": "Nếu Si được giữ như màu maj7 thì cách hiểu có thể khác."
@@ -2742,7 +3048,16 @@
       "giải lên",
       "giải treo lên",
       "retardation"
-    ]
+    ],
+    "prerequisites": [
+      "Nốt treo"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nhận ra nốt giữ lại rồi giải lên",
+    "beginner": "Giữ tiếng cũ thêm một chút sau lúc đổi hợp âm rồi hát lên nốt gần nhất.",
+    "technical": "Trong G–C, Si giữ qua lúc bass về Đô tạo quãng bảy trên Đô rồi giải lên quãng tám. Chiều giải giúp phân biệt với treo giải xuống."
   },
   {
     "id": "mt-motivesection",
@@ -2779,7 +3094,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Làm sao tìm motif của hook?",
-      "condition": "Dùng một câu ba nốt tự viết",
+      "condition": "Viết bốn nốt theo một mẫu ngắn dài. Chuyển cả nhóm lên cùng một quãng rồi thử nhận ra khi đổi tiếng đàn.",
       "check": "Nhận ra nét chung khi không có trống.",
       "pitfall": "Đừng mặc định cả đoạn là một motif.",
       "exception": "Có motif chủ yếu dựa trên tiết tấu."
@@ -2791,7 +3106,16 @@
       "motip",
       "mô típ",
       "nét nhạc lặp"
-    ]
+    ],
+    "prerequisites": [
+      "Tiết tấu"
+    ],
+    "related_skills": [
+      "Viết hook"
+    ],
+    "objective": "Tìm nét nhạc ngắn dễ nhận lại",
+    "beginner": "Một nhóm rất ít nốt vẫn có thể giúp nhận ra bài nếu có dáng đi hoặc nhịp đặc trưng.",
+    "technical": "Motif có thể được nhận diện qua mẫu trường độ và quan hệ cao độ. Chuyển giọng toàn bộ motif vẫn giữ được cấu trúc quãng."
   },
   {
     "id": "mt-melodicalteration",
@@ -2828,7 +3152,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Biến đổi giai điệu mà vẫn nhận ra thế nào?",
-      "condition": "Bắt đầu với Đô Rê Sol",
+      "condition": "Hát một câu đi lên và một câu đi xuống cùng tiết tấu. Vỗ nhịp không hát để kiểm tra phần giữ nguyên.",
       "check": "Nghe hướng chuyển ngược nhưng nhịp câu còn nguyên.",
       "pitfall": "Không thay đồng thời mọi đặc điểm.",
       "exception": "Đây là thử hướng, chưa yêu cầu đảo chính xác mọi quãng."
@@ -2838,7 +3162,16 @@
       "biến đổi giai điệu",
       "đảo hướng",
       "biến tấu tiết tấu"
-    ]
+    ],
+    "prerequisites": [
+      "Motif"
+    ],
+    "related_skills": [
+      "Biến tấu"
+    ],
+    "objective": "Đổi đường nét và giữ mẫu nhịp",
+    "beginner": "Giữ cách hát ngắn dài rồi thử đi xuống ở nơi trước đó đi lên.",
+    "technical": "Đảo hướng đường nét có thể giữ thứ tự trường độ mà thay quan hệ cao độ. Đảo hướng theo bậc không nhất thiết giữ số bán âm."
   },
   {
     "id": "mt-fragmentsection",
@@ -2875,7 +3208,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Phát triển một mảnh motif ra sao?",
-      "condition": "Với câu Đô Mi Rê Sol",
+      "condition": "Ghi một motif năm nốt, lặp riêng ba nốt cuối rồi trở lại toàn bộ. Chỉ điểm nối khi nghe không nhìn lưới.",
       "check": "Hát ra điểm mảnh nhỏ nối vào câu đầy đủ.",
       "pitfall": "Tránh sao chép nguyên câu ở mọi lần.",
       "exception": "Mảnh quá ngắn có thể khó nhận ra."
@@ -2884,7 +3217,16 @@
     "concepts": [
       "mảnh motif",
       "mảnh giai điệu"
-    ]
+    ],
+    "prerequisites": [
+      "Motif"
+    ],
+    "related_skills": [
+      "Phát triển câu"
+    ],
+    "objective": "Dùng một mảnh nhạc thay cả motif",
+    "beginner": "Thử nhắc lại riêng hai nốt đầu thay vì hát lại cả câu.",
+    "technical": "Phân mảnh chọn một phần nhận diện được của ý nhạc để phát triển. Khoảng cách giữa các lần lặp có thể ngắn hơn khi dùng cả motif."
   },
   {
     "id": "mt-phrasesection",
@@ -2921,7 +3263,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đâu là ranh giới câu nhạc?",
-      "condition": "Có giai điệu và phần đệm",
+      "condition": "Hát một đoạn tám ô tự viết, đánh dấu hơi thở rồi nghe riêng hòa âm để xem mốc nào trùng chỗ kết.",
       "check": "So được dấu nghỉ với cảm giác kết.",
       "pitfall": "Đừng cắt chỉ vì đủ bốn ô.",
       "exception": "Một câu có thể nối sang câu kế."
@@ -2931,7 +3273,16 @@
       "ranh giới câu",
       "kết thúc câu",
       "câu nhạc"
-    ]
+    ],
+    "prerequisites": [
+      "Kết câu"
+    ],
+    "related_skills": [
+      "Cấu trúc nhạc"
+    ],
+    "objective": "Tìm điểm kết một câu hát",
+    "beginner": "Chỗ muốn lấy hơi là một dấu hiệu. Nghe tiếp phần đệm để xem ý nhạc đã khép chưa.",
+    "technical": "Ranh giới câu có thể được củng cố bởi kết hòa âm, kéo dài trường độ hoặc ngắt giai điệu. Một dấu lặng đơn lẻ chưa quyết định cấu trúc."
   },
   {
     "id": "mt-subphrase",
@@ -2968,7 +3319,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Chia câu thành ý nhỏ thế nào?",
-      "condition": "Trong câu có hai nét đáp nhau",
+      "condition": "Chia một câu hát tại hai điểm nghỉ. So điểm nào còn cần ý tiếp theo khi dừng phát ở đó.",
       "check": "Xác định chỗ nghỉ nhỏ và chỗ kết lớn hơn.",
       "pitfall": "Đừng ép hai phần dài bằng nhau.",
       "exception": "Có câu không có chỗ chia rõ."
@@ -2978,7 +3329,16 @@
       "ý nhỏ",
       "nửa câu",
       "chia câu"
-    ]
+    ],
+    "prerequisites": [
+      "Câu nhạc"
+    ],
+    "related_skills": [
+      "Phân đoạn"
+    ],
+    "objective": "Phân biệt điểm ngắt nhỏ và điểm kết lớn",
+    "beginner": "Một câu dài có thể gồm vài ý ngắn. Thử hát dừng giữa chừng rồi hát tới hết.",
+    "technical": "Câu con là đơn vị nằm trong một câu lớn hơn. Mức độ khép của giai điệu và hòa âm giúp phân biệt hai cấp ranh giới."
   },
   {
     "id": "mt-aabaform",
@@ -3015,7 +3375,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Dựng hình thức AABA thế nào?",
-      "condition": "Từ hai ý nhạc tự viết",
+      "condition": "Tạo bốn phần hai ô theo AABA. Tắt màn hình và hát A trở lại ngay khi B hết.",
       "check": "Nhận ra lần trở lại sau phần tương phản.",
       "pitfall": "Tránh dùng B chỉ bằng cách tăng âm lượng.",
       "exception": "Độ dài từng đoạn có thể khác nhau."
@@ -3024,7 +3384,16 @@
     "concepts": [
       "AABA",
       "A A B A"
-    ]
+    ],
+    "prerequisites": [
+      "Câu nhạc"
+    ],
+    "related_skills": [
+      "Hình thức bài hát"
+    ],
+    "objective": "Nhận ra ý A sau đoạn tương phản",
+    "beginner": "Sau hai lần nghe ý quen, một ý khác chen vào rồi ý quen trở lại.",
+    "technical": "AABA đặt phần tương phản ở vị trí thứ ba. Các lần A có thể thay lời hoặc thay kết mà vẫn được nhận ra từ chất liệu chính."
   },
   {
     "id": "mt-abacform",
@@ -3061,7 +3430,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Phân biệt ABAC với AABA ra sao?",
-      "condition": "Dùng ba câu ngắn",
+      "condition": "Dùng cùng ba ý dựng ABAC và AABA. Ghi chữ cái của phần thứ ba khi nghe từng lượt.",
       "check": "Hát đúng câu xuất hiện lại ở vị trí ba.",
       "pitfall": "Đừng gộp hai câu chỉ vì cùng hòa âm.",
       "exception": "Có thể biến tấu A khi trở lại."
@@ -3070,7 +3439,16 @@
     "concepts": [
       "ABAC",
       "A B A C"
-    ]
+    ],
+    "prerequisites": [
+      "Câu nhạc"
+    ],
+    "related_skills": [
+      "Hình thức bài hát"
+    ],
+    "objective": "Xác định phần trở lại trong ABAC",
+    "beginner": "Hãy hát phần đầu khi nghe đến phần ba. Phần cuối đưa ra một hướng khác.",
+    "technical": "Trong ABAC, A trở lại ở vị trí ba và C có chất liệu riêng. AABA đặt lần trở lại sau phần tương phản ở vị trí bốn."
   },
   {
     "id": "mt-harmonicallyclosedandopensections",
@@ -3107,7 +3485,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đoạn nhạc mở hay khép về hòa âm?",
-      "condition": "Khi đã xác định âm chủ",
+      "condition": "Thử kết một đoạn Fa trưởng bằng C rồi F. Hát nốt muốn nghe tiếp và so với âm chủ đã chọn.",
       "check": "Chỉ ra lượt kết trên hợp âm chủ.",
       "pitfall": "Không dùng độ lớn để suy ra điểm kết.",
       "exception": "Nếu âm chủ mơ hồ cần nghe thêm đoạn sau."
@@ -3118,7 +3496,16 @@
       "đoạn khép",
       "khép hòa âm",
       "đoạn khép về hòa âm"
-    ]
+    ],
+    "prerequisites": [
+      "Âm chủ"
+    ],
+    "related_skills": [
+      "Kết hòa âm"
+    ],
+    "objective": "Đánh giá độ khép của phần nhạc theo giọng",
+    "beginner": "Nghe xem điểm cuối đưa ta về hợp âm nhà hay còn muốn đi tiếp.",
+    "technical": "Khi phân tích theo giọng, cần xác định trung tâm ban đầu và hợp âm kết. Kết trên át của giọng chính thường để mở so với kết về chủ."
   },
   {
     "id": "mt-sentencestructure",
@@ -3155,7 +3542,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Phát triển câu kiểu sentence ra sao?",
-      "condition": "Từ một ý nhạc ngắn",
+      "condition": "Viết một ý hai ô, nhắc lại rồi dùng mảnh một ô để đi đến kết. Gõ lúc mảnh ngắn đầu tiên xuất hiện.",
       "check": "Nghe được lúc bắt đầu phát triển.",
       "pitfall": "Đừng lặp y nguyên tới hết nếu đang tập phát triển.",
       "exception": "Đây là mẫu luyện, độ dài linh hoạt."
@@ -3164,7 +3551,16 @@
     "concepts": [
       "sentence",
       "câu phát triển"
-    ]
+    ],
+    "prerequisites": [
+      "Motif"
+    ],
+    "related_skills": [
+      "Phát triển câu"
+    ],
+    "objective": "Tách phần trình bày khỏi phần phát triển",
+    "beginner": "Nêu ý đầu, nhắc ý đó rồi dùng các mảnh ngắn hơn để đưa câu tới chỗ kết.",
+    "technical": "Mẫu sentence điển hình có phần trình bày ý cơ bản cùng lần nhắc và phần tiếp diễn hướng tới kết. Phân mảnh có thể làm tăng mật độ hoạt động."
   },
   {
     "id": "mt-periodform",
@@ -3201,7 +3597,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Tạo cặp câu hỏi đáp bằng nhạc thế nào?",
-      "condition": "Trong Đô trưởng",
+      "condition": "Viết trong Fa trưởng, cho câu đầu dừng ở C và câu sau về F. Hát lại hai điểm dừng để so mức khép.",
       "check": "So cảm giác kết yếu với kết mạnh hơn.",
       "pitfall": "Không cần đổi toàn bộ giai điệu.",
       "exception": "Câu đáp có thể bắt đầu khác câu hỏi."
@@ -3212,7 +3608,16 @@
       "hỏi đáp",
       "tiền đề",
       "hậu đề"
-    ]
+    ],
+    "prerequisites": [
+      "Kết câu"
+    ],
+    "related_skills": [
+      "Câu hỏi đáp"
+    ],
+    "objective": "Viết cặp câu với hai mức kết",
+    "beginner": "Câu đầu để lại cảm giác chờ, câu sau trả lời với điểm dừng rõ hơn.",
+    "technical": "Trong dạng period, tiền câu thường kết yếu hơn hậu câu. Ở Đô trưởng có thể thử kết nửa trên G rồi kết chính cách về C."
   },
   {
     "id": "mt-elision",
@@ -3249,7 +3654,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Nối hai câu không bị hụt nhịp thế nào?",
-      "condition": "Khi hai câu gặp nhau ở cùng hợp âm",
+      "condition": "Thu hai câu có chung hợp âm đích và đầu. Thử đánh hợp âm đó hai lần rồi một lần, so độ dài toàn đoạn.",
       "check": "Gõ đúng điểm vừa kết vừa mở.",
       "pitfall": "Đừng xóa phách chỉ để rút ngắn bài.",
       "exception": "Nối âm thanh đơn thuần chưa chắc là chồng ranh giới câu."
@@ -3259,7 +3664,16 @@
       "chồng ranh giới",
       "nối hai câu",
       "elision"
-    ]
+    ],
+    "prerequisites": [
+      "Ranh giới câu"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "objective": "Ghép hai câu tại cùng một điểm",
+    "beginner": "Một tiếng có thể vừa khép câu trước vừa mở câu tiếp theo.",
+    "technical": "Elision chồng điểm kết và điểm bắt đầu lên cùng sự kiện âm nhạc. Chỉ xóa khoảng nghỉ giữa hai sự kiện riêng chưa tạo ra sự chồng này."
   },
   {
     "id": "mt-modemixturesection",
@@ -3296,7 +3710,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Mượn hợp âm thứ trong đoạn trưởng ra sao?",
-      "condition": "Ở Đô trưởng",
+      "condition": "Dùng C–Cm–G trong Sol trưởng. Hát đường Mi–Mi giáng–Rê, kiểm tra riêng nốt mượn.",
       "check": "Hát được đường bè đi xuống.",
       "pitfall": "Đừng đổi tất cả hợp âm thành thứ.",
       "exception": "Một hợp âm mượn không đủ xác nhận chuyển giọng."
@@ -3309,7 +3723,16 @@
       "vay mượn",
       "Fa thứ",
       "mode mixture"
-    ]
+    ],
+    "prerequisites": [
+      "Giọng song song"
+    ],
+    "related_skills": [
+      "Hòa âm Pop"
+    ],
+    "objective": "Nghe màu hợp âm mượn từ thứ cùng chủ",
+    "beginner": "Giữ Đô làm trung tâm rồi đổi Fa trưởng sang Fa thứ trước khi về Đô.",
+    "technical": "Trong Đô trưởng, iv là Fm có La giáng mượn từ Đô thứ song song. Chuyển IV–iv–I cho phép dẫn bè A–A giáng–G."
   },
   {
     "id": "mt-jazzchordbasics",
@@ -3346,7 +3769,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Đọc tên Cmaj9 thế nào?",
-      "condition": "Trên đàn phím",
+      "condition": "Đàn Fmaj9 và F9, giữ nốt Sol ở trên. Ghi lại nốt duy nhất cần hạ khi đổi sang F9.",
       "check": "Nghe riêng màu nốt chín so với maj7.",
       "pitfall": "Đừng hạ Si khi muốn maj9.",
       "exception": "Bản phối thực tế có thể lược nốt."
@@ -3358,7 +3781,16 @@
       "Cmaj9",
       "maj9",
       "nốt 9"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm bảy"
+    ],
+    "related_skills": [
+      "Hợp âm mở rộng"
+    ],
+    "objective": "Phân biệt Cmaj9 với C9",
+    "beginner": "Để ý tiếng Si trước khi nghe tiếng Rê thêm vào. Đó là chỗ hai cách ghi khác nhau.",
+    "technical": "Cmaj9 có C E G B D. C9 dùng B giáng thay B tự nhiên. Cả hai cùng có nốt chín D."
   },
   {
     "id": "mt-howtowritejazzchords",
@@ -3395,7 +3827,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Xếp nốt G9 từ ký hiệu thế nào?",
-      "condition": "Với hợp âm dominant",
+      "condition": "Viết C9 theo từng quãng ba. Hát riêng nốt ba và bảy rồi kiểm tra cặp Mi và Si giáng.",
       "check": "Chỉ được nốt bảy nhỏ và nốt chín.",
       "pitfall": "Không thay Fa bằng Fa thăng.",
       "exception": "Có thể chia bè giữa nhiều nhạc cụ."
@@ -3405,7 +3837,16 @@
       "G9",
       "viết hợp âm jazz",
       "xếp nốt"
-    ]
+    ],
+    "prerequisites": [
+      "Quãng ba"
+    ],
+    "related_skills": [
+      "Ký hiệu jazz"
+    ],
+    "objective": "Dựng hợp âm chín át từ gốc",
+    "beginner": "Bắt đầu với Sol trưởng, thêm Fa và La. Hát từng nốt vừa thêm rồi ghép lại.",
+    "technical": "G9 gồm gốc G, ba trưởng B, năm đúng D, bảy thứ F và chín trưởng A. Cặp B và F xác định màu át."
   },
   {
     "id": "mt-howtoanalyzejazzchords",
@@ -3442,7 +3883,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Suy tên hợp âm jazz khi bass chưa rõ thế nào?",
-      "condition": "Có các nốt Mi Sol Si Rê",
+      "condition": "Giữ La–Đô–Mi–Sol ở tay phải, thử bass La rồi Fa. Đối chiếu hai cách đọc Am7 và Fmaj9.",
       "check": "Nghe hai cách hiểu Em7 và Cmaj9.",
       "pitfall": "Đừng suy một tên duy nhất từ bốn nốt trên.",
       "exception": "Cần nghe cả đường bass trước và sau."
@@ -3453,7 +3894,16 @@
       "thiếu gốc",
       "tìm gốc",
       "Em7"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm bảy"
+    ],
+    "related_skills": [
+      "Phân tích bass"
+    ],
+    "objective": "Đối chiếu nhiều cách gọi cùng nhóm nốt",
+    "beginner": "Nghe bè trầm trước khi chốt tên. Bốn nốt trên có thể là một phần của hợp âm lớn hơn.",
+    "technical": "E G B D tự tạo Em7. Thêm C làm gốc ở dưới tạo đủ Cmaj9. Cần đối chiếu hòa âm xung quanh khi gốc bị lược."
   },
   {
     "id": "mt-jazzchordvoicings",
@@ -3490,7 +3940,7 @@
     "evidence": "music-theory",
     "exercise": {
       "question": "Voicing rộng đổi cảm giác ra sao?",
-      "condition": "Với Cmaj7",
+      "condition": "Xếp Fmaj7 với Fa ở bass. Đưa La qua Mi lên quãng tám rồi hát nốt cao nhất ở hai lượt.",
       "check": "Hát được bè trên đổi trong khi tên nốt giữ nguyên.",
       "pitfall": "Đừng để thay đổi gain chi phối so sánh.",
       "exception": "Có bass riêng thì có thể thử bỏ gốc ở đàn."
@@ -3501,6 +3951,15 @@
       "thế rộng",
       "thế gần",
       "bè mở"
-    ]
+    ],
+    "prerequisites": [
+      "Hợp âm bảy"
+    ],
+    "related_skills": [
+      "Dẫn bè jazz"
+    ],
+    "objective": "Tách thế xếp bè khỏi tên hợp âm",
+    "beginner": "Đổi chỗ một tiếng lên cao có thể làm cả khối âm thoáng hơn dù các tên nốt vẫn vậy.",
+    "technical": "Đưa E lên trên B trong Cmaj7 giữ tập lớp cao độ C E G B và giữ bass C, nhưng thay quãng giữa các bè và nốt cao nhất."
   }
 ]

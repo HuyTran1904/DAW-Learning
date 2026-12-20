@@ -21,3 +21,9 @@ Trạng thái chưa đủ điều kiện phát hành. Mã ứng dụng 205223b v
 - stable35 69/70 vì kiểm thử lịch tự đánh giá mới chạy với giao diện cũ. finalui 10/11 do tải lại trang Hôm nay vượt 30 giây khi nhiều bộ thử chạy đồng thời. clean35 sau đó qua trọn bộ.
 - API contracts được tái sinh và không có diff kiểu dữ liệu. Tránh dùng output đã tồn tại. regress35 từ chối ghi đè báo cáo, các lượt sau dùng --output riêng.
 - Không phát hành dựa trên các con số này. Còn thiếu nguồn, kiểm tra ý nghĩa lời dẫn, đánh giá của người mới và xác nhận giáo viên. Không chạy mobile.
+
+## Kiểm tra bổ sung P2, P4 và P5
+
+- bilingualgate 1155 Python và 15 Edge qua. cancel35b ngắt yêu cầu thật tới Ollama sau khoảng 656 ms, lần sau có hai nguồn. Ở currentPreview, Edge đã mở 6 khung PC, hỏi so sánh hai plugin bằng qwen2.5:0.5b cục bộ.
+- cardsRed 6 lỗi trước bổ sung. cardsGreen 23 qua. theoryRed 4 lỗi gồm thiếu trường, hỏi vì sao và ôn ngày mai. theoryGreen qua 20. theoryFull qua 1168 Python và 11/12 Edge, bài thử đòi từ “gam” trong khi tiêu đề là “âm giai”. theoryPC qua 5/6 vì bài thử chưa mở mục Ghi nhớ trước khi kiểm tra trường hẹn.
+- Đã đối chiếu tiêu đề chính xác và URL, mở mục Ghi nhớ, kiểm tra nội dung hẹn thực tế. teachPC 16/16, ảnh theory.png không còn lặp kết quả nghe. teachUI build, lint, 13/13 unit qua, validate 172. teachEval giữ 119/150 nguồn đầu, 131/150 ở ba vị trí đầu và .8311 MRR. Bốn bộ cũ qua, 50 hội thoại theo tiêu chí tự động. Chưa có điểm do giáo viên chấm.

@@ -612,7 +612,11 @@ export function MixCoach({
                     review: (
                       date.toLocaleDateString("vi-VN") +
                       " · " +
-                      answer.next_action
+                      (answer.scope === "knowledge" &&
+                      answer.practice &&
+                      !answer.verify.includes(answer.practice)
+                        ? answer.practice
+                        : answer.next_action)
                     ).slice(0, 220),
                   });
                   say("Đã điền bài ôn. Mở Ghi nhớ trên máy để lưu.");
@@ -637,8 +641,14 @@ export function MixCoach({
                 <a href={s.url} target="_blank" rel="noreferrer">
                   {s.author} · {s.title} · {s.section}
                 </a>
-                <br />
-                {s.note !== answer.next_action && s.note}
+                {!(answer.next_action + " " + answer.verify).includes(
+                  s.note,
+                ) && (
+                  <>
+                    <br />
+                    {s.note}
+                  </>
+                )}
               </p>
             ))}
           </details>

@@ -74,7 +74,13 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
-    return teach(answer(resolved,a,b,start,duration,root,client),q,resolved)
+    result=answer(resolved,a,b,start,duration,root,client)
+    if (resolved is not q and result.scope=="knowledge" and result.sources
+            and followup(q)=="review" and result.practice):
+        result.summary="Ôn ngày mai · "+result.summary
+        result.next_action="Trước khi mở lại hướng dẫn, hãy thử tự nhớ cách làm. "+result.next_action
+        result.reflection="Ở lượt thử thứ hai, bạn có nhận ra cùng dấu hiệu khi chưa nhìn đáp án không?"
+    return teach(result,q,resolved)
 
 
 def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path, client: LocalOllama|None=None) -> Advice:
@@ -133,10 +139,10 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         if result.scope=="knowledge":
             # Only the primary note informs this instruction. Do not cite neighbours.
             candidates=candidates[:1]
-            if q.local and candidates[0].get("beginner"):
+            if q.local and candidates[0].get("explanation_author"):
                 # A second source is eligible only if the learner explicitly named both tools.
                 names=kb.phrases(q.question)
-                ids=tuple(r["id"] for r in kb.catalog() if r.get("beginner") and fold(r["title"]) in names)
+                ids=tuple(r["id"] for r in kb.catalog() if r.get("explanation_author") and fold(r["title"]) in names)
                 if len(ids)==2 and candidates[0]["id"] in ids:
                     generation,verified=kb.lookup(ids,root)
                     if generation==version and len(verified)==2:
@@ -149,12 +155,18 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             result.summary=primary.get("exercise",{}).get("question",primary["title"])
             result.next_action=primary["note"]
             result.limitations=["Bài thử dựa trên tài liệu, chưa phải kết luận về bản thu."]
-            if exercise:=primary.get("exercise"):
+            exercise=primary.get("exercise")
+            if exercise and not primary.get("practice_revision"):
                 result.verify=exercise["check"]+" Lỗi dễ gặp · "+exercise["pitfall"]
                 result.practice=exercise["condition"]
                 if primary.get("beginner"):
                     result.explanation=primary["technical" if q.level=="deep" else "beginner"]
+                if primary.get("explanation_author"):
                     result.next_action=exercise["condition"]
+                elif primary.get("evidence")=="music-theory":
+                    result.next_action=primary["note"].removesuffix(exercise["check"]).strip()
+                    result.practice="Trong 5 phút · "+exercise["condition"]
+                    result.reflection="Bạn có tự làm lại được khi đổi ví dụ và che phần hướng dẫn không?"
                 result.limitations=[exercise["exception"]]
             elif intent.skill=="automation":
                 result.next_action="Nhấp phải núm điều khiển gốc của FL Studio → Create automation clip. "+primary["note"]
@@ -177,10 +189,15 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 result.missing_inputs=["Để đánh giá bài cụ thể, cần BPM, swing, mốc đầu và nhịp đích."]
             elif "hook" in text:
                 result.summary="Thử tạo tương phản cho hook. Đây là một lựa chọn phối khí."
+            if primary.get("practice_revision") and not result.missing_inputs and intent.skill!="timing":
+                result.practice=exercise["condition"]
+                result.verify=exercise["check"]+" Lỗi dễ gặp · "+exercise["pitfall"]
+                result.limitations=[exercise["exception"]]
+                result.explanation=primary["technical" if q.level=="deep" else "beginner"]
         if q.local and result.scope!="ear":
             client=client or LocalOllama(cpu_only=True)
             try:
-                if result.scope=="knowledge" and primary.get("beginner"):
+                if result.scope=="knowledge" and primary.get("explanation_author"):
                     from .lesson_plan import LocalPlanner, build_lesson
                     if not SLOT.acquire(blocking=False):
                         raise ValueError("busy")
