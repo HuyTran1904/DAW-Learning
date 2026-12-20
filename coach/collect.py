@@ -1,0 +1,118 @@
+"""Explicit public metadata refresh. Never run by the classroom."""
+import csv
+import hashlib
+import json
+import re
+import time
+from datetime import datetime, timezone
+from difflib import SequenceMatcher
+from pathlib import Path
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+import requests
+
+ROOT=Path(".local-grading/coach-3")
+CAT=Path(__file__).with_name("references.tsv")
+AGENT="DAWLearningReferenceCheck/3.0"
+HOSTS={"developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
+       "www.image-line.com","www.w3.org","manual.audacityteam.org"}
+MAX_BYTES=3_000_000
+
+
+def seeds() -> list[dict]:
+    with CAT.open(encoding="utf8") as f:
+        return list(csv.DictReader(f,delimiter="\t"))
+
+
+def fetch(url: str, robot: bool=False) -> tuple[str,str]:
+    parts=urlsplit(url)
+    if parts.scheme!="https" or parts.netloc not in HOSTS or parts.query or parts.fragment:
+        raise ValueError("outside allowlist")
+    deadline=time.monotonic()+18
+    with requests.get(url,headers={"User-Agent":AGENT},timeout=(4,6),allow_redirects=False,stream=True) as response:
+        if response.status_code==429:
+            raise ValueError("rate limit "+response.headers.get("Retry-After","unknown"))
+        if robot and response.status_code==404:
+            return "", ""
+        if response.status_code!=200:
+            raise ValueError("HTTP "+str(response.status_code))
+        kind=response.headers.get("Content-Type","").split(";")[0]
+        if kind not in ({"text/plain"} if robot else {"text/html","application/xhtml+xml"}):
+            raise ValueError("type "+kind)
+        data=bytearray()
+        for block in response.iter_content(32768):
+            if time.monotonic()>deadline or len(data)+len(block)>MAX_BYTES:
+                raise ValueError("bounds")
+            data.extend(block)
+        return data.decode("utf8","replace"),hashlib.sha256(data).hexdigest()
+
+
+def save(path: Path, data: object) -> None:
+    path.parent.mkdir(exist_ok=True,parents=True)
+    temp=path.with_suffix(".pending")
+    temp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
+    temp.replace(path)
+
+
+def collect(root: Path=ROOT, resume: bool=False) -> dict:
+    dest=root/"collection.json"
+    log=json.loads(dest.read_text("utf8")) if dest.exists() else {}
+    rules: dict[str,RobotFileParser]={}
+    blocked=set()
+    for row in seeds():
+        url=row["url"]
+        site=urlsplit(url).netloc
+        prev=log.get(url,{})
+        if resume and prev.get("checksum"):
+            continue
+        if site in blocked:
+            continue
+        state={"retrieved_at":datetime.now(timezone.utc).isoformat(),"status":"pending"}
+        try:
+            if site not in rules:
+                parser=RobotFileParser()
+                parser.parse(fetch("https://"+site+"/robots.txt",True)[0].splitlines())
+                rules[site]=parser
+            parser=rules[site]
+            if not parser.can_fetch(AGENT,url):
+                raise ValueError("robots")
+            rate=parser.request_rate(AGENT)
+            time.sleep(max(1.2,parser.crawl_delay(AGENT) or 0,rate.seconds/rate.requests if rate else 0))
+            raw,digest=fetch(url)
+            title=re.search(r"<title[^>]*>(.*?)</title>",raw,re.I|re.S)
+            if not title or re.search("captcha|access denied|just a moment",title[1],re.I):
+                raise ValueError("unavailable")
+            visible=re.sub(r"\s+"," ",re.sub("<[^>]*>"," ",raw))
+            state.update(checksum=digest,status="metadata",locator=row["locator"].lower() in visible.lower(),
+                         changed=prev.get("checksum",digest)!=digest)
+        except (requests.RequestException, ValueError) as exc:
+            state.update(status="excluded",reason=type(exc).__name__ if isinstance(exc,requests.RequestException) else str(exc))
+            if site not in rules or str(exc).startswith("rate limit"):
+                blocked.add(site)
+        log[url]=state
+        save(dest,log)
+        print(row["id"],state["status"],state.get("reason",""),state.get("locator",""),flush=True)
+    return log
+
+
+def quarantine(path: Path) -> list[dict]:
+    """Import local submissions as pending only. Never follow submitted links."""
+    if path.stat().st_size>MAX_BYTES:
+        raise ValueError("size")
+    if path.suffix==".csv":
+        with path.open(encoding="utf-8-sig") as f:
+            rows=list(csv.DictReader(f))
+    elif path.suffix==".jsonl":
+        rows=[json.loads(line) for line in path.read_text("utf8").splitlines()]
+    else:
+        raise ValueError("format")
+    output=[]
+    for r in rows:
+        if not isinstance(r,dict) or not isinstance(r.get("url"),str):
+            raise ValueError("metadata")
+        if any(item["url"]==r["url"] and item.get("locator")==r.get("locator") or
+               r.get("note") and SequenceMatcher(None,item.get("note","")[:500],r["note"][:500]).ratio()>.94 for item in output):
+            continue
+        output.append({**r,"status":"pending","index":False})
+    return output

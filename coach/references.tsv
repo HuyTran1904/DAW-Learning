@@ -1,0 +1,29 @@
+id	publisher	url	locator	topics
+fl-midi	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm	Enable	MIDI input keyboard controller ban phim midi khong keu chuot
+fl-fold	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Mono vs Stereo	gop mono stereo separation mat tieng
+fl-route	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_iorouting.htm	Routing	bus routing insert send
+fl-audio	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_audio.htm	Buffer length	latency buffer ASIO
+pop-verse	PU	https://musictheory.pugetsound.edu/mt21c/VerseChorusForm.html	chorus	verse chorus hook
+pop-blues	PU	https://musictheory.pugetsound.edu/mt21c/TwelveBarBlues.html	blues	12 bar blues
+pop-parts	PU	https://musictheory.pugetsound.edu/mt21c/FormInPopularMusic.html	form	pop form arrangement
+jazz-scale	PU	https://musictheory.pugetsound.edu/mt21c/JazzScales.html	scale	jazz scale
+web-filter	MDN	https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode	frequency	filter EQ lowpass
+web-comp	MDN	https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode	threshold	compression compressor threshold
+web-delay	MDN	https://developer.mozilla.org/en-US/docs/Web/API/DelayNode	delayTime	delay echo
+web-pan	MDN	https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode	pan	stereo pan
+web-gain	MDN	https://developer.mozilla.org/en-US/docs/Web/API/GainNode	gain	gain click
+web-wave	MDN	https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode	waveform	synth oscillator waveform
+web-analyse	MDN	https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode	fftSize	FFT spectrum analyser
+web-conv	MDN	https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode	impulse	reverb convolution
+web-source	MDN	https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode	playbackRate	playback rate pitch
+welch	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html	overlapping	Welch spectrum power density
+peak-find	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html	prominence	local peak prominence
+resample	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html	low-pass	resample sample rate
+fft	NumPy	https://numpy.org/doc/stable/reference/routines.fft.html	frequency	FFT Nyquist
+window	NumPy	https://numpy.org/doc/stable/reference/generated/numpy.hanning.html	window	Hann window
+mir-beat	librosa	https://librosa.org/doc/0.11.0/generated/librosa.beat.beat_track.html	tempo	tempo beat tracking
+mir-rms	librosa	https://librosa.org/doc/0.11.0/generated/librosa.feature.rms.html	rms	RMS frame
+mir-onset	librosa	https://librosa.org/doc/0.11.0/generated/librosa.onset.onset_detect.html	onset	onset transient
+audio-spec	W3C	https://www.w3.org/TR/webaudio-1.0/	down-mixing	downmix stereo mono
+aud-norm	Audacity	https://manual.audacityteam.org/man/normalize.html	DC offset	normalize dc offset
+aud-click	Audacity	https://manual.audacityteam.org/man/click_removal.html	click	click removal

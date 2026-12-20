@@ -166,3 +166,6 @@ Trước sửa, /learn và /studio giữ 650 và 630 px (red2.log). Session lưu
 
 ### 3.0 PC · P2
 fe.log 51/51 PC. Tự triển khai vì thiếu ZIP. API không lưu WAV, sử dụng lại analyze, weakest_mono và mono_measurement. tests/test_mix_coach.py và nhóm liên quan 26/26, dsp.log 3/3 Edge. Ảnh v3dspmix1366.png xác nhận 4,000–4,500 s, RMS mono A bằng 0, B 0,34527 FS. Chủ đích căn mốc do người dùng xác nhận, chưa thẩm âm. Chưa nối nguồn và suy luận. Tiếp theo sổ quyền, thu thật và index riêng.
+
+### 3.0 PC · P3 · thu thật
+.local-grading/coach-3/collection.json ghi 31 URL, 27 metadata có locator, ba 404 và một robots. Đã thay URL latest bằng 0.11.0, 26 bài thử tự viết / 7 đơn vị, 1 trang mục lục chỉ metadata. Không cấp quyền nội dung gốc. 7 test thu đạt. Thiếu nguồn chuyên sâu các nhánh R&B, V-Pop, C-Pop và thẩm định độc lập. Khóa trước khi chỉnh truy xuất 60 validation + 60 test do Codex soạn, SHA256 test theo byte Windows ae2e10032d5eacb10966a5ed01fa23c2ee51f82e2d5137836238090069d2066a. Tiếp theo xây index.
