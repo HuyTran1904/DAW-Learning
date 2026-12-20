@@ -6,6 +6,11 @@ from coach import knowledge
 from coach.review import can_embed
 
 @pytest.mark.parametrize("q,sid",[
+    ("Cách gảy và kéo vĩ trong Sakura khác nhau thế nào?","fl-sakura"),
+    ("Sawer làm sắc tiếng bằng SYNC FREQ ra sao?","fl-sawer"),
+    ("Trong Morphine, làm sao thay thời gian chuyển giữa các breakpoint?","fl-morphine"),
+    ("GMS khởi động lại pha OSC 2 có tác dụng gì?","fl-gms"),
+    ("MiniSynth mất tiếng ở biên Modifier trong Pulse vì sao?","fl-minisynth"),
     ("Dùng Edison thu từ Mixer khi project phát","fl-edison"),
     ("Trong Harmless, harmonic mask tác dụng ra sao?","fl-harmless"),
     ("Harmor có thể tái tổng hợp mẫu hay không?","fl-harmor"),

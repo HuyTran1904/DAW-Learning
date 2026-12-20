@@ -4650,5 +4650,285 @@
     "objective": "Kiểm tra hai chiều điều khiển độc lập trên cùng mặt XY",
     "beginner": "Mỗi hướng kéo có thể điều khiển một việc riêng. Hãy nghe từng hướng trước khi kéo chéo.",
     "technical": "Control Surface hỗ trợ điều khiển thời gian thực trong FL Studio hoặc Patcher. XY có hai giá trị đầu ra dùng để liên kết đến các tham số đích."
+  },
+  {
+    "id": "fl-sakura",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sakura.htm",
+    "locator": "Click/Noise",
+    "publisher": "Image-Line",
+    "topics": "Sakura Sakura Exciter",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:27:00.220257+00:00",
+    "checksum": "394e5fcecc91dbb6e1e4c31006dd69f8616bcafe01f49308cc8f55abff7a539a",
+    "section": "Sakura · Click/Noise",
+    "title": "Sakura",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Sakura, tìm Click/Noise ở Exciter. Phát một nốt ngắn gần đầu Click, rồi dịch thanh về Noise và phát lại cùng nốt.",
+    "revision": "f7f45b46ae4000640d544dc7714c5d84897d9878bd3f8830912a4c88dabbea34",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao tiếng dây thay đổi ngay từ lúc chạm nốt?",
+      "condition": "Viết một nốt lặp với lực đánh cố định. Thu hai lượt cách xa nhau trên thanh Click/Noise, giữ các điều khiển dây và Hi Cut như cũ.",
+      "check": "Che màn hình, đảo thứ tự hai lượt rồi đánh dấu lượt có đầu nốt giống tiếng gảy hơn. Mở lại thiết lập để kiểm tra.",
+      "pitfall": "Đổi cả loại dây khi so hai nguồn kích thích.",
+      "exception": "Thiết lập gần Noise chưa đủ để tái tạo cách kéo vĩ thật. Bao âm và bộ lọc vẫn ảnh hưởng kết quả."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sakura.htm",
+    "concepts": [
+      "Sakura",
+      "Sakura Exciter"
+    ],
+    "prerequisites": [
+      "Dây và nguồn kích thích"
+    ],
+    "related_skills": [
+      "Bao âm"
+    ],
+    "objective": "Nhận ra vai trò của nguồn kích thích ở đầu nốt",
+    "beginner": "Tiếng gảy thường có đầu nốt gọn. Một nguồn nhiễu có thể tạo cảm giác cọ xát lâu hơn. Nghe riêng khoảnh khắc bắt đầu trước khi so phần ngân.",
+    "technical": "Click/Noise thay đổi tương quan giữa xung đơn và nhiễu trước khi kích thích mô hình dây. Bộ lọc sau nguồn kích thích cũng góp phần định hình âm sắc."
+  },
+  {
+    "id": "fl-sawer",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sawer.htm",
+    "locator": "SYNC FREQ",
+    "publisher": "Image-Line",
+    "topics": "Sawer Sawer Sync",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:27:02.368898+00:00",
+    "checksum": "d3261eafe7d2f78b2e91357355ed320c8d5942058aaaa0a214006cd73b2cfdcf",
+    "section": "Sawer · SYNC FREQ",
+    "title": "Sawer",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Sawer, giữ một nốt, bật Sync cạnh núm SYNC FREQ rồi xoay chậm. Trả núm về vị trí đầu và tắt Sync để đối chiếu.",
+    "revision": "0ee6be9d21df1d34ee4ac2f8874368857c9f8b2f55340828c2fd12159529e9de",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Chỉ nhấn một phím, vì sao tiếng Sawer vẫn biến đổi khi xoay SYNC FREQ?",
+      "condition": "Giảm Sub và Noise, chọn âm ít điều chế. Thu một nốt dài với Sync bật ở hai giá trị khác nhau và giữ nguyên bộ lọc.",
+      "check": "So hai đoạn giữa nốt ở mức nghe tương đương. Tìm đỉnh phổ thay đổi rồi thử lặp lại khi tắt Sync.",
+      "pitfall": "Nhầm SYNC FREQ với đồng bộ nhịp dự án.",
+      "exception": "Bộ lọc cắt bớt dải cao có thể che sự thay đổi. Một lần quét núm chưa tách riêng tác động của cảm giác cao độ."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sawer.htm",
+    "concepts": [
+      "Sawer",
+      "Sawer Sync"
+    ],
+    "prerequisites": [
+      "Dao động cơ bản"
+    ],
+    "related_skills": [
+      "Phân tích phổ"
+    ],
+    "objective": "Nghe thay đổi âm sắc khi đồng bộ pha dao động",
+    "beginner": "Bạn có thể thay cách sóng bắt đầu lại ngay khi một nốt còn đang vang. Hãy nghe phần sắc và gắt của tiếng thay đổi.",
+    "technical": "Khi bật Sync, chu kỳ của một dao động điều khiển không nghe trực tiếp buộc dao động chính khởi động lại pha. Việc đặt lại này có thể tạo thêm họa âm."
+  },
+  {
+    "id": "fl-morphine",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Morphine.htm",
+    "locator": "BREAKPOINT EDITOR",
+    "publisher": "Image-Line",
+    "topics": "Morphine Morphine Spectrum",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:27:04.111196+00:00",
+    "checksum": "1b981310527b72c87818735cc77df9c8cd65feb2019c994e74286326bf63a70c",
+    "section": "Morphine · BREAKPOINT EDITOR",
+    "title": "Morphine",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong Morphine, mở Spectrum Editor của một Generator. Chọn hai breakpoint có phổ khác nhau và nghe khi kéo điểm thứ hai sang phải.",
+    "revision": "356ac1b5a4c67b3240c788bac2acd75ad2bcb89c6b9115768e31c9e70f20c81c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Muốn âm sắc chuyển chậm hơn trong một nốt thì nên thử đổi gì?",
+      "condition": "Trên bản sao, chọn một vùng phím và giữ cùng độ cao của hai breakpoint. Đặt phổ đầu ít họa âm cao và phổ sau sáng hơn. So hai khoảng cách ngang với cùng một phím giữ lâu.",
+      "check": "Đánh dấu lúc tiếng bắt đầu sáng rõ ở mỗi lượt, rồi hoàn tác và nghe xem chuyển động có trở về như cũ.",
+      "pitfall": "Kéo điểm theo chiều dọc khi muốn thay đổi thời gian.",
+      "exception": "Nếu buông phím quá sớm hoặc thử ngoài vùng phím vừa chỉnh, bạn có thể không nghe hết chuyển động."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Morphine.htm",
+    "concepts": [
+      "Morphine",
+      "Morphine Spectrum"
+    ],
+    "prerequisites": [
+      "Họa âm"
+    ],
+    "related_skills": [
+      "Bao âm"
+    ],
+    "objective": "Điều chỉnh thời điểm thay đổi phổ trong một nốt",
+    "beginner": "Hãy coi mỗi điểm là ảnh chụp màu âm. Khoảng cách ngang giữa hai điểm cho biết có bao nhiêu thời gian để đi từ màu này sang màu kia.",
+    "technical": "Trong Spectrum Envelope, trục ngang thể hiện thời gian và chiều cao thể hiện mức. Breakpoint Editor xác định thông tin họa âm của từng điểm để nội suy giữa các trạng thái."
+  },
+  {
+    "id": "fl-gms",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/GMS.htm",
+    "locator": "RETRIG",
+    "publisher": "Image-Line",
+    "topics": "GMS Groove Machine Synth",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:27:06.463587+00:00",
+    "checksum": "3ab7be5b1f7648d023406a6f76d177af3c2b57efa93db310a8038d7240191610",
+    "section": "GMS · RETRIG",
+    "title": "GMS",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong GMS, tìm RETRIG dưới PHASE. Chọn tiếng nghe rõ OSC 2, phát chuỗi nốt rời và so lúc bật, tắt công tắc.",
+    "revision": "88f9c14ec25b4d316cdb2742ed60c53bfb3f92b5e93c9a5b3bb13d12e0a7eb2f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Đầu nốt của OSC 2 có lặp lại giống nhau khi đánh nhiều lần?",
+      "condition": "Giảm Noise và OSC 3, giữ nguyên MIX. Tạo bốn nốt cùng cao độ và lực đánh, có khoảng nghỉ dài ngắn khác nhau. Thu hai lượt chỉ khác RETRIG.",
+      "check": "Căn theo đầu từng nốt trong mỗi lượt và so các chu kỳ đầu. Nghe lại xem độ nhất quán nào còn nhận ra được khi không nhìn hình.",
+      "pitfall": "Vặn OSC 2 trong MIX thay vì kiểm tra phần PHASE.",
+      "exception": "Nếu OSC 2 quá nhỏ hoặc phần vào tiếng quá chậm, khác biệt có thể chỉ thấy trên dạng sóng."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/GMS.htm",
+    "concepts": [
+      "GMS",
+      "Groove Machine Synth"
+    ],
+    "prerequisites": [
+      "Pha dao động"
+    ],
+    "related_skills": [
+      "Dạng sóng"
+    ],
+    "objective": "Kiểm tra độ lặp lại của đầu nốt khi khởi động lại pha",
+    "beginner": "Hai lần nhấn cùng một phím có thể bắt đầu ở những vị trí khác nhau trên sóng. Hãy phóng to đầu mỗi nốt để kiểm tra.",
+    "technical": "RETRIG điều khiển việc kích lại pha dao động thứ hai. OSC 2 trong nhóm PHASE chỉnh pha, còn OSC 2 trong nhóm MIX điều chỉnh tương quan hai nguồn."
+  },
+  {
+    "id": "fl-minisynth",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MiniSynth.htm",
+    "locator": "Pulse",
+    "publisher": "Image-Line",
+    "topics": "MiniSynth Mini Synth",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-20T15:27:08.217621+00:00",
+    "checksum": "2b78250cd042bc12419490324d060f5d75bd7e761ec6a4aa8fb8a6e2e9e918a5",
+    "section": "MiniSynth · Pulse",
+    "title": "MiniSynth",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "Sound Design",
+    "genres": [],
+    "note": "Trong MiniSynth, chọn Pulse, đặt Modifier giữa hành trình rồi di chuyển chậm về một đầu. Giữ nguyên mức nghe khi đưa núm trở lại giữa.",
+    "revision": "886671a81a2e48528a41773fe36bee21074b5b6f5562d7d8b3792b7491a95acd",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao tiếng Pulse mất hẳn khi Modifier chạm biên?",
+      "condition": "Tắt các hiệu ứng kéo đuôi và điều chế Modifier. Ghi ba nốt giống nhau, lần lượt ở giữa, sát biên và đúng biên. Lặp lại với đầu còn lại.",
+      "check": "Đối chiếu mức trên kênh và nghe ở cùng mức phát. Đưa Modifier về giữa để xác nhận tiếng xuất hiện trở lại.",
+      "pitfall": "Tăng gain lúc đang im rồi xoay Modifier nhanh về giữa.",
+      "exception": "Chỉ suy ra điều này cho Pulse. Ở chế độ Saw, thành phần răng cưa vẫn có thể phát ở biên."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MiniSynth.htm",
+    "concepts": [
+      "MiniSynth",
+      "Mini Synth"
+    ],
+    "prerequisites": [
+      "Dạng sóng vuông"
+    ],
+    "related_skills": [
+      "Độ rộng xung"
+    ],
+    "objective": "Kiểm tra hiện tượng triệt tiêu ở biên điều khiển độ rộng xung",
+    "beginner": "Ở hai đầu hành trình, hai sóng tạo tiếng Pulse có thể triệt tiêu nhau. Thử kéo núm về giữa trước khi tăng âm lượng.",
+    "technical": "Chế độ Pulse dùng một cặp sóng vuông. Modifier điều khiển độ rộng xung. Ở 0% và 100%, cặp sóng trong chế độ này triệt tiêu hoàn toàn."
   }
 ]

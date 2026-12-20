@@ -56,15 +56,15 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
 | Bố cục | 11 | 40 | 29 |
-| Thiết kế âm thanh | 30 | 35 | 5 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
 | Mixing | 17 | 55 | 38 |
 | Mastering | 5 | 25 | 20 |
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 174 | 500 | 326 |
+| Tổng | 179 | 500 | 321 |
 
-182 bài có bài tập gồm 174 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+187 bài có bài tập gồm 179 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -80,3 +80,15 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 Đối chiếu lại từng URL với công cụ thu thập và nội dung chỉ dẫn, lưu metadata ở imageExtra/collection.json. Bổ sung ba bài thao tác FL Studio về [thu trong Edison](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm), [nguồn điều khiển từ công thức](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm) và [hai trục XY](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm). Bốn bài thiết kế âm thanh về [Harmless](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm), [Harmor](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm), [Plucked!](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm) và [BooBass](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm). Các bài có hướng dẫn, giới hạn và phép thử riêng. Không sao chép nội dung gốc. Không tự động mua hay cài plugin. Chưa chạy FL Studio để kiểm tra bằng tai.
 
 Đã xác nhận 184 bản ghi hợp lệ, 182 bài có bài tập trên 178 URL, 15 tên đơn vị và 59 bài được phép nhúng. Còn 326 bài theo phân bổ.
+
+### Năm bài thiết kế âm thanh sau 6517068
+
+Kiểm tra lại 5/5 trang cùng vị trí hướng dẫn, thời điểm và checksum ở fiveSynth/collection.json. Đối chiếu nguồn, soạn ví dụ tiếng Việt trong coach/coach_notes.json, thêm vào coach/references.tsv, phân loại một lần tại tools/coverage35.json. Không lưu văn bản gốc, huấn luyện hoặc nhúng các trang này. Chưa dùng giấy phép plugin hay chạy DAW để xác minh bằng tai.
+
+- [Sakura](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sakura.htm) nghe xung gảy và nhiễu của nguồn kích thích.
+- [Sawer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sawer.htm) nghe thay đổi họa âm khi đồng bộ dao động.
+- [Morphine](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Morphine.htm) điều chỉnh thời gian chuyển phổ.
+- [GMS](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/GMS.htm) kiểm tra sự lặp lại của đầu nốt khi kích lại pha.
+- [MiniSynth](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MiniSynth.htm) kiểm tra triệt tiêu trong chế độ Pulse khi Modifier chạm biên.
+
+189 bản ghi, 187 bài trên 183 URL. Theo phân bổ, 179 bài và 8 bài bổ trợ. Chưa tính bài nào hai lần. 15 tên tổ chức, chưa chứng minh đủ 15 đơn vị độc lập.

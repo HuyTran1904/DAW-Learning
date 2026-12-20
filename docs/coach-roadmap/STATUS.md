@@ -7,10 +7,10 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 184 bản ghi, 182 bài có trường giảng dạy, 178 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 174 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiếu 326 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
+| P2 | IN_PROGRESS | 189 bản ghi, 187 bài có trường giảng dạy, 183 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 179 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35. Thiếu 321 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
 | P3 | FAIL | 126/150 Hit@1, 138/150 Hit@3, .8778 MRR@5. Chỉ Hit@3 đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
-| P4–P5 | IN_PROGRESS | Lập bài giới hạn theo nguồn trên 122 bài qua Ollama, so sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
-| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Chưa thẩm định thực tế nhiều ngày. |
+| P4–P5 | IN_PROGRESS | Lập bài giới hạn theo nguồn trên 127 bài qua Ollama, so sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
+| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe thế đảo từ ký hiệu. Chưa thẩm định thực tế nhiều ngày. |
 | P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
 
 ## Bảng lịch sử ở 7cc0d64
@@ -114,3 +114,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - f5cd47a + diff · P4–P5 và PC · 122 bài đủ điều kiện lập bài. Kiểm tra Qwen thật và cột so sánh có nguồn. Xem QA-REPORT, ARCHITECTURE và BUGS. Suite · .local-grading/road35/. Tiếp theo · P6–P7 · hướng dẫn thế đảo bám ký hiệu, nghe trực tiếp, tách hoàn toàn khỏi nhận xét tệp. Giữ nguyên held, theo dõi P2, P3 và thẩm định.
 
 - 47dfe65 + diff · P6–P8 · hướng dẫn và nghe thế đảo trực tiếp theo ký hiệu. chordPy 1295 qua, chordUnit 21 qua và chordPC 76 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 · 5 mục thiết kế âm thanh qua kiểm tra HTTPS tại fiveSynth/collection.json. Biên soạn từng bài, kiểm tra lại theo nhóm. Không thay đổi quyền và tập held.
+
+- 6517068 + diff · P2 · năm bài Image-Line có định vị, đạt số lượng 35/35 bài thiết kế âm thanh, 179/500 theo phân bổ. Kiểm tra 1300 Python, 76 Edge. Xem DATA-COVERAGE và QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P9 · kiểm tra hội thoại có bật Ollama và thống kê lượt phải tra cứu ngoại tuyến. P3 · tách yêu cầu xuất WAV với MIDI.
