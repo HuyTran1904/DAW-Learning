@@ -36,7 +36,7 @@ export function MixCoach({
   }
   function reset() {
     pending.current?.abort();
-    pending.current=null;
+    pending.current = null;
     silence();
     wait(false);
     say("");
@@ -76,7 +76,7 @@ export function MixCoach({
         (local ? " · Chờ mô hình cục bộ" : ""),
     );
     const timer = setTimeout(() => {
-      if(pending.current!==abort)return;
+      if (pending.current !== abort) return;
       abort.abort();
       wait(false);
       say("Quá thời gian. Thử lại ở chế độ ngoại tuyến.");
@@ -106,7 +106,14 @@ export function MixCoach({
       });
       if (!response.ok) throw Error();
       const result: Advice = await response.json();
-      if(typeof result?.summary!=="string"||!Array.isArray(result.sources)||!Array.isArray(result.observations)||!Array.isArray(result.clips)|| result.sources.some(s=>!s.url.startsWith("https://")))throw Error()
+      if (
+        typeof result?.summary !== "string" ||
+        !Array.isArray(result.sources) ||
+        !Array.isArray(result.observations) ||
+        !Array.isArray(result.clips) ||
+        result.sources.some((s) => !s.url.startsWith("https://"))
+      )
+        throw Error();
       if (!abort.signal.aborted) {
         show(result);
         say("");
@@ -141,7 +148,7 @@ export function MixCoach({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          void submit(aligned?version:undefined);
+          void submit(aligned ? version : undefined);
         }}
       >
         <label>
@@ -171,17 +178,19 @@ export function MixCoach({
               />
             </label>
           )}
-          {!ear&&<label>
-            <input
-              type="checkbox"
-              checked={local}
-              onChange={(e) => {
-                reset();
-                enable(e.target.checked);
-              }}
-            />{" "}
-            <span>Dùng Ollama trên máy</span>
-          </label>}
+          {!ear && (
+            <label>
+              <input
+                type="checkbox"
+                checked={local}
+                onChange={(e) => {
+                  reset();
+                  enable(e.target.checked);
+                }}
+              />{" "}
+              <span>Dùng Ollama trên máy</span>
+            </label>
+          )}
           {busy ? (
             <button type="button" onClick={reset}>
               Hủy

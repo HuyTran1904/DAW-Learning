@@ -108,13 +108,32 @@ def _build(root: Path) -> str:
                 save(root/"state.json",{"active":version,"previous":active(root)})
             return version
     with tempfile.NamedTemporaryFile(dir=root,delete=False) as f:
-            tmp=Path(f.name)
+        tmp=Path(f.name)
     try:
         with closing(sqlite3.connect(tmp)) as db, db:
-            db.execute("CREATE VIRTUAL TABLE chunks USING fts5(terms,payload UNINDEXED)")
-            for r in rows:
+            previous=active(root)
+            if previous:
+                try:
+                    path=verify(root,previous)
+                    meta=json.loads((root/(previous+".json")).read_text("utf8"))
+                    if meta["normalizer"]==manifest["normalizer"]:
+                        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as src:
+                            src.backup(db)
+                except (ValueError,OSError,KeyError):
+                    # Rebuild from reviewed notes if the previous generation cannot be read.
+                    pass
+            db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS chunks USING fts5(terms,payload UNINDEXED)")
+            db.execute("PRAGMA secure_delete=ON")
+            stored={i:digest(json.loads(doc)) for i,doc in db.execute("SELECT rowid,payload FROM chunks")}
+            # Preserve the deterministic order of the clean build, including tied ranks.
+            for i,r in enumerate(rows,1):
+                if stored.get(i)==digest(r):
+                    continue
                 tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author")))
-                db.execute("INSERT INTO chunks VALUES(?,?)",(" ".join(sorted(tokens)),json.dumps(r)))
+                db.execute("INSERT OR REPLACE INTO chunks(rowid,terms,payload) VALUES(?,?,?)",
+                           (i," ".join(sorted(tokens)),json.dumps(r)))
+            db.execute("DELETE FROM chunks WHERE rowid>?",(len(rows),))
+            db.execute("INSERT INTO chunks(chunks) VALUES('integrity-check')")
             if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
                 raise ValueError("integrity")
         tmp.replace(dest)
@@ -139,7 +158,7 @@ def verify(root: Path, version: str) -> Path:
     manifest=json.loads((root/(version+".json")).read_text("utf8"))
     path=root/(version+".sqlite3")
     checksum=manifest.pop("sha256")
-    if digest(manifest)!=version or manifest["schema"]!=SCHEMA or hashlib.sha256(path.read_bytes()).hexdigest()!=checksum:
+    if digest(manifest)!=version or manifest.get("schema")!=SCHEMA or hashlib.sha256(path.read_bytes()).hexdigest()!=checksum:
         raise ValueError("incompatible index")
     return path
 

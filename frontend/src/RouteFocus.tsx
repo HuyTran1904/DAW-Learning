@@ -12,21 +12,28 @@ export function RouteFocus() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else if (type === "POP" && y !== undefined) window.scrollTo(0, y);
     else if (changed && type !== "POP") {
-      window.scrollTo(0, 0);
+      if (scrollY) window.scrollTo(0, 0);
       document.querySelector("main")?.focus({ preventScroll: true });
     }
-    if(typeof ResizeObserver==="undefined") return
-    const observer = new ResizeObserver(()=>{
-      if(y!==undefined && document.documentElement.scrollHeight>=innerHeight+y){
-        window.scrollTo(0,y)
-        observer.disconnect()
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      if (
+        y !== undefined &&
+        document.documentElement.scrollHeight >= innerHeight + y
+      ) {
+        window.scrollTo(0, y);
+        observer.disconnect();
       }
-    })
-    if(!hash && type==="POP" && y!==undefined && y>scrollY)observer.observe(document.body)
+    });
+    if (!hash && type === "POP" && y !== undefined && y > scrollY)
+      observer.observe(document.body);
     const remember = () => positions.current.set(key, scrollY);
     remember();
     window.addEventListener("scroll", remember);
-    return () => {observer.disconnect(); window.removeEventListener("scroll", remember)};
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", remember);
+    };
   }, [key, pathname, hash, type]);
   return null;
 }

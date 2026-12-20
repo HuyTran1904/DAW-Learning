@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import pytest
+pytest.importorskip('fastapi')
 from api import coaching as c
 from api.mix_coach import Question
 

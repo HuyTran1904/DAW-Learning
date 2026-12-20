@@ -4,6 +4,7 @@ from io import BytesIO
 import numpy as np
 import pytest
 import soundfile as sf
+pytest.importorskip('fastapi')
 from api.mix_coach import Question, measure
 from coach.audio import supports_mp3
 
@@ -57,3 +58,26 @@ def test_boundaries() -> None:
         assert ask("peak",wav("mp3")).observations
     diff=measure(Question(question="đỉnh",aligned=True),wav(),wav(level=.5*10**(-6/20)),0,None)
     assert diff.observations[1].value-diff.observations[0].value==pytest.approx(-6,abs=.002)
+
+
+def test_request_bounds_and_source(tmp_path,monkeypatch) -> None:
+    from urllib.parse import quote
+    from fastapi.testclient import TestClient
+    from api.main import create_app
+    from api import coaching
+    from coach.audio import MAX_UPLOAD_BYTES
+    original=coaching.coach
+    monkeypatch.setattr(coaching,"coach",lambda *args:original(*args,root=tmp_path/"kb"))
+    raw=wav()
+    headers={"x-classroom":"1","x-question":quote(Question(question="mono").model_dump_json())}
+    route="/api/v1/mix-coach?size="+str(len(raw))
+    with TestClient(create_app(tmp_path/"temp.sqlite3"),base_url="http://127.0.0.1") as client:
+        assert client.post(route,content=raw).status_code==403
+        assert client.post(route,content=raw,headers={**headers,"content-length":str(2*MAX_UPLOAD_BYTES+1)}).status_code==413
+        assert client.post(route,content=raw,headers={**headers,"x-question":"{}"}).status_code==422
+        assert client.post(route,content=b"bad",headers=headers).status_code==422
+        answer=client.post(route+"&start=3&duration=4",content=raw,headers=headers).json()
+        assert answer["listen_window"]==[4,4.5]
+        assert answer["sources"][0]["id"].startswith("fl-fold:")
+        assert answer["lesson_id"]=="stereo_width"
+        assert not (tmp_path/"temp.sqlite3").exists()

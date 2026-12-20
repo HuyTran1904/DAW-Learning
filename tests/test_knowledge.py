@@ -33,3 +33,24 @@ def test_permissions() -> None:
 def test_legacy(tmp_path: Path) -> None:
     new=evaluate("legacy",tmp_path)["new"]
     assert (new["top1"],new["empty"])==(24,4)
+
+
+def test_partial_build_and_failure(tmp_path: Path,monkeypatch) -> None:
+    original=kb.build(tmp_path)
+    rows=kb.catalog()
+    changed=[*rows[:-1],{**rows[-1],"note":"Updated note for the incremental build fixture"}]
+    monkeypatch.setattr(kb,"catalog",lambda:changed)
+    def interrupt(text: str) -> set[str]:
+        raise RuntimeError("interrupted")
+    real=kb.terms
+    monkeypatch.setattr(kb,"terms",interrupt)
+    with pytest.raises(RuntimeError):
+        kb.build(tmp_path)
+    assert kb.active(tmp_path)==original
+    calls=[]
+    def count(text: str) -> set[str]:
+        calls.append(text)
+        return real(text)
+    monkeypatch.setattr(kb,"terms",count)
+    assert kb.build(tmp_path)!=original and len(calls)==1
+    assert kb.rollback(tmp_path)==original

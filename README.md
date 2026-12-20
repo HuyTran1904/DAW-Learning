@@ -1,5 +1,9 @@
 # Music Production Coach AI
 
+## DAW Learning 3.0 trên PC
+
+Xem [hướng dẫn Coach, kho nguồn và nghiệm thu](docs/COACH-3.md). Sau khi build, mở bằng `start-v2.cmd`, chọn Studio → AI Coach. Tra cứu ngoại tuyến luôn sẵn có, Ollama là tùy chọn. Các bước V1 bên dưới được giữ nguyên.
+
 ## DAW Learning 2.0 · bản thử riêng trên Windows
 
 Trong **Hồ sơ**, chọn **Tải bản sao** để tạo snapshot. Để thử khôi phục, chọn tệp SQLite tin cậy, kiểm tra số bản ghi và xác nhận tạo bản riêng. Ứng dụng tạo tệp recovered-… cạnh thư viện thử và hiển thị lệnh mở bằng `start-v2.cmd --copy` kèm mã bản sao. Dừng phiên V2 trước khi mở lại. Chạy `start-v2.cmd` không tham số để về thư viện trước đó.

@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import re
+import tempfile
 import time
 import subprocess
 import xml.etree.ElementTree as ET
@@ -52,9 +53,13 @@ def fetch(url: str, robot: bool=False) -> tuple[str,str]:
 
 def save(path: Path, data: object) -> None:
     path.parent.mkdir(exist_ok=True,parents=True)
-    temp=path.with_suffix(".pending")
-    temp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
-    temp.replace(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as handle:
+        temp=Path(handle.name)
+    try:
+        temp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf8")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def collect(root: Path=ROOT, resume: bool=False) -> dict:

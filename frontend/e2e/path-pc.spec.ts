@@ -11,7 +11,10 @@ for (const [from, to, y] of [
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto(server.url + "/" + from);
     await page.locator("main h1").first().waitFor();
-    await page.waitForFunction(n=>document.documentElement.scrollHeight>=innerHeight+n,y)
+    await page.waitForFunction(
+      (n) => document.documentElement.scrollHeight >= innerHeight + n,
+      y,
+    );
     await page.evaluate((n) => scrollTo(0, n), y);
     const pos = await page.evaluate(() => scrollY);
     expect(pos).toBeGreaterThan(400);

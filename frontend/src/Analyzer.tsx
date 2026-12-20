@@ -81,7 +81,15 @@ export function Analyzer() {
     [length, duration] = useState(10),
     [project, name] = useState(""),
     [version, take] = useState("");
-  const [epoch,renew]=useState(0)
+  const [epoch, renew] = useState(0);
+  const [custom, selectRange] = useState(false);
+  const measuring = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      measuring.current?.abort();
+    },
+    [],
+  );
   const audio = useRef<HTMLAudioElement>(null);
   useEffect(() => {
     if (!file) return;
@@ -91,7 +99,10 @@ export function Analyzer() {
   }, [file]);
   async function measure(mode: "full" | "end" | "range" | "save") {
     if (!file) return;
-    renew(n=>n+1)
+    measuring.current?.abort();
+    const abort = new AbortController();
+    measuring.current = abort;
+    renew((n) => n + 1);
     const saving = mode === "save";
     const query =
       saving && data
@@ -104,11 +115,12 @@ export function Analyzer() {
             ? "&start=" + start + "&duration=" + length
             : "";
     wait(true);
-    say("Đang đo trên máy…");
+    say(saving ? "Đang lưu trên máy…" : "Đang đo trên máy…");
     audio.current?.pause();
     try {
       const response = await fetch("/api/v1/analyze?save=" + saving + query, {
         method: "POST",
+        signal: abort.signal,
         headers: {
           "x-classroom": "1",
           "x-project": encodeURIComponent(project),
@@ -118,12 +130,15 @@ export function Analyzer() {
       });
       if (!response.ok) throw Error();
       const result: Analysis = await response.json();
+      if (abort.signal.aborted) return;
+      selectRange(false);
       set(result);
       at(result.start);
       duration(result.duration);
       if (audio.current) audio.current.currentTime = result.start;
       say(saving ? "Đã lưu phiên bản" : "Đã đo đoạn đã chọn");
     } catch {
+      if (abort.signal.aborted) return;
       say(
         saving
           ? "Chưa lưu được. Kiểm tra tên và phiên bản trùng."
@@ -131,12 +146,13 @@ export function Analyzer() {
       );
       if (!saving) set(undefined);
     } finally {
-      wait(false);
+      if (measuring.current === abort) wait(false);
     }
   }
   function play() {
     if (!audio.current || !data) return;
-    window.dispatchEvent(new Event("stopcoach"));audio.current.currentTime = data.start;
+    window.dispatchEvent(new Event("stopcoach"));
+    audio.current.currentTime = data.start;
     void audio.current
       .play()
       .catch(() => say("Trình duyệt không phát được định dạng này."));
@@ -156,7 +172,9 @@ export function Analyzer() {
             type="file"
             accept=".wav,.flac,.mp3"
             onChange={(e) => {
-              renew(n=>n+1);audio.current?.pause()
+              selectRange(false);
+              renew((n) => n + 1);
+              audio.current?.pause();
               const f = e.target.files?.[0];
               set(undefined);
               source("");
@@ -183,7 +201,14 @@ export function Analyzer() {
                   min={0}
                   step={0.1}
                   value={start}
-                  onChange={(e) => {renew(n=>n+1);audio.current?.pause();set(undefined);at(+e.target.value)}}
+                  onChange={(e) => {
+                    selectRange(true);
+                    say("Chọn Đo đoạn để dùng mốc mới.");
+                    renew((n) => n + 1);
+                    audio.current?.pause();
+                    set(undefined);
+                    at(+e.target.value);
+                  }}
                 />
               </label>
               <label>
@@ -193,7 +218,14 @@ export function Analyzer() {
                   min={0.5}
                   step={0.5}
                   value={length}
-                  onChange={(e) => {renew(n=>n+1);audio.current?.pause();set(undefined);duration(+e.target.value)}}
+                  onChange={(e) => {
+                    selectRange(true);
+                    say("Chọn Đo đoạn để dùng mốc mới.");
+                    renew((n) => n + 1);
+                    audio.current?.pause();
+                    set(undefined);
+                    duration(+e.target.value);
+                  }}
                 />
               </label>
               <button onClick={() => measure("range")}>Đo đoạn</button>
@@ -202,7 +234,25 @@ export function Analyzer() {
         )}
       </fieldset>
       <p role="status">{status}</p>
-      {!busy&&<MixCoach key={epoch} file={file} data={data} stop={()=>audio.current?.pause()} />}
+      {busy && !status.includes("lưu") && (
+        <button
+          onClick={() => {
+            measuring.current?.abort();
+            wait(false);
+            say("Đã hủy đo");
+          }}
+        >
+          Hủy đo
+        </button>
+      )}
+      {!busy && !custom && (
+        <MixCoach
+          key={epoch}
+          file={file}
+          data={data}
+          stop={() => audio.current?.pause()}
+        />
+      )}
       {src && (
         <audio
           ref={audio}
