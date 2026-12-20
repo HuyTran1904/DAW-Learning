@@ -11,7 +11,11 @@
     "topics": "delay theo nhịp Fruity Delay 3",
     "concepts": [
       "Fruity Delay 3",
-      "delay theo nhịp"
+      "delay theo nhịp",
+      "Delay 3",
+      "đồng bộ echo",
+      "echo theo tempo",
+      "tempo sync"
     ],
     "exercise": {
       "question": "Vì sao tiếng nhại bị trượt khi đổi tempo?",
@@ -69,7 +73,10 @@
     "topics": "mật độ phản xạ Fruity Reeverb 2",
     "concepts": [
       "Fruity Reeverb 2",
-      "mật độ phản xạ"
+      "mật độ phản xạ",
+      "Reeverb 2",
+      "Reverb 2",
+      "reeverb diffusion"
     ],
     "exercise": {
       "question": "Làm sao để tiếng phòng bớt rời rạc?",
@@ -301,7 +308,8 @@
     "topics": "flangus spread Fruity Flangus",
     "concepts": [
       "Fruity Flangus",
-      "flangus spread"
+      "flangus spread",
+      "flangus"
     ],
     "exercise": {
       "question": "Làm sao giảm cảm giác nhiều tiếng quét giống hệt nhau?",
@@ -359,7 +367,11 @@
     "topics": "đáp ứng xung Fruity Convolver",
     "concepts": [
       "Fruity Convolver",
-      "đáp ứng xung"
+      "đáp ứng xung",
+      "IR phòng",
+      "IR reverb",
+      "convolver FL",
+      "reverb tích chập"
     ],
     "exercise": {
       "question": "Làm sao thử hai không gian trên cùng một giọng đọc?",
@@ -417,7 +429,8 @@
     "topics": "đồng bộ love philter Fruity Love Philter",
     "concepts": [
       "Fruity Love Philter",
-      "đồng bộ love philter"
+      "đồng bộ love philter",
+      "Love Philter"
     ],
     "exercise": {
       "question": "Vì sao nhịp lọc vào khác chỗ khi phát từ giữa bài?",
@@ -475,7 +488,10 @@
     "topics": "tần số cắt Fruity Filter",
     "concepts": [
       "Fruity Filter",
-      "tần số cắt"
+      "tần số cắt",
+      "lọc thông thấp",
+      "lowpass filter",
+      "filter cutoff"
     ],
     "exercise": {
       "question": "Làm sao làm tối một pad mà không viết lại hợp âm?",
@@ -649,7 +665,9 @@
     "topics": "chống aliasing Fruity WaveShaper",
     "concepts": [
       "Fruity WaveShaper",
-      "chống aliasing"
+      "chống aliasing",
+      "WaveShaper",
+      "wave shaper"
     ],
     "exercise": {
       "question": "Làm sao kiểm tra tiếng lạ khi bóp méo nốt cao?",
@@ -765,7 +783,8 @@
     "topics": "soft clipping Fruity Soft Clipper",
     "concepts": [
       "Fruity Soft Clipper",
-      "soft clipping"
+      "soft clipping",
+      "Soft Clipper"
     ],
     "exercise": {
       "question": "Làm sao kiểm tra tiếng trống có mất độ bật khi cắt đỉnh?",
@@ -939,7 +958,8 @@
     "topics": "peak controller decay Fruity Peak Controller",
     "concepts": [
       "Fruity Peak Controller",
-      "peak controller decay"
+      "peak controller decay",
+      "Peak Controller"
     ],
     "exercise": {
       "question": "Làm sao cho bass trở lại chậm hơn sau cú kick?",
@@ -1635,7 +1655,8 @@
     "topics": "độ lệch pha stereo Fruity Stereo Enhancer",
     "concepts": [
       "Fruity Stereo Enhancer",
-      "độ lệch pha stereo"
+      "độ lệch pha stereo",
+      "Stereo Enhancer"
     ],
     "exercise": {
       "question": "Vì sao tiếng bè rộng hơn nhưng yếu đi khi nghe một loa?",
@@ -1867,7 +1888,8 @@
     "topics": "cao độ modulator Fruity DX10",
     "concepts": [
       "Fruity DX10",
-      "cao độ modulator"
+      "cao độ modulator",
+      "DX10"
     ],
     "exercise": {
       "question": "Làm sao đổi chất kim loại mà giữ nốt phím?",
@@ -2215,7 +2237,8 @@
     "topics": "khoảng cách hạt Fruity Granulizer",
     "concepts": [
       "Fruity Granulizer",
-      "khoảng cách hạt"
+      "khoảng cách hạt",
+      "granulizer"
     ],
     "exercise": {
       "question": "Làm sao kéo chậm chuyển động của âm hạt?",
@@ -2273,7 +2296,8 @@
     "topics": "nhật ký phối khí Fruity NoteBook 2",
     "concepts": [
       "Fruity NoteBook 2",
-      "nhật ký phối khí"
+      "nhật ký phối khí",
+      "Notebook 2"
     ],
     "exercise": {
       "question": "Làm sao nhớ lý do bỏ lớp đàn ở verse sau khi mở lại dự án?",

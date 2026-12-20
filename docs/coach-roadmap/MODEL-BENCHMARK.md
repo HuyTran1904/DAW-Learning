@@ -28,3 +28,25 @@ Môi trường phụ dùng onnxruntime 1.22.1, tokenizers 0.21.4, flatbuffers 25
 ## Sinh bài luyện
 
 Ollama qwen2.5:0.5b trên CPU, model a8b0c5157701. Endpoint embed trả 501. Chat xác minh được kế hoạch hai nguồn Delay và Reeverb trong 7.75 giây, Newtone 3.17 giây, Soft Clipper 3.30 giây. Xem ollama/ollama.log. Trình duyệt trên 8767 cũng trả bài hai nguồn. Đây là ba ca chạy chức năng. Chưa có bằng chứng mô hình đủ tốt làm gia sư tự do, chưa so sánh mô hình lớn hơn hoặc kiểm định chất lượng lời giảng.
+
+## Đo sau 5eaf5cf
+
+profileMini/held.json so sánh cùng 20 câu FL trên kho 170 bài có cấu trúc. Bản MiniLM lượng tử hóa có 59 bài được phép nhúng, dùng CPU. Máy đồng thời chạy hai worker Edge nên thời gian chỉ để tham khảo. Đỉnh working set toàn tiến trình trước tải là 47,38 MiB, sau thử 539,49 MiB, không phải riêng phần cấp phát cho trọng số. Nạp mô hình 1124 ms. Lượt so sánh tốn 2,81 giây CPU trong 2,13 giây thực, có nhiều luồng. Lượt gọi lại đúng hàm hybrid.search với bộ đệm nóng tốn 1,531 giây CPU, trung vị 38,07 ms, P95 42,07 ms.
+
+| Cách tìm | Đúng đầu | Ba vị trí đầu | MRR@5 |
+|---|---:|---:|---:|
+| FTS5 | 14 | 14 | .7000 |
+| Dense | 8 | 11 | .4792 |
+| RRF | 15 | 17 | .8000 |
+| RRF xếp lại | 17 | 17 | .8500 |
+| Đường gọi thật khi bật rerank | 14 | 14 | .7000 |
+
+Bước kiểm tra của ứng dụng giữ lại ứng viên có hỗ trợ từ FTS. Không lấy số xếp lại độc lập làm kết quả ứng dụng. Các ca kiểm tra công cụ ở tests/test_compare_studio35.py. Không đọc câu hay nhãn held để sửa từ điển.
+
+## Thử tên rút gọn trong mục lục FL Studio
+
+Trước khi giới hạn theo nền tảng, productMini trên cùng 20 câu chuyên đề held ghi FTS5 19/20, dense 8/20, RRF 19/20, xếp lại độc lập 17/20 và đường gọi thực tế 19/20. Với đường gọi thực tế, Hit@3 cũng là 19/20 và MRR@5 .95. productEval trên 150 câu tổng quát giảm từ 119 xuống 118 ở Hit@1, MRR .8278. Hai bộ đánh giá khác nhau. Chưa bật mô hình mặc định.
+
+## Đo cuối trên đường gọi của ứng dụng
+
+workflowMini dùng chỉ mục a0aeeee77fc5c9566af03983eaf41bc293ba7824fe4dd01563048a94552f717f. Lọc ứng viên chỉ dẫn thao tác theo phần mềm được nêu rõ. Không sửa bộ câu hỏi đóng băng. Trên 20 câu FL Studio held, FTS5 và đường gọi opt-in đều 19/20 cho Hit@1 và Hit@3, MRR@5 .95. Dense 8/20, RRF 19/20, xếp lại độc lập 17/20 ở vị trí đầu. Thời gian gọi sau khi có cache, trung vị 50,21 ms và P95 72,71 ms, CPU 1,953 giây cho 20 câu. Đỉnh working set 549,61 MiB tính cả tiến trình. Chạy cùng lúc với kiểm thử, không dùng để suy ra tốc độ máy khác. Không thấy lợi ích số câu đúng khi bật embedding trên bộ này. Không đổi mặc định.

@@ -369,11 +369,31 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     intent=parse(query[:500])
     if intent.clarify:
         return version,[]
+    original=phrases(query[:500])
+    # Platform names restrict tool-specific procedures, not general music lessons.
+    fl=bool(original & {"fl","fl studio","fruity","fruity loops"})
+    web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio"})
+    live=bool(original & {"ableton","ableton live"})
+    other=bool(original & {"audacity","scipy","librosa","numpy"})
+    def compatible(sid: str) -> bool:
+        if sid.startswith("fl-"):
+            return fl or not (web or live or other)
+        if sid.startswith("web-"):
+            return web or not (fl or live or other)
+        if sid.startswith("live-"):
+            return live or not (fl or web or other)
+        return True
     if intent.source:
+        if not compatible(intent.source):
+            return version,[]
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
     matches_by_section=matching_sections(query[:500])
-    original=phrases(query[:500])
+    if web:
+        if original & {"ir phong","ir reverb","reverb tich chap"}:
+            matches_by_section.setdefault("ConvolverNode · buffer",set()).add("impulse response")
+        if original & {"loc thong thap","lowpass","lowpass filter","low pass"}:
+            matches_by_section.setdefault("BiquadFilterNode · frequency",set()).add("lowpass filter")
     query=expand_music(query[:500])
     tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
@@ -398,7 +418,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             r=json.loads(raw)
             if digest(r) not in allowed or not permitted(r):
                 continue
-            if "fl" in old.words(query) and (r.get("daw")=="Audacity" or r["id"].startswith(("live-","web-"))):
+            if not compatible(r["id"]) or (fl and not other and r.get("daw")=="Audacity"):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts

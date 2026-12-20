@@ -52,7 +52,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("automation","fl-automation")
     if has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
-    if has("midi|controller|ban phim|keyboard"):
+    if has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller")):
         if has("tre|latency|delay|buffer"):
             return lesson("latency","fl-audio","device")
         if has("xuat|export"):

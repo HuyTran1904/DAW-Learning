@@ -105,3 +105,9 @@ verifiedEval, mã chỉ mục 24fce1c69c5e260f8e9eac840681621590c57c907860f21254
 | Đúng nguồn đầu trong câu trả lời | 118/150 | Kiểm tra tách biệt |
 
 FAIL. 28 câu trả nguồn khác, 4 câu thiếu nguồn. Cả 146 mã dẫn đều có trong kho. Chưa thẩm định từng phát biểu theo nội dung gốc. 50/50 kiểm tra chuyển lượt và 60/60 kiểm tra phạm vi là kết quả theo chương trình, không đại diện cho hiệu quả học. Không bật dense mặc định.
+
+## P3/P9 · Sau bổ sung tên plugin và phân biệt phần mềm
+
+Kết quả cuối ở workflowEval. Giữ nguyên tập đã khóa. Bộ FL Studio chuyên đề 20 câu không thay thế bộ tổng quát. 150 câu dev đạt hết, 150 câu held vẫn FAIL 119/150 Hit@1, 131/150 Hit@3 và .8311 MRR@5. Số câu trả đúng nguồn đầu là 118, sai nguồn 24, không dẫn 8. So với verifiedEval có ít hơn 4 câu dẫn sai và nhiều hơn 4 câu thiếu nguồn. Không suy ra rằng các lượt không dẫn đều hợp lý. 142 mã đã đối chiếu đều tồn tại. Cần đánh giá độc lập xem mỗi lập luận có đúng với nguồn.
+
+Đã đối chiếu từng bản ghi của bốn tệp JSON offline, cùng chỉ mục với held, 240/240. workflowQA qua 24+4, 172 mục hợp lệ. C50 qua tiêu chí tự động 50/50 và 60/60 ca phạm vi. Bộ fresh đạt 60/60 nhưng đã dùng trong phát triển.

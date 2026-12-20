@@ -29,3 +29,9 @@ Collector trước đây lưu một cờ locator cho cả trang. Với resume, S
 ## P3/P9 · Sai nguồn do thể loại và mã thoát bỏ sót lỗi
 
 sectionEval và suppEval có **239/240**, ca 19 validation yêu cầu voicing piano. Từ điển mới coi tên thể loại riêng lẻ là chỉ dấu của bài nhịp. Xóa ưu tiên này, chỉ dùng tổ hợp nêu rõ kỹ năng. tools.coach_eval nay trả mã 1 khi không có câu trả lời hoặc có ca sai. Lệnh cũ luôn trả mã 0 dù JSON ghi nhận ca sai. Không sửa nhãn. suppPy thất bại ở một ca do lời giải thích nâng cao chưa nêu tên Simpler. Đã bổ sung tên nhạc cụ vào lời giảng. fixRegression 17/17.
+
+## P3 · Tên plugin và ngữ cảnh
+
+termsRed có 8 lỗi trong 10 ca từ viết gọn, termsGreen còn 1 do Peak Controller bị coi là thiết bị MIDI nếu trong câu có kick. Giữ thao tác MIDI khi người dùng nói rõ bàn phím hoặc MIDI, tách tên hiệu ứng khỏi controller độc lập. termsFixed 38/38. productPy qua 1199 ca trên bộ đã có lúc bắt đầu. Trong khi xem lại các truy vấn độc lập, workflowRed tái hiện 3 lỗi chuyển từ Web Audio hoặc Ableton Live sang FL Studio. Không dùng nhãn held để chỉnh từ điển.
+
+workflowGreen qua 29/29 ca sau khi dùng ngữ cảnh phần mềm ở cả hai bước chọn nguồn trực tiếp và tìm chỉ mục. Kiểm tra Web Audio chọn BiquadFilterNode, Peak Controller dùng đúng plugin, MIDI vẫn ra FPC. Một câu nêu Ableton mà không có tài liệu phù hợp sẽ không tự dùng thao tác FL Studio. Phạm vi lọc hiện có các tên DAW và công cụ đã hỗ trợ, chưa đủ cho tất cả phần mềm.

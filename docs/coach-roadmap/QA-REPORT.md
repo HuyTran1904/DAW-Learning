@@ -34,3 +34,9 @@ Trạng thái chưa đủ điều kiện phát hành. Mã ứng dụng 205223b v
 - verifiedPC chạy lại 16/16 Edge sau thay đổi nội dung. Chỉ chạy nhóm Coach, hội thoại, cách ly và nghe. Lần chạy toàn bộ 70 ca trước đó ở clean35 diễn ra trước khi thêm ca lý thuyết.
 - verifiedPreview trên 8767, HTTP 200. Live.log với 6 kích thước PC, hai lượt hỏi Simpler giữ đúng mục và có giải thích kỹ thuật. Hỏi tiếp voicing neo-soul chuyển sang mục four possible voicings. nav.log ghi 10 trang ở 1366×768, không có lỗi console, pageerror hoặc yêu cầu HTTP ngoài máy. Đã xem ảnh bài tập và Coach. Kiểm tra điều hướng không thay cho thao tác đầy đủ.
 - verifiedEval kiểm tra từng JSON cùng phiên bản chỉ mục. Bộ cũ 240/240, 50 hội thoại, phạm vi 60/60. Held vẫn FAIL, xem EVALUATION.md. verifiedQA 172 bản ghi hợp lệ và legacy 24+4. Không tuyên bố chất lượng giảng dạy dựa trên các kiểm tra này.
+
+## Sau 5eaf5cf · giao diện PC và truy xuất
+
+checkpointPC và productPC mỗi lượt đều 71/71 trong 2,9 phút với 2 worker. Lần thứ hai có thay đổi tên rút gọn của các plugin. Sau bước lọc phần mềm trong coach/knowledge.py, workflowPC chạy lại 16 ca liên quan, 16 qua. workflowPreview thử 6 kích thước, hội thoại Simpler, Web Audio, Peak Controller và piano neo-soul bằng Edge trên ứng dụng thật. File ảnh ở .local-grading/road35/workflowPreview. Xem EVALUATION.md và MODEL-BENCHMARK.md cho điểm cuối.
+
+workflowPy chạy toàn bộ sau lọc phần mềm, 1206 passed trong 106,19 giây. Còn hai cảnh báo deprecation từ Starlette và Altair qua Streamlit. workflowPreview/nav.log mở lại 10 trang bằng Edge, không ghi nhận lỗi console hoặc request ngoài máy.
