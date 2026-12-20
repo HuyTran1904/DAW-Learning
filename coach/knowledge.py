@@ -40,6 +40,46 @@ def terms(text: str) -> set[str]:
     return (old.words(text+" "+extra)-STOP)|{u.replace(",",".").replace(" ","") for u in units}
 
 
+def expand_music(text: str) -> str:
+    """Expand relational language to musical terms before ranking. No source IDs."""
+    q=fold(text)
+    def has(pattern: str) -> bool:
+        return re.search(r"\b(?:"+pattern+r")\b",q) is not None
+    hints=[]
+    if has("nhay|nhay quang") and has("buoc|lien bac"):
+        if has("nhay vao|nhay toi|nhay len|nhay xuong") and has("phach manh|nhan manh"):
+            hints.append("nốt tựa appoggiatura")
+        if has("buoc vao|lien bac vao") and has("nhay ra|nhay nguoc|nhay khoi"):
+            hints.append("nốt thoát escape tone")
+    if has("theu|not lan can") and has("tren") and has("duoi"):
+        hints.append("thêu kép")
+    if has("truoc am at|tien at|predominant"):
+        hints.append("chức năng hòa âm")
+    if has("motif|mo tip|mo-tif") and has("vai not|hai not|not dau|trich|mot phan"):
+        hints.append("mảnh motif")
+    if has("cau nhac|giai dieu") and has("ben trong|cat nho|ngat o|chia nho"):
+        hints.append("chia câu nửa câu")
+    if has("tiep dien|continuation") and has("mo dau|y nhac|trinh bay"):
+        hints.append("sentence")
+    if has("cau sau|cau thu hai") and has("tra loi|dap lai|ket chac"):
+        hints.append("cặp câu hỏi đáp")
+    if has("ket|ket thuc") and has("mo|bat dau") and has("vua|dong thoi|cung luc") and has("hop am|cau nhac"):
+        hints.append("elision")
+    if has("cac be|voicing|be dan") and has("mo rong|dan rong|khoang cach"):
+        hints.append("voicing rộng bè mở")
+    if has("nhac pop|bai pop|ca khuc pop") and has("cac phan|sap xep|cau truc"):
+        hints.append("song forms arrangement")
+    if has("im lang|ngat het|dung han") and has("chuyen doan|doan moi|phan dem"):
+        hints.append("drop silence")
+    if has("reverb|vang") and has("r&b|rnb") and has("giong|vocal|hat"):
+        hints.append("vocal reverb backbeat")
+    if has("mixer") and has("control|controls|dieu khien|can gat"):
+        hints.append("mixer controls fader")
+    if has("buong phim|nha phim|tha phim") and has("ngan|keo dai|tat dan"):
+        hints.append("release envelope")
+    return text+" "+" ".join(hints) if hints else text
+
+
 def phrases(text: str) -> set[str]:
     """Keep meter, chord symbols and phrase boundaries before discarding stop words."""
     words=re.findall(r"[a-z0-9]+(?:/[0-9]+)?",fold(text))
@@ -212,7 +252,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if intent.source:
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
-    tokens={t for t in terms(query[:500]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
+    query=expand_music(query[:500])
+    tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
     concepts=phrases(query)

@@ -177,15 +177,35 @@ export function Analyzer() {
   return (
     <>
       <Link to="/studio">← Studio</Link>
-      <h1>Phân tích âm thanh</h1>
+      <h1 className="studioTitle">Phân tích âm thanh</h1>
       <p>
         WAV, FLAC hoặc MP3 được hỗ trợ trên máy · tối đa 96 MiB, 300 giây. Tệp
         dài được đo theo đoạn. Âm thanh ở lại trên máy.
       </p>
-      <fieldset className="room" disabled={busy}>
+      <fieldset
+        className="room dropAudio"
+        disabled={busy}
+        onDragOver={(e) => {
+          e.preventDefault();
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          if (busy || !input.current) return;
+          if (
+            e.dataTransfer.files.length !== 1 ||
+            !/\.(wav|mp3|flac)$/i.test(e.dataTransfer.files[0].name)
+          ) {
+            say("Kéo một tệp WAV, MP3 hoặc FLAC vào đây.");
+            return;
+          }
+          input.current.files = e.dataTransfer.files;
+          input.current.dispatchEvent(new Event("change", { bubbles: true }));
+        }}
+      >
         <label>
-          Chọn âm thanh
+          Chọn âm thanh · hoặc kéo thả vào đây
           <input
+            aria-label="Chọn âm thanh"
             ref={input}
             type="file"
             accept=".wav,.flac,.mp3"

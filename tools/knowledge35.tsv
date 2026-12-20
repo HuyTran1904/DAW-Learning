@@ -1,0 +1,101 @@
+split	id	first	second	third
+dev	fl-playlist	Ở đâu trong Playlist có thể ghi tên từng khúc?	Muốn quay lại đúng ô mở đầu bridge sau khi sửa bản phối thì đánh dấu sao?	Hai lần nghe chorus có bị lệch điểm vào, em dùng time marker thế nào?
+held	fl-piano	Piano roll cho tắt bám ô khi di nốt không?	Đầu nốt rơi giữa các vạch, snap có giúp thử vị trí mới?	Vẽ note hơi trước nhịp trên lưới của FL có cách kiểm tra nào?
+dev	fl-quant	Quantizer của FL chỉnh đầu note hay cả trường độ?	Thu đàn xong muốn sửa timing một phần mà giữ cảm giác gốc thì làm sao?	Tăng Start time trong công cụ quantize thì nên đối chiếu gì?
+held	fl-mixer	Em muốn hai nhạc cụ có fader độc lập, cần làm gì trong mixer?	Muốn thử tăng riêng bass mà không đụng kick trên FL thì chia insert ra sao?	Cho em bài tập nghe mức hai kênh bằng Mixer Controls.
+dev	fl-export	Muốn gửi từng insert cho bạn mix, FL có tùy chọn xuất nào?	Trước khi render stems có cần kiểm tra đường đi âm thanh không?	Sao các stem xuất từ Split mixer tracks cần cùng khoảng chọn?
+held	fl-automation	Làm sao vẽ đường tăng âm ở đoạn vào điệp khúc bằng Automation Clip?	Nhấp nút nào để tạo clip tự động cho thông số gốc của FL?	Tôi muốn kiểm tra chuyển đoạn sau khi vẽ automation nghe thế nào?
+dev	fl-strum	Tạo cảm giác rải hợp âm bằng Strum thế nào?	Trong FL chỉnh hướng quét các nốt đang nằm thẳng hàng ở đâu?	Khi các nốt hợp âm vào cùng tick, núm Start của Strum để nghe gì?
+held	fl-limiter	Tăng gain trước limiter của FL thì nên nghe gì ở đầu kick?	Muốn dùng trang LIMIT trong Fruity Limiter để so hai mức vào?	Nếu limiter làm snare kém bật có thể kiểm tra với bản bypass thế nào?
+dev	fl-peq2	Nên xem phổ trước hay sau khi đổi nốt trong Fruity Parametric EQ 2?	Đọc đồ thị PEQ2 thế nào để khỏi EQ theo mắt?	Có bài tập nghe EQ trong cả bài bằng PEQ 2 không?
+held	fl-audio	Vì sao tăng buffer lại thấy phím phản hồi chậm?	Mở bảng ASIO để thử giảm độ trễ ở đâu trong FL?	Âm bị nổ lách tách khi hạ kích thước buffer, nên thử gì?
+dev	fl-route	Làm sao lần theo đường gửi từ insert nguồn đến bus?	Khi nghe tiếng hiệu ứng hai lần thì cần xem routing nào trong FL?	Có thể thử tắt riêng đường nối từ kênh hát sang kênh nhận thế nào?
+held	fl-fold	Trong Mixer làm sao nghe tổng mono rồi trở về stereo?	Núm Stereo separation xoay về phía nào để thử gộp kênh?	Muốn kiểm tra bài trên một loa ngay trong FL mà không render lại thì dùng nút nào?
+dev	fl-pattern	Chỗ nào chọn mẫu trống tiếp theo trong FL?	Tìm pattern chưa dùng mà không làm mất câu bass đang viết thế nào?	Pattern 2 đã có rồi thì thêm nốt vào đó ra sao?
+held	fl-record	Record sáng nhưng không lưu phím MIDI có bộ lọc nào cần bật?	Ghi một take keyboard vào pattern rỗng trong FL có những bước nào?	Trong menu thu của FL nên chọn gì để ghi sự kiện nốt?
+dev	fl-fpc	Pad MIDI phát sai tiếng trống, đối chiếu số nốt ở đâu?	Có bài tập phân biệt pad kick và hi-hat trong FPC không?	Trong Channel Rack chỗ nào xem mapping MIDI note của FPC?
+held	fl-edit	Hủy chọn nốt đang được tô màu trong piano roll làm sao?	Cách kéo khung chỉ chọn vài note ở Piano Roll?	Nếu chọn vùng thời gian thay vì thân nốt trong Piano Roll thì khác gì?
+dev	fl-midi-export	Muốn chuyển nốt sang phần mềm ký âm bằng MIDI thì xuất chỗ nào?	Trước khi export MIDI từ project đang làm có cần lưu riêng không?	File MIDI xuất từ FL có truyền cả màu tiếng plugin qua máy bạn không?
+held	fl-midi	Đã cắm đàn ngoài nhưng Input chưa bật, tìm Enable ở đâu?	Bấm keyboard không lên tín hiệu mà click chuột lại kêu thì kiểm tra đèn gì?	Chọn controller đầu vào nào để thử một phím trong FL?
+dev	fl-balance	Fruity Balance có dùng để thay đổi mức giữa hai đoạn được không?	Vẽ gain riêng của bè mà vẫn muốn giữ fader Mixer tự do thì dùng gì?	Thử tự động hóa volume trong Fruity Balance khi nghe cả nhóm bè thế nào?
+held	fl-misc	Nút release làm gì sau thời điểm nhả phím?	Trong envelope làm sao so đuôi ngân với độ dài note đã viết?	Tại sao rút ngắn MIDI chưa chắc dập tắt tiếng ngay khi buông đàn?
+dev	pop-form	Phác thảo song form trước khi trang trí bản pop có ích gì?	Sắp intro và điệp khúc bằng các pattern riêng rồi kiểm tra cấu trúc pop sao?	Có cách luyện nghe tổng thể bố cục ca khúc trước khi tập trung vào mix?
+held	pop-verse	Điểm khác nhau có thể nghe giữa verse và chorus là gì?	Dùng câu lặp dễ nhớ để nhận ra điệp khúc bằng cách nào?	Luyện xác định hook của verse chorus form nên đánh dấu chỗ nào?
+dev	pop-blues	Đếm mấy ô trước khi lặp chu kỳ twelve bar blues?	Muốn đánh dấu chỗ trở lại đầu vòng blues mười hai ô thì làm sao?	Có thể luyện theo dõi vòng hòa âm blues 12 bar bằng cách đếm thế nào?
+held	pop-drop	Nên thử khoảng trống trước lúc ca sĩ vào câu thế nào?	Drop to silence khác với việc thêm một lớp trống về cảm giác ra sao?	Cắt bè đệm để tạo tương phản trước hook, nghe gì khi bật lại?
+dev	pop-contrast	Nếu nhịp hát ở verse và chorus giống nhau thì có cách đổi độ tương phản nào?	Muốn điệp khúc có ít chữ chạy nhanh hơn, nên so vocal rhythm thế nào?	Đơn giản hóa tiết tấu lời ở hook có bắt buộc đổi cao độ không?
+held	pop-doubles	Hát đúp khác một lần hát ở màu giọng thế nào?	Đoạn nào nên thử vocal double để phân biệt verse và chorus?	Nghe tiếng double tracking giọng hát cần giữ mức phát thế nào?
+dev	pop-bvs	Backing vocals hỗ trợ hay che giọng chính thì kiểm tra gì?	Nghe bè riêng thấy ổn mà trong mix lại khó hiểu lời, so thế nào?	Tại sao phải nghe lại cả bài sau khi solo bè hát?
+held	rb-pino	Pino Palladino thử các vị trí bass trong nhịp như thế nào?	Với R&B đánh bass sau phách, sao cần nghe cùng cả nhóm?	Cho em bài thử behind the beat với bass điện, không chấm theo lưới.
+dev	rb-earned	Trong lời khuyên của Reitzas, cần nghe giọng cùng thành phần nhịp nào?	Xử lý reverb cho vocal RnB thì nghe quan hệ với backbeat ra sao?	Có thể kiểm tra hậu âm giọng hát R&B khi bật lại nhịp trống thế nào?
+held	rb-voicing	Một hợp âm R&B có nhiều cách trải nốt không?	Muốn thay màu hợp âm bằng cách nhân đôi một nốt thì nghe bè nào?	Đổi quãng một bè mà không đổi hợp âm gốc có tác dụng gì?
+dev	trap-splice	Trong Trap đường bass nhất thiết phải bám hết nhịp kick không?	Viết hai bassline trap trên một vòng kick để luyện tai thì bắt đầu ra sao?	Khi cho bass trap chạy khác trống, nên nghe chỗ gặp nhau thế nào?
+held	trap-potila	Trước khi đặt compressor xử lý kick bass trong Trap nên thử bước cân bằng nào?	Kick trong trap beat bị lẫn với bass có cần EQ ngay không?	Có cách nghe low end bản trap trước và sau khi hạ fader không?
+dev	itu-1770	Tiêu chuẩn nào mô tả true peak và độ lớn chương trình?	Muốn kiểm chứng kết quả LUFS bằng máy đo khác thì tham khảo khuyến nghị ITU nào?	BS.1770-5 có thể cho em biết bản nhạc có hay không?
+held	web-filter	Trong Web Audio, BiquadFilterNode dạng lowpass làm gì với phần cao?	Muốn nghe khác biệt khi hạ frequency của bộ lọc thông thấp trong trình duyệt thì làm sao?	Thông số nào trên BiquadFilterNode điều khiển vùng bắt đầu lọc?
+dev	web-comp	Khi hạ threshold của DynamicsCompressorNode nên nghe phần to ra sao?	Thử ảnh hưởng riêng của ngưỡng nén Web Audio cần giữ cố định gì?	Muốn thiết kế bài nghe compressor trong browser bằng tham số threshold thì làm thế nào?
+held	web-delay	Dùng DelayNode cho tiếng gõ thì làm sao nghe được hai lần đến?	Đổi delayTime khi có đường khô song song nghe ra điều gì?	Trong Web Audio có cách so khoảng cách giữa tiếng gốc và tiếng trễ không?
+dev	web-pan	StereoPannerNode cho chuyển tiếng từ giữa qua phải thế nào?	Bài nghe định vị trái phải trong trình duyệt nên dùng thông số pan nào?	Khi so ba vị trí stereo có cần đổi gain cùng lúc với pan không?
+held	web-gain	Tại sao thay đổi gain quá đột ngột trên trình duyệt có thể bị tách?	GainNode tác động lên từng mẫu âm thanh theo cách gì?	Cách so chuyển mức từ từ với đổi tức thì trong Web Audio?
+dev	web-wave	Đổi sóng sine thành square trên OscillatorNode có thể nghe gì?	Làm bài tập phân biệt dạng sóng trong trình duyệt thì giữ nguyên tần số không?	Tại sao cần cân mức khi thử đổi kiểu oscillator?
+held	web-analyse	Đổi fftSize của AnalyserNode ảnh hưởng độ chi tiết của phổ thế nào?	Trong Web Audio muốn thấy hai đỉnh gần nhau thì thử kích thước FFT nào?	Quan sát cùng nốt qua máy phân tích trên browser phải giữ dữ liệu gì cố định?
+dev	web-conv	Khi thử hai đáp ứng xung với ConvolverNode nên giữ tín hiệu khô thế nào?	Trong Web Audio nạp mẫu phòng vào trường nào của bộ tích chập?	Thay buffer của ConvolverNode có thể làm thay đổi cảm giác không gian ra sao?
+held	web-source	Tăng playbackRate của AudioBufferSourceNode có giữ nguyên cao độ không?	Trong trình duyệt thử nghe nốt khi phát buffer nhanh hơn bằng cách nào?	Tham số nào của nguồn phát Web Audio đổi tốc độ đọc mẫu?
+dev	welch	Ước lượng mật độ phổ theo Welch chia âm thanh ra sao?	Dùng scipy.signal.welch có được để các khung chồng lên nhau không?	Khác biệt giữa lấy một FFT và tổng hợp nhiều đoạn bằng Welch là gì?
+held	peak-find	Prominence của find_peaks có thể giúp lọc đỉnh yếu thế nào?	Vì sao không thể xem tất cả cực đại của tín hiệu là nhịp kick?	So kết quả scipy.signal.find_peaks với tai nghe nên làm thế nào?
+dev	resample	Khi resample_poly đổi sample rate cần bộ lọc gì?	Dùng cách đa pha đổi tần số lấy mẫu của câu hát có lưu ý nào?	Trong SciPy muốn kiểm tra âm cao sau khi resample thì nghe ra sao?
+held	fft	Vì sao FFT đầy đủ trong NumPy có tần số âm?	Phổ Fourier của audio thực có hai phía liên quan thế nào?	Khi đọc kết quả biến đổi Fourier rời rạc có nên coi hai nửa là nhạc cụ riêng không?
+dev	window	Hàm numpy.hanning làm gì ở hai đầu một khung âm?	Tại sao khi phân tích một nốt kéo dài nên thử cửa sổ Hann?	So phổ cùng nốt trước và sau khi đặt window trong NumPy cần cố định gì?
+held	mir-beat	librosa.beat.beat_track dựa vào tín hiệu khởi âm như thế nào?	Máy đếm BPM ra một giá trị, cách nghe kiểm tra các phách của librosa là gì?	Ước lượng tempo có đủ để nói chính xác từng điểm nhấn khi chạy beat tracking không?
+dev	mir-rms	Tính RMS theo khung với librosa cần ghi lại những tham số thời gian nào?	Khi thay hop length, phép đo năng lượng từng khung thay đổi vị trí ra sao?	Muốn so hai đồ thị librosa.feature.rms một cách công bằng cần làm gì?
+held	mir-onset	librosa.onset.onset_detect tìm gì trên đường onset strength?	Tại sao nghe lại chỗ máy đánh dấu khởi âm vẫn cần thiết?	Phân biệt tiếng gõ với một đỉnh báo nhầm khi chạy onset detection thế nào?
+dev	aud-norm	Mục nào trong Normalize của Audacity xử lý lệch DC?	Nếu đường sóng lệch khỏi giữa thì nhìn gì sau khi Remove DC offset?	Cách thử đưa dạng sóng về tâm trên Audacity mà không kết luận bằng tai thôi?
+held	aud-click	Trong Audacity thử sửa một tiếng click nhỏ trên bản sao thế nào?	Click Removal có thể ảnh hưởng đến đầu âm gõ không?	Sau khi chạy xóa tiếng tách của Audacity thì nên nghe lại vùng nào?
+dev	mt-timesignature	Tử số trong số chỉ nhịp cho mình biết gì?	Nếu thấy nhịp 3/4 thì mẫu số đại diện loại nốt nào?	Đặt cách đếm trong ô nhịp dựa vào time signature ra sao?
+held	mt-durationalsymbols	Nốt trắng dài bằng mấy nốt đen nếu giữ tempo?	Ký hiệu trường độ khác ký hiệu nghỉ chỗ nào?	Muốn gõ đúng độ dài một nốt tròn thì dựa vào tương quan nào?
+dev	mt-dotsandties	Chấm sau thân nốt làm tăng bao nhiêu trường độ?	Nối cùng một cao độ qua vạch nhịp có đánh lại lần nữa không?	Khi viết nốt chấm dôi và dấu nối, vỗ tay để so độ dài ra sao?
+held	mt-meter	Phân biệt nhịp đơn và nhịp kép bằng cách chia phách thế nào?	Khi nghe 6/8 nên tìm nhóm trọng âm ở đâu?	Tại sao có thể có cùng số móc đơn mà cảm nhận meter khác?
+dev	mt-tuplets	Bộ ba móc đơn chia một phách khác hai móc đơn thế nào?	Gõ triplet mà không đẩy nhanh nhịp có bài nào không?	Nhìn ký hiệu tuplet trong bản nhạc thì làm sao biết các nốt phải vừa vào khoảng nào?
+held	mt-commonrhythmicnotationerrors	Làm sao viết tiết tấu để người đọc nhìn thấy nhóm phách?	Nối đuôi nốt sai nhóm có làm khó đọc nhịp không?	Một ô đúng tổng thời lượng rồi thì còn lỗi ký âm tiết tấu nào?
+dev	mt-themajorscale	Cấu trúc cung và nửa cung của gam trưởng là gì?	Dựng thang âm trưởng bắt đầu ở Sol thì nghe kiểm tra ra sao?	Tại sao gam Đô trưởng có hai cặp bậc kề chỉ cách nửa cung?
+held	mt-minorscales	Thứ hòa thanh khác thứ tự nhiên ở bậc mấy?	Khi chơi gam thứ giai điệu đi lên thì cần nghe những nốt nào?	Muốn so ba dạng âm giai thứ trên đàn thì thử bài gì?
+dev	mt-intervalsintroduction	Đếm số bậc để gọi tên quãng cơ bản thế nào?	Hai nốt chơi cùng lúc có xác định quãng như khi nối tiếp không?	Phân biệt kích thước và tính chất của interval bằng tai ra sao?
+held	mt-inversionofintervals	Đảo một quãng sáu lên quãng tám sẽ thành quãng mấy?	Quãng ba trưởng khi đảo có còn là trưởng không?	Thử đảo quãng trên phím đàn cần dịch nốt nào?
+dev	mt-augmentedanddiminishedintervals	Khác nhau giữa quãng tăng và quãng giảm là gì?	Từ một quãng đúng làm sao biến thành quãng tăng?	Vì sao cùng phím trên đàn có thể viết thành quãng bốn tăng hoặc năm giảm?
+held	mt-triadsintroduction	Hợp âm ba trưởng gồm những quãng nào tính từ gốc?	Thay nốt giữa của triad trưởng thế nào để nghe màu thứ?	Hợp âm ba giảm khác hợp âm ba thứ ở âm nào?
+dev	mt-leadsheetsymbols	Khi nhìn lead sheet làm sao đọc ký hiệu hợp âm thứ?	Chữ cái đầu trong chord symbol chỉ tên bè thấp nhất hay gốc?	Ký hiệu hợp âm trên lời hát có chỉ chính xác cách trải các nốt không?
+held	mt-invertedtriads	Khi nốt ba của hợp âm nằm ở bass thì gọi thể gì?	Muốn nghe ba thế đảo của một hợp âm ba cần giữ những nốt nào?	Tại sao C/E vẫn là hợp âm Đô trưởng?
+dev	mt-simplesuschords	Sus4 thay nốt ba bằng âm nào?	Sus2 và sus4 có giữ nguyên gốc không?	Chơi hợp âm treo rồi trả về hợp âm ba để nghe điều gì?
+held	mt-diatonicchordsinmajor	Trong điệu trưởng những bậc nào cho hợp âm ba thứ?	Xây hợp âm diatonic trên từng bậc của gam trưởng làm sao?	Tại sao bậc bảy khi chồng ba trong điệu trưởng có màu giảm?
+dev	mt-diatonicchordsinminor	Hợp âm bậc năm trong giọng thứ thay đổi thế nào khi nâng âm dẫn?	Muốn tự tìm các hợp âm trong La thứ tự nhiên thì dùng những nốt nào?	Vì sao bảng hợp âm của điệu thứ có nhiều lựa chọn trên một bậc?
+held	mt-cadences	Kết lửng thường dừng trên bậc hòa âm nào?	Nghe cadence ở cuối câu để biết câu đã khép chưa thế nào?	Thử so kết hoàn toàn với kết bỏ lửng trên đàn làm sao?
+dev	mt-seventhchordsintroduction	Hợp âm bảy được tạo bằng việc chồng thêm âm gì lên triad?	Phân biệt major seventh và dominant seventh qua nốt trên cùng thế nào?	Muốn nghe màu hợp âm bảy thứ nên chơi riêng các thành phần nào?
+held	mt-circleoffifths	Vòng quãng năm cho biết quan hệ giữa các giọng thế nào?	Đi theo chiều thêm dấu thăng trên circle of fifths có bài tập nào?	Từ Đô sang Sol trên vòng tròn quãng năm thì hóa biểu đổi ra sao?
+dev	mt-harmonicrhythm	Nhịp thay hợp âm có phải trùng với nhịp trống không?	Giữ nguyên tempo mà đổi hợp âm gấp đôi số lần sẽ ảnh hưởng gì?	Muốn đo harmonic rhythm của một đoạn piano thì đếm những mốc nào?
+held	mt-shorterprogressionsfromthecircleoffifths	Có cách rút gọn vòng hòa âm đi theo quãng năm thế nào?	Tại sao ii V I nghe như một đoạn của chuỗi quãng năm?	Thử vòng ngắn thay cho cả chu kỳ circle progression ra sao?
+dev	mt-harmonicfunction	Nhóm chủ và nhóm át đóng vai trò khác nhau thế nào?	Khi nào nên nghe một hợp âm như bước chuẩn bị sang dominant?	Phân biệt chức năng tonic với predominant trên đàn thế nào?
+held	mt-subtonicviiinpopmusic	Bậc bảy giáng có thể xuất hiện trong nhạc pop giọng trưởng không?	Subtonic trong một vòng pop khác leading tone ở đâu?	Thử bVII quay về I cho cảm giác gì khi so V về I?
+dev	mt-bestsellerprogression	Vòng I V vi IV có tên gọi gì trong nhạc pop?	Thử đặt giai điệu khác trên vòng bestseller có làm thay hợp âm không?	Nếu bắt đầu bằng Do trưởng thì chơi vòng pop một năm sáu bốn thế nào?
+held	mt-i-vii-vi-vii	Nếu chơi i VII VI VII thì nốt trầm trở về bậc nào ở ô cuối?	Trong La thứ, nghe chuyển động bass của Am G F G thế nào?	Vòng đi từ chủ thứ xuống hai bậc rồi trở lại bậc bảy có ví dụ nào?
+dev	mt-passingtones	Nốt lướt nối hai âm hợp âm bằng chuyển động gì?	Đi qua Rê từ Đô tới Mi thì khi nào Rê là passing tone?	Có thể bỏ nốt đi qua để nghe rõ khung hòa âm hơn không?
+held	mt-neighbortones	Thêu một âm ở phía dưới rồi quay lại gốc khác lướt qua thế nào?	Chuyển động Đô Rê Đô có thể minh họa neighbor tone ra sao?	Thêm nốt thêu trên vào câu giai điệu có cần đổi hợp âm không?
+dev	mt-appoggiatura	Trên phách mạnh, âm tựa có phải âm thuộc hợp âm không?	Thử đưa một appoggiatura vào trước âm ổn định thế nào?	Một nốt được tới bằng bước nhảy và giải liền bậc có thể là loại trang trí nào?
+held	mt-escapetone	Nốt thoát thường rời âm trang trí theo hướng nào?	Tôi muốn phân biệt escape tone với appoggiatura bằng đường giai điệu.	Nốt không thuộc hợp âm đi vào bằng bước rồi thoát ra bằng quãng nhảy ngược có ví dụ gì?
+dev	mt-doubleneighbor	Thêu kép cần mấy nốt phụ quanh một cao độ?	Có thể trang trí một nốt bằng hai âm hàng xóm ở hai phía rồi quay lại không?	Double neighbor khác một nốt thêu đơn trong giai điệu ở điểm nào?
+held	mt-anticipation	Khi ca sĩ vào nốt hợp âm kế tiếp sớm thì có thể gọi là âm gì?	Anticipation xuất hiện trước hay sau lúc đổi hợp âm?	Thử tắt nốt báo trước trong phần melody để nghe lại điều gì?
+dev	mt-pedalpoint	Giữ một nốt bass qua nhiều hợp âm có nhất thiết sai hòa âm không?	Âm nền pedal point có phải luôn nằm trong hợp âm phía trên không?	Nghe căng rồi dịu trên cùng một âm trì tục bằng cách nào?
+held	mt-suspension	Nốt treo được chuẩn bị như thế nào trước khi đổi hợp âm?	Trong suspension chuyển động giải quyết thường hướng lên hay xuống?	Kéo dài một nốt từ hợp âm trước rồi đi xuống liền bậc có ví dụ gì?
+dev	mt-retardation	Khi âm treo giải lên thì tên gọi trong nhạc lý là gì?	Retardation có khác với việc giảm tempo cuối câu không?	Cách nghe nốt trì hoãn đi lên so với âm treo giải xuống như thế nào?
+held	mt-motivesection	Motif có phải là cả câu hoàn chỉnh không?	Nghe một ý ngắn được lặp lại trong giai điệu thì tìm đặc điểm gì?	Dùng mô típ làm vật liệu cho sáng tác bắt đầu từ đâu?
+dev	mt-melodicalteration	Có thể biến đổi giai điệu mà vẫn để người nghe nhận ra mô típ bằng cách nào?	Giữ tiết tấu nhưng đổi cao độ có phải melodic alteration không?	So hai biến thể một nét nhạc thì nên chỉ ra yếu tố nào còn giữ lại?
+held	mt-fragmentsection	Lấy đuôi ngắn của mô típ để lặp lại có gọi là fragmentation không?	Một mảnh giai điệu khác với nhắc nguyên motif thế nào?	Thử phát triển một phần nhỏ của ý nhạc thay vì chép lại cả câu ra sao?
+dev	mt-phrasesection	Nghe giai điệu thì làm sao nhận ra hết một phrase?	Có nên ngắt câu nhạc theo đúng số ô cố định không?	Một câu nhạc cần tạo cảm giác kết thúc như thế nào?
+held	mt-subphrase	Muốn chia câu thành các ý nhỏ thì dựa vào hơi thở thế nào?	Một subphrase có cần tạo kết hoàn toàn không?	Khi tách nửa câu để luyện hát thì nên đánh dấu chỗ nào?
+dev	mt-aabaform	Vì sao bridge trong AABA được gọi là phần B?	Sơ đồ AABA có mấy lần trở lại chất liệu A?	Luyện nghe tương phản ở đoạn thứ ba của AABA thế nào?
+held	mt-abacform	Hình thức ABAC kết bằng phần nào?	Trong ABAC muốn nhận ra A khi nó trở lại thì theo dõi điều gì?	Đoạn cuối của ABAC có phải lặp nguyên đoạn thứ hai không?
+dev	mt-sentencestructure	Trong musical sentence ý cơ bản được nhắc trước hay sau phần tiếp diễn?	Tách phần trình bày và phát triển của cấu trúc sentence thế nào?	Vì sao cuối một câu dạng sentence có thể xuất hiện nhiều mảnh motif ngắn?
+held	mt-periodform	Phần hậu đề của period thường phân biệt với tiền đề ở đâu?	Nghe câu hỏi đáp bằng cách so hai chỗ kết câu ra sao?	Có nhất thiết phải đổi hết chất liệu đầu câu khi viết cặp câu không?
+dev	mt-elision	Elision trong cấu trúc câu có làm hai phần chia sẻ một điểm nối không?	Đánh dấu ranh giới hai câu bị chồng nhau ở đâu?	Có cách nào dùng cùng điểm đến làm điểm khởi hành cho câu nhạc kế tiếp?
+held	mt-modemixturesection	Mượn một hợp âm từ giọng thứ cùng chủ sang trưởng có tên gọi gì?	Mode mixture khác chuyển hẳn sang giọng khác thế nào?	Muốn nghe sự đổi màu khi dùng hợp âm vay mượn thì so với bản gốc ra sao?
+dev	mt-jazzchordbasics	Nốt chín của hợp âm Đô trưởng bảy là nốt nào?	Thêm extension vào maj7 thì nghe màu hợp âm mới thế nào?	Khi chơi Cmaj9 có thể tách riêng phần thêm vào để luyện tai không?
+held	mt-jazzchordvoicings	Muốn chuyển voicing từ thế gần sang thế rộng thì thay đổi quãng ra sao?	Hợp âm jazz chơi trong vùng thấp quá dày, thử mở khoảng giữa bè nào?	So hai cách xếp bè cho cùng một chord jazz thì cần giữ lại yếu tố gì?

@@ -48,7 +48,7 @@ test(
     await expect(page.locator(".plan")).toContainText("1/1");
     await snap("passed");
     await page.route("**/api/v1/home", async (route) => {
-      const response = await route.fetch();
+      const response = await route.fetch({ maxRetries: 1 });
       const data = await response.json();
       // Review follows the three daily listening rounds.
       data.rewards.eq_today = 3;
@@ -59,6 +59,7 @@ test(
     await page.reload();
     await expect(launch).toContainText("Ôn lại");
     await snap("due");
+    await page.unrouteAll({ behavior: "wait" });
     await launch.click();
     await page.getByText("Làm lại bài clap").click();
     await expect(page.getByText(/Bước 14/)).toBeVisible();

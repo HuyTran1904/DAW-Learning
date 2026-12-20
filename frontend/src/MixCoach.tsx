@@ -21,8 +21,14 @@ export function MixCoach({
   clearAttachment?: () => void;
   ear?: boolean;
 }) {
-  const initialQuestion = ear ? "Cách nghe EQ trong bài này?" : "Sao gộp mono lại mất tiếng?";
+  const initialQuestion = ear
+    ? "Cách nghe EQ trong bài này?"
+    : "Sao gộp mono lại mất tiếng?";
   const [question, ask] = useState(initialQuestion);
+  const [turns, setTurns] = useState<{ question: string; summary: string }[]>(
+    [],
+  );
+  const [focus, setFocus] = useState(false);
   const [genre, style] = useState("");
   const [answer, show] = useState<Advice>();
   const [status, say] = useState("");
@@ -47,6 +53,8 @@ export function MixCoach({
     first_beat: "",
   });
   function clearTurn() {
+    setTurns([]);
+    setFocus(false);
     removeB();
     expand(false);
     session.current = { previous: "", marker: [] };
@@ -100,7 +108,7 @@ export function MixCoach({
     try {
       const body = JSON.stringify({
         question,
-        goal: prefs.goal,
+        goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         ...session.current,
         ...Object.fromEntries(
@@ -108,7 +116,7 @@ export function MixCoach({
             .filter(([, v]) => v !== "")
             .map(([k, v]) => [k, Number(v)]),
         ),
-        genre,
+        genre: genre || prefs.genre,
         aligned: !!b && aligned,
         local,
         context: ear ? "ear" : "studio",
@@ -159,6 +167,12 @@ export function MixCoach({
           previous: result.topic ?? "",
           marker: result.listen_window ?? [],
         };
+        if (!ear)
+          setTurns((t) => [
+            ...t.slice(-11),
+            { question, summary: result.summary },
+          ]);
+        setRated(false);
         show(result);
         say("");
       }
@@ -172,8 +186,37 @@ export function MixCoach({
       if (pending.current === abort) wait(false);
     }
   }
+  const [rated, setRated] = useState(false);
+  const skill = answer?.topic;
+  function record(repeat: boolean) {
+    if (!skill || rated) return;
+    setRated(true);
+    setPrefs((p) => ({
+      ...p,
+      attempts: [{ skill, date: Date.now(), repeat }, ...p.attempts].slice(
+        0,
+        32,
+      ),
+    }));
+  }
+  const stats = Array.from(new Set(prefs.attempts.map((a) => a.skill)))
+    .map((name) => {
+      const items = prefs.attempts.filter((a) => a.skill === name);
+      return {
+        name,
+        count: items.length,
+        repeat: items.filter((a) => a.repeat).length,
+        due: items[0].date + 86400000 * (items[0].repeat ? 1 : 3),
+      };
+    })
+    .sort((a, b) => a.due - b.due);
   return (
-    <section className="mixCoach" aria-label="Trợ lý học nhạc">
+    <section
+      className={
+        "mixCoach" + (ear ? "" : " teacherDesk") + (focus ? " focusMode" : "")
+      }
+      aria-label="Trợ lý học nhạc"
+    >
       <small>{ear ? "BÀI NGHE · EQ" : "STUDIO  /  COACH"}</small>
       <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
       {!ear && (
@@ -228,45 +271,30 @@ export function MixCoach({
               </select>
             </label>
           </div>
-          <CoachMemory prefs={prefs} change={setPrefs} forget={forget} />
         </>
       )}
-      {!ear && <StudioReview key={scope} genre={genre} stop={stop} />}
-      {file && !knowledge && (
-        <details key={"meter" + scope}>
-          <summary>Đo theo ô nhịp · tempo cố định</summary>
-          <p>
-            Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô 5.
-          </p>
-          <div className="tools">
-            {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
-              (key, i) => (
-                <label key={key}>
-                  {
-                    [
-                      "BPM nốt đen",
-                      "Tử số nhịp",
-                      "Mẫu số nhịp",
-                      "Đầu ô 1 (giây)",
-                    ][i]
-                  }
-                  <input
-                    type="number"
-                    step={i === 0 || i === 3 ? "any" : 1}
-                    min={i === 3 ? 0 : 1}
-                    value={meter[key]}
-                    onChange={(e) => {
-                      reset();
-                      setMeter({ ...meter, [key]: e.target.value });
-                    }}
-                  />
-                </label>
-              ),
-            )}
-          </div>
-        </details>
+      {!ear && (
+        <div className="sessionActions tools">
+          <button
+            type="button"
+            onClick={() => {
+              clearTurn();
+              ask("");
+            }}
+          >
+            Cuộc trò chuyện mới
+          </button>
+          <button
+            type="button"
+            aria-pressed={focus}
+            onClick={() => setFocus(!focus)}
+          >
+            Tập trung
+          </button>
+        </div>
       )}
       <form
+        className="askDesk"
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
@@ -286,7 +314,7 @@ export function MixCoach({
             />
           </label>
         )}
-        <label>
+        <label className="questionBox">
           Câu hỏi cho Coach
           <input
             required
@@ -309,7 +337,7 @@ export function MixCoach({
                   reset();
                   style(e.target.value);
                 }}
-                placeholder="Ví dụ · Trap"
+                placeholder={prefs.genre || "Ví dụ · Trap"}
               />
             </label>
           )}
@@ -337,7 +365,95 @@ export function MixCoach({
           )}
         </div>
       </form>
+      <div hidden={focus} className="coachPanels">
+        {!ear && (
+          <div className="memoryBox">
+            <CoachMemory
+              prefs={prefs}
+              change={(p) => {
+                reset();
+                setPrefs(p);
+              }}
+              forget={forget}
+            />
+          </div>
+        )}
+        {!ear && (
+          <StudioReview key={scope} genre={genre || prefs.genre} stop={stop} />
+        )}
+        {file && !knowledge && (
+          <details key={"meter" + scope}>
+            <summary>Đo theo ô nhịp · tempo cố định</summary>
+            <p>
+              Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô
+              5.
+            </p>
+            <div className="tools">
+              {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
+                (key, i) => (
+                  <label key={key}>
+                    {
+                      [
+                        "BPM nốt đen",
+                        "Tử số nhịp",
+                        "Mẫu số nhịp",
+                        "Đầu ô 1 (giây)",
+                      ][i]
+                    }
+                    <input
+                      type="number"
+                      step={i === 0 || i === 3 ? "any" : 1}
+                      min={i === 3 ? 0 : 1}
+                      value={meter[key]}
+                      onChange={(e) => {
+                        reset();
+                        setMeter({ ...meter, [key]: e.target.value });
+                      }}
+                    />
+                  </label>
+                ),
+              )}
+            </div>
+          </details>
+        )}
+      </div>
       <span aria-live="polite">{status}</span>
+      {!ear && !focus && (
+        <div className="studyPlan">
+          {turns.length > 0 && (
+            <details>
+              <summary>Lịch sử phiên · {turns.length}</summary>
+              {turns.map((t, i) => (
+                <div key={i}>
+                  <b>{t.question}</b>
+                  <p>{t.summary}</p>
+                </div>
+              ))}
+            </details>
+          )}
+          {stats.length > 0 && (
+            <details>
+              <summary>Lịch ôn · {stats.length} kỹ năng</summary>
+              <p>
+                Tự đánh giá trong 32 lần gần đây. Hãy lưu hồ sơ nếu muốn xem lại
+                sau.
+              </p>
+              {stats.map((s) => (
+                <p key={s.name}>
+                  {s.name} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
+                  {new Date(s.due).toLocaleDateString("vi-VN")}
+                </p>
+              ))}
+              <button
+                type="button"
+                onClick={() => setPrefs({ ...prefs, attempts: [] })}
+              >
+                Xóa lịch ôn trong phiên
+              </button>
+            </details>
+          )}
+        </div>
+      )}
       {answer && (
         <article>
           <small>
@@ -345,6 +461,43 @@ export function MixCoach({
           </small>
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
           <h3>{answer.summary}</h3>
+          {!ear && skill && answer.scope !== "missing" && (
+            <div className="tools">
+              {[
+                "Giải thích đơn giản hơn",
+                "Tại sao lại như vậy?",
+                "Ngày mai em nên học gì?",
+              ].map((x) => (
+                <button
+                  type="button"
+                  key={x}
+                  onClick={() => {
+                    reset();
+                    ask(x);
+                  }}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+          )}
+          {!ear && skill && answer.scope !== "missing" && (
+            <details>
+              <summary>Tự đánh giá sau khi luyện</summary>
+              <p>
+                Chọn sau khi nghe lại. Mỗi lượt chỉ ghi một lần, không cấp XP.
+              </p>
+              <div className="tools">
+                <button disabled={rated} onClick={() => record(true)}>
+                  Cần tập lại
+                </button>
+                <button disabled={rated} onClick={() => record(false)}>
+                  Đã tự kiểm tra
+                </button>
+              </div>
+              {rated && <small>Đã ghi vào lịch ôn trong phiên.</small>}
+            </details>
+          )}
           {answer.explanation && <p>{answer.explanation}</p>}
           {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
           <p>{answer.next_action}</p>

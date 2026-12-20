@@ -158,3 +158,41 @@ def contrast(raw: bytes, verse: float, hook: float, duration: float) -> dict[str
         raise ValueError("Thiếu dải tần chung.")
     return {"delta_db":20*log10(b.rms/a.rms),
             "spectrum_change":sum(abs(a.bands[k]-b.bands[k]) for k in keys)/2}
+
+
+def timing_trend(hits: list[Hit]) -> str:
+    """Slope of grid error in ms per second, not a tempo estimate."""
+    if len(hits)<4 or len({h.bar for h in hits})<2:
+        return ""
+    t=np.asarray([h.goal for h in hits])
+    t=t-t.mean()
+    if np.ptp(t)<1:
+        return ""
+    delta=np.asarray([h.delta for h in hits])
+    slope=float(t@delta/(t@t))
+    velocity=[h.velocity for h in hits]
+    return (f" Xu hướng lệch {slope:+.2f} ms/s so với lưới · lực MIDI "
+            f"{min(velocity)}–{max(velocity)}. So click ở đầu và cuối. "
+            "Đổi cách nhấn hoặc ghép nhầm phách cũng có thể tạo xu hướng này.")
+
+
+PITCHES="C C# D D# E F F# G G# A A# B".split()
+CHORDS={(0,4,7):"", (0,3,7):"m", (0,3,6):"dim", (0,4,7,10):"7",
+        (0,4,7,11):"maj7", (0,3,7,10):"m7", (0,3,6,10):"m7b5",
+        (0,2,4,7,10):"9", (0,2,4,7,11):"maj9", (0,2,3,7,10):"m9",
+        (0,2,3,5,7,10):"m11", (0,2,4,5,7,9,10):"13",
+        (0,4,7,9):"6", (0,3,7,9):"m6"}
+
+
+def chord_choices(notes: tuple[int,...]) -> list[str]:
+    """Exact pitch-class matches. No implied roots, key or harmonic function."""
+    if not notes:
+        return []
+    bass=min(notes)%12
+    classes={n%12 for n in notes}
+    labels=[]
+    for root in sorted(classes,key=lambda n:(n!=bass,n)):
+        quality=CHORDS.get(tuple(sorted((n-root)%12 for n in classes)))
+        if quality is not None:
+            labels.append(PITCHES[root]+quality+("/"+PITCHES[bass] if root!=bass else ""))
+    return labels

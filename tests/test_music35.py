@@ -88,3 +88,26 @@ def test_genre_boundaries_and_combinations() -> None:
     assert genre_groups(["Trap Soul"]) == ["R&B", "Trap"]
     assert genre_groups(["Pop RnB"]) == ["Pop", "R&B"]
     assert genre_groups(["RnB / Melodic Trap + Pop Ballad", "Neo Soul"]) == ["Ballad", "Pop", "R&B", "Trap"]
+
+
+@pytest.mark.parametrize("notes,labels",[
+    ((52,55,60),["C/E"]), ((60,64,67,70,74),["C9"]), ((60,64,67,71,74),["Cmaj9"]),
+    ((60,64,67,69),["C6","Am7/C"]), ((60,67),[]), ((60,64,67,72),["C"]),
+    ((50,53,57,60,64),["Dm9"]), ((55,59,62,65),["G7"]),
+])
+def test_pitch_sets(notes: tuple[int,...], labels: list[str]) -> None:
+    from coach.studio_review import chord_choices
+    assert chord_choices(notes)==labels
+
+
+@pytest.mark.parametrize("drift",[-10,0,10])
+def test_grid_drift(drift: int) -> None:
+    from coach.studio_review import timing_trend
+    events=[]
+    for i in range(8):
+        tick=i*(480+drift)+90
+        events.extend([(tick,"on",36,0),(tick+10,"off",36,0)])
+    hits=grid(smf(events),36,1,0.,0.)
+    expected=f"{drift*1000/480:+.2f} ms/s"
+    assert expected in timing_trend(hits)
+    assert not timing_trend(hits[:3])

@@ -45,6 +45,7 @@ export function CoachPlayer({
 }) {
   const data = useMemo(() => clips.map(analyze), [clips]);
   const [index, select] = useState(0);
+  const [speed, changeSpeed] = useState(1);
   const [loop, repeat] = useState(false);
   const [match, level] = useState(false);
   const [position, seek] = useState(0);
@@ -85,6 +86,7 @@ export function CoachPlayer({
     const audio = new Audio("data:audio/wav;base64," + clips[i].wav);
     player.current = audio;
     audio.loop = loop;
+    audio.playbackRate = speed;
     audio.volume = gain(i);
     audio.currentTime = cursor >= length ? 0 : cursor;
     select(i);
@@ -157,6 +159,23 @@ export function CoachPlayer({
       />
       <div className="tools">
         <small>{(range[0] + position).toFixed(3)} s</small>
+        <label>
+          Tốc độ nghe{" "}
+          <select
+            value={speed}
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              changeSpeed(value);
+              if (player.current) player.current.playbackRate = value;
+            }}
+          >
+            {[0.5, 0.75, 1, 1.25].map((n) => (
+              <option key={n} value={n}>
+                {n}×
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           <input
             type="checkbox"

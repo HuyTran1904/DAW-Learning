@@ -27,20 +27,47 @@ FOLLOW={
 }
 
 
-def resolve(q: Question) -> Question:
-    text=fold(q.question).strip(" ?!.")
-    again=re.fullmatch(r"(?:giai thich lai|noi de hieu hon|vi sao|doan do(?: thi sao)?|neu giam di thi sao|ban truoc)",text)
+def followup(q: Question) -> str:
+    """Identify a discourse act, keeping explicit new evidence requests intact."""
     if q.context=="ear":
+        return ""
+    text=fold(q.question)
+    if re.search(r"\d|\b(?:mono|lufs|peak|stereo|midi|vocal|file|ban [ab]|bass|kick|tempo)\b",text):
+        return ""
+    if q.previous=="timing":
+        if re.search(r"\b(?:quantize|quantise|luoi|rnb|r&b|swing|pocket)\b",text):
+            return "variation"
+    for kind,expr in (
+        ("simplify","chua hieu|kho hieu|don gian|de hieu|giai thich lai"),
+        ("reason","tai sao|vi sao|ly do|nguyen nhan"),
+        ("review","ngay mai|hom sau|on lai"),
+        ("repair","doan do|cho do|ban truoc|nhu vay|neu giam|sua the nao|lam tiep"),
+    ):
+        if re.search(r"\b(?:"+expr+r")\b",text):
+            # Don't mistake an explicit switch of subject for a reference.
+            if kind=="reason" and not re.fullmatch(
+                    r"(?:(?:thay oi|nhung|the|vay|tai sao|vi sao|ly do|lai|the|vay|nhu|do|nay|la|gi|a|ha|thay|em|no|co|duoc|khong|nguyen nhan|dieu)\b[ ,?!.]*)+",text):
+                return ""
+            intent=parse(q.question)
+            if intent.source or intent.skill or re.search(r"\b(?:hop am|gam|giai dieu|fruity|compressor|reverb|delay|eq|synth)\b",text):
+                return ""
+            return kind
+    return ""
+
+
+def resolve(q: Question) -> Question:
+    act=followup(q)
+    if not act:
         return q
-    if q.previous=="timing" and re.fullmatch(r"(?:(?:em|toi|minh) )?(?:dang lam (?:r&b|rnb)|(?:co )?can quantize het(?: khong)?|hom sau (?:em )?on gi)",text):
-        return q.model_copy(update={"question":FOLLOW["timing"]})
-    if again:
-        if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
-            a,b=q.marker
-            metric="LUFS" if q.previous=="level" else q.previous
-            return q.model_copy(update={"question":f"{metric} tu {a:.9f} den {b:.9f} giay"})
-        if q.previous in FOLLOW and not text.startswith(("doan do","ban truoc")):
-            return q.model_copy(update={"question":FOLLOW[q.previous]})
+    changes={"level":"new"} if act=="simplify" else {}
+    if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
+        a,b=q.marker
+        metric="LUFS" if q.previous=="level" else q.previous
+        return q.model_copy(update={**changes,"question":f"{metric} tu {a:.9f} den {b:.9f} giay"})
+    if q.previous in FOLLOW:
+        return q.model_copy(update={**changes,"question":FOLLOW[q.previous]})
+    if q.previous.startswith("ref-"):
+        return q.model_copy(update={**changes,"question":"ôn kiến thức"})
     return q
 
 
@@ -50,6 +77,10 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
     text=fold(q.question)
     intent=resolved.intent()
     r.topic=(q.previous if r.scope=="missing" else intent.skill or r.scope)
+    if r.scope=="knowledge" and r.sources and r.topic not in FOLLOW:
+        key="ref-"+r.sources[0].id.split(":",1)[0]
+        if re.fullmatch("[a-z0-9-]{1,48}",key):
+            r.topic=key
     if r.observations:
         r.topic=r.scope
         if not r.model_id:
@@ -59,17 +90,21 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         r.reflection="Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
         return r
     if r.topic=="timing":
-        if "quantize" in text:
+        if re.search("quanti[sz]e|luoi",text):
             r.summary="Chỉ thử căn một nốt vào lưới trên bản sao."
-            r.next_action="So bản gốc với bản đã căn. Nếu mất độ nhún, hoàn tác và thử dịch ít hơn."
-        elif "hom sau" in text:
+            if re.search("khong muon|khong dung|khong can",text):
+                r.summary="Giữ nguyên vị trí nốt. Thử nhấn nhẹ hơn trên phách yếu rồi nghe lại."
+                r.next_action="So hai lượt cùng nhịp và nghe độ nhún khi đổi lực đánh."
+            else:
+                r.next_action="So bản gốc với bản đã căn. Nếu mất độ nhún, hoàn tác và thử dịch ít hơn."
+        elif followup(q)=="review":
             r.summary="Để ngày mai kiểm tra lại bằng một câu bass mới."
             r.next_action="Gõ phách trước khi mở lưới. Đánh dấu nốt nào sớm hoặc muộn rồi đối chiếu."
         elif "r&b" in text or "rnb" in text:
             r.summary="Với R&B, hãy thử nghe pocket giữa kick và bass trước khi sửa."
         r.missing_inputs=["Để đo cần có MIDI, BPM, phách đầu và kiểu swing mong muốn."]
     if not r.explanation and r.topic in GLOSSARY:
-        r.explanation=GLOSSARY[r.topic][("new","basic","deep").index(q.level)]
+        r.explanation=GLOSSARY[r.topic][("new","basic","deep").index(resolved.level)]
     elif not r.explanation and q.level!="new":
         r.explanation="Đối chiếu với cùng một đoạn, giữ nguyên các biến khác." if q.level=="basic" else "Ghi lại thiết lập ban đầu và so hai lượt theo thứ tự đảo ngược để kiểm tra thiên lệch."
     if not r.reflection:

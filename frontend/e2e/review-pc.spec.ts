@@ -23,6 +23,7 @@ test(
     await click("Kiểm tra bài");
     await expect(coach.locator(".coachRows")).toContainText("Ô 2");
     await expect(coach.locator(".coachRows")).toContainText("25.00 ms");
+    await coach.getByRole("button",{name:/Nghe nốt 1 tại/}).click();
     await coach.locator(".coachRows button").first().click();
     await click("So hai MIDI");
     for(const label of ["Bài MIDI","Mẫu MIDI đích"]){

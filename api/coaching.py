@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sqlite3
 from threading import BoundedSemaphore
-from .teaching import resolve, teach
+from .teaching import followup, resolve, teach
 
 SLOT=BoundedSemaphore(1)
 
@@ -70,8 +70,10 @@ def needs_audio(q: Question) -> bool:
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
           root: Path=kb.DEFAULT) -> Advice:
     resolved=resolve(q)
-    if q.context!="ear" and resolved is q and re.fullmatch(r"(doan do(?: thi sao)?|ban truoc|giai thich lai|vi sao|neu giam di thi sao)[?!. ]*",fold(q.question)):
+    if resolved is q and followup(q) and not BLOCK.search(fold(q.question)):
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
+    if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
+        resolved=q
     return teach(answer(resolved,a,b,start,duration,root),q,resolved)
 
 
@@ -84,6 +86,10 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                       lesson_id="spectrum")
     elif BLOCK.search(text+" "+fold(q.genre)):
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
+    elif (re.search(r"\b(game|gia ban|mua ban|choi dien tu)\b",text) or re.search(r"\bbán đàn\b",q.question.lower())) and not re.search(r"\b(nhac nen|sound design|am thanh|phoi khi)\b",text):
+        return clarify("Đây không phải yêu cầu luyện âm thanh.","Hãy nêu bài tập âm nhạc hoặc thao tác DAW muốn thử.")
+    elif re.search(r"\b(giong toi|toi hat|em hat|giong em|vua hat)\b",text) and re.search(r"\b(midi|cao do|lech not)\b",text):
+        return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
         return clarify(intent.clarify, "Nêu thao tác cần học hoặc chọn WAV A và một mốc nghe.")
     elif "chấm" in q.question.lower() or re.search(r"cham diem|diem vocal|\d+/10",text):
@@ -100,7 +106,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         result=Advice(scope="bass",lesson_id="spectrum",summary="Không thể xác nhận che lấp từ bản mix.",
             next_action="Solo kick và bass trên hai Insert rồi bật cả hai.",verify="So cùng vị trí và mức phát.",
             missing_inputs=["Cần stem kick và bass xuất cùng mốc."])
-    elif not a and (intent.time or intent.skill=="overview" or re.search(r"giay\s*\d|bai toi|tep nay|file nay|ban mix nay|ban phoi cua toi|den dinh",text)):
+    elif not a and (intent.time or intent.skill=="overview" or re.search(r"giay\s*\d|bai toi|tep nay|file nay|(?:ban )?mix (?:nay|cua toi|cua em)|ban phoi cua toi|den dinh",text)):
         return clarify("Chưa có số đo.","Chọn bản A và đoạn muốn kiểm tra.")
     elif a and intent.kind=="measure":
         result=measure(q,a,b,start,duration)
@@ -116,8 +122,11 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if not candidates or candidates[0]["id"]!=ids[0]:
                 candidates=[]
         else:
-            from coach.hybrid import search
-            version,candidates=search(q.question,root,q.genre)
+            if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
+                version,candidates=kb.lookup((q.previous[4:],),root)
+            else:
+                from coach.hybrid import search
+                version,candidates=search(q.question,root,q.genre)
         if not candidates:
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
         if result.scope=="knowledge":

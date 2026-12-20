@@ -11,7 +11,7 @@ from coach.groove_review import Strike, _pair
 from coach.midi_reference import melody, midi_voices
 from coach.musical_analysis import pitch_contour, score_intervals
 from coach.stems import summarize,timed_checks
-from coach.studio_review import grid,contrast,voicings
+from coach.studio_review import grid,contrast,voicings,timing_trend,chord_choices
 from .classroom import Model
 from .mix_coach import CoachClip,previews
 
@@ -129,7 +129,7 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         values=np.array([r.delta for r in unique.values()])
         med=float(np.median(values))
         spread=float(np.median(abs(values-med)))
-        return ReviewResult(evidence=f"{len(unique)} vị trí · lệch trung vị {med:+.2f} ms · độ phân tán MAD {spread:.2f} ms · {len(rows)-len(unique)} nốt trùng vị trí.",
+        return ReviewResult(evidence=f"{len(unique)} vị trí · lệch trung vị {med:+.2f} ms · độ phân tán MAD {spread:.2f} ms · {len(rows)-len(unique)} nốt trùng vị trí."+timing_trend(list(unique.values())),
             hits=[StrikeReading(**asdict(r)) for r in rows],listen=listen,
             limitation="Dương là muộn, âm là sớm. Mỗi vị trí tính nốt gần nhất. Không có mẫu đích nên chưa biết nốt thiếu. MIDI không cho biết âm sắc. Dùng tempo MIDI, mặc định 120 BPM nếu thiếu.",
             action="Nghe nốt so với click. Trong Piano Roll trên bản sao, thử dịch riêng nốt lệch rồi hoàn tác. Giữ nhấn nhá có chủ ý.")
@@ -139,12 +139,19 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
             raise ValueError("Thiếu nốt.")
         labels=[]
         last=set()
+        previous_top=None
         for t,chord in events:
             shared=sorted(set(chord)&last)
             labels.append(f"{t:.3f} s · MIDI {', '.join(map(str,chord))} · rộng {max(chord)-min(chord)} bán cung · giữ chung {shared or '—'}")
+            possible=chord_choices(chord)
+            if possible:
+                labels[-1]+=" · có thể là "+" hoặc ".join(possible)
+            if previous_top is not None:
+                labels[-1]+=f" · nốt cao nhất {max(chord)-previous_top:+d} bán cung"
+            previous_top=max(chord)
             last=set(chord)
         return ReviewResult(evidence=f"{len(events)} mốc vào nốt, gồm âm đang ngân theo pedal.",chords=labels,
-            limitation="Gộp các kênh. Nốt ngoài hợp âm, bè trống hoặc thiếu bass có thể làm tên hợp âm mơ hồ.",
+            limitation="Gộp các kênh. Chỉ đối chiếu tập nốt đủ theo quãng, chưa xác định giọng hay đường đi từng bè. Nốt ngoài hợp âm, bè trống hoặc thiếu bass có thể làm tên hợp âm mơ hồ.",
             action="Trong Piano Roll, sao chép đoạn, giữ nốt chung và thử chuyển riêng bè trên một quãng tám rồi hoàn tác.",listen=listen)
     if q.kind=="arrangement":
         change=contrast(a,q.origin,q.hook,q.length)

@@ -1,14 +1,27 @@
 import { useState } from "react";
+export type Attempt = { skill: string; date: number; repeat: boolean };
 export type Prefs = {
+  attempts: Attempt[];
+  longTerm: string;
+  daw: string;
+  genre: string;
   goal: string;
   level: "new" | "basic" | "deep";
   review: string;
 };
-export const blank: Prefs = { goal: "", level: "new", review: "" };
+export const blank: Prefs = {
+  goal: "",
+  level: "new",
+  review: "",
+  attempts: [],
+  daw: "",
+  genre: "",
+  longTerm: "",
+};
 function read(raw: string, key: string): Prefs {
   const item = JSON.parse(raw);
   if (
-    item?.version !== 1 ||
+    ![1, 2].includes(item?.version) ||
     item.key !== key ||
     typeof item.goal !== "string" ||
     item.goal.length > 120 ||
@@ -17,7 +30,42 @@ function read(raw: string, key: string): Prefs {
     item.review.length > 220
   )
     throw Error();
-  return { goal: item.goal, level: item.level, review: item.review };
+  const base = {
+    ...blank,
+    goal: item.goal,
+    level: item.level,
+    review: item.review,
+  };
+  if (item.version === 1) return base;
+  if (
+    ![item.daw, item.genre, item.longTerm].every(
+      (v) => typeof v === "string" && v.length <= 120,
+    ) ||
+    item.genre.length > 60 ||
+    !Array.isArray(item.attempts) ||
+    item.attempts.length > 32
+  )
+    throw Error();
+  const attempts = item.attempts.map((a: Attempt) => {
+    if (
+      !a ||
+      typeof a.skill !== "string" ||
+      !/^[a-z0-9-]{1,48}$/.test(a.skill) ||
+      typeof a.repeat !== "boolean" ||
+      !Number.isSafeInteger(a.date) ||
+      a.date < 0 ||
+      a.date > 8640000000000000 - 604800000
+    )
+      throw Error();
+    return { skill: a.skill, date: a.date, repeat: a.repeat };
+  });
+  return {
+    ...base,
+    attempts,
+    daw: item.daw,
+    genre: item.genre,
+    longTerm: item.longTerm,
+  };
 }
 export function CoachMemory({
   prefs,
@@ -47,7 +95,7 @@ export function CoachMemory({
     }
   }
   function serialize() {
-    return JSON.stringify({ ...prefs, key, version: 1 });
+    return JSON.stringify({ ...prefs, key, version: 2 });
   }
   return (
     <details onToggle={(e) => toggle(e.currentTarget.open)}>
@@ -96,6 +144,32 @@ export function CoachMemory({
             >
               Mở hồ sơ
             </button>
+          </div>
+          <label>
+            Mục tiêu dài hạn
+            <input
+              maxLength={120}
+              value={prefs.longTerm}
+              onChange={(e) => change({ ...prefs, longTerm: e.target.value })}
+            />
+          </label>
+          <div className="tools">
+            <label>
+              DAW đang học
+              <input
+                maxLength={120}
+                value={prefs.daw}
+                onChange={(e) => change({ ...prefs, daw: e.target.value })}
+              />
+            </label>
+            <label>
+              Phong cách yêu thích
+              <input
+                maxLength={60}
+                value={prefs.genre}
+                onChange={(e) => change({ ...prefs, genre: e.target.value })}
+              />
+            </label>
           </div>
           <label>
             Bài ôn và ngày hẹn
@@ -166,8 +240,8 @@ export function CoachMemory({
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
                   e.target.value = "";
-                  if (!f || f.size > 4096) {
-                    say("Chọn bản sao nhỏ hơn 4 KB");
+                  if (!f || f.size > 16384) {
+                    say("Chọn bản sao nhỏ hơn 16 KB");
                     return;
                   }
                   const input = e.target;

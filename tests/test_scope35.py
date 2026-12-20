@@ -59,3 +59,14 @@ def test_units_are_not_timestamps(words: str) -> None:
 def test_bad_times(words: str) -> None:
     q=Question(question="Mono ở "+words)
     assert q.intent().clarify and not needs_audio(q)
+
+
+@pytest.mark.parametrize("name",["BS.1770","BS.1770-4","ITU-R BS.1770-5"])
+def test_standard_id_not_a_window(name: str) -> None:
+    q=Question(question=f"{name} đo loudness và true peak thế nào?")
+    assert not q.intent().time and not q.intent().clarify
+
+
+@pytest.mark.parametrize("text",["keyboard cho game", "bán đàn violin", "giá bán bàn phím cơ"])
+def test_unrelated_requests(text: str,tmp_path) -> None:
+    assert not coach(Question(question=text),root=tmp_path).sources

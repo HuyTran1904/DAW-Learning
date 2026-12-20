@@ -80,6 +80,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
 
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
+    q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
+    if has("giay am|thoi gian am"):
+        return unclear()
     if re.search(r"(?:^|\s)-\d+:",q) and not RANGE.search(q):
         return unclear()
     if has("giay thu|phach thu"):

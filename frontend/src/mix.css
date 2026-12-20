@@ -140,7 +140,189 @@ main .mixCoach label input[type="checkbox"] {
   margin: 4px 0;
 }
 
-.coachRows{display:grid;gap:6px;max-height:250px;overflow:auto;padding:8px}
-.mixCoach .reviewForm input[type=number]{display:block;width:108px}
-.mixCoach .reviewForm select{display:block}
-.mixCoach .reviewForm .tools{align-items:flex-end}
+.coachRows {
+  display: grid;
+  gap: 6px;
+  max-height: 250px;
+  overflow: auto;
+  padding: 8px;
+}
+.mixCoach .reviewForm input[type="number"] {
+  display: block;
+  width: 108px;
+}
+.mixCoach .reviewForm select {
+  display: block;
+}
+.mixCoach .reviewForm .tools {
+  align-items: flex-end;
+}
+
+main .studioTitle {
+  font-size: 24px;
+  margin-block: 5px;
+}
+main .studioTitle + p {
+  margin: 4px 0 10px;
+}
+main .dropAudio {
+  padding: 10px 16px;
+  border: 1px dashed #54718c;
+  border-radius: 12px;
+  background: #111e30;
+}
+main .dropAudio > label:first-child {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+main .dropAudio input[type="file"] {
+  width: auto;
+}
+.teacherDesk {
+  position: relative;
+  margin-top: 12px;
+  padding: 16px 20px;
+}
+.teacherDesk .sessionActions {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  margin: 0;
+}
+.teacherDesk > p {
+  margin-block: 2px;
+}
+.teacherDesk .askDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 18px;
+}
+.teacherDesk .askDesk .questionBox {
+  grid-column: 1;
+  grid-row: 1;
+}
+.teacherDesk .askDesk .questionBox input {
+  border-color: #7e9bce;
+  background: #101d31;
+}
+.teacherDesk .askDesk input:focus {
+  outline: 2px solid #8cdded;
+  outline-offset: 2px;
+}
+.teacherDesk .askDesk > .tools {
+  grid-column: 1/-1;
+  margin: 0;
+  gap: 16px;
+  align-items: center;
+}
+.teacherDesk .askDesk > .tools label:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.teacherDesk .askDesk > .tools label:first-child input {
+  width: 160px;
+}
+.teacherDesk .askDesk .cta {
+  margin-left: auto;
+  min-width: 145px;
+}
+.teacherDesk .coachPanels:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.coachPanels > * {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.coachPanels > :has(details[open]),
+.coachPanels > details[open] {
+  flex-basis: 100%;
+}
+.coachPanels details,
+.studyPlan details {
+  padding: 10px 14px;
+  background: #142134;
+  border: 1px solid #415875;
+  border-radius: 10px;
+}
+.teacherDesk.focusMode .askDesk > label:not(.questionBox),
+.teacherDesk.focusMode .askDesk > .tools > label {
+  display: none;
+}
+.teacherDesk.focusMode .questionBox {
+  grid-column: 1/-1;
+}
+.timingRoll {
+  padding: 10px 22px;
+  background: #0d1829;
+  border-radius: 10px;
+}
+.timingLane {
+  margin: 10px 16px 6px 0;
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 22px;
+}
+.timingLine {
+  height: 26px;
+  position: relative;
+  border-bottom: 1px solid #283950;
+}
+.timingLine i {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: #c7a4ff;
+  z-index: 1;
+  pointer-events: none;
+}
+main .timingLine button {
+  position: absolute;
+  top: 3px;
+  background: #69cccb;
+  border: 1px solid #a0efe0;
+  min-width: 14px;
+  min-height: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+}
+main .timingLine button:hover,
+main .timingLine button:focus-visible {
+  background: #ffcd85;
+}
+
+.studyPlan {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studyPlan details {
+  flex: 1 1 280px;
+}
+.studyPlan details[open] {
+  flex-basis: 100%;
+  max-height: 280px;
+  overflow: auto;
+}
+main .dropAudio input::file-selector-button {
+  color: #c5eaff;
+  background: #243f54;
+  border: 1px solid #50789a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-right: 12px;
+}
+main .teacherDesk .askDesk > .tools {
+  justify-content: flex-start;
+}
+.teacherDesk .askDesk > .tools label:first-child {
+  flex-wrap: wrap;
+}
+main .studioTitle + p {
+  max-width: 100%;
+}

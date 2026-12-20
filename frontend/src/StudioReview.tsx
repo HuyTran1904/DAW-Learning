@@ -394,6 +394,7 @@ export function StudioReview({
                     Âm cao là lưới đích, âm trầm là nốt đã chơi. Đây là âm minh
                     họa thời điểm.
                   </p>
+                  <TimingRoll notes={result.hits} play={hear} />
                   <div className="coachRows">
                     {result.hits.map((r, i) => (
                       <button key={i} onClick={() => hear(r)}>
@@ -432,5 +433,73 @@ export function StudioReview({
         </>
       )}
     </details>
+  );
+}
+
+function TimingRoll({
+  notes,
+  play,
+}: {
+  notes: StrikeReading[];
+  play: (n: StrikeReading) => void;
+}) {
+  const [page, setPage] = useState(0);
+  const pageCount = Math.ceil(notes.length / 24);
+  const current = Math.min(page, pageCount - 1);
+  const hits = notes.slice(current * 24, current * 24 + 24);
+  const start = Math.min(...hits.flatMap((n) => [n.time, n.goal]));
+  const end = Math.max(
+    ...hits.map((n) => Math.max(n.time + n.duration, n.goal + 0.04)),
+  );
+  return (
+    <div className="timingRoll">
+      <div className="tools">
+        <b>Piano Roll · MIDI {hits[0].lane}</b>
+        {pageCount > 1 && (
+          <>
+            <button disabled={!current} onClick={() => setPage(current - 1)}>
+              Lùi 24 nốt
+            </button>
+            <span>
+              {current + 1}/{pageCount}
+            </span>
+            <button
+              disabled={current === pageCount - 1}
+              onClick={() => setPage(current + 1)}
+            >
+              Tiếp 24 nốt
+            </button>
+          </>
+        )}
+      </div>
+      <small>
+        Vạch tím là đích. Chọn thanh xanh để nghe chênh lệch với lưới.
+      </small>
+      <div className="timingLane">
+        {hits.map((n, i) => (
+          <div className="timingLine" key={i}>
+            <i
+              style={{ left: (100 * (n.goal - start)) / (end - start) + "%" }}
+            />
+            <button
+              aria-label={
+                "Nghe nốt " +
+                (current * 24 + i + 1) +
+                " tại " +
+                n.time.toFixed(3) +
+                " giây"
+              }
+              style={{
+                left: (100 * (n.time - start)) / (end - start) + "%",
+                width: (100 * n.duration) / (end - start) + "%",
+                opacity: 0.55 + (0.45 * n.velocity) / 127,
+              }}
+              onClick={() => play(n)}
+              title={n.delta.toFixed(2) + " ms"}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
