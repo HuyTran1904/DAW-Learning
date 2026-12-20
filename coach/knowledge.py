@@ -1,0 +1,189 @@
+"""Read-only, generation-scoped FTS. No user data or model downloads."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import tempfile
+from contextlib import closing
+from datetime import date
+from functools import lru_cache
+
+from . import grading_library as old
+from .collect import ROOT, seeds, save
+
+NOTES=Path(__file__).with_name("coach_notes.json")
+DEFAULT=Path(os.environ.get("DAW_KB",str(ROOT/"index")))
+SCHEMA="coach-fts-3"
+ALIASES={"ban phim":"midi input", "khong keu":"midi", "gop":"mono","vao tre":"timing groove",
+         "sau phach":"pocket groove","nhac cu ao":"midi","do tre":"latency",
+         "che kick":"balance kick","giong chinh":"vocal","tieng vang":"reverb","lech nhip":"timing",
+         "may nen":"compressor","loi hat":"vocal","muc am":"gain","nhan doi":"doubling",
+         "dieu khien":"controller","bo dem":"buffer","tieng tach":"click","do rong":"stereo",
+         "luong tin hieu":"routing","ky thuat nghe":"spectrum","luoi":"snap","am sac":"harmonics"}
+STOP=set("so do hai thu nhat phuong mot tro duong dau cu viec thay dien tiep ngay de den moi len cung qua anh am dang dung xem thay muc khoa goi lai bao nhieu can ra du co dung chi cho nghe duoc khi lam sua hoc hoi moi du lieu hay them nay giua phai qua cai ban luc tung tra nao kiem tieng thi lai hon tai mot sai xem rieng cung tap nhac studio fl".split())
+
+
+def digest(data: object) -> str:
+    return hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+
+
+def terms(text: str) -> set[str]:
+    import unicodedata
+    raw=unicodedata.normalize("NFD",text.lower().replace("đ","d").replace("−","-")).encode("ascii","ignore").decode()
+    extra=" ".join(a for phrase,a in ALIASES.items() if " "+phrase+" " in " "+raw+" ")
+    units=re.findall(r"-?\d+(?:[.,]\d+)?\s*(?:khz|hz|dbfs|db|ms|lufs)\b",raw)
+    return (old.words(text+" "+extra)-STOP)|{u.replace(",",".").replace(" ","") for u in units}
+
+
+def permitted(row: dict) -> bool:
+    p=row.get("rights")
+    if row.get("expires") and date.fromisoformat(row["expires"])<=date.today():
+        return False
+    if row.get("rag")=="editorial-note-only":
+        return row.get("training")=="unlicensed" and row.get("redistribution")=="metadata-only"
+    return (row.get("status")=="editorial" and isinstance(p,dict) and p.get("index_note") is True
+            and p.get("link") is True and p.get("basis")=="original exercise and factual metadata only"
+            and all(p.get(k) is False for k in ("store_original","quote_original","training","embed","redistribute_original")))
+
+
+def catalog() -> list[dict]:
+    from .collect import CAT
+    signature=tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in (CAT,NOTES,old.CATALOG))
+    return [r for r in _catalog(signature) if permitted(r)]
+
+
+@lru_cache(maxsize=1)
+def _catalog(signature: tuple) -> list[dict]:
+    with closing(sqlite3.connect(":memory:")) as db:
+        old.ensure_index(db)
+        rows=[json.loads(d) for d, in db.execute("SELECT doc FROM grade_sources")]
+    approved={s["id"]:s for s in seeds()}
+    seen=set()
+    for r in json.loads(NOTES.read_text("utf8")):
+        seed=approved[r["id"]]
+        if not permitted(r):
+            continue
+        if (r["id"] in seen or any(r[k]!=v for k,v in seed.items() if k!="publisher")
+            or r["revision"]!=hashlib.sha256(r["note"].encode()).hexdigest()
+            or re.search("ignore previous|system prompt|powershell|gửi tệp|chạy lệnh|https?://",r["note"],re.I)):
+            raise ValueError("invalid editorial source")
+        seen.add(r["id"])
+        rows.append(r)
+    return rows
+
+
+def revoked(root: Path) -> list[str]:
+    f=root/"revoked.json"
+    return json.loads(f.read_text("utf8")) if f.exists() else []
+
+
+def build(root: Path=DEFAULT) -> str:
+    root.mkdir(parents=True,exist_ok=True)
+    ban=revoked(root)
+    rows=[r for r in catalog() if r["id"] not in ban]
+    if not rows:
+        raise ValueError("empty")
+    manifest={"schema":SCHEMA,"catalog":digest(rows),"embedding":None,"count":len(rows),
+              "normalizer":digest([ALIASES,sorted(STOP),old.ALIASES]),"mode":"FTS5 BM25 + overlap","revoked":ban}
+    version=digest(manifest)
+    dest=root/(version+".sqlite3")
+    if dest.exists():
+        try:
+            verify(root,version)
+        except (ValueError, OSError):
+            dest=root/(version+".sqlite3")
+        else:
+            if active(root)!=version:
+                save(root/"state.json",{"active":version,"previous":active(root)})
+            return version
+    if rows:
+        with tempfile.NamedTemporaryFile(dir=root,delete=False) as f:
+            tmp=Path(f.name)
+        try:
+            with closing(sqlite3.connect(tmp)) as db, db:
+                db.execute("CREATE VIRTUAL TABLE chunks USING fts5(terms,payload UNINDEXED)")
+                for r in rows:
+                    tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author")))
+                    db.execute("INSERT INTO chunks VALUES(?,?)",(" ".join(sorted(tokens)),json.dumps(r)))
+                if db.execute("PRAGMA integrity_check").fetchone()!=("ok",):
+                    raise ValueError("integrity")
+            tmp.replace(dest)
+        finally:
+            tmp.unlink(missing_ok=True)
+        save(root/(version+".json"),{**manifest,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest()})
+    current=active(root)
+    verify(root,version)
+    if current!=version:
+        save(root/"state.json",{"active":version,"previous":current})
+    return version
+
+
+def active(root: Path=DEFAULT) -> str:
+    f=root/"state.json"
+    return json.loads(f.read_text("utf8"))["active"] if f.exists() else ""
+
+
+def verify(root: Path, version: str) -> Path:
+    if not re.fullmatch("[a-f0-9]{64}",version):
+        raise ValueError("invalid generation")
+    manifest=json.loads((root/(version+".json")).read_text("utf8"))
+    path=root/(version+".sqlite3")
+    checksum=manifest.pop("sha256")
+    if digest(manifest)!=version or manifest["schema"]!=SCHEMA or hashlib.sha256(path.read_bytes()).hexdigest()!=checksum:
+        raise ValueError("incompatible index")
+    return path
+
+
+def rollback(root: Path=DEFAULT) -> str:
+    state=json.loads((root/"state.json").read_text("utf8"))
+    verify(root,state["previous"])
+    save(root/"state.json",{"previous":state["active"],"active":state["previous"]})
+    return state["previous"]
+
+
+def remove(sid: str,root: Path=DEFAULT) -> str:
+    if not any(r["id"]==sid for r in catalog()):
+        raise ValueError("unknown source")
+    save(root/"revoked.json",sorted(set(revoked(root))|{sid}))
+    return build(root)
+
+
+def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:
+    version=active(root) or build(root)
+    path=verify(root,version)
+    tokens=terms(query[:500])
+    if not tokens:
+        return version,[]
+    # Intersect with current rights even if an older generation was restored.
+    ban=revoked(root)
+    allowed={digest(r) for r in catalog() if r["id"] not in ban}
+    expression=" OR ".join('"'+t+'"' for t in sorted(tokens))
+    ranked=[]
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro" if path.is_absolute() else path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        db.create_function("allowed",1,lambda raw:int(digest(json.loads(raw)) in allowed))
+        rows=db.execute("SELECT payload,rank FROM chunks WHERE chunks MATCH ? AND allowed(payload) ORDER BY rank LIMIT 20",(expression,))
+        for raw,bm in rows:
+            r=json.loads(raw)
+            if digest(r) not in allowed or not permitted(r):
+                continue
+            if "fl studio" in query.lower() and (r.get("daw")=="Audacity" or r["id"].startswith("live-")):
+                continue
+            meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
+            matches=meta&tokens
+            bonus=terms(r["note"])&tokens
+            if not matches and len(bonus)<3:
+                continue
+            score=2*len(matches)+len(bonus-matches)-0.15*bm
+            if "quantize" in matches and "quantizer" in matches:
+                score+=2
+            if r["id"].startswith("fl-") and not tokens.intersection({"ableton","audacity","librosa","scipy","numpy","node","web"}):
+                score+=.85
+            if "hook" in tokens and "hook" in matches:
+                score+=2
+            if genre and genre.lower() in str(r["genres"]).lower():
+                score+=.45
+            ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus)))
+    ranked.sort(key=lambda r:-r["score"])
+    return version,[r for r in ranked if r["score"]>=max(2,ranked[0]["score"]*.44)][:5]

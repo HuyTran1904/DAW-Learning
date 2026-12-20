@@ -169,3 +169,6 @@ fe.log 51/51 PC. Tự triển khai vì thiếu ZIP. API không lưu WAV, sử d�
 
 ### 3.0 PC · P3 · thu thật
 .local-grading/coach-3/collection.json ghi 31 URL, 27 metadata có locator, ba 404 và một robots. Đã thay URL latest bằng 0.11.0, 26 bài thử tự viết / 7 đơn vị, 1 trang mục lục chỉ metadata. Không cấp quyền nội dung gốc. 7 test thu đạt. Thiếu nguồn chuyên sâu các nhánh R&B, V-Pop, C-Pop và thẩm định độc lập. Khóa trước khi chỉnh truy xuất 60 validation + 60 test do Codex soạn, SHA256 test theo byte Windows ae2e10032d5eacb10966a5ed01fa23c2ee51f82e2d5137836238090069d2066a. Tiếp theo xây index.
+
+### 3.0 PC · P4
+Index FTS5 c1bf13de4fb3 (56 mục, không embedding). tests/test_knowledge.py cùng retrieval_eval và question_eval 20/20. CLI evaluate legacy 24/24 và 4/4. Validation cũ Hit@3 28/40, mới 40/40, Hit@1 38/40 và từ chối 10/10. Xem .local-grading/coach-3/val.json. Chưa dùng test giữ riêng. Tiếp theo tích hợp sinh phản hồi có ràng buộc.
