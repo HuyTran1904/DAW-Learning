@@ -2,7 +2,9 @@ import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
-import type { Advice, Analysis } from "./models";
+import { reviewRecall } from "./submissionMetrics";
+import { ReviewBook } from "./ReviewBook";
+import type { Advice, Analysis, Lesson } from "./models";
 import { StudioReview } from "./StudioReview";
 import "./mix.css";
 
@@ -13,6 +15,8 @@ export function MixCoach({
   epoch = 0,
   clearAttachment,
   ear = false,
+  lessons = [],
+  openHistory = false,
 }: {
   file?: File;
   data?: Analysis;
@@ -20,6 +24,8 @@ export function MixCoach({
   epoch?: number;
   clearAttachment?: () => void;
   ear?: boolean;
+  lessons?: Lesson[];
+  openHistory?: boolean;
 }) {
   const initialQuestion = ear
     ? "Cách nghe EQ trong bài này?"
@@ -94,6 +100,14 @@ export function MixCoach({
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replaceAll("đ", "d");
+    if (!ear && !file) {
+      const summary = reviewRecall(q, prefs.submissions, lessons);
+      if (summary) {
+        say(summary);
+        setTurns((t) => [...t.slice(-11), { question, summary }]);
+        return true;
+      }
+    }
     if (
       ear ||
       /\d|\b(midi|tap tin|mono|tep|stereo|bass|lufs|peak|thu am|vocal|beat|dap an)\b/.test(
@@ -418,6 +432,7 @@ export function MixCoach({
           <div className="memoryBox">
             <CoachMemory
               prefs={prefs}
+              openHistory={openHistory}
               change={(p) => {
                 reset();
                 setPrefs(p);
@@ -427,7 +442,15 @@ export function MixCoach({
           </div>
         )}
         {!ear && (
-          <StudioReview key={scope} genre={genre || prefs.genre} stop={stop} />
+          <StudioReview
+            key={scope}
+            genre={genre || prefs.genre}
+            stop={stop}
+            history={prefs.submissions}
+            add={(row) =>
+              setPrefs((p) => ({ ...p, submissions: [row, ...p.submissions] }))
+            }
+          />
         )}
         {file && !knowledge && (
           <details key={"meter" + scope}>
@@ -478,6 +501,15 @@ export function MixCoach({
                 </div>
               ))}
             </details>
+          )}
+          {prefs.submissions.length > 0 && (
+            <ReviewBook
+              key={scope}
+              entries={prefs.submissions}
+              lessons={lessons}
+              update={(submissions) => setPrefs((p) => ({ ...p, submissions }))}
+              plan={(review) => setPrefs((p) => ({ ...p, review }))}
+            />
           )}
           {stats.length > 0 && (
             <details>

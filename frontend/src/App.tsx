@@ -538,7 +538,10 @@ export function App({ store, label }: { store: Store; label: string }) {
             }
           />
           <Route path="/studio" element={<Studio refresh={reload} />} />
-          <Route path="/studio/analyze" element={<Analyzer />} />
+          <Route
+            path="/studio/analyze"
+            element={<Analyzer lessons={data.lessons} />}
+          />
           <Route path="/studio/history" element={<History />} />
           <Route path="/studio/compare" element={<Compare />} />
           <Route path="/profile" element={<Profile />} />
@@ -645,6 +648,10 @@ export function App({ store, label }: { store: Store; label: string }) {
                 <Link to="/progress/calendar" className="row">
                   <CalendarDays />
                   Lịch học và tổng kết tháng <ChevronRight />
+                </Link>
+                <Link className="row" to="/studio/analyze?history=1">
+                  Nhật ký bài nộp Coach · mở theo hồ sơ và dự án{" "}
+                  <ChevronRight />
                 </Link>
                 <Journal data={data} refresh={reload} />
                 <section className="rewards">

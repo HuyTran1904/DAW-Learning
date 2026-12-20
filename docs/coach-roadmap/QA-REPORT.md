@@ -40,3 +40,7 @@ Trạng thái chưa đủ điều kiện phát hành. Mã ứng dụng 205223b v
 checkpointPC và productPC mỗi lượt đều 71/71 trong 2,9 phút với 2 worker. Lần thứ hai có thay đổi tên rút gọn của các plugin. Sau bước lọc phần mềm trong coach/knowledge.py, workflowPC chạy lại 16 ca liên quan, 16 qua. workflowPreview thử 6 kích thước, hội thoại Simpler, Web Audio, Peak Controller và piano neo-soul bằng Edge trên ứng dụng thật. File ảnh ở .local-grading/road35/workflowPreview. Xem EVALUATION.md và MODEL-BENCHMARK.md cho điểm cuối.
 
 workflowPy chạy toàn bộ sau lọc phần mềm, 1206 passed trong 106,19 giây. Còn hai cảnh báo deprecation từ Starlette và Altair qua Streamlit. workflowPreview/nav.log mở lại 10 trang bằng Edge, không ghi nhận lỗi console hoặc request ngoài máy.
+
+## P6 sau 1f9af68
+
+journalRed 7 ca thất bại trước bổ sung. journalAPI 52 qua. journalPC 9/10 do selector chọn hai thẻ, journalFix bắt nhầm cụm “so với lưới”, journalFix2 qua. recordPC build thất bại vì fixture Lesson thiếu trường, đã dùng đủ kiểu. recordsFE 18 unit và lint qua. recordsGreen build qua và 10/10 Edge, gồm thử hai ngày bằng đồng hồ kiểm thử, số đo MIDI từ 25 xuống 12,5 ms ở cùng thiết lập. Kiểm tra cô lập, lưu, xóa, đề xuất nền tảng, hẹn ôn và hỏi tiến độ. Đã xem ảnh journal.png. Không dùng các giá trị kiểm thử làm thành tích người học.

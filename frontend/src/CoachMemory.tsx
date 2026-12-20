@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { readEntries, type Entry } from "./submissionMetrics";
 export type Attempt = {
   skill: string;
   title?: string;
@@ -7,6 +8,7 @@ export type Attempt = {
 };
 export type Prefs = {
   attempts: Attempt[];
+  submissions: Entry[];
   longTerm: string;
   daw: string;
   genre: string;
@@ -19,14 +21,15 @@ export const blank: Prefs = {
   level: "new",
   review: "",
   attempts: [],
+  submissions: [],
   daw: "",
   genre: "",
   longTerm: "",
 };
-function read(raw: string, key: string): Prefs {
+export function read(raw: string, key: string): Prefs {
   const item = JSON.parse(raw);
   if (
-    ![1, 2].includes(item?.version) ||
+    ![1, 2, 3].includes(item?.version) ||
     item.key !== key ||
     typeof item.goal !== "string" ||
     item.goal.length > 120 ||
@@ -69,6 +72,7 @@ function read(raw: string, key: string): Prefs {
   return {
     ...base,
     attempts,
+    submissions: item.version === 3 ? readEntries(item.submissions) : [],
     daw: item.daw,
     genre: item.genre,
     longTerm: item.longTerm,
@@ -77,13 +81,15 @@ function read(raw: string, key: string): Prefs {
 export function CoachMemory({
   prefs,
   change,
+  openHistory = false,
   forget,
 }: {
   prefs: Prefs;
   change: (p: Prefs) => void;
+  openHistory?: boolean;
   forget: () => void;
 }) {
-  const [open, toggle] = useState(false);
+  const [open, toggle] = useState(openHistory);
   const [profile, setProfile] = useState("");
   const [project, setProject] = useState("");
   const [message, say] = useState("");
@@ -102,18 +108,20 @@ export function CoachMemory({
     }
   }
   function serialize() {
-    return JSON.stringify({ ...prefs, key, version: 2 });
+    const text = JSON.stringify({ ...prefs, key, version: 3 });
+    if (new Blob([text]).size > 65536) throw Error();
+    return text;
   }
   return (
-    <details onToggle={(e) => toggle(e.currentTarget.open)}>
+    <details open={open} onToggle={(e) => toggle(e.currentTarget.open)}>
       <summary>Ghi nhớ trên máy · chỉ lưu khi bấm Lưu</summary>
       {open && (
         <>
           <p>
             Đặt tên hồ sơ và dự án trước khi chọn mục tiêu. Dữ liệu trong trình
             duyệt này có thể được đọc bởi người dùng chung máy. Không lưu âm
-            thanh hay hội thoại. Khi lưu, lịch ôn chỉ giữ chủ đề, ngày và kết
-            quả tự đánh giá.
+            thanh, MIDI, tên tệp hay hội thoại. Bấm Lưu để giữ mục tiêu, lịch
+            ôn, tự đánh giá và các lần đo đã chọn kèm ghi chú.
           </p>
           <div className="tools">
             <label>
@@ -248,12 +256,19 @@ export function CoachMemory({
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
                   e.target.value = "";
-                  if (!f || f.size > 16384) {
-                    say("Chọn bản sao nhỏ hơn 16 KB");
+                  if (!f || f.size > 65536) {
+                    say("Chọn bản sao không quá 64 KiB");
                     return;
                   }
                   const input = e.target;
-                  const text = await f.text();
+                  let text: string;
+                  try {
+                    text = await f.text();
+                  } catch {
+                    if (input.dataset.scope === key && input.isConnected)
+                      say("Không đọc được bản sao.");
+                    return;
+                  }
                   if (input.dataset.scope !== key || !input.isConnected) return;
                   run(() => {
                     const value = read(text, key);

@@ -355,7 +355,17 @@ export type ReviewContext = {
   kind: "groove" | "reference" | "melody" | "voicing" | "lowend" | "vocal" | "arrangement";
   genre?: string;
 };
+export type ReviewMetric = {
+  kind: "groove" | "reference" | "melody" | "voicing" | "lowend" | "vocal" | "arrangement";
+  target: string;
+  setup: string;
+  value: number;
+  used: number;
+  total: number;
+  extra?: number;
+};
 export type ReviewResult = {
+  metric?: ReviewMetric | null;
   evidence: string;
   limitation: string;
   action: string;

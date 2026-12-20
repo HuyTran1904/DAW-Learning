@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { MixCoach } from "./MixCoach";
 import { Link, useSearchParams } from "react-router-dom";
-import type { Analysis, Metric, Version } from "./models";
+import type { Analysis, Metric, Version, Lesson } from "./models";
 import { request } from "./http";
 
 function Metrics({ values, before }: { values: Metric[]; before?: Metric[] }) {
@@ -71,7 +71,8 @@ function Charts({ data }: { data: Analysis }) {
   );
 }
 
-export function Analyzer() {
+export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
+  const [search] = useSearchParams();
   const [file, choose] = useState<File>(),
     [src, source] = useState(""),
     [data, set] = useState<Analysis>(),
@@ -285,6 +286,8 @@ export function Analyzer() {
       )}
       <div hidden={busy || custom}>
         <MixCoach
+          lessons={lessons}
+          openHistory={search.get("history") === "1"}
           epoch={epoch}
           clearAttachment={clearAttachment}
           file={file}

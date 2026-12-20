@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReviewResult, StrikeReading } from "./models";
+import { MetricCard } from "./ReviewBook";
+import type { Entry } from "./submissionMetrics";
 import { CoachPlayer } from "./CoachPlayer";
 
 const kinds = {
@@ -15,9 +17,13 @@ type Kind = keyof typeof kinds;
 
 export function StudioReview({
   genre,
+  history,
+  add,
   stop,
 }: {
   genre: string;
+  history: Entry[];
+  add: (row: Entry) => void;
   stop?: () => void;
 }) {
   const [open, toggle] = useState(false);
@@ -419,6 +425,13 @@ export function StudioReview({
                   range={result.window ?? []}
                   say={say}
                   stop={stop}
+                />
+              )}
+              {result.metric && (
+                <MetricCard
+                  metric={result.metric}
+                  history={history}
+                  add={add}
                 />
               )}
               <b aria-live="polite">

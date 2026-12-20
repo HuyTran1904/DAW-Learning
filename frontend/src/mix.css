@@ -377,3 +377,39 @@ main .studioTitle + p {
     padding: 6px 10px;
   }
 }
+
+.mixCoach .measureCard,
+.mixCoach .reviewPath {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 14px;
+  background: #132135;
+  border: 1px solid #425976;
+  border-radius: 12px;
+}
+.mixCoach .measureCard strong {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #eaf5ff;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.mixCoach .measureCard > button {
+  justify-self: start;
+}
+.mixCoach .measureCard .tools label {
+  flex: 1 1 270px;
+}
+.mixCoach .measureCard input {
+  display: block;
+  width: 100%;
+}
+.mixCoach .reviewBook[open] {
+  max-height: 510px;
+  scrollbar-gutter: stable;
+}
+.mixCoach .reviewPath {
+  border-left: 3px solid #82cec9;
+}

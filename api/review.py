@@ -1,6 +1,8 @@
 """File-only submission endpoint. Never accepts paths or model results."""
 from dataclasses import asdict, replace
 from typing import Literal
+import hashlib
+import json
 
 import numpy as np
 from pydantic import Field
@@ -16,8 +18,11 @@ from .classroom import Model
 from .mix_coach import CoachClip,previews
 
 
+ReviewKind=Literal["groove","reference","melody","voicing","lowend","vocal","arrangement"]
+
+
 class ReviewContext(Model):
-    kind: Literal["groove","reference","melody","voicing","lowend","vocal","arrangement"]
+    kind: ReviewKind
     genre: str=Field(default="",max_length=60)
 
 
@@ -43,7 +48,26 @@ class StrikeReading(Model):
     lane:int
 
 
+class ReviewMetric(Model):
+    kind: ReviewKind
+    target: str
+    setup: str
+    value: float=Field(allow_inf_nan=False)
+    used: int
+    total: int
+    extra: int=0
+
+
+def metric(kind: ReviewKind, setup: str, basis: object, value: float, used: int, total: int,
+           extra: int=0) -> ReviewMetric:
+    """Group like targets, excluding the input filenames, raw notes, recordings and identity."""
+    key=json.dumps([1,kind,basis],separators=(",",":"),allow_nan=False)
+    return ReviewMetric(kind=kind,target=hashlib.sha256(key.encode()).hexdigest(),
+                        setup=setup,value=round(float(value),4),used=used,total=total,extra=extra)
+
+
 class ReviewResult(Model):
+    metric: ReviewMetric | None=None
     evidence:str
     limitation:str
     action:str
@@ -95,6 +119,10 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
                       f" · chơi {actual}, đích {target}, lệch {diff:+d}.")
         return ReviewResult(evidence=f"{len(hits)}/{len(goals)} đích ghép được · {missed} thiếu · {extra} thừa."+velocity,
             hits=hits,chords=unmatched,listen=listen,
+            metric=metric(q.kind,f"Lane {q.lane} · ±120 ms",
+                          [q.lane,[(r.time,r.velocity) for r in goals]],
+                          float(np.median([abs(r.delta) for r in hits])),len(hits),len(goals),extra)
+                   if hits else None,
             limitation="Ghép một lần mỗi nốt cùng lane trong ±120 ms theo tempo từng tệp. Ô và phách là lưới gần nhất của bản chơi. Ngoài ngưỡng có thể bị tính thành thiếu và thừa. Velocity là lực nhấn MIDI, độ lớn nghe được còn tùy nhạc cụ.",
             action="Trong Piano Roll, nghe tiếng click ở thời điểm đích rồi so nốt chơi. Trước khi dịch nốt hãy kiểm tra mốc xuất. Thử riêng lực nhấn của mẫu trên bản sao với cùng bộ tiếng, rồi nghe lại trước khi quyết định giữ thay đổi.")
     if q.kind=="melody":
@@ -125,6 +153,9 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         hi=min(info.seconds,hi)
         return ReviewResult(evidence=f"Ước lượng được {len(measured)}/{len(notes)} nốt · 100 cent là một bán cung.",
             tuning=values,chords=lines,listen=listen,window=[lo,hi] if measured else [],
+            metric=metric(q.kind,"Giọng đơn · MIDI đích",notes,
+                          float(np.median([abs(v) for v in values if v is not None])),len(measured),len(notes))
+                   if measured else None,
             clips=previews([report],lo,hi,False) if measured else [],
             limitation="Chỉ dùng giọng đơn khô. So trung vị khung hữu thanh với MIDI. Có thể nhầm quãng tám. Bỏ qua vùng ít khung hoặc dao động mạnh. Luyến có thể có chủ ý.",
             action="Nghe riêng nốt ngân, hát lại với âm đích trên phím rồi so trước khi chỉnh cao độ.")
@@ -138,6 +169,10 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         spread=float(np.median(abs(values-med)))
         return ReviewResult(evidence=f"{len(unique)} vị trí · lệch trung vị {med:+.2f} ms · độ phân tán MAD {spread:.2f} ms · {len(rows)-len(unique)} nốt trùng vị trí."+timing_trend(list(unique.values())),
             hits=[StrikeReading(**asdict(r)) for r in rows],listen=listen,
+            metric=metric(q.kind,f"Lane {q.lane} · chia {q.division} · swing {q.swing*100:g}% · trễ {q.delay:g} ms · từ {q.origin:g} s",
+                          [q.lane,q.division,q.swing,q.delay,q.origin,
+                           sorted((r.bar,r.beat,round(r.goal,6)) for r in unique.values())],
+                          float(np.median(abs(values))),len(unique),len(unique),len(rows)-len(unique)),
             limitation="Dương là muộn, âm là sớm. Mỗi vị trí tính nốt gần nhất. Không có mẫu đích nên chưa biết nốt thiếu. MIDI không cho biết âm sắc. Dùng tempo MIDI, mặc định 120 BPM nếu thiếu.",
             action="Nghe nốt so với click. Trong Piano Roll trên bản sao, thử dịch riêng nốt lệch rồi hoàn tác. Giữ nhấn nhá có chủ ý.")
     if q.kind=="voicing":
@@ -157,7 +192,10 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
                 labels[-1]+=f" · nốt cao nhất {max(chord)-previous_top:+d} bán cung"
             previous_top=max(chord)
             last=set(chord)
-        return ReviewResult(evidence=f"{len(events)} mốc vào nốt, gồm âm đang ngân theo pedal.",chords=labels,
+        spans=[max(c)-min(c) for _,c in events if len(c)>1]
+        return ReviewResult(metric=metric(q.kind,"Tổng các kênh · tính pedal",
+                            [round(t,6) for t,_ in events],float(np.median(spans)),len(spans),len(events))
+                            if spans else None,evidence=f"{len(events)} mốc vào nốt, gồm âm đang ngân theo pedal.",chords=labels,
             limitation="Gộp các kênh. Chỉ đối chiếu tập nốt đủ theo quãng, chưa xác định giọng hay đường đi từng bè. Nốt ngoài hợp âm, bè trống hoặc thiếu bass có thể làm tên hợp âm mơ hồ.",
             action="Trong Piano Roll, sao chép đoạn, giữ nốt chung và thử chuyển riêng bè trên một quãng tám rồi hoàn tác.",listen=listen)
     if q.kind=="arrangement":
@@ -169,6 +207,8 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
             clip.name=name
         return ReviewResult(evidence=f"Hook trừ verse · mức RMS {change['delta_db']:+.2f} dB · nửa tổng chênh lệch tuyệt đối tỷ trọng phổ {change['spectrum_change']:.2f} điểm %.",
             clips=clips,window=[0,duration],listen=listen,
+            metric=metric(q.kind,f"Verse {q.origin:g} s · hook {q.hook:g} s · dài {q.length:g} s",
+                          [q.origin,q.hook,q.length],change["delta_db"],2,2),
             limitation=f"Verse từ {q.origin:g} s và hook từ {q.hook:g} s, mỗi vùng {q.length:g} s. Thanh nghe tính từ đầu mỗi vùng. Phổ không xác nhận nhạc cụ hay độ hấp dẫn.",
             action="Nghe cân mức rồi thử bớt một lớp trước hook hoặc đổi quãng của bè đáp. So từng phương án với bản đầu.")
     if not b or not q.aligned:
@@ -189,5 +229,8 @@ def review(q: Submission, a: bytes, b: bytes=b"") -> ReviewResult:
         clip.name=name
     return ReviewResult(evidence=(f"Cả hai cùng có ít nhất 20% năng lượng trong dải {checks[0].band} ở các ô 0,25 s này." if checks else "Không tìm thấy ô đủ ngưỡng chồng dải trong vùng đã chọn."),
         clips=clips,window=[q.origin+start,q.origin+stop],listen=listen,
+        metric=metric(q.kind,f"Từ {q.origin:g} s · dài {q.length:g} s · {info.rate} Hz",
+                      [q.origin,q.length,info.rate,info.channels],
+                      checks[0].end-checks[0].start if checks else 0.,int(q.length*4),int(q.length*4)),
         limitation="Căn theo điểm xuất bạn xác nhận. Chồng phổ chưa chứng minh che lấp hoặc độ rõ lời.",
         action="Solo từng Insert rồi bật cùng nhau. Thử rút ngắn một đuôi âm trên bản sao, sau đó hoàn tác.")

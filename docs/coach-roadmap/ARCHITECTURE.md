@@ -17,3 +17,9 @@ Chạy pytest với test_scope35, test_music35, test_submission35, test_lessons3
 ## Cập nhật truy xuất và hủy
 
 Khi api.preview khởi động, prepare xác minh thế hệ cũ trước khi nâng chỉ mục. Rollback ghim phiên bản cho tới khi chạy build chủ động. Không ghi đè tệp lỗi trong prepare. API kiểm tra ngắt kết nối mỗi 100 ms cho lượt Studio có local. Mỗi lượt dùng một client, đóng riêng socket chờ suy luận và chặn thử lại khi hủy. Bộ từ vựng song ngữ gắn với mục của nguồn và thay đổi mã phiên bản bộ chuẩn hóa FTS.
+
+## Nhật ký phiên bản 3
+
+ReviewMetric trong api/review.py chỉ chứa loại bài, mã đối chiếu, thiết lập, giá trị, số mốc dùng, tổng và số dư. Không đưa clip, tên tệp, đường dẫn, nốt riêng, hội thoại vào mục ghi. Mã đối chiếu tính từ thiết lập và mốc đích hoặc mẫu MIDI theo loại. Cùng mã không chứng minh cùng bản nhạc. Dùng thống kê mô tả, không chuyển thành điểm hoặc XP. Model TypeScript tái sinh qua python -m api.contracts.
+
+CoachMemory vẫn đọc v1/v2, ghi phiên bản 3 khi chọn Lưu. Tối đa 48 lần đo tự chọn, 100 ký tự ghi chú mỗi lần. Bản sao tối đa 64 KiB và khớp hồ sơ, dự án. Dữ liệu trong localStorage đọc được nếu dùng chung trình duyệt. Mở hồ sơ trước khi ghi để tránh ghi đè dữ liệu cũ. Nhật ký không tự gửi cho Ollama. Không thay đổi SQLite. Lịch dùng ngày Việt Nam.
