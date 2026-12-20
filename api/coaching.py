@@ -68,16 +68,16 @@ def needs_audio(q: Question) -> bool:
 
 
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
-          root: Path=kb.DEFAULT) -> Advice:
+          root: Path=kb.DEFAULT, *,client: LocalOllama|None=None) -> Advice:
     resolved=resolve(q)
     if resolved is q and followup(q) and not BLOCK.search(fold(q.question)):
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
-    return teach(answer(resolved,a,b,start,duration,root),q,resolved)
+    return teach(answer(resolved,a,b,start,duration,root,client),q,resolved)
 
 
-def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path) -> Advice:
+def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path, client: LocalOllama|None=None) -> Advice:
     text=fold(q.question)
     intent=q.intent()
     if q.context=="ear":
@@ -178,17 +178,18 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             elif "hook" in text:
                 result.summary="Thử tạo tương phản cho hook. Đây là một lựa chọn phối khí."
         if q.local and result.scope!="ear":
+            client=client or LocalOllama(cpu_only=True)
             try:
                 if result.scope=="knowledge" and primary.get("beginner"):
                     from .lesson_plan import LocalPlanner, build_lesson
                     if not SLOT.acquire(blocking=False):
                         raise ValueError("busy")
                     try:
-                        build_lesson(LocalPlanner(MODEL),q,result,candidates)
+                        build_lesson(LocalPlanner(MODEL,client),q,result,candidates)
                     finally:
                         SLOT.release()
                 else:
-                    result.reflection=generate(LocalOllama(cpu_only=True),result,q)
+                    result.reflection=generate(client,result,q)
                 result.mode="AI cục bộ"
                 result.model_id=MODEL
             except (OSError,HTTPException,ValueError,KeyError,TypeError):

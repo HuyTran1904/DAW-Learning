@@ -4,6 +4,8 @@ import os
 from tempfile import TemporaryDirectory
 import sys
 import socket
+import sqlite3
+from coach import knowledge
 import threading
 import time
 import webbrowser
@@ -23,6 +25,10 @@ def run(path: Path, port: int, *, launch: bool = False) -> None:
             sock.bind(("127.0.0.1", port))
         except OSError as exc:
             raise SystemExit(f"Không mở được cổng {port}. Kiểm tra phiên đang chạy.") from exc
+        try:
+            knowledge.prepare()
+        except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
+            print("Không cập nhật được kho Coach. Kiểm tra lại với tools.coach_kb validate.",flush=True)
         server=uvicorn.Server(uvicorn.Config(create_app(path),host="127.0.0.1",port=port,access_log=False))
         url=f"http://127.0.0.1:{sock.getsockname()[1]}/today"
         def open_browser() -> None:

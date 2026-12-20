@@ -128,7 +128,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 return unclear()
             kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
             return Intent(text,key,kind,time=points)
-    if not points and has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|van de|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua"):
+    ambiguous_problem=has("van de") and "vẫn để" not in text.lower()
+    if not points and (ambiguous_problem or has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua")):
         return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")
     return Intent(text,"","measure" if points else "knowledge",time=points)
 

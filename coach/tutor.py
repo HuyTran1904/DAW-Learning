@@ -3,6 +3,10 @@ from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 import json
 from typing import Protocol
+import socket
+from select import select
+from time import monotonic
+from threading import Event, Lock
 
 from .audio import Report
 from .feedback import INSUFFICIENT_EVIDENCE, level_check, loudness_note
@@ -63,6 +67,23 @@ class QuestionProvider(Protocol):
 class LocalOllama:
     def __init__(self, *, cpu_only: bool = False) -> None:
         self.cpu_only = cpu_only
+        self._guard = Lock()
+        self._cancelled = Event()
+        self._active: HTTPConnection | None = None
+
+    @property
+    def cancelled(self) -> bool:
+        return self._cancelled.is_set()
+
+    def cancel(self) -> None:
+        self._cancelled.set()
+        with self._guard:
+            sock = self._active.sock if self._active else None
+        if sock is not None:
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # The worker already closed the loopback connection.
 
     def _post(self, path: str, body: dict) -> dict:
         if path == "/api/chat" and self.cpu_only:
@@ -88,12 +109,27 @@ class LocalOllama:
             raise ValueError("Không đọc được danh sách Ollama tại 127.0.0.1. Kiểm tra ứng dụng Ollama.") from exc
 
     def _request(self, path: str, body: dict | None = None) -> dict:
-        conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
+        with self._guard:
+            if self.cancelled:
+                raise InterruptedError("Đã hủy yêu cầu.")
+            if self._active is not None:
+                raise ValueError("Một yêu cầu đang chạy.")
+            conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
+            self._active = conn
         try:
             if body is None:
                 conn.request("GET", path)
             else:
                 conn.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+            # Windows may leave a blocking recv waiting after a local shutdown.
+            # Wait for headers interruptibly while the non-streaming model generates.
+            if path == "/api/chat" and isinstance(conn.sock, socket.socket):
+                deadline = monotonic() + 90
+                while not self.cancelled and not select([conn.sock], [], [], .1)[0]:
+                    if monotonic() >= deadline:
+                        raise TimeoutError("Ollama chưa trả lời.")
+            if self.cancelled:
+                raise InterruptedError("Đã hủy yêu cầu.")
             response = conn.getresponse()
             if response.status != 200:
                 raise ValueError("Ollama chưa sẵn sàng hoặc chưa có model đã chọn.")
@@ -105,6 +141,8 @@ class LocalOllama:
                 raise ValueError("Phản hồi Ollama không hợp lệ.")
             return data
         finally:
+            with self._guard:
+                self._active = None
             conn.close()
 
     def _require_local(self, model: str) -> None:

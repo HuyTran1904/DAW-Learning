@@ -12,3 +12,8 @@
 ## Kiểm tra
 
 Chạy pytest với test_scope35, test_music35, test_submission35, test_lessons35, test_dialog35 và test_hybrid35. Dùng Edge với workspace35, isolation-pc, coach-storage-pc và review-pc. Bản thử không thay đổi cấu trúc kho học thật. Hủy trên trình duyệt ngăn trả lời cũ ghi đè. Chưa đảm bảo dừng tiến trình suy luận đang chạy trên máy chủ.
+
+
+## Cập nhật truy xuất và hủy
+
+Khi api.preview khởi động, prepare xác minh thế hệ cũ trước khi nâng chỉ mục. Rollback ghim phiên bản cho tới khi chạy build chủ động. Không ghi đè tệp lỗi trong prepare. API kiểm tra ngắt kết nối mỗi 100 ms cho lượt Studio có local. Mỗi lượt dùng một client, đóng riêng socket chờ suy luận và chặn thử lại khi hủy. Bộ từ vựng song ngữ gắn với mục của nguồn và thay đổi mã phiên bản bộ chuẩn hóa FTS.

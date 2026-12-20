@@ -13,3 +13,7 @@
 | Truy xuất tiếng Việt tự nhiên | FAIL | complete35/held.json. Cần thêm đánh giá độc lập sau các lần thay đổi. |
 | Hủy lượt suy luận | IN_PROGRESS | Đã chặn giao diện nhận phản hồi muộn. Chưa có tín hiệu hủy tới tiến trình Ollama. |
 | Nhận xét học thuật | BLOCKED | Chưa có thẩm định bởi giáo viên hoặc người mới học thực tế. |
+
+
+- Kiểm tra hủy sau đợt sửa kết nối · tools.live_cancel35 quan sát socket của đúng worker đóng sau 656 ms, lượt tiếp trả Qwen và hai nguồn. Không có tín hiệu xác nhận thời điểm mô hình giải phóng CPU.
+- Khởi động bản cũ · prepare kiểm tra tính toàn vẹn, cập nhật khi đổi từ vựng và tôn trọng rollback được ghim từ bản này.

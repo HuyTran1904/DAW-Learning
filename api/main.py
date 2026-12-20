@@ -1,4 +1,5 @@
 """Serve the built classroom on loopback. Never default to the V1 library."""
+import asyncio
 from datetime import datetime
 import os
 from pathlib import Path
@@ -26,6 +27,28 @@ from uuid import UUID
 from coach import first_session, starter_project
 from coach import course
 from coach.progress import ProgressConflict
+from coach.tutor import LocalOllama
+
+
+async def cancellable_coach(request: Request, question: mix_coach.Question, a: bytes, b: bytes,
+                            start: float, duration: float | None) -> mix_coach.Advice:
+    """After consuming the body, interrupt only this request's local inference."""
+    client=LocalOllama(cpu_only=True)
+
+    async def watch() -> None:
+        while not client.cancelled:
+            await asyncio.sleep(.1)
+            if await request.is_disconnected():
+                client.cancel()
+                return
+
+    monitor=asyncio.create_task(watch())
+    try:
+        return await run_in_threadpool(coaching.coach,question,a,b,start,duration,client=client)
+    finally:
+        client.cancel()
+        monitor.cancel()
+        await asyncio.gather(monitor,return_exceptions=True)
 
 
 BUILD = Path(__file__).resolve().parents[1] / "frontend" / "dist"
@@ -247,6 +270,8 @@ def create_app(path: Path) -> FastAPI:
         if not 0 <= size <= len(raw) or max(size,len(raw)-size)>MAX_UPLOAD_BYTES:
             raise ValueError("size")
         question=mix_coach.Question.model_validate_json(unquote(request.headers.get("x-question","")))
+        if question.local and question.context=="studio":
+            return await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
         return await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
 
     @api.post("/analyze")

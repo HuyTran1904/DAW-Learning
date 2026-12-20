@@ -9,7 +9,7 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
-echo DAW Learning 3.0 - http://127.0.0.1:8765
+echo DAW Learning - http://127.0.0.1:8765
 ".venv\Scripts\python.exe" -m api.preview %*
 if errorlevel 1 (
     if not "%DAW_OPEN_BROWSER%"=="0" pause

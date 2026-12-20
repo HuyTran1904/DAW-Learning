@@ -81,3 +81,10 @@ $env:DAW_KB="$PWD/.local-grading/road35/recheck/index"
 .venv/Scripts/python -m tools.eval_scope35 --output .local-grading/road35/recheck/scope.json
 .venv/Scripts/python -m pytest -q tests/test_submission35.py
 ```
+
+
+## Thử từ vựng song ngữ
+
+refine35 dùng cùng nhãn đã khóa. 150/150 dev, 119/150 Hit@1, 131/150 Hit@3 và .8311 MRR trên held, 118 phản hồi dẫn đúng nguồn đầu, 28 nguồn khác, 4 không dẫn. FAIL. Tập fresh đã dùng để phát triển lên 60/60. Đừng sử dụng kết quả trên dev hoặc fresh để xác nhận nghiệm thu. Không điều chỉnh trọng số dựa vào nhãn held.
+
+Chạy tools.check_retrieval35 với đường dẫn tới báo cáo held và --output mới để kiểm tra các mã trích dẫn và ngưỡng. Exit code 1 là FAIL. Không dùng lại báo cáo sau khi phiên bản dữ liệu đã thay đổi.

@@ -12,6 +12,7 @@ from datetime import date
 from functools import lru_cache
 
 from . import grading_library as old
+from .music_terms import dictionary as music_dictionary, matching_sections, context_weight
 from .intent import fold
 from .collect import ROOT, seeds, save
 
@@ -203,7 +204,7 @@ def _build(root: Path) -> str:
     if not rows:
         raise ValueError("empty")
     manifest={"schema":SCHEMA,"catalog":digest(rows),"embedding":None,"count":len(rows),
-              "normalizer":digest(["music-phrases-v1",ALIASES,sorted(STOP),old.ALIASES]),"mode":"FTS5 BM25 + overlap","revoked":ban}
+              "normalizer":digest(["music-phrases-v2",music_dictionary(),ALIASES,sorted(STOP),old.ALIASES]),"mode":"FTS5 BM25 + overlap","revoked":ban}
     version=digest(manifest)
     dest=root/(version+".sqlite3")
     if dest.exists():
@@ -214,6 +215,10 @@ def _build(root: Path) -> str:
         else:
             if active(root)!=version:
                 save(root/"state.json",{"active":version,"previous":active(root)})
+            else:
+                state=json.loads((root/"state.json").read_text("utf8"))
+                if state.pop("pinned",False):
+                    save(root/"state.json",state)
             return version
     with tempfile.NamedTemporaryFile(dir=root,delete=False) as f:
         tmp=Path(f.name)
@@ -238,6 +243,8 @@ def _build(root: Path) -> str:
                 if stored.get(i)==digest(r):
                     continue
                 tokens=terms(" ".join(r[k] for k in ("title","section","topics","note","id","author"))+" "+r.get("exercise",{}).get("question",""))
+                if r["section"] in music_dictionary():
+                    tokens.update(vocabulary((r["section"],)).values())
                 tokens.update(vocabulary(tuple(fold(t) for t in r.get("concepts",[]))).values())
                 db.execute("INSERT OR REPLACE INTO chunks(rowid,terms,payload) VALUES(?,?,?)",
                            (i," ".join(sorted(tokens)),json.dumps(r)))
@@ -272,10 +279,23 @@ def verify(root: Path, version: str) -> Path:
     return path
 
 
+def prepare(root: Path=DEFAULT) -> str:
+    """Refresh a previous install at startup, leaving explicit rollback choices intact."""
+    with _building:
+        state_path=root/"state.json"
+        if state_path.exists():
+            state=json.loads(state_path.read_text("utf8"))
+            version=state["active"]
+            verify(root,version)
+            if state.get("pinned") is True:
+                return version
+        return _build(root)
+
+
 def rollback(root: Path=DEFAULT) -> str:
     state=json.loads((root/"state.json").read_text("utf8"))
     verify(root,state["previous"])
-    save(root/"state.json",{"previous":state["active"],"active":state["previous"]})
+    save(root/"state.json",{"previous":state["active"],"active":state["previous"],"pinned":True})
     return state["previous"]
 
 
@@ -307,7 +327,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if intent.source:
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
-    original=phrases(query)
+    matches_by_section=matching_sections(query[:500])
+    original=phrases(query[:500])
     query=expand_music(query[:500])
     tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
@@ -317,6 +338,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return version,[]
     dictionary=vocabulary(tuple(sorted({fold(t) for row in catalog() for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
+    keys.update(vocabulary(tuple(sorted(matches_by_section))).values())
     if not tokens and not keys:
         return version,[]
     # Intersect with current rights even if an older generation was restored.
@@ -335,6 +357,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
+            bilingual=matches_by_section.get(r["section"],set())
             if r.get("explanation_author"):
                 # Product names and reviewed music concepts are stronger than incidental prose.
                 if not phrases_found & original:
@@ -343,19 +366,25 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 if r["skill"]=="Rhythm" and tokens & {"vocal","giong"} and tokens & {"reverb","mixing","mix"}:
                     continue
             elif r.get("exercise"):
-                if not phrases_found and not concepts&{"interval","phrase","melodic","not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
+                if not bilingual and not phrases_found and not concepts&{"interval","phrase","melodic","not","hop am","nhac","giai dieu","tiet tau","giai treo","gam","quang","nhip","phach","chorus","bass","hat","giong","am giai","chord","key","melody","piano","trong bai","dan","hook"}:
                     continue
                 specific=terms(r["exercise"]["question"])-STOP
                 meta=terms(r["section"])|specific
-                if not phrases_found and len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
+                if not bilingual and not phrases_found and len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
                     continue
             matches=meta&tokens
             bonus=terms(r["note"])&tokens
-            if not phrases_found and not matches and len(bonus)<3:
+            if not bilingual and not phrases_found and not matches and len(bonus)<3:
                 continue
-            if not phrases_found and not matches-{"trung","hoa","keo","dai","luu","dien","tinh","nhan","chon","vung","dan","ban","ten","trang","bo","choi","dem","tin","sang","thi","roi","van","di","noi","the","y","diem"}:
+            if not bilingual and not phrases_found and not matches-{"trung","hoa","keo","dai","luu","dien","tinh","nhan","chon","vung","dan","ban","ten","trang","bo","choi","dem","tin","sang","thi","roi","van","di","noi","the","y","diem"}:
                 continue
             score=2*len(matches)+len(bonus-matches)-0.15*bm
+            score+=context_weight(r["section"],concepts)
+            if bilingual:
+                # Favour the longest expression. Avoid counting nested synonyms twice.
+                score+=max(4+3*len(v.split()) for v in bilingual)
+                if "lead sheet" in bilingual:
+                    score+=6
             # An exact multi-word term should outweigh generic overlapping words.
             if phrases_found:
                 score+=max(len(p.split()) for p in phrases_found)
@@ -394,6 +423,6 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 score+=2
             if genre and genre.lower() in str(r["genres"]).lower():
                 score+=.45
-            ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus|phrases_found)))
+            ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus|phrases_found|bilingual)))
     ranked.sort(key=lambda r:-r["score"])
     return version,[r for r in ranked if r["score"]>=max(2,ranked[0]["score"]*.44)][:5]

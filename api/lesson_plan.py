@@ -11,8 +11,8 @@ class LessonProvider(Protocol):
 
 
 class LocalPlanner:
-    def __init__(self, model: str) -> None:
-        self.client=LocalOllama(cpu_only=True)
+    def __init__(self, model: str, client: LocalOllama) -> None:
+        self.client=client
         self.model=model
 
     def plan(self, evidence: dict, schema: dict) -> dict:
@@ -30,7 +30,7 @@ class LocalPlanner:
                 raw=self.client._post("/api/chat",packet)
                 return json.loads(raw["message"]["content"])
             except (ConnectionResetError,json.JSONDecodeError):
-                if attempt:
+                if attempt or self.client.cancelled:
                     raise
         raise ValueError("model unavailable")
 
