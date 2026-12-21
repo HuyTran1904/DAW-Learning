@@ -71,6 +71,8 @@ def followup(q: Question) -> str:
     if q.context=="ear":
         return ""
     text=fold(explicit_subject(q.question))
+    if text.strip(" .?!") == "nghe vi du a/b":
+        return "listen"
     if re.search(r"\d|\b(?:mono|lufs|peak|stereo|midi|vocal|file|ban [ab]|bass|kick|tempo)\b",text):
         return ""
     # An explicit application can qualify a follow-up, but a fresh request
@@ -106,6 +108,10 @@ def resolve(q: Question) -> Question:
             return q.model_copy(update={"question":subject, "level":"new"})
         return q
     changes={"level":"new"} if act=="simplify" else {"level":"deep"} if act=="reason" else {}
+    if act == "listen":
+        if not q.previous.startswith("ref-ff-"):
+            return q
+        changes["local"] = False
     if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
         a,b=q.marker
         metric="LUFS" if q.previous=="level" else q.previous

@@ -164,17 +164,20 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File) {
+  async function submit(b?: File, demo = false) {
     if (busy) return;
     reset();
-    if (!b && recall()) return;
+    if (!demo && !b && recall()) return;
+    const prompt = demo ? "Nghe ví dụ A/B" : question;
     const abort = new AbortController();
     pending.current = abort;
     wait(true);
     say(
-      (file ? "Đang đo trên máy · " : "") +
-        "Đang tìm nguồn" +
-        (local ? " · Chờ mô hình cục bộ" : ""),
+      demo
+        ? "Đang tạo hai mẫu âm trên máy"
+        : (file ? "Đang đo trên máy · " : "") +
+            "Đang tìm nguồn" +
+            (local ? " · Chờ mô hình cục bộ" : ""),
     );
     const timer = setTimeout(() => {
       if (pending.current !== abort) return;
@@ -184,7 +187,7 @@ export function MixCoach({
     }, 115000);
     try {
       const body = JSON.stringify({
-        question,
+        question: prompt,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         ...session.current,
@@ -195,10 +198,10 @@ export function MixCoach({
         ),
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
-        local,
+        local: local && !demo,
         context: ear ? "ear" : "studio",
       });
-      let a = knowledge && !b ? undefined : file;
+      let a = demo || (knowledge && !b) ? undefined : file;
       if (a) {
         const check = await fetch("/api/v1/coach-input", {
           method: "POST",
@@ -247,7 +250,7 @@ export function MixCoach({
         if (!ear)
           setTurns((t) => [
             ...t.slice(-11),
-            { question, summary: result.summary },
+            { question: prompt, summary: result.summary },
           ]);
         setRated(false);
         show(result);
@@ -621,11 +624,26 @@ export function MixCoach({
               s
             </b>
           )}
+          {answer.mix_prompt && !answer.demo_seconds && (
+            <div className="tools">
+              <button type="button" onClick={() => void submit(undefined, true)}>
+                Nghe ví dụ A/B
+              </button>
+              <small>Hai mẫu âm tổng hợp trên máy · Không cần plugin</small>
+            </div>
+          )}
           {answer.demo_seconds && (
             <b>
-              {answer.clips?.[0]?.grid ? "Nghe và gõ theo" : "Âm minh họa từ ký hiệu"}
+              {answer.mix_prompt
+                ? "So sánh hai âm tổng hợp"
+                : answer.clips?.[0]?.grid
+                  ? "Nghe và gõ theo"
+                  : "Âm minh họa từ ký hiệu"}
               {" · "}{answer.demo_seconds} giây mỗi lượt
             </b>
+          )}
+          {answer.mix_prompt && answer.demo_seconds && (
+            <p className="beatPrompt">{answer.mix_prompt}</p>
           )}
           {!!answer.clips?.length && (
             <CoachPlayer

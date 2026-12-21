@@ -10,6 +10,7 @@ from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
 from .pitch_lesson import illustrate_pitch
 from .rhythm_lesson import illustrate_rhythm
+from .mix_lesson import illustrate_mix
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
 from .teaching import followup, resolve, teach
 
@@ -91,6 +92,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     result=teach(result,q,resolved)
     if q.context=="studio":
         illustrate_rhythm(result, resolved.question)
+        illustrate_mix(result, requested=turn == "listen")
     return result
 
 

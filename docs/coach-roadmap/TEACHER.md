@@ -97,3 +97,16 @@ Mở Studio → Phân tích và hỏi “Phân biệt nhịp 3/4 và 6/8”. Ngh
 Mẫu âm là bài tập do ứng dụng tổng hợp, không trích bản nhạc gốc. Một lần nghe theo lưới chưa đủ để đánh giá kỹ năng. Thử gõ lại khi tắt âm, đổi tốc độ và lặp vào ngày khác.
 
 Hỏi “Trong Pro-Q 4 cách dùng Dynamic EQ?” rồi mở Bài tập và lịch ôn. Thử so một bản cắt EQ liên tục với một bản tự động hóa mức cắt đúng lúc chữ gắt xuất hiện. Nghe lại cả chữ nhẹ. Cách thử này minh họa thời điểm giảm, không mô phỏng bộ dò của plugin. Xem [hướng dẫn FabFilter](https://www.fabfilter.com/help/pro-q/using/dynamic-eq). Nếu hỏi phiên bản cũ như Pro-Q 3, Coach sẽ báo phạm vi tài liệu.
+
+### Nghe ví dụ A/B trên PC
+
+Trong Studio → Phân tích, hỏi Coach một trong sáu câu dưới đây. Chọn **Nghe ví dụ A/B**, rồi phát A và B. Mỗi mẫu dài 3 giây. Chọn Lặp đoạn để tập trung vào cùng một thời điểm, đổi thứ tự nghe rồi mở Bài tập và lịch ôn để thử trong DAW. Cân RMS làm giảm chênh lệch năng lượng trung bình, mức to cảm nhận vẫn có thể khác nhau. Không cần mua plugin.
+
+- [Trong Pro-Q 4 dùng Dynamic EQ để chỉ giảm lúc giọng gắt ra sao?](https://www.fabfilter.com/help/pro-q/using/dynamic-eq)
+- [Attack trong Pro-C ảnh hưởng đầu tiếng snare ra sao?](https://www.fabfilter.com/help/pro-c/using/timecontrols)
+- [Split Band trên Pro-DS khác nén toàn dải giọng thế nào?](https://www.fabfilter.com/help/pro-ds/using/advancedcontrols)
+- [Pro-R 2 giảm đuôi vang khi có giọng bằng Ducking thế nào?](https://www.fabfilter.com/help/pro-r/using/maincontrols)
+- [Muốn trầm của đuôi reverb tắt nhanh hơn bằng Decay Rate EQ trong Pro-R](https://www.fabfilter.com/help/pro-r/using/decayrateEQ)
+- [Post EQ của Pro-R 2 thay đổi màu tiếng vang như thế nào?](https://www.fabfilter.com/help/pro-r/using/postEQ)
+
+Tín hiệu tổng hợp dùng để so từng thay đổi. Tác động trên giọng hát thật hoặc phần mềm cụ thể cần được kiểm tra riêng. Khi muốn đo bản thu, chọn tệp và nêu phép đo mới. Nút nghe ví dụ không đính kèm âm thanh của bạn, không gọi mô hình và không tự chấm kỹ năng.

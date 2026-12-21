@@ -97,6 +97,7 @@ class Advice(Model):
     model_id: str | None = None
     sources: list[Source] = []
     demo_seconds: float | None = None
+    mix_prompt: str = ""
     clips: list[CoachClip] = []
 
 

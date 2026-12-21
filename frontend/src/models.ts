@@ -19,6 +19,7 @@ export type Advice = {
   model_id?: string | null;
   sources?: Array<Source>;
   demo_seconds?: number | null;
+  mix_prompt?: string;
   clips?: Array<CoachClip>;
 };
 export type Analysis = {
