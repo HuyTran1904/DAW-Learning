@@ -130,3 +130,7 @@ Từ Studio mở AI Coach, chọn **Tìm bài học**. Chọn nhóm ở cột tr
 Chọn bài mở hướng dẫn kèm nguồn trong chế độ kiến thức. Không gửi tệp WAV. Mở **Bài tập và lịch ôn** để thực hành, đối chiếu với **Nguồn và giới hạn**. Khi sửa câu hỏi, Coach nhận câu mới và có thể dùng ngữ cảnh của lượt trước. Chọn **Cuộc trò chuyện mới** nếu muốn bỏ ngữ cảnh. Việc xem bài không chứng nhận thành thạo.
 
 Trong **Nguồn và giới hạn**, nhãn **Giải thích và cách kiểm tra** chỉ ra hai phần có liên kết tới mục tài liệu bên dưới. Đây là diễn giải và bài thực hành do dự án viết. Bấm liên kết và tìm tên mục để đối chiếu. Luôn thử trên bản sao trước khi thay đổi dự án chính.
+
+### Thử bài trong Live 12
+
+Ở Studio, chọn **Tìm bài học**, gõ `Ableton trích groove` rồi mở bài trích nhịp nhấn từ phần đang phát. Chuẩn bị hai ô tự gõ, nghe và đối chiếu trên từng ô như hướng dẫn. Với bài **Glissando**, kiểm tra nhạc cụ có hỗ trợ MPE trước khi đánh giá bằng tai. Nếu dùng FL Studio, hãy nói rõ phần mềm trong câu hỏi. Tài liệu Live có cách bố trí khác và không cần mua Live để dùng những bài còn lại của Coach.

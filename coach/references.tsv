@@ -282,3 +282,15 @@ fl-typing	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-onl
 fl-instrument-track	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm	Instrument track	instrument track thả nhạc cụ liên kết nhạc cụ instrument audio track đầu track playlist Playlist track headers
 fl-record-track	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm	Audio track	thu micro thu mic audio track ghi âm trực tiếp ghi âm vào playlist thu vào playlist ghi âm qua mixer Recording into the Playlist
 fl-paint	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Paint mode	paint mode vẽ nhiều clip vẽ liên tiếp rải clip vẽ lặp draw mode Playlist
+live-pool-extract	Ableton	https://www.ableton.com/en/manual/using-grooves/	Extract Groove command	extract groove trích groove lấy groove Using Grooves
+live-pool-commit	Ableton	https://www.ableton.com/en/manual/using-grooves/	Commit Groove Button	commit groove commit grooves ghi groove Using Grooves
+live-pool-voice	Ableton	https://www.ableton.com/en/manual/using-grooves/	Grooving a Single Voice	groove riêng snare tách snare groove riêng một bè extract chain Using Grooves
+live-pool-velocity	Ableton	https://www.ableton.com/en/manual/using-grooves/	at negative values	groove velocity velocity âm đảo lực nhấn đảo nhấn Using Grooves
+live-launch-mode	Ableton	https://www.ableton.com/en/manual/launching-clips/	The Launch Mode chooser	launch mode gate và toggle thả phím dừng clip Launching Clips
+live-launch-legato	Ableton	https://www.ableton.com/en/manual/launching-clips/	Legato Mode Switch	legato mode legato clip đổi clip giữa ô Launching Clips
+live-launch-grid	Ableton	https://www.ableton.com/en/manual/launching-clips/	Clip Quantization chooser	clip quantization launch quantization clip vào muộn Launching Clips
+live-launch-chain	Ableton	https://www.ableton.com/en/manual/launching-clips/	Chance A and Chance B	follow action follow actions chance a chance b Launching Clips
+live-midi-chop	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Pattern toggles	chop midi chop transformation pattern toggles chop gaps MIDI Tools
+live-midi-connect	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Connect Transformation	connect transformation connect midi connect density MIDI Tools
+live-midi-gliss	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	Glissando Transformation	glissando transformation glissando mpe mpe glissando glissando start MIDI Tools
+live-midi-permute	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Recombine MIDI Tool	recombine recombine pitch recombine mirror MIDI Tools

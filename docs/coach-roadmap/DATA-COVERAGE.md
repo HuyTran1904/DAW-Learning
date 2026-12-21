@@ -279,3 +279,37 @@ Ba bài thu giọng được đối chiếu với từng mục của tài liệu
 - [Playlist track headers · Instrument track](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm) · Nối kênh nhạc cụ với Playlist và Mixer.
 - [Recording into the Playlist · Audio track](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm) · Thu tín hiệu micro vào đúng hàng Playlist.
 - [Playlist · Paint mode](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) · Đặt nhanh nhiều bản lặp trên Playlist.
+
+## Live 12 · Chỉ mục 6d2b6b63b0fc
+
+Mười hai bài thực hành trên ba trang hướng dẫn. Sáu bài nhịp, ba bài bố cục và ba bài giai điệu. Mỗi bài có mục tiêu riêng, thao tác trên bản sao, kết quả cần nghe hoặc nhìn, lỗi thường gặp, giới hạn và mục tham chiếu. Không tính các biến thể câu hỏi, trang bổ sung hoặc bài lập trình vào chỉ tiêu. Xem liveGroove/collection.json để kiểm tra dấu thời gian, checksum và các vị trí trong tài liệu. Chưa chạy Ableton Live hay thẩm định trên thiết bị của người học.
+
+- [15.2.1 Extracting Grooves](https://www.ableton.com/en/manual/using-grooves/) · Trích nhịp nhấn từ phần đang phát.
+- [15.1.2 Committing Grooves](https://www.ableton.com/en/manual/using-grooves/) · Ghi độ lệch nhịp vào nốt hoặc dấu Warp.
+- [15.3.1 Grooving a Single Voice](https://www.ableton.com/en/manual/using-grooves/) · Giữ hi-hat thẳng khi đổi nhịp snare.
+- [15.1.1 Adjusting Groove Parameters](https://www.ableton.com/en/manual/using-grooves/) · Đảo hướng nhấn mà vẫn giữ lưới.
+- [17.2 Launch Modes](https://www.ableton.com/en/manual/launching-clips/) · Chọn cách kết thúc một tiếng chèn.
+- [17.3 Legato Mode](https://www.ableton.com/en/manual/launching-clips/) · Đổi vòng giữa ô mà không quay về đầu.
+- [17.4 Clip Launch Quantization](https://www.ableton.com/en/manual/launching-clips/) · Tách độ trễ khởi chạy clip khỏi nhịp bên trong.
+- [17.7 Follow Actions](https://www.ableton.com/en/manual/launching-clips/) · Thử hai hướng chuyển đoạn có xác suất.
+- [12.2.2 Chop](https://www.ableton.com/en/live-manual/12/midi-tools/) · Dùng khoảng nghỉ để biến tấu một nốt dài.
+- [12.2.3 Connect](https://www.ableton.com/en/live-manual/12/midi-tools/) · Chừa khoảng thở giữa hai nốt trụ.
+- [12.2.4 Glissando](https://www.ableton.com/en/live-manual/12/midi-tools/) · Điều khiển thời điểm bắt đầu lướt giữa hai nốt.
+- [12.2.8 Recombine](https://www.ableton.com/en/live-manual/12/midi-tools/) · Đổi đường nét giai điệu mà giữ tiết tấu.
+
+Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng vị trí riêng. 313 bài thuộc phân bổ, 8 bài kỹ thuật bổ trợ. 15 nhóm có bài chính, trong đó 55 bài từ Ableton và 121 bài từ Image-Line. Cần tiếp tục đa dạng nguồn và kiểm định riêng quyền xuất bản. Không có thay đổi quyền nhúng. Kiểm tra bằng tools.coverage35 và tools.study_navigation35.
+
+| Nhóm | Bài hiện có | Mục tiêu | Còn thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 63 | 80 | 17 |
+| Nhạc lý và hòa âm | 51 | 70 | 19 |
+| Nhịp, groove và pocket | 33 | 60 | 27 |
+| Giai điệu và sáng tác | 18 | 45 | 27 |
+| Bố cục | 20 | 40 | 20 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 17 | 35 | 18 |
+| Luyện tai | 10 | 20 | 10 |
+| Sản xuất theo thể loại | 11 | 35 | 24 |
+| Tổng | 313 | 500 | 187 |

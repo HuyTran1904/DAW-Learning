@@ -74,3 +74,5 @@ Sau 104284c có thêm 13 bài Piano roll, phân biệt số chỉ nhịp với v
 823e1f7 tối ưu tra cứu. 6951b34 bổ sung 12 bài Audacity, sửa cách đọc tỷ lệ nén và cách tính số bài. Lát tiếp theo kiểm tra phần mềm khi tìm bài và hỏi tiếp. Chưa đủ điều kiện phát hành theo P2, P3 và P9.
 
 e80130a thêm 18 bài nhịp, sáng tác và bố cục, hỗ trợ yêu cầu ví dụ dễ hiểu. Tiếp theo có sáu cặp minh họa nhịp trên PC và phân biệt câu hỏi tổng quát với yêu cầu theo thể loại. Không đổi phiên bản phát hành. Chưa đạt P2, P3, P9.
+
+Bản PC đang phát triển · 0400362 và 1f5a8a1 bổ sung thực hành FL Studio và phân biệt nguồn ghi. 0d7ae20 thêm danh sách bài theo kỹ năng trên Studio. c3dc1dd xử lý biến thể câu, ngữ cảnh và điểm từng mục. 544532c xác minh lại bài trước khi trả lời, gắn nguồn cho giải thích và cách kiểm tra. Lần khởi động kế tiếp qua start-v2.cmd nạp lại chỉ mục đã kiểm tra, trừ khi người quản trị đang giữ bản rollback. Bản đang chạy từ trước có thể giữ chỉ mục cũ. Không thay đổi dữ liệu cá nhân. Chưa phát hành 3.5.

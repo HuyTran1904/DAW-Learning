@@ -149,7 +149,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     scale_snap=scale_input or has("snap (?:to scale|incoming midi|pr notes)") or (
         has("fl|fl studio|piano roll") and has("theo gam|theo thang am|dung gam|vao gam|theo am giai|vao thang am")
     )
-    if not (roll_tool or moving_knob or scale_input) and has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    if not (roll_tool or moving_knob or scale_input) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):
@@ -168,7 +168,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         for expr,key in [("bo chon","deselect"),("keo dai|do dai","length"),("to den|chon vung|chon not","select")]:
             if has(expr):
                 return lesson(key,"fl-edit")
-    if has("hi[ -]?hat|hat") and not accented_non_drum(text) and has("groove|r&b|rnb|velocity"):
+    if has("hi[ -]?hat|hat") and not has("ableton|groove pool") and not accented_non_drum(text) and has("groove|r&b|rnb|velocity"):
         return lesson("hat","fl-velocity","creative")
     recovery = (has("bass") and has("sau (?:cu )?kick") and has("tro lai|hoi lai|phuc hoi")
                 and has("cham|nhanh|decay|peak controller|release"))

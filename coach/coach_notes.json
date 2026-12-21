@@ -12203,5 +12203,694 @@
       "exception": "Nhiều bản đặt có thể cùng tham chiếu một Pattern. Sửa nốt của mẫu gốc có thể làm đổi cả chuỗi."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "live-pool-extract",
+    "url": "https://www.ableton.com/en/manual/using-grooves/",
+    "locator": "Extract Groove command",
+    "title": "Using Grooves",
+    "publisher": "Ableton",
+    "topics": "extract groove trích groove lấy groove Using Grooves",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:07.282431+00:00",
+    "checksum": "4896b40cad4921a05bda0711dda191cea7536d218aa923e8992f6b8cbf915e3c",
+    "section": "15.2.1 Extracting Grooves",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12, chọn phần chơi có nhịp rõ trong clip của bạn. Nhấp phải và chọn Extract Groove. Gán groove mới cho vòng thử ở track khác.",
+    "revision": "8e5dbb6f79ebf826f51ea11836f4ee1a54fbc0260025abebc193d55425bb1c08",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/using-grooves/",
+    "concepts": [
+      "extract groove",
+      "trích groove",
+      "lấy groove"
+    ],
+    "prerequisites": [
+      "Biết đặt vùng phát một clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Trích nhịp nhấn từ phần đang phát",
+    "beginner": "Groove giữ cách bạn đặt nhịp và nhấn mạnh nhẹ. Bạn có thể thử nét nhấn đó với âm khác.",
+    "technical": "Extract Groove lấy thông tin thời gian và âm lượng trong phần clip được phát. Clip nguồn có thể là audio hoặc MIDI.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Ableton trích groove từ riêng đoạn điệp khúc được không?",
+      "condition": "Gõ hai ô nhịp với cách nhấn khác nhau. Tạo hai bản sao, mỗi bản chỉ phát một ô. Trích từng groove rồi lần lượt gán vào cùng một vòng gõ đều.",
+      "check": "Đếm bốn phách và chỉ ra tiếng nào đổi vị trí hoặc đổi lực nhấn. Trả Groove về None và so lại.",
+      "pitfall": "Để cả hai ô trong vùng phát khi chỉ muốn lấy cảm giác của ô thứ hai.",
+      "exception": "Khi hai ô gần giống nhau hoặc tiếng gõ không rõ đầu âm, khác biệt nghe được có thể rất ít."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-pool-commit",
+    "url": "https://www.ableton.com/en/manual/using-grooves/",
+    "locator": "Commit Groove Button",
+    "title": "Using Grooves",
+    "publisher": "Ableton",
+    "topics": "commit groove commit grooves ghi groove Using Grooves",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:07.282431+00:00",
+    "checksum": "4896b40cad4921a05bda0711dda191cea7536d218aa923e8992f6b8cbf915e3c",
+    "section": "15.1.2 Committing Grooves",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Nhân đôi clip trong Live 12 để giữ bản đối chứng. Gán groove có Timing nghe rõ cho bản sao, nhấn Commit bên trên ô chọn Groove rồi mở trình chỉnh sửa clip.",
+    "revision": "3eb2106f0be70df8865b53b6fcd6fa8049d03bd8a025867364f49ac7614fbc5c",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/using-grooves/",
+    "concepts": [
+      "commit groove",
+      "commit grooves",
+      "ghi groove"
+    ],
+    "prerequisites": [
+      "Biết gán groove cho clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Ghi độ lệch nhịp vào nốt hoặc dấu Warp",
+    "beginner": "Nút Commit giúp bạn nhìn thấy những thay đổi đã được ghi vào clip.",
+    "technical": "Commit di chuyển nốt trong clip MIDI, còn trong clip audio nó tạo Warp Marker. Sau đó lựa chọn Groove trở về None.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao Commit Groove trong Live xong lại hiện None?",
+      "condition": "Thử trên một clip MIDI gõ đều và một clip audio đã bật Warp. Trước khi nhấn, ghi lại vị trí tiếng gõ thứ hai ở mỗi bản.",
+      "check": "So vị trí nốt hoặc dấu Warp trước và sau. Nghe lại với cùng nhịp gõ chuẩn, kể cả khi ô Groove đã hiện None.",
+      "pitfall": "Gán lại groove ngay sau khi Commit mà chưa nghe phần đã ghi.",
+      "exception": "Khi groove không làm lệch nhịp, vị trí nốt có thể không đổi rõ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-pool-voice",
+    "url": "https://www.ableton.com/en/manual/using-grooves/",
+    "locator": "Grooving a Single Voice",
+    "title": "Using Grooves",
+    "publisher": "Ableton",
+    "topics": "groove riêng snare tách snare groove riêng một bè extract chain Using Grooves",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:07.282431+00:00",
+    "checksum": "4896b40cad4921a05bda0711dda191cea7536d218aa923e8992f6b8cbf915e3c",
+    "section": "15.3.1 Grooving a Single Voice",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12, thao tác trên bản sao Drum Rack. Chọn chain snare và dùng Extract Chains để tách nó. Chỉ gán groove cho clip snare vừa tạo.",
+    "revision": "b769ea0094d025b332b03cd38b86cbd3fabf79d0483411e8cf4542e4308daae8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/using-grooves/",
+    "concepts": [
+      "groove riêng snare",
+      "tách snare",
+      "groove riêng một bè",
+      "extract chain"
+    ],
+    "prerequisites": [
+      "Tạo được nhịp bằng Drum Rack"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Giữ hi-hat thẳng khi đổi nhịp snare",
+    "beginner": "Muốn một tiếng trống đi sau nhịp mà các tiếng khác vẫn đều, hãy cho tiếng đó một clip riêng.",
+    "technical": "Groove áp dụng lên toàn clip. Tách chain của một tiếng trong Drum Rack sang track riêng cho phép điều chỉnh groove độc lập.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao áp groove riêng snare mà không kéo cả hi-hat trong Ableton?",
+      "condition": "Đặt hi-hat ở từng móc đơn và snare ở phách hai, bốn. Nghe lần đầu không groove, lần hai chỉ đổi groove của snare.",
+      "check": "Gõ theo hi-hat qua hai lượt. Nghe vị trí snare so với cú gõ tay và kiểm tra xem hi-hat có đổi không.",
+      "pitfall": "Giữ thêm một bản snare cũ cùng phát khi nghe thử.",
+      "exception": "Bài này cần các tiếng nằm trên chain riêng. Không thể tách riêng snare chỉ bằng cách gán groove cho một bản stereo."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-pool-velocity",
+    "url": "https://www.ableton.com/en/manual/using-grooves/",
+    "locator": "at negative values",
+    "title": "Using Grooves",
+    "publisher": "Ableton",
+    "topics": "groove velocity velocity âm đảo lực nhấn đảo nhấn Using Grooves",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:07.282431+00:00",
+    "checksum": "4896b40cad4921a05bda0711dda191cea7536d218aa923e8992f6b8cbf915e3c",
+    "section": "15.1.1 Adjusting Groove Parameters",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12, mở Groove Pool. Chọn groove có chênh lệch lực đánh. Đặt Timing, Random và Quantize về 0 rồi so Velocity dương với âm ở cùng độ lớn tuyệt đối.",
+    "revision": "f0d661ca6033230e18ee530c2851d88be9647153089e1ab9ccec5ac9b029ae36",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/using-grooves/",
+    "concepts": [
+      "groove velocity",
+      "velocity âm",
+      "đảo lực nhấn",
+      "đảo nhấn"
+    ],
+    "prerequisites": [
+      "Phân biệt lực đánh và vị trí nốt"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Đảo hướng nhấn mà vẫn giữ lưới",
+    "beginner": "Cùng một hàng nốt có thể nghe như đổi trọng âm mà nhịp vẫn đều.",
+    "technical": "Trong Groove Pool, Velocity âm đảo chiều ảnh hưởng của lực nhấn từ groove. Tham số này khác với vận tốc MIDI của từng nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Để Velocity âm trong Groove Pool của Live thì tiếng nhấn đổi thế nào?",
+      "condition": "Lặp tám nốt cùng cao độ, cùng lực, dùng tiếng đàn phản ứng với lực gõ. Nghe ba lượt với Velocity của groove ở 0, +70 và −70.",
+      "check": "Ghi số thứ tự hai nốt nổi bật ở mỗi lượt. Nghe lại cùng tiếng gõ chuẩn để kiểm tra vị trí đầu nốt.",
+      "pitfall": "Thay đổi lực của chính nốt MIDI rồi tìm giá trị âm trong trình sửa nốt.",
+      "exception": "Nhạc cụ bỏ qua velocity hoặc groove có ít tương phản lực sẽ khó cho thấy hiệu ứng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-launch-mode",
+    "url": "https://www.ableton.com/en/manual/launching-clips/",
+    "locator": "The Launch Mode chooser",
+    "title": "Launching Clips",
+    "publisher": "Ableton",
+    "topics": "launch mode gate và toggle thả phím dừng clip Launching Clips",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:18.522094+00:00",
+    "checksum": "6e0472110f14218c581fb84add180e57bd060a9f9073fd3658b038e4609bac19",
+    "section": "17.2 Launch Modes",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trong Session View của Live 12, mở Launch của clip lặp ngắn. Chọn Gate, giữ rồi thả nút khởi chạy. Chuyển sang Toggle và thử hai lần nhấn tách rời.",
+    "revision": "6beddeb4df9a71e6adeeb158b13dbc875e111451016da51e7df6555cceb9d17a",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/launching-clips/",
+    "concepts": [
+      "launch mode",
+      "gate và toggle",
+      "thả phím dừng clip"
+    ],
+    "prerequisites": [
+      "Dùng được Session View"
+    ],
+    "related_skills": [
+      "Tổ chức chuyển đoạn"
+    ],
+    "objective": "Chọn cách kết thúc một tiếng chèn",
+    "beginner": "Với một clip tiếng chèn, bạn có thể giữ phím cho tiếng kéo dài hoặc bấm lần nữa để dừng.",
+    "technical": "Gate dừng clip khi nhả phím. Toggle dùng lần nhấn tiếp theo để dừng. Thời điểm chuyển còn phụ thuộc thiết lập lượng tử hóa khi khởi chạy.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Ableton muốn thả phím dừng clip ngay thì dùng chế độ nào?",
+      "condition": "Hạ âm lượng, dùng một clip nền tự tạo. Đặt Clip Quantization về None. Thử chèn nền trong một phách với Gate rồi giữ nền qua hai ô với Toggle.",
+      "check": "Đếm số lần cần nhấn và ghi xem tiếng dừng ở lúc thả hay lần nhấn kế tiếp. Thử lại với cùng độ dài dự kiến.",
+      "pitfall": "Dùng clip không lặp quá ngắn nên nó đã tự kết thúc trước khi nhả phím.",
+      "exception": "Thiết bị điều khiển phải truyền thao tác nhả. Đuôi vang vẫn có thể còn sau khi clip dừng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-launch-legato",
+    "url": "https://www.ableton.com/en/manual/launching-clips/",
+    "locator": "Legato Mode Switch",
+    "title": "Launching Clips",
+    "publisher": "Ableton",
+    "topics": "legato mode legato clip đổi clip giữa ô Launching Clips",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:18.522094+00:00",
+    "checksum": "6e0472110f14218c581fb84add180e57bd060a9f9073fd3658b038e4609bac19",
+    "section": "17.3 Legato Mode",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trong Session View của Live 12, đặt hai vòng dài bằng nhau trên cùng track. Bật Legato cho cả hai. Chọn Clip Quantization None trong bài thử.",
+    "revision": "ff191940483e7cb031c2e79a3f0ffa4bf334d580119033c92c9dce504ea131f1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/launching-clips/",
+    "concepts": [
+      "legato mode",
+      "legato clip",
+      "đổi clip giữa ô"
+    ],
+    "prerequisites": [
+      "Đếm được các phách trong vòng lặp"
+    ],
+    "related_skills": [
+      "Tổ chức chuyển đoạn"
+    ],
+    "objective": "Đổi vòng giữa ô mà không quay về đầu",
+    "beginner": "Bạn có thể chen một đoạn biến tấu vào giữa ô rồi quay về đúng vị trí của vòng cũ.",
+    "technical": "Legato Mode nhận vị trí phát từ clip trước trên cùng track. Đây là cách chuyển vị trí giữa clip, khác với kéo liền các nốt MIDI.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đổi clip giữa ô trong Ableton mà không quay về phách đầu thế nào?",
+      "condition": "Gắn bốn tiếng khác nhau vào bốn phách. Tạo bản thứ hai đổi tiếng ở phách ba. Chuyển sang bản hai ngay trước phách ba rồi trở lại trước phách bốn.",
+      "check": "Nghe xem tiếng thay thế có xuất hiện đúng phách ba và tiếng kết còn nằm ở phách bốn. Tắt Legato rồi lặp lại.",
+      "pitfall": "Đặt hai clip trên hai track riêng nên không có vị trí chung để tiếp nhận.",
+      "exception": "Khi chuyển giữa những mẫu audio khác nhau có thể xảy ra ngắt âm. Nên thử trước với hai biến thể của cùng mẫu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-launch-grid",
+    "url": "https://www.ableton.com/en/manual/launching-clips/",
+    "locator": "Clip Quantization chooser",
+    "title": "Launching Clips",
+    "publisher": "Ableton",
+    "topics": "clip quantization launch quantization clip vào muộn Launching Clips",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:18.522094+00:00",
+    "checksum": "6e0472110f14218c581fb84add180e57bd060a9f9073fd3658b038e4609bac19",
+    "section": "17.4 Clip Launch Quantization",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Session View của Live 12, mở thiết lập Launch. So cùng một clip ở Clip Quantization 1 Bar rồi None với một nhịp nền đang chạy.",
+    "revision": "71c79d806ee9f56c4bba48869b3d9754242d212992a067188c1bb694b7629d6a",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/launching-clips/",
+    "concepts": [
+      "clip quantization",
+      "launch quantization",
+      "clip vào muộn"
+    ],
+    "prerequisites": [
+      "Biết đếm đầu ô"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Tách độ trễ khởi chạy clip khỏi nhịp bên trong",
+    "beginner": "Một clip có thể chờ đến ranh giới nhịp mới phát dù bạn đã bấm nút.",
+    "technical": "Clip Quantization căn thời điểm bắt đầu phát. Global dùng thiết lập chung của Live. None bỏ việc căn lệnh khởi chạy ở cấp clip.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao bấm phát trong Ableton mà clip vào muộn tới đầu ô?",
+      "condition": "Tạo clip có tiếng gõ ở điểm bắt đầu. Bấm giữa ô ở từng cấu hình, giữ nguyên vị trí các nốt và nhịp độ.",
+      "check": "Đếm số phách từ lúc bấm đến tiếng gõ đầu. Sau đó kiểm tra khoảng cách hai nốt trong clip có đổi không.",
+      "pitfall": "Sửa vị trí nốt đầu trước khi kiểm tra chính thời điểm clip bắt đầu phát.",
+      "exception": "Tắt lượng tử hóa không loại trừ độ trễ thiết bị hoặc khoảng lặng sẵn có trong mẫu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-launch-chain",
+    "url": "https://www.ableton.com/en/manual/launching-clips/",
+    "locator": "Chance A and Chance B",
+    "title": "Launching Clips",
+    "publisher": "Ableton",
+    "topics": "follow action follow actions chance a chance b Launching Clips",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:18.522094+00:00",
+    "checksum": "6e0472110f14218c581fb84add180e57bd060a9f9073fd3658b038e4609bac19",
+    "section": "17.7 Follow Actions",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trong Session View của Live 12, đặt ba clip dễ nhận ra ở ba ô liên tiếp. Trên clip đầu bật Follow Actions, đặt A chuyển sang clip kế tiếp và B phát lại clip hiện tại. Kiểm tra nút bật Follow Actions chung.",
+    "revision": "86793d381dbb85a8bd70f940ce96616e0d1a9cefea81e7973d0ce2b06c8d39b8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/manual/launching-clips/",
+    "concepts": [
+      "follow action",
+      "follow actions",
+      "chance a",
+      "chance b"
+    ],
+    "prerequisites": [
+      "Tạo được ba clip trên cùng track"
+    ],
+    "related_skills": [
+      "Tổ chức chuyển đoạn"
+    ],
+    "objective": "Thử hai hướng chuyển đoạn có xác suất",
+    "beginner": "Cuối một đoạn nhạc, bạn có thể chọn cho nó lặp lại hoặc chuyển sang đoạn mới với tần suất khác nhau.",
+    "technical": "Chance A và B đặt xác suất cho hai Follow Action. Các clip liền nhau trên một track tạo thành nhóm, ô trống có thể chia nhóm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao dùng Follow Actions của Live để thỉnh thoảng lặp lại đoạn đầu?",
+      "condition": "Đặt thời điểm chuyển sau một vòng. Thử A ở 100% và B ở 0% trước. Đổi thành 70% và 30%, khởi chạy lại clip đầu mười lần và chỉ ghi lần chuyển đầu tiên.",
+      "check": "Ghi A hoặc B theo âm nghe được và nhìn ô đang phát. Lặp lại mười lần nữa rồi so hai bảng.",
+      "pitfall": "Cho rằng mỗi mười lượt bắt buộc có đúng ba lần lặp.",
+      "exception": "Mười lượt không đủ để kết luận tỷ lệ thực tế sai. Cần kiểm tra cả nhóm clip và thiết lập khởi chạy."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-chop",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Pattern toggles",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "chop midi chop transformation pattern toggles chop gaps MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:22.170704+00:00",
+    "checksum": "78fcfd0dc233280adf51efd5f40feced310d660f66d6f66be8415aa795801960",
+    "section": "12.2.2 Chop",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong MIDI clip của Live 12, chọn một nốt dài một ô trên bản sao. Mở Chop ở nhóm Transformations, chia thành tám phần rồi bỏ hai vị trí bằng các nút Pattern.",
+    "revision": "c1bb9cd21793ed9187bde3178b0e3e6ea5cc2add40aaab3ba3f844a12de2951e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "chop midi",
+      "chop transformation",
+      "pattern toggles",
+      "chop gaps"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Dùng khoảng nghỉ để biến tấu một nốt dài",
+    "beginner": "Một nốt dài có thể biến thành nhiều tiếng ngắn. Khoảng trống giữa các tiếng giúp tạo một cách nhấn mới.",
+    "technical": "Chop chia nốt theo Parts. Pattern cho phép chọn phần phát và phần nghỉ. Chỉnh lại Gaps có thể ghi đè các khoảng nghỉ đã đặt thủ công.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao chèn khoảng nghỉ trong một nốt dài với Chop MIDI của Ableton?",
+      "condition": "Giữ Variation ở 0 và tắt Emphasis. Làm hai bản đều có sáu lần phát, nhưng chuyển hai khoảng nghỉ từ cuối ô vào giữa ô.",
+      "check": "Đếm tám bước, gõ tay ở bước im lặng rồi kiểm tra vị trí trống trong trình sửa nốt. Đổi thứ tự nghe hai bản.",
+      "pitfall": "Chỉnh Gaps sau khi đã vẽ khoảng nghỉ bằng tay.",
+      "exception": "Âm có đuôi dài có thể che khoảng nghỉ dù không có nốt mới tại đó."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-connect",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Connect Transformation",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "connect transformation connect midi connect density MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:22.170704+00:00",
+    "checksum": "78fcfd0dc233280adf51efd5f40feced310d660f66d6f66be8415aa795801960",
+    "section": "12.2.3 Connect",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12, tạo hai nốt MIDI cách nhau một khoảng trống rõ. Mở Connect ở nhóm Transformations. Giữ Spread và Rate, so hai mức Density trên hai bản sao.",
+    "revision": "b8e5280cb324867ae30a6819c0aa5c19ddbe4b903ff56123319d3d8e8f17cf0b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "connect transformation",
+      "connect midi",
+      "connect density"
+    ],
+    "prerequisites": [
+      "Phân biệt cao độ và trường độ"
+    ],
+    "related_skills": [
+      "Biến tấu giai điệu"
+    ],
+    "objective": "Chừa khoảng thở giữa hai nốt trụ",
+    "beginner": "Nốt nối có thể giúp giai điệu liền hơn. Khoảng lặng cũng có thể giúp người nghe nhớ hai nốt chính.",
+    "technical": "Trong Connect, Density chi phối phần thời gian trống được lấp bằng nốt nối. Spread giới hạn độ dịch cao độ và Rate đặt độ dài nốt mới.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Connect MIDI của Ableton lấp quá nhiều khoảng nghỉ thì chỉnh gì?",
+      "condition": "Giữ hai nốt trụ ở đầu và cuối câu. Thử mức Density thấp và mức 100%. Lưu cả hai kết quả để so mà không tạo lại.",
+      "check": "Hát lại hai nốt trụ sau mỗi lượt. Đếm khoảng trống còn thấy giữa hai nốt gốc và so vị trí nốt nối.",
+      "pitfall": "Thay cả Spread và Density rồi quy mọi khác biệt cho số nốt.",
+      "exception": "Vị trí nốt tạo ra có yếu tố ngẫu nhiên. Lặp lại vài lần trước khi chọn bản giữ lại."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-gliss",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "Glissando Transformation",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "glissando transformation glissando mpe mpe glissando glissando start MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:22.170704+00:00",
+    "checksum": "78fcfd0dc233280adf51efd5f40feced310d660f66d6f66be8415aa795801960",
+    "section": "12.2.4 Glissando",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12, dùng nhạc cụ có phản hồi uốn cao độ từng nốt. Chọn hai nốt liền nhau, mở Glissando rồi so hai giá trị Start khác nhau với Curve giữ nguyên.",
+    "revision": "ea279399132ac51d4a751399fda66ef4540fb45a21650acb42cab4141be4a9e8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "glissando transformation",
+      "glissando mpe",
+      "mpe glissando",
+      "glissando start"
+    ],
+    "prerequisites": [
+      "Có nhạc cụ hỗ trợ MPE"
+    ],
+    "related_skills": [
+      "Biến tấu giai điệu"
+    ],
+    "objective": "Điều khiển thời điểm bắt đầu lướt giữa hai nốt",
+    "beginner": "Nốt đầu có thể đứng yên một lúc rồi mới trượt lên nốt kế tiếp.",
+    "technical": "Trong Glissando, Start xác định nơi bắt đầu đường uốn theo phần trăm độ dài nốt. Curve thay đổi dáng đường uốn. Cần chọn ít nhất hai nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Ableton Glissando Start làm tiếng lướt bắt đầu ở đâu?",
+      "condition": "Đặt một nốt dài đi lên nốt cao hơn. Lần đầu để Start gần đầu nốt, lần sau gần cuối. Mở MPE Editor để nhìn đường uốn.",
+      "check": "Nghe và bấm tay lúc cao độ bắt đầu rời nốt đầu. So với điểm đổi hướng trên đường pitch bend trong MPE Editor.",
+      "pitfall": "Chỉ nhìn MIDI Note Editor rồi kết luận chưa có đường uốn.",
+      "exception": "Nếu nhạc cụ không nhận MPE hoặc giới hạn pitch bend không phù hợp, đường vẽ và tiếng nghe có thể khác nhau."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-permute",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Recombine MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "recombine recombine pitch recombine mirror MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-21T11:30:22.170704+00:00",
+    "checksum": "78fcfd0dc233280adf51efd5f40feced310d660f66d6f66be8415aa795801960",
+    "section": "12.2.8 Recombine",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12, viết một câu MIDI đơn âm có bốn cao độ khác nhau. Ở Recombine chọn Pitch rồi chỉ bật Mirror trên bản sao.",
+    "revision": "f45415f2e71f018c92a0b14d502397f5e8f84a82b20fb2a3f89e6be87d2740b8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "recombine",
+      "recombine pitch",
+      "recombine mirror"
+    ],
+    "prerequisites": [
+      "Đọc được cao độ trong MIDI clip"
+    ],
+    "related_skills": [
+      "Biến tấu giai điệu"
+    ],
+    "objective": "Đổi đường nét giai điệu mà giữ tiết tấu",
+    "beginner": "Có thể giữ cách gõ cũ và hát chuỗi nốt theo thứ tự ngược lại.",
+    "technical": "Recombine hoán đổi một thuộc tính giữa các nốt đã chọn. Khi Dimension là Pitch, Mirror đảo thứ tự các giá trị cao độ, không phải đảo chiều trục thời gian.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đổi thứ tự cao độ nhưng giữ nhịp bằng Recombine trong Live được không?",
+      "condition": "Thử chuỗi Đô, Mi, Rê, Sol với bốn vị trí bắt đầu cách nhau không đều. Tắt Shuffle và Rotate. Giữ bản gốc trên một clip khác.",
+      "check": "Gõ theo hai câu rồi đọc cao độ bản mới. Dự kiến Sol, Rê, Mi, Đô trong khi các vị trí đầu nốt vẫn khớp bản gốc.",
+      "pitfall": "Chọn Position thay vì Pitch rồi cho rằng cao độ đã bị đảo.",
+      "exception": "Dùng câu đơn âm có thứ tự rõ. Nếu dãy cao độ đối xứng thì bản đảo có thể nghe y hệt."
+    },
+    "evidence": "technical"
   }
 ]

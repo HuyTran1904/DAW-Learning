@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -100,3 +100,18 @@ def test_expansion_needs_the_listening_context(question: str, unwanted_hint: str
 def test_unaccented_vocals_do_not_hide_a_separate_hat() -> None:
     assert parse("Loi hat R&B co reverb").source != "fl-velocity"
     assert parse("Velocity hi-hat duoi loi hat R&B").source == "fl-velocity"
+
+
+def test_live_cues_without_accents_and_explicit_platforms(tmp_path: Path) -> None:
+    bank = Path(__file__).with_name("teaching_live35.tsv")
+    cases = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
+    for case in cases:
+        question = fold(case["goal"])
+        answer = coach(Question(question=question), root=tmp_path)
+        assert answer.sources and answer.sources[0].id.startswith(case["source"] + ":")
+        assert answer.verify and answer.practice and answer.limitations and not answer.observations
+    for host in ("FL Studio", "Audacity"):
+        for term in ("Extract Groove", "Legato Mode", "Clip Quantization", "Recombine Mirror",
+                     "Follow Actions", "Connect Density", "Groove Velocity", "Pattern toggles"):
+            answers = kb.search(f"Cách dùng {term} trong {host}", tmp_path)[1]
+            assert not any(row["id"].startswith("live-") for row in answers)
