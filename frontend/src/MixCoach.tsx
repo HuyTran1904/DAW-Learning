@@ -687,7 +687,9 @@ export function MixCoach({
                 ? "So sánh hai âm tổng hợp"
                 : answer.clips?.[0]?.grid
                   ? "Nghe và gõ theo"
-                  : "Âm minh họa từ ký hiệu"}
+                  : answer.clips?.[0]?.score
+                    ? "Nghe từng bè"
+                    : "Âm minh họa từ ký hiệu"}
               {" · "}{answer.demo_seconds} giây mỗi lượt
             </b>
           )}

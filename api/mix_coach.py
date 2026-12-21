@@ -71,10 +71,17 @@ class RhythmGrid(Model):
     prompt: str
 
 
+class VoiceScore(Model):
+    melody: list[str]
+    base: list[str]
+    prompt: str
+
+
 class CoachClip(Model):
     name: str
     wav: str
     grid: RhythmGrid | None = None
+    score: VoiceScore | None = None
 
 
 class Advice(Model):

@@ -84,3 +84,7 @@ Bản PC đang phát triển · 0400362 và 1f5a8a1 bổ sung thực hành FL St
 21 bài tập mới trong Studio, gồm 4 bài đối âm, so sánh nhóm nhịp 3+3+2 với liên ba đều và các bài về bố cục, sáng tác, hòa âm pop/rock. Bổ sung nhận diện tỉ lệ đối âm và các cụm từ cụ thể trong câu hỏi tiếng Việt. Chạy lại ứng dụng để chuẩn bị chỉ mục a3f6668f9fa5 nếu không ghim phiên bản cũ. Không chuyển dữ liệu người học, không thay đổi số bài được phép nhúng hoặc cấu hình mô hình mặc định.
 
 Thay đổi tại `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py`, `intent.py`, `knowledge.py`, `music_terms.py`, `rhythm_example.py`, `tools/publishers35.json` và các kiểm thử tìm bài, nhịp, Edge tương ứng. Theo dõi các giới hạn ở STATUS và QA-REPORT.
+
+### Nghe từng bè đối âm · PC
+
+Có thể so A/B và nghe riêng từng bè trong 4 bài đối âm. `coach/counterpoint.py` tổng hợp trên máy. `api/counterpoint_lesson.py`, `coaching.py` và `mix_coach.py` chỉ đính kèm mẫu cho bài kiến thức tương ứng trong Studio. Kiểu `VoiceScore` bổ sung trong `frontend/src/models.ts` qua `python -m api.contracts`. `CoachPlayer.tsx`, `VoiceGuide.tsx`, `MixCoach.tsx` và `mix.css` hiển thị theo đồng hồ phát âm thanh. Bản này không thay chỉ mục và không có thay đổi SQLite. Các bài không ghi điểm thành thạo tự động.

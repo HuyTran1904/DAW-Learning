@@ -157,3 +157,11 @@ relationRed · 19/56 câu phát triển ban đầu thiếu hoặc sai kết qu�
 - `omtFull` échouait pour deux demandes longues dans un même test. Après correction `omtFinalFull` a passé 1560 tests en 395,43 s, deux avertissements de bibliothèques. `omtFinalUI` lint et 27 tests unitaires réussis. `omtFinalPC` build et 84 scénarios Edge sur deux workers en 5,7 min. Le build signale les directives de module ignorées par Vite.
 - `omtFinalNav` a retrouvé la source attendue pour 342 sélections et 342 questions. `omtFinalHttp` sur 8797 a vérifié 342/342 routes de sélection avec source et vérification. Médiane 37,6 ms et P95 132,6 ms en parallèle des autres tests. `omtFinalEdge` a passé 21 essais hors ligne et 7 avec Ollama. Capture de l'exercice sur les paroles et lien vérifiés, ainsi que `syncopation.png` à 1280×720. Vérifier le retour à la grille à 2,25 s et l'arrêt avec Échap.
 - Lieux des preuves sous `.local-grading/road35`. P3 reste en échec. Vérification pédagogique, contrôle des droits par un tiers, essais prolongés et validation dans les DAW réelles restent ouverts.
+
+### Nghe từng bè · từ e6de7f4
+
+- `partsRed` có 4 thất bại trước khi thêm âm. `partsGreen` qua 13 kiểm thử đối âm và nhịp. Đọc ngược WAV float32, đo đỉnh phổ từng cột, kiểm tra khoảng lặng, biên độ đầu nốt, tổng hai bè, kết quả lặp, ngữ cảnh và thu hồi nguồn. Đo riêng thời điểm đổi ô vì phổ của hai nốt cùng cao độ không phân biệt được ngân và đánh lại.
+- `partsHttp` qua 342/342 bài trên cổng 8798, không gắn lưới bè vào bài khác. Bốn bài đối âm trả 5 đoạn mỗi bài, kích thước JSON 964534–965005 byte. Trung vị tất cả yêu cầu 19,35 ms, P95 30,8 ms trong lần đo cục bộ này.
+- `partsEdgeFinal` xác nhận cả 4 bài ở chế độ ngoại tuyến và 4 lượt Ollama qwen2.5:0.5b với ID đầu, căn cứ giải thích và bước kiểm tra. Ảnh `omt-synctrue.png` và `partsFinal` → `two-voices.png` cho thấy cột và vạch thời gian đã khớp. Kiểm tra tự động phát tiếng, chưa có người chấm độc lập.
+
+`partsFull` từng lỗi 1 ca lịch sử ABX, 1564 qua. `abxFocus` qua riêng, `abxRepeat` sau sửa qua 3 × 16, `partsChecked` qua 1565, hai cảnh báo từ thư viện, 239,79 s. `partsFinalUI` lint và 27 kiểm thử unit qua, `partsFinal` build và 85 kịch bản Edge trên hai worker trong 5 phút. Đây là kiểm thử PC cục bộ.

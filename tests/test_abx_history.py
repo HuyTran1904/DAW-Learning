@@ -102,8 +102,10 @@ def test_history_filter_followup_and_removal(tmp_path: Path) -> None:
     save(path, sample(), "player")
     save(path, sample("c"*32, metric="side", mode="0"))
     app = AppTest.from_string(
-        f"from pathlib import Path\nfrom coach.ear_training_ui import ear_page\near_page(Path({str(path)!r}))")
-    app.run(timeout=10)
+        f"from pathlib import Path\nfrom coach.ear_training_ui import ear_page\near_page(Path({str(path)!r}))",
+        default_timeout=10,
+    )
+    app.run()
     app.selectbox(key="ear_topic").set_value("Lịch sử ABX").run()
     assert not app.exception and len(app.dataframe[0].value) == 2
     app.selectbox[1].set_value("Năng lượng Side").run()
@@ -142,8 +144,10 @@ def test_abx_profile_opens_ear_library(tmp_path: Path) -> None:
     path = tmp_path/"library"
     save(path, sample(), "player")
     app = AppTest.from_string(
-        f"from pathlib import Path\nfrom coach.practice_ui import report_panel\nreport_panel(Path({str(path)!r}))")
-    app.run(timeout=10)
+        f"from pathlib import Path\nfrom coach.practice_ui import report_panel\nreport_panel(Path({str(path)!r}))",
+        default_timeout=10,
+    )
+    app.run()
     assert not app.exception and app.dataframe[0].value.iloc[0]["Đúng / lượt"] == "5/8"
     next(b for b in app.button if b.label == "Xem các phiên ABX").click().run()
     assert app.session_state["page"] == "Luyện tai" and app.session_state["ear_topic"] == "Lịch sử ABX"

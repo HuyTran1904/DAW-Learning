@@ -90,6 +90,7 @@ export type CoachClip = {
   name: string;
   wav: string;
   grid?: RhythmGrid | null;
+  score?: VoiceScore | null;
 };
 export type CoachQuestion = {
   question: string;
@@ -555,6 +556,11 @@ export type Version = {
   version: string;
   saved: string;
   metrics: Array<Metric>;
+};
+export type VoiceScore = {
+  melody: Array<string>;
+  base: Array<string>;
+  prompt: string;
 };
 export type Window = {
   first: string;

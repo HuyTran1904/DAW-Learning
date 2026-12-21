@@ -96,3 +96,11 @@ Câu nhạc lý tiếng Việt · Nhầm “trong khi” với trống, “dồn
 
 - Tái hiện 6/7 lỗi ở `omtRatiosRed`. Phép cộng 3+3+2 từng gọi bài trống. Yêu cầu ngữ cảnh âm nhạc cho con số này. Tỉ lệ 1:1, 2:1, 4:1 đi sau cụm đối âm từng bị hiểu nhầm là mã thời gian. Chỉ tách tỉ lệ gắn trực tiếp với thuật ngữ. Kiểm tra cả mốc 2:01 đi cùng và 2:1 sai định dạng sau từ chỉ thời gian.
 - Tên Fruity Limiter có lúc mở nhầm Audacity. Nhận tên đầy đủ trong danh mục FL Studio khi chưa có tên phần mềm khác. Hai câu hỏi dài về chủ đề lai và doo-wop từng mở bài cơ bản về cặp câu và hợp âm trong giọng trưởng. Cập nhật từ điển và ngữ cảnh so sánh. 13 kiểm tra tập trung qua trong `omtRatioGreen`. Chạy lại `tests/test_natural_requests35.py`, `tests/test_paraphrases35.py` và `tests/test_rhythm_example35.py` khi đổi danh mục.
+
+### Căn cột đối âm theo dạng sóng
+
+Ban đầu nhãn tên bè chiếm riêng một cột, làm mốc đầu cột thứ ba lệch 95,39 px so với vạch 1,5 s ở 1280×720. Đưa tên bè lên trên lưới. Kiểm thử `frontend/e2e/counterpoint35.spec.ts` chuyển bằng Enter, so vị trí hai phần tử với sai số dưới 3 px, đổi bè, ẩn lưới, lặp, dừng và chuyển sang bài nhịp. Xem `voiceRed` và `partsFinal` trong thư mục thử nghiệm.
+
+### Lịch sử ABX khi kiểm thử đồng thời
+
+Lần `partsFull` lỗi khi chọn Lịch sử ABX với AppTest. Thời gian chờ 10 giây chỉ áp dụng cho lần mở đầu, thao tác tiếp theo dùng mặc định 3 giây. `tests/test_abx_history.py` đặt 10 giây khi tạo hai phiên AppTest, áp dụng cả khi đổi trang. Giữ nguyên từng điều kiện kiểm tra và thời gian chờ của ứng dụng. Ba lần chạy nối tiếp 16 ca trên máy cùng lúc với hồi quy đều đạt.

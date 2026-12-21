@@ -140,3 +140,16 @@ Trong **Nguồn và giới hạn**, nhãn **Giải thích và cách kiểm tra**
 Vào Studio, mở **Tìm bài học**, gõ `liên ba giả`. Bật **Lặp đoạn**, thử nghe khi tắt **Hiện lưới nhịp**. Đếm tám tiếng trầm đều, chú ý khoảng từ tiếng sáng cuối đến đầu vòng tiếp theo. Đổi qua lại giữa **Nhóm 3 + 3 + 2** và **Liên ba đều** rồi thử gõ lại.
 
 Hiện lưới để kiểm tra. Mỗi vòng 3 giây chia thành 24 bước nhỏ, ba bước ứng với một tiếng trầm. Nhóm đầu nhấn ở bước 1, 10, 19, cách nhau 9, 9 và 6 bước. Nhóm sau nhấn ở bước 1, 9, 17, mỗi khoảng đều dài 8 bước. Dùng Tab rồi Enter ở bước 19 để tua tới 2,25 giây. Âm minh họa được tổng hợp trên máy. Bài này chưa đánh giá cách bạn gõ hay độ chính xác của bản thu.
+
+### Thử nghe đối âm trong Studio
+
+Gõ `Đối âm 2:1 là gì?` rồi nghe **A · Hai bè**. Bỏ chọn **Hiện nốt hai bè** và hát theo phần chuyển động nhanh hơn. So với **B · Hai bè** mà vẫn giữ cùng vị trí. Nút **Bè nền** tách phần đệm. Chọn **A · Giai điệu** hoặc **B · Giai điệu** để đối chiếu phần còn lại. Dùng **Lặp đoạn**, tốc độ 0,5× hoặc 0,75× khi khó theo kịp. Nếu đang dừng, chọn cột để đặt mốc rồi chọn bản muốn nghe. Nhấn Esc để ngắt tiếng.
+
+| Bài | Chỗ nên nghe | Cách kiểm tra sau khi thử |
+|---|---|---|
+| Đối âm 1:1 | Lần chuyển nốt thứ hai | Bật lưới. So Fa4 ở A với Fa3 ở B. Bè mang giai điệu xuống thấp hơn Rê4 ở B. |
+| Đối âm 2:1 | Giữa Mi4 và Sol4 | Nghe riêng giai điệu. Ở B có một khoảng nghỉ thay Fa4 của A. |
+| Đối âm 4:1 | Phách hai và ba | Hát chậm theo Mi–Fa–Sol–La, rồi Mi–Sol–Mi–La. Nghe lại cả hai đường trên cùng nốt nền Đô. |
+| Đối âm loại bốn | Từ cột 2 qua cột 3 | Nghe Đô4 ở đầu ô mới. A ngân tiếp, B phát âm lại. Nốt nền đổi từ Fa3 sang Sol3 ở cả hai bản. |
+
+Chữ **Ngân** nghĩa là tiếp tục nốt đang vang, **Nghỉ** là khoảng lặng đã viết trong bài, **Tắt** là bè được tách khỏi bản đang nghe. Hai hàng luôn biểu thị vai trò của bè, kể cả khi chúng đổi vị trí cao thấp. Các mẫu dài 3 giây do dự án tổng hợp. Đừng dùng một lần nhận ra nốt để kết luận đã thành thạo.

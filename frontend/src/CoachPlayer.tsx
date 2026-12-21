@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { VoiceGuide } from "./VoiceGuide";
 import type { CoachClip } from "./models";
 
 // Coach previews are little-endian WAVE_FORMAT_IEEE_FLOAT. Read real peaks,
@@ -51,11 +52,12 @@ export function CoachPlayer({
   const [position, seek] = useState(0);
   const [showSteps, reveal] = useState(true);
   const frame = useRef<number | null>(null);
-  const grid = clips[index].grid;
+  const { grid, score } = clips[index];
+  const steps = grid?.steps ?? score?.melody.length ?? 0;
   const player = useRef<HTMLAudioElement | null>(null);
   const length = range[1] - range[0];
-  const currentStep = grid
-    ? Math.min(grid.steps - 1, Math.floor((position * grid.steps) / length))
+  const currentStep = steps
+    ? Math.min(steps - 1, Math.floor((position * steps) / length))
     : -1;
   const target = Math.min(...data.filter((x) => x.rms > 0).map((x) => x.rms));
   const gain = (i: number) =>
@@ -107,7 +109,7 @@ export function CoachPlayer({
     };
     // A 16-step loop can move several steps between timeupdate events.
     // Sample the media clock so changing rate, seeking or looping stays in sync.
-    if (clips[i].grid) {
+    if (clips[i].grid || clips[i].score) {
       const tick = () => {
         if (player.current !== audio || audio.paused || audio.ended) return;
         seek(audio.currentTime);
@@ -136,7 +138,7 @@ export function CoachPlayer({
   }
   return (
     <div className="coachPlayer">
-      {grid && <p className="beatPrompt">{grid.prompt}</p>}
+      {(grid || score) && <p className="beatPrompt">{grid?.prompt ?? score?.prompt}</p>}
       <div className="tools">
         {clips.map((clip, i) => (
           <button
@@ -157,6 +159,34 @@ export function CoachPlayer({
           Dừng nghe
         </button>
       </div>
+      {score && (
+        <div className="beatGuide">
+          <div className="tools">
+            <label>
+              <input
+                type="checkbox"
+                checked={showSteps}
+                onChange={(e) => reveal(e.target.checked)}
+              />
+              Hiện nốt hai bè
+            </label>
+            {showSteps && (
+              <span>
+                <span className="beatAccent">Trên · Giai điệu</span>{"　"}
+                <span className="beatLow">Dưới · Bè nền</span>{"　"}
+                Ngân = giữ nốt cũ · Chọn cột để tua
+              </span>
+            )}
+          </div>
+          {showSteps && (
+            <VoiceGuide
+              score={score}
+              current={currentStep}
+              onSeek={(i) => move(i * length / steps)}
+            />
+          )}
+        </div>
+      )}
       {grid && (
         <div className="beatGuide">
           <div className="tools">
