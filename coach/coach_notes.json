@@ -7529,5 +7529,1084 @@
       "exception": "Đường đặc tính tĩnh chưa dự đoán đầy đủ cách compressor phản hồi các đỉnh ngắn."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "lm-make-beats",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-beats/make-beats.html",
+    "locator": "grid boxes",
+    "topics": "lưới trống bật tắt từng ô ô trên lưới drum grid Make beats",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:28:51.962619+00:00",
+    "checksum": "68bed0ed38e87b28c31d5e9da7ead3ff3533db15991479c62d99484fb47d65ec",
+    "section": "Make beats · grid boxes",
+    "title": "Make beats",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "rhythm",
+    "genres": [],
+    "note": "Bật kick ở bước 1 và 9. Thêm clap ở bước 5 rồi tắt riêng ô clap và nghe lại.",
+    "revision": "1e7ab23811da7fbe3b8256abb46f4fa58686277938866dddf269a2a51736d742",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-beats/make-beats.html",
+    "concepts": [
+      "lưới trống",
+      "bật tắt từng ô",
+      "ô trên lưới",
+      "drum grid",
+      "make beats"
+    ],
+    "prerequisites": [
+      "Đếm phách"
+    ],
+    "related_skills": [
+      "Lập trình trống"
+    ],
+    "objective": "Đọc lưới trống từ trái sang phải",
+    "beginner": "Mỗi hàng phát một tiếng. Một ô sáng yêu cầu phát tiếng ở đầu bước đó. Thử chỉ dùng một hàng trước khi ghép hai tiếng.",
+    "technical": "Trong một ô nhịp 4/4 chia thành 16 bước bằng nhau, mỗi phách chiếm bốn bước. Hai ô cùng cột trên hai hàng tạo hai điểm bắt đầu trùng nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách bật tắt từng ô trên lưới trống?",
+      "condition": "Trong Channel Rack của FL Studio, chọn một hàng kick và một hàng vỗ tay. Lặp một ô nhịp với lưới đều, tắt swing cho lần thử này.",
+      "check": "Đếm bốn phách. Khi bật lại clap, tiếng mới phải trùng phách hai và cả hai tiếng kick vẫn ở vị trí cũ.",
+      "pitfall": "Đếm từ bước 0 khi giao diện đếm từ 1.",
+      "exception": "Độ dài đuôi mẫu có thể vượt qua cả ô trống tiếp theo."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-we-will-rock-you",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-beats/we-will-rock-you.html",
+    "locator": "body percussion",
+    "topics": "bộ gõ cơ thể gõ bằng cơ thể body percussion dậm chân vỗ tay We Will Rock You",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:10.939353+00:00",
+    "checksum": "e43d48ced2b4f5a5185e3c3d8c45ca91266d19d977701d528f5e6688cb80469d",
+    "section": "We Will Rock You · body percussion",
+    "title": "We Will Rock You",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "rhythm",
+    "genres": [],
+    "note": "Ngồi thoải mái, gõ nhẹ chân ở bốn phách rồi vỗ tay riêng vào phách ba. Đảo vai tay và chân ở lượt sau.",
+    "revision": "c99fbb4f0c821f4fe97c32d864d187ca7fa0e586efbadc3c305141281fe82bdd",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-beats/we-will-rock-you.html",
+    "concepts": [
+      "bộ gõ cơ thể",
+      "gõ bằng cơ thể",
+      "body percussion",
+      "dậm chân vỗ tay",
+      "we will rock you"
+    ],
+    "prerequisites": [
+      "Phách đều"
+    ],
+    "related_skills": [
+      "Phối màu bộ gõ"
+    ],
+    "objective": "Tách vai trò âm trầm và tiếng sắc bằng tay chân",
+    "beginner": "Một tiếng chạm chân có thể giữ mốc thấp, còn vỗ tay giúp nghe rõ điểm nhấn. Bạn có thể thử ngay khi chưa có bộ trống.",
+    "technical": "Tách hai động tác theo âm sắc giúp theo dõi hai lớp tiết tấu riêng. Đổi động tác mà giữ thời điểm là cách thử vai trò của chất âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tạo bộ gõ cơ thể với chân và tay thế nào?",
+      "condition": "Tắt nhạc nền. Dùng cùng tiếng đếm chậm cho cả hai lượt, thu trên máy nếu muốn so lại.",
+      "check": "Nhắm mắt nghe bản thu, chỉ ra tiếng nào đánh dấu phách ba rồi kiểm tra bằng cách tự đếm.",
+      "pitfall": "Vô tình tăng tốc khi dùng tay giữ phách.",
+      "exception": "Mặt sàn mềm làm tiếng chân khó nghe. Có thể vỗ nhẹ lên đùi thay thế."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-single-ladies",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-beats/single-ladies.html",
+    "locator": "offbeat",
+    "topics": "snare giữa hai phách clap giữ nhịp snare offbeat snare lệch phách Single Ladies",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:14.286586+00:00",
+    "checksum": "58d5a274f47aec21d38ba6b7d17833d205061d2f9aa8c0f7576d1b0e3f98351c",
+    "section": "Single Ladies · offbeat",
+    "title": "Single Ladies",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "rhythm",
+    "genres": [],
+    "note": "Trong một vòng 4/4, đặt clap cách đều nửa phách. So hai lượt có snare ở phách ba và ở chữ và ngay sau đó.",
+    "revision": "cfb180fe73f7237d03adeb31937921cfda3906f35db3c9888ab4e469d8ec3397",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-beats/single-ladies.html",
+    "concepts": [
+      "snare giữa hai phách",
+      "clap giữ nhịp",
+      "snare offbeat",
+      "snare lệch phách",
+      "single ladies"
+    ],
+    "prerequisites": [
+      "Chia đôi phách"
+    ],
+    "related_skills": [
+      "Đảo phách"
+    ],
+    "objective": "Nghe tiếng snare rơi giữa hai phách",
+    "beginner": "Đọc đều một và hai và ba và bốn và. Giữ một tiếng vỗ ở từng âm tiết, thử đặt tiếng trống khác đúng chữ và.",
+    "technical": "Dịch một snare từ đầu phách sang nửa sau phách thay đổi quan hệ giữa các lớp dù độ dài vòng và tốc độ đều giữ nguyên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đặt snare giữa hai phách còn clap giữ nhịp được không?",
+      "condition": "Mở lưới 16 bước. Lưu một bản với snare ở bước 9, bản còn lại dời đúng tiếng ấy sang bước 11. Dùng cùng bộ tiếng.",
+      "check": "Gõ chân ở phách chính. Nghe xem snare rơi cùng chân hay giữa hai lần gõ rồi đối chiếu vị trí trên lưới.",
+      "pitfall": "Dời cả hàng clap khi chỉ muốn thử một snare.",
+      "exception": "Lưới có swing hoặc cách chia ba sẽ làm mốc giữa thay đổi."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-notes-and-scales",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/notes-and-scales/notes-and-scales.html",
+    "locator": "Explore pitch",
+    "topics": "nốt cao thấp nghe cao thấp phân biệt cao độ explore pitch Explore pitch",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:16.472854+00:00",
+    "checksum": "c195d705609f521194497fefa71a2779edeb12b4666217b6a9d071e552984fc3",
+    "section": "Explore pitch · Explore pitch",
+    "title": "Explore pitch",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "ear",
+    "genres": [],
+    "note": "Chọn cùng tiếng đàn, đánh Đô rồi Sol ở phía trên. Đổi thứ tự và ngân lại nốt thứ hai trước khi nhìn phím.",
+    "revision": "d26b8bdaf6101e1e3274022598016a8deeb99c259db62f3f52526d7568ab105b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/notes-and-scales/notes-and-scales.html",
+    "concepts": [
+      "nốt cao thấp",
+      "nghe cao thấp",
+      "phân biệt cao độ",
+      "explore pitch",
+      "explore pitch"
+    ],
+    "prerequisites": [
+      "Nghe hai âm"
+    ],
+    "related_skills": [
+      "Hát lại quãng"
+    ],
+    "objective": "Phân biệt hướng thay đổi cao độ với âm lượng",
+    "beginner": "Hãy ngân theo hai âm liên tiếp. Để ý giọng phải đi lên hay đi xuống khi chuyển sang âm sau.",
+    "technical": "Cùng một âm sắc và độ dài giúp tách hướng thay đổi cao độ khỏi những gợi ý về độ mạnh. Đổi riêng lực đánh là phép thử đối chứng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Luyện nghe nốt cao thấp mà không nhìn phím",
+      "condition": "Trong Piano roll tạo thêm một cặp cùng nốt, chỉ thay đổi lực đánh. Đảo thứ tự ba đoạn khi nghe.",
+      "check": "Ghi lên, xuống hoặc giữ nguyên cho mỗi cặp. So với độ cao các nốt trên lưới rồi thử lại với hai phím gần nhau hơn.",
+      "pitfall": "Gọi tiếng to hơn là tiếng cao hơn.",
+      "exception": "Một số nhạc cụ đổi cả âm sắc hoặc cao độ theo lực đánh. Nên dùng tiếng đơn giản ổn định."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-get-up-stand-up",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/chords/get-up-stand-up.html",
+    "locator": "skank rhythm",
+    "topics": "skank rhythm đệm reggae reggae offbeat nhịp skank Get Up, Stand Up",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:18.742994+00:00",
+    "checksum": "d18d6cd585c22d3fa5a2d04c264bc297468f2af9171d5f67bfae317be99a85ed",
+    "section": "Get Up, Stand Up · skank rhythm",
+    "title": "Get Up, Stand Up",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "style",
+    "genres": [
+      "Reggae"
+    ],
+    "note": "Đếm một và hai và. Đánh một hợp âm thật ngắn ở các chữ và rồi thử chuyển về các số.",
+    "revision": "9cdef83aed9470628e28e4e172ccaccfd686cbc783e7d7011cb471cf490a5cd6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/chords/get-up-stand-up.html",
+    "concepts": [
+      "skank rhythm",
+      "đệm reggae",
+      "reggae offbeat",
+      "nhịp skank",
+      "get up, stand up"
+    ],
+    "prerequisites": [
+      "Chia đôi phách"
+    ],
+    "related_skills": [
+      "Đệm hợp âm"
+    ],
+    "objective": "Đặt hợp âm ngắn vào khoảng giữa hai phách trong reggae",
+    "beginner": "Giữ chân gõ đều và đánh hợp âm lúc chân nhấc lên. Chỉ cần một hợp âm cũng đủ để cảm thấy vị trí tiếng đệm.",
+    "technical": "Một lớp đệm ngắn lặp ở nửa sau từng phách tạo đối trọng với xung chính. Độ dài nốt quyết định còn bao nhiêu khoảng nghỉ trước phách kế.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đệm reggae bằng skank rhythm thế nào?",
+      "condition": "Giữ nguyên tiếng piano và một hợp âm tự chọn. Trong Piano roll thử hai vòng, mỗi vòng bốn lần đánh.",
+      "check": "Tắt tiếng đếm sau một vòng. Vẫn gõ chân đều và kiểm tra xem tiếng đàn có lọt giữa hai lần gõ không.",
+      "pitfall": "Giữ pedal khiến các nhát đệm nối liền nhau.",
+      "exception": "Đây là một cách đệm. Cách nhấn trong từng bản reggae có thể khác."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-mary-had-a-little-lamb",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/chords/mary-had-a-little-lamb.html",
+    "locator": "passing tones",
+    "topics": "hợp âm đệm cho giai điệu đệm cho giai điệu hòa âm cho giai điệu đặt hợp âm cho melody Mary Had a Little Lamb",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:20.948064+00:00",
+    "checksum": "7943f0c02cce316caf27a09f91023654f493fb1a0f279ded8ca1de8e5cd14204",
+    "section": "Mary Had a Little Lamb · passing tones",
+    "title": "Mary Had a Little Lamb",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "song",
+    "genres": [],
+    "note": "Thử hát Mi – Fa – Sol với Fa ngắn trên hợp âm Đô trưởng. So với một lượt đổi sang Fa trưởng chỉ trong lúc hát Fa.",
+    "revision": "54657b38bae0516fe58475bb8601cff4fc1da9f3f55eb97cbb5ff1fb31afd8c1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/chords/mary-had-a-little-lamb.html",
+    "concepts": [
+      "hợp âm đệm cho giai điệu",
+      "đệm cho giai điệu",
+      "hòa âm cho giai điệu",
+      "đặt hợp âm cho melody",
+      "mary had a little lamb"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Nốt ngoài hợp âm"
+    ],
+    "objective": "Chọn hợp âm nâng đỡ những nốt quan trọng của câu hát",
+    "beginner": "Hát chậm câu nhạc. Giữ một hợp âm dưới hai nốt dừng lâu, để nốt ngắn ở giữa đi qua.",
+    "technical": "Một nốt nằm ngoài hợp âm có thể nối hai âm của hợp âm bằng chuyển động liền bậc. Vị trí nhấn và độ dài giúp cân nhắc lúc đổi hòa âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chọn hợp âm đệm cho giai điệu có nốt lướt",
+      "condition": "Tạo hai đường MIDI, một đường giai điệu và một đường hợp âm. Nhân đôi đoạn rồi chỉ sửa đường đệm.",
+      "check": "Nghe xem nốt ngắn có dẫn đến Sol rõ không. Kéo dài Fa và kiểm tra xem lựa chọn đệm có còn hợp ý.",
+      "pitfall": "Đổi hợp âm mỗi khi gặp một nốt ngoài bộ ba.",
+      "exception": "Nốt được giữ lâu cũng có thể là điểm căng có chủ ý. Tai người viết quyết định cách xử lý."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-good-life",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-basslines/good-life.html",
+    "locator": "intricate rhythm",
+    "topics": "bass ngắn trong techno bass ngắn và kick bass techno kick đều bass Good Life",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:23.267528+00:00",
+    "checksum": "3333de4aa92b851bb22628a411916d6ff46d8829d470f2d6b091e5d992bae404",
+    "section": "Good Life · intricate rhythm",
+    "title": "Good Life",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "rhythm",
+    "genres": [
+      "Techno"
+    ],
+    "note": "Đặt kick trên bốn phách. Viết ba nốt bass ngắn cùng cao độ rồi dịch riêng nốt thứ hai sớm một bước.",
+    "revision": "d9141352ff04680ccd8153b933dd2ecb671def088d077f177f77300c4ee15ad0",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-basslines/good-life.html",
+    "concepts": [
+      "bass ngắn trong techno",
+      "bass ngắn và kick",
+      "bass techno",
+      "kick đều bass",
+      "good life"
+    ],
+    "prerequisites": [
+      "Phách đều"
+    ],
+    "related_skills": [
+      "Đối đáp trống và bass"
+    ],
+    "objective": "Làm nổi tiết tấu bass trên nền kick đều",
+    "beginner": "Khi kick đánh đều, hãy đặt vài tiếng bass ngắn vào các khoảng trống. Thử hát riêng phần bass rồi gõ kick cùng lúc.",
+    "technical": "Độ dài ngắn tạo khoảng hở sau từng nốt bass. Thay đổi vị trí bắt đầu của một nốt sẽ làm mẫu trở nên bớt trùng với kick.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bass ngắn trong techno đi với kick đều ra sao?",
+      "condition": "Dùng lưới 16 bước và giữ nguyên độ dài từng nốt, mức âm và tempo khi so hai vòng.",
+      "check": "Đếm vị trí trùng kick trước và sau khi dịch. Tắt bass rồi bật lại để kiểm tra độ rõ của từng cú kick.",
+      "pitfall": "Chỉnh cả đuôi âm và vị trí cùng lúc.",
+      "exception": "Âm có đuôi dài vẫn có thể lấn vào kick kế tiếp dù nốt MIDI rất ngắn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-sleng-teng",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-basslines/sleng-teng.html",
+    "locator": "three repeated patterns",
+    "topics": "bass cuối trong dancehall bass dancehall dancehall bass biến tấu bass cuối vòng Under Mi Sleng Teng",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:25.429473+00:00",
+    "checksum": "8a7ff589f2603c6628d6ca1c23e458f04ba68d652d754d3904bee52a48c788db",
+    "section": "Under Mi Sleng Teng · three repeated patterns",
+    "title": "Under Mi Sleng Teng",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "style",
+    "genres": [
+      "Dancehall"
+    ],
+    "note": "Viết một ô bass của riêng bạn. Chép thành bốn ô, bỏ nốt cuối ở ô thứ tư rồi nghe khi vòng lặp lại.",
+    "revision": "f8bdccee6da59b26ef494a207a6cd97f91b4c90379053c3dfb83d0ee5cb6866c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-basslines/sleng-teng.html",
+    "concepts": [
+      "bass cuối trong dancehall",
+      "bass dancehall",
+      "dancehall bass",
+      "biến tấu bass cuối vòng",
+      "under mi sleng teng"
+    ],
+    "prerequisites": [
+      "Lặp một ô nhịp"
+    ],
+    "related_skills": [
+      "Biến tấu cuối câu"
+    ],
+    "objective": "Tạo dấu hiệu quay vòng bằng bè bass trong dancehall",
+    "beginner": "Giữ một câu bass ngắn vài lượt để người nghe quen. Dành lượt cuối cho một thay đổi dễ nhận ra.",
+    "technical": "Lặp lại thiết lập dự đoán về đầu câu. Biến tấu ở cuối nhóm có thể báo hiệu điểm quay về mà vẫn giữ phần trống ổn định.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách đổi ô bass cuối trong dancehall",
+      "condition": "Giữ nguyên nền trống cho hai phiên bản, một bản lặp nguyên, một bản đổi phần cuối.",
+      "check": "Che màn hình. Thử giơ tay trước phách đầu vòng mới và đối chiếu với vạch ô nhịp.",
+      "pitfall": "Sửa bản mẫu liên kết làm thay đổi cả bốn ô.",
+      "exception": "Bốn ô chỉ là độ dài thực hành. Các câu dancehall có thể tổ chức khác."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-never-tell-you",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-basslines/never-tell-you.html",
+    "locator": "empty space",
+    "topics": "bass dub techno dub techno bass khoảng trống cho bass bass thưa Never Tell You",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:27.578088+00:00",
+    "checksum": "80bf873c57c2cebf2a2e23e78cd5f53549f30fd9042e452faeeae8c7caca7ca6",
+    "section": "Never Tell You · empty space",
+    "title": "Never Tell You",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "style",
+    "genres": [
+      "Dub techno"
+    ],
+    "note": "Trên hai ô trống đều, giữ lại ba nốt bass lệch phách. Thử bỏ một nốt ở giữa và nghe cả hai vòng.",
+    "revision": "cfcae7f382abd65ecf3e99c8989edff871cdeec5b9eb105d7970613a1d731fcb",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-basslines/never-tell-you.html",
+    "concepts": [
+      "bass dub techno",
+      "dub techno bass",
+      "khoảng trống cho bass",
+      "bass thưa",
+      "never tell you"
+    ],
+    "prerequisites": [
+      "Chia nhỏ phách"
+    ],
+    "related_skills": [
+      "Bố trí khoảng nghỉ"
+    ],
+    "objective": "Tạo cảm giác không gian bằng khoảng nghỉ của bass dub techno",
+    "beginner": "Bớt vài tiếng bass rồi nghe kỹ khoảng im giữa các nốt còn lại. Đôi khi chính khoảng chờ làm nốt kế tiếp nổi rõ.",
+    "technical": "Mật độ điểm bắt đầu và độ dài đuôi âm là hai yếu tố riêng. Có ít nốt vẫn chưa chắc tạo nhiều khoảng lặng nếu đuôi quá dài.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Để khoảng trống cho bass dub techno như thế nào?",
+      "condition": "Chọn tiếng trầm gọn. Tắt hiệu ứng lặp, giữ nguyên độ dài và cường độ của những nốt còn lại.",
+      "check": "Đếm số phách có thể ngân thầm giữa hai nốt bass. Bật lại hiệu ứng rồi kiểm tra xem khoảng trống còn nghe rõ không.",
+      "pitfall": "Tăng mức bass để bù số tiếng đã bỏ.",
+      "exception": "Tiếng vang hoặc hợp âm nền có thể lấp vào khoảng nghỉ của bass."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-love-will-tear-us-apart",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-melodies/love-will-tear-us-apart.html",
+    "locator": "stepwise",
+    "topics": "bước liền và bước nhảy liền bậc và bước nhảy bước nhảy giai điệu steps and leaps Love Will Tear Us Apart",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:29.879898+00:00",
+    "checksum": "21c8d0a4e63b24bb7deda30a96aaae2d8f19b540642441f03b310ff8de8d5a79",
+    "section": "Love Will Tear Us Apart · stepwise",
+    "title": "Love Will Tear Us Apart",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "song",
+    "genres": [],
+    "note": "Vẽ một câu đi lên bốn nốt liền bậc. Ở bản sao, đổi nốt cuối thành một nốt xa hơn trong cùng gam.",
+    "revision": "35559bf33e47f8718969ce6a259b5ca155342253e9737cf7da90ce675ba6b483",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-melodies/love-will-tear-us-apart.html",
+    "concepts": [
+      "bước liền và bước nhảy",
+      "liền bậc và bước nhảy",
+      "bước nhảy giai điệu",
+      "steps and leaps",
+      "love will tear us apart"
+    ],
+    "prerequisites": [
+      "Bậc âm"
+    ],
+    "related_skills": [
+      "Đường nét giai điệu"
+    ],
+    "objective": "Tạo điểm nổi bằng một bước nhảy trong câu đi liền bậc",
+    "beginner": "Hát một câu đi qua từng nốt cạnh nhau rồi thử bỏ qua vài nốt ở cuối. Để ý chỗ bạn cần lấy đà khi hát lại.",
+    "technical": "Chuyển động liền bậc đi qua các bậc kề nhau trong thang âm. Thay một khoảng liền bậc bằng bước nhảy sẽ thay đường nét cao độ dù nhịp giữ nguyên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Melody kết hợp bước liền và bước nhảy thế nào?",
+      "condition": "Trong Piano roll dùng cùng một tiếng và độ dài nốt. Để trống một ô nhịp sau câu để hát lại.",
+      "check": "Nghe từng bản một lần, hát lại khi nhạc dừng và so nốt cuối với phím đàn. Ghi nhận chỗ dễ nhớ hoặc khó hát.",
+      "pitfall": "Vừa đổi tiết tấu vừa tăng độ rộng bước nhảy.",
+      "exception": "Bước nhảy quá rộng có thể vượt âm vực người hát."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-tour-de-france",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-melodies/tour-de-france.html",
+    "locator": "question and answer",
+    "topics": "câu hỏi đáp bằng nốt cuối hỏi đáp giai điệu hỏi đáp bằng nốt câu đáp giai điệu Tour de France",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:32.038315+00:00",
+    "checksum": "b3cc92bd173deed430f0b3151723e6e5e8ee7299c309898e20949e478472ed4c",
+    "section": "Tour de France · question and answer",
+    "title": "Tour de France",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "song",
+    "genres": [],
+    "note": "Trong Đô trưởng, viết một câu ngắn dừng ở Rê. Lặp lại nhưng để câu sau về Đô. Đảo thứ tự hai câu.",
+    "revision": "cb39dc2378b475768c2b20bbe251b68d44d661c734fba7af7bbebdf861909dd0",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-melodies/tour-de-france.html",
+    "concepts": [
+      "câu hỏi đáp bằng nốt cuối",
+      "hỏi đáp giai điệu",
+      "hỏi đáp bằng nốt",
+      "hỏi đáp bằng nốt cuối",
+      "câu đáp giai điệu",
+      "tour de france"
+    ],
+    "prerequisites": [
+      "Nốt chủ"
+    ],
+    "related_skills": [
+      "Câu nhạc"
+    ],
+    "objective": "Viết hai câu hỏi đáp bằng cách đổi nốt kết",
+    "beginner": "Thử hát hai câu giống nhau đến sát cuối. Cho một câu dừng lửng và câu sau về nơi bạn muốn nghỉ.",
+    "technical": "Giữ nguyên đường nét và tiết tấu phần mở giúp cô lập chuyển động kết câu. Cảm giác kết thúc còn phụ thuộc hòa âm bên dưới.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Viết câu hỏi đáp bằng nốt cuối như thế nào?",
+      "condition": "Giữ nền Đô trưởng cố định, cho hai nốt kết có cùng độ dài và mức âm.",
+      "check": "Dừng sau mỗi câu, ghi câu nào gợi muốn nghe tiếp. Đổi thứ tự phát và kiểm tra cảm giác này có đi theo nốt kết không.",
+      "pitfall": "Ngắt câu sau lâu hơn rồi quy cảm giác kết thúc cho cao độ.",
+      "exception": "Đổi hợp âm nền có thể đổi hẳn cảm giác dừng của cùng nốt."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-praxis",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-melodies/praxis.html",
+    "locator": "rhythmic",
+    "topics": "nhóm nốt lệch phách nhóm ba trên lưới bốn mẫu lặp trượt phách lặp lệch phách Praxis",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:34.326082+00:00",
+    "checksum": "19083187c75a011582d6e9eec7279fcff9fb4ef05cfe4a1563861ddde8f145ee",
+    "section": "Praxis · rhythmic",
+    "title": "Praxis",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "rhythm",
+    "genres": [],
+    "note": "Đếm ba phách, chia mỗi phách thành bốn bước. Nhấn bước đầu rồi cứ ba bước lại nhấn một lần.",
+    "revision": "a3c275e399234c467e2d21a014c9a165d0b4bc1f0c76f2e7cf1100752a2b9718",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-melodies/praxis.html",
+    "concepts": [
+      "nhóm nốt lệch phách",
+      "nhóm ba trên lưới bốn",
+      "mẫu lặp trượt phách",
+      "lặp lệch phách",
+      "praxis"
+    ],
+    "prerequisites": [
+      "Lưới móc đơn"
+    ],
+    "related_skills": [
+      "Chu kỳ tiết tấu"
+    ],
+    "objective": "Nghe một nhóm nốt đổi vị trí so với phách khi lặp liên tục",
+    "beginner": "Lặp đều một nhóm ba tiếng trên nền đếm bốn. Điểm đầu nhóm sẽ gặp những vị trí khác nhau dù bạn vẫn đếm đều.",
+    "technical": "Nếu nhóm dài ba bước chạy qua lưới có bốn bước mỗi phách, đầu nhóm trở lại đầu phách sau 12 bước. Đó là bốn nhóm trong ba phách.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nhóm nốt lệch phách khi lặp mà tempo vẫn đều",
+      "condition": "Tạo 12 bước đều trong Piano roll. Đặt tiếng nhấn ở bước 1, 4, 7, 10 và một tiếng đếm ở bước 1, 5, 9.",
+      "check": "Lặp đoạn 12 bước. Nghe điểm hai tiếng gặp lại ở đầu vòng rồi đối chiếu bằng cách đếm đủ bốn nhóm ba.",
+      "pitfall": "Co ba nốt vào một phách như khi chơi liên ba.",
+      "exception": "Nếu khởi động lại mẫu ở mỗi đầu ô nhịp thì chu kỳ có thể bị cắt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "lm-ride",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/make-melodies/ride.html",
+    "locator": "minimal techno",
+    "topics": "minimal techno techno tối giản đổi màu tiếng khi lặp biến đổi âm sắc chậm Ride",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:36.516735+00:00",
+    "checksum": "63675701b8e50093ae5c8c98f4e4abc69bf2f2a5e19372b5de1077349216da39",
+    "section": "Ride · minimal techno",
+    "title": "Ride",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "style",
+    "genres": [
+      "Minimal techno"
+    ],
+    "note": "Lặp một câu tự viết tám lần. Cho bộ lọc mở dần qua tám vòng ở bản thứ hai, bản đầu giữ nguyên.",
+    "revision": "41d793e862056082b93f0b986a13e14bef93f4cddb90c9f55bf9991b0e00b90a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/make-melodies/ride.html",
+    "concepts": [
+      "minimal techno",
+      "techno tối giản",
+      "đổi màu tiếng khi lặp",
+      "biến đổi âm sắc chậm"
+    ],
+    "prerequisites": [
+      "Vòng lặp"
+    ],
+    "related_skills": [
+      "Tự động hóa"
+    ],
+    "objective": "Tạo diễn biến chậm trong minimal techno bằng âm sắc",
+    "beginner": "Giữ nguyên câu nốt và nghe xem âm thanh thay đổi thế nào khi mở dần bộ lọc.",
+    "technical": "Chuyển động âm sắc ở thang thời gian dài hơn vòng nốt có thể tạo cảm giác phát triển dù các điểm bắt đầu không đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Một vòng nốt trong minimal techno thay đổi màu tiếng ra sao?",
+      "condition": "Trong FL Studio dùng Automation Clip cho tần số cắt của bộ lọc thông thấp. Giữ cộng hưởng thấp và so ở mức nghe tương đương.",
+      "check": "So đầu và cuối từng bản rồi gõ lại nhịp câu nốt. Xác định khi nào màu tiếng bắt đầu khác rõ.",
+      "pitfall": "Mở bộ lọc làm tiếng lớn hơn rồi coi đó là thay đổi về nhịp.",
+      "exception": "Nếu nguồn ít thành phần cao, thay đổi tần số cắt có thể khó nhận ra."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-song-structure",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/song-structure/song-structure.html",
+    "locator": "arranging",
+    "topics": "từ một loop thành bài loop thành bài phát triển vòng lặp từ pattern thành bài sắp xếp các đoạn Play with song structures",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:38.744698+00:00",
+    "checksum": "8141fa8034d0ff7f6f1c7cc60df4473e26a335a7665a274ae1040e15fdc0a9c8",
+    "section": "Play with song structures · arranging",
+    "title": "Play with song structures",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "form",
+    "genres": [],
+    "note": "Tách trống, bass và giai điệu của một vòng tự viết. Ghép ba đoạn lần lượt có một lớp, ba lớp rồi hai lớp.",
+    "revision": "230b80d69a0b39a10dc9009511477a7dd2a84306801706a9f88df28ea5466a05",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/song-structure/song-structure.html",
+    "concepts": [
+      "từ một loop thành bài",
+      "loop thành bài",
+      "phát triển vòng lặp",
+      "từ pattern thành bài",
+      "sắp xếp các đoạn",
+      "play with song structures"
+    ],
+    "prerequisites": [
+      "Ô nhịp"
+    ],
+    "related_skills": [
+      "Cấu trúc bài"
+    ],
+    "objective": "Phát triển vòng lặp ngắn thành nhiều đoạn có chức năng riêng",
+    "beginner": "Hãy hình dung vòng nhạc hiện tại là phần đầy đủ nhất. Bỏ bớt lớp ở đầu và tạo một chỗ nghỉ trước khi nó quay lại.",
+    "technical": "Ghép các cụm ô nhịp và thay đổi lớp nhạc tạo nên ranh giới đoạn. Độ dài cụm phụ thuộc câu nhạc và nơi cần chuyển ý.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Từ một loop thành bài hoàn chỉnh làm thế nào?",
+      "condition": "Trong Playlist của FL Studio, đánh dấu ba điểm vào. So với bản lặp nguyên cả ba lớp có cùng tổng thời lượng.",
+      "check": "Ẩn Playlist, ghi lại lúc cảm thấy đổi đoạn rồi so với các dấu. Nếu không rõ, thay đổi riêng một điểm vào.",
+      "pitfall": "Thêm nhiều vòng giống nhau mà chưa thử nghe từ đầu đến cuối.",
+      "exception": "Chuyển đoạn có thể dựa trên hòa âm hoặc lời hát dù số lớp không đổi."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-bury-it",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/song-structure/bury-it.html",
+    "locator": "synthpop",
+    "topics": "hai điệp khúc synthpop điệp khúc lặp lại điệp khúc trở lại so hai điệp khúc Bury It",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:41.252500+00:00",
+    "checksum": "0485a43f0091f4e415cc2c2bfc3d03be610d992e6fcc4b21a9ccc690d0d2b4aa",
+    "section": "Bury It · synthpop",
+    "title": "Bury It",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "form",
+    "genres": [
+      "Synthpop"
+    ],
+    "note": "Trong một bản synthpop bạn được phép dùng, đánh dấu đầu hai điệp khúc rồi phát luân phiên hai ô đầu của mỗi đoạn.",
+    "revision": "07587c7e05dbe9d7b82e715a5df62393c4f463e47ab20bac34374f5f0fafb57b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/song-structure/bury-it.html",
+    "concepts": [
+      "hai điệp khúc synthpop",
+      "điệp khúc lặp lại",
+      "điệp khúc trở lại",
+      "so hai điệp khúc",
+      "bury it"
+    ],
+    "prerequisites": [
+      "Verse và chorus"
+    ],
+    "related_skills": [
+      "So sánh đoạn"
+    ],
+    "objective": "Tìm dấu hiệu nhận biết sự trở lại của điệp khúc trong synthpop",
+    "beginner": "Nghe một lượt trọn bài để nhớ câu dễ hát theo. Ở lượt sau hãy đánh dấu nơi câu đó trở lại.",
+    "technical": "Đối chiếu hai đoạn từ cùng vị trí tương đối giúp tách phần nhận diện điệp khúc khỏi các lớp phối chỉ xuất hiện ở một lượt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "So sánh hai điệp khúc synthpop khi nghe lần đầu",
+      "condition": "Dùng hai vùng dài bằng nhau trên máy. So ở mức âm gần nhau, trước hết bám giọng chính rồi mới nghe các lớp synth.",
+      "check": "Ghi một chi tiết lặp lại và một chi tiết khác nếu có. Phát cả đoạn dẫn vào để xác minh mốc đầu.",
+      "pitfall": "Chọn đoạn lớn tiếng nhất làm điệp khúc mà chưa nghe câu hát.",
+      "exception": "Một bài có thể giữ nguyên toàn bộ điệp khúc hoặc không có điệp khúc rõ rệt."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-award-tour",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/song-structure/award-tour.html",
+    "locator": "hooks",
+    "topics": "verse và hook hook hip hop hook trong hip hop đoạn rap và hook Award Tour",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:43.423520+00:00",
+    "checksum": "6f02f5dff14f67ec7f0b028a3f7e7e68a2145203253a8a80f31d52fbe01f3f30",
+    "section": "Award Tour · hooks",
+    "title": "Award Tour",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "form",
+    "genres": [
+      "Hip hop"
+    ],
+    "note": "Tạo một đoạn đọc tiết tấu rồi xen một câu ngắn tự viết lặp lại. Đặt câu ngắn ấy sau hai đoạn đọc khác nhau.",
+    "revision": "f2063b02e581c8dcf09c34a10e45b4bd3d7da44e0b1bf9928cbb0943d1c3e970",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/song-structure/award-tour.html",
+    "concepts": [
+      "verse và hook",
+      "hook hip hop",
+      "hook trong hip hop",
+      "đoạn rap và hook",
+      "award tour"
+    ],
+    "prerequisites": [
+      "Đếm ô nhịp"
+    ],
+    "related_skills": [
+      "Phân đoạn hip hop"
+    ],
+    "objective": "Đánh dấu chỗ chuyển từ verse sang hook trong hip hop",
+    "beginner": "Bám theo câu lặp dễ nhớ rồi đếm lùi để tìm chỗ đoạn rap đổi sang hook.",
+    "technical": "Sự trở lại của một hook có thể phân định các verse dù nền trống hầu như không đổi. Dùng nhịp lời và độ dài cụm để kiểm tra.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong hip hop sắp verse và hook ra sao?",
+      "condition": "Giữ cùng nhạc nền. Đặt marker ở chỗ đổi lời trước, sau đó đếm số ô giữa các marker.",
+      "check": "Phát từ một ô trước từng marker, thử đọc theo hook đúng lúc mà không nhìn màn hình.",
+      "pitfall": "Mặc định verse luôn dài đúng 16 ô rồi bỏ qua chỗ lời đổi.",
+      "exception": "Một hook có thể nằm trong verse hoặc do nhạc cụ chơi."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-ni-ten-ichi-ryu",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html",
+    "locator": "textural density",
+    "topics": "mật độ trống chia đoạn bằng mật độ bố cục drum and bass mật độ tiết tấu Ni - Ten - Ichi - Ryu",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:45.568801+00:00",
+    "checksum": "74fe4c734433d285db4a41a7a3243b0708b39c87d2ca4979c04cebd5d7a2eaee",
+    "section": "Ni - Ten - Ichi - Ryu · textural density",
+    "title": "Ni - Ten - Ichi - Ryu",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "form",
+    "genres": [
+      "Drum and bass"
+    ],
+    "note": "Tạo ba đoạn trống cùng tốc độ, giữ kick cố định. Ở đoạn giữa bỏ bớt các tiếng xen kẽ rồi đưa chúng trở lại.",
+    "revision": "9fc22a1ba98e4c53bff04f86d7af2e4d4a5ad7e1d2f45a98a5163bf7beefab7a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html",
+    "concepts": [
+      "mật độ trống",
+      "chia đoạn bằng mật độ",
+      "bố cục drum and bass",
+      "mật độ tiết tấu",
+      "ni - ten - ichi - ryu"
+    ],
+    "prerequisites": [
+      "Lớp trống"
+    ],
+    "related_skills": [
+      "Tương phản đoạn"
+    ],
+    "objective": "Nhận biết đoạn nhạc bằng thay đổi mật độ trống",
+    "beginner": "Nghe xem có bao nhiêu tiếng chen vào khoảng giữa các phách. Dùng lúc tiếng trống bỗng thưa đi hoặc dày lên làm mốc thử.",
+    "technical": "Với nhạc chủ yếu là trống, mật độ sự kiện theo thời gian có thể giúp nhận ra hình thức ngay khi không nghe được verse và điệp khúc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chia đoạn bằng mật độ trống trong drum and bass",
+      "condition": "Mỗi đoạn dùng bốn ô. Giữ mức nghe gần nhau, tránh thêm chuyển cảnh hoặc thay bộ tiếng.",
+      "check": "Đếm số cú đánh trong một ô đại diện mỗi đoạn. Phát liên tục, ghi điểm chuyển bằng tai rồi đối chiếu.",
+      "pitfall": "Tăng âm lượng toàn bộ trống để giả lập cảm giác có thêm nốt.",
+      "exception": "Đuôi âm chồng lên nhau cũng có thể tạo cảm giác dày dù số cú đánh giữ nguyên."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "lm-mommy-whats-a-record",
+    "publisher": "Ableton",
+    "url": "https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html",
+    "locator": "parallel progressions",
+    "topics": "dịch song song hợp âm hợp âm song song parallel progressions dịch nguyên khối hợp âm Mommy What's a Record",
+    "author": "Ableton Learning Music",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T09:29:47.778399+00:00",
+    "checksum": "6f500acb6212be1eeea68ef5c208f16f840e94ce6f614fbd62971a0e6d3a0c78",
+    "section": "Mommy What's a Record · parallel progressions",
+    "title": "Mommy What's a Record",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "song",
+    "genres": [],
+    "note": "Trong Đô trưởng, xếp Rê – Fa – La – Đô. Chép cả cụm lên hai bán âm rồi so với cách chỉ dùng nốt trong gam.",
+    "revision": "cc74a6713685f5eefc906dad2fec3ee3d98be2b7502e10bc52e6936b8f4d4c5e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html",
+    "concepts": [
+      "dịch song song hợp âm",
+      "hợp âm song song",
+      "parallel progressions",
+      "dịch nguyên khối hợp âm",
+      "mommy what's a record"
+    ],
+    "prerequisites": [
+      "Hợp âm bảy"
+    ],
+    "related_skills": [
+      "Viết vòng hòa âm"
+    ],
+    "objective": "Dịch nguyên hình hợp âm để tạo chuyển động song song",
+    "beginner": "Chọn một hợp âm và đưa tất cả các nốt lên cùng quãng. Hình bàn tay giữ nguyên nhưng một số nốt có thể ra ngoài gam.",
+    "technical": "Dịch mọi bè cùng số bán âm giữ nguyên cấu trúc quãng. Với một gam cố định, hợp âm ở vị trí mới có thể chứa bậc đã biến đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dịch song song hợp âm bảy ngoài giọng có được không?",
+      "condition": "Trên bản sao trong Piano roll, giữ thời điểm và độ dài. Đối chiếu cụm vừa dịch với Mi – Sol – Si – Rê rồi tiếp tục dịch lên một bán âm nữa.",
+      "check": "Kiểm tra lần dịch tiếp có Fa – La giáng – Đô – Mi giáng. Nghe riêng hai nốt ngoài gam và thử trở về hợp âm ban đầu.",
+      "pitfall": "Dịch từng bè đến nốt gần nhất trong gam rồi cho rằng hình quãng vẫn giữ nguyên.",
+      "exception": "Khi có giọng hát cố định, nghe cùng lời trước khi quyết định giữ các nốt ngoài gam."
+    },
+    "evidence": "creative-option"
   }
 ]

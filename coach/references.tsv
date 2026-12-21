@@ -204,3 +204,21 @@ aud-loudness-normalization	Audacity	https://manual.audacityteam.org/man/loudness
 aud-limiter	Audacity	https://manual.audacityteam.org/man/limiter.html	Make-up target	make-up target make up target audacity limiter limiter của audacity ngưỡng limiter trần đầu ra
 aud-amplify	Audacity	https://manual.audacityteam.org/man/amplify.html	New Peak Amplitude	amplify new peak amplitude allow clipping đỉnh sau khi tăng
 aud-compressor	Audacity	https://manual.audacityteam.org/man/compressor.html	Ratio	audacity compressor compressor của audacity đồ thị nén compression curve tỉ lệ nén tỷ lệ nén
+lm-make-beats	Ableton	https://learningmusic.ableton.com/make-beats/make-beats.html	grid boxes	lưới trống bật tắt từng ô ô trên lưới drum grid Make beats
+lm-we-will-rock-you	Ableton	https://learningmusic.ableton.com/make-beats/we-will-rock-you.html	body percussion	bộ gõ cơ thể gõ bằng cơ thể body percussion dậm chân vỗ tay We Will Rock You
+lm-single-ladies	Ableton	https://learningmusic.ableton.com/make-beats/single-ladies.html	offbeat	snare giữa hai phách clap giữ nhịp snare offbeat snare lệch phách Single Ladies
+lm-notes-and-scales	Ableton	https://learningmusic.ableton.com/notes-and-scales/notes-and-scales.html	Explore pitch	nốt cao thấp nghe cao thấp phân biệt cao độ explore pitch Explore pitch
+lm-get-up-stand-up	Ableton	https://learningmusic.ableton.com/chords/get-up-stand-up.html	skank rhythm	skank rhythm đệm reggae reggae offbeat nhịp skank Get Up, Stand Up
+lm-mary-had-a-little-lamb	Ableton	https://learningmusic.ableton.com/chords/mary-had-a-little-lamb.html	passing tones	hợp âm đệm cho giai điệu đệm cho giai điệu hòa âm cho giai điệu đặt hợp âm cho melody Mary Had a Little Lamb
+lm-good-life	Ableton	https://learningmusic.ableton.com/make-basslines/good-life.html	intricate rhythm	bass ngắn trong techno bass ngắn và kick bass techno kick đều bass Good Life
+lm-sleng-teng	Ableton	https://learningmusic.ableton.com/make-basslines/sleng-teng.html	three repeated patterns	bass cuối trong dancehall bass dancehall dancehall bass biến tấu bass cuối vòng Under Mi Sleng Teng
+lm-never-tell-you	Ableton	https://learningmusic.ableton.com/make-basslines/never-tell-you.html	empty space	bass dub techno dub techno bass khoảng trống cho bass bass thưa Never Tell You
+lm-love-will-tear-us-apart	Ableton	https://learningmusic.ableton.com/make-melodies/love-will-tear-us-apart.html	stepwise	bước liền và bước nhảy liền bậc và bước nhảy bước nhảy giai điệu steps and leaps Love Will Tear Us Apart
+lm-tour-de-france	Ableton	https://learningmusic.ableton.com/make-melodies/tour-de-france.html	question and answer	câu hỏi đáp bằng nốt cuối hỏi đáp giai điệu hỏi đáp bằng nốt câu đáp giai điệu Tour de France
+lm-praxis	Ableton	https://learningmusic.ableton.com/make-melodies/praxis.html	rhythmic	nhóm nốt lệch phách nhóm ba trên lưới bốn mẫu lặp trượt phách lặp lệch phách Praxis
+lm-ride	Ableton	https://learningmusic.ableton.com/make-melodies/ride.html	minimal techno	minimal techno techno tối giản đổi màu tiếng khi lặp biến đổi âm sắc chậm Ride
+lm-song-structure	Ableton	https://learningmusic.ableton.com/song-structure/song-structure.html	arranging	từ một loop thành bài loop thành bài phát triển vòng lặp từ pattern thành bài sắp xếp các đoạn Play with song structures
+lm-bury-it	Ableton	https://learningmusic.ableton.com/song-structure/bury-it.html	synthpop	hai điệp khúc synthpop điệp khúc lặp lại điệp khúc trở lại so hai điệp khúc Bury It
+lm-award-tour	Ableton	https://learningmusic.ableton.com/song-structure/award-tour.html	hooks	verse và hook hook hip hop hook trong hip hop đoạn rap và hook Award Tour
+lm-ni-ten-ichi-ryu	Ableton	https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html	textural density	mật độ trống chia đoạn bằng mật độ bố cục drum and bass mật độ tiết tấu Ni - Ten - Ichi - Ryu
+lm-mommy-whats-a-record	Ableton	https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html	parallel progressions	dịch song song hợp âm hợp âm song song parallel progressions dịch nguyên khối hợp âm Mommy What's a Record

@@ -1,6 +1,7 @@
 """Small typed follow-ups. Resolve against current inputs, never trust cached measurements."""
 from math import isfinite
 import re
+import unicodedata
 
 from coach.intent import fold,parse
 from coach.knowledge import reference, phrases, platforms
@@ -28,12 +29,48 @@ FOLLOW={
  "latency":"MIDI bị trễ","pads":"pad MIDI","select":"chọn nốt piano roll"
 }
 
+_EXAMPLE_REQUEST = (
+    r"\b(?:(?:hay |va |roi )?(?:cho|lay|kem|neu|them|dua ra|dua|dung) "
+    r"(?:(?:minh|em|toi|mot|vai|them) )*)?vi du (?:that |cho )?(?:de hieu|don gian)"
+)
+_EXAMPLE = re.compile(_EXAMPLE_REQUEST + r"(?: (?:nhe|nha|di|voi|a|hon|thoi))*[.!? ]*$")
+_ABOUT = re.compile("^" + _EXAMPLE_REQUEST + r" (?:ve|cho|cua) +")
+
+
+def explicit_subject(text: str) -> str:
+    """Separate an optional example request from a question with its own subject."""
+    original = unicodedata.normalize("NFC", text).strip()
+    words = fold(original)
+    if about := _ABOUT.match(words):
+        # Retain note names, accents and accidentals in the new subject.
+        start = about.end()
+        if fold(original[:start]) == about.group() and original[start:].strip():
+            return original[start:]
+    match = _EXAMPLE.search(words)
+    if not match:
+        return text
+    prefix = words[:match.start()]
+    filler = set("em minh toi thay oi anh chi co the giup xin hay vui long cho lay vi du noi lai "
+                 "giai thich mot cach de hieu hon don gian chua kho lam va kem them duoc khong".split())
+    if not set(re.findall(r"\w+", prefix)) - filler:
+        return text
+    # fold() may drop notation or non-ASCII characters. Locate the suffix
+    # from the end without changing the original spelling of the question.
+    tokens = list(re.finditer(r"\S+", original))
+    count = len(words[match.start():].split())
+    if count >= len(tokens):
+        return text
+    start = tokens[-count].start()
+    if fold(original[start:]) != words[match.start():]:
+        return text
+    return original[:start].rstrip(" ,") or text
+
 
 def followup(q: Question) -> str:
     """Identify a discourse act, keeping explicit new evidence requests intact."""
     if q.context=="ear":
         return ""
-    text=fold(q.question)
+    text=fold(explicit_subject(q.question))
     if re.search(r"\d|\b(?:mono|lufs|peak|stereo|midi|vocal|file|ban [ab]|bass|kick|tempo)\b",text):
         return ""
     # An explicit application can qualify a follow-up, but a fresh request
@@ -65,6 +102,8 @@ def followup(q: Question) -> str:
 def resolve(q: Question) -> Question:
     act=followup(q)
     if not act:
+        if q.context != "ear" and (subject := explicit_subject(q.question)) != q.question:
+            return q.model_copy(update={"question":subject, "level":"new"})
         return q
     changes={"level":"new"} if act=="simplify" else {"level":"deep"} if act=="reason" else {}
     if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:

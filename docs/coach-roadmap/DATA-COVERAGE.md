@@ -45,7 +45,7 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau khi thêm Audacity
+## Phân bổ theo mục tiêu chính sau đợt bài nhịp và bố cục
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
@@ -53,18 +53,18 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | --- | ---: | ---: | ---: |
 | FL Studio và MIDI | 38 | 80 | 42 |
 | Nhạc lý và hòa âm | 51 | 70 | 19 |
-| Nhịp, groove và pocket | 22 | 60 | 38 |
-| Giai điệu và sáng tác | 11 | 45 | 34 |
-| Bố cục | 13 | 40 | 27 |
+| Nhịp, groove và pocket | 27 | 60 | 33 |
+| Giai điệu và sáng tác | 15 | 45 | 30 |
+| Bố cục | 17 | 40 | 23 |
 | Thiết kế âm thanh | 35 | 35 | 0 |
 | Mixing | 21 | 55 | 34 |
 | Mastering | 8 | 25 | 17 |
 | Sản xuất giọng hát | 10 | 35 | 25 |
-| Luyện tai | 7 | 20 | 13 |
-| Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 223 | 500 | 277 |
+| Luyện tai | 8 | 20 | 12 |
+| Sản xuất theo thể loại | 11 | 35 | 24 |
+| Tổng | 241 | 500 | 259 |
 
-231 bài có bài tập gồm 223 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+249 bài có bài tập gồm 241 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -159,3 +159,26 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Ratio](https://manual.audacityteam.org/man/compressor.html) · Dự đoán mức ra trên đoạn ổn định bằng đồ thị compressor.
 
 Đối chiếu 12 vị trí bằng audacityManual/collection.json. Phân bổ 3 bài thu giọng, 4 bài mixing, 2 bài bố cục và 3 bài mastering. Chỉ lưu siêu dữ liệu nguồn và bài tự biên soạn. Không cấp quyền nhúng cho 12 bài này. 231 bài có đủ trường trên 224 URL của 15 tên nhà xuất bản, 59 bài thực hành có quyền nhúng. Chưa xác minh độc lập toàn bộ nhà xuất bản hay thao tác trong Audacity.
+
+### Nhịp và bố cục · Ableton Learning Music
+
+- [Make beats](https://learningmusic.ableton.com/make-beats/make-beats.html) · Đọc lưới trống từ trái sang phải.
+- [We Will Rock You](https://learningmusic.ableton.com/make-beats/we-will-rock-you.html) · Tách vai trò âm trầm và tiếng sắc bằng tay chân.
+- [Single Ladies](https://learningmusic.ableton.com/make-beats/single-ladies.html) · Nghe tiếng snare rơi giữa hai phách.
+- [Explore pitch](https://learningmusic.ableton.com/notes-and-scales/notes-and-scales.html) · Phân biệt hướng thay đổi cao độ với âm lượng.
+- [Get Up, Stand Up](https://learningmusic.ableton.com/chords/get-up-stand-up.html) · Đặt hợp âm ngắn vào khoảng giữa hai phách trong reggae.
+- [Mary Had a Little Lamb](https://learningmusic.ableton.com/chords/mary-had-a-little-lamb.html) · Chọn hợp âm nâng đỡ những nốt quan trọng của câu hát.
+- [Good Life](https://learningmusic.ableton.com/make-basslines/good-life.html) · Làm nổi tiết tấu bass trên nền kick đều.
+- [Under Mi Sleng Teng](https://learningmusic.ableton.com/make-basslines/sleng-teng.html) · Tạo dấu hiệu quay vòng bằng bè bass trong dancehall.
+- [Never Tell You](https://learningmusic.ableton.com/make-basslines/never-tell-you.html) · Tạo cảm giác không gian bằng khoảng nghỉ của bass dub techno.
+- [Love Will Tear Us Apart](https://learningmusic.ableton.com/make-melodies/love-will-tear-us-apart.html) · Tạo điểm nổi bằng một bước nhảy trong câu đi liền bậc.
+- [Tour de France](https://learningmusic.ableton.com/make-melodies/tour-de-france.html) · Viết hai câu hỏi đáp bằng cách đổi nốt kết.
+- [Praxis](https://learningmusic.ableton.com/make-melodies/praxis.html) · Nghe một nhóm nốt đổi vị trí so với phách khi lặp liên tục.
+- [Ride](https://learningmusic.ableton.com/make-melodies/ride.html) · Tạo diễn biến chậm trong minimal techno bằng âm sắc.
+- [Play with song structures](https://learningmusic.ableton.com/song-structure/song-structure.html) · Phát triển vòng lặp ngắn thành nhiều đoạn có chức năng riêng.
+- [Bury It](https://learningmusic.ableton.com/song-structure/bury-it.html) · Tìm dấu hiệu nhận biết sự trở lại của điệp khúc trong synthpop.
+- [Award Tour](https://learningmusic.ableton.com/song-structure/award-tour.html) · Đánh dấu chỗ chuyển từ verse sang hook trong hip hop.
+- [Ni - Ten - Ichi - Ryu](https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html) · Nhận biết đoạn nhạc bằng thay đổi mật độ trống.
+- [Mommy What's a Record](https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html) · Dịch nguyên hình hợp âm để tạo chuyển động song song.
+
+18 bài gốc, đối chiếu 18 vị trí ở arrangeSources/collection.json. Số URL khác nhau tăng 16. Bài bố trí lớp từ một vòng lặp khác bài đổi thứ tự AAB và ABA. Bài đối chiếu hai lần điệp khúc trở lại khác bài xác định điểm chuyển giữa hai phần kề nhau. Hai cặp này dùng chung trang tham khảo. Không sao chép tác phẩm, lưu audio, giai điệu gốc hoặc cấp thêm quyền huấn luyện, nhúng.

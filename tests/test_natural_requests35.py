@@ -49,3 +49,35 @@ def test_pronoun_and_chord_can_coexist() -> None:
     assert chord_topics("Em C G D") != target
     assert chord_topics("Em B A B") != target
     assert chord_topics("Em D C D") == {"The i–VII–VI–VII Progression"}
+
+
+def test_explicit_requests_for_a_simple_example_keep_the_requested_lesson(tmp_path: Path) -> None:
+    pytest.importorskip("fastapi")
+    from api.coaching import Question, coach
+
+    errors = []
+    for file in sorted(Path(__file__).parent.glob("teaching_*35.tsv")):
+        with file.open(encoding="utf8") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                text = row["goal"] + " Cho em một ví dụ dễ hiểu."
+                answer = coach(Question(question=text, previous="ref-aud-compressor"), root=tmp_path)
+                if not answer.sources or answer.sources[0].id.split(":")[0] != row["source"]:
+                    errors.append((text, row["source"], answer.topic))
+    assert not errors, (len(errors), errors)
+
+
+@pytest.mark.parametrize("request_text", [
+    "Cho em một ví dụ dễ hiểu về nhịp skank",
+    "Ví dụ đơn giản về skank rhythm",
+    "Vi du de hieu ve dem reggae",
+    "Nhịp skank, kèm ví dụ đơn giản nhé.",
+])
+def test_example_request_preserves_subject_and_real_followup(tmp_path: Path, request_text: str) -> None:
+    pytest.importorskip("fastapi")
+    from api.coaching import Question, coach
+
+    question = Question(question=request_text, previous="ref-aud-compressor", level="deep")
+    first = coach(question, root=tmp_path)
+    assert first.sources and first.sources[0].id.startswith("lm-get-up-stand-up:")
+    again = coach(Question(question="Cho em một ví dụ dễ hiểu.", previous=first.topic), root=tmp_path)
+    assert first.sources == again.sources and first.explanation == again.explanation
