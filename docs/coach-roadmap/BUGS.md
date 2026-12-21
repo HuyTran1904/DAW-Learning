@@ -71,3 +71,5 @@ fabRed thiếu 32 bài, fabHostRed 13 ca sai phạm vi hoặc nhận nhầm plug
 heardRed · 8/40 câu phát triển trả sai hoặc không có nguồn. Bổ sung quan hệ về độ trễ, độ lệch lưới, lọc, đường gửi, lời, quạt đàn, cửa sổ phổ và dấu nối. hearNeg phát hiện nhầm khi đánh lại hợp âm. hearPython 1461 qua và 1 lỗi hiểu “loi hat R&B” thành hi-hat. Phân biệt cụm từ chỉ giọng với hi-hat đứng riêng trong cùng câu. hearVerified 58 qua.
 
 mixAudioRed · thiếu API và có sai khác 1,13 × 10⁻¹⁷ trước khi đáp ứng xung bắt đầu. Đặt đoạn trước xung bằng 0 để giữ phần khô, kiểm thử lại với so sánh từng mẫu. Ảnh mixOllama cho thấy lời nhắc đếm từ đặt cạnh âm mẫu không có lời. Chuyển kiểm tra trên giọng thật vào Bài tập và lịch ôn. mixSorted 10/10, mixFinalEdge 6/6 sau sửa.
+
+micRed · thiếu ba nguồn micro và chưa tách nhóm xuất bản theo mục tiêu. micGreen 2/2 qua. ebuCheck · sáu URL trả 403, không nhập dữ liệu. micDeniedRed tái hiện collector tiếp tục gửi yêu cầu đến cùng máy chủ trong lượt bị từ chối. Bổ sung tạm dừng host trả 401 hoặc 403, vẫn thu thập ở host khác. micDeniedGreen 26/26 qua. Không thay quyền hoặc dùng cách khác để lấy trang bị từ chối.

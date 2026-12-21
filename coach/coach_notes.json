@@ -10519,5 +10519,187 @@
     },
     "evidence": "technical",
     "product": "Pro-MB"
+  },
+  {
+    "url": "https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals",
+    "id": "mic-pop",
+    "locator": "pop filter",
+    "publisher": "Shure",
+    "topics": "pop filter màng lọc âm bật tiếng bụp phụ âm bật hơi âm bật p màng chắn hơi thu giọng microphone",
+    "author": "Shure",
+    "version": null,
+    "published": "2015-02-06",
+    "retrieved_at": "2026-12-21T10:35:14.683335+00:00",
+    "checksum": "151a3f3352e3bacf0da4bc51efb372550645ae937b4bcc527184b3b4a9fb03a3",
+    "section": "How to Record and Mix Vocals · pop filter",
+    "title": "How to Record and Mix Vocals",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Ghi một câu ngắn có P và B, rồi đặt màng chắn hơi trước micro và thu lại. Giữ nguyên vị trí miệng và mức thu.",
+    "revision": "99ba77f2753448266f046fa00ef99c2712d5f99344aada0c23df5545e8045e66",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals",
+    "concepts": [
+      "pop filter",
+      "màng lọc âm bật",
+      "tiếng bụp",
+      "phụ âm bật hơi",
+      "âm bật p",
+      "màng chắn hơi"
+    ],
+    "prerequisites": [
+      "Thu âm giọng"
+    ],
+    "related_skills": [
+      "Phân biệt tiếng xì và tiếng bụp"
+    ],
+    "objective": "Giảm tiếng bụp khi thu phụ âm bật hơi",
+    "beginner": "Khi đọc chữ P, luồng hơi có thể đập thẳng vào micro. Thử chắn luồng hơi trước khi chỉnh EQ.",
+    "technical": "Màng chắn đặt giữa miệng và micro giúp giảm tác động của luồng khí ở phụ âm bật. Phân biệt tiếng bụp ở đầu chữ với tiếng xì kéo dài.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dùng pop filter khi thu giọng để giảm tiếng bụp ở chữ P và B thế nào?",
+      "condition": "Đọc “ba bông hoa” hai lần ở cùng mức giọng. Nếu có màng chắn, dùng ở lượt sau. Nếu thiếu, thử đổi nhẹ hướng luồng hơi và ghi rõ điều đã thay đổi.",
+      "check": "Nghe riêng đầu chữ B và nguyên âm ngay sau đó. Quan sát xem xung trầm có giảm trong khi nguyên âm vẫn rõ.",
+      "pitfall": "Tăng khoảng cách đồng thời với thêm màng chắn, khiến khó biết nguyên nhân.",
+      "exception": "Hai lần đọc có thể khác lực. Tiếng bụp cũng có thể do chạm chân micro. Lặp lại với chân micro đứng yên."
+    },
+    "evidence": "technical"
+  },
+  {
+    "url": "https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording",
+    "id": "mic-proximity",
+    "locator": "proximity effect",
+    "publisher": "Shure",
+    "topics": "hiệu ứng gần hiệu ứng cận âm proximity effect hát sát micro hát sát mic thu sát mic thu sát micro micro cardioid thu giọng microphone",
+    "author": "Shure",
+    "version": null,
+    "published": "2013-02-04",
+    "retrieved_at": "2026-12-21T10:35:17.320030+00:00",
+    "checksum": "f1b05a803d1596b1fde5accfccf02dcc4a8438dac80d21acb1f5ac449cec305f",
+    "section": "Microphone Choice and Placement Secrets for Recording · proximity effect",
+    "title": "Microphone Choice and Placement Secrets for Recording",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Chọn một nguyên âm dễ giữ. Thu ở hai khoảng cách trên cùng trục micro, không đổi EQ. Cân mức khi nghe lại.",
+    "revision": "f46aec2866c2cebb26abf3c5e4b162a04ef2dc0be12eba25514a15ccc99357c2",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording",
+    "concepts": [
+      "hiệu ứng gần",
+      "hiệu ứng cận âm",
+      "proximity effect",
+      "hát sát micro",
+      "hát sát mic",
+      "thu sát mic",
+      "thu sát micro",
+      "micro cardioid"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng phổ giọng"
+    ],
+    "objective": "Phân biệt hiệu ứng gần với việc hát to hơn",
+    "beginner": "Ở một số micro định hướng, đến gần có thể làm tiếng trầm nổi lên. Trước khi so màu giọng, hãy đưa hai bản về mức nghe gần nhau.",
+    "technical": "Với micro cardioid, thu sát có thể tăng phần thấp tương đối so với phần giữa. Đổi khoảng cách còn làm thay đổi tỷ lệ âm trực tiếp và âm phòng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hiệu ứng gần của micro cardioid làm giọng nhiều trầm hơn ra sao?",
+      "condition": "Đánh dấu hai vị trí cách lưới micro khoảng 10 và 25 cm. Ngân cùng cao độ, cùng lực. Ghi kiểu thu của micro nếu biết.",
+      "check": "Nghe xen kẽ hai bản sau khi cân mức. So phần trầm với phần giữa trên phổ của đoạn nguyên âm ổn định. Đổi thứ tự thu và kiểm tra lại.",
+      "pitfall": "Coi bản gần to hơn là bằng chứng chắc chắn có nhiều trầm hơn.",
+      "exception": "Có thể không rõ trên micro đa hướng hoặc khi thiết bị tự xử lý. Không suy ra kiểu micro từ một bản thu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "url": "https://www.shure.com/en-US/insights/three-reasons-why-mic-placement-matters",
+    "id": "mic-angle",
+    "locator": "angle of maximum rejection",
+    "publisher": "Shure",
+    "topics": "góc triệt góc ít nhạy hướng ít nhạy lọt tiếng nhạc cụ lọt tiếng vào mic angle of maximum rejection thu giọng microphone",
+    "author": "Shure",
+    "version": null,
+    "published": "2014-09-24",
+    "retrieved_at": "2026-12-21T10:35:18.789736+00:00",
+    "checksum": "01b1831ee963d9b946064960975213e087ad8748a74f7566fdbc268dd2826e32",
+    "section": "Three Reasons Why Mic Placement Matters · angle of maximum rejection",
+    "title": "Three Reasons Why Mic Placement Matters",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Xem sơ đồ hướng thu của micro. Giữ người hát trước mặt thu, bố trí nguồn gây lọt gần hướng ít nhạy rồi thu lại.",
+    "revision": "fc4dfe7ba4171375ed72b24371b0eba4e10173b70396f61d50ec603f68edf57b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.shure.com/en-US/insights/three-reasons-why-mic-placement-matters",
+    "concepts": [
+      "góc triệt",
+      "góc ít nhạy",
+      "hướng ít nhạy",
+      "lọt tiếng nhạc cụ",
+      "lọt tiếng vào mic",
+      "angle of maximum rejection"
+    ],
+    "prerequisites": [
+      "Định hướng micro"
+    ],
+    "related_skills": [
+      "Tách giọng khỏi nhạc nền"
+    ],
+    "objective": "Giảm âm lọt bằng hướng ít nhạy của micro",
+    "beginner": "Micro định hướng nghe một số hướng yếu hơn hướng khác. Hãy thử để tiếng không mong muốn đi vào hướng ít nhạy.",
+    "technical": "Góc suy giảm mạnh phụ thuộc sơ đồ cực của micro và có thể thay đổi theo tần số. Hướng đó không luôn ở ngay phía sau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Xoay micro định hướng theo góc triệt để bớt lọt tiếng nhạc cụ khi thu hát?",
+      "condition": "Đặt điện thoại phát một nhịp nhỏ thay cho nhạc cụ. Ghi cả một khoảng im giọng và một câu hát. Đổi vị trí điện thoại trên cùng bán kính, giữ nguyên mức phát.",
+      "check": "So mức nhịp trong hai khoảng im giọng rồi nghe độ rõ của cùng câu hát. Kiểm tra lại sau khi đổi thứ tự hai vị trí.",
+      "pitfall": "Quay mặt thu ra khỏi người hát để né tiếng khác.",
+      "exception": "Phản xạ phòng có thể đưa âm lọt vào từ nhiều hướng. Nếu chưa biết sơ đồ cực, chỉ ghi kết quả của hai vị trí đã thử."
+    },
+    "evidence": "technical"
   }
 ]

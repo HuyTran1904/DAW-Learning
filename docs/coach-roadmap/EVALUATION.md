@@ -193,3 +193,5 @@ fabVerify · 8bc23a033a96. Dev 150/150. Held 127/150 Hit@1 (84,67%), 138/150 Hit
 hearEval · 40 câu mở là hồi quy riêng. Bộ dev 150/150 và held 127/150, 138/150, 0,8811, 126 nguồn chính, 146 định danh hợp lệ. Hội thoại 50/50, ngoài phạm vi 30, hỏi rõ 30, fresh 58/60 và 60/60. Kết quả trước sửa cụm lời hát không dấu. Chưa đạt P3.
 
 mixEval · dev 150/150, held 127/150 Hit@1, 138/150 Hit@3 và 0,8811 MRR@5. Nguồn đầu 126 đúng, 20 khác và 4 thiếu. 146 định danh có trong kho. Đánh giá hỗ trợ từng luận điểm và chất lượng giảng dạy chưa thực hiện. Fresh 58/60 và 60/60, MRR@5 0,9833. Hội thoại 50/50, ngoài phạm vi 30/30, hỏi rõ 30/30. Validation, test, holdout, blind đạt 60/60 mỗi tập. Sáu ví dụ âm thanh chỉ bổ sung phương tiện luyện tập cho bài đã có.
+
+micEval · e91c71ec757d. Dev 150/150. Held Hit@1 127/150, Hit@3 138/150, MRR@5 0,8811. 126 nguồn đầu chính xác, 20 nguồn khác, 4 không có. 146 định danh hợp lệ. Chưa chứng minh nội dung giảng dạy chính xác. 50/50 hội thoại, fresh 58/60 và 60/60, MRR@5 0,9833. Bốn bộ cũ trả mã 0. Các câu thử mới không được cộng vào bộ nghiệm thu.

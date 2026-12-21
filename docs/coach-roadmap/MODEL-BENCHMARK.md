@@ -84,3 +84,5 @@ rhythmMini · 4d0b5521f4cd, 59 bài có quyền nhúng. Chạy MiniLM đa ngôn 
 fabMini · 8bc23a033a96. MiniLM đa ngôn ngữ trên CPU. 59 bài được nhúng, 20 câu mỗi bộ. Hit@1 dev/held lần lượt FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17 và serving 20/19. P95 sau khởi động bộ held 51,63 ms, đỉnh 536,3 MiB trong lúc chạy hồi quy song song. Bộ nhỏ không chứng minh chất lượng toàn kho. Giữ cấu hình mặc định. fabOllama · Edge với qwen2.5:0.5b, 6/6 có model và đúng liên kết, chưa chấm mức độ dễ hiểu.
 
 mixFinalEdge · PC Edge 1366×768 với qwen2.5:0.5b. 6/6 lượt đầu đúng mô hình và ID nguồn. Khi chọn Nghe ví dụ A/B, âm thanh do DSP cục bộ tạo, không gọi Ollama. Đã thử cả A và B, dừng và đổi bài, không có lỗi console, tràn ngang hoặc yêu cầu HTTP ra ngoài. Không đo khả năng học hay độ dễ nghe trên thiết bị thật.
+
+micMini · e91c71ec757d, tập 20 câu held giới hạn. MiniLM trên CPU, Hit@1 lần lượt FTS 18, dense 8, hybrid 19, rerank 17 và serving 19. P95 sau khởi động 35,96 ms, đỉnh bộ nhớ tiến trình 551,48 MiB khi chạy song song. micEdge 6/6 đúng nguồn, dùng qwen2.5:0.5b, hiển thị bài thực hành, không kết luận về bản thu khi thiếu tệp.

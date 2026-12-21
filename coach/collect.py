@@ -23,7 +23,7 @@ AGENT="DAWLearningReferenceCheck/3.0"
 HOSTS={"doc.sccode.org","csound.com","newt.phys.unsw.edu.au",
        "developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
        "www.ableton.com","www.allaboutjazz.com","splice.com","blog.soundtrap.com",
-       "izotope.com","www.izotope.com","www.itu.int","www.fabfilter.com",
+       "izotope.com","www.izotope.com","www.itu.int","www.fabfilter.com","www.shure.com",
        "learningmusic.ableton.com","www.image-line.com","www.w3.org","manual.audacityteam.org"}
 MAX_BYTES=3_000_000
 
@@ -153,7 +153,7 @@ def collect(root: Path=ROOT, resume: bool=False, *, candidates: list[dict] | Non
                 state["failures"]=prev.get("failures",0)+1
                 state["retry_at"]=time.time()+2**min(10,state["failures"])
                 blocked.add(site)
-            if site not in rules or str(exc).startswith("rate limit"):
+            if site not in rules or str(exc).startswith("rate limit") or str(exc) in {"HTTP 401", "HTTP 403"}:
                 blocked.add(site)
         if prev and prev.get("checksum")!=state.get("checksum"):
             state["history"]=[*prev.get("history",[]),{k:v for k,v in prev.items() if k!="history"}]

@@ -43,3 +43,19 @@ def test_audit_and_roadmap_measure_the_same_eligible_pool() -> None:
     from coach.review import audit
     rows=knowledge.catalog()
     assert coverage(rows)["eligible"]==audit(rows)["teaching_fields"]
+
+
+def test_publisher_evidence_counts_curriculum_separately_and_excludes_unknown_hosts() -> None:
+    rows = knowledge.catalog()
+    pubs = coverage(rows)["publishers"]
+    assert not pubs["unverified"]
+    assert sum(pubs["curriculum"].values()) == coverage(rows)["counted"]
+    assert sum(pubs["supplementary"].values()) == len(coverage(rows)["other"])
+    assert "NumPy" in pubs["supplementary"] and "NumPy" not in pubs["curriculum"]
+    assert pubs["curriculum"]["Ableton"] > 1
+    one = next(r for r in rows if r["id"] == "mt-meter")
+    for changed in (dict(one, url="https://unverified.example.org/"),
+                    dict(one, publisher="Another publisher")):
+        report = coverage([changed])["publishers"]
+        assert not report["curriculum"] and len(report["unverified"]) == 1
+    assert coverage([])["publishers"]["curriculum"] == {}

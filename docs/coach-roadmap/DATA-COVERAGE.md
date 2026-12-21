@@ -45,7 +45,7 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau đợt FabFilter
+## Phân bổ theo mục tiêu chính sau đợt Shure
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
@@ -59,12 +59,12 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Thiết kế âm thanh | 35 | 35 | 0 |
 | Mixing | 38 | 55 | 17 |
 | Mastering | 17 | 25 | 8 |
-| Sản xuất giọng hát | 14 | 35 | 21 |
+| Sản xuất giọng hát | 17 | 35 | 18 |
 | Luyện tai | 10 | 20 | 10 |
 | Sản xuất theo thể loại | 11 | 35 | 24 |
-| Tổng | 273 | 500 | 227 |
+| Tổng | 276 | 500 | 224 |
 
-281 bài có bài tập gồm 273 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+284 bài có bài tập gồm 276 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -219,3 +219,33 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Pro-MB · Basic band controls](https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols) · Đọc thời gian vào nén của một band đa dải.
 - [Pro-MB · Expert band controls](https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols) · Điều khiển một vùng bằng năng lượng ở vùng khác.
 - [Pro-MB · Processing mode](https://www.fabfilter.com/help/pro-mb/using/processingmode) · So tác động của điểm chia khi chưa có nén.
+
+### Shure và danh sách nhà xuất bản
+
+Ba bài thu giọng được đối chiếu với từng mục của tài liệu Shure. Lưu thời gian, checksum và vị trí trong micCheck/collection.json. Không tải âm thanh. Các trang EBU trong ebuCheck bị từ chối HTTP 403 và không được nhập.
+
+- [Giảm tiếng bụp khi thu phụ âm bật hơi](https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals) · pop filter.
+- [Phân biệt hiệu ứng gần với việc hát to hơn](https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording) · proximity effect.
+- [Giảm âm lọt bằng hướng ít nhạy của micro](https://www.shure.com/en-US/insights/three-reasons-why-mic-placement-matters) · angle of maximum rejection.
+
+Đối chiếu ở cấp nhóm xuất bản hoặc nhóm duy trì tài liệu. Gộp tên miền của cùng một đơn vị. SciPy và NumPy chỉ có bài bổ trợ. Với kho hiện tại, 15 nhóm có ít nhất một bài trong phân bổ mục tiêu. Đây là bằng chứng về đơn vị biên soạn, chưa xác nhận độc lập tài chính hoặc quyền sở hữu cuối cùng. Phần lớn bài vẫn tập trung ở Image-Line, Puget Sound và Ableton.
+
+| Đơn vị và căn cứ | Bài chính | Bổ trợ | Phạm vi |
+|---|---:|---:|---|
+| [Image-Line](https://www.image-line.com/company-profile) | 96 | 0 | Image Line Software NV phát triển FL Studio. |
+| [Ableton](https://www.ableton.com/about/) | 43 | 0 | Gộp kho Learning Music và tài liệu Live. |
+| [University of Puget Sound](https://musictheory.pugetsound.edu/) | 66 | 0 | Giáo trình của Robert Hutchinson. |
+| [FabFilter](https://www.fabfilter.com/about) | 32 | 0 | Gộp cả sáu bộ hướng dẫn plugin. |
+| [Audacity](https://www.audacityteam.org/faq/) | 14 | 0 | Dự án Audacity và cộng đồng biên soạn. |
+| [Mozilla MDN](https://developer.mozilla.org/en-US/about) | 7 | 2 | MDN do Mozilla và cộng đồng phát triển. |
+| [iZotope](https://www.izotope.com/pages/about-us) | 5 | 0 | Một nhóm bài chuyên môn về xử lý âm thanh, gộp mọi tác giả. |
+| [ITU-R](https://www.itu.int/pub/R-REC) | 1 | 0 | Khuyến nghị của bộ phận vô tuyến ITU. |
+| [Splice](https://splice.com/terms) | 1 | 0 | Distributed Creation Inc. vận hành trang Splice. |
+| [Soundtrap](https://www.soundtrap.com/about) | 1 | 0 | Nền tảng Soundtrap và blog học sản xuất. |
+| [UNSW Sydney](https://www.unsw.edu.au/newsroom/news/2020/03/musical-physicist-seeks-new-knowledge) | 2 | 0 | Nghiên cứu âm học của Joe Wolfe tại UNSW. |
+| [SuperCollider](https://github.com/supercollider/supercollider) | 2 | 0 | Dự án SuperCollider, bao gồm tài liệu trợ giúp. |
+| [Csound](https://csound.com/manual/intro/history-of-the-manual/) | 1 | 0 | Nhóm duy trì tài liệu tham khảo Csound. |
+| [librosa](https://librosa.org/blog/posts/1.0/) | 2 | 1 | Nhóm librosa, bài công bố của Brian McFee. |
+| [SciPy](https://docs.scipy.org/doc/scipy/dev/governance.html) | 0 | 3 | Dự án SciPy có cơ chế quản trị công khai. |
+| [NumPy](https://numpy.org/doc/stable/dev/governance/governance.html) | 0 | 2 | Dự án NumPy có hội đồng điều phối riêng. |
+| [Shure](https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals) | 3 | 0 | Bài về thu giọng trong mục Insights của Shure. |

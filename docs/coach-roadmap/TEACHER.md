@@ -110,3 +110,7 @@ Trong Studio → Phân tích, hỏi Coach một trong sáu câu dưới đây. C
 - [Post EQ của Pro-R 2 thay đổi màu tiếng vang như thế nào?](https://www.fabfilter.com/help/pro-r/using/postEQ)
 
 Tín hiệu tổng hợp dùng để so từng thay đổi. Tác động trên giọng hát thật hoặc phần mềm cụ thể cần được kiểm tra riêng. Khi muốn đo bản thu, chọn tệp và nêu phép đo mới. Nút nghe ví dụ không đính kèm âm thanh của bạn, không gọi mô hình và không tự chấm kỹ năng.
+
+### Thu âm tại nhà
+
+Thử hỏi “Vì sao hát sát micro thì giọng dày hơn?” hoặc “Dùng pop filter để làm gì?”. Khi thu hai lần, giữ nguyên thiết bị, cao độ và mức giọng. Chỉ đổi một biến. Nếu so khoảng cách, hãy cân mức phát trước khi so màu giọng. Xem [hướng dẫn đặt micro của Shure](https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording). Không thể xác định hướng thu hoặc loại thiết bị chỉ từ cảm giác dày hơn ở một lần nghe.

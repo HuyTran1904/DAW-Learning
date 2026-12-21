@@ -254,3 +254,6 @@ ff-r-ir	FabFilter	https://www.fabfilter.com/help/pro-r/using/irimport	impulse re
 ff-mb-time	FabFilter	https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols	Attack	attack phần trăm tốc độ nén thời gian attack Pro-MB · Basic band controls
 ff-mb-free	FabFilter	https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols	Band/Free	free band free kích hoạt dải khác dải dò tách vùng dò Pro-MB · Expert band controls
 ff-mb-phase	FabFilter	https://www.fabfilter.com/help/pro-mb/using/processingmode	Dynamic Phase	dynamic phase minimum phase pha động pha tối thiểu Pro-MB · Processing mode
+mic-pop	Shure	https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals	pop filter	pop filter màng lọc âm bật tiếng bụp phụ âm bật hơi âm bật p màng chắn hơi thu giọng microphone
+mic-proximity	Shure	https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording	proximity effect	hiệu ứng gần hiệu ứng cận âm proximity effect hát sát micro hát sát mic thu sát mic thu sát micro micro cardioid thu giọng microphone
+mic-angle	Shure	https://www.shure.com/en-US/insights/three-reasons-why-mic-placement-matters	angle of maximum rejection	góc triệt góc ít nhạy hướng ít nhạy lọt tiếng nhạc cụ lọt tiếng vào mic angle of maximum rejection thu giọng microphone
