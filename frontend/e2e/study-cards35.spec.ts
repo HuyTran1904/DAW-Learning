@@ -65,3 +65,30 @@ test(
     expect(faults).toEqual([]);
   },
 );
+
+test(
+  "PC each step appears once and a single chapter identifies its teaching evidence",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const ask = coach.getByRole("textbox", { name: "Câu hỏi cho Coach" });
+    await ask.fill("Muốn bass hồi lại chậm hơn sau kick thì chỉnh gì trong FL?");
+    await ask.press("Enter");
+    const article = coach.locator("article");
+    await article.getByText("Bài tập và lịch ôn", { exact: true }).click();
+    const action = "Dùng kick điều khiển ngược mức bass qua Peak Controller rồi tăng Decay.";
+    await expect(article.getByText(action, { exact: true })).toHaveCount(1);
+    expect((await article.innerText()).split(action)).toHaveLength(2);
+    await expect(article).toContainText("Decay quyết định thời gian trở về Base");
+    await expect(article.getByText("Thử lại trên một đoạn khác.", { exact: false })).toBeVisible();
+    await expect(article.getByText("Giải thích và cách kiểm tra", { exact: true })).toBeVisible();
+    await expect(article.getByRole("button", { name: "Hẹn ôn ngày mai" })).toBeEnabled();
+    await article.screenshot({ path: info.outputPath("source-review.png") });
+    await ask.fill("Muốn biết bài mình có vấn đề gì");
+    await ask.press("Enter");
+    await expect(article).toBeVisible();
+    await expect(article.getByText("Giải thích và cách kiểm tra", { exact: true })).toHaveCount(0);
+  },
+);

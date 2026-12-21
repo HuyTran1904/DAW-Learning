@@ -128,3 +128,5 @@ Gõ “Em muốn ghi trong FL”. Coach cho chọn nốt, micro hoặc chuyển 
 Từ Studio mở AI Coach, chọn **Tìm bài học**. Chọn nhóm ở cột trái hoặc gõ một vài từ trong tên bài, câu hỏi, mục tài liệu hoặc tên đơn vị xuất bản. Có thể bỏ dấu khi gõ. Chẳng hạn, thử `lay lai cau dan`. Khi chỉ còn một bài, Enter mở bài. Nếu có nhiều bài, dùng ↓ để tới kết quả đầu, Tab để đi tiếp. Esc đóng cửa sổ và giữ câu trả lời cũ. Nút Xóa bộ lọc hiện khi hết kết quả.
 
 Chọn bài mở hướng dẫn kèm nguồn trong chế độ kiến thức. Không gửi tệp WAV. Mở **Bài tập và lịch ôn** để thực hành, đối chiếu với **Nguồn và giới hạn**. Khi sửa câu hỏi, Coach nhận câu mới và có thể dùng ngữ cảnh của lượt trước. Chọn **Cuộc trò chuyện mới** nếu muốn bỏ ngữ cảnh. Việc xem bài không chứng nhận thành thạo.
+
+Trong **Nguồn và giới hạn**, nhãn **Giải thích và cách kiểm tra** chỉ ra hai phần có liên kết tới mục tài liệu bên dưới. Đây là diễn giải và bài thực hành do dự án viết. Bấm liên kết và tìm tên mục để đối chiếu. Luôn thử trên bản sao trước khi thay đổi dự án chính.

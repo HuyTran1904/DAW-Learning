@@ -27,6 +27,9 @@ def test_study_list_and_first_citation_agree_even_for_shared_pages(tmp_path: Pat
         answer = coach(Question(question="ôn kiến thức", previous=card.topic), root=tmp_path)
         assert answer.sources[0].id == row["id"] + ":" + row["section"]
         assert answer.practice and answer.topic == card.topic
+        linked = {(c.kind, c.text) for c in answer.claims if c.evidence == [answer.sources[0].id]}
+        assert answer.explanation and ("explanation", answer.explanation) in linked
+        assert answer.verify and ("verification", answer.verify) in linked
 
 
 def test_stale_selection_cannot_replay_a_withdrawn_source(tmp_path: Path) -> None:

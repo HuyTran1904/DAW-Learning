@@ -205,3 +205,5 @@ shelfNav · Chỉ mục eaff177cd966. 309/309 bài qua kiểm tra chọn từ m�
 routeFinalEval · Dev 150/150. Bộ khóa riêng Hit@1 127/150 (84,67%), Hit@3 138/150 (92%) và MRR@5 0,8811. Hit@1 và MRR vẫn FAIL. Định danh đúng 145/145 trong các câu có nguồn, khớp nguồn chính 126/150, nguồn khác 19, thiếu 5. Không xem nội dung hay nhãn của bộ khóa. Ngoài phạm vi 30/30, hỏi lại 30/30, 50/50 hội thoại, fresh 58/60 và 60/60, MRR 0,9833. Validation, test, holdout và blind trả mã 0.
 
 Phép đo riêng tools.study_navigation35 trên cùng chỉ mục eaff177cd966. Trước 198/309 câu mẫu trả đúng mục ở đầu, sau chuẩn hóa 304/309 và sau xử lý ngữ cảnh 309/309 khớp đầu cả truy xuất và câu trả lời. Chọn trực tiếp vẫn 309/309. Đây là tìm lại câu tự biên soạn trong chính giáo trình, có dùng nội dung câu hỏi trong phép khớp. Không suy rộng ra câu ngoài kho, đánh giá bằng tai hoặc năng lực giảng dạy.
+
+proofNav · 309/309 bài mở qua mục lục có liên kết đúng ID cho cả giải thích và kiểm tra. Không đánh giá mức hỗ trợ về mặt ngữ nghĩa của tài liệu gốc. proofEval vẫn FAIL ở Hit@1 127/150 và MRR 0,8811, Hit@3 138/150. Bốn bộ cũ qua. Không mở câu hỏi hoặc câu trả lời của bộ khóa.

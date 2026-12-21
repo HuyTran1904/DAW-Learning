@@ -12,6 +12,7 @@ def measure(root: Path) -> dict[str, int | str]:
     version = kb.build(root)
     cards = study_cards(root)
     direct = first = in_five = primary = 0
+    explained = checked = 0
     for card in cards:
         source = kb.recall(card.topic, root)[1]
         if len(source) != 1 or source[0]["section"] != card.section:
@@ -19,6 +20,9 @@ def measure(root: Path) -> dict[str, int | str]:
         expected = source[0]["id"] + ":" + card.section
         selected = coach(Question(question="ôn kiến thức", previous=card.topic), root=root)
         direct += bool(selected.sources and selected.sources[0].id == expected and selected.practice)
+        links = {(c.kind, c.text) for c in selected.claims if c.evidence == [expected]}
+        explained += ("explanation", selected.explanation) in links
+        checked += ("verification", selected.verify) in links
         generation, rows = kb.search(card.prompt, root)
         matches = [r["id"] + ":" + r["section"] == expected for r in rows[:5]]
         first += bool(matches and matches[0])
@@ -28,7 +32,8 @@ def measure(root: Path) -> dict[str, int | str]:
         if generation != version or kb.active(root) != version:
             raise ValueError("index changed during navigation check")
     return dict(version=version, cards=len(cards), selected=direct, prompt_first=first,
-                prompt_top5=in_five, prompt_primary=primary)
+                prompt_top5=in_five, prompt_primary=primary,
+                selected_explanations=explained, selected_checks=checked)
 
 
 if __name__ == "__main__":

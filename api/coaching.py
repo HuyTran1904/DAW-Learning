@@ -19,7 +19,7 @@ SLOT=BoundedSemaphore(1)
 from coach import knowledge as kb
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
-from .mix_coach import Advice, Question, Source, clarify, measure
+from .mix_coach import Advice, Claim, Question, Source, clarify, measure
 from coach.intent import fold, parse
 
 
@@ -30,6 +30,26 @@ LINKS={"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",)
 LESSONS={"fl-midi":"midi_edit","fl-fold":"stereo_width","fl-shaper":"stereo_width",
          "trap-potila":"spectrum","fl-mixer":"routing","itu-1770":"mastering","fl-piano":"midi_edit",
          "fl-audio":"signal_flow","rb-pino":"groove","fl-peq2":"spectrum","rb-toledo":"groove"}
+
+
+def link_exercise_claims(result: Advice, row: dict) -> None:
+    """Attach only exact editorial fields from one current chapter."""
+    if result.scope != "knowledge" or len(result.sources) != 1 or result.demo_seconds:
+        return
+    exercise = row.get("exercise")
+    sid = row["id"] + ":" + row["section"]
+    if not exercise or result.sources[0].id != sid:
+        return
+    check = exercise["check"]
+    with_pitfall = check + " Lỗi dễ gặp · " + exercise["pitfall"]
+    if result.explanation and result.explanation in (row.get("beginner"), row.get("technical")):
+        if not any(c.kind == "explanation" and c.text == result.explanation and c.evidence == [sid]
+                   for c in result.claims):
+            result.claims.append(Claim(kind="explanation", text=result.explanation,
+                                       scope="knowledge", evidence=[sid]))
+    if result.verify and result.verify in (check, with_pitfall):
+        result.claims.append(Claim(kind="verification", text=result.verify,
+                                   scope="knowledge", evidence=[sid]))
 
 
 def source(r: dict) -> Source:
@@ -271,13 +291,21 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             result.next_action += " Không cần mua plugin. Mở Bài tập và lịch ôn để thử với công cụ sẵn có."
         ban=kb.revoked(root)
         used={s.id for s in result.sources}
+        # Revalidate the full lesson, not only the public link and short note.
+        # Ranking values are query-specific and never part of the indexed lesson.
+        selected = {
+            r["id"] + ":" + r["section"]: {
+                k: v for k, v in r.items() if k not in {"score", "reason", "rrf", "cosine"}
+            } for r in candidates[:2]
+        }
         current={}
         for row in kb.catalog():
             key=row["id"]+":"+row["section"]
-            if key in used and row["id"] not in ban:
+            if key in used and row["id"] not in ban and row == selected.get(key):
                 current[key]=source(row)
         if version!=kb.active(root) or any(current.get(s.id)!=s for s in result.sources):
             return clarify("Nguồn đã thay đổi.","Hãy hỏi lại để kiểm tra bản mới.")
+        link_exercise_claims(result, primary)
         return result
     except (OSError,ValueError,sqlite3.Error,KeyError):
         return clarify("Kho tri thức không khả dụng.","Kiểm tra phiên bản kho rồi thử lại.")

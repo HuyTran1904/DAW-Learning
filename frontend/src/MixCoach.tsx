@@ -10,6 +10,32 @@ import { StudioReview } from "./StudioReview";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
 
+function additionalNote(answer: Advice, note: string) {
+  if ((answer.next_action + " " + answer.verify).includes(note)) return "";
+  if (answer.scope !== "knowledge" || answer.sources?.length !== 1) return note;
+  // Retain the source wording and punctuation of any detail not already on screen.
+  let rest = note.trim();
+  for (const line of [answer.explanation, answer.next_action]) {
+    if (!line || !/[.!?]$/.test(line)) continue;
+    if (rest === line) return "";
+    if (rest.startsWith(line + " ")) rest = rest.slice(line.length).trim();
+    if (rest.endsWith(" " + line)) rest = rest.slice(0, -line.length).trim();
+  }
+  return rest;
+}
+
+function sourceCoverage(answer: Advice, id: string) {
+  if (answer.scope !== "knowledge" || answer.sources?.length !== 1) return;
+  const linked = answer.claims?.filter(
+    (claim) => claim.evidence.length === 1 && claim.evidence[0] === id,
+  );
+  const explained = linked?.some((c) => c.kind === "explanation" && c.text === answer.explanation);
+  const verified = linked?.some((c) => c.kind === "verification" && c.text === answer.verify);
+  if (explained && verified) return "Giải thích và cách kiểm tra";
+  if (explained) return "Giải thích";
+  if (verified) return "Cách kiểm tra";
+}
+
 function comparisonSteps(answer: Advice) {
   if (answer.scope !== "knowledge" || answer.sources?.length !== 2) return;
   const steps = answer.sources.map((source) => {
@@ -731,7 +757,11 @@ export function MixCoach({
           {answer.practice && (
             <details>
               <summary>Bài tập và lịch ôn</summary>
-              <p>{answer.practice}</p>
+              <p>
+                {answer.scope === "knowledge" && answer.next_action.includes(answer.practice)
+                  ? "Thử lại trên một đoạn khác. Trước khi làm, dự đoán điều sẽ thay đổi rồi so với kết quả."
+                  : answer.practice}
+              </p>
               <button
                 onClick={() => {
                   const date = new Date();
@@ -782,21 +812,19 @@ export function MixCoach({
             {(answer.limitations ?? []).map((l) => (
               <p key={l}>{l}</p>
             ))}
-            {(answer.sources ?? []).map((s) => (
-              <p key={s.id}>
-                <a href={s.url} target="_blank" rel="noreferrer">
-                  {sourceLabel(s)}
-                </a>
-                {!(answer.next_action + " " + answer.verify).includes(
-                  s.note,
-                ) && (
-                  <>
-                    <br />
-                    {s.note}
-                  </>
-                )}
-              </p>
-            ))}
+            {(answer.sources ?? []).map((s) => {
+              const coverage = sourceCoverage(answer, s.id);
+              const note = additionalNote(answer, s.note);
+              return (
+                <p key={s.id}>
+                  {coverage && <small className="sourceCoverage">{coverage}</small>}
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    {sourceLabel(s)}
+                  </a>
+                  {note && <span className="sourceNote">{note}</span>}
+                </p>
+              );
+            })}
           </details>
           {answer.lesson_id && (
             <Link to={"/learn/" + answer.lesson_id}>Mở bài liên quan →</Link>
