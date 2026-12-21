@@ -90,3 +90,5 @@ micMini · e91c71ec757d, tập 20 câu held giới hạn. MiniLM trên CPU, Hit@
 sessionMini · eaff177cd966. MiniLM trên CPU, 59 bài cho phép nhúng. Trên 20 câu held hẹp, Hit@1 FTS 18, dense 8, hybrid 19, rerank 17, serving 19. Serving p95 nóng 42,2 ms, đỉnh tiến trình 541,08 MiB. Không thay mặc định.
 
 recordOllama · qwen2.5:0.5b trên máy, trả đúng nguồn chính cho cả 6 câu về nhật ký nốt, ghi chuyển động, giá trị đầu, đếm trước, track nhạc cụ và track thu âm trên trình duyệt. Không kết luận về chất lượng sư phạm chỉ từ đối chiếu ID.
+
+routeFinalMini · MiniLM đa ngôn ngữ trên CPU, 59 bài được phép. Lần chạy phraseMini thiếu onnxruntime trên đường dẫn Python, đã dùng môi trường .local-grading/road35/deps có sẵn, không cài lại. Trên 20 câu mỗi tập, khớp đầu dev/held FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17, serving 20/19. P95 nóng trên held 97,38 ms, tiến trình đạt đỉnh 540,7 MiB trong lúc kiểm thử đồng thời. Giữ mặc định FTS. routeEdge chạy thật qwen2.5:0.5b với 5 câu thao tác trên PC, trả đúng 5 mục dự kiến. Chưa chấm chất lượng bởi giáo viên.

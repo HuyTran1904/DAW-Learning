@@ -37,3 +37,19 @@ def test_unverified_model_and_ambiguous_time(tmp_path: Path) -> None:
     assert not any(hybrid.compare("Mono giây 1 và 4",tmp_path,model)[1].values())
     with pytest.raises(ValueError,match="invalid vector"):
         hybrid.compare("Fruity Delay 3",tmp_path,model)
+
+
+def test_reranking_does_not_copy_similarity_to_sibling_sections(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    first = next(r for r in kb.catalog() if can_embed(r))
+    second = dict(first, section="alternate")
+    monkeypatch.setattr(kb, "search", lambda *args: ("v", [second, first]))
+    monkeypatch.setattr(kb, "lookup", lambda *args: ("v", [first, second]))
+    monkeypatch.setattr(kb, "active", lambda root: "v")
+    monkeypatch.setattr(hybrid, "rank_dense", lambda *args: [
+        dict(first, cosine=1.), dict(second, cosine=0.),
+    ])
+    encoder = Encoder("fixture", "0" * 64, "MIT", 2, lambda texts: [])
+    _, result = hybrid.compare("Câu hỏi học nhạc", tmp_path, encoder)
+    assert result["rerank"][0]["section"] == first["section"]

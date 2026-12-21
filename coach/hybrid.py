@@ -118,12 +118,12 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="") -> tuple[st
     if intent.source:
         dense=[r for r in dense if r["id"]==intent.source]
     combined=fuse(lex,dense[:5],{r["id"] for r in rows+lex})
-    scores={r["id"]:r["cosine"] for r in dense}
+    scores={(r["id"], r["section"]): r["cosine"] for r in dense}
     def rerank(r: dict) -> float:
         # Give explicit product names priority over nearby topics.
         title=fold(r["title"])
         exact=title in kb.phrases(query)
-        similarity=scores.get(r["id"],0.)
+        similarity=scores.get((r["id"], r["section"]), 0.)
         return 30*r["rrf"]+similarity+float(exact)
     results=dict(fts=lex,dense=dense[:5],hybrid=combined[:5],rerank=sorted(combined,key=rerank,reverse=True)[:5])
     if kb.active(root)!=version:

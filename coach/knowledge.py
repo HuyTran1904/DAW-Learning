@@ -218,6 +218,9 @@ def platforms(words: set[str]) -> set[str]:
     # The FL sample Browser is not a Web Audio runtime.
     if words & {"browser","trinh duyet"} and not (
         words & {"browser extra search folders","thu muc sample","thu muc vao browser"}
+        or ("browser" in words and words & {"tieng trong", "sample", "mau am", "thu muc"}
+            and words & {"tim", "them", "thu muc"}
+            and not words & {"trinh duyet", "chrome", "web", "firefox", "safari", "edge"})
         or "FL Studio" in names
     ):
         names.add("Web Audio")
@@ -510,6 +513,18 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         generation,rows=lookup((intent.source,),root)
         return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows
                            if matches_platform(hosts,r["id"],r.get("daw"))]
+    # An editor-authored question can be recognized without the tool name.
+    # Recheck the exact chapter in the live index before using it.
+    from .exercise_match import matching_exercise
+    catalog_rows = catalog()
+    match = matching_exercise(query, catalog_rows) if len(query) <= 500 else None
+    if match:
+        sid, section = match
+        if compatible(sid):
+            generation, rows = lookup((sid,), root)
+            selected = [dict(row, score=None, reason=["exercise"]) for row in rows
+                        if row["section"] == section and compatible(sid, row.get("daw"))]
+            return generation, selected
     matches_by_section=matching_sections(query[:500])
     relations=facets(query)
     # "trong âm giai" means "in a scale". Folding also spells it "trọng âm" (accent).
@@ -536,7 +551,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return version,[]
     # Exclude unrelated products *before* the lexical cutoff. A generic
     # control name such as Attack occurs in many unrelated manuals.
-    current=[r for r in catalog() if compatible(r["id"], r.get("daw"))]
+    current=[r for r in catalog_rows if compatible(r["id"], r.get("daw"))]
     dictionary=vocabulary(tuple(sorted({fold(t) for row in current for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
     keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())

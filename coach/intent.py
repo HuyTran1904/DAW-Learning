@@ -142,10 +142,14 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # A named Piano roll tool is more specific than its target (a pattern,
     # a selection or incoming MIDI). Let retrieval check the DAW and source.
     roll_tool=has("riff machine|chopper|arpeggiator|range pattern|flam tool|claw machine|limit tool|flip (?:horizontally|vertically)|randomizer|scale levels|lfo tool|chord stamp|articulate|quick legato")
-    scale_snap=has("snap (?:to scale|incoming midi|pr notes)") or (
+    scale_input = (has("ve not|ve dung gam|piano roll|snap") and has("ban phim|keyboard|midi")
+                   and has("dung gam|sai gam|vao gam|theo gam|theo thang am|vao thang am"))
+    moving_knob = (has("patterns?") and has("lap|lap lai") and has("num|knob|tham so")
+                   and has("tu chay|tu quay|chuyen dong|tu doi") and not has("lfo"))
+    scale_snap=scale_input or has("snap (?:to scale|incoming midi|pr notes)") or (
         has("fl|fl studio|piano roll") and has("theo gam|theo thang am|dung gam|vao gam|theo am giai|vao thang am")
     )
-    if not roll_tool and has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    if not (roll_tool or moving_knob or scale_input) and has("patterns?") and not has("midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):
@@ -166,7 +170,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 return lesson(key,"fl-edit")
     if has("hi[ -]?hat|hat") and not accented_non_drum(text) and has("groove|r&b|rnb|velocity"):
         return lesson("hat","fl-velocity","creative")
-    if has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+    recovery = (has("bass") and has("sau (?:cu )?kick") and has("tro lai|hoi lai|phuc hoi")
+                and has("cham|nhanh|decay|peak controller|release"))
+    if not recovery and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
         return lesson("vocal","pop-bvs","clarify")
@@ -224,6 +230,23 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 or re.search(r"\d:|:\d|[.,]\d|\d+\s*(?:va|hoac)\s*\d+",rest)
                 or points and re.search(r"(?:\b(?:va|hoac|toi|den)\s*\d|\d\s+(?:va|hoac)\b|-\s*\d)",rest)):
             return unclear()
+    # Keep explicit time selections and requests to measure the learner's file.
+    if not points and not has("file nay|tep nay|bai cua toi|ban thu cua|bai toi|mix nay|kiem tra giup"):
+        if scale_input:
+            return lesson("scale-input", "fl-pr-scale")
+        if moving_knob:
+            return lesson("event-edit", "fl-event")
+        if (has("browser") and has("tim|them|thu muc") and has("tieng trong|sample|mau am|thu muc")
+                and not has("web|javascript|trinh duyet|webaudio|audiocontext|chrome|firefox|safari|edge")):
+            return lesson("sample-folders", "fl-folders")
+        if has("diem noi|cho noi|vung chong|crossfade") and has("hai doan|hai track|2 track|2 doan") and has(
+            "hut muc|nghe nho|nho di|sut muc|giam am luong"
+        ):
+            return lesson("crossfade", "aud-crossfade-tracks")
+        if recovery:
+            if has("compressor|may nen|limiter|release"):
+                return Intent(text, "ducking", "knowledge")
+            return lesson("ducking", "fl-peak")
     for expr,key in [(r"mono|pha|stereo|triet","mono"),("bass|kick|808|tram","bass"),
                      ("lufs|loudness|do lon|am luong|rms","level"),("peak|clip|clipping|dinh|vo tieng|meo","peak"),
                      ("sua gi|bai toi|ban b|file b","overview")]:
