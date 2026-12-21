@@ -4,7 +4,8 @@ import { CoachPlayer } from "./CoachPlayer";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
-import type { Advice, Analysis, Lesson } from "./models";
+import type { Advice, Analysis, Lesson, StudyCard } from "./models";
+import { StudyShelf } from "./StudyShelf";
 import { StudioReview } from "./StudioReview";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
@@ -68,6 +69,7 @@ export function MixCoach({
   const pending = useRef<AbortController | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(blank);
   const [knowledge, readOnly] = useState(false);
+  const [selection, setSelection] = useState<StudyCard>();
   const session = useRef<{ previous: string; marker: number[] }>({
     previous: "",
     marker: [],
@@ -80,6 +82,7 @@ export function MixCoach({
     first_beat: "",
   });
   function clearTurn() {
+    setSelection(undefined);
     setTurns([]);
     setFocus(false);
     removeB();
@@ -164,12 +167,19 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File, shortcut?: string) {
+  async function submit(b?: File, shortcut?: string, picked?: StudyCard) {
     if (busy) return;
     reset();
-    if (!shortcut && !b && recall()) return;
-    const prompt = shortcut ?? question;
+    const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
+    if (!card && !shortcut && !b && recall()) return;
+    const prompt = card?.prompt ?? shortcut ?? question;
     const demo = shortcut === "Nghe ví dụ A/B";
+    if (picked) {
+      setSelection(picked);
+      ask(prompt);
+      readOnly(true);
+      session.current = { previous: "", marker: [] };
+    }
     if (shortcut && !demo) ask(prompt);
     const abort = new AbortController();
     pending.current = abort;
@@ -177,7 +187,7 @@ export function MixCoach({
     say(
       demo
         ? "Đang tạo hai mẫu âm trên máy"
-        : (file && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
+        : (file && !card && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
             "Đang tìm nguồn" +
             (local ? " · Chờ mô hình cục bộ" : ""),
     );
@@ -189,10 +199,10 @@ export function MixCoach({
     }, 115000);
     try {
       const body = JSON.stringify({
-        question: prompt,
+        question: card ? "ôn kiến thức" : prompt,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
-        ...session.current,
+        ...(card ? { previous: card.topic, marker: [] } : session.current),
         ...Object.fromEntries(
           Object.entries(meter)
             .filter(([, v]) => v !== "")
@@ -203,7 +213,7 @@ export function MixCoach({
         local: local && !demo,
         context: ear ? "ear" : "studio",
       });
-      let a = shortcut || (knowledge && !b) ? undefined : file;
+      let a = card || shortcut || (knowledge && !b) ? undefined : file;
       if (a) {
         const check = await fetch("/api/v1/coach-input", {
           method: "POST",
@@ -340,6 +350,7 @@ export function MixCoach({
               aria-pressed={!knowledge}
               onClick={() => {
                 reset();
+                setSelection(undefined);
                 readOnly(false);
               }}
             >
@@ -367,6 +378,14 @@ export function MixCoach({
       )}
       {!ear && (
         <div className="sessionActions tools">
+          <StudyShelf
+            key={scope}
+            disabled={busy}
+            choose={(card) => {
+              removeB();
+              void submit(undefined, undefined, card);
+            }}
+          />
           <button
             type="button"
             onClick={() => {
@@ -414,6 +433,7 @@ export function MixCoach({
             value={question}
             onChange={(e) => {
               reset();
+              setSelection(undefined);
               ask(e.target.value);
             }}
           />
@@ -583,6 +603,7 @@ export function MixCoach({
                   key={x}
                   onClick={() => {
                     reset();
+                    setSelection(undefined);
                     ask(x);
                   }}
                 >

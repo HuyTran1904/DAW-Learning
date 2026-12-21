@@ -47,7 +47,7 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 ## Phân bổ theo mục tiêu chính sau đợt quy trình dự án FL Studio
 
-Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
+Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `coach/study_groups.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |

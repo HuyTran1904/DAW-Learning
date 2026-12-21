@@ -427,7 +427,12 @@ def remove(sid: str,root: Path=DEFAULT) -> str:
 
 def reference(sid: str, section: str) -> str:
     """Preserve existing conversation keys for unique sources and disambiguate chapters."""
-    if sum(r["id"]==sid for r in catalog())==1 and len(sid)<=44:
+    return chapter_key(sid, section, unique=sum(r["id"] == sid for r in catalog()) == 1)
+
+
+def chapter_key(sid: str, section: str, *, unique: bool) -> str:
+    """Use uniqueness in the full eligible catalog, even for a filtered result."""
+    if unique and len(sid)<=44:
         return "ref-"+sid
     return "ref-section-"+digest([sid,section])[:32]
 
@@ -462,7 +467,8 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
                 raise
             rows=db.execute("SELECT payload FROM chunks")
         selected=[r for (raw,) in rows if (r:=json.loads(raw))["id"] in wanted and digest(r) in allowed]
-    return version,sorted(selected,key=lambda r:ids.index(r["id"]))
+    order = {sid: i for i, sid in enumerate(dict.fromkeys(ids))}
+    return version, sorted(selected, key=lambda r: order[r["id"]])
 
 
 def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:

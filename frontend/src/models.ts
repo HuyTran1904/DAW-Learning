@@ -488,6 +488,14 @@ export type StrikeReading = {
   duration: number;
   lane: number;
 };
+export type StudyCard = {
+  topic: string;
+  group: string;
+  publisher: string;
+  objective: string;
+  prompt: string;
+  section: string;
+};
 export type Submission = {
   attempt_id: string;
   draft: Draft;

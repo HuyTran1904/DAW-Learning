@@ -199,3 +199,5 @@ micEval · e91c71ec757d. Dev 150/150. Held Hit@1 127/150, Hit@3 138/150, MRR@5 0
 sessionEval · eaff177cd966. Dev 150/150. Held khớp đầu 127/150, trong ba 138/150, MRR 0,8811. Nguồn đầu câu trả lời đúng 126, khác 19, thiếu 5, 145 nguồn có ID hợp lệ. Không đạt Hit@1 và MRR. Hội thoại 50/50, 30 ngoài phạm vi và 30 hỏi rõ, fresh 58/60 và 60/60. Bốn bộ cũ trả mã 0. Chưa thẩm định từng luận điểm.
 
 recordEval · 150/150 dev. Held 127/150 Hit@1, 138/150 Hit@3, MRR 0,8811. 126 nguồn đầu khớp, 19 nguồn khác, 5 thiếu, 145 định danh hợp lệ. Hội thoại 50/50, phân loại 60/60, fresh 58/60 và 60/60, MRR 0,9833. Bốn bộ cũ mã 0. Không xem câu hay nhãn của held.
+
+shelfNav · Chỉ mục eaff177cd966. 309/309 bài qua kiểm tra chọn từ mục lục, đúng mục nguồn đầu và có bài thực hành. Khi dùng chính câu mẫu của bài làm câu hỏi tự do, 198/309 khớp đầu, 200/309 trong 5, 198/309 khớp nguồn đầu câu trả lời. Một số câu thiếu tên công cụ hoặc ngữ cảnh nên có thể có nhiều cách hiểu. Đây là phép thử nội bộ lặp lại nội dung công khai trong kho. Không cộng vào bộ độc lập, không dùng làm bằng chứng Coach hiểu được cách diễn đạt khác.

@@ -122,3 +122,9 @@ Nếu bạn dùng phím MIDI trong FL Studio, hãy hỏi “Trong FL vừa đàn
 ### Hỏi tiếp khi chưa nói rõ cần ghi gì
 
 Gõ “Em muốn ghi trong FL”. Coach cho chọn nốt, micro hoặc chuyển động núm. Bạn cũng có thể trả lời ngắn bằng bàn phím. Với “Quên bấm Record trong FL”, hai lựa chọn dẫn tới cách kiểm tra khác nhau. Lịch sử nốt không chứa âm thanh micro. Nhấn Cuộc trò chuyện mới để bỏ câu hỏi đang chờ.
+
+## Tìm một bài có nguồn trên PC
+
+Từ Studio mở AI Coach, chọn **Tìm bài học**. Chọn nhóm ở cột trái hoặc gõ một vài từ trong tên bài, câu hỏi, mục tài liệu hoặc tên đơn vị xuất bản. Có thể bỏ dấu khi gõ. Chẳng hạn, thử `lay lai cau dan`. Khi chỉ còn một bài, Enter mở bài. Nếu có nhiều bài, dùng ↓ để tới kết quả đầu, Tab để đi tiếp. Esc đóng cửa sổ và giữ câu trả lời cũ. Nút Xóa bộ lọc hiện khi hết kết quả.
+
+Chọn bài mở hướng dẫn kèm nguồn trong chế độ kiến thức. Không gửi tệp WAV. Mở **Bài tập và lịch ôn** để thực hành, đối chiếu với **Nguồn và giới hạn**. Khi sửa câu hỏi, Coach nhận câu mới và có thể dùng ngữ cảnh của lượt trước. Chọn **Cuộc trò chuyện mới** nếu muốn bỏ ngữ cảnh. Việc xem bài không chứng nhận thành thạo.

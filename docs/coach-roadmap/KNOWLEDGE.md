@@ -51,3 +51,9 @@ Sau 0d5209c · 283 bản ghi, 281 bài với 272 URL và 281 vị trí. 273 bài
 Dùng python -m tools.coverage35 để kiểm tra publishers.curriculum, publishers.supplementary và publishers.unverified. Đối chiếu đúng tên và host HTTPS theo tools/publishers35.json. Bài chưa phân nhóm và host chưa xác minh không làm tăng số nhà xuất bản trong phân bổ. Đọc bảng nguồn ở DATA-COVERAGE. Khi có thay đổi về đơn vị biên soạn, kiểm tra lại bằng chứng trước khi sửa bản đồ tên miền. Tách biệt quyền dẫn nguồn và quyền nhúng. Khi gặp HTTP 401 hoặc 403, collector bỏ qua các URL tiếp theo của host đó trong lượt hiện tại.
 
 Mốc 300 · 25 bài có mục tiêu mới trong tài liệu FL Studio. Quyền tham khảo và ghi chú tự biên soạn, không nhúng bài mới. 59 bài cũ được phép nhúng các trường thực hành theo phạm vi trước đây. Đối chiếu từng vị trí ở DATA-COVERAGE và studioCheck/collection.json. Chưa thực hành trên bản cài FL Studio thật.
+
+## Mục lục trong Coach
+
+Chuyển bảng phân loại từ tools/coverage35.json sang coach/study_groups.json. API và báo cáo phạm vi dùng chung coach/study_groups.py. GET /api/v1/study-cards trả tên nhóm, mục tiêu, câu hỏi, nhà xuất bản, mục nguồn và khóa bài. Chỉ hiển thị các bài có trường giảng dạy, đã phân nhóm, còn được phép trong kho và khớp chỉ mục đang dùng. Không trả nội dung bài hay tệp học viên. Xác nhận lại mục và quyền tại thời điểm chọn, kể cả khi khôi phục chỉ mục cũ. Các chương dùng chung trang có khóa riêng. Không thay đổi quyền nhúng.
+
+Để kiểm tra có bài nào bị mất khi phân nhóm, chạy tests/test_study_catalog35.py. Để so sánh đường dẫn trực tiếp và tìm bằng câu mẫu của chính bài, chạy `.venv/Scripts/python -m tools.study_navigation35` trên bản mặc định. Dùng chỉ mục tạm mới, không cần tệp học viên.

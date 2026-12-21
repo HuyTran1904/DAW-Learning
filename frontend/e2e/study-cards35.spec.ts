@@ -1,0 +1,67 @@
+import { expect } from "@playwright/test";
+import { test } from "./server";
+
+test(
+  "PC study list retries, filters in Vietnamese and opens a verified chapter by keyboard",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    test.setTimeout(60000);
+    const faults: string[] = [];
+    page.on("pageerror", (e) => faults.push(e.message));
+    page.on("request", (r) => {
+      if (r.url().startsWith("http") && !r.url().startsWith(server.url + "/"))
+        faults.push("external");
+    });
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const open = coach.getByRole("button", { name: "Tìm bài học" });
+    const modal = page.getByRole("dialog", { name: "Tìm bài học" });
+    const search = modal.getByRole("searchbox");
+    await page.route("**/api/v1/study-cards", (route) => route.abort(), { times: 1 });
+    await open.click();
+    await modal.getByRole("button", { name: "Tải lại danh sách" }).click();
+    const topics = modal.getByRole("group", { name: "Nhóm kỹ năng" });
+    await expect(topics.getByRole("button")).toHaveCount(13);
+    const items = modal.locator(".shelfItems button");
+    expect(await items.count()).toBeGreaterThanOrEqual(300);
+    await modal.screenshot({ path: info.outputPath("shelf.png") });
+    await topics.getByRole("button", { name: /FL Studio và MIDI/ }).click();
+    await search.fill("zzzzz");
+    await expect(modal.getByText(/Không tìm thấy bài/)).toBeVisible();
+    await modal.getByText("Xóa bộ lọc").click();
+    await search.fill("lay lai cau dan");
+    await expect(items).toHaveCount(1);
+    await expect(items).toContainText("Lấy lại câu đàn");
+    await modal.screenshot({ path: info.outputPath("filtered.png") });
+    const request = page.waitForRequest((r) => r.url().includes("/mix-coach?"));
+    await search.press("Enter");
+    const sent = await request;
+    expect(sent.postDataBuffer()?.length ?? 0).toBe(0);
+    expect(JSON.parse(decodeURIComponent(sent.headers()["x-question"])).previous)
+      .toBe("ref-fl-score-log");
+    await expect(modal).toBeHidden();
+    const article = coach.locator("article");
+    await expect(article.locator("a[href*='recording_scores.htm']")).toHaveCount(1);
+    await expect(article).toContainText("Dump score log");
+    await open.click();
+    await search.fill("Ableton");
+    await expect(items.first()).toBeVisible();
+    await search.press("ArrowDown");
+    await expect(items.first()).toBeFocused();
+    await search.focus();
+    await page.keyboard.press("Escape");
+    await expect(modal).toBeHidden();
+    await expect(open).toBeFocused();
+    await expect(article).toContainText("Dump score log");
+    const question = coach.getByRole("textbox", { name: "Câu hỏi cho Coach" });
+    const next = page.waitForRequest((r) => r.url().includes("/mix-coach?"));
+    await question.fill("Sao gộp mono lại mất tiếng?");
+    await question.press("Enter");
+    expect(JSON.parse(decodeURIComponent((await next).headers()["x-question"])).question)
+      .toBe("Sao gộp mono lại mất tiếng?");
+    await expect(article).toBeVisible();
+    await expect(article.locator("a[href*='recording_scores.htm']")).toHaveCount(0);
+    expect(faults).toEqual([]);
+  },
+);

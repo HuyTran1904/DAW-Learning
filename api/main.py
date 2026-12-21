@@ -26,6 +26,8 @@ from . import projects, starter, daily
 from uuid import UUID
 from coach import first_session, starter_project
 from coach import course
+from coach import knowledge
+from .study_catalog import StudyCard, study_cards
 from coach.progress import ProgressConflict
 from coach.tutor import LocalOllama
 
@@ -263,6 +265,10 @@ def create_app(path: Path) -> FastAPI:
         if not 0<size<=len(raw) or ((size<len(raw))!=(settings.kind in {"lowend","vocal","reference","melody"})):
             raise ValueError("size")
         return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
+
+    @api.get("/study-cards")
+    def study_list() -> list[StudyCard]:
+        return study_cards(knowledge.DEFAULT)
 
     @api.post("/coach-input")
     def coach_input(item: mix_coach.Question) -> bool:
