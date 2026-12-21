@@ -78,3 +78,5 @@ audMini · Xenova/paraphrase-multilingual-MiniLM-L12-v2 trên CPU. Chỉ mục 3
 hostMini · Chỉ mục 2e1f09af73a3, MiniLM trên 59 bài có quyền nhúng. Sau lọc phần mềm, 20 câu held chuyên biệt vẫn có 18/20 FTS, 8/20 dense, 19/20 hybrid, 17/20 rerank và 19/20 serving. Đỉnh tiến trình 540,8 MiB. Đo trong khi chạy hồi quy, không dùng để so sánh độ trễ.
 
 platformOllama · Dùng Edge bật Ollama ở cổng ứng dụng 8778. FL Studio, Noise Reduction và Compressor mỗi chủ đề hai lượt. Trong sáu lượt này Qwen 2.5 0.5B lập bài theo nội dung đã được giới hạn. Chuyển từ FL Studio sang Cubase khi thiếu nguồn trả model_id rỗng. Kiểm tra có gọi mô hình và chọn đúng nguồn, chưa kiểm chứng khả năng dạy tự do hoặc hiểu bài của người học.
+
+rhythmMini · 4d0b5521f4cd, 59 bài có quyền nhúng. Chạy MiniLM đa ngôn ngữ trên CPU. Bộ held giới hạn 20 câu có FTS 18, dense 8, hybrid 19, rerank 17, serving 19 đúng đầu. Serving p50 41,17 ms, p95 48,08 ms, đỉnh tiến trình 534,02 MiB trong lúc chạy kiểm thử khác. Giữ FTS mặc định. rhythmOllama · 6/6 lượt Edge với qwen2.5:0.5b, gồm hỏi lại về nhịp và đổi sang chủ đề khác. Âm thanh do DSP tổng hợp. Chưa có thẩm định độc lập về diễn giải.

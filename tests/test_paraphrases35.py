@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))

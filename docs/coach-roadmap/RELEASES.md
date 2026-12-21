@@ -72,3 +72,5 @@ Sau 104284c có thêm 13 bài Piano roll, phân biệt số chỉ nhịp với v
 3aecba7 thêm 13 bài Piano roll. 2944ebc và d39c9df xử lý âm danh và nghe từ ký hiệu. b494a3d sửa nhầm mốc thời gian, a2c7079 bổ sung 12 bài nền tảng, 719819d bổ sung 6 bài về nhập MIDI và điều khiển. f04981c sửa phân loại câu hỏi có lời dẫn. Tối ưu tra cứu tiếp theo vẫn giữ hai điều kiện chưa đạt của P3. Chưa phát hành.
 
 823e1f7 tối ưu tra cứu. 6951b34 bổ sung 12 bài Audacity, sửa cách đọc tỷ lệ nén và cách tính số bài. Lát tiếp theo kiểm tra phần mềm khi tìm bài và hỏi tiếp. Chưa đủ điều kiện phát hành theo P2, P3 và P9.
+
+e80130a thêm 18 bài nhịp, sáng tác và bố cục, hỗ trợ yêu cầu ví dụ dễ hiểu. Tiếp theo có sáu cặp minh họa nhịp trên PC và phân biệt câu hỏi tổng quát với yêu cầu theo thể loại. Không đổi phiên bản phát hành. Chưa đạt P2, P3, P9.

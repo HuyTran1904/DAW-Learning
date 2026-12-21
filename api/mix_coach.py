@@ -64,9 +64,17 @@ class Source(Model):
     note: str
 
 
+class RhythmGrid(Model):
+    steps: int
+    every: int
+    accents: list[int]
+    prompt: str
+
+
 class CoachClip(Model):
     name: str
     wav: str
+    grid: RhythmGrid | None = None
 
 
 class Advice(Model):

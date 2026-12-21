@@ -82,3 +82,16 @@ Hỏi “Compressor của Audacity với ratio 4:1 đọc đồ thị thế nào
 ## Khi đổi phần mềm
 
 Thử hỏi “Ghi nốt MIDI trong FL Studio”, tiếp theo “Giải thích đơn giản hơn trong FL Studio”, rồi đổi sang “Giải thích đơn giản hơn trong Cubase”. Nếu chưa có nguồn đúng công cụ, Coach báo giới hạn. Thử hỏi về điều cần nghe, chẳng hạn “Trong Cubase phân biệt nhịp 6/8 và 3/4 ra sao?”. Gõ sáu tiếng đều rồi thay đổi vị trí nhấn, đối chiếu [bài Meter](https://musictheory.pugetsound.edu/mt21c/meter.html). Đây là bài luyện nhịp chung, không chỉ vị trí nút trong Cubase.
+
+## Nghe và gõ theo trên PC
+
+Mở Studio → Phân tích và hỏi “Phân biệt nhịp 3/4 và 6/8”. Nghe một lượt rồi vỗ tay cùng tiếng trầm. Tắt Hiện lưới nhịp và thử đếm điểm nhấn trong sáu tiếng. Đổi mẫu mà vẫn giữ vị trí nghe. Mở lại lưới để kiểm tra bằng mắt, dấu tròn là tiếng trầm, hình thoi là tiếng nhấn. Tua bằng chuột hoặc chọn một bước bằng Tab và Enter. Nghe chậm 0,5× nếu cần rồi thử ở 1×. Mỗi lượt dài ba giây ở tốc độ gốc. Phím Escape dừng nghe.
+
+- [Nhóm phách](https://musictheory.pugetsound.edu/mt21c/meter.html) · So ba nhóm đôi và hai nhóm ba. Cùng sáu móc đơn có thể có cách nhấn khác.
+- [Lưới trống](https://learningmusic.ableton.com/make-beats/make-beats.html) · Hỏi cách bật tắt từng ô trên lưới trống, nghe trước và sau khi thêm bước 5.
+- [Backbeat](https://learningmusic.ableton.com/make-beats/backbeats.html) · So phách một và ba với hai và bốn.
+- [Lệch phách](https://learningmusic.ableton.com/make-beats/single-ladies.html) · Thử hỏi về snare giữa hai phách. Đổi điểm nhấn từ bước 9 sang 11.
+- [Nhịp skank](https://learningmusic.ableton.com/chords/get-up-stand-up.html) · Nghe hợp âm ngay phách rồi giữa hai phách.
+- [Nhóm nốt lặp](https://learningmusic.ableton.com/make-melodies/praxis.html) · Hỏi “Nhóm nốt lệch phách khi lặp mà tempo vẫn đều”. Thử lặp 12 bước để nghe khi hai lớp trùng lại.
+
+Mẫu âm là bài tập do ứng dụng tổng hợp, không trích bản nhạc gốc. Một lần nghe theo lưới chưa đủ để đánh giá kỹ năng. Thử gõ lại khi tắt âm, đổi tốc độ và lặp vào ngày khác.

@@ -49,13 +49,21 @@ export function CoachPlayer({
   const [loop, repeat] = useState(false);
   const [match, level] = useState(false);
   const [position, seek] = useState(0);
+  const [showSteps, reveal] = useState(true);
+  const frame = useRef<number | null>(null);
+  const grid = clips[index].grid;
   const player = useRef<HTMLAudioElement | null>(null);
   const length = range[1] - range[0];
+  const currentStep = grid
+    ? Math.min(grid.steps - 1, Math.floor((position * grid.steps) / length))
+    : -1;
   const target = Math.min(...data.filter((x) => x.rms > 0).map((x) => x.rms));
   const gain = (i: number) =>
     match && data[i].rms > 0 ? target / data[i].rms : 1;
   useEffect(() => {
     function halt() {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+      frame.current = null;
       const audio = player.current;
       player.current = null;
       if (audio) {
@@ -78,6 +86,10 @@ export function CoachPlayer({
       halt();
     };
   }, [say]);
+  function move(time: number) {
+    seek(time);
+    if (player.current) player.current.currentTime = time;
+  }
   function listen(i: number) {
     const previous = player.current;
     const cursor = previous?.ended ? 0 : (previous?.currentTime ?? position);
@@ -93,6 +105,20 @@ export function CoachPlayer({
     audio.ontimeupdate = () => {
       if (player.current === audio) seek(Math.min(length, audio.currentTime));
     };
+    // A 16-step loop can move several steps between timeupdate events.
+    // Sample the media clock so changing rate, seeking or looping stays in sync.
+    if (clips[i].grid) {
+      const tick = () => {
+        if (player.current !== audio || audio.paused || audio.ended) return;
+        seek(audio.currentTime);
+        frame.current = requestAnimationFrame(tick);
+      };
+      audio.onplaying = () => {
+        if (player.current !== audio) return;
+        if (frame.current !== null) cancelAnimationFrame(frame.current);
+        tick();
+      };
+    }
     audio.onended = () => {
       if (player.current === audio) {
         seek(0);
@@ -110,6 +136,7 @@ export function CoachPlayer({
   }
   return (
     <div className="coachPlayer">
+      {grid && <p className="beatPrompt">{grid.prompt}</p>}
       <div className="tools">
         {clips.map((clip, i) => (
           <button
@@ -130,6 +157,46 @@ export function CoachPlayer({
           Dừng nghe
         </button>
       </div>
+      {grid && (
+        <div className="beatGuide">
+          <div className="tools">
+            <label>
+              <input
+                type="checkbox"
+                checked={showSteps}
+                onChange={(e) => reveal(e.target.checked)}
+              />
+              Hiện lưới nhịp
+            </label>
+            {showSteps && (
+              <span>
+                <span className="beatLow">●</span> Tiếng trầm　<span className="beatAccent">◆</span> Điểm nhấn　·　Chọn bước để tua
+              </span>
+            )}
+          </div>
+          {showSteps && (
+            <div className="beatSteps" role="group" aria-label="Các bước của mẫu nhịp">
+              {Array.from({ length: grid.steps }, (_, i) => {
+                const low = i % grid.every === 0;
+                const hit = grid.accents.includes(i + 1);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-current={currentStep === i ? "step" : undefined}
+                    aria-label={`Bước ${i+1}${low ? ", tiếng trầm" : ""}${hit ? ", điểm nhấn" : ""}${!low && !hit ? ", nghỉ" : ""}`}
+                    onClick={() => move(i * length / grid.steps)}
+                  >
+                    <span>{i + 1}</span>
+                    <span aria-hidden="true" className="beatLow">{low && "●"}</span>
+                    <span aria-hidden="true" className="beatAccent">{hit && "◆"}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
       <svg
         viewBox="0 0 360 60"
         preserveAspectRatio="none"
@@ -151,11 +218,7 @@ export function CoachPlayer({
         max={length}
         step={0.001}
         value={position}
-        onChange={(e) => {
-          const x = Number(e.target.value);
-          seek(x);
-          if (player.current) player.current.currentTime = x;
-        }}
+        onChange={(e) => move(Number(e.target.value))}
       />
       <div className="tools">
         <small>{(range[0] + position).toFixed(3)} s</small>

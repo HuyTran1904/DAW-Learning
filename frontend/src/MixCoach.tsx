@@ -622,7 +622,10 @@ export function MixCoach({
             </b>
           )}
           {answer.demo_seconds && (
-            <b>Âm minh họa từ ký hiệu · {answer.demo_seconds} giây mỗi lượt</b>
+            <b>
+              {answer.clips?.[0]?.grid ? "Nghe và gõ theo" : "Âm minh họa từ ký hiệu"}
+              {" · "}{answer.demo_seconds} giây mỗi lượt
+            </b>
           )}
           {!!answer.clips?.length && (
             <CoachPlayer

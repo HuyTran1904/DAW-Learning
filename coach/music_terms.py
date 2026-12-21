@@ -48,6 +48,13 @@ _TERMS = {
     "Harmonically Closed and Open Sections": "harmonically open|harmonically closed|khép về hòa âm|mở về hòa âm|đoạn khép|đoạn mở về hòa âm|đóng về hòa âm",
     "How to Analyze Jazz Chords": "phân tích hợp âm jazz|tên hợp âm jazz|nhận diện hợp âm jazz|thiếu nốt gốc|thiếu gốc|bass chưa rõ|analyze jazz chords",
     "CHVRCHES": "chvrches|bury it",
+    "Award Tour · hooks": "hip hop hook|hook trong nhạc rap|rap hook",
+    "Bury It · synthpop": "synthpop chorus|điệp khúc synthpop|synth pop chorus",
+    "Get Up, Stand Up · skank rhythm": "reggae skank|đệm đảo phách reggae|reggae offbeats",
+    "Good Life · intricate rhythm": "short techno bass|tiếng bass techno|techno bassline",
+    "Under Mi Sleng Teng · three repeated patterns": "dancehall bassline|bè trầm dancehall|sleng teng",
+    "Never Tell You · empty space": "dub techno bassline|bè trầm dub techno|dub techno space",
+    "Ni - Ten - Ichi - Ryu · textural density": "drum and bass arrangement|bố cục dnb|mật độ trống dnb",
     "Song forms": "song form|song forms|cấu trúc bài hát|hình thức bài hát|bố cục bài hát|sắp xếp các pattern",
     "Time markers": "time marker|time markers|đặt marker|mốc playlist|mốc thời gian trên playlist|đánh dấu đoạn|đặt tên đoạn",
     "p. 64": "cách đặt trọng âm|trọng âm các bè|trọng âm neo soul|neo soul groove|groove neo soul",
@@ -205,6 +212,10 @@ def context_weight(section: str, concepts: set[str]) -> int:
         return -12
     if section=="Verse-Chorus Form · 12.1" and concepts & {"tuong phan","nhip hat","intro","playlist"}:
         return -9
+    if section=="Verse-Chorus Form · 12.1" and concepts & {"hip hop","hiphop","rap","bury it","chvrches"}:
+        return -12
+    if section=="CHVRCHES" and concepts & {"chvrches","bury it"}:
+        return 5
     if section=="DelayNode · delayTime" and concepts & {"ir","impulse response","dap ung xung"}:
         return -12
     if section=="The release envelope" and concepts & {"sampler","fl sampler"}:

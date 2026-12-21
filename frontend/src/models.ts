@@ -87,6 +87,7 @@ export type Clip = {
 export type CoachClip = {
   name: string;
   wav: string;
+  grid?: RhythmGrid | null;
 };
 export type CoachQuestion = {
   question: string;
@@ -398,6 +399,12 @@ export type ReviewResult = {
   window?: Array<number>;
   chords?: Array<string>;
   tuning?: Array<number | null>;
+};
+export type RhythmGrid = {
+  steps: number;
+  every: number;
+  accents: Array<number>;
+  prompt: string;
 };
 export type Room = {
   draft: State;

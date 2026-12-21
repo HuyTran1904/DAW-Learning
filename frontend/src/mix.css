@@ -151,6 +151,53 @@ main .mixCoach label input[type="checkbox"] {
   color: #78c8d9;
   display: block;
 }
+.coachPlayer .beatPrompt {
+  margin: 8px 0 12px;
+  color: #e2edff;
+}
+.beatGuide .tools > span {
+  font-size: 13px;
+  color: #b8cce4;
+}
+.beatSteps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 6px 0;
+}
+.mixCoach .beatSteps button {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 4px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #becde4;
+  background: #162539;
+  border: 1px solid #334861;
+}
+.beatSteps button span:first-child {
+  grid-column: 1 / -1;
+}
+.beatGuide .beatLow {
+  color: #79d9e9;
+}
+.beatGuide .beatAccent {
+  color: #d7aaff;
+}
+.mixCoach .beatSteps button:hover {
+  background: #283c57;
+}
+.mixCoach .beatSteps button[aria-current] {
+  background: #443951;
+  color: #fff;
+  border-color: #ffda99;
+  box-shadow: inset 0 -2px #ffda99;
+}
 .mixCoach .coachPlayer input[type="range"] {
   width: 100%;
   padding: 0;

@@ -9,6 +9,7 @@ from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, pr
 from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
 from .pitch_lesson import illustrate_pitch
+from .rhythm_lesson import illustrate_rhythm
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
 from .teaching import followup, resolve, teach
 
@@ -87,7 +88,10 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         result.summary="Ôn ngày mai · "+result.summary
         result.next_action="Trước khi mở lại hướng dẫn, hãy thử tự nhớ cách làm. "+result.next_action
         result.reflection="Ở lượt thử thứ hai, bạn có nhận ra cùng dấu hiệu khi chưa nhìn đáp án không?"
-    return teach(result,q,resolved)
+    result=teach(result,q,resolved)
+    if q.context=="studio":
+        illustrate_rhythm(result, resolved.question)
+    return result
 
 
 def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path,
