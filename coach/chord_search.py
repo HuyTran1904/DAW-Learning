@@ -65,7 +65,12 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
         return set()
     first=pitches[0]
     offsets=tuple((pitch-first)%12 for pitch in pitches)
-    if len(pitches)==2 and re.search(r"\b(?:quang|ban am|cung|khoang tu|cach nhau|may bac)\b",query):
+    if len(pitches)==2 and offsets[1]==0 and re.search(
+            r"\b(?:cung phim|cung mot phim|dong am|cung cao do|giong nhau|hai ten)\b",query):
+        return {"Enharmonic Notes"}
+    # Vietnamese "cùng" (same) and "cũng" (also) are not the interval unit "cung".
+    interval_query = re.sub(r"\b(?:cùng|cũng)\b", " ", text, flags=re.I)
+    if len(pitches)==2 and re.search(r"\b(?:quang|ban am|cung|khoang tu|cach nhau|may bac)\b",fold(interval_query)):
         if " dao " in query:
             return {"Inversion of Intervals Explained"}
         if offsets[1]==6:
@@ -94,6 +99,11 @@ def chord_topics(text:str) -> set[str]:
     def has(*phrases:str) -> bool:
         return any(" "+phrase+" " in query for phrase in phrases)
     result:set[str]=set()
+    registers=re.findall(r"(?<![\w:/])([A-G])(?:#|b)?([0-9])(?![\w:/])",text)
+    if len(registers)>=2 and (has("octave","quang tam","doi so","ten not","so dang sau") or
+            any(a=="B" and b=="C" and int(y)==int(x)+1
+                for (a,x),(b,y) in zip(registers,registers[1:]))):
+        return {"Octave Registers"}
     symbols=_read(text)
     roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(text)]
     if roman==["ii","v","i"]:

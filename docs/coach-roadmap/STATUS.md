@@ -7,9 +7,9 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 203 bản ghi, 201 bài có trường giảng dạy, 194 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 193 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35. Thiếu 307 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
+| P2 | IN_PROGRESS | 215 bản ghi, 213 bài có trường giảng dạy, 206 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 205 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35. Thiếu 295 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
 | P3 | FAIL | 127/150 Hit@1, 138/150 Hit@3, .8811 MRR@5. Hit@3 đạt, Hit@1 và MRR chưa đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
-| P4–P5 | IN_PROGRESS | 201 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
+| P4–P5 | IN_PROGRESS | 213 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
 | P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe quãng, hợp âm ba và thế đảo từ ký hiệu. Chưa thẩm định thực tế nhiều ngày. |
 | P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
 
@@ -132,3 +132,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.
 
 - d39c9df + diff · P3 · 45 câu phát triển bổ sung, contrastGreen 58 qua. Sửa nhầm phách, xuất WAV, nhập MIDI và thuật ngữ giai điệu. Chưa đạt Hit@1 và MRR của bộ riêng. Tiếp theo · P2 · Đã đọc 12 mục giáo trình Robert Hutchinson, kiểm tra biên bản hutchinsonBasics trước khi nhập. Không mở quyền nhúng. Chạy lại toàn bộ sau khi thay kho.
+
+- b494a3d + diff · P2–P3 · Thêm 12 bài nhạc lý theo nguồn thật. 205/500. basicsFull 1367 qua, Edge 12/12 liên kết. Xem DATA-COVERAGE và EVALUATION. Tiếp theo · P2 · 6 định vị Image-Line đã xác minh ở importMidi/collection.json. Bổ sung nhập MIDI, CC, biên tập và điều khiển. P3 còn Hit@1, MRR và đánh giá độc lập.

@@ -659,3 +659,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.
 
 - d39c9df + diff · P3 · 45 câu phát triển bổ sung, contrastGreen 58 qua. Sửa nhầm phách, xuất WAV, nhập MIDI và thuật ngữ giai điệu. Chưa đạt Hit@1 và MRR của bộ riêng. Tiếp theo · P2 · Đã đọc 12 mục giáo trình Robert Hutchinson, kiểm tra biên bản hutchinsonBasics trước khi nhập. Không mở quyền nhúng. Chạy lại toàn bộ sau khi thay kho.
+
+- b494a3d + diff · P2–P3 · Thêm 12 bài nhạc lý theo nguồn thật. 205/500. basicsFull 1367 qua, Edge 12/12 liên kết. Xem DATA-COVERAGE và EVALUATION. Tiếp theo · P2 · 6 định vị Image-Line đã xác minh ở importMidi/collection.json. Bổ sung nhập MIDI, CC, biên tập và điều khiển. P3 còn Hit@1, MRR và đánh giá độc lập.

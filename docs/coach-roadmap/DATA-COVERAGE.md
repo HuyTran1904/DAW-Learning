@@ -52,7 +52,7 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
 | FL Studio và MIDI | 32 | 80 | 48 |
-| Nhạc lý và hòa âm | 39 | 70 | 31 |
+| Nhạc lý và hòa âm | 51 | 70 | 19 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
 | Bố cục | 11 | 40 | 29 |
@@ -62,9 +62,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 193 | 500 | 307 |
+| Tổng | 205 | 500 | 295 |
 
-201 bài có bài tập gồm 193 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+213 bài có bài tập gồm 205 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -114,3 +114,20 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Piano roll Snap to scale](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) · Snap incoming MIDI · Phân biệt ràng buộc cao độ khi sửa nốt và khi thu.
 - [Piano roll Chord Stamp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) · Chord Stamp · Giữ giai điệu trên cùng khi chèn hợp âm.
 - [Piano roll Articulate](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm) · Articulate · So tiếng ngắt và tiếng liền bằng công cụ chỉnh độ dài.
+
+### Nhạc lý sau b494a3d
+
+12 mục khác nhau trong giáo trình Music Theory for the 21st-Century Classroom của Robert Hutchinson. Kiểm tra hutchinsonBasics/collection.json, tác giả, mục, URL, thời điểm và checksum. Chỉ mục sử dụng bài tập tự viết. Không lưu trang gốc, không bật nhúng hoặc huấn luyện. Tổng 205 bài theo phân bổ và 8 bài kỹ thuật ngoài phân bổ, 206 URL bài học. Chưa có thẩm định của giáo viên.
+
+- [Pitch](https://musictheory.pugetsound.edu/mt21c/Pitch.html) · Nhận biết hướng đi lên hoặc xuống khi đổi phím.
+- [Notation](https://musictheory.pugetsound.edu/mt21c/Notation.html) · Dùng khóa Sol để chuyển nốt viết trên khuông sang phím đàn.
+- [Octave Registers](https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html) · Theo dõi số quãng tám qua ranh giới Si và Đô.
+- [Accidentals](https://musictheory.pugetsound.edu/mt21c/Accidentals.html) · Chơi lại cao độ có dấu thăng, giáng và bình.
+- [Enharmonic Notes](https://musictheory.pugetsound.edu/mt21c/EnharmonicNotes.html) · Chứng minh hai tên nốt có thể cùng chỉ một cao độ.
+- [Half Steps and Whole Steps](https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html) · Đếm chính xác từng bước bán âm trên đàn.
+- [Major Key Signatures](https://musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html) · Đọc hóa biểu trưởng và áp dụng dấu hóa khi đổi quãng tám.
+- [Minor Key Signatures](https://musictheory.pugetsound.edu/mt21c/MinorKeySignatures.html) · Xác định dấu hóa của giọng thứ từ thang thứ tự nhiên.
+- [Scale Degree Names](https://musictheory.pugetsound.edu/mt21c/ScaleDegreeNames.html) · Tìm lại chủ âm, hạ át và át khi đổi gam.
+- [Analyzing Chords](https://musictheory.pugetsound.edu/mt21c/AnalyzingChords.html) · Rút gọn hợp âm có bè nhân đôi để tìm gốc và bass.
+- [Roman Numeral Chord Symbols](https://musictheory.pugetsound.edu/mt21c/RomanNumeralChordSymbols.html) · Đọc hợp âm bằng số La Mã và chuyển mẫu sang giọng khác.
+- [Roman Numerals of Diatonic Seventh Chords](https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html) · Phân biệt chất của hợp âm ba nền và khoảng cách đến âm bảy.

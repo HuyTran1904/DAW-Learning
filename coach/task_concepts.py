@@ -35,6 +35,11 @@ _ROOT="chủ|chủ âm|hợp âm chủ|tonic|bậc i|bậc một|bậc 1"
 _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dưới"
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Half Steps and Whole Steps":[("một cung|nguyên cung|1 cung|cả cung","nửa cung|bán cung|bán âm","phím|đàn|piano|bao nhiêu|mấy|bằng")],
+    "Minor Key Signatures":[("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","thứ|minor")],
+    "Major Key Signatures":[("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","trưởng|major")],
+    "Scale Degree Names":[("tên|gọi là gì|tên gọi","các bậc|bậc âm|từng bậc","gam|giọng|âm giai|thang âm")],
+    "Roman Numerals of Diatonic Seventh Chords":[("la mã|roman numeral|roman numerals","hợp âm bảy|hợp âm 7|nốt bảy|v7|vi7|ii7|im7|seventh")],
     "Learning Music · Adding more notes":[("liên tục|liên tiếp|lần lượt","từng bán cung|từng nửa cung|từng bán âm"),("phím trắng đen|phím đen trắng|phím đen và trắng|phím trắng và đen","liền nhau|liên tiếp|tuần tự|lần lượt")],
     "Learning Music · Modes":[("phím trắng|cùng các nốt|cùng tập nốt|cùng bộ nốt","nốt chủ|âm chủ|nốt kết|chủ âm|nốt trung tâm")],
     "Learning Music · 19-tone":[("19|mười chín","quãng tám|quãng 8|octave","chia|phần|bậc|bước|khoảng")],

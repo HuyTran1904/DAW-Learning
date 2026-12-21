@@ -103,3 +103,5 @@ prFixed 1342 kiểm thử Python qua, 2 cảnh báo cũ. prUnit lint và 27 unit
 pitchRed 12 lỗi trước khi thêm ví dụ, pitchCheck 1 lỗi WAV do dấu thời gian trong chunk PEAK. Chuyển sang scipy.io.wavfile để giữ float32 ổn định cả với thế đảo. pitchGreen 21 qua, pitchFull 1356 qua, hai cảnh báo. Sau khi thêm tên nốt tiếng Việt và tách ví dụ khỏi lượt gọi mô hình, pitchVariant 46 qua và pitchFinalEdge kiểm tra trực tiếp nút nghe, theo dõi câu hỏi và xóa ví dụ. Đã xem ảnh interval.png, triad.png của pitchPC.
 
 contrastRed · 12/45 câu phát triển không khớp. contrastCheck còn một lỗi khi nhập MIDI ở phần kiểm tra ngược. contrastGreen 58 qua. contrastEval trước khi chặn kết quả xuất cho tác vụ nhập vẫn là 127/150, 138/150, 0,8811. Hội thoại 50/50. Không đạt Hit@1 và MRR.
+
+basicsRed · 12 bài mới chưa có trong kho. basicsFull 1367 qua, 2 cảnh báo. basicsAudit validate, audit và legacy mã 0. Lần kiểm tra Edge basicsPreview tìm URL chưa có đoạn định vị nên hết thời gian. basicsReviewed so URL gốc rồi đối chiếu nguyên liên kết có định vị với API. 12/12 đạt, không có lỗi console hay yêu cầu ra ngoài. Đã xem ảnh mt-enharmonicnotes.png. Chưa xác minh trình độ người học.

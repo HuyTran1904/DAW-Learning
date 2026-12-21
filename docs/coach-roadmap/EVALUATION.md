@@ -173,3 +173,5 @@ Phiếu thật chưa điền ở .local-grading/road35/renderReview/index.html. 
 prEval · da35241d5795 sau 13 bài Piano roll. Dev 150/150. Held 128/150 và 139/150, MRR 0,8878 FAIL, nguồn đầu đúng 127. 50/50 hội thoại, 60/60 phân loại, fresh 59/60 và 240/240 kiểm tra cũ. Chưa đánh giá độc lập.
 
 notesVerified · 56f1a2da3742. 55 câu phát triển dành cho người mới, ban đầu 41 sai, sau sửa 55 đúng ở truy xuất và ID nguồn API. notesDev phát hiện nhận nhầm ba nốt cuối của vòng Am G F G thành nốt thêu. Ưu tiên nhận vòng đầy đủ trước. notesCheck 57 qua. Dev 150/150 và 240/240 kiểm tra cũ, hội thoại 50/50, fresh 59/60. Held giảm một câu còn 127/150, 138/150, 0,8811. Nguồn đầu 126, 145 ID hợp lệ. Hit@1 và MRR đều FAIL. Không dùng nội dung held để chẩn đoán.
+
+basicsEval · dev 150/150. Held 127/150 và 138/150, MRR 0,8811 FAIL. Nguồn đầu 126, 20 nguồn khác, 4 thiếu, 146 ID có trong kho. Hội thoại 50/50. Không tính 12 câu phát triển mới vào bộ nghiệm thu.

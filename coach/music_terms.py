@@ -6,6 +6,13 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Octave Registers": "octave registers|số chỉ quãng tám",
+    "Enharmonic Notes": "enharmonic notes|đẳng âm|trùng phím",
+    "Half Steps and Whole Steps": "half steps|whole steps|nửa cung và một cung",
+    "Minor Key Signatures": "minor key signatures|hóa biểu giọng thứ",
+    "Major Key Signatures": "major key signatures|hóa biểu trưởng",
+    "Scale Degree Names": "scale degree names|tên bậc thang âm",
+    "Roman Numerals of Diatonic Seventh Chords": "roman numerals of diatonic seventh chords",
     "Learning Music · Adding more notes": "nửa cung liên tiếp|bán cung liên tiếp|từng bán cung|từng nửa cung|thang bán cung|âm giai chromatic",
     "Learning Music · Modes": "chế độ dorian|âm giai dorian|thay đổi chủ âm|đổi nốt chủ",
     "Learning Music · 19-tone": "19 cung bằng nhau|19 phần bằng nhau|19 tet|19 edo",

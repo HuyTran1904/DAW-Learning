@@ -174,3 +174,15 @@ fl-pr-lfo	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-onl
 fl-pr-scale	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Snap incoming MIDI	Snap to scale Snap incoming MIDI Snap PR notes Snap PR notes to scale
 fl-stamp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Chord Stamp	Chord Stamp Automatic chord Top down chord
 fl-articulate	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm	Articulate	Articulate Quick legato Piano roll legato
+mt-pitch	PU	https://musictheory.pugetsound.edu/mt21c/Pitch.html	Pitch	Pitch
+mt-notation	PU	https://musictheory.pugetsound.edu/mt21c/Notation.html	Notation	Notation
+mt-octaveregisters	PU	https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html	Octave Registers	Octave Registers
+mt-accidentals	PU	https://musictheory.pugetsound.edu/mt21c/Accidentals.html	Accidentals	Accidentals
+mt-enharmonicnotes	PU	https://musictheory.pugetsound.edu/mt21c/EnharmonicNotes.html	Enharmonic Notes	Enharmonic Notes
+mt-halfstepsandwholesteps	PU	https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html	Half Steps and Whole Steps	Half Steps and Whole Steps
+mt-majorkeysignatures	PU	https://musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html	Major Key Signatures	Major Key Signatures
+mt-minorkeysignatures	PU	https://musictheory.pugetsound.edu/mt21c/MinorKeySignatures.html	Minor Key Signatures	Minor Key Signatures
+mt-scaledegreenames	PU	https://musictheory.pugetsound.edu/mt21c/ScaleDegreeNames.html	Scale Degree Names	Scale Degree Names
+mt-analyzingchords	PU	https://musictheory.pugetsound.edu/mt21c/AnalyzingChords.html	Analyzing Chords	Analyzing Chords
+mt-romannumeralchordsymbols	PU	https://musictheory.pugetsound.edu/mt21c/RomanNumeralChordSymbols.html	Roman Numeral Chord Symbols	Roman Numeral Chord Symbols
+mt-romannumeralsofdiatonicseventhchords	PU	https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html	Roman Numerals of Diatonic Seventh Chords	Roman Numerals of Diatonic Seventh Chords

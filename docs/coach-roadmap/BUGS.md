@@ -51,3 +51,5 @@ Snap incoming MIDI bị chuyển tới thu âm chung và Randomizer bị chuyể
 prFull · 1 lỗi trong 1342 kiểm thử. BM25 trên kho lớn hơn đặt cách đọc ký hiệu trước phân tích bass khác gốc, chênh 0,012. Ưu tiên phân tích khi có ngữ cảnh jazz và quan hệ bass với gốc. prMeterRed tái hiện lỗi bỏ sót chỉ nhịp trong câu hỏi nghe bằng tai. Đã giới hạn việc hiểu từ tại là vị trí khi đứng trước số. Giữ nguyên các kiểm tra mốc thời gian mơ hồ.
 
 Sau d39c9df · Tách yêu cầu lưu .mid, nhập .mid và nghe thành phần Mid. Xử lý yêu cầu tách WAV theo Mixer, nhận nhịp snare 2 và 4 và giữ nguyên bước hỏi rõ nếu có mốc giây. Bổ sung các quan hệ nhạc lý trong coach/task_concepts.py. Kiểm tra coach/intent.py và coach/knowledge.py bằng tests/test_paraphrases35.py và tests/teaching_contrast35.tsv.
+
+Sửa trường hợp chữ cùng được xem là đơn vị cung trong câu hỏi đồng âm khác tên. Tách B4 sang C5 khỏi ký hiệu hợp âm và xử lý tên bậc, hóa biểu, chữ số La Mã. Xem coach/chord_search.py, coach/music_terms.py, coach/task_concepts.py, tests/teaching_basics35.tsv và tests/test_paraphrases35.py. Kho tại coach/coach_notes.json và coach/references.tsv, phân bổ tools/coverage35.json.

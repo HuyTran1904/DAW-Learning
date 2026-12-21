@@ -5735,5 +5735,731 @@
     "objective": "So tiếng ngắt và tiếng liền bằng công cụ chỉnh độ dài",
     "beginner": "Hãy nghe khoảng im giữa các nốt. Khi nốt trước kéo gần tới nốt sau, tai thường cảm thấy câu nhạc liền hơn.",
     "technical": "Articulate có nhiều cách nối và ngắt như portato và staccato. Quick legato là thiết lập nhanh của công cụ này. Có vùng chọn thì thao tác áp dụng vào vùng đó."
+  },
+  {
+    "id": "mt-pitch",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Pitch.html",
+    "locator": "Pitch",
+    "topics": "Pitch",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:48:50.525588+00:00",
+    "checksum": "8df9968ff2285a3b84db95664c4f5b7a94b0dd7efc4694aaca8db3be9154f4f3",
+    "section": "Pitch",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chọn tiếng piano và chơi hai phím cách nhau vài phím. Từ phím đầu, dịch sang phải rồi trở lại. Lặp lại sang trái với cùng lực nhấn.",
+    "revision": "5cc373c4a47e2585cbfb69077e5ad298b1d4e9bd6e03469d8725f9e95e84cd89",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao phân biệt nốt cao hơn với nốt to hơn?",
+      "condition": "Viết hai cặp C–G và G–C trong cùng vùng phím. Giữ độ dài và velocity bằng nhau. Thêm một cặp C–C với lực khác nhau.",
+      "check": "Che màn hình rồi đánh dấu đi lên, đi xuống hoặc ngang. Đối chiếu với các hàng nốt và thử lại bằng tiếng khác.",
+      "pitfall": "Nghe tiếng sáng hơn rồi đoán chắc nốt cao hơn.",
+      "exception": "Âm trống có cao độ khó xác định. Dùng tiếng đàn có nốt rõ trước."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "cao độ là gì",
+      "nốt cao hơn",
+      "nốt thấp hơn",
+      "độ cao của nốt",
+      "luyện nghe cao độ",
+      "hướng cao độ"
+    ],
+    "prerequisites": [
+      "Nghe một nốt"
+    ],
+    "related_skills": [
+      "Giai điệu"
+    ],
+    "objective": "Nhận biết hướng đi lên hoặc xuống khi đổi phím",
+    "beginner": "Hát theo nốt đầu rồi hát nốt sau. Nếu phải đưa giọng lên, nốt sau cao hơn. Hãy giữ âm lượng nghe vừa phải và đều nhau.",
+    "technical": "Bàn phím piano chuẩn sắp cao độ tăng từ trái sang phải. Trong Piano roll, thay hàng dọc để đổi nốt. Thay lực đánh có thể làm tiếng to và sáng hơn.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-notation",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Notation.html",
+    "locator": "Notation",
+    "topics": "Notation",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:48:54.542276+00:00",
+    "checksum": "38bbe5ef4e704094344b494a0e325d5e45761bb81d3fc406fe018500a41f1429",
+    "section": "Notation",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Vẽ năm dòng và ghi khóa Sol. Đặt một nốt ở dòng dưới cùng rồi lần lượt đi qua khe và dòng kế tiếp. Đánh thử Mi, Fa, Sol.",
+    "revision": "f5524966b3d8f25199bdf6a178ed60b84bdfe9bbb3f0d3fc31b203a99ec7eff1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Khóa Sol giúp mình đọc các dòng kẻ ra sao?",
+      "condition": "Viết bốn nốt ở khe thứ nhất, dòng thứ hai, khe thứ hai và dòng thứ ba. Trong Piano roll, nhập theo cách bạn đọc với độ dài bằng nhau.",
+      "check": "Phát chuỗi rồi kiểm tra F G A B. Đảo thứ tự bốn nốt và đọc lại từ dòng cao xuống.",
+      "pitfall": "Đếm dòng từ phía trên hoặc bỏ qua các khe khi đi từng bậc.",
+      "exception": "Ví dụ dùng khóa Sol và không có dấu hóa. Khóa Fa cần mốc riêng."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "khuông nhạc",
+      "khóa sol",
+      "khóa fa",
+      "dòng kẻ phụ",
+      "treble clef",
+      "bass clef",
+      "ledger lines"
+    ],
+    "prerequisites": [
+      "Tên nốt"
+    ],
+    "related_skills": [
+      "Đọc bản nhạc"
+    ],
+    "objective": "Dùng khóa Sol để chuyển nốt viết trên khuông sang phím đàn",
+    "beginner": "Khóa nhạc cho bạn một điểm mốc. Với khóa Sol thông dụng, dòng thứ hai tính từ dưới lên là Sol. Mỗi bước từ dòng sang khe tiếp theo đi thêm một tên nốt.",
+    "technical": "Khuông khóa Sol có các dòng E G B D F và các khe F A C E theo chiều từ dưới lên. Dòng kẻ phụ mở rộng khuông. Đổi khóa có thể đổi tên nốt tại cùng vị trí.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-octaveregisters",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html",
+    "locator": "Octave Registers",
+    "topics": "Octave Registers",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:48:57.500608+00:00",
+    "checksum": "9580f10fcf39ebae6c11b844d103f1770b06ab1f6ef75dc272df109db86e2a3b",
+    "section": "Octave Registers",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Viết Si rồi Đô liền kề phía trên. Theo cách đánh số khoa học, B4 lên C5 chỉ một bán âm. So tiếp C4 với C5 để nghe một quãng tám.",
+    "revision": "a3b7dc9d6338ffb6d306f8752edf19eb2c6acda5828fc0a5d4039512b607da5f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Vì sao số sau tên nốt thay đổi ở Đô?",
+      "condition": "Tạo hai lượt B–C liền kề và C–C cách một quãng tám. Dùng cùng một tiếng piano, không chuyển tông nhạc cụ.",
+      "check": "Đếm khoảng cách theo hàng bán âm trong Piano roll rồi nghe hai lượt. Kiểm tra chỗ số thay đổi trên nhãn phím của phần mềm.",
+      "pitfall": "Thấy con số tăng một rồi kết luận hai nốt cách nhau một quãng tám.",
+      "exception": "Quy ước đánh số quãng tám có thể lệch giữa các DAW. Đối chiếu đúng phím trước khi so nhãn."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "octave register",
+      "octave registers",
+      "số quãng tám",
+      "đô giữa",
+      "middle c",
+      "số sau tên nốt",
+      "đánh số quãng tám"
+    ],
+    "prerequisites": [
+      "Tên nốt"
+    ],
+    "related_skills": [
+      "Âm vực"
+    ],
+    "objective": "Theo dõi số quãng tám qua ranh giới Si và Đô",
+    "beginner": "Chữ chỉ tên nốt và con số cho biết nó ở vùng nào. Sau Si, dãy tên nốt sang Đô của vùng kế tiếp.",
+    "technical": "Trong ký hiệu cao độ khoa học, C4 là Đô giữa. Từ C4 tới B4 vẫn ở cùng số 4. Lên Đô kế tiếp thì số tăng một. Hai nốt Đô liên tiếp cách nhau mười hai bán âm.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-accidentals",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Accidentals.html",
+    "locator": "Accidentals",
+    "topics": "Accidentals",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:00.383834+00:00",
+    "checksum": "793763fbea03b142533cb0287fb5472c6511173ddcf76156338fd07eed18637b",
+    "section": "Accidentals",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Trên phím đàn, bắt đầu từ Fa. Dịch lên phím gần nhất để nghe Fa thăng. Trở về Fa tự nhiên khi thấy dấu bình rồi thử Fa giáng.",
+    "revision": "9c55f222e7b03d5a5839eb931e05afdb6d153a5c60ba7113bc16c3b01440d118",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Dấu bình đưa nốt về đâu?",
+      "condition": "Ghi F, F♯, F♮, F♭ trên giấy rồi đặt bốn nốt có độ dài bằng nhau. Xác định phím của nốt cuối bằng cách đi xuống một bước từ F.",
+      "check": "Nghe lại và kiểm tra nốt thứ nhất trùng cao độ nốt thứ ba. Đối chiếu nốt cuối với phím E.",
+      "pitfall": "Tìm phím đen cho mọi nốt giáng.",
+      "exception": "Tên hiển thị trên Piano roll có thể khác cách ghi nhạc lý của cùng một phím."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "dấu hóa",
+      "dấu hoá",
+      "dấu thăng",
+      "dấu giáng",
+      "dấu bình",
+      "thăng kép",
+      "giáng kép",
+      "accidental",
+      "dấu hoàn"
+    ],
+    "prerequisites": [
+      "Nửa cung"
+    ],
+    "related_skills": [
+      "Đọc cao độ"
+    ],
+    "objective": "Chơi lại cao độ có dấu thăng, giáng và bình",
+    "beginner": "Hãy lấy chính tên nốt làm mốc. Dấu bình đưa nốt về cao độ tự nhiên của tên đó, nên hướng di chuyển tùy nốt trước đã được nâng hay hạ.",
+    "technical": "Dấu thăng nâng một bán âm và dấu giáng hạ một bán âm so với nốt tự nhiên. Dấu kép dịch hai bán âm theo hướng tương ứng.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-enharmonicnotes",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/EnharmonicNotes.html",
+    "locator": "Enharmonic Notes",
+    "topics": "Enharmonic Notes",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:03.324018+00:00",
+    "checksum": "8146c3aae5898d8e650c8aeaa617a59e62639a55c7c9bb7179992570254d4f46",
+    "section": "Enharmonic Notes",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đi từ Đô lên một bán âm rồi từ Rê xuống một bán âm trong cùng quãng tám. Đánh dấu vị trí ngón tay của cả hai lượt.",
+    "revision": "dfb43bc50bb6a65cd0788239a94fcd0862f7eabd7aa556c524ae812b92bae7c5",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Đô thăng và Rê giáng có cần hai phím khác nhau không?",
+      "condition": "Vẽ hai lượt C–C♯ và D–D♭. Giữ cùng âm sắc và lực. Tắt nốt đầu của từng lượt rồi nghe hai nốt đích.",
+      "check": "So hàng nốt đích trong Piano roll. Khôi phục nốt đầu và hát hướng đi lên hoặc đi xuống của mỗi lượt.",
+      "pitfall": "Dựa vào tên hiển thị để quyết định hai âm có khác cao độ hay không.",
+      "exception": "Bài thử dựa trên cùng hệ lên dây và cùng vùng phím. Cách ghi trên khuông vẫn phụ thuộc ngữ cảnh."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đồng âm khác tên",
+      "nốt đồng âm",
+      "đồng âm dị danh",
+      "cùng một phím",
+      "enharmonic",
+      "cùng cao độ khác tên"
+    ],
+    "prerequisites": [
+      "Dấu hóa"
+    ],
+    "related_skills": [
+      "Cách viết quãng"
+    ],
+    "objective": "Chứng minh hai tên nốt có thể cùng chỉ một cao độ",
+    "beginner": "Hai đường đi gặp nhau ở đúng một phím. Đô thăng và Rê giáng là hai cách gọi phím đó.",
+    "technical": "Trên đàn bình quân mười hai âm, tên nốt khác nhau vẫn có thể chỉ cùng cao độ. Cách viết còn cho biết quan hệ với nốt bên cạnh. Si thăng và Đô tự nhiên cũng có thể trùng phím.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-halfstepsandwholesteps",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html",
+    "locator": "Half Steps and Whole Steps",
+    "topics": "Half Steps and Whole Steps",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:06.191847+00:00",
+    "checksum": "0cc7da6ca8bf38d9ebce21627457a05f35d6619d0b17d8deefdf977f5863d74c",
+    "section": "Half Steps and Whole Steps",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Bắt đầu từ Mi và đi tới Fa. Sau đó đi từ Fa tới Sol. Chạm cả các phím đen nằm giữa hai đầu khi đếm.",
+    "revision": "ce16d2d33ffd662626db57e12ff9af4d6f49d522b32c02de4709e30468c2390c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Một cung gồm mấy bước nhỏ nhất trên piano?",
+      "condition": "Tạo hai cặp E–F và F–G trên cùng một nhạc cụ. Hát theo rồi đặt thêm F♯ giữa F và G.",
+      "check": "Đếm số lần di chuyển, bắt đầu từ số không. So thêm B–C và C–D mà chưa nhìn tên phím.",
+      "pitfall": "Đếm cả phím xuất phát thành một bước.",
+      "exception": "Áp dụng cho bàn phím lên dây thông thường. Hãy tắt chuyển tông theo thang âm khi thử."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "half step",
+      "whole step",
+      "nửa cung là gì",
+      "một cung là gì",
+      "cung và nửa cung",
+      "phím liền kề",
+      "bước bán âm"
+    ],
+    "prerequisites": [
+      "Tên phím"
+    ],
+    "related_skills": [
+      "Cấu tạo gam"
+    ],
+    "objective": "Đếm chính xác từng bước bán âm trên đàn",
+    "beginner": "Từ một phím đến phím sát bên là nửa cung. Đi hai lần như vậy được một cung. Hai phím trắng cạnh nhau có thể có hoặc không có phím đen ở giữa.",
+    "technical": "Trong hệ mười hai bán âm đều, E đến F là một bán âm. F đến G đi qua F♯ nên cách hai bán âm, tức một cung.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-majorkeysignatures",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html",
+    "locator": "Major Key Signatures",
+    "topics": "Major Key Signatures",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:09.555368+00:00",
+    "checksum": "da6a9bac6feedf7402e0436bf051184f6e70b10af70c8fc9fe21abf8636a99b0",
+    "section": "Major Key Signatures",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Viết hóa biểu có hai dấu thăng theo thứ tự Fa rồi Đô. Đàn Rê Mi Fa thăng Sol La Si Đô thăng Rê và hát theo.",
+    "revision": "b8d280149947c10e30842b9596a914b66ca0fe2c43ce533bb56ed1a68e7c5da6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao nhớ các nốt cần nâng trong Rê trưởng?",
+      "condition": "Nhập gam Rê trưởng trên Piano roll. Tạo bản sao, trả riêng C♯ về C tự nhiên rồi nghe hai nốt cuối của mỗi bản.",
+      "check": "Đánh dấu nốt khác nhau và đếm khoảng cách tới D. Lặp lại cao hơn một quãng tám để kiểm tra tác dụng của hóa biểu.",
+      "pitfall": "Đọc hai dấu thăng là nâng mọi nốt trong bài lên hai bán âm.",
+      "exception": "Một hóa biểu có thể dùng cho nhiều giọng. Cần nghe thêm chỗ nghỉ và hòa âm trước khi xác định giọng thực tế."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hóa biểu trưởng",
+      "hóa biểu giọng trưởng",
+      "dấu hóa đầu khuông",
+      "thứ tự dấu thăng",
+      "thứ tự dấu giáng",
+      "major key signature",
+      "bộ dấu hóa"
+    ],
+    "prerequisites": [
+      "Dấu hóa"
+    ],
+    "related_skills": [
+      "Giọng trưởng"
+    ],
+    "objective": "Đọc hóa biểu trưởng và áp dụng dấu hóa khi đổi quãng tám",
+    "beginner": "Hai dấu ở đầu khuông nhắc bạn nâng các nốt Fa và Đô ở các quãng tám liên quan, trừ khi có dấu hóa bất thường thay đổi chúng.",
+    "technical": "Thứ tự các dấu thăng là F C G D A E B. Dấu giáng theo chiều ngược lại. Trong hệ này mỗi bước đi lên quãng năm từ Đô trưởng thêm một dấu thăng cho đến bảy dấu.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-minorkeysignatures",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/MinorKeySignatures.html",
+    "locator": "Minor Key Signatures",
+    "topics": "Minor Key Signatures",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:12.443690+00:00",
+    "checksum": "4e757d374d6cec75518ea0e8575e131c396967eab24a785d89b4ebf7e22d3263",
+    "section": "Minor Key Signatures",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đàn Đô trưởng rồi giữ nốt bắt đầu, hạ các bậc ba, sáu và bảy một bán âm để nghe Đô thứ tự nhiên.",
+    "revision": "a7cdb76a8b09d580486d9f9c0d0a9053125642176bc71db16d7d66a618837497",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Hóa biểu Đô thứ gồm những dấu nào?",
+      "condition": "Tạo C D E♭ F G A♭ B♭ C trong Piano roll. Ở bản sao chỉ nâng B♭ thành B trước C cuối.",
+      "check": "Hát hai nốt cuối của hai bản. Khoanh nốt thay đổi rồi viết lại ba dấu của hóa biểu ban đầu.",
+      "pitfall": "Đổi luôn hóa biểu khi thấy một nốt dẫn được nâng tạm thời.",
+      "exception": "Quy trình hạ ba bậc dùng hai gam cùng chủ âm. Giọng trưởng và thứ tương đối lại có cùng hóa biểu."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hóa biểu thứ",
+      "hóa biểu giọng thứ",
+      "minor key signature",
+      "hóa biểu gam thứ",
+      "dấu hóa giọng thứ"
+    ],
+    "prerequisites": [
+      "Thang thứ tự nhiên"
+    ],
+    "related_skills": [
+      "Giọng cùng chủ âm"
+    ],
+    "objective": "Xác định dấu hóa của giọng thứ từ thang thứ tự nhiên",
+    "beginner": "Đối chiếu hai lượt cùng bắt đầu bằng Đô. Mi, La và Si xuống thấp hơn. Khi ghi vào hóa biểu, xếp Si giáng, Mi giáng rồi La giáng.",
+    "technical": "Hóa biểu giọng thứ phản ánh thang thứ tự nhiên. Khi chuyển từ giọng trưởng cùng chủ âm, hạ bậc 3, 6, 7. Nốt nâng tạm thời của thứ hòa âm được ghi riêng khi cần.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-scaledegreenames",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ScaleDegreeNames.html",
+    "locator": "Scale Degree Names",
+    "topics": "Scale Degree Names",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:15.429486+00:00",
+    "checksum": "438f87701564d1fca22234da921bae1993ac22e5908d168e41e2f4e1b849c598",
+    "section": "Scale Degree Names",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Hát bậc 1, 4, 5 rồi về 1 trong Đô trưởng. Chuyển sang Sol trưởng và tìm lại các bậc đó trên phím khác.",
+    "revision": "5be259ba423d49638c1dd8a036fe2e404c0e0dc76f10266967d3e1cad816808a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Tên bậc trong gam có thay theo tên nốt không?",
+      "condition": "Ghi C F G C rồi G C D G ở hai ô liên tiếp. Giữ mẫu tiết tấu, dùng âm chủ ngân nhẹ dưới mỗi ô.",
+      "check": "Hát riêng bậc năm của từng lượt rồi kiểm tra lần lượt G và D. Thử tự tìm bậc bốn.",
+      "pitfall": "Mặc định G luôn là âm át bất kể giọng.",
+      "exception": "Tên leading tone hàm ý bậc bảy ở cách chủ âm một bán âm. Cần xét lại khi chuyển sang thứ tự nhiên."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "tên bậc âm",
+      "tên các bậc",
+      "âm trung",
+      "thượng chủ âm",
+      "hạ át âm",
+      "scale degree names",
+      "bậc âm trong gam"
+    ],
+    "prerequisites": [
+      "Bậc âm"
+    ],
+    "related_skills": [
+      "Chức năng hòa âm"
+    ],
+    "objective": "Tìm lại chủ âm, hạ át và át khi đổi gam",
+    "beginner": "Chủ âm là nơi bắt đầu cách đếm. Trong Đô trưởng, Đô là bậc một và Sol là bậc năm. Khi đổi sang Sol trưởng, Sol trở thành bậc một.",
+    "technical": "Trong giọng trưởng, các bậc từ 1 đến 7 lần lượt là tonic, supertonic, mediant, subdominant, dominant, submediant và leading tone. Tên bậc mô tả quan hệ với chủ âm.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-analyzingchords",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/AnalyzingChords.html",
+    "locator": "Analyzing Chords",
+    "topics": "Analyzing Chords",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:18.506109+00:00",
+    "checksum": "86e92e5d6a7cffe9e8c2ee9dfcc1111cedd7abc62c1c85ab2298217385afb28f",
+    "section": "Analyzing Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Ghi riêng nốt thấp nhất trước. Rút các nốt lặp về một lần, sắp lại thành hai quãng ba rồi mới kiểm tra chất hợp âm.",
+    "revision": "f9f777d2e9edf7072c523af18f86829408fde30c1cfd84ba868f1a3fe23b12d4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Nhiều bè cùng đánh một tên nốt thì tìm âm gốc thế nào?",
+      "condition": "Tạo E3 G3 C4 E4 theo cùng một quy ước đánh số. Bỏ E4 rồi thử đổi E3 thành C3 và thêm E4 trở lại.",
+      "check": "Đếm số tên nốt riêng và hát bass mỗi lượt. Kiểm tra lần bỏ bè cao giữ bass, còn lần đổi bè dưới thay thế đảo.",
+      "pitfall": "Sắp lại xong rồi dùng nốt thấp nhất mới làm bass của bản ban đầu.",
+      "exception": "Giới hạn ở hợp âm ba đầy đủ có nốt lặp. Hợp âm thiếu gốc hay có âm mở rộng cần thêm ngữ cảnh."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "tìm gốc hợp âm",
+      "nốt nhân đôi",
+      "nốt trùng trong hợp âm",
+      "hợp âm đủ bè",
+      "analyzing chords",
+      "xếp lại thành quãng ba"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Thế đảo"
+    ],
+    "objective": "Rút gọn hợp âm có bè nhân đôi để tìm gốc và bass",
+    "beginner": "Hợp âm có thể vang ở bốn phím mà chỉ dùng ba tên nốt. Hãy giữ một đại diện mỗi tên khi tìm gốc và nhớ nốt trầm ban đầu.",
+    "technical": "Với E G C E từ thấp lên cao, ba tên riêng xếp lại thành C E G. Đó là Đô trưởng. Bass gốc của bản phối là E nên viết C/E.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-romannumeralchordsymbols",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/RomanNumeralChordSymbols.html",
+    "locator": "Roman Numeral Chord Symbols",
+    "topics": "Roman Numeral Chord Symbols",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:21.403194+00:00",
+    "checksum": "9acdba5fbe82eab5505288f52572a1cb8ac283214f38b9baf6dae5cb136bfd18",
+    "section": "Roman Numeral Chord Symbols",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Trong Đô trưởng, thử I, ii, V rồi I. Đổi sang Sol trưởng, giữ bậc và chất từng hợp âm để tự tìm nốt mới.",
+    "revision": "5f2c71014014c8a3f3b3bd7433f32bbfb7f01099afd7858a6ccd01546971eb85",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Chữ số La Mã viết hoa và viết thường khác nhau thế nào?",
+      "condition": "Chơi C Dm G C rồi chuyển sang G Am D G. Giữ trường độ và cách nhấn như nhau. Hát âm gốc từng hợp âm.",
+      "check": "Viết số bậc của cả hai vòng và kiểm tra ii vẫn là hợp âm thứ dù âm gốc đổi từ Rê sang La.",
+      "pitfall": "Đọc ii thành hợp âm trưởng chỉ vì bài ở giọng trưởng.",
+      "exception": "Một số tài liệu dùng chữ hoa cho mọi bậc và ghi chất hợp âm riêng. Kiểm tra quy ước của bản nhạc."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "số la mã",
+      "chữ số la mã",
+      "roman numeral",
+      "viết hoa viết thường",
+      "ký hiệu la mã",
+      "hợp âm la mã"
+    ],
+    "prerequisites": [
+      "Bậc thang âm"
+    ],
+    "related_skills": [
+      "Chuyển giọng"
+    ],
+    "objective": "Đọc hợp âm bằng số La Mã và chuyển mẫu sang giọng khác",
+    "beginner": "Con số cho biết âm gốc ở bậc nào của gam. Theo quy ước bài này, chữ hoa diễn tả hợp âm ba trưởng, chữ thường diễn tả hợp âm ba thứ.",
+    "technical": "Trong Đô trưởng, I là C, ii là Dm, V là G. Dấu cộng sau chữ hoa đánh dấu hợp âm tăng. Vòng tròn nhỏ sau chữ thường đánh dấu hợp âm giảm.",
+    "require_concept": true
+  },
+  {
+    "id": "mt-romannumeralsofdiatonicseventhchords",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html",
+    "locator": "Roman Numerals of Diatonic Seventh Chords",
+    "topics": "Roman Numerals of Diatonic Seventh Chords",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:49:24.531157+00:00",
+    "checksum": "398deb0a89204909c728513ebc0181f2d0f0929134b04e4ea814247894cda2a8",
+    "section": "Roman Numerals of Diatonic Seventh Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chọn Đô trưởng. Chơi G B D F rồi A C E G. Tách ba nốt dưới mỗi hợp âm, nghe riêng rồi thêm lại nốt thứ tư.",
+    "revision": "f2a8cdff83e6cd6d0ec4b3981bd4b92badcd69f3ac7b8602ccf62fd7ba755de4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "V7 và vi7 có cùng kiểu hợp âm không?",
+      "condition": "Đặt G7 và Am7 trong hai ô. Trong mỗi ô, bật tắt riêng nốt cao nhất. Sau đó thử C E G B để nghe một quãng bảy trưởng so với gốc.",
+      "check": "Đếm số bước bán âm từ G tới F phía trên và từ A tới G phía trên. Cả hai được mười bước, còn C tới B được mười một.",
+      "pitfall": "Chỉ nhìn số 7 rồi cho rằng chất của hai hợp âm giống nhau.",
+      "exception": "Chữ M hoa dễ bị lẫn với m thường khi đọc nhãn phần mềm. Đối chiếu các nốt thực tế trước khi đặt tên."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "roman numerals of diatonic seventh chords",
+      "bảy bằng số la mã",
+      "7 bằng số la mã",
+      "số la mã hợp âm bảy",
+      "v7 và vi7"
+    ],
+    "prerequisites": [
+      "Chữ số La Mã"
+    ],
+    "related_skills": [
+      "Chất hợp âm bảy"
+    ],
+    "objective": "Phân biệt chất của hợp âm ba nền và khoảng cách đến âm bảy",
+    "beginner": "Cả hai đều thêm một âm cách gốc quãng bảy thứ. Phần ba nốt phía dưới khác nhau, một bên là Sol trưởng, bên kia là La thứ.",
+    "technical": "Theo quy ước đang dùng, V7 có hợp âm ba trưởng cùng quãng bảy thứ, vi7 có hợp âm ba thứ cùng quãng bảy thứ. M7 ghi quãng bảy trưởng, chẳng hạn IM7 trong Đô trưởng.",
+    "require_concept": true
   }
 ]
