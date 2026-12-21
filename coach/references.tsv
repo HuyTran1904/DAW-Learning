@@ -222,3 +222,35 @@ lm-bury-it	Ableton	https://learningmusic.ableton.com/song-structure/bury-it.html
 lm-award-tour	Ableton	https://learningmusic.ableton.com/song-structure/award-tour.html	hooks	verse và hook hook hip hop hook trong hip hop đoạn rap và hook Award Tour
 lm-ni-ten-ichi-ryu	Ableton	https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html	textural density	mật độ trống chia đoạn bằng mật độ bố cục drum and bass mật độ tiết tấu Ni - Ten - Ichi - Ryu
 lm-mommy-whats-a-record	Ableton	https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html	parallel progressions	dịch song song hợp âm hợp âm song song parallel progressions dịch nguyên khối hợp âm Mommy What's a Record
+ff-q-dynamic	FabFilter	https://www.fabfilter.com/help/pro-q/using/dynamic-eq	Dynamic Range	dynamic eq eq động dynamic range khi giọng gắt lúc giọng gắt Pro-Q 4 · Dynamic EQ
+ff-q-spectral	FabFilter	https://www.fabfilter.com/help/pro-q/using/spectral-dynamics	Spectral dynamics	spectral dynamics spectral mode động theo phổ nén cả dải Pro-Q 4 · Spectral Dynamics
+ff-q-solo	FabFilter	https://www.fabfilter.com/help/pro-q/using/solo	headphones icon	band solo solo tai nghe nghe riêng dải Pro-Q 4 · Solo
+ff-q-piano	FabFilter	https://www.fabfilter.com/help/pro-q/using/pianodisplay	Piano Display	piano display bàn phím piano bàn phím đàn trục tần số Pro-Q 4 · Piano display
+ff-q-stereo	FabFilter	https://www.fabfilter.com/help/pro-q/using/stereo	split button	split tách band trái phải left right mid side Pro-Q 4 · Stereo options
+ff-q-phase	FabFilter	https://www.fabfilter.com/help/pro-q/using/processingmode	Linear Phase	linear phase natural phase zero latency pre ringing pha tuyến tính Pro-Q 4 · Processing mode
+ff-q-analyzer	FabFilter	https://www.fabfilter.com/help/pro-q/using/analyzer	Resolution	resolution độ phân giải analyzer nhìn nốt trầm Pro-Q 4 · Spectrum analyzer
+ff-q-match	FabFilter	https://www.fabfilter.com/help/pro-q/using/eqmatch	EQ Match	eq match khớp phổ so phổ tham chiếu Pro-Q 4 · EQ Match
+ff-q-grab	FabFilter	https://www.fabfilter.com/help/pro-q/using/spectrumgrab	Spectrum Grab	spectrum grab kéo đỉnh phổ bắt đỉnh phổ Pro-Q 4 · Spectrum Grab
+ff-c-range	FabFilter	https://www.fabfilter.com/help/pro-c/using/dynamicscontrols	Range	range giới hạn số db mức nén tối đa giới hạn độ nén Pro-C 3 · Dynamics controls
+ff-c-attack	FabFilter	https://www.fabfilter.com/help/pro-c/using/timecontrols	Attack	attack đầu tiếng giữ đầu trống đầu snare Pro-C 3 · Time controls
+ff-c-sidechain	FabFilter	https://www.fabfilter.com/help/pro-c/using/sidechainsection	side chain filtering	sidechain side chain lọc bass tín hiệu điều khiển Pro-C 3 · Side chain section
+ff-c-display	FabFilter	https://www.fabfilter.com/help/pro-c/using/displays	knee display	knee display đồ thị knee đường cong nén hiển thị knee Pro-C 3 · Displays and metering
+ff-c-bypass	FabFilter	https://www.fabfilter.com/help/pro-c/using/outputoptions	Bypass	global bypass bypass bỏ qua xử lý so trước sau Pro-C 3 · Input and output options
+ff-l-workflow	FabFilter	https://www.fabfilter.com/help/pro-l/using/recommendedworkflow	Lock Output	lock output khóa đầu ra đổi preset đổi thiết lập sẵn Pro-L 2 · Recommended workflow
+ff-l-linking	FabFilter	https://www.fabfilter.com/help/pro-l/using/advancedsettings	Channel Linking	channel linking liên kết kênh stereo link đỉnh lệch Pro-L 2 · Advanced settings
+ff-l-truepeak	FabFilter	https://www.fabfilter.com/help/pro-l/using/truepeaklimiting	inter-sample peaks	true peak đỉnh giữa các mẫu đỉnh liên mẫu inter sample Pro-L 2 · True peak limiting
+ff-l-meter	FabFilter	https://www.fabfilter.com/help/pro-l/using/metering	gain change	gain change đồng hồ giảm đồng hồ pro l mức đầu ra Pro-L 2 · Metering
+ff-l-loudness	FabFilter	https://www.fabfilter.com/help/pro-l/using/loudnessmetering	Integrated	integrated short term momentary đo loudness lufs Pro-L 2 · Loudness metering
+ff-l-oversampling	FabFilter	https://www.fabfilter.com/help/pro-l/using/oversampling	aliasing	oversampling aliasing lấy mẫu vượt lấy mẫu cao Pro-L 2 · Oversampling
+ff-l-dither	FabFilter	https://www.fabfilter.com/help/pro-l/using/dithering	Dithering	dither dithering noise shaping 16 bit giảm độ sâu bit Pro-L 2 · Dithering and noise shaping
+ff-l-unity	FabFilter	https://www.fabfilter.com/help/pro-l/using/outputoptions	Unity Gain	unity gain bù gain nghe tác động limiter so mức limiter Pro-L 2 · Input and output options
+ff-ds-trigger	FabFilter	https://www.fabfilter.com/help/pro-ds/using/basiccontrols	Audition Triggering	audition triggering nghe riêng âm xì tín hiệu kích hoạt âm xì Pro-DS · Basic controls
+ff-ds-split	FabFilter	https://www.fabfilter.com/help/pro-ds/using/advancedcontrols	Split Band	split band full band wide band nén toàn dải giảm dải cao Pro-DS · Advanced controls
+ff-ds-reduction	FabFilter	https://www.fabfilter.com/help/pro-ds/using/metering	highlighted parts	màu xanh đồng hồ hiển thị metering vùng sáng Pro-DS · Metering
+ff-r-ducking	FabFilter	https://www.fabfilter.com/help/pro-r/using/maincontrols	Ducking	ducking khi có giọng vang lùi né giọng Pro-R 2 · Main controls
+ff-r-decay	FabFilter	https://www.fabfilter.com/help/pro-r/using/decayrateEQ	Decay Rate EQ	decay rate eq thời gian vang theo tần số đuôi vang trầm tắt nhanh hơn Pro-R 2 · Decay Rate EQ
+ff-r-post	FabFilter	https://www.fabfilter.com/help/pro-r/using/postEQ	Post EQ	post eq lọc đuôi vang màu tiếng vang eq sau reverb Pro-R 2 · Post EQ
+ff-r-ir	FabFilter	https://www.fabfilter.com/help/pro-r/using/irimport	impulse response	impulse response nạp ir nhập ir mô phỏng phòng ir import Pro-R 2 · Impulse response import
+ff-mb-time	FabFilter	https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols	Attack	attack phần trăm tốc độ nén thời gian attack Pro-MB · Basic band controls
+ff-mb-free	FabFilter	https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols	Band/Free	free band free kích hoạt dải khác dải dò tách vùng dò Pro-MB · Expert band controls
+ff-mb-phase	FabFilter	https://www.fabfilter.com/help/pro-mb/using/processingmode	Dynamic Phase	dynamic phase minimum phase pha động pha tối thiểu Pro-MB · Processing mode

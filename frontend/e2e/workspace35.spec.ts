@@ -3,6 +3,36 @@ import { test } from "./server";
 import { fixture } from "./coach-flow";
 
 test(
+  "PC Coach offers a stock EQ exercise and clears incompatible plugin steps",
+  { tag: "@pc" },
+  async ({ page, server }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const article = coach.locator("article");
+    const ask = async (question: string) => {
+      await coach.getByLabel("Câu hỏi cho Coach").fill(question);
+      await coach.getByText("Hỏi Coach", { exact: true }).click();
+    };
+    await ask("Trong Pro-Q 4 cách dùng Dynamic EQ?");
+    await expect(
+      article.getByRole("link", { name: /FabFilter.*Pro-Q 4.*Dynamic EQ/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://www.fabfilter.com/help/pro-q/using/dynamic-eq#:~:text=Dynamic%20Range",
+    );
+    await expect(article).toContainText("Không cần mua plugin");
+    await article.getByText("Bài tập và lịch ôn", { exact: true }).click();
+    await expect(article.getByText(/EQ có sẵn/).first()).toBeVisible();
+    await ask("Pro-Q 3 có Spectral Dynamics không?");
+    await expect(article).toContainText("cho Pro-Q 3");
+    await expect(article).toContainText("tài liệu cho Pro-Q 4");
+    await expect(article.locator("a")).toHaveCount(0);
+    await expect(article).not.toContainText("EQ có sẵn");
+  },
+);
+
+test(
   "PC Coach clears unsupported workstation steps and still teaches meter",
   { tag: "@pc" },
   async ({ page, server }, info) => {

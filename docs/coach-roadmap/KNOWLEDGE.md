@@ -45,3 +45,5 @@ Mục Song mode · Total Time dùng cùng trang Image-Line với tách Mixer và
 Piano roll · xem danh mục 13 thao tác trong DATA-COVERAGE. Tệp coach/coach_notes.json, coach/references.tsv và tools/coverage35.json. Tài liệu nguồn chỉ lưu định vị và metadata. Không thay quyền embedding.
 
 6951b34 · 12 bài Audacity đưa tổng số bài đủ trường lên 231, gồm 223 thuộc 11 mục tiêu. Vị trí từng bài ở DATA-COVERAGE.md. Không lưu nội dung gốc, không huấn luyện. Từ khóa về tiếng ồn đều dẫn tới [Noise Reduction](https://manual.audacityteam.org/man/noise_reduction.html). Chưa có hướng dẫn thao tác đã đối chiếu cho Cubase, REAPER, Logic Pro và nhiều DAW khác. Nhận diện được tên phần mềm chỉ giúp lọc hướng dẫn không tương thích.
+
+Sau 0d5209c · 283 bản ghi, 281 bài với 272 URL và 281 vị trí. 273 bài thuộc phân bổ, 8 bổ trợ. 16 tên nhà xuất bản, chưa xác nhận độc lập. Chỉ 59 bài cho phép nhúng trường bài tập đã cấp quyền. Các trang FabFilter chỉ dùng để dẫn nguồn. Không tải plugin, không sao chép nguyên văn hay huấn luyện. Kiểm tra lại bằng python -m tools.coverage35 và python -m tools.coach_kb audit.

@@ -95,3 +95,5 @@ Mở Studio → Phân tích và hỏi “Phân biệt nhịp 3/4 và 6/8”. Ngh
 - [Nhóm nốt lặp](https://learningmusic.ableton.com/make-melodies/praxis.html) · Hỏi “Nhóm nốt lệch phách khi lặp mà tempo vẫn đều”. Thử lặp 12 bước để nghe khi hai lớp trùng lại.
 
 Mẫu âm là bài tập do ứng dụng tổng hợp, không trích bản nhạc gốc. Một lần nghe theo lưới chưa đủ để đánh giá kỹ năng. Thử gõ lại khi tắt âm, đổi tốc độ và lặp vào ngày khác.
+
+Hỏi “Trong Pro-Q 4 cách dùng Dynamic EQ?” rồi mở Bài tập và lịch ôn. Thử so một bản cắt EQ liên tục với một bản tự động hóa mức cắt đúng lúc chữ gắt xuất hiện. Nghe lại cả chữ nhẹ. Cách thử này minh họa thời điểm giảm, không mô phỏng bộ dò của plugin. Xem [hướng dẫn FabFilter](https://www.fabfilter.com/help/pro-q/using/dynamic-eq). Nếu hỏi phiên bản cũ như Pro-Q 3, Coach sẽ báo phạm vi tài liệu.

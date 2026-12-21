@@ -45,7 +45,7 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau đợt bài nhịp và bố cục
+## Phân bổ theo mục tiêu chính sau đợt FabFilter
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
@@ -57,14 +57,14 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Giai điệu và sáng tác | 15 | 45 | 30 |
 | Bố cục | 17 | 40 | 23 |
 | Thiết kế âm thanh | 35 | 35 | 0 |
-| Mixing | 21 | 55 | 34 |
-| Mastering | 8 | 25 | 17 |
-| Sản xuất giọng hát | 10 | 35 | 25 |
-| Luyện tai | 8 | 20 | 12 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 14 | 35 | 21 |
+| Luyện tai | 10 | 20 | 10 |
 | Sản xuất theo thể loại | 11 | 35 | 24 |
-| Tổng | 241 | 500 | 259 |
+| Tổng | 273 | 500 | 227 |
 
-249 bài có bài tập gồm 241 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+281 bài có bài tập gồm 273 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -182,3 +182,40 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Mommy What's a Record](https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html) · Dịch nguyên hình hợp âm để tạo chuyển động song song.
 
 18 bài gốc, đối chiếu 18 vị trí ở arrangeSources/collection.json. Số URL khác nhau tăng 16. Bài bố trí lớp từ một vòng lặp khác bài đổi thứ tự AAB và ABA. Bài đối chiếu hai lần điệp khúc trở lại khác bài xác định điểm chuyển giữa hai phần kề nhau. Hai cặp này dùng chung trang tham khảo. Không sao chép tác phẩm, lưu audio, giai điệu gốc hoặc cấp thêm quyền huấn luyện, nhúng.
+
+### FabFilter · 32 bài thực hành
+
+Đối chiếu mục hướng dẫn, URL và checksum trong ffManual/collection.json. 17 bài mixing, 9 mastering, 4 sản xuất giọng hát và 2 luyện tai. Bài tập tiếng Việt do dự án biên soạn. Người học có thể dùng công cụ sẵn có để nghe nguyên lý. Không khẳng định chúng tái tạo thuật toán của plugin.
+
+- [Pro-Q 4 · Dynamic EQ](https://www.fabfilter.com/help/pro-q/using/dynamic-eq) · Kiềm một vùng gắt ngắt quãng.
+- [Pro-Q 4 · Spectral Dynamics](https://www.fabfilter.com/help/pro-q/using/spectral-dynamics) · Xử lý cộng hưởng di chuyển trong một vùng tần số.
+- [Pro-Q 4 · Solo](https://www.fabfilter.com/help/pro-q/using/solo) · Xác định âm gây khó chịu bằng cách nghe riêng một vùng.
+- [Pro-Q 4 · Piano display](https://www.fabfilter.com/help/pro-q/using/pianodisplay) · Liên hệ vị trí EQ với tên nốt.
+- [Pro-Q 4 · Stereo options](https://www.fabfilter.com/help/pro-q/using/stereo) · Sửa lệch màu giữa hai kênh.
+- [Pro-Q 4 · Processing mode](https://www.fabfilter.com/help/pro-q/using/processingmode) · Nghe tác động của chế độ xử lý lên đầu tiếng trống.
+- [Pro-Q 4 · Spectrum analyzer](https://www.fabfilter.com/help/pro-q/using/analyzer) · Đọc phổ trầm và quan sát thay đổi nhanh.
+- [Pro-Q 4 · EQ Match](https://www.fabfilter.com/help/pro-q/using/eqmatch) · So màu hai lần thu mà vẫn giữ đặc điểm giọng.
+- [Pro-Q 4 · Spectrum Grab](https://www.fabfilter.com/help/pro-q/using/spectrumgrab) · Tạo band từ một đỉnh phổ và kiểm tra bằng tai.
+- [Pro-C 3 · Dynamics controls](https://www.fabfilter.com/help/pro-c/using/dynamicscontrols) · Đặt giới hạn cho mức giảm của máy nén.
+- [Pro-C 3 · Time controls](https://www.fabfilter.com/help/pro-c/using/timecontrols) · Tách phần đầu và thân tiếng khi chỉnh attack.
+- [Pro-C 3 · Side chain section](https://www.fabfilter.com/help/pro-c/using/sidechainsection) · Giảm ảnh hưởng của bass lên bộ dò nén.
+- [Pro-C 3 · Displays and metering](https://www.fabfilter.com/help/pro-c/using/displays) · Đọc vùng chuyển vào nén trên đồ thị.
+- [Pro-C 3 · Input and output options](https://www.fabfilter.com/help/pro-c/using/outputoptions) · So bản nén và bản gốc khi thiết lập gây trễ.
+- [Pro-L 2 · Recommended workflow](https://www.fabfilter.com/help/pro-l/using/recommendedworkflow) · Giữ điều kiện so sánh khi đổi preset limiter.
+- [Pro-L 2 · Advanced settings](https://www.fabfilter.com/help/pro-l/using/advancedsettings) · Nhận biết lệch ảnh stereo khi giới hạn đỉnh.
+- [Pro-L 2 · True peak limiting](https://www.fabfilter.com/help/pro-l/using/truepeaklimiting) · Kiểm tra đỉnh khi tái tạo tín hiệu.
+- [Pro-L 2 · Metering](https://www.fabfilter.com/help/pro-l/using/metering) · Phân biệt mức đầu ra với lượng limiter đang giảm.
+- [Pro-L 2 · Loudness metering](https://www.fabfilter.com/help/pro-l/using/loudnessmetering) · Phân biệt loudness cả bài với từng đoạn.
+- [Pro-L 2 · Oversampling](https://www.fabfilter.com/help/pro-l/using/oversampling) · Nghe ảnh hưởng của oversampling khi limiter làm việc mạnh.
+- [Pro-L 2 · Dithering and noise shaping](https://www.fabfilter.com/help/pro-l/using/dithering) · Tránh áp dụng dither hai lần khi hạ độ sâu bit.
+- [Pro-L 2 · Input and output options](https://www.fabfilter.com/help/pro-l/using/outputoptions) · Nghe limiter khi đã bù phần tăng mức.
+- [Pro-DS · Basic controls](https://www.fabfilter.com/help/pro-ds/using/basiccontrols) · Xác định đúng phụ âm kích hoạt de-esser.
+- [Pro-DS · Advanced controls](https://www.fabfilter.com/help/pro-ds/using/advancedcontrols) · So hai cách giảm âm xì của giọng.
+- [Pro-DS · Metering](https://www.fabfilter.com/help/pro-ds/using/metering) · Đối chiếu vệt giảm gain với lời hát.
+- [Pro-R 2 · Main controls](https://www.fabfilter.com/help/pro-r/using/maincontrols) · Giữ lời rõ mà vẫn nghe được đuôi vang.
+- [Pro-R 2 · Decay Rate EQ](https://www.fabfilter.com/help/pro-r/using/decayrateEQ) · Rút ngắn đuôi vang riêng ở vùng trầm.
+- [Pro-R 2 · Post EQ](https://www.fabfilter.com/help/pro-r/using/postEQ) · Đổi màu âm vang mà giữ đường tiếng trực tiếp.
+- [Pro-R 2 · Impulse response import](https://www.fabfilter.com/help/pro-r/using/irimport) · Kiểm tra giới hạn khi mô phỏng phòng từ đáp ứng xung.
+- [Pro-MB · Basic band controls](https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols) · Đọc thời gian vào nén của một band đa dải.
+- [Pro-MB · Expert band controls](https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols) · Điều khiển một vùng bằng năng lượng ở vùng khác.
+- [Pro-MB · Processing mode](https://www.fabfilter.com/help/pro-mb/using/processingmode) · So tác động của điểm chia khi chưa có nén.

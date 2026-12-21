@@ -78,13 +78,19 @@ def expand_music(text: str) -> str:
         ("nguong nen","compressor threshold"),
         ("dang song","waveform"),
         ("tich chap","convolution"),
-        ("da pha|doi tan so lay mau","resample poly"),
+        ("da pha|doi (?:tan so|toc do) lay mau","resample poly"),
         ("hann","hanning window"),
         ("hop length","librosa"),
     )
     for pattern,hint in glossary:
         if has(pattern):
             hints.append(hint)
+    # A conversion can specify only the input and output rates. Exclude
+    # spectral controls, where two frequencies describe a filter sweep.
+    if (has("scipy") and has("chuyen|doi|tang|ha|giam|sang|xuong|len")
+            and not has("eq|loc|filter|sweep|quyet|pho|fft|welch")
+            and len(re.findall(r"\b\d+(?:[.,]\d+)?\s*k?hz\b", text, re.I)) >= 2):
+        hints.append("resample poly sample rate")
     if has("hop am|diatonic") and has("giong thu|dieu thu|la thu|gam thu"):
         hints.append("hợp âm trong gam thứ diatonic minor")
     if has("not chin|them extension") and has("hop am|maj7") and not has("voicing|the rong"):
@@ -159,9 +165,37 @@ _HOSTS = {
 }
 _TOOLS = {"fl": "FL Studio", "live": "Ableton Live", "aud": "Audacity",
           "web": "Web Audio", "cs": "Csound", "sc": "SuperCollider"}
+_FAB = {"q":"4", "c":"3", "l":"2", "r":"2", "ds":"", "mb":""}
+_PRODUCT = re.compile(r"pro ?(ds|mb|q|c|l|r)(?: ?(\d+))?")
+
+
+def fabfilter_products(words: set[str]) -> set[str]:
+    # A phrase set includes both the short name and its versioned form.
+    # Only consider the short form if no explicit major version was supplied.
+    versions: dict[str,set[str]] = {}
+    for phrase in words:
+        if phrase.startswith("pro") and (match := _PRODUCT.fullmatch(phrase)):
+            product, version = match.groups()
+            versions.setdefault(product, set())
+            if version:
+                versions[product].add(version)
+    return {"Pro-" + key.upper() + (" " + version if version else "")
+            for key, numbers in versions.items() for version in numbers or {""}}
+
+
+def documented_product(name: str) -> str | None:
+    """Return the edition covered by the local manual, if any."""
+    product = name.partition(" ")[0]
+    key = product.removeprefix("Pro-").lower()
+    if not product.startswith("Pro-") or key not in _FAB:
+        return None
+    return (product + " " + _FAB[key]).strip()
 
 
 def platforms(words: set[str]) -> set[str]:
+    products = fabfilter_products(words)
+    if products:
+        return products
     names = {name for name, aliases in _HOSTS.items() if not aliases.isdisjoint(words)}
     # The FL sample Browser is not a Web Audio runtime.
     if words & {"browser","trinh duyet"} and not (
@@ -174,6 +208,12 @@ def platforms(words: set[str]) -> set[str]:
 
 def matches_platform(names: set[str], sid: str, daw: str | None = None) -> bool:
     """Keep transferable music concepts, restrict software-specific steps."""
+    if sid.startswith("ff-"):
+        key = sid.split("-")[1]
+        name = "Pro-" + key.upper()
+        return key in _FAB and (name in names or name + " " + _FAB[key] in names)
+    if any(name.startswith("Pro-") for name in names):
+        return False
     target = _TOOLS.get(sid.partition("-")[0], daw)
     return not names or target in (None, "DAW") or target in names
 
@@ -438,7 +478,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         if sid=="fl-velocity" and non_drum:
             return False
         return matches_platform(hosts,sid,daw)
-    if intent.source:
+    if intent.source and not any(name.startswith("Pro-") for name in hosts):
         if not compatible(intent.source):
             return version,[]
         generation,rows=lookup((intent.source,),root)
@@ -468,7 +508,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     harmonic_ratio=math_terms=={"so nguyen"} and bool({"boi am","hoa am bac","day hai am","harmonics"}&original)
     if math_terms and not harmonic_ratio and not ({"nhac","hop am","am giai","gam"}&concepts):
         return version,[]
-    current=catalog()
+    # Exclude unrelated products *before* the lexical cutoff. A generic
+    # control name such as Attack occurs in many unrelated manuals.
+    current=[r for r in catalog() if compatible(r["id"], r.get("daw"))]
     dictionary=vocabulary(tuple(sorted({fold(t) for row in current for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
     keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())
@@ -502,8 +544,6 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         for _,raw,bm in rows:
             r=json.loads(raw)
             if not permitted(r):
-                continue
-            if not compatible(r["id"],r.get("daw")):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts

@@ -1,0 +1,33 @@
+source	goal
+ff-q-dynamic	Trong Pro-Q 4 dùng Dynamic EQ để chỉ giảm lúc giọng gắt ra sao?
+ff-q-spectral	Spectral Dynamics trong Pro-Q khác nén cả dải thế nào?
+ff-q-solo	Giữ nút tai nghe Solo của Pro-Q để tìm dải bị ù ra sao?
+ff-q-piano	Pro Q đổi trục tần số thành bàn phím piano ở đâu?
+ff-q-stereo	Tách band trái phải bằng Split trong Pro-Q 4 thế nào?
+ff-q-phase	Chọn Natural Phase hay Linear Phase trong Pro-Q khi xử lý trống?
+ff-q-analyzer	Pro-Q chỉnh Resolution để nhìn nốt trầm rõ hơn được không?
+ff-q-match	EQ Match trong Pro-Q nên chọn bao nhiêu band khi so hai lần thu?
+ff-q-grab	Cách kéo đỉnh phổ thành một band bằng Spectrum Grab của Pro-Q
+ff-c-range	Pro-C 3 dùng Range để giới hạn số dB nén như thế nào?
+ff-c-attack	Attack trong Pro-C ảnh hưởng đầu tiếng snare ra sao?
+ff-c-sidechain	Trong Pro-C làm sao lọc bass khỏi sidechain để máy nén bớt nhún?
+ff-c-display	Nhìn đồ thị knee của Pro-C 3 để hiểu đoạn chuyển vào nén thế nào?
+ff-c-bypass	Tại sao nên thử Global Bypass của Pro-C khi bật lookahead?
+ff-l-workflow	Pro-L 2 có giữ mức đầu ra khi đổi preset với Lock Output không?
+ff-l-linking	Channel Linking của Pro-L ảnh hưởng vị trí stereo khi có đỉnh lệch bên nào?
+ff-l-truepeak	True Peak Limiting trên Pro-L có tác dụng với đỉnh giữa các mẫu ra sao?
+ff-l-meter	Đọc gain change và mức đầu ra trên đồng hồ Pro-L 2
+ff-l-loudness	Loudness Integrated và Short Term trong Pro-L khác nhau ở đâu?
+ff-l-oversampling	Pro-L 2 tăng oversampling để giảm aliasing có tốn CPU không?
+ff-l-dither	Dùng dither của Pro-L khi xuất bản 16 bit thế nào?
+ff-l-unity	Nút Unity Gain trong Pro-L giúp nghe tác động limiter như thế nào?
+ff-ds-trigger	Cách nghe riêng âm xì bằng Audition Triggering của Pro-DS
+ff-ds-split	Split Band trên Pro-DS khác nén toàn dải giọng thế nào?
+ff-ds-reduction	Vùng màu xanh trên đồng hồ Pro-DS cho biết chữ nào bị giảm?
+ff-r-ducking	Pro-R 2 giảm đuôi vang khi có giọng bằng Ducking thế nào?
+ff-r-decay	Muốn trầm của đuôi reverb tắt nhanh hơn bằng Decay Rate EQ trong Pro-R
+ff-r-post	Post EQ của Pro-R 2 thay đổi màu tiếng vang như thế nào?
+ff-r-ir	Nạp impulse response vào Pro-R 2 có tái tạo phòng y hệt không?
+ff-mb-time	Vì sao Pro-MB hiển thị Attack theo phần trăm?
+ff-mb-free	Chế độ Free trong Pro-MB để dải này kích hoạt dải khác thế nào?
+ff-mb-phase	Dynamic Phase của Pro-MB khác Minimum Phase khi không nén ra sao?

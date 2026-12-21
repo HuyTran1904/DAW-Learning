@@ -161,6 +161,11 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             hosts = followup_hosts or kb.platforms(kb.phrases(q.question))
             if len(hosts)==1 and result.scope=="knowledge":
                 host = next(iter(hosts))
+                edition = kb.documented_product(host)
+                if edition and " " in host and host != edition:
+                    return clarify(
+                        f"Chưa có hướng dẫn đã kiểm chứng cho {host}.",
+                        f"Kho hiện có tài liệu cho {edition}. Hãy hỏi về nguyên lý chung hoặc kiểm tra lại phiên bản đang dùng.")
                 return Advice(
                     scope="missing",
                     summary=f"Chưa tìm thấy hướng dẫn đã kiểm chứng cho thao tác này trong {host}.",
@@ -249,6 +254,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 if result.scope=="knowledge":
                     result.sources=result.sources[:1]
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")
+        if result.scope == "knowledge" and candidates[0].get("product"):
+            result.next_action += " Không cần mua plugin. Mở Bài tập và lịch ôn để thử với công cụ sẵn có."
         ban=kb.revoked(root)
         used={s.id for s in result.sources}
         current={}

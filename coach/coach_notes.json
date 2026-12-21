@@ -8602,5 +8602,1922 @@
       "exception": "Khi có giọng hát cố định, nghe cùng lời trước khi quyết định giữ các nốt ngoài gam."
     },
     "evidence": "creative-option"
+  },
+  {
+    "id": "ff-q-dynamic",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/dynamic-eq",
+    "locator": "Dynamic Range",
+    "topics": "dynamic eq eq động dynamic range khi giọng gắt lúc giọng gắt Pro-Q 4 · Dynamic EQ",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:21.124047+00:00",
+    "checksum": "41ad62db122b8a86a8b1fa4183d9d3db3cb72f2f3e5e63d5b7e5e18b030db682",
+    "section": "Pro-Q 4 · Dynamic EQ · Dynamic Range",
+    "title": "Pro-Q 4 · Dynamic EQ",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · Đặt một band ở vùng gắt. Thử phạm vi giảm nhỏ, xem lúc nào đường EQ dịch xuống.",
+    "revision": "c7a01f8429d12f84d067233102e6261204a74763357bd9d042f83beceacbb0e7",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/dynamic-eq",
+    "concepts": [
+      "dynamic eq",
+      "eq động",
+      "dynamic range",
+      "khi giọng gắt",
+      "lúc giọng gắt"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Kiềm một vùng gắt ngắt quãng",
+    "beginner": "Nghe cả chữ nhẹ lẫn chữ mạnh. Chỉ muốn hạ dải chói ở những chữ nổi lên quá mức? Hãy thử giảm theo tín hiệu.",
+    "technical": "Gain của dải EQ động thay đổi theo tín hiệu. Dynamic Range giới hạn mức biến thiên quanh thiết lập tĩnh.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Pro-Q 4 dùng Dynamic EQ để chỉ giảm lúc giọng gắt ra sao?",
+      "condition": "Với EQ có sẵn, so một bản cắt liên tục và một bản tự động hóa cùng mức cắt chỉ tại chữ gắt.",
+      "check": "Nghe một chữ nhỏ ngay trước chữ gắt rồi tới chữ gắt. Xác nhận chữ nhỏ có giữ độ sáng ban đầu.",
+      "pitfall": "Cắt sâu ngay từ đầu và quên nghe chữ nhỏ.",
+      "exception": "Đường tự động hóa chỉ mô phỏng sự khác nhau về thời điểm, không thay thế bộ dò động."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-spectral",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/spectral-dynamics",
+    "locator": "Spectral dynamics",
+    "topics": "spectral dynamics spectral mode động theo phổ nén cả dải Pro-Q 4 · Spectral Dynamics",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:24.314456+00:00",
+    "checksum": "261c3f02a5db50c75d404759e42773bf2772814f0861313a8ea0f424ff947514",
+    "section": "Pro-Q 4 · Spectral Dynamics · Spectral dynamics",
+    "title": "Pro-Q 4 · Spectral Dynamics",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · So Spectral với band động cùng bề rộng trên một cụm nốt có tiếng rít thay đổi.",
+    "revision": "16de0d9fee3d52d8bf704573e9030f0f3229e47ec4b539a3eeadd8a1452fd7df",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/spectral-dynamics",
+    "concepts": [
+      "spectral dynamics",
+      "spectral mode",
+      "động theo phổ",
+      "nén cả dải"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Xử lý cộng hưởng di chuyển trong một vùng tần số",
+    "beginner": "Hình dung một vùng có vài tiếng rít thay phiên nhau. Bạn có thể muốn hạ riêng tiếng đang trồi lên.",
+    "technical": "Chế độ Spectral tác động chọn lọc trong band. EQ động thông thường thay gain của cả band khi được kích hoạt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Spectral Dynamics trong Pro-Q khác nén cả dải thế nào?",
+      "condition": "Trong DAW, trộn hợp âm êm với hai nốt cao luân phiên. Đối chiếu cắt rộng với hai điểm cắt hẹp tự vẽ.",
+      "check": "Theo dõi nốt rít và một nốt nền gần đó. Nghe lại khi tắt xử lý để kiểm tra phần bị mất.",
+      "pitfall": "Nghe riêng tiếng rít rồi bỏ qua âm nền.",
+      "exception": "Các điểm cắt cố định không tự bám theo cộng hưởng."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-solo",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/solo",
+    "locator": "headphones icon",
+    "topics": "band solo solo tai nghe nghe riêng dải Pro-Q 4 · Solo",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:26.333168+00:00",
+    "checksum": "a61718b537a24f9a7179b88c470a12e78cb9da5df96b1491f0ba1e1e3dd7dfae",
+    "section": "Pro-Q 4 · Solo · headphones icon",
+    "title": "Pro-Q 4 · Solo",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "ear",
+    "genres": [],
+    "note": "Pro-Q 4 · Giữ nút hình tai nghe của band để nghe riêng, di chuyển chậm rồi thả nút.",
+    "revision": "bf5b3d15c11549e70429543fd341d42f962cf756e13361bf0b09794e5cb032f1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/solo",
+    "concepts": [
+      "band solo",
+      "solo",
+      "tai nghe",
+      "nghe riêng dải"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Nghe theo dải"
+    ],
+    "objective": "Xác định âm gây khó chịu bằng cách nghe riêng một vùng",
+    "beginner": "Nghe cô lập giúp tìm tiếng ù. Luôn trở lại cả bản phối để biết tiếng ấy có thực sự cản trở hay không.",
+    "technical": "Solo cô lập vùng liên quan tới band đang chọn. Cảm giác to khi nghe riêng chưa cho biết cần cắt bao nhiêu.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Giữ nút tai nghe Solo của Pro-Q để tìm dải bị ù ra sao?",
+      "condition": "Nếu chỉ có EQ cơ bản, trên bản sao dùng lọc thông cao và thông thấp để giới hạn một vùng. So với toàn dải.",
+      "check": "Chỉ ra cùng tiếng ù ở hai vị trí khác nhau rồi thử một mức cắt nhỏ trong cả bản.",
+      "pitfall": "Tăng gain lớn trong lúc dò.",
+      "exception": "Tiếng trầm nền có thể là nốt nhạc cần giữ."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-piano",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/pianodisplay",
+    "locator": "Piano Display",
+    "topics": "piano display bàn phím piano bàn phím đàn trục tần số Pro-Q 4 · Piano display",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:30.117154+00:00",
+    "checksum": "0f330dd37cb23bf821175843fa6a34468cbaf6dfaa1f27188e666994c68c2b17",
+    "section": "Pro-Q 4 · Piano display · Piano Display",
+    "title": "Pro-Q 4 · Piano display",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "ear",
+    "genres": [],
+    "note": "Pro-Q 4 · Bật Piano Display ở dưới bên trái. Đặt band gần đỉnh cần tìm và xem phím tương ứng.",
+    "revision": "e48380a36372891689ec027643cb55070f4a459a6f69f2386c98c83e523cea60",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/pianodisplay",
+    "concepts": [
+      "piano display",
+      "bàn phím piano",
+      "bàn phím đàn",
+      "trục tần số"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Nghe theo dải"
+    ],
+    "objective": "Liên hệ vị trí EQ với tên nốt",
+    "beginner": "Thử đàn theo tiếng ngân, sau đó so phím vừa tìm với vùng phổ đang sáng.",
+    "technical": "Piano Display biểu diễn vị trí tần số theo nốt. Nhiều đỉnh có thể cùng thuộc một nguồn do họa âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro Q đổi trục tần số thành bàn phím piano ở đâu?",
+      "condition": "Tạo một nốt sin bằng nhạc cụ có sẵn. Chơi thêm nốt cao hơn một quãng tám và quan sát phổ.",
+      "check": "Kiểm tra tên nốt lặp lại và tần số xấp xỉ gấp đôi. Đổi sang tiếng giàu họa âm để nghe lại.",
+      "pitfall": "Nhìn đỉnh lớn nhất rồi khẳng định đó là nốt gốc.",
+      "exception": "Sóng phức có thể có họa âm mạnh hơn âm cơ bản."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-stereo",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/stereo",
+    "locator": "split button",
+    "topics": "split tách band trái phải left right mid side Pro-Q 4 · Stereo options",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:32.207486+00:00",
+    "checksum": "b3377308b2f8e823aa0c25f7c491d571b3a9ec6951e4cc495eeb710e91849ec3",
+    "section": "Pro-Q 4 · Stereo options · split button",
+    "title": "Pro-Q 4 · Stereo options",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · Chọn xử lý trái và phải, dùng Split trên band rồi chỉ sửa bản phía có tiếng chói.",
+    "revision": "b8804cfd5bd09c7829d837c8a95314c03afda2b5f262af8eac5924e77503222f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/stereo",
+    "concepts": [
+      "split",
+      "tách band",
+      "trái phải",
+      "left right",
+      "mid side",
+      "stereo options"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Sửa lệch màu giữa hai kênh",
+    "beginner": "Khi một bên chói hơn, hãy kiểm tra từng bên trước khi đổi màu cả bản.",
+    "technical": "Split tạo hai bản của band để xử lý riêng từng thành phần stereo. Trái và phải khác với cặp Mid và Side.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tách band trái phải bằng Split trong Pro-Q 4 thế nào?",
+      "condition": "Tách bản thu stereo của bạn thành hai kênh mono đặt về đúng phía. Chỉnh EQ một bên rồi ghép nghe lại.",
+      "check": "Đảo tai trái phải để kiểm tra vấn đề có đi theo tín hiệu. Gộp mono và so với gốc.",
+      "pitfall": "Chỉnh lệch kênh vì tai nghe đặt chưa khít.",
+      "exception": "Hai kênh có nhạc cụ khác nhau có thể vốn đã khác màu."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-phase",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/processingmode",
+    "locator": "Linear Phase",
+    "topics": "linear phase natural phase zero latency pre ringing pha tuyến tính Pro-Q 4 · Processing mode",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:34.289863+00:00",
+    "checksum": "784c045368b6d66026c9925f42ad7a83d8865b92fd172d62f88aa40b0bbf29c5",
+    "section": "Pro-Q 4 · Processing mode · Linear Phase",
+    "title": "Pro-Q 4 · Processing mode",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · Giữ cùng band và tần số cắt, so Natural Phase với Linear Phase trên trống ngắt tiếng.",
+    "revision": "13d2f936620bfeeb3fd23a177a83d528c7bb798d3e9265349e5cf362ebefd664",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/processingmode",
+    "concepts": [
+      "linear phase",
+      "natural phase",
+      "zero latency",
+      "pre ringing",
+      "pha tuyến tính",
+      "processing mode"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Nghe tác động của chế độ xử lý lên đầu tiếng trống",
+    "beginner": "So khoảng ngay trước cú trống rồi tới chính cú đánh. Chế độ tuyến tính cũng có đánh đổi.",
+    "technical": "Linear Phase có độ trễ và có thể tạo dao động trước xung. Natural Phase và Zero Latency là các lựa chọn khác của bộ EQ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chọn Natural Phase hay Linear Phase trong Pro-Q khi xử lý trống?",
+      "condition": "Với EQ có chế độ pha sẵn có, xuất hai đoạn cùng mốc. Nếu thiếu chế độ, dùng bản gốc để tập tìm đầu xung.",
+      "check": "Phóng to ngay trước đỉnh đầu, so thời điểm và nghe tiếng mờ xuất hiện sớm nếu có.",
+      "pitfall": "Bỏ qua lệch mốc do độ trễ.",
+      "exception": "Khó nghe khác biệt với đường EQ nhẹ. Bản gốc không thay phép so hai thuật toán."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-analyzer",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/analyzer",
+    "locator": "Resolution",
+    "topics": "resolution độ phân giải analyzer nhìn nốt trầm Pro-Q 4 · Spectrum analyzer",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:36.306529+00:00",
+    "checksum": "b234873e8ad15b6e7680a91ceb208511d368a46c0b70376e056b7e45b4213db3",
+    "section": "Pro-Q 4 · Spectrum analyzer · Resolution",
+    "title": "Pro-Q 4 · Spectrum analyzer",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · Tăng Resolution trong bảng analyzer. Giữ EQ phẳng và so độ rõ ở vùng thấp.",
+    "revision": "ab51f44e4eb9b171db9da1da6a25eb0768cae96e8a5a41ec66d2a26d14e1bb0b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/analyzer",
+    "concepts": [
+      "resolution",
+      "độ phân giải",
+      "analyzer",
+      "nhìn nốt trầm",
+      "spectrum analyzer"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Đọc phổ trầm và quan sát thay đổi nhanh",
+    "beginner": "Muốn nhìn rõ hai nốt trầm gần nhau, máy cần quan sát tín hiệu đủ lâu.",
+    "technical": "Tăng Resolution dùng nhiều mẫu hơn để phân biệt tần số thấp. Đổi lại, hình phổ phản ứng chậm hơn với chuyển động nhanh.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro-Q chỉnh Resolution để nhìn nốt trầm rõ hơn được không?",
+      "condition": "Dùng bộ phân tích phổ sẵn có, phát hai nốt trầm gần nhau rồi thêm một cú gõ ngắn. Đổi chiều dài cửa sổ.",
+      "check": "Đếm số đỉnh tách được và so thời gian đỉnh gõ còn hiện. Xác nhận âm phát không thay đổi.",
+      "pitfall": "Coi thay đổi hình vẽ là tác động EQ.",
+      "exception": "Cửa sổ và cách làm mượt ảnh hưởng kết quả nhìn thấy."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-match",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/eqmatch",
+    "locator": "EQ Match",
+    "topics": "eq match khớp phổ so phổ tham chiếu Pro-Q 4 · EQ Match",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:38.339768+00:00",
+    "checksum": "f1a64b78baf942b86b6a8af9bb809797596f612a7a98a0c2401013eb5b329f01",
+    "section": "Pro-Q 4 · EQ Match",
+    "title": "Pro-Q 4 · EQ Match",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · So hai đoạn cùng lời. Trong EQ Match thử ít band trước rồi tăng và nghe lại.",
+    "revision": "abe2335c74b4d35431141c4c6ba7c2eebc8c8eb42e7c5ac9cf68b23dd749d7d0",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/eqmatch",
+    "concepts": [
+      "eq match",
+      "khớp phổ",
+      "so phổ tham chiếu"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "So màu hai lần thu mà vẫn giữ đặc điểm giọng",
+    "beginner": "Dùng bản thu tốt làm mốc sáng tối. Thử sửa xu hướng lớn trước những gợn nhỏ.",
+    "technical": "EQ Match ước lượng chênh lệch phổ. Số band lớn cho phép khớp nhiều chi tiết hơn, kể cả chi tiết riêng của câu hát.",
+    "require_concept": true,
+    "exercise": {
+      "question": "EQ Match trong Pro-Q nên chọn bao nhiêu band khi so hai lần thu?",
+      "condition": "Dùng hai lần thu của chính bạn. Nếu chỉ có EQ thường, quan sát phổ trung bình rồi thử một đường chỉnh rộng ở bản thứ hai.",
+      "check": "Kiểm tra một câu chưa dùng để so phổ và cân mức nghe. Nghe phụ âm và hơi thở.",
+      "pitfall": "Cố khớp phổ của hai phần có phối khí khác hẳn nhau.",
+      "exception": "Khớp phổ không khôi phục được cách phát âm hoặc vị trí micro."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-q-grab",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-q/using/spectrumgrab",
+    "locator": "Spectrum Grab",
+    "topics": "spectrum grab kéo đỉnh phổ bắt đỉnh phổ Pro-Q 4 · Spectrum Grab",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:40.435725+00:00",
+    "checksum": "8db168f87bd63b61270a4097953f7a43f830013c89a87ad858a8b9f4bd4d4e52",
+    "section": "Pro-Q 4 · Spectrum Grab",
+    "title": "Pro-Q 4 · Spectrum Grab",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-Q 4 · Giữ chuột trên phổ tới khi chọn được đỉnh, kéo nhẹ xuống rồi kiểm tra band mới.",
+    "revision": "78950db652eb19c86fc0a4ad3ba4995a10cb42f62b4ad161081239aa654a36c6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-q/using/spectrumgrab",
+    "concepts": [
+      "spectrum grab",
+      "kéo đỉnh phổ",
+      "bắt đỉnh phổ"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Tạo band từ một đỉnh phổ và kiểm tra bằng tai",
+    "beginner": "Một đỉnh nhô cao là nơi để thử nghe. Có thể đó là thành phần chính của nhạc cụ.",
+    "technical": "Spectrum Grab cho phép kéo một đỉnh hiển thị để tạo band. Center và bề rộng cần được kiểm tra tiếp trong bản phối.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách kéo đỉnh phổ thành một band bằng Spectrum Grab của Pro-Q",
+      "condition": "Trên EQ hiện có, đọc tần số đỉnh bền ở một nốt kéo dài, tạo bell thủ công và giảm nhẹ.",
+      "check": "Phát nốt kề bên rồi bypass. Nếu tiếng yếu hẳn khi giai điệu đổi, thử giảm mức cắt.",
+      "pitfall": "Cắt hết mọi đỉnh nhìn thấy.",
+      "exception": "Đỉnh bám cao độ có thể di chuyển cùng giai điệu."
+    },
+    "evidence": "technical",
+    "product": "Pro-Q 4"
+  },
+  {
+    "id": "ff-c-range",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-c/using/dynamicscontrols",
+    "locator": "Range",
+    "topics": "range giới hạn số db mức nén tối đa giới hạn độ nén Pro-C 3 · Dynamics controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:42.466938+00:00",
+    "checksum": "ac979c8be68203f9a60358060b4650769c89fc55ab9c04381c6919b4bfbeaa89",
+    "section": "Pro-C 3 · Dynamics controls · Range",
+    "title": "Pro-C 3 · Dynamics controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-C 3 · Dùng đoạn có hai mức lớn khác nhau. Thu hẹp Range khi giữ nguyên Ratio và Threshold.",
+    "revision": "fe9a3afee3374a909c4225592c3a041b93afd707cb3ee539eaa23d95aa06e5db",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-c/using/dynamicscontrols",
+    "concepts": [
+      "range",
+      "giới hạn số db",
+      "mức nén tối đa",
+      "giới hạn độ nén",
+      "dynamics controls"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Đặt giới hạn cho mức giảm của máy nén",
+    "beginner": "Khi vài chữ bất ngờ quá mạnh, bạn có thể muốn máy nén chỉ hạ đến một mức nhất định.",
+    "technical": "Range giới hạn biên độ thay đổi gain. Ratio mô tả tương quan mức vào và mức ra sau ngưỡng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro-C 3 dùng Range để giới hạn số dB nén như thế nào?",
+      "condition": "Nếu máy nén của bạn thiếu Range, vẽ hai đường volume cho cùng một đoạn. Chặn mức giảm sâu nhất ở một đường.",
+      "check": "Đọc mức giảm lớn nhất rồi nghe xem chữ lớn có còn nhô quá xa so với chữ nhẹ.",
+      "pitfall": "Nhầm giới hạn mức giảm với trần đầu ra.",
+      "exception": "Tự động hóa volume minh họa giới hạn nhưng không tái hiện bộ dò của compressor."
+    },
+    "evidence": "technical",
+    "product": "Pro-C 3"
+  },
+  {
+    "id": "ff-c-attack",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-c/using/timecontrols",
+    "locator": "Attack",
+    "topics": "attack đầu tiếng giữ đầu trống đầu snare Pro-C 3 · Time controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:44.474564+00:00",
+    "checksum": "209767ad2774300014d9e8b5353425bbde44ed60ee5096031a876bc80355d6c3",
+    "section": "Pro-C 3 · Time controls · Attack",
+    "title": "Pro-C 3 · Time controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-C 3 · Với một tiếng snare lặp đều, so Attack ngắn và dài. Giữ nguyên ngưỡng, tỷ lệ và release.",
+    "revision": "a10e382242cfd3ae084e7d86c907094d279638a2bca0b2392d1d8c35e649a387",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-c/using/timecontrols",
+    "concepts": [
+      "attack",
+      "đầu tiếng",
+      "giữ đầu trống",
+      "đầu snare",
+      "time controls"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Tách phần đầu và thân tiếng khi chỉnh attack",
+    "beginner": "Một cú trống gồm khoảnh khắc bật lên và phần ngân sau đó. Nghe riêng hai phần khi thay tốc độ vào nén.",
+    "technical": "Attack chi phối tốc độ áp dụng nén. Tác động thực còn phụ thuộc kiểu nén và hình bao tín hiệu.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Attack trong Pro-C ảnh hưởng đầu tiếng snare ra sao?",
+      "condition": "Dùng compressor bất kỳ có Attack. Tắt bù mức tự động nếu có rồi cân mức nghe hai bản sau xử lý.",
+      "check": "Nghe đầu cú đánh và thân trống ở cùng mức cảm nhận. So hình sóng quanh lần đánh đầu tiên.",
+      "pitfall": "Đổi cả ngưỡng nén để hai kim luôn chỉ như nhau.",
+      "exception": "Đầu tiếng bị cắt từ bản thu khó khôi phục bằng attack."
+    },
+    "evidence": "technical",
+    "product": "Pro-C 3"
+  },
+  {
+    "id": "ff-c-sidechain",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-c/using/sidechainsection",
+    "locator": "side chain filtering",
+    "topics": "sidechain side chain lọc bass tín hiệu điều khiển Pro-C 3 · Side chain section",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:46.539557+00:00",
+    "checksum": "25feda718066b7b77010e5651a38cff9d61e83b0ac9da996784c297b1f19dd3c",
+    "section": "Pro-C 3 · Side chain section · side chain filtering",
+    "title": "Pro-C 3 · Side chain section",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-C 3 · Thử lọc bớt trầm trong side chain, giữ nguyên thiết lập nén và nghe đường chính.",
+    "revision": "55f478784d0e58b55aaeb4496d8f76c5db870a5275a729aa96139c722bc2d779",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-c/using/sidechainsection",
+    "concepts": [
+      "sidechain",
+      "side chain",
+      "lọc bass",
+      "tín hiệu điều khiển",
+      "side chain section"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Giảm ảnh hưởng của bass lên bộ dò nén",
+    "beginner": "Nếu cứ có tiếng trầm là cả bản bị hạ xuống, hãy xem máy nén đang nghe tín hiệu nào.",
+    "technical": "Bộ lọc side chain thay đổi tín hiệu dùng để ra quyết định nén. Việc lọc nhánh dò khác với cắt bass trên đường âm chính.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Pro-C làm sao lọc bass khỏi sidechain để máy nén bớt nhún?",
+      "condition": "Dùng một đoạn có kick xen với hợp âm dài. Nếu compressor không có bộ lọc dò, chỉ đánh dấu lúc kim giảm theo kick.",
+      "check": "So gain reduction ở cú kick và khoảng giữa hai cú. Kiểm tra tiếng hợp âm có bớt nhún.",
+      "pitfall": "Đặt bộ lọc trên cả bản mix trong khi muốn sửa tín hiệu dò.",
+      "exception": "Bỏ quá nhiều trầm ở bộ dò có thể để đỉnh thấp đi qua."
+    },
+    "evidence": "technical",
+    "product": "Pro-C 3"
+  },
+  {
+    "id": "ff-c-display",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-c/using/displays",
+    "locator": "knee display",
+    "topics": "knee display đồ thị knee đường cong nén hiển thị knee Pro-C 3 · Displays and metering",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:48.548460+00:00",
+    "checksum": "99735ec644b9c8c5bcffa095518f11bae0c4072584eea715d2bc14f0cc33b470",
+    "section": "Pro-C 3 · Displays and metering · knee display",
+    "title": "Pro-C 3 · Displays and metering",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-C 3 · Bật hiển thị knee rồi đổi độ mềm của đoạn chuyển. So đường cong quanh ngưỡng.",
+    "revision": "ce37dd547ea08009bef513047600ed636cc1c3dc928df8dd3a9629004248ecc4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-c/using/displays",
+    "concepts": [
+      "knee display",
+      "đồ thị knee",
+      "đường cong nén",
+      "hiển thị knee",
+      "displays and metering"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Đọc vùng chuyển vào nén trên đồ thị",
+    "beginner": "Theo dõi độ lớn đi vào và đi ra khi âm mạnh dần. Đường cong giúp thấy máy bắt đầu hạ mức ở đâu.",
+    "technical": "Đồ thị knee diễn tả quan hệ mức vào và ra theo Threshold, Ratio và Knee. Nó không cho biết toàn bộ diễn biến theo thời gian.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nhìn đồ thị knee của Pro-C 3 để hiểu đoạn chuyển vào nén thế nào?",
+      "condition": "Với compressor có knee, phát ba nốt dài cùng cao độ và tăng dần mức quanh ngưỡng. Cố định release và bù mức.",
+      "check": "Ghi mức giữa mỗi nốt sau khi nén ổn định rồi so độ chênh giữa từng cặp nốt.",
+      "pitfall": "Dùng một xung rất ngắn để suy ra đường đặc tính tĩnh.",
+      "exception": "Máy nén phụ thuộc chương trình có thể phản ứng khác khi đổi nguồn."
+    },
+    "evidence": "technical",
+    "product": "Pro-C 3"
+  },
+  {
+    "id": "ff-c-bypass",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-c/using/outputoptions",
+    "locator": "Bypass",
+    "topics": "global bypass bypass bỏ qua xử lý so trước sau Pro-C 3 · Input and output options",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:50.579728+00:00",
+    "checksum": "624c149a0b474b0195e1aff04a42df2d2076dbb30686164cd23417961bab7817",
+    "section": "Pro-C 3 · Input and output options · Bypass",
+    "title": "Pro-C 3 · Input and output options",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-C 3 · Khi bật lookahead, luân phiên Global Bypass ở cùng một điểm trong hai lượt phát.",
+    "revision": "73714f55f1426f0eb82b995385056d3dec7a08321431dc5da2ea924e1bcca1a4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-c/using/outputoptions",
+    "concepts": [
+      "global bypass",
+      "bypass",
+      "bỏ qua xử lý",
+      "so trước sau",
+      "input and output options"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "So bản nén và bản gốc khi thiết lập gây trễ",
+    "beginner": "Chuyển đổi ở cùng một nhịp và bù lại mức âm để tránh bị đánh lừa bởi độ lớn.",
+    "technical": "Global Bypass nội bộ có bù độ trễ khi dùng lookahead hoặc oversampling và chuyển trạng thái mềm để hạn chế tiếng tách.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tại sao nên thử Global Bypass của Pro-C khi bật lookahead?",
+      "condition": "Nếu dùng compressor khác, xuất bản khô và bản nén rồi căn cùng xung đầu trước khi nghe xen kẽ.",
+      "check": "Kiểm tra mốc vào của tiếng gõ và cân mức nghe. Hỏi xem nhịp lẫn sắc thái thay đổi thế nào.",
+      "pitfall": "Coi tiếng tách ngay lúc bấm là một phần của bản phối.",
+      "exception": "Cách bù trễ của nút tắt hiệu ứng từ DAW tùy phần mềm."
+    },
+    "evidence": "technical",
+    "product": "Pro-C 3"
+  },
+  {
+    "id": "ff-l-workflow",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/recommendedworkflow",
+    "locator": "Lock Output",
+    "topics": "lock output khóa đầu ra đổi preset đổi thiết lập sẵn Pro-L 2 · Recommended workflow",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:52.894490+00:00",
+    "checksum": "db190ac24701c2d828f495f5fc9414ea8237cdc951442491838186c0173f8664",
+    "section": "Pro-L 2 · Recommended workflow · Lock Output",
+    "title": "Pro-L 2 · Recommended workflow",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Ghi các giá trị ban đầu, bật Lock Output rồi lần lượt nạp hai preset và kiểm tra lại.",
+    "revision": "1ce84c3c89fb56d7e3a02af111718917de45e674aa43bd5b016806bcf62c238c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/recommendedworkflow",
+    "concepts": [
+      "lock output",
+      "khóa đầu ra",
+      "đổi preset",
+      "đổi thiết lập sẵn",
+      "recommended workflow"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Giữ điều kiện so sánh khi đổi preset limiter",
+    "beginner": "Đổi preset có thể đổi cả mức âm. Giữ mức vào và trần ra giúp bạn tập trung hơn vào cách limiter tác động.",
+    "technical": "Lock Output giữ nhiều tham số như Gain, Output Level, True Peak Limiting và Oversampling khi nạp preset.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro-L 2 có giữ mức đầu ra khi đổi preset với Lock Output không?",
+      "condition": "Với limiter có sẵn, lưu hai thiết lập ở hai bản sao, đặt thủ công mức vào và trần ra giống nhau.",
+      "check": "Đọc lại các núm sau khi đổi preset. Nghe độ rõ đầu trống ở mức phát tương đương.",
+      "pitfall": "Cho rằng khóa đầu ra sẽ tự cân độ lớn cảm nhận.",
+      "exception": "Hai kiểu giới hạn cùng trần vẫn có thể có loudness khác nhau."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-linking",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/advancedsettings",
+    "locator": "Channel Linking",
+    "topics": "channel linking liên kết kênh stereo link đỉnh lệch Pro-L 2 · Advanced settings",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:54.915741+00:00",
+    "checksum": "20bdd136bcd817b30e1dd6cb26efa4702e0a1ade0def12f344b45ea2e64f7b97",
+    "section": "Pro-L 2 · Advanced settings · Channel Linking",
+    "title": "Pro-L 2 · Advanced settings",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · So hai mức liên kết ở Transients trên một đoạn có tiếng gõ lệch trái và giọng giữa.",
+    "revision": "4b6420a6f8668d240c4f7a233eeae43370ef3b6bf8e04cba41e4d5fa5bf94b04",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/advancedsettings",
+    "concepts": [
+      "channel linking",
+      "liên kết kênh",
+      "stereo link",
+      "đỉnh lệch",
+      "advanced settings"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Nhận biết lệch ảnh stereo khi giới hạn đỉnh",
+    "beginner": "Một tiếng nổi bất ngờ ở bên trái có thể kéo mức cả hai bên xuống hoặc chủ yếu bên trái, tùy cách liên kết.",
+    "technical": "Channel Linking điều khiển mức phối hợp giữa hai kênh. Pro-L có điều chỉnh riêng cho phần thoáng qua và phần nhả.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Channel Linking của Pro-L ảnh hưởng vị trí stereo khi có đỉnh lệch bên nào?",
+      "condition": "Dùng hai kênh trái phải tự tạo. Thử hạ mức ngắn ở cả hai bên, rồi chỉ hạ bên trái ở cùng một cú gõ.",
+      "check": "Bám tiếng ở giữa và nghe nó có dịch sang bên khi tiếng gõ xuất hiện. Đổi tai trái phải để so.",
+      "pitfall": "Chỉ nhìn đỉnh lớn nhất mà bỏ qua vị trí âm.",
+      "exception": "Mẫu mono giống nhau ở hai bên khó bộc lộ tác động này."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-truepeak",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/truepeaklimiting",
+    "locator": "inter-sample peaks",
+    "topics": "true peak đỉnh giữa các mẫu đỉnh liên mẫu inter sample Pro-L 2 · True peak limiting",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:56.946121+00:00",
+    "checksum": "616ed93759d4f1b7ff84e12d659e85cf8e0308849ef193f4f90b7853f7e44aa7",
+    "section": "Pro-L 2 · True peak limiting · inter-sample peaks",
+    "title": "Pro-L 2 · True peak limiting",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Bật hiển thị true peak và so hai bản cùng trần với True Peak Limiting tắt rồi bật.",
+    "revision": "808b23331345284fbff2b050a3fcc98a1b4f89689c993af16be44f80be466270",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/truepeaklimiting",
+    "concepts": [
+      "true peak",
+      "đỉnh giữa các mẫu",
+      "đỉnh liên mẫu",
+      "inter sample",
+      "true peak limiting"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Kiểm tra đỉnh khi tái tạo tín hiệu",
+    "beginner": "Giá trị ở các điểm đã lấy mẫu có thể thấp hơn đỉnh của đường sóng được dựng lại giữa chúng.",
+    "technical": "True Peak Limiting nhằm kiểm soát đỉnh liên mẫu. Kết quả đo phụ thuộc phép nội suy và thao tác mã hóa sau giới hạn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "True Peak Limiting trên Pro-L có tác dụng với đỉnh giữa các mẫu ra sao?",
+      "condition": "Dùng máy đo có sẵn hỗ trợ cả sample peak và true peak, đo cùng đoạn WAV đã xuất. Ghi đơn vị của mỗi số.",
+      "check": "Đối chiếu vị trí có đỉnh lớn và đo lại sau chuyển định dạng. Nếu chỉ có sample peak, ghi rõ chưa đo được true peak.",
+      "pitfall": "Đọc đỉnh mẫu rồi ghi đơn vị dBTP.",
+      "exception": "Đỉnh không vượt trần ở WAV chưa bảo đảm tệp nén mất dữ liệu cũng vậy."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-meter",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/metering",
+    "locator": "gain change",
+    "topics": "gain change đồng hồ giảm đồng hồ pro l mức đầu ra Pro-L 2 · Metering",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:03:59.010911+00:00",
+    "checksum": "c2ffb59d03a060e005fbb2301dcd55efee069a853c4d1ae538eb7b530ac94c2b",
+    "section": "Pro-L 2 · Metering · gain change",
+    "title": "Pro-L 2 · Metering",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Giữ trần cố định. Ghi số lớn nhất trên đồng hồ đầu ra rồi so với điểm giảm mạnh trên đồ thị gain change.",
+    "revision": "55b45d9d7f4e5598642bbcd5565f62721e162debb7ce9f55fa949d904a101266",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/metering",
+    "concepts": [
+      "gain change",
+      "đồng hồ giảm",
+      "đồng hồ pro l",
+      "mức đầu ra",
+      "metering"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Phân biệt mức đầu ra với lượng limiter đang giảm",
+    "beginner": "Hai bản có thể chạm cùng trần nhưng khác hẳn độ mạnh của tiếng trống.",
+    "technical": "Đồng hồ đầu ra cho biết mức sau xử lý. Gain change cho biết độ thay đổi mức do limiter áp dụng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đọc gain change và mức đầu ra trên đồng hồ Pro-L 2",
+      "condition": "Dùng limiter có đồng hồ giảm gain và một đoạn trống. Tăng nhẹ tín hiệu đi vào, giữ nguyên mức nghe bằng núm monitor.",
+      "check": "So hai lượt ở cùng cú snare. Ghi cả mức giảm lẫn đỉnh ra rồi nghe phần đầu cú đánh.",
+      "pitfall": "Đọc mức giảm lớn nhất thành mức đỉnh của file.",
+      "exception": "Giá trị cực đại của hai đồng hồ có thể xuất hiện ở hai thời điểm khác nhau."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-loudness",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/loudnessmetering",
+    "locator": "Integrated",
+    "topics": "integrated short term momentary đo loudness lufs Pro-L 2 · Loudness metering",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:01.038901+00:00",
+    "checksum": "7e2b7856d47c8512f37a422ef97555c71d5c08f0a61eb361db95650cb6dfdae3",
+    "section": "Pro-L 2 · Loudness metering · Integrated",
+    "title": "Pro-L 2 · Loudness metering",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Đặt lại phép đo trước khi phát từ đầu đến cuối. Đọc Integrated sau cùng và xem Short Term lúc đổi đoạn.",
+    "revision": "e260d32aa8d809fd14e1409ddef3431c602a20bd80a47b4268ef3327cd77665a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/loudnessmetering",
+    "concepts": [
+      "integrated",
+      "short term",
+      "momentary",
+      "đo loudness",
+      "lufs",
+      "loudness metering"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Phân biệt loudness cả bài với từng đoạn",
+    "beginner": "Đoạn điệp khúc có thể lớn hơn nhiều so với mở đầu. Số đo cả bài và số đo tức thời trả lời hai câu hỏi khác nhau.",
+    "technical": "Integrated tích lũy theo phần phát đã đo. Short Term quan sát một cửa sổ ngắn, còn Momentary phản ứng nhanh hơn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Loudness Integrated và Short Term trong Pro-L khác nhau ở đâu?",
+      "condition": "Dùng đồng hồ LUFS đang có. Đo một bản có đoạn thưa và dày, giữ nguyên mọi fader.",
+      "check": "Ghi thời điểm đổi đoạn. Đối chiếu biến động ngắn hạn với số tích hợp rồi đặt lại và đo riêng đoạn dày.",
+      "pitfall": "So Integrated của một đoạn lặp với Integrated của cả bài.",
+      "exception": "Độ lớn phù hợp tùy mục đích phát hành. Không có một con số bảo đảm bản phối hay."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-oversampling",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/oversampling",
+    "locator": "aliasing",
+    "topics": "oversampling aliasing lấy mẫu vượt lấy mẫu cao Pro-L 2 · Oversampling",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:03.048433+00:00",
+    "checksum": "85767c7894f08667adc25a9437eb2c1cb49a3097ffd3d871600e2836d64409e2",
+    "section": "Pro-L 2 · Oversampling · aliasing",
+    "title": "Pro-L 2 · Oversampling",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · So hai mức Oversampling trên cùng đoạn có cymbal hoặc nốt cao, giữ nguyên gain và trần.",
+    "revision": "c1b3f814d2a350e5da4be3ee764ad82d2be2af7f7a39d077a7cc19944cf4b31d",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/oversampling",
+    "concepts": [
+      "oversampling",
+      "aliasing",
+      "lấy mẫu vượt",
+      "lấy mẫu cao"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Nghe ảnh hưởng của oversampling khi limiter làm việc mạnh",
+    "beginner": "Limiter thay đổi mức rất nhanh có thể tạo thêm thành phần ngoài ý muốn. Thử xem tùy chọn xử lý ở tốc độ cao hơn có giúp ích.",
+    "technical": "Oversampling có thể giảm aliasing do giới hạn nhanh, đổi lại phải xử lý nhiều mẫu hơn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro-L 2 tăng oversampling để giảm aliasing có tốn CPU không?",
+      "condition": "Dùng hiệu ứng giới hạn có lựa chọn oversampling nếu sẵn có. Xuất hai bản cùng tần số lấy mẫu cuối.",
+      "check": "So độ ráp của phần cao, đo đỉnh ra và ghi lại tải CPU ở cùng đoạn. Đổi thứ tự phát để nghe lại.",
+      "pitfall": "Đổi cả sample rate của dự án khi chỉ muốn thử một núm.",
+      "exception": "Ở mức giới hạn nhẹ khác biệt có thể rất nhỏ."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-dither",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/dithering",
+    "locator": "Dithering",
+    "topics": "dither dithering noise shaping 16 bit giảm độ sâu bit Pro-L 2 · Dithering and noise shaping",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:05.139758+00:00",
+    "checksum": "0e4b6d81ca5a934948f08640a24d81079b6b15b584ed7a53c88d35cb5575a0c6",
+    "section": "Pro-L 2 · Dithering and noise shaping · Dithering",
+    "title": "Pro-L 2 · Dithering and noise shaping",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Nếu xuất PCM 16 bit từ bản có độ chính xác cao hơn, xác định một nơi xử lý dither ở cuối chuỗi. Kiểm tra cả plugin và hộp thoại xuất.",
+    "revision": "4db3ef7ade4df33ee8522a6f776daaa82c821521c89595950bf22f7684fed58e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/dithering",
+    "concepts": [
+      "dither",
+      "dithering",
+      "noise shaping",
+      "16 bit",
+      "giảm độ sâu bit",
+      "dithering and noise shaping"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Tránh áp dụng dither hai lần khi hạ độ sâu bit",
+    "beginner": "Khi lưu với ít mức biểu diễn hơn, một lớp nhiễu rất nhỏ có thể giúp lỗi làm tròn bớt bám theo âm nhạc.",
+    "technical": "Dither thêm nhiễu trước lượng tử hóa. Noise shaping thay đổi cách phân bố năng lượng nhiễu theo tần số.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dùng dither của Pro-L khi xuất bản 16 bit thế nào?",
+      "condition": "Từ cùng bản gốc có đoạn tan dần, xuất hai bản 16 bit, một không dither và một chỉ bật ở bước xuất của DAW.",
+      "check": "Kiểm tra định dạng, đối chiếu đuôi rất nhỏ bằng phổ và nghe ở mức vừa phải. Lưu thiết lập từng lần xuất.",
+      "pitfall": "Bật dither ở cả limiter và trình xuất.",
+      "exception": "Không cần hạ độ sâu bit cho mọi tệp trung gian. Có thể không nghe thấy khác biệt ở điều kiện thông thường."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-l-unity",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-l/using/outputoptions",
+    "locator": "Unity Gain",
+    "topics": "unity gain bù gain nghe tác động limiter so mức limiter Pro-L 2 · Input and output options",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:07.180190+00:00",
+    "checksum": "5dd70346843c1d81ca89ab386702409cd7f84c44bf102a5f7d2b6305495f2857",
+    "section": "Pro-L 2 · Input and output options · Unity Gain",
+    "title": "Pro-L 2 · Input and output options",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-L 2 · Bật Unity Gain khi thử tăng Gain. Kiểm tra thiết lập đầu ra lại trước khi xuất.",
+    "revision": "3fde23f4bf9a9a6c170a716cbd2093df977dbf86462dc8abffe0cf78753b2067",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-l/using/outputoptions",
+    "concepts": [
+      "unity gain",
+      "bù gain",
+      "nghe tác động limiter",
+      "so mức limiter",
+      "input and output options"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "Nghe limiter khi đã bù phần tăng mức",
+    "beginner": "Khi đẩy tín hiệu vào limiter, âm to hơn dễ gây ấn tượng ban đầu. Bù mức giúp tập trung vào biến đổi âm sắc.",
+    "technical": "Unity Gain đặt Output Level đối ứng với Gain để hỗ trợ nghe tác dụng giới hạn. Độ lớn cảm nhận vẫn có thể thay đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nút Unity Gain trong Pro-L giúp nghe tác động limiter như thế nào?",
+      "condition": "Nếu limiter thiếu tính năng này, dùng một núm gain sau limiter để bù phần tăng ở bản thử. Giữ bản gốc trên đường riêng.",
+      "check": "Nghe luân phiên ở mức gần bằng nhau. So độ bật của kick, độ ngân và giọng chính ở cùng vị trí.",
+      "pitfall": "Dùng thiết lập đang nghe thử làm trần phát hành mà chưa kiểm tra.",
+      "exception": "Bù cùng số dB không hoàn tác những đỉnh đã bị giới hạn."
+    },
+    "evidence": "technical",
+    "product": "Pro-L 2"
+  },
+  {
+    "id": "ff-ds-trigger",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-ds/using/basiccontrols",
+    "locator": "Audition Triggering",
+    "topics": "audition triggering nghe riêng âm xì tín hiệu kích hoạt âm xì Pro-DS · Basic controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:09.194487+00:00",
+    "checksum": "431a201c4f39cb2a1a5c3e9d5a3d11bb7b7d7665114d35a38442eae28ddf9df9",
+    "section": "Pro-DS · Basic controls · Audition Triggering",
+    "title": "Pro-DS · Basic controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Pro-DS · Nghe bằng Audition Triggering, thay riêng ngưỡng rồi trở lại nghe toàn câu trước khi tăng mức giảm.",
+    "revision": "dc96dc95774c7eea823c7aeafacf1fe25459237dbf88eefc48549d2feecef208",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-ds/using/basiccontrols",
+    "concepts": [
+      "audition triggering",
+      "nghe riêng âm xì",
+      "tín hiệu kích hoạt",
+      "âm xì",
+      "basic controls"
+    ],
+    "prerequisites": [
+      "Nghe rõ lời"
+    ],
+    "related_skills": [
+      "Xử lý giọng"
+    ],
+    "objective": "Xác định đúng phụ âm kích hoạt de-esser",
+    "beginner": "Bạn muốn giảm những âm xì nổi bật. Trước hết hãy kiểm tra xem bộ dò có bắt nhầm hơi thở và nguyên âm không.",
+    "technical": "Audition Triggering cho nghe những phần kích hoạt xử lý, giúp đánh giá cách chọn ngưỡng và vùng dò.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách nghe riêng âm xì bằng Audition Triggering của Pro-DS",
+      "condition": "Trên một câu hát của bạn, đánh dấu âm xì bằng tai trước. Nếu thiếu de-esser, thử giảm riêng các đoạn đã đánh dấu bằng volume.",
+      "check": "Nghe lại cả câu và kiểm tra nguyên âm còn đều, phụ âm vẫn dễ hiểu. Ghi một lần bắt nhầm nếu có.",
+      "pitfall": "Chỉ nghe đường dò rồi quyết định mức giảm cuối cùng.",
+      "exception": "Vị trí âm xì thay đổi theo người hát và micro."
+    },
+    "evidence": "technical",
+    "product": "Pro-DS"
+  },
+  {
+    "id": "ff-ds-split",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-ds/using/advancedcontrols",
+    "locator": "Split Band",
+    "topics": "split band full band wide band nén toàn dải giảm dải cao Pro-DS · Advanced controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:11.236509+00:00",
+    "checksum": "5f794dc811c6c36655a62049a2767ea77a379abd17f077389d92f048e363f614",
+    "section": "Pro-DS · Advanced controls · Split Band",
+    "title": "Pro-DS · Advanced controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Pro-DS · Giữ cùng ngưỡng và Range rồi chuyển giữa Full Band và Split Band ở một câu có cả âm xì và nguyên âm dài.",
+    "revision": "aab0df8865eef95e6756eed83ec2f0408ce13de147e63f11d3ab8e7dbe6f6c30",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-ds/using/advancedcontrols",
+    "concepts": [
+      "split band",
+      "full band",
+      "wide band",
+      "nén toàn dải",
+      "giảm dải cao",
+      "advanced controls"
+    ],
+    "prerequisites": [
+      "Nghe rõ lời"
+    ],
+    "related_skills": [
+      "Xử lý giọng"
+    ],
+    "objective": "So hai cách giảm âm xì của giọng",
+    "beginner": "Một cách hạ cả giọng trong chốc lát. Cách còn lại chủ yếu hạ phần cao khi có tiếng xì.",
+    "technical": "Full Band tác động toàn tín hiệu lúc phát hiện sibilance. Split Band giới hạn suy giảm ở phần cao với điểm chia liên quan tới bộ lọc dò.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Split Band trên Pro-DS khác nén toàn dải giọng thế nào?",
+      "condition": "Dùng hai bản sao của giọng. Mô phỏng bằng hạ volume ngắn trên bản đầu và hạ high shelf cùng lúc trên bản sau.",
+      "check": "Nghe thân giọng ngay dưới tiếng xì và độ rõ của chữ kế tiếp. Đổi thứ tự nghe để kiểm tra.",
+      "pitfall": "Chọn cách giảm cao mạnh nhất chỉ vì ít nghe tiếng xì.",
+      "exception": "Tự động hóa biểu diễn nguyên lý, chưa mô phỏng chính xác cách chia dải của plugin."
+    },
+    "evidence": "technical",
+    "product": "Pro-DS"
+  },
+  {
+    "id": "ff-ds-reduction",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-ds/using/metering",
+    "locator": "highlighted parts",
+    "topics": "màu xanh đồng hồ hiển thị metering vùng sáng Pro-DS · Metering",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:13.300239+00:00",
+    "checksum": "c1d54725818d66e840f31cf63fc0aad36263cf175140d5bebce54f96008dc36c",
+    "section": "Pro-DS · Metering · highlighted parts",
+    "title": "Pro-DS · Metering",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Pro-DS · Quan sát hai vùng xanh trong màn hình Pro-DS khi câu đi qua. Đánh dấu một đoạn giảm nhiều và một đoạn giảm ít.",
+    "revision": "a3c7a066afe4d82eada80edcee624a1d09a6b63b2ee158486c7d6180c33c4873",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-ds/using/metering",
+    "concepts": [
+      "màu xanh",
+      "đồng hồ",
+      "hiển thị",
+      "metering",
+      "vùng sáng"
+    ],
+    "prerequisites": [
+      "Nghe rõ lời"
+    ],
+    "related_skills": [
+      "Xử lý giọng"
+    ],
+    "objective": "Đối chiếu vệt giảm gain với lời hát",
+    "beginner": "Vùng sáng giúp bạn quay lại chỗ hiệu ứng vừa tác động. Hãy kiểm tra xem đó có đúng là chữ muốn sửa.",
+    "technical": "Phần tô màu trên lịch sử tín hiệu cho thấy mức giảm và phần còn lại. Hình vẽ hỗ trợ định vị, còn độ tự nhiên cần nghe lại.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vùng màu xanh trên đồng hồ Pro-DS cho biết chữ nào bị giảm?",
+      "condition": "Nếu có de-esser khác, theo dõi kim giảm gain hoặc so dạng sóng trước và sau tại cùng mốc, giữ nguyên gain đầu ra.",
+      "check": "Tắt hiệu ứng và đọc lại lời. Kiểm tra đoạn bị giảm có mất phụ âm quan trọng hay không.",
+      "pitfall": "Đọc vùng tô màu như thước chấm chất lượng giọng.",
+      "exception": "Thay đổi gain đầu ra có thể làm so sánh hình sóng sai lệch."
+    },
+    "evidence": "technical",
+    "product": "Pro-DS"
+  },
+  {
+    "id": "ff-r-ducking",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-r/using/maincontrols",
+    "locator": "Ducking",
+    "topics": "ducking khi có giọng vang lùi né giọng Pro-R 2 · Main controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:15.308526+00:00",
+    "checksum": "d7f7d52d7edc30b26fece0ac9085b2842c8c384f33d938990b770ed2bc8200e0",
+    "section": "Pro-R 2 · Main controls · Ducking",
+    "title": "Pro-R 2 · Main controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Pro-R 2 · Chọn câu hát có khoảng dừng. So hai mức Ducking trong khi giữ nguyên Space và Mix.",
+    "revision": "9f96fe4c7f2eb422de84959e608b11482c1d176754909767e8c2a5a87838b714",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-r/using/maincontrols",
+    "concepts": [
+      "ducking",
+      "khi có giọng",
+      "vang lùi",
+      "né giọng",
+      "main controls"
+    ],
+    "prerequisites": [
+      "Nghe rõ lời"
+    ],
+    "related_skills": [
+      "Xử lý giọng"
+    ],
+    "objective": "Giữ lời rõ mà vẫn nghe được đuôi vang",
+    "beginner": "Hãy để lớp vang lùi khi người hát đang nói rõ chữ, rồi nổi trở lại ở khoảng nghỉ.",
+    "technical": "Ducking trong Pro-R dùng tín hiệu vào để điều khiển mức né của phần vang. Nó không cắt cố định thời gian vang.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pro-R 2 giảm đuôi vang khi có giọng bằng Ducking thế nào?",
+      "condition": "Dùng send reverb sẵn có. Vẽ mức return thấp hơn trong câu và đưa về mức cũ ở khoảng nghỉ.",
+      "check": "Đếm số từ nghe rõ rồi chú ý lúc âm vang trở lại. So với bản không thay mức return.",
+      "pitfall": "Tự động hóa cả giọng khô khiến lời cũng nhỏ đi.",
+      "exception": "Nếu đầu vào có nhiều nhạc cụ, tín hiệu khác cũng có thể làm lớp vang lùi."
+    },
+    "evidence": "technical",
+    "product": "Pro-R 2"
+  },
+  {
+    "id": "ff-r-decay",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-r/using/decayrateEQ",
+    "locator": "Decay Rate EQ",
+    "topics": "decay rate eq thời gian vang theo tần số đuôi vang trầm tắt nhanh hơn Pro-R 2 · Decay Rate EQ",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:17.357704+00:00",
+    "checksum": "e747d22bba26eea8d745f9ef68b4175fbceb9b04782841ba9936569ae2ba92c0",
+    "section": "Pro-R 2 · Decay Rate EQ",
+    "title": "Pro-R 2 · Decay Rate EQ",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-R 2 · Hạ đường Decay Rate EQ ở vùng thấp, giữ nguyên Post EQ rồi phát một hợp âm ngắt gọn.",
+    "revision": "96a975628261b4941198c383c38b2ad02c19d8eaf5df3c1f2b9cf24aaa75a173",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-r/using/decayrateEQ",
+    "concepts": [
+      "decay rate eq",
+      "thời gian vang theo tần số",
+      "đuôi vang trầm",
+      "tắt nhanh hơn"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Rút ngắn đuôi vang riêng ở vùng trầm",
+    "beginner": "Trầm ngân quá lâu có thể chồng sang nốt tiếp theo. Thử làm nó tắt sớm hơn trong khi giữ phần cao ngân.",
+    "technical": "Decay Rate EQ thay đổi tốc độ suy giảm theo vùng tần số. Đó là thay đổi diễn biến theo thời gian của đuôi vang.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn trầm của đuôi reverb tắt nhanh hơn bằng Decay Rate EQ trong Pro-R",
+      "condition": "Với reverb có điều khiển decay cho dải thấp, xuất riêng đuôi trước và sau. Nếu thiếu núm này, tập quan sát phần trầm tắt dần trên phổ.",
+      "check": "So hai thời điểm đầu và cuối đuôi. Kiểm tra xem trầm còn chồng lên cú đánh kế không.",
+      "pitfall": "So sánh hai preset có cả thời gian vang chung khác nhau.",
+      "exception": "Nguồn rất ít trầm có thể không bộc lộ thay đổi."
+    },
+    "evidence": "technical",
+    "product": "Pro-R 2"
+  },
+  {
+    "id": "ff-r-post",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-r/using/postEQ",
+    "locator": "Post EQ",
+    "topics": "post eq lọc đuôi vang màu tiếng vang eq sau reverb Pro-R 2 · Post EQ",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:19.374599+00:00",
+    "checksum": "97d75e56f47d3ee890fce81341462cefd717bdd0aefc578963998c54f757e3fb",
+    "section": "Pro-R 2 · Post EQ",
+    "title": "Pro-R 2 · Post EQ",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-R 2 · Thử một đường cắt rộng trong Post EQ và giữ nguyên Decay Rate EQ. Nghe riêng phần vang rồi mở lại giọng.",
+    "revision": "a5750faad9263c8d593233369b4085c0e406bcbd66d6f58d3b0809381a775808",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-r/using/postEQ",
+    "concepts": [
+      "post eq",
+      "lọc đuôi vang",
+      "màu tiếng vang",
+      "eq sau reverb"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Đổi màu âm vang mà giữ đường tiếng trực tiếp",
+    "beginner": "Cắt bớt một vùng trên đường vang để giọng khô giữ nguyên độ sáng.",
+    "technical": "Post EQ định hình phổ sau khối vang. Pro-R có cơ chế bù mức khi chỉnh EQ nên cần kiểm tra lại tương quan âm khô và vang.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Post EQ của Pro-R 2 thay đổi màu tiếng vang như thế nào?",
+      "condition": "Tạo một bus reverb chỉ có âm ướt. Đặt EQ sau reverb trên bus, tránh đổi EQ ở kênh giọng gốc.",
+      "check": "Tắt bus để xác nhận giọng khô không đổi. Bật lại và so độ chói ở các phụ âm.",
+      "pitfall": "Vừa đổi gain của bus vừa chỉnh đường EQ.",
+      "exception": "EQ sau vang không điều khiển độc lập thời gian suy giảm từng dải."
+    },
+    "evidence": "technical",
+    "product": "Pro-R 2"
+  },
+  {
+    "id": "ff-r-ir",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-r/using/irimport",
+    "locator": "impulse response",
+    "topics": "impulse response nạp ir nhập ir mô phỏng phòng ir import Pro-R 2 · Impulse response import",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:21.382527+00:00",
+    "checksum": "696f2dd81fe57e0c39de83fc5040ace6bd773e8bfe8cad9c3c10726eec83340e",
+    "section": "Pro-R 2 · Impulse response import · impulse response",
+    "title": "Pro-R 2 · Impulse response import",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-R 2 · Nếu có IR tự thu hoặc được phép sử dụng, nhập vào Pro-R rồi thử một tiếng gõ rất ngắn.",
+    "revision": "ab7bb7022577d60371ac3b6ae2b7ce3a654f68072338db2e60cec6033e907cb5",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-r/using/irimport",
+    "concepts": [
+      "impulse response",
+      "nạp ir",
+      "nhập ir",
+      "mô phỏng phòng",
+      "ir import",
+      "impulse response import"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Kiểm tra giới hạn khi mô phỏng phòng từ đáp ứng xung",
+    "beginner": "Một tệp IR có thể giúp tạo không gian gần với căn phòng bạn thích, nhưng nên nghe lại chi tiết đuôi.",
+    "technical": "Pro-R phân tích IR để thiết lập thuật toán vang. Cách này khác với dùng trực tiếp đáp ứng xung để tích chập.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nạp impulse response vào Pro-R 2 có tái tạo phòng y hệt không?",
+      "condition": "Nếu chỉ có reverb thuật toán, dùng một tiếng vỗ tay bạn tự ghi làm mốc tham khảo. Chỉnh thời gian và màu vang cho một tiếng gõ khô.",
+      "check": "So thời điểm vang hiện lên, độ sáng đầu đuôi và lúc tắt. Ghi một điểm gần và một điểm chưa giống.",
+      "pitfall": "Đánh giá cả căn phòng từ mỗi độ dài đuôi.",
+      "exception": "Bài chỉnh tay không kiểm chứng được kết quả nhập IR của Pro-R."
+    },
+    "evidence": "technical",
+    "product": "Pro-R 2"
+  },
+  {
+    "id": "ff-mb-time",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols",
+    "locator": "Attack",
+    "topics": "attack phần trăm tốc độ nén thời gian attack Pro-MB · Basic band controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:23.723106+00:00",
+    "checksum": "be0f15b7edd842e8eef7a90282b1ea7b6cfe06c85a660874ec66d98a0d9c50ab",
+    "section": "Pro-MB · Basic band controls · Attack",
+    "title": "Pro-MB · Basic band controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-MB · Chọn một band trên tiếng trống. Giữ Threshold và Range, so thiết lập Attack nhanh hơn với chậm hơn.",
+    "revision": "e758bdb886b88684b783bd3c8582f926d40f86982f0da2d2e8fa5cbd69f5c662",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols",
+    "concepts": [
+      "attack",
+      "phần trăm",
+      "tốc độ nén",
+      "thời gian attack",
+      "basic band controls"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Đọc thời gian vào nén của một band đa dải",
+    "beginner": "Cùng một vị trí núm chưa chắc tạo cùng tốc độ tác động ở hai vùng tần số.",
+    "technical": "Attack trong Pro-MB dùng phần trăm vì đáp ứng phụ thuộc tín hiệu và vùng tần số của band.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao Pro-MB hiển thị Attack theo phần trăm?",
+      "condition": "Nếu có compressor đa dải khác, tập riêng ở vùng trầm rồi vùng cao. Ghi lại loại đơn vị mà công cụ hiển thị.",
+      "check": "Đối chiếu mức giảm ở đầu tiếng và độ rõ cú đánh trong bản phối. Lặp lại ở dải khác.",
+      "pitfall": "Quy đổi trực tiếp phần trăm sang mili giây.",
+      "exception": "Không thể suy ra thời gian cố định chỉ từ phần trăm."
+    },
+    "evidence": "technical",
+    "product": "Pro-MB"
+  },
+  {
+    "id": "ff-mb-free",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols",
+    "locator": "Band/Free",
+    "topics": "free band free kích hoạt dải khác dải dò tách vùng dò Pro-MB · Expert band controls",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:25.745509+00:00",
+    "checksum": "d607a677f81c6d7f70edfe18d42e1f492a87f130c750642b314a842b0b8f4171",
+    "section": "Pro-MB · Expert band controls · Band/Free",
+    "title": "Pro-MB · Expert band controls",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "mix",
+    "genres": [],
+    "note": "Pro-MB · Trong chế độ Expert, chọn Free. Giữ band cần sửa và chỉ thay vùng kích hoạt, quan sát thời điểm gain đổi.",
+    "revision": "d9317a7e8469ca4e2a93ea7907e21202b28acfd3efbac30faabb3388be126ed7",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols",
+    "concepts": [
+      "free",
+      "band free",
+      "kích hoạt dải khác",
+      "dải dò",
+      "tách vùng dò",
+      "expert band controls"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Cân bằng bản phối"
+    ],
+    "objective": "Điều khiển một vùng bằng năng lượng ở vùng khác",
+    "beginner": "Tách nơi máy lắng nghe khỏi nơi bạn muốn hạ âm. Chẳng hạn có thể để tiếng trầm điều khiển một vùng cao.",
+    "technical": "Chế độ Band lấy tín hiệu kích hoạt từ band đang xử lý. Free cho chọn khoảng tần số dò riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chế độ Free trong Pro-MB để dải này kích hoạt dải khác thế nào?",
+      "condition": "Tạo hai nốt cách xa nhau về cao độ. Nếu có bộ nén đa dải hỗ trợ bộ dò riêng, cho nốt trầm ngắt quãng điều khiển phần cao ngân dài.",
+      "check": "Tắt nốt trầm và xem phần cao còn bị hạ hay không. So với khi dùng chính band đang xử lý để dò.",
+      "pitfall": "Di chuyển cả band cần nén khi chỉ muốn chuyển bộ dò.",
+      "exception": "Máy nén thông thường có thể không cho chọn độc lập cả hai vùng."
+    },
+    "evidence": "technical",
+    "product": "Pro-MB"
+  },
+  {
+    "id": "ff-mb-phase",
+    "publisher": "FabFilter",
+    "url": "https://www.fabfilter.com/help/pro-mb/using/processingmode",
+    "locator": "Dynamic Phase",
+    "topics": "dynamic phase minimum phase pha động pha tối thiểu Pro-MB · Processing mode",
+    "author": "FabFilter",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:04:27.762548+00:00",
+    "checksum": "17045064c0d33970179dc053fa50d2c39972ef80ced5dc4d20bb73fa004fa025",
+    "section": "Pro-MB · Processing mode · Dynamic Phase",
+    "title": "Pro-MB · Processing mode",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "master",
+    "genres": [],
+    "note": "Pro-MB · Đặt mọi band về gain trung tính, kiểm tra không có nén rồi đổi giữa Dynamic Phase và Minimum Phase.",
+    "revision": "cd8b1737994a2724cf3c151916da2c47d00e21d289f389bdcf8cfb17cefc0564",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.fabfilter.com/help/pro-mb/using/processingmode",
+    "concepts": [
+      "dynamic phase",
+      "minimum phase",
+      "pha động",
+      "pha tối thiểu",
+      "processing mode"
+    ],
+    "prerequisites": [
+      "So mức nghe"
+    ],
+    "related_skills": [
+      "Kiểm tra đầu ra"
+    ],
+    "objective": "So tác động của điểm chia khi chưa có nén",
+    "beginner": "Khi chia bản mix thành các dải, hãy nghe thử cả lúc chưa giảm gain. Cách tách dải có thể ảnh hưởng đến phép ghép lại.",
+    "technical": "Dynamic Phase thay đổi pha khi có thay đổi gain. Minimum Phase dùng bộ lọc có thể làm đổi pha tĩnh tại điểm chia dải.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dynamic Phase của Pro-MB khác Minimum Phase khi không nén ra sao?",
+      "condition": "Nếu có bộ tách dải với các chế độ tương ứng, xuất hai bản cùng mốc rồi cộng mỗi bản với bản gốc đảo cực. Nếu thiếu, thử đối chứng với hai bản gốc giống hệt.",
+      "check": "Hai bản gốc căn khớp phải triệt tiêu. Với bản xử lý, đo phần dư và nghe cả tín hiệu trước khi đánh giá khác biệt.",
+      "pitfall": "Kết luận có lỗi pha từ phần dư khi chưa căn độ trễ.",
+      "exception": "Phép triệt tiêu còn nhạy với mức, độ trễ và nhiễu dither. Không dùng nó để xếp hạng chất lượng nghe."
+    },
+    "evidence": "technical",
+    "product": "Pro-MB"
   }
 ]

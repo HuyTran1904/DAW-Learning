@@ -23,7 +23,7 @@ AGENT="DAWLearningReferenceCheck/3.0"
 HOSTS={"doc.sccode.org","csound.com","newt.phys.unsw.edu.au",
        "developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
        "www.ableton.com","www.allaboutjazz.com","splice.com","blog.soundtrap.com",
-       "izotope.com","www.izotope.com","www.itu.int",
+       "izotope.com","www.izotope.com","www.itu.int","www.fabfilter.com",
        "learningmusic.ableton.com","www.image-line.com","www.w3.org","manual.audacityteam.org"}
 MAX_BYTES=3_000_000
 
