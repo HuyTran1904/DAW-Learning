@@ -211,3 +211,9 @@ proofNav · 309/309 bài mở qua mục lục có liên kết đúng ID cho cả
 liveEval · Dev 150/150. Held Hit@1 127/150 FAIL, Hit@3 138/150 PASS, MRR@5 0,8811 FAIL. Chỉ mục 6d2b6b63b0fc. Nguồn đầu vẫn đúng 126. Có 20 nguồn khác so với 19 trước đợt Live, 4 thiếu so với 5. Số câu có nguồn khác tăng một, không ghi nhận là cải thiện. Không có định danh lạ trong 146 câu có nguồn. Không xem dữ liệu từng câu của held. Hội thoại 50/50, hỏi rõ và ngoài phạm vi mỗi nhóm 30/30, fresh 58/60 và 60/60, MRR 0,9833. Bốn bộ validation, test, holdout và blind trả mã 0. liveNav tra lại 321/321 câu của chính kho, 321/321 qua mục lục có liên kết đến giải thích và kiểm tra. Các phép thử mở không tính vào nghiệm thu.
 
 relationEval · Chỉ mục 6d2b6b63b0fc. dev 150/150, held 127/150 và 138/150, MRR 0,8811, nguồn đầu đúng 126, khác 20, thiếu 4. FAIL không thay đổi. Hội thoại 50/50, phân loại 60/60, fresh 58/60 và 60/60. Bốn bộ cũ mã 0. 56 câu trong tests/teaching_relations35.tsv do dự án tự biên soạn, kiểm thử trước khi sửa đúng 37/56 và sau sửa 56/56. Không coi đó là nghiệm thu độc lập.
+
+### a3f6668f9fa5 · 342 bài
+
+Bản thử cộng điểm chung cho cụm từ ở chương có điều kiện làm giảm kết quả xuống 126/150, MRR 0,8778 (`omtEval`). Đã bỏ thay đổi này. Bộ phát triển mở thêm 42 câu, kiểm tra khi bỏ dấu và khi thêm lời dẫn. Kết quả `omtFinalEval` trên 150 câu dev đạt 150 đúng đầu. Trên 150 câu held đạt 127 đúng đầu (84,67%), 138 trong ba (92%), MRR@5 0,8811. 126 nguồn đầu đúng, 19 nguồn khác, 5 câu thiếu nguồn, 0 ID lạ. So với 105d9f4, giảm một nguồn khác và tăng một câu thiếu nguồn. P3 vẫn FAIL do Hit@1 và MRR. Không dùng nội dung, nhãn hay kết quả từng câu của held để sửa. Việc xem lại chỉ số tổng hợp nhiều lần không thay thế lần chấm mới độc lập.
+
+Các lệnh kiểm tra hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Chưa đánh giá độ hỗ trợ của từng nguồn cho từng phát biểu hoặc khả năng dạy bởi giáo viên.

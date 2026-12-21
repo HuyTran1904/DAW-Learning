@@ -6,6 +6,15 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Hybrid themes": "chủ đề lai|hybrid theme|hybrid themes|dạng lai thứ nhất",
+    'The "50s doo-wop" progression': "doo wop|ballad thập niên 50|ballad những năm 50",
+    "Composing a first-species counterpoint": "đối âm loại một|đối âm loại 1|đối âm 1 1|first species counterpoint|counterpoint 1 1",
+    "Composing a second-species counterpoint": "đối âm loại hai|đối âm loại 2|đối âm 2 1|second species counterpoint|counterpoint 2 1",
+    "Composing a third-species counterpoint": "đối âm loại ba|đối âm loại 3|đối âm 4 1|third species counterpoint|counterpoint 4 1",
+    "Composing a fourth-species counterpoint": "đối âm loại bốn|đối âm loại 4|fourth species counterpoint",
+    "Compound period": "period kép|cặp câu kép|compound period|chu kỳ kép",
+    "Compound Sentence": "sentence kép|compound sentence",
+    "Syncopation in pop/rock music": "liên ba giả|fake triplets|nhịp 3 3 2|nhóm 3 3 2|gõ 3 3 2|đếm 3 3 2|3 3 2 trong nhạc|nhịp ba ba hai",
     "Octave Registers": "octave registers|số chỉ quãng tám",
     "Enharmonic Notes": "enharmonic notes|đẳng âm|trùng phím",
     "Half Steps and Whole Steps": "half steps|whole steps|nửa cung và một cung",
@@ -184,6 +193,12 @@ def matching_sections(text: str) -> dict[str,set[str]]:
 
 def context_weight(section: str, concepts: set[str]) -> int:
     """Prefer the musical task over an incidental description of key or form."""
+    # Named forms may cite a period as a comparison, and a progression
+    # can be played in any key. Keep the more general lesson available.
+    if section=="The Period" and concepts & {"chu de lai","hybrid theme","hybrid themes","dang lai thu nhat"}:
+        return -16
+    if section in {"Diatonic Chords in Major","Diatonic Chords in Minor"} and "doo wop" in concepts:
+        return -10
     if "hop am" in concepts or "chord" in concepts:
         if section=="Minor Scales":
             return -20

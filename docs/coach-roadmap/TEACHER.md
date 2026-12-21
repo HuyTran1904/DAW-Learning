@@ -134,3 +134,9 @@ Trong **Nguồn và giới hạn**, nhãn **Giải thích và cách kiểm tra**
 ### Thử bài trong Live 12
 
 Ở Studio, chọn **Tìm bài học**, gõ `Ableton trích groove` rồi mở bài trích nhịp nhấn từ phần đang phát. Chuẩn bị hai ô tự gõ, nghe và đối chiếu trên từng ô như hướng dẫn. Với bài **Glissando**, kiểm tra nhạc cụ có hỗ trợ MPE trước khi đánh giá bằng tai. Nếu dùng FL Studio, hãy nói rõ phần mềm trong câu hỏi. Tài liệu Live có cách bố trí khác và không cần mua Live để dùng những bài còn lại của Coach.
+
+### Nghe ba tiếng nhấn có đều nhau không
+
+Vào Studio, mở **Tìm bài học**, gõ `liên ba giả`. Bật **Lặp đoạn**, thử nghe khi tắt **Hiện lưới nhịp**. Đếm tám tiếng trầm đều, chú ý khoảng từ tiếng sáng cuối đến đầu vòng tiếp theo. Đổi qua lại giữa **Nhóm 3 + 3 + 2** và **Liên ba đều** rồi thử gõ lại.
+
+Hiện lưới để kiểm tra. Mỗi vòng 3 giây chia thành 24 bước nhỏ, ba bước ứng với một tiếng trầm. Nhóm đầu nhấn ở bước 1, 10, 19, cách nhau 9, 9 và 6 bước. Nhóm sau nhấn ở bước 1, 9, 17, mỗi khoảng đều dài 8 bước. Dùng Tab rồi Enter ở bước 19 để tua tới 2,25 giây. Âm minh họa được tổng hợp trên máy. Bài này chưa đánh giá cách bạn gõ hay độ chính xác của bản thu.

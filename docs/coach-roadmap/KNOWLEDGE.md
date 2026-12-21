@@ -59,3 +59,9 @@ Chuyển bảng phân loại từ tools/coverage35.json sang coach/study_groups.
 Để kiểm tra có bài nào bị mất khi phân nhóm, chạy tests/test_study_catalog35.py. Để so sánh đường dẫn trực tiếp và tìm bằng câu mẫu của chính bài, chạy `.venv/Scripts/python -m tools.study_navigation35` trên bản mặc định. Dùng chỉ mục tạm mới, không cần tệp học viên.
 
 Thêm 12 bài Live 12 tự biên soạn từ ba chương chính thức trong DATA-COVERAGE. Chỉ nhập URL, vị trí, thông tin kiểm tra và nội dung thực hành gốc. Không lưu audio, MIDI hay bản sao trang, không tải plugin. Không bật nhúng hoặc huấn luyện. Ưu tiên đúng phần mềm khi gặp hi-hat kèm groove hoặc Pattern toggles của Chop. Bài MIDI Glissando yêu cầu âm sắc nhận MPE. Tùy chọn tách chain được đối chiếu thêm với [mục 26.9.1 về Drum Rack](https://www.ableton.com/en/manual/instrument-drum-and-effect-racks/).
+
+### Open Music Theory · 21 bài
+
+[Open Music Theory](https://openmusictheory.github.io/), K. Shaffer, B. Hughes, B. Moseley và cộng sự, Hybrid Pedagogy Publishing. Sách gốc dùng [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Các bài tập, câu hỏi và âm minh họa do dự án xây dựng. Chỉ lưu siêu dữ liệu, đường dẫn và nội dung tự soạn. Không nhập toàn văn, trích nguyên văn, dùng âm thanh của sách, nhúng hoặc huấn luyện từ tài liệu này.
+
+Đối chiếu [danh sách chương](DATA-COVERAGE.md) và mục cụ thể trong `coach/references.tsv`. Dữ liệu thu thập cục bộ tại `omtCheck/collection.json` có thời điểm kiểm tra và checksum. Đối chiếu từng mục trước khi duyệt lại nếu trang thay đổi. Trạng thái editorial vẫn cần giáo viên xem xét. Số bài được phép nhúng giữ ở 59.

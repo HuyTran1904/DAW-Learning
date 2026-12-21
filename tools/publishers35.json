@@ -119,5 +119,12 @@
     ],
     "evidence": "https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals",
     "scope": "Bài về thu giọng trong mục Insights của Shure."
+  },
+  "Hybrid Pedagogy Publishing": {
+    "hosts": [
+      "openmusictheory.github.io"
+    ],
+    "evidence": "https://openmusictheory.github.io/",
+    "scope": "Giáo trình mở Open Music Theory, biên tập bởi Kris Shaffer và Robin Wharton."
   }
 }

@@ -294,3 +294,24 @@ live-midi-chop	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The
 live-midi-connect	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Connect Transformation	connect transformation connect midi connect density MIDI Tools
 live-midi-gliss	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	Glissando Transformation	glissando transformation glissando mpe mpe glissando glissando start MIDI Tools
 live-midi-permute	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Recombine MIDI Tool	recombine recombine pitch recombine mirror MIDI Tools
+omt-cantus	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/cantusFirmus.html	a single climax	cantus firmus đỉnh giai điệu đỉnh cao độ đỉnh của giai điệu Composing a cantus firmus
+omt-voices	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/firstSpecies.html	Avoid voice crossing	đối âm loại một đối âm loại 1 đối âm 1 1 bè giao nhau first species Composing a first-species counterpoint
+omt-weak	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/secondSpecies.html	Any weak-beat dissonance	đối âm loại hai đối âm loại 2 second species đối âm 2 1 Composing a second-species counterpoint
+omt-four	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/thirdSpecies.html	dissonances in third species	đối âm loại ba đối âm loại 3 third species đối âm 4 1 Composing a third-species counterpoint
+omt-sync	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/fourthSpecies.html	The suspension	đối âm loại bốn đối âm loại 4 fourth species đối âm trì hoãn Composing a fourth-species counterpoint
+omt-hybrid	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/hybridThemes.html	Hybrid 1	chủ đề lai hybrid theme hybrid 1 dạng lai thứ nhất Hybrid themes
+omt-compound-period	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/compoundPeriod.html	16-bar period	compound period chu kỳ kép period kép cặp câu kép Compound period
+omt-compound-sentence	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/compoundSentence.html	compound basic idea	compound sentence sentence kép câu phức 16 ô câu phát triển kép Compound Sentence
+omt-ternary	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/smallTernary.html	contrasting middle	small ternary ba đoạn nhỏ hình thức ba đoạn đơn tái hiện chủ đề The Small Ternary
+omt-binary	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/smallBinary.html	Small binaries have two parts	small binary hai đoạn nhỏ hình thức hai đoạn đơn dạng hai đoạn không tái hiện The small binary
+omt-prefix	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/externalExpansions.html	Prefix	external expansion mở rộng bên ngoài tiền tố âm nhạc hậu tố âm nhạc External Expansions
+omt-internal	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/internalExpansions.html	motivic repetition	internal expansion mở rộng bên trong nới dài câu lặp trong câu Internal Expansions
+omt-lyric	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/analyzingPoetry.html	meter, tone, imagery	hình ảnh trong lời ý chính của lời liên kết lời ca thống nhất lời phân tích thơ Analyzing poetry
+omt-three-two	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/syncopation.html	Fake triplets	3 3 2 fake triplets liên ba giả ba ba hai Syncopation in pop/rock music
+omt-doo-wop	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-dooWop.html	rock ballads	doo wop ballad thập niên 50 ballad những năm 50 The "50s doo-wop" progression
+omt-puff	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-puff.html	opening of phrases	puff progression vòng puff hợp âm mở câu pop kiểu puff The "Puff" progression
+omt-lament	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-lament.html	ground bass	lament bass vòng lament đường bass than thở ground bass tiến trình lament The lament progression
+omt-relative	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-fifths.html	relative major	vòng quãng năm thứ thứ sang trưởng tương đối vòng pop rock thứ quãng năm trong pop Circle-of-fifths progression, minor mode
+omt-plagal	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-plagal.html	Double-plagal progression	double plagal plagal kép kết biến cách kép hai lần biến cách Plagal progressions
+omt-srdc	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockForm-containers	Four-part	srdc bốn câu pop bốn câu trong pop statement response departure Form in pop/rock music – Formal containers and module structures
+omt-bridge	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockForm-functions	Bridge function	bridge pop bridge trong pop đoạn bridge phần bridge bridge và chorus cầu nối trong pop Form in pop/rock music – Formal functions

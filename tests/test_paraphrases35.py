@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -137,3 +137,38 @@ def test_distinct_musical_roles_do_not_share_ambiguous_words() -> None:
     assert "Anticipation" not in facets("Nhiều hợp âm mỗi ô làm nhịp dồn hơn")
     assert "How to Write Jazz Chords" in facets("Cách viết hợp âm chín trong jazz")
     assert "Jazz Chord Voicings" not in facets("Muốn viết hợp âm bảy từ ba nốt thì sao?")
+
+
+def test_counterpoint_and_form_without_accents(tmp_path: Path) -> None:
+    rows = Path(__file__).with_name("teaching_counterpoint35.tsv").read_text("utf8")
+    for case in csv.DictReader(rows.splitlines(), delimiter="\t"):
+        question = fold(case["goal"])
+        reply = coach(Question(question=question), root=tmp_path)
+        assert reply.sources and reply.sources[0].id.startswith(case["source"] + ":"), question
+        assert reply.practice and reply.verify and reply.limitations and not reply.observations
+
+
+@pytest.mark.parametrize("name,host", [
+    ("Fruity Limiter", "FL Studio"), ("Fruity Balance", "FL Studio"),
+    ("Fruity Parametric EQ 2", "FL Studio"), ("Limiter trong Audacity", "Audacity"),
+])
+def test_explicit_product_context_is_kept(name: str, host: str) -> None:
+    assert kb.platforms(kb.phrases(name)) == {host}
+
+
+@pytest.mark.parametrize("question", [
+    "Tính 3+3+2", "3+3+2 bằng bao nhiêu?", "3 3 2", "Mở file 3.3.2.py",
+])
+def test_bare_numbers_do_not_trigger_a_drum_lesson(tmp_path: Path, question: str) -> None:
+    reply = coach(Question(question=question), root=tmp_path)
+    assert not reply.clips and not reply.sources
+
+
+@pytest.mark.parametrize("ratio,chapter", [("1:1", "voices"), ("2:1", "weak"), ("4:1", "four")])
+def test_species_ratios_are_not_timecodes(tmp_path: Path, ratio: str, chapter: str) -> None:
+    question = f"Đối âm {ratio} là gì?"
+    reply = coach(Question(question=question), root=tmp_path)
+    assert reply.sources and reply.sources[0].id.startswith(f"omt-{chapter}:")
+    assert parse(f"Nghe đối âm {ratio} tại 2:01").time == (121,)
+    assert parse("Nghe ở 2:1").clarify
+    assert parse("Nghe đối âm tại 2:1").clarify

@@ -78,3 +78,9 @@ e80130a thêm 18 bài nhịp, sáng tác và bố cục, hỗ trợ yêu cầu v
 Bản PC đang phát triển · 0400362 và 1f5a8a1 bổ sung thực hành FL Studio và phân biệt nguồn ghi. 0d7ae20 thêm danh sách bài theo kỹ năng trên Studio. c3dc1dd xử lý biến thể câu, ngữ cảnh và điểm từng mục. 544532c xác minh lại bài trước khi trả lời, gắn nguồn cho giải thích và cách kiểm tra. Lần khởi động kế tiếp qua start-v2.cmd nạp lại chỉ mục đã kiểm tra, trừ khi người quản trị đang giữ bản rollback. Bản đang chạy từ trước có thể giữ chỉ mục cũ. Không thay đổi dữ liệu cá nhân. Chưa phát hành 3.5.
 
 - 45de6b2 · 12 bài Live 12. Tổng từ c5925be thêm 37 bài, sửa luồng ghi, tìm theo nhóm và gắn bằng chứng. Còn thiếu 187 bài theo phân bổ. Xem NEXT và QA-REPORT. Chưa phát hành 3.5.
+
+### Open Music Theory · PC · chưa phát hành
+
+21 bài tập mới trong Studio, gồm 4 bài đối âm, so sánh nhóm nhịp 3+3+2 với liên ba đều và các bài về bố cục, sáng tác, hòa âm pop/rock. Bổ sung nhận diện tỉ lệ đối âm và các cụm từ cụ thể trong câu hỏi tiếng Việt. Chạy lại ứng dụng để chuẩn bị chỉ mục a3f6668f9fa5 nếu không ghim phiên bản cũ. Không chuyển dữ liệu người học, không thay đổi số bài được phép nhúng hoặc cấu hình mô hình mặc định.
+
+Thay đổi tại `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py`, `intent.py`, `knowledge.py`, `music_terms.py`, `rhythm_example.py`, `tools/publishers35.json` và các kiểm thử tìm bài, nhịp, Edge tương ứng. Theo dõi các giới hạn ở STATUS và QA-REPORT.

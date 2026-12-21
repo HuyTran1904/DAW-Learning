@@ -13,6 +13,7 @@ from coach import knowledge
 
 
 @pytest.mark.parametrize(("sid", "steps", "pulse", "first", "second"), [
+    ("omt-three-two", 24, 3, [1,10,19], [1,9,17]),
     ("mt-meter", 12, 1, [1,3,5,7,9,11], [1,4,7,10]),
     ("lm-praxis", 12, 4, [1,5,9], [1,4,7,10]),
     ("lm-single-ladies", 16, 2, [9], [11]),

@@ -12892,5 +12892,1276 @@
       "exception": "Dùng câu đơn âm có thứ tự rõ. Nếu dãy cao độ đối xứng thì bản đảo có thể nghe y hệt."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "omt-cantus",
+    "url": "https://openmusictheory.github.io/cantusFirmus.html",
+    "locator": "a single climax",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "cantus firmus đỉnh giai điệu đỉnh cao độ đỉnh của giai điệu Composing a cantus firmus",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:45.569711+00:00",
+    "checksum": "2b91ce828d72523086e20b8a722a476c230bffc19eda2b4982a81ccd4e01ae77",
+    "section": "Composing a cantus firmus",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Vẽ tám nốt dài bằng nhau trong Piano roll. Bắt đầu và kết ở Đô, đặt đỉnh ở giữa rồi hát chậm từ đầu đến cuối.",
+    "revision": "f3aeea500c024de752324b94460cff65572cfa4317ef33637a2be1cd494d1d43",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/cantusFirmus.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "cantus firmus",
+      "đỉnh giai điệu",
+      "đỉnh cao độ",
+      "đỉnh của giai điệu"
+    ],
+    "prerequisites": [
+      "Biết hát theo phím đàn"
+    ],
+    "related_skills": [
+      "Phát triển ý nhạc"
+    ],
+    "objective": "Tạo một đỉnh cao độ dễ nhớ",
+    "beginner": "Một nốt cao nhất xuất hiện đúng một lần có thể làm mốc để nhớ cả đường giai điệu.",
+    "technical": "Bài viết nét nhạc nền cantus firmus dùng các nốt dài bằng nhau, phần lớn đi liền bậc, có một đỉnh và về chủ bằng bước nhỏ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tạo đỉnh giai điệu thế nào khi các nốt dài bằng nhau?",
+      "condition": "Thử Đô Rê Mi Sol Fa Mi Rê Đô. Ở bản sao đổi Mi thứ hai thành Sol để đỉnh xuất hiện hai lần. Giữ nguyên lực đánh.",
+      "check": "Che màn hình và chỉ lúc gặp nốt cao nhất. Đếm số lần ở từng bản rồi đối chiếu cao độ trên đàn.",
+      "pitfall": "Nhấn mạnh nốt cao nhất bằng velocity nên khó biết cao độ có đủ nổi bật không.",
+      "exception": "Đây là bài giới hạn về đường nét. Bài hát thực tế có thể có nhiều đỉnh."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-voices",
+    "url": "https://openmusictheory.github.io/firstSpecies.html",
+    "locator": "Avoid voice crossing",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "đối âm loại một đối âm loại 1 đối âm 1 1 bè giao nhau first species Composing a first-species counterpoint",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:48.046041+00:00",
+    "checksum": "ced3cfdca755baa81d843d529a73ab94431838b3de71219588ce32ac7e9c4a9c",
+    "section": "Composing a first-species counterpoint",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Tạo hai kênh đàn cùng âm sắc. Đặt từng cặp nốt cùng lúc. Tô màu riêng hai kênh để kiểm tra sau khi nghe.",
+    "revision": "d3c73ed048983103d28a425bd814ef3917dfd715a567dcded9a98271b77bfd75",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/firstSpecies.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "đối âm loại một",
+      "đối âm loại 1",
+      "đối âm 1 1",
+      "bè giao nhau",
+      "first species"
+    ],
+    "prerequisites": [
+      "Đọc hai bè đơn âm"
+    ],
+    "related_skills": [
+      "Phát triển ý nhạc"
+    ],
+    "objective": "Nghe khi hai bè đổi vị trí cao thấp",
+    "beginner": "Khi bè trên đi xuống thấp hơn bè dưới, tai có thể khó theo dõi ai đang hát câu nào.",
+    "technical": "Trong đối âm loại một, hai bè đi cùng tốc độ từng nốt một. Tránh để bè vốn ở trên đi xuống dưới bè kia trong bài luyện tách tuyến.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao trong đối âm loại một lại tránh để hai bè giao nhau?",
+      "condition": "Cho bè dưới chơi Đô4 Rê4 Mi4 và bè trên chơi Sol4 Fa4 Sol4. Hạ riêng nốt Fa4 xuống Fa3 ở bản sao.",
+      "check": "Hát theo đường bè trên, rồi nghe riêng từng kênh. Ở cặp thứ hai, ghi lại bè nào đang thấp hơn trong mỗi bản.",
+      "pitfall": "Theo dõi nốt cao nhất thay vì đi tiếp cùng một bè.",
+      "exception": "Đây chỉ là phép thử giao bè trên một đoạn ngắn. Một số bản phối cố ý đan chéo các bè."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-weak",
+    "url": "https://openmusictheory.github.io/secondSpecies.html",
+    "locator": "Any weak-beat dissonance",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "đối âm loại hai đối âm loại 2 second species đối âm 2 1 Composing a second-species counterpoint",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:49.804414+00:00",
+    "checksum": "0bdf7c2bdf0308addb01f96ff15ceed3decab8ac64f9524955036f23cc347cf4",
+    "section": "Composing a second-species counterpoint",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Đặt nhịp 4/4. Giữ Đô trầm một ô, chuyển sang Mi trầm ở ô sau. Bè trên chơi Mi và Fa rồi đi lên Sol thử nghe độ căng.",
+    "revision": "b6833eea3f3d39288f46a0ce6ba5ba86d1d04f4a731d9302c3f2e275c2c6efdc",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/secondSpecies.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "đối âm loại hai",
+      "đối âm loại 2",
+      "second species",
+      "đối âm 2 1"
+    ],
+    "prerequisites": [
+      "Biết nốt trắng và nốt tròn"
+    ],
+    "related_skills": [
+      "Nghe và đếm phách"
+    ],
+    "objective": "Đặt nốt lướt vào nửa sau của ô",
+    "beginner": "Một bè giữ lâu cho phép bè kia bước qua một âm căng ngắn rồi đến chỗ ổn định.",
+    "technical": "Trong đối âm loại hai, một nốt tròn tương ứng hai nốt trắng. Âm nghịch ở nửa yếu phải được xử lý như nốt lướt trong bài nghiêm ngặt này.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong đối âm loại hai đặt nốt nghịch vào phách nào?",
+      "condition": "Đặt Đô3 rồi Mi3 ở bè dưới. Trên đó chơi Mi4, Fa4 rồi Sol4 ở đầu ô kế. Giữ mỗi nốt Mi4 và Fa4 hai phách.",
+      "check": "Gõ phách một và ba. Fa trên Đô nằm ở lần gõ thứ hai, được bước tới từ Mi và đi tiếp đến Sol trên Mi. So lại khi bỏ Fa.",
+      "pitfall": "Nhảy vào Fa từ xa rồi vẫn coi đó là nốt lướt liền bậc.",
+      "exception": "Hãy đánh giá vị trí và cách ra vào nốt nghịch trong mẫu ngắn này, chưa thể kết luận cả câu đạt đối âm nghiêm ngặt."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-four",
+    "url": "https://openmusictheory.github.io/thirdSpecies.html",
+    "locator": "dissonances in third species",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "đối âm loại ba đối âm loại 3 third species đối âm 4 1 Composing a third-species counterpoint",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:51.554269+00:00",
+    "checksum": "cb634388f110bbe06a514fbda0ca71746c874335fdf711084604f39619b7d472",
+    "section": "Composing a third-species counterpoint",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Tạo một ô 4/4 trên hai kênh MIDI. Giữ nốt nền trọn ô rồi viết bốn nốt khác ở kênh trên, mỗi nốt một phách.",
+    "revision": "4f6176b204d8bf35018feeaa731c5f68a089e3d7488aaa173228adb7fc7d7568",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/thirdSpecies.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "đối âm loại ba",
+      "đối âm loại 3",
+      "third species",
+      "đối âm 4 1"
+    ],
+    "prerequisites": [
+      "Đếm bốn phách đều"
+    ],
+    "related_skills": [
+      "Nghe và đếm phách"
+    ],
+    "objective": "Nghe bốn chuyển động trên một nốt nền",
+    "beginner": "Bè nền giữ dài làm điểm tựa để bạn thử đường giai điệu nhanh hơn.",
+    "technical": "Đối âm loại ba đặt bốn nốt đen trên một nốt tròn. Ngoài phách đầu, có thể xen các âm thuận và âm nghịch được xử lý phù hợp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao viết đối âm loại ba mà phách đầu vẫn rõ?",
+      "condition": "Giữ Đô3 và thử Mi4 Fa4 Sol4 La4. Sau đó đổi Fa4 thành Sol4 và chuyển Sol4 tiếp theo thành Mi4. Giữ âm lượng hai bản ngang nhau.",
+      "check": "Vừa đếm vừa hát bè trên, đánh dấu nốt nào căng ở phách hai. Tắt bè dưới và nghe lại để phân biệt màu quãng với đường nét.",
+      "pitfall": "Coi bốn nốt trên là một hợp âm cùng phát.",
+      "exception": "Đây là bài nghe tỉ lệ 4:1 và độ căng. Có ngoại lệ cho cách giải âm nghịch trong đối âm loại ba."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-sync",
+    "url": "https://openmusictheory.github.io/fourthSpecies.html",
+    "locator": "The suspension",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "đối âm loại bốn đối âm loại 4 fourth species đối âm trì hoãn Composing a fourth-species counterpoint",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:53.290795+00:00",
+    "checksum": "7dea1127e697566e55deac324d7625cb7f7386bd12aca8fed24bedfa73405594",
+    "section": "Composing a fourth-species counterpoint",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Ở Piano roll, vẽ một nốt liền qua vạch ô. Đặt nốt mới ở bè trầm ngay đầu ô sau rồi cho bè trên đi xuống đúng một bậc ở phách ba.",
+    "revision": "da725f7c3223f25ec31109b2f54b27eae4fde2d8c9eb4b2fe16560c3f45a6aa5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/fourthSpecies.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "đối âm loại bốn",
+      "đối âm loại 4",
+      "fourth species",
+      "đối âm trì hoãn"
+    ],
+    "prerequisites": [
+      "Biết dấu nối và cách đếm phách"
+    ],
+    "related_skills": [
+      "Nghe và đếm phách"
+    ],
+    "objective": "Tạo độ căng qua vạch ô mà không đánh lại",
+    "beginner": "Giữ một nốt khi bè bên dưới đổi làm cùng nốt đó chuyển từ êm sang căng.",
+    "technical": "Đối âm loại bốn làm hai bè lệch nhau nửa nốt tròn. Với nốt treo nghịch, chuẩn bị ở nửa yếu, giữ qua đầu ô và giải xuống liền bậc ở nửa yếu tiếp theo.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đối âm loại bốn làm sao tạo nhấn mà không đánh lại nốt đầu ô?",
+      "condition": "Bè dưới chuyển từ Fa3 sang Sol3. Cho Đô4 bắt đầu ở phách ba trên Fa3, ngân qua đầu ô Sol3 rồi xuống Si3 ở phách ba.",
+      "check": "Đếm vị trí phát âm mới và nghe ba cặp Fa–Đô, Sol–Đô, Sol–Si. So với bản đánh lại Đô trên phách một.",
+      "pitfall": "Vẽ hai nốt Đô nối sát nhưng để tiếng đàn đánh lại ở vạch ô.",
+      "exception": "Chọn âm đàn duy trì được tiếng. Mẫu tắt quá nhanh có thể che mất độ căng ở đầu ô."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-hybrid",
+    "url": "https://openmusictheory.github.io/hybridThemes.html",
+    "locator": "Hybrid 1",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "chủ đề lai hybrid theme hybrid 1 dạng lai thứ nhất Hybrid themes",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:55.041429+00:00",
+    "checksum": "6c0686678e30060c5a5120956e9aea68248f3d2496d4f96f60fb8dbe58d51421",
+    "section": "Hybrid themes",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Soạn bốn ô có điểm dừng chưa khép. Lưu bản sao rồi dùng một mảnh tiết tấu của câu đó để nối đến điểm kết ổn định hơn.",
+    "revision": "8524b3160f4175d9f77638fccc0813876cdb10eb6160bec208e4756e88392621",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/hybridThemes.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "chủ đề lai",
+      "hybrid theme",
+      "hybrid 1",
+      "dạng lai thứ nhất"
+    ],
+    "prerequisites": [
+      "Biết nghe điểm kết câu"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Nối câu hỏi với phần phát triển",
+    "beginner": "Sau câu mở còn để ngỏ, bạn có thể phát triển một mẩu nhạc luôn thay vì nhắc lại phần mở.",
+    "technical": "Kiểu chủ đề lai thứ nhất kết hợp tiền câu với phần tiếp diễn. Nửa sau dùng chức năng phát triển thay cho cách đáp bằng việc quay lại ý đầu.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chủ đề lai kiểu một khác cặp câu hỏi đáp thế nào?",
+      "condition": "Ở ô năm của bản A, nhắc lại hai ô đầu. Bản B bắt đầu ngay bằng mảnh nửa ô, lặp ở cao độ khác. Cho hai bản chung điểm kết.",
+      "check": "Che Playlist, nghe từ ô ba và gõ lúc chủ đề mở đầu quay lại hoặc bị rút nhỏ. Đối chiếu ô năm.",
+      "pitfall": "Chỉ nhìn tổng số ô rồi đặt tên dạng bài.",
+      "exception": "Một thay đổi ở ô năm chưa đủ để phân loại. Cần nghe cả cách tiếp diễn và kết câu."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-compound-period",
+    "url": "https://openmusictheory.github.io/compoundPeriod.html",
+    "locator": "16-bar period",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "compound period chu kỳ kép period kép cặp câu kép Compound period",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:56.760296+00:00",
+    "checksum": "80dd491374528e8862020135b19e4cee6bb8f000d463175a3403ab7b954731f6",
+    "section": "Compound period",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trong Playlist đánh dấu đầu hai cụm tám ô. Dùng một nét nhạc mở chung và làm cách dừng ở cuối hai cụm khác nhau.",
+    "revision": "17e7e179ded1a3a792a5a9ee25464ac8cf0ef96481f6b4a99cd8798f58cc0648",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/compoundPeriod.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "compound period",
+      "chu kỳ kép",
+      "period kép",
+      "cặp câu kép"
+    ],
+    "prerequisites": [
+      "Phân biệt kết lửng và kết về chủ"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Nghe hai mức kết trong một cấu trúc dài",
+    "beginner": "Một phần dài có thể nghe như câu hỏi lớn dù bên trong nó có nhiều chỗ nghỉ.",
+    "technical": "Compound period ghép hai chủ đề thành hai nửa hỏi và đáp. Nửa sau thường đưa ý đầu trở lại và kết vững hơn nửa trước.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Compound period có nhất thiết là hai câu ngắn ghép lại không?",
+      "condition": "Viết hai cụm tám ô ở Đô trưởng. Cho cụm đầu dừng ở Sol trưởng. Cụm sau trở lại cùng nét mở và khép bằng Sol trưởng về Đô trưởng.",
+      "check": "Tạm dừng ở ô tám rồi ô mười sáu và thử hát tiếp. Đối chiếu nốt bass và giai điệu ở từng chỗ dừng.",
+      "pitfall": "Đếm đủ mười sáu ô rồi bỏ qua cách mở lại chủ đề.",
+      "exception": "Mười sáu ô là độ dài thường gặp, không định nghĩa cấu trúc nếu thiếu quan hệ giữa hai nửa."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-compound-sentence",
+    "url": "https://openmusictheory.github.io/compoundSentence.html",
+    "locator": "compound basic idea",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "compound sentence sentence kép câu phức 16 ô câu phát triển kép Compound Sentence",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:51:58.493226+00:00",
+    "checksum": "1bf37f74fa6372eff2b6bfd0f3775ca8a74a3e904756357efb8f4402b383651b",
+    "section": "Compound Sentence",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Tạo một ý bốn ô, nhắc lại có biến đổi ở bốn ô kế, sau đó rút nhỏ mô típ và tiến đến kết ở nửa sau.",
+    "revision": "55214913fec2a805566bd633c5727d2c74525503f911909ba464dbd73432c509",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/compoundSentence.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "compound sentence",
+      "sentence kép",
+      "câu phức 16 ô",
+      "câu phát triển kép"
+    ],
+    "prerequisites": [
+      "Biết tách ý mở và phần phát triển"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Mở rộng ý trình bày trước khi tăng chuyển động",
+    "beginner": "Có thể kéo dài phần mở bằng cách cho mỗi ý nhạc nhiều chỗ hơn trước khi tăng mật độ.",
+    "technical": "Trong mẫu compound sentence dài mười sáu ô, phần trình bày và tiếp diễn thường dài tám ô mỗi phần. Ý cơ bản kép chiếm bốn ô.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong compound sentence làm sao tránh cảm giác lặp suốt mười sáu ô?",
+      "condition": "Giữ nguyên tám ô đầu. Bản A tiếp tục lặp nguyên khối. Bản B lấy đuôi một ô phát triển trong bốn ô rồi dành bốn ô để kết.",
+      "check": "Bấm tay khi lần đầu thấy nhịp lặp ngắn lại. Kiểm tra điểm đó nằm ở đâu so với đầu ô chín.",
+      "pitfall": "Nhân đôi tốc độ phát thay cho rút ngắn vật liệu âm nhạc.",
+      "exception": "Phần tiếp diễn và kết có thể phân bố khác tỉ lệ này. Đây là khung để thử viết."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-ternary",
+    "url": "https://openmusictheory.github.io/smallTernary.html",
+    "locator": "contrasting middle",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "small ternary ba đoạn nhỏ hình thức ba đoạn đơn tái hiện chủ đề The Small Ternary",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:00.233198+00:00",
+    "checksum": "a7df049dc71c6216617f9faab4bfa6dca75005e6f36a6301518a5ea2101741cf",
+    "section": "The Small Ternary",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Đặt ba vùng A, B, A’ trên Playlist. Giữ nét mở của A khi vào A’ và viết lại hai ô cuối để về chủ.",
+    "revision": "2eed59260269f0e2a4682257e8f3a5ee449ca3259dbea2febe54ae0f60b912da",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/smallTernary.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "small ternary",
+      "ba đoạn nhỏ",
+      "hình thức ba đoạn đơn",
+      "tái hiện chủ đề"
+    ],
+    "prerequisites": [
+      "Biết nhận diện một nét nhạc"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Đưa ý mở trở lại với điểm kết mới",
+    "beginner": "Sau một đoạn tương phản, giai điệu đầu có thể trở lại dù phần kết đã đổi.",
+    "technical": "Hình thức ba đoạn nhỏ có phần trình bày, giữa tương phản và tái hiện. Phần tái hiện có thể đổi hướng hòa âm để khép ở giọng chủ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Viết hình thức ba đoạn nhỏ có cần sao chép nguyên đoạn đầu không?",
+      "condition": "A mở ở Đô trưởng và dừng trên Sol trưởng. Dùng B thay đổi tiết tấu. Cho A’ mở như A nhưng kết trên Đô trưởng.",
+      "check": "Nghe riêng hai ô đầu của A và A’ rồi so hai ô cuối. Hát nốt chủ và kiểm tra chỗ kết mới có về đúng nốt đó không.",
+      "pitfall": "Giữ nguyên toàn bộ kết cũ dù nó chưa khép ở giọng chủ.",
+      "exception": "Một hợp âm Sol đứng riêng chưa chứng minh đã chuyển giọng. Bài này tập nghe chức năng trở lại."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-binary",
+    "url": "https://openmusictheory.github.io/smallBinary.html",
+    "locator": "Small binaries have two parts",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "small binary hai đoạn nhỏ hình thức hai đoạn đơn dạng hai đoạn không tái hiện The small binary",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:01.962278+00:00",
+    "checksum": "889c529af1fe36b47d2a7f44f2aa904616e6ad592009dafaa6be0f9b5da38c95",
+    "section": "The small binary",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Dùng hai Pattern A và B có tiết tấu mở khác nhau. Xếp thành A A B B và làm thêm bản cho cuối B quay về nét đầu A.",
+    "revision": "d74c150ff59703a1017a960fd2bab00a1c543f5b08186892990714387d0f9516",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/smallBinary.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "small binary",
+      "hai đoạn nhỏ",
+      "hình thức hai đoạn đơn",
+      "dạng hai đoạn không tái hiện"
+    ],
+    "prerequisites": [
+      "Nhận ra hai ý tương phản"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Phân biệt lặp từng đoạn với quay lại chủ đề",
+    "beginner": "Nghe phần A hai lần rồi B hai lần vẫn có thể chỉ là hai phần chính.",
+    "technical": "Trong mẫu small binary này, mỗi phần thường được lặp và phần thứ hai không tái hiện vật liệu mở đầu theo kiểu hai đoạn có tái hiện.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao small binary có bốn lượt phát mà chỉ có hai phần?",
+      "condition": "Tự viết hai ý bốn ô. Bắt đầu A bằng hai nốt ngắn và B bằng một nốt ngân. Đánh dấu từng lượt bắt đầu trong Playlist.",
+      "check": "Không nhìn màn hình, ghi bốn chữ theo nét mở nghe được. So chỗ cuối B giữa hai phiên bản.",
+      "pitfall": "Đếm mỗi bản lặp lại như một ý nhạc mới.",
+      "exception": "Cần xem lại chất liệu và chức năng đoạn cuối nếu B có nhắc A. Chỉ đếm lượt phát là chưa đủ."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-prefix",
+    "url": "https://openmusictheory.github.io/externalExpansions.html",
+    "locator": "Prefix",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "external expansion mở rộng bên ngoài tiền tố âm nhạc hậu tố âm nhạc External Expansions",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:03.682739+00:00",
+    "checksum": "db4334ae20a9e43938c8d0656dcd723bf2e3ac1a93033479dc13acc286871f47",
+    "section": "External Expansions",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trên Playlist đặt một ô gõ dẫn trước câu và hai ô giữ hợp âm cuối sau điểm khép. Giữ câu chính ở một Pattern riêng.",
+    "revision": "e290b1ea1c8fafaff033600d6641c03165040677e84af5c6dd39d94f3d1c5770",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/externalExpansions.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "external expansion",
+      "mở rộng bên ngoài",
+      "tiền tố âm nhạc",
+      "hậu tố âm nhạc"
+    ],
+    "prerequisites": [
+      "Đánh dấu điểm kết của chủ đề"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Tách phần dẫn và phần kéo dài sau kết",
+    "beginner": "Đôi khi nhạc đã bắt đầu trước khi ý chính vào, hoặc vẫn còn vang sau khi câu đã kết.",
+    "technical": "Phần thêm trước chủ đề là prefix. Suffix kéo dài hòa âm đã kết thúc chủ đề. Bỏ phần dẫn ngắn có thể vẫn giữ mạch câu chính.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao phân biệt phần mở rộng bên ngoài với chính chủ đề?",
+      "condition": "Nghe ba lượt gồm bản đầy đủ, bản tắt phần dẫn và bản tắt phần sau kết. Giữ nguyên vị trí các nốt trong câu chính.",
+      "check": "Tự hát từ lúc ý chính bắt đầu đến chỗ khép. So số ô bạn hát ở cả ba lượt và kiểm tra hợp âm còn ngân sau kết.",
+      "pitfall": "Xóa cả hợp âm kết khi muốn thử bỏ riêng phần kéo dài.",
+      "exception": "Nếu phần dẫn chứa ý nhạc chính hoặc phần sau đổi hướng hòa âm, phép tắt đơn giản có thể chưa đủ."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-internal",
+    "url": "https://openmusictheory.github.io/internalExpansions.html",
+    "locator": "motivic repetition",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "internal expansion mở rộng bên trong nới dài câu lặp trong câu Internal Expansions",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:05.430979+00:00",
+    "checksum": "c3019107aa504723ade508e41d3d9124c556d72b2cd23999278bc680105f3d8a",
+    "section": "Internal Expansions",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Piano roll viết câu bốn ô. Ở bản sao, chèn thêm một ô giữa câu và nhắc lại hình tiết tấu ngay trước đó.",
+    "revision": "88868c26589bbff559000418472d5a1db9e2b3bc139186e64eaea5968a4cd3d3",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/internalExpansions.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "internal expansion",
+      "mở rộng bên trong",
+      "nới dài câu",
+      "lặp trong câu"
+    ],
+    "prerequisites": [
+      "Nhận ra mô típ ngắn"
+    ],
+    "related_skills": [
+      "Phát triển ý nhạc"
+    ],
+    "objective": "Kéo dài câu bằng lặp mảnh ở giữa",
+    "beginner": "Lặp một phần nhỏ trước lúc kết làm câu dài hơn mà vẫn dễ nhận ra.",
+    "technical": "Mở rộng bên trong có thể diễn ra ngay trong ý cơ bản bằng cách lặp một nét nhỏ, nguyên dạng hoặc thay đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn nới dài câu thêm một ô trước khi kết thì nên lặp gì?",
+      "condition": "Lưu hai bản. Bản A lặp ô cuối sau khi đã kết. Bản B lặp một mảnh ở giữa rồi mới kết. Giữ hai bản bằng nhau về tổng số ô.",
+      "check": "Gõ lúc bạn cảm thấy câu đã khép. Kiểm tra ở bản nào điểm kết đầu tiên bị lùi đi một ô.",
+      "pitfall": "Thay đổi tempo rồi tưởng đã tạo được thêm một ô.",
+      "exception": "Cảm giác kết còn phụ thuộc cách hát, hòa âm và trọng âm của câu."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-lyric",
+    "url": "https://openmusictheory.github.io/analyzingPoetry.html",
+    "locator": "meter, tone, imagery",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "hình ảnh trong lời ý chính của lời liên kết lời ca thống nhất lời phân tích thơ Analyzing poetry",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:07.188312+00:00",
+    "checksum": "648170438dbcafe60c60f82ccd1c9e6be72d668afec2116fa83f2e8b618cb404",
+    "section": "Analyzing poetry",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Ghi hai câu do bạn viết lên cùng giai điệu. Ở lần hai, chỉ thay một hình ảnh ở câu kết để đáp lại hình ảnh mở đầu.",
+    "revision": "c64e7e7469e83f1230ed9f07d2c5619a08379c67a9aec1b0c5654a4ce9b07717",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/analyzingPoetry.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "hình ảnh trong lời",
+      "ý chính của lời",
+      "liên kết lời ca",
+      "thống nhất lời",
+      "phân tích thơ"
+    ],
+    "prerequisites": [
+      "Viết được một câu ngắn"
+    ],
+    "related_skills": [
+      "Phát triển ý nhạc"
+    ],
+    "objective": "Liên kết hình ảnh giữa hai câu hát",
+    "beginner": "Hai câu có thể gieo vần nhưng vẫn chưa nói cùng một ý. Một hình ảnh chung giúp người nghe nối chúng lại.",
+    "technical": "Khi phân tích cấu trúc thơ, có thể xét nhịp lời, giọng điệu và hình ảnh cùng phục vụ một ý hay cảm xúc ra sao.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao để hình ảnh trong lời hai câu hát có liên hệ với nhau?",
+      "condition": "Tự chọn một nơi chốn và một cảm xúc. Viết hai cách kết có cùng số âm tiết. Thu từng bản trên máy với cùng nhịp nền.",
+      "check": "Nghe lại sau khi cất lời. Ghi một từ chỉ cảm xúc và chi tiết bạn nhớ ở từng bản, rồi đối chiếu các từ đã thay.",
+      "pitfall": "Chấm cả câu chỉ theo vần cuối hoặc số âm tiết.",
+      "exception": "Đây là cách dự án vận dụng phân tích thơ vào sáng tác. Không có một cách hiểu cảm xúc duy nhất."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-three-two",
+    "url": "https://openmusictheory.github.io/syncopation.html",
+    "locator": "Fake triplets",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "3 3 2 fake triplets liên ba giả ba ba hai Syncopation in pop/rock music",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:08.894307+00:00",
+    "checksum": "fa0832a35a6627aa089142f4edae24e0933b3deac60b568e6368f3d053119df5",
+    "section": "Syncopation in pop/rock music",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Rhythm",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Trong Channel Rack, tạo tám bước dài bằng nhau. Đặt tiếng gõ ở bước 1, 4 và 7. Cho lặp ít nhất hai vòng để nghe khoảng cuối.",
+    "revision": "702ae4fc29f5776d6e54a5c115e0f376c191d9b321dcaef9c5e0e1b696f1d835",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/syncopation.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "nhịp 3 3 2",
+      "nhóm 3 3 2",
+      "gõ 3 3 2",
+      "đếm 3 3 2",
+      "3 3 2 trong nhạc",
+      "fake triplets",
+      "liên ba giả",
+      "nhịp ba ba hai"
+    ],
+    "prerequisites": [
+      "Đếm được tám bước đều"
+    ],
+    "related_skills": [
+      "Nghe và đếm phách"
+    ],
+    "objective": "Nghe nhóm 3+3+2 khác với chia ba đều",
+    "beginner": "Ba tiếng nhấn trong một vòng chưa chắc cách đều nhau. Tiếng cuối có thể quay lại đầu vòng sớm hơn.",
+    "technical": "Nhóm 3+3+2 chia tám đơn vị thành ba khoảng không bằng nhau. Liên ba thật chia cùng tổng thời gian thành ba phần bằng nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tại sao nhịp 3+3+2 nghe giống liên ba mà vẫn hơi lệch?",
+      "condition": "So mẫu trên với ba nốt đặt đều trong cùng độ dài bằng lưới chia ba của Piano roll. Dùng chung tiếng gõ, tempo và lực.",
+      "check": "Đếm khoảng cách từ tiếng thứ ba đến tiếng đầu vòng sau. Ở mẫu đầu chỉ còn hai bước, ngắn hơn hai khoảng trước.",
+      "pitfall": "Chỉ nghe một vòng rồi bỏ qua khoảng im đến đầu vòng kế.",
+      "exception": "3+3+2 mô tả cách nhóm trong ví dụ, chưa xác định được số chỉ nhịp của cả bài."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-doo-wop",
+    "url": "https://openmusictheory.github.io/popRockHarmony-dooWop.html",
+    "locator": "rock ballads",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "doo wop ballad thập niên 50 ballad những năm 50 The \"50s doo-wop\" progression",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:10.619676+00:00",
+    "checksum": "9f9e61b32aef300aaf56d45beaa2bca314e6749de43423f8f51706d3def5fa31",
+    "section": "The \"50s doo-wop\" progression",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Genre",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Tạo bốn ô trong Piano roll, mỗi ô một hợp âm. Sao chép vòng và chỉ thay ô ba. Dùng cùng âm sắc và trường độ.",
+    "revision": "203441925a6ae57de965b6bf594d348911872afed9dd3f94f8271f88c441c166",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockHarmony-dooWop.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "doo wop",
+      "ballad thập niên 50",
+      "ballad những năm 50"
+    ],
+    "prerequisites": [
+      "Biết dựng hợp âm ba trong gam trưởng"
+    ],
+    "related_skills": [
+      "So sánh đường bass"
+    ],
+    "objective": "Thử hai đường về bậc năm trong doo-wop",
+    "beginner": "Giữ đầu và cuối vòng, thay riêng hợp âm thứ ba để nghe lối dẫn khác đi.",
+    "technical": "Vòng doo-wop trong giọng trưởng có thể đi I–vi–IV–V hoặc I–vi–ii–V. Ở Đô trưởng, khác biệt nằm ở Fa trưởng và Rê thứ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Doo-wop ở Đô trưởng có thể thay Fa trưởng bằng hợp âm nào?",
+      "condition": "Nghe C–Am–F–G và C–Am–Dm–G. Giữ Fa và La cùng cao độ trong hai hợp âm của ô ba để nghe rõ nốt còn lại đổi.",
+      "check": "Hát đường bass từng vòng rồi chỉ ra lần đi vào Sol từ Fa và từ Rê. Kiểm tra riêng nốt đã thay ở ô ba.",
+      "pitfall": "Chuyển luôn thế xếp và độ lớn của cả bốn ô khi thử thay một hợp âm.",
+      "exception": "Đây là một mẫu hòa âm thường gặp. Vòng này không đủ xác định thể loại hay thời kỳ của bản thu."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-puff",
+    "url": "https://openmusictheory.github.io/popRockHarmony-puff.html",
+    "locator": "opening of phrases",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "puff progression vòng puff hợp âm mở câu pop kiểu puff The \"Puff\" progression",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:12.376254+00:00",
+    "checksum": "216b25899614cb8ed4ba5c3b51b0d77261b41edbc6b39ffef2f419400ca6f2fb",
+    "section": "The \"Puff\" progression",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Genre",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Tạo bass Đô Mi Fa, mỗi nốt một ô. Viết hai bè trên để so C–Em–F với C–C/E–F. Nghe từ đầu câu.",
+    "revision": "718694b96ed18a9b5174f815954505be922b5c0a5da9ff62159ca4e8c55c15d2",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockHarmony-puff.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "puff progression",
+      "vòng puff",
+      "hợp âm mở câu pop",
+      "kiểu puff"
+    ],
+    "prerequisites": [
+      "Biết thế đảo một"
+    ],
+    "related_skills": [
+      "So sánh đường bass"
+    ],
+    "objective": "So hai cách hòa âm cho bass Đô Mi Fa",
+    "beginner": "Cùng một nốt Mi dưới cùng có thể đỡ hợp âm Đô trưởng hoặc Mi thứ.",
+    "technical": "Trong mẫu mở câu thường gọi là Puff, bậc ba ở bass được hòa âm bằng hợp âm bậc ba thay cho hợp âm chủ đảo một. Ở Đô trưởng có thể thử C–Em–F.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vòng Puff khác giữ Đô trưởng rồi đổi bass sang Mi như thế nào?",
+      "condition": "Ở ô giữa giữ Mi trầm và Sol ở bè trên. So nốt Si của Em với Đô của C/E. Dùng cùng giai điệu tiếp theo trên F.",
+      "check": "Tắt bass rồi hát riêng đường Si lên Đô hoặc Đô giữ nguyên nếu F có Đô ở trên. Bật lại bass để kiểm tra nghe khác ở đâu.",
+      "pitfall": "Thay cả bass của bản thứ hai nên mất điểm chung cần so.",
+      "exception": "Mẫu này mô tả cách mở câu. Không bắt buộc lặp ba hợp âm suốt đoạn."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-lament",
+    "url": "https://openmusictheory.github.io/popRockHarmony-lament.html",
+    "locator": "ground bass",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "lament bass vòng lament đường bass than thở ground bass tiến trình lament The lament progression",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:14.140112+00:00",
+    "checksum": "72f94cdc840f7267508b694e6c22f0bb311b4031c5290d49d72a923bd01d9aa0",
+    "section": "The lament progression",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Genre",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Trong FL Studio tách Pattern bass La Sol Fa Mi khỏi Pattern giai điệu. Cho bass lặp hai lượt rồi viết hai câu khác nhau phía trên.",
+    "revision": "bb57d6749fc587d0076fb63e3fc4ffe355fc94905e4c47a22f4d9cdb92663b57",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockHarmony-lament.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "lament bass",
+      "vòng lament",
+      "đường bass than thở",
+      "ground bass",
+      "tiến trình lament"
+    ],
+    "prerequisites": [
+      "Đọc được bậc trong gam thứ"
+    ],
+    "related_skills": [
+      "So sánh đường bass"
+    ],
+    "objective": "Viết hai nét hát trên nền bass đi xuống",
+    "beginner": "Khi đường bass lặp lại, bạn có thể thay cách hát ở phía trên để tạo hai câu khác nhau.",
+    "technical": "Một cách dùng vòng lament trong giọng thứ là cho bass đi từ chủ xuống từng bậc tới át. Ví dụ ở La thứ có thể dùng Am–G–F–E.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách biến tấu giai điệu trên vòng lament mà vẫn nhận ra nền cũ?",
+      "condition": "Giữ mỗi nốt bass một ô. Lượt đầu hát ít nốt và để khoảng nghỉ. Lượt hai dùng cùng điểm đầu nhưng lấp một khoảng nghỉ bằng hai nốt.",
+      "check": "Solo bass để xác nhận hai lượt trùng nhau. Nghe lại cả bản và gõ lúc câu hát mới tách khỏi nét đầu.",
+      "pitfall": "Đổi đường bass ở lượt hai trong lúc đang muốn so riêng câu hát.",
+      "exception": "Không suy ra bài hát buồn chỉ vì nghe bass đi xuống. Sắc thái còn do tiết tấu và cách trình bày."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-relative",
+    "url": "https://openmusictheory.github.io/popRockHarmony-fifths.html",
+    "locator": "relative major",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "vòng quãng năm thứ thứ sang trưởng tương đối vòng pop rock thứ quãng năm trong pop Circle-of-fifths progression, minor mode",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:15.877530+00:00",
+    "checksum": "2bc2109bd905ac74b5bc572f5bfa3246c823ec504fccf968e43c80ef191a7c40",
+    "section": "Circle-of-fifths progression, minor mode",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Genre",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Vẽ bốn hợp âm trong Piano roll. Bản đầu dừng sau C. Bản sau quay lại Am rồi ngân thêm một ô. Giữ nguyên bốn hợp âm chung.",
+    "revision": "935af4508b30d17001a496bc93c1e7fa458ea8d6b562c7d752c4756885f843f6",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockHarmony-fifths.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "vòng quãng năm thứ",
+      "thứ sang trưởng tương đối",
+      "vòng pop rock thứ",
+      "quãng năm trong pop"
+    ],
+    "prerequisites": [
+      "Biết cặp giọng trưởng thứ tương đối"
+    ],
+    "related_skills": [
+      "So sánh đường bass"
+    ],
+    "objective": "Nghe hai điểm tựa trong vòng pop/rock thứ",
+    "beginner": "Vòng bắt đầu bằng La thứ vẫn có thể khiến bạn muốn dừng ở Đô trưởng.",
+    "technical": "Am–Dm–G–C đi qua các gốc cách nhau quãng năm đi xuống, tính theo lớp cao độ. G–C cuối vòng có thể nghe như át về chủ ở Đô trưởng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nghe vòng pop rock thứ kết về Đô trưởng thì nốt chủ là gì?",
+      "condition": "Cho Am–Dm–G–C chạy vài lượt. Hát La trên lần lặp đầu, rồi thử Đô khi nhạc dừng ở cuối vòng. Nghe từng điểm dừng riêng.",
+      "check": "Đánh dấu hợp âm nào tạo cảm giác muốn nghỉ trong mỗi bản. Đối chiếu hai gốc cuối và vị trí bắt đầu vòng.",
+      "pitfall": "Cho rằng hợp âm đầu tiên luôn quyết định toàn bộ giọng của ca khúc.",
+      "exception": "Một vòng ngắn có thể mơ hồ. Nghe thêm giai điệu và chỗ kết của các phần khác trước khi xác định giọng."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-plagal",
+    "url": "https://openmusictheory.github.io/popRockHarmony-plagal.html",
+    "locator": "Double-plagal progression",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "double plagal plagal kép kết biến cách kép hai lần biến cách Plagal progressions",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:17.637748+00:00",
+    "checksum": "c5954498af277601cf47723173a1eb4cdc9190dcd1791f7b800d2fc5ef9323b1",
+    "section": "Plagal progressions",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Genre",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Ghi một kết ngắn F–C. Lùi đầu vùng nghe thêm một ô và chèn B♭ trưởng trước F. Dùng cùng cách đặt F và C ở cả hai bản.",
+    "revision": "9c36b93513961bbcb2b64e4dc1b06d6819669016d6d35a366de17c4f4e7725ce",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockHarmony-plagal.html",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "double plagal",
+      "plagal kép",
+      "kết biến cách kép",
+      "hai lần biến cách"
+    ],
+    "prerequisites": [
+      "Biết hợp âm bậc bốn"
+    ],
+    "related_skills": [
+      "So sánh đường bass"
+    ],
+    "objective": "Nhận ra bước về chủ qua hai lần biến cách",
+    "beginner": "Bạn có thể dẫn vào Fa trưởng theo cùng cách Fa trưởng dẫn về Đô trưởng.",
+    "technical": "Trong Đô trưởng, chuyển B♭–F–C minh họa ♭VII–IV–I. B♭ đóng vai trò bậc bốn của F, tạo hai chuyển động biến cách liên tiếp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Kết biến cách kép trong pop rock dùng hợp âm nào trước Fa và Đô?",
+      "condition": "Dùng hai bản cùng ba ô. Bản A giữ F hai ô trước C. Bản B thay ô đầu bằng B♭. Chơi gốc ở bass.",
+      "check": "Hát Si giáng, Fa, Đô rồi thử chỉ hát Fa, Đô. Quan sát xem hai chuyển động có cùng quan hệ quãng không.",
+      "pitfall": "Chơi Si tự nhiên thay Si giáng ở hợp âm đầu.",
+      "exception": "Màu hòa âm phụ thuộc giọng đang nghe. Ba hợp âm riêng lẻ chưa chứng minh chức năng của cả đoạn."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-srdc",
+    "url": "https://openmusictheory.github.io/popRockForm-containers",
+    "locator": "Four-part",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "srdc bốn câu pop bốn câu trong pop statement response departure Form in pop/rock music – Formal containers and module structures",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:19.378282+00:00",
+    "checksum": "10a93b75fa8758258e481c172228895c3611309d90f212a8d62a7e38c0619924",
+    "section": "Form in pop/rock music – Formal containers and module structures",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Tạo bốn Pattern hai ô. Câu đầu nêu ý. Câu hai biến đổi nhẹ. Câu ba cắt nhỏ tiết tấu. Câu bốn tạo điểm dừng.",
+    "revision": "78c9635ad0f607dfa9c5873f907ac6c991fa0ec0d3ca013f4c54c7de9a4b5a1b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockForm-containers",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "srdc",
+      "bốn câu pop",
+      "bốn câu trong pop",
+      "statement response departure"
+    ],
+    "prerequisites": [
+      "Viết được một câu nhạc ngắn"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Tạo chuyển hướng ở câu thứ ba của một đoạn pop",
+    "beginner": "Một đoạn bốn câu có thể nêu ý, đáp lại, đi hướng khác rồi kết lại.",
+    "technical": "Trong mô hình SRDC, chức năng câu thứ ba là rời khỏi ý đã trình bày. Câu cuối có thể dùng lại nét đầu hoặc mang vật liệu mới.",
+    "require_concept": true,
+    "exercise": {
+      "question": "SRDC giúp viết đoạn pop bốn câu đỡ lặp như thế nào?",
+      "condition": "Bản A cho câu ba lặp lại câu hai, bản B cho câu ba dùng hai mảnh ngắn. Giữ nguyên ba câu còn lại.",
+      "check": "Nghe theo thứ tự B rồi A. Chỉ lúc thấy thay đổi hướng đi và xem nó có trước câu kết không.",
+      "pitfall": "Đổi cả âm sắc lẫn tiết tấu khiến khó biết điều gì làm câu ba nổi lên.",
+      "exception": "SRDC mô tả vai trò của câu. Không cần bốn câu phải có bốn giai điệu hoàn toàn khác nhau."
+    },
+    "evidence": "music-theory"
+  },
+  {
+    "id": "omt-bridge",
+    "url": "https://openmusictheory.github.io/popRockForm-functions",
+    "locator": "Bridge function",
+    "title": "Open Music Theory",
+    "publisher": "Hybrid Pedagogy Publishing",
+    "topics": "bridge pop bridge trong pop đoạn bridge phần bridge bridge và chorus cầu nối trong pop Form in pop/rock music – Formal functions",
+    "author": "K. Shaffer, B. Hughes, B. Moseley và cộng sự",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T13:52:21.125507+00:00",
+    "checksum": "559bc64702da1b5b42d08979b9a669fd4cca2da576947e8fbfae321d02f561cb",
+    "section": "Form in pop/rock music – Formal functions",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "Arrangement",
+    "genres": [
+      "Pop",
+      "Rock"
+    ],
+    "note": "Đặt hai bản sao điệp khúc cách nhau bốn ô trên Playlist. Viết một đoạn nối ở giữa với nhịp lời thưa hơn và chỗ kết mở.",
+    "revision": "02bd1bb6383e7dabcb76d1ac9d183f583cb1a01c241ac6dce4f4727a275b12da",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://openmusictheory.github.io/popRockForm-functions",
+    "license": "Source textbook CC BY-SA 4.0 · independent exercise by DAW Learning",
+    "concepts": [
+      "bridge pop",
+      "bridge trong pop",
+      "đoạn bridge",
+      "phần bridge",
+      "bridge và chorus",
+      "cầu nối trong pop"
+    ],
+    "prerequisites": [
+      "Phân biệt verse với chorus"
+    ],
+    "related_skills": [
+      "Phân tích câu nhạc"
+    ],
+    "objective": "Dẫn từ bridge trở lại điệp khúc",
+    "beginner": "Bridge tạo khoảng tương phản trước khi người nghe gặp lại phần quen thuộc.",
+    "technical": "Trong bài verse–chorus, bridge thường nối các phần và có thể làm nổi các hòa âm ngoài chủ. Hướng đi tiếp theo tùy cấu trúc bài.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao viết đoạn bridge cho điệp khúc trở lại rõ hơn?",
+      "condition": "Bản A lặp bốn ô cuối của điệp khúc ở giữa. Bản B dùng đoạn nối vừa viết. Giữ mức và tiếng trống khi điệp khúc quay lại.",
+      "check": "Hát nốt đầu của điệp khúc trước lúc nó trở lại. Ghi xem đoạn nào giúp dự đoán điểm vào và đoạn nào tạo bất ngờ.",
+      "pitfall": "Chỉ tăng âm lượng điệp khúc ở bản có bridge rồi đánh giá tương phản.",
+      "exception": "Bridge không phải lúc nào cũng dẫn thẳng tới điệp khúc cuối. Hãy kiểm tra vai trò của nó trong cả bài."
+    },
+    "evidence": "music-theory"
   }
 ]

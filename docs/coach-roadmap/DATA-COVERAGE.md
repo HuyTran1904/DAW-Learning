@@ -313,3 +313,44 @@ Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng v�
 | Luyện tai | 10 | 20 | 10 |
 | Sản xuất theo thể loại | 11 | 35 | 24 |
 | Tổng | 313 | 500 | 187 |
+
+## 21 bài Open Music Theory · a3f6668f9fa5
+
+344 bản ghi, 342 bài có bài tập và 318 URL bài. Mỗi bài mới có một trang riêng và vị trí đối chiếu trong `coach/references.tsv`. Đối chiếu 16 nhóm xuất bản trong phân bổ chính, chưa kiểm định độc lập. Tám bài kỹ thuật bổ trợ nằm ngoài chỉ tiêu. Tỉ lệ 66,8% chỉ đo số bài theo phân bổ.
+
+| Chủ đề | Đã có | Mục tiêu | Thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 63 | 80 | 17 |
+| Nhạc lý và hòa âm | 51 | 70 | 19 |
+| Nhịp, groove và pocket | 37 | 60 | 23 |
+| Giai điệu và sáng tác | 22 | 45 | 23 |
+| Bố cục | 28 | 40 | 12 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 17 | 35 | 18 |
+| Luyện tai | 10 | 20 | 10 |
+| Sản xuất theo thể loại | 16 | 35 | 19 |
+| Tổng | 334 | 500 | 166 |
+
+- [Composing a cantus firmus](https://openmusictheory.github.io/cantusFirmus.html) · Tạo một đỉnh cao độ dễ nhớ.
+- [Composing a first-species counterpoint](https://openmusictheory.github.io/firstSpecies.html) · Nghe khi hai bè đổi vị trí cao thấp.
+- [Composing a second-species counterpoint](https://openmusictheory.github.io/secondSpecies.html) · Đặt nốt lướt vào nửa sau của ô.
+- [Composing a third-species counterpoint](https://openmusictheory.github.io/thirdSpecies.html) · Nghe bốn chuyển động trên một nốt nền.
+- [Composing a fourth-species counterpoint](https://openmusictheory.github.io/fourthSpecies.html) · Tạo độ căng qua vạch ô mà không đánh lại.
+- [Hybrid themes](https://openmusictheory.github.io/hybridThemes.html) · Nối câu hỏi với phần phát triển.
+- [Compound period](https://openmusictheory.github.io/compoundPeriod.html) · Nghe hai mức kết trong một cấu trúc dài.
+- [Compound Sentence](https://openmusictheory.github.io/compoundSentence.html) · Mở rộng ý trình bày trước khi tăng chuyển động.
+- [The Small Ternary](https://openmusictheory.github.io/smallTernary.html) · Đưa ý mở trở lại với điểm kết mới.
+- [The small binary](https://openmusictheory.github.io/smallBinary.html) · Phân biệt lặp từng đoạn với quay lại chủ đề.
+- [External Expansions](https://openmusictheory.github.io/externalExpansions.html) · Tách phần dẫn và phần kéo dài sau kết.
+- [Internal Expansions](https://openmusictheory.github.io/internalExpansions.html) · Kéo dài câu bằng lặp mảnh ở giữa.
+- [Analyzing poetry](https://openmusictheory.github.io/analyzingPoetry.html) · Liên kết hình ảnh giữa hai câu hát.
+- [Syncopation in pop/rock music](https://openmusictheory.github.io/syncopation.html) · Nghe nhóm 3+3+2 khác với chia ba đều.
+- [The "50s doo-wop" progression](https://openmusictheory.github.io/popRockHarmony-dooWop.html) · Thử hai đường về bậc năm trong doo-wop.
+- [The "Puff" progression](https://openmusictheory.github.io/popRockHarmony-puff.html) · So hai cách hòa âm cho bass Đô Mi Fa.
+- [The lament progression](https://openmusictheory.github.io/popRockHarmony-lament.html) · Viết hai nét hát trên nền bass đi xuống.
+- [Circle-of-fifths progression, minor mode](https://openmusictheory.github.io/popRockHarmony-fifths.html) · Nghe hai điểm tựa trong vòng pop/rock thứ.
+- [Plagal progressions](https://openmusictheory.github.io/popRockHarmony-plagal.html) · Nhận ra bước về chủ qua hai lần biến cách.
+- [Form in pop/rock music – Formal containers and module structures](https://openmusictheory.github.io/popRockForm-containers) · Tạo chuyển hướng ở câu thứ ba của một đoạn pop.
+- [Form in pop/rock music – Formal functions](https://openmusictheory.github.io/popRockForm-functions) · Dẫn từ bridge trở lại điệp khúc.

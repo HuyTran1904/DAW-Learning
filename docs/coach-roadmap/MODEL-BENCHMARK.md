@@ -94,3 +94,7 @@ recordOllama · qwen2.5:0.5b trên máy, trả đúng nguồn chính cho cả 6 
 routeFinalMini · MiniLM đa ngôn ngữ trên CPU, 59 bài được phép. Lần chạy phraseMini thiếu onnxruntime trên đường dẫn Python, đã dùng môi trường .local-grading/road35/deps có sẵn, không cài lại. Trên 20 câu mỗi tập, khớp đầu dev/held FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17, serving 20/19. P95 nóng trên held 97,38 ms, tiến trình đạt đỉnh 540,7 MiB trong lúc kiểm thử đồng thời. Giữ mặc định FTS. routeEdge chạy thật qwen2.5:0.5b với 5 câu thao tác trên PC, trả đúng 5 mục dự kiến. Chưa chấm chất lượng bởi giáo viên.
 
 liveMini · Chỉ mục 6d2b6b63b0fc, 59 bài được phép. MiniLM CPU trên 20 câu mỗi tập, kết quả khớp đầu dev/held lần lượt FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17, serving 20/19. P95 nóng held 93,21 ms và đỉnh tiến trình 541,55 MiB khi đang chạy hồi quy. qwen2.5:0.5b qua Edge trong liveChecked 6/6 đúng ID với hai phần giải thích và kiểm tra. Chưa thẩm định nội dung bởi giáo viên.
+
+### a3f6668f9fa5 · omtFinalMini và omtFinalEdge
+
+MiniLM trên CPU, 59 bài đủ quyền. Số câu đúng đầu trên 20 câu dev và 20 câu held lần lượt là FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17 và serving 20/19. P95 nóng held 230,76 ms, đỉnh tiến trình 540,55 MiB khi chạy đồng thời nhiều bộ kiểm thử. Không dùng số này để kết luận tốc độ trên máy nhàn. Giữ FTS mặc định. Trên Edge chạy thật Qwen 2.5 0.5B qua Ollama cho 7 câu mới, đúng ID 7/7 và khớp tham chiếu phần giải thích và kiểm tra. Chưa có giáo viên thẩm định độc lập.

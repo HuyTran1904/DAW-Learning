@@ -67,3 +67,43 @@ test(
     expect(faults).toEqual([]);
   },
 );
+
+
+test(
+  "PC compares 3+3+2 with an even triplet on a shared clock",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const ask = coach.getByLabel("Câu hỏi cho Coach");
+    await ask.fill("Cách gõ liên ba giả trên lưới tám bước");
+    await ask.press("Enter");
+    const article = coach.locator("article");
+    const grid = article.getByRole("group", { name: "Các bước của mẫu nhịp" });
+    const steps = grid.getByRole("button");
+    await expect(steps).toHaveCount(24);
+    await expect(article).toContainText("khoảng cuối ngắn hơn");
+    await expect(article.locator("a[href*='syncopation.html']")).toHaveCount(1);
+    await expect(grid.getByRole("button", { name: /tiếng trầm/ })).toHaveCount(8);
+    await expect(steps.nth(18)).toHaveAccessibleName(/điểm nhấn/);
+    await steps.nth(18).press("Enter");
+    await expect(coach.getByLabel("Vị trí trong đoạn nghe")).toHaveValue("2.25");
+    const controls = article.locator(".coachPlayer");
+    expect(await controls.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+    await controls.screenshot({ path: info.outputPath("syncopation.png") });
+    await coach.getByLabel("Lặp đoạn", { exact: true }).check();
+    await article.getByRole("button", { name: "Liên ba đều" }).click();
+    await expect(steps.nth(16)).toHaveAccessibleName(/điểm nhấn/);
+    await expect(steps.nth(18)).not.toHaveAccessibleName(/điểm nhấn/);
+    await expect(coach).toContainText("Đang nghe Liên ba đều");
+    await article.getByRole("button", { name: "Nhóm 3 + 3 + 2" }).click();
+    await expect(coach).toContainText("Đang nghe Nhóm 3 + 3 + 2");
+    await page.keyboard.press("Escape");
+    await expect(coach).toContainText("Đã dừng");
+    await ask.fill("Trong compound sentence làm sao tránh cảm giác lặp suốt mười sáu ô?");
+    await ask.press("Enter");
+    await expect(article.locator("a[href*='compoundSentence.html']")).toHaveCount(1);
+    await expect(grid).toHaveCount(0);
+  },
+);

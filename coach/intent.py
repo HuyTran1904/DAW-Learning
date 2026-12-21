@@ -181,6 +181,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
 
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
+    # Only ratios attached to a counterpoint term describe voices.
+    # Keep any separate listening position (including malformed mm:ss) intact.
+    q=re.sub(r"\b(?:doi am|counterpoint)\s+[124]\s*:\s*1(?![\w:]|[.,]\d)", " ", q)
     # A compression ratio has a single 1 after the colon. Preserve mm:ss
     # and unrelated malformed timecodes for explicit clarification.
     if has("ratio|ti le nen|ty le nen|compressor|compression|may nen"):

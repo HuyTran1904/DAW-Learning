@@ -215,6 +215,11 @@ def platforms(words: set[str]) -> set[str]:
     if products:
         return products
     names = {name for name, aliases in _HOSTS.items() if not aliases.isdisjoint(words)}
+    if not names and "fruity" in words and any(
+        r["title"].startswith("Fruity ") and fold(r["title"]) in words
+        for r in catalog() if r["id"].startswith("fl-")
+    ):
+        names.add("FL Studio")
     # The FL sample Browser is not a Web Audio runtime.
     if words & {"browser","trinh duyet"} and not (
         words & {"browser extra search folders","thu muc sample","thu muc vao browser"}

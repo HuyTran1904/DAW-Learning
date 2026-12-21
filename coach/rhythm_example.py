@@ -24,6 +24,12 @@ class Pair:
 
 
 EXAMPLES = {
+    # LCM(8, 3) permits exact subdivisions of both patterns, no rounding.
+    "omt-three-two": Pair(24, 3, (
+        Pattern("Nhóm 3 + 3 + 2", (1, 10, 19)),
+        Pattern("Liên ba đều", (1, 9, 17)),
+    ), "Bật lặp và đếm tám tiếng trầm mỗi vòng. Nghe từ tiếng sáng cuối tới đầu vòng. "
+       "Với 3 + 3 + 2, khoảng cuối ngắn hơn. Mỗi tiếng trầm cách nhau ba bước nhỏ trên lưới."),
     "mt-meter": Pair(12, 1, (
         Pattern("3/4 · Ba nhóm đôi", (1, 3, 5, 7, 9, 11)),
         Pattern("6/8 · Hai nhóm ba", (1, 4, 7, 10)),
@@ -51,8 +57,10 @@ def render(pair: Pair, pattern: Pattern) -> NDArray[np.float32]:
     """Use integer sample boundaries, fixed gain and smooth, short envelopes."""
     frames = RATE * SECONDS // pair.steps
     bars = np.zeros((pair.steps, frames), dtype=np.float32)
-    t = np.arange(RATE * 14 // 100, dtype=np.float64) / RATE
-    envelope = np.sin(np.pi * t / .14) ** 2 * np.exp(-16 * t)
+    # Keep a silent tail before the next subdivision on denser grids.
+    length = min(RATE * 14 // 100, frames - RATE // 100)
+    t = np.arange(length, dtype=np.float64) / RATE
+    envelope = np.sin(np.pi * t / (length / RATE)) ** 2 * np.exp(-16 * t)
     drum = np.sin(2 * np.pi * (126 * t - 125 * t**2))
     tones = (523.251, 659.255, 783.991) if pair.chord else (880., 1320.)
     bright = sum(np.sin(2 * np.pi * hz * t) for hz in tones) / len(tones)

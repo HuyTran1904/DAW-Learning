@@ -91,3 +91,8 @@ Phép thử trình duyệt liveEdge trỏ tới 8793 của mốc trước, cả 
 Theo dõi WinError 10054 ở livePC/edge.log, một lần khi asyncio đóng kết nối. Không thấy trên 21 lượt lặp liveRepeat. Nếu tái hiện, đối chiếu trình tự ngắt kết nối trình duyệt và vòng đời socket trong api/e2e.py. Giữ nguyên ghi lỗi đến khi có kiểm thử tái hiện ổn định.
 
 Câu nhạc lý tiếng Việt · Nhầm “trong khi” với trống, “dồn” với đón và “là đảo” không dấu với nốt La. Giữ ràng buộc về các nốt trong hợp âm ba khi nhận diện câu hỏi đảo mấy. Xét chuyển động giữa nốt, ngữ cảnh xếp bè, tiết tấu hòa âm và kiểu kết câu trong coach/chord_search.py, task_concepts.py và knowledge.py. Bài có thể đúng chủ đề nhưng người học vẫn cần tự đối chiếu ví dụ với hợp âm thực tế.
+
+### Tìm bài theo tỉ lệ, tên chương và tên sản phẩm
+
+- Tái hiện 6/7 lỗi ở `omtRatiosRed`. Phép cộng 3+3+2 từng gọi bài trống. Yêu cầu ngữ cảnh âm nhạc cho con số này. Tỉ lệ 1:1, 2:1, 4:1 đi sau cụm đối âm từng bị hiểu nhầm là mã thời gian. Chỉ tách tỉ lệ gắn trực tiếp với thuật ngữ. Kiểm tra cả mốc 2:01 đi cùng và 2:1 sai định dạng sau từ chỉ thời gian.
+- Tên Fruity Limiter có lúc mở nhầm Audacity. Nhận tên đầy đủ trong danh mục FL Studio khi chưa có tên phần mềm khác. Hai câu hỏi dài về chủ đề lai và doo-wop từng mở bài cơ bản về cặp câu và hợp âm trong giọng trưởng. Cập nhật từ điển và ngữ cảnh so sánh. 13 kiểm tra tập trung qua trong `omtRatioGreen`. Chạy lại `tests/test_natural_requests35.py`, `tests/test_paraphrases35.py` và `tests/test_rhythm_example35.py` khi đổi danh mục.
