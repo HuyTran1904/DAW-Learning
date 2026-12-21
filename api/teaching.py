@@ -141,7 +141,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
             r.mode="Đo trên tệp"
     if r.scope=="missing":
         r.claims=[Claim(kind="unknown",text=r.summary,scope=r.scope,evidence=[])]
-        if q.previous and platforms(phrases(q.question)):
+        if intent.skill in {"missed-audio", "missed-recording"} or (q.previous and platforms(phrases(q.question))):
             r.topic=""
         r.reflection=r.reflection or "Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
         return r

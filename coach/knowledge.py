@@ -487,6 +487,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     hosts=platforms(original)
     web="Web Audio" in hosts
     def compatible(sid: str, daw: str | None = None) -> bool:
+        if sid == "fl-score-log" and intent.source != sid:
+            return False
         if sid=="fl-cc-import" and not original & {"import","nhap","nap","realign events","edit events","mo file","mo tep"}:
             return False
         if sid=="fl-midi-export" and not export_notes:

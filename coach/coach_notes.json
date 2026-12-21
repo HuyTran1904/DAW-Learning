@@ -10701,5 +10701,1507 @@
       "exception": "Phản xạ phòng có thể đưa âm lọt vào từ nhiều hướng. Nếu chưa biết sơ đồ cực, chỉ ghi kết quả của hai vị trí đã thử."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-autosave",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm",
+    "locator": "Backup (Autosave)",
+    "title": "File Settings",
+    "publisher": "Image-Line",
+    "topics": "tự lưu autosave auto save backup sao lưu tự động khôi phục dự án revert to last autosave File Settings",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:10.801887+00:00",
+    "checksum": "ef899a356f369740ee84b1e891f7c0beb5dc5eae962190e41b543f3e21a0ddfa",
+    "section": "File Settings · Backup (Autosave)",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Giữ bản hiện tại bằng Save as. Mở Browser → Backup và chọn bản của đúng dự án theo thời điểm gần nhất trước sự cố.",
+    "revision": "fed9df1d610c866551c15e6b250abfebfc66ff73ce2ea08e00a4ba1015e71ef4",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm",
+    "concepts": [
+      "tự lưu",
+      "autosave",
+      "auto save",
+      "backup",
+      "sao lưu tự động",
+      "khôi phục dự án",
+      "revert to last autosave"
+    ],
+    "prerequisites": [
+      "Quản lý tệp"
+    ],
+    "related_skills": [
+      "Lịch sử thao tác"
+    ],
+    "objective": "Tìm lại một phiên làm việc",
+    "beginner": "Bản tự lưu giống một mốc quay lại. Nên thử mở mốc đó dưới tên khác để giữ cả phiên hiện tại.",
+    "technical": "Autosave lưu các bản sao vào Backup trong Browser. Tần suất sao lưu và thời điểm thao tác quyết định mức có thể khôi phục.",
+    "require_concept": true,
+    "exercise": {
+      "question": "FL Studio tự lưu ở đâu khi dự án bị treo?",
+      "condition": "Trong dự án thử, lưu một vòng hai ô rồi thêm một nốt dễ nhận biết. Sau khi có bản tự lưu, mở bản sao dưới tên mới.",
+      "check": "So tên tệp, thời gian và số nốt. Nghe lại ô có nốt đánh dấu để biết mốc nào đã được lưu.",
+      "pitfall": "Ghi đè bản duy nhất trước khi nghe lại.",
+      "exception": "Không bảo đảm lấy lại phần chưa được lưu. Có thể chưa có bản Backup nếu vừa tạo dự án."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-template",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm",
+    "locator": "Save as template",
+    "title": "File",
+    "publisher": "Image-Line",
+    "topics": "lưu dự án mẫu dự án mẫu template save as template new from template mẫu dự án File",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:13.085841+00:00",
+    "checksum": "1118c90353ea44cdcfcb2d4822b09bd7b8508947dda2f0a92f4aeca839db7e01",
+    "section": "File · Save as template",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong một dự án sạch, đặt tên kênh và nối Mixer theo ý muốn. Dùng File → Save as template.",
+    "revision": "c449d54cdabc78e41589c16c0272f256d752b1282227a05217baa644ee8106bf",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm",
+    "concepts": [
+      "lưu dự án mẫu",
+      "dự án mẫu",
+      "template",
+      "save as template",
+      "new from template",
+      "mẫu dự án"
+    ],
+    "prerequisites": [
+      "Lưu dự án"
+    ],
+    "related_skills": [
+      "Định tuyến Mixer"
+    ],
+    "objective": "Tạo điểm xuất phát cho bài mới",
+    "beginner": "Nếu lần nào cũng đặt cùng nhạc cụ và đường gửi, bạn có thể lưu cách sắp xếp đó làm mẫu.",
+    "technical": "Save as template đưa dự án vào danh sách mẫu. New from template dùng một mẫu được chọn để bắt đầu dự án.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Lưu dự án mẫu để mở bài mới trong FL Studio thế nào?",
+      "condition": "Tạo mẫu chỉ có kênh trống và bass. Mở File → New from template, chọn mẫu, lưu bài mới bằng tên khác rồi thêm một nốt bass.",
+      "check": "Mở lại mẫu lần nữa. Kiểm tra hai kênh vẫn đúng Mixer và nốt bass của bài mới không xuất hiện.",
+      "pitfall": "Dùng bản làm dở còn chứa giọng thu riêng tư làm mẫu chung.",
+      "exception": "Mẫu có thể phụ thuộc vào plugin và tệp trên máy. Kiểm tra lại khi chuyển máy."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-missing-media",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_files.htm",
+    "locator": "Recovering missing files",
+    "title": "Missing audio files",
+    "publisher": "Image-Line",
+    "topics": "thiếu sample mất sample mất file âm thanh missing samples missing audio files kênh chuyển màu đỏ sample bị mất Missing audio files",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:14.858760+00:00",
+    "checksum": "4b0297f406e2f90dfbdd3ceab1b152b3c76ea172d7aefe3b3e5faa68417d38cf",
+    "section": "Missing audio files · Recovering missing files",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Ghi tên tệp được báo thiếu. Tìm thư mục có đúng mẫu gốc, thêm thư mục đó vào Browser extra search folders rồi mở lại bản sao dự án.",
+    "revision": "477fcd4a4026e0173a3f0bdb301389a6c3cc99e787f6bf88a666d29fea3428b3",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_files.htm",
+    "concepts": [
+      "thiếu sample",
+      "mất sample",
+      "mất file âm thanh",
+      "missing samples",
+      "missing audio files",
+      "kênh chuyển màu đỏ",
+      "sample bị mất"
+    ],
+    "prerequisites": [
+      "Mẫu âm thanh"
+    ],
+    "related_skills": [
+      "Tổ chức thư mục"
+    ],
+    "objective": "Nối lại tệp âm thanh bị thiếu",
+    "beginner": "Một kênh còn tên nhưng không phát có thể do dự án mất đường dẫn đến âm thanh gốc.",
+    "technical": "FL Studio tìm âm thanh trong các vị trí có thể truy cập, gồm Browser extra search folders. Plugin thiếu cần được kiểm tra riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Mở lại dự án FL mà bị thiếu sample thì tìm ở đâu?",
+      "condition": "Dùng một bản sao dự án đã báo thiếu âm. Đối chiếu tên, độ dài và thư mục của mẫu trước khi lưu phiên mới.",
+      "check": "Kiểm tra cảnh báo và nghe riêng kênh vừa nối. Sau đó mở lại cả đoạn có kênh đó để so đúng thời điểm và cao độ.",
+      "pitfall": "Dùng nhầm một mẫu trùng tên từ bộ trống khác.",
+      "exception": "Không thể tái tạo dữ liệu đã mất chỉ bằng đường dẫn. Thiếu plugin và thiếu tệp WAV là hai lỗi khác nhau."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-project-data",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "locator": "Store relative to the project file",
+    "title": "Project Data Folder",
+    "publisher": "Image-Line",
+    "topics": "project data folder thư mục dữ liệu data folder location store relative thư mục dự án Project Data Folder",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:16.980232+00:00",
+    "checksum": "3a81446b4203e067892c7bd8b00d3e7cde8cf39c3faabd80f98f0d59ff12633a",
+    "section": "Project Data Folder · Store relative to the project file",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Ở Project General Settings, tìm Data folder location, chọn Store relative to the project file và lưu một dự án thử bằng tên mới.",
+    "revision": "e5080352e69d332348f64e4f836c3f357473e200e4723ade671c263e53180688",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "concepts": [
+      "project data folder",
+      "thư mục dữ liệu",
+      "data folder location",
+      "store relative",
+      "thư mục dự án"
+    ],
+    "prerequisites": [
+      "Tệp FLP"
+    ],
+    "related_skills": [
+      "Khôi phục âm thanh"
+    ],
+    "objective": "Tách bản thu của mỗi dự án",
+    "beginner": "Hãy đặt dữ liệu dự án gần tệp FLP để tìm lại bản thu dễ hơn.",
+    "technical": "Trong Project Data Folder, Store relative to the project file dùng thư mục theo tên dự án và các thư mục con cho dữ liệu tạo ra.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đặt thư mục dữ liệu riêng cho từng dự án FL",
+      "condition": "Ghi một tiếng gõ tự tạo vào dự án thử. So nơi lưu FLP và nơi lưu tệp thu mới với một dự án thử thứ hai.",
+      "check": "Đóng và mở lại từng dự án, nghe tiếng gõ và xác định nó được đọc từ thư mục nào.",
+      "pitfall": "Mặc định rằng mọi sample ngoài máy đều đã được gom vào dự án.",
+      "exception": "Đây là cách tổ chức dữ liệu. Vẫn nên kiểm tra các tài nguyên ngoài trước khi chuyển máy."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-plugin-scan",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
+    "locator": "Verify plugins",
+    "title": "Plugin Manager",
+    "publisher": "Image-Line",
+    "topics": "plugin manager verify plugins find installed plugins cài vst không thấy plugin quét plugin quét vst manage plugins Plugin Manager",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:18.710233+00:00",
+    "checksum": "24f7cbe7ad4f7e21e55fc404c945718750061935e729df62f0f7ba96bf3af063",
+    "section": "Plugin Manager · Verify plugins",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Mở Options → File settings → Manage plugins. Kiểm tra vị trí plugin đã cài, bật Verify plugins và chạy Find installed plugins.",
+    "revision": "27eaea6f2b59c26a9519a69f655c72aaecdac2f6a6621d8f7f66e551f04a7ae9",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm",
+    "concepts": [
+      "plugin manager",
+      "verify plugins",
+      "find installed plugins",
+      "cài vst",
+      "không thấy plugin",
+      "quét plugin",
+      "quét vst",
+      "manage plugins"
+    ],
+    "prerequisites": [
+      "Phân biệt nhạc cụ và hiệu ứng"
+    ],
+    "related_skills": [
+      "Mixer và Channel Rack"
+    ],
+    "objective": "Kiểm tra plugin đã cài",
+    "beginner": "Nhạc cụ và hiệu ứng có danh sách khác nhau. Quét lại rồi tìm trong đúng nhóm trước khi kết luận thiếu plugin.",
+    "technical": "Find installed plugins kết hợp Verify plugins giúp Plugin Manager phân loại hiệu ứng và bộ tạo âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đã cài VST nhưng FL không thấy plugin thì quét thế nào?",
+      "condition": "Chọn một plugin đã có sẵn và đáng tin cậy. Ghi tên và loại của nó trước khi quét, sau đó thử mở trong dự án trống.",
+      "check": "Với nhạc cụ, thử một nốt trong Channel Rack. Với hiệu ứng, đưa tín hiệu qua khe Mixer và so khi bật tắt.",
+      "pitfall": "Tìm hiệu ứng trong danh sách nhạc cụ rồi cài lại không cần thiết.",
+      "exception": "Quét không cài plugin hoặc cấp giấy phép. Chỉ dùng plugin đã biết nguồn gốc."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-history",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_edit.htm",
+    "locator": "edit history",
+    "title": "Edit",
+    "publisher": "Image-Line",
+    "topics": "hoàn tác undo edit history lịch sử chỉnh sửa lịch sử thao tác quay lại nhiều bước Edit",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:20.424011+00:00",
+    "checksum": "6a7ecf63d53394c97da38fd4418614a2006b680ff077566360459c45106240f4",
+    "section": "Edit · edit history",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Lưu bản sao trước. Mở History trong Project Browser và đối chiếu từng bước với lệnh Undo ở Edit.",
+    "revision": "041183a67c494b19416f889ff4e41e02325c79777a9d51051d65d8b3c0a15ef1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_edit.htm",
+    "concepts": [
+      "hoàn tác",
+      "undo",
+      "edit history",
+      "lịch sử chỉnh sửa",
+      "lịch sử thao tác",
+      "quay lại nhiều bước"
+    ],
+    "prerequisites": [
+      "Sửa nốt"
+    ],
+    "related_skills": [
+      "Sao lưu tự động"
+    ],
+    "objective": "Hoàn tác có kiểm soát",
+    "beginner": "Có thể xem thứ tự thao tác để biết cần quay lại bao nhiêu bước.",
+    "technical": "Project Browser có History. Menu Edit cho biết lệnh Undo theo cấu hình phím tắt của phiên bản đang dùng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL xem lịch sử chỉnh sửa để hoàn tác nhiều bước",
+      "condition": "Trong mẫu thử, thay cao độ một nốt rồi đổi độ dài nốt đó. Hoàn tác từng bước, dừng ngay khi chiều dài cũ trở lại.",
+      "check": "Nghe và nhìn xem cao độ mới có còn trong khi độ dài đã trở lại như trước không.",
+      "pitfall": "Nhấn liên tiếp theo trí nhớ mà không xem thao tác tiếp theo.",
+      "exception": "Một số thay đổi không được ghi vào lịch sử. Đừng dùng Undo thay bản sao dự án."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-scaling",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_general.htm",
+    "locator": "Main GUI Scaling",
+    "title": "General Settings",
+    "publisher": "Image-Line",
+    "topics": "gui scaling tỉ lệ giao diện tỷ lệ giao diện nút quá nhỏ nút của fl phóng to giao diện chữ quá nhỏ General Settings",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:22.147961+00:00",
+    "checksum": "4afc3240fa61c9fe6e366fbf4897e2982bfde7bbbcc222f3a23557ceae29dcdb",
+    "section": "General Settings · Main GUI Scaling",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Ghi lại thiết lập cũ, lưu dự án rồi thay Main GUI Scaling trong General Settings một mức. Mở lại FL Studio.",
+    "revision": "c7d265bd4e1aba6f192cf8ab0464eb00f5d7a267a9ef38446de18e81d356bcb6",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_general.htm",
+    "concepts": [
+      "gui scaling",
+      "tỉ lệ giao diện",
+      "tỷ lệ giao diện",
+      "nút quá nhỏ",
+      "nút của fl",
+      "phóng to giao diện",
+      "chữ quá nhỏ"
+    ],
+    "prerequisites": [
+      "Cửa sổ FL Studio"
+    ],
+    "related_skills": [
+      "Bố trí không gian làm việc"
+    ],
+    "objective": "Điều chỉnh kích thước giao diện FL",
+    "beginner": "Khi cả chữ và nút đều nhỏ, thử chỉnh tỉ lệ hiển thị chung trước khi thay độ phân giải màn hình.",
+    "technical": "Main GUI Scaling trong General Settings áp dụng sau khi khởi động lại FL Studio. Một số plugin có cách đổi tỉ lệ riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chữ và nút của FL quá nhỏ trên màn hình lớn, đổi tỉ lệ giao diện ở đâu?",
+      "condition": "Ở cùng độ phân giải và mức phóng của Windows, so một ảnh Channel Rack và một ảnh Mixer trước và sau khi đổi.",
+      "check": "Kiểm tra có đọc được tên kênh, bấm đúng nút và nhìn hết các điều khiển cần dùng không.",
+      "pitfall": "Thay cả tỉ lệ Windows và FL Studio trong cùng một lần thử.",
+      "exception": "Cửa sổ plugin ngoài có thể không thay đổi cùng giao diện chính."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-underrun",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_opt.htm",
+    "locator": "Underruns only matter during real-time playback",
+    "title": "Performance",
+    "publisher": "Image-Line",
+    "topics": "underrun underruns phát bị giật fl bị giật giật khi phát rè khi phát nổ lách tách Performance",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:23.900267+00:00",
+    "checksum": "76e15022f3d62c49cf79d62669950c85840af4ea01cab96b313eef62bb2806c7",
+    "section": "Performance · Underruns only matter during real-time playback",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Ghi bộ đếm underrun trước khi phát một đoạn ổn định. Phát lại rồi xuất ngoại tuyến cùng đoạn để so.",
+    "revision": "16364f849625dc32d6dfd55bbe7a4484c24d70a632f8d8b03b9e1bbb7127c45f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_opt.htm",
+    "concepts": [
+      "underrun",
+      "underruns",
+      "phát bị giật",
+      "fl bị giật",
+      "giật khi phát",
+      "rè khi phát",
+      "nổ lách tách"
+    ],
+    "prerequisites": [
+      "Bộ đệm âm thanh"
+    ],
+    "related_skills": [
+      "Kiểm tra bản xuất"
+    ],
+    "objective": "Phân biệt giật khi phát với lỗi trong tệp",
+    "beginner": "Khi máy không tính xong âm thanh kịp lúc, bạn có thể nghe tiếng đứt quãng dù tệp xuất vẫn sạch.",
+    "technical": "Underrun xảy ra khi thiết bị cần dữ liệu mà bộ đệm đã cạn. Kết xuất ngoại tuyến không có cùng hạn chót phát tức thời.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao phát trong FL bị giật nhưng bản xuất lại sạch?",
+      "condition": "Dùng bản sao dự án. Chạy hai lượt cùng đoạn sau khi plugin đã nạp xong, lượt sau tăng bộ đệm một nấc. Nghe thêm tệp xuất.",
+      "check": "So số lần tăng bộ đếm trong từng lượt với lúc nghe tiếng giật. Kiểm tra tệp xuất ở đúng mốc đó.",
+      "pitfall": "Dùng số tích lũy cả phiên để kết luận về một lần phát.",
+      "exception": "Tiếng lỗi đã có trong bản thu hoặc do quá mức vẫn có thể đi vào tệp xuất. Bộ đệm dài hơn có thể tăng độ trễ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-search",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm",
+    "locator": "Type to filter",
+    "title": "Browser",
+    "publisher": "Image-Line",
+    "topics": "type to filter lọc sample lọc khi gõ tìm sample theo tên gõ trong browser find previous Browser",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:25.652273+00:00",
+    "checksum": "c84315698d24e4f862b227709266e539a49b824966d4e54fb3c23886be1cf502",
+    "section": "Browser · Type to filter",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn vùng tìm trong Browser của FL Studio. Bật Type to filter trong tùy chọn tìm kiếm và gõ một phần tên mẫu đã có trên máy.",
+    "revision": "09f6e9de036ea557a8b2423aa33b5276cc59c28556ca6c5b281d8c57a699ea5d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm",
+    "concepts": [
+      "type to filter",
+      "lọc sample",
+      "lọc khi gõ",
+      "tìm sample theo tên",
+      "gõ trong browser",
+      "find previous"
+    ],
+    "prerequisites": [
+      "Browser"
+    ],
+    "related_skills": [
+      "Chọn âm trống"
+    ],
+    "objective": "Lọc nhanh danh sách âm thanh",
+    "beginner": "Có thể thu gọn kết quả khi gõ để nghe thử từng mẫu có tên gần nhau.",
+    "technical": "Type to filter lọc lúc nhập. Search for folders quyết định có đưa tên thư mục vào kết quả tìm hay không.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Lọc sample bằng cách gõ trong Browser của FL",
+      "condition": "Trong thư mục trống có nhiều âm, gõ một phần tên kick. So danh sách khi bật và tắt Search for folders.",
+      "check": "Chọn hai kết quả, nghe thử rồi xóa từ khóa. Kiểm tra danh sách có trở về phạm vi ban đầu không.",
+      "pitfall": "Để nguyên bộ lọc rồi tưởng đã mất tệp.",
+      "exception": "Lọc theo tên không xác định được màu âm hay chất lượng mẫu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-project-picker",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_view.htm",
+    "locator": "Project picker",
+    "title": "View",
+    "publisher": "Image-Line",
+    "topics": "project picker ctrl f8 clip dùng kênh clip dùng channel kênh nào trong pattern View",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:27.400082+00:00",
+    "checksum": "5455e07ee437c11cc0d731b4fd6ceab2798ab34f648a89b53be5dfc183a09951",
+    "section": "View · Project picker",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Mở View → Project picker bằng Ctrl+F8. Trỏ lần lượt vào clip và kênh để xem các mục được đánh dấu.",
+    "revision": "570438821e7a3048d217e3049ea7d5af80a68bc5d2a7e53c200795876e422986",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_view.htm",
+    "concepts": [
+      "project picker",
+      "ctrl f8",
+      "clip dùng kênh",
+      "clip dùng channel",
+      "kênh nào trong pattern"
+    ],
+    "prerequisites": [
+      "Channel Rack"
+    ],
+    "related_skills": [
+      "Chọn mẫu nốt"
+    ],
+    "objective": "Tìm quan hệ giữa clip và kênh",
+    "beginner": "Bạn có thể kiểm tra clip dùng nhạc cụ nào trước khi sửa cấu trúc bài.",
+    "technical": "Project picker hiển thị các clip và kênh trong dự án cùng dấu chỉ quan hệ khi trỏ chuột. Plugin picker phục vụ chọn plugin.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL xem clip dùng kênh nào bằng Project Picker",
+      "condition": "Tạo hai mẫu nốt, một mẫu có kick, một mẫu có cả kick và snare. Tìm mẫu chứa snare mà chưa nhấn phát.",
+      "check": "So dấu liên kết với kênh đang có nốt rồi nghe riêng từng mẫu để xác nhận.",
+      "pitfall": "Nhấn F8 và tìm quan hệ của clip trong danh sách plugin.",
+      "exception": "Quan hệ giữa mẫu và kênh chưa cho biết kênh có bị tắt tiếng hoặc đi đúng Mixer hay không."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-clone",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Clone selected",
+    "title": "Channel Rack",
+    "publisher": "Image-Line",
+    "topics": "clone selected nhân đôi kênh nhân bản kênh sao chép kênh clone channel Channel Rack",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:29.133222+00:00",
+    "checksum": "613402e1a79d4f218828bd7a370319d7addf3504e432f1bbf9374bd62f5e84be",
+    "section": "Channel Rack · Clone selected",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn kênh cần sao trong Channel Rack, dùng Clone selected rồi xem kênh vừa xuất hiện bên cạnh.",
+    "revision": "180ab909809ff1008c41f9ec4fffc8d9067c2cac886d8bfc388b837e2030d779",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "clone selected",
+      "nhân đôi kênh",
+      "nhân bản kênh",
+      "sao chép kênh",
+      "clone channel"
+    ],
+    "prerequisites": [
+      "Kênh nhạc cụ"
+    ],
+    "related_skills": [
+      "Viết bè phụ"
+    ],
+    "objective": "Tạo một kênh cùng âm sắc để viết phần mới",
+    "beginner": "Nhân bản kênh cho bạn điểm xuất phát giống nhau về âm sắc, rồi bạn tự viết phần nốt khác.",
+    "technical": "Clone selected giữ loại nhạc cụ và thiết lập của kênh nhưng bỏ nốt và sự kiện của kênh nguồn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nhân đôi kênh mà không mang theo nốt cũ trong Channel Rack",
+      "condition": "Chọn một kênh đã có giai điệu. Nhân bản, kiểm tra vùng nốt mới và đặt một nốt dài vào kênh mới.",
+      "check": "Nghe lần lượt mỗi kênh. Kiểm tra giai điệu ban đầu vẫn còn và bản mới chỉ có nốt bạn vừa thêm.",
+      "pitfall": "Tưởng bản sao đã chứa sẵn giai điệu nên kết luận nhạc cụ không kêu.",
+      "exception": "Plugin ngoài có thể có thiết lập phụ thuộc tệp hoặc thiết bị riêng. Kiểm tra trạng thái sau khi sao."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-idle",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm",
+    "locator": "Switch smart disable for all plugins",
+    "title": "Tools",
+    "publisher": "Image-Line",
+    "topics": "smart disable plugin nghỉ tắt plugin nhàn rỗi giảm tải cpu plugin khi không dùng Tools",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:31.452748+00:00",
+    "checksum": "428e2e012ec19b494fb0cf4e3b6d6d3a5492f7149017904eab89ef116b8fc6ab",
+    "section": "Tools · Switch smart disable for all plugins",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trên bản sao, kiểm tra Smart Disable ở Audio settings. Dùng macro Switch smart disable for all plugins trong Tools, sau đó kiểm tra từng hiệu ứng có đuôi dài.",
+    "revision": "51ef98ef9b961047c1d6bb1da51c1ff1f30c1ecefcba7d46aaa670f15ea7dd3e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm",
+    "concepts": [
+      "smart disable",
+      "plugin nghỉ",
+      "tắt plugin nhàn rỗi",
+      "giảm tải cpu",
+      "plugin khi không dùng"
+    ],
+    "prerequisites": [
+      "Hiệu ứng thời gian"
+    ],
+    "related_skills": [
+      "Đo tải khi phát"
+    ],
+    "objective": "Thử giảm tải khi plugin rảnh",
+    "beginner": "Khi một số nhạc cụ ngừng chơi, FL có thể cho chúng nghỉ để dành tài nguyên cho phần đang vang.",
+    "technical": "Switch smart disable for all plugins thay thiết lập từng plugin. Tùy chọn toàn cục cũng phải cho phép Smart Disable hoạt động.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL cho plugin nghỉ khi không dùng để giảm tải CPU",
+      "condition": "Chọn đoạn có nhạc cụ im lặng và đuôi delay kéo qua khoảng nghỉ. So tải CPU của cùng đoạn sau hai lượt làm nóng.",
+      "check": "Nghe hết đuôi và lần vào nốt kế tiếp. Nếu xuất hiện lỗi, tắt tính năng này riêng ở Wrapper của plugin nghi ngờ rồi thử lại.",
+      "pitfall": "Chỉ nhìn chỉ số tải mà không nghe chỗ chuyển từ im lặng sang có tiếng.",
+      "exception": "Plugin đồng bộ thời gian hoặc có đuôi dài có thể hoạt động không như mong muốn khi tự nghỉ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-note-link",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Keyboard%20Controller.htm",
+    "locator": "Link assignment",
+    "title": "Fruity Keyboard Controller",
+    "publisher": "Image-Line",
+    "topics": "fruity keyboard controller keyboard controller lực đánh điều khiển velocity điều khiển nốt điều khiển núm Fruity Keyboard Controller",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:33.164643+00:00",
+    "checksum": "4d2d9ad7b3daeaf49f169e74688167c9fc552551f5c69d1f6ab524949246aeb6",
+    "section": "Fruity Keyboard Controller · Link assignment",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Thêm Fruity Keyboard Controller, mở hộp liên kết của núm đích và chọn đầu ra Velocity. Viết nốt điều khiển trong Piano roll của bộ điều khiển.",
+    "revision": "35a448b9aad50ef16c833c4ebe012aaafee6997a26673b226de64644b0a91495",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Keyboard%20Controller.htm",
+    "concepts": [
+      "fruity keyboard controller",
+      "keyboard controller",
+      "lực đánh điều khiển",
+      "velocity điều khiển",
+      "nốt điều khiển núm"
+    ],
+    "prerequisites": [
+      "Liên kết núm"
+    ],
+    "related_skills": [
+      "Ánh xạ velocity"
+    ],
+    "objective": "Dùng nốt hoặc lực đánh làm nguồn điều khiển",
+    "beginner": "Có thể dùng cao độ phím hay lực gõ để điều khiển một núm khác, chẳng hạn độ sáng của tiếng đàn.",
+    "technical": "Fruity Keyboard Controller tạo tín hiệu điều khiển nội bộ từ Note hoặc Velocity. Chọn đúng đầu ra trong Link assignment.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dùng Fruity Keyboard Controller lấy lực đánh điều khiển núm lọc",
+      "condition": "Cho một âm ngân qua bộ lọc. Đặt hai nốt điều khiển cùng cao độ nhưng khác lực rồi chuyển liên kết sang Note để đối chiếu.",
+      "check": "Nhìn núm và nghe độ sáng. Với Note, thử đổi cao độ trong khi giữ nguyên lực để xác nhận nguồn điều khiển.",
+      "pitfall": "Đặt nốt vào kênh nhạc cụ thay vì kênh điều khiển.",
+      "exception": "Việc thay đổi có nghe rõ hay không phụ thuộc núm đích và cách ánh xạ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-xy",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20X-Y%20Controller.htm",
+    "locator": "Speed knob",
+    "title": "Fruity X-Y Controller",
+    "publisher": "Image-Line",
+    "topics": "fruity x y controller x y controller núm spd tốc độ điểm xy xy controller Fruity X-Y Controller",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:34.892167+00:00",
+    "checksum": "526b88c96ad8582d3c9acc9eaae45f72baa160cf30cbb4e7b18fa1e2eb43245b",
+    "section": "Fruity X-Y Controller · Speed knob",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Liên kết trục X với một núm lọc. Vặn SPD sang trái rồi đưa đích qua lại giữa hai vị trí dễ nhận biết.",
+    "revision": "5b3b66fd4fb04894057eaf0f47d840ea030234fefba0204e50806271ae808cb4",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20X-Y%20Controller.htm",
+    "concepts": [
+      "fruity x y controller",
+      "x y controller",
+      "núm spd",
+      "tốc độ điểm xy",
+      "xy controller"
+    ],
+    "prerequisites": [
+      "Điều khiển nội bộ"
+    ],
+    "related_skills": [
+      "Chuyển động bộ lọc"
+    ],
+    "objective": "Làm mượt chuyển động hai trục điều khiển",
+    "beginner": "Điểm điều khiển có thể đuổi theo vị trí đích từ từ thay vì nhảy ngay tới đó.",
+    "technical": "Trong Fruity X-Y Controller, SPD thay đổi tốc độ đi tới đích. MIN và MAX xác định biên ánh xạ, TNS thay đổi đường cong.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Fruity X-Y Controller làm điểm điều khiển di chuyển chậm hơn",
+      "condition": "Giữ nguyên hai mốc và biên X. Trên một âm dài, thử cùng đường đi ở hai mức SPD khác nhau.",
+      "check": "So thời gian điểm điều khiển tới đích và thời gian màu âm đổi. Giữ đích đủ lâu để xem giá trị cuối.",
+      "pitfall": "Đổi cả TNS và SPD nên khó biết vì sao chuyển động khác đi.",
+      "exception": "Núm đích có thể tự làm mượt thêm. Phân biệt chuyển động trên giao diện và độ trễ âm thanh."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-score-log",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm",
+    "locator": "Dump score log to selected pattern",
+    "title": "Score Logger",
+    "publisher": "Image-Line",
+    "topics": "score log score logger quên bấm record quên ghi midi quên nhấn record lấy lại nốt quên bật record quên thu midi Score Logger",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:36.616824+00:00",
+    "checksum": "86d2043b6522c675a2fc01000788170ce8b718d8766377b2c78e55a5ca2ee6d1",
+    "section": "Score Logger · Dump score log to selected pattern",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Tạo Pattern trống và chọn đúng nhạc cụ. Vào Tools → Dump score log to selected pattern rồi xem Piano roll.",
+    "revision": "fddb115e4c0fb3a98564bd1a19d5dc4660febb473a339072445daa0e992e63ea",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm",
+    "concepts": [
+      "score log",
+      "score logger",
+      "quên bấm record",
+      "quên ghi midi",
+      "quên nhấn record",
+      "lấy lại nốt",
+      "quên bật record",
+      "quên thu midi"
+    ],
+    "prerequisites": [
+      "Chọn Pattern"
+    ],
+    "related_skills": [
+      "Sửa nốt MIDI"
+    ],
+    "objective": "Lấy lại câu đàn vừa chơi khi quên ghi",
+    "beginner": "FL có thể còn giữ các nốt vừa chơi ngay cả khi bạn chưa bấm Record. Hãy kiểm tra sớm trong cùng phiên.",
+    "technical": "Score Logger ghi tạm hoạt động nốt từ bộ điều khiển hoặc chế độ bàn phím máy tính. Lệnh Dump score log to selected pattern đưa dữ liệu vào mẫu chọn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL vừa đàn xong quên bấm Record thì lấy lại nốt MIDI thế nào?",
+      "condition": "Chơi một câu ba nốt dễ nhớ mà không bật Record. Thử lấy lại ngay vào mẫu trống rồi tìm câu vừa chơi ở cuối dữ liệu.",
+      "check": "Đối chiếu thứ tự cao độ và khoảng cách giữa ba nốt. Nghe lại trước khi chọn phần cần giữ.",
+      "pitfall": "Đổ dữ liệu vào Pattern đang có nhạc và nhầm nốt cũ với nốt vừa chơi.",
+      "exception": "Bộ nhớ có giới hạn và có thể chứa cả lần thử trước. Cách này không khôi phục giọng thu qua micro."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-record-move",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_automation.htm",
+    "locator": "Recording automation filter",
+    "title": "Mouse and Controller Recording",
+    "publisher": "Image-Line",
+    "topics": "recording automation filter automation recording filter ghi chuyển động thu automation ghi automation ghi thao tác núm ghi thao tác chuột Mouse and Controller Recording",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:38.357001+00:00",
+    "checksum": "cb68f2c06185a47247d94719ee43bfacd7b125f7a32639100969fe8039802981",
+    "section": "Mouse and Controller Recording · Recording automation filter",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhấp phải Record và kiểm tra Automation. Chọn một núm có hỗ trợ, bật Record, nhấn Play và di chuyển núm bằng chuột.",
+    "revision": "29bbd458a2fa93404e1763fd9970dffcf60fb57ef1454f01ac4058c0e0682f89",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_automation.htm",
+    "concepts": [
+      "recording automation filter",
+      "automation recording filter",
+      "ghi chuyển động",
+      "thu automation",
+      "ghi automation",
+      "ghi thao tác núm",
+      "ghi thao tác chuột"
+    ],
+    "prerequisites": [
+      "Nút ghi"
+    ],
+    "related_skills": [
+      "Chỉnh sự kiện"
+    ],
+    "objective": "Thu chuyển động núm theo thời gian",
+    "beginner": "Khi muốn dùng tay điều khiển thay đổi, bạn có thể ghi thao tác ngay lúc bài đang chạy.",
+    "technical": "Bộ lọc ở Record quyết định loại dữ liệu được ghi. Automation thu thay đổi của điều khiển có thể tự động hóa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Ghi chuyển động núm bằng chuột khi FL đang phát",
+      "condition": "Dùng mẫu trống, thử tăng rồi giảm tần số cắt trong hai ô. Dừng và tắt chế độ ghi trước khi phát lại.",
+      "check": "Bỏ tay khỏi chuột, kiểm tra núm có tự chuyển động theo đúng hai lượt và âm sắc có thay đổi không.",
+      "pitfall": "Để bộ lọc chỉ ghi nốt hoặc vẫn bật ghi lúc nghe lại.",
+      "exception": "Không phải mọi núm của plugin ngoài đều hỗ trợ tự động hóa theo cùng cách."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-init",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm",
+    "locator": "Initialized controls",
+    "title": "Automation Clips",
+    "publisher": "Image-Line",
+    "topics": "initialized controls init song giá trị khởi tạo xóa automation xoá automation núm vẫn nhảy núm tự trở về Automation Clips",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:40.081267+00:00",
+    "checksum": "1262c48cb2905d1a4e56427c7fac335d9aadb89c9b6e9fad4253e387daa21155",
+    "section": "Automation Clips · Initialized controls",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Browser vào Current project → Patterns → Initialized controls. Tìm đúng điều khiển, đặt núm ở mức mong muốn và thử Init song with this position.",
+    "revision": "96e912903db74c939bdd19f8da6ad9eb76b777409f3064b27c8023eec571cd5d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm",
+    "concepts": [
+      "initialized controls",
+      "init song",
+      "giá trị khởi tạo",
+      "xóa automation",
+      "xoá automation",
+      "núm vẫn nhảy",
+      "núm tự trở về"
+    ],
+    "prerequisites": [
+      "Automation Clip"
+    ],
+    "related_skills": [
+      "Giá trị đầu bài"
+    ],
+    "objective": "Sửa giá trị núm bị đặt lại khi bắt đầu bài",
+    "beginner": "Xóa đoạn điều khiển nhìn thấy trên Playlist có thể chưa xóa giá trị bắt đầu của núm.",
+    "technical": "Initialized controls lưu giá trị khởi tạo riêng. Xóa clip trên Playlist có thể vẫn để lại kênh Automation Clip.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Xóa automation clip rồi mà núm vẫn nhảy về giá trị cũ khi phát trong FL",
+      "condition": "Lưu bản sao. Đặt mức xuất phát dễ nhận ra cho một núm lọc có khởi tạo rồi phát lại từ đầu hai lần.",
+      "check": "Nhìn vị trí núm lúc vừa bắt đầu và sau một ô. Nếu núm đổi tiếp, kiểm tra sự kiện hoặc clip còn hoạt động.",
+      "pitfall": "Xóa hàng loạt kênh trước khi xác định điều khiển nào đang được khởi tạo.",
+      "exception": "Một thiết bị MIDI còn liên kết cũng có thể gửi giá trị mới. Kiểm tra từng nguồn riêng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-unique",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "locator": "Make unique as sample",
+    "title": "Audio Clips",
+    "publisher": "Image-Line",
+    "topics": "make unique unique as sample sửa riêng tệp nhân bản cả tệp tách riêng sample Audio Clips",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:41.852088+00:00",
+    "checksum": "ff20c928c01d2d7e7dc101d3e90f37f9f5d18d80cb1f81413f4fb207c6e5b486",
+    "section": "Audio Clips · Make unique as sample",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn bản sao clip. Nếu cần sửa trực tiếp dữ liệu, dùng Make unique as sample và lưu bằng tên mới.",
+    "revision": "32f2515152e0c24e71ab4913bbcab358ba6d1cb57d195cf58b335d3816845459",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "concepts": [
+      "make unique",
+      "unique as sample",
+      "sửa riêng tệp",
+      "nhân bản cả tệp",
+      "tách riêng sample"
+    ],
+    "prerequisites": [
+      "Audio Clip"
+    ],
+    "related_skills": [
+      "Sửa mẫu không mất bản gốc"
+    ],
+    "objective": "Tách dữ liệu âm thanh trước khi chỉnh một bản sao",
+    "beginner": "Hai clip có thể nhìn riêng biệt mà vẫn đọc chung một tệp. Hãy phân biệt chỉnh kênh với chỉnh dữ liệu âm thanh.",
+    "technical": "Make unique tạo kênh Audio Clip mới dùng lại tệp ban đầu. Make unique as sample còn sao chép cả tệp mẫu trên đĩa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Để sửa riêng tệp của một Audio Clip thì Make unique as sample khác gì Make unique?",
+      "condition": "Đặt một mẫu tự tạo hai lần trên Playlist. Tách lần thứ hai thành tệp riêng, kiểm tra đường dẫn trước khi chỉnh bản mới.",
+      "check": "Kiểm tra tên hai tệp khác nhau. Nghe lại cả hai lần sau khi thay đổi riêng bản mới rồi mở lại dự án.",
+      "pitfall": "Chỉ đổi tên clip và nghĩ dữ liệu trên đĩa đã tách.",
+      "exception": "Kênh riêng vẫn có thể đi cùng một đường Mixer. Hiệu ứng dùng chung sẽ tác động cả hai."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-performance",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_performance.htm",
+    "locator": "One Clip can play per track",
+    "title": "Performance Mode",
+    "publisher": "Image-Line",
+    "topics": "performance mode kích clip kích hai clip trình diễn clip trigger clip Performance Mode",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:43.590210+00:00",
+    "checksum": "da7e70bb45718d97a286c56e9bfc82314e4bd591ccac770ee1192fb0c37f8b36",
+    "section": "Performance Mode · One Clip can play per track",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trên bản sao dự án đã bật Performance Mode, đặt trống và bass trên hai track riêng trong vùng kích hoạt.",
+    "revision": "ef2fde0f31038eec157622ca33c15e38d472aa321c20a2f620a6b688e5d38155",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_performance.htm",
+    "concepts": [
+      "performance mode",
+      "kích clip",
+      "kích hai clip",
+      "trình diễn clip",
+      "trigger clip"
+    ],
+    "prerequisites": [
+      "Clip Playlist"
+    ],
+    "related_skills": [
+      "Thử bố cục trực tiếp"
+    ],
+    "objective": "Kích hai lớp âm cùng lúc trong Performance Mode",
+    "beginner": "Mỗi track biểu diễn là một hàng lựa chọn. Muốn hai lớp cùng vang, hãy đặt chúng ở hai hàng khác nhau.",
+    "technical": "Trong Performance Mode chỉ một clip trên mỗi track phát tại cùng thời điểm. Thao tác kích hoạt còn phụ thuộc thiết lập của từng track.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Performance Mode của FL vì sao kích clip này thì clip kia dừng?",
+      "condition": "Trước tiên thử hai clip ngắn cùng hàng. Sau đó đưa bass sang hàng khác và kích lại cả hai khi bài đang chạy.",
+      "check": "Nghe xem trống còn tiếp tục sau khi bass vào không. Kiểm tra vị trí clip đang phát trên từng track.",
+      "pitfall": "Chỉ kéo hai clip cách xa nhau theo chiều ngang nhưng vẫn cùng hàng.",
+      "exception": "Độ trễ lúc kích có thể do cách căn thời điểm của track. Đừng nhầm với quy tắc phát đồng thời."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-sync",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm",
+    "locator": "Send master sync",
+    "title": "MIDI Output",
+    "publisher": "Image-Line",
+    "topics": "send master sync master sync đồng bộ lệnh chạy đồng bộ máy trống đồng bộ transport máy trống midi ngoài MIDI Output",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:45.323322+00:00",
+    "checksum": "1773ea9f2eecd927b8389609ba139f89e6fc5e1251392e5e0b63a503d072e0cd",
+    "section": "MIDI Output · Send master sync",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chỉ với thiết bị hỗ trợ điều khiển chạy dừng qua MIDI, kiểm tra đúng Output trong MIDI Settings, xem Send master sync và công tắc chung trong Options.",
+    "revision": "40b5b59afed0de56565a2f862f08f23b7e4dd4b00f9e06c3c59d5b75ba129bc4",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm",
+    "concepts": [
+      "send master sync",
+      "master sync",
+      "đồng bộ lệnh chạy",
+      "đồng bộ máy trống",
+      "đồng bộ transport",
+      "máy trống midi ngoài"
+    ],
+    "prerequisites": [
+      "Đầu ra MIDI"
+    ],
+    "related_skills": [
+      "Định tuyến thiết bị ngoài"
+    ],
+    "objective": "Cho thiết bị ngoài nhận lệnh chạy và dừng",
+    "beginner": "Máy trống có thể cần tín hiệu bắt đầu và dừng riêng, ngay cả khi nó đã nhận nốt.",
+    "technical": "Send master sync bật gửi lệnh vận hành theo thiết bị đầu ra. Công tắc Enable MIDI master sync toàn cục cũng phải được bật.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đồng bộ lệnh chạy dừng từ FL với máy trống MIDI ngoài",
+      "condition": "Đọc hướng dẫn thiết bị nhận. Nếu tương thích, thử phát và dừng một mẫu một ô ở mức nghe nhỏ. Nếu thiếu thiết bị, chỉ xác định hai công tắc.",
+      "check": "Kiểm tra thiết bị thật có chạy và dừng cùng ứng dụng trong hai lần thử. Ghi rõ khi chưa kiểm tra được phần cứng.",
+      "pitfall": "Bật đồng bộ cho mọi đầu ra mà bỏ qua khả năng thiết bị nhận.",
+      "exception": "Thiết bị không hỗ trợ có thể phản ứng bất thường. Nhận lệnh bắt đầu chưa chứng minh không có độ trễ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-count-in",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_options.htm",
+    "locator": "Recording precount",
+    "title": "Options",
+    "publisher": "Image-Line",
+    "topics": "recording precount recording countdown đếm trước đếm ngược count in precount Options",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:47.093157+00:00",
+    "checksum": "4d50918002599ee8b1189ef25bf2baba99a8f8819fde54c0310d1f12cc86ea6f",
+    "section": "Options · Recording precount",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Options, bật Recording precount bằng Ctrl+P. Kiểm tra bộ lọc ghi nốt rồi thử ghi một mẫu mới.",
+    "revision": "68c0f692bc169200aa181e435d44602b23a442440dd28f9dce7d5650745dfcb2",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_options.htm",
+    "concepts": [
+      "recording precount",
+      "recording countdown",
+      "đếm trước",
+      "đếm ngược",
+      "count in",
+      "precount"
+    ],
+    "prerequisites": [
+      "Bắt đầu ghi MIDI"
+    ],
+    "related_skills": [
+      "Căn nốt đầu ô"
+    ],
+    "objective": "Chuẩn bị nhịp trước khi ghi",
+    "beginner": "Tiếng đếm báo thời điểm bắt đầu có thể giúp bạn vào nốt đầu tiên mà không phải vừa bấm vừa chơi.",
+    "technical": "Recording precount phát chuỗi nhịp trước phiên ghi. Metronome cung cấp phách trong lúc phát. Hai công tắc có mục đích khác nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL bật đếm trước khi ghi MIDI ở đâu?",
+      "condition": "Chơi một nốt ở đầu ô với cùng tempo. Thu hai lượt vào hai Pattern trống, lần đầu không đếm trước và lần sau có đếm trước.",
+      "check": "Đối chiếu điểm bắt đầu nốt đầu với vạch ô trong Piano roll và nghe lại cả hai lượt cùng phách.",
+      "pitfall": "Bật mỗi Metronome rồi nghĩ FL sẽ chờ đếm xong mới ghi.",
+      "exception": "Đếm trước không bù độ trễ thiết bị. Nếu mọi nốt đều vào trễ, kiểm tra đường tín hiệu riêng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-typing",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm",
+    "locator": "Typing keyboard to piano",
+    "title": "Keyboard shortcuts",
+    "publisher": "Image-Line",
+    "topics": "typing keyboard typing to piano phím tắt lại phát phím tắt phát nốt bàn phím máy tính phím chữ phát nốt Keyboard shortcuts",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:48.895722+00:00",
+    "checksum": "39e60fcfd8444309711df7a5c0f9b178b61246de641e5713f447e535d1d4660e",
+    "section": "Keyboard shortcuts · Typing keyboard to piano",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong FL Studio trên Windows, kiểm tra chế độ Typing keyboard to piano bằng Ctrl+T. Đặt tiêu điểm vào Playlist trước khi thử phím công cụ.",
+    "revision": "b619e9e86068cdbd2fd5d00acc34fa2ba079f8c779789a077bd1dd297daa7867",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm",
+    "concepts": [
+      "typing keyboard",
+      "typing to piano",
+      "phím tắt lại phát",
+      "phím tắt phát nốt",
+      "bàn phím máy tính",
+      "phím chữ phát nốt"
+    ],
+    "prerequisites": [
+      "Phím tắt Windows"
+    ],
+    "related_skills": [
+      "Ghi nốt bằng bàn phím"
+    ],
+    "objective": "Đổi giữa phím chơi nhạc và phím tắt",
+    "beginner": "Khi bàn phím máy tính đóng vai đàn, một phím chữ có thể phát nốt thay vì chọn công cụ.",
+    "technical": "Typing keyboard to piano dùng phím chữ làm nốt. Khi đang bật, có thể thêm Shift cho phím công cụ, chẳng hạn Shift+P để chọn Draw.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL nhấn phím tắt lại phát nốt thì làm sao?",
+      "condition": "Chọn nhạc cụ phát được tiếng. Bật chế độ chơi nốt rồi so phím P và Shift+P. Trả lại trạng thái ban đầu khi xong.",
+      "check": "Kiểm tra lần nào phát nốt và lần nào biểu tượng Draw được chọn. Thử lại sau khi tắt chế độ chơi nốt.",
+      "pitfall": "Gõ khi tiêu điểm nằm trong ô tìm kiếm hoặc cửa sổ plugin.",
+      "exception": "Một số cửa sổ có thể giữ phím riêng. Thao tác này không cấu hình thiết bị MIDI ngoài."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-instrument-track",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm",
+    "locator": "Instrument track",
+    "title": "Playlist track headers",
+    "publisher": "Image-Line",
+    "topics": "instrument track thả nhạc cụ liên kết nhạc cụ instrument audio track đầu track playlist Playlist track headers",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:50.669322+00:00",
+    "checksum": "33d79301e44a73d63e24e4d0b1f5c020ae926c2b2fbcdcc30ccbe872bb71a708",
+    "section": "Playlist track headers · Instrument track",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Ở đầu một track trống trong Playlist, nhấp phải rồi chọn Track mode → Instrument track và chọn nhạc cụ đã có.",
+    "revision": "757ec5fce05fd13cba711b75a56662d44a7c5d2214205c544cc8c8cd9f21f50f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm",
+    "concepts": [
+      "instrument track",
+      "thả nhạc cụ",
+      "liên kết nhạc cụ",
+      "instrument audio track",
+      "đầu track playlist"
+    ],
+    "prerequisites": [
+      "Kênh nhạc cụ"
+    ],
+    "related_skills": [
+      "Luồng tín hiệu"
+    ],
+    "objective": "Nối kênh nhạc cụ với Playlist và Mixer",
+    "beginner": "Tạo nhạc cụ từ tiêu đề một track giúp bạn theo dấu nó từ nốt đến đường âm thanh.",
+    "technical": "Instrument track tạo liên kết giữa Instrument Channel, Playlist Track và Mixer track. Thả vào tiêu đề khác với đặt một clip trên vùng thời gian.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Liên kết nhạc cụ với Playlist và Mixer bằng Instrument Track trong FL",
+      "condition": "Tạo một track nhạc cụ, đặt một nốt ngắn và tìm kênh tương ứng trong Channel Rack và Mixer.",
+      "check": "Phát nốt rồi quan sát đúng đồng hồ Mixer. Tắt thử riêng kênh trên bản sao, nghe và bật lại.",
+      "pitfall": "Thả nhạc cụ vào vùng clip rồi mặc định hệ thống đã tạo đủ liên kết.",
+      "exception": "Liên kết có thể đã bị sửa trong dự án cũ. Kiểm tra lại khi dùng mẫu của người khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-record-track",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm",
+    "locator": "Audio track",
+    "title": "Recording into the Playlist",
+    "publisher": "Image-Line",
+    "topics": "thu micro thu mic audio track ghi âm trực tiếp ghi âm vào playlist thu vào playlist ghi âm qua mixer Recording into the Playlist",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:52.415025+00:00",
+    "checksum": "70836412ca127cd8642aecc51de7492c43125503b3814acf35d8b5e3c0b531c0",
+    "section": "Recording into the Playlist · Audio track",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Dùng tai nghe và bắt đầu ở mức nhỏ. Chọn đầu vào micro trên Insert phù hợp, vào tiêu đề Playlist → Track mode → Audio track, chọn Insert đó và kiểm tra nút ghi đĩa.",
+    "revision": "4b67d4c2a94608ce74b5c7545d4d92cbc6c7e9dd047498db3e748e24df9d6402",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm",
+    "concepts": [
+      "thu micro",
+      "thu mic",
+      "audio track",
+      "ghi âm trực tiếp",
+      "ghi âm vào playlist",
+      "thu vào playlist",
+      "ghi âm qua mixer"
+    ],
+    "prerequisites": [
+      "Đầu vào âm thanh"
+    ],
+    "related_skills": [
+      "Nghe lại bản thu"
+    ],
+    "objective": "Thu tín hiệu micro vào đúng hàng Playlist",
+    "beginner": "Cần nối hàng chứa bản thu với kênh Mixer có tín hiệu đầu vào và cho phép ghi trên kênh đó.",
+    "technical": "Track mode → Audio track gắn hàng Playlist với Mixer Insert. Biểu tượng ghi đĩa cho biết kênh được chuẩn bị ghi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Thu micro vào Playlist của FL qua kênh Mixer đã chọn",
+      "condition": "Trên dự án thử, bật ghi Audio và thu một câu ngắn của chính bạn. Dừng ghi và tắt chế độ ghi trước khi phát lại.",
+      "check": "Xem đồng hồ đầu vào rồi kiểm tra clip mới nằm ở hàng nào. Phát riêng clip để xác nhận có đúng câu vừa đọc.",
+      "pitfall": "Chỉ chọn hàng Playlist mà chưa chọn đầu vào Mixer.",
+      "exception": "Cần thiết bị, quyền micro và phiên bản hỗ trợ ghi âm. Không thể xác nhận chất lượng tín hiệu khi chưa có tệp."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-paint",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "Paint mode",
+    "title": "Playlist",
+    "publisher": "Image-Line",
+    "topics": "paint mode vẽ nhiều clip vẽ liên tiếp rải clip vẽ lặp draw mode Playlist",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T10:49:54.157969+00:00",
+    "checksum": "fdbfb94a0018357bd8de7e82fb2f9f564110bede3bcc8c3724d947a0327b98f4",
+    "section": "Playlist · Paint mode",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn một Pattern dài một ô. Ở Playlist, chọn Paint rồi kéo ngang trên một hàng trống. Dừng khi đủ số lần lặp.",
+    "revision": "ab7d6c9e7b01f9ee74d633fe60799645c80ee0348dd1474ee593f4daedc57bdb",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "paint mode",
+      "vẽ nhiều clip",
+      "vẽ liên tiếp",
+      "rải clip",
+      "vẽ lặp",
+      "draw mode"
+    ],
+    "prerequisites": [
+      "Chọn Pattern"
+    ],
+    "related_skills": [
+      "Lặp đoạn trong Playlist"
+    ],
+    "objective": "Đặt nhanh nhiều bản lặp trên Playlist",
+    "beginner": "Draw thuận tiện khi đặt một clip, còn Paint cho phép kéo một lượt để tạo nhiều lần lặp.",
+    "technical": "Trong Playlist, Paint dùng phím B và Draw dùng P khi phím công cụ hoạt động. Cả hai đều dùng clip đang được chọn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong FL kéo một lần để vẽ nhiều clip trên Playlist",
+      "condition": "Đặt một clip bằng Draw ở hàng thử thứ nhất. Dùng Paint vẽ bốn lần lặp của cùng clip ở hàng thứ hai. Nghe riêng từng hàng.",
+      "check": "Đếm vị trí bắt đầu của từng clip và nghe khoảng nối giữa lần thứ hai với thứ ba. Kiểm tra lại Snap nếu lệch.",
+      "pitfall": "Đặt chồng hai hàng khi nghe rồi tưởng Paint làm mẫu lớn tiếng hơn.",
+      "exception": "Nhiều bản đặt có thể cùng tham chiếu một Pattern. Sửa nốt của mẫu gốc có thể làm đổi cả chuỗi."
+    },
+    "evidence": "technical"
   }
 ]

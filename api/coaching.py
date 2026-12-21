@@ -111,6 +111,11 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
     elif re.search(r"\b(giong toi|toi hat|em hat|giong em|vua hat)\b",text) and re.search(r"\b(midi|cao do|lech not)\b",text):
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
+        if intent.skill == "missed-audio":
+            return clarify(intent.clarify,
+                           "Kiểm tra thư mục bản thu và thiết bị ghi riêng nếu có. Nếu tìm thấy tệp, nghe lại đúng câu vừa chơi. Nếu không, thử ghi một đoạn ngắn rồi thu lại.")
+        if intent.skill == "missed-recording":
+            return clarify(intent.clarify, "Nêu phần mềm và nguồn âm, chẳng hạn phím MIDI hay micro.")
         return clarify(intent.clarify, "Nêu thao tác cần học hoặc chọn WAV A và một mốc nghe.")
     elif ("chấm" in q.question.lower() and not re.search(r"\b(cham het|cham doi|cham (?:phia |o phia |ngay )?sau not|cham sau|not cham|dau cham)\b",text)
           or re.search(r"cham diem|diem vocal|\d+/10",text)):

@@ -73,3 +73,5 @@ heardRed · 8/40 câu phát triển trả sai hoặc không có nguồn. Bổ su
 mixAudioRed · thiếu API và có sai khác 1,13 × 10⁻¹⁷ trước khi đáp ứng xung bắt đầu. Đặt đoạn trước xung bằng 0 để giữ phần khô, kiểm thử lại với so sánh từng mẫu. Ảnh mixOllama cho thấy lời nhắc đếm từ đặt cạnh âm mẫu không có lời. Chuyển kiểm tra trên giọng thật vào Bài tập và lịch ôn. mixSorted 10/10, mixFinalEdge 6/6 sau sửa.
 
 micRed · thiếu ba nguồn micro và chưa tách nhóm xuất bản theo mục tiêu. micGreen 2/2 qua. ebuCheck · sáu URL trả 403, không nhập dữ liệu. micDeniedRed tái hiện collector tiếp tục gửi yêu cầu đến cùng máy chủ trong lượt bị từ chối. Bổ sung tạm dừng host trả 401 hoặc 403, vẫn thu thập ở host khác. micDeniedGreen 26/26 qua. Không thay quyền hoặc dùng cách khác để lấy trang bị từ chối.
+
+sessionProbe · 5/50 câu dẫn sai bài do nhầm Score Logger, Pattern, ghi automation, khởi tạo và đếm trước. sessionIntentRed 7 lỗi, sessionLostRed 6 lỗi. Nhận diện loại ghi trước khi chọn thao tác chung, ngăn gợi ý phục hồi âm thanh bằng lịch sử MIDI. sessionFull phát hiện câu có cả nốt và thao tác núm, cần phân biệt người dùng muốn ghi phần nào. sessionReg 79 qua.

@@ -78,6 +78,34 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("quantize","fl-quant")
     if has("peq2|peq 2|fruity parametric eq 2"):
         return lesson("eq","fl-peq2")
+    # Identify the recording task before matching "MIDI", "pattern" or
+    # "automation" alone. The score logger only holds note events.
+    forgot = has("quen (?:nhan |bam |bat )?(?:record|rec|ghi|thu)")
+    sound = has("micro|mic|ghi am|thu am|audio|wav|giong|vocal")
+    notes = has("midi|not|dan|piano|phim|score log|score logger")
+    if forgot and sound:
+        return Intent(text, "missed-audio", "clarify",
+                      clarify="Chưa có bằng chứng âm thanh đã được ghi. Không thể dựng lại bản thu từ lịch sử nốt.")
+    if forgot and not notes and not has("automation|thao tac|van num"):
+        return Intent(text, "missed-recording", "clarify",
+                      clarify="Bạn muốn tìm lại nốt MIDI vừa chơi hay âm thanh từ micro?")
+    if has("score log|score logger") or ((forgot or has("lay lai not|khoi phuc not")) and notes and not sound):
+        return lesson("score-log", "fl-score-log")
+    if has("recording precount|recording countdown|precount") or (
+        has("dem truoc|dem nguoc|count in") and has("ghi|thu|midi|record|metronome")
+    ):
+        return lesson("count-in", "fl-count-in")
+    if has("initialized controls|init song") or (
+        has("automation") and has("xoa|go bo|gia tri cu|khoi tao|nhay ve")
+    ):
+        return lesson("initial-value", "fl-init")
+    knob = has("van num|xoay num|di chuyen num|chuyen dong num|thao tac chuot")
+    if knob and has("not|phim dan") and has("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong ghi duoc not"):
+        return lesson("record", "fl-record")
+    if has("thu automation|ghi automation|automation recording filter|recording automation filter") or (
+        has("ghi|thu|record") and knob
+    ):
+        return lesson("record-control", "fl-record-move")
     importing = (has("nhap|nap|import|mo tep|mo file|keo vao") and
                  (has("midi|file mid|tep mid|cc64|cc") or bool(re.search(r"\.mid\b",q))))
     importing = importing and not has("xuat|export|render|ban phim|keyboard|midi input")

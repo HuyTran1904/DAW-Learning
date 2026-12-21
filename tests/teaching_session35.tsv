@@ -1,0 +1,51 @@
+source	goal
+fl-autosave	FL Studio tự lưu ở đâu khi dự án bị treo?
+fl-autosave	Tìm lại bản autosave trong FL
+fl-template	Lưu dự án mẫu để mở bài mới trong FL Studio thế nào?
+fl-template	Tạo template riêng trong FL
+fl-missing-media	Mở lại dự án FL mà bị thiếu sample thì tìm ở đâu?
+fl-missing-media	Kênh chuyển màu đỏ vì mất file âm thanh trong FL
+fl-project-data	Đặt thư mục dữ liệu riêng cho từng dự án FL
+fl-project-data	Store relative to the project file dùng để làm gì?
+fl-plugin-scan	Đã cài VST nhưng FL không thấy plugin thì quét thế nào?
+fl-plugin-scan	Verify plugins trong Plugin Manager của FL
+fl-history	Trong FL xem lịch sử chỉnh sửa để hoàn tác nhiều bước
+fl-history	Undo nhiều lần trong FL Studio
+fl-scaling	Chữ và nút của FL quá nhỏ trên màn hình lớn, đổi tỉ lệ giao diện ở đâu?
+fl-scaling	Main GUI Scaling trong FL áp dụng lúc nào?
+fl-underrun	Vì sao phát trong FL bị giật nhưng bản xuất lại sạch?
+fl-underrun	Trong FL tăng bộ đếm underrun nghĩa là gì?
+fl-search	Lọc sample bằng cách gõ trong Browser của FL
+fl-search	Type to filter trong FL Browser
+fl-project-picker	Trong FL xem clip dùng kênh nào bằng Project Picker
+fl-project-picker	Ctrl F8 trong FL khác gì trình chọn plugin?
+fl-clone	Nhân đôi kênh mà không mang theo nốt cũ trong Channel Rack
+fl-clone	Clone selected trong FL có sao chép nốt không?
+fl-idle	Trong FL cho plugin nghỉ khi không dùng để giảm tải CPU
+fl-idle	Smart Disable trong FL có làm cụt đuôi vang không?
+fl-note-link	Dùng Fruity Keyboard Controller lấy lực đánh điều khiển núm lọc
+fl-note-link	Liên kết cao độ nốt với một núm bằng Fruity Keyboard Controller
+fl-xy	Trong Fruity X-Y Controller làm điểm điều khiển di chuyển chậm hơn
+fl-xy	Núm SPD của Fruity X-Y Controller để làm gì?
+fl-score-log	Trong FL vừa đàn xong quên bấm Record thì lấy lại nốt MIDI thế nào?
+fl-score-log	Dump score log to selected pattern dùng ra sao?
+fl-record-move	Ghi chuyển động núm bằng chuột khi FL đang phát
+fl-record-move	Thu automation trực tiếp trong FL cần chọn bộ lọc gì?
+fl-init	Xóa automation clip rồi mà núm vẫn nhảy về giá trị cũ khi phát trong FL
+fl-init	Initialized controls trong FL nằm ở đâu?
+fl-unique	Để sửa riêng tệp của một Audio Clip thì Make unique as sample khác gì Make unique?
+fl-unique	Nhân bản cả tệp sample của clip trong FL
+fl-performance	Trong Performance Mode của FL vì sao kích clip này thì clip kia dừng?
+fl-performance	Kích hai clip cùng lúc ở Performance Mode trong FL
+fl-sync	Đồng bộ lệnh chạy dừng từ FL với máy trống MIDI ngoài
+fl-sync	Send master sync trong MIDI Output của FL
+fl-count-in	Trong FL bật đếm trước khi ghi MIDI ở đâu?
+fl-count-in	Recording precount trong FL khác tiếng gõ khi chơi thế nào?
+fl-typing	Trong FL nhấn phím tắt lại phát nốt thì làm sao?
+fl-typing	Bàn phím máy tính chơi nốt thay vì chọn công cụ trong FL
+fl-instrument-track	Liên kết nhạc cụ với Playlist và Mixer bằng Instrument Track trong FL
+fl-instrument-track	Thả nhạc cụ lên đầu track Playlist để tự nối Mixer
+fl-record-track	Thu micro vào Playlist của FL qua kênh Mixer đã chọn
+fl-record-track	Chọn Audio Track để ghi âm trực tiếp vào Playlist của FL
+fl-paint	Trong FL kéo một lần để vẽ nhiều clip trên Playlist
+fl-paint	Paint mode khác Draw trong Playlist ở đâu?

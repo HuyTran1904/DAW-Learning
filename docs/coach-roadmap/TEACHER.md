@@ -114,3 +114,7 @@ Tín hiệu tổng hợp dùng để so từng thay đổi. Tác động trên g
 ### Thu âm tại nhà
 
 Thử hỏi “Vì sao hát sát micro thì giọng dày hơn?” hoặc “Dùng pop filter để làm gì?”. Khi thu hai lần, giữ nguyên thiết bị, cao độ và mức giọng. Chỉ đổi một biến. Nếu so khoảng cách, hãy cân mức phát trước khi so màu giọng. Xem [hướng dẫn đặt micro của Shure](https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording). Không thể xác định hướng thu hoặc loại thiết bị chỉ từ cảm giác dày hơn ở một lần nghe.
+
+### Khi vừa chơi xong mà quên ghi
+
+Nếu bạn dùng phím MIDI trong FL Studio, hãy hỏi “Trong FL vừa đàn xong quên bấm Record thì lấy lại nốt MIDI thế nào?”. Thử ngay trên một Pattern trống và so thứ tự nốt theo [Score Logger](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm). Dữ liệu nốt giữ được có giới hạn. Với micro, hãy kiểm tra tệp thu và nguồn ghi riêng nếu có. Để chuẩn bị thu lại, xem [Recording into the Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm).

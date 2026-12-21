@@ -45,13 +45,13 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau đợt Shure
+## Phân bổ theo mục tiêu chính sau đợt quy trình dự án FL Studio
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
-| FL Studio và MIDI | 38 | 80 | 42 |
+| FL Studio và MIDI | 63 | 80 | 17 |
 | Nhạc lý và hòa âm | 51 | 70 | 19 |
 | Nhịp, groove và pocket | 27 | 60 | 33 |
 | Giai điệu và sáng tác | 15 | 45 | 30 |
@@ -62,9 +62,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Sản xuất giọng hát | 17 | 35 | 18 |
 | Luyện tai | 10 | 20 | 10 |
 | Sản xuất theo thể loại | 11 | 35 | 24 |
-| Tổng | 276 | 500 | 224 |
+| Tổng | 301 | 500 | 199 |
 
-284 bài có bài tập gồm 276 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+309 bài có bài tập gồm 301 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -232,7 +232,7 @@ Ba bài thu giọng được đối chiếu với từng mục của tài liệu
 
 | Đơn vị và căn cứ | Bài chính | Bổ trợ | Phạm vi |
 |---|---:|---:|---|
-| [Image-Line](https://www.image-line.com/company-profile) | 96 | 0 | Image Line Software NV phát triển FL Studio. |
+| [Image-Line](https://www.image-line.com/company-profile) | 121 | 0 | Image Line Software NV phát triển FL Studio. |
 | [Ableton](https://www.ableton.com/about/) | 43 | 0 | Gộp kho Learning Music và tài liệu Live. |
 | [University of Puget Sound](https://musictheory.pugetsound.edu/) | 66 | 0 | Giáo trình của Robert Hutchinson. |
 | [FabFilter](https://www.fabfilter.com/about) | 32 | 0 | Gộp cả sáu bộ hướng dẫn plugin. |
@@ -249,3 +249,33 @@ Ba bài thu giọng được đối chiếu với từng mục của tài liệu
 | [SciPy](https://docs.scipy.org/doc/scipy/dev/governance.html) | 0 | 3 | Dự án SciPy có cơ chế quản trị công khai. |
 | [NumPy](https://numpy.org/doc/stable/dev/governance/governance.html) | 0 | 2 | Dự án NumPy có hội đồng điều phối riêng. |
 | [Shure](https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals) | 3 | 0 | Bài về thu giọng trong mục Insights của Shure. |
+
+### Mốc 300 · quy trình phiên làm việc trong FL Studio
+
+25 mục có 25 trang hướng dẫn trên website của Image-Line. Báo cáo studioCheck/collection.json xác minh locator và checksum. Sáu URL cũng đã dùng cho mục tiêu khác, ví dụ thư mục tìm kiếm khác với cơ chế tự lưu, chọn cổng đầu vào khác với gửi tín hiệu đồng bộ. Đếm theo thao tác có đầu ra và bài kiểm tra riêng. Có 309 bài đủ trường, 301 thuộc phân bổ, 8 bài bổ trợ. Tổng cộng 294 URL và 309 vị trí, chưa đạt 300 URL riêng. 15 nhóm biên soạn có bài chính và 17 nhóm tính cả bổ trợ. Image-Line chiếm 121/301 bài nên cần tiếp tục đa dạng nguồn.
+
+- [File Settings · Backup (Autosave)](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm) · Tìm lại một phiên làm việc.
+- [File · Save as template](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm) · Tạo điểm xuất phát cho bài mới.
+- [Missing audio files · Recovering missing files](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_files.htm) · Nối lại tệp âm thanh bị thiếu.
+- [Project Data Folder · Store relative to the project file](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm) · Tách bản thu của mỗi dự án.
+- [Plugin Manager · Verify plugins](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm) · Kiểm tra plugin đã cài.
+- [Edit · edit history](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_edit.htm) · Hoàn tác có kiểm soát.
+- [General Settings · Main GUI Scaling](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_general.htm) · Điều chỉnh kích thước giao diện FL.
+- [Performance · Underruns only matter during real-time playback](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_opt.htm) · Phân biệt giật khi phát với lỗi trong tệp.
+- [Browser · Type to filter](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm) · Lọc nhanh danh sách âm thanh.
+- [View · Project picker](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_view.htm) · Tìm quan hệ giữa clip và kênh.
+- [Channel Rack · Clone selected](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm) · Tạo một kênh cùng âm sắc để viết phần mới.
+- [Tools · Switch smart disable for all plugins](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm) · Thử giảm tải khi plugin rảnh.
+- [Fruity Keyboard Controller · Link assignment](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Keyboard%20Controller.htm) · Dùng nốt hoặc lực đánh làm nguồn điều khiển.
+- [Fruity X-Y Controller · Speed knob](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20X-Y%20Controller.htm) · Làm mượt chuyển động hai trục điều khiển.
+- [Score Logger · Dump score log to selected pattern](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm) · Lấy lại câu đàn vừa chơi khi quên ghi.
+- [Mouse and Controller Recording · Recording automation filter](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_automation.htm) · Thu chuyển động núm theo thời gian.
+- [Automation Clips · Initialized controls](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm) · Sửa giá trị núm bị đặt lại khi bắt đầu bài.
+- [Audio Clips · Make unique as sample](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm) · Tách dữ liệu âm thanh trước khi chỉnh một bản sao.
+- [Performance Mode · One Clip can play per track](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_performance.htm) · Kích hai lớp âm cùng lúc trong Performance Mode.
+- [MIDI Output · Send master sync](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm) · Cho thiết bị ngoài nhận lệnh chạy và dừng.
+- [Options · Recording precount](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_options.htm) · Chuẩn bị nhịp trước khi ghi.
+- [Keyboard shortcuts · Typing keyboard to piano](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm) · Đổi giữa phím chơi nhạc và phím tắt.
+- [Playlist track headers · Instrument track](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm) · Nối kênh nhạc cụ với Playlist và Mixer.
+- [Recording into the Playlist · Audio track](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm) · Thu tín hiệu micro vào đúng hàng Playlist.
+- [Playlist · Paint mode](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) · Đặt nhanh nhiều bản lặp trên Playlist.
