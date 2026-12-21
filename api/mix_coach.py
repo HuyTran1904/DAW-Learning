@@ -79,6 +79,7 @@ class CoachClip(Model):
 
 class Advice(Model):
     mode: str = "Tra cứu ngoại tuyến"
+    choices: list[str] = Field(default_factory=list)
     topic: str = ""
     claims: list[Claim] = []
     explanation: str = ""

@@ -164,18 +164,20 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File, demo = false) {
+  async function submit(b?: File, shortcut?: string) {
     if (busy) return;
     reset();
-    if (!demo && !b && recall()) return;
-    const prompt = demo ? "Nghe ví dụ A/B" : question;
+    if (!shortcut && !b && recall()) return;
+    const prompt = shortcut ?? question;
+    const demo = shortcut === "Nghe ví dụ A/B";
+    if (shortcut && !demo) ask(prompt);
     const abort = new AbortController();
     pending.current = abort;
     wait(true);
     say(
       demo
         ? "Đang tạo hai mẫu âm trên máy"
-        : (file ? "Đang đo trên máy · " : "") +
+        : (file && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
             "Đang tìm nguồn" +
             (local ? " · Chờ mô hình cục bộ" : ""),
     );
@@ -201,7 +203,7 @@ export function MixCoach({
         local: local && !demo,
         context: ear ? "ear" : "studio",
       });
-      let a = demo || (knowledge && !b) ? undefined : file;
+      let a = shortcut || (knowledge && !b) ? undefined : file;
       if (a) {
         const check = await fetch("/api/v1/coach-input", {
           method: "POST",
@@ -626,7 +628,7 @@ export function MixCoach({
           )}
           {answer.mix_prompt && !answer.demo_seconds && (
             <div className="tools">
-              <button type="button" onClick={() => void submit(undefined, true)}>
+              <button type="button" onClick={() => void submit(undefined, "Nghe ví dụ A/B")}>
                 Nghe ví dụ A/B
               </button>
               <small>Hai mẫu âm tổng hợp trên máy · Không cần plugin</small>
@@ -690,7 +692,20 @@ export function MixCoach({
               })}
             </details>
           )}
-          {!comparison && <p>{answer.verify}</p>}
+          {!ear && answer.scope === "missing" && !!answer.choices?.length && (
+            <div className="tools" role="group" aria-label="Chọn nội dung cần ghi">
+              {answer.choices.map((choice) => (
+                <button
+                  key={choice}
+                  type="button"
+                  onClick={() => void submit(undefined, choice)}
+                >
+                  {choice}
+                </button>
+              ))}
+            </div>
+          )}
+          {!comparison && answer.verify && <p>{answer.verify}</p>}
           {answer.reflection && <b>{answer.reflection}</b>}
           {answer.practice && (
             <details>

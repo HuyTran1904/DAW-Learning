@@ -89,6 +89,15 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if forgot and not notes and not has("automation|thao tac|van num"):
         return Intent(text, "missed-recording", "clarify",
                       clarify="Bạn muốn tìm lại nốt MIDI vừa chơi hay âm thanh từ micro?")
+    if has("fl|fruity loops") and has("ghi|thu|record|rec"):
+        # Only ask for a recording source when the question contains no
+        # more specific subject. Do not treat "thứ" (ordinal) as "thu".
+        words = set(re.findall(r"\w+", q))
+        filler = set("em toi minh ban chi giup voi a nhe hay muon can phai lam de bat dau bam nhan "
+                     "nut ghi thu record rec trong tren fl studio fruity loops the nao nhu sao cach o dau".split())
+        if not words - filler and not re.search(r"\b(?:thứ|thử|thư|thù)\b", text.casefold()):
+            return Intent(text, "record-source", "clarify",
+                          clarify="Bạn muốn ghi nốt MIDI, thu micro hay ghi chuyển động của núm?")
     if has("score log|score logger") or ((forgot or has("lay lai not|khoi phuc not")) and notes and not sound):
         return lesson("score-log", "fl-score-log")
     if has("recording precount|recording countdown|precount") or (

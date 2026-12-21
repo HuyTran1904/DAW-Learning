@@ -88,3 +88,5 @@ mixFinalEdge · PC Edge 1366×768 với qwen2.5:0.5b. 6/6 lượt đầu đúng 
 micMini · e91c71ec757d, tập 20 câu held giới hạn. MiniLM trên CPU, Hit@1 lần lượt FTS 18, dense 8, hybrid 19, rerank 17 và serving 19. P95 sau khởi động 35,96 ms, đỉnh bộ nhớ tiến trình 551,48 MiB khi chạy song song. micEdge 6/6 đúng nguồn, dùng qwen2.5:0.5b, hiển thị bài thực hành, không kết luận về bản thu khi thiếu tệp.
 
 sessionMini · eaff177cd966. MiniLM trên CPU, 59 bài cho phép nhúng. Trên 20 câu held hẹp, Hit@1 FTS 18, dense 8, hybrid 19, rerank 17, serving 19. Serving p95 nóng 42,2 ms, đỉnh tiến trình 541,08 MiB. Không thay mặc định.
+
+recordOllama · qwen2.5:0.5b trên máy, trả đúng nguồn chính cho cả 6 câu về nhật ký nốt, ghi chuyển động, giá trị đầu, đếm trước, track nhạc cụ và track thu âm trên trình duyệt. Không kết luận về chất lượng sư phạm chỉ từ đối chiếu ID.

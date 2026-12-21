@@ -118,3 +118,7 @@ Thử hỏi “Vì sao hát sát micro thì giọng dày hơn?” hoặc “Dùn
 ### Khi vừa chơi xong mà quên ghi
 
 Nếu bạn dùng phím MIDI trong FL Studio, hãy hỏi “Trong FL vừa đàn xong quên bấm Record thì lấy lại nốt MIDI thế nào?”. Thử ngay trên một Pattern trống và so thứ tự nốt theo [Score Logger](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm). Dữ liệu nốt giữ được có giới hạn. Với micro, hãy kiểm tra tệp thu và nguồn ghi riêng nếu có. Để chuẩn bị thu lại, xem [Recording into the Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm).
+
+### Hỏi tiếp khi chưa nói rõ cần ghi gì
+
+Gõ “Em muốn ghi trong FL”. Coach cho chọn nốt, micro hoặc chuyển động núm. Bạn cũng có thể trả lời ngắn bằng bàn phím. Với “Quên bấm Record trong FL”, hai lựa chọn dẫn tới cách kiểm tra khác nhau. Lịch sử nốt không chứa âm thanh micro. Nhấn Cuộc trò chuyện mới để bỏ câu hỏi đang chờ.

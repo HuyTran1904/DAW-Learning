@@ -197,3 +197,5 @@ mixEval · dev 150/150, held 127/150 Hit@1, 138/150 Hit@3 và 0,8811 MRR@5. Ngu�
 micEval · e91c71ec757d. Dev 150/150. Held Hit@1 127/150, Hit@3 138/150, MRR@5 0,8811. 126 nguồn đầu chính xác, 20 nguồn khác, 4 không có. 146 định danh hợp lệ. Chưa chứng minh nội dung giảng dạy chính xác. 50/50 hội thoại, fresh 58/60 và 60/60, MRR@5 0,9833. Bốn bộ cũ trả mã 0. Các câu thử mới không được cộng vào bộ nghiệm thu.
 
 sessionEval · eaff177cd966. Dev 150/150. Held khớp đầu 127/150, trong ba 138/150, MRR 0,8811. Nguồn đầu câu trả lời đúng 126, khác 19, thiếu 5, 145 nguồn có ID hợp lệ. Không đạt Hit@1 và MRR. Hội thoại 50/50, 30 ngoài phạm vi và 30 hỏi rõ, fresh 58/60 và 60/60. Bốn bộ cũ trả mã 0. Chưa thẩm định từng luận điểm.
+
+recordEval · 150/150 dev. Held 127/150 Hit@1, 138/150 Hit@3, MRR 0,8811. 126 nguồn đầu khớp, 19 nguồn khác, 5 thiếu, 145 định danh hợp lệ. Hội thoại 50/50, phân loại 60/60, fresh 58/60 và 60/60, MRR 0,9833. Bốn bộ cũ mã 0. Không xem câu hay nhãn của held.

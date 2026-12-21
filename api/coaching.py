@@ -12,7 +12,7 @@ from .pitch_lesson import illustrate_pitch
 from .rhythm_lesson import illustrate_rhythm
 from .mix_lesson import illustrate_mix
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
-from .teaching import followup, resolve, teach
+from .teaching import RECORD_CHOICES, followup, resolve, teach
 
 SLOT=BoundedSemaphore(1)
 
@@ -111,6 +111,12 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
     elif re.search(r"\b(giong toi|toi hat|em hat|giong em|vua hat)\b",text) and re.search(r"\b(midi|cao do|lech not)\b",text):
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
+        if (intent.skill in {"missed-recording", "record-source"}
+                and kb.platforms(kb.phrases(q.question)) == {"FL Studio"}):
+            key = "recover-source-fl" if intent.skill == "missed-recording" else "record-source-fl"
+            return Advice(scope="missing", topic=key, choices=list(RECORD_CHOICES[key]),
+                          summary=intent.clarify, next_action="Chọn một mục hoặc nhập câu trả lời ngắn.",
+                          verify="", limitations=["Cần biết loại dữ liệu trước khi chọn hướng dẫn ghi phù hợp."])
         if intent.skill == "missed-audio":
             return clarify(intent.clarify,
                            "Kiểm tra thư mục bản thu và thiết bị ghi riêng nếu có. Nếu tìm thấy tệp, nghe lại đúng câu vừa chơi. Nếu không, thử ghi một đoạn ngắn rồi thu lại.")

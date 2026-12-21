@@ -9,6 +9,28 @@ from .lesson_plan import comparison_key
 from .mix_coach import Advice,Claim,Question
 
 METRICS={"mono","peak","bass","level"}
+RECORD_CHOICES = {
+    "recover-source-fl": ("Nốt MIDI", "Âm thanh từ micro"),
+    "record-source-fl": ("Nốt MIDI", "Âm thanh từ micro", "Chuyển động núm"),
+}
+
+
+def recording_reply(q: Question) -> str:
+    """Resolve a short answer only while the corresponding question is pending."""
+    if q.context != "studio" or q.previous not in RECORD_CHOICES:
+        return ""
+    reply = " ".join(fold(q.question).strip(" .?!").split())
+    reply = re.sub(r"^(?:(?:em|minh|toi) )?(?:muon |choi bang |dung |la )?", "", reply)
+    lost = q.previous == "recover-source-fl"
+    if reply in {"midi", "not midi", "ban phim midi", "phim midi", "not dan"}:
+        return "Quên bấm Record khi chơi MIDI trong FL" if lost else "Ghi nốt MIDI trong FL"
+    if reply in {"mic", "micro", "microphone", "am thanh tu micro", "giong hat", "thu mic", "vocal"}:
+        return "Quên bấm Record khi thu micro trong FL" if lost else "Thu micro vào Playlist của FL"
+    if not lost and reply in {"van num", "chuyen dong num", "automation", "xoay num"}:
+        return "Ghi chuyển động núm bằng chuột trong FL"
+    return ""
+
+
 GLOSSARY={
  "mono":("Gộp hai bên thành một tín hiệu để nghe âm nào nhỏ đi.",
          "So mức hiệu dụng RMS của tín hiệu gốc với trung bình hai kênh. Hai bên trái dấu có thể làm âm nhỏ đi.",
@@ -102,6 +124,8 @@ def followup(q: Question) -> str:
 
 
 def resolve(q: Question) -> Question:
+    if reply := recording_reply(q):
+        return q.model_copy(update={"question": reply, "marker": []})
     act=followup(q)
     if not act:
         if q.context != "ear" and (subject := explicit_subject(q.question)) != q.question:
@@ -141,7 +165,10 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
             r.mode="Đo trên tệp"
     if r.scope=="missing":
         r.claims=[Claim(kind="unknown",text=r.summary,scope=r.scope,evidence=[])]
-        if intent.skill in {"missed-audio", "missed-recording"} or (q.previous and platforms(phrases(q.question))):
+        if r.choices:
+            return r
+        if (q.previous in RECORD_CHOICES or intent.skill in {"missed-audio", "missed-recording"}
+                or (q.previous and platforms(phrases(q.question)))):
             r.topic=""
         r.reflection=r.reflection or "Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
         return r
