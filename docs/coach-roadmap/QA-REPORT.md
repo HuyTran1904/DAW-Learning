@@ -165,3 +165,7 @@ relationRed · 19/56 câu phát triển ban đầu thiếu hoặc sai kết qu�
 - `partsEdgeFinal` xác nhận cả 4 bài ở chế độ ngoại tuyến và 4 lượt Ollama qwen2.5:0.5b với ID đầu, căn cứ giải thích và bước kiểm tra. Ảnh `omt-synctrue.png` và `partsFinal` → `two-voices.png` cho thấy cột và vạch thời gian đã khớp. Kiểm tra tự động phát tiếng, chưa có người chấm độc lập.
 
 `partsFull` từng lỗi 1 ca lịch sử ABX, 1564 qua. `abxFocus` qua riêng, `abxRepeat` sau sửa qua 3 × 16, `partsChecked` qua 1565, hai cảnh báo từ thư viện, 239,79 s. `partsFinalUI` lint và 27 kiểm thử unit qua, `partsFinal` build và 85 kịch bản Edge trên hai worker trong 5 phút. Đây là kiểm thử PC cục bộ.
+
+### Bảy bài về thu giọng từ 5bd0bf0
+
+`singFull` qua 1572 kiểm thử, hai cảnh báo thư viện, 329,60 s. `singPC` build và 85/85 kịch bản PC qua trên hai worker trong 4,8 phút. `singNav` và `singHttp` kiểm tra 349/349 bài về lựa chọn, giải thích, bước kiểm tra và ID. Trung vị 34,1 ms, P95 117,4 ms cho API trên máy trong lần đo này. `singEdge` 7 lượt ngoại tuyến và 7 lượt Ollama khớp nguồn, không có số đo giả. Đã xem ảnh `sos-spilltrue.png`. Chưa thu thử trong phòng thu thực tế. Tìm kiếm trong danh sách còn nhầm các cụm nhiều số và tên thay thế, xem `shelfBeforeStable`.

@@ -20,7 +20,7 @@ import requests
 ROOT=Path(".local-grading/coach-3")
 CAT=Path(__file__).with_name("references.tsv")
 AGENT="DAWLearningReferenceCheck/3.0"
-HOSTS={"openmusictheory.github.io","doc.sccode.org","csound.com","newt.phys.unsw.edu.au",
+HOSTS={"www.soundonsound.com","openmusictheory.github.io","doc.sccode.org","csound.com","newt.phys.unsw.edu.au",
        "developer.mozilla.org","docs.scipy.org","numpy.org","librosa.org","musictheory.pugetsound.edu",
        "www.ableton.com","www.allaboutjazz.com","splice.com","blog.soundtrap.com",
        "izotope.com","www.izotope.com","www.itu.int","www.fabfilter.com","www.shure.com",

@@ -126,5 +126,12 @@
     ],
     "evidence": "https://openmusictheory.github.io/",
     "scope": "Giáo trình mở Open Music Theory, biên tập bởi Kris Shaffer và Robin Wharton."
+  },
+  "Sound On Sound": {
+    "hosts": [
+      "www.soundonsound.com"
+    ],
+    "evidence": "https://www.soundonsound.com/what-is-sound-on-sound",
+    "scope": "Tạp chí Sound On Sound, đối chiếu các bài kỹ thuật của cùng ban biên tập."
   }
 }

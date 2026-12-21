@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -172,3 +172,17 @@ def test_species_ratios_are_not_timecodes(tmp_path: Path, ratio: str, chapter: s
     assert parse(f"Nghe đối âm {ratio} tại 2:01").time == (121,)
     assert parse("Nghe ở 2:1").clarify
     assert parse("Nghe đối âm tại 2:1").clarify
+
+
+@pytest.mark.parametrize("prompt,source", [
+    ("Khi thu vocal nhỏ trong tai nghe thì làm sao?", "sos-cue"),
+    ("Giọng hát nhỏ trong tai nghe khi thu thì sửa ở đâu?", "sos-cue"),
+    ("Vocal nhỏ trong bản phối", "pop-bvs"),
+    ("Vocal chìm sau bass thì sao?", "pop-bvs"),
+    ("Thu xong có phải cắt nhỏ từng câu khi vocal comping không?", "sos-comp"),
+    ("Mất phụ âm sau khi cắt ghép giọng", "sos-consonant"),
+])
+def test_monitor_level_and_editing_do_not_replace_mix_advice(tmp_path: Path, prompt: str, source: str) -> None:
+    result = coach(Question(question=prompt), root=tmp_path)
+    assert result.topic == "ref-" + source
+    assert not result.observations and not result.clips

@@ -153,3 +153,9 @@ Gõ `Đối âm 2:1 là gì?` rồi nghe **A · Hai bè**. Bỏ chọn **Hiện 
 | Đối âm loại bốn | Từ cột 2 qua cột 3 | Nghe Đô4 ở đầu ô mới. A ngân tiếp, B phát âm lại. Nốt nền đổi từ Fa3 sang Sol3 ở cả hai bản. |
 
 Chữ **Ngân** nghĩa là tiếp tục nốt đang vang, **Nghỉ** là khoảng lặng đã viết trong bài, **Tắt** là bè được tách khỏi bản đang nghe. Hai hàng luôn biểu thị vai trò của bè, kể cả khi chúng đổi vị trí cao thấp. Các mẫu dài 3 giây do dự án tổng hợp. Đừng dùng một lần nhận ra nốt để kết luận đã thành thạo.
+
+### Ghép câu và chỉnh âm trong tai nghe
+
+Trong Studio, mở **Tìm bài học** và gõ `ghep nhieu take`. Dùng hai lần hát của chính bạn, luôn giữ bản gốc. Chọn một câu mỗi lượt, chỉ phát đường ghép cùng nhạc rồi nghe từ hai phách trước điểm nối. Nếu hụt đầu chữ, hỏi Coach `Khi ghép vocal thì có nên cắt trước phụ âm không?` để thử hai điểm nối.
+
+Khi khó nghe mình trong tai lúc thu, hỏi `Khi thu vocal nhỏ trong tai nghe thì làm sao?`. Kiểm tra đường nghe riêng trước khi chỉnh đầu vào. Nếu cần góp ý về giọng trong bản phối đã làm xong, mô tả rõ bối cảnh đó. Những bài này gợi ý cách thử, chưa xác nhận lỗi trong tệp của bạn.

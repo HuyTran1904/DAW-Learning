@@ -14163,5 +14163,441 @@
       "exception": "Bridge không phải lúc nào cũng dẫn thẳng tới điệp khúc cuối. Hãy kiểm tra vai trò của nó trong cả bài."
     },
     "evidence": "music-theory"
+  },
+  {
+    "id": "sos-room",
+    "url": "https://www.soundonsound.com/techniques/recording-vocals",
+    "locator": "Mood & Feedback",
+    "title": "Recording Vocals",
+    "publisher": "Sound On Sound",
+    "topics": "mood feedback không khí buổi thu thoải mái khi thu căng thẳng khi thu tâm lý khi thu không khí phòng thu Recording Vocals · Mood & Feedback",
+    "author": "Matt Houghton",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:24:55.907267+00:00",
+    "checksum": "f32004ffe9be5bf23bc93667a15ed56e60a35538dc9093b7d0ca4fb50e8b7ab6",
+    "section": "Recording Vocals · Mood & Feedback",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Trước khi thu, chọn một câu ngắn và một ý định, ví dụ kể chuyện cho một người bạn. Thu một lần thử không chấm điểm rồi hỏi người hát muốn thay đổi gì.",
+    "revision": "450b109bc26c0daf2e5e567f613b6a0dae1f57ef11b4de6f4a9acbe37e0eaf8e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/recording-vocals",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "mood feedback",
+      "không khí buổi thu",
+      "thoải mái khi thu",
+      "căng thẳng khi thu",
+      "tâm lý khi thu",
+      "không khí phòng thu"
+    ],
+    "prerequisites": [
+      "Biết thu và phát lại một câu ngắn"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Tạo điều kiện để thử lại câu hát thoải mái hơn",
+    "beginner": "Cùng một người có thể hát khác khi biết mình sắp bị chấm. Hãy thống nhất trước điều cần nghe trong lần thử này.",
+    "technical": "Giữ nguyên đường tín hiệu và vị trí mic khi so hai bối cảnh. Thay đổi biểu cảm có thể đến từ cách chuẩn bị, không nhất thiết từ thiết bị.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao tạo không khí buổi thu để người hát bớt căng?",
+      "condition": "Dùng chính giọng mình. Thu một câu ở hai lượt với cùng nhạc nền. Lượt sau dành một phút dọn thứ gây xao nhãng và nhắc lại ý định của câu hát.",
+      "check": "Nghe hai lượt theo thứ tự đảo. Đánh dấu chỗ vào chữ và chỗ ngắt hơi. Ghi cả cảm giác khi hát, kể cả nếu hai lượt nghe như nhau.",
+      "pitfall": "Chê cả giọng hát khi chỉ muốn sửa một chữ.",
+      "exception": "Hai lượt có thể khác vì đã quen bài. Không suy ra trạng thái tâm lý chỉ từ âm thanh."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-consonant",
+    "url": "https://www.soundonsound.com/techniques/vocal-comping-editing",
+    "locator": "Stop In The Name Of Consonants",
+    "title": "Vocal Comping & Editing",
+    "publisher": "Sound On Sound",
+    "topics": "ghép phụ âm cắt trước phụ âm nối trước phụ âm comp phụ âm phụ âm khi ghép mất phụ âm đứt đầu chữ Vocal Comping & Editing · Stop In The Name Of Consonants",
+    "author": "Mike Senior",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:25:26.510192+00:00",
+    "checksum": "f147a9861a4bbe039cdcfe712bae1650c3cbc5c0f46279c379e3caefb3e42552",
+    "section": "Vocal Comping & Editing · Stop In The Name Of Consonants",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Trên hai bản sao của cùng lời hát, chọn một chữ bắt đầu bằng t. Đánh dấu chỗ lưỡi vừa ngắt luồng hơi ở lượt muốn giữ, rồi nghe từ chữ trước.",
+    "revision": "e42104b942161e9748294588c40661f7961409ebae5baf8acff431c3823c768c",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/vocal-comping-editing",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "ghép phụ âm",
+      "cắt trước phụ âm",
+      "nối trước phụ âm",
+      "comp phụ âm",
+      "phụ âm khi ghép",
+      "mất phụ âm",
+      "đứt đầu chữ"
+    ],
+    "prerequisites": [
+      "Biết cắt vùng âm thanh trên bản sao"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Giữ đầu chữ khi ghép hai lần hát",
+    "beginner": "Nếu nghe như bị nuốt đầu chữ, thử nghe riêng phần ngay trước nguyên âm. Đầu chữ có thể nằm sớm hơn đỉnh lớn trên dạng sóng.",
+    "technical": "Một số phụ âm có đoạn yên ngắn trước khi bật tiếng. Thử đặt mối nối ở đó để giữ nguyên diễn tiến phụ âm và nguyên âm của cùng một lượt hát.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Khi ghép vocal thì có nên cắt trước phụ âm không?",
+      "condition": "Tự thu hai lần câu “mình tìm thấy”. Tạo bản A nối ngay trước tiếng t của từ tìm. Tạo bản B nối sau phần bật t. Giữ nguyên phần còn lại.",
+      "check": "Lặp cả ba từ. Ghi bản nào nghe trọn chữ tìm, có hai tiếng t hay bị hụt. Lùi mối nối một chút và nghe lại cùng nhạc.",
+      "pitfall": "Chỉ nhìn đỉnh lớn nhất để tìm đầu chữ.",
+      "exception": "Cách này cần có chỗ nối phù hợp trong hai lượt. Phụ âm kéo dài như s có thể cần chọn điểm khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-spill",
+    "url": "https://www.soundonsound.com/techniques/tracking-vocals-without-headphones",
+    "locator": "Spill Versus Sonics",
+    "title": "Tracking Vocals Without Headphones",
+    "publisher": "Sound On Sound",
+    "topics": "lọt nhạc loa nhạc loa lọt nhạc nền lọt thu không tai nghe thu không dùng tai nghe thu bằng loa ngoài rò nhạc nền Tracking Vocals Without Headphones · Spill Versus Sonics",
+    "author": "Matt Houghton và Neil Rogers",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:25:57.105022+00:00",
+    "checksum": "2190fe6b1cad9fdbd24c6c46b7e084448e6e1cd033b9660f30a686a2f8c3f9ba",
+    "section": "Tracking Vocals Without Headphones · Spill Versus Sonics",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Tắt đường trả tiếng mic ra loa để tránh hú. Khi không hát, ghi một đoạn với nhạc đệm phát nhỏ qua loa, rồi thử lại bằng tai nghe ở mức dễ chịu.",
+    "revision": "6a02b89bbc2fee33eece5210518e2a14cb467d9d8650a88116393f4902991b73",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/tracking-vocals-without-headphones",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "lọt nhạc loa",
+      "nhạc loa lọt",
+      "nhạc nền lọt",
+      "thu không tai nghe",
+      "thu không dùng tai nghe",
+      "thu bằng loa ngoài",
+      "rò nhạc nền"
+    ],
+    "prerequisites": [
+      "Biết tắt đường nghe trực tiếp qua loa và ghi một đoạn ngắn"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Phân biệt nhạc lọt từ loa với tiếng phòng",
+    "beginner": "Nếu vừa thu vừa mở nhạc bằng loa, mic cũng có thể thu phần nhạc đó. Thử kiểm tra khi mình không hát.",
+    "technical": "Phần nhạc lọt vào mic sẽ đi qua cả chuỗi xử lý giọng. Nó có thể làm màu nhạc thay đổi khi phát cùng bản nền gốc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao biết có nhạc nền lọt vào mic khi không đeo tai nghe?",
+      "condition": "Giữ vị trí mic và mức thu như nhau. Ghi hai khoảng không hát dài bốn phách, một với loa và một với tai nghe. Ngừng phát bản nền trước khi nghe lại.",
+      "check": "Nghe riêng từng khoảng. Tìm tiếng trống trùng nhịp nhạc gốc. Nếu vẫn còn rõ ở cả hai, tắt phát nhạc và kiểm tra thêm đường thu trên máy.",
+      "pitfall": "Để tiếng mic quay lại loa khi đang thử, dễ gây hú.",
+      "exception": "Mẫu thử giúp tìm đường lọt có thể có. Chưa xác định nguyên nhân nếu phần mềm cũng thu lại đầu ra."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-comp",
+    "url": "https://www.soundonsound.com/techniques/vocal-recording-production-masterclass",
+    "locator": "Comping & Tidying Up Your Vocal Takes",
+    "title": "Vocal Recording & Production Masterclass",
+    "publisher": "Sound On Sound",
+    "topics": "ghép câu hát ghép các câu hát ghép lượt hát chọn câu hát chọn take vocal chọn take hát comping vocal vocal comping ghép nhiều take Vocal Recording & Production Masterclass · Comping & Tidying Up Your Vocal Takes",
+    "author": "Paul White",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:26:27.662517+00:00",
+    "checksum": "36aed95643c9b234723641c9fbb34ac2836dc3c09506fd6568bb4cdd6ff8183b",
+    "section": "Vocal Recording & Production Masterclass · Comping & Tidying Up Your Vocal Takes",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Giữ hai lượt hát trên hai đường riêng, căn đúng nhạc nền. Tạo đường thứ ba cho bản ghép. Sao chép câu được chọn sang đó và tắt tiếng hai đường gốc khi nghe thử.",
+    "revision": "f7a36c02c480120a9af01d324bcd4c98cb82aa83e2f851fd99d874f3c333817d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/vocal-recording-production-masterclass",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "ghép câu hát",
+      "ghép các câu hát",
+      "ghép lượt hát",
+      "chọn câu hát",
+      "chọn take vocal",
+      "chọn take hát",
+      "comping vocal",
+      "vocal comping",
+      "ghép nhiều take"
+    ],
+    "prerequisites": [
+      "Có hai lần thu của cùng một đoạn"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Tạo một bản hát từ các câu liền mạch",
+    "beginner": "Có thể thích câu đầu của lần hát này và câu cuối của lần khác. Ghép câu giúp giữ được cả hai mà vẫn nghe như một người hát liên tục.",
+    "technical": "Khi biên tập nhiều lượt thu, so cả nhịp lấy hơi, âm sắc và hướng phát triển của câu. Ưu tiên mối nối giữa các cụm trọn ý trước khi sửa từng âm tiết.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Em muốn ghép nhiều take thành một bản hát thì bắt đầu ở đâu?",
+      "condition": "Hát hai lần đoạn gồm hai câu. Chọn câu đầu của lượt A và câu sau của lượt B. Ghép ở chỗ nghỉ giữa câu và giữ lại đúng một lần lấy hơi nếu phù hợp.",
+      "check": "Nghe từ hai phách trước mối ghép tới cuối câu sau. So với cả lượt A. Nếu màu giọng đổi đột ngột, thử giữ nguyên cả hai câu từ cùng lượt.",
+      "pitfall": "Để cả ba đường cùng phát rồi tưởng đó là giọng sau khi ghép.",
+      "exception": "Không có quy tắc phải ghép. Một lượt hát trọn ý có thể phù hợp hơn các câu tốt nhất xét riêng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-punch",
+    "url": "https://www.soundonsound.com/techniques/recording-vocals-computer",
+    "locator": "monitoring of effects while recording",
+    "title": "Recording Vocals on a Computer",
+    "publisher": "Sound On Sound",
+    "topics": "hát chèn thu chèn một câu thu đè một câu thu vá một câu thu vá vocal punch in vocal vocal punch in điểm thu chèn Recording Vocals on a Computer",
+    "author": "Paul White",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:28:13.306140+00:00",
+    "checksum": "54685dde35a329bd591bdfa4061854d06fbe677e13e2e2b6229d9551dee6bd85",
+    "section": "Recording Vocals on a Computer",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Trên bản sao, giữ nguyên bản cũ làm mốc. Mở hai ô trước câu cần thay, nghe tập một lượt rồi thu câu mới vào đường riêng, không ghi đè bản gốc.",
+    "revision": "e0b226b3f63aa3ab185415a2d76a12094d5c2d673538acfba44e95804ed1d80a",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/recording-vocals-computer",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "hát chèn",
+      "thu chèn một câu",
+      "thu đè một câu",
+      "thu vá một câu",
+      "thu vá vocal",
+      "punch in vocal",
+      "vocal punch in",
+      "điểm thu chèn"
+    ],
+    "prerequisites": [
+      "Biết ghi sang đường mới và tắt tiếng một đoạn"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Giữ cảm giác liền mạch khi thu lại một câu",
+    "beginner": "Khi giọng đang nghe trong tai bỗng đổi từ có vang sang khô, mình có thể vào câu không tự nhiên dù nhạc nền vẫn đúng.",
+    "technical": "So âm nghe lại trước điểm vào với âm đang nghe khi thu. Hiệu ứng chỉ có ở một đường có thể làm thay đổi cảm giác không gian ngay khi bắt đầu hát.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao lúc thu chèn một câu lại nghe giọng khô đột ngột?",
+      "condition": "Nghe bản cũ kèm một ít vang rồi thử vào câu với đường nghe khô. Thử lại khi tắt vang ở cả hai, giữ nguyên nhạc nền. Dùng tai nghe ở mức dễ chịu.",
+      "check": "So cảm giác tại chữ đầu ở hai lượt rồi phát riêng tệp vừa ghi. Ghi lại thay đổi chỉ nghe trong tai hay đã in vào tệp.",
+      "pitfall": "Ghi luôn hiệu ứng vào tệp chỉ vì muốn nghe nó trong lúc hát.",
+      "exception": "Nếu vẫn thấy lệch nhịp dù đã so cùng hiệu ứng, cần kiểm tra thêm độ trễ và đường nghe trực tiếp."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-stand",
+    "url": "https://www.soundonsound.com/techniques/capturing-good-vocal-performance",
+    "locator": "reflect the voice away",
+    "title": "Capturing A Good Vocal Performance",
+    "publisher": "Sound On Sound",
+    "topics": "giá lời hát giá để lời tờ lời hát bản lời trước mic vừa hát vừa đọc giấy lời bài hát đọc lời khi thu Capturing A Good Vocal Performance",
+    "author": "Hugh Robjohns",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:28:44.711857+00:00",
+    "checksum": "1b2890d90c0ae7f404bd67db08b54e2ad4482b7fad0bd65f72892fad468912cb",
+    "section": "Capturing A Good Vocal Performance",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Đặt lời gần tầm mắt nhưng ngoài đường thẳng từ miệng đến mic. Giữ khoảng cách và đọc thử trọn một câu trước khi thu.",
+    "revision": "9a0379b2c4507cfbb97c66e3abd0b5042dcd65c466bd9883e91f922507ecf2c5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/techniques/capturing-good-vocal-performance",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "giá lời hát",
+      "giá để lời",
+      "tờ lời hát",
+      "bản lời trước mic",
+      "vừa hát vừa đọc",
+      "giấy lời bài hát",
+      "đọc lời khi thu"
+    ],
+    "prerequisites": [
+      "Biết nghe lại hai lần thu ở cùng mức âm"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Đặt lời bài hát để không phải quay đầu khỏi mic",
+    "beginner": "Mỗi lần cúi nhìn lời, mình có thể đổi hướng so với mic. Tờ giấy trước mặt cũng có thể phản xạ âm.",
+    "technical": "Hướng nguồn âm so với mic và phản xạ từ giá đặt lời có thể cùng thay đổi. Tách việc đổi tư thế khỏi việc di chuyển tờ giấy để dễ đối chiếu.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vừa hát vừa đọc lời có làm giọng lúc gần lúc xa không?",
+      "condition": "Chọn một câu ngắn đã thuộc. Đọc với lời đặt thấp, rồi nâng lên tầm mắt. Ở lượt cuối, nhìn thẳng như cũ và xoay riêng mặt giấy.",
+      "check": "So độ rõ của chữ cuối khi đổi tầm nhìn. Sau đó so hai lượt cùng tư thế để tìm thay đổi do tờ giấy. Ghi cả khi không nhận ra khác biệt.",
+      "pitfall": "Di chuyển mic theo tờ giấy khiến hai thay đổi lẫn nhau.",
+      "exception": "Không thể quy mọi thay đổi âm sắc cho phản xạ. Cách phát âm giữa các lượt cũng có thể khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "sos-cue",
+    "url": "https://www.soundonsound.com/sound-advice/q-how-can-improve-my-vocal-recordings",
+    "locator": "monitor mix while recording",
+    "title": "Q. How can I improve my vocal recordings?",
+    "publisher": "Sound On Sound",
+    "topics": "giọng trong tai nghe giọng quá nhỏ trong tai tỷ lệ giọng và nhạc trong tai giọng chìm trong tai nhạc lấn trong tai mix tai nghe cho ca sĩ giọng trong headphone Q. How can I improve my vocal recordings?",
+    "author": "Nhiều tác giả (Various)",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T14:29:15.367957+00:00",
+    "checksum": "501ee625674b09a73065b0fdfea349a6f7e1098425f80d6c8584d465e3dd306c",
+    "section": "Q. How can I improve my vocal recordings?",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Giữ nguyên mức thu, đặt tai nghe ở mức nhỏ dễ chịu. Nhờ người hát chọn một câu muốn kể nhẹ. Chỉ giảm phần nhạc đệm trong đường nghe riêng rồi thử lại.",
+    "revision": "671853ac590f38bd3ca61adbfb72286f53d71987e21f539730b22724f8c8643f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.soundonsound.com/sound-advice/q-how-can-improve-my-vocal-recordings",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "giọng trong tai nghe",
+      "giọng quá nhỏ trong tai",
+      "tỷ lệ giọng và nhạc trong tai",
+      "giọng chìm trong tai",
+      "nhạc lấn trong tai",
+      "mix tai nghe cho ca sĩ",
+      "giọng trong headphone"
+    ],
+    "prerequisites": [
+      "Có đường nghe riêng bằng tai nghe"
+    ],
+    "related_skills": [
+      "Thu và nghe lại giọng hát"
+    ],
+    "objective": "Điều chỉnh tương quan giọng và nhạc khi hát",
+    "beginner": "Nếu khó nghe chính mình, người hát có thể cố hát lớn hơn ý định. Thử hạ nhạc nền trong tai trước khi đổi cách hát.",
+    "technical": "Mức giọng tương đối trong đường nghe có thể ảnh hưởng cách nhả chữ và cường độ biểu diễn. Chỉnh đường nghe riêng không đồng nghĩa với chỉnh mức vào của mic.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Giọng chìm trong tai lúc thu có cần tăng gain mic không?",
+      "condition": "Ghi một câu hai lần với cùng vị trí mic. Ở lượt B, giảm riêng nhạc nền trong tai và giữ nguyên đường thu. Dừng nếu thấy khó chịu.",
+      "check": "Hỏi người hát có nghe rõ lời hơn không. Nghe lại hai câu ở mức tương đương và đối chiếu cách bắt đầu câu, không chọn chỉ vì một lượt to hơn.",
+      "pitfall": "Tăng gain đầu vào để sửa cân bằng tai nghe khi mức ghi vốn đã phù hợp.",
+      "exception": "Cần xác nhận đường tai nghe tách khỏi đường ghi. Khác biệt giữa hai lượt chưa chứng minh nguyên nhân."
+    },
+    "evidence": "technical"
   }
 ]

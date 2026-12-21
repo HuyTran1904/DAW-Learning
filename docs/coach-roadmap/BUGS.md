@@ -104,3 +104,7 @@ Ban đầu nhãn tên bè chiếm riêng một cột, làm mốc đầu cột th
 ### Lịch sử ABX khi kiểm thử đồng thời
 
 Lần `partsFull` lỗi khi chọn Lịch sử ABX với AppTest. Thời gian chờ 10 giây chỉ áp dụng cho lần mở đầu, thao tác tiếp theo dùng mặc định 3 giây. `tests/test_abx_history.py` đặt 10 giây khi tạo hai phiên AppTest, áp dụng cả khi đổi trang. Giữ nguyên từng điều kiện kiểm tra và thời gian chờ của ứng dụng. Ba lần chạy nối tiếp 16 ca trên máy cùng lúc với hồi quy đều đạt.
+
+### Tránh nhầm chỉnh sửa giọng với độ lớn bản phối
+
+Cụm “cắt nhỏ” trong câu hỏi về comping từng làm Coach chọn bài giọng chìm. Đã giữ bối cảnh chỉnh sửa các lượt hát. Đường âm trong tai ca sĩ khi thu và giọng nhỏ trong bản phối được kiểm tra riêng bằng `tests/test_paraphrases35.py` và `tests/teaching_vocal35.tsv`. Các khuyến nghị vẫn cần kiểm tra trên đường tín hiệu tại máy.

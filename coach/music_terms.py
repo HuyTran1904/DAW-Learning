@@ -6,6 +6,7 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Q. How can I improve my vocal recordings?": "mix tai nghe cho ca sĩ|tỷ lệ giọng và nhạc trong tai|nhạc lấn trong tai|giọng chìm trong tai|vocal nhỏ trong tai nghe|giọng hát nhỏ trong tai nghe",
     "Hybrid themes": "chủ đề lai|hybrid theme|hybrid themes|dạng lai thứ nhất",
     'The "50s doo-wop" progression': "doo wop|ballad thập niên 50|ballad những năm 50",
     "Composing a first-species counterpoint": "đối âm loại một|đối âm loại 1|đối âm 1 1|first species counterpoint|counterpoint 1 1",

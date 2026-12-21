@@ -354,3 +354,30 @@ Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng v�
 - [Plagal progressions](https://openmusictheory.github.io/popRockHarmony-plagal.html) · Nhận ra bước về chủ qua hai lần biến cách.
 - [Form in pop/rock music – Formal containers and module structures](https://openmusictheory.github.io/popRockForm-containers) · Tạo chuyển hướng ở câu thứ ba của một đoạn pop.
 - [Form in pop/rock music – Formal functions](https://openmusictheory.github.io/popRockForm-functions) · Dẫn từ bridge trở lại điệp khúc.
+
+## Bảy bài thu giọng · a7169c6844ae
+
+351 bản ghi, 349 bài đủ trường, 325 URL bài, 349 vị trí nguồn, 17 nhóm xuất bản thuộc phân bổ. 341/500 bài theo mục tiêu (68,2%), tám bài bổ trợ. Hai bản ghi rb-pino và rb-toledo chưa đủ quyền và trường để làm thẻ học.
+
+| Chủ đề | Đã có | Mục tiêu | Thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 63 | 80 | 17 |
+| Nhạc lý và hòa âm | 51 | 70 | 19 |
+| Nhịp, groove và pocket | 37 | 60 | 23 |
+| Giai điệu và sáng tác | 22 | 45 | 23 |
+| Bố cục | 28 | 40 | 12 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 24 | 35 | 11 |
+| Luyện tai | 10 | 20 | 10 |
+| Sản xuất theo thể loại | 16 | 35 | 19 |
+| Tổng | 341 | 500 | 159 |
+
+- [Recording Vocals](https://www.soundonsound.com/techniques/recording-vocals) · Matt Houghton · Tạo điều kiện để thử lại câu hát thoải mái hơn.
+- [Vocal Comping & Editing](https://www.soundonsound.com/techniques/vocal-comping-editing) · Mike Senior · Giữ đầu chữ khi ghép hai lần hát.
+- [Tracking Vocals Without Headphones](https://www.soundonsound.com/techniques/tracking-vocals-without-headphones) · Matt Houghton và Neil Rogers · Phân biệt nhạc lọt từ loa với tiếng phòng.
+- [Vocal Recording & Production Masterclass](https://www.soundonsound.com/techniques/vocal-recording-production-masterclass) · Paul White · Tạo một bản hát từ các câu liền mạch.
+- [Recording Vocals on a Computer](https://www.soundonsound.com/techniques/recording-vocals-computer) · Paul White · Giữ cảm giác liền mạch khi thu lại một câu.
+- [Capturing A Good Vocal Performance](https://www.soundonsound.com/techniques/capturing-good-vocal-performance) · Hugh Robjohns · Đặt lời bài hát để không phải quay đầu khỏi mic.
+- [Q. How can I improve my vocal recordings?](https://www.soundonsound.com/sound-advice/q-how-can-improve-my-vocal-recordings) · Nhiều tác giả (Various) · Điều chỉnh tương quan giọng và nhạc khi hát.

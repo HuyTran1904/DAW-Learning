@@ -174,7 +174,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 and has("cham|nhanh|decay|peak controller|release"))
     if not recovery and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
-    if has("vocal|giong hat|lead") and not has("reverb|delay") and has("chim|nho|khong ro|che"):
+    # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
+    # about the recording monitor path, not the finished vocal balance.
+    editing_take = has("comping|cat nho|ghep (?:nhieu )?take|ghep cau hat")
+    cue = has("tai nghe|headphones?|trong tai") and has("thu|ca si|nguoi hat|hat gong|cue mix")
+    if (has("vocal|giong hat|lead") and not has("reverb|delay")
+            and has("chim|nho|khong ro|che") and not (editing_take or cue)):
         return lesson("vocal","pop-bvs","clarify")
     def unclear(reason: str=AMBIGUOUS) -> Intent:
         return Intent(text,"","clarify",clarify=reason)

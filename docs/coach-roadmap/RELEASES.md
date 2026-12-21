@@ -88,3 +88,7 @@ Thay đổi tại `coach/coach_notes.json`, `references.tsv`, `study_groups.json
 ### Nghe từng bè đối âm · PC
 
 Có thể so A/B và nghe riêng từng bè trong 4 bài đối âm. `coach/counterpoint.py` tổng hợp trên máy. `api/counterpoint_lesson.py`, `coaching.py` và `mix_coach.py` chỉ đính kèm mẫu cho bài kiến thức tương ứng trong Studio. Kiểu `VoiceScore` bổ sung trong `frontend/src/models.ts` qua `python -m api.contracts`. `CoachPlayer.tsx`, `VoiceGuide.tsx`, `MixCoach.tsx` và `mix.css` hiển thị theo đồng hồ phát âm thanh. Bản này không thay chỉ mục và không có thay đổi SQLite. Các bài không ghi điểm thành thạo tự động.
+
+### Bảy bài về thu giọng · PC
+
+Thêm hướng dẫn chuẩn bị buổi thu, tìm tiếng nhạc lọt vào mic, thu chèn, đặt lời và chỉnh đường tai nghe. Hai bài về biên tập tách riêng chọn cả câu và giữ phụ âm tại điểm nối. Chưa phân tích giọng người học bằng tính năng mới. Thay đổi ở `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py`, `intent.py`, `music_terms.py`, `tools/publishers35.json` và bộ kiểm thử câu hỏi tiếng Việt. Chỉ mục a7169c6844ae không tăng quyền nhúng.

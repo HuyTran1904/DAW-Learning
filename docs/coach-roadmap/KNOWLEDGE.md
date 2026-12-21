@@ -65,3 +65,9 @@ Thêm 12 bài Live 12 tự biên soạn từ ba chương chính thức trong DAT
 [Open Music Theory](https://openmusictheory.github.io/), K. Shaffer, B. Hughes, B. Moseley và cộng sự, Hybrid Pedagogy Publishing. Sách gốc dùng [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Các bài tập, câu hỏi và âm minh họa do dự án xây dựng. Chỉ lưu siêu dữ liệu, đường dẫn và nội dung tự soạn. Không nhập toàn văn, trích nguyên văn, dùng âm thanh của sách, nhúng hoặc huấn luyện từ tài liệu này.
 
 Đối chiếu [danh sách chương](DATA-COVERAGE.md) và mục cụ thể trong `coach/references.tsv`. Dữ liệu thu thập cục bộ tại `omtCheck/collection.json` có thời điểm kiểm tra và checksum. Đối chiếu từng mục trước khi duyệt lại nếu trang thay đổi. Trạng thái editorial vẫn cần giáo viên xem xét. Số bài được phép nhúng giữ ở 59.
+
+### Đối chiếu Sound On Sound
+
+Bảy trang kỹ thuật và hỏi đáp của [Sound On Sound](https://www.soundonsound.com/what-is-sound-on-sound). Kiểm tra vai trò và bài viết của [Matt Houghton](https://www.soundonsound.com/author/matt-houghton), [Mike Senior](https://www.soundonsound.com/news/learn-mix-mike-senior), [Neil Rogers](https://www.soundonsound.com/techniques/session-notes-steven-james-adams), [Paul White và Hugh Robjohns](https://www.soundonsound.com/sound-advice/tips-home-studio-users-sos-podcast). Trang hỏi đáp ghi công tập thể Various. Chưa có xác nhận của từng tác giả hoặc chuyên gia độc lập.
+
+Xem [liên kết bài gốc](DATA-COVERAGE.md), vị trí ở `coach/references.tsv` và siêu dữ liệu tại `vocalsProbe`, `vocalsLocate` trong thư mục kiểm tra. Chỉ dùng tiêu đề, tác giả, liên kết và mốc đối chiếu. Nội dung bài, thao tác và ví dụ bằng tiếng Việt do dự án tự viết. Không sao chép bài gốc, không đưa nguồn vào embedding hoặc training. Kỹ thuật trên tài liệu cũ cần kiểm tra lại đường nghe và ghi trong phần mềm đang dùng. Trang hướng dẫn micro của Shure kiểm tra được nhưng chưa đưa vào số bài mới.

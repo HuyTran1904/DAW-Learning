@@ -217,3 +217,7 @@ relationEval · Chỉ mục 6d2b6b63b0fc. dev 150/150, held 127/150 và 138/150,
 Bản thử cộng điểm chung cho cụm từ ở chương có điều kiện làm giảm kết quả xuống 126/150, MRR 0,8778 (`omtEval`). Đã bỏ thay đổi này. Bộ phát triển mở thêm 42 câu, kiểm tra khi bỏ dấu và khi thêm lời dẫn. Kết quả `omtFinalEval` trên 150 câu dev đạt 150 đúng đầu. Trên 150 câu held đạt 127 đúng đầu (84,67%), 138 trong ba (92%), MRR@5 0,8811. 126 nguồn đầu đúng, 19 nguồn khác, 5 câu thiếu nguồn, 0 ID lạ. So với 105d9f4, giảm một nguồn khác và tăng một câu thiếu nguồn. P3 vẫn FAIL do Hit@1 và MRR. Không dùng nội dung, nhãn hay kết quả từng câu của held để sửa. Việc xem lại chỉ số tổng hợp nhiều lần không thay thế lần chấm mới độc lập.
 
 Các lệnh kiểm tra hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Chưa đánh giá độ hỗ trợ của từng nguồn cho từng phát biểu hoặc khả năng dạy bởi giáo viên.
+
+### Bảy bài thu giọng · a7169c6844ae
+
+`singRed` chưa có bài phù hợp. Sau khi thêm bài, 2 câu bị chuyển sai sang bài bè hát. Điều chỉnh phân biệt thao tác cắt nhỏ câu và cân bằng đường tai nghe với vấn đề giọng chìm trong bản phối. Bộ mở có 14 câu gốc, 14 bản bỏ dấu, 14 bản thêm ngữ cảnh người mới và 6 ca phân biệt. `singEval` giữ kết quả dev 150/150 và held 127/150, 138/150, MRR 0,8811. 126 nguồn đầu đúng, 19 khác, 5 thiếu, không ID lạ. Kiểm tra hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Cổng chất lượng truy xuất vẫn FAIL, chưa chấm sư phạm độc lập.
