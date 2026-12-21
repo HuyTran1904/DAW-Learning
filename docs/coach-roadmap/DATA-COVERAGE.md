@@ -45,7 +45,7 @@ Bộ thu thập tại indep/collection.json đã kiểm tra vị trí và checks
 
 Đã chạy validate, audit, đối chiếu ID, mã băm, định vị và đếm theo bản ghi có bài tập. Có 177 bản ghi, 175 bài có bài tập trên 171 URL, 15 tên nhà xuất bản, 59 bài đủ quyền embedding. Cần xác nhận độc lập cấp tổ chức, thẩm định chuyên môn và khả năng hỗ trợ câu trả lời.
 
-## Phân bổ theo mục tiêu chính sau 104284c
+## Phân bổ theo mục tiêu chính sau khi thêm Audacity
 
 Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên tập trong `tools/coverage35.json` dựa trên mục tiêu thực hành, mỗi cặp ID và mục chỉ thuộc một nhóm. Ví dụ, bài sử dụng công cụ FL Studio để luyện nghe stereo được tính theo kỹ năng nghe hoặc mixing. Những bài chưa phân loại xuất hiện trong unassigned. Tệp bị thu hồi trong chỉ mục hiện hành không được tính. Đây là ước lượng phạm vi, cần thẩm định riêng từng bài.
 
@@ -55,16 +55,16 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Nhạc lý và hòa âm | 51 | 70 | 19 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
-| Bố cục | 11 | 40 | 29 |
+| Bố cục | 13 | 40 | 27 |
 | Thiết kế âm thanh | 35 | 35 | 0 |
-| Mixing | 17 | 55 | 38 |
-| Mastering | 5 | 25 | 20 |
-| Sản xuất giọng hát | 7 | 35 | 28 |
+| Mixing | 21 | 55 | 34 |
+| Mastering | 8 | 25 | 17 |
+| Sản xuất giọng hát | 10 | 35 | 25 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 211 | 500 | 289 |
+| Tổng | 223 | 500 | 277 |
 
-219 bài có bài tập gồm 211 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+231 bài có bài tập gồm 223 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -142,3 +142,20 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Linking External Controllers](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm) · Per-Project Links · Tạo liên kết phần cứng riêng cho một dự án.
 - [Browser extra search folders](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm) · Browser extra search folders · Chỉ định vùng tìm kiếm mẫu để mở lại dự án.
 - [Mapping formula](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm) · Mapping formula · Đảo chiều biến thiên của tham số so với bộ điều khiển.
+
+### Hướng dẫn Audacity · 12 bài
+
+- [Get Noise Profile](https://manual.audacityteam.org/man/noise_reduction.html) · Chọn nền nhiễu đúng để giữ chi tiết lời hát.
+- [Hold](https://manual.audacityteam.org/man/noise_gate.html) · Giữ phụ âm cuối câu khi giảm tiếng nền trong khoảng nghỉ.
+- [Q factor](https://manual.audacityteam.org/man/notch_filter.html) · Giảm tiếng ù hẹp và kiểm tra phần nhạc bị ảnh hưởng.
+- [Draw EQ Filter Curves](https://manual.audacityteam.org/man/filter_curve_eq.html) · Khoanh vùng chỉnh EQ bằng các điểm neo.
+- [Pre-delay](https://manual.audacityteam.org/man/reverb.html) · Tách đầu chữ khỏi phần vang bằng độ trễ.
+- [control track](https://manual.audacityteam.org/man/auto_duck.html) · Giảm nhạc theo giọng dẫn bằng track điều khiển.
+- [Mid-fade Adjust](https://manual.audacityteam.org/man/adjustable_fade.html) · Thay cách vào đoạn khi hai đầu fade giữ nguyên.
+- [Constant Power 1](https://manual.audacityteam.org/man/crossfade_tracks.html) · Chọn kiểu nối hai đoạn bằng cách nghe điểm giữa và kiểm tra đỉnh.
+- [Normalize stereo channels independently](https://manual.audacityteam.org/man/loudness_normalization.html) · Giữ tương quan stereo khi chuẩn hóa độ lớn.
+- [Make-up target](https://manual.audacityteam.org/man/limiter.html) · Phân biệt ngưỡng bắt đầu giới hạn với trần đầu ra.
+- [New Peak Amplitude](https://manual.audacityteam.org/man/amplify.html) · Dự đoán mức đỉnh sau khi chỉnh gain tĩnh.
+- [Ratio](https://manual.audacityteam.org/man/compressor.html) · Dự đoán mức ra trên đoạn ổn định bằng đồ thị compressor.
+
+Đối chiếu 12 vị trí bằng audacityManual/collection.json. Phân bổ 3 bài thu giọng, 4 bài mixing, 2 bài bố cục và 3 bài mastering. Chỉ lưu siêu dữ liệu nguồn và bài tự biên soạn. Không cấp quyền nhúng cho 12 bài này. 231 bài có đủ trường trên 224 URL của 15 tên nhà xuất bản, 59 bài thực hành có quyền nhúng. Chưa xác minh độc lập toàn bộ nhà xuất bản hay thao tác trong Audacity.

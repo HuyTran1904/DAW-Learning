@@ -74,3 +74,7 @@ Mở .local-grading/road35/renderReview/index.html trong Edge trên máy đã t�
 ## Nghe nốt viết trong câu hỏi
 
 Thử hỏi “Từ Đô lên Mi là bao nhiêu cung?” hoặc “Em bấm D F# A thì hợp âm gì?”. Nghe Từng nốt rồi Cùng lúc. Hát nốt cuối trước khi bấm lại và kiểm tra bằng phím liền kề. Cùng một ví dụ được giữ khi hỏi tiếp. Dữ liệu là âm minh họa tổng hợp trên máy. Giới hạn trong một quãng tám, không tự xác định giọng bài thu. Đối chiếu giáo trình của Robert Hutchinson về [quãng](https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html), [quãng tăng giảm](https://musictheory.pugetsound.edu/mt21c/AugmentedAndDiminishedIntervals.html) và [hợp âm ba](https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html).
+
+## Đặt tỷ lệ nén trong Audacity
+
+Hỏi “Compressor của Audacity với ratio 4:1 đọc đồ thị thế nào?”. Thử với hai âm dài, đặt Knee width và Make-up gain bằng 0 dB. Chọn hai mức đều trên ngưỡng và cách nhau 8 dB. Dự đoán chênh lệch giữa hai mức đầu ra ổn định rồi kiểm tra trên đồ thị và ở giữa mỗi âm. Với tỷ lệ này, chênh lệch dự kiến là 2 dB khi đã ổn định. Sườn đầu nốt có thể khác. Xem [Audacity, mục Ratio](https://manual.audacityteam.org/man/compressor.html).

@@ -133,6 +133,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
 
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
+    # A compression ratio has a single 1 after the colon. Preserve mm:ss
+    # and unrelated malformed timecodes for explicit clarification.
+    if has("ratio|ti le nen|ty le nen|compressor|compression|may nen"):
+        q=re.sub(r"(?<![\w:.,-])[1-9]\d*(?:[.,]\d+)?\s*:\s*1(?![\w:]|[.,]\d)", " ", q)
     # Folded "tai" also occurs in "bằng tai" and "tại sao". It only
     # introduces a position here when it actually precedes a number.
     if not has(r"giay|ms|s|o nhip(?: thu)?\s+\d+|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):

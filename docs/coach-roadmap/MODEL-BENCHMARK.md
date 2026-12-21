@@ -72,3 +72,5 @@ Bản cuối 363a391b6cf6 · renderDialog 50/50 luồng, 88/100 lượt có đ�
 workMini · 59 bài có quyền, MiniLM ONNX CPU trên 20 câu FL dành riêng. FTS 18, dense 8, hybrid 19, rerank 17, serving 19. p95 42,47 ms và 551,51 MiB. Không thay mặc định.
 
 perfMini · MiniLM ONNX CPU, 59 bản ghi có quyền. Trên 20 câu FL giữ riêng, FTS 18, dense 8, hybrid 19, rerank 17 và serving 19. Nạp 1061,39 ms, đỉnh 540,74 MiB, serving nóng p95 39,30 ms. Không thay thiết lập mặc định. teacherUI kiểm tra qwen2.5:0.5b trên Ollama cục bộ thật qua Edge, so sánh Harmless với Harmor, hỏi nguyên nhân, giải thích cơ bản rồi chuyển sang thế đảo. Bốn lượt có model_id và nguồn. Chưa đánh giá sư phạm.
+
+audMini · Xenova/paraphrase-multilingual-MiniLM-L12-v2 trên CPU. Chỉ mục 3ec80a03bbd6, 59 bài cho phép nhúng. Trên 20 câu held chuyên biệt, FTS 18/20, dense 8/20, hybrid 19/20, rerank 17/20, serving 19/20. Đường serving có MRR@5 0,95, p50 35,90 ms, p95 52,83 ms sau khởi động, cả tiến trình đạt đỉnh 541,14 MiB khi có kiểm thử song song. Tập hẹp chưa đủ để bật hybrid mặc định. latestTeacher dùng qwen2.5:0.5b trong bốn lượt trình duyệt.

@@ -57,3 +57,5 @@ Sửa trường hợp chữ cùng được xem là đơn vị cung trong câu h�
 Sau a2c7079 · Câu hỏi nhập nốt từng bị hiểu thành thu, trình duyệt mẫu trong FL bị giới hạn vào Web Audio, Event Editor bị chuyển sang hướng dẫn Automation Clip chung. Sửa ở coach/intent.py và coach/knowledge.py. Các bài mới ở coach/coach_notes.json, coach/references.tsv và tools/coverage35.json. Kiểm tra qua tests/teaching_import35.tsv, tests/test_paraphrases35.py.
 
 Sửa nhầm sản xuất, đề xuất với xuất tệp, Em đầu câu với Mi thứ, giải thích với giải nghịch âm và trong âm giai với trọng âm. Giữ lại trường hợp để xuất WAV. Tách backing khỏi lead sheet và cách gộp một kênh khỏi routing.
+
+Sau 823e1f7 · coach/intent.py tách tỷ lệ nén 4:1 khỏi vị trí 4:01 khi có ngữ cảnh nén. coach/knowledge.py chặn hướng dẫn Audacity khi hỏi rõ về FL, Live hoặc Web Audio. audFull phát hiện bài thiếu trường evidence dù tools/coverage35.py vẫn tính. Dùng chung teaching_fields_present trong coach/review.py và báo thiếu dữ liệu phân loại thay vì KeyError. Kiểm thử ở tests/test_coverage35.py và tests/test_paraphrases35.py.

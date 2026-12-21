@@ -192,3 +192,15 @@ fl-event	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-onli
 fl-external	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm	Per-Project Links	link to controller per-project links global links gán núm midi liên kết núm midi gán fader
 fl-folders	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm	Browser extra search folders	browser extra search folders thư mục sample thêm thư mục vào browser thư mục tìm kiếm thư mục âm thanh
 fl-map	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm	Mapping formula	mapping formula inverted mapping inverted log scale đảo chiều núm đảo hướng điều khiển
+aud-noise-reduction	Audacity	https://manual.audacityteam.org/man/noise_reduction.html	Get Noise Profile	noise reduction noise profile mẫu nhiễu giảm tiếng quạt mẫu tiếng ồn giảm nhiễu nền
+aud-noise-gate	Audacity	https://manual.audacityteam.org/man/noise_gate.html	Hold	noise gate gate threshold hold của gate gate cắt đuôi đóng gate
+aud-notch-filter	Audacity	https://manual.audacityteam.org/man/notch_filter.html	Q factor	notch filter lọc notch bộ lọc khấc q factor tiếng ù một tần số
+aud-filter-curve-eq	Audacity	https://manual.audacityteam.org/man/filter_curve_eq.html	Draw EQ Filter Curves	filter curve eq filter curve điểm trên đường eq điểm điều khiển eq
+aud-reverb	Audacity	https://manual.audacityteam.org/man/reverb.html	Pre-delay	pre-delay predelay pre delay độ trễ của vang reverberance
+aud-auto-duck	Audacity	https://manual.audacityteam.org/man/auto_duck.html	control track	auto duck auto ducking control track nhạc tự nhỏ nhạc nền nhỏ đi
+aud-adjustable-fade	Audacity	https://manual.audacityteam.org/man/adjustable_fade.html	Mid-fade Adjust	adjustable fade mid fade adjust mid-fade adjust đường cong fade
+aud-crossfade-tracks	Audacity	https://manual.audacityteam.org/man/crossfade_tracks.html	Constant Power 1	crossfade tracks constant gain constant power chuyển mượt hai track
+aud-loudness-normalization	Audacity	https://manual.audacityteam.org/man/loudness_normalization.html	Normalize stereo channels independently	loudness normalization normalize stereo channels independently chuẩn hóa lufs chuẩn hóa độ lớn
+aud-limiter	Audacity	https://manual.audacityteam.org/man/limiter.html	Make-up target	make-up target make up target audacity limiter limiter của audacity ngưỡng limiter trần đầu ra
+aud-amplify	Audacity	https://manual.audacityteam.org/man/amplify.html	New Peak Amplitude	amplify new peak amplitude allow clipping đỉnh sau khi tăng
+aud-compressor	Audacity	https://manual.audacityteam.org/man/compressor.html	Ratio	audacity compressor compressor của audacity đồ thị nén compression curve tỉ lệ nén tỷ lệ nén

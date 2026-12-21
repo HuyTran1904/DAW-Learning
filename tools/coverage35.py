@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Iterable
 
 from coach import knowledge as kb
+from coach.review import teaching_fields_present
 
 TARGETS = {
     "studio": ("FL Studio và MIDI",80),
@@ -25,10 +26,7 @@ def coverage(rows: Iterable[dict]) -> dict:
     groups: dict[str,list[str]]={key:[] for key in (*TARGETS,"other","unassigned")}
     seen:set[str]=set()
     for row in rows:
-        exercise=row.get("exercise") or {}
-        if not kb.permitted(row) or not all(exercise.get(k) for k in ("question","condition","check","pitfall","exception")):
-            continue
-        if not all(row.get(k) for k in ("objective","beginner","technical","author","publisher","url","locator","checksum","review","retrieved_at")):
+        if not teaching_fields_present(row):
             continue
         key=row["id"]+":"+row["section"]
         if key in seen:

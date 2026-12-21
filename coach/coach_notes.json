@@ -6819,5 +6819,711 @@
     "objective": "Đảo chiều biến thiên của tham số so với bộ điều khiển",
     "beginner": "Thử quan sát cả núm nguồn và núm đích. Khi dùng Inverted, kéo giá trị nguồn lên sẽ làm giá trị đích đi xuống.",
     "technical": "Default dùng quan hệ trực tiếp 1:1 trên dải chuẩn hóa. Inverted đảo hướng của mối quan hệ. Cảm giác nghe còn tùy đường đáp ứng của tham số đích."
+  },
+  {
+    "id": "aud-noise-reduction",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/noise_reduction.html",
+    "locator": "Get Noise Profile",
+    "topics": "noise reduction noise profile mẫu nhiễu giảm tiếng quạt mẫu tiếng ồn giảm nhiễu nền",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:01.223094+00:00",
+    "checksum": "6ae6b094a94a4cc274023fa2ad11b9eee55233dc85a42b2d9609b766985059ff",
+    "section": "Noise Reduction · Get Noise Profile",
+    "title": "Noise Reduction",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Trong Audacity, chọn một đoạn chỉ có tiếng nền ổn định. Dùng Get Noise Profile trong Noise Reduction. Sau đó chọn phần cần làm sạch, mở lại hiệu ứng và nghe thử ở mức giảm nhẹ.",
+    "revision": "d5226fec1f050fe4f0c8b430efb55146171933ef9152f311f2ae26d8c1703bc1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/noise_reduction.html",
+    "concepts": [
+      "noise reduction",
+      "noise profile",
+      "mẫu nhiễu",
+      "giảm tiếng quạt",
+      "mẫu tiếng ồn",
+      "giảm nhiễu nền"
+    ],
+    "prerequisites": [
+      "Khoảng nghỉ"
+    ],
+    "related_skills": [
+      "Thu giọng"
+    ],
+    "objective": "Chọn nền nhiễu đúng để giữ chi tiết lời hát",
+    "beginner": "Cho phần mềm nghe tiếng quạt riêng trước. Nếu trong mẫu có cả hơi hoặc chữ, một phần âm của giọng có thể bị giảm theo.",
+    "technical": "Noise Profile mô tả nền theo tần số. Mẫu nên đại diện đúng loại nhiễu cần xử lý. Một khoảng im tuyệt đối do tắt micro không chứa thông tin về tiếng quạt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao giảm tiếng quạt mà ít ảnh hưởng đến giọng?",
+      "condition": "Dùng bản thu của bạn có vài giây chờ trước câu hát. Trên hai bản sao dùng cùng mẫu nền, thay riêng mức giảm và giữ một bản gốc.",
+      "check": "So một phụ âm gió, đuôi nguyên âm và khoảng nghỉ ở cùng mức nghe. Chọn mức nhẹ hơn nếu giọng bắt đầu rỗ hoặc lấp lánh bất thường.",
+      "pitfall": "Lấy mẫu từ đoạn người hát đang hít vào.",
+      "exception": "Tiếng xe đi ngang hoặc tiếng động đột ngột thay đổi theo thời gian. Mẫu tiếng quạt không đại diện cho chúng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-noise-gate",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/noise_gate.html",
+    "locator": "Hold",
+    "topics": "noise gate gate threshold hold của gate gate cắt đuôi đóng gate",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:03.758940+00:00",
+    "checksum": "02ab65f3d01141c9e1ce74456a62550910bc4b37fa3762e8bc934c190bc3fa25",
+    "section": "Noise Gate · Hold",
+    "title": "Noise Gate",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Trên bản sao giọng hát, mở Noise Gate trong Audacity. Tìm ngưỡng làm nền nhỏ đi ở khoảng nghỉ. Tăng Hold từng chút nếu đuôi chữ vừa nhỏ đã bị cắt.",
+    "revision": "021417316e6597ad21eed3e77d1612ef7f55d6d7a0f9cdcb470909b81e8ce8a6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/noise_gate.html",
+    "concepts": [
+      "noise gate",
+      "gate threshold",
+      "hold của gate",
+      "gate cắt đuôi",
+      "đóng gate"
+    ],
+    "prerequisites": [
+      "Độ lớn tín hiệu"
+    ],
+    "related_skills": [
+      "Đuôi câu"
+    ],
+    "objective": "Giữ phụ âm cuối câu khi giảm tiếng nền trong khoảng nghỉ",
+    "beginner": "Khi mức giọng giảm xuống dưới ngưỡng, gate chuẩn bị khép. Cho nó chờ thêm một chút để phần cuối còn được nghe.",
+    "technical": "Hold duy trì trạng thái mở sau khi tín hiệu giảm dưới ngưỡng. Decay chi phối giai đoạn khép sau đó. Level reduction đặt lượng suy giảm khi gate đóng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao mất âm cuối khi bật gate?",
+      "condition": "Thu hai chữ cách nhau bằng một khoảng nghỉ ngắn rồi lặp với khoảng nghỉ dài. Thử hai giá trị Hold, giữ ngưỡng và mức giảm cố định.",
+      "check": "Nghe riêng phần cuối chữ đầu, sau đó nghe cả câu. Ghi xem nền có trồi lên hoặc phụ âm biến mất ở lượt nào.",
+      "pitfall": "Nâng ngưỡng liên tục khi chính đuôi chữ đang yếu.",
+      "exception": "Gate không xử lý hết tiếng ồn chồng trực tiếp lên phần hát còn đang mở."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-notch-filter",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/notch_filter.html",
+    "locator": "Q factor",
+    "topics": "notch filter lọc notch bộ lọc khấc q factor tiếng ù một tần số",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:05.591142+00:00",
+    "checksum": "c8a469bceb0bb7b61fef15adb6e225fa09cde365e961f1018089151436871b16",
+    "section": "Notch Filter · Q factor",
+    "title": "Notch Filter",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "mix",
+    "genres": [],
+    "note": "Xem phổ một khoảng có tiếng ù ổn định. Trong Notch Filter của Audacity, đặt Frequency ở đỉnh vừa tìm rồi thử hai độ rộng bằng Q factor.",
+    "revision": "bc2ddf91787363d58cecc054afdb6e45470b0b3cca10a92fd4af70e8ccd69096",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/notch_filter.html",
+    "concepts": [
+      "notch filter",
+      "lọc notch",
+      "bộ lọc khấc",
+      "q factor",
+      "tiếng ù một tần số"
+    ],
+    "prerequisites": [
+      "Phổ tần số"
+    ],
+    "related_skills": [
+      "Băng thông"
+    ],
+    "objective": "Giảm tiếng ù hẹp và kiểm tra phần nhạc bị ảnh hưởng",
+    "beginner": "Hãy nghe xem tiếng ù có luôn nằm ở một cao độ không. Nếu có, thử cắt một vùng thật hẹp quanh đó trước.",
+    "technical": "Q càng cao thì rãnh cắt càng hẹp. Tần số trung tâm và bề rộng là hai điều khiển riêng. Không suy ra tần số ù chỉ từ tên thiết bị.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao bớt tiếng ù mà giữ thân tiếng đàn?",
+      "condition": "So hai bản sao có cùng tần số cắt và Q khác nhau. Để một nốt trầm gần vùng ù vang qua cả hai lượt.",
+      "check": "Dùng cùng kích thước FFT kiểm tra đỉnh nhiễu lẫn vùng bên cạnh. Nghe xem nốt đàn còn đầy hay bị mỏng.",
+      "pitfall": "Cắt rộng trước khi xác minh vị trí đỉnh.",
+      "exception": "Nếu tiếng ù trôi cao độ hoặc có nhiều họa âm, một rãnh cố định có thể chỉ giảm được một phần."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-filter-curve-eq",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/filter_curve_eq.html",
+    "locator": "Draw EQ Filter Curves",
+    "topics": "filter curve eq filter curve điểm trên đường eq điểm điều khiển eq",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:07.282829+00:00",
+    "checksum": "b84d9581ae85bd2d250f9504dd7ee3df99f8e2080a1663d39ecf4a85a48fc88c",
+    "section": "Filter Curve EQ · Draw EQ Filter Curves",
+    "title": "Filter Curve EQ",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "mix",
+    "genres": [],
+    "note": "Trong Audacity, mở Filter Curve EQ và đặt hai điểm trên đường 0 dB ở hai phía vùng muốn chỉnh. Thêm một điểm giữa, hạ nhẹ rồi nghe thử.",
+    "revision": "106d6e3c4aa0a9da68777ffd999ddfb21e205359ed7fa705fd67b8dc3eddb942",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/filter_curve_eq.html",
+    "concepts": [
+      "filter curve eq",
+      "filter curve",
+      "điểm trên đường eq",
+      "điểm điều khiển eq"
+    ],
+    "prerequisites": [
+      "Tần số và mức"
+    ],
+    "related_skills": [
+      "Cân bằng phổ"
+    ],
+    "objective": "Khoanh vùng chỉnh EQ bằng các điểm neo",
+    "beginner": "Hai điểm hai bên giúp giới hạn phần đường cong bị kéo theo. Thử đưa chúng gần và xa nhau rồi nghe sự khác biệt.",
+    "technical": "Control point nối với các điểm lân cận để tạo đường EQ. Có thể kéo một điểm ra ngoài đồ thị để xóa. Độ rộng vùng bị chỉnh tùy vị trí các điểm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Kéo một điểm EQ mà cả dải bên cạnh cũng đổi thì làm sao?",
+      "condition": "Trên một đoạn đàn có nhiều nốt, hạ điểm giữa khoảng 2 dB. Giữ nguyên điểm giữa và so hai khoảng cách điểm neo.",
+      "check": "Chuyển qua lại ở mức nghe tương đương, ghi phần thay đổi rõ nhất. Đưa điểm giữa về 0 dB để kiểm tra.",
+      "pitfall": "Nâng âm lượng đầu ra cùng lúc với thay đổi EQ.",
+      "exception": "Đường vẽ không bảo đảm mọi tần số bên ngoài hai điểm giữ nguyên tuyệt đối. Hãy kiểm tra cả âm thanh và phổ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-reverb",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/reverb.html",
+    "locator": "Pre-delay",
+    "topics": "pre-delay predelay pre delay độ trễ của vang reverberance",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:09.120356+00:00",
+    "checksum": "b266441067576c7b313461119a7d251e78ea5a6ed4da52ce001d816e2bdd4b2b",
+    "section": "Reverb · Pre-delay",
+    "title": "Reverb",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "vocal",
+    "genres": [],
+    "note": "Chọn câu hát rõ phụ âm trong Audacity. Mở Reverb, giữ mức vang và thay Pre-delay. Nghe riêng khoảnh khắc lời bắt đầu.",
+    "revision": "77f4a5ede3bc509b616f41176a86daa5f0cb416f3d05158bb46aedc813237dec",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/reverb.html",
+    "concepts": [
+      "pre-delay",
+      "predelay",
+      "pre delay",
+      "độ trễ của vang",
+      "reverberance"
+    ],
+    "prerequisites": [
+      "Giọng khô"
+    ],
+    "related_skills": [
+      "Độ rõ của lời"
+    ],
+    "objective": "Tách đầu chữ khỏi phần vang bằng độ trễ",
+    "beginner": "Cho tiếng trực tiếp xuất hiện trước, rồi để tiếng vang đến sau một chút. Khi khoảng chờ quá xa, bạn có thể nghe như có tiếng lặp.",
+    "technical": "Pre-delay trì hoãn lúc vang bắt đầu. Reverberance điều chỉnh độ dài phần đuôi. Có thể thay đổi thời điểm bắt đầu mà giữ nguyên thiết lập độ dài.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao vẫn có không gian mà chữ đầu bớt nhòe?",
+      "condition": "Tạo hai bản thử với Pre-delay 0 và 35 ms, giữ nguyên Room Size, Reverberance và mức khô ướt. Dùng khoảng trống sau câu đủ dài.",
+      "check": "Nghe từng phụ âm ở đầu và độ ngân ở cuối. So lại cùng nhạc nền rồi thử một giá trị ở giữa.",
+      "pitfall": "Chỉnh đồng thời độ dài đuôi và độ trễ khiến khó xác định nguyên nhân.",
+      "exception": "35 ms chỉ là mốc để so sánh. Tốc độ hát, nhịp và độ dày phần đệm ảnh hưởng lựa chọn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-auto-duck",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/auto_duck.html",
+    "locator": "control track",
+    "topics": "auto duck auto ducking control track nhạc tự nhỏ nhạc nền nhỏ đi",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:10.961310+00:00",
+    "checksum": "21f01cc625fdf80597fec7d3e2eff261f8d66e72eade847958abd1cfef4b4475",
+    "section": "Auto Duck · control track",
+    "title": "Auto Duck",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "mix",
+    "genres": [],
+    "note": "Trong Audacity, đặt giọng ngay dưới track nhạc. Chỉ chọn phần nhạc cần hạ và để track giọng không được chọn. Mở Auto Duck rồi nghe thử.",
+    "revision": "59e57d98a5b14b8c6d339adb7182d82555c086f66b7eda5c56bf0a7aae12404e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/auto_duck.html",
+    "concepts": [
+      "auto duck",
+      "auto ducking",
+      "control track",
+      "nhạc tự nhỏ",
+      "nhạc nền nhỏ đi"
+    ],
+    "prerequisites": [
+      "Thứ tự track"
+    ],
+    "related_skills": [
+      "Độ rõ giọng"
+    ],
+    "objective": "Giảm nhạc theo giọng dẫn bằng track điều khiển",
+    "beginner": "Track giọng báo lúc cần hạ nhạc. Nếu chọn cả giọng để xử lý, bạn có thể làm hiệu ứng tìm nhầm nguồn ra lệnh.",
+    "technical": "Auto Duck dùng track không được chọn đầu tiên phía dưới nhóm đã chọn làm điều khiển. Khi tín hiệu điều khiển đủ lớn, mức của track được xử lý giảm đi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao nhạc nhỏ đi ở chỗ có lời nhưng trở lại giữa các câu?",
+      "condition": "Chuẩn bị một câu đọc có cả nghỉ ngắn và nghỉ dài, bên trên là nhạc đều. Chọn track nhạc trên bản sao, thử hai lượng giảm với cùng ngưỡng.",
+      "check": "Kiểm tra dạng sóng nhạc bên dưới từng chữ, nghe khoảng nghỉ và xác minh mức track giọng không thay đổi.",
+      "pitfall": "Chèn một track khác không được chọn giữa giọng dẫn và nhạc nền.",
+      "exception": "Hơi thở đủ lớn cũng có thể kích hoạt hạ nhạc. Điều chỉnh ngưỡng dựa trên bản thu cụ thể."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-adjustable-fade",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/adjustable_fade.html",
+    "locator": "Mid-fade Adjust",
+    "topics": "adjustable fade mid fade adjust mid-fade adjust đường cong fade",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:12.668458+00:00",
+    "checksum": "4e82d94007dd41c4b94be760a15ad51175defc7668526b342b2e6b2b320f2416",
+    "section": "Adjustable Fade · Mid-fade Adjust",
+    "title": "Adjustable Fade",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "form",
+    "genres": [],
+    "note": "Chọn phần mở đầu trong Audacity và vào Adjustable Fade. Với Fade Up, giữ hai đầu rồi thay Mid-fade Adjust quanh mốc giữa.",
+    "revision": "736d9390c6e72dbb463faa58cf6dda27f79af5c1a4000c25c16c335902232621",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/adjustable_fade.html",
+    "concepts": [
+      "adjustable fade",
+      "mid fade adjust",
+      "mid-fade adjust",
+      "đường cong fade"
+    ],
+    "prerequisites": [
+      "Mức âm"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "objective": "Thay cách vào đoạn khi hai đầu fade giữ nguyên",
+    "beginner": "Đường cong quyết định mức ở giữa đoạn. Nâng phần giữa lên khiến tiếng xuất hiện rõ sớm hơn.",
+    "technical": "Trong Fade Up, Mid-fade Adjust ở 0 tạo thay đổi tuyến tính theo biên độ. Giá trị dương nâng phần giữa, giá trị âm hạ phần giữa với cùng điểm đầu và cuối.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cùng dài hai ô, sao có đoạn vào rất nhanh và đoạn khác tới cuối mới rõ?",
+      "condition": "Đánh dấu đầu và cuối hai ô. Dùng cùng một tiếng đàn giữ đều làm ba bản với Mid-fade Adjust bằng 0, âm và dương. Giữ hai mức biên giống nhau.",
+      "check": "So mức ở giữa mỗi đoạn và gõ tay lúc nhận ra tiếng đàn. Đặt lại vào bài xem nó có che phần dẫn không.",
+      "pitfall": "Đổi độ dài vùng chọn khi chỉ muốn nghe ảnh hưởng của độ cong.",
+      "exception": "Mức biên độ tuyến tính không nhất thiết tạo cảm giác tăng đều theo tai."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-crossfade-tracks",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/crossfade_tracks.html",
+    "locator": "Constant Power 1",
+    "topics": "crossfade tracks constant gain constant power chuyển mượt hai track",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:14.515177+00:00",
+    "checksum": "894629201f6fced7ac76d2d40c6aa2f89998e1a23bb71c7a993bc62960d21312",
+    "section": "Crossfade Tracks · Constant Power 1",
+    "title": "Crossfade Tracks",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "form",
+    "genres": [],
+    "note": "Trong Audacity, bố trí hai track có một đoạn chồng. Chọn cùng vùng trên cả hai, mở Crossfade Tracks và thử Constant Gain rồi Constant Power 1 trên hai bản sao.",
+    "revision": "3a6db31d0bbf40ce604c8e308d145b79519313d89f7f637e51e075de50236f6e",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/crossfade_tracks.html",
+    "concepts": [
+      "crossfade tracks",
+      "constant gain",
+      "constant power",
+      "chuyển mượt hai track"
+    ],
+    "prerequisites": [
+      "Vùng chồng âm thanh"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "objective": "Chọn kiểu nối hai đoạn bằng cách nghe điểm giữa và kiểm tra đỉnh",
+    "beginner": "Một tiếng đang rút đi và một tiếng đang đi vào. Hai cách làm mờ này có thể giữ cảm giác ở giữa khác nhau.",
+    "technical": "Constant Gain có thể tạo hụt mức giữa hai nguồn ít liên quan. Constant Power 1 bù xu hướng này nhưng đỉnh có thể tăng khi hai nguồn cộng lại.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Sao điểm nối hai đoạn bỗng nghe nhỏ đi?",
+      "condition": "Chọn hai đoạn nền khác nhau còn dư mức đỉnh. Giữ nguyên độ rộng vùng chồng và hướng vào ra khi đổi Fade Type.",
+      "check": "Nghe kín vòng qua điểm nối rồi so mức đỉnh ở giữa với hai bên. Thử lại với hai bản cùng nguồn đã căn thẳng hàng.",
+      "pitfall": "Đánh giá bằng cách solo một phía của đoạn nối.",
+      "exception": "Độ tương quan và lệch pha giữa hai đoạn ảnh hưởng tổng mức. Không có một kiểu tối ưu cho mọi đoạn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-loudness-normalization",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/loudness_normalization.html",
+    "locator": "Normalize stereo channels independently",
+    "topics": "loudness normalization normalize stereo channels independently chuẩn hóa lufs chuẩn hóa độ lớn",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:16.320590+00:00",
+    "checksum": "50bd78db7fd4718a98b79fe3435261e923e3872d079350557f6dbec258c14957",
+    "section": "Loudness Normalization · Normalize stereo channels independently",
+    "title": "Loudness Normalization",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Mở Loudness Normalization trong Audacity. Để Normalize stereo channels independently tắt khi muốn giữ cân bằng hai bên, rồi so kết quả với bản gốc.",
+    "revision": "5f44ba2cbd8821378b2cd40127dfd1ff0d4eee737b9577940e34080f51763632",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/loudness_normalization.html",
+    "concepts": [
+      "loudness normalization",
+      "normalize stereo channels independently",
+      "chuẩn hóa lufs",
+      "chuẩn hóa độ lớn"
+    ],
+    "prerequisites": [
+      "Kênh trái phải"
+    ],
+    "related_skills": [
+      "Cân bằng stereo"
+    ],
+    "objective": "Giữ tương quan stereo khi chuẩn hóa độ lớn",
+    "beginner": "Nếu hai bên được tăng giảm cùng một lượng, chênh lệch mức được giữ lại. Điều chỉnh từng bên riêng có thể làm tiếng dịch về giữa.",
+    "technical": "Chuẩn hóa theo LUFS dùng mục tiêu độ lớn. Tùy chọn xử lý độc lập cho phép hai kênh nhận hai lượng gain khác nhau. Cần kiểm tra thêm mức đỉnh sau xử lý.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chuẩn hóa độ lớn có làm lệch vị trí tiếng đàn không?",
+      "condition": "Dùng đoạn stereo đã pan lệch nhẹ. Tạo hai bản thử cùng mục tiêu độ lớn thấp hơn ban đầu, một bản xử lý chung và một bản độc lập.",
+      "check": "So chênh lệch mức trái phải trước và sau trên cùng đoạn, nghe vị trí nhạc cụ rồi kiểm tra đỉnh sau kết xuất.",
+      "pitfall": "Bật xử lý độc lập dù vị trí lệch là một phần của bản phối.",
+      "exception": "Đưa các bài về cùng LUFS chưa đảm bảo cảm giác to giống hệt nhau hoặc đã đạt yêu cầu phát hành."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-limiter",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/limiter.html",
+    "locator": "Make-up target",
+    "topics": "make-up target make up target audacity limiter limiter của audacity ngưỡng limiter trần đầu ra",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:18.143446+00:00",
+    "checksum": "e0b6a3e5c87c1f5bb2fb9ed141c58a2e649421deb48253ff54e26548d1fcb132",
+    "section": "Limiter · Make-up target",
+    "title": "Limiter",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Trong Limiter của Audacity, giữ Make-up target cố định và hạ dần Threshold trên một bản sao có vài đỉnh trống rõ.",
+    "revision": "2bd2b75bbf69dc139ab15e876844cfef859a3cff9af3a86e6a742d0939364735",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/limiter.html",
+    "concepts": [
+      "make-up target",
+      "make up target",
+      "audacity limiter",
+      "limiter của audacity",
+      "ngưỡng limiter",
+      "trần đầu ra"
+    ],
+    "prerequisites": [
+      "Mức đỉnh"
+    ],
+    "related_skills": [
+      "Kiểm tra bản xuất"
+    ],
+    "objective": "Phân biệt ngưỡng bắt đầu giới hạn với trần đầu ra",
+    "beginner": "Một núm thay đổi thời điểm đỉnh bị ép, núm kia đặt giới hạn đầu ra. Hãy quan sát cả hai thay vì suy từ mức nghe to hơn.",
+    "technical": "Threshold quyết định vùng mức đầu vào bắt đầu bị giới hạn. Make-up target đặt mức đầu ra cực đại trong thuật toán. Knee width và thời gian làm mượt ảnh hưởng cách đi vào vùng giới hạn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hạ Threshold có đồng nghĩa với hạ trần đầu ra không?",
+      "condition": "Chọn một đoạn có nhiều cú snare mạnh nhẹ khác nhau. Giữ trần dưới 0 dB, không đổi phần làm mượt. Thử hai ngưỡng trên bản sao và cân mức phát lại khi nghe.",
+      "check": "So dạng đầu cú đánh, mức đỉnh và độ rõ của snare trong cả bài. Kiểm tra lại bản kết xuất bằng phép đo phù hợp nơi phát.",
+      "pitfall": "Cho rằng bản to hơn luôn giữ độ bật tốt hơn.",
+      "exception": "Trần mẫu trong xử lý không tự chứng minh mức true peak sau mã hóa. Cần đo tệp cuối."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-amplify",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/amplify.html",
+    "locator": "New Peak Amplitude",
+    "topics": "amplify new peak amplitude allow clipping đỉnh sau khi tăng",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:19.968480+00:00",
+    "checksum": "e9431ac2ea89fe986eb4fdc825805d98e74634eebf7da2f489cb79d8abf910bd",
+    "section": "Amplify · New Peak Amplitude",
+    "title": "Amplify",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Trong Audacity, chọn đoạn cần chỉnh rồi mở Amplify. Nhập thay đổi ở Amplification và đọc New Peak Amplitude trước khi áp dụng. Bỏ chọn Allow Clipping để tránh vô tình vượt giới hạn.",
+    "revision": "4c033adc7888397f5a328c023f4d2837c6136c2a204a8acb6a8e3f97e1c833e7",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/amplify.html",
+    "concepts": [
+      "amplify",
+      "new peak amplitude",
+      "allow clipping",
+      "đỉnh sau khi tăng"
+    ],
+    "prerequisites": [
+      "Decibel"
+    ],
+    "related_skills": [
+      "Dự phòng mức đỉnh"
+    ],
+    "objective": "Dự đoán mức đỉnh sau khi chỉnh gain tĩnh",
+    "beginner": "Một mức tăng cố định đẩy cả đoạn lên cùng số dB. Ví dụ đỉnh đang ở −8 dBFS thì tăng 3 dB đưa nó lên khoảng −5 dBFS.",
+    "technical": "Khi chưa chạm giới hạn và không có xử lý khác, mức đỉnh mới theo dB bằng mức cũ cộng gain. Hộp thoại cho phép nhập mức đích để tính lại gain cần dùng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tăng mức cả đoạn thêm 3 dB thì đỉnh đi đâu?",
+      "condition": "Trên một bản sao có khoảng dự phòng, đọc đỉnh hiện tại. Giảm 3 dB, ghi đỉnh mới rồi thử tăng lại 3 dB trên cùng vùng.",
+      "check": "So số hiển thị với phép cộng trước khi nghe. Kiểm tra chênh lệch giữa hai nốt mạnh nhẹ còn như trước.",
+      "pitfall": "Nhập mức đích vào ô lượng thay đổi nên tăng quá nhiều.",
+      "exception": "Hạ gain không phục hồi được đỉnh đã bị cắt từ lần ghi trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-compressor",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/compressor.html",
+    "locator": "Ratio",
+    "topics": "audacity compressor compressor của audacity đồ thị nén compression curve tỉ lệ nén tỷ lệ nén",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T08:12:21.874049+00:00",
+    "checksum": "70e13d3a8ba20c48360d40aa96fc7b991248a65da89d3fa889ceee5a15b5f556",
+    "section": "Compressor · Ratio",
+    "title": "Compressor",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "mix",
+    "genres": [],
+    "note": "Mở Compressor của Audacity. Cho Make-up gain và Knee width về 0 dB, chọn Ratio 4:1 rồi đọc đồ thị hai phía Threshold.",
+    "revision": "b3fcef36315b055cd81adb721ccf6ca77b76517e798ee58262089e7718f78ffc",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/compressor.html",
+    "concepts": [
+      "audacity compressor",
+      "compressor của audacity",
+      "đồ thị nén",
+      "compression curve",
+      "tỉ lệ nén",
+      "tỷ lệ nén"
+    ],
+    "prerequisites": [
+      "Ngưỡng nén"
+    ],
+    "related_skills": [
+      "Độ tương phản động"
+    ],
+    "objective": "Dự đoán mức ra trên đoạn ổn định bằng đồ thị compressor",
+    "beginner": "Chỉ phần dB vượt ngưỡng được chia theo tỷ lệ. Nếu mức vào cao hơn ngưỡng 8 dB, phần còn vượt ở đầu ra ổn định là 2 dB.",
+    "technical": "Trên đường đặc tính tĩnh với knee bằng 0, đầu ra phía trên ngưỡng bằng ngưỡng cộng phần vượt chia Ratio. Ví dụ ngưỡng −20 dB và đầu vào −12 dB cho đầu ra xấp xỉ −18 dB khi đã ổn định.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tỷ lệ nén 4:1 có làm cả bài nhỏ còn một phần tư không?",
+      "condition": "Dùng hai âm giữ đều có mức khác nhau, một dưới và một trên ngưỡng. Thử 2:1 và 4:1, giữ nguyên attack, release và bù mức.",
+      "check": "Đọc đồ thị trước rồi đo phần giữa mỗi nốt sau khi quá trình nén ổn định. So chênh lệch hai nốt ở mỗi lượt.",
+      "pitfall": "Chia cả số mức đầu vào cho 4 hoặc đo ngay đầu cú đánh.",
+      "exception": "Đường đặc tính tĩnh chưa dự đoán đầy đủ cách compressor phản hồi các đỉnh ngắn."
+    },
+    "evidence": "technical"
   }
 ]

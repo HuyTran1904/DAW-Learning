@@ -38,14 +38,17 @@ def passage(row: dict) -> str:
 def teaching_fields_present(row: dict) -> bool:
     """Check minimum editorial fields. This does not certify instructional quality."""
     exercise=row.get("exercise")
-    text_fields=("id","section","title","note","objective","beginner","technical","level",
+    genres=row.get("genres")
+    text_fields=("id","section","title","note","objective","beginner","technical","level","language","skill","checksum",
                  "author","publisher","url","locator","retrieved_at","review","evidence")
     return (kb.permitted(row) and isinstance(exercise,dict)
             and all(isinstance(row.get(k),str) and row[k].strip() for k in text_fields)
             and row["beginner"].strip()!=row["technical"].strip()
             and isinstance(row.get("prerequisites"),list)
             and isinstance(row.get("related_skills"),list) and bool(row["related_skills"])
-            and "genres" in row and bool(re.fullmatch("[0-9a-f]{64}",row.get("checksum","")))
+            and ((isinstance(genres,list) and all(isinstance(g,str) and g.strip() for g in genres))
+                 or (isinstance(genres,str) and genres.strip()))
+            and bool(re.fullmatch("[0-9a-f]{64}",row["checksum"]))
             and all(isinstance(exercise.get(k),str) and exercise[k].strip()
                     for k in ("question","condition","check","pitfall","exception")))
 
@@ -62,7 +65,7 @@ def audit(rows: list[dict]) -> dict:
         teaching_fields=len(lessons),lesson_urls=len({canonical(r["url"]) for r in lessons}),
         lesson_locators=len(locators),lesson_publishers=Counter(r["publisher"] for r in lessons),
         denied_embedding=sum(not can_embed(r) for r in eligible),
-        coverage=Counter(" / ".join([r["skill"],str(r["genres"]),r.get("level","?"),r["language"],
+        coverage=Counter(" / ".join([r.get("skill","?"),str(r.get("genres","?")),r.get("level","?"),r.get("language","?"),
                         r.get("evidence","?")]) for r in eligible))
 
 

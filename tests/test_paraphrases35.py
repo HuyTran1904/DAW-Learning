@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -67,3 +67,19 @@ def test_backbeat_is_not_an_audio_range(instrument: str) -> None:
 ])
 def test_import_does_not_override_other_tasks(question: str, tmp_path: Path) -> None:
     assert not {"fl-cc-import", "fl-import"} & {r["id"] for r in kb.search(question, tmp_path)[1]}
+
+
+@pytest.mark.parametrize("text", ["Compressor 4:1", "Tỉ lệ nén 2,5 : 1", "Audacity ratio 12:1"])
+def test_compression_ratio_is_not_a_timestamp(text: str) -> None:
+    intent = parse(text)
+    assert not intent.time and not intent.clarify
+    assert parse(text + " tại 0:42").time == (42,)
+    assert parse(text + " từ 0:12 đến 1:05").time == (12,65)
+    assert parse("Kiểm tra đỉnh tại 4:1").clarify
+
+
+@pytest.mark.parametrize("host", ["Ableton Live", "FL Studio", "Web Audio"])
+def test_do_not_use_audacity_steps_for_other_hosts(tmp_path: Path, host: str) -> None:
+    for q in ("Cách dùng Noise Reduction", "Pre-delay của reverb", "Ratio 4:1"):
+        hits=kb.search(q+" trong "+host,tmp_path)[1]
+        assert not any(r.get("daw")=="Audacity" for r in hits)

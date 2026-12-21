@@ -29,3 +29,17 @@ def test_deleting_sources_reduces_actual_coverage_and_duplicates_fail() -> None:
     with pytest.raises(ValueError):
         coverage([row,row])
     assert coverage([dict(row,status="pending")])["counted"]==0
+
+
+@pytest.mark.parametrize("field", ["evidence","genres","related_skills","prerequisites","level","language","skill","checksum"])
+def test_incomplete_lessons_do_not_count_towards_roadmap(field: str) -> None:
+    from coach.review import audit
+    lesson = dict(next(r for r in knowledge.catalog() if r["id"]=="mt-meter"))
+    lesson.pop(field)
+    assert coverage([lesson])["eligible"] == audit([lesson])["teaching_fields"] == 0
+
+
+def test_audit_and_roadmap_measure_the_same_eligible_pool() -> None:
+    from coach.review import audit
+    rows=knowledge.catalog()
+    assert coverage(rows)["eligible"]==audit(rows)["teaching_fields"]

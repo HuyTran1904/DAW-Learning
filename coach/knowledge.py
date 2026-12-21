@@ -407,6 +407,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             return False
         if sid=="fl-velocity" and non_drum:
             return False
+        if sid.startswith("aud-"):
+            return "audacity" in original or not (web or live or fl or other or original & {"csound","supercollider"})
         if sid.startswith("cs-"):
             return "csound" in original or not (fl or web or live or other or "supercollider" in original)
         if sid.startswith("sc-"):
