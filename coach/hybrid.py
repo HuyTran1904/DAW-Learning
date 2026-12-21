@@ -112,6 +112,9 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="") -> tuple[st
     if generation!=version:
         return version,empty
     dense=rank_dense(query,rows,root,encoder)
+    # Filter after encoding to keep the shared rights-scoped cache intact.
+    hosts=kb.platforms(kb.phrases(query))
+    dense=[r for r in dense if kb.matches_platform(hosts,r["id"],r.get("daw"))]
     if intent.source:
         dense=[r for r in dense if r["id"]==intent.source]
     combined=fuse(lex,dense[:5],{r["id"] for r in rows+lex})

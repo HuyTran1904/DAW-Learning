@@ -32,7 +32,9 @@ def compare_tools(question: str, primary: dict, version: str, root: Path) -> lis
     names = kb.phrases(question)
     if not names.intersection({"so sanh", "khac", "phan biet", "doi chieu", "vs", "versus", "compare"}):
         return [primary]
-    ids = tuple(r["id"] for r in kb.catalog() if _tool(r) and fold(r["title"]).strip("!?") in names)
+    hosts = kb.platforms(names)
+    ids = tuple(r["id"] for r in kb.catalog() if _tool(r) and fold(r["title"]).strip("!?") in names
+                and kb.matches_platform(hosts, r["id"], r.get("daw")))
     if len(ids) == 2 and primary["id"] in ids:
         generation, rows = kb.lookup(ids, root)
         if generation == version and len(rows) == 2 and {r["id"] for r in rows} == set(ids):

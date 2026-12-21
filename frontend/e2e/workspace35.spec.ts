@@ -3,6 +3,34 @@ import { test } from "./server";
 import { fixture } from "./coach-flow";
 
 test(
+  "PC Coach clears unsupported workstation steps and still teaches meter",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const article = coach.locator("article");
+    const ask = async (question: string) => {
+      await coach.getByLabel("Câu hỏi cho Coach").fill(question);
+      await coach.getByText("Hỏi Coach", { exact: true }).click();
+    };
+    await ask("Ghi nốt MIDI trong FL Studio");
+    await expect(article.locator("a[href*='image-line.com']")).toHaveCount(1);
+    await ask("Giải thích đơn giản hơn trong Cubase");
+    await expect(article).toContainText("trong Cubase");
+    await expect(article).toContainText("nguyên lý chung");
+    await expect(article.locator("a")).toHaveCount(0);
+    await article.screenshot({ path: info.outputPath("workstation.png") });
+    await ask("Vì sao?");
+    await expect(article).toContainText("Chưa xác định được");
+    await expect(article.locator("a")).toHaveCount(0);
+    await ask("Trong Cubase phân biệt nhịp 6/8 và 3/4 ra sao?");
+    await expect(article.locator("a[href*='pugetsound.edu']")).toHaveCount(1);
+    await expect(article).toContainText("ba cặp hoặc hai nhóm ba");
+  },
+);
+
+test(
   "Coach workspace PC with recall, self-review and audio drop",
   { tag: "@pc" },
   async ({ page, server }, info) => {

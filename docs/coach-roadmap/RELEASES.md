@@ -70,3 +70,5 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 Sau 104284c có thêm 13 bài Piano roll, phân biệt số chỉ nhịp với vị trí thời gian, ưu tiên phân tích jazz khi cần xác minh bass và gốc. frontend/src/MixCoach.tsx dùng sourceLabel.ts để tránh lặp thành phần nhãn nguồn, không thay URL hay ID. Chưa phát hành.
 
 3aecba7 thêm 13 bài Piano roll. 2944ebc và d39c9df xử lý âm danh và nghe từ ký hiệu. b494a3d sửa nhầm mốc thời gian, a2c7079 bổ sung 12 bài nền tảng, 719819d bổ sung 6 bài về nhập MIDI và điều khiển. f04981c sửa phân loại câu hỏi có lời dẫn. Tối ưu tra cứu tiếp theo vẫn giữ hai điều kiện chưa đạt của P3. Chưa phát hành.
+
+823e1f7 tối ưu tra cứu. 6951b34 bổ sung 12 bài Audacity, sửa cách đọc tỷ lệ nén và cách tính số bài. Lát tiếp theo kiểm tra phần mềm khi tìm bài và hỏi tiếp. Chưa đủ điều kiện phát hành theo P2, P3 và P9.

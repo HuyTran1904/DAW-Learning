@@ -43,3 +43,5 @@ coach.collect nhóm ứng viên theo URL và đối chiếu từng locator khi t
 Mục Song mode · Total Time dùng cùng trang Image-Line với tách Mixer và MIDI. Ba mục có đầu ra khác nhau. Kiểm tra tài liệu và vị trí trong audioExport/collection.json. Chỉ nhập văn bản bài học tự viết vào chỉ mục. Không gọi phần mềm FL Studio. renderAudit xác minh dữ liệu sau khi chỉnh yêu cầu kiểm tra một tệp WAV. Bản ghi có dữ liệu và vị trí nguồn, cần thẩm định sư phạm.
 
 Piano roll · xem danh mục 13 thao tác trong DATA-COVERAGE. Tệp coach/coach_notes.json, coach/references.tsv và tools/coverage35.json. Tài liệu nguồn chỉ lưu định vị và metadata. Không thay quyền embedding.
+
+6951b34 · 12 bài Audacity đưa tổng số bài đủ trường lên 231, gồm 223 thuộc 11 mục tiêu. Vị trí từng bài ở DATA-COVERAGE.md. Không lưu nội dung gốc, không huấn luyện. Từ khóa về tiếng ồn đều dẫn tới [Noise Reduction](https://manual.audacityteam.org/man/noise_reduction.html). Chưa có hướng dẫn thao tác đã đối chiếu cho Cubase, REAPER, Logic Pro và nhiều DAW khác. Nhận diện được tên phần mềm chỉ giúp lọc hướng dẫn không tương thích.

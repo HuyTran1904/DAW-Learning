@@ -6859,7 +6859,11 @@
       "mẫu nhiễu",
       "giảm tiếng quạt",
       "mẫu tiếng ồn",
-      "giảm nhiễu nền"
+      "giảm nhiễu nền",
+      "giảm tiếng ồn",
+      "khử tiếng ồn nền",
+      "lọc tạp âm đều",
+      "khử nhiễu nền"
     ],
     "prerequisites": [
       "Khoảng nghỉ"

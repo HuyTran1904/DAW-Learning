@@ -183,3 +183,5 @@ naturalEval · Dev 150, held 127/150 và 138/150, MRR 0,8811, 146 nguồn tồn 
 perfEval · dev 150/150. Held Hit@1 127/150 FAIL, Hit@3 138/150 PASS và MRR@5 0,8811 FAIL. Nguồn đầu đúng 126, 20 nguồn khác, 4 thiếu. Đã kiểm tra 146 định danh, chưa chứng minh nội dung được nguồn hỗ trợ. Hội thoại 50/50. Phân loại ngoài phạm vi và hỏi rõ 30/30 mỗi nhóm, fresh 58/60. Chưa thẩm định người thật.
 
 audVerified · Dev 150/150. Held Hit@1 127/150 FAIL, Hit@3 138/150 PASS, MRR@5 0,8811 FAIL. Nguồn chính đúng 126, nguồn khác 20, thiếu 4. Không có ID lạ trong 146 câu có nguồn. Chưa kiểm định từng luận điểm theo nguồn. Hội thoại 50/50, hỏi rõ 30/30, ngoài phạm vi 30/30. Fresh 58/60 và 60/60. Điểm held chưa thay đổi sau khi thêm Audacity.
+
+Sau 6951b34 · platformEval. Bộ dev 150/150. Bộ held 127/150 Hit@1 (84,67%), 138/150 Hit@3 (92%), MRR@5 0,8811. Đúng nguồn ở đầu câu trả lời 126, nguồn khác 20 và thiếu 4. Kết quả không đổi sau lọc phần mềm. Phân loại ngoài phạm vi 30/30, hỏi lại 30/30, hội thoại 50/50 qua kiểm tra tự động. Fresh 58/60 Hit@1, 60/60 Hit@3 và MRR@5 0,9833. Các tệp validation, test, holdout và blind đều trả mã 0. Không mở câu hỏi hoặc nhãn của held để điều chỉnh.

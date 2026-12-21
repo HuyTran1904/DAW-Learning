@@ -59,3 +59,5 @@ Sau a2c7079 · Câu hỏi nhập nốt từng bị hiểu thành thu, trình duy
 Sửa nhầm sản xuất, đề xuất với xuất tệp, Em đầu câu với Mi thứ, giải thích với giải nghịch âm và trong âm giai với trọng âm. Giữ lại trường hợp để xuất WAV. Tách backing khỏi lead sheet và cách gộp một kênh khỏi routing.
 
 Sau 823e1f7 · coach/intent.py tách tỷ lệ nén 4:1 khỏi vị trí 4:01 khi có ngữ cảnh nén. coach/knowledge.py chặn hướng dẫn Audacity khi hỏi rõ về FL, Live hoặc Web Audio. audFull phát hiện bài thiếu trường evidence dù tools/coverage35.py vẫn tính. Dùng chung teaching_fields_present trong coach/review.py và báo thiếu dữ liệu phân loại thay vì KeyError. Kiểm thử ở tests/test_coverage35.py và tests/test_paraphrases35.py.
+
+Sau 6951b34 · hostRed tái hiện 12 lỗi trong 13 ca, gồm lấy hướng dẫn của phần mềm khác, lọt ứng viên vector và nhầm tiếng nền đều với tiếng click. switchRed phát hiện gọi lại bài trước khi đổi sang Cubase. sameRed phát hiện cách chặn ban đầu làm mất bài khi vẫn ở FL Studio hoặc Audacity. Tách việc kiểm tra nền tảng của câu gốc ra khỏi việc nhớ chủ đề. Thử lại bằng tests/test_platform35.py và frontend/e2e/workspace35.spec.ts.

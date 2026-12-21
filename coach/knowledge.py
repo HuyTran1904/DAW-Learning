@@ -144,6 +144,40 @@ def phrases(text: str) -> set[str]:
     return {" ".join(words[i:i+n]) for n in range(1,6) for i in range(len(words)-n+1)}
 
 
+_HOSTS = {
+    "FL Studio": {"fl", "fl studio", "fruity loops"},
+    "Ableton Live": {"ableton", "ableton live"},
+    "Audacity": {"audacity"},
+    "Web Audio": {"web audio", "web audio api", "webaudio", "javascript", "audiocontext"},
+    "Csound": {"csound"}, "SuperCollider": {"supercollider"},
+    "Python": {"scipy", "librosa", "numpy"},
+    "Logic Pro": {"logic pro"}, "Cubase": {"cubase"}, "REAPER": {"reaper"},
+    "Studio One": {"studio one"}, "Pro Tools": {"pro tools", "protools"},
+    "GarageBand": {"garageband", "garage band"}, "Adobe Audition": {"adobe audition"},
+    "Bitwig": {"bitwig"}, "BandLab": {"bandlab"}, "Cakewalk": {"cakewalk"},
+    "LMMS": {"lmms"}, "Ardour": {"ardour"}, "Nuendo": {"nuendo"},
+}
+_TOOLS = {"fl": "FL Studio", "live": "Ableton Live", "aud": "Audacity",
+          "web": "Web Audio", "cs": "Csound", "sc": "SuperCollider"}
+
+
+def platforms(words: set[str]) -> set[str]:
+    names = {name for name, aliases in _HOSTS.items() if not aliases.isdisjoint(words)}
+    # The FL sample Browser is not a Web Audio runtime.
+    if words & {"browser","trinh duyet"} and not (
+        words & {"browser extra search folders","thu muc sample","thu muc vao browser"}
+        or "FL Studio" in names
+    ):
+        names.add("Web Audio")
+    return names
+
+
+def matches_platform(names: set[str], sid: str, daw: str | None = None) -> bool:
+    """Keep transferable music concepts, restrict software-specific steps."""
+    target = _TOOLS.get(sid.partition("-")[0], daw)
+    return not names or target in (None, "DAW") or target in names
+
+
 @lru_cache(maxsize=128)
 def vocabulary(concepts: tuple[str,...]) -> dict[str,str]:
     return {k:"phrase"+hashlib.sha256(k.encode()).hexdigest()[:16] for k in concepts}
@@ -392,13 +426,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     if action & {"import","nhap","nap","keo vao","mo tep","mo file"} and not action & {"export","xuat","ghi ra","luu"}:
         export_notes=False
     # Platform names restrict tool-specific procedures, not general music lessons.
-    fl=bool(original & {"fl","fl studio","fruity loops"})
-    web=bool(original & {"web audio","web audio api","trinh duyet","webaudio","javascript","audiocontext"})
-    if "browser" in original and not original & {"browser extra search folders","thu muc sample","thu muc vao browser"}:
-        web=True
-    live=bool(original & {"ableton","ableton live"})
-    other=bool(original & {"audacity","scipy","librosa","numpy"})
-    def compatible(sid: str) -> bool:
+    hosts=platforms(original)
+    web="Web Audio" in hosts
+    def compatible(sid: str, daw: str | None = None) -> bool:
         if sid=="fl-cc-import" and not original & {"import","nhap","nap","realign events","edit events","mo file","mo tep"}:
             return False
         if sid=="fl-midi-export" and not export_notes:
@@ -407,24 +437,13 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             return False
         if sid=="fl-velocity" and non_drum:
             return False
-        if sid.startswith("aud-"):
-            return "audacity" in original or not (web or live or fl or other or original & {"csound","supercollider"})
-        if sid.startswith("cs-"):
-            return "csound" in original or not (fl or web or live or other or "supercollider" in original)
-        if sid.startswith("sc-"):
-            return "supercollider" in original or not (fl or web or live or other or "csound" in original)
-        if sid.startswith("fl-"):
-            return fl or not (web or live or other)
-        if sid.startswith("web-"):
-            return web or not (fl or live or other)
-        if sid.startswith("live-"):
-            return live or not (fl or web or other)
-        return True
+        return matches_platform(hosts,sid,daw)
     if intent.source:
         if not compatible(intent.source):
             return version,[]
         generation,rows=lookup((intent.source,),root)
-        return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows]
+        return generation,[dict(r,score=None,reason=["intent",intent.skill]) for r in rows
+                           if matches_platform(hosts,r["id"],r.get("daw"))]
     matches_by_section=matching_sections(query[:500])
     relations=facets(query)
     # "trong âm giai" means "in a scale". Folding also spells it "trọng âm" (accent).
@@ -484,7 +503,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             r=json.loads(raw)
             if not permitted(r):
                 continue
-            if not compatible(r["id"]) or (fl and not other and r.get("daw")=="Audacity"):
+            if not compatible(r["id"],r.get("daw")):
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts

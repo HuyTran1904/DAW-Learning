@@ -79,7 +79,9 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
-    result=answer(resolved,a,b,start,duration,root,client,followup(q) if resolved is not q else "")
+    turn = followup(q) if resolved is not q else ""
+    hosts = kb.platforms(kb.phrases(q.question)) if turn else set()
+    result=answer(resolved,a,b,start,duration,root,client,turn,hosts)
     if (resolved is not q and result.scope=="knowledge" and result.sources
             and followup(q)=="review" and result.practice):
         result.summary="Ôn ngày mai · "+result.summary
@@ -88,7 +90,8 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     return teach(result,q,resolved)
 
 
-def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path, client: LocalOllama|None=None, turn: str="") -> Advice:
+def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path,
+           client: LocalOllama|None=None, turn: str="", followup_hosts: set[str]|None=None) -> Advice:
     text=fold(q.question)
     intent=q.intent()
     if q.context=="ear":
@@ -145,7 +148,22 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             else:
                 from coach.hybrid import search
                 version,candidates=search(q.question,root,q.genre)
+        # Recall uses a stored topic or a normalized question. Keep the
+        # workstation constraint from the learner's actual words as well.
+        if followup_hosts and result.scope=="knowledge":
+            if any(not kb.matches_platform(followup_hosts,r["id"],r.get("daw")) for r in candidates):
+                candidates=[]
         if not candidates:
+            hosts = followup_hosts or kb.platforms(kb.phrases(q.question))
+            if len(hosts)==1 and result.scope=="knowledge":
+                host = next(iter(hosts))
+                return Advice(
+                    scope="missing",
+                    summary=f"Chưa tìm thấy hướng dẫn đã kiểm chứng cho thao tác này trong {host}.",
+                    next_action="Nêu tên công cụ và điều bạn muốn nghe khác đi, hoặc hỏi về nguyên lý chung.",
+                    verify=f"Khi thử trong {host}, hãy làm trên bản sao và chỉ đổi một thiết lập mỗi lần.",
+                    reflection="Bạn muốn thay đổi điều gì ở âm thanh sau khi chỉnh?",
+                    limitations=["Tên nút và cách thao tác có thể khác giữa các phần mềm."])
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
         if result.scope=="knowledge":
             if not (q.local and turn and q.previous.startswith("ref-duo-")):

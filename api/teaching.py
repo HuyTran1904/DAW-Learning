@@ -3,7 +3,7 @@ from math import isfinite
 import re
 
 from coach.intent import fold,parse
-from coach.knowledge import reference
+from coach.knowledge import reference, phrases, platforms
 from .lesson_plan import comparison_key
 from .mix_coach import Advice,Claim,Question
 
@@ -35,6 +35,10 @@ def followup(q: Question) -> str:
         return ""
     text=fold(q.question)
     if re.search(r"\d|\b(?:mono|lufs|peak|stereo|midi|vocal|file|ban [ab]|bass|kick|tempo)\b",text):
+        return ""
+    # An explicit application can qualify a follow-up, but a fresh request
+    # with a named application should still go through retrieval.
+    if not q.previous and platforms(phrases(q.question)):
         return ""
     if q.previous=="timing":
         if re.search(r"\b(?:quantize|quantise|luoi|rnb|r&b|swing|pocket)\b",text):
@@ -92,7 +96,9 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
             r.mode="Đo trên tệp"
     if r.scope=="missing":
         r.claims=[Claim(kind="unknown",text=r.summary,scope=r.scope,evidence=[])]
-        r.reflection="Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
+        if q.previous and platforms(phrases(q.question)):
+            r.topic=""
+        r.reflection=r.reflection or "Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
         return r
     if r.topic=="timing":
         if re.search("quanti[sz]e|luoi",text):

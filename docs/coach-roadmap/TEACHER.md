@@ -78,3 +78,7 @@ Thử hỏi “Từ Đô lên Mi là bao nhiêu cung?” hoặc “Em bấm D F#
 ## Đặt tỷ lệ nén trong Audacity
 
 Hỏi “Compressor của Audacity với ratio 4:1 đọc đồ thị thế nào?”. Thử với hai âm dài, đặt Knee width và Make-up gain bằng 0 dB. Chọn hai mức đều trên ngưỡng và cách nhau 8 dB. Dự đoán chênh lệch giữa hai mức đầu ra ổn định rồi kiểm tra trên đồ thị và ở giữa mỗi âm. Với tỷ lệ này, chênh lệch dự kiến là 2 dB khi đã ổn định. Sườn đầu nốt có thể khác. Xem [Audacity, mục Ratio](https://manual.audacityteam.org/man/compressor.html).
+
+## Khi đổi phần mềm
+
+Thử hỏi “Ghi nốt MIDI trong FL Studio”, tiếp theo “Giải thích đơn giản hơn trong FL Studio”, rồi đổi sang “Giải thích đơn giản hơn trong Cubase”. Nếu chưa có nguồn đúng công cụ, Coach báo giới hạn. Thử hỏi về điều cần nghe, chẳng hạn “Trong Cubase phân biệt nhịp 6/8 và 3/4 ra sao?”. Gõ sáu tiếng đều rồi thay đổi vị trí nhấn, đối chiếu [bài Meter](https://musictheory.pugetsound.edu/mt21c/meter.html). Đây là bài luyện nhịp chung, không chỉ vị trí nút trong Cubase.
