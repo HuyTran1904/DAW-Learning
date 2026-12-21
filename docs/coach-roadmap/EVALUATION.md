@@ -177,3 +177,5 @@ notesVerified · 56f1a2da3742. 55 câu phát triển dành cho người mới, b
 basicsEval · dev 150/150. Held 127/150 và 138/150, MRR 0,8811 FAIL. Nguồn đầu 126, 20 nguồn khác, 4 thiếu, 146 ID có trong kho. Hội thoại 50/50. Không tính 12 câu phát triển mới vào bộ nghiệm thu.
 
 midiEval · 1a29be19df25, 127/150 Hit@1, 138/150 Hit@3 và 0,8811 MRR. 146 ID hợp lệ, 126 kết quả đầu đúng, 4 câu thiếu nguồn. 50/50 hội thoại và 240/240 kiểm tra cũ. Chưa có người đánh giá.
+
+naturalEval · Dev 150, held 127/150 và 138/150, MRR 0,8811, 146 nguồn tồn tại. 50/50 hội thoại, fresh 58/60. Các biến thể thêm lời dẫn hoặc bỏ dấu chỉ cho biết tính ổn định của tập phát triển, không nâng điểm held.

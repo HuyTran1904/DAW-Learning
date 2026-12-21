@@ -13,7 +13,7 @@ from functools import lru_cache
 
 from . import grading_library as old
 from .music_terms import dictionary as music_dictionary, matching_sections, context_weight
-from .intent import fold
+from .intent import action_words, fold
 from .task_concepts import facets
 from .collect import ROOT, seeds, save
 
@@ -45,7 +45,7 @@ def terms(text: str) -> set[str]:
 
 def expand_music(text: str) -> str:
     """Expand relational language to musical terms before ranking. No source IDs."""
-    q=fold(text)
+    q=action_words(text)
     def has(pattern: str) -> bool:
         return re.search(r"\b(?:"+pattern+r")\b",q) is not None
     hints=[]
@@ -373,7 +373,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         return version,[]
     original=phrases(query[:500])
     # A port indicator appearing is not an export request. Mid is also a stereo component.
-    action=phrases(re.sub(r"\bxuat hien\b","hien ra",fold(query[:500])))
+    action=phrases(action_words(query[:500]))
     export_audio=bool(action & {"xuat","export","render","stems","stem","split mixer","tach kenh","tach tung","tach rieng","tach moi","tach cac kenh","tach mixer"})
     export_audio |= intent.source in {"fl-export","fl-render"}
     export_notes=bool(action & {"midi","mid"}) and bool(
@@ -416,7 +416,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     matches_by_section=matching_sections(query[:500])
     relations=facets(query)
     # "trong âm giai" means "in a scale". Folding also spells it "trọng âm" (accent).
-    if "trong am" in original and "trong âm" in query.casefold() and "trọng âm" not in query.casefold():
+    if "trong am" in original and ("trong âm" in query.casefold() or "trong am giai" in original) and "trọng âm" not in query.casefold():
         original.discard("trong am")
         relations.pop("Meter",None)
     if web:

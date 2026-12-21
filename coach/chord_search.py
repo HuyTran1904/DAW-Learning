@@ -20,6 +20,11 @@ class Symbol:
 def _read(text:str) -> list[Symbol]:
     result=[]
     for m in _SYMBOL.finditer(text):
+        # Vietnamese first-person pronoun before a verb, not E minor.
+        if m[0]=="Em" and re.match(r"\s+(?:muon|can|xin|hoi|dang|vua|moi|tap|bam|choi|chua|khong|thay|thich|hoc|la nguoi)\b",fold(text[m.end():])):
+            continue
+        if m[0]=="B" and text[:m.start()].endswith("R&"):
+            continue
         root=_NOTES[m[1]]+_ALTER[m[2]]
         result.append(Symbol(root%12,m[3] or "",bool(m[4])))
     return result
@@ -44,7 +49,7 @@ def note_names(text:str) -> tuple[str,...]:
     """Keep letters and accidentals, including enharmonic spellings."""
     text=text.replace("♯","#").replace("♭","b")
     spoken=[m for m in _SPOKEN.finditer(text)
-            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi)\b",text[m.end():]))]
+            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi|bao nhieu|may|mot)\b",text[m.end():]))]
     if len(spoken)>=2:
         return tuple(_SOLFEGE[fold(m[1])]+({"thang":"#","giang":"b"}.get(fold(m[2] or ""),m[3] or ""))
                      for m in spoken)
@@ -105,7 +110,8 @@ def chord_topics(text:str) -> set[str]:
                 for (a,x),(b,y) in zip(registers,registers[1:]))):
         return {"Octave Registers"}
     symbols=_read(text)
-    roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(text)]
+    roman_text=re.sub(r"\bvi du\b"," ",text, flags=re.I)
+    roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(roman_text)]
     if roman==["ii","v","i"]:
         result.add("Shorter Progressions from the Circle of Fifths")
     if roman==["i","v","vi","iv"]:

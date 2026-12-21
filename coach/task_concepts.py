@@ -10,7 +10,7 @@ import unicodedata
 
 from .music_terms import normalized
 from .chord_search import chord_topics
-from .intent import accented_non_drum
+from .intent import accented_non_drum, action_words
 
 _CHANGE="đổi hợp âm|thay hợp âm|chuyển hợp âm|hợp âm mới|hợp âm sau|hợp âm kế|đổi hòa âm|đổi hòa thanh|chuyển hòa âm|hợp âm trước"
 _CHORD="hợp âm|chord|hợp âm ba|bộ ba|triad"
@@ -138,7 +138,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Drop to silence":[("bỏ|cắt|ngắt|dừng|im|bớt hẳn|ngừng","đệm|nhạc nền|nhạc cụ|nhạc","hook|điệp khúc|câu đầu|đầu câu|một thoáng|chuyển đoạn"),("im|ngắt|im lặng|nghỉ|lặng","trước hook|trước chorus|trước điệp khúc|ngay trước giọng"),(_GAP,"nhạc đệm|bè đệm|khoảng nghỉ|cả nhạc|tiếng trống|mọi nhạc cụ|phần đệm|tất cả","trước|vào hook|điệp khúc|chorus|câu hát")],
     "Vocal rhythm and pitch":[("âm tiết|số chữ|ít chữ|nhiều chữ|mật độ lời","điệp khúc|hook|chorus","verse|phiên khúc|tương phản|lời"),("cao độ|nhịp điệu|tiết tấu|âm vực",_VOCAL,"điệp khúc|hook|chorus|verse|tương phản"),(_RHYTHM,_VOCAL,"tương phản|điệp khúc|khác|verse|chorus|hook|đối lập")],
     "What double tracking sounds like in popular music":[(_VOCAL,"nhân bản|nhân đôi track|thu chồng|hát thêm|bản sao|sao chép|copy|thu lại|hát lại|ghi lại|thu hai|hát hai|hai lần|hai take|thu thêm|chồng giọng")],
-    "Say Yes":[("bè phụ|bè nền|giọng đệm|hát bè|bè đệm|hòa giọng","lead|giọng|vocal|lời|chính|hát|giọng hát")],
+    "Say Yes":[("backing|backing vocals|bè nền","lead|giọng chính|lời chính"),("bè phụ|bè nền|giọng đệm|hát bè|bè đệm|hòa giọng","lead|giọng|vocal|lời|chính|hát|giọng hát")],
     "What advice would you give to people mixing R&B":[(_VOCAL,"vang|reverb|đuôi vang|hậu âm",_RNB)],
     "four possible voicings":[(_RNB,_VOICING,"hợp âm|chord|piano|đàn phím|hòa âm")],
     "How to write a bassline for trap":[("trap","bass|808|sub|bassline","đường|tạo|viết|nốt|tiết tấu|theo|giai điệu|chạy")],
@@ -149,8 +149,8 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Split mixer tracks":[("xuất|render|export|tách","từng|riêng|mỗi|tách|hàng loạt","insert|mixer|kênh mixer|stem|track|các kênh")],
     "Mixer Audio Routing":[("gửi|định tuyến|routing|route|send|dùng chung","insert|kênh|mixer|bus|track","reverb|vang|hiệu ứng|fx|chung|đường gửi|bus")],
     "Mixer Controls":[("mixer|insert","riêng|từng|độc lập|tách|một kênh|một insert","âm lượng|mức|to nhỏ|balance|fader|level|volume")],
-    "Mixer · Mono vs Stereo":[(_DAW_MONO,"fl|fl studio|mixer|insert","kiểm tra|gộp|separation|nghe|nút nào")],
-    "Start knob":[("rải dây|quạt dây|guitar|đàn guitar","nốt|các âm","lệch|lần lượt|trước sau|rải"),(_CHORD,"vào lần lượt|lệch nhau|lần lượt|không cùng lúc|không cùng thời điểm|quạt dây|vuốt dây|rải|quét dây|như guitar")],
+    "Mixer · Mono vs Stereo":[("mixer|fl studio|fl","một kênh|1 kênh|một loa","nghe|thu về|gộp|kiểm tra"),(_DAW_MONO,"fl|fl studio|mixer|insert","kiểm tra|gộp|separation|nghe|nút nào")],
+    "Start knob":[("piano roll|fl studio|fl","rải|quét|quạt","guitar|cao xuống thấp|thấp lên cao"),("rải dây|quạt dây|guitar|đàn guitar","nốt|các âm","lệch|lần lượt|trước sau|rải"),(_CHORD,"vào lần lượt|lệch nhau|lần lượt|không cùng lúc|không cùng thời điểm|quạt dây|vuốt dây|rải|quét dây|như guitar")],
     "MIDI Settings · Input":[("midi|cổng midi|đèn midi|keyboard","im|không ra tiếng|không vào|không thấy|không lên|không xuất hiện","phím|đàn|input|cổng"),(_INSTRUMENT,"không ra âm|cắm|kết nối|nhận tín hiệu|không nghe|không nhận|không có âm|không phát tiếng|im lặng|không phản hồi|không lên tiếng","phím|chuột|midi|fl studio|fl|usb")],
     "Note recording filter":[(_INSTRUMENT,"thu|record|ghi","bỏ qua|không lưu|không ghi|lọc|sự kiện|núm|không có nốt")],
     "Fruity Delay 3 · Tempo Sync":[("echo|delay|tiếng lặp|tiếng vọng|tiếng dội","tốc độ|nhịp|phách|tempo|bpm","theo|bám|khớp|đồng bộ|sync|ăn với|đúng")],
@@ -191,7 +191,9 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
     """Select the most specific non-overlapping combination of short phrases per topic."""
     # Keep literal Vietnamese words distinct from drum names and velocity.
     original=unicodedata.normalize("NFC",query[:500]).casefold()
-    words=normalized(re.sub(r"\blúc\b","thời điểm",original)).split()
+    task=normalized(re.sub(r"\blúc\b","thời điểm",original))
+    # "Giải thích" asks for an explanation, not resolution of a dissonance.
+    words=re.sub(r"\bgiai thich\b"," ",task).split()
     spans:dict[str,list[tuple[int,int]]]={}
     for start in range(len(words)):
         for end in range(start+1,min(start+6,len(words))+1):
@@ -220,6 +222,8 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
             if matches:
                 found[section]=max(matches,key=lambda v:(sum(len(x.split()) for x in v),v))
                 break
+    if "Split mixer tracks" in found and not re.search(r"\b(?:xuat|render|export|tach)\b",action_words(original)):
+        found.pop("Split mixer tracks")
     for topic in chord_topics(query[:500]):
         found[topic]=("chord notation",)
     if accented_non_drum(original):

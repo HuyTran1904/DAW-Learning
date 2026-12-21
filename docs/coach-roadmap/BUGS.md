@@ -55,3 +55,5 @@ Sau d39c9df · Tách yêu cầu lưu .mid, nhập .mid và nghe thành phần Mi
 Sửa trường hợp chữ cùng được xem là đơn vị cung trong câu hỏi đồng âm khác tên. Tách B4 sang C5 khỏi ký hiệu hợp âm và xử lý tên bậc, hóa biểu, chữ số La Mã. Xem coach/chord_search.py, coach/music_terms.py, coach/task_concepts.py, tests/teaching_basics35.tsv và tests/test_paraphrases35.py. Kho tại coach/coach_notes.json và coach/references.tsv, phân bổ tools/coverage35.json.
 
 Sau a2c7079 · Câu hỏi nhập nốt từng bị hiểu thành thu, trình duyệt mẫu trong FL bị giới hạn vào Web Audio, Event Editor bị chuyển sang hướng dẫn Automation Clip chung. Sửa ở coach/intent.py và coach/knowledge.py. Các bài mới ở coach/coach_notes.json, coach/references.tsv và tools/coverage35.json. Kiểm tra qua tests/teaching_import35.tsv, tests/test_paraphrases35.py.
+
+Sửa nhầm sản xuất, đề xuất với xuất tệp, Em đầu câu với Mi thứ, giải thích với giải nghịch âm và trong âm giai với trọng âm. Giữ lại trường hợp để xuất WAV. Tách backing khỏi lead sheet và cách gộp một kênh khỏi routing.

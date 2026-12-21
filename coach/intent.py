@@ -9,6 +9,17 @@ def fold(text: str) -> str:
     return unicodedata.normalize("NFD", text.lower().replace("đ","d")).encode("ascii","ignore").decode()
 
 
+def action_words(text: str) -> str:
+    """Fold actions without treating words like production or suggestion as export."""
+    source=unicodedata.normalize("NFC",text).casefold()
+    source=re.sub(r"\b(?:sản xuất|đề xuất)\b"," ",source)
+    # Preserve "để xuất WAV" (in order to export). Without diacritics,
+    # "de xuat" is only a suggestion when a request for guidance follows.
+    words=fold(source)
+    words=re.sub(r"\b(?:san xuat|de xuat(?=\s+(?:cach|cho|huong|phuong an)\b))\b"," ",words)
+    return re.sub(r"\bxuat (?:hien|phat|sac|xu)\b"," ",words)
+
+
 @dataclass(frozen=True)
 class Intent:
     original: str
@@ -46,8 +57,7 @@ def accented_non_drum(text: str) -> bool:
 
 def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
           beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
-    q=fold(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
-    q=re.sub(r"\bxuat hien\b","hien ra",q)
+    q=action_words(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
     def has(expr: str) -> bool:
         return bool(re.search(r"\b(?:"+expr+r")\b",q))
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:

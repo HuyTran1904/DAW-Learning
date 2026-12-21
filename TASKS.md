@@ -663,3 +663,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - b494a3d + diff · P2–P3 · Thêm 12 bài nhạc lý theo nguồn thật. 205/500. basicsFull 1367 qua, Edge 12/12 liên kết. Xem DATA-COVERAGE và EVALUATION. Tiếp theo · P2 · 6 định vị Image-Line đã xác minh ở importMidi/collection.json. Bổ sung nhập MIDI, CC, biên tập và điều khiển. P3 còn Hit@1, MRR và đánh giá độc lập.
 
 - a2c7079 + diff · P2–P3 · 6 mục Image-Line, 211/500 bài theo phân bổ. midiFull 1373 qua. Đã chạy ứng dụng và kiểm tra 12 liên kết trong midiReviewed. Tiếp theo · P3 · Bộ phát triển 502 câu với lời dẫn của người mới bị đổi bài 59 lần. Kiểm tra các cụm có chữ xuất, ký hiệu Em và âm giai. Chờ kết quả harmonyPC.
+
+- 719819d + diff · P3 · Sửa 61 lỗi trên 999 biến thể phát triển. naturalCheck 62 qua, harmonyPC 76 qua. naturalEval chưa đạt 2 chỉ số. Tiếp theo · P10 · Kiểm tra chi phí biên dịch biểu thức chính quy, tính lại hash và dựng nguồn trên mọi truy vấn. Đo lại trên 63 câu cố định. Baseline tìm kiếm p50 18,46 ms, p95 20,12 ms. API p50 22,59 ms, p95 26,26 ms.

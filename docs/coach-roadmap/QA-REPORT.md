@@ -107,3 +107,5 @@ contrastRed · 12/45 câu phát triển không khớp. contrastCheck còn một 
 basicsRed · 12 bài mới chưa có trong kho. basicsFull 1367 qua, 2 cảnh báo. basicsAudit validate, audit và legacy mã 0. Lần kiểm tra Edge basicsPreview tìm URL chưa có đoạn định vị nên hết thời gian. basicsReviewed so URL gốc rồi đối chiếu nguyên liên kết có định vị với API. 12/12 đạt, không có lỗi console hay yêu cầu ra ngoài. Đã xem ảnh mt-enharmonicnotes.png. Chưa xác minh trình độ người học.
 
 importRed lỗi bộ câu nhập MIDI. midiAudit validate, audit, legacy mã 0. midiFull 1373 qua, hai cảnh báo. midiReviewed 12/12 liên kết đúng trên Edge, đã xem ảnh fl-cc-import. Fresh Hit@1 còn 58/60, Hit@3 60/60. Không dùng fresh làm bộ phát triển.
+
+harmonyPC build và 76/76 Edge qua với hai worker. challengeRed biến đổi các câu phát triển, 2/497 câu mất dấu chọn sai và 59/502 câu có lời dẫn chọn sai. Không đặt câu nghiệm thu vào kiểm thử biến thể. naturalCheck 62 qua, gồm 999 biến thể. Các thay đổi trong coach/intent.py, coach/knowledge.py, coach/chord_search.py, coach/task_concepts.py và tests/test_natural_requests35.py.
