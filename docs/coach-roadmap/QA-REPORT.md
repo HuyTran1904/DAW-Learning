@@ -125,3 +125,5 @@ pulseRed 6 lỗi và 1 qua trước khi thêm ví dụ. pulseGreen 7 qua, đối
 rhythmFinal · pytest toàn bộ 1429 qua, 2 cảnh báo thư viện, 130,25 giây. 552 câu phát triển có thêm yêu cầu ví dụ trong ngữ cảnh bài khác. Chỉ dùng các biến thể này để kiểm tra hồi quy, không thay tập nghiệm thu đã đóng băng.
 
 Sau 0d5209c · fabFixed 1455 passed, cảnh báo Starlette và Altair. fabAudit validate, audit, legacy trả mã 0. fabPC build thành công, lần đầu 78/79 trên hai worker. fabPcFix 1/1 sau khi kiểm tra đầy đủ text fragment. fabEdge 32/32 đúng liên kết, fabOllama 6/6 đúng model và nguồn. Ảnh Edge 1366×768 trong hai thư mục tương ứng. Đã xem bài dither và Dynamic EQ. Không cài hoặc đo trực tiếp plugin. Chưa có thẩm định người thật.
+
+hearPC · 79/79, 2 worker, build qua. Có một LocalProtocolError h11 trên Windows lúc đóng kết nối, chưa xác định ca gây ra. Kiểm tra lại log lượt cuối. hearEdge · 40/40 câu hỏi qua Edge với đúng liên kết, ảnh fl-quant hiển thị hướng dẫn thực hành. hearVerified 58 qua sau sửa câu không dấu.

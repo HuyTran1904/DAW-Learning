@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -83,3 +83,20 @@ def test_do_not_use_audacity_steps_for_other_hosts(tmp_path: Path, host: str) ->
     for q in ("Cách dùng Noise Reduction", "Pre-delay của reverb", "Ratio 4:1"):
         hits=kb.search(q+" trong "+host,tmp_path)[1]
         assert not any(r.get("daw")=="Audacity" for r in hits)
+
+
+@pytest.mark.parametrize("question,unwanted_hint", [
+    ("Muốn nghe một nốt khi bấm phím", "latency buffer"),
+    ("Giữ khoảng cách giữa các nốt khi dùng Snap vào lưới", "quantize timing"),
+    ("Gom nhiều kênh về mono", "bus mixer routing"),
+    ("Trong FFT Blackman giảm rò rỉ phổ ra sao?", "hann window"),
+    ("Chọn tần số cắt để giảm âm trầm", "lowpass filter"),
+    ("Giữ nguyên hợp âm khi kéo sang ô sau và đánh lại", "dấu nối"),
+])
+def test_expansion_needs_the_listening_context(question: str, unwanted_hint: str) -> None:
+    assert unwanted_hint not in kb.expand_music(question)
+
+
+def test_unaccented_vocals_do_not_hide_a_separate_hat() -> None:
+    assert parse("Loi hat R&B co reverb").source != "fl-velocity"
+    assert parse("Velocity hi-hat duoi loi hat R&B").source == "fl-velocity"

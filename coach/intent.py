@@ -58,6 +58,11 @@ AMBIGUOUS="Chọn một mốc không âm hoặc một khoảng có đầu nhỏ 
 def accented_non_drum(text: str) -> bool:
     """A sung voice or a grain alone is not a hi-hat."""
     words=unicodedata.normalize("NFC",text).casefold()
+    # Restore the meaning of unaccented vocal phrases without consuming
+    # a separate drum reference elsewhere in the question.
+    other = re.sub(r"\b(?:loi|giong|cau|be) hat\b", " ", fold(words))
+    if other != fold(words) and not re.search(r"\b(?:hat|hi[ -]?hat)\b", other):
+        return True
     return bool(re.search(r"\b(?:hạt|hát)\b",words)
                 and not re.search(r"\b(?:hat|hi[ -]?hat|velocity|channel rack|graph editor|step sequencer)\b",words))
 

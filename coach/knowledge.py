@@ -141,6 +141,24 @@ def expand_music(text: str) -> str:
         hints.append("mixer controls fader")
     if has("buong phim|nha phim|tha phim") and has("ngan|keo dai|tat dan"):
         hints.append("release envelope")
+    if has("diep khuc|chorus|verse") and has("thua chu|day chu|it chu|nhieu chu|bot chu|nhieu am tiet|it am tiet"):
+        hints.append("vocal rhythm contrast")
+    if has("nhan phim|bam phim|go phim|danh phim") and has("tre|cham|mot luc sau|mai moi|ra tieng muon") and has("nghe|keu|phat tieng|ra tieng"):
+        hints.append("latency buffer")
+    if has("gom|gop|gui|don") and has("chung|cung mot|mot nhom") and has("nhieu duong|kenh|track|insert|cac be|nhac cu"):
+        hints.append("bus mixer routing")
+    if has("luoi|grid") and has("lai gan|gan vao|gan luoi|gan hon|bot lech|giu do lech|tay choi|mot phan|bot cung") and has("not|danh|choi|tay") and not has("snap|swing"):
+        hints.append("quantize timing start time")
+    if has("quat dan|quat day|quat hop am|rai day"):
+        hints.append("strum chord")
+    if has("tan so cat|cutoff") and has("bot tieng cao|cat bot am cao|giam am cao|bot treble|bo dai cao"):
+        hints.append("lowpass filter")
+    if has("fft|pho tan so") and has("hai dau|hai mep|ro ri pho|hai bien") and not has("hamming|blackman"):
+        hints.append("hann window")
+    if (has("qua vach|qua hai o|sang o sau|qua o nhip") and has("not|am|nhip")
+            and (has("khong danh lai|khong go lai")
+                 or (has("not") and has("keo|ngan|giu|noi") and not has("danh lai|go lai")))):
+        hints.append("dấu nối tied notes")
     return text+" "+" ".join(hints) if hints else text
 
 
