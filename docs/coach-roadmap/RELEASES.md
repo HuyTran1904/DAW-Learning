@@ -100,3 +100,7 @@ Thêm hướng dẫn chuẩn bị buổi thu, tìm tiếng nhạc lọt vào mic
 ### Mốc PC e88f4d0 · 21/12/2026
 
 105d9f4 cải thiện hiểu câu hỏi tiếng Việt. e6de7f4 thêm 21 bài Open Music Theory và cặp nhịp. 5bd0bf0 thêm nghe từng bè. 46228c3 thêm 7 bài Sound On Sound. e88f4d0 sửa tìm theo tên gọi và tách chỉ mục kiểm thử. Trạng thái kỹ thuật đã xác minh trên PC trong QA-REPORT, chưa phát hành. P2 còn 159 bài, P3 chưa đạt Hit@1 và MRR. P9 còn kiểm định độc lập. Tiếp tục theo NEXT.md trong docs/coach-roadmap.
+
+### Mười bài luyện tai và thử nhận diện X · từ 57921d5
+
+Nguồn và phân bổ ở `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py` và `tools/publishers35.json`. Tạo âm ở `coach/mix_examples.py`, chỉ cho gọi theo bài có mẫu tại `api/teaching.py`. Thêm `frontend/src/ListeningComparison.tsx`, tích hợp ở `CoachPlayer.tsx`, `MixCoach.tsx`, `mix.css`. Kiểm thử bằng `tests/test_aural_examples35.py`, `tests/test_paraphrases35.py`, `tests/teaching_aural35.tsv` và `frontend/e2e/aural35.spec.ts`. Không thay đổi SQLite và không dùng mẫu âm bên ngoài.

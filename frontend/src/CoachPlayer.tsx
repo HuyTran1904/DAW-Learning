@@ -38,11 +38,15 @@ export function CoachPlayer({
   range,
   stop,
   say,
+  blind = false,
+  onHeard,
 }: {
   clips: CoachClip[];
   range: number[];
   stop?: () => void;
   say: (s: string) => void;
+  blind?: boolean;
+  onHeard?: (index: number) => void;
 }) {
   const data = useMemo(() => clips.map(analyze), [clips]);
   const [index, select] = useState(0);
@@ -61,7 +65,7 @@ export function CoachPlayer({
     : -1;
   const target = Math.min(...data.filter((x) => x.rms > 0).map((x) => x.rms));
   const gain = (i: number) =>
-    match && data[i].rms > 0 ? target / data[i].rms : 1;
+    (blind || match) && data[i].rms > 0 ? target / data[i].rms : 1;
   useEffect(() => {
     function halt() {
       if (frame.current !== null) cancelAnimationFrame(frame.current);
@@ -104,8 +108,19 @@ export function CoachPlayer({
     audio.volume = gain(i);
     audio.currentTime = cursor >= length ? 0 : cursor;
     select(i);
+    let reported = false;
     audio.ontimeupdate = () => {
-      if (player.current === audio) seek(Math.min(length, audio.currentTime));
+      if (player.current !== audio) return;
+      seek(Math.min(length, audio.currentTime));
+      if (!onHeard || reported) return;
+      // A seek or a failed play must not count as listening.
+      let duration = 0;
+      for (let j = 0; j < audio.played.length; j++)
+        duration += audio.played.end(j) - audio.played.start(j);
+      if (duration >= .25) {
+        reported = true;
+        onHeard(i);
+      }
     };
     // A 16-step loop can move several steps between timeupdate events.
     // Sample the media clock so changing rate, seeking or looping stays in sync.
@@ -227,20 +242,22 @@ export function CoachPlayer({
           )}
         </div>
       )}
-      <svg
-        viewBox="0 0 360 60"
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={"Dạng sóng " + clips[index].name}
-      >
-        <path d="M0 30H360" stroke="#728599" strokeWidth=".35" />
-        <path d={data[index].shape} stroke="currentColor" strokeWidth=".78" />
-        <path
-          d={"M" + (position / length) * 360 + " 0v60"}
-          stroke="#ffd699"
-          strokeWidth="1.4"
-        />
-      </svg>
+      {!blind && (
+        <svg
+          viewBox="0 0 360 60"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={"Dạng sóng " + clips[index].name}
+        >
+          <path d="M0 30H360" stroke="#728599" strokeWidth=".35" />
+          <path d={data[index].shape} stroke="currentColor" strokeWidth=".78" />
+          <path
+            d={"M" + (position / length) * 360 + " 0v60"}
+            stroke="#ffd699"
+            strokeWidth="1.4"
+          />
+        </svg>
+      )}
       <input
         aria-label="Vị trí trong đoạn nghe"
         type="range"
@@ -280,26 +297,30 @@ export function CoachPlayer({
           />
           Lặp đoạn
         </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={match}
-            onChange={(e) => {
-              level(e.target.checked);
-              if (player.current)
-                player.current.volume =
-                  e.target.checked && data[index].rms
-                    ? target / data[index].rms
-                    : 1;
-            }}
-          />
-          Cân RMS khi nghe
-        </label>
-        <span>
-          {data[index].rms
-            ? "Hệ số nghe × " + gain(index).toFixed(3)
-            : "Im lặng · không bù mức"}
-        </span>
+        {!blind && (
+          <>
+            <label>
+              <input
+                type="checkbox"
+                checked={match}
+                onChange={(e) => {
+                  level(e.target.checked);
+                  if (player.current)
+                    player.current.volume =
+                      e.target.checked && data[index].rms
+                        ? target / data[index].rms
+                        : 1;
+                }}
+              />
+              Cân RMS khi nghe
+            </label>
+            <span>
+              {data[index].rms
+                ? "Hệ số nghe × " + gain(index).toFixed(3)
+                : "Im lặng · không bù mức"}
+            </span>
+          </>
+        )}
       </div>
     </div>
   );

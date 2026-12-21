@@ -1,0 +1,78 @@
+import { expect } from "@playwright/test";
+import { test } from "./server";
+
+test(
+  "PC Coach ear comparisons use the played sample, hide visual cues and reset on a new lesson",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("request", (req) => {
+      if (req.url().startsWith("http") && !req.url().startsWith(server.url + "/"))
+        errors.push("external");
+    });
+    // Observe actual media without replacing playback or forcing the secret.
+    await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      const heard: Array<[string, number]> = [];
+      Object.assign(window, { heard });
+      HTMLMediaElement.prototype.play = function () {
+        if (this.src.startsWith("data:audio/wav")) heard.push([this.src, this.volume]);
+        return play.call(this);
+      };
+    });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const ask = coach.getByLabel("Câu hỏi cho Coach");
+    const article = coach.locator("article");
+    const button = (name: string) => article.getByRole("button", { name, exact: true });
+    await ask.fill("Làm sao nghe ra nhiễu hồng khác nhiễu trắng?");
+    await ask.press("Enter");
+    await button("Nghe ví dụ A/B").click();
+    await expect(button("B · Nhiễu hồng")).toBeVisible();
+    await button("Thử nghe giấu đáp án").click();
+    await expect(button("Mẫu A")).toBeFocused();
+    const choice = article.locator(".listeningChoice");
+    const comparison = article.locator(".listeningComparison");
+    await expect(comparison.getByRole("img")).toHaveCount(0);
+    await expect(comparison).not.toContainText("Hệ số nghe");
+    await expect(comparison).not.toContainText("Nhiễu hồng");
+    await expect(button("X giống A")).toBeDisabled();
+    await article.getByLabel("Lặp đoạn", { exact: true }).check();
+    for (const [clip, left] of [["Mẫu A", "thêm B, X"], ["Mẫu B", "thêm X"], ["Âm X", "Đã phát đủ"]]) {
+      await button(clip).click();
+      await expect(choice).toContainText(left);
+    }
+    const correct = await page.evaluate(() => {
+      const { heard } = window as Window & { heard?: Array<[string, number]> };
+      if (heard?.length !== 3 || heard[0][0] === heard[1][0]) throw Error("Missing pair");
+      return heard.slice(0, 2).findIndex(([s, v]) => s === heard[2][0] && v === heard[2][1]);
+    });
+    expect([0, 1]).toContain(correct);
+    await button("Dừng nghe").click();
+    await expect(button("X giống A")).toBeEnabled();
+    await comparison.screenshot({ path: info.outputPath("blind.png") });
+    await button("X giống A").click();
+    await expect(choice).toContainText(correct === 0 ? "Đúng rồi. X là A" : "Thử nghe lại nhé. X là B");
+    await expect(button("X giống B")).toBeDisabled();
+    await comparison.screenshot({ path: info.outputPath("answer.png") });
+    await expect(button("Thử lượt khác")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Mẫu A")).toBeFocused();
+    await expect(button("X giống A")).toBeDisabled();
+    await expect(choice).toContainText("A, B, X");
+    await button("Về nghe có hướng dẫn").click();
+    await expect(button("B · Nhiễu hồng")).toBeVisible();
+    await expect(comparison.getByRole("img")).toHaveCount(1);
+    await button("Thử nghe giấu đáp án").click();
+    await button("Âm X").click();
+    await expect(coach).toContainText("Đang nghe Âm X");
+    await ask.fill("Đối âm 2:1 là gì?");
+    await ask.press("Enter");
+    await expect(button("A · Hai bè")).toBeVisible();
+    await expect(comparison).toHaveCount(0);
+    expect(errors).toEqual([]);
+  },
+);

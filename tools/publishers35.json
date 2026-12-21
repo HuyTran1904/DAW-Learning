@@ -73,7 +73,8 @@
   },
   "UNSW Sydney": {
     "hosts": [
-      "newt.phys.unsw.edu.au"
+      "newt.phys.unsw.edu.au",
+      "www.animations.physics.unsw.edu.au"
     ],
     "evidence": "https://www.unsw.edu.au/newsroom/news/2020/03/musical-physicist-seeks-new-knowledge",
     "scope": "Nghiên cứu âm học của Joe Wolfe tại UNSW."

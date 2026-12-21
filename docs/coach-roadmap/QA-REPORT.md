@@ -177,3 +177,7 @@ Thử nghiệm trước sửa `shelfTermsRed` thiếu trường terms. Sau sửa
 Kiểm tra HTTP riêng trên 8800. 349 chủ đề phân biệt, dữ liệu mặc định 91861 byte và mở rộng 118560 byte, cả hai có `Cache-Control: no-store`. Các danh sách tên thay thế khớp dữ liệu theo mục nguồn. Lỗi đóng socket ở lần chạy toàn bộ được ghi ở BUGS, chưa đánh dấu đã sửa.
 
 Hồi quy cuối trên Windows · `termsFinalFull` qua 1573 kiểm thử Python trong 338,65 s, hai cảnh báo API cũ của Starlette và Altair. `termsFinalUI` lint và 27/27 unit qua. `termsFinalPC` build và 86/86 ca Edge qua trên hai worker trong 5,2 phút. Một traceback 10054 trong lúc đóng kết nối, chưa tái hiện trên 15 lượt `termsTransport` và hai phép thử socket cục bộ. Kết quả chưa xác nhận mọi cấu hình phần cứng và phiên bản DAW.
+
+### Luyện tai · 406229a10cca
+
+`auralFull` 1591 qua, 2 cảnh báo thư viện, 211,54 s. `auralFinalUI` lint và 27 unit qua. `auralFinalPC` build và 87/87 Edge trên hai worker trong 3,4 phút, không thấy lại ngoại lệ đóng socket. Kiểm tra ở 1280×720, xem ảnh blind.png và answer.png, đổi mẫu, thử tiếp bằng bàn phím và xóa lượt khi chuyển bài. `auralNav` và `auralHttp` kiểm tra 359/359 chọn đúng nguồn. Trung vị API 14,1 ms, P95 28,3 ms trên máy trong lần đo này. `auralEdge` xác nhận hỏi ngoại tuyến và Ollama, phát ví dụ với size bằng 0. Phép thử mẫu âm kiểm tra tần số giữa đoạn quét, tỉ lệ năng lượng hai quãng tám, thành phần lẻ, biên độ theo thời gian, khoảng vọng, đảo mẫu và đổi tốc độ. Chưa có người nghe độc lập xác nhận mức độ khó.

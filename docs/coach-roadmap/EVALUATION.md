@@ -221,3 +221,7 @@ Các lệnh kiểm tra hội thoại, phạm vi, fresh, validation, test, holdou
 ### Bảy bài thu giọng · a7169c6844ae
 
 `singRed` chưa có bài phù hợp. Sau khi thêm bài, 2 câu bị chuyển sai sang bài bè hát. Điều chỉnh phân biệt thao tác cắt nhỏ câu và cân bằng đường tai nghe với vấn đề giọng chìm trong bản phối. Bộ mở có 14 câu gốc, 14 bản bỏ dấu, 14 bản thêm ngữ cảnh người mới và 6 ca phân biệt. `singEval` giữ kết quả dev 150/150 và held 127/150, 138/150, MRR 0,8811. 126 nguồn đầu đúng, 19 khác, 5 thiếu, không ID lạ. Kiểm tra hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Cổng chất lượng truy xuất vẫn FAIL, chưa chấm sư phạm độc lập.
+
+### Luyện tai · 406229a10cca
+
+20 câu phát triển ở dạng gốc, bỏ dấu và thêm lời dẫn đều xác định đúng bài và nguồn. Các phép thử `auralEval` đạt 150/150 dev. Tập held giữ 127/150 đúng đầu, 138/150 trong ba, MRR@5 0,8811. Nguồn đầu 126 đúng, 19 khác, 5 thiếu, không có ID lạ. Cổng P3 vẫn FAIL. Hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Không kiểm tra dữ liệu từng câu của tập độc lập. Đánh giá sư phạm vẫn mở.

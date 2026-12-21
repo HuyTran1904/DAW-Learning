@@ -163,3 +163,13 @@ Khi khó nghe mình trong tai lúc thu, hỏi `Khi thu vocal nhỏ trong tai ngh
 ### Tìm nhanh bài theo tên thường gọi
 
 Trong **Tìm bài học**, gõ `lien ba gia` hoặc `3+3+2`. Gõ `doi am 2:1` để mở bài nốt lướt, `vocal punch in` để tìm cách thu lại một câu. Dòng trên tên bài cho biết cụm từ nào khớp khi bạn dùng tên gọi khác. Một số bài cũ chưa có tên thay thế. Khi chưa thấy bài, bỏ bộ lọc nhóm hoặc dùng vài từ từ câu hỏi mẫu. Tìm theo tiêu đề và thuật ngữ là cách chọn bài trực tiếp. Để hỏi câu dài, dùng ô **Câu hỏi cho Coach**.
+
+### Thử nhận diện âm X
+
+Trong Studio, chọn **Tìm bài học** → **Luyện tai**, thử tìm `nhiễu hồng`. Hạ âm lượng phát trước khi bắt đầu. Bấm **Nghe ví dụ A/B**, nghe hai mẫu có tên rồi chọn **Thử nghe giấu đáp án**. Các âm phát tại máy và không cần gửi bản thu. Có mười cặp mới và sáu cặp về xử lý âm đã có.
+
+1. Phát A, B và X. X là bản sao của một trong hai mẫu. Có thể đổi mẫu giữa chừng để giữ nguyên vị trí. Bật lặp nếu cần. Lượt thử ẩn tên, dạng sóng và hệ số bù âm. Cân RMS giảm chênh lệch mức trung bình, cảm giác to nhỏ vẫn có thể khác.
+2. Chọn **X giống A** hoặc **X giống B**. Chỉ có thể trả lời khi đã phát ít nhất 0,25 giây của từng mẫu. Chỉ bấm tua không tính. Đọc lại tên âm và gợi ý nghe, rồi thử lại với thứ tự nghe khác.
+3. Bấm **Thử lượt khác** để chọn lại X ngẫu nhiên. Có thể nhận lại cùng mẫu. Nhấn Esc để dừng. **Về nghe có hướng dẫn** hiện lại dạng sóng. Lượt thử này không được dùng để cộng điểm hay suy ra thành thạo.
+
+Với bài tốc độ, để trình phát ở 1×. Với bài nhịp phồng, so mẫu có độ lệch 2 Hz và 5 Hz. Đếm trong một giây và nghe lại khi đã biết đáp án. Tên hiệu ứng chỉ nêu nguyên lý của phép thử, không chứng nhận cấu hình loa, tai nghe hay khả năng nghe của bạn.

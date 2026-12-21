@@ -381,3 +381,33 @@ Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng v�
 - [Recording Vocals on a Computer](https://www.soundonsound.com/techniques/recording-vocals-computer) · Paul White · Giữ cảm giác liền mạch khi thu lại một câu.
 - [Capturing A Good Vocal Performance](https://www.soundonsound.com/techniques/capturing-good-vocal-performance) · Hugh Robjohns · Đặt lời bài hát để không phải quay đầu khỏi mic.
 - [Q. How can I improve my vocal recordings?](https://www.soundonsound.com/sound-advice/q-how-can-improve-my-vocal-recordings) · Nhiều tác giả (Various) · Điều chỉnh tương quan giọng và nhạc khi hát.
+
+## Luyện tai · 406229a10cca
+
+361 bản ghi, 359 bài với 335 URL và 359 vị trí. 351/500 bài đúng phân bổ (70,2% số bài), tám bài kỹ thuật bổ trợ, hai bản ghi ngoài thẻ học. Giữ 17 nhóm xuất bản chính và 59 bài được nhúng. Luyện tai đạt số lượng yêu cầu, còn phải kiểm tra chất lượng dạy bằng người thật.
+
+| Chủ đề | Có | Mục tiêu | Thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 63 | 80 | 17 |
+| Nhạc lý và hòa âm | 51 | 70 | 19 |
+| Nhịp, groove và pocket | 37 | 60 | 23 |
+| Giai điệu và sáng tác | 22 | 45 | 23 |
+| Bố cục | 28 | 40 | 12 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 24 | 35 | 11 |
+| Luyện tai | 20 | 20 | 0 |
+| Sản xuất theo thể loại | 16 | 35 | 19 |
+| Tổng | 351 | 500 | 149 |
+
+- [Chirp](https://manual.audacityteam.org/man/chirp.html) · Interpolation · So hai cách quét cùng một quãng cao độ.
+- [Noise](https://manual.audacityteam.org/man/noise.html) · Pink noise · Phân biệt nhiễu trắng và nhiễu hồng khi nghe cùng mức.
+- [Tone](https://manual.audacityteam.org/man/tone.html) · Waveform · Nghe màu âm thay đổi trong khi nốt gốc giữ nguyên.
+- [Tremolo](https://manual.audacityteam.org/man/tremolo.html) · Frequency (Hz) · Đếm tốc độ rung của mức âm trên một nốt dài.
+- [Reverse](https://manual.audacityteam.org/man/reverse.html) · end of the audio · Tìm điểm rơi của một tiếng gõ đảo chiều.
+- [Echo](https://manual.audacityteam.org/man/echo.html) · Delay time (seconds) · Gõ lại khoảng cách giữa các tiếng vọng.
+- [Wahwah](https://manual.audacityteam.org/man/wahwah.html) · moving band-pass filter · Theo dõi vùng sáng chạy qua các họa âm.
+- [Distortion](https://manual.audacityteam.org/man/distortion.html) · Hard Clipping · Nhận ra tiếng gắt do xén đỉnh khi đã cân mức.
+- [Change Speed and Pitch](https://manual.audacityteam.org/man/change_speed.html) · Speed Multiplier · Nghe nốt cao lên khi cả đoạn chạy nhanh hơn.
+- [Beats · Physclips](https://www.animations.physics.unsw.edu.au/jw/beats.htm) · beat frequency · Đếm nhịp phồng khi hai nốt lệch rất ít.

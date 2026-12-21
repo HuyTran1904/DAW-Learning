@@ -578,3 +578,45 @@ main .studioTitle + p {
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+
+.listeningComparison {
+  margin-block: 10px;
+}
+.listeningComparison strong {
+  display: block;
+  font-size: 16px;
+  padding: 0;
+  margin: 0;
+}
+.listeningComparison > .tools {
+  justify-content: space-between;
+}
+.listeningComparison .coachPlayer .tools small {
+  margin: 0 auto 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.listeningComparison .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.listeningChoice {
+  padding: 12px 14px;
+  border: 1px solid #425874;
+  border-radius: 12px;
+  margin-top: 8px;
+  background: #17283c;
+}
+.listeningChoice [role="status"] {
+  color: #c8d9ee;
+  margin-top: 10px;
+}
+.listeningChoice [role="status"] strong {
+  color: #8de4da;
+}
+.listeningChoice button[aria-pressed="true"] {
+  outline: 2px solid #c4a7ff;
+  opacity: 1;
+}

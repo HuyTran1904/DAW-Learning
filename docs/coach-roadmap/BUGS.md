@@ -117,3 +117,7 @@ Cụm “cắt nhỏ” trong câu hỏi về comping từng làm Coach chọn b
 ### PC · kiểm tra lại lỗi đóng kết nối
 
 Trong `termsFinalPC/edge.log` có một ngoại lệ `WinError 10054` tại `_ProactorBasePipeTransport._call_connection_lost` khi Python 3.11 trên Windows gọi shutdown. Dòng log nằm cạnh các ca ngày học, hội thoại và kéo thả, chưa xác định ca gây lỗi vì chạy hai worker. `termsTransport` lặp ba nhóm đó ba lần (15/15) không thấy lại ngoại lệ. `socketProbe` và `socketKeep` thử 32 GET trên máy chủ E2E riêng gồm đọc bình thường và đóng sớm, tất cả có trạng thái HTTP 200, không tái hiện. Giữ trạng thái theo dõi, không tắt ghi log. Nếu lặp lại, cần đánh dấu từng tiến trình máy chủ và thời điểm ngắt theo worker trước khi sửa vòng đời kết nối.
+
+### Thử nhận diện X
+
+`auralRed` trước khi thêm bài không khớp nguồn, `auralAudioRed` lỗi 7 ca đo trước khi dựng tín hiệu. `auralGreen` qua 28 phép thử. Lượt đầu `auralFocus` dùng chuỗi “B, X” khớp cả trạng thái chưa phát mẫu nào. Đã kiểm tra trạng thái sau khi A phát thực sự rồi mới đổi sang B, so chính nội dung WAV và hệ số phát của X. `auralRepeat` đạt ba lần trên hai worker. Đã sửa khoảng trống ở tiêu đề và phản hồi sau khi xem ảnh, trả tiêu điểm về nút nghe khi sang lượt.

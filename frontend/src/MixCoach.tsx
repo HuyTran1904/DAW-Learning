@@ -1,6 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
+import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
@@ -693,10 +694,16 @@ export function MixCoach({
               {" · "}{answer.demo_seconds} giây mỗi lượt
             </b>
           )}
-          {answer.mix_prompt && answer.demo_seconds && (
-            <p className="beatPrompt">{answer.mix_prompt}</p>
-          )}
-          {!!answer.clips?.length && (
+          {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
+            <ListeningComparison
+              key={answer.topic}
+              prompt={answer.mix_prompt}
+              clips={answer.clips}
+              range={[0, answer.demo_seconds]}
+              stop={stop}
+              say={say}
+            />
+          ) : !!answer.clips?.length && (
             <CoachPlayer
               clips={answer.clips}
               range={

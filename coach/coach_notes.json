@@ -14599,5 +14599,620 @@
       "exception": "Cần xác nhận đường tai nghe tách khỏi đường ghi. Khác biệt giữa hai lượt chưa chứng minh nguyên nhân."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "aud-chirp",
+    "url": "https://manual.audacityteam.org/man/chirp.html",
+    "locator": "Interpolation",
+    "title": "Chirp",
+    "publisher": "Audacity",
+    "topics": "chirp âm quét quét tần số sweep tuyến tính sweep logarithmic quét logarit Chirp · Interpolation",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:12:53.687486+00:00",
+    "checksum": "13befa7d07e2103cca1dcc6e590d4c3394fbd8ca6b5df87b176a39852a5fbccc",
+    "section": "Chirp · Interpolation",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Trong Audacity, dùng Generate > Chirp. Chọn sóng sin từ 200 tới 800 Hz trong ba giây, giữ biên độ đầu và cuối thấp như nhau. Tạo hai lượt với hai kiểu nội suy.",
+    "revision": "5b7cecde0584ec336c1e72331c8614e51ca0603afef3e183437a7693a1185682",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/chirp.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "chirp",
+      "âm quét",
+      "quét tần số",
+      "sweep tuyến tính",
+      "sweep logarithmic",
+      "quét logarit"
+    ],
+    "prerequisites": [
+      "Biết nghe nốt đi lên"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "So hai cách quét cùng một quãng cao độ",
+    "beginner": "Một tiếng còi đi từ trầm lên cao có thể leo nhanh ở đầu hoặc đi đều theo từng quãng tám. Cả hai vẫn tới cùng một nốt cuối.",
+    "technical": "Quét tuyến tính cộng số Hz bằng nhau sau mỗi khoảng thời gian. Quét theo logarit nhân tần số với cùng một tỉ lệ. Từ 200 lên 800 Hz, hai giá trị giữa lượt là 500 và 400 Hz.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chirp tuyến tính và quét logarit nghe khác nhau chỗ nào?",
+      "condition": "Tạo thêm một nốt mốc 400 Hz. Nghe nó trước mỗi lượt quét và đánh dấu lúc âm quét đi qua cao độ này.",
+      "check": "Nghe đoạn đầu rồi đo lại bằng phổ tại 1,5 giây. Đường logarit qua 400 Hz gần giữa lượt, đường tuyến tính đã vượt qua trước đó.",
+      "pitfall": "Chỉ nghe nốt đầu và cuối rồi cho rằng hai đường đi giống nhau.",
+      "exception": "Cửa sổ đo trải trên nhiều thời điểm nên số đọc có thể lệch. Không dùng âm quét này để kết luận về thính lực."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-noise-colour",
+    "url": "https://manual.audacityteam.org/man/noise.html",
+    "locator": "Pink noise",
+    "title": "Noise",
+    "publisher": "Audacity",
+    "topics": "nhiễu trắng nhiễu hồng ồn hồng ồn trắng pink noise white noise Noise · Pink noise",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:12:56.521889+00:00",
+    "checksum": "5622ace7a505532847cdc8f706bba51c8526b1226f1eb100127ad1843e8ef0e5",
+    "section": "Noise · Pink noise",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Dùng Generate > Noise trong Audacity. Tạo riêng White và Pink ngắn ở mức thấp. Giảm mức mẫu lớn hơn để thử so ở độ lớn gần nhau rồi mới bật lặp.",
+    "revision": "1c1b0e6d3de2a6f477e07988504f637ec34b2c9fc230f1f51befaf8031de5b03",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/noise.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "nhiễu trắng",
+      "nhiễu hồng",
+      "ồn hồng",
+      "ồn trắng",
+      "pink noise",
+      "white noise"
+    ],
+    "prerequisites": [
+      "Biết so hai đoạn không lời"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Phân biệt nhiễu trắng và nhiễu hồng khi nghe cùng mức",
+    "beginner": "Cùng là tiếng xì nhưng một mẫu có thể nghe sáng hơn. Hãy chú ý phần cao khi đổi qua lại thay vì chọn mẫu có vẻ lớn hơn.",
+    "technical": "Nhiễu trắng lý tưởng có mật độ công suất đều theo Hz. Nhiễu hồng lý tưởng có công suất xấp xỉ đều theo quãng tám. Khi cộng nhiều khoảng Hz ở vùng cao, kết quả của hai loại khác nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao nghe ra nhiễu hồng khác nhiễu trắng?",
+      "condition": "Nghe mỗi đoạn ba giây. Ghi mẫu có tiếng xì cao nổi hơn rồi đổi thứ tự nghe. Đối chiếu bằng phổ trung bình trên nhiều đoạn.",
+      "check": "So năng lượng của dải 500–1000 Hz với 1000–2000 Hz. Với nhiễu hồng, hai dải rộng một quãng tám này thường gần nhau hơn.",
+      "pitfall": "Chỉ so chiều cao một vạch phổ ngẫu nhiên.",
+      "exception": "Từng đoạn ngắn dao động khác nhau. Cân RMS không đảm bảo cảm nhận lớn bằng nhau trên mọi loa."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-tone-colour",
+    "url": "https://manual.audacityteam.org/man/tone.html",
+    "locator": "Waveform",
+    "title": "Tone",
+    "publisher": "Audacity",
+    "topics": "sóng sin và sóng vuông sóng vuông và sóng sin sine và square sin với vuông sóng sin tròn sóng vuông cùng nốt âm vuông và âm sin Tone · Waveform",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:12:58.454987+00:00",
+    "checksum": "cd2f9eaef7881c3020b7b526b1502f2916d9cacd191657d0906455331644be8b",
+    "section": "Tone · Waveform",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Mở Generate > Tone trong Audacity. Dùng Sine rồi Square ở cùng 220 Hz, biên độ nhỏ và thời lượng bằng nhau. Hạ mức nghe nếu cần.",
+    "revision": "09846bf8d066112814dc518fc11784c5f25eb637aaec7d375afb5951932bb2a1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/tone.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "sóng sin và sóng vuông",
+      "sóng vuông và sóng sin",
+      "sine và square",
+      "sin với vuông",
+      "sóng sin tròn",
+      "sóng vuông cùng nốt",
+      "âm vuông và âm sin"
+    ],
+    "prerequisites": [
+      "Biết chọn một tần số phát thử"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Nghe màu âm thay đổi trong khi nốt gốc giữ nguyên",
+    "beginner": "Cùng hát theo một nốt được dù hai tiếng đàn nghe khác hẳn. Sóng vuông có thêm những thành phần cao khiến tiếng sắc hơn sóng sin.",
+    "technical": "Sóng vuông đối xứng lý tưởng có các họa âm bậc lẻ. Ví dụ giới hạn băng tần ở đây chỉ cộng một số bậc lẻ vào nốt 220 Hz, không tạo cạnh vuông tuyệt đối.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao sóng sin và sóng vuông cùng nốt lại khác màu?",
+      "condition": "Ngân theo nốt gốc trên từng bản. Thử hát một nốt cố định trong khi đổi dạng sóng và kiểm tra xem có phải chuyển giọng không.",
+      "check": "So hai phổ ở 220 Hz và 660 Hz. Tìm thành phần bậc ba trên mẫu vuông rồi quay lại mẫu sin để kiểm tra.",
+      "pitfall": "Nhầm tiếng sáng hơn với nốt cao hơn.",
+      "exception": "Màu mẫu vuông phụ thuộc cách giới hạn băng tần. Loa bị méo có thể làm mẫu sin xuất hiện thêm họa âm."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-tremolo",
+    "url": "https://manual.audacityteam.org/man/tremolo.html",
+    "locator": "Frequency (Hz)",
+    "title": "Tremolo",
+    "publisher": "Audacity",
+    "topics": "tremolo rung âm lượng nhấp nhô âm lượng rung mức âm âm lượng lên xuống đều Tremolo · Frequency (Hz)",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:00.419610+00:00",
+    "checksum": "db47cf4998277cf37b9074c64115457dedde99841b383f086f28245e6b3f21ea",
+    "section": "Tremolo · Frequency (Hz)",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Nhân đôi một nốt ngân trong Audacity. Áp Tremolo với cùng dạng sóng và độ sâu, lần đầu chọn 2 Hz rồi thử 5 Hz trên bản còn lại.",
+    "revision": "57b87a7775b4bcb34f0369c3ccfd6eb3be6a94913febe8af2f54c88e57f6c19c",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/tremolo.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "tremolo",
+      "rung âm lượng",
+      "nhấp nhô âm lượng",
+      "rung mức âm",
+      "âm lượng lên xuống đều"
+    ],
+    "prerequisites": [
+      "Biết giữ một nốt đều"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Đếm tốc độ rung của mức âm trên một nốt dài",
+    "beginner": "Tremolo làm tiếng to nhỏ theo chu kỳ. Thử hát một nốt không đổi trong khi tay gõ theo các lần âm nhô lên.",
+    "technical": "Tần số điều chế tính bằng số chu kỳ mỗi giây. Với độ sâu giữ nguyên, đổi từ 2 lên 5 Hz làm các đỉnh âm lượng gần nhau hơn mà không đổi tần số sóng mang.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tremolo làm âm lượng rung nhanh hay làm đổi nốt?",
+      "condition": "Đếm số lần tiếng phồng lên trong một giây ở giữa đoạn. Nghe lại ở tốc độ gốc và hát theo một cao độ cố định.",
+      "check": "Đối chiếu số đỉnh trên đường bao âm lượng trong cùng một giây. Bản 5 Hz có năm chu kỳ, bản 2 Hz chỉ có hai.",
+      "pitfall": "Đếm cả lần to lên lẫn lần nhỏ xuống như hai chu kỳ.",
+      "exception": "Nhạc cụ thật có thể vừa rung cao độ vừa rung âm lượng. Bài này tách riêng mức âm."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-reverse",
+    "url": "https://manual.audacityteam.org/man/reverse.html",
+    "locator": "end of the audio",
+    "title": "Reverse",
+    "publisher": "Audacity",
+    "topics": "reverse audio đảo ngược âm thanh đảo chiều âm thanh tiếng phát ngược tiếng trống ngược phát ngược tiếng đảo ngược tiếng Reverse · end of the audio",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:02.221572+00:00",
+    "checksum": "aa342fd7e232c0a7c3b2986e872edc2e852f3ea275157130e4c2cf0a6da9c7d6",
+    "section": "Reverse · end of the audio",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Trên bản sao của một tiếng gõ tự tạo, chọn từ trước điểm bật tới hết đuôi rồi dùng Reverse trong Audacity. Giữ nguyên một bản thuận để so.",
+    "revision": "af584022e9c0cc1fb8f887e2dce3ea3cdcd47a6c5a8881b7f5060b09e5ed5031",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/reverse.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "reverse audio",
+      "đảo ngược âm thanh",
+      "đảo chiều âm thanh",
+      "tiếng phát ngược",
+      "tiếng trống ngược",
+      "phát ngược tiếng",
+      "đảo ngược tiếng"
+    ],
+    "prerequisites": [
+      "Nhận ra đầu và đuôi một tiếng gõ"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Tìm điểm rơi của một tiếng gõ đảo chiều",
+    "beginner": "Khi phát ngược, phần đuôi nhỏ dần trở thành một đường dâng lên. Điểm bật rõ nhất xuất hiện gần cuối thay vì ở đầu.",
+    "technical": "Đảo thứ tự mẫu trong một vùng đổi hướng thời gian của đường bao. Biên độ phổ của toàn vùng không đổi khi chỉ đảo thứ tự mẫu thực.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao tiếng trống ngược nghe như hút vào phách?",
+      "condition": "Giữ hai đoạn dài bằng nhau. Đặt điểm bật mạnh của bản ngược vào phách một, rồi thử thay bằng việc đặt mép trái đoạn đúng phách một.",
+      "check": "Nghe cùng nhịp đếm và đánh dấu chỗ bật mạnh. Kiểm tra trên dạng sóng xem đỉnh gần mép nào ở từng bản.",
+      "pitfall": "Căn đầu tệp thay cho chỗ muốn người nghe cảm thấy điểm rơi.",
+      "exception": "Đảo cả câu nhiều nốt sẽ đảo luôn trật tự các nốt. Ví dụ chỉ có một tiếng gõ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-echo-gap",
+    "url": "https://manual.audacityteam.org/man/echo.html",
+    "locator": "Delay time (seconds)",
+    "title": "Echo",
+    "publisher": "Audacity",
+    "topics": "echo trong audacity echo của audacity tiếng vọng lặp khoảng cách tiếng vọng độ trễ tiếng vọng khoảng lặp echo nhịp lặp echo Echo · Delay time (seconds)",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:04.156373+00:00",
+    "checksum": "ff9570aadad5f11f65adf0db82a03173b4f853d43e5ce0919de458b4d45d1895",
+    "section": "Echo · Delay time (seconds)",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Tạo một tiếng gõ ngắn kèm ba giây im lặng sau nó. Chọn cả phần im lặng rồi dùng Echo trong Audacity với hệ số suy giảm 0,6. So hai thời gian trễ 0,25 và 0,5 giây.",
+    "revision": "f2897b58575dfe986cbc0d7383f5f3ace24f6807198b71dd2d0fb859b6255cd4",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/echo.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "echo trong audacity",
+      "echo của audacity",
+      "tiếng vọng lặp",
+      "khoảng cách tiếng vọng",
+      "độ trễ tiếng vọng",
+      "khoảng lặp echo",
+      "nhịp lặp echo"
+    ],
+    "prerequisites": [
+      "Biết đếm đều trên một đoạn ngắn"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Gõ lại khoảng cách giữa các tiếng vọng",
+    "beginner": "Một tiếng gõ có thể kéo theo nhiều bản sao nhỏ dần. Khoảng cách giữa hai tiếng gõ liền nhau cho biết nhịp lặp.",
+    "technical": "Trong Echo, thời gian trễ đặt khoảng cách giữa các lần lặp. Hệ số suy giảm đặt tỉ lệ biên độ còn lại sau mỗi lần lặp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao nghe khoảng lặp echo khi đuôi nhỏ dần?",
+      "condition": "Nghe tiếng gõ chính và hai tiếng sau. Gõ ngón tay theo từng lần lặp. Tăng gấp đôi thời gian trễ nhưng giữ nguyên hệ số suy giảm.",
+      "check": "Đặt hai mốc ở tiếng gõ chính và tiếng lặp đầu. Khoảng cách giữa hai mốc tăng gấp đôi. Đổi thứ tự nghe để kiểm tra lại.",
+      "pitfall": "Kết thúc vùng xử lý ngay sau tiếng gõ khiến hiệu ứng không còn chỗ lặp.",
+      "exception": "Số tiếng nghe rõ còn phụ thuộc mức nền và độ dài vùng được chọn. Không dùng số tiếng còn nghe được để suy ra thời gian trễ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-wah",
+    "url": "https://manual.audacityteam.org/man/wahwah.html",
+    "locator": "moving band-pass filter",
+    "title": "Wahwah",
+    "publisher": "Audacity",
+    "topics": "wahwah wah wah lọc wah tiếng wah lắc bộ lọc quét bộ lọc wah Wahwah · moving band-pass filter",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:05.955400+00:00",
+    "checksum": "ddfb00fd8db91dceb32b590ee04ea5352a6f9f9bc99df8405e50ff6bd01a9a75",
+    "section": "Wahwah · moving band-pass filter",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Chọn tiếng đàn giàu họa âm trong Audacity, dùng Wahwah. Giữ độ sâu và cộng hưởng như cũ, thử hai tốc độ LFO khác nhau.",
+    "revision": "3f389a44adade841ea1f0932f4d146ff809da93824c5971ae8c066c9bb1747a0",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/wahwah.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "wahwah",
+      "wah wah",
+      "lọc wah",
+      "tiếng wah",
+      "lắc bộ lọc",
+      "quét bộ lọc wah"
+    ],
+    "prerequisites": [
+      "Biết nghe một nốt có nhiều họa âm"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Theo dõi vùng sáng chạy qua các họa âm",
+    "beginner": "Tiếng wah giống như đổi khẩu hình khi giữ nguyên nốt. Nghe vùng nào nổi lên rồi lùi xuống, thay vì chỉ đếm to nhỏ.",
+    "technical": "Wahwah dùng bộ lọc thông dải có tâm di chuyển theo dao động tần số thấp. Các họa âm khác nhau lần lượt được nhấn. Mẫu nghe dùng các họa âm có trọng số thay đổi để minh họa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tiếng wah thay đổi âm sắc hay thay đổi nốt?",
+      "condition": "Giữ nốt gốc và hát theo nó. Đếm số lần âm sắc sáng lên trong ba giây, sau đó giảm một nửa tốc độ quét.",
+      "check": "Nhìn phổ theo thời gian. Tìm các đường họa âm có vị trí ổn định nhưng lần lượt sáng lên, rồi nghe lại đoạn tương ứng.",
+      "pitfall": "Dùng một sóng sin đơn rồi mong nghe nhiều màu như tiếng đàn giàu họa âm.",
+      "exception": "Mức âm có thể dao động cùng màu âm. Mẫu tổng hợp không tái tạo đặc tính của một bàn đạp cụ thể."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-hard-clip",
+    "url": "https://manual.audacityteam.org/man/distortion.html",
+    "locator": "Hard Clipping",
+    "title": "Distortion",
+    "publisher": "Audacity",
+    "topics": "hard clipping cắt đỉnh cứng xén đỉnh cứng méo cắt đỉnh hard clip trong audacity đỉnh bị xén ngang Distortion · Hard Clipping",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:07.952149+00:00",
+    "checksum": "11067794e7d8f1b6016c952a372f7b9fe8ad8d0f73dd1d5ca6ce787b29d7a2c9",
+    "section": "Distortion · Hard Clipping",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Trên bản sao nốt sin trong Audacity, chọn Distortion rồi Hard Clipping. Đặt ngưỡng thấp hơn đỉnh nốt. Sau đó hạ mức nghe và so ở độ lớn gần nhau.",
+    "revision": "e65eb63dc52999a6fe2d996d2a198a9f990377f8c00797a815eab884e748b0a6",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/distortion.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "hard clipping",
+      "cắt đỉnh cứng",
+      "xén đỉnh cứng",
+      "méo cắt đỉnh",
+      "hard clip trong audacity",
+      "đỉnh bị xén ngang"
+    ],
+    "prerequisites": [
+      "Biết quan sát dạng sóng"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Nhận ra tiếng gắt do xén đỉnh khi đã cân mức",
+    "beginner": "Khi phần cao nhất của sóng bị chặn lại, tiếng có thể trở nên ráp dù đã giảm âm lượng nghe xuống.",
+    "technical": "Xén cứng giới hạn biên độ vượt ngưỡng. Với sóng sin đối xứng, biến dạng phi tuyến đối xứng này tạo thêm thành phần ở các bội lẻ của tần số gốc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hard clipping nghe gắt vì to hơn hay vì dạng sóng bị đổi?",
+      "condition": "Tạo một nốt sin 250 Hz ở mức thấp. So bản gốc với bản xén ở khoảng nửa biên độ đỉnh rồi cân RMS để giảm ảnh hưởng của độ lớn.",
+      "check": "Nhìn đỉnh phẳng và tìm vạch gần 750 Hz trên bản xén. Hạ mức phát cả hai rồi thử nhận lại bản có màu ráp.",
+      "pitfall": "Tăng mức phát tới khi loa cũng méo, làm cả hai mẫu nghe gắt.",
+      "exception": "Chỉ mô phỏng cắt đỉnh đối xứng trên sin. Không chẩn đoán nguyên nhân méo trong bản thu khác bằng bài này."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-speed-pitch",
+    "url": "https://manual.audacityteam.org/man/change_speed.html",
+    "locator": "Speed Multiplier",
+    "title": "Change Speed and Pitch",
+    "publisher": "Audacity",
+    "topics": "change speed and pitch đổi tốc độ và cao độ tăng tốc tăng tông tăng tốc đổi tông đổi tốc độ băng tốc độ phát gốc đổi tốc độ kiểu băng Change Speed and Pitch · Speed Multiplier",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:09.931051+00:00",
+    "checksum": "c942d2c6dff004fadc03a15ccfb9c1c1bcca93f37223fa14b8bfa8433e5eeb05",
+    "section": "Change Speed and Pitch · Speed Multiplier",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "ear",
+    "genres": [],
+    "note": "Tạo hai tiếng cùng nốt cách nhau một giây trong Audacity. Trên bản sao, dùng Change Speed and Pitch với hệ số 2. Căn hai bản theo nốt đầu.",
+    "revision": "52ffbe7e8e8bbaa986a1bf55b215730b6f22d76f9a832b46e83f9daf6fa439e1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/change_speed.html",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "change speed and pitch",
+      "đổi tốc độ và cao độ",
+      "tăng tốc tăng tông",
+      "tăng tốc đổi tông",
+      "đổi tốc độ băng",
+      "tốc độ phát gốc",
+      "đổi tốc độ kiểu băng"
+    ],
+    "prerequisites": [
+      "Biết đếm thời gian giữa hai nốt"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Nghe nốt cao lên khi cả đoạn chạy nhanh hơn",
+    "beginner": "Tưởng tượng quay băng nhanh hơn. Nốt tới sớm hơn và cũng cao hơn. Có công cụ kéo thời gian riêng để giữ cao độ, nên cần nghe cả hai dấu hiệu.",
+    "technical": "Khi tốc độ đọc mẫu nhân đôi mà không bù cao độ, mọi tần số cũng nhân đôi. Thời gian từ nốt đầu đến nốt sau giảm còn một nửa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đổi tốc độ kiểu băng khác kéo ngắn mà giữ tông thế nào?",
+      "condition": "Giữ tốc độ nghe của trình phát ở 1×. So khoảng cách giữa hai tiếng và hát lại nốt đầu mỗi lượt. Chừa khoảng trống sau bản ngắn để dễ đổi lượt.",
+      "check": "Đo từ đầu tiếng thứ nhất đến đầu tiếng thứ hai. Khi hệ số là 2, khoảng này từ một giây còn nửa giây. So phổ xem nốt 220 Hz có lên 440 Hz không.",
+      "pitfall": "Dùng tốc độ luyện nghe của trình duyệt để mô phỏng mà chưa kiểm tra chế độ giữ cao độ.",
+      "exception": "Bài này mô phỏng đọc nhanh không giữ cao độ. Không áp dụng kết luận đó cho mọi chế độ co giãn thời gian."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "unsw-beats",
+    "url": "https://www.animations.physics.unsw.edu.au/jw/beats.htm",
+    "locator": "beat frequency",
+    "title": "Beats · Physclips",
+    "publisher": "UNSW Sydney",
+    "topics": "phách giao thoa nhịp đập giao thoa hai tần số gần nhau hai nốt gần bằng nhau hai âm lệch nhau interference beats acoustic beats phách âm học Beats · Physclips · beat frequency",
+    "author": "UNSW · Physclips",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T15:13:13.628936+00:00",
+    "checksum": "1ae5d882de276162400f4a7bc66c681ee810db5e6c35c99ad12489fe022e0747",
+    "section": "Beats · Physclips · beat frequency",
+    "language": "en",
+    "daw": "DAW",
+    "skill": "ear",
+    "genres": [],
+    "note": "Tạo hai đường sin đồng thời ở mức nhỏ trên máy. Giữ một đường 440 Hz. Đường kia lần lượt là 442 Hz và 445 Hz. Phát chung ở giữa trường âm.",
+    "revision": "8e978eab5915b854252989102219909e2c45ef5f0c495d2aac38de5326707cb2",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.animations.physics.unsw.edu.au/jw/beats.htm",
+    "license": "Independent PC exercise by DAW Learning, no reproduction of source material",
+    "concepts": [
+      "phách giao thoa",
+      "nhịp đập giao thoa",
+      "hai tần số gần nhau",
+      "hai nốt gần bằng nhau",
+      "hai âm lệch nhau",
+      "interference beats",
+      "acoustic beats",
+      "phách âm học"
+    ],
+    "prerequisites": [
+      "Biết bật và tắt riêng từng kênh"
+    ],
+    "related_skills": [
+      "Đối chiếu bằng tai và phép đo"
+    ],
+    "objective": "Đếm nhịp phồng khi hai nốt lệch rất ít",
+    "beginner": "Hai âm gần như cùng cao độ khi phát chung có thể làm tiếng phồng lên, xẹp xuống. Tắt một trong hai rồi nghe xem dao động còn không.",
+    "technical": "Với hai sin có tần số gần nhau và mức ngang nhau, số nhịp phồng mỗi giây bằng trị tuyệt đối của hiệu hai tần số. Tần số nốt và tốc độ phồng là hai đại lượng khác nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hai tần số gần nhau tạo bao nhiêu nhịp phồng mỗi giây?",
+      "condition": "Nghe riêng mỗi đường rồi phát tổng. Đếm đỉnh mức âm trong một giây giữa đoạn. Đổi đường thứ hai mà không chỉnh biên độ.",
+      "check": "Tìm hai đỉnh phổ gần nhau. Với chênh lệch 2 Hz, khoảng giữa hai lần phồng là nửa giây. Với 5 Hz, khoảng này còn một phần năm giây.",
+      "pitfall": "Lấy tần số trung bình của hai nốt làm số nhịp phồng.",
+      "exception": "Mẫu dùng hai sin ổn định cùng mức. Với nhạc cụ có nhiều họa âm, có thể nghe nhiều nhịp phồng chồng lên nhau."
+    },
+    "evidence": "technical"
   }
 ]
