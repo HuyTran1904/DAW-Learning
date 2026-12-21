@@ -58,7 +58,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("eq","fl-peq2")
     if not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
-    if has("xuat|export|render"):
+    if (has("luu|xuat|export|ghi ra|chuyen sang") and re.search(r"\.mid\b",q)
+            and not has("wav|mp3|flac|ogg|m4a|audio")):
+        return lesson("export","fl-midi-export")
+    want_files = (has("muon|can|tao|luu|tach|split|lay ra") and has("wav|mp3|flac|ogg|m4a")
+                  and has("tung|rieng|tach|split") and has("mixer|inserts?"))
+    if has("xuat|export|render") or want_files:
         audio = has("wav|wave file|mp3|flac|ogg|m4a|audio file|tep am thanh|file am thanh")
         split = (has("tung|moi|rieng|tach|roi|split|individual|separate|hang loat")
                  and has("kenh|duong|tracks?|inserts?|mixer"))
@@ -104,9 +109,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     q=NON_TIME.sub(" ",q)
     # Folded "tai" also occurs in "bằng tai" and "tại sao". It only
     # introduces a position here when it actually precedes a number.
-    if not has(r"giay|ms|s|o nhip|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):
+    if not has(r"giay|ms|s|o nhip(?: thu)?\s+\d+|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
-        q=re.sub(r"\bphach (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
+        q=re.sub(r"\b(?:phach|snare|clap|backbeat) (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
     if has("giay am|thoi gian am"):
         return unclear()

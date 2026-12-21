@@ -130,3 +130,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 3aecba7 + diff · P3 · 55 câu phát triển, notesCheck 57 qua. notesVerified giảm một câu held, 127/150 và 138/150, MRR 0,8811 FAIL. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P4 · pitchRed 12 lỗi do bài trả lời chung cho quãng và hợp âm. Cần kiểm tra tín hiệu, theo dõi nguồn và hỏi tiếp. P3 tiếp tục kiểm tra lỗi theo các câu phát triển riêng.
 
 - 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.
+
+- d39c9df + diff · P3 · 45 câu phát triển bổ sung, contrastGreen 58 qua. Sửa nhầm phách, xuất WAV, nhập MIDI và thuật ngữ giai điệu. Chưa đạt Hit@1 và MRR của bộ riêng. Tiếp theo · P2 · Đã đọc 12 mục giáo trình Robert Hutchinson, kiểm tra biên bản hutchinsonBasics trước khi nhập. Không mở quyền nhúng. Chạy lại toàn bộ sau khi thay kho.

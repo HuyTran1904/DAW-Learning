@@ -375,9 +375,12 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     # A port indicator appearing is not an export request. Mid is also a stereo component.
     action=phrases(re.sub(r"\bxuat hien\b","hien ra",fold(query[:500])))
     export_audio=bool(action & {"xuat","export","render","stems","stem","split mixer","tach kenh","tach tung","tach rieng","tach moi","tach cac kenh","tach mixer"})
+    export_audio |= intent.source in {"fl-export","fl-render"}
     export_notes=bool(action & {"midi","mid"}) and bool(
         action & {"luu","xuat","export","ghi ra","file mid","tep mid","chuyen sang","midi file","phan mem khac"}
         or re.search(r"\.mid\b",query,re.I))
+    if action & {"import","nhap","nap","keo vao","mo tep","mo file"} and not action & {"export","xuat","ghi ra","luu"}:
+        export_notes=False
     # Platform names restrict tool-specific procedures, not general music lessons.
     fl=bool(original & {"fl","fl studio","fruity loops"})
     web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio","javascript","audiocontext"})

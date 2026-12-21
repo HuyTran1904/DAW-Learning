@@ -6,10 +6,10 @@ import pytest
 pytest.importorskip("fastapi")
 from api.coaching import Question, coach
 from coach import knowledge as kb
-from coach.intent import fold
+from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -38,7 +38,21 @@ def test_rating_is_not_a_written_dot(tmp_path: Path,question: str) -> None:
     "Một tiếng click xuất hiện trên file WAV",
     "Đỉnh phổ nào xuất hiện ổn định qua nhiều khung?",
     "Trong stereo thì Mid chứa những thành phần nào?",
+    "Kiểm tra mức từng track WAV trong Mixer",
+    "Nghe đuôi reverb trên từng insert Mixer của tệp wav",
+    "Import file .mid vào Piano roll",
+    "Lưu preset để tách Mid và Side trong Mixer",
 ])
 def test_no_false_file_export(question: str,tmp_path: Path) -> None:
     results=kb.search(question,tmp_path)[1]
     assert not {s["id"] for s in results} & {"fl-midi-export","fl-export","fl-render"}
+
+
+@pytest.mark.parametrize("instrument", ["snare", "clap", "phách", "backbeat"])
+def test_backbeat_is_not_an_audio_range(instrument: str) -> None:
+    pattern = f"Ở nhịp {instrument} 2 và 4"
+    intent = parse(pattern)
+    assert not intent.clarify and not intent.time
+    assert parse(pattern + " giây").clarify
+    assert parse("Ô nhịp 2 và 4").clarify
+    assert parse("Kiểm tra snare từ 2 đến 4 giây").time == (2, 4)

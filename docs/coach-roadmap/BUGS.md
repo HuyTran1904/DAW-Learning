@@ -49,3 +49,5 @@ Câu “Xuất WAV trong FL Studio” trước đây dẫn tới Export MIDI fil
 Snap incoming MIDI bị chuyển tới thu âm chung và Randomizer bị chuyển tới tạo Pattern. Sửa ở coach/intent.py để truy xuất theo công cụ cụ thể. Xem tests/test_instrument_sources35.py. Ảnh prPreview/Snap.png cho thấy nhãn nguồn lặp tên tài liệu khi section đã bao gồm tiêu đề.
 
 prFull · 1 lỗi trong 1342 kiểm thử. BM25 trên kho lớn hơn đặt cách đọc ký hiệu trước phân tích bass khác gốc, chênh 0,012. Ưu tiên phân tích khi có ngữ cảnh jazz và quan hệ bass với gốc. prMeterRed tái hiện lỗi bỏ sót chỉ nhịp trong câu hỏi nghe bằng tai. Đã giới hạn việc hiểu từ tại là vị trí khi đứng trước số. Giữ nguyên các kiểm tra mốc thời gian mơ hồ.
+
+Sau d39c9df · Tách yêu cầu lưu .mid, nhập .mid và nghe thành phần Mid. Xử lý yêu cầu tách WAV theo Mixer, nhận nhịp snare 2 và 4 và giữ nguyên bước hỏi rõ nếu có mốc giây. Bổ sung các quan hệ nhạc lý trong coach/task_concepts.py. Kiểm tra coach/intent.py và coach/knowledge.py bằng tests/test_paraphrases35.py và tests/teaching_contrast35.tsv.

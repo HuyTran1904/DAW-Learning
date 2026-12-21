@@ -101,3 +101,5 @@ prRed 13 lỗi khi chưa có bài, prCheck 35 qua. prAudit validate, audit và l
 prFixed 1342 kiểm thử Python qua, 2 cảnh báo cũ. prUnit lint và 27 unit qua. prPC build và 76 kiểm thử Edge PC qua với 2 worker. sourcePreview đã xem ảnh Snap sau khi sửa, 13/13 liên kết bài mới đúng, kiểm tra sáu chiều rộng.
 
 pitchRed 12 lỗi trước khi thêm ví dụ, pitchCheck 1 lỗi WAV do dấu thời gian trong chunk PEAK. Chuyển sang scipy.io.wavfile để giữ float32 ổn định cả với thế đảo. pitchGreen 21 qua, pitchFull 1356 qua, hai cảnh báo. Sau khi thêm tên nốt tiếng Việt và tách ví dụ khỏi lượt gọi mô hình, pitchVariant 46 qua và pitchFinalEdge kiểm tra trực tiếp nút nghe, theo dõi câu hỏi và xóa ví dụ. Đã xem ảnh interval.png, triad.png của pitchPC.
+
+contrastRed · 12/45 câu phát triển không khớp. contrastCheck còn một lỗi khi nhập MIDI ở phần kiểm tra ngược. contrastGreen 58 qua. contrastEval trước khi chặn kết quả xuất cho tác vụ nhập vẫn là 127/150, 138/150, 0,8811. Hội thoại 50/50. Không đạt Hit@1 và MRR.
