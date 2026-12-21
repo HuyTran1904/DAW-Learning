@@ -7,6 +7,8 @@ import sqlite3
 from threading import BoundedSemaphore
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
+from coach.written_pitch import recall_pitch
+from .pitch_lesson import illustrate_pitch
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
 from .teaching import followup, resolve, teach
 
@@ -78,7 +80,6 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
         resolved=q
     result=answer(resolved,a,b,start,duration,root,client,followup(q) if resolved is not q else "")
-    illustrate(resolved,result)
     if (resolved is not q and result.scope=="knowledge" and result.sources
             and followup(q)=="review" and result.practice):
         result.summary="Ôn ngày mai · "+result.summary
@@ -136,6 +137,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
                 if q.previous.startswith("ref-bass-") and recall_examples(q.previous):
                     version,candidates=kb.lookup((INVERSION_SOURCE,),root)
+                elif example := recall_pitch(q.previous):
+                    version,candidates=kb.lookup((example.source,),root)
                 else:
                     recall=recall_tools if q.previous.startswith("ref-duo-") else kb.recall
                     version,candidates=recall(q.previous,root)
@@ -196,7 +199,13 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 result.verify=exercise["check"]+" Lỗi dễ gặp · "+exercise["pitfall"]
                 result.limitations=[exercise["exception"]]
                 result.explanation=primary["technical" if q.level=="deep" else "beginner"]
-        if q.local and result.scope=="knowledge" and (private_text(q) or BLOCK.search(fold(q.goal))):
+        # A complete calculated example needs no model plan. Still check
+        # the source and active generation again after rendering below.
+        illustrate(q,result)
+        illustrate_pitch(q,result)
+        if result.demo_seconds:
+            result.mode="Minh họa trên máy"
+        elif q.local and result.scope=="knowledge" and (private_text(q) or BLOCK.search(fold(q.goal))):
             result.sources=result.sources[:1]
             result.limitations.append("Đã dùng bài ngoại tuyến để giữ riêng nội dung câu hỏi và mục tiêu.")
         elif q.local and result.scope!="ear":

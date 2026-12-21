@@ -34,24 +34,26 @@ def _match(chords:list[Symbol],positions:list[int],allowed:list[set[str]]) -> bo
 
 # Read written pitches only to select a lesson. Do not infer the key or
 # harmonic function of a recording from the pitch names in a question.
-_SOLFEGE={"do":0,"re":2,"mi":4,"fa":5,"sol":7,"la":9,"si":11}
+_SOLFEGE=dict(zip(("do","re","mi","fa","sol","la","si"),"CDEFGAB",strict=True))
 _SPOKEN=re.compile(r"(?<![\w:/])([Đđ]ô|[Rr]ê|[Mm]i|[Ff]a|[Ss]ol|[Ll]a|[Ss]i|Do|Re)"
                    r"(?:\s+(thăng|giáng|thang|giang)|([#b]))?(?![\w:/])")
 _NAMED_CHORD=re.compile(r"\b(do|re|mi|fa|sol|la|si|[a-g]) (truong bay|truong 7|bay|7|major|minor)\b")
 
 
-def written_pitch_topics(text:str, query:str) -> set[str]:
-    """Recognize a notated example in any key, including Vietnamese fixed do."""
-    # In unaccented prose, "la hop am gi" asks a question about the
-    # preceding notes. Its first word is the verb "là", not another A.
+def note_names(text:str) -> tuple[str,...]:
+    """Keep letters and accidentals, including enharmonic spellings."""
+    text=text.replace("♯","#").replace("♭","b")
     spoken=[m for m in _SPOKEN.finditer(text)
             if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi)\b",text[m.end():]))]
     if len(spoken)>=2:
-        pitches=[(_SOLFEGE[fold(m[1])]+({"thang":1,"giang":-1}.get(fold(m[2] or ""),0))
-                  +_ALTER[m[3] or ""])%12 for m in spoken]
-    else:
-        pitches=[(_NOTES[m[1]]+_ALTER[m[2]])%12 for m in _SYMBOL.finditer(text)
-                 if not m[3] and not m[4]]
+        return tuple(_SOLFEGE[fold(m[1])]+({"thang":"#","giang":"b"}.get(fold(m[2] or ""),m[3] or ""))
+                     for m in spoken)
+    return tuple(m[1]+m[2] for m in _SYMBOL.finditer(text) if not m[3] and not m[4])
+
+
+def written_pitch_topics(text:str, query:str) -> set[str]:
+    """Recognize a notated example in any key, including Vietnamese fixed do."""
+    pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(text)]
     names=list(_NAMED_CHORD.finditer(query))
     if len(names)==2 and names[0][1]==names[1][1]:
         qualities={m[2] for m in names}

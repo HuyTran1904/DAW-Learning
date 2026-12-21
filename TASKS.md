@@ -655,3 +655,5 @@ Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví 
 - 104284c + diff · P2, P3 và P8 · prFixed 1342 qua, prUnit 27, prPC 76, kiểm tra 13 nguồn Edge. 193/500 theo phân bổ. Xem DATA-COVERAGE, QA-REPORT và BUGS. prFinalEval MRR 0,8878 FAIL. Suite · .local-grading/road35/. Tiếp theo · P3 · 41/55 câu phát triển mới chưa khớp nguồn. Cần tách âm danh và thao tác khi người mới chưa gọi tên công cụ. P2 còn 307 bài, P9 chưa thẩm định độc lập.
 
 - 3aecba7 + diff · P3 · 55 câu phát triển, notesCheck 57 qua. notesVerified giảm một câu held, 127/150 và 138/150, MRR 0,8811 FAIL. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P4 · pitchRed 12 lỗi do bài trả lời chung cho quãng và hợp âm. Cần kiểm tra tín hiệu, theo dõi nguồn và hỏi tiếp. P3 tiếp tục kiểm tra lỗi theo các câu phát triển riêng.
+
+- 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.

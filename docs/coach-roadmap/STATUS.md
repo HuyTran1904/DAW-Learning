@@ -10,7 +10,7 @@
 | P2 | IN_PROGRESS | 203 bản ghi, 201 bài có trường giảng dạy, 194 URL của bài, 15 tên nhà xuất bản. Chưa xác nhận tính độc lập của cả 15. 193 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35. Thiếu 307 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
 | P3 | FAIL | 127/150 Hit@1, 138/150 Hit@3, .8811 MRR@5. Hit@3 đạt, Hit@1 và MRR chưa đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
 | P4–P5 | IN_PROGRESS | 201 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
-| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe thế đảo từ ký hiệu. Chưa thẩm định thực tế nhiều ngày. |
+| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe quãng, hợp âm ba và thế đảo từ ký hiệu. Chưa thẩm định thực tế nhiều ngày. |
 | P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
 
 ## Bảng lịch sử ở 7cc0d64
@@ -128,3 +128,5 @@ Commit ứng dụng 7cc0d64 qua 974 kiểm thử Python, 13 FE unit và 63 Edge 
 - 104284c + diff · P2, P3 và P8 · prFixed 1342 qua, prUnit 27, prPC 76, kiểm tra 13 nguồn Edge. 193/500 theo phân bổ. Xem DATA-COVERAGE, QA-REPORT và BUGS. prFinalEval MRR 0,8878 FAIL. Suite · .local-grading/road35/. Tiếp theo · P3 · 41/55 câu phát triển mới chưa khớp nguồn. Cần tách âm danh và thao tác khi người mới chưa gọi tên công cụ. P2 còn 307 bài, P9 chưa thẩm định độc lập.
 
 - 3aecba7 + diff · P3 · 55 câu phát triển, notesCheck 57 qua. notesVerified giảm một câu held, 127/150 và 138/150, MRR 0,8811 FAIL. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P4 · pitchRed 12 lỗi do bài trả lời chung cho quãng và hợp âm. Cần kiểm tra tín hiệu, theo dõi nguồn và hỏi tiếp. P3 tiếp tục kiểm tra lỗi theo các câu phát triển riêng.
+
+- 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.

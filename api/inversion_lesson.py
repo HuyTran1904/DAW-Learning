@@ -2,7 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 
-import soundfile as sf
+from scipy.io import wavfile
 
 from coach.inversion import RATE, SECONDS, Inversion, examples, example_key, recall_examples
 from .mix_coach import Advice, Claim, CoachClip, Question
@@ -12,7 +12,8 @@ SOURCE = "mt-invertedtriads"
 
 def _clip(chord: Inversion) -> CoachClip:
     buf = BytesIO()
-    sf.write(buf, chord.render(), RATE, format="WAV", subtype="FLOAT")
+    # Preserve float samples without the clock-dependent PEAK metadata.
+    wavfile.write(buf, RATE, chord.render())
     name = chord.triad+" · Thế gốc" if chord.bass==chord.root else chord.symbol+" · Bass "+chord.bass
     return CoachClip(name=name, wav=b64encode(buf.getvalue()).decode("ascii"))
 

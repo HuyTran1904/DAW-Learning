@@ -57,6 +57,26 @@ test(
     await expect(answer).toContainText("C/E");
     await click("C/E · Bass E");
     await expect(coach).toContainText("Đang nghe C/E");
+    for (const [question, description, file] of [
+      ["Từ Đô lên Mi là bao nhiêu cung?", "4 bán âm", "interval"],
+      ["Em bấm D F# A thì hợp âm gì", "D trưởng", "triad"],
+    ]) {
+      await coach.getByLabel("Câu hỏi cho Coach").fill(question);
+      await ask();
+      await expect(answer).toContainText(description);
+      await expect(answer).not.toContainText("Nghe tại mốc");
+      await click("Từng nốt");
+      await expect
+        .poll(async () => Number(await slider.inputValue()))
+        .toBeGreaterThan(0.1);
+      await click("Cùng lúc");
+      await expect(coach).toContainText("Đang nghe Cùng lúc");
+      await answer.screenshot({ path: info.outputPath(file + ".png") });
+      await click("Dừng nghe");
+      await click("Giải thích đơn giản hơn");
+      expect((await ask()).marker).toEqual([]);
+      await expect(answer).toContainText(description);
+    }
     await coach.getByLabel("Câu hỏi cho Coach").fill("Edison ghi âm");
     await ask();
     await expect(answer).toContainText("Edison");

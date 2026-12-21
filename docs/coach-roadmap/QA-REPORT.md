@@ -99,3 +99,5 @@ workFull 1329 qua, hai cảnh báo. phrasePreview kiểm tra Edge trên sáu chi
 prRed 13 lỗi khi chưa có bài, prCheck 35 qua. prAudit validate, audit và legacy mã 0. prFinalEval kiểm tra lại kết quả prEval sau sửa jazz và chỉ nhịp. Edge prPreview có đủ 13 liên kết, đã kiểm tra ảnh Snap. Kho mới da35241d5795.
 
 prFixed 1342 kiểm thử Python qua, 2 cảnh báo cũ. prUnit lint và 27 unit qua. prPC build và 76 kiểm thử Edge PC qua với 2 worker. sourcePreview đã xem ảnh Snap sau khi sửa, 13/13 liên kết bài mới đúng, kiểm tra sáu chiều rộng.
+
+pitchRed 12 lỗi trước khi thêm ví dụ, pitchCheck 1 lỗi WAV do dấu thời gian trong chunk PEAK. Chuyển sang scipy.io.wavfile để giữ float32 ổn định cả với thế đảo. pitchGreen 21 qua, pitchFull 1356 qua, hai cảnh báo. Sau khi thêm tên nốt tiếng Việt và tách ví dụ khỏi lượt gọi mô hình, pitchVariant 46 qua và pitchFinalEdge kiểm tra trực tiếp nút nghe, theo dõi câu hỏi và xóa ví dụ. Đã xem ảnh interval.png, triad.png của pitchPC.

@@ -70,3 +70,7 @@ Hỏi “Hợp âm C/E và C/G khác gì?” trong Studio → Analyzer. Chọn T
 ## Phiếu đọc thử
 
 Mở .local-grading/road35/renderReview/index.html trong Edge trên máy đã tạo phiếu. Đọc từng cặp, theo liên kết để kiểm tra nguồn khi cần. Ghi rõ lượt nào có lỗi, phần kiến thức nào cần xác minh và cách kiểm tra lại. Nút Lưu phiếu trên máy xuất JSON riêng. Mở lại bằng cùng bộ câu hỏi và phản hồi. Tránh lưu tên riêng hay thông tin cá nhân. Dữ liệu thử lưu và đọc tệp trong kiểm thử trình duyệt không được dùng làm ý kiến đánh giá.
+
+## Nghe nốt viết trong câu hỏi
+
+Thử hỏi “Từ Đô lên Mi là bao nhiêu cung?” hoặc “Em bấm D F# A thì hợp âm gì?”. Nghe Từng nốt rồi Cùng lúc. Hát nốt cuối trước khi bấm lại và kiểm tra bằng phím liền kề. Cùng một ví dụ được giữ khi hỏi tiếp. Dữ liệu là âm minh họa tổng hợp trên máy. Giới hạn trong một quãng tám, không tự xác định giọng bài thu. Đối chiếu giáo trình của Robert Hutchinson về [quãng](https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html), [quãng tăng giảm](https://musictheory.pugetsound.edu/mt21c/AugmentedAndDiminishedIntervals.html) và [hợp âm ba](https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html).
