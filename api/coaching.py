@@ -228,7 +228,12 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     result.sources=result.sources[:1]
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")
         ban=kb.revoked(root)
-        current={source(r).id:source(r) for r in kb.catalog() if r["id"] not in ban}
+        used={s.id for s in result.sources}
+        current={}
+        for row in kb.catalog():
+            key=row["id"]+":"+row["section"]
+            if key in used and row["id"] not in ban:
+                current[key]=source(row)
         if version!=kb.active(root) or any(current.get(s.id)!=s for s in result.sources):
             return clarify("Nguồn đã thay đổi.","Hãy hỏi lại để kiểm tra bản mới.")
         return result

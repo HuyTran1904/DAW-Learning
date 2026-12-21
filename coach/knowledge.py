@@ -13,7 +13,7 @@ from functools import lru_cache
 
 from . import grading_library as old
 from .music_terms import dictionary as music_dictionary, matching_sections, context_weight
-from .intent import action_words, fold
+from .intent import action_words, fold, whole_pattern
 from .task_concepts import facets
 from .collect import ROOT, seeds, save
 
@@ -47,7 +47,7 @@ def expand_music(text: str) -> str:
     """Expand relational language to musical terms before ranking. No source IDs."""
     q=action_words(text)
     def has(pattern: str) -> bool:
-        return re.search(r"\b(?:"+pattern+r")\b",q) is not None
+        return whole_pattern(pattern).search(q) is not None
     hints=[]
     # Bilingual vocabulary. Expand concepts, not individual evaluation questions.
     glossary=(
@@ -356,10 +356,20 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
     ban=revoked(root)
-    allowed={digest(r) for r in catalog() if r["id"] in ids and r["id"] not in ban}
+    wanted=set(ids).difference(ban)
+    allowed={digest(r) for r in catalog() if r["id"] in wanted and permitted(r)}
+    if not allowed:
+        return version,[]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
-        candidates=[json.loads(row[0]) for row in db.execute("SELECT payload FROM chunks")]
-    selected=[r for r in candidates if digest(r) in allowed]
+        # Filter inside SQLite before decoding the full chapter in Python.
+        sql="SELECT payload FROM chunks WHERE json_extract(payload,'$.id') IN (SELECT value FROM json_each(?))"
+        try:
+            rows=db.execute(sql,(json.dumps(sorted(wanted)),))
+        except sqlite3.OperationalError as exc:
+            if "no such function: json" not in str(exc) and "no such table: json_each" not in str(exc):
+                raise
+            rows=db.execute("SELECT payload FROM chunks")
+        selected=[r for (raw,) in rows if (r:=json.loads(raw))["id"] in wanted and digest(r) in allowed]
     return version,sorted(selected,key=lambda r:ids.index(r["id"]))
 
 
@@ -437,18 +447,27 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     harmonic_ratio=math_terms=={"so nguyen"} and bool({"boi am","hoa am bac","day hai am","harmonics"}&original)
     if math_terms and not harmonic_ratio and not ({"nhac","hop am","am giai","gam"}&concepts):
         return version,[]
-    dictionary=vocabulary(tuple(sorted({fold(t) for row in catalog() for t in row.get("concepts",[])})))
+    current=catalog()
+    dictionary=vocabulary(tuple(sorted({fold(t) for row in current for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
     keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())
     if not tokens and not keys:
         return version,[]
     # Intersect with current rights even if an older generation was restored.
     ban=revoked(root)
-    allowed={digest(r) for r in catalog() if r["id"] not in ban}
+    allowed={(r["id"],r["section"]):r for r in current if r["id"] not in ban}
+
+    def approved(raw: str) -> int:
+        # Check full content against the live record for this chapter. Keep
+        # the check inside SQL so denied hits never consume a top-20 slot.
+        r=json.loads(raw)
+        expected=allowed.get((r["id"],r["section"]))
+        return int(expected is not None and permitted(r) and digest(r)==digest(expected))
+
     expression=" OR ".join('"'+t+'"' for t in sorted(tokens|keys))
     ranked=[]
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
-        db.create_function("allowed",1,lambda raw:int(digest(json.loads(raw)) in allowed))
+        db.create_function("allowed",1,approved)
         # A rare verified concept can fall below the BM25 cutoff in a long question.
         # Keep its candidates too, using the same rank expression and rights check.
         sql="SELECT rowid,payload,rank FROM chunks WHERE chunks MATCH ? AND allowed(payload)"
@@ -461,7 +480,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 (expression,precise)) if row[0] not in seen)
         for _,raw,bm in rows:
             r=json.loads(raw)
-            if digest(r) not in allowed or not permitted(r):
+            if not permitted(r):
                 continue
             if not compatible(r["id"]) or (fl and not other and r.get("daw")=="Audacity"):
                 continue

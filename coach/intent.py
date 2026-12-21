@@ -1,12 +1,19 @@
 """Preserve the original Vietnamese question while matching whole musical concepts."""
 from dataclasses import dataclass, replace
 from math import isfinite
+from functools import lru_cache
 import re
 import unicodedata
 
 
 def fold(text: str) -> str:
     return unicodedata.normalize("NFD", text.lower().replace("đ","d")).encode("ascii","ignore").decode()
+
+
+@lru_cache(maxsize=256)
+def whole_pattern(expr: str) -> re.Pattern[str]:
+    """Cache only developer-written rules, never a learner question."""
+    return re.compile(r"\b(?:"+expr+r")\b")
 
 
 def action_words(text: str) -> str:
@@ -59,7 +66,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
           beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
     q=action_words(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
     def has(expr: str) -> bool:
-        return bool(re.search(r"\b(?:"+expr+r")\b",q))
+        return whole_pattern(expr).search(q) is not None
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:
         return Intent(text,skill,kind,source)
     if has("quantize|quantise|quantizer") and not has("ableton|swing|groove"):

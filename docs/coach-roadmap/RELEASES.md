@@ -68,3 +68,5 @@ Mở [Studio](http://127.0.0.1:8766/studio/analyze). Dừng trong cửa sổ v�
 - 6517068 nghe thế đảo có bass riêng. 910c190 bổ sung 5 bài thiết kế âm thanh. 0b5f23d đo mức tham gia thực tế của mô hình trên 50 hội thoại. Chưa phát hành.
 
 Sau 104284c có thêm 13 bài Piano roll, phân biệt số chỉ nhịp với vị trí thời gian, ưu tiên phân tích jazz khi cần xác minh bass và gốc. frontend/src/MixCoach.tsx dùng sourceLabel.ts để tránh lặp thành phần nhãn nguồn, không thay URL hay ID. Chưa phát hành.
+
+3aecba7 thêm 13 bài Piano roll. 2944ebc và d39c9df xử lý âm danh và nghe từ ký hiệu. b494a3d sửa nhầm mốc thời gian, a2c7079 bổ sung 12 bài nền tảng, 719819d bổ sung 6 bài về nhập MIDI và điều khiển. f04981c sửa phân loại câu hỏi có lời dẫn. Tối ưu tra cứu tiếp theo vẫn giữ hai điều kiện chưa đạt của P3. Chưa phát hành.

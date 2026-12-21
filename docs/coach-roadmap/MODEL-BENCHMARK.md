@@ -70,3 +70,5 @@ Sau 0b5f23d, guidedDialog dùng lại 50 hội thoại, Qwen2.5:0.5b CPU và phi
 Bản cuối 363a391b6cf6 · renderDialog 50/50 luồng, 88/100 lượt có đầu ra cục bộ được chấp nhận. p95 2,12 giây. renderMini FL held trên 20 câu, 18 FTS, 8 dense, 19 hybrid, 17 rerank, 19 phục vụ. p95 khi đã nạp 51,01 ms và peak 549,96 MiB. Có tải đồng thời, không coi các lần đo là so sánh hiệu năng kiểm soát.
 
 workMini · 59 bài có quyền, MiniLM ONNX CPU trên 20 câu FL dành riêng. FTS 18, dense 8, hybrid 19, rerank 17, serving 19. p95 42,47 ms và 551,51 MiB. Không thay mặc định.
+
+perfMini · MiniLM ONNX CPU, 59 bản ghi có quyền. Trên 20 câu FL giữ riêng, FTS 18, dense 8, hybrid 19, rerank 17 và serving 19. Nạp 1061,39 ms, đỉnh 540,74 MiB, serving nóng p95 39,30 ms. Không thay thiết lập mặc định. teacherUI kiểm tra qwen2.5:0.5b trên Ollama cục bộ thật qua Edge, so sánh Harmless với Harmor, hỏi nguyên nhân, giải thích cơ bản rồi chuyển sang thế đảo. Bốn lượt có model_id và nguồn. Chưa đánh giá sư phạm.

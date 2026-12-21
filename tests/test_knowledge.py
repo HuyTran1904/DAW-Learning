@@ -54,3 +54,26 @@ def test_partial_build_and_failure(tmp_path: Path,monkeypatch) -> None:
     monkeypatch.setattr(kb,"terms",count)
     assert kb.build(tmp_path)!=original and len(calls)==1
     assert kb.rollback(tmp_path)==original
+
+
+def test_stale_payload_is_denied_before_and_after_ranking(tmp_path: Path, monkeypatch) -> None:
+    kb.build(tmp_path)
+    rows=kb.catalog()
+    original=next(r for r in rows if r["id"]=="fl-chopper")
+    assert kb.search("Time Multiplier trong Chopper",tmp_path)[1][0]["id"]==original["id"]
+    for patch in [{"note":"Revised lesson"}, {"rights":{}}, {"expires":"2000-01-01"},
+                  {"exercise":dict(original["exercise"],check="Revised check")}]:
+        updated=[{**r,**patch} if r is original else r for r in rows]
+        monkeypatch.setattr(kb,"catalog",lambda:updated)
+        assert not kb.lookup((original["id"],),tmp_path)[1]
+        assert all(r["id"]!=original["id"] for r in kb.search("Chopper",tmp_path)[1])
+
+
+def test_lookup_keeps_all_requested_sections_in_order(tmp_path: Path) -> None:
+    rows=kb.catalog()
+    ids=("fl-arp","mt-meter","fl-mixer","fl-playlist")
+    found=kb.lookup(ids,tmp_path)[1]
+    expected=[r for sid in ids for r in rows if r["id"]==sid]
+    assert found==expected
+    assert kb.lookup((),tmp_path)[1]==[]
+    assert kb.lookup(("missing-source",),tmp_path)[1]==[]
