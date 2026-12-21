@@ -105,3 +105,5 @@ pitchRed 12 lỗi trước khi thêm ví dụ, pitchCheck 1 lỗi WAV do dấu t
 contrastRed · 12/45 câu phát triển không khớp. contrastCheck còn một lỗi khi nhập MIDI ở phần kiểm tra ngược. contrastGreen 58 qua. contrastEval trước khi chặn kết quả xuất cho tác vụ nhập vẫn là 127/150, 138/150, 0,8811. Hội thoại 50/50. Không đạt Hit@1 và MRR.
 
 basicsRed · 12 bài mới chưa có trong kho. basicsFull 1367 qua, 2 cảnh báo. basicsAudit validate, audit và legacy mã 0. Lần kiểm tra Edge basicsPreview tìm URL chưa có đoạn định vị nên hết thời gian. basicsReviewed so URL gốc rồi đối chiếu nguyên liên kết có định vị với API. 12/12 đạt, không có lỗi console hay yêu cầu ra ngoài. Đã xem ảnh mt-enharmonicnotes.png. Chưa xác minh trình độ người học.
+
+importRed lỗi bộ câu nhập MIDI. midiAudit validate, audit, legacy mã 0. midiFull 1373 qua, hai cảnh báo. midiReviewed 12/12 liên kết đúng trên Edge, đã xem ảnh fl-cc-import. Fresh Hit@1 còn 58/60, Hit@3 60/60. Không dùng fresh làm bộ phát triển.

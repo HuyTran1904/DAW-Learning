@@ -383,10 +383,14 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         export_notes=False
     # Platform names restrict tool-specific procedures, not general music lessons.
     fl=bool(original & {"fl","fl studio","fruity loops"})
-    web=bool(original & {"web audio","web audio api","trinh duyet","browser","webaudio","javascript","audiocontext"})
+    web=bool(original & {"web audio","web audio api","trinh duyet","webaudio","javascript","audiocontext"})
+    if "browser" in original and not original & {"browser extra search folders","thu muc sample","thu muc vao browser"}:
+        web=True
     live=bool(original & {"ableton","ableton live"})
     other=bool(original & {"audacity","scipy","librosa","numpy"})
     def compatible(sid: str) -> bool:
+        if sid=="fl-cc-import" and not original & {"import","nhap","nap","realign events","edit events","mo file","mo tep"}:
+            return False
         if sid=="fl-midi-export" and not export_notes:
             return False
         if sid in {"fl-export","fl-render"} and not export_audio:

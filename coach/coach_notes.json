@@ -6461,5 +6461,363 @@
     "beginner": "Cả hai đều thêm một âm cách gốc quãng bảy thứ. Phần ba nốt phía dưới khác nhau, một bên là Sol trưởng, bên kia là La thứ.",
     "technical": "Theo quy ước đang dùng, V7 có hợp âm ba trưởng cùng quãng bảy thứ, vi7 có hợp âm ba thứ cùng quãng bảy thứ. M7 ghi quãng bảy trưởng, chẳng hạn IM7 trong Đô trưởng.",
     "require_concept": true
+  },
+  {
+    "id": "fl-import",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_midi.htm",
+    "locator": "Blend with Existing Data",
+    "publisher": "Image-Line",
+    "topics": "import midi import file mid nhập midi nhập nốt midi nhập tệp mid blend with existing data which tracks to import",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:23.501407+00:00",
+    "checksum": "c2af246cce763c9157a81b3fb6afc0a480d7d180415c054f85f90c64223bff53",
+    "section": "Piano roll MIDI import · Blend with Existing Data",
+    "title": "Piano roll MIDI import",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhân đôi pattern trước khi thử. Mở chức năng nhập MIDI trong Piano roll. Chọn track, kênh cần dùng và bật Blend with Existing Data để giữ các nốt cũ.",
+    "revision": "2dc6179208422d70869424b2749314b99b2ea292bc231fff5f7afd39a003afe2",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Nhập nốt từ tệp .mid thế nào để giữ câu đang viết?",
+      "condition": "Dùng một tệp MIDI của bạn có hai bè dễ phân biệt. Tạo nốt mốc ở một vùng trống trên bản sao. Chọn một track rồi nhập khi đã bật trộn.",
+      "check": "Kiểm tra nốt mốc còn ở vị trí cũ, phát riêng phần vừa nhập và đếm xem có lẫn bè thứ hai không.",
+      "pitfall": "Thử chế độ ghi đè trên bản duy nhất của pattern.",
+      "exception": "Nếu tệp gộp nhiều nhạc cụ vào cùng track, bạn có thể cần lọc thêm theo kênh. Hộp thoại thay đổi theo cách mở tệp."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_midi.htm",
+    "concepts": [
+      "import midi",
+      "import file mid",
+      "nhập midi",
+      "nhập nốt midi",
+      "nhập tệp mid",
+      "blend with existing data",
+      "which tracks to import"
+    ],
+    "prerequisites": [
+      "Piano roll"
+    ],
+    "related_skills": [
+      "Kênh MIDI"
+    ],
+    "objective": "Chọn đúng bè và giữ các nốt đã viết khi nhập MIDI",
+    "beginner": "Trong bản sao có sẵn một nốt, hãy thêm một bè mới. Nếu muốn giữ cả hai, kiểm tra tùy chọn trộn dữ liệu trước khi xác nhận.",
+    "technical": "Which Tracks to Import lọc theo track. Which Channels to Import lọc kênh MIDI. Tắt Blend with Existing Data có thể thay các nốt hiện có bằng dữ liệu nhập."
+  },
+  {
+    "id": "fl-cc-import",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_midiimport.htm",
+    "locator": "Realign events",
+    "publisher": "Image-Line",
+    "topics": "nhập cc import cc import midi cc cc64 realign events nhập pedal",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:25.748591+00:00",
+    "checksum": "cab227b63b12629c7677dad924e59fb0b33e75413a8a92b90502f77e96f1c032",
+    "section": "Import MIDI controller data · Realign events",
+    "title": "Import MIDI controller data",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn pattern đã nhận nốt. Từ Browse parameters của plugin, tìm CC64 và mở Edit events. Trong Event Editor nhập tệp MIDI với cùng tùy chọn thời gian như khi nhập nốt.",
+    "revision": "3a0e734c3d1f467419d8d08d00504a088d261a0c2c4fdbcde2ddcc97120e9432",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Vì sao pedal giữ tiếng lệch sau khi nhập MIDI?",
+      "condition": "Trên bản sao, chọn tệp tự thu có đoạn nghỉ trước nốt đầu và lần nhấn pedal sau đó. Nhập lại cả nốt và CC64 vào đúng pattern, tắt Realign events cho cả hai.",
+      "check": "So vị trí cạnh bật và nhả CC64 với đầu và cuối nốt trên lưới. Nghe lại một lần có pedal và một lần tắt để đối chiếu.",
+      "pitfall": "Căn từng dòng sự kiện về đầu độc lập.",
+      "exception": "Plugin cần nhận đúng kênh và hỗ trợ sustain. Một đuôi âm dài cũng có thể đến từ release hoặc reverb."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_midiimport.htm",
+    "concepts": [
+      "nhập cc",
+      "import cc",
+      "import midi cc",
+      "cc64",
+      "realign events",
+      "nhập pedal"
+    ],
+    "prerequisites": [
+      "Nốt MIDI"
+    ],
+    "related_skills": [
+      "Sustain"
+    ],
+    "objective": "Đồng bộ điều khiển pedal và nốt khi nhập dữ liệu riêng",
+    "beginner": "Nốt và lần đạp pedal có thể bắt đầu ở hai thời điểm khác nhau. Giữ phần im lặng đầu tệp để bảo toàn khoảng cách giữa chúng.",
+    "technical": "CC64 thường mang dữ liệu sustain. Realign events bỏ khoảng trống đầu. Nếu áp dụng riêng cho hai dòng sự kiện, nốt và pedal có thể mất đồng bộ."
+  },
+  {
+    "id": "fl-event",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_eventeditor.htm",
+    "locator": "Turn into Automation Clip",
+    "publisher": "Image-Line",
+    "topics": "event editor event automation turn into automation clip edit events tự động hóa theo pattern",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:27.484411+00:00",
+    "checksum": "5dfce714a0c61bc540b177c7e768db9a736b02e6807d803afb998215f5f1a988",
+    "section": "Event Editor · Turn into Automation Clip",
+    "title": "Event Editor",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn đúng pattern đã ghi. Nhấp phải vào núm gốc của FL Studio và mở Edit events. Trong menu Edit của Event Editor, chọn Turn into Automation Clip trên bản sao.",
+    "revision": "d8096041d466c0dff3a6a0ff7d2f7d40750ebe924590bef79cf6ab4826904bbe",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Sao núm lại chuyển động mỗi khi cùng pattern lặp lại?",
+      "condition": "Lặp một pattern hai lần và vẽ đường mở bộ lọc trong Event Editor. Lưu bản sao rồi chuyển thành clip, đặt chuyển động ở lần thứ hai.",
+      "check": "Quan sát núm lọc khi phát từ đầu. Đánh dấu lần lặp có chuyển động, tắt clip và nghe lại để kiểm tra.",
+      "pitfall": "Mở nhầm pattern rồi nghĩ dữ liệu vừa ghi bị mất.",
+      "exception": "Nếu còn nguồn điều khiển khác cùng tác động vào núm, cần kiểm tra riêng từng liên kết."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_eventeditor.htm",
+    "concepts": [
+      "event editor",
+      "event automation",
+      "turn into automation clip",
+      "edit events",
+      "tự động hóa theo pattern"
+    ],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Automation Clip"
+    ],
+    "objective": "Đưa chuyển động của một núm ra khỏi pattern để chỉnh độc lập",
+    "beginner": "Dữ liệu bạn thu có thể đi theo pattern. Đưa chuyển động ra một clip riêng giúp bạn đặt nó ở đúng lần lặp cần nghe.",
+    "technical": "Event automation thuộc pattern đang chọn khi ghi. Automation Clip có thể được sắp riêng trên Playlist. Kiểm tra đường điều khiển sau chuyển đổi."
+  },
+  {
+    "id": "fl-external",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm",
+    "locator": "Per-Project Links",
+    "publisher": "Image-Line",
+    "topics": "link to controller per-project links global links gán núm midi liên kết núm midi gán fader",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:29.638729+00:00",
+    "checksum": "4157679697590e9bbc5c6398163317bb8ee7fb15b94519fbe80df667115ef0e5",
+    "section": "Linking External Controllers · Per-Project Links",
+    "title": "Linking External Controllers",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong bản sao dự án, nhấp phải một núm có sẵn của FL Studio, chọn Link to controller rồi xoay đúng một núm trên thiết bị MIDI đã bật.",
+    "revision": "6813276d5ba561c5c4f02e5091b3d9764925e6098002a2fc8377c3211d14953f",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao để núm điều khiển vẫn chỉnh đúng tham số khi đổi cửa sổ?",
+      "condition": "Chọn núm lọc thay cho âm lượng tổng. Tạo liên kết trong dự án thử, đổi cửa sổ và mở lại bản đã lưu. Thử thêm một dự án trống.",
+      "check": "So tham số phản hồi trong từng dự án. Phát nốt giữ dài ở mức nhỏ và kiểm tra thay đổi nghe được có đi cùng chuyển động núm không.",
+      "pitfall": "Vô tình chạm vào một fader khác khi FL đang chờ tín hiệu.",
+      "exception": "Một số plugin bên ngoài cần dùng Last tweaked hoặc Multilink controllers. Trước tiên xác nhận thiết bị gửi dữ liệu."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm",
+    "concepts": [
+      "link to controller",
+      "per-project links",
+      "global links",
+      "gán núm midi",
+      "liên kết núm midi",
+      "gán fader"
+    ],
+    "prerequisites": [
+      "Thiết bị MIDI"
+    ],
+    "related_skills": [
+      "Điều khiển plugin"
+    ],
+    "objective": "Tạo liên kết phần cứng riêng cho một dự án",
+    "beginner": "Bạn có thể gắn núm thật vào một tham số cụ thể trong bài. Khi bấm sang cửa sổ khác, thử xoay nhẹ để xem tham số nào còn phản hồi.",
+    "technical": "Per-Project Links được lưu cùng dự án và được ưu tiên hơn Global Links trong dự án đó. Liên kết toàn cục có thể theo cửa sổ được chọn tùy loại."
+  },
+  {
+    "id": "fl-folders",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm",
+    "locator": "Browser extra search folders",
+    "publisher": "Image-Line",
+    "topics": "browser extra search folders thư mục sample thêm thư mục vào browser thư mục tìm kiếm thư mục âm thanh",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:31.393741+00:00",
+    "checksum": "58d445cde9845620fe158c342b52caec5873b2b94fe827dba7857531379bd9b2",
+    "section": "Browser extra search folders · Browser extra search folders",
+    "title": "Browser extra search folders",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong cài đặt Files của FL Studio, thêm một thư mục mẫu cụ thể vào Browser extra search folders. Trên Windows có thể kéo cả thư mục vào vùng này.",
+    "revision": "c782273699438aaec81bf20daacfad1470c7eb5fda6e4af07531ae30f394a78c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao tìm lại tiếng trống của mình trong Browser?",
+      "condition": "Dùng một thư mục thử chứa hai mẫu tự tạo có tên riêng ở hai thư mục con. Thêm thư mục cha rồi mở lại bản sao dự án dùng một trong hai mẫu.",
+      "check": "Tìm từng tên trong Browser, nghe phần đầu của hai tệp và đối chiếu đúng đường dẫn của mẫu được nạp.",
+      "pitfall": "Thêm thư mục gốc của cả ổ đĩa hoặc nhầm với đường dẫn quét plugin.",
+      "exception": "Thêm đường dẫn không sao lưu tệp. Mẫu trùng tên ở nhiều nơi vẫn cần đối chiếu bằng tai và vị trí."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm",
+    "concepts": [
+      "browser extra search folders",
+      "thư mục sample",
+      "thêm thư mục vào browser",
+      "thư mục tìm kiếm",
+      "thư mục âm thanh"
+    ],
+    "prerequisites": [
+      "Tệp mẫu"
+    ],
+    "related_skills": [
+      "Quản lý dự án"
+    ],
+    "objective": "Chỉ định vùng tìm kiếm mẫu để mở lại dự án",
+    "beginner": "Chọn thư mục chứa bộ trống thường dùng. Mở Browser, tìm tên thư mục con rồi nghe thử mẫu trước khi đưa vào bài.",
+    "technical": "FL Studio tìm mẫu cả trong các thư mục con của đường dẫn bổ sung khi mở dự án. Đường dẫn quá rộng có thể làm việc tìm kiếm chậm hơn."
+  },
+  {
+    "id": "fl-map",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm",
+    "locator": "Mapping formula",
+    "publisher": "Image-Line",
+    "topics": "mapping formula inverted mapping inverted log scale đảo chiều núm đảo hướng điều khiển",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-21T07:55:33.137783+00:00",
+    "checksum": "1d2ce981d68ce8ec5913684a9b5db2048e3e62b6d61a6b1db0ea5d847403db1a",
+    "section": "Mapping formula · Mapping formula",
+    "title": "Mapping formula",
+    "language": "en",
+    "require_concept": true,
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Remote control settings của liên kết thử, mở Mapping formula. So Default và Inverted trong nhóm Linear bằng cùng một chuyển động chậm.",
+    "revision": "3b11cfff797070ffa264db4ecbc6a800c286e0e7706b64caefc252e3a65e01d2",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "technical",
+    "exercise": {
+      "question": "Làm sao vặn núm sang phải mà tham số lại giảm?",
+      "condition": "Liên kết một nguồn giới hạn hành trình với cutoff trên bản sao. Tắt các đường tự động hóa khác. Thử ba vị trí thấp, giữa và cao với mỗi công thức.",
+      "check": "Ghi thứ tự ba giá trị đích, hát một nốt hoặc phát nốt giữ và kiểm tra hướng tối đi hoặc sáng lên có đổi khi đảo liên kết.",
+      "pitfall": "Đảo pha âm thanh khi muốn đảo hướng chuyển động của núm.",
+      "exception": "Núm xoay vô hạn có thể cần ánh xạ tương đối. Bài này dành cho nguồn có điểm đầu và điểm cuối."
+    },
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm",
+    "concepts": [
+      "mapping formula",
+      "inverted mapping",
+      "inverted log scale",
+      "đảo chiều núm",
+      "đảo hướng điều khiển"
+    ],
+    "prerequisites": [
+      "Liên kết điều khiển"
+    ],
+    "related_skills": [
+      "Ánh xạ tham số"
+    ],
+    "objective": "Đảo chiều biến thiên của tham số so với bộ điều khiển",
+    "beginner": "Thử quan sát cả núm nguồn và núm đích. Khi dùng Inverted, kéo giá trị nguồn lên sẽ làm giá trị đích đi xuống.",
+    "technical": "Default dùng quan hệ trực tiếp 1:1 trên dải chuẩn hóa. Inverted đảo hướng của mối quan hệ. Cảm giác nghe còn tùy đường đáp ứng của tham số đích."
   }
 ]

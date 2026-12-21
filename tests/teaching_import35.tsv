@@ -1,0 +1,13 @@
+source	goal
+fl-import	Import file .mid vào Piano roll
+fl-import	Nhập nốt MIDI mà không ghi đè các nốt cũ trong Piano Roll
+fl-cc-import	Trong FL, nhập CC64 từ MIDI sao cho pedal không lệch nốt?
+fl-cc-import	Khi import MIDI CC có nên bật Realign events không?
+fl-event	Đổi Event Automation thành Automation Clip trong FL thế nào?
+fl-event	Event Editor lưu automation theo pattern nào?
+fl-external	FL gán núm MIDI cho một tham số riêng theo project
+fl-external	Link to controller khác Global Links trong FL ở đâu?
+fl-folders	FL Studio thêm thư mục sample vào Browser thế nào?
+fl-folders	Browser extra search folders có tìm cả thư mục con không?
+fl-map	Mapping formula Inverted hoạt động thế nào?
+fl-map	FL Studio đảo chiều núm điều khiển qua Mapping formula ở đâu?

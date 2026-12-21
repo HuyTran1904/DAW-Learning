@@ -56,6 +56,15 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("quantize","fl-quant")
     if has("peq2|peq 2|fruity parametric eq 2"):
         return lesson("eq","fl-peq2")
+    importing = (has("nhap|nap|import|mo tep|mo file|keo vao") and
+                 (has("midi|file mid|tep mid|cc64|cc") or bool(re.search(r"\.mid\b",q))))
+    importing = importing and not has("xuat|export|render|ban phim|keyboard|midi input")
+    if importing and has("cc64|midi cc|cc automation|pedal|realign events|sustain"):
+        return lesson("import-cc","fl-cc-import")
+    if importing and has("piano roll|pianoroll|not|tep|file|mid|blend|ghi de"):
+        return lesson("import-notes","fl-import")
+    if has("event editor|event automation|edit events|turn into automation clip") and not has("lfo"):
+        return lesson("event-edit","fl-event")
     if not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
     if (has("luu|xuat|export|ghi ra|chuyen sang") and re.search(r"\.mid\b",q)

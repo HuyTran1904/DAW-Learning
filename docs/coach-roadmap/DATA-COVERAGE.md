@@ -51,7 +51,7 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 
 | Nhóm | Đã xếp | Mục tiêu | Còn thiếu |
 | --- | ---: | ---: | ---: |
-| FL Studio và MIDI | 32 | 80 | 48 |
+| FL Studio và MIDI | 38 | 80 | 42 |
 | Nhạc lý và hòa âm | 51 | 70 | 19 |
 | Nhịp, groove và pocket | 22 | 60 | 38 |
 | Giai điệu và sáng tác | 11 | 45 | 34 |
@@ -62,9 +62,9 @@ Chạy `.venv/Scripts/python -m tools.coverage35` tại root. Phép đếm biên
 | Sản xuất giọng hát | 7 | 35 | 28 |
 | Luyện tai | 7 | 20 | 13 |
 | Sản xuất theo thể loại | 7 | 35 | 28 |
-| Tổng | 205 | 500 | 295 |
+| Tổng | 211 | 500 | 289 |
 
-213 bài có bài tập gồm 205 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
+219 bài có bài tập gồm 211 bài xếp vào chỉ tiêu và tám bài kỹ thuật bổ trợ. Tránh tính kép các bài đo phổ, xử lý tín hiệu và thao tác lập trình bên dưới. Chưa có bài tập nào nằm ngoài bảng phân loại ở mốc này.
 
 - fft:Discrete Fourier Transform · Implementation details
 - mir-rms:librosa.feature.rms
@@ -131,3 +131,14 @@ Bài fl-render về phạm vi kết xuất từ [hướng dẫn Image-Line](http
 - [Analyzing Chords](https://musictheory.pugetsound.edu/mt21c/AnalyzingChords.html) · Rút gọn hợp âm có bè nhân đôi để tìm gốc và bass.
 - [Roman Numeral Chord Symbols](https://musictheory.pugetsound.edu/mt21c/RomanNumeralChordSymbols.html) · Đọc hợp âm bằng số La Mã và chuyển mẫu sang giọng khác.
 - [Roman Numerals of Diatonic Seventh Chords](https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html) · Phân biệt chất của hợp âm ba nền và khoảng cách đến âm bảy.
+
+### Nhập MIDI và điều khiển sau a2c7079
+
+6 trang khác nhau, đối chiếu vị trí và checksum ở importMidi/collection.json. Tổng 219 bài trên 212 URL, 211 bài trong chỉ tiêu, 8 bổ trợ. Vẫn chỉ 59 bài được phép nhúng. Chưa chạy trực tiếp FL Studio hoặc thiết bị phần cứng.
+
+- [Piano roll MIDI import](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_midi.htm) · Blend with Existing Data · Chọn đúng bè và giữ các nốt đã viết khi nhập MIDI.
+- [Import MIDI controller data](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_midiimport.htm) · Realign events · Đồng bộ điều khiển pedal và nốt khi nhập dữ liệu riêng.
+- [Event Editor](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_eventeditor.htm) · Turn into Automation Clip · Đưa chuyển động của một núm ra khỏi pattern để chỉnh độc lập.
+- [Linking External Controllers](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm) · Per-Project Links · Tạo liên kết phần cứng riêng cho một dự án.
+- [Browser extra search folders](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm) · Browser extra search folders · Chỉ định vùng tìm kiếm mẫu để mở lại dự án.
+- [Mapping formula](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm) · Mapping formula · Đảo chiều biến thiên của tham số so với bộ điều khiển.

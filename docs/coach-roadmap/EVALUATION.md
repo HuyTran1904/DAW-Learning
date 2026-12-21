@@ -175,3 +175,5 @@ prEval · da35241d5795 sau 13 bài Piano roll. Dev 150/150. Held 128/150 và 139
 notesVerified · 56f1a2da3742. 55 câu phát triển dành cho người mới, ban đầu 41 sai, sau sửa 55 đúng ở truy xuất và ID nguồn API. notesDev phát hiện nhận nhầm ba nốt cuối của vòng Am G F G thành nốt thêu. Ưu tiên nhận vòng đầy đủ trước. notesCheck 57 qua. Dev 150/150 và 240/240 kiểm tra cũ, hội thoại 50/50, fresh 59/60. Held giảm một câu còn 127/150, 138/150, 0,8811. Nguồn đầu 126, 145 ID hợp lệ. Hit@1 và MRR đều FAIL. Không dùng nội dung held để chẩn đoán.
 
 basicsEval · dev 150/150. Held 127/150 và 138/150, MRR 0,8811 FAIL. Nguồn đầu 126, 20 nguồn khác, 4 thiếu, 146 ID có trong kho. Hội thoại 50/50. Không tính 12 câu phát triển mới vào bộ nghiệm thu.
+
+midiEval · 1a29be19df25, 127/150 Hit@1, 138/150 Hit@3 và 0,8811 MRR. 146 ID hợp lệ, 126 kết quả đầu đúng, 4 câu thiếu nguồn. 50/50 hội thoại và 240/240 kiểm tra cũ. Chưa có người đánh giá.
