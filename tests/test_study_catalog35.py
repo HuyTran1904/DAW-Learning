@@ -53,3 +53,20 @@ def test_study_cards_api_is_metadata_only(tmp_path: Path, monkeypatch: pytest.Mo
     assert cards and all(set(c) == {"topic", "group", "publisher", "objective", "prompt", "section"}
                          for c in cards)
     assert (tmp_path / "index" / "state.json").exists()
+
+
+def test_shelf_terms_are_opt_in_metadata_and_honor_revocation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = tmp_path / "index"
+    monkeypatch.setattr(kb, "DEFAULT", root)
+    client = TestClient(create_app(tmp_path / "class.sqlite3"), base_url="http://127.0.0.1")
+    url = "/api/v1/study-cards?include_terms=true"
+    response = client.get(url)
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-store"
+    cards = {r["topic"]: r for r in response.json()}
+    assert "liên ba giả" in cards["ref-omt-three-two"]["terms"]
+    assert "đối âm 2 1" in cards["ref-omt-weak"]["terms"]
+    assert "vocal punch in" in cards["ref-sos-punch"]["terms"]
+    assert all(set(c) <= {"topic", "group", "publisher", "objective", "prompt", "section", "terms"}
+               for c in cards.values())
+    kb.remove("omt-three-two", root)
+    assert all(c["topic"] != "ref-omt-three-two" for c in client.get(url).json())

@@ -496,6 +496,7 @@ export type StudyCard = {
   objective: string;
   prompt: string;
   section: string;
+  terms?: Array<string> | null;
 };
 export type Submission = {
   attempt_id: string;

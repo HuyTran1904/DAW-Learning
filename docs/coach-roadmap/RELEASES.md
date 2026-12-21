@@ -92,3 +92,7 @@ Có thể so A/B và nghe riêng từng bè trong 4 bài đối âm. `coach/coun
 ### Bảy bài về thu giọng · PC
 
 Thêm hướng dẫn chuẩn bị buổi thu, tìm tiếng nhạc lọt vào mic, thu chèn, đặt lời và chỉnh đường tai nghe. Hai bài về biên tập tách riêng chọn cả câu và giữ phụ âm tại điểm nối. Chưa phân tích giọng người học bằng tính năng mới. Thay đổi ở `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py`, `intent.py`, `music_terms.py`, `tools/publishers35.json` và bộ kiểm thử câu hỏi tiếng Việt. Chỉ mục a7169c6844ae không tăng quyền nhúng.
+
+### Tra cứu trực tiếp trên PC
+
+`GET /api/v1/study-cards` giữ nguyên sáu trường mặc định. Thêm tùy chọn `include_terms=true` để nhận danh sách thuật ngữ biên tập sau bước kiểm tra quyền và thu hồi. Đối chiếu tại `api/main.py`, `api/study_catalog.py`, `frontend/src/models.ts`, `frontend/src/StudyShelf.tsx`. Tìm trong bộ nhớ trên máy, không gửi chuỗi tìm kiếm. Các ca bảo vệ hợp đồng API, thu hồi, tìm bằng bàn phím và chỉ mục tách biệt nằm ở `tests/test_study_catalog35.py`, `frontend/e2e/study-cards35.spec.ts` và `frontend/e2e/server.ts`. Không đổi cách xếp hạng truy vấn tự do của Coach.

@@ -24,6 +24,9 @@ export const test = base.extend<{
         ["-u", "-m", "api.e2e", root, port],
         {
           cwd: process.env.DAW_TEST_ROOT || "..",
+          // Keep the index across restarts of this test only. An inherited
+          // DAW_KB can point at a learner's pinned or out-of-date catalog.
+          env: { ...process.env, DAW_KB: join(root, "index") },
           stdio: ["pipe", "pipe", "inherit"],
         },
       );

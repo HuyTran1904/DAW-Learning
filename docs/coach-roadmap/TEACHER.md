@@ -159,3 +159,7 @@ Chữ **Ngân** nghĩa là tiếp tục nốt đang vang, **Nghỉ** là khoản
 Trong Studio, mở **Tìm bài học** và gõ `ghep nhieu take`. Dùng hai lần hát của chính bạn, luôn giữ bản gốc. Chọn một câu mỗi lượt, chỉ phát đường ghép cùng nhạc rồi nghe từ hai phách trước điểm nối. Nếu hụt đầu chữ, hỏi Coach `Khi ghép vocal thì có nên cắt trước phụ âm không?` để thử hai điểm nối.
 
 Khi khó nghe mình trong tai lúc thu, hỏi `Khi thu vocal nhỏ trong tai nghe thì làm sao?`. Kiểm tra đường nghe riêng trước khi chỉnh đầu vào. Nếu cần góp ý về giọng trong bản phối đã làm xong, mô tả rõ bối cảnh đó. Những bài này gợi ý cách thử, chưa xác nhận lỗi trong tệp của bạn.
+
+### Tìm nhanh bài theo tên thường gọi
+
+Trong **Tìm bài học**, gõ `lien ba gia` hoặc `3+3+2`. Gõ `doi am 2:1` để mở bài nốt lướt, `vocal punch in` để tìm cách thu lại một câu. Dòng trên tên bài cho biết cụm từ nào khớp khi bạn dùng tên gọi khác. Một số bài cũ chưa có tên thay thế. Khi chưa thấy bài, bỏ bộ lọc nhóm hoặc dùng vài từ từ câu hỏi mẫu. Tìm theo tiêu đề và thuật ngữ là cách chọn bài trực tiếp. Để hỏi câu dài, dùng ô **Câu hỏi cho Coach**.

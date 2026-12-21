@@ -266,9 +266,9 @@ def create_app(path: Path) -> FastAPI:
             raise ValueError("size")
         return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
 
-    @api.get("/study-cards")
-    def study_list() -> list[StudyCard]:
-        return study_cards(knowledge.DEFAULT)
+    @api.get("/study-cards", response_model_exclude_none=True)
+    def study_list(include_terms: bool = False) -> list[StudyCard]:
+        return study_cards(knowledge.DEFAULT, include_terms=include_terms)
 
     @api.post("/coach-input")
     def coach_input(item: mix_coach.Question) -> bool:

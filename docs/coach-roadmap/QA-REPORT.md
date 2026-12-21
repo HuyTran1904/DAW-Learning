@@ -169,3 +169,11 @@ relationRed · 19/56 câu phát triển ban đầu thiếu hoặc sai kết qu�
 ### Bảy bài về thu giọng từ 5bd0bf0
 
 `singFull` qua 1572 kiểm thử, hai cảnh báo thư viện, 329,60 s. `singPC` build và 85/85 kịch bản PC qua trên hai worker trong 4,8 phút. `singNav` và `singHttp` kiểm tra 349/349 bài về lựa chọn, giải thích, bước kiểm tra và ID. Trung vị 34,1 ms, P95 117,4 ms cho API trên máy trong lần đo này. `singEdge` 7 lượt ngoại tuyến và 7 lượt Ollama khớp nguồn, không có số đo giả. Đã xem ảnh `sos-spilltrue.png`. Chưa thu thử trong phòng thu thực tế. Tìm kiếm trong danh sách còn nhầm các cụm nhiều số và tên thay thế, xem `shelfBeforeStable`.
+
+### Tìm bài theo thuật ngữ từ 46228c3
+
+Thử nghiệm trước sửa `shelfTermsRed` thiếu trường terms. Sau sửa `shelfFocus` 4/4, `termsStale` 8/8. Trên Edge ở 1366×768, `termsJourney` xác nhận 349 thẻ có cùng dữ liệu cơ bản ở hai dạng, thêm tùy chọn với 1265 mục thuật ngữ tính cả trùng. Đã mở bốn bài bằng Enter, kiểm tra hai mẫu nhịp, năm đoạn nghe đối âm, chuyển sang ghép câu hát, hỏi tại sao, đơn giản hóa và hẹn ôn cùng nguồn. Ảnh trong `.local-grading/road35/termsJourney`. Không có yêu cầu ra ngoài ứng dụng trong luồng này. Phiên chạy dùng cơ sở dữ liệu và hồ sơ trình duyệt riêng.
+
+Kiểm tra HTTP riêng trên 8800. 349 chủ đề phân biệt, dữ liệu mặc định 91861 byte và mở rộng 118560 byte, cả hai có `Cache-Control: no-store`. Các danh sách tên thay thế khớp dữ liệu theo mục nguồn. Lỗi đóng socket ở lần chạy toàn bộ được ghi ở BUGS, chưa đánh dấu đã sửa.
+
+Hồi quy cuối trên Windows · `termsFinalFull` qua 1573 kiểm thử Python trong 338,65 s, hai cảnh báo API cũ của Starlette và Altair. `termsFinalUI` lint và 27/27 unit qua. `termsFinalPC` build và 86/86 ca Edge qua trên hai worker trong 5,2 phút. Một traceback 10054 trong lúc đóng kết nối, chưa tái hiện trên 15 lượt `termsTransport` và hai phép thử socket cục bộ. Kết quả chưa xác nhận mọi cấu hình phần cứng và phiên bản DAW.

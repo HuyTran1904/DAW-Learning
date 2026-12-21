@@ -39,7 +39,7 @@ export function StudyShelf({
     }, 15000);
     async function load() {
       try {
-        const response = await fetch("/api/v1/study-cards", {
+        const response = await fetch("/api/v1/study-cards?include_terms=true", {
           signal: controller.signal,
         });
         if (!response.ok) throw Error();
@@ -66,15 +66,32 @@ export function StudyShelf({
   const indexed = useMemo(() => (cards ?? []).map((card) => ({
     card,
     text: words([card.objective, card.prompt, card.section, card.publisher, card.group].join(" ")),
+    aliases: (card.terms ?? []).map((term) => ({
+      key: words(term),
+      label: term.replace(/^(đối âm [124]) 1$/i, "$1:1").replace(/3 3 2$/, "3+3+2"),
+    })),
   })), [cards]);
-  const terms = words(query).split(" ");
+  const normalized = words(query);
+  // Preserve adjacent numbers and their order (3+3+2, 4:1, 3/4).
+  // Prefer whole phrases before allowing a partial word while typing.
+  const parts = normalized.match(/\d+(?: \d+)*|[a-z]+/g) ?? [];
+  const contains = (text: string, term: string) => (" " + text + " ").includes(" " + term + " ");
   const groups = new Map<string, number>();
-  const matches = indexed.filter(({ card, text }) => {
-    if (!terms.every((term) => text.includes(term))) return false;
-    groups.set(card.group, (groups.get(card.group) ?? 0) + 1);
-    return true;
+  const matches = indexed.flatMap(({ card, text, aliases }) => {
+    const exact = normalized && contains(text, normalized);
+    const alias = normalized ? aliases.find(({ key }) => contains(key, normalized)) : undefined;
+    const partial = parts.every((part) =>
+      /^\d/.test(part) ? contains(text, part) : text.includes(part),
+    );
+    if (!exact && !alias && !partial) return [];
+    return [{ card, label: exact ? undefined : alias?.label, precise: !!(exact || alias) }];
   });
-  const results = group ? matches.filter(({ card }) => card.group === group) : matches;
+  const preferPhrase = normalized.includes(" ") && matches.some((m) => m.precise);
+  const visible = matches.filter((m) => !preferPhrase || m.precise);
+  for (const { card } of visible) {
+    groups.set(card.group, (groups.get(card.group) ?? 0) + 1);
+  }
+  const results = group ? visible.filter(({ card }) => card.group === group) : visible;
 
   function openLesson(card: StudyCard) {
     modal.current?.close();
@@ -166,7 +183,7 @@ export function StudyShelf({
                   onClick={() => update(query, name)}
                 >
                   {name || "Tất cả"}
-                  <span>{name ? (groups.get(name) ?? 0) : matches.length}</span>
+                  <span>{name ? (groups.get(name) ?? 0) : visible.length}</span>
                 </button>
               ))}
             </div>
@@ -185,13 +202,13 @@ export function StudyShelf({
                     </button>
                   </>
                 )}
-                {results.map(({ card }) => (
+                {results.map(({ card, label }) => (
                   <button
                     key={card.topic}
                     type="button"
                     onClick={() => openLesson(card)}
                   >
-                    <small>{card.group} · {card.publisher}</small>
+                    <small>{card.group} · {card.publisher}{label && ` · ${label}`}</small>
                     <strong>{card.objective}</strong>
                     <span>{card.prompt}</span>
                     <ChevronRight size={18} aria-hidden="true" />

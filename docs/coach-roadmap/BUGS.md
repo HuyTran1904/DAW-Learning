@@ -108,3 +108,12 @@ Lần `partsFull` lỗi khi chọn Lịch sử ABX với AppTest. Thời gian ch
 ### Tránh nhầm chỉnh sửa giọng với độ lớn bản phối
 
 Cụm “cắt nhỏ” trong câu hỏi về comping từng làm Coach chọn bài giọng chìm. Đã giữ bối cảnh chỉnh sửa các lượt hát. Đường âm trong tai ca sĩ khi thu và giọng nhỏ trong bản phối được kiểm tra riêng bằng `tests/test_paraphrases35.py` và `tests/teaching_vocal35.tsv`. Các khuyến nghị vẫn cần kiểm tra trên đường tín hiệu tại máy.
+
+### Tìm bài và cách ly chỉ mục
+
+- Trên Edge, tìm “liên ba giả” từng ra bài về bước nhảy, “đối âm 2:1” ra bài về verse, “vocal punch in” không có bài. Bộ lọc cũ tách số và chấp nhận một lần xuất hiện cho nhiều vị trí. Bộ lọc mới xét cụm số theo thứ tự, ưu tiên cụm đầy đủ, đối chiếu thêm các tên thay thế. `shelfBeforeStable` và `shelfAfter` ghi lại chín truy vấn.
+- Lần thử `shelfPC` có hai ca trượt vì thư mục cũ chứa chỉ mục eaff177cd966. Cùng mã trên thư mục mới `termShelfFresh` qua 4/4. Máy chủ con của Playwright giờ tạo chỉ mục trong thư mục tạm riêng của ca kiểm thử, giữ qua thao tác khởi động lại trong cùng ca. `termsStale` cố ý truyền lại đường dẫn tới chỉ mục cũ. 8/8 qua với hai worker, hash của tệp trạng thái cũ không đổi. Không xóa hoặc đổi chỉ mục cũ.
+
+### PC · kiểm tra lại lỗi đóng kết nối
+
+Trong `termsFinalPC/edge.log` có một ngoại lệ `WinError 10054` tại `_ProactorBasePipeTransport._call_connection_lost` khi Python 3.11 trên Windows gọi shutdown. Dòng log nằm cạnh các ca ngày học, hội thoại và kéo thả, chưa xác định ca gây lỗi vì chạy hai worker. `termsTransport` lặp ba nhóm đó ba lần (15/15) không thấy lại ngoại lệ. `socketProbe` và `socketKeep` thử 32 GET trên máy chủ E2E riêng gồm đọc bình thường và đóng sớm, tất cả có trạng thái HTTP 200, không tái hiện. Giữ trạng thái theo dõi, không tắt ghi log. Nếu lặp lại, cần đánh dấu từng tiến trình máy chủ và thời điểm ngắt theo worker trước khi sửa vòng đời kết nối.

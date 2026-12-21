@@ -18,7 +18,7 @@ test(
     const open = coach.getByRole("button", { name: "Tìm bài học" });
     const modal = page.getByRole("dialog", { name: "Tìm bài học" });
     const search = modal.getByRole("searchbox");
-    await page.route("**/api/v1/study-cards", (route) => route.abort(), { times: 1 });
+    await page.route("**/api/v1/study-cards*", (route) => route.abort(), { times: 1 });
     await open.click();
     await modal.getByRole("button", { name: "Tải lại danh sách" }).click();
     const topics = modal.getByRole("group", { name: "Nhóm kỹ năng" });
@@ -90,5 +90,35 @@ test(
     await ask.press("Enter");
     await expect(article).toBeVisible();
     await expect(article.getByText("Giải thích và cách kiểm tra", { exact: true })).toHaveCount(0);
+  },
+);
+
+
+test(
+  "PC lesson search respects ratios, aliases, and repeated numbers",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    await coach.getByRole("button", { name: "Tìm bài học" }).click();
+    const shelf = page.getByRole("dialog", { name: "Tìm bài học" });
+    const search = shelf.getByRole("searchbox");
+    const titles = shelf.locator(".shelfItems strong");
+    for (const [query, title] of [
+      ["vocal punch in", "Giữ cảm giác liền mạch khi thu lại một câu"],
+      ["mix tai nghe cho ca si", "Điều chỉnh tương quan giọng và nhạc khi hát"],
+      ["3+3+2", "Nghe nhóm 3+3+2 khác với chia ba đều"],
+      ["lien ba gia", "Nghe nhóm 3+3+2 khác với chia ba đều"],
+      ["doi am 2:1", "Đặt nốt lướt vào nửa sau của ô"],
+    ]) {
+      await search.fill(query);
+      await expect(titles).toHaveText([title]);
+    }
+    await expect(shelf.locator(".shelfItems small")).toContainText("đối âm 2:1");
+    await shelf.screenshot({ path: info.outputPath("ratio-search.png") });
+    await search.press("Enter");
+    await expect(coach.locator("article a[href*='secondSpecies.html']")).toHaveCount(1);
+    await expect(coach.getByRole("group", { name: "Nốt của từng bè" })).toBeVisible();
   },
 );
