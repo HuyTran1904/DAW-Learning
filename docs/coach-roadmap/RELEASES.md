@@ -96,3 +96,7 @@ Thêm hướng dẫn chuẩn bị buổi thu, tìm tiếng nhạc lọt vào mic
 ### Tra cứu trực tiếp trên PC
 
 `GET /api/v1/study-cards` giữ nguyên sáu trường mặc định. Thêm tùy chọn `include_terms=true` để nhận danh sách thuật ngữ biên tập sau bước kiểm tra quyền và thu hồi. Đối chiếu tại `api/main.py`, `api/study_catalog.py`, `frontend/src/models.ts`, `frontend/src/StudyShelf.tsx`. Tìm trong bộ nhớ trên máy, không gửi chuỗi tìm kiếm. Các ca bảo vệ hợp đồng API, thu hồi, tìm bằng bàn phím và chỉ mục tách biệt nằm ở `tests/test_study_catalog35.py`, `frontend/e2e/study-cards35.spec.ts` và `frontend/e2e/server.ts`. Không đổi cách xếp hạng truy vấn tự do của Coach.
+
+### Mốc PC e88f4d0 · 21/12/2026
+
+105d9f4 cải thiện hiểu câu hỏi tiếng Việt. e6de7f4 thêm 21 bài Open Music Theory và cặp nhịp. 5bd0bf0 thêm nghe từng bè. 46228c3 thêm 7 bài Sound On Sound. e88f4d0 sửa tìm theo tên gọi và tách chỉ mục kiểm thử. Trạng thái kỹ thuật đã xác minh trên PC trong QA-REPORT, chưa phát hành. P2 còn 159 bài, P3 chưa đạt Hit@1 và MRR. P9 còn kiểm định độc lập. Tiếp tục theo NEXT.md trong docs/coach-roadmap.
