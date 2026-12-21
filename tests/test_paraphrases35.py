@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -115,3 +115,25 @@ def test_live_cues_without_accents_and_explicit_platforms(tmp_path: Path) -> Non
                      "Follow Actions", "Connect Density", "Groove Velocity", "Pattern toggles"):
             answers = kb.search(f"Cách dùng {term} trong {host}", tmp_path)[1]
             assert not any(row["id"].startswith("live-") for row in answers)
+
+
+def test_chord_and_melodic_context_survives_accent_folding(tmp_path: Path) -> None:
+    for row in csv.DictReader(Path(__file__).with_name("teaching_relations35.tsv").read_text("utf8").splitlines(),
+                              delimiter="\t"):
+        answer = coach(Question(question=fold(row["goal"])), root=tmp_path)
+        assert answer.sources and answer.sources[0].id.startswith(row["source"] + ":"), row["goal"]
+
+
+def test_distinct_musical_roles_do_not_share_ambiguous_words() -> None:
+    from coach.task_concepts import facets
+    from coach.chord_search import chord_topics
+
+    assert "Inverted Triads" in chord_topics("Re Fa La, de Fa o duoi la dao may?")
+    assert "Inverted Triads" not in chord_topics("Đô Rê Mi là đảo mấy?")
+    assert "Inverted Triads" not in chord_topics("Đảo một quãng ba trưởng trên Đô")
+    assert "Learning Music · Make basslines" not in facets("Bass đứng yên trong khi hòa âm đổi")
+    assert "Learning Music · Make basslines" in facets("Bass đi cùng trống và hòa âm")
+    assert "Anticipation" in facets("Nốt đón xuất hiện trước hợp âm mới")
+    assert "Anticipation" not in facets("Nhiều hợp âm mỗi ô làm nhịp dồn hơn")
+    assert "How to Write Jazz Chords" in facets("Cách viết hợp âm chín trong jazz")
+    assert "Jazz Chord Voicings" not in facets("Muốn viết hợp âm bảy từ ba nốt thì sao?")

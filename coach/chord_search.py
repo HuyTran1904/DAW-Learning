@@ -49,7 +49,7 @@ def note_names(text:str) -> tuple[str,...]:
     """Keep letters and accidentals, including enharmonic spellings."""
     text=text.replace("♯","#").replace("♭","b")
     spoken=[m for m in _SPOKEN.finditer(text)
-            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi|bao nhieu|may|mot)\b",text[m.end():]))]
+            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi|bao nhieu|may|mot|dao|the dao)\b",text[m.end():]))]
     if len(spoken)>=2:
         return tuple(_SOLFEGE[fold(m[1])]+({"thang":"#","giang":"b"}.get(fold(m[2] or ""),m[3] or ""))
                      for m in spoken)
@@ -58,7 +58,11 @@ def note_names(text:str) -> tuple[str,...]:
 
 def written_pitch_topics(text:str, query:str) -> set[str]:
     """Recognize a notated example in any key, including Vietnamese fixed do."""
-    pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(text)]
+    inversion = re.search(r"\b(?:the dao|dao may|dao thu|dao mot|dao hai|dao [12])\b", query)
+    # Lowercase do/re are also common Vietnamese words. Only interpret these
+    # spellings as notes inside a question explicitly about inversion.
+    spelled = re.sub(r"\b(do|re)\b", lambda m: m[0].title(), text) if inversion else text
+    pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(spelled)]
     names=list(_NAMED_CHORD.finditer(query))
     if len(names)==2 and names[0][1]==names[1][1]:
         qualities={m[2] for m in names}
@@ -81,6 +85,12 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
         if offsets[1]==6:
             return {"Augmented and Diminished Intervals"}
         return {"Introduction to Intervals"}
+    if inversion and len(set(pitches)) == 3:
+        # A learner may repeat one of the three names to specify the bass.
+        for root in set(pitches):
+            intervals = sorted({(p - root) % 12 for p in pitches})
+            if intervals in ([0, 3, 6], [0, 3, 7], [0, 4, 7], [0, 4, 8]):
+                return {"Inverted Triads"}
     if len(pitches)==3 and offsets[1] in {1,2,10,11} and first==pitches[-1] and re.search(
             r"\b(?:tro ve|quay lai|ve lai|tro lai|quay ve)\b",query):
         return {"Neighbor Tones"}

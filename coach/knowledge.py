@@ -527,6 +527,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             return generation, selected
     matches_by_section=matching_sections(query[:500])
     relations=facets(query)
+    if "Inversion of Intervals Explained" in relations:
+        # A request to name the resulting interval is about inversion.
+        matches_by_section.pop("Introduction to Intervals", None)
     # "trong âm giai" means "in a scale". Folding also spells it "trọng âm" (accent).
     if "trong am" in original and ("trong âm" in query.casefold() or "trong am giai" in original) and "trọng âm" not in query.casefold():
         original.discard("trong am")

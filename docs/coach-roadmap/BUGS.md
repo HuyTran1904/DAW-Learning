@@ -89,3 +89,5 @@ Live 12 · Bộ kiểm thử phát triển liveRed thất bại trước khi th�
 Phép thử trình duyệt liveEdge trỏ tới 8793 của mốc trước, cả 18 lượt không khớp. Dừng máy chủ đó và chạy liveChecked với 8794, xác nhận đủ 321 bài và chỉ mục 6d2b6b63b0fc ở từng lượt. Phép đối chiếu liveHttp ban đầu so URL trần, bỏ quên fragment trỏ tới locator nên báo 321 khác biệt. liveHttpChecked so cả URL và vị trí mã hóa, 321/321 đúng. Không sửa dữ liệu hoặc bỏ kiểm tra locator để xử lý sai lệch.
 
 Theo dõi WinError 10054 ở livePC/edge.log, một lần khi asyncio đóng kết nối. Không thấy trên 21 lượt lặp liveRepeat. Nếu tái hiện, đối chiếu trình tự ngắt kết nối trình duyệt và vòng đời socket trong api/e2e.py. Giữ nguyên ghi lỗi đến khi có kiểm thử tái hiện ổn định.
+
+Câu nhạc lý tiếng Việt · Nhầm “trong khi” với trống, “dồn” với đón và “là đảo” không dấu với nốt La. Giữ ràng buộc về các nốt trong hợp âm ba khi nhận diện câu hỏi đảo mấy. Xét chuyển động giữa nốt, ngữ cảnh xếp bè, tiết tấu hòa âm và kiểu kết câu trong coach/chord_search.py, task_concepts.py và knowledge.py. Bài có thể đúng chủ đề nhưng người học vẫn cần tự đối chiếu ví dụ với hợp âm thực tế.
