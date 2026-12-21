@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -186,3 +186,21 @@ def test_monitor_level_and_editing_do_not_replace_mix_advice(tmp_path: Path, pro
     result = coach(Question(question=prompt), root=tmp_path)
     assert result.topic == "ref-" + source
     assert not result.observations and not result.clips
+
+
+def test_no_topic_from_homographs_or_software_name(tmp_path: Path) -> None:
+    for text in ("Sóng sin là gì?", "Song sin la gi?", "Sóng vuông là gì?"):
+        assert "pop-form" not in {r["id"] for r in kb.search(text, tmp_path)[1]}
+    assert kb.search("How does song form work?", tmp_path)[1][0]["id"] == "pop-form"
+    assert not kb.search("Audacity có bán đàn guitar không?", tmp_path)[1]
+
+
+def test_named_web_audio_nodes_keep_the_correct_tool(tmp_path: Path) -> None:
+    nodes = {kb.fold(r["title"]) for r in kb.catalog() if r["id"].startswith("web-")}
+    for node in nodes:
+        assert kb.platforms({node}) == {"Web Audio"}
+    assert not kb.platforms({"node"})
+    q = "So sánh màu tiếng sine và square khi nghe OscillatorNode"
+    results = kb.search(q, tmp_path)[1]
+    assert results and results[0]["id"] == "web-wave"
+    assert not any(row["id"].startswith("aud-") for row in results)

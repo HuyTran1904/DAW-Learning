@@ -81,6 +81,7 @@ export function CoachPlayer({
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
         halt();
+        seek(0);
         say("Đã dừng");
       }
     }

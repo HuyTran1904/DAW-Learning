@@ -76,3 +76,43 @@ test(
     expect(errors).toEqual([]);
   },
 );
+
+test(
+  "PC Coach plays the requested beat frequency and retains the tones only on follow-up",
+  { tag: "@pc" },
+  async ({ page, server }, info) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    const article = coach.locator("article");
+    const button = (name: string) => article.getByRole("button", { name, exact: true });
+    await input.fill("Hai âm 440 và 443 Hz phát chung có mấy nhịp phồng?");
+    await input.press("Enter");
+    await expect(article).toContainText("443 − 440 = 3 Hz");
+    await expect(article).toContainText("333 ms");
+    await expect(article.locator(".sourceNote")).toContainText("Thử thêm");
+    await expect(article.locator(".sourceNote")).toBeVisible();
+    const note = await article.locator(".sourceNote").boundingBox();
+    expect(note?.height).toBeLessThan(80);
+    await button("B · 440 và 443 Hz").click();
+    await expect(coach).toContainText("Đang nghe B · 440 và 443 Hz");
+    const slider = coach.getByLabel("Vị trí trong đoạn nghe");
+    await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(0.1);
+    await page.keyboard.press("Escape");
+    await expect(slider).toHaveValue("0");
+    await article.screenshot({ path: info.outputPath("beats.png") });
+    await button("Tại sao lại như vậy?").click();
+    await coach.getByRole("button", { name: "Hỏi Coach", exact: true }).click();
+    await expect(article).toContainText("độ lệch pha");
+    await expect(button("B · 440 và 443 Hz")).toBeVisible();
+    await input.fill("Hai nốt 300 Hz và 300,5 Hz tạo phách gì?");
+    await input.press("Enter");
+    await expect(article).toContainText("300,5 − 300 = 0,5 Hz");
+    await expect(article).toContainText("2000 ms");
+    await expect(button("B · 440 và 443 Hz")).toHaveCount(0);
+    await button("B · 300 và 300,5 Hz").click();
+    await expect(coach).toContainText("Đang nghe B · 300 và 300,5 Hz");
+  },
+);

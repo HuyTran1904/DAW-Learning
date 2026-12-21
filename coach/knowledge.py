@@ -215,6 +215,12 @@ def platforms(words: set[str]) -> set[str]:
     if products:
         return products
     names = {name for name, aliases in _HOSTS.items() if not aliases.isdisjoint(words)}
+    # An API node identifies Web Audio even without a browser name.
+    # Avoid treating a generic word such as "node" as a platform.
+    if any(w.endswith("node") for w in words) and any(
+        fold(r["title"]) in words for r in catalog() if r["id"].startswith("web-")
+    ):
+        names.add("Web Audio")
     if not names and "fruity" in words and any(
         r["title"].startswith("Fruity ") and fold(r["title"]) in words
         for r in catalog() if r["id"].startswith("fl-")
@@ -544,6 +550,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
             matches_by_section.setdefault("ConvolverNode · buffer",set()).add("impulse response")
         if original & {"loc thong thap","lowpass","lowpass filter","low pass"}:
             matches_by_section.setdefault("BiquadFilterNode · frequency",set()).add("lowpass filter")
+    # Preserve "song" in English while keeping Vietnamese waveforms and
+    # everyday words out of the song-structure lesson.
+    vietnamese_song = bool(original & {"song sin","song vuong","song am","dang song"}) or (
+        bool(re.search(r"\b(?:sóng|sống|sông)\b", query, re.I)) and not re.search(r"\bsong\b", query, re.I)
+    )
     # A common request prefix folds to "huong dan". Its final word is not an instrument.
     query=re.sub(r"(?i)\b(?:hướng\s+dẫn|huong\s+dan)\b"," ",query[:500])
     query=expand_music(query)
@@ -615,7 +626,12 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 if not bilingual and not phrases_found and len(meta&tokens)<2 and not (terms(r["section"])&tokens-{"the","a","of","to","in","and","i","minor","major","chords","form","how","music","simple","tone","tones"}):
                     continue
             matches=meta&tokens
+            if vietnamese_song and r["section"]=="Song forms":
+                matches.discard("song")
             bonus=terms(r["note"])&tokens
+            # A software name alone does not identify an editing operation.
+            if not bilingual and not phrases_found and matches == {"audacity"} and len(bonus - matches) < 3:
+                continue
             if not bilingual and not phrases_found and not matches and len(bonus)<3:
                 continue
             if not bilingual and not phrases_found and not matches-{"trung","hoa","keo","dai","luu","dien","tinh","nhan","chon","vung","dan","ban","ten","trang","bo","choi","dem","tin","sang","thi","roi","van","di","noi","the","y","diem"}:

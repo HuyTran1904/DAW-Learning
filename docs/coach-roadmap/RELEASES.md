@@ -104,3 +104,7 @@ Thêm hướng dẫn chuẩn bị buổi thu, tìm tiếng nhạc lọt vào mic
 ### Mười bài luyện tai và thử nhận diện X · từ 57921d5
 
 Nguồn và phân bổ ở `coach/coach_notes.json`, `references.tsv`, `study_groups.json`, `collect.py` và `tools/publishers35.json`. Tạo âm ở `coach/mix_examples.py`, chỉ cho gọi theo bài có mẫu tại `api/teaching.py`. Thêm `frontend/src/ListeningComparison.tsx`, tích hợp ở `CoachPlayer.tsx`, `MixCoach.tsx`, `mix.css`. Kiểm thử bằng `tests/test_aural_examples35.py`, `tests/test_paraphrases35.py`, `tests/teaching_aural35.tsv` và `frontend/e2e/aural35.spec.ts`. Không thay đổi SQLite và không dùng mẫu âm bên ngoài.
+
+### Bản thử PC sau 58485e1
+
+Hiểu 22 cách hỏi mở về luyện tai và các biến thể. Khi có hai tần số thích hợp, tính phách giao thoa trực tiếp trong coach/interference.py, dựng câu trả lời tại api/interference_lesson.py, hỗ trợ hỏi tiếp và kiểm tra thu hồi nguồn. Escape đặt lại con trỏ nghe. Tách hướng dẫn thao tác Web Audio, Audacity và từ dễ nhầm sau khi bỏ dấu. Chỉ mục mới 96455af48f40 được chuẩn bị khi khởi động, tiếp tục tôn trọng rollback đã ghim. Chưa thay phiên bản phát hành. Chưa đạt P3 và P9.

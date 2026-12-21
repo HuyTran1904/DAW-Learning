@@ -121,3 +121,9 @@ Trong `termsFinalPC/edge.log` có một ngoại lệ `WinError 10054` tại `_Pr
 ### Thử nhận diện X
 
 `auralRed` trước khi thêm bài không khớp nguồn, `auralAudioRed` lỗi 7 ca đo trước khi dựng tín hiệu. `auralGreen` qua 28 phép thử. Lượt đầu `auralFocus` dùng chuỗi “B, X” khớp cả trạng thái chưa phát mẫu nào. Đã kiểm tra trạng thái sau khi A phát thực sự rồi mới đổi sang B, so chính nội dung WAV và hệ số phát của X. `auralRepeat` đạt ba lần trên hai worker. Đã sửa khoảng trống ở tiêu đề và phản hồi sau khi xem ảnh, trả tiêu điểm về nút nghe khi sang lượt.
+
+### Tra cứu luyện tai và dừng nghe
+
+Năm lỗi ban đầu ở interferenceRed khi hỏi cặp tần số. Bổ sung kiểm tra phổ từng WAV, hỏi tiếp, thu hồi nguồn, giới hạn biên và ngữ cảnh bài luyện tai. Bốn lỗi tra cứu còn lại trong 22 câu tự biên soạn liên quan đến từ “lúc” và mục từ song ngữ. Lần chạy pairFull có 6 kiểm thử thất bại vì thiếu mục từ và bỏ sót cách hỏi cũ về tâm dạng sóng và tiếng nổ đĩa than. Đã sửa theo ngữ cảnh. Nhận diện tên node Web Audio để loại hướng dẫn công cụ khác khi hỏi về một API cụ thể.
+
+pairPC qua 87/88. Escape ngừng phát nhưng con trỏ còn ở 0,146 s. Đồng bộ thao tác với nút Dừng nghe, không đổi cách chuyển mẫu cùng vị trí. pairFix qua 4/4. Nhãn ví dụ thêm trong nguồn ban đầu chiếm khoảng trống lớn, đã kiểm tra lại ở 1366×768 và ràng buộc chiều cao ghi chú trong acousticLayout. Lượt acousticEdge còn so sánh với mã chỉ mục cũ 406229a10cca. Đối chiếu giá trị mới qua state.json, HTTP và công cụ điều hướng, chạy lại trên cùng 20 trường hợp ở acousticFinalEdge.

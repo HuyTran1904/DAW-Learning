@@ -35,6 +35,43 @@ _ROOT="chủ|chủ âm|hợp âm chủ|tonic|bậc i|bậc một|bậc 1"
 _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dưới"
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Beats · Physclips · beat frequency":[
+        ("hai sóng sin|hai âm|hai nốt|hai dây|hai tiếng|hai tần số|lên dây|so dây",
+         "lệch|gần bằng nhau|gần cùng|rất ít|gần nhau|gần trùng|cách nhau ít|nhịp đập",
+         "phồng|phách|nhịp đập|lúc to|lúc mạnh|chậm dần|nhanh dần|rung lên"),
+        ("lên dây đàn|so dây|chỉnh dây", "nhịp đập|giao thoa|tiếng phồng"),
+    ],
+    "Chirp · Interpolation":[
+        ("tiếng còi|tiếng hú|âm thử|âm sin|tiếng sin|sóng sin","trầm lên cao|cao xuống trầm|tăng dần tần số|quét từ"),
+        ("tần số|hz","quãng tám|quãng 8|octave","tăng đều|giảm đều|tăng dần|quét|tuyến tính"),
+    ],
+    "Noise · Pink noise":[
+        ("nhiễu|tiếng xì|tiếng ồn|noise","trắng|white","hồng|pink"),
+    ],
+    "Tone · Waveform":[
+        ("sin|sine|hình sin","vuông|square","cao độ|nghe|màu|họa âm|bồi âm|tiếng|cùng nốt"),
+    ],
+    "Tremolo · Frequency (Hz)":[
+        ("tiếng đàn|mức âm|độ lớn|âm lượng|một nốt|nốt ngân","to nhỏ|nhấp nhô|lúc to|rung lên",
+         "chu kỳ|theo nhịp|đều đặn|tốc độ|cao độ|đều đều"),
+    ],
+    "Reverse · end of the audio":[
+        ("đảo chiều|phát ngược|đảo ngược|chạy ngược","cymbal|tiếng gõ|tiếng đàn|tiếng trống|tiếng vang|sample|mẫu âm"),
+        ("đuôi tiếng|đuôi âm|phần đuôi","vang lên trước|về đầu|nghe trước|lên trước|ra trước","đầu âm|đầu tiếng|tiếng gõ|phách"),
+    ],
+    "Echo · Delay time (seconds)":[
+        ("tiếng vọng|tiếng dội|tiếng nhại|echo","cách nhau|giãn ra|khoảng trễ|khoảng nghỉ|nhỏ dần|xa hơn"),
+    ],
+    "Wahwah · moving band-pass filter":[
+        ("guitar|tiếng đàn|âm sắc","khẩu hình|tiếng oa|tiếng oeo","đổi|thay đổi|liên tục|dao động"),
+        ("thông dải|band pass|bandpass","chạy qua lại|quét qua lại|di chuyển|lên xuống","đàn|tiếng|âm sắc|guitar|lfo"),
+    ],
+    "Distortion · Hard Clipping":[
+        ("cắt phẳng|đỉnh phẳng|bẹt đỉnh|đỉnh bẹt|xén phẳng|đỉnh vuông","họa âm|bồi âm|ráp|gắt|méo tiếng|sóng sin"),
+    ],
+    "Change Speed and Pitch · Speed Multiplier":[
+        ("băng|tốc độ|tiếng|phát","nhanh gấp đôi|chạy nhanh|chạy chậm|nhanh hơn|phát nhanh","lên tông|lên cao|cao lên|đổi cao độ|xuống tông|thấp xuống"),
+    ],
     "Half Steps and Whole Steps":[("một cung|nguyên cung|1 cung|cả cung","nửa cung|bán cung|bán âm","phím|đàn|piano|bao nhiêu|mấy|bằng")],
     "Minor Key Signatures":[("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","thứ|minor")],
     "Major Key Signatures":[("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","trưởng|major")],
@@ -182,8 +219,8 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "librosa.beat.beat_track":[("librosa","phách|tempo|bpm|beat|nhịp")],
     "librosa.onset.onset_detect":[("librosa","vào nốt|đầu tiếng|đầu âm|đầu nốt|khởi đầu|bắt đầu|điểm tấn công|kiếm onset|onset|tiếng gõ")],
     "librosa.feature.rms":[("librosa","rms|năng lượng|mức tín hiệu|độ lớn")],
-    "Normalize · Remove DC offset":[("audacity|dạng sóng|waveform","lệch|lệch tâm|dc|về tâm|thành phần một chiều|đường giữa|lệch khỏi")],
-    "Click Removal":[("audacity|bản thu","lách tách|tách tách|tiếng nổ nhỏ|tiếng tách|tiếng click")],
+    "Normalize · Remove DC offset":[("audacity|dạng sóng|waveform","lệch|lệch tâm|dc|về tâm|thành phần một chiều|đường giữa|lệch khỏi|đường 0|trục 0|mốc không")],
+    "Click Removal":[("audacity|bản thu|vinyl|đĩa than","lách tách|tách tách|tí tách|tiếng nổ lẻ|tiếng nổ nhỏ|tiếng tách|tiếng click|âm click")],
     "Recommendation BS.1770-5":[("chuẩn|khuyến nghị|phát sóng|đo|tiêu chuẩn","mức to|độ lớn chương trình|lufs|đỉnh thật|đỉnh thực|đỉnh liên mẫu|đỉnh nội suy|true peak|dbtp|độ lớn tích hợp")],
 }
 
@@ -203,7 +240,7 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
     # when Vietnamese tone marks are removed.
     task = re.sub(r"\btrong (?:khi|lúc|luc)\b", "đồng thời", original)
     task = re.sub(r"\b(?:dồn|don(?= hon\b))\b", "dày lên", task)
-    task=normalized(re.sub(r"\blúc\b","thời điểm",task))
+    task=normalized(re.sub(r"\blúc\b(?!\s+(?:to|mạnh|nhỏ|yếu)\b)","thời điểm",task))
     # "Giải thích" asks for an explanation, not resolution of a dissonance.
     words=re.sub(r"\bgiai thich\b"," ",task).split()
     spans:dict[str,list[tuple[int,int]]]={}

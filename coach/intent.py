@@ -172,7 +172,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("hat","fl-velocity","creative")
     recovery = (has("bass") and has("sau (?:cu )?kick") and has("tro lai|hoi lai|phuc hoi")
                 and has("cham|nhanh|decay|peak controller|release"))
-    if not recovery and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+    tuning_beats = has("len day dan|so day|chinh day") and has("nhip dap|giao thoa|tieng phong")
+    if not (recovery or tuning_beats) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
     # about the recording monitor path, not the finished vocal balance.
@@ -184,6 +185,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     def unclear(reason: str=AMBIGUOUS) -> Intent:
         return Intent(text,"","clarify",clarify=reason)
 
+    # Two explicitly combined tones are an acoustics question. Only a
+    # complete pair of nearby pitches is eligible, never a file or time selection.
+    if "hz" in q:
+        from .interference import SOURCE as BEATS_SOURCE, read_pair
+        if read_pair(text):
+            return lesson("interference", BEATS_SOURCE, "knowledge")
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
     # Only ratios attached to a counterpoint term describe voices.

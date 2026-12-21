@@ -225,3 +225,9 @@ Các lệnh kiểm tra hội thoại, phạm vi, fresh, validation, test, holdou
 ### Luyện tai · 406229a10cca
 
 20 câu phát triển ở dạng gốc, bỏ dấu và thêm lời dẫn đều xác định đúng bài và nguồn. Các phép thử `auralEval` đạt 150/150 dev. Tập held giữ 127/150 đúng đầu, 138/150 trong ba, MRR@5 0,8811. Nguồn đầu 126 đúng, 19 khác, 5 thiếu, không có ID lạ. Cổng P3 vẫn FAIL. Hội thoại, phạm vi, fresh, validation, test, holdout và blind thoát mã 0. Không kiểm tra dữ liệu từng câu của tập độc lập. Đánh giá sư phạm vẫn mở.
+
+### Thử nghe hai âm và ngôn ngữ luyện tai · 96455af48f40
+
+acousticEval đạt 150/150 trên tập phát triển. Bộ held giữ Hit@1 127/150 (84,67%), Hit@3 138/150 (92%) và MRR@5 0,8811. FAIL ở Hit@1 và MRR. 126 nguồn đầu đúng, 19 khác, 5 thiếu và 0 định danh lạ. Hội thoại 50/50, phân loại ngoài phạm vi và cần làm rõ 60/60. Fresh nội bộ 57/60 đúng đầu, 59/60 trong ba, MRR 0,9667. Validation, test, holdout và blind cũ đều trả mã 0. Chưa có chứng nhận độc lập về dạy học hoặc từng phát biểu.
+
+acousticMini dùng MiniLM đa ngôn ngữ trên CPU, 59 bài đủ quyền. Trong 20 câu held của thử nghiệm nhỏ, FTS 18/20 đúng đầu, dense 8/20, hybrid 19/20, rerank 17/20, serving 19/20. Phạm vi này khác tập 150 câu. Không suy rộng ra toàn bộ kho hay thay đổi quyền sử dụng.

@@ -8,6 +8,8 @@ from threading import BoundedSemaphore
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
+from coach.interference import SOURCE as BEATS_SOURCE, recall_pair
+from .interference_lesson import illustrate_interference
 from .pitch_lesson import illustrate_pitch
 from .counterpoint_lesson import illustrate_counterpoint
 from .rhythm_lesson import illustrate_rhythm
@@ -179,6 +181,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if q.previous.startswith("ref-") and q.question=="ôn kiến thức":
                 if q.previous.startswith("ref-bass-") and recall_examples(q.previous):
                     version,candidates=kb.lookup((INVERSION_SOURCE,),root)
+                elif recall_pair(q.previous):
+                    version,candidates=kb.lookup((BEATS_SOURCE,),root)
                 elif example := recall_pitch(q.previous):
                     version,candidates=kb.lookup((example.source,),root)
                 else:
@@ -265,6 +269,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         # the source and active generation again after rendering below.
         illustrate(q,result)
         illustrate_pitch(q,result)
+        illustrate_interference(q,result)
         if result.demo_seconds:
             result.mode="Minh họa trên máy"
         elif q.local and result.scope=="knowledge" and (private_text(q) or BLOCK.search(fold(q.goal))):

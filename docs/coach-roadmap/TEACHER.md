@@ -173,3 +173,9 @@ Trong Studio, chọn **Tìm bài học** → **Luyện tai**, thử tìm `nhiễ
 3. Bấm **Thử lượt khác** để chọn lại X ngẫu nhiên. Có thể nhận lại cùng mẫu. Nhấn Esc để dừng. **Về nghe có hướng dẫn** hiện lại dạng sóng. Lượt thử này không được dùng để cộng điểm hay suy ra thành thạo.
 
 Với bài tốc độ, để trình phát ở 1×. Với bài nhịp phồng, so mẫu có độ lệch 2 Hz và 5 Hz. Đếm trong một giây và nghe lại khi đã biết đáp án. Tên hiệu ứng chỉ nêu nguyên lý của phép thử, không chứng nhận cấu hình loa, tai nghe hay khả năng nghe của bạn.
+
+### Nghe phách giao thoa từ hai tần số đã viết
+
+Trong Studio, hỏi “Hai âm 440 và 443 Hz phát chung có mấy nhịp phồng?”. Nghe A ở mức nhỏ, giữ tốc độ 1× rồi chuyển sang B. Gõ theo ba lần âm phồng trong mỗi giây. Khoảng cách giữa hai lần liên tiếp xấp xỉ 333 ms. Bật lặp và thử nghe giấu đáp án. Hỏi “Tại sao lại như vậy?” để xem giải thích về pha, sau đó thử 300 Hz và 300,5 Hz. Mỗi chu kỳ của cặp mới dài hai giây. Phép tính dựa trên [UNSW Physclips](https://www.animations.physics.unsw.edu.au/jw/beats.htm). Các ví dụ khác ở mục nguồn có thông số riêng.
+
+Hai tần số tính bằng Hz, mỗi số có tối đa một chữ số thập phân. Phạm vi minh họa từ 80 đến 1.600 Hz, chênh 0,5 đến 10 Hz. Mỗi mẫu dài bốn giây, mono 24 kHz, có vuốt hai đầu. Hai sóng sin trong B có cùng biên độ. Họa âm, âm học phòng và tốc độ nghe có thể làm thay đổi cảm nhận. Chưa đo tệp người học và chưa dùng kết quả nhận diện X để suy ra mức thành thạo.

@@ -6,6 +6,16 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Beats · Physclips · beat frequency": "phách giao thoa|nhịp đập giao thoa|tần số phách|beat frequency|acoustic beats",
+    "Chirp · Interpolation": "quét sin|sine sweep|quét tần số logarit|logarithmic chirp|linear chirp",
+    "Noise · Pink noise": "nhiễu trắng|nhiễu hồng|pink noise|white noise",
+    "Tone · Waveform": "sóng sin|sóng vuông|sine wave|square wave",
+    "Tremolo · Frequency (Hz)": "hiệu ứng tremolo|rung âm lượng|tốc độ tremolo|tremolo rate",
+    "Reverse · end of the audio": "phát ngược âm thanh|đảo ngược âm thanh|reverse audio|reverse cymbal",
+    "Echo · Delay time (seconds)": "độ trễ tiếng vọng|khoảng cách tiếng vọng|echo delay time",
+    "Wahwah · moving band-pass filter": "hiệu ứng wah|wah wah|auto wah|wahwah",
+    "Distortion · Hard Clipping": "xén cứng|cắt ngọn cứng|hard clip|hard clipping",
+    "Change Speed and Pitch · Speed Multiplier": "thay đổi tốc độ và cao độ|change speed and pitch|speed multiplier",
     "Q. How can I improve my vocal recordings?": "mix tai nghe cho ca sĩ|tỷ lệ giọng và nhạc trong tai|nhạc lấn trong tai|giọng chìm trong tai|vocal nhỏ trong tai nghe|giọng hát nhỏ trong tai nghe",
     "Hybrid themes": "chủ đề lai|hybrid theme|hybrid themes|dạng lai thứ nhất",
     'The "50s doo-wop" progression': "doo wop|ballad thập niên 50|ballad những năm 50",

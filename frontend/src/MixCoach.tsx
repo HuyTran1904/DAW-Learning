@@ -830,7 +830,12 @@ export function MixCoach({
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {sourceLabel(s)}
                   </a>
-                  {note && <span className="sourceNote">{note}</span>}
+                  {note && (
+                    <span className="sourceNote">
+                      {answer.topic?.startsWith("ref-beats-") && "Thử thêm với cặp tần số khác · "}
+                      {note}
+                    </span>
+                  )}
                 </p>
               );
             })}
