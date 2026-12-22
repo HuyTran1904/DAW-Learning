@@ -125,3 +125,8 @@ finalMini500 gặp lỗi thiếu onnxruntime trên đường dẫn mặc định
 
 Đã chạy Xenova/paraphrase-multilingual-MiniLM-L12-v2 qua ONNX CPU với trọng số cục bộ đã kiểm tra, phiên bản bộ mã hóa 0fef4aa6e0f3. Xem sliceReleaseFL và EVALUATION.md. Ở tập 150 câu held, không có nguồn đích nào thuộc 59 nguồn có bài tập được phép nhúng. Đường truy vấn thực có kiểm tra nguồn đạt đúng 125 câu đầu, 137 câu trong ba kết quả và MRR@5 0,8711 bằng FTS5. Không có lý do bật MiniLM mặc định trên tập này. Trên 20 câu FL Studio held riêng, đúng 19 câu đầu khi bật model và 18 khi tắt. Kết quả có phạm vi nhỏ.
 sliceReleaseUI và sliceReleaseOptIn chạy cùng 15 truy vấn công khai ở hai chế độ trả lời trong Edge. Với mỗi cấu hình tìm kiếm, 15 lượt ngoại tuyến và 15 lượt thực sự dùng qwen2.5:0.5b qua Ollama. Không có trường hợp trả lời ngoại tuyến được tính là suy luận. Chưa có đánh giá của người học.
+
+## Đo thực tế trên ee04976bcf94
+
+beatReview kiểm lại 50 hội thoại, mỗi hội thoại hai lượt. Qwen2.5:0.5b chạy cục bộ qua Ollama trên CPU. 79 kế hoạch, chín gợi ý phản hồi có model, hai lượt dùng hướng dẫn ngoại tuyến và mười lượt làm rõ. Trong 88 lượt dùng model, p95 là 2,072 giây. 90 câu có liên kết nguồn. Kiểm tra tự động qua 50/50, chưa có điểm sư phạm.
+beatMini dùng MiniLM trên CPU với 59 nguồn đủ quyền. Trên 150 câu held, đường có lọc có trung vị 44,93 ms, p95 58,4 ms, đỉnh bộ nhớ toàn tiến trình 620,79 MiB. Vẫn giữ FTS5 mặc định. Đo cùng các bài thử khác, không cam kết thời gian này trên máy khác.

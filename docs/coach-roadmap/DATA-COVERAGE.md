@@ -572,3 +572,6 @@ Chỉ mục 39988793cbdd có 508 bài tại 508 vị trí trên 396 URL, 17 nhà
 ## 2026-12-22 · Độ phủ nguồn theo phép thử
 
 Chỉ mục 2c4191f4b4c6 giữ 508 thẻ, gồm 220 thẻ cho FL Studio. sliceReleaseNav kiểm đủ câu hỏi và mục tiêu của 220 bài, cả khi đổi chủ đề từ phép đo mono. 59 mã nguồn có bài tập tự soạn được phép nhúng. sliceReleaseFL đo giao giữa nguồn đích và nhóm này, 0/150 trên dev và 0/150 trên held của bộ lớn. Chỉ báo cáo số lượng, không xuất danh sách nguồn đích. Khi đánh giá vector phải công bố riêng độ phủ trước khi diễn giải số câu đúng.
+
+## 2026-12-22 · Chỉ mục ee04976bcf94
+508 bài gồm 220 thẻ FL Studio, 151 cặp nghe theo yêu cầu gồm 94 cặp FL. Mười cặp mới minh họa bài đã có, không cộng vào số lượng bài. 30 câu tự soạn trong tests/fl_editing35.tsv được chạy cả có dấu và không dấu. Chỉ dùng làm kiểm tra hồi quy. Quyền embedding giữ nguyên.

@@ -100,3 +100,6 @@ Xem [phân bổ thực tế](DATA-COVERAGE.md). 01a2d91 thêm 17 bài sáng tác
 ## 2026-12-22 · Chỉ mục 2c4191f4b4c6
 
 Từ điển bổ sung Fruity Slicer · Slice và Dump beat to piano roll. Số thẻ, URL và quyền nguồn giữ nguyên. 59 nguồn có bài tập gốc cho phép tạo vector. Cả hai nửa của bộ kiểm tra 300 câu đều không có câu nhắm đến 59 nguồn đó. Không dùng kết quả truy xuất thuần vector để suy diễn chất lượng cho nguồn chưa được phép nhúng. Đợt này không thêm nguồn hoặc đổi giấy phép.
+
+## ee04976bcf94 · Nhận diện ý định chỉnh sửa
+coach/music_terms.py và coach/task_concepts.py bổ sung các thao tác cắt loop, tạo biến thể nhịp và nối nốt. Không thêm nguồn, không thay đổi quyền sử dụng. 151 cặp A/B, 94 cặp gắn với FL Studio. Âm thanh tổng hợp tại chỗ chỉ để minh họa một thay đổi theo bài học.

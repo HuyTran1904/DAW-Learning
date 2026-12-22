@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PitchTimeline } from "./PitchTimeline";
 import { RhythmTimeline } from "./RhythmTimeline";
+import { beatWindow, beatWav, playbackPosition } from "./rhythmLoop";
 import { ArrangementTimeline } from "./ArrangementTimeline";
 import { VoiceGuide } from "./VoiceGuide";
 import type { CoachClip } from "./models";
@@ -34,6 +35,7 @@ function analyze(clip: CoachClip) {
     p += 8 + size + (size % 2);
   }
   return {
+    raw: clip.rhythm ? raw : undefined,
     rms: count ? Math.sqrt(energy / count) : 0,
     shapes: peaks.map((channel) => Array.from(channel, (x, i) =>
       x ? "M" + i + " " + (30 - 29 * x) + "v" + 58 * x : "",
@@ -64,6 +66,8 @@ export function CoachPlayer({
   const [position, seek] = useState(0);
   const [showSteps, reveal] = useState(true);
   const [compareBeats, setCompareBeats] = useState(false);
+  const [repeatBeat, setRepeatBeat] = useState(false);
+  const windowRef = useRef<[number, number] | null>(null);
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
   const stereo = data[index].shapes.length === 2;
@@ -119,26 +123,57 @@ export function CoachPlayer({
     };
   }, [say]);
   function move(time: number) {
+    if (repeatBeat && rhythm) {
+      const [start] = beatWindow(time, rhythm.bpm, length);
+      if (time >= length) time = start;
+      if (player.current && start !== windowRef.current?.[0]) {
+        listen(index, time);
+        return;
+      }
+    }
     seek(time);
-    if (player.current) player.current.currentTime = time;
+    if (player.current) player.current.currentTime = time - (windowRef.current?.[0] ?? 0);
   }
-  function listen(i: number, from?: number) {
+  function toggleBeat(enabled: boolean) {
+    setRepeatBeat(enabled);
+    if (player.current && !player.current.paused) listen(index, undefined, enabled);
+    else window.dispatchEvent(new Event("stopcoach"));
+  }
+  function listen(i: number, from?: number, oneBeat = repeatBeat) {
     const previous = player.current;
-    const cursor = from ?? (previous?.ended ? 0 : (previous?.currentTime ?? position));
+    const time = from ?? (previous && !previous.ended ? playbackPosition(previous.currentTime, windowRef.current) : position);
+    const cursor = time >= length ? 0 : time;
+    let wav = clips[i].wav;
+    let segment: [number, number] | null = null;
+    if (oneBeat && rhythm && rhythmPair) {
+      const windowRange = beatWindow(cursor, rhythm.bpm, length);
+      const raw = data[i].raw;
+      try {
+        if (!raw) throw Error();
+        wav = beatWav(raw, windowRange);
+        segment = windowRange;
+      } catch {
+        window.dispatchEvent(new Event("stopcoach"));
+        setRepeatBeat(false);
+        say("Không tách được phách. Hãy thử nghe cả đoạn.");
+        return;
+      }
+    }
     window.dispatchEvent(new Event("stopcoach"));
     stop?.();
-    const audio = new Audio("data:audio/wav;base64," + clips[i].wav);
+    const audio = new Audio("data:audio/wav;base64," + wav);
+    windowRef.current = segment;
     player.current = audio;
-    audio.loop = loop;
+    audio.loop = oneBeat || loop;
     audio.playbackRate = speed;
     audio.volume = gain(i);
-    audio.currentTime = cursor >= length ? 0 : cursor;
-    if (from !== undefined) seek(from);
+    audio.currentTime = cursor - (segment?.[0] ?? 0);
+    seek(cursor);
     select(i);
     let reported = false;
     audio.ontimeupdate = () => {
       if (player.current !== audio) return;
-      seek(Math.min(length, audio.currentTime));
+      seek(Math.min(length, playbackPosition(audio.currentTime, segment)));
       if (!onHeard || reported) return;
       // A seek or a failed play must not count as listening.
       let duration = 0;
@@ -154,7 +189,7 @@ export function CoachPlayer({
     if (clips[i].grid || clips[i].score || clips[i].harmony || clips[i].arrangement || clips[i].rhythm || clips[i].pitches) {
       const tick = () => {
         if (player.current !== audio || audio.paused || audio.ended) return;
-        seek(audio.currentTime);
+        seek(playbackPosition(audio.currentTime, segment));
         frame.current = requestAnimationFrame(tick);
       };
       audio.onplaying = () => {
@@ -418,7 +453,8 @@ export function CoachPlayer({
         <label>
           <input
             type="checkbox"
-            checked={loop}
+            checked={loop && !repeatBeat}
+            disabled={repeatBeat}
             onChange={(e) => {
               repeat(e.target.checked);
               if (player.current) player.current.loop = e.target.checked;
@@ -426,6 +462,12 @@ export function CoachPlayer({
           />
           Lặp đoạn
         </label>
+        {rhythmPair && rhythm && (
+          <label>
+            <input type="checkbox" checked={repeatBeat} onChange={e => toggleBeat(e.target.checked)} />
+            Lặp riêng phách
+          </label>
+        )}
         {!blind && (
           <>
             <label>

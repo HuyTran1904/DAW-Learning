@@ -36,11 +36,14 @@ export function RhythmTimeline({
     }
     const detail = description.join(" · ") || "Không có tiếng mới";
     const spacing = hits.length > 1 ? hits[1].start_ms - hits[0].start_ms : 0;
-    const regular = !continued.length && spacing && hits.every((h, n) =>
-      h.duration_ms === hits[0].duration_ms && h.start_ms === hits[0].start_ms + spacing * n);
-    const short = regular
-      ? `${hits.length} tiếng cách nhau ${ms(spacing)} · Mỗi tiếng dài ${ms(hits[0].duration_ms)}`
-      : detail;
+    let short = detail;
+    if (!continued.length && spacing && hits.every(h => h.duration_ms === hits[0].duration_ms)) {
+      const regular = hits.every((h, n) => h.start_ms === start + spacing * n);
+      const timing = regular
+        ? "cách nhau " + ms(spacing)
+        : "ở " + hits.map(h => formatter.format(h.start_ms - start)).join(" / ") + " ms";
+      short = `${hits.length} tiếng ${timing} · Mỗi tiếng dài ${ms(hits[0].duration_ms)}`;
+    }
     return { detail, short };
   }), [count, map, beat]);
   return (

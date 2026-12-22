@@ -887,3 +887,10 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] Mốc 025a5ab thêm 10 cặp. Trong editSuite0 và editSuite1 có năm lỗi cùng nguyên nhân. Cụm nối hai nốt bị hiểu thành Glue khi nói về dấu nối. Đã thu hẹp quan hệ trong coach/task_concepts.py và thêm kiểm tra độc lập ở tests/test_fl_editing35.py.
 - [x] frontend/src/CoachPlayer.tsx, RhythmTimeline.tsx, mix.css thêm hai hàng dùng chung vị trí, màu theo cao độ, hiển thị nốt ngân từ phách trước và phát từ phách chọn. editPCRed thiếu chức năng. editPC1 kiểm nhầm 196 Hz ở phách đầu dù nốt đó ở phách hai. Sau khi kiểm lại mẫu, sửa kiểm tra phách một thành 147 Hz. editPC2 qua 2/2 và xem loop-compare.png. Chế độ nghe mù không có sơ đồ.
 - [x] editChoiceRed có ba ca lỗi và editExcludedRed có hai ca lỗi. Thêm coach/editor_choice.py và editor_choice trong API, tạo lại hợp đồng. Khi nêu nhiều DAW, người học chọn trên MixCoach. Không thay đổi DAW chính. editPC3 sai cách tìm bộ chọn theo nhãn. editPC4 qua 3/3, editExcludedCheck qua 9/9. beatUI đúng 10 bài trên cả hai chế độ, có WAV ở bước yêu cầu và chuyển tới phách hai. Đã xem fl-clawfalse.png. Đang chạy beatFull0–3 và beatPC.
+
+## 2026-12-22 · Lặp riêng phách
+- [x] bf5735f lưu so sánh từng phách và chọn DAW. beatFull0–3 đạt 2.261 ca Python, beatPC đạt 107 Edge và beatNav đủ 508 bài. beatMini chạy lại MiniLM CPU trên hai tập lớn và hai tập FL Studio. P3 vẫn FAIL với các ngưỡng cũ.
+- [x] Thêm frontend/src/rhythmLoop.ts, rhythmLoop.test.ts, RhythmTimeline.test.tsx và kiểm tra phát trong frontend/e2e/fl-editing35.spec.ts. Vitest ban đầu chưa có module. beatLoopPC trượt ở biên 1,500 giây. Sau sửa beatLoopPC2 qua cả ba lượt, không nới sai số. loopReleaseUI đủ 20 lượt với 10 lượt Ollama, beatMatrix không tràn ở bốn kích thước PC. beatCompactLint đạt lint và 35 unit sau khi rút gọn dòng nhịp swing.
+
+- [x] loopReleasePC qua 108/108 Edge, bản gọn qua 4/4 Edge và 16 trường hợp bố cục. beatReview 50/50 hội thoại đạt tự động, 88/100 lượt mô hình thật. beatReviewAudit ghi nhận phiếu trống ở cả hai kích thước.
+- [ ] P3 chưa đạt, tiếp tục P4–P8, P9 cần thẩm định sư phạm và độ khớp nguồn thực tế, P10 chưa sẵn sàng.

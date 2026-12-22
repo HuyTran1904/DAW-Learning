@@ -272,3 +272,6 @@ Thử tại http://127.0.0.1:8828/studio/analyze với thư viện tách biệt 
 c97d72e lưu bộ lọc MiniLM, phép đo đường truy vấn, từ vựng Fruity Slicer và kiểm thử. release35All0–3 qua 2.192 ca Python. sliceFinalPC qua bốn ca với MiniLM. Xem QA-REPORT.md về thời điểm kiểm thử và giới hạn. Không đẩy GitHub.
 
 Chỉ mục ee04976bcf94 giữ 508 bài. Đã thêm 10 mẫu nghe chỉnh loop, thời điểm và cao độ trên FL Studio, kiểm 30 cách hỏi mới ở cả dạng có và không dấu. Không đổi mặc định truy xuất. P3 còn FAIL. Đang kiểm giao diện so sánh theo phách.
+
+## 2026-12-22 · Chỉ mục ee04976bcf94
+Bản thử riêng http://127.0.0.1:8830/studio/analyze. 025a5ab thêm 10 cặp, bf5735f so sánh hai hàng và chọn DAW. Có 508 thẻ trong đó 220 FL, 151 cặp gồm 94 FL. 2.261 Python, 35 unit và 108 Edge đã qua, bốn ca Edge kiểm lại sau rút gọn chữ. Xem QA-REPORT.md. beatEval held vẫn FAIL 125/150, 137/150, MRR 0,8711. Phiếu beatReview chưa có điểm người học. Chưa phát hành.

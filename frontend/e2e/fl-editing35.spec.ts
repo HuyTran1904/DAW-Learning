@@ -85,3 +85,51 @@ test("PC Coach resolves two named editors without overwriting the main DAW",
     await coach.getByRole("button", { name: "Nghe ví dụ A/B" }).click();
     await expect(coach.getByRole("button", { name: "B · Trượt một tiếng" })).toBeVisible();
   });
+
+
+test("PC loops only one beat and keeps absolute time when switching or disabling the loop",
+  { tag: "@pc" }, async ({ page, server }) => {
+    test.setTimeout(60000);
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    await input.fill("Nối hai nốt cùng hàng để nghe liền một tiếng");
+    await input.press("Enter");
+    await coach.getByRole("button", { name: "Nghe ví dụ A/B" }).click();
+    const panel = coach.locator(".listeningComparison");
+    await panel.getByLabel("So sánh từng phách").check();
+    const solo = panel.getByLabel("Lặp riêng phách");
+    const time = panel.getByLabel("Vị trí trong đoạn nghe");
+    const cursor = async () => Number(await time.inputValue());
+    await solo.check();
+    await expect(panel.getByLabel("Lặp đoạn", { exact: true })).toBeDisabled();
+    const row = (name: string) => panel.getByRole("group", { name: "Nghe bản " + name + " từ phách" });
+    await row("B").getByRole("button").nth(1).click();
+    await expect(row("B").getByRole("button").nth(1)).toHaveAccessibleName(/Ngân từ phách trước/);
+    await expect.poll(cursor).toBeGreaterThan(.86);
+    const samples = await time.evaluate(async el => {
+      const positions: number[] = [];
+      const start = performance.now();
+      while (performance.now() - start < 2250) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        positions.push(Number((el as HTMLInputElement).value));
+      }
+      return positions;
+    });
+    expect(Math.min(...samples)).toBeGreaterThanOrEqual(.75);
+    expect(Math.max(...samples)).toBeLessThan(1.5);
+    expect(samples.filter((t, i) => i && t < samples[i-1] - .25).length).toBeGreaterThanOrEqual(2);
+    await panel.getByRole("button", { name: "A · Đánh lại nốt La" }).click();
+    await expect.poll(cursor).toBeGreaterThanOrEqual(.75);
+    await row("A").getByRole("button").nth(2).click();
+    await expect.poll(cursor).toBeGreaterThan(1.6);
+    await panel.getByLabel("Tốc độ nghe").selectOption("0.5");
+    await solo.uncheck();
+    await expect(panel.getByLabel("Lặp đoạn", { exact: true })).toBeEnabled();
+    expect(await cursor()).toBeGreaterThanOrEqual(1.5);
+    await expect.poll(cursor).toBeGreaterThan(2.25);
+    await page.keyboard.press("Escape");
+    await expect(time).toHaveValue("0");
+    await panel.getByRole("button", { name: "Thử nghe giấu đáp án" }).click();
+    await expect(solo).toHaveCount(0);
+  });

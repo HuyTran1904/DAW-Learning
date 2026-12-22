@@ -270,3 +270,22 @@ Với FL Studio, thử chọn Techno rồi hỏi “Làm sao viết bass chạy 
 Để nghe nốt đi qua, thử “Sol qua La đến Si thì La là nốt gì?” và đối chiếu câu quay lại Sol. Nghe bản có khoảng nghỉ ở giữa trước, rồi bản có nốt giữa. Giữ nguyên hai nốt biên trong từng cặp. Ví dụ tổng hợp giúp nhận ra đường đi của giai điệu. Cần biết hợp âm nền và vị trí nhịp trước khi kết luận vai trò hòa âm của nốt. Không suy ra mức thành thạo từ câu trả lời.
 
 Với Fruity Slicer, thử trên một Pattern mới. Dùng Dump beat to piano roll để đưa các nốt kích hoạt từng lát âm lên Piano roll. Tắt loop phát chồng, nghe một lượt rồi dời đúng một nốt cuối câu. Đối chiếu với bản gốc, kiểm tra cả phần đuôi của lát ngay trước hoặc sau. Thao tác này khác với Flip Horizontally để đảo thứ tự nốt. Nguồn đối chiếu là mục Slice của [hướng dẫn Fruity Slicer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm) đã lưu trong danh mục.
+
+## 3.5 · Bài nghe cho Piano roll và Playlist
+
+Thử hỏi “Làm sao để swing chỉ tác động lên hi hat mà kick vẫn đúng phách”. Chọn **Nghe ví dụ A/B**, gõ theo tiếng trầm một lần trước khi bật **So sánh từng phách**. Chọn cùng số ở hai hàng A và B. Bật **Lặp riêng phách** để nghe độ lệch giữa hai tiếng xì. Khi nghe được, tắt lặp rồi thử lại cả câu với sơ đồ ẩn.
+
+| Bài | Điều cần kiểm tra bằng tai | Giới hạn |
+| --- | --- | --- |
+| Fruity Slicer | Chỉ cú cao cuối cùng lùi 125 ms | Các lát thật có thể có phần đuôi chồng nhau |
+| Slicex | Nghe lại tiếng snare ở phách 2 và 4 | Tiếng trầm là mốc đếm của Coach |
+| Slip Edit | So tiếng đầu của B với tiếng thứ hai của A | Bản nguồn cần phần dư để trượt |
+| Gross Beat | Đếm bốn lần bật lại trong phách cuối | Mẫu tổng hợp chỉ mô tả hiệu ứng lặp |
+| Claw Machine | Gõ bốn bước, nghe bước cuối bị bỏ | Những thiết lập khác có thể thay đổi cả độ dài |
+| Loop step channels | Đếm cú gõ cao trước khi bè thấp quay lại | Hai kênh có chu kỳ khác nhau |
+| Swing Mix | Mỗi cú xen giữa trễ 50 ms, mốc trầm đứng yên | Giá trị minh họa, không quy đổi sang phần trăm núm |
+| Glue | Phách hai và bốn có đánh lại nốt La không | Nghe cả câu để kiểm tra chỗ nối, cắt riêng một phách có thể tạo cảm giác bật lại |
+| Randomizer | Thử gõ theo hai cách nhấn trên cùng giai điệu | Hai biến thể cố định, không mô phỏng thuật toán Seed |
+| Transpose | Hát theo ba nốt đầu rồi kiểm tra nốt cuối | Cùng màu âm tổng hợp, nhạc cụ nhiều vùng mẫu có thể đổi tiếng |
+
+Khi nghe mù, sơ đồ, dạng sóng, nhãn mô tả và lặp riêng phách đều ẩn. Không suy ra kỹ năng từ một lần chọn đúng. Sau bài, thử tự tạo lại trong FL Studio trên bản sao rồi so với lúc chưa chỉnh.

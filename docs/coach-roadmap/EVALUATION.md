@@ -279,3 +279,10 @@ sliceReleaseFL dùng 2c4191f4b4c6. MiniLM chỉ nhúng bài tập tự biên so�
 Lần đo này chạy chung với các bộ kiểm thử khác. Với 150 câu held, đường có MiniLM có trung vị 70,38 ms, p95 116,71 ms, CPU 19,031 giây và đỉnh bộ nhớ cả tiến trình 607,78 MiB. Không dùng làm cam kết độ trễ. Trên bộ FL Studio riêng, 20/20 dev đúng đầu ở cả FTS và đường MiniLM có lọc. Held nhỏ đạt lần lượt 18/20 và 19/20. Không đổi mặc định.
 
 probeCoverage35 từng mất một chương sau khi cắt danh sách kết hợp còn năm mục. slotFL35 thử giữ vị trí của mọi chương không có trong top vector, làm giảm kết quả mẫu FL. Phiên bản cuối giữ nguyên thứ tự những chương có trong cả FTS5 và kết quả xếp lại, rồi bổ sung các chương còn thiếu theo thứ tự gốc. Kiểm tra bằng tests/test_hybrid35.py. Không thay đổi bất cứ câu hỏi hay nhãn đóng băng nào.
+
+## 2026-12-22 · Kho ee04976bcf94
+
+beatEval đúng đầu 150/150 dev. Bộ held vẫn FAIL Hit@1 125/150, Hit@3 137/150 và MRR@5 0,8711. Có 124 nguồn đầu khớp, 20 khác và sáu thiếu. Không có mã lạ. Hội thoại 50/50, phạm vi 60/60. Fresh nội bộ đúng đầu 57/60, 59/60 trong ba, MRR 0,9667. Validation, test, holdout và blind cũ trả mã 0. Giữ nguyên ngưỡng, không sử dụng nội dung từng câu độc lập để tinh chỉnh.
+beatMini đo lại đường thực có kiểm tra nguồn. 0/150 nguồn đích held lớn nằm trong 59 mã cho phép nhúng, không có chương nào bị loại khỏi danh sách được phép. Kết quả đường thực bằng FTS5. Bộ FL Studio held nhỏ đúng đầu 18/20 với FTS5, 19/20 với MiniLM sau lọc. Không đổi mặc định.
+
+beatReview tạo phiếu mới ở .local-grading/road35/beatReview/page/index.html và dữ liệu trong thư mục review cạnh page. Không sửa phiếu cũ. beatReviewAudit mở 50 hội thoại bằng Edge ở 1366×768 và 1920×1080, kiểm hai lượt, mười trường chấm và vùng ghi chú chưa điền trên từng mục. Không phát hiện tràn ngang, lỗi trang hoặc truy cập bên ngoài. teaching_review và source_entailment vẫn NOT_RUN.

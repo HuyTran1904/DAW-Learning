@@ -190,3 +190,7 @@ Theo dõi WinError 10054 khi đóng kết nối trên Windows. finalEdge500 ghi 
 - Cụm cùng cao độ chưa nói lên thao tác Glue. Giữ bài Dots and Ties khi câu có ký hiệu đường cong, vạch nhịp hoặc dấu nối. Tách thao tác ghép nốt trên hàng Piano roll. Kiểm tra cả tiếng Việt không dấu.
 - Các nốt cùng lúc trước đây dùng chung khóa React. Dùng thứ tự sự kiện cố định và chung một tập cao độ giữa hai bản A/B để tránh vẽ lệch hoặc mất nốt. Nốt dài qua mốc được ghi là còn ngân.
 - Khi nhiều DAW xuất hiện trong một câu, nhánh tra cứu trước đây có thể chọn thao tác không thuộc DAW đích. Thêm câu hỏi làm rõ và lựa chọn một lần cho FL Studio, Ableton Live, Audacity. Không sửa mặc định hồ sơ. Yêu cầu so sánh rõ hai công cụ vẫn dùng nhánh so sánh.
+
+## Lặp phách trên PC
+
+beatLoopPC có một lỗi sau nhiều vòng. Media có lúc báo thời gian ở đúng cuối đoạn trước khi quay lại đầu, thanh trượt 1 ms cũng có thể làm tròn sang phách sau. Ca lỗi ghi nhận 1,500 giây khi lặp phách hai từ 0,750 đến trước 1,500 giây. rhythmLoop.ts ánh xạ điểm cuối về đầu cửa sổ, giới hạn làm tròn tới mili giây cuối còn trong phách. Frontend dùng chung phép tính khi đổi mẫu và tắt lặp. Giữ nguyên điều kiện kiểm tra nghiêm ngặt. beatLoopPC2 chạy ba lần trên hai worker đều đạt.
