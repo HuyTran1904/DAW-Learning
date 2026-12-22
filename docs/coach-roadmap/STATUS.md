@@ -214,3 +214,7 @@ Kho có 56 cặp A/B theo yêu cầu và chín cặp nhịp. Hỗ trợ ẩn ch�
 ### Mốc tiếp tục 5a4a8cd
 
 Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.
+
+### 2026-12-22 · Sau 4b898ae
+
+b0da584 xử lý 19-tone, lưu bản thu theo dự án và cách diễn đạt tiếng Việt. doorOpen qua 157 ca, doorEval P3 vẫn FAIL. Phần nghe theo ký hiệu bổ sung mẫu 12 và 19 bậc, điều chỉnh bậc 5, 9 và 13 theo nốt gốc. Xem TASKS.md và ảnh trong scorePC. Đang tiếp tục bổ sung bài MIDI và bố cục.

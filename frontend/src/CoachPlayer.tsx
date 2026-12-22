@@ -58,6 +58,8 @@ export function CoachPlayer({
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
   const harmony = blind ? null : clips[index].harmony;
+  const divisions = harmony && harmony.length > 8 && harmony.every((label, i) => label === String(i))
+    ? harmony.length - 1 : 0;
   const steps = grid?.steps ?? score?.melody.length ?? harmony?.length ?? 0;
   const player = useRef<HTMLAudioElement | null>(null);
   const length = range[1] - range[0];
@@ -185,21 +187,30 @@ export function CoachPlayer({
                 checked={showSteps}
                 onChange={(e) => reveal(e.target.checked)}
               />
-              Hiện nốt và hợp âm
+              {divisions ? "Hiện bậc trong quãng tám" : "Hiện nốt và hợp âm"}
             </label>
-            {showSteps && <span>Chọn ô để tua{harmony.includes("–") && " · Dấu gạch là ngân tiếp"}</span>}
+            {showSteps && (divisions ? (
+              <span>
+                Mỗi bước {Number((1200 / divisions).toFixed(2)).toLocaleString("vi-VN")} cent · Chọn bậc để tua
+              </span>
+            ) : <span>Chọn ô để tua{harmony.includes("–") && " · Dấu gạch là ngân tiếp"}</span>)}
           </div>
           {showSteps && (
-            <div className="beatSteps harmonySteps" role="group" aria-label="Nốt và hợp âm theo thời gian">
+            <div
+              className="beatSteps harmonySteps"
+              role="group"
+              aria-label={divisions ? "Bậc theo thời gian" : "Nốt và hợp âm theo thời gian"}
+            >
               {harmony.map((name, i) => (
                 <button
                   type="button"
                   key={i}
-                  aria-label={`Ô ${i + 1} · ${name === "–" ? "Ngân" : name === "·" ? "Nghỉ" : name}`}
+                  aria-label={divisions ? `Bậc ${name} trên ${divisions}` :
+                    `Ô ${i + 1} · ${name === "–" ? "Ngân" : name === "·" ? "Nghỉ" : name}`}
                   aria-current={i === currentStep ? "step" : undefined}
                   onClick={() => move(i * length / steps)}
                 >
-                  <span>{i + 1}</span>
+                  {!divisions && <span>{i + 1}</span>}
                   <strong>{name}</strong>
                 </button>
               ))}

@@ -128,7 +128,7 @@ STUDIES = {
 }
 
 
-def _sound(keys: tuple[int, ...], count: int, rate: int) -> NDArray[np.float64]:
+def sound(keys: tuple[float, ...], count: int, rate: int) -> NDArray[np.float64]:
     t = np.arange(count) / rate
     envelope = np.minimum(1., np.minimum(t / .012, t[::-1] / .035))
     envelope *= .56 + .44 * np.exp(-4 * t)
@@ -143,7 +143,7 @@ def synthesize(score: Score, rate: int, seconds: int) -> NDArray[np.float64]:
     """A dash extends the preceding event. A dot is a rest."""
     steps = score.steps.split()
     length = seconds * rate
-    audio = _sound(score.pedal, length, rate)
+    audio = sound(score.pedal, length, rate)
     start = 0
     while start < len(steps):
         end = start + 1
@@ -151,6 +151,6 @@ def synthesize(score: Score, rate: int, seconds: int) -> NDArray[np.float64]:
             end += 1
         if steps[start] != "·":
             lo, hi = start * length // len(steps), end * length // len(steps)
-            audio[lo:hi] += _sound(VOICES[steps[start]], hi - lo, rate)
+            audio[lo:hi] += sound(VOICES[steps[start]], hi - lo, rate)
         start = end
     return audio

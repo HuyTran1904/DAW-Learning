@@ -100,7 +100,7 @@ export function MixCoach({
   const [prefs, setPrefs] = useState<Prefs>(blank);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<StudyCard>();
-  const session = useRef<{ previous: string; marker: number[] }>({
+  const session = useRef<{ previous: string; marker: number[]; symbol?: string }>({
     previous: "",
     marker: [],
   });
@@ -287,6 +287,7 @@ export function MixCoach({
       if (!abort.signal.aborted) {
         session.current = {
           previous: result.topic ?? "",
+          symbol: result.symbol || undefined,
           marker: result.listen_window ?? [],
         };
         if (!ear)
@@ -700,7 +701,7 @@ export function MixCoach({
           )}
           {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
             <ListeningComparison
-              key={answer.topic}
+              key={[answer.topic, answer.symbol].join('/')}
               prompt={answer.mix_prompt}
               clips={answer.clips}
               range={[0, answer.demo_seconds]}
@@ -765,7 +766,12 @@ export function MixCoach({
               ))}
             </div>
           )}
-          {!comparison && answer.verify && <p>{answer.verify}</p>}
+          {!comparison && answer.verify && (
+            <>
+              {answer.symbol && !answer.demo_seconds && <small>Tự kiểm tra với bài tập gốc trong DAW</small>}
+              <p>{answer.verify}</p>
+            </>
+          )}
           {answer.reflection && <b>{answer.reflection}</b>}
           {answer.practice && (
             <details>

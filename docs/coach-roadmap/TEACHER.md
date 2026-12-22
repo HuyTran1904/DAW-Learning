@@ -201,7 +201,7 @@ Tên nốt có số chỉ quãng tám khi bài minh họa từng cao độ. Dấ
 
 ### Thử cách đọc ký hiệu
 
-Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B♭ là C. Nâng C lên C♯, giữ D và A♭. Đàn từng lượt và kiểm tra xem bạn có hát lại được nốt vừa đổi không. Với chữ alt đứng riêng, cần thêm thông tin để biết người viết muốn đổi bậc nào. Tên nốt được tính từ ký hiệu, đoạn nghe minh họa có sẵn vẫn dùng G9 và G7♭9. Hãy phân biệt việc nâng bậc chín trong câu hỏi với việc hạ bậc chín ở ví dụ nghe.
+Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B♭ là C. Nâng C lên C♯, giữ D và A♭. Đàn từng lượt và kiểm tra xem bạn có hát lại được nốt vừa đổi không. Với chữ alt đứng riêng, cần thêm thông tin để biết người viết muốn đổi bậc nào. Khi ký hiệu rõ, mẫu nghe dùng chính hợp âm bạn nhập. Bài tập DAW bên dưới vẫn giữ trường hợp hạ bậc chín G9 sang G7♭9 để so sánh.
 
 ### Trước khi giao bản master
 
@@ -210,3 +210,9 @@ Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B�
 - Khi bàn giao nhiều bài, mở tệp trong trình phát đích và so tên bài, nghệ sĩ, số thứ tự với danh sách đã chốt. Kiểm tra cả trong công cụ đọc thẻ nếu trình phát không hiển thị đủ.
 
 Đây là hướng dẫn để bạn thực hiện trong Audacity. Coach không tự điều khiển trình biên tập hay xác nhận tệp đã đạt yêu cầu khi chưa có dữ liệu đo.
+
+### Mẫu theo ký hiệu
+
+Khi hỏi một ký hiệu như B♭7♯9, chọn **Nghe ví dụ A/B**. Hát theo hai nốt đầu rồi nghe cả hợp âm ở ô cuối. B giữ D và A♭, đổi C lên C♯. Với D♭maj13, nghe hai nốt mẫu giống nhau trước rồi tìm lại nốt bảy trong hợp âm cuối của B. Phần bài tập trong DAW giữ ví dụ gốc để luyện thêm. Khi chỉ ghi alt hoặc nhiều hợp âm cùng lúc, xem ví dụ chung và nêu rõ một ký hiệu để thử chính xác.
+
+Hỏi **19-tone**, nghe A và B, chọn từng bậc rồi bật nghe giấu đáp án. Bậc 0 là 220 Hz, bậc cuối là 440 Hz. Bước giữa hai bậc kề nhau dài 100 cent ở A và khoảng 63,16 cent ở B. Cả hai cùng dài ba giây nên mật độ nốt khác nhau. Không dùng một lượt đoán X để kết luận người học đã phân biệt được chênh lệch cao độ.

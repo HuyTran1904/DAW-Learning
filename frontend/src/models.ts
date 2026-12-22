@@ -21,6 +21,7 @@ export type Advice = {
   sources?: Array<Source>;
   demo_seconds?: number | null;
   mix_prompt?: string;
+  symbol?: string;
   clips?: Array<CoachClip>;
 };
 export type Analysis = {
@@ -98,6 +99,7 @@ export type CoachQuestion = {
   genre?: string;
   goal?: string;
   level?: "new" | "basic" | "deep";
+  symbol?: string;
   previous?: string;
   marker?: Array<number>;
   tempo?: number | null;

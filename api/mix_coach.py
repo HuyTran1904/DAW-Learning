@@ -19,6 +19,7 @@ class CoachQuestion(Model):
     genre: str = Field(default="", max_length=60)
     goal: str = Field(default="", max_length=120)
     level: Literal["new","basic","deep"] = "new"
+    symbol: str = Field(default="", max_length=8, pattern=r"^[A-Ga-g0-9#♯♭majltM]*$")
     previous: str = Field(default="",max_length=48,pattern="^[a-z0-9-]*$")
     marker: list[float] = Field(default_factory=list,max_length=2)
     tempo: float | None = Field(default=None,gt=0,le=600)
@@ -107,6 +108,7 @@ class Advice(Model):
     sources: list[Source] = []
     demo_seconds: float | None = None
     mix_prompt: str = ""
+    symbol: str = ""
     clips: list[CoachClip] = []
 
 

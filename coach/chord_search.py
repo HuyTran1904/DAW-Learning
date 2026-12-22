@@ -125,43 +125,67 @@ def _spell(root: str, degree: int, semitones: int) -> str:
     return letter + "♯" * max(0, delta) + "♭" * max(0, -delta)
 
 
-def symbol_exercise(text: str, source: str) -> str:
-    """One written symbol, never a measurement of the learner's audio."""
+@dataclass(frozen=True)
+class ChordExample:
+    symbol: str
+    root: int
+    first: str
+    second: str
+    before: str
+    after: str
+    offset: int
+    change: int
+    common: tuple[int, ...]
+    instruction: str
+
+    @property
+    def adds_seventh(self) -> bool:
+        return self.change == 0
+
+
+def written_example(text: str, source: str) -> ChordExample | None:
+    """Resolve a single explicit alteration or 13th from the selected chapter."""
     if source not in {"mtlab-altered", "mtlab-symbols"}:
-        return ""
+        return None
     text = text.replace("♭", "b").replace("♯", "#")
-    if source == "mtlab-altered":
-        matches = list(_DOMINANT.finditer(text))
-        if len(matches) != 1:
-            return ""
-        match = matches[0]
+    dominant = list(_DOMINANT.finditer(text))
+    extension = list(_THIRTEEN.finditer(text))
+    if len(dominant) + len(extension) != 1 or bool(dominant) != (source == "mtlab-altered"):
+        return None
+    match = (dominant or extension)[0]
+    root = match[1].upper() + match[2].lower()
+    name = _spell(root, 1, 0)
+    midi = 48 + (_NOTES[root[0]] + _ALTER[root[1:]]) % 12
+    if dominant:
         change = match[3] or match[4]
         if not change:  # alt does not specify a pitch
-            return ""
-        root = match[1].upper() + match[2].lower()
+            return None
         degree = int(change[1])
         natural = 7 if degree == 5 else 14
         direction = _ALTER[change[0].lower()]
-        altered = _spell(root, degree, natural + direction)
-        written = _spell(root, 1, 0) + "7" + ("♭" if direction < 0 else "♯") + str(degree)
-        verb = "hạ" if direction < 0 else "nâng"
-        move = "xuống" if direction < 0 else "lên"
-        return (f"Với {written}, {verb} bậc {degree} từ {_spell(root, degree, natural)} {move} {altered} "
-                f"nửa cung. Giữ {_spell(root, 3, 4)} và {_spell(root, 7, 10)} rồi thử lại. "
-                "Mẫu nghe dùng Sol làm gốc và so hai nốt chín.")
-    if source == "mtlab-symbols":
-        matches = list(_THIRTEEN.finditer(text))
-        if len(matches) != 1:
-            return ""
-        match = matches[0]
-        root = match[1].upper() + match[2].lower()
-        quality = "maj" if match[3] == "M" else (match[3] or "").lower()
-        seventh = _spell(root, 7, 11 if quality == "maj" else 10)
-        extension = _spell(root, 13, 21)
-        written = _spell(root, 1, 0) + quality + "13"
-        return (f"Với {written}, thử giữ bậc 13 là {extension} rồi bật và tắt bậc bảy {seventh}. "
-                "Mẫu nghe dùng Đô làm gốc.")
-    return ""
+        before = _spell(root, degree, natural)
+        after = _spell(root, degree, natural + direction)
+        written = name + "7" + ("♭" if direction < 0 else "♯") + str(degree)
+        verb, move = ("hạ", "xuống") if direction < 0 else ("nâng", "lên")
+        instruction = (f"Với {written}, {verb} bậc {degree} từ {before} {move} {after} "
+                       f"nửa cung. Giữ {_spell(root, 3, 4)} và {_spell(root, 7, 10)} rồi thử lại.")
+        # A fifth alteration replaces the fifth. A ninth leaves it untouched.
+        common = (0, 4, 10) if degree == 5 else (0, 4, 7, 10)
+        return ChordExample(written, midi, name + ("7" if degree == 5 else "9"), written,
+                            before, after, natural, direction, common, instruction)
+    quality = "maj" if match[3] == "M" else (match[3] or "").lower()
+    seventh = 11 if quality == "maj" else 10
+    added = _spell(root, 7, seventh)
+    high = _spell(root, 13, 21)
+    written = name + quality + "13"
+    instruction = (f"Với {written}, thử giữ bậc 13 là {high} rồi bật và tắt bậc bảy {added}.")
+    return ChordExample(written, midi, name + ("m6" if quality == "m" else "6"), written,
+                        high, added, seventh, 0, (0, 3 if quality == "m" else 4, 7, 21), instruction)
+
+
+def symbol_exercise(text: str, source: str) -> str:
+    example = written_example(text, source)
+    return example.instruction if example else ""
 
 
 def chord_topics(text:str) -> set[str]:

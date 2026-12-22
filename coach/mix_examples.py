@@ -6,6 +6,7 @@ from numpy.typing import NDArray
 from scipy.signal import butter, fftconvolve, sosfilt
 
 from . import harmony_listening
+from .score_example import Contrast, OCTAVE
 from .midi_listening import CUES, synthesize
 
 RATE = 24000
@@ -21,6 +22,7 @@ class Comparison:
 
 
 LESSONS = {
+    "lm-19-tone": Comparison("A · " + OCTAVE.a.name, "B · " + OCTAVE.b.name, OCTAVE.prompt),
     **{sid: Comparison("A · " + study.a.name, "B · " + study.b.name, study.prompt)
        for sid, study in harmony_listening.STUDIES.items()},
     **{"live-midi-" + tool: Comparison("A · " + first, "B · " + second, prompt)
@@ -202,10 +204,15 @@ def _pair(sid: str) -> tuple[Audio, Audio]:
     return _reverb(sid, rng)
 
 
-def render(sid: str) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
+def render(sid: str, *, score: Contrast | None = None) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
     if sid not in LESSONS:
         raise ValueError("unknown mix exercise")
-    first, second = _pair(sid)
+    if sid == "lm-19-tone":
+        score = OCTAVE
+    if score:
+        first, second = score.a.audio(RATE, SECONDS), score.b.audio(RATE, SECONDS)
+    else:
+        first, second = _pair(sid)
     # One scale for the pair preserves the unchanged part of each exercise.
     gain = .49 / max(abs(first).max(), abs(second).max())
     return (first * gain).astype(np.float32), (second * gain).astype(np.float32)

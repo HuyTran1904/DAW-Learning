@@ -16726,8 +16726,8 @@
       "Dẫn bè"
     ],
     "objective": "Đọc ký hiệu sáu và mười ba",
-    "beginner": "Cùng nốt La trên hợp âm Đô nhưng nốt bảy làm thay đổi cách gọi.",
-    "technical": "C–E–G–A là C6. Thêm B♭ cho màu át có bậc 13, có thể ghi C13. Nếu bậc bảy là B thì xét Cmaj13.",
+    "beginner": "Thử tìm nốt bảy trong hợp âm. Khi có thêm nốt này, cùng một nốt màu có thể được gọi là bậc mười ba thay vì bậc sáu.",
+    "technical": "Ví dụ trong Đô trưởng, C–E–G–A là C6. Thêm B♭ cho màu át có bậc 13, có thể ghi C13. Nếu bậc bảy là B thì xét Cmaj13.",
     "require_concept": true
   },
   {
@@ -16784,8 +16784,8 @@
       "Dẫn bè"
     ],
     "objective": "Thử một thay đổi trên hợp âm át bảy",
-    "beginner": "Giữ phần tạo hướng giải của Sol bảy rồi thay một nốt màu trước khi về Đô.",
-    "technical": "G7 có B và F. Nốt năm D hoặc chín A có thể nâng hay hạ nửa cung. G7♭9 thêm A♭ thay cho chín tự nhiên.",
+    "beginner": "Giữ nốt gốc, nốt ba và nốt bảy. Thử nhích nốt năm hoặc nốt chín sang phím ngay bên cạnh.",
+    "technical": "Có thể đổi bậc 5 hoặc 9 của hợp âm át bảy. Ví dụ với G7, giữ B và F, nâng hay hạ D hoặc A nửa cung. G7♭9 thêm A♭ thay cho chín tự nhiên.",
     "require_concept": true
   },
   {

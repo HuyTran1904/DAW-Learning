@@ -4,12 +4,14 @@ from io import BytesIO
 
 from scipy.io import wavfile
 
+from coach.chord_search import written_example
 from coach.harmony_listening import STUDIES
+from coach.score_example import OCTAVE, chord_contrast
 from coach.mix_examples import LESSONS, RATE, SECONDS, render
 from .mix_coach import Advice, CoachClip
 
 
-def illustrate_mix(answer: Advice, *, requested: bool) -> None:
+def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> None:
     if (answer.scope != "knowledge" or len(answer.sources) != 1 or answer.clips
             or answer.observations or answer.missing_inputs or answer.listen_window):
         return
@@ -17,12 +19,33 @@ def illustrate_mix(answer: Advice, *, requested: bool) -> None:
     lesson = LESSONS.get(sid)
     if not lesson or answer.topic != "ref-" + sid:
         return
-    answer.mix_prompt = lesson.prompt
+    example = written_example(notation, sid)
+    score = chord_contrast(example) if example else OCTAVE if sid == "lm-19-tone" else None
+    if example:
+        answer.symbol = example.symbol
+        old = (answer.summary, answer.next_action)
+        subject = "Tìm nốt bảy và nốt mười ba" if example.adds_seventh else "Xác định nốt biến âm"
+        answer.summary = f"{subject} trong {example.symbol}"
+        answer.next_action = example.instruction
+        # Only update the presentation fields, never label a computed
+        # spelling as a verbatim explanation or verification from the book.
+        for claim in answer.claims:
+            if claim.kind == "creative_option" and claim.text in old:
+                claim.text = (answer.summary, answer.next_action)[old.index(claim.text)]
+        answer.limitations.append(
+            "Mẫu nghe tính từ ký hiệu bạn nhập. Bài tập trong DAW giữ ví dụ gốc của giáo trình."
+        )
+    answer.mix_prompt = score.prompt if score else lesson.prompt
     if not requested:
         return
     study = STUDIES.get(sid)
-    scores = (study.a.labels, study.b.labels) if study else (None, None)
-    for label, signal, steps in zip((lesson.first, lesson.second), render(sid), scores, strict=True):
+    if score:
+        scores = list(score.a.labels), list(score.b.labels)
+        labels = "A · " + score.a.name, "B · " + score.b.name
+    else:
+        scores = (study.a.labels, study.b.labels) if study else (None, None)
+        labels = lesson.first, lesson.second
+    for label, signal, steps in zip(labels, render(sid, score=score), scores, strict=True):
         audio = BytesIO()
         wavfile.write(audio, RATE, signal)
         answer.clips.append(CoachClip(name=label, harmony=steps, wav=b64encode(audio.getvalue()).decode("ascii")))
@@ -32,6 +55,12 @@ def illustrate_mix(answer: Advice, *, requested: bool) -> None:
     # The synthesized tones have no sung words for a learner to count.
     answer.practice += " " + answer.verify
     answer.verify = "Đổi thứ tự nghe, thử B trước rồi A. Bạn còn nhận ra cùng một thay đổi không?"
+    if score is OCTAVE:
+        answer.reflection = "Hát nốt đầu và nốt cuối. Khoảng cách giữa hai đầu có đổi không?"
+        answer.limitations.append(
+            "Âm tổng hợp trên máy. Hai lượt cùng thời lượng nên tốc độ phát từng nốt cũng khác nhau."
+        )
+        return
     if study:
         answer.reflection = "Bạn nghe thấy sự thay đổi ở ô nào? Thử hát lại một bè trước khi xem tên nốt."
         answer.limitations.append(

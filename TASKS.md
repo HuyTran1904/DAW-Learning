@@ -767,3 +767,8 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 - Đầu phiên 4b898ae. Tái hiện thiếu bài 19-tone và nhầm tổ chức bản thu theo dự án với yêu cầu đo. 21/24 câu hỏi thử ban đầu chưa đúng. Sửa cách nhận cụm đã biên tập trước khi mở rộng câu, phách thứ hai và thứ tư, thư mục dự án và dịch giai điệu theo thời gian. Giữ quyền truy cập, nền tảng và xác minh mốc tệp.
 - Chỉ mục 9274edc355f8. doorOpen 157/157 qua. doorEval held vẫn FAIL với 126 đầu, 138 trong ba, MRR 0,8778. Không đọc câu và đáp án held. Chưa suy từ tiến bộ bộ công khai sang nghiệm thu.
+
+### 2026-12-22 · Bài nghe theo ký hiệu
+
+- scoreRed chín ca thất bại trước khi mở rộng. scoreV1 26 qua, scoreAud 126 qua gồm kiểm tra tần số từ WAV, điểm nối, nguồn bị thu hồi, ký hiệu kép, đổi chủ đề và lượt nghe. scorePC qua trên Edge 1366, đã xem ảnh edo và altered. Build, lint và 30 kiểm thử UI qua. Đã sửa câu dẫn chung còn nhắc tới Sol khi người học hỏi Si giáng.
+- Một ký hiệu rõ cho bậc 13 hoặc hợp âm át thay đổi nốt 5, 9 sẽ tạo hai bản phối tại máy. Chỉ chuyển ký hiệu ngắn qua lượt hỏi tiếp. Mẫu mặc định nếu không rõ. Nghe 12 và 19 bước cùng quãng tám, có lưới bậc và ẩn gợi ý khi giấu đáp án. 57 cặp nghe theo yêu cầu. Phần trắc nghiệm độc lập vẫn cần cải thiện.
