@@ -235,6 +235,6 @@ Kiểm thử cuối xem TASKS.md. flFinal35 1817 đạt, flFullPC 94/95. Đã s�
 
 ### 2026-12-22 · Từ thao tác Playlist tới Mixer
 
-Sau 811d414, thêm 17 bài FL Studio trong nhóm Mixing, 13 cặp âm thanh tổng hợp và hiển thị hai kênh riêng cho stereo. P2 đạt 441/500 theo phân bổ, 449 bài kể cả bổ trợ. 161 bài thuộc tài liệu Image-Line. Chỉ mục 46b3b20ada93. P3 FAIL, held đạt 126/150 đầu, 138/150 trong ba, MRR@5 0,8778. P9 chờ giáo viên và người học, P10 chưa đủ điều kiện. Chưa thử trong phần mềm FL Studio thật. Bản chạy PC cách ly ở cổng 8817.
+Sau 811d414, 04fa1de thêm 17 bài FL Studio trong nhóm Mixing, 13 cặp âm thanh tổng hợp và hiển thị hai kênh riêng cho stereo. P2 đạt 441/500 theo phân bổ, 449 bài kể cả bổ trợ. 161 bài thuộc tài liệu Image-Line. Chỉ mục 46b3b20ada93. P3 FAIL, held đạt 126/150 đầu, 138/150 trong ba, MRR@5 0,8778. P9 chờ giáo viên và người học, P10 chưa đủ điều kiện. Chưa thử trong phần mềm FL Studio thật. Bản chạy PC cách ly ở cổng 8817.
 
 Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.

@@ -809,3 +809,5 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 - mixPC449 đạt 97/97, mixPCFinal449 qua 9/9 ca Coach sau thay đổi cách hỏi. flSoundEdge449 đã giải mã và phát 42 mẫu mới. Chi tiết kiểm thử, giới hạn và kết quả theo từng chỉ mục xem QA-REPORT.md. P3 vẫn FAIL. Chưa đủ điều kiện phát hành.
 
 Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.
+
+Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa1de (mixing). Bản thử cách ly dùng cổng 8817. Còn 59 bài theo phân bổ, hai chỉ số truy xuất dưới ngưỡng và thẩm định độc lập.
