@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
+import { RecallPanel } from "./RecallPanel";
+import { reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
 import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
@@ -114,6 +116,7 @@ export function MixCoach({
   const bInput = useRef<HTMLInputElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(blank);
+  const [reviewKey, review] = useState<string>();
   const [editingDaw, setEditingDaw] = useState(false);
   const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
@@ -155,6 +158,7 @@ export function MixCoach({
     confirm(false);
   }
   function reset() {
+    review(undefined);
     pending.current?.abort();
     pending.current = null;
     window.dispatchEvent(new Event("stopcoach"));
@@ -202,7 +206,7 @@ export function MixCoach({
       /\b(luyen|hoc|on)\b/.test(q);
     if (!repeated && !(next && stats.length)) return false;
     const frequent = stats
-      .filter((s) => s.repeat >= 2)
+      .filter((s) => s.repeatDays >= 2)
       .sort((a, b) => b.repeat - a.repeat);
     const summary = repeated
       ? frequent.length
@@ -219,6 +223,8 @@ export function MixCoach({
         new Date(stats[0].due).toLocaleDateString("vi-VN") +
         ". Thử một đoạn mới rồi so với mục tiêu ban đầu.";
     say(summary);
+    const planned = repeated ? frequent[0] : stats[0];
+    if (planned?.topic) review(planned.topic);
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
@@ -337,7 +343,7 @@ export function MixCoach({
     }
   }
   const [rated, setRated] = useState(false);
-  const skill = answer?.topic;
+  const skill = answer?.review_topic || answer?.topic;
   const comparison = answer && comparisonSteps(answer);
   const guide = answer && practiceGuide(answer);
   function record(repeat: boolean) {
@@ -359,18 +365,12 @@ export function MixCoach({
       ].slice(0, 32),
     }));
   }
-  const stats = Array.from(new Set(prefs.attempts.map((a) => a.skill)))
-    .map((name) => {
-      const items = prefs.attempts.filter((a) => a.skill === name);
-      return {
-        name,
-        label: items[0].title || name,
-        count: items.length,
-        repeat: items.filter((a) => a.repeat).length,
-        due: items[0].date + 86400000 * (items[0].repeat ? 1 : 3),
-      };
-    })
-    .sort((a, b) => a.due - b.due);
+  const stats = reviewSchedule(prefs.attempts);
+  const currentReview = reviewKey && stats.find((s) => s.topic === reviewKey);
+  function chooseCard(card: StudyCard) {
+    removeB();
+    void submit(undefined, undefined, card);
+  }
   return (
     <section
       className={
@@ -472,10 +472,7 @@ export function MixCoach({
             key={scope}
             daw={daw === "other" ? "" : daw}
             disabled={busy}
-            choose={(card) => {
-              removeB();
-              void submit(undefined, undefined, card);
-            }}
+            choose={chooseCard}
           />
           <button
             type="button"
@@ -647,6 +644,9 @@ export function MixCoach({
         )}
       </div>
       <span aria-live="polite">{status}</span>
+      {!ear && currentReview && (
+        <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={chooseCard} />
+      )}
       {!ear && !focus && (
         <div className="studyPlan">
           {turns.length > 0 && (
@@ -677,14 +677,17 @@ export function MixCoach({
                 sau.
               </p>
               {stats.map((s) => (
-                <p key={s.name}>
-                  {s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
-                  {new Date(s.due).toLocaleDateString("vi-VN")}
-                </p>
+                <div className="scheduledLesson" key={s.name}>
+                  <p>{s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
+                    {new Date(s.due).toLocaleDateString("vi-VN")}</p>
+                  {s.topic && <button type="button" disabled={busy}
+                    aria-label={"Ôn ngay · " + s.label}
+                    onClick={() => { reset(); review(s.topic); }}>Ôn ngay</button>}
+                </div>
               ))}
               <button
                 type="button"
-                onClick={() => setPrefs({ ...prefs, attempts: [] })}
+                onClick={() => { review(undefined); setPrefs({ ...prefs, attempts: [] }); }}
               >
                 Xóa lịch ôn trong phiên
               </button>

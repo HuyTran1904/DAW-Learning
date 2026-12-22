@@ -21,6 +21,7 @@ from .teaching import RECORD_CHOICES, TRANSFER_OPTIONS, followup, resolve, teach
 SLOT=BoundedSemaphore(1)
 
 from coach import knowledge as kb
+from coach.review import teaching_fields_present
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
 from .mix_coach import Advice, Claim, Question, Source, clarify, measure
@@ -380,6 +381,13 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 current[key]=source(row)
         if version!=kb.active(root) or any(current.get(s.id)!=s for s in result.sources):
             return clarify("Nguồn đã thay đổi.","Hãy hỏi lại để kiểm tra bản mới.")
+        # A discourse topic such as "pattern" is not a permanent chapter ID.
+        # Preserve only a verified, single public exercise for scheduled review.
+        if (result.scope == "knowledge" and len(result.sources) == 1
+                and not result.observations and not result.missing_inputs
+                and teaching_fields_present(primary)
+                and result.sources[0].id == primary["id"] + ":" + primary["section"]):
+            result.review_topic = kb.reference(primary["id"], primary["section"])
         link_exercise_claims(result, primary)
         return result
     except (OSError,ValueError,sqlite3.Error,KeyError):

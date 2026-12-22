@@ -913,3 +913,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] fc1721b khôi phục khóa dài. Tách muốn/muộn và về/vẽ, loại từ dẫn “người mới” khi nhận dạng thao tác. 32 câu mở có và không dấu. homonymFull có một lỗi xếp hạng đã sửa. contextWordsSuite2 qua 259/259.
 - [ ] Tiếp tục P4–P8 với việc ôn bài đúng chương theo lịch tự đánh giá, xem lại P3 và P9.
+
+- [x] b8e5ef5 sửa ngữ cảnh. Tự ôn từ lịch bằng mã chương công khai. Kiểm 7 API, 37 unit và 11 Edge. Xác minh mất quyền nguồn và không gửi tệp khi ôn. Không cấp XP.
+- [ ] Xem độ bao phủ diễn đạt tự nhiên, chạy đánh giá cuối. Chưa chứng minh tiến bộ trên người học thật.

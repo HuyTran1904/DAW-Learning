@@ -114,6 +114,7 @@ class Advice(Model):
     mode: str = "Tra cứu ngoại tuyến"
     choices: list[str] = Field(default_factory=list)
     topic: str = ""
+    review_topic: str = ""
     claims: list[Claim] = []
     explanation: str = ""
     reflection: str = ""

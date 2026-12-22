@@ -3,6 +3,7 @@ export type Advice = {
   mode?: string;
   choices?: Array<string>;
   topic?: string;
+  review_topic?: string;
   claims?: Array<Claim>;
   explanation?: string;
   reflection?: string;

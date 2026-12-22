@@ -417,6 +417,37 @@ main .timingLine button:focus-visible {
   max-height: 280px;
   overflow: auto;
 }
+.scheduledLesson,
+.recallHeader,
+.recallPanel .tools small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scheduledLesson {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  border-top: 1px solid #405470;
+}
+.scheduledLesson p { flex: 1 1 280px; }
+.recallPanel {
+  margin: 12px 0;
+  padding: 16px 20px;
+  border: 1px solid #546f94;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #182f45, #20243e);
+  scroll-margin: 18px;
+}
+.recallPanel:focus-visible { outline: 2px solid #a2deff; }
+.recallHeader { color: #b7eff6; margin-bottom: 8px; }
+.recallHeader strong { margin: 0; padding: 0; font-size: 16px; }
+.recallHeader button { margin-left: auto; display: grid; place-items: center; }
+.recallPanel h3 { margin: 6px 0; font-size: 18px; line-height: 1.5; }
+.recallPanel .tools { margin-bottom: 0; }
+.recallPanel .tools .cta { margin-top: 0; padding: 10px 16px; }
+.recallPanel .tools small { margin-left: 4px; gap: 6px; }
+.recallPanel .tools svg { width: 16px; height: 16px; }
 main .dropAudio input::file-selector-button {
   color: #c5eaff;
   background: #243f54;

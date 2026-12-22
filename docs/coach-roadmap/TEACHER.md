@@ -50,7 +50,7 @@ Ollama là tùy chọn. Lượt có nhãn AI cục bộ dùng model để chọn
 
 ## Trợ giảng PC thử nghiệm
 
-Lịch ôn dùng ngày gần nhất người học tự chọn, hẹn sau một ngày nếu muốn tập lại, ba ngày nếu tự kiểm tra được. Chỉ gọi một khó khăn lặp lại khi có từ hai lần tự báo cần tập lại. Cần tự đối chiếu bằng đoạn khác. Không suy ra mastery. Xem [kiến trúc](ARCHITECTURE.md) để biết dữ liệu nào nằm trong hồ sơ. Chưa nối bài nộp thật qua nhiều ngày, đo tiến bộ theo mục tiêu dài hạn hoặc lập lộ trình tiên quyết đầy đủ.
+Lịch ôn dùng ngày gần nhất người học tự chọn, hẹn sau một ngày nếu muốn tập lại, ba ngày nếu tự kiểm tra được. Chỉ báo một khó khăn lặp lại khi người học tự chọn cần tập lại ở ít nhất hai ngày khác nhau. Cần tự đối chiếu bằng đoạn khác. Không suy ra mastery. Xem [kiến trúc](ARCHITECTURE.md) để biết dữ liệu nào nằm trong hồ sơ. Chưa nối bài nộp thật qua nhiều ngày, đo tiến bộ theo mục tiêu dài hạn hoặc lập lộ trình tiên quyết đầy đủ.
 
 ## Học bằng câu hỏi tiếp theo
 
@@ -291,3 +291,7 @@ Thử hỏi “Làm sao để swing chỉ tác động lên hi hat mà kick vẫ
 Khi nghe mù, sơ đồ, dạng sóng, nhãn mô tả và lặp riêng phách đều ẩn. Không suy ra kỹ năng từ một lần chọn đúng. Sau bài, thử tự tạo lại trong FL Studio trên bản sao rồi so với lúc chưa chỉnh.
 
 Khi đưa project từ FL Studio sang một DAW khác, hỏi người học muốn nghe bản mix, mix lại từng kênh hay sửa nốt. Chỉ diễn giải câu trả lời ngắn khi đang chờ lựa chọn transfer-fl. Mỗi nhánh tra lại tài liệu hiện hành và không đổi tùy chọn DAW chính. Giữ bản gốc, so cùng đoạn và mốc bắt đầu sau khi chuyển. Không hứa chuyển được trạng thái plugin.
+
+## Tự ôn trước khi đối chiếu
+Sau một bài có nguồn, mở **Tự đánh giá sau khi luyện**, chọn kết quả. Dùng **Lịch ôn → Ôn ngay** hoặc hỏi “Ngày mai em nên học gì?” khi đang ôn theo lịch tự đánh giá. Thử nhớ lại thao tác, rồi bấm **Đối chiếu hướng dẫn**. Với bài có âm thanh, chọn **Nghe ví dụ A/B**. Ví dụ, thử nghe hai lượt nhấn của Pattern Seed và gõ theo nốt nổi bật. Khi quay lại bài hôm sau, đổi giai điệu để tự kiểm tra.
+Chỉ lưu hồ sơ khi bấm lưu. Lịch không lưu WAV. Các phép đo cũ, bài nhiều nguồn và mục lịch cũ không có mã chương phù hợp sẽ không được dựng lại từ câu hỏi đã lưu.

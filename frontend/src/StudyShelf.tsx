@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronRight, Headphones, Search, X } from "lucide-react";
 import type { StudyCard } from "./models";
+import { loadStudyCards } from "./studyCards";
 import "./studyShelf.css";
 
 // Stable chapter keys, never fabricate a card if it disappeared from the live index.
@@ -51,16 +52,7 @@ export function StudyShelf({
     }, 15000);
     async function load() {
       try {
-        const response = await fetch("/api/v1/study-cards?include_terms=true&include_daw=true&include_listening=true", {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw Error();
-        const data: StudyCard[] = await response.json();
-        if (!Array.isArray(data) || !data.every((c) =>
-          c && /^ref-[a-z0-9-]+$/.test(c.topic) &&
-          [c.objective, c.publisher, c.group, c.section, c.prompt].every(
-            (v) => typeof v === "string" && v.length > 0,
-          ))) throw Error();
+        const data = await loadStudyCards(controller.signal);
         if (!controller.signal.aborted) setCards(data);
       } catch {
         if (!controller.signal.aborted) fail(true);
