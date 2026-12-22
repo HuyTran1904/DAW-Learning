@@ -289,3 +289,8 @@ beatReview tạo phiếu mới ở .local-grading/road35/beatReview/page/index.h
 
 ## 2026-12-22 · Độ bao phủ tập ứng viên
 tools/serving_probe35 ghi thêm tổng số trường hợp nguồn đúng đứng đầu, nằm ở hạng 2–5, vắng dù có kết quả khác, hoặc không có kết quả. Không ghi câu, nhãn, mã nguồn hay trả lời từng lượt. Kiểm tra đường phục vụ không thay đổi độ bao phủ. transferDiagnosis held lần lượt 125, 12, 8, 5. Trong 150 câu, 137 có đích trong năm kết quả đầu. Dù sắp hạng hoàn hảo chỉ từ tập này, Hit@3 tối đa 137/150, dưới 138/150 bắt buộc. Chưa biết nguyên nhân cụ thể của từng câu. Không mở dữ liệu held để tinh chỉnh. transferEval xác nhận 0 mã lạ, 124 nguồn đầu khớp, 20 khác và 6 thiếu ở tầng câu trả lời. Đó là phép đo khác với 5 truy vấn rỗng ở tầng tìm kiếm.
+
+## 2026-12-22 · Kiểm lại sau phân biệt động từ ghi âm
+midiFinalGates trên ee04976bcf94. Dev đúng đầu 150/150. Held 126/150 Hit@1 (84%, yêu cầu 85%), 138/150 Hit@3 (92%, đạt), MRR@5 0,8778 (yêu cầu 0,90). Cổng chung FAIL. Nguồn đầu 125 khớp, 19 nguồn khác và sáu lượt không trả nguồn. Không có mã lạ. Mã tồn tại chưa cho biết nguồn có chứng minh từng nhận định hay không.
+midiFinalMini qua tools.serving_probe35 đo 126 đúng đầu, 12 hạng sau trong năm, bảy vắng trong tập ứng viên có kết quả và năm không trả kết quả. Cần cải thiện cả khả năng tìm thấy bài và xếp hạng bằng dữ liệu phát triển. Không dùng held để chọn luật. Kiểm thử nội bộ đi từ mục tiêu, câu bài tập và lời giảng tách riêng.
+50/50 hội thoại và 60/60 phạm vi qua kiểm tự động. Điều hướng 508/508 bài, 220/220 câu và mục tiêu FL, 440/440 đổi chủ đề. Chưa thẩm định độc lập.

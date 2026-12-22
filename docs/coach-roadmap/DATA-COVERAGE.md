@@ -575,3 +575,6 @@ Chỉ mục 2c4191f4b4c6 giữ 508 thẻ, gồm 220 thẻ cho FL Studio. sliceRe
 
 ## 2026-12-22 · Chỉ mục ee04976bcf94
 508 bài gồm 220 thẻ FL Studio, 151 cặp nghe theo yêu cầu gồm 94 cặp FL. Mười cặp mới minh họa bài đã có, không cộng vào số lượng bài. 30 câu tự soạn trong tests/fl_editing35.tsv được chạy cả có dấu và không dấu. Chỉ dùng làm kiểm tra hồi quy. Quyền embedding giữ nguyên.
+
+## 2026-12-22 · Đếm lại sau sửa tìm kiếm
+tools.coverage35.coverage trên 510 bản ghi trả 500/500 ở 11 nhóm, tám bài bổ trợ, 396 URL có bài, 17 nhà xuất bản trong phần phân bổ, không có mục lệch tên miền so với danh mục. 80 vị trí thuộc riêng mục FL Studio và MIDI. Có tổng cộng 220 thẻ FL Studio khi tính cả các mục khác. Phép kiểm tên miền không xác nhận tính độc lập pháp nhân hoặc độ chính xác của bài.

@@ -155,8 +155,18 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("eq","fl-peq2")
     # Identify the recording task before matching "MIDI", "pattern" or
     # "automation" alone. The score logger only holds note events.
-    forgot = has("quen (?:nhan |bam |bat )?(?:record|rec|ghi|thu)")
-    sound = has("micro|mic|ghi am|thu am|audio|wav|giong|vocal")
+    # Keep ordinal, key and timing language intact for all other rules.
+    # Remove only accented homophones from the recording verb checks.
+    verbs = q
+    if has("thu"):
+        raw = unicodedata.normalize("NFC", text).casefold()
+        verbs = action_words(re.sub(r"\b(?:thử|thứ|thư|thù|thủ|thụ)\b", " ", raw))
+
+    def recording(expr: str) -> bool:
+        return whole_pattern(expr).search(verbs) is not None
+
+    forgot = recording("quen (?:nhan |bam |bat )?(?:record|rec|ghi|thu)")
+    sound = recording("micro|mic|ghi am|thu am|audio|wav|giong|vocal")
     notes = has("midi|not|dan|piano|phim|score log|score logger")
     if forgot and sound:
         return Intent(text, "missed-audio", "clarify",
@@ -164,19 +174,19 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if forgot and not notes and not has("automation|thao tac|van num"):
         return Intent(text, "missed-recording", "clarify",
                       clarify="Bạn muốn tìm lại nốt MIDI vừa chơi hay âm thanh từ micro?")
-    if has("fl|fruity loops") and has("ghi|thu|record|rec"):
+    if has("fl|fruity loops") and recording("ghi|thu|record|rec"):
         # Only ask for a recording source when the question contains no
         # more specific subject. Do not treat "thứ" (ordinal) as "thu".
         words = set(re.findall(r"\w+", q))
         filler = set("em toi minh ban chi giup voi a nhe hay muon can phai lam de bat dau bam nhan "
                      "nut ghi thu record rec trong tren fl studio fruity loops the nao nhu sao cach o dau".split())
-        if not words - filler and not re.search(r"\b(?:thứ|thử|thư|thù)\b", text.casefold()):
+        if not words - filler:
             return Intent(text, "record-source", "clarify",
                           clarify="Bạn muốn ghi nốt MIDI, thu micro hay ghi chuyển động của núm?")
     if has("score log|score logger") or ((forgot or has("lay lai not|khoi phuc not")) and notes and not sound):
         return lesson("score-log", "fl-score-log")
     if has("recording precount|recording countdown|precount") or (
-        has("dem truoc|dem nguoc|count in|dem (?:vai|may|bon|4|mot|1|hai|2) (?:nhip|phach|o)") and has("ghi|thu|midi|record|metronome")
+        has("dem truoc|dem nguoc|count in|dem (?:vai|may|bon|4|mot|1|hai|2) (?:nhip|phach|o)") and recording("ghi|thu|midi|record|metronome")
     ):
         return lesson("count-in", "fl-count-in")
     if has("initialized controls|init song") or (
@@ -184,10 +194,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     ):
         return lesson("initial-value", "fl-init")
     knob = has("van num|xoay num|di chuyen num|chuyen dong num|thao tac chuot")
-    if knob and has("not|phim dan") and has("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong ghi duoc not"):
+    if knob and has("not|phim dan") and recording("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong ghi duoc not"):
         return lesson("record", "fl-record")
-    if has("thu automation|ghi automation|automation recording filter|recording automation filter") or (
-        has("ghi|thu|record") and knob
+    if recording("thu automation|ghi automation|automation recording filter|recording automation filter") or (
+        recording("ghi|thu|record") and knob
     ):
         return lesson("record-control", "fl-record-move")
     importing = (has("nhap|nap|import|mo tep|mo file|keo vao") and
@@ -247,7 +257,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("export","fl-midi-export")
         if has("pad|kick|hi[ -]?hat|bo trong"):
             return lesson("pads","fl-fpc")
-        if has("ghi|luu|record|thu"):
+        if recording("ghi|luu|record|thu"):
             return lesson("record","fl-record")
         if has("input|enable|khong keu|khong co tieng|mat tieng|chuot"):
             return lesson("input","fl-midi","device")
@@ -267,7 +277,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
     # about the recording monitor path, not the finished vocal balance.
     editing_take = has("comping|cat nho|ghep (?:nhieu )?take|ghep cau hat")
-    cue = has("tai nghe|headphones?|trong tai") and has("thu|ca si|nguoi hat|hat gong|cue mix")
+    cue = has("tai nghe|headphones?|trong tai") and recording("thu|ca si|nguoi hat|hat gong|cue mix")
     if (has("vocal|giong hat|lead") and not has("reverb|delay")
             and has("chim|nho|khong ro|che") and not (editing_take or cue)):
         return lesson("vocal","pop-bvs","clarify")

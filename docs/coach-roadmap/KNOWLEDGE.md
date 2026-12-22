@@ -103,3 +103,6 @@ Từ điển bổ sung Fruity Slicer · Slice và Dump beat to piano roll. Số 
 
 ## ee04976bcf94 · Nhận diện ý định chỉnh sửa
 coach/music_terms.py và coach/task_concepts.py bổ sung các thao tác cắt loop, tạo biến thể nhịp và nối nốt. Không thêm nguồn, không thay đổi quyền sử dụng. 151 cặp A/B, 94 cặp gắn với FL Studio. Âm thanh tổng hợp tại chỗ chỉ để minh họa một thay đổi theo bài học.
+
+## Khớp lời giảng · fa1f0eb
+Dữ liệu vẫn ở ee04976bcf94. Dùng chữ trong mục tiêu và giải thích nhập môn tự biên soạn làm chỉ mục phụ trong bộ nhớ. Kết quả vẫn phải được xác nhận theo chương có quyền sử dụng trong chỉ mục đang hoạt động. Không sao chép thêm trang nguồn, thay đổi giấy phép hay thêm nguồn được nhúng. Xem ARCHITECTURE.md và EVALUATION.md.

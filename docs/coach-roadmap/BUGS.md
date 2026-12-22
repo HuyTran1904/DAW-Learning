@@ -203,3 +203,7 @@ Khi câu nêu hai phần mềm, Coach từng hỏi thừa hoặc lặp lại bư
 af508bc xử lý quy trình hai DAW. Phát hiện thêm đường benchmark MiniLM có thể tính vector cho yêu cầu cần làm rõ dù bộ lọc cuối không cho hiển thị nguồn. coach/hybrid.py đã chặn trước rank_dense và chỉ gửi bước đang hỏi cho encoder cục bộ. Có kiểm thử cho DAW đã loại, nhiều DAW, project, MIDI, WAV và câu chuyển bước.
 
 fc1721b khôi phục 39 khóa chỉ mục. Phát hiện riêng nhầm “muốn” với “muộn”, “về” với “vẽ” và từ “mới” ở phần tự giới thiệu. coach/intent.py, coach/music_terms.py và coach/task_concepts.py xử lý yêu cầu Pattern, thông số Quantize, Key Limiter, từ dẫn và ký hiệu hợp âm. Kiểm tra bằng test_concept_index35 và test_paraphrases35. Vẫn có cụm nhiều nghĩa, cần thêm tín hiệu phân biệt thao tác.
+
+## 2026-12-22 · Lời giảng và thao tác MIDI
+fa1f0eb sửa tình trạng chỉ nhận được tên bài nhưng mất nguồn khi nhắc lời giảng đã học. tests/test_concept_index35.py kiểm tra nội dung trùng, phủ định, đổi DAW, thay đổi ký hiệu nốt và thu hồi. Chỉ áp dụng với đoạn đủ dài trỏ tới cùng một chương.
+Câu “Tôi muốn thử cổng MIDI Out trong FL Studio” từng chuyển nhầm sang ghi nốt vì bỏ dấu trước lúc nhận dạng động từ. coach/intent.py tách động từ ghi âm khỏi các từ có dấu gần giống, giữ ngữ cảnh thời gian và yêu cầu kiểm tra. Kiểm tra “Em muốn thử thu MIDI” và “Em muốn thử MIDI Out trong Pitcher” trong tests/test_record_intent35.py và frontend/e2e/recording35.spec.ts. “thu MIDI” không dấu vẫn ưu tiên thao tác ghi nốt.

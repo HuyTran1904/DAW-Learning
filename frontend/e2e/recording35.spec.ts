@@ -50,3 +50,24 @@ test(
     expect(faults).toEqual([]);
   },
 );
+
+test("PC separates trying MIDI Out from recording notes and recalling a step roll @pc", async ({ page, server }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(server.url + "/studio/analyze");
+  const coach = page.locator(".mixCoach");
+  const input = coach.getByLabel("Câu hỏi cho Coach");
+  const answer = coach.locator("article");
+  for (const [question, section, manual] of [
+    ["Tôi muốn thử cổng MIDI Out trong FL Studio", "MIDI Out · Port", "MIDI%20Out.htm"],
+    ["Em muốn thử thu MIDI", "Note recording filter", "recording_scores.htm"],
+    ["Muốn tạo cú dồn ngắn trước phách mạnh thì làm thế nào?", "Step retrigger · Rep", "channelrack.htm"],
+  ]) {
+    await input.fill(question);
+    await input.press("Enter");
+    const citation = answer.locator("a");
+    await expect(citation).toHaveCount(1);
+    await expect(citation).toContainText(section);
+    await expect(citation).toHaveAttribute("href", new RegExp(manual.replace(".", "[.]") + "#"));
+  }
+  await expect(answer.getByRole("button", { name: "Nghe ví dụ A/B" })).toBeVisible();
+});
