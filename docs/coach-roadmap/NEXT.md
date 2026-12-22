@@ -2,7 +2,7 @@
 
 ## Trạng thái 3.5
 
-Nhánh feature/daw-learning-3-3-teacher-pc. Mốc trước đợt MIDI 2598c73. Kiểm tra git status, git diff, git log và cuối STATUS.md. Giữ hai prompt gốc ngoài commit. Không thay câu hỏi hoặc nhãn của bộ kiểm định. Chạy .venv/Scripts/python và npm.cmd --prefix frontend, tách DAW_LIBRARY, DAW_KB và PC_STAGE. Tạo thư mục log mới dưới .local-grading/road35 để tránh ghi đè lần đo trước.
+Nhánh feature/daw-learning-3-3-teacher-pc. Mốc mã đã kiểm thử 2992024. Kiểm tra git status, git diff, git log và cuối STATUS.md. Giữ hai prompt gốc ngoài commit. Không thay câu hỏi hoặc nhãn của bộ kiểm định. Chạy .venv/Scripts/python và npm.cmd --prefix frontend, tách DAW_LIBRARY, DAW_KB và PC_STAGE. Tạo thư mục log mới dưới .local-grading/road35 để tránh ghi đè lần đo trước.
 
 - P2 đang thực hiện. Chỉ mục c032b3c36e6b có 373 bản ghi, 371 bài học, 335 URL bài, 17 nhóm xuất bản chính, 59 mục có quyền nhúng. 363/500 bài theo mục tiêu và 8 bài bổ trợ. Còn thiếu 137. Xem bảng cuối DATA-COVERAGE.md. Ưu tiên giai điệu, thể loại, nhạc lý, nhịp và mixing từ nguồn có thể xác minh. Đã làm đủ 16 công cụ gốc của chương MIDI Tools Live 12 (12 mới và 4 trước). Không đếm lại.
 - P3 FAIL. Held 127/150 đúng đầu, 138/150 trong ba và MRR 0,8811. Nguồn đầu 126 đúng, 19 khác và 5 thiếu. Chỉ xem tổng hợp. Tìm thêm cách hỏi mới độc lập, bảo vệ tên sản phẩm, mốc thời gian, điều kiện quyền và thu hồi. Không dùng số lượt mở thẻ làm số liệu đánh giá câu hỏi mới.
