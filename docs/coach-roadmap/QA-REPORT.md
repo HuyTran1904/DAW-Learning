@@ -268,3 +268,9 @@ finalEdge500 trên 9bf19f2 build thành công và qua 103/103 Edge với ba work
 
 0303c9b sửa câu hỏi có lời dẫn, giữ các mốc, phần mềm và dấu hóa. requestsNav4 đủ 508 chương và 508 câu có lời dẫn. requestsAPI4 đủ 508 câu và 508 mục tiêu, bao gồm 32 trường hợp chưa nêu tên sản phẩm cần gợi ý thay vì trả lời ngay. requestsPC4 qua 7/7. Xem ảnh fl-xy.png.
 linePC1 qua 8/8, trong đó kiểm tra chuyển từ Sol La Si sang Si Đô Si và mở mục khác, không gửi bản thu. melLineGreen2 đo trực tiếp WAV bằng FFT, phần giữa A im lặng, B có nốt nhập và hai phần ngoài giống hệt. Không suy đoán hợp âm đệm từ ba nốt. 49 câu tự soạn chỉ thuộc kiểm thử phát triển. lineEval1 vẫn dưới cả ba ngưỡng độc lập.
+
+## 2026-12-22 · Chuyển chủ đề và giữ đúng chương
+
+convoFull0–3 qua 2.184 ca trên 159 tệp, cảnh báo tương thích của Starlette và Altair. wordLint qua ESLint và 30 ca unit. convoPC build có cảnh báo chỉ thị use client, chạy Edge ba worker qua 105/105 trong 3,4 phút. Không thấy WinError 10054 ở wordAllPC và convoPC. Không kết luận lỗi Windows đã hết.
+wordModels kiểm 12 câu FL ở hai chế độ. Sau khi thêm lời dẫn, wordFinalQA sai 10/24. convoQA chạy lại trên 8824, 24/24 đúng nguồn, có thực hành, giới hạn và cách kiểm tra, không có số đo hoặc tệp tải lên. 12 lượt ngoại tuyến và 12 lượt qwen2.5:0.5b. Không có yêu cầu ra ngoài trang cục bộ trong phiên Edge. Đây là kiểm tra tự động, chưa có người chấm.
+convoNavAll xác nhận 508 chương, 508 câu kèm lời dẫn, 220 câu và 220 mục tiêu FL Studio, 440 lượt chuyển từ đo mono. Kiểm tra chỉ số mới trong convoNavGreen. wordHTTP ở bước trước kiểm 510 bản ghi, 508 thẻ có trung vị 26,9 ms và p95 50,8 ms trên máy thử. Kết quả phụ thuộc tải.

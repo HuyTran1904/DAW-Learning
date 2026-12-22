@@ -176,3 +176,8 @@ singNavigation476 ban đầu báo nhầm 13 thẻ khi coi mọi clip là nhận 
 - Test đo thể đảo ban đầu bỏ qua họa âm bậc hai của Fa thấp. Kiểm tra tỉ số 0,16 ± 0,005 đúng với tín hiệu tổng hợp, phần hồi quy tương ứng đạt 455/455. Kiểm thử PC thông báo phát nhạc tìm nhầm trong vùng player thay vì vùng Coach. genreAgain500 đạt 2/2 sau khi sửa vị trí truy vấn.
 
 Theo dõi WinError 10054 khi đóng kết nối trên Windows. finalEdge500 ghi một lần ở callback asyncio khi chạy ba worker, 103/103 ca đạt. finalTransport500 chạy riêng bốn ca phát nhạc và thu phóng không tái hiện. Giữ nguyên log để kiểm tra các đợt tiếp theo.
+
+## 2026-12-22 · Khi câu hỏi có lời dẫn hoặc xin ví dụ
+- X-Y Controller kèm “ạ” bị nhầm với yêu cầu đoán X. Đã tách trường hợp tên công cụ, giữ chặn dò đáp án ABX. Phân biệt “từ đâu” với mốc đo và giữ phân số chỉ nhịp. Kiểm tra bằng tests/test_lesson_requests35.py.
+- Thiếu dấu trước “hãy giải thích” khiến một số câu không còn trùng chương. Sau sửa, vẫn có 5/12 câu về đúng tài liệu nhưng API lại yêu cầu ngữ cảnh trước khi người học thêm “Xin hướng dẫn đơn giản và cho em ví dụ”. api/teaching.py xét chủ đề đứng trước yêu cầu giải thích. Câu hỏi tiếp thực sự vẫn dùng bài cũ. convoQA đã kiểm lại trên Edge.
+- Lần đo bổ sung convoNav sai 211/440 do stdin PowerShell US-ASCII thay chữ Việt thành dấu hỏi. Kiểm tra bảng mã và chuỗi nhận tại Python. convoNavUtf8 đúng 440/440 khi kiểm tra Unicode đầu vào. tools.study_navigation35 dùng trực tiếp văn bản UTF-8 và đối chiếu cả mã chương, URL và phiên bản.

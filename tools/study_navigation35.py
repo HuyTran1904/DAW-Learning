@@ -14,7 +14,7 @@ def measure(root: Path) -> dict[str, int | str]:
     cards = study_cards(root, include_daw=True)
     direct = first = in_five = primary = 0
     explained = checked = located = unmeasured = 0
-    fl_cards = fl_prompts = fl_objectives = 0
+    fl_cards = fl_prompts = fl_objectives = fl_topic_changes = 0
     beginner_prompts = 0
     for card in cards:
         source = kb.recall(card.topic, root)[1]
@@ -41,6 +41,17 @@ def measure(root: Path) -> dict[str, int | str]:
                     fl_prompts += hit
                 else:
                     fl_objectives += hit
+                # A request for an easy explanation must not reuse an unrelated
+                # measurement or its time range when the learner names a new topic.
+                fresh = coach(Question(
+                    question=f"Em mới học làm nhạc. {text.rstrip(' ?!.')} Xin hướng dẫn đơn giản và cho em ví dụ.",
+                    daw="FL Studio", previous="mono", marker=[1.0, 2.0],
+                ), root=root)
+                fl_topic_changes += bool(
+                    fresh.scope == "knowledge" and fresh.sources and fresh.sources[0].id == expected
+                    and fresh.sources[0].url == target_url and fresh.index_version == version
+                    and fresh.verify and fresh.limitations and not fresh.observations and not fresh.listen_window
+                )
         links = {(c.kind, c.text) for c in selected.claims if c.evidence == [expected]}
         explained += ("explanation", selected.explanation) in links
         checked += ("verification", selected.verify) in links
@@ -62,7 +73,8 @@ def measure(root: Path) -> dict[str, int | str]:
                 prompt_top5=in_five, prompt_primary=primary, beginner_prompts=beginner_prompts,
                 selected_explanations=explained, selected_checks=checked,
                 selected_locators=located, selected_without_measurement=unmeasured,
-                fl_cards=fl_cards, fl_prompts=fl_prompts, fl_objectives=fl_objectives)
+                fl_cards=fl_cards, fl_prompts=fl_prompts, fl_objectives=fl_objectives,
+                fl_topic_changes=fl_topic_changes)
 
 
 def complete(result: dict[str, int | str]) -> bool:
@@ -71,7 +83,8 @@ def complete(result: dict[str, int | str]) -> bool:
                 and all(result[key] == result["cards"] for key in (
                     "selected", "selected_explanations", "selected_checks",
                     "selected_locators", "selected_without_measurement"))
-                and result["fl_prompts"] == result["fl_objectives"] == result["fl_cards"])
+                and result["fl_prompts"] == result["fl_objectives"] == result["fl_cards"]
+                and result["fl_topic_changes"] == 2 * result["fl_cards"])
 
 
 if __name__ == "__main__":

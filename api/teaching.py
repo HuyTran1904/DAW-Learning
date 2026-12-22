@@ -3,6 +3,7 @@ from math import isfinite
 import re
 import unicodedata
 
+from coach.exercise_match import discourse_subject
 from coach.intent import fold,parse
 from coach.mix_examples import LESSONS as LISTENING_PAIRS
 from coach.knowledge import reference, phrases, platforms
@@ -93,7 +94,7 @@ def followup(q: Question) -> str:
     """Identify a discourse act, keeping explicit new evidence requests intact."""
     if q.context=="ear":
         return ""
-    text=fold(explicit_subject(q.question))
+    text=discourse_subject(fold(explicit_subject(q.question)))
     if text.strip(" .?!") == "nghe vi du a/b":
         return "listen"
     if re.search(r"\d|\b(?:mono|lufs|peak|stereo|midi|vocal|file|ban [ab]|bass|kick|tempo)\b",text):

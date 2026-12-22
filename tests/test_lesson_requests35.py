@@ -76,3 +76,67 @@ def test_xy_controller_is_not_an_abx_request(library: Path) -> None:
     for text in ("X là A hay B ạ?", "X là B?", q + " X là A?", "X là A trong Fruity X-Y Controller ạ?"):
         blocked = coach(Question(question=text, daw="FL Studio"), root=library)
         assert blocked.scope == "missing" and not blocked.sources and not blocked.clips
+
+
+@pytest.mark.parametrize("query", [
+    "Bass đi trước kick một chút thì nghe khác ra sao",
+    "Kick đi sau bass một chút thì nghe khác ra sao",
+    "Bass không đi sau kick một chút thì nghe khác ra sao",
+    "Bass đi sau kick 20 ms thì nghe khác ra sao",
+    "Muốn cho tiếng pad to dần trong ba ô thì làm thế nào",
+    "Muốn cho tiếng pad nhỏ dần trong hai ô thì làm thế nào",
+    "Có thể phân biệt nhịp 3/4 và 4/4 bằng tai thế nào",
+])
+def test_wording_preserves_direction_polarity_and_quantity(query: str) -> None:
+    assert not matching_exercise(query, kb.catalog())
+
+
+def test_equivalent_questions_in_distinct_chapters_are_not_unique() -> None:
+    prompts = ["Bass lùi sau kick một chút nghe khác ra sao?",
+               "Bass đi sau kick một chút thì nghe khác ra sao"]
+    rows = [dict(id=str(i), section="Timing", exercise={"question": q}) for i, q in enumerate(prompts)]
+    assert matching_exercise("Bass vào sau kick một chút thì nghe khác thế nào", rows) is None
+    assert matching_exercise(prompts[0], rows) == ("0", "Timing")
+
+
+def test_request_sentences_do_not_drop_file_or_tool_constraints() -> None:
+    question = "Bass đi sau kick một chút thì nghe khác ra sao?"
+    rows = kb.catalog()
+    assert matching_exercise("Mình mới tập làm beat. " + question + " Xin giải thích đơn giản.", rows)
+    for ending in (" Hãy giải thích chi tiết.", " Xin hướng dẫn và cho tôi ví dụ."):
+        assert matching_exercise(question[:-1] + ending, rows) == matching_exercise(question, rows)
+    for extra in ("Giải thích trong Logic Pro.", "Hãy giải thích đoạn từ 1 tới 2 giây.", "Cho ví dụ ở -6 dB."):
+        assert matching_exercise(question + " " + extra, rows) is None
+
+
+@pytest.mark.parametrize(("question", "sid"), [
+    ("Làm sao xoay knob theo chiều kim đồng hồ mà giá trị đi xuống?", "fl-map"),
+    ("Nên căn nhịp bao nhiêu để còn giữ độ nhún", "fl-quant"),
+    ("Làm cách nào nhường chỗ cho giọng hát ở đúng một câu", "fl-balance"),
+    ("Muốn cho tiếng pad to dần trong hai ô thì làm thế nào", "fl-automation"),
+    ("Chuyển một câu nhạc sang vùng thấp để tránh nốt vượt tầm bằng cách nào", "fl-pr-limit"),
+])
+def test_new_topic_with_simple_explanation_request(library: Path, question: str, sid: str) -> None:
+    pytest.importorskip("fastapi")
+    from api.coaching import Question, coach
+    from api.teaching import followup
+    for previous in ("", "ref-fl-map", "mono"):
+        request = Question(question=f"Em mới học làm nhạc. {question} Xin hướng dẫn đơn giản và cho em ví dụ.",
+                           daw="FL Studio", previous=previous, marker=[0.0, 2.0])
+        assert followup(request) == ""
+        reply = coach(request, root=library)
+        assert reply.sources and reply.sources[0].id.startswith(sid + ":")
+        assert reply.practice and reply.verify and reply.limitations and not reply.observations
+
+
+def test_explanation_alone_still_uses_previous_topic(library: Path) -> None:
+    pytest.importorskip("fastapi")
+    from api.coaching import Question, coach
+    from api.teaching import followup
+    first = coach(Question(question="Làm sao vặn núm sang phải mà tham số lại giảm?", daw="FL Studio"),
+                  root=library)
+    for phrase in ("Xin hướng dẫn đơn giản và cho em ví dụ.", "Em chưa hiểu. Hãy giải thích đơn giản.",
+                   "Em mới học làm nhạc. Xin hướng dẫn đơn giản và cho em ví dụ."):
+        request = Question(question=phrase, previous=first.topic, daw="FL Studio")
+        assert followup(request) == "simplify"
+        assert coach(request, root=library).sources[0].id == first.sources[0].id

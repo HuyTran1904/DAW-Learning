@@ -261,3 +261,6 @@ Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài t
 Đã thêm phép kiểm tra câu có lời dẫn với cả 508 thẻ. Không đổi quyền sử dụng dữ liệu. Cả 508/508 về đúng chương, vẫn chặn câu dò ABX. Xem requestsNav4, requestsAPI4, requestsPC4. Chưa chấm lại P3 trên bản này.
 
 0303c9b giữ đúng chương khi có lời dẫn. Bản tiếp nối có 49 câu phát triển mới, thêm hai minh họa âm nhạc theo chuỗi nốt và truy vấn theo tên hợp âm viết tiếng Việt. Chỉ mục 0b51680c8f30 không thêm tài liệu mới. lineEval1 vẫn FAIL 125/150 đúng đầu, 137/150 trong ba và MRR@5 0,8711. Hội thoại, phạm vi, fresh, validation, test, holdout và blind qua.
+
+## 2026-12-22 · Sau a01e283
+FL Studio là mặc định. Bản thử tách biệt chạy ở http://127.0.0.1:8824/studio/analyze. convoNavAll trên 0b51680c8f30 kiểm tra đủ 508 thẻ, 220 câu và 220 mục tiêu FL Studio. 440/440 khi chuyển chủ đề, không lấy lại số đo cũ. convoFull0–3 qua 2.184 kiểm thử. convoQA dùng 12 câu với lời dẫn ở cả hai chế độ, 12 lượt có model_id qwen2.5:0.5b. convoEval giữ nguyên FAIL P3. Chưa có kết quả thẩm định người học hoặc chuyên gia.

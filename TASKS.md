@@ -857,3 +857,11 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] Thêm 49 câu phát triển công khai trong tests/teaching_everyday35.tsv, tách Pickup của controller khỏi nốt lấy đà. Bổ sung từ khóa, quan hệ, cách đọc các vòng hợp âm tiếng Việt trong coach/music_terms.py, task_concepts.py, intent.py và chord_search.py.
 - [x] coach/written_pitch.py, api/pitch_lesson.py và api/coaching.py tạo hai đoạn ba giây từ chuỗi ba nốt liền bậc đã kiểm tra. Giữ cùng nốt khi hỏi sâu, đọc lại quyền trước khi phát. Kiểm thử Python và Edge về tần số, nhãn nốt, tua, nghe mù và chuyển chủ đề.
 - [x] everydayRed có 7 lỗi. requestsOld1 có hai truy vấn không dấu sai trong một ca. requestsOld2 qua 13/13. melLineRed có năm lỗi thiếu tính năng, melLineGreen có sáu lỗi do thiếu tham số tạo âm. melLineGreen2 đạt 35/35 sau sửa. linePC1 build và 8/8 Edge, đã xem passing.png. lineEval1 dev đúng 150/150. P3 vẫn FAIL.
+
+## 2026-12-22 · Diễn đạt tự nhiên và chuyển chủ đề FL Studio
+- [x] 0303c9b xử lý câu có lời dẫn, a01e283 phát các nốt người học viết. Thêm 36 câu công khai. naturalBefore sai 22, naturalAfter đúng 36. Chỉ so khớp trực tiếp khi giữ thứ tự thao tác và không nhầm chương, số lượng hoặc phủ định.
+- [x] wordFullPart3 có một ca hỏng do thiếu dấu câu. wordEndingRed và wordEndingGreen tái hiện rồi sửa. wordRetry0–3 qua 2.178. wordFinalQA còn 5/12 câu hỏi bị coi là hỏi tiếp ở cả hai chế độ. wordContextRed2 hỏng năm ca, wordContextGreen qua 6/6. convoQA đúng 24/24 sau sửa. Đã xem ảnh Autosave và đổi số chỉ nhịp.
+- [x] convoFull0–3 qua 417 + 505 + 770 + 492 = 2.184 ca Python, 159 tệp khác nhau. convoNavRed rồi convoNavGreen kiểm tra chỉ số chuyển chủ đề bổ sung. convoNavAll đủ 508/508 và 440/440 lượt chuyển từ đo mono. wordAllPC đạt 105/105 trước sửa hội thoại. Lint, 30 unit và build đạt.
+- [ ] convoEval vẫn FAIL P3. Đối chiếu đường tìm kiếm thật với MiniLM trên đủ tập đã khóa. Giữ nguyên phiên bản nguồn, chỉ xem số liệu tổng hợp.
+
+- [x] convoPC build và 105/105 Edge ở ba worker trong 3,4 phút. Không thấy lỗi đóng kết nối trong đợt này.

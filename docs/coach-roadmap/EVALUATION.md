@@ -257,3 +257,7 @@ Phiếu mới ở `.local-grading/road35/amDialogues/page/index.html`. Thư mụ
 ## 2026-12-22 · Chỉ mục 39988793cbdd
 
 Ba cổng truy xuất độc lập của finalEval500 đều FAIL. Hit@1 125/150 cần ít nhất 128, Hit@3 137/150 cần ít nhất 138, MRR@5 0,8711 cần 0,90. Trong 150 câu có 124 nguồn đầu đúng, 20 nguồn khác và sáu lượt thiếu nguồn. Không có định danh lạ. Phân biệt kiểm tra 508 thẻ điều hướng với truy vấn tự do. 64 biến thể tiếng Việt trong genreReopen500 dựa trên câu hỏi mở do người triển khai soạn, không dùng để nghiệm thu độc lập. Kiểm tra nguồn theo từng khẳng định và thẩm định sư phạm chưa hoàn thành.
+
+## 2026-12-22 · Đo lại 0b51680c8f30
+convoEval dev đúng 150/150. Held FAIL với Hit@1 125/150, Hit@3 137/150 và MRR@5 0,8711. 124 nguồn đầu khớp, 20 khác, sáu thiếu. Không có mã ngoài danh mục. Đúng mã chưa xác nhận nội dung. Hội thoại 50/50, ngoài phạm vi 30/30, yêu cầu làm rõ 30/30. Fresh nội bộ 57/60, 59/60, MRR 0,9667. Bốn tập cũ trả mã 0.
+wordMini chạy CPU MiniLM trên phạm vi có quyền. Trong 20 câu FL Studio held riêng, đúng đầu FTS 18, dense 8, hybrid 19, rerank 17, cấu hình phục vụ có kiểm tra nguồn 19. Không dùng mẫu nhỏ này để kết luận trên 150 câu.

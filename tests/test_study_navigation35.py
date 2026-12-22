@@ -23,7 +23,7 @@ def test_public_navigation_requires_correct_chapter_and_evidence(
     assert result["beginner_prompts"] == 3
     for key in ("selected", "selected_explanations", "selected_checks",
                 "selected_locators", "selected_without_measurement",
-                "fl_cards", "fl_prompts", "fl_objectives"):
+                "fl_cards", "fl_prompts", "fl_objectives", "fl_topic_changes"):
         assert not navigation.complete({**result, key: 0})
     # Diagnostic prompt ranking must not be conflated with opening an exact card.
     assert navigation.complete({**result, "prompt_first": 0})

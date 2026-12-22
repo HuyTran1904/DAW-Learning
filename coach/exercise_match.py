@@ -45,6 +45,32 @@ _OUTRO = re.compile(
 )
 
 
+_BACKGROUND = re.compile(
+    rf"^{_PERSON} (?:la nguoi moi(?: hoc)?|moi (?:bat dau|tap|hoc)(?: hoc)?)"
+    r"(?: (?:san xuat am nhac|lam nhac|nhac ly|phoi khi|lam beat))?[.!] +"
+)
+_EXPLANATION = re.compile(
+    r"(?:[.?!] +(?:(?:hay|xin) )?| (?:hay|xin) )(?:giai thich|chi dan|huong dan)"
+    rf"(?: (?:de hieu|cu the|don gian|chi tiet))?"
+    rf"(?: va cho {_PERSON} (?:mot )?vi du(?: de hieu)?)?(?: nhe| a)?$"
+)
+
+
+def discourse_subject(folded: str) -> str:
+    """Ignore a trailing request for examples only when a new subject precedes it.
+
+    For follow-up classification only. The full question still goes through
+    evidence, platform, source and time-range checks.
+    """
+    body = _BACKGROUND.sub("", " ".join(folded.split())).rstrip(" ?!.")
+    if match := _EXPLANATION.search(body):
+        prefix = body[:match.start()].strip()
+        filler = set("em toi minh thay oi nhe a giup duoc khong co the xin ban cho hoi voi".split())
+        if set(re.findall(r"\w+", prefix)) - filler:
+            return prefix
+    return folded
+
+
 def _request_body(text: str) -> str:
     body = " ".join(unicodedata.normalize("NFC", text).split()).rstrip(" ?!.")
     # Preserve note names and Unicode symbols even where ASCII folding
@@ -56,6 +82,10 @@ def _request_body(text: str) -> str:
         plain = "".join(fold(c) or "_" for c in body)
         if len(plain) != len(body):
             return text
+    if match := _BACKGROUND.match(plain):
+        body, plain = body[match.end():], plain[match.end():]
+    if (match := _EXPLANATION.search(plain)) and not body.endswith((" A", " a")):
+        body, plain = body[:match.start()], plain[:match.start()]
     while match := _INTRO.match(plain):
         body, plain = body[match.end():], plain[match.end():]
     if body.endswith(" ạ") and not plain.endswith((" voi a", " vay a")):
@@ -91,6 +121,49 @@ def _directory(prompts: tuple[tuple[str, str, str], ...]) -> dict[str, tuple[str
     return directory
 
 
+# Only grammatical particles and equivalent phrases may differ. Preserve
+# instrument order, quantities, accidentals, units and internal negations.
+_WORDING = tuple((re.compile(r"\b(?:" + pattern + r")\b"), replacement) for pattern, replacement in (
+    (r"^lam cach nao(?: de)?|^co the|^nen|^muon|^nhung(?= dau hieu)", ""),
+    (r"thi phai lam sao$|bang cach nao$|kieu gi$|(?:nhu )?the nao$|ra sao$", ""),
+    (r"^khi(?= nghe)|thi|van(?= giu|khong)|se(?= nghe)|dang(?= chinh)|lai(?= dung duoc)", ""),
+    (r"nghe khac(?: nhau)?(?: gi)?", "nghe khac"),
+    (r"bao cho (?:minh|toi|em) biet|bao biet", "bao"),
+    (r"di sau|tre sau|vao sau", "tre sau"),
+    (r"to dan|lon dan", "lon dan"),
+    (r"doi cho|doi vi tri", "doi vi tri"),
+    (r"duoc gui qua|di qua", "di qua"),
+    (r"thay doi", "doi"),
+    (r"giu duoc|con giu", "giu"),
+    (r"de tranh|ma tranh", "tranh"),
+    (r"chi o mot|o dung mot", "o mot"),
+    (r"not ke nhau|not ke", "not ke"),
+    (r"dung whole tone", "whole tone"),
+    (r"hay khong$", "khong"),
+    (r"phan duoi(?= kick| sample)", "duoi"),
+    (r"di cung voi", "di cung"),
+    (r"co nhat thiet phai", "co can"),
+    (r"phan biet nhip(?= [0-9]+/)", "phan biet"),
+))
+
+
+def _ordered_words(phrase: str) -> tuple[str, ...]:
+    for pattern, replacement in _WORDING:
+        phrase = pattern.sub(replacement, phrase).strip()
+    parts = tuple(phrase.split())
+    return parts if len(parts) >= 5 else ()
+
+
+@lru_cache(maxsize=1)
+def _wording_index(prompts: tuple[tuple[str, str, str], ...]) -> dict[tuple[str, ...], tuple[str, str] | None]:
+    result: dict[tuple[str, ...], tuple[str, str] | None] = {}
+    for sid, section, prompt in prompts:
+        words = _ordered_words(key(prompt))
+        if words:
+            result[words] = None if words in result else (sid, section)
+    return result
+
+
 def matching_exercise(query: str, catalog: list[dict]) -> tuple[str, str] | None:
     phrase = key(query)
     if not phrase:
@@ -100,7 +173,10 @@ def matching_exercise(query: str, catalog: list[dict]) -> tuple[str, str] | None
     directory = _directory(prompts)
     if phrase in directory:
         return directory[phrase]
-    return directory.get(key(_request_body(query)))
+    phrase = key(_request_body(query))
+    if phrase in directory:
+        return directory[phrase]
+    return _wording_index(prompts).get(_ordered_words(phrase))
 
 
 def _label(text: str) -> str:
