@@ -7,6 +7,16 @@ pytest.importorskip("fastapi")
 from tools import serving_probe35 as probe
 
 
+def test_rank_diagnosis_distinguishes_missing_candidates_from_order() -> None:
+    result = probe.candidate_diagnosis([1, 2, 5, 0, 0], [1, 1, 4, 0, 0], 1)
+    assert result == dict(first=1, lower_in_five=2, absent_with_hits=1,
+                          empty=1, improved=2, worsened=0)
+    with pytest.raises(ValueError):
+        probe.candidate_diagnosis([0], [1], 0)
+    with pytest.raises(ValueError):
+        probe.candidate_diagnosis([1], [1], 1)
+
+
 def test_guarded_ranking_uses_the_live_route_without_writing_questions(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -21,6 +31,7 @@ def test_guarded_ranking_uses_the_live_route_without_writing_questions(
     cases = [{"question": "private example", "expected": "1"}]
     result = probe.measure(cases, "v", tmp_path, tmp_path)
     assert "private example" not in str(result)
+    assert result["candidates"]["lower_in_five"] == result["candidates"]["improved"] == 1
     assert result["scores"]["fts"]["mrr5"] == .5
     assert result["scores"]["rerank"]["hit1"] == 0
     assert result["scores"]["serving"]["hit1"] == 1

@@ -118,9 +118,15 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="", *, daw: str
     """Use a common snapshot for all variants. Never expand an exact DSP route."""
     query=query[:500]
     version,lex=kb.search(query,root,genre,daw=daw)
-    intent=parse(query)
     empty={mode:[] for mode in MODES}
-    if intent.clarify or not query.strip():
+    editor = kb.editor_request(query)
+    if editor.choices or editor.no_target or editor.project_source:
+        return version,empty
+    # The lexical path already resolved the active editor. Encode the same
+    # action, without a prior transfer or a different workstation's name.
+    query = editor.text
+    intent=parse(query)
+    if intent.personal or intent.clarify or not query.strip():
         return version,empty
     generation,rows=kb.lookup(tuple(r["id"] for r in kb.catalog() if can_embed(r)),root)
     if generation!=version:

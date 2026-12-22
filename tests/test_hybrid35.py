@@ -6,6 +6,38 @@ from coach import hybrid, knowledge as kb
 from coach.review import can_embed, Encoder
 
 
+@pytest.mark.parametrize("prompt", [
+    "Dùng FL Studio hay Audacity để xuất WAV?",
+    "Chuyển dự án từ FL Studio sang Ableton Live thế nào?",
+    "Không dùng FL Studio, làm sao xuất MIDI?",
+    "Sau khi dùng PEQ2, đo peak bản thu của em ở giây 3",
+    "Hi-hat của em có bị lệch nhịp sau khi quantize không?",
+])
+def test_no_vectors_for_unresolved_tasks(prompt: str, tmp_path: Path) -> None:
+    def reject(texts: list[str]) -> list[list[float]]:
+        pytest.fail("unresolved questions must not invoke the encoder")
+
+    encoder = Encoder("fixture", "0" * 64, "MIT", 2, reject)
+    version, results = hybrid.compare(prompt, tmp_path, encoder)
+    assert version == kb.active(tmp_path) and not any(results.values())
+    assert not (tmp_path / "vectors.sqlite3").exists()
+
+
+def test_vector_query_has_only_the_active_editing_step(tmp_path: Path) -> None:
+    calls: list[str] = []
+
+    def encode(texts: list[str]) -> list[list[float]]:
+        calls.extend(texts)
+        return [[1., 0.] for _ in texts]
+
+    encoder = Encoder("fixture", "0" * 64, "MIT", 2, encode)
+    question = "Em đã xuất WAV từ Audacity, giờ trong FL Studio trượt nội dung clip giữ nguyên hai mép"
+    _, results = hybrid.compare(question, tmp_path, encoder, daw="Audacity")
+    assert calls[-1] == "FL Studio trượt nội dung clip giữ nguyên hai mép"
+    assert results["fts"][0]["id"] == "fl-slip"
+    assert all(not hit["id"].startswith("aud-") for hits in results.values() for hit in hits)
+
+
 def test_cache_scope_revocation_and_restore(tmp_path: Path) -> None:
     calls=[]
     def encode(texts: list[str]) -> list[list[float]]:

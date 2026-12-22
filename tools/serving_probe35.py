@@ -20,6 +20,21 @@ def scores(ranks: list[int]) -> dict[str, int | float]:
     }
 
 
+def candidate_diagnosis(lexical: list[int], served: list[int], empty: int) -> dict[str, int]:
+    """Count retrieval gaps separately from ranking gaps without logging any cases."""
+    if not 0 <= empty <= lexical.count(0):
+        raise ValueError("invalid empty candidate count")
+    improved = worsened = 0
+    for before, after in zip(lexical, served, strict=True):
+        if bool(before) != bool(after):
+            raise ValueError("guarded ranking changed candidate coverage")
+        improved += after < before
+        worsened += after > before
+    return dict(first=lexical.count(1), lower_in_five=sum(r > 1 for r in lexical),
+                absent_with_hits=lexical.count(0) - empty, empty=empty,
+                improved=improved, worsened=worsened)
+
+
 def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
     """Observe the variants from the same invocation as the actual guarded result."""
     if not items:
@@ -29,6 +44,7 @@ def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
     original = hybrid.compare
     truncated = 0
     omitted = 0
+    empty = 0
     observed: dict[str, list[dict]] = {}
 
     def capture(*args, **kwargs) -> tuple[str, dict[str, list[dict]]]:
@@ -52,6 +68,7 @@ def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
             if not observed:
                 raise RuntimeError("lexical fallback during model comparison")
             supported = {(row["id"], row["section"]) for row in observed["fts"]}
+            empty += not supported
             if any((row["id"], row["section"]) not in supported for row in served):
                 raise ValueError("unsupported chapter")
             missing = supported - {(row["id"], row["section"]) for row in served}
@@ -63,6 +80,7 @@ def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
                              if row["id"] == item["expected"]), 0)
                 ranks[mode].append(rank)
     return dict(questions=len(items), scores={k: scores(v) for k, v in ranks.items()},
+                candidates=candidate_diagnosis(ranks["fts"], ranks["serving"], empty),
                 cpu_seconds=round(process_time() - cpu, 3), load_ms=round(load_ms, 2),
                 first_ms=round(latencies[0], 2), median_ms=round(median(latencies), 2),
                 p95_ms=round(sorted(latencies)[(95 * len(items) - 1) // 100], 2),

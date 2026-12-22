@@ -130,3 +130,6 @@ sliceReleaseUI và sliceReleaseOptIn chạy cùng 15 truy vấn công khai ở h
 
 beatReview kiểm lại 50 hội thoại, mỗi hội thoại hai lượt. Qwen2.5:0.5b chạy cục bộ qua Ollama trên CPU. 79 kế hoạch, chín gợi ý phản hồi có model, hai lượt dùng hướng dẫn ngoại tuyến và mười lượt làm rõ. Trong 88 lượt dùng model, p95 là 2,072 giây. 90 câu có liên kết nguồn. Kiểm tra tự động qua 50/50, chưa có điểm sư phạm.
 beatMini dùng MiniLM trên CPU với 59 nguồn đủ quyền. Trên 150 câu held, đường có lọc có trung vị 44,93 ms, p95 58,4 ms, đỉnh bộ nhớ toàn tiến trình 620,79 MiB. Vẫn giữ FTS5 mặc định. Đo cùng các bài thử khác, không cam kết thời gian này trên máy khác.
+
+## transferDiagnosis · 2026-12-22
+transferMini lần đầu thiếu onnxruntime. Dùng PYTHONPATH trỏ đến .local-grading/road35/deps có sẵn cho transferMiniCPU và transferDiagnosis. MiniLM CPU qua tools.serving_probe35 trên hai bộ 150 câu. Với held, đường phục vụ đạt 125 đầu, 137 trong ba và MRR 0,8711, 0 thay đổi hạng nguồn đúng, 0 bỏ chương. P95 88,26 ms trong lúc có kiểm thử khác. Chỉ 59 nguồn được phép nhúng và 0/150 đích held đủ điều kiện. tools.compare_studio chuyên biệt 20 câu mỗi tập đạt 20/20 dev và 19/20 held so với 18/20 cho FTS ở held. Giữ mặc định FTS5. transferOllama có chín lượt qwen2.5:0.5b được xác minh và ba lượt hỏi lại, không dùng điểm này thay đánh giá người học.

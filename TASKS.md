@@ -902,3 +902,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] ce794eb ưu tiên đúng dữ liệu bài nộp. Hoàn thiện chuyển giữa hai DAW có hướng, chọn mục tiêu WAV cả bài, từng kênh hoặc MIDI khi rời FL. 36 ca editor_choice, 2.311 Python toàn bộ, lint, build, 35 unit, 5 Edge tập trung. Bản 8831 qua 24 lượt ngoại tuyến và 12 lượt bật Ollama.
 - [ ] Kiểm tra riêng đường so sánh vector cho câu cần thêm thông tin. P3 vẫn FAIL 125/150 và 137/150.
+
+- [x] af508bc chuyển DAW. transferAllPC 110/110. Đồng bộ bộ lọc trong coach/hybrid.py, thêm báo cáo tổng hợp tools/serving_probe35.py và kiểm thử test_hybrid35, test_serving_probe35. transferRegression 90/90, transferOptPC 5/5, transferDiagnosis chạy thật.
+- [ ] P3 FAIL. Cần cải thiện khả năng tìm thấy nguồn trong tập ứng viên trước khi xếp hạng. Không mở câu hoặc nhãn held. P4–P8 đang làm, P9 còn nghiệm thu và P10 chưa phát hành.

@@ -199,3 +199,5 @@ beatLoopPC có một lỗi sau nhiều vòng. Media có lúc báo thời gian �
 Tên thao tác từng làm mất mốc đoạn cần đo hoặc khiến Coach đưa hướng dẫn thay kết quả. Ngược lại, “audio clip” có thể bị hiểu là clipping. Tái hiện ở tests/test_personal_review35.py và frontend/e2e/personal-review35.spec.ts. Kiểm tra WAV bằng cách nghe gốc và mono tại 4–4,5 s. Chỉ đoạn này trên fixture mất tín hiệu khi cộng. Không suy ra plugin gây lỗi.
 
 Khi câu nêu hai phần mềm, Coach từng hỏi thừa hoặc lặp lại bước xuất đã xong. coach/editor_choice.py tách vai trò xuất và nhập hoặc thao tác sau khi chuyển. api/teaching.py, api/coaching.py và frontend/src/MixCoach.tsx xử lý lượt hỏi tiếp về project. Kiểm lại bằng test_editor_choice35.py và personal-review35.spec.ts. Chỉ hỗ trợ hai tên rõ ràng trong một bước. Nếu nêu thêm lựa chọn, cần hỏi lại.
+
+af508bc xử lý quy trình hai DAW. Phát hiện thêm đường benchmark MiniLM có thể tính vector cho yêu cầu cần làm rõ dù bộ lọc cuối không cho hiển thị nguồn. coach/hybrid.py đã chặn trước rank_dense và chỉ gửi bước đang hỏi cho encoder cục bộ. Có kiểm thử cho DAW đã loại, nhiều DAW, project, MIDI, WAV và câu chuyển bước.
