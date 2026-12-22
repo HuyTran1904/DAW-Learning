@@ -203,6 +203,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Piano roll Glue · Glue contiguous":[
         ("nối|dán|gộp|ghép","nốt","cùng hàng|chạm nhau|sát nhau"),
         ("dán|gộp|ghép","nốt","cùng cao độ"),
+        ("piano roll|pianoroll|midi","nối","cùng cao độ|cùng độ cao"),
     ],
     "Piano roll Randomizer · Seed":[
         ("velocity|lực đánh|nhấn mạnh nhẹ|độ mạnh","random|ngẫu nhiên|nhiều cách|biến thể","piano roll|fl|nốt|giai điệu"),
@@ -340,6 +341,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Inversion of Intervals Explained":[("nốt dưới|nốt trên|nốt thấp|nốt cao|âm dưới|âm trên|đảo|đổi chỗ","quãng tám|quãng 8|quãng ba|quãng sáu|quãng bốn|quãng năm|quãng hai")],
     "Augmented and Diminished Intervals":[("quãng đúng|quãng trưởng|quãng thứ","hẹp hơn|rộng hơn|thu hẹp|mở rộng|giảm đi|tăng thêm"),("sáu bán âm|sáu nửa cung|6 nửa cung|6 bán âm|sáu bán cung|6 bán cung|ba cung|3 cung|tăng và giảm|fa thăng|sol giáng","quãng|chia đôi|tritone|đô|đồng âm|viết khác")],
     "Lead-Sheet Symbols":[("chữ m|chữ cái|dấu cộng|dấu tròn|viết tắt|ký hiệu|chữ nhỏ","hợp âm|chord|trưởng thứ|trưởng hay thứ|bass")],
+    "Chord Symbol Specifics":[("ký hiệu|cách ghi|ghi|viết","hợp âm mở rộng|chord mở rộng")],
     "Inverted Triads":[(_BASS,"nốt thứ ba|nốt thứ năm|âm ba|âm năm|bậc ba|bậc năm","đảo|thế|hợp âm ba"),(_CHORD,"dưới cùng|ở dưới|ở đáy|nốt thấp nhất|không ở bass|đổi bass|ở bass|nằm thấp nhất|xuống thấp nhất|xuống dưới cùng|xuống bass|đặt thấp nhất|đảo thứ|đảo một|đảo hai|đảo 1|đảo 2")],
     'Simple "Sus" Chords':[(_ALT,"nốt thứ ba|âm thứ ba|bậc thứ ba|nốt ba|nốt 3|quãng ba|bậc ba|âm ba|âm 3","bậc hai|bậc bốn|nốt hai|nốt bốn|nốt 4|nốt 2|quãng bốn|quãng hai|âm bốn")],
     "Diatonic Chords in Major":[("gam trưởng|giọng trưởng|đô trưởng|thang trưởng","xây|chồng|hợp âm nào|các bậc|từng bậc|bậc ii|hợp âm trên")],
@@ -499,7 +501,7 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     if "Piano roll Glue · Glue contiguous" in found:
         if {"dau noi", "qua vach", "khuong nhac", "ky am", "duong cong"}.intersection(spans):
             found.pop("Piano roll Glue · Glue contiguous")
-        elif "cung hang" in spans:
+        elif {"cung hang", "piano roll", "pianoroll", "midi"}.intersection(spans):
             found.pop("Dots and Ties", None)
     if exclude_hat:
         found.pop("Graph Editor",None)

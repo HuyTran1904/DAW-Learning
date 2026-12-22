@@ -907,3 +907,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] P3 FAIL. Cần cải thiện khả năng tìm thấy nguồn trong tập ứng viên trước khi xếp hạng. Không mở câu hoặc nhãn held. P4–P8 đang làm, P9 còn nghiệm thu và P10 chưa phát hành.
 
 - [x] Lưu checkpoint PC 85a16cb. Kiểm tra git diff --check và HTTP 200 tại cổng 8831.
+
+- [x] Truy xuất được 39 khóa từng bị giới hạn năm từ hoặc dấu câu. Bộ mở 34 câu từ 21 lên 34 đúng nguồn đầu, cả hai dạng có và không dấu. phraseSuite qua 263/263, conceptKeysEval1 qua điều hướng, phạm vi và hội thoại. P3 vẫn FAIL.
+- [ ] Kiểm tra cụm dẫn “muốn học về”, phân biệt lệnh vẽ và cú đánh muộn. Không dùng held để tinh chỉnh.

@@ -163,10 +163,39 @@ def expand_music(text: str) -> str:
     return text+" "+" ".join(hints) if hints else text
 
 
+_WORD = re.compile(r"[a-z0-9]+(?:/[0-9]+)?")
+_GRAM_LIMIT = 5
+
+
 def phrases(text: str) -> set[str]:
     """Keep meter, chord symbols and phrase boundaries before discarding stop words."""
-    words=re.findall(r"[a-z0-9]+(?:/[0-9]+)?",fold(text))
-    return {" ".join(words[i:i+n]) for n in range(1,6) for i in range(len(words)-n+1)}
+    words=_WORD.findall(fold(text))
+    return {" ".join(words[i:i+n]) for n in range(1,_GRAM_LIMIT+1) for i in range(len(words)-n+1)}
+
+
+@lru_cache(maxsize=2)
+def _extra_spellings(declared: tuple[str, ...]) -> tuple[tuple[str, str], ...]:
+    """Keep existing FTS keys for long phrases and names with internal punctuation."""
+    extras = set()
+    for name in declared:
+        key = fold(name)
+        words = _WORD.findall(key)
+        plain = " ".join(words)
+        if plain and (len(words) > _GRAM_LIMIT or plain != key):
+            extras.add((" " + plain + " ", key))
+            if "'" in key:
+                # Curly apostrophes may already have been dropped by a keyboard.
+                joined = " ".join(_WORD.findall(key.replace("'", "")))
+                extras.add((" " + joined + " ", key))
+    return tuple(sorted(extras))
+
+
+def declared_phrases(text: str, rows: list[dict]) -> set[str]:
+    """Match complete catalog expressions without caching learner text or expanding synonyms."""
+    declared = tuple(term for row in rows for term in row.get("concepts", ()))
+    text = text.replace("–", "-").replace("—", "-").replace("‑", "-")
+    plain = " " + " ".join(_WORD.findall(fold(text))) + " "
+    return {key for phrase, key in _extra_spellings(declared) if phrase in plain}
 
 
 _HOSTS = {
@@ -521,6 +550,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     preferred = "" if hosts else daw
     web="Web Audio" in hosts
     catalog_rows = catalog()
+    declared = declared_phrases(query, catalog_rows)
+    original.update(declared)
     # A listening comparison plays inside Coach even if its reference
     # exercise uses another editor. Explicit software names still win.
     ear_lessons = {r["id"] for r in catalog_rows if r["skill"] == "ear"} if preferred else set()
@@ -596,7 +627,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     tokens={t for t in terms(query[:600]) if not t.isdigit() and t not in {"bo","mau","r","b","rnb","vpop","kpop","cpop","pop","trap"}}
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
-    concepts=phrases(query)
+    concepts=phrases(query) | declared
     if "trong am" not in original:
         concepts.discard("trong am")
     math_terms={"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts

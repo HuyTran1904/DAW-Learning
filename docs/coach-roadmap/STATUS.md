@@ -286,3 +286,6 @@ ce794eb lưu tách phép đo và hướng dẫn. Bản riêng mới ở http://1
 af508bc bổ sung chuyển giữa hai DAW, đã qua 110/110 Edge. Đã thêm chẩn đoán độ bao phủ P3 và đồng bộ bộ lọc MiniLM. Kết quả độc lập không đổi. Tham khảo EVALUATION.md, MODEL-BENCHMARK.md và QA-REPORT.md. Chưa thay đổi mô hình mặc định.
 
 Đã lưu 85a16cb. /studio/analyze ở 8831 trả HTTP 200 trên bản FTS5. 85a16cb đã kiểm riêng đường MiniLM bật tùy chọn bằng Edge và Python. Chưa kiểm chứng chuyển dự án thật trong DAW.
+
+## 2026-12-22 · Từ vựng chỉ mục
+Chỉ mục ee04976bcf94 giữ nguyên. coach/knowledge.py khớp cụm dài và tên có dấu nối theo đúng khóa FTS5 gốc. coach/task_concepts.py phân biệt nối nốt MIDI với dấu nối ký âm và nhận ký hiệu hợp âm mở rộng. Kiểm tra trên tests/teaching_phraselength35.tsv và tests/test_concept_index35.py. P3 125/150, 137/150, 0,8711. Chưa đạt.
