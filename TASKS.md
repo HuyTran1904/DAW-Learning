@@ -905,3 +905,5 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] af508bc chuyển DAW. transferAllPC 110/110. Đồng bộ bộ lọc trong coach/hybrid.py, thêm báo cáo tổng hợp tools/serving_probe35.py và kiểm thử test_hybrid35, test_serving_probe35. transferRegression 90/90, transferOptPC 5/5, transferDiagnosis chạy thật.
 - [ ] P3 FAIL. Cần cải thiện khả năng tìm thấy nguồn trong tập ứng viên trước khi xếp hạng. Không mở câu hoặc nhãn held. P4–P8 đang làm, P9 còn nghiệm thu và P10 chưa phát hành.
+
+- [x] Lưu checkpoint PC 85a16cb. Kiểm tra git diff --check và HTTP 200 tại cổng 8831.

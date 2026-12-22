@@ -16,3 +16,6 @@ Khi thay đổi lặp phách, kiểm tra tests/test_fl_editing35.py, tests/test_
 Tiếp tục từ 8b48d90 với các câu hỏi thực hành mới về FL Studio. Đã kiểm tra lặp riêng phách và tắt lặp ở bản này. Xem loopReleasePC và beatCompactPC trước khi chạy lại.
 
 Mốc ce794eb tách đánh giá cá nhân. Chạy bằng thư viện riêng transferPreview trên 8831. Dùng PC_STAGE dạng tiền tố ngắn cho các bài Edge cũ. Đặt PYTHONPATH tới .local-grading/road35/deps khi chạy MiniLM. Bộ mới gồm test_personal_review35, test_editor_choice35 và personal-review35.spec.ts.
+
+## Sau 85a16cb · 2026-12-22
+Ưu tiên P3. Đo độ bao phủ trước khi xếp hạng trên câu hỏi mở mới do người học FL Studio đặt hoặc bài phát triển tách biệt. Phân biệt mất ứng viên do định tuyến quá sớm, giới hạn phần mềm, đối sánh cụm từ và ngưỡng chọn kết quả bằng dữ liệu phát triển. Kiểm thử trước khi sửa. Không dùng held làm dữ liệu phát triển, không đổi ngưỡng. Chỉ đọc tổng hợp transferEval/audit-held.log và transferDiagnosis/serving_probe35-held.log trong .local-grading/road35. Xem EVALUATION.md. P4–P8 còn mở, P9 cần người và P10 chưa sẵn sàng. Bản FTS5 trên 8831 dùng thư viện riêng transferPreview. 85a16cb đã chạy riêng qua transferOptPC và transferRegression. Giữ cả hai prompt gốc ngoài commit.

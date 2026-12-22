@@ -135,3 +135,6 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 ## Checkpoint PC · 8b48d90
 025a5ab thêm 10 cặp nghe FL Studio. bf5735f cho so sánh A/B từng phách và chọn DAW khi câu hỏi nêu nhiều phần mềm. 8b48d90 cho lặp riêng một phách và giữ vị trí khi thoát vòng lặp. Bản thử ở cổng 8830 dùng thư viện riêng. P3 chưa đạt, P4–P8 đang thực hiện, P9 chưa nghiệm thu, P10 chưa phát hành.
+
+## Checkpoint PC · 85a16cb
+ce794eb ưu tiên bằng chứng từ bài nộp. af508bc chọn đúng bước khi chuyển giữa FL Studio, Audacity và Ableton Live. 85a16cb đồng bộ bộ lọc vector và chẩn đoán P3. Bản thử ở 8831 dùng FTS5 mặc định, đã bật trước thay đổi đường MiniLM tùy chọn. Chưa phát hành hoặc đẩy GitHub.
