@@ -877,3 +877,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] slicerAgain1 qua 497/497. release35All0–3 chạy mới trên 160 tệp khác nhau, qua 479 + 497 + 677 + 539 = 2.192 ca. slicerPC đạt 105/105, sliceFinalPC đạt 4/4 trên bản cuối với MiniLM. sliceReleaseNav đủ 508 thẻ và 440 lượt đổi chủ đề. sliceReleaseModel kiểm nhầm phiên bản cũ nên hỏng 30 lượt. sliceReleaseUI và sliceReleaseOptIn kiểm lại đúng phiên bản mới, đạt 60/60, 30 lượt dùng Ollama. Cổng 8828 trả 200.
 
 Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4–P8, P9 và P10 còn mở.
+
+## 2026-12-22 · Biên tập nhịp và loop FL Studio
+- [x] Bắt đầu từ 612c88a. tests/fl_editing35.tsv là 30 câu phát triển công khai, tách khỏi tập độc lập. editRed35 lỗi 31 ca gồm 20 câu chọn sai hoặc thiếu nguồn và 11 ca chưa có đoạn nghe. Sửa coach/intent.py, music_terms.py và task_concepts.py. Giữ ngữ cảnh ký âm khi hỏi dấu nối, ưu tiên lặp hàng ngắn khi công việc cụ thể hơn tạo Pattern.
+- [x] Thêm 10 ví dụ ba giây trong coach/fl_rhythm_listening.py, kiểm thử WAV và thu hồi nguồn bằng tests/test_fl_editing35.py. editSound35 qua 45/45, editRoutes35 qua 175/175 có ca trùng. editNav đủ 508 chương và 440 lượt chuyển ngữ cảnh FL. editEval dev 150/150, hội thoại, phạm vi và các bộ nội bộ qua. Held vẫn FAIL 125/150, 137/150, MRR@5 0,8711.
+- [ ] Kiểm tra hai sơ đồ cùng phách, phát từ mốc bàn phím và giấu đáp án trên Edge.

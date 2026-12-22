@@ -181,7 +181,33 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Learning Music · Ride variations":[("melody|giai điệu|câu nhạc","muộn|sớm|lùi|dịch|trễ","một phách|1 phách|một beat")],
     "Piano roll Snap to scale · Snap incoming MIDI":[(_FL,"midi|nốt|cao độ","đúng gam|theo gam|theo thang âm|vào gam|theo âm giai|vào thang âm")],
     "Piano roll Chord Stamp · Chord Stamp":[(_FL,"chèn|tạo|đặt|thêm","hợp âm|chord","dưới|bè cao|trên cùng|cao nhất|bè trên")],
-    "Fruity Slicer · Slice":[("fruity slicer|slicer|loop|vòng lặp","slice|lát cắt|cắt nhỏ|chặt nhỏ","piano roll|nốt|midi")],
+    "Slicex · Regions":[
+        ("loop|vòng trống|vòng sample|vùng cắt|slicex","phím|bàn phím|midi","riêng|chỉ phát|gán|đánh lại|kích hoạt"),
+    ],
+    "Gross Beat · Time":[
+        ("stutter|lặp giật|lặp ngắt|giật lặp|nhắc lại nhanh","beat|điệp khúc|chorus|đoạn chuyển|gross beat"),
+        ("time slot|gross beat","lặp|ngắt|đảo thời gian|stutter"),
+    ],
+    "Playlist Slip · Slip Edit":[
+        ("mép|biên|hai đầu|khung","trượt|dịch|đổi đoạn|thay đoạn","clip|playlist|audio|âm thanh"),
+    ],
+    "Piano roll Claw Machine · Trash every":[
+        ("bỏ|xóa|bớt|loại","nốt|hi hat|hat","định kỳ|theo chu kỳ|cứ mỗi|cứ bốn|cứ hai|cứ ba|cứ 4|cứ 2|cứ 3"),
+    ],
+    "Channel Rack Loops · Loop step channels":[
+        ("kênh trống|hàng trống|hàng gõ|kênh ngắn|bốn bước|4 bước","lặp|chạy hết|lặp lại","pattern|câu đàn|bè dài|kênh dài"),
+    ],
+    "Channel Swing Mix · Set swingmix for selected":[
+        ("swing|độ nhún|đung đưa","chỉ|riêng|từng|tất cả","hi hat|hat|hàng trống|kênh|channel"),
+    ],
+    "Piano roll Glue · Glue contiguous":[
+        ("nối|dán|gộp|ghép","nốt","cùng hàng|chạm nhau|sát nhau|cùng cao độ"),
+    ],
+    "Piano roll Randomizer · Seed":[
+        ("velocity|lực đánh|nhấn mạnh nhẹ|độ mạnh","random|ngẫu nhiên|nhiều cách|biến thể","piano roll|fl|nốt|giai điệu"),
+        ("seed","levels|randomizer"),
+    ],
+    "Fruity Slicer · Slice":[("fruity slicer|slicer|loop|vòng lặp|vòng trống","slice|lát cắt|cắt nhỏ|chặt nhỏ","piano roll|nốt|midi")],
     "Piano roll Flip · Flip Horizontally":[(_FL,"lật|đảo ngược|đọc ngược|chạy ngược|phát ngược","nốt|giai điệu|thứ tự|câu nhạc")],
     "Piano roll Flam · Before":[(_FL,"snare|tiếng trống|cú đánh|trống con","sát nhau|nhát phụ|nốt phụ|cú phụ|liền sát|hai cú"),
                                   (_FL,"snare|tiếng trống|trống con","gõ nhẹ|tiếng nhỏ|gõ phụ","trước|sát")],
@@ -197,7 +223,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
                                  ("nhấn play|bấm play|play","cả bài|toàn bài|cả playlist")],
     "Project Time Signature · Set as time signature":[("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển|cài","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp|ba phách|3 phách")],
     "Piano roll Slide · Slide Toggle":[("trượt cao độ|nốt slide|slide note|vuốt cao độ","piano roll|808|bass|nốt đang ngân|nốt dài")],
-    "Piano roll Transpose · Transpose one octave up":[("nâng|hạ|dịch|chuyển|tăng|giảm","quãng tám|quãng 8|octave","cả câu|toàn bộ nốt|tất cả nốt|piano roll|cả giai điệu|cả đoạn")],
+    "Piano roll Transpose · Transpose one octave up":[("nâng|hạ|dịch|chuyển|tăng|giảm","quãng tám|quãng 8|octave|12 bán âm|mười hai bán âm","cả câu|toàn bộ nốt|tất cả nốt|piano roll|cả giai điệu|cả đoạn|câu bass|câu đàn"),("transpose","piano roll","nốt|khoảng cách|cao độ")],
     "Channel Rack Groups · Group selected":[("gom|nhóm|group|lọc","channel rack")],
     "Piano roll Ghost Channels · Ghost channels":[("ẩn|hiện|bật|tắt","ghost note|ghost notes|nốt mờ|nốt bóng")],
     "Deselect":[("piano roll|nốt midi","chiều dài|rút ngắn|chọn nhiều|một nốt|bỏ chọn|độ dài|bỏ vùng chọn")],
@@ -405,7 +431,7 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     # A slice of audio is a noun. Folding it first would turn "lát"
     # and the Piano roll command "lật" into the same action.
     task = re.sub(r"\blát\b(?!\s+nữa\b)", "slice", task)
-    if re.search(r"\b(?:slicer|loop|sample)\b", task):
+    if re.search(r"\b(?:slicer|loop|sample|vong trong)\b", task):
         task = re.sub(r"\b(cac|tung|nhieu|mot|moi) lat\b(?!\s+nua\b)", r"\1 slice", task)
     task=normalized(re.sub(r"\blúc\b(?!\s+(?:to|mạnh|nhỏ|yếu)\b)","thời điểm",task))
     # "Giải thích" asks for an explanation, not resolution of a dissonance.
@@ -469,6 +495,9 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
         found.pop("How to Write Jazz Chords", None)
     for topic in chord_topics(query[:500]):
         found[topic]=("chord notation",)
+    if ("Piano roll Glue · Glue contiguous" in found and "cung hang" in spans
+            and not {"dau noi", "qua vach", "khuong nhac", "ky am"}.intersection(spans)):
+        found.pop("Dots and Ties", None)
     if exclude_hat:
         found.pop("Graph Editor",None)
     return found

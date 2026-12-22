@@ -270,3 +270,5 @@ FL Studio là mặc định. Bản thử tách biệt chạy ở http://127.0.0.
 Thử tại http://127.0.0.1:8828/studio/analyze với thư viện tách biệt sliceRelease. Đã dừng các máy chủ kiểm tra trung gian của đợt này. Giữ nguyên phiên cũ của người dùng. Đã sửa bỏ sót chương khi lọc MiniLM và nhầm cắt lát với lật nốt trong FL Studio. Chỉ mục 2c4191f4b4c6. sliceReleaseUI và sliceReleaseOptIn tổng 60 lượt đạt, 30 lượt thật với Ollama. Đã chạy tools.serving_probe35 và tools.compare_studio trên CPU. P3 FAIL 125/150, 137/150 và MRR@5 0,8711. Không có mã nguồn lạ, còn 20 nguồn đầu khác và sáu lượt thiếu nguồn. Chưa nghiệm thu sư phạm P9. Xem NEXT.md.
 
 c97d72e lưu bộ lọc MiniLM, phép đo đường truy vấn, từ vựng Fruity Slicer và kiểm thử. release35All0–3 qua 2.192 ca Python. sliceFinalPC qua bốn ca với MiniLM. Xem QA-REPORT.md về thời điểm kiểm thử và giới hạn. Không đẩy GitHub.
+
+Chỉ mục ee04976bcf94 giữ 508 bài. Đã thêm 10 mẫu nghe chỉnh loop, thời điểm và cao độ trên FL Studio, kiểm 30 cách hỏi mới ở cả dạng có và không dấu. Không đổi mặc định truy xuất. P3 còn FAIL. Đang kiểm giao diện so sánh theo phách.

@@ -169,7 +169,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     playback_mode = ((has("pat") and has("song")) or
                      (has("patterns?") and has("bam play|nhan play|chi nghe|chi phat|song mode|che do song")))
     split_pattern = has("split by channel|tach|chia|split") and has("kenh|channels?|nhac cu|tach pattern|chia pattern")
-    loop_edit = has("buoc mo|buoc ao|ghost steps|burn|groove pattern")
+    loop_edit = (has("buoc mo|buoc ao|ghost steps|burn|groove pattern|loop step channels|loop all channels")
+                 or (has("kenh trong|hang trong|hang go|kenh ngan|buoc|steps?") and has("chay het|lap|loop")))
     if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern or loop_edit) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if (has("fl|fl studio") and has("dan|phim|keyboard") and has("nhan|tin hieu")

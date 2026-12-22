@@ -9,6 +9,16 @@ BEAT = 60_000 // BPM  # ms
 LENGTH = 4 * BEAT
 STEP = BEAT / 4
 CUES = {
+    "fl-slicer": ("Cú cuối đúng phách", "Cú cuối trễ", "Gõ theo bốn mốc trầm. Ở B, chỉ tiếng gõ cao cuối cùng lùi 125 ms. Ba lát đầu giữ nguyên."),
+    "fl-slicex": ("Cả vòng trống", "Riêng snare", "Nghe tiếng xì ở phách 2 và 4. B giữ nguyên hai tiếng này và bỏ hai cú khác. Tiếng trầm đều là mốc đếm."),
+    "fl-slip": ("Khung ban đầu", "Trượt một tiếng", "Cả hai khung dài bốn phách. B bắt đầu từ tiếng thứ hai của A và để lộ một tiếng mới ở cuối."),
+    "fl-gross": ("Phát tiếp", "Lặp lát ngắn", "Ở phách 4, A đi tiếp tới nốt cao. B lặp bốn lần đầu tiếng của phách 3. Đếm cả bốn lần bật lại."),
+    "fl-claw": ("Đủ 16 tiếng", "Bỏ mỗi tiếng thứ tư", "Đếm bốn tiếng xì trong một phách. B để trống bước cuối của mỗi nhóm bốn, các bước còn lại giữ nguyên."),
+    "fl-loop-steps": ("Một lần", "Lặp theo hàng", "Bè thấp chạy suốt bốn phách. B lặp tiếng gõ cao ở đầu mỗi nhóm bốn bước, A chỉ gõ một lần."),
+    "fl-swing-mix": ("Hi-hat thẳng", "Hi-hat nhún", "Gõ cùng tiếng trầm. Mỗi tiếng xì thứ hai trong cặp đến trễ thêm 50 ms ở B. Đây là mức minh họa khi đã có swing toàn cục."),
+    "fl-glue": ("Đánh lại nốt La", "Nối thành một nốt", "Ở phách 2, nghe nốt La bật lại trong A nhưng tiếp tục ngân trong B. Thử lại ở phách 4."),
+    "fl-random": ("Nhấn 1 và 3", "Nhấn 2 và 4", "Nghe cùng bốn nốt. B chỉ đổi lực nhấn. Hai mẫu cố định minh họa cách thử các biến thể của Levels."),
+    "fl-transpose": ("Câu gốc", "Cao một quãng tám", "Hát theo Đô Mi Sol. B nâng ba nốt đó lên 12 bán âm. Nốt Đô thấp cuối câu giữ nguyên làm mốc."),
     "fl-style-atl-trio": ("Chia bốn", "Chia ba", "Gõ theo bốn mốc trầm. Chỉ phách cuối đổi từ bốn tiếng xì sang ba tiếng cách đều."),
     "fl-style-jersey": ("Nhóm 4+2+2", "Nhóm 3+3+2", "Đếm tám nửa phách. B dời tiếng cao thứ hai từ ô 5 về ô 4. Thử gõ theo khi bật lặp."),
     "fl-style-lofi": ("Hat đều", "Hat lơi", "Bản tập chậm ở 80 BPM. Mỗi tiếng xì giữa hai mốc trầm đến muộn thêm 55 ms ở B."),
@@ -51,7 +61,39 @@ def score(sid: str, changed: bool) -> list[Hit]:
     for i in range(4):
         t = i * BEAT
         even = i % 2 == 1
-        if sid == "fl-style-atl-trio":
+        if sid == "fl-slicer":
+            hits.append(Hit(t + (125 if changed and i == 3 else 0), 135, (245, 490, 330, 490)[i]))
+        elif sid == "fl-slicex":
+            if even:
+                hits.append(Hit(t, 175, 3550, .85, noise=True))
+            elif not changed:
+                hits.append(Hit(t, 150, 196))
+        elif sid == "fl-slip":
+            # Two equal windows in one five-hit recording, offset by one beat.
+            hits.append(Hit(t, 160, (220, 440, 330, 220, 330)[i + int(changed)]))
+        elif sid == "fl-gross":
+            if changed and i == 3:
+                hits.extend(Hit(t + j*STEP, 160, 330) for j in range(4))
+            else:
+                hits.append(Hit(t, 160, (262, 262, 330, 392)[i]))
+        elif sid == "fl-claw":
+            hits.extend(Hit(t + j*STEP, 80, 4900, noise=True) for j in range(3 if changed else 4))
+        elif sid == "fl-loop-steps":
+            hits.append(Hit(t, 480, 196 if even else 147, .4))
+            if changed or i == 0:
+                hits.append(Hit(t, 110, 735))
+        elif sid == "fl-swing-mix":
+            hits.extend(Hit(t + j*STEP + (50 if changed and j % 2 else 0), 65, 5400, noise=True)
+                        for j in range(4))
+        elif sid == "fl-glue":
+            if not changed or not even:
+                hits.append(Hit(t, BEAT * (2 if changed else 1), 440))
+        elif sid == "fl-random":
+            hits.append(Hit(t, 490, (262, 330, 392, 330)[i], .85 if changed == even else .28))
+        elif sid == "fl-transpose":
+            hz = (262, 330, 392, 131)[i]
+            hits.append(Hit(t, 430, hz * 2 if changed and i < 3 else hz))
+        elif sid == "fl-style-atl-trio":
             count = 3 if changed and i == 3 else 4
             hits.extend(Hit(t + j*BEAT/count, 60, 5200, noise=True) for j in range(count))
         elif sid == "fl-style-jersey":
