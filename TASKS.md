@@ -845,4 +845,5 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 ## 3.5 · Thể loại trong hồ sơ và câu hỏi ngắn
 - [x] Bổ sung lựa chọn thể loại cho tác vụ trong coach/task_concepts.py và coach/knowledge.py. Tránh nhầm hát ngũ cung không dấu với hi-hat trong coach/intent.py. tests/test_fl_style35.py kiểm tra lựa chọn, ưu tiên câu hỏi, giới hạn và quyền nguồn. frontend/e2e/fl-style35.spec.ts kiểm tra phát đúng mẫu khi thay ngữ cảnh.
 - [x] genreHatGreen500 qua 64/64 kiểm thử chuyên biệt, genreReopen500 qua 64/64 biến thể công khai. genreAgain500 kiểm tra hai luồng Edge sau sửa vị trí thông báo. finalHttp500 qua 48 lượt từ 16 tình huống và 508 thẻ trên http://127.0.0.1:8821/studio/analyze. finalLint500 qua lint và 30 unit.
-- [ ] P3 vẫn FAIL ở ba chỉ tiêu truy xuất độc lập. P9 chưa có đánh giá thực. Đối chiếu finalFull500part và genreAllPC500 trước khi chốt báo cáo.
+- [x] 9bf19f2. finalFull500part0–3 qua 2.124 kiểm thử. finalEdge500 build và 103/103 Edge với ba worker. Có một lần WinError 10054 ở thao tác đóng socket phía máy chủ. Xem QA-REPORT.md. finalModel500 đạt 16 tình huống ở hai chế độ. localMini500 dùng thư viện ONNX đã có sẵn.
+- [ ] P3 vẫn FAIL ở ba chỉ tiêu truy xuất độc lập. P4–P8 còn thực hiện. P9 chưa có đánh giá thực. P10 chưa phát hành.

@@ -254,3 +254,6 @@ Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài t
 01a2d91 lưu sáng tác. Chỉ mục 39988793cbdd có 508 bài, 396 URL, 220 thẻ FL Studio và 141 cặp A/B trong đó 84 cặp FL. Đủ số lượng P2. styleEval500 có 150/150 dev, hội thoại 50/50, phạm vi 60/60. Held FAIL Hit@1 125/150, Hit@3 137/150, MRR@5 0,8711. Nguồn đầu 124 đúng, 20 khác, 6 thiếu. Chưa nghiệm thu sư phạm.
 
 3f63c0b lưu bài thể loại và sửa hồi tưởng lời bài hát. Đã sửa truy vấn theo trường thể loại và hát không dấu. finalHttp500 kiểm tra lại 508 thẻ, 440 đầu vào FL và 48 lượt gắn với thể loại. finalEval500 giữ kết quả độc lập của styleEval500. Phiên thử mới trên 8821 có thư viện riêng, đã dừng hai máy chủ thử trung gian 8819 và 8820. Không thay đổi phiên chính.
+
+## 2026-12-22 · 9bf19f2
+01a2d91 sáng tác, 3f63c0b bài thể loại, 9bf19f2 ngữ cảnh và tiếng Việt. 500/500 theo phân bổ, 508 thẻ và 141 cặp nghe trong 39988793cbdd. Đã kiểm thử bằng 2.124 ca Python, 30 unit, lint, build và 103 ca Edge. finalEdge500 có một lần đóng kết nối WinError 10054 dù các ca đạt. Xem QA-REPORT.md. Giữ FTS5 sau localMini500. Không dùng kết quả kiểm tra thẻ để thay thế P3. Các ngưỡng P3 chưa đạt, P4–P8 đang thực hiện, P9 chờ người học và giáo viên, P10 chưa sẵn sàng.

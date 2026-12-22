@@ -93,3 +93,6 @@ Giữ riêng bài tiến hành ii–V–I với bài kết vòng iii–vi–ii�
 ### 2026-12-22 · Kiểm tra và bàn giao bản master
 
 [8 trang Audacity Manual](DATA-COVERAGE.md) mới cho kiểm tra dạng sóng, phổ, chuyển đổi, tần số, kênh, vùng, album và thẻ. Đã kiểm tra tiêu đề hoặc vị trí 8/8 trong masterVerifiedSources. Dữ liệu lưu gồm siêu dữ liệu, checksum, ghi chú và bài tập độc lập. Không thêm quyền nhúng hay training. Bài tập không yêu cầu gửi tệp ra ngoài máy. Việc mở thẻ không xác nhận người học đã kiểm tra bản master.
+
+## 2026-12-22 · 500 bài theo phân bổ
+Xem [phân bổ thực tế](DATA-COVERAGE.md). 01a2d91 thêm 17 bài sáng tác và 3f63c0b thêm 15 bài theo thể loại. Trong Tìm bài học, chọn FL Studio và tìm 3+3+2 để thử trống Jersey hoặc bass reggaeton. Dùng câu hỏi viết hook một nốt để nghe hai cách đặt cùng bốn tiếng Sol. Các ví dụ ngắn chỉ cô lập một kỹ thuật. Kiểm tra trên một vòng nhạc tự tạo trong FL Studio trước khi áp dụng cho cả bài.

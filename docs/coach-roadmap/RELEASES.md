@@ -126,3 +126,6 @@ Chỉ mục 501a2a8e28e6 bổ sung tám bài kiểm tra bản giao trong Audacit
 ### Mốc tiếp tục 5a4a8cd
 
 Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.
+
+## Checkpoint PC 9bf19f2
+Đã lưu 01a2d91, 3f63c0b và 9bf19f2. Kho kiến thức 39988793cbdd đạt chỉ tiêu số lượng. Giữ nguyên thư viện người dùng, mặc định FL Studio và quyền sử dụng nguồn. Chạy bản thử riêng ở 8821. Trạng thái truy xuất và thẩm định còn mở, chưa gắn thẻ phát hành. Xem NEXT.md và QA-REPORT.md.

@@ -259,3 +259,6 @@ Trong Studio, chọn **FL Studio** và hỏi “NewTone nâng vài cent cho riê
 Với “Cách tạo bè bằng MIDI trong Pitcher”, tập ngân theo bè dưới rồi đổi từ A sang B để nghe bè trên đi cùng. Tắt **Hiện đường cao độ** để nghe trước khi nhìn. Chế độ giấu đáp án cũng bỏ dạng sóng và tên mẫu gợi ý. Không kết luận khả năng hát qua một lượt nhận biết.
 
 Tám ví dụ âm thanh là tín hiệu tổng hợp, không phải giọng thu của người học. Chúng cho nghe tác động của một biến, không dự đoán kết quả của plugin trên lời hát. Muốn đối chiếu nốt đã hát, dùng giọng đơn và MIDI đích cùng mốc. Thao tác chuyển giọng thành MIDI chỉ giúp kiểm tra bản chép, không tự tạo ra một chuẩn độc lập.
+
+## 2026-12-22 · Ngữ cảnh thể loại
+Với FL Studio, thử chọn Techno rồi hỏi “Làm sao viết bass chạy đều”. Nghe A/B, gõ theo bốn mốc trầm và đếm số tiếng ngắn mỗi phách. Giữ lựa chọn, hỏi tiếp cách viết bass reggaeton để chuyển sang khung 3+3+2. Người học có thể dùng cả hai cách trên cùng một dự án. Kết quả không cấp điểm thành thạo. Một số tên thể loại chưa có trong từ điển. Cả hai bài đều dùng mẫu tổng hợp, không đưa ra nhận xét về bản thu cá nhân.

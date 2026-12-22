@@ -118,3 +118,5 @@ amDialogues trên 501a2a8e28e6 qua kiểm tra tự động 50/50. Trong 100 lư�
 ## 2026-12-22 · 39988793cbdd
 
 styleModels500 kiểm tra 32 câu mới x hai chế độ. finalModel500 kiểm tra lại 15 câu có ô thể loại riêng và một câu không dấu ở cả hai chế độ với Ollama qwen2.5:0.5b cục bộ. Mỗi lượt trả đúng chương, có giải thích và phép kiểm chứng gắn với nguồn, không tự nhận xét bản thu. Không dùng điểm này để suy ra chất lượng giảng dạy hoặc khả năng tổng quát hóa của mô hình. Không có huấn luyện hay gọi dịch vụ trả phí.
+
+finalMini500 gặp lỗi thiếu onnxruntime trên đường dẫn mặc định. localMini500 chạy được sau khi đặt PYTHONPATH tới .local-grading/road35/deps có sẵn. Dùng MiniLM đa ngôn ngữ CPU trên 59 bài được phép nhúng, không thay đổi quyền. Bộ dev và held chuyên biệt có 20 câu mỗi bộ. Số câu đúng đầu lần lượt là 19 và 18 với FTS, 10 và 8 với dense, 19 và 19 với hybrid, 19 và 17 với rerank, 20 và 19 với đường phục vụ có kiểm tra từ khóa. P95 khi đã nạp trên held là 66,81 ms, đỉnh 552,36 MiB. Đo khi có kiểm thử khác chạy nên chỉ dùng tham khảo. Giữ nguyên mặc định. Bộ này không thay thế 150 câu độc lập của P3.
