@@ -4,7 +4,8 @@ import re
 
 import numpy as np
 
-from .chord_search import note_names
+from .chord_search import MelodicLine, note_names
+from .harmony_listening import sound
 from .intent import fold
 from .inversion import LETTERS, RATE, SECONDS, pitch_class
 
@@ -40,6 +41,14 @@ class Example:
             hz = 440 * 2 ** ((base + step - 69) / 12)
             y += .13 * envelope * np.sin(2 * np.pi * hz * local)
         return y.astype(np.float32)
+
+
+def line_pair(line: MelodicLine, rate: int) -> tuple[np.ndarray, np.ndarray]:
+    """Two three-second illustrations with identical timing, register and level."""
+    full = (.15 * np.concatenate([sound((pitch,), rate, rate) for pitch in line.midi])).astype(np.float32)
+    gap = full.copy()
+    gap[rate:2*rate] = 0
+    return gap, full
 
 
 def _example(names: tuple[str, ...], down: bool) -> Example | None:

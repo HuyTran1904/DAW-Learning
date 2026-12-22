@@ -259,3 +259,5 @@ Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài t
 01a2d91 sáng tác, 3f63c0b bài thể loại, 9bf19f2 ngữ cảnh và tiếng Việt. 500/500 theo phân bổ, 508 thẻ và 141 cặp nghe trong 39988793cbdd. Đã kiểm thử bằng 2.124 ca Python, 30 unit, lint, build và 103 ca Edge. finalEdge500 có một lần đóng kết nối WinError 10054 dù các ca đạt. Xem QA-REPORT.md. Giữ FTS5 sau localMini500. Không dùng kết quả kiểm tra thẻ để thay thế P3. Các ngưỡng P3 chưa đạt, P4–P8 đang thực hiện, P9 chờ người học và giáo viên, P10 chưa sẵn sàng.
 
 Đã thêm phép kiểm tra câu có lời dẫn với cả 508 thẻ. Không đổi quyền sử dụng dữ liệu. Cả 508/508 về đúng chương, vẫn chặn câu dò ABX. Xem requestsNav4, requestsAPI4, requestsPC4. Chưa chấm lại P3 trên bản này.
+
+0303c9b giữ đúng chương khi có lời dẫn. Bản tiếp nối có 49 câu phát triển mới, thêm hai minh họa âm nhạc theo chuỗi nốt và truy vấn theo tên hợp âm viết tiếng Việt. Chỉ mục 0b51680c8f30 không thêm tài liệu mới. lineEval1 vẫn FAIL 125/150 đúng đầu, 137/150 trong ba và MRR@5 0,8711. Hội thoại, phạm vi, fresh, validation, test, holdout và blind qua.

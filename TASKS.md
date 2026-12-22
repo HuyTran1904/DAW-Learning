@@ -852,3 +852,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] F86a118 là mốc trước sửa. phrasesProbe1 có 161/508 câu lệch chương đầu khi thêm lời dẫn. requestsRed1 có bảy ca hỏng. Sửa coach/exercise_match.py và coach/intent.py, giữ nguyên câu gốc khi kiểm tra phần mềm, phạm vi và thời gian. Phân biệt hư từ ạ với đáp án A trong api/coaching.py. Bổ sung kiểm tra trong tools/study_navigation35.py và kiểm thử Python, Edge.
 - [x] requestsGreen2 qua 69, requestsGreen4 qua 36 có một số ca chạy chung. requestsAPI4 đúng 508 câu và 508 mục tiêu, trong đó 32 mục tiêu chỉ gợi ý chọn đúng sản phẩm. requestsNav4 đủ 508/508 cả câu có lời dẫn. requestsPC4 build và qua 7/7, đã xem fl-xy.png. Đây là câu công khai. Không tính vào kết quả độc lập.
 - [ ] Thử thêm các câu tự diễn đạt khi không biết tên tính năng. Giữ nguyên tập đánh giá độc lập.
+
+## 3.5 · Câu hỏi đời thường và bài nghe theo nốt nhập
+- [x] Thêm 49 câu phát triển công khai trong tests/teaching_everyday35.tsv, tách Pickup của controller khỏi nốt lấy đà. Bổ sung từ khóa, quan hệ, cách đọc các vòng hợp âm tiếng Việt trong coach/music_terms.py, task_concepts.py, intent.py và chord_search.py.
+- [x] coach/written_pitch.py, api/pitch_lesson.py và api/coaching.py tạo hai đoạn ba giây từ chuỗi ba nốt liền bậc đã kiểm tra. Giữ cùng nốt khi hỏi sâu, đọc lại quyền trước khi phát. Kiểm thử Python và Edge về tần số, nhãn nốt, tua, nghe mù và chuyển chủ đề.
+- [x] everydayRed có 7 lỗi. requestsOld1 có hai truy vấn không dấu sai trong một ca. requestsOld2 qua 13/13. melLineRed có năm lỗi thiếu tính năng, melLineGreen có sáu lỗi do thiếu tham số tạo âm. melLineGreen2 đạt 35/35 sau sửa. linePC1 build và 8/8 Edge, đã xem passing.png. lineEval1 dev đúng 150/150. P3 vẫn FAIL.

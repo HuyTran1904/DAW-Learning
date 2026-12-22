@@ -56,6 +56,95 @@ def note_names(text:str) -> tuple[str,...]:
     return tuple(m[1]+m[2] for m in _SYMBOL.finditer(text) if not m[3] and not m[4])
 
 
+_SPOKEN_TRIAD = re.compile(
+    r"\b(do|re|mi|fa|sol|la|si)(?:\s+(thang|giang)|([#b]))?\s+(truong|thu)\b"
+)
+
+
+def _spoken_progression(text: str) -> list[Symbol]:
+    """Read a contiguous progression, excluding lists of alternative keys."""
+    plain = fold(text)
+    names = list(_SPOKEN_TRIAD.finditer(plain))
+    if len(names) < 3 or any(
+        not re.fullmatch(r"[\s,;|./>-]+", plain[a.end():b.start()])
+        for a, b in zip(names, names[1:])
+    ):
+        return []
+    result = []
+    for m in names:
+        accidental = {"thang": "#", "giang": "b"}.get(m[2], m[3] or "")
+        pitch = _NOTES[_SOLFEGE[m[1]]] + _ALTER[accidental]
+        result.append(Symbol(pitch % 12, "m" if m[4] == "thu" else "", False))
+    return result
+
+
+@dataclass(frozen=True)
+class MelodicLine:
+    names: tuple[str, ...]
+    midi: tuple[int, ...]
+    returning: bool
+
+    @property
+    def topic(self) -> str:
+        return "ref-line-" + "-".join(self.names).lower().replace("#", "s")
+
+    @property
+    def source(self) -> str:
+        return "mt-neighbortones" if self.returning else "mt-passingtones"
+
+    @property
+    def labels(self) -> list[str]:
+        return [name.replace("b", "♭").replace("#", "♯") +
+                str((pitch - _NOTES[name[0]] - _ALTER[name[1:]]) // 12 - 1)
+                for name, pitch in zip(self.names, self.midi, strict=True)]
+
+
+def _line(names: tuple[str, ...]) -> MelodicLine | None:
+    """Require two consecutive diatonic steps and respect accidentals at octave boundaries."""
+    if len(names) != 3:
+        return None
+    raw = [_NOTES[n[0]] + _ALTER[n[1:]] for n in names]
+    pitches = [60 + raw[0]]
+    for i in (1, 2):
+        direction = ("CDEFGAB".index(names[i][0]) - "CDEFGAB".index(names[i-1][0])) % 7
+        if direction not in (1, 6):
+            return None
+        sign = 1 if direction == 1 else -1
+        span = (raw[i] - raw[i-1]) * sign % 12
+        if span not in (1, 2):
+            return None
+        pitches.append(pitches[-1] + sign * span)
+    if names[0][0] == names[-1][0] and names[0] != names[-1]:
+        return None
+    return MelodicLine(names, tuple(pitches), names[0] == names[-1])
+
+
+def read_line(text: str) -> MelodicLine | None:
+    # Isolate the melody from a repeated question about its middle note
+    # or a named accompaniment. Do not infer any notes from the harmony.
+    plain = fold(text)
+    passing = re.search(r"\bqua\b.+\b(?:den|toi)\b", plain)
+    returning = re.search(r"\b(?:tro ve|quay lai|ve lai|tro lai|quay (?:ngay )?ve)\b", plain)
+    if not (passing or returning):
+        return None
+    phrase = re.split(r"\b(?:trên nền|tren nen|trên hợp âm|tren hop am|trên chord|trong hợp âm|trong hop am|thì|thi)\b",
+                      text.replace("♯", "#").replace("♭", "b"), maxsplit=1, flags=re.I)[0]
+    line = _line(note_names(phrase))
+    if not line or not (returning if line.returning else passing):
+        return None
+    if re.search(r"\b(?:quang tam|octave|khong phai|khong qua|khong quay)\b", plain):
+        return None
+    return line
+
+
+def recall_line(key: str) -> MelodicLine | None:
+    match = re.fullmatch(r"ref-line-([a-g][sb]?(?:-[a-g][sb]?){2})", key)
+    if not match:
+        return None
+    names = tuple(n[0].upper() + n[1:].replace("s", "#") for n in match[1].split("-"))
+    return _line(names)
+
+
 def written_pitch_topics(text:str, query:str) -> set[str]:
     """Recognize a notated example in any key, including Vietnamese fixed do."""
     inversion = re.search(r"\b(?:the dao|dao may|dao thu|dao mot|dao hai|dao [12])\b", query)
@@ -91,9 +180,8 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
             intervals = sorted({(p - root) % 12 for p in pitches})
             if intervals in ([0, 3, 6], [0, 3, 7], [0, 4, 7], [0, 4, 8]):
                 return {"Inverted Triads"}
-    if len(pitches)==3 and offsets[1] in {1,2,10,11} and first==pitches[-1] and re.search(
-            r"\b(?:tro ve|quay lai|ve lai|tro lai|quay ve)\b",query):
-        return {"Neighbor Tones"}
+    if line := read_line(text):
+        return {"Neighbor Tones" if line.returning else "Passing Tones"}
     if len(pitches)==3 and offsets[1] in {3,4,8,9} and offsets[2] in {1,2,10,11} and re.search(
             r"\b(?:o giua|ghe|di qua|chen)\b",query) and (offsets[1]<6)==(offsets[2]<6):
         return {"Passing Tones"}
@@ -203,7 +291,7 @@ def chord_topics(text:str) -> set[str]:
         return {"Chord Symbol Specifics"}
     if _DOMINANT.search(text):
         return {"Altered Dominant Seventh Chords"}
-    symbols=_read(text)
+    symbols=_read(text) or _spoken_progression(text)
     roman_text=re.sub(r"\bvi du\b"," ",text, flags=re.I)
     roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(roman_text)]
     if roman==["ii","v","i"]:

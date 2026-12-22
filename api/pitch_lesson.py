@@ -5,7 +5,8 @@ from io import BytesIO
 from scipy.io import wavfile
 
 from coach.inversion import RATE, SECONDS
-from coach.written_pitch import Example, TRIAD, read_example, recall_pitch
+from coach.chord_search import MelodicLine, read_line, recall_line
+from coach.written_pitch import Example, TRIAD, line_pair, read_example, recall_pitch
 from .mix_coach import Advice, Claim, CoachClip, Question
 
 
@@ -25,9 +26,51 @@ def _clip(example: Example, together: bool) -> CoachClip:
                      wav=b64encode(buf.getvalue()).decode("ascii"))
 
 
+def _illustrate_line(q: Question, answer: Advice, line: MelodicLine) -> None:
+    """Keep the same outer attacks and insert one middle tone in B."""
+    first, middle, last = map(_spoken, line.names)
+    name = "nốt thêu" if line.returning else "nốt lướt"
+    motion = f"quay về {first}" if line.returning else f"đi tiếp tới {last} theo cùng hướng"
+    answer.topic = line.topic
+    answer.summary = f"{first} – {middle} – {last} · Thử nghe {name}"
+    answer.explanation = (f"Từ {first}, giai điệu đi một bậc tới {middle} rồi {motion}. "
+                          f"Nếu hai đầu thuộc hợp âm đang giữ còn {middle} ở ngoài hợp âm, "
+                          f"{middle} có thể là {name}.")
+    if q.level == "deep":
+        spans = [b-a for a, b in zip(line.midi, line.midi[1:])]
+        steps = " rồi ".join(f"{'lên' if d > 0 else 'xuống'} {abs(d)} bán âm" for d in spans)
+        answer.explanation += f" Trong cách đặt quãng tám của ví dụ, hai bước lần lượt {steps}."
+    answer.next_action = f"Nghe A, ngân {middle} vào ô trống rồi nghe B để đối chiếu."
+    answer.mix_prompt = f"Chỉ ô giữa thay đổi. Hãy nghe hướng đi ngay sau {middle}."
+    editor = "Piano roll của FL Studio" if q.daw == "FL Studio" else "trình sửa nốt MIDI"
+    answer.practice = (f"Trong {editor}, đặt ba nốt cách đều. Thử tắt riêng nốt giữa, "
+                       "sau đó bật lại và nghe với cùng một hợp âm nền.")
+    answer.verify = (f"Đếm ba nhịp đều. Hai nốt ngoài có cùng thời điểm ở cả A và B. "
+                     f"Kiểm tra xem sau {middle} bạn có nghe giai điệu {motion} không.")
+    answer.reflection = f"Khi bỏ {middle}, bạn còn nghe rõ hai bước liền nhau không?"
+    answer.limitations = ["Âm minh họa tổng hợp từ tên nốt, tự chọn quãng tám gần nhất. "
+                          "Chưa biết đầy đủ phần đệm và trọng âm nên tên gọi nốt giữa chỉ là một cách hiểu."]
+    answer.claims = [Claim(kind="explanation", text=answer.explanation, scope="knowledge",
+                           evidence=[answer.sources[0].id])]
+    answer.demo_seconds = 3
+    answer.clips = []
+    for full, signal in enumerate(line_pair(line, RATE)):
+        buf = BytesIO()
+        wavfile.write(buf, RATE, signal)
+        labels = line.labels
+        if not full:
+            labels[1] = "·"
+        answer.clips.append(CoachClip(name="B · Đủ ba nốt" if full else "A · Bỏ nốt giữa",
+                                      harmony=labels, wav=b64encode(buf.getvalue()).decode("ascii")))
+
+
 def illustrate_pitch(q: Question, answer: Advice) -> None:
     if (answer.scope != "knowledge" or len(answer.sources) != 1
             or answer.demo_seconds or answer.missing_inputs or q.context == "ear"):
+        return
+    line = recall_line(q.previous) if q.question == "ôn kiến thức" else read_line(q.question)
+    if line and answer.sources[0].id.partition(":")[0] == line.source:
+        _illustrate_line(q, answer, line)
         return
     example = recall_pitch(q.previous) if q.question == "ôn kiến thức" else read_example(q.question)
     if not example or answer.sources[0].id.split(":", 1)[0] != example.source:

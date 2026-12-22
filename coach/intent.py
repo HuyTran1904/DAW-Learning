@@ -115,7 +115,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if has("score log|score logger") or ((forgot or has("lay lai not|khoi phuc not")) and notes and not sound):
         return lesson("score-log", "fl-score-log")
     if has("recording precount|recording countdown|precount") or (
-        has("dem truoc|dem nguoc|count in") and has("ghi|thu|midi|record|metronome")
+        has("dem truoc|dem nguoc|count in|dem (?:vai|may|bon|4|mot|1|hai|2) (?:nhip|phach|o)") and has("ghi|thu|midi|record|metronome")
     ):
         return lesson("count-in", "fl-count-in")
     if has("initialized controls|init song") or (
@@ -159,8 +159,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # A named Piano roll tool is more specific than its target (a pattern,
     # a selection or incoming MIDI). Let retrieval check the DAW and source.
     roll_tool=has("riff machine|chopper|arpeggiator|range pattern|flam tool|claw machine|limit tool|flip (?:horizontally|vertically)|randomizer|scale levels|lfo tool|chord stamp|articulate|quick legato")
-    scale_input = (has("ve not|ve dung gam|piano roll|snap") and has("ban phim|keyboard|midi")
-                   and has("dung gam|sai gam|vao gam|theo gam|theo thang am|vao thang am"))
+    scale_input = (has("ve not|ve dung gam|piano roll|snap|click chuot|bam chuot") and has("ban phim|keyboard|midi")
+                   and has("dung gam|sai gam|vao gam|theo gam|theo thang am|vao thang am|ngoai gam|trong gam"))
     moving_knob = (has("patterns?") and has("lap|lap lai") and has("num|knob|tham so")
                    and has("tu chay|tu quay|chuyen dong|tu doi") and not has("lfo"))
     scale_snap=scale_input or has("snap (?:to scale|incoming midi|pr notes)") or (
@@ -172,6 +172,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     loop_edit = has("buoc mo|buoc ao|ghost steps|burn|groove pattern")
     if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern or loop_edit) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
+    if (has("fl|fl studio") and has("dan|phim|keyboard") and has("nhan|tin hieu")
+            and has("khong co tieng|khong keu|khong ra tieng|van im") and not scale_snap):
+        return lesson("input","fl-midi","device")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):
             return lesson("latency","fl-audio","device")

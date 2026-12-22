@@ -263,3 +263,8 @@ singAllPC476 kiểm tra toàn bộ giao diện PC sau phần giọng hát ở 9b
 - finalFull500part0 đến finalFull500part3 chọn 156 tệp Python không trùng, qua 424 + 563 + 455 + 682 = 2.124 kiểm thử, có cảnh báo thư viện. finalLint500 lint và 30 unit đạt. genreAllPC500 có 102/103 qua trước khi sửa vị trí kiểm tra thông báo phát, genreAgain500 đã kiểm tra lại riêng hai ca này.
 
 finalEdge500 trên 9bf19f2 build thành công và qua 103/103 Edge với ba worker trong 3,0 phút. Log Python có một ConnectionResetError WinError 10054 tại asyncio._ProactorBasePipeTransport._call_connection_lost khi shutdown socket. Chạy lại riêng transport và zoom ở finalTransport500 với một worker qua 4/4 trong 32 giây, không thấy lỗi lặp lại. Chưa xác định nguyên nhân hoặc chứng minh lỗi đã được loại bỏ. Không chặn hay lọc log.
+
+## 2026-12-22 · Lời dẫn và ví dụ theo cao độ
+
+0303c9b sửa câu hỏi có lời dẫn, giữ các mốc, phần mềm và dấu hóa. requestsNav4 đủ 508 chương và 508 câu có lời dẫn. requestsAPI4 đủ 508 câu và 508 mục tiêu, bao gồm 32 trường hợp chưa nêu tên sản phẩm cần gợi ý thay vì trả lời ngay. requestsPC4 qua 7/7. Xem ảnh fl-xy.png.
+linePC1 qua 8/8, trong đó kiểm tra chuyển từ Sol La Si sang Si Đô Si và mở mục khác, không gửi bản thu. melLineGreen2 đo trực tiếp WAV bằng FFT, phần giữa A im lặng, B có nốt nhập và hai phần ngoài giống hệt. Không suy đoán hợp âm đệm từ ba nốt. 49 câu tự soạn chỉ thuộc kiểm thử phát triển. lineEval1 vẫn dưới cả ba ngưỡng độc lập.

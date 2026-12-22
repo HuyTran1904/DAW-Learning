@@ -8,6 +8,7 @@ from threading import BoundedSemaphore
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
+from coach.chord_search import recall_line
 from coach.interference import SOURCE as BEATS_SOURCE, recall_pair
 from .interference_lesson import illustrate_interference
 from .pitch_lesson import illustrate_pitch
@@ -211,6 +212,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     version,candidates=kb.lookup((INVERSION_SOURCE,),root)
                 elif recall_pair(q.previous):
                     version,candidates=kb.lookup((BEATS_SOURCE,),root)
+                elif line := recall_line(q.previous):
+                    version,candidates=kb.lookup((line.source,),root)
                 elif example := recall_pitch(q.previous):
                     version,candidates=kb.lookup((example.source,),root)
                 else:
