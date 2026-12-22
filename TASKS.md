@@ -916,3 +916,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] b8e5ef5 sửa ngữ cảnh. Tự ôn từ lịch bằng mã chương công khai. Kiểm 7 API, 37 unit và 11 Edge. Xác minh mất quyền nguồn và không gửi tệp khi ôn. Không cấp XP.
 - [ ] Xem độ bao phủ diễn đạt tự nhiên, chạy đánh giá cuối. Chưa chứng minh tiến bộ trên người học thật.
+
+- [x] 6bc6807 lưu lịch tự ôn. Khớp trích đoạn bài tự soạn trong coach/exercise_match.py và coach/knowledge.py. 25/25 câu mở ở mỗi kiểu gõ, 2.335 ca Python qua bốn nhóm. recallGates vẫn FAIL P3.
+- [ ] Kiểm tra thử/thứ/thu khi dùng MIDI, giữ nguyên kiểm tra thiếu dữ liệu, thời gian và đảo cực. Tiếp tục kiểm PC.

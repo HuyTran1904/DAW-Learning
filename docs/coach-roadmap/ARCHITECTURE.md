@@ -82,3 +82,6 @@ Các sơ đồ lấy từ cùng danh sách Hit với WAV. Màu và vị trí d�
 
 ## 2026-12-22 · Chọn dữ liệu và thao tác
 coach.intent nhận dạng yêu cầu kiểm tra cá nhân trước chỉ dẫn plugin. Phần kiểm tra mốc dùng chung cho cả hai luồng. Coach giữ nguyên câu gốc cho kiểm tra ABX và bằng chứng. Khi tra cứu, coach.editor_choice tách bước đang hỏi. Tìm kiếm văn bản và vector đều dùng cùng bước. Câu cần tệp cá nhân, lựa chọn DAW hoặc mục tiêu chuyển project dừng trước khi tính vector. Không đổi schema, cấu hình mặc định, quyền nhúng hay nội dung thẻ.
+
+## Khớp lời giải trong câu hỏi
+coach/exercise_match.py chỉ lưu chỉ mục từ thẻ tự soạn có bài tập. Đối chiếu đủ mục tiêu từ năm từ hoặc một đoạn liên tiếp chín từ trong lời giải, dùng toàn câu với lời giải bảy đến tám từ. Chỉ chọn khi trỏ tới một chương, chặn phủ định bên ngoài câu khớp. Không lưu câu hỏi trong bộ nhớ đệm. coach/knowledge.py vẫn kiểm tra ý định cá nhân, mốc thời gian, phần mềm, quyền hiện hành, thu hồi và chương trong cơ sở dữ liệu đã xác thực. Đây là đối sánh từ, không xác minh một nhận định mới trong câu hỏi.

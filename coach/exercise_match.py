@@ -212,3 +212,52 @@ def matching_label(query: str, catalog: list[dict]) -> tuple[str, str] | None:
     if exact in labels:
         return labels[exact]
     return labels.get(_label(_request_body(query)))
+
+
+def _passage_words(text: str) -> tuple[str, ...]:
+    normalized = _label(text.replace("♯", "#").replace("♭", "b"))
+    return tuple(re.findall(r"[+-]?\w+[#]*(?:[./:,+-]\d+)*", normalized))
+
+
+@lru_cache(maxsize=1)
+def _passage_index(metadata: tuple[tuple[str, str, str, str], ...]) -> dict[
+    tuple[str, ...], list[tuple[tuple[str, ...], tuple[str, str]]]
+]:
+    # Only index editor-authored lesson cards. Never cache the learner's text.
+    index: dict[tuple[str, ...], list[tuple[tuple[str, ...], tuple[str, str]]]] = {}
+    for sid, section, objective, beginner in metadata:
+        goal = _passage_words(objective)
+        words = _passage_words(beginner)
+        spans = {goal} if len(goal) >= 5 else set()
+        if len(words) >= 7:
+            spans.add(words)
+            width = min(9, len(words))
+            spans.update(words[i:i + width] for i in range(len(words) - width + 1))
+        for span in spans:
+            index.setdefault(span[:5], []).append((span, (sid, section)))
+    return index
+
+
+def matching_passage(query: str, catalog: list[dict]) -> tuple[str, str] | None:
+    """Find a complete goal or a long verbatim excerpt inside a learner question."""
+    if len(query) > 500:
+        return None
+    words = _passage_words(query)
+    if len(words) < 5:
+        return None
+    index = _passage_index(tuple(
+        (r["id"], r["section"], r.get("objective", ""), r.get("beginner", ""))
+        for r in catalog if r.get("exercise")
+    ))
+    found: set[tuple[str, str]] = set()
+    for i in range(len(words) - 4):
+        for span, chapter in index.get(words[i:i + 5], ()):
+            end = i + len(span)
+            if words[i:end] != span:
+                continue
+            # "không cần vẽ lại" can be part of the cited explanation.
+            # A separate refusal by the learner must block this shortcut.
+            outside = " ".join((*words[:i], "|", *words[end:]))
+            if not re.search(r"\b(?:khong (?:muon|can|phai|dung|hoi|hoc|thich)|dung hoi|thay vi)\b", outside):
+                found.add(chapter)
+    return found.pop() if len(found) == 1 else None

@@ -66,3 +66,33 @@ def test_chord_extensions_do_not_disable_time_validation() -> None:
     assert parse("Hợp âm 6 và 13 giây").clarify
     assert parse("Hợp âm 6 và 13, nghe mono tại giây 3 và giây 4").clarify
     assert parse("Hợp âm 6 và 13, nghe mono ở giây 2").time == (2.,)
+
+
+def test_recalled_excerpt_has_to_be_specific_and_unambiguous() -> None:
+    from coach.exercise_match import matching_passage
+
+    snippet = "Giữ một nốt qua nhiều hợp âm"
+    row = dict(id="lesson", section="first", objective=snippet, beginner="", exercise={"question": ""})
+    assert matching_passage("Giúp em " + snippet + " với ạ", [row]) == ("lesson", "first")
+    assert not matching_passage(snippet, [row, dict(row, section="second")])
+    assert not matching_passage("Giữ một nốt", [row])
+    assert not matching_passage("Không muốn " + snippet, [row])
+    assert not matching_passage("Giữ một nốt qua hai hợp âm", [row])
+    second = dict(row, section="second", objective="Đổi hợp âm sau mỗi phách")
+    assert not matching_passage(snippet + " hay " + second["objective"], [row, second])
+    explanation = "Giữ lại nét giai điệu mà không cần vẽ lại từng nốt."
+    chapter = dict(row, beginner=explanation)
+    assert matching_passage(explanation + " Vì sao?", [chapter]) == ("lesson", "first")
+    assert not matching_passage("Không muốn " + explanation, [chapter])
+    assert not matching_passage("Giữ C# qua nhiều hợp âm khác nhau", [
+        dict(row, objective="Giữ C qua nhiều hợp âm khác nhau"),
+    ])
+
+
+def test_restated_lesson_cannot_authorize_unavailable_instructions(tmp_path: Path) -> None:
+    prompt = "Muốn tạo cú dồn ngắn trước phách mạnh thì làm thế nào?"
+    assert kb.search(prompt, tmp_path, daw="FL Studio")[1][0]["id"] == "fl-step-roll"
+    assert not kb.search(prompt, tmp_path, daw="Audacity")[1]
+    assert not kb.search(prompt + " Trong Ableton Live.", tmp_path, daw="FL Studio")[1]
+    kb.remove("fl-step-roll", tmp_path)
+    assert not kb.search(prompt, tmp_path, daw="FL Studio")[1]

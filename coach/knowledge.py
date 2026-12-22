@@ -575,7 +575,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
         return matches_platform(hosts,sid,daw)
     # A complete public study-card label can contain a generic tool
     # name (e.g. Quantize). Check the real indexed chapter before inferring a host.
-    from .exercise_match import matching_exercise, matching_label
+    from .exercise_match import matching_exercise, matching_label, matching_passage
     label = matching_label(query, catalog_rows)
     if label:
         sid, section = label
@@ -585,6 +585,13 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
             return version, []
         generation, rows = lookup((sid,), root)
         return generation, [dict(row, score=None, reason=["study-card"]) for row in rows
+                            if row["section"] == section and compatible(sid, row.get("daw"))]
+    if not intent.time and (passage := matching_passage(query, catalog_rows)):
+        sid, section = passage
+        if not compatible(sid):
+            return version, []
+        generation, rows = lookup((sid,), root)
+        return generation, [dict(row, score=None, reason=["lesson-passage"]) for row in rows
                             if row["section"] == section and compatible(sid, row.get("daw"))]
     if intent.source and not any(name.startswith("Pro-") for name in hosts):
         if not compatible(intent.source):
