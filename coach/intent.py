@@ -81,7 +81,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         from .knowledge import catalog
         if matching_label(text, catalog()):
             return Intent(text, "", "knowledge")
-    if has("quantize|quantise|quantizer") and not has("ableton|live 12|swing|groove"):
+    quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|leave end time")
+    if has("quantize|quantise|quantizer") and not (quant_detail or has("ableton|live 12|swing|groove|newtime|new time")):
         return lesson("quantize","fl-quant")
     eq_control = has("solo|nghe rieng|bandwidth|bw|do doc|slope|gentle|steep|be rong|do rong|thu hep band|mo rong band")
     if has("peq2|peq 2|fruity parametric eq 2") and not eq_control:
@@ -163,7 +164,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     playback_mode = ((has("pat") and has("song")) or
                      (has("patterns?") and has("bam play|nhan play|chi nghe|chi phat|song mode|che do song")))
     split_pattern = has("split by channel|tach|chia|split") and has("kenh|channels?|nhac cu|tach pattern|chia pattern")
-    if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    loop_edit = has("buoc mo|buoc ao|ghost steps|burn|groove pattern")
+    if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern or loop_edit) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):
@@ -176,7 +178,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("record","fl-record")
         if has("input|enable|khong keu|khong co tieng|mat tieng|chuot"):
             return lesson("input","fl-midi","device")
-    if not (scale_snap or roll_tool) and has("piano roll|pianoroll"):
+    if not (scale_snap or roll_tool or quant_detail) and has("piano roll|pianoroll"):
         if has("snap|luoi") and not has("keo dai|bo chon|chon vung"):
             return lesson("snap","fl-piano")
         for expr,key in [("bo chon","deselect"),("keo dai|do dai","length"),("to den|chon vung|chon not","select")]:

@@ -20585,5 +20585,950 @@
       "exception": "Nếu mẫu gốc ít năng lượng cao, hiệu quả có thể khó nghe. Không tăng hồi tiếp để bù."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-step-roll",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Rep - Note repeat",
+    "title": "Step retrigger",
+    "publisher": "Image-Line",
+    "topics": "rep trong graph editor hi hat roll lặp trong một bước chẻ một bước đánh dồn một bước chia nhỏ một step",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:54.693854+00:00",
+    "checksum": "3493f14e4ed61e6f53223032253fe35e3d019e7dd1071409e0e838dbff74c954",
+    "section": "Step retrigger · Rep",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Channel Rack, bật một bước hi-hat ngay trước kick. Mở Graph Editor, chọn Rep và tăng riêng cột của bước đó.",
+    "revision": "97f397de2d643e9b6a7554dd958ac3bac595f79a9b510107587730406d221bf2",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "rep trong graph editor",
+      "hi hat roll",
+      "lặp trong một bước",
+      "chẻ một bước",
+      "đánh dồn một bước",
+      "chia nhỏ một step"
+    ],
+    "prerequisites": [
+      "Step Sequencer"
+    ],
+    "related_skills": [
+      "Chia nhỏ phách"
+    ],
+    "objective": "Tạo cú dồn ngắn trước phách mạnh",
+    "beginner": "Giữ nguyên tốc độ bài. Thay một tiếng tích bằng một nhóm tiếng nhanh trong cùng chỗ trống.",
+    "technical": "Rep kích lại nốt trong một bước. Mật độ tăng cục bộ mà khoảng giữa hai phách chính vẫn giữ nguyên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao đánh hi-hat nhiều lần trong một bước?",
+      "condition": "Đặt kick ở bước 1 và 5. Bật hi-hat ở bước 4. So một lượt bình thường và một lượt có Rep.",
+      "check": "Gõ theo hai kick. Đếm số đầu tiếng hi-hat giữa chúng rồi kiểm tra kick sau vẫn ở bước 5.",
+      "pitfall": "Tăng BPM cả bài để tạo một cú dồn.",
+      "exception": "Mẫu có đuôi dài có thể che tiếng tiếp theo. Thử hi-hat ngắn trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-step-shift",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Shift - Note start time offset",
+    "title": "Step offset",
+    "publisher": "Image-Line",
+    "topics": "shift một bước đẩy trễ một bước dời riêng một cú shift trong graph editor làm trễ một step",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:54.693854+00:00",
+    "checksum": "3493f14e4ed61e6f53223032253fe35e3d019e7dd1071409e0e838dbff74c954",
+    "section": "Step offset · Shift",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở Graph Editor của hàng snare, chọn Shift. Kéo lên một ít ở cột cần dời rồi so với vị trí ban đầu.",
+    "revision": "0dd6d33ceeec22ed7e09e0b99ad01eafa33b6e5cf11c7d42936299df6929efc2",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "shift một bước",
+      "đẩy trễ một bước",
+      "dời riêng một cú",
+      "shift trong graph editor",
+      "làm trễ một step"
+    ],
+    "prerequisites": [
+      "Step Sequencer"
+    ],
+    "related_skills": [
+      "Độ lệch thời điểm"
+    ],
+    "objective": "Dời một cú gõ trong bước đang chọn",
+    "beginner": "Hình dung hai người vỗ tay cùng nhịp. Một người đợi thêm chút xíu ở đúng một lần vỗ.",
+    "technical": "Shift của Graph Editor trì hoãn điểm đầu trong phạm vi một bước. Nó không đặt được độ trễ âm, tức không kéo được về trước mốc của chính bước đó.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn một cú snare vào muộn hơn mà các cú khác vẫn đúng lưới?",
+      "condition": "Đặt hai cú snare ở phách 2 và 4. Để tiếng gõ mốc đều ở cả bốn phách. Chỉ tăng Shift tại phách 2.",
+      "check": "Nghe khoảng giữa mốc và snare ở phách 2, rồi so với phách 4. Đưa cột về 0 và nghe lại.",
+      "pitfall": "Xoay Shift của cả kênh khiến cả hai cú cùng muộn.",
+      "exception": "Mẫu có khoảng lặng đầu tệp cũng có thể nghe trễ. Dùng cùng một mẫu cho cả hai cú."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-swing-trim",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Set truncate swing notes for selected",
+    "title": "Swing note overlap",
+    "publisher": "Image-Line",
+    "topics": "truncate swing notes swing dính nốt swing chồng nốt ngắt nốt swing truncate swing",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:54.693854+00:00",
+    "checksum": "3493f14e4ed61e6f53223032253fe35e3d019e7dd1071409e0e838dbff74c954",
+    "section": "Swing note overlap · Truncate",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Chọn kênh trong Channel Rack. Vào menu Set truncate swing notes for selected rồi so Off và On khi đang bật swing.",
+    "revision": "600180fc0bb0b061e0efc78e01b832406dfb80dc144058832ec1ea9c50fa6956",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "truncate swing notes",
+      "swing dính nốt",
+      "swing chồng nốt",
+      "ngắt nốt swing",
+      "truncate swing"
+    ],
+    "prerequisites": [
+      "Swing cơ bản"
+    ],
+    "related_skills": [
+      "Độ dài nốt"
+    ],
+    "objective": "Tránh hai nốt liền nhau bị dính khi thêm swing",
+    "beginner": "Khi một nốt đến muộn nhưng vẫn giữ độ dài cũ, nó có thể chạm vào nốt kế tiếp.",
+    "technical": "Truncate giới hạn đuôi sự kiện đã dịch để tránh chồng lên sự kiện sau. Thao tác này tác động đến độ dài, không triệt tiêu độ trễ do swing.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bật swing rồi các nốt bị chồng lên nhau thì làm sao?",
+      "condition": "Dùng các nốt liền nhau với tiếng phím có đuôi ngắn. Giữ lượng swing cố định, chỉ đổi tùy chọn cắt đuôi.",
+      "check": "Nghe chỗ hai cao độ gặp nhau. Xác nhận nhịp nhún còn nguyên khi âm trước ngừng sớm hơn.",
+      "pitfall": "Giảm hết swing để hết dính rồi kết luận phải bỏ nhịp nhún.",
+      "exception": "Đuôi release hoặc reverb có thể tiếp tục vang sau khi nốt đã ngắt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-step-burn",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Burn to pattern",
+    "title": "Loop variation",
+    "publisher": "Image-Line",
+    "topics": "burn to pattern burn selected channels bước lặp thành bước thật sửa riêng lần lặp biến bước mờ",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:54.693854+00:00",
+    "checksum": "3493f14e4ed61e6f53223032253fe35e3d019e7dd1071409e0e838dbff74c954",
+    "section": "Loop variation · Burn to pattern",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Nhân bản Pattern để thử. Trong menu Loop của Channel Rack, dùng Burn selected channels cho hàng đang lặp, sau đó bỏ riêng một bước cuối.",
+    "revision": "b6f99df96424d8d7e90f97ff081f7394bce4f245bdb2a0b2bfbf0077dc09ef18",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "burn to pattern",
+      "burn selected channels",
+      "bước lặp thành bước thật",
+      "sửa riêng lần lặp",
+      "biến bước mờ"
+    ],
+    "prerequisites": [
+      "Loop trong Channel Rack"
+    ],
+    "related_skills": [
+      "Biến tấu tiết tấu"
+    ],
+    "objective": "Biến phần lặp tự động thành bước có thể sửa riêng",
+    "beginner": "Khi các bước mờ vẫn theo một mẫu chung, sửa mẫu gốc sẽ đổi cả câu. Hãy tạo các bước riêng trước.",
+    "technical": "Burn to pattern ghi phần lặp ảo thành sự kiện trong Pattern. Bản thân thao tác chuyển đổi chưa tạo ra biến tấu.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao chỉ sửa cú cuối của hàng trống đang tự lặp?",
+      "condition": "Cho hàng kick dài một ô nhịp và hàng gõ lặp mỗi phách. Nghe trước và sau khi chuyển thành bước thật, sau đó bỏ cú gõ cuối.",
+      "check": "Hai lượt đầu cần cùng nhịp. Ở lượt ba chỉ cuối ô nhịp có khoảng nghỉ. Kiểm tra các lần lặp đầu vẫn còn.",
+      "pitfall": "Tắt bước ở mẫu gốc khiến tất cả các lần lặp đều mất tiếng.",
+      "exception": "Cần có đủ chiều dài Pattern để thấy nhiều lần lặp. Giữ bản sao để đối chiếu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-track-shift",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "locator": "delay notes' triggering",
+    "title": "Channel offset",
+    "publisher": "Image-Line",
+    "topics": "shift cả kênh dời cả hàng trống làm trễ cả kênh trễ cả hàng channel time shift",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:56.827297+00:00",
+    "checksum": "93ea778b63a25c7fb3861dc0f93131f3445fa15f2b74d8cd6910d81bffef81a7",
+    "section": "Channel offset · Time Shift",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở phần cài đặt mở rộng của kênh clap, tìm Time rồi nhích Shift sang phải. Để Shift của kick ở vị trí cũ.",
+    "revision": "1270daf2971cf48f6f4288a857cd3cbc17c0ee238a16bd96d7e590d8bd1bc0db",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "concepts": [
+      "shift cả kênh",
+      "dời cả hàng trống",
+      "làm trễ cả kênh",
+      "trễ cả hàng",
+      "channel time shift"
+    ],
+    "prerequisites": [
+      "Channel Settings"
+    ],
+    "related_skills": [
+      "Độ trễ tương đối"
+    ],
+    "objective": "Dịch thời điểm phát của cả một kênh",
+    "beginner": "Giữ người đánh kick làm mốc. Cho người vỗ tay đợi cùng một khoảng ngắn ở mọi lần vào.",
+    "technical": "Shift trong mục Time của kênh trì hoãn kích nốt tối đa một bước móc kép. Khoảng cách nội bộ của các nốt trên kênh không đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn cả hàng clap trễ đều so với kick mà không kéo từng nốt?",
+      "condition": "Cho clap và kick cùng đánh bốn phách ở 80 BPM. So hai lượt với Shift bằng 0 và Shift tăng nhẹ.",
+      "check": "Nghe xem clap có tách khỏi cả bốn kick một khoảng giống nhau không. Đặt Shift về 0 để kiểm tra lại.",
+      "pitfall": "Dời cả hai kênh nên không còn mốc so sánh.",
+      "exception": "Shift không sửa lỗi độ trễ thiết bị lúc thu. Nếu độ lệch tăng dần, kiểm tra tempo trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-gate-time",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "locator": "maximum possible length",
+    "title": "Channel gate",
+    "publisher": "Image-Line",
+    "topics": "time gate giới hạn độ dài nốt gate của kênh chặn nốt quá dài rút nốt dài",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:56.827297+00:00",
+    "checksum": "93ea778b63a25c7fb3861dc0f93131f3445fa15f2b74d8cd6910d81bffef81a7",
+    "section": "Channel gate · Gate",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trên kênh nhạc cụ, mở cài đặt mở rộng, mục Time. Hạ Gate dần và theo dõi thời lượng ở thanh gợi ý.",
+    "revision": "26de2ec7f510a6e1001980a40ad596b613d6ab45d787ea235adde76880f81c8e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "concepts": [
+      "time gate",
+      "giới hạn độ dài nốt",
+      "gate của kênh",
+      "chặn nốt quá dài",
+      "rút nốt dài"
+    ],
+    "prerequisites": [
+      "Channel Settings"
+    ],
+    "related_skills": [
+      "Trường độ"
+    ],
+    "objective": "Đặt độ dài tối đa cho các nốt của kênh",
+    "beginner": "Coi mỗi nốt như thời gian giữ phím. Nốt ngắn được giữ nguyên, nốt dài được buông sớm hơn.",
+    "technical": "Gate trong mục Time áp trần thời lượng sự kiện. Khác với giảm đồng loạt theo tỉ lệ, các nốt ngắn hơn giới hạn không bị rút.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao rút các nốt quá dài mà vẫn giữ nguyên nốt ngắn?",
+      "condition": "Viết xen kẽ nốt ngắn và dài bằng âm có sustain rõ, release ngắn. Đặt Gate giữa hai độ dài.",
+      "check": "Nghe khoảng nghỉ sau các nốt dài. So với nốt ngắn, rồi trả Gate về ban đầu.",
+      "pitfall": "Chỉnh cổng chống ồn trong Mixer thay vì giới hạn thời gian giữ nốt.",
+      "exception": "Âm one-shot bỏ qua tín hiệu ngắt nốt có thể không đáp ứng như nhạc cụ ngân."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-hat-choke",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "locator": "Cut Groups",
+    "title": "Hat choke",
+    "publisher": "Image-Line",
+    "topics": "cut by cut groups hat đóng ngắt hat mở ngắt open hat cắt đuôi hi hat",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:56.827297+00:00",
+    "checksum": "93ea778b63a25c7fb3861dc0f93131f3445fa15f2b74d8cd6910d81bffef81a7",
+    "section": "Hat choke · Cut Groups",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong cài đặt mở rộng của hai kênh, chọn cùng một số còn trống cho Cut của hat đóng và Cut by của hat mở.",
+    "revision": "5eac5426eff71211ebd4587b5dd006be76920d435d01a5adbdc72e762609e74c",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "concepts": [
+      "cut by",
+      "cut groups",
+      "hat đóng ngắt hat mở",
+      "ngắt open hat",
+      "cắt đuôi hi hat"
+    ],
+    "prerequisites": [
+      "Channel Rack"
+    ],
+    "related_skills": [
+      "Tương tác giữa các lớp trống"
+    ],
+    "objective": "Kết thúc tiếng mở bằng cú đóng ở kênh khác",
+    "beginner": "Hãy hình dung hai lá chũm chọe đang rung rồi chân đạp khép chúng lại. Thời điểm khép quyết định độ dài tiếng mở.",
+    "technical": "Số Cut của kênh phát lệnh cần khớp với Cut by của kênh nhận. Đây là quan hệ có hướng giữa hai kênh.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao để hi-hat đóng ngắt đuôi hi-hat mở?",
+      "condition": "Đặt tiếng mở ở phách 1 và tiếng đóng ngay sau đó. Thử trước và sau khi ghép nhóm. Dời tiếng đóng thêm một bước.",
+      "check": "Kiểm tra đuôi tiếng mở có kết thúc theo vị trí mới của cú đóng không. Thử tắt hàng đóng để nghe lại đuôi gốc.",
+      "pitfall": "Đảo Cut và Cut by hoặc chọn nhầm nhóm đang dùng cho nhạc cụ khác.",
+      "exception": "Lệnh ngắt tác động tới nốt. Release dài của nhạc cụ vẫn có thể để lại âm."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-arp-rate",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "locator": "delay between the successive notes",
+    "title": "Channel arpeggio rate",
+    "publisher": "Image-Line",
+    "topics": "arpeggiator time tốc độ rải rải nhanh hơn nhịp rải hợp âm thời gian giữa nốt rải",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:56.827297+00:00",
+    "checksum": "93ea778b63a25c7fb3861dc0f93131f3445fa15f2b74d8cd6910d81bffef81a7",
+    "section": "Channel arpeggio rate · Time",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở cài đặt mở rộng của kênh, phần Arpeggiator. Chọn chiều đi lên, Chord là Auto rồi nhấp phải Time để thử hai mốc trong Set.",
+    "revision": "c3a2e3da2ff41b460e2f265c89ecae988098e75363021bec3756107393c54772",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm",
+    "concepts": [
+      "arpeggiator time",
+      "tốc độ rải",
+      "rải nhanh hơn",
+      "nhịp rải hợp âm",
+      "thời gian giữa nốt rải"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Mật độ giai điệu"
+    ],
+    "objective": "Thay tốc độ chạy nốt trên hợp âm đang giữ",
+    "beginner": "Giữ nguyên ba phím. Bộ rải sẽ lần lượt chơi chúng nhanh hoặc chậm hơn theo khoảng chờ đã chọn.",
+    "technical": "Time quyết định khoảng giữa các lần kích trong bộ rải thời gian thực của kênh. Gate chỉ thay đổi mức ngắt giữa các nốt rải.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn rải hợp âm nhanh gấp đôi mà giữ nguyên BPM thì chỉnh gì?",
+      "condition": "Giữ hợp âm Đô, Mi, Sol qua bốn phách. So khoảng cách một nửa phách với một phần tư phách ở cùng tempo.",
+      "check": "Gõ chân theo phách, đếm số đầu tiếng mỗi phách rồi tắt bộ rải và nghe lại hợp âm gốc.",
+      "pitfall": "Giảm Gate để tăng tốc, trong khi số lần phát mỗi phách không đổi.",
+      "exception": "Đây là bộ rải của kênh. Công cụ Arpeggiate trong Piano roll có cách chỉnh khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-quant-zone",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm",
+    "locator": "Sensitivity",
+    "title": "Quantizer window",
+    "publisher": "Image-Line",
+    "topics": "quantize sensitivity độ nhạy quantize chỉ căn nốt gần lưới phạm vi bắt lưới quantizer sensitivity",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:58.559886+00:00",
+    "checksum": "2f8433fb7145b7273c64d6b152c169c33a2cb402dad6fc36fd626e45774ac025",
+    "section": "Quantizer window · Sensitivity",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở Quantizer của Piano roll trên các nốt đã chọn. Giữ Start time ở mức căn hoàn toàn. Tăng dần Sensitivity từ thấp để xem nốt nào bắt đầu dịch.",
+    "revision": "0103cdea4e0d46510d1fbbe130a47784ff8dc308a7ab3adf718a752cb685399f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm",
+    "concepts": [
+      "quantize sensitivity",
+      "độ nhạy quantize",
+      "chỉ căn nốt gần lưới",
+      "phạm vi bắt lưới",
+      "quantizer sensitivity"
+    ],
+    "prerequisites": [
+      "Quantize cơ bản"
+    ],
+    "related_skills": [
+      "Căn nhịp có chọn lọc"
+    ],
+    "objective": "Chọn phạm vi sai lệch được phép kéo về lưới",
+    "beginner": "Bạn có thể giữ một cú lệch có chủ ý trong khi sửa các cú chỉ lệch một chút.",
+    "technical": "Sensitivity quy định độ gần cần thiết để một điểm của nốt được căn. Start time thay đổi mức dịch sau khi điểm đó đủ điều kiện.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn chỉ căn những nốt gần lưới trong Piano roll thì dùng gì?",
+      "condition": "Dùng hai cú trễ khác nhau trên hai phách. Chọn lưới theo phách và tìm mức chỉ dịch cú gần vạch hơn.",
+      "check": "So đầu từng nốt với phách và nghe lại cả hai cú. Hoàn tác rồi thử giảm Start time thay cho Sensitivity để phân biệt.",
+      "pitfall": "Tăng độ nhạy đến hết rồi mất cú lệch cố ý.",
+      "exception": "Lưới sai độ chia có thể hút nốt về một mốc khác. Kiểm tra mẫu căn trước khi chấp nhận."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-quant-tail",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm",
+    "locator": "Leave duration",
+    "title": "Quantizer note ends",
+    "publisher": "Image-Line",
+    "topics": "leave duration leave end time giữ độ dài khi quantize giữ đuôi nốt khi căn quantize end time",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:55:58.559886+00:00",
+    "checksum": "2f8433fb7145b7273c64d6b152c169c33a2cb402dad6fc36fd626e45774ac025",
+    "section": "Quantizer note ends · Leave duration",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở Quantizer trong Piano roll. Giữ cùng mức căn đầu nốt, so hai chế độ Leave duration và Leave end time trên hai bản sao.",
+    "revision": "82e547add0aa1bce51b3965fec7fcf861ac7b6915d97f04f071fd78e7f405c68",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm",
+    "concepts": [
+      "leave duration",
+      "leave end time",
+      "giữ độ dài khi quantize",
+      "giữ đuôi nốt khi căn",
+      "quantize end time"
+    ],
+    "prerequisites": [
+      "Quantize cơ bản"
+    ],
+    "related_skills": [
+      "Độ dài và điểm kết thúc"
+    ],
+    "objective": "Phân biệt giữ trường độ với giữ mốc buông phím",
+    "beginner": "Dời một đầu của đoạn thẳng mà ghim đầu kia sẽ làm chiều dài thay đổi. Dời cả đoạn sẽ giữ chiều dài.",
+    "technical": "Leave duration giữ thời lượng nên đầu và cuối cùng dịch. Leave end time giữ mốc kết thúc nên dịch đầu nốt có thể đổi thời lượng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Khi quantize muốn giữ độ dài hay giữ chỗ kết thúc thì chọn gì?",
+      "condition": "Dùng một nốt bắt đầu muộn một chút và kết thúc ngay trước tiếng gõ mốc. Căn đầu về phách ở cả hai lượt.",
+      "check": "So khoảng trống giữa lúc buông nốt và tiếng gõ. Nhìn cạnh phải của nốt trong từng lượt để kiểm chứng.",
+      "pitfall": "Nhầm giữ độ dài với giữ nguyên vị trí đuôi khi đầu đã thay đổi.",
+      "exception": "Dùng tiếng có đuôi ngắn và nhận lệnh nhả phím. Với tiếng trống phát hết mẫu, nên kiểm tra thêm bằng mắt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pad-dynamics",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm",
+    "locator": "Velocity Range",
+    "title": "FPC layer accents",
+    "publisher": "Image-Line",
+    "topics": "fpc velocity range chia lớp theo lực mẫu theo lực đánh đổi mẫu theo velocity velocity split fpc",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:00.677535+00:00",
+    "checksum": "a9a526c1a02ef185108e7e28f4e16185e90711180a74f814d08d69ff5643468a",
+    "section": "FPC layer accents · Velocity Range",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Tải hai mẫu khác màu vào hai Layer cùng pad của FPC. Trong Velocity Range đặt hai vùng liền nhau, có thể dùng Spread Even để bắt đầu.",
+    "revision": "226d6f9ce73f5a87d80f9e6a1d0ca268a42667782b5dad2b597e093b21a600ce",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm",
+    "concepts": [
+      "fpc velocity range",
+      "chia lớp theo lực",
+      "mẫu theo lực đánh",
+      "đổi mẫu theo velocity",
+      "velocity split fpc"
+    ],
+    "prerequisites": [
+      "Pad FPC"
+    ],
+    "related_skills": [
+      "Lực và âm sắc"
+    ],
+    "objective": "Đổi màu tiếng trống theo lực đánh",
+    "beginner": "Thay vì chỉ làm một tiếng lớn hơn, hãy để lực tay chọn giữa tiếng gõ nhẹ và tiếng gõ mạnh.",
+    "technical": "Mỗi Layer trong một pad có khoảng velocity hoạt động. Chia khoảng không chồng nhau để mỗi mức chỉ gọi một lớp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao gõ nhẹ và mạnh trên cùng pad FPC ra hai tiếng khác nhau?",
+      "condition": "Viết bốn nốt cùng cao độ, luân phiên lực thấp và cao. Nghe rồi thử bấm thanh xem trước ở hai phía ranh giới.",
+      "check": "Nghe xem âm sắc có đổi ngay khi qua ranh giới không. So lại với cùng một mẫu ở cả hai lớp để phân biệt tiếng to và tiếng khác màu.",
+      "pitfall": "Để cả hai lớp phủ toàn dải rồi tưởng lực đánh đã chọn riêng mỗi lớp.",
+      "exception": "Cường độ đầu ra còn phụ thuộc Scale volume và mức của từng mẫu. Hạ mức nghe trước khi thử."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pad-cycle",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm",
+    "locator": "Cycle (Round robin)",
+    "title": "FPC repeated hits",
+    "publisher": "Image-Line",
+    "topics": "fpc round robin cycle trong fpc luân phiên mẫu trống thay phiên sample round robin trên pad",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:00.677535+00:00",
+    "checksum": "a9a526c1a02ef185108e7e28f4e16185e90711180a74f814d08d69ff5643468a",
+    "section": "FPC repeated hits · Cycle",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong một pad FPC, cho hai Layer phủ cùng vùng lực. Bật Random layers và chọn Cycle (Round robin).",
+    "revision": "412d09ab56712cf7bdeb2105fc436c9b825381b55d17d39539ebc3e1f07c2591",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm",
+    "concepts": [
+      "fpc round robin",
+      "cycle trong fpc",
+      "luân phiên mẫu trống",
+      "thay phiên sample",
+      "round robin trên pad"
+    ],
+    "prerequisites": [
+      "Pad FPC"
+    ],
+    "related_skills": [
+      "Biến thiên âm sắc"
+    ],
+    "objective": "Luân phiên hai mẫu trống ở cùng lực đánh",
+    "beginner": "Thử cho mỗi cú gõ kế tiếp dùng một bản thu hơi khác của cùng mặt trống.",
+    "technical": "Cycle lần lượt gọi các Layer cùng phủ một vùng velocity. Với hai lớp, chu kỳ màu tiếng có thể lặp sau hai cú.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đánh liên tiếp cùng lực trên FPC mà muốn bớt đều như máy thì làm sao?",
+      "condition": "Dùng tám nốt cùng lực và cách đều. Thử một mẫu trước rồi bật luân phiên hai mẫu có đầu tiếng khác nhau, cân mức gần nhau.",
+      "check": "Đếm các cú lẻ và chẵn. Nghe xem màu tiếng có trở lại sau hai cú mà khoảng thời gian không đổi không.",
+      "pitfall": "Chia hai lớp sang hai vùng lực rời nhau nên cùng một lực chỉ gặp một mẫu.",
+      "exception": "Hai lớp quá giống nhau có thể khó phân biệt. Chu kỳ ngắn cũng có thể tạo kiểu lặp mới."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-audio-downbeat",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "locator": "Downbeat Marker",
+    "title": "NewTime first beat",
+    "publisher": "Image-Line",
+    "topics": "downbeat marker newtime phách đầu đặt phách một đánh dấu đầu ô nhịp căn đầu ô nhịp",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:02.829033+00:00",
+    "checksum": "57829c072a8bda49df06f38e2b8639cdb96451ec1cabeeed38d5cab20e75ecc1",
+    "section": "NewTime first beat · Downbeat Marker",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong NewTime, xác định cú rơi vào phách một. Nhấp phải Warp Marker tại đó để đặt Downbeat Marker. Đưa kết quả sang Playlist còn khoảng trống phía trước.",
+    "revision": "c30cfea6384f0239cee0aa1554dd87832df86ccf9ccfe4d0a441eb38c215778f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "concepts": [
+      "downbeat marker",
+      "newtime phách đầu",
+      "đặt phách một",
+      "đánh dấu đầu ô nhịp",
+      "căn đầu ô nhịp"
+    ],
+    "prerequisites": [
+      "Đếm nhịp 4/4"
+    ],
+    "related_skills": [
+      "Nhịp lấy đà"
+    ],
+    "objective": "Căn phách đầu ô nhịp mà vẫn giữ tiếng lấy đà",
+    "beginner": "Tiếng nghe thấy đầu tiên có thể là nhịp dẫn. Đếm tới chỗ cảm thấy chu kỳ bắt đầu lại.",
+    "technical": "Downbeat Marker chỉ vị trí đầu ô nhịp để căn với mốc ô gần nhất khi chuyển âm thanh sang FL Studio.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Loop có nốt lấy đà thì đặt phách một ở đâu trong NewTime?",
+      "condition": "Dùng một đoạn có tiếng dẫn trước kick. Thử đánh dấu tiếng dẫn, sau đó đánh dấu chính kick trên bản sao.",
+      "check": "Bật tiếng đếm và nghe qua hai ô nhịp. Kiểm tra kick trùng phách một, tiếng dẫn vẫn còn ngay trước nó.",
+      "pitfall": "Cắt mất nốt lấy đà để ép đầu tệp trùng vạch ô nhịp.",
+      "exception": "Phách một không nhất thiết là tiếng to nhất. Với đoạn có nhiều đảo phách, kiểm tra cả câu trước khi quyết định."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-audio-warp",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "locator": "Warp Marker - Set",
+    "title": "NewTime local edit",
+    "publisher": "Image-Line",
+    "topics": "warp marker newtime sửa một cú kéo một cú trong bản thu dời một điểm audio sửa riêng một tiếng trống",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:02.829033+00:00",
+    "checksum": "57829c072a8bda49df06f38e2b8639cdb96451ec1cabeeed38d5cab20e75ecc1",
+    "section": "NewTime local edit · Warp Marker",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trên bản sao trong NewTime, dùng Shift và nhấp để thêm Warp Marker nếu thiếu. Giữ hai mốc bao quanh rồi kéo cờ của mốc giữa về vị trí cần nghe.",
+    "revision": "2c5929b0ac7849e7c4db6dadb70765e19d793ac8193a8bf48b97472c10e45db5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "concepts": [
+      "warp marker",
+      "newtime sửa một cú",
+      "kéo một cú trong bản thu",
+      "dời một điểm audio",
+      "sửa riêng một tiếng trống"
+    ],
+    "prerequisites": [
+      "NewTime"
+    ],
+    "related_skills": [
+      "Co giãn cục bộ"
+    ],
+    "objective": "Sửa vị trí một tiếng gõ giữa hai mốc âm thanh",
+    "beginner": "Giữ hai đầu của đoạn rồi dời điểm giữa. Một khoảng sẽ ngắn lại và khoảng còn lại sẽ dài ra.",
+    "technical": "Kéo một Warp Marker trong NewTime làm co giãn âm thanh hai bên. Hai mốc lân cận giúp giới hạn vùng thay đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao kéo một cú gõ trễ trong bản thu về đúng chỗ mà không dời cả đoạn?",
+      "condition": "Chọn ba tiếng gõ tách nhau, tiếng giữa hơi muộn. Dịch riêng tiếng giữa từng ít một và so với bản gốc ở cùng tempo.",
+      "check": "Đếm khoảng cách giữa ba cú. Kiểm tra hai cú ngoài còn đúng vị trí và nghe cả đuôi tiếng quanh chỗ sửa.",
+      "pitfall": "Kéo cả vùng thay vì cờ của một điểm.",
+      "exception": "Co giãn mạnh có thể tạo tiếng méo. Với nhiều nhạc cụ đã trộn, thao tác sẽ tác động mọi âm trong khoảng đó."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-audio-groove",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "locator": "Load groove pattern",
+    "title": "NewTime groove transfer",
+    "publisher": "Image-Line",
+    "topics": "load groove pattern newtime groove groove knob áp nhịp nhún lên audio groove marker",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:02.829033+00:00",
+    "checksum": "57829c072a8bda49df06f38e2b8639cdb96451ec1cabeeed38d5cab20e75ecc1",
+    "section": "NewTime groove transfer · Groove pattern",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Mở bản sao loop trong NewTime, chọn Load groove pattern và một khuôn có độ nhún. Chuyển các mốc cần thử thành Groove Marker rồi thay đổi Groove từng ít một.",
+    "revision": "82da06da8cbb73502795cd0c7ebff3b8ec3bd0f096b33366df345b7ff2ccdedf",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "concepts": [
+      "load groove pattern",
+      "newtime groove",
+      "groove knob",
+      "áp nhịp nhún lên audio",
+      "groove marker"
+    ],
+    "prerequisites": [
+      "NewTime"
+    ],
+    "related_skills": [
+      "Khuôn nhịp"
+    ],
+    "objective": "Thử khuôn nhịp trên các điểm đã chọn của vòng âm thanh",
+    "beginner": "Coi khuôn nhịp như các vị trí đích. Mỗi cú gõ được chọn có thể tiến về một mốc riêng.",
+    "technical": "Các Groove Marker chịu tác động của Groove Knob theo khuôn đã tải. Tùy khoảng cách tới mốc đích, các điểm có thể đi ngược chiều nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn áp độ nhún của một mẫu nhịp lên loop audio trong NewTime?",
+      "condition": "Chọn các cú nằm giữa phách trong một ô nhịp. Giữ các phách chính làm mốc và so hai mức Groove.",
+      "check": "Nghe khoảng cách giữa từng cặp tiếng gõ. Kiểm tra trên màn hình xem chỉ những mốc mong muốn được điều khiển và nghe lại chỗ nối vòng.",
+      "pitfall": "Chỉ nạp khuôn rồi xoay núm khi chưa có đúng loại marker.",
+      "exception": "Khuôn có cùng vị trí với bản gốc có thể tạo rất ít thay đổi. Không suy ra nhịp hay hơn từ độ dịch."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-audio-shift",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "locator": "Shift (Markers & Knob)",
+    "title": "NewTime grouped shift",
+    "publisher": "Image-Line",
+    "topics": "shift marker newtime shift dời nhóm mốc đẩy nhiều cú cùng lúc dịch nhóm marker",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:56:02.829033+00:00",
+    "checksum": "57829c072a8bda49df06f38e2b8639cdb96451ec1cabeeed38d5cab20e75ecc1",
+    "section": "NewTime grouped shift · Shift Markers",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong NewTime, giữ Alt và nhấp lên từng marker muốn đổi thành Shift Marker. Dùng núm Shift để dịch cả nhóm, giữ mốc khác ở nguyên vị trí.",
+    "revision": "db67655321d913b7e4a93f4dbee57a30f8291765c7199835595909abe7a7cd0e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm",
+    "concepts": [
+      "shift marker",
+      "newtime shift",
+      "dời nhóm mốc",
+      "đẩy nhiều cú cùng lúc",
+      "dịch nhóm marker"
+    ],
+    "prerequisites": [
+      "NewTime"
+    ],
+    "related_skills": [
+      "Độ trễ theo nhóm"
+    ],
+    "objective": "Điều khiển một nhóm cú gõ bằng cùng một núm",
+    "beginner": "Thử cho hai cú vỗ tay cùng vào trễ một chút so với các tiếng còn lại.",
+    "technical": "Các Shift Marker cùng chịu điều khiển của Shift Knob. Âm thanh quanh các điểm dịch chuyển cũng bị co giãn theo.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn dời cùng lúc vài tiếng trong loop thu âm bằng NewTime?",
+      "condition": "Trên bản sao bốn phách, chọn các cú ở phách 2 và 4. Để lại mốc ở hai bên. So vị trí gốc với một lần dịch nhẹ.",
+      "check": "Nghe cả hai cú so với tiếng đếm. Kiểm tra cú ở phách 1 và 3 có còn trùng mốc trước khi sửa không.",
+      "pitfall": "Chọn cả những cú cần giữ làm mốc nên khó nghe sự thay đổi tương đối.",
+      "exception": "Đây là xử lý mốc trên audio. Không thể tách riêng tiếng vỗ tay nếu nhiều âm phát cùng lúc trong một tệp."
+    },
+    "evidence": "technical"
   }
 ]

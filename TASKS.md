@@ -811,3 +811,8 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.
 
 Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa1de (mixing). Bản thử cách ly dùng cổng 8817. Còn 59 bài theo phân bổ, hai chỉ số truy xuất dưới ngưỡng và thẩm định độc lập.
+
+### 2026-12-22 · Nhịp và độ nhún trong FL Studio
+
+- pocketSource16 bị chặn kết nối. pocketIL16 xác minh đủ 16/16 vị trí trên năm trang Image-Line. Thêm bài tự biên soạn vào coach/coach_notes.json, references.tsv, study_groups.json, không lưu văn bản gốc. 467 bản ghi, 465 bài gồm 8 bổ trợ. Nhóm nhịp 60/60 và tổng theo phân bổ 457/500.
+- pocketRed 14/17 ca chưa đạt. Sửa phân loại thao tác Quantizer và Pattern trong intent.py, thêm từ và mối liên hệ trong music_terms.py, task_concepts.py, knowledge.py. tests/test_fl_rhythm35.py kiểm tra cả cách hỏi không nêu tên công cụ và thu hồi nguồn. pocketLang đạt 168/168. Thử hỏi “Quantize chỉ những nốt gần lưới”, đối chiếu với Sensitivity và thử trên bản sao. Chưa kiểm tra trong bản cài FL Studio.
