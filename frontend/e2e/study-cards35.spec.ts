@@ -105,10 +105,17 @@ test(
     const shelf = page.getByRole("dialog", { name: "Tìm bài học" });
     const search = shelf.getByRole("searchbox");
     const titles = shelf.locator(".shelfItems strong");
+    await search.fill("3+3+2");
+    await expect(titles).toHaveText([
+      "Gõ nhóm 3+3+2 trong một ô nhịp Jersey club",
+      "Viết bass reggaeton từ ba nốt hợp âm với nhóm 3+3+2",
+      "Nghe nhóm 3+3+2 khác với chia ba đều",
+    ]);
+    await search.fill("3+2+3");
+    await expect(titles).toHaveCount(0);
     for (const [query, title] of [
       ["vocal punch in", "Giữ cảm giác liền mạch khi thu lại một câu"],
       ["mix tai nghe cho ca si", "Điều chỉnh tương quan giọng và nhạc khi hát"],
-      ["3+3+2", "Nghe nhóm 3+3+2 khác với chia ba đều"],
       ["lien ba gia", "Nghe nhóm 3+3+2 khác với chia ba đều"],
       ["doi am 2:1", "Đặt nốt lướt vào nửa sau của ô"],
     ]) {

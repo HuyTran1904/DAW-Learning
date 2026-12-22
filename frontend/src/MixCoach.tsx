@@ -188,8 +188,14 @@ export function MixCoach({
       )
     )
       return false;
+    // "Lời" (lyrics) and "lỗi" (mistake) collapse to the same spelling.
+    // Ignore lyric phrases only for recall, keeping the original prompt intact.
+    const recallTerms = q.replace(
+      /\b(?:(?:viet|dat|sua|phan|cau|chen) loi|loi (?:bai hat|hat|nhac|verse|bridge|hook|chorus|rap))\b/g,
+      " ",
+    );
     const repeated =
-      /\b(loi|sai|mac|yeu)\b/.test(q) &&
+      /\b(loi|sai|mac|yeu)\b/.test(recallTerms) &&
       /\b(nhieu nhat|thuong|lap lai|hay|nhieu lan)\b/.test(q);
     const next =
       /\b(ngay mai|tiep theo|hom sau)\b/.test(q) &&

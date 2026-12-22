@@ -6,6 +6,10 @@ from scipy.signal import butter, iirpeak, sosfilt, lfilter
 Audio = NDArray[np.float64]
 STEREO = {"fl-swap", "fl-pan", "fl-ping", "fl-room-width"}
 CUES = {
+    "fl-style-future-air": ("Khoảng lặng", "Lớp xào xạc",
+        "Giữa mỗi cặp nốt ở B có một lớp nhiễu nhẹ mô phỏng tiếng giấy. Đếm số khoảng được lấp rồi nghe lại khi ẩn đáp án."),
+    "fl-style-dnb": ("Giữ độ sáng", "Khép rồi mở",
+        "Giai điệu chỉ có một nốt trầm. Nghe phần sáng dịu đi giữa B rồi trở lại. Thử ngân xem cao độ nền có đổi không."),
     "fl-polarity": ("Cộng cùng dấu", "Đảo dấu một lớp",
         "Hai lớp trầm giống nhau. B đảo dấu một lớp nên phần trầm triệt tiêu, tiếng gõ cao làm mốc vẫn còn."),
     "fl-swap": ("Thấp bên trái", "Thấp bên phải",
@@ -146,6 +150,21 @@ def pair(sid: str, rate: int) -> tuple[Audio, Audio]:
     envelope = np.exp(-10*pulse)
     tick = .34*_tone(t, 1320)*envelope
     bottom = .48*_tone(t, 110)
+    if sid == "fl-style-future-air":
+        note = _tone(t, 392) * np.maximum(0., np.sin(2*np.pi*pulse/.75))**2
+        paper = np.random.default_rng(35).normal(size=len(t))
+        gap = np.minimum(0., np.sin(2*np.pi*pulse/.75))**2
+        return note, note + .065*gap*paper
+    if sid == "fl-style-dnb":
+        # Sweep the low-pass magnitude over partials of one sustained bass note.
+        def filtered(cutoff: float | Audio) -> Audio:
+            result = bottom.copy()
+            for n in range(2, 15):
+                hz = 110*n
+                gain = 1/np.sqrt(1+(hz/cutoff)**4)
+                result += (.55/n)*_tone(t, hz)*gain
+            return result
+        return filtered(1800.), filtered(170 + 1630*np.cos(np.pi*t/3)**2)
     if sid == "fl-polarity":
         return tick + 2*bottom, tick
     if sid == "fl-duck":

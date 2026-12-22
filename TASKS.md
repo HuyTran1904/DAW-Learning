@@ -835,3 +835,9 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] Thêm 17 mục sáng tác và 11 cặp A/B tự tổng hợp, kiểm chứng vị trí nguồn Splice tại spArt500. Giữ giới hạn quyền nhúng và huấn luyện. Đủ 45 mục sáng tác.
 - [x] writeLast500 có 211 đạt và 1 lỗi truy vấn lament. Thu hẹp từ khóa đổi đuôi câu, chạy lại cả nhóm viết nhạc và truy vấn người mới tại writeGuard501 đạt 32/32. writePc500 build và Edge đạt 8/8, đã xem write-steps.png.
 - [ ] Thêm 15 bài thể loại, chạy lại toàn bộ cổng chất lượng.
+
+## 3.5 · Đủ số lượng 11 nhóm và kiểm tra trên Edge
+- [x] Thêm 15 mục thể loại cho FL Studio và 15 cặp nghe. 510 bản ghi qua validate, 508 chương với 500 bài theo hạn mức và tám bổ trợ. styleNav500 và styleHttp500 đã kiểm tra 508 thẻ và 440 câu của 220 thẻ FL.
+- [x] Khắc phục nhầm từ êm với em trong truy vấn trap. wordsRed500 tái hiện lỗi lời bài hát bị coi là lỗi lặp lại. wordsGreen500 đạt 10/10 sau sửa. Kiểm tra ba kết quả đúng của 3+3+2 và sai thứ tự. Đã xem ảnh Jersey club. stylePlayback500 nghe được 26 cặp mới, 52 WAV.
+- [x] styleFull500part0/1/3 qua 394, 563, 682. Phần 2 có 454 qua, một phép đo bỏ sót họa âm bậc hai. Đo tỉ số 0,16 theo tín hiệu tổng hợp, chạy lại nguyên phần tại styleRepeat500part2 qua 455/455. Tổng 2.094. Lint và 30 unit frontend qua.
+- [ ] styleEval500 FAIL P3 độc lập. Kiểm tra câu có trường thể loại riêng, chưa nhắc lại thể loại trong câu hỏi.

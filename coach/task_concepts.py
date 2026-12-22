@@ -201,6 +201,21 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Melody first · Humming": [("giai điệu|melody|nhạc","không có đàn|không cần đàn|ngân trước|ngân nga|không cầm đàn")],
     "Timbre first · One shot": [("tiếng gõ|one shot|âm sắc","ý nhạc|làm ý|sáng tác|viết nhạc|bắt đầu")],
     "Timed writing · Sketch": [("viết nhạc|viết bài|phác bài|sáng tác","mười phút|10 phút|giới hạn thời gian|hẹn giờ")],
+    "R&B pentatonic · Vocal phrasing": [("r b|rnb|rhythm and blues","ngũ cung|pentatonic|năm nốt|5 nốt")],
+    "Atlanta trap · Hat subdivision": [("trap|atlanta","hat|hihat|hi hat","bộ ba|chia ba|triplet|atlanta")],
+    "Trap keys · Inversion": [("trap","hợp âm|chord|bè trên","đảo|xa|gần|chuyển êm|mượt|bước nhảy"), ("trap","đảo thế|thể đảo")],
+    "Pop topline · Voice memo": [("pop","topline|giai điệu hát|câu hát")],
+    "K-pop lead · Stutter": [("kpop|k pop","lead|stutter|lặp giật")],
+    "Future beats · Found texture": [("future beats|future beat","texture|lớp nền|âm nền")],
+    "Jersey club · Tresillo": [("jersey","trống|nhịp|kick|tresillo|3 3 2")],
+    "Lo-fi hip hop · Loose hats": [("lofi|lo fi","hat|hihat|lơi|lệch|nhịp trống")],
+    "Jungle break · Displaced snare": [("jungle","kick|snare|trống|break")],
+    "Drill pulse · Half time": [("drill","snare|clap|trống|half time")],
+    "Drum and bass · Filter motion": [("dnb|drum and bass|drum n bass","bass|cutoff|lọc")],
+    "Reggaeton · Cumbia bass": [("reggaeton|cumbia","bass|bassline")],
+    "Tech house · Passing tone": [("tech house|techhouse","bass|bassline")],
+    "Techno pluck · Sixteenths": [("techno","bass|bassline|pluck")],
+    "Dubstep edit · Bass phrases": [("dubstep","bass|bassline")],
     "Mixer Polarity · Invert phase":[(_FL,"đảo pha|lật pha|đảo cực tính|đảo cực")],
     "Mixer Stereo Routing · Swap channels":[(_FL,"đổi bên|đảo bên|đổi kênh|đảo kênh|hoán đổi","trái|phải|stereo")],
     "Fruity Limiter Sidechain · Sidechain to this track":[("fruity limiter|fl studio|fl","sidechain|side chain|ducking"), (_FL,"kick|trống cái","bass|808","né|nhường|tụt xuống|hạ xuống|nhỏ đi|nhỏ xuống|lùi xuống")],
@@ -297,7 +312,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Say Yes":[("backing|backing vocals|bè nền","lead|giọng chính|lời chính"),("bè phụ|bè nền|giọng đệm|hát bè|bè đệm|hòa giọng","lead|giọng|vocal|lời|chính|hát|giọng hát")],
     "What advice would you give to people mixing R&B":[(_VOCAL,"vang|reverb|đuôi vang|hậu âm",_RNB)],
     "four possible voicings":[(_RNB,_VOICING,"hợp âm|chord|piano|đàn phím|hòa âm")],
-    "How to write a bassline for trap":[("trap","bass|808|sub|bassline","đường|tạo|viết|nốt|tiết tấu|theo|giai điệu|chạy")],
+    "How to write a bassline for trap":[("trap","bass|808|sub|bassline","đường|tạo|viết|nốt|cao độ|tiết tấu|theo|giai điệu|chạy")],
     "Mixing Your Trap Beat":[("trap","kick|trống cái","808|bass|sub","đập|rõ|nổi|tách|che|chìm"),("trap","sub|kick|808|bass","cân|mức|âm lượng|mix|trộn|chỉnh gain|to nhỏ")],
     "Time markers":[(_FL,"mốc|marker|làm dấu|đánh dấu|đặt tên|gắn tên|chia phần","đoạn|thời gian|intro|verse|điệp khúc|chorus|playlist")],
     "ADSR & Filtering":[("sampler","release|bao âm lượng|tắt đi|nhả nốt|nhả phím|nhấc phím|buông phím|dứt|khi ngắt|độ ngân"),("sampler|sample|mẫu trống","đuôi|độ dài|kết thúc|ngắn|cắt|rút ngắn|tắt dần","kick|trống|bao âm|adsr|envelope|ngân")],
@@ -394,6 +409,8 @@ def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
         found.pop("Modulations with Diatonic Pivot Chords", None)
     if "Writing Secondary Dominants" in found:
         found.pop("Diatonic Chords in Minor", None)
+    if "R&B pentatonic · Vocal phrasing" in found:
+        found.pop("Major pentatonic · Five tones", None)
     # Distributing chord tones between voices is more specific than spelling them.
     if "Jazz Chord Voicings" in found:
         found.pop("How to Write Jazz Chords", None)

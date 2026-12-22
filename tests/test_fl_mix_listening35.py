@@ -85,3 +85,17 @@ def test_eq_solo_slope_and_bandwidth() -> None:
     for hz in (392, 494):
         assert magnitude(b, hz) < .6*magnitude(a, hz)
     np.testing.assert_allclose(magnitude(a, 440), magnitude(b, 440), rtol=.05)
+
+
+def test_bass_motion_and_gap_texture() -> None:
+    a, b = render("fl-style-dnb")
+    mid = slice(RATE*5//4, RATE*7//4)
+    assert abs(magnitude(b[mid], 110)/magnitude(a[mid], 110)-1) < .01
+    assert magnitude(b[mid], 1100) < .08*magnitude(a[mid], 1100)
+    assert magnitude(b[:RATE//2], 1100) > .85*magnitude(a[:RATE//2], 1100)
+    a, b = render("fl-style-future-air")
+    for i, (x, y) in enumerate(zip(np.split(a, 8), np.split(b, 8), strict=True)):
+        if i % 2:
+            assert np.std(x) < .001 and np.std(y) > .01
+        else:
+            np.testing.assert_array_equal(x, y)

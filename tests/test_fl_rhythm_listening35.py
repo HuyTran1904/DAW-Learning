@@ -103,3 +103,14 @@ def test_api_timing_maps_cover_real_audio_and_do_not_claim_measurements(tmp_path
                 mask[start:stop] = True
                 assert np.std(wav[start:stop]) > .005
             assert not wav[~mask].any()
+
+
+def test_jersey_spacing_and_last_beat_triplets_in_the_waveform() -> None:
+    a, b = render("fl-style-jersey")
+    for signal, expected in ((a, [0, 4, 6]), (b, [0, 3, 6])):
+        assert [i for i in range(8)
+                if tone(signal, i*375, i*375+120, 260) > .04] == expected
+    a, b = render("fl-style-atl-trio")
+    np.testing.assert_array_equal(a[:ms(2250)], b[:ms(2250)])
+    assert not a[ms(2500):ms(2560)].any() and b[ms(2500):ms(2560)].any()
+    assert not b[ms(2625):ms(2685)].any() and a[ms(2625):ms(2685)].any()

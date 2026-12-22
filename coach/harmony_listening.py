@@ -42,6 +42,8 @@ VOICES: dict[str, tuple[int, ...]] = {
     "G4": (67,), "G♯4": (68,), "A4": (69,), "B♭4": (70,), "B4": (71,),
     "C5:c": (48, 72), "D5:e": (52, 74), "E5:g": (55, 76), "G5:e": (52, 79),
     "C5": (72,), "D5": (74,), "E5": (76,), "G5": (79,),
+    "Am:keys": (57, 60, 64), "F:keys": (53, 57, 60), "F/A:keys": (57, 60, 65),
+    "B1": (35,), "E2": (40,),
     "C2": (36,), "G2": (43,), "B♭2": (46,),
     "D+E": (62, 64), "A+B": (69, 71), "E+F": (64, 65),
     "Q4": (48, 53, 58), "Q5": (48, 55, 62), "C+D": (48, 52, 55, 62, 66, 69), "C:a": (48, 52, 55),
@@ -55,6 +57,29 @@ VOICES: dict[str, tuple[int, ...]] = {
 }
 
 STUDIES = {
+    "fl-style-rnb-five": Study(
+        Score("Rê ở ô ba", "C4 · D4 · E4 G4 A4 ·", (48, 52, 55)),
+        Score("Rê ở ô bốn", "C4 · · D4 E4 G4 A4 ·", (48, 52, 55)),
+        "Hát mỗi tiếng trên một nốt. Chỉ tiếng thứ hai vào muộn hơn. Gõ đều bốn phách trong tám ô để nghe vị trí của nó."),
+    "fl-style-trap-keys": Study(
+        Score("F thế gốc", "Am:keys F:keys Am:keys F:keys"),
+        Score("F đảo một", "Am:keys F/A:keys Am:keys F/A:keys"),
+        "Lắng nghe nốt cao nhất. A đi từ Mi xuống Đô. B giữ La và Đô ở hai bè dưới, Mi lên Fa ở bè trên."),
+    "fl-style-pop-top": Study(
+        Score("Đỉnh sớm", "E4 A4 G4 C4", (48, 55)), Score("Đỉnh muộn", "E4 G4 A4 C4", (48, 55)),
+        "Thử ngân theo tiếng đàn trên nền Đô và Sol. Nốt La đến ở ô nào? Tắt đàn rồi thử hát lại câu bạn nhớ."),
+    "fl-style-kpop-cut": Study(
+        Score("Liền tiếng", "C4 E4 G4 – E4 – C4 –"), Score("Lặp tiếng", "C4 E4 G4 – E4 E4 C4 –"),
+        "So tiếng Mi đi vào lần cuối trước Đô. B kích lại Mi ở ô sáu, cả hai về Đô ở ô bảy."),
+    "fl-style-dem": Study(
+        Score("Chỉ nốt gốc", "C2 – – C2 – – C2 –"), Score("Đi theo hợp âm", "C2 – – E2 – – G2 –"),
+        "Gõ khi nghe đầu nốt. Hai lượt đều chia 3, 3, 2. B lên Mi rồi Sol trong khi A nhắc lại Đô."),
+    "fl-style-techhouse": Study(
+        Score("Nghỉ cuối", "C2 · · G2 · C2 · ·"), Score("Si dẫn về", "C2 · · G2 · C2 · B1"),
+        "Bật lặp để nghe nốt Si ở cuối B đi lên nửa cung về Đô. So với khoảng nghỉ ở cuối A."),
+    "fl-style-dub": Study(
+        Score("Thấp trước", "C2 – C2 · G2 G2 B♭2 ·"), Score("Cao trước", "G2 G2 B♭2 · C2 – C2 ·"),
+        "Đây là khung nốt để nghe cách cắt câu. B đổi hai nửa bốn ô của A. Hãy gõ theo nhóm ba tiếng ở cả hai lượt."),
     "fl-write-seed-turn": Study(
         Score("Lặp đuôi Đô", "C4 E4 D4 C4 C4 E4 D4 C4", (48, 55)),
         Score("Kết bằng Sol", "C4 E4 D4 C4 C4 E4 D4 G4", (48, 55)),

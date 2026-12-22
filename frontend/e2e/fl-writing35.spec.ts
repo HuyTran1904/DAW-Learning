@@ -33,3 +33,23 @@ test("PC FL songwriting plays both rhythms and hides note positions in blind mod
     await expect.poll(async () => Number(await cursor.inputValue())).toBeGreaterThan(.1);
     expect(errors).toEqual([]);
   });
+
+test("PC writing lyrics is distinct from recalling repeated mistakes", { tag: "@pc" },
+  async ({ page, server }) => {
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    for (const text of [
+      "Viết lời bridge sao cho không lặp lại verse",
+      "Viet loi bridge sao cho khong lap lai verse",
+    ]) {
+      await coach.getByRole("button", { name: "Cuộc trò chuyện mới" }).click();
+      await input.fill(text);
+      await input.press("Enter");
+      await expect(coach.locator("article a[href*='splice.com/blog/']")).toHaveCount(1);
+    }
+    await coach.getByRole("button", { name: "Cuộc trò chuyện mới" }).click();
+    await input.fill("Em thường mắc lỗi nào nhất?");
+    await input.press("Enter");
+    await expect(coach).toContainText("Chưa đủ lần tự đánh giá");
+  });

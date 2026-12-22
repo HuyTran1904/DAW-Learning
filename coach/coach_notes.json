@@ -23181,5 +23181,905 @@
       "exception": "Mười phút chỉ là mốc thử. Nếu thấy vội, tăng thời gian nhưng vẫn tách viết khỏi sửa."
     },
     "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-rnb-five",
+    "url": "https://splice.com/blog/pentatonic-scale-music-theory/",
+    "locator": "the vocal melodies in the track",
+    "title": "R&B pentatonic",
+    "publisher": "Splice",
+    "topics": "ngũ cung rnb rnb pentatonic r&b năm nốt giai điệu rnb",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2023-04-13",
+    "retrieved_at": "2026-12-22T10:32:25.528997+00:00",
+    "checksum": "2239a42e5986a5b3ee05bcb3df0312c48b431ef88441c9967d74348c5b83b52b",
+    "section": "R&B pentatonic · Vocal phrasing",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "R&B"
+    ],
+    "note": "Trong Piano roll của FL Studio, đặt năm nốt ngắn ở ô 1, 3, 5, 6, 7 trên lưới tám phần. Chép Pattern, dời nốt thứ hai sang ô 4.",
+    "revision": "306b9cb1ff1d67ddce42d20e38bd1768fa102df69136e48d244b04447cabf3eb",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/pentatonic-scale-music-theory/",
+    "concepts": [
+      "ngũ cung rnb",
+      "rnb pentatonic",
+      "r&b năm nốt",
+      "giai điệu rnb"
+    ],
+    "prerequisites": [
+      "Gam trưởng"
+    ],
+    "related_skills": [
+      "Đặt lời"
+    ],
+    "objective": "Đổi chỗ vào lời R&B trên cùng năm nốt ngũ cung",
+    "beginner": "Thử ngân Đô, Rê, Mi, Sol, La. Giữ thứ tự nốt, vào muộn một tiếng rồi lắng nghe xem chữ nào tự nhiên nổi lên.",
+    "technical": "Năm nốt này thuộc ngũ cung Đô trưởng. Đổi vị trí bắt đầu một âm tiết có thể thay cách nhấn mà vẫn giữ nguyên đường cao độ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hát R&B chỉ với năm nốt mà không bị đều đều thế nào?",
+      "condition": "Hát cùng năm tiếng trên nền Đô trưởng, giữ tốc độ và độ mạnh. Chỉ đổi thời điểm tiếng thứ hai.",
+      "check": "Gõ đều bốn phách. Thử chỉ ra bản nào để một khoảng trống dài hơn sau tiếng đầu và hát lại không đàn.",
+      "pitfall": "Ngân tiếng đầu lấp hết khoảng trống sẽ làm khó nghe cú vào trễ.",
+      "exception": "Đây là cách giới hạn vật liệu khi tập. R&B vẫn có thể dùng nhiều nốt và luyến ngoài bộ năm này."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-atl-trio",
+    "url": "https://splice.com/blog/the-sound-atl-trap/",
+    "locator": "Triplet hats and flows",
+    "title": "Atlanta trap",
+    "publisher": "Splice",
+    "topics": "hat trap atlanta hi hat bộ ba trap trap triplet hat chia ba",
+    "author": "Max Rewak",
+    "version": null,
+    "published": "2018-03-26",
+    "retrieved_at": "2026-12-22T10:31:06.286008+00:00",
+    "checksum": "a3efa0b48d249eb88ae8250edf6f4c369abf6197fd2952521f5c5c315e3a91b9",
+    "section": "Atlanta trap · Hat subdivision",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Trap"
+    ],
+    "note": "Trong Piano roll của FL Studio, thử Snap 1/3 beat cho ba hat rồi so với 1/4 beat cho bốn hat. Giữ clap ở phách ba.",
+    "revision": "524ba126a8e4842a15c766a9e24541de797cf313d6dcf5595ddba740d4bf5e03",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/the-sound-atl-trap/",
+    "concepts": [
+      "hat trap atlanta",
+      "hi hat bộ ba trap",
+      "trap triplet",
+      "hat chia ba"
+    ],
+    "prerequisites": [
+      "Phách"
+    ],
+    "related_skills": [
+      "Chia nhỏ nhịp"
+    ],
+    "objective": "So hat chia ba với chia bốn trong trap Atlanta",
+    "beginner": "Đếm một hai ba đều nhau trong thời gian một cái gật đầu. Lần sau giữ cái gật dài như cũ và đếm đến bốn.",
+    "technical": "Ba cú cách đều trong một phách tạo bộ ba móc đơn. Bốn cú cách đều trong cùng thời gian là bốn nốt móc kép.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Hi hat trap Atlanta chia ba trong một phách nghe ra sao?",
+      "condition": "Lặp một ô nhịp 4/4, đổi cách chia ở phách cuối. Để mọi hat cùng âm lượng và đủ ngắn để tách nhau.",
+      "check": "Gõ theo clap rồi đếm các cú hat từ phách bốn tới ngay trước phách một. Thử gõ lại không nhìn lưới.",
+      "pitfall": "Chèn ba nốt móc kép rồi bỏ trống nốt cuối vẫn giữ lưới chia bốn.",
+      "exception": "Dùng bộ ba ở chỗ chuyển câu là một lựa chọn. Không cần rải suốt cả đoạn trap."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-trap-keys",
+    "url": "https://splice.com/blog/how-to-make-trap-beat-fl-studio/",
+    "locator": "Inverting your chords",
+    "title": "Trap keys",
+    "publisher": "Splice",
+    "topics": "đảo hợp âm trap đảo thế trap hợp âm trap trap chord inversion",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-08-12",
+    "retrieved_at": "2026-12-22T10:31:08.747585+00:00",
+    "checksum": "cd24639b5347210f382205afd727e40a1d115edf92270ec206a05f26ee93f943",
+    "section": "Trap keys · Inversion",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Melodic Trap"
+    ],
+    "note": "Trong Piano roll của FL Studio, chép vòng Am và F. Ở bản sao, chuyển nốt Fa thấp của F lên một quãng tám, cao hơn Mi của Am nửa cung.",
+    "revision": "b0f3c6ece8f2781c644741e2a707bef57b905d9e8d6b7bf79c94bfd81a23bb2b",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-trap-beat-fl-studio/",
+    "concepts": [
+      "đảo hợp âm trap",
+      "đảo thế trap",
+      "hợp âm trap",
+      "trap chord inversion"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Thu hẹp bước nhảy của bè trên trong vòng trap bằng thể đảo",
+    "beginner": "Tưởng tượng ba ngón tay đang giữ ba nốt. Khi đổi hợp âm, thử giữ ngón trùng nốt và chỉ dịch hai ngón còn lại.",
+    "technical": "Từ La thứ gồm La, Đô, Mi sang Fa trưởng gồm Fa, La, Đô, có thể xếp Fa trưởng thành La, Đô, Fa. Hai nốt giữ nguyên, Mi lên Fa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vòng hợp âm trap nhảy xa quá, làm sao chuyển êm hơn?",
+      "condition": "So hai vòng bằng cùng một tiếng keys và trường độ. Tắt bass riêng trong lần nghe đầu để nhận ra nốt thấp của hợp âm.",
+      "check": "Ngân bè cao qua chỗ đổi. Đối chiếu chuyển động Mi xuống Đô với Mi lên Fa rồi bật lại bass.",
+      "pitfall": "Đưa cả ba nốt lên một quãng tám vẫn giữ nguyên thứ tự bè.",
+      "exception": "Nếu muốn tạo cú rơi ở đoạn vào trống, chính bước nhảy rộng có thể hữu ích."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-pop-top",
+    "url": "https://splice.com/blog/how-to-make-pop-music/",
+    "locator": "Perfect your topline",
+    "title": "Pop topline",
+    "publisher": "Splice",
+    "topics": "topline pop giai điệu hát pop pop topline viết topline",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2025-01-07",
+    "retrieved_at": "2026-12-22T10:31:10.777622+00:00",
+    "checksum": "14eae6865c7ab292a0877dd611d9b0b9f39e43e604553b1ed7a5a3f69a6bfb32",
+    "section": "Pop topline · Voice memo",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Pop"
+    ],
+    "note": "Trong FL Studio, lặp hai ô hợp âm trên Playlist. Ghi cục bộ hai lượt ngân riêng hoặc vẽ lại bằng Piano roll, mỗi lần chỉ bật một lượt.",
+    "revision": "253b38260ee203d6cd0f3359bcd6f890ec6364bd49cc3a6b8e24b30b9ba5487f",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-pop-music/",
+    "concepts": [
+      "topline pop",
+      "giai điệu hát pop",
+      "pop topline",
+      "viết topline"
+    ],
+    "prerequisites": [
+      "Vòng hợp âm"
+    ],
+    "related_skills": [
+      "Ghi giai điệu"
+    ],
+    "objective": "Chọn một câu hát pop từ hai topline tự ngân trên cùng vòng",
+    "beginner": "Topline là đường hát nổi trên phần đệm. Thử ngân bằng một âm quen miệng trước khi nghĩ tới lời hoàn chỉnh.",
+    "technical": "Khi vòng hợp âm và tốc độ cố định, hai cách đặt đỉnh câu khác nhau cho thấy nốt nổi bật gặp hợp âm nào.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Viết topline pop trên vòng hợp âm có sẵn từ đâu?",
+      "condition": "Dùng cùng âm tiết và tầm giọng. Lượt một lên nốt cao nhất sớm, lượt hai dành nốt đó cho cuối câu.",
+      "check": "Tắt nhạc một lúc rồi thử hát lại. Đánh dấu nốt cao nhất của từng câu và nghe cùng hợp âm ngay bên dưới.",
+      "pitfall": "Phát chồng hai bản khiến khó biết đâu là câu mình vừa nhớ.",
+      "exception": "Khi ý chính nằm ở nhịp đọc, có thể chọn theo cách nhả chữ thay vì độ cao."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-kpop-cut",
+    "url": "https://splice.com/blog/rob-grimaldi-k-pop-production-tips/",
+    "locator": "Chop, stutter, and transpose",
+    "title": "K-pop lead",
+    "publisher": "Splice",
+    "topics": "kpop stutter k pop cắt lead kpop lặp tiếng lead kpop",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2025-07-23",
+    "retrieved_at": "2026-12-22T10:31:12.965722+00:00",
+    "checksum": "e46c42fd21c6c3e97d5796ca2dcf19d8a4357d139cb1fcad67188502bf900af4",
+    "section": "K-pop lead · Stutter",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "K-Pop"
+    ],
+    "note": "Trong Piano roll của FL Studio, sao chép câu lead tự viết, chia nốt áp chót thành hai phần bằng nhau và phát lại cả hai. Giữ nguyên nốt chốt.",
+    "revision": "21c0193aa8652040f5dbbff920e35597d8c7b68248c0c1f1e267e40ecd932d63",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/rob-grimaldi-k-pop-production-tips/",
+    "concepts": [
+      "kpop stutter",
+      "k pop cắt lead",
+      "kpop lặp tiếng",
+      "lead kpop"
+    ],
+    "prerequisites": [
+      "Mô típ"
+    ],
+    "related_skills": [
+      "Biến thể"
+    ],
+    "objective": "Cắt một nốt lead K-pop để tạo stutter trước cuối câu",
+    "beginner": "Hãy coi một tiếng dài như một mảnh có thể cắt đôi. Lặp lại đầu tiếng thật nhanh rồi để câu nhạc tiếp tục.",
+    "technical": "Hai lần kích âm ngắn tạo thêm một điểm nhấn. Nâng riêng lần thứ hai lên quãng tám là biến thể khác, nên thử riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm tiếng lead K-pop lặp giật mà vẫn nhận ra câu gốc thế nào?",
+      "condition": "Tắt delay và chọn tiếng có đầu nốt rõ. So câu gốc với câu cắt, rồi mới thử chuyển quãng tám.",
+      "check": "Gõ vào lúc nốt cuối xuất hiện. Nếu mốc không đổi, đếm số lần nghe đầu tiếng ngay trước đó.",
+      "pitfall": "Đặt phần lặp sau cả nốt dài sẽ đẩy nốt kết sang phách khác.",
+      "exception": "Nếu giọng hát đang có nhiều phụ âm nhanh, có thể giữ lead liền tiếng để dành chỗ cho lời."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-future-air",
+    "url": "https://splice.com/blog/producing-future-beats-production-composition/",
+    "locator": "Adding Texture",
+    "title": "Future beats",
+    "publisher": "Splice",
+    "topics": "texture future beats future beats âm nền future beats texture lớp nền future beats",
+    "author": "Reuben Raman",
+    "version": null,
+    "published": "2016-09-07",
+    "retrieved_at": "2026-12-22T10:31:15.159693+00:00",
+    "checksum": "c3c2bf6129f5edddd59b2749d6fdcc9bd087d8bc86fd6f231143ddbabdd5f322",
+    "section": "Future beats · Found texture",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Future Beats"
+    ],
+    "note": "Kéo bản thu của bạn vào Playlist trong FL Studio. Cắt một đoạn không có giọng người, đặt riêng trên một track và hạ nhỏ trước khi nghe cùng đàn.",
+    "revision": "8a47ce2394feae77e675770f1494f50b25b068ed212a67e12fe9cd014a855877",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/producing-future-beats-production-composition/",
+    "concepts": [
+      "texture future beats",
+      "future beats âm nền",
+      "future beats texture",
+      "lớp nền future beats"
+    ],
+    "prerequisites": [
+      "Âm sắc"
+    ],
+    "related_skills": [
+      "Phối lớp"
+    ],
+    "objective": "So khoảng trống của future beats trước và sau khi thêm texture",
+    "beginner": "Thu thử tiếng tay lướt trên giấy. Đặt một mẩu nhỏ vào khoảng nghỉ giữa hai tiếng đàn như một lời đáp.",
+    "technical": "Âm thanh có nhiều nhiễu ngắn tạo tương phản với nốt ngân rõ cao độ. Điểm bắt đầu và độ dài quyết định nó lấp phần nào của khoảng trống.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Thêm texture cho future beats bằng tiếng tự thu như thế nào?",
+      "condition": "Giữ đàn và trống như cũ. Bật tắt track giấy ở cùng đoạn hai ô nhịp, giữ mức nghe tổng gần nhau.",
+      "check": "Nhắm mắt và gõ vào lúc nghe tiếng giấy. Nghe lại xem còn nhận được đuôi đàn trước tiếng đó không.",
+      "pitfall": "Kéo âm nền dài kín cả đoạn sẽ làm mất khoảng nghỉ định thử.",
+      "exception": "Có thể để khoảng trống hoàn toàn im nếu muốn tăng độ bất ngờ ở cú tiếp theo."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-jersey",
+    "url": "https://splice.com/blog/drum-patterns-different-genres/",
+    "locator": "1. Jersey club",
+    "title": "Jersey club",
+    "publisher": "Splice",
+    "topics": "jersey club nhịp jersey kick jersey tresillo jersey",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-08-24",
+    "retrieved_at": "2026-12-22T10:31:17.592267+00:00",
+    "checksum": "d512740034d471ba85ce9667203946006ff7a5a3e8464eb83c18e1b9c3d988b2",
+    "section": "Jersey club · Tresillo",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Jersey Club"
+    ],
+    "note": "Trên Channel Rack của FL Studio, chọn một hàng kick 16 bước cho một ô 4/4. Bật bước 1, 7, 13 rồi lặp.",
+    "revision": "98f9a0722ea72aba9d5aff1aa7b2de349ec21763b170b4670964a817fbad32dc",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/drum-patterns-different-genres/",
+    "concepts": [
+      "jersey club",
+      "nhịp jersey",
+      "kick jersey",
+      "tresillo jersey"
+    ],
+    "prerequisites": [
+      "Phách"
+    ],
+    "related_skills": [
+      "Nhóm nhịp"
+    ],
+    "objective": "Gõ nhóm 3+3+2 trong một ô nhịp Jersey club",
+    "beginner": "Đếm đều tám tiếng và vỗ vào tiếng một, bốn, bảy. Từ tiếng bảy chỉ còn hai bước là trở về đầu.",
+    "technical": "Ba khoảng cách 3, 3, 2 trên tám phần bằng nhau tạo một kiểu tresillo. Đây là một lớp nhịp có thể dùng để tập, chưa phải cả beat.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đặt kick kiểu Jersey club 3+3+2 vào ô nào?",
+      "condition": "So với hàng kick ở bước 1, 9, 13. Giữ nguyên tiếng, lực đánh và tốc độ, chỉ di chuyển cú thứ hai.",
+      "check": "Dậm chân đều bốn phách. Bản 3+3+2 cho cú thứ hai trước phách ba nửa phách và cú thứ ba trùng phách bốn.",
+      "pitfall": "Dùng luôn bước 1, 4, 7 trên lưới 16 sẽ nén nhóm vào nửa ô.",
+      "exception": "Có thể thêm cú phụ hoặc biến đổi cuối câu sau khi đã gõ chắc nhóm cơ bản."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-lofi",
+    "url": "https://splice.com/blog/drum-patterns-different-genres/",
+    "locator": "3. Lo-fi hip hop",
+    "title": "Lo-fi hip hop",
+    "publisher": "Splice",
+    "topics": "lofi hip hop hat lo fi lofi lệch nhịp lo fi hip hop",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-08-24",
+    "retrieved_at": "2026-12-22T10:31:17.592267+00:00",
+    "checksum": "d512740034d471ba85ce9667203946006ff7a5a3e8464eb83c18e1b9c3d988b2",
+    "section": "Lo-fi hip hop · Loose hats",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Lo-fi Hip Hop"
+    ],
+    "note": "Trong Piano roll của FL Studio, viết tám hat đều ở khoảng 85 BPM. Chép Pattern, tạm tắt Snap rồi kéo các hat ở nửa sau mỗi phách sang phải một chút.",
+    "revision": "b7d3d8e289c380dac6216c5da445fa7ce1dfc02df5a7dd6420daeae1d032e4df",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/drum-patterns-different-genres/",
+    "concepts": [
+      "lofi hip hop",
+      "hat lo fi",
+      "lofi lệch nhịp",
+      "lo fi hip hop"
+    ],
+    "prerequisites": [
+      "Lưới nhịp"
+    ],
+    "related_skills": [
+      "Độ trễ"
+    ],
+    "objective": "Thử độ trễ của hat lo-fi trên nền kick đều",
+    "beginner": "Giữ tiếng trầm đều như bước chân. Thử cho vài tiếng xì giữa hai bước chân đến chậm một chút.",
+    "technical": "Dời có chọn lọc làm khoảng cách dài ngắn xen kẽ. Dời cả hàng chỉ tạo độ trễ chung so với kick.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đánh hi hat lo-fi hip hop lệch một chút bắt đầu từ đâu?",
+      "condition": "Giữ kick cố định, tắt swing chung và so hai Pattern ở cùng mức. Bắt đầu với độ dời nhỏ hơn nửa khoảng giữa hai hat.",
+      "check": "Vỗ theo kick rồi đếm xen tiếng và. Thu hẹp độ dời nếu khó quay về phách kế tiếp.",
+      "pitfall": "Chỉnh đồng thời cả lực đánh và thời điểm sẽ làm khó xác định điều gì tạo cảm giác lơi.",
+      "exception": "Lo-fi vẫn có thể dùng trống thẳng, nhất là khi phần đàn đã chơi rất tự do."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-jungle",
+    "url": "https://splice.com/blog/drum-patterns-different-genres/",
+    "locator": "8. Jungle",
+    "title": "Jungle break",
+    "publisher": "Splice",
+    "topics": "trống jungle jungle break snare jungle jungle drum",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-08-24",
+    "retrieved_at": "2026-12-22T10:31:17.592267+00:00",
+    "checksum": "d512740034d471ba85ce9667203946006ff7a5a3e8464eb83c18e1b9c3d988b2",
+    "section": "Jungle break · Displaced snare",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Jungle"
+    ],
+    "note": "Trong Channel Rack của FL Studio, viết 16 hat nhẹ, kick ở 1 và 11, snare ở 5 và 13. Chép Pattern rồi dời snare cuối sang 12.",
+    "revision": "5e89b1de48ed7468449c65fb7640838fdcf787bed0e62da98eac95b354dfdc4b",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/drum-patterns-different-genres/",
+    "concepts": [
+      "trống jungle",
+      "jungle break",
+      "snare jungle",
+      "jungle drum"
+    ],
+    "prerequisites": [
+      "Móc kép"
+    ],
+    "related_skills": [
+      "Đảo phách"
+    ],
+    "objective": "Dời một snare trong break jungle trong khi hat giữ lưới",
+    "beginner": "Dùng tiếng xì ngắn làm thước đếm. Giữ trống trầm ở chỗ cũ rồi thử đưa một tiếng vỗ vào khe giữa hai phách.",
+    "technical": "Một lớp hat móc kép đều giúp nghe vị trí kick và snare đảo phách. Dời một cú trước phách tạo quan hệ mới với tiếng trầm kế bên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trống jungle nghe đan nhau thì nên bắt đầu với kick hay snare?",
+      "condition": "Tập chậm, không đổi tốc độ giữa hai lượt. Chỉ khi nghe rõ khác biệt mới tăng tempo cho cả hai.",
+      "check": "Đếm số bước từ kick thứ hai tới snare cuối. So khoảng hai bước với một bước, rồi tắt hat và gõ lại.",
+      "pitfall": "Tăng tempo ngay có thể khiến hai cú gần nhau bị nghe thành một.",
+      "exception": "Đây là khung tập phối hợp trống. Một break jungle cắt từ phần tự chơi có thể có nhiều cú nhỏ khác."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-drill",
+    "url": "https://splice.com/blog/drum-patterns-different-genres/",
+    "locator": "9. Drill",
+    "title": "Drill pulse",
+    "publisher": "Splice",
+    "topics": "drill snare snare drill trống drill clap drill",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-08-24",
+    "retrieved_at": "2026-12-22T10:31:17.592267+00:00",
+    "checksum": "d512740034d471ba85ce9667203946006ff7a5a3e8464eb83c18e1b9c3d988b2",
+    "section": "Drill pulse · Half time",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Drill"
+    ],
+    "note": "Trong FL Studio, tạo hàng kick ở bước 1, 7, 13 trên Channel Rack 16 bước. Đổi snare từ 5 và 13 sang riêng bước 9 ở Pattern thứ hai.",
+    "revision": "28b02561b77680da7801fe6dbea8cc8d1e5d93a8c272bb67a57ac87d0176e12d",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/drum-patterns-different-genres/",
+    "concepts": [
+      "drill snare",
+      "snare drill",
+      "trống drill",
+      "clap drill"
+    ],
+    "prerequisites": [
+      "Ô nhịp"
+    ],
+    "related_skills": [
+      "Half time"
+    ],
+    "objective": "So hai cách đặt snare drill trên cùng nhịp kick",
+    "beginner": "Gật đều bốn lần. Thử vỗ ở lần hai và bốn, rồi chỉ vỗ ở lần ba trong vòng tiếp theo.",
+    "technical": "Half time tạo cảm giác nhịp lớn chậm lại khi thưa điểm tựa của snare. Tempo dự án và độ dài ô nhịp vẫn giữ nguyên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Snare drill rơi phách nào để nghe chậm hơn?",
+      "condition": "Giữ kick và hat của hai Pattern giống nhau. Thử chồng một clap lên snare sau khi đã phân biệt được hai kiểu.",
+      "check": "Đếm bốn phách qua từng vòng và gõ lại vị trí snare. Kiểm tra mốc trở về đầu vẫn gặp nhau.",
+      "pitfall": "Giảm cả BPM sẽ làm mọi lớp chậm theo và không còn cô lập được vai trò của snare.",
+      "exception": "Có thể dịch hoặc thêm snare để tạo biến thể drill ở cuối câu."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-dnb",
+    "url": "https://splice.com/blog/how-to-make-basslines/",
+    "locator": "How to write a bassline for drum and bass",
+    "title": "Drum and bass",
+    "publisher": "Splice",
+    "topics": "bass dnb bass drum and bass dnb bass bass drum n bass",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-06-18",
+    "retrieved_at": "2026-12-22T10:31:19.550619+00:00",
+    "checksum": "5d51e711a46655f6eea7cef3733da4292c9ae28ccebb414e886d9be6cabb0a04",
+    "section": "Drum and bass · Filter motion",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Drum and Bass"
+    ],
+    "note": "Trong FL Studio, cho bass đi qua Fruity Filter trên Mixer. Dùng đường Low Pass, giữ cộng hưởng thấp, tạo automation clip cho Cutoff rồi vẽ một lần khép mở.",
+    "revision": "ada762033c0d47fe97bb955143bcc8b38bb618399a237acc33be487373366fc7",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-basslines/",
+    "concepts": [
+      "bass dnb",
+      "bass drum and bass",
+      "dnb bass",
+      "bass drum n bass"
+    ],
+    "prerequisites": [
+      "Nốt ngân"
+    ],
+    "related_skills": [
+      "Bộ lọc"
+    ],
+    "objective": "Tạo chuyển động bass drum and bass bằng cách thay đổi cutoff",
+    "beginner": "Giữ một nốt trầm. Thử cho tiếng tối dần rồi sáng trở lại như khi khép và mở cửa.",
+    "technical": "Bộ lọc thông thấp làm suy giảm phần trên tần số cắt. Dịch tần số này trên âm giàu họa âm giúp thay màu trong khi MIDI vẫn đứng yên.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bass DnB giữ một nốt mà nghe chuyển động bằng cách nào?",
+      "condition": "Dùng một nốt dài hai ô nhịp. So cutoff đứng yên và chuyển động trên cùng âm, cân lại mức nghe và tắt hiệu ứng khác.",
+      "check": "Ngân theo nốt nền khi nghe cả hai lượt. Tìm lúc lớp âm sáng nhất rồi xem điểm đó nằm ở đâu trên đường điều khiển.",
+      "pitfall": "Dùng sóng sin gần như không có họa âm có thể chỉ làm thay đổi mức nghe.",
+      "exception": "Bass chơi nhiều nốt ngắn có thể đã đủ chuyển động. Thử ít điều khiển hơn nếu khó nhận ra tiết tấu."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-dem",
+    "url": "https://splice.com/blog/how-to-make-basslines/",
+    "locator": "How to write a bassline for reggaeton",
+    "title": "Reggaeton",
+    "publisher": "Splice",
+    "topics": "bass reggaeton reggaeton bass bass cumbia cumbia bass",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-06-18",
+    "retrieved_at": "2026-12-22T10:31:19.550619+00:00",
+    "checksum": "5d51e711a46655f6eea7cef3733da4292c9ae28ccebb414e886d9be6cabb0a04",
+    "section": "Reggaeton · Cumbia bass",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Reggaeton"
+    ],
+    "note": "Trong Piano roll của FL Studio, chia một ô nhịp 4/4 thành tám phần. Đặt bass Đô, Mi, Sol ở ô 1, 4, 7, kéo tới sát nốt kế hoặc hết ô.",
+    "revision": "3521edf2b629276260ef16c3031a46d2d086a9b6d70b88e28d69b4cab96020b4",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-basslines/",
+    "concepts": [
+      "bass reggaeton",
+      "reggaeton bass",
+      "bass cumbia",
+      "cumbia bass"
+    ],
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Tiết tấu bass"
+    ],
+    "objective": "Viết bass reggaeton từ ba nốt hợp âm với nhóm 3+3+2",
+    "beginner": "Thử ba tiếng Đô, Mi, Sol. Ngân tiếng đầu ba bước, tiếng thứ hai ba bước rồi tiếng cuối hai bước.",
+    "technical": "Trong hợp âm Đô trưởng, ba âm lần lượt là gốc, bậc ba và bậc năm. Nhóm theo tám móc đơn tạo ba lần vào nốt không cách đều.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bass reggaeton kiểu cumbia đặt nốt theo nhóm 3+3+2 ra sao?",
+      "condition": "Tạo bản so sánh chỉ dùng Đô ở cả ba vị trí. Giữ nhịp trống và độ dài từng nốt như nhau.",
+      "check": "Đếm 3, 3, 2 qua chỗ lặp. Hát lại đường bass rồi nghe riêng xem nốt nào đi lên ở lượt thứ hai.",
+      "pitfall": "Chỉ đặt ba nốt cách đều sẽ làm mất nhóm ngắn hai bước trước khi quay về.",
+      "exception": "Nếu đệm là Đô thứ, thử Mi giáng thay Mi. Có thể đảo hướng đi của bass theo giọng hát."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-techhouse",
+    "url": "https://splice.com/blog/how-to-make-basslines/",
+    "locator": "How to write a bassline for tech house",
+    "title": "Tech house",
+    "publisher": "Splice",
+    "topics": "bass tech house tech house bass bass techhouse techhouse bass",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-06-18",
+    "retrieved_at": "2026-12-22T10:31:19.550619+00:00",
+    "checksum": "5d51e711a46655f6eea7cef3733da4292c9ae28ccebb414e886d9be6cabb0a04",
+    "section": "Tech house · Passing tone",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Tech House"
+    ],
+    "note": "Trong Piano roll của FL Studio, đặt bass ngắn ở ô 1, 4, 6 của tám phần. Lặp vòng rồi thêm Si thấp hơn Đô nửa cung ở ô 8.",
+    "revision": "a3075d7092f2d261e7b7dae9eba33560b5112f10c8f1a7c1d16c7b2dcd28119d",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-basslines/",
+    "concepts": [
+      "bass tech house",
+      "tech house bass",
+      "bass techhouse",
+      "techhouse bass"
+    ],
+    "prerequisites": [
+      "Nửa cung"
+    ],
+    "related_skills": [
+      "Nốt dẫn"
+    ],
+    "objective": "Nối bass tech house về nốt gốc bằng một bước nửa cung",
+    "beginner": "Dành một chỗ rất ngắn ngay trước nốt đích. Thử gõ nốt thấp hơn đích một phím đàn rồi về đích.",
+    "technical": "Trong Đô thứ, Si tự nhiên nằm ngay dưới Đô và ngoài bộ nốt thứ tự nhiên. Chơi nhanh ở chỗ nhẹ giúp nghe nó như một hướng chuyển về Đô.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Thêm nốt lướt vào bass tech house ở đâu?",
+      "condition": "So bản có và không có Si trên nền Đô thứ giữ nguyên. Chọn tiếng bass tắt nhanh và lặp ít nhất hai vòng.",
+      "check": "Gõ vào Đô đầu ô nhịp. Nghe xem tiếng sát trước mốc đó có kéo tai về Đô hay làm vướng hợp âm.",
+      "pitfall": "Đặt nhầm Si cao hơn Đô mười một nửa cung sẽ biến bước nhỏ thành cú nhảy rộng khi về gốc.",
+      "exception": "Có thể để im bước cuối nếu kick cần nhiều khoảng trống. Nốt ngoài gam là màu tùy chọn."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-techno",
+    "url": "https://splice.com/blog/how-to-make-basslines/",
+    "locator": "How to write a bassline for techno",
+    "title": "Techno pluck",
+    "publisher": "Splice",
+    "topics": "bass techno techno bass pluck techno techno móc kép",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-06-18",
+    "retrieved_at": "2026-12-22T10:31:19.550619+00:00",
+    "checksum": "5d51e711a46655f6eea7cef3733da4292c9ae28ccebb414e886d9be6cabb0a04",
+    "section": "Techno pluck · Sixteenths",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Techno"
+    ],
+    "note": "Trong FL Studio, đặt Snap 1/4 beat ở Piano roll, vẽ 16 nốt Đô ngắn bằng nhau trong một ô nhịp 4/4. Chép bản rồi bỏ các nốt thứ 2, 4, 6 và tiếp tục cách một.",
+    "revision": "6078c0749db1e78c3592ba98844433fec63c72901c1c99afcd66625347a61617",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-make-basslines/",
+    "concepts": [
+      "bass techno",
+      "techno bass",
+      "pluck techno",
+      "techno móc kép"
+    ],
+    "prerequisites": [
+      "Phách"
+    ],
+    "related_skills": [
+      "Độ dài nốt"
+    ],
+    "objective": "So bass techno chia hai và chia bốn mỗi phách",
+    "beginner": "Chọn một tiếng trầm bật gọn. Đếm hai tiếng mỗi lần chân chạm đất, sau đó tăng lên bốn trong cùng thời gian.",
+    "technical": "Bốn nốt móc kép trong một phách đen tạo lớp chạy liên tục. Đuôi âm ngắn giúp tai nhận ra từng đầu nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm bass techno chạy đều bằng nốt ngắn như thế nào?",
+      "condition": "Giữ cùng tempo, tiếng pluck, độ dài từng nốt và kick bốn phách. So hai lượt sau khi cân mức nghe.",
+      "check": "Đếm số tiếng bass từ một cú kick đến ngay trước cú tiếp theo. Tắt kick và thử giữ tốc độ gõ chân.",
+      "pitfall": "Kéo dài đuôi qua nốt sau có thể khiến cả dãy nghe như một nốt ngân.",
+      "exception": "Có thể chừa trống vài bước để nhấn chỗ chuyển. Đây là bài thử độ dày của tiết tấu."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-style-dub",
+    "url": "https://splice.com/blog/learn-produce-dubstep-apple-garageband-splice/",
+    "locator": "Bass Line",
+    "title": "Dubstep edit",
+    "publisher": "Splice",
+    "topics": "bass dubstep dubstep bass cắt bass dubstep đảo câu dubstep",
+    "author": "Ric Baker",
+    "version": null,
+    "published": "2015-01-06",
+    "retrieved_at": "2026-12-22T10:31:21.568145+00:00",
+    "checksum": "bfc905eead839e7db5e75f7ee37eda45190162b67a79f899e3ba42b20521f1fc",
+    "section": "Dubstep edit · Bass phrases",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Genre",
+    "genres": [
+      "Dubstep"
+    ],
+    "note": "Trong Playlist của FL Studio, lấy bass tự thu dài một ô nhịp 4/4, cắt ở đầu phách ba. Nhân bản ra vùng trống rồi đổi chỗ hai nửa ở bản sao.",
+    "revision": "2b9d67773c07c6c2854a0b2a51d5ccba2b66d40c0bd2b6392681743be088eb0c",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/learn-produce-dubstep-apple-garageband-splice/",
+    "concepts": [
+      "bass dubstep",
+      "dubstep bass",
+      "cắt bass dubstep",
+      "đảo câu dubstep"
+    ],
+    "prerequisites": [
+      "Cấu trúc câu"
+    ],
+    "related_skills": [
+      "Cắt ghép"
+    ],
+    "objective": "Đảo thứ tự hai mảnh bass dubstep trong cùng một ô nhịp",
+    "beginner": "Tạo hai tiếng gọi và đáp khác nhau. Thử đổi lượt nói của chúng, giữ nguyên độ dài cả câu.",
+    "technical": "Đổi vị trí hai đoạn bằng nhau giữ mốc đầu và cuối. Cách nối ở giữa có thể làm cảm giác căng và nghỉ đổi chỗ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cắt ghép câu bass dubstep mà vẫn khớp nhịp thế nào?",
+      "condition": "Giữ trống và tempo cố định. Chọn hai nửa nghe khác nhau, nghe riêng đường cắt rồi mới ghép cùng trống.",
+      "check": "Gõ bốn phách và chỉ ra mảnh nào tới trước. Nghe chậm qua mối nối để kiểm tra tiếng tách ngoài ý muốn.",
+      "pitfall": "Để hai mảnh đè nhau sẽ làm đổi cả âm lượng và thời gian của câu.",
+      "exception": "Nếu đuôi âm dài là chủ ý, có thể dựng lại phần chuyển thay vì cắt đúng giữa âm."
+    },
+    "evidence": "creative-option"
   }
 ]

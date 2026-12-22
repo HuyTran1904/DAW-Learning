@@ -62,3 +62,19 @@ def test_api_returns_the_selected_score_only_on_request(tmp_path: Path) -> None:
     assert [clip.harmony for clip in result.clips] == [
         ["C", "Dm", "G", "C"], ["C", "D7", "G", "C"]]
     assert not coach(Question(question="ôn kiến thức", previous=q.previous), root=tmp_path).clips
+
+
+def test_trap_inversion_and_reggaeton_attacks() -> None:
+    a, b = (np.split(x, 4) for x in render("fl-style-trap-keys"))
+    np.testing.assert_array_equal(a[0], b[0])
+    assert level(a[1], 53) > 10*level(b[1], 53)
+    # Low F in A already contains its octave at 16% of the fundamental.
+    assert level(a[1], 65) / level(b[1], 65) == pytest.approx(.16, abs=.005)
+    for pitch in (57, 60):
+        assert level(b[1], pitch) > .02
+    a, b = render("fl-style-dem")
+    parts = np.split(b, 8)
+    for i, note in enumerate((36, 36, 36, 40, 40, 40, 43, 43)):
+        assert level(parts[i], note) > .02
+        assert (parts[i][0] == parts[i-1][-1] == 0) == (i in (0, 3, 6))
+    np.testing.assert_array_equal(np.split(a, 8)[:3], parts[:3])

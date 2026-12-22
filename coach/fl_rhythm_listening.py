@@ -9,6 +9,12 @@ BEAT = 60_000 // BPM  # ms
 LENGTH = 4 * BEAT
 STEP = BEAT / 4
 CUES = {
+    "fl-style-atl-trio": ("Chia bốn", "Chia ba", "Gõ theo bốn mốc trầm. Chỉ phách cuối đổi từ bốn tiếng xì sang ba tiếng cách đều."),
+    "fl-style-jersey": ("Nhóm 4+2+2", "Nhóm 3+3+2", "Đếm tám nửa phách. B dời tiếng cao thứ hai từ ô 5 về ô 4. Thử gõ theo khi bật lặp."),
+    "fl-style-lofi": ("Hat đều", "Hat lơi", "Bản tập chậm ở 80 BPM. Mỗi tiếng xì giữa hai mốc trầm đến muộn thêm 55 ms ở B."),
+    "fl-style-jungle": ("Bước 13", "Bước 12", "Nghe chậm tiếng gõ cao cuối sau cú thấp ở bước 11. B rút khoảng cách từ hai bước còn một. Tiếng xì nhẹ lấp các bước trống."),
+    "fl-style-drill": ("Phách 2 và 4", "Phách 3", "Chỉ tập lớp snare bằng tiếng xì. Bốn mốc trầm đều nhau ở cả hai bản. Thử vỗ vào phách ba."),
+    "fl-style-techno": ("Hai tiếng", "Bốn tiếng", "Đếm các tiếng bật ngắn giữa hai mốc trầm. B gấp đôi mật độ, phách giữ nguyên."),
     "fl-step-roll": ("Một tiếng", "Ba tiếng", "Nghe bước ngay trước phách 2 và 4. B đặt ba tiếng ngắn vào thời gian của một bước."),
     "fl-step-shift": ("Khớp mốc", "Muộn một cú", "Đếm bốn phách. Ở B chỉ tiếng gõ cao thứ hai trễ 75 ms. So với tiếng thứ tư."),
     "fl-swing-trim": ("Nốt chồng", "Ngắt đúng lúc", "Giữ cùng độ nhún. Nghe ngay lúc nốt thấp trở lại, B đã ngắt nốt cao trước đó."),
@@ -45,7 +51,30 @@ def score(sid: str, changed: bool) -> list[Hit]:
     for i in range(4):
         t = i * BEAT
         even = i % 2 == 1
-        if sid == "fl-step-roll":
+        if sid == "fl-style-atl-trio":
+            count = 3 if changed and i == 3 else 4
+            hits.extend(Hit(t + j*BEAT/count, 60, 5200, noise=True) for j in range(count))
+        elif sid == "fl-style-jersey":
+            if i in (0, 3) or i == (1 if changed else 2):
+                hits.append(Hit(t + (BEAT/2 if i == 1 else 0), 140, 260))
+        elif sid == "fl-style-lofi":
+            hits.extend(Hit(t + dt, 85, 5300, noise=True) for dt in (0, BEAT/2 + (55 if changed else 0)))
+        elif sid == "fl-style-jungle":
+            for j in range(4):
+                pos = t + j*STEP
+                step = 4*i + j + 1
+                if step in (1, 11):
+                    hits.append(Hit(pos, 130, 190))
+                elif step in (5, 12 if changed else 13):
+                    hits.append(Hit(pos, 105, 480))
+                else:
+                    hits.append(Hit(pos, 50, 5100, .25, noise=True))
+        elif sid == "fl-style-drill":
+            if i in ((2,) if changed else (1, 3)):
+                hits.append(Hit(t, 185, 3500, .8, noise=True))
+        elif sid == "fl-style-techno":
+            hits.extend(Hit(t + j*STEP, 110, 131) for j in range(0, 4, 1 if changed else 2))
+        elif sid == "fl-step-roll":
             if not even:
                 count = 3 if changed else 1
                 hits.extend(Hit(t + 3*STEP + j*STEP/count, 45, 4800, noise=True) for j in range(count))
