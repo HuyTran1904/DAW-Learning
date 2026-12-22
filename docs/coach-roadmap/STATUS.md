@@ -210,3 +210,7 @@ Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-
 Biên soạn 30 bài hòa âm, tiết tấu và phong cách, tám bài kiểm tra bản master. Đã kiểm tra 38 URL mới và giữ 59 mục đủ quyền nhúng. Bảng mục tiêu hiện có 401/500, tăng 38. 409 bài mở đúng thẻ, có giải thích và xác minh. Tám bài bổ trợ không tính vào chỉ tiêu. So với mốc 2992024, truy xuất held giảm một câu đúng đầu, giữ 138 trong ba. Vẫn cần cải thiện P3 và đánh giá độc lập P9.
 
 Kho có 56 cặp A/B theo yêu cầu và chín cặp nhịp. Hỗ trợ ẩn chỉ dẫn, tua tới nốt và hợp âm, thử X. Bài có chú thích rõ giới hạn tín hiệu tổng hợp và phép tính từ ký hiệu. Đã sửa nhận diện chiều son clave, thay đổi hợp âm, chuyển giọng, DAW được chọn và trùng thông tin khi giao bài.
+
+### Mốc tiếp tục 5a4a8cd
+
+Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.

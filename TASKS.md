@@ -758,3 +758,7 @@ harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, ha
 amDialogues đạt 50/50 hội thoại tự động, 88/100 lượt dùng qwen2.5:0.5b. Đã tạo phiếu mới và kiểm tra 50/50 mục còn trống trên Edge. P9 cần đánh giá thật của giáo viên và người học.
 
 amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lượt toàn bộ bắt đầu trước thay đổi tách câu lặp. Kiểm tra sau sửa gồm amSeparate 11/11 (có ca hồi quy mới), amLastPC, amLastEdge tám câu và amFinalHttp 409 thẻ. Không cộng dồn các bộ có ca trùng nhau. amDialogues đạt 50/50 tự động. Chưa có kết quả thẩm định độc lập.
+
+### Mốc tiếp tục 5a4a8cd
+
+Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.

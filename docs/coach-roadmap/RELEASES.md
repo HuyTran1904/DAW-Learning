@@ -122,3 +122,7 @@ Hiểu 22 cách hỏi mở về luyện tai và các biến thể. Khi có hai t
 ### 2026-12-22 · Sau 55e3409
 
 Chỉ mục 501a2a8e28e6 bổ sung tám bài kiểm tra bản giao trong Audacity, sửa định tuyến yêu cầu xuất tệp theo phần mềm và tách hướng dẫn khỏi xác minh. Giữ nguyên quyền dữ liệu và đáp án kiểm định. Bản thử cô lập ở cổng 8815, P3 chưa đạt, chưa phát hành.
+
+### Mốc tiếp tục 5a4a8cd
+
+Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.
