@@ -19546,5 +19546,1044 @@
       "exception": "Một số tham số có làm mượt bên trong plugin. Thay đổi gain đột ngột giữa âm ngân cũng có thể tạo tiếng tách."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-polarity",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "locator": "Invert phase",
+    "title": "Mixer Polarity",
+    "publisher": "Image-Line",
+    "topics": "invert phase đảo cực tính đảo cực đảo dấu sóng đảo dấu tín hiệu đảo pha một kênh đảo pha kick",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:13.732847+00:00",
+    "checksum": "ad246035c46c16367430e1f722e9db01007c908a1dfde17a5dcf42ab8fef1021",
+    "section": "Mixer Polarity · Invert phase",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Đặt hai lớp kick trên hai Insert, giữ mức nhỏ và thử Invert phase trên một Insert. Đổi lại ngay để nghe đối chiếu.",
+    "revision": "56cf86d876d6a33ec4fe8ab1d200c1b6809af07914a169be7cace315c84b34e1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "concepts": [
+      "invert phase",
+      "đảo cực tính",
+      "đảo cực",
+      "đảo dấu sóng",
+      "đảo dấu tín hiệu",
+      "đảo pha một kênh",
+      "đảo pha kick"
+    ],
+    "prerequisites": [
+      "Hai Insert độc lập"
+    ],
+    "related_skills": [
+      "Cộng tín hiệu"
+    ],
+    "objective": "Kiểm tra hai lớp trống bị hụt phần trầm khi cộng",
+    "beginner": "Hai lớp có thể đẩy nhau hoặc triệt bớt nhau. Đảo dấu một lớp giúp kiểm tra sự tương tác đó.",
+    "technical": "Invert phase đổi dấu các mẫu của đường âm thanh, không dịch vị trí theo thời gian. Khi cộng hai bản giống hệt và cùng mức, đảo dấu một bản có thể làm tổng gần im lặng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Khi nào nên thử đảo cực tính một lớp kick trong Mixer?",
+      "condition": "Dùng hai bản sao cùng tiếng gõ nằm đúng một mốc, cùng mức và không có hiệu ứng. Bật rồi tắt đảo cực trên một đường. Sau đó thay đường thứ hai bằng mẫu khác.",
+      "check": "So đỉnh trên Master khi phát chung, rồi nghe riêng từng đường. Với hai mẫu khác nhau, kiểm tra phần thân tiếng và đầu cú đánh ở cả hai trạng thái.",
+      "pitfall": "Thấy một lần tăng bass rồi đảo cực mọi lớp trống.",
+      "exception": "Nếu hai tiếng lệch thời gian hoặc khác nhau theo tần số, đảo cực không bảo đảm sửa được. Kiểm tra thêm vị trí đầu âm."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-swap",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "locator": "Swap channels",
+    "title": "Mixer Stereo Routing",
+    "publisher": "Image-Line",
+    "topics": "swap channels đổi trái phải đảo trái phải đổi hai kênh loa đảo kênh trái hoán đổi hai kênh đổi bên stereo",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:13.732847+00:00",
+    "checksum": "ad246035c46c16367430e1f722e9db01007c908a1dfde17a5dcf42ab8fef1021",
+    "section": "Mixer Stereo Routing · Swap channels",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trên Insert nhận bản stereo, thử Swap channels. Chỉ thay đổi đường này và giữ nguyên cài đặt pan.",
+    "revision": "411f0ac09f9d4ab53b97772277030866b47801017a6360866ee848e510980bd5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "concepts": [
+      "swap channels",
+      "đổi trái phải",
+      "đảo trái phải",
+      "đổi hai kênh loa",
+      "đảo kênh trái",
+      "hoán đổi hai kênh",
+      "đổi bên stereo"
+    ],
+    "prerequisites": [
+      "Âm thanh stereo"
+    ],
+    "related_skills": [
+      "Vị trí trong không gian"
+    ],
+    "objective": "Đổi vị trí hai kênh của một bản stereo bị ngược",
+    "beginner": "Âm trước ở tai trái sẽ đổi sang tai phải. Âm giống nhau ở hai tai vẫn ở giữa.",
+    "technical": "Swap channels hoán đổi hai tín hiệu L và R của Insert. Mức tổng của hai kênh khi cộng mono không đổi nếu các xử lý tiếp theo đối xứng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao đổi trái phải trong Mixer mà giữ tiếng ở giữa?",
+      "condition": "Dùng mẫu thử có hai tiếng gõ khác nhau ở hai bên và một tiếng giữa. Ghi thứ tự trái, giữa, phải trước và sau khi đổi.",
+      "check": "Nghe trên tai nghe ở mức nhỏ và đối chiếu đồng hồ L/R. Kiểm tra tiếng giữa có giữ vị trí không.",
+      "pitfall": "Dùng pan để cố đảo hai bên rồi làm mất độ rộng của nguồn.",
+      "exception": "Nguồn mono có hai kênh giống nhau sẽ không cho thấy khác biệt. Kiểm tra dây và thứ tự kênh phát trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pan",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "locator": "Panning - Pan",
+    "title": "Mixer Pan",
+    "publisher": "Image-Line",
+    "topics": "panning trong mixer pan stereo xoay pan pan hết trái pan hết phải pan sang một bên pan của mixer",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:13.732847+00:00",
+    "checksum": "ad246035c46c16367430e1f722e9db01007c908a1dfde17a5dcf42ab8fef1021",
+    "section": "Mixer Pan · Panning",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong Mixer, chọn một Insert stereo, nghe ở giữa rồi xoay Panning dần sang trái. Trả về giữa sau khi so.",
+    "revision": "37e2bc261e1feabe3c96c0cc2f85b4c7cf7518fbbc5ad345b774238f52c3bc36",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "concepts": [
+      "panning trong mixer",
+      "pan stereo",
+      "xoay pan",
+      "pan hết trái",
+      "pan hết phải",
+      "pan sang một bên",
+      "pan của mixer"
+    ],
+    "prerequisites": [
+      "Insert stereo"
+    ],
+    "related_skills": [
+      "Tương thích mono"
+    ],
+    "objective": "Nghe điều gì xảy ra khi pan hết một bên",
+    "beginner": "Với âm stereo, núm này có thể đưa cả hai phần âm về cùng phía.",
+    "technical": "Ở biên cực đại, pan của Mixer FL Studio đưa tổng mono của trái và phải về một phía. Điều này khác với hạ riêng mức một kênh.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao xoay pan hết trái vẫn nghe chi tiết vốn ở bên phải?",
+      "condition": "Tạo bản stereo có nốt ngắn bên trái và nốt dài bên phải. So giữa, cực trái và cực phải ở mức nghe nhỏ.",
+      "check": "Ghi xem còn nghe cả hai nốt ở từng vị trí không. Nhìn đồng hồ sau xử lý và nghe lại ở giữa.",
+      "pitfall": "Giả định pan hết trái luôn loại bỏ nội dung bên phải.",
+      "exception": "Nếu hai kênh có thành phần trái dấu, tổng mono có thể bị hụt. Plugin pan khác có thể dùng cách tính khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pre-fx",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "locator": "Level Faders",
+    "title": "Mixer Gain Staging",
+    "publisher": "Image-Line",
+    "topics": "pre fader post fader trước hiệu ứng trước chuỗi fx sau chuỗi fx mức vào plugin giảm đầu vào máy nén fader sau hiệu ứng",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:13.732847+00:00",
+    "checksum": "ad246035c46c16367430e1f722e9db01007c908a1dfde17a5dcf42ab8fef1021",
+    "section": "Mixer Gain Staging · Level Faders",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "So hai thao tác trên bản sao. Hạ fader của Insert rồi hoàn tác. Sau đó hạ mức Channel đang cấp tín hiệu cho Insert ấy.",
+    "revision": "8b845f3394a8e5121402a34e64d13d317c48c25e4895cb06702f5eb620b6065f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "concepts": [
+      "pre fader",
+      "post fader",
+      "trước hiệu ứng",
+      "trước chuỗi fx",
+      "sau chuỗi fx",
+      "mức vào plugin",
+      "giảm đầu vào máy nén",
+      "fader sau hiệu ứng"
+    ],
+    "prerequisites": [
+      "Mixer và Channel Rack"
+    ],
+    "related_skills": [
+      "Điều khiển ngưỡng nén"
+    ],
+    "objective": "Đổi mức trước máy nén mà vẫn so được mức nghe cuối",
+    "beginner": "Một núm thay lượng âm đi vào máy nén. Núm còn lại đổi âm lượng bạn nghe sau khi đã nén.",
+    "technical": "Level Faders trong Mixer hoạt động sau chuỗi hiệu ứng trên Insert. Với một Channel nối thẳng vào đó, mức Channel có thể dùng để thay đổi mức trước chuỗi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao hạ fader Mixer mà máy nén vẫn giảm nhiều như cũ?",
+      "condition": "Đưa một vòng trống qua máy nén, chọn ngưỡng để thấy giảm mức rõ. So hạ 3 dB sau chuỗi với hạ 3 dB ở nguồn, giữ nguyên ngưỡng.",
+      "check": "Đọc đồng hồ giảm mức của máy nén trong hai lượt. Sau đó cân gần bằng mức nghe cuối và so đầu tiếng.",
+      "pitfall": "Dùng mức Master để suy ra mức đang đi vào máy nén.",
+      "exception": "Nếu máy nén nhận tín hiệu điều khiển ngoài, thay mức nguồn nhạc có thể không đổi mức giảm như dự kiến."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-solo-state",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "locator": "Restore previous state after solo",
+    "title": "Mixer Solo",
+    "publisher": "Image-Line",
+    "topics": "restore previous state solo unsolo giữ trạng thái mute khôi phục mute trở lại sau solo bỏ solo thoát solo",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:13.732847+00:00",
+    "checksum": "ad246035c46c16367430e1f722e9db01007c908a1dfde17a5dcf42ab8fef1021",
+    "section": "Mixer Solo · Restore previous state after solo",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Kiểm tra Restore previous state after solo trong General Settings. Thử nghe riêng rồi thoát solo và đối chiếu lại các đèn tắt tiếng.",
+    "revision": "6ce870a9609f477911407dc86822008520daf7683dc73e0ffbffee2ecbb3fc43",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm",
+    "concepts": [
+      "restore previous state",
+      "solo unsolo",
+      "giữ trạng thái mute",
+      "khôi phục mute",
+      "trở lại sau solo",
+      "bỏ solo",
+      "thoát solo"
+    ],
+    "prerequisites": [
+      "Tắt tiếng kênh"
+    ],
+    "related_skills": [
+      "Nghe trong ngữ cảnh"
+    ],
+    "objective": "Giữ các kênh đã tắt khi thoát nghe riêng",
+    "beginner": "Nghe riêng giúp tìm chi tiết. Khi quay lại toàn bài, bạn cần đúng những bè đang chơi trước đó để so công bằng.",
+    "technical": "Tùy chọn khôi phục trạng thái giữ cách bật và tắt các đường trước khi solo. Nó không ghi lại thay đổi fader hay hiệu ứng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao bỏ solo lại làm một bè đang tắt phát lên?",
+      "condition": "Dùng ba Insert phát ba tiếng khác nhau. Tắt một đường, ghi lại đèn, solo đường kế rồi thoát và so với lúc đầu.",
+      "check": "Đếm số tiếng còn nghe và kiểm tra đúng đường đã tắt. So lại khi đổi tùy chọn trên dự án thử, sau đó trả về thiết lập ban đầu.",
+      "pitfall": "Kết luận EQ làm bài dày hơn khi thực ra có thêm một bè được bật.",
+      "exception": "Các đường gửi và nhóm có thể nghe kèm khi solo. Thử ba đường độc lập trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pdc",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm",
+    "locator": "Automatically applies PDC",
+    "title": "Mixer Plugin Delay",
+    "publisher": "Image-Line",
+    "topics": "automatic pdc plugin delay compensation bù trễ plugin bù trễ tự động trễ do plugin pdc tự động plugin gây trễ",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:15.871328+00:00",
+    "checksum": "3aa6677d84616628dc5265c0b0acab19ddd3ed1b9e20692dfa8c2a65c7f0a15b",
+    "section": "Mixer Plugin Delay · Automatic PDC",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong menu Mixer, xem Plugin delay compensation và chế độ Automatic. Dùng tiếng gõ ngắn để so thời điểm ở hai nhánh.",
+    "revision": "24c3f9af2567b6752b6c8f34cd87c3c6b6c566541b853bd6792e38ced1dc7de3",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm",
+    "concepts": [
+      "automatic pdc",
+      "plugin delay compensation",
+      "bù trễ plugin",
+      "bù trễ tự động",
+      "trễ do plugin",
+      "pdc tự động",
+      "plugin gây trễ"
+    ],
+    "prerequisites": [
+      "Đường âm song song"
+    ],
+    "related_skills": [
+      "Căn thời gian"
+    ],
+    "objective": "Kiểm tra hai nhánh lệch nhau sau khi thêm plugin",
+    "beginner": "Có plugin cần chờ một lúc mới phát được âm. FL có thể căn lại các đường để chúng gặp nhau đúng lúc.",
+    "technical": "Automatic PDC cập nhật bù trễ khi cấu hình plugin thay đổi. Độ chính xác phụ thuộc vào độ trễ plugin báo cho ứng dụng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bật bù trễ plugin ở đâu khi xử lý song song trong FL?",
+      "condition": "Tạo hai đường cùng nhận một tiếng gõ, đặt plugin có báo độ trễ trên một nhánh ở thiết lập ít đổi âm. Thu hoặc xuất hai nhánh cùng mốc.",
+      "check": "Phóng to so đầu hai dạng sóng và nghe chung có thành hai tiếng hay không. Lặp lại sau khi bỏ plugin trên bản sao.",
+      "pitfall": "Dịch nốt MIDI trước khi kiểm tra bù trễ đã hoạt động chưa.",
+      "exception": "Đây là căn đường xử lý khi trộn. Cảm giác trễ lúc đánh phím trực tiếp còn phụ thuộc bộ đệm thiết bị."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pdc-auto",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm",
+    "locator": "Compensate automations",
+    "title": "Mixer Automation Timing",
+    "publisher": "Image-Line",
+    "topics": "compensate automations automation bị trễ automation lệch đường điều khiển bị trễ bù trễ automation lệch automation",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:15.871328+00:00",
+    "checksum": "3aa6677d84616628dc5265c0b0acab19ddd3ed1b9e20692dfa8c2a65c7f0a15b",
+    "section": "Mixer Automation Timing · Compensate automations",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong menu Mixer, tìm Compensate automations. Thử hai trạng thái trên bản sao có plugin gây trễ và giữ nguyên các điểm điều khiển.",
+    "revision": "faa32c2427fa339905bea6efdb0886cd9e484c3847afe90ae19db0444948e8a7",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm",
+    "concepts": [
+      "compensate automations",
+      "automation bị trễ",
+      "automation lệch",
+      "đường điều khiển bị trễ",
+      "bù trễ automation",
+      "lệch automation"
+    ],
+    "prerequisites": [
+      "Bù trễ plugin"
+    ],
+    "related_skills": [
+      "Chuyển mức theo thời gian"
+    ],
+    "objective": "Đưa thay đổi hiệu ứng về đúng phách khi chuỗi bị trễ",
+    "beginner": "Dù các bè đã vào đúng nhau, một hiệu ứng vẫn có thể mở quá sớm hoặc muộn so với tiếng đi qua.",
+    "technical": "Compensate automations căn thời gian điều khiển tham số FX theo âm đi vào đường Mixer bị trễ. Mục tiêu là giữ đúng quan hệ giữa lệnh và tiếng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Xử lý automation bị trễ so với tiếng đàn như thế nào?",
+      "condition": "Cho bốn nốt ngắn qua một chuỗi có trễ. Dùng đường điều khiển mở mức hiệu ứng đúng nốt thứ ba, phát lại từ trước nốt đầu ở cả hai trạng thái.",
+      "check": "Ghi nốt nào đổi âm sắc trước tiên. So các lượt xuất cùng mốc và kiểm tra vị trí điểm điều khiển.",
+      "pitfall": "Vừa kéo điểm vừa bật bù trễ nên không tách được nguyên nhân.",
+      "exception": "Dự án cũ có thể đã chỉnh tay để bù. So với bản đã lưu trước khi đổi thiết lập."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-duck",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm",
+    "locator": "Sidechain to this track",
+    "title": "Fruity Limiter Sidechain",
+    "publisher": "Image-Line",
+    "topics": "sidechain to this track sidechain kick sidechain bass sidechain bằng fruity limiter kick làm bass nhỏ bass né kick bass nhường kick duck bass",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:17.622100+00:00",
+    "checksum": "740f07b245b1d32640761d18fe54073c5daa3b6c2a00022a09486ede8db7ca2c",
+    "section": "Fruity Limiter Sidechain · Sidechain to this track",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Chọn Insert kick, nhấp phải nút gửi ở đường bass và chọn Sidechain to this track. Mở Fruity Limiter trên bass, vào COMP rồi chọn kick ở SIDECHAIN.",
+    "revision": "7a7d162cbd6712758977f8941f8d2eaa4f90fcb804a8755106f373e15ddb9886",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm",
+    "concepts": [
+      "sidechain to this track",
+      "sidechain kick",
+      "sidechain bass",
+      "sidechain bằng fruity limiter",
+      "kick làm bass nhỏ",
+      "bass né kick",
+      "bass nhường kick",
+      "duck bass"
+    ],
+    "prerequisites": [
+      "Kick và bass trên Insert riêng"
+    ],
+    "related_skills": [
+      "Nén có tín hiệu điều khiển"
+    ],
+    "objective": "Cho bass hạ mức khi kick đánh bằng Fruity Limiter",
+    "beginner": "Kick giữ vai trò ra hiệu. Mỗi lần kick đánh, máy nén trên bass có thể hạ bass trong chốc lát.",
+    "technical": "Tín hiệu từ đường kick điều khiển bộ dò của COMP. Đặt Threshold dưới các đỉnh điều khiển và Ratio lớn hơn một để tạo nén.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao cho bass nhường kick bằng sidechain trong FL Studio?",
+      "condition": "Dùng bass ngân và kick ở phách một, ba. Trên bản sao, chọn nguồn kick rồi hạ ngưỡng từng ít một. So trạng thái bật và bỏ nén ở mức nghe tương đương.",
+      "check": "Kiểm tra đường bao giảm trùng các cú kick. Thử dời một cú kick và nghe xem điểm hụt bass có đi theo không.",
+      "pitfall": "Gửi cả tiếng kick vào đường bass thay vì tạo đường điều khiển, khiến kick bị cộng đôi.",
+      "exception": "Cách này cần hai đường riêng. Từ bản stereo hoàn chỉnh chưa thể xác nhận kick nào đang điều khiển bass."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-knee",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm",
+    "locator": "KNEE (Blue)",
+    "title": "Fruity Limiter Knee",
+    "publisher": "Image-Line",
+    "topics": "knee trong fruity limiter comp knee knee mềm knee cứng chuyển vào nén đầu gối nén soft knee trong fl",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:17.622100+00:00",
+    "checksum": "740f07b245b1d32640761d18fe54073c5daa3b6c2a00022a09486ede8db7ca2c",
+    "section": "Fruity Limiter Knee · KNEE",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Ở trang COMP của Fruity Limiter, giữ Threshold và Ratio cố định. So hai vị trí KNEE khi tín hiệu đi qua ngưỡng.",
+    "revision": "ef8b6520733908804d1d92c9994aa058b646ebca7f030fde6cb252cd85131891",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm",
+    "concepts": [
+      "knee trong fruity limiter",
+      "comp knee",
+      "knee mềm",
+      "knee cứng",
+      "chuyển vào nén",
+      "đầu gối nén",
+      "soft knee trong fl"
+    ],
+    "prerequisites": [
+      "Ngưỡng và tỉ lệ nén"
+    ],
+    "related_skills": [
+      "Động học tín hiệu"
+    ],
+    "objective": "Làm mềm thời điểm bắt đầu nén quanh ngưỡng",
+    "beginner": "Knee mềm để quá trình chuyển vào nén diễn ra từ từ hơn quanh ngưỡng.",
+    "technical": "KNEE thay đổi cách tỉ lệ nén tiến tới giá trị đặt khi mức tín hiệu đi qua vùng ngưỡng. Attack điều khiển phản ứng theo thời gian.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chỉnh Knee trong Fruity Limiter để nghe khác biệt thế nào?",
+      "condition": "Dùng các tiếng gõ cùng màu nhưng tăng dần lực. Đặt ngưỡng giữa chuỗi, thử hai mức Knee và cân mức nghe sau nén.",
+      "check": "So những tiếng ngay quanh ngưỡng và quan sát đường cong khi xoay núm. Lặp lại với chuỗi giảm dần.",
+      "pitfall": "Đổi Attack cùng lúc rồi quy toàn bộ khác biệt cho Knee.",
+      "exception": "Khi mọi tiếng đều quá xa ngưỡng, hai thiết lập có thể rất khó phân biệt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-solo-band",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "locator": "Band solo on shift",
+    "title": "Parametric EQ 2 Audition",
+    "publisher": "Image-Line",
+    "topics": "band solo on shift solo band solo một band nghe riêng một dải nghe riêng dải nghe riêng band nghe riêng vùng tần số",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:19.383319+00:00",
+    "checksum": "797a1689790b0ee5ed53218ff1917f03067b3f1cd43b321acfe8c512ec8fc621",
+    "section": "Parametric EQ 2 Audition · Band solo on shift",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Bật Band solo on shift ở biểu tượng tai nghe. Giữ Shift rồi nhấp vào điểm band cần thử. Nhả ra để nghe lại toàn dải.",
+    "revision": "81c9b6539ab5161989550c8c87707baaf39a3b5e81cae37cb2a2971375ff2453",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "concepts": [
+      "band solo on shift",
+      "solo band",
+      "solo một band",
+      "nghe riêng một dải",
+      "nghe riêng dải",
+      "nghe riêng band",
+      "nghe riêng vùng tần số"
+    ],
+    "prerequisites": [
+      "Band trong EQ"
+    ],
+    "related_skills": [
+      "Nhận diện cộng hưởng"
+    ],
+    "objective": "Nghe riêng vùng cần kiểm tra rồi trở về toàn bản phối",
+    "beginner": "Nghe riêng giúp nhận mặt một tiếng. Sau đó cần nghe cả bài để biết tiếng ấy có thực sự gây khó chịu không.",
+    "technical": "Chế độ Bandpass và Adaptive có thể cho phần nghe riêng khác nhau tùy loại lọc. Kiểm tra chế độ tại biểu tượng tai nghe.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Nghe riêng một dải trong Fruity Parametric EQ 2 thế nào?",
+      "condition": "Mở một câu đàn nhiều họa âm. Dùng Bandpass để nghe riêng hai vùng ở cùng mức âm lượng, không tăng gain. Trở lại nghe toàn dải sau mỗi lần.",
+      "check": "Hát lại âm nổi bật trong từng vùng rồi kiểm tra xem âm đó có che bè chính khi nghe đầy đủ không.",
+      "pitfall": "Cắt mạnh một vùng chỉ vì nghe nó khó chịu khi solo.",
+      "exception": "Solo làm mất tương quan với các vùng khác. Chưa thể xác định mức cắt chỉ bằng phép nghe này."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-eq-slope",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "locator": "Filter Slope",
+    "title": "Parametric EQ 2 Slope",
+    "publisher": "Image-Line",
+    "topics": "filter slope độ dốc bộ lọc độ dốc high pass đổi độ dốc eq gentle và steep steep và gentle độ dốc lọc",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:19.383319+00:00",
+    "checksum": "797a1689790b0ee5ed53218ff1917f03067b3f1cd43b321acfe8c512ec8fc621",
+    "section": "Parametric EQ 2 Slope · Filter Slope",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong Fruity Parametric EQ 2, chọn band High Pass. Kéo các chấm dưới biểu tượng loại lọc để thử các độ dốc khác nhau.",
+    "revision": "0c5cebec7c6ca71fd2fd57f05bd85634316fedbce568f4f80ef28145d76777da",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "concepts": [
+      "filter slope",
+      "độ dốc bộ lọc",
+      "độ dốc high pass",
+      "đổi độ dốc eq",
+      "gentle và steep",
+      "steep và gentle",
+      "độ dốc lọc"
+    ],
+    "prerequisites": [
+      "Lọc thông cao"
+    ],
+    "related_skills": [
+      "Khoảng trống cho bass"
+    ],
+    "objective": "So hai độ dốc lọc khi giữ nguyên tần số cắt",
+    "beginner": "Cùng điểm cắt, đường dốc hơn có thể lấy đi nhiều phần trầm phía dưới. Nghe xem thân tiếng còn đủ không.",
+    "technical": "Filter Slope chọn bậc và dạng chuyển tiếp. Mức 2 có độ dốc danh định 12 dB mỗi quãng tám, Steep 4 là 24 dB mỗi quãng tám.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đổi độ dốc high pass trong EQ 2 ở đâu?",
+      "condition": "Dùng bè đệm có nốt trầm. Giữ điểm cắt, so mức 2 với Steep 4 trên cùng đoạn. Giữ nguyên các band khác.",
+      "check": "So tiếng trầm dưới điểm cắt và thân hợp âm. Bật bass trở lại để xem cả hai còn phân biệt rõ không.",
+      "pitfall": "Thay cả tần số cắt lẫn độ dốc nên không biết thay đổi nào làm tiếng mỏng.",
+      "exception": "Gentle và Steep cùng bậc có thể khác ở gần điểm cắt dù cùng độ dốc danh định."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-eq-width",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "locator": "BW - Bandwidth",
+    "title": "Parametric EQ 2 Bandwidth",
+    "publisher": "Image-Line",
+    "topics": "bandwidth eq chỉnh bw độ rộng band bề rộng band độ rộng dải eq thu hẹp band mở rộng band",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:19.383319+00:00",
+    "checksum": "797a1689790b0ee5ed53218ff1917f03067b3f1cd43b321acfe8c512ec8fc621",
+    "section": "Parametric EQ 2 Bandwidth · BW",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Chọn một band dạng chuông trong Fruity Parametric EQ 2. Đưa chuột lên điểm band và cuộn để đổi bề rộng. Theo dõi BW.",
+    "revision": "dc820490125b71ecaa510ae16023a181a9acfeb6c6e7d717c4f57bf0e08f6e18",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm",
+    "concepts": [
+      "bandwidth eq",
+      "chỉnh bw",
+      "độ rộng band",
+      "bề rộng band",
+      "độ rộng dải eq",
+      "thu hẹp band",
+      "mở rộng band"
+    ],
+    "prerequisites": [
+      "Band hình chuông"
+    ],
+    "related_skills": [
+      "Màu âm"
+    ],
+    "objective": "So sửa hẹp một tiếng ngân với đổi màu cả vùng",
+    "beginner": "Một vết chỉnh hẹp tập trung hơn vào vùng nhỏ. Chỉnh rộng có thể làm đổi cả màu của câu đàn.",
+    "technical": "BW điều khiển bề rộng dải. Cố định tần số trung tâm và độ tăng giảm để so phạm vi ảnh hưởng quanh điểm giữa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao chỉnh BW để ít ảnh hưởng nốt bên cạnh trong EQ 2?",
+      "condition": "Chọn ba nốt gần nhau và chỉnh giảm nhẹ ở nốt giữa. So một band hẹp và một band rộng trên cùng câu.",
+      "check": "Lần lượt nghe hai nốt ngoài, rồi nghe đủ ba nốt. Xem đường EQ ở hai bên tâm thay đổi thế nào.",
+      "pitfall": "Tăng gain để tìm đúng nốt rồi quên trả về mức nghe an toàn.",
+      "exception": "Nhạc cụ có nhiều họa âm. Một band hẹp vẫn có thể chạm thành phần của nhiều nốt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-room-low",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "locator": "L.CUT (Low Cut)",
+    "title": "Reeverb 2 Low Cut",
+    "publisher": "Image-Line",
+    "topics": "low cut reverb low cut reeverb l cut reeverb đuôi vang bị ù đuôi vang bị đục cắt trầm của reverb lọc trầm tiếng vang vang bị đục",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:21.189738+00:00",
+    "checksum": "b29d9e41e4d3c2a39f5a7ff06dbdec7a23616382f1b4659827180a02d52dcd20",
+    "section": "Reeverb 2 Low Cut · L.CUT",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Mở Fruity Reeverb 2 trên đường vang. Tăng L.CUT từng ít một và so với vị trí cũ, giữ Decay và mức gửi cố định.",
+    "revision": "316f6e530d38420e54f1bb141d857a14be10e3e3b66a1241f6b73a6f53c73400",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "concepts": [
+      "low cut reverb",
+      "low cut reeverb",
+      "l cut reeverb",
+      "đuôi vang bị ù",
+      "đuôi vang bị đục",
+      "cắt trầm của reverb",
+      "lọc trầm tiếng vang",
+      "vang bị đục"
+    ],
+    "prerequisites": [
+      "Đường gửi hiệu ứng"
+    ],
+    "related_skills": [
+      "Độ rõ âm trầm"
+    ],
+    "objective": "Giảm phần trầm kéo đuôi mà giữ lực của cú đánh",
+    "beginner": "Hãy nghe phần còn lại sau cú đánh. Bạn có thể bớt tiếng trầm trong vang mà vẫn giữ cú đánh trực tiếp.",
+    "technical": "L.CUT giảm các thành phần thấp trước khi chúng đi vào bộ tạo vang. Đường tiếng trực tiếp tách riêng vẫn giữ được phổ gốc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đuôi vang bị ù khi thêm Reeverb 2 cho trống thì thử gì?",
+      "condition": "Cho kick và clap dùng chung đường vang. Dừng sau hai ô và so phần đuôi giữa hai mức L.CUT. Sau đó nghe lại cùng bass.",
+      "check": "Đối chiếu phần trầm ngay sau khi dừng và đầu kick khi bật lại. Tắt riêng đường vang để kiểm tra tiếng gốc.",
+      "pitfall": "Đặt bộ lọc trên cả nhóm trống rồi tưởng chỉ đuôi vang bị thay đổi.",
+      "exception": "Nếu tiếng đục vốn nằm ở âm trực tiếp, đổi L.CUT trên vang có thể không giải quyết được."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-room-delay",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "locator": "DELAY (Predelay)",
+    "title": "Reeverb 2 Predelay",
+    "publisher": "Image-Line",
+    "topics": "predelay reeverb pre delay reverb predelay reverb trễ đầu vang khoảng trễ tiếng vang tách đầu âm khỏi vang trễ trước vang",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:21.189738+00:00",
+    "checksum": "b29d9e41e4d3c2a39f5a7ff06dbdec7a23616382f1b4659827180a02d52dcd20",
+    "section": "Reeverb 2 Predelay · DELAY",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong Fruity Reeverb 2, tắt đồng bộ tempo nếu muốn so theo thời gian. Chỉnh DELAY và giữ thời gian tắt vang như cũ.",
+    "revision": "ef1eb6cbb76fdaf647bdbf83e7768f5baa62352f300a7d4c3a806bb19399b948",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "concepts": [
+      "predelay reeverb",
+      "pre delay reverb",
+      "predelay reverb",
+      "trễ đầu vang",
+      "khoảng trễ tiếng vang",
+      "tách đầu âm khỏi vang",
+      "trễ trước vang"
+    ],
+    "prerequisites": [
+      "Âm trực tiếp và âm vang"
+    ],
+    "related_skills": [
+      "Khoảng cách cảm nhận"
+    ],
+    "objective": "Để đầu tiếng đàn đi trước phản xạ đầu tiên",
+    "beginner": "Nghe tiếng gảy trước, rồi tìm lúc phần phòng bắt đầu xuất hiện. Tăng khoảng chờ có thể giúp bạn nhận rõ đầu tiếng.",
+    "technical": "Predelay đặt thời gian từ âm đầu vào đến phản xạ vang đầu tiên. Decay chi phối cách đuôi vang tắt dần.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tách đầu âm khỏi vang bằng DELAY của Reeverb 2 ra sao?",
+      "condition": "Dùng một tiếng gảy cách xa lần gảy sau. So DELAY rất ngắn với khoảng chờ dài hơn ở cùng mức vang.",
+      "check": "Gõ theo âm trực tiếp rồi chỉ ra khi nào bắt đầu nghe vang. Thử lại với câu dày để kiểm tra phần đệm có bị nhòe không.",
+      "pitfall": "Kéo dài Decay khi muốn dời thời điểm bắt đầu vang.",
+      "exception": "Khoảng chờ quá dài có thể thành một tiếng dội tách biệt. Không có giá trị đúng cho mọi bài."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-room-width",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "locator": "SEP (Stereo Separation)",
+    "title": "Reeverb 2 Stereo Field",
+    "publisher": "Image-Line",
+    "topics": "stereo separation reeverb sep trong reeverb độ rộng tiếng vang thu hẹp tiếng vang mở rộng tiếng vang độ rộng reverb độ rộng phần vang",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:21.189738+00:00",
+    "checksum": "b29d9e41e4d3c2a39f5a7ff06dbdec7a23616382f1b4659827180a02d52dcd20",
+    "section": "Reeverb 2 Stereo Field · SEP",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong Fruity Reeverb 2, thử hai vị trí SEP. Để nguyên pan, mức trực tiếp và lượng Wet.",
+    "revision": "6fb65912969812d980c6f29ff8301301b5a8be5efc137a7c8138be01a0d8aabf",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "concepts": [
+      "stereo separation reeverb",
+      "sep trong reeverb",
+      "độ rộng tiếng vang",
+      "thu hẹp tiếng vang",
+      "mở rộng tiếng vang",
+      "độ rộng reverb",
+      "độ rộng phần vang"
+    ],
+    "prerequisites": [
+      "Nghe stereo"
+    ],
+    "related_skills": [
+      "Kiểm tra mono"
+    ],
+    "objective": "Đổi bề rộng của phòng mà giữ nhạc cụ giữa sân khấu",
+    "beginner": "Hãy bám vào tiếng chính ở giữa rồi nghe phần phòng lan sang hai bên sau khi nó dừng.",
+    "technical": "SEP điều khiển độ tách stereo của phần vang. Tín hiệu trực tiếp đi ngoài phần xử lý vang không bị núm này thay đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn đổi độ rộng tiếng vang mà giữ tiếng chính ở giữa thì làm sao?",
+      "condition": "Dùng một âm mono đặt giữa với đuôi vang rõ. Thử thu hẹp rồi mở rộng phần phòng, phát cùng một đoạn trên tai nghe.",
+      "check": "So vị trí âm trực tiếp và độ lan của đuôi. Gộp mono để kiểm tra xem phần phòng còn đủ rõ không rồi trả về stereo.",
+      "pitfall": "Xoay Stereo Separation trên toàn Insert và vô tình thay đổi cả tiếng gốc.",
+      "exception": "Nếu tín hiệu vang gần như không có chênh lệch trái phải, khác biệt có thể nhỏ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-ping",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm",
+    "locator": "Ping pong",
+    "title": "Delay 3 Ping Pong",
+    "publisher": "Image-Line",
+    "topics": "ping pong delay qua lại echo qua lại tiếng vọng đổi bên vọng luân phiên delay trái phải delay đảo bên",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:22.974306+00:00",
+    "checksum": "9d5bbcd90325cd3729ce36eeb867bc15cd95d4f60ebcc435f0309dd61794973c",
+    "section": "Delay 3 Ping Pong · Ping pong",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Chọn Ping pong trong Fruity Delay 3. Với nguồn mono, thử đưa Pan lệch khỏi tâm. Bắt đầu ở mức nghe nhỏ và chỉ để vài tiếng lặp.",
+    "revision": "10ba33efc9a7d5ca66024c4e64cc1404a493870c790a268e8db0c95b19127b57",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm",
+    "concepts": [
+      "ping pong",
+      "delay qua lại",
+      "echo qua lại",
+      "tiếng vọng đổi bên",
+      "vọng luân phiên",
+      "delay trái phải",
+      "delay đảo bên"
+    ],
+    "prerequisites": [
+      "Đường tiếng vọng"
+    ],
+    "related_skills": [
+      "Chuyển động stereo"
+    ],
+    "objective": "Tạo tiếng vọng lần lượt đổi bên từ một tiếng mono",
+    "beginner": "Nhắm mắt và chỉ tay về phía tiếng vọng thứ nhất, sau đó tới tiếng thứ hai. Hai bên cần khác nhau mới nghe rõ chuyển động.",
+    "technical": "Ping pong đảo trái phải sau mỗi vòng trễ. Nguồn mono nằm chính giữa có thể khiến các lần đổi kênh nghe như nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao bật Ping pong trong Delay 3 mà tiếng vọng vẫn ở giữa?",
+      "condition": "Dùng một tiếng gõ ở giữa. So Pan giữa với Pan lệch ở cùng thời gian trễ và mức hồi tiếp thấp.",
+      "check": "Nghe tai nghe và ghi thứ tự các bên qua ba tiếng vọng. So lại khi về mono để kiểm tra nhịp lặp.",
+      "pitfall": "Đẩy feedback lên để cố tạo chuyển động trái phải.",
+      "exception": "Khi đường sau hiệu ứng bị gộp mono, đổi Pan ở delay có thể không còn cho cảm giác luân phiên."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-echo-filter",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm",
+    "locator": "Cutoff - Cutoff frequency",
+    "title": "Delay 3 Feedback Filter",
+    "publisher": "Image-Line",
+    "topics": "lọc tiếng vọng lọc trong feedback filter trong feedback cutoff delay 3 tiếng vọng tối dần tiếng lặp tối dần lọc từng tiếng lặp",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:31:22.974306+00:00",
+    "checksum": "9d5bbcd90325cd3729ce36eeb867bc15cd95d4f60ebcc435f0309dd61794973c",
+    "section": "Delay 3 Feedback Filter · Feedback Cutoff",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Mixing",
+    "genres": [],
+    "note": "Trong phần Feedback của Fruity Delay 3, chọn LP rồi hạ Cutoff vừa phải. Giữ hồi tiếp thấp và nghe ở mức nhỏ.",
+    "revision": "a7e49c237f1ef0caf20f2f6a3ccbe6e4e9902039962116405ecda7a882899b4c",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm",
+    "concepts": [
+      "lọc tiếng vọng",
+      "lọc trong feedback",
+      "filter trong feedback",
+      "cutoff delay 3",
+      "tiếng vọng tối dần",
+      "tiếng lặp tối dần",
+      "lọc từng tiếng lặp"
+    ],
+    "prerequisites": [
+      "Delay cơ bản"
+    ],
+    "related_skills": [
+      "Độ sáng âm sắc"
+    ],
+    "objective": "Để mỗi lần lặp bớt sáng hơn lần trước",
+    "beginner": "Hãy nghe phần cao của từng tiếng dội. Mỗi vòng có thể lấy bớt một phần độ sáng.",
+    "technical": "Bộ lọc nằm trong vòng hồi tiếp nên tín hiệu qua lọc thêm sau mỗi lượt. Với LP, phần cao có thể mờ dần nhanh hơn phần thấp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao cho tiếng vọng tối dần mà tiếng gốc vẫn sáng?",
+      "condition": "Dùng tiếng gõ có đầu sáng và thân trầm. So ba lượt vọng khi để Cutoff cao và thấp, giữ cùng thời gian trễ và lượng hồi tiếp.",
+      "check": "Nghe độ rõ của đầu tiếng so với thân ở các lượt một và ba. Đối chiếu tiếng ban đầu khi bỏ hiệu ứng.",
+      "pitfall": "Đặt EQ sau cả đường tiếng gốc lẫn vọng rồi tưởng chỉ các lần lặp bị tối dần.",
+      "exception": "Nếu mẫu gốc ít năng lượng cao, hiệu quả có thể khó nghe. Không tăng hồi tiếp để bù."
+    },
+    "evidence": "technical"
   }
 ]

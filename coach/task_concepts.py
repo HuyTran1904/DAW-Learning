@@ -24,6 +24,8 @@ _VOCAL="giọng|vocal|bè hát|hát|lời hát|giọng ca|lời ca|lời"
 _RNB="r b|rnb|neo soul|rhythm and blues"
 _WEB="javascript|webaudio|web audio|trình duyệt|audiocontext|browser|web audio api"
 _FL="fl studio|fl|fruity|piano roll|playlist|mixer|channel rack"
+_ECHO="delay|echo|tiếng lặp|tiếng vọng"
+_ROOM="reeverb|reverb|đuôi vang|tiếng vang"
 _PLAY="mẫu|tệp âm thanh|sample|đoạn thu|âm thanh|bản ghi|audio buffer|buffer"
 _ALT="thay|đổi|thay đổi|thế|thay thế|bỏ|thay cho"
 _GAP="im|ngắt|ngưng|dừng hẳn|dừng lại|lặng|khoảng trống|cắt|tắt|ngừng|rút hết|bỏ hết"
@@ -151,6 +153,23 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "MIDI":[("tệp mid|file mid|file midi|tệp midi","tạo|xuất|ghi ra|lưu|chuyển|phần mềm khác")],
     "LIMIT (Limiter Controls)":[("fruity|fl studio|master","limiter|giới hạn đỉnh|chặn đỉnh")],
     "30.40 Utility":[("ableton|live","gộp|mono|thu hẹp","trầm|thấp|bass|sub")],
+    "Playlist Clip Mute · Mute":[(_FL,"tắt|mute|bỏ tiếng","một đoạn|một clip|riêng clip|từng clip")],
+    "Playlist Song Loop · Song loop":[(_FL,"loop|lặp|lặp lại","bỏ|bỏ qua|trừ","mở đầu|intro|đoạn đầu")],
+    "Audio Clip Stretch · Stretch clips":[(_FL,"kéo giãn|co giãn|căng|kéo dài","clip|sample|file âm thanh|file audio|đoạn thu")],
+    "Audio Clip Crossfade · Create crossfade":[(_FL,"nối|ghép|chồng","audio|clip|đoạn thu","click|tách|khựng|mượt|liền mạch")],
+    "Mixer Polarity · Invert phase":[(_FL,"đảo pha|lật pha|đảo cực tính|đảo cực")],
+    "Mixer Stereo Routing · Swap channels":[(_FL,"đổi bên|đảo bên|đổi kênh|đảo kênh|hoán đổi","trái|phải|stereo")],
+    "Fruity Limiter Sidechain · Sidechain to this track":[("fruity limiter|fl studio|fl","sidechain|side chain|ducking"), (_FL,"kick|trống cái","bass|808","né|nhường|tụt xuống|hạ xuống|nhỏ đi|nhỏ xuống|lùi xuống")],
+    "Fruity Limiter Knee · KNEE":[("fruity limiter|limiter của fl","knee|chuyển vào nén")],
+    "Parametric EQ 2 Audition · Band solo on shift":[("peq2|peq 2|eq 2|eq2|parametric eq","solo|nghe riêng")],
+    "Parametric EQ 2 Slope · Filter Slope":[("peq2|peq 2|eq 2|eq2|parametric eq","độ dốc|slope|gentle|steep"), (_FL,"eq|lọc|bộ lọc","độ dốc|dốc hơn|cắt dốc|slope")],
+    "Parametric EQ 2 Bandwidth · BW":[("peq2|peq 2|eq 2|eq2|parametric eq","bw|bandwidth|độ rộng|bề rộng|thu hẹp|mở rộng"), (_FL,"eq","band|dải|vùng","độ rộng|thu hẹp|mở rộng|rộng hơn|hẹp hơn")],
+    "Reeverb 2 Low Cut · L.CUT":[("reeverb|reeverb 2|reverb 2","low cut|l cut|lọc trầm|cắt trầm|bị ù|bị đục"), (_FL,_ROOM,"cắt|giảm|lọc|bớt","bass|trầm|dải thấp")],
+    "Reeverb 2 Predelay · DELAY":[("reeverb|reeverb 2|reverb 2","predelay|pre delay|trễ đầu|khoảng trễ"), (_FL,_ROOM,"predelay|pre delay|độ trễ đầu|trễ đầu")],
+    "Reeverb 2 Stereo Field · SEP":[("reeverb|reeverb 2|reverb 2","độ rộng|thu hẹp|mở rộng|sep"), (_FL,_ROOM,"mở rộng|thu hẹp|rộng hơn|hẹp hơn|độ rộng|lan rộng")],
+    "Delay 3 Ping Pong · Ping pong":[("delay 3|fruity delay","qua lại|đổi bên|ping pong|trái phải"), (_FL,_ECHO,"hai bên|2 bên|trái phải|chạy qua|qua lại|đổi bên|ping pong"),(_FL,_ECHO,"trái","phải")],
+    "Delay 3 Feedback Filter · Feedback Cutoff":[("delay 3|fruity delay","lọc|cutoff|tối dần|filter"), (_FL,_ECHO,"tối dần|đục dần|bớt sáng|lọc feedback|lọc hồi tiếp")],
+    "Mixer Automation Timing · Compensate automations":[("automation|đường điều khiển","bị trễ|độ trễ|bù trễ|lệch|pdc")],
     "Fruity Parametric EQ 2":[("fruity|fl studio|fl","eq hai|eq 2|peq2|parametric eq|equalizer")],
     "Operator":[("ableton|live","fm|điều tần|bốn bộ dao động|operator")],
     "Simpler":[("simpler","sample|mẫu|attack|đầu tiếng|chơi mẫu")],

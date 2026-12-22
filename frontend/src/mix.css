@@ -151,6 +151,20 @@ main .mixCoach label input[type="checkbox"] {
   color: #78c8d9;
   display: block;
 }
+.coachPlayer .channelKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 6px 0;
+  font-size: 13px;
+  color: #b8cce4;
+}
+.channelKey span:first-child {
+  color: #78c8d9;
+}
+.channelKey span:last-child {
+  color: #c4acff;
+}
 .coachPlayer .beatPrompt {
   margin: 8px 0 12px;
   color: #e2edff;

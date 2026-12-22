@@ -83,7 +83,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return Intent(text, "", "knowledge")
     if has("quantize|quantise|quantizer") and not has("ableton|live 12|swing|groove"):
         return lesson("quantize","fl-quant")
-    if has("peq2|peq 2|fruity parametric eq 2"):
+    eq_control = has("solo|nghe rieng|bandwidth|bw|do doc|slope|gentle|steep|be rong|do rong|thu hep band|mo rong band")
+    if has("peq2|peq 2|fruity parametric eq 2") and not eq_control:
         return lesson("eq","fl-peq2")
     # Identify the recording task before matching "MIDI", "pattern" or
     # "automation" alone. The score logger only holds note events.
@@ -132,7 +133,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if has("event editor|event automation|edit events|turn into automation clip") and not has("lfo"):
         return lesson("event-edit","fl-event")
     hold_curve = has("automation|tu dong hoa") and has("hold|nhay bac|giu muc roi nhay|chuyen muc tuc thi")
-    if not hold_curve and not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
+    delayed_control = has("automation") and has("tre|lech|bu tre|pdc")
+    if not (hold_curve or delayed_control) and not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
     if (has("luu|xuat|export|ghi ra|chuyen sang") and re.search(r"\.mid\b",q)
             and not has("wav|mp3|flac|ogg|m4a|audio")):

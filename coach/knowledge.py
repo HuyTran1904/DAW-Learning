@@ -600,7 +600,27 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
         return version,[]
     # Exclude unrelated products *before* the lexical cutoff. A generic
     # control name such as Attack occurs in many unrelated manuals.
-    current=[r for r in catalog_rows if compatible(r["id"], r.get("daw"))]
+    # When a named control matches, do not substitute an overview of the
+    # same plugin. This also protects against a revoked control chapter.
+    current = [r for r in catalog_rows if compatible(r["id"], r.get("daw"))]
+    mix_matches = [r for r in current if r["section"] in relations and r["skill"] == "Mixing"
+                   and r["id"].startswith("fl-") and r.get("require_concept")]
+    if len(mix_matches) > 1:
+        # A contrast can share one plugin name across several controls. Only
+        # narrow an ambiguous match if the retained clause identifies a task.
+        # Keep platform checks, inputs for measurement and other skills intact.
+        positive, removed = re.subn(
+            r"\bkh[oô]ng\s+(?:muốn|muon|cần|can|dùng|dung)\b.*?(?=[,;.!?]|\b(?:mà|ma|nhưng|nhung)\b|$)",
+            " ", intent.original, flags=re.I,
+        )
+        if removed:
+            wanted = facets(positive, daw=preferred)
+            retained = [r for r in mix_matches if r["section"] in wanted]
+            if retained and len(retained) < len(mix_matches):
+                current = mix_matches = retained
+    controls = [r for r in mix_matches if "/plugins/" in r["url"]]
+    if controls:
+        current = controls
     dictionary=vocabulary(tuple(sorted({fold(t) for row in current for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
     keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())

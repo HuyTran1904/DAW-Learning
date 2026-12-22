@@ -220,3 +220,18 @@ amDialogues chạy qwen2.5:0.5b thật qua Ollama. 50/50 hội thoại đạt ki
 Phiếu mới ở `.local-grading/road35/amDialogues/page/index.html`. Thư mục kết quả đi kèm là `.local-grading/road35/amDialogues/review`. Không gửi phiếu đi. amReviewAudit mở bằng Edge ở 1366×768, duyệt đủ 50 mục, mỗi mục có mười tiêu chí và vùng ghi chú chưa điền. Không có tràn ngang, lỗi JavaScript hay truy cập mạng. Kiểm tra giao diện không đọc nội dung từng câu để tinh chỉnh.
 
 amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lượt toàn bộ bắt đầu trước thay đổi tách câu lặp. Kiểm tra sau sửa gồm amSeparate 11/11 (có ca hồi quy mới), amLastPC, amLastEdge tám câu và amFinalHttp 409 thẻ. Không cộng dồn các bộ có ca trùng nhau. amDialogues đạt 50/50 tự động. Chưa có kết quả thẩm định độc lập.
+
+## 2026-12-22 · FL Studio, bố cục và mixing trên PC
+
+- mixPC449 đã build và chạy Edge 97/97 ca PC với hai worker. mixPCFinal449 build lại sau sửa tìm kiếm theo cách nói tự nhiên, chạy lại 9/9 ca Coach. mixLint đạt lint và 30/30 unit. Đã xem ảnh thẻ sidechain, biến thể dạng sóng hai kênh và chế độ giấu đáp án. Log Vite báo bỏ qua chỉ thị use client của React Router, build thành công.
+- mixLastHttp449 xác nhận thao tác mở lại 449/449 thẻ có đúng chương, URL, giải thích, bài tập và phép kiểm tra, trung vị 19,4 ms, p95 29,1 ms khi chạy cục bộ. 322/322 câu và mục tiêu công khai của FL Studio trả đúng chương. Các lượt mở lại theo định danh và nội dung đã biết không đo độ chính xác truy vấn mới.
+- mixModel449 thử 25 bài mới trên Edge với 25 lượt ngoại tuyến và 25 lượt Ollama qwen2.5:0.5b. Không ghi nhận lỗi nguồn, thiếu bằng chứng, yêu cầu ra ngoài máy hay tự sinh nhận xét bản thu. flSoundEdge449 giải mã 42 WAV của 21 cặp bằng OfflineAudioContext, kiểm tra số kênh, thời lượng, năng lượng, phát A và B trên trình duyệt và kiểm tra đồng hồ phát. Chưa đo tín hiệu tại đầu ra phần cứng.
+- mixFinalGates449 đạt dev 150/150 và dialogue 50/50, scope 30 ngoài phạm vi và 30 cần làm rõ không có lỗi. fresh, validation, test, holdout và blind qua. Held FAIL ở Hit@1 84% và MRR@5 0,8778, Hit@3 đạt 92%. Độ chính xác nguồn và chất lượng dạy học vẫn cần thẩm định độc lập.
+
+### Kiểm tra sau khi bổ sung từ điển và xử lý phủ định
+
+mixVerifiedHttp449 kiểm tra lại 449/449 thẻ, 322/322 đầu vào FL công khai trên chỉ mục 46b3b20ada93. Trung vị 17,8 ms và p95 24,4 ms cho thao tác mở lại thẻ trong lần chạy này. mixVerifiedGates449 giữ nguyên kết quả các cổng đánh giá ở trên, bao gồm FAIL của held. Không dùng số lượt mở lại đúng chương để bù lỗi held.
+
+mixVerifiedModel449 mở 31 câu trên Edge, gồm 25 tình huống mới và sáu câu có ý phủ định. Cả 31 lượt ngoại tuyến và 31 lượt với qwen2.5:0.5b đều trả đúng chương, chỉ mục, nguồn, phép kiểm tra và bài tập. Đã xem ảnh chụp bài Delay 3 Ping pong. Việc đối chiếu này không chứng nhận nội dung trả lời của mô hình trong mọi tình huống.
+
+Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.

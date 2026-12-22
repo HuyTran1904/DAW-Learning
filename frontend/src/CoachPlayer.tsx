@@ -8,17 +8,22 @@ import type { CoachClip } from "./models";
 function analyze(clip: CoachClip) {
   const raw = Uint8Array.from(atob(clip.wav), (c) => c.charCodeAt(0));
   const view = new DataView(raw.buffer);
-  const peaks = new Float32Array(360);
+  const peaks = [new Float32Array(360)];
   let energy = 0,
     count = 0;
   for (let p = 12; p + 8 <= raw.length;) {
     const size = view.getUint32(p + 4, true);
     if (p + 8 + size > raw.length) break;
+    if (view.getUint32(p) === 0x666d7420 && size >= 4 && view.getUint16(p + 10, true) === 2) {
+      peaks[1] = new Float32Array(360);
+    }
     if (view.getUint32(p) === 0x64617461) {
       for (let j = 0; j + 4 <= size; j += 4) {
         const sample = view.getFloat32(p + 8 + j, true);
-        const i = Math.floor((j * peaks.length) / size);
-        peaks[i] = Math.max(peaks[i], Math.abs(sample));
+        const channel = peaks[count % peaks.length];
+        const frame = Math.floor(count / peaks.length);
+        const i = Math.floor((frame * channel.length * peaks.length * 4) / size);
+        channel[i] = Math.max(channel[i], Math.abs(sample));
         energy += sample * sample;
         count++;
       }
@@ -28,9 +33,9 @@ function analyze(clip: CoachClip) {
   }
   return {
     rms: count ? Math.sqrt(energy / count) : 0,
-    shape: Array.from(peaks, (x, i) =>
+    shapes: peaks.map((channel) => Array.from(channel, (x, i) =>
       x ? "M" + i + " " + (30 - 29 * x) + "v" + 58 * x : "",
-    ).join(" "),
+    ).join(" ")),
   };
 }
 
@@ -58,6 +63,7 @@ export function CoachPlayer({
   const [showSteps, reveal] = useState(true);
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
+  const stereo = data[index].shapes.length === 2;
   const arrangement = blind ? null : clips[index].arrangement;
   const harmony = blind ? null : clips[index].harmony;
   const divisions = harmony && harmony.length > 8 && harmony.every((label, i) => label === String(i))
@@ -300,6 +306,13 @@ export function CoachPlayer({
           )}
         </div>
       )}
+      {!blind && stereo && (
+        <div className="channelKey">
+          <span>Trên · Trái</span>
+          <span>Dưới · Phải</span>
+          Nên dùng tai nghe stereo
+        </div>
+      )}
       {!blind && (
         <svg
           viewBox="0 0 360 60"
@@ -307,8 +320,12 @@ export function CoachPlayer({
           role="img"
           aria-label={"Dạng sóng " + clips[index].name}
         >
-          <path d="M0 30H360" stroke="#728599" strokeWidth=".35" />
-          <path d={data[index].shape} stroke="currentColor" strokeWidth=".78" />
+          {data[index].shapes.map((shape, channel) => (
+            <g key={channel} transform={stereo ? `translate(0 ${channel * 30}) scale(1 .5)` : undefined}>
+              <path d="M0 30H360" stroke="#728599" strokeWidth={stereo ? 1 : .35} />
+              <path d={shape} stroke={channel ? "#c4acff" : "currentColor"} strokeWidth=".78" />
+            </g>
+          ))}
           <path
             d={"M" + (position / length) * 360 + " 0v60"}
             stroke="#ffd699"

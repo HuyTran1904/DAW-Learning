@@ -239,3 +239,9 @@ Hỏi **19-tone**, nghe A và B, chọn từng bậc rồi bật nghe giấu đ�
 Mở **Tìm bài học**, bật **Chỉ FL Studio** và **Có mẫu A/B** rồi chọn **Bố cục**. Thử bài “Bỏ một lần lặp để tạo khoảng trống trước khi trở lại”. Nhấn **Nghe ví dụ A/B**. Chọn ô ba rồi bật B. Đếm bốn phách khi trống nghỉ, gõ cùng lúc trống trở lại và so với A.
 
 Mỗi hàng hiển thị đỉnh âm của một bè theo từng nốt móc kép, so với đỉnh cao nhất trong chính bè đó. Dùng sơ đồ để tìm thời điểm vào hoặc ngắt, tránh so âm lượng giữa hai hàng theo chiều cao. Bỏ chọn **Hiện sơ đồ bố cục** để tự đếm. Chế độ giấu đáp án ẩn cả dạng sóng. Cuối cùng, thử tắt một Clip trống trên bản sao Playlist và nghe xem đuôi vang có che khoảng nghỉ không.
+
+## Phân biệt tiếng vọng đổi bên bằng tai nghe
+
+Trong Studio, chọn FL Studio và hỏi “Làm sao tạo tiếng vọng đổi bên với nguồn mono?”. Mở **Nghe ví dụ A/B**. Đặt mức nghe nhỏ, nghe A để nhận ra tiếng gốc ở giữa. Đổi sang B và đếm bốn tiếng vọng. Đọc dạng sóng từ trái sang phải theo thời gian. Hàng trên màu xanh là tai trái, hàng dưới màu tím là tai phải. Mỗi hàng biểu diễn đỉnh tín hiệu của một kênh. Độ cao không trực tiếp cho biết âm nghe to đến đâu.
+
+Chọn **Thử nghe giấu đáp án**, nghe A, B và X trước khi chọn. Nếu khó phân biệt, kiểm tra chế độ mono của thiết bị rồi thử lại với tai nghe stereo. Sau đó thử trên một nguồn mono trong Fruity Delay 3 và so với ví dụ ở cùng mức nghe. Mẫu nghe minh họa hướng di chuyển, không tái tạo thuật toán của plugin. Một lượt đúng chưa đủ kết luận đã thành thạo.

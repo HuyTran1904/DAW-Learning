@@ -146,3 +146,12 @@ Khi kiểm thử ký hiệu trực tiếp, “trong khi” cũng bị nhận là
 ### 2026-12-22 · Xuất bản master trong Audacity
 
 Hai câu hỏi về xuất từng kênh hoặc toàn bài từng bị gửi sang FL Studio khi đã nêu Audacity. Chặn nhánh mặc định đó với Audacity và kiểm tra chéo FL Studio, Ableton Live và Cubase. Ảnh Edge amPC phát hiện “Việc nên thử trước” lặp nguyên xác minh. amRed thất bại trước khi sửa. Giữ riêng thao tác nếu ghi chú nguồn ghép đúng nguyên văn hai trường. amSeparate 11 đạt, amLastPC qua và đã xem ảnh sửa. Không thay đổi các đoạn diễn giải hoặc điều kiện đo.
+
+## 2026-12-22 · Tìm bài theo thao tác FL Studio
+
+- Khi thu hồi chương BW, kết quả có thể lùi về bài EQ tổng quát. mixChecks tái hiện lỗi sau rollback. Đã lọc theo chương điều khiển khớp trước khi kiểm tra quyền. mixGuard kiểm tra tình huống thiếu nguồn.
+- Một số mô tả kết quả bị chuyển sang bài chung hoặc công cụ khác. Trong mixNaturalRed, 15/18 cách hỏi mới sai. Bổ sung tổ hợp từ chỉ tác vụ, đối tượng và kết quả trong coach/task_concepts.py. mixNaturalGreen đạt 18/18. Các câu trên là hồi quy công khai, không thuộc thước đo held.
+- Trình phát trước đây gộp đỉnh hai kênh. Dùng hai hàng chung trục thời gian cho WAV stereo, giữ RMS toàn tín hiệu. Kiểm tra bốn tiếng vọng ở 0,5, 1, 1,5 và 2 giây. Chế độ giấu đáp án ẩn cả hai hàng và chú giải.
+
+- mixNegRed449 phát hiện 3/9 ca sai khi nhắc hai thao tác nhưng từ chối một thao tác. Chỉ thu hẹp lựa chọn trong nhóm điều khiển FL khi mệnh đề còn lại vẫn xác định được thao tác muốn làm. Kiểm tra cả trường hợp “không chỉ … mà còn …”. mixNegGreen449 qua 60/60.
+- mixFullFinal449 có 1 lỗi trên 1.920 ca. Sáu chương Mixer và Playlist đã khai báo trong task_concepts nhưng thiếu từ tương ứng ở music_terms. Đã đồng bộ hai bảng và tạo lại chỉ mục. Giữ nguyên kiểm thử yêu cầu mọi tổ hợp từ đều có mục từ điển.
