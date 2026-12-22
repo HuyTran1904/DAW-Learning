@@ -92,17 +92,25 @@ def generate(client: LocalOllama, result: Advice, question: Question) -> str:
     return reflection
 
 
+def _blocked(question: str, genre: str = "") -> bool:
+    # Folding the Vietnamese courtesy particle "ạ" into A would turn the
+    # controller's X axis into an ABX query. Do not discard actual A/B labels.
+    if "fruity x-y controller" in question.casefold():
+        question = re.sub(r"\s+ạ(?=[?!. ]*$)", "", question)
+    return bool(BLOCK.search(fold(question + " " + genre)))
+
+
 def needs_audio(q: Question) -> bool:
     return (q.context=="studio" and resolve(q).intent().kind=="measure"
-            and not BLOCK.search(fold(q.question+" "+q.genre)))
+            and not _blocked(q.question, q.genre))
 
 
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
           root: Path=kb.DEFAULT, *,client: LocalOllama|None=None) -> Advice:
     resolved=resolve(q)
-    if resolved is q and followup(q) and not BLOCK.search(fold(q.question)):
+    if resolved is q and followup(q) and not _blocked(q.question, q.genre):
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)
-    if resolved is not q and BLOCK.search(fold(q.question+" "+q.genre)):
+    if resolved is not q and _blocked(q.question, q.genre):
         resolved=q
     turn = followup(q) if resolved is not q else ""
     hosts = kb.platforms(kb.phrases(q.question)) if turn else set()
@@ -148,7 +156,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         result=Advice(scope="ear",summary="Nghe tiếng vỗ tay ở giây 0,5. Chú ý độ sáng của âm.",
                       next_action="Nghe A rồi B tại cùng mốc, sau đó thử X.",verify="Đổi thứ tự nghe và tự chọn bản giống X.",
                       lesson_id="spectrum")
-    elif BLOCK.search(text+" "+fold(q.genre)):
+    elif _blocked(q.question, q.genre):
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
     elif (re.search(r"\b(game|gia ban|mua ban|choi dien tu)\b",text) or re.search(r"\bbán đàn\b",q.question.lower())) and not re.search(r"\b(nhac nen|sound design|am thanh|phoi khi)\b",text):
         return clarify("Đây không phải yêu cầu luyện âm thanh.","Hãy nêu bài tập âm nhạc hoặc thao tác DAW muốn thử.")

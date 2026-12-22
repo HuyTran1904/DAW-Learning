@@ -20,6 +20,7 @@ def test_public_navigation_requires_correct_chapter_and_evidence(
     result = navigation.measure(tmp_path)
     assert result["cards"] == 3 and result["fl_cards"] == 1
     assert navigation.complete(result)
+    assert result["beginner_prompts"] == 3
     for key in ("selected", "selected_explanations", "selected_checks",
                 "selected_locators", "selected_without_measurement",
                 "fl_cards", "fl_prompts", "fl_objectives"):

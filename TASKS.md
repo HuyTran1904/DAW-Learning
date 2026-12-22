@@ -847,3 +847,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] genreHatGreen500 qua 64/64 kiểm thử chuyên biệt, genreReopen500 qua 64/64 biến thể công khai. genreAgain500 kiểm tra hai luồng Edge sau sửa vị trí thông báo. finalHttp500 qua 48 lượt từ 16 tình huống và 508 thẻ trên http://127.0.0.1:8821/studio/analyze. finalLint500 qua lint và 30 unit.
 - [x] 9bf19f2. finalFull500part0–3 qua 2.124 kiểm thử. finalEdge500 build và 103/103 Edge với ba worker. Có một lần WinError 10054 ở thao tác đóng socket phía máy chủ. Xem QA-REPORT.md. finalModel500 đạt 16 tình huống ở hai chế độ. localMini500 dùng thư viện ONNX đã có sẵn.
 - [ ] P3 vẫn FAIL ở ba chỉ tiêu truy xuất độc lập. P4–P8 còn thực hiện. P9 chưa có đánh giá thực. P10 chưa phát hành.
+
+## 2026-12-22 · Câu hỏi có lời dẫn
+- [x] F86a118 là mốc trước sửa. phrasesProbe1 có 161/508 câu lệch chương đầu khi thêm lời dẫn. requestsRed1 có bảy ca hỏng. Sửa coach/exercise_match.py và coach/intent.py, giữ nguyên câu gốc khi kiểm tra phần mềm, phạm vi và thời gian. Phân biệt hư từ ạ với đáp án A trong api/coaching.py. Bổ sung kiểm tra trong tools/study_navigation35.py và kiểm thử Python, Edge.
+- [x] requestsGreen2 qua 69, requestsGreen4 qua 36 có một số ca chạy chung. requestsAPI4 đúng 508 câu và 508 mục tiêu, trong đó 32 mục tiêu chỉ gợi ý chọn đúng sản phẩm. requestsNav4 đủ 508/508 cả câu có lời dẫn. requestsPC4 build và qua 7/7, đã xem fl-xy.png. Đây là câu công khai. Không tính vào kết quả độc lập.
+- [ ] Thử thêm các câu tự diễn đạt khi không biết tên tính năng. Giữ nguyên tập đánh giá độc lập.

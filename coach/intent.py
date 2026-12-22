@@ -228,7 +228,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         q=re.sub(r"(?<![\w:.,-])[1-9]\d*(?:[.,]\d+)?\s*:\s*1(?![\w:]|[.,]\d)", " ", q)
     # Folded "tai" also occurs in "bằng tai" and "tại sao". It only
     # introduces a position here when it actually precedes a number.
-    if not has(r"giay|ms|s|o nhip(?: thu)?\s+\d+|tai\s+\d+|luc|tu|den|mono|stereo|peak|file|tep"):
+    if not has(r"giay|ms|s|o nhip(?: thu)?\s+\d+|(?:tai|tu|den)\s+\d+|luc|mono|stereo|peak|file|tep"):
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
         q=re.sub(r"\b(?:phach|snare|clap|backbeat) (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)

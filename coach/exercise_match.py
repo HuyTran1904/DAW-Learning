@@ -30,6 +30,42 @@ _TERMS = (
 _ALIASES = tuple((re.compile(r"\b(?:" + pattern + r")\b"), term) for pattern, term in _TERMS)
 
 
+# Peel off only complete conversational phrases. The unmodified question
+# still governs intent, time ranges, software, permissions and ranked search.
+_PERSON = r"(?:em|minh|toi)"
+_INTRO = re.compile(
+    rf"(?:(?:{_PERSON} (?:moi hoc|moi bat dau|la nguoi moi)|"
+    rf"(?:cho )?{_PERSON} (?:xin hoi|hoi)|"
+    rf"(?:(?:{_PERSON} (?:can|muon)|ban) )?(?:huong dan|giai thich|chi cach)"
+    rf"(?: (?:giup |cho )?{_PERSON})?(?: cach)?)"
+    r"(?:[,:.!?] *| +))"
+)
+_OUTRO = re.compile(
+    r" (?:thi (?:nen )?bat dau tu dau|voi nhe|voi a|vay a|giup (?:em|minh|toi)(?: voi)?)$"
+)
+
+
+def _request_body(text: str) -> str:
+    body = " ".join(unicodedata.normalize("NFC", text).split()).rstrip(" ?!.")
+    # Preserve note names and Unicode symbols even where ASCII folding
+    # changes the number of characters. Never strip a bare A or an Em chord.
+    plain = fold(body)
+    if len(plain) != len(body):
+        # Symbols such as ♯ and ♭ may disappear from the folded string.
+        # Keep their positions while matching the margins, never the notes.
+        plain = "".join(fold(c) or "_" for c in body)
+        if len(plain) != len(body):
+            return text
+    while match := _INTRO.match(plain):
+        body, plain = body[match.end():], plain[match.end():]
+    if body.endswith(" ạ") and not plain.endswith((" voi a", " vay a")):
+        body, plain = body[:-2], plain[:-2]
+    if match := _OUTRO.search(plain):
+        if not body.endswith((" A", " a")) or (body.isascii() and body.endswith(" a")):
+            body = body[:match.start()]
+    return body
+
+
 def key(text: str) -> str:
     # Do not drop alterations (C#/Cb), level signs or time signatures.
     normalized = text.replace("♯", "#").replace("♭", "b").replace("−", "-").replace("–", "-").replace("—", "-")
@@ -61,7 +97,10 @@ def matching_exercise(query: str, catalog: list[dict]) -> tuple[str, str] | None
         return None
     prompts = tuple((r["id"], r["section"], r["exercise"]["question"])
                     for r in catalog if r.get("exercise"))
-    return _directory(prompts).get(phrase)
+    directory = _directory(prompts)
+    if phrase in directory:
+        return directory[phrase]
+    return directory.get(key(_request_body(query)))
 
 
 def _label(text: str) -> str:
@@ -92,4 +131,8 @@ def matching_label(query: str, catalog: list[dict]) -> tuple[str, str] | None:
         return None
     metadata = tuple((r["id"], r["section"], r.get("objective", ""))
                      for r in catalog if r.get("exercise"))
-    return _labels(metadata).get(_label(query))
+    labels = _labels(metadata)
+    exact = _label(query)
+    if exact in labels:
+        return labels[exact]
+    return labels.get(_label(_request_body(query)))

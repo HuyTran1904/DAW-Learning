@@ -15,6 +15,7 @@ def measure(root: Path) -> dict[str, int | str]:
     direct = first = in_five = primary = 0
     explained = checked = located = unmeasured = 0
     fl_cards = fl_prompts = fl_objectives = 0
+    beginner_prompts = 0
     for card in cards:
         source = kb.recall(card.topic, root)[1]
         if len(source) != 1 or source[0]["section"] != card.section:
@@ -49,10 +50,16 @@ def measure(root: Path) -> dict[str, int | str]:
         in_five += any(matches)
         answer = coach(Question(question=card.prompt), root=root)
         primary += bool(answer.sources and answer.sources[0].id == expected)
+        # Conversational wording must not change the source or bypass DAW checks.
+        request = "Em mới học, " + card.prompt.rstrip(" ?.") + " thì nên bắt đầu từ đâu ạ?"
+        beginner = coach(Question(question=request, daw="FL Studio" if card.daw == "FL Studio" else ""), root=root)
+        beginner_prompts += bool(beginner.sources and beginner.sources[0].id == expected
+                                 and beginner.sources[0].url == target_url and beginner.index_version == version
+                                 and beginner.verify and not beginner.observations)
         if generation != version or kb.active(root) != version:
             raise ValueError("index changed during navigation check")
     return dict(version=version, cards=len(cards), selected=direct, prompt_first=first,
-                prompt_top5=in_five, prompt_primary=primary,
+                prompt_top5=in_five, prompt_primary=primary, beginner_prompts=beginner_prompts,
                 selected_explanations=explained, selected_checks=checked,
                 selected_locators=located, selected_without_measurement=unmeasured,
                 fl_cards=fl_cards, fl_prompts=fl_prompts, fl_objectives=fl_objectives)
