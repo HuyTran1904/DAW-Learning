@@ -7,11 +7,12 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 411 bản ghi, 409 bài có trường giảng dạy, 373 URL của bài, 19 tên nhà xuất bản trong toàn kho. 17 nhóm xuất bản có bài thuộc phân bổ chính sau đối chiếu nguồn và tên miền. Chưa kiểm định độc lập về quyền sở hữu. 401 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35, nhạc lý 70/70, mastering 25/25 và luyện tai 20/20. Thiếu 99 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
-| P3 | FAIL | 126/150 Hit@1, 138/150 Hit@3, .8778 MRR@5. Hit@3 đạt, Hit@1 và MRR chưa đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
-| P4–P5 | IN_PROGRESS | 409 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
-| P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe quãng, hợp âm ba, thế đảo và 9 cặp bài nhịp có lưới đồng bộ. Có 4 bài đối âm nghe riêng từng bè. Có 56 cặp A/B theo yêu cầu, hỗ trợ nghe giấu đáp án và tách các bước thực hành có nguồn. Có thể chọn bài theo nhóm kỹ năng và tìm không dấu theo tên gọi khác hoặc tỉ lệ trên máy. Chưa thẩm định thực tế nhiều ngày. |
-| P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
+| P2 | Đạt số lượng, chờ thẩm định | 510 bản ghi, 508 bài có cấu trúc, 396 URL. Đủ 500/500 theo 11 nhóm và tám bài bổ trợ. Có 220 thẻ FL Studio. 17 nhà xuất bản theo danh mục tên miền. Cần xác nhận độc lập về nguồn, nội dung và quyền sử dụng. |
+| P3 | FAIL | f21f53b, Hit@1 126/150 (84%), Hit@3 138/150 (92%, đạt), MRR@5 0,8778. Thiếu hai câu đúng đầu để đạt 85%, còn phải nâng MRR lên 0,90. MiniLM chỉ dùng khi bật và có quyền, FTS5 mặc định. |
+| P4–P5 | IN_PROGRESS | 50/50 hội thoại hai lượt qua kiểm tra tự động. 88 lượt dùng qwen2.5:0.5b trên CPU, hai lượt hướng dẫn ngoại tuyến và mười lượt hỏi lại. Chưa kiểm chứng toàn bộ diễn giải và chất lượng dạy. |
+| P6–P8 | IN_PROGRESS | Tự đánh giá và mở lại đúng chương theo lịch, 151 cặp nghe tại chỗ gồm 94 cặp FL Studio, đo WAV, stem và MIDI, 21 tiêu chí nghe cho bảy loại bài và ba nhóm thể loại. Chưa nghiệm thu qua nhiều buổi học thực tế. |
+| P9 | NOT_RUN cho phần thẩm định độc lập | Đã tạo phiếu cho 50 hội thoại, không có điểm của người học hoặc giáo viên. Kiểm mã trích dẫn chưa đủ để xác minh nội dung. |
+| P10 | BLOCKED | Còn thiếu ngưỡng P3 và nghiệm thu thực tế. Chưa phát hành. Xem [kết quả gần nhất](QA-REPORT.md#kiem-tra-pc-f21f53b). |
 
 ## Bảng lịch sử ở 7cc0d64
 
@@ -293,3 +294,6 @@ Chỉ mục ee04976bcf94 giữ nguyên. coach/knowledge.py khớp cụm dài và
 Đã lưu fc1721b và kiểm ngữ cảnh câu hỏi. 259/259 ca qua sau sửa nhận dạng Project Picker. Chưa qua P3, chưa thẩm định P9.
 
 b8e5ef5 sửa nhầm từ tiếng Việt. API có review_topic cho bài một nguồn. Đã mở lại cùng bài từ Lịch ôn dù đổi phiên. Hoàn tác khi đổi hồ sơ, không đưa phép đo lịch sử vào bài mới. Chưa thẩm định bởi người dùng thực tế.
+
+## 2026-12-22 · f21f53b
+6bc6807 lưu cơ chế tự ôn. fa1f0eb nhận trích đoạn đã học. f21f53b sửa nhận dạng thử/thứ/thu và bổ sung ca kiểm trình duyệt. P3 tăng một câu ở Hit@1 và Hit@3 so với fa1f0eb. Còn thiếu Hit@1 và MRR@5. Xem EVALUATION.md và NEXT.md. Bản thử 8832 tách khỏi thư viện cá nhân.

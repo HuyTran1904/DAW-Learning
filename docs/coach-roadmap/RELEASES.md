@@ -138,3 +138,6 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 ## Checkpoint PC · 85a16cb
 ce794eb ưu tiên bằng chứng từ bài nộp. af508bc chọn đúng bước khi chuyển giữa FL Studio, Audacity và Ableton Live. 85a16cb đồng bộ bộ lọc vector và chẩn đoán P3. Bản thử ở 8831 dùng FTS5 mặc định, đã bật trước thay đổi đường MiniLM tùy chọn. Chưa phát hành hoặc đẩy GitHub.
+
+## Mốc thử nghiệm PC · f21f53b
+fc1721b khôi phục tìm cụm dài và từ có dấu câu. b8e5ef5 phân biệt ngữ cảnh tiếng Việt. 6bc6807 cho tự ôn trước khi xem đáp án. fa1f0eb nhận câu nhắc lại nội dung chương. f21f53b phân biệt thử MIDI Out với thu nốt. Cổng 8832 chỉ phục vụ máy cục bộ bằng thư viện riêng. Không thay cơ sở dữ liệu học, mô hình mặc định hay quyền nguồn. Tạm chặn phát hành do Hit@1, MRR và thiếu thẩm định.

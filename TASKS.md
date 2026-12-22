@@ -909,16 +909,20 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] Lưu checkpoint PC 85a16cb. Kiểm tra git diff --check và HTTP 200 tại cổng 8831.
 
 - [x] Truy xuất được 39 khóa từng bị giới hạn năm từ hoặc dấu câu. Bộ mở 34 câu từ 21 lên 34 đúng nguồn đầu, cả hai dạng có và không dấu. phraseSuite qua 263/263, conceptKeysEval1 qua điều hướng, phạm vi và hội thoại. P3 vẫn FAIL.
-- [ ] Kiểm tra cụm dẫn “muốn học về”, phân biệt lệnh vẽ và cú đánh muộn. Không dùng held để tinh chỉnh.
+- [x] Đã kiểm cụm dẫn “muốn học về”, phân biệt lệnh vẽ và cú đánh muộn trên tập phát triển.
 
 - [x] fc1721b khôi phục khóa dài. Tách muốn/muộn và về/vẽ, loại từ dẫn “người mới” khi nhận dạng thao tác. 32 câu mở có và không dấu. homonymFull có một lỗi xếp hạng đã sửa. contextWordsSuite2 qua 259/259.
-- [ ] Tiếp tục P4–P8 với việc ôn bài đúng chương theo lịch tự đánh giá, xem lại P3 và P9.
+- [x] Mở lại đúng chương theo lịch tự đánh giá. P3 và P9 được theo dõi riêng.
 
 - [x] b8e5ef5 sửa ngữ cảnh. Tự ôn từ lịch bằng mã chương công khai. Kiểm 7 API, 37 unit và 11 Edge. Xác minh mất quyền nguồn và không gửi tệp khi ôn. Không cấp XP.
-- [ ] Xem độ bao phủ diễn đạt tự nhiên, chạy đánh giá cuối. Chưa chứng minh tiến bộ trên người học thật.
+- [x] Đo độ bao phủ diễn đạt trên tập mở và chạy lại đánh giá. Chưa chứng minh tiến bộ trên người học thật.
 
 - [x] 6bc6807 lưu lịch tự ôn. Khớp trích đoạn bài tự soạn trong coach/exercise_match.py và coach/knowledge.py. 25/25 câu mở ở mỗi kiểu gõ, 2.335 ca Python qua bốn nhóm. recallGates vẫn FAIL P3.
-- [ ] Kiểm tra thử/thứ/thu khi dùng MIDI, giữ nguyên kiểm tra thiếu dữ liệu, thời gian và đảo cực. Tiếp tục kiểm PC.
+- [x] Kiểm tra thử/thứ/thu khi dùng MIDI, giữ nguyên kiểm tra thiếu dữ liệu, thời gian và đảo cực.
 
 - [x] fa1f0eb phân biệt trích đoạn. recallAllPC qua 112/112 Edge. Sửa ý định thử/thứ/thu trong coach/intent.py. tryRecordRed 9 lỗi, tryRecordFix qua 15. midiFinalGates Hit@3 đạt 138/150, Hit@1 126/150, MRR 0,8778 còn dưới ngưỡng. P9 chưa có điểm người.
-- [ ] Chốt kiểm tra hồi quy, MiniLM và phiếu 50 hội thoại mới, chờ thẩm định độc lập.
+- [x] f21f53b kiểm hồi quy Python, MiniLM và phiếu 50 hội thoại mới. Kiểm hai cỡ màn hình và lưu rồi mở lại phiếu trống.
+
+## 2026-12-22 · Mã ứng dụng f21f53b
+- [x] 2.350 kiểm thử Python trên đủ 166 tệp, 37 unit frontend, 113/113 Edge PC. Kiểm tra trình duyệt với cả hai chế độ trả lời trên 8832. 50/50 hội thoại qua kiểm tra tự động. Xem docs/coach-roadmap/QA-REPORT.md.
+- [ ] P3 FAIL 126/150 đầu và MRR 0,8778. Hit@3 đạt 138/150. P4–P8 còn mở. P9 cần người học và giáo viên đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.

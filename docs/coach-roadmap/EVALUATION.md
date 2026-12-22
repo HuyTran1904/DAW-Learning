@@ -294,3 +294,5 @@ tools/serving_probe35 ghi thêm tổng số trường hợp nguồn đúng đứ
 midiFinalGates trên ee04976bcf94. Dev đúng đầu 150/150. Held 126/150 Hit@1 (84%, yêu cầu 85%), 138/150 Hit@3 (92%, đạt), MRR@5 0,8778 (yêu cầu 0,90). Cổng chung FAIL. Nguồn đầu 125 khớp, 19 nguồn khác và sáu lượt không trả nguồn. Không có mã lạ. Mã tồn tại chưa cho biết nguồn có chứng minh từng nhận định hay không.
 midiFinalMini qua tools.serving_probe35 đo 126 đúng đầu, 12 hạng sau trong năm, bảy vắng trong tập ứng viên có kết quả và năm không trả kết quả. Cần cải thiện cả khả năng tìm thấy bài và xếp hạng bằng dữ liệu phát triển. Không dùng held để chọn luật. Kiểm thử nội bộ đi từ mục tiêu, câu bài tập và lời giảng tách riêng.
 50/50 hội thoại và 60/60 phạm vi qua kiểm tự động. Điều hướng 508/508 bài, 220/220 câu và mục tiêu FL, 440/440 đổi chủ đề. Chưa thẩm định độc lập.
+
+midiLessonFinal kiểm lại 406 thẻ sau f21f53b. Có 405 mục tiêu đầu và 398 lời giải đầu, tám lời giải không trả nguồn. Một mục tiêu ngắn về thay bộ tiếng trống đứng thứ hai khi thêm lời dẫn và đề nghị thử trên một đoạn nhạc. Các phép đo này là hồi quy nội bộ, không gộp với bộ 300 câu.

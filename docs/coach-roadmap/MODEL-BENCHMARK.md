@@ -133,3 +133,7 @@ beatMini dùng MiniLM trên CPU với 59 nguồn đủ quyền. Trên 150 câu h
 
 ## transferDiagnosis · 2026-12-22
 transferMini lần đầu thiếu onnxruntime. Dùng PYTHONPATH trỏ đến .local-grading/road35/deps có sẵn cho transferMiniCPU và transferDiagnosis. MiniLM CPU qua tools.serving_probe35 trên hai bộ 150 câu. Với held, đường phục vụ đạt 125 đầu, 137 trong ba và MRR 0,8711, 0 thay đổi hạng nguồn đúng, 0 bỏ chương. P95 88,26 ms trong lúc có kiểm thử khác. Chỉ 59 nguồn được phép nhúng và 0/150 đích held đủ điều kiện. tools.compare_studio chuyên biệt 20 câu mỗi tập đạt 20/20 dev và 19/20 held so với 18/20 cho FTS ở held. Giữ mặc định FTS5. transferOllama có chín lượt qwen2.5:0.5b được xác minh và ba lượt hỏi lại, không dùng điểm này thay đánh giá người học.
+
+## f21f53b · 2026-12-22
+midiFinalReview dùng qwen2.5:0.5b CPU qua Ollama. 50 hội thoại, 100 lượt, 79 kế hoạch, chín phản hồi gợi mở có model, hai hướng dẫn ngoại tuyến và mười lượt hỏi lại. 88 lượt có model, p95 2,182 giây. 90 câu gắn nguồn. Các kiểm tra tự động đạt, không dùng thay điểm sư phạm.
+midiFinalMini chạy MiniLM 0fef4aa6e0f3. Trên 150 câu held, 0 nguồn đích thuộc 59 nguồn đủ quyền nhúng. FTS5 và đường phục vụ có lọc cùng đạt 126/138/0,8778 (Hit@1, Hit@3, MRR@5). Dense 0/0/0, hybrid trước lọc 126/136/0,8649, rerank trước lọc 18/18/0,12. Đường phục vụ có trung vị 46,79 ms, p95 60,41 ms, đỉnh 621 MiB cho tiến trình. Các phép đo cùng lúc với kiểm thử khác. Bộ riêng FL Studio held 20 câu, FTS đúng đầu 18 và MiniLM có lọc 19. Chưa đủ cơ sở đổi mặc định.

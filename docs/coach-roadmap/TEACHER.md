@@ -295,3 +295,7 @@ Khi đưa project từ FL Studio sang một DAW khác, hỏi người học mu�
 ## Tự ôn trước khi đối chiếu
 Sau một bài có nguồn, mở **Tự đánh giá sau khi luyện**, chọn kết quả. Dùng **Lịch ôn → Ôn ngay** hoặc hỏi “Ngày mai em nên học gì?” khi đang ôn theo lịch tự đánh giá. Thử nhớ lại thao tác, rồi bấm **Đối chiếu hướng dẫn**. Với bài có âm thanh, chọn **Nghe ví dụ A/B**. Ví dụ, thử nghe hai lượt nhấn của Pattern Seed và gõ theo nốt nổi bật. Khi quay lại bài hôm sau, đổi giai điệu để tự kiểm tra.
 Chỉ lưu hồ sơ khi bấm lưu. Lịch không lưu WAV. Các phép đo cũ, bài nhiều nguồn và mục lịch cũ không có mã chương phù hợp sẽ không được dựng lại từ câu hỏi đã lưu.
+
+## Đánh giá hội thoại trên PC · f21f53b
+Phiếu trống tại .local-grading/road35/midiReviewPC/index.html dành cho từng người đánh giá độc lập. Đọc hai lượt cùng nhau. Đối chiếu vị trí trích dẫn trước khi nhận xét tính chính xác. Ghi cụ thể bước không làm được hoặc khó hiểu. Nếu không đủ thông tin, chọn Chưa rõ. Lưu tệp riêng cho mỗi người, không chia sẻ nhận xét trước khi chấm xong. Chưa có điểm người thật.
+Dùng tools.review_dialogues35 với thư mục .local-grading/road35/midiFinalReview/review, đường dẫn kết quả mới và --sheet trỏ tới từng phiếu đã lưu. Công cụ kiểm tra phiếu cùng bộ và chỉ thống kê, không quyết định phát hành. Việc lưu, mở lại tệp trống được kiểm ở midiReviewPC. Không suy ra mức thành thạo của người học từ phiếu này.

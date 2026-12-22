@@ -1,5 +1,23 @@
 # QA PC · 3.3.1 – 3.5
 
+<a id="kiem-tra-pc-f21f53b"></a>
+## Kiểm tra PC trên f21f53b · 2026-12-22
+
+**Chưa đạt điều kiện phát hành.** Các bằng chứng dưới .local-grading/road35 dùng thư viện cách ly. Không thao tác trên dự án thật của người dùng.
+
+| Phạm vi | Kết quả | Thư mục |
+|---|---|---|
+| Python | 2.350 qua, đủ 166 tệp, mỗi tệp thuộc đúng một nhóm. Cảnh báo Altair | midiFinalFull0–3 |
+| Frontend | Lint, TypeScript, build, 37/37 unit qua. Từ sau build chỉ thay backend, test và tài liệu | activeRecallBuild2 |
+| Edge PC | 113/113 qua trong 3,1 phút với ba worker. Có kiểm zoom, đóng audio context, khôi phục, đổi hồ sơ, tự ôn, thử và thu MIDI. Còn cảnh báo NO_COLOR | midiFinalEdge |
+| MiniLM tùy chọn | 6/6 Edge. 19/20 kết quả đầu trên bộ FL Studio held riêng. Giữ nguyên mặc định | midiOptPC, midiFinalMini |
+| Coach thật | 28 lượt ngoại tuyến, 16 lượt bật Ollama, trong đó 13 lượt dùng Qwen. Không lỗi trang, console hoặc yêu cầu trình duyệt ra ngoài | recallLayouts, recallModel |
+| Cổng P3 | Dev 150/150. Held FAIL Hit@1 84%, Hit@3 đạt 92%, MRR@5 0,8778 | midiFinalGates |
+| Hội thoại | 50/50 qua kiểm tự động, 88/100 lượt có model, 90 câu có nguồn. Không xác nhận đủ căn cứ của từng câu | midiFinalReview |
+| Thẩm định P9 | NOT_RUN. Edge mở 50 phiếu hai lượt ở 1366×768 và 1920×1080. Kiểm tra 10 trường, lưu và mở lại tệp trống. Số phiếu đã chấm bằng 0 | midiReviewPC |
+
+## Lịch sử từ 205223b
+
 Trạng thái chưa đủ điều kiện phát hành. Mã ứng dụng 205223b và đợt bổ sung Ableton. Windows, Python 3.11.9, Node 22.22, Edge 159.0.4402.72. Các thư mục dưới đây nằm tại .local-grading/road35 và tách khỏi thư viện thật.
 
 | Phần kiểm tra | Kết quả | Bằng chứng |
