@@ -86,6 +86,18 @@ class ArrangementMap(Model):
     peaks: list[list[int]]
 
 
+class RhythmHit(Model):
+    start_ms: float
+    duration_ms: float
+    level: float
+    hz: int | None = None
+
+
+class RhythmMap(Model):
+    bpm: int
+    hits: list[RhythmHit]
+
+
 class CoachClip(Model):
     name: str
     wav: str
@@ -93,6 +105,7 @@ class CoachClip(Model):
     score: VoiceScore | None = None
     harmony: list[str] | None = None
     arrangement: ArrangementMap | None = None
+    rhythm: RhythmMap | None = None
 
 
 class Advice(Model):

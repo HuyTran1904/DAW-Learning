@@ -749,3 +749,71 @@ main .studioTitle + p {
   width: calc(100% - 72px);
   margin-left: 72px;
 }
+
+.rhythmTimeline {
+  margin: 8px 0 2px;
+}
+.rhythmTrack {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+}
+.mixCoach .rhythmTrack button {
+  position: relative;
+  display: block;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  min-height: 73px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: repeating-linear-gradient(to right, #809cbe38 0 1px, transparent 1px 25%), #142236;
+  box-shadow: inset 1px 0 #708daa;
+}
+.mixCoach .rhythmTrack button span {
+  position: absolute;
+  top: 3px;
+  margin-left: 6px;
+  color: #cfdef2;
+  font-size: 14px;
+}
+.mixCoach .rhythmTrack button[aria-current] {
+  background-color: #223953;
+}
+.mixCoach .rhythmTrack button:is(:hover, :focus-visible) {
+  outline: 2px solid #a4ceef;
+  outline-offset: -2px;
+}
+.rhythmTrack i, .rhythmTrack b {
+  position: absolute;
+  pointer-events: none;
+}
+.rhythmTrack i {
+  border-radius: 2px;
+  box-shadow: inset 2px 0 #e4ffff;
+}
+.rhythmTrack .hitNow {
+  outline: 1px solid white;
+  box-shadow: 0 0 8px #83d8ff7d;
+}
+.rhythmTrack b {
+  width: 2px;
+  inset-block: 0;
+  background: #ffd699;
+}
+.rhythmReadout {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  color: #c0d3e9;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mixCoach .rhythmReadout strong {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #8cd8ef;
+}

@@ -240,3 +240,5 @@ Sau 811d414, 04fa1de thêm 17 bài FL Studio trong nhóm Mixing, 13 cặp âm th
 Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.
 
 Đã đủ số lượng bài nhịp 60/60 sau 16 bài FL Studio, pocketLang đạt 168/168. P2 đạt 457/500, còn 17 sáng tác, 15 thể loại và 11 vocal. Chờ kiểm tra chỉ mục và mẫu nghe.
+
+Mẫu nghe nhịp đạt 16/16 trên Edge, tổng cộng 107 cặp gồm 50 cho FL Studio. Chỉ mục daa4144815f0. P3 vẫn FAIL với 126/150 đúng đầu và 0,8778 MRR@5. Đã thu thập 11 vị trí cho vocal qua singIL11.

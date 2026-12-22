@@ -245,3 +245,9 @@ Mỗi hàng hiển thị đỉnh âm của một bè theo từng nốt móc kép
 Trong Studio, chọn FL Studio và hỏi “Làm sao tạo tiếng vọng đổi bên với nguồn mono?”. Mở **Nghe ví dụ A/B**. Đặt mức nghe nhỏ, nghe A để nhận ra tiếng gốc ở giữa. Đổi sang B và đếm bốn tiếng vọng. Đọc dạng sóng từ trái sang phải theo thời gian. Hàng trên màu xanh là tai trái, hàng dưới màu tím là tai phải. Mỗi hàng biểu diễn đỉnh tín hiệu của một kênh. Độ cao không trực tiếp cho biết âm nghe to đến đâu.
 
 Chọn **Thử nghe giấu đáp án**, nghe A, B và X trước khi chọn. Nếu khó phân biệt, kiểm tra chế độ mono của thiết bị rồi thử lại với tai nghe stereo. Sau đó thử trên một nguồn mono trong Fruity Delay 3 và so với ví dụ ở cùng mức nghe. Mẫu nghe minh họa hướng di chuyển, không tái tạo thuật toán của plugin. Một lượt đúng chưa đủ kết luận đã thành thạo.
+
+## Nghe độ lệch trên một phách
+
+Tại Studio, hỏi “Chỉ muốn một cú snare trễ hơn một chút” rồi chọn **Nghe ví dụ A/B**. Phát A, gõ tay theo bốn mốc trầm. Đổi sang B và chọn phách 2 để tua tới 0,75 giây. Tiếng cao trong ví dụ B vào sau mốc này 75 ms. Kiểm tra phách 4 để nghe một cú không dịch. Bỏ chọn **Hiện sơ đồ nhịp** rồi chuyển sang nghe giấu đáp án.
+
+Thanh ngang biểu diễn thời điểm và thời lượng sự kiện đã dùng để tạo mẫu. Hàng cao hơn biểu diễn tần số cao hơn trong các ví dụ có nốt nhạc. Độ trễ trên sơ đồ tính theo thời gian bản gốc. Phát chậm làm khoảng chờ thực tế dài hơn. Sơ đồ không chấm nhịp của bản thu người học. Một lượt đoán đúng chưa đủ để kết luận đã nghe ra khác biệt.

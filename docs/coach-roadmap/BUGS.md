@@ -155,3 +155,7 @@ Hai câu hỏi về xuất từng kênh hoặc toàn bài từng bị gửi sang
 
 - mixNegRed449 phát hiện 3/9 ca sai khi nhắc hai thao tác nhưng từ chối một thao tác. Chỉ thu hẹp lựa chọn trong nhóm điều khiển FL khi mệnh đề còn lại vẫn xác định được thao tác muốn làm. Kiểm tra cả trường hợp “không chỉ … mà còn …”. mixNegGreen449 qua 60/60.
 - mixFullFinal449 có 1 lỗi trên 1.920 ca. Sáu chương Mixer và Playlist đã khai báo trong task_concepts nhưng thiếu từ tương ứng ở music_terms. Đã đồng bộ hai bảng và tạo lại chỉ mục. Giữ nguyên kiểm thử yêu cầu mọi tổ hợp từ đều có mục từ điển.
+
+## 2026-12-22 · Sơ đồ nhịp FL Studio
+
+pocketRed phát hiện 14 ca không đạt trong 17 kiểm thử truy xuất. Phân biệt Quantizer Sensitivity và chế độ giữ đuôi với Start time, tách thao tác sửa chuỗi lặp khỏi Pattern cơ bản. pocketFull465part2 phát hiện kiểu TypeScript khác bản sinh từ FastAPI. Đã chạy python -m api.contracts và kiểm tra lại toàn bộ nhóm bằng pocketContract465. Ảnh pocketPC465 cho thấy mô tả lặp lại ở mẫu rải và nhãn bị ngắt dòng. Gộp thông tin với các nốt đều, giữ mô tả chi tiết trong nhãn truy cập, kiểm tra ảnh sau sửa trong pocketAllPC465.

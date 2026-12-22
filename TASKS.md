@@ -816,3 +816,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 
 - pocketSource16 bị chặn kết nối. pocketIL16 xác minh đủ 16/16 vị trí trên năm trang Image-Line. Thêm bài tự biên soạn vào coach/coach_notes.json, references.tsv, study_groups.json, không lưu văn bản gốc. 467 bản ghi, 465 bài gồm 8 bổ trợ. Nhóm nhịp 60/60 và tổng theo phân bổ 457/500.
 - pocketRed 14/17 ca chưa đạt. Sửa phân loại thao tác Quantizer và Pattern trong intent.py, thêm từ và mối liên hệ trong music_terms.py, task_concepts.py, knowledge.py. tests/test_fl_rhythm35.py kiểm tra cả cách hỏi không nêu tên công cụ và thu hồi nguồn. pocketLang đạt 168/168. Thử hỏi “Quantize chỉ những nốt gần lưới”, đối chiếu với Sensitivity và thử trên bản sao. Chưa kiểm tra trong bản cài FL Studio.
+
+### 2026-12-22 · Mốc nghe thực hành nhịp
+
+- ac6740f đã lưu phần nội dung. Thêm 16 cặp tổng hợp dài ba giây, 80 BPM. coach/fl_rhythm_listening.py, mix_examples.py và api/mix_lesson.py dùng cùng danh sách sự kiện. api/mix_coach.py và frontend/src/models.ts định nghĩa dữ liệu. Hiển thị trong CoachPlayer, RhythmTimeline và mix.css, ẩn toàn bộ khi nghe mù.
+- tests/test_fl_rhythm_listening35.py đo tín hiệu. frontend/e2e/fl-rhythm35.spec.ts kiểm tra phát, tua, độ lệch 75 ms và chuyển bài. pocketFull465part2 có một lỗi kiểu dữ liệu, đã sửa và chạy lại toàn nhóm 455/455. Tổng 1.972 kiểm thử Python qua sau sửa. 30 unit, lint và build qua. Xem QA-REPORT.md cho các phép kiểm tra API, Edge và Ollama. Chưa nghiệm thu giảng dạy thực tế.

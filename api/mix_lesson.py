@@ -7,9 +7,9 @@ from scipy.io import wavfile
 from coach.chord_search import written_example
 from coach.harmony_listening import STUDIES
 from coach.score_example import OCTAVE, chord_contrast
-from coach import arrangement_listening as arrangement
+from coach import arrangement_listening as arrangement, fl_rhythm_listening as rhythm
 from coach.mix_examples import LESSONS, RATE, preview
-from .mix_coach import Advice, ArrangementMap, CoachClip
+from .mix_coach import Advice, ArrangementMap, CoachClip, RhythmHit, RhythmMap
 
 
 def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> None:
@@ -47,12 +47,18 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
         scores = (study.a.labels, study.b.labels) if study else (None, None)
         labels = lesson.first, lesson.second
     signals, maps = preview(sid, score=score)
-    for label, signal, steps, peaks in zip(labels, signals, scores, maps, strict=True):
+    for i, (label, signal, steps, peaks) in enumerate(zip(labels, signals, scores, maps, strict=True)):
         audio = BytesIO()
         wavfile.write(audio, RATE, signal)
         guide = ArrangementMap(bpm=arrangement.BPM, bars=arrangement.BARS,
                                tracks=list(arrangement.TRACKS), peaks=peaks) if peaks else None
-        answer.clips.append(CoachClip(name=label, harmony=steps, arrangement=guide,
+        timing = None
+        if sid in rhythm.CUES:
+            timing = RhythmMap(bpm=rhythm.BPM, hits=[
+                RhythmHit(start_ms=h.start_ms, duration_ms=h.duration_ms, level=h.level,
+                          hz=None if h.noise else h.hz) for h in rhythm.score(sid, i == 1)
+            ])
+        answer.clips.append(CoachClip(name=label, harmony=steps, arrangement=guide, rhythm=timing,
                                       wav=b64encode(audio.getvalue()).decode("ascii")))
     answer.mode = "Minh họa trên máy"
     answer.demo_seconds = len(signals[0]) / RATE
@@ -60,6 +66,13 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
     # The synthesized tones have no sung words for a learner to count.
     answer.practice += " " + answer.verify
     answer.verify = "Đổi thứ tự nghe, thử B trước rồi A. Bạn còn nhận ra cùng một thay đổi không?"
+    if sid in rhythm.CUES:
+        answer.reflection = "Gõ theo mốc trầm rồi thử lại khi ẩn sơ đồ. Bạn nghe thấy khác biệt ở phách nào?"
+        answer.limitations.append(
+            "Âm tổng hợp trên máy. Sơ đồ biểu diễn vị trí và độ dài âm trong ví dụ, "
+            "không đo bản thu của bạn hay mô phỏng thuật toán của FL Studio."
+        )
+        return
     if sid in arrangement.CUES:
         answer.reflection = "Bạn nhận ra thay đổi ở ô nào? Thử đếm lại khi giấu sơ đồ."
         answer.limitations.append(

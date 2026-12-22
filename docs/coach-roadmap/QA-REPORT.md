@@ -235,3 +235,11 @@ mixVerifiedHttp449 kiểm tra lại 449/449 thẻ, 322/322 đầu vào FL công 
 mixVerifiedModel449 mở 31 câu trên Edge, gồm 25 tình huống mới và sáu câu có ý phủ định. Cả 31 lượt ngoại tuyến và 31 lượt với qwen2.5:0.5b đều trả đúng chương, chỉ mục, nguồn, phép kiểm tra và bài tập. Đã xem ảnh chụp bài Delay 3 Ping pong. Việc đối chiếu này không chứng nhận nội dung trả lời của mô hình trong mọi tình huống.
 
 Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.
+
+## 2026-12-22 · daa4144815f0
+
+pocketFull465part0 đến part3 chạy 151 tệp Python, 1.971 đạt và một lỗi kiểu dữ liệu. Sau khi tạo lại models.ts, pocketContract465 chạy lại nhóm có lỗi, 455/455. Tổng không trùng 1.972 kiểm thử. pocketDSP16 qua 10 ca đo tín hiệu. pocketPC465 qua 10 ca Edge, pocketLintFinal465 qua lint và 30 unit. pocketHttp465 mở đúng 465 thẻ, 354 câu và mục tiêu FL. pocketSound465 giải mã và phát 16 cặp trên Edge. pocketModel465 kiểm tra mỗi bài mới ở chế độ ngoại tuyến và với qwen2.5:0.5b. Các lượt thử đều có đúng nguồn. Không có kiểm tra nghe bằng thiết bị thật.
+
+pocketEval465 qua dev, dialogue, scope, fresh, validation, test, holdout và blind. Held FAIL. Hit@1 126/150, Hit@3 138/150, MRR@5 0,8778, 125 nguồn đầu đúng, 19 khác và 6 thiếu. So với chỉ mục trước có thêm một trường hợp thiếu nguồn. Chưa xác định nguyên nhân từ số tổng hợp. Không mở câu riêng trong tập kiểm định.
+
+pocketAllPC465 qua 98/98 ca Edge với hai worker trong 4 phút sau khi tạo lại kiểu và cập nhật chú thích. Đã xem lại ảnh fl-rhythm-arp.png.

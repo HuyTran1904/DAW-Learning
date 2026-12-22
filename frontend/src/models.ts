@@ -100,6 +100,7 @@ export type CoachClip = {
   score?: VoiceScore | null;
   harmony?: Array<string> | null;
   arrangement?: ArrangementMap | null;
+  rhythm?: RhythmMap | null;
 };
 export type CoachQuestion = {
   question: string;
@@ -419,6 +420,16 @@ export type RhythmGrid = {
   every: number;
   accents: Array<number>;
   prompt: string;
+};
+export type RhythmHit = {
+  start_ms: number;
+  duration_ms: number;
+  level: number;
+  hz?: number | null;
+};
+export type RhythmMap = {
+  bpm: number;
+  hits: Array<RhythmHit>;
 };
 export type Room = {
   draft: State;
