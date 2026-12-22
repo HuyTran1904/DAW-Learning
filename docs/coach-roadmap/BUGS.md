@@ -194,3 +194,6 @@ Theo dõi WinError 10054 khi đóng kết nối trên Windows. finalEdge500 ghi 
 ## Lặp phách trên PC
 
 beatLoopPC có một lỗi sau nhiều vòng. Media có lúc báo thời gian ở đúng cuối đoạn trước khi quay lại đầu, thanh trượt 1 ms cũng có thể làm tròn sang phách sau. Ca lỗi ghi nhận 1,500 giây khi lặp phách hai từ 0,750 đến trước 1,500 giây. rhythmLoop.ts ánh xạ điểm cuối về đầu cửa sổ, giới hạn làm tròn tới mili giây cuối còn trong phách. Frontend dùng chung phép tính khi đổi mẫu và tắt lặp. Giữ nguyên điều kiện kiểm tra nghiêm ngặt. beatLoopPC2 chạy ba lần trên hai worker đều đạt.
+
+## Kiểm tra bản thu khi nhắc công cụ
+Tên thao tác từng làm mất mốc đoạn cần đo hoặc khiến Coach đưa hướng dẫn thay kết quả. Ngược lại, “audio clip” có thể bị hiểu là clipping. Tái hiện ở tests/test_personal_review35.py và frontend/e2e/personal-review35.spec.ts. Kiểm tra WAV bằng cách nghe gốc và mono tại 4–4,5 s. Chỉ đoạn này trên fixture mất tín hiệu khi cộng. Không suy ra plugin gây lỗi.

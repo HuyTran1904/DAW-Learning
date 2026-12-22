@@ -277,3 +277,6 @@ Chỉ mục ee04976bcf94 giữ 508 bài. Đã thêm 10 mẫu nghe chỉnh loop, 
 Bản thử riêng http://127.0.0.1:8830/studio/analyze. 025a5ab thêm 10 cặp, bf5735f so sánh hai hàng và chọn DAW. Có 508 thẻ trong đó 220 FL, 151 cặp gồm 94 FL. 2.261 Python, 35 unit và 108 Edge đã qua, bốn ca Edge kiểm lại sau rút gọn chữ. Xem QA-REPORT.md. beatEval held vẫn FAIL 125/150, 137/150, MRR 0,8711. Phiếu beatReview chưa có điểm người học. Chưa phát hành.
 
 Đã lưu phần lặp phách tại 8b48d90. Kiểm tra lại cổng 8830 trả HTTP 200 ở /studio/analyze.
+
+## 2026-12-22 · Phân biệt kiểm tra bản thu và học công cụ
+Sửa coach/intent.py, coach/knowledge.py, api/coaching.py, api/teaching.py. Yêu cầu kiểm tra cá nhân rõ ràng được ưu tiên trước PEQ2, Quantize và xuất WAV. Kiểm tra timing cần MIDI, cao độ cần giọng đơn và MIDI, lời bị che cần hai stem. Chặn dùng lại chủ đề cũ. Câu chỉnh Audio Clip không còn tự đo đỉnh. P3 vẫn mở.

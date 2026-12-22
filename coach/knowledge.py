@@ -502,7 +502,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     query = editor.text
     non_drum=accented_non_drum(query[:500])
     intent=parse(query[:500])
-    if intent.clarify:
+    if intent.clarify or intent.personal:
         return version,[]
     original=phrases(query[:500])
     # A port indicator appearing is not an export request. Mid is also a stereo component.

@@ -103,7 +103,7 @@ def followup(q: Question) -> str:
     # with a named application should still go through retrieval.
     if not q.previous and platforms(phrases(q.question)):
         return ""
-    if q.previous=="timing":
+    if q.previous=="timing" and not q.intent().personal:
         if re.search(r"\b(?:quantize|quantise|luoi|rnb|r&b|swing|pocket)\b",text):
             return "variation"
     for kind,expr in (
@@ -169,7 +169,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         r.claims=[Claim(kind="unknown",text=r.summary,scope=r.scope,evidence=[])]
         if r.choices:
             return r
-        if (q.previous in RECORD_CHOICES or intent.skill in {"missed-audio", "missed-recording"}
+        if (intent.personal or q.previous in RECORD_CHOICES or intent.skill in {"missed-audio", "missed-recording"}
                 or (q.previous and platforms(phrases(q.question)))):
             r.topic=""
         r.reflection=r.reflection or "Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"

@@ -896,3 +896,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] P3 chưa đạt, tiếp tục P4–P8, P9 cần thẩm định sư phạm và độ khớp nguồn thực tế, P10 chưa sẵn sàng.
 
 - [x] Lưu mốc 8b48d90 của bài nghe theo phách và kiểm tra /studio/analyze ở cổng 8830 trả HTTP 200.
+
+- [x] Phân biệt đánh giá bài nộp và học thao tác. 23 ca Python mới gồm kiểm tra biên độ và mốc nghe trên WAV xác định, 190 ca liên quan qua ở routeScope4, 5 Edge qua ở routePC3. Đã xem mono.png. Hạn chế nhận dạng theo cụm từ, chưa suy ra nguyên nhân từ bản mix.
+- [ ] Xử lý hướng xuất/nhập của câu nêu hai DAW, chạy lại truy xuất độc lập.

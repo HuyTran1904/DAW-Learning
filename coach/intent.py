@@ -35,6 +35,7 @@ class Intent:
     source: str = ""
     time: tuple[float,...] = ()
     clarify: str = ""
+    personal: bool = False
 
 
 VALUE=r"-?(?:\d+:[0-5]\d|\d+)(?:[.,]\d+)?"
@@ -72,6 +73,59 @@ def accented_non_drum(text: str) -> bool:
                 and not re.search(r"\b(?:hat|hi[ -]?hat|velocity|channel rack|graph editor|step sequencer)\b",words))
 
 
+def _personal_pitch_check(question: str) -> bool:
+    """Require a target for judging a take, but allow instructions for transcription."""
+    # Preserve the distinction between "phổ" (spectrum) and "phô" (out of tune).
+    text = fold(re.sub(r"\bphổ\b", "spectrum", question, flags=re.I))
+    singer = r"(?:toi|em|minh)"
+    if not re.search(rf"\b(?:{singer} hat|vua hat|(?:giong(?: hat)?|vocal|tieng hat|cau hat|ban thu) (?:cua )?{singer})\b", text):
+        return False
+    transcription = re.search(r"\b(?:thanh|sang|ra) (?:not )?(?:midi|piano roll)\b", text)
+    verdict = re.search(
+        r"\b(?:pho|chenh|(?:lech|sai|dung) (?:not|tong|tone|gam|cao do)|cao do (?:dung|sai|lech))\b",
+        text,
+    )
+    if transcription and not verdict:
+        return False
+    return bool(verdict or re.search(r"\b(?:midi|cao do)\b", text))
+
+
+def _review_skill(text: str, q: str) -> str:
+    """Distinguish the learner's result from instructions about a named tool."""
+    def has(expr: str) -> bool:
+        return whole_pattern(expr).search(q) is not None
+
+    if _personal_pitch_check(text):
+        return "pitch-check"
+    personal = has(
+        r"(?:ban thu|ban phoi|mix|bai|file|tep|wav|giong(?: hat)?|vocal|hi[ -]?hat|kick|snare|beat|midi|trong) "
+        r"(?:nay|cua (?:em|toi|minh))"
+    )
+    # "độ lớn" names a metric. Only "đo" asks to measure it.
+    request = has(r"kiem tra|do(?! lon)|nghe thu")
+    verdict = has(r"co bi|bi .{1,32} khong|co (?!the ).{1,32} khong|bao nhieu|the nao roi")
+    # The dash in a standard number such as BS.1770-5 is not a time range.
+    timed = POINT.search(q) or (has("giay|s") and RANGE.search(q))
+    if not (personal and (request or verdict) or request and timed):
+        return ""
+    if not verdict and has("cach|lam sao de|huong dan|day em|day minh|muon hoc"):
+        return ""
+    if has("giong|vocal|loi hat|lead") and has("chim|bi che|khong ro|kho nghe"):
+        return "vocal"
+    if has("lech nhip|sai nhip|dung nhip|tre phach|lech phach|dung phach|sai phach"):
+        return "groove"
+    # 'Automation Clip' and 'Peak Controller' name tools, not metrics.
+    metrics = re.sub(r"\b(?:automation clip|audio clip|peak controller)\b", " ", q)
+    checks = [skill for skill, pattern in (
+        ("mono", "mono|lech pha|nguoc pha|triet tieu"),
+        ("level", "lufs|rms|loudness|do lon"),
+        ("peak", "peak|clipping|clip|dinh mau|vo tieng|qua tai"),
+    ) if whole_pattern(pattern).search(metrics)]
+    if len(checks) > 1:
+        return "choose-metric"
+    return checks[0] if checks else ""
+
+
 def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
           beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
     q=action_words(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
@@ -86,6 +140,13 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         from .knowledge import catalog
         if matching_label(text, catalog()):
             return Intent(text, "", "knowledge")
+    review = _review_skill(text, q)
+    if review in {"groove", "vocal", "pitch-check"}:
+        return Intent(text, review, "submission", personal=True)
+    if review == "choose-metric":
+        return Intent(text, "", "clarify", clarify="Bạn muốn kiểm tra mono, độ lớn hay đỉnh mẫu trước?")
+    if review:
+        return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, review=review)
     quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|leave end time")
     if has("quantize|quantise|quantizer") and not (quant_detail or has("ableton|live 12|swing|groove|newtime|new time")):
         return lesson("quantize","fl-quant")
@@ -207,12 +268,26 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if (has("vocal|giong hat|lead") and not has("reverb|delay")
             and has("chim|nho|khong ro|che") and not (editing_take or cue)):
         return lesson("vocal","pop-bvs","clarify")
+    return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, scale_input=scale_input,
+                         moving_knob=moving_knob, recovery=recovery)
+
+
+def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, beat_unit: int | None,
+                  first_beat: float | None, *, review: str = "", scale_input: bool = False,
+                  moving_knob: bool = False, recovery: bool = False) -> Intent:
+    """Validate the same listening window for personal checks and general questions."""
+    def has(expr: str) -> bool:
+        return whole_pattern(expr).search(q) is not None
+
+    def lesson(skill: str, source: str, kind: str = "procedure") -> Intent:
+        return Intent(text, skill, kind, source)
+
     def unclear(reason: str=AMBIGUOUS) -> Intent:
         return Intent(text,"","clarify",clarify=reason)
 
     # Two explicitly combined tones are an acoustics question. Only a
     # complete pair of nearby pitches is eligible, never a file or time selection.
-    if "hz" in q:
+    if not review and "hz" in q:
         from .interference import SOURCE as BEATS_SOURCE, read_pair
         if read_pair(text):
             return lesson("interference", BEATS_SOURCE, "knowledge")
@@ -283,6 +358,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 or re.search(r"\d:|:\d|[.,]\d|\d+\s*(?:va|hoac)\s*\d+",rest)
                 or points and re.search(r"(?:\b(?:va|hoac|toi|den)\s*\d|\d\s+(?:va|hoac)\b|-\s*\d)",rest)):
             return unclear()
+    if review:
+        return Intent(text, review, "measure", time=points, personal=True)
     # Keep explicit time selections and requests to measure the learner's file.
     if not points and not has("file nay|tep nay|bai cua toi|ban thu cua|bai toi|mix nay|kiem tra giup"):
         if scale_input:
@@ -300,6 +377,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             if has("compressor|may nen|limiter|release"):
                 return Intent(text, "ducking", "knowledge")
             return lesson("ducking", "fl-peak")
+    # An editing object is not a request to measure sample peaks. Keep
+    # explicit clipping, file and time checks on the measurement path.
+    if (not points and has("clips?") and has(
+            "slip|audio clip|noi dung clip|mep clip|cat|ghep|di chuyen|keo|playlist|groove pool")
+            and not has("bi clip|co clip|clipping|peak|vo tieng|qua tai|file nay|tep nay|kiem tra giup")):
+        q = re.sub(r"\bclips?\b", " ", q)
     for expr,key in [(r"mono|pha|stereo|triet","mono"),("bass|kick|808|tram","bass"),
                      ("lufs|loudness|do lon|am luong|rms","level"),("peak|clip|clipping|dinh|vo tieng|meo","peak"),
                      ("sua gi|bai toi|ban b|file b","overview")]:
