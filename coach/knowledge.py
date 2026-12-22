@@ -12,6 +12,7 @@ from datetime import date
 from functools import lru_cache
 
 from . import grading_library as old
+from .editor_choice import editor_request
 from .music_terms import dictionary as music_dictionary, matching_sections, context_weight
 from .intent import action_words, fold, whole_pattern
 from .task_concepts import facets
@@ -495,6 +496,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     version=active(root) or build(root)
     path=verify(root,version)
     from .intent import parse, accented_non_drum
+    editor = editor_request(query[:500])
+    if editor.choices or editor.no_target:
+        return version, []
+    query = editor.text
     non_drum=accented_non_drum(query[:500])
     intent=parse(query[:500])
     if intent.clarify:

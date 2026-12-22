@@ -199,6 +199,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             return result
     else:
         result=Advice(scope="knowledge",summary="",next_action="",verify="Thử một thay đổi rồi so với trạng thái ban đầu.")
+    lookup_text = q.question
     try:
         if result.scope in LINKS:
             # Exact retrieval for verified DSP actions. Never fall back to an unrelated citation.
@@ -221,14 +222,25 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     version,candidates=recall(q.previous,root)
             else:
                 from coach.hybrid import search
-                version,candidates=search(q.question,root,q.genre,daw=q.daw)
+                editor = kb.editor_request(q.question, q.editor_choice)
+                if editor.no_target:
+                    return clarify("Bạn đang thao tác trong phần mềm nào?",
+                                   "Thêm tên phần mềm bạn dùng vào câu hỏi để chọn đúng hướng dẫn.")
+                if editor.choices:
+                    return Advice(scope="missing", topic="choose-editor", choices=list(editor.choices),
+                                  summary="Bạn muốn thực hiện thao tác này trong phần mềm nào?",
+                                  next_action="Chọn phần mềm để xem các bước cho câu hỏi vừa rồi.",
+                                  limitations=["Lựa chọn chỉ dùng cho câu này, không đổi DAW trong hồ sơ."],
+                                  verify="")
+                lookup_text = editor.text
+                version,candidates=search(lookup_text,root,q.genre,daw=q.daw)
         # Recall uses a stored topic or a normalized question. Keep the
         # workstation constraint from the learner's actual words as well.
         if followup_hosts and result.scope=="knowledge":
             if any(not kb.matches_platform(followup_hosts,r["id"],r.get("daw")) for r in candidates):
                 candidates=[]
         if not candidates:
-            hosts = followup_hosts or kb.platforms(kb.phrases(q.question))
+            hosts = followup_hosts or kb.platforms(kb.phrases(lookup_text))
             if not hosts and not a and not b and result.scope == "knowledge" and not turn:
                 # A copied goal without the required product name can offer the
                 # verified question as a choice, never the plugin instructions.
@@ -269,7 +281,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if not (q.local and turn and q.previous.startswith("ref-duo-")):
                 candidates=candidates[:1]
                 if q.local and can_plan(candidates[0]):
-                    candidates=compare_tools(q.question,candidates[0],version,root,daw=q.daw)
+                    candidates=compare_tools(lookup_text,candidates[0],version,root,daw=q.daw)
         result.index_version=version
         primary=candidates[0]
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]

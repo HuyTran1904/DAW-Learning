@@ -63,6 +63,7 @@ export function CoachPlayer({
   const [match, level] = useState(false);
   const [position, seek] = useState(0);
   const [showSteps, reveal] = useState(true);
+  const [compareBeats, setCompareBeats] = useState(false);
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
   const stereo = data[index].shapes.length === 2;
@@ -70,6 +71,14 @@ export function CoachPlayer({
   const pitchMaps = useMemo(() => blind ? [] : clips.map((clip) => clip.pitches ?? []), [blind, clips]);
   const pitches = pitchMaps[index];
   const rhythm = blind ? null : clips[index].rhythm;
+  const rhythmPair = useMemo(() => {
+    if (blind || clips.length !== 2 || !clips[0].rhythm || !clips[1].rhythm ||
+        clips[0].rhythm.bpm !== clips[1].rhythm.bpm) return null;
+    return [clips[0].rhythm, clips[1].rhythm];
+  }, [clips, blind]);
+  const lanes = useMemo(() => rhythmPair
+    ? [...new Set(rhythmPair.flatMap(map => map.hits.map(h => h.hz ?? 0)))].sort((a, b) => a - b)
+    : undefined, [rhythmPair]);
   const harmony = blind ? null : clips[index].harmony;
   const divisions = harmony && harmony.length > 8 && harmony.every((label, i) => label === String(i))
     ? harmony.length - 1 : 0;
@@ -113,9 +122,9 @@ export function CoachPlayer({
     seek(time);
     if (player.current) player.current.currentTime = time;
   }
-  function listen(i: number) {
+  function listen(i: number, from?: number) {
     const previous = player.current;
-    const cursor = previous?.ended ? 0 : (previous?.currentTime ?? position);
+    const cursor = from ?? (previous?.ended ? 0 : (previous?.currentTime ?? position));
     window.dispatchEvent(new Event("stopcoach"));
     stop?.();
     const audio = new Audio("data:audio/wav;base64," + clips[i].wav);
@@ -124,6 +133,7 @@ export function CoachPlayer({
     audio.playbackRate = speed;
     audio.volume = gain(i);
     audio.currentTime = cursor >= length ? 0 : cursor;
+    if (from !== undefined) seek(from);
     select(i);
     let reported = false;
     audio.ontimeupdate = () => {
@@ -209,9 +219,25 @@ export function CoachPlayer({
               <input type="checkbox" checked={showSteps} onChange={(e) => reveal(e.target.checked)} />
               Hiện sơ đồ nhịp
             </label>
-            {showSteps && <span>{rhythm.bpm} BPM · Mỗi số là một mốc trầm · Chọn phách để tua</span>}
+            {showSteps && rhythmPair && (
+              <label>
+                <input type="checkbox" checked={compareBeats} onChange={e => setCompareBeats(e.target.checked)} />
+                So sánh từng phách
+              </label>
+            )}
+            {showSteps && <span>{rhythm.bpm} BPM · Mỗi số là một mốc trầm{!compareBeats && " · Chọn phách để tua"}</span>}
           </div>
-          {showSteps && <RhythmTimeline map={rhythm} position={position} length={length} move={move} />}
+          {showSteps && (compareBeats && rhythmPair ? (
+            <div className="rhythmPair">
+              <p>Chọn một phách để nghe từ đó. Chọn cùng số ở hàng kia để nghe lại từ đúng mốc.</p>
+              {rhythmPair.map((map, i) => (
+                <RhythmTimeline key={i} map={map} position={position} length={length}
+                  move={time => listen(i, time)} lanes={lanes} sample={i ? "B" : "A"} selected={index === i} />
+              ))}
+            </div>
+          ) : (
+            <RhythmTimeline map={rhythm} position={position} length={length} move={move} lanes={lanes} />
+          ))}
         </div>
       )}
       {arrangement && (

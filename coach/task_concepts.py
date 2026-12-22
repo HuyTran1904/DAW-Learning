@@ -201,7 +201,8 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         ("swing|độ nhún|đung đưa","chỉ|riêng|từng|tất cả","hi hat|hat|hàng trống|kênh|channel"),
     ],
     "Piano roll Glue · Glue contiguous":[
-        ("nối|dán|gộp|ghép","nốt","cùng hàng|chạm nhau|sát nhau|cùng cao độ"),
+        ("nối|dán|gộp|ghép","nốt","cùng hàng|chạm nhau|sát nhau"),
+        ("dán|gộp|ghép","nốt","cùng cao độ"),
     ],
     "Piano roll Randomizer · Seed":[
         ("velocity|lực đánh|nhấn mạnh nhẹ|độ mạnh","random|ngẫu nhiên|nhiều cách|biến thể","piano roll|fl|nốt|giai điệu"),
@@ -495,9 +496,11 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
         found.pop("How to Write Jazz Chords", None)
     for topic in chord_topics(query[:500]):
         found[topic]=("chord notation",)
-    if ("Piano roll Glue · Glue contiguous" in found and "cung hang" in spans
-            and not {"dau noi", "qua vach", "khuong nhac", "ky am"}.intersection(spans)):
-        found.pop("Dots and Ties", None)
+    if "Piano roll Glue · Glue contiguous" in found:
+        if {"dau noi", "qua vach", "khuong nhac", "ky am", "duong cong"}.intersection(spans):
+            found.pop("Piano roll Glue · Glue contiguous")
+        elif "cung hang" in spans:
+            found.pop("Dots and Ties", None)
     if exclude_hat:
         found.pop("Graph Editor",None)
     return found

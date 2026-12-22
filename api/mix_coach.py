@@ -17,6 +17,7 @@ from .classroom import Model
 class CoachQuestion(Model):
     question: str = Field(min_length=1, max_length=500)
     daw: Literal["", "FL Studio", "Ableton Live", "Audacity", "other"] = ""
+    editor_choice: Literal["", "FL Studio", "Ableton Live", "Audacity"] = ""
     genre: str = Field(default="", max_length=60)
     goal: str = Field(default="", max_length=120)
     level: Literal["new","basic","deep"] = "new"

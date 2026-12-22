@@ -185,3 +185,8 @@ Theo dõi WinError 10054 khi đóng kết nối trên Windows. finalEdge500 ghi 
 ## 3.5 · Tìm lát âm trong FL và chương bị cắt
 - Bỏ dấu quá sớm khiến lát âm của Fruity Slicer chuyển thành thao tác lật nốt ở Piano roll. Giữ nghĩa của danh từ khi chuẩn hóa. Thử cả “chuyển từng lát”, “chuyen cac lat” đi với Slicer và “lat thu tu not” trong Piano roll. Đã bổ sung mục từ còn thiếu sau khi test_teaching_goals35 phát hiện quan hệ chưa có từ điển.
 - Kết quả xếp hạng sau khi kết hợp có thể chứa chương chỉ khớp vector. Trước đây lọc sau khi lấy năm mục khiến một số ứng viên FTS biến mất. coach/hybrid.py trả đúng danh sách đủ điều kiện và giữ thứ tự các kết quả đã được xác nhận. So cả ID và chương. Nếu model có lỗi vẫn dùng FTS5, còn phép đo tools.serving_probe35 phải dừng.
+
+## Chỉnh nốt và chọn DAW trên PC
+- Cụm cùng cao độ chưa nói lên thao tác Glue. Giữ bài Dots and Ties khi câu có ký hiệu đường cong, vạch nhịp hoặc dấu nối. Tách thao tác ghép nốt trên hàng Piano roll. Kiểm tra cả tiếng Việt không dấu.
+- Các nốt cùng lúc trước đây dùng chung khóa React. Dùng thứ tự sự kiện cố định và chung một tập cao độ giữa hai bản A/B để tránh vẽ lệch hoặc mất nốt. Nốt dài qua mốc được ghi là còn ngân.
+- Khi nhiều DAW xuất hiện trong một câu, nhánh tra cứu trước đây có thể chọn thao tác không thuộc DAW đích. Thêm câu hỏi làm rõ và lựa chọn một lần cho FL Studio, Ableton Live, Audacity. Không sửa mặc định hồ sơ. Yêu cầu so sánh rõ hai công cụ vẫn dùng nhánh so sánh.

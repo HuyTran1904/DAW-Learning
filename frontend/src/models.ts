@@ -106,6 +106,7 @@ export type CoachClip = {
 export type CoachQuestion = {
   question: string;
   daw?: "" | "FL Studio" | "Ableton Live" | "Audacity" | "other";
+  editor_choice?: "" | "FL Studio" | "Ableton Live" | "Audacity";
   genre?: string;
   goal?: string;
   level?: "new" | "basic" | "deep";

@@ -753,6 +753,36 @@ main .studioTitle + p {
 .rhythmTimeline {
   margin: 8px 0 2px;
 }
+.rhythmPair > p {
+  margin: 5px 0 10px;
+  color: #bccfe5;
+  font-size: 13px;
+}
+.rhythmPair .rhythmTimeline {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  row-gap: 4px;
+}
+.rhythmPair .rhythmLetter {
+  display: grid;
+  place-items: center;
+  background: #1d2a40;
+  color: #c3d2e7;
+  border-radius: 6px 0 0 6px;
+}
+.rhythmTimeline[data-selected="true"] .rhythmLetter {
+  background: #28536a;
+  color: #ebfbff;
+  box-shadow: inset 3px 0 #87e3f9;
+}
+.rhythmTimeline[data-selected="false"] .rhythmTrack b {
+  opacity: .45;
+}
+.rhythmPair .rhythmReadout {
+  grid-column: 2;
+  padding: 2px 0;
+  margin-top: 0;
+}
 .rhythmTrack {
   display: flex;
   position: relative;

@@ -222,7 +222,7 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File, shortcut?: string, picked?: StudyCard) {
+  async function submit(b?: File, shortcut?: string, picked?: StudyCard, editor?: CoachQuestion["editor_choice"]) {
     if (busy) return;
     reset();
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
@@ -258,6 +258,7 @@ export function MixCoach({
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         daw: ear ? "" : daw,
+        editor_choice: editor,
         ...(card ? { previous: card.topic, marker: [] } : session.current),
         ...Object.fromEntries(
           Object.entries(meter)
@@ -829,12 +830,18 @@ export function MixCoach({
             </details>
           )}
           {!ear && answer.scope === "missing" && !!answer.choices?.length && (
-            <div className="tools" role="group" aria-label={answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
+            <div className="tools" role="group" aria-label={answer.topic === "choose-editor"
+              ? "Chọn phần mềm cho câu này"
+              : answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
               {answer.choices.map((choice) => (
                 <button
                   key={choice}
                   type="button"
-                  onClick={() => void submit(undefined, choice)}
+                  onClick={() => {
+                    if (answer.topic !== "choose-editor") return void submit(undefined, choice);
+                    if (choice === "FL Studio" || choice === "Audacity" || choice === "Ableton Live")
+                      void submit(undefined, question, undefined, choice);
+                  }}
                 >
                   {choice}
                 </button>

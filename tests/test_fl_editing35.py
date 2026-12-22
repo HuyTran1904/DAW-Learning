@@ -125,3 +125,20 @@ def test_pitch_anchor_retrigger_and_fixed_dynamic_contour() -> None:
         region = slice(sample(750*i+120), sample(750*i+400))
         ratio = np.linalg.norm(a[region])/np.linalg.norm(b[region])
         assert ratio == pytest.approx(.28/.85 if i % 2 else .85/.28, rel=1e-5)
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("Dấu nối hai nốt cùng hàng trên khuông nhạc", "mt-dotsandties"),
+    ("Nối hai nốt cùng cao độ qua vạch nhịp", "mt-dotsandties"),
+    ("Nối hai nốt cùng hàng trong Piano roll", "fl-glue"),
+    ("Tạo Pattern mới", "fl-pattern"),
+])
+def test_editing_and_notation_remain_separate(root: Path, text: str, expected: str) -> None:
+    for query in (text, fold(text)):
+        assert kb.search(query, root, daw="FL Studio")[1][0]["id"] == expected
+
+
+def test_tool_request_cannot_cross_explicit_editor(root: Path) -> None:
+    for row in CASES:
+        result = kb.search(row["goal"] + " trong Audacity", root, daw="FL Studio")[1]
+        assert all(not r["id"].startswith("fl-") for r in result)
