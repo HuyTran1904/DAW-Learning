@@ -12,3 +12,5 @@ Nhánh feature/daw-learning-3-3-teacher-pc. FL Studio là DAW chính trên PC. 8
 - P3 đã đối chiếu MiniLM trên đủ 150 câu mỗi tập. Không có nguồn đích nào trong bộ này được phép nhúng. Ưu tiên kiểm tra từ đồng âm tiếng Việt với các yêu cầu thực hành mới từ người học FL Studio, phân biệt tên công cụ, hành động và yêu cầu đánh giá bài nộp. Đo lại bằng tools.serving_probe35 và cổng chính thức. Giữ riêng bộ FL Studio đánh giá vector. Không đọc từng câu, nhãn hoặc bản trả lời held. Không dùng fresh để xác nhận độc lập. Giữ nguyên ngưỡng, quyền embedding, cấu hình máy chính và hai prompt gốc.
 
 Khi thay đổi lặp phách, kiểm tra tests/test_fl_editing35.py, tests/test_editor_choice35.py, npm.cmd --prefix frontend run test:unit và hai file fl-editing35.spec.ts, fl-rhythm35.spec.ts. Thử bật/tắt sau nhiều vòng với cả tốc độ chậm. Tiếp tục đánh giá câu hỏi mở trên FL Studio. Kiểm tra trường hợp mô tả quy trình dùng nhiều phần mềm liên tiếp, vì bộ chọn hiện chỉ hỗ trợ ba tên DAW rõ ràng.
+
+Tiếp tục từ 8b48d90 với các câu hỏi thực hành mới về FL Studio. Đã kiểm tra lặp riêng phách và tắt lặp ở bản này. Xem loopReleasePC và beatCompactPC trước khi chạy lại.

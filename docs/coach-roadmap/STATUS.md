@@ -275,3 +275,5 @@ Chỉ mục ee04976bcf94 giữ 508 bài. Đã thêm 10 mẫu nghe chỉnh loop, 
 
 ## 2026-12-22 · Chỉ mục ee04976bcf94
 Bản thử riêng http://127.0.0.1:8830/studio/analyze. 025a5ab thêm 10 cặp, bf5735f so sánh hai hàng và chọn DAW. Có 508 thẻ trong đó 220 FL, 151 cặp gồm 94 FL. 2.261 Python, 35 unit và 108 Edge đã qua, bốn ca Edge kiểm lại sau rút gọn chữ. Xem QA-REPORT.md. beatEval held vẫn FAIL 125/150, 137/150, MRR 0,8711. Phiếu beatReview chưa có điểm người học. Chưa phát hành.
+
+Đã lưu phần lặp phách tại 8b48d90. Kiểm tra lại cổng 8830 trả HTTP 200 ở /studio/analyze.

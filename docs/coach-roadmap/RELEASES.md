@@ -132,3 +132,6 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 ## Checkpoint PC · 3.5 đang phát triển
 0303c9b hỗ trợ lời dẫn tiếng Việt. a01e283 cho nghe chuỗi nốt đã nhập. 6b5ab27 xử lý chuyển chủ đề khi xin ví dụ. Bản tiếp theo phân biệt cắt lát loop và lật nốt, giữ đủ chương khi bật MiniLM và kiểm tra độ bao phủ ở cấp tập. Chưa có bản phát hành. P3 chưa đạt cả ba ngưỡng, còn thiếu nghiệm thu P9.
+
+## Checkpoint PC · 8b48d90
+025a5ab thêm 10 cặp nghe FL Studio. bf5735f cho so sánh A/B từng phách và chọn DAW khi câu hỏi nêu nhiều phần mềm. 8b48d90 cho lặp riêng một phách và giữ vị trí khi thoát vòng lặp. Bản thử ở cổng 8830 dùng thư viện riêng. P3 chưa đạt, P4–P8 đang thực hiện, P9 chưa nghiệm thu, P10 chưa phát hành.

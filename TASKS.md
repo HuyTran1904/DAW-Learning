@@ -894,3 +894,5 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] loopReleasePC qua 108/108 Edge, bản gọn qua 4/4 Edge và 16 trường hợp bố cục. beatReview 50/50 hội thoại đạt tự động, 88/100 lượt mô hình thật. beatReviewAudit ghi nhận phiếu trống ở cả hai kích thước.
 - [ ] P3 chưa đạt, tiếp tục P4–P8, P9 cần thẩm định sư phạm và độ khớp nguồn thực tế, P10 chưa sẵn sàng.
+
+- [x] Lưu mốc 8b48d90 của bài nghe theo phách và kiểm tra /studio/analyze ở cổng 8830 trả HTTP 200.
