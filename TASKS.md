@@ -910,3 +910,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] Truy xuất được 39 khóa từng bị giới hạn năm từ hoặc dấu câu. Bộ mở 34 câu từ 21 lên 34 đúng nguồn đầu, cả hai dạng có và không dấu. phraseSuite qua 263/263, conceptKeysEval1 qua điều hướng, phạm vi và hội thoại. P3 vẫn FAIL.
 - [ ] Kiểm tra cụm dẫn “muốn học về”, phân biệt lệnh vẽ và cú đánh muộn. Không dùng held để tinh chỉnh.
+
+- [x] fc1721b khôi phục khóa dài. Tách muốn/muộn và về/vẽ, loại từ dẫn “người mới” khi nhận dạng thao tác. 32 câu mở có và không dấu. homonymFull có một lỗi xếp hạng đã sửa. contextWordsSuite2 qua 259/259.
+- [ ] Tiếp tục P4–P8 với việc ôn bài đúng chương theo lịch tự đánh giá, xem lại P3 và P9.

@@ -45,3 +45,24 @@ def test_literal_match_cannot_bypass_daw_or_revocation(tmp_path: Path) -> None:
 ])
 def test_notation_wins_over_piano_roll_context(query: str, tmp_path: Path) -> None:
     assert kb.search(query, tmp_path, daw="FL Studio")[1][0]["id"] == "mt-dotsandties"
+
+
+def test_intro_does_not_create_a_new_pattern_or_remove_a_real_edit(tmp_path: Path) -> None:
+    for prefix in ("Em là người mới", "Em mới học", "Mình mới bắt đầu"):
+        for prompt, expected in (
+            ("xem kênh nào trong pattern trong FL", "fl-project-picker"),
+            ("tạo Pattern mới trong FL", "fl-pattern"),
+            ("muốn học vẽ đường cho núm cutoff tự chạy trong FL", "fl-automation"),
+            ("muốn học về gán núm MIDI trong FL", "fl-external"),
+        ):
+            for query in (prefix + ", " + prompt, fold(prefix + ", " + prompt)):
+                assert kb.search(query, tmp_path)[1][0]["id"] == expected
+
+
+def test_chord_extensions_do_not_disable_time_validation() -> None:
+    from coach.intent import parse
+
+    assert not parse("Hợp âm 6 và 13 là gì?").clarify
+    assert parse("Hợp âm 6 và 13 giây").clarify
+    assert parse("Hợp âm 6 và 13, nghe mono tại giây 3 và giây 4").clarify
+    assert parse("Hợp âm 6 và 13, nghe mono ở giây 2").time == (2.,)

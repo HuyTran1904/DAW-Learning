@@ -358,6 +358,10 @@ def context_weight(section: str, concepts: set[str]) -> int:
     # can be played in any key. Keep the more general lesson available.
     if section=="The Period" and concepts & {"chu de lai","hybrid theme","hybrid themes","dang lai thu nhat"}:
         return -16
+    if section == "The Sentence" and "cau phat trien kep" in concepts:
+        return -20
+    if section == "The Circle of Fifths Progression" and "vong quang nam thu" in concepts:
+        return -16
     if section in {"Diatonic Chords in Major","Diatonic Chords in Minor"} and "doo wop" in concepts:
         return -10
     if "hop am" in concepts or "chord" in concepts:

@@ -147,7 +147,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return Intent(text, "", "clarify", clarify="Bạn muốn kiểm tra mono, độ lớn hay đỉnh mẫu trước?")
     if review:
         return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, review=review)
-    quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|leave end time")
+    quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|end time")
     if has("quantize|quantise|quantizer") and not (quant_detail or has("ableton|live 12|swing|groove|newtime|new time")):
         return lesson("quantize","fl-quant")
     eq_control = has("solo|nghe rieng|bandwidth|bw|do doc|slope|gentle|steep|be rong|do rong|thu hep band|mo rong band")
@@ -197,7 +197,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("import-cc","fl-cc-import")
     if importing and has("piano roll|pianoroll|not|tep|file|mid|blend|ghi de"):
         return lesson("import-notes","fl-import")
-    if has("event editor|event automation|edit events|turn into automation clip") and not has("lfo"):
+    if has("event editor|event automation|edit events|turn into automation clip|tu dong hoa theo pattern|automation theo pattern") and not has("lfo"):
         return lesson("event-edit","fl-event")
     hold_curve = has("automation|tu dong hoa") and has("hold|nhay bac|giu muc roi nhay|chuyen muc tuc thi")
     delayed_control = has("automation") and has("tre|lech|bu tre|pdc")
@@ -232,7 +232,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     split_pattern = has("split by channel|tach|chia|split") and has("kenh|channels?|nhac cu|tach pattern|chia pattern")
     loop_edit = (has("buoc mo|buoc ao|ghost steps|burn|groove pattern|loop step channels|loop all channels")
                  or (has("kenh trong|hang trong|hang go|kenh ngan|buoc|steps?") and has("chay het|lap|loop")))
-    if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern or loop_edit) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    # The word Pattern may identify a control, a composition task or a clip
+    # being inspected. Only route a general Pattern request to Find next empty.
+    pattern_detail = has("pattern seed|project picker|kenh nao trong pattern|pattern (?:thanh bai|cao do)")
+    if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern or loop_edit or pattern_detail) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if (has("fl|fl studio") and has("dan|phim|keyboard") and has("nhan|tin hieu")
             and has("khong co tieng|khong keu|khong ra tieng|van im") and not scale_snap):
@@ -259,7 +262,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     recovery = (has("bass") and has("sau (?:cu )?kick") and has("tro lai|hoi lai|phuc hoi")
                 and has("cham|nhanh|decay|peak controller|release"))
     tuning_beats = has("len day dan|so day|chinh day") and has("nhip dap|giao thoa|tieng phong")
-    if not (recovery or tuning_beats) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+    if not (recovery or tuning_beats) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap|lo[ -]?fi") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
     # about the recording monitor path, not the finished vocal balance.
@@ -311,6 +314,9 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
         q=re.sub(r"\b(?:phach|snare|clap|backbeat) (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
+    # Two chord extensions do not identify two listening positions. Leave
+    # independent time codes and any explicit seconds untouched.
+    q=re.sub(r"\b(?:hop am|chord) 6 (?:va|voi) 13\b(?![.,:]\d|\s*(?:s|giay)\b)", "chord", q)
     # A second decimal separator must not turn a malformed position
     # into a valid suffix (e.g. 12.2.6 s interpreted as 2.6 s).
     if re.search(r"(?:\bgiay\s*\d+(?:[.,]\d+){2,}|\d+(?:[.,]\d+){2,}\s*(?:s|giay)\b)", q):

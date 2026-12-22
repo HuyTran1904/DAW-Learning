@@ -207,7 +207,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     ],
     "Piano roll Randomizer · Seed":[
         ("velocity|lực đánh|nhấn mạnh nhẹ|độ mạnh","random|ngẫu nhiên|nhiều cách|biến thể","piano roll|fl|nốt|giai điệu"),
-        ("seed","levels|randomizer"),
+        ("seed","levels|randomizer|pattern"),
     ],
     "Fruity Slicer · Slice":[("fruity slicer|slicer|loop|vòng lặp|vòng trống","slice|lát cắt|cắt nhỏ|chặt nhỏ","piano roll|nốt|midi")],
     "Piano roll Flip · Flip Horizontally":[(_FL,"lật|đảo ngược|đọc ngược|chạy ngược|phát ngược","nốt|giai điệu|thứ tự|câu nhạc")],
@@ -216,14 +216,14 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Piano roll Chopper · Time Multiplier":[(_FL,"nốt dài|một nốt|note dài","chia|cắt|chặt|tách","ngắn|mẫu|nhiều nốt|đều")],
     "Piano roll Scale Levels · Multiply":[(_FL,"velocity|lực đánh|lực nhấn","nhân|tỉ lệ|tỷ lệ|gấp đôi|cùng một lượng|cộng thêm")],
     "Piano roll Articulate · Articulate":[(_FL,"nốt|note|giai điệu","nối liền|liền tiếng|ngắt tiếng|nối đuôi|legato|staccato")],
-    "Piano roll Limit · Limit selector":[(_FL,"giới hạn|hạn chế|bó hẹp|ép|thu hẹp","âm vực|vùng phím|khoảng cao độ|tầm nốt|cao độ|tầm giọng")],
+    "Piano roll Limit · Limit selector":[("key limiter",), (_FL,"giới hạn|hạn chế|bó hẹp|ép|thu hẹp","âm vực|vùng phím|khoảng cao độ|tầm nốt|cao độ|tầm giọng")],
     "Piano roll Arpeggiator · Range pattern":[(_FL,"rải|arpeggio","quãng tám|quãng 8|octave")],
     "Find next empty":[(_FL,"mẫu nhịp|mẫu trống|mẫu mới","chỗ trống|mẫu tiếp|mẫu kế|tìm ô|tìm mẫu|vị trí trống"),(_FL,"mẫu mới|mẫu tiết tấu|mẫu trống|pattern","thêm|tạo|giữ mẫu|trống tiếp|mới")],
     "Pattern Layers · Split by channel":[("pattern|patterns","tách|chia|split","kênh|từng bè|nhạc cụ|channel|channels")],
     "Automation Hold · Hold":[("automation|tự động hóa","hold|nhảy bậc|giữ mức rồi nhảy|chuyển mức tức thì")],
     "Transport · Pat/Song mode":[("pat","song"), ("pattern","chỉ nghe|chỉ phát|bấm play|nhấn play|chế độ song|song mode"),
                                  ("nhấn play|bấm play|play","cả bài|toàn bài|cả playlist")],
-    "Project Time Signature · Set as time signature":[("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển|cài","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp|ba phách|3 phách")],
+    "Project Time Signature · Set as time signature":[("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển|cài","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp|ba phách|3 phách|time signature")],
     "Piano roll Slide · Slide Toggle":[("trượt cao độ|nốt slide|slide note|vuốt cao độ","piano roll|808|bass|nốt đang ngân|nốt dài")],
     "Piano roll Transpose · Transpose one octave up":[("nâng|hạ|dịch|chuyển|tăng|giảm","quãng tám|quãng 8|octave|12 bán âm|mười hai bán âm","cả câu|toàn bộ nốt|tất cả nốt|piano roll|cả giai điệu|cả đoạn|câu bass|câu đàn"),("transpose","piano roll","nốt|khoảng cách|cao độ")],
     "Channel Rack Groups · Group selected":[("gom|nhóm|group|lọc","channel rack")],
@@ -236,7 +236,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Playlist Song Loop · Song loop":[(_FL,"loop|lặp|lặp lại","bỏ|bỏ qua|trừ","mở đầu|intro|đoạn đầu")],
     "Audio Clip Stretch · Stretch clips":[(_FL,"kéo giãn|co giãn|căng|kéo dài","clip|sample|file âm thanh|file audio|đoạn thu")],
     "Audio Clip Crossfade · Create crossfade":[(_FL,"nối|ghép|chồng","audio|clip|đoạn thu","click|tách|khựng|mượt|liền mạch")],
-    "Step retrigger · Rep": [(_FL,"một bước|một step|trong bước","nhiều lần|đánh dồn|lặp lại|chia nhỏ|đánh nhanh"), ("graph editor|step sequencer","rep|repeat")],
+    "Step retrigger · Rep": [(_FL,"một bước|một step|trong bước","nhiều lần|đánh dồn|lặp lại|chia nhỏ|đánh nhanh|chẻ|lặp trong"), ("graph editor|step sequencer","rep|repeat")],
     "Step offset · Shift": [(_FL,"một cú|một bước|một step|riêng cú","snare|trống|clap|hi hat|graph editor","muộn|trễ|chậm lại"), ("graph editor","shift|lệch bước")],
     "Swing note overlap · Truncate": [("swing","dính|chồng|chạm nhau|chồng lấn|truncate|nuốt nốt")],
     "Loop variation · Burn to pattern": [("bước mờ|bước ảo|ghost steps","bước thật|thành nốt|ghi lại|chuyển|sửa"), ("burn","pattern|looping channels|selected channels")],
@@ -249,7 +249,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "FPC layer accents · Velocity Range": [("fpc|pad","mạnh và nhẹ|mạnh nhẹ|nhẹ và mạnh|theo lực|theo velocity|velocity range|đổi mẫu theo lực")],
     "FPC repeated hits · Cycle": [("fpc|pad","cycle|round robin|luân phiên|thay phiên|lần lượt đổi")],
     "NewTime first beat · Downbeat Marker": [("newtime|new time","đầu ô nhịp|phách một|phách 1|phách đầu|downbeat"), (_FL,"loop|bản thu","lấy đà|nhịp dẫn","phách một|phách đầu|phách 1|đầu ô nhịp")],
-    "NewTime local edit · Warp Marker": [("newtime|new time","một cú|một tiếng|một điểm|warp marker"), (_FL,"loop|bản thu|audio","riêng một cú|riêng một tiếng|một cú gõ","kéo|dịch|sửa|căn")],
+    "NewTime local edit · Warp Marker": [("newtime|new time","một cú|một tiếng|một điểm|warp marker"), (_FL,"loop|bản thu|audio","riêng một cú|riêng một tiếng|một cú gõ|một cú","kéo|dịch|sửa|căn")],
     "NewTime groove transfer · Groove pattern": [("newtime|new time","groove|khuôn nhịp|nhịp nhún|độ nhún")],
     "NewTime grouped shift · Shift Markers": [("newtime|new time","nhiều marker|nhiều mốc|nhóm mốc|nhóm điểm|một nhóm|shift|cùng lúc|một nhóm cú")],
     "NewTone single pitch · Fine tune": [("newtone|new tone","fine tune|vi chỉnh|một nốt|một chữ|cent|nửa cung")],
@@ -429,7 +429,10 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     original=unicodedata.normalize("NFC",query[:500]).casefold()
     # Preserve grammatical cues that become drum names or anticipations
     # when Vietnamese tone marks are removed.
-    task = re.sub(r"\btrong (?:khi|lúc|luc)\b", "đồng thời", original)
+    # "Muốn học về" is a request, not a late hit ("muộn") or a drawing
+    # command ("vẽ"). Keep a second, real timing or drawing cue in the task.
+    task = re.sub(r"\bmuốn\b", "mong", original)
+    task = re.sub(r"\btrong (?:khi|lúc|luc)\b", "đồng thời", task)
     task = re.sub(r"\b(?:dồn|don(?= hon\b))\b", "dày lên", task)
     # A slice of audio is a noun. Folding it first would turn "lát"
     # and the Piano roll command "lật" into the same action.
@@ -438,6 +441,10 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
         task = re.sub(r"\b(cac|tung|nhieu|mot|moi) lat\b(?!\s+nua\b)", r"\1 slice", task)
     task=normalized(re.sub(r"\blúc\b(?!\s+(?:to|mạnh|nhỏ|yếu)\b)","thời điểm",task))
     # "Giải thích" asks for an explanation, not resolution of a dissonance.
+    task = re.sub(r"\b(?:em|toi|minh) muon\b", " ", task)
+    task = re.sub(r"\b(?:nguoi moi|moi bat dau|moi hoc)\b", " ", task)
+    drawing = re.sub(r"\b(?:hoc|hoi|tim hieu|giai thich|tro|quay) ve\b(?! (?:duong|hinh|automation)\b)", " ", task)
+    can_draw = bool(re.search(r"\bvẽ\b", original) or re.search(r"\bve\b", drawing))
     words=re.sub(r"\bgiai thich\b"," ",task).split()
     spans:dict[str,list[tuple[int,int]]]={}
     for start in range(len(words)):
@@ -450,6 +457,9 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     style = _selected_style(genre, spans) if genre else ""
     exclude_hat = accented_non_drum(original)
     exclude_drum = "trong" in original.split() and "trống" not in original
+    drum_word = re.search(r"\btrống\b", original) or re.search(
+        r"\btrong\b(?! (?:fl|piano roll|playlist|channel rack|ban thu|graph editor)\b)", task
+    )
     found={}
     for section,alternatives in definitions().items():
         for slots in alternatives:
@@ -458,6 +468,10 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
             selected = section in _STYLE_GROUPS and style in slots[0]
             if selected:
                 slots = slots[1:]
+            if section == "Step offset · Shift" and not drum_word:
+                slots = tuple(slot - {"trong"} for slot in slots)
+            if section in {"Creating Automation Clips", "Parameters", "12.3.3 Shape"} and not can_draw:
+                slots = tuple(slot - {"ve"} for slot in slots)
             if section in _STYLE_GROUPS or section == "Learning Music · Make basslines":
                 # Preserve the difference between "trong" (in) and "trống" (drums).
                 if exclude_drum:
@@ -489,6 +503,8 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
         found.pop("Split mixer tracks")
     if "Modulations Without Pivot Chords" in found:
         found.pop("Modulations with Diatonic Pivot Chords", None)
+    if "Piano roll Limit · Limit selector" in found and "key limiter" in spans:
+        found.pop("LIMIT (Limiter Controls)", None)
     if "Writing Secondary Dominants" in found:
         found.pop("Diatonic Chords in Minor", None)
     if "R&B pentatonic · Vocal phrasing" in found:

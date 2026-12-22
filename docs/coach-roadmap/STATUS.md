@@ -289,3 +289,5 @@ af508bc bổ sung chuyển giữa hai DAW, đã qua 110/110 Edge. Đã thêm ch�
 
 ## 2026-12-22 · Từ vựng chỉ mục
 Chỉ mục ee04976bcf94 giữ nguyên. coach/knowledge.py khớp cụm dài và tên có dấu nối theo đúng khóa FTS5 gốc. coach/task_concepts.py phân biệt nối nốt MIDI với dấu nối ký âm và nhận ký hiệu hợp âm mở rộng. Kiểm tra trên tests/teaching_phraselength35.tsv và tests/test_concept_index35.py. P3 125/150, 137/150, 0,8711. Chưa đạt.
+
+Đã lưu fc1721b và kiểm ngữ cảnh câu hỏi. 259/259 ca qua sau sửa nhận dạng Project Picker. Chưa qua P3, chưa thẩm định P9.
