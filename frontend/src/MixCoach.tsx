@@ -8,6 +8,7 @@ import { ReviewBook } from "./ReviewBook";
 import type { Advice, Analysis, Lesson, StudyCard } from "./models";
 import { StudyShelf } from "./StudyShelf";
 import { StudioReview } from "./StudioReview";
+import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
 
@@ -31,7 +32,9 @@ function sourceCoverage(answer: Advice, id: string) {
     (claim) => claim.evidence.length === 1 && claim.evidence[0] === id,
   );
   const explained = linked?.some((c) => c.kind === "explanation" && c.text === answer.explanation);
-  const verified = linked?.some((c) => c.kind === "verification" && c.text === answer.verify);
+  const verified = practiceGuide(answer) || linked?.some(
+    (c) => c.kind === "verification" && c.text === answer.verify,
+  );
   if (explained && verified) return "Giải thích và cách kiểm tra";
   if (explained) return "Giải thích";
   if (verified) return "Cách kiểm tra";
@@ -308,6 +311,7 @@ export function MixCoach({
   const [rated, setRated] = useState(false);
   const skill = answer?.topic;
   const comparison = answer && comparisonSteps(answer);
+  const guide = answer && practiceGuide(answer);
   function record(repeat: boolean) {
     if (!skill || rated) return;
     setRated(true);
@@ -318,7 +322,7 @@ export function MixCoach({
           skill,
           title: (comparison
             ? answer?.summary
-            : answer?.sources?.[0]?.title
+            : reviewTitle(answer)
           )?.slice(0, 64),
           date: Date.now(),
           repeat,
@@ -749,7 +753,7 @@ export function MixCoach({
             </details>
           )}
           {!ear && answer.scope === "missing" && !!answer.choices?.length && (
-            <div className="tools" role="group" aria-label="Chọn nội dung cần ghi">
+            <div className="tools" role="group" aria-label={answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
               {answer.choices.map((choice) => (
                 <button
                   key={choice}
@@ -766,11 +770,26 @@ export function MixCoach({
           {answer.practice && (
             <details>
               <summary>Bài tập và lịch ôn</summary>
-              <p>
-                {answer.scope === "knowledge" && answer.next_action.includes(answer.practice)
-                  ? "Thử lại trên một đoạn khác. Trước khi làm, dự đoán điều sẽ thay đổi rồi so với kết quả."
-                  : answer.practice}
-              </p>
+              {guide ? (
+                <dl className="practiceGuide">
+                  <dt>Thử trong DAW</dt>
+                  <dd>{guide.task}</dd>
+                  <dt>Tự kiểm tra</dt>
+                  <dd>{guide.check}</dd>
+                  {guide.mistake && (
+                    <>
+                      <dt className="exerciseWarning">Lỗi dễ gặp</dt>
+                      <dd>{guide.mistake}</dd>
+                    </>
+                  )}
+                </dl>
+              ) : (
+                <p>
+                  {answer.scope === "knowledge" && answer.next_action.includes(answer.practice)
+                    ? "Thử lại trên một đoạn khác. Trước khi làm, dự đoán điều sẽ thay đổi rồi so với kết quả."
+                    : answer.practice}
+                </p>
+              )}
               <button
                 onClick={() => {
                   const date = new Date();
@@ -783,7 +802,7 @@ export function MixCoach({
                       (answer.scope === "knowledge" &&
                       answer.practice &&
                       !answer.verify.includes(answer.practice)
-                        ? answer.practice
+                        ? guide?.task ?? answer.practice
                         : answer.next_action)
                     ).slice(0, 220),
                   });

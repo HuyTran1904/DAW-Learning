@@ -62,3 +62,34 @@ def matching_exercise(query: str, catalog: list[dict]) -> tuple[str, str] | None
     prompts = tuple((r["id"], r["section"], r["exercise"]["question"])
                     for r in catalog if r.get("exercise"))
     return _directory(prompts).get(phrase)
+
+
+def _label(text: str) -> str:
+    # Ignore Vietnamese tone marks, but preserve symbols, numbers, word
+    # order and non-Latin text. A pasted title must match in its entirety.
+    original = unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
+    return " ".join("".join(c for c in original if not unicodedata.combining(c)).split())
+
+
+@lru_cache(maxsize=1)
+def _labels(metadata: tuple[tuple[str, str, str], ...]) -> dict[str, tuple[str, str] | None]:
+    unique: dict[str, tuple[str, str] | None] = {}
+    for sid, section, objective in metadata:
+        # Short headings such as "Meter" are ordinary questions. Only
+        # numbered chapter names and substantial learning goals are keys.
+        labels = []
+        if len(objective.split()) >= 5:
+            labels.append(objective)
+        if re.match(r"^\d+(?:\.\d+)+\s+\S", section):
+            labels.append(section)
+        for label in set(map(_label, labels)):
+            unique[label] = None if label in unique else (sid, section)
+    return unique
+
+
+def matching_label(query: str, catalog: list[dict]) -> tuple[str, str] | None:
+    if len(query) > 500 or (len(query.split()) < 5 and not query.lstrip()[:1].isdigit()):
+        return None
+    metadata = tuple((r["id"], r["section"], r.get("objective", ""))
+                     for r in catalog if r.get("exercise"))
+    return _labels(metadata).get(_label(query))

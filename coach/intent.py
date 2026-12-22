@@ -74,7 +74,14 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return whole_pattern(expr).search(q) is not None
     def lesson(skill: str, source: str, kind: str="procedure") -> Intent:
         return Intent(text,skill,kind,source)
-    if has("quantize|quantise|quantizer") and not has("ableton|swing|groove"):
+    # A copied numbered chapter such as "12.2.6 Ornament" is not a
+    # malformed timestamp. Only a complete, unique public label qualifies.
+    if re.match(r"^\s*\d+(?:\.\d+)+\s+\S", text):
+        from .exercise_match import matching_label
+        from .knowledge import catalog
+        if matching_label(text, catalog()):
+            return Intent(text, "", "knowledge")
+    if has("quantize|quantise|quantizer") and not has("ableton|live 12|swing|groove"):
         return lesson("quantize","fl-quant")
     if has("peq2|peq 2|fruity parametric eq 2"):
         return lesson("eq","fl-peq2")
@@ -206,6 +213,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         q=re.sub(r"(?<![\w/])(?:[1-9]|1[0-9]|[23][0-9])/(?:2|4|8|16|32)(?![\w/])"," ",q)
         q=re.sub(r"\b(?:phach|snare|clap|backbeat) (?:thu )?\d+ va (?:phach )?(?:thu )?\d+\b","phach",q)
     q=re.sub(r"\bbs\s*[.]\s*\d+(?:-\d+)?\b"," ",q)
+    # A second decimal separator must not turn a malformed position
+    # into a valid suffix (e.g. 12.2.6 s interpreted as 2.6 s).
+    if re.search(r"(?:\bgiay\s*\d+(?:[.,]\d+){2,}|\d+(?:[.,]\d+){2,}\s*(?:s|giay)\b)", q):
+        return unclear()
     if has("giay am|thoi gian am"):
         return unclear()
     if re.search(r"(?:^|\s)-\d+:",q) and not RANGE.search(q):

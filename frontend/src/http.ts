@@ -15,7 +15,17 @@ export async function request<T>(
   return response.json();
 }
 export const http: Store = {
-  load: () => request<Library>("home"),
+  async load() {
+    // Retry a dropped local connection once on this read only. Server
+    // responses, timeouts, and writes still surface immediately to the UI.
+    try {
+      return await request<Library>("home");
+    } catch (error) {
+      if (!(error instanceof TypeError)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 180));
+      return request<Library>("home");
+    }
+  },
   save: (d) => request<Draft>("draft", "PUT", d),
   submit: (attempt_id, draft) =>
     request<Result>("attempts", "POST", {

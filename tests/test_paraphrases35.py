@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -204,3 +204,14 @@ def test_named_web_audio_nodes_keep_the_correct_tool(tmp_path: Path) -> None:
     results = kb.search(q, tmp_path)[1]
     assert results and results[0]["id"] == "web-wave"
     assert not any(row["id"].startswith("aud-") for row in results)
+
+
+@pytest.mark.parametrize("text", [
+    "Kéo các nốt cho liền tiếng đến nốt tiếp theo trong FL Studio",
+    "Dùng Quantize ở Piano roll FL Studio",
+    "Trong Reaper tôi muốn Strum Low và Strum High",
+    "Mình muốn xem biểu diễn live ở sân khấu",
+    "Vẽ đường cho giai điệu trong Logic Pro",
+])
+def test_no_implicit_live_tool_for_another_application(tmp_path: Path, text: str) -> None:
+    assert all(not r["id"].startswith("live-midi-") for r in kb.search(text, tmp_path)[1])

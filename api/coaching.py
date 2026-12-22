@@ -198,6 +198,25 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 candidates=[]
         if not candidates:
             hosts = followup_hosts or kb.platforms(kb.phrases(q.question))
+            if not hosts and not a and not b and result.scope == "knowledge" and not turn:
+                # A copied goal without the required product name can offer the
+                # verified question as a choice, never the plugin instructions.
+                from coach.exercise_match import matching_label
+                label = matching_label(q.question, kb.catalog())
+                if label:
+                    sid, section = label
+                    generation, available = kb.lookup((sid,), root)
+                    for row in available:
+                        if (generation == version == kb.active(root) and row["section"] == section
+                                and row.get("product") and row.get("exercise")):
+                            prompt = row["exercise"]["question"]
+                            if kb.matches_platform(kb.platforms(kb.phrases(prompt)), sid):
+                                return Advice(
+                                    scope="missing", summary="Bạn muốn thử với công cụ nào?",
+                                    choices=[prompt], verify="",
+                                    next_action="Chọn bài bên dưới nếu đúng công cụ bạn dùng, hoặc nhập tên phần mềm khác.",
+                                    limitations=["Tên nút và cách chỉnh có thể khác giữa các công cụ."],
+                                )
             if len(hosts)==1 and result.scope=="knowledge":
                 host = next(iter(hosts))
                 edition = kb.documented_product(host)

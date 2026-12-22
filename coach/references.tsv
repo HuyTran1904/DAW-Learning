@@ -332,3 +332,15 @@ aud-wah	Audacity	https://manual.audacityteam.org/man/wahwah.html	moving band-pas
 aud-hard-clip	Audacity	https://manual.audacityteam.org/man/distortion.html	Hard Clipping	hard clipping cắt đỉnh cứng xén đỉnh cứng méo cắt đỉnh hard clip trong audacity đỉnh bị xén ngang Distortion · Hard Clipping
 aud-speed-pitch	Audacity	https://manual.audacityteam.org/man/change_speed.html	Speed Multiplier	change speed and pitch đổi tốc độ và cao độ tăng tốc tăng tông tăng tốc đổi tông đổi tốc độ băng tốc độ phát gốc đổi tốc độ kiểu băng Change Speed and Pitch · Speed Multiplier
 unsw-beats	UNSW Sydney	https://www.animations.physics.unsw.edu.au/jw/beats.htm	beat frequency	phách giao thoa nhịp đập giao thoa hai tần số gần nhau hai nốt gần bằng nhau hai âm lệch nhau interference beats acoustic beats phách âm học Beats · Physclips · beat frequency
+live-midi-arp	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Rate and Gate controls	arpeggiate midi arpeggiate transformation arpeggiate gate khi rải hợp âm MIDI Tools
+live-midi-lfo	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Target chooser	lfo mpe mpe lfo lfo midi tool pitch bend lên xuống MIDI Tools
+live-midi-ornament	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Flam Position parameter	flam position flam velocity flam trong ableton ornament midi flam snare MIDI Tools
+live-midi-quantize	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Quantize MIDI Tool	quantize amount quantize midi tool căn đuôi nốt midi quantize trong live quantize trong ableton MIDI Tools
+live-midi-span	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Span MIDI Tool	span legato span staccato span trong ableton span midi tool span tenuto MIDI Tools
+live-midi-strum	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Strum MIDI Tool	strum low strum high strum tension tension của strum strum trong ableton MIDI Tools
+live-midi-warp	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Preserve Time Range switch	time warp midi time warp trong ableton preserve time range time warp MIDI Tools
+live-midi-shaper	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Loop parameter below the display	velocity shaper xoay chu kỳ lực đánh rotate và division velocity shaper loop MIDI Tools
+live-midi-rhythm	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Rhythm MIDI Tool	rhythm generator rhythm midi tool steps và density rhythm trong ableton MIDI Tools
+live-midi-seed	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Seed MIDI Tool	seed generator seed midi tool seed trong ableton voices ở seed seed midi MIDI Tools
+live-midi-shape	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Shape Generator	shape generator shape midi tool jitter trong shape shape jitter shape trong ableton MIDI Tools
+live-midi-stacks	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Chord Root knob	stacks midi stacks trong ableton dùng stacks chord root trong stacks stacks generator MIDI Tools

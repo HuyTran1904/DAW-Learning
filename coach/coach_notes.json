@@ -15214,5 +15214,708 @@
       "exception": "Mẫu dùng hai sin ổn định cùng mức. Với nhạc cụ có nhiều họa âm, có thể nghe nhiều nhịp phồng chồng lên nhau."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "live-midi-arp",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Rate and Gate controls",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "arpeggiate midi arpeggiate transformation arpeggiate gate khi rải hợp âm MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.1 Arpeggiate",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12, sao chép một hợp âm Đô trưởng dài một ô. Chọn ba nốt rồi mở Arpeggiate ở Transformations. Dùng kiểu đi lên, giữ nguyên Rate và giảm Gate ở bản sao.",
+    "revision": "a18bfbb2f16d6b50b447323bb816a05ec71e6ea40fe73daf32a9e368da59d0ba",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "arpeggiate midi",
+      "arpeggiate transformation",
+      "arpeggiate",
+      "gate khi rải hợp âm"
+    ],
+    "prerequisites": [
+      "Biết chọn một câu MIDI"
+    ],
+    "related_skills": [
+      "So đường nét và cách nhả nốt"
+    ],
+    "objective": "Tạo khoảng thở giữa các nốt rải",
+    "beginner": "Các nốt rải vang lần lượt. Muốn chúng đến nhanh hơn, chọn bước Rate ngắn hơn. Muốn tiếng tắt sớm mà nhịp gõ vẫn đều như cũ, giảm Gate.",
+    "technical": "Trong Arpeggiate, Style chọn thứ tự rải. Rate xác định tốc độ phát và ảnh hưởng đến trường độ. Gate điều khiển phần thời gian nốt còn ngân trong mỗi bước.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Rate và Gate trong Arpeggiate của Ableton khác nhau thế nào?",
+      "condition": "So Gate 90% với 40% trên cùng chất tiếng ngắn đuôi. Trong Piano roll của FL Studio có thể thử bằng cách rút ngắn từng nốt của dãy Đô, Mi, Sol đã rải tay.",
+      "check": "Gõ tay theo từng đầu nốt. Đếm số lần gõ trong ô rồi nghe độ dài khoảng im giữa hai tiếng.",
+      "pitfall": "Tăng Rate khi chỉ muốn nốt ngắn hơn.",
+      "exception": "Đuôi vang dài có thể lấp khoảng im dù nốt MIDI đã kết thúc."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-lfo",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Target chooser",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "lfo mpe mpe lfo lfo midi tool pitch bend lên xuống MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.5 LFO",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "MIDI",
+    "genres": [],
+    "note": "Trong Live 12, mở MPE Editor trên bản sao một nốt dài. Chọn LFO, đặt Target thành Pitch Bend, chọn Sine rồi tăng nhẹ Amount từ mức 0.",
+    "revision": "1217fa2e3f118e0f034f5ffba2e4b0f2393a0cf7562afdeb4638d321a25b2856",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "lfo mpe",
+      "mpe lfo",
+      "lfo midi tool",
+      "pitch bend lên xuống"
+    ],
+    "prerequisites": [
+      "Mở được trình sửa nốt MIDI"
+    ],
+    "related_skills": [
+      "Đọc biểu cảm và trường độ MIDI"
+    ],
+    "objective": "Vẽ rung cao độ cho nốt MIDI bằng dao động tuần hoàn",
+    "beginner": "Tưởng tượng kéo nhẹ một dây đàn rồi thả nhiều lần khi tiếng đang ngân. Nốt vẫn chỉ được đánh một lần.",
+    "technical": "LFO trong nhóm Transformations có thể ghi biểu cảm MPE vào Pitch Bend, Slide hoặc Pressure. Với Pitch Bend, Rate đặt chu kỳ theo thời gian nhạc, Amount đặt biên độ rung.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dùng LFO MPE trong Ableton để rung cao độ như thế nào?",
+      "condition": "Dùng một nhạc cụ hỗ trợ MPE. Giữ nguyên Rate và so bản thẳng với bản rung ở mức âm nhỏ.",
+      "check": "Đếm các đỉnh của đường uốn trong cùng một ô, nghe xem tiếng có lên xuống theo đường đó và có phát lại đầu nốt không.",
+      "pitfall": "Tìm mọi đường biểu cảm ở màn hình sửa nốt thông thường.",
+      "exception": "Nhạc cụ bỏ qua MPE có thể phát hai bản giống nhau. Kiểm tra đường biểu cảm trước khi nhận xét bằng tai."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-ornament",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Flam Position parameter",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "flam position flam velocity flam trong ableton ornament midi flam snare MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.6 Ornament",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12 chọn riêng tiếng snare phách hai, mở Ornament và chọn Flam. Đặt Position âm nhỏ và giảm lực nốt phụ. Giữ một bản gốc để đối chiếu.",
+    "revision": "f38c2a04c39bba46ae3e855e8ddd09adf2937a48052a1cc992ba342f34f1c446",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "flam position",
+      "flam velocity",
+      "flam trong ableton",
+      "ornament midi",
+      "flam snare"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Đặt một cú gõ nhẹ ngay trước tiếng trống chính",
+    "beginner": "Hai cú gõ rất sát nhau có thể nghe như một tiếng dày hơn. Cú gõ nhẹ trước giúp tai nhận ra hướng đi vào phách.",
+    "technical": "Flam trong Ornament thêm một nốt vào đầu mỗi nốt được chọn. Position âm đặt nốt phụ phía trước, còn giá trị dương dùng một phần đầu nốt cũ. Flam Velocity điều chỉnh lực tương đối.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Thêm cú gõ phụ trước tiếng snare bằng Flam trong Ableton như thế nào?",
+      "condition": "Bật đếm nhịp rồi đổi dấu Position một lần trên bản sao mới. Nếu vẽ tay trong Piano roll, thử đặt nốt nhỏ sớm hơn tiếng chính khoảng 35 ms.",
+      "check": "Phóng to hai đầu nốt, gõ tay theo phách hai rồi tắt nốt phụ. Tiếng chính còn đúng vị trí cũ không?",
+      "pitfall": "Áp dụng Ornament nhiều lần lên cùng nhóm nốt, vô tình tạo cả chuỗi gõ.",
+      "exception": "Với mẫu có khoảng im đầu tệp, lúc tai nghe tiếng gõ có thể muộn hơn vị trí nốt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-quantize",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Quantize MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "quantize amount quantize midi tool căn đuôi nốt midi quantize trong live quantize trong ableton MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.7 Quantize",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "MIDI",
+    "genres": [],
+    "note": "Trong Live 12, sao chép bốn nốt MIDI có đuôi lệch nhẹ. Mở Quantize Settings bằng Ctrl Shift U, chọn lưới 1/8, chỉ bật căn cuối nốt.",
+    "revision": "4f2bc6e7d46896c6c185f48ff7afa07caad073b0dbf7de87a50e881b15827fa4",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "quantize amount",
+      "quantize midi tool",
+      "căn đuôi nốt midi",
+      "quantize trong live",
+      "quantize trong ableton"
+    ],
+    "prerequisites": [
+      "Mở được trình sửa nốt MIDI"
+    ],
+    "related_skills": [
+      "Đọc biểu cảm và trường độ MIDI"
+    ],
+    "objective": "Căn đuôi nốt mà vẫn giữ cách vào phách",
+    "beginner": "Mép trái nốt là lúc bắt đầu. Mép phải là lúc nhả. Có thể sửa riêng một mép.",
+    "technical": "Quantize trong Live cho phép căn đầu, cuối hoặc cả hai theo lưới. Căn cuối thay đổi trường độ. Amount quyết định phần dịch chuyển về mốc đích.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Ableton chỉ căn đuôi nốt MIDI theo lưới thế nào?",
+      "condition": "So Amount 0% và 100% với một tiếng đàn giữ được âm. Ghi lại vị trí bắt đầu trước khi áp dụng.",
+      "check": "Phóng to và so từng mép trái. Đổi lượt nghe xem tiếng dứt ở đâu trong khi nhịp vào vẫn như cũ.",
+      "pitfall": "Bật đồng thời căn đầu nốt rồi cho rằng phần vào phách được giữ nguyên.",
+      "exception": "Âm trống phát hết mẫu dù đã nhả phím có thể che thay đổi này."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-span",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Span MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "span legato span staccato span trong ableton span midi tool span tenuto MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.9 Span",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12 chọn một câu đơn âm có cả nốt chậm và nhanh. Tạo hai bản rồi mở Span, đặt Offset và Variation về 0.",
+    "revision": "3eff506a0ea4b419b78fb92f4781691821242834ff0c3a6646ed9516cffe7ebb",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "span legato",
+      "span staccato",
+      "span trong ableton",
+      "span midi tool",
+      "span tenuto"
+    ],
+    "prerequisites": [
+      "Biết chọn một câu MIDI"
+    ],
+    "related_skills": [
+      "So đường nét và cách nhả nốt"
+    ],
+    "objective": "Chuyển một câu đàn từ liền tiếng sang ngắt tiếng",
+    "beginner": "Legato nối tiếng tới nốt kế tiếp. Staccato cho tiếng ngắn, tách ra. Cùng lúc bấm phím nhưng đổi lúc nhả, bạn sẽ nghe câu đàn khác đi.",
+    "technical": "Trong Span, Legato kéo nốt tới đầu nốt kế và nốt cuối tới biên vùng chọn thời gian hoặc cuối vòng lặp. Staccato lấy nửa khoảng ngắn nhất giữa các đầu nốt làm độ dài chung.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Span trong Ableton giúp chơi liền tiếng và ngắt tiếng khác nhau thế nào?",
+      "condition": "Áp dụng Legato trên một bản và Staccato trên bản kia. Giữ cùng vùng chọn thời gian. Trong Piano roll có thể kéo các đuôi bằng tay để nghe trước.",
+      "check": "So khoảng im sau nốt chậm nhất rồi kiểm tra nốt cuối dừng ở đâu. Đầu các nốt có dịch không?",
+      "pitfall": "Nghĩ rằng Staccato luôn chia đôi trường độ riêng của từng nốt.",
+      "exception": "Âm có release dài vẫn có thể nối đuôi dù các nốt ngắn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-strum",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Strum MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "strum low strum high strum tension tension của strum strum trong ableton MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.10 Strum",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12, chọn hợp âm bốn nốt cùng thời điểm rồi mở Strum. Tăng một đầu vừa đủ để nghe được thứ tự. Giữ nguyên hai đầu khi thử Tension.",
+    "revision": "d38377f1e91b5956342fd2024b2e54b8c6f6a25593a54feafd67dbb355f58a21",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "strum low",
+      "strum high",
+      "strum tension",
+      "tension của strum",
+      "strum trong ableton"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Điều khiển độ lệch thời gian khi quạt hợp âm",
+    "beginner": "Quạt qua các dây làm chúng bắt đầu lần lượt. Khoảng cách giữa hai dây kế tiếp có thể thay đổi dọc cú quạt.",
+    "technical": "Strum Low và Strum High xác định độ dịch từ hai đầu thấp và cao của hợp âm. Tension uốn đường thời gian để các nốt không nhất thiết cách đều. Ít nhất một đầu phải khác 0.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Strum Low và Strum High khác gì trong Ableton?",
+      "condition": "So đường thẳng với đường cong. Trong Piano roll, có thể dời hai nốt giữa của hợp âm đã rải mà giữ nguyên nốt đầu và cuối.",
+      "check": "Nghe tiếng đầu và cuối rồi so ba khoảng cách trên lưới phóng to. Cú quạt dồn về đầu hay cuối?",
+      "pitfall": "Chỉ chỉnh Tension khi cả hai đầu đang ở 0.",
+      "exception": "Nếu các nốt có thời gian vào âm khác nhau, thứ tự nghe có thể khó nhận hơn thứ tự MIDI."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-warp",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Preserve Time Range switch",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "time warp midi time warp trong ableton preserve time range time warp MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.11 Time Warp",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12 chọn tám nốt đều nhau trên một bản sao. Mở Time Warp, bật Preserve Time Range, tắt Quantize rồi thử một đường tốc độ tăng dần.",
+    "revision": "15c0d5bd019efa89b9aed991856e2fcab2e6a9f48de8ff434fb17c8eacd0873d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "time warp midi",
+      "time warp trong ableton",
+      "preserve time range",
+      "time warp"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Tạo một đoạn tăng tốc cục bộ mà vẫn khớp điểm kết",
+    "beginner": "Các tiếng gõ càng gần nhau, bạn càng nghe nhanh. Muốn chậm dần, hãy giãn khoảng cách giữa chúng mà vẫn giữ tốc độ cả dự án.",
+    "technical": "Time Warp phân bố lại nốt theo đường tốc độ. Preserve Time Range giữ kết quả trong phạm vi thời gian ban đầu. Include Note End cho phép đường cong tác động đến cả lúc kết thúc nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao dùng Time Warp trong Ableton để tăng hoặc giảm tốc một câu MIDI?",
+      "condition": "Đặt một tiếng đệm đều ở track khác. Đối chiếu bản gốc và bản biến đổi trên cùng đoạn lặp. Trong Piano roll thử dồn các nốt giữa về sau mà giữ hai mốc ngoài.",
+      "check": "Gõ chân theo tiếng đệm và so khoảng cách giữa hai nốt đầu với hai nốt cuối. Kiểm tra nốt có vượt vùng chọn không.",
+      "pitfall": "Đổi tempo toàn bài làm cả phần đệm tăng tốc theo.",
+      "exception": "Lưới căn quá thưa có thể xóa mất biến đổi nhỏ khi bật lại Quantize."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-shaper",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Loop parameter below the display",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "velocity shaper xoay chu kỳ lực đánh rotate và division velocity shaper loop MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.2.12 Velocity Shaper",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12 chọn tám nốt móc đơn đều. Vẽ một đỉnh ở đầu đường Velocity Shaper, đặt Loop bằng 2 và chọn khoảng lực vừa nghe.",
+    "revision": "01abdc3c63f08860099d30bdec4c6748d2b1e2d4b8a4befacdba16b1535caf90",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "velocity shaper",
+      "xoay chu kỳ lực đánh",
+      "rotate và division",
+      "velocity shaper loop"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Di chuyển trọng âm mà không đổi vị trí nốt",
+    "beginner": "Gõ đều tám lần rồi gõ mạnh hơn ở một số vị trí. Chỉ đổi lực cũng làm người nghe cảm thấy nhóm nhịp khác đi.",
+    "technical": "Velocity Shaper biến đổi lực nốt theo đường bao. Loop lặp đường này trên vùng chọn. Rotate dịch đường bao theo số bước có độ dài do Division xác định.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Velocity Shaper trong Ableton tạo nhấn lặp thế nào?",
+      "condition": "Đặt Division bằng 1/8, so Rotate 0 với 1. Trong FL Studio có thể vẽ lại hai vị trí nhấn trong hàng Velocity của Piano roll.",
+      "check": "Đếm từ một đến tám, ghi vị trí hai tiếng nổi nhất ở mỗi lượt. Đối chiếu cột lực và kiểm tra các đầu nốt đứng yên.",
+      "pitfall": "Dời nốt MIDI thay vì xoay đường lực.",
+      "exception": "Nếu nhạc cụ bỏ qua velocity thì cột lực đổi nhưng âm nghe vẫn đều."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-rhythm",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Rhythm MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "rhythm generator rhythm midi tool steps và density rhythm trong ableton MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.3.1 Rhythm",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Rhythm",
+    "genres": [],
+    "note": "Trong Live 12 chọn một ô 4/4 trên track MIDI, mở Generators và chọn Rhythm. Dùng một pad, Steps bằng 8, Step Duration bằng 1/8, Split bằng 0.",
+    "revision": "98a349735cfce635d5b16439afa0230802d840fc03bc0e4790d11c76663c329d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "rhythm generator",
+      "rhythm midi tool",
+      "steps và density",
+      "rhythm trong ableton"
+    ],
+    "prerequisites": [
+      "Chọn được nốt trong MIDI clip"
+    ],
+    "related_skills": [
+      "Đối chiếu vị trí và lực nhấn"
+    ],
+    "objective": "Viết hai mẫu trống cùng độ dài nhưng khác số cú đánh",
+    "beginner": "Hãy coi một vòng là dãy ô trống. Bạn chọn số ô trước rồi quyết định có bao nhiêu ô phát tiếng.",
+    "technical": "Trong Rhythm, Steps đặt độ dài mẫu tính theo bước, Density đặt số nốt trong mẫu và Pattern chọn cách sắp. Step Duration quyết định thời gian mỗi bước.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Rhythm Generator của Ableton, số bước khác số tiếng thế nào?",
+      "condition": "So Density 3 với 5. Giữ một ô nhịp cho cả hai lượt. Trong Piano roll có thể tự đánh dấu ba rồi năm vị trí trên tám ô.",
+      "check": "Gõ tám nhịp nhỏ và đếm tiếng trống trong mỗi vòng. Kiểm tra bước đầu của vòng sau có đến đúng lúc cũ không.",
+      "pitfall": "Tăng số bước rồi kết luận số tiếng tăng chỉ vì Density.",
+      "exception": "Split có thể thêm cú đánh giữa bước. Tắt nó để đếm được riêng tác động của Density."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-seed",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Seed MIDI Tool",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "seed generator seed midi tool seed trong ableton voices ở seed seed midi MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.3.2 Seed",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12 chọn hai ô trống của một MIDI clip. Mở Seed ở Generators, chọn khoảng Đô4 đến Sol4, đặt Voices bằng 1 và giữ lực tương đối đều.",
+    "revision": "7021205067c192962b6e9543038d3ea5b4e4713eaa32faa799f8ba1513a611b0",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "seed generator",
+      "seed midi tool",
+      "seed trong ableton",
+      "voices ở seed",
+      "seed midi"
+    ],
+    "prerequisites": [
+      "Biết chọn một câu MIDI"
+    ],
+    "related_skills": [
+      "So đường nét và cách nhả nốt"
+    ],
+    "objective": "Tạo vật liệu giai điệu đơn âm trong một khoảng hẹp",
+    "beginner": "Để thử một ý nhạc ngẫu nhiên mà vẫn dễ hát, hãy giới hạn vùng cao độ và chỉ cho phép một tiếng cùng lúc.",
+    "technical": "Seed sinh nốt trong các phạm vi cao độ, độ dài và lực đã đặt. Voices giới hạn số nốt đồng thời. Density chi phối tổng lượng nốt sinh ra.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao giới hạn giai điệu ngẫu nhiên của Seed trong Ableton?",
+      "condition": "Sinh hai lượt, lưu lại cả hai trước khi sửa. Thử hát một đoạn ngắn rồi giữ bốn nốt dễ nhớ nhất.",
+      "check": "Xem có hai nốt nào chồng thời gian không, kiểm tra nốt cao nhất và thấp nhất rồi hát lại khi đã tắt đàn.",
+      "pitfall": "Tăng Density với ý định cho nhiều bè cùng vang.",
+      "exception": "Giới hạn cao độ giúp dễ hát thử nhưng chưa đảm bảo câu nhạc hợp với hợp âm bên dưới."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-shape",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Shape Generator",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "shape generator shape midi tool jitter trong shape shape jitter shape trong ableton MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.3.3 Shape",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Live 12 chọn hai ô, mở Shape trong Generators, giới hạn trong một quãng tám rồi vẽ một đỉnh gần giữa. Bắt đầu với Jitter bằng 0.",
+    "revision": "3a707b90353b3c9480ffcd1359728431f2440b7c3338bb42db372ee3be40268e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "shape generator",
+      "shape midi tool",
+      "jitter trong shape",
+      "shape jitter",
+      "shape trong ableton"
+    ],
+    "prerequisites": [
+      "Biết chọn một câu MIDI"
+    ],
+    "related_skills": [
+      "So đường nét và cách nhả nốt"
+    ],
+    "objective": "Vẽ đường lên xuống cho giai điệu",
+    "beginner": "Trước khi nghĩ tên từng nốt, hãy thử hát một đường đi lên rồi hạ xuống. Đường vẽ giúp giữ hướng đó.",
+    "technical": "Shape tạo chuỗi cao độ theo hình vẽ trong khoảng đã chọn. Jitter bằng 0 bám theo hình, tăng Jitter cho phép cao độ lệch nhiều hơn. Density chi phối mức lấp đầy.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Dùng Shape Generator trong Ableton để vẽ hướng giai điệu như thế nào?",
+      "condition": "Giữ đường vẽ, Rate và Density cố định. Lưu một lượt rồi tăng Jitter vừa phải. Trong Piano roll thử đổi hai nốt giữa mà vẫn giữ đường bao chung.",
+      "check": "Hát theo từng lượt rồi tìm nốt cao nhất trên lưới. Hướng đi lên và đi xuống còn rõ ở đâu?",
+      "pitfall": "Đổi luôn giới hạn cao độ rồi quy mọi khác biệt cho Jitter.",
+      "exception": "Với dải cao độ rất hẹp, nhiều điểm trên đường vẽ có thể rơi vào cùng một nốt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "live-midi-stacks",
+    "url": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "locator": "The Chord Root knob",
+    "title": "MIDI Tools",
+    "publisher": "Ableton",
+    "topics": "stacks midi stacks trong ableton dùng stacks chord root trong stacks stacks generator MIDI Tools",
+    "author": "Ableton",
+    "version": "12",
+    "published": null,
+    "retrieved_at": "2026-12-22T06:25:21.173702+00:00",
+    "checksum": "f159413953944d0af30baecb7bb567808d6887c7981d584ee0c2f73487948e37",
+    "section": "12.3.4 Stacks",
+    "language": "en",
+    "daw": "Ableton Live",
+    "skill": "Theory",
+    "genres": [],
+    "note": "Trong Live 12 chọn thang Đô trưởng và hai ô nhịp. Mở Stacks trong Generators, tạo hợp âm Đô trưởng rồi thêm hợp âm Fa trưởng ở nửa sau bằng Add Chord và Chord Root.",
+    "revision": "d272626a6ac154870c93a01326c0762ea3d4fcff104f17c78a3d86db7a583b2e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.ableton.com/en/live-manual/12/midi-tools/",
+    "concepts": [
+      "stacks midi",
+      "stacks trong ableton",
+      "dùng stacks",
+      "chord root trong stacks",
+      "stacks generator"
+    ],
+    "prerequisites": [
+      "Biết tìm các nốt của hợp âm ba"
+    ],
+    "related_skills": [
+      "Nghe vai trò của nốt chung"
+    ],
+    "objective": "Nghe vai trò của hợp âm kế tiếp trong một giọng",
+    "beginner": "Một giai điệu có thể đứng yên trong khi hợp âm dưới nó đổi. Nghe xem nốt giữ ấy hòa với từng hợp âm ra sao.",
+    "technical": "Stacks tạo hợp âm trong thang âm đã chọn. Add Chord thêm vị trí hợp âm, Chord Root chọn âm gốc và ô chọn mẫu quyết định quan hệ quãng trong hợp âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Ableton dùng Stacks tạo vòng hợp âm thế nào?",
+      "condition": "Giữ Đô ở bè trên. So hai ô Đô trưởng với bản chuyển sang Fa trưởng ở ô hai. Có thể vẽ Đô Mi Sol rồi Fa La Đô bằng tay trong Piano roll.",
+      "check": "Nghe riêng nốt giữ rồi bật lại phần đệm. Xác định Đô là âm gốc ở hợp âm đầu và âm năm ở hợp âm sau.",
+      "pitfall": "Chỉ nhìn nốt thấp nhất để gọi tên âm gốc khi đã đảo thế hợp âm.",
+      "exception": "Hai hợp âm có thể đặt ở nhiều thế khác nhau. Giữ âm vực gần nhau để dễ nghe vai trò của nốt chung."
+    },
+    "evidence": "technical"
   }
 ]

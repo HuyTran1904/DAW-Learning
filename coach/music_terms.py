@@ -6,6 +6,18 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "12.2.1 Arpeggiate": "midi arpeggiate|arpeggiate gate|arpeggiate rate",
+    "12.2.5 LFO": "lfo transformation|pitch bend lfo|dao động mpe",
+    "12.2.6 Ornament": "ornament transformation|grace notes position|flam velocity",
+    "12.2.7 Quantize": "quantize midi tool|quantize amount trong live",
+    "12.2.9 Span": "span transformation|span tenuto|legato trong span",
+    "12.2.10 Strum": "strum transformation|strum position|strum low|strum high",
+    "12.2.11 Time Warp": "time warp transformation|include note end|preserve time range",
+    "12.2.12 Velocity Shaper": "velocity shaper|velocity shaper rotate",
+    "12.3.1 Rhythm": "rhythm generator|rhythm midi tool|rhythm steps",
+    "12.3.2 Seed": "seed generator|seed midi tool|seed voices",
+    "12.3.3 Shape": "shape generator|shape midi tool|shape levels",
+    "12.3.4 Stacks": "stacks generator|stacks midi tool|chord selector pad",
     "Beats · Physclips · beat frequency": "phách giao thoa|nhịp đập giao thoa|tần số phách|beat frequency|acoustic beats",
     "Chirp · Interpolation": "quét sin|sine sweep|quét tần số logarit|logarithmic chirp|linear chirp",
     "Noise · Pink noise": "nhiễu trắng|nhiễu hồng|pink noise|white noise",

@@ -34,7 +34,20 @@ _CADENCE="hết câu|cuối câu|cuối đoạn|hết đoạn|chốt câu|dừng
 _ROOT="chủ|chủ âm|hợp âm chủ|tonic|bậc i|bậc một|bậc 1"
 _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dưới"
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
+_LIVE="ableton|ableton live|live 12"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "12.2.1 Arpeggiate":[(_LIVE,"nốt rải|rải hợp âm|hợp âm rải|rải nốt","tốc độ|lặp|nhanh hơn|ngắn hơn|tắt sớm|chậm hơn")],
+    "12.2.5 LFO":[(_LIVE,"mpe|midi|nốt ngân|nốt dài","rung cao độ|cao độ rung|lắc cao độ|uốn cao độ tuần hoàn|rung nốt")],
+    "12.2.6 Ornament":[(_LIVE,"snare|tiếng trống|trống con|nốt chính|cú đánh chính","gõ nhẹ|gõ phụ|tiếng nhỏ|nốt phụ|cú gõ","trước|sát|kép")],
+    "12.2.7 Quantize":[(_LIVE,"lưới|căn chỉnh|làm tròn|căn|thẳng hàng","cuối nốt|đuôi nốt|lúc nhả|thời điểm nhả|điểm kết thúc nốt|mép phải")],
+    "12.2.9 Span":[(_LIVE,"nốt|câu đàn|giai điệu","liền tiếng|liền nhau|ngắt tiếng|liền giọng|staccato|nối đuôi","kéo|rút|ngắn|tiếp theo|liên tiếp|kế tiếp")],
+    "12.2.10 Strum":[(_LIVE,_CHORD,"quạt|quét|rải dây|quạt dây|quạt chả|quạt đàn|giống guitar")],
+    "12.2.11 Time Warp":[(_LIVE,"nốt|midi|gõ|dãy nốt|loạt nốt","nhanh dần|tăng tốc|chậm dần|giảm tốc|dồn dần|giãn dần")],
+    "12.2.12 Velocity Shaper":[(_LIVE,"lực nhấn|lực đánh|độ mạnh|velocity|lực phím","chu kỳ|lặp|xoay|đường bao|vẽ đường cong|lên xuống")],
+    "12.3.1 Rhythm":[(_LIVE,"tạo|sinh|viết|lập|dựng","trống|gõ|pad|drum","bước|mật độ|số tiếng|số cú đánh")],
+    "12.3.2 Seed":[(_LIVE,"ngẫu nhiên|random","sinh nốt|tạo nốt|nốt midi|cao độ|âm vực","giới hạn|khoảng|một bè|không chồng|phạm vi")],
+    "12.3.3 Shape":[(_LIVE,"vẽ|đường cong|hình dạng|đường nét","giai điệu|tạo nốt|sinh nốt|chuỗi cao độ")],
+    "12.3.4 Stacks":[(_LIVE,"tạo|sinh|thêm|dựng|viết","vòng hợp âm|chuỗi hợp âm|tiến trình hợp âm|dãy hợp âm")],
     "Beats · Physclips · beat frequency":[
         ("hai sóng sin|hai âm|hai nốt|hai dây|hai tiếng|hai tần số|lên dây|so dây",
          "lệch|gần bằng nhau|gần cùng|rất ít|gần nhau|gần trùng|cách nhau ít|nhịp đập",

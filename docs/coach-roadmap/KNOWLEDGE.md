@@ -77,3 +77,9 @@ Xem [liên kết bài gốc](DATA-COVERAGE.md), vị trí ở `coach/references.
 Chín mục của [nhóm viết Audacity Manual](https://manual.audacityteam.org/man/credits.html) và [bài giao thoa của Physclips](https://www.animations.physics.unsw.edu.au/jw/beats.htm), một [tài liệu giảng dạy vật lý](https://www.animations.physics.unsw.edu.au/jw/what_is_physclips.html) từ UNSW. Gộp miền animations vào cùng đơn vị UNSW. Xem DATA-COVERAGE cho từng trang và `coach/references.tsv` cho vị trí. Đối chiếu robots.txt, checksum và tên mục tại `.local-grading/road35/auralSources/collection.json`. Kiểm tra được 11 trang, không đưa DTMF vào nhóm bài này.
 
 Bài bằng tiếng Việt và phép thử âm do dự án tự viết. Chỉ lưu thông tin tham chiếu của trang gốc. Không sao chép mẫu âm, toàn văn, huấn luyện hay nhúng tài liệu gốc. Các thí nghiệm đơn giản hóa hiệu ứng để cô lập một dấu hiệu nghe, không bảo đảm mô phỏng đúng thuật toán hoặc bản phát hành cụ thể của phần mềm.
+
+### MIDI Tools của Live 12 · c032b3c36e6b
+
+Dùng [chương 12 trong tài liệu Ableton](https://www.ableton.com/en/live-manual/12/midi-tools/) để kiểm chứng hành vi từng công cụ. Đã chạy coach.collect.collect với 12 mục, tuân theo robots.txt, lưu siêu dữ liệu và kết quả vị trí tại midiToolsSources/collection.json. Trang có nội dung động, checksum phản ánh đúng lần thu thập của từng nhóm. Giữ lịch sử của bốn bài cũ. Không lưu nguyên văn trang, âm thanh, MIDI của hãng hoặc ảnh giao diện. Chỉ cho phép tra cứu nội dung bài tập tiếng Việt do dự án biên soạn. Chưa cấp quyền embedding hay huấn luyện cho 12 mục này.
+
+Mẫu trong coach/midi_listening.py dựng tín hiệu từ nốt tự soạn. Seed và Shape dùng hai câu cố định để nghe tác động của âm vực và đường nét. Không gọi Live hoặc mô phỏng thuật toán ngẫu nhiên của hãng. Mỗi ví dụ chỉ được cấp theo yêu cầu, gắn với một bài có nguồn còn hiệu lực.

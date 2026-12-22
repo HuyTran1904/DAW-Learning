@@ -411,3 +411,37 @@ Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng v�
 - [Distortion](https://manual.audacityteam.org/man/distortion.html) · Hard Clipping · Nhận ra tiếng gắt do xén đỉnh khi đã cân mức.
 - [Change Speed and Pitch](https://manual.audacityteam.org/man/change_speed.html) · Speed Multiplier · Nghe nốt cao lên khi cả đoạn chạy nhanh hơn.
 - [Beats · Physclips](https://www.animations.physics.unsw.edu.au/jw/beats.htm) · beat frequency · Đếm nhịp phồng khi hai nốt lệch rất ít.
+
+### Bổ sung bài nghe MIDI · 22/12/2026
+
+373 bản ghi, 371 bài có mục tiêu và bài tập, 335 URL bài học, 371 vị trí tham chiếu phân biệt. Trong 371 bài, 363 thuộc phân bổ chính, 8 bổ trợ. 72,6% là tỷ lệ số lượng bài thuộc phân bổ. Mỗi bài có một nhóm chính. 17 nhóm xuất bản chính, 19 tên trong các bài có cấu trúc.
+
+| Nhóm | Hiện có | Mục tiêu | Còn thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 65 | 80 | 15 |
+| Nhạc lý và hòa âm | 52 | 70 | 18 |
+| Nhịp, groove và pocket | 42 | 60 | 18 |
+| Giai điệu và sáng tác | 26 | 45 | 19 |
+| Bố cục | 28 | 40 | 12 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 24 | 35 | 11 |
+| Luyện tai | 20 | 20 | 0 |
+| Sản xuất theo thể loại | 16 | 35 | 19 |
+| Tổng | 363 | 500 | 137 |
+
+12 công cụ từ [tài liệu Live 12](https://www.ableton.com/en/live-manual/12/midi-tools/) dùng chung một URL đã có trong kho. Mỗi công cụ có mục riêng, phép thử riêng và hai đoạn âm gốc. Đã kiểm tra locator với collector. Bốn công cụ đã có từ trước vẫn giữ bài gốc.
+
+- 12.2.1 Arpeggiate · Tạo khoảng thở giữa các nốt rải.
+- 12.2.5 LFO · Vẽ rung cao độ cho nốt MIDI bằng dao động tuần hoàn.
+- 12.2.6 Ornament · Đặt một cú gõ nhẹ ngay trước tiếng trống chính.
+- 12.2.7 Quantize · Căn đuôi nốt mà vẫn giữ cách vào phách.
+- 12.2.9 Span · Chuyển một câu đàn từ liền tiếng sang ngắt tiếng.
+- 12.2.10 Strum · Điều khiển độ lệch thời gian khi quạt hợp âm.
+- 12.2.11 Time Warp · Tạo một đoạn tăng tốc cục bộ mà vẫn khớp điểm kết.
+- 12.2.12 Velocity Shaper · Di chuyển trọng âm mà không đổi vị trí nốt.
+- 12.3.1 Rhythm · Viết hai mẫu trống cùng độ dài nhưng khác số cú đánh.
+- 12.3.2 Seed · Tạo vật liệu giai điệu đơn âm trong một khoảng hẹp.
+- 12.3.3 Shape · Vẽ đường lên xuống cho giai điệu.
+- 12.3.4 Stacks · Nghe vai trò của hợp âm kế tiếp trong một giọng.

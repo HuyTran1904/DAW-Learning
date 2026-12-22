@@ -5,6 +5,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.signal import butter, fftconvolve, sosfilt
 
+from .midi_listening import CUES, synthesize
+
 RATE = 24000
 SECONDS = 3
 Audio = NDArray[np.float64]
@@ -18,6 +20,8 @@ class Comparison:
 
 
 LESSONS = {
+    **{"live-midi-" + tool: Comparison("A · " + first, "B · " + second, prompt)
+       for tool, (first, second, prompt) in CUES.items()},
     "aud-chirp": Comparison("A · Tuyến tính", "B · Logarit",
         "Cả hai đi từ 200 đến 800 Hz. Nghe tới 1,5 giây. A đã lên 500 Hz, còn B ở 400 Hz."),
     "aud-noise-colour": Comparison("A · Nhiễu trắng", "B · Nhiễu hồng",
@@ -164,6 +168,9 @@ def _aural_pair(sid: str, rng: np.random.Generator) -> tuple[Audio, Audio]:
 
 
 def _pair(sid: str) -> tuple[Audio, Audio]:
+    if sid.startswith("live-midi-"):
+        tool = sid.removeprefix("live-midi-")
+        return synthesize(tool, False, RATE), synthesize(tool, True, RATE)
     rng = np.random.default_rng(35)
     if not sid.startswith("ff-"):
         return _aural_pair(sid, rng)

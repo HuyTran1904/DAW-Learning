@@ -170,7 +170,7 @@ def phrases(text: str) -> set[str]:
 
 _HOSTS = {
     "FL Studio": {"fl", "fl studio", "fruity loops"},
-    "Ableton Live": {"ableton", "ableton live"},
+    "Ableton Live": {"ableton", "ableton live", "live 12"},
     "Audacity": {"audacity"},
     "Web Audio": {"web audio", "web audio api", "webaudio", "javascript", "audiocontext"},
     "Csound": {"csound"}, "SuperCollider": {"supercollider"},
@@ -518,6 +518,20 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         if sid=="fl-velocity" and non_drum:
             return False
         return matches_platform(hosts,sid,daw)
+    # A complete public study-card label can contain a generic tool
+    # name (e.g. Quantize). Check the real indexed chapter before inferring a host.
+    from .exercise_match import matching_exercise, matching_label
+    catalog_rows = catalog()
+    label = matching_label(query, catalog_rows)
+    if label:
+        sid, section = label
+        if not compatible(sid):
+            # A generic title cannot authorize a product-specific procedure.
+            # Do not substitute an unrelated chapter from another workstation.
+            return version, []
+        generation, rows = lookup((sid,), root)
+        return generation, [dict(row, score=None, reason=["study-card"]) for row in rows
+                            if row["section"] == section and compatible(sid, row.get("daw"))]
     if intent.source and not any(name.startswith("Pro-") for name in hosts):
         if not compatible(intent.source):
             return version,[]
@@ -526,8 +540,6 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                            if matches_platform(hosts,r["id"],r.get("daw"))]
     # An editor-authored question can be recognized without the tool name.
     # Recheck the exact chapter in the live index before using it.
-    from .exercise_match import matching_exercise
-    catalog_rows = catalog()
     match = matching_exercise(query, catalog_rows) if len(query) <= 500 else None
     if match:
         sid, section = match

@@ -179,3 +179,13 @@ Với bài tốc độ, để trình phát ở 1×. Với bài nhịp phồng, s
 Trong Studio, hỏi “Hai âm 440 và 443 Hz phát chung có mấy nhịp phồng?”. Nghe A ở mức nhỏ, giữ tốc độ 1× rồi chuyển sang B. Gõ theo ba lần âm phồng trong mỗi giây. Khoảng cách giữa hai lần liên tiếp xấp xỉ 333 ms. Bật lặp và thử nghe giấu đáp án. Hỏi “Tại sao lại như vậy?” để xem giải thích về pha, sau đó thử 300 Hz và 300,5 Hz. Mỗi chu kỳ của cặp mới dài hai giây. Phép tính dựa trên [UNSW Physclips](https://www.animations.physics.unsw.edu.au/jw/beats.htm). Các ví dụ khác ở mục nguồn có thông số riêng.
 
 Hai tần số tính bằng Hz, mỗi số có tối đa một chữ số thập phân. Phạm vi minh họa từ 80 đến 1.600 Hz, chênh 0,5 đến 10 Hz. Mỗi mẫu dài bốn giây, mono 24 kHz, có vuốt hai đầu. Hai sóng sin trong B có cùng biên độ. Họa âm, âm học phòng và tốc độ nghe có thể làm thay đổi cảm nhận. Chưa đo tệp người học và chưa dùng kết quả nhận diện X để suy ra mức thành thạo.
+
+### Chọn bài MIDI qua điều muốn nghe
+
+Trong Studio, hỏi “Trong Live 12 chèn một tiếng gõ nhẹ ngay trước snare”. Chọn **Nghe ví dụ A/B**, nghe ở 1× rồi so A với B. Gõ theo bốn tiếng chính. B thêm tiếng nhẹ trước mỗi tiếng chính 45 ms. Đây là khoảng cách trong mẫu học, không phải thông số bắt buộc của Flam. Chọn **Thử nghe giấu đáp án** khi muốn kiểm tra lại bằng tai. Thử thêm “Trong Ableton em muốn rung cao độ trên một nốt MIDI đang ngân” hoặc “Vẽ đường cho giai điệu trong Live 12”.
+
+Sau khi nghe, mở **Bài tập và lịch ôn**. Dòng đầu là thao tác trong DAW. Hai dòng sau nêu cách tự kiểm tra và lỗi dễ gặp khi có đủ thông tin trong bài. Hẹn ôn chỉ điền phần thực hành vào ghi nhớ. Có thể kiểm tra lại trước khi lưu trên máy. Tên công cụ đi cùng tiêu đề bài trong lần tự đánh giá mới. Kết quả tự đánh giá dùng để lên lịch ôn, chưa xác nhận mức thành thạo.
+
+### Tìm lại bài và xác nhận công cụ
+
+Có thể dán số chương kèm đúng tên bài, chẳng hạn “12.2.6 Ornament”. Khi tên mục tiêu thuộc bài dùng plugin và chưa có tên sản phẩm, Coach đưa ra câu hỏi đầy đủ để chọn. Nếu dùng phần mềm khác, nhập tên và thao tác muốn học. Khi tiêu đề quá ngắn hoặc dễ nhầm với lệnh phân tích tệp, dùng **Tìm bài học** để chọn trực tiếp thẻ có đúng câu hỏi.

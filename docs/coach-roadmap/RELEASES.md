@@ -108,3 +108,7 @@ Nguồn và phân bổ ở `coach/coach_notes.json`, `references.tsv`, `study_gr
 ### Bản thử PC sau 58485e1
 
 Hiểu 22 cách hỏi mở về luyện tai và các biến thể. Khi có hai tần số thích hợp, tính phách giao thoa trực tiếp trong coach/interference.py, dựng câu trả lời tại api/interference_lesson.py, hỗ trợ hỏi tiếp và kiểm tra thu hồi nguồn. Escape đặt lại con trỏ nghe. Tách hướng dẫn thao tác Web Audio, Audacity và từ dễ nhầm sau khi bỏ dấu. Chỉ mục mới 96455af48f40 được chuẩn bị khi khởi động, tiếp tục tôn trọng rollback đã ghim. Chưa thay phiên bản phát hành. Chưa đạt P3 và P9.
+
+### Bản thử PC sau 2598c73
+
+Đã thêm 12 bài và 12 cặp mẫu MIDI theo yêu cầu, nhận dạng các mô tả bằng tiếng Việt, mục tiêu đầy đủ và số chương có tên. Khi cần tên sản phẩm, cho chọn câu hỏi đã được đối chiếu thay vì tự suy ra plugin. Bài tập, cách tự kiểm tra và lỗi dễ gặp hiển thị riêng khi xác định được phần kiểm tra gốc. Lịch ôn mới có thêm tên mục và chỉ đưa phần thực hành vào lời nhắc. GET thư viện thử lại một lần nếu mất kết nối. Không đổi giao thức ghi hoặc lược đồ SQLite. Vẫn dùng bản thử cục bộ. Phần truy xuất, số lượng bài còn thiếu và thẩm định độc lập chưa cho phép phát hành.

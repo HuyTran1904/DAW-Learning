@@ -176,3 +176,24 @@
 .mixCoach.teacherDesk article > details > p:last-child {
   margin-bottom: 0;
 }
+
+.mixCoach .practiceGuide {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px 20px;
+  margin: 12px 0 16px;
+}
+.mixCoach .practiceGuide dt {
+  color: #8bdded;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mixCoach .practiceGuide .exerciseWarning {
+  color: #edc895;
+}
+.mixCoach .practiceGuide dd {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
