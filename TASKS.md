@@ -875,3 +875,5 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [ ] P3 còn FAIL và P9 chưa có điểm độc lập. Không suy rộng từ 20 câu hay dùng kết quả dev để báo đạt.
 
 - [x] slicerAgain1 qua 497/497. release35All0–3 chạy mới trên 160 tệp khác nhau, qua 479 + 497 + 677 + 539 = 2.192 ca. slicerPC đạt 105/105, sliceFinalPC đạt 4/4 trên bản cuối với MiniLM. sliceReleaseNav đủ 508 thẻ và 440 lượt đổi chủ đề. sliceReleaseModel kiểm nhầm phiên bản cũ nên hỏng 30 lượt. sliceReleaseUI và sliceReleaseOptIn kiểm lại đúng phiên bản mới, đạt 60/60, 30 lượt dùng Ollama. Cổng 8828 trả 200.
+
+Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4–P8, P9 và P10 còn mở.
