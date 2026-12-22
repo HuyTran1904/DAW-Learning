@@ -793,3 +793,9 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 - flFinal35 chạy đủ bộ trước thay đổi cuối về luyện tai, 1817 đạt với hai cảnh báo thư viện. flFullPC 94/95 qua, ca nghe nhiễu trắng và hồng chờ nút A/B quá hạn. Xác định bộ lọc phần mềm đã loại cả bài luyện tai phát ngay trong Coach có hướng dẫn bổ sung từ Audacity. Đã cho phép bài luyện tai khi không yêu cầu phần mềm đích danh. flEarCheck đạt 56/56 gồm kiểm thử mới cho tình huống này, flEarPC 4/4 gồm ca lỗi trước. Không cộng các lượt chạy lại vào số ca độc lập.
 - flReadyHttp 424/424 thẻ đúng nguồn, 272/272 đầu vào công khai từ bài Image-Line trả đúng chương. flCurrentEdge trên 8816 chạy 18 câu ở cả chế độ ngoại tuyến và Ollama qwen2.5:0.5b, đối chiếu nguồn, giới hạn và thử phát A/B cho Flam, Chopper và Articulate. Đã xem ảnh. flFinalGates dev 150/150, held 126/150 nguồn đúng đầu, 138/150 trong ba, MRR 0,8778. P3 vẫn FAIL. Chưa nghiệm thu P9.
+
+### 2026-12-22 · Bố cục bốn ô nhịp trong FL Studio
+
+- formIL35v2 xác minh 8 thao tác ở bốn trang. formFetch0 lỗi kết nối trong sandbox, formIL35 không khớp hai phím tắt nên dùng tên thao tác đã kiểm tra. formRed lỗi cú pháp tệp kiểm thử đã sửa. formBefore phát hiện hai câu bị chuyển sang Pattern và Automation chung. formAfter 12/12, formLang 176/176.
+- Thêm tám bài có minh họa tự tổng hợp 8 giây, nhịp 4/4, 120 BPM. Sơ đồ tính trên ba bè trước khi cộng, đồng bộ theo thời gian phát. formSound 98/98. formSignals phát hiện đuôi trống rất nhỏ bị làm tròn thành im lặng. Sửa đường bao trống, formSignals2 11/11. formPC1 qua 11 ca nhưng ảnh cho thấy thanh bị co ngang. Sửa CSS và thêm kiểm thử chiều rộng, formPC2 11/11, formLint sạch và 30 kiểm thử giao diện qua.
+- Thử Tìm bài học, Chỉ FL Studio, Có mẫu A/B, Bố cục. Chọn bài bỏ một lần lặp. Tua ô ba và đổi A/B. Chỉ hàng trống của B trống hẳn ở ô này. Khi giấu đáp án, sơ đồ và dạng sóng phải ẩn. Sơ đồ không phân tích bản thu cá nhân.

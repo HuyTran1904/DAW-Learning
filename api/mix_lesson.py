@@ -7,8 +7,9 @@ from scipy.io import wavfile
 from coach.chord_search import written_example
 from coach.harmony_listening import STUDIES
 from coach.score_example import OCTAVE, chord_contrast
-from coach.mix_examples import LESSONS, RATE, SECONDS, render
-from .mix_coach import Advice, CoachClip
+from coach import arrangement_listening as arrangement
+from coach.mix_examples import LESSONS, RATE, preview
+from .mix_coach import Advice, ArrangementMap, CoachClip
 
 
 def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> None:
@@ -45,16 +46,27 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
     else:
         scores = (study.a.labels, study.b.labels) if study else (None, None)
         labels = lesson.first, lesson.second
-    for label, signal, steps in zip(labels, render(sid, score=score), scores, strict=True):
+    signals, maps = preview(sid, score=score)
+    for label, signal, steps, peaks in zip(labels, signals, scores, maps, strict=True):
         audio = BytesIO()
         wavfile.write(audio, RATE, signal)
-        answer.clips.append(CoachClip(name=label, harmony=steps, wav=b64encode(audio.getvalue()).decode("ascii")))
+        guide = ArrangementMap(bpm=arrangement.BPM, bars=arrangement.BARS,
+                               tracks=list(arrangement.TRACKS), peaks=peaks) if peaks else None
+        answer.clips.append(CoachClip(name=label, harmony=steps, arrangement=guide,
+                                      wav=b64encode(audio.getvalue()).decode("ascii")))
     answer.mode = "Minh họa trên máy"
-    answer.demo_seconds = SECONDS
+    answer.demo_seconds = len(signals[0]) / RATE
     # Keep checks for the learner's own recording inside the DAW exercise.
     # The synthesized tones have no sung words for a learner to count.
     answer.practice += " " + answer.verify
     answer.verify = "Đổi thứ tự nghe, thử B trước rồi A. Bạn còn nhận ra cùng một thay đổi không?"
+    if sid in arrangement.CUES:
+        answer.reflection = "Bạn nhận ra thay đổi ở ô nào? Thử đếm lại khi giấu sơ đồ."
+        answer.limitations.append(
+            "Ví dụ tổng hợp bốn ô nhịp trên máy. Sơ đồ cho thấy mức đỉnh tương đối trong từng bè. "
+            "Đây là hai cách phối mẫu, âm thanh trong dự án riêng còn phụ thuộc nhạc cụ và hiệu ứng."
+        )
+        return
     if score is OCTAVE:
         answer.reflection = "Hát nốt đầu và nốt cuối. Khoảng cách giữa hai đầu có đổi không?"
         answer.limitations.append(

@@ -544,3 +544,7 @@ Bổ sung 15 bài thực hành từ 8 trang Image-Line. Collector xác minh từ
 | [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) | Dịch nội dung trong khung và kết xuất hàng |
 
 Chạy `python -m tools.coverage35` để đếm lại. 426 bản ghi, 424 bài thực hành, 416/500 theo phân bổ, 8 bổ trợ, 17 nhà xuất bản chính. 136 bài thuộc tài liệu FL Studio trên nhiều nhóm kỹ năng. Riêng nhóm FL Studio và MIDI đã có 80/80. Không tính 13 cặp A/B mới thành bài giảng riêng.
+
+## Bố cục · FL Studio
+
+Tám bài mới giải quyết tám tình huống bố cục độc lập. Collector formIL35v2 xác minh vị trí ở [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm), [Patterns](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm), [Audio Clip](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm) và [Automation Clip](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm). Các ví dụ âm thanh do dự án tổng hợp, không mô phỏng thuật toán time stretch hay crossfade của nhà sản xuất. 40/40 bài bố cục theo số lượng. Chưa thẩm định chất lượng giảng dạy độc lập.

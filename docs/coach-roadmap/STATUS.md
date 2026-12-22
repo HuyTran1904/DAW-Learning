@@ -230,3 +230,5 @@ Sau 8492254, chọn FL Studio mặc định trong Studio. Đã thử chuyển DA
 aee6b12 chọn DAW theo hồ sơ, aa80be1 bổ sung 13 cặp nghe và bộ lọc. 15 bài mới tự biên soạn, xác minh 15 vị trí tại Image-Line trong flSourcesVerified. Chỉ mục 6b84da888546 có 136 bài từ Image-Line trên các nhóm kỹ năng, 80/80 bài thuộc nhóm FL Studio và MIDI, 416/500 theo toàn bộ phân bổ. flFinalGates giữ P3 FAIL với 126/150 đầu, 138/150 trong ba, MRR 0,8778. Dialogue, scope, fresh, validation, test, holdout, blind qua. Chưa có đánh giá độc lập của giáo viên, người học hay kiểm thử trực tiếp thao tác trên bản cài FL Studio.
 
 Kiểm thử cuối xem TASKS.md. flFinal35 1817 đạt, flFullPC 94/95. Đã sửa bộ lọc bài luyện tai, chạy lại flEarCheck 56/56 và flEarPC 4/4. flReadyHttp xác nhận 424 thẻ và 272 đầu vào công khai của FL. flCurrentEdge thử cả chế độ ngoại tuyến và mô hình cục bộ trên cùng chỉ mục. Bản thử riêng ở cổng 8816.
+
+Đã thêm 8 bài FL Studio về bố cục, đạt 40/40 trong nhóm, 424/500 theo phân bổ và 8 bài bổ trợ. 78 cặp nghe A/B gồm 21 cho FL. Kiểm tra formLang, formSignals2, formSound, formPC2. Tiếp tục 17 bài mixing. Chưa nghiệm thu P3 và P9.

@@ -131,7 +131,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("import-notes","fl-import")
     if has("event editor|event automation|edit events|turn into automation clip") and not has("lfo"):
         return lesson("event-edit","fl-event")
-    if not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
+    hold_curve = has("automation|tu dong hoa") and has("hold|nhay bac|giu muc roi nhay|chuyen muc tuc thi")
+    if not hold_curve and not has("fruity balance") and not (has("fader") and has("gain|volume|muc|am luong")) and has("automation clips?|automation|tu dong hoa"):
         return lesson("automation","fl-automation")
     if (has("luu|xuat|export|ghi ra|chuyen sang") and re.search(r"\.mid\b",q)
             and not has("wav|mp3|flac|ogg|m4a|audio")):
@@ -159,7 +160,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     )
     playback_mode = ((has("pat") and has("song")) or
                      (has("patterns?") and has("bam play|nhan play|chi nghe|chi phat|song mode|che do song")))
-    if not (roll_tool or moving_knob or scale_input or playback_mode) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    split_pattern = has("split by channel|tach|chia|split") and has("kenh|channels?|nhac cu|tach pattern|chia pattern")
+    if not (roll_tool or moving_knob or scale_input or playback_mode or split_pattern) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):

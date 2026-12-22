@@ -100,6 +100,8 @@ _TERMS = {
     "Piano roll Chord Stamp · Chord Stamp": "chord stamp|đóng dấu hợp âm",
     "Piano roll Flip · Flip Horizontally": "flip horizontally|flip vertically",
     "Piano roll Flam · Before": "flam tool|piano roll flam",
+    "Pattern Layers · Split by channel": "split by channel|tách pattern theo kênh",
+    "Automation Hold · Hold": "automation hold|automation nhảy bậc",
     "Transport · Pat/Song mode": "pat song mode|pat và song|chỉ phát pattern",
     "Project Time Signature · Set as time signature": "set as time signature|đổi số chỉ nhịp",
     "Piano roll Slide · Slide Toggle": "slide toggle|slide note|nốt slide|trượt cao độ",

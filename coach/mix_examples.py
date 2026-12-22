@@ -5,7 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.signal import butter, fftconvolve, sosfilt
 
-from . import fl_listening, harmony_listening
+from . import arrangement_listening as arrangement, fl_listening, harmony_listening
 from .score_example import Contrast, OCTAVE
 from .midi_listening import CUES, synthesize
 
@@ -22,6 +22,8 @@ class Comparison:
 
 
 LESSONS = {
+    **{sid: Comparison("A · " + first, "B · " + second, prompt)
+       for sid, (first, second, prompt) in arrangement.CUES.items()},
     **{sid: Comparison("A · " + first, "B · " + second, prompt)
        for sid, (first, second, prompt) in fl_listening.CUES.items()},
     "lm-19-tone": Comparison("A · " + OCTAVE.a.name, "B · " + OCTAVE.b.name, OCTAVE.prompt),
@@ -208,15 +210,29 @@ def _pair(sid: str) -> tuple[Audio, Audio]:
     return _reverb(sid, rng)
 
 
-def render(sid: str, *, score: Contrast | None = None) -> tuple[NDArray[np.float32], NDArray[np.float32]]:
+AudioPair = tuple[NDArray[np.float32], NDArray[np.float32]]
+Timeline = list[list[int]]
+
+
+def preview(sid: str, *, score: Contrast | None = None) -> tuple[AudioPair, tuple[Timeline | None, Timeline | None]]:
+    guides: tuple[Timeline | None, Timeline | None] = (None, None)
     if sid not in LESSONS:
         raise ValueError("unknown mix exercise")
     if sid == "lm-19-tone":
         score = OCTAVE
-    if score:
+    if sid in arrangement.CUES:
+        a = arrangement.stems(sid, False, RATE)
+        b = arrangement.stems(sid, True, RATE)
+        guides = arrangement.levels(a), arrangement.levels(b)
+        first, second = a.sum(axis=0), b.sum(axis=0)
+    elif score:
         first, second = score.a.audio(RATE, SECONDS), score.b.audio(RATE, SECONDS)
     else:
         first, second = _pair(sid)
     # One scale for the pair preserves the unchanged part of each exercise.
     gain = .49 / max(abs(first).max(), abs(second).max())
-    return (first * gain).astype(np.float32), (second * gain).astype(np.float32)
+    return ((first * gain).astype(np.float32), (second * gain).astype(np.float32)), guides
+
+
+def render(sid: str, *, score: Contrast | None = None) -> AudioPair:
+    return preview(sid, score=score)[0]

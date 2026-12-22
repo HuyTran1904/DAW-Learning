@@ -233,3 +233,9 @@ Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B�
 Khi hỏi một ký hiệu như B♭7♯9, chọn **Nghe ví dụ A/B**. Hát theo hai nốt đầu rồi nghe cả hợp âm ở ô cuối. B giữ D và A♭, đổi C lên C♯. Với D♭maj13, nghe hai nốt mẫu giống nhau trước rồi tìm lại nốt bảy trong hợp âm cuối của B. Phần bài tập trong DAW giữ ví dụ gốc để luyện thêm. Khi chỉ ghi alt hoặc nhiều hợp âm cùng lúc, xem ví dụ chung và nêu rõ một ký hiệu để thử chính xác.
 
 Hỏi **19-tone**, nghe A và B, chọn từng bậc rồi bật nghe giấu đáp án. Bậc 0 là 220 Hz, bậc cuối là 440 Hz. Bước giữa hai bậc kề nhau dài 100 cent ở A và khoảng 63,16 cent ở B. Cả hai cùng dài ba giây nên mật độ nốt khác nhau. Không dùng một lượt đoán X để kết luận người học đã phân biệt được chênh lệch cao độ.
+
+## Nghe cách xây dựng một đoạn bốn ô nhịp
+
+Mở **Tìm bài học**, bật **Chỉ FL Studio** và **Có mẫu A/B** rồi chọn **Bố cục**. Thử bài “Bỏ một lần lặp để tạo khoảng trống trước khi trở lại”. Nhấn **Nghe ví dụ A/B**. Chọn ô ba rồi bật B. Đếm bốn phách khi trống nghỉ, gõ cùng lúc trống trở lại và so với A.
+
+Mỗi hàng hiển thị đỉnh âm của một bè theo từng nốt móc kép, so với đỉnh cao nhất trong chính bè đó. Dùng sơ đồ để tìm thời điểm vào hoặc ngắt, tránh so âm lượng giữa hai hàng theo chiều cao. Bỏ chọn **Hiện sơ đồ bố cục** để tự đếm. Chế độ giấu đáp án ẩn cả dạng sóng. Cuối cùng, thử tắt một Clip trống trên bản sao Playlist và nghe xem đuôi vang có che khoảng nghỉ không.

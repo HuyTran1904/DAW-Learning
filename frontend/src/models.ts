@@ -44,6 +44,12 @@ export type Answer = {
   index: number;
   choice: string;
 };
+export type ArrangementMap = {
+  bpm: number;
+  bars: number;
+  tracks: Array<string>;
+  peaks: Array<Array<number>>;
+};
 export type Award = {
   day: string;
   reason: string;
@@ -93,6 +99,7 @@ export type CoachClip = {
   grid?: RhythmGrid | null;
   score?: VoiceScore | null;
   harmony?: Array<string> | null;
+  arrangement?: ArrangementMap | null;
 };
 export type CoachQuestion = {
   question: string;

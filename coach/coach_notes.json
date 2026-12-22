@@ -19049,5 +19049,502 @@
       "exception": "Đường qua Mixer và hiệu ứng khi kết xuất có thể thay đổi âm sắc. Kiểm tra định tuyến trước khi so."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-arrange-clone",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "Copy the current arrangement",
+    "title": "Playlist Arrangements",
+    "publisher": "Image-Line",
+    "topics": "clone arrangement arrangements menu nhân đôi bố cục nhân bản bố cục thử hai bố cục hai bản phối đổi thứ tự đoạn đổi thứ tự các đoạn nhân bản arrangement",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:14.916499+00:00",
+    "checksum": "0cf224ec011d010c1f27333ae97a98d6b68f2c7dd43b4283201e9362abbc962b",
+    "section": "Playlist Arrangements · Clone",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trên thanh tiêu đề Playlist, mở Arrangements, chọn Clone rồi đổi tên bản mới. Chỉ di chuyển các Clip trong bản này.",
+    "revision": "9dfa9610a2540a3d1ca211c218ab5f206d0fb4a9f73ea357b85b45bd78223f67",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "clone arrangement",
+      "arrangements menu",
+      "nhân đôi bố cục",
+      "nhân bản bố cục",
+      "thử hai bố cục",
+      "hai bản phối",
+      "đổi thứ tự đoạn",
+      "đổi thứ tự các đoạn",
+      "nhân bản arrangement"
+    ],
+    "prerequisites": [
+      "Đặt Clip trên Playlist"
+    ],
+    "related_skills": [
+      "Tương phản giữa các đoạn"
+    ],
+    "objective": "Thử hai thứ tự đoạn trong cùng một dự án",
+    "beginner": "Một ý nhạc có thể làm đoạn mở hoặc xuất hiện muộn hơn. Tạo bản thứ hai để nghe thử cả hai cách vào bài.",
+    "technical": "Clone sao chép cách đặt Clip. Hai Arrangement vẫn dùng chung Channel Rack và Mixer nên chỉnh mức một kênh có thể ảnh hưởng cả hai bản.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao thử hai bố cục mà vẫn giữ bản Playlist ban đầu?",
+      "condition": "Tạo bốn ô nhịp và để câu đàn chính ở ô hai. Trong bản nhân đôi, đổi vị trí câu đó với câu ở ô bốn. Giữ nguyên âm lượng.",
+      "check": "Phát từng bản từ đầu ở chế độ SONG. Đếm đến lần đầu nghe câu đàn chính, rồi mở lại bản gốc để kiểm tra vị trí Clip.",
+      "pitfall": "Sửa nốt trong Pattern dùng chung và nghĩ thay đổi chỉ xuất hiện ở bản mới.",
+      "exception": "Muốn thử hai bộ hiệu ứng hoàn toàn riêng, lưu hai bản dự án độc lập trước khi chỉnh Mixer."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-split-layers",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm",
+    "locator": "Split by channel",
+    "title": "Pattern Layers",
+    "publisher": "Image-Line",
+    "topics": "split by channel tách pattern tách từng nhạc cụ tách kênh trong pattern chia pattern tách riêng từng channel cho bass vào sau",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:17.237207+00:00",
+    "checksum": "e20e7df686df47d7427df5f5ef50208d5c33f173d5db3a95a4fe1de676454893",
+    "section": "Pattern Layers · Split by channel",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Chọn Pattern có nhiều kênh đang chơi. Từ menu Patterns, dùng Split by channel rồi đặt các Pattern mới lên các hàng Playlist riêng.",
+    "revision": "fb8c371b7dbfdb59322e20c5fcd1923d47da29bf68384cd1023126c136eb0c88",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm",
+    "concepts": [
+      "split by channel",
+      "tách pattern",
+      "tách từng nhạc cụ",
+      "tách kênh trong pattern",
+      "chia pattern",
+      "tách riêng từng channel",
+      "cho bass vào sau"
+    ],
+    "prerequisites": [
+      "Pattern nhiều kênh"
+    ],
+    "related_skills": [
+      "Phối lớp nhạc cụ"
+    ],
+    "objective": "Cho từng nhạc cụ vào ở một ô nhịp khác nhau",
+    "beginner": "Tách các nhạc cụ để có thể cho trống mở đầu một mình, sau đó mới đưa bass vào.",
+    "technical": "Split by channel tạo Pattern cho từng Channel hoạt động. Đây là thao tác tách dữ liệu Pattern để sắp xếp lại trên Playlist.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tách Pattern trống và bass để bass vào sau thế nào?",
+      "condition": "Lưu bản thử. Xếp trống và bass cùng đầu ô một, lặp bốn ô rồi bỏ các Clip bass ở hai ô đầu. Giữ nguyên phần trống.",
+      "check": "Phát ở SONG. Đếm hai ô chỉ có trống, tìm đầu tiếng bass ở ô ba. So với bản đủ hai bè từ đầu.",
+      "pitfall": "Đặt cả mẫu gốc lẫn các mẫu đã tách lên cùng vị trí khiến tiếng bị nhân đôi.",
+      "exception": "Nếu các nhạc cụ đã nằm chung trong một WAV thì lệnh này không tách được chúng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-mute-clip",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "mutes individual Clips",
+    "title": "Playlist Clip Mute",
+    "publisher": "Image-Line",
+    "topics": "mute clip mute từng clip tắt riêng một clip tắt một clip tắt tiếng một clip ngắt một vòng mute một clip tắt riêng một đoạn",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:14.916499+00:00",
+    "checksum": "0cf224ec011d010c1f27333ae97a98d6b68f2c7dd43b4283201e9362abbc962b",
+    "section": "Playlist Clip Mute · Mute",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Chọn công cụ Mute trên Playlist. Nhấp trái đúng Clip muốn bỏ qua. Nhấp lại để nghe bản đầy đủ.",
+    "revision": "6927377c21926713e94a83a5d2215b589158d74ff13b6e51d59730e1f5bdf3f1",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "mute clip",
+      "mute từng clip",
+      "tắt riêng một clip",
+      "tắt một clip",
+      "tắt tiếng một clip",
+      "ngắt một vòng",
+      "mute một clip",
+      "tắt riêng một đoạn"
+    ],
+    "prerequisites": [
+      "Nhân bản Clip"
+    ],
+    "related_skills": [
+      "Khoảng nghỉ trước điệp khúc"
+    ],
+    "objective": "Bỏ một lần lặp để tạo khoảng trống trước khi trở lại",
+    "beginner": "Thử cho trống nghỉ trong một ô để nghe rõ cảm giác khi nó quay lại.",
+    "technical": "Trạng thái tắt tiếng của một Clip độc lập với công tắc của cả hàng. Bật lại hàng chưa chắc đã bật được từng Clip.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tắt riêng một Clip mà các lần lặp khác vẫn phát ra sao?",
+      "condition": "Đặt bốn bản lặp trống trên một hàng và giữ bè đàn chạy suốt. Tắt riêng Clip trống thứ ba rồi phát từ ô hai.",
+      "check": "Nghe xem trống biến mất ở ô ba và trở lại ở ô bốn. Bật lại Clip để so với bản không nghỉ.",
+      "pitfall": "Bấm công tắc của cả hàng rồi mất trống ở mọi ô.",
+      "exception": "Đuôi vang từ ô trước có thể kéo qua khoảng nghỉ. Kiểm tra đầu tiếng mới hoặc thử với tiếng gõ khô."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-loop-return",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "Song Loop",
+    "title": "Playlist Song Loop",
+    "publisher": "Image-Line",
+    "topics": "song loop lặp từ điệp khúc lặp từ đoạn lặp bỏ qua intro bỏ qua intro khi hết bài lặp điểm quay lại điểm lặp bài",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:14.916499+00:00",
+    "checksum": "0cf224ec011d010c1f27333ae97a98d6b68f2c7dd43b4283201e9362abbc962b",
+    "section": "Playlist Song Loop · Song loop",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Đặt Time Marker tại đầu phần muốn nghe lại. Nhấp phải mốc và chọn Song loop. Bắt đầu phát từ trước đoạn mở.",
+    "revision": "31bb6a4add28ceac6b1c312c77862910725733f173f54f1092252305978feb63",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "song loop",
+      "lặp từ điệp khúc",
+      "lặp từ đoạn",
+      "lặp bỏ qua intro",
+      "bỏ qua intro",
+      "khi hết bài lặp",
+      "điểm quay lại",
+      "điểm lặp bài"
+    ],
+    "prerequisites": [
+      "Time Marker"
+    ],
+    "related_skills": [
+      "Lặp đoạn"
+    ],
+    "objective": "Để phần mở đầu chỉ vang một lần khi tập vòng",
+    "beginner": "Hãy để đoạn dạo dẫn vào bài một lần. Từ lượt sau, quay thẳng về phần cần luyện.",
+    "technical": "Song loop xác định điểm quay về trong lúc phát dự án. Khi phát đến cuối, vị trí lặp có thể nằm sau đầu Playlist.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao lặp bài nhưng bỏ qua intro sau lượt đầu?",
+      "condition": "Trong bản thử, làm một ô dạo và hai ô nhạc chính. Đặt mốc ở đầu ô hai, bỏ vùng chọn thời gian rồi nghe qua điểm cuối.",
+      "check": "Đếm số lần gặp tiếng dạo ở hai lượt. Nhìn vị trí phát sau khi hết bài, rồi so với lúc bỏ mốc lặp.",
+      "pitfall": "Chỉ nghe từ giữa bài một lần và cho rằng điểm lặp đã đúng.",
+      "exception": "Khi kết xuất, vòng lặp phát lại không tự được ghi thêm. Muốn có nhiều lượt trong bản xuất, xếp đủ các đoạn lên Playlist."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-slice-fill",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "vertical slices",
+    "title": "Playlist Slice",
+    "publisher": "Image-Line",
+    "topics": "slice clip slice tool cắt đồng thời cắt nhiều clip cắt cùng lúc cắt dọc cắt xuyên nhiều chia đoạn trên playlist tạo khoảng ngắt",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:14.916499+00:00",
+    "checksum": "0cf224ec011d010c1f27333ae97a98d6b68f2c7dd43b4283201e9362abbc962b",
+    "section": "Playlist Slice · Slice",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Chọn Slice trên Playlist. Kéo một đường dọc qua các Clip cần cắt ở đầu khoảng nghỉ, rồi cắt lần nữa ở cuối khoảng đó.",
+    "revision": "0f15b0d541a11837864203a2b7f6a4b4175f1a73f6752b74de4fa376b1f16b01",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "slice clip",
+      "slice tool",
+      "cắt đồng thời",
+      "cắt nhiều clip",
+      "cắt cùng lúc",
+      "cắt dọc",
+      "cắt xuyên nhiều",
+      "chia đoạn trên playlist",
+      "tạo khoảng ngắt"
+    ],
+    "prerequisites": [
+      "Lưới Playlist"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "objective": "Cắt nhiều lớp cùng phách để tạo nhịp nghỉ",
+    "beginner": "Cắt cùng vị trí giúp các lớp dừng và trở lại cùng nhau. Sau khi cắt bạn còn cần tắt các đoạn ở giữa.",
+    "technical": "Slice tạo các phần Clip riêng tại nơi đường cắt đi qua. Canh hai đường theo cùng lưới để phần sau giữ đúng vị trí.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao cắt nhiều Clip trên Playlist đúng cùng một phách?",
+      "condition": "Trong bốn ô 4/4, cắt qua các lớp ở đầu phách bốn ô ba và đầu ô bốn. Tắt riêng phần một phách vừa tách trên mỗi hàng.",
+      "check": "Đếm một hai ba và gõ phách bốn trong khoảng nghỉ. Kiểm tra đầu ô bốn có còn trùng lưới ở mọi hàng.",
+      "pitfall": "Kéo đường chéo khiến các hàng bị cắt ở thời điểm khác nhau.",
+      "exception": "Nốt MIDI kéo qua điểm cắt có thể phát khác tùy thiết lập nốt bị cắt. Thử bằng các tiếng ngắn trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-stretch-clip",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "locator": "Stretch clips",
+    "title": "Audio Clip Stretch",
+    "publisher": "Image-Line",
+    "topics": "stretch clips co giãn clip co giãn audio kéo giãn clip kéo dài audio clip khớp chiều dài vừa hai ô khớp hai ô",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:19.376007+00:00",
+    "checksum": "1ab97a5f886a8a146f1206edd22f1d284a913e33be26c84d10d2d91596832370",
+    "section": "Audio Clip Stretch · Stretch clips",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Bật Stretch clips trên Playlist rồi kéo mép phải Audio Clip tới mốc kết thúc. Giữ mép trái ở đầu câu.",
+    "revision": "e2af847ca4c4e3f9f3459257183e1520ecede167cfb64e670378a41cece052de",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "concepts": [
+      "stretch clips",
+      "co giãn clip",
+      "co giãn audio",
+      "kéo giãn clip",
+      "kéo dài audio clip",
+      "khớp chiều dài",
+      "vừa hai ô",
+      "khớp hai ô"
+    ],
+    "prerequisites": [
+      "Audio Clip"
+    ],
+    "related_skills": [
+      "Độ dài câu nhạc"
+    ],
+    "objective": "Đặt một câu thu vừa khoảng trống giữa hai phần",
+    "beginner": "Một câu thu ngắn có thể cần ngân lâu hơn để gặp đúng đầu đoạn sau. Hãy so cả đầu câu và tiếng cuối.",
+    "technical": "Khi bật Stretch clips, kéo mép làm thay đổi thời lượng theo thiết lập time stretching của Audio Clip. Cách xử lý cao độ phụ thuộc chế độ đang dùng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao kéo giãn Clip cho vừa hai ô trên Playlist?",
+      "condition": "Đặt một câu đàn tự thu ở đầu ô hai, để đoạn kế bắt đầu ở ô bốn. Kéo câu cho vừa hai ô, giữ nguyên BPM và nghe lại.",
+      "check": "Đối chiếu tiếng đầu, tiếng cuối với nhịp gõ. So độ rõ của đầu âm và cao độ trước và sau khi kéo.",
+      "pitfall": "Chỉ cắt mép Clip rồi nghĩ các tiếng bên trong đã được giãn đều.",
+      "exception": "Kéo quá xa có thể làm âm bị nhòe. Giữ một bản gốc và thử thu lại nếu chất lượng giảm."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-crossfade",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "locator": "Create crossfade",
+    "title": "Audio Clip Crossfade",
+    "publisher": "Image-Line",
+    "topics": "create crossfade crossfade trong fl crossfade hai clip nối hai audio clip nối hai clip chuyển mượt giữa hai chồng hai clip mờ dần hai đoạn",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:19.376007+00:00",
+    "checksum": "1ab97a5f886a8a146f1206edd22f1d284a913e33be26c84d10d2d91596832370",
+    "section": "Audio Clip Crossfade · Create crossfade",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Cho hai Audio Clip chồng nhau một đoạn. Hiện điều khiển fade và dùng Create crossfade để thử chuyển mức giữa chúng.",
+    "revision": "3f41410aaa941a2eca9a7e181de00d66a3f2003522f2ce27765106f5b1b3443b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm",
+    "concepts": [
+      "create crossfade",
+      "crossfade trong fl",
+      "crossfade hai clip",
+      "nối hai audio clip",
+      "nối hai clip",
+      "chuyển mượt giữa hai",
+      "chồng hai clip",
+      "mờ dần hai đoạn"
+    ],
+    "prerequisites": [
+      "Audio Clip chồng nhau"
+    ],
+    "related_skills": [
+      "Chuyển cảnh âm thanh"
+    ],
+    "objective": "Chuyển từ bè cũ sang bè mới trên cùng một vùng chồng",
+    "beginner": "Trong đoạn giao nhau, một bè nhỏ dần trong lúc bè kế tiếp lớn dần. Nghe phần giữa để biết hai bè có nối tự nhiên không.",
+    "technical": "Create crossfade tạo cặp đường chuyển mức ở hai Clip đang chồng nhau. Độ lớn ở giữa còn phụ thuộc tín hiệu và hình dạng đường fade.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao tạo crossfade giữa hai Clip chồng nhau trong FL Studio?",
+      "condition": "Giữ nguyên điểm vào và ra của hai câu đàn tự thu. So bản đổi bè ngay ở ranh giới với bản chồng một phách có crossfade.",
+      "check": "Nghe chậm qua điểm nối, tìm lúc cả hai bè cùng vang. Đối chiếu đồng hồ mức để phát hiện đoạn giữa bị phồng hoặc hụt.",
+      "pitfall": "Chỉ giảm đuôi câu trước mà quên kiểm tra đầu câu sau.",
+      "exception": "Hai bản thu tương quan mạnh có thể cộng hoặc triệt nhau. Nghe thêm ở mono trước khi chọn độ dài chuyển."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-hold",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm",
+    "locator": "Hold - Single steps",
+    "title": "Automation Hold",
+    "publisher": "Image-Line",
+    "topics": "hold automation automation hold đổi mức đột ngột automation nhảy bậc nhảy bậc đổi ngay tại phách giữ mức rồi nhảy chuyển mức tức thì",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:24:21.137458+00:00",
+    "checksum": "87966cc65d561ed3f2f6e02c6d84223f27626cc568aa319c628a71857ae74a8a",
+    "section": "Automation Hold · Hold",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Arrangement",
+    "genres": [],
+    "note": "Trên Automation Clip, nhấp phải điểm bên phải của đoạn cần chỉnh rồi chọn Hold. Giữ nguyên vị trí và giá trị hai điểm.",
+    "revision": "8263222ce1c51cf1ff629f727021d8c4735c4aa71891d9cc74fda0aa0623f010",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm",
+    "concepts": [
+      "hold automation",
+      "automation hold",
+      "đổi mức đột ngột",
+      "automation nhảy bậc",
+      "nhảy bậc",
+      "đổi ngay tại phách",
+      "giữ mức rồi nhảy",
+      "chuyển mức tức thì"
+    ],
+    "prerequisites": [
+      "Automation Clip"
+    ],
+    "related_skills": [
+      "Tạo cao trào"
+    ],
+    "objective": "Chuyển mức đúng đầu đoạn thay cho tăng dần",
+    "beginner": "Một đường dốc báo trước sự thay đổi. Với Hold, mức cũ kéo dài tới điểm đổi nên phần mới xuất hiện bất ngờ hơn.",
+    "technical": "Kiểu đường cong được chọn tại điểm cuối bên phải của đoạn. Hold tạo bước thay đổi giữa các điểm, khác với đoạn tuyến tính.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao cho Automation Clip giữ mức rồi nhảy đúng đầu điệp khúc?",
+      "condition": "Tạo điều khiển mức cho riêng bè đàn. Đặt hai điểm ở đầu ô hai và ba. Nghe đường tăng đều, rồi đổi đúng đoạn này sang Hold.",
+      "check": "Gõ đều qua ô hai. So lúc bè đàn bắt đầu nổi rõ và kiểm tra xem mức ở ô ba có bằng nhau trong hai bản.",
+      "pitfall": "Đổi kiểu đường ở điểm bên trái nên chỉnh nhầm đoạn trước đó.",
+      "exception": "Một số tham số có làm mượt bên trong plugin. Thay đổi gain đột ngột giữa âm ngân cũng có thể tạo tiếng tách."
+    },
+    "evidence": "technical"
   }
 ]

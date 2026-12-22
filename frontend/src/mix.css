@@ -663,3 +663,75 @@ main .studioTitle + p {
   border-color: #859fc5;
   color: #fff;
 }
+
+.arrangementTimeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 68px;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 10px 0;
+}
+.arrangementLegend,
+.mixCoach .arrangementTimeline button {
+  display: grid;
+  align-items: center;
+  grid-template-rows: 20px repeat(3, 24px);
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c6d7ed;
+  padding: 6px;
+  border: 1px solid transparent;
+}
+.mixCoach .arrangementTimeline button {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 8px;
+  background: #15263b;
+  border-color: #354b67;
+}
+.mixCoach .arrangementTimeline button[aria-current="step"] {
+  background: #203550;
+  border-color: #96c4ee;
+  color: #fff;
+}
+.mixCoach .arrangementTimeline button:hover {
+  border-color: #e3ecff;
+  background: #293b58;
+}
+.arrangementTimeline .layerStrip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 2px;
+  align-items: center;
+  height: 24px;
+  border-radius: 3px;
+  background: #0b162680;
+}
+.arrangementLegend span:nth-child(2), .layerStrip:nth-child(2) { color: #7ed8e6; }
+.arrangementLegend span:nth-child(3), .layerStrip:nth-child(3) { color: #bd9cf7; }
+.arrangementLegend span:nth-child(4), .layerStrip:nth-child(4) { color: #f2b686; }
+.arrangementTimeline .layerStrip i {
+  background: currentColor;
+  border-radius: 2px;
+}
+.arrangementCursor {
+  position: absolute;
+  inset-block: 29px 4px;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 5px #fff8;
+}
+
+.coachPlayer:has(.arrangementTimeline) > svg,
+.mixCoach .coachPlayer:has(.arrangementTimeline) > input[type="range"] {
+  width: calc(100% - 72px);
+  margin-left: 72px;
+}

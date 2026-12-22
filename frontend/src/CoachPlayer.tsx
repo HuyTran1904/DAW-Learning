@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrangementTimeline } from "./ArrangementTimeline";
 import { VoiceGuide } from "./VoiceGuide";
 import type { CoachClip } from "./models";
 
@@ -57,6 +58,7 @@ export function CoachPlayer({
   const [showSteps, reveal] = useState(true);
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
+  const arrangement = blind ? null : clips[index].arrangement;
   const harmony = blind ? null : clips[index].harmony;
   const divisions = harmony && harmony.length > 8 && harmony.every((label, i) => label === String(i))
     ? harmony.length - 1 : 0;
@@ -128,7 +130,7 @@ export function CoachPlayer({
     };
     // A 16-step loop can move several steps between timeupdate events.
     // Sample the media clock so changing rate, seeking or looping stays in sync.
-    if (clips[i].grid || clips[i].score || clips[i].harmony) {
+    if (clips[i].grid || clips[i].score || clips[i].harmony || clips[i].arrangement) {
       const tick = () => {
         if (player.current !== audio || audio.paused || audio.ended) return;
         seek(audio.currentTime);
@@ -178,6 +180,18 @@ export function CoachPlayer({
           Dừng nghe
         </button>
       </div>
+      {arrangement && (
+        <div className="beatGuide">
+          <div className="tools">
+            <label>
+              <input type="checkbox" checked={showSteps} onChange={(e) => reveal(e.target.checked)} />
+              Hiện sơ đồ bố cục
+            </label>
+            {showSteps && <span>{arrangement.bpm} BPM · Chọn ô để tua · Chiều cao so với đỉnh của từng bè</span>}
+          </div>
+          {showSteps && <ArrangementTimeline guide={arrangement} position={position} length={length} move={move} />}
+        </div>
+      )}
       {harmony && (
         <div className="beatGuide">
           <div className="tools">

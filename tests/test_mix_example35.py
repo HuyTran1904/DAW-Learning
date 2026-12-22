@@ -66,12 +66,14 @@ def test_on_demand_audio_is_local_repeatable_and_revocable(sid: str, tmp_path: P
     demo = coach(request, root=tmp_path)
     assert demo.sources == original.sources and demo.topic == original.topic
     assert not demo.model_id and not demo.listen_window and not demo.observations
-    assert demo.demo_seconds == SECONDS and demo.mix_prompt == LESSONS[sid].prompt
+    from coach.arrangement_listening import CUES
+    duration = 8 if sid in CUES else SECONDS
+    assert demo.demo_seconds == duration and demo.mix_prompt == LESSONS[sid].prompt
     assert original.verify in demo.practice and "B trước rồi A" in demo.verify
     assert any("tổng hợp" in item for item in demo.limitations)
     for clip, expected in zip(demo.clips, render(sid), strict=True):
         rate, signal = wavfile.read(BytesIO(b64decode(clip.wav)))
-        assert rate == RATE and signal.shape == (SECONDS * RATE,)
+        assert rate == RATE and signal.shape == (duration * RATE,)
         assert signal.dtype == np.float32 and .1 < max(abs(signal)) <= .5
         assert np.isfinite(signal).all()
         np.testing.assert_array_equal(signal, expected)

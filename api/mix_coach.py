@@ -79,12 +79,20 @@ class VoiceScore(Model):
     prompt: str
 
 
+class ArrangementMap(Model):
+    bpm: int
+    bars: int
+    tracks: list[str]
+    peaks: list[list[int]]
+
+
 class CoachClip(Model):
     name: str
     wav: str
     grid: RhythmGrid | None = None
     score: VoiceScore | None = None
     harmony: list[str] | None = None
+    arrangement: ArrangementMap | None = None
 
 
 class Advice(Model):

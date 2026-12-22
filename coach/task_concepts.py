@@ -138,6 +138,8 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Piano roll Limit · Limit selector":[(_FL,"giới hạn|hạn chế|bó hẹp","âm vực|vùng phím|khoảng cao độ|tầm nốt|cao độ")],
     "Piano roll Arpeggiator · Range pattern":[(_FL,"rải|arpeggio","quãng tám|quãng 8|octave")],
     "Find next empty":[(_FL,"mẫu nhịp|mẫu trống|mẫu mới","chỗ trống|mẫu tiếp|mẫu kế|tìm ô|tìm mẫu|vị trí trống"),(_FL,"mẫu mới|mẫu tiết tấu|mẫu trống|pattern","thêm|tạo|giữ mẫu|trống tiếp|mới")],
+    "Pattern Layers · Split by channel":[("pattern|patterns","tách|chia|split","kênh|từng bè|nhạc cụ|channel|channels")],
+    "Automation Hold · Hold":[("automation|tự động hóa","hold|nhảy bậc|giữ mức rồi nhảy|chuyển mức tức thì")],
     "Transport · Pat/Song mode":[("pat","song"), ("pattern","chỉ nghe|chỉ phát|bấm play|nhấn play|chế độ song|song mode"),
                                  ("nhấn play|bấm play|play","cả bài|toàn bài|cả playlist")],
     "Project Time Signature · Set as time signature":[("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp")],
