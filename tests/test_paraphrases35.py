@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30),("harmonytasks",16)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -229,3 +229,9 @@ def test_son_clave_direction_preserves_separate_time_selection(tmp_path: Path) -
     assert parse("son clave 2-3, nghe ở 0:10").time == (10.,)
     assert parse("son clave 3–2 giây").kind == "clarify"
     assert parse("son clave 2-3.5 giây").time == (2., 3.5)
+
+
+@pytest.mark.parametrize("text", ["Nốt C6 ở quãng tám nào?", "A7 B5", "G7 ở giây 9", "file C13.wav"])
+def test_no_alteration_in_octave_or_file_name(text: str) -> None:
+    from coach.chord_search import chord_topics
+    assert not chord_topics(text) & {"Altered Dominant Seventh Chords", "Chord Symbol Specifics"}

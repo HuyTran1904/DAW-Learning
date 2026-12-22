@@ -200,6 +200,18 @@ main .mixCoach label input[type="checkbox"] {
 .voiceSteps span:first-child {
   font-size: 12px;
 }
+.mixCoach .harmonySteps button {
+  grid-template-columns: 1fr;
+  padding: 6px 0;
+  gap: 3px;
+}
+.harmonySteps strong {
+  font-size: 15px;
+  color: #aadfea;
+}
+.harmonySteps [aria-current] strong {
+  color: #ffe1b4;
+}
 .mixCoach .beatSteps button:hover {
   background: #283c57;
 }

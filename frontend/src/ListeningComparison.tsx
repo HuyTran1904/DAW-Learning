@@ -20,7 +20,7 @@ export function ListeningComparison({
   const samples = useMemo(() => {
     if (secret === null) return clips;
     return [clips[0], clips[1], clips[secret]].map((clip, i) => ({
-      ...clip, name: ["Mẫu A", "Mẫu B", "Âm X"][i],
+      wav: clip.wav, name: ["Mẫu A", "Mẫu B", "Âm X"][i],
     }));
   }, [clips, secret]);
 

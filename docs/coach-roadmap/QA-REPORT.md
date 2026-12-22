@@ -199,3 +199,11 @@ acousticNav và acousticHttp qua 359/359, HTTP trung vị 24,5 ms, p95 91,8 ms t
 studyFinishFull qua 1.651 kiểm thử Python trong 262,90 giây. Hai cảnh báo API cũ từ Starlette và Altair. studyFinishUI qua lint và 30 unit. TypeScript và Vite build qua. studyFinishPC ban đầu 90/91. Sau khi sửa bộ chọn của bài kiểm thử tên nút Pro Q, studyFinalPC chạy lại toàn bộ và đạt 91/91 trên hai worker trong 3,6 phút. Các lần thử chỉ ngắt kết nối trong bài kiểm tra hồi phục chuyên biệt. Chưa xác định nguyên nhân gốc của hai lỗi tải ban đầu ở liveFinalPC.
 
 studyFinishFlow chạy Edge 1280×720 và 1920×1080 tại 127.0.0.1 cổng 8808. Nhập 12.2.6 Ornament, phát B, dừng, mở phần thực hành. Xem ảnh flam1280.png. Mẫu nghe có tiếng phụ sớm 45 ms. Phần thực hành gợi ý thử lại bằng tay với 35 ms để so cảm giác ở khoảng cách khác. Chuỗi mốc 12.2.6 giây được yêu cầu làm rõ, không tạo đoạn âm. Dán mục tiêu rung cao độ mở đúng LFO. Không phát hiện tràn ngang, lỗi trình duyệt hay truy cập ngoài máy ở các lượt này.
+
+### 2026-12-22 · Chương trình thực hành hòa âm
+
+- Dữ liệu ở 144e986, 30 địa chỉ và vị trí đã đối chiếu. harPitch 39 đạt, harAud 99 đạt, harSymbols 17 đạt. Xác minh thay đổi cao độ trên mẫu WAV, thời gian, đường nối và thu hồi nguồn. harUI lint và 30 kiểm thử đơn vị đạt. Build đạt.
+- harPC 89/92 trên hai worker khi chạy đồng thời nhiều tiến trình Python và Ollama. Ba ca ghi âm, khôi phục và phiên 1920 quá 30 giây. harRetryPC chạy lại tuần tự cùng giới hạn, 5/5 gồm ba ca trên, phiên 1366 và bài hòa âm. harLastPC qua sau khi sửa tiêu đề phản hồi theo ký hiệu. Đã xem ảnh harmony, clave và altered. Chưa kết luận nguyên nhân hết giờ chỉ từ lần chạy lại.
+- harFull 1719 đạt, ba lỗi khi các câu hỏi về ký hiệu vừa được thêm vào bộ công khai. harFinalFull 1721 đạt, sáu lỗi do đồng nhất “trong khi” với đánh nốt cùng lúc và làm mất cụm “không cùng lúc”. Đã tách quy tắc. harFinalEdge kiểm tra 14 câu hỏi bổ sung ở cả chế độ ngoại tuyến và Ollama, 28 lượt qua trước khi thêm phép tính nốt. harLastEval vẫn không đạt chỉ tiêu truy xuất.
+
+harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, hai cảnh báo thư viện Starlette và Streamlit/Altair. Không còn lỗi ở bộ công khai vừa nêu. P3 chưa đạt.

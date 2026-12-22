@@ -189,3 +189,16 @@ Sau khi nghe, mở **Bài tập và lịch ôn**. Dòng đầu là thao tác tro
 ### Tìm lại bài và xác nhận công cụ
 
 Có thể dán số chương kèm đúng tên bài, chẳng hạn “12.2.6 Ornament”. Khi tên mục tiêu thuộc bài dùng plugin và chưa có tên sản phẩm, Coach đưa ra câu hỏi đầy đủ để chọn. Nếu dùng phần mềm khác, nhập tên và thao tác muốn học. Khi tiêu đề quá ngắn hoặc dễ nhầm với lệnh phân tích tệp, dùng **Tìm bài học** để chọn trực tiếp thẻ có đúng câu hỏi.
+
+### Nghe từng bước chuyển của hòa âm
+
+1. Mở Coach ở Studio và hỏi “Vì sao có thể coi Sol là chủ âm tạm trong Đô trưởng?”. Chọn **Nghe ví dụ A/B**.
+2. Nghe A rồi B. Chọn ô thứ hai bằng chuột hoặc phím Tab và Enter. Nghe nốt cao F trong Dm và F♯ trong D7. Hát từng nốt lên G rồi nghe cả hai câu về C.
+3. Tắt **Hiện nốt và hợp âm** hoặc chọn **Thử nghe giấu đáp án**. Nghe đủ A, B, X. Đổi lượt thử lại, ghi rõ âm nào đã giúp bạn quyết định.
+4. Với son clave, chọn chiều 3–2, gõ theo hai ô nhịp rồi chuyển sang 2–3. Tiếng trầm đánh dấu phách. Tiếng sáng cho biết vị trí cần gõ.
+
+Tên nốt có số chỉ quãng tám khi bài minh họa từng cao độ. Dấu gạch dài kéo âm trước, chấm giữa là nghỉ. Mỗi đoạn tổng hợp dài ba giây. Ví dụ giúp so sánh một cách phối cụ thể, chưa đủ xác định giọng hoặc phong cách của một bản thu. Một lượt đúng chưa chứng minh thành thạo.
+
+### Thử cách đọc ký hiệu
+
+Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B♭ là C. Nâng C lên C♯, giữ D và A♭. Đàn từng lượt và kiểm tra xem bạn có hát lại được nốt vừa đổi không. Với chữ alt đứng riêng, cần thêm thông tin để biết người viết muốn đổi bậc nào. Tên nốt được tính từ ký hiệu, đoạn nghe minh họa có sẵn vẫn dùng G9 và G7♭9. Hãy phân biệt việc nâng bậc chín trong câu hỏi với việc hạ bậc chín ở ví dụ nghe.

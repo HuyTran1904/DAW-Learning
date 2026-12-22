@@ -57,7 +57,8 @@ export function CoachPlayer({
   const [showSteps, reveal] = useState(true);
   const frame = useRef<number | null>(null);
   const { grid, score } = clips[index];
-  const steps = grid?.steps ?? score?.melody.length ?? 0;
+  const harmony = blind ? null : clips[index].harmony;
+  const steps = grid?.steps ?? score?.melody.length ?? harmony?.length ?? 0;
   const player = useRef<HTMLAudioElement | null>(null);
   const length = range[1] - range[0];
   const currentStep = steps
@@ -125,7 +126,7 @@ export function CoachPlayer({
     };
     // A 16-step loop can move several steps between timeupdate events.
     // Sample the media clock so changing rate, seeking or looping stays in sync.
-    if (clips[i].grid || clips[i].score) {
+    if (clips[i].grid || clips[i].score || clips[i].harmony) {
       const tick = () => {
         if (player.current !== audio || audio.paused || audio.ended) return;
         seek(audio.currentTime);
@@ -175,6 +176,37 @@ export function CoachPlayer({
           Dừng nghe
         </button>
       </div>
+      {harmony && (
+        <div className="beatGuide">
+          <div className="tools">
+            <label>
+              <input
+                type="checkbox"
+                checked={showSteps}
+                onChange={(e) => reveal(e.target.checked)}
+              />
+              Hiện nốt và hợp âm
+            </label>
+            {showSteps && <span>Chọn ô để tua{harmony.includes("–") && " · Dấu gạch là ngân tiếp"}</span>}
+          </div>
+          {showSteps && (
+            <div className="beatSteps harmonySteps" role="group" aria-label="Nốt và hợp âm theo thời gian">
+              {harmony.map((name, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  aria-label={`Ô ${i + 1} · ${name === "–" ? "Ngân" : name === "·" ? "Nghỉ" : name}`}
+                  aria-current={i === currentStep ? "step" : undefined}
+                  onClick={() => move(i * length / steps)}
+                >
+                  <span>{i + 1}</span>
+                  <strong>{name}</strong>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       {score && (
         <div className="beatGuide">
           <div className="tools">

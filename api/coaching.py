@@ -113,6 +113,14 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         result.next_action="Trước khi mở lại hướng dẫn, hãy thử tự nhớ cách làm. "+result.next_action
         result.reflection="Ở lượt thử thứ hai, bạn có nhận ra cùng dấu hiệu khi chưa nhìn đáp án không?"
     result=teach(result,q,resolved)
+    if (not turn and result.scope == "knowledge" and len(result.sources) == 1
+            and not result.missing_inputs and not result.observations and not result.listen_window):
+        from coach.chord_search import symbol_exercise
+        check = symbol_exercise(q.question, result.sources[0].id.partition(":")[0])
+        if check:
+            result.summary = ("Xác định nốt biến âm trên hợp âm át bảy"
+                              if result.topic == "ref-mtlab-altered" else "Nhận ra nốt bảy và nốt mười ba")
+            result.next_action = check + " " + result.next_action
     if q.context=="studio":
         illustrate_rhythm(result, resolved.question)
         illustrate_counterpoint(result)

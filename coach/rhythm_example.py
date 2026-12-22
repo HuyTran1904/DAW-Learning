@@ -24,6 +24,14 @@ class Pair:
 
 
 EXAMPLES = {
+    "mtlab-clave": Pair(16, 2, (
+        Pattern("Son clave 3–2", (1, 4, 7, 11, 13)),
+        Pattern("Son clave 2–3", (3, 5, 9, 12, 15)),
+    ), "Bật lặp. Mỗi ô nhịp có bốn tiếng trầm. Đếm tiếng sáng trước và sau bước 9, rồi đổi chiều."),
+    "mtlab-offbeat": Pair(8, 2, (
+        Pattern("Sau phách đầu", (3, 5, 7)),
+        Pattern("Giữa các phách", (2, 4, 6, 8)),
+    ), "Gõ chân theo bốn tiếng trầm. Các hợp âm đến cùng chân hay xen giữa hai lần gõ?", True),
     # LCM(8, 3) permits exact subdivisions of both patterns, no rounding.
     "omt-three-two": Pair(24, 3, (
         Pattern("Nhóm 3 + 3 + 2", (1, 10, 19)),

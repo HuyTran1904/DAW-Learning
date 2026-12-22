@@ -112,3 +112,9 @@ Hiểu 22 cách hỏi mở về luyện tai và các biến thể. Khi có hai t
 ### Bản thử PC sau 2598c73
 
 Đã thêm 12 bài và 12 cặp mẫu MIDI theo yêu cầu, nhận dạng các mô tả bằng tiếng Việt, mục tiêu đầy đủ và số chương có tên. Khi cần tên sản phẩm, cho chọn câu hỏi đã được đối chiếu thay vì tự suy ra plugin. Bài tập, cách tự kiểm tra và lỗi dễ gặp hiển thị riêng khi xác định được phần kiểm tra gốc. Lịch ôn mới có thêm tên mục và chỉ đưa phần thực hành vào lời nhắc. GET thư viện thử lại một lần nếu mất kết nối. Không đổi giao thức ghi hoặc lược đồ SQLite. Vẫn dùng bản thử cục bộ. Phần truy xuất, số lượng bài còn thiếu và thẩm định độc lập chưa cho phép phát hành.
+
+### 2026-12-22 · Bản kiểm thử PC, chưa phát hành
+
+- 144e986 bổ sung 30 bài từ giáo trình University of Puget Sound, các bài thực hành và tìm kiếm theo ý định.
+- Thêm 28 cặp nghe hòa âm và phối bè, lưới son clave và phách lệch. Chọn ô để tua, ẩn chỉ dẫn hoặc nghe giấu đáp án. Coach giải thích nốt biến âm và nốt mở rộng cho một ký hiệu được nhận diện. Không phân tích tệp khi người học chỉ hỏi ký hiệu.
+- Không cần chuyển đổi dữ liệu học. Hợp đồng API thêm trường tùy chọn cho nhãn ô. Bản thử dùng thư viện riêng. Chưa đẩy GitHub hoặc tạo bản phát hành.

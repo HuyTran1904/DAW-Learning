@@ -91,6 +91,7 @@ export type CoachClip = {
   wav: string;
   grid?: RhythmGrid | null;
   score?: VoiceScore | null;
+  harmony?: Array<string> | null;
 };
 export type CoachQuestion = {
   question: string;

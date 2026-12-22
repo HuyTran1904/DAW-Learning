@@ -619,6 +619,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             meta=terms(" ".join(r[k] for k in ("title","section","topics","author")))
             phrases_found={fold(t) for t in r.get("concepts",[])} & concepts
+            # A question about an unexpected destination already presupposes
+            # the secondary dominant. Its generic aliases can outweigh the task.
+            if (r["section"] == "Writing Secondary Dominants"
+                    and "Irregular Resolutions of Secondary Chords" in relations):
+                continue
             relation=relations.get(r["section"],())
             bilingual=matches_by_section.get(r["section"],set()) | set(relation)
             if r.get("require_concept") and not (phrases_found & original or bilingual):

@@ -108,6 +108,62 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
     return set()
 
 
+# Require an explicit extension. A single digit (C6) can denote a pitch register.
+_THIRTEEN = re.compile(r"(?<![\w:/])([A-G])([b#]?)(maj|m)?13(?![\w:/]|\.\w)", re.I)
+_DOMINANT = re.compile(
+    r"(?<![\w:/])([A-G])([b#]?)7(?:alt|\s*\(\s*([b#][59])\s*\)|\s*((?-i:[b#])[59]))(?![\w:/]|\.\w)",
+    re.I,
+)
+
+
+def _spell(root: str, degree: int, semitones: int) -> str:
+    """Preserve diatonic spelling, including double accidentals on altered degrees."""
+    letters = "CDEFGAB"
+    letter = letters[(letters.index(root[0]) + degree - 1) % 7]
+    target = _NOTES[root[0]] + _ALTER[root[1:]] + semitones
+    delta = (target - _NOTES[letter] + 6) % 12 - 6
+    return letter + "♯" * max(0, delta) + "♭" * max(0, -delta)
+
+
+def symbol_exercise(text: str, source: str) -> str:
+    """One written symbol, never a measurement of the learner's audio."""
+    if source not in {"mtlab-altered", "mtlab-symbols"}:
+        return ""
+    text = text.replace("♭", "b").replace("♯", "#")
+    if source == "mtlab-altered":
+        matches = list(_DOMINANT.finditer(text))
+        if len(matches) != 1:
+            return ""
+        match = matches[0]
+        change = match[3] or match[4]
+        if not change:  # alt does not specify a pitch
+            return ""
+        root = match[1].upper() + match[2].lower()
+        degree = int(change[1])
+        natural = 7 if degree == 5 else 14
+        direction = _ALTER[change[0].lower()]
+        altered = _spell(root, degree, natural + direction)
+        written = _spell(root, 1, 0) + "7" + ("♭" if direction < 0 else "♯") + str(degree)
+        verb = "hạ" if direction < 0 else "nâng"
+        move = "xuống" if direction < 0 else "lên"
+        return (f"Với {written}, {verb} bậc {degree} từ {_spell(root, degree, natural)} {move} {altered} "
+                f"nửa cung. Giữ {_spell(root, 3, 4)} và {_spell(root, 7, 10)} rồi thử lại. "
+                "Mẫu nghe dùng Sol làm gốc và so hai nốt chín.")
+    if source == "mtlab-symbols":
+        matches = list(_THIRTEEN.finditer(text))
+        if len(matches) != 1:
+            return ""
+        match = matches[0]
+        root = match[1].upper() + match[2].lower()
+        quality = "maj" if match[3] == "M" else (match[3] or "").lower()
+        seventh = _spell(root, 7, 11 if quality == "maj" else 10)
+        extension = _spell(root, 13, 21)
+        written = _spell(root, 1, 0) + quality + "13"
+        return (f"Với {written}, thử giữ bậc 13 là {extension} rồi bật và tắt bậc bảy {seventh}. "
+                "Mẫu nghe dùng Đô làm gốc.")
+    return ""
+
+
 def chord_topics(text:str) -> set[str]:
     text=text.replace("♯","#").replace("♭","b")
     query=" "+re.sub(r"[^a-z0-9]+"," ",fold(text))+" "
@@ -119,6 +175,10 @@ def chord_topics(text:str) -> set[str]:
             any(a=="B" and b=="C" and int(y)==int(x)+1
                 for (a,x),(b,y) in zip(registers,registers[1:]))):
         return {"Octave Registers"}
+    if _THIRTEEN.search(text):
+        return {"Chord Symbol Specifics"}
+    if _DOMINANT.search(text):
+        return {"Altered Dominant Seventh Chords"}
     symbols=_read(text)
     roman_text=re.sub(r"\bvi du\b"," ",text, flags=re.I)
     roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(roman_text)]
@@ -131,6 +191,9 @@ def chord_topics(text:str) -> set[str]:
     major={"","maj7"}
     minor={"m","m7"}
     dominant={"","7"}
+    if roman == ["iii", "vi", "ii", "v"] or _match(
+            symbols, [0, 5, 10, 3], [minor, minor, minor, {"7"}]):
+        result.add("Standard Chord Progressions")
     if _match(symbols,[0,5,10],[minor,dominant,major]):
         result.add("Shorter Progressions from the Circle of Fifths")
     if _match(symbols,[0,7,9,5],[major,dominant,minor,major]):

@@ -736,3 +736,15 @@ Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-
 
 - Đối chiếu 30 URL và vị trí chương của Robert Hutchinson. Thêm 30 bài tự biên soạn cùng bài tập có điều kiện, giới hạn và cách kiểm tra. 401 thẻ, 393/500 theo nhóm, còn thiếu 107. Chỉ mục 011f0dc8093f.
 - Kiểm thử đỏ trước khi thêm bài. Bản đầu xung đột với ii–V–I, arpeggio bass và câu hỏi về đoạn đóng. Đổi trọng tâm jazz sang turnaround iii–vi–ii–V, phân biệt đệm rải và bass, giữ ký hiệu nối nốt và chiều son clave. harmOpen 100 đạt, harmSource 15 đạt, harmonyNav 401/401. harmFixedEval vẫn FAIL ở 126/150 đầu, 138/150 trong ba, MRR 0,8778. Chưa đạt nghiệm thu. Tiếp tục kiểm thử toàn bộ sau tích hợp âm thanh.
+
+### 2026-12-22 · Bài nghe tương tác và nhận diện ký hiệu
+
+- Thêm 28 cặp tại chỗ và hai cặp lưới nhịp. harPitch 39 đạt, harAud 99 đạt, harPC1 qua bàn phím, đổi A/B, giấu X, qua lại son clave. harEdge có 28 lượt ngoại tuyến và 28 lượt qwen2.5:0.5b, không lỗi. Điều chỉnh tên Rê và giữ nguyên cụm C trầm khi chồng bộ ba.
+- Bổ sung 16 câu hỏi mở về ký hiệu và thao tác. Lượt đầu sai 12/16. Sau sửa, truy vấn gốc, bỏ dấu và thêm lời dẫn đều đạt trong harmNotation2. Bổ sung bảo vệ tên tệp và số quãng tám. Đang chạy harFinalFull và harPC. P3 vẫn FAIL, chưa có nghiệm thu độc lập.
+
+### 2026-12-22 · Kiểm thử sau giao diện
+
+- harPC có 89/92 ca đạt khi chạy đồng thời. harRetryPC 5/5, gồm đủ ba ca từng vượt thời gian, cùng cấu hình giới hạn cũ. harLastPC qua sau khi sửa tiêu đề. Đã xem ảnh. harSymbols 17/17. harLastEval P3 FAIL. harFinalEdge 28 lượt qua cho 14 câu bổ sung.
+- Đã xử lý sáu lỗi từ harFinalFull liên quan đến “trong khi” và “không cùng lúc”. Không sửa đáp án cũ. Tách B♭7♯9 người học hỏi khỏi ví dụ G7 trong phần thao tác. Mẫu nghe cố định theo giáo trình.
+
+harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, hai cảnh báo thư viện Starlette và Streamlit/Altair. Không còn lỗi ở bộ công khai vừa nêu. P3 chưa đạt.

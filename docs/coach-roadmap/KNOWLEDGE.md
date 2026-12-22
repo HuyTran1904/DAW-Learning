@@ -83,3 +83,9 @@ Bài bằng tiếng Việt và phép thử âm do dự án tự viết. Chỉ l�
 Dùng [chương 12 trong tài liệu Ableton](https://www.ableton.com/en/live-manual/12/midi-tools/) để kiểm chứng hành vi từng công cụ. Đã chạy coach.collect.collect với 12 mục, tuân theo robots.txt, lưu siêu dữ liệu và kết quả vị trí tại midiToolsSources/collection.json. Trang có nội dung động, checksum phản ánh đúng lần thu thập của từng nhóm. Giữ lịch sử của bốn bài cũ. Không lưu nguyên văn trang, âm thanh, MIDI của hãng hoặc ảnh giao diện. Chỉ cho phép tra cứu nội dung bài tập tiếng Việt do dự án biên soạn. Chưa cấp quyền embedding hay huấn luyện cho 12 mục này.
 
 Mẫu trong coach/midi_listening.py dựng tín hiệu từ nốt tự soạn. Seed và Shape dùng hai câu cố định để nghe tác động của âm vực và đường nét. Không gọi Live hoặc mô phỏng thuật toán ngẫu nhiên của hãng. Mỗi ví dụ chỉ được cấp theo yêu cầu, gắn với một bài có nguồn còn hiệu lực.
+
+### 2026-12-22 · Mở rộng từ giáo trình của Robert Hutchinson
+
+30 mục `mtlab-*` có trong [bảng nguồn](DATA-COVERAGE.md). Kiểm tra được vị trí của 30/30 mục, đối chiếu [thông tin ấn bản và quyền](https://musictheory.pugetsound.edu/mt21c/colophon-1.html). Lưu siêu dữ liệu, câu hỏi, ghi chú và bài tập tiếng Việt tự soạn. Không lưu trích đoạn, bản nhạc, âm mẫu của trường hoặc thêm quyền nhúng và huấn luyện. 59 bài cũ đủ quyền nhúng bài tập. Tình trạng biên soạn nội bộ cần giáo viên kiểm tra độc lập.
+
+Giữ riêng bài tiến hành ii–V–I với bài kết vòng iii–vi–ii–V. Khi đọc câu hỏi, dấu sắc trong “lúc” được giữ để nhận ra “cùng lúc” và phân biệt với yêu cầu nghe vào một thời điểm. Hướng 3–2 hoặc 2–3 liền với son clave không thay cho khoảng thời gian có đơn vị giây.

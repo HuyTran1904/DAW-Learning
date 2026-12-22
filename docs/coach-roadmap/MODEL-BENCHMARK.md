@@ -102,3 +102,9 @@ MiniLM trên CPU, 59 bài đủ quyền. Số câu đúng đầu trên 20 câu d
 `singMini` trên a7169c6844ae, 59 bài đủ quyền nhúng. Đúng đầu dev/held trên 20 câu mỗi tập với MiniLM CPU và các cấu hình FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17, serving 20/19. P95 nóng held 89,22 ms và đỉnh tiến trình 535,6 MiB khi chạy hồi quy. Chưa đổi mặc định. `singEdge` qua 7 lượt ngoại tuyến, 7 lượt qwen2.5:0.5b trên PC. Không có bằng chứng cho phép suy từ 7 lượt sang chất lượng dạy của toàn bộ mô hình.
 
 `auralMini` với MiniLM CPU trên 59 bài đủ quyền, 20 câu mỗi tập. Đúng đầu dev/held theo FTS 19/18, dense 10/8, hybrid 19/19, rerank 19/17, serving 20/19. P95 nóng held 54,65 ms, đỉnh tiến trình 552,8 MiB khi chạy đồng thời các phép thử. Chưa đổi mặc định. `auralEdge` trên Edge qua 10 lượt ngoại tuyến và 10 lượt Ollama qwen2.5:0.5b với căn cứ giải thích và kiểm tra. Phát âm A/B bằng DSP trên máy.
+
+### 011f0dc8093f · 2026-12-22
+
+harmonyMini, MiniLM CPU trên 59 bài tập có quyền nhúng. Held 20 câu, FTS 18, dense 8, hybrid 19, rerank 17 và serving 19 đúng đầu. P95 nóng 49,14 ms, đỉnh tiến trình 540,91 MiB. Không ngoại suy kết quả này cho 401 bài. Không đổi mặc định.
+
+harEdge qua Edge với 28 câu công khai, hai chế độ ngoại tuyến và qwen2.5:0.5b qua Ollama. 56/56 lượt khớp nguồn, liên kết phần giải thích và cách kiểm tra. Khi yêu cầu nghe, hệ thống tạo hai đoạn tổng hợp trên máy và phát B, không gửi tệp hoặc gọi mô hình cho bước phát. Thử nghiệm không cho phép suy ra độ chính xác sư phạm của câu trả lời tự do.

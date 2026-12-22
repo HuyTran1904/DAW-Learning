@@ -445,3 +445,56 @@ Có 323 bản ghi, 321 bài đủ trường, 297 URL và 321 cặp URL cùng v�
 - 12.3.2 Seed · Tạo vật liệu giai điệu đơn âm trong một khoảng hẹp.
 - 12.3.3 Shape · Vẽ đường lên xuống cho giai điệu.
 - 12.3.4 Stacks · Nghe vai trò của hợp âm kế tiếp trong một giọng.
+
+## 2026-12-22 · 011f0dc8093f · Hòa âm, phối bè và tiết tấu
+
+403 bản ghi, 401 bài đủ trường trên 365 URL. 393/500 bài trong phân bổ, tương đương 78,6% số lượng. 8 bài bổ trợ được giữ riêng. Còn 107 bài. Số này chưa đo độ chính xác hoặc khả năng dạy.
+
+| Nhóm | Số bài | Mục tiêu | Thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 65 | 80 | 15 |
+| Nhạc lý và hòa âm | 70 | 70 | 0 |
+| Nhịp, groove và pocket | 44 | 60 | 16 |
+| Giai điệu và sáng tác | 28 | 45 | 17 |
+| Bố cục | 32 | 40 | 8 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 17 | 25 | 8 |
+| Sản xuất giọng hát | 24 | 35 | 11 |
+| Luyện tai | 20 | 20 | 0 |
+| Sản xuất theo thể loại | 20 | 35 | 15 |
+
+### Nội dung đã đối chiếu
+
+Robert Hutchinson, University of Puget Sound. Mỗi liên kết trỏ tới một chương khác nhau. Báo cáo collector cục bộ nằm trong harmonySources, có checksum, thời điểm đọc và kết quả dò tiêu đề. Bài tập và âm thanh tự biên soạn.
+
+- [Tonicization](https://musictheory.pugetsound.edu/mt21c/Tonicization.html) · Nghe một hợp âm tạm thành điểm nghỉ.
+- [Writing Secondary Dominants](https://musictheory.pugetsound.edu/mt21c/WritingSecondaryDominants.html) · Dựng hợp âm dẫn tới một đích đã chọn.
+- [Irregular Resolutions of Secondary Chords](https://musictheory.pugetsound.edu/mt21c/IrregularResoltionsOfSecondaryDominants.html) · Theo dõi đường đi khi át phụ đổi đích.
+- [Secondary Diminished Chords](https://musictheory.pugetsound.edu/mt21c/SecondaryDiminishedChordSection.html) · Dẫn vào hợp âm bằng nốt cách nửa cung.
+- [The Neapolitan Chord](https://musictheory.pugetsound.edu/mt21c/NeapolitanIntroduction.html) · Tìm nốt trầm của hợp âm Napoli đảo một.
+- [Types of Augmented Sixth Chords](https://musictheory.pugetsound.edu/mt21c/TypesOfAugmentedSixthChords.html) · Nghe hai bè tách ra tới cùng tên nốt.
+- [Descending Chromatic Bass Lines](https://musictheory.pugetsound.edu/mt21c/DescendingChromaticBassLines.html) · Nghe được sáu điểm của đường trầm đi xuống.
+- [Key Relationships](https://musictheory.pugetsound.edu/mt21c/KeyRelationships.html) · So sánh hai giọng qua hóa biểu.
+- [Modulations with Diatonic Pivot Chords](https://musictheory.pugetsound.edu/mt21c/ModulationsWithDiatonicPivotChords.html) · Đổi vai trò một hợp âm giữa hai giọng.
+- [How to Recognize a Key After a Modulation](https://musictheory.pugetsound.edu/mt21c/HowToRecognizeAKeyAfterAModulation.html) · Kiểm tra điểm nghỉ sau khi đổi giọng.
+- [Modulations Without Pivot Chords](https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html) · Đổi giọng ngay ở ranh giới câu.
+- [The Fully Diminished Seventh as Pivot Chord](https://musictheory.pugetsound.edu/mt21c/TheFullyDiminishedSeventhAsPivotChord.html) · Nghe cùng một cụm giảm dẫn tới hai giọng.
+- [Exceptions Created by Harmonic Sequences](https://musictheory.pugetsound.edu/mt21c/ExceptionsCreatedBySequences.html) · Phát hiện quy luật lặp trong đường hợp âm.
+- [Chord Symbol Specifics](https://musictheory.pugetsound.edu/mt21c/ChordSymbolSpecifics.html) · Đọc ký hiệu sáu và mười ba.
+- [Altered Dominant Seventh Chords](https://musictheory.pugetsound.edu/mt21c/AlteredDominantSeventhChords.html) · Thử một thay đổi trên hợp âm át bảy.
+- [Pandiatonicism](https://musictheory.pugetsound.edu/mt21c/Pandiatonicism.html) · Tạo màu từ một bộ nốt mà không buộc về chủ.
+- [Quartal, Quintal, and Secundal Harmony](https://musictheory.pugetsound.edu/mt21c/QuintalHarmony.html) · So sánh độ mở của ba kiểu xếp nốt.
+- [Polychords](https://musictheory.pugetsound.edu/mt21c/polychords.html) · Tách hai cụm hợp âm phát cùng lúc.
+- [Texture](https://musictheory.pugetsound.edu/mt21c/Texture.html) · Phân biệt số nốt vang và số đường chuyển động.
+- [Chorale Texture](https://musictheory.pugetsound.edu/mt21c/ChoraleTexture.html) · Đặt một khối hòa âm dưới từng nốt giai điệu.
+- [Arpeggiated Accompaniments](https://musictheory.pugetsound.edu/mt21c/ArpeggiatedAccompaniments.html) · Tạo chuyển động trên nốt trầm giữ dài.
+- [Block Chord Accompaniments](https://musictheory.pugetsound.edu/mt21c/BlockChordAccompaniments.html) · Tạo nhịp đệm bằng cả khối nốt.
+- [Afterbeats and Offbeats](https://musictheory.pugetsound.edu/mt21c/AfterbeatsOffbeats.html) · Phân biệt đánh sau phách đầu và đánh giữa phách.
+- [The 3–2 Son Clave](https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html) · Giữ đúng chiều của chu kỳ son clave.
+- [Distinctive Bass Lines](https://musictheory.pugetsound.edu/mt21c/DistinctiveBassLines.html) · Viết câu trầm làm dấu nhận diện.
+- [Standard Chord Progressions](https://musictheory.pugetsound.edu/mt21c/StandardChordProgressions.html) · Dẫn về đầu câu bằng một vòng turnaround jazz.
+- [How to Determine Chord-Scale Relationships](https://musictheory.pugetsound.edu/mt21c/HowToDetermineChord-ScaleRelationships.html) · Tìm bộ nốt khớp hợp âm jazz.
+- [Harmonizing the Bebop Scale](https://musictheory.pugetsound.edu/mt21c/harmonizing-bebop-scale.html) · Đặt bốn bè dưới thang bebop trưởng.
+- [Incomplete Neighbor](https://musictheory.pugetsound.edu/mt21c/IncompleteNeighbor.html) · Tìm nốt ngoài hợp âm chỉ có một phía đi liền bậc.
+- [Impressionism](https://musictheory.pugetsound.edu/mt21c/Impressionism.html) · Thử màu điệu thức trong nhạc ấn tượng.

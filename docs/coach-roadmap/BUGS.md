@@ -134,3 +134,11 @@ pairPC qua 87/88. Escape ngừng phát nhưng con trỏ còn ở 0,146 s. Đồn
 - liveEditPC qua 89/89. liveFinalPC trượt hai ca Daily khi thư viện chưa mở được, qua 87/89. Ảnh lỗi chỉ cho thấy nút thử lại. Chưa biết có phải kết nối bị ngắt trong lần đó hay không. libraryRed tái hiện tình huống có kiểm soát khi chủ động ngắt GET /home. Đã thử lại đúng một lần với lỗi kết nối khi đọc thư viện, dữ liệu ghi và phản hồi HTTP lỗi không tự gửi lại. libraryFocus 12/12 ở hai worker, cardPC qua 90/90 gồm phản hồi 403. Không tăng ngưỡng chờ hay bỏ qua bài Daily.
 - labelRed trượt tám ca. labelGreen còn sáu vì số chương bị coi là mốc thời gian. labelCheck phát hiện chuỗi 12.2.6 giây bị đọc thành 2,6 giây. labelComplete qua chín ca. productCardRed trượt khi thiếu sản phẩm, productCardGreen xác nhận 32 gợi ý đúng và bài bị thu hồi không còn gợi ý. Các tiêu đề dùng để kiểm tra điều hướng đều từ danh mục công khai.
 - Ghi log thử nghiệm đầu tiên trùng thư mục midiEval cũ, dừng tại FileExistsError của dev.json. Tệp dev.log tạm bị ghi lại, báo cáo JSON cũ vẫn giữ nguyên. Các lần sau tạo thư mục mới trước khi ghi. Lượt studyFinishRoute còn trỏ tới 8807 nên dừng khi gặp lần chọn sai cũ. Lượt studyVerifiedRoute đã kiểm chứng lại qua 8808.
+
+### 2026-12-22 · Câu hỏi về hợp âm và tiết tấu
+
+- Đã sửa trường hợp dấu nối trong nốt bị loại khi dán câu hỏi, chiều son clave bị nhận là khoảng nghe, và xung đột với bài ii–V–I hoặc bass rải. Giữ mốc nghe riêng và khoảng đo ghi rõ giây.
+- Nhận biết ký hiệu bậc 13, át bảy biến âm và mẫu turnaround ở giọng khác. Không dùng B5 sau A7 như nốt biến âm của hợp âm trước. Ví dụ đàn vẫn theo giọng mẫu trong giáo trình, không tự chuyển giọng theo mọi tên hợp âm đầu vào.
+- P3 vẫn FAIL. Cần đánh giá độc lập chất lượng giải thích. Không thay đổi tập 300 câu.
+
+Khi kiểm thử ký hiệu trực tiếp, “trong khi” cũng bị nhận là yêu cầu đệm khối. Đã giữ riêng cụm này và “không cùng lúc” của Start knob. Ví dụ B♭7♯9 tính đúng C lên C♯ và giữ D với A♭. Hiện tiêu đề theo mục tiêu thay cho tên bài G7 mặc định khi đọc ký hiệu. Không tự chọn nốt thay đổi nếu người học chỉ ghi alt.

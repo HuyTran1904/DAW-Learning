@@ -36,14 +36,17 @@ _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dư�
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _LIVE="ableton|ableton live|live 12"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Tonicization":[("chủ âm|âm chủ|chủ mới","tạm|tạm thời|thoáng qua|trong chốc lát")],
+    "Irregular Resolutions of Secondary Chords":[("át phụ|át thứ cấp|secondary dominant","lệch đích|chệch đích|rẽ hướng|giải lừa|không về|không tới|không đến")],
+    "Block Chord Accompaniments":[("đệm|đánh hợp âm","nốt|phím","cùng lúc|cùng một lúc|cùng thời điểm|cùng một thời điểm|cùng vang")],
     "Writing Secondary Dominants":[("hợp âm át phụ|át phụ|át thứ cấp|secondary dominant","viết|lập|xây|tìm|dựng|đi đến|dẫn vào|đặt")],
     "The Neapolitan Chord":[("napoli|neapolitan","thế đảo|đảo một|đảo 1|bass|nốt trầm")],
     "Descending Chromatic Bass Lines":[("bass|bè trầm|đường trầm","đi xuống|hạ dần|trượt xuống|giảm dần","nửa cung|bán cung|chromatic")],
     "Modulations Without Pivot Chords":[("không qua|không dùng|không có|không cần|bỏ qua|không sử dụng","hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord")],
     "Modulations with Diatonic Pivot Chords":[("hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord","chuyển giọng|đổi giọng|chuyển điệu|sang giọng")],
     "The Fully Diminished Seventh as Pivot Chord":[("bảy giảm|7 giảm|diminished seventh","đối xứng|đổi giọng|chuyển điệu|chuyển giọng|đồng âm")],
-    "Polychords":[("hai hợp âm|hai bộ ba|2 hợp âm|hai triad","cùng lúc|đồng thời|chồng lên|cùng vang")],
-    "Arpeggiated Accompaniments":[("đệm rải|rải hợp âm|arpeggio","đệm|bass giữ|nốt bass dài|bè trầm giữ|tay trái")],
+    "Polychords":[("hai hợp âm|hai bộ ba|2 hợp âm|hai triad","cùng lúc|cùng một lúc|cùng thời điểm|cùng một thời điểm|đồng thời|chồng lên|cùng vang")],
+    "Arpeggiated Accompaniments":[("đệm rải|rải hợp âm|arpeggio|rải từng nốt","đệm|bass giữ|nốt bass dài|bè trầm giữ|nền trầm|tay trái|tay phải")],
     "Standard Chord Progressions":[("vòng|jazz|vòng hợp âm","ba sáu hai năm|iii vi ii v|3 6 2 5|turnaround")],
     "How to Determine Chord-Scale Relationships":[("thang âm|gam|âm giai|scale","hợp âm|chord","chọn|khớp|phù hợp|tương ứng|ăn với")],
     "Incomplete Neighbor":[("nốt láng giềng|nốt thêu|nốt hàng xóm|âm thêu","không đủ|không trọn|thiếu bước|không đầy đủ")],
@@ -192,7 +195,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Double Neighbor":[("trên|cao hơn|lên","dưới|thấp hơn|xuống","quanh|thêu|về nốt|trở về|quay lại|âm chính|nốt chính|âm gốc")],
     "Appoggiatura":[("nhảy tới|nhảy vào|nhảy lên|nhảy xuống|đến bằng bước nhảy","giải|đi liền bậc|phách mạnh|vào phách|lùi một bậc")],
     "Escape Tone":[("một bước|liền bậc|một bậc|từng bước|từng bậc","ngược|ngược lại|đổi hướng|đảo hướng","nhảy|quãng nhảy|nhảy ra"),("vào liền bậc|liền bậc vào|đến liền bậc|bước vào|đi từng bậc","nhảy|thoát ra|ra bằng bước nhảy")],
-    "Anticipation":[("hòa âm chưa đổi|chưa chuyển hợp âm|trước khi đổi hợp âm|trước khi hòa âm đổi","nốt|giai điệu|âm mới","ô sau|hợp âm sau|hợp âm tới|hợp âm mới"),("sớm|đón|đến trước|đánh trước|hát trước|vào trước|chơi trước|xuất hiện trước","hợp âm sau|hợp âm kế|hợp âm tới|hợp âm tiếp|hợp âm mới|chuyển hợp âm|đổi hợp âm|hòa âm sắp tới|hòa âm tới|hòa thanh mới|hòa thanh sau|hợp âm sắp tới")],
+    "Anticipation":[("nốt|giai điệu|tiếng hát","đi trước|tới trước|đến sớm|vào sớm","đổi hợp âm|chuyển hợp âm|đổi hòa âm"),("hòa âm chưa đổi|chưa chuyển hợp âm|trước khi đổi hợp âm|trước khi hòa âm đổi","nốt|giai điệu|âm mới","ô sau|hợp âm sau|hợp âm tới|hợp âm mới"),("sớm|đón|đến trước|đánh trước|hát trước|vào trước|chơi trước|xuất hiện trước","hợp âm sau|hợp âm kế|hợp âm tới|hợp âm tiếp|hợp âm mới|chuyển hợp âm|đổi hợp âm|hòa âm sắp tới|hòa âm tới|hòa thanh mới|hòa thanh sau|hợp âm sắp tới")],
     "Pedal Point":[(_BASS,"giữ|ngân|kéo dài|đứng yên|nằm im|giữ nguyên|ở nguyên|một cao độ|không đổi|lặp lại","hợp âm|hòa âm|hòa thanh|chord")],
     "Melodic Alteration":[(_THEME,_ALT,"cao độ|vài nốt|vài cao độ|một số nốt|hướng đi"),(_THEME,"đổi hướng|đảo chiều|đảo ngược|lật ngược|ngược hướng|đổi tiết tấu|giữ tiết tấu|đổi nhịp|đảo nét")],
     "Fragment":[(_THEME,"trích|lấy đuôi|lấy đầu|lấy phần|tách đuôi|lấy đoạn|phần đầu|phần đuôi|nửa đầu|nửa sau|riêng đuôi|đoạn cuối|mấy nốt cuối|mấy nốt đầu|vài nốt cuối|vài nốt đầu|mẩu|mảnh|một phần|cắt nhỏ|hai nốt đầu|cắt ra")],

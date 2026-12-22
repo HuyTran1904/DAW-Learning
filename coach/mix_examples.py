@@ -5,6 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.signal import butter, fftconvolve, sosfilt
 
+from . import harmony_listening
 from .midi_listening import CUES, synthesize
 
 RATE = 24000
@@ -20,6 +21,8 @@ class Comparison:
 
 
 LESSONS = {
+    **{sid: Comparison("A · " + study.a.name, "B · " + study.b.name, study.prompt)
+       for sid, study in harmony_listening.STUDIES.items()},
     **{"live-midi-" + tool: Comparison("A · " + first, "B · " + second, prompt)
        for tool, (first, second, prompt) in CUES.items()},
     "aud-chirp": Comparison("A · Tuyến tính", "B · Logarit",
@@ -168,6 +171,9 @@ def _aural_pair(sid: str, rng: np.random.Generator) -> tuple[Audio, Audio]:
 
 
 def _pair(sid: str) -> tuple[Audio, Audio]:
+    if study := harmony_listening.STUDIES.get(sid):
+        return (harmony_listening.synthesize(study.a, RATE, SECONDS),
+                harmony_listening.synthesize(study.b, RATE, SECONDS))
     if sid.startswith("live-midi-"):
         tool = sid.removeprefix("live-midi-")
         return synthesize(tool, False, RATE), synthesize(tool, True, RATE)

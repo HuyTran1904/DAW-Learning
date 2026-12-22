@@ -237,3 +237,9 @@ acousticMini dùng MiniLM đa ngôn ngữ trên CPU, 59 bài đủ quyền. Tron
 studyFinishEval đạt 150/150 dev. Trên held, Hit@1 127/150 (84,67%), Hit@3 138/150 (92%), MRR@5 0,8811. 126 nguồn chính khớp, 19 khác, 5 thiếu và 0 định danh lạ. Hai điều kiện Hit@1 và MRR còn FAIL. Chưa kiểm định độc lập nội dung. Hội thoại 50/50, ngoài phạm vi và làm rõ 60/60. Fresh nội bộ 57/60, 59/60 và MRR 0,9667. Validation, test, holdout và blind cũ trả mã 0. studyFinishMini chạy CPU trên 59 bài đủ quyền. Trong 20 câu held riêng của MiniLM, FTS 18 đúng đầu, dense 8, hybrid 19, rerank 17 và serving 19.
 
 Đo riêng khả năng điều hướng bằng chuỗi đã hiển thị, không cộng vào các chỉ số trên. Trước khi sửa, việc dán nguyên mục tiêu vào kb.search chỉ trả bài tương ứng ở vị trí đầu cho 147/371 chuỗi. studyVerifiedRoute gửi qua HTTP trên 8808. Trong 371 mục tiêu, 337 nhận đúng bài trực tiếp, 32 cần chọn câu hỏi chứa sản phẩm rồi đều nhận đúng nguồn. Hai mục tiêu về tách bản thu theo dự án và 19-tone chưa đủ để chọn bài tự động. Tất cả 25 tiêu đề chương có đánh số ở đầu đều đến đúng bài. Cả 371 câu hỏi gốc có thể dùng qua trình tìm bài. Các phép này là kiểm tra điều hướng nội bộ, không đánh giá năng lực trả lời câu mới.
+
+### 2026-12-22 · 011f0dc8093f
+
+harFinalEval giữ nguyên bộ 300 câu, dev 150/150. Held 126/150 đầu, 138/150 trong ba, MRR@5 0,8778. Nguồn trả lời đầu 125 đúng, 20 khác, 5 thiếu. So với c032b3c36e6b giảm một câu đúng đầu, không đổi số câu trong ba. P3 FAIL. Chưa xác định nguyên nhân cụ thể từ số tổng hợp. Không truy cập từng câu, nhãn hoặc lời đáp held để tinh chỉnh.
+
+Các lượt hội thoại, phạm vi, fresh, validation, test, holdout và blind có mã thoát 0. harFinalNav mở trực tiếp, dán nguyên câu hỏi, lấy nguồn, liên kết giải thích và kiểm tra đúng 401/401. harFinalHttp gọi API với 401 thẻ, không lỗi. Trung vị 42,6 ms, p95 98,9 ms khi các bộ khác đang chạy. Kiểm tra điều hướng sử dụng chính mục lục công khai, không tính vào đánh giá câu lạ.

@@ -82,6 +82,7 @@ class CoachClip(Model):
     wav: str
     grid: RhythmGrid | None = None
     score: VoiceScore | None = None
+    harmony: list[str] | None = None
 
 
 class Advice(Model):
