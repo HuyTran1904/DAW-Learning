@@ -169,7 +169,7 @@ def phrases(text: str) -> set[str]:
 
 
 _HOSTS = {
-    "FL Studio": {"fl", "fl studio", "fruity loops", "newtime", "fpc"},
+    "FL Studio": {"fl", "fl studio", "fruity loops", "newtime", "fpc", "newtone", "pitcher"},
     "Ableton Live": {"ableton", "ableton live", "live 12"},
     "Audacity": {"audacity"},
     "Web Audio": {"web audio", "web audio api", "webaudio", "javascript", "audiocontext"},
@@ -621,10 +621,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     controls = [r for r in mix_matches if "/plugins/" in r["url"]]
     # A timing task can share all of its search words with the generic
     # quantizer, step editor or pad lesson. Keep the specific operation.
-    rhythm = [r for r in current if r["section"] in relations and r["skill"] == "Rhythm"
-              and r["id"].startswith("fl-") and r.get("require_concept")]
-    if controls or rhythm:
-        current = controls + rhythm
+    specific = [r for r in current if r["section"] in relations and r["skill"] in {"Rhythm", "Vocal"}
+                and r["id"].startswith("fl-") and r.get("require_concept")]
+    if controls or specific:
+        current = controls + specific
     dictionary=vocabulary(tuple(sorted({fold(t) for row in current for t in row.get("concepts",[])})))
     keys={dictionary[t] for t in concepts if t in dictionary}
     keys.update(vocabulary(tuple(sorted(matches_by_section.keys()|relations.keys()))).values())

@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import quote
 
 from api.coaching import Question, coach
 from api.study_catalog import study_cards
@@ -10,9 +11,10 @@ from coach import knowledge as kb
 
 def measure(root: Path) -> dict[str, int | str]:
     version = kb.build(root)
-    cards = study_cards(root)
+    cards = study_cards(root, include_daw=True)
     direct = first = in_five = primary = 0
-    explained = checked = 0
+    explained = checked = located = unmeasured = 0
+    fl_cards = fl_prompts = fl_objectives = 0
     for card in cards:
         source = kb.recall(card.topic, root)[1]
         if len(source) != 1 or source[0]["section"] != card.section:
@@ -20,6 +22,24 @@ def measure(root: Path) -> dict[str, int | str]:
         expected = source[0]["id"] + ":" + card.section
         selected = coach(Question(question="ôn kiến thức", previous=card.topic), root=root)
         direct += bool(selected.sources and selected.sources[0].id == expected and selected.practice)
+        target_url = source[0]["url"] + "#:~:text=" + quote(source[0]["locator"], safe="")
+        located += bool(selected.sources and selected.sources[0].url == target_url)
+        # Some rhythm and counterpoint lessons include an original audition
+        # on open. Only a labelled demo may have audio without an upload.
+        demo = bool(selected.demo_seconds and selected.demo_seconds > 0)
+        unmeasured += (selected.scope == "knowledge" and not selected.observations
+                       and not selected.listen_window and (not selected.clips or demo))
+        # These are known public strings, not an independent retrieval score.
+        if card.daw == "FL Studio":
+            fl_cards += 1
+            for field, text in (("prompt", card.prompt), ("objective", card.objective)):
+                response = coach(Question(question=text, daw="FL Studio"), root=root)
+                hit = bool(response.sources and response.sources[0].id == expected
+                           and response.sources[0].url == target_url and response.index_version == version)
+                if field == "prompt":
+                    fl_prompts += hit
+                else:
+                    fl_objectives += hit
         links = {(c.kind, c.text) for c in selected.claims if c.evidence == [expected]}
         explained += ("explanation", selected.explanation) in links
         checked += ("verification", selected.verify) in links
@@ -33,11 +53,22 @@ def measure(root: Path) -> dict[str, int | str]:
             raise ValueError("index changed during navigation check")
     return dict(version=version, cards=len(cards), selected=direct, prompt_first=first,
                 prompt_top5=in_five, prompt_primary=primary,
-                selected_explanations=explained, selected_checks=checked)
+                selected_explanations=explained, selected_checks=checked,
+                selected_locators=located, selected_without_measurement=unmeasured,
+                fl_cards=fl_cards, fl_prompts=fl_prompts, fl_objectives=fl_objectives)
+
+
+def complete(result: dict[str, int | str]) -> bool:
+    """Require working navigation and evidence. Open-ended prompt ranks stay diagnostic."""
+    return bool(result["cards"] and result["fl_cards"]
+                and all(result[key] == result["cards"] for key in (
+                    "selected", "selected_explanations", "selected_checks",
+                    "selected_locators", "selected_without_measurement"))
+                and result["fl_prompts"] == result["fl_objectives"] == result["fl_cards"])
 
 
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
         result = measure(Path(tmp))
     print(json.dumps(result))
-    raise SystemExit(0 if result["cards"] and result["selected"] == result["cards"] else 1)
+    raise SystemExit(0 if complete(result) else 1)

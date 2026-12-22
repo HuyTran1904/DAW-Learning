@@ -817,3 +817,55 @@ main .studioTitle + p {
   font-size: 13px;
   color: #8cd8ef;
 }
+
+.pitchLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 2px 0 8px;
+  color: #77dbe5;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.pitchLegend span {
+  min-width: 150px;
+}
+.pitchLegend span + span {
+  color: #c5abff;
+}
+.pitchLegend small {
+  margin-left: auto;
+  color: #c0d3e9;
+  font-size: 13px;
+}
+.pitchTrack {
+  position: relative;
+  display: flex;
+}
+.mixCoach .pitchTrack button {
+  flex: 1;
+  padding: 0 8px 68px;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 0 #708daa;
+  background: linear-gradient(transparent 96%, #839dbe26 96%) 0 0 / 100% 17px, #142236;
+  color: #cfdef2;
+  font-size: 13px;
+  line-height: 24px;
+}
+.mixCoach .pitchTrack button[aria-current] {
+  background-color: #223953;
+}
+.mixCoach .pitchTrack button:is(:hover, :focus-visible) {
+  outline: 2px solid #a4ceef;
+  outline-offset: -2px;
+}
+.coachPlayer .pitchTrack svg {
+  position: absolute;
+  bottom: 0;
+  height: 68px;
+  pointer-events: none;
+}

@@ -21530,5 +21530,655 @@
       "exception": "Đây là xử lý mốc trên audio. Không thể tách riêng tiếng vỗ tay nếu nhiều âm phát cùng lúc trong một tệp."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-note",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Fine tune pitch",
+    "title": "NewTone single pitch",
+    "publisher": "Image-Line",
+    "topics": "fine tune pitch newtone chỉnh một nốt vi chỉnh cao độ nâng vài cent chỉnh riêng một nốt hát",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone single pitch · Fine tune",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Mở một câu hát đơn trong NewTone. Giữ Alt và kéo nhẹ phần giữa khối nốt theo chiều dọc, giữ nguyên các nốt bên cạnh.",
+    "revision": "986c4f8c777b8bdec88239a35059bb532d01c412673acc50ac2931ac9601b251",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "fine tune pitch",
+      "newtone chỉnh một nốt",
+      "vi chỉnh cao độ",
+      "nâng vài cent",
+      "chỉnh riêng một nốt hát"
+    ],
+    "prerequisites": [
+      "Nghe quãng"
+    ],
+    "related_skills": [
+      "Cao độ tương đối"
+    ],
+    "objective": "Vi chỉnh một chỗ hát thấp so với nốt đệm",
+    "beginner": "Thử ngân cùng đàn. Nếu hai tiếng gần như trùng nhau mà còn phập phồng, hãy thử dịch một chút rồi nghe lại.",
+    "technical": "Giữ Alt lúc kéo cho phép điều chỉnh liên tục thay vì bám nửa cung. Một trăm cent tương ứng một nửa cung trong hệ chia đều.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn nâng một nốt hát lên chút xíu trong NewTone mà không nhảy cả nửa cung?",
+      "condition": "Dùng câu có ba nốt và một tiếng đàn giữ cao độ làm mốc cho nốt giữa. So bản gốc với bản chỉ nhích nốt giữa.",
+      "check": "Nghe phần ổn định của nguyên âm giữa trên nền đàn. Kiểm tra hai nốt ngoài và đoạn lấy hơi có còn như trước.",
+      "pitfall": "Ép nốt về nửa cung gần nhất mà chưa nghe hợp âm đi kèm.",
+      "exception": "Hiện tượng phập phồng cũng có thể do rung giọng. Cần biết nốt đích trước khi kết luận có hát lệch."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-join",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Transition - Global pitch transition",
+    "title": "NewTone glide",
+    "publisher": "Image-Line",
+    "topics": "newtone transition nối hai nốt hát chuyển nốt bị gắt luyến giữa hai nốt tốc độ chuyển nốt",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone glide · Transition",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong NewTone, chọn câu có hai nốt nối nhau để nghe. So hai mức Transition trên bản sao, giữ nguyên Center và Variation.",
+    "revision": "465c78164c89acc78b9fe0281af51198ed16597d073211355d20fb54e2d8c1e5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "newtone transition",
+      "nối hai nốt hát",
+      "chuyển nốt bị gắt",
+      "luyến giữa hai nốt",
+      "tốc độ chuyển nốt"
+    ],
+    "prerequisites": [
+      "Cao độ nốt"
+    ],
+    "related_skills": [
+      "Luyến giọng"
+    ],
+    "objective": "So độ mềm của đường chuyển giữa hai nốt",
+    "beginner": "Ngân hai cao độ liền nhau. Chú ý lúc giọng di chuyển, rồi nghe riêng phần đứng yên của mỗi nốt.",
+    "technical": "Transition điều khiển tốc độ chuyển cao độ giữa các nốt trên toàn đoạn. Đường luyến nhanh có thể tạo cảm giác nhảy bậc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chỉnh giọng xong chỗ luyến giữa hai nốt bị gắt thì thử gì trong NewTone?",
+      "condition": "Dùng một câu luyến lên rồi giữ nốt thứ hai. Phát cả câu, sau đó lặp riêng chỗ đổi nốt ở hai thiết lập.",
+      "check": "Nghe xem đoạn lướt kéo dài bao lâu và có làm mờ lúc chạm nốt đích không. Kiểm tra thêm các chỗ nối khác trong đoạn.",
+      "pitfall": "Xoay Variation để xử lý riêng chỗ nối rồi làm mất độ rung ở nốt ngân.",
+      "exception": "Một cú nhảy rõ có thể là chủ ý. Chọn theo cách nhả chữ và giai điệu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-vowel",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Formant - Enter",
+    "title": "NewTone vowel colour",
+    "publisher": "Image-Line",
+    "topics": "formant trong newtone đổi màu nguyên âm đổi màu giọng formant newtone cộng hưởng nguyên âm",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone vowel colour · Formant",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Bật Advanced Edit trong NewTone, nhấp đúp nốt ngân rồi kéo nhẹ điều khiển Formant theo chiều dọc. Giữ nguyên cao độ nốt.",
+    "revision": "adcc10e51f7ded3356f1b9fce83378971133fea79bfedaa842c2bf9bdaa263af",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "formant trong newtone",
+      "đổi màu nguyên âm",
+      "đổi màu giọng",
+      "formant newtone",
+      "cộng hưởng nguyên âm"
+    ],
+    "prerequisites": [
+      "Âm sắc"
+    ],
+    "related_skills": [
+      "Cộng hưởng"
+    ],
+    "objective": "Nghe riêng ảnh hưởng của cộng hưởng đến màu giọng",
+    "beginner": "Thử ngân cùng một nốt với hai nguyên âm khác nhau. Nốt có thể giữ nguyên dù màu tiếng đổi.",
+    "technical": "Formant là các vùng cộng hưởng của đường thanh âm. Dịch chúng làm thay đổi phân bố năng lượng giữa các họa âm mà không cần đổi tần số cơ bản.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao đổi màu nguyên âm mà vẫn giữ nốt hát trong NewTone?",
+      "condition": "Chọn đoạn nguyên âm dài. So mức ban đầu với một lần dịch nhỏ, sau đó phát nguyên câu cùng nhạc đệm.",
+      "check": "Hát theo nốt và so độ rõ của nguyên âm ở hai lượt. Kiểm tra đường cao độ vẫn nằm ở nốt ban đầu.",
+      "pitfall": "Kéo cả khối nốt thay vì tay nắm Formant rồi quy mọi thay đổi cho màu giọng.",
+      "exception": "Đổi quá xa có thể làm chữ khó hiểu. Không suy đoán đặc điểm người hát từ thanh âm đã xử lý."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-slice",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Cut mode - Select",
+    "title": "NewTone note split",
+    "publisher": "Image-Line",
+    "topics": "cut mode newtone tách nốt hát hai nốt thành một nốt tách một khối nốt newtone cắt nốt",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone note split · Cut mode",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong NewTone, bật Cut mode và nhấp tại chỗ đổi nốt đã nghe. Thoát chế độ cắt rồi thử dịch riêng khối sau trên bản sao.",
+    "revision": "826fcc0942d2fcabe3c98a13de9e37b7f074281508639b9711619833fd7e14a8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "cut mode newtone",
+      "tách nốt hát",
+      "hai nốt thành một nốt",
+      "tách một khối nốt",
+      "newtone cắt nốt"
+    ],
+    "prerequisites": [
+      "Nghe giai điệu"
+    ],
+    "related_skills": [
+      "Phân đoạn giọng"
+    ],
+    "objective": "Tách hai cao độ bị nhận chung để chỉnh riêng phần sau",
+    "beginner": "Nghe xem câu thật sự đổi sang nốt mới ở đâu. Dùng chỗ đó làm đường chia.",
+    "technical": "Cut mode cho phép chia một khối thành hai phần có thể chỉnh độc lập. Đường chia tự nó không xác định nốt nào hát đúng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "NewTone nhận hai nốt hát thành một khối thì tách ở đâu?",
+      "condition": "Chọn một nguyên âm đi qua hai nốt rõ rệt nhưng chỉ hiện một khối. Tách tại điểm chuyển, rồi nhích riêng phần sau để nghe thử.",
+      "check": "Nghe nửa đầu trước và sau thao tác. Xác nhận nửa đầu giữ nguyên và chỗ nối không xuất hiện tiếng gãy.",
+      "pitfall": "Chia mọi gợn rung thành nốt mới khiến đường luyến bị vụn.",
+      "exception": "Một luyến liên tục có thể không có ranh giới rõ. Khi đó hãy so cả phương án giữ nguyên."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-edge",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Move note start/end independently",
+    "title": "NewTone note timing",
+    "publisher": "Image-Line",
+    "topics": "mép nốt newtone dời đầu chữ chỉnh đuôi chữ ranh giới hai chữ rút ngắn chữ hát",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone note timing · Note edges",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong NewTone, tìm mép phải chữ cần rút. Thử giữ Ctrl rồi kéo ngang cạnh đó một chút, quan sát đầu chữ kế tiếp.",
+    "revision": "01f7e91ae4c6654c066a7210932fe00b05f758ec97d200dbec56020a02ef341b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "mép nốt newtone",
+      "dời đầu chữ",
+      "chỉnh đuôi chữ",
+      "ranh giới hai chữ",
+      "rút ngắn chữ hát"
+    ],
+    "prerequisites": [
+      "Nhịp lời hát"
+    ],
+    "related_skills": [
+      "Căn lời"
+    ],
+    "objective": "Chỉnh thời điểm nhả chữ mà giữ mốc vào của chữ sau",
+    "beginner": "Hai khối chạm nhau có thể dùng chung mép. Kéo mép chung sẽ đổi cả hai bên.",
+    "technical": "Giữ Ctrl khi kéo ngang cạnh cho phép tách mép khỏi nốt kề nếu dữ liệu cho phép. Dịch theo chiều ngang thay đổi thời gian.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Kéo đuôi một chữ trong NewTone mà chữ kế bên cũng chạy theo thì làm sao?",
+      "condition": "Dùng hai chữ liền trước một cú snare. So kéo mép bình thường với thao tác có Ctrl trên hai bản sao.",
+      "check": "Gõ theo snare và nghe phụ âm đầu của chữ sau. Kiểm tra vị trí cạnh trái của chữ đó và khoảng nghỉ mới tạo ra.",
+      "pitfall": "Kéo thân nốt thay vì cạnh nên dời cả chữ.",
+      "exception": "Không phải đường biên nào cũng tách được. Nếu nghe hụt hơi hay mất phụ âm, hoàn tác và thử rút ít hơn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-score",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "locator": "Send to piano roll - Sends",
+    "title": "NewTone vocal transcription",
+    "publisher": "Image-Line",
+    "topics": "newtone sang midi giọng hát thành midi hát thành nốt ngân nga ra piano roll send score newtone",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:19.956519+00:00",
+    "checksum": "86a99119081dbe9d55fa7f1a05c72a312868b613baa45b1279285d2c27775274",
+    "section": "NewTone vocal transcription · Send to piano roll",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Chọn kênh nhạc cụ và Pattern trống trước. Trong NewTone, dùng Send to piano roll rồi mở Piano roll của kênh đích.",
+    "revision": "0dc7e1c8573da706cde8cccf8fda8f6437f3639d79b5909a6e55a86d62af3453",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "concepts": [
+      "newtone sang midi",
+      "giọng hát thành midi",
+      "hát thành nốt",
+      "ngân nga ra piano roll",
+      "send score newtone"
+    ],
+    "prerequisites": [
+      "Piano roll cơ bản"
+    ],
+    "related_skills": [
+      "Chép giai điệu"
+    ],
+    "objective": "Chép câu hát đơn sang Piano roll và kiểm tra nốt thừa",
+    "beginner": "Cho một tiếng đàn phát lại những nốt phần mềm nghe thấy. Dùng chính câu hát để phát hiện nốt bị thiếu hoặc thừa.",
+    "technical": "NewTone chuyển kết quả nhận dạng cao độ và thời điểm thành nốt MIDI ở kênh và Pattern đang chọn. Dữ liệu nốt không mang lời hay màu giọng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn biến câu ngân thành nốt MIDI để đàn đánh theo giọng thì làm sao?",
+      "condition": "Ngân ba nốt tách bạch rồi ngân lại có luyến. Chuyển hai lượt vào hai Pattern riêng, phát với cùng một tiếng đàn ngắn.",
+      "check": "So số nốt và thứ tự cao thấp với từng câu gốc. Nghe lại chỗ luyến trước khi bỏ nốt ngắn nghi là thừa.",
+      "pitfall": "Gửi sang kênh hoặc Pattern đang chứa phần nhạc cần giữ.",
+      "exception": "Giọng bè chồng hoặc nhạc nền có thể làm sai nhận dạng. Dùng giọng đơn và kiểm tra từng câu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-floor",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "locator": "Minimum Frequency",
+    "title": "Pitcher tracking floor",
+    "publisher": "Image-Line",
+    "topics": "minimum frequency pitcher pitcher min ngưỡng thấp nhất pitcher bắt nhầm tiếng trầm giới hạn dò cao độ",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:22.702981+00:00",
+    "checksum": "85712dfec6c8febab8ff22a491012e572533a9f935c3e461880c6f2323f4077c",
+    "section": "Pitcher tracking floor · Minimum Frequency",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong Pitcher, quan sát Input Pitch và tăng Min từng ít một trên bản sao có cả câu trầm lẫn một khoảng nghỉ.",
+    "revision": "3229975dfcb3a1bd740e4ce427abb05a7fa9849f4bfaadf369f50c120a15e338",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "concepts": [
+      "minimum frequency pitcher",
+      "pitcher min",
+      "ngưỡng thấp nhất pitcher",
+      "bắt nhầm tiếng trầm",
+      "giới hạn dò cao độ"
+    ],
+    "prerequisites": [
+      "Giọng đơn"
+    ],
+    "related_skills": [
+      "Nhận dạng cao độ"
+    ],
+    "objective": "Chọn giới hạn dưới khi dò nốt mà vẫn nhận được chữ thấp nhất",
+    "beginner": "Tìm nốt thấp nhất cần giữ trước. Nếu đặt ngưỡng quá cao, phần mềm có thể bỏ qua cả tiếng hát thật.",
+    "technical": "Min đặt tần số thấp nhất bộ dò xét đến. Đây là giới hạn của khâu nhận dạng, không phải bộ lọc cắt trầm cho tín hiệu ra.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pitcher nhảy theo tiếng ù trầm giữa câu hát thì kiểm tra gì?",
+      "condition": "Lặp đoạn có một tiếng nền thấp ngay trước nốt hát thấp. Ghi lại hai mức Min và giữ nguyên các thiết lập khác.",
+      "check": "Xem chỉ báo có bớt bám tiếng nền trong khoảng nghỉ không. Nghe và kiểm tra nốt thật thấp nhất ở cả hai lượt.",
+      "pitfall": "Sao chép một giá trị cố định cho mọi giọng hoặc cố xóa tiếng ù bằng núm Min.",
+      "exception": "Nếu tiếng nền trùng vùng cao độ với giọng, riêng ngưỡng dưới không tách được chúng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-scale",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "locator": "Notes (C to B)",
+    "title": "Pitcher target notes",
+    "publisher": "Image-Line",
+    "topics": "pitcher key scale trong pitcher pitcher sai gam chọn gam cho pitcher nốt ngoài gam tắt nốt trong pitcher",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:22.702981+00:00",
+    "checksum": "85712dfec6c8febab8ff22a491012e572533a9f935c3e461880c6f2323f4077c",
+    "section": "Pitcher target notes · Notes",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong Pitcher, kiểm tra Key và Scale rồi xem dãy Notes. Bật lại đúng nốt đi qua nếu giai điệu cần nó.",
+    "revision": "062edaca9bdf979f96eb8cfbebb7a1c2434c845fbb3cf19ddae959c7f7461825",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "concepts": [
+      "pitcher key",
+      "scale trong pitcher",
+      "pitcher sai gam",
+      "chọn gam cho pitcher",
+      "nốt ngoài gam",
+      "tắt nốt trong pitcher"
+    ],
+    "prerequisites": [
+      "Gam trưởng và thứ"
+    ],
+    "related_skills": [
+      "Nốt đích"
+    ],
+    "objective": "Chọn tập nốt đích phù hợp với một câu hát",
+    "beginner": "Gam là điểm bắt đầu. Đôi khi giai điệu có một nốt đi qua nằm ngoài nhóm nốt đó.",
+    "technical": "Ở chế độ tự động, các nốt được bật là những đích được phép. Tắt một nốt khiến vùng đó được hướng tới một đích còn bật.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Pitcher cứ kéo một nốt hát sang nốt khác dù đã chọn gam thì sửa thế nào?",
+      "condition": "Dùng một câu có một nốt ngoài gam đã kiểm chứng trên đàn. Thử một lượt với gam gốc và một lượt cho phép thêm nốt đó.",
+      "check": "Nghe cùng hợp âm đệm và hát lại đường đi lên xuống của câu. Kiểm tra cả nốt liền kề có bị hút sang đích mới không.",
+      "pitfall": "Chọn gam chỉ theo hợp âm đầu và mặc định mọi nốt ngoài gam đều sai.",
+      "exception": "Nếu giọng đổi tông giữa bài thì một cấu hình duy nhất có thể không phù hợp toàn bộ câu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-pass",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "locator": "Bypass - Input pitches",
+    "title": "Pitcher note exception",
+    "publisher": "Image-Line",
+    "topics": "bypass một nốt bỏ sửa một nốt giữ nguyên nốt luyến bypass từng nốt vùng bypass pitcher",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:22.702981+00:00",
+    "checksum": "85712dfec6c8febab8ff22a491012e572533a9f935c3e461880c6f2323f4077c",
+    "section": "Pitcher note exception · Bypass",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Dùng Bypass của nốt cần giữ trong Pitcher thay vì tắt toàn bộ plugin. Để nguyên các nốt đích khác.",
+    "revision": "e3eacb60de00124b1b84f042205066aa59bd2f7206a313e8c72b9f94bd008166",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "concepts": [
+      "bypass một nốt",
+      "bỏ sửa một nốt",
+      "giữ nguyên nốt luyến",
+      "bypass từng nốt",
+      "vùng bypass pitcher"
+    ],
+    "prerequisites": [
+      "Pitcher tự động"
+    ],
+    "related_skills": [
+      "Ngoại lệ khi sửa cao độ"
+    ],
+    "objective": "Giữ nguyên cao độ đầu vào trong vùng của một nốt",
+    "beginner": "Cho một vùng đi qua tự nhiên khác với việc cấm phần mềm chọn nốt ở vùng đó.",
+    "technical": "Bypass theo nốt cho cao độ thuộc vùng nhận của nốt đó đi qua không hiệu chỉnh. Bỏ chọn trong Notes lại thay đổi tập đích.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn Pitcher bỏ qua nốt luyến mà vẫn sửa những nốt khác thì làm sao?",
+      "condition": "Lặp một chữ luyến nhẹ và một chữ ngân ở nốt khác. So khi bật và tắt Bypass riêng vùng đầu tiên.",
+      "check": "Nghe lại độ cong của chữ luyến. Kiểm tra chữ còn lại có tiếp tục được chỉnh không.",
+      "pitfall": "Dùng công tắc bỏ qua toàn hiệu ứng hoặc loại nốt đó khỏi gam.",
+      "exception": "Một đường luyến rộng có thể đi qua nhiều vùng. Cài đặt theo nốt còn có thể tác động các chữ khác cùng vùng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-harmony",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "locator": "Harmonize - Up to 4",
+    "title": "Pitcher harmony input",
+    "publisher": "Image-Line",
+    "topics": "pitcher harmonize hát bè bằng pitcher tạo bè bằng midi điều khiển pitcher midi out cho pitcher",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:22.702981+00:00",
+    "checksum": "85712dfec6c8febab8ff22a491012e572533a9f935c3e461880c6f2323f4077c",
+    "section": "Pitcher harmony input · Harmonize",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Bật MIDI trong Pitcher, chọn cùng số Port với kênh MIDI Out rồi bật Harmonize. Viết trước một nốt ở MIDI Out và thêm nốt thứ hai sau khi đã nghe đúng.",
+    "revision": "3ddb2172f8ca874264a5d30d3cdb6b59dc39193ca38052f278cfca8987dd5c8b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "concepts": [
+      "pitcher harmonize",
+      "hát bè bằng pitcher",
+      "tạo bè bằng midi",
+      "điều khiển pitcher",
+      "midi out cho pitcher"
+    ],
+    "prerequisites": [
+      "MIDI Out"
+    ],
+    "related_skills": [
+      "Hòa giọng"
+    ],
+    "objective": "Dùng hợp âm MIDI chỉ định cao độ cho các bè",
+    "beginner": "Giọng gốc cung cấp lời và nhịp. Các nốt bạn vẽ quyết định bè sẽ hát ở đâu.",
+    "technical": "Harmonize cho phép tối đa bốn nốt MIDI điều khiển các bè theo cao độ và quãng tám. Port nối MIDI Out với Pitcher.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao dùng nốt MIDI tạo bè cho một câu hát trong Pitcher?",
+      "condition": "Dùng một nguyên âm ổn định. Cho một nốt theo giai điệu, thêm bè trên thuộc hợp âm. So Replace và Mix ở mức nghe gần nhau.",
+      "check": "Tắt riêng nốt bè rồi nghe lại. Đổi nốt bè ở nửa sau và kiểm tra đúng lúc chuyển cao độ, trong khi nhịp chữ giữ nguyên.",
+      "pitfall": "Đặt hai Port khác nhau hoặc chỉ phát hợp âm trên một nhạc cụ khác.",
+      "exception": "Bè xử lý từ một lần hát có chung nhịp nhả chữ. Độ tự nhiên còn phụ thuộc quãng dịch và bản thu."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tune-ref",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "locator": "Pitch reference (REF)",
+    "title": "Pitcher reference channel",
+    "publisher": "Image-Line",
+    "topics": "pitcher ref pitch reference kênh tham chiếu pitcher pitcher độc lập hai kênh pitcher stereo",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T10:09:22.702981+00:00",
+    "checksum": "85712dfec6c8febab8ff22a491012e572533a9f935c3e461880c6f2323f4077c",
+    "section": "Pitcher reference channel · REF",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Vocal",
+    "genres": [],
+    "note": "Trong Pitcher, đổi REF lần lượt giữa L, R và Independent. Giữ nguyên gam, tốc độ và mức phát.",
+    "revision": "8182feaaccfbbcaf45b16df654db8b3d9cf9c2df3d2ef84ea655eadb8e03568d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "concepts": [
+      "pitcher ref",
+      "pitch reference",
+      "kênh tham chiếu pitcher",
+      "pitcher độc lập hai kênh",
+      "pitcher stereo"
+    ],
+    "prerequisites": [
+      "Stereo cơ bản"
+    ],
+    "related_skills": [
+      "Nguồn dò nốt"
+    ],
+    "objective": "Chọn kênh tham chiếu cao độ cho tín hiệu stereo",
+    "beginner": "Nếu bên trái có giọng rõ hơn còn bên phải lẫn tiếng khác, hãy nghe tách từng bên trước khi chọn.",
+    "technical": "REF chọn kênh đầu vào làm cơ sở chỉnh cao độ. Independent cho hai kênh được chỉnh riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Bản thu stereo có hai bên khác nhau thì Pitcher lấy nốt theo bên nào?",
+      "condition": "Thử trên bản sao có hai kênh khác nhau. Nghe riêng từng bên trước rồi phát cả hai ở mỗi thiết lập.",
+      "check": "Chọn một nguyên âm có cao độ ổn định. Nghe độ khớp giữa hai bên, kiểm tra thêm khi gộp mono.",
+      "pitfall": "Thay đổi pan ở đầu ra rồi cho rằng đã đổi nguồn tham chiếu của bộ dò.",
+      "exception": "Nếu hai bên giống hệt nhau, khác biệt có thể rất nhỏ. Không dùng lựa chọn kênh để suy ra độ chính xác của cả bản thu."
+    },
+    "evidence": "technical"
   }
 ]

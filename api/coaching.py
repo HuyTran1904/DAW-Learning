@@ -123,6 +123,23 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     return result
 
 
+def _personal_pitch_check(question: str) -> bool:
+    """Require a target for judging a take, but allow instructions for transcription."""
+    # Preserve the distinction between "phổ" (spectrum) and "phô" (out of tune).
+    text = fold(re.sub(r"\bphổ\b", "spectrum", question, flags=re.I))
+    singer = r"(?:toi|em|minh)"
+    if not re.search(rf"\b(?:{singer} hat|vua hat|(?:giong(?: hat)?|vocal|tieng hat|cau hat|ban thu) (?:cua )?{singer})\b", text):
+        return False
+    transcription = re.search(r"\b(?:thanh|sang|ra) (?:not )?(?:midi|piano roll)\b", text)
+    verdict = re.search(
+        r"\b(?:pho|chenh|(?:lech|sai|dung) (?:not|tong|tone|gam|cao do)|cao do (?:dung|sai|lech))\b",
+        text,
+    )
+    if transcription and not verdict:
+        return False
+    return bool(verdict or re.search(r"\b(?:midi|cao do)\b", text))
+
+
 def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, root: Path,
            client: LocalOllama|None=None, turn: str="", followup_hosts: set[str]|None=None) -> Advice:
     text=fold(q.question)
@@ -135,7 +152,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
     elif (re.search(r"\b(game|gia ban|mua ban|choi dien tu)\b",text) or re.search(r"\bbán đàn\b",q.question.lower())) and not re.search(r"\b(nhac nen|sound design|am thanh|phoi khi)\b",text):
         return clarify("Đây không phải yêu cầu luyện âm thanh.","Hãy nêu bài tập âm nhạc hoặc thao tác DAW muốn thử.")
-    elif re.search(r"\b(giong toi|toi hat|em hat|giong em|vua hat)\b",text) and re.search(r"\b(midi|cao do|lech not)\b",text):
+    elif _personal_pitch_check(q.question):
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
         if (intent.skill in {"missed-recording", "record-source"}

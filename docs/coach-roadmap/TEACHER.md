@@ -251,3 +251,11 @@ Chọn **Thử nghe giấu đáp án**, nghe A, B và X trước khi chọn. N�
 Tại Studio, hỏi “Chỉ muốn một cú snare trễ hơn một chút” rồi chọn **Nghe ví dụ A/B**. Phát A, gõ tay theo bốn mốc trầm. Đổi sang B và chọn phách 2 để tua tới 0,75 giây. Tiếng cao trong ví dụ B vào sau mốc này 75 ms. Kiểm tra phách 4 để nghe một cú không dịch. Bỏ chọn **Hiện sơ đồ nhịp** rồi chuyển sang nghe giấu đáp án.
 
 Thanh ngang biểu diễn thời điểm và thời lượng sự kiện đã dùng để tạo mẫu. Hàng cao hơn biểu diễn tần số cao hơn trong các ví dụ có nốt nhạc. Độ trễ trên sơ đồ tính theo thời gian bản gốc. Phát chậm làm khoảng chờ thực tế dài hơn. Sơ đồ không chấm nhịp của bản thu người học. Một lượt đoán đúng chưa đủ để kết luận đã nghe ra khác biệt.
+
+## Nghe nốt lệch và bè phụ trong FL Studio
+
+Trong Studio, chọn **FL Studio** và hỏi “NewTone nâng vài cent cho riêng một chữ thế nào?”. Chọn **Nghe ví dụ A/B**, chọn mốc **1 s** rồi phát A. Nghe tiếng dao động khi giai điệu khoảng 216,2 Hz đi cùng mốc 220 Hz. Đổi sang B và thử lại. Nét liền biểu diễn giai điệu, nét đứt biểu diễn tiếng mốc hoặc bè phụ. Khoảng đứt của nét liền biểu diễn khoảng nghỉ. Hai mẫu dùng chung trục cao độ.
+
+Với “Cách tạo bè bằng MIDI trong Pitcher”, tập ngân theo bè dưới rồi đổi từ A sang B để nghe bè trên đi cùng. Tắt **Hiện đường cao độ** để nghe trước khi nhìn. Chế độ giấu đáp án cũng bỏ dạng sóng và tên mẫu gợi ý. Không kết luận khả năng hát qua một lượt nhận biết.
+
+Tám ví dụ âm thanh là tín hiệu tổng hợp, không phải giọng thu của người học. Chúng cho nghe tác động của một biến, không dự đoán kết quả của plugin trên lời hát. Muốn đối chiếu nốt đã hát, dùng giọng đơn và MIDI đích cùng mốc. Thao tác chuyển giọng thành MIDI chỉ giúp kiểm tra bản chép, không tự tạo ra một chuẩn độc lập.

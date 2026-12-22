@@ -558,3 +558,9 @@ Chỉ mục 46b3b20ada93 có 451 bản ghi được xác thực, 449 bài trên 
 ## 2026-12-22 · Nhịp và độ nhún trong FL Studio
 
 pocketIL16 xác minh đủ 16 vị trí trên [Channel Rack](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm), [Channel Settings](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm), [Quantizer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm), [FPC](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm), [NewTime](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm). Chỉ lưu siêu dữ liệu, liên kết và nội dung dạy học tự biên soạn. Chỉ mục daa4144815f0 gồm 465 bài, 465 vị trí trên 376 URL, 17 nhà xuất bản chính, 59 bài được nhúng, 177 bài Image-Line. Nhóm nhịp đủ 60/60 bài theo số lượng. 457/500 tính theo hạn mức từng nhóm, tám bài bổ trợ.
+
+## 2026-12-22 · Giọng hát trong FL Studio
+
+singIL11 đối chiếu 11 vị trí ở [NewTone](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm) và [Pitcher](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm). Sáu bài về chỉnh sửa sau khi thu và năm bài về xử lý cao độ trong Pitcher. Phần bài tập và âm thanh do dự án tự tạo, trang gốc chỉ dùng để tra cứu. Không cấp thêm quyền nhúng hay huấn luyện.
+
+Chỉ mục ce1f2b3eecda có 478 bản ghi, 476 bài tại 476 vị trí trên 376 URL, 17 nhà xuất bản chính. 188 bài thuộc Image-Line và 59 bài trong toàn kho có quyền nhúng. Đủ 35/35 bài sản xuất giọng hát. Kho có 468/500 bài theo phân bổ và tám bài bổ trợ. Còn 17 bài sáng tác, 15 bài sản xuất theo thể loại.

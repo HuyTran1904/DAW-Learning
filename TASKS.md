@@ -821,3 +821,10 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 
 - ac6740f đã lưu phần nội dung. Thêm 16 cặp tổng hợp dài ba giây, 80 BPM. coach/fl_rhythm_listening.py, mix_examples.py và api/mix_lesson.py dùng cùng danh sách sự kiện. api/mix_coach.py và frontend/src/models.ts định nghĩa dữ liệu. Hiển thị trong CoachPlayer, RhythmTimeline và mix.css, ẩn toàn bộ khi nghe mù.
 - tests/test_fl_rhythm_listening35.py đo tín hiệu. frontend/e2e/fl-rhythm35.spec.ts kiểm tra phát, tua, độ lệch 75 ms và chuyển bài. pocketFull465part2 có một lỗi kiểu dữ liệu, đã sửa và chạy lại toàn nhóm 455/455. Tổng 1.972 kiểm thử Python qua sau sửa. 30 unit, lint và build qua. Xem QA-REPORT.md cho các phép kiểm tra API, Edge và Ollama. Chưa nghiệm thu giảng dạy thực tế.
+
+### 2026-12-22 · Giọng hát và cao độ
+
+- 675513b đã lưu phần nghe nhịp. singIL11 xác minh 11/11 vị trí NewTone và Pitcher. Bổ sung bài trong coach_notes.json, references.tsv và study_groups.json. 35/35 bài vocal, tổng 468/500 theo phân bổ, còn 32 bài. Chỉ mục ce1f2b3eecda.
+- Sửa định tuyến trong coach/knowledge.py, music_terms.py, task_concepts.py và api/coaching.py. tests/test_fl_vocal35.py kiểm tra xác định chương, không tự chấm giọng thiếu MIDI, phân biệt “phổ” với “phô”, thu hồi và ưu tiên DAW nêu rõ. singLang476 161/161 trước ca phân biệt dấu, bộ đầy đủ có ca này đã qua.
+- Thêm 8 cặp mẫu ở coach/fl_vocal_listening.py, mix_examples.py và kiểm tra phổ độc lập trong tests/test_fl_vocal_listening35.py. api/mix_lesson.py, mix_coach.py, frontend/src/models.ts, PitchTimeline.tsx, CoachPlayer.tsx và mix.css hiển thị cao độ từ cùng bản nhạc tổng hợp. frontend/e2e/fl-vocal35.spec.ts kiểm tra trục chung, khoảng nghỉ, phát và nghe giấu đáp án. Thử hỏi “NewTone nâng vài cent cho riêng một chữ thế nào?”, chọn giây 1 và so 216,2 Hz với 220 Hz. Minh họa không phân tích bản thu của người học.
+- Tăng kiểm tra trong tools/study_navigation35.py và tests/test_study_navigation35.py. Xem BUGS.md cho các lỗi ban đầu và QA-REPORT.md cho kết quả thực tế. Chưa đạt P3 và chưa có thẩm định P9.

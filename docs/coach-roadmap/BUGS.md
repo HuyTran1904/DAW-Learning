@@ -159,3 +159,9 @@ Hai câu hỏi về xuất từng kênh hoặc toàn bài từng bị gửi sang
 ## 2026-12-22 · Sơ đồ nhịp FL Studio
 
 pocketRed phát hiện 14 ca không đạt trong 17 kiểm thử truy xuất. Phân biệt Quantizer Sensitivity và chế độ giữ đuôi với Start time, tách thao tác sửa chuỗi lặp khỏi Pattern cơ bản. pocketFull465part2 phát hiện kiểu TypeScript khác bản sinh từ FastAPI. Đã chạy python -m api.contracts và kiểm tra lại toàn bộ nhóm bằng pocketContract465. Ảnh pocketPC465 cho thấy mô tả lặp lại ở mẫu rải và nhãn bị ngắt dòng. Gộp thông tin với các nốt đều, giữ mô tả chi tiết trong nhãn truy cập, kiểm tra ảnh sau sửa trong pocketAllPC465.
+
+## 2026-12-22 · NewTone và Pitcher
+
+singRed476 phát hiện 6/12 ca sai. Câu hỏi điều khiển có thể mở bài tổng quát, thậm chí mở ghép nốt Piano roll khi người học đang hỏi tách nốt hát. Bổ sung quan hệ từ và chặn thay thế chương bị thu hồi. singPersonalRed476 phát hiện 7/25 ca sai, gồm việc hỏi chuyển câu hát thành MIDI bị hiểu là đánh giá cao độ. Phân biệt lời nhờ đối chiếu giọng và thao tác chép nhạc, giữ dấu để tránh nhầm “phổ” với “phô”. singPersonalGreen476 qua 25/25 trước khi thêm ca phân biệt dấu, ca mới đã được kiểm tra trong singFull476part.
+
+singNavigation476 ban đầu báo nhầm 13 thẻ khi coi mọi clip là nhận xét bản thu. singAuto476 xác nhận chín bài nhịp và bốn bài đối âm có minh họa ba giây ngay khi mở. Sửa công cụ để phân biệt minh họa có thời lượng với mốc nghe hoặc nhận xét bản thu. Thêm kiểm thử cho cả ba dạng thẻ.

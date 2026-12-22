@@ -101,6 +101,7 @@ export type CoachClip = {
   harmony?: Array<string> | null;
   arrangement?: ArrangementMap | null;
   rhythm?: RhythmMap | null;
+  pitches?: Array<Array<number>> | null;
 };
 export type CoachQuestion = {
   question: string;

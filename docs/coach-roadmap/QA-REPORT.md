@@ -243,3 +243,10 @@ pocketFull465part0 đến part3 chạy 151 tệp Python, 1.971 đạt và một 
 pocketEval465 qua dev, dialogue, scope, fresh, validation, test, holdout và blind. Held FAIL. Hit@1 126/150, Hit@3 138/150, MRR@5 0,8778, 125 nguồn đầu đúng, 19 khác và 6 thiếu. So với chỉ mục trước có thêm một trường hợp thiếu nguồn. Chưa xác định nguyên nhân từ số tổng hợp. Không mở câu riêng trong tập kiểm định.
 
 pocketAllPC465 qua 98/98 ca Edge với hai worker trong 4 phút sau khi tạo lại kiểu và cập nhật chú thích. Đã xem lại ảnh fl-rhythm-arp.png.
+
+## 2026-12-22 · ce1f2b3eecda
+
+- singFull476part0 đến singFull476part3 trên 153 tệp Python chia bốn nhóm không trùng. 369, 786, 408 và 449 kiểm thử qua, tổng 2.012. Cảnh báo Starlette và Altair về API cũ. Sau đó singToolFinal476 kiểm tra công cụ điều hướng và danh mục 5/5, gồm một kiểm thử mới. singLint476 đạt lint và 30 unit. singPC476 build và qua 15/15 ca PC. Đã xem ảnh fl-tuning, fl-harmonize và fl-tuning-blind.
+- singHttp476 xác minh 476/476 thẻ cùng chương, URL, phép kiểm tra, nhận định có dẫn nguồn. Trung vị 20,9 ms và p95 32,1 ms khi mở thẻ qua HTTP cục bộ. 376/376 đầu vào FL công khai gồm 188 câu hỏi và 188 mục tiêu. singVerifiedNavigation476 đạt 476/476 về định danh, giải thích, nguồn, phép kiểm chứng và không nhận xét bản thu khi không có dữ liệu. Chạy lại bằng `.venv/Scripts/python -m tools.study_navigation35` trong thư mục dự án. Đây là nội dung đã biết, không dùng thay tập đánh giá độc lập.
+- singSignal476 qua 6 ca đo trên tín hiệu. singSound476 kiểm tra phát và giải mã 16 WAV tổng hợp trên Edge. singModel476 kiểm tra bằng 11 lượt ngoại tuyến và 11 lượt có qwen2.5:0.5b. Không phát hiện sai chương hay thiếu dẫn nguồn trong số này. Chưa nghe trên thiết bị đầu ra thực hay đối chiếu bản cài FL Studio.
+- singEval476 qua dev 150/150, dialogue 50/50, scope 30 ngoài phạm vi và 30 cần làm rõ. fresh, validation, test, holdout, blind đạt. Held vẫn FAIL với Hit@1 84% dưới ngưỡng 85% và MRR@5 0,8778 dưới ngưỡng 0,90. Hit@3 đạt 92%. Giáo viên và người học chưa thẩm định.

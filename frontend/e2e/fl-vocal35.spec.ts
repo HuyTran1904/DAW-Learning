@@ -1,0 +1,51 @@
+import { expect } from "@playwright/test";
+import { test } from "./server";
+
+test("PC FL vocal practice keeps the pitch axis, rests and blind playback separate", { tag: "@pc" },
+  async ({ page, server }, info) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    const panel = coach.locator(".listeningComparison");
+    const ask = async (question: string) => {
+      await input.fill(question);
+      await input.press("Enter");
+      await coach.getByRole("button", { name: "Nghe ví dụ A/B" }).click();
+    };
+    const graph = panel.getByRole("img", { name: "Cao độ mẫu theo thời gian" });
+    const melody = graph.locator("path").first();
+    const cursor = panel.getByRole("slider", { name: "Vị trí trong đoạn nghe" });
+    await ask("NewTone nâng vài cent cho riêng một chữ thế nào?");
+    await expect(graph).toBeVisible();
+    const a = await melody.getAttribute("d");
+    expect(a?.match(/M/g)).toHaveLength(3);
+    await panel.getByRole("button", { name: "Tua đến giây 1" }).click();
+    await expect(cursor).toHaveValue("1");
+    await expect(panel).toContainText("216,2 Hz");
+    await panel.screenshot({ path: info.outputPath("fl-tuning.png") });
+    await panel.getByRole("button", { name: "B · Khớp mốc" }).click();
+    await expect.poll(async () => Number(await cursor.inputValue())).toBeGreaterThan(1.05);
+    const b = await melody.getAttribute("d");
+    expect(a?.split("M100")[0]).toBe(b?.split("M100")[0]);
+    expect(a).not.toBe(b);
+    await panel.getByRole("button", { name: "Thử nghe giấu đáp án" }).click();
+    await expect(panel.getByRole("img")).toHaveCount(0);
+    await expect(panel).not.toContainText("Hz");
+    await expect(panel).not.toContainText("cent");
+    await panel.getByRole("button", { name: "Âm X" }).click();
+    await expect.poll(async () => Number(await cursor.inputValue())).toBeGreaterThan(.1);
+    await panel.screenshot({ path: info.outputPath("fl-tuning-blind.png") });
+    await coach.getByRole("button", { name: "Cuộc trò chuyện mới" }).click();
+    await ask("Cách tạo bè bằng MIDI trong Pitcher");
+    await expect(graph.locator("path")).toHaveCount(2);
+    await panel.getByRole("button", { name: "B · Thêm bè trên" }).click();
+    await expect(graph.locator("path")).toHaveCount(3);
+    await panel.screenshot({ path: info.outputPath("fl-harmonize.png") });
+    await page.keyboard.press("Escape");
+    await expect(cursor).toHaveValue("0");
+    expect(errors).toEqual([]);
+  });

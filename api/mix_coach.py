@@ -106,6 +106,7 @@ class CoachClip(Model):
     harmony: list[str] | None = None
     arrangement: ArrangementMap | None = None
     rhythm: RhythmMap | None = None
+    pitches: list[list[float]] | None = None
 
 
 class Advice(Model):

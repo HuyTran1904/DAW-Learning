@@ -7,7 +7,7 @@ from scipy.io import wavfile
 from coach.chord_search import written_example
 from coach.harmony_listening import STUDIES
 from coach.score_example import OCTAVE, chord_contrast
-from coach import arrangement_listening as arrangement, fl_rhythm_listening as rhythm
+from coach import arrangement_listening as arrangement, fl_rhythm_listening as rhythm, fl_vocal_listening as vocal
 from coach.mix_examples import LESSONS, RATE, preview
 from .mix_coach import Advice, ArrangementMap, CoachClip, RhythmHit, RhythmMap
 
@@ -58,7 +58,8 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
                 RhythmHit(start_ms=h.start_ms, duration_ms=h.duration_ms, level=h.level,
                           hz=None if h.noise else h.hz) for h in rhythm.score(sid, i == 1)
             ])
-        answer.clips.append(CoachClip(name=label, harmony=steps, arrangement=guide, rhythm=timing,
+        pitches = vocal.guide(sid, i == 1) if sid in vocal.CUES else None
+        answer.clips.append(CoachClip(name=label, harmony=steps, arrangement=guide, rhythm=timing, pitches=pitches,
                                       wav=b64encode(audio.getvalue()).decode("ascii")))
     answer.mode = "Minh họa trên máy"
     answer.demo_seconds = len(signals[0]) / RATE
@@ -66,6 +67,13 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
     # The synthesized tones have no sung words for a learner to count.
     answer.practice += " " + answer.verify
     answer.verify = "Đổi thứ tự nghe, thử B trước rồi A. Bạn còn nhận ra cùng một thay đổi không?"
+    if sid in vocal.CUES:
+        answer.reflection = "Thử ngân theo hai lượt. Bạn nghe sự khác biệt ở cao độ, thời gian hay màu tiếng?"
+        answer.limitations.append(
+            "Âm tổng hợp trên máy để nghe một nguyên lý. Đường cao độ lấy từ nốt dùng tạo mẫu. "
+            "Ví dụ không tái tạo thuật toán plugin, không phân tích bản thu hay đánh giá cách hát của bạn."
+        )
+        return
     if sid in rhythm.CUES:
         answer.reflection = "Gõ theo mốc trầm rồi thử lại khi ẩn sơ đồ. Bạn nghe thấy khác biệt ở phách nào?"
         answer.limitations.append(
