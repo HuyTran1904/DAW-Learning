@@ -5,12 +5,20 @@ import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
-import type { Advice, Analysis, Lesson, StudyCard } from "./models";
+import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
 import { StudyShelf } from "./StudyShelf";
 import { StudioReview } from "./StudioReview";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
+
+// Only send known editor names. Legacy free-text preferences stay on this device.
+function mainDaw(value: string): NonNullable<CoachQuestion["daw"]> {
+  const label = value.trim().toLowerCase();
+  if (!label || /^(?:fl(?:\s*studio)?|fruity loops)(?:\s*\d[\d.]*)?$/.test(label)) return "FL Studio";
+  if (/^(?:ableton(?: live)?|live)(?:\s*\d[\d.]*)?$/.test(label)) return "Ableton Live";
+  return label === "audacity" ? "Audacity" : "other";
+}
 
 function additionalNote(answer: Advice, note: string) {
   if ((answer.next_action + " " + answer.verify).includes(note)) return "";
@@ -98,6 +106,7 @@ export function MixCoach({
   const bInput = useRef<HTMLInputElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(blank);
+  const daw = mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<StudyCard>();
   const session = useRef<{ previous: string; marker: number[]; symbol?: string }>({
@@ -232,6 +241,7 @@ export function MixCoach({
         question: card ? "ôn kiến thức" : prompt,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
+        daw: ear ? "" : daw,
         ...(card ? { previous: card.topic, marker: [] } : session.current),
         ...Object.fromEntries(
           Object.entries(meter)
@@ -389,6 +399,35 @@ export function MixCoach({
               Phân tích bài
             </button>
             <label>
+              DAW chính
+              <select
+                value={daw}
+                onChange={(e) => {
+                  reset();
+                  setSelection(undefined);
+                  setTurns([]);
+                  session.current = { previous: "", marker: [] };
+                  setPrefs({ ...prefs, daw: e.target.value });
+                }}
+              >
+                <option>FL Studio</option>
+                <option>Ableton Live</option>
+                <option>Audacity</option>
+                <option value="other">Phần mềm khác</option>
+              </select>
+            </label>
+            {daw === "other" && (
+              <label>
+                Tên DAW
+                <input
+                  maxLength={120}
+                  value={prefs.daw === "other" ? "" : prefs.daw}
+                  placeholder="Tên trên hồ sơ"
+                  onChange={(e) => setPrefs({ ...prefs, daw: e.target.value || "other" })}
+                />
+              </label>
+            )}
+            <label>
               Cách giải thích{" "}
               <select
                 value={prefs.level}
@@ -412,6 +451,7 @@ export function MixCoach({
         <div className="sessionActions tools">
           <StudyShelf
             key={scope}
+            daw={daw === "other" ? "" : daw}
             disabled={busy}
             choose={(card) => {
               removeB();

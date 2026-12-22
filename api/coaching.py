@@ -139,7 +139,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
         if (intent.skill in {"missed-recording", "record-source"}
-                and kb.platforms(kb.phrases(q.question)) == {"FL Studio"}):
+                and (kb.platforms(kb.phrases(q.question)) or {q.daw}) == {"FL Studio"}):
             key = "recover-source-fl" if intent.skill == "missed-recording" else "record-source-fl"
             return Advice(scope="missing", topic=key, choices=list(RECORD_CHOICES[key]),
                           summary=intent.clarify, next_action="Chọn một mục hoặc nhập câu trả lời ngắn.",
@@ -193,7 +193,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     version,candidates=recall(q.previous,root)
             else:
                 from coach.hybrid import search
-                version,candidates=search(q.question,root,q.genre)
+                version,candidates=search(q.question,root,q.genre,daw=q.daw)
         # Recall uses a stored topic or a normalized question. Keep the
         # workstation constraint from the learner's actual words as well.
         if followup_hosts and result.scope=="knowledge":
@@ -220,6 +220,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                                     next_action="Chọn bài bên dưới nếu đúng công cụ bạn dùng, hoặc nhập tên phần mềm khác.",
                                     limitations=["Tên nút và cách chỉnh có thể khác giữa các công cụ."],
                                 )
+            if not hosts and not turn and q.daw and q.daw != "other" and intent.source and kb.workstation(intent.source):
+                hosts = {q.daw}
             if len(hosts)==1 and result.scope=="knowledge":
                 host = next(iter(hosts))
                 edition = kb.documented_product(host)
@@ -239,7 +241,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             if not (q.local and turn and q.previous.startswith("ref-duo-")):
                 candidates=candidates[:1]
                 if q.local and can_plan(candidates[0]):
-                    candidates=compare_tools(q.question,candidates[0],version,root)
+                    candidates=compare_tools(q.question,candidates[0],version,root,daw=q.daw)
         result.index_version=version
         primary=candidates[0]
         result.sources=[source(r) for r in candidates[:2] if kb.permitted(r)]

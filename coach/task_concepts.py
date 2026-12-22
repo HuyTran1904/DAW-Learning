@@ -130,7 +130,8 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Piano roll Snap to scale · Snap incoming MIDI":[(_FL,"midi|nốt|cao độ","đúng gam|theo gam|theo thang âm|vào gam|theo âm giai|vào thang âm")],
     "Piano roll Chord Stamp · Chord Stamp":[(_FL,"chèn|tạo|đặt|thêm","hợp âm|chord","dưới|bè cao|trên cùng|cao nhất|bè trên")],
     "Piano roll Flip · Flip Horizontally":[(_FL,"lật|đảo ngược|đọc ngược|chạy ngược|phát ngược","nốt|giai điệu|thứ tự|câu nhạc")],
-    "Piano roll Flam · Before":[(_FL,"snare|tiếng trống|cú đánh|trống con","sát nhau|nhát phụ|nốt phụ|cú phụ|liền sát|hai cú")],
+    "Piano roll Flam · Before":[(_FL,"snare|tiếng trống|cú đánh|trống con","sát nhau|nhát phụ|nốt phụ|cú phụ|liền sát|hai cú"),
+                                  (_FL,"snare|tiếng trống|trống con","gõ nhẹ|tiếng nhỏ|gõ phụ","trước|sát")],
     "Piano roll Chopper · Time Multiplier":[(_FL,"nốt dài|một nốt|note dài","chia|cắt|chặt|tách","ngắn|mẫu|nhiều nốt|đều")],
     "Piano roll Scale Levels · Multiply":[(_FL,"velocity|lực đánh|lực nhấn","nhân|tỉ lệ|tỷ lệ|gấp đôi|cùng một lượng|cộng thêm")],
     "Piano roll Articulate · Articulate":[(_FL,"nốt|note|giai điệu","nối liền|liền tiếng|ngắt tiếng|nối đuôi|legato|staccato")],
@@ -270,7 +271,7 @@ def definitions() -> dict[str,list[tuple[frozenset[str],...]]]:
             for section,alternatives in _GROUPS.items()}
 
 
-def facets(query:str) -> dict[str,tuple[str,...]]:
+def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
     """Select the most specific non-overlapping combination of short phrases per topic."""
     # Keep literal Vietnamese words distinct from drum names and velocity.
     original=unicodedata.normalize("NFC",query[:500]).casefold()
@@ -285,9 +286,15 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
     for start in range(len(words)):
         for end in range(start+1,min(start+6,len(words))+1):
             spans.setdefault(" ".join(words[start:end]),[]).append((start,end))
+    # A selected workstation can satisfy only the dedicated software slot.
+    # Every editing action must still occur in the learner's own words.
+    host = {"FL Studio": _FL, "Ableton Live": _LIVE}.get(daw)
+    host_slot = frozenset(normalized(s) for s in host.split("|")) if host else None
     found={}
     for section,alternatives in definitions().items():
         for slots in alternatives:
+            if host_slot == slots[0] and len(slots) > 1 and not slots[0].intersection(spans):
+                slots = slots[1:]
             options=[slot.intersection(spans) for slot in slots]
             if not all(options):
                 continue

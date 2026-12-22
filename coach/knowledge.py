@@ -238,6 +238,12 @@ def platforms(words: set[str]) -> set[str]:
     return names
 
 
+def workstation(sid: str) -> str | None:
+    """Identify editor-specific manuals, independent of publisher or practice DAW."""
+    prefix = sid.partition("-")[0]
+    return _TOOLS[prefix] if prefix in {"fl", "live", "aud"} else None
+
+
 def matches_platform(names: set[str], sid: str, daw: str | None = None) -> bool:
     """Keep transferable music concepts, restrict software-specific steps."""
     if sid.startswith("ff-"):
@@ -485,7 +491,7 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
     return version, sorted(selected, key=lambda r: order[r["id"]])
 
 
-def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]:
+def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
     from .intent import parse, accented_non_drum
@@ -505,6 +511,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         export_notes=False
     # Platform names restrict tool-specific procedures, not general music lessons.
     hosts=platforms(original)
+    # Preferences constrain editor instructions only. Keep transferable theory,
+    # named plugins and explicit questions independent of the stored preference.
+    preferred = "" if hosts else daw
     web="Web Audio" in hosts
     def compatible(sid: str, daw: str | None = None) -> bool:
         if sid == "lm-ride-variations" and original & {
@@ -520,6 +529,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
         if sid in {"fl-export","fl-render"} and not export_audio:
             return False
         if sid=="fl-velocity" and non_drum:
+            return False
+        if preferred and workstation(sid) not in (None, preferred):
             return False
         return matches_platform(hosts,sid,daw)
     # A complete public study-card label can contain a generic tool
@@ -553,7 +564,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                         if row["section"] == section and compatible(sid, row.get("daw"))]
             return generation, selected
     matches_by_section=matching_sections(query[:500])
-    relations=facets(query)
+    relations=facets(query, daw=preferred)
     if "Inversion of Intervals Explained" in relations:
         # A request to name the resulting interval is about inversion.
         matches_by_section.pop("Introduction to Intervals", None)

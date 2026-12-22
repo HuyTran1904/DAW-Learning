@@ -772,3 +772,8 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 - scoreRed chín ca thất bại trước khi mở rộng. scoreV1 26 qua, scoreAud 126 qua gồm kiểm tra tần số từ WAV, điểm nối, nguồn bị thu hồi, ký hiệu kép, đổi chủ đề và lượt nghe. scorePC qua trên Edge 1366, đã xem ảnh edo và altered. Build, lint và 30 kiểm thử UI qua. Đã sửa câu dẫn chung còn nhắc tới Sol khi người học hỏi Si giáng.
 - Một ký hiệu rõ cho bậc 13 hoặc hợp âm át thay đổi nốt 5, 9 sẽ tạo hai bản phối tại máy. Chỉ chuyển ký hiệu ngắn qua lượt hỏi tiếp. Mẫu mặc định nếu không rõ. Nghe 12 và 19 bước cùng quãng tám, có lưới bậc và ẩn gợi ý khi giấu đáp án. 57 cặp nghe theo yêu cầu. Phần trắc nghiệm độc lập vẫn cần cải thiện.
+
+### 2026-12-22 · Ưu tiên FL Studio trên PC
+
+- Hồ sơ trống chọn FL Studio. Coach nhận lựa chọn từ Studio, giữ tên DAW riêng trên máy và ưu tiên câu hỏi gọi đích danh phần mềm. Thư viện mở đầu bằng Channel Rack, Piano roll, Playlist và Mixer. Bộ lọc dựa trên nguồn hiện hành, 121 bài FL Studio trong 409 bài. Không gắn nhãn Live lên giáo trình nhạc lý của cùng nhà xuất bản.
+- flPreferenceRed 11 lỗi trước khi sửa. flPref2 153 đạt. flDeskLint1 lint và 30 kiểm thử giao diện đạt. flDeskPC1 và flDeskPC2 lộ lỗi bộ chọn kiểm thử nhãn và nút xóa bộ lọc. Đã sửa, flDeskPC3 12/12 qua, kiểm tra ảnh 1366×768. Phép thử lặp lại là hỏi cách chèn tiếng gõ nhẹ trước snare, sau đó thêm “trong Ableton”, kiểm tra hai nguồn khác nhau và mở lại hồ sơ. P3 và P9 chưa đạt.

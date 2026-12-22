@@ -86,24 +86,24 @@ def rank_dense(query: str, rows: list[dict], root: Path, model: Encoder) -> list
     return sorted([dict(row,cosine=float(q@vec)) for row,vec in items],key=lambda r:-r["cosine"])
 
 
-def search(query: str, root: Path, genre: str="") -> tuple[str,list[dict]]:
+def search(query: str, root: Path, genre: str="", *, daw: str="") -> tuple[str,list[dict]]:
     """Opt-in reranking only. Never turn an unsupported query into a citation."""
     import os
     folder=os.getenv("DAW_MINILM")
     if folder and os.getenv("DAW_RETRIEVAL")=="rerank":
         try:
-            version,variants=compare(query,root,minilm(Path(folder)),genre)
+            version,variants=compare(query,root,minilm(Path(folder)),genre,daw=daw)
             supported={(r["id"],r["section"]) for r in variants["fts"]}
             return version,[r for r in variants["rerank"] if (r["id"],r["section"]) in supported] or variants["fts"]
         except (OSError,ImportError,ValueError,RuntimeError,sqlite3.Error):
             pass
-    return kb.search(query,root,genre)
+    return kb.search(query,root,genre,daw=daw)
 
 
-def compare(query: str, root: Path, encoder: Encoder, genre: str="") -> tuple[str,dict[str,list[dict]]]:
+def compare(query: str, root: Path, encoder: Encoder, genre: str="", *, daw: str="") -> tuple[str,dict[str,list[dict]]]:
     """Use a common snapshot for all variants. Never expand an exact DSP route."""
     query=query[:500]
-    version,lex=kb.search(query,root,genre)
+    version,lex=kb.search(query,root,genre,daw=daw)
     intent=parse(query)
     empty={mode:[] for mode in MODES}
     if intent.clarify or not query.strip():
@@ -115,6 +115,8 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="") -> tuple[st
     # Filter after encoding to keep the shared rights-scoped cache intact.
     hosts=kb.platforms(kb.phrases(query))
     dense=[r for r in dense if kb.matches_platform(hosts,r["id"],r.get("daw"))]
+    if daw and not hosts:
+        dense = [r for r in dense if kb.workstation(r["id"]) in (None, daw)]
     if intent.source:
         dense=[r for r in dense if r["id"]==intent.source]
     combined=fuse(lex,dense[:5],{r["id"] for r in rows+lex})

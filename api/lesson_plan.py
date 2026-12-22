@@ -28,12 +28,13 @@ def _tool(row: dict) -> bool:
             and bool(row["id"].startswith("fl-") or row.get("explanation_author")))
 
 
-def compare_tools(question: str, primary: dict, version: str, root: Path) -> list[dict]:
+def compare_tools(question: str, primary: dict, version: str, root: Path, *, daw: str = "") -> list[dict]:
     names = kb.phrases(question)
     if not names.intersection({"so sanh", "khac", "phan biet", "doi chieu", "vs", "versus", "compare"}):
         return [primary]
     hosts = kb.platforms(names)
     ids = tuple(r["id"] for r in kb.catalog() if _tool(r) and fold(r["title"]).strip("!?") in names
+                and (hosts or not daw or kb.workstation(r["id"]) in (None, daw))
                 and kb.matches_platform(hosts, r["id"], r.get("daw")))
     if len(ids) == 2 and primary["id"] in ids:
         generation, rows = kb.lookup(ids, root)

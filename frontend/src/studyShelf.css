@@ -197,3 +197,27 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+
+.teacherDesk .studyShelf .shelfDaw {
+  border-color: #566f91;
+  background: #20314a;
+  color: #e0edff;
+}
+.teacherDesk .studyShelf .shelfDaw[aria-pressed="true"] {
+  background: #224648;
+  border-color: #70cec3;
+  color: #bcfff2;
+}
+.teacherDesk .studyShelf .shelfDaw:hover {
+  border-color: #bde5ff;
+  color: white;
+}
+.shelfItems small b {
+  display: inline-block;
+  margin-right: 9px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #293f52;
+  color: #9be5e1;
+  letter-spacing: normal;
+}

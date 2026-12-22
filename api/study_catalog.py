@@ -16,9 +16,10 @@ class StudyCard(Model):
     prompt: str
     section: str
     terms: list[str] | None = None
+    daw: str | None = None
 
 
-def study_cards(root: Path, *, include_terms: bool = False) -> list[StudyCard]:
+def study_cards(root: Path, *, include_terms: bool = False, include_daw: bool = False) -> list[StudyCard]:
     groups = assignments()
     catalog = kb.catalog()
     counts = Counter(r["id"] for r in catalog)
@@ -35,6 +36,7 @@ def study_cards(root: Path, *, include_terms: bool = False) -> list[StudyCard]:
             topic=kb.chapter_key(row["id"], row["section"], unique=counts[row["id"]] == 1),
             group=TARGETS[group][0] if group in TARGETS else "Kỹ thuật bổ trợ",
             section=row["section"], publisher=row["publisher"],
+            daw=kb.workstation(row["id"]) if include_daw else None,
             terms=row.get("concepts", []) if include_terms else None,
             objective=row["objective"], prompt=row["exercise"]["question"],
         ))

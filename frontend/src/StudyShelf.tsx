@@ -3,6 +3,14 @@ import { BookOpen, ChevronRight, Search, X } from "lucide-react";
 import type { StudyCard } from "./models";
 import "./studyShelf.css";
 
+// Stable chapter keys, never fabricate a card if it disappeared from the live index.
+const flStart = new Map([
+  ["ref-fl-velocity", "Channel Rack"],
+  ["ref-fl-piano", "Piano roll"],
+  ["ref-fl-playlist", "Playlist"],
+  ["ref-fl-mixer", "Mixer"],
+]);
+
 function words(value: string) {
   return value
     .toLowerCase()
@@ -15,9 +23,11 @@ function words(value: string) {
 
 export function StudyShelf({
   choose,
+  daw,
   disabled,
 }: {
   choose: (card: StudyCard) => void;
+  daw: string;
   disabled: boolean;
 }) {
   const modal = useRef<HTMLDialogElement>(null);
@@ -28,6 +38,7 @@ export function StudyShelf({
   const [cards, setCards] = useState<StudyCard[]>();
   const [error, fail] = useState(false);
   const [query, find] = useState("");
+  const [onlyDaw, restrict] = useState(false);
   const [group, filter] = useState("");
 
   useEffect(() => {
@@ -39,7 +50,7 @@ export function StudyShelf({
     }, 15000);
     async function load() {
       try {
-        const response = await fetch("/api/v1/study-cards?include_terms=true", {
+        const response = await fetch("/api/v1/study-cards?include_terms=true&include_daw=true", {
           signal: controller.signal,
         });
         if (!response.ok) throw Error();
@@ -63,14 +74,18 @@ export function StudyShelf({
     };
   }, [open, attempt]);
 
+  const count = cards?.filter((card) => card.daw === daw).length ?? 0;
   const indexed = useMemo(() => (cards ?? []).map((card) => ({
     card,
-    text: words([card.objective, card.prompt, card.section, card.publisher, card.group].join(" ")),
+    priority: card.daw === daw
+      ? (flStart.has(card.topic) ? [...flStart.keys()].indexOf(card.topic) : flStart.size)
+      : flStart.size + (card.daw ? 2 : 1),
+    text: words([card.objective, card.prompt, card.section, card.publisher, card.group, card.daw, flStart.get(card.topic)].join(" ")),
     aliases: (card.terms ?? []).map((term) => ({
       key: words(term),
       label: term.replace(/^(đối âm [124]) 1$/i, "$1:1").replace(/3 3 2$/, "3+3+2"),
     })),
-  })), [cards]);
+  })).sort((a, b) => a.priority - b.priority), [cards, daw]);
   const normalized = words(query);
   // Preserve adjacent numbers and their order (3+3+2, 4:1, 3/4).
   // Prefer whole phrases before allowing a partial word while typing.
@@ -78,6 +93,7 @@ export function StudyShelf({
   const contains = (text: string, term: string) => (" " + text + " ").includes(" " + term + " ");
   const groups = new Map<string, number>();
   const matches = indexed.flatMap(({ card, text, aliases }) => {
+    if (onlyDaw && card.daw !== daw) return [];
     const exact = normalized && contains(text, normalized);
     const alias = normalized ? aliases.find(({ key }) => contains(key, normalized)) : undefined;
     const partial = parts.every((part) =>
@@ -132,6 +148,7 @@ export function StudyShelf({
         }}
         onClose={() => {
           setOpen(false);
+          restrict(false);
           setCards(undefined);
           update("", "");
         }}
@@ -139,6 +156,20 @@ export function StudyShelf({
         <div className="shelfHeader">
           <BookOpen aria-hidden="true" size={23} />
           <h3>Chọn bài cùng Coach</h3>
+          {daw && count > 0 && (
+            <button
+              type="button"
+              className="shelfDaw"
+              aria-pressed={onlyDaw}
+              onClick={() => {
+                restrict(!onlyDaw);
+                update(query, group);
+                input.current?.focus();
+              }}
+            >
+              Chỉ {daw} · {count}
+            </button>
+          )}
           <button type="button" aria-label="Đóng danh sách bài" onClick={() => modal.current?.close()}>
             <X size={19} />
           </button>
@@ -197,7 +228,7 @@ export function StudyShelf({
                 {results.length === 0 && (
                   <>
                     <p>Không tìm thấy bài phù hợp với bộ lọc này.</p>
-                    <button type="button" onClick={() => { update("", ""); input.current?.focus(); }}>
+                    <button type="button" onClick={() => { restrict(false); update("", ""); input.current?.focus(); }}>
                       Xóa bộ lọc
                     </button>
                   </>
@@ -208,7 +239,10 @@ export function StudyShelf({
                     type="button"
                     onClick={() => openLesson(card)}
                   >
-                    <small>{card.group} · {card.publisher}{label && ` · ${label}`}</small>
+                    <small>
+                      {card.daw && <b>{card.daw}</b>}
+                      {flStart.get(card.topic) ?? card.group} · {card.publisher}{label && ` · ${label}`}
+                    </small>
                     <strong>{card.objective}</strong>
                     <span>{card.prompt}</span>
                     <ChevronRight size={18} aria-hidden="true" />

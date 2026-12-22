@@ -22,7 +22,7 @@ export const blank: Prefs = {
   review: "",
   attempts: [],
   submissions: [],
-  daw: "",
+  daw: "FL Studio",
   genre: "",
   longTerm: "",
 };
@@ -120,7 +120,7 @@ export function CoachMemory({
           <p>
             Đặt tên hồ sơ và dự án trước khi chọn mục tiêu. Dữ liệu trong trình
             duyệt này có thể được đọc bởi người dùng chung máy. Không lưu âm
-            thanh, MIDI, tên tệp hay hội thoại. Bấm Lưu để giữ mục tiêu, lịch
+            thanh, MIDI, tên tệp hay hội thoại. Bấm Lưu để giữ DAW chính, mục tiêu, lịch
             ôn, tự đánh giá và các lần đo đã chọn kèm ghi chú.
           </p>
           <div className="tools">
@@ -170,14 +170,6 @@ export function CoachMemory({
             />
           </label>
           <div className="tools">
-            <label>
-              DAW đang học
-              <input
-                maxLength={120}
-                value={prefs.daw}
-                onChange={(e) => change({ ...prefs, daw: e.target.value })}
-              />
-            </label>
             <label>
               Phong cách yêu thích
               <input

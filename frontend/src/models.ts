@@ -96,6 +96,7 @@ export type CoachClip = {
 };
 export type CoachQuestion = {
   question: string;
+  daw?: "" | "FL Studio" | "Ableton Live" | "Audacity" | "other";
   genre?: string;
   goal?: string;
   level?: "new" | "basic" | "deep";
@@ -500,6 +501,7 @@ export type StudyCard = {
   prompt: string;
   section: string;
   terms?: Array<string> | null;
+  daw?: string | null;
 };
 export type Submission = {
   attempt_id: string;

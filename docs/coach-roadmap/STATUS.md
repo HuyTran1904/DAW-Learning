@@ -218,3 +218,7 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 ### 2026-12-22 · Sau 4b898ae
 
 b0da584 xử lý 19-tone, lưu bản thu theo dự án và cách diễn đạt tiếng Việt. doorOpen qua 157 ca, doorEval P3 vẫn FAIL. Phần nghe theo ký hiệu bổ sung mẫu 12 và 19 bậc, điều chỉnh bậc 5, 9 và 13 theo nốt gốc. Xem TASKS.md và ảnh trong scorePC. Đang tiếp tục bổ sung bài MIDI và bố cục.
+
+### 2026-12-22 · Studio PC theo DAW chính
+
+Sau 8492254, chọn FL Studio mặc định trong Studio. Đã thử chuyển DAW, hỏi đích danh Live và khôi phục dự án trên Edge. Xem flDeskPC3 và flPref2 trong .local-grading/road35. API cũ không gửi daw vẫn giữ hành vi cũ. Ưu tiên phát triển bài nghe từ hướng dẫn Image-Line.
