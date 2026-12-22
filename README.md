@@ -1,6 +1,8 @@
 # Music Production Coach AI
 
-## Coach PC 3.0.1–3.3 đang thử nghiệm
+## Coach PC 3.5 đang thử nghiệm
+
+**FL Studio là DAW mặc định.** Trong **Studio → AI Coach**, thử **Phát cả bài** hoặc mở **Tìm bài học** và bật **Chỉ FL Studio** cùng **Có mẫu A/B**. [Hướng dẫn thực hành và đổi DAW theo dự án](docs/coach-roadmap/TEACHER.md#bắt-đầu-với-fl-studio).
 
 Xem [trạng thái và giới hạn](docs/coach-roadmap/STATUS.md), [cách chạy trên thư viện riêng](docs/coach-roadmap/RELEASES.md) và [bài học đầu tiên](docs/coach-roadmap/TEACHER.md). Khi nâng từ bản cũ, dựng lại kho với `.venv/Scripts/python -m tools.coach_kb build` và giao diện với `npm.cmd --prefix frontend run build`. Mở Studio → AI Coach để đo mono tại mốc, so A/B hoặc nộp MIDI và stem. Lượt hỏi thông thường dùng ngoại tuyến. Tìm nguồn và đánh giá sư phạm vẫn đang kiểm chứng.
 

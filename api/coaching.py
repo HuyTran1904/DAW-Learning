@@ -322,6 +322,12 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 if result.scope=="knowledge":
                     result.sources=result.sources[:1]
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")
+        if (result.scope == "knowledge" and primary.get("skill") == "ear"
+                and q.daw and q.daw != "Audacity" and kb.workstation(primary["id"]) == "Audacity"
+                and not kb.platforms(kb.phrases(q.question)) and not turn
+                and q.question != "ôn kiến thức" and len(result.sources) == 1):
+            result.next_action = ("Nghe ví dụ A/B ngay trong Coach ở mức âm lượng nhỏ. "
+                                  "Phần thực hành trong Audacity là tùy chọn.")
         if result.scope == "knowledge" and candidates[0].get("product"):
             result.next_action += " Không cần mua plugin. Mở Bài tập và lịch ôn để thử với công cụ sẵn có."
         ban=kb.revoked(root)

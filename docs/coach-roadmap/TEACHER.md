@@ -2,6 +2,23 @@
 
 Mở **Studio → AI Coach**. Khi cần tìm nút trong FL Studio, chọn **Hỏi kiến thức**. Ví dụ, nhập “Làm sao ghi nốt khi đánh MIDI?”. Thử thao tác ở phần đầu, mở **Nguồn và giới hạn** nếu muốn kiểm tra đúng mục tài liệu. Chỉ khi bấm liên kết thì trình duyệt mới mở trang của nhà xuất bản. Không đưa dự án riêng lên trang đó.
 
+## Bắt đầu với FL Studio
+
+Khi mở Studio lần đầu, ô **DAW chính** hiển thị FL Studio. Chưa cần tải tệp lên. Nếu chỉ nghe đi nghe lại một vòng trống, bấm **Phát cả bài** và làm thử trên bản sao dự án. Đặt Pattern trống và bass ở hai ô kế tiếp rồi so PAT với SONG. Kiểm tra lại vùng lặp nếu vẫn chỉ nghe một đoạn. [Image-Line hướng dẫn cách chuyển chế độ phát](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm#:~:text=Pat%2FSong%20mode).
+
+### Nghe thử trước khi chỉnh nốt
+
+1. Chọn **Tìm bài học → Chỉ FL Studio → Có mẫu A/B**. Gõ “Flam” và mở bài đặt nốt phụ trước tiếng trống chính.
+2. Bấm **Nghe ví dụ A/B**. Gõ theo bốn cú chính, nghe khoảng cách đến cú phụ. Đổi thứ tự A và B rồi thử **Thử nghe giấu đáp án**.
+3. Trong Piano roll, đặt một tiếng snare ở giữa ô. Thử [Flam với Before](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flam.htm#:~:text=Before), thay đổi Time và giữ lực gõ. Phóng to đầu nốt để kiểm tra. Mẫu có nhiều tiếng gõ sẵn có thể khiến bạn khó phân biệt.
+4. Mẫu A/B do ứng dụng tổng hợp trên máy để minh họa chênh lệch. Không dùng nó để suy ra plugin đã xử lý đúng hay bạn đã thành thạo. Thử lại trên âm khác vào buổi sau.
+
+### Đổi phần mềm theo dự án
+
+- Nếu muốn hỏi riêng một câu về phần mềm khác, ghi tên phần mềm trong câu hỏi. Mở một thẻ cụ thể sẽ học đúng chương đó, kể cả khi DAW chính khác. Tên nhà xuất bản của bài nhạc lý không quyết định phần mềm cần dùng.
+- Để lưu lựa chọn, mở **Ghi nhớ trên máy**, nhập hồ sơ và dự án trước, chọn **DAW chính**, rồi bấm **Lưu mục tiêu và bài ôn**. Khi quay lại, nhập cùng tên hồ sơ và dự án, chọn **Mở hồ sơ**. Hồ sơ cũ để trống DAW sẽ dùng FL Studio.
+- **Phần mềm khác** giữ tên tùy chỉnh trong hồ sơ trên máy. Coach chỉ nhận mã chung cho lựa chọn này. Để tra cứu một sản phẩm cụ thể, ghi rõ tên trong câu hỏi. Thư viện chỉ hiển thị nút lọc phần mềm khi có bài tương ứng.
+
 ## Nghe một điểm trong bài của bạn
 
 1. Xuất WAV của đoạn muốn kiểm tra. Giữ cả khoảng lặng đầu. Chọn âm thanh A phía trên Coach. Với bản dài, đo một đoạn trước. Đặt mục tiêu, chẳng hạn giữ tiếng bass khi nghe một loa.

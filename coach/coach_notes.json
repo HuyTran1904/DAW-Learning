@@ -18136,5 +18136,918 @@
       "exception": "Một trình phát bỏ qua thẻ không chứng minh tệp thiếu thẻ đó."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-transport",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm",
+    "locator": "Pat/Song mode",
+    "title": "Transport",
+    "publisher": "Image-Line",
+    "topics": "pat song mode pat song chế độ song chế độ pat chỉ nghe pattern phát cả playlist chỉ phát một pattern",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:36.134894+00:00",
+    "checksum": "7453736ffd29a4c76d1054c0ab75259c8471ffe05ebe0677ae39948982bf41e8",
+    "section": "Transport · Pat/Song mode",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chuyển nút PAT sang SONG trên thanh công cụ rồi phát từ đầu Playlist.",
+    "revision": "3abe697747323ab82af18ee647372aa453acc5a019b055d7b33ab351fbf41d2b",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm",
+    "concepts": [
+      "pat song mode",
+      "pat song",
+      "chế độ song",
+      "chế độ pat",
+      "chỉ nghe pattern",
+      "phát cả playlist",
+      "chỉ phát một pattern"
+    ],
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Sắp xếp đoạn nhạc"
+    ],
+    "objective": "Nghe đúng bản phối thay vì một vòng lặp",
+    "beginner": "PAT cho bạn nghe riêng mẫu đang chọn. SONG cho bạn nghe cách các mẫu nối tiếp nhau trong bản phối.",
+    "technical": "Pat/Song mode chọn giữa phát Pattern hiện tại và phát bố cục trên Playlist. Phím L chuyển qua lại giữa hai chế độ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao bấm Play mà chỉ nghe một Pattern?",
+      "condition": "Đặt một Pattern trống ở ô đầu và một Pattern bass ở ô sau. Chọn mẫu trống rồi phát lần lượt ở PAT và SONG.",
+      "check": "Ở SONG, nghe xem bass có vào đúng ô thứ hai. Chuyển lại PAT và so với cùng vị trí.",
+      "pitfall": "Tăng âm lượng bass khi thực tế đang nghe riêng mẫu trống.",
+      "exception": "SONG vẫn có thể lặp trong vùng chọn. Kiểm tra vùng lặp và trạng thái tắt tiếng nếu còn thiếu đoạn."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-tempo",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm",
+    "locator": "Tap - The project",
+    "title": "Tempo Tap",
+    "publisher": "Image-Line",
+    "topics": "tap tempo tempo tap gõ bpm gõ tempo đổi tempo đổi bpm chỉnh bpm chỉnh tempo tốc độ dự án",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:36.134894+00:00",
+    "checksum": "7453736ffd29a4c76d1054c0ab75259c8471ffe05ebe0677ae39948982bf41e8",
+    "section": "Tempo Tap · Tap - The project",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Tìm Tempo trên thanh công cụ. Mở Tap, để Sync tắt rồi nhấp đều theo phách bạn muốn.",
+    "revision": "608f9939483fb974ca756470b5390f9df98773cd81209f70ef29624b591a8a77",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm",
+    "concepts": [
+      "tap tempo",
+      "tempo tap",
+      "gõ bpm",
+      "gõ tempo",
+      "đổi tempo",
+      "đổi bpm",
+      "chỉnh bpm",
+      "chỉnh tempo",
+      "tốc độ dự án"
+    ],
+    "prerequisites": [
+      "Phách đều"
+    ],
+    "related_skills": [
+      "Giữ nhịp"
+    ],
+    "objective": "Đặt tốc độ dự án theo nhịp tay",
+    "beginner": "Hãy thử gõ cùng một tiếng đều như bước chân. Số BPM cho biết tốc độ bạn vừa gõ.",
+    "technical": "Tap cập nhật ước lượng sau nhiều lần nhấn. Khi bật Sync, thao tác gõ còn có thể đặt lại đầu ô và ảnh hưởng Audio Clip.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao gõ theo ý tưởng để đặt BPM trong FL?",
+      "condition": "Dùng một mẫu kick bốn phách trên bản sao. Gõ tám lần để chọn tốc độ, sau đó ngừng gõ và bật mẫu.",
+      "check": "Gõ tiếp hai ô theo kick. Thử lần nữa với tốc độ chậm hơn và so BPM hiển thị.",
+      "pitfall": "Gõ cả các tiếng chia nhỏ rồi tưởng tempo cao gấp đôi là lỗi phần mềm.",
+      "exception": "Muốn đặt chính xác một BPM đã biết, chỉnh trực tiếp Tempo. Tap chỉ ước lượng nhịp tay."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-meter",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "locator": "Set as time signature",
+    "title": "Project Time Signature",
+    "publisher": "Image-Line",
+    "topics": "set as time signature đổi số chỉ nhịp đặt số chỉ nhịp chỉnh số chỉ nhịp nhịp dự án time signature trong fl",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:38.276365+00:00",
+    "checksum": "558f5bbe6a705e2ba80dcafe4d3a58433891e7877a07f8fdd152e14fe7f44a53",
+    "section": "Project Time Signature · Set as time signature",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Project General Settings, chọn Set as time signature, đặt số trên là 3 và số dưới là 4.",
+    "revision": "3a0e6bcfb1a5c60a97ccdc5cd13af3eeb8165affc09f0681eee3b01506583c4a",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "concepts": [
+      "set as time signature",
+      "đổi số chỉ nhịp",
+      "đặt số chỉ nhịp",
+      "chỉnh số chỉ nhịp",
+      "nhịp dự án",
+      "time signature trong fl"
+    ],
+    "prerequisites": [
+      "Đếm phách"
+    ],
+    "related_skills": [
+      "Ô nhịp"
+    ],
+    "objective": "Đặt ô ba phách trong dự án mới",
+    "beginner": "Đếm một hai ba rồi quay về một. Mỗi ô bây giờ có ba phách nốt đen.",
+    "technical": "Numerator đặt số phách mỗi ô, Denominator chọn giá trị nốt làm đơn vị phách. Đổi từ 4/4 sang 3/4 giữ đơn vị nốt đen.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cách đổi số chỉ nhịp dự án FL sang 3/4?",
+      "condition": "Mở hai dự án thử cùng BPM, một ở 4/4 và một ở 3/4. Vẽ một nốt đen mỗi phách và nhấn mạnh đầu ô.",
+      "check": "Gõ cùng tốc độ rồi đếm số tiếng giữa hai lần nhấn đầu ô. Đối chiếu vạch ô trên Piano roll.",
+      "pitfall": "Đổi BPM để cố biến bốn phách thành ba.",
+      "exception": "Nếu chỉ một đoạn đổi nhịp, cần xem các mốc chỉ nhịp trên dòng thời gian thay vì thay cả dự án."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-ppq",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "locator": "Timebase (PPQ)",
+    "title": "Project Timebase",
+    "publisher": "Image-Line",
+    "topics": "timebase ppq ppq của dự án độ phân giải ppq ppq trong fl độ phân giải thời gian đổi ppq",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:38.276365+00:00",
+    "checksum": "558f5bbe6a705e2ba80dcafe4d3a58433891e7877a07f8fdd152e14fe7f44a53",
+    "section": "Project Timebase · Timebase (PPQ)",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong bản thử, xem Timebase (PPQ) ở Project General Settings. Giữ cùng BPM và so hai mức PPQ với Snap tắt.",
+    "revision": "b32a95da34c54f169ae9df1dc6954bbeb8ff3af2e093c19203f9365ced9d9b19",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm",
+    "concepts": [
+      "timebase ppq",
+      "ppq của dự án",
+      "độ phân giải ppq",
+      "ppq trong fl",
+      "độ phân giải thời gian",
+      "đổi ppq"
+    ],
+    "prerequisites": [
+      "Piano roll"
+    ],
+    "related_skills": [
+      "Vị trí nốt"
+    ],
+    "objective": "Chọn độ phân giải để dịch nốt rất nhỏ",
+    "beginner": "PPQ cho biết một nốt đen được chia thành bao nhiêu bước thời gian nhỏ nhất.",
+    "technical": "Ở 120 BPM, một nốt đen dài 500 ms. Với 96 PPQ một tick xấp xỉ 5,21 ms, còn 192 PPQ xấp xỉ 2,60 ms.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Tại sao phóng to vẫn không đặt nốt mịn hơn được trong FL?",
+      "condition": "Tạo hai dự án trống ở 120 BPM, chọn lần lượt 96 và 192 PPQ. Đặt hai tiếng gõ cách nhau bốn tick.",
+      "check": "So khoảng cách trên lưới khi phóng to và nghe hai cú có tách hơn ở mức 96 không. Có thể khó phân biệt bằng tai.",
+      "pitfall": "Tăng PPQ và chờ các nốt cũ tự vào đúng nhịp.",
+      "exception": "Hạ PPQ giữa dự án có thể dịch sự kiện đang ở giữa các mốc mới. Chỉ thử trên bản sao."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-zip",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm",
+    "locator": "Zipped loop package",
+    "title": "Project Archive",
+    "publisher": "Image-Line",
+    "topics": "zipped loop package gói zip đóng gói dự án gom sample chuyển dự án sang máy khác đóng gói project",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:40.433676+00:00",
+    "checksum": "4ce7cc51c0008bd8f29779a65b6d737b693f488d78ffd001fdc57803f2148bfe",
+    "section": "Project Archive · Zipped loop package",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong File, tìm tùy chọn xuất Zipped loop package. Lưu thành tên mới và kiểm tra tệp ZIP trên máy.",
+    "revision": "f69cc041d521a80a5d99a4c932524b693da95fa0d359dec3baf417935236b23f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm",
+    "concepts": [
+      "zipped loop package",
+      "gói zip",
+      "đóng gói dự án",
+      "gom sample",
+      "chuyển dự án sang máy khác",
+      "đóng gói project"
+    ],
+    "prerequisites": [
+      "Tệp FLP"
+    ],
+    "related_skills": [
+      "Quản lý sample"
+    ],
+    "objective": "Đóng gói dự án cùng sample để chuyển máy",
+    "beginner": "FLP lưu dự án. Gói ZIP giúp mang theo các tệp âm thanh mà dự án dùng.",
+    "technical": "Zipped loop package tập hợp FLP và sample liên quan. Kiểm tra riêng các thư viện do plugin quản lý.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao đóng gói project FL kèm các sample đã dùng?",
+      "condition": "Tạo dự án thử với hai tiếng tự thu ở hai thư mục. Đặt chúng luân phiên rồi tạo gói ZIP.",
+      "check": "Kiểm tra tên hai sample bên trong gói. Mở bản đóng gói và nghe lần lượt cả hai tiếng ở đúng vị trí.",
+      "pitfall": "Chỉ đổi đuôi FLP thành ZIP hoặc giả định bên trong có bộ cài plugin.",
+      "exception": "Nghe đủ trên máy hiện tại chưa chứng minh gói tự chạy ở máy khác. Kiểm tra plugin, thư viện ngoài và quyền chia sẻ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-pickup",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm",
+    "locator": "Pickup (takeover mode)",
+    "title": "MIDI Pickup",
+    "publisher": "Image-Line",
+    "topics": "pickup takeover takeover mode chế độ pickup nhảy giá trị nút bị nhảy vặn núm bị nhảy",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:42.572703+00:00",
+    "checksum": "a3c106e33f066ed152dc4e9cd213848815a6fbff31e45ce7848ee0b3c6acbbd7",
+    "section": "MIDI Pickup · Pickup (takeover mode)",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Bật Pickup trong MIDI Settings và xoay chậm qua mức hiện có của tham số được liên kết.",
+    "revision": "71a683c29e0509783b52085d908bba60733eeb4bda98267f950124fbd2ffd61a",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm",
+    "concepts": [
+      "pickup takeover",
+      "takeover mode",
+      "chế độ pickup",
+      "nhảy giá trị",
+      "nút bị nhảy",
+      "vặn núm bị nhảy"
+    ],
+    "prerequisites": [
+      "Liên kết núm MIDI"
+    ],
+    "related_skills": [
+      "Điều khiển tham số"
+    ],
+    "objective": "Tránh tham số nhảy khi chạm núm vật lý",
+    "beginner": "Núm trên bàn điều khiển có thể đang ở vị trí khác núm trên màn hình. Pickup đợi hai vị trí gặp nhau.",
+    "technical": "Trong takeover mode, đích chỉ bắt đầu đi theo khi giá trị điều khiển vật lý bắt kịp giá trị hiện tại.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao vặn núm MIDI mà giá trị không nhảy đột ngột?",
+      "condition": "Liên kết một núm tuyệt đối với cutoff, để âm lượng nhỏ. Đặt cutoff giữa thang bằng chuột, đưa núm qua điểm giữa từ phía thấp.",
+      "check": "Theo dõi khi nào cutoff bắt đầu đổi và khi nào tiếng sáng hơn. So hai lượt bật và tắt Pickup trên bản sao.",
+      "pitfall": "Tưởng núm mất kết nối vì mới xoay một chút mà chưa có phản ứng.",
+      "exception": "Núm xoay tương đối hoặc thiết bị có phản hồi vị trí có thể hoạt động khác."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-ghost",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "locator": "Ghost channels",
+    "title": "Piano roll Ghost Channels",
+    "publisher": "Image-Line",
+    "topics": "ghost channels ghost notes ghi chú bóng nốt mờ nốt bóng hiện nốt kênh khác nhìn nốt kênh khác",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:44.726102+00:00",
+    "checksum": "dc82d848eba6022b8bd6c9b5890cae28dbb3d55d1f99057df095930d948a1aeb",
+    "section": "Piano roll Ghost Channels · Ghost channels",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Đặt hai bè trong cùng Pattern. Mở Piano roll của bass, vào View và bật Ghost channels bằng Alt+V.",
+    "revision": "ce67a26e4fdec8b81990cacb3501efcf16daf2e805243a38f4fb08bdd457875e",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "concepts": [
+      "ghost channels",
+      "ghost notes",
+      "ghi chú bóng",
+      "nốt mờ",
+      "nốt bóng",
+      "hiện nốt kênh khác",
+      "nhìn nốt kênh khác"
+    ],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Xếp bè"
+    ],
+    "objective": "Nhìn nốt hợp âm khi viết bass ở kênh khác",
+    "beginner": "Những nốt mờ là mốc để so vị trí với bè khác khi viết câu của mình.",
+    "technical": "Ghost channels hiển thị nốt từ các Channel khác trong Pattern hiện tại. Editable ghosts là tùy chọn chỉnh sửa riêng.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao hiện nốt kênh khác trong Piano roll?",
+      "condition": "Đặt hợp âm Đô trưởng ở kênh đàn. Sang kênh bass, bật nốt mờ và vẽ Đô thấp trùng đầu hợp âm thứ hai.",
+      "check": "Nghe hai kênh cùng lúc rồi bật tắt lớp nốt mờ. Đầu bass phải giữ nguyên dù gợi ý biến mất.",
+      "pitfall": "Tưởng nốt mờ đã được sao chép vào bè bass.",
+      "exception": "Các kênh nằm ở Pattern khác có thể không xuất hiện trong lớp tham chiếu này."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-slide",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "locator": "Slide Toggle",
+    "title": "Piano roll Slide",
+    "publisher": "Image-Line",
+    "topics": "slide toggle slide note nốt slide trượt cao độ vuốt cao độ slide 808 trượt 808",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:46.480277+00:00",
+    "checksum": "2b07be40db2c098fe3fefefc3abc6f184e8577931b224813e12ed35096dbd7eb",
+    "section": "Piano roll Slide · Slide Toggle",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Dùng nhạc cụ hỗ trợ Slide. Vẽ một nốt dài, bật Slide Toggle rồi vẽ nốt đích chồng lên phần đang ngân.",
+    "revision": "74fe9a08dbe3dfc422a117ed658203748fc46d1a78ec898535bea6848abc88b6",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm",
+    "concepts": [
+      "slide toggle",
+      "slide note",
+      "nốt slide",
+      "trượt cao độ",
+      "vuốt cao độ",
+      "slide 808",
+      "trượt 808"
+    ],
+    "prerequisites": [
+      "Nốt ngân"
+    ],
+    "related_skills": [
+      "Cao độ"
+    ],
+    "objective": "Điều khiển thời gian trượt giữa hai cao độ",
+    "beginner": "Nốt dài tạo âm ban đầu. Nốt slide chỉ đường cho âm đó lướt đến cao độ mới.",
+    "technical": "Độ dài slide note quyết định thời gian trượt đến cao độ đích. Giữ hai nốt cùng nhóm màu trong phép thử.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vẽ nốt slide cho tiếng bass trong FL thế nào?",
+      "condition": "Dùng tiếng ngân, vẽ Đô dài hai phách. Sau nửa phách, thêm slide lên Sol. Thử độ dài một phần tư phách và một phách.",
+      "check": "Nghe xem bản nào tới Sol sớm hơn. Đối chiếu lúc kết thúc slide với lưới và phát lại khi tắt slide.",
+      "pitfall": "Vẽ mỗi nốt slide mà không có tiếng đang ngân bên dưới.",
+      "exception": "Một số plugin ngoài không phản hồi slide riêng của Piano roll. Kiểm tra hỗ trợ trước khi kết luận nốt sai."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-transpose",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "locator": "Transpose one octave up",
+    "title": "Piano roll Transpose",
+    "publisher": "Image-Line",
+    "topics": "transpose one octave transpose up transpose down nâng một quãng tám hạ một quãng tám dịch cả câu dịch cả đoạn nốt chuyển tông cả câu",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:44.726102+00:00",
+    "checksum": "dc82d848eba6022b8bd6c9b5890cae28dbb3d55d1f99057df095930d948a1aeb",
+    "section": "Piano roll Transpose · Transpose one octave up",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn đúng nhóm nốt. Nhấn Ctrl và mũi tên lên để nâng một quãng tám. Dùng mũi tên xuống với Ctrl để hạ lại.",
+    "revision": "ba41c780a99fdca33a0622e5ffec28d972ecf176b56dd6b6d00961946db98eb5",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "concepts": [
+      "transpose one octave",
+      "transpose up",
+      "transpose down",
+      "nâng một quãng tám",
+      "hạ một quãng tám",
+      "dịch cả câu",
+      "dịch cả đoạn nốt",
+      "chuyển tông cả câu"
+    ],
+    "prerequisites": [
+      "Chọn vùng nốt"
+    ],
+    "related_skills": [
+      "Quãng tám"
+    ],
+    "objective": "Dịch câu đàn theo quãng tám mà giữ tiết tấu",
+    "beginner": "Bạn nghe cùng một đường giai điệu ở vùng cao hơn mà không cần vẽ lại từng nốt.",
+    "technical": "Trong Piano roll, Ctrl cùng mũi tên lên hoặc xuống dịch một quãng tám. Shift cùng mũi tên lên hoặc xuống dịch một bán âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao nâng cả câu Piano roll lên một quãng tám?",
+      "condition": "Vẽ Đô Mi Sol và thêm một Đô thấp làm mốc ở cuối. Chỉ chọn ba nốt đầu rồi nâng một quãng tám.",
+      "check": "Đối chiếu cao độ tăng 12 bán âm ở ba nốt đầu. Nghe lại nhịp và kiểm tra nốt mốc cuối không đổi.",
+      "pitfall": "Dùng Shift rồi nghĩ câu đã lên đủ quãng tám.",
+      "exception": "Nhạc cụ chia vùng phím có thể đổi mẫu phát khi chuyển vùng. Thử bằng một tiếng đàn có cao độ rõ."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-glue",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "locator": "Glue contiguous",
+    "title": "Piano roll Glue",
+    "publisher": "Image-Line",
+    "topics": "glue contiguous piano roll glue gộp hai nốt gộp các nốt dán liền nốt ghép hai nốt nối hai nốt cùng cao độ",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:44.726102+00:00",
+    "checksum": "dc82d848eba6022b8bd6c9b5890cae28dbb3d55d1f99057df095930d948a1aeb",
+    "section": "Piano roll Glue · Glue contiguous",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Trong Piano roll, cho hai nốt cùng hàng chạm mép, chọn cả hai và dùng Glue bằng Ctrl+G.",
+    "revision": "aa4f1022eddc0aee40e6189263cbfc7b67025b7b5f7d4ee0e6a962ca1bd6d5dc",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm",
+    "concepts": [
+      "glue contiguous",
+      "piano roll glue",
+      "gộp hai nốt",
+      "gộp các nốt",
+      "dán liền nốt",
+      "ghép hai nốt",
+      "nối hai nốt cùng cao độ"
+    ],
+    "prerequisites": [
+      "Độ dài nốt"
+    ],
+    "related_skills": [
+      "Điểm phát âm"
+    ],
+    "objective": "Gộp các nốt liền nhau thành một lần phát",
+    "beginner": "Hai lần đánh cùng cao độ vẫn có thể nghe thành hai tiếng. Ghép thành một nốt dài để thử bỏ lần đánh thứ hai.",
+    "technical": "Glue ghép nốt tiếp giáp. Độ ngân nghe được còn phụ thuộc vào cách nhạc cụ duy trì âm sau khi nhận nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao gộp hai nốt cùng cao độ đang chạm nhau?",
+      "condition": "Dùng tiếng đàn ngân rõ đầu. Tạo hai nốt La dài một phách đứng sát nhau, nhân đôi câu rồi chỉ ghép cặp thứ hai.",
+      "check": "Đếm lần tiếng đàn bắt đầu lại. Nhìn xem cặp sau đã thành một nốt dài hai phách chưa.",
+      "pitfall": "Nhầm việc kéo dài đuôi âm với việc bỏ lệnh đánh lại.",
+      "exception": "Nếu hai nốt cách nhau một khe nhỏ, phóng to và kiểm tra hai mép trước khi ghép."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-rack-group",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Group selected",
+    "title": "Channel Rack Groups",
+    "publisher": "Image-Line",
+    "topics": "group selected nhóm kênh gom kênh nhóm channel gom trống lọc kênh nhóm nhạc cụ",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:48.443567+00:00",
+    "checksum": "2b621b319ecfe510cebe94ae2f2ee4b432a3096b21ae80df9761378d5aa2d83b",
+    "section": "Channel Rack Groups · Group selected",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn các Channel trống rồi dùng Group selected bằng Alt+G. Đặt tên dễ nhớ cho nhóm.",
+    "revision": "6768acb6676db5913d6d2863fb861fd3dad0d18c1df9560c0dec7cf801aea5b8",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "group selected",
+      "nhóm kênh",
+      "gom kênh",
+      "nhóm channel",
+      "gom trống",
+      "lọc kênh",
+      "nhóm nhạc cụ"
+    ],
+    "prerequisites": [
+      "Channel Rack"
+    ],
+    "related_skills": [
+      "Quản lý dự án"
+    ],
+    "objective": "Tìm nhanh các kênh trống trong Channel Rack",
+    "beginner": "Bạn có thể chỉ nhìn thấy những hàng cần sửa trong khi bài vẫn phát đủ các bè.",
+    "technical": "Group selected tổ chức Channel để lọc hiển thị. Thao tác này giữ nguyên đường âm thanh đến các Insert trong Mixer.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Gom kênh trống trong Channel Rack để dễ sửa ở đâu?",
+      "condition": "Tạo kick, clap và bass. Nhóm hai kênh trống, chọn bộ lọc của nhóm và thử đổi một bước clap.",
+      "check": "Nghe bass còn phát ở cả hai chế độ lọc, đối chiếu số Insert và trở về danh sách đầy đủ.",
+      "pitfall": "Dùng nhóm hiển thị để cố chỉnh âm lượng chung cho cả bộ trống.",
+      "exception": "Nếu đang solo hoặc mute thì phải kiểm tra các trạng thái đó riêng."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-loop-steps",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Loop step channels",
+    "title": "Channel Rack Loops",
+    "publisher": "Image-Line",
+    "topics": "loop step channels loop all channels lặp kênh ngắn lặp hàng trống lặp riêng một kênh lặp từng kênh lặp step",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:48.443567+00:00",
+    "checksum": "2b621b319ecfe510cebe94ae2f2ee4b432a3096b21ae80df9761378d5aa2d83b",
+    "section": "Channel Rack Loops · Loop step channels",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhấp phải biểu tượng Loop của Channel Rack. Thử Loop step channels trên một hàng nhập bằng Step Sequencer.",
+    "revision": "5f4255da595fbe6a9c9df8a8fbbdf16ca9c0b4a900df09a93591192a884e420d",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "loop step channels",
+      "loop all channels",
+      "lặp kênh ngắn",
+      "lặp hàng trống",
+      "lặp riêng một kênh",
+      "lặp từng kênh",
+      "lặp step"
+    ],
+    "prerequisites": [
+      "Step Sequencer"
+    ],
+    "related_skills": [
+      "Độ dài Pattern"
+    ],
+    "objective": "Lặp hàng trống ngắn trong một Pattern dài",
+    "beginner": "Cho một câu gõ ngắn chạy lại trong lúc bè dài vẫn tiếp tục.",
+    "technical": "Loop step channels lặp các Channel ở Step Mode theo bước. Loop all channels còn xét kênh Piano roll và dùng ranh giới phách.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao lặp hàng trống ngắn mà không cần chép thêm bước?",
+      "condition": "Tạo một hàng gõ bốn bước với tiếng ở bước đầu và một bè Piano roll dài hơn. So khi bật và tắt lặp kênh.",
+      "check": "Đếm số tiếng gõ trước khi bè dài quay về đầu. Kiểm tra kiểu nhập nốt của từng hàng.",
+      "pitfall": "Bật lặp vùng Playlist và chờ riêng hàng trống thay đổi.",
+      "exception": "Khi chỉ có một hàng ngắn, khó nhận ra sự khác biệt. Cần một bè dài làm mốc."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-swing-mix",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "locator": "Set swingmix for selected",
+    "title": "Channel Swing Mix",
+    "publisher": "Image-Line",
+    "topics": "set swingmix for selected swing mix swingmix swing từng kênh swing riêng swing cho hi hat chỉ swing",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:48.443567+00:00",
+    "checksum": "2b621b319ecfe510cebe94ae2f2ee4b432a3096b21ae80df9761378d5aa2d83b",
+    "section": "Channel Swing Mix · Set swingmix for selected",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Đặt Global Swing vừa phải trong Channel Rack. Dùng Set swingmix for selected để giảm mức đáp ứng của kênh cần giữ thẳng.",
+    "revision": "08edc7c8efdda28b73ec5fdd2d5c39b4f2e0cb7fc3e07f31a437cc481b9b62f6",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "concepts": [
+      "set swingmix for selected",
+      "swing mix",
+      "swingmix",
+      "swing từng kênh",
+      "swing riêng",
+      "swing cho hi hat",
+      "chỉ swing"
+    ],
+    "prerequisites": [
+      "Step Sequencer"
+    ],
+    "related_skills": [
+      "Groove"
+    ],
+    "objective": "Giữ kick thẳng và cho riêng hi-hat đung đưa",
+    "beginner": "Hãy coi kick như mốc đều và nghe tiếng hi-hat chen giữa các mốc đó.",
+    "technical": "Mức swing từng Channel điều chỉnh phần tác động của Global Swing. Khi mức toàn cục bằng không, tăng riêng kênh chưa tạo độ trễ.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao chỉnh swing riêng cho hi-hat trong FL?",
+      "condition": "Cho hai kênh gõ cùng lưới bước liên tiếp. Để Swing Mix của kick bằng không và đổi mức của hi-hat giữa không và tối đa.",
+      "check": "Nghe các tiếng xen kẽ của hi-hat lệch khỏi kick rồi trở về trùng nhau khi tắt Global Swing.",
+      "pitfall": "Chỉ đặt nốt trên các bước không chịu ảnh hưởng rồi kết luận núm không hoạt động.",
+      "exception": "Khoảng trống có thể thay đổi khi các nốt dài chồng nhau. Dùng tiếng gõ ngắn để thử trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-slip",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "Slip Edit",
+    "title": "Playlist Slip",
+    "publisher": "Image-Line",
+    "topics": "slip edit trượt nội dung dịch nội dung clip trượt bên trong clip giữ mép clip giữ nguyên mép",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:50.201078+00:00",
+    "checksum": "b49c9e27525e38038ca36d47e220e260978a0cd01fc255036e9e3b9ab12ce654",
+    "section": "Playlist Slip · Slip Edit",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Chọn Slip Edit bằng phím S trên Playlist. Kéo bên trong một Clip đã cắt ngắn và nghe lại đầu câu.",
+    "revision": "23051a0e48264326827eed1e9ed3d78e4b0d398c99954549ccf4b2bd2242bf06",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "slip edit",
+      "trượt nội dung",
+      "dịch nội dung clip",
+      "trượt bên trong clip",
+      "giữ mép clip",
+      "giữ nguyên mép"
+    ],
+    "prerequisites": [
+      "Audio Clip"
+    ],
+    "related_skills": [
+      "Cắt ghép"
+    ],
+    "objective": "Dời tiếng bên trong Clip mà giữ hai mép",
+    "beginner": "Khung vẫn nằm ở chỗ cũ, phần âm thanh phát bên trong khung thay đổi.",
+    "technical": "Slip Edit dịch nội dung theo thời gian tương đối so với hai mép Clip. Bản nguồn cần có phần dư để dịch.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao dịch nội dung clip nhưng giữ khung trên Playlist?",
+      "condition": "Dùng một đoạn tự thu gồm vài tiếng gõ khác nhau. Rút ngắn hai đầu, nhân đôi rồi trượt nội dung bản thứ hai.",
+      "check": "So hai mép với vạch ô. Nghe tiếng gõ nào bây giờ phát đầu tiên và hoàn tác để đối chiếu.",
+      "pitfall": "Kéo cả Clip sang ô khác bằng công cụ di chuyển.",
+      "exception": "Với Clip chiếm toàn bộ chiều dài nguồn, không còn khoảng dư như phép thử."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "fl-consolidate",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "locator": "Consolidate track/s",
+    "title": "Playlist Consolidation",
+    "publisher": "Image-Line",
+    "topics": "consolidate track consolidate tracks đóng băng track gộp track thành audio gộp clip thành audio gom clip thành audio kết xuất một hàng",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:50.201078+00:00",
+    "checksum": "b49c9e27525e38038ca36d47e220e260978a0cd01fc255036e9e3b9ab12ce654",
+    "section": "Playlist Consolidation · Consolidate track/s",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "note": "Nhấp phải tiêu đề hàng Playlist, chọn Consolidate track/s. Chọn From song start nếu muốn giữ khoảng trống từ đầu bài.",
+    "revision": "0de09258b9030e1aad7faf94fb6a52ed71b3248655539b289aa6826b4ab7b38f",
+    "review": "Codex · locator and original PC exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm",
+    "concepts": [
+      "consolidate track",
+      "consolidate tracks",
+      "đóng băng track",
+      "gộp track thành audio",
+      "gộp clip thành audio",
+      "gom clip thành audio",
+      "kết xuất một hàng"
+    ],
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Kết xuất âm thanh"
+    ],
+    "objective": "Gom một hàng Playlist thành âm thanh có mốc bắt đầu rõ",
+    "beginner": "Bạn có thể nghe một Clip mới thay cho nhiều đoạn rời trên cùng hàng và vẫn giữ các đoạn cũ để đối chiếu.",
+    "technical": "Consolidate kết xuất các Clip của hàng được chọn và tắt các Clip nguồn. From track start lấy mốc Clip đầu, còn From song start lấy đầu Playlist.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao gộp các clip trên một hàng Playlist thành audio?",
+      "condition": "Đặt hai đoạn ở ô ba và năm của một hàng thử. Gom từ đầu bài, giữ nguyên các tùy chọn hiệu ứng và nghe lại.",
+      "check": "Xem mép trái Clip mới ở đầu Playlist. Đảo lượt nghe nguồn và bản gom, xác nhận tiếng đầu vẫn ở ô ba.",
+      "pitfall": "Bật nguồn lẫn bản gom cùng lúc rồi tưởng bản mới to hơn.",
+      "exception": "Đường qua Mixer và hiệu ứng khi kết xuất có thể thay đổi âm sắc. Kiểm tra định tuyến trước khi so."
+    },
+    "evidence": "technical"
   }
 ]

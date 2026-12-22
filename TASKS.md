@@ -782,3 +782,14 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 - Bổ sung 13 cặp A/B gắn với 13 bài Image-Line, nâng tổng lên 70. Các cặp dùng tín hiệu tự tổng hợp, chỉ tạo khi yêu cầu và kiểm tra lại quyền trước khi phát. Dùng bộ lọc Chỉ FL Studio và Có mẫu A/B, chọn Flam, nghe B, thử giấu đáp án rồi chuyển bài.
 - flAudio1 10/10, flSoundPC 12/12, đã xem ảnh fl-audio và fl-flam, flSoundLint lint và 30 kiểm thử đạt. flFull35 1800 đạt, một lỗi do hàm thay thế trong kiểm thử rerank chưa nhận khóa daw. Sửa chữ ký hàm thay thế, flSoundReg 98/98 đạt. Chờ chạy lại toàn bộ sau phần học liệu.
+
+### 2026-12-22 · Bổ sung 15 bài Image-Line và lối vào cho người mới
+
+- flSourcesVerified xác minh 15 vị trí. Soạn 15 bài với tình huống khác nhau và thêm 30 cách hỏi công khai. Thư viện có 424 bài, 136 thuộc FL Studio. Đã kiểm tra lại 272 đầu vào gồm câu hỏi và mục tiêu của từng bài FL trên chỉ mục 100723c4bbf7. Không dùng kết quả đó thay cho kiểm định độc lập.
+- flActionsPC 22/22. Xem ảnh và sửa khoảng trống ở hàng Bắt đầu với FL Studio. flPolish 2/2, dựng giao diện, lint và 30 kiểm thử đạt. flOllamaTest đối chiếu 18 câu trên Edge ở cả hai chế độ và ba bài có mẫu âm, không có lỗi.
+- flComplete35 có 1809 đạt và 7 lỗi. Sáu lỗi liên quan tới câu hỏi đảo quãng bị hiểu thành lệnh chuyển cao độ, một lỗi do thiếu mục từ tương ứng với quy tắc nhận diện. Thu hẹp quy tắc chuyển quãng tám, bổ sung từ điển, thêm hồi quy nhạc lý. flTheoryFix đạt 150/150. Chỉ mục mới 6b84da888546. flHttpLatest mở đúng nguồn cho cả 424 thẻ. Đang kiểm tra lại toàn bộ.
+
+### 2026-12-22 · Kiểm tra cuối đợt FL Studio
+
+- flFinal35 chạy đủ bộ trước thay đổi cuối về luyện tai, 1817 đạt với hai cảnh báo thư viện. flFullPC 94/95 qua, ca nghe nhiễu trắng và hồng chờ nút A/B quá hạn. Xác định bộ lọc phần mềm đã loại cả bài luyện tai phát ngay trong Coach có hướng dẫn bổ sung từ Audacity. Đã cho phép bài luyện tai khi không yêu cầu phần mềm đích danh. flEarCheck đạt 56/56 gồm kiểm thử mới cho tình huống này, flEarPC 4/4 gồm ca lỗi trước. Không cộng các lượt chạy lại vào số ca độc lập.
+- flReadyHttp 424/424 thẻ đúng nguồn, 272/272 đầu vào công khai từ bài Image-Line trả đúng chương. flCurrentEdge trên 8816 chạy 18 câu ở cả chế độ ngoại tuyến và Ollama qwen2.5:0.5b, đối chiếu nguồn, giới hạn và thử phát A/B cho Flam, Chopper và Articulate. Đã xem ảnh. flFinalGates dev 150/150, held 126/150 nguồn đúng đầu, 138/150 trong ba, MRR 0,8778. P3 vẫn FAIL. Chưa nghiệm thu P9.

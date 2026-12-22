@@ -632,3 +632,34 @@ main .studioTitle + p {
   outline: 2px solid #c4a7ff;
   opacity: 1;
 }
+
+.teacherDesk > .tools:not(.sessionActions) {
+  align-items: flex-end;
+}
+.teacherDesk .flStarters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.teacherDesk .flStarters strong {
+  margin: 0 6px 0 0;
+  padding: 0;
+  color: #fac79a;
+  font-size: 14px;
+}
+.teacherDesk .flStarters button {
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 18px;
+  border-color: #48617f;
+  background: #1a2b43;
+  color: #d4e6ff;
+  font-size: 14px;
+}
+.teacherDesk .flStarters button:hover {
+  background: #2c4160;
+  border-color: #859fc5;
+  color: #fff;
+}

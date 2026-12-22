@@ -157,7 +157,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     scale_snap=scale_input or has("snap (?:to scale|incoming midi|pr notes)") or (
         has("fl|fl studio|piano roll") and has("theo gam|theo thang am|dung gam|vao gam|theo am giai|vao thang am")
     )
-    if not (roll_tool or moving_knob or scale_input) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
+    playback_mode = ((has("pat") and has("song")) or
+                     (has("patterns?") and has("bam play|nhan play|chi nghe|chi phat|song mode|che do song")))
+    if not (roll_tool or moving_knob or scale_input or playback_mode) and has("patterns?") and not has("ableton|pattern toggles|midi|record|ghi|song forms?|arrangement|bo cuc|cau truc|intro|diep khuc"):
         return lesson("pattern","fl-pattern")
     if not scale_snap and (has("midi|ban phim|keyboard") or (has("controller") and not has("peak controller|formula controller"))):
         if has("tre|latency|delay|buffer"):

@@ -84,3 +84,40 @@ test("PC Studio starts in FL, respects explicit choices and restores a project's
     expect(faults).toEqual([]);
   },
 );
+
+test("PC FL shortcuts open Image-Line chapters and keep custom DAW notes local", { tag: "@pc" },
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const editor = coach.getByRole("combobox", { name: "DAW chính" });
+    const starters = coach.getByRole("group", { name: "Bắt đầu với FL Studio" });
+    await expect(starters).toBeVisible();
+    await coach.screenshot({ path: info.outputPath("fl-start.png") });
+    for (const [label, topic] of [
+      ["Phát cả bài", "transport"], ["Gõ nhịp đặt BPM", "tempo"],
+      ["Hiện nốt mờ", "ghost"], ["Tạo nhấn hi-hat", "velocity"],
+    ]) {
+      const next = page.waitForResponse((r) => r.url().includes("/mix-coach?"));
+      await starters.getByRole("button", { name: label }).click();
+      const reply = await next;
+      expect(new URL(reply.url()).searchParams.get("size")).toBe("0");
+      expect((await reply.json()).sources[0].id).toContain("fl-" + topic + ":");
+      const article = coach.locator("article");
+      await expect(article.locator("a[href*='image-line.com']")).toHaveCount(1);
+      if (topic === "transport")
+        await article.screenshot({ path: info.outputPath("fl-transport.png") });
+      await coach.getByRole("button", { name: "Cuộc trò chuyện mới" }).click();
+    }
+    await editor.selectOption("other");
+    await expect(starters).toHaveCount(0);
+    await coach.getByLabel("Tên DAW").fill("FL workshop private");
+    const request = page.waitForRequest((r) => r.url().includes("/mix-coach?"));
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    await input.fill("Ngũ cung");
+    await input.press("Enter");
+    const body = decodeURIComponent((await request).headers()["x-question"]);
+    expect(JSON.parse(body).daw).toBe("other");
+    expect(body).not.toContain("private");
+  },
+);

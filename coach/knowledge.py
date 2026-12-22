@@ -515,6 +515,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     # named plugins and explicit questions independent of the stored preference.
     preferred = "" if hosts else daw
     web="Web Audio" in hosts
+    catalog_rows = catalog()
+    # A listening comparison plays inside Coach even if its reference
+    # exercise uses another editor. Explicit software names still win.
+    ear_lessons = {r["id"] for r in catalog_rows if r["skill"] == "ear"} if preferred else set()
     def compatible(sid: str, daw: str | None = None) -> bool:
         if sid == "lm-ride-variations" and original & {
             "len cao", "xuong thap", "dich tong", "nua cung", "ban cung", "chuyen tong", "dich cao do",
@@ -530,13 +534,12 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
             return False
         if sid=="fl-velocity" and non_drum:
             return False
-        if preferred and workstation(sid) not in (None, preferred):
+        if preferred and sid not in ear_lessons and workstation(sid) not in (None, preferred):
             return False
         return matches_platform(hosts,sid,daw)
     # A complete public study-card label can contain a generic tool
     # name (e.g. Quantize). Check the real indexed chapter before inferring a host.
     from .exercise_match import matching_exercise, matching_label
-    catalog_rows = catalog()
     label = matching_label(query, catalog_rows)
     if label:
         sid, section = label

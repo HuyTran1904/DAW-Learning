@@ -224,3 +224,9 @@ b0da584 xử lý 19-tone, lưu bản thu theo dự án và cách diễn đạt t
 Sau 8492254, chọn FL Studio mặc định trong Studio. Đã thử chuyển DAW, hỏi đích danh Live và khôi phục dự án trên Edge. Xem flDeskPC3 và flPref2 trong .local-grading/road35. API cũ không gửi daw vẫn giữ hành vi cũ. Ưu tiên phát triển bài nghe từ hướng dẫn Image-Line.
 
 Đã kiểm tra 13 cặp âm thanh FL Studio, tổng 70 cặp. flFull35 có một lỗi chữ ký trong test_hybrid35, đã sửa và kiểm tra lại nhóm liên quan. flSourcesVerified xác minh 15 vị trí từ 8 trang Image-Line sau lỗi kết nối của flSourcesPC.
+
+### 2026-12-22 · FL Studio và MIDI đủ số lượng theo phân bổ
+
+aee6b12 chọn DAW theo hồ sơ, aa80be1 bổ sung 13 cặp nghe và bộ lọc. 15 bài mới tự biên soạn, xác minh 15 vị trí tại Image-Line trong flSourcesVerified. Chỉ mục 6b84da888546 có 136 bài từ Image-Line trên các nhóm kỹ năng, 80/80 bài thuộc nhóm FL Studio và MIDI, 416/500 theo toàn bộ phân bổ. flFinalGates giữ P3 FAIL với 126/150 đầu, 138/150 trong ba, MRR 0,8778. Dialogue, scope, fresh, validation, test, holdout, blind qua. Chưa có đánh giá độc lập của giáo viên, người học hay kiểm thử trực tiếp thao tác trên bản cài FL Studio.
+
+Kiểm thử cuối xem TASKS.md. flFinal35 1817 đạt, flFullPC 94/95. Đã sửa bộ lọc bài luyện tai, chạy lại flEarCheck 56/56 và flEarPC 4/4. flReadyHttp xác nhận 424 thẻ và 272 đầu vào công khai của FL. flCurrentEdge thử cả chế độ ngoại tuyến và mô hình cục bộ trên cùng chỉ mục. Bản thử riêng ở cổng 8816.

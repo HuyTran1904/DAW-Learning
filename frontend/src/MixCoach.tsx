@@ -12,10 +12,18 @@ import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
 
+const flStarters = [
+  ["Phát cả bài", "Vì sao bấm Play mà chỉ nghe một Pattern?"],
+  ["Gõ nhịp đặt BPM", "Làm sao gõ theo ý tưởng để đặt BPM trong FL?"],
+  ["Hiện nốt mờ", "Làm sao hiện nốt kênh khác trong Piano roll?"],
+  ["Tạo nhấn hi-hat", "Đổi lực hi-hat có tạo điểm nhấn khi giữ nguyên lưới?"],
+] as const;
+
 // Only send known editor names. Legacy free-text preferences stay on this device.
 function mainDaw(value: string): NonNullable<CoachQuestion["daw"]> {
   const label = value.trim().toLowerCase();
-  if (!label || /^(?:fl(?:\s*studio)?|fruity loops)(?:\s*\d[\d.]*)?$/.test(label)) return "FL Studio";
+  if (!label || /^(?:fl(?:\s*studio)?|fruity loops)(?:\s*\d[\d.]*)?(?: (?:producer|signature|fruity|all plugins) edition)?$/.test(label))
+    return "FL Studio";
   if (/^(?:ableton(?: live)?|live)(?:\s*\d[\d.]*)?$/.test(label)) return "Ableton Live";
   return label === "audacity" ? "Audacity" : "other";
 }
@@ -106,7 +114,8 @@ export function MixCoach({
   const bInput = useRef<HTMLInputElement>(null);
   const pending = useRef<AbortController | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(blank);
-  const daw = mainDaw(prefs.daw);
+  const [editingDaw, setEditingDaw] = useState(false);
+  const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<StudyCard>();
   const session = useRef<{ previous: string; marker: number[]; symbol?: string }>({
@@ -134,6 +143,7 @@ export function MixCoach({
     advance((n) => n + 1);
     clearAttachment?.();
     clearTurn();
+    setEditingDaw(false);
     setPrefs(blank);
     style("");
     ask(initialQuestion);
@@ -423,6 +433,8 @@ export function MixCoach({
                   maxLength={120}
                   value={prefs.daw === "other" ? "" : prefs.daw}
                   placeholder="Tên trên hồ sơ"
+                  onFocus={() => setEditingDaw(true)}
+                  onBlur={() => setEditingDaw(false)}
                   onChange={(e) => setPrefs({ ...prefs, daw: e.target.value || "other" })}
                 />
               </label>
@@ -549,6 +561,23 @@ export function MixCoach({
           )}
         </div>
       </form>
+      {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
+        <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
+          <strong>Bắt đầu với FL Studio</strong>
+          {flStarters.map(([label, prompt]) => (
+            <button
+              type="button"
+              key={label}
+              onClick={() => {
+                readOnly(true);
+                void submit(undefined, prompt);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div hidden={focus} className="coachPanels">
         {!ear && (
           <div className="memoryBox">

@@ -116,7 +116,7 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="", *, daw: str
     hosts=kb.platforms(kb.phrases(query))
     dense=[r for r in dense if kb.matches_platform(hosts,r["id"],r.get("daw"))]
     if daw and not hosts:
-        dense = [r for r in dense if kb.workstation(r["id"]) in (None, daw)]
+        dense = [r for r in dense if r["skill"] == "ear" or kb.workstation(r["id"]) in (None, daw)]
     if intent.source:
         dense=[r for r in dense if r["id"]==intent.source]
     combined=fuse(lex,dense[:5],{r["id"] for r in rows+lex})

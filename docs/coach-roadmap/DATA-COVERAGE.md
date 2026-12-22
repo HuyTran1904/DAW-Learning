@@ -527,3 +527,20 @@ Tám nguồn mới từ Audacity Manual, đối chiếu từng vị trí qua mas
 - [Exporting multiple audio files · Split files based on](https://manual.audacityteam.org/man/export_multiple.html) · Tách các bài trong bản master album theo nhãn.
 - [Export Audio · Export Range](https://manual.audacityteam.org/man/file_export_dialog.html) · Giữ đúng phần đầu và đuôi bản master.
 - [Metadata Tags Editor · Tag and Value fields](https://manual.audacityteam.org/man/metadata_editor.html) · Soát tên nghệ sĩ và thứ tự bài trên tệp giao.
+
+## FL Studio trên PC · 22/12/2026
+
+Bổ sung 15 bài thực hành từ 8 trang Image-Line. Collector xác minh từng mục trong flSourcesVerified/collection.json. Bảy trang đã được dùng cho thao tác khác nên tổng số URL bài riêng tăng từ 373 lên 374. Mỗi bài có câu hỏi, giải thích hai cấp, thao tác thử, điều kiện nghe, phép đối chiếu, lỗi thường gặp và giới hạn riêng. Chỉ lưu metadata, checksum và bài tự biên soạn. Chưa có thẩm định chuyên môn và chưa chạy thao tác trực tiếp trong FL Studio.
+
+| Tài liệu | Thao tác có thể kiểm tra |
+| --- | --- |
+| [Toolbar](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm) | So PAT và SONG, đặt tốc độ bằng Tap |
+| [Project General Settings](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm) | Đặt số chỉ nhịp, kiểm tra độ phân giải PPQ |
+| [File](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm) | Đóng gói FLP và sample |
+| [MIDI Settings](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm) | Kiểm tra điểm bắt đầu điều khiển của Pickup |
+| [Piano roll Menu](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm) | Xem nốt mờ, chuyển quãng tám và ghép nốt |
+| [Piano roll](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) | Điều khiển thời gian trượt của Slide |
+| [Channel Rack](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm) | Nhóm kênh, lặp hàng ngắn và điều chỉnh Swing Mix riêng |
+| [Playlist](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) | Dịch nội dung trong khung và kết xuất hàng |
+
+Chạy `python -m tools.coverage35` để đếm lại. 426 bản ghi, 424 bài thực hành, 416/500 theo phân bổ, 8 bổ trợ, 17 nhà xuất bản chính. 136 bài thuộc tài liệu FL Studio trên nhiều nhóm kỹ năng. Riêng nhóm FL Studio và MIDI đã có 80/80. Không tính 13 cặp A/B mới thành bài giảng riêng.
