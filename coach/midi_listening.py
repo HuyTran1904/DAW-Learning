@@ -84,18 +84,23 @@ def _events(tool: str, changed: bool) -> Iterable[Note]:
 
 
 def synthesize(tool: str, changed: bool, rate: int) -> Audio:
-    signal = np.zeros(rate * 3)
     if tool == "lfo":
-        t = np.arange(len(signal)) / rate
+        t = np.arange(rate * 3) / rate
         # Integrate the frequency contour so the carrier keeps a continuous phase.
         phase = 440*t + (10*(1 - np.cos(4*np.pi*t))/(4*np.pi) if changed else 0.)
         return np.sin(2*np.pi*phase) * np.clip(np.minimum(t, t[::-1]) / .012, 0., 1.)
-    for start, length, pitch, gain in _events(tool, changed):
+    return synthesize_notes(_events(tool, changed), rate,
+                            decay=tool in {"ornament", "shaper", "warp", "rhythm", "strum"})
+
+
+def synthesize_notes(notes: Iterable[Note], rate: int, *, decay: bool = False) -> Audio:
+    signal = np.zeros(rate * 3)
+    for start, length, pitch, gain in notes:
         offset = round(rate * start / 1000)
         t = np.arange(round(rate * length / 1000)) / rate
         fade = np.minimum(t, t[::-1])
         envelope = np.sin(np.pi/2 * np.clip(fade / .008, 0., 1.))**2
-        if tool in {"ornament", "shaper", "warp", "rhythm", "strum"}:
+        if decay:
             envelope *= np.exp(-12*t)
         phase = 2*np.pi * (440 * 2**((pitch-69)/12)) * t
         signal[offset:offset + len(t)] += gain * envelope * (np.sin(phase) + .13*np.sin(2*phase))

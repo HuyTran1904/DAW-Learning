@@ -222,3 +222,5 @@ b0da584 xử lý 19-tone, lưu bản thu theo dự án và cách diễn đạt t
 ### 2026-12-22 · Studio PC theo DAW chính
 
 Sau 8492254, chọn FL Studio mặc định trong Studio. Đã thử chuyển DAW, hỏi đích danh Live và khôi phục dự án trên Edge. Xem flDeskPC3 và flPref2 trong .local-grading/road35. API cũ không gửi daw vẫn giữ hành vi cũ. Ưu tiên phát triển bài nghe từ hướng dẫn Image-Line.
+
+Đã kiểm tra 13 cặp âm thanh FL Studio, tổng 70 cặp. flFull35 có một lỗi chữ ký trong test_hybrid35, đã sửa và kiểm tra lại nhóm liên quan. flSourcesVerified xác minh 15 vị trí từ 8 trang Image-Line sau lỗi kết nối của flSourcesPC.

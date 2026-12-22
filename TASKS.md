@@ -777,3 +777,8 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 - Hồ sơ trống chọn FL Studio. Coach nhận lựa chọn từ Studio, giữ tên DAW riêng trên máy và ưu tiên câu hỏi gọi đích danh phần mềm. Thư viện mở đầu bằng Channel Rack, Piano roll, Playlist và Mixer. Bộ lọc dựa trên nguồn hiện hành, 121 bài FL Studio trong 409 bài. Không gắn nhãn Live lên giáo trình nhạc lý của cùng nhà xuất bản.
 - flPreferenceRed 11 lỗi trước khi sửa. flPref2 153 đạt. flDeskLint1 lint và 30 kiểm thử giao diện đạt. flDeskPC1 và flDeskPC2 lộ lỗi bộ chọn kiểm thử nhãn và nút xóa bộ lọc. Đã sửa, flDeskPC3 12/12 qua, kiểm tra ảnh 1366×768. Phép thử lặp lại là hỏi cách chèn tiếng gõ nhẹ trước snare, sau đó thêm “trong Ableton”, kiểm tra hai nguồn khác nhau và mở lại hồ sơ. P3 và P9 chưa đạt.
+
+### 2026-12-22 · Bài nghe FL Studio
+
+- Bổ sung 13 cặp A/B gắn với 13 bài Image-Line, nâng tổng lên 70. Các cặp dùng tín hiệu tự tổng hợp, chỉ tạo khi yêu cầu và kiểm tra lại quyền trước khi phát. Dùng bộ lọc Chỉ FL Studio và Có mẫu A/B, chọn Flam, nghe B, thử giấu đáp án rồi chuyển bài.
+- flAudio1 10/10, flSoundPC 12/12, đã xem ảnh fl-audio và fl-flam, flSoundLint lint và 30 kiểm thử đạt. flFull35 1800 đạt, một lỗi do hàm thay thế trong kiểm thử rerank chưa nhận khóa daw. Sửa chữ ký hàm thay thế, flSoundReg 98/98 đạt. Chờ chạy lại toàn bộ sau phần học liệu.

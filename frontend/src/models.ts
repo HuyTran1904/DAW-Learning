@@ -502,6 +502,7 @@ export type StudyCard = {
   section: string;
   terms?: Array<string> | null;
   daw?: string | null;
+  listening?: boolean | null;
 };
 export type Submission = {
   attempt_id: string;

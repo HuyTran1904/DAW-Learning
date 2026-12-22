@@ -44,7 +44,7 @@ def test_reranking_does_not_copy_similarity_to_sibling_sections(
 ) -> None:
     first = next(r for r in kb.catalog() if can_embed(r))
     second = dict(first, section="alternate")
-    monkeypatch.setattr(kb, "search", lambda *args: ("v", [second, first]))
+    monkeypatch.setattr(kb, "search", lambda *args, **kwargs: ("v", [second, first]))
     monkeypatch.setattr(kb, "lookup", lambda *args: ("v", [first, second]))
     monkeypatch.setattr(kb, "active", lambda root: "v")
     monkeypatch.setattr(hybrid, "rank_dense", lambda *args: [

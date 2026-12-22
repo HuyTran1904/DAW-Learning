@@ -199,6 +199,7 @@
 }
 
 .teacherDesk .studyShelf .shelfDaw {
+  gap: 7px;
   border-color: #566f91;
   background: #20314a;
   color: #e0edff;
@@ -220,4 +221,8 @@
   background: #293f52;
   color: #9be5e1;
   letter-spacing: normal;
+}
+.shelfItems small .shelfPair {
+  background: #353557;
+  color: #dacdff;
 }

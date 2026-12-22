@@ -267,8 +267,10 @@ def create_app(path: Path) -> FastAPI:
         return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
 
     @api.get("/study-cards", response_model_exclude_none=True)
-    def study_list(include_terms: bool = False, include_daw: bool = False) -> list[StudyCard]:
-        return study_cards(knowledge.DEFAULT, include_terms=include_terms, include_daw=include_daw)
+    def study_list(include_terms: bool = False, include_daw: bool = False,
+                   include_listening: bool = False) -> list[StudyCard]:
+        return study_cards(knowledge.DEFAULT, include_terms=include_terms, include_daw=include_daw,
+                           include_listening=include_listening)
 
     @api.post("/coach-input")
     def coach_input(item: mix_coach.Question) -> bool:

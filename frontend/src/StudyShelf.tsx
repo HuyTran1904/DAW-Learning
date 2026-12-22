@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronRight, Search, X } from "lucide-react";
+import { BookOpen, ChevronRight, Headphones, Search, X } from "lucide-react";
 import type { StudyCard } from "./models";
 import "./studyShelf.css";
 
@@ -38,6 +38,7 @@ export function StudyShelf({
   const [cards, setCards] = useState<StudyCard[]>();
   const [error, fail] = useState(false);
   const [query, find] = useState("");
+  const [listening, setListening] = useState(false);
   const [onlyDaw, restrict] = useState(false);
   const [group, filter] = useState("");
 
@@ -50,7 +51,7 @@ export function StudyShelf({
     }, 15000);
     async function load() {
       try {
-        const response = await fetch("/api/v1/study-cards?include_terms=true&include_daw=true", {
+        const response = await fetch("/api/v1/study-cards?include_terms=true&include_daw=true&include_listening=true", {
           signal: controller.signal,
         });
         if (!response.ok) throw Error();
@@ -75,6 +76,7 @@ export function StudyShelf({
   }, [open, attempt]);
 
   const count = cards?.filter((card) => card.daw === daw).length ?? 0;
+  const pairs = cards?.filter((c) => c.listening && (!onlyDaw || c.daw === daw)).length ?? 0;
   const indexed = useMemo(() => (cards ?? []).map((card) => ({
     card,
     priority: card.daw === daw
@@ -93,7 +95,7 @@ export function StudyShelf({
   const contains = (text: string, term: string) => (" " + text + " ").includes(" " + term + " ");
   const groups = new Map<string, number>();
   const matches = indexed.flatMap(({ card, text, aliases }) => {
-    if (onlyDaw && card.daw !== daw) return [];
+    if ((onlyDaw && card.daw !== daw) || (listening && !card.listening)) return [];
     const exact = normalized && contains(text, normalized);
     const alias = normalized ? aliases.find(({ key }) => contains(key, normalized)) : undefined;
     const partial = parts.every((part) =>
@@ -149,6 +151,7 @@ export function StudyShelf({
         onClose={() => {
           setOpen(false);
           restrict(false);
+          setListening(false);
           setCards(undefined);
           update("", "");
         }}
@@ -156,6 +159,21 @@ export function StudyShelf({
         <div className="shelfHeader">
           <BookOpen aria-hidden="true" size={23} />
           <h3>Chọn bài cùng Coach</h3>
+          {cards && (
+            <button
+              type="button"
+              className="shelfDaw"
+              aria-pressed={listening}
+              onClick={() => {
+                setListening(!listening);
+                update(query, group);
+                input.current?.focus();
+              }}
+            >
+              <Headphones aria-hidden="true" size={16} />
+              Có mẫu A/B · {pairs}
+            </button>
+          )}
           {daw && count > 0 && (
             <button
               type="button"
@@ -228,7 +246,7 @@ export function StudyShelf({
                 {results.length === 0 && (
                   <>
                     <p>Không tìm thấy bài phù hợp với bộ lọc này.</p>
-                    <button type="button" onClick={() => { restrict(false); update("", ""); input.current?.focus(); }}>
+                    <button type="button" onClick={() => { restrict(false); setListening(false); update("", ""); input.current?.focus(); }}>
                       Xóa bộ lọc
                     </button>
                   </>
@@ -240,7 +258,8 @@ export function StudyShelf({
                     onClick={() => openLesson(card)}
                   >
                     <small>
-                      {card.daw && <b>{card.daw}</b>}
+                      {card.daw && <b className="shelfHost">{card.daw}</b>}
+                      {card.listening && <b className="shelfPair">A/B</b>}
                       {flStart.get(card.topic) ?? card.group} · {card.publisher}{label && ` · ${label}`}
                     </small>
                     <strong>{card.objective}</strong>

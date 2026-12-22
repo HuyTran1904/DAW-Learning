@@ -5,7 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.signal import butter, fftconvolve, sosfilt
 
-from . import harmony_listening
+from . import fl_listening, harmony_listening
 from .score_example import Contrast, OCTAVE
 from .midi_listening import CUES, synthesize
 
@@ -22,6 +22,8 @@ class Comparison:
 
 
 LESSONS = {
+    **{sid: Comparison("A · " + first, "B · " + second, prompt)
+       for sid, (first, second, prompt) in fl_listening.CUES.items()},
     "lm-19-tone": Comparison("A · " + OCTAVE.a.name, "B · " + OCTAVE.b.name, OCTAVE.prompt),
     **{sid: Comparison("A · " + study.a.name, "B · " + study.b.name, study.prompt)
        for sid, study in harmony_listening.STUDIES.items()},
@@ -176,6 +178,8 @@ def _pair(sid: str) -> tuple[Audio, Audio]:
     if study := harmony_listening.STUDIES.get(sid):
         return (harmony_listening.synthesize(study.a, RATE, SECONDS),
                 harmony_listening.synthesize(study.b, RATE, SECONDS))
+    if sid in fl_listening.CUES:
+        return fl_listening.synthesize(sid, False, RATE), fl_listening.synthesize(sid, True, RATE)
     if sid.startswith("live-midi-"):
         tool = sid.removeprefix("live-midi-")
         return synthesize(tool, False, RATE), synthesize(tool, True, RATE)

@@ -48,12 +48,15 @@ def test_explicit_selection_and_followup_keep_source(library: Path) -> None:
 def test_no_stale_workstation_lesson_or_untrusted_preference(tmp_path: Path) -> None:
     with pytest.raises(ValidationError):
         Question(question="Chopper", daw="FL Studio / private notes")
-    cards = study_cards(tmp_path, include_daw=True)
+    cards = study_cards(tmp_path, include_daw=True, include_listening=True)
+    from coach.mix_examples import LESSONS
+    assert {card.topic for card in cards if card.listening} == {"ref-" + key for key in LESSONS}
     labels = {card.topic: card.daw for card in cards}
     assert labels["ref-fl-chopper"] == "FL Studio"
     assert labels["ref-live-midi-span"] == "Ableton Live"
     assert all(not daw for key, daw in labels.items() if key.startswith("ref-lm-"))
     kb.remove("fl-chopper", tmp_path)
     kb.rollback(tmp_path)
+    assert all(card.topic != "ref-fl-chopper" for card in study_cards(tmp_path, include_listening=True))
     result = coach(Question(question="Cắt một nốt dài thành nhiều nốt ngắn", daw="FL Studio"), root=tmp_path)
     assert not result.sources
