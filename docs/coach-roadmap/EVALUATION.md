@@ -261,3 +261,21 @@ Ba cổng truy xuất độc lập của finalEval500 đều FAIL. Hit@1 125/150
 ## 2026-12-22 · Đo lại 0b51680c8f30
 convoEval dev đúng 150/150. Held FAIL với Hit@1 125/150, Hit@3 137/150 và MRR@5 0,8711. 124 nguồn đầu khớp, 20 khác, sáu thiếu. Không có mã ngoài danh mục. Đúng mã chưa xác nhận nội dung. Hội thoại 50/50, ngoài phạm vi 30/30, yêu cầu làm rõ 30/30. Fresh nội bộ 57/60, 59/60, MRR 0,9667. Bốn tập cũ trả mã 0.
 wordMini chạy CPU MiniLM trên phạm vi có quyền. Trong 20 câu FL Studio held riêng, đúng đầu FTS 18, dense 8, hybrid 19, rerank 17, cấu hình phục vụ có kiểm tra nguồn 19. Không dùng mẫu nhỏ này để kết luận trên 150 câu.
+
+## Kiểm tra cả đường tìm kiếm khi bật MiniLM
+
+Chạy python -m tools.serving_probe35 --model <thư_mục_MiniLM> --split dev --output <tệp_mới> rồi lặp lại với held và tệp khác trong môi trường có ONNX Runtime và tokenizers. Đặt DAW_KB riêng. Sử dụng model đã có trên máy. Đầu ra chỉ có số liệu tổng hợp. Công cụ dừng nếu gặp đường dự phòng, thay đổi thế hệ hoặc chương trả về nằm ngoài danh sách được phép của FTS5. Đánh giá xếp hạng riêng. Tiếp tục dùng tools.knowledge35 và tools.check_retrieval35 để chấm điều kiện chính thức và kiểm tra trích dẫn của câu trả lời.
+
+sliceReleaseFL dùng 2c4191f4b4c6. MiniLM chỉ nhúng bài tập tự biên soạn đủ quyền từ 59 nguồn. Cả dev và held của bộ 300 câu có 0/150 câu mỗi tập nhắm đến nguồn trong nhóm này. Dense không thể tự tìm đúng nguồn đích ở tập lớn. Kết quả không đo chất lượng ngữ nghĩa của model trên nội dung chưa cho phép nhúng. Không thay đổi quyền.
+
+| Tập held 150 câu | Đúng đầu | Trong ba | MRR@5 |
+| --- | ---: | ---: | ---: |
+| FTS5 | 125 | 137 | 0,8711 |
+| Dense | 0 | 0 | 0 |
+| Hybrid RRF | 125 | 135 | 0,8582 |
+| Rerank chưa lọc | 18 | 18 | 0,1200 |
+| MiniLM qua bộ lọc nguồn của Coach | 125 | 137 | 0,8711 |
+
+Lần đo này chạy chung với các bộ kiểm thử khác. Với 150 câu held, đường có MiniLM có trung vị 70,38 ms, p95 116,71 ms, CPU 19,031 giây và đỉnh bộ nhớ cả tiến trình 607,78 MiB. Không dùng làm cam kết độ trễ. Trên bộ FL Studio riêng, 20/20 dev đúng đầu ở cả FTS và đường MiniLM có lọc. Held nhỏ đạt lần lượt 18/20 và 19/20. Không đổi mặc định.
+
+probeCoverage35 từng mất một chương sau khi cắt danh sách kết hợp còn năm mục. slotFL35 thử giữ vị trí của mọi chương không có trong top vector, làm giảm kết quả mẫu FL. Phiên bản cuối giữ nguyên thứ tự những chương có trong cả FTS5 và kết quả xếp lại, rồi bổ sung các chương còn thiếu theo thứ tự gốc. Kiểm tra bằng tests/test_hybrid35.py. Không thay đổi bất cứ câu hỏi hay nhãn đóng băng nào.

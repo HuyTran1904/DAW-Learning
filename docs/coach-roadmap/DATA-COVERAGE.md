@@ -568,3 +568,7 @@ Chỉ mục ce1f2b3eecda có 478 bản ghi, 476 bài tại 476 vị trí trên 3
 ## 2026-12-22 · Đủ chỉ tiêu phân bổ
 Đã kiểm tra 32 vị trí trên 21 bài Splice tại spArt500 và spVocal500. Có một URL đã dùng ở mục khác. Các chủ đề gồm [biến tấu](https://splice.com/blog/how-to-develop-a-melody/), [hợp âm trap](https://splice.com/blog/how-to-make-trap-beat-fl-studio/), [trống](https://splice.com/blog/drum-patterns-different-genres/) và [bass](https://splice.com/blog/how-to-make-basslines/). Ví dụ FL Studio, bài tập và 26 cặp âm thanh là nội dung tự soạn. Không nhúng hay huấn luyện bằng tài liệu Splice.
 Chỉ mục 39988793cbdd có 508 bài tại 508 vị trí trên 396 URL, 17 nhà xuất bản chính, 59 bài được nhúng. Gồm 188 bài Image-Line và 32 bài thực hành FL Studio tham khảo Splice. Sáng tác đủ 45 và thể loại đủ 35. Tổng 500/500 theo 11 nhóm và tám bài bổ trợ. Cần chuyên gia kiểm chứng từng nhận định trước khi nghiệm thu.
+
+## 2026-12-22 · Độ phủ nguồn theo phép thử
+
+Chỉ mục 2c4191f4b4c6 giữ 508 thẻ, gồm 220 thẻ cho FL Studio. sliceReleaseNav kiểm đủ câu hỏi và mục tiêu của 220 bài, cả khi đổi chủ đề từ phép đo mono. 59 mã nguồn có bài tập tự soạn được phép nhúng. sliceReleaseFL đo giao giữa nguồn đích và nhóm này, 0/150 trên dev và 0/150 trên held của bộ lớn. Chỉ báo cáo số lượng, không xuất danh sách nguồn đích. Khi đánh giá vector phải công bố riêng độ phủ trước khi diễn giải số câu đúng.

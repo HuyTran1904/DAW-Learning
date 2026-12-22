@@ -129,3 +129,6 @@ Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài
 
 ## Checkpoint PC 9bf19f2
 Đã lưu 01a2d91, 3f63c0b và 9bf19f2. Kho kiến thức 39988793cbdd đạt chỉ tiêu số lượng. Giữ nguyên thư viện người dùng, mặc định FL Studio và quyền sử dụng nguồn. Chạy bản thử riêng ở 8821. Trạng thái truy xuất và thẩm định còn mở, chưa gắn thẻ phát hành. Xem NEXT.md và QA-REPORT.md.
+
+## Checkpoint PC · 3.5 đang phát triển
+0303c9b hỗ trợ lời dẫn tiếng Việt. a01e283 cho nghe chuỗi nốt đã nhập. 6b5ab27 xử lý chuyển chủ đề khi xin ví dụ. Bản tiếp theo phân biệt cắt lát loop và lật nốt, giữ đủ chương khi bật MiniLM và kiểm tra độ bao phủ ở cấp tập. Chưa có bản phát hành. P3 chưa đạt cả ba ngưỡng, còn thiếu nghiệm thu P9.

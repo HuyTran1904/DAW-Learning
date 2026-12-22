@@ -86,6 +86,21 @@ def rank_dense(query: str, rows: list[dict], root: Path, model: Encoder) -> list
     return sorted([dict(row,cosine=float(q@vec)) for row,vec in items],key=lambda r:-r["cosine"])
 
 
+def guarded_ranking(variants: dict[str, list[dict]]) -> list[dict]:
+    """Keep supported results in model order, then restore truncated chapters.
+
+    The fused top five can include dense-only hits. They may not supply
+    citations or remove lexical alternatives. Return the verified records.
+    """
+    remaining = {(r["id"], r["section"]): r for r in variants["fts"]}
+    ordered = []
+    for hit in variants["rerank"]:
+        key = (hit["id"], hit["section"])
+        if key in remaining:
+            ordered.append(remaining.pop(key))
+    return [*ordered, *remaining.values()]
+
+
 def search(query: str, root: Path, genre: str="", *, daw: str="") -> tuple[str,list[dict]]:
     """Opt-in reranking only. Never turn an unsupported query into a citation."""
     import os
@@ -93,8 +108,7 @@ def search(query: str, root: Path, genre: str="", *, daw: str="") -> tuple[str,l
     if folder and os.getenv("DAW_RETRIEVAL")=="rerank":
         try:
             version,variants=compare(query,root,minilm(Path(folder)),genre,daw=daw)
-            supported={(r["id"],r["section"]) for r in variants["fts"]}
-            return version,[r for r in variants["rerank"] if (r["id"],r["section"]) in supported] or variants["fts"]
+            return version, guarded_ranking(variants)
         except (OSError,ImportError,ValueError,RuntimeError,sqlite3.Error):
             pass
     return kb.search(query,root,genre,daw=daw)

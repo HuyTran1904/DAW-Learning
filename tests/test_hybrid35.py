@@ -53,3 +53,26 @@ def test_reranking_does_not_copy_similarity_to_sibling_sections(
     encoder = Encoder("fixture", "0" * 64, "MIT", 2, lambda texts: [])
     _, result = hybrid.compare("Câu hỏi học nhạc", tmp_path, encoder)
     assert result["rerank"][0]["section"] == first["section"]
+
+
+def test_guarded_rerank_preserves_existing_supported_order_then_restores_cutoff_chapters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    first, second, third, fourth, unrelated = [
+        dict(id="same", section=chapter) for chapter in ("a", "b", "c", "d", "e")
+    ]
+    monkeypatch.setenv("DAW_MINILM", str(tmp_path))
+    monkeypatch.setenv("DAW_RETRIEVAL", "rerank")
+    monkeypatch.setattr(hybrid, "minilm", lambda path: None)
+    # Preserve the previously served ranking, even for a partial intersection.
+    # Restore the rest of the lexical list without admitting dense-only hits.
+    variants = dict(fts=[first, second, third, fourth], dense=[unrelated, third, second],
+                    rerank=[unrelated, third, second])
+    monkeypatch.setattr(hybrid, "compare", lambda *args, **kwargs: ("v", variants))
+    assert hybrid.search("Căn phách", tmp_path) == ("v", [third, second, first, fourth])
+    variants["rerank"] = [unrelated, third]
+    assert hybrid.search("Căn phách", tmp_path) == ("v", [third, first, second, fourth])
+    variants["rerank"] = [unrelated]
+    assert hybrid.search("Căn phách", tmp_path) == ("v", [first, second, third, fourth])
+    variants["fts"] = []
+    assert hybrid.search("Căn phách", tmp_path) == ("v", [])

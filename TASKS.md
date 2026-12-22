@@ -865,3 +865,13 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [ ] convoEval vẫn FAIL P3. Đối chiếu đường tìm kiếm thật với MiniLM trên đủ tập đã khóa. Giữ nguyên phiên bản nguồn, chỉ xem số liệu tổng hợp.
 
 - [x] convoPC build và 105/105 Edge ở ba worker trong 3,4 phút. Không thấy lỗi đóng kết nối trong đợt này.
+
+## 2026-12-22 · Phạm vi MiniLM và Fruity Slicer
+
+- [x] 6b5ab27 lưu chuyển chủ đề FL. tools/serving_probe35.py kiểm cùng một lần gọi đường tìm kiếm thật cho từng câu hỏi đã khóa. Chỉ lưu kết quả tổng hợp. probeRed35 thiếu mô-đun, probeGreen35 qua 2/2. Thử cả khi model lỗi và khi đổi phiên bản.
+- [x] probeCoverage35 thấy một chương bị rơi. slotRed35 tái hiện, slotGreen35 qua 8 test nhưng slotFL35 mất một kết quả đầu. supportedRed kiểm lại thứ tự cũ, supportedGreen và supportedRegression qua 64 ca ở bước kiểm tra rộng hơn. coach/hybrid.py giữ thứ tự chương được hỗ trợ rồi bổ sung các chương bị cắt. Không chèn nguồn chỉ xuất hiện ở tìm kiếm vector.
+- [x] slicesRed35 sai ba tình huống. Tách “lát” âm thanh và “lật” nốt trong coach/task_concepts.py. slicesGreen35 qua cả năm. slicerSuite1 phát hiện thiếu thuật ngữ trong coach/music_terms.py. Đã thêm từ vựng và slicesDictionary qua ca bị hỏng. Từ điển cập nhật chỉ mục thành 2c4191f4b4c6.
+- [x] sliceReleaseFL chạy thật trên CPU, có 59 nguồn cho phép nhúng. 20/20 câu phát triển FL Studio đúng đầu. Held nhỏ FTS5 18/20, phục vụ có MiniLM 19/20. Held lớn vẫn 125/150 đầu, 137/150 trong ba và MRR@5 0,8711. Không còn chương bị loại khỏi danh sách khi bật MiniLM. Giữ nguyên mặc định FTS5.
+- [ ] P3 còn FAIL và P9 chưa có điểm độc lập. Không suy rộng từ 20 câu hay dùng kết quả dev để báo đạt.
+
+- [x] slicerAgain1 qua 497/497. release35All0–3 chạy mới trên 160 tệp khác nhau, qua 479 + 497 + 677 + 539 = 2.192 ca. slicerPC đạt 105/105, sliceFinalPC đạt 4/4 trên bản cuối với MiniLM. sliceReleaseNav đủ 508 thẻ và 440 lượt đổi chủ đề. sliceReleaseModel kiểm nhầm phiên bản cũ nên hỏng 30 lượt. sliceReleaseUI và sliceReleaseOptIn kiểm lại đúng phiên bản mới, đạt 60/60, 30 lượt dùng Ollama. Cổng 8828 trả 200.

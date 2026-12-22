@@ -140,3 +140,18 @@ def test_explanation_alone_still_uses_previous_topic(library: Path) -> None:
         request = Question(question=phrase, previous=first.topic, daw="FL Studio")
         assert followup(request) == "simplify"
         assert coach(request, root=library).sources[0].id == first.sources[0].id
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("Làm sao chuyển từng lát trong Fruity Slicer thành nốt?", "fl-slicer"),
+    ("Lam sao chuyen cac lat trong Fruity Slicer thanh not?", "fl-slicer"),
+    ("Tách loop ra nhiều lát rồi đưa vào Piano roll trong FL", "fl-slicer"),
+    ("Lật thứ tự nốt trong Piano roll FL", "fl-flip"),
+    ("Lat thu tu not trong Piano roll FL", "fl-flip"),
+])
+def test_slices_are_distinct_from_flipping_notes(library: Path, text: str, expected: str) -> None:
+    pytest.importorskip("fastapi")
+    from api.coaching import Question, coach
+    answer = coach(Question(question=text, daw="FL Studio"), root=library)
+    assert answer.sources and answer.sources[0].id.startswith(expected + ":")
+    assert answer.verify and answer.limitations and not answer.observations

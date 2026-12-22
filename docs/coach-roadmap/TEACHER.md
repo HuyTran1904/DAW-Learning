@@ -262,3 +262,11 @@ Tám ví dụ âm thanh là tín hiệu tổng hợp, không phải giọng thu 
 
 ## 2026-12-22 · Ngữ cảnh thể loại
 Với FL Studio, thử chọn Techno rồi hỏi “Làm sao viết bass chạy đều”. Nghe A/B, gõ theo bốn mốc trầm và đếm số tiếng ngắn mỗi phách. Giữ lựa chọn, hỏi tiếp cách viết bass reggaeton để chuyển sang khung 3+3+2. Người học có thể dùng cả hai cách trên cùng một dự án. Kết quả không cấp điểm thành thạo. Một số tên thể loại chưa có trong từ điển. Cả hai bài đều dùng mẫu tổng hợp, không đưa ra nhận xét về bản thu cá nhân.
+
+## 3.5 · Kiểm tra một lượt chuyển chủ đề trên PC
+
+Đang học về mono, người học hỏi “Nên căn nhịp bao nhiêu để còn giữ độ nhún? Xin hướng dẫn đơn giản và cho em ví dụ.” Coach phải giải thích cách nghe thay đổi trong FL Studio, giữ đúng chương Start time và không dùng mốc đo mono cũ. Sau đó hỏi “Em chưa hiểu. Hãy giải thích đơn giản.” để kiểm tra việc bám chủ đề. Xem tests/test_lesson_requests35.py.
+
+Để nghe nốt đi qua, thử “Sol qua La đến Si thì La là nốt gì?” và đối chiếu câu quay lại Sol. Nghe bản có khoảng nghỉ ở giữa trước, rồi bản có nốt giữa. Giữ nguyên hai nốt biên trong từng cặp. Ví dụ tổng hợp giúp nhận ra đường đi của giai điệu. Cần biết hợp âm nền và vị trí nhịp trước khi kết luận vai trò hòa âm của nốt. Không suy ra mức thành thạo từ câu trả lời.
+
+Với Fruity Slicer, thử trên một Pattern mới. Dùng Dump beat to piano roll để đưa các nốt kích hoạt từng lát âm lên Piano roll. Tắt loop phát chồng, nghe một lượt rồi dời đúng một nốt cuối câu. Đối chiếu với bản gốc, kiểm tra cả phần đuôi của lát ngay trước hoặc sau. Thao tác này khác với Flip Horizontally để đảo thứ tự nốt. Nguồn đối chiếu là mục Slice của [hướng dẫn Fruity Slicer](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm) đã lưu trong danh mục.

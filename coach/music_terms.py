@@ -98,6 +98,7 @@ _TERMS = {
     "Learning Music · Ride variations": "dịch cả câu nhạc|dịch cả câu melody|dịch cả giai điệu",
     "Piano roll Snap to scale · Snap incoming MIDI": "snap pr notes|snap incoming midi|snap to scale",
     "Piano roll Chord Stamp · Chord Stamp": "chord stamp|đóng dấu hợp âm",
+    "Fruity Slicer · Slice": "fruity slicer|dump beat to piano roll|đưa lát âm lên piano roll",
     "Piano roll Flip · Flip Horizontally": "flip horizontally|flip vertically",
     "Piano roll Flam · Before": "flam tool|piano roll flam",
     "Pattern Layers · Split by channel": "split by channel|tách pattern theo kênh",

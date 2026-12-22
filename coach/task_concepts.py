@@ -181,6 +181,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Learning Music · Ride variations":[("melody|giai điệu|câu nhạc","muộn|sớm|lùi|dịch|trễ","một phách|1 phách|một beat")],
     "Piano roll Snap to scale · Snap incoming MIDI":[(_FL,"midi|nốt|cao độ","đúng gam|theo gam|theo thang âm|vào gam|theo âm giai|vào thang âm")],
     "Piano roll Chord Stamp · Chord Stamp":[(_FL,"chèn|tạo|đặt|thêm","hợp âm|chord","dưới|bè cao|trên cùng|cao nhất|bè trên")],
+    "Fruity Slicer · Slice":[("fruity slicer|slicer|loop|vòng lặp","slice|lát cắt|cắt nhỏ|chặt nhỏ","piano roll|nốt|midi")],
     "Piano roll Flip · Flip Horizontally":[(_FL,"lật|đảo ngược|đọc ngược|chạy ngược|phát ngược","nốt|giai điệu|thứ tự|câu nhạc")],
     "Piano roll Flam · Before":[(_FL,"snare|tiếng trống|cú đánh|trống con","sát nhau|nhát phụ|nốt phụ|cú phụ|liền sát|hai cú"),
                                   (_FL,"snare|tiếng trống|trống con","gõ nhẹ|tiếng nhỏ|gõ phụ","trước|sát")],
@@ -401,6 +402,11 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     # when Vietnamese tone marks are removed.
     task = re.sub(r"\btrong (?:khi|lúc|luc)\b", "đồng thời", original)
     task = re.sub(r"\b(?:dồn|don(?= hon\b))\b", "dày lên", task)
+    # A slice of audio is a noun. Folding it first would turn "lát"
+    # and the Piano roll command "lật" into the same action.
+    task = re.sub(r"\blát\b(?!\s+nữa\b)", "slice", task)
+    if re.search(r"\b(?:slicer|loop|sample)\b", task):
+        task = re.sub(r"\b(cac|tung|nhieu|mot|moi) lat\b(?!\s+nua\b)", r"\1 slice", task)
     task=normalized(re.sub(r"\blúc\b(?!\s+(?:to|mạnh|nhỏ|yếu)\b)","thời điểm",task))
     # "Giải thích" asks for an explanation, not resolution of a dissonance.
     words=re.sub(r"\bgiai thich\b"," ",task).split()

@@ -96,3 +96,7 @@ Giữ riêng bài tiến hành ii–V–I với bài kết vòng iii–vi–ii�
 
 ## 2026-12-22 · 500 bài theo phân bổ
 Xem [phân bổ thực tế](DATA-COVERAGE.md). 01a2d91 thêm 17 bài sáng tác và 3f63c0b thêm 15 bài theo thể loại. Trong Tìm bài học, chọn FL Studio và tìm 3+3+2 để thử trống Jersey hoặc bass reggaeton. Dùng câu hỏi viết hook một nốt để nghe hai cách đặt cùng bốn tiếng Sol. Các ví dụ ngắn chỉ cô lập một kỹ thuật. Kiểm tra trên một vòng nhạc tự tạo trong FL Studio trước khi áp dụng cho cả bài.
+
+## 2026-12-22 · Chỉ mục 2c4191f4b4c6
+
+Từ điển bổ sung Fruity Slicer · Slice và Dump beat to piano roll. Số thẻ, URL và quyền nguồn giữ nguyên. 59 nguồn có bài tập gốc cho phép tạo vector. Cả hai nửa của bộ kiểm tra 300 câu đều không có câu nhắm đến 59 nguồn đó. Không dùng kết quả truy xuất thuần vector để suy diễn chất lượng cho nguồn chưa được phép nhúng. Đợt này không thêm nguồn hoặc đổi giấy phép.

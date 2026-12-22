@@ -264,3 +264,7 @@ Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài t
 
 ## 2026-12-22 · Sau a01e283
 FL Studio là mặc định. Bản thử tách biệt chạy ở http://127.0.0.1:8824/studio/analyze. convoNavAll trên 0b51680c8f30 kiểm tra đủ 508 thẻ, 220 câu và 220 mục tiêu FL Studio. 440/440 khi chuyển chủ đề, không lấy lại số đo cũ. convoFull0–3 qua 2.184 kiểm thử. convoQA dùng 12 câu với lời dẫn ở cả hai chế độ, 12 lượt có model_id qwen2.5:0.5b. convoEval giữ nguyên FAIL P3. Chưa có kết quả thẩm định người học hoặc chuyên gia.
+
+## 2026-12-22 · Sau 6b5ab27
+
+Thử tại http://127.0.0.1:8828/studio/analyze với thư viện tách biệt sliceRelease. Đã dừng các máy chủ kiểm tra trung gian của đợt này. Giữ nguyên phiên cũ của người dùng. Đã sửa bỏ sót chương khi lọc MiniLM và nhầm cắt lát với lật nốt trong FL Studio. Chỉ mục 2c4191f4b4c6. sliceReleaseUI và sliceReleaseOptIn tổng 60 lượt đạt, 30 lượt thật với Ollama. Đã chạy tools.serving_probe35 và tools.compare_studio trên CPU. P3 FAIL 125/150, 137/150 và MRR@5 0,8711. Không có mã nguồn lạ, còn 20 nguồn đầu khác và sáu lượt thiếu nguồn. Chưa nghiệm thu sư phạm P9. Xem NEXT.md.
