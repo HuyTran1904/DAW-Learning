@@ -6,6 +6,7 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Project Data Folder · Store relative to the project file": "project data folder|thư mục dữ liệu dự án|thư mục bản thu|thư mục ghi âm|thư mục thu âm|thư mục dự án",
     "Find Clipping · Start Threshold": "find clipping|start threshold|stop threshold|chuỗi mẫu bị cắt|đánh dấu clipping",
     "Plot Spectrum · Size": "plot spectrum|size fft|kích thước fft trong audacity|độ phân giải phổ",
     "Quality Preferences · Conversion": "quality preferences|high quality conversion|high quality trong audacity|chuyển đổi khi xuất|chất lượng đổi tần số",
@@ -85,14 +86,14 @@ _TERMS = {
     "Roman Numerals of Diatonic Seventh Chords": "roman numerals of diatonic seventh chords",
     "Learning Music · Adding more notes": "nửa cung liên tiếp|bán cung liên tiếp|từng bán cung|từng nửa cung|thang bán cung|âm giai chromatic",
     "Learning Music · Modes": "chế độ dorian|âm giai dorian|thay đổi chủ âm|đổi nốt chủ",
-    "Learning Music · 19-tone": "19 cung bằng nhau|19 phần bằng nhau|19 tet|19 edo",
+    "Learning Music · 19-tone": "19 tone|19tone|19 tet|19tet|19 edo|19edo|19 âm đều|mười chín âm đều",
     "Learning Music · Whole tone": "thang toàn cung|thang âm toàn cung|các bước nguyên cung",
     "Learning Music · Octatonic": "thang bát âm|thang âm tám nốt|thang âm octatonic",
     "Learning Music · Pentatonic": "thang năm nốt|thang âm năm nốt|thang âm 5 âm|thang âm ngũ cung",
     "Learning Music · Beat and tempo": "gõ chân theo nhịp|phách đều đặn|xung nhịp nền",
     "Learning Music · Tempo and genre": "dòng nhạc theo tempo|bpm theo thể loại",
-    "Learning Music · Backbeats": "phách 2 và 4|phách hai và bốn|phách thứ hai và thứ tư",
-    "Learning Music · Make melodies": "viết giai điệu|viết melody|viết câu melody",
+    "Learning Music · Backbeats": "phách 2 và 4|phách hai và bốn|phách thứ hai và thứ tư|phách thứ hai và phách thứ tư|phách thứ hai và thứ bốn",
+    "Learning Music · Make melodies": "viết giai điệu|viết melody|viết câu melody|viết một câu melody",
     "Learning Music · Make basslines": "viết đường bass|viết bè bass|sáng tác bè trầm",
     "Learning Music · Ride variations": "dịch cả câu nhạc|dịch cả câu melody|dịch cả giai điệu",
     "Piano roll Snap to scale · Snap incoming MIDI": "snap pr notes|snap incoming midi|snap to scale",

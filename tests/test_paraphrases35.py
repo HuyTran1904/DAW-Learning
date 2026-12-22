@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30),("harmonytasks",16),("mastering",8)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30),("harmonytasks",16),("mastering",8),("directions",24)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -261,3 +261,22 @@ def test_master_delivery_specific_intent(tmp_path: Path, text: str, suffix: str)
     result = coach(Question(question=text), root=tmp_path)
     assert result.topic == "ref-aud-master-" + suffix
     assert not result.observations and not result.clips
+
+
+@pytest.mark.parametrize("q", [
+    "Tách bản thu của mỗi dự án ở giây 10",
+    "Đo peak bản thu của từng dự án ở giây 2",
+    "Kiểm tra giúp bản thu của tôi",
+    "Kiểm tra giúp bản thu của mỗi dự án",
+    "Tách bản thu của mỗi dự án trong Cubase",
+    "Phách thứ hai và thứ tư của file này nghe sao?",
+])
+def test_project_and_beat_navigation_does_not_override_measurement_or_daw(tmp_path: Path, q: str) -> None:
+    result = coach(Question(question=q), root=tmp_path)
+    assert not result.observations and not result.clips
+    assert not any(s.id.startswith(("fl-project-data:", "lm-backbeats:")) for s in result.sources)
+
+
+def test_melody_time_shift_is_not_pitch_transposition(tmp_path: Path) -> None:
+    for q in ("Dịch cả giai điệu lên hai bán cung", "Dịch cả câu nhạc lên cao hơn"):
+        assert not any(r["id"] == "lm-ride-variations" for r in kb.search(q, tmp_path)[1])

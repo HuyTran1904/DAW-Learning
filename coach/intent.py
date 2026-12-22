@@ -227,6 +227,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return unclear()
     if re.search(r"(?:^|\s)-\d+:",q) and not RANGE.search(q):
         return unclear()
+    # Written names for two beats are a rhythmic pattern. Keep a single
+    # ordinal beat, a measure number or any separate time code ambiguous.
+    if not has(r"giay|ms|s|o nhip(?: thu)?\s+\d+|tai\s+\d+|luc|mono|stereo|peak|file|tep"):
+        q=re.sub(r"\bphach thu hai va (?:phach )?(?:thu )?(?:tu|bon)\b", "phach", q)
     if has("giay thu|phach thu"):
         return unclear("Cho biết mốc giây từ đầu tệp.")
     bar=BAR.search(q)
@@ -287,6 +291,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 return unclear()
             kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
             return Intent(text,key,kind,time=points)
+    # "của mỗi dự án" describes file organization, unlike "bản thu
+    # của tôi". Run this after parsing measurement windows and metrics.
+    if (not points and has("ban thu cua (?:moi|tung) (?:du an|project)")
+            and has("tach|thu muc|luu|folder")
+            and not has("kiem tra giup|tep nay|file nay|nghe nho|bi re|bi loi|cua toi|cua em")):
+        return lesson("project-folder", "fl-project-data")
     ambiguous_problem=has("van de") and "vẫn để" not in text.lower()
     if not points and (ambiguous_problem or has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua")):
         return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")

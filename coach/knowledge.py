@@ -507,6 +507,10 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
     hosts=platforms(original)
     web="Web Audio" in hosts
     def compatible(sid: str, daw: str | None = None) -> bool:
+        if sid == "lm-ride-variations" and original & {
+            "len cao", "xuong thap", "dich tong", "nua cung", "ban cung", "chuyen tong", "dich cao do",
+        }:
+            return False
         if sid == "fl-score-log" and intent.source != sid:
             return False
         if sid=="fl-cc-import" and not original & {"import","nhap","nap","realign events","edit events","mo file","mo tep"}:
@@ -630,7 +634,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="") -> tuple[str,list[dict]]
                 continue
             if r.get("explanation_author"):
                 # Product names and reviewed music concepts are stronger than incidental prose.
-                if not phrases_found & original and not relation:
+                # Reviewed section names also carry original Vietnamese
+                # aliases. They are matched before any query expansion.
+                if not phrases_found & original and not bilingual:
                     continue
                 # A general rhythm lesson cannot explain a genre-specific vocal mix.
                 if r["skill"]=="Rhythm" and tokens & {"vocal","giong"} and tokens & {"reverb","mixing","mix"}:

@@ -762,3 +762,8 @@ amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lư�
 ### Mốc tiếp tục 5a4a8cd
 
 Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.
+
+### 2026-12-22 · Định tuyến mục tiêu và cách hỏi tự nhiên
+
+- Đầu phiên 4b898ae. Tái hiện thiếu bài 19-tone và nhầm tổ chức bản thu theo dự án với yêu cầu đo. 21/24 câu hỏi thử ban đầu chưa đúng. Sửa cách nhận cụm đã biên tập trước khi mở rộng câu, phách thứ hai và thứ tư, thư mục dự án và dịch giai điệu theo thời gian. Giữ quyền truy cập, nền tảng và xác minh mốc tệp.
+- Chỉ mục 9274edc355f8. doorOpen 157/157 qua. doorEval held vẫn FAIL với 126 đầu, 138 trong ba, MRR 0,8778. Không đọc câu và đáp án held. Chưa suy từ tiến bộ bộ công khai sang nghiệm thu.
