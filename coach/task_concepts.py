@@ -36,6 +36,17 @@ _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dư�
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _LIVE="ableton|ableton live|live 12"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Writing Secondary Dominants":[("hợp âm át phụ|át phụ|át thứ cấp|secondary dominant","viết|lập|xây|tìm|dựng|đi đến|dẫn vào|đặt")],
+    "The Neapolitan Chord":[("napoli|neapolitan","thế đảo|đảo một|đảo 1|bass|nốt trầm")],
+    "Descending Chromatic Bass Lines":[("bass|bè trầm|đường trầm","đi xuống|hạ dần|trượt xuống|giảm dần","nửa cung|bán cung|chromatic")],
+    "Modulations Without Pivot Chords":[("không qua|không dùng|không có|không cần|bỏ qua|không sử dụng","hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord")],
+    "Modulations with Diatonic Pivot Chords":[("hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord","chuyển giọng|đổi giọng|chuyển điệu|sang giọng")],
+    "The Fully Diminished Seventh as Pivot Chord":[("bảy giảm|7 giảm|diminished seventh","đối xứng|đổi giọng|chuyển điệu|chuyển giọng|đồng âm")],
+    "Polychords":[("hai hợp âm|hai bộ ba|2 hợp âm|hai triad","cùng lúc|đồng thời|chồng lên|cùng vang")],
+    "Arpeggiated Accompaniments":[("đệm rải|rải hợp âm|arpeggio","đệm|bass giữ|nốt bass dài|bè trầm giữ|tay trái")],
+    "Standard Chord Progressions":[("vòng|jazz|vòng hợp âm","ba sáu hai năm|iii vi ii v|3 6 2 5|turnaround")],
+    "How to Determine Chord-Scale Relationships":[("thang âm|gam|âm giai|scale","hợp âm|chord","chọn|khớp|phù hợp|tương ứng|ăn với")],
+    "Incomplete Neighbor":[("nốt láng giềng|nốt thêu|nốt hàng xóm|âm thêu","không đủ|không trọn|thiếu bước|không đầy đủ")],
     "12.2.1 Arpeggiate":[(_LIVE,"nốt rải|rải hợp âm|hợp âm rải|rải nốt","tốc độ|lặp|nhanh hơn|ngắn hơn|tắt sớm|chậm hơn")],
     "12.2.5 LFO":[(_LIVE,"mpe|midi|nốt ngân|nốt dài","rung cao độ|cao độ rung|lắc cao độ|uốn cao độ tuần hoàn|rung nốt")],
     "12.2.6 Ornament":[(_LIVE,"snare|tiếng trống|trống con|nốt chính|cú đánh chính","gõ nhẹ|gõ phụ|tiếng nhỏ|nốt phụ|cú gõ","trước|sát|kép")],
@@ -189,7 +200,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "The Period":[("hai câu|cặp câu|tiền câu","hỏi và đáp|hỏi đáp|đối đáp|câu trả lời|kết sau|kết thứ hai"),("hai câu|cặp câu|câu sau|vế sau","kết chắc|kết mạnh hơn|kết yếu hơn|kết rõ hơn|kết trọn vẹn"),("tiền|tiền đề","hậu|hậu đề","câu nhạc|kiểu kết|nhạc|câu"),("kết yếu|kết lửng|câu hỏi|tiền đề","kết mạnh|kết rõ|câu trả lời|câu đáp|hậu đề|kết trọn")],
     "The Elision":[("hai câu|câu sau|câu kế|hai đoạn","chung|cùng một|trùng nhau|gối","nốt|điểm|ranh giới|hợp âm|phách"),("chấm hết|điểm kết|điểm dừng|kết thúc|nốt cuối","điểm xuất phát|điểm bắt đầu|khởi đầu|nốt đầu","câu|câu sau|đoạn sau|câu nhạc"),("cuối câu|hết câu|kết câu|kết thúc câu","đầu câu|mở câu|bắt đầu câu|điểm đầu","trùng|đồng thời|cũng là|chung|vừa|chồng")],
     "AABA Form":[("hai đoạn|hai phần|hai lần|lặp lại","tương phản|bridge|cầu|đoạn khác|phần khác","quay về|quay lại|trở lại|trở về")],
-    "Harmonically Closed and Open Sections":[("đoạn|phần","kết thúc|kết ở|dừng ở|khép|mở","chủ âm|hợp âm chủ|hòa thanh|hòa âm")],
+    "Harmonically Closed and Open Sections":[("đoạn|phần","đóng|khép|mở","giọng khác|cùng giọng|khác giọng|đổi giọng"),("đoạn|phần","kết thúc|kết ở|dừng ở|khép|mở","chủ âm|hợp âm chủ|hòa thanh|hòa âm")],
     "Jazz Chord Basics":[("cmaj7|đô bảy trưởng|đô trưởng bảy","rê|d","thêm|mở rộng|chồng thêm"),("hợp âm|maj7|bảy trưởng","thêm chín|thêm 9|nốt 9|nốt chín|mở rộng|extension")],
     "Jazz Chord Voicings":[("jazz|hợp âm bảy","nốt ba|âm ba|bậc ba|nốt 3|âm 3","bảy|âm bảy|nốt 7","bè|xếp|chia|đặt|tay trái|tay phải"),("jazz|hợp âm mở rộng","tay trái|tay phải|hai tay","xếp|chia|phân bố|chơi|rải"),("open|close|closed|spread|drop 2","voicing|voicings","jazz|chord|hợp âm"),("jazz|maj7|hợp âm bảy",_VOICING,"quãng tám|mở|rộng|chuyển|đổi chỗ|khép|giãn")],
     "Song forms":[("bài hát|ca khúc|bài nhạc|bài pop|bản nhạc","sơ đồ|các phần|thứ tự|bố trí|bố cục|hình thức|cấu trúc|các đoạn")],
@@ -286,6 +297,10 @@ def facets(query:str) -> dict[str,tuple[str,...]]:
                 break
     if "Split mixer tracks" in found and not re.search(r"\b(?:xuat|render|export|tach)\b",action_words(original)):
         found.pop("Split mixer tracks")
+    if "Modulations Without Pivot Chords" in found:
+        found.pop("Modulations with Diatonic Pivot Chords", None)
+    if "Writing Secondary Dominants" in found:
+        found.pop("Diatonic Chords in Minor", None)
     # Distributing chord tones between voices is more specific than spelling them.
     if "Jazz Chord Voicings" in found:
         found.pop("How to Write Jazz Chords", None)

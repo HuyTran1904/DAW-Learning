@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -215,3 +215,17 @@ def test_named_web_audio_nodes_keep_the_correct_tool(tmp_path: Path) -> None:
 ])
 def test_no_implicit_live_tool_for_another_application(tmp_path: Path, text: str) -> None:
     assert all(not r["id"].startswith("live-midi-") for r in kb.search(text, tmp_path)[1])
+
+
+@pytest.mark.parametrize("usage, lesson", [("qua", "pivot"), ("không qua", "direct")])
+def test_modulation_respects_requested_transition(tmp_path: Path, usage: str, lesson: str) -> None:
+    q = f"Chuyển giọng {usage} hợp âm chung như thế nào?"
+    assert kb.search(q, tmp_path)[1][0]["id"] == "mtlab-" + lesson
+
+
+def test_son_clave_direction_preserves_separate_time_selection(tmp_path: Path) -> None:
+    for q in ("The 3–2 Son Clave", "Gõ son clave 2-3", "Son clave 3–2, gõ thế nào?"):
+        assert kb.search(q, tmp_path)[1][0]["id"] == "mtlab-clave"
+    assert parse("son clave 2-3, nghe ở 0:10").time == (10.,)
+    assert parse("son clave 3–2 giây").kind == "clarify"
+    assert parse("son clave 2-3.5 giây").time == (2., 3.5)

@@ -32,7 +32,7 @@ _ALIASES = tuple((re.compile(r"\b(?:" + pattern + r")\b"), term) for pattern, te
 
 def key(text: str) -> str:
     # Do not drop alterations (C#/Cb), level signs or time signatures.
-    normalized = text.replace("♯", "#").replace("♭", "b").replace("−", "-")
+    normalized = text.replace("♯", "#").replace("♭", "b").replace("−", "-").replace("–", "-").replace("—", "-")
     decomposed = unicodedata.normalize("NFD", normalized)
     if any(not c.isascii() and c not in "Đđ" and not unicodedata.combining(c) for c in decomposed):
         return ""

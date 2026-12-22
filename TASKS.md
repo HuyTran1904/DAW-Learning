@@ -731,3 +731,8 @@ Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-
 - 2598c73 + diff · 12 bài MIDI và 12 cặp âm. 1651 kiểm thử Python qua, hai cảnh báo thư viện. Lint, build, 30 unit, kiểm tra 371 thẻ và 24 lượt Edge với và không dùng Ollama đều qua. studyFinishPC trượt 1/91 do bộ chọn tìm sai nhãn. Đã sửa kiểm thử, studyConfirm 4/4 và đang chạy lại toàn bộ Edge ở studyFinalPC. Kết quả truy xuất held giữ 127/150 và 138/150, MRR 0,8811. Còn 137 bài theo phân bổ và kiểm định độc lập.
 
 - 2992024 · Mã đã kiểm tra trên PC. 1.651 Python, 30 unit và 91/91 Edge đạt. Lint và build qua. Studio 8808 trả HTTP 200. Đã cập nhật QA-REPORT, DATA-COVERAGE và NEXT. Kho c032b3c36e6b có 371 bài, 363/500 theo phân bổ. P2 còn 137, P3 FAIL Hit@1 và MRR, P9 cần đánh giá độc lập. Chưa phát hành hoặc đẩy nhánh.
+
+## 2026-12-22 · Giáo trình hòa âm PC
+
+- Đối chiếu 30 URL và vị trí chương của Robert Hutchinson. Thêm 30 bài tự biên soạn cùng bài tập có điều kiện, giới hạn và cách kiểm tra. 401 thẻ, 393/500 theo nhóm, còn thiếu 107. Chỉ mục 011f0dc8093f.
+- Kiểm thử đỏ trước khi thêm bài. Bản đầu xung đột với ii–V–I, arpeggio bass và câu hỏi về đoạn đóng. Đổi trọng tâm jazz sang turnaround iii–vi–ii–V, phân biệt đệm rải và bass, giữ ký hiệu nối nốt và chiều son clave. harmOpen 100 đạt, harmSource 15 đạt, harmonyNav 401/401. harmFixedEval vẫn FAIL ở 126/150 đầu, 138/150 trong ba, MRR 0,8778. Chưa đạt nghiệm thu. Tiếp tục kiểm thử toàn bộ sau tích hợp âm thanh.

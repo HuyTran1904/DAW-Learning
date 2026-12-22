@@ -15917,5 +15917,1755 @@
       "exception": "Hai hợp âm có thể đặt ở nhiều thế khác nhau. Giữ âm vực gần nhau để dễ nghe vai trò của nốt chung."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "mtlab-tonicize",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Tonicization.html",
+    "locator": "Tonicization",
+    "topics": "Tonicization chủ âm tạm chủ hóa tonicization",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T06:59:51.887762+00:00",
+    "checksum": "7651403f684ef263ca845dbe6ede222652f92dbc2b00887e405bfe373191cb52",
+    "section": "Tonicization",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chơi C–Dm–G–C rồi C–D7–G–C. Dừng mỗi vòng ở G trước khi nghe trọn câu. Hát F rồi F♯ ở hai lượt, kiểm tra hướng về G và điểm kết C.",
+    "revision": "f9f8fefa5083aeb2b158a6b21eb3e15dc621bac217c7171461c5e07ab290ae6a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Vì sao D7 làm Sol nghe như một chỗ đáp?",
+      "condition": "Chơi C–Dm–G–C rồi C–D7–G–C. Dừng mỗi vòng ở G trước khi nghe trọn câu.",
+      "check": "Hát F rồi F♯ ở hai lượt, kiểm tra hướng về G và điểm kết C.",
+      "pitfall": "Đừng gọi mọi dấu thăng là chuyển giọng.",
+      "exception": "Nếu câu sau liên tục kết ở G, cần xét chuyển giọng thật."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chủ âm tạm",
+      "chủ hóa",
+      "tonicization"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nghe một hợp âm tạm thành điểm nghỉ",
+    "beginner": "Trong giọng Đô, ta có thể làm tai mong chờ Sol rồi lại về Đô.",
+    "technical": "D7 là V7/V trong C. F♯ dẫn lên G. Nếu G tiếp tục làm át về C, có thể đọc đây là chủ hóa ngắn.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-apply",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/WritingSecondaryDominants.html",
+    "locator": "Writing Secondary Dominants",
+    "topics": "Writing Secondary Dominants át phụ hợp âm át phụ secondary dominant viết át thứ cấp",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T06:59:55.946818+00:00",
+    "checksum": "e9e3984e5900e2fac68dcfdaeca8c3375dfaab1a4ee23cd969a8040c3f9ffa8d",
+    "section": "Writing Secondary Dominants",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Viết C–Em7–Am, sau đó nâng riêng G thành G♯ ở giữa, giữ tempo. Kiểm tra B và D giữ nguyên. Hát G♯ lên A khi Am đến.",
+    "revision": "fcb09471039e56b9d452a8c81838d60cc3b60c6b9ca3eb30a8efd5107670742d",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm thế nào dựng V7/vi ở giọng Đô?",
+      "condition": "Viết C–Em7–Am, sau đó nâng riêng G thành G♯ ở giữa, giữ tempo.",
+      "check": "Kiểm tra B và D giữ nguyên. Hát G♯ lên A khi Am đến.",
+      "pitfall": "Đếm quãng từ đích, tránh đếm từ chủ âm chính.",
+      "exception": "Hợp âm đích giảm không phải đích chủ hóa thông thường trong cách viết này."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "át phụ",
+      "hợp âm át phụ",
+      "secondary dominant",
+      "viết át thứ cấp"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Dựng hợp âm dẫn tới một đích đã chọn",
+    "beginner": "Chọn nốt gốc của hợp âm muốn tới. Từ đó đếm lên một quãng năm đúng để lấy gốc hợp âm dẫn.",
+    "technical": "Muốn đến Am trong C, đi lên bảy bán cung từ A được E. Ghép E–G♯–B–D thành E7, tức V7/vi.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-irregular",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/IrregularResoltionsOfSecondaryDominants.html",
+    "locator": "Irregular Resolutions of Secondary Chords",
+    "topics": "Irregular Resolutions of Secondary Chords át phụ đi chệch đích giải quyết bất thường át phụ giải lừa irregular resolution",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T06:59:58.916933+00:00",
+    "checksum": "938176bcfeb4b880e559c9ccc952fd2db97e9abbb6a91b50a78d88f7a607a796",
+    "section": "Irregular Resolutions of Secondary Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đàn C–E7–Am rồi C–E7–F. Hát G♯–A qua cả hai lần. Ghi lại nốt thấp nhất lúc đáp và thử hát cùng nốt A trên cả hai đích.",
+    "revision": "087bd4bcbee785ac213ed83a9911fa2689d8a5f3765fbeadefab022d33c01a95",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Vì sao E7 đi đến Fa trưởng vẫn có nét quen?",
+      "condition": "Đàn C–E7–Am rồi C–E7–F. Hát G♯–A qua cả hai lần.",
+      "check": "Ghi lại nốt thấp nhất lúc đáp và thử hát cùng nốt A trên cả hai đích.",
+      "pitfall": "Đừng suy gốc hợp âm từ riêng giọng hát.",
+      "exception": "Cách phân tích còn phụ thuộc giọng và câu trước E7."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "át phụ đi chệch đích",
+      "giải quyết bất thường",
+      "át phụ giải lừa",
+      "irregular resolution"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Theo dõi đường đi khi át phụ đổi đích",
+    "beginner": "Có lúc một nốt đi đúng điều ta mong nhưng phần trầm lại rẽ sang hướng khác.",
+    "technical": "Trong C, E7 thường hướng Am. Với E7–F, G♯ vẫn lên A nhưng bass lên F, giống V7–VI trong La thứ.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-diminished",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/SecondaryDiminishedChordSection.html",
+    "locator": "Secondary Diminished Chords",
+    "topics": "Secondary Diminished Chords hợp âm giảm phụ hợp âm dẫn phụ secondary diminished giảm dẫn vào",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:01.833233+00:00",
+    "checksum": "963b21c150ed3205e3bb83ba9e5e8d6003bc775eaff4f4943483a48a1f9b1e4a",
+    "section": "Secondary Diminished Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đánh F–G rồi F♯°–G. Giữ A và C ở hợp âm đầu, chỉ nâng F trong lượt hai. Đọc tên nốt vừa đổi rồi thu riêng F♯–G và C–B.",
+    "revision": "ac0ce6a1e206fee568befe00f4f0e5cca3f7b7a60748349874529c76354d34f4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Vì sao F♯ giảm đứng được trước Sol trưởng?",
+      "condition": "Đánh F–G rồi F♯°–G. Giữ A và C ở hợp âm đầu, chỉ nâng F trong lượt hai.",
+      "check": "Đọc tên nốt vừa đổi rồi thu riêng F♯–G và C–B.",
+      "pitfall": "Phân biệt bộ ba giảm với hợp âm bảy giảm có thêm một nốt.",
+      "exception": "Phải biết đích và ngữ cảnh mới gán chức năng dẫn phụ."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm giảm phụ",
+      "hợp âm dẫn phụ",
+      "secondary diminished",
+      "giảm dẫn vào"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Dẫn vào hợp âm bằng nốt cách nửa cung",
+    "beginner": "Tìm một phím ngay dưới nốt gốc muốn tới rồi xây hợp âm giảm trên phím đó.",
+    "technical": "Trong C, F♯–A–C là vii°/V. F♯ đi lên G, C có thể xuống B của hợp âm Sol.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-naples",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/NeapolitanIntroduction.html",
+    "locator": "The Neapolitan Chord",
+    "topics": "The Neapolitan Chord hợp âm Napoli hợp âm Neapolitan Neapolitan sixth hợp âm bậc hai giáng",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:04.801131+00:00",
+    "checksum": "e7781639dec63ab1fbfda2a53e4344e52971164fb57a4b570bf2260d26cd4e04",
+    "section": "The Neapolitan Chord",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đệm Cm–Fm–G–Cm rồi thay Fm bằng D♭/F. Giữ F ở bass và A♭ ở bè giữa. Nghe C chuyển thành D♭ ở hợp âm thứ hai. Tắt hai bè cao để kiểm tra bass vẫn F.",
+    "revision": "ac451147a996fa766f54fd105b722112ec6d9473a2a538b3e3e0723a13a245a9",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao đặt bass cho N6 trong Đô thứ?",
+      "condition": "Đệm Cm–Fm–G–Cm rồi thay Fm bằng D♭/F. Giữ F ở bass và A♭ ở bè giữa.",
+      "check": "Nghe C chuyển thành D♭ ở hợp âm thứ hai. Tắt hai bè cao để kiểm tra bass vẫn F.",
+      "pitfall": "Số 6 trong N6 chỉ thế đảo, đừng thêm nốt sáu vào bộ ba.",
+      "exception": "Napoli cũng có thể xuất hiện ở thế gốc."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm Napoli",
+      "hợp âm Neapolitan",
+      "Neapolitan sixth",
+      "hợp âm bậc hai giáng"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Tìm nốt trầm của hợp âm Napoli đảo một",
+    "beginner": "Hạ bậc hai của gam rồi dựng hợp âm trưởng. Khi đảo một, nốt thứ ba của hợp âm nằm dưới cùng.",
+    "technical": "Trong Đô thứ, ♭II là D♭–F–A♭. N6 đặt F dưới cùng và thường chuẩn bị cho V.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-sixth",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/TypesOfAugmentedSixthChords.html",
+    "locator": "Types of Augmented Sixth Chords",
+    "topics": "Types of Augmented Sixth Chords hợp âm sáu tăng hợp âm quãng sáu tăng augmented sixth sáu tăng kiểu Ý",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:07.744630+00:00",
+    "checksum": "6a23e514cf2987ddd53c9ed439d163be4497645cfc9114126c4e01d47d6e2e6a",
+    "section": "Types of Augmented Sixth Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đánh A♭2–C4–F♯4 rồi G2–B3–G4. Thử thêm D4 rồi thay D4 bằng E♭4 ở hợp âm đầu. Hát từng đường ngoài A♭–G và F♯–G rồi nêu nốt bên trong vừa đổi.",
+    "revision": "23fa4116181ab45af0002548f3346a0d326fb3a22992b0b9767b97371ae50fed",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Nốt nào phân biệt sáu tăng Pháp với Ý và Đức?",
+      "condition": "Đánh A♭2–C4–F♯4 rồi G2–B3–G4. Thử thêm D4 rồi thay D4 bằng E♭4 ở hợp âm đầu.",
+      "check": "Hát từng đường ngoài A♭–G và F♯–G rồi nêu nốt bên trong vừa đổi.",
+      "pitfall": "Đổi F♯ thành G♭ trên giấy sẽ che hướng dẫn lên G.",
+      "exception": "Khi viết bốn bè kiểu cổ điển, kiểm tra quãng năm song song với dạng Đức."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm sáu tăng",
+      "hợp âm quãng sáu tăng",
+      "augmented sixth",
+      "sáu tăng kiểu Ý"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nghe hai bè tách ra tới cùng tên nốt",
+    "beginner": "Một bè hạ nửa cung, bè kia lên nửa cung. Chúng gặp hai nốt Sol cách nhau một quãng tám.",
+    "technical": "Trong C, dạng Ý có A♭–C–F♯. Dạng Pháp thêm D, dạng Đức thêm E♭. Khung A♭–F♯ là quãng sáu tăng.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-descent",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/DescendingChromaticBassLines.html",
+    "locator": "Descending Chromatic Bass Lines",
+    "topics": "Descending Chromatic Bass Lines bass đi xuống từng nửa cung bass cromatic đi xuống bass bán cung đi xuống descending chromatic bass",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:11.316208+00:00",
+    "checksum": "762f25cdb4fcb4aa8f4cacf1c736aff8918785ce85025d419265f8aa6d880bd4",
+    "section": "Descending Chromatic Bass Lines",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Tạo sáu phách C–G/B–C7/B♭–F/A–Fm/A♭–G. Nghe riêng hàng thấp rồi bật đủ bè. Kiểm tra có năm lần dịch xuống đúng một bán cung và kết trên G.",
+    "revision": "16bc02d95faae1b9bc7c777030badc22ba8fc7f5d459518139f096c6f045e3e0",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Đặt hợp âm gì trên một đường bass giảm đều từ C về G?",
+      "condition": "Tạo sáu phách C–G/B–C7/B♭–F/A–Fm/A♭–G. Nghe riêng hàng thấp rồi bật đủ bè.",
+      "check": "Kiểm tra có năm lần dịch xuống đúng một bán cung và kết trên G.",
+      "pitfall": "Đừng nhầm nốt sau dấu gạch chéo với tên gốc hợp âm.",
+      "exception": "Một đường trầm có thể nhận nhiều cách hòa âm."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "bass đi xuống từng nửa cung",
+      "bass cromatic đi xuống",
+      "bass bán cung đi xuống",
+      "descending chromatic bass"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nghe được sáu điểm của đường trầm đi xuống",
+    "beginner": "Trượt xuống từng phím kề nhau, kể cả phím đen. Phần đệm cao có thể đứng yên hoặc đổi theo.",
+    "technical": "Từ C xuống G có C–B–B♭–A–A♭–G, tương ứng 1–7–♭7–6–♭6–5 trong Đô trưởng.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-keys",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/KeyRelationships.html",
+    "locator": "Key Relationships",
+    "topics": "Key Relationships giọng họ hàng gần giọng gần nhau quan hệ giữa các giọng closely related keys",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:15.475817+00:00",
+    "checksum": "39823ba2cbf9f68a36d815fcd71ab2e6bc6b8d1ca1d70006e3177227f66bc622",
+    "section": "Key Relationships",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Liệt kê nốt gam C, G và D trưởng. Khoanh các nốt cần nâng khi đi từ C đến từng gam. G khác C ở F♯. D cần thêm cả C♯. So lại với Am tự nhiên dùng cùng bộ nốt với C.",
+    "revision": "8bf92fbfaa48a7f2985ed78aae7fecba93cc5a0721835da41b524ae76c5e90c6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Từ Đô trưởng, những giọng nào có hóa biểu gần?",
+      "condition": "Liệt kê nốt gam C, G và D trưởng. Khoanh các nốt cần nâng khi đi từ C đến từng gam.",
+      "check": "G khác C ở F♯. D cần thêm cả C♯. So lại với Am tự nhiên dùng cùng bộ nốt với C.",
+      "pitfall": "Đếm dấu ở hóa biểu riêng với dấu hóa bất thường trong câu.",
+      "exception": "Hai giọng cùng hóa biểu có thể có điểm nghỉ khác nhau."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "giọng họ hàng gần",
+      "giọng gần nhau",
+      "quan hệ giữa các giọng",
+      "closely related keys"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "So sánh hai giọng qua hóa biểu",
+    "beginner": "Tìm những giọng dùng chung nhiều phím trước khi chọn nơi chuyển tới.",
+    "technical": "Trong hệ trưởng thứ thông dụng, các giọng gần thường cùng hóa biểu hoặc lệch một dấu. Từ C có Am, G, Em, F và Dm.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-pivot",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithDiatonicPivotChords.html",
+    "locator": "Modulations with Diatonic Pivot Chords",
+    "topics": "Modulations with Diatonic Pivot Chords hợp âm chung để chuyển giọng hợp âm bản lề diatonic pivot chuyển giọng qua hợp âm chung",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:18.477912+00:00",
+    "checksum": "668f41911e5c631840c8e7ca20d87237c1dc7e36d6e31a8deae3082d25995612",
+    "section": "Modulations with Diatonic Pivot Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chơi C–Em–G7–C và C–Em–D7–G. Dừng ở Em rồi dự đoán đoạn kết. Gạch dưới E–G–B dùng chung, đánh dấu F♯ của D7 và điểm nghỉ mới.",
+    "revision": "f83f9fcad4992d292c9d089a69f62c0cced2be2475b281a6e352c492c516bf12",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Dùng Em nối từ giọng Đô trưởng sang Sol trưởng ra sao?",
+      "condition": "Chơi C–Em–G7–C và C–Em–D7–G. Dừng ở Em rồi dự đoán đoạn kết.",
+      "check": "Gạch dưới E–G–B dùng chung, đánh dấu F♯ của D7 và điểm nghỉ mới.",
+      "pitfall": "Chỉ thấy Em chưa đủ chứng minh đổi giọng.",
+      "exception": "Nếu lập tức về C, D7 có thể chỉ chủ hóa G."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm chung để chuyển giọng",
+      "hợp âm bản lề",
+      "diatonic pivot",
+      "chuyển giọng qua hợp âm chung"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Đổi vai trò một hợp âm giữa hai giọng",
+    "beginner": "Tìm một hợp âm chơi được bằng nốt của cả giọng cũ và giọng đích.",
+    "technical": "Em là iii ở C và vi ở G. Sau Em, D7–G có thể làm rõ cách nghe mới.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-newkey",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/HowToRecognizeAKeyAfterAModulation.html",
+    "locator": "How to Recognize a Key After a Modulation",
+    "topics": "How to Recognize a Key After a Modulation nhận ra giọng mới tìm giọng mới sau chuyển điệu xác định giọng sau chuyển giọng recognize a key",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:21.390691+00:00",
+    "checksum": "9f1dbf70be6b37e00791490ca472b651f17027c359892aea48a08e6446c4ef43",
+    "section": "How to Recognize a Key After a Modulation",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chơi C–Am–D7–G rồi Em–Am–D7–G. Đánh dấu mỗi F♯, ngân G qua hai điểm dừng. Thử kết câu sau bằng C rồi so với G. Ghi lại cặp hợp âm dẫn và đích lặp lại.",
+    "revision": "b70468cdf1d93ab4b0620eafd8c390f93f45eb6e74828fc2851251cc92cb8ae7",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao xác nhận đoạn sau đã đứng ở Sol trưởng?",
+      "condition": "Chơi C–Am–D7–G rồi Em–Am–D7–G. Đánh dấu mỗi F♯, ngân G qua hai điểm dừng.",
+      "check": "Thử kết câu sau bằng C rồi so với G. Ghi lại cặp hợp âm dẫn và đích lặp lại.",
+      "pitfall": "Đừng chọn giọng chỉ từ dấu hóa đầu tiên.",
+      "exception": "Một cụm ngắn thiếu kết câu có thể để ngỏ nhiều cách nghe."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nhận ra giọng mới",
+      "tìm giọng mới sau chuyển điệu",
+      "xác định giọng sau chuyển giọng",
+      "recognize a key"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Kiểm tra điểm nghỉ sau khi đổi giọng",
+    "beginner": "Đánh dấu nốt lạ xuất hiện nhiều lần và thử hát nốt có thể khép câu.",
+    "technical": "F♯ có thể gợi G trưởng hoặc E thứ. Đối chiếu D7–G với B7–Em và nghe nốt kết ở các câu kế.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-direct",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html",
+    "locator": "Modulations Without Pivot Chords",
+    "topics": "Modulations Without Pivot Chords chuyển giọng trực tiếp nhảy thẳng sang giọng khác không dùng hợp âm cầu nối direct modulation",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:24.416883+00:00",
+    "checksum": "82f842016bdcc862f050b5ad685eb9ee44cbf2b16c4e58f6c820f708b3ded0b4",
+    "section": "Modulations Without Pivot Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đàn hai câu liên tiếp, giữ nhịp và nâng cả giai điệu câu sau hai bán cung. Hát nốt kết C rồi D, kiểm tra A7 về D trong câu mới.",
+    "revision": "4ac7a20ffd81ef079c3f512d491919f18665a683e8ea851f77de52ba229184ed",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Nâng điệp khúc lên một cung mà không cần hợp âm nối thế nào?",
+      "condition": "Đàn hai câu liên tiếp, giữ nhịp và nâng cả giai điệu câu sau hai bán cung.",
+      "check": "Hát nốt kết C rồi D, kiểm tra A7 về D trong câu mới.",
+      "pitfall": "Đừng chỉ nâng giọng hát và bỏ quên bè đệm.",
+      "exception": "Có hợp âm xuất hiện trong cả hai câu chưa chắc nó đóng vai bản lề."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chuyển giọng trực tiếp",
+      "nhảy thẳng sang giọng khác",
+      "không dùng hợp âm cầu nối",
+      "direct modulation"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Đổi giọng ngay ở ranh giới câu",
+    "beginner": "Kết câu cũ trọn vẹn rồi bắt đầu câu mới cao hơn một cung.",
+    "technical": "Chép C–F–G7–C thành D–G–A7–D. Điểm nối C sang D đổi trực tiếp giữa hai câu đã xác định giọng.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-enharmonic",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/TheFullyDiminishedSeventhAsPivotChord.html",
+    "locator": "The Fully Diminished Seventh as Pivot Chord",
+    "topics": "The Fully Diminished Seventh as Pivot Chord chuyển giọng bằng hợp âm bảy giảm bảy giảm đối xứng fully diminished seventh as pivot đổi tên nốt đồng âm",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:27.362990+00:00",
+    "checksum": "0d066aa47c46e64eb382ea2643972f1c5a0af0351ddea6bf60fba6de58363d23",
+    "section": "The Fully Diminished Seventh as Pivot Chord",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Giữ nguyên bốn phím B–D–F–A♭. Lần đầu về C, lần sau về Am. Hát B–C trong lượt đầu rồi G♯–A trong lượt sau. Kiểm tra bốn phím ban đầu y hệt.",
+    "revision": "63634ba9f30973c50b95612571678b18c29eb9acf81ac71f1941005a4f579141",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Một hợp âm bảy giảm toàn phần dẫn về hai đích ra sao?",
+      "condition": "Giữ nguyên bốn phím B–D–F–A♭. Lần đầu về C, lần sau về Am.",
+      "check": "Hát B–C trong lượt đầu rồi G♯–A trong lượt sau. Kiểm tra bốn phím ban đầu y hệt.",
+      "pitfall": "Hợp âm bán giảm không chia đều quãng tám.",
+      "exception": "Cần nghe tiếp phần kết để xác định có chuyển giọng bền vững."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chuyển giọng bằng hợp âm bảy giảm",
+      "bảy giảm đối xứng",
+      "fully diminished seventh as pivot",
+      "đổi tên nốt đồng âm"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Nghe cùng một cụm giảm dẫn tới hai giọng",
+    "beginner": "Bốn phím cách đều ba bán cung có thể dẫn đến nhiều điểm nghỉ tùy nốt ta chọn làm nốt dẫn.",
+    "technical": "B–D–F–A♭ có thể về C. Đọc A♭ thành G♯ thì G♯–B–D–F có thể về Am.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-sequence",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ExceptionsCreatedBySequences.html",
+    "locator": "Exceptions Created by Harmonic Sequences",
+    "topics": "Exceptions Created by Harmonic Sequences chuỗi hòa âm lặp tiến hành theo mô hình harmonic sequence ngoại lệ nối hợp âm",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:30.350699+00:00",
+    "checksum": "825477e7b94b9942f5057bee383e6ca351d876002d49918f97c068b1231382da",
+    "section": "Exceptions Created by Harmonic Sequences",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Chơi từng cặp C–G, Am–Em, F–C đều phách. Thử thay cặp cuối bằng Dm–G. Đọc riêng dãy gốc đầu cặp C–A–F và cuối cặp G–E–C, tìm nơi mô hình bị ngắt.",
+    "revision": "858313a795519808a1978cb3a76a6bdabad9295e5718f22d488aa5300be1544c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Vì sao chuỗi hợp âm nghe liền dù đổi chức năng bất ngờ?",
+      "condition": "Chơi từng cặp C–G, Am–Em, F–C đều phách. Thử thay cặp cuối bằng Dm–G.",
+      "check": "Đọc riêng dãy gốc đầu cặp C–A–F và cuối cặp G–E–C, tìm nơi mô hình bị ngắt.",
+      "pitfall": "Lặp nguyên hai hợp âm tại chỗ chưa tạo phép dịch.",
+      "exception": "Quãng ba theo gam có thể thay đổi số bán cung."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chuỗi hòa âm lặp",
+      "tiến hành theo mô hình",
+      "harmonic sequence",
+      "ngoại lệ nối hợp âm"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Phát hiện quy luật lặp trong đường hợp âm",
+    "beginner": "Một cặp hợp âm có thể được đưa xuống thấp dần như các bậc thang.",
+    "technical": "Trong C–G / Am–Em / F–C, gốc của từng cặp dịch xuống một quãng ba theo gam. Mô hình giúp giải thích cả bước Em sang F.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-symbols",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ChordSymbolSpecifics.html",
+    "locator": "Chord Symbol Specifics",
+    "topics": "Chord Symbol Specifics hợp âm 6 và 13 ghi hợp âm 6 ký hiệu hợp âm mở rộng chord symbol specifics C6 và C13",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:33.274842+00:00",
+    "checksum": "a0319bfd8cdc0028744f11fe26ca663410c34b806f6a6f23e7654e81793c82de",
+    "section": "Chord Symbol Specifics",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Giữ C–E–G–A rồi thêm B♭ giữa G và A cao. Thử đổi riêng B♭ thành B. Ghi xem từng lượt có nốt bảy nào và đối chiếu với tên hợp âm.",
+    "revision": "d9a8a40b025b58f3b6da27856460773266193411dc3760ecb4c648414700939a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Phân biệt C6 với C13 bằng nốt nào?",
+      "condition": "Giữ C–E–G–A rồi thêm B♭ giữa G và A cao. Thử đổi riêng B♭ thành B.",
+      "check": "Ghi xem từng lượt có nốt bảy nào và đối chiếu với tên hợp âm.",
+      "pitfall": "Đặt A cao thêm một quãng tám không tự đổi ký hiệu thành C13.",
+      "exception": "Bản đệm có thể lược nốt, cần xem ký hiệu và các bè cùng lúc."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "hợp âm 6 và 13",
+      "ghi hợp âm 6",
+      "ký hiệu hợp âm mở rộng",
+      "chord symbol specifics",
+      "C6 và C13"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Đọc ký hiệu sáu và mười ba",
+    "beginner": "Cùng nốt La trên hợp âm Đô nhưng nốt bảy làm thay đổi cách gọi.",
+    "technical": "C–E–G–A là C6. Thêm B♭ cho màu át có bậc 13, có thể ghi C13. Nếu bậc bảy là B thì xét Cmaj13.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-altered",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/AlteredDominantSeventhChords.html",
+    "locator": "Altered Dominant Seventh Chords",
+    "topics": "Altered Dominant Seventh Chords G7alt át biến âm altered dominant hợp âm 7alt",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:36.275740+00:00",
+    "checksum": "7e683091012951e4a66dea9d43f16a6c2211541793ac9cb2f767c5eccf033273",
+    "section": "Altered Dominant Seventh Chords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đệm G9–C rồi G7♭9–C. Giữ G–B–D–F và chỉ hạ A xuống A♭. Tìm A♭ đi xuống G, nghe lại B lên C ở cả hai lần.",
+    "revision": "76e70667fe4b8b707996460d3224fcdaf7908b7152040612ba98c0070616fdb4",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Khi thấy chữ alt sau G7 thì thử nốt nào trước?",
+      "condition": "Đệm G9–C rồi G7♭9–C. Giữ G–B–D–F và chỉ hạ A xuống A♭.",
+      "check": "Tìm A♭ đi xuống G, nghe lại B lên C ở cả hai lần.",
+      "pitfall": "Đừng đổi cả B và F khi muốn nghe riêng màu bậc chín.",
+      "exception": "Chữ alt không ấn định một thế bấm duy nhất. Hãy kiểm tra xung đột với giai điệu."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "G7alt",
+      "át biến âm",
+      "altered dominant",
+      "hợp âm 7alt"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Thử một thay đổi trên hợp âm át bảy",
+    "beginner": "Giữ phần tạo hướng giải của Sol bảy rồi thay một nốt màu trước khi về Đô.",
+    "technical": "G7 có B và F. Nốt năm D hoặc chín A có thể nâng hay hạ nửa cung. G7♭9 thêm A♭ thay cho chín tự nhiên.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-pandiatonic",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Pandiatonicism.html",
+    "locator": "Pandiatonicism",
+    "topics": "Pandiatonicism pandiatonicism toàn âm giai tự nhiên hòa âm tự do trong gam",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:39.206990+00:00",
+    "checksum": "51ae9e5e96c82032bee2de693e2dbf78492ac3af7d20cec7f25c0f360a5dc3b4",
+    "section": "Pandiatonicism",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Đàn G7–C rồi giữ C–G dưới các cụm D–E, A–B, E–F. Ngừng sau từng cụm. Kiểm tra mọi phím đều trắng và mô tả có nghe đòi hỏi một điểm kết cố định hay không.",
+    "revision": "678717fb9f716b01d5ba8d99a5555dfa3525763c09cff77e5434789d2f40389a",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Dùng toàn phím trắng mà thoát vòng át về chủ thế nào?",
+      "condition": "Đàn G7–C rồi giữ C–G dưới các cụm D–E, A–B, E–F. Ngừng sau từng cụm.",
+      "check": "Kiểm tra mọi phím đều trắng và mô tả có nghe đòi hỏi một điểm kết cố định hay không.",
+      "pitfall": "Đừng lẫn bộ nốt này với thang toàn cung.",
+      "exception": "Riêng việc dùng phím trắng chưa chứng minh phong cách của cả bản."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "pandiatonicism",
+      "toàn âm giai tự nhiên",
+      "hòa âm tự do trong gam"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Tạo màu từ một bộ nốt mà không buộc về chủ",
+    "beginner": "Chỉ dùng phím trắng nhưng cho phép nốt đứng cạnh nhau và dừng ở nhiều nơi.",
+    "technical": "Pandiatonicism dùng các bậc trong bộ diatonic mà không bắt buộc theo chức năng trưởng thứ. Có thể giữ C–G và thay các cụm nốt phía trên.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-fourths",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/QuintalHarmony.html",
+    "locator": "Quartal, Quintal, and Secundal Harmony",
+    "topics": "Quartal, Quintal, and Secundal Harmony chồng quãng bốn chồng quãng năm chồng quãng hai quartal harmony quintal harmony secundal harmony",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:43.212690+00:00",
+    "checksum": "385865f9871744a3c1cef8eb4e8b5571b211f007befd5b7982ea6b74bee3f66c",
+    "section": "Quartal, Quintal, and Secundal Harmony",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Tạo C3–F3–B♭3, C3–G3–D4 rồi C3–D3–E3. Giữ âm sắc và độ dài. Đếm lần lượt 5, 7 và 2 bán cung giữa các nốt kề, so nốt cao nhất.",
+    "revision": "0af77d4adbcb8017ffd77002367c3a4e183ba0b3f6a717fc50d08100ba252352",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Thay xếp quãng ba bằng quãng bốn hoặc năm nghe thế nào?",
+      "condition": "Tạo C3–F3–B♭3, C3–G3–D4 rồi C3–D3–E3. Giữ âm sắc và độ dài.",
+      "check": "Đếm lần lượt 5, 7 và 2 bán cung giữa các nốt kề, so nốt cao nhất.",
+      "pitfall": "Đừng gập D4 xuống D3 trong cụm quãng năm.",
+      "exception": "Trong bản phối thực có thể xen quãng khác vào cấu trúc chính."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chồng quãng bốn",
+      "chồng quãng năm",
+      "chồng quãng hai",
+      "quartal harmony",
+      "quintal harmony",
+      "secundal harmony"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "So sánh độ mở của ba kiểu xếp nốt",
+    "beginner": "Cùng ba nốt đánh một lúc, thay khoảng cách giữa các phím sẽ làm màu đàn đổi.",
+    "technical": "C–F–B♭ xếp quãng bốn đúng, C–G–D cao xếp quãng năm đúng, C–D–E xếp quãng hai trưởng.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-poly",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/polychords.html",
+    "locator": "Polychords",
+    "topics": "Polychords đồng thời hai hợp âm ba đa hợp âm polychord chồng hai hợp âm",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:46.081002+00:00",
+    "checksum": "8038b5aae9ed4023584d8a3f0410eca9acf215ecc5c1ce63e952580865096e4a",
+    "section": "Polychords",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "harmony",
+    "genres": [],
+    "note": "Thu C trưởng vùng thấp và D trưởng vùng cao ở hai track. Bật từng track rồi bật chung. Kiểm tra có đủ ba cao độ ở mỗi track và hai điểm bắt đầu trùng nhau.",
+    "revision": "d38723d792728a3def4c740a8f2d496907592e5383cd814368adc744c91f39a1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao nghe ra hai bộ ba trong một đa hợp âm?",
+      "condition": "Thu C trưởng vùng thấp và D trưởng vùng cao ở hai track. Bật từng track rồi bật chung.",
+      "check": "Kiểm tra có đủ ba cao độ ở mỗi track và hai điểm bắt đầu trùng nhau.",
+      "pitfall": "D/C thường chỉ hợp âm D trên bass C, không yêu cầu hợp âm C đầy đủ.",
+      "exception": "Cùng tập nốt có thể được đọc như hợp âm mở rộng tùy ngữ cảnh."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đồng thời hai hợp âm ba",
+      "đa hợp âm",
+      "polychord",
+      "chồng hai hợp âm"
+    ],
+    "prerequisites": [
+      "Hợp âm ba và quãng"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Tách hai cụm hợp âm phát cùng lúc",
+    "beginner": "Dùng tay trái và tay phải chơi hai hợp âm khác nhau để nghe màu khi chúng chồng lên nhau.",
+    "technical": "Một ví dụ đa hợp âm là C–E–G ở dưới cùng D–F♯–A ở trên, cả hai bộ ba cùng vang.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-layers",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Texture.html",
+    "locator": "Texture",
+    "topics": "Texture texture số lớp và chuyển động bề dày bè kết cấu âm nhạc",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:49.072765+00:00",
+    "checksum": "5f22290fd88e2a8ed5d5df3faf3c7f017a19cfdf1a78f2ab4c50091971a46020",
+    "section": "Texture",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "arrangement",
+    "genres": [],
+    "note": "Đặt C–E–G giữ dài dưới giai điệu C–D–E–G cao hơn. Đổi hợp âm giữ thành ba nốt rải. Đếm nốt cùng lúc ở đầu câu và gõ lại nhịp từng lớp trong cả hai lượt.",
+    "revision": "8ead255de2672278984ff70b8ff68129ec705ed2475e4aa2774e6ba4f43efa8b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Có bốn nốt cùng vang thì có bốn lớp độc lập không?",
+      "condition": "Đặt C–E–G giữ dài dưới giai điệu C–D–E–G cao hơn. Đổi hợp âm giữ thành ba nốt rải.",
+      "check": "Đếm nốt cùng lúc ở đầu câu và gõ lại nhịp từng lớp trong cả hai lượt.",
+      "pitfall": "Đếm số track sẽ bỏ sót nhiều bè trên một track.",
+      "exception": "Pedal và đuôi vang có thể làm các nốt chồng lên nhau."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "texture",
+      "số lớp và chuyển động",
+      "bề dày bè",
+      "kết cấu âm nhạc"
+    ],
+    "prerequisites": [
+      "Nhịp và hợp âm"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Phân biệt số nốt vang và số đường chuyển động",
+    "beginner": "Nghe một khoảnh khắc rồi nghe cả câu. Nhiều nốt có thể chuyển động cùng nhau như một lớp đệm.",
+    "technical": "Chiều dọc cho biết các âm vang đồng thời. Chiều ngang cho thấy tiết tấu và đường đi riêng của mỗi bè.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-chorale",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ChoraleTexture.html",
+    "locator": "Chorale Texture",
+    "topics": "Chorale Texture đệm theo kiểu chorale chorale texture hòa âm từng nốt hát",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:52.008750+00:00",
+    "checksum": "fa8f34d84017f31e0ae2ae6b8dd6fdb7569feca39960bb07721c8609f218fba0",
+    "section": "Chorale Texture",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "arrangement",
+    "genres": [],
+    "note": "Đặt E–F–G–E ở trên C–F–G–C. Chơi mỗi khối một phách rồi thử giữ C suốt câu. Đếm số lần đệm cùng khởi âm với bè trên ở mỗi lượt.",
+    "revision": "4d6222dc19703eedbb7d591b5710c3f57098c8e88245ce851aee70b00926a0b1",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao đệm sát từng nốt của bè trên?",
+      "condition": "Đặt E–F–G–E ở trên C–F–G–C. Chơi mỗi khối một phách rồi thử giữ C suốt câu.",
+      "check": "Đếm số lần đệm cùng khởi âm với bè trên ở mỗi lượt.",
+      "pitfall": "Đừng để các bè đệm vượt lên che đường hát.",
+      "exception": "Nốt lướt ngắn có thể không cần hợp âm riêng."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đệm theo kiểu chorale",
+      "chorale texture",
+      "hòa âm từng nốt hát"
+    ],
+    "prerequisites": [
+      "Nhịp và hợp âm"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Đặt một khối hòa âm dưới từng nốt giai điệu",
+    "beginner": "Cho các bè đệm đi gần cùng nhịp với giọng hát, giống cả nhóm cùng hát lời.",
+    "technical": "Ở lối chorale, hầu hết nốt giai điệu đều được đỡ bằng hợp âm. Hai nốt liên tiếp vẫn có thể cùng chức năng.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-broken",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ArpeggiatedAccompaniments.html",
+    "locator": "Arpeggiated Accompaniments",
+    "topics": "Arpeggiated Accompaniments rải hợp âm đệm đệm rải arpeggiated accompaniment rải trên bass",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:55.013339+00:00",
+    "checksum": "4d234cd1bce3877e98e209c4f89393a3e6729231c5d2c8bf0f621a2677e11dde",
+    "section": "Arpeggiated Accompaniments",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "arrangement",
+    "genres": [],
+    "note": "So một khối C trưởng kéo dài với bốn nốt rải C–E–G–E trên cùng C3 giữ dài. Tắt bè trầm rồi bật lại. Kiểm tra có đúng một lần đánh C3 và bốn lần đánh phía trên.",
+    "revision": "fdc59fc3e9d8de38b83cea550eb7fd69e686b5989d1779a722d10ab0749cb1b2",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao đệm rải mà vẫn nghe chắc nốt trầm?",
+      "condition": "So một khối C trưởng kéo dài với bốn nốt rải C–E–G–E trên cùng C3 giữ dài.",
+      "check": "Tắt bè trầm rồi bật lại. Kiểm tra có đúng một lần đánh C3 và bốn lần đánh phía trên.",
+      "pitfall": "Đừng vô tình cắt bass khi tách nốt tay phải.",
+      "exception": "Nếu bật pedal, các nốt rải vẫn có thể cùng ngân."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "rải hợp âm đệm",
+      "đệm rải",
+      "arpeggiated accompaniment",
+      "rải trên bass"
+    ],
+    "prerequisites": [
+      "Nhịp và hợp âm"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Tạo chuyển động trên nốt trầm giữ dài",
+    "beginner": "Giữ tay trái ở một nốt thấp và lần lượt đánh những nốt của hợp âm bằng tay phải.",
+    "technical": "Với bass C3 giữ trọn ô 4/4, C4–E4–G4–E4 mỗi nốt một phách làm rõ hợp âm C qua thời gian.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-block",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/BlockChordAccompaniments.html",
+    "locator": "Block Chord Accompaniments",
+    "topics": "Block Chord Accompaniments đệm hợp âm theo khối block chord accompaniment tiết tấu một hai và đệm hợp âm khối",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:00:57.920713+00:00",
+    "checksum": "ec124b5f8f5cafdd9d346f20144b6f7676e842a72b1cc545def86e17be133d62",
+    "section": "Block Chord Accompaniments",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "arrangement",
+    "genres": [],
+    "note": "Chia ô 4/4 thành tám ô đều. Đặt C–E–G ngắn ở ô 1, 3, 4 rồi thử rải các nốt đó. Kiểm tra mỗi cột có ba đầu nốt thẳng hàng và hai tiếng cuối sát nhau hơn.",
+    "revision": "004da0c08ae58ee7ca6d19a022748061d1537a4beabb6f0c09f27630b2ef8c74",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Gõ kiểu một hai và bằng các khối hợp âm ra sao?",
+      "condition": "Chia ô 4/4 thành tám ô đều. Đặt C–E–G ngắn ở ô 1, 3, 4 rồi thử rải các nốt đó.",
+      "check": "Kiểm tra mỗi cột có ba đầu nốt thẳng hàng và hai tiếng cuối sát nhau hơn.",
+      "pitfall": "Đừng kéo riêng E và G trễ sang ô khác khi muốn đánh khối.",
+      "exception": "Có nhiều mẫu tiết tấu dùng được với hợp âm khối."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "đệm hợp âm theo khối",
+      "block chord accompaniment",
+      "tiết tấu một hai và",
+      "đệm hợp âm khối"
+    ],
+    "prerequisites": [
+      "Nhịp và hợp âm"
+    ],
+    "related_skills": [
+      "Phối khí"
+    ],
+    "objective": "Tạo nhịp đệm bằng cả khối nốt",
+    "beginner": "Đánh các phím của một hợp âm cùng lúc rồi lặp cả cụm theo nhịp.",
+    "technical": "Trong 4/4, có thể đánh cùng C–E–G ở phách 1, phách 2 và nửa sau phách 2, sau đó nghỉ.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-offbeat",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/AfterbeatsOffbeats.html",
+    "locator": "Afterbeats and Offbeats",
+    "topics": "Afterbeats and Offbeats afterbeat offbeat hợp âm sau phách đầu đệm giữa phách",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:00.914864+00:00",
+    "checksum": "f60442752a0447ae96ac527acd5520cacfca70a82345359f692eafe940017988",
+    "section": "Afterbeats and Offbeats",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "rhythm",
+    "genres": [],
+    "note": "Đếm một và hai và ba và bốn và. Vỗ 2, 3, 4 rồi chuyển sang vỗ bốn chữ và. Ghi số lần tay trùng chân ở hai lượt trong cùng một ô.",
+    "revision": "4658f54c5cde52b6e5b67060e20ed3761e8b0f37decfa1c793e6a1dbec148425",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Đặt hợp âm ở đâu để cảm nhận hai kiểu nhấn lệch?",
+      "condition": "Đếm một và hai và ba và bốn và. Vỗ 2, 3, 4 rồi chuyển sang vỗ bốn chữ và.",
+      "check": "Ghi số lần tay trùng chân ở hai lượt trong cùng một ô.",
+      "pitfall": "Đừng dịch theo cả tiếng chân làm mất mốc.",
+      "exception": "Cách gọi phách yếu có thể khác theo thể loại và đơn vị đếm."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "afterbeat",
+      "offbeat",
+      "hợp âm sau phách đầu",
+      "đệm giữa phách"
+    ],
+    "prerequisites": [
+      "Phách và móc đơn"
+    ],
+    "related_skills": [
+      "Giữ phách"
+    ],
+    "objective": "Phân biệt đánh sau phách đầu và đánh giữa phách",
+    "beginner": "Giữ chân gõ đều. Một kiểu đệm đến trên các phách sau tiếng bass đầu ô, kiểu kia xen vào giữa nhịp chân.",
+    "technical": "Trong 4/4, thử bass ở 1 và hợp âm ở 2, 3, 4 cho afterbeats. Với offbeats thử các dấu và sau 1, 2, 3, 4.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-clave",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html",
+    "locator": "The 3–2 Son Clave",
+    "topics": "The 3–2 Son Clave son clave clave ba hai clave 3 2 clave 2 3",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:03.812058+00:00",
+    "checksum": "81b65786b10f2503f79b2d3c0d66e0ea83c45cbeeb0c41798a1d924b2d2eeb31",
+    "section": "The 3–2 Son Clave",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "rhythm",
+    "genres": [
+      "Afro-Cuban"
+    ],
+    "note": "Bật click và đếm 16 ô móc đơn qua hai ô 4/4. Gõ tại 1, 4, 7, 11, 13 rồi đổi thứ tự hai ô nhịp. Thu lại, kiểm tra tiếng thứ hai nằm giữa phách 2 và 3 của ô đầu ở chiều 3–2.",
+    "revision": "106ff456cae748af6d6652f6fb6ae6004896c41a4cca5b827ef90dee5553d7eb",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Hai ô của son clave 3–2 đặt năm tiếng ở đâu?",
+      "condition": "Bật click và đếm 16 ô móc đơn qua hai ô 4/4. Gõ tại 1, 4, 7, 11, 13 rồi đổi thứ tự hai ô nhịp.",
+      "check": "Thu lại, kiểm tra tiếng thứ hai nằm giữa phách 2 và 3 của ô đầu ở chiều 3–2.",
+      "pitfall": "Đừng đảo ngược thời gian của cả năm tiếng.",
+      "exception": "Đây là mẫu son clave, cách đặt tiếng của rumba clave có khác biệt."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "son clave",
+      "clave ba hai",
+      "clave 3 2",
+      "clave 2 3"
+    ],
+    "prerequisites": [
+      "Phách và móc đơn"
+    ],
+    "related_skills": [
+      "Giữ phách"
+    ],
+    "objective": "Giữ đúng chiều của chu kỳ son clave",
+    "beginner": "Đếm hai ô nhịp liền nhau. Một ô có ba tiếng và ô kia có hai tiếng.",
+    "technical": "Son clave 3–2 ở 4/4 có tiếng tại 1, sau 2 nửa phách, 4 rồi 2, 3 của ô tiếp theo. Đảo thứ tự hai ô cho chiều 2–3.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-bass",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/DistinctiveBassLines.html",
+    "locator": "Distinctive Bass Lines",
+    "topics": "Distinctive Bass Lines bass riff riff bass đường trầm đặc trưng mô típ bass lặp",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:07.399096+00:00",
+    "checksum": "0e5f699880bd115b0c38427efcc1a098cb8f5feffc1ae756aa27fb1077913b3b",
+    "section": "Distinctive Bass Lines",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "melody",
+    "genres": [],
+    "note": "Lặp riff bốn ô trên Cm. Hai ô cuối tắt đệm. Thử lại với mọi nốt dài một phách. Hát lại đường trầm và gõ vị trí nốt G cuối, so hai lần thu.",
+    "revision": "6e5efa12454c01e4a5d109804b18ba39c375337bed46262c8cc80a57e901d9fe",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Viết câu bass một ô sao cho còn nhận ra khi tắt phần đệm?",
+      "condition": "Lặp riff bốn ô trên Cm. Hai ô cuối tắt đệm. Thử lại với mọi nốt dài một phách.",
+      "check": "Hát lại đường trầm và gõ vị trí nốt G cuối, so hai lần thu.",
+      "pitfall": "Nếu đổi cả cao độ và tiết tấu cùng lúc sẽ khó biết dấu hiệu nào còn giữ được.",
+      "exception": "Không phải bài nào cũng cần bass lặp cố định."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "bass riff",
+      "riff bass",
+      "đường trầm đặc trưng",
+      "mô típ bass lặp"
+    ],
+    "prerequisites": [
+      "Nốt của hợp âm"
+    ],
+    "related_skills": [
+      "Viết giai điệu"
+    ],
+    "objective": "Viết câu trầm làm dấu nhận diện",
+    "beginner": "Lặp một đường bass ngắn để người nghe có thể hát theo khi phần đệm đổi.",
+    "technical": "Một riff có cả cao độ và nhịp riêng. Thử C2–G2–B♭2–G2 dài lần lượt 1, 1, ½, 1½ phách.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-changes",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/StandardChordProgressions.html",
+    "locator": "Standard Chord Progressions",
+    "topics": "Standard Chord Progressions turnaround jazz jazz turnaround vòng iii vi ii V vòng ba sáu hai năm turnaround",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:10.336413+00:00",
+    "checksum": "f2766e05540d1e050842d29fbe3d26b5300c0b7d7017bbad50ba00701323a1ac",
+    "section": "Standard Chord Progressions",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "genre",
+    "genres": [
+      "Jazz"
+    ],
+    "note": "Chơi Cmaj7 bốn phách rồi về Cmaj7. Thử thay bốn phách đầu bằng Em7–Am7–Dm7–G7, mỗi hợp âm một phách. Hát E–A–D–G ở bass rồi dừng trên C. So sức kéo về đầu vòng ở hai lượt.",
+    "revision": "7f1002acd60c08cd709117dfaf4e5a9a321e944b1e37738177205fb0554c0b00",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Thay đoạn giữ hợp âm cuối câu bằng vòng turnaround jazz thế nào?",
+      "condition": "Chơi Cmaj7 bốn phách rồi về Cmaj7. Thử thay bốn phách đầu bằng Em7–Am7–Dm7–G7, mỗi hợp âm một phách.",
+      "check": "Hát E–A–D–G ở bass rồi dừng trên C. So sức kéo về đầu vòng ở hai lượt.",
+      "pitfall": "Giữ nguyên tổng số phách để câu sau vào đúng lúc.",
+      "exception": "Nếu giai điệu kéo dài qua chỗ nối, hãy kiểm tra từng nốt đệm với nốt đang ngân."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "turnaround jazz",
+      "jazz turnaround",
+      "vòng iii vi ii V",
+      "vòng ba sáu hai năm",
+      "turnaround"
+    ],
+    "prerequisites": [
+      "Gam và hợp âm bảy"
+    ],
+    "related_skills": [
+      "Ứng tấu"
+    ],
+    "objective": "Dẫn về đầu câu bằng một vòng turnaround jazz",
+    "beginner": "Thay đoạn chờ ở cuối câu bằng bốn hợp âm ngắn để đưa tai trở lại đầu vòng.",
+    "technical": "Trong C trưởng, iii7–vi7–ii7–V7 tương ứng Em7–Am7–Dm7–G7. Gốc mỗi hợp âm đi lên quãng bốn đúng hoặc xuống quãng năm đúng để quay về C.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-scales",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/HowToDetermineChord-ScaleRelationships.html",
+    "locator": "How to Determine Chord-Scale Relationships",
+    "topics": "How to Determine Chord-Scale Relationships chọn thang âm theo hợp âm chord scale quan hệ gam và hợp âm chọn gam jazz",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:13.309854+00:00",
+    "checksum": "a4bfee928fdeed6ced6b286d6fb4bc3ab03906fb57b88eb437dac6acbf92f707",
+    "section": "How to Determine Chord-Scale Relationships",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "genre",
+    "genres": [
+      "Jazz"
+    ],
+    "note": "Đặt D–F–A–C và B cao. Chơi D–E–F–G–A–B–C rồi thử thay B trong giai điệu bằng B♭. Đối chiếu nốt thứ sáu với nốt 13 trong phần đệm và nghe chỗ cọ nhau.",
+    "revision": "0b892144c0f5fc9b72e946a024bdfab7f0998d16e090a70a142dfa12b4fe8359",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Nốt nào giúp chọn Dorian cho Dm13?",
+      "condition": "Đặt D–F–A–C và B cao. Chơi D–E–F–G–A–B–C rồi thử thay B trong giai điệu bằng B♭.",
+      "check": "Đối chiếu nốt thứ sáu với nốt 13 trong phần đệm và nghe chỗ cọ nhau.",
+      "pitfall": "Đừng bỏ qua dấu hóa của nốt mở rộng ghi trên bản nhạc.",
+      "exception": "Với riêng Dm7, cách điền các bậc còn thiếu phụ thuộc ngữ cảnh."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "chọn thang âm theo hợp âm",
+      "chord scale",
+      "quan hệ gam và hợp âm",
+      "chọn gam jazz"
+    ],
+    "prerequisites": [
+      "Gam và hợp âm bảy"
+    ],
+    "related_skills": [
+      "Ứng tấu"
+    ],
+    "objective": "Tìm bộ nốt khớp hợp âm jazz",
+    "beginner": "Viết ra các nốt buộc phải có theo ký hiệu trước rồi thử điền nốt còn thiếu.",
+    "technical": "Dm13 với chín và mười một tự nhiên cho D–F–A–C–E–G–B. Xếp theo bậc được D Dorian, có B tự nhiên.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-bebop",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/harmonizing-bebop-scale.html",
+    "locator": "Harmonizing the Bebop Scale",
+    "topics": "Harmonizing the Bebop Scale bebop trưởng thang bebop hòa âm bebop bebop major",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:17.523787+00:00",
+    "checksum": "7ed47ad6bb5958a00393080f3caf19d710eb0495e1162b119f8a234483d575c0",
+    "section": "Harmonizing the Bebop Scale",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "genre",
+    "genres": [
+      "Jazz"
+    ],
+    "note": "Viết tám nốt móc đơn C–D–E–F–G–G♯–A–B. Bổ sung ba nốt còn lại cùng nhóm bên dưới mỗi nốt. Nghe riêng bè trên rồi nghe đủ bốn bè. Kiểm tra phách chính rơi vào C, E, G, A.",
+    "revision": "83eb5cbf8d69454a18fe8e50d8e178eb0b086e7fd6a6a8608bfdba8a13e2f9c5",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Làm sao hòa âm tám nốt bebop trưởng bằng hai nhóm phím?",
+      "condition": "Viết tám nốt móc đơn C–D–E–F–G–G♯–A–B. Bổ sung ba nốt còn lại cùng nhóm bên dưới mỗi nốt.",
+      "check": "Nghe riêng bè trên rồi nghe đủ bốn bè. Kiểm tra phách chính rơi vào C, E, G, A.",
+      "pitfall": "Đừng nhầm G♯ thêm vào với việc thay luôn nốt G.",
+      "exception": "Đây là một cách phối bốn bè, không áp dụng nguyên dạng cho mọi thang bebop."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "bebop trưởng",
+      "thang bebop",
+      "hòa âm bebop",
+      "bebop major"
+    ],
+    "prerequisites": [
+      "Gam và hợp âm bảy"
+    ],
+    "related_skills": [
+      "Ứng tấu"
+    ],
+    "objective": "Đặt bốn bè dưới thang bebop trưởng",
+    "beginner": "Thêm một phím giữa Sol và La vào gam Đô trưởng rồi đổi khối đệm theo từng nốt.",
+    "technical": "Ghép C–E–G–A của C6 xen D–F–G♯–B của hợp âm bảy giảm. Đảo từng cụm để nốt cao lần lượt là C D E F G G♯ A B.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-neighbor",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/IncompleteNeighbor.html",
+    "locator": "Incomplete Neighbor",
+    "topics": "Incomplete Neighbor nốt láng giềng không đầy đủ nốt thêu không trọn incomplete neighbor",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:20.676904+00:00",
+    "checksum": "2081c1106b70107cf9ae7faab1a7b1fde2d1f29b1c6631c5f10de376dc58cc36",
+    "section": "Incomplete Neighbor",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "melody",
+    "genres": [],
+    "note": "Giữ hợp âm C. Hát E–F–E rồi đổi nốt đầu thành C, giữ nguyên vị trí nhịp của F. So đường vào F và đường ra E. Xác nhận đường vào lần hai là quãng bốn.",
+    "revision": "7a321032924f58448a9f854c459a2c3edfeb29129c063d9815e77e2cfdbf7016",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Nhận xét nốt Fa trong C–F–E trên nền Đô trưởng thế nào?",
+      "condition": "Giữ hợp âm C. Hát E–F–E rồi đổi nốt đầu thành C, giữ nguyên vị trí nhịp của F.",
+      "check": "So đường vào F và đường ra E. Xác nhận đường vào lần hai là quãng bốn.",
+      "pitfall": "Đừng quên kiểm tra F có thuộc hợp âm đang vang hay không.",
+      "exception": "Tùy trọng âm và trường phái phân tích, nốt này còn có thể được gọi là nốt tựa."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "nốt láng giềng không đầy đủ",
+      "nốt thêu không trọn",
+      "incomplete neighbor"
+    ],
+    "prerequisites": [
+      "Nốt của hợp âm"
+    ],
+    "related_skills": [
+      "Viết giai điệu"
+    ],
+    "objective": "Tìm nốt ngoài hợp âm chỉ có một phía đi liền bậc",
+    "beginner": "Một nốt trang trí có thể nhảy tới từ xa rồi bước về một nốt của hợp âm.",
+    "technical": "Trên C trưởng, E–F–E có F được bao bởi cùng nốt E. Với C–F–E, F chỉ còn cách E một bước ở phía đi ra.",
+    "require_concept": true
+  },
+  {
+    "id": "mtlab-impression",
+    "publisher": "University of Puget Sound",
+    "url": "https://musictheory.pugetsound.edu/mt21c/Impressionism.html",
+    "locator": "Impressionism",
+    "topics": "Impressionism trường phái ấn tượng nhạc ấn tượng impressionism hòa âm ấn tượng",
+    "author": "Robert Hutchinson",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:01:23.586975+00:00",
+    "checksum": "67d708eb90b2588da8eb4cb7f3ceea977bad0ba7629e548f5fa9cdc9c9069725",
+    "section": "Impressionism",
+    "title": "Music Theory for the 21st-Century Classroom",
+    "language": "en",
+    "daw": null,
+    "skill": "genre",
+    "genres": [
+      "Impressionism"
+    ],
+    "note": "Ngân C–G ở dưới. Chơi C–E–F–G rồi C–E–F♯–G. Giữ nhịp và lực tay. Hát lại nốt thứ ba và đo khoảng cách tới G ở hai lượt, lần lượt hai và một bán cung.",
+    "revision": "d3b4b1af0d0eb1d7f0970252cddc9b969a5cbdc9d164a047311bde249841e961",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "intermediate",
+    "evidence": "music-theory",
+    "exercise": {
+      "question": "Thử màu Lydian trên một nền giữ nguyên như thế nào?",
+      "condition": "Ngân C–G ở dưới. Chơi C–E–F–G rồi C–E–F♯–G. Giữ nhịp và lực tay.",
+      "check": "Hát lại nốt thứ ba và đo khoảng cách tới G ở hai lượt, lần lượt hai và một bán cung.",
+      "pitfall": "Tránh đổi cả nốt nền khi so hai phiên bản.",
+      "exception": "Một bậc nâng riêng lẻ không chứng minh tác phẩm thuộc trường phái ấn tượng."
+    },
+    "rights_reference": "https://musictheory.pugetsound.edu/mt21c/colophon-1.html",
+    "concepts": [
+      "trường phái ấn tượng",
+      "nhạc ấn tượng",
+      "impressionism",
+      "hòa âm ấn tượng"
+    ],
+    "prerequisites": [
+      "Gam và hợp âm bảy"
+    ],
+    "related_skills": [
+      "Ứng tấu"
+    ],
+    "objective": "Thử màu điệu thức trong nhạc ấn tượng",
+    "beginner": "Giữ nốt Đô làm nền rồi đổi một phím trong giai điệu để nghe chất sáng tối khác nhau.",
+    "technical": "Thử C Lydian với F♯ thay cho F của C trưởng. Điệu thức là một trong nhiều nguồn màu của âm nhạc ấn tượng.",
+    "require_concept": true
   }
 ]

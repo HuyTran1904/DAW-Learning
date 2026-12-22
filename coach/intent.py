@@ -200,6 +200,11 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("interference", BEATS_SOURCE, "knowledge")
     # Keep units for retrieval, exclude them only when resolving the listening window.
     q=NON_TIME.sub(" ",q)
+    # A son clave direction belongs to the rhythm. Leave separate time
+    # selections and ranges with explicit units for the audio parser.
+    direction = r"(?:3\s*-\s*2|2\s*-\s*3)"
+    q=re.sub(rf"\b((?:son )?clave)\s+{direction}(?![\w:-]|[.,]\d|\s*(?:giay|s)\b)", r"\1", q)
+    q=re.sub(rf"(?<![\w:.,-]){direction}\s+((?:son )?clave)\b", r"\1", q)
     # Only ratios attached to a counterpoint term describe voices.
     # Keep any separate listening position (including malformed mm:ss) intact.
     q=re.sub(r"\b(?:doi am|counterpoint)\s+[124]\s*:\s*1(?![\w:]|[.,]\d)", " ", q)
