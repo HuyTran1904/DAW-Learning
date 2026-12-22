@@ -748,3 +748,13 @@ Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-
 - Đã xử lý sáu lỗi từ harFinalFull liên quan đến “trong khi” và “không cùng lúc”. Không sửa đáp án cũ. Tách B♭7♯9 người học hỏi khỏi ví dụ G7 trong phần thao tác. Mẫu nghe cố định theo giáo trình.
 
 harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, hai cảnh báo thư viện Starlette và Streamlit/Altair. Không còn lỗi ở bộ công khai vừa nêu. P3 chưa đạt.
+
+### 2026-12-22 · Bàn giao bản master trên PC
+
+- Mốc hòa âm 55e3409. Tiếp tục tám bài Audacity, nguồn đã kiểm tra 8/8, không nhúng thêm. Đã đủ 25/25 bài mastering. 411 bản ghi, 409 bài, 401/500 theo phân bổ, 99 còn thiếu.
+- amTests 10 qua. Sửa đường xuất tệp nhầm FL Studio, sửa lặp câu kiểm tra sau khi thấy trên ảnh Edge. amSeparate 11 qua. amPC 2 qua, amLastPC qua sau sửa. amUI lint và 30 kiểm thử đơn vị qua. amNav và amFinalHttp 409/409. amEval held 126/150 đầu, 138/150 trong ba, MRR 0,8778. Còn FAIL.
+- Đang kiểm tra hồi quy Python, mô hình thật và phiếu thẩm định. Chưa đánh giá chuyên gia hay phát hành.
+
+amDialogues đạt 50/50 hội thoại tự động, 88/100 lượt dùng qwen2.5:0.5b. Đã tạo phiếu mới và kiểm tra 50/50 mục còn trống trên Edge. P9 cần đánh giá thật của giáo viên và người học.
+
+amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lượt toàn bộ bắt đầu trước thay đổi tách câu lặp. Kiểm tra sau sửa gồm amSeparate 11/11 (có ca hồi quy mới), amLastPC, amLastEdge tám câu và amFinalHttp 409 thẻ. Không cộng dồn các bộ có ca trùng nhau. amDialogues đạt 50/50 tự động. Chưa có kết quả thẩm định độc lập.

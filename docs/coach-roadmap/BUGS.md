@@ -142,3 +142,7 @@ pairPC qua 87/88. Escape ngừng phát nhưng con trỏ còn ở 0,146 s. Đồn
 - P3 vẫn FAIL. Cần đánh giá độc lập chất lượng giải thích. Không thay đổi tập 300 câu.
 
 Khi kiểm thử ký hiệu trực tiếp, “trong khi” cũng bị nhận là yêu cầu đệm khối. Đã giữ riêng cụm này và “không cùng lúc” của Start knob. Ví dụ B♭7♯9 tính đúng C lên C♯ và giữ D với A♭. Hiện tiêu đề theo mục tiêu thay cho tên bài G7 mặc định khi đọc ký hiệu. Không tự chọn nốt thay đổi nếu người học chỉ ghi alt.
+
+### 2026-12-22 · Xuất bản master trong Audacity
+
+Hai câu hỏi về xuất từng kênh hoặc toàn bài từng bị gửi sang FL Studio khi đã nêu Audacity. Chặn nhánh mặc định đó với Audacity và kiểm tra chéo FL Studio, Ableton Live và Cubase. Ảnh Edge amPC phát hiện “Việc nên thử trước” lặp nguyên xác minh. amRed thất bại trước khi sửa. Giữ riêng thao tác nếu ghi chú nguồn ghép đúng nguyên văn hai trường. amSeparate 11 đạt, amLastPC qua và đã xem ảnh sửa. Không thay đổi các đoạn diễn giải hoặc điều kiện đo.

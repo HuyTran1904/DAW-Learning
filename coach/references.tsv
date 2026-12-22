@@ -374,3 +374,11 @@ mtlab-scales	PU	https://musictheory.pugetsound.edu/mt21c/HowToDetermineChord-Sca
 mtlab-bebop	PU	https://musictheory.pugetsound.edu/mt21c/harmonizing-bebop-scale.html	Harmonizing the Bebop Scale	Harmonizing the Bebop Scale bebop trưởng thang bebop hòa âm bebop bebop major
 mtlab-neighbor	PU	https://musictheory.pugetsound.edu/mt21c/IncompleteNeighbor.html	Incomplete Neighbor	Incomplete Neighbor nốt láng giềng không đầy đủ nốt thêu không trọn incomplete neighbor
 mtlab-impression	PU	https://musictheory.pugetsound.edu/mt21c/Impressionism.html	Impressionism	Impressionism trường phái ấn tượng nhạc ấn tượng impressionism hòa âm ấn tượng
+aud-master-clipped	Audacity	https://manual.audacityteam.org/man/find_clipping.html	Start Threshold	audacity find clipping start threshold stop threshold chuỗi mẫu bị cắt đánh dấu clipping
+aud-master-spectrum	Audacity	https://manual.audacityteam.org/man/plot_spectrum.html	Size	audacity plot spectrum size fft kích thước fft trong audacity độ phân giải phổ
+aud-master-convert	Audacity	https://manual.audacityteam.org/man/quality_preferences.html	Conversion	audacity quality preferences high quality conversion high quality trong audacity chuyển đổi khi xuất chất lượng đổi tần số
+aud-master-rate	Audacity	https://manual.audacityteam.org/man/sample_rates.html	Bandwidth	audacity băng thông âm thanh bandwidth trong audacity giới hạn nyquist tần số lấy mẫu cho cd
+aud-master-map	Audacity	https://manual.audacityteam.org/man/advanced_mixing_options.html	Advanced Mixing Options	audacity advanced mixing options ánh xạ kênh đầu ra output channels định tuyến kênh xuất từng kênh xuất
+aud-master-album	Audacity	https://manual.audacityteam.org/man/export_multiple.html	Split files based on	audacity split files based on export multiple xuất theo nhãn tách bài theo nhãn
+aud-master-range	Audacity	https://manual.audacityteam.org/man/file_export_dialog.html	Export Range	audacity export range entire project current selection phạm vi xuất xuất vùng chọn
+aud-master-tags	Audacity	https://manual.audacityteam.org/man/metadata_editor.html	Tag and Value fields	audacity metadata editor metadata tags editor tag and value thẻ nghệ sĩ thông tin nghệ sĩ

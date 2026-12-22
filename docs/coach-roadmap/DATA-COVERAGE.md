@@ -498,3 +498,32 @@ Robert Hutchinson, University of Puget Sound. Mỗi liên kết trỏ tới mộ
 - [Harmonizing the Bebop Scale](https://musictheory.pugetsound.edu/mt21c/harmonizing-bebop-scale.html) · Đặt bốn bè dưới thang bebop trưởng.
 - [Incomplete Neighbor](https://musictheory.pugetsound.edu/mt21c/IncompleteNeighbor.html) · Tìm nốt ngoài hợp âm chỉ có một phía đi liền bậc.
 - [Impressionism](https://musictheory.pugetsound.edu/mt21c/Impressionism.html) · Thử màu điệu thức trong nhạc ấn tượng.
+
+## 2026-12-22 · 501a2a8e28e6 · Kiểm tra và bàn giao bản master
+
+411 bản ghi đủ điều kiện, 409 bài có đủ trường, 373 URL bài, 409 vị trí riêng. 401/500 theo mục tiêu số lượng (80,2%), 8 bài bổ trợ. Còn 99. Nhóm mastering đã đủ 25 bài về số lượng, bao gồm kiểm tra kỹ thuật và bàn giao. Cần người làm mastering thẩm định bài tập trong điều kiện làm việc thực tế.
+
+| Nhóm | Số bài | Mục tiêu | Thiếu |
+|---|---:|---:|---:|
+| FL Studio và MIDI | 65 | 80 | 15 |
+| Nhạc lý và hòa âm | 70 | 70 | 0 |
+| Nhịp, groove và pocket | 44 | 60 | 16 |
+| Giai điệu và sáng tác | 28 | 45 | 17 |
+| Bố cục | 32 | 40 | 8 |
+| Thiết kế âm thanh | 35 | 35 | 0 |
+| Mixing | 38 | 55 | 17 |
+| Mastering | 25 | 25 | 0 |
+| Sản xuất giọng hát | 24 | 35 | 11 |
+| Luyện tai | 20 | 20 | 0 |
+| Sản xuất theo thể loại | 20 | 35 | 15 |
+
+Tám nguồn mới từ Audacity Manual, đối chiếu từng vị trí qua masterVerifiedSources.
+
+- [Find Clipping · Start Threshold](https://manual.audacityteam.org/man/find_clipping.html) · Tìm đoạn chạm trần liên tiếp trên bản master.
+- [Plot Spectrum · Size](https://manual.audacityteam.org/man/plot_spectrum.html) · Kiểm tra cụm tần số thấp trên bản master.
+- [Quality Preferences · Conversion](https://manual.audacityteam.org/man/quality_preferences.html) · Phân biệt bộ chuyển đổi lúc phát và lúc xuất.
+- [Sample Rates · Bandwidth](https://manual.audacityteam.org/man/sample_rates.html) · Chọn tần số lấy mẫu theo yêu cầu bàn giao.
+- [Advanced Mixing Options](https://manual.audacityteam.org/man/advanced_mixing_options.html) · Kiểm tra thứ tự kênh trước khi giao master.
+- [Exporting multiple audio files · Split files based on](https://manual.audacityteam.org/man/export_multiple.html) · Tách các bài trong bản master album theo nhãn.
+- [Export Audio · Export Range](https://manual.audacityteam.org/man/file_export_dialog.html) · Giữ đúng phần đầu và đuôi bản master.
+- [Metadata Tags Editor · Tag and Value fields](https://manual.audacityteam.org/man/metadata_editor.html) · Soát tên nghệ sĩ và thứ tự bài trên tệp giao.

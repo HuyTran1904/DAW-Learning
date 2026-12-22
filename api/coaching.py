@@ -265,6 +265,10 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     result.next_action=primary["note"].removesuffix(exercise["check"]).strip()
                     result.practice="Trong 5 phút · "+exercise["condition"]
                     result.reflection="Bạn có tự làm lại được khi đổi ví dụ và che phần hướng dẫn không?"
+                elif result.next_action == exercise["condition"] + " " + exercise["check"]:
+                    # A compact source note may contain both lines. The check
+                    # already has a separate, cited field on the lesson.
+                    result.next_action = exercise["condition"]
                 result.limitations=[exercise["exception"]]
             elif intent.skill=="automation":
                 result.next_action="Nhấp phải núm điều khiển gốc của FL Studio → Create automation clip. "+primary["note"]

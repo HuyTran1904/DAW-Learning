@@ -6,6 +6,14 @@ from .intent import fold
 
 # Section labels are editorial metadata. Do not grant permissions or bypass revocations.
 _TERMS = {
+    "Find Clipping · Start Threshold": "find clipping|start threshold|stop threshold|chuỗi mẫu bị cắt|đánh dấu clipping",
+    "Plot Spectrum · Size": "plot spectrum|size fft|kích thước fft trong audacity|độ phân giải phổ",
+    "Quality Preferences · Conversion": "quality preferences|high quality conversion|high quality trong audacity|chuyển đổi khi xuất|chất lượng đổi tần số",
+    "Sample Rates · Bandwidth": "băng thông âm thanh|bandwidth trong audacity|giới hạn nyquist|tần số lấy mẫu cho cd",
+    "Advanced Mixing Options": "advanced mixing options|ánh xạ kênh đầu ra|output channels|định tuyến kênh xuất|từng kênh xuất",
+    "Exporting multiple audio files · Split files based on": "split files based on|export multiple|xuất theo nhãn|tách bài theo nhãn",
+    "Export Audio · Export Range": "export range|entire project|current selection|phạm vi xuất|xuất vùng chọn",
+    "Metadata Tags Editor · Tag and Value fields": "metadata editor|metadata tags editor|tag and value|thẻ nghệ sĩ|thông tin nghệ sĩ",
     "Tonicization": "chủ âm tạm|chủ hóa|tonicization",
     "Writing Secondary Dominants": "át phụ|hợp âm át phụ|secondary dominant|viết át thứ cấp|Writing Secondary Dominants",
     "Irregular Resolutions of Secondary Chords": "át phụ đi chệch đích|giải quyết bất thường|át phụ giải lừa|irregular resolution|Irregular Resolutions of Secondary Chords",

@@ -138,7 +138,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("export","fl-midi-export")
     want_files = (has("muon|can|tao|luu|tach|split|lay ra") and has("wav|mp3|flac|ogg|m4a")
                   and has("tung|rieng|tach|split") and has("mixer|inserts?"))
-    if has("xuat|export|render") or want_files:
+    # Audacity export options have their own manual and terminology.
+    if (has("xuat|export|render") or want_files) and not has("audacity"):
         audio = has("wav|wave file|mp3|flac|ogg|m4a|audio file|tep am thanh|file am thanh")
         split = (has("tung|moi|rieng|tach|roi|split|individual|separate|hang loat")
                  and has("kenh|duong|tracks?|inserts?|mixer"))

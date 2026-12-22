@@ -9,7 +9,7 @@ from coach import knowledge as kb
 from coach.intent import fold, parse
 
 
-@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30),("harmonytasks",16)])
+@pytest.mark.parametrize("name,count",[("paraphrases",106),("workflows",60),("beginner",55),("contrast",45),("basics",12),("import",12),("audacity",12),("arrange",18),("genre",20),("fab",32),("listening",40),("microphone",6),("session",50),("live",24),("relations",56),("counterpoint",42),("vocal",14),("aural",20),("hearing",22),("miditools",24),("midiactions",12),("harmony",30),("harmonytasks",16),("mastering",8)])
 def test_retrieval_and_answer_agree_on_paraphrases(tmp_path: Path, name: str, count: int) -> None:
     bank = Path(__file__).with_name(f"teaching_{name}35.tsv")
     rows = list(csv.DictReader(bank.read_text("utf8").splitlines(), delimiter="\t"))
@@ -235,3 +235,29 @@ def test_son_clave_direction_preserves_separate_time_selection(tmp_path: Path) -
 def test_no_alteration_in_octave_or_file_name(text: str) -> None:
     from coach.chord_search import chord_topics
     assert not chord_topics(text) & {"Altered Dominant Seventh Chords", "Chord Symbol Specifics"}
+
+
+@pytest.mark.parametrize("question", [
+    "Trong FL Studio xuất WAV từng kênh Mixer ở đâu?",
+    "Xuất WAV cả bài trong FL Studio",
+    "Chọn Export Range cho dự án Ableton Live",
+    "Trong Cubase mở Find Clipping ở đâu?",
+])
+def test_audacity_delivery_steps_do_not_override_another_daw(tmp_path: Path, question: str) -> None:
+    hits = kb.search(question, tmp_path)[1]
+    assert not any(r["id"].startswith("aud-master-") for r in hits)
+    if "FL Studio" in question:
+        assert hits and hits[0]["id"] in {"fl-render", "fl-export"}
+
+
+@pytest.mark.parametrize("text, suffix", [
+    ("Xuất WAV theo nhãn trong Audacity", "album"),
+    ("Xuất WAV toàn dự án trong Audacity", "range"),
+    ("Trong Audacity chia file WAV theo từng nhãn của album", "album"),
+    ("Master nhạc trong Audacity cần làm sao để thấy đỉnh cắt thành chuỗi?", "clipped"),
+    ("Gửi bản master trong Audacity kèm tên nghệ sĩ và tên bài hát", "tags"),
+])
+def test_master_delivery_specific_intent(tmp_path: Path, text: str, suffix: str) -> None:
+    result = coach(Question(question=text), root=tmp_path)
+    assert result.topic == "ref-aud-master-" + suffix
+    assert not result.observations and not result.clips

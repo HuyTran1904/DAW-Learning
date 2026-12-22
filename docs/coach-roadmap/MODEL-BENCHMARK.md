@@ -108,3 +108,9 @@ MiniLM trên CPU, 59 bài đủ quyền. Số câu đúng đầu trên 20 câu d
 harmonyMini, MiniLM CPU trên 59 bài tập có quyền nhúng. Held 20 câu, FTS 18, dense 8, hybrid 19, rerank 17 và serving 19 đúng đầu. P95 nóng 49,14 ms, đỉnh tiến trình 540,91 MiB. Không ngoại suy kết quả này cho 401 bài. Không đổi mặc định.
 
 harEdge qua Edge với 28 câu công khai, hai chế độ ngoại tuyến và qwen2.5:0.5b qua Ollama. 56/56 lượt khớp nguồn, liên kết phần giải thích và cách kiểm tra. Khi yêu cầu nghe, hệ thống tạo hai đoạn tổng hợp trên máy và phát B, không gửi tệp hoặc gọi mô hình cho bước phát. Thử nghiệm không cho phép suy ra độ chính xác sư phạm của câu trả lời tự do.
+
+### 501a2a8e28e6 · 2026-12-22
+
+amMini dùng MiniLM CPU cho 59 bài tập có quyền. Đúng đầu trên 20 câu cho từng tập dev và held lần lượt là FTS 19 và 18, dense 10 và 8, hybrid 19 và 19, rerank 19 và 17, serving 20 và 19. P95 nóng held 123,27 ms, đỉnh tiến trình 552,39 MiB trong lúc chạy hồi quy. Không đổi cấu hình mặc định. amEdge trả đúng nguồn, giải thích và kiểm tra cho 8 câu mới ở cả chế độ ngoại tuyến và Ollama qwen2.5:0.5b. Câu hỏi về thao tác không phát sinh đo âm thanh.
+
+amDialogues trên 501a2a8e28e6 qua kiểm tra tự động 50/50. Trong 100 lượt có 88 lượt được xác nhận dùng qwen2.5:0.5b, p95 3,587 giây. Hai lượt dùng bài ngoại tuyến và mười lượt cần làm rõ. Chưa có thẩm định độc lập.

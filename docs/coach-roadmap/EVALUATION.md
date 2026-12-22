@@ -243,3 +243,13 @@ studyFinishEval đạt 150/150 dev. Trên held, Hit@1 127/150 (84,67%), Hit@3 13
 harFinalEval giữ nguyên bộ 300 câu, dev 150/150. Held 126/150 đầu, 138/150 trong ba, MRR@5 0,8778. Nguồn trả lời đầu 125 đúng, 20 khác, 5 thiếu. So với c032b3c36e6b giảm một câu đúng đầu, không đổi số câu trong ba. P3 FAIL. Chưa xác định nguyên nhân cụ thể từ số tổng hợp. Không truy cập từng câu, nhãn hoặc lời đáp held để tinh chỉnh.
 
 Các lượt hội thoại, phạm vi, fresh, validation, test, holdout và blind có mã thoát 0. harFinalNav mở trực tiếp, dán nguyên câu hỏi, lấy nguồn, liên kết giải thích và kiểm tra đúng 401/401. harFinalHttp gọi API với 401 thẻ, không lỗi. Trung vị 42,6 ms, p95 98,9 ms khi các bộ khác đang chạy. Kiểm tra điều hướng sử dụng chính mục lục công khai, không tính vào đánh giá câu lạ.
+
+### 2026-12-22 · amEval trên 501a2a8e28e6
+
+Dev 150/150. Held 126/150 Hit@1, 138/150 Hit@3, 0,8778 MRR@5. Nguồn đầu 125 đúng, 20 khác, năm thiếu. P3 FAIL. Fresh 57/60 đúng đầu, 59/60 trong ba, MRR@5 0,9667. Hội thoại, phạm vi, fresh và bốn tập validation, test, holdout, blind đều trả mã 0. amNav 409/409 chọn bài, dán câu hỏi, kiểm tra giải thích và bước xác minh. Sau khi sửa lặp câu, amFinalHttp kiểm tra toàn bộ 409 thẻ qua HTTP, 0 lỗi, trung vị 20,4 ms và p95 42,5 ms. Không dùng kết quả điều hướng để thay thế câu hỏi độc lập.
+
+### 2026-12-22 · Phiếu thẩm định trên 501a2a8e28e6
+
+amDialogues chạy qwen2.5:0.5b thật qua Ollama. 50/50 hội thoại đạt kiểm tra tự động. Trong 100 lượt có 79 kế hoạch và chín câu hỏi phản hồi từ mô hình, hai lượt hướng dẫn ngoại tuyến và mười lượt làm rõ. 90 câu trả lời liên kết nguồn. P95 của 88 lượt dùng mô hình là 3,587 giây. Chưa có điểm thẩm định cách dạy hoặc độ khớp nội dung với nguồn.
+
+Phiếu mới ở `.local-grading/road35/amDialogues/page/index.html`. Thư mục kết quả đi kèm là `.local-grading/road35/amDialogues/review`. Không gửi phiếu đi. amReviewAudit mở bằng Edge ở 1366×768, duyệt đủ 50 mục, mỗi mục có mười tiêu chí và vùng ghi chú chưa điền. Không có tràn ngang, lỗi JavaScript hay truy cập mạng. Kiểm tra giao diện không đọc nội dung từng câu để tinh chỉnh.

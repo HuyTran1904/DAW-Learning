@@ -89,3 +89,7 @@ Mẫu trong coach/midi_listening.py dựng tín hiệu từ nốt tự soạn. S
 30 mục `mtlab-*` có trong [bảng nguồn](DATA-COVERAGE.md). Kiểm tra được vị trí của 30/30 mục, đối chiếu [thông tin ấn bản và quyền](https://musictheory.pugetsound.edu/mt21c/colophon-1.html). Lưu siêu dữ liệu, câu hỏi, ghi chú và bài tập tiếng Việt tự soạn. Không lưu trích đoạn, bản nhạc, âm mẫu của trường hoặc thêm quyền nhúng và huấn luyện. 59 bài cũ đủ quyền nhúng bài tập. Tình trạng biên soạn nội bộ cần giáo viên kiểm tra độc lập.
 
 Giữ riêng bài tiến hành ii–V–I với bài kết vòng iii–vi–ii–V. Khi đọc câu hỏi, dấu sắc trong “lúc” được giữ để nhận ra “cùng lúc” và phân biệt với yêu cầu nghe vào một thời điểm. Hướng 3–2 hoặc 2–3 liền với son clave không thay cho khoảng thời gian có đơn vị giây.
+
+### 2026-12-22 · Kiểm tra và bàn giao bản master
+
+[8 trang Audacity Manual](DATA-COVERAGE.md) mới cho kiểm tra dạng sóng, phổ, chuyển đổi, tần số, kênh, vùng, album và thẻ. Đã kiểm tra tiêu đề hoặc vị trí 8/8 trong masterVerifiedSources. Dữ liệu lưu gồm siêu dữ liệu, checksum, ghi chú và bài tập độc lập. Không thêm quyền nhúng hay training. Bài tập không yêu cầu gửi tệp ra ngoài máy. Việc mở thẻ không xác nhận người học đã kiểm tra bản master.

@@ -118,3 +118,7 @@ Hiểu 22 cách hỏi mở về luyện tai và các biến thể. Khi có hai t
 - 144e986 bổ sung 30 bài từ giáo trình University of Puget Sound, các bài thực hành và tìm kiếm theo ý định.
 - Thêm 28 cặp nghe hòa âm và phối bè, lưới son clave và phách lệch. Chọn ô để tua, ẩn chỉ dẫn hoặc nghe giấu đáp án. Coach giải thích nốt biến âm và nốt mở rộng cho một ký hiệu được nhận diện. Không phân tích tệp khi người học chỉ hỏi ký hiệu.
 - Không cần chuyển đổi dữ liệu học. Hợp đồng API thêm trường tùy chọn cho nhãn ô. Bản thử dùng thư viện riêng. Chưa đẩy GitHub hoặc tạo bản phát hành.
+
+### 2026-12-22 · Sau 55e3409
+
+Chỉ mục 501a2a8e28e6 bổ sung tám bài kiểm tra bản giao trong Audacity, sửa định tuyến yêu cầu xuất tệp theo phần mềm và tách hướng dẫn khỏi xác minh. Giữ nguyên quyền dữ liệu và đáp án kiểm định. Bản thử cô lập ở cổng 8815, P3 chưa đạt, chưa phát hành.

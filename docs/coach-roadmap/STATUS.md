@@ -7,9 +7,9 @@
 | Giai đoạn | Trạng thái | Kết quả và giới hạn |
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
-| P2 | IN_PROGRESS | 403 bản ghi, 401 bài có trường giảng dạy, 365 URL của bài, 19 tên nhà xuất bản trong toàn kho. 17 nhóm xuất bản có bài thuộc phân bổ chính sau đối chiếu nguồn và tên miền. Chưa kiểm định độc lập về quyền sở hữu. 393 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35, nhạc lý 70/70 và luyện tai 20/20. Thiếu 107 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
+| P2 | IN_PROGRESS | 411 bản ghi, 409 bài có trường giảng dạy, 373 URL của bài, 19 tên nhà xuất bản trong toàn kho. 17 nhóm xuất bản có bài thuộc phân bổ chính sau đối chiếu nguồn và tên miền. Chưa kiểm định độc lập về quyền sở hữu. 401 bài khớp 11 mục tiêu, 8 bài kỹ thuật bổ trợ. Thiết kế âm thanh đạt số lượng 35/35, nhạc lý 70/70, mastering 25/25 và luyện tai 20/20. Thiếu 99 bài theo [phân bổ](DATA-COVERAGE.md) và thẩm định. |
 | P3 | FAIL | 126/150 Hit@1, 138/150 Hit@3, .8778 MRR@5. Hit@3 đạt, Hit@1 và MRR chưa đạt. MiniLM chạy thật trên phần được phép, mặc định vẫn dùng FTS5. |
-| P4–P5 | IN_PROGRESS | 401 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
+| P4–P5 | IN_PROGRESS | 409 bài đủ trường để lập bài theo nguồn qua Ollama, giữ quy trình riêng khi cần chẩn đoán thiết bị, xác minh đầu vào hoặc xử lý timing. So sánh hai nguồn, hỏi tiếp và ngắt yêu cầu. Hội thoại kiểm tra theo lượt, chưa xác nhận mọi diễn giải đủ căn cứ. |
 | P6–P8 | IN_PROGRESS | Tự đánh giá, ôn, hồ sơ, bài tập theo trình độ, phân tích MIDI và giao diện PC. Nhật ký trên máy, 21 tiêu chí nghe trên 7 loại bài và 3 nhóm thể loại. Đo toàn bài WAV theo marker và hoạt động 2–16 stem. Nghe quãng, hợp âm ba, thế đảo và 9 cặp bài nhịp có lưới đồng bộ. Có 4 bài đối âm nghe riêng từng bè. Có 56 cặp A/B theo yêu cầu, hỗ trợ nghe giấu đáp án và tách các bước thực hành có nguồn. Có thể chọn bài theo nhóm kỹ năng và tìm không dấu theo tên gọi khác hoặc tỉ lệ trên máy. Chưa thẩm định thực tế nhiều ngày. |
 | P9–P10 | FAIL / BLOCKED | Bộ 300 câu chưa đạt. Kiểm thử tự động không thay cho giáo viên và người mới đánh giá độc lập. Chưa phát hành. |
 
@@ -204,3 +204,9 @@ Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-
 - 2598c73 + diff · 12 bài MIDI và 12 cặp âm. 1651 kiểm thử Python qua, hai cảnh báo thư viện. Lint, build, 30 unit, kiểm tra 371 thẻ và 24 lượt Edge với và không dùng Ollama đều qua. studyFinishPC trượt 1/91 do bộ chọn tìm sai nhãn. Đã sửa kiểm thử, studyConfirm 4/4 và đang chạy lại toàn bộ Edge ở studyFinalPC. Kết quả truy xuất held giữ 127/150 và 138/150, MRR 0,8811. Còn 137 bài theo phân bổ và kiểm định độc lập.
 
 - 2992024 · Mã đã kiểm tra trên PC. 1.651 Python, 30 unit và 91/91 Edge đạt. Lint và build qua. Studio 8808 trả HTTP 200. Đã cập nhật QA-REPORT, DATA-COVERAGE và NEXT. Kho c032b3c36e6b có 371 bài, 363/500 theo phân bổ. P2 còn 137, P3 FAIL Hit@1 và MRR, P9 cần đánh giá độc lập. Chưa phát hành hoặc đẩy nhánh.
+
+### 2026-12-22 · 144e986, 55e3409 và 501a2a8e28e6
+
+Biên soạn 30 bài hòa âm, tiết tấu và phong cách, tám bài kiểm tra bản master. Đã kiểm tra 38 URL mới và giữ 59 mục đủ quyền nhúng. Bảng mục tiêu hiện có 401/500, tăng 38. 409 bài mở đúng thẻ, có giải thích và xác minh. Tám bài bổ trợ không tính vào chỉ tiêu. So với mốc 2992024, truy xuất held giảm một câu đúng đầu, giữ 138 trong ba. Vẫn cần cải thiện P3 và đánh giá độc lập P9.
+
+Kho có 56 cặp A/B theo yêu cầu và chín cặp nhịp. Hỗ trợ ẩn chỉ dẫn, tua tới nốt và hợp âm, thử X. Bài có chú thích rõ giới hạn tín hiệu tổng hợp và phép tính từ ký hiệu. Đã sửa nhận diện chiều son clave, thay đổi hợp âm, chuyển giọng, DAW được chọn và trùng thông tin khi giao bài.

@@ -36,6 +36,13 @@ _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dư�
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _LIVE="ableton|ableton live|live 12"
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    "Find Clipping · Start Threshold":[("audacity","đỉnh cắt|cắt đỉnh|clipping|đỉnh bị cắt","chuỗi|nhiều mẫu|liên tiếp|đánh dấu|gắn nhãn|tìm vị trí")],
+    "Export Audio · Export Range":[("audacity","xuất|export|render","wav|mp3|flac|toàn bài|cả bài|vùng chọn|đoạn chọn|toàn dự án")],
+    "Quality Preferences · Conversion":[("audacity","đổi tần số|chuyển đổi|high quality|real time","xuất|chuyển mẫu|lưu tệp")],
+    "Advanced Mixing Options":[("audacity","kênh xuất|kênh đầu ra|output channels|nhiều kênh","nối|ghép|định tuyến|ánh xạ|chọn|gán")],
+    "Sample Rates · Bandwidth":[("audacity","tần số lấy mẫu|sample rate|băng thông","cd|nyquist|giới hạn")],
+    "Exporting multiple audio files · Split files based on":[("audacity","nhãn|labels|label","xuất|tách|chia|export")],
+    "Metadata Tags Editor · Tag and Value fields":[("audacity","tên nghệ sĩ|nghệ sĩ|metadata|tên bài hát|thẻ bài hát","điền|ghi|đọc|sửa|thẻ|kiểm tra|gắn|kèm|metadata")],
     "Tonicization":[("chủ âm|âm chủ|chủ mới","tạm|tạm thời|thoáng qua|trong chốc lát")],
     "Irregular Resolutions of Secondary Chords":[("át phụ|át thứ cấp|secondary dominant","lệch đích|chệch đích|rẽ hướng|giải lừa|không về|không tới|không đến")],
     "Block Chord Accompaniments":[("đệm|đánh hợp âm","nốt|phím","cùng lúc|cùng một lúc|cùng thời điểm|cùng một thời điểm|cùng vang")],

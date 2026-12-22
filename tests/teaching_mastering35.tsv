@@ -1,0 +1,9 @@
+source	goal
+aud-master-clipped	Trong Audacity làm sao đánh dấu clipping kéo dài nhiều mẫu?
+aud-master-spectrum	Vì sao tăng kích thước FFT trong Audacity khi xem vùng trầm của master?
+aud-master-convert	Trong Audacity lựa chọn Real-time hay High-quality áp dụng khi xuất master?
+aud-master-rate	Master CD trong Audacity cần tần số lấy mẫu nào và băng thông tới đâu?
+aud-master-map	Trong Audacity nối track trái phải vào từng kênh xuất ở đâu?
+aud-master-album	Audacity có cách xuất theo nhãn từng bài của album không?
+aud-master-range	Lỡ chỉ xuất vùng chọn trong Audacity thì làm sao lấy cả bài?
+aud-master-tags	Điền thông tin nghệ sĩ cho file master trong Audacity ở chỗ nào?

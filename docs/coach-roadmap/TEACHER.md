@@ -202,3 +202,11 @@ Tên nốt có số chỉ quãng tám khi bài minh họa từng cao độ. Dấ
 ### Thử cách đọc ký hiệu
 
 Hỏi “Đọc ký hiệu Bb7#9 trong jazz”. Bậc chín tự nhiên từ B♭ là C. Nâng C lên C♯, giữ D và A♭. Đàn từng lượt và kiểm tra xem bạn có hát lại được nốt vừa đổi không. Với chữ alt đứng riêng, cần thêm thông tin để biết người viết muốn đổi bậc nào. Tên nốt được tính từ ký hiệu, đoạn nghe minh họa có sẵn vẫn dùng G9 và G7♭9. Hãy phân biệt việc nâng bậc chín trong câu hỏi với việc hạ bậc chín ở ví dụ nghe.
+
+### Trước khi giao bản master
+
+- Mở bản sao WAV đã xuất. Trong Coach, hỏi “Trong Audacity làm sao đánh dấu clipping kéo dài nhiều mẫu?”. Đặt nhãn trên hai bản sao với hai ngưỡng bắt đầu, so số nhãn và nghe quanh mốc ở mức nhỏ. Không có nhãn vẫn chưa loại trừ méo trước đó hay đỉnh khi tái tạo.
+- Hỏi “Xuất WAV theo nhãn trong Audacity” để kiểm tra ranh giới từng bài. Nếu chỉ cần một tệp, hỏi “Xuất WAV toàn dự án trong Audacity”. Kiểm tra tín hiệu đầu, đuôi vang, độ dài và từng kênh sau khi nhập lại.
+- Khi bàn giao nhiều bài, mở tệp trong trình phát đích và so tên bài, nghệ sĩ, số thứ tự với danh sách đã chốt. Kiểm tra cả trong công cụ đọc thẻ nếu trình phát không hiển thị đủ.
+
+Đây là hướng dẫn để bạn thực hiện trong Audacity. Coach không tự điều khiển trình biên tập hay xác nhận tệp đã đạt yêu cầu khi chưa có dữ liệu đo.

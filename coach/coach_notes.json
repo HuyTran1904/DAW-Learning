@@ -17667,5 +17667,474 @@
     "beginner": "Giữ nốt Đô làm nền rồi đổi một phím trong giai điệu để nghe chất sáng tối khác nhau.",
     "technical": "Thử C Lydian với F♯ thay cho F của C trưởng. Điệu thức là một trong nhiều nguồn màu của âm nhạc ấn tượng.",
     "require_concept": true
+  },
+  {
+    "id": "aud-master-clipped",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/find_clipping.html",
+    "locator": "Start Threshold",
+    "topics": "audacity find clipping start threshold stop threshold chuỗi mẫu bị cắt đánh dấu clipping",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:11.676658+00:00",
+    "checksum": "a73533261dfc4f0c1ebb442e990b610e8bcb6f4dc440ca2c52e0119eeeb14569",
+    "section": "Find Clipping · Start Threshold",
+    "title": "Find Clipping",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Mở lại WAV đã xuất và chọn cùng đoạn lớn nhất. Chạy Find Clipping với Start là 3 rồi 1, giữ Stop ở 3. Dùng bản sao riêng từng lượt. So số nhãn và phóng lớn dạng sóng tại từng mốc. Nghe nhỏ trước và sau mốc.",
+    "revision": "af3d9527b2f16acfcc27d33cdff8c5e8d2cf84548aaf09bea8c1219271c850f6",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/find_clipping.html",
+    "concepts": [
+      "find clipping",
+      "start threshold",
+      "stop threshold",
+      "chuỗi mẫu bị cắt",
+      "đánh dấu clipping"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Tìm đoạn chạm trần liên tiếp trên bản master",
+    "beginner": "Khi nhiều mẫu liền nhau bị cắt đỉnh, Audacity có thể gắn nhãn để bạn nghe lại đúng đoạn.",
+    "technical": "Trong Analyze → Find Clipping, Start Threshold quy định số mẫu bị cắt liên tiếp để bắt đầu đánh dấu. Stop Threshold đếm các mẫu sạch liên tiếp để kết thúc cụm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Audacity, đổi ngưỡng bắt đầu có làm thay đổi số nhãn clipping không?",
+      "condition": "Mở lại WAV đã xuất và chọn cùng đoạn lớn nhất. Chạy Find Clipping với Start là 3 rồi 1, giữ Stop ở 3. Dùng bản sao riêng từng lượt.",
+      "check": "So số nhãn và phóng lớn dạng sóng tại từng mốc. Nghe nhỏ trước và sau mốc.",
+      "pitfall": "Đây là số mẫu, đừng nhập mức dB vào ô đếm.",
+      "exception": "Không thấy nhãn vẫn có thể có đỉnh giữa các mẫu hoặc méo từ khâu trước."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-spectrum",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/plot_spectrum.html",
+    "locator": "Size",
+    "topics": "audacity plot spectrum size fft kích thước fft trong audacity độ phân giải phổ",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:14.649462+00:00",
+    "checksum": "65f258b064d58ea1b4797e33d4cb8226adcd96d13459095b154bed6dfe3bc241",
+    "section": "Plot Spectrum · Size",
+    "title": "Plot Spectrum",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Chọn hai giây bass đều. Mở Plot Spectrum ở chế độ Spectrum. So Size 4096 và 8192, giữ nguyên hàm cửa sổ. Đọc tần số hai đỉnh, lặp trên vùng kế cận rồi nghe lại hai đoạn cùng âm lượng.",
+    "revision": "22325553aa5241e07f253053245bc95225826a90634e322677f43cd7bb0f8ce3",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/plot_spectrum.html",
+    "concepts": [
+      "plot spectrum",
+      "size fft",
+      "kích thước fft trong audacity",
+      "độ phân giải phổ"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Kiểm tra cụm tần số thấp trên bản master",
+    "beginner": "Khi hai đỉnh gần nhau khó tách, hãy thử phân tích trên cửa sổ dài hơn.",
+    "technical": "Trong Analyze → Plot Spectrum, tăng Size cho lưới tần số mịn hơn và cửa sổ dài hơn. Ở 48 kHz, 4096 mẫu cho bước lưới khoảng 11,72 Hz và 8192 mẫu cho 5,86 Hz.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Audacity, thay Size để kiểm tra hai đỉnh bass gần nhau thế nào?",
+      "condition": "Chọn hai giây bass đều. Mở Plot Spectrum ở chế độ Spectrum. So Size 4096 và 8192, giữ nguyên hàm cửa sổ.",
+      "check": "Đọc tần số hai đỉnh, lặp trên vùng kế cận rồi nghe lại hai đoạn cùng âm lượng.",
+      "pitfall": "Đừng đổi đồng thời cả đoạn chọn và loại cửa sổ.",
+      "exception": "Độ mịn lưới chưa đảm bảo tách được mọi cặp âm hoặc xác định nốt nào cần cắt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-convert",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/quality_preferences.html",
+    "locator": "Conversion",
+    "topics": "audacity quality preferences high quality conversion high quality trong audacity chuyển đổi khi xuất chất lượng đổi tần số",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:16.685071+00:00",
+    "checksum": "29c213f7733f3c3714dbb2c8d27261f096659849ce30f75944bd89a7aeca8796",
+    "section": "Quality Preferences · Conversion",
+    "title": "Quality Preferences",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Ghi lại thiết lập Quality hiện tại. Dùng bản sao 48 kHz, xuất WAV 44,1 kHz rồi nhập tệp đó vào dự án trống. Xác nhận tần số tệp mới, so thời lượng và nghe phần đuôi cạnh bản gốc ở cùng mức.",
+    "revision": "686d1c0aa808902230723f080cc919d67c89320867073b52845a60ef4de3280c",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/quality_preferences.html",
+    "concepts": [
+      "quality preferences",
+      "high quality conversion",
+      "high quality trong audacity",
+      "chuyển đổi khi xuất",
+      "chất lượng đổi tần số"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Phân biệt bộ chuyển đổi lúc phát và lúc xuất",
+    "beginner": "Nếu dự án và tệp đích dùng số mẫu mỗi giây khác nhau, hãy xem thiết lập dùng khi lưu ra đĩa.",
+    "technical": "Preferences → Quality tách Real-time cho phát lại và High-quality cho chuyển đổi khi ghi ra tệp. Hai lựa chọn phục vụ hai thời điểm khác nhau.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Audacity dùng nhóm chất lượng nào khi đổi tần số lúc xuất bản master?",
+      "condition": "Ghi lại thiết lập Quality hiện tại. Dùng bản sao 48 kHz, xuất WAV 44,1 kHz rồi nhập tệp đó vào dự án trống.",
+      "check": "Xác nhận tần số tệp mới, so thời lượng và nghe phần đuôi cạnh bản gốc ở cùng mức.",
+      "pitfall": "Đổi Real-time rồi nghe trong dự án chưa kiểm tra được bản giao.",
+      "exception": "Nếu không có bước đổi tần số, ví dụ này không kiểm tra tác động của bộ chuyển đổi."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-rate",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/sample_rates.html",
+    "locator": "Bandwidth",
+    "topics": "audacity băng thông âm thanh bandwidth trong audacity giới hạn nyquist tần số lấy mẫu cho cd",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:18.850083+00:00",
+    "checksum": "1974f001f5e7aa334c5d0a24e8168e7de07b7ab8fc59eebcab9d1bcf0daf64b5",
+    "section": "Sample Rates · Bandwidth",
+    "title": "Sample Rates",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Xuất hai bản WAV từ cùng nguồn chất lượng cao với hai tần số lấy mẫu. Mở riêng từng bản, kiểm tra thông số và xem phổ. Chia đôi số mẫu mỗi giây, đối chiếu trục tần số tối đa và kiểm tra hai bản dài bằng nhau.",
+    "revision": "cdcac766c7733fd6bce78de57543cddcbb560f4e6bd0053dc5fe2b9837c4c612",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/sample_rates.html",
+    "concepts": [
+      "băng thông âm thanh",
+      "bandwidth trong audacity",
+      "giới hạn nyquist",
+      "tần số lấy mẫu cho cd"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Chọn tần số lấy mẫu theo yêu cầu bàn giao",
+    "beginner": "Đọc thông số nơi nhận trước. Tệp CD âm thanh dùng 44,1 kHz. Đổi lên tần số cao hơn không khôi phục phần đã mất.",
+    "technical": "Với tần số lấy mẫu 44,1 kHz, giới hạn Nyquist là 22,05 kHz. Ở 48 kHz, giới hạn là 24 kHz. Bộ lọc thực tế cần vùng chuyển tiếp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Trong Audacity, 44,1 kHz và 48 kHz đặt giới hạn phổ ở đâu?",
+      "condition": "Xuất hai bản WAV từ cùng nguồn chất lượng cao với hai tần số lấy mẫu. Mở riêng từng bản, kiểm tra thông số và xem phổ.",
+      "check": "Chia đôi số mẫu mỗi giây, đối chiếu trục tần số tối đa và kiểm tra hai bản dài bằng nhau.",
+      "pitfall": "Đừng thay nhãn tốc độ phát để giả lập chuyển đổi tần số.",
+      "exception": "Giới hạn lý thuyết không nói nguồn có nội dung ở sát giới hạn đó hay không."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-map",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/advanced_mixing_options.html",
+    "locator": "Advanced Mixing Options",
+    "topics": "audacity advanced mixing options ánh xạ kênh đầu ra output channels định tuyến kênh xuất từng kênh xuất",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:20.935094+00:00",
+    "checksum": "084f2fd769cce46520018e92a91f4b58bf627090bafe75060b57bf5febbdb766",
+    "section": "Advanced Mixing Options",
+    "title": "Advanced Mixing Options",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Trên bản sao, đặt một tiếng ngắn ở track thứ nhất và hai tiếng ở track thứ hai. Dùng Configure, nối mỗi track vào một kênh riêng rồi xuất WAV thử. Mở lại bản thử, nghe từng kênh và kiểm tra số tiếng với sơ đồ nhận. Bỏ tín hiệu thử khi xuất bản giao.",
+    "revision": "6b6f0753f999da52c3cf3a9ad7e71a669d864de8e94b86dc18910b2780685950",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/advanced_mixing_options.html",
+    "concepts": [
+      "advanced mixing options",
+      "ánh xạ kênh đầu ra",
+      "output channels",
+      "định tuyến kênh xuất",
+      "từng kênh xuất"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Kiểm tra thứ tự kênh trước khi giao master",
+    "beginner": "Trước khi gửi tệp nhiều kênh, hãy nghe từng kênh riêng để biết tín hiệu đã vào đúng vị trí.",
+    "technical": "Trong Advanced Mixing Options, track nguồn ở bên trái và kênh xuất ở bên phải. Đặt số kênh đầu ra rồi kiểm tra đường nối từng cặp.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao thử tuyến kênh master trong Audacity trước khi xuất chính thức?",
+      "condition": "Trên bản sao, đặt một tiếng ngắn ở track thứ nhất và hai tiếng ở track thứ hai. Dùng Configure, nối mỗi track vào một kênh riêng rồi xuất WAV thử.",
+      "check": "Mở lại bản thử, nghe từng kênh và kiểm tra số tiếng với sơ đồ nhận. Bỏ tín hiệu thử khi xuất bản giao.",
+      "pitfall": "Không mặc định thứ tự track trong dự án chính là thứ tự tệp đích.",
+      "exception": "Số kênh và cách đọc kênh còn phụ thuộc định dạng và thiết bị phát."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-album",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/export_multiple.html",
+    "locator": "Split files based on",
+    "topics": "audacity split files based on export multiple xuất theo nhãn tách bài theo nhãn",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:23.304966+00:00",
+    "checksum": "aa5659d5b1c4e22c3b7f266ab55639a46bee067974ba3a9411250f930b7f2bbc",
+    "section": "Exporting multiple audio files · Split files based on",
+    "title": "Exporting multiple audio files",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Đặt hai nhãn vùng có tên trên bản sao. Chọn Multiple Files theo Labels, xuất sang thư mục mới và mở lại hai tệp theo thứ tự. So đầu, cuối, khoảng lặng và đuôi vang ở chỗ nối với bản liền mạch.",
+    "revision": "8890483750bf326b43273873ff0714002f804e72d4fff3fac249f92c16891791",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/export_multiple.html",
+    "concepts": [
+      "split files based on",
+      "export multiple",
+      "xuất theo nhãn",
+      "tách bài theo nhãn"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Tách các bài trong bản master album theo nhãn",
+    "beginner": "Đặt nhãn cho từng vùng nhạc để nhận từng tệp riêng mà vẫn giữ bản master liền mạch.",
+    "technical": "Trong Export Audio, chọn Multiple Files rồi Labels. Audacity dùng track nhãn phía trên cùng. Nhãn vùng xác định cả đầu và cuối mỗi phần.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Xuất một album trong Audacity thành từng tệp theo vùng nhãn thế nào?",
+      "condition": "Đặt hai nhãn vùng có tên trên bản sao. Chọn Multiple Files theo Labels, xuất sang thư mục mới và mở lại hai tệp theo thứ tự.",
+      "check": "So đầu, cuối, khoảng lặng và đuôi vang ở chỗ nối với bản liền mạch.",
+      "pitfall": "Chọn Tracks sẽ tách theo đường âm thanh, dễ cho kết quả khác danh sách bài.",
+      "exception": "Nhãn chồng nhau có thể làm nội dung lặp lại. Kiểm tra ranh giới theo yêu cầu album."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-range",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/file_export_dialog.html",
+    "locator": "Export Range",
+    "topics": "audacity export range entire project current selection phạm vi xuất xuất vùng chọn",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:25.439782+00:00",
+    "checksum": "4962f1cc90998081587f48e8da7dd8afbfea2f0604fdbbd9ad7ceb8401fd903b",
+    "section": "Export Audio · Export Range",
+    "title": "Export Audio",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Đặt một vùng chọn giữa bài, thử xuất Current Selection và Entire Project thành hai WAV khác tên. Kiểm tra Mute và Solo trước mỗi lần. Mở lại hai tệp rồi đối chiếu độ dài, tiếng đầu tiên và đuôi vang cuối bài.",
+    "revision": "b5faf2d6f533b45135e41b2b594eefd89ae039f8e13ba0bd09740ea4c0ed1e05",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/file_export_dialog.html",
+    "concepts": [
+      "export range",
+      "entire project",
+      "current selection",
+      "phạm vi xuất",
+      "xuất vùng chọn"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Giữ đúng phần đầu và đuôi bản master",
+    "beginner": "Kiểm tra phạm vi xuất trước khi lưu, nhất là khi vừa nghe lặp một đoạn ngắn.",
+    "technical": "Export Range cho phép chọn toàn dự án hoặc vùng chọn hiện tại. Khi xuất toàn dự án, các track không nghe được do Mute hay Solo có thể bị bỏ ra.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Vì sao bản master xuất từ Audacity chỉ còn một đoạn ngắn?",
+      "condition": "Đặt một vùng chọn giữa bài, thử xuất Current Selection và Entire Project thành hai WAV khác tên. Kiểm tra Mute và Solo trước mỗi lần.",
+      "check": "Mở lại hai tệp rồi đối chiếu độ dài, tiếng đầu tiên và đuôi vang cuối bài.",
+      "pitfall": "Không ghi đè bản gốc khi đang thử phạm vi xuất.",
+      "exception": "Tệp đủ độ dài vẫn có thể thiếu một bè bị tắt."
+    },
+    "evidence": "technical"
+  },
+  {
+    "id": "aud-master-tags",
+    "publisher": "Audacity",
+    "url": "https://manual.audacityteam.org/man/metadata_editor.html",
+    "locator": "Tag and Value fields",
+    "topics": "audacity metadata editor metadata tags editor tag and value thẻ nghệ sĩ thông tin nghệ sĩ",
+    "author": "Audacity contributors",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T07:37:27.505993+00:00",
+    "checksum": "e21cabe305054993df588d1b53a5e2432f6d9de6f68c0ac79395923eaf51959b",
+    "section": "Metadata Tags Editor · Tag and Value fields",
+    "title": "Metadata Tags Editor",
+    "language": "en",
+    "daw": "Audacity",
+    "skill": "master",
+    "genres": [],
+    "note": "Trên bản sao, nhập tên bài, nghệ sĩ và số thứ tự theo danh sách bàn giao. Xuất FLAC rồi mở trong dự án trống. Đọc lại ba thẻ và so với danh sách. Mở thêm trong trình phát đích nếu có.",
+    "revision": "5e05799aeb9bc3b81b955a8744ccb998f1c74c233d2027f5c093000c96c2226b",
+    "review": "Codex · locator and original listening exercise, no expert review",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "basic",
+    "rights_reference": "https://manual.audacityteam.org/man/metadata_editor.html",
+    "concepts": [
+      "metadata editor",
+      "metadata tags editor",
+      "tag and value",
+      "thẻ nghệ sĩ",
+      "thông tin nghệ sĩ"
+    ],
+    "prerequisites": [
+      "Mở tệp trong Audacity"
+    ],
+    "related_skills": [
+      "Kiểm tra bản giao"
+    ],
+    "objective": "Soát tên nghệ sĩ và thứ tự bài trên tệp giao",
+    "beginner": "Tên tệp và tên bài mà trình phát hiển thị có thể khác nhau. Hãy kiểm tra cả thông tin bên trong tệp.",
+    "technical": "Metadata Tags Editor dùng các trường tên và giá trị. Khả năng giữ và hiển thị thẻ phụ thuộc định dạng xuất và chương trình đọc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Kiểm tra tên nghệ sĩ của bản master trong Audacity sau khi xuất ra sao?",
+      "condition": "Trên bản sao, nhập tên bài, nghệ sĩ và số thứ tự theo danh sách bàn giao. Xuất FLAC rồi mở trong dự án trống.",
+      "check": "Đọc lại ba thẻ và so với danh sách. Mở thêm trong trình phát đích nếu có.",
+      "pitfall": "Đừng chỉ dựa vào tên tệp để kết luận thẻ đã đúng.",
+      "exception": "Một trình phát bỏ qua thẻ không chứng minh tệp thiếu thẻ đó."
+    },
+    "evidence": "technical"
   }
 ]

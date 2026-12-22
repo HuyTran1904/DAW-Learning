@@ -207,3 +207,16 @@ studyFinishFlow chạy Edge 1280×720 và 1920×1080 tại 127.0.0.1 cổng 8808
 - harFull 1719 đạt, ba lỗi khi các câu hỏi về ký hiệu vừa được thêm vào bộ công khai. harFinalFull 1721 đạt, sáu lỗi do đồng nhất “trong khi” với đánh nốt cùng lúc và làm mất cụm “không cùng lúc”. Đã tách quy tắc. harFinalEdge kiểm tra 14 câu hỏi bổ sung ở cả chế độ ngoại tuyến và Ollama, 28 lượt qua trước khi thêm phép tính nốt. harLastEval vẫn không đạt chỉ tiêu truy xuất.
 
 harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, hai cảnh báo thư viện Starlette và Streamlit/Altair. Không còn lỗi ở bộ công khai vừa nêu. P3 chưa đạt.
+
+### 2026-12-22 · QA bản master
+
+- amTests 10 qua, amPC 2/2 trên Edge. Ảnh clipping cho thấy lặp lại câu xác minh. amRed đỏ trước khi sửa, amSeparate 11/11 và amLastPC 1/1 sau sửa. Đã xem ảnh clipping lần hai. amUI lint và 30 kiểm thử đơn vị qua. amEdge có 16 lượt không lỗi cho 8 câu, gồm 8 lượt với Ollama qwen2.5:0.5b.
+- amFinalHttp 409/409 khớp nguồn, URL định vị, liên kết giải thích và xác minh. Bước thực hành của tám bài Audacity không lặp nguyên đoạn kiểm tra. Các kiểm thử trên hướng dẫn không chứng minh một tệp của người học đạt chuẩn bàn giao.
+
+### 2026-12-22 · Phiếu thẩm định trên 501a2a8e28e6
+
+amDialogues chạy qwen2.5:0.5b thật qua Ollama. 50/50 hội thoại đạt kiểm tra tự động. Trong 100 lượt có 79 kế hoạch và chín câu hỏi phản hồi từ mô hình, hai lượt hướng dẫn ngoại tuyến và mười lượt làm rõ. 90 câu trả lời liên kết nguồn. P95 của 88 lượt dùng mô hình là 3,587 giây. Chưa có điểm thẩm định cách dạy hoặc độ khớp nội dung với nguồn.
+
+Phiếu mới ở `.local-grading/road35/amDialogues/page/index.html`. Thư mục kết quả đi kèm là `.local-grading/road35/amDialogues/review`. Không gửi phiếu đi. amReviewAudit mở bằng Edge ở 1366×768, duyệt đủ 50 mục, mỗi mục có mười tiêu chí và vùng ghi chú chưa điền. Không có tràn ngang, lỗi JavaScript hay truy cập mạng. Kiểm tra giao diện không đọc nội dung từng câu để tinh chỉnh.
+
+amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lượt toàn bộ bắt đầu trước thay đổi tách câu lặp. Kiểm tra sau sửa gồm amSeparate 11/11 (có ca hồi quy mới), amLastPC, amLastEdge tám câu và amFinalHttp 409 thẻ. Không cộng dồn các bộ có ca trùng nhau. amDialogues đạt 50/50 tự động. Chưa có kết quả thẩm định độc lập.
