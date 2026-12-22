@@ -841,3 +841,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - [x] Khắc phục nhầm từ êm với em trong truy vấn trap. wordsRed500 tái hiện lỗi lời bài hát bị coi là lỗi lặp lại. wordsGreen500 đạt 10/10 sau sửa. Kiểm tra ba kết quả đúng của 3+3+2 và sai thứ tự. Đã xem ảnh Jersey club. stylePlayback500 nghe được 26 cặp mới, 52 WAV.
 - [x] styleFull500part0/1/3 qua 394, 563, 682. Phần 2 có 454 qua, một phép đo bỏ sót họa âm bậc hai. Đo tỉ số 0,16 theo tín hiệu tổng hợp, chạy lại nguyên phần tại styleRepeat500part2 qua 455/455. Tổng 2.094. Lint và 30 unit frontend qua.
 - [ ] styleEval500 FAIL P3 độc lập. Kiểm tra câu có trường thể loại riêng, chưa nhắc lại thể loại trong câu hỏi.
+
+## 3.5 · Thể loại trong hồ sơ và câu hỏi ngắn
+- [x] Bổ sung lựa chọn thể loại cho tác vụ trong coach/task_concepts.py và coach/knowledge.py. Tránh nhầm hát ngũ cung không dấu với hi-hat trong coach/intent.py. tests/test_fl_style35.py kiểm tra lựa chọn, ưu tiên câu hỏi, giới hạn và quyền nguồn. frontend/e2e/fl-style35.spec.ts kiểm tra phát đúng mẫu khi thay ngữ cảnh.
+- [x] genreHatGreen500 qua 64/64 kiểm thử chuyên biệt, genreReopen500 qua 64/64 biến thể công khai. genreAgain500 kiểm tra hai luồng Edge sau sửa vị trí thông báo. finalHttp500 qua 48 lượt từ 16 tình huống và 508 thẻ trên http://127.0.0.1:8821/studio/analyze. finalLint500 qua lint và 30 unit.
+- [ ] P3 vẫn FAIL ở ba chỉ tiêu truy xuất độc lập. P9 chưa có đánh giá thực. Đối chiếu finalFull500part và genreAllPC500 trước khi chốt báo cáo.

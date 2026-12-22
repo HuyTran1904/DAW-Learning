@@ -40,3 +40,66 @@ def test_style_creative_option_and_source(library: Path, sid: str, prompts: list
         assert answer.sources[0].url.startswith(row["url"] + "#:~:text=")
         assert answer.limitations and answer.practice and answer.verify
         assert not answer.observations and not answer.clips
+
+
+@pytest.mark.parametrize(("genre", "query", "lesson"), [
+    ("Jersey Club", "Đặt kick theo nhóm 3 3 2", "jersey"),
+    ("Tech House", "Viết bass có nốt lướt như thế nào", "techhouse"),
+    ("Techno", "Làm sao viết bass chạy đều", "techno"),
+    ("Lo-fi Hip Hop", "Cho hi hat lơi ra một chút", "lofi"),
+    ("Drill", "Snare vào phách nào", "drill"),
+    ("Trap", "Cho hi hat chia ba", "atl-trio"),
+    ("R&B", "Hát với chỉ năm nốt", "rnb-five"),
+    ("K-pop", "Lặp giật tiếng lead", "kpop-cut"),
+    ("DnB", "Tạo chuyển động cho bass", "dnb"),
+    ("Pop", "Muốn viết topline", "pop-top"),
+    ("Reggaeton", "Cách viết bass", "dem"),
+    ("Dubstep", "Cắt ghép câu bass", "dub"),
+    ("Future beats", "Tạo texture từ âm nền", "future-air"),
+    ("Jungle", "Kick và snare đan nhau ra sao", "jungle"),
+    ("Melodic Trap", "Đảo hợp âm sao cho mượt", "trap-keys"),
+])
+def test_style_field_supplies_only_missing_genre(
+    library: Path, genre: str, query: str, lesson: str,
+) -> None:
+    answer = coach(Question(question=query, daw="FL Studio", genre=genre), root=library)
+    assert answer.topic == "ref-fl-style-" + lesson
+    assert answer.sources[0].id.startswith("fl-style-" + lesson + ":")
+    assert not answer.observations and answer.limitations
+
+
+@pytest.mark.parametrize(("genre", "query"), [
+    ("Techno", "Cách viết bass reggaeton"),
+    ("Techno", "Bass trong nhạc jazz chơi thế nào?"),
+    ("Drill", "Cách xuất WAV từng track Mixer"),
+    ("Techno", "EQ bass giảm dải nào?"),
+    ("K-pop", "Đọc hợp âm Đô trưởng"),
+    ("Techno bass", "Cách viết bass"),
+    ("Tech House", "Kick với bass che nhau làm sao?"),
+    ("Jungle", "Chọn nốt trong hợp âm thế nào?"),
+    ("Techno", "Cách viết bass trong Ableton Live"),
+])
+def test_style_never_invents_a_task_or_replaces_explicit_context(
+    library: Path, genre: str, query: str,
+) -> None:
+    plain = coach(Question(question=query, daw="FL Studio"), root=library)
+    tagged = coach(Question(question=query, daw="FL Studio", genre=genre), root=library)
+    assert tagged.topic == plain.topic
+
+
+@pytest.mark.parametrize("text", [
+    "Hat RnB voi nam not", "Hat R&B voi 5 not", "Em muon hat RnB theo ngu cung",
+])
+def test_unaccented_singing_with_pitch_material_is_not_a_hat(
+    library: Path, text: str,
+) -> None:
+    answer = coach(Question(question=text, daw="FL Studio"), root=library)
+    assert answer.topic == "ref-fl-style-rnb-five"
+
+
+@pytest.mark.parametrize("text", [
+    "Hi hat RnB với 5 nốt", "Hat RnB thay velocity cua nam not", "Hat RnB cho chay deu",
+])
+def test_explicit_drum_cues_survive_pitch_words(library: Path, text: str) -> None:
+    answer = coach(Question(question=text, daw="FL Studio"), root=library)
+    assert answer.topic == "hat"

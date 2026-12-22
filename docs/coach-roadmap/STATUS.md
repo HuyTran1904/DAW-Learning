@@ -252,3 +252,5 @@ Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài t
 Đã xác thực 495 bản ghi, 493 bài trên 389 URL, 485/500 theo hạn mức. Thêm 17 bài sáng tác FL Studio có trích dẫn Splice cùng 11 mẫu so sánh, nâng tổng lên 126 cặp, trong đó 69 cặp FL. Chưa chấm lại đánh giá độc lập.
 
 01a2d91 lưu sáng tác. Chỉ mục 39988793cbdd có 508 bài, 396 URL, 220 thẻ FL Studio và 141 cặp A/B trong đó 84 cặp FL. Đủ số lượng P2. styleEval500 có 150/150 dev, hội thoại 50/50, phạm vi 60/60. Held FAIL Hit@1 125/150, Hit@3 137/150, MRR@5 0,8711. Nguồn đầu 124 đúng, 20 khác, 6 thiếu. Chưa nghiệm thu sư phạm.
+
+3f63c0b lưu bài thể loại và sửa hồi tưởng lời bài hát. Đã sửa truy vấn theo trường thể loại và hát không dấu. finalHttp500 kiểm tra lại 508 thẻ, 440 đầu vào FL và 48 lượt gắn với thể loại. finalEval500 giữ kết quả độc lập của styleEval500. Phiên thử mới trên 8821 có thư viện riêng, đã dừng hai máy chủ thử trung gian 8819 và 8820. Không thay đổi phiên chính.

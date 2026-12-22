@@ -63,3 +63,9 @@ coach/exercise_match.py so khớp từ vựng có kiểm soát với câu hỏi 
 `coach/harmony_listening.py` định nghĩa bước có độ dài bằng nhau, các nốt MIDI từ trầm lên cao, nền giữ dài, khoảng nghỉ và dấu ngân. `mix_examples.render` sử dụng một hệ số đỉnh chung cho mỗi cặp. API chỉ tạo WAV tại chỗ khi yêu cầu minh họa đã khớp đúng nguồn đang được phép. Trường tùy chọn `CoachClip.harmony` lấy nhãn từ cùng bản phối. React bắt nhịp theo đồng hồ phát, tua theo tỉ lệ vị trí ô. Khi giấu đáp án, giao diện phát chỉ nhận WAV và tên Mẫu A, Mẫu B, Âm X. Hai mẫu nhịp mới dùng đường xử lý RhythmGrid sẵn có.
 
 Khi câu hỏi đơn có một ký hiệu rõ, `coach/chord_search.py` dùng tên bậc và số bán cung để tính cách viết bậc 5, 9 hoặc 13, kể cả dấu hóa kép. `api/coaching.py` chỉ thêm thao tác vào bài một nguồn sau kiểm tra quyền. Giữ riêng câu giải thích và xác minh đã liên kết với chương. Nếu không xác định duy nhất ký hiệu, không đưa ra phép tính cụ thể.
+
+## 3.5 · Thể loại trên thẻ thực hành FL Studio
+
+Trong coach/task_concepts.py, mỗi bài theo phong cách có một nhóm từ đầu xác định thể loại và ít nhất một nhóm từ cho thao tác hoặc nhạc cụ. Khi có lựa chọn thể loại riêng, chỉ dùng giá trị đã biết cho nhóm đầu. Ưu tiên thể loại ghi trực tiếp trong câu, loại trừ một số ngữ cảnh mixing và giữ kiểm tra DAW, quyền truy cập và phiên bản chỉ mục trong coach/knowledge.py. Chỉ chọn bài cho câu hỏi, không thay đổi phép đo bản thu. Hạn chế còn lại là từ điển hữu hạn và câu đa nghĩa.
+
+CoachPlayer dùng cùng điểm thời gian với coach/fl_rhythm_listening.py và cùng nhóm nốt với coach/harmony_listening.py. Hai phép so sánh màu âm do coach/fl_mix_listening.py tổng hợp, gồm nhiễu đặt vào khoảng nghỉ và suy giảm từng họa âm theo đường tần số cắt. Đây là minh họa nguyên lý để nghe lại trên máy. Không mô phỏng chính xác thuật toán Fruity Filter.

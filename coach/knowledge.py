@@ -567,7 +567,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
                         if row["section"] == section and compatible(sid, row.get("daw"))]
             return generation, selected
     matches_by_section=matching_sections(query[:500])
-    relations=facets(query, daw=preferred)
+    relations=facets(query, daw=preferred, genre=genre)
     if "Inversion of Intervals Explained" in relations:
         # A request to name the resulting interval is about inversion.
         matches_by_section.pop("Introduction to Intervals", None)

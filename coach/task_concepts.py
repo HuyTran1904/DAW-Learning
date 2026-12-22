@@ -37,7 +37,51 @@ _ROOT="chủ|chủ âm|hợp âm chủ|tonic|bậc i|bậc một|bậc 1"
 _BASS="bass|bè trầm|nốt trầm|âm trầm|bè thấp|nốt thấp|bè dưới"
 _DAW_MONO="mono|gộp kênh|một loa|hai kênh"
 _LIVE="ableton|ableton live|live 12"
+# Only a genre name can come from the optional field. Keep the task and
+# instrument in the learner's words, even when a saved preference is set.
+_STYLE_GROUPS: dict[str, list[tuple[str, ...]]] = {
+    "R&B pentatonic · Vocal phrasing": [("r b|rnb|rhythm and blues","ngũ cung|pentatonic|năm nốt|5 nốt")],
+    "Atlanta trap · Hat subdivision": [("trap|atlanta","hat|hihat|hi hat","bộ ba|chia ba|triplet|atlanta")],
+    "Trap keys · Inversion": [("trap","hợp âm|chord|bè trên","đảo|xa|gần|chuyển êm|mượt|bước nhảy"), ("trap","đảo thế|thể đảo")],
+    "Pop topline · Voice memo": [("pop","topline|giai điệu hát|câu hát")],
+    "K-pop lead · Stutter": [("kpop|k pop","lead|stutter|lặp giật")],
+    "Future beats · Found texture": [("future beats|future beat","texture|lớp nền|âm nền")],
+    "Jersey club · Tresillo": [("jersey","kick|trống","3 3 2|tresillo"), ("jersey","trống|nhịp|kick|tresillo|3 3 2")],
+    "Lo-fi hip hop · Loose hats": [("lofi|lo fi","hat|hihat|lơi|lệch|nhịp trống")],
+    "Jungle break · Displaced snare": [("jungle","kick|snare|trống|break")],
+    "Drill pulse · Half time": [("drill","snare|clap|trống|half time")],
+    "Drum and bass · Filter motion": [("dnb|drum and bass|drum n bass","bass|cutoff|lọc")],
+    "Reggaeton · Cumbia bass": [("reggaeton|cumbia","bass|bassline")],
+    "Tech house · Passing tone": [("tech house|techhouse","bass|bassline")],
+    "Techno pluck · Sixteenths": [("techno","bass|bassline|pluck")],
+    "Dubstep edit · Bass phrases": [("dubstep","bass|bassline")],
+}
+_STYLE_NAMES = {name for choices in _STYLE_GROUPS.values() for slots in choices
+                for name in slots[0].split("|")}
+_STYLE_ALIASES = {
+    "jersey club": "jersey", "lofi hip hop": "lofi", "lo fi hip hop": "lo fi",
+    "melodic trap": "trap", "atlanta trap": "trap", "r n b": "rnb", "d n b": "dnb",
+}
+_OTHER_STYLES = set("jazz blues rock metal house funk dance disco edm ballad hiphop soul country ambient".split())
+_MIX_TERMS = set("eq mix mixing master mastering mixer plugin gain pan reverb compressor lufs clipping".split())
+
+
+def _selected_style(genre: str, spans: dict[str, list[tuple[int, int]]]) -> str:
+    value = normalized(genre)
+    style = _STYLE_ALIASES.get(value, value)
+    if style not in _STYLE_NAMES or not _STYLE_NAMES.isdisjoint(spans):
+        return ""
+    if not _OTHER_STYLES.isdisjoint(spans) or "hip hop" in spans:
+        return ""
+    if not _MIX_TERMS.isdisjoint(spans) or any(t in spans for t in (
+        "che nhau", "am luong", "nen tieng", "tach kenh", "cao do sai", "thu am",
+    )):
+        return ""
+    return style
+
+
 _GROUPS:dict[str,list[tuple[str,...]]]={
+    **_STYLE_GROUPS,
     "Find Clipping · Start Threshold":[("audacity","đỉnh cắt|cắt đỉnh|clipping|đỉnh bị cắt","chuỗi|nhiều mẫu|liên tiếp|đánh dấu|gắn nhãn|tìm vị trí")],
     "Export Audio · Export Range":[("audacity","xuất|export|render","wav|mp3|flac|toàn bài|cả bài|vùng chọn|đoạn chọn|toàn dự án")],
     "Quality Preferences · Conversion":[("audacity","đổi tần số|chuyển đổi|high quality|real time","xuất|chuyển mẫu|lưu tệp")],
@@ -201,21 +245,6 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Melody first · Humming": [("giai điệu|melody|nhạc","không có đàn|không cần đàn|ngân trước|ngân nga|không cầm đàn")],
     "Timbre first · One shot": [("tiếng gõ|one shot|âm sắc","ý nhạc|làm ý|sáng tác|viết nhạc|bắt đầu")],
     "Timed writing · Sketch": [("viết nhạc|viết bài|phác bài|sáng tác","mười phút|10 phút|giới hạn thời gian|hẹn giờ")],
-    "R&B pentatonic · Vocal phrasing": [("r b|rnb|rhythm and blues","ngũ cung|pentatonic|năm nốt|5 nốt")],
-    "Atlanta trap · Hat subdivision": [("trap|atlanta","hat|hihat|hi hat","bộ ba|chia ba|triplet|atlanta")],
-    "Trap keys · Inversion": [("trap","hợp âm|chord|bè trên","đảo|xa|gần|chuyển êm|mượt|bước nhảy"), ("trap","đảo thế|thể đảo")],
-    "Pop topline · Voice memo": [("pop","topline|giai điệu hát|câu hát")],
-    "K-pop lead · Stutter": [("kpop|k pop","lead|stutter|lặp giật")],
-    "Future beats · Found texture": [("future beats|future beat","texture|lớp nền|âm nền")],
-    "Jersey club · Tresillo": [("jersey","trống|nhịp|kick|tresillo|3 3 2")],
-    "Lo-fi hip hop · Loose hats": [("lofi|lo fi","hat|hihat|lơi|lệch|nhịp trống")],
-    "Jungle break · Displaced snare": [("jungle","kick|snare|trống|break")],
-    "Drill pulse · Half time": [("drill","snare|clap|trống|half time")],
-    "Drum and bass · Filter motion": [("dnb|drum and bass|drum n bass","bass|cutoff|lọc")],
-    "Reggaeton · Cumbia bass": [("reggaeton|cumbia","bass|bassline")],
-    "Tech house · Passing tone": [("tech house|techhouse","bass|bassline")],
-    "Techno pluck · Sixteenths": [("techno","bass|bassline|pluck")],
-    "Dubstep edit · Bass phrases": [("dubstep","bass|bassline")],
     "Mixer Polarity · Invert phase":[(_FL,"đảo pha|lật pha|đảo cực tính|đảo cực")],
     "Mixer Stereo Routing · Swap channels":[(_FL,"đổi bên|đảo bên|đổi kênh|đảo kênh|hoán đổi","trái|phải|stereo")],
     "Fruity Limiter Sidechain · Sidechain to this track":[("fruity limiter|fl studio|fl","sidechain|side chain|ducking"), (_FL,"kick|trống cái","bass|808","né|nhường|tụt xuống|hạ xuống|nhỏ đi|nhỏ xuống|lùi xuống")],
@@ -358,7 +387,7 @@ def definitions() -> dict[str,list[tuple[frozenset[str],...]]]:
             for section,alternatives in _GROUPS.items()}
 
 
-def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
+def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]:
     """Select the most specific non-overlapping combination of short phrases per topic."""
     # Keep literal Vietnamese words distinct from drum names and velocity.
     original=unicodedata.normalize("NFC",query[:500]).casefold()
@@ -377,11 +406,23 @@ def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
     # Every editing action must still occur in the learner's own words.
     host = {"FL Studio": _FL, "Ableton Live": _LIVE}.get(daw)
     host_slot = frozenset(normalized(s) for s in host.split("|")) if host else None
+    style = _selected_style(genre, spans) if genre else ""
+    exclude_hat = accented_non_drum(original)
+    exclude_drum = "trong" in original.split() and "trống" not in original
     found={}
     for section,alternatives in definitions().items():
         for slots in alternatives:
             if host_slot == slots[0] and len(slots) > 1 and not slots[0].intersection(spans):
                 slots = slots[1:]
+            selected = section in _STYLE_GROUPS and style in slots[0]
+            if selected:
+                slots = slots[1:]
+            if section in _STYLE_GROUPS:
+                # Preserve the difference between "trong" (in) and "trống" (drums).
+                if exclude_drum:
+                    slots = tuple(slot - {"trong"} for slot in slots)
+                if exclude_hat:
+                    slots = tuple(slot - {"hat"} for slot in slots)
             options=[slot.intersection(spans) for slot in slots]
             if not all(options):
                 continue
@@ -399,7 +440,7 @@ def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
                     end,_,term=candidate
                     chosen.append(term)
                 else:
-                    matches.append(tuple(chosen))
+                    matches.append((style, *chosen) if selected else tuple(chosen))
             if matches:
                 found[section]=max(matches,key=lambda v:(sum(len(x.split()) for x in v),v))
                 break
@@ -416,6 +457,6 @@ def facets(query:str, *, daw: str="") -> dict[str,tuple[str,...]]:
         found.pop("How to Write Jazz Chords", None)
     for topic in chord_topics(query[:500]):
         found[topic]=("chord notation",)
-    if accented_non_drum(original):
+    if exclude_hat:
         found.pop("Graph Editor",None)
     return found

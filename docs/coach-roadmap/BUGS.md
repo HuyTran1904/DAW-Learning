@@ -165,3 +165,12 @@ pocketRed phát hiện 14 ca không đạt trong 17 kiểm thử truy xuất. Ph
 singRed476 phát hiện 6/12 ca sai. Câu hỏi điều khiển có thể mở bài tổng quát, thậm chí mở ghép nốt Piano roll khi người học đang hỏi tách nốt hát. Bổ sung quan hệ từ và chặn thay thế chương bị thu hồi. singPersonalRed476 phát hiện 7/25 ca sai, gồm việc hỏi chuyển câu hát thành MIDI bị hiểu là đánh giá cao độ. Phân biệt lời nhờ đối chiếu giọng và thao tác chép nhạc, giữ dấu để tránh nhầm “phổ” với “phô”. singPersonalGreen476 qua 25/25 trước khi thêm ca phân biệt dấu, ca mới đã được kiểm tra trong singFull476part.
 
 singNavigation476 ban đầu báo nhầm 13 thẻ khi coi mọi clip là nhận xét bản thu. singAuto476 xác nhận chín bài nhịp và bốn bài đối âm có minh họa ba giây ngay khi mở. Sửa công cụ để phân biệt minh họa có thời lượng với mốc nghe hoặc nhận xét bản thu. Thêm kiểm thử cho cả ba dạng thẻ.
+
+## 2026-12-22 · Câu hỏi tiếng Việt khi viết nhạc
+
+- writeLast500 cho thấy tên biến tấu quá chung lấn át truy vấn vòng lament. writeGuard501 đạt 32/32 sau khi thu hẹp vào biến thể phần đuôi.
+- styleGreen500 và styleAud500 phát hiện ba biến thể rồi còn một biến thể của câu chọn cao độ bass trap mở thể đảo. Dùng cụm chuyển êm vì bỏ dấu từ êm sẽ trùng đại từ em. Không xem việc nhắc đến hợp âm là đủ để chọn bài đảo.
+- Tìm 3+3+2 có thêm hai ứng dụng đúng trong FL. Kiểm thử cũ chỉ chấp nhận một mục. Giờ kiểm đủ ba tên chính xác và phân biệt thứ tự 3+2+3.
+- styleSound500 dừng khi câu hỏi viết lời bridge không tới API. wordsRed500 tái hiện trên trình duyệt. MixCoach.tsx tách cụm về viết lời khỏi ý định xem lại lỗi thường gặp. wordsGreen500 và stylePlayback500 đạt sau sửa.
+- genreRed500 phát hiện 13/15 truy vấn bỏ tên thể loại trong câu đi sai hướng dù có chọn thể loại ở trường riêng. genreGreen500 qua 39/39, gồm 9 ca bảo vệ chủ đề và phần mềm. genreOpen500 có 1/64 lỗi khi hỏi hát RnB không dấu. genreHatRed500 tái hiện cả ba biến thể. Giữ hi-hat và velocity rõ nghĩa, xét ngũ cung khi không có tín hiệu trống. genreReopen500 đạt 64/64 trên các biến thể công khai.
+- Test đo thể đảo ban đầu bỏ qua họa âm bậc hai của Fa thấp. Kiểm tra tỉ số 0,16 ± 0,005 đúng với tín hiệu tổng hợp, phần hồi quy tương ứng đạt 455/455. Kiểm thử PC thông báo phát nhạc tìm nhầm trong vùng player thay vì vùng Coach. genreAgain500 đạt 2/2 sau khi sửa vị trí truy vấn.

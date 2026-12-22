@@ -253,3 +253,7 @@ Dev 150/150. Held 126/150 Hit@1, 138/150 Hit@3, 0,8778 MRR@5. Nguồn đầu 125
 amDialogues chạy qwen2.5:0.5b thật qua Ollama. 50/50 hội thoại đạt kiểm tra tự động. Trong 100 lượt có 79 kế hoạch và chín câu hỏi phản hồi từ mô hình, hai lượt hướng dẫn ngoại tuyến và mười lượt làm rõ. 90 câu trả lời liên kết nguồn. P95 của 88 lượt dùng mô hình là 3,587 giây. Chưa có điểm thẩm định cách dạy hoặc độ khớp nội dung với nguồn.
 
 Phiếu mới ở `.local-grading/road35/amDialogues/page/index.html`. Thư mục kết quả đi kèm là `.local-grading/road35/amDialogues/review`. Không gửi phiếu đi. amReviewAudit mở bằng Edge ở 1366×768, duyệt đủ 50 mục, mỗi mục có mười tiêu chí và vùng ghi chú chưa điền. Không có tràn ngang, lỗi JavaScript hay truy cập mạng. Kiểm tra giao diện không đọc nội dung từng câu để tinh chỉnh.
+
+## 2026-12-22 · Chỉ mục 39988793cbdd
+
+Ba cổng truy xuất độc lập của finalEval500 đều FAIL. Hit@1 125/150 cần ít nhất 128, Hit@3 137/150 cần ít nhất 138, MRR@5 0,8711 cần 0,90. Trong 150 câu có 124 nguồn đầu đúng, 20 nguồn khác và sáu lượt thiếu nguồn. Không có định danh lạ. Phân biệt kiểm tra 508 thẻ điều hướng với truy vấn tự do. 64 biến thể tiếng Việt trong genreReopen500 dựa trên câu hỏi mở do người triển khai soạn, không dùng để nghiệm thu độc lập. Kiểm tra nguồn theo từng khẳng định và thẩm định sư phạm chưa hoàn thành.

@@ -252,3 +252,9 @@ pocketAllPC465 qua 98/98 ca Edge với hai worker trong 4 phút sau khi tạo l�
 - singEval476 qua dev 150/150, dialogue 50/50, scope 30 ngoài phạm vi và 30 cần làm rõ. fresh, validation, test, holdout, blind đạt. Held vẫn FAIL với Hit@1 84% dưới ngưỡng 85% và MRR@5 0,8778 dưới ngưỡng 0,90. Hit@3 đạt 92%. Giáo viên và người học chưa thẩm định.
 
 singAllPC476 kiểm tra toàn bộ giao diện PC sau phần giọng hát ở 9b61240. Đạt 99/99 ca Edge với hai worker trong 3,8 phút, bao gồm kiểm tra thu phóng đến 150%.
+
+## 2026-12-22 · Sáng tác, thể loại và truy vấn FL Studio
+
+- 01a2d91 và 3f63c0b thêm 17 bài sáng tác cùng 15 bài thể loại. styleNav500 mở 508/508 thẻ cùng chương, phần giải thích, vị trí trích dẫn và kiểm tra. finalHttp500 kiểm tra 508 thẻ qua HTTP cục bộ, trung vị 20,55 ms, p95 28,0 ms. Đủ 440 đầu vào công khai theo thẻ FL. Có 48 lượt hỏi, mở A/B, giải thích lại đúng nguồn trên 15 thể loại và biến thể RnB không dấu. Đây là các kiểm tra chức năng công khai.
+- styleModels500 chạy 32 câu mới trên Edge cả ngoại tuyến và Ollama qwen2.5:0.5b. stylePlayback500 giải mã 52 WAV trong trình duyệt, kiểm tra thời lượng, mức tín hiệu hữu hạn khác 0 và thao tác phát. Đã xem ảnh write-steps, jersey, genre-techno, genre-dem. Chưa kiểm thử bằng tai trên thiết bị thật hoặc đối chiếu trực tiếp công cụ trong FL Studio.
+- finalEval500 qua dev 150/150, hội thoại 50/50, 30 câu ngoài phạm vi và 30 câu cần làm rõ. fresh, validation, test, holdout và blind qua. Held FAIL 125/150 đúng đầu (83,33%), 137/150 trong ba (91,33%), MRR@5 0,8711. So với ce1f2b3eecda giảm một câu đúng đầu, một câu trong ba và 0,0067 MRR. Chưa xác định nguyên nhân từ số liệu tổng hợp. Không đọc chi tiết câu hoặc nhãn held để sửa truy vấn. Chưa chấm cách dạy hoặc đối chiếu từng khẳng định với nguồn.

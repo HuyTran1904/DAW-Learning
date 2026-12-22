@@ -114,3 +114,7 @@ harEdge qua Edge với 28 câu công khai, hai chế độ ngoại tuyến và q
 amMini dùng MiniLM CPU cho 59 bài tập có quyền. Đúng đầu trên 20 câu cho từng tập dev và held lần lượt là FTS 19 và 18, dense 10 và 8, hybrid 19 và 19, rerank 19 và 17, serving 20 và 19. P95 nóng held 123,27 ms, đỉnh tiến trình 552,39 MiB trong lúc chạy hồi quy. Không đổi cấu hình mặc định. amEdge trả đúng nguồn, giải thích và kiểm tra cho 8 câu mới ở cả chế độ ngoại tuyến và Ollama qwen2.5:0.5b. Câu hỏi về thao tác không phát sinh đo âm thanh.
 
 amDialogues trên 501a2a8e28e6 qua kiểm tra tự động 50/50. Trong 100 lượt có 88 lượt được xác nhận dùng qwen2.5:0.5b, p95 3,587 giây. Hai lượt dùng bài ngoại tuyến và mười lượt cần làm rõ. Chưa có thẩm định độc lập.
+
+## 2026-12-22 · 39988793cbdd
+
+styleModels500 kiểm tra 32 câu mới x hai chế độ. finalModel500 kiểm tra lại 15 câu có ô thể loại riêng và một câu không dấu ở cả hai chế độ với Ollama qwen2.5:0.5b cục bộ. Mỗi lượt trả đúng chương, có giải thích và phép kiểm chứng gắn với nguồn, không tự nhận xét bản thu. Không dùng điểm này để suy ra chất lượng giảng dạy hoặc khả năng tổng quát hóa của mô hình. Không có huấn luyện hay gọi dịch vụ trả phí.

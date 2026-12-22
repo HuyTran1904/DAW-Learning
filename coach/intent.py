@@ -60,8 +60,13 @@ def accented_non_drum(text: str) -> bool:
     words=unicodedata.normalize("NFC",text).casefold()
     # Restore the meaning of unaccented vocal phrases without consuming
     # a separate drum reference elsewhere in the question.
-    other = re.sub(r"\b(?:loi|giong|cau|be) hat\b", " ", fold(words))
-    if other != fold(words) and not re.search(r"\b(?:hat|hi[ -]?hat)\b", other):
+    plain = fold(words)
+    if (whole_pattern("hat").search(plain)
+            and whole_pattern("ngu cung|pentatonic|(?:nam|5) not").search(plain)
+            and not whole_pattern("hi[ -]?hat|open hat|closed hat|velocity|channel rack|graph editor|step sequencer|kick|snare|hat roll").search(plain)):
+        return True
+    other = re.sub(r"\b(?:loi|giong|cau|be) hat\b", " ", plain)
+    if other != plain and not re.search(r"\b(?:hat|hi[ -]?hat)\b", other):
         return True
     return bool(re.search(r"\b(?:hạt|hát)\b",words)
                 and not re.search(r"\b(?:hat|hi[ -]?hat|velocity|channel rack|graph editor|step sequencer)\b",words))
