@@ -16,7 +16,7 @@ from .counterpoint_lesson import illustrate_counterpoint
 from .rhythm_lesson import illustrate_rhythm
 from .mix_lesson import illustrate_mix
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
-from .teaching import RECORD_CHOICES, followup, resolve, teach
+from .teaching import RECORD_CHOICES, TRANSFER_OPTIONS, followup, resolve, teach
 
 SLOT=BoundedSemaphore(1)
 
@@ -206,6 +206,17 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
             else:
                 from coach.hybrid import search
                 editor = kb.editor_request(q.question, q.editor_choice)
+                if editor.project_source == "FL Studio":
+                    return Advice(
+                        scope="missing", topic="transfer-fl", choices=list(TRANSFER_OPTIONS),
+                        summary="Khi rời FL Studio, bạn muốn giữ lại phần nào của dự án?",
+                        next_action="Chọn mục tiêu để xem cách xuất từ FL Studio. Hãy giữ lại bản dự án gốc.",
+                        limitations=["Các bước xuất này không đảm bảo khôi phục toàn bộ dự án và plugin ở phần mềm khác."],
+                        verify="Sau khi chuyển, nghe lại cùng một đoạn ở hai phần mềm và so thời điểm vào nhạc.",
+                    )
+                if editor.project_source:
+                    return clarify("Bạn cần chuyển phần nào từ " + editor.project_source + "?",
+                                   "Nêu định dạng đã có và việc muốn làm tiếp, chẳng hạn nhập nốt MIDI vào FL Studio.")
                 if editor.no_target:
                     return clarify("Bạn đang thao tác trong phần mềm nào?",
                                    "Thêm tên phần mềm bạn dùng vào câu hỏi để chọn đúng hướng dẫn.")

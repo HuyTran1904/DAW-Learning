@@ -280,3 +280,5 @@ Bản thử riêng http://127.0.0.1:8830/studio/analyze. 025a5ab thêm 10 cặp,
 
 ## 2026-12-22 · Phân biệt kiểm tra bản thu và học công cụ
 Sửa coach/intent.py, coach/knowledge.py, api/coaching.py, api/teaching.py. Yêu cầu kiểm tra cá nhân rõ ràng được ưu tiên trước PEQ2, Quantize và xuất WAV. Kiểm tra timing cần MIDI, cao độ cần giọng đơn và MIDI, lời bị che cần hai stem. Chặn dùng lại chủ đề cũ. Câu chỉnh Audio Clip không còn tự đo đỉnh. P3 vẫn mở.
+
+ce794eb lưu tách phép đo và hướng dẫn. Bản riêng mới ở http://127.0.0.1:8831/studio/analyze dùng transferPreview. Thêm hỏi lại mục tiêu chuyển project và nhận câu trả lời ngắn. transferEval qua 508/508 điều hướng, 220/220 câu, 220/220 mục tiêu FL, 440/440 chuyển chủ đề, 50/50 hội thoại, 30/30 ngoài phạm vi và 30/30 thiếu dữ kiện. P3 vẫn FAIL. P9 chưa có điểm người. Không phát hành.

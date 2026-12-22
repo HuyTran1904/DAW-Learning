@@ -497,7 +497,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     path=verify(root,version)
     from .intent import parse, accented_non_drum
     editor = editor_request(query[:500])
-    if editor.choices or editor.no_target:
+    if editor.choices or editor.no_target or editor.project_source:
         return version, []
     query = editor.text
     non_drum=accented_non_drum(query[:500])

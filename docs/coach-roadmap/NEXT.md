@@ -14,3 +14,5 @@ Nhánh feature/daw-learning-3-3-teacher-pc. FL Studio là DAW chính trên PC. 8
 Khi thay đổi lặp phách, kiểm tra tests/test_fl_editing35.py, tests/test_editor_choice35.py, npm.cmd --prefix frontend run test:unit và hai file fl-editing35.spec.ts, fl-rhythm35.spec.ts. Thử bật/tắt sau nhiều vòng với cả tốc độ chậm. Tiếp tục đánh giá câu hỏi mở trên FL Studio. Kiểm tra trường hợp mô tả quy trình dùng nhiều phần mềm liên tiếp, vì bộ chọn hiện chỉ hỗ trợ ba tên DAW rõ ràng.
 
 Tiếp tục từ 8b48d90 với các câu hỏi thực hành mới về FL Studio. Đã kiểm tra lặp riêng phách và tắt lặp ở bản này. Xem loopReleasePC và beatCompactPC trước khi chạy lại.
+
+Mốc ce794eb tách đánh giá cá nhân. Chạy bằng thư viện riêng transferPreview trên 8831. Dùng PC_STAGE dạng tiền tố ngắn cho các bài Edge cũ. Đặt PYTHONPATH tới .local-grading/road35/deps khi chạy MiniLM. Bộ mới gồm test_personal_review35, test_editor_choice35 và personal-review35.spec.ts.

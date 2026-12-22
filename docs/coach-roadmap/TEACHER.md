@@ -289,3 +289,5 @@ Thử hỏi “Làm sao để swing chỉ tác động lên hi hat mà kick vẫ
 | Transpose | Hát theo ba nốt đầu rồi kiểm tra nốt cuối | Cùng màu âm tổng hợp, nhạc cụ nhiều vùng mẫu có thể đổi tiếng |
 
 Khi nghe mù, sơ đồ, dạng sóng, nhãn mô tả và lặp riêng phách đều ẩn. Không suy ra kỹ năng từ một lần chọn đúng. Sau bài, thử tự tạo lại trong FL Studio trên bản sao rồi so với lúc chưa chỉnh.
+
+Khi đưa project từ FL Studio sang một DAW khác, hỏi người học muốn nghe bản mix, mix lại từng kênh hay sửa nốt. Chỉ diễn giải câu trả lời ngắn khi đang chờ lựa chọn transfer-fl. Mỗi nhánh tra lại tài liệu hiện hành và không đổi tùy chọn DAW chính. Giữ bản gốc, so cùng đoạn và mốc bắt đầu sau khi chuyển. Không hứa chuyển được trạng thái plugin.

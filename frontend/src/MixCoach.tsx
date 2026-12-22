@@ -832,6 +832,7 @@ export function MixCoach({
           {!ear && answer.scope === "missing" && !!answer.choices?.length && (
             <div className="tools" role="group" aria-label={answer.topic === "choose-editor"
               ? "Chọn phần mềm cho câu này"
+              : answer.topic === "transfer-fl" ? "Chọn nội dung muốn chuyển từ FL Studio"
               : answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
               {answer.choices.map((choice) => (
                 <button

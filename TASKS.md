@@ -899,3 +899,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] Phân biệt đánh giá bài nộp và học thao tác. 23 ca Python mới gồm kiểm tra biên độ và mốc nghe trên WAV xác định, 190 ca liên quan qua ở routeScope4, 5 Edge qua ở routePC3. Đã xem mono.png. Hạn chế nhận dạng theo cụm từ, chưa suy ra nguyên nhân từ bản mix.
 - [ ] Xử lý hướng xuất/nhập của câu nêu hai DAW, chạy lại truy xuất độc lập.
+
+- [x] ce794eb ưu tiên đúng dữ liệu bài nộp. Hoàn thiện chuyển giữa hai DAW có hướng, chọn mục tiêu WAV cả bài, từng kênh hoặc MIDI khi rời FL. 36 ca editor_choice, 2.311 Python toàn bộ, lint, build, 35 unit, 5 Edge tập trung. Bản 8831 qua 24 lượt ngoại tuyến và 12 lượt bật Ollama.
+- [ ] Kiểm tra riêng đường so sánh vector cho câu cần thêm thông tin. P3 vẫn FAIL 125/150 và 137/150.

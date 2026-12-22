@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from .intent import fold
+from .intent import action_words, fold
 
 _NAMES = {
     "fl": "FL Studio", "fl studio": "FL Studio", "fruity loops": "FL Studio",
@@ -13,6 +13,10 @@ _EDITOR = re.compile(r"\b(?:fl studio|fl|fruity loops|ableton live|ableton|live 
 _EXCLUDE = re.compile(r"\b(?:khong (?:phai |con )?(?:dung |su dung |tren |trong )?|tru )$")
 _SWITCH = re.compile(r"\b(?:chuyen sang|chuyen qua|doi sang|gio dung|hien dung|bay gio dung) $")
 _COMPARE = re.compile(r"\b(?:so sanh|phan biet|doi chieu|versus|vs|compare|khac nhau)\b")
+_EXPORT = re.compile(r"\b(?:xuat|export|render)\b")
+_IMPORT = re.compile(r"\b(?:nhap|import|nap|keo vao)\b")
+_DESTINATION = re.compile(r"\b(?:sang|qua|vao|de mo (?:trong|bang))$")
+_CURRENT = re.compile(r"\b(?:(?:bay )?gio|hien tai|roi)\s+(?:(?:em|toi|minh|muon|sua|chinh|dung) )*(?:trong|vao|tren|o)$")
 
 
 @dataclass(frozen=True)
@@ -20,6 +24,40 @@ class EditorRequest:
     text: str
     choices: tuple[str, ...] = ()
     no_target: bool = False
+    project_source: str = ""
+
+
+def _transfer(question: str, first: re.Match[str], second: re.Match[str]) -> EditorRequest | None:
+    """Match one directed step. An export belongs to its source, an import to its destination."""
+    before = action_words(question[:first.start()]).strip()
+    between = action_words(question[first.end():second.start()]).strip()
+    after = action_words(question[second.end():]).strip(" ,.!?")
+    if re.search(r"\b(?:hay|hoac|or)\b", between):
+        return None
+    destination = bool(_DESTINATION.search(between))
+    completed = re.search(r"\b(?:da|vua)\b", before + " " + between)
+    new_task = re.match(r"(?:bay gio|gio|lam sao|cach|muon|em muon|toi muon)\b", after)
+    # An explicitly completed action is context. Keeping it in the lookup
+    # would let an old render or MIDI import override the next editing task.
+    if (_CURRENT.search(between) and after) or (destination and completed and new_task):
+        return EditorRequest(question[second.start():])
+    actions = " ".join((before, between, after))
+    exporting = _EXPORT.search(actions)
+    importing = _IMPORT.search(actions)
+    if exporting and importing:
+        return None
+    if destination:
+        if (re.search(r"\b(?:project|du an|flp)\b", actions)
+                and not re.search(r"\b(?:wav|mp3|flac|midi|mid|stem|stems|tung kenh)\b", actions)):
+            return EditorRequest(question, project_source=_NAMES[first[0].lower()])
+        if exporting:
+            return EditorRequest(question[:second.start()] + " " + question[second.end():])
+        if importing or re.search(r"\btu$", before):
+            return EditorRequest(question[:first.start()] + " " + question[first.end():])
+    # "Nhập MIDI vào FL từ Ableton" puts the destination first.
+    if importing and _DESTINATION.search(before) and re.search(r"\btu$", between):
+        return EditorRequest(question[:second.start()] + " " + question[second.end():])
+    return None
 
 
 def editor_request(question: str, choice: str = "") -> EditorRequest:
@@ -42,6 +80,9 @@ def editor_request(question: str, choice: str = "") -> EditorRequest:
             excluded.add(name)
         elif _SWITCH.search(prefix):
             switched.add(name)
+    if len(matches) == len(names) == 2 and not excluded:
+        if lookup := _transfer(question, matches[0], matches[1]):
+            return lookup
     candidates = (switched or set(names)) - excluded
     if not candidates:
         return EditorRequest(question, no_target=True)

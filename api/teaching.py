@@ -15,6 +15,22 @@ RECORD_CHOICES = {
     "recover-source-fl": ("Nốt MIDI", "Âm thanh từ micro"),
     "record-source-fl": ("Nốt MIDI", "Âm thanh từ micro", "Chuyển động núm"),
 }
+TRANSFER_OPTIONS = {
+    "Nghe cả bài · WAV": ("Xuất WAV cả bài từ FL Studio", {"ca bai", "wav", "ban mix", "nghe ca bai"}),
+    "Mix lại từng kênh · WAV": ("Xuất WAV từng kênh Mixer từ FL Studio", {"tung kenh", "stems", "tung track", "mix lai"}),
+    "Chỉnh nốt · MIDI": ("Xuất nốt MIDI từ FL Studio", {"midi", "chinh not", "not midi"}),
+}
+
+
+def transfer_reply(q: Question) -> str:
+    if q.context != "studio" or q.previous != "transfer-fl":
+        return ""
+    words = " ".join(fold(q.question).strip(" .?!").split())
+    words = re.sub(r"^(?:(?:em|minh|toi) )?(?:muon |can |chon )?", "", words)
+    for label, (prompt, aliases) in TRANSFER_OPTIONS.items():
+        if words == " ".join(fold(label).split()) or words in aliases:
+            return prompt
+    return ""
 
 
 def recording_reply(q: Question) -> str:
@@ -126,7 +142,7 @@ def followup(q: Question) -> str:
 
 
 def resolve(q: Question) -> Question:
-    if reply := recording_reply(q):
+    if reply := recording_reply(q) or transfer_reply(q):
         return q.model_copy(update={"question": reply, "marker": []})
     act=followup(q)
     if not act:
@@ -169,7 +185,7 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         r.claims=[Claim(kind="unknown",text=r.summary,scope=r.scope,evidence=[])]
         if r.choices:
             return r
-        if (intent.personal or q.previous in RECORD_CHOICES or intent.skill in {"missed-audio", "missed-recording"}
+        if (intent.personal or q.previous in RECORD_CHOICES or q.previous == "transfer-fl" or intent.skill in {"missed-audio", "missed-recording"}
                 or (q.previous and platforms(phrases(q.question)))):
             r.topic=""
         r.reflection=r.reflection or "Bạn có thể bổ sung đầu vào nào để kiểm tra lại?"
