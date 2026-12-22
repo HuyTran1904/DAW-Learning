@@ -449,3 +449,20 @@ fl-tune-scale	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio
 fl-tune-pass	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Bypass - Input pitches	bypass một nốt bỏ sửa một nốt giữ nguyên nốt luyến bypass từng nốt vùng bypass pitcher
 fl-tune-harmony	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Harmonize - Up to 4	pitcher harmonize hát bè bằng pitcher tạo bè bằng midi điều khiển pitcher midi out cho pitcher
 fl-tune-ref	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Pitch reference (REF)	pitcher ref pitch reference kênh tham chiếu pitcher pitcher độc lập hai kênh pitcher stereo
+fl-write-seed-turn	Splice	https://splice.com/blog/how-to-develop-a-melody/	Applying (some) melodic variation	biến tấu đuôi câu đổi đuôi mô típ giữ nét gốc đổi một nốt cuối biến thể giai điệu
+fl-write-word-image	Splice	https://splice.com/blog/tips-writing-better-lyrics/	Make use of imagery	lời bài hát chung chung hình ảnh cho lời viết lời cụ thể lời hát trừu tượng kể bằng hình ảnh
+fl-write-word-rhyme	Splice	https://splice.com/blog/tips-writing-better-lyrics/	Try new rhyming schemes	sơ đồ vần gieo vần chéo vần aabb vần abab đổi kiểu gieo vần
+fl-write-song-bank	Splice	https://splice.com/blog/how-to-write-a-song/	Gather ideas for your song	gom ý tưởng bài hát kho ý tưởng nhạc bí ý tưởng bài hát bắt đầu từ tiêu đề lưu ý tưởng sáng tác
+fl-write-song-cut	Splice	https://splice.com/blog/how-to-write-a-song/	Edit the song	biên tập bài hát cắt lời thừa sửa bản nháp bài hát bỏ câu thừa viết lại lời bài hát
+fl-write-verse-gap	Splice	https://splice.com/blog/what-is-a-verse-song/	Leave space	chừa chỗ cho lời verse chừa khoảng cho giọng verse quá nhiều lớp đệm chen lời nhạc lấn câu hát
+fl-write-word-shape	Splice	https://splice.com/blog/what-is-a-verse-song/	Try word painting	word painting vẽ lời bằng nhạc giai điệu theo nghĩa của từ diễn tả lời bằng nốt nhạc minh họa lời
+fl-write-one-pitch	Splice	https://splice.com/blog/repeated-notes-songwriting-club/	emphasizes one repeated note	hook một nốt giai điệu một nốt lặp một cao độ chỉ dùng một nốt điệp khúc một nốt
+fl-write-hook-line	Splice	https://splice.com/blog/what-is-a-chorus-in-a-song/	How to write a memorable chorus	điệp khúc dễ nhớ viết chorus câu chốt điệp khúc hook khó nhớ câu móc điệp khúc
+fl-write-note-span	Splice	https://splice.com/blog/improve-melodies-rhythmic-variations/	variations to note length	ngắt dài ngắn giai điệu đều đều đổi trường độ giai điệu độ dài câu melody nốt dài ngắn xen kẽ
+fl-write-bridge-view	Splice	https://splice.com/blog/what-is-a-bridge-song/	Write new lyrics	viết lời bridge lời đoạn cầu bridge kể gì đổi góc kể ca từ bridge
+fl-write-answer-voice	Splice	https://splice.com/blog/how-to-create-vocal-harmonies/	Finding anchor notes and outlining filler notes	viết bè theo hợp âm nốt trụ bè hát bè phụ sai hợp âm nốt neo của bè viết bè cho giai điệu
+fl-write-five-tones	Splice	https://splice.com/blog/pentatonic-scale-music-theory/	What is the pentatonic scale	viết giai điệu ngũ cung ngũ cung trưởng thang năm âm pentatonic major major pentatonic
+fl-write-one-loop	Splice	https://splice.com/blog/songwriting-club-one-loop/	Write a song using a single loop	viết bài từ một loop chỉ một vòng lặp sáng tác trên một loop loop làm nền bài hát
+fl-write-hum-first	Splice	https://splice.com/blog/creative-songwriting-techniques/	Start with a hummable melody	ngân trước khi viết ngân giai điệu bắt đầu bằng giai điệu nghĩ melody không cần đàn ngân trước hợp âm
+fl-write-tone-first	Splice	https://splice.com/blog/creative-songwriting-techniques/	Start with a one-shot or timbre	sáng tác từ âm sắc viết từ one shot bắt đầu bằng âm thanh lấy tiếng gõ làm ý nhạc
+fl-write-time-box	Splice	https://splice.com/blog/time-constraint-songwriting-club/	write a song under a time constraint	sáng tác có giới hạn thời gian viết nhạc trong mười phút phác bài nhanh ngồi sửa mãi hay bỏ dở bài

@@ -26,6 +26,7 @@ class Study:
 
 # MIDI pitches from low to high. A single note includes the octave.
 VOICES: dict[str, tuple[int, ...]] = {
+    "C4+E4": (60, 64), "C4+F4": (60, 65), "A3+F4": (57, 65),
     "C": (48, 55, 60, 64), "Cm": (48, 55, 60, 63), "Dm": (50, 57, 62, 65),
     "D": (50, 57, 62, 66), "D7": (50, 57, 60, 66), "Em": (52, 55, 59, 64),
     "Em7": (52, 59, 62, 67), "E7": (52, 59, 62, 68), "F": (53, 57, 60, 65),
@@ -54,6 +55,48 @@ VOICES: dict[str, tuple[int, ...]] = {
 }
 
 STUDIES = {
+    "fl-write-seed-turn": Study(
+        Score("Lặp đuôi Đô", "C4 E4 D4 C4 C4 E4 D4 C4", (48, 55)),
+        Score("Kết bằng Sol", "C4 E4 D4 C4 C4 E4 D4 G4", (48, 55)),
+        "Nghe hai nhóm bốn nốt trên cùng nền Đô và Sol. Chỉ nốt thứ tám đổi. Hãy ngân nốt cuối trước khi nghe B."),
+    "fl-write-song-bank": Study(
+        Score("Vào sau mốc", "· E4 G4 A4 G4 – · ·", (48,)),
+        Score("Có tiếng dẫn", "E4 G4 A4 G4 – · · ·", (48,)),
+        "Dùng ô hai làm mốc. Thử đặt cùng tiêu đề bốn tiếng vào A từ ô hai rồi B từ ô một. Để ý tiếng nào rơi vào mốc."),
+    "fl-write-verse-gap": Study(
+        Score("Đệm cùng lời", "C4 E4 D4 · C4 E4 D4 ·"),
+        Score("Đệm đáp cuối", "· · · G4 · · · G4"),
+        "Tự đếm và hát ba tiếng ở ba ô đầu mỗi nhóm bốn. A có đàn trùng lúc bạn hát, B chỉ đáp vào ô trống."),
+    "fl-write-word-shape": Study(
+        Score("Đi xuống", "G4 E4 C4 –"), Score("Đi lên", "C4 E4 G4 –"),
+        "Ngân thử cùng ba tiếng trên hai đường nhạc trái chiều. Nốt cuối được giữ dài như nhau."),
+    "fl-write-one-pitch": Study(
+        Score("Cách đều", "G4 · G4 · G4 · G4 ·"),
+        Score("Thành hai nhóm", "G4 G4 · · G4 G4 · ·"),
+        "Hai mẫu đều có bốn tiếng Sol. Bỏ cao độ sang một bên, gõ lại hai cách chia nhóm trong tám ô."),
+    "fl-write-hook-line": Study(
+        Score("Đổi câu đầu", "C4 E4 G4 · D4 F4 G4 ·"),
+        Score("Lặp câu chốt", "C4 E4 G4 · C4 E4 G4 ·"),
+        "Tự đặt ba tiếng vào nhóm đầu. So nửa sau có đổi hai nốt ở A với câu lặp nguyên ở B."),
+    "fl-write-note-span": Study(
+        Score("Ngân đều", "C4 – E4 – D4 – G4 –"),
+        Score("Buông sớm", "C4 – E4 · D4 – G4 ·"),
+        "Gõ ở ô 1, 3, 5 và 7. Đầu nốt giữ nguyên. B cho khoảng nghỉ ngay sau tiếng thứ hai và thứ tư."),
+    "fl-write-answer-voice": Study(
+        Score("Bè Đô giữ bậc", "C4+E4 – C4+F4 –"),
+        Score("Bè về La", "C4+E4 – A3+F4 –"),
+        "Giọng trên đều đi Mi tới Fa. Hát bè dưới, ở A vẫn là Đô và ở B đi xuống La. Dấu cộng chỉ hai nốt cùng vang."),
+    "fl-write-five-tones": Study(
+        Score("Theo bậc", "C4 D4 E4 G4 A4 G4"),
+        Score("Lặp và nhảy", "C4 E4 E4 A4 G4 D4"),
+        "Hai lượt có sáu tiếng từ cùng năm nốt. Nghe vị trí nốt lặp trong B rồi tự viết cách thứ ba."),
+    "fl-write-one-loop": Study(
+        Score("Câu cũ", "C4 E4 D4 E4 C4 E4 D4 E4", (48, 55)),
+        Score("Câu đáp cao", "C4 E4 D4 E4 G4 – A4 –", (48, 55)),
+        "Hai tiếng nền ngân suốt. B thay bốn tiếng cuối bằng hai tiếng cao hơn và ngân dài."),
+    "fl-write-hum-first": Study(
+        Score("Nhảy xa", "C4 – G4 E4"), Score("Thêm nốt giữa", "C4 E4 G4 E4"),
+        "A đi từ Đô lên Sol. B chen Mi sau Đô, rút ngắn tiếng đầu. Nghe xong thử ngân lại khi tắt mẫu."),
     "mtlab-tonicize": Study(Score("Rê thứ", "C Dm G C"), Score("Rê bảy", "C D7 G C"),
         "Tua đến ô 2. Nghe nốt trên cùng F hoặc F♯ đi tới G. Cả hai câu cùng trở về C."),
     "mtlab-apply": Study(Score("Em7 đến Am", "C Em7 Am"), Score("E7 đến Am", "C E7 Am"),

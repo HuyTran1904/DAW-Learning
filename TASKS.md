@@ -830,3 +830,8 @@ Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa
 - Tăng kiểm tra trong tools/study_navigation35.py và tests/test_study_navigation35.py. Xem BUGS.md cho các lỗi ban đầu và QA-REPORT.md cho kết quả thực tế. Chưa đạt P3 và chưa có thẩm định P9.
 
 9b61240 lưu phần giọng hát, đường cao độ và kiểm tra dẫn nguồn. singAllPC476 build và chạy Edge 99/99 ca PC với hai worker trong 3,8 phút. Đã kiểm tra bản thử riêng cổng 8818 trả HTTP 200 và 476 thẻ. Không thay thư viện chính, chưa đẩy GitHub.
+
+## Coach PC 3.5 · Sáng tác với FL Studio
+- [x] Thêm 17 mục sáng tác và 11 cặp A/B tự tổng hợp, kiểm chứng vị trí nguồn Splice tại spArt500. Giữ giới hạn quyền nhúng và huấn luyện. Đủ 45 mục sáng tác.
+- [x] writeLast500 có 211 đạt và 1 lỗi truy vấn lament. Thu hẹp từ khóa đổi đuôi câu, chạy lại cả nhóm viết nhạc và truy vấn người mới tại writeGuard501 đạt 32/32. writePc500 build và Edge đạt 8/8, đã xem write-steps.png.
+- [ ] Thêm 15 bài thể loại, chạy lại toàn bộ cổng chất lượng.

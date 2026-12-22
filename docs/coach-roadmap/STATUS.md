@@ -248,3 +248,5 @@ Mẫu nghe nhịp đạt 16/16 trên Edge, tổng cộng 107 cặp gồm 50 cho 
 Chỉ mục ce1f2b3eecda có 476 bài, gồm 188 bài Image-Line. 468/500 bài theo hạn mức. Đã đủ nhóm nhịp và vocal về số lượng. 115 cặp nghe theo yêu cầu, 58 cặp thuộc FL Studio. Còn 17 sáng tác và 15 thể loại. P3 FAIL với Hit@1 126/150, Hit@3 138/150 và MRR@5 0,8778. Cần đánh giá độc lập về cách dạy, độ đúng âm nhạc và quan hệ nội dung với nguồn. Xem QA-REPORT.md và NEXT.md trước khi tiếp tục. Bản thử cách ly ở cổng 8818.
 
 9b61240 đã lưu phần vocal. singAllPC476 qua 99/99 kiểm thử Edge. P2 và P4–P8 đang thực hiện, P3 chưa đạt, P9 cần chuyên gia và người học, P10 chưa thể phát hành.
+
+Đã xác thực 495 bản ghi, 493 bài trên 389 URL, 485/500 theo hạn mức. Thêm 17 bài sáng tác FL Studio có trích dẫn Splice cùng 11 mẫu so sánh, nâng tổng lên 126 cặp, trong đó 69 cặp FL. Chưa chấm lại đánh giá độc lập.

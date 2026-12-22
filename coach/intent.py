@@ -305,7 +305,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             and has("tach|thu muc|luu|folder")
             and not has("kiem tra giup|tep nay|file nay|nghe nho|bi re|bi loi|cua toi|cua em")):
         return lesson("project-folder", "fl-project-data")
-    ambiguous_problem=has("van de") and "vẫn để" not in text.lower()
+    # "gieo vần để ..." asks about rhyme, not an unspecified "vấn đề".
+    problem_words = re.sub(r"\bgieo van de\b", "gieo van", q)
+    ambiguous_problem=bool(whole_pattern("van de").search(problem_words)) and "vẫn để" not in text.lower()
     if not points and (ambiguous_problem or has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua")):
         return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")
     return Intent(text,"","measure" if points else "knowledge",time=points)

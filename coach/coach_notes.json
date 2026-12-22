@@ -22180,5 +22180,1006 @@
       "exception": "Nếu hai bên giống hệt nhau, khác biệt có thể rất nhỏ. Không dùng lựa chọn kênh để suy ra độ chính xác của cả bản thu."
     },
     "evidence": "technical"
+  },
+  {
+    "id": "fl-write-seed-turn",
+    "url": "https://splice.com/blog/how-to-develop-a-melody/",
+    "locator": "Applying (some) melodic variation",
+    "title": "Melodic variation",
+    "publisher": "Splice",
+    "topics": "biến tấu đuôi câu đổi đuôi mô típ giữ nét gốc đổi một nốt cuối biến thể giai điệu",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2018-03-30",
+    "retrieved_at": "2026-12-22T10:30:34.838860+00:00",
+    "checksum": "8b00e8635e5fc60eb8e1d73979dd5d60e251aa858ff04b548aeacd2cab80a681",
+    "section": "Melodic variation · Pitch",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Piano roll của FL Studio, viết Đô, Mi, Rê, Đô thành một ô nhịp. Chép sang ô hai rồi thử đổi nốt Đô cuối thành Sol.",
+    "revision": "457cceb4bf434c7a37368e70b5ddcbf6358ea78121d86a1d4a4d1ad7d05f0899",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-develop-a-melody/",
+    "concepts": [
+      "biến tấu đuôi câu",
+      "đổi đuôi mô típ",
+      "giữ nét gốc",
+      "đổi một nốt cuối",
+      "biến thể giai điệu"
+    ],
+    "prerequisites": [
+      "Mô típ"
+    ],
+    "related_skills": [
+      "Ghi nhớ câu nhạc"
+    ],
+    "objective": "Viết biến thể chỉ thay cao độ cuối mô típ",
+    "beginner": "Coi ba nốt đầu như dấu hiệu nhận ra câu. Đổi nốt cuối để người nghe có một điều mới chờ đợi.",
+    "technical": "Khi giữ tiết tấu, trường độ và phần đầu, ta có thể so riêng tác động của nốt kết tới cảm giác tiếp diễn hoặc dừng lại.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao đổi giai điệu ở lần lặp mà vẫn nhận ra câu cũ?",
+      "condition": "Giữ hợp âm Đô trưởng suốt hai ô. Làm hai Pattern, một lặp nguyên và một có đuôi khác. Nghe cả đoạn ở cùng mức âm.",
+      "check": "Ngừng phát sau ba nốt đầu của lượt hai, ngân nốt bạn chờ đợi rồi so với hai phương án.",
+      "pitfall": "Đổi luôn âm sắc và nhịp ở lần hai khiến khó biết vì sao câu mất nét gốc.",
+      "exception": "Lặp y nguyên có thể hợp khi lời đang đổi. Không bắt buộc tạo biến thể mỗi lần."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-word-image",
+    "url": "https://splice.com/blog/tips-writing-better-lyrics/",
+    "locator": "Make use of imagery",
+    "title": "Lyric imagery",
+    "publisher": "Splice",
+    "topics": "lời bài hát chung chung hình ảnh cho lời viết lời cụ thể lời hát trừu tượng kể bằng hình ảnh",
+    "author": "SAYANA",
+    "version": null,
+    "published": "2026-03-05",
+    "retrieved_at": "2026-12-22T10:30:37.851971+00:00",
+    "checksum": "dff4a842e5f893954e2f15ed92b2c09e6591af0a84451c68fae14c8d6be355d4",
+    "section": "Lyric imagery · Senses",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong FL Studio, tạo hai bản lời trên cùng vòng đệm ngắn. Một bản gọi tên cảm xúc, bản kia tả một chi tiết như tiếng khóa cửa lúc khuya.",
+    "revision": "2d90d1605f54f0721ae81a5cbb1d8c50956c2bd7cf62ab7f21de618da1c10210",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/tips-writing-better-lyrics/",
+    "concepts": [
+      "lời bài hát chung chung",
+      "hình ảnh cho lời",
+      "viết lời cụ thể",
+      "lời hát trừu tượng",
+      "kể bằng hình ảnh"
+    ],
+    "prerequisites": [
+      "Câu hát"
+    ],
+    "related_skills": [
+      "Hình ảnh trong lời"
+    ],
+    "objective": "Thay một từ chỉ cảm xúc bằng chi tiết có thể nghe hoặc nhìn thấy",
+    "beginner": "Thử cho người nghe một đồ vật, một tiếng động hoặc một khoảnh khắc để họ tự cảm nhận tâm trạng.",
+    "technical": "Chi tiết cảm giác tạo điểm tựa cho câu chuyện. Giữ số âm tiết gần nhau giúp so sánh hai cách kể trên cùng nét nhạc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Viết lời thế nào để người nghe hình dung được cảnh?",
+      "condition": "Chọn bốn phách. Hát thử “căn phòng im quá” và “kim đồng hồ gõ” trên cùng bốn nốt, rồi viết hai câu của riêng bạn.",
+      "check": "Nghe lại khi không nhìn chữ. Ghi điều đầu tiên bạn hình dung và kiểm tra các từ quan trọng còn nghe rõ không.",
+      "pitfall": "Nhồi nhiều hình ảnh không liên quan khiến người nghe phải đoán cả bối cảnh.",
+      "exception": "Cách nói thẳng có thể hiệu quả hơn ở điệp khúc cần thông điệp rõ."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-word-rhyme",
+    "url": "https://splice.com/blog/tips-writing-better-lyrics/",
+    "locator": "Try new rhyming schemes",
+    "title": "Lyric rhyme",
+    "publisher": "Splice",
+    "topics": "sơ đồ vần gieo vần chéo vần aabb vần abab đổi kiểu gieo vần",
+    "author": "SAYANA",
+    "version": null,
+    "published": "2026-03-05",
+    "retrieved_at": "2026-12-22T10:30:37.851971+00:00",
+    "checksum": "dff4a842e5f893954e2f15ed92b2c09e6591af0a84451c68fae14c8d6be355d4",
+    "section": "Lyric rhyme · End patterns",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Playlist, lặp một ô đệm bốn lần. Đặt bốn tiếng kết dòng vào cùng vị trí rồi thử thứ tự “nhà, xa, đêm, êm” và “nhà, đêm, xa, êm”.",
+    "revision": "35e12a3f77fb9b293b8a047ea794bb849ef5319aae07093b1131b9f581497b8b",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/tips-writing-better-lyrics/",
+    "concepts": [
+      "sơ đồ vần",
+      "gieo vần chéo",
+      "vần aabb",
+      "vần abab",
+      "đổi kiểu gieo vần"
+    ],
+    "prerequisites": [
+      "Viết lời"
+    ],
+    "related_skills": [
+      "Nhịp kết câu"
+    ],
+    "objective": "So vần liền AABB và vần chéo ABAB trên bốn câu ngắn",
+    "beginner": "Mỗi chữ cái là một họ vần. Với vần chéo, người nghe đợi thêm một dòng mới gặp lại âm đã nghe.",
+    "technical": "Khoảng cách giữa hai vần lặp tạo các cách nhóm lời khác nhau. Nên nghe cả âm cuối và vị trí đặt nó trong phách.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn đổi cách gieo vần để bốn câu bớt đều thì thử gì?",
+      "condition": "Viết lại bốn dòng để cả hai thứ tự đều kể được cùng ý. Giữ nhịp vào và số phách của từng dòng.",
+      "check": "Đọc thử trên beat, dừng trước tiếng cuối dòng ba và đoán âm vần sắp tới. Nghe xem câu nào phải uốn chữ để vào nhịp.",
+      "pitfall": "Đổi thứ tự từ cho khớp vần nhưng làm câu hát khó hiểu.",
+      "exception": "Vần gần hoặc bỏ vần ở một dòng cũng là lựa chọn. Thanh điệu tiếng Việt còn ảnh hưởng độ rõ khi hát."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-song-bank",
+    "url": "https://splice.com/blog/how-to-write-a-song/",
+    "locator": "Gather ideas for your song",
+    "title": "Song ideas",
+    "publisher": "Splice",
+    "topics": "gom ý tưởng bài hát kho ý tưởng nhạc bí ý tưởng bài hát bắt đầu từ tiêu đề lưu ý tưởng sáng tác",
+    "author": "SAYANA",
+    "version": null,
+    "published": "2025-05-07",
+    "retrieved_at": "2026-12-22T10:30:40.344088+00:00",
+    "checksum": "dde3d7837f8540b39ff9385106527827669f036b403999613bbe352fd0ba2d59",
+    "section": "Song ideas · Starting point",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Tạo hai Pattern trong FL Studio, đặt tên theo hai cách nhấn tiêu đề. Gõ lại nhịp nói trên một cao độ rồi thử ngân thêm hai nốt.",
+    "revision": "46f90e2d8a15129f703cd0f4658d8f4b61264c6cd201983c8449bed2bad46562",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-write-a-song/",
+    "concepts": [
+      "gom ý tưởng bài hát",
+      "kho ý tưởng nhạc",
+      "bí ý tưởng bài hát",
+      "bắt đầu từ tiêu đề",
+      "lưu ý tưởng sáng tác"
+    ],
+    "prerequisites": [
+      "Nhịp lời"
+    ],
+    "related_skills": [
+      "Phác thảo bài hát"
+    ],
+    "objective": "Tạo hai câu nhạc thử từ cùng một cụm từ",
+    "beginner": "Đọc tiêu đề theo hai cách như đang nói chuyện. Mỗi chỗ dừng hay nhấn có thể trở thành một điểm đặt nốt.",
+    "technical": "Tách khâu thu ý khỏi khâu chọn ý giúp giữ được nhiều cách đặt nhịp cho cùng nội dung trước khi chốt hòa âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Có một tiêu đề nhưng chưa biết bắt đầu viết bài từ đâu?",
+      "condition": "Dùng cụm bốn hoặc năm âm tiết tự viết. Một lượt bắt đầu ngay phách 1, lượt kia có tiếng lấy đà trước phách.",
+      "check": "Tắt vòng đệm, đọc lại tiêu đề. So xem bản nào giữ được ý nhấn khi bật nhạc và bản nào dễ ngân lại hơn.",
+      "pitfall": "Mở quá nhiều nhạc cụ trước khi lưu được câu đầu tiên.",
+      "exception": "Tiêu đề chỉ là vật liệu khởi đầu. Có thể thay nó nếu giai điệu dẫn sang ý khác."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-song-cut",
+    "url": "https://splice.com/blog/how-to-write-a-song/",
+    "locator": "Edit the song",
+    "title": "Song revision",
+    "publisher": "Splice",
+    "topics": "biên tập bài hát cắt lời thừa sửa bản nháp bài hát bỏ câu thừa viết lại lời bài hát",
+    "author": "SAYANA",
+    "version": null,
+    "published": "2025-05-07",
+    "retrieved_at": "2026-12-22T10:30:40.344088+00:00",
+    "checksum": "dde3d7837f8540b39ff9385106527827669f036b403999613bbe352fd0ba2d59",
+    "section": "Song revision · Editing",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Nhân bản đoạn verse trong Playlist. Trên bản thử, tắt riêng phần lời của một câu đang lặp ý, giữ nhạc nền và thời lượng.",
+    "revision": "356c86f6a5c39bb62688cceadb0a42f0008131af1006f0c0f7f5c952e8cd3fab",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-write-a-song/",
+    "concepts": [
+      "biên tập bài hát",
+      "cắt lời thừa",
+      "sửa bản nháp bài hát",
+      "bỏ câu thừa",
+      "viết lại lời bài hát"
+    ],
+    "prerequisites": [
+      "Bản nháp"
+    ],
+    "related_skills": [
+      "Sự liền mạch"
+    ],
+    "objective": "Thử rút một dòng lặp ý mà vẫn giữ mạch kể",
+    "beginner": "Nếu hai câu cùng nói một điều, thử để nhạc trả lời ở chỗ của câu thứ hai.",
+    "technical": "Bỏ lời nhưng giữ số ô nhịp cho phép kiểm tra vai trò thông tin và khoảng thở trước khi quyết định rút cả đoạn nhạc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao biết một câu trong bản nháp có thể bỏ đi?",
+      "condition": "Thu hai lượt trên nền bốn ô. Ở lượt hai để trống một dòng, sau đó nghe liền với điệp khúc.",
+      "check": "Kể lại câu chuyện sau mỗi lượt. Kiểm tra xem nguyên nhân dẫn tới điệp khúc còn rõ và có đoạn trống nào làm mất mạch không.",
+      "pitfall": "Cắt cả nhạc đệm và chuyển luôn hợp âm khiến phép so sánh thay đổi quá nhiều.",
+      "exception": "Câu lặp có thể dùng để khắc sâu cảm xúc. Chỉ bỏ khi bản nghe lại phục vụ mục tiêu của bạn."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-verse-gap",
+    "url": "https://splice.com/blog/what-is-a-verse-song/",
+    "locator": "Leave space",
+    "title": "Verse space",
+    "publisher": "Splice",
+    "topics": "chừa chỗ cho lời verse chừa khoảng cho giọng verse quá nhiều lớp đệm chen lời nhạc lấn câu hát",
+    "author": "Kate Wild",
+    "version": null,
+    "published": "2025-06-26",
+    "retrieved_at": "2026-12-22T10:30:42.350710+00:00",
+    "checksum": "adcc83eef42b5b7c8767aaaa622cc5f8a9231eccac094ac0a0684264dda016d2",
+    "section": "Verse space · Accompaniment",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Playlist, đánh dấu cuối câu hát. Đưa một cụm ba nốt đệm trong Piano roll sang khoảng nghỉ phía sau.",
+    "revision": "2a87b3c57268752e2f8d332fdd855750b72c8ab0793ffad7fb97de5ffbaf9735",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/what-is-a-verse-song/",
+    "concepts": [
+      "chừa chỗ cho lời verse",
+      "chừa khoảng cho giọng",
+      "verse quá nhiều lớp",
+      "đệm chen lời",
+      "nhạc lấn câu hát"
+    ],
+    "prerequisites": [
+      "Verse"
+    ],
+    "related_skills": [
+      "Đối đáp"
+    ],
+    "objective": "Để câu đàn đáp vào chỗ giọng nghỉ",
+    "beginner": "Đàn có thể trả lời ca sĩ ở cuối câu. Khi cả hai nói cùng lúc, người nghe phải chọn theo bên nào.",
+    "technical": "Thay đổi mật độ nốt đệm theo nhịp lời có thể tách hai đường giai điệu trong thời gian mà vẫn giữ chuỗi hợp âm.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao viết phần đệm verse để không chen vào lời hát?",
+      "condition": "Dùng câu hát dài ba phách và một phách trống. Thử ba nốt cao cùng lúc với ba chữ cuối rồi đặt chúng vào phách nghỉ.",
+      "check": "Nghe ở âm lượng nhỏ, chép lại ba chữ cuối và ngân câu đàn trả lời. So độ rõ giữa hai lượt.",
+      "pitfall": "Tăng âm lượng giọng ở một lượt khiến khó so vai trò của khoảng trống.",
+      "exception": "Đánh đồng âm với lời cũng có thể là chủ ý. Chỉ cần chừa khoảng nếu muốn tách hai vai trò."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-word-shape",
+    "url": "https://splice.com/blog/what-is-a-verse-song/",
+    "locator": "Try word painting",
+    "title": "Word painting",
+    "publisher": "Splice",
+    "topics": "word painting vẽ lời bằng nhạc giai điệu theo nghĩa của từ diễn tả lời bằng nốt nhạc minh họa lời",
+    "author": "Kate Wild",
+    "version": null,
+    "published": "2025-06-26",
+    "retrieved_at": "2026-12-22T10:30:42.350710+00:00",
+    "checksum": "adcc83eef42b5b7c8767aaaa622cc5f8a9231eccac094ac0a0684264dda016d2",
+    "section": "Word painting · Contour",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Piano roll viết hai phiên bản cho cụm tự chọn như “mưa rơi rồi”. Giữ nhịp, thử một đường đi xuống và một đường đi lên.",
+    "revision": "3cd452d101978f12b7dbb2290067c98a64351a82d5dea7602aef86d3dcf1a595",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/what-is-a-verse-song/",
+    "concepts": [
+      "word painting",
+      "vẽ lời bằng nhạc",
+      "giai điệu theo nghĩa của từ",
+      "diễn tả lời bằng nốt",
+      "nhạc minh họa lời"
+    ],
+    "prerequisites": [
+      "Viết lời"
+    ],
+    "related_skills": [
+      "Đường nét giai điệu"
+    ],
+    "objective": "Dùng hướng đi của nốt để gợi ý nghĩa của từ khóa",
+    "beginner": "Một nét nhạc đi xuống có thể gợi cảm giác rơi. Thử cách ngược lại để nghe xem câu đổi sắc thái ra sao.",
+    "technical": "Word painting tạo liên hệ giữa nghĩa và chuyển động âm nhạc. Cao độ, thời lượng hoặc khoảng lặng đều có thể mang ý nghĩa.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn giai điệu gợi đúng hành động trong lời thì làm sao?",
+      "condition": "Hát cả hai bản trên cùng một hợp âm. Giữ nguyên âm cuối và khoảng nghỉ sau cụm từ.",
+      "check": "Nghe mà không nhìn lời, ghi hình ảnh gợi ra và kiểm tra người nghe có còn nhận ra từ khóa không.",
+      "pitfall": "Ép mọi chữ đi theo nghĩa làm câu hát mất tự nhiên.",
+      "exception": "Thanh điệu tiếng Việt có thể xung đột với hướng giai điệu. Ưu tiên phát âm rõ nếu câu bị đổi nghĩa."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-one-pitch",
+    "url": "https://splice.com/blog/repeated-notes-songwriting-club/",
+    "locator": "emphasizes one repeated note",
+    "title": "Repeated note",
+    "publisher": "Splice",
+    "topics": "hook một nốt giai điệu một nốt lặp một cao độ chỉ dùng một nốt điệp khúc một nốt",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2019-11-01",
+    "retrieved_at": "2026-12-22T10:30:44.545882+00:00",
+    "checksum": "688e3364eb88828a497fdef3afb249e0a832487c2e9891ef5d251d8f72dbf521",
+    "section": "Repeated note · Hook",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Piano roll của FL Studio, đặt bốn nốt Sol cùng cao độ. Thử hai tiếng ngắn, một khoảng nghỉ rồi hai tiếng đáp.",
+    "revision": "f6350f3e8a22f72bfb0ae79088975f209d5dc16fed99f3bfb3efca8184f4b4f2",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/repeated-notes-songwriting-club/",
+    "concepts": [
+      "hook một nốt",
+      "giai điệu một nốt",
+      "lặp một cao độ",
+      "chỉ dùng một nốt",
+      "điệp khúc một nốt"
+    ],
+    "prerequisites": [
+      "Nhịp cơ bản"
+    ],
+    "related_skills": [
+      "Móc giai điệu"
+    ],
+    "objective": "Viết câu móc dựa vào nhịp trên một nốt",
+    "beginner": "Khi không đổi độ cao, chỗ ngắt và cách nhấn sẽ giúp phân biệt các tiếng.",
+    "technical": "Cao độ cố định cô lập vai trò của tiết tấu trong đường hát. Một nốt vẫn có thể mang chức năng khác khi hòa âm bên dưới đổi.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chỉ dùng một cao độ có viết được câu hook dễ nhớ không?",
+      "condition": "Tạo A có bốn tiếng cách đều và B có cùng bốn tiếng nhưng theo nhóm. Giữ cùng hợp âm Đô trưởng và âm lượng nốt.",
+      "check": "Sau hai vòng hãy gõ lại tiết tấu, rồi bỏ nhạc đệm và thử xem bạn còn nhận ra câu nào.",
+      "pitfall": "Thêm nhiều hiệu ứng hoặc nốt lướt khiến khó nhận ra vai trò của nhịp.",
+      "exception": "Câu một nốt dài có thể mệt tai. Thử đặt nó sau một câu có cao độ chuyển động."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-hook-line",
+    "url": "https://splice.com/blog/what-is-a-chorus-in-a-song/",
+    "locator": "How to write a memorable chorus",
+    "title": "Chorus recall",
+    "publisher": "Splice",
+    "topics": "điệp khúc dễ nhớ viết chorus câu chốt điệp khúc hook khó nhớ câu móc điệp khúc",
+    "author": "Matt Brooks",
+    "version": null,
+    "published": "2025-12-04",
+    "retrieved_at": "2026-12-22T10:30:46.807075+00:00",
+    "checksum": "76d425362a6464783d7804d722d3868004718277dd46a14f8dacba114ab4eb29",
+    "section": "Chorus recall · Hook line",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Playlist, làm hai bản điệp khúc bốn ô. Ở bản thử, đặt cùng cụm tự viết vào đầu ô 1 và 3, giữ nguyên phần đáp.",
+    "revision": "7c9f136eaa727d0938fbf30952e5bfec8998e73ce8a8b5917be1de1818fcdbe8",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/what-is-a-chorus-in-a-song/",
+    "concepts": [
+      "điệp khúc dễ nhớ",
+      "viết chorus",
+      "câu chốt điệp khúc",
+      "hook khó nhớ",
+      "câu móc điệp khúc"
+    ],
+    "prerequisites": [
+      "Cấu trúc bài hát"
+    ],
+    "related_skills": [
+      "Ghi nhớ ca từ"
+    ],
+    "objective": "Đặt lại một cụm lời ngắn ở cùng điểm nhấn trong điệp khúc",
+    "beginner": "Chọn một câu ngắn gói được điều bạn muốn người nghe nhớ. Cho họ thêm một lần gặp lại câu đó.",
+    "technical": "Lặp cùng lời và cùng đường cao độ ở vị trí tương ứng có thể tạo mốc nhận diện. Hiệu quả cần được nghe lại trong cả đoạn.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm sao thử xem câu chốt điệp khúc có dễ nhớ?",
+      "condition": "So bản có hai câu mở khác nhau với bản lặp câu chốt. Dùng cùng chất giọng, nhịp và độ lớn.",
+      "check": "Nghe một lượt rồi chuyển sang việc khác một phút. Thử viết lại câu bạn còn nhớ và ngân đúng nhịp mở đầu.",
+      "pitfall": "Cho bản có câu lặp lớn hơn rồi nhầm độ nổi với mức dễ nhớ.",
+      "exception": "Có người nhớ nét nhạc hơn lời. Một lần tự thử không đại diện cho người nghe khác."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-note-span",
+    "url": "https://splice.com/blog/improve-melodies-rhythmic-variations/",
+    "locator": "variations to note length",
+    "title": "Melodic duration",
+    "publisher": "Splice",
+    "topics": "ngắt dài ngắn giai điệu đều đều đổi trường độ giai điệu độ dài câu melody nốt dài ngắn xen kẽ",
+    "author": "Julie Schatz",
+    "version": null,
+    "published": "2020-10-03",
+    "retrieved_at": "2026-12-22T10:30:49.442413+00:00",
+    "checksum": "d390ca0dceb09102edc1b1263634facb070a9cc614f58d9d39f45634a984c3b8",
+    "section": "Melodic duration · Length",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Viết bốn nốt cách đều trong Piano roll. Giữ các cạnh trái, rút ngắn cạnh phải của nốt hai và bốn.",
+    "revision": "cc44ffac856ef4bd3285e7202e5bbcdbf0d3bd1dc9044f892c00e43346cafb80",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/improve-melodies-rhythmic-variations/",
+    "concepts": [
+      "ngắt dài ngắn",
+      "giai điệu đều đều",
+      "đổi trường độ giai điệu",
+      "độ dài câu melody",
+      "nốt dài ngắn xen kẽ"
+    ],
+    "prerequisites": [
+      "Trường độ"
+    ],
+    "related_skills": [
+      "Phân câu"
+    ],
+    "objective": "Tạo khoảng thở trong giai điệu bằng cách rút đuôi nốt",
+    "beginner": "Giữ lúc bắt đầu mỗi tiếng và thử nhả phím sớm hơn ở vài chỗ. Khoảng im mới có thể làm nốt sau nổi lên.",
+    "technical": "Trường độ thay đổi phần thời gian có âm giữa hai lần vào nốt. Giữ nguyên đầu nốt giúp tách hiệu quả này khỏi việc đổi nhịp vào.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Làm giai điệu bớt đều bằng độ dài nốt thế nào?",
+      "condition": "Dùng âm phím có đuôi ngắn ở 80 BPM. So bản gần liền tiếng với bản nhả sớm rồi thử ngân theo.",
+      "check": "Vỗ tay lúc mỗi nốt bắt đầu. Kiểm tra tay vẫn gõ như cũ dù số khoảng nghỉ nghe được đã thay đổi.",
+      "pitfall": "Đổi luôn thời điểm vào nốt khiến khó biết phần nào tạo ra độ nảy.",
+      "exception": "Nếu nhạc cụ phát trọn mẫu bất kể độ dài nốt, hãy chọn một âm ngân có phản hồi khi buông phím."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-bridge-view",
+    "url": "https://splice.com/blog/what-is-a-bridge-song/",
+    "locator": "Write new lyrics",
+    "title": "Bridge lyric",
+    "publisher": "Splice",
+    "topics": "viết lời bridge lời đoạn cầu bridge kể gì đổi góc kể ca từ bridge",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2026-04-14",
+    "retrieved_at": "2026-12-22T10:30:52.072309+00:00",
+    "checksum": "ad6be06dfae7a3a04f95e436692fbc80a39726767c0602c103ab471041b5605f",
+    "section": "Bridge lyric · Perspective",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Playlist, chừa hai ô trước điệp khúc cuối. Hát thử một bản nhắc lại chuyện cũ và một bản kể từ thời điểm hiện tại.",
+    "revision": "7375b1491e5efa8ca6426471e5277696d3afeeabdaf37db6b045b3566ceeb1eb",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/what-is-a-bridge-song/",
+    "concepts": [
+      "viết lời bridge",
+      "lời đoạn cầu",
+      "bridge kể gì",
+      "đổi góc kể",
+      "ca từ bridge"
+    ],
+    "prerequisites": [
+      "Verse và điệp khúc"
+    ],
+    "related_skills": [
+      "Kể chuyện"
+    ],
+    "objective": "Đổi góc nhìn ở đoạn cầu trước điệp khúc cuối",
+    "beginner": "Thử để nhân vật trả lời điều đã hỏi ở verse hoặc nhìn lại chuyện đó sau một thời gian.",
+    "technical": "Đoạn cầu có thể bổ sung thông tin làm người nghe hiểu khác đi khi cùng điệp khúc trở lại. Không cần thay cả nhạc và lời cùng lúc.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Đến bridge nên viết gì khi câu chuyện đã kể hết?",
+      "condition": "Dùng hai câu tự viết với số âm tiết gần nhau. Giữ nguyên bản điệp khúc sau mỗi đoạn cầu.",
+      "check": "Nghe liền bridge và điệp khúc rồi nói lại một điều bạn biết thêm về nhân vật. So ý nghĩa câu chốt ở hai bản.",
+      "pitfall": "Đưa quá nhiều nhân vật mới vào mấy phách ngắn.",
+      "exception": "Nếu không có góc nhìn mới, một đoạn nhạc không lời hoặc trở thẳng về điệp khúc cũng có thể hợp."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-answer-voice",
+    "url": "https://splice.com/blog/how-to-create-vocal-harmonies/",
+    "locator": "Finding anchor notes and outlining filler notes",
+    "title": "Vocal harmony",
+    "publisher": "Splice",
+    "topics": "viết bè theo hợp âm nốt trụ bè hát bè phụ sai hợp âm nốt neo của bè viết bè cho giai điệu",
+    "author": "SAYANA",
+    "version": null,
+    "published": "2026-04-07",
+    "retrieved_at": "2026-12-22T10:30:54.095581+00:00",
+    "checksum": "dd976411f8cccfa224e63ba8012b9980166c84656e6a48544efb4817eb504995",
+    "section": "Vocal harmony · Anchor notes",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Tạo hai kênh phím trong FL Studio. Đặt giọng chính Mi rồi Fa trên nền Đô trưởng sang Fa trưởng. Cho bè dưới thử Đô giữ qua cả hai hợp âm.",
+    "revision": "bf2d5419a877787e682dd5fc4cb44ebb74d2e42bc3535386b86e5e24b91fe688",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/how-to-create-vocal-harmonies/",
+    "concepts": [
+      "viết bè theo hợp âm",
+      "nốt trụ bè hát",
+      "bè phụ sai hợp âm",
+      "nốt neo của bè",
+      "viết bè cho giai điệu"
+    ],
+    "prerequisites": [
+      "Nốt hợp âm"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "objective": "Chọn nốt trụ cho bè phụ ở chỗ đổi hòa âm",
+    "beginner": "Bắt đầu bằng các nốt dài trên mỗi hợp âm. Khi hai giọng đứng vững ở đó, hãy thêm các tiếng nối.",
+    "technical": "Một cách dựng bè là chọn thành viên của hợp âm tại mốc mạnh và nối các mốc với chuyển động dễ hát. Bè có thể đổi quãng so với giọng chính.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Viết bè cho câu hát thế nào để lúc đổi hợp âm không bị chỏi?",
+      "condition": "So bè Đô giữ nguyên với bè Đô đi lên La gần nhất ở phía dưới. Thêm một nốt nối ngắn sau khi chọn được mốc.",
+      "check": "Nghe từng giọng riêng rồi nghe cùng đệm. Dừng đúng lúc đổi hợp âm và kiểm tra cả hai nốt đang ngân.",
+      "pitfall": "Sao chép một khoảng cách cố định cho mọi nốt mà không đối chiếu hợp âm.",
+      "exception": "Nốt ngoài hợp âm có thể tạo căng thẳng có chủ ý. Thử nghe cả cách nó đi tiếp."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-five-tones",
+    "url": "https://splice.com/blog/pentatonic-scale-music-theory/",
+    "locator": "What is the pentatonic scale",
+    "title": "Major pentatonic",
+    "publisher": "Splice",
+    "topics": "viết giai điệu ngũ cung ngũ cung trưởng thang năm âm pentatonic major major pentatonic",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2023-04-13",
+    "retrieved_at": "2026-12-22T10:32:25.528997+00:00",
+    "checksum": "2239a42e5986a5b3ee05bcb3df0312c48b431ef88441c9967d74348c5b83b52b",
+    "section": "Major pentatonic · Five tones",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong Piano roll, ghi năm cao độ làm mốc ở một kênh tắt tiếng. Trên kênh khác, viết sáu tiếng chỉ từ năm bậc đó.",
+    "revision": "72bd8061578f8dfcc9932914d70bf20934bc856b703359d2a30889e68d114265",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/pentatonic-scale-music-theory/",
+    "concepts": [
+      "viết giai điệu ngũ cung",
+      "ngũ cung trưởng",
+      "thang năm âm",
+      "pentatonic major",
+      "major pentatonic"
+    ],
+    "prerequisites": [
+      "Gam trưởng"
+    ],
+    "related_skills": [
+      "Chọn vật liệu nốt"
+    ],
+    "objective": "Dùng ngũ cung trưởng để giới hạn lựa chọn khi phác giai điệu",
+    "beginner": "Trong Đô trưởng, thử Đô, Rê, Mi, Sol, La. Có thể lặp một nốt nhiều lần thay vì đi lần lượt cả năm.",
+    "technical": "Ngũ cung trưởng thông dụng dùng các bậc 1, 2, 3, 5, 6. Trong cùng quãng tám, giữa các bậc liên tiếp của tập này không có nửa cung.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Muốn viết giai điệu chỉ bằng năm nốt thì chọn nốt nào?",
+      "condition": "Giữ nền Đô trưởng. So một câu đi lần lượt với một câu có nốt lặp và bước nhảy, cùng tiết tấu.",
+      "check": "Ngân lại mỗi câu và đối chiếu từng nốt với năm mốc. Thử thêm Fa trước Mi một lần để nghe nửa cung mới.",
+      "pitfall": "Đánh đủ năm nốt theo thứ tự rồi xem đó là điều kiện bắt buộc của giai điệu.",
+      "exception": "Đây chỉ là một dạng ngũ cung. Hòa âm và cách nhấn vẫn quyết định cảm giác của câu."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-one-loop",
+    "url": "https://splice.com/blog/songwriting-club-one-loop/",
+    "locator": "Write a song using a single loop",
+    "title": "Single loop",
+    "publisher": "Splice",
+    "topics": "viết bài từ một loop chỉ một vòng lặp sáng tác trên một loop loop làm nền bài hát",
+    "author": "Katie Smith",
+    "version": null,
+    "published": "2019-05-10",
+    "retrieved_at": "2026-12-22T10:30:58.771289+00:00",
+    "checksum": "349d2e8da63b6c64b9baab9261be8f32fdf2142e5b12d264c3b264ddfe643b3c",
+    "section": "Single loop · Contrast",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Lặp cùng một đoạn đệm tự tạo trong Playlist. Trên kênh lead, viết câu thấp ngắt ngắn cho phần đầu và câu cao hơn có nốt ngân cho phần sau.",
+    "revision": "47aaf468204eb88e4b44f6d841c76e69204ea7bab9a9e842b53a0fd2e8d713b0",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/songwriting-club-one-loop/",
+    "concepts": [
+      "viết bài từ một loop",
+      "chỉ một vòng lặp",
+      "sáng tác trên một loop",
+      "loop làm nền bài hát"
+    ],
+    "prerequisites": [
+      "Loop cơ bản"
+    ],
+    "related_skills": [
+      "Tương phản giai điệu"
+    ],
+    "objective": "Tạo hai nét hát khác nhau trên một vòng đệm không đổi",
+    "beginner": "Hãy coi vòng đệm như nền cố định. Một câu có thể kể bằng nhiều tiếng ngắn, câu sau trả lời bằng vài tiếng ngân.",
+    "technical": "Khi hòa âm và kết cấu nền không đổi, mật độ âm tiết và âm vực của giọng có thể tạo tương phản giữa các phần.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Chỉ có một loop đệm thì viết hai đoạn khác nhau bằng cách nào?",
+      "condition": "Dùng tám ô nhịp chia đôi, giữ cùng một âm lead và không thêm trống báo chuyển đoạn.",
+      "check": "Nghe không nhìn màn hình và gõ lúc cảm thấy phần mới bắt đầu. Thử tắt lead để xem dấu hiệu còn hay mất.",
+      "pitfall": "Đổi loop nền cùng lúc nên không kiểm tra được đóng góp của nét hát.",
+      "exception": "Nếu câu hát cần đổi hợp âm để rõ nghĩa, đừng coi giới hạn một loop là quy tắc bắt buộc."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-hum-first",
+    "url": "https://splice.com/blog/creative-songwriting-techniques/",
+    "locator": "Start with a hummable melody",
+    "title": "Melody first",
+    "publisher": "Splice",
+    "topics": "ngân trước khi viết ngân giai điệu bắt đầu bằng giai điệu nghĩ melody không cần đàn ngân trước hợp âm",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2023-06-30",
+    "retrieved_at": "2026-12-22T10:31:00.933524+00:00",
+    "checksum": "1cab6f95c35d090a10a511a9d5162cd93b8ec393c2c36624080c3287ed307610",
+    "section": "Melody first · Humming",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong FL Studio, chỉ bật tiếng đếm. Ngân hai lượt rồi dùng một tiếng phím đơn trong Piano roll dò lại từng nốt theo tai.",
+    "revision": "9caffd689f1dbe3bee0d63490c7cecc3b1f0d7693f830f3f7544679f41cd5a09",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/creative-songwriting-techniques/",
+    "concepts": [
+      "ngân trước khi viết",
+      "ngân giai điệu",
+      "bắt đầu bằng giai điệu",
+      "nghĩ melody không cần đàn",
+      "ngân trước hợp âm"
+    ],
+    "prerequisites": [
+      "Hát theo nhịp"
+    ],
+    "related_skills": [
+      "Ghi nhớ mô típ"
+    ],
+    "objective": "Phác câu nhạc bằng giọng trước khi chọn hợp âm",
+    "beginner": "Tắt phần đệm và ngân một câu dễ lặp bằng âm đơn giản. Hãy giữ cả nhịp lấy hơi của lần ngân đầu.",
+    "technical": "Giới hạn trong tầm giọng thoải mái có thể giúp nhận ra chỗ nhảy xa hoặc dồn nhiều âm tiết trước khi lập trình nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Không cầm đàn thì tìm giai điệu đầu tiên bằng cách nào?",
+      "condition": "Hát một câu ngắn bằng âm “la”. Chép thành Pattern đầu, rồi tạo bản hai thay một bước nhảy lớn bằng hai bước nhỏ.",
+      "check": "Nghe rồi tắt đàn và hát lại từ trí nhớ. Ghi vị trí phải đổi hơi ở mỗi bản.",
+      "pitfall": "Căn hết nốt vào lưới ngay từ đầu và quên mất nhịp nói tự nhiên.",
+      "exception": "Đây là cách tìm ý. Người không thoải mái với giọng có thể thử huýt sáo hoặc gõ nhịp trước."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-tone-first",
+    "url": "https://splice.com/blog/creative-songwriting-techniques/",
+    "locator": "Start with a one-shot or timbre",
+    "title": "Timbre first",
+    "publisher": "Splice",
+    "topics": "sáng tác từ âm sắc viết từ one shot bắt đầu bằng âm thanh lấy tiếng gõ làm ý nhạc",
+    "author": "Harrison Shimazu",
+    "version": null,
+    "published": "2023-06-30",
+    "retrieved_at": "2026-12-22T10:31:00.933524+00:00",
+    "checksum": "1cab6f95c35d090a10a511a9d5162cd93b8ec393c2c36624080c3287ed307610",
+    "section": "Timbre first · One shot",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Nạp tiếng tự thu vào Sampler của FL Studio. Viết hai cụm ba cú gõ, một cụm cách thưa và một cụm dồn gần nhau.",
+    "revision": "24652240c3490db1afe2b45d15fa0cfb2a213e79fd05c0367dcb58ac5a418a4e",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/creative-songwriting-techniques/",
+    "concepts": [
+      "sáng tác từ âm sắc",
+      "viết từ one shot",
+      "bắt đầu bằng âm thanh",
+      "lấy tiếng gõ làm ý nhạc"
+    ],
+    "prerequisites": [
+      "Âm sắc cơ bản"
+    ],
+    "related_skills": [
+      "Nhịp và đuôi tiếng"
+    ],
+    "objective": "Viết tiết tấu dựa trên thời gian tắt dần của một tiếng",
+    "beginner": "Để âm đầu ngân hết rồi gõ đáp. Sau đó thử chen một tiếng khi đuôi âm đầu vẫn còn.",
+    "technical": "Đường bao của âm ảnh hưởng cách người nghe phân tách các lần gõ. Một nhịp hợp tiếng ngắn có thể bị che khi đổi sang tiếng dài.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Có một tiếng gõ hay thì phát triển thành ý nhạc thế nào?",
+      "condition": "Giữ cao độ và lực gõ. Thử cùng hai cụm với một phiên bản có đuôi ngắn hơn.",
+      "check": "Đếm số đầu tiếng khi nghe nhỏ. Kiểm tra xem vị trí đuôi che cú sau có đổi khi rút ngắn âm không.",
+      "pitfall": "Để chế độ cắt tiếng trước tự động làm mất phần đuôi đang cần so.",
+      "exception": "Âm không có cao độ rõ vẫn dùng được để tạo nhịp. Không cần ép nó thành giai điệu có nốt."
+    },
+    "evidence": "creative-option"
+  },
+  {
+    "id": "fl-write-time-box",
+    "url": "https://splice.com/blog/time-constraint-songwriting-club/",
+    "locator": "write a song under a time constraint",
+    "title": "Timed writing",
+    "publisher": "Splice",
+    "topics": "sáng tác có giới hạn thời gian viết nhạc trong mười phút phác bài nhanh ngồi sửa mãi hay bỏ dở bài",
+    "author": "Nick Chen",
+    "version": null,
+    "published": "2020-09-18",
+    "retrieved_at": "2026-12-22T10:31:03.539768+00:00",
+    "checksum": "c597b46ece4b8022ded3f1084033aad18086eadfce8d2c776d70204d685bc96f",
+    "section": "Timed writing · Sketch",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "Melody",
+    "genres": [],
+    "note": "Trong FL Studio, chọn sẵn một tiếng phím. Đặt hẹn giờ mười phút, dùng nửa đầu viết hai ô và nửa sau hoàn tất hai ô đáp.",
+    "revision": "1a7e373e75a742cb3bcd8427fd3303a9f2c045e4e30c9b10cdd26f3d263130eb",
+    "review": "Codex · đối chiếu bài công khai Splice, bài tập FL Studio tự biên soạn, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "level": "beginner",
+    "rights_reference": "https://splice.com/blog/time-constraint-songwriting-club/",
+    "concepts": [
+      "sáng tác có giới hạn thời gian",
+      "viết nhạc trong mười phút",
+      "phác bài nhanh",
+      "ngồi sửa mãi",
+      "hay bỏ dở bài"
+    ],
+    "prerequisites": [
+      "Bản nháp"
+    ],
+    "related_skills": [
+      "Ra quyết định"
+    ],
+    "objective": "Giới hạn thời gian để thử hoàn thành một câu có mở và kết",
+    "beginner": "Dành một lượt chỉ để viết tiếp. Để các quyết định về âm thanh cho lượt sau.",
+    "technical": "Giới hạn thời gian là một cách tổ chức quy trình thử ý. Đánh giá sau khi nghe hết câu thay vì dừng ở từng nốt.",
+    "require_concept": true,
+    "exercise": {
+      "question": "Cứ sửa một ô nhịp mãi thì làm sao viết xong bản nháp?",
+      "condition": "Lưu bản đầu rồi làm thêm một lượt cùng thời gian. Giữ tempo và số ô, không thay tiếng trong lúc viết.",
+      "check": "Nghe cả hai bản không dừng. Đánh dấu nơi câu khép lại và một chi tiết duy nhất muốn giữ khi sửa tiếp.",
+      "pitfall": "Dùng hết thời gian chọn preset nên chưa có câu nào để nghe.",
+      "exception": "Mười phút chỉ là mốc thử. Nếu thấy vội, tăng thời gian nhưng vẫn tách viết khỏi sửa."
+    },
+    "evidence": "creative-option"
   }
 ]
