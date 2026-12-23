@@ -471,7 +471,7 @@ export function StudioReview({
               <small>Kết quả đo · {kinds[kind]}</small>
               <h3>{result.evidence}</h3>
               <p>{result.limitation}</p>
-              <p>{result.action}</p>
+              <ReviewDecision kind={kind} result={result}/>
               {recording &&
                 !!result.sections?.length &&
                 !!result.curve?.length && (
@@ -519,9 +519,9 @@ export function StudioReview({
               {!!result.findings?.length && (
                 <details className="readingSet">
                   <summary>Đọc số đo · {result.findings.length}</summary>
-                  {result.findings.map((f) => (
+                  {result.findings.map((f,index) => (
                     <section className="reviewPath" key={f.title}>
-                      <strong>{f.title}</strong>
+                      <strong>{kind.toUpperCase()}-{index+1} · {f.title}</strong>
                       <span>{f.evidence}</span>
                       <small>{f.limit}</small>
                       <span>Nghe thử · {f.check}</span>
@@ -653,4 +653,27 @@ function TimingRoll({
       </div>
     </div>
   );
+}
+
+function ReviewDecision({kind,result}:{kind:Kind;result:ReviewResult}){
+  const m=result.metric;
+  const complete=m && m.total>0 && m.used===m.total && !m.extra;
+  const [first,last]=result.window??[];
+  const region=last>first && kind!=="arrangement" ? first.toFixed(2)+"–"+last.toFixed(2)+" s" : "";
+  const method={
+    groove:"Trung vị độ lệch tuyệt đối theo lưới MIDI",
+    reference:"Ghép từng nốt cùng lane trong ±120 ms",
+    voicing:"Trung vị khoảng cách bè ngoài ở mốc nhiều nốt",
+    melody:"Trung vị sai lệch tuyệt đối của nốt đủ ổn định",
+    arrangement:result.sections?.length?"RMS từng nửa giây":"Hiệu mức RMS hook và verse",
+    vocal:"So tỷ lệ năng lượng theo dải trong cửa sổ 250 ms",
+    lowend:"So phần năng lượng dải trầm đến 250 Hz trong cửa sổ 250 ms",
+  }[kind];
+  return <div className="labTry">
+    <small>{kind.toUpperCase()} · studio-1 · {m||result.sections?.length?"Đo được":"Thiếu dữ liệu cho chỉ số tổng hợp"} · {method} {region}</small>
+    {complete && kind==="reference" && <p>Đã ghép đủ {m.total} nốt đích, không dư nốt trong lane. Kiểm lại sắc thái khi nghe.</p>}
+    {complete && kind==="groove" && m.value===0 && <p>Trung vị khớp lưới đã chọn. Vẫn cần nghe những nốt riêng lẻ.</p>}
+    <p><b>Thử ngay · </b>{result.action}</p>
+    <small>Cần nghe kiểm chứng · Giữ bản đầu, thử trên bản sao trong FL Studio rồi chuyển lại cùng mốc để quyết định.</small>
+  </div>;
 }

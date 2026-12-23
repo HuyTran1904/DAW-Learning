@@ -420,3 +420,6 @@ labs37 13 qua. inventory37 kiểm 508/508 thẻ nền, 220 FL, 440 đổi chủ 
 
 ## 3.8 · 2026-12-23
 save38 22/22, web38 qua. songs38 timeout tìm nhãn Trạng thái. retry38 3/3 và final38 qua web + 8/8 Edge sau dùng combobox và thêm aria-label. live38 mở ứng dụng. Ảnh idea.png và measure.png. Tệp MIDI tổng hợp dịch 24 xuống 12 tick tại 480 PPQ, 120 BPM, đo 25 → 12,5 ms. Không chấm năng lực. Kiểm đồng thời hai tab, phản hồi lưu bị mất, khôi phục, mở lại ở 2/6/9. Ghi chú thử nghiệm không phải người học.
+
+## 3.9 · 2026-12-23
+oracle39 155 qua, pilot39 66 qua (có ca trùng). decide39 qua web và 11/11 Edge, ảnh feedback.png. live39 đã dừng sau kiểm. teacher39 50/50 hội thoại hợp đồng, 79 kế hoạch và 9 câu hỏi thực qua Qwen, 2 lượt offline, 10 hỏi lại. p95 của 88 lượt xác minh là 2,423 s. Phiếu .local-grading/road40/3.9/20261223-103926-a2b491-teacher39/review.html. Chưa có người chấm.

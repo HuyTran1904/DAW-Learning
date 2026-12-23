@@ -1,5 +1,8 @@
 # Tiếp tục Coach PC
 
+## Sau 3.9 · feature/daw-learning-4-coach-pc
+Tiếp tục 4.0 đo A/B/C, chỉ có Qwen và MiniLM. Xem tiêu chí đã chọn ở EVALUATION. Chưa có người duyệt hoặc bài thật đồng ý. Preview đã dừng. Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Log tại .local-grading/road40/3.9/ theo nhãn, xem steps.jsonl và head.txt. Dùng .venv/Scripts/python -m tools.road40 3.9 repeat web,edge,diff để kiểm PC. Chưa đẩy mã. Giữ nguyên cổng khóa và dữ liệu cá nhân.
+
 ## Sau 3.8 · feature/daw-learning-4-coach-pc
 Kiểm 3.9 tests/test_review39.py, gói thẩm định và giao diện. Không còn phiên live38. Để nguyên tiến trình trước khi nâng cấp. Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Log tại .local-grading/road40/3.8/ theo nhãn, xem steps.jsonl và head.txt. Dùng .venv/Scripts/python -m tools.road40 3.8 repeat web,edge,diff để kiểm PC. Chưa đẩy mã. Giữ nguyên cổng khóa và dữ liệu cá nhân.
 

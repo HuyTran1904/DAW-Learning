@@ -155,6 +155,12 @@ export function FirstSong(){
           }}/>
         {i===8&&<Link to="/studio/analyze">Mở đo WAV sau khi lưu bài →</Link>}
         {step.stale&&<p role="alert">Mục tiêu đã đổi. Kiểm lại trước khi đánh dấu.</p>}
+        {history.length>=2&&<div className="tools">
+          <span>So hai lần gần nhất · A trước, B sau</span>
+          {["Giữ A","Giữ B","Chưa rõ"].map(choice=><button key={choice} onClick={()=>mark({
+            note:choice+" · "+step.note.replace(/^(Giữ A|Giữ B|Chưa rõ) · /,"").slice(0,300)
+          })}>{choice}</button>)}
+        </div>}
         <label>Quyết định nghe hoặc lý do bỏ qua
           <input maxLength={320} value={step.note} onChange={e=>mark({note:e.target.value})}/></label>
         <div className="tools">

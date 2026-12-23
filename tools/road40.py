@@ -24,6 +24,8 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
     py = [sys.executable,"-m"]
     npm = ["npm.cmd" if os.name=="nt" else "npm","--prefix","frontend","run"]
     steps = {
+        "teacher":[("dialogue50",py+["tools.teacher_dialogues35","--output",str(run/"turns")]),
+                   ("packet",py+["tools.review_dialogues35",str(run/"turns"),str(run/"review.html")])],
         "catalog":[("buildKB",py+["tools.coach_kb","build"])],
         "dialogues":[(m,py+["tools."+m,"--output",str(run/(m+".json"))]) for m in ("conversations35","eval_scope35")],
         "inventory":[(m,py+["tools."+m]) for m in ("coverage35","study_navigation35")],

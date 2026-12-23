@@ -1,1 +1,1 @@
-export const STUDIO_VERSION = "3.8 beta";
+export const STUDIO_VERSION = "3.9 beta";
