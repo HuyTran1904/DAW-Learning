@@ -106,3 +106,6 @@ coach/music_terms.py và coach/task_concepts.py bổ sung các thao tác cắt l
 
 ## Khớp lời giảng · fa1f0eb
 Dữ liệu vẫn ở ee04976bcf94. Dùng chữ trong mục tiêu và giải thích nhập môn tự biên soạn làm chỉ mục phụ trong bộ nhớ. Kết quả vẫn phải được xác nhận theo chương có quyền sử dụng trong chỉ mục đang hoạt động. Không sao chép thêm trang nguồn, thay đổi giấy phép hay thêm nguồn được nhúng. Xem ARCHITECTURE.md và EVALUATION.md.
+
+## 2026-12-23 · Chuyển giọng theo yêu cầu
+4cfef5c giữ chỉ mục ee04976bcf94. Với chương Diatonic Chords in Minor của Robert Hutchinson, nội dung nguồn và phép tính chuyển giọng được phân biệt trên màn hình. Nếu quyền chương bị thu hồi thì hỏi tiếp không phát lại minh họa. Kiểm tra bằng tests/test_minor_dominant35.py. Xem TEACHER.md để nghe lại trong FL Studio.

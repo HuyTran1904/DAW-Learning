@@ -1,5 +1,26 @@
 # QA PC · 3.3.1 – 3.5
 
+<a id="kiem-tra-pc-4cfef5c"></a>
+## Kiểm tra PC trên 4cfef5c · 2026-12-23
+
+**Chưa đạt điều kiện phát hành.** FL Studio là lựa chọn mặc định. Bản chạy 127.0.0.1:8835 dùng thư viện riêng cleanPreview23. Tất cả tên thư mục bên dưới thuộc .local-grading/road35.
+
+| Phạm vi | Kết quả | Bằng chứng |
+|---|---|---|
+| Python | Qua 585 + 474 + 768 + 589 = 2.416. Kiểm danh sách đủ 168 tệp, mỗi tệp đúng một nhóm. Cảnh báo Altair và Starlette/AnyIO | cleanFull230–3 |
+| Frontend | ESLint, TypeScript, Vite và 39 unit qua | minorBuild23 |
+| Edge PC | 115/115, ba worker, 4,9 phút. Kiểm cả zoom 125% và 150%, đổi hồ sơ, tắt Loop, nghe mù, tự đánh giá và luyện tập. Có cảnh báo biến môi trường màu của Node | cleanEdge23 |
+| Coach trên trình duyệt | 28 lượt không dùng model ở 1366, 1440, 1536 và 1920 px. 14 lượt bật Ollama ở 1366 và 1440 px gồm 12 lượt Qwen và hai bài nghe tính tại chỗ. Không thấy lỗi trang, console hay yêu cầu ra ngoài từ trình duyệt | cleanOffline23, cleanModel23 |
+| Chuyển giọng | 15/15 giọng thứ với lời dẫn “Em là người mới học” có âm dẫn và hai nhãn hợp âm đúng. Ảnh Rê thứ hiển thị Am → Dm và A → Dm, ghi rõ ví dụ gốc La thứ | allKeysLive23, cleanOffline23/mt-diatonicchordsinminor.png |
+| P3 | Dev 150/150. Held 127/150 đầu, 139/150 trong ba, MRR@5 0,8844. FAIL. Bộ FL riêng 18/20 FTS5 và 19/20 MiniLM. Không trộn hai bộ | cleanGates23, cleanMini23 |
+| Bài học | Mở 508/508 chương, 220/220 câu hỏi và mục tiêu FL Studio, 440/440 lần đổi chủ đề. 50/50 hội thoại, 60/60 kiểm tra phạm vi tự động | cleanGates23 |
+| MiniLM tùy chọn | 6/6 Edge PC với bài ôn và nghe mù | cleanOpt23 |
+| Hội thoại trên CPU | 50/50 qua kiểm tự động, 88 lượt có Qwen, 90 lượt có nguồn đã kiểm mã liên kết. P95 lượt có mô hình 2,562 giây | cleanReview23 |
+| P9 | NOT_RUN. Phiếu mới cho 50 hội thoại. Kiểm chọn đầu, giữa và cuối, hai lượt và mười tiêu chí, lưu và mở lại ở 1366×768 và 1920×1080. Hai phiếu trống đều có 0 mục chấm đủ | cleanReview23/index.html, cleanSheet23 |
+| Sau đổi cấu hình pytest | leanRun230–3 qua 2.416/2.416, đủ 168 tệp không trùng. Vùng tạm của nhóm không còn tệp sau khi kết thúc | leanSample23/disk.log |
+
+Lượt trước gặp lỗi hết dung lượng. cadenceFull230–3 có lỗi SQLite và ghi tệp tạm cùng một lỗi thật ở câu có đại từ “Em”. cadenceEdge23 qua 111, lỗi 4. Đóng tiến trình cũ, dọn riêng ba vùng tạm pytest đã kết thúc và dùng TMP/TEMP riêng cho mỗi nhóm. Sau khi sửa cách hiểu lời dẫn, các ca trên đều qua. Xem BUGS.md. Kết quả không xác nhận khả năng dạy thực tế.
+
 <a id="kiem-tra-pc-f21f53b"></a>
 ## Kiểm tra PC trên f21f53b · 2026-12-22
 

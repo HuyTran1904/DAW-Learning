@@ -141,3 +141,6 @@ ce794eb ưu tiên bằng chứng từ bài nộp. af508bc chọn đúng bước 
 
 ## Mốc thử nghiệm PC · f21f53b
 fc1721b khôi phục tìm cụm dài và từ có dấu câu. b8e5ef5 phân biệt ngữ cảnh tiếng Việt. 6bc6807 cho tự ôn trước khi xem đáp án. fa1f0eb nhận câu nhắc lại nội dung chương. f21f53b phân biệt thử MIDI Out với thu nốt. Cổng 8832 chỉ phục vụ máy cục bộ bằng thư viện riêng. Không thay cơ sở dữ liệu học, mô hình mặc định hay quyền nguồn. Tạm chặn phát hành do Hit@1, MRR và thiếu thẩm định.
+
+## 2026-12-23 · 4cfef5c
+b532c78, 32c436b, 7e6a537 và 4cfef5c sửa cách nhận dạng yêu cầu FL Studio, so sánh tự đánh giá theo ngày và minh họa cặp hợp âm theo giọng người học hỏi. Không đổi mô hình mặc định, thư viện cá nhân hoặc quyền nguồn. Cổng thử 8835 dùng dữ liệu tách biệt. Cấu hình pytest chỉ giữ thư mục tạm ca lỗi theo cơ chế của pytest. Chưa phát hành vì P3 FAIL và chưa đủ thẩm định. Xem QA-REPORT.md.

@@ -306,3 +306,6 @@ Sau khi luyện, chọn Cần tập lại hoặc Đã tự kiểm tra. Lịch ô
 ## Bài thử FL Studio · Hợp âm dẫn về Rê thứ
 Hỏi “Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?”. Thử nghe ẩn tên, hát theo nốt giữa trước khi xem lời giải. Trong Piano roll, đặt A–C–E trong 1,5 giây rồi D–F–A trong 1,5 giây. Sao chép và chỉ nâng C lên C#. Giữ nguyên âm sắc, mức nghe và trường độ. Cách nào khiến bạn chờ nốt D rõ hơn? Ghi lý do hoặc ghi rằng bạn chưa phân biệt được. Cả hai cách kết đều có thể dùng.
 Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được giữ. Bài gốc có thể minh họa bằng La thứ. Lịch mở lại chương, muốn nghe đúng phiên bản Rê thứ thì hỏi lại câu trên. Các âm này là ví dụ tính toán, không phải kết luận về file của bạn. Dùng “So sánh hai ngày” trong lịch để xem lần tự đánh giá cuối mỗi ngày. Nhiều lần nhấn trong một ngày không đại diện cho nhiều ngày học.
+
+## Phiếu đánh giá cho 4cfef5c
+Mở .local-grading/road35/cleanReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/cleanReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.

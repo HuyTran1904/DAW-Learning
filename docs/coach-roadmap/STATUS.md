@@ -8,11 +8,11 @@
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
 | P2 | Đạt số lượng, chờ thẩm định | 510 bản ghi, 508 bài có cấu trúc, 396 URL. Đủ 500/500 theo 11 nhóm và tám bài bổ trợ. Có 220 thẻ FL Studio. 17 nhà xuất bản theo danh mục tên miền. Cần xác nhận độc lập về nguồn, nội dung và quyền sử dụng. |
-| P3 | FAIL | f21f53b, Hit@1 126/150 (84%), Hit@3 138/150 (92%, đạt), MRR@5 0,8778. Thiếu hai câu đúng đầu để đạt 85%, còn phải nâng MRR lên 0,90. MiniLM chỉ dùng khi bật và có quyền, FTS5 mặc định. |
-| P4–P5 | IN_PROGRESS | 50/50 hội thoại hai lượt qua kiểm tra tự động. 88 lượt dùng qwen2.5:0.5b trên CPU, hai lượt hướng dẫn ngoại tuyến và mười lượt hỏi lại. Chưa kiểm chứng toàn bộ diễn giải và chất lượng dạy. |
-| P6–P8 | IN_PROGRESS | Tự đánh giá và mở lại đúng chương theo lịch, 151 cặp nghe tại chỗ gồm 94 cặp FL Studio, đo WAV, stem và MIDI, 21 tiêu chí nghe cho bảy loại bài và ba nhóm thể loại. Chưa nghiệm thu qua nhiều buổi học thực tế. |
+| P3 | FAIL | 4cfef5c, Hit@1 127/150 (84,67%), Hit@3 139/150 (92,67%, đạt), MRR@5 0,8844. Cần thêm ít nhất một câu đúng đầu và nâng MRR lên 0,90. MiniLM chỉ dùng khi bật và có quyền, FTS5 mặc định. |
+| P4–P5 | IN_PROGRESS | 50/50 hội thoại hai lượt qua kiểm tra tự động. Trên 4cfef5c có 88/100 lượt dùng qwen2.5:0.5b trên CPU, hai lượt hướng dẫn ngoại tuyến và mười lượt hỏi lại. Qua Edge có 12/14 lượt dùng Qwen khi bật Ollama. Chưa kiểm chứng toàn bộ diễn giải và chất lượng dạy. |
+| P6–P8 | IN_PROGRESS | So sánh tự đánh giá hai ngày, ôn đúng chương, chuyển giọng ví dụ v/V theo yêu cầu, 151 cặp nghe tại chỗ gồm 94 cặp FL Studio, đo WAV, stem và MIDI, 21 tiêu chí nghe cho bảy loại bài và ba nhóm thể loại. Chưa nghiệm thu qua nhiều buổi học thực tế. |
 | P9 | NOT_RUN cho phần thẩm định độc lập | Đã tạo phiếu cho 50 hội thoại, không có điểm của người học hoặc giáo viên. Kiểm mã trích dẫn chưa đủ để xác minh nội dung. |
-| P10 | BLOCKED | Còn thiếu ngưỡng P3 và nghiệm thu thực tế. Chưa phát hành. Xem [kết quả gần nhất](QA-REPORT.md#kiem-tra-pc-f21f53b). |
+| P10 | BLOCKED | Còn thiếu ngưỡng P3 và nghiệm thu thực tế. Chưa phát hành. Xem [kết quả gần nhất](QA-REPORT.md#kiem-tra-pc-4cfef5c). |
 
 ## Bảng lịch sử ở 7cc0d64
 
@@ -297,3 +297,6 @@ b8e5ef5 sửa nhầm từ tiếng Việt. API có review_topic cho bài một ng
 
 ## 2026-12-22 · f21f53b
 6bc6807 lưu cơ chế tự ôn. fa1f0eb nhận trích đoạn đã học. f21f53b sửa nhận dạng thử/thứ/thu và bổ sung ca kiểm trình duyệt. P3 tăng một câu ở Hit@1 và Hit@3 so với fa1f0eb. Còn thiếu Hit@1 và MRR@5. Xem EVALUATION.md và NEXT.md. Bản thử 8832 tách khỏi thư viện cá nhân.
+
+## 2026-12-23 · 4cfef5c
+b532c78 sửa nhắc lời giảng, 32c436b phân biệt thao tác FL Studio, 7e6a537 so sánh tự đánh giá theo ngày và 4cfef5c thêm bài nghe chuyển giọng. P3 tăng một câu ở cả hai chỉ số Hit so với f21f53b. Thiếu Hit@1, MRR và đánh giá dạy độc lập. Xem QA-REPORT.md và NEXT.md. Không thay thư viện người dùng.

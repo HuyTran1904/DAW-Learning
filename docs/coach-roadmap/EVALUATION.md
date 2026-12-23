@@ -296,3 +296,8 @@ midiFinalMini qua tools.serving_probe35 đo 126 đúng đầu, 12 hạng sau tro
 50/50 hội thoại và 60/60 phạm vi qua kiểm tự động. Điều hướng 508/508 bài, 220/220 câu và mục tiêu FL, 440/440 đổi chủ đề. Chưa thẩm định độc lập.
 
 midiLessonFinal kiểm lại 406 thẻ sau f21f53b. Có 405 mục tiêu đầu và 398 lời giải đầu, tám lời giải không trả nguồn. Một mục tiêu ngắn về thay bộ tiếng trống đứng thứ hai khi thêm lời dẫn và đề nghị thử trên một đoạn nhạc. Các phép đo này là hồi quy nội bộ, không gộp với bộ 300 câu.
+
+## 2026-12-23 · 4cfef5c
+cleanGates23, chỉ mục ee04976bcf94. Dev đúng đầu 150/150. Held đạt 127/150 Hit@1 (84,67%), 139/150 Hit@3 (92,67%) và 0,8844 MRR@5. So với f21f53b, mỗi Hit tăng một câu, MRR tăng 0,0066. Cổng FAIL vì cần ít nhất 128 đúng đầu và MRR 0,90. Có 126 nguồn chính khớp, 19 nguồn khác, năm lượt thiếu nguồn, không có mã lạ. Điều này chưa chứng minh từng nhận định có căn cứ.
+cleanMini23 cho thấy 12 đích ở vị trí 2–5, bảy vắng trong danh sách có kết quả và bốn truy vấn trống. Đây là phân bố truy xuất trước khi dựng câu trả lời, khác số lượt thiếu nguồn. Dùng các bài tập phát triển độc lập để nghiên cứu cả việc tạo ứng viên và xếp hạng. Giữ nguyên bộ đóng băng.
+Chạy lại 50/50 hội thoại, 30/30 cần làm rõ và 30/30 ngoài phạm vi đều qua kiểm tự động. Điều hướng 508/508, nhập câu hỏi và mục tiêu FL Studio 220/220 mỗi loại, đổi chủ đề 440/440. 90 câu mở bổ sung và 406 cặp lời dẫn là kiểm tra nội bộ, không phải bằng chứng nghiệm thu độc lập.

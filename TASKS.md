@@ -942,3 +942,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] cadenceFull230–3 và cadenceEdge23 gặp lỗi khi ổ C đầy. Kiểm lại đầy đủ với vùng tạm riêng. Không dùng lượt lỗi để kết luận đạt.
 
 - [x] cleanFull230–3 đã qua 2.416 ca Python trên 168 tệp, kiểm tra danh sách không trùng hay thiếu. cleanOffline23 qua 28 lượt và cleanModel23 qua 14 lượt trên 8835 với 12 lần chạy qwen2.5:0.5b. Xem ảnh thực tế mt-diatonicchordsinminor.png. cleanGates23 còn FAIL Hit@1 và MRR@5.
+
+## 2026-12-23 · Kiểm lại 4cfef5c và dung lượng kiểm thử
+- [x] cleanEdge23 qua 115/115 PC, cleanOpt23 qua 6/6 với MiniLM. allKeysLive23 đúng giọng và âm dẫn 15/15 với lời dẫn “Em là người mới học”. cleanReview23 qua kiểm tự động 50/50, 88/100 lượt dùng Qwen. cleanSheet23 kiểm lưu, mở phiếu trống, không có điểm người dùng.
+- [x] pyproject.toml dùng tmp_path_retention_policy = "failed". leanRun230–3 kiểm lại đủ 168 tệp, 2.416 ca qua. leanSample23 ghi 119 mẫu trên bốn vùng tạm, cao nhất quan sát được 102,11 MiB, kết thúc không còn tệp tạm. Không áp dụng cho dữ liệu học.
+- [ ] P3 FAIL Hit@1 127/150, MRR@5 0,8844. Hit@3 đạt 139/150. P4–P8 tiếp tục kiểm chất lượng dạy. P9 chưa có đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.

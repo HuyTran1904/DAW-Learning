@@ -578,3 +578,6 @@ Chỉ mục 2c4191f4b4c6 giữ 508 thẻ, gồm 220 thẻ cho FL Studio. sliceRe
 
 ## 2026-12-22 · Đếm lại sau sửa tìm kiếm
 tools.coverage35.coverage trên 510 bản ghi trả 500/500 ở 11 nhóm, tám bài bổ trợ, 396 URL có bài, 17 nhà xuất bản trong phần phân bổ, không có mục lệch tên miền so với danh mục. 80 vị trí thuộc riêng mục FL Studio và MIDI. Có tổng cộng 220 thẻ FL Studio khi tính cả các mục khác. Phép kiểm tên miền không xác nhận tính độc lập pháp nhân hoặc độ chính xác của bài.
+
+## 2026-12-23 · 4cfef5c
+Giữ 510 bản ghi trên ee04976bcf94. cleanGates23/navigation.log xác nhận 508 bài và 220 thẻ FL Studio. Không tính 50 câu mở về thao tác và 40 câu mở về hòa âm vào số bài. 151 cặp nghe trong danh mục gồm 94 cặp FL. Ví dụ chuyển giọng tính theo câu hỏi không tăng các số này.
