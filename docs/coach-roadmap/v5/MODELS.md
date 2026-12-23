@@ -19,3 +19,7 @@ Bản 0.5B chạy CPU. Hai Qwen3 được Ollama báo nạp toàn bộ lên GPU.
 - qwen3:8b-q4_K_M · 500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41 · 5225388164 bytes · 8.2B
 
 Đối chiếu danh mục công khai [4B](https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M) và [8B](https://ollama.com/library/qwen3:8b-q4_K_M) theo giấy phép Apache 2.0. Tệp đo ở .local-grading/road40/5.1, riêng 8B ở frozen/.local-grading/road40/5.1. Mã đo đã đổi cấu hình sau sự cố, chưa kiểm lại trên GPU.
+
+## 5.7 · chạy lại có giám sát ngày 23/12
+
+guarded4 sau 5.2, Qwen3 4B Q4_K_M, 3.072 token, seed 5001. Không có Edge chạy đồng thời. Đúng nguồn hoặc trạng thái 82/82, gồm cả đường ngoại tuyến. Gọi 69, xác minh 67, dự phòng 2. Phân loại riêng 9/17. p50 0,689 s, p95 0,855 s sau lượt đầu. Tổng thời gian tải do Ollama báo 9,969 s. Đỉnh VRAM toàn máy 4.993 MiB. Các thay đổi cả parser, tải nền và ngữ cảnh khiến hai lượt đo khác điều kiện. Không dùng chênh lệch này để khẳng định model dạy tốt hơn.

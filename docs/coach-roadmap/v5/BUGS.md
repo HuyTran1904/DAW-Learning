@@ -31,3 +31,7 @@ Tạm dừng fine-tuning và CUDA theo yêu cầu. Thiếu quyền, không có l
 ## 5.7 · PC beta · từ 5c9cd71
 
 Cảnh báo Vite chunk chính 569,32 kB. Chưa chạy lại toàn bộ PC/backend sau khi tạm dừng. Không dùng kết quả mở thay cho nghiệm thu khóa hoặc người thật.
+
+## 5.7 · GPU có giám sát · từ 4f8c5dd
+
+Chưa kết luận nguyên nhân màn hình chớp. Phép phân loại riêng chỉ đạt 9/17. Không tự đổi mặc định.

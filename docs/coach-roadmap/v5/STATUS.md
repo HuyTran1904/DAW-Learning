@@ -31,3 +31,7 @@ Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay
 ## 5.7 · PC beta · từ 5c9cd71
 
 Đã thêm bài ôn dựa trên số đo nhiều ngày và bảo vệ xóa hồ sơ giữa hai tab. Chưa đủ bằng chứng phát hành. Chi phí ngoài máy 0 đồng.
+
+## 5.7 · GPU có giám sát · từ 4f8c5dd
+
+Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải phóng sau từng lượt, không nạp 8B. Cài lại .ml5 xong, pip check PASS.

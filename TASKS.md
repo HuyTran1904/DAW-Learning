@@ -1110,3 +1110,7 @@ Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay
 ## 5.7 · PC beta · PC (từ 5c9cd71)
 
 Đã thêm bài ôn dựa trên số đo nhiều ngày và bảo vệ xóa hồ sơ giữa hai tab. Chưa đủ bằng chứng phát hành. Chi phí ngoài máy 0 đồng. light57 typecheck, unit 54/54 và build PASS. tabs57 edge,diff PASS 2/2 (1 worker, headless, phần mềm). audit57 lint và typecheck PASS. Không còn tác vụ đo hoặc model lúc 14:41:04.
+
+## 5.7 · GPU có giám sát · PC (từ 4f8c5dd)
+
+Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải phóng sau từng lượt, không nạp 8B. Cài lại .ml5 xong, pip check PASS. smallGpu và guarded4 probe exit 0, guardTests PASS 10/10. 82/82 đúng nguồn hoặc trạng thái, 67/69 lượt gọi được xác minh, 2 dự phòng. Xem MODELS.md và DISPLAY.md.

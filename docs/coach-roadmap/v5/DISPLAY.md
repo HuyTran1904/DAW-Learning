@@ -16,3 +16,7 @@ Giữ model tắt. Chỉ kiểm thử nhẹ trên CPU và Playwright headless m�
 ## Kiểm tra lại sau khi tạm dừng
 
 14:41:04, driver 595.97, GPU 7%, VRAM 1.423/8.151 MiB, 55 °C. Ollama không nạp model. Không tìm thấy runner Ollama hoặc tác vụ đo và kiểm thử của đợt này trong danh sách tiến trình đã lọc. Từ 14:26:37 đến thời điểm kiểm tra, không có sự kiện hiển thị hoặc phần cứng liên quan trong System, Application, Kernel-WHEA/Errors và Kernel-PnP/Driver Watchdog. Việc hết chớp do người dùng xác nhận. Không thử tải lại để xác định nguyên nhân.
+
+## Cập nhật sau khi chủ máy cho phép dùng lại
+
+Hai phép thử riêng lúc 14:43–14:45 ngày 23/12, không chạy trình duyệt cùng lúc. smallGpu 0.5B đặt trên GPU, còn ít nhất 5.909 MiB, nhiệt độ tối đa 55 °C trong mẫu. guarded4 4B có 77 mẫu, còn ít nhất 2.903 MiB, tối đa 71 °C. Ollama ps trống sau mỗi lượt. Giữ bảo vệ cho benchmark bằng điều kiện opt-in theo tiến trình, từ chối nếu Ollama đã có model. Ngưỡng tự chọn để giảm tải là còn ít nhất 1.792 MiB và dưới 78 °C trong lúc đo. Mức trống trước khi bắt đầu lần lượt là 3.072, 5.120, 7.680 MiB cho ba kích cỡ. Bảo vệ chỉ áp dụng cho công cụ đo, chưa giới hạn GPU toàn máy. Không thử lại 8B. Không kết luận hết nguyên nhân chớp màn hình từ log.

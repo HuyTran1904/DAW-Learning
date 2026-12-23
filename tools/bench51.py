@@ -57,9 +57,17 @@ def run(profile: str) -> None:
     if idx>=2 and os.getenv("DAW_GPU_BENCHMARK")!="1":
         raise PermissionError("Đã tạm dừng benchmark GPU trên máy này.")
     tag=MODELS[max(idx-1,0)]
+    if idx>=2:
+        from .gpu57 import guarded
+        with guarded(tag) as client:
+            measure(profile,idx,tag,client)
+    else:
+        measure(profile,idx,tag,LocalOllama(cpu_only=idx==1))
+
+
+def measure(profile: str,idx: int,tag: str,client: LocalOllama) -> None:
     dense=profile.endswith("m")
     local=bool(idx)
-    client=LocalOllama(cpu_only=idx==1)
     report={"seed":SEED,"profile":profile,"catalog":kb.active(kb.DEFAULT)}
     if local:
         client._require_local(tag)
@@ -84,6 +92,8 @@ def run(profile: str) -> None:
             retrieval.append(perf_counter()-start)
 
     def ask(text: str,expected: str,action: str="teach",prev=None):
+        if client.cancelled:
+            raise InterruptedError("GPU guard")
         q=Question(question=text,local=local,model=tag,device="cpu" if idx==1 else "auto",
                    daw="FL Studio",rerank=dense,previous=prev.topic if prev else "",
                    marker=prev.listen_window if prev else [],conversation=prev.conversation if prev else None)
@@ -115,7 +125,8 @@ def run(profile: str) -> None:
     structured=[]
     if local:
         for text,action,_ in EXTRA+[(x["first"],"teach","") for x in rows[:5]]:
-            start=perf_counter()
+            if client.cancelled:
+                raise InterruptedError("GPU guard")
             try:
                 data=client._post("/api/chat",{"model":tag,"stream":False,"format":SCHEMA,
                      "options":{"temperature":0,"num_predict":48},

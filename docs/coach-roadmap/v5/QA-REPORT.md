@@ -31,3 +31,7 @@ review56 PASS 59, type56 và lightBuild56 exit 0. first56 PASS 1 Edge headless p
 ## 5.7 · PC beta · từ 5c9cd71
 
 light57 typecheck, unit 54/54 và build PASS. tabs57 edge,diff PASS 2/2 (1 worker, headless, phần mềm). audit57 lint và typecheck PASS. Không còn tác vụ đo hoặc model lúc 14:41:04.
+
+## 5.7 · GPU có giám sát · từ 4f8c5dd
+
+smallGpu và guarded4 probe exit 0, guardTests PASS 10/10. 82/82 đúng nguồn hoặc trạng thái, 67/69 lượt gọi được xác minh, 2 dự phòng. Xem MODELS.md và DISPLAY.md.
