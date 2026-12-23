@@ -11,3 +11,7 @@ tools.road40 5.1 bench51 catalog,probe tools.bench51 0 1 2 2m. Seed 5001. Nguồ
 ## 5.2 · từ 725a833
 
 rerun52 python PASS, fix52 edge music52 PASS, front52 web,diff PASS. 4B 9/17, CPU 4/17 bài phân loại. Chưa kết luận về giảng dạy.
+
+## 5.2 · sự cố hiển thị · từ aa6ed68
+
+lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.78 xác nhận headless, GPU compositing disabled_software. preview52 PASS trước khi dừng.

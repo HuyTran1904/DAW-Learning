@@ -88,7 +88,7 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
     if style and has("tu dau den cuoi|tu dau toi cuoi|tu con so 0|em chua biet gi|tu du an trong"):
         return Task("project","Time markers",style)
     count = bar_count(text)
-    if has("nhip thu|o thu|[0-9]+ hop am|[0-9]+/[0-9]+|phan bo|xa nhau|gan nhau|voicing|thoang|giu nguyen|chong cac not|xep|gian cac not|chia not|nhan doi|doi the|dao be|di muot"):
+    if has("nhip thu|o thu|[0-9]+ hop am|[0-9]+/[0-9]+|phan bo|xa nhau|gan nhau|voicing|thoang|giu nguyen|chong cac not|xep|gian cac not|chia not|nhan doi|doi the|dao be|di muot|nhay xa|chuyen em|topline|giai dieu tren|co san|dan be|voice leading"):
         return None
     if (has("vong hop am|chord progression") and (count or style) or
         (style and (has("hop am") and (count or has("vong|viet|goi y|cho (?:em|minh|toi|mot)|tao hop am|lam hop am")) or count and has("vong|viet|lam|goi y|cho|tao|bat dau") or re.search(r"\b[A-G][#b]?m\s*$",raw)))) and not has(

@@ -10,6 +10,9 @@ Device = Literal["auto","cpu"]
 MODELS = get_args(Tag)
 MODEL = MODELS[0]
 SEED = 5001
+# One context for all Coach calls: alternating runner sizes forced repeated
+# reloads of the same weights on the PC during the first 5.1 measurement.
+CONTEXT_TOKENS = 3072
 
 
 @dataclass

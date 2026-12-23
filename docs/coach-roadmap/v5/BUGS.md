@@ -11,3 +11,7 @@ Tải máy thay đổi do chạy kiểm thử. Không dùng độ trễ để k�
 ## 5.2 · từ 725a833
 
 green52 11 lỗi do làm → lam bị đọc thành La thứ. ui51 lỗi cùng nguyên nhân. front52 trượt 5 selector, fix52 dùng combobox và giữ nguyên giá trị kỳ vọng. limits52 18/19 do kiểm chữ tempo thay vì nguồn fl-tempo. Sửa kiểm nguồn và trạng thái, đợi suite52. pc50 141/145, 2 startup và 2 lỗi lúc tải cao, theo dõi pc52.
+
+## 5.2 · sự cố hiển thị · từ aa6ed68
+
+suite50 PASS 2716 (2 cảnh báo). suite52 bị dừng sau hai lỗi phân loại Trap/Pop. lightRed tái hiện 2/71, đã sửa. pc52 bị dừng sau 25 ca qua. headless52 không đọc được dòng lệnh vì Edge yêu cầu cờ automation. Đã bổ sung cờ trong môi trường kiểm thử.

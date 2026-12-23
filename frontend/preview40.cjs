@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 
 async function check() {
   const origin = new URL(process.argv[2]).origin;
-  const browser = await chromium.launch({channel:"msedge"});
+  const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--disable-gpu"] });
   try {
     const page = await browser.newPage({viewport:{width:1366,height:768}});
     const errors = [];

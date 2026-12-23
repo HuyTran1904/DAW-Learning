@@ -51,7 +51,11 @@ def sample(stop: Event, stats: list) -> None:
 
 
 def run(profile: str) -> None:
+    if profile not in ("0","1","2","2m","3","3m"):
+        raise ValueError("unknown benchmark")
     idx=int(profile[0])
+    if idx>=2 and os.getenv("DAW_GPU_BENCHMARK")!="1":
+        raise PermissionError("Đã tạm dừng benchmark GPU trên máy này.")
     tag=MODELS[max(idx-1,0)]
     dense=profile.endswith("m")
     local=bool(idx)
@@ -114,7 +118,7 @@ def run(profile: str) -> None:
             start=perf_counter()
             try:
                 data=client._post("/api/chat",{"model":tag,"stream":False,"format":SCHEMA,
-                     "options":{"temperature":0,"num_ctx":2048,"num_predict":48},
+                     "options":{"temperature":0,"num_predict":48},
                      "messages":[{"role":"system","content":"Classify: compose chords, project complete song, clarify ambiguous edit, limit missing file, teach theory or software. JSON action."},
                                  {"role":"user","content":text}]})
                 structured.append(json.loads(data["message"]["content"])=={"action":action})
@@ -141,5 +145,7 @@ def run(profile: str) -> None:
 
 
 if __name__=="__main__":
+    if os.getenv("DAW_GPU_BENCHMARK")!="1" and any(v not in ("0","1") for v in sys.argv[1:]):
+        raise SystemExit("Đã tạm dừng benchmark GPU, chưa chạy phép đo nào.")
     for value in sys.argv[1:]:
         run(value)

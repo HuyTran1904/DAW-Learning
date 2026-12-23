@@ -37,6 +37,7 @@ def test_runtime_selection(cpu: bool,monkeypatch: pytest.MonkeyPatch) -> None:
         if path=="/api/ps":
             return {"models":[{"name":MODELS[2],"size":100,"size_vram":0 if cpu else 75}]}
         assert body and body["think"] is False
+        assert body["options"]["num_ctx"]==3072
         assert body["options"].get("num_gpu")== (0 if cpu else None)
         return {"model":MODELS[2]}
     monkeypatch.setattr(client,"_request",request)
@@ -83,3 +84,10 @@ def test_limits_and_major(tmp_path: Path) -> None:
     tap=coach(Question(question="Cách dùng Tap Tempo trong FL?",conversation=state),root=tmp_path)
     assert tap.sources[0].id.startswith("fl-tempo:") and not tap.clips
     assert tap.conversation and tap.conversation.composition==state.composition
+
+def test_benchmark_is_opt_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    from tools.bench51 import run
+    monkeypatch.delenv("DAW_GPU_BENCHMARK",raising=False)
+    for profile in ("2","2m","3","3m"):
+        with pytest.raises(PermissionError):
+            run(profile)

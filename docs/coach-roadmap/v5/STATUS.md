@@ -11,3 +11,7 @@ Bộ mở 62 câu và 20 lượt nối, 17 quyết định có cấu trúc. FTS5
 ## 5.2 · từ 725a833
 
 PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau sửa selector. Bảo toàn mode, tempo, độ dài qua lượt và dự án cũ. Model chỉ được đề xuất ý định, nốt do công cụ quyết định.
+
+## 5.2 · sự cố hiển thị · từ aa6ed68
+
+Đã dừng GPU và cài CUDA. Xem DISPLAY.md và MODELS.md. Đã đồng nhất kích thước ngữ cảnh và chặn benchmark GPU mặc định.

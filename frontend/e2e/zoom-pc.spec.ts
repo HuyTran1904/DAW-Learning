@@ -16,8 +16,9 @@ for (const percent of [125, 150])
       );
       const context = await chromium.launchPersistentContext(profile, {
         channel: "msedge",
+        headless: true,
         viewport: null,
-        args: ["--window-size=1920,1080"],
+        args: ["--disable-gpu", "--window-size=1920,1080"],
       });
       try {
         const page = context.pages()[0];

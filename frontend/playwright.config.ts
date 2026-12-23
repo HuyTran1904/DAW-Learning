@@ -2,5 +2,9 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e",
   workers: 1,
-  use: { channel: "msedge" },
+  use: {
+    channel: "msedge",
+    headless: true,
+    launchOptions: { args: ["--disable-gpu", "--enable-automation"] },
+  },
 });

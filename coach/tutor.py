@@ -90,8 +90,8 @@ class LocalOllama:
     def _post(self, path: str, body: dict) -> dict:
         if path != "/api/chat":
             return self._request(path, body)
-        from .runtime40 import SEED
-        options = {"seed":SEED, **body.get("options", {})}
+        from .runtime40 import CONTEXT_TOKENS, SEED
+        options = {"seed":SEED, **body.get("options", {}), "num_ctx":CONTEXT_TOKENS}
         if self.cpu_only:
             options["num_gpu"] = 0
         packet = {**body,"options":options}
@@ -182,7 +182,7 @@ class LocalOllama:
                                  "questions": lesson.questions}, ensure_ascii=False)
             schema = {"type":"object","properties":{"index":{"type":"integer","enum":[0,1]}},"required":["index"]}
             reply = self._post("/api/chat", {"model": model, "stream": False, "format": schema,
-                "options":{"temperature":0,"num_predict":64,"num_ctx":2048},
+                "options":{"temperature":0,"num_predict":64},
                 "messages": [{"role": "system", "content": 'Select a reflection question using the evidence. Return {"index":0} or {"index":1}.'},
                              {"role": "user", "content": prompt}]})
             index = json.loads(reply["message"]["content"])["index"]
@@ -201,7 +201,7 @@ class LocalOllama:
             payload = {"question":question, "measurements":evidence, "topics":topics}
             schema = {"type":"object","properties":{"topic":{"type":"string","enum":[*topics, UNSUPPORTED_TOPIC]}},"required":["topic"]}
             reply = self._post("/api/chat", {"model":model, "stream":False, "format":schema,
-                "options":{"temperature":0,"num_predict":100,"num_ctx":2048},"messages":[
+                "options":{"temperature":0,"num_predict":100},"messages":[
                 {"role":"system","content":f"Select an exact listed topic only when it answers the question with available evidence. For unsupported requests, such as identifying chords or judging a performance, return {UNSUPPORTED_TOPIC}. Respond with JSON key topic."},
                 {"role":"user","content":json.dumps(payload,ensure_ascii=False)}]})
             topic = json.loads(reply["message"]["content"])["topic"]

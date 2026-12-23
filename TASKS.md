@@ -1090,3 +1090,7 @@ Bộ mở 62 câu và 20 lượt nối, 17 quyết định có cấu trúc. FTS5
 ## 5.2 · PC (từ 725a833)
 
 PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau sửa selector. Bảo toàn mode, tempo, độ dài qua lượt và dự án cũ. Model chỉ được đề xuất ý định, nốt do công cụ quyết định. rerun52 python PASS, fix52 edge music52 PASS, front52 web,diff PASS. 4B 9/17, CPU 4/17 bài phân loại. Chưa kết luận về giảng dạy.
+
+## 5.2 · sự cố hiển thị · PC (từ aa6ed68)
+
+Đã dừng GPU và cài CUDA. Xem DISPLAY.md và MODELS.md. Đã đồng nhất kích thước ngữ cảnh và chặn benchmark GPU mặc định. lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.78 xác nhận headless, GPU compositing disabled_software. preview52 PASS trước khi dừng.

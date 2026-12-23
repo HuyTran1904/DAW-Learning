@@ -10,7 +10,7 @@ assert(
   "Provide the preview port and screenshot directory",
 );
 const base = "http://127.0.0.1:" + port;
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({ channel: "msedge", headless: true, args: ["--disable-gpu"] });
 try {
   const page = await browser.newPage({
     viewport: { width: 1366, height: 768 },
