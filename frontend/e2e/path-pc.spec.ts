@@ -1,8 +1,9 @@
+import { capturePrefix } from "./capture-path";
 import { expect } from "@playwright/test";
 import { test } from "./server";
 import { listen } from "./listen";
 const shot = (name: string) =>
-  "../.local-grading/coach-3/" + process.env.PC_STAGE + name + ".png";
+  capturePrefix("coach-3") + name + ".png";
 for (const [from, to, y] of [
   ["learn", "progress", 650],
   ["studio", "learn", 630],

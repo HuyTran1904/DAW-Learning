@@ -1,3 +1,4 @@
+import { capturePrefix } from "./capture-path";
 import { expect, type Page } from "@playwright/test";
 export function fixture(invert: boolean) {
   const rate = 16000,
@@ -50,8 +51,7 @@ export async function compareCoach(page: Page) {
     .locator(".mixCoach")
     .screenshot({
       path:
-        "../.local-grading/coach-3/" +
-        process.env.PC_STAGE +
+        capturePrefix("coach-3") +
         "mix" +
         page.viewportSize()?.width +
         ".png",

@@ -230,3 +230,6 @@ wrapFull230–3 có 5 ca lỗi. Câu “không lấy mọi đầu tiếng” l�
 - Cảnh báo biên WAV ở 35121f9 chỉ dựa trên vị trí đỉnh. Xem EVALUATION.md về giới hạn khi xung rơi đúng mẫu cuối.
 
 - recallRed23 xác nhận khi mở lại hồ sơ đã luyện D9, tiêu đề tự ôn lại là “Xếp nốt G9 từ ký hiệu thế nào?”. Bốn kiểm thử mới thất bại. Đã giới hạn mã bài ôn theo chương và ký hiệu. recallGreen23 qua 53 ca giao diện và 9 ca Edge, xem ảnh ninth-recall.png. reviewPC23 chạy lại lint, unit và build, nhưng PowerShell đã hiểu @pc là tham số mảng. Playwright chưa chạy ca nào với lệnh đó. Đã đặt mẫu lọc trong dấu nháy ở recallPC23.
+
+## 2026-12-23 · Lưu ảnh Edge theo thư mục chạy
+recallPC23 có 95 ca qua, 26 ca lỗi ENOENT. Các bài ghép trực tiếp PC_STAGE vào sau đường dẫn tương đối nên gặp hai tên ổ đĩa khi biến này là đường dẫn tuyệt đối trên Windows. frontend/e2e/capture-path.ts phân biệt thư mục chạy với nhãn tệp. Mười tệp dùng chung hàm thay cho nối chuỗi đó. Không đổi nội dung kiểm hoặc thời gian chờ. shotCheck23 qua TypeScript và thử nhãn tương đối với guess-pc. Xem QA-REPORT.md để đối chiếu lượt đầy đủ.

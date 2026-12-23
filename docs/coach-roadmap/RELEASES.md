@@ -147,3 +147,8 @@ b532c78, 32c436b, 7e6a537 và 4cfef5c sửa cách nhận dạng yêu cầu FL St
 
 ## 2026-12-23 · 6734eec và 6585bc3
 f83794e, d9441c7, f96b8d6, 5d469a3 nâng độ chính xác tìm bài, phân biệt thao tác FL Studio với nhạc lý và tách câu hỏi hướng dẫn khỏi phân tích WAV. b5ce92e giữ mã ví dụ theo lần tự đánh giá. 97cba3d thêm đỉnh nội suy trong báo cáo WAV. 6734eec bổ sung thao tác xuất tệp và sửa phủ định khi phân biệt đầu tiếng với phách. 6585bc3 kiểm lại báo cáo bằng cách chạy lại trên kho sạch. Bản thử 8837 dùng thư viện cách ly. Giữ mặc định FTS5, FL Studio và Ollama tùy chọn. P3 chưa đạt MRR, P9 thiếu đánh giá thực tế, P10 chưa phát hành.
+
+## 2026-12-23 · 4d229e9
+- 35121f9 cảnh báo khi đỉnh nội suy gần đầu hoặc cuối vùng WAV. ce4acb3 và ab3a955 mở rộng nhận dạng câu hỏi nhạc lý và thực hành FL Studio bằng tiếng Việt. d16cf5f so hai phiếu chấm trên máy.
+- 71f5d5d giữ đúng hợp âm chín người học nhập khi giải thích và tạo mẫu. 4d229e9 giữ ký hiệu khi mở lại hồ sơ đã lưu. Hồ sơ cũ thiếu ký hiệu vẫn mở bài chung. b486560 chỉ nạp MiniLM khi có thể xếp lại nguồn.
+- Bản thử cục bộ tại 127.0.0.1:8839/studio/analyze dùng thư viện riêng. Không thay đổi cấu hình cá nhân, quyền nhúng hoặc mặc định FL Studio và FTS5. Chưa phát hành do chưa đủ MRR và thẩm định độc lập.

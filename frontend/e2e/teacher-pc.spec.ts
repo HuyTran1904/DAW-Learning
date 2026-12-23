@@ -1,3 +1,4 @@
+import { capturePrefix } from "./capture-path";
 import { expect } from "@playwright/test";
 import { test } from "./server";
 import { fixture } from "./coach-flow";
@@ -46,7 +47,7 @@ for (const width of [1366, 1440, 1536, 1920])
         .locator(".mixCoach")
         .screenshot({
           path:
-            "../.local-grading/road33/" + process.env.PC_STAGE + width + ".png",
+            capturePrefix("road33") + width + ".png",
         });
       await expect(page.locator(".mixCoach article")).not.toContainText("B · Mono");
       await click("Đo lại bản B");

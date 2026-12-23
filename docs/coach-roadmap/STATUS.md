@@ -8,11 +8,11 @@
 |---|---|---|
 | P0–P1 | PASS các lỗi đã tái hiện | Baseline 2553db1, sửa lỗi trong f1c9b81. Kiểm thử cách ly, tính thời gian và giữ nguyên dữ liệu người học. |
 | P2 | Đạt số lượng, chờ thẩm định | 510 bản ghi, 508 bài có cấu trúc, 396 URL. Đủ 500/500 theo 11 nhóm và tám bài bổ trợ. Có 220 thẻ FL Studio. 17 nhà xuất bản theo danh mục tên miền. Cần xác nhận độc lập về nguồn, nội dung và quyền sử dụng. |
-| P3 | FAIL | 6734eec đạt Hit@1 128/150 (85,33%) và Hit@3 140/150 (93,33%). MRR@5 đạt 0,8911 trên yêu cầu 0,90. Kiểm lại 300 câu bằng 6585bc3, không lệch kết quả. FTS5 mặc định, MiniLM tùy chọn. |
-| P4–P5 | IN_PROGRESS | 50/50 hội thoại hai lượt qua kiểm tự động. Có 88/100 lượt dùng qwen2.5:0.5b trên CPU, hai lượt hướng dẫn ngoại tuyến và mười lượt hỏi lại. Edge dùng Qwen 22/24 lượt khi bật. Chưa thẩm định nội dung và chất lượng dạy. |
-| P6–P8 | IN_PROGRESS | Giữ ví dụ mới nhất trong lịch tự đánh giá, so hai ngày, 151 cặp nghe tại chỗ gồm 94 cặp FL Studio. Đo WAV có đỉnh mẫu và đỉnh nội suy 4×, stem và MIDI. Có 21 tiêu chí nghe cho bảy loại bài và ba nhóm thể loại. Chưa nghiệm thu qua nhiều buổi học thực tế. |
-| P9 | NOT_RUN cho phần thẩm định độc lập | Phiếu cho 50 hội thoại tại stableReview23. Không có điểm người học hoặc giáo viên. |
-| P10 | BLOCKED | Qua 2.484 ca Python, 49 unit frontend, 118 Edge PC và 11 lượt kiểm tra bật MiniLM. Còn thiếu ngưỡng P3 và nghiệm thu thực tế. Xem [kết quả gần nhất](QA-REPORT.md#kiem-tra-pc-6734eec). |
+| P3 | FAIL | FTS5 và MiniLM đạt Hit@1 128/150 (85,33%) và Hit@3 140/150 (93,33%). MRR@5 0,8911 dưới mức 0,90. Tái kiểm không lệch thứ hạng hay mã nguồn. |
+| P4–P5 | IN_PROGRESS | 50/50 hội thoại hai lượt qua kiểm tự động. 88/100 lượt dùng qwen2.5:0.5b trên CPU, hai lượt hướng dẫn ngoại tuyến và mười lượt hỏi lại. Chờ thẩm định nội dung. |
+| P6–P8 | IN_PROGRESS | Lịch ôn nhớ cả ký hiệu hợp âm chín đã luyện. Có 151 cặp nghe trong danh mục, gồm 94 cặp FL Studio. Đo WAV, cảnh báo biên vùng nội suy, stem và MIDI. Có 21 tiêu chí nghe cho bảy loại bài và ba nhóm thể loại. Chờ nghiệm thu qua nhiều buổi thực tế. |
+| P9 | NOT_RUN đối với người chấm độc lập | Bộ 50 hội thoại ở chordReview23. Đã kiểm công cụ đối chiếu. Chưa có phiếu thực của người học và giáo viên. |
+| P10 | BLOCKED | 2.523 ca Python qua nhiều lượt, 53 unit frontend, 121 ca Edge PC mặc định và 14 ca Edge bật MiniLM. Còn thiếu ngưỡng P3 và nghiệm thu thực tế. Xem [kết quả gần nhất](QA-REPORT.md#kiem-tra-pc-4d229e9). |
 
 ## Bảng lịch sử ở 7cc0d64
 
@@ -303,3 +303,6 @@ b532c78 sửa nhắc lời giảng, 32c436b phân biệt thao tác FL Studio, 7e
 
 ## 2026-12-23 · 6734eec và 6585bc3
 Đã kiểm lại mã ứng dụng 6734eec và công cụ đánh giá 6585bc3. So với 4cfef5c, hai chỉ số Hit tăng một câu, MRR tăng từ 0,8844 lên 0,8911. Vẫn giữ FAIL cho P3. Phiên thử 127.0.0.1:8837 dùng thư viện riêng. Xem QA-REPORT.md, NEXT.md và RELEASES.md.
+
+## 2026-12-23 · 4d229e9
+Bản thử 127.0.0.1:8839 dùng thư viện riêng. P3 vẫn FAIL dù truy vấn một kết quả nhanh hơn. 4d229e9 giữ ký hiệu hợp âm chín khi ôn lại. Kiểm trên bốn chiều rộng với cả dấu thăng và giáng. Phiếu độc lập chordReview23 chưa có người chấm. Xem đầu bảng và QA-REPORT.md.

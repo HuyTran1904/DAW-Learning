@@ -1,4 +1,25 @@
 # QA PC · 3.3.1 – 3.5
+<a id="kiem-tra-pc-4d229e9"></a>
+## Kiểm tra PC trên 4d229e9 · 2026-12-23
+
+**Chưa đạt điều kiện phát hành.** FL Studio mặc định, FTS5, chỉ mục b6d03e050216. Thư mục bằng chứng nằm trong .local-grading/road35 và không đưa lên Git.
+
+| Phạm vi | Kết quả | Bằng chứng |
+|---|---|---|
+| Python | 684 + 578 + 550 + 706 = 2.518 ca qua trên 174 tệp. Sau tối ưu MiniLM, chạy lại hai tệp thay đổi, 18/18 gồm 5 ca mới. Tổng 2.523 ca khác nhau qua nhiều lượt | chordFull230–3, fastConfirm23 |
+| Frontend | ESLint, TypeScript, Vite và 53/53 unit qua. Có cảnh báo đóng gói của thư viện | reviewPC23 |
+| Edge mặc định | 121/121 với ba worker, gồm zoom 125% và 150%. Sửa đường dẫn ảnh sau khi lượt trước gặp 26 lỗi ghi tệp. Kiểm thêm một ca dùng nhãn cũ | recallPC23, finalRecall23, shotCheck23 |
+| Edge bật MiniLM | Lượt đầu 10/13. Sau b486560 đạt 13/13. Sau thay đổi lịch ôn đạt 14/14, giữ ngưỡng 5 giây | chordOpt23, fastOpt23, recallOpt23 |
+| Ứng dụng tại 8839 | 64 lượt ngoại tuyến ở 1366, 1440, 1536, 1920. Thêm 32 lượt ở 1366 và 1440 với Ollama trong đó 30 lượt gọi Qwen. Sau cập nhật lịch ôn, 8 lượt kiểm D9, E♭maj9, F♯m9 và Dmaj9 rồi 12 lượt kiểm giữ đúng hợp âm cuối khi luyện hai ví dụ cùng chương. Không thấy lỗi trang, console hay yêu cầu bên ngoài | chordOffline23, chordModel23, realRecall23, secondRecall23 |
+| Trải nghiệm học | Đã xem cảnh báo đỉnh sát biên, D9 so D7, câu hỏi tự ôn và bài E♭maj9. Kiểm phổ tín hiệu và thao tác phát. Chưa có đánh giá nghe của người học | boundaryPC23, ninthPCb23, recallGreen23, realRecall23/1440.png |
+| Kho bài | Mở 508/508 bài. 220/220 câu hỏi và mục tiêu FL Studio, 440/440 chuyển bài. 50/50 hội thoại, 30/30 thiếu thông tin và 30/30 ngoài phạm vi | chordGate23 |
+| Truy xuất | Dev 150/150. Held 128/150 đầu, 140/150 trong ba, MRR@5 0,8911. Tái kiểm khớp thứ hạng và nguồn. FAIL ở MRR@5 với cả FTS5 và MiniLM | chordGate23, fastMini23 |
+| Độ trễ truy xuất | 24 cặp cùng kết quả. Trung vị 81,5 ms khi tính đầy đủ và 28,292 ms khi bỏ xếp lại. Chỉ đo ba câu có đúng một ứng viên sau khi nạp mô hình | latencyPairs23/timing.json |
+| Hội thoại | 50/50 qua kiểm tự động. 88/100 lượt thực sự dùng Qwen, P95 4,638 giây cho lượt có mô hình. 90 lượt có nguồn hợp lệ theo mã. Chưa xác minh nội dung từng trích dẫn | chordReview23 |
+| Đánh giá độc lập | NOT_RUN. Đã kiểm hai lượt, mười tiêu chí, tìm mục còn trống, lưu và mở lại ở 1366 và 1920. Hai tệp trống cho 0/500 cặp có quyết định, tỷ lệ đồng thuận chưa xác định | chordReview23/index.html, chordSheet23 |
+
+Xem [lỗi đã phát hiện](BUGS.md), [thử nghiệm mô hình](MODEL-BENCHMARK.md) và [cách ôn bài, chấm phiếu](TEACHER.md). Kiểm thử ứng dụng trên PC chưa xác minh thao tác xuất tệp trong FL Studio, độ chuẩn của máy đo đỉnh hay kết quả học nhiều buổi.
+
 <a id="kiem-tra-pc-6734eec"></a>
 ## Kiểm tra PC trên 6734eec và công cụ 6585bc3 · 2026-12-23
 

@@ -1,3 +1,4 @@
+import { capturePrefix } from "./capture-path";
 import { expect } from "@playwright/test";
 import { test } from "./server";
 import { fixture } from "./coach-flow";
@@ -52,7 +53,7 @@ test(
     await expect(coach).toContainText("Đang nghe Ghép");
     await click("Dừng nghe");
     await coach.screenshot({
-      path: "../.local-grading/road33/" + process.env.PC_STAGE + "stem.png",
+      path: capturePrefix("road33") + "stem.png",
     });
     await click("Verse và hook");
     await coach.getByLabel("Bản phối WAV").setInputFiles(fixture(true));

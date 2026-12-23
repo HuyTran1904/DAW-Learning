@@ -1,3 +1,4 @@
+import { capturePrefix } from "./capture-path";
 import { test } from "./server";
 import { expect } from "@playwright/test";
 for (const [width, height] of [
@@ -33,8 +34,7 @@ for (const [width, height] of [
       expect(metrics.scroll).toBeLessThanOrEqual(width);
       await page.screenshot({
         path:
-          "../.local-grading/pc-2.1.1-2.2/" +
-          process.env.PC_STAGE +
+          capturePrefix("pc-2.1.1-2.2") +
           "-" +
           width +
           "x" +

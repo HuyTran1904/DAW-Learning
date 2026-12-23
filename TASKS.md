@@ -1015,13 +1015,22 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-23 · Phát D9 theo yêu cầu
 - [x] d16cf5f lưu đối chiếu phiếu. Ảnh soundOffline23/mt-howtowritejazzchords.png phát hiện hỏi d9 đúng nguồn nhưng dùng G9. ninthRed23 sai 5. ninthFix23 qua 31. coach/chord_search.py tính chính tả tên nốt, coach/score_example.py dựng hai mẫu có cùng nốt gợi ý, coach/mix_examples.py, api/teaching.py và api/mix_lesson.py kiểm chương và ký hiệu khi nghe tiếp. tests/test_ninth35.py đối chiếu phổ và xét thu hồi chương.
 - [x] frontend/e2e/aural35.spec.ts ban đầu thiếu Enter sau khi điền gợi ý. ninthPCb23 qua sau khi thực hiện đúng thao tác. Đã xem d9-chord.png, chơi mẫu B và kiểm giấu đáp án bằng Edge. chordOffline23 qua 64 lượt. chordModel23 qua 32 lượt, 30 có Qwen. Các phép này không chứng minh khả năng nhận biết của người học.
-- [ ] chordOpt23 chỉ qua 10/13, ba ca chờ giao diện quá 5 giây khi chạy nhiều tác vụ. Đang tối ưu tải MiniLM khi không cần xếp lại.
+- [x] chordOpt23 ban đầu chỉ qua 10/13, ba ca chờ giao diện quá 5 giây khi chạy nhiều tác vụ. Đã xử lý trong b486560 và chạy lại fastOpt23.
 
 ## 2026-12-23 · Tránh nạp MiniLM cho truy vấn một kết quả
 - [x] 71f5d5d hoàn tất hướng dẫn hợp âm. chordFull230–3 qua 684 + 578 + 550 + 706 = 2.518, 174 tệp đúng một nhóm. chordOpt23 có ba ca quá thời gian chờ. quickCount23 xác nhận từng câu hỏi chỉ có một ứng viên. fastRed23 lỗi ba ca vì nạp model. coach/hybrid.py giữ kiểm tra phiên bản và quyền trước khi trả thẳng kết quả không cần xếp lại. tools/serving_probe35.py vẫn chạy đầy đủ từng biến thể và so thứ hạng. tests/test_hybrid35.py, tests/test_serving_probe35.py kiểm nạp model và kiểm toán lại. fastGreen23 qua 44, fastConfirm23 qua 18, trong đó 5 ca mới trên tổng 2.523 ca khác nhau.
 - [x] fastOpt23 qua 13/13 Edge cùng timeout. fastMini23 có 121/150 câu không cần xếp lại, không đổi thứ hạng. Trên bộ FL Studio 20 câu, đạt 19/20 đúng đầu khi bật MiniLM so với 18/20 mặc định. MRR@5 bộ 150 vẫn 0,8911.
-- [ ] Hoàn tất báo cáo và chạy lại Edge mặc định.
+- [x] Hoàn tất báo cáo và kiểm Edge mặc định ở readyPC23, tiếp đó finalRecall23 sau khi sửa lịch ôn và đường dẫn lưu ảnh.
 
 ## 2026-12-23 · Ôn D9 qua các phiên học PC
 - [x] readyPC23 qua 120/120 trước thay đổi lịch ôn. recallRed23 tái hiện lưu D9 nhưng hỏi lại G9 và bốn ca unit thất bại. frontend/src/reviewExample.ts và MixCoach.tsx chỉ khôi phục ký hiệu đúng chương, kiểm ký hiệu và hai mẫu trước khi hiển thị. Bài ôn không đính kèm WAV. Giữ định dạng hồ sơ và nhóm theo chương.
 - [x] frontend/src/reviewExample.test.ts, frontend/e2e/active-recall35.spec.ts kiểm dấu thăng giáng, mã không hợp lệ, mở lại hồ sơ, ẩn nốt đáp án, đối chiếu D7 và D9, chuyển dự án. recallGreen23 qua 53 unit và 9 Edge. Đã xem ảnh. reviewPC23 build lại sau khi dùng chung luồng kiểm Rê thứ và D9. Đã gọi lại Playwright với '@pc' trong dấu nháy tại recallPC23.
+
+## 2026-12-23 · Tách thư mục ảnh Edge PC
+- [x] 4d229e9. recallOpt23 qua 14/14 khi bật MiniLM. realRecall23 tại 8839 mở hồ sơ, gọi lại và phát mẫu cho D9, E♭maj9, F♯m9, Dmaj9 trên bốn chiều rộng. Tám lượt gọi Coach mặc định FL Studio, không tràn ngang, lỗi console hay yêu cầu ra ngoài. Đã xem ảnh 1440.png.
+- [x] recallPC23 qua 95, lỗi 26 lần ghi ảnh ENOENT trên đường dẫn Windows tuyệt đối. Dùng capturePrefix trong mười tệp e2e cho cả đường dẫn tuyệt đối và nhãn. shotCheck23 qua TypeScript và 1 ca Edge ghi nhãn cũ. Đã xác nhận tệp ảnh tạo đúng ở cả hai chế độ.
+
+- [x] secondRecall23 kiểm thêm hai hợp âm cùng chương ở 1366, 1440, 1536 và 1920 trên bản 8839. Qua 12 lượt gọi, ôn lại đúng ký hiệu mới nhất ở cả bốn chiều rộng, vẫn một kỹ năng và không có yêu cầu ra ngoài.
+
+- [x] finalRecall23 qua 121/121 với ba worker, bao gồm zoom 125% và 150%. Kiểm ảnh Luyện tập 1366×768, tắt Loop ở 0,75× và 1,25× cùng trạng thái Drum Pad. Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, MODEL-BENCHMARK, BUGS và RELEASES.
+- [ ] P3 còn 0,8911 MRR@5 dưới 0,90. Chờ kiểm duyệt nguồn và quyền, chấm độc lập bộ chordReview23, kiểm xuất tệp trong FL Studio và theo dõi nhiều buổi học thật. Chưa đủ điều kiện phát hành.
