@@ -198,7 +198,7 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
                        "Xem số bản cài trong About và đối chiếu trợ giúp trực tiếp của cửa sổ đang mở.")
     if not a and not b and re.search(r"\b(track|bai|mix|nhac|ban thu) (?:cua )?(minh|toi|em)\b",words) and re.search(
             r"\b(hz|khz|db|dbfs|lufs|dbtp|clipping|clip may lan)\b",words):
-        return clarify("Chưa có bản thu để đo.", "Chọn WAV và đoạn cần kiểm tra. Tách stem nếu muốn đo một nhạc cụ.")
+        return clarify("Chưa có bản thu để đo.", "Chọn bản A (WAV) và đoạn cần kiểm tra. Tách stem nếu muốn đo một nhạc cụ.")
     if re.search(r"\b(fl studio|ableton live|logic pro|reaper|cubase) (?:hay|hoac|or) (fl studio|ableton live|logic pro|reaper|cubase)\b",words):
         return clarify("Chưa rõ phần mềm cần thao tác.", "Bạn đang muốn làm bước này trong ứng dụng nào?")
     rules=interpret(raw,prior)

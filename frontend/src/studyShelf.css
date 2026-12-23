@@ -154,6 +154,12 @@
 }
 
 
+.teacherDesk article .sourceRevision {
+  display: block;
+  color: #a7bacf;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
 .teacherDesk article .sourceCoverage {
   display: block;
   margin: 0 0 4px;

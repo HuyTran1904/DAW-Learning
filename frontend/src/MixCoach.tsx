@@ -1074,7 +1074,7 @@ export function MixCoach({
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {sourceLabel(s)}
                   </a>
-                  {s.revision && <small className="sourceCoverage">
+                  {s.revision && <small className="sourceRevision">
                     {s.applicability} · Bản mục {s.revision} · {s.checked ? "Ghi nhận "+s.checked : "Thiếu ngày kiểm"}
                   </small>}
                   {note && (

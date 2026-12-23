@@ -31,3 +31,7 @@ Chạy các lệnh 7.0 trong prompt và đối chiếu receipt. Chỉ khóa sau 
 ## 7.0 · Sửa hồi quy trước khóa · từ 5366846
 
 Chạy lại toàn bộ trên commit mới theo RUNBOOK. Chưa mở bộ kín.
+
+## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
+
+Quay lại full70 trên ứng viên mới. Giữ nguyên biên nhận lỗi của 5366846 và 64a07cc.

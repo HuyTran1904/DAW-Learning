@@ -1248,3 +1248,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 7.0 · Sửa hồi quy trước khóa · từ 5366846
 
 Tách câu hỏi nốt lướt khỏi lệnh đổi giọng. Báo cả vị trí clap khác xấu đi và lỗi sai định dạng riêng. Kiểm thử khởi động lại backend bằng thư viện cô lập. fixContext70 163/163, pcContext70 7/7, restartClap70 3/3. Giữ cảnh báo thư viện Starlette và Streamlit trong log.
+
+## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
+
+Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ đúng ô bản A khi thiếu WAV cá nhân. full70 213244-31e3ad 3074 qua, web70 54 qua. Sau sửa sources70 40/40, webSources70 lint/typecheck/54 unit/build/diff, edgeSources70 thành công.
