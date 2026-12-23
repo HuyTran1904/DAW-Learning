@@ -46,3 +46,20 @@ def test_invalid_report_types_are_rejected(report: dict, change: dict) -> None:
     report["answers"][0].update(change)
     with pytest.raises(ValueError):
         audit.audit(report)
+
+def test_fl_replayed_on_both_routes(report: dict,monkeypatch: pytest.MonkeyPatch) -> None:
+    report["metrics"]["daw"]="FL Studio"
+    calls=[]
+    search=audit.kb.search
+
+    def trace(query: str, root: Path, *args, **kwargs):
+        calls.append(kwargs.get("daw"))
+        return search(query,root,*args,**kwargs)
+
+    monkeypatch.setattr(audit.kb,"search",trace)
+    result=audit.audit(report)
+    assert result["retrieval"]=="PASS" and result["daw"]=="FL Studio"
+    assert len(calls)>=2 and set(calls)=={"FL Studio"}
+    report["metrics"]["daw"]="arbitrary"
+    with pytest.raises(ValueError):
+        audit.audit(report)

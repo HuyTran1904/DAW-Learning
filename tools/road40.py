@@ -32,6 +32,14 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
         "diff":[("diff",["git","diff","--check"])],
         "probe":[("probe",py+list(cases))],
     }
+    for split in ("dev", "held"):
+        for suffix, flags in (("", []), ("FL", ["--daw","FL Studio"])):
+            name = split+suffix
+            path = str(run/(name+".json"))
+            steps[name] = [
+                (name, py+["tools.knowledge35","--split",split,"--output",path,*flags]),
+                ("audit-"+name, py+["tools.check_retrieval35",path,"--output",str(run/("audit-"+name+".json"))])
+            ]
     for group in groups.split(","):
         for name,cmd in steps[group]:
             start=perf_counter()

@@ -115,3 +115,7 @@ f83794e bổ sung khóa từ điển cho năm mục nhạc lý đã có trong kh
 
 ## 2026-12-23 · Diễn giải theo ký hiệu
 Giữ b6d03e050216. 71f5d5d tính nốt theo bậc và làm rõ rằng hợp âm trong chương gốc có thể khác yêu cầu. Phần giải thích thay đổi chỉ khi có một chương hợp lệ trong hai chương Jazz Chord Basics hoặc How to Write Jazz Chords. Không gán bản thu hoặc ví dụ tự tính cho tác giả. b486560 chỉ bỏ qua xếp lại khi không thể thay đổi lựa chọn. Bộ lọc quyền vẫn áp dụng.
+
+## 3.5.1 · Thao tác FL Studio trên Windows, đối chiếu 23/12/2026
+- Image-Line, [Piano roll Menu, Select](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm) và [Playlist, Select](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm) xác nhận Deselect bằng Ctrl+D. [Xuất tệp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm) dùng để kiểm tra vùng render. [Trial](https://support.image-line.com/action/knowledgebase?ans=296) phân biệt xuất âm thanh với mở lại dự án đã lưu. Hỏi đúng bản và triệu chứng trước khi áp dụng. Không kết luận giấy phép từ lỗi xuất.
+- Đây là liên kết đối chiếu hướng dẫn hiện hành. Văn bản tiếng Việt tự viết, chưa thẩm định, không nhập nội dung gốc, không cấp thêm quyền lưu, trích dẫn nguyên văn, nhúng, huấn luyện hay phân phối. Giữ 510 bản ghi, 508 bài có bài tập, 396 URL của nhóm 508 bài.

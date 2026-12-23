@@ -1044,3 +1044,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 | 3.9–4.0 | Bảy loại nộp, chưa thẩm định | 42 ca, thử provider và thẩm định thật |
 - [x] inventory tại .local-grading/road40/3.5.1. 510 bản ghi, 508 bài có 396 URL, 220 FL, 151 cặp gồm 94 FL. meterRed có 8 lỗi, meterGreen 112 qua. Từ chối đổi nhịp trước khi chấm. browserRed 7 lỗi. uiGreen 53 unit, lint, TypeScript, build và 7 Edge qua gồm năm kích thước, báo đổi nhịp và khởi động lại. Đã xem ảnh D9 1366. Linux chưa chạy. Dùng tools.road40 do máy chặn thực thi tệp ps1.
 - [ ] R01–R12 và kiểm thử toàn bộ.
+
+## 3.5.1 · Tiếng Việt và kiểm toán truy xuất
+- [x] 6773304 lưu phần MIDI và hiển thị. requestsRed 40 lỗi, requestsA 5 lỗi gồm nhầm voicing, requestsB 1 lỗi. routingC qua 119 gồm R01–R12, cách nói khác, trường hợp đổi ý và cặp đối chứng độ dài. pcA 9/9 gồm hai phiên 13,5 và 13,7 giây. parallel351 hai worker qua hai phiên 17,2 và 17,5 giây. Đã xem ảnh R01 đúng Dm B♭ F C.
+- [x] tools.knowledge35 và tools.check_retrieval35 giữ cấu hình mặc định, thêm --daw "FL Studio" và kiểm tra lại đúng tham số. auditDev351 10 ca, dev 150/150 và devFL 149/150. Câu còn thiếu yêu cầu một thao tác Audacity, không tự thay đổi bộ lọc DAW. live351 Edge 159 qua Today → Practice → Studio → Hỏi → phát D9. Đã dừng preview.
+- [ ] edge351 lỗi TypeScript với topic tùy chọn. edge351b đã build, phát hiện role status rỗng trùng thông báo lưu bản xuất. Giữ aria-live và chỉ gán role khi có trạng thái. Cần kiểm lại sau build.

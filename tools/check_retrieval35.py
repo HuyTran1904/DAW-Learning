@@ -13,6 +13,9 @@ from .knowledge35 import cases
 
 def audit(report: dict) -> dict:
     split=report["metrics"]["split"]
+    daw=report["metrics"].get("daw","")
+    if daw not in ("","FL Studio"):
+        raise ValueError("unsupported DAW")
     if split not in {"dev","held"}:
         raise ValueError("unknown split")
     expected={i:r for i,r in enumerate(cases()) if r["split"]==split}
@@ -52,11 +55,11 @@ def audit(report: dict) -> dict:
         for row in rows:
             item = expected[row["case"]]
             query = item["question"]
-            generation, hits = kb.search(query, root)
+            generation, hits = kb.search(query, root, daw=daw)
             if generation != version:
                 raise ValueError("generation changed during replay")
             rank = next((i for i, hit in enumerate(hits[:5], 1) if hit["id"] == item["expected"]), 0)
-            answer = coach(Question(question=query), root=root)
+            answer = coach(Question(question=query, daw=daw), root=root)
             stats["rank_drift"] += rank != row["rank"]
             stats["reference_drift"] += [s.id for s in answer.sources] != row["refs"]
             stats["answer_drift"] += (answer.summary, answer.next_action) != (row.get("summary"), row.get("action"))
@@ -65,7 +68,7 @@ def audit(report: dict) -> dict:
     thresholds=dict(hit1=stats["hit1"]/n>=.85,hit3=stats["hit3"]/n>=.92,
                     mrr5=mrr>=.9,known_identifiers=stats["unknown_refs"]==0,
                     replayed=not any(stats[k] for k in ("rank_drift","reference_drift","answer_drift")))
-    return dict(split=split,n=n,counts=dict(stats),mrr5=round(mrr,4),checks=thresholds,
+    return dict(split=split,daw=daw,n=n,counts=dict(stats),mrr5=round(mrr,4),checks=thresholds,
                 retrieval="PASS" if all(thresholds.values()) else "FAIL",
                 teaching_review="NOT_RUN",source_entailment="NOT_RUN")
 

@@ -682,8 +682,8 @@ export function MixCoach({
           </details>
         )}
       </div>
-      <span ref={notice} role="status" aria-live="polite" style={{scrollMarginTop: 112}}>
-        {status || (answer && <span className="coachAnnounce">{answer.summary}</span>)}
+      <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 112}}>
+        {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
       </span>
       {!ear && currentReview && (
         <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
@@ -885,6 +885,7 @@ export function MixCoach({
             <div className="tools" role="group" aria-label={answer.topic === "choose-editor"
               ? "Chọn phần mềm cho câu này"
               : answer.topic === "transfer-fl" ? "Chọn nội dung muốn chuyển từ FL Studio"
+              : ["choose-editor-fl","choose-trim","export-help"].includes(answer.topic ?? "") ? "Chọn thao tác cần làm"
               : answer.choices.length === 1 ? "Chọn bài theo công cụ" : "Chọn nội dung cần ghi"}>
               {answer.choices.map((choice) => (
                 <button

@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import sqlite3
 from threading import BoundedSemaphore
+from coach.studio_task import studio_task
+from .studio_task import ask_task, present
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
@@ -104,7 +106,7 @@ def _blocked(question: str, genre: str = "") -> bool:
 
 
 def needs_audio(q: Question) -> bool:
-    return (q.context=="studio" and resolve(q).intent().kind=="measure"
+    return (q.context=="studio" and not studio_task(q.question,q.genre,q.daw) and resolve(q).intent().kind=="measure"
             and not _blocked(q.question, q.genre))
 
 
@@ -138,6 +140,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
            client: LocalOllama|None=None, turn: str="", followup_hosts: set[str]|None=None) -> Advice:
     text=fold(q.question)
     intent=q.intent()
+    task=studio_task(q.question,q.genre,q.daw) if q.context=="studio" else None
     if q.context=="ear":
         result=Advice(scope="ear",summary="Nghe tiếng vỗ tay ở giây 0,5. Chú ý độ sáng của âm.",
                       next_action="Nghe A rồi B tại cùng mốc, sau đó thử X.",verify="Đổi thứ tự nghe và tự chọn bản giống X.",
@@ -146,6 +149,12 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return clarify("Không thể thực hiện yêu cầu này.","Chỉ hỏi về cách luyện hoặc kiểm tra âm thanh.")
     elif (re.search(r"\b(game|gia ban|mua ban|choi dien tu)\b",text) or re.search(r"\bbán đàn\b",q.question.lower())) and not re.search(r"\b(nhac nen|sound design|am thanh|phoi khi)\b",text):
         return clarify("Đây không phải yêu cầu luyện âm thanh.","Hãy nêu bài tập âm nhạc hoặc thao tác DAW muốn thử.")
+    elif task:
+        if not task.section:
+            return ask_task(task)
+        if task.bars is not None and not 1<=task.bars<=128:
+            return clarify("Bạn muốn viết bao nhiêu ô?", "Chọn từ 1 đến 128 ô cho lần thử này.")
+        result=Advice(scope="knowledge",summary="",next_action="",verify="")
     elif intent.skill == "pitch-check":
         return clarify("Cần đối chiếu với cao độ đích.","Nộp giọng đơn và MIDI cùng mốc ở phần Nộp bài.")
     elif intent.clarify:
@@ -277,10 +286,14 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     reflection="Bạn muốn thay đổi điều gì ở âm thanh sau khi chỉnh?",
                     limitations=["Tên nút và cách thao tác có thể khác giữa các phần mềm."])
             return clarify("Chưa tìm thấy mục phù hợp hoặc nguồn đã bị gỡ.","Nêu tên công cụ hoặc kỹ năng muốn học.")
+        if task:
+            candidates=[row for row in candidates if row["section"]==task.section and kb.permitted(row)]
+            if not candidates:
+                return clarify("Chưa có chương phù hợp.","Kiểm tra lại tên thao tác hoặc mở thư viện.")
         if result.scope=="knowledge":
             if not (q.local and turn and q.previous.startswith("ref-duo-")):
                 candidates=candidates[:1]
-                if q.local and can_plan(candidates[0]):
+                if not task and q.local and can_plan(candidates[0]):
                     candidates=compare_tools(lookup_text,candidates[0],version,root,daw=q.daw)
         result.index_version=version
         primary=candidates[0]
@@ -338,7 +351,9 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         illustrate(q,result)
         illustrate_pitch(q,result)
         illustrate_interference(q,result)
-        if result.demo_seconds:
+        if task:
+            present(task,result)
+        elif result.demo_seconds:
             result.mode="Minh họa trên máy"
         elif q.local and result.scope=="knowledge" and (private_text(q) or BLOCK.search(fold(q.goal))):
             result.sources=result.sources[:1]

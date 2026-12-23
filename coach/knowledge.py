@@ -533,7 +533,9 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     query = editor.text
     non_drum=accented_non_drum(query[:500])
     intent=parse(query[:500])
-    if intent.clarify or intent.personal:
+    from .studio_task import studio_task
+    task = studio_task(query, genre, daw)
+    if not task and (intent.clarify or intent.personal):
         return version,[]
     original=phrases(query[:500])
     # A port indicator appearing is not an export request. Mid is also a stereo component.
@@ -605,6 +607,16 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
         generation, rows = lookup((sid,), root)
         return generation, [dict(row, score=None, reason=["lesson-passage"]) for row in rows
                             if row["section"] == section and compatible(sid, row.get("daw"))]
+    # Specific production goals take precedence over a generic token such as
+    # "nhịp". Never backfill a withdrawn chapter with an unrelated exercise.
+    if task and task.section and not matching_exercise(query, catalog_rows):
+        ids = tuple(r["id"] for r in catalog_rows if r["section"] == task.section
+                    and compatible(r["id"], r.get("daw")))
+        if not ids:
+            return version, []
+        generation, rows = lookup(ids, root)
+        return generation, [dict(row, score=None, reason=["task",task.action]) for row in rows
+                            if row["section"] == task.section and permitted(row)]
     if intent.source and not any(name.startswith("Pro-") for name in hosts):
         if not compatible(intent.source):
             return version,[]
