@@ -16,7 +16,7 @@ from time import perf_counter
 SEED=5001
 STEPS=12
 MID=6
-BASE="fixture/random-qwen2-tiny-v1"
+BASE="fixture/integer-qwen2-tiny-v2"
 LOCK=Path(__file__).resolve().parents[1]/"docs/coach-roadmap/v5/requirements-win311.txt"
 DATA=[("read tone a","label one"),("read tone b","label two"),
       ("teach one","play tone a"),("teach two","play tone b")]
@@ -107,6 +107,18 @@ def worker(folder: Path,device: str,stage: str) -> None:
         num_attention_heads=4,num_key_value_heads=2,max_position_embeddings=64,
         bos_token_id=2,eos_token_id=2,pad_token_id=0,use_cache=False,attn_implementation="eager")
     model=Qwen2ForCausalLM(cfg)
+    # Normal-distribution kernels may differ by a float bit between platforms.
+    # Integer draws and exact binary scaling give the fixture a portable identity.
+    generator=torch.Generator(device="cpu").manual_seed(SEED)
+    with torch.no_grad():
+        for name,param in sorted(model.named_parameters()):
+            if param.ndim>1:
+                values=torch.randint(-35,36,param.shape,generator=generator,dtype=torch.int32)
+                param.copy_(values.float()/1024)
+            elif name.endswith(".bias"):
+                param.zero_()
+            else:
+                param.fill_(1)
     temp=folder/stage
     temp.mkdir()
     if cuda:

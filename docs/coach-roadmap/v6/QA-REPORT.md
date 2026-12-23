@@ -39,3 +39,7 @@ test62 14/14. guard62 28/28. pairsFix62 22/22. auditFix62 46/46. liveAudit62 mã
 ## 6.2 · kiểm checkpoint thật · từ b7b1353
 
 doc4, doc8, baseline05, baseline4, baseline8 và smoke62 qua. cpu-sr0tgygt khớp SHA-256 adapter ở bước 12 sau dừng tại 6. noML62 62/62. web62 và show62 qua khi môi trường ứng dụng thiếu torch, peft và transformers.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+testFix63 38/38. tiny63, win63, linuxFix63, manifest63, cost63, web63, show63 PASS. Ảnh Linux được build lại từ môi trường sạch. Quay về base đúng sau chuyển về PC. GPU NOT_RUN.

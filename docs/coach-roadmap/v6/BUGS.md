@@ -39,3 +39,7 @@ D05 guardRed62 thiếu kiểm tra nhanh. pairsRed62 trượt 5/12. Bổ sung đ�
 ## 6.2 · kiểm checkpoint thật · từ b7b1353
 
 Thiếu mẫu được cấp quyền nên chưa fit, resume hay so adapter sản phẩm. Chưa đo chất lượng dạy của base lớn hoặc CUDA. Không bật train quy mô lớn.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+P01 rehearse63 và rehearseFix63 trượt do PyTorch tìm danh tính OS, đã cấp tên tiến trình kỹ thuật. install63 thiếu hf-xet, đã ghim và pip check qua. P02 linux63 tự chặn base khác nhau giữa OS. Đã thay khởi tạo fixture và giữ kiểm checksum.

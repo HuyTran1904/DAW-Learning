@@ -39,3 +39,7 @@ Tiếp 6.2 trên CPU. Kho ở generation 3, 500 bản thảo, 0 quyền. Không 
 ## 6.2 · kiểm checkpoint thật · từ b7b1353
 
 Tiếp 6.3. Docker Desktop đang dừng, WSL chỉ có docker-desktop. Kiểm đóng gói và diễn tập máy riêng trước.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+Tiếp 6.4. Chốt source, chạy dev, khóa ứng viên trước held. Bằng chứng portable63-1idyvpwp, chưa có quyền chuyển hoặc ngân sách.

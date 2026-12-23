@@ -39,3 +39,7 @@ IN_PROGRESS từ b7b1353. Đã kiểm tokenizer và config ba base, tách kiểm
 ## 6.2 · kiểm checkpoint thật · từ b7b1353
 
 Đã xác minh 0.5B, 4B, 8B và forward CPU thật. Trọng số ở .ml5 và .ml6, không commit. 8B dùng thêm đĩa. Tiny khôi phục khớp. Không chuyển mặc định.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. Gói không có dữ liệu học viên. Chi phí thực 0 đồng. Không có giá, tốc độ máy 24 GB hoặc token train để tính tiền. Xem RUNBOOK.md.

@@ -1200,3 +1200,7 @@ IN_PROGRESS từ b7b1353. Đã kiểm tokenizer và config ba base, tách kiểm
 ## 6.2 · kiểm checkpoint thật · từ b7b1353
 
 Đã xác minh 0.5B, 4B, 8B và forward CPU thật. Trọng số ở .ml5 và .ml6, không commit. 8B dùng thêm đĩa. Tiny khôi phục khớp. Không chuyển mặc định. doc4, doc8, baseline05, baseline4, baseline8 và smoke62 qua. cpu-sr0tgygt khớp SHA-256 adapter ở bước 12 sau dừng tại 6. noML62 62/62. web62 và show62 qua khi môi trường ứng dụng thiếu torch, peft và transformers.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. Gói không có dữ liệu học viên. Chi phí thực 0 đồng. Không có giá, tốc độ máy 24 GB hoặc token train để tính tiền. Xem RUNBOOK.md. testFix63 38/38. tiny63, win63, linuxFix63, manifest63, cost63, web63, show63 PASS. Ảnh Linux được build lại từ môi trường sạch. Quay về base đúng sau chuyển về PC. GPU NOT_RUN.
