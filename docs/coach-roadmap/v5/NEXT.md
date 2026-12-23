@@ -43,3 +43,7 @@ Chỉ chạy tuần tự. Edge headless một worker tắt GPU. Phép đo 4B đ�
 ## 5.7 · kiểm dữ liệu · từ 9187b2c
 
 Đo các chế độ truy xuất trên tập mở. Giữ kết quả tách biệt với tập khóa. Không huấn luyện trên kho cách ly.
+
+## 5.7 · giao diện và truy xuất · từ d116b50
+
+Cấu hình đã đóng băng. Chạy riêng held và heldFL một lần, chỉ xem tổng hợp. Giữ beta.

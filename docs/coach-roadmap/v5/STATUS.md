@@ -43,3 +43,7 @@ PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA 
 ## 5.7 · kiểm dữ liệu · từ 9187b2c
 
 Đã kiểm quyền từng nguồn, các nhóm liên thông và đường xuất chỉ dùng cục bộ. Thêm 24 câu FL độc lập với bộ chấm cũ, chờ thẩm định.
+
+## 5.7 · giao diện và truy xuất · từ d116b50
+
+Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự động và nút chuyển CPU, cập nhật nhãn 5.7 beta.

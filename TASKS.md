@@ -1122,3 +1122,7 @@ PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA 
 ## 5.7 · kiểm dữ liệu · PC (từ 9187b2c)
 
 Đã kiểm quyền từng nguồn, các nhóm liên thông và đường xuất chỉ dùng cục bộ. Thêm 24 câu FL độc lập với bộ chấm cũ, chờ thẩm định. dataGreen57 17/17, genresGreen 5/5. Ba lượt prepare, audit, export mới nhất đều chặn đúng với exit 2, 0 đủ quyền. Xem DATA.md.
+
+## 5.7 · giao diện và truy xuất · PC (từ d116b50)
+
+Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự động và nút chuyển CPU, cập nhật nhãn 5.7 beta. pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PASS. placementGreen 5/5 Edge, diff PASS. compare57 chạy 150 + 150 + 24 câu mở.

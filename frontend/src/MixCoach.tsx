@@ -616,6 +616,12 @@ export function MixCoach({
               </select>
             </label>
             <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
+            {device==="auto" && model.startsWith("qwen3:8b") && (
+              <div className="modelWarning" role="status">
+                <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
+                <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
+              </div>
+            )}
           </>}
           {!ear && (
             <label>

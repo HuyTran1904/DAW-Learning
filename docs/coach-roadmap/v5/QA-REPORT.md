@@ -43,3 +43,7 @@ proof5 python,diff 21/21. cpu-at98lxyb và cuda-8d_gmley exit 0, chạy liên t�
 ## 5.7 · kiểm dữ liệu · từ 9187b2c
 
 dataGreen57 17/17, genresGreen 5/5. Ba lượt prepare, audit, export mới nhất đều chặn đúng với exit 2, 0 đủ quyền. Xem DATA.md.
+
+## 5.7 · giao diện và truy xuất · từ d116b50
+
+pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PASS. placementGreen 5/5 Edge, diff PASS. compare57 chạy 150 + 150 + 24 câu mở.

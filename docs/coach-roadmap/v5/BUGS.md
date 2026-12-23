@@ -43,3 +43,7 @@ CPU lần đầu khác checksum do thứ tự metadata, đã sửa và chạy l�
 ## 5.7 · kiểm dữ liệu · từ 9187b2c
 
 genresRed FAIL 18/374 vì nhãn thể loại có nhiều định dạng. Đã sửa và kiểm đủ 374. Không có chữ ký hoặc quyền được tạo thay người duyệt.
+
+## 5.7 · giao diện và truy xuất · từ d116b50
+
+placementRed FAIL thiếu cảnh báo. placementGreen qua và đã xem ảnh 1280×720, không gọi model khi đổi tùy chọn. Độ phủ MiniLM thấp, xem RETRIEVAL.md.
