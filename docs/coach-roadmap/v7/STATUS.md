@@ -7,3 +7,7 @@ Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check 
 ## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
 
 Đã thêm hoàn tác một bước trong phiên, định danh bản nhạc trên clip và giữ lệnh cấm khi đổi giọng, tempo hoặc xin nghe. Chưa suy rộng ra người học thật.
+
+## 6.6 · Chín bài phối · từ 473736e
+
+Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn trong FL Studio. Xem AUDIO.md.

@@ -42,6 +42,8 @@ class Continuation:
     clarify: str = ""
     intent: str = ""
     comparison: int|None = None
+    focus: int = 0
+    solo: bool = False
 
     def advance(self,state: Conversation|None) -> Conversation:
         if not self.plan:
@@ -76,6 +78,13 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
             return Continuation(raw,clarify="undo")
         before=state.undo
         return Continuation(f"Viết vòng hợp âm {before.style} {before.bars} ô giọng {before.key} {before.mode}",before,intent="undo")
+    if old and state and state.subject=="compose":
+        sample=re.fullmatch(r"nghe cach phoi(?: ([123]))?( rieng)?",plain)
+        if sample:
+            if not old.style or old.bars<2:
+                return Continuation(raw,clarify="style")
+            return Continuation(f"Viết vòng hợp âm {old.style} {old.bars} ô giọng {old.key} {old.mode}",
+                                old,True,intent="listen",focus=int(sample[1] or 1),solo=bool(sample[2]))
     stop=bool(re.fullmatch(r"(?:dung phat|dung nghe|stop|ngung phat|tat tieng mau)",plain))
     req=slots(raw,daw,old=bool(old and state and state.subject=='compose'),prior=old.model_dump() if old else None)
     if req.missing and req.action in ("compose","change","listen") and not re.search(r"\b(?:so chi nhip|time signature|tep nay|file nay|giay|tap tempo)\b",plain):
@@ -146,7 +155,32 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         result.mix_prompt="Ví dụ hòa âm chung, A/B chỉ so độ ngân. Nghe khoảng nghỉ trước mỗi lần chuyển hợp âm. A ngân dài, B ngắt sớm hơn."
         if span!=plan.bars:
             result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
-        if turn.listen:
+        if turn.focus:
+            from coach.style66 import pair,encode,lesson,validate_pair
+            scores=pair(plan.style,turn.focus,plan.key,plan.mode=="major",plan.tempo,span,turn.solo)
+            if not validate_pair(*scores,plan.style,turn.focus):
+                result.limitations.append("Chưa có khác biệt rõ ở cách xếp này. Thử bài khác hoặc tăng số ô.")
+                return
+            result.style_focus=turn.focus
+            result.style_solo=turn.solo
+            result.clips=[CoachClip(name=name,revision=result.conversation.revision,
+                                    wav=b64encode(wave).decode(),harmony=list(score.labels),
+                                    midi=b64encode(score.midi()).decode())
+                          for name,score,wave in zip(("A · Gốc","B · Biến thể"),scores,encode(*scores),strict=True)]
+            result.demo_seconds=scores[0].seconds
+            result.mode="Bài phối nguyên tác · "+plan.style
+            result.next_action=lesson(plan.style,turn.focus,span)
+            result.mix_prompt="Lặp ô thay đổi và chuyển A/B ở cùng vị trí. Thử mô tả điểm khác trước khi nhìn MIDI."
+            result.explanation=f"Cùng hòa âm 4/4, {plan.tempo} BPM. "+("Chỉ nghe lớp cần so." if turn.solo else "Giữ nguyên nền để so.")
+            if plan.style in {"Modern Pop","Pop Ballad"}:
+                result.explanation+=" Thử với V-Pop, C-Pop hoặc K-Pop rồi hát thử xem phần đệm có che lời không."
+            elif plan.style!="Trap":
+                result.explanation+=" Thử trong Alternative R&B hoặc Pop R&B, giữ lại nếu hợp với quãng giọng hát."
+            else:
+                result.explanation+=" Thử trong melodic trap, bỏ bớt hi-hat nếu nghe lấn giai điệu."
+            result.verify="Nhân đôi pattern trong FL Studio, chỉ sửa một yếu tố rồi chuyển A/B ở cùng mức."
+            result.limitations.append("Đây là một cách thử, không phải quy tắc thể loại. Đã cân năng lượng có trọng số K, cảm nhận vẫn tùy âm sắc.")
+        elif turn.listen:
             labels,waves,duration,files=audition(plan.model_copy(update={"bars":span}))
             result.clips=[CoachClip(revision=result.conversation.revision,name=name,wav=wave,harmony=labels,midi=midi)
                           for name,wave,midi in zip(("A · Ngân dài","B · Ngắt sớm"),waves,files,strict=True)]

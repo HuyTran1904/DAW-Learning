@@ -7,3 +7,7 @@ N01–06 sai đích và phát khi bị cấm, H01 ba style chung PCM/MIDI, Q01 l
 ## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
 
 red65 trên d81c899 đạt 66/120, 282/372 lượt, sai trạng thái 72, hỏi đúng 24/30, vi phạm cấm 6. Giữ oracle 3881db72e5c0e3559ccfb897225a20680e907fac9e85b3d8971ae616c9b2380e.
+
+## 6.6 · Chín bài phối · từ 473736e
+
+red66 thiếu chức năng. redTimbre66 trượt vì thay số lượng hi-hat làm đổi tiếng sau ô 4. Cố định seed theo tick và nốt.

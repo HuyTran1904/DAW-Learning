@@ -1224,3 +1224,7 @@ Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check 
 ## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
 
 Đã thêm hoàn tác một bước trong phiên, định danh bản nhạc trên clip và giữ lệnh cấm khi đổi giọng, tempo hoặc xin nghe. Chưa suy rộng ra người học thật. guard65/final65 316 qua, web65 54 unit, show65 app, pc65 12/12 gồm tải lại, hủy muộn và hai tab. bench65 hai chế độ đều đúng 120/120 chuỗi, 372/372 lượt, hỏi lại 30/30, không phát sai hay sửa sai. p50 23 ms, p95 29 ms. 20 cấu trúc × 6 nền, 60 chuẩn và 60 đối chứng. Không gọi model kể cả khi có qwen2.5:0.5b.
+
+## 6.6 · Chín bài phối · từ 473736e
+
+Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn trong FL Studio. Xem AUDIO.md. green66 177 qua, web66 lint/typecheck/54 unit/build, show66 chạy app, pc66 7/7. Đã xem ảnh Modern Pop. Đánh giá chuyên môn còn BLOCKED.

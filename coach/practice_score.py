@@ -59,7 +59,6 @@ class Score:
     def render(self) -> np.ndarray:
         samples=np.zeros(round(self.seconds*RATE),dtype=np.float64)
         scale=self.seconds*RATE/(4*PPQ*self.bars)
-        rng=np.random.default_rng(36)
         for n in self.notes:
             lo=round(n.tick*scale)
             hi=round((n.tick+n.length)*scale)
@@ -70,6 +69,8 @@ class Score:
                 if n.pitch==36:
                     tone=np.sin(2*np.pi*(52*t+3*(1-np.exp(-42*t))))*np.exp(-15*t)
                 else:
+                    # A fill must leave every other hit identical in A and B.
+                    rng=np.random.default_rng((36,n.tick,n.pitch))
                     noise=rng.standard_normal(len(t))
                     tone=np.diff(noise,prepend=0)*np.exp(-(70 if n.pitch==42 else 24)*t)*.38
             envelope=np.minimum(1,t/.004)*np.minimum(1,(len(t)/RATE-t)/.016)

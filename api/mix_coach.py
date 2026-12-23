@@ -120,6 +120,8 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    style_focus: int = 0
+    style_solo: bool = False
     routing: str = "offline"
     retrieval: str = ""
     fallback: str = ""

@@ -874,6 +874,21 @@ export function MixCoach({
               ))}
             </div>
           )}
+          {answer.conversation?.subject==="compose" && answer.conversation.composition?.style &&
+            answer.conversation.composition.bars>=2 && (
+            <div className="tools styleLessons" role="group" aria-label="Chọn cách nghe">
+              <strong>{answer.style_focus ? "Nghe cách phối" : "Nghe hòa âm"}</strong>
+              <button type="button" onClick={()=>void submit(undefined,"Nghe thử")}>Nghe hòa âm</button>
+              {(answer.conversation.composition.style==="Trap" ? ["Cụm hi-hat","Nhấn nhẹ","Khoảng trống"] :
+                ["Modern Pop","Pop Ballad"].includes(answer.conversation.composition.style) ? ["Điểm vào hook","Đón phách","Chừa chỗ"] :
+                ["Xếp bè","Nốt màu","Rải hợp âm"]).map((name,i)=>(
+                <button type="button" key={name} aria-pressed={answer.style_focus===i+1}
+                  onClick={()=>void submit(undefined,"Nghe cách phối "+(i+1))}>{name}</button>))}
+              {!!answer.style_focus && <button type="button" onClick={()=>void submit(undefined,
+                "Nghe cách phối "+answer.style_focus+(answer.style_solo?"":" riêng"))}>
+                {answer.style_solo?"Trở lại bản phối":"Nghe riêng lớp đang học"}</button>}
+            </div>
+          )}
           {answer.mix_prompt && !answer.demo_seconds && (
             <div className="tools">
               <button type="button" onClick={() => void submit(undefined, "Nghe ví dụ A/B")}>
@@ -896,7 +911,7 @@ export function MixCoach({
           )}
           {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
             <ListeningComparison
-              key={[answer.topic, answer.symbol].join('/')}
+              key={[answer.topic, answer.symbol, answer.conversation?.revision, answer.style_focus, answer.style_solo].join('/')}
               prompt={answer.mix_prompt}
               clips={answer.clips}
               range={[0, answer.demo_seconds]}

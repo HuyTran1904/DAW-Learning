@@ -220,7 +220,8 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
                 trace.reason="Không xác minh được ý định từ Ollama. Dùng bộ đọc nhạc ngoại tuyến."
         q=q.model_copy(update={"local":False})
     if turn.clarify:
-        message={"undo":"Chưa có thay đổi để hoàn tác. Bạn muốn sửa vòng nào?",
+        message={"style":"Bạn muốn thử R&B, Trap hay Modern Pop với vòng từ hai ô trở lên?",
+                 "undo":"Chưa có thay đổi để hoàn tác. Bạn muốn sửa vòng nào?",
                  "base":"Bạn muốn sửa vòng nào? Hãy cho biết giọng, số ô và BPM hiện tại.",
                  "key":"Bạn muốn chuyển sang giọng nào?",
                  "tempo":"Bạn muốn tempo nào từ 40 đến 220 BPM?",

@@ -35,7 +35,7 @@ function analyze(clip: CoachClip) {
     p += 8 + size + (size % 2);
   }
   return {
-    raw: clip.rhythm ? raw : undefined,
+    raw: clip.rhythm || clip.revision ? raw : undefined,
     rms: count ? Math.sqrt(energy / count) : 0,
     shapes: peaks.map((channel) => Array.from(channel, (x, i) =>
       x ? "M" + i + " " + (30 - 29 * x) + "v" + 58 * x : "",
@@ -89,6 +89,8 @@ export function CoachPlayer({
   const steps = grid?.steps ?? score?.melody.length ?? harmony?.length ?? 0;
   const player = useRef<HTMLAudioElement | null>(null);
   const length = range[1] - range[0];
+  const regionRate = rhythmPair && rhythm ? rhythm.bpm :
+    !blind && clips[index].revision && harmony?.length ? 60*harmony.length/length : 0;
   const currentStep = steps
     ? Math.min(steps - 1, Math.floor((position * steps) / length))
     : -1;
@@ -123,8 +125,8 @@ export function CoachPlayer({
     };
   }, [say]);
   function move(time: number) {
-    if (repeatBeat && rhythm) {
-      const [start] = beatWindow(time, rhythm.bpm, length);
+    if (repeatBeat && regionRate) {
+      const [start] = beatWindow(time, regionRate, length);
       if (time >= length) time = start;
       if (player.current && start !== windowRef.current?.[0]) {
         listen(index, time);
@@ -145,8 +147,8 @@ export function CoachPlayer({
     const cursor = time >= length ? 0 : time;
     let wav = clips[i].wav;
     let segment: [number, number] | null = null;
-    if (oneBeat && rhythm && rhythmPair) {
-      const windowRange = beatWindow(cursor, rhythm.bpm, length);
+    if (oneBeat && regionRate) {
+      const windowRange = beatWindow(cursor, regionRate, length);
       const raw = data[i].raw;
       try {
         if (!raw) throw Error();
@@ -462,6 +464,9 @@ export function CoachPlayer({
           />
           Lặp đoạn
         </label>
+        {!!regionRate && !rhythmPair && (
+          <label><input type="checkbox" checked={repeatBeat} onChange={e=>toggleBeat(e.target.checked)} /> Lặp ô đang nghe</label>
+        )}
         {rhythmPair && rhythm && (
           <label>
             <input type="checkbox" checked={repeatBeat} onChange={e => toggleBeat(e.target.checked)} />
