@@ -1049,3 +1049,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] 6773304 lưu phần MIDI và hiển thị. requestsRed 40 lỗi, requestsA 5 lỗi gồm nhầm voicing, requestsB 1 lỗi. routingC qua 119 gồm R01–R12, cách nói khác, trường hợp đổi ý và cặp đối chứng độ dài. pcA 9/9 gồm hai phiên 13,5 và 13,7 giây. parallel351 hai worker qua hai phiên 17,2 và 17,5 giây. Đã xem ảnh R01 đúng Dm B♭ F C.
 - [x] tools.knowledge35 và tools.check_retrieval35 giữ cấu hình mặc định, thêm --daw "FL Studio" và kiểm tra lại đúng tham số. auditDev351 10 ca, dev 150/150 và devFL 149/150. Câu còn thiếu yêu cầu một thao tác Audacity, không tự thay đổi bộ lọc DAW. live351 Edge 159 qua Today → Practice → Studio → Hỏi → phát D9. Đã dừng preview.
 - [ ] edge351 lỗi TypeScript với topic tùy chọn. edge351b đã build, phát hiện role status rỗng trùng thông báo lưu bản xuất. Giữ aria-live và chỉ gán role khi có trạng thái. Cần kiểm lại sau build.
+
+- [x] 79a45a4 ghi nhận định tuyến, công cụ đo và sửa role status. baseline351 qua 2.596 trong 475,34 giây. baselineDialogue qua 50/50, 30/30 ngoài phạm vi, 30/30 làm rõ. Có hai cảnh báo thư viện. Đã xác nhận chỉ thấy FL Studio ASIO và Shared trong thư mục cài đặt thông thường. Không dùng các kết quả này để khẳng định đã thao tác FL Studio.
+- [ ] 3.6 dialogueRed ban đầu 30 lỗi và một kiểm phổ rỗng. Bổ sung điều kiện bắt buộc hai clip, kiểm gốc Dm và tám ô, kiểm xuất MIDI. Bản thử tách riêng experiment-e4d7faf đã qua 89 ca, đang tích hợp vào nhánh.
+
+- [x] edge351b 128/129. Bản 79a45a4 tại fix351 qua lint, typecheck, 53 unit, build, Analyzer và 8 ca Coach 3.5.1. Zoom 125% và 150% xác nhận trong lượt đầy đủ. Linux chưa xác minh.

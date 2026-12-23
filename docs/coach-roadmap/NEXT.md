@@ -1,5 +1,8 @@
 # Tiếp tục Coach PC
 
+## Nhánh feature/daw-learning-4-coach-pc · 2026-12-23
+Đọc docs/DAW-Learning-3.5.1-4.0-Codex-AI-Coach-PC.md và Git. dbfc5af khớp origin lúc bắt đầu. Không push, không thêm ba prompt vào Git. Đã lưu 6773304, 79a45a4. Chạy .venv/Scripts/python -m tools.road40 3.5.1 label catalog,python hoặc web,edge,diff. Mỗi lượt tạo thư mục riêng .local-grading/road40/<bản>/<mốc>-<label>. Xem steps.jsonl. Lệnh probe tools.preview40 chạy ứng dụng và đóng sau khi thử. baseline351 2596 qua. edge351b chạy trên build trước sửa role status, cần kiểm lại Analyzer. 3.6 có api/turn36.py, coach/practice_score.py, tests/test_dialogue36.py. Giữ bản đối chiếu mặc định và --daw "FL Studio". Chỉ chạy held sau khi chốt thuật toán, đọc duy nhất audit tổng hợp. Sau 3.6 tiếp tục 3.7–4.0. Không thay đổi hồ sơ thật.
+
 ## Trạng thái 3.5
 
 Mã ứng dụng 4d229e9 trên feature/daw-learning-3-3-teacher-pc. Xem git status, git diff, git log, đầu STATUS.md và QA-REPORT.md. Hai prompt chưa theo dõi nằm ngoài commit. FL Studio mặc định. PC, không mobile. Bản thử 8839 dùng .local-grading/road35/chordPreview23. Không dùng thư viện cá nhân để kiểm thử. Tách DAW_LIBRARY, DAW_KB, TEMP và TMP cho mỗi nhóm mới. Giữ nguyên log trước.

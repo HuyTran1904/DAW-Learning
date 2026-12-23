@@ -233,3 +233,9 @@ wrapFull230–3 có 5 ca lỗi. Câu “không lấy mọi đầu tiếng” l�
 
 ## 2026-12-23 · Lưu ảnh Edge theo thư mục chạy
 recallPC23 có 95 ca qua, 26 ca lỗi ENOENT. Các bài ghép trực tiếp PC_STAGE vào sau đường dẫn tương đối nên gặp hai tên ổ đĩa khi biến này là đường dẫn tuyệt đối trên Windows. frontend/e2e/capture-path.ts phân biệt thư mục chạy với nhãn tệp. Mười tệp dùng chung hàm thay cho nối chuỗi đó. Không đổi nội dung kiểm hoặc thời gian chờ. shotCheck23 qua TypeScript và thử nhãn tương đối với guess-pc. Xem QA-REPORT.md để đối chiếu lượt đầy đủ.
+
+## 3.5.1 · 6773304 và 79a45a4
+- Trước sửa tick 1440 ở 1,5 giây bị gán ô 2 phách 1. Sau sửa giữ mặc định 4/4 tới khi có sự kiện và từ chối trước khi tính nếu có đổi nhịp. Mã mixed_meter để trình duyệt hướng dẫn tách tệp.
+- Trước sửa đáy tiêu đề ở y=979 tại 1366. Dùng useLayoutEffect đưa nội dung vào vùng nhìn và giữ focus. Lúc đầu gán role status cả khi rỗng tạo hai kết quả cho Analyzer. Chỉ gán khi có thông báo. Sửa trường tùy chọn topic trước khi kiểm tên nhóm.
+- Nhầm số ô với số chỉ nhịp và nhầm mục tiêu xếp bè với sáng tác. Phân tích tác vụ trước, xác minh chương khi truy xuất. Không áp dụng gợi ý viết vòng cho câu hỏi về khoảng cách bè hay phối mức kick.
+- Hai cảnh báo pytest từ starlette/testclient.py dùng bí danh AnyIO và streamlit/elements/vega_charts.py dùng Altair cũ. Vite bỏ chỉ thị use client của react-router. Không sửa gói phụ thuộc hoặc tắt cảnh báo.

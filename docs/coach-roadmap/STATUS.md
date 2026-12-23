@@ -1,5 +1,12 @@
 # Coach PC · Trạng thái nghiệm thu
 
+## 3.5.1 → 4.0 trên PC · 2026-12-23
+| Bản | Trạng thái | Bằng chứng và giới hạn |
+|---|---|---|
+| 3.5.1 | PARTIAL | 6773304 và 79a45a4. Kiểm 48 ca API, MIDI, vị trí, phiên dài, restart Windows. Xem đầu QA-REPORT. Linux chưa chạy. |
+| 3.6 | PARTIAL | Đã tái hiện mất ngữ cảnh và phát triển phiên hội thoại có kiểu. Chưa nghiệm thu. |
+| 3.7–4.0 | NOT_RUN | Chưa nghiệm thu lộ trình, dự án, 42 tình huống và so sánh nhà cung cấp. |
+
 **Chưa phát hành.** Xem bảng 3.3.1–3.5 và nhật ký cuối tệp. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
 
 ## 3.3.1–3.5 trên PC

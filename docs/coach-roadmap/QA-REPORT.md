@@ -1,4 +1,11 @@
 # QA PC · 3.3.1 – 3.5
+
+## 3.5.1 · Windows · 2026-12-23
+Tại .local-grading/road40/3.5.1, head.txt ghi SHA nền và tệp đang thay đổi. Chỉ mục b6d03e050216. CPU, Python 3.11.9, Node 22.22, Edge 159.0.4402.78. Dùng FTS5, không bật Ollama. Đã xác nhận dbfc5af khớp nhánh gốc.
+- meterRed 8 lỗi, meterGreen qua 112 ca. browserRed 7 lỗi, uiGreen qua 7 ca liên quan. Hình uiGreen/results/*1366*/reply-0.png kiểm tiêu đề và thao tác D9 đã vào tầm nhìn. Restart 5 lần sau lượt đầu, không nhân kết quả Windows. Chưa chạy Linux.
+- requestsRed 40 lỗi, requestsA 5 lỗi, requestsB 1 lỗi. routingC qua 119. pcA qua 9, gồm 12 câu gốc và hai ca phiên dài tuần tự. parallel351 qua 2/2 (17,2 và 17,5 giây). Chưa tái hiện vượt 30 giây trên máy này.
+- baseline351 qua 2.596 ca trong 475,34 giây. AuditDev351 qua thêm bộ kiểm công cụ 10/10. Dev 150/150 và 149/150 với FL, MRR@5 1,000 và 0,9933, khớp khi chạy lại. Không dùng dev làm nghiệm thu. live351/pc có ảnh ứng dụng thật khi thử D9 trên dữ liệu riêng. edge351 lỗi typecheck, edge351b build lại thành công, có lỗi vùng status trùng. Xem BUGS.md.
+- edge351b 128/129 trong 9,7 phút, Edge zoom thật 125% và 150% qua. Sau 79a45a4, fix351 chạy lint, typecheck, 53 unit, build và 9/9 ca Edge liên quan trong 36,9 giây, gồm Analyzer. Không cộng thành một lượt toàn bộ.
 <a id="kiem-tra-pc-4d229e9"></a>
 ## Kiểm tra PC trên 4d229e9 · 2026-12-23
 

@@ -25,6 +25,7 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
     npm = ["npm.cmd" if os.name=="nt" else "npm","--prefix","frontend","run"]
     steps = {
         "catalog":[("buildKB",py+["tools.coach_kb","build"])],
+        "dialogues":[(m,py+["tools."+m,"--output",str(run/(m+".json"))]) for m in ("conversations35","eval_scope35")],
         "inventory":[(m,py+["tools."+m]) for m in ("coverage35","study_navigation35")],
         "python":[("pytest",py+["pytest","-q","--tb=short",*cases])],
         "web":[(m.replace(":","-"),npm+[m]) for m in ("lint","typecheck","test:unit","build")],

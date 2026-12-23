@@ -152,3 +152,6 @@ f83794e, d9441c7, f96b8d6, 5d469a3 nâng độ chính xác tìm bài, phân bi�
 - 35121f9 cảnh báo khi đỉnh nội suy gần đầu hoặc cuối vùng WAV. ce4acb3 và ab3a955 mở rộng nhận dạng câu hỏi nhạc lý và thực hành FL Studio bằng tiếng Việt. d16cf5f so hai phiếu chấm trên máy.
 - 71f5d5d giữ đúng hợp âm chín người học nhập khi giải thích và tạo mẫu. 4d229e9 giữ ký hiệu khi mở lại hồ sơ đã lưu. Hồ sơ cũ thiếu ký hiệu vẫn mở bài chung. b486560 chỉ nạp MiniLM khi có thể xếp lại nguồn.
 - Bản thử cục bộ tại 127.0.0.1:8839/studio/analyze dùng thư viện riêng. Không thay đổi cấu hình cá nhân, quyền nhúng hoặc mặc định FL Studio và FTS5. Chưa phát hành do chưa đủ MRR và thẩm định độc lập.
+
+## 3.5.1 beta trên PC
+6773304 sửa MIDI, giữ phản hồi trong tầm nhìn và cập nhật nhãn ứng dụng. 79a45a4 bổ sung hướng dẫn theo mục tiêu, tools.road40 và kiểm riêng FL Studio. Không đổi cơ sở dữ liệu. Dùng .venv/Scripts/python -m tools.road40 3.5.1 preview probe tools.preview40 sau khi build để thử riêng. Không phải bản phát hành.
