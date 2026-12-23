@@ -1,4 +1,23 @@
 # QA PC · 3.3.1 – 3.5
+<a id="kiem-tra-pc-6734eec"></a>
+## Kiểm tra PC trên 6734eec và công cụ 6585bc3 · 2026-12-23
+
+**Chưa đạt điều kiện phát hành.** FL Studio là DAW mặc định. Phiên 127.0.0.1:8837 dùng stablePreview23. Chỉ mục b6d03e050216. Các thư mục kiểm thử thuộc .local-grading/road35.
+
+| Phạm vi | Kết quả đã kiểm | Bằng chứng |
+|---|---|---|
+| Python | 688 + 564 + 644 + 579 = 2.475 qua trên 170 tệp riêng biệt. Thêm 9 ca mới kiểm báo cáo, tổng 2.484 trên 171 tệp. Không cộng lại 3 ca kiểm mô hình. Có cảnh báo phụ thuộc | stableFull230–3, replayFix23 |
+| Frontend | ESLint, TypeScript, Vite, 49 unit qua | repeatBuild23 |
+| Edge PC | 118/118 với 3 worker trong 7 phút. Có zoom 125%, 150%, chuyển hồ sơ, ABX, Loop và kiểm WAV. Thêm 11/11 khi bật cấu hình MiniLM | stablePC23, stableOpt23 |
+| FL Studio | 48 lượt ngoại tuyến ở chiều rộng 1366, 1440, 1536 và 1920. 24 lượt khi bật Ollama ở 1366 và 1440, trong đó 22 lượt dùng Qwen. Không thấy lỗi console, lỗi trang hoặc yêu cầu ra ngoài trong các lượt này | stableOffline23, stableModel23 |
+| Ảnh | Đã xem bước tách kênh và cảnh báo xuất MIDI, lịch ôn Rê thứ, phép đo WAV có đỉnh mẫu và đỉnh nội suy riêng. Chưa kiểm bằng thiết bị đo chuẩn | stableOffline23/fl-export.png, fl-midi-export.png, stablePC23/results với key-recall.png và interpolated.png |
+| Bài và phạm vi | Mở 508/508, 220/220 mục tiêu và câu hỏi FL Studio, 440/440 đổi bài. 30/30 hỏi lại, 30/30 ngoài phạm vi, 50/50 hội thoại | stableGate23 |
+| P3 | Dev 150/150. Held 128/150 đúng đầu, 140/150 trong ba, MRR@5 0,8911. Chạy lại 300 câu trên chỉ mục sạch khớp báo cáo. FAIL vì yêu cầu 0,90 | stableGate23, replayVerify23 |
+| MiniLM | Không tăng thứ hạng ở bộ 150. Bộ FL Studio riêng đạt 19/20 đúng đầu khi bật, 18/20 FTS5 | stableMini23 |
+| Qwen CPU | 50/50 hội thoại qua kiểm tra tự động, 88/100 lượt có mô hình, P95 2,825 giây cho lượt có mô hình. Kiểm liên kết 90 lượt có nguồn | stableReview23 |
+| Phiếu độc lập | NOT_RUN. Kiểm chọn hội thoại đầu, giữa và cuối, hai lượt, mười tiêu chí. Lưu, mở lại và kiểm phiếu trống ở 1366×768 và 1920×1080. Cả hai đều có 0 mục chấm đủ | stableReview23/index.html, stableSheet23 |
+
+Lượt wrapFull23 trước đó có 5 ca lỗi. Đã sửa phủ định khi phân biệt nhịp và đầu tiếng. Một lần mất nguồn khi hỏi tiếp chưa tái hiện trong 120 lượt kiểm đồng thời. Xem BUGS.md. Các kiểm thử tự động không xác nhận tính chính xác sư phạm hoặc mức tiến bộ của người học.
 
 <a id="kiem-tra-pc-4cfef5c"></a>
 ## Kiểm tra PC trên 4cfef5c · 2026-12-23

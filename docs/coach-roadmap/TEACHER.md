@@ -305,13 +305,18 @@ Sau khi luyện, chọn Cần tập lại hoặc Đã tự kiểm tra. Lịch ô
 
 ## Bài thử FL Studio · Hợp âm dẫn về Rê thứ
 Hỏi “Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?”. Thử nghe ẩn tên, hát theo nốt giữa trước khi xem lời giải. Trong Piano roll, đặt A–C–E trong 1,5 giây rồi D–F–A trong 1,5 giây. Sao chép và chỉ nâng C lên C#. Giữ nguyên âm sắc, mức nghe và trường độ. Cách nào khiến bạn chờ nốt D rõ hơn? Ghi lý do hoặc ghi rằng bạn chưa phân biệt được. Cả hai cách kết đều có thể dùng.
-Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được giữ. Bài gốc có thể minh họa bằng La thứ. Lịch mở lại chương, muốn nghe đúng phiên bản Rê thứ thì hỏi lại câu trên. Các âm này là ví dụ tính toán, không phải kết luận về file của bạn. Dùng “So sánh hai ngày” trong lịch để xem lần tự đánh giá cuối mỗi ngày. Nhiều lần nhấn trong một ngày không đại diện cho nhiều ngày học.
+Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được giữ. Bài gốc có thể minh họa bằng La thứ. Khi tự đánh giá bài Rê thứ rồi lưu hồ sơ, lịch ôn giữ ví dụ mới nhất. Với bản lưu cũ thiếu mã ví dụ, hãy hỏi lại câu trên. Các âm này là ví dụ tính toán, không phải kết luận về file của bạn. Dùng “So sánh hai ngày” trong lịch để xem lần tự đánh giá cuối mỗi ngày. Nhiều lần nhấn trong một ngày không đại diện cho nhiều ngày học.
 
-## Phiếu đánh giá cho 4cfef5c
-Mở .local-grading/road35/cleanReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/cleanReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.
+## Phiếu đánh giá cho 6734eec
+Mở .local-grading/road35/stableReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/stableReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.
 
 ## Ôn ví dụ sau khi lưu hồ sơ · 2026-12-23
 Lịch hiện giữ ví dụ mới nhất khi bạn tự đánh giá rồi bấm lưu. Với bài Rê thứ, mở lại hồ sơ, vào Lịch ôn, bấm Ôn ngay, dự đoán nốt nào thay đổi rồi chọn Đối chiếu hướng dẫn. Coach kiểm tra lại chương và tạo âm thanh tại chỗ. Bản lưu cũ hoặc lần tự đánh giá mới không gắn ví dụ vẫn mở bài chung. Cùng chương chỉ tính một kỹ năng. Lịch không đo mức thành thạo và không lưu bản thu.
 
 ## Đo đỉnh trên một đoạn WAV
 Chọn WAV A và hỏi “Đo true peak từ 1 đến 3 giây”. Mở “Vì sao? · Số đo trên tệp” để xem đỉnh mẫu và nội suy 4×. Hỏi “Đo đỉnh mẫu từ 1 đến 3 giây” để kiểm riêng giá trị mẫu. Dùng cùng vùng Playlist, cùng chuỗi hiệu ứng và một đồng hồ đo độc lập để kiểm tra lại tệp xuất. Đỉnh nội suy là ước lượng, nhạy với biên đoạn. Chênh lệch tự nó chưa chứng minh méo nghe được.
+
+## FL Studio · Chuyển một đoạn nhạc sang dự án mới
+1. Trên bản sao, đặt một tiếng gõ ở đầu ô và một nốt bass ở phách sau. Gửi hai nhạc cụ vào hai Insert khác nhau. Hỏi Coach “Làm sao xuất từng kênh Mixer thành WAV riêng?” rồi bật Split mixer tracks khi xuất WAV. Kéo hai tệp vào cùng mốc trong một Playlist trống. Bass vẫn phải đến sau tiếng gõ một phách. Khi so với bản gốc, nghe lại ở cùng độ lớn và tránh cộng thêm một bus đã mang cả hai tiếng.
+2. Nếu muốn sửa từng nốt thay vì giữ tiếng đã thu, thử Export as MIDI file trong Piano roll rồi nhập vào dự án trống. So nốt đầu, trường độ và khoảng lặng. Nhạc cụ mới có thể phát tiếng khác.
+3. Khi cần MIDI nhiều kênh, lưu bản gốc và mở bản sao riêng trước khi dùng Tools → Macros → Prepare for MIDI export. Thao tác thay các nhạc cụ bằng MIDI Out. Xuất MIDI và đóng bản sao mà không ghi đè bản gốc. Xem [hướng dẫn xuất tệp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm) và [Tools](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm) của Image-Line.

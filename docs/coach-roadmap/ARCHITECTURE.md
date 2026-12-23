@@ -98,3 +98,6 @@ Sau f83794e, định dạng Prefs phiên bản 3 có trường example tùy ch�
 
 ## Số đo đỉnh nội suy 4×
 coach/intent.py nhận dạng yêu cầu đo và mục tiêu, giữ chủ đề peak cho xử lý đỉnh. api/mix_coach.py dùng coach.acoustics.interpolated_peak độc lập với giao diện. Tính riêng trên từng bản đầy đủ trong vùng do người học chọn. Giữ mẫu gốc khi phát. Cột đỉnh mẫu và đỉnh nội suy dùng dBFS. Mốc đỉnh nội suy tính từ chỉ số trên lưới 4×, kênh hiển thị bắt đầu từ 1. Khi không có khoảng do người học chỉ định, cửa sổ nghe ngắn quanh đỉnh A khác vùng đo chung ghi trên từng số đo. api/teaching.py giữ chủ đề intersample khi hỏi tiếp ở mốc nghe. api/coaching.py tra lại nguồn ITU. Không đánh đồng giá trị này với kết quả của máy đo chuẩn.
+
+## 2026-12-23 · Kiểm tra báo cáo trên chỉ mục sạch
+Trong 6585bc3, tools.check_retrieval35 kiểm kiểu dữ liệu, mã ca, chương hợp lệ rồi dựng chỉ mục trong thư mục tạm. Từng câu chạy lại qua knowledge.search và API Coach ngoại tuyến. Ba bộ đếm drift so sánh thứ hạng trong năm kết quả, danh sách mã trích dẫn theo thứ tự, và cặp tóm tắt cùng hành động. Nếu có chênh lệch thì đánh dấu FAIL ngay cả khi ngưỡng điểm đạt. Chỉ xuất số tổng hợp. Cùng một lỗi nghiệp vụ có thể lặp ở cả hai lượt, nên tính tái lập chưa xác minh đúng sai về chuyên môn.

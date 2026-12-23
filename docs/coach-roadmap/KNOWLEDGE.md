@@ -109,3 +109,6 @@ Dữ liệu vẫn ở ee04976bcf94. Dùng chữ trong mục tiêu và giải th�
 
 ## 2026-12-23 · Chuyển giọng theo yêu cầu
 4cfef5c giữ chỉ mục ee04976bcf94. Với chương Diatonic Chords in Minor của Robert Hutchinson, nội dung nguồn và phép tính chuyển giọng được phân biệt trên màn hình. Nếu quyền chương bị thu hồi thì hỏi tiếp không phát lại minh họa. Kiểm tra bằng tests/test_minor_dominant35.py. Xem TEACHER.md để nghe lại trong FL Studio.
+
+## 2026-12-23 · Chỉ mục b6d03e050216
+f83794e bổ sung khóa từ điển cho năm mục nhạc lý đã có trong kho. 6734eec cập nhật hai ghi chú tự biên soạn cho fl-export và fl-midi-export cùng liên kết trong practice_cards.json. Đã đối chiếu [hướng dẫn xuất tệp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm) và [Tools](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm) ngày 23-12-2026. Giữ checksum tài liệu thu thập ban đầu, cập nhật dấu kiểm ghi chú, giữ quyền nguồn và số bài. Xác minh thao tác trong sản phẩm của Image-Line còn cần kiểm thực tế.

@@ -143,3 +143,8 @@ cleanMini23 đo Xenova/paraphrase-multilingual-MiniLM-L12-v2, bản 0fef4aa6e0f3
 cleanModel23 qua 14 lượt Edge trên 8835 với tùy chọn Ollama. 12 lần API trả qwen2.5:0.5b, hai lần minh họa Rê thứ dùng phép tính tại chỗ. cleanOffline23 qua 28 lượt, không model. Kiểm tra nguồn đầu, không lẫn số đo, không yêu cầu trình duyệt ra ngoài. Dữ liệu 88/100 lượt có model là phép đo cũ midiFinalReview trên f21f53b.
 
 Đã chạy lại toàn bộ hội thoại trên 4cfef5c trong cleanReview23 bằng tools.teacher_dialogues35. 50/50 qua kiểm tra tự động, 79 lượt lập kế hoạch, chín lượt phản tư, hai lượt ngoại tuyến và mười lượt cần làm rõ. 88 lượt xác minh chạy Qwen trên CPU. P95 2,562 giây trong lúc có kiểm thử khác. 90 lượt có mã nguồn liên kết hợp lệ. Độ chính xác nội dung và tính sư phạm chờ đánh giá riêng.
+
+## 2026-12-23 · 6734eec, chỉ mục b6d03e050216
+- stableMini23 chạy MiniLM đa ngôn ngữ ONNX cục bộ. Trên 150 câu held, FTS5 và chế độ phục vụ đều đạt 128/140/0,8911 theo thứ tự Hit@1, Hit@3 và MRR@5. Dense đơn lẻ không có đích đủ quyền trong 150 câu, dù có 59 nguồn đủ quyền. Hybrid chưa áp dụng bộ lọc phục vụ đạt 128/138/0,8782. Xếp lại riêng đạt 18/18/0,12. Không chuyển mặc định sang mô hình.
+- Trên 20 câu FL Studio tách riêng, FTS5 đạt 18/19/0,925. Hybrid và chế độ phục vụ đạt 19/19/0,95. Bộ nhỏ này không đại diện cho kho 508 bài. P95 249,59 ms với mô hình đã nạp trên bộ FL và 428,14 ms ở lượt thử 150 câu, có tác vụ đồng thời. Đỉnh bộ nhớ tiến trình lượt 150 câu là 602,68 MiB.
+- stableReview23 chạy thật qwen2.5:0.5b CPU trong Ollama. Có 79 lượt lập hướng dẫn, 9 lượt phản hồi, 2 lượt ngoại tuyến và 10 lượt làm rõ. P95 của 88 lượt dùng mô hình là 2,825 giây. 90 lượt kèm nguồn qua kiểm mã. Không dùng kết quả này suy ra chất lượng giải thích.

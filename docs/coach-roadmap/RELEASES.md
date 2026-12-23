@@ -144,3 +144,6 @@ fc1721b khôi phục tìm cụm dài và từ có dấu câu. b8e5ef5 phân bi�
 
 ## 2026-12-23 · 4cfef5c
 b532c78, 32c436b, 7e6a537 và 4cfef5c sửa cách nhận dạng yêu cầu FL Studio, so sánh tự đánh giá theo ngày và minh họa cặp hợp âm theo giọng người học hỏi. Không đổi mô hình mặc định, thư viện cá nhân hoặc quyền nguồn. Cổng thử 8835 dùng dữ liệu tách biệt. Cấu hình pytest chỉ giữ thư mục tạm ca lỗi theo cơ chế của pytest. Chưa phát hành vì P3 FAIL và chưa đủ thẩm định. Xem QA-REPORT.md.
+
+## 2026-12-23 · 6734eec và 6585bc3
+f83794e, d9441c7, f96b8d6, 5d469a3 nâng độ chính xác tìm bài, phân biệt thao tác FL Studio với nhạc lý và tách câu hỏi hướng dẫn khỏi phân tích WAV. b5ce92e giữ mã ví dụ theo lần tự đánh giá. 97cba3d thêm đỉnh nội suy trong báo cáo WAV. 6734eec bổ sung thao tác xuất tệp và sửa phủ định khi phân biệt đầu tiếng với phách. 6585bc3 kiểm lại báo cáo bằng cách chạy lại trên kho sạch. Bản thử 8837 dùng thư viện cách ly. Giữ mặc định FTS5, FL Studio và Ollama tùy chọn. P3 chưa đạt MRR, P9 thiếu đánh giá thực tế, P10 chưa phát hành.

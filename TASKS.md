@@ -986,3 +986,9 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] 6734eec là mã ứng dụng, chỉ mục b6d03e050216. tools/check_retrieval35.py dựng lại chỉ mục trong thư mục tạm, chạy lại từng câu và kiểm thứ hạng, thứ tự nguồn, tóm tắt và hành động. Từ chối kiểu dữ liệu sai. tests/test_retrieval_audit35.py dùng câu mở về xuất WAV. replayRed23 lỗi 9, replayFix23 qua cả 12 gồm 3 ca kiểm mô hình.
 - [x] replayVerify23 kiểm lại hai báo cáo stableGate23. Không có khác biệt ở 150 câu dev và 150 câu held. Hit@1 128, Hit@3 140. MRR@5 0,8911 dưới 0,90 nên lệnh held trả mã 1 đúng dự kiến. Không đọc từng câu hay đáp án đóng băng, không đổi ngưỡng.
 - [ ] P9 chưa có điểm người học hoặc giáo viên. Kiểm phiếu và tổng hợp các nhóm PC.
+
+## 2026-12-23 · Chốt lượt kiểm PC
+- [x] 6734eec và 6585bc3. stableFull230–3 qua 2.475 trên 170 tệp khác nhau, thêm 9 ca mới của tests/test_retrieval_audit35.py qua replayFix23, tổng 2.484. repeatBuild23 qua 49 unit, lint và build. stablePC23 qua 118/118 Edge. stableOpt23 qua 11/11. recordRepeat23 giữ đúng nguồn trong 120/120 hội thoại trên bốn luồng. Một lần trống nguồn trước đó chưa xác định nguyên nhân.
+- [x] stableOffline23 qua 48 lượt và stableModel23 qua 24 lượt, 22 dùng Qwen. Xem ảnh bước xuất MIDI và WAV, bài ôn Rê thứ và đỉnh nội suy. stableGate23 xác nhận mở 508 chương và 440 lần đổi bài FL. stableReview23 qua kiểm tự động 50 hội thoại, 88/100 lượt có mô hình. stableSheet23 lưu và mở lại hai phiếu trống, chưa có thẩm định.
+- [x] Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, ARCHITECTURE, BUGS, RELEASES, TEACHER, KNOWLEDGE, DATA-COVERAGE, MODEL-BENCHMARK trong docs/coach-roadmap.
+- [ ] P3 MRR@5 0,8911, thiếu 0,0089. P9 chưa chấm, P10 chưa phát hành. Không dùng điểm phát triển để thay kiểm độc lập.
