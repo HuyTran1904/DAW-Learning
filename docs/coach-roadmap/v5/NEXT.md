@@ -67,3 +67,7 @@ Cài mới ngoại tuyến từ tệp Git và kiểm tra cửa sổ PC headless.
 ## 5.7 · bàn giao Windows beta · từ 61fc074
 
 Bắt đầu bằng git status -sb và git log -3 --oneline. Đọc phần kết luận ở đầu STATUS.md. Kiểm chứng lại bằng .venv/Scripts/python -m tools.road40 5.7 practiceCheck catalog,probe tools.lesson57. Không đo tiếp tập khóa để dò thứ hạng. Tiếp theo cần dữ liệu mở có chuyên gia kiểm nguồn, phê duyệt độc lập và quyền hợp lệ. Đối chiếu 507 mục chưa kiểm theo DATA.md. Xem PILOT.md để tiếp nhận 12 bài có đồng ý. Chưa thay model mặc định hoặc thuê. Giữ Playwright headless, không dùng GPU đồng thời. Không đưa tệp người học vào Git.
+
+## 5.7 · xuất WAV FL Studio 2026 · từ ac24c4e
+
+Không xem bản xuất của hãng là minh chứng 12 bài pilot. Tiếp tục đối chiếu nguồn và bổ sung bài tập tự soạn.

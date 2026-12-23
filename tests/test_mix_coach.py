@@ -81,3 +81,15 @@ def test_request_bounds_and_source(tmp_path,monkeypatch) -> None:
         assert answer["sources"][0]["id"].startswith("fl-fold:")
         assert answer["lesson_id"]=="stereo_width"
         assert not (tmp_path/"temp.sqlite3").exists()
+
+def test_low_peak_is_no_reason_to_reduce_insert_or_guess_silent_export() -> None:
+    q=Question(question="Đo đỉnh mẫu file này")
+    answer=measure(q,wav("fixed",level=.35),b"",0,None)
+    assert answer.scope=="peak" and answer.observations[0].value < -8
+    assert "hạ mức" not in answer.next_action and "dBFS" in answer.summary
+    assert "giữ" in answer.next_action.casefold() and answer.verify and answer.limitations
+    hot=measure(q,wav("hot"),b"",0,None)
+    assert "giảm gain" in hot.next_action and "-0.00" not in hot.summary
+    silent=measure(q,wav(level=0),b"",0,None)
+    assert silent.scope=="missing" and not silent.clips and silent.observations[0].value==0
+    assert silent.limitations and "xuất" in silent.verify

@@ -67,3 +67,15 @@ Từ ab37a02, cpuFinal570, 571, 572 chạy ba nhóm CPU theo chỉ số tệp tr
 ## 5.7 · bàn giao Windows beta · từ 61fc074
 
 newInstall57 113,944 giây qua trên bản sao từ git ls-files, đường dẫn có dấu cách, Python mới, pip check, npm ci offline, build, chỉ mục và 35 bài, readiness, package, preview Edge. verifyPC57 13/13 trong 44,5 giây với một worker headless, phần mềm, diff sạch. Đã xem ảnh 1366×768 của launcher57 và 1280×720 của placementGreen. Cổng 8765 trống sau khi kiểm tra. Đây là các ca chạy lại có chọn lọc sau pc57 153/153, không cộng trùng.
+
+## Kiểm xuất WAV 23/12 bằng FL Studio 26.2.1.5875
+
+Đã xác định đường dẫn FL64.exe trên ổ D từ đăng ký ứng dụng Windows. Lần rà thư mục chuẩn trên C chỉ nhận diện ASIO. Theo [hướng dẫn xuất tệp Image-Line](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/fformats_save_export.htm), dùng /Ewav /R với đường dẫn tuyệt đối tới bản sao FLP và /O tới thư mục riêng. Đã chạy ẩn, không mở bài cá nhân hoặc đặt lại cấu hình. Hai dự án kiểm thử của hãng, không dùng để huấn luyện. Phiên bản, checksum và thời gian nằm trong render.json dưới .local-grading/road40/5.7.
+
+- 20261223-153546-flKeysPC, FL Keys, mã thoát 0 nhưng cả hai kênh đều im lặng. FAIL nếu dùng làm ví dụ có âm thanh. Chưa kết luận nguyên nhân. Coach yêu cầu kiểm tra vùng phát và đồng hồ Master, không nhận xét âm sắc.
+- 20261223-153616-oscPC, 3OSC, mã thoát 0. PASS. 88.430 khung PCM16 stereo, 44.100 Hz, RMS 0,108012 FS. Đỉnh mẫu −9,04158 dBFS ở 0,251837 giây. Hai phép đọc PCM độc lập bằng Python và Node kiểm giá trị trả về. Không đo true peak hoặc khẳng định chất lượng nghệ thuật.
+- Kiểm lại bằng tools.road40 5.7 <nhãn> catalog,probe tools.verify_fl57 <thư mục 3OSC> <thư mục FL Keys>. Đặt DAW_FACTORY_RENDER và DAW_FACTORY_SILENT lần lượt là đường dẫn tuyệt đối hai thư mục đó để bật export57.spec.ts. Không tải lên, không đưa WAV hay dự án hãng vào Git. Ảnh flEdge57 chỉ dùng nội bộ. Đây là kiểm xuất và nhập lại trong Coach, chưa phải bài học viên hoặc kiểm trọn phiên sáng tác trong FL Studio.
+
+## 5.7 · xuất WAV FL Studio 2026 · từ ac24c4e
+
+renderGreen 13/13 Python, flRead57 PASS, flEdge57 8/8 Edge headless, diff sạch. Đã xem hai ảnh.

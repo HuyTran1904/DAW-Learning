@@ -215,6 +215,8 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
     if not r.peak:
         result = clarify("Đoạn A im lặng.", "Kiểm tra mute và đường từ Insert đến Master rồi xuất lại.")
         result.lesson_id = "signal_flow"
+        result.limitations.append("Chỉ đo vùng đã chọn. Chưa biết đây là khoảng nghỉ chủ ý hay lỗi đường tín hiệu.")
+        result.verify = "Phát cùng vùng ở chế độ Song, xem đồng hồ Master rồi xuất lại và đo cùng mốc."
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
         return result
     topic = intent.skill
@@ -278,9 +280,17 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         if not intent.time:
             lo = max(0.,min(t-0.5,length-1.))
             hi = min(length,lo+1.)
-        result = Advice(scope=topic,lesson_id="gain_staging",summary=f"Đỉnh mẫu A đầu tiên ở {start+t:.3f} s.",
-            limitations=["Đỉnh mẫu không phải đỉnh nội suy và không chứng minh méo nghe được."],
-            next_action="Thử hạ mức Insert trước hiệu ứng quá tải trong Mixer.",verify="So tiếng vỡ tại mốc với bản giảm gain đã cân mức khi nghe.")
+        at_limit = bool(r.rail_hits or r.peak >= 1.)
+        level = f"{20*log10(r.peak):.2f}"
+        if level=="-0.00":
+            level="sát 0"
+        result = Advice(scope=topic, lesson_id="gain_staging",
+            summary=f"Đỉnh mẫu A đạt {level} dBFS lần đầu ở {start+t:.3f} s.",
+            limitations=["Đỉnh mẫu không phải đỉnh nội suy và không chứng minh méo nghe được.",
+                         "Bản xuất không cho biết mức tín hiệu tại từng plugin trước Master."],
+            next_action=("Kiểm tra đồng hồ Insert và Master ở mốc này. Nếu tín hiệu quá tải, thử giảm gain trước tầng đó trên bản sao."
+                         if at_limit else "Giữ nguyên gain và nghe quanh mốc này trong Playlist. Kiểm tra đồng hồ Insert nếu nghe thấy tiếng vỡ."),
+            verify="Xuất lại đúng vùng, cân mức nghe A/B và so tiếng vỡ tại cùng mốc trước khi quyết định chỉnh gain.")
     else:
         result = Advice(scope=topic,lesson_id="mastering",summary="LUFS ước tính độ lớn cảm nhận. RMS mô tả mức hiệu dụng.",
             limitations=["Đo trên đoạn đã chọn. LUFS có thể không xác định nếu quá ngắn hoặc dưới ngưỡng. Không có đích chung cho mọi bài."],

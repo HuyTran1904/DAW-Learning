@@ -67,3 +67,7 @@ Cảnh báo deprecation của Starlette/AnyIO và Streamlit/Altair còn xuất h
 ## 5.7 · bàn giao Windows beta · từ 61fc074
 
 Giữ nguyên hai kết quả truy xuất FAIL. Không có bài pilot, bản xuất FL thật, đánh giá người thật cho 35 bài hoặc dữ liệu huấn luyện đủ quyền. Cài sạch dựa trên cache phụ thuộc của máy, chưa kiểm tra Linux.
+
+## 5.7 · xuất WAV FL Studio 2026 · từ ac24c4e
+
+renderRed FAIL vì gợi ý hạ gain ngay cả khi đỉnh thấp. Đã điều kiện hóa bước sửa và bổ sung giới hạn, kiểm tra nghe lại cho tệp im lặng.

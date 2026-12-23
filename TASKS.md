@@ -1146,3 +1146,7 @@ Backend PASS 2765/2765, gồm toàn bộ 191 tệp kiểm thử đã theo dõi. 
 ## 5.7 · bàn giao Windows beta · PC (từ 61fc074)
 
 Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. Giữ beta, chưa thuê, không phát hành adapter. Chi phí ngoài máy bằng 0 đồng. newInstall57 113,944 giây qua trên bản sao từ git ls-files, đường dẫn có dấu cách, Python mới, pip check, npm ci offline, build, chỉ mục và 35 bài, readiness, package, preview Edge. verifyPC57 13/13 trong 44,5 giây với một worker headless, phần mềm, diff sạch. Đã xem ảnh 1366×768 của launcher57 và 1280×720 của placementGreen. Cổng 8765 trống sau khi kiểm tra. Đây là các ca chạy lại có chọn lọc sau pc57 153/153, không cộng trùng.
+
+## 5.7 · xuất WAV FL Studio 2026 · PC (từ ac24c4e)
+
+Đã xác minh FL Studio 26.2.1.5875 xuất WAV có âm thanh và tải vào Coach. Tách âm thanh có tín hiệu khỏi trường hợp im lặng. renderGreen 13/13 Python, flRead57 PASS, flEdge57 8/8 Edge headless, diff sạch. Đã xem hai ảnh.

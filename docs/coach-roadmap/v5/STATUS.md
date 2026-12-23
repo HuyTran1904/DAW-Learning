@@ -13,7 +13,7 @@ Mốc | Bằng chứng hiện có | Còn thiếu
 5.4 | CLI, schema, kiểm quyền, chia nhóm, tokenizer và baseline. | 0 đủ quyền. Train/dev/test sản phẩm 0/0/0. Chưa chạy fit sản phẩm.
 5.5 | LoRA CPU và QLoRA NF4 RTX 5060, mỗi đường 12 bước trên mô hình thử cực nhỏ. Kiểm resume, reload và rollback. | Linux NOT_RUN. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. [Chi phí ngoài máy 0 đồng](GPU-READINESS.md).
 5.6 | Đo và nghe lại, phân biệt bằng chứng với lựa chọn âm nhạc, công cụ nghe giấu nhãn. | [Pilot thật 0/12](PILOT.md), chưa kiểm thiết bị phát qua winsound.
-5.7 | Ghi nhớ có chọn lọc, ôn theo nhiều ngày, xóa qua hai tab, kiểm launcher và cài sạch Windows. | Chưa có bằng chứng xuất WAV từ FL Studio thật và học viên độc lập.
+5.7 | Ghi nhớ có chọn lọc, ôn theo nhiều ngày, xóa qua hai tab, kiểm launcher và cài sạch Windows. | Đã xác minh xuất WAV thật bằng 3OSC. Chưa có học viên độc lập.
 
 
 
@@ -84,3 +84,7 @@ Backend PASS 2765/2765, gồm toàn bộ 191 tệp kiểm thử đã theo dõi. 
 ## 5.7 · bàn giao Windows beta · từ 61fc074
 
 Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. Giữ beta, chưa thuê, không phát hành adapter. Chi phí ngoài máy bằng 0 đồng.
+
+## 5.7 · xuất WAV FL Studio 2026 · từ ac24c4e
+
+Đã xác minh FL Studio 26.2.1.5875 xuất WAV có âm thanh và tải vào Coach. Tách âm thanh có tín hiệu khỏi trường hợp im lặng.
