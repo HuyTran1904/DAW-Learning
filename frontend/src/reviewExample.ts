@@ -10,8 +10,16 @@ function note(key: string) {
   return key[0].toUpperCase() + key.slice(1).replace("s", "♯").replace("b", "♭");
 }
 
+export function savedNinth(chapter: string, key: unknown): string | undefined {
+  if (typeof key !== "string" || key.length > 20 ||
+      !["ref-mt-howtowritejazzchords", "ref-mt-jazzchordbasics"].includes(chapter)) return;
+  return /^ref-ninth-([A-G][♯♭]?(?:maj|m)?9)$/.exec(key)?.[1];
+}
+
 export function examplePrompt(chapter: string, key: unknown): string | undefined {
   if (typeof key !== "string" || key.length > 48) return;
+  const chord = savedNinth(chapter, key);
+  if (chord) return "Xếp năm nốt của " + chord + " từ thấp lên cao. Nốt nào được thêm vào so với " + chord.slice(0, -1) + "7?";
   const minor = /^ref-minor-([a-g][bs]?)$/.exec(key);
   if (minor && chapter === "ref-mt-diatonicchordsinminor" && minorKeys[minor[1]])
     return "Trong giọng " + minorKeys[minor[1]] + " thứ, đổi một nốt nào để hợp âm bậc năm từ thứ thành trưởng?";

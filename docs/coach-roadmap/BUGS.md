@@ -222,3 +222,11 @@ Trên 1.355 câu tự biên soạn trong tests/teaching_*35.tsv, số lần need
 ## 2026-12-23 · Nguồn, ghi nốt và xuất tệp
 wrapFull230–3 có 5 ca lỗi. Câu “không lấy mọi đầu tiếng” lấn yêu cầu lấy nhịp trong librosa. 6734eec sửa phân biệt yêu cầu khẳng định và phủ định. Một ca hỏi tiếp sau vặn núm trả danh sách trống và một nhóm ví dụ có thêm lỗi nguồn trong lượt chạy đồng thời. recordCheck23 qua 39 ca, stableFull230–3 qua tất cả và recordRepeat23 lặp 120 hội thoại trên bốn luồng dùng cùng chỉ mục, đúng 120/120. Chưa xác định được nguyên nhân một lần mất nguồn. Khi tái hiện, kiểm lỗi đọc chỉ mục, dung lượng và phiên bản dữ liệu trước khi kết luận.
 Ảnh wrapOffline23 cho thấy bài xuất từng Insert thiếu tên tùy chọn dù chọn đúng nguồn. Đã sửa ghi chú xuất WAV, thêm cảnh báo thay nhạc cụ khi chuẩn bị MIDI nhiều kênh, phân biệt xuất riêng một Piano roll. Xem stableOffline23/fl-export.png và fl-midi-export.png. exportRed23 lỗi 4/6 trước sửa, exportFix23 qua 114. Chưa thử xuất trực tiếp bằng FL Studio.
+
+## 2026-12-23 · Sau a258fbd
+- formCheck23 sai hai cách diễn đạt do “la” không dấu và nốt đón. formRetest23 qua 203. prodContext23 phân nhầm chọn gam từ nốt mở rộng và ứng tác. prodContextB23 qua 4. prodVariants23 nhầm “vẫn để” với “vấn đề”. prodVariantsB23 qua cả 57 câu không dấu.
+- soundOffline23 cho thấy D9 bị giải thích bằng G9. ninthRed23 tái hiện năm ca. Đã sửa bằng 71f5d5d. ninthPC23 thiếu thao tác gửi gợi ý. ninthPCb23 sau sửa kiểm đúng D7, D9 và ẩn nhãn khi nghe mù.
+- chordOpt23 qua 10/13. Ba ca chờ 5 giây khi máy đồng thời chạy Python, MiniLM, Ollama và Edge. quickCount23 xác nhận cả ba chỉ có một ứng viên. fastRed23 cho thấy nạp mô hình không cần thiết. b486560 tránh thao tác này. fastOpt23 qua 13/13, cùng thời gian chờ. Không thể quy tất cả độ trễ cho riêng bước nạp mô hình.
+- Cảnh báo biên WAV ở 35121f9 chỉ dựa trên vị trí đỉnh. Xem EVALUATION.md về giới hạn khi xung rơi đúng mẫu cuối.
+
+- recallRed23 xác nhận khi mở lại hồ sơ đã luyện D9, tiêu đề tự ôn lại là “Xếp nốt G9 từ ký hiệu thế nào?”. Bốn kiểm thử mới thất bại. Đã giới hạn mã bài ôn theo chương và ký hiệu. recallGreen23 qua 53 ca giao diện và 9 ca Edge, xem ảnh ninth-recall.png. reviewPC23 chạy lại lint, unit và build, nhưng PowerShell đã hiểu @pc là tham số mảng. Playwright chưa chạy ca nào với lệnh đó. Đã đặt mẫu lọc trong dấu nháy ở recallPC23.

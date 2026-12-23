@@ -307,8 +307,8 @@ Sau khi luyện, chọn Cần tập lại hoặc Đã tự kiểm tra. Lịch ô
 Hỏi “Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?”. Thử nghe ẩn tên, hát theo nốt giữa trước khi xem lời giải. Trong Piano roll, đặt A–C–E trong 1,5 giây rồi D–F–A trong 1,5 giây. Sao chép và chỉ nâng C lên C#. Giữ nguyên âm sắc, mức nghe và trường độ. Cách nào khiến bạn chờ nốt D rõ hơn? Ghi lý do hoặc ghi rằng bạn chưa phân biệt được. Cả hai cách kết đều có thể dùng.
 Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được giữ. Bài gốc có thể minh họa bằng La thứ. Khi tự đánh giá bài Rê thứ rồi lưu hồ sơ, lịch ôn giữ ví dụ mới nhất. Với bản lưu cũ thiếu mã ví dụ, hãy hỏi lại câu trên. Các âm này là ví dụ tính toán, không phải kết luận về file của bạn. Dùng “So sánh hai ngày” trong lịch để xem lần tự đánh giá cuối mỗi ngày. Nhiều lần nhấn trong một ngày không đại diện cho nhiều ngày học.
 
-## Phiếu đánh giá cho 6734eec
-Mở .local-grading/road35/stableReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/stableReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.
+## Phiếu đánh giá cho 71f5d5d
+Mở .local-grading/road35/chordReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/chordReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.
 
 ## Ôn ví dụ sau khi lưu hồ sơ · 2026-12-23
 Lịch hiện giữ ví dụ mới nhất khi bạn tự đánh giá rồi bấm lưu. Với bài Rê thứ, mở lại hồ sơ, vào Lịch ôn, bấm Ôn ngay, dự đoán nốt nào thay đổi rồi chọn Đối chiếu hướng dẫn. Coach kiểm tra lại chương và tạo âm thanh tại chỗ. Bản lưu cũ hoặc lần tự đánh giá mới không gắn ví dụ vẫn mở bài chung. Cùng chương chỉ tính một kỹ năng. Lịch không đo mức thành thạo và không lưu bản thu.
@@ -323,3 +323,19 @@ Chọn WAV A và hỏi “Đo true peak từ 1 đến 3 giây”. Mở “Vì sa
 
 ## Đỉnh sát biên đo
 Nếu Coach báo A hoặc B có đỉnh nội suy sát đầu hoặc cuối, giữ nguyên mức phát, nới vùng chọn ở phía được báo và so cùng mốc trước khi kết luận. Nếu đã chạm cuối tệp, thử xuất lại cùng bản phối có thêm phần đuôi im lặng. Nếu vùng dài hơn chứa đỉnh khác, cần xem lại thời điểm đỉnh trước khi so mức. Đây là kiểm tra độ ổn định, không xác nhận có méo nghe được.
+
+## FL Studio · Nghe riêng nốt chín
+Hỏi “Ký hiệu D9 thì bấm những phím nào?”. Trên Piano roll xếp D – F♯ – A – C – E cùng lúc theo thứ tự từ thấp lên cao. Để E ở quãng trên. Mở Nghe ví dụ A/B. Ở cả A và B, ô đầu là E, ô hai là C. Ô cuối so D7 với D9. Thử nghe giấu đáp án và hát nốt E trước khi nghe hợp âm. Sau đó tắt E trong Piano roll rồi bật lại. Giữ mọi nốt khác và lực nhấn. Thêm nốt có thể làm đổi độ to. Thử lại bằng E♭maj9 hoặc F♯m9 để tránh chỉ nhớ một câu. Ví dụ tính từ ký hiệu, chương nguồn có thể dùng nốt gốc khác.
+
+## Đối chiếu hai phiếu độc lập
+Nút Chưa điền đủ đưa đến tiêu chí trống tiếp theo. Cần xem lại lọc các hội thoại có ít nhất một lựa chọn Cần sửa hoặc Chưa rõ. Mỗi người nên tự đánh giá và lưu riêng trước khi xem nhận xét của người còn lại. Không điền điểm thay người khác. Nếu có hai phiếu thật cùng bộ, lưu chúng ngoài Git rồi chạy từ thư mục gốc với tên tệp tương ứng.
+
+```powershell
+$run = ".local-grading/road35/chordReview23/review"
+.venv/Scripts/python -m tools.review_dialogues35 $run .local-grading/doi-chieu.json --sheet .local-grading/giao-vien.json --compare .local-grading/nguoi-hoc.json
+```
+
+Chọn đường dẫn đầu ra mới ở mỗi lượt. Kết quả không chứa ghi chú. Chỉ tính tỷ lệ đồng thuận trên các cặp đều chọn Đạt hoặc Cần sửa. Hai người cùng yêu cầu sửa cũng là đồng thuận. Xem riêng mục both_change và danh sách revisit. Nếu chưa có cặp quyết định, agreement để trống. identical_marks chỉ cho biết hai dãy điểm trùng nhau. Công cụ không xác minh danh tính hoặc tính độc lập của người chấm.
+
+## Tiếp tục luyện hợp âm chín ở buổi sau
+Sau khi hỏi về D9, chọn Tự đánh giá sau khi luyện rồi lưu mục tiêu và bài ôn. Mở lại đúng hồ sơ và dự án, chọn Lịch ôn → Ôn ngay. Trước khi đối chiếu, thử xếp năm nốt D9 từ trí nhớ. Khi đối chiếu, nghe A là D7 và B là D9 rồi kiểm tra lại nốt được thêm ở trên cùng. Mỗi chương chỉ giữ ví dụ của lần tự đánh giá gần nhất cho lượt ôn tiếp theo. Những lần lưu cũ thiếu ký hiệu chỉ mở chương chung.

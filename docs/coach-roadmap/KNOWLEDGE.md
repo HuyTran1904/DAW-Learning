@@ -112,3 +112,6 @@ Dữ liệu vẫn ở ee04976bcf94. Dùng chữ trong mục tiêu và giải th�
 
 ## 2026-12-23 · Chỉ mục b6d03e050216
 f83794e bổ sung khóa từ điển cho năm mục nhạc lý đã có trong kho. 6734eec cập nhật hai ghi chú tự biên soạn cho fl-export và fl-midi-export cùng liên kết trong practice_cards.json. Đã đối chiếu [hướng dẫn xuất tệp](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm) và [Tools](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm) ngày 23-12-2026. Giữ checksum tài liệu thu thập ban đầu, cập nhật dấu kiểm ghi chú, giữ quyền nguồn và số bài. Xác minh thao tác trong sản phẩm của Image-Line còn cần kiểm thực tế.
+
+## 2026-12-23 · Diễn giải theo ký hiệu
+Giữ b6d03e050216. 71f5d5d tính nốt theo bậc và làm rõ rằng hợp âm trong chương gốc có thể khác yêu cầu. Phần giải thích thay đổi chỉ khi có một chương hợp lệ trong hai chương Jazz Chord Basics hoặc How to Write Jazz Chords. Không gán bản thu hoặc ví dụ tự tính cho tác giả. b486560 chỉ bỏ qua xếp lại khi không thể thay đổi lựa chọn. Bộ lọc quyền vẫn áp dụng.

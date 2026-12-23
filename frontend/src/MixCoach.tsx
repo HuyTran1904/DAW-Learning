@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
-import { examplePrompt } from "./reviewExample";
+import { examplePrompt, savedNinth } from "./reviewExample";
 import { RecallPanel, PracticeComparison } from "./RecallPanel";
 import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
@@ -15,7 +15,7 @@ import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
 
-type ReviewCard = StudyCard & { chapter?: string };
+type ReviewCard = StudyCard & { chapter?: string; symbol?: string };
 
 const flStarters = [
   ["Phát cả bài", "Vì sao bấm Play mà chỉ nghe một Pattern?"],
@@ -248,7 +248,7 @@ export function MixCoach({
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
     if (!card && !shortcut && !b && recall()) return;
     const prompt = card?.prompt ?? shortcut ?? question;
-    const demo = shortcut === "Nghe ví dụ A/B";
+    const demo = shortcut === "Nghe ví dụ A/B" || !!card?.symbol;
     if (picked) {
       setSelection(picked);
       ask(prompt);
@@ -274,12 +274,12 @@ export function MixCoach({
     }, 115000);
     try {
       const body = JSON.stringify({
-        question: card ? "ôn kiến thức" : prompt,
+        question: card?.symbol ? "Nghe ví dụ A/B" : card ? "ôn kiến thức" : prompt,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         daw: ear ? "" : daw,
         editor_choice: editor,
-        ...(card ? { previous: card.topic, marker: [] } : session.current),
+        ...(card ? { previous: card.topic, symbol: card.symbol, marker: [] } : session.current),
         ...Object.fromEntries(
           Object.entries(meter)
             .filter(([, v]) => v !== "")
@@ -332,7 +332,9 @@ export function MixCoach({
       )
         throw Error();
       if (!abort.signal.aborted && card?.chapter &&
-          (result.review_topic !== card.chapter || result.topic !== card.topic || !result.clips?.length)) {
+          (result.topic !== card.topic || !result.clips.length ||
+            (card.symbol ? result.symbol !== card.symbol || result.clips.length !== 2
+              : result.review_topic !== card.chapter))) {
         say("Ví dụ này không còn khớp với bài học. Hãy chọn lại chương trong Tìm bài học.");
         setSelection(undefined);
         return;
@@ -368,14 +370,17 @@ export function MixCoach({
   const guide = answer && practiceGuide(answer);
   function record(repeat: boolean) {
     if (!skill || rated) return;
+    const ninthKey = "ref-ninth-" + answer?.symbol;
+    const example = savedNinth(skill, ninthKey) ? ninthKey
+      : answer?.review_topic && answer.clips?.length && examplePrompt(skill, answer.topic)
+        ? answer.topic : undefined;
     setRated(true);
     setPrefs((p) => ({
       ...p,
       attempts: [
         {
           skill,
-          example: answer?.review_topic && answer.clips?.length && examplePrompt(skill, answer.topic)
-            ? answer.topic : undefined,
+          example,
           title: (comparison
             ? answer?.summary
             : reviewTitle(answer)
@@ -670,8 +675,9 @@ export function MixCoach({
         <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
           const example = currentReview.example;
           const prompt = examplePrompt(card.topic, example);
+          const symbol = savedNinth(card.topic, example);
           chooseCard(example && prompt
-            ? { ...card, chapter: card.topic, topic: example, prompt }
+            ? { ...card, chapter: card.topic, topic: symbol ? card.topic : example, symbol, prompt }
             : card);
         }} />
       )}
