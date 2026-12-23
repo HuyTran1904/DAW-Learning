@@ -11,3 +11,7 @@ Chạy python -m tools.road40 6.5 replay65 probe tools.bench65. Kế tiếp 6.6.
 ## 6.6 · Chín bài phối · từ 473736e
 
 python -m tools.road40 6.6 repeat66 edge style66. Tiếp theo đo bộ mở 6.7.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+python -m tools.road40 6.7 repeat67 catalog,probe tools.open67. Chưa chạy kín. Tiếp 6.8.

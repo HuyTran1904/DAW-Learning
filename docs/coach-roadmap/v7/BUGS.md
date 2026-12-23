@@ -11,3 +11,7 @@ red65 trên d81c899 đạt 66/120, 282/372 lượt, sai trạng thái 72, hỏi 
 ## 6.6 · Chín bài phối · từ 473736e
 
 red66 thiếu chức năng. redTimbre66 trượt vì thay số lượng hi-hat làm đổi tiếng sau ô 4. Cố định seed theo tick và nốt.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+red67 7 lỗi gồm 6 trường hợp cần hỏi lại và thiếu phiên bản mục nguồn. before67 sai chuẩn xuống dòng, đã sửa trước lấy baseline.

@@ -100,6 +100,10 @@ def link_exercise_claims(result: Advice, row: dict) -> None:
 
 def source(r: dict) -> Source:
     return Source(id=r["id"]+":"+r["section"],title=r["title"],section=r["section"],
+                  revision=(r.get("checksum") or kb.digest([r["url"],r["section"],r["note"]]))[:12],
+                  checked=(r.get("checked") or r.get("retrieved_at") or "")[:10],
+                  applicability=("Manual trực tuyến · Đối chiếu phiên bản FL đang cài" if r["id"].startswith("fl-")
+                                 else "Tham khảo theo mục được dẫn"),
                   note=r["note"],author=r["author"],url=citation(r))
 
 
@@ -187,6 +191,16 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
     old=state.composition if state and state.subject=="compose" else None
     prior=old.model_dump() if old else {}
     raw=q.question
+    words=fold(raw)
+    # No installed build number or audio can be inferred from index matches.
+    if re.search(r"\bfl(?: studio)? (?:v(?:ersion)? ?)?20\d\d\b",words):
+        return clarify("Chưa xác minh thao tác cho đúng phiên bản FL này.",
+                       "Xem số bản cài trong About và đối chiếu trợ giúp trực tiếp của cửa sổ đang mở.")
+    if not a and not b and re.search(r"\b(track|bai|mix|nhac|ban thu) (?:cua )?(minh|toi|em)\b",words) and re.search(
+            r"\b(hz|khz|db|dbfs|lufs|dbtp|clipping|clip may lan)\b",words):
+        return clarify("Chưa có bản thu để đo.", "Chọn WAV và đoạn cần kiểm tra. Tách stem nếu muốn đo một nhạc cụ.")
+    if re.search(r"\b(fl studio|ableton live|logic pro|reaper|cubase) (?:hay|hoac|or) (fl studio|ableton live|logic pro|reaper|cubase)\b",words):
+        return clarify("Chưa rõ phần mềm cần thao tác.", "Bạn đang muốn làm bước này trong ứng dụng nào?")
     rules=interpret(raw,prior)
     turn=continue_turn(raw,q.previous,state,q.genre,q.daw)
     used=False

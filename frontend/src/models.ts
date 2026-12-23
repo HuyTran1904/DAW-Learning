@@ -538,6 +538,9 @@ export type SongWrite = {
   song: Song;
 };
 export type Source = {
+  revision?: string;
+  checked?: string;
+  applicability?: string;
   id: string;
   author: string;
   title: string;

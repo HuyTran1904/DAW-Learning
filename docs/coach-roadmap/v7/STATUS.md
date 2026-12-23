@@ -11,3 +11,7 @@ Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check 
 ## 6.6 · Chín bài phối · từ 473736e
 
 Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn trong FL Studio. Xem AUDIO.md.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+Đạt ngưỡng bộ mở. Kiểm 510 mục catalog và 1 metadata MIDI, 501 khớp, 3 BLOCKED, 3 EMPTY, 2 STALE, 1 MISSING. Không cấp quyền mới.

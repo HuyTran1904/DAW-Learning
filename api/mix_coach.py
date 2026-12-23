@@ -66,6 +66,9 @@ class Observation(Model):
 
 
 class Source(Model):
+    revision: str=""
+    checked: str=""
+    applicability: str=""
     id: str
     author: str
     title: str

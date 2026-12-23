@@ -1074,6 +1074,9 @@ export function MixCoach({
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {sourceLabel(s)}
                   </a>
+                  {s.revision && <small className="sourceCoverage">
+                    {s.applicability} · Bản mục {s.revision} · {s.checked ? "Ghi nhận "+s.checked : "Thiếu ngày kiểm"}
+                  </small>}
                   {note && (
                     <span className="sourceNote">
                       {answer.topic?.startsWith("ref-minor-") && "Ví dụ gốc trong bài học · "}

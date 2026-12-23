@@ -11,3 +11,7 @@ guard65/final65 316 qua, web65 54 unit, show65 app, pc65 12/12 gồm tải lại
 ## 6.6 · Chín bài phối · từ 473736e
 
 green66 177 qua, web66 lint/typecheck/54 unit/build, show66 chạy app, pc66 7/7. Đã xem ảnh Modern Pop. Đánh giá chuyên môn còn BLOCKED.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+regress67 54 qua, web67 54 unit/build, show67 app, pc67 13/13. open67 MRR 1 và 0,9933. rank67 0,93519, từ chối 15/15. Xem RETRIEVAL.md.

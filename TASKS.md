@@ -1228,3 +1228,7 @@ Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check 
 ## 6.6 · Chín bài phối · từ 473736e
 
 Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn trong FL Studio. Xem AUDIO.md. green66 177 qua, web66 lint/typecheck/54 unit/build, show66 chạy app, pc66 7/7. Đã xem ảnh Modern Pop. Đánh giá chuyên môn còn BLOCKED.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+Đạt ngưỡng bộ mở. Kiểm 510 mục catalog và 1 metadata MIDI, 501 khớp, 3 BLOCKED, 3 EMPTY, 2 STALE, 1 MISSING. Không cấp quyền mới. regress67 54 qua, web67 54 unit/build, show67 app, pc67 13/13. open67 MRR 1 và 0,9933. rank67 0,93519, từ chối 15/15. Xem RETRIEVAL.md.

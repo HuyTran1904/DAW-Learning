@@ -818,6 +818,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
                 score+=2
             if genre and genre.lower() in str(r["genres"]).lower():
                 score+=.45
+            # Prefer explicitly named multiword sections, without adding unlicensed
+            # candidates or dropping numbers, negations and accidentals from the query.
+            section=fold(r["section"].split(" · ")[0])
+            if len(section.split())>=2 and " "+section+" " in " "+fold(query)+" ":
+                score+=6
             ranked.append(dict(r,score=round(score,3),reason=sorted(matches|bonus|phrases_found|bilingual)))
     ranked.sort(key=lambda r:-r["score"])
     return version,[r for r in ranked if r["score"]>=max(2,ranked[0]["score"]*.44)][:5]
