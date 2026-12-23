@@ -1006,3 +1006,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] ce4acb3 lưu nhạc lý. tests/teaching_studiorequests35.tsv gồm 57 câu tự biên soạn. prodLabRed23 đúng đầu 40/57. prodLabTry23 qua 56/57. prodContext23 còn nhầm giữa ứng tác và chọn âm giai theo nốt mở rộng. prodContextB23 qua 4. prodLabGreen23 đạt 57/57. Sửa “vẫn để thẳng phách” trong coach/intent.py và phân biệt tác vụ trong coach/task_concepts.py. prodVariantsB23 qua 57/57 cả ba cách hỏi, 40/40 với DAW phù hợp. prodRelated23 qua 204 và prodKeep23 qua 1. Kiểm tests/test_concept_index35.py, tests/test_paraphrases35.py và tests/test_scope35.py.
 - [x] soundOffline23 qua 64 lượt Edge trên 4 kích thước PC. soundGate23 vẫn FAIL ở MRR.
 - [ ] Chạy toàn bộ hồi quy, bổ sung đối chiếu hai phiếu chấm độc lập. Không tự chấm.
+
+## 2026-12-23 · Đọc hai phiếu nghiệm thu
+- [x] ab3a955 hoàn tất phần câu hỏi phòng thu. tools/review_dialogues35.html thêm hướng dẫn, nhảy tới mục chưa điền và mục cần xem lại. tools/review_dialogues35.py hỗ trợ --sheet và --compare. Đối chiếu cùng mã bộ hội thoại, không trả ghi chú. Tách chưa chấm, chưa rõ, không áp dụng, bất đồng phạm vi và bất đồng đạt/cần sửa. tests/test_review_pair35.py dùng dữ liệu đơn vị cách ly. pairRed23 thất bại 3 ca trước khi thêm tính năng, pairGreen23 qua 9.
+- [x] soundSheet23 kiểm Edge với hai phiếu trống thật, 500 mục chờ chấm, 0 có quyết định, không tính tỷ lệ. soundPC23 qua 119/119 và soundFull230–3 qua 2.503 trước khi bổ sung bài hợp âm chín.
+- [ ] Chưa có thẩm định của người học và giáo viên. Đang sửa ví dụ G9 bị dùng thay D9.

@@ -17,7 +17,7 @@ aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 p{margin:5px 0 10px}
 strong,a{color:#9fe1eb}
 button,select,textarea{font:inherit;border-radius:8px;background:#23344c;color:inherit;border:1px solid #516984;padding:5px 10px}
-button{cursor:pointer}button:hover{background:#38507a}
+summary{cursor:pointer;color:#9fe1eb}details{margin:8px 0}button{cursor:pointer}button:hover{background:#38507a}
 button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b8aaef}
 label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:7px 0}
 select{max-width:160px}textarea{width:100%;resize:vertical}
@@ -35,13 +35,22 @@ nav{margin-bottom:15px}nav select{flex:auto}
 <nav>
 <button id="prev">← Trước</button>
 <select id="choose" aria-label="Chọn hội thoại"></select>
-<button id="next">Tiếp →</button><output id="progress"></output>
+<button id="next">Tiếp →</button>
+<button id="unfinished">Chưa điền đủ</button>
+<button id="flagged">Cần xem lại</button>
+<output id="progress" role="status"></output>
 </nav>
 <main>
 <section id="dialogue" aria-live="polite"></section>
 <aside>
 <h2>Nhận xét cả hai lượt</h2>
 <small>Đọc hai lượt rồi đánh giá từng tiêu chí. Chọn “Chưa rõ” khi thiếu căn cứ và “Không áp dụng” nếu câu hỏi không cần kỹ năng đó. Mở liên kết để kiểm tra nguồn khi cần.</small>
+<details>
+<summary>Gợi ý cách chấm</summary>
+<p>Đọc câu hỏi rồi kiểm tra câu trả lời có đúng trọng tâm không. Mở nguồn để đối chiếu thao tác, con số và ngoại lệ. Nếu chưa kiểm chứng được, chọn “Chưa rõ”.</p>
+<p>Thử làm theo từng bước. Người mới có biết phải bấm gì và nghe dấu hiệu nào không? Đối chiếu lượt sau với mục tiêu, thể loại và điều kiện ở lượt đầu.</p>
+<p>Nếu cần sửa, ghi rõ lượt, nhận định và cách kiểm tra lại. Đừng ghi thông tin cá nhân.</p>
+</details>
 <div id="fields"></div>
 <label for="note">Dẫn chứng hoặc điều cần sửa</label>
 <textarea maxlength="3000" rows="3" id="note" placeholder="Ghi số lượt và chi tiết cần kiểm tra. Tránh ghi thông tin cá nhân."></textarea>
@@ -64,10 +73,30 @@ const options = {"":"Chưa đánh giá",pass:"Đạt",change:"Cần sửa",unsur
 const keys = Object.keys(labels);
 let index=0,dirty=false,answers=pack.rows.map(()=>Object.fromEntries([...keys,"note"].map(k=>[k,""])));
 const text = (tag,value,parent) => {const node=document.createElement(tag);node.textContent=value;parent.append(node);return node};
+const incomplete=row=>keys.some(k=>!row[k]);
+const flagged=row=>keys.some(k=>row[k]==="change"||row[k]==="unsure");
 function progress(){
-  const full=answers.filter(row=>keys.every(k=>row[k])).length;
-  el("progress").textContent="Đã điền đủ "+full+" / "+pack.rows.length+" hội thoại";
+  const left=answers.filter(incomplete).length;
+  const marked=answers.filter(flagged).length;
+  el("progress").textContent="Đã điền đủ "+(answers.length-left)+" / "+answers.length+" hội thoại";
+  el("unfinished").textContent="Chưa điền đủ ("+left+")";
+  el("flagged").textContent="Cần xem lại ("+marked+")";
+  el("unfinished").disabled=!left;
+  el("flagged").disabled=!marked;
 }
+function jump(matches){
+  for(let step=1;step<=answers.length;step++){
+    const dest=(index+step)%answers.length;
+    if(matches(answers[dest])){
+      show(dest);
+      const field=keys.find(k=>matches===incomplete?!answers[dest][k]:["change","unsure"].includes(answers[dest][k]));
+      el(field).focus();
+      return;
+    }
+  }
+}
+el("unfinished").onclick=()=>jump(incomplete);
+el("flagged").onclick=()=>jump(flagged);
 function changed(key,value){answers[index][key]=value;dirty=true;el("message").textContent="Có thay đổi chưa lưu.";progress()}
 for(const key of keys){
   const label=text("label",labels[key],el("fields"));

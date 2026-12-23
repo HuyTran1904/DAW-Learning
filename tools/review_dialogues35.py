@@ -85,16 +85,65 @@ def summarize(pack: list[list[dict]], sheet: dict) -> dict:
                          if any(row[key] in ("change","unsure") for key in DIMENSIONS)])
 
 
+def compare_sheets(pack: list[list[dict]], first: dict, second: dict) -> dict:
+    """Compare judgments without disclosing notes or claiming reviewer independence."""
+    left, right = (summarize(pack, sheet) for sheet in (first, second))
+    items = {}
+    revisit = set(left["revisit"]) | set(right["revisit"])
+    decisive = matched = pending = 0
+    pairs = list(zip(first["answers"], second["answers"], strict=True))
+    for key in DIMENSIONS:
+        counts = dict(pending=0, uncertain=0, not_applicable=0, applicability_dispute=0,
+                      both_pass=0, both_change=0, disagree=0)
+        for i, (a, b) in enumerate(pairs, 1):
+            marks = {a[key], b[key]}
+            if "" in marks:
+                counts["pending"] += 1
+                pending += 1
+            elif "unsure" in marks:
+                counts["uncertain"] += 1
+            elif marks == {"na"}:
+                counts["not_applicable"] += 1
+            elif "na" in marks:
+                counts["applicability_dispute"] += 1
+                revisit.add(i)
+            else:
+                decisive += 1
+                if len(marks) == 1:
+                    counts["both_" + a[key]] += 1
+                    matched += 1
+                else:
+                    counts["disagree"] += 1
+        items[key] = counts
+    return dict(id=left["id"], dialogues=len(pack), items=items,
+                both_complete=sum(all(a[k] and b[k] for k in DIMENSIONS) for a, b in pairs),
+                pending=pending, both_rated=len(pack) * len(DIMENSIONS) - pending,
+                decisive=decisive, agreement=round(matched / decisive, 4) if decisive else None,
+                identical_marks=all(a[k] == b[k] for a, b in pairs for k in DIMENSIONS),
+                revisit=sorted(revisit))
+
+
+def load_sheet(path: Path) -> dict:
+    if path.stat().st_size > 2_000_000:
+        raise ValueError("oversized review")
+    return json.loads(path.read_text("utf8"))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--sheet", type=Path)
+    parser.add_argument("--compare", type=Path, help="Compare --sheet with a different review file")
     args = parser.parse_args()
+    if args.compare and not args.sheet:
+        parser.error("--compare requires --sheet")
     if args.sheet:
-        if args.sheet.stat().st_size > 2_000_000:
-            raise ValueError("oversized review")
-        sheet = json.loads(args.sheet.read_text("utf8"))
-        exclusive(args.output, summarize(dialogues(args.run),sheet))
+        if args.compare and args.compare.samefile(args.sheet):
+            parser.error("choose two distinct review files")
+        pack = dialogues(args.run)
+        sheet = load_sheet(args.sheet)
+        report = compare_sheets(pack, sheet, load_sheet(args.compare)) if args.compare else summarize(pack, sheet)
+        exclusive(args.output, report)
     else:
         prepare(args.run, args.output)
