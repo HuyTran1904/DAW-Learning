@@ -1,0 +1,37 @@
+{
+  "command": "readiness",
+  "exit": 0,
+  "report": {
+    "status": {
+      "PIPELINE_VERIFIED": "NOT_RUN",
+      "LOCAL_QLORA_VERIFIED": "NOT_RUN",
+      "DATA_READY": "BLOCKED",
+      "RENTAL_PACKAGE_READY": "BLOCKED",
+      "MODEL_ACCEPTED": "NOT_RUN"
+    },
+    "decision": "DO_NOT_RENT",
+    "spent_vnd": 0,
+    "authorized_vnd": 0,
+    "scenario_vnd": 100000,
+    "buffer_percent": 20,
+    "estimates": {
+      "3090": {
+        "total_vnd": null,
+        "max_training_hours": null
+      },
+      "4090": {
+        "total_vnd": null,
+        "max_training_hours": null
+      }
+    },
+    "restrictions": [
+      "gpu_paused",
+      "training_paused",
+      "missing_rights",
+      "no_disjoint_splits",
+      "no_linux_rehearsal",
+      "no_teacher_review"
+    ],
+    "train_steps": null
+  }
+}

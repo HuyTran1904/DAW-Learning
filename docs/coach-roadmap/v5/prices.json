@@ -1,0 +1,30 @@
+{
+  "3090": {
+    "usd_hour": null,
+    "vnd_usd": null,
+    "storage_vnd": null,
+    "transfer_vnd": null,
+    "payment_vnd": null,
+    "setup": null,
+    "download": null,
+    "train": null,
+    "evaluation": null,
+    "save": null,
+    "source": null,
+    "date": null
+  },
+  "4090": {
+    "usd_hour": null,
+    "vnd_usd": null,
+    "storage_vnd": null,
+    "transfer_vnd": null,
+    "payment_vnd": null,
+    "setup": null,
+    "download": null,
+    "train": null,
+    "evaluation": null,
+    "save": null,
+    "source": null,
+    "date": null
+  }
+}

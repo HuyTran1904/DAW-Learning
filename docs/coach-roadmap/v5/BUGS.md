@@ -19,3 +19,7 @@ suite50 PASS 2716 (2 cảnh báo). suite52 bị dừng sau hai lỗi phân loạ
 ## 5.3 · CPU · từ 6ae6a5e
 
 intake53 thiếu revision cho 356 hàng, đã thêm checksum bài. corpus53 lọc nhầm ngày trong phiếu, đã sửa. Thiếu quyền và nhóm độc lập. Chưa đánh giá lại đa ngôn ngữ hoặc tập khóa.
+
+## 5.4–5.5 · chỉ CPU · từ 22d095b
+
+Tạm dừng fine-tuning và CUDA theo yêu cầu. Thiếu quyền, không có lô chính thức. Không có số đo throughput hoặc loss.

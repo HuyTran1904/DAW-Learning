@@ -19,3 +19,7 @@ lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.7
 ## 5.3 · CPU · từ 6ae6a5e
 
 review53 và controls53 exit 0. corpusFix53 python PASS 9/9. open53 catalog,dev,devFL exit 0. Nguồn đầu 150/150 và 149/150, 1 câu FL thiếu nguồn. Phát lại không lệch.
+
+## 5.4–5.5 · chỉ CPU · từ 22d095b
+
+readiness54 PASS 11/11. runs5/doctor-l5klyxh0, readiness-kzir7qzw exit 0. prepare-3n0d18ht, audit-hfmx0fbd, export-b8v_a6k5 exit 2 như yêu cầu. Xem GPU-READINESS.md.

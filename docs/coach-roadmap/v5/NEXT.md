@@ -19,3 +19,7 @@ Chỉ làm việc nhẹ trên CPU. Chạy .venv/Scripts/python -m tools.road40 5
 ## 5.3 · CPU · từ 6ae6a5e
 
 Bảo toàn batch gốc và đối chiếu từng mục trước khi cấp quyền. Bổ sung nhóm tác giả độc lập, phiếu duyệt và đánh giá nguồn. Không dùng tập khóa để sửa.
+
+## 5.4–5.5 · chỉ CPU · từ 22d095b
+
+Giữ dừng. Chưa khóa bộ phụ thuộc, chưa diễn tập fit/resume, chưa có gói thuê. Chỉ kiểm DSP nhỏ và giao diện headless bằng phần mềm.

@@ -19,3 +19,7 @@ PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau s�
 ## 5.3 · CPU · từ 6ae6a5e
 
 PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp đối chứng. Xem DATA.md. FTS5 dev MRR@5 1,0000, devFL 0,9933.
+
+## 5.4–5.5 · chỉ CPU · từ 22d095b
+
+Đã triển khai kiểm tra lô, metadata và dự toán. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. Pipeline huấn luyện, CUDA và đánh giá model NOT_RUN.

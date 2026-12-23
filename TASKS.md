@@ -1098,3 +1098,7 @@ PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau s�
 ## 5.3 · CPU · PC (từ 6ae6a5e)
 
 PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp đối chứng. Xem DATA.md. FTS5 dev MRR@5 1,0000, devFL 0,9933. review53 và controls53 exit 0. corpusFix53 python PASS 9/9. open53 catalog,dev,devFL exit 0. Nguồn đầu 150/150 và 149/150, 1 câu FL thiếu nguồn. Phát lại không lệch.
+
+## 5.4–5.5 · chỉ CPU · PC (từ 22d095b)
+
+Đã triển khai kiểm tra lô, metadata và dự toán. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. Pipeline huấn luyện, CUDA và đánh giá model NOT_RUN. readiness54 PASS 11/11. runs5/doctor-l5klyxh0, readiness-kzir7qzw exit 0. prepare-3n0d18ht, audit-hfmx0fbd, export-b8v_a6k5 exit 2 như yêu cầu. Xem GPU-READINESS.md.
