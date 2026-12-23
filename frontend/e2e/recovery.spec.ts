@@ -5,6 +5,10 @@ test(
   "retry after shutdown and protect stale tab",
   { tag: "@pc" },
   async ({ server, context }) => {
+    // Seven Python cold starts plus the two-tab browser flow. The single
+    // worker baseline already used 26 s. Bound each restart separately.
+    test.setTimeout(60_000);
+    const restart = (n: number) => test.step("Restart "+n, () => server.restart(), {timeout:10_000});
     const [a, b] = await Promise.all([context.newPage(), context.newPage()]);
     for (const page of [a, b]) {
       await page.goto(server.url + "/practice/clap");
@@ -14,7 +18,7 @@ test(
     await a.getByLabel("Sang trái").click();
     await expect(a.getByText("Chưa lưu")).toBeVisible();
     await expect(a.getByText(/Bước 13/)).toBeVisible();
-    await server.restart();
+    await restart(1);
     await a.getByText("Thử lại").click();
     await expect(a.getByText("Đã lưu nháp")).toBeVisible();
     await b.getByLabel("Sang phải").click();
@@ -36,7 +40,7 @@ test(
     const response = await a.request.get(server.url + "/api/v1/home");
     expect((await response.json()).results).toHaveLength(1);
     for (let attempt = 0; attempt < 5; attempt++) {
-      await server.restart();
+      await restart(attempt+2);
       const restored = await a.request.get(server.url + "/api/v1/home");
       expect((await restored.json()).results).toHaveLength(1);
     }

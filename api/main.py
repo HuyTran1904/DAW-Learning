@@ -42,8 +42,11 @@ async def cancellable_coach(request: Request, question: mix_coach.Question, a: b
 
     async def watch() -> None:
         while not client.cancelled:
-            await asyncio.sleep(.1)
-            if await request.is_disconnected():
+            # The route has already consumed the request body. Await the ASGI
+            # event directly: is_disconnected() cancels its poll before a
+            # middleware-wrapped receive can pass an async checkpoint.
+            event = await request.receive()
+            if event["type"] == "http.disconnect":
                 client.cancel()
                 return
 

@@ -1072,3 +1072,7 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - 3.9 · PARTIAL · 42 ca có công thức độc lập qua. Pilot 0/12 và phiếu thẩm định thật NOT_RUN. oracle39 155 qua, pilot39 66 qua (có ca trùng). decide39 qua web và 11/11 Edge, ảnh feedback.png. live39 đã dừng sau kiểm. teacher39 50/50 hội thoại hợp đồng, 79 kế hoạch và 9 câu hỏi thực qua Qwen, 2 lượt offline, 10 hỏi lại. p95 của 88 lượt xác minh là 2,423 s. Phiếu .local-grading/road40/3.9/20261223-103926-a2b491-teacher39/review.html. Chưa có người chấm.
 
 - 4.0 beta · provider A/B/C, kiểm quyền dữ liệu và dự án cho người mới. multi40 có MiniLM 4 lượt, 19/20 Qwen, giữ FTS5. install40 cài offline và mở Edge. journey40 13/13 trên bản cài riêng, freeze40 173/173. Chờ toàn bộ full40, pc40 và kiểm toán cuối.
+
+- Sau 437bd40 · cancel40 còn giữ kết nối. test_disconnect_through_fastapi_middleware đỏ trước sửa (cancelRed40), cancelGreen40 qua 16. Dùng receive sau khi đọc hết body. Lượt cancelPair40 ngắt 47 ms rồi trả đúng hai nguồn với Qwen. checkPC40 chạm giới hạn 30 s riêng recovery sau bước đã đạt mục tiêu, đang kiểm lại với ngân sách cho từng restart.
+
+- 4.0 beta · confirmCancel40 lặp lại 78 ms, Qwen dùng đúng hai chương. checkCancel40 qua 24 ca. recoveryPair40 qua 10/10 ca Edge với hai worker, riêng recovery 28,8 s. Không thay cấu hình truy xuất hoặc bộ đánh giá khóa.

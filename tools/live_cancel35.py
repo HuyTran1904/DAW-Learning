@@ -45,13 +45,18 @@ def main() -> None:
                         raise RuntimeError("Aborted request still connected")
                     sleep(.02)
                 print("disconnect_ms",round((monotonic()-start)*1000),flush=True)
+                # Two names joined by "và" do not specify a comparison.
+                # Ask explicitly on the recovery turn and verify both chapters.
+                compare=Question(question="So sánh Fruity Delay 3 và Fruity Reeverb 2", local=True)
                 r=requests.post(f"http://127.0.0.1:{port}"+endpoint,timeout=100,
-                                headers={"x-classroom":"1","x-question":data})
+                                headers={"x-classroom":"1","x-question":quote(compare.model_dump_json())})
                 r.raise_for_status()
                 answer=r.json()
-                if not answer["model_id"] or len(answer["sources"])!=2:
+                print("next_turn",answer["model_id"],len(answer["sources"]),answer.get("fallback",""),flush=True)
+                if not answer["model_id"]:
                     raise RuntimeError("The next turn did not use the model")
-                print("next_turn",answer["model_id"],len(answer["sources"]))
+                if {row["id"].split(":")[0] for row in answer["sources"]}!={"fl-delay3","fl-verb2"}:
+                    raise RuntimeError("Comparison did not use both requested chapters")
             finally:
                 if server.stdin:
                     server.stdin.close()
