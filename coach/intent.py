@@ -232,6 +232,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if (has("luu|xuat|export|ghi ra|chuyen sang") and re.search(r"\.mid\b",q)
             and not has("wav|mp3|flac|ogg|m4a|audio")):
         return lesson("export","fl-midi-export")
+    # Sending written notes to a different program is distinct from
+    # rendering stems. A WAV request must still follow the audio route.
+    if (has("chuyen|xuat|export|gui") and has("not nhac|cac not|du lieu not|not trong piano roll")
+            and has("phan mem khac|daw khac|may khac|chuong trinh khac")
+            and not has("wav|mp3|flac|ogg|audio|stem|stems|audacity|ableton|nhap|import")):
+        return lesson("export", "fl-midi-export")
     want_files = (has("muon|can|tao|luu|tach|split|lay ra") and has("wav|mp3|flac|ogg|m4a")
                   and has("tung|rieng|tach|split") and has("mixer|inserts?"))
     # Audacity export options have their own manual and terminology.

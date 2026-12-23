@@ -335,3 +335,6 @@ recallPreview trên 8832 dùng thư viện và chỉ mục riêng. recallLayouts
 
 ## 2026-12-23 · Nhắc lại lời giảng
 quoteRed23 tái hiện 11 lỗi trong 14 ca. quoteFix23 còn hai lỗi API do lấy ngữ cảnh trước khi câu trích có “như vậy” hoặc “chỗ đó”. quoteMoreRed23 qua phần trích dẫn, còn năm lỗi thử thao tác MIDI không dấu. quoteIntent23 qua 95/95 sau sửa. quotesCards23 kiểm nội bộ 406 bài sau loại các tiền tố ff, web, live, aud, sc và cs, đạt 406 mục tiêu và 406 câu giải thích đúng chương đầu bằng tìm kiếm trong ngữ cảnh FL Studio. Không dùng làm số liệu độc lập. Quyền, phần mềm và thu hồi vẫn được kiểm riêng.
+
+## 2026-12-23 · Cách diễn đạt mục tiêu
+tests/teaching_openstudio35.tsv có 50 câu do người phát triển viết. Tìm bằng kb.search và kiểm nguồn đầu API với FL Studio trước sửa đúng 25/50 cả có dấu và không dấu, sau sửa 50/50. studioOpenRed23 tái hiện lỗi. openStudioAll23 có 432 + 676 + 660 + 606 qua, một ca thất bại trong test_natural_requests35. Sau khi bỏ dấu, “trong … dưới … dễ” bị hiểu là trống có đuôi đè lên nhau. Thu hẹp điều kiện ADSR trong coach/task_concepts.py và kiểm lại bằng studioVerify23 (50 ca qua), studioOpenVerify23 (một qua). openStudioGate23 trước sửa cuối đúng đầu 127/150, đúng trong ba 139/150 và MRR 0,8844 trên held, FAIL. 150/150 dev, 50/50 hội thoại, 60/60 phạm vi, 508/508 thẻ học và 440/440 lượt đổi chủ đề qua.

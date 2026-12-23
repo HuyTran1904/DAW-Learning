@@ -96,3 +96,14 @@ def test_restated_lesson_cannot_authorize_unavailable_instructions(tmp_path: Pat
     assert not kb.search(prompt + " Trong Ableton Live.", tmp_path, daw="FL Studio")[1]
     kb.remove("fl-step-roll", tmp_path)
     assert not kb.search(prompt, tmp_path, daw="FL Studio")[1]
+
+@pytest.mark.parametrize("text", [
+    "Trong 3/4 số ở phía dưới nói cho mình điều gì?",
+    "Bật Smart Disable trong FL có làm thay đổi dải dưới?",
+    "Trộn trống kick với sub trong trap cho bớt tranh dải dưới",
+])
+def test_lower_range_is_not_a_drum_tail(text: str) -> None:
+    from coach.task_concepts import facets
+
+    for query in (text, fold(text)):
+        assert "ADSR & Filtering" not in facets(query + " Cho em một ví dụ dễ hiểu.")

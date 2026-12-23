@@ -930,3 +930,6 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-23 · Trích dẫn bài giảng và thử MIDI
 - [x] Nhận diện nguyên lời giải với yêu cầu giải thích, kiểm DAW và quyền chương, không mở lại số đo mono cũ. Tách bộ tiếng trống khỏi thao tác bỏ tiếng. Thử MIDI Out không dấu khi có thao tác cụ thể. quoteIntent23 qua 95/95. quotesCards23 đúng đầu 406/406 mục tiêu và 406/406 giải thích trên tập nội bộ.
 - [ ] Kiểm các yêu cầu mở của người mới và cổng truy xuất độc lập. Không gộp điểm khớp nguyên văn vào nghiệm thu.
+
+- [x] b532c78 sửa trích đoạn nguyên văn. Thêm 50 câu mở FL Studio và nhạc lý cho cách diễn đạt mục tiêu. 25/50 lên 50/50 cả hai kiểu gõ. Hồi quy ban đầu có một lỗi ở test_natural_requests35. Sau sửa, studioVerify23 qua 50/50. Cần xác minh lại toàn bộ sau thay đổi cuối.
+- [ ] Bổ sung đối chiếu tự đánh giá nhiều ngày và làm rõ các yêu cầu nhạc lý trong hợp âm.

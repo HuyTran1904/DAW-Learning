@@ -538,7 +538,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     action=phrases(action_words(query[:500]))
     export_audio=bool(action & {"xuat","export","render","stems","stem","split mixer","tach kenh","tach tung","tach rieng","tach moi","tach cac kenh","tach mixer"})
     export_audio |= intent.source in {"fl-export","fl-render"}
-    export_notes=bool(action & {"midi","mid"}) and bool(
+    export_notes=intent.source == "fl-midi-export" or bool(action & {"midi","mid"}) and bool(
         action & {"luu","xuat","export","ghi ra","file mid","tep mid","chuyen sang","midi file","phan mem khac"}
         or re.search(r"\.mid\b",query,re.I))
     if action & {"import","nhap","nap","keo vao","mo tep","mo file"} and not action & {"export","xuat","ghi ra","luu"}:
@@ -621,6 +621,11 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
             return generation, selected
     matches_by_section=matching_sections(query[:500])
     relations=facets(query, daw=preferred, genre=genre)
+    # "muốn hợp âm" states a wish. It is not "mượn hợp âm"
+    # (modal interchange). Keep an actual borrowing elsewhere in the question.
+    wish = "muốn hợp âm" in query.casefold() and "mượn hợp âm" not in query.casefold()
+    if wish:
+        matches_by_section.get("Mode Mixture", set()).discard("muon hop am")
     if "Inversion of Intervals Explained" in relations:
         # A request to name the resulting interval is about inversion.
         matches_by_section.pop("Introduction to Intervals", None)
@@ -645,6 +650,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     if {"dich","sang"}<=tokens and "tieng" in old.words(query) and not tokens&{"not","phach","nhip","bpm"}:
         return version,[]
     concepts=phrases(query) | declared
+    if wish:
+        concepts.discard("muon hop am")
     if "trong am" not in original:
         concepts.discard("trong am")
     math_terms={"phuong trinh","can bac","so nguyen","ham so","dao ham"}&concepts
