@@ -35,3 +35,7 @@ Cảnh báo Vite chunk chính 569,32 kB. Chưa chạy lại toàn bộ PC/backen
 ## 5.7 · GPU có giám sát · từ 4f8c5dd
 
 Chưa kết luận nguyên nhân màn hình chớp. Phép phân loại riêng chỉ đạt 9/17. Không tự đổi mặc định.
+
+## 5.5 · diễn tập sau cấp phép · từ 8ae348e
+
+CPU lần đầu khác checksum do thứ tự metadata, đã sửa và chạy lại. Không có bằng chứng model sản phẩm tốt hơn. Không có dữ liệu đủ quyền, không thuê GPU.

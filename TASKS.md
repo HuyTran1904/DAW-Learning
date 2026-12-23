@@ -1114,3 +1114,7 @@ Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay
 ## 5.7 · GPU có giám sát · PC (từ 4f8c5dd)
 
 Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải phóng sau từng lượt, không nạp 8B. Cài lại .ml5 xong, pip check PASS. smallGpu và guarded4 probe exit 0, guardTests PASS 10/10. 82/82 đúng nguồn hoặc trạng thái, 67/69 lượt gọi được xác minh, 2 dự phòng. Xem MODELS.md và DISPLAY.md.
+
+## 5.5 · diễn tập sau cấp phép · PC (từ 8ae348e)
+
+PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA CPU, QLoRA 4-bit RTX 5060 và rollback. DATA_READY và RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. proof5 python,diff 21/21. cpu-at98lxyb và cuda-8d_gmley exit 0, chạy liên tục và dừng ở bước 6 rồi tiếp tục đến 12. readiness-ozzvtvjr exit 0. offlineAfter5 82/82. Xem GPU-READINESS.md.

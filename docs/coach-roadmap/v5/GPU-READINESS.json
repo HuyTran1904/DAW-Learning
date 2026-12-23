@@ -3,11 +3,43 @@
   "exit": 0,
   "report": {
     "status": {
-      "PIPELINE_VERIFIED": "NOT_RUN",
-      "LOCAL_QLORA_VERIFIED": "NOT_RUN",
+      "PIPELINE_VERIFIED": "PASS",
+      "LOCAL_QLORA_VERIFIED": "PASS",
       "DATA_READY": "BLOCKED",
       "RENTAL_PACKAGE_READY": "BLOCKED",
       "MODEL_ACCEPTED": "NOT_RUN"
+    },
+    "evidence": {
+      "cpu": {
+        "run": "cpu-at98lxyb",
+        "fixture": true,
+        "steps": 12,
+        "resume_from": 6,
+        "base": "fixture/random-qwen2-tiny-v1",
+        "device": "cpu",
+        "torch": "2.8.0+cu128",
+        "loss": [
+          3.543972969055176,
+          3.180231809616089
+        ],
+        "adapter": "bbb1a0364f011b57ed52f4383fb1c4270ccec098b65ef7835c82439a6c0c84fa",
+        "peak_allocated_bytes": null
+      },
+      "cuda": {
+        "run": "cuda-8d_gmley",
+        "fixture": true,
+        "steps": 12,
+        "resume_from": 6,
+        "base": "fixture/random-qwen2-tiny-v1",
+        "device": "NVIDIA GeForce RTX 5060",
+        "torch": "2.8.0+cu128",
+        "loss": [
+          3.529110312461853,
+          3.184743642807007
+        ],
+        "adapter": "0af2621f8581be4cfed4369fc118d8528f493798ed7f05be04fbaaa0c6921cd9",
+        "peak_allocated_bytes": 68297216
+      }
     },
     "decision": "DO_NOT_RENT",
     "spent_vnd": 0,
@@ -25,8 +57,6 @@
       }
     },
     "restrictions": [
-      "gpu_paused",
-      "training_paused",
       "missing_rights",
       "no_disjoint_splits",
       "no_linux_rehearsal",

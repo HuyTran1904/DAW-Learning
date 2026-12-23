@@ -35,3 +35,7 @@ light57 typecheck, unit 54/54 và build PASS. tabs57 edge,diff PASS 2/2 (1 worke
 ## 5.7 · GPU có giám sát · từ 4f8c5dd
 
 smallGpu và guarded4 probe exit 0, guardTests PASS 10/10. 82/82 đúng nguồn hoặc trạng thái, 67/69 lượt gọi được xác minh, 2 dự phòng. Xem MODELS.md và DISPLAY.md.
+
+## 5.5 · diễn tập sau cấp phép · từ 8ae348e
+
+proof5 python,diff 21/21. cpu-at98lxyb và cuda-8d_gmley exit 0, chạy liên tục và dừng ở bước 6 rồi tiếp tục đến 12. readiness-ozzvtvjr exit 0. offlineAfter5 82/82. Xem GPU-READINESS.md.

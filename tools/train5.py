@@ -38,10 +38,45 @@ def estimate(data: dict) -> dict:
     return dict(total_vnd=total,max_training_hours=int(available*100)/100)
 
 
-def readiness(prices: dict) -> dict:
-    return dict(status=STATUS,decision="DO_NOT_RENT",spent_vnd=0,authorized_vnd=0,
+def evidence(folder: Path,device: str) -> dict:
+    from .rehearsal5 import ROOT as scope,config,digest,STEPS,MID
+    if folder.resolve().parent!=scope:
+        raise ValueError("only local fixture evidence")
+    proof=json.loads((folder/"verified.json").read_bytes())
+    if proof["config"]!=config(device) or proof["status"]!="PASS":
+        raise ValueError("stale control")
+    rows={}
+    for stage in ("continuous","stop","resume","reload"):
+        path=folder/stage
+        row=json.loads((path/"step.json").read_bytes())
+        if (row["config"]!=proof["config"] or row["step"]!=(MID if stage=="stop" else STEPS)
+                or row["rollback"]!=row["baseline"] or row["baseline"]!=proof["baseline"]
+                or row["sha256"]!=digest((path/"state.safetensors").read_bytes())
+                or row["adapter_sha256"]!=digest((path/"fixture-only.safetensors").read_bytes())
+                or stage!="stop" and (row["adapter_sha256"]!=proof["adapter"] or row["final"]!=proof["final"])):
+            raise ValueError("inconsistent proof")
+        rows[stage]=row
+    full=rows["continuous"]
+    if (len(full["loss"])!=STEPS or full["loss"]!=rows["stop"]["loss"]+rows["resume"]["loss"]
+            or not all(isfinite(x) for x in full["loss"])):
+        raise ValueError("incomplete rehearsal")
+    return dict(run=folder.name,fixture=True,steps=STEPS,resume_from=MID,base=proof["config"]["base"],
+                device=full["device"],torch=full["torch"],loss=[full["loss"][0],full["loss"][-1]],
+                adapter=proof["adapter"],peak_allocated_bytes=full["peak_bytes"])
+
+
+def readiness(prices: dict,cpu: Path|None=None,cuda: Path|None=None) -> dict:
+    status=STATUS.copy()
+    verified={}
+    if cpu:
+        verified["cpu"]=evidence(cpu,"cpu")
+        status["PIPELINE_VERIFIED"]="PASS"
+    if cuda:
+        verified["cuda"]=evidence(cuda,"cuda")
+        status["LOCAL_QLORA_VERIFIED"]="PASS"
+    return dict(status=status,evidence=verified,decision="DO_NOT_RENT",spent_vnd=0,authorized_vnd=0,
         scenario_vnd=BUDGET,buffer_percent=20,estimates={key:estimate(prices[key]) for key in ("3090","4090")},
-        restrictions=["gpu_paused","training_paused","missing_rights","no_disjoint_splits",
+        restrictions=["missing_rights","no_disjoint_splits",
                       "no_linux_rehearsal","no_teacher_review"],train_steps=None)
 
 
@@ -98,6 +133,8 @@ def main() -> int:
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("command",choices=["doctor","prepare","audit","export","readiness"])
     cli.add_argument("--folder",type=Path)
+    cli.add_argument("--cpu-proof",type=Path)
+    cli.add_argument("--cuda-proof",type=Path)
     cli.add_argument("--prices",type=Path,default=Path("docs/coach-roadmap/v5/prices.json"))
     args=cli.parse_args()
     root=Path("runs5")
@@ -107,7 +144,7 @@ def main() -> int:
         if args.command=="doctor":
             report=doctor()
         elif args.command=="readiness":
-            report=readiness(json.loads(args.prices.read_text("utf8")))
+            report=readiness(json.loads(args.prices.read_text("utf8")),args.cpu_proof,args.cuda_proof)
         elif not args.folder:
             raise ValueError("missing folder")
         else:

@@ -35,3 +35,7 @@ Giữ beta. Cần xác nhận FL và người duyệt khi có bài hợp lệ. G
 ## 5.7 · GPU có giám sát · từ 4f8c5dd
 
 Chỉ chạy tuần tự. Edge headless một worker tắt GPU. Phép đo 4B đã hoàn thành, không cần chạy lại. Không bật cờ GPU toàn hệ thống.
+
+## 5.5 · diễn tập sau cấp phép · từ 8ae348e
+
+Đã cho phép dùng lại GPU cục bộ. Không thay thiết lập hệ thống. Giữ Edge headless tắt GPU một worker, chạy riêng biệt. Còn thiếu phê duyệt dữ liệu, huấn luyện sản phẩm, quy trình Linux, nghiệm thu PC toàn bộ, người thật và đánh giá khóa. Không phát hành hoặc thuê GPU.

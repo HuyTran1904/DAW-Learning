@@ -32,3 +32,16 @@ def test_review_is_not_training(tmp_path: Path,monkeypatch: pytest.MonkeyPatch) 
     (review/"queue.json").write_text("[]",encoding="utf8")
     with pytest.raises(ValueError):
         train5.audit(review)
+
+def test_proof_is_bound_to_the_fixture(tmp_path: Path,monkeypatch: pytest.MonkeyPatch) -> None:
+    from tools import rehearsal5
+    monkeypatch.setattr(rehearsal5,"ROOT",tmp_path)
+    folder=tmp_path/"run"
+    folder.mkdir()
+    rehearsal5.write(folder/"verified.json",dict(status="PASS",config=rehearsal5.config("cpu")))
+    with pytest.raises(ValueError,match="stale"):
+        train5.evidence(folder,"cuda")
+    with pytest.raises(FileNotFoundError):
+        train5.evidence(folder,"cpu")
+    with pytest.raises(ValueError,match="fixture"):
+        train5.evidence(tmp_path.parent,"cpu")
