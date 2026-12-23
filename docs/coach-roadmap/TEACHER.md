@@ -339,3 +339,6 @@ Chọn đường dẫn đầu ra mới ở mỗi lượt. Kết quả không ch�
 
 ## Tiếp tục luyện hợp âm chín ở buổi sau
 Sau khi hỏi về D9, chọn Tự đánh giá sau khi luyện rồi lưu mục tiêu và bài ôn. Mở lại đúng hồ sơ và dự án, chọn Lịch ôn → Ôn ngay. Trước khi đối chiếu, thử xếp năm nốt D9 từ trí nhớ. Khi đối chiếu, nghe A là D7 và B là D9 rồi kiểm tra lại nốt được thêm ở trên cùng. Mỗi chương chỉ giữ ví dụ của lần tự đánh giá gần nhất cho lượt ôn tiếp theo. Những lần lưu cũ thiếu ký hiệu chỉ mở chương chung.
+
+## 3.6 · Tự làm vòng tám ô
+Thử “Làm R&B 4 ô Rê thứ”, “cho dễ đánh hơn”, “đổi sang 8 ô”, “thử nghe”, “giờ làm trống”, “quay lại hợp âm”. Với bản dễ, dùng hai nốt dưới rồi thêm bậc năm nếu cần. So độ ngân ở cùng BPM. Để mở lại, chọn hồ sơ và dự án trước khi hỏi, bấm Thêm vòng vào bản nháp rồi Lưu mục tiêu và bài ôn. Buổi sau chọn Mở hồ sơ và Tập tiếp vòng hợp âm. Chỉ lưu thông số vòng đã chọn. Không tự lưu câu hội thoại hoặc bản thu.

@@ -1,5 +1,8 @@
 # Tiếp tục Coach PC
 
+## 3.6 → 3.7 trên feature/daw-learning-4-coach-pc
+ed01cb3 thêm trạng thái hội thoại ngắn, bản nháp hợp âm và A/B. Đọc AGENTS.md và git status. full36, pc36 trong .local-grading/road40/3.6 đã qua 2632 Python, 131 Edge. Không sửa nguồn theo kết quả held. gate36 và gateFL36 trả 1 do không đủ điểm, xem EVALUATION. Chuyển sang 3.7, kiểm kê lộ trình và nguồn đang có, tạo bài đặc thù và audio/MIDI từ cùng bản nhạc. Sau đó 3.8, 3.9, 4.0. Không trộn dữ liệu thật.
+
 ## Nhánh feature/daw-learning-4-coach-pc · 2026-12-23
 Đọc docs/DAW-Learning-3.5.1-4.0-Codex-AI-Coach-PC.md và Git. dbfc5af khớp origin lúc bắt đầu. Không push, không thêm ba prompt vào Git. Đã lưu 6773304, 79a45a4. Chạy .venv/Scripts/python -m tools.road40 3.5.1 label catalog,python hoặc web,edge,diff. Mỗi lượt tạo thư mục riêng .local-grading/road40/<bản>/<mốc>-<label>. Xem steps.jsonl. Lệnh probe tools.preview40 chạy ứng dụng và đóng sau khi thử. baseline351 2596 qua. edge351b chạy trên build trước sửa role status, cần kiểm lại Analyzer. 3.6 có api/turn36.py, coach/practice_score.py, tests/test_dialogue36.py. Giữ bản đối chiếu mặc định và --daw "FL Studio". Chỉ chạy held sau khi chốt thuật toán, đọc duy nhất audit tổng hợp. Sau 3.6 tiếp tục 3.7–4.0. Không thay đổi hồ sơ thật.
 

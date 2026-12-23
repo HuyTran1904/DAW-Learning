@@ -317,3 +317,13 @@ Xung tại biên khối 65.536 lệch tới 0,4673 dB ở 88,2 kHz. Xung 0,8 duy
 - fastMini23 cho biết 12 nguồn đích ở hạng 2 đến 5, sáu không có trong nhóm kết quả dù có ứng viên khác, bốn lượt không có ứng viên. Chỉ 59 bài đủ điều kiện nhúng và không có nguồn đích nào trong bộ 150 thuộc nhóm này. Không đọc từng câu held để sửa mã. Xem MODEL-BENCHMARK.md.
 - Các câu phát triển mới trong tests/teaching_hearform35.tsv và tests/teaching_studiorequests35.tsv đạt 51/51 và 57/57 từ 25/51 và 40/57 ban đầu. Đây là bộ mở dùng để sửa lỗi. Các biến thể không dấu và câu dẫn chỉ kiểm độ ổn định.
 - chordReview23 kiểm tự động 50/50 hội thoại hai lượt. 90 lượt có mã nguồn hợp lệ. chordSheet23 kiểm thao tác trên hai kích thước màn hình. Đối chiếu hai bản trống có 500 cặp tiêu chí chưa quyết định, không tính tỷ lệ đồng thuận. Đánh giá độc lập còn NOT_RUN.
+
+## 3.6 · FTS5 cùng chỉ mục b6d03e050216
+| Cấu hình | Hit@1 | Hit@3 | MRR@5 | Nguồn chính | Khác | Thiếu |
+|---|---|---|---|---|---|---|
+| Mặc định trước | 128 | 140 | 0,8911 | 127 | 18 | 5 |
+| gate36 sau | 128 | 140 | 0,8911 | 126 | 18 | 6 |
+| FL trước, theo bàn giao | 126 | 139 | 0,8811 | 125 | 20 | 5 |
+| gateFL36 sau | 126 | 139 | 0,8811 | 124 | 21 | 5 |
+
+Mỗi hàng 150 câu held. Cả hai bản mới FAIL mã 1. Mặc định thiếu MRR, FL thiếu cả Hit@1 và MRR. Hai cấu hình đều giảm một câu dùng đúng nguồn chính mặc dù thứ hạng tìm kiếm tổng hợp không đổi. Không suy diễn nguyên nhân theo từng câu. Không có mã trích dẫn lạ hoặc lệch khi chạy lại. Dev 150/150, FL 149/150, không thay đổi so với auditDev351. Cần câu mở độc lập được xác nhận bởi người dùng FL để đánh giá các lựa chọn hành động, chưa có bộ như vậy. Không mở dữ liệu held hay dò lỗi qua nhiều lần chấm.

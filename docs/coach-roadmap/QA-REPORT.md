@@ -1,5 +1,8 @@
 # QA PC · 3.3.1 – 3.5
 
+## 3.6 · ed01cb3
+Trong .local-grading/road40/3.6, dialogueRed tái hiện 30 lỗi. Một ca kiểm phổ chưa yêu cầu đủ hai mẫu, đã thêm điều kiện bắt buộc. talk36 qua 114 gồm 30 hội thoại, kiểm MIDI và phổ, thêm 50/50 hội thoại cũ, 30/30 ngoài phạm vi và 30/30 hỏi lại. web36 lint, typecheck, 53 unit, build, 5/5 Edge. Xem web36/results/*carries*/loop.png. live36 kiểm thực tế bằng Edge 159 ở 1366×768 và dừng máy chủ. Tìm kiếm còn FAIL, xem EVALUATION.md. Chưa có phiếu chuyên môn.
+
 ## 3.5.1 · Windows · 2026-12-23
 Tại .local-grading/road40/3.5.1, head.txt ghi SHA nền và tệp đang thay đổi. Chỉ mục b6d03e050216. CPU, Python 3.11.9, Node 22.22, Edge 159.0.4402.78. Dùng FTS5, không bật Ollama. Đã xác nhận dbfc5af khớp nhánh gốc.
 - meterRed 8 lỗi, meterGreen qua 112 ca. browserRed 7 lỗi, uiGreen qua 7 ca liên quan. Hình uiGreen/results/*1366*/reply-0.png kiểm tiêu đề và thao tác D9 đã vào tầm nhìn. Restart 5 lần sau lượt đầu, không nhân kết quả Windows. Chưa chạy Linux.
@@ -409,3 +412,5 @@ tests/teaching_openstudio35.tsv có 50 câu do người phát triển viết. T�
 
 ## 2026-12-23 · Hai ngày tự luyện
 dayRed23 có hai unit lỗi trước sửa. daysBuild23 lint, TypeScript, build và 39 unit qua. dayPC23 qua 3/3 Edge. Thử bốn lần tự đánh giá trên hai ngày bằng đồng hồ trong Playwright, so sánh bằng bàn phím và hỏi lịch lần nữa sau khi sửa đánh giá. Chỉ bốn lượt mở bài gọi API hỏi đáp. Hai nhãn trên ảnh two-days.png ở 1366×768 hiển thị đúng thứ tự với ngày và chữ riêng. Thử nghiệm này kiểm tra xử lý lịch, không đo hiệu quả học trên người thật.
+
+3.6 ed01cb3 · full36 mất 469,16 s, 2632 qua, 2 cảnh báo. pc36 Edge 131 qua 9,7 phút, gồm zoom 125% và 150%. Kết quả giao diện dùng bundle 3.6. Các tệp bài tập mới chưa vào bundle này.

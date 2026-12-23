@@ -1059,3 +1059,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] talk36 114/114, gồm 30 hội thoại mới, kiểm phổ và xuất SMF. Hội thoại cũ 50/50, ngoài phạm vi và hỏi lại 30/30 mỗi nhóm. web36 qua lint, typecheck, unit, build và 5 Edge có hủy và đổi tệp. Ảnh loop.png xác nhận vòng Dm B♭ F C lặp 8 ô. Hợp đồng api.contracts sinh hai lần khớp. live36 qua hành trình thử cổng riêng.
 - [ ] Xác nhận kiểm toán mặc định và FL Studio rồi kiểm hồi quy đủ. Không thay câu hoặc nguồn đích. Kho b6d03e050216.
+
+- [x] ed01cb3, gate36 và gateFL36 đều FAIL, MRR@5 0,8911 và 0,8811. Mỗi cấu hình giảm một câu đúng nguồn chính so với mốc bàn giao. Không dùng held để điều chỉnh. Tiếp tục phần độc lập 3.7.
+- [ ] Kiểm kê thấy 22 bài gắn kỹ năng Genre, nhóm 15 fl-style, các chương riêng về pocket, đảo bè, vocal và bass. Thiếu chuỗi thực hành cùng đầu ra, đặc biệt Neo-Soul và Ballad. Tận dụng nguồn đang có và viết bài thực hành riêng.
+
+- 3.6 · full36 2632 passed, hai cảnh báo thư viện. pc36 131/131 Edge, gồm zoom 125%, 150%. Hai cổng MRR vẫn FAIL. Dữ liệu đo nằm dưới .local-grading/road40/3.6.

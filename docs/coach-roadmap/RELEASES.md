@@ -155,3 +155,6 @@ f83794e, d9441c7, f96b8d6, 5d469a3 nâng độ chính xác tìm bài, phân bi�
 
 ## 3.5.1 beta trên PC
 6773304 sửa MIDI, giữ phản hồi trong tầm nhìn và cập nhật nhãn ứng dụng. 79a45a4 bổ sung hướng dẫn theo mục tiêu, tools.road40 và kiểm riêng FL Studio. Không đổi cơ sở dữ liệu. Dùng .venv/Scripts/python -m tools.road40 3.5.1 preview probe tools.preview40 sau khi build để thử riêng. Không phải bản phát hành.
+
+## 3.6 beta · ed01cb3
+Thêm Conversation vào API, trường loop tùy chọn trong hồ sơ v3, giữ tương thích hồ sơ trống. Dùng FTS5 mặc định, chưa thay model, thêm minh họa WAV cục bộ từ cùng Score xuất MIDI. Dữ liệu cũ không chứa vòng thì không hiện thao tác khôi phục.

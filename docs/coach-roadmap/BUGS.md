@@ -239,3 +239,6 @@ recallPC23 có 95 ca qua, 26 ca lỗi ENOENT. Các bài ghép trực tiếp PC_S
 - Trước sửa đáy tiêu đề ở y=979 tại 1366. Dùng useLayoutEffect đưa nội dung vào vùng nhìn và giữ focus. Lúc đầu gán role status cả khi rỗng tạo hai kết quả cho Analyzer. Chỉ gán khi có thông báo. Sửa trường tùy chọn topic trước khi kiểm tên nhóm.
 - Nhầm số ô với số chỉ nhịp và nhầm mục tiêu xếp bè với sáng tác. Phân tích tác vụ trước, xác minh chương khi truy xuất. Không áp dụng gợi ý viết vòng cho câu hỏi về khoảng cách bè hay phối mức kick.
 - Hai cảnh báo pytest từ starlette/testclient.py dùng bí danh AnyIO và streamlit/elements/vega_charts.py dùng Altair cũ. Vite bỏ chỉ thị use client của react-router. Không sửa gói phụ thuộc hoặc tắt cảnh báo.
+
+## 3.6 · ed01cb3
+Trước sửa, hỏi dễ hơn hoặc đổi độ dài làm mất vòng, đổi xuất riêng sang một bản nghe vẫn dùng hướng dẫn tách kênh. Đã giới hạn dữ kiện phiên, ưu tiên yêu cầu mới, kiểm chương khi quay lại. Mẫu nghe giới hạn 16 ô và 32 giây. Chưa hỗ trợ mọi giọng và mọi cách diễn đạt. Độ chính xác nguồn chính giảm một câu mỗi cấu hình, xem EVALUATION.
