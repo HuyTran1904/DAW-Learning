@@ -34,7 +34,12 @@ test("PC novice gets from a first question to a revised song next day @pc",async
     buffer[22]=offset;
     await ui.getByLabel("Bài MIDI").setInputFiles({name:"exercise.mid",mimeType:"audio/midi",buffer});
     await ui.getByText("Kiểm tra bài",{exact:true}).click();
+    await expect(ui.getByRole("button",{name:"Nghe minh họa nốt và mốc đích"})).toBeVisible();
+    await ui.getByText("Chưa rõ · lần nghe này").click();
+    await expect(ui).toContainText("Đảo thứ tự nghe");
     await ui.getByText("Ghi lần đo vào nhật ký").click();
+    await ui.getByText("Chọn bản sửa để đo lại").click();
+    await expect(ui.getByLabel("Bài MIDI")).toBeFocused();
   }
   await expect(ui.locator(".measureCard")).toContainText("25 ms → 12.5 ms");
   await ui.getByText("Giữ B",{exact:true}).click();

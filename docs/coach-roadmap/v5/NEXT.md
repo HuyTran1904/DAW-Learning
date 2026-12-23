@@ -23,3 +23,7 @@ Bảo toàn batch gốc và đối chiếu từng mục trước khi cấp quy�
 ## 5.4–5.5 · chỉ CPU · từ 22d095b
 
 Giữ dừng. Chưa khóa bộ phụ thuộc, chưa diễn tập fit/resume, chưa có gói thuê. Chỉ kiểm DSP nhỏ và giao diện headless bằng phần mềm.
+
+## 5.6 · CPU · từ ee6d884
+
+Giữ beta. Cần xác nhận FL và người duyệt khi có bài hợp lệ. Giữ dừng GPU.

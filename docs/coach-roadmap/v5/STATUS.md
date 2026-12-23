@@ -23,3 +23,7 @@ PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp �
 ## 5.4–5.5 · chỉ CPU · từ 22d095b
 
 Đã triển khai kiểm tra lô, metadata và dự toán. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. Pipeline huấn luyện, CUDA và đánh giá model NOT_RUN.
+
+## 5.6 · CPU · từ ee6d884
+
+Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay lại ô chọn tệp để đo lại. Chỉ so lịch sử studio-1 cùng mục tiêu.

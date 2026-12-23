@@ -1102,3 +1102,7 @@ PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp �
 ## 5.4–5.5 · chỉ CPU · PC (từ 22d095b)
 
 Đã triển khai kiểm tra lô, metadata và dự toán. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. Pipeline huấn luyện, CUDA và đánh giá model NOT_RUN. readiness54 PASS 11/11. runs5/doctor-l5klyxh0, readiness-kzir7qzw exit 0. prepare-3n0d18ht, audit-hfmx0fbd, export-b8v_a6k5 exit 2 như yêu cầu. Xem GPU-READINESS.md.
+
+## 5.6 · CPU · PC (từ ee6d884)
+
+Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay lại ô chọn tệp để đo lại. Chỉ so lịch sử studio-1 cùng mục tiêu. review56 PASS 59, type56 và lightBuild56 exit 0. first56 PASS 1 Edge headless phần mềm, một worker, ca nộp hai lần và mở lại hôm sau.

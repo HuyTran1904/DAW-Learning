@@ -131,7 +131,7 @@ export function FirstSong(){
   const step=song.steps[i];
   const [style,tip,keys]=paths[song.style];
   const sample=items.find(l=>l.id===song.style+"-"+keys.split(" ")[i]);
-  const history=song.readings.filter(r=>r.goal===goal(song)&&r.stage===i).map(r=>({...r.metric,note:"",date:r.date}));
+  const history=song.readings.filter(r=>r.algorithm==="studio-1"&&r.goal===goal(song)&&r.stage===i).map(r=>({...r.metric,note:"",date:r.date}));
   const comparable=history.length>=2 && compareMetric(history[0],history[1])!==undefined;
   const done=song.steps.every(s=>!s.stale&&["checked","skipped"].includes(s.mark));
   const change=(patch:Partial<Song>)=>update(adjust(song,patch));

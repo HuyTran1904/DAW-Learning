@@ -34,6 +34,8 @@ export function StudioReview({
   add: (row: Entry) => void;
   stop?: () => void;
 }) {
+  const upload = useRef<HTMLInputElement>(null);
+  const [decision, decide]=useState("");
   const [full, setFull] = useState(false);
   const [recording, track] = useState<File>();
   const [open, toggle] = useState(false);
@@ -92,6 +94,7 @@ export function StudioReview({
     window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     show(undefined);
+    decide("");
     track(undefined);
     setTip(undefined);
     say("");
@@ -307,6 +310,7 @@ export function StudioReview({
                         : "Stem kick"
                       : "Bản phối WAV"}
                 <input
+                  ref={upload}
                   name="a"
                   type="file"
                   required
@@ -472,6 +476,7 @@ export function StudioReview({
               <h3>{result.evidence}</h3>
               <p>{result.limitation}</p>
               <ReviewDecision kind={kind} result={result}/>
+              {!!result.hits?.length && <TimingPriority hits={result.hits} hear={hear}/>}
               {recording &&
                 !!result.sections?.length &&
                 !!result.curve?.length && (
@@ -536,6 +541,22 @@ export function StudioReview({
                   add={add}
                 />
               )}
+              <fieldset>
+                <legend>Sau khi thử trên bản sao trong FL Studio</legend>
+                <p>Nghe A là bản đầu và B là bản sửa cùng đoạn, cùng mức. Chọn tạm cho lượt này.</p>
+                <div className="tools">
+                  {["Giữ A","Giữ B","Chưa rõ"].map(option=>
+                    <button type="button" key={option} aria-pressed={decision===option}
+                      onClick={()=>decide(option)}>{option} · lần nghe này</button>)}
+                </div>
+                <p role="status">{decision==="Chưa rõ"?"Đảo thứ tự nghe. Nếu vẫn khó phân biệt, giữ bản đầu.":
+                  decision?decision+" · Đổi một yếu tố rồi đo lại cùng thiết lập.":"Ghi lần đo trước khi thay tệp nếu muốn so lại."}</p>
+                <button type="button" onClick={()=>{
+                  window.dispatchEvent(new Event("stopcoach"));
+                  upload.current?.focus();
+                  upload.current?.scrollIntoView({block:"center"});
+                }}>Chọn bản sửa để đo lại</button>
+              </fieldset>
               <b aria-live="polite">
                 {measuredGenre === genre
                   ? result.listen
@@ -676,4 +697,17 @@ function ReviewDecision({kind,result}:{kind:Kind;result:ReviewResult}){
     <p><b>Thử ngay · </b>{result.action}</p>
     <small>Cần nghe kiểm chứng · Giữ bản đầu, thử trên bản sao trong FL Studio rồi chuyển lại cùng mốc để quyết định.</small>
   </div>;
+}
+
+function TimingPriority({hits,hear}:{hits:StrikeReading[];hear:(hit:StrikeReading)=>void}){
+  const hit=hits.reduce((a,b)=>Math.abs(a.delta)>=Math.abs(b.delta)?a:b);
+  const offset=Number(hit.delta.toFixed(2));
+  return <section className="labTry">
+    <strong>Nghe trước · Ô {hit.bar}, phách {Number(hit.beat.toFixed(2))} · {hit.time.toFixed(3)} s</strong>
+    <p>{offset===0?"Trùng mốc trong độ chính xác hiển thị.":
+      "Trong các nốt đã ghép, nốt lệch nhiều nhất vào "+(offset>0?"muộn ":"sớm ")+Math.abs(offset)+" ms."}
+      {" "}Đây là thời điểm MIDI. Độ trễ có thể là chủ ý.</p>
+    <button type="button" onClick={()=>hear(hit)}>Nghe minh họa nốt và mốc đích</button>
+    <p>Trong Piano roll, thử dịch riêng nốt này về mốc trên bản sao. Giữ nguyên lực nhấn, nghe cùng click rồi hoàn tác để so.</p>
+  </section>;
 }

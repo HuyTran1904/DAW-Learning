@@ -23,3 +23,7 @@ intake53 thiếu revision cho 356 hàng, đã thêm checksum bài. corpus53 lọ
 ## 5.4–5.5 · chỉ CPU · từ 22d095b
 
 Tạm dừng fine-tuning và CUDA theo yêu cầu. Thiếu quyền, không có lô chính thức. Không có số đo throughput hoặc loss.
+
+## 5.6 · CPU · từ ee6d884
+
+0/12 pilot. MIDI minh họa thời điểm, chưa có xác nhận nghe độc lập. Không quy độ lệch thành lỗi bắt buộc sửa.
