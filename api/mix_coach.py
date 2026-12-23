@@ -3,7 +3,7 @@ from base64 import b64encode
 from io import BytesIO
 from math import log10
 from coach.intent import Intent, request_intent, window
-from coach.acoustics import db, interpolated_peak
+from coach.acoustics import INTERPOLATION_GUARD, db, interpolated_peak
 from typing import Literal
 
 import numpy as np
@@ -247,6 +247,18 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
             next_action="Trong FL Studio, giữ nguyên mức các Insert và thử giảm mức ra trên bản sao của dự án.",
             verify="Xuất lại cùng vùng Playlist. Đo hai bản bằng cùng một đồng hồ true peak sau limiter và nghe ở mức đã cân.",
         )
+        edges = []
+        for label, report, (peak, position, _) in zip("AB", reports, interpolated):
+            if peak and position < 4 * INTERPOLATION_GUARD:
+                edges.append(label + " sát đầu")
+            elif peak and position >= 4 * (len(report.samples) - INTERPOLATION_GUARD):
+                edges.append(label + " sát cuối")
+        if edges:
+            result.verify = (
+                "Đỉnh nội suy của " + ", ".join(edges) + " đoạn đo. "
+                "Thử mở rộng vùng đo về phía đó và so lại cùng mốc. "
+                "Nếu đã hết tệp, xuất thêm khoảng lặng ở phía tương ứng. " + result.verify
+            )
     elif topic == "peak":
         t = r.peak_location[0]/r.rate
         if not intent.time:

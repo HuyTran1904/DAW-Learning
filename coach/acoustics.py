@@ -28,6 +28,9 @@ def stereo(report: Report) -> dict:
     }
 
 
+INTERPOLATION_GUARD = 32
+
+
 def interpolated_peak(samples: np.ndarray) -> tuple[float, int, int]:
     """Return amplitude, frame on the 4x grid and zero-based channel."""
     # Process with overlapping guards to preserve the interpolation filter at chunk edges.
@@ -35,8 +38,8 @@ def interpolated_peak(samples: np.ndarray) -> tuple[float, int, int]:
     frame = channel = 0
     for start in range(0, len(samples), 65536):
         end = min(start + 65536, len(samples))
-        lo = max(0, start-32)
-        up = resample_poly(samples[lo:end+32], 4, 1, axis=0)
+        lo = max(0, start-INTERPOLATION_GUARD)
+        up = resample_poly(samples[lo:end+INTERPOLATION_GUARD], 4, 1, axis=0)
         block = np.abs(up[(start-lo)*4:(end-lo)*4])
         pos, ch = divmod(int(block.argmax()), block.shape[1])
         if block[pos, ch] > peak:

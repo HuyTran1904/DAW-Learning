@@ -992,3 +992,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] stableOffline23 qua 48 lượt và stableModel23 qua 24 lượt, 22 dùng Qwen. Xem ảnh bước xuất MIDI và WAV, bài ôn Rê thứ và đỉnh nội suy. stableGate23 xác nhận mở 508 chương và 440 lần đổi bài FL. stableReview23 qua kiểm tự động 50 hội thoại, 88/100 lượt có mô hình. stableSheet23 lưu và mở lại hai phiếu trống, chưa có thẩm định.
 - [x] Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, ARCHITECTURE, BUGS, RELEASES, TEACHER, KNOWLEDGE, DATA-COVERAGE, MODEL-BENCHMARK trong docs/coach-roadmap.
 - [ ] P3 MRR@5 0,8911, thiếu 0,0089. P9 chưa chấm, P10 chưa phát hành. Không dùng điểm phát triển để thay kiểm độc lập.
+
+## 2026-12-23 · Đo sát biên với FFmpeg
+- [x] tools/peak_reference35.py dùng FFmpeg 7.1 có sẵn qua imageio_ffmpeg, không dùng tệp cá nhân. meterExternal23 và meterTail23 so đỉnh ở bốn tốc độ lấy mẫu. Giữ kết quả bất thường khi xung ở mẫu cuối. Có thêm 0,5 s im lặng thì lệch tối đa 0,0673 dB ở xung này. Chưa hiệu chuẩn.
+- [x] coach/acoustics.py và api/mix_coach.py cảnh báo riêng từng bản có đỉnh trong 32 mẫu đầu hoặc cuối nhưng giữ nguyên mốc đo. boundaryRed23 bị chặn đúng vì hai xung lệch mốc. Thêm cùng nền xác định cho A và B, boundaryRedB23 lỗi cả hai do thiếu cảnh báo. boundaryFix23 qua 15, boundaryPC23 qua 5, xem peak-at-cut.png. Kiểm tests/test_interpolated_coach35.py, tests/test_peak_reference35.py và frontend/e2e/recording35.spec.ts.
+- [ ] Đang kiểm các cách hỏi không dấu và câu có lời dẫn.

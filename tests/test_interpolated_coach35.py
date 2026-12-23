@@ -81,3 +81,36 @@ def test_requested_peak_overrides_goal_and_requires_a_wav(index: Path) -> None:
     lesson = Question(question="Đỉnh nội suy khác đỉnh mẫu thế nào trong tiêu chuẩn phát sóng?")
     assert not needs_audio(lesson)
     assert coach(lesson, signal(), root=index).scope == "knowledge"
+
+def edge_signal(last: bool | None) -> bytes:
+    buf = BytesIO()
+    # Keep the same low-level program in both takes for the alignment check.
+    samples = np.random.default_rng(350).uniform(-.04, .04, 48000 * 4)
+    samples[48000:48064] = samples[143936:144000] = 0.
+    # The two out-of-range peaks must have no effect on a [1,3) selection.
+    samples[[47999, 144000]] = .95
+    samples[95936:96064] = 0.
+    peak_frame = 96000 if last is None else (143999 if last else 48000)
+    samples[peak_frame] = .8
+    sf.write(buf, samples, 48000, format="WAV", subtype="FLOAT")
+    return buf.getvalue()
+
+
+def test_peak_near_cut_calls_out_the_affected_file_without_extending_the_measurement(index: Path) -> None:
+    question = Question(question="Đo true peak từ 1 đến 3 giây", aligned=True)
+    answer = coach(question, edge_signal(False), edge_signal(True), root=index)
+    assert "A sát đầu" in answer.verify and "B sát cuối" in answer.verify
+    assert "mở rộng" in answer.verify
+    assert answer.listen_window == [1., 3.]
+    peaks = [m for m in answer.observations if m.id.endswith(".interpolated")]
+    assert len(peaks) == 2
+    assert all(m.value == pytest.approx(20*np.log10(.8), abs=.01) for m in peaks)
+    assert all((m.start, m.end) == (1., 3.) for m in peaks)
+
+
+def test_peak_warning_does_not_spread_to_an_interior_peak_or_sample_meter(index: Path) -> None:
+    pair = coach(Question(question="Đo true peak từ 1 đến 3 giây", aligned=True),
+                 edge_signal(None), edge_signal(True), root=index)
+    assert "A sát" not in pair.verify and "B sát cuối" in pair.verify
+    sample = coach(Question(question="Đo đỉnh mẫu từ 1 đến 3 giây"), edge_signal(True), root=index)
+    assert "sát cuối" not in sample.verify and "nội suy 4×" not in sample.summary

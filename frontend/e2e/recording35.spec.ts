@@ -138,3 +138,27 @@ test("PC true peak reports interpolation separately and keeps the measured range
     await expect(article.locator("h3")).toContainText("Đỉnh mẫu A");
     await expect(article).not.toContainText("Đỉnh nội suy 4× (ước tính)");
   });
+
+test("PC flags a peak at the cut without moving the learner's selection @pc",
+  async ({ page, server }, info) => {
+    const { fixture } = await import("./coach-flow");
+    const data = fixture(false);
+    const end = data.buffer.readUInt32LE(24) * 3;
+    data.buffer.writeInt16LE(30000, 44 + (end - 1) * 4);
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    await page.getByLabel("Chọn âm thanh").setInputFiles(data);
+    const ui = page.locator(".mixCoach");
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    const article = ui.locator("article");
+    await input.fill("Đo true peak từ 1 đến 3 giây");
+    await input.press("Enter");
+    await expect(article).toContainText("A sát cuối");
+    await expect(article).toContainText("1.000–3.000 s");
+    await expect(article).toContainText("mở rộng vùng đo");
+    await article.screenshot({ path: info.outputPath("peak-at-cut.png") });
+    await input.fill("Đo true peak từ 1 đến 4 giây");
+    await input.press("Enter");
+    await expect(article).toContainText("1.000–4.000 s");
+    await expect(article).not.toContainText("A sát cuối");
+  });
