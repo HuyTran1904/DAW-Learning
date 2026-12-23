@@ -312,3 +312,6 @@ Mở .local-grading/road35/cleanReview23/index.html tại máy đã chạy kiể
 
 ## Ôn ví dụ sau khi lưu hồ sơ · 2026-12-23
 Lịch hiện giữ ví dụ mới nhất khi bạn tự đánh giá rồi bấm lưu. Với bài Rê thứ, mở lại hồ sơ, vào Lịch ôn, bấm Ôn ngay, dự đoán nốt nào thay đổi rồi chọn Đối chiếu hướng dẫn. Coach kiểm tra lại chương và tạo âm thanh tại chỗ. Bản lưu cũ hoặc lần tự đánh giá mới không gắn ví dụ vẫn mở bài chung. Cùng chương chỉ tính một kỹ năng. Lịch không đo mức thành thạo và không lưu bản thu.
+
+## Đo đỉnh trên một đoạn WAV
+Chọn WAV A và hỏi “Đo true peak từ 1 đến 3 giây”. Mở “Vì sao? · Số đo trên tệp” để xem đỉnh mẫu và nội suy 4×. Hỏi “Đo đỉnh mẫu từ 1 đến 3 giây” để kiểm riêng giá trị mẫu. Dùng cùng vùng Playlist, cùng chuỗi hiệu ứng và một đồng hồ đo độc lập để kiểm tra lại tệp xuất. Đỉnh nội suy là ước lượng, nhạy với biên đoạn. Chênh lệch tự nó chưa chứng minh méo nghe được.

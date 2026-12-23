@@ -37,6 +37,7 @@ class Intent:
     clarify: str = ""
     personal: bool = False
     quoted: tuple[str, str] | None = None
+    interpolated: bool = False
 
 
 VALUE=r"-?(?:\d+:[0-5]\d|\d+)(?:[.,]\d+)?"
@@ -91,6 +92,12 @@ def _personal_pitch_check(question: str) -> bool:
     return bool(verdict or re.search(r"\b(?:midi|cao do)\b", text))
 
 
+INTERSAMPLE = whole_pattern(
+    "true[ -]peak|inter[ -]?sample peak|dbtp|dinh noi suy|dinh lien mau|"
+    "dinh giua (?:hai|cac) mau|dinh thuc|dinh that"
+)
+
+
 def _review_skill(text: str, q: str) -> str:
     """Distinguish the learner's result from instructions about a named tool."""
     def has(expr: str) -> bool:
@@ -117,6 +124,7 @@ def _review_skill(text: str, q: str) -> str:
         return "groove"
     # 'Automation Clip' and 'Peak Controller' name tools, not metrics.
     metrics = re.sub(r"\b(?:automation clip|audio clip|peak controller)\b", " ", q)
+    metrics = INTERSAMPLE.sub("peak", metrics)
     checks = [skill for skill, pattern in (
         ("mono", "mono|lech pha|nguoc pha|triet tieu"),
         ("level", "lufs|rms|loudness|do lon"),
@@ -320,7 +328,8 @@ def _asks_for_instruction(words: str) -> bool:
            "cua toi|cua em|cua minh|bai toi|kiem tra giup|do giup|do ho|nghe ho|nghe giup|"
            "clip khong|bi clip|bi meo|bi triet|bi mat bass|sua gi"):
         return False
-    if has("tai lieu nao|tieu chuan nao|chuan nao|khuyen nghi nao|cong thuc|thuat toan"):
+    if has("tai lieu nao|tieu chuan nao|chuan nao|khuyen nghi nao|cong thuc|thuat toan") or (
+            has("khac|phan biet") and has("dinh noi suy|dinh lien mau|true peak|sample peak")):
         return True
     if has("kiem tra|phan tich|so sanh|do (?:rms|lufs|dinh|peak|loudness|do lon|muc|tinh|mono)|"
            "nghe thu|nghe mono|nghe lai|doan da chon|toan tep|ca tep|ca file") and not has(
@@ -465,7 +474,7 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
             and not has("bi clip|co clip|clipping|peak|vo tieng|qua tai|file nay|tep nay|kiem tra giup")):
         q = re.sub(r"\bclips?\b", " ", q)
     for expr,key in [(r"mono|pha|stereo|triet","mono"),("bass|kick|808|tram","bass"),
-                     ("lufs|loudness|do lon|am luong|rms","level"),("peak|clip|clipping|dinh|vo tieng|meo","peak"),
+                     ("lufs|loudness|do lon|am luong|rms","level"),("peak|dbtp|clip|clipping|dinh|vo tieng|meo","peak"),
                      ("sua gi|bai toi|ban b|file b","overview")]:
         if has(expr):
             if not points and re.search(r"\b(?:tai|o|giay)\s+\d+\b",q):
@@ -490,20 +499,23 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
 def request_intent(text: str, goal: str, *,tempo:float|None=None, beats:int|None=None,
                    beat_unit:int|None=None, first_beat:float|None=None) -> Intent:
     intent=parse(text,tempo=tempo,beats=beats,beat_unit=beat_unit,first_beat=first_beat)
+    if intent.skill == "peak" and intent.kind == "measure":
+        return replace(intent, interpolated=bool(INTERSAMPLE.search(fold(text))))
     if intent.skill!="overview" or intent.clarify:
         return intent
     focus=fold(goal)
     choices=[skill for skill,words in [
         ("mono","mono|stereo|pha"),("level","loudness|lufs|do lon|am luong|rms"),
         ("groove","groove|pocket|nhip|timing|swing"),("vocal","vocal|giong|loi hat|lead"),
-        ("peak","peak|clipping|dinh"),("bass","bass|kick|808")
+        ("peak","peak|dbtp|clipping|dinh"),("bass","bass|kick|808")
     ] if re.search(r"\b(?:"+words+r")\b",focus)]
     if len(choices)>1:
         return replace(intent,kind="clarify",clarify="Bạn muốn kiểm tra mục tiêu nào trước?")
     if not choices:
         return intent
     skill=choices[0]
-    return replace(intent,skill=skill,kind="submission" if skill in {"groove","vocal"} else "measure")
+    return replace(intent, skill=skill, interpolated=skill == "peak" and bool(INTERSAMPLE.search(focus)),
+                   kind="submission" if skill in {"groove","vocal"} else "measure")
 
 
 def window(points: tuple[float,...], start: float, length: float, rate: int) -> tuple[float,float]:

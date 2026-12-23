@@ -111,3 +111,30 @@ test("PC asks a FL Studio question with an attached WAV then measures exactly th
     await article.screenshot({ path: info.outputPath("pedal.png") });
     expect(await sizes()).toEqual([0, data.buffer.length, 0]);
   });
+
+test("PC true peak reports interpolation separately and keeps the measured range @pc",
+  async ({ page, server }, info) => {
+    const { fixture } = await import("./coach-flow");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(server.url + "/studio/analyze");
+    await page.getByLabel("Chọn âm thanh").setInputFiles(fixture(false));
+    const ui = page.locator(".mixCoach");
+    const article = ui.locator("article");
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    await input.fill("Đo true peak từ 1 đến 3 giây");
+    await input.press("Enter");
+    await expect(article.locator("h3")).toContainText("Đỉnh nội suy 4×");
+    await expect(article).toContainText("1.000–3.000 s");
+    await article.getByText("Vì sao? · Số đo trên tệp", { exact: true }).click();
+    await expect(article.getByText(/A · Đỉnh mẫu/)).toBeVisible();
+    await expect(article.getByText(/A · Đỉnh nội suy 4×/)).toBeVisible();
+    await article.screenshot({ path: info.outputPath("interpolated.png") });
+    await input.fill("Tại sao lại như vậy?");
+    await input.press("Enter");
+    await expect(article).toContainText("bộ lọc đa pha");
+    await expect(article).toContainText("1.000–3.000 s");
+    await input.fill("Đo đỉnh mẫu từ 1 đến 3 giây");
+    await input.press("Enter");
+    await expect(article.locator("h3")).toContainText("Đỉnh mẫu A");
+    await expect(article).not.toContainText("Đỉnh nội suy 4× (ước tính)");
+  });

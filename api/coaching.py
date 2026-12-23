@@ -172,6 +172,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                            "Nộp MIDI ở Nhịp MIDI, chọn lane, phách đầu và swing mong muốn.")
         return clarify("Cần nghe riêng lời hát và phần đệm trước khi kết luận.",
                        "Nộp hai stem cùng mốc ở Lead và backing, chọn đoạn có từ khó nghe.")
+    elif not a and intent.interpolated and re.search(r"\b(?:do|kiem tra|tinh|uoc tinh)\b", text):
+        return clarify("Chưa có tín hiệu để ước tính đỉnh nội suy.", "Chọn WAV A và đo cùng vùng muốn nghe.")
     elif not a and intent.skill=="bass" and re.search(r"che|mask",text) and re.search("kick|808|bass",text):
         result=Advice(scope="bass",lesson_id="spectrum",summary="Không thể xác nhận che lấp từ bản mix.",
             next_action="Solo kick và bass trên hai Insert rồi bật cả hai.",verify="So cùng vị trí và mức phát.",
@@ -188,7 +190,7 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
     try:
         if result.scope in LINKS:
             # Exact retrieval for verified DSP actions. Never fall back to an unrelated citation.
-            ids=LINKS[result.scope]
+            ids=("itu-1770",) if result.topic=="intersample" else LINKS[result.scope]
             version,candidates=kb.lookup(ids,root)
             if not candidates or candidates[0]["id"]!=ids[0]:
                 candidates=[]

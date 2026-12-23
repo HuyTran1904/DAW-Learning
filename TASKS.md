@@ -962,3 +962,7 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] b5ce92e lưu lịch theo ví dụ. sessionBase23 thử 57 câu phòng thu mở, đúng đầu 42. Sau khi đối chiếu phạm vi ba bài EQ, giọng R&B và jazz, ghi rõ yêu cầu thực hành trong bộ phát triển. sessionRefined23 có 45 đúng đầu trước sửa. sessionTryB23 đạt 57/57 sau sửa truy xuất.
 - [x] bleedRed23 tái hiện 10 lỗi trong 18 ca về tệp đính kèm. bleedFix23 qua 78 ca. audioCases23 qua 245 ca. lessonFetch23 kiểm kích thước Blob thật 0, 512.044, 0 cho hai câu hỏi bài học xen giữa là đo mono từ mốc 4 giây. Thử postDataBuffer và requestBodySize trước đó đều không đọc được dung lượng Blob trên Edge.
 - [ ] interRed23 tái hiện sáu lỗi khi hỏi đỉnh nội suy. Đang tích hợp phép ước lượng 4× có sẵn.
+
+## 2026-12-23 · Đỉnh nội suy của WAV
+- [x] d9441c7 tách kỹ thuật khỏi số đo. Tích hợp coach.acoustics.interpolated_peak vào API Coach. Giữ đỉnh mẫu khi chỉ hỏi đỉnh mẫu. Kiểm cả kênh, đoạn, độ dài clip, chênh lệch A/B, tệp im lặng, mục tiêu và đổi bản thu khi hỏi tiếp. interRed23 có 6 ca lỗi. interFix23 qua 25, interFull23 qua 50, interPC23 qua 4 ca Edge. Xem ảnh interpolated.png và pedal.png.
+- [ ] Phép đo nội suy chưa hiệu chuẩn dBTP. Đối chiếu bằng meter độc lập sau limiter. Cần đánh giá P3 và chạy lại toàn bộ.

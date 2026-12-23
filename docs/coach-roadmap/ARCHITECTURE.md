@@ -95,3 +95,6 @@ api/coaching.py tra lại bài công khai trước khi api/pitch_lesson.py dựn
 
 ## 2026-12-23 · Mã ví dụ để ôn
 Sau f83794e, định dạng Prefs phiên bản 3 có trường example tùy chọn trong mỗi attempt. reviewExample.ts giới hạn ký hiệu theo chương cho cặp tần số, thể đảo, hai hoặc ba nốt, nét giai điệu và v/V. Lịch nhóm theo mã chương. Lấy ví dụ của lượt gần nhất, không tìm ngược qua lần tự đánh giá chung. Không gửi nội dung tiêu đề hay file đang chọn. Nút đối chiếu gửi câu cố định ôn kiến thức cùng mã ví dụ làm previous, backend giải mã và kiểm nguồn như với câu tiếp nối. Chỉ hiển thị khi mã chương, ví dụ và cặp âm của phản hồi khớp. Không bổ sung bộ nhớ hội thoại vào bản lưu.
+
+## Số đo đỉnh nội suy 4×
+coach/intent.py nhận dạng yêu cầu đo và mục tiêu, giữ chủ đề peak cho xử lý đỉnh. api/mix_coach.py dùng coach.acoustics.interpolated_peak độc lập với giao diện. Tính riêng trên từng bản đầy đủ trong vùng do người học chọn. Giữ mẫu gốc khi phát. Cột đỉnh mẫu và đỉnh nội suy dùng dBFS. Mốc đỉnh nội suy tính từ chỉ số trên lưới 4×, kênh hiển thị bắt đầu từ 1. Khi không có khoảng do người học chỉ định, cửa sổ nghe ngắn quanh đỉnh A khác vùng đo chung ghi trên từng số đo. api/teaching.py giữ chủ đề intersample khi hỏi tiếp ở mốc nghe. api/coaching.py tra lại nguồn ITU. Không đánh đồng giá trị này với kết quả của máy đo chuẩn.

@@ -3,6 +3,7 @@ from base64 import b64encode
 from io import BytesIO
 from math import log10
 from coach.intent import Intent, request_intent, window
+from coach.acoustics import db, interpolated_peak
 from typing import Literal
 
 import numpy as np
@@ -203,6 +204,8 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
         return result
     topic = intent.skill
+    # Reuse the analyzer's guarded interpolation over the exact decoded selection.
+    interpolated = [interpolated_peak(x.samples) for x in reports] if intent.interpolated else []
     weakest = None
     if topic == "mono" and intent.time:
         try:
@@ -229,6 +232,21 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
             limitations=["Phổ Welch gộp các nguồn, không tách từng nhạc cụ."],
             next_action="Đưa hai stem (bè riêng) kick và bass vào hai Insert trong Mixer. Solo lần lượt rồi bật cả hai.",
             verify="So cùng nhịp và mức phát, chú ý đầu kick khi thêm bass.",missing_inputs=["Stem kick và bass cùng mốc, kèm nhịp cần nghe."])
+    elif interpolated:
+        amplitude, frame, channel = interpolated[0]
+        t = frame / (4 * r.rate)
+        if not intent.time:
+            lo = max(0., min(t - .5, length - 1.))
+            hi = min(length, lo + 1.)
+        result = Advice(
+            scope="peak", topic="intersample", lesson_id="mastering",
+            summary=(f"Đỉnh nội suy 4× của A ước tính {20*log10(amplitude):.2f} dBFS "
+                     f"ở {start+t:.5f} s, kênh {channel+1}. Đỉnh mẫu là {20*log10(r.peak):.2f} dBFS."),
+            limitations=["Nội suy 4× trên đoạn đã chọn, chưa hiệu chuẩn theo chuẩn đo true peak. "
+                         "Biên đoạn và bộ lọc có thể ảnh hưởng kết quả. Chưa thể kết luận có méo nghe được."],
+            next_action="Trong FL Studio, giữ nguyên mức các Insert và thử giảm mức ra trên bản sao của dự án.",
+            verify="Xuất lại cùng vùng Playlist. Đo hai bản bằng cùng một đồng hồ true peak sau limiter và nghe ở mức đã cân.",
+        )
     elif topic == "peak":
         t = r.peak_location[0]/r.rate
         if not intent.time:
@@ -241,7 +259,7 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         result = Advice(scope=topic,lesson_id="mastering",summary="LUFS ước tính độ lớn cảm nhận. RMS mô tả mức hiệu dụng.",
             limitations=["Đo trên đoạn đã chọn. LUFS có thể không xác định nếu quá ngắn hoặc dưới ngưỡng. Không có đích chung cho mọi bài."],
             next_action="Kiểm tra Master trong Mixer và đối chiếu yêu cầu nơi phát hành.",verify="Cân độ lớn khi nghe và so độ rõ của giọng.")
-    for label,x in zip("AB", reports):
+    for index, (label, x) in enumerate(zip("AB", reports)):
         def add(key: str, name: str, value: float | None, unit: str) -> None:
             local = topic=="mono"
             result.observations.append(Observation(id=label+"."+key,metric=label+" · "+name,value=value,unit=unit,
@@ -257,7 +275,9 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
             for band in list(x.bands)[:2]:
                 add(band,band,x.bands[band],"%")
         elif topic=="peak":
-            add("peak","Đỉnh mẫu",20*log10(x.peak) if x.peak else None,"dBFS")
+            add("peak","Đỉnh mẫu",db(x.peak),"dBFS")
+            if interpolated:
+                add("interpolated", "Đỉnh nội suy 4× (ước tính)", db(interpolated[index][0]), "dBFS")
         else:
             add("level","Độ lớn tích hợp",x.lufs,"LUFS")
             add("rms","RMS",20*log10(x.rms) if x.rms else None,"dBFS")

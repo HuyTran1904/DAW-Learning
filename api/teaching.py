@@ -10,7 +10,7 @@ from coach.knowledge import reference, phrases, platforms
 from .lesson_plan import comparison_key
 from .mix_coach import Advice,Claim,Question
 
-METRICS={"mono","peak","bass","level"}
+METRICS={"mono","peak","bass","level","intersample"}
 RECORD_CHOICES = {
     "recover-source-fl": ("Nốt MIDI", "Âm thanh từ micro"),
     "record-source-fl": ("Nốt MIDI", "Âm thanh từ micro", "Chuyển động núm"),
@@ -53,6 +53,9 @@ GLOSSARY={
  "mono":("Gộp hai bên thành một tín hiệu để nghe âm nào nhỏ đi.",
          "So mức hiệu dụng RMS của tín hiệu gốc với trung bình hai kênh. Hai bên trái dấu có thể làm âm nhỏ đi.",
          "Cộng từng cặp mẫu trái và phải rồi chia đôi. So RMS của tổng đã chia với RMS gộp của hai kênh, cùng cửa sổ. Chênh lệch không xác định nguyên nhân."),
+ "intersample":("Giữa hai mẫu đã lưu, sóng có thể lên cao hơn. Đỉnh nội suy là ước tính mức cao đó.",
+                "So đỉnh của các mẫu gốc với đỉnh nội suy trên lưới dày gấp bốn lần, trong cùng một đoạn.",
+                "Đỉnh nội suy dùng bộ lọc đa pha và lưới 4×. Hai mức đều tính theo biên độ tuyệt đối lớn nhất trên các kênh."),
  "peak":("Đỉnh mẫu là điểm cao nhất theo độ lớn tuyệt đối trong đoạn.",
          "So đỉnh mẫu với mức toàn thang. Mức sát trần chưa chứng minh nghe thấy méo.",
          "dBFS được tính từ biên độ mẫu tuyệt đối lớn nhất. Chưa nội suy để ước lượng true peak."),
@@ -156,7 +159,7 @@ def resolve(q: Question) -> Question:
         changes["local"] = False
     if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:
         a,b=q.marker
-        metric="LUFS" if q.previous=="level" else q.previous
+        metric={"level":"LUFS", "intersample":"true peak"}.get(q.previous, q.previous)
         return q.model_copy(update={**changes,"question":f"{metric} tu {a:.9f} den {b:.9f} giay"})
     if q.previous in FOLLOW:
         return q.model_copy(update={**changes,"question":FOLLOW[q.previous]})
@@ -178,7 +181,8 @@ def teach(r: Advice, q: Question, resolved: Question) -> Advice:
         if re.fullmatch("[a-z0-9-]{1,48}",key):
             r.topic=key
     if r.observations:
-        r.topic=r.scope
+        if r.topic != "intersample":
+            r.topic=r.scope
         if not r.model_id:
             r.mode="Đo trên tệp"
     if r.scope=="missing":
