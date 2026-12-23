@@ -6,6 +6,7 @@ import unicodedata
 from coach.exercise_match import discourse_subject
 from coach.intent import fold,parse
 from coach.mix_examples import LESSONS as LISTENING_PAIRS
+from coach.chord_search import ninth_chord
 from coach.knowledge import reference, phrases, platforms
 from .lesson_plan import comparison_key
 from .mix_coach import Advice,Claim,Question
@@ -154,7 +155,9 @@ def resolve(q: Question) -> Question:
         return q
     changes={"level":"new"} if act=="simplify" else {"level":"deep"} if act=="reason" else {}
     if act == "listen":
-        if not q.previous.startswith("ref-") or q.previous[4:] not in LISTENING_PAIRS:
+        if not q.previous.startswith("ref-") or (
+            q.previous[4:] not in LISTENING_PAIRS and not ninth_chord(q.symbol, q.previous[4:])
+        ):
             return q
         changes["local"] = False
     if q.previous in METRICS and len(q.marker)==2 and all(isfinite(x) for x in q.marker) and 0<=q.marker[0]<q.marker[1]:

@@ -1011,3 +1011,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] ab3a955 hoàn tất phần câu hỏi phòng thu. tools/review_dialogues35.html thêm hướng dẫn, nhảy tới mục chưa điền và mục cần xem lại. tools/review_dialogues35.py hỗ trợ --sheet và --compare. Đối chiếu cùng mã bộ hội thoại, không trả ghi chú. Tách chưa chấm, chưa rõ, không áp dụng, bất đồng phạm vi và bất đồng đạt/cần sửa. tests/test_review_pair35.py dùng dữ liệu đơn vị cách ly. pairRed23 thất bại 3 ca trước khi thêm tính năng, pairGreen23 qua 9.
 - [x] soundSheet23 kiểm Edge với hai phiếu trống thật, 500 mục chờ chấm, 0 có quyết định, không tính tỷ lệ. soundPC23 qua 119/119 và soundFull230–3 qua 2.503 trước khi bổ sung bài hợp âm chín.
 - [ ] Chưa có thẩm định của người học và giáo viên. Đang sửa ví dụ G9 bị dùng thay D9.
+
+## 2026-12-23 · Phát D9 theo yêu cầu
+- [x] d16cf5f lưu đối chiếu phiếu. Ảnh soundOffline23/mt-howtowritejazzchords.png phát hiện hỏi d9 đúng nguồn nhưng dùng G9. ninthRed23 sai 5. ninthFix23 qua 31. coach/chord_search.py tính chính tả tên nốt, coach/score_example.py dựng hai mẫu có cùng nốt gợi ý, coach/mix_examples.py, api/teaching.py và api/mix_lesson.py kiểm chương và ký hiệu khi nghe tiếp. tests/test_ninth35.py đối chiếu phổ và xét thu hồi chương.
+- [x] frontend/e2e/aural35.spec.ts ban đầu thiếu Enter sau khi điền gợi ý. ninthPCb23 qua sau khi thực hiện đúng thao tác. Đã xem d9-chord.png, chơi mẫu B và kiểm giấu đáp án bằng Edge. chordOffline23 qua 64 lượt. chordModel23 qua 32 lượt, 30 có Qwen. Các phép này không chứng minh khả năng nhận biết của người học.
+- [ ] chordOpt23 chỉ qua 10/13, ba ca chờ giao diện quá 5 giây khi chạy nhiều tác vụ. Đang tối ưu tải MiniLM khi không cần xếp lại.

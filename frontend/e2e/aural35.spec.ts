@@ -157,3 +157,34 @@ test("PC keeps the named minor key through playback and follow-up without exposi
     await expect(panel.getByRole("button", { name: "Thử nghe giấu đáp án" })).toBeVisible();
     expect(errors).toEqual([]);
   });
+
+test("PC ninth follows the requested root through explanation and blind listening @pc",
+  async ({ page, server }, info) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const ui = page.locator(".mixCoach");
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    const answer = ui.locator("article");
+    const button = (name: string) => answer.getByRole("button", { name, exact: true });
+    await input.fill("Ky hieu d9 thi bam nhung phim nao?");
+    await input.press("Enter");
+    await expect(answer).toContainText("D – F♯ – A – C – E");
+    await expect(answer.locator("h3")).toContainText("D9");
+    await button("Tại sao lại như vậy?").click();
+    await expect(input).toHaveValue("Tại sao lại như vậy?");
+    await input.press("Enter");
+    await expect(answer).toContainText("D – F♯ – A – C – E");
+    await button("Nghe ví dụ A/B").click();
+    await expect(button("A · D7")).toBeVisible();
+    await expect(button("B · D9")).toBeVisible();
+    await button("B · D9").click();
+    await expect(answer).not.toContainText("G9");
+    await answer.screenshot({ path: info.outputPath("d9-chord.png") });
+    await button("Thử nghe giấu đáp án").click();
+    await expect(answer.locator(".listeningComparison")).not.toContainText("D9");
+    await expect(button("Mẫu A")).toBeFocused();
+    await input.fill("Cách xuất từng kênh Mixer thành WAV riêng trong FL");
+    await input.press("Enter");
+    await expect(answer).toContainText("Split mixer tracks");
+    await expect(answer.locator(".listeningComparison")).toHaveCount(0);
+  });

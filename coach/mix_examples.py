@@ -8,6 +8,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 from . import arrangement_listening as arrangement
 from . import fl_listening, fl_mix_listening, fl_rhythm_listening, fl_vocal_listening, harmony_listening
 from .score_example import Contrast, OCTAVE
+from .chord_search import NINTH_CHAPTERS
 from .midi_listening import CUES, synthesize
 
 RATE = 24000
@@ -229,7 +230,7 @@ Timeline = list[list[int]]
 
 def preview(sid: str, *, score: Contrast | None = None) -> tuple[AudioPair, tuple[Timeline | None, Timeline | None]]:
     guides: tuple[Timeline | None, Timeline | None] = (None, None)
-    if sid not in LESSONS:
+    if sid not in LESSONS and not (sid in NINTH_CHAPTERS and score is not None):
         raise ValueError("unknown mix exercise")
     if sid == "lm-19-tone":
         score = OCTAVE

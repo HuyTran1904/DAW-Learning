@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
-from .chord_search import ChordExample
+from .chord_search import ChordExample, Ninth
 from .harmony_listening import sound
 
 
@@ -69,4 +69,16 @@ def chord_contrast(chord: ChordExample) -> Contrast:
         Sequence(chord.second, (chord.before, chord.after, chord.second), (cue, (second,), (*common, second))),
         f"Trong mẫu B, hát {chord.before} đến {chord.after} ở hai ô đầu. "
         "Tua đến ô 3 để so hai hợp âm. Các nốt khác giữ nguyên.",
+    )
+
+def ninth_contrast(chord: Ninth) -> Contrast:
+    """Shared ninth and seventh cues, followed by the chord without/with the ninth."""
+    labels = chord.notes[-1], chord.notes[-2]
+    cue = ((chord.midi[-1],), (chord.midi[-2],))
+    seventh = chord.name[:-1] + "7"
+    return Contrast(
+        Sequence(seventh, (*labels, seventh), (*cue, chord.midi[:-1])),
+        Sequence(chord.name, (*labels, chord.name), (*cue, chord.midi)),
+        f"Ô đầu phát nốt chín {labels[0]}, ô thứ hai phát nốt bảy {labels[1]}. "
+        f"So ô cuối của {seventh} với {chord.name}. Bạn có nghe lại nốt ở ô đầu không?",
     )

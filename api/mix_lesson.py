@@ -4,12 +4,34 @@ from io import BytesIO
 
 from scipy.io import wavfile
 
-from coach.chord_search import written_example
+from coach.chord_search import Ninth, ninth_chord, written_example
 from coach.harmony_listening import STUDIES
-from coach.score_example import OCTAVE, chord_contrast
+from coach.score_example import OCTAVE, chord_contrast, ninth_contrast
 from coach import arrangement_listening as arrangement, fl_rhythm_listening as rhythm, fl_vocal_listening as vocal
 from coach.mix_examples import LESSONS, RATE, preview
 from .mix_coach import Advice, ArrangementMap, CoachClip, RhythmHit, RhythmMap
+
+
+def _teach_ninth(answer: Advice, chord: Ninth) -> None:
+    before = answer.summary, answer.next_action, answer.explanation, answer.verify
+    third, seventh, ninth = chord.notes[1], chord.notes[3], chord.notes[4]
+    answer.symbol = chord.name
+    quality = "trưởng" if "maj9" in chord.name else "thứ" if "m9" in chord.name else "át"
+    answer.summary = f"{chord.name} · Hợp âm chín {quality} gồm những nốt nào?"
+    answer.explanation = (
+        f"Bắt đầu với {chord.name[:-1]}7 rồi thêm {ninth} ở quãng trên. "
+        f"Nốt bậc ba là {third}, nốt bậc bảy là {seventh}."
+    )
+    answer.next_action = f"Xếp từ thấp lên cao · {' – '.join(chord.notes)}. Giữ các nốt cùng lúc."
+    answer.verify = f"Tắt riêng {ninth} ở trên cùng rồi bật lại. Bốn nốt còn lại có giữ nguyên không?"
+    answer.practice = f"Trong 5 phút · Viết {chord.name} từ trí nhớ. So với năm nốt trên rồi thử đổi thế tay."
+    answer.limitations.append(
+        "Các nốt được tính từ ký hiệu bạn nhập, ở thế gốc. Ví dụ trong nguồn có thể dùng nốt gốc khác."
+    )
+    after = answer.summary, answer.next_action, answer.explanation, answer.verify
+    for claim in answer.claims:
+        if claim.text in before:
+            claim.text = after[before.index(claim.text)]
 
 
 def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> None:
@@ -18,10 +40,14 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
         return
     sid = answer.sources[0].id.partition(":")[0]
     lesson = LESSONS.get(sid)
-    if not lesson or answer.topic != "ref-" + sid:
+    if answer.topic != "ref-" + sid:
         return
+    ninth = ninth_chord(notation, sid)
     example = written_example(notation, sid)
     score = chord_contrast(example) if example else OCTAVE if sid == "lm-19-tone" else None
+    if ninth:
+        _teach_ninth(answer, ninth)
+        score = ninth_contrast(ninth)
     if example:
         answer.symbol = example.symbol
         old = (answer.summary, answer.next_action)
@@ -36,7 +62,12 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
         answer.limitations.append(
             "Mẫu nghe tính từ ký hiệu bạn nhập. Bài tập trong DAW giữ ví dụ gốc của giáo trình."
         )
-    answer.mix_prompt = score.prompt if score else lesson.prompt
+    if score:
+        answer.mix_prompt = score.prompt
+    elif lesson:
+        answer.mix_prompt = lesson.prompt
+    else:
+        return
     if not requested:
         return
     study = STUDIES.get(sid)
@@ -44,6 +75,7 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
         scores = list(score.a.labels), list(score.b.labels)
         labels = "A · " + score.a.name, "B · " + score.b.name
     else:
+        assert lesson is not None
         scores = (study.a.labels, study.b.labels) if study else (None, None)
         labels = lesson.first, lesson.second
     signals, maps = preview(sid, score=score)
@@ -87,6 +119,10 @@ def illustrate_mix(answer: Advice, *, requested: bool, notation: str = "") -> No
             "Ví dụ tổng hợp bốn ô nhịp trên máy. Sơ đồ cho thấy mức đỉnh tương đối trong từng bè. "
             "Đây là hai cách phối mẫu, âm thanh trong dự án riêng còn phụ thuộc nhạc cụ và hiệu ứng."
         )
+        return
+    if ninth:
+        answer.reflection = "Hát nốt đầu rồi tìm lại nốt đó trong hợp âm cuối của B."
+        answer.limitations.append("Hai ví dụ tổng hợp, cùng mức cho từng nốt. Thêm nốt có thể làm đổi độ lớn.")
         return
     if score is OCTAVE:
         answer.reflection = "Hát nốt đầu và nốt cuối. Khoảng cách giữa hai đầu có đổi không?"

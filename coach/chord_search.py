@@ -447,3 +447,36 @@ def chord_topics(text:str) -> set[str]:
     elif not result and len(symbols)==2 and symbols[0].root==symbols[1].root and any(c.quality.endswith("7") for c in symbols):
         result.add("Introduction to Seventh Chords")
     return result
+
+NINTH_CHAPTERS = frozenset({"mt-howtowritejazzchords", "mt-jazzchordbasics"})
+_EXTENDED_PAIR = re.compile(r"(?<![\w:/])([A-G])([#b]?)(maj|m)?([79])(?![\w:/#]|\.\w)", re.I)
+
+
+@dataclass(frozen=True)
+class Ninth:
+    name: str
+    notes: tuple[str, ...]
+    midi: tuple[int, ...]
+
+
+def ninth_chord(text: str, source: str) -> Ninth | None:
+    """Spell one ninth, optionally paired with its own seventh, in root position."""
+    if source not in NINTH_CHAPTERS:
+        return None
+    text = text.replace("♯", "#").replace("♭", "b")
+    matches = list(_EXTENDED_PAIR.finditer(text))
+    if not matches or len(matches) > 2 or _DOMINANT.search(text) or _THIRTEEN.search(text):
+        return None
+    if sorted(m[4] for m in matches) not in (["9"], ["7", "9"]):
+        return None
+    if any(m[3] == "M" for m in matches):  # M9 is distinct from m9.
+        return None
+    names = {(m[1].upper() + m[2].lower(), (m[3] or "").lower()) for m in matches}
+    if len(names) != 1:
+        return None
+    root, quality = names.pop()
+    offsets = (0, 3 if quality == "m" else 4, 7, 11 if quality == "maj" else 10, 14)
+    notes = tuple(_spell(root, degree, half_steps)
+                  for degree, half_steps in zip((1, 3, 5, 7, 9), offsets, strict=True))
+    base = 48 + (_NOTES[root[0]] + _ALTER[root[1:]]) % 12
+    return Ninth(notes[0] + quality + "9", notes, tuple(base + i for i in offsets))
