@@ -23,3 +23,9 @@ $py='.venv\Scripts\python.exe'
 ```
 
 Mỗi lệnh tạo vùng riêng trong .local-grading/road40. Kiểm mã thoát từng lệnh. Trong mỗi thư mục, head.txt ghi SHA và trạng thái, run.json ghi môi trường, steps.jsonl ghi lệnh và thời lượng. Không đưa các tệp ở đây vào Git. Các nguồn đầu vào công khai được kiểm theo catalog. Mã băm bổ sung cho tệp mã và TSV chỉ hỗ trợ truy vết. Không gộp số ca chạy lại với lần đầu.
+
+## Kho và kiểm chứng
+
+Thư viện học viên thuộc ứng dụng, không nối vào kho biên soạn. tools.warehouse59 nhận các phần đã ký hiệu phiên bản, lưu lịch sử SQLite và lập nhóm toàn cục. tools.gate61 đọc quyền, chứng cứ và phiếu, khóa phiên bản bằng digest. Chỉ train và dev có đường xuất local. tools.approved57 so lại bản xuất với nguồn đang hoạt động và kiểm quyền ở biên checkpoint. Khi quyền bị rút, generation đổi, không sử dụng lại adapter. Không có cơ chế xóa ảnh hưởng khỏi trọng số cũ.
+
+tools.train5 vận hành từ môi trường ứng dụng và gọi tiến trình riêng của .ml5. CPU mặc định. 4B và 8B ghim trong tools/qwen62.json. tools.package63 dựng gói từ danh sách tệp cố định. Linux không gắn thư mục học hay kho huấn luyện. tools.readiness64 đọc bằng chứng trên máy và không nhận bộ facts từ CLI. Nhánh kiểm thử tổng hợp chỉ gọi hàm thuần. Khi mã báo cáo đổi, kết quả kín cũ chỉ có thể tiếp tục chặn, không làm ứng viên mới đạt.

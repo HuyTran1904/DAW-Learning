@@ -51,3 +51,7 @@ G01 lỗi xuống dòng road40 trước khi chạy, đã sửa. panel64 thiếu 
 ## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
 
 G02 state64 và gate64 đầu ghi nhầm mã cổng vào tên model khi có kiểm định trượt. redReport64 1/3 trượt tái hiện. Sửa tách biến, giữ FAIL của lần kín gần nhất khi digest báo cáo thay đổi. Không nhận PASS của phiên bản khác.
+
+## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
+
+G02 đã sửa trong b226611 và kiểm trên hai model. F01 vẫn trượt truy xuất kín, mức P1. Không điều chỉnh theo câu khóa. Tồn tại hạn chế nhận diện trùng ý đa ngôn ngữ, chứng minh quyền, kiểm toán pháp lý và thẩm định sư phạm độc lập. Không có mẫu đủ phép để kiểm adapter đích. Cảnh báo thư viện Starlette TestClient và Altair trong Streamlit chưa xử lý.

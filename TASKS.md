@@ -1212,3 +1212,7 @@ Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c
 ## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
 
 SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngoại tuyến. Không thay mã truy xuất, nội dung hay ngưỡng theo kết quả kín. Sửa riêng phần tổng hợp. full64 2.860/2.860, hai cảnh báo Starlette và Altair. pc64 Edge 159/159. clean64 126,64 giây. finalGeneral64 Hit@1 128/150, Hit@3 140/150, MRR@5 0,8911. finalFl64 126/150, 139/150, 0,8811. Không lệch replay. Cả hai trượt MRR, FL còn trượt Hit@1. fixReport64 12/12.
+
+## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
+
+SOFTWARE_PC, SCALE_VERIFIED PASS. RETRIEVAL FAIL. DATA_50000_READY, TRAINER_READY, RENTAL_PACKAGE_READY, TECHNICALLY_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. SPEND_AUTHORIZED false. 0 đồng. Xem SUMMARY.md và GPU-READINESS.md. Giữ ngoại tuyến, chưa xuất bản. b226611 full64 2.861/2.861, web64 54/54 và lint, typecheck, build PASS. pc64 Edge 159/159, controls64 riêng 1/1. clean64, launcher64, show64, scale64, generalDev64 và flDev64 PASS. Kiểm kín chỉ một lần mỗi bộ ở a2089c7. reportFix64 4B ghi báo cáo thành công. blocked64 8B mã con 2 vì chưa đủ điều kiện. Đã kiểm đúng tên model, kiểm tra trọng số và bằng chứng Linux trên cả hai.

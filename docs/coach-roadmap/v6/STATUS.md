@@ -51,3 +51,7 @@ Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c
 ## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
 
 SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngoại tuyến. Không thay mã truy xuất, nội dung hay ngưỡng theo kết quả kín. Sửa riêng phần tổng hợp.
+
+## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
+
+SOFTWARE_PC, SCALE_VERIFIED PASS. RETRIEVAL FAIL. DATA_50000_READY, TRAINER_READY, RENTAL_PACKAGE_READY, TECHNICALLY_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. SPEND_AUTHORIZED false. 0 đồng. Xem SUMMARY.md và GPU-READINESS.md. Giữ ngoại tuyến, chưa xuất bản.

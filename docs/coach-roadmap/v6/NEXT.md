@@ -51,3 +51,23 @@ Bộ mới trong .local-grading/road40/5.7/20261223-193955-37d92d-currentPanel64
 ## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
 
 Không chạy lại held. Kiểm lại các biên nhận mở, app, readiness sau sửa báo cáo. Nguồn nghiệp vụ giữ nguyên a2089c7.
+
+## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
+
+Không chạy lại hai tập kín cho ứng viên này. Không nhân bản dữ liệu cùng tác giả. Lô gốc 500 bản thảo ở .corpus6/editorial.sqlite3 generation 3. Lần sau kiểm active writer, git status -sb và chạy lệnh kiểm ở cuối tệp trước khi nhập mới. Chỉ thêm lô có nguồn độc lập và đủ chứng cứ. Cần đánh giá mới trên tập mở trước khi chốt bất kỳ ứng viên tiếp theo.
+
+## Lệnh tiếp tục an toàn
+
+```powershell
+git status -sb
+git log -3 --oneline
+$py = '.venv/Scripts/python.exe'
+$env:CUDA_VISIBLE_DEVICES = '-1'
+$env:PC_WORKERS = '1'
+$env:PYTHONHASHSEED = '0'
+& $py -m tools.warehouse59 check
+& $py -m tools.road40 6.1 recheck catalog,probe tools.gate61 audit
+& $py -m tools.road40 6.4 status probe tools.readiness64 --base 4b --card 4090
+```
+
+Kiểm generation 3 và fingerprint 6b2f8e98116c01e8f89acdb9c61125f5afc0e694a476b04f3ca8edcae52fc36a trước khi nhập mới. Nếu thay đổi thì đối chiếu nhật ký quyền và thu hồi. Chưa có tác vụ train hay máy thuê. Giữ riêng runs5 và .ml6. Chưa nhập phiếu thay người đánh giá. 24 câu mới trong tools/panel58.tsv cần thẩm định riêng với nguồn được phép. Chuẩn bị thêm tác giả, dự án và nguồn độc lập. Chỉ so thay đổi truy xuất trên dev và ca mở trước khi có ứng viên mới.
