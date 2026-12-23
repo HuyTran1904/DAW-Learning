@@ -125,6 +125,7 @@ export function MixCoach({
       node.scrollIntoView({block:"start", behavior:"instant"});
   }, [answer, busy, ear, status]);
 
+  const [rerank, rank] = useState(false);
   const [local, enable] = useState(false);
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
@@ -301,6 +302,7 @@ export function MixCoach({
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
         local: local && !demo,
+        rerank: !ear && rerank && !demo,
         context: ear ? "ear" : "studio",
       });
       let a = card || shortcut || (knowledge && !b) ? undefined : file;
@@ -600,6 +602,12 @@ export function MixCoach({
               <span>Dùng Ollama trên máy</span>
             </label>
           )}
+          {!ear && (
+            <label>
+              <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
+              <span>Thử xếp hạng MiniLM</span>
+            </label>
+          )}
           {busy ? (
             <button type="button" onClick={reset}>
               Hủy
@@ -767,8 +775,11 @@ export function MixCoach({
           <small>
             {answer.mode} {answer.model_id}
           </small>
+          {answer.retrieval && <small> · {answer.retrieval}</small>}
+          {answer.fallback && <p role="status">{answer.fallback}</p>}
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
           <h3>{answer.summary}</h3>
+          {answer.first_song && <Link className="cta" to="/learn/song">Làm bài nhạc đầu tiên →</Link>}
           {!ear && skill && answer.scope !== "missing" && (
             <div className="tools">
               {[

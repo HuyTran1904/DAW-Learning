@@ -1,5 +1,8 @@
 # Tiếp tục Coach PC
 
+## 4.0 beta · nhánh feature/daw-learning-4-coach-pc
+Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Đã cài sạch install40, kiểm A/B/C multi40, mô phỏng ngày sau journey40 và revision40. Chờ pc40, full40, hai cổng khóa mặc định và FL. Xem .local-grading/road40/4.0/*/steps.jsonl trước khi chạy lại. Đừng mở câu hỏi hay đáp án held. Dùng .venv/Scripts/python -m tools.road40 4.0 rerun web,edge,diff để kiểm PC. Chưa có D, FL thật hoặc người chấm. Không push.
+
 ## Sau 3.9 · feature/daw-learning-4-coach-pc
 Tiếp tục 4.0 đo A/B/C, chỉ có Qwen và MiniLM. Xem tiêu chí đã chọn ở EVALUATION. Chưa có người duyệt hoặc bài thật đồng ý. Preview đã dừng. Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Log tại .local-grading/road40/3.9/ theo nhãn, xem steps.jsonl và head.txt. Dùng .venv/Scripts/python -m tools.road40 3.9 repeat web,edge,diff để kiểm PC. Chưa đẩy mã. Giữ nguyên cổng khóa và dữ liệu cá nhân.
 

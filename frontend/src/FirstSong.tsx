@@ -4,7 +4,7 @@ import {request} from "./http";
 import type {Song, SongRevision, SongWrite, Workshop, Milestone, ReviewMetric} from "./models";
 import {Audition} from "./Workshops";
 import {StudioReview} from "./StudioReview";
-import {displayValue, measures} from "./submissionMetrics";
+import {compareMetric, displayValue, measures} from "./submissionMetrics";
 import {adjust, goal, initialSong, marks, markStep, paths, stages, starting} from "./songCourse";
 import "./song.css";
 
@@ -106,6 +106,7 @@ export function FirstSong(){
   const [style,tip,keys]=paths[song.style];
   const sample=items.find(l=>l.id===song.style+"-"+keys.split(" ")[i]);
   const history=song.readings.filter(r=>r.goal===goal(song)&&r.stage===i).map(r=>({...r.metric,note:"",date:r.date}));
+  const comparable=history.length>=2 && compareMetric(history[0],history[1])!==undefined;
   const done=song.steps.every(s=>!s.stale&&["checked","skipped"].includes(s.mark));
   const change=(patch:Partial<Song>)=>update(adjust(song,patch));
   const mark=(patch:Partial<Milestone>)=>update(markStep(song,patch));
@@ -155,10 +156,11 @@ export function FirstSong(){
           }}/>
         {i===8&&<Link to="/studio/analyze">Mở đo WAV sau khi lưu bài →</Link>}
         {step.stale&&<p role="alert">Mục tiêu đã đổi. Kiểm lại trước khi đánh dấu.</p>}
-        {history.length>=2&&<div className="tools">
+        {history.length>=2&&!comparable&&<p>Hai lần gần nhất khác thiết lập hoặc chưa đủ dữ liệu. Đo lại cùng mốc, mục tiêu và tham số trước khi so.</p>}
+        {comparable&&<div className="tools">
           <span>So hai lần gần nhất · A trước, B sau</span>
           {["Giữ A","Giữ B","Chưa rõ"].map(choice=><button key={choice} onClick={()=>mark({
-            note:choice+" · "+step.note.replace(/^(Giữ A|Giữ B|Chưa rõ) · /,"").slice(0,300)
+            note:[choice,step.note.replace(/^(Giữ A|Giữ B|Chưa rõ)( · |$)/,"").slice(0,300)].filter(Boolean).join(" · ")
           })}>{choice}</button>)}
         </div>}
         <label>Quyết định nghe hoặc lý do bỏ qua
@@ -176,7 +178,12 @@ export function FirstSong(){
         <details><summary>Lịch sử · bản {rev} · {song.readings.length} lần đo</summary>
           {rev>1&&<div className="tools"><label>Bản cũ <input type="number" min={1} max={rev-1} value={older} onChange={e=>select(Number(e.target.value))}/></label>
           <button disabled={!Number.isInteger(older)||older<1||older>=rev||dirty} onClick={()=>open(older)}>Xem bản cũ</button></div>}
-          {song.readings.map(r=><p key={r.date}>{new Date(r.date).toLocaleString("vi-VN")} · {r.goal} · {r.algorithm} · {measures[r.metric.kind].name} · {displayValue(r.metric)} · {r.metric.setup}</p>)}
+          {song.readings.map((r,j)=><p key={r.date+"-"+j}>{new Date(r.date).toLocaleString("vi-VN")} · {r.goal.split(" · ").map((value,i)=>{
+            if(i===0)return paths[value as Song["style"]]?.[0]??value;
+            if(i===1)return value==="vocal"?"Có lời":"Instrumental";
+            if(i===2)return starting[value as Song["seed"]]?.split(" · ")[0]??value;
+            return i===4?value+" BPM":value;
+          }).join(" · ")} · {r.algorithm} · {measures[r.metric.kind].name} · {displayValue(r.metric)} · {r.metric.setup}</p>)}
         </details>
       </div>
     </fieldset>

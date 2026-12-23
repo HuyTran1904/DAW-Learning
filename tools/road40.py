@@ -1,6 +1,7 @@
 """Isolated PC acceptance runs. Use python -m tools.road40 VERSION LABEL GROUPS [cases ...]."""
 import json
 import os
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +11,10 @@ from uuid import uuid4
 
 def main(version: str, label: str, groups: str, *cases: str) -> int:
     root = Path(__file__).resolve().parents[1]
+    if "staged" in groups.split(",") and not os.getenv("DAW_TEST_ROOT"):
+        raise ValueError("staged requires the isolated DAW_TEST_ROOT")
+    if "probe" in groups.split(",") and not cases:
+        raise ValueError("missing probe module")
     run = root / ".local-grading" / "road40" / version / (strftime("%Y%m%d-%H%M%S-")+uuid4().hex[:6]+"-"+label)
     run.mkdir(parents=True)
     print(run, flush=True)
@@ -21,15 +26,26 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
     with (run/"head.txt").open("xb") as f:
         for args in (["rev-parse","HEAD"],["status","-sb"]):
             subprocess.run(["git",*args], cwd=root, check=True, stdout=f)
+    from coach import knowledge as kb
+    from api.coaching import MODEL
+    metadata=dict(version=version, label=label, groups=groups, python=platform.python_version(),
+                  platform=platform.platform(), workers=env.get("PC_WORKERS","1"), configured_model=MODEL,
+                  retrieval=env.get("DAW_RETRIEVAL","fts"), minilm_configured=bool(env.get("DAW_MINILM")),
+                  catalog=kb.digest(kb.catalog()), actual_model_use="See per-turn or probe results",
+                  artifacts=["results","pc"])
+    (run/"run.json").write_text(json.dumps(metadata,indent=2),encoding="utf8")
     py = [sys.executable,"-m"]
     npm = ["npm.cmd" if os.name=="nt" else "npm","--prefix","frontend","run"]
     steps = {
+        "providers":[("provider"+v,py+["tools.provider40",v]) for v in "ABC"],
         "teacher":[("dialogue50",py+["tools.teacher_dialogues35","--output",str(run/"turns")]),
                    ("packet",py+["tools.review_dialogues35",str(run/"turns"),str(run/"review.html")])],
         "catalog":[("buildKB",py+["tools.coach_kb","build"])],
         "dialogues":[(m,py+["tools."+m,"--output",str(run/(m+".json"))]) for m in ("conversations35","eval_scope35")],
         "inventory":[(m,py+["tools."+m]) for m in ("coverage35","study_navigation35")],
         "python":[("pytest",py+["pytest","-q","--tb=short",*cases])],
+        "staged":[("staged-"+m,["npm.cmd","--prefix",str(Path(env["DAW_TEST_ROOT"])/"frontend"),"run",m])
+                  for m in ("lint","typecheck","build")] if "DAW_TEST_ROOT" in env else [],
         "web":[(m.replace(":","-"),npm+[m]) for m in ("lint","typecheck","test:unit","build")],
         "edge":[("edge",npm+["test:e2e:pc","--","--workers="+env.get("PC_WORKERS","1"),"--output="+str(run/"results"),*cases])],
         "diff":[("diff",["git","diff","--check"])],

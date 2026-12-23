@@ -1,11 +1,13 @@
 """Grounded answers. No learner state, file path or URL is passed to Ollama."""
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
 from threading import BoundedSemaphore
 from coach.studio_task import studio_task
+from coach import runtime40
 from .turn36 import continue_turn, finish_turn
 from .studio_task import ask_task, present
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
@@ -115,6 +117,27 @@ def needs_audio(q: Question) -> bool:
 
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
           root: Path=kb.DEFAULT, *,client: LocalOllama|None=None) -> Advice:
+    trace=runtime40.Runtime(q.rerank)
+    if q.local or q.rerank or q.rerank is None and os.getenv('DAW_RETRIEVAL')=='rerank':
+        total,available=runtime40.memory()
+        if total and available<1024:
+            trace.reason="Thiếu RAM, dùng hướng dẫn ngoại tuyến."
+            q=q.model_copy(update={"local":False,"rerank":False})
+            trace.prefer_dense=False
+    if private_text(q) or _blocked(q.question,q.genre) or BLOCK.search(fold(q.goal)):
+        trace.prefer_dense=False
+    token=runtime40.current.set(trace)
+    try:
+        result=_coach(q,a,b,start,duration,root,client=client)
+        result.retrieval=trace.retrieval
+        result.fallback=trace.reason
+        return result
+    finally:
+        runtime40.current.reset(token)
+
+
+def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
+           root: Path, *, client: LocalOllama|None) -> Advice:
     if q.context=="ear" or _blocked(q.question,q.genre):
         return _single(q,a,b,start,duration,root,client=client)
     turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw)
@@ -393,7 +416,9 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     result.reflection=generate(client,result,q)
                 result.mode="AI cục bộ"
                 result.model_id=MODEL
-            except (OSError,HTTPException,ValueError,KeyError,TypeError):
+            except (OSError,HTTPException,ValueError,KeyError,TypeError,MemoryError,RuntimeError):
+                if trace:=runtime40.current.get():
+                    trace.reason=(trace.reason+" Dùng bài ngoại tuyến vì Ollama bận, lỗi hoặc trả lời chưa xác minh.").strip()
                 if result.scope=="knowledge":
                     result.sources=result.sources[:1]
                 result.limitations.append("Ollama chưa sẵn sàng hoặc câu trả lời không khớp nguồn. Dùng ghi chú ngoại tuyến.")

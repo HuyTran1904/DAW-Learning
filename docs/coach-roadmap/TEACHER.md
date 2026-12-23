@@ -348,3 +348,7 @@ Trong Hành trình mở Lộ trình theo dòng nhạc hoặc dùng Tìm bài h�
 
 ## 3.8
 Học tập → Làm bài nhạc đầu tiên. Nhập cùng hồ sơ và tên bài để mở lại. Chọn style, nguồn ý tưởng, giọng, BPM, đoạn và có lời hay không. Lưu dở trước khi chuyển trang. Lịch sử → nhập số bản cũ, xem và lưu để phục hồi. Chọn lại tệp khi đo. Chỉ số đánh dấu đã nộp khi ghi vào nhật ký. Chưa có chứng nhận từ người duyệt.
+
+## 4.0 beta · Thử trên máy
+
+Trong Studio, chọn FL Studio và nhập **em chưa biết gì**. Mở nút Làm bài nhạc đầu tiên trong câu trả lời. Dùng tên hồ sơ và tên bài riêng. Chọn Pop R&B rồi vào Groove. Nghe thử, thử đặt nốt, nộp MIDI ở đúng lane, ghi lần đo và lặp lại sau khi dịch nốt trên bản sao. Cùng vị trí và lưới mới so được. Giữ A hay B theo ý đồ, thêm ghi chú và bấm Lưu dở. Ngày sau mở lại đúng hai tên. Nghe lại bản gốc để kiểm xem sửa đã hữu ích chưa. Không cộng XP hay chứng nhận vì một lần nộp.

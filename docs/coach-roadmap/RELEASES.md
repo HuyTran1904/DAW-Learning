@@ -161,3 +161,18 @@ Thêm Conversation vào API, trường loop tùy chọn trong hồ sơ v3, giữ
 
 ## 3.8
 Sổ ở cạnh thư viện SQLite, thêm đuôi .songs.sqlite3. Không đổi bảng cũ. Khi app tắt, sao lưu riêng cả hai file. Bản cũ bỏ qua sổ. Từng lần lưu tăng phiên bản, đối chiếu revision và operation. Chỉ mở được với cùng hai tên. Tên, ghi chú và chỉ số nằm trên máy, chưa mã hóa. Không ghi âm thanh. Kiểm toàn vẹn SQLite bằng test_song38.
+
+## 4.0 beta · vận hành cục bộ
+
+Giữ thư viện riêng khi thử. Sau khi dựng frontend, chạy `start-v2.cmd`. Bỏ chọn cả hai ô để trở lại tra cứu FTS5. Bật riêng Ollama cho B, thêm MiniLM cho C. Ô xếp hạng chỉ có tác dụng với nhiều kết quả và model đã cài đúng. Không cần model để học. Bản thử dùng `qwen2.5:0.5b` qua Ollama loopback. Không tải thêm. Nếu không có quyền nhúng tài liệu thì chỉ tìm theo từ. Tránh gửi tên và đường dẫn vào câu hỏi. Lời giải âm nhạc và số đo do mã tính.
+
+Để thử C trên máy phát triển này, dùng cửa sổ PowerShell riêng ở gốc repo. Chạy module trực tiếp vì launcher xóa PYTHONPATH. Dùng thư mục chỉ chứa dependency đã kiểm tra. Nếu thư viện hoặc model chưa có thì giữ A.
+
+```powershell
+$env:DAW_MINILM=(Resolve-Path .local-grading/road35/minilm).Path
+$env:PYTHONPATH=(Resolve-Path .local-grading/road35/deps).Path
+.venv/Scripts/python -m tools.road40 4.0 compare catalog,providers
+.venv/Scripts/python -m api.preview
+```
+
+Khi cần trở lại A, đóng cửa sổ thử rồi mở bằng launcher, bỏ chọn hai ô. Không đụng đến lịch sử SQLite. Để kiểm cài sạch bằng wheel và npm cache của máy này, dùng `.venv/Scripts/python -m tools.road40 4.0 clean probe tools.clean40`. Thử trên mã đã được Git theo dõi. Kết quả ở .local-grading/road40, không đưa vào commit.

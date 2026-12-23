@@ -33,6 +33,7 @@ class CoachQuestion(Model):
     first_beat: float | None = Field(default=None,ge=0,le=36000)
     aligned: bool = False
     local: bool = False
+    rerank: bool | None = None
     context: Literal["studio", "ear"] = "studio"
 
 
@@ -114,6 +115,10 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    retrieval: str = ""
+    fallback: str = ""
+    engine: str = "coach-4.0"
+    first_song: bool = False
     conversation: Conversation | None = None
     mode: str = "Tra cứu ngoại tuyến"
     choices: list[str] = Field(default_factory=list)

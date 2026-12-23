@@ -42,7 +42,7 @@ for(const vocal of [true,false])test("PC simulated first song and revision "+(vo
       await expect(ui.locator(".measureCard")).toContainText("25 ms → 12.5 ms");
       await expect(ui.getByText(/GROOVE · studio-1/)).toBeVisible();
       await click("Giữ A");
-      await expect(ui.getByLabel("Quyết định nghe")).toHaveValue("Giữ A · ");
+      await expect(ui.getByLabel("Quyết định nghe")).toHaveValue("Giữ A");
       await ui.locator("article").screenshot({path:info.outputPath("feedback.png")});
       await ui.locator(".measureCard").screenshot({path:info.outputPath("measure.png")});
     }

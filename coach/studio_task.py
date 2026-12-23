@@ -72,6 +72,11 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
             style="Pop R&B" if "pop" in words else "R&B"
         if style:
             break
+    if fl and re.fullmatch(
+        r"(?:(?:em|toi|minh) )?(?:chua biet gi|moi bat dau|moi hoc|chua tung lam nhac)"
+        r"(?: ve (?:lam nhac|san xuat am nhac|fl studio))?(?:[, .]+(?:nen )?bat dau tu dau)?[.!? ]*",text
+    ):
+        return Task("project","Time markers",style or "đầu tiên")
     if style and has("tu dau den cuoi|tu dau toi cuoi|tu con so 0|em chua biet gi|tu du an trong"):
         return Task("project","Time markers",style)
     count = bar_count(text)

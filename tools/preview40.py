@@ -9,7 +9,10 @@ from urllib.parse import urlparse
 def main() -> int:
     folder=Path(os.environ["DAW_RUN"]).resolve()
     library=Path(os.environ["DAW_LIBRARY"]).resolve()
-    if library.parent != folder or library.exists() or not folder.is_relative_to(Path(".local-grading/road40").resolve()):
+    regular=folder.is_relative_to(Path(".local-grading/road40").resolve())
+    clean=(Path.cwd()==folder/"clean" and folder.parent.parent.name=="road40"
+           and folder.parent.parent.parent.name==".local-grading")
+    if library.parent!=folder or library.exists() or not (regular or clean):
         raise ValueError("use tools.road40 with a fresh library")
     launch="from api.preview import run,Path; import os; run(Path(os.environ['DAW_LIBRARY']),0)"
     with Popen([sys.executable,"-u","-c",launch],text=True,stdout=PIPE) as server:

@@ -1,5 +1,9 @@
 """Optional local-only search. The vector cache contains no learner text."""
 from functools import lru_cache
+from threading import BoundedSemaphore
+from .runtime40 import current
+
+_DENSE_SLOT = BoundedSemaphore(1)
 import hashlib
 from pathlib import Path
 import sqlite3
@@ -105,12 +109,26 @@ def search(query: str, root: Path, genre: str="", *, daw: str="") -> tuple[str,l
     """Opt-in reranking only. Never turn an unsupported query into a citation."""
     import os
     folder=os.getenv("DAW_MINILM")
-    if folder and os.getenv("DAW_RETRIEVAL")=="rerank":
+    trace=current.get()
+    requested=os.getenv("DAW_RETRIEVAL")=="rerank"
+    if trace is not None:
+        trace.retrieval="FTS5"
+        if trace.prefer_dense is not None:
+            requested=trace.prefer_dense
+    if requested and folder and _DENSE_SLOT.acquire(blocking=False):
         try:
             version,variants=compare(query,root,Path(folder),genre,daw=daw)
-            return version, guarded_ranking(variants)
-        except (OSError,ImportError,ValueError,RuntimeError,sqlite3.Error):
-            pass
+            ranked=guarded_ranking(variants)
+            if trace is not None and variants["dense"]:
+                trace.retrieval="FTS5 + MiniLM"
+            return version, ranked
+        except (OSError,ImportError,ValueError,RuntimeError,MemoryError,sqlite3.Error):
+            if trace is not None:
+                trace.reason="Lỗi xếp hạng MiniLM, dùng FTS5."
+        finally:
+            _DENSE_SLOT.release()
+    elif requested and trace is not None:
+        trace.reason="MiniLM bận hoặc chưa cấu hình, dùng FTS5."
     return kb.search(query,root,genre,daw=daw)
 
 

@@ -329,4 +329,20 @@ Xung tại biên khối 65.536 lệch tới 0,4673 dB ở 88,2 kHz. Xung 0,8 duy
 Mỗi hàng 150 câu held. Cả hai bản mới FAIL mã 1. Mặc định thiếu MRR, FL thiếu cả Hit@1 và MRR. Hai cấu hình đều giảm một câu dùng đúng nguồn chính mặc dù thứ hạng tìm kiếm tổng hợp không đổi. Không suy diễn nguyên nhân theo từng câu. Không có mã trích dẫn lạ hoặc lệch khi chạy lại. Dev 150/150, FL 149/150, không thay đổi so với auditDev351. Cần câu mở độc lập được xác nhận bởi người dùng FL để đánh giá các lựa chọn hành động, chưa có bộ như vậy. Không mở dữ liệu held hay dò lỗi qua nhiều lần chấm.
 
 ## 3.9
-42 phép thử là 7 loại × 6 tình huống. 120 BPM và 500 PPQ cho 1 ms/tick, khoảng bè tính theo chênh nốt, cao độ bằng 440 × 2^(cent/1200), gain theo 20 log10 và số cửa sổ 250 ms. Dung sai 3 cent và 0,001 đơn vị còn lại. Không suy chất lượng sư phạm từ hợp đồng. Phiếu người học ba buổi và hai chuyên gia riêng trong .local-grading/road40/3.9/pilot.\n\n### Định trước phép thử 4.0 trên PC hiện tại\nGiữ A mặc định. So cùng chuỗi tác vụ phát triển, tách lượt đầu tiến trình và lượt sau. Ưu tiên giữ nguồn chính và đúng mục tiêu trên mọi lượt, không lỗi nghiêm trọng, p95 ấm dưới 8 s (3 lần p95 thực 3.9 làm tròn lên), RSS Python dưới 2 GiB, bỏ qua suy luận khi dưới 1 GiB khả dụng. Không đổi mặc định nếu chưa có cải thiện sư phạm và thời gian hoàn thành do người độc lập đánh giá. Không tính fallback là thành công.
+42 phép thử là 7 loại × 6 tình huống. 120 BPM và 500 PPQ cho 1 ms/tick, khoảng bè tính theo chênh nốt, cao độ bằng 440 × 2^(cent/1200), gain theo 20 log10 và số cửa sổ 250 ms. Dung sai 3 cent và 0,001 đơn vị còn lại. Không suy chất lượng sư phạm từ hợp đồng. Phiếu người học ba buổi và hai chuyên gia riêng trong .local-grading/road40/3.9/pilot.
+
+### Định trước phép thử 4.0 trên PC hiện tại
+Giữ A mặc định. So cùng chuỗi tác vụ phát triển, tách lượt đầu tiến trình và lượt sau. Ưu tiên giữ nguồn chính và đúng mục tiêu trên mọi lượt, không lỗi nghiêm trọng, p95 ấm dưới 8 s (3 lần p95 thực 3.9 làm tròn lên), RSS Python dưới 2 GiB, bỏ qua suy luận khi dưới 1 GiB khả dụng. Không đổi mặc định nếu chưa có cải thiện sư phạm và thời gian hoàn thành do người độc lập đánh giá. Không tính fallback là thành công.
+
+## 4.0 beta · so cấu hình tại máy, ngày 23-12-2026
+
+compare40 thất bại ở C do toàn bộ 16 câu phát triển có một ứng viên, MiniLM không chạy. multi40 giữ các câu đó và thêm bốn tác vụ có nhiều ứng viên về EQ, mono và Piano roll. Tất cả cấu hình chạy lại bằng cùng công cụ, cùng thứ tự và cùng snapshot b6d03e05. Dùng FL Studio. Bộ này không phải tập độc lập. Không có thay đổi mặc định.
+
+|Cấu hình|Nguồn chấp nhận|Ollama xác minh|MiniLM thực|Fallback|Lượt đầu s|p50 / p95 ấm s|Đỉnh Python MiB|
+|---|---|---|---|---|---|---|---|
+|A FTS5|20/20|0|0|0|0,077|0,024 / 0,074|124,5|
+|B thêm Qwen|20/20|19|0|1|2,109|1,765 / 2,892|123,7|
+|C thêm MiniLM vào B|20/20|19|4|1|2,019|2,051 / 4,806|607,2|
+|D|NOT_RUN|—|—|—|—|—|—|
+
+Python Windows 10.0.26300, Intel Family 6 Model 151, 12 CPU logic, 32557 MiB. Qwen2.5:0.5b a8b0c5157701, MiniLM Xenova 2c4055b1. Chỉ có một model sinh văn bản. A không mở kết nối, B và C mỗi cấu hình 40 kết nối Python đến Ollama loopback. Phép kiểm không giám sát bên trong tiến trình dịch vụ. Đỉnh chỉ của Python, không gồm Ollama hoặc Edge. Lượt đầu của tiến trình không đảm bảo model đã rời RAM, C chỉ cần encoder ở câu đa nguồn. p50/p95 trên 19 lượt còn lại gồm phản hồi thay thế, trong lúc CI cục bộ khác cũng chạy. Không kết luận về tốc độ tương đối hoặc chất lượng sư phạm. Mỗi lượt có thời gian CPU, độ trễ và cờ thực thi trong A.json, B.json, C.json. Chưa đo hoàn thành bài với người thật.

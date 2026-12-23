@@ -52,8 +52,9 @@ def present(task: Task, answer: Advice) -> None:
                "Thử trên dự án trống trước khi đổi nhịp của bài đã có nốt.",
                "Đếm theo một ô trên lưới rồi đối chiếu lại hai số.")
     elif task.action=="project":
+        answer.first_song=True
         lines=(f"Làm bài {task.style} từ dự án trống",
-               "Bạn đã có giai điệu hoặc bản thu chưa? Nếu chưa, tạo Pattern và thử bốn ô hợp âm trên Piano roll.",
+               "Mở Làm bài nhạc đầu tiên ở Học tập. Bạn đã có giai điệu hoặc bản thu chưa? Nếu chưa, tạo Pattern và thử bốn ô hợp âm trên Piano roll.",
                "Thêm trống và bass, hát một hook ngắn, xếp đoạn trong Playlist rồi cân tiếng và xuất bản nghe.",
                "Lưu một bản riêng. Nghe lại phần chuyển từ lời sang điệp khúc và ghi một điều muốn sửa.")
     elif task.action in ("trim-audio","trim-clip"):
