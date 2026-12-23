@@ -45,10 +45,10 @@ def receipt(label: str,steps: list[str],revision: str,catalog: str) -> Path:
         raise ValueError("missing steps")
     for r in rows:
         k=r["step"]
+        if r["log_sha256"]!=sha256(safe(folder/(k+".log")).read_bytes()).hexdigest():
+            raise ValueError("changed log")
         if r["exit"]!=0:
             raise FailedRun(k)
-        if r["log_sha256"]!=sha256(safe(folder/(k+".log")).read_bytes()).hexdigest():
-            raise ValueError("failed or changed")
         cmd=r["command"]
         if label in PROBES and cmd[1:]!=["-m",PROBES[label]]:
             raise ValueError("wrong probe")
@@ -178,11 +178,24 @@ def collect(key: str="4b",card: str="4090") -> dict:
                         and results[-1]["parts"]>1)
                 run_ids[label]=folder.name
             except FailedRun as e:
-                key="SCALE_VERIFIED" if label=="scale64" else "RETRIEVAL" if steps[0] in ("held","heldFL","dev","devFL") else "SOFTWARE_PC"
-                facts.setdefault("failed",[]).append(key)
+                gate="SCALE_VERIFIED" if label=="scale64" else "RETRIEVAL" if steps[0] in ("held","heldFL","dev","devFL") else "SOFTWARE_PC"
+                facts.setdefault("failed",[]).append(gate)
                 problems[label]="failed "+str(e)
             except failures as e:
                 problems[label]=type(e).__name__
+                # Reporting changes must never turn a failed blind audit into
+                # an apparent clean slate. Older runs can only preserve FAIL,
+                # never supply a PASS for a new revision.
+                if steps[0] in ("held","heldFL"):
+                    try:
+                        old=max(RUNS.glob("*-"+label),key=lambda p:p.name)
+                        prior=json.loads(safe(old/"run.json").read_bytes())["source_digest"]
+                        receipt(label,steps,prior,catalog)
+                    except FailedRun as failed:
+                        facts.setdefault("failed",[]).append("RETRIEVAL")
+                        problems[label]=f"{old.name} failed {failed} on {prior}"
+                    except failures:
+                        pass
     facts["pc"]=all(k in run_ids for k in REQUIRED if k not in {"generalDev64","flDev64","finalGeneral64","finalFl64"})
     facts["retrieval"]=all(k in run_ids for k in ("generalDev64","flDev64","finalGeneral64","finalFl64"))
     facts["recovery"]="launcher64" in run_ids and "pc64" in run_ids

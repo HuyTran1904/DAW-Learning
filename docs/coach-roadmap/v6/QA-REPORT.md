@@ -47,3 +47,7 @@ testFix63 38/38. tiny63, win63, linuxFix63, manifest63, cost63, web63, show63 PA
 ## 6.4 · ứng viên PC · từ bd2236b
 
 units64 54/54 và unitsFinal64 6/6. checkBefore64 mã 2. scale64 thành công 62.500 dòng kỹ thuật. generalDev64 Hit@1 và Hit@3 150/150, MRR 1. flDev64 149/150 cả hai, MRR 0,9933. Replay khớp. web64 54/54, show64, launcher64 PASS. currentPanel64 0/35 và 0/24. pilot64 và tally64 0/12.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+full64 2.860/2.860, hai cảnh báo Starlette và Altair. pc64 Edge 159/159. clean64 126,64 giây. finalGeneral64 Hit@1 128/150, Hit@3 140/150, MRR@5 0,8911. finalFl64 126/150, 139/150, 0,8811. Không lệch replay. Cả hai trượt MRR, FL còn trượt Hit@1. fixReport64 12/12.

@@ -47,3 +47,7 @@ P01 rehearse63 và rehearseFix63 trượt do PyTorch tìm danh tính OS, đã c�
 ## 6.4 · ứng viên PC · từ bd2236b
 
 G01 lỗi xuống dòng road40 trước khi chạy, đã sửa. panel64 thiếu catalog, panelFix64 báo phiếu cũ đổi nội dung. Tạo currentPanel64 riêng. launcher64 lần đầu qua giao diện nhưng bị chặn khi dừng, đã dọn đúng PID và kiểm lại thành công.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+G02 state64 và gate64 đầu ghi nhầm mã cổng vào tên model khi có kiểm định trượt. redReport64 1/3 trượt tái hiện. Sửa tách biến, giữ FAIL của lần kín gần nhất khi digest báo cáo thay đổi. Không nhận PASS của phiên bản khác.

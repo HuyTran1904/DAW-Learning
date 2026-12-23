@@ -47,3 +47,7 @@ Tiếp 6.4. Chốt source, chạy dev, khóa ứng viên trước held. Bằng c
 ## 6.4 · ứng viên PC · từ bd2236b
 
 Bộ mới trong .local-grading/road40/5.7/20261223-193955-37d92d-currentPanel64. Tiếp clean64, full64, pc64, sau đó finalGeneral64 và finalFl64 mỗi bộ một lần. Đọc báo cáo tổng hợp.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+Không chạy lại held. Kiểm lại các biên nhận mở, app, readiness sau sửa báo cáo. Nguồn nghiệp vụ giữ nguyên a2089c7.

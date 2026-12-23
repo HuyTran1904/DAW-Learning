@@ -1208,3 +1208,7 @@ Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. G
 ## 6.4 · ứng viên PC · từ bd2236b
 
 Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c8d4c3. FTS5, ngoại tuyến, cờ FL tắt, PYTHONHASHSEED 0, Edge 1 worker. Giữ nguyên tiêu chí Hit@1 ≥ 85%, Hit@3 ≥ 92%, MRR@5 ≥ 0,90 và replay không đổi. Chưa mở held. units64 54/54 và unitsFinal64 6/6. checkBefore64 mã 2. scale64 thành công 62.500 dòng kỹ thuật. generalDev64 Hit@1 và Hit@3 150/150, MRR 1. flDev64 149/150 cả hai, MRR 0,9933. Replay khớp. web64 54/54, show64, launcher64 PASS. currentPanel64 0/35 và 0/24. pilot64 và tally64 0/12.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngoại tuyến. Không thay mã truy xuất, nội dung hay ngưỡng theo kết quả kín. Sửa riêng phần tổng hợp. full64 2.860/2.860, hai cảnh báo Starlette và Altair. pc64 Edge 159/159. clean64 126,64 giây. finalGeneral64 Hit@1 128/150, Hit@3 140/150, MRR@5 0,8911. finalFl64 126/150, 139/150, 0,8811. Không lệch replay. Cả hai trượt MRR, FL còn trượt Hit@1. fixReport64 12/12.

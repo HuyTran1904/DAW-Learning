@@ -47,3 +47,7 @@ Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. G
 ## 6.4 · ứng viên PC · từ bd2236b
 
 Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c8d4c3. FTS5, ngoại tuyến, cờ FL tắt, PYTHONHASHSEED 0, Edge 1 worker. Giữ nguyên tiêu chí Hit@1 ≥ 85%, Hit@3 ≥ 92%, MRR@5 ≥ 0,90 và replay không đổi. Chưa mở held.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngoại tuyến. Không thay mã truy xuất, nội dung hay ngưỡng theo kết quả kín. Sửa riêng phần tổng hợp.

@@ -50,3 +50,17 @@ def test_receipt_rejects_wrong_revision_modified_log_and_failed_exit(tmp_path: P
     receipt.write_text(json.dumps(dict(step,exit=1))+"\n")
     with pytest.raises(ValueError):
         check()
+
+def test_failed_retrieval_preserves_selected_model(tmp_path: Path,monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    Path(".git").mkdir()
+    gates.RUNS.mkdir(parents=True)
+    monkeypatch.setattr(gates,"source_digest",lambda _: "isolated")
+    monkeypatch.setattr(gates,"metadata",lambda _: {})
+    monkeypatch.setattr(gates,"verified",lambda *a,**kw: None)
+    def failed(*args: object) -> None:
+        raise gates.FailedRun("audit-held")
+    monkeypatch.setattr(gates,"receipt",failed)
+    result=gates.collect("8b","3090")
+    assert result["base"]=="8b" and result["flags"]["RETRIEVAL"]=="FAIL"
+    assert result["flags"]["SPEND_AUTHORIZED"] is False
