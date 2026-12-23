@@ -24,3 +24,7 @@ Hai phép thử riêng lúc 14:43–14:45 ngày 23/12, không chạy trình duy�
 ## Kiểm tra cách ly pytest
 
 Ngày 23/12 lúc 15:18:07–09, log Ollama ghi POST nội bộ tới show và chat. Ollama ps thấy Qwen 0.5B, không có 8B. Kiểm thử isolateRed57 chặn tại HTTPConnection.connect và tái hiện đường gọi từ test_d_minor_raises_only_c_and_keeps_the_same_resolution đến bộ phân loại cục bộ. Thời gian trùng nhau không xác nhận danh tính tiến trình hay nguyên nhân màn hình. CUDA_VISIBLE_DEVICES chỉ tác động tới tiến trình con, không kiểm soát dịch vụ Ollama có sẵn. Đã tách kiểm thử âm thanh khỏi model thật, giữ yêu cầu local để kiểm đường dự phòng. Pytest chặn kết nối HTTP mặc định tới Ollama nội bộ. Các lệnh đo model thật được chạy riêng bên ngoài pytest.
+
+## Kiểm tra sau lượt 4B · 15:30:31
+
+liveLesson57 chạy tách biệt và tự giải phóng model. Ollama ps trống, NVIDIA 595.97, VRAM dùng 1.867 MiB, 50 °C, tải GPU 7%. Từ 14:41:04 tới 15:30:31, truy vấn System và Application không thấy Display, nvlddmkm, WHEA-Logger hay LiveKernelEvent liên quan. Đây là quan sát nhật ký, không đủ để loại trừ lỗi hiển thị. Không nạp lại 8B, không thay thiết lập máy.

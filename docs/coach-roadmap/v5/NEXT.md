@@ -63,3 +63,7 @@ Kiểm tra lại toàn bộ backend CPU với chặn Ollama. Kiểm chạy từ 
 ## 5.7 · xác minh trực tiếp · từ ab37a02
 
 Cài mới ngoại tuyến từ tệp Git và kiểm tra cửa sổ PC headless. Giữ beta.
+
+## 5.7 · bàn giao Windows beta · từ 61fc074
+
+Bắt đầu bằng git status -sb và git log -3 --oneline. Đọc phần kết luận ở đầu STATUS.md. Kiểm chứng lại bằng .venv/Scripts/python -m tools.road40 5.7 practiceCheck catalog,probe tools.lesson57. Không đo tiếp tập khóa để dò thứ hạng. Tiếp theo cần dữ liệu mở có chuyên gia kiểm nguồn, phê duyệt độc lập và quyền hợp lệ. Đối chiếu 507 mục chưa kiểm theo DATA.md. Xem PILOT.md để tiếp nhận 12 bài có đồng ý. Chưa thay model mặc định hoặc thuê. Giữ Playwright headless, không dùng GPU đồng thời. Không đưa tệp người học vào Git.

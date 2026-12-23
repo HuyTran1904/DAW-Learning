@@ -63,3 +63,7 @@ definitionsRed57 4 FAIL, definitionsGreen57 41/41 sau sửa, gồm readiness, đ
 ## 5.7 · xác minh trực tiếp · từ ab37a02
 
 Từ ab37a02, cpuFinal570, 571, 572 chạy ba nhóm CPU theo chỉ số tệp trong git ls-files chia dư 3. Lần lượt 897, 1189, 679 PASS trong 153,09, 245,09, 107,81 giây. Đã đối chiếu tên tệp từ steps.jsonl, không trùng. lessonLocal57 và liveLesson57 PASS 7/7 mỗi bên, 6 lượt dùng model. launcher57 exit 0 trong 4,86 giây. Xem MODELS.md.
+
+## 5.7 · bàn giao Windows beta · từ 61fc074
+
+newInstall57 113,944 giây qua trên bản sao từ git ls-files, đường dẫn có dấu cách, Python mới, pip check, npm ci offline, build, chỉ mục và 35 bài, readiness, package, preview Edge. verifyPC57 13/13 trong 44,5 giây với một worker headless, phần mềm, diff sạch. Đã xem ảnh 1366×768 của launcher57 và 1280×720 của placementGreen. Cổng 8765 trống sau khi kiểm tra. Đây là các ca chạy lại có chọn lọc sau pc57 153/153, không cộng trùng.

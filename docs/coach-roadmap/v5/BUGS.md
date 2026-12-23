@@ -63,3 +63,7 @@ backend57 2755 qua, 2 trượt. Ca readiness đã nạp mã cũ trước lúc s�
 ## 5.7 · xác minh trực tiếp · từ ab37a02
 
 Cảnh báo deprecation của Starlette/AnyIO và Streamlit/Altair còn xuất hiện. lessonOffline57 dùng sai tên cấp độ khi chạy probe, đã sửa thành new. Không tính lượt parser là thành công của model.
+
+## 5.7 · bàn giao Windows beta · từ 61fc074
+
+Giữ nguyên hai kết quả truy xuất FAIL. Không có bài pilot, bản xuất FL thật, đánh giá người thật cho 35 bài hoặc dữ liệu huấn luyện đủ quyền. Cài sạch dựa trên cache phụ thuộc của máy, chưa kiểm tra Linux.

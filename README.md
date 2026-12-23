@@ -4,7 +4,7 @@
 
 Mở bằng `start-v2.cmd` rồi vào [Làm bài nhạc đầu tiên](http://127.0.0.1:8765/learn/song) hoặc gõ **em chưa biết gì** trong Studio → AI Coach. Trong Học tập → Lộ trình theo dòng nhạc có 35 bài, ví dụ A/B và MIDI tự soạn. Sổ làm nhạc lưu riêng trên máy ở tệp thêm đuôi `.songs.sqlite3` cạnh thư viện. Giữ bản sao cả hai khi chuyển máy. Khi có thay đổi, chọn Lưu rồi đi, Ở lại hoặc Bỏ thay đổi. Khi đóng tab, trình duyệt chỉ có thể cảnh báo. Sau khi mở lại cần chọn lại tệp để nghe và đo.
 
-Bản thử nghiệm chưa qua cổng truy xuất độc lập hoặc thẩm định giảng dạy. Tắt cả Ollama và MiniLM để dùng tra cứu ngoại tuyến. Xem [kiểm chứng PC](docs/coach-roadmap/v5/QA-REPORT.md) và [giới hạn](docs/coach-roadmap/v5/STATUS.md).
+Bản thử nghiệm chưa qua cổng truy xuất độc lập hoặc thẩm định giảng dạy. Tắt cả Ollama và MiniLM để dùng tra cứu ngoại tuyến. Xem [kiến trúc và phục hồi](docs/coach-roadmap/v5/ARCHITECTURE.md), [kiểm chứng PC](docs/coach-roadmap/v5/QA-REPORT.md) và [giới hạn](docs/coach-roadmap/v5/STATUS.md).
 
 Thử gõ **Viết vòng hợp âm R&B 4 ô nhịp giọng Dm ở 85 BPM**, sau đó **Cho mình tăng lên 8 ô** rồi **Cho em nghe thử**. Để học mà không cần mô hình, giữ Ollama và MiniLM tắt. Nếu đã cài Ollama, chọn model đã có trên máy. Với máy ít VRAM, ưu tiên Chỉ CPU hoặc quay về Cấu hình 4.0. Ứng dụng không tự tải trọng số. [Hướng dẫn đo model](docs/coach-roadmap/v5/MODELS.md) và [thử nghiệm huấn luyện riêng](docs/coach-roadmap/v5/GPU-READINESS.md).
 
