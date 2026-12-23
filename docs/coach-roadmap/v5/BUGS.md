@@ -47,3 +47,7 @@ genresRed FAIL 18/374 vì nhãn thể loại có nhiều định dạng. Đã s�
 ## 5.7 · giao diện và truy xuất · từ d116b50
 
 placementRed FAIL thiếu cảnh báo. placementGreen qua và đã xem ảnh 1280×720, không gọi model khi đổi tùy chọn. Độ phủ MiniLM thấp, xem RETRIEVAL.md.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
+
+peft57 lỗi tạo thư mục cha, peftFix57 PASS. resumeRed57 thiếu cơ chế ghi bước an toàn, đã kiểm lỗi ghi, dừng, thiếu đĩa và sửa bước. readiness-jzxtcz2i và matrixRed57 FAIL do tra bảng mã thoát bằng dict. Đã tách trạng thái tạo báo cáo khỏi quyết định thuê.

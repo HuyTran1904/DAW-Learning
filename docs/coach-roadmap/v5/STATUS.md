@@ -47,3 +47,7 @@ PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA 
 ## 5.7 · giao diện và truy xuất · từ d116b50
 
 Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự động và nút chuyển CPU, cập nhật nhãn 5.7 beta.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
+
+Đã xác minh base 0.5B, template, loss đối chứng CPU, gói diễn tập sạch, GPU doctor. Không có mẫu đủ quyền. Kết quả khóa FAIL cả hai cấu hình, xem RETRIEVAL.md.

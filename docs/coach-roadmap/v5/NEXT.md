@@ -47,3 +47,7 @@ Chỉ chạy tuần tự. Edge headless một worker tắt GPU. Phép đo 4B đ�
 ## 5.7 · giao diện và truy xuất · từ d116b50
 
 Cấu hình đã đóng băng. Chạy riêng held và heldFL một lần, chỉ xem tổng hợp. Giữ beta.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
+
+Giữ nguyên đánh giá khóa. Hoàn tất hồi quy và cài sạch. Chưa được dùng đề xuất để train hoặc chuyển dữ liệu.

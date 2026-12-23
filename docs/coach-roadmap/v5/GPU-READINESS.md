@@ -10,7 +10,7 @@ DATA_READY | BLOCKED | 374 đề xuất cách ly, chưa có grant, người duy�
 RENTAL_PACKAGE_READY | BLOCKED | Thiếu quyền chuyển dữ liệu, cấu hình đã khóa và kiểm chứng Linux
 MODEL_ACCEPTED | NOT_RUN | Chưa có adapter và đánh giá độc lập
 
-Công cụ hiện chỉ có doctor đọc metadata CPU, prepare/audit/export kiểm lô cách ly và chặn xuất, readiness tính dự toán. Mỗi lần tạo thư mục riêng trong runs5. Mã 2 là lô bị chặn, 1 là lỗi đầu vào. Chưa nghiệm thu huấn luyện dữ liệu sản phẩm. Đã cài lại .ml5, pip check thành công.
+Dùng Python 3.11 trong .venv cho CLI. Mỗi lần tạo thư mục riêng trong runs5. Mã 2 là thiếu điều kiện, 1 là lỗi. Với readiness, mã 0 chỉ xác nhận tạo được báo cáo. Xem từng điều kiện và decision trong JSON. ML chạy tách trong .ml5 và đã qua pip check.
 
 ## Kịch bản riêng 100.000 đồng
 
@@ -32,3 +32,23 @@ Tổng dự toán bằng 1,2 lần tổng phí và chi phí giờ máy cho mọi
 ```
 
 Các thư mục bằng chứng ở máy cục bộ, không đưa checkpoint vào Git. Khi chạy lại phải dùng tên thư mục mới. Nếu thiếu đường dẫn bằng chứng, readiness giữ NOT_RUN. Chưa có dữ liệu đủ quyền cho pilot. Chưa chạy trên Linux. Không dùng loss của fixture để suy luận chất lượng giảng dạy.
+
+## Vận hành 5.7
+
+Mô hình nền [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) Apache-2.0, revision 7ae557604adf67be50417f59c2c2f167def9a775. Dùng safetensors và [template hội thoại](https://huggingface.co/docs/transformers/chat_templating) của chính checkpoint. Chỉ chạy `python -m tools.base57` khi cần tải lần đầu. Đối chiếu SHA-256 tệp sau tải và trước khi mở. Tách biệt Ollama. Không hỗ trợ ghép vào bản 4B, 8B hoặc phát hành.
+
+Các lệnh dưới đây dùng tiền tố `.venv/Scripts/python -m tools.train5`. Các mã chạy là tên thư mục con của runs5.
+
+Lệnh | Công dụng và bằng chứng
+---|---
+doctor --profile rtx5060 | doctor-8w9g2469, nhân ma trận trên CUDA 12.8, 51 °C, còn 5680 MiB sau phép đo. Chỉ bật DAW_GPU_REHEARSAL cho tiến trình riêng. Không mở Edge cùng lúc.
+prepare, audit, export | Thêm `--folder <review>`, xem DATA.md. Thiếu quyền chặn trước khi xuất.
+dry-run | dry-run-7ra8vyn8, 2 hội thoại đối chứng, 119 token, 29 nhãn gồm kết thúc. Không cắt, không ghép chuỗi. Quá giới hạn sẽ dừng.
+baseline | baseline-4qxkhiet, CPU float32 trên Qwen thật. Loss đối chứng intent 3,5191 và teaching 4,4320. Không huấn luyện hoặc chấm chất lượng dạy.
+smoke | Chạy diễn tập riêng như trên. Không trỏ vào lô thật.
+fit | Chỉ sau khi đủ quyền. Dùng `--folder runs5/<export>/local --task teaching --profile cpu --limit 1`. Tách intent, teaching và review. Tạo tệp STOP trong thư mục lượt chạy để dừng ở ranh giới bước.
+resume, evaluate, compare, verify, rollback | Cùng folder, task và profile với fit. Bổ sung `--source runs5/<run>/step-1/checkpoint`. Kiểm revision, dữ liệu, quyền, optimizer, RNG và checksum. Lịch học tuyến tính tính theo số bước. So loss gốc và adapter trên dev theo nhóm, tắt adapter và kiểm lại. Chưa có adapter sản phẩm. Cả sáu lệnh từ fit đến rollback chặn với mã 2 khi truyền thư mục duyệt.
+package, verify | package-r3y9mrgr và verify-54rfimcr. Dùng `verify --source "runs5/<package>/rehearsal bundle"`. Không chứa trọng số, dữ liệu cá nhân hoặc ví dụ thật. Chỉ có mã diễn tập, lock Windows, kế hoạch Linux và manifest. Bản sao sạch trong clean offline PC 20261223-151224 chạy CPU ngoài mạng qua cả bốn bước với môi trường ML đã chuẩn bị. Không xác nhận cài Linux.
+readiness | readiness-_4z0ffli đối chiếu hai lượt diễn tập. Chưa thuê.
+
+Để khôi phục, giữ bản nền cố định, dùng checkpoint hoàn chỉnh đã kiểm với đúng task, tham chiếu duyệt còn hiệu lực và thư mục chạy mới. Không dùng thư mục tạm hoặc sao chép checkpoint qua profile. Thu hồi bằng quyết định revoke trong DATA.md, ngừng sử dụng mọi bản dẫn xuất, cô lập các lần chạy liên quan, kiểm kho lưu và trở về bản nền. Không tự đưa adapter vào ứng dụng. Ngoài giới hạn bước, cần đọc worker.log và report.json khi hết VRAM, thiếu đĩa hoặc dừng bất thường.

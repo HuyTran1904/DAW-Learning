@@ -11,7 +11,9 @@ def main() -> None:
     target=Path(os.environ["DAW_RUN"])/"clean"
     target.mkdir()
     files=subprocess.check_output(["git","ls-files","-z","--","api","coach","frontend","tools",
-                                   "requirements*","pyproject.toml","start-v2.cmd"],encoding="utf8")
+                                   "requirements*","pyproject.toml","start-v2.cmd",
+                                   "docs/coach-roadmap/v5/requirements-win311.txt",
+                                   "docs/coach-roadmap/v5/prices.json"],encoding="utf8")
     for name in files.split("\0"):
         if not name:
             continue
@@ -31,6 +33,8 @@ def main() -> None:
     run("npm.cmd","--prefix","frontend","run","build")
     run(python,"-m","tools.coach_kb","build")
     run(python,"-c","from api.labs37 import catalog; assert len(catalog())==35")
+    run(python,"-m","tools.train5","readiness")
+    run(python,"-m","tools.train5","package")
     run(python,"-m","tools.preview40")
 
 

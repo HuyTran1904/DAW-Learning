@@ -15,3 +15,14 @@ Index `b6d03e050216f597e143bf2d8c40b982069fb23727911e8311e9c384825605fe`, encode
 - panel có 21 nguồn chính đúng, 1 lượt không nguồn, 1 lượt hỏi lại và 0 nhận xét ngoài dự kiến.
 
 Panel FL trong tools/open_fl57.tsv do dự án biên soạn, chưa được thẩm định độc lập. Khớp nguồn chưa chứng minh nội dung giảng đúng. Kiểm phát biểu với nguồn và người dạy chấm câu lệch ý đều NOT_RUN. Tách các kết quả này khỏi hai phép đo khóa.
+
+## Hai phép đo sau đóng băng · 60b0340
+
+Chỉ xem báo cáo tổng hợp của finalGeneral và finalFL. Mỗi lượt 150 câu, ngưỡng tương ứng 85%, 92%, 0,90. Mã kiểm nguồn và phát lại đạt cả hai. Không sửa nhãn hoặc tiếp tục điều chỉnh theo điểm khóa.
+
+Cấu hình | Hit@1 | Hit@3 | MRR@5 | Nguồn chính đúng | Không nguồn | Kết quả
+---|---|---|---|---|---|---
+Chung | 128 | 140 | 0,8911 | 126 | 6 | FAIL MRR
+FL Studio | 126 | 139 | 0,8811 | 124 | 5 | FAIL Hit@1 và MRR
+
+Không có mã nguồn lạ hoặc lệch thứ tự, trích dẫn, câu trả lời khi phát lại. Chỉ số không đổi so với 4.0. Chưa đủ bằng chứng về giảng dạy.

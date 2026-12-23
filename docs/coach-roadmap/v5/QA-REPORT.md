@@ -47,3 +47,7 @@ dataGreen57 17/17, genresGreen 5/5. Ba lượt prepare, audit, export mới nh�
 ## 5.7 · giao diện và truy xuất · từ d116b50
 
 pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PASS. placementGreen 5/5 Edge, diff PASS. compare57 chạy 150 + 150 + 24 câu mở.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
+
+resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral MRR@5 0,8911 và finalFL 0,8811, cùng FAIL. Chưa đủ điều kiện phát hành.

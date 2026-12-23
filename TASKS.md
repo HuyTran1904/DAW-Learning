@@ -1126,3 +1126,7 @@ PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA 
 ## 5.7 · giao diện và truy xuất · PC (từ d116b50)
 
 Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự động và nút chuyển CPU, cập nhật nhãn 5.7 beta. pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PASS. placementGreen 5/5 Edge, diff PASS. compare57 chạy 150 + 150 + 24 câu mở.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · PC (từ 60b0340)
+
+Đã xác minh base 0.5B, template, loss đối chứng CPU, gói diễn tập sạch, GPU doctor. Không có mẫu đủ quyền. Kết quả khóa FAIL cả hai cấu hình, xem RETRIEVAL.md. resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral MRR@5 0,8911 và finalFL 0,8811, cùng FAIL. Chưa đủ điều kiện phát hành.

@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from importlib.metadata import version, PackageNotFoundError
 import json
+import os
+import subprocess
 from math import ceil, isfinite
 from pathlib import Path
 import shutil
@@ -136,6 +138,7 @@ def export(folder: Path,out: Path) -> dict:
             raise ValueError("review changed")
         report["exported"]=len(batches["train"])+len(batches["dev"])
         save(staged/"manifest.json",dict(version=VERSION,scope="local-only",transfer=False,
+             review_run=folder.resolve().parent.relative_to(ROOT).as_posix(),
              release=False,source_digest=report["source_digest"],freeze=report["freeze"],
              checksums={k:kb.digest(v) for k,v in batches.items()},split=report["split"]))
         staged.rename(out/"local")
@@ -147,15 +150,33 @@ def export(folder: Path,out: Path) -> dict:
     return report
 
 
-def doctor() -> dict:
+def doctor(out: Path,profile: str) -> dict:
+    from .peft57 import PROFILES
+    if PROFILES[profile].get("plan_only"):
+        raise ValueError("cannot verify planned machine locally")
     versions={}
     for name in ("torch","transformers","peft","bitsandbytes","accelerate"):
         try:
             versions[name]=version(name)
         except PackageNotFoundError:
             versions[name]=None
-    return dict(python=sys.version.split()[0],packages=versions,free_disk=shutil.disk_usage(".").free,
-                ram_mib=memory_info(),cuda="NOT_RUN",training="NOT_RUN")
+    device=PROFILES[profile]["device"]
+    py=Path(".ml5/venv/Scripts/python.exe" if os.name=="nt" else ".ml5/venv/bin/python")
+    result=dict(python=sys.version.split()[0],app_packages=versions,free_disk=shutil.disk_usage(".").free,
+                ram_mib=memory_info(),cuda="NOT_RUN",training="NOT_RUN",write_access=True,ml="NOT_INSTALLED")
+    if py.exists():
+        env=dict(os.environ,HF_HUB_OFFLINE="1",CUDA_VISIBLE_DEVICES="0" if device=="cuda" else "-1",
+                 OMP_NUM_THREADS="1",MKL_NUM_THREADS="1")
+        with (out/"worker.log").open("xb") as log:
+            check=subprocess.run([str(py),"-m","tools.doctor57",str(out),device],env=env,
+                                 stdout=log,stderr=subprocess.STDOUT,timeout=90)
+        if check.returncode:
+            result.update(ml="FAIL",status="FAIL")
+            return result
+        result["ml"]=json.loads((out/"doctor.json").read_bytes())
+        if device=="cuda":
+            result.update(cuda="PASS")
+    return result
 
 
 def memory_info() -> tuple[int,int]:
@@ -163,10 +184,59 @@ def memory_info() -> tuple[int,int]:
     return memory()
 
 
+ML_COMMANDS=("dry-run","baseline","fit","resume","evaluate","compare","verify","rollback","smoke")
+
+
+def launch(args: argparse.Namespace,out: Path) -> tuple[dict,int]:
+    from .peft57 import PROFILES
+    from .approved57 import validated
+    if args.command not in ("dry-run","baseline","smoke") and not args.folder:
+        return dict(status="BLOCKED",reason="requires approved local export"),2
+    if args.command=="smoke" and (args.folder or args.source or args.profile not in ("cpu","rtx5060")):
+        raise ValueError("smoke only supports isolated fixtures")
+    if args.folder:
+        if args.command=="baseline":
+            raise ValueError("baseline control only")
+        if args.folder.name!="local":
+            return dict(status="BLOCKED",reason="requires approved local export"),2
+        validated(args.folder)
+    if args.command in ("resume","evaluate","compare","verify","rollback") and not args.source:
+        raise ValueError("checkpoint required")
+    if args.command in ("fit","resume") and args.task=="all":
+        raise ValueError("one task at a time")
+    py=Path(".ml5/venv/Scripts/python.exe" if os.name=="nt" else ".ml5/venv/bin/python")
+    device=PROFILES[args.profile]["device"]
+    if args.command=="smoke":
+        command=[str(py),"-m","tools.rehearsal5","--device",device]
+    else:
+        command=[str(py),"-m","tools.peft57",args.command,"--profile",args.profile,
+                "--out",str(out),"--limit",str(args.limit),"--task",args.task]
+        if args.folder:
+            command.extend(["--folder",str(args.folder)])
+        if args.source:
+            command.extend(["--source",str(args.source)])
+    env=dict(os.environ,HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1",
+             OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",TOKENIZERS_PARALLELISM="false",
+             CUDA_VISIBLE_DEVICES="0" if device=="cuda" and args.command!="dry-run" else "-1")
+    print(out,flush=True)
+    with (out/"worker.log").open("xb") as log:
+        result=subprocess.run(command,env=env,stdout=log,stderr=subprocess.STDOUT)
+    if result.returncode:
+        failure=out/"failure.json"
+        details=json.loads(failure.read_bytes()) if failure.is_file() else {}
+        return dict(status="FAIL",worker_exit=result.returncode,**details),1
+    return (dict(status="PASS",fixture=True) if args.command=="smoke" else
+            json.loads((out/"result.json").read_bytes())),0
+
+
 def main() -> int:
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("command",choices=["doctor","prepare","audit","export","readiness"])
-    cli.add_argument("--folder",type=Path)
+    cli.add_argument("command",choices=["doctor","package","prepare","audit","export","readiness",*ML_COMMANDS])
+    cli.add_argument("--folder",type=Path,help="Review bundle for audit or approved local export for PEFT")
+    cli.add_argument("--profile",choices=("cpu","rtx5060","linux3090","linux4090"),default="cpu")
+    cli.add_argument("--source",type=Path,help="Checkpoint from an approved local run")
+    cli.add_argument("--task",choices=("teaching","intent","review","all"),default="all")
+    cli.add_argument("--limit",type=int,default=1,help="Maximum additional optimization steps, 1 to 100")
     cli.add_argument("--cpu-proof",type=Path)
     cli.add_argument("--cuda-proof",type=Path)
     cli.add_argument("--prices",type=Path,default=Path("docs/coach-roadmap/v5/prices.json"))
@@ -175,8 +245,21 @@ def main() -> int:
     root.mkdir(exist_ok=True)
     out=Path(mkdtemp(prefix=args.command+"-",dir=root))
     try:
+        if args.command=="package" or (args.command=="verify" and args.source and args.source.name=="rehearsal bundle"):
+            from . import package57
+            if args.folder or (args.command=="package" and args.source):
+                raise ValueError("bundles exclude local data")
+            report=package57.build(out/"rehearsal bundle") if args.command=="package" else package57.verify(args.source)
+            save(out/"report.json",dict(command=args.command,exit=0,report=report))
+            print(out,json.dumps(report))
+            return 0
+        if args.command in ML_COMMANDS:
+            report,code=launch(args,out)
+            save(out/"report.json",dict(command=args.command,exit=code,report=report))
+            print(json.dumps(report))
+            return code
         if args.command=="doctor":
-            report=doctor()
+            report=doctor(out,args.profile)
         elif args.command=="readiness":
             report=readiness(json.loads(args.prices.read_text("utf8")),args.cpu_proof,args.cuda_proof)
         elif not args.folder:
@@ -187,8 +270,9 @@ def main() -> int:
                 save(out/"example.schema.json",Example.model_json_schema())
                 save(out/"right.schema.json",Right.model_json_schema())
             save(out/"decisions.json",report.pop("decisions"))
-        code=2 if report.get("status")=="BLOCKED" else 0
-    except (OSError,TypeError,ValueError,KeyError,OverflowError) as exc:
+        # readiness reports independent gates. A successful report can still prohibit rental.
+        code=0 if args.command=="readiness" else {"BLOCKED":2,"FAIL":1}.get(report.get("status"),0)
+    except (OSError,TypeError,ValueError,KeyError,OverflowError,subprocess.SubprocessError) as exc:
         report=dict(status="FAIL",error=type(exc).__name__)
         code=1
     save(out/"report.json",dict(command=args.command,exit=code,report=report))
