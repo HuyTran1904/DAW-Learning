@@ -17,3 +17,9 @@ frontend/playwright-report/
 *.ckpt
 *.pt
 runs5/
+
+/.corpus6/
+/.runs6/
+/.ml6/
+/.private6/
+*.adapter

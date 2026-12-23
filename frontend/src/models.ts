@@ -103,6 +103,7 @@ export type Clip = {
   length: number;
 };
 export type CoachClip = {
+  midi?: string | null;
   name: string;
   wav: string;
   grid?: RhythmGrid | null;

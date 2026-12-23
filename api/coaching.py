@@ -199,10 +199,13 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
         q=q.model_copy(update={"local":False})
     turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw,proposal)
     if turn.clarify:
-        message={"tempo":"Bạn muốn tempo nào từ 40 đến 220 BPM?",
+        message={"base":"Bạn muốn sửa vòng nào? Hãy cho biết giọng, số ô và BPM hiện tại.",
+                 "key":"Bạn muốn chuyển sang giọng nào?",
+                 "tempo":"Bạn muốn tempo nào từ 40 đến 220 BPM?",
                  "bars":"Bạn muốn viết bao nhiêu ô từ 1 đến 128?",
                  "meter":"Bạn có muốn thử bản 4/4 trước không?"}[turn.clarify]
-        answer=clarify(message,"Mẫu vòng hiện hỗ trợ 4/4. Chưa thay đổi vòng đang làm.")
+        answer=clarify(message,("Mẫu vòng hiện hỗ trợ 4/4. " if turn.clarify=="meter" else "")+
+                       ("Chưa thay đổi vòng đang làm." if q.conversation else "Nêu giọng, số ô và BPM để bắt đầu."))
         answer.conversation=q.conversation
         return answer
     active=q if turn.prompt==q.question else q.model_copy(update={"question":turn.prompt,"previous":"","marker":[],"symbol":""})

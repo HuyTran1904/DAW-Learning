@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import re
 
 from .intent import fold,preview_control
-from .music_request import Mode,signature
+from .music_request import Mode,signature,normalize
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ class Task:
 
 
 def bar_count(text: str) -> int | None:
-    match = re.search(r"\b(\d{1,3}|bon|tam|muoi sau)\s*(?:o(?: nhip)?|bars?)\b", fold(text))
+    match = re.search(r"\b(\d{1,3}|bon|tam|muoi sau)\s*(?:o(?: nhip)?|bars?)\b", normalize(text))
     if not match:
         return None
     return int(match[1]) if match[1].isdigit() else {"bon":4,"tam":8,"muoi sau":16}[match[1]]
@@ -90,7 +90,7 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
     if style and has("tu dau den cuoi|tu dau toi cuoi|tu con so 0|em chua biet gi|tu du an trong"):
         return Task("project","Time markers",style)
     count = bar_count(text)
-    if has("nhip thu|o thu|[0-9]+ hop am|[0-9]+/[0-9]+|phan bo|xa nhau|gan nhau|voicing|thoang|giu nguyen|chong cac not|xep|gian cac not|chia not|nhan doi|doi the|dao be|di muot|nhay xa|chuyen em|topline|giai dieu tren|co san|dan be|voice leading"):
+    if has("nhip thu|o thu|[0-9]+ hop am|(?!4/4\\b)[0-9]+/[0-9]+|phan bo|xa nhau|gan nhau|voicing|thoang|giu nguyen|chong cac not|xep|gian cac not|chia not|nhan doi|doi the|dao be|di muot|nhay xa|chuyen em|topline|giai dieu tren|co san|dan be|voice leading"):
         return None
     if (has("vong hop am|chord progression") and (count or style) or
         (style and (has("hop am") and (count or has("vong|viet|goi y|cho (?:em|minh|toi|mot)|tao hop am|lam hop am")) or count and has("vong|viet|lam|goi y|cho|tao|bat dau") or re.search(r"\b[A-G][#b]?m\s*$",raw)))) and not has(

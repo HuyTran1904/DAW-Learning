@@ -56,8 +56,8 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         if re.fullmatch(r"(?:vay |gio )?xuat (?:rieng )?tung kenh",plain):
             return Continuation("Xuất WAV riêng từng kênh Mixer trong FL Studio")
     old=state.composition if state else None
-    req=slots(raw,daw,old=bool(old))
-    if req.missing and req.action in ("compose","change","listen"):
+    req=slots(raw,daw,old=bool(old),prior=old.model_dump() if old else None)
+    if req.missing and req.action in ("compose","change","listen") and not re.search(r"\b(?:so chi nhip|time signature|tep nay|file nay|giay|tap tempo)\b",plain):
         return Continuation(raw,clarify=req.missing[0])
     returning=plain in {"quay lai hop am","ve lai vong hop am","quay lai vong hop am"}
     if old and state and (state.subject=="compose" or returning):
@@ -68,7 +68,9 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         elif plain in ("gio lam trong","lam trong","chuyen sang trong"):
             return Continuation("Dùng FPC trong FL Studio đánh pad kick",old,drums=True)
         elif req.action in ("change","listen","explain"):
-            proposed=old.model_copy(update={k:getattr(req,k) for k in req.explicit if k in {"key","mode","bars","tempo"}})
+            if req.action!="explain":
+                proposed=Composition.model_validate({**old.model_dump(),**{
+                    k:getattr(req,k) for k in req.explicit if k in {"key","mode","bars","tempo","style"}}})
             listen=req.action=="listen"
         elif proposal=="listen" and re.search(r"\b(phat|nghe|play)\b",plain) and not re.search("khong|dung|file|tep|giay|bai|wav|mono",plain):
             listen=True
@@ -86,10 +88,10 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
     return Continuation(raw)
 
 
-def audition(plan: Composition) -> tuple[list[str],tuple[str,str],float]:
+def audition(plan: Composition) -> tuple[list[str],tuple[str,str],float,tuple[str,str]]:
     a,b=progression_pair(plan.key,plan.bars,plan.easy,plan.tempo,plan.mode=="major")
     first,second=wav_pair(a,b)
-    return list(a.labels),(b64encode(first).decode("ascii"),b64encode(second).decode("ascii")),a.seconds
+    return list(a.labels),(b64encode(first).decode("ascii"),b64encode(second).decode("ascii")),a.seconds,(b64encode(a.midi()).decode(),b64encode(b.midi()).decode())
 
 def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice") -> None:
     from .mix_coach import CoachClip
@@ -111,9 +113,9 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         if span!=plan.bars:
             result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
         if turn.listen:
-            labels,waves,duration=audition(plan.model_copy(update={"bars":span}))
-            result.clips=[CoachClip(name=name,wav=wave,harmony=labels)
-                          for name,wave in zip(("A · Ngân dài","B · Ngắt sớm"),waves,strict=True)]
+            labels,waves,duration,files=audition(plan.model_copy(update={"bars":span}))
+            result.clips=[CoachClip(name=name,wav=wave,harmony=labels,midi=midi)
+                          for name,wave,midi in zip(("A · Ngân dài","B · Ngắt sớm"),waves,files,strict=True)]
             result.demo_seconds=duration
             result.mode="Minh họa trên máy"
             result.limitations.append("Âm tổng hợp cùng mức RMS. Nốt ngắn có thể nghe nổi hơn.")

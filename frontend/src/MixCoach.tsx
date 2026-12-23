@@ -866,6 +866,11 @@ export function MixCoach({
                 setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
               }}>Thêm vòng vào bản nháp</button>
+              {answer.clips?.map((clip,i)=>clip.midi && (
+                <a key={clip.name} download={`loop-${i?"B":"A"}.mid`} href={`data:audio/midi;base64,${clip.midi}`}>
+                  Tải MIDI {i?"B":"A"} · {clip.harmony?.length} ô
+                </a>
+              ))}
             </div>
           )}
           {answer.mix_prompt && !answer.demo_seconds && (

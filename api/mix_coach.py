@@ -107,6 +107,7 @@ class RhythmMap(Model):
 
 
 class CoachClip(Model):
+    midi: str | None = None
     name: str
     wav: str
     grid: RhythmGrid | None = None

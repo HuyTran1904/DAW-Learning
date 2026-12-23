@@ -35,16 +35,83 @@ class MusicRequest(Proposal):
     inferred: tuple[str,...]=()
 
 
+KEY=re.compile(r"\b(?!lam\b)(do|re|mi|fa|sol|la|si|[a-g])(?:\s*(thang|giang|#|b))?\s*(truong|major|minor|thu|maj|m)\b")
+DIGITS="khong mot hai ba bon nam sau bay tam chin".split()
+
+
+def normalize(raw: str) -> str:
+    text=" ".join(fold(raw.replace("♭","b").replace("♯","#").replace("thử","try")).split())
+    def number(m: re.Match) -> str:
+        parts=m[0].split()
+        n=0
+        for word in parts:
+            if word=="tram":
+                n=100*n
+            elif word=="muoi":
+                n=n//100*100+max(1,n%100)*10
+            elif word not in ("le","linh"):
+                n+=DIGITS.index(word) if word!="lam" else 5
+        return str(n)
+    digit="(?:"+"|".join(DIGITS[1:])+")"
+    return re.sub(r"\b(?:"+digit+r" tram (?:le |linh )?)?(?:(?:"+digit+r" )?muoi(?: (?:lam|"+digit+r"))?|"+digit+r")(?= (?:o|bars?|bpm)\b)",number,text)
+
+
+def key_values(raw: str) -> list[tuple[str,Mode]]:
+    words=re.sub(r"\b(?:em|am)\b",lambda m:m[0] if
+                 re.search(r"\b(?:giong|key|sang|tu|tonality|tone)\s*$",fold(raw[:m.start()]))
+                 or raw.strip()==m[0] else "toi",raw)
+    words=re.sub(r"^(\s*)Em(?=\s+(?!major|minor))",r"\1Tôi",words)
+    plain=" ".join(fold(words.replace("âm","sound").replace("thử","try").replace("♭","b").replace("♯","#")).split())
+    result=[]
+    for m in KEY.finditer(plain):
+        if re.search(r"\b(?:khong phai|dung dung|khong dung)\s*$",plain[:m.start()]):
+            continue
+        root=dict(zip("do re mi fa sol la si".split(),"CDEFGAB")).get(m[1],m[1].upper())
+        result.append((root+{"thang":"#","giang":"b"}.get(m[2],m[2] or ""),"major" if m[3] in ("truong","major","maj") else "minor"))
+    return result
+
+
 def signature(raw: str) -> tuple[str,Mode|None]:
-    # Preserve chord symbols but distinguish Vietnamese pronouns from Em/Am.
-    words=re.sub(r"\b(?:em|am)\b","toi",raw.replace("âm","sound"))
-    words=re.sub(r"^Em (?=muốn|muon|cần|can|xin|đang|chưa|cho)","Tôi ",words)
-    plain=fold(words.replace("thử","try").replace("♭","b").replace("♯","#"))
-    match=re.search(r"\b(?!lam\b)(do|re|mi|fa|sol|la|si|[a-g])(?:\s*(thang|giang|#|b))?\s*(truong|major|minor|thu|maj|m)\b",plain)
-    if not match:
-        return "",None
-    root=dict(zip("do re mi fa sol la si".split(),"CDEFGAB")).get(match[1],match[1].upper())
-    return root+{"thang":"#","giang":"b"}.get(match[2],match[2] or ""),("major" if match[3] in ("truong","major","maj") else "minor")
+    values=key_values(raw)
+    return values[-1] if values else ("",None)
+
+
+def style_name(text: str) -> Style:
+    for pattern,name in [(r"neo[ -]?soul","Neo-Soul"),(r"pop r\s*(?:&|n)\s*b","Pop R&B"),
+                         (r"r\s*(?:&|n)\s*b","R&B"),("trap","Trap"),("ballad","Pop Ballad"),("pop","Modern Pop")]:
+        if re.search(r"\b(?:"+pattern+r")\b",text):
+            return name
+    return ""
+
+
+def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
+    unit=r"bpm" if field=="tempo" else r"(?:o|bars?)"
+    matches=list(re.finditer(r"(?<![\w/])(-?\d+(?:[.,]\d+)?)\s*"+unit+r"\b",text))
+    if not matches:
+        return None,False
+    item=matches[-1]
+    if not item[1].isdigit() or len(item[1])>3:
+        return None,True
+    value=int(item[1])
+    prefix=text[:item.start()].strip()
+    if len(matches)>1:
+        if any(x[1]!=item[1] for x in matches[:-1]):
+            if (len(matches)!=2 or not matches[0][1].isdigit() or
+                not re.fullmatch(r"\s*(?:sang|len|xuong|thanh|toi|den|->)\s*",text[matches[0].end():item.start()])
+                or prior!=int(matches[0][1])):
+                return None,True
+    elif origin:=re.search(r"\btu (\d+) (?:len|xuong|sang|thanh|toi|den)$",prefix):
+        if prior!=int(origin[1]):
+            return None,True
+    elif delta:=re.search(r"\b(tang|giam|cong|tru|them|bot)(?: (?:them|tempo|toc do|do dai)){0,2}$",prefix):
+        if prior is None:
+            return None,True
+        value=prior+(-1 if delta[1] in ("giam","tru","bot") else 1)*value
+    if re.search(r"\b(?:khong doi|giu nguyen|dung doi) (?:tempo|toc do|bpm)\b" if field=="tempo"
+                 else r"\b(?:khong doi|giu nguyen|dung doi) (?:so o|do dai)\b",text) and value!=prior:
+        return None,True
+    valid=40<=value<=220 if field=="tempo" else 1<=value<=128
+    return (value,False) if valid else (None,True)
 
 
 # Conceptual questions already have a bounded lesson planner. A second classifier
@@ -58,36 +125,45 @@ def needs_classifier(raw: str) -> bool:
     return bool(MUSICAL_CUE.search(text) and not LESSON_ONLY.search(text))
 
 
-def slots(raw: str,daw: str,style: Style="",*,old: bool=False) -> MusicRequest:
-    from .studio_task import bar_count
-    text=fold(raw)
-    key,mode=signature(raw)
-    speed=re.search(r"\b(\d+)\s*bpm\b",text)
-    bpm=int(speed[1]) if speed else None
-    bars=bar_count(raw)
-    meter=re.search(r"\b(\d{1,2}/(?:2|4|8|16))\b",text)
+def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
+    text=normalize(raw)
+    prior=prior or {}
+    keys=key_values(raw)
+    key,mode=keys[-1] if keys else ("",None)
+    bpm,bad_bpm=quantity(text,"tempo",prior.get("tempo"))
+    bars,bad_bars=quantity(text,"bars",prior.get("bars"))
+    meter=re.search(r"\b(\d{1,3})\s*/\s*(\d{1,3})\b",text)
     missing=[]
-    if bars is not None and not 1<=bars<=128:
-        bars=None
+    if len(set(keys))>1 and (len(keys)!=2 or not re.search(r"\b(?:sang|thanh|toi|->)\b",text)
+            or keys[0]!=(prior.get("key"),prior.get("mode"))):
+        missing.append("key")
+    if bad_bars:
         missing.append("bars")
-    if bpm is not None and not 40<=bpm<=220:
-        bpm=None
+    if bad_bpm:
         missing.append("tempo")
-    if meter and meter[1]!="4/4":
+    meter_name=f"{meter[1]}/{meter[2]}" if meter else None
+    if meter_name and meter_name!="4/4":
         missing.append("meter")
-    fields=dict(key=key,mode=mode,bars=bars,tempo=bpm,style=style,meter=meter[1] if meter else None)
+    style=style_name(re.split(r"\b(?:sang|thanh)\b",text)[-1]) or style or style_name(text)
+    fields=dict(key=key,mode=mode,bars=bars,tempo=bpm,style=style,meter=meter_name)
     explicit=tuple(k for k,v in fields.items() if v)
     absent=tuple(k for k,v in fields.items() if not v and k not in missing)
     action: Action="other"
-    if not LESSON_ONLY.search(text):
+    edit=re.sub(r"\b(?:dung doi|khong doi) (?:tempo|toc do|bpm|giong|so o|do dai)\b","",text)
+    if not LESSON_ONLY.search(edit) and not re.search(r"\b(?:su khac nhau|khac gi|y nghia|nghia la|tai sao phai)\b",text):
         if re.search("tu dau (?:den|toi) cuoi|tu du an trong",text):
             action="project"
-        elif old and re.search(r"\b(vi sao|tai sao|ly do|giai thich)\b",text) and re.search("hop am|vong|chord",text):
+        elif old and re.search(r"\b(vi sao|tai sao|ly do|giai thich)\b",text) and (re.search("hop am|vong|chord",text) or text.strip(" ?.!" ) in ("tai sao","vi sao")):
             action="explain"
-        elif old and re.search(r"\b(nghe thu|thu nghe|nghe vi du a/b|phat thu|cho em nghe|cho minh nghe)\b",text):
+        elif old and re.search(r"\b(nghe try|nghe thu|thu nghe|try nghe|nghe vi du a/b|phat try|phat thu|cho em nghe|cho minh nghe)\b",text):
             action="listen"
-        elif old and (explicit or missing) and re.search(r"\b(doi|tang|giam|chuyen|len|xuong|sua|bpm|giu|sang|thanh)\b",text):
+        elif re.search(r"\b(viet|tao|goi y|cho em|cho minh)\b",text) and re.search("hop am|chord progression",text):
+            action="compose"
+        elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|chuyen|len|xuong|sua|giu|sang|thanh|muon|them|bot)\b",edit)
+                 or old and re.fullmatch(r"(?:(?:giong|tempo) )?(?:\d+ ?(?:bpm|o|bars?)|[a-z# ]+(?:thu|truong|minor|major|m))[.! ]*",text)):
             action="change"
+            if not old and not re.search(r"hop am|chord|\b(?:lam|viet|tao|cho em|goi y)\b",text) and (bpm or bars or key):
+                missing.append("base")
         elif re.search("hop am|chord progression",text):
             action="compose"
     return MusicRequest(action=action,daw=daw,**fields,explicit=explicit,missing=tuple(missing),

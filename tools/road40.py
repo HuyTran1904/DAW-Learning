@@ -1,5 +1,7 @@
 """Isolated PC acceptance runs. Use python -m tools.road40 VERSION LABEL GROUPS [cases ...]."""
 import json
+from hashlib import sha256
+import re
 import os
 import platform
 from pathlib import Path
@@ -28,7 +30,16 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
             subprocess.run(["git",*args], cwd=root, check=True, stdout=f)
     from coach import knowledge as kb
     from api.coaching import MODEL
-    metadata=dict(version=version, label=label, groups=groups, python=platform.python_version(),
+    # Keep receipts reproducible without copying private files or sealed prompts.
+    source=sha256()
+    files=subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z","--",
+                                   "api","coach","tools","tests","frontend/src","frontend/e2e"],cwd=root)
+    for name in sorted(set(files.split(b"\0"))-{b""}):
+        path=root/name.decode("utf8")
+        if path.suffix in {".py",".ts",".tsx",".css",".tsv"} and path.is_file() and not path.is_symlink() and "held" not in name.decode().lower():
+            source.update(name+b"\0"+sha256(path.read_bytes()).digest())
+    metadata=dict(seed=env.get("PYTHONHASHSEED","unset"),source_digest=source.hexdigest(),
+                  version=version, label=label, groups=groups, python=platform.python_version(),
                   platform=platform.platform(), workers=env.get("PC_WORKERS","1"), configured_model=MODEL,
                   retrieval=env.get("DAW_RETRIEVAL","fts"), minilm_configured=bool(env.get("DAW_MINILM")),
                   catalog=kb.digest(kb.catalog()), actual_model_use="See per-turn or probe results",
@@ -65,6 +76,10 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
             with (run/(name+".log")).open("xb") as log:
                 code=subprocess.run(cmd,env=env,cwd=root,stdout=log,stderr=subprocess.STDOUT).returncode
             record=dict(step=name,command=cmd,exit=code,seconds=round(perf_counter()-start,3))
+            if name in {"pytest","test-unit","edge"}:
+                log_text=(run/(name+".log")).read_text("utf8",errors="replace")
+                record["counts"]={state:int(found[-1]) if (found:=re.findall(r"\b(\d+) "+state+r"\b",log_text)) else 0
+                                  for state in ("passed","failed","skipped","errors")}
             with (run/"steps.jsonl").open("a",encoding="utf8") as out:
                 print(json.dumps(record),file=out)
             print(name,code,flush=True)
