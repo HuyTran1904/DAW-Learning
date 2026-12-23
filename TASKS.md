@@ -1216,3 +1216,7 @@ SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngo�
 ## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
 
 SOFTWARE_PC, SCALE_VERIFIED PASS. RETRIEVAL FAIL. DATA_50000_READY, TRAINER_READY, RENTAL_PACKAGE_READY, TECHNICALLY_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. SPEND_AUTHORIZED false. 0 đồng. Xem SUMMARY.md và GPU-READINESS.md. Giữ ngoại tuyến, chưa xuất bản. b226611 full64 2.861/2.861, web64 54/54 và lint, typecheck, build PASS. pc64 Edge 159/159, controls64 riêng 1/1. clean64, launcher64, show64, scale64, generalDev64 và flDev64 PASS. Kiểm kín chỉ một lần mỗi bộ ở a2089c7. reportFix64 4B ghi báo cáo thành công. blocked64 8B mã con 2 vì chưa đủ điều kiện. Đã kiểm đúng tên model, kiểm tra trọng số và bằng chứng Linux trên cả hai.
+
+## 6.4.1 · phủ định và kiểm kê · từ 611ce51
+
+Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check ok, backup7, restore7, checkRestored7, check7 khớp generation 3 và digest v6. inventory7 500 bản thảo, 318 thiếu thể loại, 1 tác giả, 0 đủ quyền. before7 ở 6.1 trả 2, 6.4 ghi được báo cáo. Thu thập bản MIDI GMD đã cách ly, xem SOURCES.md. green641 181/181. web641 lint, typecheck, 54 unit và build qua. show641 preview và pc641 10/10 Edge. Tệp trong .local-grading/road40/6.4.1. Kiểm WAV dưới 2 sample và thời lượng MIDI dưới 20 micro giây, không có đuôi ngoài ô.

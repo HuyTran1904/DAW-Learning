@@ -111,7 +111,7 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
             result.next_action+=" Bản dễ chơi chỉ dùng hai nốt dưới của mỗi hợp âm, bỏ nốt bậc năm."
         result.explanation+=f" Thử nhịp 4/4 ở {plan.tempo} BPM."
         span=min(plan.bars,16,32*plan.tempo//240)
-        result.mix_prompt="Nghe khoảng nghỉ trước mỗi lần chuyển hợp âm. A ngân dài, B ngắt sớm hơn."
+        result.mix_prompt="Ví dụ hòa âm chung, A/B chỉ so độ ngân. Nghe khoảng nghỉ trước mỗi lần chuyển hợp âm. A ngân dài, B ngắt sớm hơn."
         if span!=plan.bars:
             result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
         if turn.listen:

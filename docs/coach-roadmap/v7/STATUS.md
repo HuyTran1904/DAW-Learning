@@ -1,0 +1,5 @@
+# STATUS · DAW Learning 7 PC
+
+## 6.4.1 · phủ định và kiểm kê · từ 611ce51
+
+Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check ok, backup7, restore7, checkRestored7, check7 khớp generation 3 và digest v6. inventory7 500 bản thảo, 318 thiếu thể loại, 1 tác giả, 0 đủ quyền. before7 ở 6.1 trả 2, 6.4 ghi được báo cáo. Thu thập bản MIDI GMD đã cách ly, xem SOURCES.md.

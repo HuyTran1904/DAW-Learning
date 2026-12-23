@@ -104,7 +104,7 @@ def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
     elif origin:=re.search(r"\btu (\d+) (?:len|xuong|sang|thanh|toi|den)$",prefix):
         if prior!=int(origin[1]):
             return None,True
-    elif delta:=re.search(r"\b(tang|giam|cong|tru|them|bot)(?: (?:them|tempo|toc do|do dai)){0,2}$",prefix):
+    elif delta:=re.search(r"\b(tang|giam|cong|tru|them|bot)(?: (?:them|tempo|toc do|do dai|di)){0,2}$",prefix):
         if prior is None:
             return None,True
         value=prior+(-1 if delta[1] in ("giam","tru","bot") else 1)*value
@@ -126,8 +126,37 @@ def needs_classifier(raw: str) -> bool:
     return bool(MUSICAL_CUE.search(text) and not LESSON_ONLY.search(text))
 
 
+def scoped(raw: str) -> tuple[str,bool]:
+    """Drop prohibited edits before collecting numbers, keys or listen cues."""
+    protected=re.sub(r"\b(?:dùng|đúng)\b","use",raw,flags=re.I)
+    parts=re.split(r"(?<!\d)[,;]|,(?!\d)|\b(?:nhưng|nhung|mà|rồi|và|va)\b|(?=\b(?:chỉ|chi|ý mình là|ý em là)\b)",protected,flags=re.I)
+    allowed=[]
+    refused=False
+    for part in parts:
+        text=normalize(part).strip(" .!?")
+        if not text:
+            continue
+        if re.match(r"^(?:(?:em|minh|toi|xin|nho|hay|chi) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong)\b",text):
+            # A preserve constraint ('không đổi tempo') must also guard
+            # a conflicting positive edit in the next clause.
+            if re.fullmatch(r"(?:dung|khong) doi (?:tempo|bpm|toc do|do dai|so o|giong)",text):
+                allowed.append(part)
+            refused=True
+        elif re.match(r"^khong phai \d+\s*(?:bpm|o|bars?)\b",text):
+            refused=True
+        else:
+            allowed.append(part)
+    if refused and len(allowed)==1 and normalize(allowed[0])=="khong":
+        # An isolated refusal ends the active topic but does not erase the saved loop.
+        return "",False
+    return (" ".join(allowed).strip() if refused else raw),refused
+
+
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
+    raw,refused=scoped(raw)
     text=normalize(raw)
+    if refused:
+        text=re.sub(r"^(?:y (?:minh|em|toi) la|ma la) ","doi sang ",text)
     prior=prior or {}
     keys=key_values(raw)
     key,mode=keys[-1] if keys else ("",None)
@@ -184,6 +213,8 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
     if not old and action=="change" and not editing:
         action="other"
         missing.clear()
+    if refused and old and action=="other":
+        action="change"
     return MusicRequest(action=action,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
                         preserve=absent if old else (),inferred=() if old else absent,
                         skill="arrangement" if action=="project" else "harmony",

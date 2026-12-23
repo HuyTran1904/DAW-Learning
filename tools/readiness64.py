@@ -70,12 +70,14 @@ def decision(facts: dict) -> dict:
     train=sum(distribution.get(t,{}).get("train",0) for t in TASKS)
     ready=facts.get("tokenized")==train and covered and facts.get("permissions") is True
     eligible=train if ready else 0
+    quotas=json.loads(Path(__file__).with_name("quota60.json").read_bytes())["task"]
+    distribution_ok=all(distribution.get(t,{}).get("train",0)>=n for t,n in quotas.items())
     checks={
         "SOFTWARE_PC":{"pc_regression":facts.get("pc"),"recovery":facts.get("recovery")},
         "RETRIEVAL":{"retrieval_thresholds":facts.get("retrieval")},
         "SCALE_VERIFIED":{"scale":facts.get("scale")},
         "DATA_50000_READY":{"permissions":facts.get("permissions"),"independent_groups":covered,
-            "tokenizer":ready,"train_50000":eligible>=50000},
+            "tokenizer":ready,"train_50000":eligible>=50000,"task_minimum":distribution_ok},
         "TRAINER_READY":{"tiny_cpu":facts.get("tiny"),"target_forward":facts.get("forward"),
             "target_adapter_roundtrip":facts.get("adapter")},
         "RENTAL_PACKAGE_READY":{"transfer_rights":facts.get("transfer"),"clean_manifest":facts.get("bundle"),
