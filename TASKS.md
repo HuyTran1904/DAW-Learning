@@ -947,3 +947,9 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] cleanEdge23 qua 115/115 PC, cleanOpt23 qua 6/6 với MiniLM. allKeysLive23 đúng giọng và âm dẫn 15/15 với lời dẫn “Em là người mới học”. cleanReview23 qua kiểm tự động 50/50, 88/100 lượt dùng Qwen. cleanSheet23 kiểm lưu, mở phiếu trống, không có điểm người dùng.
 - [x] pyproject.toml dùng tmp_path_retention_policy = "failed". leanRun230–3 kiểm lại đủ 168 tệp, 2.416 ca qua. leanSample23 ghi 119 mẫu trên bốn vùng tạm, cao nhất quan sát được 102,11 MiB, kết thúc không còn tệp tạm. Không áp dụng cho dữ liệu học.
 - [ ] P3 FAIL Hit@1 127/150, MRR@5 0,8844. Hit@3 đạt 139/150. P4–P8 tiếp tục kiểm chất lượng dạy. P9 chưa có đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.
+
+## 2026-12-23 · Truy xuất câu hỏi sáng tác
+- [x] tests/teaching_composition35.tsv thêm 60 câu mở từ nhịp, giọng, nốt ngoài hợp âm tới hình thức. composeBase23 có 39 đúng đầu, composeTryB23 đạt 60/60 cả tìm nguồn và trả lời. coach/music_terms.py thêm năm chủ đề còn thiếu khóa chỉ mục. coach/task_concepts.py phân biệt nốt trầm giữ xuyên nhiều hợp âm và tốc độ đổi hợp âm, cách rải và cách đánh khối. composeFocus23 có bốn lỗi do cùng một trường hợp quét tần số trong Audacity. Sửa và chạy composeTarget23 qua cả hai nhóm.
+- [ ] Kiểm tra lại bộ rộng và điểm đóng băng sau sửa. keyRedLine23 tái hiện lịch ôn mở câu hỏi La thứ sau khi học Rê thứ.
+
+- [x] composeAfter23 qua 165 ca có cả lời dẫn, câu không dấu và câu hỏi lấy ví dụ. Chỉ mục cf160d1d36a0 tạo thế hệ mới, giữ nguồn cũ. composeGate23 trước sửa đối chiếu quét tần số có 128/150 đầu, 140/150 trong ba, MRR 0,8911. Chưa đạt MRR.

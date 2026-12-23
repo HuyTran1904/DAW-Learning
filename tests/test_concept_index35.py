@@ -146,3 +146,21 @@ def test_lowercase_notation_inside_explicit_music_context(query: str, expected: 
 def test_lowercase_pronouns_and_form_are_not_chords(query: str) -> None:
     from coach.chord_search import chord_topics
     assert not chord_topics(query)
+
+def test_all_task_facets_can_reach_the_fts_section_index() -> None:
+    from coach.music_terms import dictionary
+    from coach.task_concepts import definitions
+
+    # A valid relationship need not share any literal terms with the source.
+    assert not definitions().keys() - dictionary().keys()
+
+
+@pytest.mark.parametrize("text, source", [
+    ("Em muốn đệm từng nốt một trong hợp âm thay vì đánh cùng lúc", "mtlab-broken"),
+    ("Em muốn đệm các nốt cùng một lúc thay vì chơi lần lượt từng nốt hợp âm", "mtlab-block"),
+    ("Mỗi ô đổi hợp âm mấy lần thì hợp với tempo này?", "mt-harmonicrhythm"),
+    ("Giữ nguyên nốt bass suốt mấy lần đổi hợp âm là kỹ thuật gì?", "mt-pedalpoint"),
+])
+def test_requested_gesture_beats_incidental_chord_context(tmp_path: Path, text: str, source: str) -> None:
+    for prompt in (text, fold(text)):
+        assert kb.search(prompt, tmp_path, daw="FL Studio")[1][0]["id"] == source

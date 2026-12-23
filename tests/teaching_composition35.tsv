@@ -1,0 +1,61 @@
+source	goal
+mt-timesignature	Em thấy hai con số viết chồng ngay sau khóa Sol thì đọc ra sao?
+mt-durationalsymbols	Ký hiệu nghỉ đen kéo dài bằng mấy dấu nghỉ móc đơn?
+mt-dotsandties	Làm sao kéo một nốt ngân từ cuối ô này sang đầu ô tiếp theo mà không đánh lại?
+mt-meter	Khi vỗ tay theo bài, làm sao biết tiếng nào mạnh tiếng nào nhẹ trong một ô?
+mt-tuplets	Em muốn chia đều một phách thành ba tiếng thay vì hai, viết sao cho đúng?
+mt-commonrhythmicnotationerrors	Vì sao người đọc khó nhìn ra từng phách khi em nối đuôi các nốt xuyên qua giữa ô nhịp?
+mt-themajorscale	Đi từ nốt đầu tới nốt cuối của gam trưởng thì chỗ nào đi nửa cung?
+mt-minorscales	Tại sao có ba cách viết thang âm thứ và lúc đi xuống lại đổi nốt?
+mt-intervalsintroduction	Em đếm cả nốt xuất phát lẫn nốt đích để gọi tên quãng có đúng không?
+mt-inversionofintervals	Nếu đưa nốt dưới lên cao hơn nốt trên một quãng tám thì tên quãng thay đổi ra sao?
+mt-augmentedanddiminishedintervals	Cùng cách nhau sáu bán âm thì khi nào gọi là quãng bốn tăng và khi nào là năm giảm?
+mt-triadsintroduction	Muốn phân biệt bộ ba trưởng với bộ ba thứ thì em nhìn nốt ở giữa thế nào?
+mt-leadsheetsymbols	Trên bản nhạc có chữ cái kèm dấu cộng hoặc vòng tròn nhỏ phía trên lời, đó là loại hợp âm gì?
+mt-invertedtriads	Giữ đủ ba nốt nhưng đổi nốt thấp nhất thì hợp âm có đổi tên không?
+mt-simplesuschords	Khi thay nốt bậc ba bằng bậc bốn trong hợp âm thì có nhất thiết phải trả về bậc ba không?
+mt-diatonicchordsinmajor	Trong một giọng trưởng, em xếp cách một nốt từ từng bậc thì ra những hợp âm trưởng và thứ nào?
+mt-diatonicchordsinminor	Trong gam thứ tự nhiên tại sao hợp âm bậc năm lại là hợp âm thứ?
+mt-cadences	Kết từ hợp âm át về chủ khác dừng ở hợp âm át ở cảm giác khép câu thế nào?
+mt-seventhchordsintroduction	Thêm một quãng ba lên trên hợp âm ba thì sẽ được loại hợp âm nào?
+mt-circleoffifths	Vì sao vòng hợp âm có nốt gốc cứ đi xuống một quãng năm nghe trôi chảy?
+mt-harmonicrhythm	Em để mỗi ô một hợp âm ở đoạn đầu nhưng đến điệp khúc đổi hai lần mỗi ô thì có phải tăng BPM không?
+mt-harmonicfunction	Trong một giọng, hợp âm nào cho cảm giác ổn định và hợp âm nào kéo mình về nhà?
+mt-passingtones	Giữa hai nốt thuộc hợp âm em chen một nốt ngoài rồi đi tiếp cùng chiều thì gọi là gì?
+mt-neighbortones	Em bước lên một nốt ngoài hợp âm rồi quay lại ngay nốt xuất phát, đó là kiểu trang trí gì?
+mt-appoggiatura	Nhảy vào nốt ngoài hợp âm đúng phách mạnh rồi đi liền bậc để giải thì gọi là gì?
+mt-escapetone	Đi từng bước tới một nốt lạ rồi nhảy ngược chiều để rời nó thì gọi là gì?
+mt-doubleneighbor	Từ nốt chính em chạm nốt trên rồi nốt dưới trước khi quay về, cách trang trí này tên gì?
+mt-anticipation	Giai điệu đã chạm nốt của hợp âm kế tiếp trước khi phần đệm đổi, có phải em vào sớm quá không?
+mt-pedalpoint	Em giữ một nốt trầm suốt mấy lần đổi hợp âm phía trên để làm gì?
+mt-suspension	Nốt của hợp âm cũ ngân sang hợp âm mới gây nghịch rồi đi xuống từng bước, kỹ thuật gì vậy?
+mt-retardation	Giữ nốt cũ sang hợp âm mới rồi giải lên một bậc thì tên gọi là gì?
+mt-motivesection	Một ý nhạc cực ngắn cứ trở lại suốt bài giúp người nghe nhận ra bài bằng cách nào?
+mt-melodicalteration	Em muốn đổi vài cao độ hoặc trường độ mà người nghe vẫn nhận ra nét giai điệu ban đầu thì làm cách nào?
+mt-fragmentsection	Lấy riêng vài nốt đầu của một mô típ để phát triển tiếp thì gọi là gì?
+mt-phrasesection	Làm sao nghe ra chỗ lấy hơi để chia giai điệu thành từng câu?
+mt-subphrase	Trong một câu nhạc dài em nghe thấy một chỗ ngắt nhẹ ở giữa, có thể chia nhỏ câu thế nào?
+mt-aabaform	Hai đoạn đầu giống nhau, tới đoạn ba khác hẳn rồi đoạn cuối quay lại giống đầu thì ký hiệu ra sao?
+mt-abacform	Đoạn thứ ba lặp lại đoạn đầu nhưng đoạn bốn kết khác đoạn hai thì gọi là dạng gì?
+mt-harmonicallyclosedandopensections	Kết đoạn ở giọng ban đầu so với kết ở giọng khác thì đoạn nào khép kín về hòa âm?
+mt-sentencestructure	Một ý hai ô được lặp rồi xé nhỏ trước khi kết câu, cấu trúc này là gì?
+mt-periodform	Hai câu nhạc hỏi và đáp có cần câu sau kết chắc hơn câu trước không?
+mt-elision	Khi hợp âm kết của câu trước đồng thời là hợp âm mở câu sau thì có tính hai lần không?
+mt-modemixturesection	Bài đang ở trưởng mà lấy hợp âm từ giọng thứ cùng tên thì có phải chuyển giọng luôn không?
+mt-jazzchordvoicings	Em muốn dàn các nốt của hợp âm jazz cho hai tay mà tránh bị đục ở quãng trầm
+mt-pitch	Khi nghe hai âm cao thấp khác nhau thì tần số dao động thay đổi thế nào?
+mt-notation	Khóa nhạc cho em biết tên nốt trên các dòng và khe như thế nào?
+mt-octaveregisters	Hai nốt đều tên Đô nhưng số phía sau khác nhau nghĩa là gì?
+mt-accidentals	Dấu thăng đặt ngay trước nốt có còn tác dụng sang ô nhịp sau không?
+mt-enharmonicnotes	Hai tên nốt khác nhau mà bấm cùng một phím đàn thì có gì khác?
+mt-halfstepsandwholesteps	Trên đàn piano, bước qua một phím sát cạnh là một cung hay nửa cung?
+mt-majorkeysignatures	Đếm dấu thăng ở đầu khuông để tìm giọng trưởng bằng cách nào?
+mt-minorkeysignatures	Từ các dấu giáng đầu bản nhạc làm sao biết giọng thứ tương ứng?
+mt-scaledegreenames	Bậc một và bậc năm của thang âm có tên riêng là gì?
+mt-analyzingchords	Khi nốt của hợp âm nằm rải ở nhiều quãng tám thì làm sao tìm nốt gốc?
+mt-romannumeralchordsymbols	Tại sao khi ghi vòng bằng số La Mã có chữ viết hoa và chữ viết thường?
+mtlab-broken	Phần đệm chơi lần lượt từng nốt trong hợp âm thay vì đánh cùng lúc có tên gì?
+mtlab-block	Em muốn phần đệm có tất cả nốt của hợp âm vang cùng lúc ở mỗi lần nhấn
+mtlab-layers	Làm sao phân biệt một giai điệu có đệm với nhiều đường giai điệu độc lập cùng vang?
+mtlab-pivot	Muốn chuyển sang giọng mới thật êm thì tìm một hợp âm chung của cả hai giọng như thế nào?
+omt-bridge	Sau điệp khúc thứ hai em cần đoạn mới tạo tương phản trước khi quay lại điệp khúc cuối
