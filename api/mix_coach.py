@@ -121,6 +121,7 @@ class Advice(Model):
     retrieval: str = ""
     fallback: str = ""
     engine: str = "coach-4.0"
+    song_style: str = ""
     first_song: bool = False
     conversation: Conversation | None = None
     mode: str = "Tra cứu ngoại tuyến"

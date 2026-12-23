@@ -11,12 +11,12 @@ export type Attempt = {
 };
 function readLoop(raw: unknown): Composition | undefined {
   if (!raw || typeof raw !== "object") return;
-  const {key,style,bars,easy,tempo} = raw as Composition;
+  const {key,style,bars,easy,tempo,mode="minor"} = raw as Composition;
   if (typeof key !== "string" || !/^[A-G][#b]?$/.test(key) ||
-      !["", "Neo-Soul","R&B","Pop R&B"].includes(style) ||
+      !["minor","major"].includes(mode) || !["", "Neo-Soul","R&B","Pop R&B","Trap","Modern Pop","Pop Ballad"].includes(style) ||
       !Number.isInteger(bars) || bars < 1 || bars > 128 || typeof easy !== "boolean" ||
       typeof tempo !== "number" || !Number.isInteger(tempo) || tempo < 40 || tempo > 220) return;
-  return {key,style,bars,easy,tempo};
+  return {key,style,bars,easy,tempo,mode};
 }
 
 export type Prefs = {
@@ -181,7 +181,7 @@ export function CoachMemory({
           </div>
           {prefs.loop && (
             <div className="tools">
-              <strong>{prefs.loop.style} · {prefs.loop.key}m · {prefs.loop.bars} ô · {prefs.loop.tempo} BPM</strong>
+              <strong>{prefs.loop.style} · {prefs.loop.key}{prefs.loop.mode==="major"?" trưởng":"m"} · {prefs.loop.bars} ô · {prefs.loop.tempo} BPM</strong>
               <button type="button" onClick={() => prefs.loop && resumeLoop?.(prefs.loop)}>Tập tiếp vòng hợp âm</button>
               <button type="button" onClick={() => change({...prefs,loop:undefined})}>Gỡ vòng khỏi bản nháp</button>
             </div>

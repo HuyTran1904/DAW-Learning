@@ -30,6 +30,7 @@ from coach import knowledge as kb
 from coach.review import teaching_fields_present
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
+from coach.music_request import classify
 from .mix_coach import Advice, Claim, Question, Source, clarify, measure
 from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_check
 
@@ -146,10 +147,36 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
            root: Path, *, client: LocalOllama|None) -> Advice:
     if q.context=="ear" or _blocked(q.question,q.genre):
         return _single(q,a,b,start,duration,root,client=client)
-    turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw)
+    proposal="other"
+    used=False
+    if (q.local and client and not a and not b and not private_text(q) and not BLOCK.search(fold(q.goal))
+            and re.search(r"\b(hop am|chord|vong|tu dau den cuoi|nghe thu|bpm|giong|bars?)\b",fold(q.question))):
+        try:
+            if not SLOT.acquire(blocking=False):
+                raise ValueError("busy")
+            try:
+                proposal=classify(client,q.model,q.question,bool(q.conversation and q.conversation.composition))
+                used=True
+            finally:
+                SLOT.release()
+        except (OSError,HTTPException,ValueError,KeyError,TypeError,MemoryError,RuntimeError):
+            if trace:=runtime40.current.get():
+                trace.reason="Không xác minh được ý định từ Ollama. Dùng bộ đọc nhạc ngoại tuyến."
+        q=q.model_copy(update={"local":False})
+    turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw,proposal)
+    if turn.clarify:
+        message={"tempo":"Bạn muốn tempo nào từ 40 đến 220 BPM?",
+                 "bars":"Bạn muốn viết bao nhiêu ô từ 1 đến 128?",
+                 "meter":"Bạn có muốn thử bản 4/4 trước không?"}[turn.clarify]
+        answer=clarify(message,"Mẫu vòng hiện hỗ trợ 4/4. Chưa thay đổi vòng đang làm.")
+        answer.conversation=q.conversation
+        return answer
     active=q if turn.prompt==q.question else q.model_copy(update={"question":turn.prompt,"previous":"","marker":[],"symbol":""})
     result=_single(active,a,b,start,duration,root,client=client)
     finish_turn(turn,q.conversation,result)
+    if used:
+        result.model_id=q.model
+        result.mode+=" · AI đọc yêu cầu"
     if turn.plan and result.sources:
         try:
             if result.index_version!=kb.active(root) or any(s.id.split(":")[0] in kb.revoked(root) for s in result.sources):

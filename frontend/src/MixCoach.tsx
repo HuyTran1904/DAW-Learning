@@ -796,7 +796,7 @@ export function MixCoach({
           {answer.fallback && <p role="status">{answer.fallback}</p>}
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
           <h3>{answer.summary}</h3>
-          {answer.first_song && <Link className="cta" to="/learn/song">Làm bài nhạc đầu tiên →</Link>}
+          {answer.first_song && <Link className="cta" to={"/learn/song"+(answer.song_style?"?style="+answer.song_style:"")}>Làm bài nhạc đầu tiên →</Link>}
           {!ear && skill && answer.scope !== "missing" && (
             <div className="tools">
               {[
@@ -855,6 +855,7 @@ export function MixCoach({
           )}
           {answer.conversation?.subject === "compose" && answer.conversation.composition && (
             <div className="tools">
+              <strong>{answer.conversation.composition.key}{answer.conversation.composition.mode==="major"?" trưởng":"m"} · {answer.conversation.composition.tempo} BPM · {answer.conversation.composition.bars} ô</strong>
               <button type="button" onClick={() => {
                 setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
@@ -878,7 +879,7 @@ export function MixCoach({
                   : answer.clips?.[0]?.score
                     ? "Nghe từng bè"
                     : "Âm minh họa từ ký hiệu"}
-              {" · "}{answer.demo_seconds} giây mỗi lượt
+              {" · "}{Number(answer.demo_seconds?.toFixed(2))} giây mỗi lượt
             </b>
           )}
           {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (

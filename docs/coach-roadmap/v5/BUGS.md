@@ -7,3 +7,7 @@ leaveRed mất nội dung hoặc thiếu lựa chọn ở 4 đường. leaveGree
 ## 5.1 · từ 5c3b92b
 
 Tải máy thay đổi do chạy kiểm thử. Không dùng độ trễ để kết luận ưu thế tuyệt đối. preview50 PASS.
+
+## 5.2 · từ 725a833
+
+green52 11 lỗi do làm → lam bị đọc thành La thứ. ui51 lỗi cùng nguyên nhân. front52 trượt 5 selector, fix52 dùng combobox và giữ nguyên giá trị kỳ vọng. limits52 18/19 do kiểm chữ tempo thay vì nguồn fl-tempo. Sửa kiểm nguồn và trạng thái, đợi suite52. pc50 141/145, 2 startup và 2 lỗi lúc tải cao, theo dõi pc52.

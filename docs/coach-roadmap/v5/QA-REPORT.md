@@ -7,3 +7,7 @@ Windows Python 3.11.9, Node 22.22.0, npm 10.9.4. Dùng .venv/Scripts/python -m t
 ## 5.1 · từ 5c3b92b
 
 tools.road40 5.1 bench51 catalog,probe tools.bench51 0 1 2 2m. Seed 5001. Nguồn hoặc trạng thái đúng, không bịa observations. Theo dõi thêm 3 trên bản sao frozen. Chi tiết cập nhật trong MODELS.md.
+
+## 5.2 · từ 725a833
+
+rerun52 python PASS, fix52 edge music52 PASS, front52 web,diff PASS. 4B 9/17, CPU 4/17 bài phân loại. Chưa kết luận về giảng dạy.

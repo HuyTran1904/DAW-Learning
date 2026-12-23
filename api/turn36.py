@@ -10,14 +10,16 @@ if TYPE_CHECKING:
 from pydantic import Field
 
 from coach.intent import fold
-from coach.studio_task import bar_count, studio_task
+from coach.studio_task import studio_task
+from coach.music_request import Action,Mode,Style,slots
 from coach.practice_score import progression_pair, wav_pair
 from .classroom import Model
 
 
 class Composition(Model):
     key: str = Field(pattern=r"^[A-G][#b]?$")
-    style: Literal["R&B","Pop R&B","Neo-Soul",""]
+    style: Style
+    mode: Mode = "minor"
     bars: int = Field(ge=1,le=128)
     easy: bool = False
     tempo: int = Field(default=120,ge=40,le=220)
@@ -34,9 +36,10 @@ class Continuation:
     plan: Composition | None = None
     listen: bool = False
     drums: bool = False
+    clarify: str = ""
 
 
-def continue_turn(raw: str, previous: str, state: Conversation | None, genre: str, daw: str) -> Continuation:
+def continue_turn(raw: str, previous: str, state: Conversation | None, genre: str, daw: str, proposal: Action="other") -> Continuation:
     plain=" ".join(fold(raw).strip(" .!?").split())
     if daw in ("","FL Studio"):
         if previous=="choose-editor-fl" or state and state.subject=="clear":
@@ -53,43 +56,38 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         if re.fullmatch(r"(?:vay |gio )?xuat (?:rieng )?tung kenh",plain):
             return Continuation("Xuất WAV riêng từng kênh Mixer trong FL Studio")
     old=state.composition if state else None
+    req=slots(raw,daw,old=bool(old))
+    if req.missing and req.action in ("compose","change","listen"):
+        return Continuation(raw,clarify=req.missing[0])
     returning=plain in {"quay lai hop am","ve lai vong hop am","quay lai vong hop am"}
     if old and state and (state.subject=="compose" or returning):
-        change=bar_count(plain)
         proposed=old
         listen=False
         if returning or plain in ("tai sao lai nhu vay","ngay mai em nen hoc gi","vi sao"):
             pass
         elif plain in ("gio lam trong","lam trong","chuyen sang trong"):
             return Continuation("Dùng FPC trong FL Studio đánh pad kick",old,drums=True)
-        elif plain in ("thu nghe","nghe thu","nghe vi du a/b","phat thu","cho em nghe"):
+        elif req.action in ("change","listen","explain"):
+            proposed=old.model_copy(update={k:getattr(req,k) for k in req.explicit if k in {"key","mode","bars","tempo"}})
+            listen=req.action=="listen"
+        elif proposal=="listen" and re.search(r"\b(phat|nghe|play)\b",plain) and not re.search("khong|dung|file|tep|giay|bai|wav|mono",plain):
             listen=True
         elif plain in ("cho de danh hon","don gian hon","giai thich don gian hon","danh bang mot tay",
                        "cho em ban de hon","de choi hon","cho de hon"):
             proposed=old.model_copy(update={"easy":True})
-        elif change and 1<=change<=128 and re.fullmatch(r"(?:doi|tang|giam|chuyen)(?: thanh| sang| len| con)? \d+ (?:o(?: nhip)?|bars?)",plain):
-            proposed=old.model_copy(update={"bars":change})
-        elif re.fullmatch(r"(?:khong,? )?(?:doi|chuyen) sang (?:giong )?(?:do|re|mi|fa|sol|la|si|[a-g]) (?:thu|minor)",plain):
-            changed=studio_task("Viết vòng hợp âm R&B "+raw)
-            if not changed or not changed.key:
-                return Continuation(raw)
-            proposed=old.model_copy(update={"key":changed.key})
-        elif (speed:=re.fullmatch(r"(?:doi (?:sang )?)?(\d{2,3}) bpm",plain)) and 40<=int(speed[1])<=220:
-            proposed=old.model_copy(update={"tempo":int(speed[1])})
         else:
             proposed=None
         if proposed:
-            return Continuation(f"Viết vòng hợp âm {proposed.style} {proposed.bars} ô giọng {proposed.key} minor",proposed,listen)
+            return Continuation(f"Viết vòng hợp âm {proposed.style} {proposed.bars} ô giọng {proposed.key} {proposed.mode}",proposed,listen)
     task=studio_task(raw,genre,daw)
     if task and task.action=="compose" and task.bars!=0 and (task.bars or 4)<=128:
-        bpm=re.search(r"\b(\d{2,3}) bpm\b",plain)
-        tempo=int(bpm[1]) if bpm and 40<=int(bpm[1])<=220 else 120
-        return Continuation(raw,Composition(key=task.key or "A",bars=task.bars or 4,style=task.style,tempo=tempo))
+        tempo=req.tempo or 120
+        return Continuation(raw,Composition(key=task.key or "A",bars=task.bars or 4,style=task.style,tempo=tempo,mode=task.mode))
     return Continuation(raw)
 
 
 def audition(plan: Composition) -> tuple[list[str],tuple[str,str],float]:
-    a,b=progression_pair(plan.key,plan.bars,plan.easy,plan.tempo)
+    a,b=progression_pair(plan.key,plan.bars,plan.easy,plan.tempo,plan.mode=="major")
     first,second=wav_pair(a,b)
     return list(a.labels),(b64encode(first).decode("ascii"),b64encode(second).decode("ascii")),a.seconds
 
@@ -108,18 +106,17 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         if plan.easy:
             result.next_action+=" Bản dễ chơi chỉ dùng hai nốt dưới của mỗi hợp âm, bỏ nốt bậc năm."
         result.explanation+=f" Thử nhịp 4/4 ở {plan.tempo} BPM."
-        if plan.bars<=16 and plan.bars*240<=32*plan.tempo:
-            result.mix_prompt="Nghe khoảng nghỉ trước mỗi lần chuyển hợp âm. A ngân dài, B ngắt sớm hơn."
-            if turn.listen:
-                labels,waves,duration=audition(plan)
-                result.clips=[CoachClip(name=name,wav=wave,harmony=labels)
-                              for name,wave in zip(("A · Ngân dài","B · Ngắt sớm"),waves,strict=True)]
-                result.demo_seconds=duration
-                result.mode="Minh họa trên máy"
-                result.limitations.append("Âm tổng hợp cùng mức RMS. Nốt ngắn có thể nghe nổi hơn.")
-        else:
-            result.mix_prompt=""
-            result.limitations.append("Để nghe mẫu, chọn tối đa 16 ô và 32 giây. Thử đổi sang 4 ô.")
+        span=min(plan.bars,16,32*plan.tempo//240)
+        result.mix_prompt="Nghe khoảng nghỉ trước mỗi lần chuyển hợp âm. A ngân dài, B ngắt sớm hơn."
+        if span!=plan.bars:
+            result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
+        if turn.listen:
+            labels,waves,duration=audition(plan.model_copy(update={"bars":span}))
+            result.clips=[CoachClip(name=name,wav=wave,harmony=labels)
+                          for name,wave in zip(("A · Ngân dài","B · Ngắt sớm"),waves,strict=True)]
+            result.demo_seconds=duration
+            result.mode="Minh họa trên máy"
+            result.limitations.append("Âm tổng hợp cùng mức RMS. Nốt ngắn có thể nghe nổi hơn.")
     elif turn.plan:
         result.conversation=None
     elif sid=="fl-score-log":

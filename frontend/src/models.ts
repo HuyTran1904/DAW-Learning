@@ -3,6 +3,7 @@ export type Advice = {
   retrieval?: string;
   fallback?: string;
   engine?: string;
+  song_style?: string;
   first_song?: boolean;
   conversation?: Conversation | null;
   mode?: string;
@@ -140,7 +141,8 @@ export type Comparison = {
 };
 export type Composition = {
   key: string;
-  style: "R&B" | "Pop R&B" | "Neo-Soul" | "";
+  style: "R&B" | "Pop R&B" | "Neo-Soul" | "Trap" | "Modern Pop" | "Pop Ballad" | "";
+  mode?: "major" | "minor";
   bars: number;
   easy?: boolean;
   tempo?: number;

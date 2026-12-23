@@ -11,6 +11,9 @@ import "./song.css";
 const kinds:ReviewMetric["kind"][]=["groove","voicing","groove","lowend","melody","arrangement","vocal","arrangement","arrangement","reference"];
 
 export function FirstSong(){
+  const suggestion=new URLSearchParams(location.search).get("style");
+  const recommended=Object.keys(paths).find(k=>k===suggestion) as Song["style"]|undefined;
+  const [apply,confirmStyle]=useState(false);
   const [profile,name]=useState("");
   const [project,title]=useState("");
   const [song,set]=useState<Song>();
@@ -62,7 +65,7 @@ export function FirstSong(){
         update(row.song);
         say("Đang xem bản "+revision+". Lưu để khôi phục thành bản mới.");
       }else{
-        set(row?.song??initialSong());version(row?.revision??0);
+        set(row?.song??(recommended&&apply?{...initialSong(),style:recommended}:initialSong()));version(row?.revision??0);
         changed(false);retry(undefined);
         say(row?"Đã mở bản "+row.revision:"Dự án mới · Chưa lưu");
       }
@@ -117,6 +120,7 @@ export function FirstSong(){
       <fieldset disabled={busy} className="tools">
         <label>Hồ sơ làm nhạc<input value={profile} maxLength={48} onChange={e=>name(e.target.value)}/></label>
         <label>Tên bài<input value={project} maxLength={60} onChange={e=>title(e.target.value)}/></label>
+        {recommended&&<label><input type="checkbox" checked={apply} onChange={e=>confirmStyle(e.target.checked)}/>Dùng {paths[recommended][0]} cho bài mới</label>}
         <button className="cta" disabled={!profile.trim()||!project.trim()}>Tạo hoặc mở bài</button>
       </fieldset>
     </form>

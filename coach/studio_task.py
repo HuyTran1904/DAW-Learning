@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import re
 
 from .intent import fold
+from .music_request import Mode,signature
 
 
 @dataclass(frozen=True)
@@ -13,6 +14,7 @@ class Task:
     key: str = ""
     bars: int | None = None
     meter: str = ""
+    mode: Mode = "minor"
 
 
 def bar_count(text: str) -> int | None:
@@ -70,6 +72,12 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
             style="Neo-Soul"
         elif re.search(r"\br\s*(?:&|n)\s*b\b",words):
             style="Pop R&B" if "pop" in words else "R&B"
+        elif re.search(r"\btrap\b",words):
+            style="Trap"
+        elif re.search(r"\bballad\b",words):
+            style="Pop Ballad"
+        elif re.search(r"\bpop\b",words):
+            style="Modern Pop"
         if style:
             break
     if fl and re.fullmatch(
@@ -84,15 +92,9 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
         return None
     if (has("vong hop am|chord progression") and (count or style) or
         (style and (has("hop am") and (count or has("vong|viet|goi y|cho (?:em|minh|toi|mot)|tao hop am|lam hop am")) or count and has("vong|viet|lam|goi y|cho|tao|bat dau") or re.search(r"\b[A-G][#b]?m\s*$",raw)))) and not has(
-            "muon tu|muon hop am (?:tu|ngoai)|vong bac|giai thich|la gi|phan tich|dao|tai sao|vi sao|borrow|truong|major|thay the|khong muon"):
-        match=re.search(r"\b(do|re|mi|fa|sol|la|si|[a-g])([#b]?) (?:thu|minor)\b",
-                        fold(raw.lower().replace("thử","try").replace("♭","b").replace("♯","#")))
-        key=""
-        if match:
-            key=dict(zip("do re mi fa sol la si".split(),"CDEFGAB")).get(match[1],match[1].upper())+match[2]
-        elif short := re.search(r"\b([A-G][#b]?)m\s*[?.!]*$",raw):
-            key=short[1]
-        if has("thang|giang") or re.search(r"\b[A-G](?:#|b)?(?:maj|m)?\d",raw):
+            "muon tu|muon hop am (?:tu|ngoai)|vong bac|giai thich|la gi|phan tich|dao|tai sao|vi sao|borrow|thay the|khong muon|khong viet"):
+        key,mode=signature(raw)
+        if re.search(r"\b[A-G](?:#|b)?(?:maj|m)?\d",raw,re.I) or not key and has("thang|giang"):
             return None
-        return Task("compose","The Best-Seller Progression",style,key,count)
+        return Task("compose","The Best-Seller Progression",style,key,count,mode=mode or "minor")
     return None

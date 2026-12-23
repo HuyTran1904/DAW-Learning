@@ -7,3 +7,7 @@
 ## 5.1 · từ 5c3b92b
 
 So lại trên cùng bộ mở sau 5.2 và 5.5. red52 FAIL 13/18.
+
+## 5.2 · từ 725a833
+
+Chạy catalog,python và web,diff,edge toàn bộ qua suite52 và pc52. Xây kho cách ly riêng, không nhập lịch sử người học.

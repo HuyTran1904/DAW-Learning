@@ -44,3 +44,42 @@ def test_runtime_selection(cpu: bool,monkeypatch: pytest.MonkeyPatch) -> None:
     assert ("GPU 0%" if cpu else "GPU 75%") in client.placement
     with pytest.raises(ValueError):
         Question(question="x",model="cloud")
+
+@pytest.mark.parametrize("text,key,bars,bpm",[
+    ("Chuyển sang giọng Mi thứ giúp mình","E",4,88),
+    ("Cho mình tăng lên 8 ô nhé","D",8,88),
+    ("đổi tempo xuống 80 BPM","D",4,80),
+    ("Vì sao lại chọn những hợp âm này?","D",4,88),
+    ("Đổi sang Si giáng thứ 8 ô 90bpm","Bb",8,90)])
+def test_changes(text: str,key: str,bars: int,bpm: int,tmp_path: Path) -> None:
+    state=None
+    for turn in ("Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM",text,"Cho em nghe thử với"):
+        a=coach(Question(question=turn,daw="FL Studio",conversation=state),root=tmp_path)
+        state=a.conversation
+        assert state and state.subject=="compose"
+    assert (p:=state.composition)
+    assert (p.key,p.bars,p.tempo)==(key,bars,bpm)
+    assert len(a.clips)==2 and a.demo_seconds==pytest.approx(bars*240/bpm)
+
+
+@pytest.mark.parametrize("style",["Pop R&B","Trap","Pop Ballad","Modern Pop","Neo-Soul"])
+def test_begin_song(style: str,tmp_path: Path) -> None:
+    a=coach(Question(question=f"Em muốn làm bài {style} từ đầu đến cuối",daw="FL Studio"),root=tmp_path)
+    assert a.first_song and style in a.summary
+
+def test_limits_and_major(tmp_path: Path) -> None:
+    from coach.music_request import signature
+    assert signature("Dm7")==("",None)
+    state=None
+    for t in ("Viết vòng hợp âm Pop 128 ô ở Đô trưởng","Đổi sang 80 BPM","Cho em nghe thử với"):
+        a=coach(Question(question=t,conversation=state),root=tmp_path)
+        state=a.conversation
+    assert state and state.composition and state.composition.bars==128
+    assert a.demo_seconds==30 and a.clips[0].harmony[:4]==["C","G","Am","F"]
+    assert "10 ô" in " ".join(a.limitations)
+    for text in ("đổi sang 0 ô","đổi sang 129 ô","đổi 3/4","đổi sang 6/8","đổi 400 BPM"):
+        b=coach(Question(question=text,conversation=state),root=tmp_path)
+        assert b.scope=="missing" and not b.clips and b.conversation==state
+    tap=coach(Question(question="Cách dùng Tap Tempo trong FL?",conversation=state),root=tmp_path)
+    assert tap.sources[0].id.startswith("fl-tempo:") and not tap.clips
+    assert tap.conversation and tap.conversation.composition==state.composition

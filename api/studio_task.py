@@ -1,6 +1,7 @@
 """First actions for specific studio tasks, with a live chapter selected separately."""
 from coach.chord_search import _spell
 from coach.studio_task import Task
+from coach.practice_score import harmony
 from .mix_coach import Advice
 
 
@@ -25,15 +26,15 @@ def progression(task: Task) -> tuple[str,str,str,str]:
     root=task.key or "A"
     bars=task.bars if task.bars is not None else 4
     note=dict(zip("CDEFGAB", "Đô Rê Mi Fa Sol La Si".split()))[root[0]]
-    name=note+{"":"","#":" thăng","b":" giáng"}[root[1:]]+" thứ"
-    chords=[_spell(root,d,s)+suffix for d,s,suffix in ((1,0,"m"),(6,8,""),(3,3,""),(7,10,""))]
+    name=note+{"":"","#":" thăng","b":" giáng"}[root[1:]]+(" trưởng" if task.mode=="major" else " thứ")
+    chords=[_spell(root,d,s)+suffix for d,s,suffix in harmony(task.mode=="major")]
     title=f"Vòng {task.style or 'hợp âm'} · {bars} ô nhịp ở giọng {name}"
     example=" → ".join(chords[:bars])
     action=f"Thử {example}. Mỗi ô một hợp âm."
     if bars>4:
         action+=f" Lặp vòng đến hết ô {bars}, đổi tiết tấu ở lượt sau."
     explanation="Ví dụ tự soạn. " + ("Tạm chọn La thứ vì dễ thử trên phím trắng. " if not task.key else "")
-    explanation+=f"{chords[0]} là điểm tựa. Các hợp âm đều trong giọng thứ tự nhiên. Nghe cảm giác trở về {chords[0]} khi lặp."
+    explanation+=f"{chords[0]} là điểm tựa. Các hợp âm đều trong giọng {'trưởng' if task.mode=='major' else 'thứ tự nhiên'}. Nghe cảm giác trở về {chords[0]} khi lặp."
     return title, action, explanation, "Hát một nốt kết trên hợp âm đầu. Đổi cách nhấn, giữ nguyên nốt rồi nghe xem câu có dễ hát hơn không."
 
 
@@ -53,6 +54,8 @@ def present(task: Task, answer: Advice) -> None:
                "Đếm theo một ô trên lưới rồi đối chiếu lại hai số.")
     elif task.action=="project":
         answer.first_song=True
+        answer.song_style={"Trap":"trap","Modern Pop":"pop","Pop Ballad":"ballad","R&B":"rnb",
+                           "Pop R&B":"rnb","Neo-Soul":"neo"}.get(task.style,"")
         lines=(f"Làm bài {task.style} từ dự án trống",
                "Mở Làm bài nhạc đầu tiên ở Học tập. Bạn đã có giai điệu hoặc bản thu chưa? Nếu chưa, tạo Pattern và thử bốn ô hợp âm trên Piano roll.",
                "Thêm trống và bass, hát một hook ngắn, xếp đoạn trong Playlist rồi cân tiếng và xuất bản nghe.",

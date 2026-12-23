@@ -7,3 +7,7 @@ PASS mục tiêu bảo vệ bản nháp, chọn thiết bị theo yêu cầu, 13
 ## 5.1 · từ 5c3b92b
 
 Bộ mở 62 câu và 20 lượt nối, 17 quyết định có cấu trúc. FTS5 77/82, giữ cấu hình cũ.
+
+## 5.2 · từ 725a833
+
+PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau sửa selector. Bảo toàn mode, tempo, độ dài qua lượt và dự án cũ. Model chỉ được đề xuất ý định, nốt do công cụ quyết định.

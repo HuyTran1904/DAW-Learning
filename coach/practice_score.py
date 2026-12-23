@@ -92,9 +92,15 @@ def wav_pair(first: Score, second: Score) -> tuple[bytes,bytes]:
     return encode(0),encode(1)
 
 
-def progression_pair(root: str, bars: int, easy: bool, bpm: int=120) -> tuple[Score,Score]:
+def harmony(major: bool) -> tuple[tuple[int,int,str],...]:
+    if major:
+        return ((1,0,""),(5,7,""),(6,9,"m"),(4,5,""))
+    return ((1,0,"m"),(6,8,""),(3,3,""),(7,10,""))
+
+
+def progression_pair(root: str, bars: int, easy: bool, bpm: int=120, major: bool=False) -> tuple[Score,Score]:
     base=PITCH[root[0]]+{"":0,"#":1,"b":-1}[root[1:]]
-    steps=((1,0,"m"),(6,8,""),(3,3,""),(7,10,""))
+    steps=harmony(major)
     labels=tuple(_spell(root,degree,offset)+suffix for degree,offset,suffix in steps)
     def score(short: bool) -> Score:
         notes=[]
