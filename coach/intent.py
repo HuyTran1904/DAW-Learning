@@ -234,11 +234,11 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("export","fl-midi-export")
     # Sending written notes to a different program is distinct from
     # rendering stems. A WAV request must still follow the audio route.
-    if (has("chuyen|xuat|export|gui") and has("not nhac|cac not|du lieu not|not trong piano roll")
+    if (has("chuyen|xuat|export|gui|mang") and has("not nhac|cac not|du lieu not|not trong piano roll|phan not")
             and has("phan mem khac|daw khac|may khac|chuong trinh khac")
             and not has("wav|mp3|flac|ogg|audio|stem|stems|audacity|ableton|nhap|import")):
         return lesson("export", "fl-midi-export")
-    want_files = (has("muon|can|tao|luu|tach|split|lay ra") and has("wav|mp3|flac|ogg|m4a")
+    want_files = (has("muon|can|tao|luu|tach|split|lay ra|gui") and has("wav|mp3|flac|ogg|m4a")
                   and has("tung|rieng|tach|split") and has("mixer|inserts?"))
     # Audacity export options have their own manual and terminology.
     if (has("xuat|export|render") or want_files) and not has("audacity"):
@@ -305,6 +305,49 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("vocal","pop-bvs","clarify")
     return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, scale_input=scale_input,
                          moving_knob=moving_knob, recovery=recovery)
+
+
+def _asks_for_instruction(words: str) -> bool:
+    """Separate a technique or written example from a request to inspect a render.
+
+    Called only for an otherwise ambiguous metric with no personal review or
+    time window. Keep short analysis commands and selected A/B comparisons.
+    """
+    def has(expr: str) -> bool:
+        return whole_pattern(expr).search(words) is not None
+
+    if has("file nay|tep nay|doan nay|ban thu nay|mix nay|bai nay|ban phoi nay|ban [ab]|file [ab]|"
+           "cua toi|cua em|cua minh|bai toi|kiem tra giup|do giup|do ho|nghe ho|nghe giup|"
+           "clip khong|bi clip|bi meo|bi triet|bi mat bass|sua gi"):
+        return False
+    if has("tai lieu nao|tieu chuan nao|chuan nao|khuyen nghi nao|cong thuc|thuat toan"):
+        return True
+    if has("kiem tra|phan tich|so sanh|do (?:rms|lufs|dinh|peak|loudness|do lon|muc|tinh|mono)|"
+           "nghe thu|nghe mono|nghe lai|doan da chon|toan tep|ca tep|ca file") and not has(
+            "cach nao|cach dung|lam sao de|lam sao so sanh|huong dan|nut nao|tham so nao|o trang nao"):
+        return False
+    if has("dinh o dau|peak o dau|clip o dau|vi tri nao|o cho nao|doan nao|co bi|co lech pha|"
+           "bi vo tieng|qua to|dang do|muc hien tai|bao nhieu db|bao nhieu lufs|con bao nhieu"):
+        return False
+    if has("hop am|chord|gam truong|gam thu|am giai|quang tam|giai dieu|nhip hat|dau hoa|"
+           "not tram|not goc|be tram|bass di xuong|ground bass|cau nhac|doi am|bac nam|"
+           "dau cau|voicing|the dao|o nhip|nhac jazz|so la ma|puff|rai tung not|tung nua cung"):
+        return True
+    if has("plugin|fruity|audacity|librosa|scipy|numpy|web audio|javascript|trinh duyet|"
+           "pro [qlcr]|pro mb|pro-[qlcr]|pro-mb|utility|clip quantization|performance mode|"
+           "project picker|channel rack|sampler|piano roll|tremolo|spectrum grab|stereo shaper|"
+           "browser|ableton|proximity effect|micro dinh huong|hat sat micro|trong live"):
+        return True
+    if has("lam sao|bang cach nao|cach tinh|cach dat|cach viet|cach chinh|tai sao|vi sao|"
+           "de lam gi|nho dau|y nghia|vi du|giai thich|huong dan|cho em cach|nen viet|"
+           "khac gi|khac ra sao|khac nhau|nut nao|num nao|tham so nao|co tac dung gi|"
+           "muon hoc|thong so nao|chinh gi|chinh dau|viet duong|viet be|"
+           "kiem tra bang|phai chang|nen chu y|kieu gi|luc nao cung|dieu khien|trong mixer"):
+        return True
+    if has("trap|techno|neo soul|r b|rnb|drum and bass") and has(
+            "nhip|chu y|viet|trong trap|trong beat|lam nhac|choi|phach|di voi|khoang trong"):
+        return True
+    return False
 
 
 def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, beat_unit: int | None,
@@ -427,7 +470,8 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
         if has(expr):
             if not points and re.search(r"\b(?:tai|o|giay)\s+\d+\b",q):
                 return unclear()
-            kind="knowledge" if has("la gi|khai niem|dinh nghia") and not points else "measure"
+            explain = has("la gi|khai niem|dinh nghia") or (key != "overview" and _asks_for_instruction(q))
+            kind="knowledge" if explain and not points else "measure"
             return Intent(text,key,kind,time=points)
     # "của mỗi dự án" describes file organization, unlike "bản thu
     # của tôi". Run this after parsing measurement windows and metrics.

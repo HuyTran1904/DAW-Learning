@@ -71,3 +71,43 @@ test("PC separates trying MIDI Out from recording notes and recalling a step rol
   }
   await expect(answer.getByRole("button", { name: "Nghe ví dụ A/B" })).toBeVisible();
 });
+
+test("PC asks a FL Studio question with an attached WAV then measures exactly the requested time @pc",
+  async ({ page, server }, info) => {
+    const { fixture } = await import("./coach-flow");
+    // Edge omits Blob sizes from Playwright's request body. Observe the
+    // actual Blob passed to fetch and forward the original request unchanged.
+    await page.addInitScript(() => {
+      const send = window.fetch;
+      const sizes: number[] = [];
+      Object.assign(window, { coachPayloads: sizes });
+      window.fetch = function(input, init) {
+        if (String(input).includes("/mix-coach?"))
+          sizes.push(init?.body instanceof Blob ? init.body.size : -1);
+        return send.call(window, input, init);
+      };
+    });
+    const sizes = () => page.evaluate(() =>
+      (window as Window & { coachPayloads?: number[] }).coachPayloads);
+    await page.goto(server.url + "/studio/analyze");
+    const ui = page.locator(".mixCoach");
+    const article = ui.locator("article");
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    const data = fixture(true);
+    await page.getByLabel("Chọn âm thanh").setInputFiles(data);
+    const ask = async (question: string) => {
+      await input.fill(question);
+      await input.press("Enter");
+    };
+    await ask("Đẩy tín hiệu lên mà chặn đỉnh trong Fruity Limiter ở trang nào?");
+    await expect(article.locator("a[href*=image-line]").first()).toBeVisible();
+    await expect(article).not.toContainText("Số đo trên tệp");
+    expect(await sizes()).toEqual([0]);
+    await ask("Kiểm tra mono ở giây 4");
+    await expect(article).toContainText("4.000–4.500 s");
+    await ask("Em giữ một nốt trầm suốt mấy lần đổi hợp âm phía trên để làm gì?");
+    await expect(article).toContainText("Pedal Point");
+    await expect(article).not.toContainText("4.000–4.500 s");
+    await article.screenshot({ path: info.outputPath("pedal.png") });
+    expect(await sizes()).toEqual([0, data.buffer.length, 0]);
+  });

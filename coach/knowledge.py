@@ -251,6 +251,8 @@ def platforms(words: set[str]) -> set[str]:
         fold(r["title"]) in words for r in catalog() if r["id"].startswith("web-")
     ):
         names.add("Web Audio")
+    if not names and words & {"tren web", "trong web"} and words & {"gain", "node", "oscillator", "fft"}:
+        names.add("Web Audio")
     if not names and "fruity" in words and any(
         r["title"].startswith("Fruity ") and fold(r["title"]) in words
         for r in catalog() if r["id"].startswith("fl-")

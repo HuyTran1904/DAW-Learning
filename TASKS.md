@@ -957,3 +957,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-23 · Ôn đúng ví dụ trong hồ sơ
 - [x] f83794e lưu tra cứu nhạc lý. frontend/src/reviewExample.ts tạo câu gợi nhớ từ mã ví dụ, không lưu câu hỏi. CoachMemory.tsx, MixCoach.tsx, RecallPanel.tsx, reviewSchedule.ts giữ mã mới nhất trong cùng kỹ năng và mở lại đúng ví dụ khi nguồn còn hợp lệ. keyRedLine23 xác nhận sai giọng trước sửa. repeatBuild23 qua lint, TypeScript, build và 49 unit. repeatEdge23 qua 7/7 bật MiniLM. Xem ảnh key-recall.png sau sửa nhãn và nhắc dự đoán.
 - [ ] Kiểm tiếp các tình huống phòng thu. Ghi rõ cách chọn câu phát triển và giới hạn bộ đóng băng.
+
+## 2026-12-23 · Tách hướng dẫn khỏi đo WAV
+- [x] b5ce92e lưu lịch theo ví dụ. sessionBase23 thử 57 câu phòng thu mở, đúng đầu 42. Sau khi đối chiếu phạm vi ba bài EQ, giọng R&B và jazz, ghi rõ yêu cầu thực hành trong bộ phát triển. sessionRefined23 có 45 đúng đầu trước sửa. sessionTryB23 đạt 57/57 sau sửa truy xuất.
+- [x] bleedRed23 tái hiện 10 lỗi trong 18 ca về tệp đính kèm. bleedFix23 qua 78 ca. audioCases23 qua 245 ca. lessonFetch23 kiểm kích thước Blob thật 0, 512.044, 0 cho hai câu hỏi bài học xen giữa là đo mono từ mốc 4 giây. Thử postDataBuffer và requestBodySize trước đó đều không đọc được dung lượng Blob trên Edge.
+- [ ] interRed23 tái hiện sáu lỗi khi hỏi đỉnh nội suy. Đang tích hợp phép ước lượng 4× có sẵn.

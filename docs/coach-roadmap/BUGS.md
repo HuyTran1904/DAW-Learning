@@ -215,3 +215,6 @@ Câu “Tôi muốn thử cổng MIDI Out trong FL Studio” từng chuyển nh�
 
 ## 2026-12-23 · Giữ vùng tạm khi kiểm thử lỗi
 Cấu hình none dọn lúc kết thúc phiên. Khi bốn nhóm chạy đồng thời, có lúc riêng nhóm cleanFull232 chiếm hơn 900 MB. Chuyển pyproject.toml sang failed để pytest dọn tmp_path của từng ca qua và giữ ca thất bại theo chính sách pytest. Chạy lại cùng 168 tệp trong leanRun230–3. leanMonitor23 không đo được tổng tệp theo ký tự đại diện. leanSample23 lấy mẫu theo bốn đường dẫn cụ thể từ khi lượt chạy đã bắt đầu, khoảng hai giây mỗi lần. Trong 119 mẫu, tổng dung lượng tệp lớn nhất quan sát được 102,11 MiB, mẫu cuối 0 byte. Không coi là đỉnh tuyệt đối hoặc dung lượng của toàn hệ thống.
+
+## 2026-12-23 · WAV đính kèm trong câu hỏi lý thuyết
+Trên 1.355 câu tự biên soạn trong tests/teaching_*35.tsv, số lần needs_audio yêu cầu file giảm từ 159 xuống 36. Đây là thống kê hành vi, chưa xác minh mọi ý định. Một số yêu cầu ngắn có thể là câu hỏi về bài đang chọn. coach/intent.py ưu tiên đo cá nhân và mốc thời gian trước khi nhận dạng bài học. tests/test_attachment_lessons35.py so lời hướng dẫn khi có WAV với các lệnh đo thật. frontend/e2e/recording35.spec.ts quan sát Blob tại fetch, vẫn chuyển tiếp nguyên yêu cầu tới FastAPI. Cả postDataBuffer và sizes của Playwright báo 0 cho Blob dài 512.044 byte, nên hai cách đó không đủ xác nhận không gửi âm thanh.
