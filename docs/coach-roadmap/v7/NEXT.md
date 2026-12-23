@@ -35,3 +35,7 @@ Chạy lại toàn bộ trên commit mới theo RUNBOOK. Chưa mở bộ kín.
 ## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
 
 Quay lại full70 trên ứng viên mới. Giữ nguyên biên nhận lỗi của 5366846 và 64a07cc.
+
+## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
+
+Đọc SUMMARY, RUNBOOK, RETRIEVAL và OPEN-EXPERIMENT. Xác minh git status -sb, git diff 611ce51..HEAD --check và .venv/Scripts/python -m tools.warehouse59 check. Không chạy lại held hoặc heldFL trên digest này. Bản kế tiếp cần câu mở độc lập kiểm cách gọi MIDI, plugin, phủ định và DAW khác trước khi cân nhắc nhánh thử. Bổ sung phạm vi phủ định và độ chắc chắn theo từng thao tác, hiện lưu bằng chứng cả câu, chưa có thang độ tin cậy hiệu chuẩn. Ở 6.9 dùng .venv/Scripts/python -m tools.road40 6.9 resume69 catalog,probe tools.policy69 để xem thiếu hụt. Lấy phiếu thật từ review70, finalPanel70 và page69, kiểm quyền và tác giả độc lập. Không nhập lại groove69, không mở khóa kho chỉ dựa vào số dòng. Báo cáo gốc report70 ở ứng viên 0b09abd. HEAD tài liệu không thay thế SHA đó.

@@ -35,3 +35,7 @@ full70 211904-c9ce5f ở 5366846 trượt 1, qua 3071. melodyRed70 trượt 1/9.
 ## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
 
 pc70 214059-78d9a4 ở 64a07cc trượt 2/172 do hai phần dùng chung nhãn và hướng dẫn thiếu tên bản A. Chưa dùng kín.
+
+## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
+
+Không còn tái hiện các lỗi ở full70 và pc70 trước. Bộ kín trượt MRR@5 cả hai và Hit@1 của FL. Giữ khóa trên b17bf4fa. Thử nghiệm bổ sung chỉ dùng bộ mở. Hạn chế còn lại được nêu trong READINESS.md và NEXT.md.

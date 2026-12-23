@@ -1252,3 +1252,7 @@ Tách câu hỏi nốt lướt khỏi lệnh đổi giọng. Báo cả vị trí
 ## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
 
 Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ đúng ô bản A khi thiếu WAV cá nhân. full70 213244-31e3ad 3074 qua, web70 54 qua. Sau sửa sources70 40/40, webSources70 lint/typecheck/54 unit/build/diff, edgeSources70 thành công.
+
+## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
+
+Ứng viên 0b09abd được khóa. SOFTWARE_PC, DIALOGUE, STYLE_AUDIO, TEACHING_FLOW qua kỹ thuật. RETRIEVAL FAIL. Chưa nghiệm thu chuyên môn, học viên, kho 50K, trainer hoặc gói thuê. SPEND_AUTHORIZED=false, DO_NOT_RENT. Xem docs/coach-roadmap/v7/SUMMARY.md. full70 3074/3074, web70 54/54, pc70 172/172, controls70 1/1 riêng, clean70 và launcher70 qua. Dev MRR@5 1,0000 và 0,9933. Bộ mở bổ sung 0,93519. Kín 0,8911 và 0,8811. current69 chặn 0/50000. 0 đồng.

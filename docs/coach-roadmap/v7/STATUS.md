@@ -35,3 +35,7 @@ Tách câu hỏi nốt lướt khỏi lệnh đổi giọng. Báo cả vị trí
 ## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
 
 Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ đúng ô bản A khi thiếu WAV cá nhân.
+
+## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
+
+Ứng viên 0b09abd được khóa. SOFTWARE_PC, DIALOGUE, STYLE_AUDIO, TEACHING_FLOW qua kỹ thuật. RETRIEVAL FAIL. Chưa nghiệm thu chuyên môn, học viên, kho 50K, trainer hoặc gói thuê. SPEND_AUTHORIZED=false, DO_NOT_RENT. Xem docs/coach-roadmap/v7/SUMMARY.md.
