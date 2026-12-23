@@ -97,6 +97,7 @@ def test_restated_lesson_cannot_authorize_unavailable_instructions(tmp_path: Pat
     kb.remove("fl-step-roll", tmp_path)
     assert not kb.search(prompt, tmp_path, daw="FL Studio")[1]
 
+
 @pytest.mark.parametrize("text", [
     "Trong 3/4 số ở phía dưới nói cho mình điều gì?",
     "Bật Smart Disable trong FL có làm thay đổi dải dưới?",
@@ -107,3 +108,41 @@ def test_lower_range_is_not_a_drum_tail(text: str) -> None:
 
     for query in (text, fold(text)):
         assert "ADSR & Filtering" not in facets(query + " Cho em một ví dụ dễ hiểu.")
+
+
+@pytest.mark.parametrize(("query", "sid"), [
+    ("Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?", "mt-diatonicchordsinminor"),
+    ("Trong gam Mi thứ vì sao dùng B thay cho Bm?", "mt-diatonicchordsinminor"),
+    ("Hợp âm C khác Cm ở đâu?", "mt-triadsintroduction"),
+    ("Hợp âm Dm và D trong La thứ khác nhau nốt nào?", "mt-triadsintroduction"),
+    ("Đưa nốt trên xuống một quãng tám thì quãng năm thành quãng mấy?", "mt-inversionofintervals"),
+    ("Đếm ra quãng mấy khi nhìn hai nốt?", "mt-intervalsintroduction"),
+    ("Muốn xếp những nốt nào để bấm D9?", "mt-howtowritejazzchords"),
+    ("Khác nhau giữa Dmaj7 và Dmaj9 là gì?", "mt-jazzchordbasics"),
+])
+def test_harmonic_role_requires_the_right_key_or_action(tmp_path: Path, query: str, sid: str) -> None:
+    assert kb.search(query, tmp_path, daw="FL Studio")[1][0]["id"] == sid
+
+
+@pytest.mark.parametrize(("query", "expected"), [
+    ("chuoi am roi dm roi g roi c", "The Circle of Fifths Progression"),
+    ("trong do truong em nghe dm7 sang g7 roi ve c", "Shorter Progressions from the Circle of Fifths"),
+    ("cho em xem vong c g am f", "The Best-Seller Progression"),
+    ("em muon thu vong g d em c", "The Best-Seller Progression"),
+    ("cmaj7 khac cmaj9 o not nao", "Jazz Chord Basics"),
+    ("tu do len fa thang va tu do len sol giang goi ten quang giong nhau khong", "Augmented and Diminished Intervals"),
+])
+def test_lowercase_notation_inside_explicit_music_context(query: str, expected: str) -> None:
+    from coach.chord_search import chord_topics
+    assert chord_topics(query) == {expected}
+
+
+@pytest.mark.parametrize("query", [
+    "em co the hoc hop am gi a",
+    "em muon hoc am thanh tu dau",
+    "so sanh a b a trong bai hat",
+    "tai sao phan a roi ve b trong bai nay",
+])
+def test_lowercase_pronouns_and_form_are_not_chords(query: str) -> None:
+    from coach.chord_search import chord_topics
+    assert not chord_topics(query)

@@ -1,6 +1,7 @@
 """Interpret written note names and chord recipes strictly as retrieval hints."""
 from dataclasses import dataclass
 import re
+import unicodedata
 
 from .intent import fold
 
@@ -151,6 +152,9 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
     # Lowercase do/re are also common Vietnamese words. Only interpret these
     # spellings as notes inside a question explicitly about inversion.
     spelled = re.sub(r"\b(do|re)\b", lambda m: m[0].title(), text) if inversion else text
+    if " quang " in query:
+        spelled = re.sub(r"\b(tu )(do|re)(?= (?:len|xuong|den|toi)\b)",
+                         lambda m: m[1] + m[2].title(), spelled)
     pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(spelled)]
     names=list(_NAMED_CHORD.finditer(query))
     if len(names)==2 and names[0][1]==names[1][1]:
@@ -163,6 +167,8 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
         return set()
     first=pitches[0]
     offsets=tuple((pitch-first)%12 for pitch in pitches)
+    if len(pitches) == 4 and offsets == (0, 6, 0, 6) and " quang " in query:
+        return {"Augmented and Diminished Intervals"}
     if len(pitches)==2 and offsets[1]==0 and re.search(
             r"\b(?:cung phim|cung mot phim|dong am|cung cao do|giong nhau|hai ten)\b",query):
         return {"Enharmonic Notes"}
@@ -276,6 +282,79 @@ def symbol_exercise(text: str, source: str) -> str:
     return example.instruction if example else ""
 
 
+# A lower-case "em" can be a pronoun and "am" a Vietnamese word.
+# Restore the root letters only inside a progression or a written chord
+# whose quality suffix is unambiguous. Keep the question itself untouched.
+_LOWER_SYMBOL = r"[a-g][#b]?(?:maj[79]|m[79]|sus[24]|dim|aug|m|[79])?"
+_SEQUENCE = re.compile(
+    rf"(?<![\w:/]){_LOWER_SYMBOL}(?:(?:[\s,;|→–>-]+(?:(?:roi|sang|ve|den|toi)\s+)*)"
+    rf"{_LOWER_SYMBOL}(?![\w:/])){{2,}}"
+)
+_EXTENDED = re.compile(r"(?<![\w:/])[a-g][#b]?(?:maj[79]|m[79]|sus[24]|dim|aug)(?![\w:/])")
+
+
+def _written_symbols(text: str) -> str:
+    def capitalize(match: re.Match[str]) -> str:
+        return re.sub(r"\b[a-g](?=[#b]?(?:maj[79]|m[79]|sus[24]|dim|aug|m|[79])?\b)",
+                      lambda root: root[0].upper(), match[0])
+
+    if re.search(r"\b(?:vong|chuoi|hop am|chords?|tien trinh|progression)\b", fold(text)) or _EXTENDED.search(text):
+        text = _SEQUENCE.sub(capitalize, text)
+    return _EXTENDED.sub(lambda m: m[0][0].upper() + m[0][1:], text)
+
+
+_MINOR_KEYS = ("Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#")
+
+
+def minor_dominant_key(text: str) -> str | None:
+    """Return the tonic only for a written v/V comparison in one named minor key."""
+    text = text.replace("♯", "#").replace("♭", "b")
+    keys = re.findall(
+        r"\b(?:giong|gam|dieu|am giai) (do|re|mi|fa|sol|la|si|[a-g])"
+        r"(?: (thang|giang)|([b#]))? (?:thu|minor)\b", fold(text)
+    )
+    if len(keys) != 1:
+        return None
+    note, accidental, sign = keys[0]
+    tonic = _SOLFEGE.get(note, note.upper()) + {"thang": "#", "giang": "b"}.get(accidental, sign)
+    if tonic not in _MINOR_KEYS:
+        return None
+    # The next key on the circle of fifths spells V, including its accidental.
+    dominant = (_MINOR_KEYS + ("E#",))[_MINOR_KEYS.index(tonic) + 1]
+    # Restrict lower-case note names to an explicit contrast. In
+    # particular, do not take an introductory Vietnamese "Em" for Em.
+    token = re.escape(dominant.lower())
+    pair = rf"(?<![\w:/])({token}m?)\s+(thay (?:cho|vi)|hay|khac|va|voi)\s+({token}m?)(?![\w:/])"
+    plain = fold(text)
+    if match := re.search(pair, plain):
+        if {match[1], match[3]} == {dominant.lower(), dominant.lower() + "m"}:
+            # Folded accented words like "âm" must not be read as Am.
+            original = unicodedata.normalize("NFC", text)
+            if len(original) == len(plain) and all(original[a:b].isascii() for a, b in (
+                    match.span(1), match.span(3))):
+                for group in (3, 1):
+                    i = match.start(group)
+                    text = text[:i] + text[i].upper() + text[i + 1:]
+    matches = []
+    for symbol in _SYMBOL.finditer(text):
+        if symbol[0] == "Em" and re.match(r"\s+(?:la nguoi|muon|can|hoi|dang|nghe|vua|chua|dung|hoc|thay rang)\b",
+                                            fold(text[symbol.end():])):
+            continue
+        name = symbol[1] + symbol[2]
+        if name == tonic and symbol[3] in (None, "m"):
+            continue
+        if name != dominant or symbol[4]:
+            return None
+        matches.append(symbol[3])
+    if len(matches) != 2 or set(matches) != {None, "m"}:
+        return None
+    return tonic
+
+
+def recalled_minor_key(topic: str) -> str | None:
+    return next((key for key in _MINOR_KEYS if topic == "ref-minor-" + key.lower().replace("#", "s")), None)
+
+
 def chord_topics(text:str) -> set[str]:
     text=text.replace("♯","#").replace("♭","b")
     query=" "+re.sub(r"[^a-z0-9]+"," ",fold(text))+" "
@@ -291,7 +370,9 @@ def chord_topics(text:str) -> set[str]:
         return {"Chord Symbol Specifics"}
     if _DOMINANT.search(text):
         return {"Altered Dominant Seventh Chords"}
-    symbols=_read(text) or _spoken_progression(text)
+    if minor_dominant_key(text):
+        return {"Diatonic Chords in Minor"}
+    symbols=_read(_written_symbols(text)) or _spoken_progression(text)
     roman_text=re.sub(r"\bvi du\b"," ",text, flags=re.I)
     roman=[re.sub(r"(?:maj)?7$","",m[0].lower()) for m in _ROMAN.finditer(roman_text)]
     if roman==["ii","v","i"]:
@@ -336,7 +417,7 @@ def chord_topics(text:str) -> set[str]:
         elif has("khoang cach","cach nhau","quang may","may bac") and all(not c.quality for c in symbols):
             result.add("Introduction to Intervals")
     if any(c.quality.endswith("9") for c in symbols):
-        result.add("How to Write Jazz Chords" if has("viet","xep not","dung","thanh lap") else "Jazz Chord Basics")
+        result.add("How to Write Jazz Chords" if has("viet","xep","dung","thanh lap","bam nhung not","bam nhung am") else "Jazz Chord Basics")
     elif not result and len(symbols)==2 and symbols[0].root==symbols[1].root and any(c.quality.endswith("7") for c in symbols):
         result.add("Introduction to Seventh Chords")
     return result

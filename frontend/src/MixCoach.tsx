@@ -955,6 +955,7 @@ export function MixCoach({
                   </a>
                   {note && (
                     <span className="sourceNote">
+                      {answer.topic?.startsWith("ref-minor-") && "Ví dụ gốc trong bài học · "}
                       {answer.topic?.startsWith("ref-beats-") && "Thử thêm với cặp tần số khác · "}
                       {note}
                     </span>

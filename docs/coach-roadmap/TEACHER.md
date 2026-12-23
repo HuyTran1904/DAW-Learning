@@ -302,3 +302,7 @@ Dùng tools.review_dialogues35 với thư mục .local-grading/road35/midiFinalR
 
 ## Tự kiểm tra qua hai ngày
 Sau khi luyện, chọn Cần tập lại hoặc Đã tự kiểm tra. Lịch ôn giữ tối đa 32 lượt của hồ sơ. Lượt cuối trong từng ngày theo giờ máy được dùng để so sánh, còn số lần luyện vẫn đếm từng lượt. Khi có hai ngày, mở Lịch ôn rồi chọn So sánh hai ngày cho đúng kỹ năng. Cũng có thể hỏi “Lịch tự đánh giá thay đổi thế nào?” khi không đính kèm tệp để xem kỹ năng vừa luyện. Bài ôn hiển thị hai ngày mới nhất và gợi ý thử lại. Muốn dùng vào buổi sau, lưu hồ sơ trên máy. Tự đánh giá không phải phép đo và không xác nhận thành thạo.
+
+## Bài thử FL Studio · Hợp âm dẫn về Rê thứ
+Hỏi “Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?”. Thử nghe ẩn tên, hát theo nốt giữa trước khi xem lời giải. Trong Piano roll, đặt A–C–E trong 1,5 giây rồi D–F–A trong 1,5 giây. Sao chép và chỉ nâng C lên C#. Giữ nguyên âm sắc, mức nghe và trường độ. Cách nào khiến bạn chờ nốt D rõ hơn? Ghi lý do hoặc ghi rằng bạn chưa phân biệt được. Cả hai cách kết đều có thể dùng.
+Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được giữ. Bài gốc có thể minh họa bằng La thứ. Lịch mở lại chương, muốn nghe đúng phiên bản Rê thứ thì hỏi lại câu trên. Các âm này là ví dụ tính toán, không phải kết luận về file của bạn. Dùng “So sánh hai ngày” trong lịch để xem lần tự đánh giá cuối mỗi ngày. Nhiều lần nhấn trong một ngày không đại diện cho nhiều ngày học.

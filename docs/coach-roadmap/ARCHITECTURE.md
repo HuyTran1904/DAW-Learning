@@ -88,3 +88,7 @@ coach/exercise_match.py chỉ lưu chỉ mục từ thẻ tự soạn có bài t
 
 ## Yêu cầu giải thích nguyên văn · 2026-12-23
 coach/exercise_match.py chỉ nhận nguyên giải thích tự viết đủ bảy từ thuộc một chương duy nhất, sau khi tách lời dẫn và yêu cầu giải thích. coach/intent.py nhận biết sau kiểm tra yêu cầu đo cá nhân. api/teaching.py giữ chủ đề mới khi trong nguyên văn có từ chỉ đoạn trước. coach/knowledge.py kiểm tra tên phần mềm, lựa chọn DAW và chương còn quyền trong phiên bản đang dùng. Chỉ mục phụ không giữ câu hỏi của người học.
+
+## 2026-12-23 · Chuyển giọng từ câu hỏi viết
+coach/chord_search.py chỉ cấp chủ âm khi nhận ra một giọng thứ và cặp v/V phù hợp. coach/minor_cadence.py tính cách viết nốt theo bậc và tần số theo bình quân 12 âm. Hai đoạn WAV 3 giây dùng cùng nhịp bao, mức và hợp âm kết. Từ 1,5 giây mẫu trùng nhau. Đối chiếu phổ, âm dẫn, dấu hóa và mẫu trong tests/test_minor_dominant35.py.
+api/coaching.py tra lại bài công khai trước khi api/pitch_lesson.py dựng âm. Chủ đề ref-minor-* chỉ biểu diễn giọng, không khóa quyền truy cập vào phiên bản cũ. Hỏi tiếp trong phiên bảo toàn giọng. Lịch ôn lưu chương, không lưu phiên bản minh họa này. Không dựng trong ngữ cảnh thi nghe. Không thêm nguồn, lưu audio, gọi mô hình để tính cao độ hay suy ra giọng của bản thu.

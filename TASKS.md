@@ -935,3 +935,10 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] Bổ sung đối chiếu tự đánh giá nhiều ngày và làm rõ các yêu cầu nhạc lý trong hợp âm.
 
 - [x] 32c436b phân biệt mục tiêu. Lịch ôn hiển thị kết quả cuối của hai ngày thực hành, tách số lượt khỏi số ngày và cho so sánh ngay trong lịch. daysBuild23 qua lint, 39 unit và build. dayPC23 qua ba ca Edge dùng thời gian điều khiển, chưa có thẩm định người học nhiều ngày.
+
+## 2026-12-23 · Câu hỏi hòa âm và minh họa v–i, V–i
+- [x] Sau 7e6a537, thêm 40 câu mở ở tests/teaching_harmoniclistening35.tsv. Từ 30/40 lên 40/40 ở bộ mở có dấu. Kiểm tra cả kiểu gõ thường không dấu và lựa chọn FL Studio. harmonyFinal230–3 qua 2.397 ca trước khi thêm âm thanh chuyển giọng.
+- [x] Sửa ví dụ chỉ giải thích La thứ khi người học hỏi Rê thứ. Kiểm hai WAV bằng FFT, nghe mù và hỏi tiếp trong Coach. minorSure23 qua 18 ca. introMinorRed23 tái hiện lỗi “Em là người mới học” bị tính là hợp âm Em, introMinorFix23 qua sau sửa.
+- [ ] cadenceFull230–3 và cadenceEdge23 gặp lỗi khi ổ C đầy. Kiểm lại đầy đủ với vùng tạm riêng. Không dùng lượt lỗi để kết luận đạt.
+
+- [x] cleanFull230–3 đã qua 2.416 ca Python trên 168 tệp, kiểm tra danh sách không trùng hay thiếu. cleanOffline23 qua 28 lượt và cleanModel23 qua 14 lượt trên 8835 với 12 lần chạy qwen2.5:0.5b. Xem ảnh thực tế mt-diatonicchordsinminor.png. cleanGates23 còn FAIL Hit@1 và MRR@5.

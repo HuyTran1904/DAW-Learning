@@ -116,3 +116,44 @@ test(
     await expect(coach).toContainText("Đang nghe B · 300 và 300,5 Hz");
   },
 );
+
+test("PC keeps the named minor key through playback and follow-up without exposing the blind sample @pc",
+  async ({ page, server }, info) => {
+    const errors: string[] = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("request", req => {
+      if (req.url().startsWith("http") && new URL(req.url()).origin !== server.url) errors.push("external");
+    });
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const coach = page.locator(".mixCoach");
+    const input = coach.getByLabel("Câu hỏi cho Coach");
+    const article = coach.locator("article");
+    const panel = article.locator(".listeningComparison");
+    const ask = async (question: string) => {
+      await input.fill(question);
+      await input.press("Enter");
+    };
+    await ask("Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?");
+    await expect(article.locator("h3")).toContainText("Rê thứ");
+    await expect(article).toContainText("C#");
+    await expect(article.locator(".sourceNote")).toContainText("Ví dụ gốc trong bài học");
+    await expect(article.locator(".sourceNote")).toContainText("La thứ");
+    await expect(article).toContainText("C# lên D");
+    await expect(article).toContainText("Trong Piano roll, đặt A, C, E cùng lúc rồi về Dm");
+    await expect(panel).toBeVisible();
+    await panel.getByLabel("Hiện nốt và hợp âm").check();
+    await panel.getByRole("button", { name: "Ô 2 · Dm" }).click();
+    await panel.getByRole("button", { name: "B · A → Dm", exact: true }).click();
+    await expect(panel.getByRole("button", { name: "Ô 1 · A", exact: true })).toBeVisible();
+    await article.screenshot({ path: info.outputPath("minor.png") });
+    await panel.getByRole("button", { name: "Thử nghe giấu đáp án" }).click();
+    await expect(panel).not.toContainText("Dm");
+    await expect(panel.locator(".harmonySteps")).toHaveCount(0);
+    await expect(panel.getByRole("button", { name: "X giống A" })).toBeDisabled();
+    await ask("Tại sao lại như vậy?");
+    await expect(article).toContainText("âm dẫn");
+    await expect(article.locator("h3")).toContainText("Rê thứ");
+    await expect(panel.getByRole("button", { name: "Thử nghe giấu đáp án" })).toBeVisible();
+    expect(errors).toEqual([]);
+  });

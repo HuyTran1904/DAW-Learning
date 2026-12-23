@@ -8,9 +8,10 @@ from threading import BoundedSemaphore
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
 from coach.written_pitch import recall_pitch
-from coach.chord_search import recall_line
+from coach.chord_search import recall_line, recalled_minor_key
 from coach.interference import SOURCE as BEATS_SOURCE, recall_pair
 from .interference_lesson import illustrate_interference
+from coach.minor_cadence import SOURCE as MINOR_SOURCE
 from .pitch_lesson import illustrate_pitch
 from .counterpoint_lesson import illustrate_counterpoint
 from .rhythm_lesson import illustrate_rhythm
@@ -197,6 +198,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                     version,candidates=kb.lookup((INVERSION_SOURCE,),root)
                 elif recall_pair(q.previous):
                     version,candidates=kb.lookup((BEATS_SOURCE,),root)
+                elif recalled_minor_key(q.previous):
+                    version,candidates=kb.lookup((MINOR_SOURCE,),root)
                 elif line := recall_line(q.previous):
                     version,candidates=kb.lookup((line.source,),root)
                 elif example := recall_pitch(q.previous):

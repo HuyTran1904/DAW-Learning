@@ -5,7 +5,8 @@ from io import BytesIO
 from scipy.io import wavfile
 
 from coach.inversion import RATE, SECONDS
-from coach.chord_search import MelodicLine, read_line, recall_line
+from coach.chord_search import MelodicLine, minor_dominant_key, read_line, recall_line, recalled_minor_key
+from coach import minor_cadence
 from coach.written_pitch import Example, TRIAD, line_pair, read_example, recall_pitch
 from .mix_coach import Advice, Claim, CoachClip, Question
 
@@ -68,6 +69,11 @@ def illustrate_pitch(q: Question, answer: Advice) -> None:
     if (answer.scope != "knowledge" or len(answer.sources) != 1
             or answer.demo_seconds or answer.missing_inputs or q.context == "ear"):
         return
+    if answer.sources[0].id.partition(":")[0] == minor_cadence.SOURCE:
+        key = recalled_minor_key(q.previous) if q.question == "ôn kiến thức" else minor_dominant_key(q.question)
+        if key:
+            _illustrate_cadence(answer, minor_cadence.MinorCadence(key), q.level)
+            return
     line = recall_line(q.previous) if q.question == "ôn kiến thức" else read_line(q.question)
     if line and answer.sources[0].id.partition(":")[0] == line.source:
         _illustrate_line(q, answer, line)
@@ -107,3 +113,39 @@ def illustrate_pitch(q: Question, answer: Advice) -> None:
     answer.clips = [_clip(example, together) for together in (False, True)]
     answer.claims = [Claim(kind="explanation", text=answer.explanation, scope="knowledge",
                            evidence=[answer.sources[0].id])]
+
+
+def _illustrate_cadence(answer: Advice, example: minor_cadence.MinorCadence, level: str) -> None:
+    dominant = example.dominant
+    key = example.key
+    lower, raised = example.spell(7, 10), example.spell(7, 11)
+    answer.topic = example.topic
+    answer.summary = f"Vì sao dùng {dominant} thay cho {dominant}m trong giọng {_spoken(key)} thứ?"
+    answer.explanation = (
+        f"Trong {dominant}m, nốt {lower} cách {key} một cung. Đổi {lower} thành {raised} để được "
+        f"{dominant}. Giờ chỉ còn nửa cung tới {key}, nên bạn có thể nghe rõ hơn cảm giác muốn trở về {key}m."
+    )
+    if level == "deep":
+        answer.explanation += f" {raised} là âm dẫn. Nâng bậc VII làm hợp âm bậc V chuyển từ thứ sang trưởng."
+    answer.next_action = f"Nghe hai lượt. Hát theo {lower} lên {key}, rồi {raised} lên {key}. Chú ý bước nào ngắn hơn."
+    answer.verify = (
+        f"Trong Piano roll, đặt {dominant}, {lower}, {example.spell(2, 2)} cùng lúc rồi về {key}m. "
+        f"Sao chép đoạn đó, nâng riêng {lower} lên một bán âm và nghe lại ở cùng mức âm lượng."
+    )
+    answer.practice = f"Thử hai cách kết trên cùng một giai điệu trong {key}m. Ghi lại cách bạn muốn dùng và lý do."
+    answer.reflection = "Khi nghe lại, cách kết nào khiến bạn chờ hợp âm sau rõ hơn?"
+    answer.limitations = [
+        "Ví dụ chuyển giọng từ bài học, tổng hợp theo hệ bình quân 12 âm. "
+        "Cả hai cách đều có thể phù hợp. Chưa xác định giọng của bản thu."
+    ]
+    answer.claims = [Claim(kind="explanation", text=answer.explanation, scope="knowledge",
+                           evidence=[answer.sources[0].id])]
+    answer.mix_prompt = "Nghe lúc chuyển sang hợp âm thứ hai. Chỉ một nốt trong hợp âm đầu thay đổi."
+    answer.demo_seconds = minor_cadence.SECONDS
+    for major in (False, True):
+        buf = BytesIO()
+        wavfile.write(buf, RATE, example.render(major))
+        chord = dominant if major else dominant + "m"
+        answer.clips.append(CoachClip(name=f"{'B' if major else 'A'} · {chord} → {key}m",
+                                      wav=b64encode(buf.getvalue()).decode("ascii"),
+                                      harmony=[chord, key + "m"]))

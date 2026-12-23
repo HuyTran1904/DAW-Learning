@@ -1,0 +1,41 @@
+source	goal
+mt-themajorscale	Đi từ Đô đến Đô theo thứ tự các phím trắng thì hai chỗ nào không có phím đen chen vào?
+mt-minorscales	Em đang học La thứ, nếu nâng Sol lên thăng để hút về La thì đang dùng loại gam nào?
+mt-intervalsintroduction	Khi đo khoảng cách giữa hai nốt có đếm luôn cả nốt đầu lẫn nốt cuối không?
+mt-inversionofintervals	Đổi một quãng ba bằng cách đưa nốt dưới lên trên một octave sẽ ra quãng mấy?
+mt-augmentedanddiminishedintervals	Từ Đô lên Fa thăng và từ Đô lên Sol giáng bấm giống nhau, gọi tên quãng giống nhau không?
+mt-triadsintroduction	Xếp thêm hai nốt cách nhau từng quãng ba trên nốt gốc để ra loại hợp âm gì?
+mt-leadsheetsymbols	Chữ m nhỏ đứng sau tên hợp âm như Dm có ý nghĩa ra sao?
+mt-invertedtriads	Nếu đánh hợp âm Đô trưởng với Mi ở bè thấp nhất thì gọi thế gì?
+mt-simplesuschords	Thay nốt thứ ba bằng nốt thứ tư trong hợp âm trưởng thì ký hiệu thế nào?
+mt-diatonicchordsinmajor	Lấy từng nốt trong Đô trưởng làm gốc rồi chồng hai quãng ba trong gam thì được những hợp âm nào?
+mt-diatonicchordsinminor	Tại sao đang ở giọng La thứ lại hay gặp hợp âm E thay cho Em?
+mt-cadences	Muốn câu nhạc nghe như chấm hết thay vì dấu phẩy thì cặp hợp âm cuối quan trọng thế nào?
+mt-seventhchordsintroduction	Chồng thêm một quãng ba lên trên hợp âm ba thì được hợp âm mấy?
+mt-circleoffifths	Chuỗi Am rồi Dm rồi G rồi C có điểm chung gì về chuyển động của nốt gốc?
+mt-shorterprogressionsfromthecircleoffifths	Trong Đô trưởng em nghe Dm7 sang G7 rồi về C, đây là vòng gì?
+mt-harmonicfunction	Vai trò của các hợp âm tạo căng và giải tỏa về chủ khác nhau thế nào?
+mt-subtonicviiinpopmusic	Bài pop ở Đô trưởng sao lại có hợp âm Si giáng trưởng giữa bài?
+mt-bestsellerprogression	Vòng C G Am F nếu bắt đầu chơi từ Am thì còn cùng kiểu vòng không?
+mt-i-vii-vi-vii	Làm sao nghe chuyển động nốt gốc trong vòng La thứ Sol trưởng Fa trưởng Sol trưởng?
+mt-passingtones	Giai điệu Đô Rê Mi đi đều trên nền Đô trưởng thì nốt Rê ở giữa làm nhiệm vụ gì?
+mt-neighbortones	Rời nốt hợp âm đi một bước rồi trở về ngay nốt đó gọi là nốt gì?
+mt-appoggiatura	Nhảy vào nốt ngoài hợp âm đúng phách mạnh xong dịch một bước vào nốt hợp âm thì gọi là gì?
+mt-escapetone	Đi tới nốt ngoài hợp âm bằng một bước rồi bật ngược ra xa thì đó là loại nốt gì?
+mt-doubleneighbor	Đi vòng qua nốt phía trên và phía dưới rồi mới quay về nốt chính thì gọi thế nào?
+mt-anticipation	Em đánh sớm nốt của hợp âm kế tiếp ngay trước khi phần đệm chuyển, gọi là gì?
+mt-suspension	Giữ nốt của hợp âm trước sang hợp âm mới rồi hạ một bậc cho hết căng gọi là gì?
+mt-retardation	Ngân nốt cũ qua lúc đổi hợp âm rồi nhích lên thay vì xuống thì gọi là gì?
+mt-melodicalteration	Giữ tiết tấu nhưng biến đường đi lên của motif thành đi xuống thì có còn nhận ra không?
+mt-fragmentsection	Lấy vài nốt đầu của một motif dài để phát triển tiếp có tên gọi gì?
+mt-subphrase	Một câu giai điệu dài tách được thành mấy ý ngắn hơn, gọi các mảnh đó là gì?
+mt-aabaform	Nghe hai đoạn giống nhau rồi một đoạn khác trước khi trở về đoạn đầu thì viết sơ đồ bằng chữ thế nào?
+mt-abacform	Bài có đoạn thứ ba giống đoạn đầu nhưng đoạn cuối lại mới hoàn toàn thì ghi sơ đồ gì?
+mt-harmonicallyclosedandopensections	Làm sao nghe một đoạn đã thật sự về hợp âm chủ hay còn bỏ ngỏ?
+mt-sentencestructure	Một ý ngắn lặp lại rồi được phát triển thành các mẩu nhỏ dần là dạng câu nào?
+mt-periodform	Nếu hai câu bắt đầu giống nhau nhưng câu sau kết dứt khoát hơn thì hai câu liên hệ thế nào?
+mt-modemixturesection	Trong Đô trưởng sao lại dùng được Fa thứ thay vì Fa trưởng?
+mt-jazzchordbasics	Khác biệt giữa Cmaj7 và Cmaj9 khi đánh piano là nốt nào?
+mt-howtowritejazzchords	Muốn bấm G9 thì phải xếp những âm nào từ dưới lên?
+mt-howtoanalyzejazzchords	Cho một chồng nốt jazz thiếu gốc thì dựa vào đâu để đặt tên hợp âm?
+mt-jazzchordvoicings	Lúc đệm jazz bằng hai tay nên chia các nốt của hợp âm bảy như thế nào cho thoáng?
