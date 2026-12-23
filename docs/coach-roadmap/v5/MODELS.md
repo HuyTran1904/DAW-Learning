@@ -25,3 +25,10 @@ Bản 0.5B chạy CPU. Hai Qwen3 được Ollama báo nạp toàn bộ lên GPU.
 guarded4 sau 5.2, Qwen3 4B Q4_K_M, 3.072 token, seed 5001. Không có Edge chạy đồng thời. Đúng nguồn hoặc trạng thái 82/82, gồm cả đường ngoại tuyến. Gọi 69, xác minh 67, dự phòng 2. Phân loại riêng 9/17. p50 0,689 s, p95 0,855 s sau lượt đầu. Tổng thời gian tải do Ollama báo 9,969 s. Đỉnh VRAM toàn máy 4.993 MiB. Các thay đổi cả parser, tải nền và ngữ cảnh khiến hai lượt đo khác điều kiện. Không dùng chênh lệch này để khẳng định model dạy tốt hơn.
 
 Sau diễn tập, offlineAfter5 FTS5 cũng đạt 82/82 trên cùng bộ mở, không có lượt gọi model. Không có căn cứ đổi mặc định từ kết quả này.
+
+## Kiểm đường giảng bài sau ab37a02
+
+Dùng `tools.road40 5.7 <nhãn> catalog,probe tools.lesson57` trên Windows. Chỉ đối với lượt 4B, dùng --gpu4 và cờ DAW_GPU_BENCHMARK=1 trong một tiến trình khi Ollama trống. Không chạy trình duyệt cùng phép đo. Hai câu định nghĩa hợp âm đảo theo cấp độ, tiếp đến một vòng R&B Rê thứ 4 ô ở 88 BPM, chuyển Mi thứ, mở rộng 8 ô, giảm còn 80 BPM và nghe hai bản 24 giây. Đo trạng thái vòng, chủ đề, nguồn, phản hồi có bước thực hành và không gán quan sát âm thanh khi chưa nhận tệp.
+
+- lessonOffline57 trượt do tên mức beginner không hợp lệ trong công cụ. Đổi thành new theo schema. lessonLocal57 ngoại tuyến đạt 7/7, 0 lần gọi model.
+- liveLesson57 đạt 7/7, 6 phản hồi có định danh model đã xác minh và không dùng dự phòng. Thay độ dài do parser xử lý, không gọi model, bỏ qua trường placement của kết nối dùng chung ở lượt này. Cả hai câu khái niệm dùng đường giáo án. Hai lượt đầu 3,328 và 0,732 giây. Bảy mẫu theo dõi, nhiệt độ tối đa 64 °C, VRAM còn ít nhất 2.943 MiB, không có lỗi bảo vệ. Ollama không còn nạp model sau khi kết thúc. Kết quả kiểm luồng chưa phải đánh giá của giảng viên.

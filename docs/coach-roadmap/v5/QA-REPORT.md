@@ -59,3 +59,7 @@ listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh t�
 ## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
 
 definitionsRed57 4 FAIL, definitionsGreen57 41/41 sau sửa, gồm readiness, định nghĩa có dấu và không dấu. Không đo lại tập khóa.
+
+## 5.7 · xác minh trực tiếp · từ ab37a02
+
+Từ ab37a02, cpuFinal570, 571, 572 chạy ba nhóm CPU theo chỉ số tệp trong git ls-files chia dư 3. Lần lượt 897, 1189, 679 PASS trong 153,09, 245,09, 107,81 giây. Đã đối chiếu tên tệp từ steps.jsonl, không trùng. lessonLocal57 và liveLesson57 PASS 7/7 mỗi bên, 6 lượt dùng model. launcher57 exit 0 trong 4,86 giây. Xem MODELS.md.

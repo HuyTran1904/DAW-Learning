@@ -59,3 +59,7 @@ Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự độ
 ## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
 
 Bộ phân loại sáng tác bỏ qua các yêu cầu đã xác định là ngoài tác vụ sáng tác. Hỏi khái niệm giữ lượt gọi cho giáo án. Không thay đổi truy xuất hoặc đường FTS5 đã đo.
+
+## 5.7 · xác minh trực tiếp · từ ab37a02
+
+Backend PASS 2765/2765, gồm toàn bộ 191 tệp kiểm thử đã theo dõi. Chuỗi 7 lượt đạt cả ngoại tuyến và Qwen 4B. start-v2.cmd mở đúng ứng dụng cổng 8765 trong thư viện tách biệt. Đã dừng tiến trình tạo riêng.

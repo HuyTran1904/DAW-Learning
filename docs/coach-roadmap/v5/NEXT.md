@@ -59,3 +59,7 @@ Chờ dữ liệu thật và người duyệt độc lập. Giữ riêng kết q
 ## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
 
 Kiểm tra lại toàn bộ backend CPU với chặn Ollama. Kiểm chạy từ checkout sạch và start-v2.cmd.
+
+## 5.7 · xác minh trực tiếp · từ ab37a02
+
+Cài mới ngoại tuyến từ tệp Git và kiểm tra cửa sổ PC headless. Giữ beta.

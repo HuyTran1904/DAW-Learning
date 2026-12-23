@@ -59,3 +59,7 @@ Trước đây chỉ so tên đường dẫn và chưa có lệnh nghe hai lư�
 ## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
 
 backend57 2755 qua, 2 trượt. Ca readiness đã nạp mã cũ trước lúc sửa. Ca hợp âm đảo bị bộ phân loại chiếm lượt. isolateRed57 bắt thêm kết nối Ollama từ kiểm thử Rê thứ, isolateGreen57 297/298, còn lỗi hợp âm đảo. Xem DISPLAY.md.
+
+## 5.7 · xác minh trực tiếp · từ ab37a02
+
+Cảnh báo deprecation của Starlette/AnyIO và Streamlit/Altair còn xuất hiện. lessonOffline57 dùng sai tên cấp độ khi chạy probe, đã sửa thành new. Không tính lượt parser là thành công của model.
