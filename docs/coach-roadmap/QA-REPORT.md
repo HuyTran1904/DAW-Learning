@@ -423,3 +423,18 @@ save38 22/22, web38 qua. songs38 timeout tìm nhãn Trạng thái. retry38 3/3 v
 
 ## 3.9 · 2026-12-23
 oracle39 155 qua, pilot39 66 qua (có ca trùng). decide39 qua web và 11/11 Edge, ảnh feedback.png. live39 đã dừng sau kiểm. teacher39 50/50 hội thoại hợp đồng, 79 kế hoạch và 9 câu hỏi thực qua Qwen, 2 lượt offline, 10 hỏi lại. p95 của 88 lượt xác minh là 2,423 s. Phiếu .local-grading/road40/3.9/20261223-103926-a2b491-teacher39/review.html. Chưa có người chấm.
+
+## 4.0 beta · nhật ký kiểm 23-12-2026
+
+- `.local-grading/road40/4.0` chứa thư mục theo thời gian, ID và nhãn. head.txt ghi SHA và git status, steps.jsonl ghi lệnh, thời lượng, exit. Không thêm dữ liệu cá nhân. Trước khi chốt, full40 qua 2699 ca, 2 cảnh báo phụ thuộc. runtime40 24/24, ready40 55/55. begin40 không chạy do gọi sai đường dẫn, thay bằng intro40 114/114. freeze40 173/173. Các lượt có ca trùng, không cộng tổng.
+- install40 dùng venv mới với wheel đã khóa, pip check, npm ci --offline, build, kho mới, mở 35 bài và preview trên Edge rồi dừng. journey40 qua 13 ca với nút dự án mới, gồm 12 câu gốc trên browser và quay lại vào ngày sau theo đồng hồ mô phỏng. revision40 qua 10 ca sau chỉnh lịch sử, quyết định A/B và console. Xem results/*/next-day.png và feedback.png. 283 tệp API, Coach, mã giao diện và cấu hình của bản cài riêng khớp mã dự án lúc chốt.
+- open40 qua 50/50 hội thoại cũ, 30 ca ngoài phạm vi và 30 hỏi lại, 508/508 mục mở đúng bài, 220 thẻ FL, 440 đổi chủ đề. Kết quả cổng cuối lock40 và lockFL40 FAIL như EVALUATION. meter40 có 32 tín hiệu ở 4 tần số lấy mẫu, xem BUGS. Kiểm trực tiếp bằng Edge trên review.html thấy đủ 50 phiếu trống, mỗi phiếu 10 tiêu chí và không có HTTP. Chưa có đánh giá thực.
+
+### Kết quả và lỗi sau khi tích hợp
+
+- pc40 trước hai ca người mới qua 139/139 Edge một worker trong 11,7 phút. bundle40 lint, typecheck, 53 unit và build qua. launcher40 khởi chạy start-v2.cmd đúng 8765 với thư viện thử, kiểm today, practice, studio, Rê thứ và nghe D9 trên Edge 159.0.4402.78, dừng đúng tiến trình. Ảnh audition.png.
+- checkPC40 với hai worker trên bản cài riêng qua 140/141 trong 6,6 phút, trượt timeout của recovery lúc tải cao. Sau chỉnh kiểm thử, recoveryPair40 hai worker qua 10/10 gồm 6 lần restart và đối chiếu kết quả duy nhất. Ca recovery mất 28,8 s. Không cộng lần chạy lại để báo một lượt xanh toàn bộ.
+- finalTeacher40 50/50 hợp đồng hội thoại, 88 lượt mô hình xác minh, 2 ngoại tuyến, 10 hỏi lại. P95 của lượt xác minh 2,734 s. Gói review.html đã mở trên Edge, 50 phiếu × 10 tiêu chí đều trống, không lộ tên Qwen trong đoạn hội thoại, không HTTP. Chưa đánh giá đúng sai theo chuyên môn.
+- Sau sửa ngắt kết nối, checkCancel40 24 qua, 1 cảnh báo phụ thuộc. Xác nhận bằng model thật hai lần, cancelPair40 và confirmCancel40 ngắt ở 47 và 78 ms, lượt tiếp theo dùng Qwen cùng hai mã nguồn yêu cầu. Không chạy lại cổng khóa sau thay đổi chỉ liên quan tới theo dõi kết nối HTTP và bài kiểm thử.
+
+- verified40 trên 437bd40 qua 2712 ca trong 568,37 s, 2 cảnh báo deprecation của Starlette/AnyIO và Streamlit/Altair. Bản 28f8072 bổ sung một ca hồi quy ngắt kết nối, đã kiểm riêng như trên. reopen40 trên 28f8072 qua 11/11 Edge một worker trong 1 phút, recovery 23,1 s. Chưa chạy lại nguyên bộ sau bản sửa ngắt kết nối.

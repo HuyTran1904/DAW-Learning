@@ -346,3 +346,16 @@ compare40 thất bại ở C do toàn bộ 16 câu phát triển có một ứng
 |D|NOT_RUN|—|—|—|—|—|—|
 
 Python Windows 10.0.26300, Intel Family 6 Model 151, 12 CPU logic, 32557 MiB. Qwen2.5:0.5b a8b0c5157701, MiniLM Xenova 2c4055b1. Chỉ có một model sinh văn bản. A không mở kết nối, B và C mỗi cấu hình 40 kết nối Python đến Ollama loopback. Phép kiểm không giám sát bên trong tiến trình dịch vụ. Đỉnh chỉ của Python, không gồm Ollama hoặc Edge. Lượt đầu của tiến trình không đảm bảo model đã rời RAM, C chỉ cần encoder ở câu đa nguồn. p50/p95 trên 19 lượt còn lại gồm phản hồi thay thế, trong lúc CI cục bộ khác cũng chạy. Không kết luận về tốc độ tương đối hoặc chất lượng sư phạm. Mỗi lượt có thời gian CPU, độ trễ và cờ thực thi trong A.json, B.json, C.json. Chưa đo hoàn thành bài với người thật.
+
+### Cổng khóa 4.0 beta tại 437bd40
+
+| Lượt | Hit@1 | Hit@3 | MRR@5 | Đúng nguồn chính | Nguồn khác | Không nguồn | Kết quả |
+|---|---|---|---|---|---|---|---|
+| lock40 | 128/150 | 140/150 | 0,8911 | 126 | 18 | 6 | FAIL MRR |
+| lockFL40 | 126/150 | 139/150 | 0,8811 | 124 | 21 | 5 | FAIL Hit@1, MRR |
+
+Khớp 3.6. Không lệch xếp hạng, tham chiếu hay đáp án khi phát lại. Hai lần kiểm toán trả 1. Chỉ đọc tổng hợp. Tập mở open40 giữ MRR 1,0000 và 0,9933, không thay cho kiểm độc lập. Khóa tối ưu khi chưa có tập câu mới do người thật đối chiếu nguồn. Chưa có bộ FL độc lập đã được người duyệt đóng băng.
+
+### Dữ liệu và quyền
+
+`tools.prepare40` tạo hai schema và báo cáo ở `.local-grading/road40/4.0/training-readiness`. Không có bản ghi đủ quyền, không xuất dữ liệu, không train. Có thể kiểm một thư mục riêng chứa candidates.json và grants.json bằng `.venv/Scripts/python -m tools.prepare40 . --audit THU_MUC`. Bộ kiểm phát hiện thiếu quyền và nguồn thu hồi, trùng lặp, thông tin riêng tư dạng thường gặp, liên kết chéo split theo bài, người viết, dự án, họ biến thể và nội dung. Cần người kiểm lại văn bản, quyền và nguồn gốc trước khi sử dụng. Công cụ không cấp phép hoặc phát hiện được mọi tên riêng.

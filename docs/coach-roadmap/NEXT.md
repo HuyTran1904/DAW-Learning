@@ -1,7 +1,14 @@
 # Tiếp tục Coach PC
 
-## 4.0 beta · nhánh feature/daw-learning-4-coach-pc
-Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Đã cài sạch install40, kiểm A/B/C multi40, mô phỏng ngày sau journey40 và revision40. Chờ pc40, full40, hai cổng khóa mặc định và FL. Xem .local-grading/road40/4.0/*/steps.jsonl trước khi chạy lại. Đừng mở câu hỏi hay đáp án held. Dùng .venv/Scripts/python -m tools.road40 4.0 rerun web,edge,diff để kiểm PC. Chưa có D, FL thật hoặc người chấm. Không push.
+## 4.0 beta · feature/daw-learning-4-coach-pc · 23-12-2026
+
+Đọc AGENTS.md, git status -sb, git log -3 và cuối QA-REPORT. 437bd40 tích hợp các chế độ, 28f8072 sửa hủy tại api/main.py và xác nhận lại tools.live_cancel35. Lộ trình ở coach/labs37.tsv, sổ ở api/song38.py và frontend/src/FirstSong.tsx, bài kiểm ở tests/test_review39.py. Dùng `start-v2.cmd` rồi mở /learn/song. Phiên thử do đợt này mở đã đóng. Không đụng phiên có trước, không push.
+
+Bằng chứng .local-grading/road40/4.0/*/steps.jsonl, head.txt và results. Kiểm lại bằng `.venv/Scripts/python -m tools.road40 4.0 review web,edge,diff` và `.venv/Scripts/python -m tools.road40 4.0 suite catalog,python`. Lượt checkPC40 đỏ một ca recovery trong 141 ca. recoveryPair40 sau sửa qua 10/10. Hai kiểm toán lock40 và lockFL40 FAIL, MRR 0,8911 và 0,8811, FL trượt cả Hit@1. Không dò câu hay nhãn held. Không đổi mặc định. Cần thêm câu phát triển mở và bộ FL đã được người độc lập đối chiếu trước khi tối ưu tiếp.
+
+Chưa có người xác nhận nguồn và 35 bài, pilot 0/12, chưa xuất qua FL Studio thật. Gói và cách duyệt ở cuối TEACHER. D chưa có model thứ hai. WSL chỉ có docker-desktop và daemon không chạy, Linux NOT_RUN. Không có dữ liệu được phép train. Xem BUGS và EVALUATION trước khi gỡ trạng thái beta.
+
+## Nhật ký ở các mốc cũ
 
 ## Sau 3.9 · feature/daw-learning-4-coach-pc
 Tiếp tục 4.0 đo A/B/C, chỉ có Qwen và MiniLM. Xem tiêu chí đã chọn ở EVALUATION. Chưa có người duyệt hoặc bài thật đồng ý. Preview đã dừng. Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Log tại .local-grading/road40/3.9/ theo nhãn, xem steps.jsonl và head.txt. Dùng .venv/Scripts/python -m tools.road40 3.9 repeat web,edge,diff để kiểm PC. Chưa đẩy mã. Giữ nguyên cổng khóa và dữ liệu cá nhân.

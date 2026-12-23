@@ -242,3 +242,14 @@ recallPC23 có 95 ca qua, 26 ca lỗi ENOENT. Các bài ghép trực tiếp PC_S
 
 ## 3.6 · ed01cb3
 Trước sửa, hỏi dễ hơn hoặc đổi độ dài làm mất vòng, đổi xuất riêng sang một bản nghe vẫn dùng hướng dẫn tách kênh. Đã giới hạn dữ kiện phiên, ưu tiên yêu cầu mới, kiểm chương khi quay lại. Mẫu nghe giới hạn 16 ô và 32 giây. Chưa hỗ trợ mọi giọng và mọi cách diễn đạt. Độ chính xác nguồn chính giảm một câu mỗi cấu hình, xem EVALUATION.
+
+## 4.0 beta
+
+- MRR@5 và FL Hit@1 còn đỏ. Cần câu phát triển mở do người độc lập xác minh. Không dùng held để tìm lỗi theo câu.
+- meter40 có chênh lệch giữa FFmpeg 7.1 và nội suy 4× tại biên. Tín hiệu sin sai khác tối đa 0,0403 dB. Xung tại biên khối 88,2 kHz lệch 0,4673 dB. Đặt xung ở mẫu cuối cho chênh 84,9673–86,5673 dB, thêm 0,5 giây im lặng thì còn tối đa 0,0673 dB. Đối chiếu tệp có và không đệm bằng tools.peak_reference35. Chưa suy nguyên nhân từ một phép đo và không dùng kết quả này để chứng nhận true peak.
+- D không có model thứ hai. Linux, xuất bằng FL Studio thực và thẩm định giảng dạy chưa chạy. Mẫu nghe của lộ trình có tốc độ, giọng riêng. Sổ chỉ giữ số đo và ghi chú khi lưu, không lưu WAV, MIDI hoặc FLP. Ghi chú do người dùng nhập có thể chứa thông tin riêng. Sổ dự án chưa có giao diện xóa từng bản lưu.
+
+### Kiểm tra sau 437bd40
+
+- cancel40 thấy kết nối cục bộ quá 2 giây sau ngắt. Thử ASGI thật qua middleware làm lộ điểm chờ mà mock trả ngay đã bỏ qua. Đổi giám sát của yêu cầu Ollama sau khi đã đọc body sang nhận trực tiếp sự kiện http.disconnect. Không đổi truy xuất, prompt của người dùng hoặc chấm điểm. cancelRed40 thất bại đúng chỗ, cancelGreen40 qua. liveCancel40 đo 218 ms nhưng bước sau yêu cầu hai nguồn khi đề bài chỉ liệt kê tên. cancelDiag40 ghi 47 ms, Qwen thật với một nguồn. Dùng yêu cầu so sánh rõ ở lượt sau hủy, kiểm hai mã fl-delay3 và fl-verb2. cancelPair40 qua cả hai điều kiện, 47 ms.
+- pc40 một worker mất 26 s riêng bài recovery. checkPC40 hai worker chạm mức 30 s sau khi đã hiện Đạt mục tiêu, trong kịch bản mở 7 tiến trình Python lần lượt. Đặt riêng 60 s cho toàn kịch bản, giới hạn mỗi restart 10 s và giữ nguyên kiểm lại đúng một kết quả sau từng lần khởi động. Không đổi timeout của ứng dụng hoặc ca khác.

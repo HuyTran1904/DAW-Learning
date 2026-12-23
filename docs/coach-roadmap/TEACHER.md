@@ -352,3 +352,9 @@ Học tập → Làm bài nhạc đầu tiên. Nhập cùng hồ sơ và tên b�
 ## 4.0 beta · Thử trên máy
 
 Trong Studio, chọn FL Studio và nhập **em chưa biết gì**. Mở nút Làm bài nhạc đầu tiên trong câu trả lời. Dùng tên hồ sơ và tên bài riêng. Chọn Pop R&B rồi vào Groove. Nghe thử, thử đặt nốt, nộp MIDI ở đúng lane, ghi lần đo và lặp lại sau khi dịch nốt trên bản sao. Cùng vị trí và lưới mới so được. Giữ A hay B theo ý đồ, thêm ghi chú và bấm Lưu dở. Ngày sau mở lại đúng hai tên. Nghe lại bản gốc để kiểm xem sửa đã hữu ích chưa. Không cộng XP hay chứng nhận vì một lần nộp.
+
+### Gói đánh giá chưa điền cho 4.0
+
+Thư mục trên máy `.local-grading/road40/4.0/20261223-105721-a54226-finalTeacher40/review.html` chứa 50 hội thoại đã ẩn cấu hình. Mở cục bộ, để giáo viên và producer lưu mỗi người một phiếu riêng. Đối chiếu với `tools.review_dialogues35` dùng hai tệp khác nhau qua --sheet và --compare. Không tính mục chưa điền hoặc chưa chắc là đồng thuận.
+
+Bộ phiếu nghe và học nhiều buổi ở `.local-grading/road40/3.9/pilot/READ-ME.txt`. Chỉ sử dụng bài được cho phép, lưu cục bộ, không ghi danh tính hoặc đưa vào Git. Ghi rõ mục tiêu, phiên bản, quyền, ngày và mốc nghe. Lưu riêng phiếu producer, giáo viên và người học, không cho xem trước phiếu của người khác. Đọc kết quả tổng hợp bằng `.venv/Scripts/python -m tools.pilot39 .local-grading/road40/3.9/pilot`. Chỉ số eligible đếm hàng có khai báo và tệp, không chứng minh quyền hoặc chất lượng. Đối chiếu bản xuất MIDI, WAV thật từ FL Studio trước khi xác nhận bước vận dụng.

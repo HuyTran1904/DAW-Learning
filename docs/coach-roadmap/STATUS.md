@@ -8,7 +8,7 @@
 | 3.7 | PARTIAL | 35 bài, 10 cặp A/B và MIDI. Đã đi hết năm lộ trình. Chờ duyệt chuyên môn. |
 | 3.8 | PARTIAL | Hai hành trình mô phỏng 10 chặng. Chưa xuất bằng FL Studio thật. |
 | 3.9 | PARTIAL | 42 ca có công thức độc lập qua. Pilot 0/12 và phiếu thẩm định thật NOT_RUN. |
-| 4.0 | IN_PROGRESS | Xem NEXT.md. |
+| 4.0 | BETA · PARTIAL | 437bd40, sửa ngắt kết nối 28f8072. A/B/C chạy thật, giữ A. MRR@5 0,8911 chung và 0,8811 FL đều FAIL. D và thẩm định độc lập NOT_RUN. |
 
 **Chưa phát hành.** Xem bảng 3.3.1–3.5 và nhật ký cuối tệp. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
 
