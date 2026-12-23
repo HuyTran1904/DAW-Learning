@@ -6,6 +6,7 @@ import re
 import sqlite3
 from threading import BoundedSemaphore
 from coach.studio_task import studio_task
+from .turn36 import continue_turn, finish_turn
 from .studio_task import ask_task, present
 from .lesson_plan import LocalPlanner, build_lesson, can_plan, compare_tools, private_text, recall_tools
 from coach.inversion import recall_examples
@@ -106,12 +107,31 @@ def _blocked(question: str, genre: str = "") -> bool:
 
 
 def needs_audio(q: Question) -> bool:
+    if q.conversation and continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw).prompt != q.question:
+        return False
     return (q.context=="studio" and not studio_task(q.question,q.genre,q.daw) and resolve(q).intent().kind=="measure"
             and not _blocked(q.question, q.genre))
 
 
 def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: float|None=None,
           root: Path=kb.DEFAULT, *,client: LocalOllama|None=None) -> Advice:
+    if q.context=="ear" or _blocked(q.question,q.genre):
+        return _single(q,a,b,start,duration,root,client=client)
+    turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw)
+    active=q if turn.prompt==q.question else q.model_copy(update={"question":turn.prompt,"previous":"","marker":[],"symbol":""})
+    result=_single(active,a,b,start,duration,root,client=client)
+    finish_turn(turn,q.conversation,result)
+    if turn.plan and result.sources:
+        try:
+            if result.index_version!=kb.active(root) or any(s.id.split(":")[0] in kb.revoked(root) for s in result.sources):
+                return clarify("Nguồn đã thay đổi.","Hãy hỏi lại để kiểm tra bản mới.")
+        except (ValueError,OSError,sqlite3.Error):
+            return clarify("Không kiểm tra được nguồn.","Hãy mở lại thư viện.")
+    return result
+
+
+def _single(q: Question,a: bytes,b: bytes,start: float,duration: float|None,
+            root: Path,*,client: LocalOllama|None=None) -> Advice:
     resolved=resolve(q)
     if resolved is q and followup(q) and not _blocked(q.question, q.genre):
         return teach(clarify("Chưa xác định được đoạn hoặc bài trước.","Nêu lại tên thao tác hoặc chọn tệp và mốc."),q,q)

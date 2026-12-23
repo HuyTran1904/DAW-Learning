@@ -1,3 +1,4 @@
+import type { Composition } from "./models";
 import { useState } from "react";
 import { readEntries, type Entry } from "./submissionMetrics";
 import { examplePrompt } from "./reviewExample";
@@ -8,7 +9,18 @@ export type Attempt = {
   date: number;
   repeat: boolean;
 };
+function readLoop(raw: unknown): Composition | undefined {
+  if (!raw || typeof raw !== "object") return;
+  const {key,style,bars,easy,tempo} = raw as Composition;
+  if (typeof key !== "string" || !/^[A-G][#b]?$/.test(key) ||
+      !["", "Neo-Soul","R&B","Pop R&B"].includes(style) ||
+      !Number.isInteger(bars) || bars < 1 || bars > 128 || typeof easy !== "boolean" ||
+      typeof tempo !== "number" || !Number.isInteger(tempo) || tempo < 40 || tempo > 220) return;
+  return {key,style,bars,easy,tempo};
+}
+
 export type Prefs = {
+  loop?: Composition;
   attempts: Attempt[];
   submissions: Entry[];
   longTerm: string;
@@ -79,15 +91,18 @@ export function read(raw: string, key: string): Prefs {
     daw: item.daw,
     genre: item.genre,
     longTerm: item.longTerm,
+    loop: item.version===3 ? readLoop(item.loop) : undefined,
   };
 }
 export function CoachMemory({
   prefs,
+  resumeLoop,
   change,
   openHistory = false,
   forget,
 }: {
   prefs: Prefs;
+  resumeLoop?: (loop: Composition) => void;
   change: (p: Prefs) => void;
   openHistory?: boolean;
   forget: () => void;
@@ -124,7 +139,7 @@ export function CoachMemory({
             Đặt tên hồ sơ và dự án trước khi chọn mục tiêu. Dữ liệu trong trình
             duyệt này có thể được đọc bởi người dùng chung máy. Không lưu âm
             thanh, MIDI, tên tệp hay hội thoại. Bấm Lưu để giữ DAW chính, mục tiêu, lịch
-            ôn, tự đánh giá, ký hiệu nốt hoặc tần số của ví dụ vừa luyện và các lần đo đã chọn kèm ghi chú.
+            ôn, tự đánh giá, vòng hợp âm đã chọn, ký hiệu nốt hoặc tần số của ví dụ vừa luyện và các lần đo đã chọn kèm ghi chú.
           </p>
           <div className="tools">
             <label>
@@ -164,6 +179,13 @@ export function CoachMemory({
               Mở hồ sơ
             </button>
           </div>
+          {prefs.loop && (
+            <div className="tools">
+              <strong>{prefs.loop.style} · {prefs.loop.key}m · {prefs.loop.bars} ô · {prefs.loop.tempo} BPM</strong>
+              <button type="button" onClick={() => prefs.loop && resumeLoop?.(prefs.loop)}>Tập tiếp vòng hợp âm</button>
+              <button type="button" onClick={() => change({...prefs,loop:undefined})}>Gỡ vòng khỏi bản nháp</button>
+            </div>
+          )}
           <label>
             Mục tiêu dài hạn
             <input

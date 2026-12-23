@@ -136,7 +136,7 @@ export function MixCoach({
   const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<ReviewCard>();
-  const session = useRef<{ previous: string; marker: number[]; symbol?: string }>({
+  const session = useRef<{ previous: string; marker: number[]; symbol?: string; conversation?: CoachQuestion["conversation"] }>({
     previous: "",
     marker: [],
   });
@@ -355,6 +355,7 @@ export function MixCoach({
         session.current = {
           previous: result.topic ?? "",
           symbol: result.symbol || undefined,
+          conversation: result.conversation ?? undefined,
           marker: result.listen_window ?? [],
         };
         if (!ear)
@@ -574,6 +575,7 @@ export function MixCoach({
                 value={genre}
                 onChange={(e) => {
                   reset();
+                  session.current.conversation = undefined;
                   style(e.target.value);
                 }}
                 placeholder={prefs.genre || "Ví dụ · Trap"}
@@ -627,6 +629,11 @@ export function MixCoach({
             <CoachMemory
               prefs={prefs}
               openHistory={openHistory}
+              resumeLoop={(composition) => {
+                clearTurn();
+                session.current.conversation = {subject:"compose",composition};
+                void submit(undefined,"Quay lại hợp âm");
+              }}
               change={(p) => {
                 reset();
                 setPrefs(p);
@@ -806,6 +813,14 @@ export function MixCoach({
               {(answer.listen_window ?? []).map((n) => n.toFixed(3)).join("–")}{" "}
               s
             </b>
+          )}
+          {answer.conversation?.subject === "compose" && answer.conversation.composition && (
+            <div className="tools">
+              <button type="button" onClick={() => {
+                setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
+                say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
+              }}>Thêm vòng vào bản nháp</button>
+            </div>
           )}
           {answer.mix_prompt && !answer.demo_seconds && (
             <div className="tools">

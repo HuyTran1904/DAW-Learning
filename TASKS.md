@@ -1054,3 +1054,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] 3.6 dialogueRed ban đầu 30 lỗi và một kiểm phổ rỗng. Bổ sung điều kiện bắt buộc hai clip, kiểm gốc Dm và tám ô, kiểm xuất MIDI. Bản thử tách riêng experiment-e4d7faf đã qua 89 ca, đang tích hợp vào nhánh.
 
 - [x] edge351b 128/129. Bản 79a45a4 tại fix351 qua lint, typecheck, 53 unit, build, Analyzer và 8 ca Coach 3.5.1. Zoom 125% và 150% xác nhận trong lượt đầy đủ. Linux chưa xác minh.
+
+## 3.6 · Hỏi tiếp và nghe vòng hợp âm
+
+- [x] talk36 114/114, gồm 30 hội thoại mới, kiểm phổ và xuất SMF. Hội thoại cũ 50/50, ngoài phạm vi và hỏi lại 30/30 mỗi nhóm. web36 qua lint, typecheck, unit, build và 5 Edge có hủy và đổi tệp. Ảnh loop.png xác nhận vòng Dm B♭ F C lặp 8 ô. Hợp đồng api.contracts sinh hai lần khớp. live36 qua hành trình thử cổng riêng.
+- [ ] Xác nhận kiểm toán mặc định và FL Studio rồi kiểm hồi quy đủ. Không thay câu hoặc nguồn đích. Kho b6d03e050216.

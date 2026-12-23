@@ -13,9 +13,11 @@ from coach.studio_review import compatible
 from coach.audio import Report, analyze, inspect_audio
 from coach.mono_check import mono_measurement, weakest_mono
 from .classroom import Model
+from .turn36 import Conversation
 
 
 class CoachQuestion(Model):
+    conversation: Conversation | None = None
     question: str = Field(min_length=1, max_length=500)
     daw: Literal["", "FL Studio", "Ableton Live", "Audacity", "other"] = ""
     editor_choice: Literal["", "FL Studio", "Ableton Live", "Audacity"] = ""
@@ -112,6 +114,7 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    conversation: Conversation | None = None
     mode: str = "Tra cứu ngoại tuyến"
     choices: list[str] = Field(default_factory=list)
     topic: str = ""
