@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpenCheck, Headphones, X } from "lucide-react";
 import type { StudyCard } from "./models";
-import type { ReviewItem } from "./reviewSchedule";
+import { nextPractice, progressSummary, type ReviewItem } from "./reviewSchedule";
 import { loadStudyCards } from "./studyCards";
 
 export function RecallPanel({ item, close, choose }: {
@@ -55,7 +55,17 @@ export function RecallPanel({ item, close, choose }: {
             <>
               <small>{[result.daw || result.group, result.section].join(" · ")}</small>
               <h3>{result.prompt}</h3>
-              <p>{item.repeat > 0
+              {item.days.length > 1 && (
+                <ol className="reviewDays" aria-label="Hai ngày tự đánh giá gần nhất">
+                  {item.days.slice(0, 2).reverse().map(day => (
+                    <li key={day.date} className={day.repeat ? "retry" : "checked"}>
+                      <time dateTime={new Date(day.date).toISOString()}>{new Date(day.date).toLocaleDateString("vi-VN")}</time>
+                      {day.repeat ? "Cần tập lại" : "Đã tự kiểm tra"}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p>{item.days.length > 1 ? nextPractice(item) : item.latestRepeat
                 ? "Nhớ lại chỗ bạn từng vướng. Thử một thay đổi trên bản sao rồi nghe lại cùng đoạn."
                 : "Thử trả lời bằng lời của bạn rồi làm lại trên một đoạn nhạc khác."}</p>
               <div className="tools">
@@ -66,5 +76,18 @@ export function RecallPanel({ item, close, choose }: {
           )}
       </div>
     </section>
+  );
+}
+
+export function PracticeComparison({ item }: { item: ReviewItem }) {
+  const [open, toggle] = useState(false);
+  return (
+    <>
+      <button type="button" aria-label={"So sánh hai ngày · " + item.label}
+        aria-expanded={open} onClick={() => toggle(value => !value)}>
+        {open ? "Thu gọn" : "So sánh hai ngày"}
+      </button>
+      {open && <p role="status" className="selfComparison">{progressSummary(item)}</p>}
+    </>
   );
 }

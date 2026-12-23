@@ -99,3 +99,61 @@ test("PC review handles catalog loss, retry and a scope switch before loading",
     await open.click();
     await expect(panel.getByText("Đối chiếu hướng dẫn")).toBeVisible();
   });
+
+test("PC compares daily self-assessments without counting same-day retries or sending history @pc",
+  async ({ page, server }, info) => {
+    test.setTimeout(60000);
+    const errors: string[] = [];
+    let sent = 0;
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
+    page.on("request", req => {
+      if (req.url().startsWith("http") && new URL(req.url()).origin !== server.url) errors.push("external");
+      if (req.url().includes("/api/v1/mix-coach?")) sent++;
+    });
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.clock.setFixedTime(new Date("2026-11-15T08:00:00Z"));
+    await page.goto(server.url + "/studio/analyze");
+    const ui = page.locator(".mixCoach");
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    const article = ui.locator("article");
+    const compare = ui.getByRole("button", { name: /So sánh hai ngày ·/ });
+    const ask = async (q: string) => { await input.fill(q); await input.press("Enter"); };
+    const rate = async (name: string) => {
+      await ask("Pattern Seed trong FL Studio để làm gì?");
+      await expect(article).toContainText("Randomizer");
+      const summary = article.getByText("Tự đánh giá sau khi luyện", { exact: true });
+      const button = article.getByRole("button", { name, exact: true });
+      if (!(await button.isVisible())) await summary.click();
+      await button.click();
+      await expect(button).toBeDisabled();
+      await ui.getByRole("button", { name: "Cuộc trò chuyện mới" }).click();
+    };
+    await rate("Cần tập lại");
+    await page.clock.setFixedTime(new Date("2026-11-15T08:30:00Z"));
+    await rate("Cần tập lại");
+    await ui.getByText("Lịch ôn · 1 kỹ năng", { exact: true }).click();
+    await expect(compare).toHaveCount(0);
+    await page.clock.setFixedTime(new Date("2026-11-16T08:00:00Z"));
+    await rate("Cần tập lại");
+    await ask("Em thường mắc lỗi nào nhất?");
+    await expect(ui).toContainText("2/2 ngày");
+    await page.clock.setFixedTime(new Date("2026-11-16T08:30:00Z"));
+    await rate("Đã tự kiểm tra");
+    await ask("Em thường mắc lỗi nào nhất?");
+    await expect(ui).toContainText("Chưa đủ lần tự đánh giá");
+    await expect(compare).toBeVisible();
+    await compare.press("Enter");
+    await expect(ui.locator(".selfComparison")).toContainText("chưa xác nhận mức thành thạo");
+    await compare.click();
+    await ask("Lịch tự đánh giá thay đổi thế nào?");
+    const panel = ui.getByRole("region", { name: "Tự ôn trước khi xem lời giải" });
+    const days = panel.getByRole("list", { name: "Hai ngày tự đánh giá gần nhất" });
+    await expect(days.getByRole("listitem")).toHaveCount(2);
+    await expect(days.getByRole("listitem").first()).toContainText("Cần tập lại");
+    await expect(days.getByRole("listitem").last()).toContainText("Đã tự kiểm tra");
+    await expect(panel).toContainText("đoạn khác");
+    expect(sent).toBe(4);
+    expect(errors).toEqual([]);
+    await panel.screenshot({ path: info.outputPath("two-days.png") });
+  });

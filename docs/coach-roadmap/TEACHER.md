@@ -299,3 +299,6 @@ Chỉ lưu hồ sơ khi bấm lưu. Lịch không lưu WAV. Các phép đo cũ, 
 ## Đánh giá hội thoại trên PC · f21f53b
 Phiếu trống tại .local-grading/road35/midiReviewPC/index.html dành cho từng người đánh giá độc lập. Đọc hai lượt cùng nhau. Đối chiếu vị trí trích dẫn trước khi nhận xét tính chính xác. Ghi cụ thể bước không làm được hoặc khó hiểu. Nếu không đủ thông tin, chọn Chưa rõ. Lưu tệp riêng cho mỗi người, không chia sẻ nhận xét trước khi chấm xong. Chưa có điểm người thật.
 Dùng tools.review_dialogues35 với thư mục .local-grading/road35/midiFinalReview/review, đường dẫn kết quả mới và --sheet trỏ tới từng phiếu đã lưu. Công cụ kiểm tra phiếu cùng bộ và chỉ thống kê, không quyết định phát hành. Việc lưu, mở lại tệp trống được kiểm ở midiReviewPC. Không suy ra mức thành thạo của người học từ phiếu này.
+
+## Tự kiểm tra qua hai ngày
+Sau khi luyện, chọn Cần tập lại hoặc Đã tự kiểm tra. Lịch ôn giữ tối đa 32 lượt của hồ sơ. Lượt cuối trong từng ngày theo giờ máy được dùng để so sánh, còn số lần luyện vẫn đếm từng lượt. Khi có hai ngày, mở Lịch ôn rồi chọn So sánh hai ngày cho đúng kỹ năng. Cũng có thể hỏi “Lịch tự đánh giá thay đổi thế nào?” khi không đính kèm tệp để xem kỹ năng vừa luyện. Bài ôn hiển thị hai ngày mới nhất và gợi ý thử lại. Muốn dùng vào buổi sau, lưu hồ sơ trên máy. Tự đánh giá không phải phép đo và không xác nhận thành thạo.

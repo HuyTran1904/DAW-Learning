@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
-import { RecallPanel } from "./RecallPanel";
-import { reviewSchedule } from "./reviewSchedule";
+import { RecallPanel, PracticeComparison } from "./RecallPanel";
+import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
 import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
@@ -177,6 +177,17 @@ export function MixCoach({
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replaceAll("đ", "d");
+    if (!ear && !file && stats.length &&
+        /\b(?:tu danh gia|lich on|bai tu on)\b/.test(q) &&
+        /\b(?:tien bo|tien trien|thay doi|so sanh|so voi|ket qua|tinh hinh)\b/.test(q) &&
+        !/\d|\b(?:mono|lufs|tep|file|ban thu|midi|giay|bai nop|dap an|bo qua)\b/.test(q)) {
+      const recent = stats.reduce((a, b) => b.days[0].date > a.days[0].date ? b : a);
+      const summary = "Kỹ năng vừa luyện · " + progressSummary(recent);
+      say(summary);
+      if (recent.topic) review(recent.topic);
+      setTurns((t) => [...t.slice(-11), { question, summary }]);
+      return true;
+    }
     if (!ear && !file) {
       const summary = reviewRecall(q, prefs.submissions, lessons);
       if (summary) {
@@ -207,13 +218,13 @@ export function MixCoach({
     if (!repeated && !(next && stats.length)) return false;
     const frequent = stats
       .filter((s) => s.repeatDays >= 2)
-      .sort((a, b) => b.repeat - a.repeat);
+      .sort((a, b) => b.repeatDays - a.repeatDays);
     const summary = repeated
       ? frequent.length
-        ? "Bạn đã chọn cần tập lại nhiều nhất ở " +
+        ? "Bạn đã chọn cần tập lại vào nhiều ngày nhất ở " +
           frequent
-            .filter((s) => s.repeat === frequent[0].repeat)
-            .map((s) => s.label + " (" + s.repeat + "/" + s.count + " lần)")
+            .filter((s) => s.repeatDays === frequent[0].repeatDays)
+            .map((s) => s.label + " (" + s.repeatDays + "/" + s.days.length + " ngày)")
             .join(", ") +
           ". Đây là tự đánh giá. Hãy thử lại trên một đoạn khác."
         : "Chưa đủ lần tự đánh giá để nhận ra lỗi lặp lại. Hãy luyện cùng kỹ năng ở buổi khác rồi ghi lại kết quả."
@@ -673,13 +684,14 @@ export function MixCoach({
             <details>
               <summary>Lịch ôn · {stats.length} kỹ năng</summary>
               <p>
-                Tự đánh giá trong 32 lần gần đây. Hãy lưu hồ sơ nếu muốn xem lại
-                sau.
+                Tối đa 32 lượt gần nhất. Mỗi ngày lấy lần tự đánh giá cuối cùng
+                để so sánh. Lưu hồ sơ để xem lại sau.
               </p>
               {stats.map((s) => (
                 <div className="scheduledLesson" key={s.name}>
                   <p>{s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
                     {new Date(s.due).toLocaleDateString("vi-VN")}</p>
+                  {s.days.length > 1 && <PracticeComparison key={scope} item={s} />}
                   {s.topic && <button type="button" disabled={busy}
                     aria-label={"Ôn ngay · " + s.label}
                     onClick={() => { reset(); review(s.topic); }}>Ôn ngay</button>}

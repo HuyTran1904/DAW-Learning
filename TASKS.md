@@ -933,3 +933,5 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] b532c78 sửa trích đoạn nguyên văn. Thêm 50 câu mở FL Studio và nhạc lý cho cách diễn đạt mục tiêu. 25/50 lên 50/50 cả hai kiểu gõ. Hồi quy ban đầu có một lỗi ở test_natural_requests35. Sau sửa, studioVerify23 qua 50/50. Cần xác minh lại toàn bộ sau thay đổi cuối.
 - [ ] Bổ sung đối chiếu tự đánh giá nhiều ngày và làm rõ các yêu cầu nhạc lý trong hợp âm.
+
+- [x] 32c436b phân biệt mục tiêu. Lịch ôn hiển thị kết quả cuối của hai ngày thực hành, tách số lượt khỏi số ngày và cho so sánh ngay trong lịch. daysBuild23 qua lint, 39 unit và build. dayPC23 qua ba ca Edge dùng thời gian điều khiển, chưa có thẩm định người học nhiều ngày.

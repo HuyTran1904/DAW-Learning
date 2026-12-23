@@ -930,3 +930,34 @@ main .studioTitle + p {
   height: 68px;
   pointer-events: none;
 }
+
+.recallPanel .reviewDays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.reviewDays li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #111d30;
+  border-left: 3px solid currentColor;
+  font-size: 14px;
+}
+.reviewDays .retry { color: #ffce8b; }
+.reviewDays .checked { color: #99e6dc; }
+.reviewDays time { color: #c1cfe3; font-variant-numeric: tabular-nums; }
+
+.scheduledLesson .selfComparison {
+  order: 1;
+  flex: 1 0 100%;
+  padding: 8px 12px;
+  background: #142339;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
