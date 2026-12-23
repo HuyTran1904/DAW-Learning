@@ -1172,3 +1172,7 @@ IN_PROGRESS. 9b91423 đã sửa R01–R12. Bộ đầy đủ phát hiện lỗi 
 ## 5.7.1 · sửa R13 · từ 9b91423
 
 Đã giới hạn luồng sửa theo ngữ cảnh. Giữ hướng dẫn nhạc lý và thao tác FL riêng. Các ca trượt của full571 và pc571 đã kiểm lại. pc571 156/159 trong 12,1 phút. Trượt aural35, lesson-requests35 và recording35. Một lần WinError 10054 khi ngắt socket, ca today-pc vẫn qua. guard571 397/397 gồm cả 27 ca Python trượt. guardEdge571 15 passed (1.0m) gồm cả ba ca trình duyệt trượt. Không cộng lại như bộ độc lập.
+
+## 5.8 · từ f63b964
+
+R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 40 hội thoại, thêm 16 đối chứng. Xem BENCHMARK.md. Ngoại tuyến tiếp tục là mặc định, 24 câu trong panel58.tsv chưa có xác nhận độc lập. check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy cho AI. web58 unit 54/54, lint, typecheck, build và show58 PASS. flows58 16/16 bật cờ điều khiển, một worker. Bộ đầy đủ trước đó để cờ tắt. Đã dỡ model CPU thử trước khi mở Edge.

@@ -1,0 +1,41 @@
+# key bars tempo | compose | edit | expected | final | expected
+D 4 92|Viết cho mình vòng R&B bốn ô Rê thứ ở 92 bpm|Tăng thêm 3 BPM cho dễ nhún|D 4 95|Cho mình nghe thử|listen
+C 8 100|Tạo vòng hợp âm Pop 8 ô Đô thứ 100bpm|Giảm 7 BPM thôi|C 8 93|Tại sao chọn vòng này?|explain
+A 4 70|Làm R&B 4 ô giọng Am 70 BPM|Tăng tempo 6 BPM|A 4 76|Giờ tăng lên 80 BPM|A 4 80
+G 8 120|Gợi ý vòng hợp âm Trap Sol thứ tám ô 120 bpm|Đổi từ Sol thứ sang Si thứ|B 8 120|Tăng 140 bpm nữa|ask
+F# 4 84|Cho em vòng Pop R&B F♯m 4 ô 84bpm|Chuyển sang La thứ nhé|A 4 84|Giảm xuống 75 bpm|A 4 75
+Bb 4 76|Viết vòng hợp âm Neo Soul Si giáng thứ 4 ô 76 BPM|Từ 4 lên 12 ô|Bb 12 76|Đổi từ 12 ô sang 4 ô|Bb 4 76
+E 8 135|Trap 135 bpm gợi ý vòng hợp âm Mi thứ 8 ô|Giảm tempo 15 BPM|E 8 120|Đổi 120 BPM hoặc 130 BPM|ask
+G 4 88|Giúp em viết vòng hợp âm 4 ô Pop Ballad Gm 88 bpm|Chuyển sang nhịp 7/8 thử nha|ask|Cho em nghe vòng này|listen
+C# 4 89|Em muốn làm R&B Đô thăng thứ bốn ô 89bpm|Giảm tempo xuống 72 BPM|C# 4 72|Vì sao?|explain
+F 4 92|Em đang thử Pop, viết vòng hợp âm Fm 4 ô 92 BPM|Tăng thêm hai ô|F 6 92|Phát thử|listen
+D 4 101|viet vong hop am rnb 4 o re thu 101 bpm|tang 2 bpm|D 4 103|chuyen sang giong fa thu|F 4 103
+A 8 95|95bpm tạo vòng Pop 8 bars A minor|Từ 95 sang 100 bpm|A 8 100|Từ 100 xuống 82 BPM|A 8 82
+E 4 85|Cho em ví dụ vòng hợp âm R&B 4 ô giọng em 85 bpm|Giữ nguyên tempo, chuyển sang giọng Rê thứ|D 4 85|Nghe thử với|listen
+B 4 140|Giọng Bm, viết vòng hợp âm Trap 140bpm 4 bars|Từ 140 bpm xuống 125 bpm|B 4 125|Giảm thêm 5 BPM|B 4 120
+C 16 104|Viết vòng hợp âm Pop mười sáu ô Cm 104BPM|Giảm 8 ô|C 8 104|Tại sao?|explain
+F 8 96|Tạo vòng hợp âm Pop R&B 8 ô Fa thứ 96bpm|Đổi sang Đô thứ 12 ô 86bpm|C 12 86|Từ 8 ô lên 16 ô|ask
+A 4 86|Neo Soul vòng hợp âm 4 ô Am 86 BPM|Đổi sang 8 ô và tăng 4 BPM|A 8 90|Thử nghe|listen
+D 8 112|Làm vòng hợp âm 8 ô Trap Dm 112bpm|Đổi sang 3/4|ask|Đổi sang La thứ|A 8 112
+G 8 80|Em thích R&B nhẹ, viết vòng hợp âm Sol thứ tám ô tám mươi bpm|Đổi từ 80 BPM sang 88 BPM|G 8 88|Tăng thêm 8 ô|G 16 88
+F# 4 119|Vòng hợp âm F#m 4 ô Trap 119 BPM|Từ 4 ô lên 6 ô|F# 6 119|Đổi từ Fa thăng thứ sang Mi thứ|E 6 119
+B 8 107|Viết vòng hợp âm 8 ô Bm 107bpm Pop Ballad|Đổi từ 87 BPM lên 100 BPM|ask|Đổi từ 107 BPM lên 112 BPM|B 8 112
+A 6 75|Em muốn làm R&B 6 ô La thứ 75 bpm|Giữ 6 ô, đổi sang Si giáng thứ|Bb 6 75|Cho mình nghe thử hai cách|listen
+C 4 106|106bpm, vòng hợp âm Pop Cm 4 ô cho đoạn kết|Đổi tempo xuống 72 BPM|C 4 72|Từ 72 lên 95 BPM|C 4 95
+D 8 97|Gợi ý vòng hợp âm R&B Rê thứ 8 ô ở 97 BPM|Giảm 100 BPM|ask|Tăng 3 BPM|D 8 100
+G# 4 114|Viết vòng hợp âm Sol thăng thứ cho Trap 4 ô 114bpm|Đổi sang 6 ô Si thứ|B 6 114|Vì sao chọn hợp âm này?|explain
+F 8 82|Viết vòng hợp âm Neo-Soul 8 bars F minor 82 BPM|Tăng từ 82 lên 90 BPM|F 8 90|Chuyển sang nhịp 5/4|ask
+E 4 111|Cho em một vòng hợp âm Pop Mi thứ 4 ô 111 bpm|Từ bốn ô lên tám ô|E 8 111|Giảm 11 BPM nhé|E 8 100
+Bb 8 74|Viết vòng R&B 8 ô B♭m 74 BPM|Chuyển sang Sol thứ rồi tăng thêm 4 BPM|G 8 78|Đổi từ Sol thứ sang Fa thứ|F 8 78
+A 4 66|Gợi ý vòng hợp âm Pop Ballad 4 ô La thứ 66 BPM|Giảm tempo xuống 39 BPM|ask|Giảm 6 bpm|A 4 60
+D# 4 155|Viết vòng hợp âm Trap D#m 4 ô 155 bpm|Tăng tempo lên 160 BPM|D# 4 160|Giảm thêm 20 bpm|D# 4 140
+E 8 130|130 bpm Trap tám ô viết vòng Em|Từ 130 BPM sang 148 BPM|E 8 148|Từ 8 ô xuống 2 ô|E 2 148
+G 4 96|Gợi ý vòng hợp âm K-Pop Gm 4 bars 96 bpm|Đổi sang 0 ô|ask|Nghe thử A và B|listen
+C 8 105|Vòng hợp âm 8 ô Đô thứ Pop 105 BPM|Đổi sang nhịp 9/8|ask|Đổi tempo lên 115 BPM|C 8 115
+F 4 73|Em muốn viết vòng hợp âm Fa thứ 4 ô Neo Soul 73bpm|Đổi từ Fa thứ sang La thứ|A 4 73|Từ 73 lên 79 bpm|A 4 79
+D 4 118|Viết vòng hợp âm Modern Pop 4 ô D minor 118bpm|Đổi từ 4 ô lên 8 ô và từ 118 BPM sang 124 BPM|D 8 124|Giảm 2 ô thôi|D 6 124
+A 8 128|Làm vòng Trap Am 8 bars ở 128 BPM|Đổi sang 256 BPM|ask|Tăng lên 16 ô|A 16 128
+B 4 87|Cho em vòng hợp âm R&B Si thứ 4 ô 87 BPM|Giảm xuống 80bpm, chuyển sang Mi thứ|E 4 80|Vì sao chọn vòng hợp âm đó?|explain
+G 4 108|Viết vòng hợp âm 4 ô Sol thứ Pop R&B 108 BPM|Tăng lên 200 ô|ask|Cho em nghe thử đi|listen
+C 8 102|Em muốn làm Pop 8 ô Cm 102bpm|Giảm 2 ô và giảm 12 BPM|C 6 90|Đổi từ 6 ô sang 16 ô|C 16 90
+E 4 94|Tạo vòng hợp âm Mi thứ ở 94 BPM R&B 4 ô|Đổi sang Sol thứ hoặc Rê thứ|ask|Đổi sang Sol thứ 4 ô|G 4 94

@@ -11,3 +11,7 @@ IN_PROGRESS. 9b91423 đã sửa R01–R12. Bộ đầy đủ phát hiện lỗi 
 ## 5.7.1 · sửa R13 · từ 9b91423
 
 Đã giới hạn luồng sửa theo ngữ cảnh. Giữ hướng dẫn nhạc lý và thao tác FL riêng. Các ca trượt của full571 và pc571 đã kiểm lại.
+
+## 5.8 · từ f63b964
+
+R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 40 hội thoại, thêm 16 đối chứng. Xem BENCHMARK.md. Ngoại tuyến tiếp tục là mặc định, 24 câu trong panel58.tsv chưa có xác nhận độc lập.

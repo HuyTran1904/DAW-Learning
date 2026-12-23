@@ -159,7 +159,13 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
                  and not re.search(r"\b(?:dau|the nao|lam sao|trong|du an|ly do|doi phim|hop am dao|midi|thu am|giong hat|file|tep|giay|voicing|mixer|eq|fpc|thanh am)\b",text))
     if not old and not creating and not editing:
         missing.clear()
-    if not LESSON_ONLY.search(edit) and not re.search(r"\b(?:su khac nhau|khac gi|y nghia|nghia la|tai sao phai)\b",text):
+    named_loop=old and re.search(r"\b(vong|loop|chord)\b",text) and not re.search(
+        r"\b(khong|dung|file|tep|wav|midi|du an|giay|bai|may|loa|mic|tai nghe|loi|xuat|luu|plugin|bo qua|cach|huong dan)\b",text)
+    if named_loop and re.search(r"\b(?:vi sao|tai sao|ly do|giai thich)\b",text):
+        action="explain"
+    elif named_loop and re.search(r"\b(?:phat|bat lai|play)\b",text) and not re.search(r"\b(?:phat trien|phat hien|phat am)\b",text):
+        action="listen"
+    elif not LESSON_ONLY.search(edit) and not re.search(r"\b(?:su khac nhau|khac gi|y nghia|nghia la|tai sao phai)\b",text):
         if re.search("tu dau (?:den|toi) cuoi|tu du an trong",text):
             action="project"
         elif old and re.search(r"\b(vi sao|tai sao|ly do|giai thich)\b",text) and (re.search("hop am|vong|chord",text) or text.strip(" ?.!" ) in ("tai sao","vi sao")):

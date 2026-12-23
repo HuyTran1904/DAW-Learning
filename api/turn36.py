@@ -72,7 +72,9 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
                 proposed=Composition.model_validate({**old.model_dump(),**{
                     k:getattr(req,k) for k in req.explicit if k in {"key","mode","bars","tempo","style"}}})
             listen=req.action=="listen"
-        elif proposal=="listen" and re.search(r"\b(phat|nghe|play)\b",plain) and not re.search("khong|dung|file|tep|giay|bai|wav|mono",plain):
+        elif proposal=="explain":
+            pass
+        elif proposal=="listen" and re.search(r"\b(phat|nghe|play|bat lai)\b",plain) and not re.search("khong|dung|file|tep|giay|bai|wav|mono",plain):
             listen=True
         elif plain in ("cho de danh hon","don gian hon","giai thich don gian hon","danh bang mot tay",
                        "cho em ban de hon","de choi hon","cho de hon"):

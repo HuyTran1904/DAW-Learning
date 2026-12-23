@@ -11,3 +11,7 @@ P1 R13. Hỏi cách đổi số chỉ nhịp dự án, độ dốc EQ 2, chuyể
 ## 5.7.1 · sửa R13 · từ 9b91423
 
 P1 R13 đã sửa sau 9b91423. Mẫu câu lý thuyết có hai hợp âm không còn bị hỏi đích đổi giọng. Tên công cụ có số theo sau là từ ở không phải độ dài vòng. Phân biệt Âm thanh với Am.
+
+## 5.8 · từ f63b964
+
+R14 P1. Phân loại cũ thiếu bằng chứng và số liệu sử dụng. red58 1 trượt, 8 qua. first58 120/120. R15 P1. comparison58 còn 4 yêu cầu phát lại và hỏi lý do. Đã sửa dựa vào động từ và ngữ cảnh. Giữ nguyên bộ câu và điểm chấm.

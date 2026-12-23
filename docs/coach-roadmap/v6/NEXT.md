@@ -11,3 +11,7 @@ Hoàn tất pc571, sửa R13, chạy lại nhóm lỗi và dựng lại lô gố
 ## 5.7.1 · sửa R13 · từ 9b91423
 
 Tiếp tục 5.8 với bộ phát triển mới. Giữ model tắt khi đang chạy Edge.
+
+## 5.8 · từ f63b964
+
+Dựng lại lô gốc bằng tools.road40 5.3 legacy59 probe tools.editor57. Kiểm kê bằng tools.train5 audit. Không đưa các hội thoại phát triển vào huấn luyện.

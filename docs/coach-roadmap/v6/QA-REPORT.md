@@ -11,3 +11,7 @@ full571 2791 qua, 27 trượt sau 456,01 giây. Giữ log. Không có bằng ch�
 ## 5.7.1 · sửa R13 · từ 9b91423
 
 pc571 156/159 trong 12,1 phút. Trượt aural35, lesson-requests35 và recording35. Một lần WinError 10054 khi ngắt socket, ca today-pc vẫn qua. guard571 397/397 gồm cả 27 ca Python trượt. guardEdge571 15 passed (1.0m) gồm cả ba ca trình duyệt trượt. Không cộng lại như bộ độc lập.
+
+## 5.8 · từ f63b964
+
+check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy cho AI. web58 unit 54/54, lint, typecheck, build và show58 PASS. flows58 16/16 bật cờ điều khiển, một worker. Bộ đầy đủ trước đó để cờ tắt. Đã dỡ model CPU thử trước khi mở Edge.

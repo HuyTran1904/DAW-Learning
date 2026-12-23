@@ -119,6 +119,7 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    routing: str = "offline"
     retrieval: str = ""
     fallback: str = ""
     engine: str = "coach-4.0"

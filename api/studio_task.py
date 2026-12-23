@@ -30,11 +30,11 @@ def progression(task: Task) -> tuple[str,str,str,str]:
     chords=[_spell(root,d,s)+suffix for d,s,suffix in harmony(task.mode=="major")]
     title=f"Vòng {task.style or 'hợp âm'} · {bars} ô nhịp ở giọng {name}"
     example=" → ".join(chords[:bars])
-    action=f"Thử {example}. Mỗi ô một hợp âm."
+    action=f"Trong Piano roll, thử {example}. Mỗi ô một hợp âm."
     if bars>4:
         action+=f" Lặp vòng đến hết ô {bars}, đổi tiết tấu ở lượt sau."
     explanation="Ví dụ tự soạn. " + ("Tạm chọn La thứ vì dễ thử trên phím trắng. " if not task.key else "")
-    explanation+=f"{chords[0]} là điểm tựa. Các hợp âm đều trong giọng {'trưởng' if task.mode=='major' else 'thứ tự nhiên'}. Nghe cảm giác trở về {chords[0]} khi lặp."
+    explanation+=f"Hợp âm {chords[0]} là điểm tựa. Các hợp âm đều trong giọng {'trưởng' if task.mode=='major' else 'thứ tự nhiên'}. Nghe cảm giác trở về {chords[0]} khi lặp."
     return title, action, explanation, "Hát một nốt kết trên hợp âm đầu. Đổi cách nhấn, giữ nguyên nốt rồi nghe xem câu có dễ hát hơn không."
 
 

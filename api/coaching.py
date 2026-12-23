@@ -31,7 +31,7 @@ from coach import knowledge as kb
 from coach.review import teaching_fields_present
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
-from coach.music_request import classify, needs_classifier
+from coach.decisions58 import interpret, suggest as classify, verify
 from .mix_coach import Advice, Claim, Question, Source, clarify, measure
 from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_check
 
@@ -181,23 +181,42 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
            root: Path, *, client: LocalOllama|None) -> Advice:
     if q.context=="ear" or _blocked(q.question,q.genre):
         return _single(q,a,b,start,duration,root,client=client)
-    proposal="other"
+    state=q.conversation
+    old=state.composition if state and state.subject=="compose" else None
+    prior=old.model_dump() if old else {}
+    raw=q.question
+    rules=interpret(raw,prior)
+    turn=continue_turn(raw,q.previous,state,q.genre,q.daw)
     used=False
-    if (q.local and client and not a and not b and not private_text(q) and not BLOCK.search(fold(q.goal))
-            and needs_classifier(q.question)):
+    route="offline"
+    # Reserve the normal lesson-planner call for conceptual questions.
+    # Only an unresolved reference to an existing loop can benefit from routing.
+    unresolved=(old and rules.action=="other" and not turn.plan and not turn.clarify and turn.prompt==raw
+                and re.search(r"\b(vong|loop|chord)\b",fold(raw))
+                and re.search(r"\b(phat|nghe|play|bat lai|vi sao|ly do|tai sao|giai thich)\b",fold(raw))
+                and not re.search(r"\b(la gi|cach dung|khong|dung|bo qua|wav|file|tep|midi|giay|audio|mono|luot thu)\b",fold(raw)))
+    if (q.local and client and unresolved and not a and not b and not private_text(q) and not BLOCK.search(fold(q.goal))):
+        route="invalid"
         try:
             if not SLOT.acquire(blocking=False):
                 raise ValueError("busy")
             try:
-                proposal=classify(client,q.model,q.question,bool(q.conversation and q.conversation.composition))
-                used=True
+                proposal=classify(client,q.model,raw,prior)
+                route="rejected"
+                chosen=verify(raw,prior,proposal,rules)
+                route="agreed"
+                if chosen!=rules.action:
+                    candidate=continue_turn(raw,q.previous,state,q.genre,q.daw,chosen)
+                    if candidate.plan==old and (candidate.listen or chosen=="explain"):
+                        turn=candidate
+                        used=True
+                        route="applied"
             finally:
                 SLOT.release()
         except (OSError,HTTPException,ValueError,KeyError,TypeError,MemoryError,RuntimeError):
             if trace:=runtime40.current.get():
                 trace.reason="Không xác minh được ý định từ Ollama. Dùng bộ đọc nhạc ngoại tuyến."
         q=q.model_copy(update={"local":False})
-    turn=continue_turn(q.question,q.previous,q.conversation,q.genre,q.daw,proposal)
     if turn.clarify:
         message={"base":"Bạn muốn sửa vòng nào? Hãy cho biết giọng, số ô và BPM hiện tại.",
                  "key":"Bạn muốn chuyển sang giọng nào?",
@@ -211,7 +230,8 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
     active=q if turn.prompt==q.question else q.model_copy(update={"question":turn.prompt,"previous":"","marker":[],"symbol":""})
     result=_single(active,a,b,start,duration,root,client=client)
     finish_turn(turn,q.conversation,result)
-    if used:
+    result.routing=route
+    if used and result.sources and result.conversation and result.conversation.composition==old:
         result.model_id=q.model
         result.mode+=" · AI đọc yêu cầu"
     if turn.plan and result.sources:
