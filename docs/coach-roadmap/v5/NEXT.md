@@ -1,5 +1,7 @@
 # NEXT · PC 5.x
 
+Xem [trạng thái hiện tại](STATUS.md) và mục cuối trang trước. Các mục cũ ghi lại công việc theo thời gian.
+
 ## 5.0 · từ 4d92e2a
 
 Đo thiết bị bằng CLI trên bộ mở. Kiểm tra lại suite50, pc50 và preview50.
@@ -75,3 +77,7 @@ Không xem bản xuất của hãng là minh chứng 12 bài pilot. Tiếp tục
 ## 5.3 · biên soạn bổ sung và đối chiếu nguồn · từ cbe4632
 
 Giữ beta. Nguồn đã tìm thấy chưa xác nhận toàn bộ phát biểu. Giữ tách biệt dữ liệu đánh giá và huấn luyện.
+
+## 5.7 · Giảng thao tác FL Studio và kiểm phiếu độc lập · từ 249522a
+
+Mở [RETRIEVAL](RETRIEVAL.md) để kiểm lại phiên bản phiếu trước khi nhận duyệt. Bộ 24 câu từng dùng để sửa lỗi, cần kiểm riêng bằng câu chưa dùng để phát triển. Không dùng lại hai tập khóa để tối ưu. Chờ người thẩm định và bằng chứng quyền theo [DATA](DATA.md), cùng 12 bài tự nguyện theo [PILOT](PILOT.md). Không gửi bài ra ngoài, không xuất train, không thuê GPU.

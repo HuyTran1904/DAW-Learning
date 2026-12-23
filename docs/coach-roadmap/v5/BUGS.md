@@ -75,3 +75,7 @@ renderRed FAIL vì gợi ý hạ gain ngay cả khi đỉnh thấp. Đã điều
 ## 5.3 · biên soạn bổ sung và đối chiếu nguồn · từ cbe4632
 
 sourceGreen lỗi biểu thức chuẩn hóa. publicSources57 thiếu checksum ở 2 mục cũ, đã bổ sung nhận diện phiên bản từ bản ghi. editorGreen57 bị lọc nhầm độ trễ thập phân dài, giữ bộ lọc riêng tư và chuẩn hóa độ chính xác đo.
+
+## 5.7 · Giảng thao tác FL Studio và kiểm phiếu độc lập · từ 249522a
+
+controlsRed 8/17 trượt. controlsGreen 16 lỗi vì gọi hàm ngoài phạm vi. controlsFix còn xung đột giữa dời nốt và chỉnh độ dài. controlsPass57 17/17. Ảnh controlsEdge57 cho thấy tìm đúng bài vẫn có thể dẫn sang bài bass. coachStepsRed 8 trượt, coachStepsGreen còn 8 do gắn bằng chứng trùng hoặc sai trường, coachStepsFix đạt 17/17. Kiểm tra cả hướng dẫn, cách tự đối chiếu và từng trích dẫn. panelRed57 thiếu module, panelFix57 qua. bookRed57 1 lỗi do thiếu kiểm HTML. Đã so lại toàn trang cùng phiên bản từng hàng. oldSheet57 từ chối phiếu cũ đúng dự kiến, mã 1.

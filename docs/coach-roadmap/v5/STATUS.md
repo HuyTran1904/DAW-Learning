@@ -9,7 +9,7 @@ Mốc | Bằng chứng hiện có | Còn thiếu
 5.0 | Bảo vệ ghi chú, lựa chọn CPU, rà đủ 35 bài. 14 bài dùng 13 cặp, 21 bài tự làm. | 0/35 được người thật duyệt. Xem [LABS](LABS.md).
 5.1 | Đo ngoại tuyến, 0.5B, 4B và 8B. 4B có giám sát đạt 82/82 trạng thái hoặc nguồn, 9/17 phân loại riêng. | Chưa xác nhận chất lượng giảng, chưa chọn model mới. Xem [MODELS](MODELS.md).
 5.2 | Lập vòng, đổi tham số và nghe lại. Hai mức giải thích đúng đường giáo án. | Cần chuyên gia đánh giá diễn giải tiếng Việt.
-5.3 | 510 chương, 398 URL, 508 bài tập. 454 chờ quyền gồm 80 bản mới, 136 loại hoặc cách ly. 501/510 khớp vị trí tự động. Đã xem riêng 9 trường hợp ngoại lệ, xem RETRIEVAL.md. | [Hai lượt khóa đều FAIL](RETRIEVAL.md). Chưa chấm độc lập 24 câu FL mở.
+5.3 | 510 chương, 398 URL, 508 bài tập. 454 chờ quyền gồm 80 bản mới, 136 loại hoặc cách ly. 501/510 khớp vị trí tự động. Đã xem riêng 9 trường hợp ngoại lệ, xem RETRIEVAL.md. | [Hai lượt khóa đều FAIL](RETRIEVAL.md). Bản thử nghiệm chọn đúng nguồn 24/24 câu FL mở. Chưa chấm độc lập.
 5.4 | CLI, schema, kiểm quyền, chia nhóm, tokenizer và baseline. | 0 đủ quyền. Train/dev/test sản phẩm 0/0/0. Chưa chạy fit sản phẩm.
 5.5 | LoRA CPU và QLoRA NF4 RTX 5060, mỗi đường 12 bước trên mô hình thử cực nhỏ. Kiểm resume, reload và rollback. | Linux NOT_RUN. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. [Chi phí ngoài máy 0 đồng](GPU-READINESS.md).
 5.6 | Đo và nghe lại, phân biệt bằng chứng với lựa chọn âm nhạc, công cụ nghe giấu nhãn. | [Pilot thật 0/12](PILOT.md), chưa kiểm thiết bị phát qua winsound.
@@ -92,3 +92,7 @@ Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. 
 ## 5.3 · biên soạn bổ sung và đối chiếu nguồn · từ cbe4632
 
 454 bản thảo gồm 40 ca sửa MIDI và 40 hội thoại mới, không dùng nội dung riêng. 0 lượt duyệt, 0 train. Kiểm vị trí của 510 mục.
+
+## 5.7 · Giảng thao tác FL Studio và kiểm phiếu độc lập · từ 249522a
+
+Đã sửa ba nhóm thao tác trên bản thử nghiệm riêng. Bản mặc định tiếp tục dùng FTS5. Đã tạo phiếu cho 35 bài và 24 câu FL mở, chưa nhận phiếu. Giữ beta.

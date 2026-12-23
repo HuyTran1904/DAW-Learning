@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from .intent import fold
+from .intent import fold,preview_control
 from .music_request import Mode,signature
 
 
@@ -47,6 +47,8 @@ def studio_task(raw: str, genre: str = "", daw: str = "") -> Task | None:
         if roll and has("to den|chon vung|chon khoang") and not has("bo chon|huy chon"):
             return Task("select","Deselect")
         if roll and has("doi do dai|tang do dai|giam do dai"):
+            if has("co (?:lam )?doi do dai|giu nguyen do dai|khong doi do dai") and preview_control(text)==("snap","fl-piano"):
+                return None
             return Task("resize-note","Deselect")
         if has("cat|rut ngan|xen") and has("dai|thua|du|rut ngan") and has("thu|ghi|midi|playlist|audio|clip|am thanh"):
             if roll or has("midi"):

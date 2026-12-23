@@ -2,6 +2,7 @@
 from dataclasses import dataclass, replace
 from math import isfinite
 from functools import lru_cache
+import os
 import re
 import unicodedata
 
@@ -135,6 +136,25 @@ def _review_skill(text: str, q: str) -> str:
     return checks[0] if checks else ""
 
 
+def preview_control(q: str) -> tuple[str,str] | None:
+    """Explicit editor controls only. Avoid overriding requests to measure real audio."""
+    def has(expr: str) -> bool:
+        return whole_pattern(expr).search(q) is not None
+    if (os.getenv("DAW_FL_CONTROLS_PREVIEW")=="1" and not has("giay|file nay|tep nay|do giup|do lai|kiem tra giup")
+            and not has("ableton|live [0-9]+|audacity|new ?time|edison|groove pool|cue point|export|xuat|render")):
+        if (has("playlist") and has("time markers?|markers?|danh dau|them moc|dat moc|gan moc")
+                and not has("loop recording|tempo|time signature|nhip le|ghi am|thu am")):
+            return ("marker","fl-playlist")
+        if (has("piano ?roll") and has("not|notes?") and has("keo|doi|dich|di chuyen|move")
+                and has("sang phai|sang trai|som hon|tre hon|muon hon|earlier|later")
+                and not has("mep|canh phai|canh trai|duoi not|keo dai|bo chon|quantize|quantizer|velocity|strum")):
+            return ("snap","fl-piano")
+        if (has("quantize|quantise|quantizer") and has("start time")
+                and not has("end time|sensitivity|do nhay|leave duration|swing|groove|duoi not")):
+            return ("quantize","fl-quant")
+    return None
+
+
 def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
           beat_unit: int|None=None, first_beat: float|None=None) -> Intent:
     q=action_words(text.replace("−","-").replace("–","-").replace("—","-")).replace("patern","pattern").replace("automtion","automation")
@@ -163,6 +183,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         from .knowledge import catalog
         if chapter := quoted_explanation(text, catalog()):
             return Intent(text, "", "knowledge", quoted=chapter)
+    if control:=preview_control(q):
+        return lesson(*control)
     quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|end time")
     if has("quantize|quantise|quantizer") and not (quant_detail or has("ableton|live 12|swing|groove|newtime|new time")):
         return lesson("quantize","fl-quant")

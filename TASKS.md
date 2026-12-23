@@ -1154,3 +1154,9 @@ Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. 
 ## 5.3 · biên soạn bổ sung và đối chiếu nguồn · PC (từ cbe4632)
 
 454 bản thảo gồm 40 ca sửa MIDI và 40 hội thoại mới, không dùng nội dung riêng. 0 lượt duyệt, 0 train. Kiểm vị trí của 510 mục. sourceFix 2/2, checkedSources57 501 vị trí khớp, 9 đối chiếu riêng. editorFix57 10/10. original57 tạo 80 bản nháp, ba lệnh prepare, audit, export chặn đúng như DATA.md.
+
+## 5.7 · Giảng thao tác FL Studio và kiểm phiếu độc lập · PC (từ 249522a)
+
+Đã sửa ba nhóm thao tác trên bản thử nghiệm riêng. Bản mặc định tiếp tục dùng FTS5. Đã tạo phiếu cho 35 bài và 24 câu FL mở, chưa nhận phiếu. Giữ beta. trialFL57 309/309. Sau khi sửa nội dung, controlRegression57 322/322, teacherEdge57 8/8 với một worker Edge headless. Xem ảnh của bốn câu hỏi. finalOpen57 đúng đầu 150/150 chung, 149/150 FL và 24/24 câu FL bổ sung, không phát sinh nhận xét đo âm thanh ngoài dự kiến. Không chạy lại hai phép đo khóa. currentPanel57, panelCheck57 và bookCheck57 cho kết quả NOT_RUN, 0/35 và 0/24. bookGreen57 đạt 68/68 gồm kiểm sửa HTML, phiếu mâu thuẫn và cấm tự cấp quyền. Đã xem SHEET.png và ORIGINAL.png trong bookCheck57. Hai trang có 59 và 80 mục, không tràn ngang ở 1280, 1536, 1920 px, không phát sinh yêu cầu ra ngoài. checkWeb57 lint, typecheck, unit 54/54 và build qua. builtPreview57 Edge 159 qua Hôm nay, Luyện tập và Phân tích trên thư viện tạm.
+
+end570, end571, end572 chạy trên CPU với cờ thử nghiệm tắt. Đã so danh sách tệp trong steps.jsonl với git ls-files, đủ 195 tệp, không trùng. 1.058 + 886 + 845 = 2.789 ca qua, 0 trượt. Cảnh báo từ Altair và Starlette. Hai ca kiểm phiếu thêm sau lúc thu thập đã chạy trong bookGreen57, không cộng dồn số ca chạy lại.

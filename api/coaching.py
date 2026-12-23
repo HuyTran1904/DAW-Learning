@@ -7,6 +7,7 @@ import re
 import sqlite3
 from threading import BoundedSemaphore
 from coach.studio_task import studio_task
+from coach.intent import action_words, preview_control
 from coach import runtime40
 from .turn36 import continue_turn, finish_turn
 from .studio_task import ask_task, present
@@ -42,6 +43,39 @@ LINKS={"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",)
 LESSONS={"fl-midi":"midi_edit","fl-fold":"stereo_width","fl-shaper":"stereo_width",
          "trap-potila":"spectrum","fl-mixer":"routing","itu-1770":"mastering","fl-piano":"midi_edit",
          "fl-audio":"signal_flow","rb-pino":"groove","fl-peq2":"spectrum","rb-toledo":"groove"}
+
+
+def explain_control(question: str,result: Advice) -> None:
+    """Only use reviewed control labels from the same, live Image-Line section."""
+    if result.scope!="knowledge" or len(result.sources)!=1 or result.missing_inputs or result.demo_seconds:
+        return
+    control=preview_control(action_words(question))
+    if not control:
+        return
+    cited=result.sources[0].id
+    if control[1]!=cited.partition(":")[0]:
+        return
+    if cited=="fl-piano:Piano roll Controls":
+        result.summary="Dời cả nốt sang phải thì nốt phát muộn hơn. Sang trái thì phát sớm hơn."
+        result.next_action=("Trong Piano roll, kéo ngang ở thân nốt để giữ độ dài và giữ cùng hàng để không đổi cao độ. "
+                            "Kéo mép phải nếu muốn đổi thời điểm kết thúc.")
+        result.verify="Đếm số ô lưới nốt chiếm trước và sau. Nghe cùng click để so thời điểm nốt bắt đầu."
+    elif cited=="fl-playlist:Time markers":
+        result.summary="Đặt mốc thời gian ở đầu đoạn để quay lại đúng chỗ."
+        result.next_action=("Trong Playlist, đặt vị trí phát ở đầu đoạn, nhấn Alt+T trên Windows rồi đặt tên mốc. "
+                            "Cũng có thể chọn Time markers → Add time marker trong menu Playlist.")
+        result.verify="Di chuyển sang đoạn khác rồi trở lại mốc vừa đặt. Phát từ đó và kiểm tra tiếng đầu câu."
+        result.practice="Đặt hai mốc Verse và Hook. Tìm lại từng đoạn mà không cần đếm ô từ đầu."
+    elif cited=="fl-quant:Start time":
+        result.summary="Start time chỉnh mức kéo đầu nốt về vị trí đích."
+        result.next_action=("Trong Quantizer, giữ nguyên mẫu lưới và Sensitivity. Tăng dần Start time sang phải để kéo "
+                            "đầu nốt gần đích hơn. Vặn về trái để giữ nhiều hơn cách chơi ban đầu.")
+        result.verify=("Nghe lại một ô cùng click. Nếu nốt không dịch, kiểm tra Sensitivity, "
+                       "vì thông số này quyết định nốt nào đủ gần để được căn.")
+    else:
+        return
+    # teaching.teach attributes the summary and action after this step.
+    result.claims.append(Claim(kind="verification",text=result.verify,scope="knowledge",evidence=[cited]))
 
 
 def link_exercise_claims(result: Advice, row: dict) -> None:
@@ -486,6 +520,8 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
                 and teaching_fields_present(primary)
                 and result.sources[0].id == primary["id"] + ":" + primary["section"]):
             result.review_topic = kb.reference(primary["id"], primary["section"])
+        if os.getenv("DAW_FL_CONTROLS_PREVIEW")=="1" and not turn and not task:
+            explain_control(q.question,result)
         link_exercise_claims(result, primary)
         return result
     except (OSError,ValueError,sqlite3.Error,KeyError):

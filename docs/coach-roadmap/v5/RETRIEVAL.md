@@ -36,3 +36,33 @@ Lượt checkedSources57 trên 510 mục, 398 URL, 23 tên miền. Công cụ to
 - Tài liệu SciPy về [ước lượng Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html), [đổi tốc độ lấy mẫu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html) và [độ nổi của đỉnh](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html) hỗ trợ các nguyên tắc kỹ thuật. Chưa khẳng định phát hiện đúng nhịp bằng một đỉnh.
 - [Phỏng vấn Palladino](https://www.allaboutjazz.com/pino-palladino-the-craftsman-from-wales) và [đoạn trang 64 của Toledo](https://roam.macewan.ca/server/api/core/bitstreams/ecd50794-32b7-484a-b542-cb9bed405b6c/content#page=64) bàn về vị trí tương đối của nhạc cụ so với phách. Chỉ đọc được đoạn đã lập chỉ mục của Toledo, không kiểm toàn văn PDF. Đây là ví dụ thẩm mỹ, không đặt ra mức trễ bắt buộc.
 - Tính cả 3 mục đã đối chiếu trước, có 11 đối chiếu nội dung trực tiếp, 1 đối chiếu qua trích đoạn, 498 mục mới kiểm vị trí. Đánh giá độc lập và đối chiếu đầy đủ từng phát biểu chưa thực hiện.
+
+## Thử nghiệm điều khiển FL Studio sau khi chốt · chỉ tập mở
+
+Cờ DAW_FL_CONTROLS_PREVIEW=1 theo từng tiến trình, mặc định tắt. Không đổi scorer, nhãn hay cấu hình đã công bố. Tách mốc bài trên Playlist khỏi yêu cầu nghe một vùng không xác định. Phân biệt dời cả nốt với kéo một mép. Khi nêu rõ Start time, ưu tiên mức tác động của Quantizer thay vì độ nhạy chọn nốt. Khi câu có chỉ dẫn về thao tác khác, phần mềm khác hoặc số đo, ưu tiên luồng tương ứng. Không dùng điểm khóa để thiết kế hoặc điều chỉnh các thay đổi này.
+
+Đã đối chiếu thao tác với [Playlist](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/playlist.htm), [Piano roll](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/pianoroll.htm) và [Quantizer](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/pianoroll_qnt.htm) của Image-Line. Chỉ dùng lời giải cụ thể khi phản hồi có đúng một nguồn đang hoạt động, đúng mục và câu hỏi phù hợp. Chưa xác minh trực tiếp thao tác chuột và bàn phím trong mọi phiên bản FL Studio. Thử trên bản sao, so vị trí đầu nốt, độ dài hoặc vị trí phát trước và sau.
+
+Lượt openPreview và finalOpen57, cấu hình FTS5, cùng chỉ mục b6d03e05. Dữ liệu sau khi sửa lời giải ở .local-grading/road40/5.7/20261223-160135-1e36d1-finalOpen57/summary.json.
+
+Tập mở | Nguồn đúng ở đầu | MRR@5 | Nguồn chính trong phản hồi | Không có nguồn
+---|---|---|---|---
+dev | 150/150 | 1,0000 | 150/150 | 0
+devFL | 149/150 | 0,9933 | 149/150 | 1
+24 câu thử FL | 24/24 | 1,0000 | 24/24 | 0
+
+Trên devFL, câu thiếu nguồn có đích aud-norm của Audacity. Bộ lọc FL Studio giữ câu hỏi làm rõ. Vẫn tính trượt. Bộ 24 câu đã được dùng để tìm lỗi. Kết quả tăng từ 21 lên 24 không phải số liệu đánh giá độc lập. Chưa bật mặc định. Hai báo cáo khóa trước vẫn FAIL. Không chạy lại tập khóa để chọn cấu hình.
+
+## Duyệt độc lập trên PC
+
+Trong PowerShell, dùng môi trường ứng dụng. Chạy bằng thư mục kết quả mới, không đặt biến toàn hệ thống.
+
+```powershell
+$env:DAW_FL_CONTROLS_PREVIEW='1'
+$env:DAW_RETRIEVAL='fts'
+.venv/Scripts/python -m tools.road40 5.7 currentPanel57 catalog,probe tools.panel57
+```
+
+Lượt có sẵn ở .local-grading/road40/5.7/20261223-160111-7792b8-currentPanel57. Bản lessons.html hiển thị 35 bài và 24 câu hỏi mở mà không đưa nhãn nguồn đích hoặc điểm số cho người chấm. Dùng phiếu review.csv cùng thư mục. Không phát tán bài hoặc điền sẵn quyết định. Đối với phần tự làm, cần thử thực tế trước khi chấm. Mỗi bài có digest ràng buộc vào chỉ mục, nội dung, tệp minh họa của dự án nếu có. Dùng mã reviewer riêng, date dạng YYYY-MM-DD, đánh dấu source, correct, repeatable, understandable, serious_error bằng yes, no hoặc unsure. Điền outcome bằng pass, revise hoặc unsure và note cụ thể. Chỉ ghi pass khi bốn tiêu chí đầu đều yes và không có lỗi nghiêm trọng.
+
+Kiểm lại bằng `python -m tools.road40 5.7 panelCheck57 catalog,probe tools.panel57 --check <thư-mục-phiếu>` với cùng cấu hình. Lệnh kiểm tra đối chiếu cả lessons.html với nội dung dựng lại và mã từng dòng CSV. Khi đổi bài hoặc gỡ nguồn, không dùng lại phiếu cũ. Đối chiếu người duyệt thật riêng, công cụ chỉ kiểm hình thức. Không tự xác nhận nghiệm thu hay cấp quyền huấn luyện.
