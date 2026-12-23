@@ -11,6 +11,19 @@ from time import perf_counter, strftime
 from uuid import uuid4
 
 
+def source_digest(root: Path) -> str:
+    source=sha256()
+    files=subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z","--",
+                                   "api","coach","tools","tests","frontend/src","frontend/e2e","frontend/package.json","frontend/package-lock.json","docs/coach-roadmap/v6/requirements-linux311.txt","docs/coach-roadmap/v5/requirements-win311.txt","start-v2.cmd"],cwd=root)
+    for name in sorted(set(files.split(b"\0"))-{b""}):
+        path=root/name.decode("utf8")
+        if path.suffix==".json" and name.startswith(b"tests/"):
+            continue
+        if path.suffix in {".py",".ts",".tsx",".css",".tsv",".json",".txt",".cmd",".cjs",".mjs"} and path.is_file() and not path.is_symlink() and "held" not in name.decode().lower():
+            source.update(name+b"\0"+sha256(path.read_bytes()).digest())
+    return source.hexdigest()
+
+
 def main(version: str, label: str, groups: str, *cases: str) -> int:
     root = Path(__file__).resolve().parents[1]
     if "staged" in groups.split(",") and not os.getenv("DAW_TEST_ROOT"):
@@ -31,14 +44,7 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
     from coach import knowledge as kb
     from api.coaching import MODEL
     # Keep receipts reproducible without copying private files or sealed prompts.
-    source=sha256()
-    files=subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z","--",
-                                   "api","coach","tools","tests","frontend/src","frontend/e2e"],cwd=root)
-    for name in sorted(set(files.split(b"\0"))-{b""}):
-        path=root/name.decode("utf8")
-        if path.suffix in {".py",".ts",".tsx",".css",".tsv"} and path.is_file() and not path.is_symlink() and "held" not in name.decode().lower():
-            source.update(name+b"\0"+sha256(path.read_bytes()).digest())
-    metadata=dict(seed=env.get("PYTHONHASHSEED","unset"),source_digest=source.hexdigest(),
+    metadata=dict(seed=env.get("PYTHONHASHSEED","unset"),source_digest=source_digest(root),controls=env.get('DAW_FL_CONTROLS_PREVIEW','0'),
                   version=version, label=label, groups=groups, python=platform.python_version(),
                   platform=platform.platform(), workers=env.get("PC_WORKERS","1"), configured_model=MODEL,
                   retrieval=env.get("DAW_RETRIEVAL","fts"), minilm_configured=bool(env.get("DAW_MINILM")),
@@ -80,6 +86,7 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
                 log_text=(run/(name+".log")).read_text("utf8",errors="replace")
                 record["counts"]={state:int(found[-1]) if (found:=re.findall(r"\b(\d+) "+state+r"\b",log_text)) else 0
                                   for state in ("passed","failed","skipped","errors")}
+            record["log_sha256"]=sha256((run/(name+".log")).read_bytes()).hexdigest()
             with (run/"steps.jsonl").open("a",encoding="utf8") as out:
                 print(json.dumps(record),file=out)
             print(name,code,flush=True)

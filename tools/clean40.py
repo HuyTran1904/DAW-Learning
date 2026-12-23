@@ -13,7 +13,8 @@ def main() -> None:
     files=subprocess.check_output(["git","ls-files","-z","--","api","coach","frontend","tools",
                                    "requirements*","pyproject.toml","start-v2.cmd",
                                    "docs/coach-roadmap/v5/requirements-win311.txt",
-                                   "docs/coach-roadmap/v5/prices.json"],encoding="utf8")
+                                   "docs/coach-roadmap/v5/prices.json","docs/coach-roadmap/v6/prices.json",
+                                   "docs/coach-roadmap/v6/requirements-linux311.txt"],encoding="utf8")
     for name in files.split("\0"):
         if not name:
             continue

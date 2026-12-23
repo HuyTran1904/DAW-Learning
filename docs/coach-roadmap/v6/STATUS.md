@@ -43,3 +43,7 @@ IN_PROGRESS từ b7b1353. Đã kiểm tokenizer và config ba base, tách kiểm
 ## 6.3 · PC và Linux · từ b5f960a
 
 Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. Gói không có dữ liệu học viên. Chi phí thực 0 đồng. Không có giá, tốc độ máy 24 GB hoặc token train để tính tiền. Xem RUNBOOK.md.
+
+## 6.4 · ứng viên PC · từ bd2236b
+
+Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c8d4c3. FTS5, ngoại tuyến, cờ FL tắt, PYTHONHASHSEED 0, Edge 1 worker. Giữ nguyên tiêu chí Hit@1 ≥ 85%, Hit@3 ≥ 92%, MRR@5 ≥ 0,90 và replay không đổi. Chưa mở held.

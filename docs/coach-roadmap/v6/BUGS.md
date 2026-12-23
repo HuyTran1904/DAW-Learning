@@ -43,3 +43,7 @@ Thiếu mẫu được cấp quyền nên chưa fit, resume hay so adapter sản
 ## 6.3 · PC và Linux · từ b5f960a
 
 P01 rehearse63 và rehearseFix63 trượt do PyTorch tìm danh tính OS, đã cấp tên tiến trình kỹ thuật. install63 thiếu hf-xet, đã ghim và pip check qua. P02 linux63 tự chặn base khác nhau giữa OS. Đã thay khởi tạo fixture và giữ kiểm checksum.
+
+## 6.4 · ứng viên PC · từ bd2236b
+
+G01 lỗi xuống dòng road40 trước khi chạy, đã sửa. panel64 thiếu catalog, panelFix64 báo phiếu cũ đổi nội dung. Tạo currentPanel64 riêng. launcher64 lần đầu qua giao diện nhưng bị chặn khi dừng, đã dọn đúng PID và kiểm lại thành công.

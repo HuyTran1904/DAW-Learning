@@ -43,3 +43,7 @@ Tiếp 6.3. Docker Desktop đang dừng, WSL chỉ có docker-desktop. Kiểm đ
 ## 6.3 · PC và Linux · từ b5f960a
 
 Tiếp 6.4. Chốt source, chạy dev, khóa ứng viên trước held. Bằng chứng portable63-1idyvpwp, chưa có quyền chuyển hoặc ngân sách.
+
+## 6.4 · ứng viên PC · từ bd2236b
+
+Bộ mới trong .local-grading/road40/5.7/20261223-193955-37d92d-currentPanel64. Tiếp clean64, full64, pc64, sau đó finalGeneral64 và finalFl64 mỗi bộ một lần. Đọc báo cáo tổng hợp.

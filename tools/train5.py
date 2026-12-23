@@ -77,10 +77,13 @@ def readiness(prices: dict,cpu: Path|None=None,cuda: Path|None=None) -> dict:
     if cuda:
         verified["cuda"]=evidence(cuda,"cuda")
         status["LOCAL_QLORA_VERIFIED"]="PASS"
-    return dict(status=status,evidence=verified,decision="DO_NOT_RENT",spent_vnd=0,authorized_vnd=0,
+    from .readiness64 import collect
+    current=collect()
+    status.update(current["flags"])
+    status["DATA_READY"]=status["DATA_50000_READY"]
+    return dict(status=status,evidence=verified,readiness=current,decision="DO_NOT_RENT",spent_vnd=0,authorized_vnd=0,
         scenario_vnd=BUDGET,buffer_percent=20,estimates={key:estimate(prices[key]) for key in ("3090","4090")},
-        restrictions=["missing_rights","no_disjoint_splits",
-                      "no_linux_rehearsal","no_teacher_review"],train_steps=None)
+        restrictions=current["restrictions"],train_steps=current["train_steps"])
 
 
 def prepare(folder: Path) -> tuple[dict,dict[str,list[dict]]]:
