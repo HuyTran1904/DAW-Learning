@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { readEntries, type Entry } from "./submissionMetrics";
+import { examplePrompt } from "./reviewExample";
 export type Attempt = {
+  example?: string;
   skill: string;
   title?: string;
   date: number;
@@ -67,7 +69,8 @@ export function read(raw: string, key: string): Prefs {
       a.date > 8640000000000000 - 604800000
     )
       throw Error();
-    return { skill: a.skill, title: a.title, date: a.date, repeat: a.repeat };
+    const example = examplePrompt(a.skill, a.example) ? a.example : undefined;
+    return { skill: a.skill, title: a.title, date: a.date, repeat: a.repeat, example };
   });
   return {
     ...base,
@@ -121,7 +124,7 @@ export function CoachMemory({
             Đặt tên hồ sơ và dự án trước khi chọn mục tiêu. Dữ liệu trong trình
             duyệt này có thể được đọc bởi người dùng chung máy. Không lưu âm
             thanh, MIDI, tên tệp hay hội thoại. Bấm Lưu để giữ DAW chính, mục tiêu, lịch
-            ôn, tự đánh giá và các lần đo đã chọn kèm ghi chú.
+            ôn, tự đánh giá, ký hiệu nốt hoặc tần số của ví dụ vừa luyện và các lần đo đã chọn kèm ghi chú.
           </p>
           <div className="tools">
             <label>

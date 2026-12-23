@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
 import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
+import { examplePrompt } from "./reviewExample";
 import { RecallPanel, PracticeComparison } from "./RecallPanel";
 import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
@@ -13,6 +14,8 @@ import { StudioReview } from "./StudioReview";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
 import "./mix.css";
+
+type ReviewCard = StudyCard & { chapter?: string };
 
 const flStarters = [
   ["Phát cả bài", "Vì sao bấm Play mà chỉ nghe một Pattern?"],
@@ -120,7 +123,7 @@ export function MixCoach({
   const [editingDaw, setEditingDaw] = useState(false);
   const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
-  const [selection, setSelection] = useState<StudyCard>();
+  const [selection, setSelection] = useState<ReviewCard>();
   const session = useRef<{ previous: string; marker: number[]; symbol?: string }>({
     previous: "",
     marker: [],
@@ -239,7 +242,7 @@ export function MixCoach({
     setTurns((t) => [...t.slice(-11), { question, summary }]);
     return true;
   }
-  async function submit(b?: File, shortcut?: string, picked?: StudyCard, editor?: CoachQuestion["editor_choice"]) {
+  async function submit(b?: File, shortcut?: string, picked?: ReviewCard, editor?: CoachQuestion["editor_choice"]) {
     if (busy) return;
     reset();
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
@@ -328,6 +331,12 @@ export function MixCoach({
         result.sources.some((s) => !s.url.startsWith("https://"))
       )
         throw Error();
+      if (!abort.signal.aborted && card?.chapter &&
+          (result.review_topic !== card.chapter || result.topic !== card.topic || !result.clips?.length)) {
+        say("Ví dụ này không còn khớp với bài học. Hãy chọn lại chương trong Tìm bài học.");
+        setSelection(undefined);
+        return;
+      }
       if (!abort.signal.aborted) {
         session.current = {
           previous: result.topic ?? "",
@@ -365,6 +374,8 @@ export function MixCoach({
       attempts: [
         {
           skill,
+          example: answer?.review_topic && answer.clips?.length && examplePrompt(skill, answer.topic)
+            ? answer.topic : undefined,
           title: (comparison
             ? answer?.summary
             : reviewTitle(answer)
@@ -378,7 +389,7 @@ export function MixCoach({
   }
   const stats = reviewSchedule(prefs.attempts);
   const currentReview = reviewKey && stats.find((s) => s.topic === reviewKey);
-  function chooseCard(card: StudyCard) {
+  function chooseCard(card: ReviewCard) {
     removeB();
     void submit(undefined, undefined, card);
   }
@@ -656,7 +667,13 @@ export function MixCoach({
       </div>
       <span aria-live="polite">{status}</span>
       {!ear && currentReview && (
-        <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={chooseCard} />
+        <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
+          const example = currentReview.example;
+          const prompt = examplePrompt(card.topic, example);
+          chooseCard(example && prompt
+            ? { ...card, chapter: card.topic, topic: example, prompt }
+            : card);
+        }} />
       )}
       {!ear && !focus && (
         <div className="studyPlan">

@@ -953,3 +953,7 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] Kiểm tra lại bộ rộng và điểm đóng băng sau sửa. keyRedLine23 tái hiện lịch ôn mở câu hỏi La thứ sau khi học Rê thứ.
 
 - [x] composeAfter23 qua 165 ca có cả lời dẫn, câu không dấu và câu hỏi lấy ví dụ. Chỉ mục cf160d1d36a0 tạo thế hệ mới, giữ nguồn cũ. composeGate23 trước sửa đối chiếu quét tần số có 128/150 đầu, 140/150 trong ba, MRR 0,8911. Chưa đạt MRR.
+
+## 2026-12-23 · Ôn đúng ví dụ trong hồ sơ
+- [x] f83794e lưu tra cứu nhạc lý. frontend/src/reviewExample.ts tạo câu gợi nhớ từ mã ví dụ, không lưu câu hỏi. CoachMemory.tsx, MixCoach.tsx, RecallPanel.tsx, reviewSchedule.ts giữ mã mới nhất trong cùng kỹ năng và mở lại đúng ví dụ khi nguồn còn hợp lệ. keyRedLine23 xác nhận sai giọng trước sửa. repeatBuild23 qua lint, TypeScript, build và 49 unit. repeatEdge23 qua 7/7 bật MiniLM. Xem ảnh key-recall.png sau sửa nhãn và nhắc dự đoán.
+- [ ] Kiểm tiếp các tình huống phòng thu. Ghi rõ cách chọn câu phát triển và giới hạn bộ đóng băng.

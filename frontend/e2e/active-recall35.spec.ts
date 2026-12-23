@@ -157,3 +157,52 @@ test("PC compares daily self-assessments without counting same-day retries or se
     expect(errors).toEqual([]);
     await panel.screenshot({ path: info.outputPath("two-days.png") });
   });
+
+test("PC review rebuilds the last exercise in the chosen key after profile reload @pc",
+  async ({ page, server }, info) => {
+    const requests: Array<{ previous: string; question: string; size: string | null }> = [];
+    page.on("request", r => {
+      const url = new URL(r.url());
+      if (url.pathname !== "/api/v1/mix-coach") return;
+      const { previous, question } = JSON.parse(decodeURIComponent(r.headers()["x-question"]));
+      requests.push({ previous, question, size: url.searchParams.get("size") });
+    });
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto(server.url + "/studio/analyze");
+    const ui = page.locator(".mixCoach");
+    const article = ui.locator("article");
+    const button = (name: string) => ui.getByRole("button", { name, exact: true });
+    async function profile() {
+      await ui.getByText(/Ghi nhớ trên máy ·/).click();
+      await ui.getByLabel("Hồ sơ Coach").fill("Tự ôn hợp âm");
+      await ui.getByLabel("Dự án học").fill("Bài tập FL");
+    }
+    await profile();
+    const input = ui.getByLabel("Câu hỏi cho Coach");
+    await input.fill("Em là người mới học. Trong giọng Rê thứ, tại sao dùng A thay cho Am?");
+    await input.press("Enter");
+    await expect(article.locator("h3")).toContainText("Rê thứ");
+    await article.getByText("Tự đánh giá sau khi luyện", { exact: true }).click();
+    await button("Cần tập lại").click();
+    await button("Lưu mục tiêu và bài ôn").click();
+    await page.reload();
+    await profile();
+    await button("Mở hồ sơ").click();
+    await page.getByLabel("Chọn âm thanh").setInputFiles(fixture(true));
+    await ui.getByText("Lịch ôn · 1 kỹ năng", { exact: true }).click();
+    await ui.getByRole("button", { name: /Ôn ngay ·/ }).click();
+    const panel = ui.getByRole("region", { name: "Tự ôn trước khi xem lời giải" });
+    await expect(panel.locator("h3")).toContainText("Rê thứ");
+    await expect(panel).not.toContainText("C#");
+    await expect(article).toHaveCount(0);
+    await panel.screenshot({ path: info.outputPath("key-recall.png") });
+    await button("Đối chiếu hướng dẫn").click();
+    await expect(article.locator("h3")).toContainText("Rê thứ");
+    await expect(article).toContainText("C# lên D");
+    await expect(article.locator(".listeningComparison")).toBeVisible();
+    expect(requests).toHaveLength(2);
+    expect(requests[1]).toEqual({ previous: "ref-minor-d", question: "ôn kiến thức", size: "0" });
+    await ui.getByLabel("Dự án học").fill("Dự án khác");
+    await expect(article).toHaveCount(0);
+    await expect(ui.getByText("Lịch ôn · 1 kỹ năng", { exact: true })).toHaveCount(0);
+  });

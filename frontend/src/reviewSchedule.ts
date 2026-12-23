@@ -22,6 +22,7 @@ export function reviewSchedule(attempts: Attempt[]) {
     due.setDate(due.getDate() + (latest.repeat ? 1 : 3));
     return {
       name,
+      example: latest.example,
       label: latest.title || name,
       count: items.length,
       repeat: repeats.length,

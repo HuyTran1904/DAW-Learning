@@ -51,3 +51,13 @@ test("one local day has one final rating even if a later attempt replaces it", (
   expect(item.days).toHaveLength(1);
   expect(item.repeatDays).toBe(0);
 });
+
+test("a new rating selects the latest example without splitting the skill", () => {
+  const skill = "ref-mt-diatonicchordsinminor";
+  const prior = { skill, date: 100, repeat: true, example: "ref-minor-a" };
+  const current = { ...prior, date: 200, example: "ref-minor-d" };
+  const schedule = reviewSchedule([prior, current]);
+  expect(schedule).toHaveLength(1);
+  expect(schedule[0].example).toBe("ref-minor-d");
+  expect(reviewSchedule([current, { skill, date: 300, repeat: false }])[0].example).toBeUndefined();
+});

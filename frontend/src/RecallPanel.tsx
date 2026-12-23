@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpenCheck, Headphones, X } from "lucide-react";
 import type { StudyCard } from "./models";
 import { nextPractice, progressSummary, type ReviewItem } from "./reviewSchedule";
+import { examplePrompt } from "./reviewExample";
 import { loadStudyCards } from "./studyCards";
 
 export function RecallPanel({ item, close, choose }: {
@@ -9,6 +10,7 @@ export function RecallPanel({ item, close, choose }: {
   close: () => void;
   choose: (card: StudyCard) => void;
 }) {
+  const prompt = examplePrompt(item.name, item.example);
   const panel = useRef<HTMLElement>(null);
   const [request, retry] = useState(0);
   const [result, show] = useState<StudyCard | "error" | "missing">();
@@ -53,8 +55,8 @@ export function RecallPanel({ item, close, choose }: {
             <p>Bài này không còn trong thư viện hiện tại. Hãy chọn một bài khác trong Tìm bài học.</p>
           ) : (
             <>
-              <small>{[result.daw || result.group, result.section].join(" · ")}</small>
-              <h3>{result.prompt}</h3>
+              <small>{[result.daw || result.group, prompt ? "Ví dụ bạn đã luyện" : result.section].join(" · ")}</small>
+              <h3>{prompt || result.prompt}</h3>
               {item.days.length > 1 && (
                 <ol className="reviewDays" aria-label="Hai ngày tự đánh giá gần nhất">
                   {item.days.slice(0, 2).reverse().map(day => (
@@ -65,12 +67,13 @@ export function RecallPanel({ item, close, choose }: {
                   ))}
                 </ol>
               )}
-              <p>{item.days.length > 1 ? nextPractice(item) : item.latestRepeat
+              <p>{prompt ? "Thử trả lời trước. Sau đó mở hướng dẫn, nghe hai mẫu và kiểm tra dự đoán của bạn."
+                : item.days.length > 1 ? nextPractice(item) : item.latestRepeat
                 ? "Nhớ lại chỗ bạn từng vướng. Thử một thay đổi trên bản sao rồi nghe lại cùng đoạn."
                 : "Thử trả lời bằng lời của bạn rồi làm lại trên một đoạn nhạc khác."}</p>
               <div className="tools">
                 <button className="cta" type="button" onClick={() => choose(result)}>Đối chiếu hướng dẫn</button>
-                {result.listening && <small><Headphones size={15} aria-hidden="true" /> Có mẫu A/B sau khi đối chiếu</small>}
+                {(result.listening || prompt) && <small><Headphones size={15} aria-hidden="true" /> Có mẫu A/B sau khi đối chiếu</small>}
               </div>
             </>
           )}

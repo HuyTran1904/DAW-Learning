@@ -309,3 +309,6 @@ Hỏi tiếp “Tại sao lại như vậy?” để kiểm tra giọng được
 
 ## Phiếu đánh giá cho 4cfef5c
 Mở .local-grading/road35/cleanReview23/index.html tại máy đã chạy kiểm thử. Mỗi người đánh giá dùng một bản lưu riêng. Kiểm file đã lưu, giữ nguyên bộ gốc và không đưa nhận xét lên dịch vụ ngoài. Dùng tools.review_dialogues35 với thư mục .local-grading/road35/cleanReview23/review, đường dẫn báo cáo mới và --sheet cho từng phiếu. Không sử dụng blank-1366.json hay blank-1920.json làm điểm thực tế. Đây là kiểm thử lưu và mở lại.
+
+## Ôn ví dụ sau khi lưu hồ sơ · 2026-12-23
+Lịch hiện giữ ví dụ mới nhất khi bạn tự đánh giá rồi bấm lưu. Với bài Rê thứ, mở lại hồ sơ, vào Lịch ôn, bấm Ôn ngay, dự đoán nốt nào thay đổi rồi chọn Đối chiếu hướng dẫn. Coach kiểm tra lại chương và tạo âm thanh tại chỗ. Bản lưu cũ hoặc lần tự đánh giá mới không gắn ví dụ vẫn mở bài chung. Cùng chương chỉ tính một kỹ năng. Lịch không đo mức thành thạo và không lưu bản thu.
