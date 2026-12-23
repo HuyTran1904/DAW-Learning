@@ -19,3 +19,7 @@ Dựng lại lô gốc bằng tools.road40 5.3 legacy59 probe tools.editor57. Ki
 ## 5.9 · từ c65afb4
 
 Kho .corpus6/editorial.sqlite3 version 1, bản sao before60. Tiếp tục 6.0, không gán thể loại cho 318 mục cũ và không đổi tác giả để ép chia tập.
+
+## 6.0 · từ 4a3a771
+
+Kho .corpus6/editorial.sqlite3 version 3 đã kiểm. Không nhập lại lô. Tiếp tục 6.1, xuất phiếu tại máy. Không cấp quyền hoặc tự ký.

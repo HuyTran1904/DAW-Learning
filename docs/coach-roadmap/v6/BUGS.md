@@ -19,3 +19,7 @@ R14 P1. Phân loại cũ thiếu bằng chứng và số liệu sử dụng. red
 ## 5.9 · từ c65afb4
 
 D01 P1 bộ đọc cũ từ chối tệp 61.949.560 byte, bộ mới chia 32 phần. red59 thiếu module, units59 14 qua 1 trượt, stress59 lỗi unpack khi có nhiều nhóm. Đã sửa vòng lặp Counter. D02 chưa có nhóm độc lập với kho thật, chặn chia.
+
+## 6.0 · từ 4a3a771
+
+D03 bộ lọc nhầm dấu thoát JSON của intent với đường dẫn. red60 thiếu module. draft60 trượt 1/20. Đã giải mã trước khi quét riêng tư. Không nới điều kiện dữ liệu cá nhân.

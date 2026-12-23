@@ -19,3 +19,7 @@ check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy ch
 ## 5.9 · từ c65afb4
 
 legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migration59 590, retry59 ghi thêm 0. legacyInv59 454 cùng một tác giả. backup59, restore59, integrity59 cùng fingerprint. stressFix59 đủ 4 cỡ qua. web59 unit 54, build và show59 PASS.
+
+## 6.0 · từ 4a3a771
+
+fix60 55/55. register60, registryIn60, compile60, import60, repeat60, check60, count60 PASS. 46 mục ghi đúng một lần. web60 unit 54/54, lint, typecheck, build, show60 PASS.

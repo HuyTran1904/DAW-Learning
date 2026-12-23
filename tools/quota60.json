@@ -1,0 +1,26 @@
+{
+  "topics": {
+    "Nhạc lý cơ bản và luyện tai": 3000,
+    "Hòa âm, voicing, tiến hành bè và vòng hợp âm": 4000,
+    "Piano, MIDI, dynamics": 2000,
+    "Rhythm, groove, pocket, swing": 3000,
+    "Melody, hook, songwriting": 3000,
+    "Arrangement và phát triển cấu trúc": 3000,
+    "Sound design, synthesis": 2000,
+    "Contemporary R&B, Alternative R&B, Neo-Soul": 4000,
+    "Pop R&B và Modern Pop": 3000,
+    "V-Pop, C-Pop, K-Pop và Ballad hiện đại": 2000,
+    "Trap, melodic trap và hip-hop": 3000,
+    "Mixing, cân bằng và không gian": 4000,
+    "Mastering, độ lớn và bản xuất": 2000,
+    "Vocal production, comping và bè": 2000,
+    "FL Studio trên Windows, quy trình và xử lý sự cố": 3000,
+    "Phân tích, sửa bản nhạc và so A/B": 4000,
+    "Hội thoại sư phạm và lộ trình cá nhân": 3000
+  },
+  "task": {
+    "intent": 10000,
+    "teaching": 30000,
+    "review": 10000
+  }
+}

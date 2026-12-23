@@ -35,3 +35,23 @@ Hàng | Phần | Byte đầu vào | Giây nhập và mở lại | Hàng/s | RSS 
 62500 | 32 | 61949560 | 2.162 | 28904 | 106.8 | 307.1 | 121063 | 0.114 | 3.12 | 31251
 
 Mỗi cỡ có lượt nhập thẳng, lượt ngắt sau phần đầu rồi tiếp tục và hai lượt lặp không phát sinh bản ghi. Dấu vết logic khớp sau thu hồi. RSS là đỉnh cả tiến trình, đĩa gồm cả bản đối chứng. Chi phí kiểm checkpoint ở đây chỉ cho kiểm trạng thái và số phiên bản, chưa gồm đối chiếu toàn bộ chứng cứ. Đo được chi phí nhập và gom nhóm trên máy, không suy ra thời gian duyệt hay tốc độ train. Bộ kỹ thuật chỉ dùng chữ đệm, định danh kiểm thử, cờ dữ liệu nhạy cảm và cờ thiếu bằng chứng. Chỉ kiểm đếm cờ, không coi đó là bằng chứng phát hiện PII bằng ngôn ngữ tự nhiên. Không đưa các hàng này vào sản phẩm. Không sử dụng chia thử của bộ kỹ thuật làm dữ liệu train.
+
+## Lô original60
+
+Đã kiểm 24 tình huống intent đối chiếu trạng thái do người biên soạn ghi riêng với kết quả phân tích. Có 10 bài hướng dẫn và 12 bài sửa dựa trên 8 tín hiệu float32 và 4 SMF do dự án tự tạo. Tính lại đặc trưng bằng cách đọc bytes. Không cung cấp lời giải, nhận xét hoặc số đo sau sửa làm input. Không kết luận chất lượng sư phạm từ các kiểm tra này.
+
+Lô gốc 590 và lô bổ sung 46 thành 636 bản ghi. 136 loại hoặc cách ly riêng, 500 đang chờ, 0 được duyệt. Trong hàng chờ có 24 intent, 424 teaching, 52 review. Nguồn dùng chung và tác giả chưa tách được, mỗi task còn thiếu tối thiểu hai nhóm độc lập để thử ba tập. Giữ nguyên trạng thái tác giả. Không nhân rộng khi còn cùng một nhóm.
+
+Mốc train theo tools/quota60.json gồm 17 chủ đề, tổng 50.000. Kho chưa có nhãn chủ đề chính đã duyệt. Mọi chủ đề còn thiếu đủ chỉ tiêu. 10.000 intent, 30.000 teaching và 10.000 review chưa có mẫu đạt. Dev và test đều 0, định hướng dành riêng 6.250 mỗi tập.
+
+Lô nguồn register60 lưu riêng 511 dòng metadata. Giữ 501 khớp mục, 2 chưa đối chiếu được phiên bản, 3 chặn, 3 trống, 1 không thấy, 1 chỉ có metadata. Không gán quyền huấn luyện. Xem SOURCES.md.
+
+```powershell
+& $py -m tools.road40 6.0 compile60 probe tools.editor60
+& $py -m tools.warehouse59 import --batch original60
+& $py -m tools.warehouse59 import --batch registry60 --kind sources
+& $py -m tools.warehouse59 check
+& $py -m tools.warehouse59 inventory
+```
+
+Thư mục đã kiểm nằm trong .corpus6/original60 và .corpus6/registry60. Chỉ chép thư mục original được tạo trong compile60 hoặc registry của register60 sang tên lô mới khi cần thêm một phiên bản. Không ghi đè thư mục có sẵn. Lần nhập lặp không ghi thêm hàng. Kho sau hai lô ở phiên bản 3, fingerprint 6b2f8e98116c01e8f89acdb9c61125f5afc0e694a476b04f3ca8edcae52fc36a.

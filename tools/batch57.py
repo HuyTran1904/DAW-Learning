@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from typing import Literal
 
-from pydantic import Field,field_validator
+from pydantic import Field,field_validator,model_serializer,SerializerFunctionWrapHandler
 from coach import knowledge as kb
 from .corpus53 import Decision,VERSION
 from .prepare40 import Measurement,Permission,PRIVATE,Strict,canonical
@@ -48,6 +48,14 @@ class Example(Strict):
     prior: list[Exchange]=Field(default_factory=list,max_length=4)
     task: Literal["teaching","intent","review"]="teaching"
     approved: Literal[False]=False
+    before: dict[str,str|int|bool]|None=None
+
+    @model_serializer(mode="wrap")
+    def legacy_shape(self,handler: SerializerFunctionWrapHandler) -> dict:
+        row=handler(self)
+        if self.before is None:
+            row.pop("before",None)
+        return row
 
     @field_validator("genre",mode="before")
     @classmethod
@@ -129,6 +137,12 @@ def assign(rows: list[dict]) -> dict[str,str]:
 
 def clean_example(item: Example) -> bool:
     content=item.model_dump(exclude={"revision","source_revision"})
+    if item.task=="intent":
+        # Scan decoded fields, not the escaping added by nested JSON serialization.
+        try:
+            content["proposed_answer"]=json.loads(item.proposed_answer)
+        except (ValueError,RecursionError):
+            return False
     text=json.dumps(content,ensure_ascii=False)
     if PRIVATE.search(text) or DENY.search(text) or not normalized(item.request):
         return False
@@ -137,19 +151,29 @@ def clean_example(item: Example) -> bool:
     if item.task=="intent":
         from coach.music_request import Proposal
         try:
-            Proposal.model_validate_json(item.proposed_answer)
+            if item.before is None:
+                Proposal.model_validate_json(item.proposed_answer)
+            else:
+                from .intent60 import check_intent
+                check_intent(item.before,item.request,item.proposed_answer)
         except ValueError:
             return False
-    return bool(item.task!="review" or item.readings)
+    return bool((item.task=="intent" or item.before is None) and (item.task!="review" or item.readings))
 
 
 def project(item: Example) -> dict:
     """Positive allowlist. Feedback, grading, provenance and subsequent answers stay out."""
     content={"question":item.request,"level":item.level,"goal":item.goal,"genre":item.genre}
+    if item.before is not None:
+        if item.task!="intent" or not clean_example(item):
+            raise ValueError("unexpected prior state")
+        content["prior"]=item.before
     if item.readings:
         content["measurements"]=[m.model_dump() for m in item.readings]
     prompt=("Phân loại yêu cầu âm nhạc bằng JSON theo schema action." if item.task=="intent"
             else "Hướng dẫn FL Studio bằng tiếng Việt. Chỉ dùng dữ kiện đã có, nêu giới hạn và cách nghe lại.")
+    if item.before is not None:
+        prompt="Đọc yêu cầu thay đổi vòng nhạc và trả JSON Decision phiên bản 2."
     messages=[dict(role="system",content=prompt)]
     for turn in item.prior:
         messages.extend([dict(role="user",content=turn.question),dict(role="assistant",content=turn.response)])

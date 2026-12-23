@@ -1180,3 +1180,7 @@ R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 4
 ## 5.9 · từ c65afb4
 
 C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên bản, sao lưu và phục hồi. Số liệu trong DATA.md. Kiểm được tải kỹ thuật tới 62.500. Chưa chứng minh chống mọi paraphrase, bản dịch hoặc phân loại quyền ở quy mô đó. legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migration59 590, retry59 ghi thêm 0. legacyInv59 454 cùng một tác giả. backup59, restore59, integrity59 cùng fingerprint. stressFix59 đủ 4 cỡ qua. web59 unit 54, build và show59 PASS.
+
+## 6.0 · từ 4a3a771
+
+Từ 4a3a771. Đã đạt mốc 500 ứng viên, gồm 46 mới. Chưa chia được. Dừng nhân rộng cùng tác giả theo yêu cầu tài liệu. 0/50.000 được duyệt. Kho riêng giữ 511 metadata, 0 quyền mới. fix60 55/55. register60, registryIn60, compile60, import60, repeat60, check60, count60 PASS. 46 mục ghi đúng một lần. web60 unit 54/54, lint, typecheck, build, show60 PASS.
