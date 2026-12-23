@@ -14,7 +14,7 @@ from uuid import uuid4
 def source_digest(root: Path) -> str:
     source=sha256()
     files=subprocess.check_output(["git","ls-files","--cached","--others","--exclude-standard","-z","--",
-                                   "api","coach","tools","tests","frontend/src","frontend/e2e","frontend/package.json","frontend/package-lock.json","docs/coach-roadmap/v6/requirements-linux311.txt","docs/coach-roadmap/v5/requirements-win311.txt","start-v2.cmd"],cwd=root)
+                                   "api","coach","tools","tests","frontend/src","frontend/e2e","frontend/vite.config.ts","frontend/preview40.cjs","frontend/playwright.config.ts","frontend/package.json","frontend/package-lock.json","docs/coach-roadmap/v6/requirements-linux311.txt","docs/coach-roadmap/v5/requirements-win311.txt","start-v2.cmd"],cwd=root)
     for name in sorted(set(files.split(b"\0"))-{b""}):
         path=root/name.decode("utf8")
         if path.suffix==".json" and name.startswith(b"tests/"):
@@ -50,6 +50,11 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
                   retrieval=env.get("DAW_RETRIEVAL","fts"), minilm_configured=bool(env.get("DAW_MINILM")),
                   catalog=kb.digest(kb.catalog()), actual_model_use="See per-turn or probe results",
                   artifacts=["results","pc"])
+    if version=="7.0":
+        metadata["revision"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
+        if any(g in ("held","heldFL") for g in groups.split(",")):
+            from .readiness70 import reserve
+            reserve(metadata)
     (run/"run.json").write_text(json.dumps(metadata,indent=2),encoding="utf8")
     py = [sys.executable,"-m"]
     npm = ["npm.cmd" if os.name=="nt" else "npm","--prefix","frontend","run"]
@@ -87,6 +92,9 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
                 record["counts"]={state:int(found[-1]) if (found:=re.findall(r"\b(\d+) "+state+r"\b",log_text)) else 0
                                   for state in ("passed","failed","skipped","errors")}
             record["log_sha256"]=sha256((run/(name+".log")).read_bytes()).hexdigest()
+            if version=="7.0":
+                record["outputs"]={p.name:sha256(p.read_bytes()).hexdigest() for p in run.glob("*.json")
+                                   if p.name!="run.json" and not p.is_symlink()}
             with (run/"steps.jsonl").open("a",encoding="utf8") as out:
                 print(json.dumps(record),file=out)
             print(name,code,flush=True)

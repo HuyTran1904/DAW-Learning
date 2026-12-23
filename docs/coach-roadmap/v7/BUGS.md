@@ -23,3 +23,7 @@ red68 thiếu module. Bài kiểm soát chỉ chấm 16 nốt cùng mục tiêu.
 ## 6.9 · Kho và kiểm tải · từ ef1a045
 
 redLoad69 thiếu số dòng resume. redPolicy69 thiếu chặn phân bố, empty69 đếm rỗng như đạt. Đã sửa. audit69 và coverage69 exit con 2 do thiếu điều kiện.
+
+## 7.0 · Ứng viên PC · từ ee2e5c3
+
+red70 thiếu bộ đối soát. Cảnh báo 575,63 kB ở web68. Chưa xác nhận toàn bộ ứng viên.

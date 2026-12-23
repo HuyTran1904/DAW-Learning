@@ -23,3 +23,7 @@ test68 4/4, regress68 152 qua, web68 54 unit/build, show68 app, pc68 3/3 Pop R&B
 ## 6.9 · Kho và kiểm tải · từ ef1a045
 
 measure69 5, greenLoad69 1, guard69 22 và verify69 12 qua, web69 54 unit, show69 app. load69 cả 4 cỡ tới 62500 qua. forms69 60 đề cương.
+
+## 7.0 · Ứng viên PC · từ ee2e5c3
+
+guard70 65 qua, webRC lint/typecheck/54 unit/build/diff, showRC app Edge headless. Chưa dùng bài kín.

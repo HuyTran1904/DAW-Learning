@@ -23,3 +23,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 6.9 · Kho và kiểm tải · từ ef1a045
 
 897 metadata đo thật, 0 mẫu train mới. Đã sao lưu và khôi phục kho v4. 500 chờ duyệt. Xem DATA-STATUS.md.
+
+## 7.0 · Ứng viên PC · từ ee2e5c3
+
+Định danh bản dựng và log, chặn dùng lại bài kín cho cùng digest. Bổ sung thử khởi động lại và xung đột cổng. Tách gói thư viện frontend, sửa nhãn cũ.

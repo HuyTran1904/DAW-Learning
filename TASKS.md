@@ -1240,3 +1240,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 6.9 · Kho và kiểm tải · từ ef1a045
 
 897 metadata đo thật, 0 mẫu train mới. Đã sao lưu và khôi phục kho v4. 500 chờ duyệt. Xem DATA-STATUS.md. measure69 5, greenLoad69 1, guard69 22 và verify69 12 qua, web69 54 unit, show69 app. load69 cả 4 cỡ tới 62500 qua. forms69 60 đề cương.
+
+## 7.0 · Ứng viên PC · từ ee2e5c3
+
+Định danh bản dựng và log, chặn dùng lại bài kín cho cùng digest. Bổ sung thử khởi động lại và xung đột cổng. Tách gói thư viện frontend, sửa nhãn cũ. guard70 65 qua, webRC lint/typecheck/54 unit/build/diff, showRC app Edge headless. Chưa dùng bài kín.
