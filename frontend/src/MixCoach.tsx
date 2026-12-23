@@ -9,6 +9,7 @@ import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
 import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
+import { Workshops, usePublishedLabs } from "./Workshops";
 import { StudyShelf } from "./StudyShelf";
 import { StudioReview } from "./StudioReview";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
@@ -405,8 +406,11 @@ export function MixCoach({
       ].slice(0, 32),
     }));
   }
-  const stats = reviewSchedule(prefs.attempts);
+  const [lab,openLab]=useState<string|undefined>(()=> !ear && new URLSearchParams(location.search).get("workshops")==="1" ? "" : undefined);
+  const activeLabs=usePublishedLabs(prefs.attempts.some(a=>a.skill.startsWith("ref-lab-")));
+  const stats = reviewSchedule(prefs.attempts.filter(a=>!a.skill.startsWith("ref-lab-") || activeLabs.includes(a.skill)));
   const currentReview = reviewKey && stats.find((s) => s.topic === reviewKey);
+  const openKey=lab ?? (currentReview && currentReview.topic?.startsWith("ref-lab-") ? currentReview.topic.slice(8) : undefined);
   function chooseCard(card: ReviewCard) {
     removeB();
     void submit(undefined, undefined, card);
@@ -509,6 +513,7 @@ export function MixCoach({
       {!ear && (
         <div className="sessionActions tools">
           <StudyShelf
+            workshops={()=>openLab("")}
             key={scope}
             daw={daw === "other" ? "" : daw}
             disabled={busy}
@@ -692,7 +697,12 @@ export function MixCoach({
       <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 112}}>
         {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
       </span>
-      {!ear && currentReview && (
+      {!ear && openKey!==undefined && <Workshops key={scope} initial={openKey} stop={stop}
+        close={()=>{openLab(undefined);review(undefined)}}
+        rate={(lesson,repeat)=>setPrefs(p=>({...p,attempts:[
+          {skill:"ref-lab-"+lesson.id,title:lesson.title,date:Date.now(),repeat},...p.attempts
+        ].slice(0,32)}))}/>}
+      {!ear && openKey===undefined && currentReview && (
         <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
           const example = currentReview.example;
           const prompt = examplePrompt(card.topic, example);

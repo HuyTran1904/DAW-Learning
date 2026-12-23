@@ -1,5 +1,8 @@
 # Tiếp tục Coach PC
 
+## Sau 3.7 · feature/daw-learning-4-coach-pc
+Tiếp tục luồng lưu bài đầu tiên 3.8 ở api/song38.py. Không có preview 3.7 chạy nền. Chưa có duyệt chuyên gia. Đọc AGENTS.md, git status -sb, git log -3 và QA-REPORT. Log tại .local-grading/road40/3.7/ theo nhãn, xem steps.jsonl và head.txt. Dùng .venv/Scripts/python -m tools.road40 3.7 repeat web,edge,diff để kiểm PC. Chưa đẩy mã. Giữ nguyên cổng khóa và dữ liệu cá nhân.
+
 ## 3.6 → 3.7 trên feature/daw-learning-4-coach-pc
 ed01cb3 thêm trạng thái hội thoại ngắn, bản nháp hợp âm và A/B. Đọc AGENTS.md và git status. full36, pc36 trong .local-grading/road40/3.6 đã qua 2632 Python, 131 Edge. Không sửa nguồn theo kết quả held. gate36 và gateFL36 trả 1 do không đủ điểm, xem EVALUATION. Chuyển sang 3.7, kiểm kê lộ trình và nguồn đang có, tạo bài đặc thù và audio/MIDI từ cùng bản nhạc. Sau đó 3.8, 3.9, 4.0. Không trộn dữ liệu thật.
 

@@ -91,6 +91,7 @@ export function Journey({ data, refresh }: Props) {
       <div className="tools" role="group" aria-label="Công cụ học tập">
         <Link to="/learn/start">Buổi học đầu tiên →</Link>
         <Link to="/learn/check">Khảo sát kiến thức →</Link>
+        <Link to="/studio/analyze?workshops=1">Lộ trình theo dòng nhạc →</Link>
         <Link to="/learn/course">Giáo trình của tôi →</Link>
       </div>
       {!q && <PathMap data={data}/>}

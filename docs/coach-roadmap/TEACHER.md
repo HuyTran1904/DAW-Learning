@@ -342,3 +342,6 @@ Sau khi hỏi về D9, chọn Tự đánh giá sau khi luyện rồi lưu mục 
 
 ## 3.6 · Tự làm vòng tám ô
 Thử “Làm R&B 4 ô Rê thứ”, “cho dễ đánh hơn”, “đổi sang 8 ô”, “thử nghe”, “giờ làm trống”, “quay lại hợp âm”. Với bản dễ, dùng hai nốt dưới rồi thêm bậc năm nếu cần. So độ ngân ở cùng BPM. Để mở lại, chọn hồ sơ và dự án trước khi hỏi, bấm Thêm vòng vào bản nháp rồi Lưu mục tiêu và bài ôn. Buổi sau chọn Mở hồ sơ và Tập tiếp vòng hợp âm. Chỉ lưu thông số vòng đã chọn. Không tự lưu câu hội thoại hoặc bản thu.
+
+## 3.7
+Trong Hành trình mở Lộ trình theo dòng nhạc hoặc dùng Tìm bài học của Coach. Ví dụ Pop R&B, so hai vị trí bass rồi thử dịch bass trên bản sao. Nhấn Cần tập lại, mở Lịch ôn. Chọn lưu hồ sơ để giữ lịch. MIDI không giữ âm sắc.

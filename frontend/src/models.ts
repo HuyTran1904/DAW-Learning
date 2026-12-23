@@ -611,3 +611,31 @@ export type Window = {
   end: number;
   share: number;
 };
+export type Workshop = {
+  id: string;
+  style: string;
+  position: number;
+  title: string;
+  goal: string;
+  prerequisite: string;
+  action: string;
+  listen: string;
+  check: string;
+  pitfall: string;
+  exception: string;
+  hint: string;
+  reference: string;
+  section: string;
+  url: string;
+  source: string;
+  pair: string;
+  study: string;
+  next_id: string;
+  index_version: string;
+};
+export type WorkshopAudio = {
+  clips: Array<CoachClip>;
+  seconds: number;
+  bpm: number;
+  prompt: string;
+};

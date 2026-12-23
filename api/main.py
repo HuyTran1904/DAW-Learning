@@ -18,6 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
+from .labs37 import router as workshops_router
 from . import classroom as service
 from . import review, coaching, mix_coach, lessons, midi, studio, analyzer, listening, backups, practice
 from coach import abx_history
@@ -388,6 +389,7 @@ def create_app(path: Path) -> FastAPI:
     async def manifest(request: Request, split: int) -> projects.Receipt:
         return await run_in_threadpool(projects.receipt,await request.body(),split)
 
+    api.include_router(workshops_router)
     app.include_router(api)
     if BUILD.is_dir():
         app.mount("/assets", StaticFiles(directory=BUILD/"assets"), name="assets")

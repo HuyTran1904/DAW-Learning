@@ -414,3 +414,6 @@ tests/teaching_openstudio35.tsv có 50 câu do người phát triển viết. T�
 dayRed23 có hai unit lỗi trước sửa. daysBuild23 lint, TypeScript, build và 39 unit qua. dayPC23 qua 3/3 Edge. Thử bốn lần tự đánh giá trên hai ngày bằng đồng hồ trong Playwright, so sánh bằng bàn phím và hỏi lịch lần nữa sau khi sửa đánh giá. Chỉ bốn lượt mở bài gọi API hỏi đáp. Hai nhãn trên ảnh two-days.png ở 1366×768 hiển thị đúng thứ tự với ngày và chữ riêng. Thử nghiệm này kiểm tra xử lý lịch, không đo hiệu quả học trên người thật.
 
 3.6 ed01cb3 · full36 mất 469,16 s, 2632 qua, 2 cảnh báo. pc36 Edge 131 qua 9,7 phút, gồm zoom 125% và 150%. Kết quả giao diện dùng bundle 3.6. Các tệp bài tập mới chưa vào bundle này.
+
+## 3.7 · 2026-12-23
+labs37 13 qua. inventory37 kiểm 508/508 thẻ nền, 220 FL, 440 đổi chủ đề, dev 150/150 và FL 149/150 như 3.6. workshopPC lỗi chọn hai dòng small, routes37 qua 5/5. Ảnh cho thấy khoảng trống thừa, đã sửa CSS. layout37 qua web và 9/9 Edge với hai worker, ảnh results/*/final.png và listen.png. live37 chạy thử trên Edge. Kiểm nguồn ở API khi mở, phát và tải. Chưa xác nhận từng URL thủ công.

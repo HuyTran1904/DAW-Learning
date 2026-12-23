@@ -23,10 +23,12 @@ function words(value: string) {
 }
 
 export function StudyShelf({
+  workshops,
   choose,
   daw,
   disabled,
 }: {
+  workshops: ()=>void;
   choose: (card: StudyCard) => void;
   daw: string;
   disabled: boolean;
@@ -151,6 +153,7 @@ export function StudyShelf({
         <div className="shelfHeader">
           <BookOpen aria-hidden="true" size={23} />
           <h3>Chọn bài cùng Coach</h3>
+          <button type="button" onClick={()=>{modal.current?.close();workshops()}}>Lộ trình theo dòng nhạc</button>
           {cards && (
             <button
               type="button"

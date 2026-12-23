@@ -1064,3 +1064,5 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [ ] Kiểm kê thấy 22 bài gắn kỹ năng Genre, nhóm 15 fl-style, các chương riêng về pocket, đảo bè, vocal và bass. Thiếu chuỗi thực hành cùng đầu ra, đặc biệt Neo-Soul và Ballad. Tận dụng nguồn đang có và viết bài thực hành riêng.
 
 - 3.6 · full36 2632 passed, hai cảnh báo thư viện. pc36 131/131 Edge, gồm zoom 125%, 150%. Hai cổng MRR vẫn FAIL. Dữ liệu đo nằm dưới .local-grading/road40/3.6.
+
+- 3.7 · PARTIAL · 35 bài, 10 cặp A/B và MIDI. Đã đi hết năm lộ trình. Chờ duyệt chuyên môn. labs37 13 qua. inventory37 kiểm 508/508 thẻ nền, 220 FL, 440 đổi chủ đề, dev 150/150 và FL 149/150 như 3.6. workshopPC lỗi chọn hai dòng small, routes37 qua 5/5. Ảnh cho thấy khoảng trống thừa, đã sửa CSS. layout37 qua web và 9/9 Edge với hai worker, ảnh results/*/final.png và listen.png. live37 chạy thử trên Edge. Kiểm nguồn ở API khi mở, phát và tải. Chưa xác nhận từng URL thủ công.
