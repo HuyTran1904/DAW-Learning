@@ -745,7 +745,7 @@
   },
   "fl-midi-export": {
     "section": "MIDI",
-    "binding": "070a38429b3277dd48c0ddf81ce8cbbffce299acc35a6a4a9d2d7107ef4935ab",
+    "binding": "b65418cbf6d7ffb4e3ccc6f7cf11fa55a00d7645a7f357f6495b8037ff696b0a",
     "checksum": "a61e446f5ab9afba48b3e8c9905d90ce0e2306903e4e4dab19e967955060f60d",
     "retrieved_at": "2026-12-20T07:02:05.091116+00:00",
     "objective": "Kiểm tra tệp MIDI sau khi xuất",
@@ -985,7 +985,7 @@
   },
   "fl-export": {
     "section": "Split mixer tracks",
-    "binding": "18398bb932ef148bf27c02a2545c7edc39ec38aaf5e0cd981d64fa7f7b444150",
+    "binding": "4c835fcfac1f4026bd13ec01451f272d09eba41c97209a6cf2714c2b972aabb3",
     "checksum": "bc84116d2d99cab55c0cf7c7fb10a08265f944cf34cd88e2ca72b415d53741b4",
     "retrieved_at": "2026-12-20T12:31:04.622526+00:00",
     "objective": "Kiểm tra mốc đồng bộ khi xuất từng Insert",

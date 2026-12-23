@@ -190,3 +190,12 @@ def test_short_requests_keep_editors_distinct_from_theory(tmp_path: Path, questi
     for text in (question, fold(question)):
         hits = kb.search(text, tmp_path, daw="FL Studio")[1]
         assert hits and hits[0]["id"] == expected, [hit["id"] for hit in hits]
+
+@pytest.mark.parametrize("question,expected", [
+    ("Trong librosa muốn tìm nhịp chứ không lấy từng đầu nốt", "mir-beat"),
+    ("Trong librosa cần phát hiện đầu tiếng thay vì lấy phách", "mir-onset"),
+    ("Trong librosa muốn lấy mọi đầu nốt, không lấy nhịp", "mir-onset"),
+])
+def test_onset_and_beat_contrasts(tmp_path: Path, question: str, expected: str) -> None:
+    for text in (question, fold(question)):
+        assert kb.search(text, tmp_path)[1][0]["id"] == expected

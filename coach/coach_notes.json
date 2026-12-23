@@ -1012,8 +1012,8 @@
     "daw": "FL Studio",
     "skill": "Saving and exporting",
     "genres": [],
-    "note": "Giữ bản sao project trước khi xuất MIDI. Mở File → Export → MIDI file để xuất dữ liệu nốt. Thử nhập lại và kiểm tra kênh, cao độ và nhịp. MIDI không mang theo âm thanh đã mix.",
-    "revision": "291afdb064520c3fbe3cf6e9c987c7f419cd5c5d1842e4eb8f42a2c7a4771c05",
+    "note": "Chỉ một câu đàn thì chọn Export as MIDI file trong menu Piano roll. Với cả dự án nhiều kênh, lưu và mở bản sao trước. Tools → Macros → Prepare for MIDI export thay nhạc cụ bằng MIDI Out. Chọn MIDI khi xuất rồi nhấn Start. Không ghi đè dự án gốc.",
+    "revision": "4c97ee5a3b7d9ae28191d2ca1fa5e72c805b3b91146532f4bb6e4d9a74157969",
     "review": "Codex · locator and original listening exercise, no expert review",
     "status": "editorial",
     "rights": {

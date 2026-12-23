@@ -31,3 +31,15 @@ def test_export_format_and_scope(tmp_path: Path, q: str, source: str) -> None:
 def test_export_in_other_workstation(tmp_path: Path) -> None:
     reply = coach(Question(question="Export WAV trong Ableton Live"), root=tmp_path)
     assert not any(s.id.startswith("fl-") for s in reply.sources)
+
+@pytest.mark.parametrize("question,steps", [
+    ("Xuất WAV riêng từng insert trong Mixer", ("WAV", "Split mixer tracks", "Start")),
+    ("Xuất MIDI nhiều kênh trong FL", ("bản sao", "Prepare for MIDI export", "MIDI Out", "ghi đè")),
+    ("Xuất MIDI một câu trong Piano roll", ("Piano roll", "Export as MIDI file")),
+])
+def test_export_action_teaches_reversible_steps(tmp_path: Path, question: str, steps: tuple[str, ...]) -> None:
+    reply = coach(Question(question=question, daw="FL Studio"), root=tmp_path)
+    assert all(step in reply.next_action for step in steps)
+    assert reply.verify and reply.limitations
+    if "Prepare for MIDI export" in reply.next_action:
+        assert reply.next_action.index("bản sao") < reply.next_action.index("Prepare for MIDI export")

@@ -553,9 +553,19 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     if ("Parameters" in found and {"fader", "thanh truot", "can gat"}.intersection(spans)
             and {"giu", "ranh", "doc lap", "khong dung", "khong dong"}.intersection(spans)):
         found.pop("Creating Automation Clips", None)
-    if ("librosa.onset.onset_detect" in found and {"dau not", "dau tieng", "diem tan cong"}.intersection(spans)
-            and not {"bpm", "tempo", "beat track", "dem phach", "tim phach"}.intersection(spans)):
-        found.pop("librosa.beat.beat_track", None)
+    if "librosa.onset.onset_detect" in found and "librosa.beat.beat_track" in found:
+        # A beat grid and note attacks need not coincide. Preserve which
+        # signal the student explicitly excludes, even when it comes first.
+        exclude = r"\b(?:khong|thay vi)(?: \w+){0,4} "
+        attack = r"(?:dau not|dau tieng|dau am|diem tan cong|onset)\b"
+        pulse = r"(?:bpm|tempo|nhip|phach|beat)\b"
+        if re.search(exclude + attack, task):
+            found.pop("librosa.onset.onset_detect")
+        elif re.search(exclude + pulse, task) or (
+            re.search(r"\b" + attack, task)
+            and not {"bpm", "tempo", "beat track", "dem phach", "tim phach"}.intersection(spans)
+        ):
+            found.pop("librosa.beat.beat_track")
     if "Split mixer tracks" in found and not re.search(r"\b(?:xuat|render|export|tach)\b",action_words(original)):
         found.pop("Split mixer tracks")
     if "The 12-Bar Blues · 12.4" in found and {"vong", "dem o", "12 o", "muoi hai"}.intersection(spans):
