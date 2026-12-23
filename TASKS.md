@@ -1176,3 +1176,7 @@ IN_PROGRESS. 9b91423 đã sửa R01–R12. Bộ đầy đủ phát hiện lỗi 
 ## 5.8 · từ f63b964
 
 R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 40 hội thoại, thêm 16 đối chứng. Xem BENCHMARK.md. Ngoại tuyến tiếp tục là mặc định, 24 câu trong panel58.tsv chưa có xác nhận độc lập. check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy cho AI. web58 unit 54/54, lint, typecheck, build và show58 PASS. flows58 16/16 bật cờ điều khiển, một worker. Bộ đầy đủ trước đó để cờ tắt. Đã dỡ model CPU thử trước khi mở Edge.
+
+## 5.9 · từ c65afb4
+
+C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên bản, sao lưu và phục hồi. Số liệu trong DATA.md. Kiểm được tải kỹ thuật tới 62.500. Chưa chứng minh chống mọi paraphrase, bản dịch hoặc phân loại quyền ở quy mô đó. legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migration59 590, retry59 ghi thêm 0. legacyInv59 454 cùng một tác giả. backup59, restore59, integrity59 cùng fingerprint. stressFix59 đủ 4 cỡ qua. web59 unit 54, build và show59 PASS.

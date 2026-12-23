@@ -15,3 +15,7 @@ pc571 156/159 trong 12,1 phút. Trượt aural35, lesson-requests35 và recordin
 ## 5.8 · từ f63b964
 
 check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy cho AI. web58 unit 54/54, lint, typecheck, build và show58 PASS. flows58 16/16 bật cờ điều khiển, một worker. Bộ đầy đủ trước đó để cờ tắt. Đã dỡ model CPU thử trước khi mở Edge.
+
+## 5.9 · từ c65afb4
+
+legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migration59 590, retry59 ghi thêm 0. legacyInv59 454 cùng một tác giả. backup59, restore59, integrity59 cùng fingerprint. stressFix59 đủ 4 cỡ qua. web59 unit 54, build và show59 PASS.

@@ -15,3 +15,7 @@ IN_PROGRESS. 9b91423 đã sửa R01–R12. Bộ đầy đủ phát hiện lỗi 
 ## 5.8 · từ f63b964
 
 R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 40 hội thoại, thêm 16 đối chứng. Xem BENCHMARK.md. Ngoại tuyến tiếp tục là mặc định, 24 câu trong panel58.tsv chưa có xác nhận độc lập.
+
+## 5.9 · từ c65afb4
+
+C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên bản, sao lưu và phục hồi. Số liệu trong DATA.md. Kiểm được tải kỹ thuật tới 62.500. Chưa chứng minh chống mọi paraphrase, bản dịch hoặc phân loại quyền ở quy mô đó.

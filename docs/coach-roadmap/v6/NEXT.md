@@ -15,3 +15,7 @@ Tiếp tục 5.8 với bộ phát triển mới. Giữ model tắt khi đang ch�
 ## 5.8 · từ f63b964
 
 Dựng lại lô gốc bằng tools.road40 5.3 legacy59 probe tools.editor57. Kiểm kê bằng tools.train5 audit. Không đưa các hội thoại phát triển vào huấn luyện.
+
+## 5.9 · từ c65afb4
+
+Kho .corpus6/editorial.sqlite3 version 1, bản sao before60. Tiếp tục 6.0, không gán thể loại cho 318 mục cũ và không đổi tác giả để ép chia tập.

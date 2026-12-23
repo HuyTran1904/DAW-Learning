@@ -15,3 +15,7 @@ P1 R13 đã sửa sau 9b91423. Mẫu câu lý thuyết có hai hợp âm không 
 ## 5.8 · từ f63b964
 
 R14 P1. Phân loại cũ thiếu bằng chứng và số liệu sử dụng. red58 1 trượt, 8 qua. first58 120/120. R15 P1. comparison58 còn 4 yêu cầu phát lại và hỏi lý do. Đã sửa dựa vào động từ và ngữ cảnh. Giữ nguyên bộ câu và điểm chấm.
+
+## 5.9 · từ c65afb4
+
+D01 P1 bộ đọc cũ từ chối tệp 61.949.560 byte, bộ mới chia 32 phần. red59 thiếu module, units59 14 qua 1 trượt, stress59 lỗi unpack khi có nhiều nhóm. Đã sửa vòng lặp Counter. D02 chưa có nhóm độc lập với kho thật, chặn chia.
