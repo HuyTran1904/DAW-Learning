@@ -966,3 +966,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-23 · Đỉnh nội suy của WAV
 - [x] d9441c7 tách kỹ thuật khỏi số đo. Tích hợp coach.acoustics.interpolated_peak vào API Coach. Giữ đỉnh mẫu khi chỉ hỏi đỉnh mẫu. Kiểm cả kênh, đoạn, độ dài clip, chênh lệch A/B, tệp im lặng, mục tiêu và đổi bản thu khi hỏi tiếp. interRed23 có 6 ca lỗi. interFix23 qua 25, interFull23 qua 50, interPC23 qua 4 ca Edge. Xem ảnh interpolated.png và pedal.png.
 - [ ] Phép đo nội suy chưa hiệu chuẩn dBTP. Đối chiếu bằng meter độc lập sau limiter. Cần đánh giá P3 và chạy lại toàn bộ.
+
+## 2026-12-23 · Cách hỏi nhạc lý của người mới
+- [x] 97cba3d lưu đo WAV. beginnerBase23 đúng 34/60. beginnerTryC23 đạt 60/60. Phân biệt thử với thứ, tên nốt với từ trong câu nói, số chỉ nhịp với vị trí đo. meterRed23 tái hiện 4 lỗi, meterFix23 qua 42. meterFull230–3 qua 2.455 ca trước sửa thêm cách viết tên nốt và ký âm. notationRed23 sai 3/5, notationFix23 còn 1, notationFixB23 qua 5/5.
+- [x] probesAgain23 trên 177 câu mở đạt 177/177 khi bỏ dấu, thêm lời dẫn hoặc thêm yêu cầu ví dụ sau bài compressor. 157/157 khi đặt FL Studio, loại các nhóm phần mềm khác và thư viện lập trình. Không tính là đánh giá độc lập.
+- [ ] productionBase23 còn 13/48 câu phòng thu sai nguồn đầu. Tiếp tục sửa và đánh giá lại.

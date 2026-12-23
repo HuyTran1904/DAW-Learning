@@ -150,9 +150,14 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
     """Recognize a notated example in any key, including Vietnamese fixed do."""
     inversion = re.search(r"\b(?:the dao|dao may|dao thu|dao mot|dao hai|dao [12])\b", query)
     # Lowercase do/re are also common Vietnamese words. Only interpret these
-    # spellings as notes inside a question explicitly about inversion.
+    # spellings inside an explicit inversion, interval, or list of roots.
     spelled = re.sub(r"\b(do|re)\b", lambda m: m[0].title(), text) if inversion else text
-    if " quang " in query:
+    if " goc " in query and " chuoi " in query:
+        spelled = re.sub(r"\b((?:qua|tu|roi|va) )(do|re)\b",
+                         lambda m: m[1] + m[2].title(), spelled)
+    if " quang " in query or " khoang tu " in query:
+        spelled = re.sub(r"\b((?:len|xuong|den|toi) )(do|re)\b",
+                         lambda m: m[1] + m[2].title(), spelled)
         spelled = re.sub(r"\b(tu )(do|re)(?= (?:len|xuong|den|toi)\b)",
                          lambda m: m[1] + m[2].title(), spelled)
     pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(spelled)]
@@ -167,6 +172,9 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
         return set()
     first=pitches[0]
     offsets=tuple((pitch-first)%12 for pitch in pitches)
+    if (len(pitches) >= 4 and " goc " in query
+            and all((a - b) % 12 == 7 for a, b in zip(pitches, pitches[1:]))):
+        return {"The Circle of Fifths Progression"}
     if len(pitches) == 4 and offsets == (0, 6, 0, 6) and " quang " in query:
         return {"Augmented and Diminished Intervals"}
     if len(pitches)==2 and offsets[1]==0 and re.search(

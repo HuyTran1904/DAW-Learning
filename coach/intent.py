@@ -242,7 +242,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("export","fl-midi-export")
     # Sending written notes to a different program is distinct from
     # rendering stems. A WAV request must still follow the audio route.
-    if (has("chuyen|xuat|export|gui|mang") and has("not nhac|cac not|du lieu not|not trong piano roll|phan not")
+    if (has("chuyen|xuat|export|gui|mang") and has("not nhac|cac not|du lieu not|not trong piano roll|phan not|do dai not|truong do not")
             and has("phan mem khac|daw khac|may khac|chuong trinh khac")
             and not has("wav|mp3|flac|ogg|audio|stem|stems|audacity|ableton|nhap|import")):
         return lesson("export", "fl-midi-export")
@@ -255,7 +255,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                  and has("kenh|duong|tracks?|inserts?|mixer"))
         if (has("stems?") or split) and (audio or not has("midi")):
             return lesson("stems","fl-export")
-        if audio or (has("ca bai|toan bai|bai hoan chinh|full song") and not has("midi")):
+        if audio or (has("ca bai|toan bai|bai hoan chinh|full song|ban nhac day du|toan bo bai|toan bo playlist") and not has("midi")):
             return lesson("render","fl-render")
     # A named Piano roll tool is more specific than its target (a pattern,
     # a selection or incoming MIDI). Let retrieval check the DAW and source.
@@ -308,7 +308,8 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     # about the recording monitor path, not the finished vocal balance.
     editing_take = has("comping|cat nho|ghep (?:nhieu )?take|ghep cau hat")
     cue = has("tai nghe|headphones?|trong tai") and recording("thu|ca si|nguoi hat|hat gong|cue mix")
-    if (has("vocal|giong hat|lead") and not has("reverb|delay")
+    backing_level = has("nhac dem|nhac nen|tieng dem") and has("ha|giam|keo xuong|nho xuong")
+    if (has("vocal|giong hat|lead") and not (has("reverb|delay") or backing_level)
             and has("chim|nho|khong ro|che") and not (editing_take or cue)):
         return lesson("vocal","pop-bvs","clarify")
     return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, scale_input=scale_input,
@@ -385,6 +386,9 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
     direction = r"(?:3\s*-\s*2|2\s*-\s*3)"
     q=re.sub(rf"\b((?:son )?clave)\s+{direction}(?![\w:-]|[.,]\d|\s*(?:giay|s)\b)", r"\1", q)
     q=re.sub(rf"(?<![\w:.,-]){direction}\s+((?:son )?clave)\b", r"\1", q)
+    # A meter after "ô nhịp" describes its contents. Do not take the
+    # numerator as a bar index, even when a tempo map is available.
+    q, meters = re.subn(r"\bo nhip\s+[1-9]\d?\s*/\s*(?:1|2|4|8|16|32)\b", "so chi nhip", q)
     # Only ratios attached to a counterpoint term describe voices.
     # Keep any separate listening position (including malformed mm:ss) intact.
     q=re.sub(r"\b(?:doi am|counterpoint)\s+[124]\s*:\s*1(?![\w:]|[.,]\d)", " ", q)
@@ -448,6 +452,8 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
                 or re.search(r"\d:|:\d|[.,]\d|\d+\s*(?:va|hoac)\s*\d+",rest)
                 or points and re.search(r"(?:\b(?:va|hoac|toi|den)\s*\d|\d\s+(?:va|hoac)\b|-\s*\d)",rest)):
             return unclear()
+    if meters and not points and (review or has("mono|stereo|rms|lufs|peak|tep nay|file nay")):
+        return unclear("Số chỉ nhịp chưa cho biết muốn đo ô nào. Nêu số thứ tự ô hoặc khoảng giây.")
     if review:
         return Intent(text, review, "measure", time=points, personal=True)
     # Keep explicit time selections and requests to measure the learner's file.

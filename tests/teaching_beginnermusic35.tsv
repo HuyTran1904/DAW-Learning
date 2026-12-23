@@ -1,0 +1,61 @@
+source	goal
+mt-tuplets	Em muốn học về bộ ba tiết tấu. Em nên thử thế nào?
+mt-tuplets	Em muốn học về ba nốt mỗi phách. Em nên thử thế nào?
+mt-minorkeysignatures	Em muốn học về hóa biểu giọng thứ. Em nên thử thế nào?
+mt-invertedtriads	Hợp âm trưởng hoặc thứ mà em chuyển nốt giữa xuống bass thì đó là thể đảo mấy?
+mt-simplesuschords	Vì sao nghe hợp âm sus2 lại khó đoán ngay trưởng hay thứ?
+mt-dotsandties	Hai nốt cùng tên ở hai ô nhịp được nối bằng một đường cong thì đánh mấy lần?
+mt-tuplets	Cùng trong một phách mà có số 3 viết trên nhóm nốt móc đơn thì phải đếm ra sao?
+mt-durationalsymbols	Trong một ô nhịp 4/4 có thể điền bao nhiêu nốt móc đơn cho vừa?
+mt-meter	Nhịp kép và nhịp đơn khác nhau ở cách chia nhỏ từng phách như thế nào?
+mt-commonrhythmicnotationerrors	Viết các nốt móc đơn thành cụm ra sao để nhìn thấy rõ chỗ bắt đầu mỗi phách?
+mt-timesignature	Gặp nhịp 6/8 thì số 8 cho biết đơn vị nốt nào?
+mt-halfstepsandwholesteps	Tại sao khoảng từ Mi lên Fa ngắn hơn từ Đô lên Rê trên phím trắng?
+mt-minorscales	Vì sao trong giọng thứ có lúc cả bậc sáu lẫn bậc bảy được nâng lên?
+mt-triadsintroduction	Chỉ hạ nốt giữa của một hợp âm trưởng xuống nửa cung thì có thành hợp âm thứ được không?
+mt-diatonicchordsinmajor	Nếu chỉ dùng phím trắng của Đô trưởng thì hợp âm trên bậc bảy có tính chất gì?
+mt-harmonicrhythm	Tốc độ bài vẫn như cũ mà cứ hai phách lại thay một hợp âm, sao nghe như gấp hơn?
+mt-cadences	Khi muốn kết câu thật dứt khoát thì để V về I khác dừng ở V ra sao?
+mt-shorterprogressionsfromthecircleoffifths	Trong jazz người ta nói hai năm một là vòng gì, sao lại hay về một?
+mt-circleoffifths	Một chuỗi đi từ La qua Rê rồi Sol và Đô thì các gốc di chuyển theo quãng mấy?
+mt-harmonicfunction	Nhóm hợp âm nào có tác dụng chuẩn bị trước khi đến hợp âm át?
+mt-bestsellerprogression	Tại sao vòng 1 5 6 4 rất hay xuất hiện trong nhạc pop?
+mt-subtonicviiinpopmusic	Hợp âm trưởng có gốc thấp hơn chủ âm một cung trong nhạc pop ghi ra sao?
+mt-passingtones	Chơi ba nốt liền bậc cùng chiều, nếu nốt thứ hai nằm ngoài phần đệm thì gọi là nốt gì?
+mt-neighbortones	Rời nốt của hợp âm một bước rồi quay về chính nốt đó có phải là nốt thêu không?
+mt-appoggiatura	Nốt nghịch được nhấn mạnh, đến bằng bước nhảy và giải bằng bước nhỏ có tên là gì?
+mt-anticipation	Nếu hát nốt của hợp âm kế trước lúc đàn chuyển hợp âm thì đó là kiểu nốt gì?
+mt-suspension	Tại sao một nốt giữ từ phách trước lại trở nên nghịch khi đổi hợp âm và phải giải xuống?
+mt-escapetone	Đi vào bằng bước nhỏ rồi thoát khỏi nốt ngoài hợp âm bằng bước nhảy ngược hướng thì gọi là gì?
+mt-motivesection	Bao nhiêu nốt mới tạo thành một mô típ có thể nhận ra khi nghe lại?
+mt-fragmentsection	Chỉ giữ đuôi của một ý nhạc ngắn rồi lặp đi lặp lại có phải là phân mảnh không?
+mt-subphrase	Nghe một câu nhạc có hai vế nhỏ thì xác định ranh giới giữa hai vế ở đâu?
+mt-periodform	Cặp câu trước gợi hỏi câu sau trả lời thường kết khác nhau thế nào?
+mt-sentencestructure	Câu nhạc có hai ô giới thiệu ý, hai ô lặp rồi bốn ô phát triển thuộc kiểu cấu trúc nào?
+mt-aabaform	Tại sao trong dạng A A B A đoạn B thường tạo cảm giác đổi không khí?
+mt-elision	Hai câu có thể dùng chung một ô nhịp khi kết câu này cũng là mở đầu câu kia không?
+mt-modemixturesection	Tại sao hợp âm Fa thứ có thể xuất hiện trong một bài ở Đô trưởng mà chưa đổi tông?
+mt-jazzchordbasics	Khi đọc hợp âm jazz thì số 9, 11, 13 khác nốt 2, 4, 6 ở cách gọi thế nào?
+mt-howtowritejazzchords	Em muốn tự tìm các nốt phải bấm cho một hợp âm chín trong jazz thì bắt đầu ở đâu?
+mt-howtoanalyzejazzchords	Nếu được cho một chồng nốt jazz đã bỏ âm gốc thì đoán tên hợp âm dựa vào đâu?
+mt-jazzchordvoicings	Trong hợp âm jazz có thể để tay trái lo nốt gốc còn tay phải giữ nốt ba và bảy không?
+mtlab-tonicize	Một hợp âm được nghe như chủ âm chỉ trong khoảnh khắc có phải là chuyển hẳn sang tông khác?
+mtlab-apply	Muốn dẫn về hợp âm bậc hai thì tìm hợp âm át của chính nó như thế nào?
+mtlab-pivot	Nếu hợp âm thuộc cả giọng cũ và giọng mới thì dùng nó làm cầu chuyển điệu được không?
+mtlab-direct	Đang hết câu mà nhảy hẳn sang tông mới không dùng hợp âm chung thì có được không?
+mtlab-layers	Có mấy kiểu kết cấu nếu nghe theo số bè độc lập của bản nhạc?
+mtlab-offbeat	Nếu em đánh phần đệm vào chỗ nằm giữa hai phách chính thì gọi đó là gì?
+fl-quant	Trong FL làm sao căn những nốt hơi muộn về gần phách mà không mất độ nhún?
+fl-piano	Trong Piano roll muốn dời cả câu bass ra sau tiếng kick một chút để thử cảm giác nhịp
+fl-automation	Trong FL em muốn tiếng pad lớn dần qua hai ô rồi lại hạ xuống ở ô sau
+fl-balance	Em muốn nhạc đệm hạ nhỏ đúng một câu để giọng hát nổi lên trong FL mà không đổi fader chính
+fl-route	Trong FL đường tín hiệu từ kênh vocal qua send rồi mới tới Master đi như thế nào?
+fl-midi-export	Muốn chuyển cao độ và độ dài nốt từ FL sang DAW khác nhưng không cần mang tiếng nhạc cụ thì lưu gì?
+fl-render	Từ Playlist FL muốn xuất bản nhạc đầy đủ chứ không chỉ phần Pattern đang chọn thì làm thế nào?
+fl-edit	Trong Piano roll muốn chỉ sửa một nốt mà không kéo theo các nốt đang chọn thì bấm gì?
+fl-record	Vì sao FL báo nhận phím MIDI, đàn có tiếng mà dừng ghi lại chẳng có nốt?
+fl-fold	Em nghe trên tai nghe stereo, muốn thử gộp hai bên thành một trong FL thì dùng nút nào?
+fl-midi	Đàn MIDI qua USB đang sáng nguồn nhưng FL không nhận được phím thì cần bật đầu vào nào?
+fl-fpc	Trong FPC muốn đổi cao độ MIDI dùng để kích một pad sang phím khác thì làm cách nào?
+fl-strum	Trong FL muốn các nốt của hợp âm vào cách nhau một chút từ thấp lên cao thì làm sao?
+fl-velocity	Không thay vị trí nốt, em muốn nhấn tiếng hi-hat ở một vài bước trên Channel Rack

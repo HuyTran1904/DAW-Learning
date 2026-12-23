@@ -164,3 +164,14 @@ def test_all_task_facets_can_reach_the_fts_section_index() -> None:
 def test_requested_gesture_beats_incidental_chord_context(tmp_path: Path, text: str, source: str) -> None:
     for prompt in (text, fold(text)):
         assert kb.search(prompt, tmp_path, daw="FL Studio")[1][0]["id"] == source
+
+@pytest.mark.parametrize("text,source", [
+    ("Một chuỗi đi từ La qua Rê rồi Sol và Đô thì các gốc di chuyển theo quãng mấy?", "mt-circleoffifths"),
+    ("Tại sao khoảng từ Mi lên Fa ngắn hơn từ Đô lên Rê trên phím trắng?", "mt-halfstepsandwholesteps"),
+    ("Vì sao người đọc khó nhìn ra từng phách khi em nối đuôi các nốt xuyên qua giữa ô nhịp?", "mt-commonrhythmicnotationerrors"),
+    ("Em muốn học về bộ ba tiết tấu. Em nên thử thế nào?", "mt-tuplets"),
+    ("Bộ ba thứ khác bộ ba trưởng ở đâu?", "mt-triadsintroduction"),
+])
+def test_notation_is_not_an_edit_in_the_preferred_workstation(tmp_path: Path, text: str, source: str) -> None:
+    for question in (text, fold(text)):
+        assert kb.search(question, tmp_path, daw="FL Studio")[1][0]["id"] == source

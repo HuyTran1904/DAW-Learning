@@ -99,14 +99,14 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         ("dự án|project|flp","thư mục|folder|lưu riêng|chỗ riêng|lưu|tách","ghi âm|thu âm|bản ghi|bản thu|audio|đã thu|tệp thu"),
         ("fl studio|fl|flp","thư mục|folder","ghi âm|thu âm|bản ghi|bản thu"),
     ],
-    "Tonicization":[("chủ âm|âm chủ|chủ mới","tạm|tạm thời|thoáng qua|trong chốc lát")],
+    "Tonicization":[("chủ âm|âm chủ|chủ mới","tạm|tạm thời|thoáng qua|trong chốc lát|khoảnh khắc|chốc lát|trong thời gian ngắn")],
     "Irregular Resolutions of Secondary Chords":[("át phụ|át thứ cấp|secondary dominant","lệch đích|chệch đích|rẽ hướng|giải lừa|không về|không tới|không đến")],
     "Block Chord Accompaniments":[("đệm|đánh hợp âm","nốt|phím","cùng lúc|cùng một lúc|cùng thời điểm|cùng một thời điểm|cùng vang")],
-    "Writing Secondary Dominants":[("hợp âm át phụ|át phụ|át thứ cấp|secondary dominant","viết|lập|xây|tìm|dựng|đi đến|dẫn vào|đặt")],
+    "Writing Secondary Dominants":[("hợp âm át|âm át|át âm","của nó|của chính nó|của bậc|của hợp âm","tìm|dựng|viết|dẫn"),("hợp âm át phụ|át phụ|át thứ cấp|secondary dominant","viết|lập|xây|tìm|dựng|đi đến|dẫn vào|đặt")],
     "The Neapolitan Chord":[("napoli|neapolitan","thế đảo|đảo một|đảo 1|bass|nốt trầm")],
     "Descending Chromatic Bass Lines":[("bass|bè trầm|đường trầm","đi xuống|hạ dần|trượt xuống|giảm dần","nửa cung|bán cung|chromatic")],
     "Modulations Without Pivot Chords":[("không qua|không dùng|không có|không cần|bỏ qua|không sử dụng","hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord")],
-    "Modulations with Diatonic Pivot Chords":[("hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord","chuyển giọng|đổi giọng|chuyển điệu|sang giọng")],
+    "Modulations with Diatonic Pivot Chords":[("giọng cũ|tông cũ","giọng mới|tông mới","hợp âm","thuộc|dùng chung|cầu|chung"),("hợp âm chung|hợp âm bản lề|hợp âm cầu nối|pivot chord","chuyển giọng|đổi giọng|chuyển điệu|sang giọng")],
     "The Fully Diminished Seventh as Pivot Chord":[("bảy giảm|7 giảm|diminished seventh","đối xứng|đổi giọng|chuyển điệu|chuyển giọng|đồng âm")],
     "Polychords":[("hai hợp âm|hai bộ ba|2 hợp âm|hai triad","cùng lúc|cùng một lúc|cùng thời điểm|cùng một thời điểm|đồng thời|chồng lên|cùng vang")],
     "Arpeggiated Accompaniments":[("đệm|tay trái|tay phải","lần lượt|từng nốt một|từng nốt nối tiếp|nối tiếp nhau","hợp âm|chord|nốt"),("đệm rải|rải hợp âm|arpeggio|rải từng nốt","đệm|bass giữ|nốt bass dài|bè trầm giữ|nền trầm|tay trái|tay phải")],
@@ -162,14 +162,15 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Change Speed and Pitch · Speed Multiplier":[
         ("băng|tốc độ|tiếng|phát","nhanh gấp đôi|chạy nhanh|chạy chậm|nhanh hơn|phát nhanh","lên tông|lên cao|cao lên|đổi cao độ|xuống tông|thấp xuống"),
     ],
-    "Half Steps and Whole Steps":[("phím|phím đàn","sát cạnh|sát bên|cạnh bên|liền kề|kề nhau|ngay cạnh","bao nhiêu cung|mấy cung|bán cung|nửa cung"),
+    "Half Steps and Whole Steps":[("mi lên fa|mi tới fa|si lên đô|si tới đô","ngắn hơn|phím trắng|khoảng cách","khoảng|cung|bước"),("phím|phím đàn","sát cạnh|sát bên|cạnh bên|liền kề|kề nhau|ngay cạnh","bao nhiêu cung|mấy cung|bán cung|nửa cung"),
         ("một cung|nguyên cung|1 cung|cả cung","nửa cung|bán cung|bán âm","phím|đàn|piano|bao nhiêu|mấy|bằng")],
     "Pitch":[("âm cao|âm thấp|cao thấp|cao độ|độ cao","tần số|dao động|rung nhanh|rung chậm")],
     "Notation":[("khóa nhạc|khóa sol|khóa fa|khóa đô|khóa trên khuông","dòng kẻ|khe|dòng nhạc|đọc nốt|tên nốt|vị trí nốt|khuông")],
     "Octave Registers":[("cùng tên|đều tên|tên nốt|cùng là đô|cùng nốt","số phía sau|số sau|con số|số bên cạnh|đánh số|khác số|quãng tám")],
     "Accidentals":[("dấu thăng|dấu giáng|dấu bình|dấu hóa","trước nốt|trước một nốt|hết ô|ô tiếp|qua vạch|còn hiệu lực|tác dụng|hủy dấu")],
     "Analyzing Chords":[(_CHORD,"nốt gốc|âm gốc|gốc hợp âm","quãng tám|quãng 8|tìm|xác định|nhận ra|sắp lại|thu gọn")],
-    "Texture":[("giai điệu|đường bè|bè giai điệu","độc lập|song song|đệm theo","nhiều|cùng vang|cùng lúc|có đệm|một bè")],
+    "Afterbeats and Offbeats":[("phần đệm|đệm|nhấn|gõ|đánh","giữa hai phách|giữa các phách|giữa phách","chính|lớn|nhịp|tiếng")],
+    "Texture":[("kết cấu|kết cấu nhạc|lớp nhạc","độc lập|bè|giai điệu"),("giai điệu|đường bè|bè giai điệu","độc lập|song song|đệm theo","nhiều|cùng vang|cùng lúc|có đệm|một bè")],
     "Form in pop/rock music – Formal functions":[("điệp khúc|chorus|hook","đoạn mới|đoạn khác|đoạn nối|cầu nối|tương phản","quay lại|trở lại|cuối bài|lần cuối|cuối cùng")],
     "Minor Key Signatures":[("dấu thăng|dấu giáng|dấu hóa","đầu khuông|đầu bản|đầu bài|sau khóa|đầu dòng|sau dấu khóa","thứ|minor"),("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","thứ|minor")],
     "Major Key Signatures":[("dấu thăng|dấu giáng|dấu hóa","đầu khuông|đầu bản|đầu bài|sau khóa|đầu dòng|sau dấu khóa","trưởng|major"),("hóa biểu|bộ dấu hóa|dấu hóa ở đầu","trưởng|major")],
@@ -319,14 +320,14 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "How to Write Jazz Chords":[("xếp|viết|dựng|thành lập","hợp âm chín|hợp âm 9|hợp âm jazz|nốt chín|át chín")],
     "Introduction to Triads":[("hai nốt|2 nốt|hai âm|hai quãng","xếp|chồng|thêm","quãng ba|quãng 3","nốt gốc|âm gốc|hợp âm gì"),
         ("ba âm|ba nốt|bộ ba|tam âm","giảm|tăng|chồng quãng ba|chồng lên|chồng hai quãng|trưởng|thứ")],
-    "The Subtonic VII Chord in Popular Music":[("đô trưởng|giọng trưởng|gam trưởng","si giáng|bậc bảy giáng|bậc 7 giáng|bb|bảy thứ|bảy hạ|giáng vii","hợp âm|hòa âm|pop")],
+    "The Subtonic VII Chord in Popular Music":[("chủ âm|âm chủ","thấp hơn|bên dưới|dưới","một cung|nguyên cung|hai bán âm","gốc|hợp âm|hòa âm"),("đô trưởng|giọng trưởng|gam trưởng","si giáng|bậc bảy giáng|bậc 7 giáng|bb|bảy thứ|bảy hạ|giáng vii","hợp âm|hòa âm|pop")],
     "The Best-Seller Progression":[("đô sol|c g|i v","la thứ fa|am f|vi iv")],
     "The i–VII–VI–VII Progression":[("am g f|la thứ sol fa|la thứ sol trưởng fa trưởng|i vii vi","về g|lên g|lại g|về sol|lên sol|lại sol")],
     "How to Analyze Jazz Chords":[("bass|âm trầm|nốt trầm","khác gốc|không phải gốc|không phải âm gốc|thiếu gốc","jazz|hợp âm bảy|maj7"),("bỏ âm gốc|không có gốc|vắng nốt gốc|bỏ nốt gốc|bỏ gốc|thiếu nốt|không có bass","jazz|hợp âm bảy|hợp âm mở rộng")],
     "Motive":[("ý nhạc|nét nhạc|nhóm nốt|cụm nốt|giai điệu","ngắn|vài nốt|nhỏ","trở lại|quay lại|lặp lại|lặp đi|lặp nhiều"),
         ("giai điệu ngắn|câu ngắn|mẩu nhạc|nhóm nốt|nhóm mấy nốt|vài nốt|cụm nốt|ý nhạc|hình tiết tấu|nét nhạc|đoạn nhạc ngắn","xuất hiện lại|lặp đi|trở đi|nhắc lại|xuất hiện nhiều|lặp lại|cứ quay lại|trở đi trở lại")],
     "Phrase":[("giai điệu|nét nhạc|bài hát","chỗ thở|chỗ ngắt|lấy hơi|điểm dừng|ngắt hơi","từng câu|chia câu|các câu|thành câu"),("kết thúc|ngắt|điểm dừng|điểm thở|lấy hơi|ngắt hơi|chỗ thở|ranh giới","câu giai điệu|câu nhạc|câu hát|một câu|câu trong nhạc")],
-    "Subphrase":[("chia câu|chia nhỏ|tách|cắt|chia một|chia thành","câu|giai điệu|một câu nhạc|dài|nhạc","vế|ý ngắn|ý nhỏ|đoạn ngắn|hai phần|phần nhỏ")],
+    "Subphrase":[("câu nhạc|câu hát|câu dài","hai vế|vế nhỏ|hai ý nhỏ","ranh giới|ngắt|tách|chia|giữa"),("chia câu|chia nhỏ|tách|cắt|chia một|chia thành","câu|giai điệu|một câu nhạc|dài|nhạc","vế|ý ngắn|ý nhỏ|đoạn ngắn|hai phần|phần nhỏ")],
     "The 12-Bar Blues · 12.4":[("blues|blue","12 ô|mười hai|12 bar|vòng|quay vòng|quay lại|đếm ô")],
     "Verse-Chorus Form · 12.1":[("verse|đoạn kể|phần kể chuyện|phiên khúc","điệp khúc|chorus|đoạn lặp|đoạn chính|hook"),
                                 ("cấu trúc|hình thức|dạng bài","điệp khúc|chorus","lặp lại|quay lại|trở lại")],
@@ -334,25 +335,25 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "p. 64":[("trọng âm|điểm nhấn|nhấn|nhấn nhá","các bè|nhiều bè|các lớp|từng bè|giữa các bè",_RNB)],
     "Parameters":[("giảm|hạ|kéo xuống","nhạc nền|nhạc đệm|tiếng đệm","ca sĩ hát|vào lời|một câu|giọng vào|đang hát|lúc hát"),
         ("nhạc nền|nhạc đệm|đệm","nhỏ xuống|lùi lại|hạ xuống|nhỏ đi|giảm đi","câu hát|một câu|một đoạn|lúc hát|khi hát|khi có giọng"),("vẽ|điều khiển|tự động hóa|automation|tự động|thay đổi|theo từng câu|theo thời gian|từng đoạn","gain|mức|volume|âm lượng","fader|thanh trượt|cần gạt|plugin riêng|núm riêng|nút riêng|giữ nguyên fader")],
-    "Creating Automation Clips":[("âm lượng|volume|tiếng","tự to dần|tự nhỏ dần|tự lớn dần|tự tăng dần|tự giảm dần"),
+    "Creating Automation Clips":[(_FL,"lớn dần|to dần|nhỏ dần|tăng dần|giảm dần","qua hai ô|ô sau|từng ô|theo thời gian|vài ô|trong hai ô|mấy ô"),("âm lượng|volume|tiếng","tự to dần|tự nhỏ dần|tự lớn dần|tự tăng dần|tự giảm dần"),
         ("playlist|fl studio|fl","vẽ|đường cong","mức âm thanh|độ lớn|volume|âm lượng"),
         (_FL,"đường điều khiển|vẽ|tự động|đường cong","nút|núm|âm lượng|nhỏ dần|lớn dần|tắt dần|mở dần|tham số"),(_FL,"núm|tham số|thông số|nút vặn|cutoff","tự chạy|tự mở|tự đóng|theo thời gian|đường cong|vẽ đường|tự đổi|tự động")],
-    "Piano roll Controls":[("piano roll|cuộn piano","nốt|note","theo ô|nhảy từng ô|từng vạch|theo vạch|vào ô","tự nhảy|nhảy|bám|khóa|tự dính|kéo"),
+    "Piano roll Controls":[("piano roll|cuộn piano","dời|dịch|đẩy|kéo","bass|bè trầm","kick|phách|trống cái"),("piano roll|cuộn piano","nốt|note","theo ô|nhảy từng ô|từng vạch|theo vạch|vào ô","tự nhảy|nhảy|bám|khóa|tự dính|kéo"),
         ("bass|bassline","kick","đánh trước|đi trước|vào trước|vào sau|vào muộn|chậm hơn","sau đó|rồi|mới vào|nghe khác|vào sau"),("piano roll|cuộn piano","bước nhảy|độ chia|độ mịn|độ phân giải|bước lưới"),("hút|dính|bám|nhảy|khóa","vạch chia|vạch lưới|lưới|ô chia","nốt|piano roll|note")],
     "Start time":[("nắn|căn|canh|chỉnh|kéo","nốt|đầu nốt|nốt đánh lệch","nhẹ|gần đúng phách|gần phách|không ép|không đều hẳn"),
         ("nốt|note|nhịp","lệch|chơi tay|bằng tay|đánh tay","gần lưới|về lưới|gần phách|sát phách"),("canh|căn|chỉnh|sửa|nắn","tự động|vừa đủ|giữ cách|giữ cảm giác","nhịp|đầu nốt|phách|timing"),("điểm bắt đầu|vị trí bắt đầu|thời điểm vào","độ dài|trường độ","midi|note|nốt|fl|piano roll"),("căn|canh|nắn|sửa|chỉnh","lệch phách|lệch nhịp|đầu nốt|nốt lệch|nốt trễ","tự động|vừa phải|một phần|đánh tay|giữ độ nhún"),("căn|sửa|chỉnh|nắn|đưa","đầu nốt|điểm đầu|thời điểm bắt đầu|đầu các nốt","phách|timing|vạch|nhịp|lưới"),("căn|kéo|chỉnh|nắn|sửa|dời","nốt lệch|nốt trễ|nốt sớm|nốt muộn|nốt midi|timing","lưới|phách|nhịp|thẳng hàng|đúng giờ")],
     "MIDI note":[("pad|pad trống|fpc|mặt trống|ô trống midi","phím|nốt|midi|gán|kích|ánh xạ")],
     "MID":[("phần chung|phần giống|giống nhau|trùng nhau","trái phải|kênh trái|hai kênh|hai bên","tách|lấy|nghe riêng|giữ lại"),("mid|giữa ảnh stereo","kênh|hai bên|side|stereo|giống nhau|thành phần chung|hai phía"),("cộng|trung bình|chia hai|lấy tổng","trái|kênh trái|kênh l","phải|kênh phải|kênh r")],
 
-    "Time Signature":[("hai số|hai con số|hai chữ số","chồng|trên dưới|sau khóa|sau dấu khóa"),("chữ số|số ở|con số","bên dưới|bên trên|trên cùng|dưới cùng","3 4|2 4|4 4|6 8|số chỉ nhịp"),("hai con số|hai chữ số|số trên|số dưới|4 4|3 4|2 4|số đầu|hai số","đầu bản nhạc|đầu khuông|ô nhịp|khuông nhạc|chỉ nhịp|phách")],
+    "Time Signature":[("6 8|3 4|4 4|2 4|9 8","số 8|số 4|số dưới|mẫu số","đơn vị|nghĩa|biết|nốt|phách"),("hai số|hai con số|hai chữ số","chồng|trên dưới|sau khóa|sau dấu khóa"),("chữ số|số ở|con số","bên dưới|bên trên|trên cùng|dưới cùng","3 4|2 4|4 4|6 8|số chỉ nhịp"),("hai con số|hai chữ số|số trên|số dưới|4 4|3 4|2 4|số đầu|hai số","đầu bản nhạc|đầu khuông|ô nhịp|khuông nhạc|chỉ nhịp|phách")],
     "Dots and Ties":[("nốt|cao độ","ngân|ngân tiếp|kéo dài|giữ lại|giữ tiếp","ô kế|ô tiếp|ô sau|qua ô|sang ô|vạch nhịp","ký âm|ghi nhạc|không gõ lại|không đánh lại|không chơi lại"),
         ("hai nốt cùng|cùng nốt|cùng cao độ|cùng độ cao","nối|kéo qua|qua vạch|ngân qua|buộc"),
                      ("đặt chấm|chấm|dấu chấm","sau nốt|trường độ|bên phải|kéo dài|nốt đen")],
-    "Durational Symbols":[("trường độ|dài bằng|dài gấp|giá trị|kéo dài|bao nhiêu phách","nốt đen|nốt trắng|móc đơn|nốt tròn|lặng đen|móc kép")],
-    "Tuplets":[("một phách|1 phách","chia đều|chia|đều nhau","ba cú|3 cú|ba phần|3 phần|ba lần|3 lần|ba tiếng|ba nốt"),
+    "Durational Symbols":[("điền|bao nhiêu|mấy nốt","móc đơn|móc kép|nốt đen|nốt trắng","ô nhịp|4 4|3 4|6 8"),("trường độ|dài bằng|dài gấp|giá trị|kéo dài|bao nhiêu phách","nốt đen|nốt trắng|móc đơn|nốt tròn|lặng đen|móc kép")],
+    "Tuplets":[("móc đơn|nốt móc|nhóm nốt","số 3|số ba|chữ số 3","phách|chùm|cụm|nhóm"),("một phách|1 phách","chia đều|chia|đều nhau","ba cú|3 cú|ba phần|3 phần|ba lần|3 lần|ba tiếng|ba nốt"),
         ("ba nốt|ba tiếng|chia ba|chia đều ba|3 nốt|3 tiếng","hai nốt|hai tiếng|cách đều|thời gian của|cùng phách|một phách|1 phách|2 nốt|thay hai")],
     "Meter":[("mạnh","nhẹ|yếu","vỗ tay|gõ theo|phách|trong ô|ô nhịp"),("3 4","6 8","nhấn|phách|phân biệt|đếm|nhịp"),("sáu|6|ba|3|nhóm hai|nhóm ba|nhóm 3|đơn hay kép","phách lớn|hai nhóm|chia đôi|chia ba|phách mạnh|phách nhỏ|trọng âm|phách chính")],
-    "Common Rhythmic Notation Errors":[("chia nhóm|ghép nhóm|nhóm nốt|nối đuôi|chép|ký âm|ghi nhạc|ghi nốt|chép nhạc|gạch nối|gộp|tách nhóm","đầu phách|phách mạnh|rõ phách|vạch nhịp|móc kép|móc đơn|đuôi nốt")],
+    "Common Rhythmic Notation Errors":[("viết|ghi|chép|nhóm","cụm|nhóm|gộp","đầu phách|mỗi phách|từng phách|rõ phách"),("chia nhóm|ghép nhóm|nhóm nốt|nối đuôi|chép|ký âm|ghi nhạc|ghi nốt|chép nhạc|gạch nối|gộp|tách nhóm","đầu phách|phách mạnh|rõ phách|từng phách|vạch nhịp|móc kép|móc đơn|đuôi nốt")],
     "The Major Scale":[("đô đến đô|đô tới đô|đô lên đô|c đến c|c tới c","phím trắng","phím đen|nửa cung|bán cung"),
         ("phím trắng","gam|thang âm|âm giai","đô|c"),("giọng trưởng|thang âm trưởng|gam trưởng|đô trưởng|âm giai trưởng","bước cung|nửa cung|từng cung|cấu tạo|thứ tự cung|cung liền|cung và nửa")],
     "Minor Scales":[("gam thứ|thang âm thứ|âm giai thứ|giọng thứ","ba dạng|ba cách|đi xuống|lúc lên|đi lên và đi xuống"),("giọng thứ|điệu thứ|gam thứ|âm giai thứ|thang âm thứ|thang thứ|la thứ|thứ tự nhiên","âm dẫn|nâng bậc|nâng nốt|nốt thứ bảy|bậc 7|bậc bảy|lên xuống|thang âm")],
@@ -370,12 +371,12 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         (_CADENCE,"kết tại|kết ở|hợp âm v|bậc v|bậc i|chủ âm|âm át|v và|v i|lửng|trọn|khép|chưa xong|chưa hết")],
     "Introduction to Seventh Chords":[(_CHORD,"trưởng bảy|bảy át|thứ bảy|bảy trưởng|bảy thứ|trưởng 7|thứ 7|át 7"),("bộ ba|hợp âm ba|triad|hợp âm 3","thêm quãng ba|thêm nốt|chồng thêm|thêm âm|thêm một quãng")],
     "The Circle of Fifths Progression":[("gốc|hợp âm|bass|gốc hợp âm","xuống một quãng năm|xuống một quãng 5|lên một quãng bốn|lên một quãng 4|xuống quãng năm|xuống quãng 5|xuống từng quãng năm|xuống từng quãng 5|lên quãng bốn|lên quãng 4|xuống năm|lên bốn|cách quãng năm|theo quãng năm|giảm quãng năm")],
-    "Harmonic Rhythm":[(_CHORD,"mỗi ô|trong một ô|trên một ô|mỗi nhịp|mỗi phách","tempo|bpm|tốc độ|mấy lần|bao nhiêu lần"),("bao lâu|mấy phách|bao nhiêu ô","sang|chuyển sang|chuyển qua|đổi sang","hợp âm|chord|hòa âm"),("vòng hợp âm|hợp âm|hòa âm|chord","mấy phách|bao nhiêu phách|bao nhiêu ô|mấy ô|mấy lần","giữ|đổi|chuyển|thay|kéo dài"),("đổi hợp âm|thay hợp âm|chuyển hợp âm|hòa thanh|đổi chord|vòng hòa âm","ô|mỗi phách|theo phách|nhanh chậm|bao lâu|tốc độ|mấy lần|bao nhiêu lần|dày hơn")],
+    "Harmonic Rhythm":[("hai phách|một phách|bốn phách|nửa ô|hai ô","thay|đổi|chuyển","hợp âm|hòa âm|chord","tốc độ|tempo|bpm|nhanh|gấp"),(_CHORD,"mỗi ô|trong một ô|trên một ô|mỗi nhịp|mỗi phách","tempo|bpm|tốc độ|mấy lần|bao nhiêu lần"),("bao lâu|mấy phách|bao nhiêu ô","sang|chuyển sang|chuyển qua|đổi sang","hợp âm|chord|hòa âm"),("vòng hợp âm|hợp âm|hòa âm|chord","mấy phách|bao nhiêu phách|bao nhiêu ô|mấy ô|mấy lần","giữ|đổi|chuyển|thay|kéo dài"),("đổi hợp âm|thay hợp âm|chuyển hợp âm|hòa thanh|đổi chord|vòng hòa âm","ô|mỗi phách|theo phách|nhanh chậm|bao lâu|tốc độ|mấy lần|bao nhiêu lần|dày hơn")],
     "Harmonic Function":[(_CHORD,"ổn định|căng thẳng|hút về|cảm giác về","về nhà|về chủ|quay về|về gốc|về bậc một"),("chức năng|vai trò","hợp âm|chord","về chủ|về âm chủ|về bậc một|chuẩn bị át"),("bậc hai|bậc bốn|bậc ii|bậc iv","bậc năm|bậc v|át","về chủ|về âm chủ|trở về chủ|về bậc một"),("nhóm hợp âm|nhóm chức năng|chức năng|vai trò","sang át|hợp âm át|chuẩn bị át|đến át|về át|át âm|bậc v"),("hòa thanh|chức năng|hòa âm","t s d|t d s|chủ âm|hạ át"),("hòa thanh|hòa âm|hợp âm","ổn định|tạo căng|sức căng","nhóm|vai trò|chức năng|giải quyết"),(_ROOT,"át|âm át|át âm|dominant|hợp âm át|bậc v|tiền át|hạ át|về chủ")],
     "Mode Mixture":[("mượn|vay|vay mượn","giọng thứ|thứ cùng|hợp âm thứ|điệu thứ|giọng trưởng","chủ|âm chủ|cùng tên|cùng giọng|cùng gốc"),("đô trưởng|trưởng|gam trưởng|giọng trưởng","iv thứ|fa thứ|hợp âm mượn|mượn từ|thứ cùng tên|cùng chủ|mượn của")],
     "Suspension":[("nốt nghịch|âm nghịch|âm treo|âm giữ|nốt giữ","giải|đi|giải quyết","xuống|xuống dưới|đi xuống|hướng xuống"),(_HOLD,_CHANGE,_DOWN)],
     "Retardation":[("nốt nghịch|âm nghịch|âm treo|âm giữ|nốt giữ","giải|đi|giải quyết","lên|lên trên|đi lên|hướng lên"),("âm giữ|nốt giữ|nốt ngân|âm treo|nốt treo","giải quyết|giải",_UP),(_HOLD,_CHANGE,_UP)],
-    "Passing Tones":[("ngoài hợp âm|âm nghịch|nốt nghịch","nằm giữa|liền bậc|nối|đi tiếp|đi qua","cùng chiều|cùng hướng|một chiều|một hướng"),("nối|đi qua|chen|chèn|lướt qua|lấp|điền vào","hai nốt|hai âm|quãng ba|quãng 3","nốt ở giữa|âm ở giữa|nốt giữa|liền bậc|âm trung gian|một nốt|một âm|từng bậc|cùng hướng|một hướng")],
+    "Passing Tones":[("ngoài hợp âm|ngoài phần đệm|âm nghịch|nốt nghịch","nằm giữa|liền bậc|nối|đi tiếp|đi qua","cùng chiều|cùng hướng|một chiều|một hướng"),("nối|đi qua|chen|chèn|lướt qua|lấp|điền vào","hai nốt|hai âm|quãng ba|quãng 3","nốt ở giữa|âm ở giữa|nốt giữa|liền bậc|âm trung gian|một nốt|một âm|từng bậc|cùng hướng|một hướng")],
     "Neighbor Tones":[("nốt xuất phát|nốt ban đầu|âm ban đầu|nốt đầu tiên",_BACK,"bước lên|bước xuống|nốt kế|nốt bên|nốt ngoài"),("nốt giữa|âm giữa|âm phụ|nốt phụ",_BACK,"bước|bậc|liền|lên|xuống"),(_BACK,_STEP,"nốt|giai điệu|âm gốc|âm chính|âm cũ")],
     "Double Neighbor":[("trên|cao hơn|lên","dưới|thấp hơn|xuống","quanh|thêu|về nốt|trở về|quay lại|âm chính|nốt chính|âm gốc")],
     "Appoggiatura":[("nhảy tới|nhảy vào|nhảy lên|nhảy xuống|đến bằng bước nhảy","giải|đi liền bậc|phách mạnh|vào phách|lùi một bậc")],
@@ -385,13 +386,13 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Pedal Point":[(_BASS,"đứng mãi|đứng nguyên|giữ suốt|giữ mãi|chỉ một nốt|lặp một nốt","hợp âm|hòa âm|hòa thanh|chord"),
         (_BASS,"giữ|ngân|kéo dài|đứng yên|đứng im|nằm im|giữ nguyên|ở nguyên|một cao độ|không đổi|lặp lại","hợp âm|hòa âm|hòa thanh|chord")],
     "Melodic Alteration":[(_THEME,_ALT,"cao độ|vài nốt|vài cao độ|một số nốt|hướng đi"),(_THEME,"đổi hướng|đảo chiều|đảo ngược|lật ngược|ngược hướng|đổi tiết tấu|giữ tiết tấu|đổi nhịp|đảo nét")],
-    "Fragment":[(_THEME,"trích|lấy đuôi|lấy đầu|lấy phần|tách đuôi|lấy đoạn|phần đầu|phần đuôi|nửa đầu|nửa sau|riêng đuôi|đoạn cuối|mấy nốt cuối|mấy nốt đầu|vài nốt cuối|vài nốt đầu|mẩu|mảnh|một phần|cắt nhỏ|hai nốt đầu|cắt ra")],
-    "The Sentence":[("ý|ý nhạc|mô típ","lặp|nhắc lại|lặp lại","xé nhỏ|vỡ nhỏ|rút ngắn|chia nhỏ","câu|kết|tiếp diễn"),("trình bày|mở ý|ý nhạc chính","phát triển|nối tiếp|tiếp diễn","câu|cấu trúc|hình thức"),("2 2 4","ô|sentence|câu|âm nhạc|nhịp"),("sentence|câu phát triển|phần tiếp diễn","fragment|mảnh|ngắn dần|nhắc lại|lặp lại|chia nhỏ|mô típ|motif|phân mảnh"),("lặp|nhắc lại|lặp lại|trình bày","ý nhạc|ý mở đầu|ý cơ bản|ý đầu|mô típ|motif","rút ngắn|phát triển|tiếp diễn|phân mảnh|chia nhỏ|dồn dập")],
+    "Fragment":[(_THEME,"trích|giữ đuôi|lấy đuôi|lấy đầu|lấy phần|tách đuôi|lấy đoạn|phần đầu|phần đuôi|nửa đầu|nửa sau|riêng đuôi|đoạn cuối|mấy nốt cuối|mấy nốt đầu|vài nốt cuối|vài nốt đầu|mẩu|mảnh|một phần|cắt nhỏ|hai nốt đầu|cắt ra")],
+    "The Sentence":[("hai ô|2 ô","lặp|lặp lại|nhắc lại","bốn ô|4 ô","phát triển|phân mảnh|tiếp diễn"),("ý|ý nhạc|mô típ","lặp|nhắc lại|lặp lại","xé nhỏ|vỡ nhỏ|rút ngắn|chia nhỏ","câu|kết|tiếp diễn"),("trình bày|mở ý|ý nhạc chính","phát triển|nối tiếp|tiếp diễn","câu|cấu trúc|hình thức"),("2 2 4","ô|sentence|câu|âm nhạc|nhịp"),("sentence|câu phát triển|phần tiếp diễn","fragment|mảnh|ngắn dần|nhắc lại|lặp lại|chia nhỏ|mô típ|motif|phân mảnh"),("lặp|nhắc lại|lặp lại|trình bày","ý nhạc|ý mở đầu|ý cơ bản|ý đầu|mô típ|motif","rút ngắn|phát triển|tiếp diễn|phân mảnh|chia nhỏ|dồn dập")],
     "The Period":[("hai câu|cặp câu|câu đầu","hỏi","trả lời|câu đáp|đáp lại"),("hai câu|cặp câu|tiền câu","hỏi và đáp|hỏi đáp|đối đáp|câu trả lời|kết sau|kết thứ hai"),("hai câu|cặp câu|câu sau|vế sau","kết chắc|kết dứt khoát hơn|kết mạnh hơn|kết yếu hơn|kết rõ hơn|kết trọn vẹn"),("tiền|tiền đề","hậu|hậu đề","câu nhạc|kiểu kết|nhạc|câu"),("kết yếu|kết lửng|câu hỏi|tiền đề","kết mạnh|kết rõ|câu trả lời|câu đáp|hậu đề|kết trọn")],
     "The Elision":[("hai câu|câu sau|câu kế|hai đoạn","chung|cùng một|trùng nhau|gối","nốt|điểm|ranh giới|hợp âm|phách"),("chấm hết|điểm kết|điểm dừng|kết thúc|nốt cuối","điểm xuất phát|điểm bắt đầu|khởi đầu|nốt đầu","câu|câu sau|đoạn sau|câu nhạc"),("cuối câu|hết câu|kết câu|kết thúc câu","đầu câu|mở câu|bắt đầu câu|điểm đầu","trùng|đồng thời|cũng là|chung|vừa|chồng")],
     "AABA Form":[("hai đoạn đầu|hai phần đầu","giống|lặp","đoạn ba|đoạn thứ ba|phần thứ ba","quay lại|trở về|giống đầu"),("hai đoạn|hai phần|hai lần|lặp lại","tương phản|bridge|cầu|đoạn khác|phần khác","quay về|quay lại|trở lại|trở về")],
     "Harmonically Closed and Open Sections":[("đoạn|phần","đóng|khép|mở","giọng khác|cùng giọng|khác giọng|đổi giọng"),("đoạn|phần","kết thúc|kết ở|dừng ở|khép|mở","chủ âm|hợp âm chủ|hòa thanh|hòa âm")],
-    "Jazz Chord Basics":[("cmaj7|đô bảy trưởng|đô trưởng bảy","rê|d","thêm|mở rộng|chồng thêm"),("hợp âm|maj7|bảy trưởng","thêm chín|thêm 9|nốt 9|nốt chín|mở rộng|extension")],
+    "Jazz Chord Basics":[("jazz|hợp âm mở rộng","9 11 13|chín mười một mười ba","số|ký hiệu|tên|gọi"),("cmaj7|đô bảy trưởng|đô trưởng bảy","rê|d","thêm|mở rộng|chồng thêm"),("hợp âm|maj7|bảy trưởng","thêm chín|thêm 9|nốt 9|nốt chín|mở rộng|extension")],
     "Jazz Chord Voicings":[("jazz|hợp âm bảy","nốt ba|âm ba|bậc ba|nốt 3|âm 3","bảy|âm bảy|nốt 7","bè|xếp|chia|đặt|tay trái|tay phải"),("jazz|hợp âm mở rộng","tay trái|tay phải|hai tay","xếp|chia|phân bố|chơi|rải|dàn|trải|phân chia"),("open|close|closed|spread|drop 2","voicing|voicings","jazz|chord|hợp âm"),("jazz|maj7|hợp âm bảy",_VOICING,"quãng tám|mở|rộng|chuyển|đổi chỗ|khép|giãn")],
     "Song forms":[("bài hát|ca khúc|bài nhạc|bài pop|bản nhạc","sơ đồ|các phần|thứ tự|bố trí|bố cục|hình thức|cấu trúc|các đoạn")],
     "Drop to silence":[("nhạc|nhạc nền|nhạc đệm|cả bài","im hẳn|im lặng|dừng hẳn|ngưng|dừng lại","vào giọng|vào hát|vào hook|vào điệp khúc|giọng vào"),
@@ -415,7 +416,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Mixer Controls":[(_FL,"bass|kick|snare|piano|vocal","nhỏ|giảm|hạ|tăng|to hơn","như cũ|vẫn giữ|giữ nguyên|không đổi|không ảnh hưởng"),
         ("âm lượng|mức|volume|fader","riêng|độc lập|tách riêng","không ảnh hưởng|không bị ảnh hưởng|giữ nguyên|không thay đổi"),("mixer|insert","riêng|từng|độc lập|tách|một kênh|một insert","âm lượng|mức|to nhỏ|balance|fader|level|volume")],
     "Mixer · Mono vs Stereo":[("mixer|fl studio|fl","một kênh|1 kênh|một loa","nghe|thu về|gộp|kiểm tra"),(_DAW_MONO,"fl|fl studio|mixer|insert","kiểm tra|gộp|separation|nghe|nút nào")],
-    "Start knob":[(_CHORD,"guitar|dây đàn","quạt|rải|lần lượt|quét|từng dây"),
+    "Start knob":[(_CHORD,"cách nhau|vào lệch|lệch thời điểm","từ thấp lên cao|từ cao xuống thấp|như đàn|gảy|quạt"),(_CHORD,"guitar|dây đàn","quạt|rải|lần lượt|quét|từng dây"),
         ("piano roll|fl studio|fl","rải|quét|quạt","guitar|cao xuống thấp|thấp lên cao"),("rải dây|quạt dây|guitar|đàn guitar","nốt|các âm","lệch|lần lượt|trước sau|rải"),(_CHORD,"vào lần lượt|lệch nhau|lần lượt|không cùng lúc|không cùng thời điểm|quạt dây|vuốt dây|rải|quét dây|như guitar")],
     "MIDI Settings · Input":[("fl|fl studio|midi","tín hiệu|nhận phím|đèn sáng|đã nhận","không nghe|không kêu|không phát|không có tiếng|im re"),
         ("midi|cổng midi|đèn midi|keyboard","im|không ra tiếng|không vào|không thấy|không lên|không xuất hiện","phím|đàn|input|cổng"),(_INSTRUMENT,"không ra âm|cắm|kết nối|nhận tín hiệu|không nghe|không nhận|không có âm|không phát tiếng|im lặng|không phản hồi|không lên tiếng","phím|chuột|midi|fl studio|fl|usb")],
@@ -468,6 +469,8 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     task = re.sub(r"\bmuốn\b", "mong", original)
     # "Cả ba cùng dùng" counts participants. "Ba cung" measures an interval.
     task = re.sub(r"\b(?:cả ba cùng|ca ba cung)(?= (?:dùng|dung|qua|gửi|gui)\b)", "tất cả cùng", task)
+    # "Thử" as a verb and "thứ" as chord quality collapse after folding.
+    task = re.sub(r"\b(?:thử|thu(?= (?:thế nào|the nao|ra sao|lam sao)\b))\b", "trải nghiệm", task)
     # "bộ tiếng" denotes a sound set. Only "bỏ tiếng" is a mute action.
     task = re.sub(r"\bbộ tiếng\b", "kit", task)
     task = re.sub(r"\b(thay|doi|chon|mot) bo tieng(?= trong\b)", r"\1 kit", task)
@@ -542,6 +545,18 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
         found.pop("Split mixer tracks")
     if "The 12-Bar Blues · 12.4" in found and {"vong", "dem o", "12 o", "muoi hai"}.intersection(spans):
         found.pop("Harmonic Rhythm", None)
+    if "Durational Symbols" in found and {"dien", "bao nhieu", "may not"}.intersection(spans):
+        found.pop("Time Signature", None)
+    if ("Common Rhythmic Notation Errors" in found and
+            {"nguoi doc", "ky am", "khuong", "doc nhac", "chep nhac"}.intersection(spans)):
+        found.pop("Piano roll Articulate · Articulate", None)
+    # A surface count of notes is not necessarily a vertical sonority.
+    if "Passing Tones" in found or "Tuplets" in found:
+        found.pop("Introduction to Triads", None)
+    if "Subphrase" in found:
+        found.pop("Phrase", None)
+    if "Fragment" in found and {"giu duoi", "lay duoi", "cat duoi"}.intersection(spans):
+        found.pop("The Sentence", None)
     # A sweep asks about how frequency varies over time, not what pitch is.
     if {"quet", "chirp", "sweep"}.intersection(spans):
         found.pop("Pitch", None)

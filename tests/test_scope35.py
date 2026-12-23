@@ -70,3 +70,19 @@ def test_standard_id_not_a_window(name: str) -> None:
 @pytest.mark.parametrize("text",["keyboard cho game", "bán đàn violin", "giá bán bàn phím cơ"])
 def test_unrelated_requests(text: str,tmp_path) -> None:
     assert not coach(Question(question=text),root=tmp_path).sources
+
+@pytest.mark.parametrize("meter", ["4/4", "6/8", "3 / 4", "12/8"])
+def test_written_meter_is_not_the_ordinal_number_of_a_bar(meter: str) -> None:
+    q = Question(question=f"Điền bao nhiêu nốt móc đơn trong một ô nhịp {meter}?")
+    assert q.intent().kind == "knowledge"
+    assert not q.intent().time and not q.intent().clarify and not needs_audio(q)
+    comparison = Question(question=f"Đo mono ô nhịp {meter}").intent()
+    assert comparison.clarify and not comparison.time
+    timed = Question(question=f"Kiểm tra mono bài ở nhịp {meter} từ giây 1 đến giây 2").intent()
+    assert timed.time == (1., 2.)
+
+
+def test_incomplete_time_selection_still_needs_the_tempo_map() -> None:
+    assert Question(question="Đo mono ô nhịp 4").intent().clarify
+    assert Question(question="Đo mono ô nhịp 4", tempo=120, beats=4,
+                    beat_unit=4, first_beat=0.).intent().time == (6., 8.)
