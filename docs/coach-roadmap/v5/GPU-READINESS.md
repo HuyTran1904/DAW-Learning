@@ -6,7 +6,7 @@ Ngân sách được phép 0 đồng, đã chi 0 đồng. Báo cáo máy đọc 
 ---|---|---
 PIPELINE_VERIFIED | PASS | CPU LoRA 12 bước, dừng ở bước 6, tiếp tục ở tiến trình mới, nạp lại và rollback trên fixture
 LOCAL_QLORA_VERIFIED | PASS | QLoRA NF4 trên RTX 5060 với cùng fixture nhỏ, chưa có số đo cho model thương mại hoặc lô chính thức
-DATA_READY | BLOCKED | 374 đề xuất cách ly, chưa có grant, người duyệt và ba tập độc lập
+DATA_READY | BLOCKED | 454 đề xuất cách ly, chưa có grant, người duyệt và ba tập độc lập
 RENTAL_PACKAGE_READY | BLOCKED | Thiếu quyền chuyển dữ liệu, cấu hình đã khóa và kiểm chứng Linux
 MODEL_ACCEPTED | NOT_RUN | Chưa có adapter và đánh giá độc lập
 

@@ -1150,3 +1150,7 @@ Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. 
 ## 5.7 · xuất WAV FL Studio 2026 · PC (từ ac24c4e)
 
 Đã xác minh FL Studio 26.2.1.5875 xuất WAV có âm thanh và tải vào Coach. Tách âm thanh có tín hiệu khỏi trường hợp im lặng. renderGreen 13/13 Python, flRead57 PASS, flEdge57 8/8 Edge headless, diff sạch. Đã xem hai ảnh.
+
+## 5.3 · biên soạn bổ sung và đối chiếu nguồn · PC (từ cbe4632)
+
+454 bản thảo gồm 40 ca sửa MIDI và 40 hội thoại mới, không dùng nội dung riêng. 0 lượt duyệt, 0 train. Kiểm vị trí của 510 mục. sourceFix 2/2, checkedSources57 501 vị trí khớp, 9 đối chiếu riêng. editorFix57 10/10. original57 tạo 80 bản nháp, ba lệnh prepare, audit, export chặn đúng như DATA.md.

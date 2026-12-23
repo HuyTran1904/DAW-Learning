@@ -26,3 +26,13 @@ Chung | 128 | 140 | 0,8911 | 126 | 6 | FAIL MRR
 FL Studio | 126 | 139 | 0,8811 | 124 | 5 | FAIL Hit@1 và MRR
 
 Không có mã nguồn lạ hoặc lệch thứ tự, trích dẫn, câu trả lời khi phát lại. Chỉ số không đổi so với 4.0. Chưa đủ bằng chứng về giảng dạy.
+
+## Đối chiếu vị trí nguồn ngày 23/12
+
+Lượt checkedSources57 trên 510 mục, 398 URL, 23 tên miền. Công cụ tools.sources57 kiểm giới hạn URL, robots, tối đa 3 tên miền đồng thời, tối thiểu 2 giây giữa truy vấn cùng tên miền, không lưu thân trang. Trạng thái và checksum ở sources.json. Cache metadata theo URL và phiên bản mục trong thư mục source-audit cục bộ. Trạng thái MATCH chỉ xác nhận chuỗi định vị có trong văn bản đã chuẩn hóa. Không chứng minh nguồn hỗ trợ mọi câu hay tự cấp quyền train.
+
+- Đọc được 502 mục, khớp vị trí 501. Với Image-Line có 184/188 khớp tự động. 9 mục còn lại gồm 1 thiếu cụm từ, 3 trang trống khi phân tích, 4 bị chặn và 1 PDF. Đã đối chiếu riêng các ngoại lệ qua nguồn chính thức hoặc đoạn được lập chỉ mục, không ghi đè lỗi máy.
+- [Audio Clips](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/playlist_audioclip.htm) xác nhận kéo giãn ở mép, nhân bản mẫu độc lập và chuyển mức khi chồng clip. [Blood Overdrive](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/plugins/Fruity%20Blood%20Overdrive.htm) ghi Pre Amp có dấu cách và Post Gain ở phía sau. Tài liệu trực tuyến chưa chứng minh mọi phiên bản có cùng giao diện.
+- Tài liệu SciPy về [ước lượng Welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html), [đổi tốc độ lấy mẫu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html) và [độ nổi của đỉnh](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html) hỗ trợ các nguyên tắc kỹ thuật. Chưa khẳng định phát hiện đúng nhịp bằng một đỉnh.
+- [Phỏng vấn Palladino](https://www.allaboutjazz.com/pino-palladino-the-craftsman-from-wales) và [đoạn trang 64 của Toledo](https://roam.macewan.ca/server/api/core/bitstreams/ecd50794-32b7-484a-b542-cb9bed405b6c/content#page=64) bàn về vị trí tương đối của nhạc cụ so với phách. Chỉ đọc được đoạn đã lập chỉ mục của Toledo, không kiểm toàn văn PDF. Đây là ví dụ thẩm mỹ, không đặt ra mức trễ bắt buộc.
+- Tính cả 3 mục đã đối chiếu trước, có 11 đối chiếu nội dung trực tiếp, 1 đối chiếu qua trích đoạn, 498 mục mới kiểm vị trí. Đánh giá độc lập và đối chiếu đầy đủ từng phát biểu chưa thực hiện.

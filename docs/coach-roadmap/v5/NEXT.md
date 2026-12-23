@@ -71,3 +71,7 @@ Bắt đầu bằng git status -sb và git log -3 --oneline. Đọc phần kết
 ## 5.7 · xuất WAV FL Studio 2026 · từ ac24c4e
 
 Không xem bản xuất của hãng là minh chứng 12 bài pilot. Tiếp tục đối chiếu nguồn và bổ sung bài tập tự soạn.
+
+## 5.3 · biên soạn bổ sung và đối chiếu nguồn · từ cbe4632
+
+Giữ beta. Nguồn đã tìm thấy chưa xác nhận toàn bộ phát biểu. Giữ tách biệt dữ liệu đánh giá và huấn luyện.
