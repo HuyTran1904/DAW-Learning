@@ -71,7 +71,7 @@ def workshops(root: Path) -> list[Workshop]:
             following=next((item["id"] for item in track[index+1:] if item["source"] in active),"")
             items.append(Workshop(**r,style=style,position=index+1,prerequisite=before,
                         next_id=following,reference=s["author"]+" · "+s["title"],
-                        section=s["section"],url=citation(s),index_version=version,study=STUDIES[r["pair"]][0]))
+                        section=s["section"],url=citation(s),index_version=version,study="Tự thực hành" if r["pair"]=="self" else STUDIES[r["pair"]][0]))
     if version != kb.active(root):
         raise ValueError("study index changed")
     return items
@@ -84,7 +84,7 @@ def catalog() -> list[Workshop]:
 
 def current(key: str,root: Path) -> Workshop:
     selected=next((item for item in workshops(root) if item.id==key),None)
-    if not selected:
+    if not selected or selected.pair=="self":
         raise HTTPException(404,"Bài đã gỡ hoặc không còn trong thư viện.")
     return selected
 

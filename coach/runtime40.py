@@ -3,6 +3,13 @@ from contextvars import ContextVar
 from dataclasses import dataclass
 import os
 import sys
+from typing import Literal, get_args
+
+Tag = Literal["qwen2.5:0.5b", "qwen3:4b-instruct-2507-q4_K_M", "qwen3:8b-q4_K_M"]
+Device = Literal["auto","cpu"]
+MODELS = get_args(Tag)
+MODEL = MODELS[0]
+SEED = 5001
 
 
 @dataclass

@@ -14,6 +14,7 @@ from coach.audio import Report, analyze, inspect_audio
 from coach.mono_check import mono_measurement, weakest_mono
 from .classroom import Model
 from .turn36 import Conversation
+from coach.runtime40 import Tag, Device, MODEL
 
 
 class CoachQuestion(Model):
@@ -33,6 +34,8 @@ class CoachQuestion(Model):
     first_beat: float | None = Field(default=None,ge=0,le=36000)
     aligned: bool = False
     local: bool = False
+    model: Tag = MODEL
+    device: Device = 'auto'
     rerank: bool | None = None
     context: Literal["studio", "ear"] = "studio"
 
@@ -138,6 +141,8 @@ class Advice(Model):
     lesson_id: str | None = None
     missing_inputs: list[str] = []
     index_version: str = ""
+    requested_model: str = ''
+    placement: str = ''
     model_id: str | None = None
     sources: list[Source] = []
     demo_seconds: float | None = None

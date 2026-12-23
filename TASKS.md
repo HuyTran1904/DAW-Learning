@@ -1078,3 +1078,7 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - 4.0 beta · confirmCancel40 lặp lại 78 ms, Qwen dùng đúng hai chương. checkCancel40 qua 24 ca. recoveryPair40 qua 10/10 ca Edge với hai worker, riêng recovery 28,8 s. Không thay cấu hình truy xuất hoặc bộ đánh giá khóa.
 
 - 4.0 beta · chốt 437bd40 và 28f8072. verified40 2712 qua, 2 cảnh báo. bundle40 53 unit, lint, typecheck, build. pc40 139/139. checkPC40 140/141, recoveryPair40 10/10 và reopen40 11/11 sau sửa. launcher40 OK và đã dừng. finalTeacher40 50/50 hợp đồng, 88 lượt Qwen thực. lock40 MRR@5 0,8911, lockFL40 0,8811 và Hit@1 84%, đều FAIL. Chờ tập mở và thẩm định độc lập, 12 bài thật có quyền, người học, FL Studio thực, Linux và model D. Không huấn luyện, không phát hành. Xem docs/coach-roadmap/NEXT.md.
+
+## 5.0 · PC (từ 4d92e2a)
+
+PASS mục tiêu bảo vệ bản nháp, chọn thiết bị theo yêu cầu, 13 cặp cho 14 bài. Bản beta, xem LABS.md. Windows Python 3.11.9, Node 22.22.0, npm 10.9.4. Dùng .venv/Scripts/python -m tools.road40 5.0 cùng nhãn và nhóm trong .local-grading/road40/5.0/*/steps.jsonl (lệnh, thời gian, exit), head.txt và run.json. runtime50 web,edge,diff PASS 24/24, target50 PASS 25 (CPU/Auto kiểm bằng mock, 5 ca sáng tác tách riêng). suite50 và pc50 đang chạy.

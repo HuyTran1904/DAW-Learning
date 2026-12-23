@@ -38,7 +38,7 @@ from coach.tutor import LocalOllama
 async def cancellable_coach(request: Request, question: mix_coach.Question, a: bytes, b: bytes,
                             start: float, duration: float | None) -> mix_coach.Advice:
     """After consuming the body, interrupt only this request's local inference."""
-    client=LocalOllama(cpu_only=True)
+    client=LocalOllama(cpu_only=question.device=="cpu")
 
     async def watch() -> None:
         while not client.cancelled:

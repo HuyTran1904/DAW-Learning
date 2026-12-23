@@ -51,7 +51,7 @@ def probe(mode: str) -> int:
     known={source(r).id:source(r) for r in kb.catalog() if r["id"] not in kb.revoked(kb.DEFAULT)}
     results=[]
     for row in sample:
-        q=Question(question=row["first"],local=mode!="A",rerank=mode=="C",daw="FL Studio")
+        q=Question(question=row["first"],device="cpu",local=mode!="A",rerank=mode=="C",daw="FL Studio")
         start=perf_counter()
         cpu=process_time()
         answer=coach(q)

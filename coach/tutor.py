@@ -67,6 +67,8 @@ class QuestionProvider(Protocol):
 class LocalOllama:
     def __init__(self, *, cpu_only: bool = False) -> None:
         self.cpu_only = cpu_only
+        self.placement = ""
+        self.timings: list[dict[str,int]] = []
         self._guard = Lock()
         self._cancelled = Event()
         self._active: HTTPConnection | None = None
@@ -86,9 +88,30 @@ class LocalOllama:
                 pass  # The worker already closed the loopback connection.
 
     def _post(self, path: str, body: dict) -> dict:
-        if path == "/api/chat" and self.cpu_only:
-            body = {**body, "options": {**body.get("options", {}), "num_gpu": 0}}
-        return self._request(path, body)
+        if path != "/api/chat":
+            return self._request(path, body)
+        from .runtime40 import SEED
+        options = {"seed":SEED, **body.get("options", {})}
+        if self.cpu_only:
+            options["num_gpu"] = 0
+        packet = {**body,"options":options}
+        if str(body.get("model","")).startswith("qwen3:8b"):
+            packet["think"]=False
+        result=self._request(path,packet)
+        if result.get("model",body.get("model")) != body.get("model"):
+            raise ValueError("Sai mô hình")
+        self.timings.append({k:result.get(k,0) for k in
+                             ("total_duration","load_duration","prompt_eval_duration","eval_duration","eval_count")})
+        if result.get("model"):
+            try:
+                for row in self._request("/api/ps")["models"]:
+                    if row["name"]==body["model"] and row["size"]>0:
+                        share=row["size_vram"]/row["size"]
+                        if 0<=share<=1:
+                            self.placement=f"GPU {share:.0%} · CPU {1-share:.0%} bộ nhớ mô hình"
+            except (OSError, HTTPException, KeyError, TypeError, ValueError):
+                pass
+        return result
 
     def installed(self) -> list[str]:
         """Discover model names only. Check actual local weights again before inference."""

@@ -1,0 +1,46 @@
+from pathlib import Path
+import pytest
+from api.labs37 import workshops
+from coach.lab_audio import example
+from api.coaching import coach,Question
+
+
+def test_ninth_and_hat(tmp_path: Path) -> None:
+    pairs={i.id:i.pair for i in workshops(tmp_path)}
+    a,b=[example(pairs["rnb-nine"],v) for v in (False,True)]
+    assert {n.pitch for n in a.notes}=={50,53,57,60}
+    assert {n.pitch for n in b.notes}=={50,53,57,60,64}
+    assert pairs["rnb-double"]=="self"
+    a,b=[example(pairs["rnb-groove"],v) for v in (False,True)]
+    changed=[(x,y) for x,y in zip(a.notes,b.notes,strict=True) if x!=y]
+    assert len(changed)==8
+    assert all(x.tick==y.tick and x.pitch==y.pitch==42 and x.velocity!=y.velocity and x.tick%480==240 for x,y in changed)
+
+
+@pytest.mark.parametrize("text,key,bars,bpm",[
+ ("Viết vòng hợp âm R&B 4 ô nhịp giọng Dm ở 85 BPM","D",4,85),
+ ("Viết vòng hợp âm Neo Soul ở giọng Dm 8 bars","D",8,120),
+ ("Viết vòng hợp âm R&B 4 ô nhịp ở giọng Fa thăng thứ","F#",4,120),
+ ("Gợi ý vòng hợp âm R&B 4 ô nhịp giọng Rê thứ, 90bpm","D",4,90),
+ ("Viết vòng hợp âm Pop 8 ô ở Đô trưởng","C",8,120)])
+def test_natural(text: str,key: str,bars: int,bpm: int,tmp_path: Path) -> None:
+    a=coach(Question(question=text,daw="FL Studio"),root=tmp_path)
+    assert a.conversation and (p:=a.conversation.composition)
+    assert (p.key,p.bars,p.tempo)==(key,bars,bpm)
+
+@pytest.mark.parametrize("cpu",[True,False])
+def test_runtime_selection(cpu: bool,monkeypatch: pytest.MonkeyPatch) -> None:
+    from coach.tutor import LocalOllama
+    from coach.runtime40 import MODELS
+    client=LocalOllama(cpu_only=cpu)
+    def request(path: str,body: dict|None=None) -> dict:
+        if path=="/api/ps":
+            return {"models":[{"name":MODELS[2],"size":100,"size_vram":0 if cpu else 75}]}
+        assert body and body["think"] is False
+        assert body["options"].get("num_gpu")== (0 if cpu else None)
+        return {"model":MODELS[2]}
+    monkeypatch.setattr(client,"_request",request)
+    client._post("/api/chat",{"model":MODELS[2]})
+    assert ("GPU 0%" if cpu else "GPU 75%") in client.placement
+    with pytest.raises(ValueError):
+        Question(question="x",model="cloud")

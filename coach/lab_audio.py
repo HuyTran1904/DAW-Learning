@@ -3,6 +3,9 @@ from .practice_score import Note, Score
 
 # Label, tempo, length, and the one intended difference between the two versions.
 STUDIES = {
+    "nine": ("Dm7 và Dm9", 88, 2, "A có D F A C. B thêm E phía trên, nghe nốt cao nhất."),
+    "hat": ("Trọng âm hi-hat", 88, 2, "B giảm lực các tiếng hat chẵn. Bass và kick giữ nguyên."),
+    "tune": ("So nốt bass với D", 144, 2, "A cùng tên nốt D, B nâng bass một bán âm. Đây là âm tổng hợp, không đo sample 808."),
     "pocket": ("Vị trí bass", 90, 2, "B vào muộn 25 ms ở bè bass. Kick và hat đứng yên."),
     "answer": ("Hỏi và đáp", 96, 2, "B dời ba nốt đáp ra sau câu dẫn."),
     "near": ("Bè gần", 80, 2, "B giữ C E G tại chỗ khi Cmaj7 chuyển sang Am7."),
@@ -28,7 +31,19 @@ def example(pair: str, variant: bool) -> Score:
             for pitch in keys:
                 place(tick,pitch,720,velocity)
         labels.append("Ô "+str(bar+1))
-        if pair=="pocket":
+        if pair=="nine":
+            chord(0,(50,53,57,60,64) if variant else (50,53,57,60))
+            labels[-1]="Dm9" if variant else "Dm7"
+        elif pair=="tune":
+            place(0,50,1500,72,1)
+            place(0,38+int(variant),1500)
+        elif pair=="hat":
+            for pos in (0,960):
+                place(pos,36,220,114,9)
+                place(pos,38+bar,560,92)
+            for i in range(8):
+                place(i*240,42,100,42 if variant and i%2 else 89,9)
+        elif pair=="pocket":
             for pos in (0,960):
                 place(pos,36,220,114,9)
                 place(pos+int(variant)*18,38+bar,560,92)

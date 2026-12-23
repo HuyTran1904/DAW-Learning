@@ -23,6 +23,8 @@ export type Advice = {
   lesson_id?: string | null;
   missing_inputs?: Array<string>;
   index_version?: string;
+  requested_model?: string;
+  placement?: string;
   model_id?: string | null;
   sources?: Array<Source>;
   demo_seconds?: number | null;
@@ -126,6 +128,8 @@ export type CoachQuestion = {
   first_beat?: number | null;
   aligned?: boolean;
   local?: boolean;
+  model?: "qwen2.5:0.5b" | "qwen3:4b-instruct-2507-q4_K_M" | "qwen3:8b-q4_K_M";
+  device?: "auto" | "cpu";
   rerank?: boolean | null;
   context?: "studio" | "ear";
 };

@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {Link} from "react-router-dom";
+import {Link,useBlocker} from "react-router-dom";
 import {request} from "./http";
 import type {Song, SongRevision, SongWrite, Workshop, Milestone, ReviewMetric} from "./models";
 import {Audition} from "./Workshops";
@@ -19,6 +19,16 @@ export function FirstSong(){
   const [pending,retry]=useState<SongWrite>();
   const [busy,wait]=useState(false);
   const [dirty,changed]=useState(false);
+  const [switching,switchSong]=useState(false);
+  const blocker=useBlocker(dirty||busy&&!!song);
+  const prompt=useRef<HTMLDialogElement>(null);
+  const blocked=switching||blocker.state==="blocked";
+  const saving=useRef(false);
+  useEffect(()=>{
+    const node=prompt.current;
+    if(blocked&&node&&!node.open)node.showModal();
+    else if(!blocked)node?.close();
+  },[blocked]);
   const [status,say]=useState("");
   const [epoch,reset]=useState(0);
   const [items,load]=useState<Workshop[]>([]);
@@ -30,11 +40,11 @@ export function FirstSong(){
     return ()=>{live=false};
   },[refresh]);
   useEffect(()=>{
-    if(!dirty)return;
+    if(!dirty&&!busy)return;
     const block=(event:BeforeUnloadEvent)=>event.preventDefault();
     window.addEventListener("beforeunload",block);
     return ()=>window.removeEventListener("beforeunload",block);
-  },[dirty]);
+  },[dirty,busy]);
   function update(next:Song){
     retry(undefined);set(next);changed(true);say("");
   }
@@ -68,6 +78,8 @@ export function FirstSong(){
     if(next.steps.some(s=>s.mark==="skipped"&&!s.note.trim())){
       say("Cần ghi lý do bỏ qua.");return;
     }
+    if(saving.current)return;
+    saving.current=true;
     const payload=pending??{profile,project,revision:rev,song:next,operation:crypto.randomUUID()};
     wait(true);
     try{
@@ -75,17 +87,27 @@ export function FirstSong(){
       set(row.song);version(row.revision);changed(false);retry(undefined);
       say("Đã lưu bản "+row.revision);
       if(row.song.cursor!==song?.cursor)move();
+      return true;
     }catch(e){
       if(e instanceof Error && e.message==="conflict"){
         retry(undefined);say("Tab khác đã lưu. Sao chép ghi chú rồi mở lại bản mới nhất.");
       }else{
         retry(payload);changed(true);say("Chưa xác nhận lưu. Thử gửi lại cùng lượt.");
       }
-    }finally{wait(false)}
+    }finally{saving.current=false;wait(false)}
+  }
+  function stay(){
+    switchSong(false);
+    blocker.reset?.();
+  }
+  function proceed(){
+    if(blocker.state==="blocked"){blocker.proceed();return;}
+    switchSong(false);
+    set(undefined);title("");changed(false);retry(undefined);say("");select(1);move();
   }
   function leave(){
-    if(dirty&&!window.confirm("Bỏ thay đổi chưa lưu?"))return;
-    set(undefined);title("");changed(false);retry(undefined);say("");select(1);move();
+    if(dirty)switchSong(true);
+    else proceed();
   }
   const heading=<h1 tabIndex={-1} ref={top}>Làm bài nhạc đầu tiên</h1>;
   if(!song)return <div className="mixCoach songDesk">
@@ -113,6 +135,17 @@ export function FirstSong(){
   const jump=(cursor:number)=>{update({...song,cursor});move()};
   return <div className="mixCoach songDesk">
     {heading}
+    <dialog ref={prompt} className="songPrompt" aria-label="Thay đổi chưa lưu"
+      onCancel={e=>{e.preventDefault();if(!busy)stay()}}>
+      <h2>Thay đổi chưa lưu</h2>
+      <p>Giữ thay đổi của “{project}” trước khi rời bài?</p>
+      {blocked&&<p role="status">{busy?"Đang xử lý…":status}</p>}
+      <div className="tools">
+        <button autoFocus disabled={busy} onClick={stay}>Ở lại</button>
+        <button disabled={busy} onClick={proceed}>Bỏ thay đổi</button>
+        <button className="cta" disabled={busy} onClick={async()=>{if(await save(song))proceed()}}>Lưu rồi đi</button>
+      </div>
+    </dialog>
     <div className="tools"><b>{profile} / {project}</b><span>{style} · {song.key} · {song.bpm} BPM · {song.section}</span>
       <button disabled={busy} onClick={leave}>Đổi bài</button>
       <button disabled={busy||!!pending} onClick={()=>save(song)}>Lưu dở</button>
@@ -146,7 +179,9 @@ export function FirstSong(){
         <details><summary>Thử theo {style}</summary><p>{tip}</p>
           {sample&&<><p>{sample.action}</p><p>{sample.hint}</p><a href={sample.url} target="_blank" rel="noreferrer">{sample.reference}</a></>}
         </details>
-        {sample?<Audition key={sample.id} item={sample} unavailable={()=>load([])}/>:
+        {sample && ![0,1,2,3,4,5].some(stage=>stage===i&&(
+          stage===0 || [["nine","near"],["hat","push","roll"],["pocket","tail"],["hook","answer"],["lift"]][stage-1]?.includes(sample.pair)
+        ))?<p>Tự thực hành A/B · Giữ bản đầu, thử trên bản sao rồi so cùng mốc.</p>:sample?<Audition key={sample.id} item={sample} unavailable={()=>load([])}/>:
           <button onClick={()=>reload(n=>n+1)}>Kiểm tra lại nguồn mẫu nghe</button>}
         <small>Giữ 48 lần đo mới nhất trong bản hiện tại. Mẫu của lộ trình có giọng và tốc độ riêng. Chọn lại MIDI hoặc WAV để đo, chỉ lưu chỉ số khi ghi vào nhật ký rồi lưu bài.</small>
         <StudioReview key={goal(song)} genre={style} initialKind={i===6&&!song.vocal?"melody":kinds[i]} history={history}

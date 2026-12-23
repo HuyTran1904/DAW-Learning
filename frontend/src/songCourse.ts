@@ -1,10 +1,10 @@
 import type { Milestone, Song } from "./models";
 
 export const paths = {
-  rnb: ["Pop R&B", "Thử Dm7 – B♭maj7 – F – C. Chừa nửa phách cho câu đáp.", "nine pocket groove pocket response space double double final final"],
-  neo: ["Neo-Soul", "Giữ C E G khi đổi Cmaj7 sang Am7. Đổi lực chạm thay vì thêm lớp.", "common invert offset common touch attack colour colour final final"],
+  rnb: ["Pop R&B", "Thử Dm7 – B♭maj7 – F – C. Chừa nửa phách cho câu đáp.", "nine nine groove pocket response space double double final final"],
+  neo: ["Neo-Soul", "Giữ C E G khi đổi Cmaj7 sang Am7. Đổi lực chạm thay vì thêm lớp.", "common common offset common touch attack colour colour final final"],
   pop: ["Modern Pop", "Lặp một motif hai ô. Bỏ một lớp ở verse để hook dễ nhận ra.", "hook layer variation verse hook break take layer final final"],
-  trap: ["Trap", "Chỉnh cao độ 808 rồi cắt đuôi trước kick. So snare phách ba với nhịp đôi.", "half tune roll tail space half space gain gain final"],
+  trap: ["Trap", "Chỉnh cao độ 808 rồi cắt đuôi trước kick. So snare phách ba với nhịp đôi.", "roll tune roll tail space half space gain gain final"],
   ballad: ["Pop Ballad", "Bắt đầu piano thưa. Chỉ thêm bass ở nửa sau để nâng câu.", "breath left dynamic left answer build breath dynamic master final"],
 };
 export const starting = {

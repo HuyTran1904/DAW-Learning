@@ -28,6 +28,7 @@ export function Audition({item,stop,unavailable}:{
       if(current===token.current) wait(false);
     }
   }
+  if(item.pair==="self")return <p><b>Tự thực hành A/B</b> · {item.id==="rnb-double"?"Thu hai lượt hát độc lập. So giọng đơn với bản thêm lượt hát thứ hai, cân mức rồi nghe rõ từng chữ.":"Giữ bản gốc, thử trên bản sao rồi nghe lại cùng mốc."}</p>;
   return <div className="labAudio">
     {!pair ? <button type="button" disabled={loading} onClick={listen}>
       <Headphones size={16}/> {loading?"Đang tạo trên máy…":"Nghe A/B · "+item.study}

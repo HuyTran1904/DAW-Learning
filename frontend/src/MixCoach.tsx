@@ -126,6 +126,8 @@ export function MixCoach({
   }, [answer, busy, ear, status]);
 
   const [rerank, rank] = useState(false);
+  const [model,chooseModel]=useState<NonNullable<CoachQuestion["model"]>>("qwen2.5:0.5b");
+  const [device,place]=useState<NonNullable<CoachQuestion["device"]>>("auto");
   const [local, enable] = useState(false);
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
@@ -301,7 +303,7 @@ export function MixCoach({
         ),
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
-        local: local && !demo,
+        local: local && !demo, model, device,
         rerank: !ear && rerank && !demo,
         context: ear ? "ear" : "studio",
       });
@@ -602,6 +604,19 @@ export function MixCoach({
               <span>Dùng Ollama trên máy</span>
             </label>
           )}
+          {!ear && local && <>
+            <label>Mô hình
+              <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
+                <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
+              </select>
+            </label>
+            <label>Thiết bị
+              <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
+                <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
+              </select>
+            </label>
+            <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
+          </>}
           {!ear && (
             <label>
               <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
@@ -774,6 +789,8 @@ export function MixCoach({
         <article ref={responsePanel} style={{scrollMarginTop: 112}}>
           <small>
             {answer.mode} {answer.model_id}
+            {answer.requested_model&&<small> · Đã chọn {answer.requested_model} · {answer.placement}
+              {answer.fallback&&" · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}</small>}
           </small>
           {answer.retrieval && <small> · {answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
