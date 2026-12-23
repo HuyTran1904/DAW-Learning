@@ -56,7 +56,7 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         if re.fullmatch(r"(?:vay |gio )?xuat (?:rieng )?tung kenh",plain):
             return Continuation("Xuất WAV riêng từng kênh Mixer trong FL Studio")
     old=state.composition if state else None
-    req=slots(raw,daw,old=bool(old),prior=old.model_dump() if old else None)
+    req=slots(raw,daw,old=bool(old and state and state.subject=='compose'),prior=old.model_dump() if old else None)
     if req.missing and req.action in ("compose","change","listen") and not re.search(r"\b(?:so chi nhip|time signature|tep nay|file nay|giay|tap tempo)\b",plain):
         return Continuation(raw,clarify=req.missing[0])
     returning=plain in {"quay lai hop am","ve lai vong hop am","quay lai vong hop am"}

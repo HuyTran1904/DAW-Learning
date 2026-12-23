@@ -3,3 +3,11 @@
 ## 5.7.1 · từ 054f5ea
 
 P0 R01–03 nhầm Em, 4/4 và chữ thường. R04–08 lấy giá trị đầu hoặc bỏ qua thể loại. R09 bỏ chênh lệch, R10 bỏ phủ định. R11–12 đã đúng từ đầu. tests/test_revision571.py, frontend/e2e/revision571.spec.ts. 12/14 API và 4/4 nhóm trình duyệt trượt trước sửa. green571 còn ba lỗi P0 với câu mở đầu muốn làm R&B. Đã sửa và thêm 13 ca biên. Xem SHA tiếp theo.
+
+## 5.7.1 · hồi quy toàn bộ · từ 9b91423
+
+P1 R13. Hỏi cách đổi số chỉ nhịp dự án, độ dốc EQ 2, chuyển vocal thành MIDI, ghi âm và giải thích hợp âm có thể bị yêu cầu nêu vòng trước. Một số từ khi bỏ dấu trông giống đơn vị hoặc ký hiệu. Thử qua test_minor_dominant35, test_daw_preference35, test_paraphrases35, test_recording_dialogue35 cùng các tệp trong full571/pytest.log.
+
+## 5.7.1 · sửa R13 · từ 9b91423
+
+P1 R13 đã sửa sau 9b91423. Mẫu câu lý thuyết có hai hợp âm không còn bị hỏi đích đổi giọng. Tên công cụ có số theo sau là từ ở không phải độ dài vòng. Phân biệt Âm thanh với Am.

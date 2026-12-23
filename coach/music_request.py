@@ -57,6 +57,7 @@ def normalize(raw: str) -> str:
 
 
 def key_values(raw: str) -> list[tuple[str,Mode]]:
+    raw=raw.replace("Âm","sound").replace("âm","sound")
     words=re.sub(r"\b(?:em|am)\b",lambda m:m[0] if
                  re.search(r"\b(?:giong|key|sang|tu|tonality|tone)\s*$",fold(raw[:m.start()]))
                  or raw.strip()==m[0] else "toi",raw)
@@ -150,6 +151,14 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
     absent=tuple(k for k,v in fields.items() if not v and k not in missing)
     action: Action="other"
     edit=re.sub(r"\b(?:dung doi|khong doi) (?:tempo|toc do|bpm|giong|so o|do dai)\b","",text)
+    # A standalone key, bar number or meter in an explanation is not an edit.
+    # "ở" is folded to "o" and may even look like a unit after a plugin number.
+    creating=bool(re.search(r"\b(?:vong hop am|chord progression)\b",text) and not
+                  re.search(r"\b(?:tai sao|vi sao|la gi|khac gi|giai thich|nhu the nao|the nao|vi du de hieu)\b",text))
+    editing=bool(re.search(r"^(?:(?:gio|em|minh|toi|muon|hay|giup|chi|cho) )*(?:tang|giam|chuyen|doi|tu|bot|them|khong doi|khong phai)\b",text)
+                 and not re.search(r"\b(?:dau|the nao|lam sao|trong|du an|ly do|doi phim|hop am dao|midi|thu am|giong hat|file|tep|giay|voicing|mixer|eq|fpc|thanh am)\b",text))
+    if not old and not creating and not editing:
+        missing.clear()
     if not LESSON_ONLY.search(edit) and not re.search(r"\b(?:su khac nhau|khac gi|y nghia|nghia la|tai sao phai)\b",text):
         if re.search("tu dau (?:den|toi) cuoi|tu du an trong",text):
             action="project"
@@ -162,10 +171,13 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
         elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|chuyen|len|xuong|sua|giu|sang|thanh|muon|them|bot)\b",edit)
                  or old and re.fullmatch(r"(?:(?:giong|tempo) )?(?:\d+ ?(?:bpm|o|bars?)|[a-z# ]+(?:thu|truong|minor|major|m))[.! ]*",text)):
             action="change"
-            if not old and not re.search(r"hop am|chord|\b(?:lam|viet|tao|cho em|goi y)\b",text) and (bpm or bars or key):
+            if editing and not old and not re.search(r"hop am|chord|\b(?:lam|viet|tao|cho em|goi y)\b",text) and (bpm or bars or key):
                 missing.append("base")
         elif re.search("hop am|chord progression",text):
             action="compose"
+    if not old and action=="change" and not editing:
+        action="other"
+        missing.clear()
     return MusicRequest(action=action,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
                         preserve=absent if old else (),inferred=() if old else absent,
                         skill="arrangement" if action=="project" else "harmony",

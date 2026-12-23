@@ -3,3 +3,11 @@
 ## 5.7.1 · từ 054f5ea
 
 Dưới .local-grading/road40/5.7.1, nhãn cuối thư mục là tên lượt. Python 3.11.9, Node 22.22.0, npm.cmd 10.9.4, CPU, seed hash 0, Edge headless một worker tắt GPU. baseline6 170/170, red571 2/14, edgeRed571 0/4, green571 203/206, variants571 219/219. web571 lint, typecheck, 54/54 và build PASS. edge571 10/10. Ảnh beforeListen.png, Em ở 95 BPM, 10,11 s. Đã kiểm thời gian, onset, phổ, MIDI và hủy lượt cũ. preview571 PASS. Cảnh báo dung lượng bundle. Các lượt trước variants571 chưa có mã băm cây nguồn bổ sung, xem head.txt và steps.jsonl.
+
+## 5.7.1 · hồi quy toàn bộ · từ 9b91423
+
+full571 2791 qua, 27 trượt sau 456,01 giây. Giữ log. Không có bằng chứng chất lượng sư phạm từ kiểm thử tự động.
+
+## 5.7.1 · sửa R13 · từ 9b91423
+
+pc571 156/159 trong 12,1 phút. Trượt aural35, lesson-requests35 và recording35. Một lần WinError 10054 khi ngắt socket, ca today-pc vẫn qua. guard571 397/397 gồm cả 27 ca Python trượt. guardEdge571 15 passed (1.0m) gồm cả ba ca trình duyệt trượt. Không cộng lại như bộ độc lập.
