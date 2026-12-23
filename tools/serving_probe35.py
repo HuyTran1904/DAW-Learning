@@ -53,20 +53,31 @@ def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
         return generation, variants
 
     start = perf_counter()
-    hybrid.minilm(folder)  # Verify the local manifest before scoring any queries.
+    model = hybrid.minilm(folder)  # Verify the local manifest before scoring any queries.
     load_ms = 1000 * (perf_counter() - start)
-    cpu = process_time()
+    cpu = 0.0
+    fast_paths = 0
     with patch.dict(os.environ, DAW_MINILM=str(folder), DAW_RETRIEVAL="rerank"), \
             patch.object(hybrid, "compare", capture):
         for item in items:
             observed.clear()
             start = perf_counter()
+            cpu_start = process_time()
             generation, served = hybrid.search(item["question"], root)
             latencies.append(1000 * (perf_counter() - start))
+            cpu += process_time() - cpu_start
             if generation != version:
                 raise ValueError("generation changed")
             if not observed:
                 raise RuntimeError("lexical fallback during model comparison")
+            if len(observed["fts"]) <= 1:
+                # Do not count the absence of reranking as an evaluated
+                # dense miss. Time only what the real application served.
+                fast_paths += 1
+                full_version, full = original(item["question"], root, model)
+                if full_version != version or served != hybrid.guarded_ranking(full):
+                    raise ValueError("lazy and full rankings diverged")
+                observed.update(full)
             supported = {(row["id"], row["section"]) for row in observed["fts"]}
             empty += not supported
             if any((row["id"], row["section"]) not in supported for row in served):
@@ -81,7 +92,7 @@ def measure(items: list[dict], version: str, root: Path, folder: Path) -> dict:
                 ranks[mode].append(rank)
     return dict(questions=len(items), scores={k: scores(v) for k, v in ranks.items()},
                 candidates=candidate_diagnosis(ranks["fts"], ranks["serving"], empty),
-                cpu_seconds=round(process_time() - cpu, 3), load_ms=round(load_ms, 2),
+                fast_paths=fast_paths, cpu_seconds=round(cpu, 3), load_ms=round(load_ms, 2),
                 first_ms=round(latencies[0], 2), median_ms=round(median(latencies), 2),
                 p95_ms=round(sorted(latencies)[(95 * len(items) - 1) // 100], 2),
                 truncated_queries=truncated, omitted_chapters=omitted, peak_mib=peak_memory_mib())

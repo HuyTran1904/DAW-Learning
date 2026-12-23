@@ -51,3 +51,17 @@ def test_fallback_cannot_count_as_model_run(tmp_path: Path, monkeypatch: pytest.
     with pytest.raises(RuntimeError, match="fallback"):
         probe.measure([{"question": "test", "expected": "1"}], "v", tmp_path, tmp_path)
     assert probe.hybrid.compare is broken
+
+def test_skipped_rerank_still_has_an_independent_dense_measurement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model = object()
+    row = dict(id="open", section="only")
+    def compare(text, root, encoder, *args, **kwargs):
+        dense = [row] if encoder is model else []
+        return "v", dict(fts=[row], dense=dense, hybrid=dense, rerank=dense)
+    monkeypatch.setattr(probe.hybrid, "compare", compare)
+    monkeypatch.setattr(probe.hybrid, "minilm", lambda folder: model)
+    report = probe.measure([dict(question="open example", expected="open")], "v", tmp_path, tmp_path)
+    assert report["fast_paths"] == 1
+    assert report["scores"]["dense"]["hit1"] == report["scores"]["serving"]["hit1"] == 1

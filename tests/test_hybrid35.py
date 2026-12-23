@@ -108,3 +108,20 @@ def test_guarded_rerank_preserves_existing_supported_order_then_restores_cutoff_
     assert hybrid.search("Căn phách", tmp_path) == ("v", [first, second, third, fourth])
     variants["fts"] = []
     assert hybrid.search("Căn phách", tmp_path) == ("v", [])
+
+@pytest.mark.parametrize("query", [
+    "Trong giọng Rê thứ, tại sao dùng hợp âm A thay cho Am?",
+    "Ky hieu d9 thi bam nhung phim nao?",
+    "Đẩy tín hiệu lên mà chặn đỉnh trong Fruity Limiter ở trang nào?",
+    "Dùng FL Studio hay Audacity để xuất WAV?",
+])
+def test_no_cold_start_if_ranking_cannot_change(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, query: str,
+) -> None:
+    monkeypatch.setenv("DAW_MINILM", str(tmp_path))
+    monkeypatch.setenv("DAW_RETRIEVAL", "rerank")
+    monkeypatch.setattr(hybrid, "minilm", lambda path: pytest.fail("nothing to reorder"))
+    generation, hits = kb.search(query, tmp_path, daw="FL Studio")
+    assert len(hits) <= 1, [hit["id"] for hit in hits]
+    assert hybrid.search(query, tmp_path, daw="FL Studio") == (generation, hits)
+    assert not (tmp_path / "vectors.sqlite3").exists()

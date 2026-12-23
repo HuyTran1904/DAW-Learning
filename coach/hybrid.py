@@ -107,15 +107,15 @@ def search(query: str, root: Path, genre: str="", *, daw: str="") -> tuple[str,l
     folder=os.getenv("DAW_MINILM")
     if folder and os.getenv("DAW_RETRIEVAL")=="rerank":
         try:
-            version,variants=compare(query,root,minilm(Path(folder)),genre,daw=daw)
+            version,variants=compare(query,root,Path(folder),genre,daw=daw)
             return version, guarded_ranking(variants)
         except (OSError,ImportError,ValueError,RuntimeError,sqlite3.Error):
             pass
     return kb.search(query,root,genre,daw=daw)
 
 
-def compare(query: str, root: Path, encoder: Encoder, genre: str="", *, daw: str="") -> tuple[str,dict[str,list[dict]]]:
-    """Use a common snapshot for all variants. Never expand an exact DSP route."""
+def compare(query: str, root: Path, encoder: Encoder | Path, genre: str="", *, daw: str="") -> tuple[str,dict[str,list[dict]]]:
+    """A model directory selects lazy serving. An encoder computes all benchmark variants."""
     query=query[:500]
     version,lex=kb.search(query,root,genre,daw=daw)
     empty={mode:[] for mode in MODES}
@@ -128,6 +128,16 @@ def compare(query: str, root: Path, encoder: Encoder, genre: str="", *, daw: str
     intent=parse(query)
     if intent.personal or intent.clarify or not query.strip():
         return version,empty
+    if isinstance(encoder, Path):
+        # Serving cannot add dense-only results. With fewer than two
+        # supported chapters there is no ranking decision to make.
+        if len(lex) <= 1:
+            if kb.active(root) != version:
+                return version, empty
+            denied = kb.revoked(root)
+            empty["fts"] = [r for r in lex if r["id"] not in denied and kb.permitted(r)]
+            return version, empty
+        encoder = minilm(encoder)
     generation,rows=kb.lookup(tuple(r["id"] for r in kb.catalog() if can_embed(r)),root)
     if generation!=version:
         return version,empty
