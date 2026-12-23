@@ -53,7 +53,7 @@ export function MetricCard({
       <small aria-live="polite">
         {history.length >= capacity
           ? "Nhật ký đầy. Sao lưu rồi xóa bớt lần đo."
-          : "Ghi thiết lập, số đo và mã đối chiếu vào phiên. Để giữ qua lần sau, đặt hồ sơ trước khi nộp rồi bấm Lưu sau khi ghi."}
+          : "Chỉ ghi thiết lập, số đo và mã đối chiếu. Lưu bài hoặc hồ sơ Coach sau khi ghi để giữ cho lần sau."}
       </small>
     </div>
   );

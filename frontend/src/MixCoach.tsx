@@ -614,6 +614,7 @@ export function MixCoach({
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
         <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
           <strong>Bắt đầu với FL Studio</strong>
+          <Link to="/learn/song">Làm bài nhạc đầu tiên →</Link>
           {flStarters.map(([label, prompt]) => (
             <button
               type="button"

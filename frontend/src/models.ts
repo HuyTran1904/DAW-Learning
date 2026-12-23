@@ -280,6 +280,11 @@ export type Metric = {
   name: string;
   value: number | null;
 };
+export type Milestone = {
+  mark: "new" | "read" | "tried" | "submitted" | "checked" | "skipped";
+  note: string;
+  stale: boolean;
+};
 export type Minutes = {
   expected: number | null;
   minutes: number;
@@ -476,6 +481,43 @@ export type Snapshot = {
   digest: string;
   counts: Array<Count>;
   identifier: string | null;
+};
+export type Song = {
+  version: 1;
+  style: "rnb" | "neo" | "pop" | "trap" | "ballad";
+  seed: "blank" | "midi" | "voice" | "loop";
+  vocal: boolean;
+  key: string;
+  bpm: number;
+  section: string;
+  mood: string;
+  cursor: number;
+  steps: Array<Milestone>;
+  readings: Array<SongReading>;
+};
+export type SongRead = {
+  profile: string;
+  project: string;
+  revision: number;
+};
+export type SongReading = {
+  metric: ReviewMetric;
+  date: number;
+  algorithm: "studio-1";
+  stage: number;
+  goal: string;
+};
+export type SongRevision = {
+  revision: number;
+  saved: string;
+  song: Song;
+};
+export type SongWrite = {
+  profile: string;
+  project: string;
+  revision: number;
+  operation: string;
+  song: Song;
 };
 export type Source = {
   id: string;

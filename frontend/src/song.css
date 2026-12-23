@@ -1,0 +1,12 @@
+.songDesk fieldset {padding:0;border:0;min-width:0}
+.songDesk h1 {font-size:24px;scroll-margin-top:100px;outline:none}
+.songGrid {margin:16px 0;display:grid;grid-template-columns: minmax(210px,26%) minmax(0,1fr);gap:24px}
+.songDesk .labSteps {max-height:none;align-self:start}
+.songDesk .labSteps button {justify-content:space-between;flex-wrap:wrap;gap:3px}
+.songDesk .labBody {min-width:0}
+.songDesk .labBody > label input,.songOptions input:not([type=checkbox]),.songOptions select {width:100%;min-width:0}
+.songOptions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+.songOptions label {display:grid;align-content:start}
+.songOptions label:last-child {display:block}
+.songDesk [role=status],.songDesk [role=alert]{color:#f4c588}
+.songDesk .tools {flex-wrap:wrap}

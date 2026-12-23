@@ -6,7 +6,8 @@
 | 3.5.1 | PARTIAL | 6773304 và 79a45a4. Kiểm 48 ca API, MIDI, vị trí, phiên dài, restart Windows. Xem đầu QA-REPORT. Linux chưa chạy. |
 | 3.6 | PARTIAL | ed01cb3 qua 30 hội thoại mới. Kiểm toán mặc định và FL đều FAIL. Xem EVALUATION. |
 | 3.7 | PARTIAL | 35 bài, 10 cặp A/B và MIDI. Đã đi hết năm lộ trình. Chờ duyệt chuyên môn. |
-| 3.8–4.0 | IN_PROGRESS | Xem NEXT.md. |
+| 3.8 | PARTIAL | Hai hành trình mô phỏng 10 chặng. Chưa xuất bằng FL Studio thật. |
+| 3.9–4.0 | IN_PROGRESS | Xem NEXT.md. |
 
 **Chưa phát hành.** Xem bảng 3.3.1–3.5 và nhật ký cuối tệp. [Thay đổi và vận hành](RELEASES.md) · [Hướng dẫn học](TEACHER.md) · [Kho nguồn](KNOWLEDGE.md) · [Kết quả](EVALUATION.md) · [Tiếp tục](NEXT.md).
 

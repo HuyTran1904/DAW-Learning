@@ -18,6 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
+from .song38 import song_router
 from .labs37 import router as workshops_router
 from . import classroom as service
 from . import review, coaching, mix_coach, lessons, midi, studio, analyzer, listening, backups, practice
@@ -94,6 +95,8 @@ def create_app(path: Path) -> FastAPI:
                     limit=1024*1024
                 if item.kind in {"groove","voicing"}:
                     limit=512*1024
+            if request.url.path=="/api/v1/songs":
+                limit=256*1024
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
             if request.url.path=="/api/v1/delivery":
@@ -390,6 +393,7 @@ def create_app(path: Path) -> FastAPI:
         return await run_in_threadpool(projects.receipt,await request.body(),split)
 
     api.include_router(workshops_router)
+    api.include_router(song_router(path))
     app.include_router(api)
     if BUILD.is_dir():
         app.mount("/assets", StaticFiles(directory=BUILD/"assets"), name="assets")

@@ -23,11 +23,13 @@ type Kind = keyof typeof kinds;
 
 export function StudioReview({
   genre,
+  initialKind = "groove",
   history,
   add,
   stop,
 }: {
   genre: string;
+  initialKind?: Kind;
   history: Entry[];
   add: (row: Entry) => void;
   stop?: () => void;
@@ -35,7 +37,7 @@ export function StudioReview({
   const [full, setFull] = useState(false);
   const [recording, track] = useState<File>();
   const [open, toggle] = useState(false);
-  const [kind, pick] = useState<Kind>("groove");
+  const [kind, pick] = useState<Kind>(initialKind);
   const [result, show] = useState<ReviewResult>();
   const [status, say] = useState("");
   const [busy, wait] = useState(false);

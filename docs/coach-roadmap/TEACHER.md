@@ -345,3 +345,6 @@ Thử “Làm R&B 4 ô Rê thứ”, “cho dễ đánh hơn”, “đổi sang 
 
 ## 3.7
 Trong Hành trình mở Lộ trình theo dòng nhạc hoặc dùng Tìm bài học của Coach. Ví dụ Pop R&B, so hai vị trí bass rồi thử dịch bass trên bản sao. Nhấn Cần tập lại, mở Lịch ôn. Chọn lưu hồ sơ để giữ lịch. MIDI không giữ âm sắc.
+
+## 3.8
+Học tập → Làm bài nhạc đầu tiên. Nhập cùng hồ sơ và tên bài để mở lại. Chọn style, nguồn ý tưởng, giọng, BPM, đoạn và có lời hay không. Lưu dở trước khi chuyển trang. Lịch sử → nhập số bản cũ, xem và lưu để phục hồi. Chọn lại tệp khi đo. Chỉ số đánh dấu đã nộp khi ghi vào nhật ký. Chưa có chứng nhận từ người duyệt.

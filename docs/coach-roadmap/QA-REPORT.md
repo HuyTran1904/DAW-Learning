@@ -417,3 +417,6 @@ dayRed23 có hai unit lỗi trước sửa. daysBuild23 lint, TypeScript, build 
 
 ## 3.7 · 2026-12-23
 labs37 13 qua. inventory37 kiểm 508/508 thẻ nền, 220 FL, 440 đổi chủ đề, dev 150/150 và FL 149/150 như 3.6. workshopPC lỗi chọn hai dòng small, routes37 qua 5/5. Ảnh cho thấy khoảng trống thừa, đã sửa CSS. layout37 qua web và 9/9 Edge với hai worker, ảnh results/*/final.png và listen.png. live37 chạy thử trên Edge. Kiểm nguồn ở API khi mở, phát và tải. Chưa xác nhận từng URL thủ công.
+
+## 3.8 · 2026-12-23
+save38 22/22, web38 qua. songs38 timeout tìm nhãn Trạng thái. retry38 3/3 và final38 qua web + 8/8 Edge sau dùng combobox và thêm aria-label. live38 mở ứng dụng. Ảnh idea.png và measure.png. Tệp MIDI tổng hợp dịch 24 xuống 12 tick tại 480 PPQ, 120 BPM, đo 25 → 12,5 ms. Không chấm năng lực. Kiểm đồng thời hai tab, phản hồi lưu bị mất, khôi phục, mở lại ở 2/6/9. Ghi chú thử nghiệm không phải người học.

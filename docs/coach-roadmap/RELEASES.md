@@ -158,3 +158,6 @@ f83794e, d9441c7, f96b8d6, 5d469a3 nâng độ chính xác tìm bài, phân bi�
 
 ## 3.6 beta · ed01cb3
 Thêm Conversation vào API, trường loop tùy chọn trong hồ sơ v3, giữ tương thích hồ sơ trống. Dùng FTS5 mặc định, chưa thay model, thêm minh họa WAV cục bộ từ cùng Score xuất MIDI. Dữ liệu cũ không chứa vòng thì không hiện thao tác khôi phục.
+
+## 3.8
+Sổ ở cạnh thư viện SQLite, thêm đuôi .songs.sqlite3. Không đổi bảng cũ. Khi app tắt, sao lưu riêng cả hai file. Bản cũ bỏ qua sổ. Từng lần lưu tăng phiên bản, đối chiếu revision và operation. Chỉ mở được với cùng hai tên. Tên, ghi chú và chỉ số nằm trên máy, chưa mã hóa. Không ghi âm thanh. Kiểm toàn vẹn SQLite bằng test_song38.

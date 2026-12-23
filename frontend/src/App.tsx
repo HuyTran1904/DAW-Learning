@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
 import { Cover } from "./Cover";
 import { useEffect, useState, useRef } from "react";
+import { FirstSong } from "./FirstSong";
 import { Journey, Journal, Preview } from "./Journey";
 import { Daily } from "./Daily";
 import { request } from "./http";
@@ -505,6 +506,9 @@ export function App({ store, label }: { store: Store; label: string }) {
           <Route
             path="/learn"
             element={<Journey data={data} refresh={reload} />}
+          />
+          <Route
+            path="/learn/song" element={<FirstSong />}
           />
           <Route
             path="/learn/:id"
