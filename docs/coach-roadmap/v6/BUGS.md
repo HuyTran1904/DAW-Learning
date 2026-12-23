@@ -23,3 +23,11 @@ D01 P1 bộ đọc cũ từ chối tệp 61.949.560 byte, bộ mới chia 32 ph�
 ## 6.0 · từ 4a3a771
 
 D03 bộ lọc nhầm dấu thoát JSON của intent với đường dẫn. red60 thiếu module. draft60 trượt 1/20. Đã giải mã trước khi quét riêng tư. Không nới điều kiện dữ liệu cá nhân.
+
+## 6.1 · từ f145e27
+
+D04 red61 thiếu module. Thử nghiệm thấy bộ lọc che bài, nội dung lặp và thời gian chưa hiện. pageFix61 đã sửa. Chưa nhận phiếu hay bằng chứng quyền thật.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+R14 full61 trượt test_minor_dominant35 vì bỏ qua model theo thiết kế nhưng thiếu giải thích. Đã hiển thị lý do và tránh gợi ý sửa Ollama cho minh họa. Chưa kết luận toàn bộ trước full64.

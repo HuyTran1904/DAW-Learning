@@ -796,7 +796,7 @@ export function MixCoach({
           <small>
             {answer.mode} {answer.model_id}
             {answer.requested_model&&<small> · Đã chọn {answer.requested_model} · {answer.placement}
-              {answer.fallback&&" · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}</small>}
+              {answer.fallback&&!answer.demo_seconds&&" · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}</small>}
           </small>
           {answer.retrieval && <small> · {answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}

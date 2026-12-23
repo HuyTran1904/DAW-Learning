@@ -41,6 +41,7 @@ def test_d_minor_raises_only_c_and_keeps_the_same_resolution(tmp_path: Path,monk
     monkeypatch.setattr(client,"_require_local",offline)
     a = coach(Question(question=PROMPT, local=True), root=tmp_path,client=client)
     assert not a.model_id and a.fallback
+    assert "tự dựng mẫu nghe" in a.fallback
     assert len(a.clips) == 2 and a.demo_seconds == 3
     signals = []
     for i, clip in enumerate(a.clips):

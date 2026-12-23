@@ -23,3 +23,11 @@ Kho .corpus6/editorial.sqlite3 version 1, bản sao before60. Tiếp tục 6.0, 
 ## 6.0 · từ 4a3a771
 
 Kho .corpus6/editorial.sqlite3 version 3 đã kiểm. Không nhập lại lô. Tiếp tục 6.1, xuất phiếu tại máy. Không cấp quyền hoặc tự ký.
+
+## 6.1 · từ f145e27
+
+Đợi full61 và pc61. Phiếu nằm ở .local-grading/road40/6.1/20261223-181648-f9f305-pageFix61/review.html. Xem REVIEW.md. Tiếp theo kiểm tokenizer, forward CPU có điều kiện và rehearsal 6.2. Không chạy model cùng Edge.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+Tiếp 6.2 trên CPU. Kho ở generation 3, 500 bản thảo, 0 quyền. Không đưa dữ liệu vào train.

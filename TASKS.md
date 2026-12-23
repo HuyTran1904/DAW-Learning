@@ -1184,3 +1184,11 @@ C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên 
 ## 6.0 · từ 4a3a771
 
 Từ 4a3a771. Đã đạt mốc 500 ứng viên, gồm 46 mới. Chưa chia được. Dừng nhân rộng cùng tác giả theo yêu cầu tài liệu. 0/50.000 được duyệt. Kho riêng giữ 511 metadata, 0 quyền mới. fix60 55/55. register60, registryIn60, compile60, import60, repeat60, check60, count60 PASS. 46 mục ghi đúng một lần. web60 unit 54/54, lint, typecheck, build, show60 PASS.
+
+## 6.1 · từ f145e27
+
+6.0 ở f145e27. Trang duyệt 500 mục riêng trên đĩa. Kiểm hai vai trò, quyền theo phiên bản, digest, quyết định bất đồng và thu hồi. Dữ liệu BLOCKED. Đã khởi chạy full61 và pc61 tuần tự. units61 26/26. reviewEdge61 và listen61 kiểm lọc, trang 1280–1920, 8 WAV phát tắt tiếng. Xem ảnh draft.png của listen61. web61, 54 unit và show61 qua. audit61 và freeze61 mã con 2 đúng dự kiến. Không xuất tập huấn luyện.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+Trang duyệt và chặn xuất thiếu quyền đã kiểm. Trường hợp chọn model khi nghe minh họa tính tại máy đã có thông báo riêng. full61 2.837 qua, 1 trượt. pc61 159/159. Sau sửa R14, fallback61 37/37, webFix61 54/54, lint, build, typecheck, showFix61 và cadence61 5/5 qua.

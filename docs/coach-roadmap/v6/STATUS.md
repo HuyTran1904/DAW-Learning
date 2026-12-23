@@ -23,3 +23,11 @@ C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên 
 ## 6.0 · từ 4a3a771
 
 Từ 4a3a771. Đã đạt mốc 500 ứng viên, gồm 46 mới. Chưa chia được. Dừng nhân rộng cùng tác giả theo yêu cầu tài liệu. 0/50.000 được duyệt. Kho riêng giữ 511 metadata, 0 quyền mới.
+
+## 6.1 · từ f145e27
+
+6.0 ở f145e27. Trang duyệt 500 mục riêng trên đĩa. Kiểm hai vai trò, quyền theo phiên bản, digest, quyết định bất đồng và thu hồi. Dữ liệu BLOCKED. Đã khởi chạy full61 và pc61 tuần tự.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+Trang duyệt và chặn xuất thiếu quyền đã kiểm. Trường hợp chọn model khi nghe minh họa tính tại máy đã có thông báo riêng.

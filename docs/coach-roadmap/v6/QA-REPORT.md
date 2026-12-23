@@ -23,3 +23,11 @@ legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migratio
 ## 6.0 · từ 4a3a771
 
 fix60 55/55. register60, registryIn60, compile60, import60, repeat60, check60, count60 PASS. 46 mục ghi đúng một lần. web60 unit 54/54, lint, typecheck, build, show60 PASS.
+
+## 6.1 · từ f145e27
+
+units61 26/26. reviewEdge61 và listen61 kiểm lọc, trang 1280–1920, 8 WAV phát tắt tiếng. Xem ảnh draft.png của listen61. web61, 54 unit và show61 qua. audit61 và freeze61 mã con 2 đúng dự kiến. Không xuất tập huấn luyện.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+full61 2.837 qua, 1 trượt. pc61 159/159. Sau sửa R14, fallback61 37/37, webFix61 54/54, lint, build, typecheck, showFix61 và cadence61 5/5 qua.

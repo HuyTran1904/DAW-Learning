@@ -172,6 +172,8 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
             result.placement=getattr(client,"placement","") or "chưa đo"
         result.retrieval=trace.retrieval
         result.fallback=trace.reason
+        if requested and result.demo_seconds and not result.model_id and not result.fallback:
+            result.fallback="Coach tự dựng mẫu nghe từ thông số bài học trên máy. Lượt này không cần gọi model đã chọn."
         return result
     finally:
         runtime40.current.reset(token)
