@@ -199,3 +199,14 @@ def test_short_requests_keep_editors_distinct_from_theory(tmp_path: Path, questi
 def test_onset_and_beat_contrasts(tmp_path: Path, question: str, expected: str) -> None:
     for text in (question, fold(question)):
         assert kb.search(text, tmp_path)[1][0]["id"] == expected
+
+@pytest.mark.parametrize("question,expected", [
+    ("dem ten not giong nhau ma sao quang nay duoc goi la tang con kia la giam?", "mt-augmentedanddiminishedintervals"),
+    ("Trong giọng thứ, A rồi Dm trong gam thứ tự nhiên là sao?", "mt-diatonicchordsinminor"),
+    ("Trong jazz dm toi g roi ve c la vong gi?", "mt-shorterprogressionsfromthecircleoffifths"),
+    ("Ky hieu d9 thi bam nhung phim nao?", "mt-howtowritejazzchords"),
+    ("Đô thăng và Rê giáng có cùng phím không?", "mt-enharmonicnotes"),
+])
+def test_spelled_music_in_casual_questions(tmp_path: Path, question: str, expected: str) -> None:
+    for text in (question, fold(question)):
+        assert kb.search(text, tmp_path, daw="FL Studio")[1][0]["id"] == expected

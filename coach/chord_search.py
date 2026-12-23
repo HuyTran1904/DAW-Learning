@@ -50,7 +50,7 @@ def note_names(text:str) -> tuple[str,...]:
     """Keep letters and accidentals, including enharmonic spellings."""
     text=text.replace("♯","#").replace("♭","b")
     spoken=[m for m in _SPOKEN.finditer(text)
-            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi|bao nhieu|may|mot|dao|the dao)\b",text[m.end():]))]
+            if not (m[0]=="la" and re.match(r"\s+(?:hop am|quang|gi|bao nhieu|may|mot|dao|the dao|tang|giam)\b",text[m.end():]))]
     if len(spoken)>=2:
         return tuple(_SOLFEGE[fold(m[1])]+({"thang":"#","giang":"b"}.get(fold(m[2] or ""),m[3] or ""))
                      for m in spoken)
@@ -152,6 +152,8 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
     # Lowercase do/re are also common Vietnamese words. Only interpret these
     # spellings inside an explicit inversion, interval, or list of roots.
     spelled = re.sub(r"\b(do|re)\b", lambda m: m[0].title(), text) if inversion else text
+    if " thang " in query or " giang " in query:
+        spelled = re.sub(r"\b(?:do|re)(?= (?:thang|giang)\b)", lambda m: m[0].title(), spelled)
     if " goc " in query and " chuoi " in query:
         spelled = re.sub(r"\b((?:qua|tu|roi|va) )(do|re)\b",
                          lambda m: m[1] + m[2].title(), spelled)
@@ -160,7 +162,8 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
                          lambda m: m[1] + m[2].title(), spelled)
         spelled = re.sub(r"\b(tu )(do|re)(?= (?:len|xuong|den|toi)\b)",
                          lambda m: m[1] + m[2].title(), spelled)
-    pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in note_names(spelled)]
+    spellings = note_names(spelled)
+    pitches=[(_NOTES[n[0]]+_ALTER[n[1:]])%12 for n in spellings]
     names=list(_NAMED_CHORD.finditer(query))
     if len(names)==2 and names[0][1]==names[1][1]:
         qualities={m[2] for m in names}
@@ -177,7 +180,9 @@ def written_pitch_topics(text:str, query:str) -> set[str]:
         return {"The Circle of Fifths Progression"}
     if len(pitches) == 4 and offsets == (0, 6, 0, 6) and " quang " in query:
         return {"Augmented and Diminished Intervals"}
-    if len(pitches)==2 and offsets[1]==0 and re.search(
+    # Two identical spellings cannot establish enharmonic equivalence.
+    # In accentless prose two occurrences of "la" may just mean "is".
+    if len(pitches)==2 and spellings[0] != spellings[1] and offsets[1]==0 and re.search(
             r"\b(?:cung phim|cung mot phim|dong am|cung cao do|giong nhau|hai ten)\b",query):
         return {"Enharmonic Notes"}
     # Vietnamese "cùng" (same) and "cũng" (also) are not the interval unit "cung".
@@ -306,8 +311,15 @@ def _written_symbols(text: str) -> str:
         return re.sub(r"\b[a-g](?=[#b]?(?:maj[79]|m[79]|sus[24]|dim|aug|m|[79])?\b)",
                       lambda root: root[0].upper(), match[0])
 
-    if re.search(r"\b(?:vong|chuoi|hop am|chords?|tien trinh|progression)\b", fold(text)) or _EXTENDED.search(text):
+    words = fold(text)
+    if re.search(r"\b(?:vong|chuoi|hop am|chords?|tien trinh|progression|jazz|gam thu|giong thu)\b", words) or _EXTENDED.search(text):
         text = _SEQUENCE.sub(capitalize, text)
+    if re.search(r"\b(?:ky hieu|bam phim|bam nhung phim|hop am)\b", words):
+        text = re.sub(r"(?<![\w:/])[a-g][#b]?[79](?![\w:/])", capitalize, text)
+    if re.search(r"\b(?:thu tu nhien|gam thu|giong thu|am giai thu)\b", words):
+        # A labelled minor-key question may contain only two chords.
+        # Require a connecting word so an isolated pronoun stays untouched.
+        text = re.sub(r"\b[a-g][#b]?7?\s+(?:roi|sang|ve|den|toi)\s+[a-g][#b]?m\b", capitalize, text)
     return _EXTENDED.sub(lambda m: m[0][0].upper() + m[0][1:], text)
 
 
@@ -403,6 +415,12 @@ def chord_topics(text:str) -> set[str]:
         result.add("The i–VII–VI–VII Progression")
     if len(symbols)>=4 and all((a.root-b.root)%12==7 for a,b in zip(symbols,symbols[1:])):
         result.add("The Circle of Fifths Progression")
+    # A written major V resolving to a minor tonic can introduce a
+    # raised leading tone. Do not assume a specific key from a WAV.
+    if (len(symbols) == 2 and symbols[0].quality in dominant and symbols[1].quality in minor
+            and (symbols[0].root - symbols[1].root) % 12 == 7
+            and has("thu tu nhien", "gam thu", "giong thu", "am giai thu")):
+        result.add("Diatonic Chords in Minor")
     # A full progression takes precedence over any smaller run of natural notes.
     if not result and not any(c.inversion for c in symbols):
         result.update(written_pitch_topics(text,query))
@@ -425,7 +443,7 @@ def chord_topics(text:str) -> set[str]:
         elif has("khoang cach","cach nhau","quang may","may bac") and all(not c.quality for c in symbols):
             result.add("Introduction to Intervals")
     if any(c.quality.endswith("9") for c in symbols):
-        result.add("How to Write Jazz Chords" if has("viet","xep","dung","thanh lap","bam nhung not","bam nhung am") else "Jazz Chord Basics")
+        result.add("How to Write Jazz Chords" if has("viet","xep","dung","thanh lap","bam nhung not","bam nhung am","bam nhung phim","bam phim nao","cac phim nao") else "Jazz Chord Basics")
     elif not result and len(symbols)==2 and symbols[0].root==symbols[1].root and any(c.quality.endswith("7") for c in symbols):
         result.add("Introduction to Seventh Chords")
     return result
