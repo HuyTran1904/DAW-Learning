@@ -15,3 +15,7 @@ red66 thiếu chức năng. redTimbre66 trượt vì thay số lượng hi-hat l
 ## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
 
 red67 7 lỗi gồm 6 trường hợp cần hỏi lại và thiếu phiên bản mục nguồn. before67 sai chuẩn xuống dòng, đã sửa trước lấy baseline.
+
+## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
+
+red68 thiếu module. Bài kiểm soát chỉ chấm 16 nốt cùng mục tiêu. Chưa có học viên xác nhận.

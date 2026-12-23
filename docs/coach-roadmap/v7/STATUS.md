@@ -15,3 +15,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
 
 Đạt ngưỡng bộ mở. Kiểm 510 mục catalog và 1 metadata MIDI, 501 khớp, 3 BLOCKED, 3 EMPTY, 2 STALE, 1 MISSING. Không cấp quyền mới.
+
+## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
+
+Đo đúng nốt clap ô 3 phách 2 trễ 48→12 tick, 50→12,5 ms, giảm 37,5 ms. Lưu riêng số đo sau đồng ý. Có nghe A/B, xóa, bài áp dụng và kiểm WAV.

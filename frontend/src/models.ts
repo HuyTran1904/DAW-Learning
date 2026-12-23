@@ -73,6 +73,17 @@ export type Block = {
   action: string;
   reason: string;
 };
+export type Book = {
+  revision?: string;
+  a?: Take | null;
+  b?: Take | null;
+  profile: string;
+  project: string;
+  style: "rnb" | "neo" | "pop" | "trap" | "ballad";
+  target?: 0 | 50;
+  op?: "read" | "save" | "forget";
+  consent?: boolean;
+};
 export type Calendar = {
   selected: string;
   today: string;
@@ -99,6 +110,19 @@ export type Claim = {
   text: string;
   scope: string;
   evidence: Array<string>;
+};
+export type ClapReply = {
+  state: ClapState;
+  feedback: string;
+  action: string;
+  clips: Array<CoachClip>;
+  exercise: string;
+  notice?: string;
+};
+export type ClapState = {
+  revision?: string;
+  a?: Take | null;
+  b?: Take | null;
 };
 export type Clip = {
   pattern: number;
@@ -627,6 +651,9 @@ export type Syllabus = {
   skill: string;
   resource: string;
   due: string;
+};
+export type Take = {
+  delta: Array<number>;
 };
 export type Target = {
   minutes: number;

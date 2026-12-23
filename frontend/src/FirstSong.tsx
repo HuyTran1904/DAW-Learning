@@ -6,6 +6,7 @@ import {Audition} from "./Workshops";
 import {StudioReview} from "./StudioReview";
 import {compareMetric, displayValue, measures} from "./submissionMetrics";
 import {adjust, goal, initialSong, marks, markStep, paths, stages, starting} from "./songCourse";
+import {ClapLab} from "./ClapLab";
 import "./song.css";
 
 const kinds:ReviewMetric["kind"][]=["groove","voicing","groove","lowend","melody","arrangement","vocal","arrangement","arrangement","reference"];
@@ -157,6 +158,7 @@ export function FirstSong(){
     </div>
     <div role="status">{status}{dirty?" · Chưa lưu":""}</div>
     {pending&&<button disabled={busy} onClick={()=>save(pending.song)}>Gửi lại cùng lượt</button>}
+    <ClapLab key={JSON.stringify([profile,project,song.style])} profile={profile} project={project} style={song.style}/>
     <fieldset disabled={busy||!!pending} className="songGrid">
       <div className="labSteps">{stages.map(([label],j)=>
         <button key={label} aria-current={j===i?"step":undefined} onClick={()=>jump(j)}>

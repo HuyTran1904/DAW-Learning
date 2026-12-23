@@ -1232,3 +1232,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
 
 Đạt ngưỡng bộ mở. Kiểm 510 mục catalog và 1 metadata MIDI, 501 khớp, 3 BLOCKED, 3 EMPTY, 2 STALE, 1 MISSING. Không cấp quyền mới. regress67 54 qua, web67 54 unit/build, show67 app, pc67 13/13. open67 MRR 1 và 0,9933. rank67 0,93519, từ chối 15/15. Xem RETRIEVAL.md.
+
+## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
+
+Đo đúng nốt clap ô 3 phách 2 trễ 48→12 tick, 50→12,5 ms, giảm 37,5 ms. Lưu riêng số đo sau đồng ý. Có nghe A/B, xóa, bài áp dụng và kiểm WAV. test68 4/4, regress68 152 qua, web68 54 unit/build, show68 app, pc68 3/3 Pop R&B, Trap, Modern Pop gồm gửi hỏng, tải lại và xóa. Xem ảnh clap.png. Pilot 0/12.

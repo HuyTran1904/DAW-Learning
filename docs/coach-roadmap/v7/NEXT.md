@@ -15,3 +15,7 @@ python -m tools.road40 6.6 repeat66 edge style66. Tiếp theo đo bộ mở 6.7.
 ## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
 
 python -m tools.road40 6.7 repeat67 catalog,probe tools.open67. Chưa chạy kín. Tiếp 6.8.
+
+## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
+
+python -m tools.road40 6.8 repeat68 edge clap68. Tiếp 6.9 trên snapshot v3 đã xác nhận lại.
