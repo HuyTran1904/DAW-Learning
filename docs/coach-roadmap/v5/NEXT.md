@@ -15,3 +15,7 @@ Chạy catalog,python và web,diff,edge toàn bộ qua suite52 và pc52. Xây kh
 ## 5.2 · sự cố hiển thị · từ aa6ed68
 
 Chỉ làm việc nhẹ trên CPU. Chạy .venv/Scripts/python -m tools.road40 5.2 cpu python tests/test_five.py. Không tiếp tục GPU hoặc train khi chưa có chỉ dẫn mới.
+
+## 5.3 · CPU · từ 6ae6a5e
+
+Bảo toàn batch gốc và đối chiếu từng mục trước khi cấp quyền. Bổ sung nhóm tác giả độc lập, phiếu duyệt và đánh giá nguồn. Không dùng tập khóa để sửa.

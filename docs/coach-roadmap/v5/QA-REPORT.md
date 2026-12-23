@@ -15,3 +15,7 @@ rerun52 python PASS, fix52 edge music52 PASS, front52 web,diff PASS. 4B 9/17, CP
 ## 5.2 · sự cố hiển thị · từ aa6ed68
 
 lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.78 xác nhận headless, GPU compositing disabled_software. preview52 PASS trước khi dừng.
+
+## 5.3 · CPU · từ 6ae6a5e
+
+review53 và controls53 exit 0. corpusFix53 python PASS 9/9. open53 catalog,dev,devFL exit 0. Nguồn đầu 150/150 và 149/150, 1 câu FL thiếu nguồn. Phát lại không lệch.

@@ -1094,3 +1094,7 @@ PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau s�
 ## 5.2 · sự cố hiển thị · PC (từ aa6ed68)
 
 Đã dừng GPU và cài CUDA. Xem DISPLAY.md và MODELS.md. Đã đồng nhất kích thước ngữ cảnh và chặn benchmark GPU mặc định. lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.78 xác nhận headless, GPU compositing disabled_software. preview52 PASS trước khi dừng.
+
+## 5.3 · CPU · PC (từ 6ae6a5e)
+
+PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp đối chứng. Xem DATA.md. FTS5 dev MRR@5 1,0000, devFL 0,9933. review53 và controls53 exit 0. corpusFix53 python PASS 9/9. open53 catalog,dev,devFL exit 0. Nguồn đầu 150/150 và 149/150, 1 câu FL thiếu nguồn. Phát lại không lệch.

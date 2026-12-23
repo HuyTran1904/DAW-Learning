@@ -15,3 +15,7 @@ green52 11 lỗi do làm → lam bị đọc thành La thứ. ui51 lỗi cùng n
 ## 5.2 · sự cố hiển thị · từ aa6ed68
 
 suite50 PASS 2716 (2 cảnh báo). suite52 bị dừng sau hai lỗi phân loại Trap/Pop. lightRed tái hiện 2/71, đã sửa. pc52 bị dừng sau 25 ca qua. headless52 không đọc được dòng lệnh vì Edge yêu cầu cờ automation. Đã bổ sung cờ trong môi trường kiểm thử.
+
+## 5.3 · CPU · từ 6ae6a5e
+
+intake53 thiếu revision cho 356 hàng, đã thêm checksum bài. corpus53 lọc nhầm ngày trong phiếu, đã sửa. Thiếu quyền và nhóm độc lập. Chưa đánh giá lại đa ngôn ngữ hoặc tập khóa.
