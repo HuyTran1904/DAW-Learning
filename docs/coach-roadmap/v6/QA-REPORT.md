@@ -31,3 +31,11 @@ units61 26/26. reviewEdge61 và listen61 kiểm lọc, trang 1280–1920, 8 WAV 
 ## 6.1 · hồi quy PC · từ f145e27
 
 full61 2.837 qua, 1 trượt. pc61 159/159. Sau sửa R14, fallback61 37/37, webFix61 54/54, lint, build, typecheck, showFix61 và cadence61 5/5 qua.
+
+## 6.2 · kiểm đầu vào · từ b7b1353
+
+test62 14/14. guard62 28/28. pairsFix62 22/22. auditFix62 46/46. liveAudit62 mã 2 đúng dự kiến. dry05, dry4, dry8 và doc62 qua. 126 bài có đích hợp lệ ở giới hạn 1.024, 0 mẫu train.
+
+## 6.2 · kiểm checkpoint thật · từ b7b1353
+
+doc4, doc8, baseline05, baseline4, baseline8 và smoke62 qua. cpu-sr0tgygt khớp SHA-256 adapter ở bước 12 sau dừng tại 6. noML62 62/62. web62 và show62 qua khi môi trường ứng dụng thiếu torch, peft và transformers.

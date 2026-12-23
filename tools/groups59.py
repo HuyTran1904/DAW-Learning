@@ -21,6 +21,34 @@ def template(s: str) -> str:
     return clean(t)
 
 
+NEGATIVE=re.compile(r"\b(?:không|đừng|chưa|not|never|without|avoid|don't|dont)\b",re.I)
+# Only fold complete phrases with a concrete operation. Keep order, direction,
+# negation, source, routing destination, instrument and file format.
+POLITE=re.compile(r"^(?:(?:em|tôi|mình) muốn|làm sao|làm thế nào để|cách|how (?:do|can) i|i want to) ")
+PHRASES={
+    "giảm":"lower","hạ":"lower","decrease":"lower","reduce":"lower",
+    "tăng":"raise","increase":"raise","turn up":"raise","turn down":"lower",
+    "âm lượng":"volume","mức âm":"volume","giọng hát":"vocal","tắt tiếng":"mute",
+    "trong":"in","trên":"on","xuất":"export","thành":"as","đoạn loop":"loop",
+    "vòng lặp":"loop","mở":"open","nhân đôi":"duplicate","chuyển":"convert",
+    "đường tiếng":"track","đổi tên":"rename","giọng chính":"lead vocal",
+}
+LEXICON=re.compile(r"\b(?:"+"|".join(re.escape(k) for k in sorted(PHRASES,key=len,reverse=True))+r")\b")
+
+
+def equivalent(s: str) -> str|None:
+    if len(s)>512 or NEGATIVE.search(s):
+        return None
+    value=POLITE.sub("",clean(s))
+    value=LEXICON.sub(lambda m:PHRASES[m[0]],value)
+    value=re.sub(r"\ba (?=loop\b|track\b|kick\b|snare\b)","",value)
+    value=" ".join(w for w in value.split() if w not in {"the","một","của","of","an"})
+    if not re.match(r"^(?:raise|lower|mute|export|open|duplicate|convert|rename) ",value):
+        return None
+    value=re.sub(r"^(raise|lower) (kick|vocal|snare|bass|guitar|piano) volume\b",r"\1 volume \2",value)
+    return value if len(value.split())>=4 else None
+
+
 def plan(rows: Iterable[dict]) -> tuple[dict,dict[str,str]]:
     parent={}
     size={}
@@ -62,6 +90,8 @@ def plan(rows: Iterable[dict]) -> tuple[dict,dict[str,str]]:
             bind("media",blob)
         for field in ("request","proposed_answer"):
             bind(field,clean(r[field]))
+            if field=="request" and (key:=equivalent(r[field])):
+                bind("paraphrase",key)
             pattern=template(r[field])
             if len(pattern.split())>=6:
                 bind("variant-"+field,pattern)
@@ -71,9 +101,10 @@ def plan(rows: Iterable[dict]) -> tuple[dict,dict[str,str]]:
                 grams={sha256((a+" "+b).encode()).digest()[:8] for a,b in zip(words,words[1:])}
                 order=sorted(grams)
                 candidates=set()
+                negative=bool(NEGATIVE.search(r[field]))
                 for g in order[:len(order)//5+1]:
-                    candidates.update(anchors[field,g])
-                    anchors[field,g].append(uid)
+                    candidates.update(anchors[field,negative,g])
+                    anchors[field,negative,g].append(uid)
                 for other in candidates:
                     if find(uid)==find(other):
                         continue

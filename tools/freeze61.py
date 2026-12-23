@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from coach import knowledge as kb
 from .batch57 import Example,Right,project
-from .groups59 import plan
+from .groups59 import plan,equivalent,template
 from .prepare40 import canonical,PRIVATE
 from .review61 import validate
 from .store59 import check_ready,current,data,digest,logical,publish,safe
@@ -26,7 +26,9 @@ def assess(db: sqlite3.Connection,proofs: Path) -> tuple[dict,dict[str,str]]:
     before=logical(db)
     grants={}
     revoked={v for v, in db.execute("SELECT id FROM revoked")}
-    revoked.update(kb.revoked(kb.DEFAULT))
+    from .approved57 import revoked_sources
+    removed=revoked_sources()
+    revoked.update(removed)
     earliest=None
     for _,_,payload in current(db,"rights"):
         r=Right.model_validate_json(data(payload))
@@ -68,6 +70,8 @@ def assess(db: sqlite3.Connection,proofs: Path) -> tuple[dict,dict[str,str]]:
     live={kb.chapter_key(r["id"],r["section"],unique=source_counts[r["id"]]==1):r for r in catalog if kb.permitted(r)}
     approved=set()
     disjoint=[]
+    unique=set()
+    transferable=set()
     raw=Counter()
     for r in examples(db,raw):
         key=r["lesson"]
@@ -86,10 +90,16 @@ def assess(db: sqlite3.Connection,proofs: Path) -> tuple[dict,dict[str,str]]:
             reasons.append("quality")
         if r["task"]=="review" and any(not all([m["criterion"],m["method"],m["window"],m["unit"]]) for m in r["readings"]):
             reasons.append("measurement")
+        can_transfer=True
+        owners={canonical(v.reviewer) for v in decisions[key,"owner"] if v.verdict=="accept"}
         for source in sources:
             g=grants.get((r["candidate_digest"],source))
             if not g or (source==r["provenance"] and not (g.original if r["source_set"]=="original" else g.consent)):
                 reasons.append("rights")
+            elif canonical(g.reviewer) not in owners:
+                reasons.append("unconfirmed_grant")
+            if not g or not g.transfer:
+                can_transfer=False
         reviewers={canonical(r["author"])}
         for role in ("teacher","owner"):
             votes=decisions[key,role]
@@ -100,11 +110,19 @@ def assess(db: sqlite3.Connection,proofs: Path) -> tuple[dict,dict[str,str]]:
                 if reviewers.intersection(people):
                     reasons.append("conflict")
                 reviewers.update(people)
+        # One target per approved surface variant. A different author or a
+        # transposed prompt alone does not make a second training example.
+        signature=(r["task"],equivalent(r["request"]) or template(r["request"]))
+        if not reasons and signature in unique:
+            reasons.append("variant")
         if reasons:
             states[reasons[0]]+=1
             issues.update(set(reasons))
         else:
+            unique.add(signature)
             approved.add(key)
+            if can_transfer:
+                transferable.add(key)
         disjoint.append({k:r[k] for k in ("lesson","author","provenance","references","family","project","request","proposed_answer","task")})
     feasibility,all_splits=plan(disjoint)
     splits={k:v for k,v in all_splits.items() if k in approved}
@@ -120,10 +138,11 @@ def assess(db: sqlite3.Connection,proofs: Path) -> tuple[dict,dict[str,str]]:
     else:
         states["eligible"]+=len(splits)
     states.update({k:v for k,v in raw.items() if k!="pending"})
-    if before!=logical(db):
+    if before!=logical(db) or removed!=revoked_sources():
         raise ValueError("changed during audit")
-    return dict(scope="local",transfer=False,release=False,status="READY_LOCAL" if splits else "BLOCKED",
-                generation=check_ready(db),logical=before,groups=feasibility,issues=issues,states=states,
+    exportable=bool(splits) and all(k in transferable for k,s in splits.items() if s in ("train","dev"))
+    return dict(scope="local",transfer=False,transfer_grants=exportable,release=False,status="READY_LOCAL" if splits else "BLOCKED",
+                generation=check_ready(db),revocations=digest(removed),logical=before,groups=feasibility,issues=issues,states=states,
                 approved=len(approved),distribution=dict(by_task),permission_expiry=earliest.isoformat() if earliest else None,
                 split={s:sum(v==s for v in splits.values()) for s in ("train","dev","test")},tokenized=None),splits
 

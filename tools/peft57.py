@@ -12,7 +12,7 @@ from pathlib import Path
 import shutil
 from time import perf_counter
 
-from . import base57
+from . import base62
 from .rehearsal5 import guard,gpu_check,write,SEED,LOCK
 
 PROFILES={"cpu":{"sequence":256,"accumulation":2,"bits":32,"device":"cpu"},
@@ -46,10 +46,20 @@ def encode(tokenizer,thread: list[dict],limit: int) -> tuple[list[int],list[int]
     for i,msg in enumerate(thread):
         role="system" if i==0 else "user" if i%2 else "assistant"
         if (set(msg)!={"role","content"} or msg["role"]!=role or not msg["content"].strip()
-                or any(t in msg["content"] for t in tokenizer.all_special_tokens)):
+                or any(t in msg["content"] for t in [*tokenizer.all_special_tokens,"<think>","</think>"])):
             raise ValueError("invalid message")
-    prefix=tokenizer.apply_chat_template(thread[:-1],tokenize=True,add_generation_prompt=True)
-    ids=tokenizer.apply_chat_template(thread,tokenize=True,add_generation_prompt=False)
+    prefix=tokenizer.apply_chat_template(thread[:-1],tokenize=True,add_generation_prompt=True,enable_thinking=False)
+    ids=tokenizer.apply_chat_template(thread,tokenize=True,add_generation_prompt=False,enable_thinking=False)
+    if ids[:len(prefix)]!=prefix and hasattr(tokenizer,"encode"):
+        # A no-thinking generation prefix may include an empty reasoning block.
+        # Never learn the block. Require an exact answer suffix in the rendered chat.
+        answer=tokenizer.encode(thread[-1]["content"],add_special_tokens=False)
+        index=len(ids)-1-ids[::-1].index(tokenizer.eos_token_id)
+        offset=index-len(answer)
+        if (not answer or ids[offset:index]!=answer or prefix[:offset]!=ids[:offset]
+                or tokenizer.decode(prefix[offset:]).strip()!="<think>\n\n</think>"):
+            raise ValueError("unexpected chat template")
+        ids=prefix+ids[offset:]
     if ids[:len(prefix)]!=prefix or len(ids)>limit:
         raise ValueError("template mismatch or truncation")
     end=ids.index(tokenizer.eos_token_id,len(prefix))+1
@@ -58,8 +68,10 @@ def encode(tokenizer,thread: list[dict],limit: int) -> tuple[list[int],list[int]
     return ids,[-100]*len(prefix)+ids[len(prefix):end]+[-100]*(len(ids)-end)
 
 
-def identity(profile: str,freeze: str) -> dict:
-    return dict(model=base57.MODEL,revision=base57.REV,profile=profile,
+def identity(profile: str,freeze: str,base: str="0.5b") -> dict:
+    spec=base62.REGISTRY[base]
+    return dict(model=spec["name"],revision=spec["revision"],profile=profile,
+                architecture=spec["architecture"],modules=spec["modules"],thinking=False,
                 settings=PROFILES[profile],freeze=freeze,seed=SEED,
                 trainer=checksum(Path(__file__)),lock=checksum(LOCK),rank=8,alpha=16,
                 optimizer="AdamW",lr=.0002,batch=1,adapter_format="peft-safetensors")
@@ -100,12 +112,19 @@ def read_checkpoint(path: Path,expected: dict) -> dict:
     return meta
 
 
+def check_budget(base: str,profile: str,limit: int,interval: int,minutes: int) -> None:
+    if base=="8b" and profile=="rtx5060":
+        raise PermissionError("8B GPU disabled on this PC")
+    if not 1<=interval<=100 or not 1<=minutes<=60 or not 1<=limit<=1000:
+        raise ValueError("invalid pilot budget")
+
+
 def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Path|None,
-              limit: int,task: str) -> None:
+              limit: int,task: str,base: str="0.5b",interval: int=10,minutes: int=30) -> None:
     from transformers import AutoTokenizer
     import torch
     from safetensors.torch import save_file,load_file
-    from .approved57 import load_approved
+    from .approved57 import load_approved,valid_generation
     start=perf_counter()
     settings=PROFILES[profile]
     if settings.get("plan_only") and operation!="dry-run":
@@ -117,9 +136,18 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         raise ValueError("choose a single training task and a positive step limit")
     devices=settings["device"]
     cuda=devices=="cuda"
+    check_budget(base,profile,limit,interval,minutes)
     if operation!="dry-run":
         guard(devices)
-    token_path=base57.verified()
+    token_path=base62.verified(base,weights=operation!="dry-run")
+    from transformers import AutoConfig,AutoModelForCausalLM
+    config=AutoConfig.from_pretrained(token_path,local_files_only=True,trust_remote_code=False)
+    with torch.device("meta"):
+        skeleton=AutoModelForCausalLM.from_config(config,trust_remote_code=False)
+    parameter_count=sum(p.numel() for p in skeleton.parameters())
+    if skeleton.__class__.__name__!=base62.REGISTRY[base]["architecture"]:
+        raise ValueError("wrong architecture")
+    del skeleton
     tok=AutoTokenizer.from_pretrained(token_path,local_files_only=True,trust_remote_code=False)
     if not tok.chat_template or tok.pad_token_id is None or tok.pad_token_id==tok.eos_token_id:
         raise ValueError("missing template or padding")
@@ -128,7 +156,7 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         data={"train":[],"dev":CONTROLS}
     else:
         freeze,data=load_approved(folder)
-    ident=dict(identity(profile,freeze),task=task)
+    ident=dict(identity(profile,freeze,base),task=task,template=base62.metadata(base)["template_sha256"])
     prepared={}
     counts={}
     for split,lines in data.items():
@@ -146,8 +174,12 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         raise ValueError("missing independent split for task")
     accumulation=settings["accumulation"]
     steps=math.ceil(len(train)/accumulation)
+    from .capacity62 import statistics
+    for name,items in prepared.items():
+        counts[name]["lengths"]=statistics([len(x) for _,_,x,_ in items])
     report=dict(identity=ident,fixture=control,counts=counts,steps_per_epoch=steps,
-                estimated_packed_weight_mib=round(494_032_768*settings["bits"]/8/2**20,1),
+                parameters=parameter_count,weight_bytes=base62.metadata(base)["weights_bytes"],
+                estimated_packed_weight_mib=round(parameter_count*(16 if base!="0.5b" and profile=="cpu" else settings["bits"])/8/2**20,1),
                 overhead="excludes non-quantized layers, activations, optimizer and CUDA context")
     if operation=="dry-run":
         write(out/"result.json",report)
@@ -162,7 +194,13 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         raise ValueError("checkpoint required")
     if shutil.disk_usage(out).free<512*2**20:
         raise OSError("disk margin")
-    from transformers import Qwen2ForCausalLM
+    if base!="0.5b" and profile=="cpu" and operation in ("fit","resume"):
+        raise PermissionError("large models CPU inference only")
+    if base!="0.5b" and profile=="cpu":
+        from psutil import virtual_memory
+        free_mib=virtual_memory().available/2**20
+        if free_mib<9216 or shutil.disk_usage(out).free<parameter_count*2+4*2**30:
+            raise MemoryError("insufficient headroom")
     torch.set_num_threads(1)
     torch.manual_seed(SEED)
     kwargs=dict(local_files_only=True,trust_remote_code=False,use_safetensors=True,attn_implementation="eager")
@@ -171,12 +209,23 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         torch.cuda.set_per_process_memory_fraction(.40)
         kwargs.update(device_map={"":0},quantization_config=BitsAndBytesConfig(load_in_4bit=True,
                       bnb_4bit_quant_type="nf4",bnb_4bit_compute_dtype=torch.bfloat16))
-    model=Qwen2ForCausalLM.from_pretrained(token_path,**kwargs)
+    if not cuda and base!="0.5b":
+        kwargs.update(torch_dtype=torch.bfloat16,low_cpu_mem_usage=True)
+        # Accelerate hooks use the verified safetensors for disk-offloaded layers.
+        if free_mib<parameter_count*2/2**20+5120:
+            kwargs.update(device_map="auto",max_memory={"cpu":"3GiB"},offload_folder=str(out/"offload"),
+                          offload_state_dict=True)
+            report["offload"]="cpu+disk"
+    model=AutoModelForCausalLM.from_pretrained(token_path,**kwargs)
+    if not cuda and any(p.is_cuda for p in model.parameters()):
+        raise RuntimeError("wrong device")
     model.config.use_cache=False
     samples=[]
     def sample() -> None:
         if cuda:
             samples.append(gpu_check())
+        elif base!="0.5b" and virtual_memory().available<3*2**30:
+            raise MemoryError("CPU margin")
     def resources() -> dict:
         return dict(seconds=perf_counter()-start,peak_cuda=torch.cuda.max_memory_allocated() if cuda else None,
                     max_temp_c=max((v["temp"] for v in samples),default=None),
@@ -205,13 +254,14 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         if not getattr(model,"is_loaded_in_4bit",False):
             raise RuntimeError("4 bit mode required")
         model=prepare_model_for_kbit_training(model,gradient_checkpointing_kwargs={"use_reentrant":False})
-    model=get_peft_model(model,LoraConfig(task_type="CAUSAL_LM",target_modules=["q_proj","v_proj"],
+    model=get_peft_model(model,LoraConfig(task_type="CAUSAL_LM",target_modules=ident["modules"],
                          r=ident["rank"],lora_alpha=ident["alpha"],lora_dropout=0,bias="none"))
     params={n:p for n,p in model.named_parameters() if p.requires_grad}
     if not params or not all("lora_" in n for n in params):
         raise RuntimeError("unfrozen base")
     optimizer=torch.optim.AdamW(params.values(),lr=ident["lr"],foreach=False)
     step=0
+    best=None
     if source:
         weights=load_file(source/"adapter.safetensors")
         set_peft_model_state_dict(model,weights)
@@ -226,14 +276,18 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         if cuda:
             torch.cuda.set_rng_state(state["cuda_rng"])
         step=meta["step"]
+        best=meta.get("best")
     if operation in ("fit","resume"):
         if step>=steps:
             raise ValueError("already complete")
         model.train()
-        for _ in range(min(steps-step,limit)):
-            if (out/"STOP").exists():
+        stop_at=min(steps,step+limit)
+        for _ in range(stop_at-step):
+            if (out/"STOP").exists() or perf_counter()-start>=minutes*60:
                 break
             sample()
+            if not valid_generation(folder,freeze):
+                raise PermissionError("withdrawn")
             # Linear decay is a pure function of the saved cursor.
             optimizer.param_groups[0]["lr"]=ident["lr"]*(steps-step)/steps
             optimizer.zero_grad(set_to_none=True)
@@ -246,11 +300,20 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
                 value.backward()
                 loss+=float(value.detach())
             torch.nn.utils.clip_grad_norm_(list(params.values()),1.,error_if_nonfinite=True)
+            if not valid_generation(folder,freeze):
+                raise PermissionError("withdrawn")
             optimizer.step()
             step+=1
-            # Re-read all grant, revocation and approval sidecars before persisting a step.
+            # A pause, final step or elapsed budget also triggers a durable checkpoint.
+            if step%interval and step<stop_at and not (out/"STOP").exists() and perf_counter()-start<minutes*60:
+                continue
             if load_approved(folder)[0]!=freeze:
                 raise ValueError("withdrawn")
+            scores=evaluate()
+            model.train()
+            score=sum(s["loss"]*s["count"] for s in scores.values())/len(dev)
+            if not best or score<best["dev_loss"]:
+                best=dict(dev_loss=score,step=step,run=out.name)
             with stage_step(out,step) as pending:
                 save_file({k:v.detach().cpu().contiguous() for k,v in
                            get_peft_model_state_dict(model,save_embedding_layers=False).items()},pending/"adapter.safetensors")
@@ -260,10 +323,13 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
                 for name,p in params.items():
                     state.update({name+"."+k:v.cpu() for k,v in optimizer.state[p].items()})
                 save_file(state,pending/"optimizer.safetensors")
-                write(pending/"checkpoint.json",dict(identity=ident,step=step,steps=steps,loss=loss,
+                write(pending/"checkpoint.json",dict(identity=ident,step=step,steps=steps,loss=loss,resumed_from=meta["step"] if source else 0,best=best,dev_loss=score,
                     adapter=checksum(pending/"adapter.safetensors"),optimizer=checksum(pending/"optimizer.safetensors")))
+                if load_approved(folder)[0]!=freeze:
+                    raise PermissionError("withdrawn")
+            read_checkpoint((out/f"step-{step}"/"checkpoint").resolve(),ident)
             print("checkpoint",step,flush=True)
-        report.update(step=step,complete=step==steps,stopped=step<steps and (out/"STOP").exists())
+        report.update(step=step,best=best,complete=step==steps,stopped=step<steps)
     else:
         with model.disable_adapter():
             report["base"]=evaluate()
@@ -271,7 +337,7 @@ def roundtrip(out: Path,profile: str,operation: str,source: Path|None,folder: Pa
         with model.disable_adapter():
             if evaluate()!=report["base"]:
                 raise RuntimeError("rollback mismatch")
-        report.update(rollback=True,step=step)
+        report.update(rollback=True,step=step,source=str(source.relative_to(Path.cwd())))
     if load_approved(folder)[0]!=freeze:
         raise ValueError("withdrawn")
     report.update(**resources())
@@ -284,7 +350,10 @@ def main() -> None:
     parser.add_argument("--profile",choices=list(PROFILES),default="cpu")
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--task",choices=["teaching","intent","review","all"],default="all")
-    parser.add_argument("--limit",type=int,default=1,choices=range(1,101))
+    parser.add_argument("--limit",type=int,default=1,choices=range(1,1001))
+    parser.add_argument("--base",choices=base62.REGISTRY,default="0.5b")
+    parser.add_argument("--interval",type=int,default=10)
+    parser.add_argument("--minutes",type=int,default=30)
     parser.add_argument("--source",type=Path)
     parser.add_argument("--folder",type=Path)
     args=parser.parse_args()
@@ -294,7 +363,7 @@ def main() -> None:
         raise ValueError("use resume")
     try:
         roundtrip(args.out,args.profile,args.operation,args.source.resolve() if args.source else None,
-                  args.folder,args.limit,args.task)
+                  args.folder,args.limit,args.task,args.base,args.interval,args.minutes)
     except (Exception,KeyboardInterrupt) as exc:
         # Keep prompts, private files and tensor values out of the parent log.
         write(args.out/"failure.json",dict(error=type(exc).__name__,operation=args.operation))

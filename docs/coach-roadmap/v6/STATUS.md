@@ -31,3 +31,11 @@ Từ 4a3a771. Đã đạt mốc 500 ứng viên, gồm 46 mới. Chưa chia đư
 ## 6.1 · hồi quy PC · từ f145e27
 
 Trang duyệt và chặn xuất thiếu quyền đã kiểm. Trường hợp chọn model khi nghe minh họa tính tại máy đã có thông báo riêng.
+
+## 6.2 · kiểm đầu vào · từ b7b1353
+
+IN_PROGRESS từ b7b1353. Đã kiểm tokenizer và config ba base, tách kiểm forward khỏi web. Xem TRAINER.md.
+
+## 6.2 · kiểm checkpoint thật · từ b7b1353
+
+Đã xác minh 0.5B, 4B, 8B và forward CPU thật. Trọng số ở .ml5 và .ml6, không commit. 8B dùng thêm đĩa. Tiny khôi phục khớp. Không chuyển mặc định.

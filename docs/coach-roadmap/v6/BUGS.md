@@ -31,3 +31,11 @@ D04 red61 thiếu module. Thử nghiệm thấy bộ lọc che bài, nội dung 
 ## 6.1 · hồi quy PC · từ f145e27
 
 R14 full61 trượt test_minor_dominant35 vì bỏ qua model theo thiết kế nhưng thiếu giải thích. Đã hiển thị lý do và tránh gợi ý sửa Ollama cho minh họa. Chưa kết luận toàn bộ trước full64.
+
+## 6.2 · kiểm đầu vào · từ b7b1353
+
+D05 guardRed62 thiếu kiểm tra nhanh. pairsRed62 trượt 5/12. Bổ sung đối chiếu generation, thu hồi, người xác nhận quyền, nhóm tương đương Anh–Việt và phân biệt phủ định. Quy tắc chỉ bao phủ các cụm đã biết, cần người duyệt.
+
+## 6.2 · kiểm checkpoint thật · từ b7b1353
+
+Thiếu mẫu được cấp quyền nên chưa fit, resume hay so adapter sản phẩm. Chưa đo chất lượng dạy của base lớn hoặc CUDA. Không bật train quy mô lớn.

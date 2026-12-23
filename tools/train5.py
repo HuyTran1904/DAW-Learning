@@ -150,8 +150,10 @@ def export(folder: Path,out: Path) -> dict:
     return report
 
 
-def doctor(out: Path,profile: str) -> dict:
+def doctor(out: Path,profile: str,base: str="0.5b") -> dict:
     from .peft57 import PROFILES
+    if base=="8b" and profile=="rtx5060":
+        raise PermissionError("8B on GPU disabled")
     if PROFILES[profile].get("plan_only"):
         raise ValueError("cannot verify planned machine locally")
     versions={}
@@ -168,7 +170,7 @@ def doctor(out: Path,profile: str) -> dict:
         env=dict(os.environ,HF_HUB_OFFLINE="1",CUDA_VISIBLE_DEVICES="0" if device=="cuda" else "-1",
                  OMP_NUM_THREADS="1",MKL_NUM_THREADS="1")
         with (out/"worker.log").open("xb") as log:
-            check=subprocess.run([str(py),"-m","tools.doctor57",str(out),device],env=env,
+            check=subprocess.run([str(py),"-m","tools.doctor57",str(out),device,base],env=env,
                                  stdout=log,stderr=subprocess.STDOUT,timeout=90)
         if check.returncode:
             result.update(ml="FAIL",status="FAIL")
@@ -192,7 +194,7 @@ def launch(args: argparse.Namespace,out: Path) -> tuple[dict,int]:
     from .approved57 import validated
     if args.command not in ("dry-run","baseline","smoke") and not args.folder:
         return dict(status="BLOCKED",reason="requires approved local export"),2
-    if args.command=="smoke" and (args.folder or args.source or args.profile not in ("cpu","rtx5060")):
+    if args.command=="smoke" and (args.base!="0.5b" or args.folder or args.source or args.profile not in ("cpu","rtx5060")):
         raise ValueError("smoke only supports isolated fixtures")
     if args.folder:
         if args.command=="baseline":
@@ -210,7 +212,8 @@ def launch(args: argparse.Namespace,out: Path) -> tuple[dict,int]:
         command=[str(py),"-m","tools.rehearsal5","--device",device]
     else:
         command=[str(py),"-m","tools.peft57",args.command,"--profile",args.profile,
-                "--out",str(out),"--limit",str(args.limit),"--task",args.task]
+                "--out",str(out),"--limit",str(args.limit),"--task",args.task,"--base",args.base,
+                "--interval",str(args.interval),"--minutes",str(args.minutes)]
         if args.folder:
             command.extend(["--folder",str(args.folder)])
         if args.source:
@@ -236,7 +239,10 @@ def main() -> int:
     cli.add_argument("--profile",choices=("cpu","rtx5060","linux3090","linux4090"),default="cpu")
     cli.add_argument("--source",type=Path,help="Checkpoint from an approved local run")
     cli.add_argument("--task",choices=("teaching","intent","review","all"),default="all")
-    cli.add_argument("--limit",type=int,default=1,help="Maximum additional optimization steps, 1 to 100")
+    cli.add_argument("--limit",type=int,default=1,help="Maximum additional steps in a bounded pilot")
+    cli.add_argument("--base",choices=("0.5b","4b","8b"),default="0.5b")
+    cli.add_argument("--interval",type=int,default=10)
+    cli.add_argument("--minutes",type=int,default=30)
     cli.add_argument("--cpu-proof",type=Path)
     cli.add_argument("--cuda-proof",type=Path)
     cli.add_argument("--prices",type=Path,default=Path("docs/coach-roadmap/v5/prices.json"))
@@ -259,7 +265,7 @@ def main() -> int:
             print(json.dumps(report))
             return code
         if args.command=="doctor":
-            report=doctor(out,args.profile)
+            report=doctor(out,args.profile,args.base)
         elif args.command=="readiness":
             report=readiness(json.loads(args.prices.read_text("utf8")),args.cpu_proof,args.cuda_proof)
         elif not args.folder:

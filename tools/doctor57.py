@@ -4,7 +4,7 @@ from importlib.metadata import version
 from pathlib import Path
 import sys
 
-from .base57 import verified,MODEL,REV
+from .base62 import metadata,verified,REGISTRY
 from .rehearsal5 import gpu_check,guard,write
 
 if __name__=="__main__":
@@ -28,6 +28,7 @@ if __name__=="__main__":
     result["matrix_multiply"]="PASS"
     if device=="cuda":
         result.update(after=gpu_check(),peak=torch.cuda.max_memory_allocated())
-    verified()
-    result.update(base=MODEL,revision=REV)
+    key=sys.argv[3] if len(sys.argv)>3 else "0.5b"
+    verified(key,weights=True)
+    result.update(base=REGISTRY[key]["name"],revision=REGISTRY[key]["revision"],config=metadata(key))
     write(out/"doctor.json",result)

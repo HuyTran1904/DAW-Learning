@@ -31,3 +31,11 @@ Kho .corpus6/editorial.sqlite3 version 3 đã kiểm. Không nhập lại lô. T
 ## 6.1 · hồi quy PC · từ f145e27
 
 Tiếp 6.2 trên CPU. Kho ở generation 3, 500 bản thảo, 0 quyền. Không đưa dữ liệu vào train.
+
+## 6.2 · kiểm đầu vào · từ b7b1353
+
+Đang lấy safetensors từ Hugging Face. Kiểm .ml6/checkpoints và phiên đang chạy trước khi tiếp tục. Chưa chạy baseline mới, tiny, web62, 6.3, 6.4.
+
+## 6.2 · kiểm checkpoint thật · từ b7b1353
+
+Tiếp 6.3. Docker Desktop đang dừng, WSL chỉ có docker-desktop. Kiểm đóng gói và diễn tập máy riêng trước.
