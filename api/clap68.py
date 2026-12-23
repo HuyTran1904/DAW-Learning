@@ -86,6 +86,9 @@ def respond(a:Take|None,b:Take|None,target:int,revision:str="")->ClapReply:
     if b:
         result="gần hơn" if gain>0 else "xa hơn" if gain<0 else "giữ nguyên độ lệch tuyệt đối"
         feedback+=f" B ở cùng nốt {other[i]-target:+g} ms, {result} {abs(gain):g} ms."
+        worse=sum(abs(y-target)>abs(x-target) for k,(x,y) in enumerate(zip(first,other,strict=True)) if k!=i)
+        if worse:
+            feedback+=f" Có {worse} vị trí khác xa mốc hơn. Nghe lại các ô đó trước khi chọn bản."
         action="So cùng ô ở tốc độ chậm. Thử lại với một pattern khác vào buổi sau."
     samples=wav_pair(render(first,bar),render(other,bar))
     labels=("A · Đã nộp","B · Sửa lại" if b else "Mốc đích") if a else ("Nghe mẫu",)

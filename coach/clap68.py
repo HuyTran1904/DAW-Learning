@@ -8,7 +8,9 @@ from .practice_score import Note,Score
 
 
 def offsets(raw:bytes)->list[float]:
-    if not raw.startswith(b"MThd") or len(raw)>512*1024:
+    if not raw.startswith(b"MThd"):
+        raise ValueError("Không đọc được MIDI. Kiểm tra định dạng rồi xuất lại.")
+    if len(raw)>512*1024:
         raise ValueError("MIDI tối đa 512 KiB")
     try:
         file=mido.MidiFile(file=BytesIO(raw))

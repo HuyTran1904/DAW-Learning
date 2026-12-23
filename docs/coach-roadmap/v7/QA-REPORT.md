@@ -27,3 +27,7 @@ measure69 5, greenLoad69 1, guard69 22 và verify69 12 qua, web69 54 unit, show6
 ## 7.0 · Ứng viên PC · từ ee2e5c3
 
 guard70 65 qua, webRC lint/typecheck/54 unit/build/diff, showRC app Edge headless. Chưa dùng bài kín.
+
+## 7.0 · Sửa hồi quy trước khóa · từ 5366846
+
+fixContext70 163/163, pcContext70 7/7, restartClap70 3/3. Giữ cảnh báo thư viện Starlette và Streamlit trong log.

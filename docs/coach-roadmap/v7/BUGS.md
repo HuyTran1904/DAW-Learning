@@ -27,3 +27,7 @@ redLoad69 thiếu số dòng resume. redPolicy69 thiếu chặn phân bố, empt
 ## 7.0 · Ứng viên PC · từ ee2e5c3
 
 red70 thiếu bộ đối soát. Cảnh báo 575,63 kB ở web68. Chưa xác nhận toàn bộ ứng viên.
+
+## 7.0 · Sửa hồi quy trước khóa · từ 5366846
+
+full70 211904-c9ce5f ở 5366846 trượt 1, qua 3071. melodyRed70 trượt 1/9. redContext70 trượt 2/2 trước sửa. Không dùng kết quả này để khóa.

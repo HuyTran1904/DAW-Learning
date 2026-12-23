@@ -33,13 +33,14 @@ for (const [style,label] of [["rnb","Pop R&B"],["trap","Trap"],["pop","Modern Po
     await page.reload();
     await open();
     await ui.getByLabel("Nộp MIDI B").setInputFiles({name:"oops.mid",mimeType:"audio/midi",buffer:Buffer.from("oops")});
-    await expect(ui).toContainText("512 KiB");
+    await expect(ui).toContainText("Không đọc được MIDI");
     await expect(ui.locator("h3")).toContainText("+50 ms");
     await ui.getByLabel("Nộp MIDI B").setInputFiles(take(12));
     await expect(ui.locator("h3")).toContainText("37.5 ms");
     await ui.getByRole("button",{name:"B · Sửa lại"}).click();
     await ui.getByRole("button",{name:/Đồng ý lưu/}).click();
     await expect(ui).toContainText("Đã lưu số đo");
+    await server.restart();
     await page.reload();
     await open();
     await expect(ui).toContainText("37.5 ms");

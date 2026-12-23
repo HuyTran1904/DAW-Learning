@@ -165,6 +165,12 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
         return MusicRequest(action="explain",daw=daw,tempo=hypothetical,preserve=tuple(prior))
     if old and re.fullmatch(r"(?:tang|giam|ha) \d+(?: ?bpm)? (?:hay|hoac) (?:tang|giam|ha) \d+(?: ?bpm)?[?.!]*",text):
         return MusicRequest(action="change",daw=daw,missing=("tempo",))
+    # In a three-note question the key belongs to the accompaniment.
+    # Reuse the lesson parser before considering "từ ... qua" as a key edit.
+    if "qua" in text or "ve" in text:
+        from .chord_search import read_line
+        if read_line(raw):
+            return MusicRequest(action="other",daw=daw,preserve=tuple(prior))
     keys=key_values(raw)
     key,mode=keys[-1] if keys else ("",None)
     bpm,bad_bpm=quantity(text,"tempo",prior.get("tempo"))

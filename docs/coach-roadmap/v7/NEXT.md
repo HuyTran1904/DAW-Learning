@@ -27,3 +27,7 @@ python -m tools.road40 6.9 status69 probe tools.policy69. Không nhập lại l�
 ## 7.0 · Ứng viên PC · từ ee2e5c3
 
 Chạy các lệnh 7.0 trong prompt và đối chiếu receipt. Chỉ khóa sau khi mọi bước mở qua, không chạy lại held đã khóa.
+
+## 7.0 · Sửa hồi quy trước khóa · từ 5366846
+
+Chạy lại toàn bộ trên commit mới theo RUNBOOK. Chưa mở bộ kín.

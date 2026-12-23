@@ -1244,3 +1244,7 @@ Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn tro
 ## 7.0 · Ứng viên PC · từ ee2e5c3
 
 Định danh bản dựng và log, chặn dùng lại bài kín cho cùng digest. Bổ sung thử khởi động lại và xung đột cổng. Tách gói thư viện frontend, sửa nhãn cũ. guard70 65 qua, webRC lint/typecheck/54 unit/build/diff, showRC app Edge headless. Chưa dùng bài kín.
+
+## 7.0 · Sửa hồi quy trước khóa · từ 5366846
+
+Tách câu hỏi nốt lướt khỏi lệnh đổi giọng. Báo cả vị trí clap khác xấu đi và lỗi sai định dạng riêng. Kiểm thử khởi động lại backend bằng thư viện cô lập. fixContext70 163/163, pcContext70 7/7, restartClap70 3/3. Giữ cảnh báo thư viện Starlette và Streamlit trong log.
