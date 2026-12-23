@@ -51,3 +51,7 @@ pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PAS
 ## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
 
 resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral MRR@5 0,8911 và finalFL 0,8811, cùng FAIL. Chưa đủ điều kiện phát hành.
+
+## 5.6–5.7 · nghe giấu nhãn · từ 0011812
+
+listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh tổng hợp với lô trống cho NOT_RUN. 0/12 bài thật.

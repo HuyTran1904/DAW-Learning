@@ -51,3 +51,7 @@ Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự độ
 ## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
 
 Đã xác minh base 0.5B, template, loss đối chứng CPU, gói diễn tập sạch, GPU doctor. Không có mẫu đủ quyền. Kết quả khóa FAIL cả hai cấu hình, xem RETRIEVAL.md.
+
+## 5.6–5.7 · nghe giấu nhãn · từ 0011812
+
+Đã chuẩn bị phiếu 12 bài và lệnh nghe riêng từng vai trò trên Windows. Xem PILOT.md. Không phát âm thanh cá nhân hoặc tạo quyền giả.

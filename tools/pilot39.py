@@ -1,6 +1,7 @@
 """Create private, blank PC listening sheets. No uploads, copying or embedded media."""
 import argparse
 import csv
+from hashlib import file_digest
 from pathlib import Path
 from typing import Iterable
 
@@ -66,13 +67,16 @@ def summarize(folder: Path) -> dict:
         if not all(row[k].strip() for k in COLUMNS[:-1]):
             continue
         for name in filter(None,[row["file_a"],row["file_b"]]):
+            if Path(name).name!=name or (folder/name).is_symlink():
+                raise ValueError("local files only")
             path=(folder/name).resolve()
             if path.parent!=folder.resolve() or not path.is_file() or path.suffix.lower() not in {".wav",".mid",".midi"}:
                 raise ValueError("invalid attachment")
-        primary=(folder/row["file_a"]).resolve()
-        if primary in tracks:
-            raise ValueError("duplicate take")
-        tracks.add(primary)
+            with path.open("rb") as f:
+                digest=file_digest(f,"sha256").digest()
+            if digest in tracks:
+                raise ValueError("duplicate take")
+            tracks.add(digest)
         eligible.add(key)
         styles.add(row["style"])
         levels.add(row["level"])
@@ -110,8 +114,21 @@ def summarize(folder: Path) -> dict:
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("folder",type=Path)
-    parser.add_argument("--prepare",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--prepare",action="store_true")
+    mode.add_argument("--blind",metavar="PC-01")
+    mode.add_argument("--tally",action="store_true")
+    parser.add_argument("--role",choices=list(ROLES))
+    parser.add_argument("--start",type=int,default=0)
+    parser.add_argument("--seconds",type=int,default=4)
     args=parser.parse_args()
     if args.prepare:
         prepare(args.folder)
-    print(summarize(args.folder))
+    if args.blind:
+        from .listen57 import ballot
+        ballot(args.folder,args.blind,args.role,args.start,args.seconds)
+    elif args.tally:
+        from .listen57 import tally
+        print(tally(args.folder))
+    else:
+        print(summarize(args.folder))

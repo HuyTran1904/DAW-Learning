@@ -1130,3 +1130,7 @@ Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự độ
 ## 5.7 · PC và huấn luyện ngoại tuyến · PC (từ 60b0340)
 
 Đã xác minh base 0.5B, template, loss đối chứng CPU, gói diễn tập sạch, GPU doctor. Không có mẫu đủ quyền. Kết quả khóa FAIL cả hai cấu hình, xem RETRIEVAL.md. resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral MRR@5 0,8911 và finalFL 0,8811, cùng FAIL. Chưa đủ điều kiện phát hành.
+
+## 5.6–5.7 · nghe giấu nhãn · PC (từ 0011812)
+
+Đã chuẩn bị phiếu 12 bài và lệnh nghe riêng từng vai trò trên Windows. Xem PILOT.md. Không phát âm thanh cá nhân hoặc tạo quyền giả. listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh tổng hợp với lô trống cho NOT_RUN. 0/12 bài thật.

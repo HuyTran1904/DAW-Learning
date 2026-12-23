@@ -51,3 +51,7 @@ Cấu hình đã đóng băng. Chạy riêng held và heldFL một lần, chỉ 
 ## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
 
 Giữ nguyên đánh giá khóa. Hoàn tất hồi quy và cài sạch. Chưa được dùng đề xuất để train hoặc chuyển dữ liệu.
+
+## 5.6–5.7 · nghe giấu nhãn · từ 0011812
+
+Chờ dữ liệu thật và người duyệt độc lập. Giữ riêng kết quả nghe và bài đã sửa. Không đưa kết quả vào train.

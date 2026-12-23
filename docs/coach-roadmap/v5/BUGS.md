@@ -51,3 +51,7 @@ placementRed FAIL thiếu cảnh báo. placementGreen qua và đã xem ảnh 128
 ## 5.7 · PC và huấn luyện ngoại tuyến · từ 60b0340
 
 peft57 lỗi tạo thư mục cha, peftFix57 PASS. resumeRed57 thiếu cơ chế ghi bước an toàn, đã kiểm lỗi ghi, dừng, thiếu đĩa và sửa bước. readiness-jzxtcz2i và matrixRed57 FAIL do tra bảng mã thoát bằng dict. Đã tách trạng thái tạo báo cáo khỏi quyết định thuê.
+
+## 5.6–5.7 · nghe giấu nhãn · từ 0011812
+
+Trước đây chỉ so tên đường dẫn và chưa có lệnh nghe hai lượt. Đã chặn trùng nội dung, đối chiếu cửa sổ nghe, mức RMS và trạng thái thu hồi trước khi ghi lựa chọn.
