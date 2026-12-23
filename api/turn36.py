@@ -1,6 +1,7 @@
 """Bounded in-session state. Public chapters are checked again on every turn."""
 from base64 import b64encode
 from dataclasses import dataclass
+from hashlib import sha256
 import re
 from typing import Literal, TYPE_CHECKING
 
@@ -26,6 +27,8 @@ class Composition(Model):
 
 
 class Conversation(Model):
+    revision: str = Field(default="",pattern=r"^(?:[a-f0-9]{20})?$")
+    undo: Composition | None = None
     composition: Composition | None = None
     subject: Literal["compose","drums","recover","trim","clear","export","other"] = "other"
 
@@ -37,6 +40,18 @@ class Continuation:
     listen: bool = False
     drums: bool = False
     clarify: str = ""
+    intent: str = ""
+    comparison: int|None = None
+
+    def advance(self,state: Conversation|None) -> Conversation:
+        if not self.plan:
+            raise ValueError("no composition")
+        if state and state.subject=="compose" and state.composition==self.plan and self.intent!="create":
+            return state
+        prior=state.composition if state and self.intent not in ("create","undo") else None
+        parent=state.revision if state and self.intent!="create" else ""
+        revision=sha256((parent+self.plan.model_dump_json()).encode()).hexdigest()[:20]
+        return Conversation(subject="compose",composition=self.plan,undo=prior,revision=revision)
 
 
 def continue_turn(raw: str, previous: str, state: Conversation | None, genre: str, daw: str, proposal: Action="other") -> Continuation:
@@ -56,6 +71,12 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         if re.fullmatch(r"(?:vay |gio )?xuat (?:rieng )?tung kenh",plain):
             return Continuation("Xuất WAV riêng từng kênh Mixer trong FL Studio")
     old=state.composition if state else None
+    if re.fullmatch(r"(?:hoan tac(?: thay doi(?: vua roi)?)?|undo|quay lai ban truoc)",plain):
+        if not state or not state.undo or state.subject!="compose":
+            return Continuation(raw,clarify="undo")
+        before=state.undo
+        return Continuation(f"Viết vòng hợp âm {before.style} {before.bars} ô giọng {before.key} {before.mode}",before,intent="undo")
+    stop=bool(re.fullmatch(r"(?:dung phat|dung nghe|stop|ngung phat|tat tieng mau)",plain))
     req=slots(raw,daw,old=bool(old and state and state.subject=='compose'),prior=old.model_dump() if old else None)
     if req.missing and req.action in ("compose","change","listen") and not re.search(r"\b(?:so chi nhip|time signature|tep nay|file nay|giay|tap tempo)\b",plain):
         return Continuation(raw,clarify=req.missing[0])
@@ -63,7 +84,7 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
     if old and state and (state.subject=="compose" or returning):
         proposed=old
         listen=False
-        if returning or plain in ("tai sao lai nhu vay","ngay mai em nen hoc gi","vi sao"):
+        if stop or returning or plain in ("tai sao lai nhu vay","ngay mai em nen hoc gi","vi sao"):
             pass
         elif plain in ("gio lam trong","lam trong","chuyen sang trong"):
             return Continuation("Dùng FPC trong FL Studio đánh pad kick",old,drums=True)
@@ -82,11 +103,12 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         else:
             proposed=None
         if proposed:
-            return Continuation(f"Viết vòng hợp âm {proposed.style} {proposed.bars} ô giọng {proposed.key} {proposed.mode}",proposed,listen)
+            return Continuation(f"Viết vòng hợp âm {proposed.style} {proposed.bars} ô giọng {proposed.key} {proposed.mode}",proposed,listen,intent="stop" if stop else req.action,
+                                comparison=req.tempo if req.action=="explain" else None)
     task=studio_task(raw,genre,daw)
     if task and task.action=="compose" and task.bars!=0 and (task.bars or 4)<=128:
         tempo=req.tempo or 120
-        return Continuation(raw,Composition(key=task.key or "A",bars=task.bars or 4,style=task.style,tempo=tempo,mode=task.mode))
+        return Continuation(raw,Composition(key=task.key or "A",bars=task.bars or 4,style=task.style,tempo=tempo,mode=task.mode),intent="create")
     return Continuation(raw)
 
 
@@ -106,7 +128,17 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         result.next_action="Thử kick ở phách 1 và 3, clap ở 2 và 4. "+result.next_action
     elif turn.plan and result.sources and result.sources[0].section=="The Best-Seller Progression":
         plan=turn.plan
-        result.conversation=Conversation(composition=plan,subject="compose")
+        result.conversation=turn.advance(state)
+        if turn.intent=="undo":
+            result.summary="Đã hoàn tác · "+result.summary
+        elif turn.intent=="stop":
+            result.summary="Đã dừng nghe · "+result.summary
+        if turn.comparison:
+            reference=turn.comparison
+            result.explanation+=(
+                f" Ở {reference} BPM, một phách dài {60000/reference:.1f} ms, so với {60000/plan.tempo:.1f} ms ở vòng hiện tại."
+                " Thử bật metronome trên bản sao và gõ cùng một hình tiết tấu. Mật độ nốt cũng ảnh hưởng cảm giác gấp."
+            )
         if plan.easy:
             result.next_action+=" Bản dễ chơi chỉ dùng hai nốt dưới của mỗi hợp âm, bỏ nốt bậc năm."
         result.explanation+=f" Thử nhịp 4/4 ở {plan.tempo} BPM."
@@ -116,7 +148,7 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
             result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
         if turn.listen:
             labels,waves,duration,files=audition(plan.model_copy(update={"bars":span}))
-            result.clips=[CoachClip(name=name,wav=wave,harmony=labels,midi=midi)
+            result.clips=[CoachClip(revision=result.conversation.revision,name=name,wav=wave,harmony=labels,midi=midi)
                           for name,wave,midi in zip(("A · Ngân dài","B · Ngắt sớm"),waves,files,strict=True)]
             result.demo_seconds=duration
             result.mode="Minh họa trên máy"

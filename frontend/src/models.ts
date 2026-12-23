@@ -104,6 +104,7 @@ export type Clip = {
   length: number;
 };
 export type CoachClip = {
+  revision?: string;
   midi?: string | null;
   name: string;
   wav: string;
@@ -150,6 +151,8 @@ export type Composition = {
   tempo?: number;
 };
 export type Conversation = {
+  revision?: string;
+  undo?: Composition | null;
   composition?: Composition | null;
   subject?: "compose" | "drums" | "recover" | "trim" | "clear" | "export" | "other";
 };

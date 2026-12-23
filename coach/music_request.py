@@ -98,16 +98,16 @@ def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
     if len(matches)>1:
         if any(x[1]!=item[1] for x in matches[:-1]):
             if (len(matches)!=2 or not matches[0][1].isdigit() or
-                not re.fullmatch(r"\s*(?:sang|len|xuong|thanh|toi|den|->)\s*",text[matches[0].end():item.start()])
+                not re.fullmatch(r"\s*(?:sang|qua|len|xuong|thanh|toi|den|->)\s*",text[matches[0].end():item.start()])
                 or prior!=int(matches[0][1])):
                 return None,True
-    elif origin:=re.search(r"\btu (\d+) (?:len|xuong|sang|thanh|toi|den)$",prefix):
+    elif origin:=re.search(r"\btu (\d+) (?:len|xuong|sang|qua|thanh|toi|den)$",prefix):
         if prior!=int(origin[1]):
             return None,True
-    elif delta:=re.search(r"\b(tang|giam|cong|tru|them|bot)(?: (?:them|tempo|toc do|do dai|di)){0,2}$",prefix):
+    elif delta:=re.search(r"\b(tang|giam|ha|cong|tru|them|bot)(?: (?:them|tempo|toc do|do dai|di)){0,2}$",prefix):
         if prior is None:
             return None,True
-        value=prior+(-1 if delta[1] in ("giam","tru","bot") else 1)*value
+        value=prior+(-1 if delta[1] in ("giam","ha","tru","bot") else 1)*value
     if re.search(r"\b(?:khong doi|giu nguyen|dung doi) (?:tempo|toc do|bpm)\b" if field=="tempo"
                  else r"\b(?:khong doi|giu nguyen|dung doi) (?:so o|do dai)\b",text) and value!=prior:
         return None,True
@@ -154,17 +154,31 @@ def scoped(raw: str) -> tuple[str,bool]:
 
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
     raw,refused=scoped(raw)
+    raw=re.sub(r"\bở\b","tại",raw,flags=re.I)
     text=normalize(raw)
     if refused:
         text=re.sub(r"^(?:y (?:minh|em|toi) la|ma la) ","doi sang ",text)
     prior=prior or {}
+    if old and re.search(r"^(?:neu|gia su|gia nhu|giai thich|tai sao|vi sao)\b",text) and re.search(
+            r"\b(?:bpm|doi sang|chuyen sang|tang|giam)\b",text):
+        hypothetical,_=quantity(text,"tempo",None)
+        return MusicRequest(action="explain",daw=daw,tempo=hypothetical,preserve=tuple(prior))
+    if old and re.fullmatch(r"(?:tang|giam|ha) \d+(?: ?bpm)? (?:hay|hoac) (?:tang|giam|ha) \d+(?: ?bpm)?[?.!]*",text):
+        return MusicRequest(action="change",daw=daw,missing=("tempo",))
     keys=key_values(raw)
     key,mode=keys[-1] if keys else ("",None)
     bpm,bad_bpm=quantity(text,"tempo",prior.get("tempo"))
+    if old and (series:=re.fullmatch(r"((?:tang|giam|ha) (?:them |di )?\d+)(?: ?bpm)? roi ((?:tang|giam|ha) (?:them |di )?\d+) ?bpm[.?!]*",text)):
+        base=prior.get("tempo")
+        for clause in series.groups():
+            base,bad_bpm=quantity(clause+" bpm","tempo",base)
+            if bad_bpm:
+                break
+        bpm=base
     bars,bad_bars=quantity(text,"bars",prior.get("bars"))
     meter=re.search(r"\b(\d{1,3})\s*/\s*(\d{1,3})\b",text)
     missing=[]
-    if len(set(keys))>1 and (len(keys)!=2 or not re.search(r"\b(?:sang|thanh|toi|->)\b",text)
+    if len(set(keys))>1 and (len(keys)!=2 or not re.search(r"\b(?:sang|qua|thanh|toi|->)\b",text)
             or keys[0]!=(prior.get("key"),prior.get("mode"))):
         missing.append("key")
     if bad_bars:
@@ -203,7 +217,7 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
             action="listen"
         elif re.search(r"\b(viet|tao|goi y|cho em|cho minh)\b",text) and re.search("hop am|chord progression",text):
             action="compose"
-        elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|chuyen|len|xuong|sua|giu|sang|thanh|muon|them|bot)\b",edit)
+        elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|ha|chuyen|qua|len|xuong|sua|giu|sang|thanh|muon|them|bot)\b",edit)
                  or old and re.fullmatch(r"(?:(?:giong|tempo) )?(?:\d+ ?(?:bpm|o|bars?)|[a-z# ]+(?:thu|truong|minor|major|m))[.! ]*",text)):
             action="change"
             if editing and not old and not re.search(r"hop am|chord|\b(?:lam|viet|tao|cho em|goi y)\b",text) and (bpm or bars or key):
@@ -213,6 +227,10 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
     if not old and action=="change" and not editing:
         action="other"
         missing.clear()
+    if old and re.search(r"\b(?:giu|giu nguyen) (?:giong|key)\b",text) and key and (key,mode)!=(prior.get("key"),prior.get("mode")):
+        missing.append("key")
+    if old and action=="change" and re.search(r"\b(?:roi|va) (?:cho )?(?:nghe|phat thu)\b",text):
+        action="listen"
     if refused and old and action=="other":
         action="change"
     return MusicRequest(action=action,daw=daw,**fields,explicit=explicit,missing=tuple(missing),

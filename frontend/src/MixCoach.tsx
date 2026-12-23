@@ -866,7 +866,8 @@ export function MixCoach({
                 setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
               }}>Thêm vòng vào bản nháp</button>
-              {answer.clips?.map((clip,i)=>clip.midi && (
+              {answer.conversation.undo && <button type="button" onClick={() => void submit(undefined,"Hoàn tác")}>Hoàn tác thay đổi</button>}
+              {answer.clips?.map((clip,i)=>clip.midi && clip.revision===answer.conversation?.revision && (
                 <a key={clip.name} download={`loop-${i?"B":"A"}.mid`} href={`data:audio/midi;base64,${clip.midi}`}>
                   Tải MIDI {i?"B":"A"} · {clip.harmony?.length} ô
                 </a>
@@ -904,6 +905,7 @@ export function MixCoach({
             />
           ) : !!answer.clips?.length && (
             <CoachPlayer
+              key={answer.conversation?.revision}
               clips={answer.clips}
               range={
                 answer.demo_seconds

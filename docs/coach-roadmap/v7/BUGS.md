@@ -3,3 +3,7 @@
 ## 6.4.1 · phủ định và kiểm kê · từ 611ce51
 
 N01–06 sai đích và phát khi bị cấm, H01 ba style chung PCM/MIDI, Q01 lệch task lọt cổng. red641 14 trượt, redEdge641 6 trượt. guard641 trượt 1/181 vì từ chối toàn lượt vẫn giữ chủ đề, đã sửa. Hòa âm hiện ghi rõ chỉ so độ ngân. Bộ v6 thêm tối thiểu train theo task. Chính sách 6.9 kiểm thêm 17 chủ đề và dev/test.
+
+## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
+
+red65 trên d81c899 đạt 66/120, 282/372 lượt, sai trạng thái 72, hỏi đúng 24/30, vi phạm cấm 6. Giữ oracle 3881db72e5c0e3559ccfb897225a20680e907fac9e85b3d8971ae616c9b2380e.

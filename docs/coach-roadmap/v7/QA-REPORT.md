@@ -3,3 +3,7 @@
 ## 6.4.1 · phủ định và kiểm kê · từ 611ce51
 
 green641 181/181. web641 lint, typecheck, 54 unit và build qua. show641 preview và pc641 10/10 Edge. Tệp trong .local-grading/road40/6.4.1. Kiểm WAV dưới 2 sample và thời lượng MIDI dưới 20 micro giây, không có đuôi ngoài ô.
+
+## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
+
+guard65/final65 316 qua, web65 54 unit, show65 app, pc65 12/12 gồm tải lại, hủy muộn và hai tab. bench65 hai chế độ đều đúng 120/120 chuỗi, 372/372 lượt, hỏi lại 30/30, không phát sai hay sửa sai. p50 23 ms, p95 29 ms. 20 cấu trúc × 6 nền, 60 chuẩn và 60 đối chứng. Không gọi model kể cả khi có qwen2.5:0.5b.

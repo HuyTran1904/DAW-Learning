@@ -1220,3 +1220,7 @@ SOFTWARE_PC, SCALE_VERIFIED PASS. RETRIEVAL FAIL. DATA_50000_READY, TRAINER_READ
 ## 6.4.1 · phủ định và kiểm kê · từ 611ce51
 
 Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check ok, backup7, restore7, checkRestored7, check7 khớp generation 3 và digest v6. inventory7 500 bản thảo, 318 thiếu thể loại, 1 tác giả, 0 đủ quyền. before7 ở 6.1 trả 2, 6.4 ghi được báo cáo. Thu thập bản MIDI GMD đã cách ly, xem SOURCES.md. green641 181/181. web641 lint, typecheck, 54 unit và build qua. show641 preview và pc641 10/10 Edge. Tệp trong .local-grading/road40/6.4.1. Kiểm WAV dưới 2 sample và thời lượng MIDI dưới 20 micro giây, không có đuôi ngoài ô.
+
+## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
+
+Đã thêm hoàn tác một bước trong phiên, định danh bản nhạc trên clip và giữ lệnh cấm khi đổi giọng, tempo hoặc xin nghe. Chưa suy rộng ra người học thật. guard65/final65 316 qua, web65 54 unit, show65 app, pc65 12/12 gồm tải lại, hủy muộn và hai tab. bench65 hai chế độ đều đúng 120/120 chuỗi, 372/372 lượt, hỏi lại 30/30, không phát sai hay sửa sai. p50 23 ms, p95 29 ms. 20 cấu trúc × 6 nền, 60 chuẩn và 60 đối chứng. Không gọi model kể cả khi có qwen2.5:0.5b.
