@@ -12,6 +12,7 @@ from tempfile import mkdtemp
 
 from coach import knowledge as kb
 from .corpus53 import ROOT, VERSION, save
+from .batch57 import assess, incoming, Example, Right
 
 BUDGET=100_000
 MINUTES=("setup","download","train","evaluation","save")
@@ -80,7 +81,7 @@ def readiness(prices: dict,cpu: Path|None=None,cuda: Path|None=None) -> dict:
                       "no_linux_rehearsal","no_teacher_review"],train_steps=None)
 
 
-def audit(folder: Path) -> dict:
+def prepare(folder: Path) -> tuple[dict,dict[str,list[dict]]]:
     if not folder.resolve().is_relative_to(ROOT) or folder.name!="review":
         raise ValueError("only isolated editorial batches")
     def read(name: str) -> object:
@@ -103,14 +104,47 @@ def audit(folder: Path) -> dict:
         raise ValueError("wrong index")
     kb.verify(index,manifest["index"])
     revoked=set(kb.revoked(index))
-    blocked=any(folder.glob("revoked-*.json")) or any(x["source"] in revoked for x in rows)
+    rows=rows+incoming(folder)
     for x in rows:
         if "candidate" in x and kb.digest(x["candidate"])!=x["digest"]:
             raise ValueError("candidate changed")
-    # A review bundle has no transferable grants or independently frozen splits.
-    # Never derive eligibility from a user-editable counter or a verdict.
-    return dict(version=VERSION,status="BLOCKED",rows=len(rows),eligible=0,exported=0,
-                withdrawn=blocked,issues=["editorial_only","unverified_rights","missing_splits"])
+    report,batches=assess(folder,rows,revoked)
+    report["index"]=manifest["index"]
+    return report,batches
+
+
+def audit(folder: Path) -> dict:
+    return prepare(folder)[0]
+
+
+def export(folder: Path,out: Path) -> dict:
+    report,batches=prepare(folder)
+    if report["status"]!="READY_LOCAL":
+        return report
+    if not out.resolve().is_relative_to(Path("runs5").resolve()):
+        raise ValueError("local runs only")
+    # A test transcript never enters an exported directory. Freeze only its digest.
+    staged=out/"pending"
+    staged.mkdir()
+    try:
+        for split in ("train","dev"):
+            with (staged/(split+".jsonl")).open("x",encoding="utf8") as f:
+                for row in batches[split]:
+                    f.write(json.dumps(row,ensure_ascii=False,sort_keys=True)+"\n")
+        confirmed=audit(folder)
+        if confirmed!=report:
+            raise ValueError("review changed")
+        report["exported"]=len(batches["train"])+len(batches["dev"])
+        save(staged/"manifest.json",dict(version=VERSION,scope="local-only",transfer=False,
+             release=False,source_digest=report["source_digest"],freeze=report["freeze"],
+             checksums={k:kb.digest(v) for k,v in batches.items()},split=report["split"]))
+        staged.rename(out/"local")
+    except BaseException:
+        for filename in ("train.jsonl","dev.jsonl","manifest.json"):
+            (staged/filename).unlink(missing_ok=True)
+        staged.rmdir()
+        raise
+    return report
 
 
 def doctor() -> dict:
@@ -148,7 +182,11 @@ def main() -> int:
         elif not args.folder:
             raise ValueError("missing folder")
         else:
-            report=audit(args.folder)
+            report=export(args.folder,out) if args.command=="export" else audit(args.folder)
+            if args.command=="prepare":
+                save(out/"example.schema.json",Example.model_json_schema())
+                save(out/"right.schema.json",Right.model_json_schema())
+            save(out/"decisions.json",report.pop("decisions"))
         code=2 if report.get("status")=="BLOCKED" else 0
     except (OSError,TypeError,ValueError,KeyError,OverflowError) as exc:
         report=dict(status="FAIL",error=type(exc).__name__)

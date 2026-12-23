@@ -39,3 +39,7 @@ Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải p
 ## 5.5 · diễn tập sau cấp phép · từ 8ae348e
 
 PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA CPU, QLoRA 4-bit RTX 5060 và rollback. DATA_READY và RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN.
+
+## 5.7 · kiểm dữ liệu · từ 9187b2c
+
+Đã kiểm quyền từng nguồn, các nhóm liên thông và đường xuất chỉ dùng cục bộ. Thêm 24 câu FL độc lập với bộ chấm cũ, chờ thẩm định.

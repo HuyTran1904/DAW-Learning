@@ -1118,3 +1118,7 @@ Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải p
 ## 5.5 · diễn tập sau cấp phép · PC (từ 8ae348e)
 
 PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA CPU, QLoRA 4-bit RTX 5060 và rollback. DATA_READY và RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. proof5 python,diff 21/21. cpu-at98lxyb và cuda-8d_gmley exit 0, chạy liên tục và dừng ở bước 6 rồi tiếp tục đến 12. readiness-ozzvtvjr exit 0. offlineAfter5 82/82. Xem GPU-READINESS.md.
+
+## 5.7 · kiểm dữ liệu · PC (từ 9187b2c)
+
+Đã kiểm quyền từng nguồn, các nhóm liên thông và đường xuất chỉ dùng cục bộ. Thêm 24 câu FL độc lập với bộ chấm cũ, chờ thẩm định. dataGreen57 17/17, genresGreen 5/5. Ba lượt prepare, audit, export mới nhất đều chặn đúng với exit 2, 0 đủ quyền. Xem DATA.md.

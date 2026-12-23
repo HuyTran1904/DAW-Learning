@@ -1,0 +1,25 @@
+id	question
+fl-playlist	Em cần đánh dấu đầu đoạn điệp khúc trên Playlist để lần sau mở trúng chỗ đó bằng cách nào?
+fl-piano	Kéo một nốt sang phải trong Piano roll thì vị trí phát thay đổi thế nào?
+fl-quant	Trong cửa sổ Quantize em muốn kéo đầu nốt gần lưới một chút, Start time dùng thế nào?
+fl-mixer	Hai nhạc cụ ở hai Insert riêng, em cân âm lượng trên Mixer ra sao?
+fl-automation	Em muốn cho tiếng đàn nhỏ dần trong hai ô bằng Automation Clip thì bắt đầu từ đâu?
+fl-strum	Em nhập cả hợp âm một lúc, chỉnh Strum thế nào để nghe như tay gảy dây đàn?
+fl-shaper	Trong Fruity Stereo Shaper, tín hiệu Mid gồm phần nào của hai kênh?
+fl-peq2	Em muốn tập nhận ra dải trung bằng Fruity Parametric EQ 2, nên thử thao tác gì?
+fl-misc	Em nhả phím mà tiếng còn kéo dài, em nên xem phần release của envelope ở đâu?
+fl-fold	Tại sao em cần thử mono trong Mixer khi kiểm tra bè hai bên?
+fl-route	Em muốn xem đường tín hiệu từ Insert giọng hát đến Insert reverb, xem routing ở đâu?
+fl-pattern	Em sợ ghi đè trống cũ, làm sao tìm một Pattern trống tiếp theo?
+fl-record	FL nhận bàn phím mà không ghi nốt, em cần xem bộ lọc ghi MIDI nào?
+fl-fpc	Em muốn biết phím MIDI nào kích đúng pad snare trong FPC, tìm ở đâu?
+fl-edit	Trong Piano roll em đã chọn cả câu, bây giờ bỏ chọn thế nào để sửa riêng một nốt?
+fl-velocity	Muốn nhấn tiếng hi-hat thứ ba mà không dời nó, em sửa velocity trong Graph Editor ra sao?
+fl-midi-export	Em cần chuyển nốt sang máy khác dưới dạng MIDI, xuất rồi kiểm lại bằng cách nào?
+fl-edison	Muốn Edison thu đúng tín hiệu của Insert đang chọn thì đặt nó ở vị trí nào?
+fl-render	Em muốn xuất WAV toàn bài từ Song mode, cần kiểm gì ở đầu và cuối?
+fl-chopper	Trong Piano roll Chopper em nên thử Time Multiplier ra sao để cắt nốt dày hơn?
+fl-arp	Chỉnh Range trong Piano roll Arpeggiator có tác dụng gì với quãng tám?
+fl-tempo	Em đang gõ theo nhịp một giai điệu, dùng Tap Tempo đưa tốc độ này vào project ra sao?
+fl-delay3	Muốn echo bám vào tốc độ bài thì Tempo Sync trong Fruity Delay 3 làm gì?
+fl-verb2	Em muốn thử tiếng vang dày hơn bằng Diffusion trong Fruity Reeverb 2, nghe điểm nào?

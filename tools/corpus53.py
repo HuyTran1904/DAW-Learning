@@ -163,6 +163,10 @@ def decide(folder: Path,record: Decision) -> None:
     rows=json.loads((folder/"queue.json").read_text("utf8"))
     if kb.digest(rows)!=manifest["queue_digest"] or record.day>date.today() or PRIVATE.search(record.reviewer+" "+record.reason):
         raise ValueError("stale or unsafe decision")
+    from .batch57 import incoming
+    rows+=incoming(folder)
+    if len({x["key"] for x in rows})!=len(rows):
+        raise ValueError("duplicate lesson")
     choice=next((x for x in rows if x["key"]==record.item and x["state"]=="quarantine"),None)
     if not choice or record.digest!=kb.digest(choice["candidate"]):
         raise ValueError("wrong revision")
@@ -178,7 +182,8 @@ def decide(folder: Path,record: Decision) -> None:
         index=(folder.parent/"kb").resolve()
         if not index.is_relative_to(ROOT) or not (index/"state.json").is_file():
             raise ValueError("unknown index")
-        kb.remove(choice["source"],index)
+        if choice.get("internal",True):
+            kb.remove(choice["source"],index)
     with log.open("a",encoding="utf8") as f:
         f.write(record.model_dump_json()+"\n")
 

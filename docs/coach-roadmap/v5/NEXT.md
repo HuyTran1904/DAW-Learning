@@ -39,3 +39,7 @@ Chỉ chạy tuần tự. Edge headless một worker tắt GPU. Phép đo 4B đ�
 ## 5.5 · diễn tập sau cấp phép · từ 8ae348e
 
 Đã cho phép dùng lại GPU cục bộ. Không thay thiết lập hệ thống. Giữ Edge headless tắt GPU một worker, chạy riêng biệt. Còn thiếu phê duyệt dữ liệu, huấn luyện sản phẩm, quy trình Linux, nghiệm thu PC toàn bộ, người thật và đánh giá khóa. Không phát hành hoặc thuê GPU.
+
+## 5.7 · kiểm dữ liệu · từ 9187b2c
+
+Đo các chế độ truy xuất trên tập mở. Giữ kết quả tách biệt với tập khóa. Không huấn luyện trên kho cách ly.

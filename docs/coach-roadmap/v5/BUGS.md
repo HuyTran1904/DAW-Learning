@@ -39,3 +39,7 @@ Chưa kết luận nguyên nhân màn hình chớp. Phép phân loại riêng ch
 ## 5.5 · diễn tập sau cấp phép · từ 8ae348e
 
 CPU lần đầu khác checksum do thứ tự metadata, đã sửa và chạy lại. Không có bằng chứng model sản phẩm tốt hơn. Không có dữ liệu đủ quyền, không thuê GPU.
+
+## 5.7 · kiểm dữ liệu · từ 9187b2c
+
+genresRed FAIL 18/374 vì nhãn thể loại có nhiều định dạng. Đã sửa và kiểm đủ 374. Không có chữ ký hoặc quyền được tạo thay người duyệt.
