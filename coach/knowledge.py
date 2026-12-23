@@ -555,6 +555,16 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     # A listening comparison plays inside Coach even if its reference
     # exercise uses another editor. Explicit software names still win.
     ear_lessons = {r["id"] for r in catalog_rows if r["skill"] == "ear"} if preferred else set()
+    if intent.quoted:
+        # This is a request about a public statement, not an inferred
+        # export/import procedure. Enforce both source and editor scope.
+        sid, section = intent.quoted
+        if daw and sid not in ear_lessons and workstation(sid) not in (None, daw):
+            return version, []
+        generation, rows = lookup((sid,), root)
+        return generation, [dict(row, score=None, reason=["quoted-explanation"]) for row in rows
+                            if row["section"] == section and matches_platform(hosts, sid, row.get("daw"))]
+
     def compatible(sid: str, daw: str | None = None) -> bool:
         if sid == "lm-ride-variations" and original & {
             "len cao", "xuong thap", "dich tong", "nua cung", "ban cung", "chuyen tong", "dich cao do",

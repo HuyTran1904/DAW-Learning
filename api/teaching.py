@@ -135,7 +135,7 @@ def followup(q: Question) -> str:
                 if set(re.findall("[a-z]+",text))-generic:
                     return ""
             intent=parse(q.question)
-            if intent.source or intent.skill or re.search(r"\b(?:hop am|gam|giai dieu|fruity|compressor|reverb|delay|eq|synth|tiet tau|be rieng|quang|hook|swing|motif|mo tip|mix|ky hieu|trong bai)\b",text):
+            if intent.quoted or intent.source or intent.skill or re.search(r"\b(?:hop am|gam|giai dieu|fruity|compressor|reverb|delay|eq|synth|tiet tau|be rieng|quang|hook|swing|motif|mo tip|mix|ky hieu|trong bai)\b",text):
                 return ""
             return kind
     return ""

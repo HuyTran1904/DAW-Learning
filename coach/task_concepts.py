@@ -432,6 +432,9 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     # "Muốn học về" is a request, not a late hit ("muộn") or a drawing
     # command ("vẽ"). Keep a second, real timing or drawing cue in the task.
     task = re.sub(r"\bmuốn\b", "mong", original)
+    # "bộ tiếng" denotes a sound set. Only "bỏ tiếng" is a mute action.
+    task = re.sub(r"\bbộ tiếng\b", "kit", task)
+    task = re.sub(r"\b(thay|doi|chon|mot) bo tieng(?= trong\b)", r"\1 kit", task)
     task = re.sub(r"\btrong (?:khi|lúc|luc)\b", "đồng thời", task)
     task = re.sub(r"\b(?:dồn|don(?= hon\b))\b", "dày lên", task)
     # A slice of audio is a noun. Folding it first would turn "lát"

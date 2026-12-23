@@ -36,6 +36,7 @@ class Intent:
     time: tuple[float,...] = ()
     clarify: str = ""
     personal: bool = False
+    quoted: tuple[str, str] | None = None
 
 
 VALUE=r"-?(?:\d+:[0-5]\d|\d+)(?:[.,]\d+)?"
@@ -147,6 +148,13 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return Intent(text, "", "clarify", clarify="Bạn muốn kiểm tra mono, độ lớn hay đỉnh mẫu trước?")
     if review:
         return _timed_intent(text, q, tempo, beats, beat_unit, first_beat, review=review)
+    # A learner asking why a complete statement in a card is true may
+    # quote words such as "chỗ đó". The passage supplies their referent.
+    if has("vi sao|tai sao|giai thich") and len(text.split()) >= 9:
+        from .exercise_match import quoted_explanation
+        from .knowledge import catalog
+        if chapter := quoted_explanation(text, catalog()):
+            return Intent(text, "", "knowledge", quoted=chapter)
     quant_detail = has("sensitivity|do nhay|gan luoi|gan vach|giu do dai|giu duoi|giu thoi luong|giu truong do|diem ket thuc|leave duration|end time")
     if has("quantize|quantise|quantizer") and not (quant_detail or has("ableton|live 12|swing|groove|newtime|new time")):
         return lesson("quantize","fl-quant")
@@ -161,6 +169,14 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     if has("thu"):
         raw = unicodedata.normalize("NFC", text).casefold()
         verbs = action_words(re.sub(r"\b(?:thử|thứ|thư|thù|thủ|thụ)\b", " ", raw))
+
+        # In unaccented questions, require a specific control or an
+        # explicit second action. Bare "thu MIDI" still means record.
+        verbs = re.sub(
+            r"\bthu (?=(?:cong midi out|(?:dung )?midi out|bat (?:midi )?input|"
+            r"tao be bang midi|dung (?:strum|pitcher|snap)|chia hop am)\b)",
+            "", verbs,
+        )
 
     def recording(expr: str) -> bool:
         return whole_pattern(expr).search(verbs) is not None

@@ -36,3 +36,20 @@ def test_recording_intent_does_not_eat_ordinals_and_minor_keys() -> None:
     assert parse("Thử nghe mono ở ô nhịp thứ 2", tempo=120, beats=4, beat_unit=4, first_beat=0).time == (2, 4)
     assert parse("Em quên thu MIDI").source == "fl-score-log"
     assert parse("Em quên thử MIDI Out").source != "fl-score-log"
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("Toi muon thu cong MIDI Out trong FL", "fl-midiout"),
+    ("Thu dung MIDI Out de gui not sang plugin khac", "fl-midiout"),
+    ("Em muon thu MIDI Out trong Pitcher", "fl-tune-harmony"),
+    ("Em muon thu tao be bang MIDI trong Pitcher", "fl-tune-harmony"),
+    ("Thu bat Input ban phim MIDI", "fl-midi"),
+    ("Em muon thu MIDI", "fl-record"),
+    ("Em thu thu MIDI bang ban phim", "fl-record"),
+    ("Em thu MIDI bang ban phim may tinh", "fl-record"),
+    ("Quen thu MIDI thi co lay lai not duoc khong", "fl-score-log"),
+    ("Em muon thu thu am thanh tu micro, quen bam Record", ""),
+])
+def test_ascii_try_needs_a_specific_action(tmp_path: Path, query: str, expected: str) -> None:
+    hits = kb.search(query, tmp_path, daw="FL Studio")[1]
+    assert (hits[0]["id"] if hits else "") == expected

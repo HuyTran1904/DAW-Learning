@@ -85,3 +85,6 @@ coach.intent nhận dạng yêu cầu kiểm tra cá nhân trước chỉ dẫn 
 
 ## Khớp lời giải trong câu hỏi
 coach/exercise_match.py chỉ lưu chỉ mục từ thẻ tự soạn có bài tập. Đối chiếu đủ mục tiêu từ năm từ hoặc một đoạn liên tiếp chín từ trong lời giải, dùng toàn câu với lời giải bảy đến tám từ. Chỉ chọn khi trỏ tới một chương, chặn phủ định bên ngoài câu khớp. Không lưu câu hỏi trong bộ nhớ đệm. coach/knowledge.py vẫn kiểm tra ý định cá nhân, mốc thời gian, phần mềm, quyền hiện hành, thu hồi và chương trong cơ sở dữ liệu đã xác thực. Đây là đối sánh từ, không xác minh một nhận định mới trong câu hỏi.
+
+## Yêu cầu giải thích nguyên văn · 2026-12-23
+coach/exercise_match.py chỉ nhận nguyên giải thích tự viết đủ bảy từ thuộc một chương duy nhất, sau khi tách lời dẫn và yêu cầu giải thích. coach/intent.py nhận biết sau kiểm tra yêu cầu đo cá nhân. api/teaching.py giữ chủ đề mới khi trong nguyên văn có từ chỉ đoạn trước. coach/knowledge.py kiểm tra tên phần mềm, lựa chọn DAW và chương còn quyền trong phiên bản đang dùng. Chỉ mục phụ không giữ câu hỏi của người học.

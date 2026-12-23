@@ -214,6 +214,32 @@ def matching_label(query: str, catalog: list[dict]) -> tuple[str, str] | None:
     return labels.get(_label(_request_body(query)))
 
 
+@lru_cache(maxsize=1)
+def _explanations(metadata: tuple[tuple[str, str, str], ...]) -> dict[str, tuple[str, str] | None]:
+    unique: dict[str, tuple[str, str] | None] = {}
+    for sid, section, body in metadata:
+        label = _label(body).rstrip(" .!?")
+        if len(label.split()) >= 7:
+            unique[label] = None if label in unique else (sid, section)
+    return unique
+
+
+def quoted_explanation(query: str, catalog: list[dict]) -> tuple[str, str] | None:
+    """Only the complete text of one card with an explicit request to explain it."""
+    if len(query) > 500:
+        return None
+    text = _BACKGROUND.sub("", _label(query)).rstrip(" .!?")
+    body = re.sub(r"^(?:vi sao|tai sao|giai thich(?: (?:giup |cho )?(?:em|minh|toi))?)\s+", "", text)
+    body = re.sub(r"(?:[.!?,]\s*| )(?:vi sao|tai sao)(?: vay| the)?(?: a)?$", "", body)
+    if body == text:
+        return None
+    body = body.strip(' "“”').rstrip(" .!?")
+    return _explanations(tuple(
+        (row["id"], row["section"], row["beginner"])
+        for row in catalog if row.get("exercise") and row.get("beginner")
+    )).get(body)
+
+
 def _passage_words(text: str) -> tuple[str, ...]:
     normalized = _label(text.replace("♯", "#").replace("♭", "b"))
     return tuple(re.findall(r"[+-]?\w+[#]*(?:[./:,+-]\d+)*", normalized))

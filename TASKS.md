@@ -926,3 +926,7 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-22 · Mã ứng dụng f21f53b
 - [x] 2.350 kiểm thử Python trên đủ 166 tệp, 37 unit frontend, 113/113 Edge PC. Kiểm tra trình duyệt với cả hai chế độ trả lời trên 8832. 50/50 hội thoại qua kiểm tra tự động. Xem docs/coach-roadmap/QA-REPORT.md.
 - [ ] P3 FAIL 126/150 đầu và MRR 0,8778. Hit@3 đạt 138/150. P4–P8 còn mở. P9 cần người học và giáo viên đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.
+
+## 2026-12-23 · Trích dẫn bài giảng và thử MIDI
+- [x] Nhận diện nguyên lời giải với yêu cầu giải thích, kiểm DAW và quyền chương, không mở lại số đo mono cũ. Tách bộ tiếng trống khỏi thao tác bỏ tiếng. Thử MIDI Out không dấu khi có thao tác cụ thể. quoteIntent23 qua 95/95. quotesCards23 đúng đầu 406/406 mục tiêu và 406/406 giải thích trên tập nội bộ.
+- [ ] Kiểm các yêu cầu mở của người mới và cổng truy xuất độc lập. Không gộp điểm khớp nguyên văn vào nghiệm thu.
