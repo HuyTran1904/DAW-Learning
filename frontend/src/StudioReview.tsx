@@ -187,6 +187,11 @@ export function StudioReview({
         },
         body: new Blob(b ? [a, b] : [a]),
       });
+      if (response.status === 422 && (await response.json()).code === "mixed_meter") {
+        if (!controller.signal.aborted)
+          say("MIDI có số chỉ nhịp thay đổi hoặc mâu thuẫn. Chia tệp theo vùng cùng số chỉ nhịp và đặt nhịp ở đầu mỗi đoạn. Chưa ghi kết quả.");
+        return;
+      }
       if (!response.ok) throw Error();
       const r: ReviewResult = await response.json();
       if (!controller.signal.aborted) {

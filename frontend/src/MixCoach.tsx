@@ -112,6 +112,18 @@ export function MixCoach({
   const [answer, show] = useState<Advice>();
   const [status, say] = useState("");
   const [busy, wait] = useState(false);
+  const responsePanel = useRef<HTMLElement>(null);
+  const notice = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (ear) return;
+    const node = answer ? responsePanel.current : !busy && status ? notice.current : null;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const bottom = node.querySelector(".firstAction")?.getBoundingClientRect().bottom ?? rect.bottom;
+    if (rect.top < 96 || bottom > window.innerHeight - 12)
+      node.scrollIntoView({block:"start", behavior:"instant"});
+  }, [answer, busy, ear, status]);
+
   const [local, enable] = useState(false);
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
@@ -243,7 +255,7 @@ export function MixCoach({
     return true;
   }
   async function submit(b?: File, shortcut?: string, picked?: ReviewCard, editor?: CoachQuestion["editor_choice"]) {
-    if (busy) return;
+    if (busy || pending.current) return;
     reset();
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
     if (!card && !shortcut && !b && recall()) return;
@@ -361,7 +373,7 @@ export function MixCoach({
         );
     } finally {
       clearTimeout(timer);
-      if (pending.current === abort) wait(false);
+      if (pending.current === abort) { pending.current = null; wait(false); }
     }
   }
   const [rated, setRated] = useState(false);
@@ -670,7 +682,9 @@ export function MixCoach({
           </details>
         )}
       </div>
-      <span aria-live="polite">{status}</span>
+      <span ref={notice} role="status" aria-live="polite" style={{scrollMarginTop: 112}}>
+        {status || (answer && <span className="coachAnnounce">{answer.summary}</span>)}
+      </span>
       {!ear && currentReview && (
         <RecallPanel key={currentReview.name} item={currentReview} close={() => review(undefined)} choose={(card) => {
           const example = currentReview.example;
@@ -731,7 +745,7 @@ export function MixCoach({
         </div>
       )}
       {answer && (
-        <article>
+        <article ref={responsePanel} style={{scrollMarginTop: 112}}>
           <small>
             {answer.mode} {answer.model_id}
           </small>
@@ -773,7 +787,7 @@ export function MixCoach({
                   </h4>
                   <p>{explanation}</p>
                   <small>Thử trong dự án</small>
-                  <p>{action}</p>
+                  <p className="firstAction">{action}</p>
                   <small>Nghe và kiểm tra</small>
                   <p>{check}</p>
                 </div>
@@ -783,7 +797,7 @@ export function MixCoach({
             <>
               {answer.explanation && <p>{answer.explanation}</p>}
               {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
-              <p>{answer.next_action}</p>
+              <p className="firstAction">{answer.next_action}</p>
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (

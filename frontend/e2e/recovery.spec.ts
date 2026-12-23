@@ -35,5 +35,10 @@ test(
     await expect(a.getByText(/Đạt mục tiêu/)).toBeVisible();
     const response = await a.request.get(server.url + "/api/v1/home");
     expect((await response.json()).results).toHaveLength(1);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await server.restart();
+      const restored = await a.request.get(server.url + "/api/v1/home");
+      expect((await restored.json()).results).toHaveLength(1);
+    }
   },
 );

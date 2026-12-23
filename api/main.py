@@ -27,6 +27,7 @@ from uuid import UUID
 from coach import first_session, starter_project
 from coach import course
 from coach import knowledge
+from coach.studio_review import MeterConflict
 from .study_catalog import StudyCard, study_cards
 from coach.progress import ProgressConflict
 from coach.tutor import LocalOllama
@@ -112,6 +113,10 @@ def create_app(path: Path) -> FastAPI:
     @app.exception_handler(service.Conflict)
     async def conflict(_: Request, exc: Exception) -> JSONResponse:
         return error(409, "conflict")
+
+    @app.exception_handler(MeterConflict)
+    async def mixed_meter(_: Request, exc: MeterConflict) -> JSONResponse:
+        return error(422, "mixed_meter")
 
     @app.exception_handler(RequestValidationError)
     @app.exception_handler(ValueError)

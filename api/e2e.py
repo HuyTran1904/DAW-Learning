@@ -15,6 +15,10 @@ def main() -> None:
     if not root.name.startswith("daw-react-"):
         raise ValueError("test directory required")
     with socket.socket() as sock:
+        if sys.platform.startswith("linux"):
+            # Allow immediate rebind after accepted connections enter TIME_WAIT.
+            # The parent still waits for this process to exit before restarting.
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(("127.0.0.1", int(sys.argv[2])))
         server = uvicorn.Server(uvicorn.Config(create_app(root/"test.sqlite3"), log_level="error"))
 

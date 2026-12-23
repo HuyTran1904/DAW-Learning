@@ -1034,3 +1034,13 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 
 - [x] finalRecall23 qua 121/121 với ba worker, bao gồm zoom 125% và 150%. Kiểm ảnh Luyện tập 1366×768, tắt Loop ở 0,75× và 1,25× cùng trạng thái Drum Pad. Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, MODEL-BENCHMARK, BUGS và RELEASES.
 - [ ] P3 còn 0,8911 MRR@5 dưới 0,90. Chờ kiểm duyệt nguồn và quyền, chấm độc lập bộ chordReview23, kiểm xuất tệp trong FL Studio và theo dõi nhiều buổi học thật. Chưa đủ điều kiện phát hành.
+
+## 2026-12-23 · 3.5.1, nhánh feature/daw-learning-4-coach-pc
+| Phạm vi | Mốc ban đầu | Điều kiện |
+|---|---|---|
+| 3.5.1 | dbfc5af, R01 đếm 3/4, ô 2 sai lúc 1,5 giây, phản hồi ngoài màn hình | Kiểm MIDI, 48 ca định tuyến, Edge và restart |
+| 3.6 | 50 hội thoại cũ, MRR@5 0,8911 | 30 hội thoại dài, kiểm riêng FL và mặc định |
+| 3.7–3.8 | 508 bài, 151 cặp, chưa đủ hành trình bài đầu | Năm lộ trình và lưu mười chặng |
+| 3.9–4.0 | Bảy loại nộp, chưa thẩm định | 42 ca, thử provider và thẩm định thật |
+- [x] inventory tại .local-grading/road40/3.5.1. 510 bản ghi, 508 bài có 396 URL, 220 FL, 151 cặp gồm 94 FL. meterRed có 8 lỗi, meterGreen 112 qua. Từ chối đổi nhịp trước khi chấm. browserRed 7 lỗi. uiGreen 53 unit, lint, TypeScript, build và 7 Edge qua gồm năm kích thước, báo đổi nhịp và khởi động lại. Đã xem ảnh D9 1366. Linux chưa chạy. Dùng tools.road40 do máy chặn thực thi tệp ps1.
+- [ ] R01–R12 và kiểm thử toàn bộ.

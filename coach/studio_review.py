@@ -24,6 +24,10 @@ class Hit:
     lane: int
 
 
+class MeterConflict(ValueError):
+    """One grid cannot describe two metres, even on separate tracks."""
+
+
 def grid(raw: bytes, lane: int, division: int, swing: float, delay: float, origin: float=0.) -> list[Hit]:
     """Compare each played note to its nearest grid point. Never invent missing notes."""
     if division not in (1,2,4) or swing and (division==1 or not .5<=swing<=.75):
@@ -36,21 +40,22 @@ def grid(raw: bytes, lane: int, division: int, swing: float, delay: float, origi
     ticks=[0]
     times=[0.]
     tempos=[500000]
-    signatures={(4,4)}
-    explicit=set()
+    signatures: dict[int, tuple[int,int]] = {}
     t=0
     for m in mido.merge_tracks(song.tracks):
         t+=m.time
         if m.type=="time_signature":
-            explicit.add((m.numerator,m.denominator))
+            signature = (m.numerator, m.denominator)
+            if m.numerator < 1 or signatures.setdefault(t, signature) != signature:
+                raise MeterConflict("Chia tệp theo vùng cùng số chỉ nhịp. Kiểm tra các track cùng tick.")
         if m.type=="set_tempo":
             times.append(times[-1]+(t-ticks[-1])*tempos[-1]/(1e6*ppq))
             ticks.append(t)
             tempos.append(m.tempo)
-    signatures=explicit or signatures
-    if len(signatures)>1 or next(iter(signatures))[0]<1:
-        raise ValueError("Chia tệp theo vùng cùng số chỉ nhịp.")
-    num,den=next(iter(signatures))
+    # SMF defaults to 4/4 until the first explicit event, not throughout the file.
+    num, den = signatures.setdefault(0, (4,4))
+    if any(sig != (num, den) for sig in signatures.values()):
+        raise MeterConflict("Chia tệp theo vùng cùng số chỉ nhịp.")
     def to_time(tick: float) -> float:
         i=max(0,bisect_right(ticks,tick)-1)
         return times[i]+(tick-ticks[i])*tempos[i]/(1e6*ppq)
