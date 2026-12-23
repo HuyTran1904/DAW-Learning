@@ -86,3 +86,10 @@ def test_incomplete_time_selection_still_needs_the_tempo_map() -> None:
     assert Question(question="Đo mono ô nhịp 4").intent().clarify
     assert Question(question="Đo mono ô nhịp 4", tempo=120, beats=4,
                     beat_unit=4, first_beat=0.).intent().time == (6., 8.)
+
+def test_unaccented_keep_grid_is_distinct_from_an_unknown_problem() -> None:
+    from coach.intent import parse
+
+    assert not parse("Doi luc hi-hat ma van de thang phach trong FL").clarify
+    assert parse("Em vẫn để nguyên nhịp mà có vấn đề gì vậy?").clarify
+    assert parse("Bai co van de gi?").clarify

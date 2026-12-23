@@ -1001,3 +1001,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 ## 2026-12-23 · Nhạc lý qua lời kể
 - [x] 35121f9 lưu phần kiểm WAV. tests/teaching_hearform35.tsv có 51 câu tự biên soạn. formRaw23 đúng đầu 25/51. formTry23 qua 51/51. formCheck23 còn hai lỗi do từ la không dấu và nốt đón. formMicro23 sai 1, formMicroB23 qua 5. formStressC23 đạt 51/51 ở cả bốn cách hỏi. formRetest23 qua 203. coach/task_concepts.py, coach/chord_search.py, tests/test_paraphrases35.py, tests/test_concept_index35.py.
 - [ ] formGate23 vẫn FAIL ở MRR. prodLabRed23 thử thêm 57 câu phòng thu và biên soạn, 40/57 đúng đầu. Không ghép vào đánh giá độc lập.
+
+## 2026-12-23 · Câu hỏi thao tác có ngữ cảnh
+- [x] ce4acb3 lưu nhạc lý. tests/teaching_studiorequests35.tsv gồm 57 câu tự biên soạn. prodLabRed23 đúng đầu 40/57. prodLabTry23 qua 56/57. prodContext23 còn nhầm giữa ứng tác và chọn âm giai theo nốt mở rộng. prodContextB23 qua 4. prodLabGreen23 đạt 57/57. Sửa “vẫn để thẳng phách” trong coach/intent.py và phân biệt tác vụ trong coach/task_concepts.py. prodVariantsB23 qua 57/57 cả ba cách hỏi, 40/40 với DAW phù hợp. prodRelated23 qua 204 và prodKeep23 qua 1. Kiểm tests/test_concept_index35.py, tests/test_paraphrases35.py và tests/test_scope35.py.
+- [x] soundOffline23 qua 64 lượt Edge trên 4 kích thước PC. soundGate23 vẫn FAIL ở MRR.
+- [ ] Chạy toàn bộ hồi quy, bổ sung đối chiếu hai phiếu chấm độc lập. Không tự chấm.

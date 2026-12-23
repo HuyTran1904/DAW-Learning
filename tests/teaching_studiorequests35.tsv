@@ -1,0 +1,58 @@
+source	goal
+fl-playlist	Em muốn đánh dấu chính xác chỗ vào điệp khúc để nhảy thẳng tới đó khi nghe trong FL
+fl-piano	Nốt bass cứ dính cứng vào các vạch trong Piano roll, làm sao dịch một tí cho nó đánh trễ?
+fl-quant	Em đánh bằng tay hơi lệch, trong FL kéo các nốt về gần lưới nhưng không thẳng đuột bằng cách nào?
+fl-sampler	Em thả tiếng kick vào Sampler mà nó còn kêu tới cú sau, muốn cắt bớt đuôi thì chỉnh đâu?
+fl-mixer	Kick và bass đang chung một thanh âm lượng trong FL, tách ra để vặn độc lập ở đâu?
+fl-eq	Em muốn tăng cả phía bên trái đồ thị EQ lên cùng một mức thay vì nhô lên đúng một chỗ
+fl-balance	Trong FL hạ nhạc đệm ở đúng chỗ ca sĩ lấy hơi sao cho vẫn dùng được fader?
+fl-export	Muốn gửi dự án FL cho bạn mix mà bạn không có plugin của em, có cách nào in từng track Mixer ra WAV?
+fl-automation	Cách làm tiếng synth trong FL đi từ nhỏ tới to trong bốn ô nhịp mà không cần ngồi vặn núm?
+fl-strum	Trong FL có cách nào cho cả chùm nốt hợp âm lệch nhau một chút như tay người đánh guitar?
+fl-limiter	Tăng âm lượng trong Fruity Limiter làm mất tiếng cạch lúc đầu của kick, cần nghe gì trước và sau?
+fl-shaper	Lúc chỉ nghe phần giữa của hai kênh trong Stereo Shaper thì tại sao có tiếng biến mất?
+fl-peq2	Em dùng Fruity Parametric EQ 2 thấy có một vạch cao tại 2 kHz, có nên cắt nó ngay không?
+fl-misc	Trong FL nhấc tay khỏi phím rồi vẫn có tiếng ngân thì thay cái gì để tắt sớm hơn?
+fl-midi	FL thấy bàn phím sáng tín hiệu mà em bấm mãi không ra âm
+fl-fold	Bài mở hai loa nghe dày mà nghe bằng một loa lại mỏng, trong FL thử gộp về một kênh thế nào?
+fl-route	Từ một insert FL em muốn lần theo các dây nối để biết tín hiệu đi sang những track nào
+fl-audio	Trong FL cứ hạ buffer là loa nổ lách tách nhưng tăng thì đàn chậm, chọn thế nào cho hợp lý?
+fl-pattern	FL có phím nào chuyển qua một Pattern trống để em làm thêm nhịp trống mới không?
+fl-record	Mình muốn FL chỉ chép lại phím đã bấm, đừng lưu cả động tác vặn núm
+fl-fpc	Em bấm phím Đô thì FPC đánh clap, làm sao đổi sang đánh kick?
+fl-edit	Trong Piano roll FL khi kéo đuôi nốt em không muốn những nốt bên cạnh dài ra theo
+fl-velocity	Cho mấy cú hi-hat nhấn xen kẽ to nhỏ trong FL mà vẫn để thẳng phách
+fl-midi-export	Bên kia chỉ cần nốt và độ dài của đoạn đàn trong FL để thay bằng nhạc cụ khác chứ không cần tiếng đã trộn
+pop-bury	Trong bài Bury It có thể nghe lúc nào nhạc thay đổi mà không dựa vào ca từ?
+pop-form	Làm sao chia một bản pop thành các phần để xem mấy lần đoạn đầu quay lại?
+pop-verse	Nếu verse và điệp khúc đều to ngang nhau thì dựa vào yếu tố nào để nhận ra đâu là điệp khúc?
+pop-drop	Em nghe có bài pop tự dưng im bặt một nhịp rồi mới vào chorus, khoảng ngắt đó để làm gì?
+pop-contrast	Tại sao lời ở đoạn verse dày mà đến điệp khúc pop chỉ có vài chữ hát kéo dài?
+pop-bvs	Mấy giọng hát đệm vô cùng lúc làm khó nghe rõ chữ của người hát chính, em nên so cái gì?
+pop-doubles	Em chép nguyên giọng ra track thứ hai rồi pan hai bên, sao không rộng giống thu hai lần?
+rb-earned	Làm sao biết tiếng vang trong bản R&B đang nuốt mất phụ âm cuối của ca sĩ?
+rb-pino	Trong neo soul bass cứ chậm hơn trống một chút mà vẫn thấy chắc là do đâu?
+rb-toledo	Em gõ theo máy đếm mà ban đầu khớp sau lại lệch dần, khác với chơi trễ đều ra sao?
+rb-voicing	Muốn chồng các nốt cùng một hợp âm R&B ở gần nhau rồi nghe lại khi cho chúng cách xa hơn
+trap-splice	Trong trap có nên cho nốt 808 rơi vào những chỗ trống giữa các cú kick?
+trap-potila	Em làm trap, nghe riêng thì kick dày nhưng cứ thêm 808 là mất lực, thử cân bằng lại như nào?
+pop-blues	Em nghe blues, đếm sao để biết khi nào hết mười hai ô và bắt đầu vòng mới?
+jazz-scale	Khi ứng tác jazz chỉ chọn âm giai khớp với từng hợp âm thì đã đủ chưa?
+itu-1770	Hai bài đo cùng LUFS nhưng đỉnh thật khác nhau, khi giao master nên ghi những chỉ số nào?
+web-analyse	Muốn đồ thị phổ trong trình duyệt tách được hai tần số sát nhau thì tăng số mẫu ở đâu?
+web-wave	Em làm Web Audio, đổi từ sine sang square mà vẫn giữ pitch thì nghe khác chỗ nào?
+web-delay	Lập trình tiếng nhại trong Web Audio thì khoảng thời gian chờ trước khi có bản lặp chỉnh bằng gì?
+web-pan	Trong Web Audio di chuyển một tiếng từ loa trái qua loa phải thì thay tham số nào?
+web-filter	Dùng Web Audio muốn cắt bớt phần chói ở phía cao thì chỉnh điểm cắt của bộ lọc ở đâu?
+web-gain	Web Audio muốn chỉnh nhỏ đi một nửa biên độ phát thì đổi tham số gì?
+web-source	Trong trình duyệt phát bản thu chậm đi bằng playbackRate thì giọng có bị trầm xuống không?
+web-conv	Muốn Web Audio nghe như đang ở trong một phòng thật thì nạp phản hồi xung ở đâu?
+web-comp	Khi nào mức tín hiệu vượt ngưỡng bắt đầu bị nén trong Web Audio?
+mir-onset	Em cần danh sách thời điểm từng tiếng đàn bắt đầu chứ không phải nhịp độ trung bình trong librosa
+mir-beat	Trong librosa em muốn lấy các điểm rơi đều đặn theo nhịp dù có phách không có tiếng nào đánh
+mir-rms	Em dùng librosa muốn xem một âm nhỏ dần theo thời gian thì nên tính mức hiệu dụng trên từng khung ra sao?
+fft	Vì sao trong phổ FFT của âm thực nửa sau giống ảnh gương của nửa đầu?
+window	Trước khi FFT nhân tín hiệu với cửa sổ để hạ dần hai mép thì có giảm được năng lượng tràn sang các ô cạnh bên không?
+welch	Chia đoạn ghi thành từng khúc gối nhau rồi lấy trung bình các phổ công suất thì được lợi gì?
+peak-find	Muốn tìm mấy đỉnh nhô hẳn lên khỏi nền phổ bằng SciPy thì lọc theo tính chất nào?
+resample	Khi chuyển từ 48 kHz xuống 44.1 kHz bằng scipy thì làm sao tránh gập phổ?

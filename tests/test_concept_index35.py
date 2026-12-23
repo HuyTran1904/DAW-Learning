@@ -210,3 +210,16 @@ def test_onset_and_beat_contrasts(tmp_path: Path, question: str, expected: str) 
 def test_spelled_music_in_casual_questions(tmp_path: Path, question: str, expected: str) -> None:
     for text in (question, fold(question)):
         assert kb.search(text, tmp_path, daw="FL Studio")[1][0]["id"] == expected
+
+@pytest.mark.parametrize("question,expected", [
+    ("Tôi muốn ứng tác jazz theo gam trên hợp âm", "jazz-scale"),
+    ("Trong jazz muốn chọn thang âm dựa vào nốt mở rộng của hợp âm khi solo", "mtlab-scales"),
+    ("Trong Web Audio muốn nghe tiếng square khác sine ra sao?", "web-wave"),
+    ("Thiết kế tiếng square cho synth trong FL Studio", None),
+])
+def test_scale_choice_and_instrument_context(tmp_path: Path, question: str, expected: str | None) -> None:
+    hits = kb.search(question, tmp_path, daw="FL Studio")[1]
+    if expected:
+        assert hits and hits[0]["id"] == expected
+    else:
+        assert all(not hit["id"].startswith("web-") for hit in hits)

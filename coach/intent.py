@@ -218,6 +218,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     ):
         return lesson("initial-value", "fl-init")
     knob = has("van num|xoay num|di chuyen num|chuyen dong num|thao tac chuot")
+    if knob and has("phim da bam|not da choi|not da bam|phim da nhan") and recording(
+        "chi (?:ghi|thu|luu|chep)|dung (?:ghi|luu|thu)|khong (?:ghi|luu|thu)"
+    ):
+        return lesson("record", "fl-record")
     if knob and has("not|phim dan") and recording("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong (?:giu|luu|ghi) (?:duoc |lai )?not"):
         return lesson("record", "fl-record")
     if recording("thu automation|ghi automation|automation recording filter|recording automation filter") or (
@@ -246,7 +250,11 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             and has("phan mem (?:soan nhac |lam nhac )?khac|daw khac|may khac|chuong trinh khac")
             and not has("wav|mp3|flac|ogg|audio|stem|stems|audacity|ableton|nhap|import")):
         return lesson("export", "fl-midi-export")
-    want_files = (has("muon|can|tao|luu|tach|split|lay ra|gui") and has("wav|mp3|flac|ogg|m4a|file am thanh|tep am thanh|audio file")
+    if (has("fl|fl studio|piano roll") and has("not|du lieu not") and has("do dai|truong do")
+            and has("nhac cu khac|phan mem khac|daw khac") and has("gui|chuyen|ben kia|xuat")
+            and not has("wav|mp3|flac|ogg|audio|stems?|nhap|import")):
+        return lesson("export", "fl-midi-export")
+    want_files = (has("muon|can|tao|luu|tach|split|lay ra|gui|in tung") and has("wav|mp3|flac|ogg|m4a|file am thanh|tep am thanh|audio file")
                   and has("tung|moi|rieng|tach|split") and has("mixer|inserts?"))
     # Audacity export options have their own manual and terminology.
     if (has("xuat|export|render") or want_files) and not has("audacity"):
@@ -307,7 +315,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
                 and has("cham|nhanh|decay|peak controller|release"))
     tuning_beats = has("len day dan|so day|chinh day") and has("nhip dap|giao thoa|tieng phong")
     laid_back = has("r&b|r b|rnb|neo soul|pino|palladino") and has("bass|be tram") and has(
-        "sau phach|sau nhip|sau kick|vao sau|di sau|choi sau|laid back")
+        "sau phach|sau nhip|sau kick|vao sau|di sau|choi sau|cham hon trong|cham hon kick|tre hon trong|laid back")
+    if has("may dem|may go nhip|click track|metronome") and has("lech dan|tre dan|cham dan|nhanh dan"):
+        return lesson("timing","rb-toledo","concept")
     if not (recovery or tuning_beats or laid_back) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap|lo[ -]?fi") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
@@ -501,8 +511,15 @@ def _timed_intent(text: str, q: str, tempo: float | None, beats: int | None, bea
             and not has("kiem tra giup|tep nay|file nay|nghe nho|bi re|bi loi|cua toi|cua em")):
         return lesson("project-folder", "fl-project-data")
     # "gieo vần để ..." asks about rhyme, not an unspecified "vấn đề".
-    problem_words = re.sub(r"\bgieo van de\b", "gieo van", q)
-    ambiguous_problem=bool(whole_pattern("van de").search(problem_words)) and "vẫn để" not in text.lower()
+    # Strip only the local verb phrase. A separate "vấn đề" must still
+    # request clarification even if the sentence also contains "vẫn để".
+    problem_words = fold(re.sub(r"\bvẫn để\b", "giữ", text.casefold()))
+    problem_words = re.sub(r"\bgieo van de\b", "gieo van", problem_words)
+    problem_words = re.sub(
+        r"\bvan de (?=thang phach|dung phach|nguyen (?:luoi|vi tri|tempo|nhip|toc do)\b)",
+        "giu ", problem_words,
+    )
+    ambiguous_problem = bool(whole_pattern("van de").search(problem_words))
     if not points and (ambiguous_problem or has("ban truoc|tiep nhu cu|cai kia|cho do|cho nay|doan do|nhu vay|no ky|nghe nho|thieu gi|hay hon|kiem tra giup|nen de muc|da sua|do the nao|bai cua toi|ban thu cua")):
         return Intent(text,"","clarify",clarify="Bạn muốn kiểm tra đoạn nào và đang nghe thấy điều gì?")
     return Intent(text,"","measure" if points else "knowledge",time=points)
