@@ -4,3 +4,7 @@
 - [MAESTRO](https://magenta.tensorflow.org/datasets/maestro) mục License ghi CC BY-NC-SA 4.0. Chưa xác minh phạm vi dự án, chỉ lưu liên kết. Không tải.
 - [Piano roll của Image-Line](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/pianoroll.htm) mục Piano roll xác nhận trục ngang là thời gian và trục dọc là cao độ. Manual trực tuyến, cần kiểm phiên bản cài khi dùng thao tác cụ thể.
 - [MIDI Association](https://midi.org/standard-midi-files) trang Standard MIDI Files, chỉ dùng để định vị tiêu chuẩn. [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en) mục BS.1770-5. Không đồng nhất RMS với cảm nhận độ lớn. [Giáo trình Robert Hutchinson](https://musictheory.pugetsound.edu/mt21c/MusicTheory.html) để định vị khái niệm nhạc lý. Không lấy nội dung các trang vào train. Xem thêm [kiểm kê 511 mục](../v6/SOURCES.md).
+
+## Đo tại máy Groove v1.0.0
+
+metadata69 kiểm SHA trước khi đọc. Nhà phát hành chia 897 train, 124 validation và 129 test. Chỉ đọc nốt phần train. 358.290 note-on dương, 897 bản ghi metadata, 896 SHA tệp khác nhau. Giữ liên kết nguồn của lần lặp, không nhân đơn vị học. Phiên và người chơi dùng khóa nhóm cục bộ. Đã nhập lô cf9a9b3457ca0afe7f9893404ee7000eac7b6b52d1ae67292a2e1d08677f8f1d vào sources, quyền chưa xác nhận. Không có phê duyệt dùng các tác phẩm này để huấn luyện.

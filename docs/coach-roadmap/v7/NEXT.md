@@ -19,3 +19,7 @@ python -m tools.road40 6.7 repeat67 catalog,probe tools.open67. Chưa chạy kí
 ## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
 
 python -m tools.road40 6.8 repeat68 edge clap68. Tiếp 6.9 trên snapshot v3 đã xác nhận lại.
+
+## 6.9 · Kho và kiểm tải · từ ef1a045
+
+python -m tools.road40 6.9 status69 probe tools.policy69. Không nhập lại lô groove69. Bước tiếp 7.0.

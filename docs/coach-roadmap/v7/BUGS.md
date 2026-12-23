@@ -19,3 +19,7 @@ red67 7 lỗi gồm 6 trường hợp cần hỏi lại và thiếu phiên bản
 ## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
 
 red68 thiếu module. Bài kiểm soát chỉ chấm 16 nốt cùng mục tiêu. Chưa có học viên xác nhận.
+
+## 6.9 · Kho và kiểm tải · từ ef1a045
+
+redLoad69 thiếu số dòng resume. redPolicy69 thiếu chặn phân bố, empty69 đếm rỗng như đạt. Đã sửa. audit69 và coverage69 exit con 2 do thiếu điều kiện.

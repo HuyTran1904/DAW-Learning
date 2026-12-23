@@ -19,3 +19,7 @@ regress67 54 qua, web67 54 unit/build, show67 app, pc67 13/13. open67 MRR 1 và 
 ## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
 
 test68 4/4, regress68 152 qua, web68 54 unit/build, show68 app, pc68 3/3 Pop R&B, Trap, Modern Pop gồm gửi hỏng, tải lại và xóa. Xem ảnh clap.png. Pilot 0/12.
+
+## 6.9 · Kho và kiểm tải · từ ef1a045
+
+measure69 5, greenLoad69 1, guard69 22 và verify69 12 qua, web69 54 unit, show69 app. load69 cả 4 cỡ tới 62500 qua. forms69 60 đề cương.
