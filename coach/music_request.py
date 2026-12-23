@@ -47,6 +47,17 @@ def signature(raw: str) -> tuple[str,Mode|None]:
     return root+{"thang":"#","giang":"b"}.get(match[2],match[2] or ""),("major" if match[3] in ("truong","major","maj") else "minor")
 
 
+# Conceptual questions already have a bounded lesson planner. A second classifier
+# would consume its only local request and discard the plan.
+LESSON_ONLY=re.compile(r"\b(?:khong (?:doi|muon|chuyen)|dung doi|tap tempo|cach dung|la gi|tep nay|file nay)\b")
+MUSICAL_CUE=re.compile(r"\b(?:hop am|chord|vong|tu dau den cuoi|nghe thu|bpm|giong|bars?)\b")
+
+
+def needs_classifier(raw: str) -> bool:
+    text=fold(raw)
+    return bool(MUSICAL_CUE.search(text) and not LESSON_ONLY.search(text))
+
+
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False) -> MusicRequest:
     from .studio_task import bar_count
     text=fold(raw)
@@ -68,7 +79,7 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False) -> MusicRequest:
     explicit=tuple(k for k,v in fields.items() if v)
     absent=tuple(k for k,v in fields.items() if not v and k not in missing)
     action: Action="other"
-    if not re.search(r"\b(?:khong (?:doi|muon|chuyen)|dung doi|tap tempo|cach dung|la gi|tep nay|file nay)\b",text):
+    if not LESSON_ONLY.search(text):
         if re.search("tu dau (?:den|toi) cuoi|tu du an trong",text):
             action="project"
         elif old and re.search(r"\b(vi sao|tai sao|ly do|giai thich)\b",text) and re.search("hop am|vong|chord",text):

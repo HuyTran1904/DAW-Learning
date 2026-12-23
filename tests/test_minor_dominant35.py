@@ -33,8 +33,14 @@ def test_use_learner_key_instead_of_fixed_book_example(
     assert answer.limitations and answer.verify
 
 
-def test_d_minor_raises_only_c_and_keeps_the_same_resolution(tmp_path: Path) -> None:
-    a = coach(Question(question=PROMPT, local=True), root=tmp_path)
+def test_d_minor_raises_only_c_and_keeps_the_same_resolution(tmp_path: Path,monkeypatch: pytest.MonkeyPatch) -> None:
+    from coach.tutor import LocalOllama
+    def offline(*args: object) -> None:
+        raise ConnectionRefusedError("offline test")
+    client=LocalOllama()
+    monkeypatch.setattr(client,"_require_local",offline)
+    a = coach(Question(question=PROMPT, local=True), root=tmp_path,client=client)
+    assert not a.model_id and a.fallback
     assert len(a.clips) == 2 and a.demo_seconds == 3
     signals = []
     for i, clip in enumerate(a.clips):

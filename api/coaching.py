@@ -30,7 +30,7 @@ from coach import knowledge as kb
 from coach.review import teaching_fields_present
 from coach.grading_library import citation
 from coach.tutor import LocalOllama
-from coach.music_request import classify
+from coach.music_request import classify, needs_classifier
 from .mix_coach import Advice, Claim, Question, Source, clarify, measure
 from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_check
 
@@ -150,7 +150,7 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
     proposal="other"
     used=False
     if (q.local and client and not a and not b and not private_text(q) and not BLOCK.search(fold(q.goal))
-            and re.search(r"\b(hop am|chord|vong|tu dau den cuoi|nghe thu|bpm|giong|bars?)\b",fold(q.question))):
+            and needs_classifier(q.question)):
         try:
             if not SLOT.acquire(blocking=False):
                 raise ValueError("busy")

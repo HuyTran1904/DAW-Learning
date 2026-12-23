@@ -1134,3 +1134,7 @@ Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự độ
 ## 5.6–5.7 · nghe giấu nhãn · PC (từ 0011812)
 
 Đã chuẩn bị phiếu 12 bài và lệnh nghe riêng từng vai trò trên Windows. Xem PILOT.md. Không phát âm thanh cá nhân hoặc tạo quyền giả. listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh tổng hợp với lô trống cho NOT_RUN. 0/12 bài thật.
+
+## 5.7 · cách ly model và sửa đường giảng bài · PC (từ e364bea)
+
+Bộ phân loại sáng tác bỏ qua các yêu cầu đã xác định là ngoài tác vụ sáng tác. Hỏi khái niệm giữ lượt gọi cho giáo án. Không thay đổi truy xuất hoặc đường FTS5 đã đo. definitionsRed57 4 FAIL, definitionsGreen57 41/41 sau sửa, gồm readiness, định nghĩa có dấu và không dấu. Không đo lại tập khóa.

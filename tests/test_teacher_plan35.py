@@ -88,3 +88,14 @@ def test_private_text_stays_offline(tmp_path: Path, packets: list[dict], private
 def test_two_names_are_not_necessarily_a_comparison(tmp_path: Path, packets: list[dict]) -> None:
     answer = coach(Question(question="Tôi dùng Harmor sau Harmless, chỉnh IMG ở Harmor thế nào?", local=True), root=tmp_path)
     assert len(answer.sources) == 1 and len(packets[0]["evidence"]) == 1
+
+@pytest.mark.parametrize("question",["Hợp âm đảo là gì?","Hop am dao la gi", "BPM là gì?"])
+def test_definition_skips_music_generation_classifier(question: str,tmp_path: Path,monkeypatch: pytest.MonkeyPatch) -> None:
+    def unexpected(*args: object) -> None:
+        pytest.fail("definition routed to composition classifier")
+    monkeypatch.setattr("api.coaching.classify",unexpected)
+    def offline(*args: object) -> None:
+        raise ConnectionRefusedError("offline")
+    monkeypatch.setattr(LocalOllama,"_require_local",offline)
+    answer=coach(Question(question=question,local=True),root=tmp_path)
+    assert not answer.model_id and not answer.clips

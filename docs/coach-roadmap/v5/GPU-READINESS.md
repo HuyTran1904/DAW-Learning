@@ -35,7 +35,7 @@ Các thư mục bằng chứng ở máy cục bộ, không đưa checkpoint vào
 
 ## Vận hành 5.7
 
-Mô hình nền [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) Apache-2.0, revision 7ae557604adf67be50417f59c2c2f167def9a775. Dùng safetensors và [template hội thoại](https://huggingface.co/docs/transformers/chat_templating) của chính checkpoint. Chỉ chạy `python -m tools.base57` khi cần tải lần đầu. Đối chiếu SHA-256 tệp sau tải và trước khi mở. Tách biệt Ollama. Không hỗ trợ ghép vào bản 4B, 8B hoặc phát hành.
+Mô hình nền [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) Apache-2.0, revision 7ae557604adf67be50417f59c2c2f167def9a775. Dùng safetensors và [template hội thoại](https://huggingface.co/docs/transformers/chat_templating) của chính checkpoint. Chỉ chạy `python -m tools.base57` khi cần tải lần đầu. Đối chiếu SHA-256 của trọng số và mã Git blob của các tệp nhỏ sau tải và trước khi mở. Tách biệt Ollama. Không hỗ trợ ghép vào bản 4B, 8B hoặc phát hành.
 
 Các lệnh dưới đây dùng tiền tố `.venv/Scripts/python -m tools.train5`. Các mã chạy là tên thư mục con của runs5.
 

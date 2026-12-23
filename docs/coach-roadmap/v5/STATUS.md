@@ -55,3 +55,7 @@ Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự độ
 ## 5.6–5.7 · nghe giấu nhãn · từ 0011812
 
 Đã chuẩn bị phiếu 12 bài và lệnh nghe riêng từng vai trò trên Windows. Xem PILOT.md. Không phát âm thanh cá nhân hoặc tạo quyền giả.
+
+## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
+
+Bộ phân loại sáng tác bỏ qua các yêu cầu đã xác định là ngoài tác vụ sáng tác. Hỏi khái niệm giữ lượt gọi cho giáo án. Không thay đổi truy xuất hoặc đường FTS5 đã đo.

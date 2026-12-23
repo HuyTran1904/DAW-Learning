@@ -55,3 +55,7 @@ Giữ nguyên đánh giá khóa. Hoàn tất hồi quy và cài sạch. Chưa đ
 ## 5.6–5.7 · nghe giấu nhãn · từ 0011812
 
 Chờ dữ liệu thật và người duyệt độc lập. Giữ riêng kết quả nghe và bài đã sửa. Không đưa kết quả vào train.
+
+## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
+
+Kiểm tra lại toàn bộ backend CPU với chặn Ollama. Kiểm chạy từ checkout sạch và start-v2.cmd.

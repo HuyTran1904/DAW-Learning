@@ -55,3 +55,7 @@ peft57 lỗi tạo thư mục cha, peftFix57 PASS. resumeRed57 thiếu cơ chế
 ## 5.6–5.7 · nghe giấu nhãn · từ 0011812
 
 Trước đây chỉ so tên đường dẫn và chưa có lệnh nghe hai lượt. Đã chặn trùng nội dung, đối chiếu cửa sổ nghe, mức RMS và trạng thái thu hồi trước khi ghi lựa chọn.
+
+## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
+
+backend57 2755 qua, 2 trượt. Ca readiness đã nạp mã cũ trước lúc sửa. Ca hợp âm đảo bị bộ phân loại chiếm lượt. isolateRed57 bắt thêm kết nối Ollama từ kiểm thử Rê thứ, isolateGreen57 297/298, còn lỗi hợp âm đảo. Xem DISPLAY.md.

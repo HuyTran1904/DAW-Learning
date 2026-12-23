@@ -55,3 +55,7 @@ resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral 
 ## 5.6–5.7 · nghe giấu nhãn · từ 0011812
 
 listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh tổng hợp với lô trống cho NOT_RUN. 0/12 bài thật.
+
+## 5.7 · cách ly model và sửa đường giảng bài · từ e364bea
+
+definitionsRed57 4 FAIL, definitionsGreen57 41/41 sau sửa, gồm readiness, định nghĩa có dấu và không dấu. Không đo lại tập khóa.
