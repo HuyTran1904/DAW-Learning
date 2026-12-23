@@ -211,6 +211,7 @@ export function reviewRecall(
       intro +
       "Ngày mai thử lại trong 5 phút. " +
       (lesson ? "Ôn " + lesson.title + ". " : "") +
+      (nextPractice(filtered)?.task ?? "") + " " +
       m.check
     );
   }
@@ -231,4 +232,29 @@ export function reviewRecall(
     ". Chỉ so nếu đây là cùng bài. Hai lượt chưa xác nhận thành thạo. " +
     m.check
   );
+}
+
+export function nextPractice(rows:Entry[]){
+  const sorted=[...rows].sort((a,b)=>b.date-a.date);
+  const current=sorted[0];
+  if(!current)return;
+  const m=measures[current.kind];
+  const comparable=sorted.filter(r=>compareMetric(current,r)!==undefined);
+  const days=new Set<string>();
+  const daily=comparable.filter(r=>{
+    const day=dayOf(r.date);
+    if(days.has(day))return false;
+    days.add(day);
+    return true;
+  });
+  const timing=["groove","reference","melody"].includes(current.kind);
+  const reduced=timing && daily.length>=2 && current.value<daily[1].value;
+  const why=daily.length<2
+    ?"Chưa có hai ngày đo đủ mốc cùng thiết lập."
+    :days.size+" ngày cùng thiết lập · "+displayValue(daily[1])+" → "+displayValue(current)+".";
+  const task=reduced
+    ?"Độ lệch đã giảm. Thử với một câu mới ở cùng tốc độ trước khi tăng độ khó."
+    :daily.length<2?"Đo lại cùng câu vào ngày khác. Giữ nguyên mốc và thiết lập."
+    :"Thử một thay đổi trên bản sao, sau đó đảo thứ tự nghe A/B.";
+  return {why,task,check:m.check,title:m.name,days:days.size};
 }

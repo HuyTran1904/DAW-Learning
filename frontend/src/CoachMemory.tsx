@@ -1,6 +1,6 @@
 import type { Composition } from "./models";
-import { useState } from "react";
-import { readEntries, type Entry } from "./submissionMetrics";
+import { useEffect, useRef, useState } from "react";
+import { readEntries, nextPractice, dayOf, type Entry } from "./submissionMetrics";
 import { examplePrompt } from "./reviewExample";
 export type Attempt = {
   example?: string;
@@ -114,7 +114,25 @@ export function CoachMemory({
   const key =
     "daw-coach-v1/" + JSON.stringify([profile.trim(), project.trim()]);
   const ready = !!profile.trim() && !!project.trim();
+  const exercise=nextPractice(prefs.submissions);
+  const snapshot=useRef<string|null|undefined>(undefined);
+  const [stale,markStale]=useState(false);
+  useEffect(()=>{
+    if(!ready)return;
+    function invalidate(event:StorageEvent){
+      if(event.storageArea!==localStorage || (event.key!==null && event.key!==key))return;
+      markStale(true);
+      if(event.newValue===null){
+        forget();
+        say("Tab khác đã xóa hồ sơ. Mở lại trước khi lưu.");
+      }else say("Tab khác đã cập nhật. Mở lại hồ sơ trước khi lưu.");
+    }
+    window.addEventListener("storage",invalidate);
+    return ()=>window.removeEventListener("storage",invalidate);
+  },[key,ready,forget]);
   function switchScope() {
+    snapshot.current=undefined;
+    markStale(false);
     forget();
     say("");
   }
@@ -172,6 +190,8 @@ export function CoachMemory({
                   const raw = localStorage.getItem(key);
                   forget();
                   if (raw) change(read(raw, key));
+                  snapshot.current=raw;
+                  markStale(false);
                   say(raw ? "Đã mở" : "Chưa có dữ liệu");
                 })
               }
@@ -204,6 +224,17 @@ export function CoachMemory({
               />
             </label>
           </div>
+          {exercise&&<section className="labTry">
+            <strong>Ôn tiếp · {exercise.title}</strong>
+            <p>{exercise.why} {exercise.task}</p>
+            <small>{exercise.check} Số đo chưa chứng minh thành thạo.</small>
+            <div className="tools">
+              <button type="button" onClick={()=>change({...prefs,review:"Tập một ô chậm hơn · "+exercise.title})}>Bài dễ hơn</button>
+              <button type="button" onClick={()=>change({...prefs,review:exercise.check.slice(0,220)})}>Nghe lại</button>
+              <button type="button" onClick={()=>change({...prefs,review:"So hai cách xử lý trên bản sao · "+exercise.title})}>Học sâu</button>
+              <button type="button" onClick={()=>change({...prefs,review:(dayOf(Date.now()+86400000)+" · "+exercise.task).slice(0,220)})}>Ôn ngày mai</button>
+            </div>
+          </section>}
           <label>
             Bài ôn và ngày hẹn
             <input
@@ -218,7 +249,14 @@ export function CoachMemory({
               disabled={!ready}
               onClick={() =>
                 run(() => {
-                  localStorage.setItem(key, serialize());
+                  if(stale || localStorage.getItem(key)!==(snapshot.current??null)){
+                    markStale(true);
+                    say("Hồ sơ đã có bản lưu khác. Mở lại trước khi ghi.");
+                    return;
+                  }
+                  const data=serialize();
+                  localStorage.setItem(key,data);
+                  snapshot.current=data;
                   say("Đã lưu trên máy");
                 })
               }
@@ -240,7 +278,12 @@ export function CoachMemory({
               disabled={!ready}
               onClick={() =>
                 run(() => {
+                  if(stale || localStorage.getItem(key)!==(snapshot.current??null)){
+                    say("Mở lại hồ sơ để kiểm tra bản mới nhất trước khi xóa.");
+                    return;
+                  }
                   localStorage.removeItem(key);
+                  snapshot.current=null;
                   forget();
                   say("Đã xóa dự án học");
                 })
@@ -291,6 +334,8 @@ export function CoachMemory({
                     const value = read(text, key);
                     forget();
                     change(value);
+                    snapshot.current=localStorage.getItem(key);
+                    markStale(false);
                     say("Đã đọc bản sao. Kiểm tra rồi bấm Lưu.");
                   });
                 }}

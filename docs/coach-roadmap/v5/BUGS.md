@@ -27,3 +27,7 @@ Tạm dừng fine-tuning và CUDA theo yêu cầu. Thiếu quyền, không có l
 ## 5.6 · CPU · từ ee6d884
 
 0/12 pilot. MIDI minh họa thời điểm, chưa có xác nhận nghe độc lập. Không quy độ lệch thành lỗi bắt buộc sửa.
+
+## 5.7 · PC beta · từ 5c9cd71
+
+Cảnh báo Vite chunk chính 569,32 kB. Chưa chạy lại toàn bộ PC/backend sau khi tạm dừng. Không dùng kết quả mở thay cho nghiệm thu khóa hoặc người thật.

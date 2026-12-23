@@ -100,3 +100,14 @@ it("does not use an unrelated or incomplete history", () => {
   ).toContain("Chưa có hai ngày");
   expect(reviewRecall("ngay mai luyen gi", [a], [])).toContain("5 phút");
 });
+
+it("rechecks a smaller timing error on a new phrase only after separate comparable days",async()=>{
+  const {nextPractice}=await import("./submissionMetrics");
+  const current={...a,date:86400001,value:8};
+  expect(nextPractice([a])?.days).toBe(1);
+  expect(nextPractice([a,{...current,date:8}])?.days).toBe(1);
+  expect(nextPractice([a,current])?.task).toContain("câu mới");
+  expect(nextPractice([a,{...current,setup:"Lane 38"}])?.days).toBe(1);
+  expect(nextPractice([a,{...current,extra:1}])?.days).toBe(0);
+  expect(nextPractice([a,{...current,kind:"lowend"}])?.task).not.toContain("đã giảm");
+});

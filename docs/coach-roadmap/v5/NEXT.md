@@ -27,3 +27,7 @@ Giữ dừng. Chưa khóa bộ phụ thuộc, chưa diễn tập fit/resume, ch�
 ## 5.6 · CPU · từ ee6d884
 
 Giữ beta. Cần xác nhận FL và người duyệt khi có bài hợp lệ. Giữ dừng GPU.
+
+## 5.7 · PC beta · từ 5c9cd71
+
+Ưu tiên an toàn hiển thị theo DISPLAY.md. Giữ dừng GPU, CUDA, fine-tuning và trình duyệt có giao diện. Kiểm tra nhẹ bằng .venv/Scripts/python -m tools.road40 5.7 verify edge memory57 headless52 với PC_WORKERS=1. Các phần còn thiếu gồm kiểm kho và quyền, hoàn thiện trainer, kiểm duyệt và pilot, toàn bộ regression và tập khóa sau đóng băng. Không tự thuê hoặc phát hành.

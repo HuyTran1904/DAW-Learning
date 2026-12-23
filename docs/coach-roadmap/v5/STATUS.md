@@ -27,3 +27,7 @@ PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp �
 ## 5.6 · CPU · từ ee6d884
 
 Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay lại ô chọn tệp để đo lại. Chỉ so lịch sử studio-1 cùng mục tiêu.
+
+## 5.7 · PC beta · từ 5c9cd71
+
+Đã thêm bài ôn dựa trên số đo nhiều ngày và bảo vệ xóa hồ sơ giữa hai tab. Chưa đủ bằng chứng phát hành. Chi phí ngoài máy 0 đồng.

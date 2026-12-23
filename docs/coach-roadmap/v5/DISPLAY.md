@@ -12,3 +12,7 @@ Người dùng ghi nhận hết chớp sau khi dừng tác vụ. Không thử g�
 ## Giới hạn trong lúc điều tra
 
 Giữ model tắt. Chỉ kiểm thử nhẹ trên CPU và Playwright headless một worker với --disable-gpu. Không khởi chạy CUDA, benchmark GPU, train hoặc cửa sổ trình duyệt có giao diện. Không tự bật lại. Chưa xác minh thay đổi ngữ cảnh trên phần cứng. Môi trường .ml5 bị dừng giữa bước cài, không sử dụng. Môi trường app độc lập.
+
+## Kiểm tra lại sau khi tạm dừng
+
+14:41:04, driver 595.97, GPU 7%, VRAM 1.423/8.151 MiB, 55 °C. Ollama không nạp model. Không tìm thấy runner Ollama hoặc tác vụ đo và kiểm thử của đợt này trong danh sách tiến trình đã lọc. Từ 14:26:37 đến thời điểm kiểm tra, không có sự kiện hiển thị hoặc phần cứng liên quan trong System, Application, Kernel-WHEA/Errors và Kernel-PnP/Driver Watchdog. Việc hết chớp do người dùng xác nhận. Không thử tải lại để xác định nguyên nhân.
