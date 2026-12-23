@@ -971,3 +971,8 @@ Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4�
 - [x] 97cba3d lưu đo WAV. beginnerBase23 đúng 34/60. beginnerTryC23 đạt 60/60. Phân biệt thử với thứ, tên nốt với từ trong câu nói, số chỉ nhịp với vị trí đo. meterRed23 tái hiện 4 lỗi, meterFix23 qua 42. meterFull230–3 qua 2.455 ca trước sửa thêm cách viết tên nốt và ký âm. notationRed23 sai 3/5, notationFix23 còn 1, notationFixB23 qua 5/5.
 - [x] probesAgain23 trên 177 câu mở đạt 177/177 khi bỏ dấu, thêm lời dẫn hoặc thêm yêu cầu ví dụ sau bài compressor. 157/157 khi đặt FL Studio, loại các nhóm phần mềm khác và thư viện lập trình. Không tính là đánh giá độc lập.
 - [ ] productionBase23 còn 13/48 câu phòng thu sai nguồn đầu. Tiếp tục sửa và đánh giá lại.
+
+## 2026-12-23 · Thao tác thực tế với FL Studio
+- [x] f96b8d6 lưu phần ký âm. Sửa phân biệt MIDI input với bộ lọc ghi, tách xuất nốt khỏi xuất từng insert, kiểm mono khỏi tách Mid, onset khỏi phách, nhận dạng mức và bè. productionBase23 đúng 35/48 trước, productionTryA23 đúng 48/48 sau ở tìm kiếm lẫn API. allNew23 thử 225 câu theo ba cách, đúng 675/675 và 193/193 khi đặt DAW. allBanks23 qua 202.
+- [x] shortRed23 tái hiện 3 lỗi. Phân biệt vị trí chỉnh số chỉ nhịp với khái niệm, Glue với dấu nối, thang tám âm với khoảng cách hai nốt. shortFix23 qua 48. coach/intent.py, coach/task_concepts.py, tests/teaching_productionpractice35.tsv, tests/test_concept_index35.py và tests/test_paraphrases35.py.
+- [ ] wrapFull230–3, wrapGate23 và wrapPC23 đang chạy cách ly. Chưa xác nhận P3, P9 hoặc P10.

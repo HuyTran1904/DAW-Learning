@@ -175,3 +175,18 @@ def test_requested_gesture_beats_incidental_chord_context(tmp_path: Path, text: 
 def test_notation_is_not_an_edit_in_the_preferred_workstation(tmp_path: Path, text: str, source: str) -> None:
     for question in (text, fold(text)):
         assert kb.search(question, tmp_path, daw="FL Studio")[1][0]["id"] == source
+
+@pytest.mark.parametrize("question,expected", [
+    ("Time signature trong FL nằm ở đâu?", "fl-meter"),
+    ("Số chỉ nhịp 4/4 trên khuông nhạc trong FL nghĩa là gì?", "mt-timesignature"),
+    ("Nối hai nốt cùng cao độ ở FL như thế nào?", "fl-glue"),
+    ("Trên khuông dùng gì để nối hai nốt cùng cao độ qua vạch nhịp?", "mt-dotsandties"),
+    ("Ba nốt mỗi phách thì đếm ra sao?", "mt-tuplets"),
+    ("Bộ ba tiết tấu là gì?", "mt-tuplets"),
+    ("Reggae offbeat đánh thế nào?", "lm-get-up-stand-up"),
+    ("Thang tám âm đi xen kẽ cung và nửa cung là gì?", "lm-octatonic"),
+])
+def test_short_requests_keep_editors_distinct_from_theory(tmp_path: Path, question: str, expected: str) -> None:
+    for text in (question, fold(question)):
+        hits = kb.search(text, tmp_path, daw="FL Studio")[1]
+        assert hits and hits[0]["id"] == expected, [hit["id"] for hit in hits]

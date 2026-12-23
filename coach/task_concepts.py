@@ -180,7 +180,9 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Learning Music · Modes":[("phím trắng|cùng các nốt|cùng tập nốt|cùng bộ nốt","nốt chủ|âm chủ|nốt kết|chủ âm|nốt trung tâm")],
     "Learning Music · 19-tone":[("19|mười chín","quãng tám|quãng 8|octave","chia|phần|bậc|bước|khoảng|nấc")],
     "Learning Music · Whole tone":[("gam|thang âm|âm giai","liên tiếp|nốt tiếp|cách đều|nốt sau|từng nốt","một cung|1 cung|nguyên cung"),("thang âm|gam|âm giai","từng một cung|chỉ có nguyên cung|mỗi bước một cung|toàn bước nguyên|toàn các bước nguyên")],
-    "Learning Music · Octatonic":[("thang âm|âm giai|gam|bước","nửa cung|bán âm|bán cung","một cung|nguyên cung|hai bán âm","luân phiên|lặp lại|xen kẽ|xen nhau")],
+    "Learning Music · Octatonic":[
+        ("thang tám âm|thang tám nốt|thang âm tám nốt|thang 8 âm|thang âm 8 nốt","xen kẽ|luân phiên|nửa cung|bán cung"),
+        ("thang âm|âm giai|gam|bước","nửa cung|bán âm|bán cung","một cung|nguyên cung|hai bán âm","luân phiên|lặp lại|xen kẽ|xen nhau")],
     "Learning Music · Pentatonic":[("thang âm|gam|âm giai","năm nốt|5 nốt|năm âm|5 âm|năm bậc|5 bậc")],
     "Learning Music · Beat and tempo":[("bpm|tempo","bằng nhau|như nhau|giống nhau|cùng tốc độ","nhanh hơn|chậm hơn|khác tốc độ|nhanh chậm"),("beat|phách","gõ chân|dậm chân|nhịp chân|đập chân|vỗ tay đều")],
     "Learning Music · Tempo and genre":[("tempo|bpm|tốc độ","dòng nhạc|thể loại|thể nhạc|phong cách")],
@@ -212,7 +214,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Piano roll Glue · Glue contiguous":[
         ("nối|dán|gộp|ghép","nốt","cùng hàng|chạm nhau|sát nhau"),
         ("dán|gộp|ghép","nốt","cùng cao độ"),
-        ("piano roll|pianoroll|midi","nối","cùng cao độ|cùng độ cao"),
+        ("piano roll|pianoroll|midi|fl studio|fl","nối","cùng cao độ|cùng độ cao"),
     ],
     "Piano roll Randomizer · Seed":[
         ("velocity|lực đánh|nhấn mạnh nhẹ|độ mạnh","random|ngẫu nhiên|nhiều cách|biến thể","piano roll|fl|nốt|giai điệu"),
@@ -232,7 +234,9 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "Automation Hold · Hold":[("automation|tự động hóa","hold|nhảy bậc|giữ mức rồi nhảy|chuyển mức tức thì")],
     "Transport · Pat/Song mode":[("pat","song"), ("pattern","chỉ nghe|chỉ phát|bấm play|nhấn play|chế độ song|song mode"),
                                  ("nhấn play|bấm play|play","cả bài|toàn bài|cả playlist")],
-    "Project Time Signature · Set as time signature":[("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển|cài","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp|ba phách|3 phách|time signature")],
+    "Project Time Signature · Set as time signature":[
+        ("fl|fl studio|dự án|project","time signature|số chỉ nhịp","ở đâu|chỗ nào|nằm đâu|mục nào|vào đâu"),
+        ("dự án|project|fl|fl studio","đổi|đặt|chỉnh|chuyển|cài","nhịp 3 4|nhịp 6 8|nhịp 4 4|số chỉ nhịp|ba phách|3 phách|time signature")],
     "Piano roll Slide · Slide Toggle":[("trượt cao độ|nốt slide|slide note|vuốt cao độ","piano roll|808|bass|nốt đang ngân|nốt dài")],
     "Piano roll Transpose · Transpose one octave up":[("nâng|hạ|dịch|chuyển|tăng|giảm","quãng tám|quãng 8|octave|12 bán âm|mười hai bán âm","cả câu|toàn bộ nốt|tất cả nốt|piano roll|cả giai điệu|cả đoạn|câu bass|câu đàn"),("transpose","piano roll","nốt|khoảng cách|cao độ")],
     "Channel Rack Groups · Group selected":[("gom|nhóm|group|lọc","channel rack")],
@@ -399,7 +403,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         (_GAP,"nhạc|nhạc nền|nhạc đệm|trống|bè đệm","ca sĩ vào|vào lời|câu hát|bắt đầu hát|giọng vào|lời vào"),("bỏ|cắt|ngắt|dừng|im|bớt hẳn|ngừng","đệm|nhạc nền|nhạc cụ|nhạc","hook|điệp khúc|câu đầu|đầu câu|một thoáng|chuyển đoạn"),("im|ngắt|im lặng|nghỉ|lặng","trước hook|trước chorus|trước điệp khúc|ngay trước giọng"),(_GAP,"nhạc đệm|bè đệm|khoảng nghỉ|cả nhạc|tiếng trống|mọi nhạc cụ|phần đệm|tất cả","trước|vào hook|điệp khúc|chorus|câu hát")],
     "Vocal rhythm and pitch":[("khoảng cách|kéo dài|nhịp|thưa|dày","chữ hát|chữ trong lời|các chữ|từng chữ","điệp khúc|chorus|verse|phiên khúc"),("âm tiết|số chữ|ít chữ|nhiều chữ|mật độ lời","điệp khúc|hook|chorus","verse|phiên khúc|tương phản|lời"),("cao độ|nhịp điệu|tiết tấu|âm vực",_VOCAL,"điệp khúc|hook|chorus|verse|tương phản"),(_RHYTHM,_VOCAL,"tương phản|điệp khúc|khác|verse|chorus|hook|đối lập")],
     "What double tracking sounds like in popular music":[(_VOCAL,"thu giọng hai lần|thu hai lượt|hai lượt|nhân đôi cùng|nhân đôi file|nhân bản|nhân đôi track|thu chồng|hát thêm|bản sao|sao chép|copy|thu lại|hát lại|ghi lại|thu hai|hát hai|hai lần|hai take|thu thêm|chồng giọng")],
-    "Say Yes":[("làm bè|hát bè|bè phụ|thêm bè|bè đệm","che|lấn|đè|mờ|nuốt","hát chính|giọng chính|lời|giọng hát|lead"),("hát phụ|bè phụ|giọng phụ|bè hát","che|lấn|đè|mờ|khó nghe","lead|giọng chính|lời chính|lời hát"),
+    "Say Yes":[("làm bè|hát bè|bè phụ|thêm bè|bè đệm|giọng phụ","che|lấn|đè|mờ|nuốt","hát chính|giọng chính|lời|giọng hát|lead"),("hát phụ|bè phụ|giọng phụ|bè hát","che|lấn|đè|mờ|khó nghe","lead|giọng chính|lời chính|lời hát"),
         ("backing|backing vocals|bè nền","lead|giọng chính|lời chính"),("bè phụ|bè nền|giọng đệm|hát bè|bè đệm|hòa giọng","lead|giọng|vocal|lời|chính|hát|giọng hát")],
     "What advice would you give to people mixing R&B":[(_VOCAL,"nhịp nhấn|backbeat|nhấn phách","reverb|vang|đuôi vang"),(_VOCAL,"vang|reverb|đuôi vang|hậu âm",_RNB)],
     "four possible voicings":[(_RNB,"chia nốt|xếp nốt|chia các nốt|xếp hợp âm|đổi cách xếp|trải nốt","tay trái|hai tay|tay phải|phím đàn|giữa các bè"),(_RNB,_VOICING,"hợp âm|chord|piano|đàn phím|hòa âm")],
@@ -409,7 +413,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         ("mở|nghe|so|căn|so sánh","hai bản xuất|2 bản xuất|hai bản render|hai bản mix","cùng một câu|cùng câu|cùng chỗ|đúng chỗ|cùng đoạn|cùng vị trí"),(_FL,"mốc|marker|làm dấu|đánh dấu|đặt tên|gắn tên|chia phần","đoạn|thời gian|intro|verse|điệp khúc|chorus|playlist")],
     "ADSR & Filtering":[("kick|trống","đuôi|tiếng ngân","dính vào|dính nhau|chồng lên|chồng nhau|đè nhau|gọn lại|ngắn lại"),
         ("kick|trống","đuôi|phần cuối|ngân dài","đè lên|chạm|tràn sang|lấn sang|cú sau|tiếng sau"),("sampler","release|bao âm lượng|tắt đi|nhả nốt|nhả phím|nhấc phím|buông phím|dứt|khi ngắt|độ ngân"),("sampler|sample|mẫu trống","đuôi|độ dài|kết thúc|ngắn|cắt|rút ngắn|tắt dần","kick|trống|bao âm|adsr|envelope|ngân")],
-    "Parametric EQ":[("eq|equalizer","dưới|thấp hơn|phía dưới|dải thấp|phần thấp|phần trầm|dải trầm|âm trầm","đều|toàn bộ|shelf|kệ|cùng mức|hạ cả")],
+    "Parametric EQ":[("eq|equalizer","dưới|thấp hơn|phía dưới|dải thấp|phần thấp|phần trầm|dải trầm|âm trầm","đều|đồng loạt|toàn bộ|shelf|kệ|cùng mức|hạ cả")],
     "Split mixer tracks":[("xuất|render|export","bè|kênh|âm thanh|track","riêng|từng|tách","khớp phách|cùng mốc|đồng bộ|thẳng hàng|khớp nhịp"),("xuất|render|export|tách","từng|riêng|mỗi|tách|hàng loạt","insert|mixer|kênh mixer|stem|track|các kênh")],
     "Mixer Audio Routing":[("đường giọng|đường hát|kênh giọng|bè hát|vocal|nhạc cụ","cùng dùng|dùng chung|cùng qua|chung một","reverb|hiệu ứng|vang|delay|bus"),("kênh|insert|track|bus","cùng|chung|cùng một|qua một","đường vang|reverb|đường gửi|hiệu ứng vang"),
         ("gửi|định tuyến|routing|route|send|dùng chung","insert|kênh|mixer|bus|track","reverb|vang|hiệu ứng|fx|chung|đường gửi|bus")],
@@ -422,7 +426,7 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
         ("midi|cổng midi|đèn midi|keyboard","im|không ra tiếng|không vào|không thấy|không lên|không xuất hiện","phím|đàn|input|cổng"),(_INSTRUMENT,"không ra âm|cắm|kết nối|nhận tín hiệu|không nghe|không nhận|không có âm|không phát tiếng|im lặng|không phản hồi|không lên tiếng","phím|chuột|midi|fl studio|fl|usb")],
     "Note recording filter":[(_INSTRUMENT,"thu|record|ghi","bỏ qua|không lưu|không ghi|lọc|sự kiện|núm|không có nốt")],
     "Fruity Delay 3 · Tempo Sync":[("echo|delay|tiếng lặp|tiếng vọng|tiếng dội","tốc độ|nhịp|phách|tempo|bpm","theo|bám|khớp|đồng bộ|sync|ăn với|đúng")],
-    "Graph Editor":[("hi hat|hihat","vài cú|một số cú|mỗi cú|từng cú|vài tiếng|một số tiếng","nổi hơn|mạnh hơn|nhẹ hơn|to hơn|to nhỏ"),
+    "Graph Editor":[("hi hat|hihat","vài cú|một số cú|mỗi cú|từng cú|vài tiếng|một số tiếng","nổi hơn|mạnh hơn|mạnh hẳn|nhẹ hơn|to hơn|to nhỏ"),
         ("channel rack|hi hat|hihat|mỗi bước|step sequencer","độ lớn|độ mạnh|mạnh nhẹ|xen kẽ|to nhẹ|lực|to nhỏ|nhấn nhá|velocity|lực nhấn")],
     "Audio Settings · Buffer Length":[("đàn|gõ phím|nhấn phím|bấm phím|đánh phím","một lúc|một thời điểm|một lát|đợi|chậm|sau đó|trễ","mới kêu|mới nghe|mới có tiếng|mới phát|mới vang"),
         ("buffer|bộ đệm|đệm âm thanh|asio","trễ|độ trễ|chậm|phản hồi|rè|giật|nổ|lách tách")],
@@ -432,12 +436,12 @@ _GROUPS:dict[str,list[tuple[str,...]]]={
     "BiquadFilterNode · frequency":[(_WEB,"lọc|lọc thông thấp|lowpass|bộ lọc","tần số|cao|thấp|cutoff|cắt")],
     "DelayNode · delayTime":[(_WEB,"vọng|trễ|dội lại|echo time|lặp lại|độ trễ|tiếng lặp|tiếng nhại|tiếng dội|echo|delay")],
     "StereoPannerNode · pan":[(_WEB,"loa trái|loa phải|trái phải|trái qua phải|phải qua trái|trái sang phải|phải sang trái|tai trái|tai phải|bên trái|bên phải|vị trí stereo|pan|xoay âm|một bên|bên tai|kênh trái")],
-    "GainNode · gain":[(_WEB,"âm lượng|to dần|nhỏ dần|tăng dần|mức âm|volume|gain|độ lớn")],
+    "GainNode · gain":[(_WEB,"âm lượng|to dần|nhỏ dần|mờ dần|fade out|fade in|tăng dần|mức âm|volume|gain|độ lớn")],
     "DynamicsCompressorNode · threshold":[(_WEB,"ngưỡng|nén|compressor|threshold|compression")],
     "ConvolverNode · buffer":[(_WEB,"phòng|tích chập|ir|reverb|đáp ứng xung")],
     "OscillatorNode · type":[(_WEB,"hình sin|hình vuông|dao động|sóng sin|sóng vuông|sóng tam giác|sóng răng cưa|thành phần cơ bản|tần số cơ bản|oscillator")],
     "AnalyserNode · fftSize":[(_WEB,"phổ|độ phân giải|mức biên độ|theo tần số|fft|số điểm|cỡ cửa sổ|analyser")],
-    "scipy.signal.welch":[("phổ|mật độ công suất|psd|năng lượng theo tần số","trung bình|chia đoạn|chồng lấn|nhiều đoạn|nhiều cửa sổ")],
+    "scipy.signal.welch":[("phổ|mật độ công suất|psd|năng lượng theo tần số","trung bình|chia đoạn|chồng lấn|chồng lên nhau|nhiều khung|nhiều đoạn|nhiều cửa sổ")],
     "scipy.signal.find_peaks":[("scipy|dò|tìm|phát hiện","đỉnh|đỉnh phụ|đỉnh nhô|cực đại","khoảng cách|độ cao|độ nổi|loại|lọc|ngưỡng|scipy")],
     "scipy.signal.resample_poly":[("đổi|chuyển|resample|resampling","sample rate|tần số lấy mẫu|tốc độ lấy mẫu","scipy|giữ|không đổi|lọc|tỉ lệ")],
     "numpy.hanning":[("làm mềm|hai đầu khung|rò|rò rỉ|loang|leakage","phổ|fft|tần số|cửa sổ")],
@@ -541,6 +545,17 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
             if matches:
                 found[section]=max(matches,key=lambda v:(sum(len(x.split()) for x in v),v))
                 break
+    # A fold-down check in the mixer can mention the sum of L and R
+    # without asking to extract the Mid component of a stereo signal.
+    if ("Mixer · Mono vs Stereo" in found and "mono" in spans
+            and not {"mid", "side", "stereo shaper"}.intersection(spans)):
+        found.pop("MID", None)
+    if ("Parameters" in found and {"fader", "thanh truot", "can gat"}.intersection(spans)
+            and {"giu", "ranh", "doc lap", "khong dung", "khong dong"}.intersection(spans)):
+        found.pop("Creating Automation Clips", None)
+    if ("librosa.onset.onset_detect" in found and {"dau not", "dau tieng", "diem tan cong"}.intersection(spans)
+            and not {"bpm", "tempo", "beat track", "dem phach", "tim phach"}.intersection(spans)):
+        found.pop("librosa.beat.beat_track", None)
     if "Split mixer tracks" in found and not re.search(r"\b(?:xuat|render|export|tach)\b",action_words(original)):
         found.pop("Split mixer tracks")
     if "The 12-Bar Blues · 12.4" in found and {"vong", "dem o", "12 o", "muoi hai"}.intersection(spans):
@@ -550,6 +565,9 @@ def facets(query:str, *, daw: str="", genre: str="") -> dict[str,tuple[str,...]]
     if ("Common Rhythmic Notation Errors" in found and
             {"nguoi doc", "ky am", "khuong", "doc nhac", "chep nhac"}.intersection(spans)):
         found.pop("Piano roll Articulate · Articulate", None)
+    if ("Piano roll Glue · Glue contiguous" in found
+            and not {"khuong", "ky am", "vach nhip", "dau noi", "dau luyen"}.intersection(spans)):
+        found.pop("Dots and Ties", None)
     # A surface count of notes is not necessarily a vertical sonority.
     if "Passing Tones" in found or "Tuplets" in found:
         found.pop("Introduction to Triads", None)

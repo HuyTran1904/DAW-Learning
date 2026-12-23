@@ -1,0 +1,49 @@
+source	goal
+pop-bury	Trong Bury It của CHVRCHES có thể nghe dấu hiệu chuyển từ phần này sang phần khác bằng cách nào?
+pop-form	Em nên vẽ bố cục bài pop thế nào để thấy phần nào lặp lại phần nào mới?
+pop-verse	Verse thường kể chuyện còn chorus nhắc lại ý chính có đúng không?
+pop-drop	Tắt hết nhạc cụ ngay trước khi vào điệp khúc trong pop để làm gì?
+pop-contrast	Em muốn cho đoạn điệp khúc bớt nhiều chữ và ngân dài hơn verse để nghe khác hẳn
+pop-bvs	Khi thêm các giọng phụ trong pop thì làm sao biết bè nào đang lấn phần lời của ca sĩ chính?
+pop-doubles	Vocal thu đè thêm một lần thật khác với copy nguyên track rồi nhân lên ở điểm nào?
+rb-pino	Trong R&B làm sao nghe được người đánh bass đang ngồi hơi sau nhịp thay vì sai nhịp?
+rb-earned	Khi mix R&B làm sao biết mình đang để quá nhiều vang trên lead vocal?
+rb-voicing	Em muốn thử cùng một hợp âm R&B với các bè gần nhau rồi tách xa nhau, cần giữ gì giống nhau?
+trap-splice	Trong trap có nhất thiết cho 808 đi y hệt từng cú kick hay có thể viết nhịp riêng?
+trap-potila	Trong bản trap tiếng bass kéo dài lấp đầu kick thì nên thử cân mức hai tiếng này ra sao?
+fl-midi	Cách kiểm tra cổng nhận của đàn phím trong FL trước khi bấm thu MIDI?
+fl-audio	Em chơi nhạc cụ ảo trong FL nghe tiếng theo sau tay gõ, nên thay đổi kích thước bộ đệm ở đâu?
+fl-record	FL có nhận MIDI, nhưng khi ghi thì chỉ giữ thao tác vặn núm mà không giữ nốt đàn, em cần chọn gì?
+fl-pattern	Mỗi lần cần một mẫu mới để viết tiếp trống em tìm ô Pattern trống kế tiếp trong FL bằng cách nào?
+fl-edit	Trong Piano roll làm sao kéo một khung để chọn nhóm nốt rồi thôi chọn cả nhóm?
+fl-velocity	Em muốn một số tiếng hi hat mạnh hẳn lên khi giữ nguyên vị trí các bước trong FL
+fl-quant	Chỉnh mức kéo nốt về đúng phách bằng Quantize trong Piano roll FL ở đâu?
+fl-strum	Có thể đổi hướng quạt hợp âm trong Piano roll để nốt cao vang trước nốt thấp không?
+fl-playlist	FL có cách đặt tên đoạn verse và đoạn chorus trên thanh thời gian để dễ quay lại từng phần không?
+fl-midi-export	Ở FL làm sao lưu riêng phần nốt và nhịp để mở bằng phần mềm soạn nhạc khác?
+fl-export	Khi đưa dự án FL cho người khác mix, em muốn mỗi insert thành một file âm thanh riêng
+fl-fpc	Trong FL em muốn đổi phím dùng để đánh snare trên một ô FPC mà không thay mẫu tiếng
+fl-sampler	Em dùng Sampler của FL, muốn lúc nhấn phím âm thanh lớn lên chậm hơn thì chỉnh phần đầu tiếng thế nào?
+fl-misc	Thời gian từ lúc thả phím đến lúc âm tắt hẳn trong FL Studio do cái gì quyết định?
+fl-balance	Trong FL em cần kéo volume theo một đường vẽ mà vẫn rảnh fader của kênh để chỉnh tổng
+fl-mixer	Muốn từng nhạc cụ có thanh trượt âm lượng riêng trong Mixer thì em phải làm gì trong FL?
+fl-route	Trong FL em muốn kiểm tra tín hiệu từ một insert được gửi đi đâu tiếp theo
+fl-fold	Trong Mixer FL Studio kiểm tra tương thích mono bằng cách cộng hai kênh trái phải thế nào?
+fl-shaper	Trong Stereo Shaper thì Mid là phần giao nhau giữa hai kênh hay chỉ là kênh bên trái?
+fl-limiter	Khi dùng Fruity Limiter để chặn đỉnh trong FL, tăng gain và hạ ceiling có giống nhau không?
+fl-eq	Trong FL muốn hạ đồng loạt vùng dưới một tần số mà giữ phần cao nguyên thì nên dùng kiểu EQ nào?
+fl-peq2	Em muốn kiểm tra xem một đỉnh trong hình phổ của PEQ2 có chạy theo nốt bass hay đứng yên
+fl-automation	Muốn núm của plugin trong FL tự mở theo thời gian bài chạy trên Playlist thì liên kết với cái gì?
+itu-1770	Vì sao cần xem cả độ lớn tích hợp lẫn true peak trước khi chuyển bản master?
+mir-beat	Khi lấy nhịp bằng librosa thì có cách đếm lại bằng tai để phát hiện BPM gấp đôi không?
+mir-onset	Trong librosa thì điểm bắt đầu nốt khác thời điểm phách đều ở đâu?
+mir-rms	Đổi số mẫu một khung trong librosa sẽ ảnh hưởng thế nào đến độ lớn hiệu dụng của tiếng ngắn?
+welch	Vì sao dùng nhiều khung chồng lên nhau để ước lượng phổ công suất thay cho một lần FFT?
+window	Em có thể bớt các vệt tần số cạnh nốt chính bằng cách làm hai đầu cửa sổ FFT nhỏ dần không?
+peak-find	Em đếm đỉnh phổ trong SciPy thì độ nổi của một đỉnh khác chiều cao của nó như thế nào?
+resample	Muốn hạ sample rate của đoạn nhạc bằng SciPy thì tại sao phải lọc trước khi bớt mẫu?
+web-gain	Trong Web Audio muốn tiếng nhạc mờ dần về im lặng thì điều khiển thuộc tính nào?
+web-comp	Cách đặt ngưỡng cho bộ nén trong Web Audio để chỉ tác động đến tiếng to
+web-conv	Muốn giả lập hai căn phòng trong trình duyệt thì thay dữ liệu nào của ConvolverNode?
+web-source	Trong Web Audio khi chỉnh playbackRate phát nhanh gấp đôi thì âm nghe có cao hơn không?
+web-wave	Em muốn nghe khác nhau giữa sóng vuông và sóng tam giác ở cùng cao độ trong trình duyệt

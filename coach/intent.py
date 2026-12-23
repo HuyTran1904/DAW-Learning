@@ -218,7 +218,7 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     ):
         return lesson("initial-value", "fl-init")
     knob = has("van num|xoay num|di chuyen num|chuyen dong num|thao tac chuot")
-    if knob and has("not|phim dan") and recording("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong ghi duoc not"):
+    if knob and has("not|phim dan") and recording("chi (?:lay|ghi|thu) (?:su kien )?not|bo (?:phan )?van num|not (?:dan )?(?:lai )?khong duoc luu|khong (?:giu|luu|ghi) (?:duoc |lai )?not"):
         return lesson("record", "fl-record")
     if recording("thu automation|ghi automation|automation recording filter|recording automation filter") or (
         recording("ghi|thu|record") and knob
@@ -242,12 +242,12 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("export","fl-midi-export")
     # Sending written notes to a different program is distinct from
     # rendering stems. A WAV request must still follow the audio route.
-    if (has("chuyen|xuat|export|gui|mang") and has("not nhac|cac not|du lieu not|not trong piano roll|phan not|do dai not|truong do not")
-            and has("phan mem khac|daw khac|may khac|chuong trinh khac")
+    if (has("chuyen|xuat|export|gui|mang|luu") and has("not nhac|cac not|du lieu not|not trong piano roll|phan not|do dai not|truong do not")
+            and has("phan mem (?:soan nhac |lam nhac )?khac|daw khac|may khac|chuong trinh khac")
             and not has("wav|mp3|flac|ogg|audio|stem|stems|audacity|ableton|nhap|import")):
         return lesson("export", "fl-midi-export")
-    want_files = (has("muon|can|tao|luu|tach|split|lay ra|gui") and has("wav|mp3|flac|ogg|m4a")
-                  and has("tung|rieng|tach|split") and has("mixer|inserts?"))
+    want_files = (has("muon|can|tao|luu|tach|split|lay ra|gui") and has("wav|mp3|flac|ogg|m4a|file am thanh|tep am thanh|audio file")
+                  and has("tung|moi|rieng|tach|split") and has("mixer|inserts?"))
     # Audacity export options have their own manual and terminology.
     if (has("xuat|export|render") or want_files) and not has("audacity"):
         audio = has("wav|wave file|mp3|flac|ogg|m4a|audio file|tep am thanh|file am thanh")
@@ -287,6 +287,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
             return lesson("export","fl-midi-export")
         if has("pad|kick|hi[ -]?hat|bo trong"):
             return lesson("pads","fl-fpc")
+        # Check the input device before capture. An enabled input alone
+        # does not imply notes are selected in the recording filter.
+        if has("cong nhan|midi input|cong vao|cong midi in") and has("kiem tra|bat|kich hoat|enable") and has("truoc khi"):
+            return lesson("input","fl-midi","device")
         if recording("ghi|luu|record|thu"):
             return lesson("record","fl-record")
         if has("input|enable|khong keu|khong co tieng|mat tieng|chuot"):
@@ -302,7 +306,9 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
     recovery = (has("bass") and has("sau (?:cu )?kick") and has("tro lai|hoi lai|phuc hoi")
                 and has("cham|nhanh|decay|peak controller|release"))
     tuning_beats = has("len day dan|so day|chinh day") and has("nhip dap|giao thoa|tieng phong")
-    if not (recovery or tuning_beats) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap|lo[ -]?fi") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
+    laid_back = has("r&b|r b|rnb|neo soul|pino|palladino") and has("bass|be tram") and has(
+        "sau phach|sau nhip|sau kick|vao sau|di sau|choi sau|laid back")
+    if not (recovery or tuning_beats or laid_back) and has("cham|lech nhip|metronome|sai nhip|dung bpm") and not has("bassline|trap|lo[ -]?fi") and "chấm" not in text.lower() and has("beat|nhip|bpm|bass|metronome"):
         return lesson("timing","rb-toledo","concept")
     # "Cắt nhỏ" refers to the edit size. A quiet headphone cue is
     # about the recording monitor path, not the finished vocal balance.
