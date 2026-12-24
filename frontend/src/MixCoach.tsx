@@ -127,7 +127,7 @@ export function MixCoach({
 
   const [rerank, rank] = useState(false);
   const [model,chooseModel]=useState<NonNullable<CoachQuestion["model"]>>("qwen2.5:0.5b");
-  const [device,place]=useState<NonNullable<CoachQuestion["device"]>>("auto");
+  const [device,place]=useState<NonNullable<CoachQuestion["device"]>>("cpu");
   const [local, enable] = useState(false);
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
@@ -280,7 +280,7 @@ export function MixCoach({
         ? "Đang tạo hai mẫu âm trên máy"
         : (file && !card && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
             "Đang tìm nguồn" +
-            (local ? " · Chờ mô hình cục bộ" : ""),
+            (local ? " · Đang xử lý cục bộ" : ""),
     );
     const timer = setTimeout(() => {
       if (pending.current !== abort) return;
@@ -303,7 +303,7 @@ export function MixCoach({
         ),
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
-        local: local && !demo, model, device,
+        local: local && !demo, model, device, guided: true,
         rerank: !ear && rerank && !demo,
         context: ear ? "ear" : "studio",
       });
@@ -798,6 +798,12 @@ export function MixCoach({
             {answer.requested_model&&<small> · Đã chọn {answer.requested_model} · {answer.placement}
               {answer.fallback&&!answer.demo_seconds&&" · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}</small>}
           </small>
+          {answer.inference && <details className="inference">
+            <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
+            <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
+            <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
+            <code style={{overflowWrap:"anywhere"}}>{answer.inference.request_id} {answer.inference.digest}</code>
+          </details>}
           {answer.retrieval && <small> · {answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}

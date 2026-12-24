@@ -1264,3 +1264,7 @@ Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ 
 ## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
 
 Đã tách lượt nghe tạm khỏi phiên bản đã lưu, sửa phủ định, phép lịch sự, thay đổi nhiều bước, nhãn hợp âm và duyệt các nốt clap xấu đi. Kiểm nhãn sau chuyển A/B bổ sung ở 7.4. red701 16 lỗi, edgeRed701 12 lỗi trước sửa. guard701 PASS 247 (gồm chặn 49998/1/1). web701 PASS 54, show701 PASS, pc701 PASS 29/29 Edge. first action đợi tải và cập nhật React trước khi kiểm link, 5/5 lần chạy riêng qua. Chưa xác định nguyên nhân hai lỗi lịch sử.
+
+## 7.1 · Bài học có nguồn · từ 510acc0
+
+AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển thị trường được áp dụng và lỗi ngoại tuyến. red71 lỗi → guard71 23 PASS. web71 lỗi TypeScript trường tùy chọn → web71b PASS, show71b, pc71b, cold71, warm71, fallback71 PASS. Suy luận bài D9 trên UI 2/2 áp dụng.

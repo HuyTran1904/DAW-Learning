@@ -11,7 +11,8 @@ test("PC Coach model switch warns before a large automatic load and never starts
   await local.check();
   const model=ui.getByRole("combobox",{name:"Mô hình",exact:true});
   const device=ui.getByRole("combobox",{name:"Thiết bị",exact:true});
-  await expect(device).toHaveValue("auto");
+  await expect(device).toHaveValue("cpu");
+  await device.selectOption("auto");
   await model.selectOption("qwen3:8b-q4_K_M");
   const note=ui.getByText(/8B cần nhiều bộ nhớ/);
   await expect(note).toBeVisible();

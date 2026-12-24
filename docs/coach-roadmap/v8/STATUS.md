@@ -7,3 +7,7 @@
 ## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
 
 Đã tách lượt nghe tạm khỏi phiên bản đã lưu, sửa phủ định, phép lịch sự, thay đổi nhiều bước, nhãn hợp âm và duyệt các nốt clap xấu đi. Kiểm nhãn sau chuyển A/B bổ sung ở 7.4.
+
+## 7.1 · Bài học có nguồn · từ 510acc0
+
+AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển thị trường được áp dụng và lỗi ngoại tuyến.

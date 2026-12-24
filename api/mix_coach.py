@@ -14,6 +14,7 @@ from coach.audio import Report, analyze, inspect_audio
 from coach.mono_check import mono_measurement, weakest_mono
 from .classroom import Model
 from .turn36 import Conversation
+from coach.guidance71 import Inference
 from coach.runtime40 import Tag, Device, MODEL
 
 
@@ -34,6 +35,7 @@ class CoachQuestion(Model):
     first_beat: float | None = Field(default=None,ge=0,le=36000)
     aligned: bool = False
     local: bool = False
+    guided: bool = False
     model: Tag = MODEL
     device: Device = 'auto'
     rerank: bool | None = None
@@ -123,6 +125,7 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    inference: Inference | None = None
     preview_revision: str = ''
     style_focus: int = 0
     style_solo: bool = False

@@ -7,3 +7,7 @@ Giữ before8, restored8 và các khóa v7. Kiểm V01–V12, nhãn và clap.
 ## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
 
 7.1 chạy lại tests/test_model71.py sau red71, dùng Qwen 4B CPU và Edge headless với thư viện tạm.
+
+## 7.1 · Bài học có nguồn · từ 510acc0
+
+Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật rộng.

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
-from threading import BoundedSemaphore
+from coach.guidance71 import SLOT, Inference, select
 from coach.studio_task import studio_task
 from coach.intent import action_words, preview_control
 from coach import runtime40
@@ -25,7 +25,6 @@ from .mix_lesson import illustrate_mix
 from .inversion_lesson import SOURCE as INVERSION_SOURCE, illustrate
 from .teaching import RECORD_CHOICES, TRANSFER_OPTIONS, followup, resolve, teach
 
-SLOT=BoundedSemaphore(1)
 
 from coach import knowledge as kb
 from coach.review import teaching_fields_present
@@ -170,13 +169,18 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         trace.prefer_dense=False
     token=runtime40.current.set(trace)
     try:
-        result=_coach(q,a,b,start,duration,root,client=client)
+        base=q.model_copy(update={"local":False}) if q.guided else q
+        result=_coach(base,a,b,start,duration,root,client=client)
+        if q.guided:
+            result=_guide(q,result,root,client,requested,bool(a or b))
+            if result.inference.status=="fallback" and not trace.reason:
+                trace.reason="Chưa xác minh được hỗ trợ từ model. Đang dùng bài ngoại tuyến."
         result.requested_model=requested
         if requested:
             result.placement=getattr(client,"placement","") or "chưa đo"
         result.retrieval=trace.retrieval
         result.fallback=trace.reason
-        if requested and result.demo_seconds and not result.model_id and not result.fallback:
+        if not q.guided and requested and result.demo_seconds and not result.model_id and not result.fallback:
             result.fallback="Coach tự dựng mẫu nghe từ thông số bài học trên máy. Lượt này không cần gọi model đã chọn."
         return result
     finally:
@@ -568,3 +572,52 @@ def answer(q: Question, a: bytes, b: bytes, start: float, duration: float|None, 
         return result
     except (OSError,ValueError,sqlite3.Error,KeyError):
         return clarify("Kho tri thức không khả dụng.","Kiểm tra phiên bản kho rồi thử lại.")
+
+def _guide(q: Question,result: Advice,root: Path,client: LocalOllama|None,
+           requested: str,has_audio: bool)->Advice:
+    audit=Inference(requested=requested,revision=result.conversation.revision if result.conversation else "")
+    result.inference=audit
+    if not requested:
+        audit.reason="disabled"
+        return result
+    if not q.local or not client:
+        audit.reject("resources")
+        return result
+    audit.status="ask" if result.scope=="missing" else "rules"
+    if (has_audio or q.context!="studio" or private_text(q) or _blocked(q.question,q.genre)
+            or BLOCK.search(fold(q.goal))):
+        audit.reason="restricted"
+        return result
+    if result.scope!="knowledge" or not result.sources or not result.index_version:
+        audit.reason="no_grounded_lesson"
+        return result
+    source=result.sources[0]
+    claims=[c.text for c in result.claims if source.id in c.evidence]
+    if not claims or not source.note or not source.checked:
+        audit.reason="insufficient_evidence"
+        return result
+    def current()->bool:
+        return kb.active(root)==result.index_version and not any(
+            s.id.split(":")[0] in kb.revoked(root) for s in result.sources)
+    pick=""
+    if current():
+        options={
+            "predict":"Trước khi thử, bạn dự đoán điều gì sẽ thay đổi? Hãy đối chiếu dự đoán với bước tự kiểm.",
+            "explain":"Che phần hướng dẫn và giải thích lại bằng một câu. Bạn dựa vào chi tiết nào trong nguồn?",
+            "repeat":"Làm lại bước tự kiểm hai lần. Kết quả nào lặp lại được khi giữ nguyên các điều kiện?"
+        }
+        if result.symbol and result.symbol in result.summary:
+            options["notes"]=f"Với {result.symbol}, bạn có thể đọc tên từng nốt từ thấp lên cao trước khi nhìn lại đáp án không?"
+        facts={"level":q.level,"daw":q.daw,"source":source.id,"section":source.section,
+               "note":source.note[:350],"lesson":[c[:225] for c in claims[:4]]}
+        pick=select(client,audit,facts,options,"Chọn câu hỏi tự kiểm phù hợp nhất với bài học, nguồn và trình độ.")
+    if not current() or client.cancelled:
+        audit.reject("stale")
+        result=clarify("Bằng chứng đã thay đổi.", "Hãy hỏi lại để tra cứu nguồn hiện hành.")
+        result.inference=audit
+    elif pick:
+        audit.apply("reflection")
+        result.reflection=options[pick]
+        result.mode="Bài học có nguồn · AI chọn câu hỏi tự kiểm"
+        result.model_id=audit.received
+    return result
