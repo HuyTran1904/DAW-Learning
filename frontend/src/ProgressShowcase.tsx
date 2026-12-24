@@ -2,17 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Flame, ShieldCheck, Sparkles, CalendarDays } from "lucide-react";
 import { request } from "./http";
-import type { Calendar as CalendarData, Lesson, Score } from "./models";
+import type { Calendar as CalendarData, Lesson, Result, Score, Version } from "./models";
 
 export function RadialGauge({
   value,
   max,
-  tone = "cyan",
+  tone = "gold",
   label,
 }: {
   value: number;
   max: number;
-  tone?: "cyan" | "violet" | "mint" | "peach";
+  tone?: "gold" | "cyan" | "violet" | "mint" | "peach";
   label: string;
 }) {
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
@@ -35,6 +35,7 @@ export function RadialGauge({
   );
 }
 
+// Minimalist 16-Step Hairline Transient Pin Visualizer (Matches Image 1 Hero)
 export function HeroGrooveStrip({
   score,
   playing,
@@ -56,43 +57,59 @@ export function HeroGrooveStrip({
           (n) => n.track === "Clap" && Math.abs(n.tick - tick) < stepTicks / 2,
         );
         const beatHead = i % 4 === 0;
-        const lateClap = hasClap && i === 13; // 0-indexed 13 = step 14
-        return { i, hasKick, hasClap, beatHead, lateClap };
+        const lateClap = hasClap && i === 13;
+        const heightPct = hasClap
+          ? 88
+          : hasKick
+            ? 74
+            : beatHead
+              ? 44
+              : i % 2 === 0
+                ? 30
+                : 20;
+        return { i, hasKick, hasClap, beatHead, lateClap, heightPct };
       }),
     [score, stepTicks],
   );
   const activeStep = playing ? Math.min(15, Math.floor(position * 16)) : -1;
 
   return (
-    <div className={"heroGroove" + (playing ? " live" : "")} aria-hidden="true">
-      <div className="heroGrooveMeta">
-        <span>LƯỚI NHỊP 1 Ô · 4/4 · {score.bpm} BPM</span>
-        <span className="grooveLegend">
-          <i className="dotKick" /> Kick
-          <i className="dotClap" /> Clap
-        </span>
+    <div className={"atelierPinBox" + (playing ? " live" : "")} aria-hidden="true">
+      <div className="atelierPinBeats">
+        <span>P1</span>
+        <span>P2</span>
+        <span>P3</span>
+        <span>P4</span>
       </div>
-      <div className="heroGrooveCells">
-        {cells.map((c) => (
-          <div
-            key={c.i}
-            className={
-              "grooveCell" +
-              (c.beatHead ? " beatHead" : "") +
-              (c.hasKick ? " kick" : "") +
-              (c.hasClap ? " clap" : "") +
-              (c.lateClap ? " late" : "") +
-              (activeStep === c.i ? " active" : "")
-            }
-          >
-            <small>{c.beatHead ? "P" + (c.i / 4 + 1) : c.i + 1}</small>
-            <span className="cellBar" />
-          </div>
-        ))}
+      <div className="atelierPinStage">
+        {cells.map((c) => {
+          const hit = c.hasKick || c.hasClap;
+          return (
+            <div
+              key={c.i}
+              className={
+                "pinCol" +
+                (hit ? " hit" : "") +
+                (c.lateClap ? " late" : "") +
+                (activeStep === c.i ? " active" : "")
+              }
+            >
+              <div className="pinTrack">
+                <span
+                  className="pinStem"
+                  style={{ height: `${c.heightPct}%` }}
+                >
+                  {(hit || activeStep === c.i) && <i className="pinTip" />}
+                </span>
+              </div>
+              <small>{c.i + 1}</small>
+            </div>
+          );
+        })}
         {playing && (
           <div
-            className="heroPlayhead"
-            style={{ left: `${Math.min(99.5, position * 100)}%` }}
+            className="atelierLaserHead"
+            style={{ left: `${Math.min(99.2, position * 100)}%` }}
           />
         )}
       </div>
@@ -101,6 +118,175 @@ export function HeroGrooveStrip({
 }
 
 const WEEK_LABELS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+// Bottom 3-Column Bento Grid for /today (Matches Image 1 Bottom Cards)
+export function AtelierLoungeBento({
+  latest,
+  streak,
+}: {
+  latest?: Result;
+  streak: number;
+}) {
+  const [cal, setCal] = useState<CalendarData>();
+  const [ver, setVer] = useState<Version>();
+
+  useEffect(() => {
+    let alive = true;
+    request<CalendarData>("calendar?day=")
+      .then((d) => {
+        if (alive) setCal(d);
+      })
+      .catch(() => {});
+    request<Version[]>("versions")
+      .then((rows) => {
+        if (alive && rows.length) setVer(rows[0]);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const offsetMs = latest
+    ? Math.abs(latest.score.notes[3].tick - 7200) / 4
+    : 150;
+  const lufsMetric = ver?.metrics.find((m) =>
+    m.name.toLowerCase().includes("lufs"),
+  )?.value;
+  const peakMetric = ver?.metrics.find((m) =>
+    m.name.toLowerCase().includes("peak"),
+  )?.value;
+
+  const week = cal?.week ?? [];
+  const maxMins = Math.max(30, ...week.map((d) => d.actual ?? 0));
+
+  return (
+    <div className="atelierBento3">
+      {/* Card 1: AI MixCoach & Audio Measurement */}
+      <div className="bentoCard">
+        <div className="bentoHead">
+          <small>AI MIXCOACH &amp; ĐO ÂM THANH</small>
+          <Sparkles aria-hidden="true" />
+        </div>
+        <h4>
+          {latest
+            ? latest.passed
+              ? "Clap đã khóa đúng phách 4"
+              : `Clap đang lệch ${offsetMs} ms`
+            : ver
+              ? `${ver.project} · ${ver.version}`
+              : "Chẩn đoán bản phối & hỏi FL Studio"}
+        </h4>
+        <p>
+          {latest
+            ? "Đối chiếu transient trên lưới 16 bước và kiểm tra tương thích pha/mono cùng cố vấn âm học."
+            : "Đo LUFS, Sample Peak, phổ Welch 5 vùng và nhận hướng dẫn từng phím tắt trong FL Studio."}
+        </p>
+        <div className="bentoStats3" aria-hidden="true">
+          <div>
+            <small>LUFS</small>
+            <strong className="emeraldText">
+              {lufsMetric != null ? lufsMetric.toFixed(1) : "−14.0"}
+            </strong>
+          </div>
+          <div>
+            <small>PEAK</small>
+            <strong className="emeraldText">
+              {peakMetric != null ? peakMetric.toFixed(1) : "−1.0"}
+            </strong>
+          </div>
+          <div>
+            <small>OFFSET</small>
+            <strong className="goldText">
+              {offsetMs === 0 ? "0 ms" : `+${offsetMs} ms`}
+            </strong>
+          </div>
+        </div>
+        <Link className="bentoGoldLink" to="/studio/analyze">
+          Phân tích bản của tôi →
+        </Link>
+      </div>
+
+      {/* Card 2: First Song 10-Stage Journey */}
+      <div className="bentoCard">
+        <div className="bentoHead">
+          <small>LÀM BÀI NHẠC ĐẦU TIÊN</small>
+          <span className="bentoPill">10 chặng</span>
+        </div>
+        <h4>Từ nhịp trống đến bản xuất đầu tiên</h4>
+        <div className="bentoSegments" aria-hidden="true">
+          <span className="done" />
+          <span className="done" />
+          <span className="done" />
+          <span />
+          <span />
+        </div>
+        <ul className="bentoStageList" aria-hidden="true">
+          <li>
+            <span>01 · Ý tưởng &amp; Nhịp trống</span>
+            <em className="goldText">Sẵn sàng</em>
+          </li>
+          <li>
+            <span>02 · Vòng hợp âm &amp; Bassline</span>
+            <em className="goldText">Mẫu A/B</em>
+          </li>
+          <li>
+            <span>03 · Giai điệu, Mix &amp; Bản xuất</span>
+            <em>Thực hành</em>
+          </li>
+        </ul>
+        <Link className="bentoGoldLink" to="/learn/song">
+          Mở lộ trình 10 chặng →
+        </Link>
+      </div>
+
+      {/* Card 3: Weekly Calendar & Activity Temperature */}
+      <div className="bentoCard">
+        <div className="bentoHead">
+          <small>LỊCH HỌC &amp; NHIỆT ĐỘ TUẦN</small>
+          <span className="bentoStreak">
+            <Flame aria-hidden="true" /> {streak}
+          </span>
+        </div>
+        <div className="bentoWeekBars" aria-hidden="true">
+          {WEEK_LABELS.map((lbl, idx) => {
+            const d = week[idx];
+            const mins = d?.actual ?? 0;
+            const isToday = cal ? d?.date === cal.today : idx === 5;
+            const hPct =
+              mins > 0
+                ? Math.max(22, Math.round((mins / maxMins) * 100))
+                : isToday
+                  ? 34
+                  : 18;
+            return (
+              <div
+                key={lbl}
+                className={
+                  "bentoDayCol" + (isToday || mins > 0 ? " highlight" : "")
+                }
+              >
+                <div className="bentoDayTrack">
+                  <span style={{ height: `${hPct}%` }} />
+                </div>
+                <small>{lbl}</small>
+              </div>
+            );
+          })}
+        </div>
+        <div className="bentoMetaRow">
+          <span>Quỹ luyện tập trong tuần</span>
+          <strong>
+            {week.reduce((s, x) => s + (x.actual ?? 0), 0)} phút
+          </strong>
+        </div>
+        <Link className="bentoGoldLink" to="/progress/calendar">
+          Lịch học ngày và tuần →
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function WeeklyHeatStrip() {
   const [cal, setCal] = useState<CalendarData>();
@@ -136,7 +322,8 @@ export function WeeklyHeatStrip() {
       <div className="weekBars" aria-hidden="true">
         {cal.week.map((d, idx) => {
           const mins = d.actual ?? 0;
-          const heightPct = mins > 0 ? Math.max(18, Math.round((mins / peak) * 100)) : 8;
+          const heightPct =
+            mins > 0 ? Math.max(18, Math.round((mins / peak) * 100)) : 10;
           const isToday = d.date === cal.today;
           return (
             <div
@@ -164,7 +351,14 @@ export function DomainMasteryGrid({ lessons }: { lessons: Lesson[] }) {
   const groups = useMemo(() => {
     const map = new Map<
       string,
-      { level: string; total: number; practiced: number; confirmed: number; due: number; nextId: string }
+      {
+        level: string;
+        total: number;
+        practiced: number;
+        confirmed: number;
+        due: number;
+        nextId: string;
+      }
     >();
     for (const l of lessons) {
       const key = l.level || "Kỹ năng cốt lõi";
@@ -215,11 +409,7 @@ export function DomainMasteryGrid({ lessons }: { lessons: Lesson[] }) {
           const stepPct = g.total ? Math.round((g.practiced / g.total) * 100) : 0;
           const confPct = g.total ? Math.round((g.confirmed / g.total) * 100) : 0;
           return (
-            <Link
-              key={g.level}
-              to={"/learn/" + g.nextId}
-              className="domainCard"
-            >
+            <Link key={g.level} to={"/learn/" + g.nextId} className="domainCard">
               <div className="domainTop">
                 <strong>{g.level}</strong>
                 {g.due > 0 ? (

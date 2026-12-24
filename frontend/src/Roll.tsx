@@ -240,6 +240,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
       : [],
   );
   const harmony = analyzeHarmony((ghost || score).notes, chosen?.tick ?? 0);
+  const notePitchSet = new Set((ghost || score).notes.map((n) => n.pitch));
   function commit(next: Score, remember = true) {
     if (busy || JSON.stringify(next) === JSON.stringify(score)) return;
     player.stop();
@@ -455,22 +456,31 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
             Metronome {click ? "bật" : "tắt"}
           </button>
         </div>
-        <div className="harmonyReadout" aria-hidden="true">
-          <span className="harmonyBadge">{bass ? "LOW-END GROOVE" : "HÒA ÂM TRỰC QUAN"}</span>
-          <strong>{harmony.summary}</strong>
-          <small>{notes.length} nốt · Snap {snap ? `1/${snap}` : "Tự do"}</small>
+        <div className="atelierRollTopBar">
+          <div className="harmonyReadout" aria-hidden="true">
+            <div className="harmonyPrimaryLine">
+              <strong>HÒA ÂM: {harmony.summary}</strong>
+            </div>
+            <small>
+              {notes.length} nốt · Snap {snap ? `1/${snap}` : "Tự do"} · PPQ{" "}
+              {ppq}
+            </small>
+          </div>
         </div>
         <div className="scroll">
           <div className="keys" style={{ width: width + 88 }}>
             <div className="beats">
               {[1, 2, 3, 4].map((i) => (
-                <b key={i}>Phách {i}</b>
+                <b key={i}>
+                  Bar 1 · {i}
+                </b>
               ))}
             </div>
             {Array.from({ length: 15 }, (_, i) => high - i).map((pitch) => {
               const black = isBlackKey(pitch);
               const isRootC = pitch % 12 === 0;
               const sounding = soundingPitches.has(pitch);
+              const hasPlacedNote = notePitchSet.has(pitch);
               return (
                 <div
                   className={
@@ -485,6 +495,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                       "key" +
                       (black ? " blackKey" : " whiteKey") +
                       (isRootC ? " rootC" : "") +
+                      (hasPlacedNote ? " keyHasNote" : "") +
                       (sounding ? " soundingKey" : "")
                     }
                     onClick={() =>
@@ -528,81 +539,81 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                 </div>
               );
             })}
-            {(ghost || score).notes.map(
-              (n, i) =>
-                n.pitch >= low &&
-                n.pitch <= high && (
-                  <button
-                    className={
-                      "note" +
-                      (soundingPitches.has(n.pitch) &&
-                      playTick >= n.tick &&
-                      playTick < n.tick + n.length
-                        ? " noteSounding"
-                        : "")
-                    }
-                    key={i}
-                    aria-label={"Nốt " + n.pitch + " tick " + n.tick}
-                    aria-pressed={ids.includes(i)}
-                    style={{
-                      left: 88 + (n.tick / total) * width,
-                      width: Math.max(7, (n.length / total) * width),
-                      top: 31 + (high - n.pitch) * 32,
-                      opacity: 0.72 + (n.velocity / 127) * 0.28,
-                    }}
-                    onPointerDown={(e) => {
-                      if (e.shiftKey || multi) return;
-                      e.currentTarget.setPointerCapture(e.pointerId);
-                      if (!ids.includes(i)) select([i]);
-                      origin.current = {
-                        x: e.clientX,
-                        y: e.clientY,
-                        index: i,
-                        resize:
-                          e.currentTarget.getBoundingClientRect().right -
-                            e.clientX <
-                          14,
-                      };
-                    }}
-                    onPointerMove={(e) => {
-                      const o = origin.current;
-                      if (!o || o.index !== i) return;
-                      drag(
-                        shifted(
-                          Math.round(
-                            ((e.clientX - o.x) * total) / width / unit,
-                          ) * unit,
-                          Math.round((o.y - e.clientY) / 32),
-                          o.resize,
-                        ),
+            {(ghost || score).notes.map((n, i) => {
+              if (n.pitch < low || n.pitch > high) return null;
+              const role = !bass ? harmony.roles.get(n.pitch) : undefined;
+              const isRootRole = role === "Gốc";
+              return (
+                <button
+                  className={
+                    "note" +
+                    (isRootRole ? " rootNoteBar" : " intervalNoteBar") +
+                    (soundingPitches.has(n.pitch) &&
+                    playTick >= n.tick &&
+                    playTick < n.tick + n.length
+                      ? " noteSounding"
+                      : "")
+                  }
+                  key={i}
+                  aria-label={"Nốt " + n.pitch + " tick " + n.tick}
+                  aria-pressed={ids.includes(i)}
+                  style={{
+                    left: 88 + (n.tick / total) * width,
+                    width: Math.max(7, (n.length / total) * width),
+                    top: 31 + (high - n.pitch) * 32,
+                    opacity: 0.78 + (n.velocity / 127) * 0.22,
+                  }}
+                  onPointerDown={(e) => {
+                    if (e.shiftKey || multi) return;
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    if (!ids.includes(i)) select([i]);
+                    origin.current = {
+                      x: e.clientX,
+                      y: e.clientY,
+                      index: i,
+                      resize:
+                        e.currentTarget.getBoundingClientRect().right -
+                          e.clientX <
+                        14,
+                    };
+                  }}
+                  onPointerMove={(e) => {
+                    const o = origin.current;
+                    if (!o || o.index !== i) return;
+                    drag(
+                      shifted(
+                        Math.round(
+                          ((e.clientX - o.x) * total) / width / unit,
+                        ) * unit,
+                        Math.round((o.y - e.clientY) / 32),
+                        o.resize,
+                      ),
+                    );
+                  }}
+                  onPointerCancel={() => {
+                    origin.current = null;
+                    drag(undefined);
+                  }}
+                  onPointerUp={() => {
+                    if (origin.current && ghost) commit(ghost);
+                    origin.current = null;
+                    drag(undefined);
+                  }}
+                  onClick={(e) => {
+                    if (e.shiftKey || multi)
+                      select(
+                        ids.includes(i)
+                          ? ids.filter((id) => id !== i)
+                          : [...ids, i],
                       );
-                    }}
-                    onPointerCancel={() => {
-                      origin.current = null;
-                      drag(undefined);
-                    }}
-                    onPointerUp={() => {
-                      if (origin.current && ghost) commit(ghost);
-                      origin.current = null;
-                      drag(undefined);
-                    }}
-                    onClick={(e) => {
-                      if (e.shiftKey || multi)
-                        select(
-                          ids.includes(i)
-                            ? ids.filter((id) => id !== i)
-                            : [...ids, i],
-                        );
-                      else if (!ids.includes(i)) select([i]);
-                    }}
-                  >
-                    <span>{name(n.pitch)}</span>
-                    {!bass && harmony.roles.get(n.pitch) && (
-                      <em className="noteRole">{harmony.roles.get(n.pitch)}</em>
-                    )}
-                  </button>
-                ),
-            )}
+                    else if (!ids.includes(i)) select([i]);
+                  }}
+                >
+                  <span>{name(n.pitch)}</span>
+                  {role && <em className="noteRole">{role}</em>}
+                </button>
+              );
+            })}
             {player.playing && (
               <i style={{ left: 88 + player.position * width }} />
             )}
@@ -612,27 +623,48 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
             style={{ width: width + 88 }}
             aria-hidden="true"
           >
-            <small className="velLabel">VEL</small>
+            <div className="velLabel">
+              <span>VELOCITY</span>
+              <small>127 · 64 · 0</small>
+            </div>
             <div className="velTrack" style={{ width }}>
-              {(ghost || score).notes.map((n, idx) => {
-                const hPct = Math.max(15, Math.round((n.velocity / 127) * 100));
+              {(ghost || score).notes.map((n, idx, arr) => {
+                const hPct = Math.max(18, Math.round((n.velocity / 127) * 76));
+                const sameTickOrder = arr
+                  .slice(0, idx)
+                  .filter((prev) => prev.tick === n.tick).length;
                 return (
                   <span
                     key={idx}
                     className={
-                      "velStalk" + (ids.includes(idx) ? " selected" : "")
+                      "velLollipop" + (ids.includes(idx) ? " selected" : "")
                     }
                     style={{
-                      left: `${(n.tick / total) * 100}%`,
+                      left: `calc(${(n.tick / total) * 100}% + ${sameTickOrder * 24}px)`,
                       height: `${hPct}%`,
                     }}
-                    title={`${name(n.pitch)} · Velocity ${n.velocity}`}
-                  />
+                  >
+                    <b className="velValue">{n.velocity}</b>
+                    <em className="velDot" />
+                  </span>
                 );
               })}
             </div>
           </div>
         </div>
+        {chosen && (
+          <div className="atelierRollStatusBar" aria-hidden="true">
+            <span>
+              NỐT ĐANG CHỌN: <b>{name(chosen.pitch)}</b>
+            </span>
+            <span>Bắt đầu: tick {chosen.tick}</span>
+            <span>Độ dài: {chosen.length} tick</span>
+            <span>Velocity: {chosen.velocity}</span>
+            {!bass && harmony.roles.get(chosen.pitch) && (
+              <span>Quãng: {harmony.roles.get(chosen.pitch)}</span>
+            )}
+          </div>
+        )}
         <div className="tools">
           <button aria-pressed={multi} onClick={() => toggle(!multi)}>
             Chọn nhiều

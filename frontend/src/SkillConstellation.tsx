@@ -1,51 +1,34 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Sparkles, Compass, Clock, ShieldCheck, RotateCcw } from "lucide-react";
 import type { Lesson } from "./models";
 
-type GenreId = "all" | "vpop" | "ballad" | "rnb" | "trap";
+type GenreId = "all" | "vpop" | "rnb" | "trap" | "ballad";
 
 const GENRE_ROUTES: {
   id: GenreId;
   label: string;
-  hint: string;
   keywords: RegExp;
-  recommendedGoal: string;
 }[] = [
-  {
-    id: "all",
-    label: "Toàn chòm sao",
-    hint: "Nhìn tổng thể mạch tiên quyết giữa các miền kỹ năng từ nền tảng đến hoàn thiện.",
-    keywords: /.*/,
-    recommendedGoal: "",
-  },
+  { id: "all", label: "Tất cả", keywords: /.*/ },
   {
     id: "vpop",
     label: "Pop / V-Pop",
-    hint: "Tập trung cấu trúc Verse–Chorus, giọng hát rõ lời, cân bằng EQ/Nén và độ lớn bản xuất.",
     keywords: /signal|gain|eq|comp|vocal|hook|arrange|pop|chorus|mix|master|stereo|pan|reverb/i,
-    recommendedGoal: "vocal_mix",
   },
   {
     id: "rnb",
     label: "R&B / Neo-Soul",
-    hint: "Tập trung cảm giác groove thả sau phách, hợp âm mở rộng, xếp bè piano và không gian ấm.",
     keywords: /groove|triad|chord|harm|voic|piano|pocket|swing|rnb|vocal|delay|reverb|bass/i,
-    recommendedGoal: "piano_triads",
   },
   {
     id: "trap",
     label: "Melodic Trap",
-    hint: "Tập trung lập trình trống 1/16, hi-hat roll, chỉnh tông & kiểm soát đuôi 808 không đè kick.",
     keywords: /midi|beat|drum|groove|808|bass|sub|kick|sidechain|clip|limit|trap|low/i,
-    recommendedGoal: "bass_808",
   },
   {
     id: "ballad",
     label: "Pop Ballad",
-    hint: "Tập trung piano đệm, chuyển động động lực (dynamics), chiều sâu reverb và vocal giàu cảm xúc.",
     keywords: /piano|triad|chord|melod|dynamic|vocal|reverb|ballad|arrange|tempo/i,
-    recommendedGoal: "piano_triads",
   },
 ];
 
@@ -60,7 +43,7 @@ export function SkillConstellation({
 }) {
   const [genre, setGenre] = useState<GenreId>("all");
   const [selectedId, setSelectedId] = useState<string>(
-    () => resumeId || activeGoal || lessons[0]?.id || "",
+    () => activeGoal || resumeId || lessons[0]?.id || "",
   );
 
   const { columns, nodeMap, edges, highlightedIds, svgHeight, svgWidth } =
@@ -87,17 +70,22 @@ export function SkillConstellation({
       }
 
       const cols: Lesson[][] = Array.from({ length: 6 }, () => []);
-      for (const l of lessons) {
-        cols[getDepth(l.id)].push(l);
-      }
+      for (const l of lessons) cols[getDepth(l.id)].push(l);
       const nonEmptyCols = cols.filter((c) => c.length > 0);
       const maxRows = Math.max(1, ...nonEmptyCols.map((c) => c.length));
-      const rowStep = 26;
-      const colStep = 172;
+
+      const rowStep = 50;
+      const colStep = 148;
       const padX = 76;
-      const padY = 38;
-      const width = Math.max(760, padX * 2 + Math.max(1, nonEmptyCols.length - 1) * colStep);
-      const height = Math.max(250, padY * 2 + Math.max(0, maxRows - 1) * rowStep);
+      const padY = 58;
+      const width = Math.max(
+        680,
+        padX * 2 + Math.max(1, nonEmptyCols.length - 1) * colStep,
+      );
+      const height = Math.max(
+        340,
+        padY + 36 + Math.max(0, maxRows - 1) * rowStep,
+      );
 
       const coords = new Map<
         string,
@@ -105,17 +93,16 @@ export function SkillConstellation({
       >();
 
       nonEmptyCols.forEach((colLessons, colIdx) => {
-        const display = colLessons;
-        const count = display.length;
-        const usableH = height - padY * 2;
-        display.forEach((l, rowIdx) => {
+        const count = colLessons.length;
+        const usableH = height - padY - 38;
+        colLessons.forEach((l, rowIdx) => {
           const x =
             nonEmptyCols.length === 1
               ? width / 2
               : padX + (colIdx * (width - padX * 2)) / (nonEmptyCols.length - 1);
           const y =
             count === 1
-              ? height / 2
+              ? padY + usableH / 2
               : padY + (rowIdx * usableH) / (count - 1);
           coords.set(l.id, { x, y, lesson: l, col: colIdx });
         });
@@ -142,12 +129,17 @@ export function SkillConstellation({
         }
       } else if (selectedId && byId.has(selectedId)) {
         addWithAncestors(selectedId);
-        for (const l of lessons) {
-          if (l.prerequisites.includes(selectedId)) focusSet.add(l.id);
-        }
       }
 
-      const links: { from: string; to: string; x1: number; y1: number; x2: number; y2: number; hot: boolean }[] = [];
+      const links: {
+        from: string;
+        to: string;
+        x1: number;
+        y1: number;
+        x2: number;
+        y2: number;
+        hot: boolean;
+      }[] = [];
       for (const l of lessons) {
         const target = coords.get(l.id);
         if (!target) continue;
@@ -177,22 +169,16 @@ export function SkillConstellation({
       };
     }, [lessons, genre, selectedId]);
 
-  const inspected =
-    nodeMap.get(selectedId)?.lesson || lessons[0];
-  const currentGenre = GENRE_ROUTES.find((g) => g.id === genre)!;
-
   if (!lessons.length) return null;
+  const inspectedEntry =
+    nodeMap.get(selectedId) || Array.from(nodeMap.values())[0];
+  const inspected = inspectedEntry?.lesson || lessons[0];
+  const tierNum = (inspectedEntry?.col ?? 0) + 1;
 
   return (
-    <div className="constellationWrap">
-      <div className="constellationTop">
-        <div>
-          <b className="constellationEyebrow">
-            <Compass aria-hidden="true" /> CHÒM SAO {lessons.length} KỸ NĂNG ·{" "}
-            {columns.length} TẦNG TIÊN QUYẾT
-          </b>
-          <p className="constellationHint">{currentGenre.hint}</p>
-        </div>
+    <div className="atelierConstellation">
+      {/* Top Genre Filter Pills */}
+      <div className="atelierGenreRow">
         <div
           className="genrePills"
           role="group"
@@ -212,177 +198,223 @@ export function SkillConstellation({
         </div>
       </div>
 
-      <div className="constellationLegend" aria-hidden="true">
-        <span>
-          <i className="nodeDot idle" /> Chưa học
-        </span>
-        <span>
-          <i className="nodeDot steps" /> Đủ 3 bước
-        </span>
-        <span>
-          <i className="nodeDot confirmed" /> Có minh chứng
-        </span>
-        <span>
-          <i className="nodeDot due" /> Đến hạn ôn
-        </span>
-      </div>
-
-      <div className="constellationViewport">
-        <svg
-          className="constellationSvg"
-          viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-          role="img"
-          aria-label="Sơ đồ kết nối các bài học kỹ năng sản xuất âm nhạc"
-        >
-          <defs>
-            <linearGradient id="cableHot" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#5ce1ff" />
-              <stop offset="55%" stopColor="#b892ff" />
-              <stop offset="100%" stopColor="#5ef0c4" />
-            </linearGradient>
-          </defs>
-
-          {columns.map((_, idx) => {
-            const x =
-              columns.length === 1
-                ? svgWidth / 2
-                : 76 + (idx * (svgWidth - 152)) / (columns.length - 1);
-            return (
-              <g key={idx} aria-hidden="true">
-                <line
-                  x1={x}
-                  y1={16}
-                  x2={x}
-                  y2={svgHeight - 16}
-                  stroke="rgba(116, 156, 218, 0.1)"
-                  strokeDasharray="3 5"
-                />
-                <text
-                  x={x}
-                  y={18}
-                  textAnchor="middle"
-                  className="constellationTierLabel"
-                >
-                  Tầng {idx + 1}
-                </text>
-              </g>
-            );
-          })}
-
-          {edges.map((e) => {
-            const midX = (e.x1 + e.x2) / 2;
-            const d = `M ${e.x1} ${e.y1} C ${midX} ${e.y1}, ${midX} ${e.y2}, ${e.x2} ${e.y2}`;
-            return (
-              <path
-                key={e.from + "->" + e.to}
-                d={d}
-                fill="none"
-                stroke={
-                  e.hot ? "url(#cableHot)" : "rgba(114, 148, 204, 0.18)"
-                }
-                strokeWidth={e.hot ? 2.2 : 1.1}
-                opacity={
-                  genre !== "all" && !e.hot ? 0.25 : 1
-                }
-              />
-            );
-          })}
-
-          {Array.from(nodeMap.values()).map(({ x, y, lesson }) => {
-            const isSelected = inspected?.id === lesson.id;
-            const isHot =
-              highlightedIds.size === 0 || highlightedIds.has(lesson.id);
-            const dimmed = genre !== "all" && !isHot;
-            const fill = lesson.due
-              ? "#ffb07c"
-              : lesson.confirmed
-                ? "#5ef0c4"
-                : lesson.steps >= 3
-                  ? "#5ce1ff"
-                  : lesson.steps > 0
-                    ? "#c29eff"
-                    : "#344868";
-
-            return (
-              <g
-                key={lesson.id}
-                transform={`translate(${x}, ${y})`}
-                className={
-                  "constellationOrb" +
-                  (isSelected ? " selected" : "") +
-                  (dimmed ? " dimmed" : "")
-                }
-                onClick={() => setSelectedId(lesson.id)}
-                style={{ cursor: "pointer" }}
-              >
-                {(isSelected || lesson.confirmed || lesson.due) && (
-                  <circle
-                    r={isSelected ? 14 : 11}
-                    fill="none"
-                    stroke={fill}
-                    strokeWidth={isSelected ? 2 : 1.4}
-                    opacity={isSelected ? 0.85 : 0.45}
-                  />
-                )}
-                <circle
-                  r={isSelected ? 7.5 : 5.8}
-                  fill={fill}
-                  stroke="#0b1220"
-                  strokeWidth="1.6"
-                />
-                {isSelected && (
-                  <text
-                    y={-17}
-                    textAnchor="middle"
-                    className="constellationNodeText"
-                  >
-                    {lesson.title.slice(0, 26)}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {inspected && (
-        <div className="constellationInspector">
-          <div className="inspectorInfo">
-            <div className="inspectorBadges">
-              <span className="inspLevel">{inspected.level}</span>
-              <span className="inspMeta">
-                <Clock aria-hidden="true" /> {inspected.minutes} phút
+      {/* Split Master-Detail Grid (Matches Image 2) */}
+      <div className="atelierMapSplit">
+        <div className="atelierMapCanvasWrap">
+          <div className="constellationLegend" aria-hidden="true">
+            <span>
+              <i className="ringIcon idle" /> Chưa học
+            </span>
+            <span>
+              <i className="ringIcon practiced" /> Đã luyện 3/3
+            </span>
+            <span>
+              <i className="ringIcon confirmed" /> Có minh chứng
+            </span>
+            {lessons.some((l) => l.due) && (
+              <span>
+                <i className="ringIcon due" /> Đến hạn ôn
               </span>
-              {inspected.confirmed ? (
-                <span className="inspState mint">
-                  <ShieldCheck aria-hidden="true" /> Có minh chứng
-                </span>
-              ) : inspected.due ? (
-                <span className="inspState peach">
-                  <RotateCcw aria-hidden="true" /> Đến hạn ôn
-                </span>
-              ) : (
-                <span className="inspState">
-                  <Sparkles aria-hidden="true" /> {inspected.steps}/3 bước
-                </span>
-              )}
-            </div>
-            <strong>{inspected.title}</strong>
-            <p>{inspected.objective}</p>
-            {inspected.prerequisites.length > 0 && (
-              <small>
-                Tiên quyết:{" "}
-                {inspected.prerequisites
-                  .map((pid) => lessons.find((x) => x.id === pid)?.title || pid)
-                  .join(" → ")}
+            )}
+          </div>
+
+          <div className="constellationViewport">
+            <svg
+              className="constellationSvg"
+              viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+              role="img"
+              aria-label="Sơ đồ kết nối các bài học kỹ năng sản xuất âm nhạc"
+            >
+              <defs>
+                <linearGradient id="goldCable" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#c7a067" />
+                  <stop offset="60%" stopColor="#e8cb9a" />
+                  <stop offset="100%" stopColor="#f5e4c3" />
+                </linearGradient>
+                <radialGradient id="goldHalo">
+                  <stop offset="0%" stopColor="#e8cb9a" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#d6b27c" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              {/* Subtle Architectural Column Stripes & Tier Headers */}
+              {columns.map((_, idx) => {
+                const colW = svgWidth / columns.length;
+                const cx =
+                  columns.length === 1
+                    ? svgWidth / 2
+                    : 76 + (idx * (svgWidth - 152)) / (columns.length - 1);
+                return (
+                  <g key={idx} aria-hidden="true">
+                    {idx % 2 === 1 && (
+                      <rect
+                        x={idx * colW}
+                        y={0}
+                        width={colW}
+                        height={svgHeight}
+                        fill="rgba(255, 255, 255, 0.014)"
+                      />
+                    )}
+                    <text
+                      x={cx}
+                      y={22}
+                      textAnchor="middle"
+                      className="constellationTierLabel"
+                    >
+                      TẦNG {idx + 1}
+                    </text>
+                    <line
+                      x1={cx}
+                      y1={32}
+                      x2={cx}
+                      y2={svgHeight - 16}
+                      stroke="rgba(255, 255, 255, 0.045)"
+                    />
+                  </g>
+                );
+              })}
+
+              {/* Bezier Signal Cables */}
+              {edges.map((e) => {
+                const midX = (e.x1 + e.x2) / 2;
+                const d = `M ${e.x1} ${e.y1} C ${midX} ${e.y1}, ${midX} ${e.y2}, ${e.x2} ${e.y2}`;
+                return (
+                  <path
+                    key={e.from + "->" + e.to}
+                    d={d}
+                    fill="none"
+                    stroke={
+                      e.hot ? "url(#goldCable)" : "rgba(255, 255, 255, 0.11)"
+                    }
+                    strokeWidth={e.hot ? 1.9 : 1}
+                    opacity={genre !== "all" && !e.hot ? 0.22 : 1}
+                  />
+                );
+              })}
+
+              {/* Skill Ring Nodes + Label Underneath */}
+              {Array.from(nodeMap.values()).map(({ x, y, lesson }) => {
+                const isSelected = inspected.id === lesson.id;
+                const isHot =
+                  highlightedIds.size === 0 || highlightedIds.has(lesson.id);
+                const dimmed = genre !== "all" && !isHot;
+                const ringStroke =
+                  isSelected || lesson.confirmed || lesson.due
+                    ? "#d6b27c"
+                    : lesson.steps >= 3
+                      ? "#e4e4e7"
+                      : "#52525b";
+                const shortLabel =
+                  lesson.title.length > 21
+                    ? lesson.title.slice(0, 20) + "…"
+                    : lesson.title;
+
+                return (
+                  <g
+                    key={lesson.id}
+                    transform={`translate(${x}, ${y})`}
+                    className={
+                      "constellationOrb" +
+                      (isSelected ? " selected" : "") +
+                      (dimmed ? " dimmed" : "")
+                    }
+                    onClick={() => setSelectedId(lesson.id)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    {isSelected && <circle r="22" fill="url(#goldHalo)" />}
+                    <circle
+                      r={isSelected ? 11 : 9}
+                      fill="#0d0d10"
+                      stroke={ringStroke}
+                      strokeWidth={isSelected ? 2 : 1.5}
+                    />
+                    {(isSelected || lesson.confirmed) && (
+                      <circle
+                        r={isSelected ? 5 : 4}
+                        fill="#e6c796"
+                      />
+                    )}
+                    {!isSelected && !lesson.confirmed && lesson.steps > 0 && (
+                      <circle
+                        r="3.2"
+                        fill={lesson.due ? "#d6b27c" : "#d4d4dc"}
+                      />
+                    )}
+                    <text
+                      y={isSelected ? 24 : 21}
+                      textAnchor="middle"
+                      className={
+                        "constellationCaption" +
+                        (isSelected ? " activeCaption" : "")
+                      }
+                    >
+                      {shortLabel}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
+        {/* Right Sticky Inspector Card (Matches Image 2 Drawer) */}
+        <aside className="atelierInspectorCard" aria-label="Chi tiết kỹ năng đang chọn">
+          <span className="inspectorTierBadge">
+            ● TẦNG {tierNum} · {inspected.level.toUpperCase()}
+          </span>
+          <h3>{inspected.title}</h3>
+          <small className="inspectorSubMeta">
+            {inspected.minutes} phút · {inspected.level}
+          </small>
+
+          <div className="inspectorSection">
+            <span className="inspectorLabel">TIÊN QUYẾT</span>
+            {inspected.prerequisites.length > 0 ? (
+              <div className="prereqChips">
+                {inspected.prerequisites.map((pid) => {
+                  const pre = lessons.find((x) => x.id === pid);
+                  return (
+                    <button
+                      key={pid}
+                      type="button"
+                      className="prereqChip"
+                      onClick={() => setSelectedId(pid)}
+                    >
+                      {pre?.title || pid}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <small className="prereqNone">
+                Kỹ năng nền tảng · Không yêu cầu bài trước
               </small>
             )}
           </div>
-          <Link className="constellationGo" to={"/learn/" + inspected.id}>
-            Khám phá bài này →
+
+          <div className="inspectorSection">
+            <span className="inspectorLabel">MỤC TIÊU</span>
+            <p>{inspected.objective}</p>
+          </div>
+
+          <div className="inspectorFootStats">
+            <span>
+              Tiến độ: <b>{inspected.steps}/3 bước</b>
+            </span>
+            <span className="goldText">
+              {inspected.confirmed
+                ? "Có minh chứng"
+                : inspected.due
+                  ? "Đến hạn ôn"
+                  : "Thực hành DAW"}
+            </span>
+          </div>
+
+          <Link className="atelierInspectorCta" to={"/learn/" + inspected.id}>
+            Mở bài học →
           </Link>
-        </div>
-      )}
+        </aside>
+      </div>
     </div>
   );
 }

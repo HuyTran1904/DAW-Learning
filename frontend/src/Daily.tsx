@@ -834,55 +834,55 @@ export function Daily({ data }: { data: Library }) {
         </section>
         <section className="coach">
           <h2>
-            <svg className="robot" viewBox="0 0 80 68" aria-hidden="true">
+            <svg className="robot atelierEmblem" viewBox="0 0 180 72" aria-hidden="true">
               <defs>
-                <linearGradient id="visor" x2="0.7" y2="1">
-                  <stop stopColor="#e4ffff" />
-                  <stop offset=".34" stopColor="#82e4ff" />
-                  <stop offset=".67" stopColor="#aba5ff" />
-                  <stop offset="1" stopColor="#eda6ff" />
+                <linearGradient id="emblemGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#d6b27c" stopOpacity="0.08" />
+                  <stop offset="50%" stopColor="#f0d5a8" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#d6b27c" stopOpacity="0.08" />
                 </linearGradient>
               </defs>
-              <path
-                d="M40 16V6M12 35Q12 10 40 10T68 35"
-                stroke="url(#visor)"
+              <rect
+                x="1"
+                y="1"
+                width="178"
+                height="70"
+                rx="8"
+                fill="#09090c"
+                stroke="rgba(214, 178, 124, 0.22)"
+              />
+              {[-20, -12, -5, 5, 12, 20].map((amp, i) => (
+                <path
+                  key={i}
+                  d={`M 14 36 C 54 ${36 + amp * 1.45}, 72 ${36 - amp * 1.9}, 90 36 C 108 ${36 + amp * 1.9}, 126 ${36 - amp * 1.45}, 166 36`}
+                  fill="none"
+                  stroke="url(#emblemGold)"
+                  strokeWidth={Math.abs(amp) < 8 ? "1.15" : "0.75"}
+                />
+              ))}
+              <circle
+                cx="90"
+                cy="36"
+                r="22"
                 fill="none"
-                strokeWidth="3"
+                stroke="rgba(214, 178, 124, 0.35)"
+                strokeWidth="0.9"
               />
-              <circle cx="40" cy="5" r="4" fill="var(--lav)" />
-              <rect
-                x="5"
-                y="30"
-                width="70"
-                height="18"
-                rx="7"
-                fill="url(#visor)"
-              />
-              <rect
-                x="13"
-                y="16"
-                width="54"
-                height="46"
-                rx="19"
-                fill="url(#visor)"
-              />
-              <rect
-                x="19"
-                y="23"
-                width="42"
-                height="30"
-                rx="13"
-                fill="#0d1c39"
-                stroke="#d1efff"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M30 34v5m20-5v5m-14 4q4 4 8 0"
-                stroke="#9ce1eb"
-                strokeLinecap="round"
-                strokeWidth="3"
-                fill="none"
-              />
+              {[-18, -14, -10, -6, -3, 0, 3, 6, 10, 14, 18].map((dx, idx) => {
+                const h = 24 - Math.abs(dx) * 1.05;
+                return (
+                  <line
+                    key={idx}
+                    x1={90 + dx}
+                    y1={36 - h / 2}
+                    x2={90 + dx}
+                    y2={36 + h / 2}
+                    stroke={dx === 0 ? "#fff5e0" : "#d6b27c"}
+                    strokeWidth={dx === 0 ? "1.8" : "1.3"}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
             </svg>
             AI Coach
           </h2>

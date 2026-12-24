@@ -8,6 +8,7 @@ import { Cover } from "./Cover";
 import {
   RadialGauge,
   HeroGrooveStrip,
+  AtelierLoungeBento,
   WeeklyHeatStrip,
   DomainMasteryGrid,
 } from "./ProgressShowcase";
@@ -82,10 +83,11 @@ function ClapHeroCard({
   targetScore: Score;
   draftScore: Score;
 }) {
-  const { play, playing, position } = usePlayer();
+  const { play, playing, position, level } = usePlayer();
+  const offsetMs = ((clapCell - 13) * 600) / 4;
   return (
-    <section className="hero">
-      <div>
+    <section className="hero atelierHeroSplit">
+      <div className="heroMainPane">
         <b>
           {reviewClap
             ? "ĐẾN HẠN ÔN"
@@ -93,8 +95,8 @@ function ClapHeroCard({
               ? "TIẾP TỤC · BƯỚC " + (draftStep + 1)
               : "BÀI ĐẦU TIÊN"}{" "}
           ·{" "}
-          {expectedMinutes ? "Dự kiến " + expectedMinutes + " phút · " : ""}
-          100 BPM
+          {expectedMinutes ? expectedMinutes + " PHÚT · " : ""}
+          100.0 BPM
         </b>
         <h2>{title}</h2>
         <p>
@@ -115,17 +117,28 @@ function ClapHeroCard({
           playing={!!playing}
           position={position}
         />
-        <div className="tools">
+        <div className="tools heroFooterBar">
           {launch}
           <button
+            className="ghostListenBtn"
             aria-pressed={!!playing}
             onClick={() => play(targetScore, "Mẫu", true)}
           >
             {playing ? "Dừng mẫu" : "Nghe mẫu"}
           </button>
+          {expectedMinutes && (
+            <small className="heroDurationTag" aria-hidden="true">
+              {expectedMinutes}:00
+            </small>
+          )}
         </div>
       </div>
-      <Cover active={!!playing} position={position} />
+      <Cover
+        active={!!playing}
+        position={position}
+        level={level}
+        offsetMs={reviewClap ? 0 : active ? offsetMs : 150}
+      />
     </section>
   );
 }
@@ -308,27 +321,27 @@ export function App({ store, label }: { store: Store; label: string }) {
   return (
     <>
       <aside>
-        <strong>
+        <strong className="atelierBrand">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs>
-              <linearGradient id="brandWave">
-                <stop stopColor="#80c8dc" />
-                <stop offset="1" stopColor="#c3a7ed" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M1 20h5l4-8 5 17 5-25 5 31 5-21 4 6h5"
-              fill="none"
-              stroke="url(#brandWave)"
-              strokeWidth="2.6"
-              strokeLinejoin="round"
-              strokeLinecap="round"
+            <circle
+              cx="20"
+              cy="20"
+              r="17.5"
+              fill="#0f0f12"
+              stroke="#d6b27c"
+              strokeOpacity="0.65"
+              strokeWidth="1.3"
             />
+            <line x1="13" y1="24" x2="13" y2="17" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
+            <line x1="17.6" y1="26" x2="17.6" y2="12" stroke="#f4f4f6" strokeWidth="2" strokeLinecap="round" />
+            <line x1="22.3" y1="25" x2="22.3" y2="15" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
+            <line x1="27" y1="23" x2="27" y2="18" stroke="#a1a1aa" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <span>
-            DAW Learning<small>Studio · {STUDIO_VERSION}</small>
+            DAW LEARNING<small title={"Studio " + STUDIO_VERSION}>ATELIER</small>
           </span>
         </strong>
+        <small className="sidebarLabel navGroupLabel">Điều hướng</small>
         <nav>
           {tabs.map(([path, name, Icon]) => (
             <NavLink key={path} to={"/" + path}>
@@ -338,7 +351,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           ))}
         </nav>
         <div className="practiceExtras">
-          <small className="sidebarLabel">Phòng thực hành nhanh</small>
+          <small className="sidebarLabel">Công cụ Studio</small>
           <Link to="/practice/ear">
             <Headphones />
             Luyện tai
@@ -441,19 +454,29 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/today"
             element={
               <>
-                <h1>Hôm nay</h1>
+                <div className="loungeTopBar">
+                  <div>
+                    <small className="loungeEyebrow" aria-hidden="true">
+                      PRIVATE STUDIO LOUNGE · HÔM NAY
+                    </small>
+                    <h1>Hôm nay</h1>
+                  </div>
+                  <small className="loungeSpecs" aria-hidden="true">
+                    100.0 BPM · 4/4 · −14.0 LUFS
+                  </small>
+                </div>
                 <div className="todayGrid">
                   {nextLesson || free ? (
-                    <section className="hero">
-                      <div>
+                    <section className="hero atelierHeroSplit">
+                      <div className="heroMainPane">
                         <b>
                           {nextLesson
-                            ? "Bài theo lộ trình · Dự kiến " +
+                            ? "BÀI THEO LỘ TRÌNH · " +
                               nextLesson.minutes +
-                              " phút · " +
+                              " PHÚT · " +
                               nextLesson.steps +
-                              "/3 bước"
-                            : "Tự luyện"}
+                              "/3 BƯỚC"
+                            : "TỰ LUYỆN · CONSOLE ABX"}
                         </b>
                         <h2>
                           {nextLesson?.title ||
@@ -467,7 +490,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                         </p>
                         {launch}
                       </div>
-                      <Cover />
+                      <Cover mode="lesson" />
                     </section>
                   ) : (
                     <ClapHeroCard
@@ -482,29 +505,38 @@ export function App({ store, label }: { store: Store; label: string }) {
                       draftScore={data.draft.score}
                     />
                   )}
-                  <section className="plan">
-                    <div className="planHeaderRow">
-                      <h2>
-                        <CalendarDays /> Kế hoạch hôm nay
-                      </h2>
+                  <section className="plan atelierPlanCard">
+                    <h2>Kế hoạch hôm nay</h2>
+                    <div className="planRingBanner">
                       <RadialGauge
                         value={completed}
                         max={4}
-                        tone="mint"
+                        tone="gold"
                         label={`${completed}/4`}
                       />
+                      <div>
+                        <strong>{completed * 25}% hoàn thành</strong>
+                        <p className="planTip">{nextStep}</p>
+                      </div>
                     </div>
                     <progress
                       aria-label="Số bước luyện hôm nay"
                       value={completed}
                       max={4}
                     />
-                    <Link to="/practice/clap">
-                      Sửa đúng clap{" "}
+                    <Link
+                      to="/practice/clap"
+                      className={data.rewards.clap_today ? "planDone" : ""}
+                    >
+                      <span>Sửa đúng clap</span>
                       <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
                     </Link>
-                    <Link to="/practice" state={{ advance: true }}>
-                      Luyện nghe EQ · ABX{" "}
+                    <Link
+                      to="/practice"
+                      state={{ advance: true }}
+                      className={data.rewards.eq_today === 3 ? "planDone" : ""}
+                    >
+                      <span>Luyện nghe EQ · ABX</span>
                       <b>
                         {data.rewards.eq_today === 3 ? "✓ " : ""}
                         {data.rewards.eq_today}/3
@@ -512,16 +544,17 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                     {data.rewards.review && (
                       <Link to="/practice/clap">
-                        {data.rewards.review_due
-                          ? "Đến hạn ôn clap"
-                          : "Lịch ôn clap"}{" "}
-                        · {data.rewards.review}
+                        <span>
+                          {data.rewards.review_due
+                            ? "Đến hạn ôn clap"
+                            : "Lịch ôn clap"}{" "}
+                          · {data.rewards.review}
+                        </span>
                       </Link>
                     )}
                     {due && due.id !== nextLesson?.id && (
                       <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>
                     )}
-                    <p className="planTip">{nextStep}</p>
                     <small>Tự ghi hôm nay · {data.today ?? 0} phút</small>
                     <Journal data={data} refresh={reload} />
                   </section>
@@ -562,13 +595,15 @@ export function App({ store, label }: { store: Store; label: string }) {
                     <ChevronRight />
                   </Link>
                 )}
-                <h3>Góc tự luyện</h3>
-                <div className="homeLinks">
+                <AtelierLoungeBento
+                  latest={latest}
+                  streak={data.rewards.streak}
+                />
+                <div className="homeLinks atelierCompactLinks">
                   <Link to="/progress/calendar" className="row">
                     <CalendarDays />
                     Lịch học ngày và tuần <ChevronRight />
                   </Link>
-
                   <Link className="row" to="/learn">
                     <Map />
                     Hành trình của tôi
@@ -577,21 +612,6 @@ export function App({ store, label }: { store: Store; label: string }) {
                   <Link className="row" to="/progress">
                     <ChartNoAxesColumn />
                     Nhật ký luyện tập
-                    <ChevronRight />
-                  </Link>
-                  <Link className="row" to="/studio/analyze">
-                    <SlidersHorizontal />
-                    AI MixCoach &amp; Đo âm thanh
-                    <ChevronRight />
-                  </Link>
-                  <Link className="row" to="/learn/song">
-                    <Piano />
-                    Làm bài nhạc đầu tiên
-                    <ChevronRight />
-                  </Link>
-                  <Link className="row" to="/practice/ear">
-                    <Headphones />
-                    Phòng luyện tai chuyên sâu
                     <ChevronRight />
                   </Link>
                 </div>

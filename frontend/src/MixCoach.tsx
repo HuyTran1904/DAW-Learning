@@ -890,11 +890,47 @@ export function MixCoach({
             </div>
           ) : (
             <>
-              {answer.explanation && <p>{answer.explanation}</p>}
-              {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
-              <p className="firstAction">{blind
-                ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
-                : answer.style_focus ? answer.mix_prompt : answer.next_action}</p>
+              {answer.explanation && (
+                <div className="atelierEvidenceBox">
+                  <small className="evidenceEyebrow" aria-hidden="true">
+                    BẰNG CHỨNG &amp; GIỚI HẠN ÂM HỌC
+                  </small>
+                  <p>{answer.explanation}</p>
+                  {!!(answer.limitations ?? []).length && (
+                    <small className="evidenceLimitPreview" aria-hidden="true">
+                      Giới hạn: {answer.limitations![0]}
+                    </small>
+                  )}
+                </div>
+              )}
+              {answer.scope !== "missing" && (
+                <div className="atelierActionHeader">
+                  <small>HÀNH ĐỘNG TRONG DAW</small>
+                  {!blind && daw === "FL Studio" && (
+                    <span className="flKeycapsRow" aria-hidden="true">
+                      {/playlist|pattern|clip/i.test(answer.next_action) && (
+                        <kbd>F5</kbd>
+                      )}
+                      {/channel rack|step/i.test(answer.next_action) && (
+                        <kbd>F6</kbd>
+                      )}
+                      {/piano roll|nốt|hợp âm|velocity/i.test(
+                        answer.next_action,
+                      ) && <kbd>F7</kbd>}
+                      {/mixer|insert|eq|fader|mono|kênh/i.test(
+                        answer.next_action,
+                      ) && <kbd>F9</kbd>}
+                    </span>
+                  )}
+                </div>
+              )}
+              <p className="firstAction">
+                {blind
+                  ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
+                  : answer.style_focus
+                    ? answer.mix_prompt
+                    : answer.next_action}
+              </p>
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (

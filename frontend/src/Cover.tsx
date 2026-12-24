@@ -1,157 +1,132 @@
-const pads = ["#67eeff", "#598aff", "#a375ff", "#ff9a6a"];
-// Decorative MIDI controller. Its LEDs don't represent recorded events.
+// Architectural Studio Hardware Cluster (Rotary Timing Dial + 8-Segment dBFS Meter)
+// Replaces the legacy decorative keyboard illustration on /today Hero.
 export function Cover({
   active = false,
   position = 0,
+  level = 0,
+  offsetMs = 150,
+  mode = "clap",
 }: {
   active?: boolean;
   position?: number;
+  level?: number;
+  offsetMs?: number;
+  mode?: "clap" | "lesson";
 } = {}) {
-  const pulse = active ? Math.floor(position * 8) % 8 : -1;
+  // Angle in degrees: 0 ms = 0 deg (12 o'clock), +150 ms = -38 deg, or sweep gently while playing
+  const baseAngle =
+    mode === "lesson"
+      ? 24
+      : Math.max(-55, Math.min(55, -(offsetMs / 150) * 36));
+  const liveWobble = active ? Math.sin(position * Math.PI * 8) * 8 : 0;
+  const angle = baseAngle + liveWobble;
+
+  // 8 vertical meter bars (emerald -> champagne gold)
+  const resting = [0.24, 0.34, 0.46, 0.58, 0.7, 0.82, 0.68, 0.52];
+  const bars = resting.map((r, idx) => {
+    if (!active) return r;
+    const dynamic = Math.min(
+      1,
+      Math.max(0.16, level * 2.4 * (0.65 + 0.35 * Math.sin(position * 24 + idx))),
+    );
+    return Math.max(0.18, Math.min(1, dynamic * (0.55 + idx * 0.07)));
+  });
+  const readoutDb = active
+    ? (20 * Math.log10(Math.max(0.05, Math.min(0.98, level * 1.9)))).toFixed(1)
+    : "-3.2";
+
   return (
-    <svg
-      className={"cover" + (active ? " coverLive" : "")}
-      aria-hidden="true"
-      viewBox="0 0 460 245"
-    >
-      <defs>
-        {Object.entries({
-          chassis: ["#718cc2", "#314261", "#151d31", "#423469"],
-          key: ["#7887ac", "#d8eeff", "#f5f5ff", "#ada7e7"],
-          knob: ["#a9bbe2", "#46537a", "#20283c", "#12182d"],
-          rim: ["#55fcff", "#789afa", "#996bff", "#f68eff"],
-        }).map(([id, colors]) => (
-          <linearGradient id={id} key={id} x2={id === "key" ? 0 : 0.9} y2="1">
-            {colors.map((color, i) => (
-              <stop key={color} offset={i / 3} stopColor={color} />
-            ))}
-          </linearGradient>
-        ))}
-        <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="5" />
-        </filter>
-      </defs>
-      <g fill="none" stroke="url(#rim)">
-        {Array.from({ length: 14 }, (_, i) => (
-          <path
-            key={i}
-            opacity={0.65 - i * 0.04}
-            d={`M-50 ${110 + i * 5} Q 31 ${17 + i * 2} 85 114 T 250 110 S 360 ${-45 + i * 9} 510 ${80 + i * 5}`}
-          />
-        ))}
-      </g>
-      {Array.from({ length: 45 }, (_, i) => (
-        <circle
-          key={i}
-          cx={(i * 73) % 453}
-          cy={(i * i * 7) % 229}
-          r={i % 4 === 0 ? 1.55 : 0.8}
-          fill={pads[i % 3]}
-        />
-      ))}
-      <g transform="matrix(1 -.18 .26 .82 46 78)">
-        <rect
-          y="17"
-          width="328"
-          height="180"
-          rx="16"
-          fill="url(#rim)"
-          filter="url(#bloom)"
-          opacity=".66"
-        />
-        <rect y="12" width="328" height="180" rx="14" fill="#090f20" />
-        <rect
-          width="328"
-          height="180"
-          rx="14"
-          fill="url(#chassis)"
-          stroke="url(#rim)"
-          strokeWidth="2"
-        />
-        <rect x="9" y="9" width="310" height="162" rx="9" fill="#101728" />
-        <rect
-          x="19"
-          y="19"
-          width="91"
-          height="53"
-          rx="5"
-          fill="#14293f"
-          stroke="#445d82"
-        />
-        {Array.from({ length: 27 }, (_, i) => {
-          const waveShift = active ? position * Math.PI * 6 : 0;
-          const h = 3 + Math.sin(i * 0.43 + waveShift) ** 2 * (active ? 36 : 32);
-          return (
-            <path
-              key={i}
-              d={`M${25 + i * 3} ${45 - h / 2} v${h}`}
-              stroke={pads[Math.floor(i / 10)]}
-              strokeWidth={active ? "2.2" : "1.8"}
-            />
-          );
-        })}
-        {Array.from({ length: 8 }, (_, i) => (
-          <g
-            key={i}
-            transform={`translate(${130 + (i % 4) * 27} ${31 + Math.floor(i / 4) * 32})`}
-          >
-            <circle
-              r="11"
-              fill="#060d19"
-              stroke={pads[i % 3]}
-              strokeDasharray="27 45"
-            />
-            <circle cy="-3" r="10" fill="url(#knob)" />
-            <path
-              d="M0 -11v6"
-              stroke="white"
-              strokeWidth="2"
-              transform={`rotate(${i * 69 - 40})`}
-            />
-          </g>
-        ))}
-        {Array.from({ length: 8 }, (_, i) => (
-          <g
-            key={i}
-            transform={`translate(${228 + (i % 4) * 21} ${21 + Math.floor(i / 4) * 29})`}
-            fill={
-              pulse === i
-                ? "#ffffff"
-                : pads[(i + Math.floor(i / 4)) % 4]
-            }
-          >
-            <rect width="17" height="22" rx="4" filter="url(#bloom)" />
-            <rect width="17" height="22" rx="4" stroke="#ffffff88" />
-          </g>
-        ))}
-        {Array.from({ length: 21 }, (_, i) => (
-          <rect
-            key={i}
-            x={17 + 14 * i}
-            y="85"
-            width="13"
-            height="78"
-            rx="2"
-            fill="url(#key)"
-          />
-        ))}
-        {Array.from(
-          { length: 21 },
-          (_, i) =>
-            ![2, 6].includes(i % 7) && (
-              <rect
+    <div className={"atelierHardware" + (active ? " isLive" : "")} aria-hidden="true">
+      <div className="atelierDialBlock">
+        <svg className="atelierDialSvg" viewBox="0 0 120 120">
+          {Array.from({ length: 24 }, (_, i) => {
+            const deg = i * 15;
+            const highlight = i === 0 || i === 22 || i === 23;
+            return (
+              <line
                 key={i}
-                x={26 + 14 * i}
-                y="85"
-                width="9"
-                height="49"
-                rx="2"
-                fill="#121b31"
-                stroke="#434963"
+                x1="60"
+                y1="10"
+                x2="60"
+                y2={i % 6 === 0 ? "17" : "14"}
+                stroke={
+                  highlight
+                    ? "#d6b27c"
+                    : "rgba(255, 255, 255, 0.2)"
+                }
+                strokeWidth={i % 6 === 0 ? "1.6" : "1.1"}
+                transform={`rotate(${deg} 60 60)`}
               />
-            ),
-        )}
-      </g>
-    </svg>
+            );
+          })}
+          <circle
+            cx="60"
+            cy="60"
+            r="38"
+            fill="#0c0c0f"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth="1.2"
+          />
+          <circle
+            cx="60"
+            cy="60"
+            r="31"
+            fill="none"
+            stroke="rgba(214, 178, 124, 0.16)"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
+          <g transform={`rotate(${angle} 60 60)`}>
+            <line
+              x1="60"
+              y1="60"
+              x2="60"
+              y2="27"
+              stroke="#f4f4f6"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <circle cx="60" cy="27" r="2.2" fill="#d6b27c" />
+          </g>
+          <circle
+            cx="60"
+            cy="60"
+            r="4"
+            fill="#18181c"
+            stroke="#d6b27c"
+            strokeWidth="1.4"
+          />
+        </svg>
+        <div className="atelierDialMeta">
+          <small>{mode === "lesson" ? "PHASE LOCK" : "CLAP OFFSET"}</small>
+          <strong>
+            {mode === "lesson"
+              ? "100.0 BPM"
+              : `${offsetMs > 0 ? "+" : ""}${offsetMs.toFixed(1)} ms`}
+          </strong>
+        </div>
+      </div>
+
+      <div className="atelierMeterBlock">
+        <div className="atelierMeterHead">
+          <small>MỨC TÍN HIỆU</small>
+          <span>{readoutDb} dBFS</span>
+        </div>
+        <div className="atelierMeterBars">
+          {bars.map((h, i) => (
+            <span
+              key={i}
+              className={"atelierBar" + (i >= 5 ? " gold" : " emerald")}
+              style={{ height: `${Math.round(h * 100)}%` }}
+            />
+          ))}
+        </div>
+        <div className="atelierMeterScale">
+          <span>-24</span>
+          <span>-12</span>
+          <span>0</span>
+        </div>
+      </div>
+    </div>
   );
 }
