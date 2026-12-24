@@ -16,28 +16,36 @@ def cases()->list[tuple[str,str]]:
     return [(sid,q) for line in data.decode().splitlines() for sid,*qs in [line.split("|")] for q in qs]
 
 
-def evaluate(daw:str)->dict:
+def evaluate(daw:str,panel:list[tuple[str,str]]|None=None)->dict:
     generation=kb.active()
-    panel=cases()
+    panel=cases() if panel is None else panel
     misses=[]
     failures=[]
     elapsed=[]
     ranks=[]
     primary=0
     invalid=0
+    reranked=0
+    false_refusals=0
     for i,(sid,q) in enumerate(panel):
         start=perf_counter()
-        version,found=kb.search(q,daw=daw)
+        if os.getenv("DAW_RETRIEVAL")=="rerank":
+            from coach import hybrid
+            version,found=hybrid.search(q,kb.DEFAULT,daw=daw)
+        else:
+            version,found=kb.search(q,daw=daw)
         elapsed.append((perf_counter()-start)*1000)
         if generation!=version:
             raise ValueError("generation changed")
         answer=coach(Question(question=q,daw=daw))
+        reranked+=int('MiniLM' in answer.retrieval)
         refs=[s.id.split(":")[0] for s in answer.sources]
         invalid+=sum(ref not in {r["id"] for r in kb.catalog()} or ref in kb.revoked(kb.DEFAULT) for ref in refs)
         if sid=="-":
             if refs or answer.clips or answer.scope=="knowledge":
                 failures.append((i,answer.scope,refs))
             continue
+        false_refusals+=int(not refs)
         primary+=int(bool(refs) and refs[0]==sid)
         rank=next((n for n,row in enumerate(found[:5],1) if row["id"]==sid),0)
         ranks.append(rank)
@@ -47,7 +55,7 @@ def evaluate(daw:str)->dict:
     hits=sum(0<r<=3 for r in ranks)
     mrr=sum(1/r for r in ranks if r)/n
     return dict(generation=generation,daw=daw,n=n,hit1=ranks.count(1),hit3=hits,mrr5=round(mrr,5),
-                primary=primary,invalid=invalid,refusals=len(panel)-n,errors=failures,misses=misses,
+                primary=primary,invalid=invalid,reranked=reranked,false_refusals=false_refusals,refusals=len(panel)-n,errors=failures,misses=misses,
                 p95_ms=round(quantiles(elapsed,n=20)[18],2),peak=peak(),
                 passed=ranks.count(1)>=.85*n and hits>=.92*n and mrr>=.90 and not failures and not invalid)
 

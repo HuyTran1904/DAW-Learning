@@ -1272,3 +1272,7 @@ AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển t
 ## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
 
 Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất nghe lại hoặc giải thích trong phạm vi vòng hiện tại. Sửa lệnh gián tiếp, giữ bản trước, nghe riêng lớp và hoàn tác. Bộ tự soạn 40 họ × 3 bối cảnh, chưa kiểm độc lập. red72 lỗi kiểu unit, unit72 48/120. modes72 4b1c7a đạt 120/120 và 372/372 mỗi chế độ tắt, lỗi và Qwen. Lượt thật 12/12 áp dụng, 339 quy tắc, 21 hỏi lại. Không cải thiện hay làm sai thêm so với tắt. dialog72 giữ 120/120. guard72 263 PASS, web72, show72, pc72 2, real72 1 PASS.
+
+## 7.3 · Tìm nguồn · từ 0d1b2d6
+
+FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 bài, 24 câu FL chưa ký. Chưa kiểm định kín. guard73 71 PASS, web73, show73, pc73 PASS. dev73 1/0,9933 MRR, old73 0,96481, rag73 0,97386. panel73 thiếu catalog, đã tạo lại với catalog,probe. rank73 thiếu môi trường ONNX, dense73 chạy thật CPU và không tăng độ đúng.

@@ -15,3 +15,7 @@ AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển t
 ## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
 
 Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất nghe lại hoặc giải thích trong phạm vi vòng hiện tại. Sửa lệnh gián tiếp, giữ bản trước, nghe riêng lớp và hoàn tác. Bộ tự soạn 40 họ × 3 bối cảnh, chưa kiểm độc lập.
+
+## 7.3 · Tìm nguồn · từ 0d1b2d6
+
+FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 bài, 24 câu FL chưa ký. Chưa kiểm định kín.

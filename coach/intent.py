@@ -252,6 +252,10 @@ def parse(text: str, *, tempo: float|None=None, beats: int|None=None,
         return lesson("record-control", "fl-record-move")
     importing = (has("nhap|nap|import|mo tep|mo file|keo vao") and
                  (has("midi|file mid|tep mid|cc64|cc") or bool(re.search(r"\.mid\b",q))))
+    if (importing and has("cc64|pedal|midi cc|cc automation|realign events")
+            and re.search(r"\b(?:khong|dung) (?:xuat|export) midi[,;.]?\s+(?:chi |muon )?(?:nhap|import|nap)\b",q)
+            and not has("khong nhap|dung nhap|khong import|dung import")):
+        return lesson("import-cc","fl-cc-import")
     importing = importing and not has("xuat|export|render|ban phim|keyboard|midi input")
     if importing and has("cc64|midi cc|cc automation|pedal|realign events|sustain"):
         return lesson("import-cc","fl-cc-import")

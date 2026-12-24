@@ -15,3 +15,7 @@ Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật r
 ## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
 
 7.3 chạy tools.open73, tools.open67, dev và devFL. Chưa mở bộ kín.
+
+## 7.3 · Tìm nguồn · từ 0d1b2d6
+
+7.4 chạy ma trận sự kiện và kiểm ẩn đáp án. Giữ nguyên .corpus6 và chỉ dùng bộ mở.

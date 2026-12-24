@@ -523,6 +523,22 @@ def lookup(ids: tuple[str,...], root: Path=DEFAULT) -> tuple[str,list[dict]]:
     return version, sorted(selected, key=lambda r: order[r["id"]])
 
 
+def clarify_terms(query:str)->str:
+    """Resolve FL tool aliases only in a positive, editor-specific request."""
+    from .intent import fold
+    text=fold(query)
+    if re.search(r"\b(?:khong|dung|ngoai tru|thay vi|hay la|ableton|logic pro|reaper|cubase)\b",text):
+        return query
+    if re.search(r"\b(?:piano roll|fl|tools)\b",text):
+        query=re.sub(r"\barpeggiate\b","Arpeggiator",query,flags=re.I)
+    if re.search(r"\bfl\b",text):
+        query=re.sub(r"(?<!fruity )\bconvolver\b","Fruity Convolver",query,flags=re.I)
+    if (re.search(r"\.mid\b",query,re.I) and re.search(r"\b(?:gui|chia se|luu)\b",text)
+            and not re.search(r"\b(?:nap|import|nhap|mo|wav|audio|mp3|xuat|export)\b",text)):
+        query+=" xuất MIDI"
+    return query
+
+
 def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple[str,list[dict]]:
     version=active(root) or build(root)
     path=verify(root,version)
@@ -530,7 +546,7 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
     editor = editor_request(query[:500])
     if editor.choices or editor.no_target or editor.project_source:
         return version, []
-    query = editor.text
+    query = clarify_terms(editor.text[:500])
     non_drum=accented_non_drum(query[:500])
     intent=parse(query[:500])
     from .studio_task import studio_task
