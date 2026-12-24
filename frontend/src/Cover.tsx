@@ -1,8 +1,19 @@
 const pads = ["#67eeff", "#598aff", "#a375ff", "#ff9a6a"];
 // Decorative MIDI controller. Its LEDs don't represent recorded events.
-export function Cover() {
+export function Cover({
+  active = false,
+  position = 0,
+}: {
+  active?: boolean;
+  position?: number;
+} = {}) {
+  const pulse = active ? Math.floor(position * 8) % 8 : -1;
   return (
-    <svg className="cover" aria-hidden="true" viewBox="0 0 460 245">
+    <svg
+      className={"cover" + (active ? " coverLive" : "")}
+      aria-hidden="true"
+      viewBox="0 0 460 245"
+    >
       <defs>
         {Object.entries({
           chassis: ["#718cc2", "#314261", "#151d31", "#423469"],
@@ -68,13 +79,14 @@ export function Cover() {
           stroke="#445d82"
         />
         {Array.from({ length: 27 }, (_, i) => {
-          const h = 3 + Math.sin(i * 0.43) ** 2 * 32;
+          const waveShift = active ? position * Math.PI * 6 : 0;
+          const h = 3 + Math.sin(i * 0.43 + waveShift) ** 2 * (active ? 36 : 32);
           return (
             <path
               key={i}
               d={`M${25 + i * 3} ${45 - h / 2} v${h}`}
               stroke={pads[Math.floor(i / 10)]}
-              strokeWidth="1.8"
+              strokeWidth={active ? "2.2" : "1.8"}
             />
           );
         })}
@@ -102,7 +114,11 @@ export function Cover() {
           <g
             key={i}
             transform={`translate(${228 + (i % 4) * 21} ${21 + Math.floor(i / 4) * 29})`}
-            fill={pads[(i + Math.floor(i / 4)) % 4]}
+            fill={
+              pulse === i
+                ? "#ffffff"
+                : pads[(i + Math.floor(i / 4)) % 4]
+            }
           >
             <rect width="17" height="22" rx="4" filter="url(#bloom)" />
             <rect width="17" height="22" rx="4" stroke="#ffffff88" />

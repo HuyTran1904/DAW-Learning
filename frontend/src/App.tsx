@@ -3,7 +3,14 @@ import { nextAction } from "./plan";
 import { RouteFocus } from "./RouteFocus";
 import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
+import { CommandPalette } from "./CommandPalette";
 import { Cover } from "./Cover";
+import {
+  RadialGauge,
+  HeroGrooveStrip,
+  WeeklyHeatStrip,
+  DomainMasteryGrid,
+} from "./ProgressShowcase";
 import { useEffect, useState, useRef } from "react";
 import { FirstSong } from "./FirstSong";
 import { Journey, Journal, Preview } from "./Journey";
@@ -54,6 +61,74 @@ const tabs = [
   ["progress", "Tiến độ", ChartNoAxesColumn],
 ] as const;
 const title = "Sửa tiếng clap vào trễ";
+function ClapHeroCard({
+  reviewClap,
+  active,
+  draftStep,
+  expectedMinutes,
+  latestMessage,
+  clapCell,
+  launch,
+  targetScore,
+  draftScore,
+}: {
+  reviewClap: boolean;
+  active: boolean;
+  draftStep: number;
+  expectedMinutes?: number;
+  latestMessage?: string;
+  clapCell: number;
+  launch: React.ReactNode;
+  targetScore: Score;
+  draftScore: Score;
+}) {
+  const { play, playing, position } = usePlayer();
+  return (
+    <section className="hero">
+      <div>
+        <b>
+          {reviewClap
+            ? "ĐẾN HẠN ÔN"
+            : active
+              ? "TIẾP TỤC · BƯỚC " + (draftStep + 1)
+              : "BÀI ĐẦU TIÊN"}{" "}
+          ·{" "}
+          {expectedMinutes ? "Dự kiến " + expectedMinutes + " phút · " : ""}
+          100 BPM
+        </b>
+        <h2>{title}</h2>
+        <p>
+          {reviewClap
+            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
+            : active
+              ? draftStep === 4
+                ? latestMessage
+                : "Bạn đang ở bước " +
+                  steps[draftStep] +
+                  ". Clap thứ hai ở ô " +
+                  clapCell +
+                  "."
+              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
+        </p>
+        <HeroGrooveStrip
+          score={active && !reviewClap ? draftScore : targetScore}
+          playing={!!playing}
+          position={position}
+        />
+        <div className="tools">
+          {launch}
+          <button
+            aria-pressed={!!playing}
+            onClick={() => play(targetScore, "Mẫu", true)}
+          >
+            {playing ? "Dừng mẫu" : "Nghe mẫu"}
+          </button>
+        </div>
+      </div>
+      <Cover active={!!playing} position={position} />
+    </section>
+  );
+}
 function HomeListen({
   score,
   label = "Nghe mẫu",
@@ -136,7 +211,17 @@ function DailyTime() {
 }
 export function App({ store, label }: { store: Store; label: string }) {
   const [data, set] = useState<Library>(),
-    [error, fail] = useState(false);
+    [error, fail] = useState(false),
+    [liveAudio, setLiveAudio] = useState("");
+  useEffect(() => {
+    function onAudio(e: Event) {
+      const detail = (e as CustomEvent<{ active: boolean; label?: string }>)
+        .detail;
+      setLiveAudio(detail?.active ? detail.label || "Đang phát" : "");
+    }
+    window.addEventListener("daw-audio-state", onAudio);
+    return () => window.removeEventListener("daw-audio-state", onAudio);
+  }, []);
   const sequence = useRef(0);
   function reload() {
     const token = ++sequence.current;
@@ -253,6 +338,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           ))}
         </nav>
         <div className="practiceExtras">
+          <small className="sidebarLabel">Phòng thực hành nhanh</small>
           <Link to="/practice/ear">
             <Headphones />
             Luyện tai
@@ -324,6 +410,17 @@ export function App({ store, label }: { store: Store; label: string }) {
               </span>
             </span>
           </span>
+          {liveAudio && (
+            <span className="liveAudioPill" aria-hidden="true">
+              <span className="eqBars">
+                <i />
+                <i />
+                <i />
+              </span>
+              {liveAudio}
+            </span>
+          )}
+          <CommandPalette lessons={data.lessons} />
           <span className="scoreline">
             <span>
               <Flame />
@@ -373,46 +470,30 @@ export function App({ store, label }: { store: Store; label: string }) {
                       <Cover />
                     </section>
                   ) : (
-                    <section className="hero">
-                      <div>
-                        <b>
-                          {reviewClap
-                            ? "ĐẾN HẠN ÔN"
-                            : active
-                              ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
-                              : "BÀI ĐẦU TIÊN"}{" "}
-                          ·{" "}
-                          {expectedMinutes
-                            ? "Dự kiến " + expectedMinutes + " phút · "
-                            : ""}
-                          100 BPM
-                        </b>
-                        <h2>{title}</h2>
-                        <p>
-                          {reviewClap
-                            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
-                            : active
-                              ? data.draft.step === 4
-                                ? data.results[0]?.message
-                                : "Bạn đang ở bước " +
-                                  steps[data.draft.step] +
-                                  ". Clap thứ hai ở ô " +
-                                  (1 + data.draft.score.notes[3].tick / 600) +
-                                  "."
-                              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
-                        </p>
-                        <div className="tools">
-                          {launch}
-                          <HomeListen score={data.target} />
-                        </div>
-                      </div>
-                      <Cover />
-                    </section>
+                    <ClapHeroCard
+                      reviewClap={reviewClap}
+                      active={active}
+                      draftStep={data.draft.step}
+                      expectedMinutes={expectedMinutes}
+                      latestMessage={data.results[0]?.message}
+                      clapCell={1 + data.draft.score.notes[3].tick / 600}
+                      launch={launch}
+                      targetScore={data.target}
+                      draftScore={data.draft.score}
+                    />
                   )}
                   <section className="plan">
-                    <h2>
-                      <CalendarDays /> Kế hoạch hôm nay
-                    </h2>
+                    <div className="planHeaderRow">
+                      <h2>
+                        <CalendarDays /> Kế hoạch hôm nay
+                      </h2>
+                      <RadialGauge
+                        value={completed}
+                        max={4}
+                        tone="mint"
+                        label={`${completed}/4`}
+                      />
+                    </div>
                     <progress
                       aria-label="Số bước luyện hôm nay"
                       value={completed}
@@ -498,6 +579,21 @@ export function App({ store, label }: { store: Store; label: string }) {
                     Nhật ký luyện tập
                     <ChevronRight />
                   </Link>
+                  <Link className="row" to="/studio/analyze">
+                    <SlidersHorizontal />
+                    AI MixCoach &amp; Đo âm thanh
+                    <ChevronRight />
+                  </Link>
+                  <Link className="row" to="/learn/song">
+                    <Piano />
+                    Làm bài nhạc đầu tiên
+                    <ChevronRight />
+                  </Link>
+                  <Link className="row" to="/practice/ear">
+                    <Headphones />
+                    Phòng luyện tai chuyên sâu
+                    <ChevronRight />
+                  </Link>
                 </div>
                 <History latest />
               </>
@@ -562,9 +658,17 @@ export function App({ store, label }: { store: Store; label: string }) {
                 <StudioRibbon kind="progress" title="Tiến độ" />
                 <div className="progressCards">
                   <section>
-                    <h2>
-                      <CalendarDays /> Hôm nay
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <CalendarDays /> Hôm nay
+                      </h2>
+                      <RadialGauge
+                        value={completed}
+                        max={4}
+                        tone="cyan"
+                        label={`${completed}/4`}
+                      />
+                    </div>
                     <p>
                       {completed}/4 bước · {data.today ?? 0} phút tự ghi
                     </p>
@@ -583,9 +687,21 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                   <section>
-                    <h2>
-                      <AudioLines /> Phân biệt EQ
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <AudioLines /> Phân biệt EQ
+                      </h2>
+                      <RadialGauge
+                        value={eq_correct}
+                        max={Math.max(1, eq_total)}
+                        tone="violet"
+                        label={
+                          eq_total
+                            ? `${Math.round((eq_correct / eq_total) * 100)}%`
+                            : "–"
+                        }
+                      />
+                    </div>
                     <p>
                       {eq_total
                         ? eq_correct + "/" + eq_total + " lượt đúng"
@@ -602,9 +718,30 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                   <section>
-                    <h2>
-                      <Drum /> Nhịp clap
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <Drum /> Nhịp clap
+                      </h2>
+                      <RadialGauge
+                        value={
+                          latest
+                            ? Math.max(
+                                0,
+                                150 -
+                                  Math.abs(latest.score.notes[3].tick - 7200) /
+                                    4,
+                              )
+                            : 0
+                        }
+                        max={150}
+                        tone={latest?.passed ? "mint" : "peach"}
+                        label={
+                          latest
+                            ? `${Math.abs(latest.score.notes[3].tick - 7200) / 4}ms`
+                            : "–"
+                        }
+                      />
+                    </div>
                     <p>
                       {latest
                         ? "Độ lệch gần nhất · " +
@@ -625,6 +762,8 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                 </div>
+                <WeeklyHeatStrip />
+                <DomainMasteryGrid lessons={data.lessons} />
                 <section className="milestones">
                   <b>Hành trình kỹ năng</b>
                   <p>
@@ -686,19 +825,26 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </p>
                   ))}
                   <h3>Thành tích</h3>
-                  {[
-                    "Thực hành lần đầu",
-                    "Ba ngày liên tiếp",
-                    "Sửa đúng clap",
-                    "Trở lại đúng hẹn",
-                  ].map((name) => (
-                    <div className="achievement" key={name}>
-                      {data.rewards.achievements.includes(name)
-                        ? "✓ Đã đạt"
-                        : "Chưa đạt"}{" "}
-                      · {name}
-                    </div>
-                  ))}
+                  <div className="achievementGrid">
+                    {[
+                      "Thực hành lần đầu",
+                      "Ba ngày liên tiếp",
+                      "Sửa đúng clap",
+                      "Trở lại đúng hẹn",
+                    ].map((name) => {
+                      const unlocked = data.rewards.achievements.includes(name);
+                      return (
+                        <div
+                          className={
+                            "achievement " + (unlocked ? "unlocked" : "locked")
+                          }
+                          key={name}
+                        >
+                          {unlocked ? "✓ Đã đạt" : "Chưa đạt"} · {name}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </section>
                 <h3>Lịch sử bài clap</h3>
                 {!data.results.length && (
@@ -913,7 +1059,9 @@ function Editor({
           <div className="scroll">
             <div className="grid">
               {Array.from({ length: 16 }, (_, i) => (
-                <small key={i}>{i + 1}</small>
+                <small key={i} className={i % 4 === 0 ? "beatStartLabel" : ""}>
+                  {i + 1}
+                </small>
               ))}
               {["Kick", "Clap"].map((track) => (
                 <div className="lane" key={track}>
@@ -927,13 +1075,24 @@ function Editor({
                           i * step,
                     );
                     const selected = track === "Clap" && current === i;
+                    const beatAlt = Math.floor(i / 4) % 2 === 1;
+                    const targetGhost =
+                      track === "Clap" && i === 12 && current !== 12;
                     return (
                       <button
                         key={i}
                         disabled={track === "Kick" || busy}
                         aria-label={track + " bước " + (i + 1)}
                         aria-pressed={!!note}
-                        className={note ? track : ""}
+                        className={
+                          [
+                            note ? track : "",
+                            beatAlt ? "beatGroupAlt" : "",
+                            targetGhost ? "targetBeatGhost" : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")
+                        }
                         style={
                           selected
                             ? { touchAction: "none", cursor: "grab" }
@@ -999,6 +1158,26 @@ function Editor({
               )}
             </div>
           </div>
+        </div>
+        <div
+          className={"timingCaliper " + (current === 12 ? "onBeat" : "offBeat")}
+          aria-hidden="true"
+        >
+          <span className="caliperBadge">
+            {current === 12 ? "CHUẨN PHÁCH 4" : "THƯỚC ĐO NHỊP"}
+          </span>
+          <strong>
+            {current === 12
+              ? "Độ lệch 0 ms · Khớp phách 4 (Ô 13)"
+              : `Lệch ${current > 12 ? "+" : ""}${(current - 12) * 150} ms so với phách 4 (Ô 13)`}
+          </strong>
+          <small>
+            {current === 12
+              ? "Nghe lại Bản của tôi để cảm nhận tiếng vỗ tay khóa chặt vào nhịp."
+              : current > 12
+                ? "Clap 2 đang vào sau phách 4 · Kéo hoặc bấm mũi tên trái về ô 13."
+                : "Clap 2 đang vào sớm trước phách 4 · Dịch sang phải về ô 13."}
+          </small>
         </div>
         <div className="tools">
           <button

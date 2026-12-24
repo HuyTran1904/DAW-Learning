@@ -60,6 +60,7 @@ export function usePlayer() {
   const [playing, setPlaying] = useState(""),
     [position, setPosition] = useState(0);
   function stop() {
+    const wasPlaying = !!source.current;
     cancelAnimationFrame(frame.current);
     source.current?.stop();
     source.current?.disconnect();
@@ -67,6 +68,10 @@ export function usePlayer() {
     setLevel(0);
     setPlaying("");
     setPosition(0);
+    if (wasPlaying)
+      window.dispatchEvent(
+        new CustomEvent("daw-audio-state", { detail: { active: false } }),
+      );
   }
   useEffect(() => {
     function exclusive(event: Event) {
@@ -135,6 +140,11 @@ export function usePlayer() {
     start.current = ctx.currentTime - at;
     node.start(0, at);
     setPlaying(name);
+    window.dispatchEvent(
+      new CustomEvent("daw-audio-state", {
+        detail: { active: true, label: name },
+      }),
+    );
     function update() {
       analyser.getFloatTimeDomainData(samples);
       let peak = 0;

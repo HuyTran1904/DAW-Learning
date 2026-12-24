@@ -71,6 +71,17 @@ export function LessonBody({
   }
   return (
     <>
+      <div className="lessonPhases" aria-hidden="true">
+        <div className={"phaseChip" + (notes.studied ? " done" : "")}>
+          <span>01</span> Lý thuyết &amp; Mẫu A/B
+        </div>
+        <div className={"phaseChip" + (notes.practiced ? " done" : "")}>
+          <span>02</span> Thực hành trong DAW
+        </div>
+        <div className={"phaseChip" + (notes.reviewed ? " done" : "")}>
+          <span>03</span> Tự nghe &amp; Đối chiếu
+        </div>
+      </div>
       <section className="lesson">
         <b>NGHE VÀ ĐỐI CHIẾU</b>
         <p>{lesson.listen}</p>
@@ -85,9 +96,9 @@ export function LessonBody({
         </a>
         <details>
           <summary>Lý thuyết và ví dụ</summary>
-          <p>{lesson.theory}</p>
-          <p>{lesson.example}</p>
-          <p>{lesson.mistake}</p>
+          <p className="lessonCallout theory">{lesson.theory}</p>
+          <p className="lessonCallout example">{lesson.example}</p>
+          <p className="lessonCallout mistake">{lesson.mistake}</p>
         </details>
         <h3>{lesson.question}</h3>
         {lesson.options.map((choice) => (
@@ -101,7 +112,10 @@ export function LessonBody({
           </button>
         ))}
         {result && (
-          <p role="status">
+          <p
+            role="status"
+            className={"quizFeedback " + (result.correct ? "ok" : "retry")}
+          >
             {result.correct ? "Đúng với tình huống này." : "Hãy nghe lại mẫu."}{" "}
             {result.explanation} Câu trả lời chỉ kiểm tra kiến thức của bài này.
           </p>

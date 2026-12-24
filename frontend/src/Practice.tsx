@@ -37,6 +37,19 @@ export function Diagnostic({ refresh }: { refresh: () => void }) {
     <>
       <Link to="/learn">← Hành trình</Link>
       <h1>Khảo sát kiến thức</h1>
+      <div className="diagnosticDots" aria-hidden="true">
+        {domains.map((item) => (
+          <span
+            key={item.id}
+            className={
+              "diagDot" +
+              (item.id === d.id ? " active" : "") +
+              (item.selected ? (item.correct ? " ok" : " retry") : "")
+            }
+            title={item.title}
+          />
+        ))}
+      </div>
       <p>
         Đã trả lời {domains.filter((x) => x.selected).length}/{domains.length}{" "}
         câu. Một câu không xác nhận thành thạo.
@@ -307,6 +320,28 @@ export function Stems() {
                 dBFS · RMS {s.rms?.toFixed(2) ?? "−∞"} dBFS ·{" "}
                 {s.lufs?.toFixed(1) ?? "—"} LUFS
               </p>
+              <div className="stemMeterRow" aria-hidden="true">
+                <div className="stemBar">
+                  <small>Peak</small>
+                  <span>
+                    <i
+                      style={{
+                        width: `${s.peak != null ? Math.max(4, Math.min(100, ((s.peak + 60) / 60) * 100)) : 0}%`,
+                      }}
+                    />
+                  </span>
+                </div>
+                <div className="stemBar rms">
+                  <small>RMS</small>
+                  <span>
+                    <i
+                      style={{
+                        width: `${s.rms != null ? Math.max(4, Math.min(100, ((s.rms + 60) / 60) * 100)) : 0}%`,
+                      }}
+                    />
+                  </span>
+                </div>
+              </div>
               <audio
                 controls
                 src={urls[i]}
@@ -322,10 +357,22 @@ export function Stems() {
           ))}
           <h3>Vùng cần nghe lại</h3>
           {data.overlaps.map((o, i) => (
-            <p key={i}>
-              {o.band} · {o.first} {o.first_share.toFixed(1)}% và {o.second}{" "}
-              {o.second_share.toFixed(1)}%
-            </p>
+            <div className="overlapCard" key={i}>
+              <p>
+                {o.band} · {o.first} {o.first_share.toFixed(1)}% và {o.second}{" "}
+                {o.second_share.toFixed(1)}%
+              </p>
+              <div className="overlapShareBar" aria-hidden="true">
+                <span
+                  className="shareFirst"
+                  style={{ width: `${Math.min(100, o.first_share)}%` }}
+                />
+                <span
+                  className="shareSecond"
+                  style={{ width: `${Math.min(100, o.second_share)}%` }}
+                />
+              </div>
+            </div>
           ))}
           {data.windows.map((w, i) => (
             <p key={i}>

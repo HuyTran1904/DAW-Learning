@@ -1,75 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { MixCoach } from "./MixCoach";
 import { Link, useSearchParams } from "react-router-dom";
-import type { Analysis, Metric, Version, Lesson } from "./models";
+import type { Analysis, Version, Lesson } from "./models";
 import { request } from "./http";
-
-function Metrics({ values, before }: { values: Metric[]; before?: Metric[] }) {
-  return (
-    <dl className="metrics">
-      {values.map(({ name, value }) => {
-        const a = before?.find((m) => m.name === name)?.value;
-        return (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>
-              {value == null ? "Không xác định" : Number(value.toFixed(4))}{" "}
-              {a != null && value != null && (
-                <small>· Δ {(value - a).toFixed(3)}</small>
-              )}
-            </dd>
-          </div>
-        );
-      })}
-    </dl>
-  );
-}
-function Charts({ data }: { data: Analysis }) {
-  const points = data.db
-    .map((v, i) => (i * 600) / (data.db.length - 1) + "," + -v / 1.6)
-    .join(" ");
-  return (
-    <>
-      <h3>Biên độ theo thời gian</h3>
-      <svg
-        className="plot"
-        viewBox="0 0 640 100"
-        role="img"
-        aria-label="Đỉnh tín hiệu từng vùng"
-      >
-        {data.envelope.map((a, i) => (
-          <line
-            key={i}
-            x1={(i * 640) / data.envelope.length}
-            x2={(i * 640) / data.envelope.length}
-            y1={50 - a * 50}
-            y2={50 + a * 50}
-            stroke="var(--lav)"
-            strokeWidth={1.6}
-          />
-        ))}
-      </svg>
-      <h3>Phổ công suất</h3>
-      <svg
-        className="plot"
-        viewBox="0 0 600 100"
-        role="img"
-        aria-label="Phổ Welch"
-      >
-        <polyline
-          fill="none"
-          stroke="var(--mint)"
-          strokeWidth={2}
-          points={points}
-        />
-      </svg>
-      <small>
-        Welch · các bin chọn theo khoảng cách log đến {data.frequencies.at(-1)}{" "}
-        Hz, sàn −160 dB. Tỷ lệ năng lượng không chỉ định dải cần chỉnh EQ.
-      </small>
-    </>
-  );
-}
+import { MeterBridge, AudioCharts } from "./AudioInspector";
 
 export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
   const [search] = useSearchParams();
@@ -329,8 +263,8 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               {data.loudness} LUFS của một đoạn không đại diện toàn bài.
             </small>
           </section>
-          <Metrics values={data.metrics} />
-          <Charts data={data} />
+          <MeterBridge values={data.metrics} />
+          <AudioCharts data={data} />
           <section>
             <h3>Lưu số đo</h3>
             <p>
@@ -429,7 +363,7 @@ export function History({ latest = false }: { latest?: boolean }) {
             {b.saved} UTC · Δ là B trừ A. Chỉ so cùng vùng và nguồn. Cân mức rồi
             nghe lại trước khi nhận xét.
           </p>
-          <Metrics values={b.metrics} before={a?.metrics} />
+          <MeterBridge values={b.metrics} before={a?.metrics} />
         </>
       )}
     </>

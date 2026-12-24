@@ -227,11 +227,30 @@ export function Compare() {
           </fieldset>
         </form>
       ) : (
-        <section>
-          <b>
-            {trial.cue.duration} GIÂY ·{" "}
-            {trial.cue.matched ? "ĐÃ CÂN LOUDNESS" : "MỨC GỐC"}
-          </b>
+        <section className="abxConsole">
+          <div className="abxHeader">
+            <b>
+              {trial.cue.duration} GIÂY ·{" "}
+              {trial.cue.matched ? "ĐÃ CÂN LOUDNESS" : "MỨC GỐC"}
+            </b>
+            <div className="abxDots" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, idx) => (
+                <span
+                  key={idx}
+                  className={
+                    "abxDot" +
+                    (idx < trial.choices.length
+                      ? " done"
+                      : idx === trial.choices.length && trial.choices.length < 8
+                        ? " current"
+                        : "")
+                  }
+                >
+                  {idx + 1}
+                </span>
+              ))}
+            </div>
+          </div>
           {trial.choices.length < 8 ? (
             <>
               <h3>Lượt {trial.choices.length + 1} / 8</h3>
@@ -239,6 +258,21 @@ export function Compare() {
                 Nghe A, B và X rồi chọn đoạn trùng với X. Khi đổi bản, nhạc giữ
                 cùng vị trí.
               </p>
+              <div className="abxCurtain" aria-hidden="true">
+                {(["A", "B", "X"] as const).map((src) => (
+                  <div
+                    key={src}
+                    className={
+                      "curtainOrb" +
+                      (active === src ? " playing" : "") +
+                      (heard.includes(src) ? " heard" : "")
+                    }
+                  >
+                    <strong>{src}</strong>
+                    <small>{heard.includes(src) ? "Đã nghe" : "Chờ phát"}</small>
+                  </div>
+                ))}
+              </div>
               <div className="tools">
                 {(["A", "B", "X"] as const).map((source) => (
                   <button

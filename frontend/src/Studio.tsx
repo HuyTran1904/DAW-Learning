@@ -297,6 +297,19 @@ function Workspace({
             max="1"
             value={player.level}
           />
+          <div className="ledMeterStrip" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, idx) => {
+              const threshold = (idx + 1) / 14;
+              const lit = player.level >= threshold;
+              const zone = idx >= 10 ? "hot" : idx >= 7 ? "warm" : "safe";
+              return (
+                <span
+                  key={idx}
+                  className={`ledSeg ${zone}${lit ? " lit" : ""}`}
+                />
+              );
+            })}
+          </div>
           <small>
             {score.bpm} BPM · {playback.notes.length} nốt
           </small>
@@ -396,10 +409,19 @@ function Workspace({
                       const on = score.notes.some(
                         (n) => n.track === lane && n.tick === i * 600,
                       );
+                      const beatAlt = Math.floor(i / 4) % 2 === 1;
                       return (
                         <button
                           key={i}
-                          className={on ? (l % 2 ? "Clap" : "Kick") : ""}
+                          className={
+                            [
+                              on ? (l % 2 ? "Clap" : "Kick") : "",
+                              on ? `track-${lane}` : "",
+                              beatAlt ? "beatGroupAlt" : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" ")
+                          }
                           aria-pressed={on}
                           aria-label={lane + " bước " + (i + 1)}
                           onClick={() => step(l, i)}

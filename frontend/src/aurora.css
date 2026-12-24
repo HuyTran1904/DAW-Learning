@@ -1,0 +1,2287 @@
+/* ==========================================================================
+   HYBRID AURORA DAW · Synesthetic Studio Design System
+   Deep anodized studio surfaces + luminous acoustic signal lighting.
+   Preserves WCAG AA/AAA contrast, 1280x720 6-panel matrix, and pad RGB states.
+   ========================================================================== */
+
+:root {
+  --aurora-bg: #0c121e;
+  --aurora-chassis: #0f1624;
+  --aurora-sidebar: #131c2c;
+  --aurora-panel: #162032;
+  --aurora-raised: #1e2b40;
+  --aurora-hover: #273752;
+  --aurora-ink: #f2f6ff;
+  --aurora-sub: #bdcae0;
+  --aurora-cyan: #5ce1ff;
+  --aurora-violet: #c29eff;
+  --aurora-magenta: #e78eff;
+  --aurora-mint: #5ef0c4;
+  --aurora-peach: #ffb07c;
+  --aurora-gold: #ffd479;
+  --aurora-coral: #ff6e7f;
+  --aurora-rim: rgba(132, 174, 242, 0.24);
+  --aurora-rim-bright: rgba(122, 212, 255, 0.55);
+  --aurora-specular: inset 0 1px 0 rgba(255, 255, 255, 0.085);
+  --aurora-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(130, 170, 238, 0.2),
+    0 12px 28px rgba(3, 8, 20, 0.45);
+  --aurora-gradient: linear-gradient(108deg, #5ce1ff, #9b8cff 54%, #e589ff);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient Studio Backdrop */
+body:has(aside) {
+  background-color: #090e18;
+  background-image:
+    radial-gradient(ellipse 60% 46% at 86% 4%, rgba(56, 138, 198, 0.25), transparent 68%),
+    radial-gradient(ellipse 52% 48% at 10% 94%, rgba(114, 68, 188, 0.22), transparent 66%),
+    radial-gradient(ellipse 40% 35% at 48% 20%, rgba(164, 84, 205, 0.1), transparent 70%);
+  background-attachment: fixed;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --bg: #0e1523;
+    --sidebar: #131c2c;
+    --panel: #162032;
+    --raised: #1f2c41;
+    --ink: #f2f6ff;
+    --sub: #bdcae0;
+    --a: #6ee2ff;
+    --lav: #c4a3ff;
+    --peach: #e9b18d;
+    --mint: #6cf0c8;
+    --reward: #ffd479;
+    --control: #8497b3;
+    --light: linear-gradient(105deg, #5ce1ff, #a28eff 55%, #e388ff);
+  }
+
+  #root:has(aside) {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 55% 42% at 88% 0%, rgba(64, 146, 209, 0.16), transparent 65%),
+      radial-gradient(ellipse 48% 40% at 18% 100%, rgba(120, 74, 196, 0.13), transparent 65%);
+  }
+
+  @media (min-width: 1280px) {
+    #root:has(aside) {
+      border-color: rgba(112, 152, 214, 0.36);
+      box-shadow:
+        0 20px 54px rgba(3, 7, 18, 0.72),
+        0 0 42px rgba(92, 165, 255, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  /* Sidebar & Console Header */
+  #root:has(aside) aside {
+    background-color: var(--sidebar);
+    background-image:
+      radial-gradient(ellipse 90% 35% at 20% 0%, rgba(92, 225, 255, 0.08), transparent 70%),
+      linear-gradient(180deg, #162134 0%, #111928 100%);
+    border-right: 1px solid rgba(118, 154, 212, 0.2);
+  }
+
+  #root main header {
+    background-color: #151f31;
+    background-image: linear-gradient(90deg, rgba(24, 36, 56, 0.96), rgba(21, 30, 48, 0.96));
+    border-bottom: 1px solid rgba(124, 162, 224, 0.22);
+    box-shadow: 0 4px 18px rgba(3, 8, 20, 0.28);
+  }
+
+  /* Re-ignite Acoustic Signal Glows (excluding .pads idle state) */
+  aside strong svg,
+  header .module > svg,
+  .timeToday svg,
+  nav a.active svg,
+  .daily h2 > svg,
+  .scoreline svg,
+  main .row > svg:first-child {
+    filter: drop-shadow(0 0 7px rgba(132, 198, 255, 0.45));
+  }
+
+  .waves svg path,
+  .daily .eq svg path {
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+
+  .daily .coach {
+    background-color: #192438;
+    background-image:
+      radial-gradient(ellipse at 50% 10%, rgba(102, 148, 236, 0.26), transparent 58%),
+      linear-gradient(135deg, #182d42 0%, #1d233b 58%, #2d2347 100%);
+    border: 1px solid rgba(154, 142, 236, 0.55);
+    box-shadow:
+      0 8px 24px rgba(5, 10, 24, 0.4),
+      0 0 22px rgba(126, 134, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .daily .coach .robot {
+    filter:
+      drop-shadow(-3px 0 7px rgba(73, 223, 255, 0.55))
+      drop-shadow(4px 0 8px rgba(201, 140, 255, 0.55));
+  }
+
+  /* Non-daily Cards, Panels & Rows across all tabs */
+  main section:not(.daily section),
+  main details,
+  fieldset.room {
+    background-color: var(--panel);
+    background-image:
+      radial-gradient(ellipse 75% 50% at 90% 0%, rgba(92, 178, 255, 0.06), transparent 70%),
+      linear-gradient(145deg, #19253a 0%, #141d2e 100%);
+    box-shadow: var(--aurora-card-shadow);
+  }
+
+  main .row {
+    background-color: var(--raised);
+    background-image: linear-gradient(115deg, rgba(33, 47, 70, 0.92), rgba(27, 38, 58, 0.94));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 0 0 1px rgba(132, 172, 236, 0.2),
+      0 6px 16px rgba(4, 9, 20, 0.3);
+    transition:
+      transform 150ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  main .row:hover {
+    background-color: #273852;
+    background-image: linear-gradient(115deg, #273d59, #2f2c4e);
+    outline: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 0 0 1px rgba(110, 226, 255, 0.58),
+      0 8px 22px rgba(6, 14, 30, 0.45),
+      0 0 18px rgba(110, 226, 255, 0.14);
+  }
+
+  /* Hero & Milestone Showcases */
+  main .todayGrid .hero,
+  main .hero,
+  main .milestones {
+    background-color: #19243a;
+    background-image:
+      radial-gradient(ellipse 55% 65% at 84% 85%, rgba(138, 80, 226, 0.36), transparent 58%),
+      radial-gradient(ellipse 50% 55% at 74% 8%, rgba(44, 174, 226, 0.32), transparent 56%),
+      linear-gradient(115deg, #1d2b44 0%, #172036 60%, #1f1d39 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(136, 176, 246, 0.34),
+      0 14px 34px rgba(4, 8, 20, 0.52);
+  }
+
+  /* Primary Backlit CTA (preserving .daily .transport .cta solid contrast) */
+  main .hero .cta,
+  main a.cta,
+  main button.cta:not(.daily .transport .cta) {
+    background-color: #e9b18d;
+    background-image: linear-gradient(120deg, rgba(255, 224, 190, 0.35) 0%, rgba(233, 177, 141, 0.1) 55%, rgba(255, 152, 104, 0.25) 100%);
+    color: #18121c;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 235, 0.75),
+      0 4px 18px rgba(255, 162, 110, 0.32);
+  }
+
+  main .hero .cta:hover,
+  main a.cta:hover,
+  main button.cta:not(.daily .transport .cta):hover:enabled {
+    background-color: #ffd6ad;
+    background-image: linear-gradient(120deg, #ffe3c4 0%, #ffc299 100%);
+    color: #18121c;
+    outline: 1px solid #ffe3c4;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 6px 24px rgba(255, 174, 124, 0.46);
+  }
+
+  /* Navigation Active Pill */
+  nav a.active {
+    background-color: #283652;
+    background-image: linear-gradient(105deg, rgba(58, 92, 138, 0.72), rgba(78, 60, 122, 0.68));
+    box-shadow:
+      inset 3px 0 #7ce7ff,
+      inset 0 0 0 1px rgba(154, 186, 255, 0.36),
+      0 4px 14px rgba(92, 154, 255, 0.18);
+    color: #ffffff;
+  }
+
+  /* Header Scoreline Badges */
+  .scoreline span {
+    background-color: #282422;
+    background-image: linear-gradient(135deg, rgba(66, 52, 38, 0.9), rgba(45, 38, 34, 0.9));
+    border-color: rgba(255, 204, 122, 0.42);
+    border-radius: 999px;
+    padding: 5px 11px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .scoreline span:first-child {
+    background-color: #2d2224;
+    background-image: linear-gradient(135deg, rgba(78, 46, 42, 0.9), rgba(50, 34, 38, 0.9));
+    border-color: rgba(255, 166, 122, 0.45);
+  }
+}
+
+/* Studio Ribbon Header Enhancement */
+.ribbon {
+  background-color: #18253a;
+  background-image:
+    radial-gradient(ellipse 55% 80% at 84% 40%, rgba(110, 96, 220, 0.34), transparent 62%),
+    radial-gradient(ellipse 40% 70% at 15% 20%, rgba(72, 204, 255, 0.16), transparent 65%),
+    linear-gradient(110deg, #1b2d47 0%, #19213a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(132, 178, 246, 0.28),
+    0 10px 26px rgba(4, 9, 22, 0.42);
+}
+
+/* Live Audio Equalizer Indicator in Header */
+.liveAudioPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--aurora-mint);
+  background-color: rgba(22, 58, 56, 0.85);
+  border: 1px solid rgba(94, 240, 196, 0.45);
+  box-shadow: 0 0 14px rgba(94, 240, 196, 0.2);
+}
+
+.eqBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eqBars i {
+  display: block;
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--aurora-cyan), var(--aurora-mint));
+  animation: auroraEqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.eqBars i:nth-child(1) {
+  height: 5px;
+  animation-delay: 0ms;
+}
+.eqBars i:nth-child(2) {
+  height: 11px;
+  animation-delay: 160ms;
+}
+.eqBars i:nth-child(3) {
+  height: 7px;
+  animation-delay: 310ms;
+}
+
+@keyframes auroraEqBounce {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eqBars i {
+    animation: none;
+  }
+  main .row {
+    transition: none;
+  }
+}
+
+/* Quick Command Search Button in Console Header */
+.quickSearchBtn {
+  min-height: 34px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  gap: 7px;
+  color: var(--aurora-sub);
+  background-color: #1c283c;
+  background-image: linear-gradient(180deg, #213048, #192437);
+  border: 1px solid rgba(132, 168, 224, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.quickSearchBtn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--aurora-cyan);
+}
+
+.quickSearchBtn kbd {
+  font: inherit;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #cfe0f8;
+  background-color: rgba(14, 21, 35, 0.75);
+  border: 1px solid rgba(136, 168, 218, 0.32);
+}
+
+.quickSearchBtn:hover:enabled {
+  color: #ffffff;
+  border-color: var(--aurora-cyan);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 14px rgba(92, 225, 255, 0.2);
+}
+
+@media (max-width: 920px) {
+  .quickSearchBtn span,
+  .quickSearchBtn kbd {
+    display: none;
+  }
+  .quickSearchBtn {
+    padding: 6px 9px;
+  }
+}
+
+/* Aurora Command Palette Modal (<dialog>) */
+dialog.auroraPalette {
+  padding: 0;
+  border: 1px solid rgba(130, 178, 248, 0.42);
+  border-radius: 18px;
+  width: min(640px, calc(100vw - 28px));
+  max-height: min(560px, 82dvh);
+  color: var(--aurora-ink);
+  background-color: #131c2d;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(78, 178, 255, 0.16), transparent 70%),
+    linear-gradient(160deg, #172338 0%, #101827 100%);
+  box-shadow:
+    0 28px 70px rgba(2, 6, 16, 0.85),
+    0 0 38px rgba(92, 185, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+dialog.auroraPalette::backdrop {
+  background: rgba(6, 10, 20, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.paletteShell {
+  display: flex;
+  flex-direction: column;
+  max-height: min(560px, 82dvh);
+}
+
+.paletteSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(128, 166, 224, 0.24);
+  background-color: rgba(15, 23, 38, 0.7);
+}
+
+.paletteSearch > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--aurora-cyan);
+}
+
+.paletteSearch input {
+  margin: 0;
+  border: 0;
+  padding: 6px 4px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  color: var(--aurora-ink);
+}
+
+.paletteSearch input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.paletteClose {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background: rgba(36, 50, 74, 0.7);
+}
+
+.paletteClose svg {
+  width: 16px;
+  height: 16px;
+}
+
+.paletteList {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.paletteEmpty {
+  margin: 18px auto;
+  text-align: center;
+  font-size: 14px;
+}
+
+.paletteItem {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 9px 12px;
+  min-height: 52px;
+  border-radius: 11px;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.paletteItem.selected,
+.paletteItem:hover {
+  background-color: #21314b;
+  background-image: linear-gradient(105deg, rgba(44, 74, 114, 0.65), rgba(66, 54, 108, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(114, 214, 255, 0.45) !important;
+  outline: none !important;
+}
+
+.paletteIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: rgba(74, 186, 255, 0.13);
+  border: 1px solid rgba(110, 216, 255, 0.34);
+  color: var(--aurora-cyan);
+}
+
+.paletteItem.lesson .paletteIcon {
+  background: rgba(182, 142, 255, 0.14);
+  border-color: rgba(194, 158, 255, 0.36);
+  color: var(--aurora-violet);
+}
+
+.paletteIcon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.paletteText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.paletteText strong {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aurora-ink);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paletteText small {
+  font-size: 12px;
+  color: var(--aurora-sub);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.paletteBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #cfe4ff;
+  background: rgba(45, 65, 96, 0.8);
+  border: 1px solid rgba(132, 174, 236, 0.3);
+}
+
+.paletteBadge.mint {
+  color: #0e2621;
+  background: var(--aurora-mint);
+  border-color: transparent;
+}
+
+.paletteBadge.peach {
+  color: #241512;
+  background: var(--aurora-peach);
+  border-color: transparent;
+}
+
+.paletteEnter {
+  width: 14px;
+  height: 14px;
+  opacity: 0.45;
+  color: var(--aurora-cyan);
+}
+
+.paletteItem.selected .paletteEnter {
+  opacity: 1;
+}
+
+.paletteFooter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  font-size: 11.5px;
+  color: var(--aurora-sub);
+  border-top: 1px solid rgba(128, 166, 224, 0.2);
+  background-color: rgba(12, 18, 30, 0.85);
+}
+
+.paletteFooter small {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--aurora-cyan);
+}
+
+/* Sidebar Quick Section Label */
+.sidebarLabel {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8ea4c8;
+  padding: 0 12px 6px;
+}
+
+/* ==========================================================================
+   SLICE 2 · Synesthetic Hero Groove, Radial Gauges & 3-Tier Progress Console
+   ========================================================================== */
+
+.coverLive {
+  filter:
+    drop-shadow(0 12px 18px rgba(8, 12, 32, 0.72))
+    drop-shadow(0 0 24px rgba(92, 225, 255, 0.28)) !important;
+}
+
+.heroGroove {
+  margin: 12px 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: rgba(11, 17, 30, 0.72);
+  border: 1px solid rgba(124, 168, 236, 0.28);
+  box-shadow: inset 0 1px 6px rgba(2, 6, 16, 0.55);
+  max-width: 500px;
+}
+
+.heroGroove.live {
+  border-color: rgba(92, 225, 255, 0.62);
+  box-shadow:
+    inset 0 1px 8px rgba(2, 6, 16, 0.6),
+    0 0 20px rgba(92, 225, 255, 0.16);
+}
+
+.heroGrooveMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #9cb4d8;
+  margin-bottom: 7px;
+}
+
+.grooveLegend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grooveLegend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.grooveLegend .dotKick {
+  background: var(--aurora-violet);
+  box-shadow: 0 0 6px var(--aurora-violet);
+}
+
+.grooveLegend .dotClap {
+  background: var(--aurora-peach);
+  box-shadow: 0 0 6px var(--aurora-peach);
+}
+
+.heroGrooveCells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.grooveCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 1px;
+  border-radius: 6px;
+  background-color: rgba(26, 38, 60, 0.72);
+  border: 1px solid rgba(102, 134, 184, 0.18);
+}
+
+.grooveCell.beatHead {
+  background-color: rgba(38, 54, 84, 0.85);
+  border-color: rgba(132, 174, 240, 0.35);
+}
+
+.grooveCell small {
+  font-size: 9.5px;
+  line-height: 1;
+  color: #8aa2c6;
+}
+
+.grooveCell.beatHead small {
+  color: #d6e6ff;
+  font-weight: 700;
+}
+
+.grooveCell .cellBar {
+  width: 72%;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(74, 96, 132, 0.25);
+}
+
+.grooveCell.kick .cellBar {
+  background: linear-gradient(180deg, #d7beff, #9e74f5);
+  box-shadow: 0 0 8px rgba(182, 142, 255, 0.55);
+}
+
+.grooveCell.clap .cellBar {
+  background: linear-gradient(180deg, #92ffe0, #4ad9b2);
+  box-shadow: 0 0 8px rgba(94, 240, 196, 0.55);
+}
+
+.grooveCell.clap.late .cellBar {
+  background: linear-gradient(180deg, #ffd0a6, #ff8866);
+  box-shadow: 0 0 10px rgba(255, 156, 108, 0.68);
+}
+
+.grooveCell.active {
+  border-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(124, 231, 255, 0.45);
+}
+
+.heroPlayhead {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: #ffffff;
+  box-shadow:
+    0 0 8px #5ce1ff,
+    0 0 14px #c29eff;
+  pointer-events: none;
+}
+
+/* Radial Gauges */
+.planHeaderRow,
+.cardHeadGauge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.planHeaderRow h2,
+.cardHeadGauge h2 {
+  margin: 0;
+}
+
+.radialGauge {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  --gauge-color: var(--aurora-cyan);
+}
+
+.radialGauge.violet {
+  --gauge-color: var(--aurora-violet);
+}
+.radialGauge.mint {
+  --gauge-color: var(--aurora-mint);
+}
+.radialGauge.peach {
+  --gauge-color: var(--aurora-peach);
+}
+
+.radialGauge svg {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 6px rgba(92, 225, 255, 0.22));
+}
+
+.radialGauge .gaugeTrack {
+  fill: none;
+  stroke: rgba(74, 96, 134, 0.42);
+  stroke-width: 5;
+}
+
+.radialGauge .gaugeArc {
+  fill: none;
+  stroke: var(--gauge-color);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dasharray 280ms ease;
+}
+
+.radialGauge span {
+  position: absolute;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--aurora-ink);
+  letter-spacing: -0.02em;
+}
+
+/* Weekly Heat Strip */
+.weeklyHeatCard,
+.domainMatrix {
+  padding: 20px 24px;
+  margin: 16px 0;
+}
+
+.heatHeader,
+.domainMatrixHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.heatHeader h3,
+.domainMatrixHead h3 {
+  margin: 4px 0 0;
+  font-size: 19px;
+}
+
+.heatHeader h3 svg {
+  color: var(--aurora-peach);
+}
+
+.heatLink {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--aurora-cyan);
+  background-color: rgba(32, 52, 82, 0.65);
+  border: 1px solid rgba(110, 216, 255, 0.32);
+}
+
+.weekBars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(11, 17, 29, 0.62);
+  border: 1px solid rgba(116, 154, 214, 0.18);
+}
+
+.weekCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.weekMins {
+  font-size: 11.5px;
+  color: #93a8c9;
+}
+
+.weekCol.active .weekMins {
+  color: var(--aurora-mint);
+  font-weight: 600;
+}
+
+.weekBarTrack {
+  width: 100%;
+  max-width: 34px;
+  height: 62px;
+  border-radius: 8px;
+  background: rgba(34, 48, 74, 0.55);
+  display: flex;
+  align-items: flex-end;
+  padding: 3px;
+}
+
+.weekBarFill {
+  width: 100%;
+  border-radius: 5px;
+  background: rgba(94, 118, 158, 0.35);
+  transition: height 260ms ease;
+}
+
+.weekCol.active .weekBarFill {
+  background: linear-gradient(180deg, #63e7ff 0%, #7d8dff 55%, #5ef0c4 100%);
+  box-shadow: 0 0 12px rgba(92, 225, 255, 0.35);
+}
+
+.weekCol.today .weekBarTrack {
+  outline: 1px solid var(--aurora-peach);
+}
+
+.weekDay {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aurora-sub);
+}
+
+.weekCol.today .weekDay {
+  color: var(--aurora-peach);
+}
+
+/* Domain Mastery Dual-Bar Grid */
+.domainLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--aurora-sub);
+}
+
+.domainLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.domainLegend i {
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.legSteps {
+  background: linear-gradient(90deg, #5ce1ff, #b892ff);
+}
+
+.legConfirmed {
+  background: var(--aurora-mint);
+  box-shadow: 0 0 8px rgba(94, 240, 196, 0.5);
+}
+
+.pedagogyNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  font-size: 13.5px;
+  padding: 9px 13px;
+  margin: 0 0 14px;
+  border-radius: 10px;
+  color: #d6e4fa;
+  background-color: rgba(24, 42, 66, 0.6);
+  border: 1px solid rgba(110, 210, 255, 0.24);
+}
+
+.pedagogyNote svg {
+  width: 18px;
+  height: 18px;
+  color: var(--aurora-mint);
+}
+
+.domainCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.domainCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background-color: rgba(18, 28, 45, 0.85);
+  border: 1px solid rgba(122, 162, 224, 0.22);
+}
+
+.domainCard:hover {
+  background-color: #213350;
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 16px rgba(92, 225, 255, 0.14);
+}
+
+.domainTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.domainTop strong {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--aurora-ink);
+}
+
+.domainBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #c9dcf8;
+  background: rgba(42, 60, 90, 0.75);
+}
+
+.domainBadge.mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #0d2420;
+  background: var(--aurora-mint);
+}
+
+.domainBadge.mint svg {
+  width: 12px;
+  height: 12px;
+}
+
+.domainBadge.due {
+  color: #24140e;
+  background: var(--aurora-peach);
+}
+
+.dualBar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(45, 62, 90, 0.75);
+  overflow: hidden;
+}
+
+.dualSteps {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5ce1ff, #b892ff);
+}
+
+.dualConfirmed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--aurora-mint);
+  box-shadow: 0 0 10px rgba(94, 240, 196, 0.7);
+}
+
+/* Tactile Achievement Badges */
+.achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.achievementGrid .achievement {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 11px;
+  font-weight: 600;
+  align-items: center;
+}
+
+.achievement.unlocked {
+  color: #eafff8;
+  background-color: #173837;
+  background-image: linear-gradient(125deg, rgba(30, 86, 80, 0.9), rgba(28, 54, 74, 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgba(94, 240, 196, 0.55),
+    0 0 16px rgba(94, 240, 196, 0.16);
+}
+
+.achievement.locked {
+  color: #9fb1cc;
+  background-color: rgba(22, 32, 50, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(114, 144, 192, 0.22);
+}
+
+/* Calendar Month Heatmap Levels */
+.calendar button[data-heat="1"] {
+  background-color: #193044;
+  box-shadow: inset 0 0 0 1px rgba(92, 225, 255, 0.28);
+}
+.calendar button[data-heat="2"] {
+  background-color: #1c3d52;
+  box-shadow: inset 0 0 0 1px rgba(92, 225, 255, 0.45);
+}
+.calendar button[data-heat="3"] {
+  background-color: #1c4c58;
+  box-shadow:
+    inset 0 0 0 1px rgba(94, 240, 196, 0.55),
+    0 0 10px rgba(94, 240, 196, 0.15);
+}
+.calendar button[data-heat="4"] {
+  background-color: #1e5b5d;
+  box-shadow:
+    inset 0 0 0 1px rgba(94, 240, 196, 0.8),
+    0 0 14px rgba(94, 240, 196, 0.26);
+}
+
+/* ==========================================================================
+   SLICE 3 · Interactive Skill Constellation, 3-Phase Lessons & 10-Stage Song Ribbon
+   ========================================================================== */
+
+.constellationWrap {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: #101828;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 78% 18%, rgba(92, 198, 255, 0.11), transparent 68%),
+    radial-gradient(ellipse 55% 50% at 22% 85%, rgba(168, 112, 255, 0.12), transparent 65%),
+    linear-gradient(160deg, #121c2f 0%, #0d1423 100%);
+  border: 1px solid rgba(124, 170, 240, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.constellationTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.constellationEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--aurora-cyan);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+
+.constellationEyebrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.constellationHint {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--aurora-sub);
+}
+
+.genrePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.genrePill {
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c8daf5;
+  background-color: #19263b;
+  border: 1px solid rgba(126, 166, 226, 0.3);
+  box-shadow: none !important;
+}
+
+.genrePill.active,
+.genrePill[aria-pressed="true"] {
+  color: #0d1826 !important;
+  background: linear-gradient(110deg, #6ee7ff, #c9a7ff) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 14px rgba(110, 231, 255, 0.35) !important;
+}
+
+.constellationLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: #9fb4d4;
+  margin-bottom: 8px;
+}
+
+.constellationLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nodeDot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.nodeDot.idle {
+  background: #344868;
+  border: 1px solid #6b84aa;
+}
+.nodeDot.steps {
+  background: #5ce1ff;
+  box-shadow: 0 0 6px #5ce1ff;
+}
+.nodeDot.confirmed {
+  background: #5ef0c4;
+  box-shadow: 0 0 7px #5ef0c4;
+}
+.nodeDot.due {
+  background: #ffb07c;
+  box-shadow: 0 0 7px #ffb07c;
+}
+
+.constellationViewport {
+  width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 11px;
+  background-color: rgba(8, 13, 24, 0.72);
+  border: 1px solid rgba(110, 148, 208, 0.2);
+  scrollbar-width: thin;
+}
+
+.constellationSvg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.constellationTierLabel {
+  fill: #89a2c8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.constellationNodeText {
+  fill: #f2f7ff;
+  font-size: 11.5px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #0b1220;
+  stroke-width: 3.5px;
+}
+
+.constellationOrb.dimmed {
+  opacity: 0.24;
+}
+
+.constellationOrb.selected circle:last-of-type {
+  filter: drop-shadow(0 0 8px rgba(110, 231, 255, 0.85));
+}
+
+.constellationInspector {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: rgba(22, 34, 54, 0.88);
+  border: 1px solid rgba(118, 184, 248, 0.34);
+}
+
+.inspectorInfo {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.inspectorBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.inspLevel,
+.inspMeta,
+.inspState {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(42, 60, 92, 0.8);
+  color: #d2e4ff;
+}
+
+.inspMeta svg,
+.inspState svg {
+  width: 12px;
+  height: 12px;
+}
+
+.inspState.mint {
+  background: var(--aurora-mint);
+  color: #0d2420;
+}
+
+.inspState.peach {
+  background: var(--aurora-peach);
+  color: #24140e;
+}
+
+.inspectorInfo strong {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  color: var(--aurora-ink);
+}
+
+.inspectorInfo p {
+  margin: 4px 0;
+  font-size: 13.5px;
+}
+
+.constellationGo {
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #16121d;
+  background: linear-gradient(120deg, #ffd4a8, #ffa776);
+  box-shadow: 0 4px 14px rgba(255, 164, 114, 0.28);
+}
+
+.lessonNode.nodeConfirmed b {
+  border-color: var(--aurora-mint);
+  color: #0e2620;
+  background: var(--aurora-mint);
+  box-shadow: 0 0 14px rgba(94, 240, 196, 0.36);
+}
+
+.lessonNode.nodeDue b {
+  border-color: var(--aurora-peach);
+  color: #241510;
+  background: var(--aurora-peach);
+  box-shadow: 0 0 14px rgba(255, 176, 124, 0.36);
+}
+
+.lessonNode.nodeDone b {
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 14px rgba(92, 225, 255, 0.3);
+}
+
+/* 3-Phase Lesson Header & Callouts */
+.lessonPhases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.phaseChip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aurora-sub);
+  background-color: #152033;
+  border: 1px solid rgba(120, 158, 218, 0.24);
+}
+
+.phaseChip span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(54, 78, 116, 0.65);
+  color: var(--aurora-cyan);
+}
+
+.phaseChip.done {
+  color: #eafff8;
+  background-color: #173438;
+  border-color: rgba(94, 240, 196, 0.52);
+  box-shadow: 0 0 14px rgba(94, 240, 196, 0.14);
+}
+
+.phaseChip.done span {
+  background: var(--aurora-mint);
+  color: #0d2420;
+}
+
+@media (max-width: 700px) {
+  .lessonPhases {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lessonCallout {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: rgba(16, 25, 42, 0.72);
+  border-left: 3px solid var(--aurora-cyan);
+}
+
+.lessonCallout.example {
+  border-left-color: var(--aurora-mint);
+}
+
+.lessonCallout.mistake {
+  border-left-color: var(--aurora-peach);
+}
+
+.quizFeedback {
+  padding: 12px 15px;
+  border-radius: 11px;
+  font-weight: 500;
+}
+
+.quizFeedback.ok {
+  color: #e9fff7;
+  background-color: rgba(24, 72, 66, 0.72);
+  border: 1px solid rgba(94, 240, 196, 0.48);
+}
+
+.quizFeedback.retry {
+  color: #fff2e8;
+  background-color: rgba(74, 44, 38, 0.72);
+  border: 1px solid rgba(255, 176, 124, 0.48);
+}
+
+/* 10-Stage FirstSong Production Ribbon */
+.songTimelineRibbon {
+  margin: 14px 0 16px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background-color: #111b2c;
+  background-image: linear-gradient(125deg, rgba(24, 39, 64, 0.92), rgba(19, 27, 46, 0.95));
+  border: 1px solid rgba(124, 170, 238, 0.3);
+}
+
+.songRibbonMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--aurora-cyan);
+  margin-bottom: 10px;
+}
+
+.songRibbonTrack {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.songRibbonNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 9px;
+  background-color: rgba(22, 33, 52, 0.82);
+  border: 1px solid rgba(108, 142, 196, 0.22);
+}
+
+.songRibbonNode b {
+  font-size: 11.5px;
+  letter-spacing: 0;
+  color: #8ea6cb;
+}
+
+.songRibbonNode small {
+  font-size: 10.5px;
+  line-height: 1.15;
+  color: #9bb1d1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.songRibbonNode.current {
+  background-color: #263658;
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 14px rgba(92, 225, 255, 0.28);
+}
+
+.songRibbonNode.current b,
+.songRibbonNode.current small {
+  color: #ffffff;
+}
+
+.songRibbonNode.done {
+  background-color: #163738;
+  border-color: rgba(94, 240, 196, 0.55);
+}
+
+.songRibbonNode.done b {
+  color: var(--aurora-mint);
+}
+
+.songRibbonNode.stale {
+  background-color: #3a2724;
+  border-color: var(--aurora-peach);
+}
+
+.songRibbonNode.stale b {
+  color: var(--aurora-peach);
+}
+
+.songDesk .labSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.songDesk .labSteps button[aria-current="step"] {
+  background-color: #273756;
+  background-image: linear-gradient(110deg, rgba(56, 94, 144, 0.82), rgba(82, 62, 132, 0.75));
+  border: 1px solid var(--aurora-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(92, 225, 255, 0.2);
+}
+
+.songDesk .labSteps button[data-mark="checked"],
+.songDesk .labSteps button[data-mark="submitted"] {
+  border-left: 3px solid var(--aurora-mint);
+}
+
+.songDesk .labSteps button[data-mark="stale"] {
+  border-left: 3px solid var(--aurora-peach);
+}
+
+.songDesk .labTry {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: rgba(16, 26, 43, 0.82);
+  border: 1px solid rgba(114, 174, 242, 0.28);
+  border-left: 3px solid var(--aurora-cyan);
+}
+
+@media (max-width: 860px) {
+  .songRibbonTrack {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .songGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SLICE 4 · Piano Roll 2.0, Channel Rack Beat Grouping & Timing Caliper
+   ========================================================================== */
+
+/* Piano Roll 2.0 Harmony Readout */
+.harmonyReadout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+  margin: 8px 0;
+  border-radius: 11px;
+  background-color: #111b2d;
+  border: 1px solid rgba(114, 180, 246, 0.3);
+}
+
+.harmonyBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #0b1b26;
+  background: linear-gradient(110deg, #63e6ff, #9df5d8);
+}
+
+.harmonyReadout strong {
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  color: var(--aurora-ink);
+}
+
+.harmonyReadout small {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--aurora-sub);
+}
+
+/* Piano Roll White & Black Acoustic Keys */
+.beats b {
+  font-size: 11.5px;
+  color: #a9c0e4;
+  padding-left: 6px;
+  border-left: 1px solid rgba(128, 168, 232, 0.25);
+}
+
+.pitch .key.whiteKey {
+  background-color: #cdd9ec;
+  background-image: linear-gradient(90deg, #e7eefb 0%, #cfddf2 84%, #b5c7e3 100%);
+  color: #151e30;
+  font-weight: 600;
+  border-bottom: 1px solid #8ea3c4;
+  box-shadow: inset -3px 0 0 rgba(88, 114, 156, 0.45);
+}
+
+.pitch .key.whiteKey.rootC {
+  background-image: linear-gradient(90deg, #d7f5ff 0%, #bde7fb 84%, #9ad2f0 100%);
+  color: #0b1f30;
+  font-weight: 700;
+}
+
+.pitch .key.blackKey {
+  background-color: #141c2c;
+  background-image: linear-gradient(90deg, #1b253a 0%, #111827 82%, #24324c 100%);
+  color: #c8d7f2;
+  border-bottom: 1px solid #0b101b;
+  box-shadow: inset -4px 0 0 rgba(92, 134, 204, 0.35);
+}
+
+.pitch .key.soundingKey {
+  background-color: #5ce1ff !important;
+  background-image: linear-gradient(90deg, #8cf0ff, #5ce1ff) !important;
+  color: #091826 !important;
+  box-shadow: 0 0 14px rgba(92, 225, 255, 0.7) !important;
+}
+
+.pitch.blackRow .strip {
+  background:
+    repeating-linear-gradient(90deg, rgba(112, 146, 202, 0.2) 0 1px, transparent 1px 6.25%),
+    repeating-linear-gradient(90deg, #131c2d 0 25%, #101726 25% 50%);
+  border-bottom: 1px solid #0d1422;
+}
+
+.pitch.whiteRow .strip {
+  background:
+    repeating-linear-gradient(90deg, rgba(124, 160, 218, 0.22) 0 1px, transparent 1px 6.25%),
+    repeating-linear-gradient(90deg, #1a263b 0 25%, #162133 25% 50%);
+  border-bottom: 1px solid #111a2a;
+}
+
+.pitch.octaveRow .strip {
+  border-bottom: 1px solid rgba(92, 225, 255, 0.32);
+}
+
+/* Piano Roll Note Bars & Interval Badges */
+.keys .note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-weight: 700;
+  background-color: #b898ff;
+  background-image: linear-gradient(180deg, #cfb6ff 0%, #9f79f2 100%);
+  color: #161026;
+  border-right: 8px solid #6c4bc0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(8, 12, 26, 0.45);
+}
+
+.keys .note[aria-pressed="true"] {
+  background-color: #ffb280;
+  background-image: linear-gradient(180deg, #ffd4aa 0%, #ff9d69 100%);
+  color: #1b1218;
+  border-color: #c85a32;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0 14px rgba(255, 168, 114, 0.5);
+}
+
+.keys .note.noteSounding {
+  box-shadow:
+    0 0 16px rgba(94, 240, 196, 0.78),
+    inset 0 0 0 1.5px #ffffff;
+}
+
+.noteRole {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(16, 20, 36, 0.22);
+  color: inherit;
+}
+
+.keys i {
+  background: #ffffff;
+  box-shadow:
+    0 0 8px #5ce1ff,
+    0 0 16px #c29eff;
+  z-index: 3;
+}
+
+/* Velocity Stalks Lane */
+.velocityLane {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background-color: #0e1625;
+  border: 1px solid rgba(114, 152, 212, 0.22);
+  overflow: hidden;
+}
+
+.velLabel {
+  width: 88px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8ea6ca;
+  background-color: #141e31;
+  border-right: 1px solid rgba(114, 152, 212, 0.22);
+}
+
+.velTrack {
+  position: relative;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(116, 152, 210, 0.16) 0 1px,
+    transparent 1px 25%
+  );
+}
+
+.velStalk {
+  position: absolute;
+  bottom: 0;
+  width: 5px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #5ce1ff, #9c7cf2);
+  box-shadow: 0 0 6px rgba(92, 225, 255, 0.38);
+}
+
+.velStalk.selected {
+  background: linear-gradient(180deg, #ffd4a6, #ff9662);
+  box-shadow: 0 0 8px rgba(255, 166, 112, 0.6);
+}
+
+/* Channel Rack 4-Beat Grouping & Target Ghost */
+.grid .beatStartLabel {
+  color: var(--aurora-cyan);
+  font-weight: 700;
+}
+
+.grid button:not(.Kick):not(.Clap) {
+  background-color: #1c273b;
+  border: 1px solid rgba(116, 152, 210, 0.18);
+}
+
+.grid button.beatGroupAlt:not(.Kick):not(.Clap) {
+  background-color: #242c44;
+  border-color: rgba(164, 142, 232, 0.22);
+}
+
+.grid button.targetBeatGhost:not(.Clap) {
+  border: 1.5px dashed rgba(94, 240, 196, 0.65);
+  background-image: radial-gradient(circle, rgba(94, 240, 196, 0.16), transparent 70%);
+}
+
+/* Studio Per-Instrument Track Colors */
+.room .grid button.track-HiHat[aria-pressed="true"] {
+  background-color: #63e2ff;
+  background-image: linear-gradient(180deg, #9af0ff, #4cc9ef);
+  color: #091d28;
+  box-shadow: 0 0 12px rgba(92, 225, 255, 0.45);
+}
+
+.room .grid button.track-Bass[aria-pressed="true"] {
+  background-color: #5ef0c4;
+  background-image: linear-gradient(180deg, #98ffe0, #46d6ac);
+  color: #09221c;
+  box-shadow: 0 0 12px rgba(94, 240, 196, 0.45);
+}
+
+/* Timing Caliper Bar in Clap Beat Editor */
+.timingCaliper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 10px 0 4px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.timingCaliper.offBeat {
+  background-color: rgba(58, 36, 34, 0.65);
+  border: 1px solid rgba(255, 176, 124, 0.45);
+}
+
+.timingCaliper.onBeat {
+  background-color: rgba(20, 62, 58, 0.72);
+  border: 1px solid rgba(94, 240, 196, 0.55);
+  box-shadow: 0 0 16px rgba(94, 240, 196, 0.16);
+}
+
+.caliperBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--aurora-peach);
+  color: #22130e;
+}
+
+.timingCaliper.onBeat .caliperBadge {
+  background: var(--aurora-mint);
+  color: #0b241e;
+}
+
+.timingCaliper strong {
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  color: var(--aurora-ink);
+}
+
+.timingCaliper small {
+  font-size: 12px;
+  color: var(--aurora-sub);
+}
+
+/* Segmented LED Audio Meter in Studio */
+.ledMeterStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background-color: #0c1320;
+  border: 1px solid rgba(114, 152, 210, 0.28);
+}
+
+.ledSeg {
+  width: 5px;
+  height: 14px;
+  border-radius: 2px;
+  background-color: rgba(62, 82, 114, 0.35);
+}
+
+.ledSeg.safe.lit {
+  background-color: #5ef0c4;
+  box-shadow: 0 0 6px #5ef0c4;
+}
+
+.ledSeg.warm.lit {
+  background-color: #ffd479;
+  box-shadow: 0 0 6px #ffd479;
+}
+
+.ledSeg.hot.lit {
+  background-color: #ff6e7f;
+  box-shadow: 0 0 7px #ff6e7f;
+}
+
+/* ==========================================================================
+   SLICE 5 · Pro Audio Inspector, 5-Band Welch Spectrum, Meter Bridge & ABX Curtain
+   ========================================================================== */
+
+.auroraMeterBridge .meterTile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(124, 166, 232, 0.24);
+  background-color: #141e31;
+  background-image: linear-gradient(145deg, #18253b, #121b2c);
+}
+
+.auroraMeterBridge .meterTile.warm {
+  border-color: rgba(255, 212, 121, 0.45);
+}
+
+.auroraMeterBridge .meterTile.hot {
+  border-color: rgba(255, 110, 127, 0.55);
+}
+
+.meterTile .deltaUp {
+  color: var(--aurora-peach);
+}
+
+.meterTile .deltaDown {
+  color: var(--aurora-mint);
+}
+
+.meterBarTrack {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(42, 60, 92, 0.65);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.meterBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5ce1ff, #5ef0c4);
+  box-shadow: 0 0 8px rgba(94, 240, 196, 0.45);
+}
+
+.meterBarFill.warm {
+  background: linear-gradient(90deg, #5ef0c4, #ffd479);
+}
+
+.meterBarFill.hot {
+  background: linear-gradient(90deg, #ffb07c, #ff6e7f);
+}
+
+.proInspector {
+  margin: 18px 0;
+}
+
+.inspectorSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+.inspectorSectionHead h3 {
+  margin: 0;
+}
+
+.spectrumControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spectrumReadout {
+  font-size: 12.5px;
+  color: var(--aurora-sub);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #121b2d;
+  border: 1px solid rgba(116, 166, 232, 0.28);
+}
+
+.spectrumReadout b {
+  color: var(--aurora-cyan);
+  letter-spacing: 0;
+}
+
+.bandToggleBtn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.waveformFrame,
+.spectrumFrame {
+  padding: 10px;
+  border-radius: 14px;
+  background-color: #0d1524;
+  border: 1px solid rgba(118, 162, 228, 0.26);
+  box-shadow: inset 0 2px 10px rgba(2, 6, 16, 0.65);
+}
+
+.auroraWavePlot,
+.auroraSpectrumPlot {
+  background: transparent;
+  display: block;
+}
+
+.auroraSpectrumPlot {
+  cursor: crosshair;
+}
+
+.bandSvgLabel {
+  fill: #a7bee0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.axisSvgTick {
+  fill: #89a2c6;
+  font-size: 10px;
+}
+
+.bandTipBar {
+  display: block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: rgba(22, 35, 56, 0.72);
+  color: #cfe0fa;
+  font-size: 12px;
+}
+
+/* ABX Blind Curtain Console */
+.abxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.abxDots {
+  display: flex;
+  gap: 6px;
+}
+
+.abxDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8ea6ca;
+  background-color: #152136;
+  border: 1px solid rgba(118, 154, 212, 0.26);
+}
+
+.abxDot.current {
+  color: #ffffff;
+  background-color: #283b5e;
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 10px rgba(92, 225, 255, 0.35);
+}
+
+.abxDot.done {
+  color: #0b241e;
+  background-color: var(--aurora-mint);
+  border-color: transparent;
+}
+
+.abxCurtain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.curtainOrb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: 13px;
+  background-color: #111b2d;
+  border: 1px solid rgba(118, 156, 218, 0.24);
+}
+
+.curtainOrb strong {
+  margin: 0;
+  padding: 0;
+  font-size: 22px;
+  color: var(--aurora-cyan);
+}
+
+.curtainOrb:nth-child(2) strong {
+  color: var(--aurora-violet);
+}
+
+.curtainOrb:nth-child(3) strong {
+  color: var(--aurora-peach);
+}
+
+.curtainOrb.heard {
+  border-color: rgba(94, 240, 196, 0.45);
+}
+
+.curtainOrb.playing {
+  background-color: #1c2c48;
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(92, 225, 255, 0.28);
+}
+
+/* Diagnostic Dots & Multi-Stem Frequency Overlap Bars */
+.diagnosticDots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.diagDot {
+  width: 22px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgba(58, 78, 112, 0.65);
+}
+
+.diagDot.active {
+  outline: 2px solid var(--aurora-cyan);
+}
+
+.diagDot.ok {
+  background-color: var(--aurora-mint);
+}
+
+.diagDot.retry {
+  background-color: var(--aurora-peach);
+}
+
+.stemMeterRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+
+.stemBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stemBar small {
+  width: 38px;
+  font-size: 11.5px;
+}
+
+.stemBar span {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(44, 62, 92, 0.7);
+  overflow: hidden;
+}
+
+.stemBar span i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5ce1ff, #c29eff);
+}
+
+.stemBar.rms span i {
+  background: linear-gradient(90deg, #5ef0c4, #5ce1ff);
+}
+
+.overlapCard {
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: 11px;
+  background-color: #141f32;
+  border: 1px solid rgba(122, 162, 224, 0.24);
+}
+
+.overlapCard p {
+  margin: 0 0 6px;
+}
+
+.overlapShareBar {
+  display: flex;
+  gap: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(34, 48, 72, 0.7);
+  overflow: hidden;
+}
+
+.shareFirst {
+  background: var(--aurora-cyan);
+}
+
+.shareSecond {
+  background: var(--aurora-violet);
+}
+
+/* ==========================================================================
+   SLICE 6 · Pedagogical MixCoach Studio Desk, Scope Pills & Aurora Blind Curtain
+   ========================================================================== */
+
+main .dropAudio {
+  border: 1.5px dashed rgba(110, 198, 255, 0.42);
+  border-radius: 14px;
+  background-color: #111c2f;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 85% 20%, rgba(92, 210, 255, 0.09), transparent 70%),
+    linear-gradient(135deg, #132136 0%, #0f192a 100%);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+main .dropAudio:hover,
+main .dropAudio:focus-within {
+  border-color: var(--aurora-cyan);
+  box-shadow: 0 0 20px rgba(92, 225, 255, 0.14);
+}
+
+.mixCoach.teacherDesk {
+  background-color: #141f33;
+  background-image:
+    radial-gradient(ellipse 55% 45% at 92% 0%, rgba(124, 102, 232, 0.22), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 8% 100%, rgba(68, 186, 236, 0.14), transparent 65%),
+    linear-gradient(155deg, #17253c 0%, #111b2d 100%);
+  border: 1px solid rgba(126, 172, 240, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 36px rgba(3, 8, 20, 0.5);
+}
+
+.auroraCoachReply {
+  padding: 14px 16px !important;
+  border-radius: 13px;
+  background-color: rgba(14, 22, 37, 0.88);
+  border: 1px solid rgba(120, 172, 244, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.auroraCoachReply.isBlind {
+  border-color: rgba(194, 158, 255, 0.55) !important;
+  box-shadow: 0 0 22px rgba(176, 132, 255, 0.15);
+}
+
+.coachMetaBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.coachScopePill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #0b1e28;
+  background: var(--aurora-cyan);
+}
+
+.coachScopePill.measured {
+  background: var(--aurora-mint);
+  color: #0a221c;
+}
+
+.coachScopePill.missing {
+  background: var(--aurora-peach);
+  color: #24140e;
+}
+
+.coachScopePill.blind {
+  background: var(--aurora-violet);
+  color: #181028;
+}
+
+.auroraCoachReply .firstAction {
+  padding: 9px 13px;
+  margin: 6px 0 8px;
+  border-radius: 10px;
+  color: #f3f8ff;
+  background-color: rgba(24, 42, 68, 0.78);
+  border: 1px solid rgba(110, 212, 255, 0.28);
+  border-left: 3px solid var(--aurora-cyan);
+}
+
+.auroraCoachReply.isBlind .firstAction {
+  border-left-color: var(--aurora-violet);
+  background-color: rgba(38, 32, 66, 0.72);
+}
+
+.coachPlayer {
+  background-color: #0b1424;
+  background-image: linear-gradient(180deg, #0f1b30 0%, #0a1220 100%);
+  border-color: rgba(118, 166, 232, 0.34);
+  box-shadow: inset 0 2px 8px rgba(2, 6, 16, 0.6);
+}
+
+.coachPlayer > svg {
+  border-radius: 8px;
+  background-color: rgba(8, 14, 26, 0.72);
+}
+
+.blindCurtainBanner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.blindOrb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background-color: rgba(24, 34, 56, 0.85);
+  border: 1px dashed rgba(176, 148, 246, 0.42);
+}
+
+.blindOrb span {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--aurora-violet);
+}
+
+.blindOrb.heard {
+  border-style: solid;
+  border-color: rgba(94, 240, 196, 0.6);
+  background-color: rgba(20, 52, 54, 0.75);
+}
+
+.blindOrb.heard span {
+  color: var(--aurora-mint);
+}

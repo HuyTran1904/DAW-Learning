@@ -5,6 +5,45 @@ import { request } from "./http";
 import type { Exercise, Note, Score, Result } from "./models";
 
 type Kind = "bass" | "triad";
+const BLACK_SEMITONES = new Set([1, 3, 6, 8, 10]);
+const isBlackKey = (p: number) => BLACK_SEMITONES.has(p % 12);
+const INTERVAL_TAGS: Record<number, string> = {
+  0: "Gốc",
+  3: "3m",
+  4: "3M",
+  5: "4P",
+  7: "5P",
+  8: "6m",
+  9: "6M",
+  10: "7m",
+  11: "7M",
+  12: "8P",
+};
+function analyzeHarmony(notes: Note[], focusTick = 0) {
+  const active = notes
+    .filter((n) => n.tick <= focusTick && focusTick < n.tick + n.length)
+    .sort((a, b) => a.pitch - b.pitch);
+  const group = active.length ? active : [...notes].sort((a, b) => a.pitch - b.pitch);
+  if (!group.length)
+    return { summary: "Chưa có nốt trên lưới · Nhấp vào làn cao độ để đặt nốt", roles: new Map<number, string>() };
+  const root = group[0].pitch;
+  const roles = new Map<number, string>();
+  const semitones = new Set<number>();
+  for (const n of group) {
+    const diff = ((n.pitch - root) % 12 + 12) % 12;
+    semitones.add(diff);
+    roles.set(n.pitch, n.pitch === root ? "Gốc" : INTERVAL_TAGS[n.pitch - root] || INTERVAL_TAGS[diff] || `+${diff}`);
+  }
+  const rootLabel = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][root % 12];
+  let chord = `Nốt đơn ${name(root)}`;
+  if (semitones.has(4) && semitones.has(7))
+    chord = `Hợp âm ${rootLabel} trưởng (${group.map((n) => name(n.pitch)).join(" – ")}) · Sáng & vững`;
+  else if (semitones.has(3) && semitones.has(7))
+    chord = `Hợp âm ${rootLabel} thứ (${group.map((n) => name(n.pitch)).join(" – ")}) · Trầm & giàu cảm xúc`;
+  else if (group.length >= 2)
+    chord = `Tổ hợp ${group.map((n) => name(n.pitch)).join(" – ")} · Đối chiếu quãng từ ${name(root)}`;
+  return { summary: chord, roles };
+}
 const name = (p: number) =>
   ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][p % 12] +
   (Math.floor(p / 12) - 1);
@@ -186,6 +225,21 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
     width = 640 * zoom,
     low = (bass || initial.notes[0]).pitch - 3,
     high = low + 14;
+  const liveScore =
+    player.playing === "Nghe mẫu"
+      ? target
+      : player.playing === "Lần trước" && previous
+        ? previous
+        : ghost || score;
+  const playTick = player.playing ? player.position * total : -1;
+  const soundingPitches = new Set(
+    player.playing
+      ? liveScore.notes
+          .filter((n) => playTick >= n.tick && playTick < n.tick + n.length)
+          .map((n) => n.pitch)
+      : [],
+  );
+  const harmony = analyzeHarmony((ghost || score).notes, chosen?.tick ?? 0);
   function commit(next: Score, remember = true) {
     if (busy || JSON.stringify(next) === JSON.stringify(score)) return;
     player.stop();
@@ -401,63 +455,92 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
             Metronome {click ? "bật" : "tắt"}
           </button>
         </div>
+        <div className="harmonyReadout" aria-hidden="true">
+          <span className="harmonyBadge">{bass ? "LOW-END GROOVE" : "HÒA ÂM TRỰC QUAN"}</span>
+          <strong>{harmony.summary}</strong>
+          <small>{notes.length} nốt · Snap {snap ? `1/${snap}` : "Tự do"}</small>
+        </div>
         <div className="scroll">
           <div className="keys" style={{ width: width + 88 }}>
             <div className="beats">
               {[1, 2, 3, 4].map((i) => (
-                <b key={i}>{i}</b>
+                <b key={i}>Phách {i}</b>
               ))}
             </div>
-            {Array.from({ length: 15 }, (_, i) => high - i).map((pitch) => (
-              <div className="pitch" key={pitch}>
-                <button
-                  className="key"
-                  onClick={() =>
-                    player.play(
-                      {
-                        ...score,
-                        notes: [
-                          {
-                            pitch,
-                            tick: 0,
-                            length: ppq,
-                            track: initial.notes[0].track,
-                            velocity: 100,
-                          },
-                        ],
-                      },
-                      name(pitch),
-                      false,
-                    )
+            {Array.from({ length: 15 }, (_, i) => high - i).map((pitch) => {
+              const black = isBlackKey(pitch);
+              const isRootC = pitch % 12 === 0;
+              const sounding = soundingPitches.has(pitch);
+              return (
+                <div
+                  className={
+                    "pitch" +
+                    (black ? " blackRow" : " whiteRow") +
+                    (isRootC ? " octaveRow" : "")
                   }
+                  key={pitch}
                 >
-                  {name(pitch)} · {pitch}
-                </button>
-                <button
-                  className="strip"
-                  aria-label={"Thêm MIDI " + pitch}
-                  onClick={(e) => {
-                    const dx = e.detail
-                      ? e.clientX - e.currentTarget.getBoundingClientRect().left
-                      : 0;
-                    insert(
-                      pitch,
-                      clamp(
-                        Math.floor(((dx / width) * total) / unit) * unit,
-                        0,
-                        total - 1,
-                      ),
-                    );
-                  }}
-                />
-              </div>
-            ))}
+                  <button
+                    className={
+                      "key" +
+                      (black ? " blackKey" : " whiteKey") +
+                      (isRootC ? " rootC" : "") +
+                      (sounding ? " soundingKey" : "")
+                    }
+                    onClick={() =>
+                      player.play(
+                        {
+                          ...score,
+                          notes: [
+                            {
+                              pitch,
+                              tick: 0,
+                              length: ppq,
+                              track: initial.notes[0].track,
+                              velocity: 100,
+                            },
+                          ],
+                        },
+                        name(pitch),
+                        false,
+                      )
+                    }
+                  >
+                    {name(pitch)} · {pitch}
+                  </button>
+                  <button
+                    className="strip"
+                    aria-label={"Thêm MIDI " + pitch}
+                    onClick={(e) => {
+                      const dx = e.detail
+                        ? e.clientX - e.currentTarget.getBoundingClientRect().left
+                        : 0;
+                      insert(
+                        pitch,
+                        clamp(
+                          Math.floor(((dx / width) * total) / unit) * unit,
+                          0,
+                          total - 1,
+                        ),
+                      );
+                    }}
+                  />
+                </div>
+              );
+            })}
             {(ghost || score).notes.map(
               (n, i) =>
                 n.pitch >= low &&
                 n.pitch <= high && (
                   <button
-                    className="note"
+                    className={
+                      "note" +
+                      (soundingPitches.has(n.pitch) &&
+                      playTick >= n.tick &&
+                      playTick < n.tick + n.length
+                        ? " noteSounding"
+                        : "")
+                    }
                     key={i}
                     aria-label={"Nốt " + n.pitch + " tick " + n.tick}
                     aria-pressed={ids.includes(i)}
@@ -465,6 +548,7 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                       left: 88 + (n.tick / total) * width,
                       width: Math.max(7, (n.length / total) * width),
                       top: 31 + (high - n.pitch) * 32,
+                      opacity: 0.72 + (n.velocity / 127) * 0.28,
                     }}
                     onPointerDown={(e) => {
                       if (e.shiftKey || multi) return;
@@ -512,13 +596,41 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
                       else if (!ids.includes(i)) select([i]);
                     }}
                   >
-                    {name(n.pitch)}
+                    <span>{name(n.pitch)}</span>
+                    {!bass && harmony.roles.get(n.pitch) && (
+                      <em className="noteRole">{harmony.roles.get(n.pitch)}</em>
+                    )}
                   </button>
                 ),
             )}
             {player.playing && (
               <i style={{ left: 88 + player.position * width }} />
             )}
+          </div>
+          <div
+            className="velocityLane"
+            style={{ width: width + 88 }}
+            aria-hidden="true"
+          >
+            <small className="velLabel">VEL</small>
+            <div className="velTrack" style={{ width }}>
+              {(ghost || score).notes.map((n, idx) => {
+                const hPct = Math.max(15, Math.round((n.velocity / 127) * 100));
+                return (
+                  <span
+                    key={idx}
+                    className={
+                      "velStalk" + (ids.includes(idx) ? " selected" : "")
+                    }
+                    style={{
+                      left: `${(n.tick / total) * 100}%`,
+                      height: `${hPct}%`,
+                    }}
+                    title={`${name(n.pitch)} · Velocity ${n.velocity}`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
         <div className="tools">

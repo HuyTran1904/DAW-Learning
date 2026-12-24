@@ -49,7 +49,22 @@ export function ListeningComparison({
         )}
       </div>
       {concealed ? (
-        <p>Nghe A và B, rồi so với X. Có thể đổi mẫu giữa chừng. Các mẫu đã cân mức âm trung bình (RMS).</p>
+        <>
+          <p>Nghe A và B, rồi so với X. Có thể đổi mẫu giữa chừng. Các mẫu đã cân mức âm trung bình (RMS).</p>
+          <div className="blindCurtainBanner" aria-hidden="true">
+            {labels.map((lbl, idx) => (
+              <div
+                key={lbl}
+                className={
+                  "blindOrb" + (heard.includes(idx) ? " heard" : "")
+                }
+              >
+                <span>{lbl}</span>
+                <small>{heard.includes(idx) ? "Đã nghe" : "Bí mật"}</small>
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <p className="beatPrompt">{prompt}</p>
       )}

@@ -795,12 +795,46 @@ export function MixCoach({
         </div>
       )}
       {answer && (
-        <article ref={responsePanel} style={{scrollMarginTop: 112}}>
-          <small>
-            {answer.mode} {answer.model_id}
-            {answer.requested_model&&<small> · Đã chọn {answer.requested_model} · {answer.placement}
-              {answer.fallback&&!answer.demo_seconds&&" · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}</small>}
-          </small>
+        <article
+          ref={responsePanel}
+          className={"auroraCoachReply" + (blind ? " isBlind" : "")}
+          style={{ scrollMarginTop: 112 }}
+        >
+          <div className="coachMetaBar">
+            <span
+              className={
+                "coachScopePill " +
+                (blind
+                  ? "blind"
+                  : (answer.observations ?? []).length > 0
+                    ? "measured"
+                    : answer.scope === "missing"
+                      ? "missing"
+                      : "guided")
+              }
+              aria-hidden="true"
+            >
+              {blind
+                ? "CHẾ ĐỘ NGHE MÙ"
+                : (answer.observations ?? []).length > 0
+                  ? "ĐO TRỰC TIẾP TRÊN TỆP"
+                  : answer.scope === "missing"
+                    ? "CẦN THÊM DỮ KIỆN"
+                    : "HƯỚNG DẪN SƯ PHẠM"}
+            </span>
+            <small>
+              {answer.mode} {answer.model_id}
+              {answer.requested_model && (
+                <small>
+                  {" "}
+                  · Đã chọn {answer.requested_model} · {answer.placement}
+                  {answer.fallback &&
+                    !answer.demo_seconds &&
+                    " · Kiểm tra ollama list, chọn model đã cài hoặc tắt Ollama."}
+                </small>
+              )}
+            </small>
+          </div>
           {answer.inference && <details className="inference">
             <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
             <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
