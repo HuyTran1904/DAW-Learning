@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { Book, CoachClip, Report75 } from "./models";
 import "./studies.css";
+import {saveBlob} from "./song";
 
 type Identity = Pick<Book,"profile"|"project"|"style">;
 const tasks={
@@ -55,6 +56,19 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       say(history.length?"Đã lưu số đo trên trình duyệt này.":"Đã xóa lịch ôn.");
     }catch{say("Không lưu được. Kiểm tra quyền lưu của trình duyệt.")}
   }
+  async function restoreSchedule(file:File){
+    try{
+      if(file.size>256*1024)throw Error();
+      const copy=JSON.parse(await file.text());
+      if(copy?.version!==1||copy.key!==key||!Array.isArray(copy.items)||copy.items.length>12||
+        !copy.items.every((x:unknown)=>typeof x==="string"&&x.length<=5000&&x.trim()))throw Error();
+      const merged=Array.from(new Set<string>([...saved,...copy.items]));
+      if(merged.length>12){
+        say("Gộp sẽ vượt quá 12 lượt. Giữ nguyên lịch và tệp sao lưu.");return;
+      }
+      store(merged);
+    }catch{say("Không khớp sổ, phong cách hoặc định dạng lịch ôn. Giữ nguyên dữ liệu.")}
+  }
   const [ready,confirm]=useState(false);
   const [selected,select]=useState("");
   const controller=useRef<AbortController | null>(null);
@@ -68,7 +82,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   },[url]);
   async function send(first:File,second?:File,why=false){
     if(first.size===0||second?.size===0||Math.max(first.size,second?.size??0)>524288){
-      say("Mỗi tệp cần MIDI có dữ liệu, tối đa 512 KiB.");return;
+      say("Mỗi tệp cần MIDI có dữ liệu, tối đa 512 KiB."+(reply?" Đang xem bản trước.":""));return;
     }
     controller.current?.abort();
     window.dispatchEvent(new Event("stopcoach"));
@@ -80,19 +94,37 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         signal:abort.signal,body:second?new Blob([first,second]):first});
       const data=await res.json();
       if(abort.signal.aborted)return;
-      if(!res.ok){say(typeof data.detail==="string"?data.detail:"Không đọc được tệp. Giữ kết quả cũ.");return}
+      if(!res.ok){say(typeof data.detail==="string"?data.detail+(reply?" Đang xem kết quả trước.":""):"Không đọc được tệp. Giữ kết quả cũ.");return}
       const report:Report75=data;
-      setA(first);setB(second);setReply(report);select(report.priority);
+      setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
       say(second?"Đã so cùng vị trí trên A và B.":"Đã đo A. Nghe lại trước khi sửa và nộp B.");
     }catch{if(!abort.signal.aborted)say("Chưa nhận được kết quả. Bản trước vẫn được giữ.")}
     finally{if(controller.current===abort)wait(false)}
+  }
+  const [picked,manual]=useState(false);
+  const [here,explain]=useState("");
+  async function whyHere(){
+    if(!a||!reply)return;
+    controller.current?.abort();
+    const signal=new AbortController();
+    controller.current=signal;
+    wait(true);say("Đang kiểm tra vị trí…");
+    try{
+      const params=new URLSearchParams({size:String(a.size),why:"true",selected,revision:reply.revision});
+      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1"},signal:signal.signal,body:b?new Blob([a,b]):a});
+      const data=await res.json();
+      if(signal.signal.aborted)return;
+      if(!res.ok||data.revision!==reply.revision)throw Error();
+      explain(data.advice);say("");
+    }catch{if(!signal.signal.aborted)say("Không xác nhận được vị trí trên bản nộp này. Kiểm kết nối và chọn lại.")}
+    finally{if(controller.current===signal)wait(false)}
   }
   const row=reply?.findings.find(m=>m.id===selected);
   const region=reply?.regions.find(r=>r.bar===row?.bar);
   const changed=reply?.findings.filter(m=>m.b!==null&&m.b!==m.a)??[];
   const matched=reply?.findings.filter(m=>(m.b??m.a)===0).length;
   return <>
-    <p>{tasks[kind][1]} Bài riêng 120 BPM, khác với tempo dự án.</p>
+    <p>{tasks[kind][1]} Bài riêng 120 BPM, khác với tempo dự án. {kind==="hats"&&"Ghép cùng nốt 42, kênh 10 trong ±60 tick ở PPQ 480 kể cả qua vạch ô. Bài lưới yêu cầu lệch 0 tick."}</p>
     {sample.length===2&&<>
       <CoachPlayer clips={sample} range={[0,8]} say={say}/>
       <div className="tools">{sample.map((c,i)=><a key={c.name} href={"data:audio/midi;base64,"+c.midi}
@@ -113,17 +145,25 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       {busy&&<button type="button" onClick={()=>{controller.current?.abort();wait(false);say("Đã hủy. Giữ bản trước.")}}>Hủy</button>}
     </div>
     <p role="status">{status}</p>
+    <label>Phục hồi lịch ôn của bài này
+      <input type="file" disabled={!key||busy} accept=".json" onChange={e=>{
+        const file=e.target.files?.[0];e.target.value="";if(file)void restoreSchedule(file)
+      }}/>
+    </label>
     {saved.length>0&&<details className="recall">
       <summary>Ôn lại số đo đã lưu ({saved.length})</summary>
       {saved.map(item=><p key={item}>{item}</p>)}
+      <button type="button" onClick={()=>saveBlob(new Blob([JSON.stringify({version:1,key,items:saved})],{type:"application/json"}),"lich-on-"+kind+".json")}>Sao lưu lịch ôn</button>
       <button type="button" onClick={()=>store([])}>Xóa lịch ôn</button>
     </details>}
     {reply&&row&&region&&<section className="measured">
       <p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
         {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>
-      <p>Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
+      <p>Nên sửa gì trước? · Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
       <div className="tools">
-        <button type="button" disabled={!a||busy} onClick={()=>a&&void send(a,b,true)}>Tại sao?</button>
+        <button type="button" disabled={!a||busy} onClick={()=>local&&!picked&&a?void send(a,b,true):void whyHere()}>Tại sao?</button>
+        <button type="button" disabled={!a||busy} onClick={whyHere}>Vì sao ở đây?</button>
+        <button type="button" disabled={busy} onClick={()=>{manual(false);select(reply.priority);explain("")}}>Nên sửa gì trước?</button>
         <button type="button" disabled={!key||busy} onClick={()=>{
           const line=reply.findings.map(m=>m.id+" · A "+m.a+(m.b===null?"":" → B "+m.b)+" "+m.unit).join(" / ");
           store([line,...saved.filter(s=>s!==line)].slice(0,12));
@@ -133,8 +173,9 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <strong className="matchCount">{matched}/{reply.findings.length} vị trí khớp mục tiêu · {b?"B":"A"}</strong>
       <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}
-        onClick={()=>select(m.id)}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
+        onClick={()=>{controller.current?.abort();wait(false);say("");explain("");manual(true);select(m.id)}}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
           m.b!==null&&Math.abs(m.b)>Math.abs(m.a)?"Lệch hơn":m.b!==null&&Math.abs(m.b)<Math.abs(m.a)?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
+      {here&&<p>{here}</p>}
       <h3>Ô {row.bar} · A {row.a}{row.b!==null?" → B "+row.b:""} {row.unit}</h3>
       <details className="numbers"><summary>Đối chiếu số đo MIDI · PPQ 480</summary>
         {row.detail.split(" B · ").map((line,i)=><p key={i}>{i?"B · ":""}{line}</p>)}

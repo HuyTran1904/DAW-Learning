@@ -269,10 +269,17 @@ export function Compare() {
               Thử lưu lại
             </button>
           ) : (
+            <>
             <p>
               Đúng {score}/8 lượt. Một phiên chưa xác nhận kỹ năng. Hãy thử lại
               với câu nhạc khác ở cùng mức nghe.
             </p>
+            <details>
+              <summary>Nghe lại và đối chiếu 8 lượt</summary>
+              <p>X dùng cùng đoạn âm thanh với bản đúng của mỗi lượt. Đối chiếu ở cùng vị trí, không suy ra bản nào hay hơn.</p>
+              <div className="tools">{(["A","B"] as const).map(k=><button key={k} onClick={()=>play(k)}>Phát lại {k}</button>)}<button onClick={stop}>Dừng nghe lại</button></div>
+              {trial.actual.map((k,i)=><p key={i}>Lượt {i+1} · chọn {trial.choices[i]} · X trùng {k} <button onClick={()=>play(k)}>Nghe X lượt {i+1}</button></p>)}
+            </details></>
           )}
           <button
             disabled={busy}

@@ -89,6 +89,7 @@ export function Journey({ data, refresh }: Props) {
     <>
       <StudioRibbon kind="learn" title="Hành trình của tôi"/>
       <div className="tools" role="group" aria-label="Công cụ học tập">
+        <Link to="/learn/self">Tự làm nhạc</Link>
         <Link to="/learn/song">Làm bài nhạc đầu tiên →</Link>
         <Link to="/learn/start">Buổi học đầu tiên →</Link>
         <Link to="/learn/check">Khảo sát kiến thức →</Link>
@@ -212,6 +213,7 @@ export function Preview({ data, refresh }: Props) {
           Rút ngắn nốt bass
         </Link>
       )}
+      <Link to={"/learn/self/"+l.id}>Thực hành độc lập trên FL Studio</Link>
       <LessonBody key={l.id} id={l.id} refresh={refresh} />
       {l.reason && <p>{l.reason}</p>}
       {!!l.prerequisites.length && <h3>Bài nền</h3>}

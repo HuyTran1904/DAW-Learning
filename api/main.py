@@ -19,6 +19,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from .song38 import song_router
+from .selfstudy import self_router
 from .studies75 import router as studies_router
 from .clap68 import router as clap_router
 from .labs37 import router as workshops_router
@@ -100,13 +101,13 @@ def create_app(path: Path) -> FastAPI:
                     limit=1024*1024
                 if item.kind in {"groove","voicing"}:
                     limit=512*1024
-            if request.url.path.startswith("/api/v1/studies/"):
+            if request.url.path.startswith("/api/v1/studies/") or request.url.path=="/api/v1/self/groove":
                 limit=1024*1024
             if request.url.path=="/api/v1/clap/take":
                 limit=512*1024
-            if request.url.path=="/api/v1/clap/wave":
+            if request.url.path in {"/api/v1/clap/wave", "/api/v1/self/wave"}:
                 limit=MAX_UPLOAD_BYTES
-            if request.url.path=="/api/v1/songs":
+            if request.url.path in {"/api/v1/songs", "/api/v1/self/save"}:
                 limit=256*1024
             if request.url.path=="/api/v1/recover":
                 limit=128*1024**2
@@ -117,6 +118,8 @@ def create_app(path: Path) -> FastAPI:
             if not size.isdecimal() or len(size)>9 or int(size)>limit:
                 return error(413, "size")
         response = await call_next(request)
+        if request.url.path.startswith("/learn/self"):
+            response.headers["Content-Security-Policy"] = "connect-src 'self'; media-src 'self' blob:; font-src 'self'; img-src 'self' data: blob:"
         response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -405,6 +408,7 @@ def create_app(path: Path) -> FastAPI:
 
     api.include_router(workshops_router)
     api.include_router(song_router(path))
+    api.include_router(self_router(path))
     api.include_router(clap_router(path))
     api.include_router(studies_router)
     app.include_router(api)

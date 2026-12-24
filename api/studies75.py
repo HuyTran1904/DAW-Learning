@@ -67,7 +67,7 @@ def assess(kind:Goal,left:bytes,right:bytes)->Report75:
     revision=sha256(kind.encode()+len(left).to_bytes(4,"big")+left+right).hexdigest()[:20]
     return Report75(kind=kind,goal=GOOD[kind],revision=revision,priority=priority.id,findings=findings,regions=regions,
         limit={"voices":"Ghép theo thứ tự cao độ từng ô kể cả đảo bè. Bước nhảy quãng tám có thể là chủ ý.",
-               "hats":"Chỉ so onset nốt 42. Chia ba có thể là chủ ý. Chưa có kênh 808 xác nhận để so với kick.",
+               "hats":"Nốt 42 kênh 10, ghép ±60 tick xuyên ô, tính theo ô đích, dung sai 0. Âm là sớm, dương là trễ. Chia ba có thể là chủ ý. Chưa có kênh 808 xác nhận để so với kick.",
                "hook":"Chỉ so điểm vào của phần đệm đã đánh dấu, chưa đánh giá được giọng hát."}[kind]+
             " Sai số làm tròn tối đa nửa tick ở PPQ 480. MIDI không cho biết chất lượng mix.")
 
@@ -82,10 +82,21 @@ def feedback(kind:Goal,a:bytes,b:bytes,local:bool,why:bool,client:LocalOllama)->
 
 
 @router.post("/studies/{kind}")
-async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=False)->Report75:
+async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=False,selected:str|None=None,revision:str|None=None)->Report75:
     body=await request.body()
     if not 0<size<=len(body) or max(size,len(body)-size)>524288:
         raise HTTPException(422,"Mỗi bản cần MIDI tối đa 512 KiB.")
+    if selected is not None or revision is not None:
+        report = await run_in_threadpool(assess,kind,body[:size],body[size:])
+        if report.revision != revision:
+            raise HTTPException(409,"Bản nộp đã đổi. Chọn lại vị trí.")
+        item = next((r for r in report.findings if r.id == selected), None)
+        if item is None or not why:
+            raise HTTPException(422,"Vị trí không thuộc báo cáo.")
+        from coach.review76 import explain_here
+        report.advice = explain_here(kind,item)
+        report.inference = Inference(task="review",revision=report.revision,requested="")
+        return report
     client=LocalOllama(cpu_only=True)
     async def watch()->None:
         while not client.cancelled:

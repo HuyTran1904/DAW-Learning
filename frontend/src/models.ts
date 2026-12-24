@@ -232,6 +232,15 @@ export type Day = {
   note: string;
   exports: Array<string>;
 };
+export type Deliverable = {
+  name: string;
+  origin: string;
+  first: string;
+  response: string;
+  final: string;
+  receipt: string;
+  source: "self" | "scenario" | "listener";
+};
 export type Detail = {
   notes: Notes;
   theory: string;
@@ -380,6 +389,10 @@ export type Note = {
   velocity: number;
   track: "Kick" | "Clap" | "HiHat" | "Bass" | "Piano";
 };
+export type Notebook = {
+  profile: string;
+  project: string;
+};
 export type Notes = {
   studied: boolean;
   practiced: boolean;
@@ -470,6 +483,11 @@ export type Question = {
 export type Receipt = {
   document: string;
   differences: Array<string>;
+};
+export type RecordEntry = {
+  revision: number;
+  saved: string;
+  entry: StudyLog;
 };
 export type Region75 = {
   bar: number;
@@ -676,6 +694,35 @@ export type StudyCard = {
   daw?: string | null;
   listening?: boolean | null;
 };
+export type StudyLog = {
+  unit: string;
+  version: number;
+  brief: number;
+  help: number;
+  state: "read" | "draft" | "submitted" | "checked" | "skipped";
+  marker: string;
+  choice: "" | "A" | "B" | "C" | "own";
+  reason: string;
+  result: string;
+  confidence: string;
+  product: string;
+  files: Array<WaveProof>;
+  ratings: Array<number>;
+  context: string;
+  feedback: string;
+  timing: string;
+  independent: boolean;
+  style?: string;
+  works?: Array<Deliverable>;
+  handover?: string;
+  observation?: string;
+};
+export type StudyLogWrite = {
+  profile: string;
+  project: string;
+  parent: number;
+  entry: StudyLog;
+};
 export type Submission = {
   attempt_id: string;
   draft: Draft;
@@ -727,6 +774,24 @@ export type Trial = {
   choices: Array<"A" | "B">;
   metric: "rms" | "crest" | "bass" | "side";
 };
+export type Unit = {
+  id: string;
+  module: string;
+  mode: number;
+  question: string;
+  method: string;
+  level: number;
+  legacy: Array<string>;
+  prior: string;
+  version: number;
+  minutes: number;
+  goal: string;
+  listen: string;
+  theory: string;
+  test: string;
+  fix: string;
+  transfer: string;
+};
 export type Update = {
   project: string;
   profile: Profile;
@@ -743,6 +808,13 @@ export type VoiceScore = {
   melody: Array<string>;
   base: Array<string>;
   prompt: string;
+};
+export type WaveProof = {
+  slot: "A" | "B" | "C";
+  digest: string;
+  seconds: number;
+  peak: number;
+  rate: number;
 };
 export type Window = {
   first: string;

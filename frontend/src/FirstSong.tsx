@@ -117,6 +117,7 @@ export function FirstSong(){
   const heading=<h1 tabIndex={-1} ref={top}>Làm bài nhạc đầu tiên</h1>;
   if(!song)return <div className="mixCoach songDesk">
     {heading}
+    <Link to="/learn/self">Tự làm nhạc · học theo đề</Link>
     <p>Từ một câu nhạc đến bản xuất đầu tiên trong FL Studio. Bắt đầu với Pop R&B hoặc chọn dòng nhạc khác ở chặng đầu.</p>
     <form onSubmit={e=>{e.preventDefault();void open()}}>
       <fieldset disabled={busy} className="tools">

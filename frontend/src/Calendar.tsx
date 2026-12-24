@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { CalendarStudy } from "./SelfStudy";
 import { request } from "./http";
 import type { Calendar as Data, Plan, Target } from "./models";
 const budgets = {
@@ -142,7 +143,7 @@ function Month({
             Tải tổng kết 8 tuần
           </a>
         </section>
-        <h3>Buổi học · {day}</h3>
+        <h3>Buổi học · {day}</h3><CalendarStudy day={day}/>
         {data.blocks.map((b, i) => (
           <Link className="row" key={i} to={"/learn/" + b.skill}>
             <div>

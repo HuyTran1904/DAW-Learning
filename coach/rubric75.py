@@ -7,6 +7,7 @@ import mido
 from pydantic import BaseModel
 from .practice_score import Note,Score
 from .style66 import pair
+from .onsets import align, describe
 
 Goal=Literal["voices","hats","hook"]
 JOBS={"voices":("R&B",1),"hats":("Trap",1),"hook":("Modern Pop",2)}
@@ -95,6 +96,10 @@ def measure(kind:Goal,events:tuple[Note,...],triplet:bool=False)->dict[str,tuple
             raise ValueError("Thiếu hi-hat 42 kênh 10.")
     elif channel(events,9)!=channel(target,9):
         raise ValueError("Giữ nền trống của bài mẫu.")
+    matched = []
+    if kind == "hats":
+        grid = list(range(0, 7200, 240)) + list(range(7200, 7680, 160 if triplet else 120))
+        matched = align(grid, [n.tick for n in events if n.channel == 9 and n.pitch == 42], 60)
     rows={}
     prev=[]
     for i in range(4):
@@ -118,11 +123,12 @@ def measure(kind:Goal,events:tuple[Note,...],triplet:bool=False)->dict[str,tuple
             hs=[n for n in bar(channel(events,9)) if n.pitch==42]
             ticks=[n.tick-lo for n in hs]
             expected=list(range(0,1440,240))+list(range(1440,1920,(160 if triplet else 120) if i==3 else 240))
-            error=len(set(ticks)^set(expected))+len(ticks)-len(set(ticks))
+            error, timing = describe([p for p in matched if lo <= p.anchor < lo + 1920], 480, 120)
+            exact=len(set(ticks)^set(expected))+len(ticks)-len(set(ticks))
             gaps=[y-x for x,y in zip(ticks,ticks[1:])]
             tail=max((n.tick+n.length-lo for n in hs),default=0)
-            rows[prefix+"grid"]=(i+1,error,"onset khác lưới",
-                f"{len(ticks)} nhát · phách 4 {[t-1440 for t in ticks if t>=1440]} tick. Khoảng cách {gaps} tick. "
+            rows[prefix+"grid"]=(i+1,error,"nhát lệch, thiếu hoặc thừa",
+                f"{timing} Lưới tuyệt đối cũ · {exact} vị trí sai khác. {len(ticks)} nhát · phách 4 {[t-1440 for t in ticks if t>=1440]} tick. Khoảng cách {gaps} tick. "
                 f"Velocity {[n.velocity for n in hs]}. Nghỉ cuối ô {max(0,1920-tail)} tick.",
                 "Solo hi-hat trong Piano roll, đếm tiếng theo phách. Đối chiếu các tick "+str(expected)+".")
         else:

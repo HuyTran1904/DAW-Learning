@@ -56,3 +56,8 @@ def guide(kind:Goal,rows:list[Finding],revision:str,goal:str,limit:str,local:boo
             elif pick:
                 audit.reject("cancelled")
     return (audit,*options[chosen])
+
+def explain_here(kind: Goal, item: Finding) -> str:
+    value = item.b if item.b is not None else item.a
+    state = "Khớp mục tiêu" if value == 0 else f"{value} {item.unit}"
+    return f"Tại ô {item.bar} · {item.id} · {state}. {WHY[kind]} {item.check}"

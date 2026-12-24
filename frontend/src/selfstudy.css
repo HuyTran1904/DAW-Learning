@@ -1,0 +1,182 @@
+.self {
+  max-width: 1180px;
+  margin: auto;
+  line-height: 1.65;
+  color: #e3ecfb;
+  overflow-wrap: anywhere;
+}
+.self section,
+.self details,
+.self form,
+.starts a,
+.continueSelf,
+.savebar {
+  display: block;
+  border: 1px solid #41516b;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #1c2b42, #191f32);
+  padding: 16px;
+  margin: 12px 0;
+}
+.self p {
+  max-width: none;
+}
+.self h1 {
+  font-size: clamp(21px, 2vw, 30px);
+  line-height: 1.32;
+}
+.self h2 {
+  font-size: 18px;
+  color: #d0dbff;
+}
+.self a,
+.continueSelf,
+.self summary {
+  color: #b4deff;
+  cursor: pointer;
+  font-weight: 600;
+}
+.self summary:hover,
+.self a:hover,
+.continueSelf:hover {
+  color: white;
+  text-decoration: underline;
+}
+.self form,
+.snav,
+.self .savebar,
+.continueSelf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.continueSelf,
+.snav {
+  justify-content: space-between;
+}
+.continueSelf,
+.self .brief {
+  border-left: 3px solid #93bfef;
+  padding: 12px 17px;
+  color: #deedff;
+  background: linear-gradient(112deg, #203553, #282343);
+}
+.self small,
+.self .snav {
+  color: #bdcce1;
+  font-size: 13px;
+}
+.self fieldset {
+  border: none;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.study-grid,
+.starts {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+.starts {
+  grid-template-columns: repeat(3, 1fr);
+}
+.study-grid > * {
+  min-width: 0;
+}
+.self label {
+  display: block;
+  margin: 10px 0;
+  color: #cedef4;
+}
+.self input:not([type="checkbox"]),
+.self select,
+.self textarea,
+.self audio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+}
+.self input:not([type="checkbox"]),
+.self select,
+.self textarea {
+  background: #101b2c;
+  border: 1px solid #52647d;
+  border-radius: 8px;
+  padding: 9px;
+  color: #f1f5ff;
+  font: inherit;
+  font-size: 14px;
+}
+.self button {
+  margin: 4px;
+}
+.self .savebar {
+  position: sticky;
+  bottom: 6px;
+  z-index: 5;
+  background: #18263a;
+  box-shadow: 0 6px 24px #090c18;
+}
+.self :focus-visible,
+.continueSelf:focus-visible {
+  outline: 3px solid #89defe;
+  outline-offset: 3px;
+}
+.self :disabled {
+  cursor: not-allowed;
+}
+.self :is(input, select, textarea, button) {
+  scroll-margin-bottom: 130px;
+}
+@media (max-width: 1120px) {
+  .study-grid,
+  .starts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .self .savebar {
+    position: static;
+  }
+}
+
+.self form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 4px 16px;
+  padding: 10px 16px;
+}
+.self form label {
+  margin: 0;
+  min-width: 0;
+  font-size: 14px;
+}
+.self form small {
+  grid-column: 1/-1;
+}
+.self form button {
+  align-self: end;
+}
+.self .savebar {
+  padding: 6px 10px;
+}
+.self .snav button:disabled {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px;
+  background: none;
+  border: none;
+}
+.self .brief {
+  margin: 8px 0;
+}
+.self h1 {
+  margin: 10px 0;
+}
+.self details p a {
+  display: inline-block;
+  padding: 5px;
+}

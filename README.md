@@ -1,5 +1,11 @@
 # Music Production Coach AI
 
+## Tự làm nhạc · Zero to Pro trên PC
+
+Từ project trống đến gói giao EP, với FL Studio trên Windows. Chạy `npm.cmd --prefix frontend run build` sau khi cập nhật giao diện, sau đó chạy `.\start-v2.cmd` và chọn **Hôm nay → [Tự làm nhạc](http://127.0.0.1:8765/learn/self)**. Học ngoại tuyến, không cần bật AI. Chọn [buổi đầu](http://127.0.0.1:8765/learn/self/Z01.01), [tìm lỗi mất tiếng](http://127.0.0.1:8765/learn/self/Z01.08), [kick và bass](http://127.0.0.1:8765/learn/self/P02.06) hoặc [phối dưới giọng hát](http://127.0.0.1:8765/learn/self/A01.10).
+
+350 bài trên 35 học phần và sáu cấp. Các đề phong cách, lượt luyện và phiên bản bài nộp không tăng số bài. Giữ cả thư viện và tệp cùng tên có thêm đuôi `.songs.sqlite3`. Xem [chạy, tự kiểm và phục hồi](docs/zero/GUIDE.md), [mức đã kiểm](docs/zero/STATUS.md) và [phiếu thử tự nguyện](docs/zero/TRIAL.md). Chưa đánh giá hiệu quả học tập.
+
 ## DAW Learning 5.7 beta · PC
 
 Mở bằng `start-v2.cmd` rồi vào [Làm bài nhạc đầu tiên](http://127.0.0.1:8765/learn/song) hoặc gõ **em chưa biết gì** trong Studio → AI Coach. Trong Học tập → Lộ trình theo dòng nhạc có 35 bài, ví dụ A/B và MIDI tự soạn. Sổ làm nhạc lưu riêng trên máy ở tệp thêm đuôi `.songs.sqlite3` cạnh thư viện. Giữ bản sao cả hai khi chuyển máy. Khi có thay đổi, chọn Lưu rồi đi, Ở lại hoặc Bỏ thay đổi. Khi đóng tab, trình duyệt chỉ có thể cảnh báo. Sau khi mở lại cần chọn lại tệp để nghe và đo.

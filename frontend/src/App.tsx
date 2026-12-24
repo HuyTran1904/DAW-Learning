@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
 import { Cover } from "./Cover";
 import { useEffect, useState, useRef } from "react";
+import { SelfStudy, ResumeStudy } from "./SelfStudy";
 import { FirstSong } from "./FirstSong";
 import { Journey, Journal, Preview } from "./Journey";
 import { Daily } from "./Daily";
@@ -294,6 +295,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     path="/practice"
                     element="Luyện tập hằng ngày · Luyện tai"
                   />
+                  <Route path="/learn/self/*" element="Tự làm nhạc · FL Studio" />
                   <Route path="/learn" element="Phòng học · Lộ trình" />
                   <Route path="/progress" element="Phòng học · Nhật ký" />
                   <Route
@@ -312,7 +314,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     }
                   />
                 </Routes>
-                <small>
+                {pathname.startsWith("/learn/self")?<small>6 cấp · 35 học phần · 350 bài</small>:<small>
                   {data.lessons.filter((l) => l.steps === 3).length}/
                   {data.lessons.length} bài đủ bước{" "}
                   <progress
@@ -320,7 +322,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     max={data.lessons.length}
                     value={data.lessons.filter((l) => l.steps === 3).length}
                   />
-                </small>
+                </small>}
               </span>
             </span>
           </span>
@@ -344,7 +346,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/today"
             element={
               <>
-                <h1>Hôm nay</h1>
+                <h1>Hôm nay</h1><ResumeStudy/>
                 <div className="todayGrid">
                   {nextLesson || free ? (
                     <section className="hero">
@@ -507,6 +509,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/learn"
             element={<Journey data={data} refresh={reload} />}
           />
+          <Route path="/learn/self/:id?" element={<SelfStudy skills={data.lessons}/>}/>
           <Route
             path="/learn/song" element={<FirstSong />}
           />

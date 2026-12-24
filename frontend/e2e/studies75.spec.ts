@@ -66,10 +66,17 @@ for(const [style,label] of [["rnb","Pop R&B"],["trap","Trap"],["pop","Modern Pop
     await expect(ui.getByText("Quay lại A")).toHaveCount(0);
     await open();
     await ui.locator(".recall summary").click();
+    const download=page.waitForEvent("download");
+    await ui.getByText("Sao lưu lịch ôn").click();
+    const copy=await (await download).path();
     await ui.getByText("Xóa lịch ôn").click();
     await expect(ui.locator(".recall")).toHaveCount(0);
     await open();
     await expect(ui.getByLabel(/Tôi chọn mục tiêu/)).toBeVisible();
     await expect(ui.locator(".recall")).toHaveCount(0);
+    await ui.getByLabel(/Phục hồi lịch ôn/).setInputFiles(copy);
+    await expect(ui.locator(".recall")).toContainText("(1)");
+    await ui.getByLabel(/Phục hồi lịch ôn/).setInputFiles(copy);
+    await expect(ui.locator(".recall")).toContainText("(1)");
   });
 }

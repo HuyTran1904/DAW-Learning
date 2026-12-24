@@ -1324,3 +1324,51 @@ Kiểm lại toàn bộ bằng thư mục thử mới sau khi sửa lỗi che m�
 ## 8.0 beta · Chốt c845f42 · từ c845f42
 
 7 PASS, 1 FAIL truy xuất kín, 7 BLOCKED. Train/dev/test 0/0/0, 500 chờ, không thuê GPU, 0 đồng. Đã lưu bảng kiểm và khóa. Không phát hành chính thức. full80 3226 PASS, unit 54, pc80 192, clean80 PASS. model80 94/104 áp dụng. live80 5 PASS với 8/8 lượt áp dụng, fallback80 PASS. Kín 0,8911 chung và 0,8811 FL. report80 a4c74d mã con 2. Xem READINESS và QA-REPORT.
+
+## Tự làm nhạc · 1f903f6
+
+Kiểm kê trong docs/zero/BASE.md. Baseline zero/base đạt 60 ca Python. 65 kỹ năng vẫn dùng ID cũ. Tiếp theo Z01.08, P02.06, A01.10.
+
+Tự làm nhạc · A/B/C. api/selfstudy.py, coach/self*.tsv và SelfStudy.tsx. webFirst đạt lint, typecheck, unit, build, diff và showFirst. Edge pcFirst sai bộ chọn Quyết định, sửa rồi pcLook qua 3/3 kể cả restart, đổi đề và tệp hỏng. Hai lỗi timing và lời giải đều tái hiện ở red2. Kế tiếp ghép nhát và kiểm lại lời giải theo ô.
+
+zero/groove qua 58 ca Python gồm hai hồi quy red2, webSecond và showSecond đạt, pcSecond 6/6. Đã thêm ghép một-một, đếm có dấu, ô và revision, so bass tám ô. Cần thêm thử phản hồi muộn và hủy. Kế tiếp Z01–Z02.
+
+Tự làm nhạc · level0 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 22 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · F01F02 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 42 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · F03F05 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 72 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · P01P03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 101 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+pcBasics mở bằng bàn phím 72/72 gồm Z01–F05 và B/C. Đã loại dòng trắng khỏi số đếm ở các mốc dữ liệu trước. Đưa mục tiêu lên trước biểu mẫu và ẩn thanh lưu khi chưa mở sổ.
+
+Tự làm nhạc · P04P07 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 141 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I01I03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 171 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I04I06 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 201 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I07I08 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 221 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A01A03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 250 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A04A06 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 280 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A07A08 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 300 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · R01R03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 330 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · R04R05 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 350 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+pcIndie 221, pcAdv 300, pcAllUnits 350/350 tiêu đề và mục tiêu mở từ mục lục trên Edge bằng bàn phím. Không kết luận về thao tác FL hoặc kết quả đào tạo. Đã cập nhật docs/zero/STATUS.md.
+
+webWork qua 54 Vitest, lint, typecheck và build. pcWork qua 8/8 gồm 350 bài và ABX. transfer trượt do bộ chặn mạng chặn ống nội bộ Windows, transfer2 qua 79/79 sau khi bật chặn ngay trước yêu cầu. Lưu mức gợi ý tại thời điểm mở, hỗ trợ luyện lại nhiều đề và lịch 48h. Kế tiếp kiểm gói EP, lịch, hủy thao tác và phản hồi chậm.
+
+pcDeliver 11/11 đạt gồm chuyển đề, lịch sử, mất mạng, phản hồi muộn, EP. pcSaved phát hiện ca kiểm danh sách đọc trước lúc trang mở và lỗi đọc bộ đệm Edge. Sửa kiểm bằng chờ 15 mục và so UI với API WAV riêng. Thêm câu hỏi, phép thử và phân loại 5 dạng luyện theo 35 học phần, sao lưu lịch ôn trình duyệt, nghe đổi A/B ở cùng mốc.
+
+fullPython qua 3245 ca trong 593,60 giây, hai cảnh báo thư viện. Sau khi bổ sung dạng luyện, fiveModes qua 79 ca và kiểm khớp api.contracts. pcSaved qua 29/33, hai ca đo/thể loại và hai ca yêu cầu nút sao lưu mới khi bundle chưa có. pcCourse đã qua hai ca đầu sau sửa. Tiếp theo kiểm lịch và zoom trên cùng bản build.
+
+pcCourse qua 14/14 gồm hai WAV từ FL, ABX và phục hồi lịch ôn. pcLinks qua 2/2, mở đủ 65 kỹ năng cũ và 42 đề. finalChecks qua 93/93 ca Python. Đã bổ sung docs/zero/GUIDE.md, STATUS.md, TRIAL.md và phần chạy trong README. Đang kiểm lại trên bản build thống nhất.
+
+Zero to Pro · 24/12/2026 · pcFinal qua 35/35 trên Edge headless một worker, mở đủ 350 bài và chụp bài cuối 35 học phần. Đã kiểm ảnh Z01.08 ở zoom 125%, mục tiêu và yêu cầu nghe nằm trước phần mở sổ. waveRed tái hiện lỗi WAVEX, đã sửa định dạng và chặn quá 300 giây. waveChecks qua 94/94 và pcWave qua 5/5 gồm hai WAV xuất từ FL Studio. Đã kiểm kỹ thuật, còn nghiệm thu thao tác MIDI trong DAW, thẩm định giáo trình và thử học viên theo docs/zero/TRIAL.md. Chưa đánh giá hiệu quả học tập.

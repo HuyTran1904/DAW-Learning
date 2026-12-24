@@ -28,6 +28,8 @@ for (const percent of [125, 150])
           "learn",
           "studio",
           "progress",
+          "learn/self/Z01.08",
+          "learn/self/A01.10",
         ]) {
           await page.goto(server.url + "/" + tab);
           await page
@@ -51,6 +53,24 @@ for (const percent of [125, 150])
           console.log(tab, JSON.stringify(result));
           expect(result.dpr).toBeCloseTo(percent / 100, 2);
           expect(result.scroll).toBeLessThanOrEqual(result.width);
+          if (tab.startsWith("learn/self")) {
+            await expect(page.locator(".brief")).toBeInViewport();
+            await expect(
+              page.getByRole("button", { name: "Mở sổ trên máy" }),
+            ).toBeInViewport({ ratio: 1 });
+            const cdp = await context.newCDPSession(page);
+            const shot = await cdp.send("Page.captureScreenshot", {
+              format: "png",
+              fromSurface: true,
+            });
+            await writeFile(
+              info.outputPath(
+                "self-" + percent + "-" + tab.split("/").at(-1) + ".png",
+              ),
+              Buffer.from(shot.data, "base64"),
+            );
+            await cdp.detach();
+          }
           if (tab === "practice") {
             await expect(page.locator(".coach")).toBeInViewport({ ratio: 1 });
             await expect(
