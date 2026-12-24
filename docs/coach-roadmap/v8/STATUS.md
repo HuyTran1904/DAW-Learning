@@ -31,3 +31,7 @@ Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc t�
 ## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
 
 Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao tác nghe, ghép số từ server. Tự chọn lưu lịch ôn tối đa 12 lượt trên cùng trình duyệt. Không dùng train, không XP. Hiệu quả học BLOCKED.
+
+## 7.7 · Sàng lọc lô đầu · từ 508d026
+
+Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhóm, thiếu ít nhất hai nhóm mỗi task. Tạo desk77b, phiếu mở lại và research77, không nhập lại GMD.

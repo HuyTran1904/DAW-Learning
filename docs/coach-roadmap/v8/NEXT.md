@@ -31,3 +31,7 @@ Chạy red76 và bổ sung lựa chọn phản hồi có kiểm tra số đo.
 ## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
 
 7.7 kiểm lại nguồn, không nhập lại GMD. Tiếp tục kiểm fixture riêng nếu thiếu chứng cứ.
+
+## 7.7 · Sàng lọc lô đầu · từ 508d026
+
+7.8 giữ tách biệt fixture. Chạy tools.load59, boundary và kiểm dry-run.

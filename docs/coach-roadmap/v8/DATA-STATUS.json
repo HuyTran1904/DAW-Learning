@@ -1,0 +1,203 @@
+{
+  "approved": 0,
+  "checks": {
+    "distribution": false,
+    "export": false,
+    "groups": false,
+    "independent": false,
+    "labels": false,
+    "permissions": false,
+    "quantity": false,
+    "split_safe": false,
+    "tokenizer": false,
+    "tokens": false,
+    "topics": false,
+    "unique": false
+  },
+  "debt": {
+    "100": 100,
+    "10000": 10000,
+    "2000": 2000,
+    "25000": 25000,
+    "500": 500,
+    "50000": 50000
+  },
+  "deficit": {
+    "intent": {
+      "dev": 1250,
+      "test": 1250,
+      "train": 10000
+    },
+    "review": {
+      "dev": 1250,
+      "test": 1250,
+      "train": 10000
+    },
+    "teaching": {
+      "dev": 3750,
+      "test": 3750,
+      "train": 30000
+    }
+  },
+  "groups": {
+    "groups": 1,
+    "groups_missing": {
+      "intent": 2,
+      "review": 2,
+      "teaching": 2
+    },
+    "largest": 500,
+    "possible": false,
+    "reasons": {
+      "author": 499
+    },
+    "rows": 500,
+    "split": {
+      "dev": 0,
+      "test": 0,
+      "train": 0
+    },
+    "tasks": {
+      "intent": 24,
+      "review": 52,
+      "teaching": 424
+    }
+  },
+  "initial_deficit": {
+    "intent": 20,
+    "review": 20,
+    "teaching": 60
+  },
+  "issues": {
+    "owner": 500,
+    "rights": 500,
+    "teacher": 500
+  },
+  "logical": "4edfd16141fdaedf8808e019d9fff75c980c36faa979de8e9cc2ec03f881cb93",
+  "physical": {
+    "candidates": 636,
+    "sources": 1408
+  },
+  "ready": false,
+  "reason": "Human review and rights are independent gates. Pending is not train.",
+  "splits": {
+    "dev": 0,
+    "test": 0,
+    "train": 0
+  },
+  "states": {
+    "missing_origin": 2,
+    "outside_scope": 120,
+    "pending": 500,
+    "privacy_check": 14
+  },
+  "task_and_genre": {
+    "intent": {
+      "Modern Pop": 4,
+      "Neo-Soul": 3,
+      "Pop Ballad": 3,
+      "Pop R&B": 2,
+      "R&B": 6,
+      "Trap": 6
+    },
+    "review": {
+      "Ballad": 6,
+      "Modern Pop": 8,
+      "Neo-Soul": 8,
+      "Pop Ballad": 2,
+      "Pop R&B": 1,
+      "R&B": 15,
+      "Trap": 12
+    },
+    "teaching": {
+      "Alternative R&B": 4,
+      "Ballad": 5,
+      "C-Pop": 4,
+      "Chưa chỉ định": 318,
+      "Dancehall": 1,
+      "Drill": 1,
+      "Drum and Bass": 1,
+      "Drum and bass": 1,
+      "Dub techno": 1,
+      "Dubstep": 1,
+      "Future Beats": 1,
+      "Hip hop": 1,
+      "Impressionism": 1,
+      "Jazz": 3,
+      "Jersey Club": 1,
+      "Jungle": 1,
+      "K-Pop": 1,
+      "Lo-fi Hip Hop": 1,
+      "Melodic Trap": 1,
+      "Minimal techno": 1,
+      "Modern Pop": 7,
+      "Neo-Soul": 7,
+      "Pop": 8,
+      "Pop Ballad": 1,
+      "Pop R&B": 4,
+      "Pop ballad, R&B": 1,
+      "Pop, R&B": 1,
+      "Pop, R&B, Trap": 3,
+      "Pop, Rock": 6,
+      "R&B": 11,
+      "Reggae": 1,
+      "Reggaeton": 1,
+      "Rock, House": 1,
+      "Synthpop": 1,
+      "Tech House": 1,
+      "Techno": 2,
+      "Trap": 15,
+      "V-Pop": 4
+    }
+  },
+  "tokenized": 0,
+  "topic_deficit": {
+    "Arrangement và phát triển cấu trúc": 3000,
+    "Contemporary R&B, Alternative R&B, Neo-Soul": 4000,
+    "FL Studio trên Windows, quy trình và xử lý sự cố": 3000,
+    "Hòa âm, voicing, tiến hành bè và vòng hợp âm": 4000,
+    "Hội thoại sư phạm và lộ trình cá nhân": 3000,
+    "Mastering, độ lớn và bản xuất": 2000,
+    "Melody, hook, songwriting": 3000,
+    "Mixing, cân bằng và không gian": 4000,
+    "Nhạc lý cơ bản và luyện tai": 3000,
+    "Phân tích, sửa bản nhạc và so A/B": 4000,
+    "Piano, MIDI, dynamics": 2000,
+    "Pop R&B và Modern Pop": 3000,
+    "Rhythm, groove, pocket, swing": 3000,
+    "Sound design, synthesis": 2000,
+    "Trap, melodic trap và hip-hop": 3000,
+    "V-Pop, C-Pop, K-Pop và Ballad hiện đại": 2000,
+    "Vocal production, comping và bè": 2000
+  },
+  "topics": {
+    "Arrangement và phát triển cấu trúc": 3000,
+    "Contemporary R&B, Alternative R&B, Neo-Soul": 4000,
+    "FL Studio trên Windows, quy trình và xử lý sự cố": 3000,
+    "Hòa âm, voicing, tiến hành bè và vòng hợp âm": 4000,
+    "Hội thoại sư phạm và lộ trình cá nhân": 3000,
+    "Mastering, độ lớn và bản xuất": 2000,
+    "Melody, hook, songwriting": 3000,
+    "Mixing, cân bằng và không gian": 4000,
+    "Nhạc lý cơ bản và luyện tai": 3000,
+    "Phân tích, sửa bản nhạc và so A/B": 4000,
+    "Piano, MIDI, dynamics": 2000,
+    "Pop R&B và Modern Pop": 3000,
+    "Rhythm, groove, pocket, swing": 3000,
+    "Sound design, synthesis": 2000,
+    "Trap, melodic trap và hip-hop": 3000,
+    "V-Pop, C-Pop, K-Pop và Ballad hiện đại": 2000,
+    "Vocal production, comping và bè": 2000
+  },
+  "transfer": false,
+  "triage": {
+    "Kiểm tra thể loại nếu có căn cứ": 318,
+    "Lặp phép đo, kiểm đơn vị và hướng A/B": 52,
+    "Đối chiếu lệnh cấm và trạng thái sau": 24,
+    "Đối chiếu nguồn hoặc xác nhận ví dụ nguyên tác": 50
+  },
+  "unique_training_units": 0,
+  "unverified_topics": 500,
+  "verified": 0,
+  "version": "6.9"
+}

@@ -1288,3 +1288,7 @@ Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc t�
 ## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
 
 Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao tác nghe, ghép số từ server. Tự chọn lưu lịch ôn tối đa 12 lượt trên cùng trình duyệt. Không dùng train, không XP. Hiệu quả học BLOCKED. red76 thiếu feedback → guard76 50 PASS. web76, show76, pc76 3 PASS, live76 0a0c04 3 PASS. Hai lượt mỗi bài, 6/6 áp dụng. Sau khi rút gọn bảng số liệu, web76b, show76b và pc76b 3 PASS.
+
+## 7.7 · Sàng lọc lô đầu · từ 508d026
+
+Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhóm, thiếu ít nhất hai nhóm mỗi task. Tạo desk77b, phiếu mở lại và research77, không nhập lại GMD. guard77 16 PASS, web77, show77, pc77 PASS. research77 897 train, 896 tệp duy nhất, 3 phiếu đo. audit77 mã con 2 do cổng dữ liệu BLOCKED.
