@@ -1256,3 +1256,11 @@ Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ 
 ## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
 
 Ứng viên 0b09abd được khóa. SOFTWARE_PC, DIALOGUE, STYLE_AUDIO, TEACHING_FLOW qua kỹ thuật. RETRIEVAL FAIL. Chưa nghiệm thu chuyên môn, học viên, kho 50K, trainer hoặc gói thuê. SPEND_AUTHORIZED=false, DO_NOT_RENT. Xem docs/coach-roadmap/v7/SUMMARY.md. full70 3074/3074, web70 54/54, pc70 172/172, controls70 1/1 riêng, clean70 và launcher70 qua. Dev MRR@5 1,0000 và 0,9933. Bộ mở bổ sung 0,93519. Kín 0,8911 và 0,8811. current69 chặn 0/50000. 0 đồng.
+
+## 7.0.1 · Đo trước sửa · từ 8b1b27f
+
+8b1b27f, v4 khớp 4edfd16141fdaedf8808e019d9fff75c980c36faa979de8e9cc2ec03f881cb93 sau BEGIN IMMEDIATE, backup8, restore8, check8. queue8 có 500 phiếu chờ, một nhóm, 0 train/dev/test. pre8data mã con 2, pre8dialog 120/120 offline, pre8rag 125/135, 127/135, MRR 0,93519. Ollama 0.40.25, live4b hai lượt thật, 3034065140 byte, VRAM 0. red701 16 lỗi trước sửa.
+
+## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
+
+Đã tách lượt nghe tạm khỏi phiên bản đã lưu, sửa phủ định, phép lịch sự, thay đổi nhiều bước, nhãn hợp âm và duyệt các nốt clap xấu đi. Kiểm nhãn sau chuyển A/B bổ sung ở 7.4. red701 16 lỗi, edgeRed701 12 lỗi trước sửa. guard701 PASS 247 (gồm chặn 49998/1/1). web701 PASS 54, show701 PASS, pc701 PASS 29/29 Edge. first action đợi tải và cập nhật React trước khi kiểm link, 5/5 lần chạy riêng qua. Chưa xác định nguyên nhân hai lỗi lịch sử.

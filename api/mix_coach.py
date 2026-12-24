@@ -123,6 +123,7 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    preview_revision: str = ''
     style_focus: int = 0
     style_solo: bool = False
     routing: str = "offline"

@@ -862,12 +862,12 @@ export function MixCoach({
           {answer.conversation?.subject === "compose" && answer.conversation.composition && (
             <div className="tools">
               <strong>{answer.conversation.composition.key}{answer.conversation.composition.mode==="major"?" trưởng":"m"} · {answer.conversation.composition.tempo} BPM · {answer.conversation.composition.bars} ô</strong>
-              <button type="button" onClick={() => {
+              {!answer.preview_revision && <button type="button" onClick={() => {
                 setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
-              }}>Thêm vòng vào bản nháp</button>
+              }}>Thêm vòng vào bản nháp</button>}
               {answer.conversation.undo && <button type="button" onClick={() => void submit(undefined,"Hoàn tác")}>Hoàn tác thay đổi</button>}
-              {answer.clips?.map((clip,i)=>clip.midi && clip.revision===answer.conversation?.revision && (
+              {answer.clips?.map((clip,i)=>clip.midi && clip.revision===(answer.preview_revision||answer.conversation?.revision) && (
                 <a key={clip.name} download={`loop-${i?"B":"A"}.mid`} href={`data:audio/midi;base64,${clip.midi}`}>
                   Tải MIDI {i?"B":"A"} · {clip.harmony?.length} ô
                 </a>
@@ -911,7 +911,7 @@ export function MixCoach({
           )}
           {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
             <ListeningComparison
-              key={[answer.topic, answer.symbol, answer.conversation?.revision, answer.style_focus, answer.style_solo].join('/')}
+              key={[answer.topic, answer.symbol, answer.preview_revision, answer.conversation?.revision, answer.style_focus, answer.style_solo].join('/')}
               prompt={answer.mix_prompt}
               clips={answer.clips}
               range={[0, answer.demo_seconds]}

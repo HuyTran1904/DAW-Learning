@@ -32,7 +32,14 @@ class Book(Notebook,ClapState):
     consent:bool=False
 
 
+class ClapRegion(Model):
+    bar:int
+    comparison:str
+    clips:list[CoachClip]
+
+
 class ClapReply(Model):
+    regions:list[ClapRegion]=[]
     state:ClapState
     feedback:str
     action:str
@@ -83,18 +90,37 @@ def respond(a:Take|None,b:Take|None,target:int,revision:str="")->ClapReply:
         action=(f"Trong bản sao Piano roll, kéo riêng clap ở {where} sang "
                 +("trái" if diff>0 else "phải")+". Nghe xem hai tiếng còn tách nhau rồi nộp B."
                 if diff else "Đã khớp lưới đã chọn. Thử thay velocity và kiểm tra timing lần nữa.")
+    if a and not any(v-target for v in first):
+        feedback="Đủ 16 vị trí clap. A đã khớp mục tiêu."
+    differences=sorted((k for k in range(16) if abs(other[k]-target)>abs(first[k]-target)),
+                       key=lambda k:abs(first[k]-target)-abs(other[k]-target)) if b else []
+    def detail(k:int)->str:
+        delta=other[k]-target
+        return (f"ô {k//2+1} phách {2+2*(k%2)} · A {first[k]-target:+g} ms → B {delta:+g} ms "
+                +("trễ" if delta>0 else "sớm" if delta<0 else "đúng mốc"))
     if b:
         result="gần hơn" if gain>0 else "xa hơn" if gain<0 else "giữ nguyên độ lệch tuyệt đối"
         feedback+=f" B ở cùng nốt {other[i]-target:+g} ms, {result} {abs(gain):g} ms."
         worse=sum(abs(y-target)>abs(x-target) for k,(x,y) in enumerate(zip(first,other,strict=True)) if k!=i)
         if worse:
             feedback+=f" Có {worse} vị trí khác xa mốc hơn. Nghe lại các ô đó trước khi chọn bản."
+        if differences:
+            feedback+=f" Xa mốc thêm nhiều nhất ở {detail(differences[0])}."
+        if not any(v-target for v in first) and not any(v-target for v in other):
+            feedback="Cả A và B đã khớp mục tiêu, giữ nguyên cả 16 vị trí."
         action="So cùng ô ở tốc độ chậm. Thử lại với một pattern khác vào buổi sau."
     samples=wav_pair(render(first,bar),render(other,bar))
     labels=("A · Đã nộp","B · Sửa lại" if b else "Mốc đích") if a else ("Nghe mẫu",)
     clips=[CoachClip(name=name,wav=b64encode(w).decode()) for name,w in zip(labels,samples)]
+    regions=[]
+    if b:
+        for n in dict.fromkeys([bar]+[k//2 for k in differences]):
+            rows=[k for k in dict.fromkeys([i]+differences) if k//2==n]
+            waves=wav_pair(render(first,n),render(other,n))
+            regions.append(ClapRegion(bar=n+1,comparison=" · ".join(detail(k) for k in rows),
+                clips=[CoachClip(name=name,wav=b64encode(w).decode()) for name,w in zip(labels,waves)]))
     score=Score(120,8,tuple(Note((1+2*i)*480+round(target*.96),90,39,90,9) for i in range(16)),("Clap",)*8)
-    return ClapReply(state=ClapState(a=a,b=b,revision=revision),feedback=feedback,action=action,
+    return ClapReply(regions=regions if len(regions)>1 else [],state=ClapState(a=a,b=b,revision=revision),feedback=feedback,action=action,
                      clips=clips,exercise=b64encode(score.midi()).decode())
 
 

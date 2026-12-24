@@ -15,7 +15,11 @@ from api.coaching import coach,Question
 @pytest.mark.parametrize("root,bpm,bars",[("D",88,4),("F#",140,8),("Bb",60,3)])
 def test_score_drives_pcm_and_midi(style:str,focus:int,root:str,bpm:int,bars:int)->None:
     a,b=pair(style,focus,root,False,bpm,bars,False)
-    assert a.labels==b.labels and a.notes!=b.notes
+    if style=="R&B" and focus==2:
+        assert [i for i,(x,y) in enumerate(zip(a.labels,b.labels)) if x!=y]==[min(4,bars)-1]
+    else:
+        assert a.labels==b.labels
+    assert a.notes!=b.notes
     assert validate_pair(a,b,style,focus)
     assert not validate_pair(a,a,style,focus)
     waves=encode(a,b)

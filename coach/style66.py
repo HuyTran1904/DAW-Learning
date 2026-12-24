@@ -93,14 +93,34 @@ def pair(style:str,focus:int,root:str,major:bool,bpm:int,bars:int,solo:bool)->tu
                     delay=30*i if changed and group=="R&B" and focus==3 else 0
                     events.append(Note(start+offset+delay,length-delay,pitch,72,0))
             previous=voices
-        return Score(bpm,bars,tuple(sorted(events,key=lambda n:(n.tick,n.channel,n.pitch))),base.labels)
+        labels=list(base.labels)
+        if solo and group=="Trap":
+            labels=[f"Ô {i+1}" for i in range(bars)]
+        if changed and group=="R&B" and focus==2:
+            labels[target]+="maj7" if intervals[target]==11 else "7"
+        return Score(bpm,bars,tuple(sorted(events,key=lambda n:(n.tick,n.channel,n.pitch))),tuple(labels))
     return score(False),score(True)
 
 
 def validate_pair(a:Score,b:Score,style:str,focus:int)->bool:
-    if (a.labels,a.bars,a.bpm)!=(b.labels,b.bars,b.bpm) or a.notes==b.notes:
+    if (a.bars,a.bpm)!=(b.bars,b.bpm) or a.notes==b.notes:
         return False
     group=family(style)
+    if group=="R&B" and focus==2:
+        i=min(4,a.bars)-1
+        before=[n for n in a.notes if n.channel==0 and n.tick==i*1920]
+        added=set(b.notes)-set(a.notes)
+        if len(before)!=3 or len(added)!=1 or set(a.notes)-set(b.notes):
+            return False
+        note=next(iter(added))
+        semis=note.pitch-before[0].pitch
+        if semis not in (10,11) or note!=Note(i*1920,1800,note.pitch,72,0):
+            return False
+        expected=list(a.labels)
+        expected[i]+="maj7" if semis==11 else "7"
+        return tuple(expected)==b.labels
+    if a.labels!=b.labels:
+        return False
     def layer(n:Note)->bool:
         return n.channel==9 and n.pitch==42 if group=="Trap" else n.channel==0
     if [n for n in a.notes if not layer(n)]!=[n for n in b.notes if not layer(n)]:

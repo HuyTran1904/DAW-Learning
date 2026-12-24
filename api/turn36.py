@@ -44,6 +44,7 @@ class Continuation:
     comparison: int|None = None
     focus: int = 0
     solo: bool = False
+    preview: bool = False
 
     def advance(self,state: Conversation|None) -> Conversation:
         if not self.plan:
@@ -113,7 +114,7 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
             proposed=None
         if proposed:
             return Continuation(f"Viết vòng hợp âm {proposed.style} {proposed.bars} ô giọng {proposed.key} {proposed.mode}",proposed,listen,intent="stop" if stop else req.action,
-                                comparison=req.tempo if req.action=="explain" else None)
+                                comparison=req.tempo if req.action=="explain" else None,preview=req.preview)
     task=studio_task(raw,genre,daw)
     if task and task.action=="compose" and task.bars!=0 and (task.bars or 4)<=128:
         tempo=req.tempo or 120
@@ -137,7 +138,11 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         result.next_action="Thử kick ở phách 1 và 3, clap ở 2 và 4. "+result.next_action
     elif turn.plan and result.sources and result.sources[0].section=="The Best-Seller Progression":
         plan=turn.plan
-        result.conversation=turn.advance(state)
+        audition_state=turn.advance(state)
+        result.conversation=state if turn.preview else audition_state
+        if turn.preview:
+            result.preview_revision=audition_state.revision
+            result.summary=f"Nghe tạm {plan.tempo} BPM · Chưa lưu. "+result.summary
         if turn.intent=="undo":
             result.summary="Đã hoàn tác · "+result.summary
         elif turn.intent=="stop":
@@ -163,7 +168,7 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
                 return
             result.style_focus=turn.focus
             result.style_solo=turn.solo
-            result.clips=[CoachClip(name=name,revision=result.conversation.revision,
+            result.clips=[CoachClip(name=name,revision=audition_state.revision,
                                     wav=b64encode(wave).decode(),harmony=list(score.labels),
                                     midi=b64encode(score.midi()).decode())
                           for name,score,wave in zip(("A · Gốc","B · Biến thể"),scores,encode(*scores),strict=True)]
@@ -182,7 +187,7 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
             result.limitations.append("Đây là một cách thử, không phải quy tắc thể loại. Đã cân năng lượng có trọng số K, cảm nhận vẫn tùy âm sắc.")
         elif turn.listen:
             labels,waves,duration,files=audition(plan.model_copy(update={"bars":span}))
-            result.clips=[CoachClip(revision=result.conversation.revision,name=name,wav=wave,harmony=labels,midi=midi)
+            result.clips=[CoachClip(revision=audition_state.revision,name=name,wav=wave,harmony=labels,midi=midi)
                           for name,wave,midi in zip(("A · Ngân dài","B · Ngắt sớm"),waves,files,strict=True)]
             result.demo_seconds=duration
             result.mode="Minh họa trên máy"

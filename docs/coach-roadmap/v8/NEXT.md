@@ -1,0 +1,9 @@
+# NEXT · DAW Learning 8 PC
+
+## 7.0.1 · Đo trước sửa · từ 8b1b27f
+
+Giữ before8, restored8 và các khóa v7. Kiểm V01–V12, nhãn và clap.
+
+## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
+
+7.1 chạy lại tests/test_model71.py sau red71, dùng Qwen 4B CPU và Edge headless với thư viện tạm.

@@ -21,6 +21,8 @@ export function ClapLab(props:Identity) {
 function Lesson({profile,project,style,target}:Identity & {target:0|50}) {
   const [answer,set]=useState<ClapReply>();
   const [status,say]=useState("");
+  const [position,seek]=useState(0);
+  const region=answer?.regions?.[position];
   const [wave,report]=useState("");
   const [busy,wait]=useState(false);
   const state=answer?.state;
@@ -35,6 +37,7 @@ function Lesson({profile,project,style,target}:Identity & {target:0|50}) {
   async function book(op:"save"|"forget"){
     wait(true);
     try{
+      seek(0);
       set(await request<ClapReply>("clap/book","POST",{...identity,...state,op,consent:op==="save"}));
       say(op==="save"?"Đã lưu số đo trên máy.":"Đã xóa số đo của mục tiêu này.");
     }catch{say("Chưa ghi được. Kiểm tra kết nối hoặc mở lại để lấy bản mới nhất.")}
@@ -53,6 +56,7 @@ function Lesson({profile,project,style,target}:Identity & {target:0|50}) {
       if(slot==="wave"){report(await reply.json());return}
       const take:Take=await reply.json();
       const updated=slot==="a"?{a:take,b:null}:{a:state?.a,b:take};
+      seek(0);
       set(await request<ClapReply>("clap/compare","POST",{...identity,...updated,revision:state?.revision}));
       say("Bản xem thử · Lưu trước khi đóng hoặc đổi mục tiêu.");
     }catch{say("Chưa nhận được kết quả. Thử gửi lại tệp.")}
@@ -67,8 +71,11 @@ function Lesson({profile,project,style,target}:Identity & {target:0|50}) {
       <small>Clap v1 · {target?"+50 ms":"Đánh thẳng"} · Mốc theo MIDI, không đánh giá âm sắc hay độ trễ thiết bị.</small>
       <h3>{answer.feedback}</h3>
       <p>{answer.action}</p>
-      <CoachPlayer key={JSON.stringify(state)} clips={answer.clips} range={[0,2]} say={say}/>
-      <p>Nghe lại một ô bằng âm tổng hợp. <a download="clap-120.mid" href={"data:audio/midi;base64,"+answer.exercise}>Tải mẫu MIDI 8 ô</a></p>
+      {region && <><div className="tools">{answer.regions?.map((r,i)=>
+        <button key={r.bar} type="button" aria-pressed={i===position} onClick={()=>seek(i)}>So A/B ô {r.bar}</button>)}</div>
+        <p>{region.comparison}</p></>}
+      <CoachPlayer key={JSON.stringify([state,position])} clips={region?.clips??answer.clips} range={[0,2]} say={say}/>
+      <p><strong>Bài clap riêng · 120 BPM</strong> · Nghe lại một ô bằng âm tổng hợp. <a download="clap-120.mid" href={"data:audio/midi;base64,"+answer.exercise}>Tải mẫu MIDI 8 ô</a></p>
       <p>Giữ cùng bản phối, điểm đầu, 120 BPM và nhịp 4/4. Chỉ so 16 lần bấm nốt 39 kênh 10. Độ chính xác đến tick trong tệp, sai số khi nghe lại tối đa nửa tick ở PPQ 480.</p>
       <div className="tools">
         {upload("a","Nộp MIDI A")}

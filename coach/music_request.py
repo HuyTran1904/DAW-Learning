@@ -19,6 +19,7 @@ class Proposal(BaseModel):
 
 
 class MusicRequest(Proposal):
+    preview: bool=False
     version: Literal[1]=1
     daw: str=""
     style: Style=""
@@ -129,14 +130,14 @@ def needs_classifier(raw: str) -> bool:
 def scoped(raw: str) -> tuple[str,bool]:
     """Drop prohibited edits before collecting numbers, keys or listen cues."""
     protected=re.sub(r"\b(?:dùng|đúng)\b","use",raw,flags=re.I)
-    parts=re.split(r"(?<!\d)[,;]|,(?!\d)|\b(?:nhưng|nhung|mà|rồi|và|va)\b|(?=\b(?:chỉ|chi|ý mình là|ý em là)\b)",protected,flags=re.I)
+    parts=re.split(r"(?<!\d)[,;.]|[,.](?!\d)|\b(?:nhưng|nhung|mà|rồi|và|va)\b|(?=\b(?:chỉ|chi|ý mình là|ý em là)\b)",protected,flags=re.I)
     allowed=[]
     refused=False
     for part in parts:
         text=normalize(part).strip(" .!?")
         if not text:
             continue
-        if re.match(r"^(?:(?:em|minh|toi|xin|nho|hay|chi) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong)\b",text):
+        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong|luu)\b",text):
             # A preserve constraint ('không đổi tempo') must also guard
             # a conflicting positive edit in the next clause.
             if re.fullmatch(r"(?:dung|khong) doi (?:tempo|bpm|toc do|do dai|so o|giong)",text):
@@ -153,9 +154,18 @@ def scoped(raw: str) -> tuple[str,bool]:
 
 
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
+    preview=bool(old and re.search(r"\b(?:đừng|không|dung|khong) (?:cần )?(?:lưu|luu)\b",raw,re.I))
     raw,refused=scoped(raw)
     raw=re.sub(r"\bở\b","tại",raw,flags=re.I)
     text=normalize(raw)
+    if old:
+        text=re.sub(r"\b(?:giup|gium|dum|ho) (?:minh|toi|em|anh|chi)\b|\b(?:duoc khong|nhe|nha|nhe ban)[?.! ]*$"," ",text)
+        text=" ".join(text.split()).strip(" ,.!?")
+        if m:=re.fullmatch(r"(?:doi |chuyen )?tu (\d+) (?:len|xuong|sang|qua|thanh|toi|den) (\d+)",text):
+            fields=[k for k in ("tempo","bars") if prior.get(k)==int(m[1])]
+            if len(fields)!=1:
+                return MusicRequest(action="change",daw=daw,missing=("unit",))
+            text+=" bpm" if fields[0]=="tempo" else " o"
     if refused:
         text=re.sub(r"^(?:y (?:minh|em|toi) la|ma la) ","doi sang ",text)
     prior=prior or {}
@@ -233,13 +243,16 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
     if not old and action=="change" and not editing:
         action="other"
         missing.clear()
-    if old and re.search(r"\b(?:giu|giu nguyen) (?:giong|key)\b",text) and key and (key,mode)!=(prior.get("key"),prior.get("mode")):
+    if old and re.search(r"\b(?:giu|giu nguyen|khong doi|dung doi) (?:giong|key)\b",text) and key and (key,mode)!=(prior.get("key"),prior.get("mode")):
         missing.append("key")
     if old and action=="change" and re.search(r"\b(?:roi|va) (?:cho )?(?:nghe|phat thu)\b",text):
         action="listen"
     if refused and old and action=="other":
         action="change"
-    return MusicRequest(action=action,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
+    if old and (re.search(r"\b(?:phat lai|nghe lai|cho nghe|replay)\b",text)
+                or preview and re.search(r"\b(?:try|nghe|phat)\b",text)):
+        action="listen"
+    return MusicRequest(action=action,preview=preview,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
                         preserve=absent if old else (),inferred=() if old else absent,
                         skill="arrangement" if action=="project" else "harmony",
                         target="audio" if "audio" in text else "MIDI" if action!="other" else "unknown")

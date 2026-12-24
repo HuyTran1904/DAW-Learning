@@ -1,18 +1,22 @@
 // @vitest-environment jsdom
 import { test, expect } from "vitest";
 import { MemoryRouter } from "react-router-dom";
-import { render as mount, screen } from "@testing-library/react";
+import { act, render as mount, screen } from "@testing-library/react";
 import { App } from "./App";
 import { prototype } from "./prototype";
 import { render } from "./audio";
 import { move } from "./score";
 test("first action", async () => {
+  const ready=prototype.load();
+  const store={...prototype,load:()=>ready};
   mount(
     <MemoryRouter>
-      <App store={prototype} label="Thử" />
+      <App store={store} label="Thử" />
     </MemoryRouter>,
   );
-  expect((await screen.findByText("Bắt đầu học")).getAttribute("href")).toBe(
+  expect(screen.getByText("Đang mở phòng học…")).toBeTruthy();
+  await act(async()=>{await ready});
+  expect(screen.getByRole("link",{name:/Bắt đầu học/}).getAttribute("href")).toBe(
     "/practice/clap",
   );
 });
