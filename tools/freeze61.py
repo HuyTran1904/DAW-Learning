@@ -166,11 +166,14 @@ def freeze(db: sqlite3.Connection,proofs: Path,out: Path) -> dict:
         manifests[name]=publish(work/name,name,rows())["digest"]
     if assess(db,proofs)!=(report,splits):
         raise ValueError("revoked during build")
-    report=dict(report,parts=manifests,assignment_digest=digest(splits),seed=5001)
+    from .snapshot78 import validate_rows
+    baseline=report
+    report=dict(report,schema="7.8",parts=manifests,assignment_digest=digest(splits),seed=5001)
+    validate_rows(work,report,splits,date.today())
     (work/"snapshot.json").write_bytes(data(report))
     with db:
         db.execute("BEGIN IMMEDIATE")
-        if check_ready(db)!=report["generation"]:
+        if check_ready(db)!=report["generation"] or assess(db,proofs)!=(baseline,splits):
             raise ValueError("changed before publish")
         work.rename(out)
     return report

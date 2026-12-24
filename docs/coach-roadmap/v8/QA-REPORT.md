@@ -35,3 +35,7 @@ red76 thiếu feedback → guard76 50 PASS. web76, show76, pc76 3 PASS, live76 0
 ## 7.7 · Sàng lọc lô đầu · từ 508d026
 
 guard77 16 PASS, web77, show77, pc77 PASS. research77 897 train, 896 tệp duy nhất, 3 phiếu đo. audit77 mã con 2 do cổng dữ liệu BLOCKED.
+
+## 7.8 · Cổng snapshot và tải · từ 9bc4464
+
+scale78 3333c7 1k/10k/50k/62,5k PASS, nhập lại 0 ghi, restore được. guard78 45/46 do bộ đọc cũ, guard78c 46 PASS sau sửa. guard78b khởi động cả bộ ngoài dự kiến, theo dõi riêng. web78, show78 và pc78 PASS. project78 kiểm tokenizer 126 bản nháp, 0 lỗi ở 1024, 0 được duyệt. dry78 mã 2 BLOCKED.

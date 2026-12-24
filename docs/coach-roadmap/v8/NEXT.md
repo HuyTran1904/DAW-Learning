@@ -35,3 +35,7 @@ Chạy red76 và bổ sung lựa chọn phản hồi có kiểm tra số đo.
 ## 7.7 · Sàng lọc lô đầu · từ 508d026
 
 7.8 giữ tách biệt fixture. Chạy tools.load59, boundary và kiểm dry-run.
+
+## 7.8 · Cổng snapshot và tải · từ 9bc4464
+
+7.9 khóa 60 ca và chạy ABCD tuần tự. Không chạy model khi pytest toàn kho đang dùng CPU.

@@ -35,3 +35,7 @@ Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao t
 ## 7.7 · Sàng lọc lô đầu · từ 508d026
 
 Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhóm, thiếu ít nhất hai nhóm mỗi task. Tạo desk77b, phiếu mở lại và research77, không nhập lại GMD.
+
+## 7.8 · Cổng snapshot và tải · từ 9bc4464
+
+Chặn lệch phiên bản, số lượng, ID trùng, sai split hoặc hết hạn khi ghi và đọc. Dữ liệu thật 0/0/0. Không huấn luyện, không chi phí.

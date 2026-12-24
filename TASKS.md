@@ -1292,3 +1292,7 @@ Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao t
 ## 7.7 · Sàng lọc lô đầu · từ 508d026
 
 Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhóm, thiếu ít nhất hai nhóm mỗi task. Tạo desk77b, phiếu mở lại và research77, không nhập lại GMD. guard77 16 PASS, web77, show77, pc77 PASS. research77 897 train, 896 tệp duy nhất, 3 phiếu đo. audit77 mã con 2 do cổng dữ liệu BLOCKED.
+
+## 7.8 · Cổng snapshot và tải · từ 9bc4464
+
+Chặn lệch phiên bản, số lượng, ID trùng, sai split hoặc hết hạn khi ghi và đọc. Dữ liệu thật 0/0/0. Không huấn luyện, không chi phí. scale78 3333c7 1k/10k/50k/62,5k PASS, nhập lại 0 ghi, restore được. guard78 45/46 do bộ đọc cũ, guard78c 46 PASS sau sửa. guard78b khởi động cả bộ ngoài dự kiến, theo dõi riêng. web78, show78 và pc78 PASS. project78 kiểm tokenizer 126 bản nháp, 0 lỗi ở 1024, 0 được duyệt. dry78 mã 2 BLOCKED.

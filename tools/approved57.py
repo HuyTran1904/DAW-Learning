@@ -75,8 +75,11 @@ def validated_snapshot(folder: Path) -> dict:
         if report["status"]!="READY_LOCAL":
             raise PermissionError("no longer approved")
         parts={s:manifest(batch/s)["digest"] for s in ("train","dev")}
-        if meta!=dict(report,parts=parts,assignment_digest=digest(splits),seed=5001):
+        if meta!=dict(report,schema="7.8",parts=parts,assignment_digest=digest(splits),seed=5001):
             raise PermissionError("snapshot is stale")
+        from .snapshot78 import validate_rows
+        from datetime import date as day
+        validate_rows(batch,meta,splits,day.today())
         output={}
         for split in parts:
             rows=records(batch/split,split)
