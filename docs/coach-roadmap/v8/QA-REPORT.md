@@ -47,3 +47,7 @@ red80 thiếu module, receipts80 20 PASS. guard78b ngoài dự kiến vẫn đan
 ## 7.9 · Khóa đề trước suy luận · từ 2a22be0
 
 guard79 23 PASS. web79 và web79b PASS. show79b, pc79b 3 PASS, xác nhận đúng viewport và zoom. Danh sách PC 192 ca nếu có cả hai WAV xuất FL riêng.
+
+## 8.0 · Ứng viên beta · từ b2d0143
+
+guard78b 3214 PASS, 2 cảnh báo thư viện. receipts80 20 PASS. verify_traces kiểm đúng 240 lượt. Danh sách Edge 192 với hai tệp FL. Chưa chốt bộ kín.

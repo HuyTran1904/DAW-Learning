@@ -50,10 +50,18 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
                   retrieval=env.get("DAW_RETRIEVAL","fts"), minilm_configured=bool(env.get("DAW_MINILM")),
                   catalog=kb.digest(kb.catalog()), actual_model_use="See per-turn or probe results",
                   artifacts=["results","pc"])
-    if version=="7.0":
+    if version=="8.0":
+        from .readiness80 import retrieval_key
+        metadata["retrieval_key"]=retrieval_key(metadata["catalog"])
+    if version in ("7.0","8.0"):
         metadata["revision"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()
         if any(g in ("held","heldFL") for g in groups.split(",")):
-            from .readiness70 import reserve
+            if version=="8.0":
+                from .readiness80 import reserve
+                if cases:
+                    raise ValueError("closed runner accepts no extra arguments")
+            else:
+                from .readiness70 import reserve
             reserve(metadata)
     (run/"run.json").write_text(json.dumps(metadata,indent=2),encoding="utf8")
     py = [sys.executable,"-m"]
@@ -92,7 +100,7 @@ def main(version: str, label: str, groups: str, *cases: str) -> int:
                 record["counts"]={state:int(found[-1]) if (found:=re.findall(r"\b(\d+) "+state+r"\b",log_text)) else 0
                                   for state in ("passed","failed","skipped","errors")}
             record["log_sha256"]=sha256((run/(name+".log")).read_bytes()).hexdigest()
-            if version=="7.0":
+            if version in ("7.0","8.0"):
                 record["outputs"]={p.name:sha256(p.read_bytes()).hexdigest() for p in run.glob("*.json")
                                    if p.name!="run.json" and not p.is_symlink()}
             with (run/"steps.jsonl").open("a",encoding="utf8") as out:

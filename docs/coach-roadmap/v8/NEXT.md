@@ -47,3 +47,7 @@ Kiểm tra kết quả guard78b, web79 và contrast79. Chạy lại đầy đủ
 ## 7.9 · Khóa đề trước suy luận · từ 2a22be0
 
 Tiếp tục contrast79 sau guard78b. Giữ log kể cả khi có ca lỗi. Không dùng điểm tự đo để khẳng định giảng tốt hơn.
+
+## 8.0 · Ứng viên beta · từ b2d0143
+
+Chạy toàn bộ full80, web80, show80, pc80, open80, rank80, more80, dialog80, chains80, scale80, launcher80, clean80 và model80 trên cùng commit trước khi báo cáo.

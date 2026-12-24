@@ -9,14 +9,14 @@ import time
 def main() -> None:
     folder=Path(os.environ["DAW_RUN"]).resolve()
     launch()
-    if folder.parent.name=="7.0":
+    if folder.parent.name in ("7.0","8.0"):
         launch("-restart")
         print("Restart and occupied port checked")
 
 
 def launch(suffix:str="") -> None:
     folder=Path(os.environ["DAW_RUN"]).resolve()
-    if (folder.parent not in {Path(".local-grading/road40",v).resolve() for v in ("6.4","7.0")} or os.environ.get("DAW_OPEN_BROWSER")!="0"
+    if (folder.parent not in {Path(".local-grading/road40",v).resolve() for v in ("6.4","7.0","8.0")} or os.environ.get("DAW_OPEN_BROWSER")!="0"
             or Path(os.environ["DAW_LIBRARY"]).resolve()!=folder/"library.sqlite3"):
         raise PermissionError("fresh road40 PC run required")
     with socket.socket() as sock:

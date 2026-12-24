@@ -15,7 +15,7 @@ async function check() {
       errors.push("external");
       return route.abort();
     });
-    for (const [path, selector] of [["/today",".hero"],["/practice",".pads"],["/studio/analyze",".mixCoach"]]) {
+    for (const [path, selector] of [["/today",".hero"],["/practice",".pads"],["/learn/song",".songDesk"],["/studio/analyze",".mixCoach"]]) {
       await page.goto(origin+path);
       await page.locator(selector).first().waitFor();
       const asset=await page.locator('script[type=module][src]').first().getAttribute("src");

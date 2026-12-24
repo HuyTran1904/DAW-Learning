@@ -47,3 +47,7 @@ Chặn lệch phiên bản, số lượng, ID trùng, sai split hoặc hết h�
 ## 7.9 · Khóa đề trước suy luận · từ 2a22be0
 
 Khóa 8ff1c2c4 gồm 20 intent, 20 bài giảng, 20 bài đo. A ngoại tuyến, B 0,5B, C 4B, D lỗi tách riêng. Chấm mù và hiệu quả học viên chờ người độc lập.
+
+## 8.0 · Ứng viên beta · từ b2d0143
+
+Đối chứng ade79a 240 lượt. B dùng 44/52, C dùng 50/52, 0 sửa đúng thêm, 0 làm sai thêm. Giữ ngoại tuyến mặc định. Tách khóa theo catalog và thuật toán, kiểm biên nhận theo ứng viên.

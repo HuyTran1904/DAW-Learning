@@ -40,15 +40,16 @@ def require(ok:bool)->None:
         raise ValueError("unverified evidence")
 
 
-def receipt(folder:Path,label:str,expected:dict)->None:
+def receipt(folder:Path,label:str,expected:dict,*,version:str="7.0",
+            specs:dict|None=None,probes:dict|None=None)->None:
     safe(folder)
-    spec,steps=STEPS[label]
+    spec,steps=(specs or STEPS)[label]
     stamp=datetime.strptime(folder.name[:15],"%Y%m%d-%H%M%S")
     require(timedelta(0)<=datetime.now()-stamp<=timedelta(days=30))
     meta=parse(safe(folder/"run.json").read_bytes())
     require(safe(folder/"head.txt").read_text("utf8").splitlines()[0]==expected["revision"])
     require(meta["platform"].startswith("Windows-") and all(meta.get(k)==v for k,v in
-            dict(**expected,label=label,groups=spec,version="7.0",workers="1",seed="0",controls="0",
+            dict(**expected,label=label,groups=spec,version=version,workers="1",seed="0",controls="0",
                  retrieval="fts",minilm_configured=False).items()))
     rows=list(stream(folder/"steps.jsonl"))
     require([r["step"] for r in rows]==steps)
@@ -69,7 +70,7 @@ def receipt(folder:Path,label:str,expected:dict)->None:
                 nums=re.findall(r"\b(\d+) "+key+r"\b",output)
                 require(c[key]==(int(nums[-1]) if nums else 0) and (key=="passed" or not c[key]))
         if k=="probe":
-            require(cmd[1:]==["-m",PROBES[label]])
+            require(cmd[1:]==["-m",(probes or PROBES)[label]])
         if k=="buildKB":
             require(cmd[1:]==["-m","tools.coach_kb","build"])
         if k in ("lint","typecheck","build","test-unit"):
@@ -84,21 +85,21 @@ def receipt(folder:Path,label:str,expected:dict)->None:
             stats=report["counts"]
             require(report["retrieval"]=="PASS" and all(report["checks"].values()) and
                     threshold(150,stats["hit1"],stats["hit3"],report["mrr5"]) and not stats["unknown_refs"])
-        if label=="dialog70":
+        if label in ("dialog70","dialog80"):
             r=bound(folder,row,"offline.json")
             metrics=r["report"]
             require(metrics["digest"]=="3881db72e5c0e3559ccfb897225a20680e907fac9e85b3d8971ae616c9b2380e"
                     and metrics["correct"]>=114 and metrics["dialogues"]==120 and metrics["asked"]==metrics["ask_n"]==30
                     and len(r["turns"])==372 and not any(metrics[t] for t in ("missed","denied_errors","false_play","calls")))
-        if label=="rank70":
+        if label in ("rank70","rank80"):
             results=bound(folder,row,"open67.json")
             require([r["daw"] for r in results]==["","FL Studio"])
             for r in results:
                 require(r["passed"] and not r["invalid"] and not r["errors"] and r["refusals"]==15 and
                         r["n"]==135 and threshold(135,r["hit1"],r["hit3"],r["mrr5"]))
-        if label=="launcher70":
+        if label in ("launcher70","launcher80"):
             require(b"Restart and occupied port checked" in log)
-        if label=="scale70":
+        if label in ("scale70","scale80"):
             measures=[parse(s) for s in log.splitlines() if s.startswith(b"{")]
             require([m["rows"] for m in measures]==[1000,10000,50000,62500] and
                     all(m["restored"] and m["tamper_blocked"] and m["disk_full_blocked"] and
