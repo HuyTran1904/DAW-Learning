@@ -1276,3 +1276,7 @@ Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất ngh
 ## 7.3 · Tìm nguồn · từ 0d1b2d6
 
 FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 bài, 24 câu FL chưa ký. Chưa kiểm định kín. guard73 71 PASS, web73, show73, pc73 PASS. dev73 1/0,9933 MRR, old73 0,96481, rag73 0,97386. panel73 thiếu catalog, đã tạo lại với catalog,probe. rank73 thiếu môi trường ONNX, dense73 chạy thật CPU và không tăng độ đúng.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ MIDI khi nghe mù. Kiểm hiển thị C, C7 rồi D7 sau đổi giọng. Thẩm định âm nhạc bởi giáo viên BLOCKED. red74 thiếu lời giải và sai biên do dùng độ dài PCM làm tròn thay vì thời gian MIDI. redEdge74 lộ hai link. music74 95 PASS gồm 45 cấu hình. web74, show74, pc74 7 PASS, đã xem ảnh guided.

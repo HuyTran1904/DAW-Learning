@@ -4,8 +4,8 @@ import { CoachPlayer } from "./CoachPlayer";
 type Sample = 0 | 1;
 
 export function ListeningComparison({
-  prompt, clips, ...player
-}: ComponentProps<typeof CoachPlayer> & { prompt: string }) {
+  prompt, clips, onBlind, revealText, ...player
+}: ComponentProps<typeof CoachPlayer> & { prompt: string; onBlind?: (hidden:boolean)=>void; revealText?: string }) {
   const [round, setRound] = useState(0);
   const [secret, setSecret] = useState<Sample | null>(null);
   const [picked, setPicked] = useState<Sample | null>(null);
@@ -26,6 +26,7 @@ export function ListeningComparison({
 
   function changeMode(test: boolean) {
     window.dispatchEvent(new Event("stopcoach"));
+    onBlind?.(test);
     player.say("");
     setRound((n) => n + 1);
     setSecret(test ? (Math.random() < .5 ? 0 : 1) : null);
@@ -84,6 +85,7 @@ export function ListeningComparison({
               <>
                 <strong>{picked === secret ? "Đúng rồi." : "Thử nghe lại nhé."} X là {clips[secret].name}.</strong>
                 <p>{prompt}</p>
+                {revealText && <p>{revealText}</p>}
                 <p>Nghe lại hai mẫu để kiểm tra. {clips[0].name} · {clips[1].name}.</p>
                 <small>Lượt này chỉ để luyện nghe, không cộng điểm kỹ năng.</small>
               </>

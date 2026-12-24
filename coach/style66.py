@@ -157,3 +157,36 @@ def encode(a:Score,b:Score)->tuple[bytes,bytes]:
         wavfile.write(out,RATE,(signal*target/level).astype("<f4"))
         return out.getvalue()
     return wave(x,levels[0]),wave(y,levels[1])
+
+def listening(a:Score,b:Score,style:str,focus:int)->tuple[str,str]:
+    """Derive the listening region and reveal from the same reference events."""
+    group=family(style)
+    changed=set(a.notes)^set(b.notes)
+    region=sorted({n.tick//1920+1 for n in changed})
+    if not region:
+        raise ValueError("unchanged")
+    where="ô "+", ".join(map(str,region))
+    questions={
+        "R&B":["Bè cao chuyển quãng xa hơn ở bản nào?","Bạn có nghe thêm một nốt trên cùng không?","Ba nốt vào cùng lúc hay nối tiếp?"],
+        "Trap":["Có bao nhiêu tiếng hi-hat ở phách 4?","Tiếng ở nửa sau mỗi phách mạnh hay nhẹ hơn?","Có tiếng hi-hat ở phách 3 không?"],
+        "Pop":["Bạn đếm được mấy lần hợp âm vào?","Lần đánh thứ hai đến trước hay đúng phách 3?","Phần đệm còn vang ở phách 4 không?"]
+    }
+    question=f"Lặp {where}. "+questions[group][focus-1]
+    if group=="R&B" and focus==2:
+        extra,=set(b.notes)-set(a.notes)
+        names="C D♭ D E♭ E F G♭ G A♭ A B♭ B".split()
+        i=extra.tick//1920
+        detail=f"Ô {i+1}, phách 1 · {a.labels[i]} → {b.labels[i]}. Thêm {names[extra.pitch%12]} (MIDI {extra.pitch})."
+    elif group=="Trap":
+        velocities=sorted({n.velocity for n in b.notes if n.channel==9 and n.pitch==42})
+        detail="Hi-hat B dài 80 tick, velocity "+"/".join(map(str,velocities))+". "+[
+            "Phách 4 có bốn nhát cách nhau 120 tick.",
+            "Onset vẫn cách 240 tick. Nghe độ nhún khi giữ nguyên lưới.",
+            "Phách 3 nghỉ trọn 480 tick."][focus-1]
+    elif group=="Pop":
+        detail=["B ngân 320 tick rồi nghỉ 160 tick mỗi phách.",
+                "B vào ở tick 720 thay vì 960, sớm nửa phách. Sau lần đầu nghỉ 120 tick.",
+                "B nghỉ 480 tick cuối ô."][focus-1]
+    else:
+        detail="So từng bè từ thấp lên cao, giữ nguyên âm trầm." if focus==1 else "Cả ba nốt kết thúc cùng lúc."
+    return question,detail+" "+lesson(style,focus,a.bars)

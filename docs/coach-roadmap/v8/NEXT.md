@@ -19,3 +19,7 @@ Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật r
 ## 7.3 · Tìm nguồn · từ 0d1b2d6
 
 7.4 chạy ma trận sự kiện và kiểm ẩn đáp án. Giữ nguyên .corpus6 và chỉ dùng bộ mở.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+7.5 kiểm ba mục tiêu riêng rồi tiếp tục phản hồi model.

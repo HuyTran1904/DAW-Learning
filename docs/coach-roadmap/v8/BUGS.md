@@ -11,3 +11,7 @@ Phủ định sau đại từ, ý định nghe thử, nhãn C7 và clap lệch t
 ## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
 
 Lỗi unit gây ValidationError, câu trích dẫn và phủ định đổi tempo, phát khi chưa chọn lớp. Thêm test_intent72.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+Đã ẩn MIDI trong bài nghe mù và sửa công thức kiểm biên theo thời gian MIDI.

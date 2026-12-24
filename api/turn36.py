@@ -182,7 +182,7 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         if span!=plan.bars:
             result.limitations.append(f"Mẫu trích {span} ô đầu trong {plan.bars} ô, giới hạn 16 ô và 32 giây.")
         if turn.focus:
-            from coach.style66 import pair,encode,lesson,validate_pair
+            from coach.style66 import pair,encode,listening,validate_pair
             scores=pair(plan.style,turn.focus,plan.key,plan.mode=="major",plan.tempo,span,turn.solo)
             if not validate_pair(*scores,plan.style,turn.focus):
                 result.limitations.append("Chưa có khác biệt rõ ở cách xếp này. Thử bài khác hoặc tăng số ô.")
@@ -195,8 +195,8 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
                           for name,score,wave in zip(("A · Gốc","B · Biến thể"),scores,encode(*scores),strict=True)]
             result.demo_seconds=scores[0].seconds
             result.mode="Bài phối nguyên tác · "+plan.style
-            result.next_action=lesson(plan.style,turn.focus,span)
-            result.mix_prompt="Lặp ô thay đổi và chuyển A/B ở cùng vị trí. Thử mô tả điểm khác trước khi nhìn MIDI."
+            result.mix_prompt,result.next_action=listening(*scores,plan.style,turn.focus)
+            result.next_action+=" Mốc thời gian tính theo 480 tick mỗi phách."
             result.explanation=f"Cùng hòa âm 4/4, {plan.tempo} BPM. "+("Chỉ nghe lớp cần so." if turn.solo else "Giữ nguyên nền để so.")
             if plan.style in {"Modern Pop","Pop Ballad"}:
                 result.explanation+=" Thử với V-Pop, C-Pop hoặc K-Pop rồi hát thử xem phần đệm có che lời không."

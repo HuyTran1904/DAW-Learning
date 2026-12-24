@@ -19,3 +19,7 @@ Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất ngh
 ## 7.3 · Tìm nguồn · từ 0d1b2d6
 
 FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 bài, 24 câu FL chưa ký. Chưa kiểm định kín.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ MIDI khi nghe mù. Kiểm hiển thị C, C7 rồi D7 sau đổi giọng. Thẩm định âm nhạc bởi giáo viên BLOCKED.

@@ -19,3 +19,7 @@ red72 lỗi kiểu unit, unit72 48/120. modes72 4b1c7a đạt 120/120 và 372/37
 ## 7.3 · Tìm nguồn · từ 0d1b2d6
 
 guard73 71 PASS, web73, show73, pc73 PASS. dev73 1/0,9933 MRR, old73 0,96481, rag73 0,97386. panel73 thiếu catalog, đã tạo lại với catalog,probe. rank73 thiếu môi trường ONNX, dense73 chạy thật CPU và không tăng độ đúng.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+red74 thiếu lời giải và sai biên do dùng độ dài PCM làm tròn thay vì thời gian MIDI. redEdge74 lộ hai link. music74 95 PASS gồm 45 cấu hình. web74, show74, pc74 7 PASS, đã xem ảnh guided.

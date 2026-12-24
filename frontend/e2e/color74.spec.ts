@@ -1,0 +1,28 @@
+import {test} from "./server";
+import {expect} from "@playwright/test";
+test("PC color labels follow A and B without leaking in blind mode @pc",async({page,server},info)=>{
+  await page.goto(server.url+"/studio/analyze");
+  const ui=page.locator(".mixCoach");
+  const input=ui.getByLabel("Câu hỏi cho Coach");
+  const button=(name:string)=>ui.getByRole("button",{name,exact:true});
+  await input.fill("Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM");
+  await input.press("Enter");
+  await button("Nốt màu").click();
+  await expect(button("Ô 4 · C")).toBeVisible();
+  await button("B · Biến thể").click();
+  await expect(button("Ô 4 · C7")).toBeVisible();
+  await button("Dừng nghe").click();
+  await button("Thử nghe giấu đáp án").click();
+  await expect(ui.locator("a[download]")).toHaveCount(0);
+  await expect(button("Ô 4 · C7")).toHaveCount(0);
+  await expect(ui.locator("article")).not.toContainText("MIDI 58");
+  await button("Về nghe có hướng dẫn").click();
+  await expect(ui.locator("article")).toContainText("MIDI 58");
+  await ui.locator(".listeningComparison").screenshot({path:info.outputPath("guided.png")});
+  await input.fill("Chuyển sang Mi thứ");
+  await input.press("Enter");
+  await expect(ui.locator("article")).toContainText("Em · 88 BPM");
+  await button("Nốt màu").click();
+  await button("B · Biến thể").click();
+  await expect(button("Ô 4 · D7")).toBeVisible();
+});

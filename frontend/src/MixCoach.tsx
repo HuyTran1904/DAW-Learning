@@ -110,6 +110,7 @@ export function MixCoach({
   );
   const [focus, setFocus] = useState(false);
   const [genre, style] = useState("");
+  const [blind,setBlind]=useState(false);
   const [answer, show] = useState<Advice>();
   const [status, say] = useState("");
   const [busy, wait] = useState(false);
@@ -183,6 +184,7 @@ export function MixCoach({
     window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     say("");
+    setBlind(false);
     show(undefined);
   }
   useEffect(() => {
@@ -369,6 +371,7 @@ export function MixCoach({
             { question: prompt, summary: result.summary },
           ]);
         setRated(false);
+        setBlind(false);
         show(result);
         say("");
       }
@@ -855,7 +858,7 @@ export function MixCoach({
             <>
               {answer.explanation && <p>{answer.explanation}</p>}
               {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
-              <p className="firstAction">{answer.next_action}</p>
+              <p className="firstAction">{answer.style_focus || blind ? answer.mix_prompt : answer.next_action}</p>
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (
@@ -873,7 +876,7 @@ export function MixCoach({
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
               }}>Thêm vòng vào bản nháp</button>}
               {answer.conversation.undo && <button type="button" onClick={() => void submit(undefined,"Hoàn tác")}>Hoàn tác thay đổi</button>}
-              {answer.clips?.map((clip,i)=>clip.midi && clip.revision===(answer.preview_revision||answer.conversation?.revision) && (
+              {!blind && answer.clips?.map((clip,i)=>clip.midi && clip.revision===(answer.preview_revision||answer.conversation?.revision) && (
                 <a key={clip.name} download={`loop-${i?"B":"A"}.mid`} href={`data:audio/midi;base64,${clip.midi}`}>
                   Tải MIDI {i?"B":"A"} · {clip.harmony?.length} ô
                 </a>
@@ -918,7 +921,9 @@ export function MixCoach({
           {answer.mix_prompt && answer.demo_seconds && answer.clips?.length === 2 ? (
             <ListeningComparison
               key={[answer.topic, answer.symbol, answer.preview_revision, answer.conversation?.revision, answer.style_focus, answer.style_solo].join('/')}
-              prompt={answer.mix_prompt}
+              prompt={answer.style_focus ? "Chuyển A/B tại cùng vị trí. Tự mô tả điểm khác trước khi xem cách làm." : answer.mix_prompt}
+              onBlind={setBlind}
+              revealText={answer.style_focus ? answer.next_action : undefined}
               clips={answer.clips}
               range={[0, answer.demo_seconds]}
               stop={stop}
@@ -991,6 +996,10 @@ export function MixCoach({
               ))}
             </div>
           )}
+          {!!answer.style_focus && !blind && <details>
+            <summary>Đối chiếu với Piano roll sau khi nghe</summary>
+            <p>{answer.next_action}</p>
+          </details>}
           {!comparison && answer.verify && (
             <>
               {answer.symbol && !answer.demo_seconds && <small>Tự kiểm tra với bài tập gốc trong DAW</small>}
@@ -998,7 +1007,7 @@ export function MixCoach({
             </>
           )}
           {answer.reflection && <b>{answer.reflection}</b>}
-          {answer.practice && (
+          {!blind && answer.practice && (
             <details>
               <summary>Bài tập và lịch ôn</summary>
               {guide ? (
