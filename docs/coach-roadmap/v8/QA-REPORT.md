@@ -59,3 +59,41 @@ web80, show80, launcher80, open80, rank80, more80, dialog80, chains80 và scale8
 ## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
 
 1a53f94 full80 3226 PASS, pc80 191 PASS 1 FAIL trong 19,3 phút. webfix80, showfix80 và pcfix80 3 PASS sau sửa.
+
+## 8.0 · Ứng viên c845f42 · từ c845f42
+
+web80 36de3c, show80 af9993, launcher80 2744ed, open80 bee5bf, rank80 f9731f, more80 9f5de8, dialog80 da57b8, chains80 9d24bd và scale80 b253a2 mã 0.
+
+## Lượt chốt c845f42
+
+Windows PC, seed 0 cho Python, 5001 cho Ollama, CPU, headless Edge một worker. Thời gian là tổng các bước được runner ghi. Mã của hàng có nhiều bước theo thứ tự chạy. Không cộng số ca giữa các lượt chồng lấn.
+
+| Nhãn | Run | Giây | Mã con | Số qua / trượt / bỏ qua nếu có |
+|---|---|---:|---|---|
+| web80 | 36de3c | 36.2 | 0, 0, 0, 0, 0 | 54 / 0 / 0 |
+| show80 | af9993 | 7.1 | 0 |  |
+| open80 | bee5bf | 56.2 | 0, 0, 0, 0, 0 |  |
+| launcher80 | 2744ed | 22.7 | 0 |  |
+| rank80 | f9731f | 15.8 | 0 |  |
+| more80 | 9f5de8 | 17.1 | 0 |  |
+| dialog80 | da57b8 | 16.5 | 0 |  |
+| chains80 | 9d24bd | 17.9 | 0 |  |
+| scale80 | b253a2 | 32.6 | 0 |  |
+| full80 | 24ba7f | 679.5 | 0, 0 | 3226 / 0 / 0 |
+| pc80 | f6865b | 1182.6 | 0 | 192 / 0 / 0 |
+| clean80 | e16dcb | 176.5 | 0 |  |
+| model80 | 1f1adf | 325.6 | 0 |  |
+| finalGeneral80 | 787886 | 25.6 | 0, 1 |  |
+| finalFl80 | 43af29 | 24.4 | 0, 1 |  |
+| report80 | a4c74d | 4.3 | 2 |  |
+| live80 | 7be243 | 85.1 | 0 | 5 / 0 / 0 |
+| fallback80 | 70d48e | 9.5 | 0 | 1 / 0 / 0 |
+| research80 | 648568 | 13.0 | 0 |  |
+
+Hai cảnh báo AnyIO BlockingPortal và Altair themes trong Python. Đã kiểm trên 1366×768, 1920×1080 và 125% với hồ sơ riêng. Ở zoom, ảnh viewport Playwright có thể bị cắt bên phải, đã kiểm chiều rộng cuộn, khả năng bấm và mức zoom riêng. FL Studio là DAW chính. Hai WAV FL được kiểm ở export57. MIDI quay vòng qua FL và hiệu quả học thực tế chưa đo.
+
+Mọi lượt đến report80 bám cùng commit. research80 chỉ là phép thử bổ sung trong thư mục cục bộ. Cần giữ nguồn tại c845f42 khi đối chiếu biên nhận. Commit bàn giao tài liệu không dùng để cấp lại khóa.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+full80 3226 PASS, unit 54, pc80 192, clean80 PASS. model80 94/104 áp dụng. live80 5 PASS với 8/8 lượt áp dụng, fallback80 PASS. Kín 0,8911 chung và 0,8811 FL. report80 a4c74d mã con 2. Xem READINESS và QA-REPORT.

@@ -15,3 +15,7 @@ real72 0f334e, Edge gửi “Kể mình nghe vì sao chọn vòng này” sau v�
 ## Nhận xét
 
 live76 0a0c04, Edge bấm Tại sao và nộp bản B sau A ngoại tuyến. Xếp bè dùng b2-v2-measure và b4-v3-listen. Hi-hat dùng b4-grid-measure và b4-grid-listen. Hook dùng b4-entry-measure và b4-entry-listen. Sáu lần gọi Qwen 4B CPU từ 4619 đến 7775 ms. Kiểm lại A và B khi tắt model, kết quả số không đổi. Đây là lựa chọn từ các hướng dẫn đã giới hạn. Không đo độ hay của lời giảng bằng tỷ lệ áp dụng.
+
+## Kiểm lại trên c845f42
+
+live80 7be243 chạy 5 ca Edge. Tám yêu cầu suy luận 4B CPU đều nhận kết quả và dùng trên giao diện, gồm 1 giải thích ý định, 1 tự kiểm D9 và 6 nhận xét. fallback80 70d48e quay về ngoại tuyến khi tắt model ở server, 0 lần suy luận. model80 1f1adf lặp đối chứng đã khóa trên ứng viên. 0,5B dùng 44/52 và 4B dùng 50/52. Không cộng với lượt phát triển để tăng mẫu. Traces của bài công khai nằm riêng tại máy.

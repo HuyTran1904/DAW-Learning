@@ -4,14 +4,14 @@ Có 636 ứng viên vật lý, gồm 500 bản chờ, 120 ngoài phạm vi, 14 c
 
 Train/dev/test 0/0/0. Cần thêm tối thiểu hai nhóm độc lập cho mỗi nhiệm vụ. Lô đầu thiếu 20/60/20 train. Mốc cuối thiếu 10.000/30.000/10.000 train, 6.250 dev và 6.250 test. Giao giữa từng task và 17 chủ đề đã xác minh đều bằng 0. Xem DATA-STATUS.json để đối chiếu các chỉ tiêu, trạng thái loại trừ và lý do phụ chồng lấn. Không quy đổi phiếu, phép đo hay dòng thử tải thành đơn vị đã duyệt.
 
-## Tải kỹ thuật · 1a53f94 · scale80 6f1402
+## Tải kỹ thuật · c845f42 · scale80 b253a2
 
 | Dòng fixture | Toàn luồng, giây | Dòng/giây toàn luồng | Đỉnh MiB | Đĩa MiB | Digest đầu |
 |---:|---:|---:|---:|---:|---|
-| 1000 | 0.57 | 1747.5 | 49.9 | 8.2 | 81a8f6751f22 |
-| 10000 | 2.70 | 3703.2 | 63.7 | 79.4 | ebb0b040cc94 |
-| 50000 | 12.85 | 3891.3 | 99.6 | 396.7 | 440221eb814d |
-| 62500 | 19.28 | 3241.0 | 107.5 | 496.0 | 3294787a236e |
+| 1000 | 0.56 | 1786.6 | 49.5 | 8.2 | 81a8f6751f22 |
+| 10000 | 2.61 | 3834.4 | 63.8 | 79.4 | ebb0b040cc94 |
+| 50000 | 12.76 | 3918.5 | 99.8 | 396.7 | 440221eb814d |
+| 62500 | 15.84 | 3945.7 | 108.6 | 496.0 | 3294787a236e |
 
 Các lượt đều ghi 0 khi nhập lặp, phục hồi được và chặn bản hỏng, hết đĩa mô phỏng. Tốc độ tính trên số dòng đầu vào duy nhất chia cho toàn bộ thời gian bài thử. Không dùng làm dự báo tốc độ train.
 

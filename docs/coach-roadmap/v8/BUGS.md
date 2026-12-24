@@ -23,3 +23,7 @@ Trùng khóa tạo khối trống đã tách danh tính bài khỏi clap.
 ## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
 
 Ca fl-main35 phát hiện lộ câu trả lời ở dòng hướng dẫn. Đã sửa tại MixCoach.tsx.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+MRR@5 kín của cả hai chế độ và Hit@1 FL chưa đạt. Giữ khóa. Hướng thử sau kiểm định chỉ đo lại trên open67/open73.

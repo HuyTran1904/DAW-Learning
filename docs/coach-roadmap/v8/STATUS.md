@@ -59,3 +59,11 @@ Giữ commit ứng viên 1a53f94. Không sửa code trong khi các lượt kiể
 ## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
 
 Phát hiện lời nhắc phía trên hiển thị mốc 20/70 ms khi giấu đáp án. Thay bằng hướng dẫn trung tính trong toàn bộ lượt nghe mù. Không sửa test hay tăng timeout.
+
+## 8.0 · Ứng viên c845f42 · từ c845f42
+
+Kiểm lại toàn bộ bằng thư mục thử mới sau khi sửa lỗi che mốc nghe.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+7 PASS, 1 FAIL truy xuất kín, 7 BLOCKED. Train/dev/test 0/0/0, 500 chờ, không thuê GPU, 0 đồng. Đã lưu bảng kiểm và khóa. Không phát hành chính thức.

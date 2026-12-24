@@ -1316,3 +1316,11 @@ Giữ commit ứng viên 1a53f94. Không sửa code trong khi các lượt kiể
 ## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
 
 Phát hiện lời nhắc phía trên hiển thị mốc 20/70 ms khi giấu đáp án. Thay bằng hướng dẫn trung tính trong toàn bộ lượt nghe mù. Không sửa test hay tăng timeout. 1a53f94 full80 3226 PASS, pc80 191 PASS 1 FAIL trong 19,3 phút. webfix80, showfix80 và pcfix80 3 PASS sau sửa.
+
+## 8.0 · Ứng viên c845f42 · từ c845f42
+
+Kiểm lại toàn bộ bằng thư mục thử mới sau khi sửa lỗi che mốc nghe. web80 36de3c, show80 af9993, launcher80 2744ed, open80 bee5bf, rank80 f9731f, more80 9f5de8, dialog80 da57b8, chains80 9d24bd và scale80 b253a2 mã 0.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+7 PASS, 1 FAIL truy xuất kín, 7 BLOCKED. Train/dev/test 0/0/0, 500 chờ, không thuê GPU, 0 đồng. Đã lưu bảng kiểm và khóa. Không phát hành chính thức. full80 3226 PASS, unit 54, pc80 192, clean80 PASS. model80 94/104 áp dụng. live80 5 PASS với 8/8 lượt áp dụng, fallback80 PASS. Kín 0,8911 chung và 0,8811 FL. report80 a4c74d mã con 2. Xem READINESS và QA-REPORT.

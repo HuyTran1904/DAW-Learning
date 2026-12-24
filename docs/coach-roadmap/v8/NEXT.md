@@ -59,3 +59,11 @@ Kiểm tra full80, pc80, clean80, model80. Sau khi kết thúc xác minh collect
 ## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
 
 Kiểm lại cùng SHA mới trước chốt, khóa tập kín vẫn chưa tạo.
+
+## 8.0 · Ứng viên c845f42 · từ c845f42
+
+Đợi full80 24ba7f, pc80, clean80, model80 trên c845f42. Chỉ seal sau xác thực. Đọc tên thư mục dưới .local-grading/road40/8.0. Không thay đổi commit trước khi chốt.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+Không chạy lại bộ kín cho c845f42 hoặc thay đổi chỉ tài liệu. Tiếp tục bằng bộ mở và ca đối chứng mới ngoài tập đã tối ưu, xem OPEN-EXPERIMENT.md. Giữ before8 và restored8. Chủ quyền và giáo viên cần xác nhận độc lập ở desk77b. Thử trên 12 lượt học có đồng ý khi có người tham gia. Không mở train khi thiếu bằng chứng.
