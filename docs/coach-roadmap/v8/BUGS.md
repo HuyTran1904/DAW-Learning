@@ -19,3 +19,7 @@ Lỗi unit gây ValidationError, câu trích dẫn và phủ định đổi temp
 ## 7.5 · Ba bài nộp MIDI · từ 92c35ea
 
 Trùng khóa tạo khối trống đã tách danh tính bài khỏi clap.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+Ca fl-main35 phát hiện lộ câu trả lời ở dòng hướng dẫn. Đã sửa tại MixCoach.tsx.

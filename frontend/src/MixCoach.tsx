@@ -858,7 +858,9 @@ export function MixCoach({
             <>
               {answer.explanation && <p>{answer.explanation}</p>}
               {answer.scope !== "missing" && <small>Việc nên thử trước</small>}
-              <p className="firstAction">{answer.style_focus || blind ? answer.mix_prompt : answer.next_action}</p>
+              <p className="firstAction">{blind
+                ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
+                : answer.style_focus ? answer.mix_prompt : answer.next_action}</p>
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (

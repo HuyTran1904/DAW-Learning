@@ -51,3 +51,11 @@ Khóa 8ff1c2c4 gồm 20 intent, 20 bài giảng, 20 bài đo. A ngoại tuyến,
 ## 8.0 · Ứng viên beta · từ b2d0143
 
 Đối chứng ade79a 240 lượt. B dùng 44/52, C dùng 50/52, 0 sửa đúng thêm, 0 làm sai thêm. Giữ ngoại tuyến mặc định. Tách khóa theo catalog và thuật toán, kiểm biên nhận theo ứng viên.
+
+## 8.0 · Hồi quy mở · từ 1a53f94
+
+Giữ commit ứng viên 1a53f94. Không sửa code trong khi các lượt kiểm định đang chạy.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+Phát hiện lời nhắc phía trên hiển thị mốc 20/70 ms khi giấu đáp án. Thay bằng hướng dẫn trung tính trong toàn bộ lượt nghe mù. Không sửa test hay tăng timeout.

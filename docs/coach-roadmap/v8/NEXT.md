@@ -51,3 +51,11 @@ Tiếp tục contrast79 sau guard78b. Giữ log kể cả khi có ca lỗi. Khô
 ## 8.0 · Ứng viên beta · từ b2d0143
 
 Chạy toàn bộ full80, web80, show80, pc80, open80, rank80, more80, dialog80, chains80, scale80, launcher80, clean80 và model80 trên cùng commit trước khi báo cáo.
+
+## 8.0 · Hồi quy mở · từ 1a53f94
+
+Kiểm tra full80, pc80, clean80, model80. Sau khi kết thúc xác minh collect(current()) trước seal. Không đọc dữ liệu câu kín.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+Kiểm lại cùng SHA mới trước chốt, khóa tập kín vẫn chưa tạo.

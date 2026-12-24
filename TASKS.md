@@ -1308,3 +1308,11 @@ Khóa 8ff1c2c4 gồm 20 intent, 20 bài giảng, 20 bài đo. A ngoại tuyến,
 ## 8.0 · Ứng viên beta · từ b2d0143
 
 Đối chứng ade79a 240 lượt. B dùng 44/52, C dùng 50/52, 0 sửa đúng thêm, 0 làm sai thêm. Giữ ngoại tuyến mặc định. Tách khóa theo catalog và thuật toán, kiểm biên nhận theo ứng viên. guard78b 3214 PASS, 2 cảnh báo thư viện. receipts80 20 PASS. verify_traces kiểm đúng 240 lượt. Danh sách Edge 192 với hai tệp FL. Chưa chốt bộ kín.
+
+## 8.0 · Hồi quy mở · từ 1a53f94
+
+Giữ commit ứng viên 1a53f94. Không sửa code trong khi các lượt kiểm định đang chạy. web80, show80, launcher80, open80, rank80, more80, dialog80, chains80 và scale80 đã xác thực biên nhận. Hai bộ hội thoại 120/120 mỗi bộ. full80 đang chạy.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+Phát hiện lời nhắc phía trên hiển thị mốc 20/70 ms khi giấu đáp án. Thay bằng hướng dẫn trung tính trong toàn bộ lượt nghe mù. Không sửa test hay tăng timeout. 1a53f94 full80 3226 PASS, pc80 191 PASS 1 FAIL trong 19,3 phút. webfix80, showfix80 và pcfix80 3 PASS sau sửa.

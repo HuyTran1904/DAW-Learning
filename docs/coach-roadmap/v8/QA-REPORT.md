@@ -51,3 +51,11 @@ guard79 23 PASS. web79 và web79b PASS. show79b, pc79b 3 PASS, xác nhận đún
 ## 8.0 · Ứng viên beta · từ b2d0143
 
 guard78b 3214 PASS, 2 cảnh báo thư viện. receipts80 20 PASS. verify_traces kiểm đúng 240 lượt. Danh sách Edge 192 với hai tệp FL. Chưa chốt bộ kín.
+
+## 8.0 · Hồi quy mở · từ 1a53f94
+
+web80, show80, launcher80, open80, rank80, more80, dialog80, chains80 và scale80 đã xác thực biên nhận. Hai bộ hội thoại 120/120 mỗi bộ. full80 đang chạy.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+1a53f94 full80 3226 PASS, pc80 191 PASS 1 FAIL trong 19,3 phút. webfix80, showfix80 và pcfix80 3 PASS sau sửa.
