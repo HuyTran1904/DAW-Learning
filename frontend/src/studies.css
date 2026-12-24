@@ -6,3 +6,7 @@
 .studies .measured {padding:18px;border-radius:12px;background:#101c2e}
 .studies .measured strong {color:#bcebd7}
 .studies .measured button[aria-pressed=true] {background:#354576;box-shadow:inset 0 0 0 1px #b1bbfc}
+.studies .matchCount{display:block;margin-top:14px}
+.studies .numbers{padding:10px 14px;border-left:2px solid #82b8e6;background:#1a2c43;margin:12px 0}
+.studies .numbers summary{cursor:pointer;color:#bde5ff}
+.studies .reviewSource{font-size:14px;color:#afc4e4}

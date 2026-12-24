@@ -1284,3 +1284,7 @@ Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ
 ## 7.5 · Ba bài nộp MIDI · từ 92c35ea
 
 Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc tệp và nghe từng ô. Chưa kiểm FL reimport. Chỉ so đúng bốn ô và kênh của bài. Chưa nhận dạng 808 từ âm thanh. red75 thiếu module → pairs75 31 PASS. guard75 44 PASS. web75b, show75b PASS. pc75 trùng React key, pc75b ba clap PASS, ba bài mới trượt do chọn nhầm hai nút Dừng. pc75c 3 PASS sau giới hạn vùng chọn.
+
+## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
+
+Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao tác nghe, ghép số từ server. Tự chọn lưu lịch ôn tối đa 12 lượt trên cùng trình duyệt. Không dùng train, không XP. Hiệu quả học BLOCKED. red76 thiếu feedback → guard76 50 PASS. web76, show76, pc76 3 PASS, live76 0a0c04 3 PASS. Hai lượt mỗi bài, 6/6 áp dụng. Sau khi rút gọn bảng số liệu, web76b, show76b và pc76b 3 PASS.

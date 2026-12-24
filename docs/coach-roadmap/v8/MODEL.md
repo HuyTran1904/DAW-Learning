@@ -11,3 +11,7 @@ Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M, digest 0edcdef34593eac1aa2be9c7d0
 ## Ý định
 
 real72 0f334e, Edge gửi “Kể mình nghe vì sao chọn vòng này” sau vòng R&B Rê thứ. CPU, 1414,88 ms, 129/9 token, pick=explain, áp dụng vào routing và hiển thị AI đọc yêu cầu. Bản gốc giữ revision, không có clip. modes72 kiểm cùng 372 lượt mỗi nhánh. Mười hai đề xuất được áp dụng, tắt AI vẫn đúng bằng nhau. Không có căn cứ bật mặc định.
+
+## Nhận xét
+
+live76 0a0c04, Edge bấm Tại sao và nộp bản B sau A ngoại tuyến. Xếp bè dùng b2-v2-measure và b4-v3-listen. Hi-hat dùng b4-grid-measure và b4-grid-listen. Hook dùng b4-entry-measure và b4-entry-listen. Sáu lần gọi Qwen 4B CPU từ 4619 đến 7775 ms. Kiểm lại A và B khi tắt model, kết quả số không đổi. Đây là lựa chọn từ các hướng dẫn đã giới hạn. Không đo độ hay của lời giảng bằng tỷ lệ áp dụng.

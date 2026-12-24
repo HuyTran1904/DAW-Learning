@@ -1,4 +1,8 @@
 """Independent four-bar studies. No project writes, raw files or XP persistence."""
+import asyncio
+from coach.review76 import guide
+from coach.guidance71 import Inference
+from coach.tutor import LocalOllama
 from base64 import b64encode
 from hashlib import sha256
 from fastapi import APIRouter,HTTPException,Request
@@ -22,6 +26,8 @@ class Report75(Model):
     goal:str
     revision:str
     priority:str
+    inference:Inference|None=None
+    advice:str=""
     findings:list[Finding]
     regions:list[Region75]
     limit:str
@@ -66,12 +72,33 @@ def assess(kind:Goal,left:bytes,right:bytes)->Report75:
             " Sai số làm tròn tối đa nửa tick ở PPQ 480. MIDI không cho biết chất lượng mix.")
 
 
+def feedback(kind:Goal,a:bytes,b:bytes,local:bool,why:bool,client:LocalOllama)->Report75:
+    result=assess(kind,a,b)
+    audit,selected,help_text=guide(kind,result.findings,result.revision,result.goal,result.limit,local,why,client)
+    result.inference=audit
+    result.advice=help_text
+    result.priority=selected
+    return result
+
+
 @router.post("/studies/{kind}")
-async def review(kind:Goal,size:int,request:Request)->Report75:
+async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=False)->Report75:
     body=await request.body()
     if not 0<size<=len(body) or max(size,len(body)-size)>524288:
         raise HTTPException(422,"Mỗi bản cần MIDI tối đa 512 KiB.")
+    client=LocalOllama(cpu_only=True)
+    async def watch()->None:
+        while not client.cancelled:
+            if (await request.receive())["type"]=="http.disconnect":
+                client.cancel()
+                return
+    monitor=asyncio.create_task(watch())
     try:
-        return await run_in_threadpool(assess,kind,body[:size],body[size:])
+        return await run_in_threadpool(feedback,kind,body[:size],body[size:],local,why,client)
     except ValueError as exc:
         raise HTTPException(422,"Chưa đủ dữ liệu. "+str(exc)) from exc
+
+    finally:
+        client.cancel()
+        monitor.cancel()
+        await asyncio.gather(monitor,return_exceptions=True)

@@ -20,13 +20,41 @@ export function Studies(props:Identity){
   </details>;
 }
 
-function Workshop({kind}:Identity & {kind:Goal}){
+function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   const [sample,setSample]=useState<CoachClip[]>([]);
   const [a,setA]=useState<File>();
   const [b,setB]=useState<File>();
   const [reply,setReply]=useState<Report75>();
   const [status,say]=useState("");
   const [busy,wait]=useState(false);
+  const [local,enable]=useState(false);
+  const [key,identify]=useState("");
+  const [saved,remember]=useState<string[]>([]);
+  useEffect(()=>{
+    let active=true;
+    const id=JSON.stringify([profile,project,style,kind].map(v=>v.trim().normalize("NFC").toLowerCase()));
+    if(!crypto.subtle){say("Cần mở trên localhost để lưu lịch ôn.");return}
+    crypto.subtle.digest("SHA-256",new TextEncoder().encode(id)).then(hash=>{
+      if(!active)return;
+      const k="study76."+Array.from(new Uint8Array(hash)).join("-");
+      const read=()=>{
+        try{
+          const data:unknown=JSON.parse(localStorage.getItem(k)??"[]");
+          remember(Array.isArray(data)?data.filter(v=>typeof v==="string").slice(0,12):[]);
+        }catch{say("Không mở được lịch ôn trên máy.")}
+      };
+      identify(k);read();
+    });
+    return ()=>{active=false};
+  },[kind,profile,project,style]);
+  function store(history:string[]){
+    try{
+      if(history.length)localStorage.setItem(key,JSON.stringify(history));
+      else localStorage.removeItem(key);
+      remember(history);
+      say(history.length?"Đã lưu số đo trên trình duyệt này.":"Đã xóa lịch ôn.");
+    }catch{say("Không lưu được. Kiểm tra quyền lưu của trình duyệt.")}
+  }
   const [ready,confirm]=useState(false);
   const [selected,select]=useState("");
   const controller=useRef<AbortController | null>(null);
@@ -38,7 +66,7 @@ function Workshop({kind}:Identity & {kind:Goal}){
       .catch(()=>{if(!load.signal.aborted)say("Chưa tải được mẫu. Đóng rồi mở lại bài.")});
     return ()=>{load.abort();controller.current?.abort()};
   },[url]);
-  async function send(first:File,second?:File){
+  async function send(first:File,second?:File,why=false){
     if(first.size===0||second?.size===0||Math.max(first.size,second?.size??0)>524288){
       say("Mỗi tệp cần MIDI có dữ liệu, tối đa 512 KiB.");return;
     }
@@ -46,9 +74,9 @@ function Workshop({kind}:Identity & {kind:Goal}){
     window.dispatchEvent(new Event("stopcoach"));
     const abort=new AbortController();
     controller.current=abort;
-    wait(true);say("Đang đo tại máy…");
+    wait(true);say(local?"Đang xử lý cục bộ · CPU":"Đang đo tại máy…");
     try{
-      const res=await fetch(url+"?size="+first.size,{method:"POST",headers:{"x-classroom":"1"},
+      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why,{method:"POST",headers:{"x-classroom":"1"},
         signal:abort.signal,body:second?new Blob([first,second]):first});
       const data=await res.json();
       if(abort.signal.aborted)return;
@@ -73,6 +101,8 @@ function Workshop({kind}:Identity & {kind:Goal}){
     <p>Nhập đề vào FL Studio, sửa trong Piano roll và xuất bốn ô từ đầu. Giữ kênh 1 cho hợp âm, 2 cho bass và 10 cho trống.</p>
     <label><input type="checkbox" checked={ready} disabled={busy} onChange={e=>confirm(e.target.checked)}/>
       Tôi chọn mục tiêu này, đã kiểm kênh, 4/4, 120 BPM và mốc đầu tại tick 0</label>
+    <p><label><input type="checkbox" disabled={busy} checked={local} onChange={e=>enable(e.target.checked)}/>
+      Dùng AI chấm trên máy · Qwen 4B · CPU</label></p>
     <div className="tools">
       {["A","B"].map((slot,i)=><label key={slot}>Bản MIDI {slot}
         <input type="file" accept=".mid,.midi" disabled={!ready||busy||!!i&&!a} onChange={e=>{
@@ -83,14 +113,32 @@ function Workshop({kind}:Identity & {kind:Goal}){
       {busy&&<button type="button" onClick={()=>{controller.current?.abort();wait(false);say("Đã hủy. Giữ bản trước.")}}>Hủy</button>}
     </div>
     <p role="status">{status}</p>
+    {saved.length>0&&<details className="recall">
+      <summary>Ôn lại số đo đã lưu ({saved.length})</summary>
+      {saved.map(item=><p key={item}>{item}</p>)}
+      <button type="button" onClick={()=>store([])}>Xóa lịch ôn</button>
+    </details>}
     {reply&&row&&region&&<section className="measured">
-      <strong>{matched}/{reply.findings.length} vị trí khớp mục tiêu · {b?"B":"A"}</strong>
-      <p>{matched===reply.findings.length?"Đã khớp bài này. Thử lại khi ẩn mẫu đích và tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
+      <p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
+        {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>
+      <p>Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
+      <div className="tools">
+        <button type="button" disabled={!a||busy} onClick={()=>a&&void send(a,b,true)}>Tại sao?</button>
+        <button type="button" disabled={!key||busy} onClick={()=>{
+          const line=reply.findings.map(m=>m.id+" · A "+m.a+(m.b===null?"":" → B "+m.b)+" "+m.unit).join(" / ");
+          store([line,...saved.filter(s=>s!==line)].slice(0,12));
+        }}>Lưu số đo để ôn</button>
+      </div>
+      <small>Chỉ lưu tối đa 12 lượt trên trình duyệt theo hồ sơ và bài. Không lưu MIDI, không dùng để train, không cộng XP.</small>
+      <strong className="matchCount">{matched}/{reply.findings.length} vị trí khớp mục tiêu · {b?"B":"A"}</strong>
+      <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}
         onClick={()=>select(m.id)}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
           m.b!==null&&Math.abs(m.b)>Math.abs(m.a)?"Lệch hơn":m.b!==null&&Math.abs(m.b)<Math.abs(m.a)?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
       <h3>Ô {row.bar} · A {row.a}{row.b!==null?" → B "+row.b:""} {row.unit}</h3>
-      <p>{row.detail}</p>
+      <details className="numbers"><summary>Đối chiếu số đo MIDI · PPQ 480</summary>
+        {row.detail.split(" B · ").map((line,i)=><p key={i}>{i?"B · ":""}{line}</p>)}
+      </details>
       <CoachPlayer key={reply.revision+selected} clips={region.clips} range={[0,2]} say={say}/>
       <p>{row.check}</p>
       {changed.length>0&&<small>{changed.length} vị trí thay đổi. Kiểm tra cả những ô lệch hơn.</small>}

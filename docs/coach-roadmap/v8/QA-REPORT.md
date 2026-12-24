@@ -27,3 +27,7 @@ red74 thiếu lời giải và sai biên do dùng độ dài PCM làm tròn thay
 ## 7.5 · Ba bài nộp MIDI · từ 92c35ea
 
 red75 thiếu module → pairs75 31 PASS. guard75 44 PASS. web75b, show75b PASS. pc75 trùng React key, pc75b ba clap PASS, ba bài mới trượt do chọn nhầm hai nút Dừng. pc75c 3 PASS sau giới hạn vùng chọn.
+
+## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
+
+red76 thiếu feedback → guard76 50 PASS. web76, show76, pc76 3 PASS, live76 0a0c04 3 PASS. Hai lượt mỗi bài, 6/6 áp dụng. Sau khi rút gọn bảng số liệu, web76b, show76b và pc76b 3 PASS.

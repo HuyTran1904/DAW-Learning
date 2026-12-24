@@ -480,6 +480,8 @@ export type Report75 = {
   goal: string;
   revision: string;
   priority: string;
+  inference?: Inference | null;
+  advice?: string;
   findings: Array<Finding>;
   regions: Array<Region75>;
   limit: string;

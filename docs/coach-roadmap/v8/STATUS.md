@@ -27,3 +27,7 @@ Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ
 ## 7.5 · Ba bài nộp MIDI · từ 92c35ea
 
 Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc tệp và nghe từng ô. Chưa kiểm FL reimport. Chỉ so đúng bốn ô và kênh của bài. Chưa nhận dạng 808 từ âm thanh.
+
+## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
+
+Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao tác nghe, ghép số từ server. Tự chọn lưu lịch ôn tối đa 12 lượt trên cùng trình duyệt. Không dùng train, không XP. Hiệu quả học BLOCKED.

@@ -27,3 +27,7 @@ Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật r
 ## 7.5 · Ba bài nộp MIDI · từ 92c35ea
 
 Chạy red76 và bổ sung lựa chọn phản hồi có kiểm tra số đo.
+
+## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
+
+7.7 kiểm lại nguồn, không nhập lại GMD. Tiếp tục kiểm fixture riêng nếu thiếu chứng cứ.
