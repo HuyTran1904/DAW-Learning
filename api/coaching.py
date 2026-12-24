@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+from coach.decisions58 import conversational,check_step
 from coach.guidance71 import SLOT, Inference, select
 from coach.studio_task import studio_task
 from coach.intent import action_words, preview_control
@@ -170,8 +171,37 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     token=runtime40.current.set(trace)
     try:
         base=q.model_copy(update={"local":False}) if q.guided else q
+        intent=None
+        state=q.conversation
+        if (q.guided and q.local and client and not a and not b and q.context=="studio" and state
+                and state.subject=="compose" and state.composition and not private_text(q)
+                and not _blocked(q.question,q.genre) and not BLOCK.search(fold(q.goal))
+                and (step:=conversational(q.question,state.revision))):
+            intent=Inference(task="intent",requested=requested,revision=state.revision)
+            pick=select(client,intent,{"utterance":step.evidence,"context":"đã có một vòng hợp âm"},
+                        {"listen":"nghe lại âm thanh","explain":"hỏi nguyên nhân hoặc muốn hiểu","ask":"chưa rõ"},
+                        "Hiểu ý người nói. Kể cho nghe lý do nghĩa là muốn được giải thích.")
+            if pick and check_step(q.question,state.revision,step.model_copy(update={"action":pick})):
+                base=base.model_copy(update={"question":"Nghe thử" if pick=="listen" else "Vì sao?"})
+            elif pick:
+                intent.reject("unsupported_intent")
         result=_coach(base,a,b,start,duration,root,client=client)
-        if q.guided:
+        if intent:
+            if intent.valid and intent.status!="fallback":
+                if (result.conversation==state and result.sources and bool(result.clips)==(intent.choice=="listen")
+                        and not client.cancelled):
+                    intent.apply("routing")
+                    result.routing=intent.choice
+                    result.mode="AI đọc yêu cầu · "+("Nghe lại" if result.clips else "Giải thích")
+                    result.model_id=intent.received
+                else:
+                    intent.reject("stale")
+                    result=clarify("Không xác minh được vòng hiện tại.", "Chọn lại vòng cần nghe.")
+                    result.conversation=state
+            result.inference=intent
+            if intent.status=="fallback":
+                trace.reason="Đã dùng bộ đọc yêu cầu ngoại tuyến."
+        elif q.guided:
             result=_guide(q,result,root,client,requested,bool(a or b))
             if result.inference.status=="fallback" and not trace.reason:
                 trace.reason="Chưa xác minh được hỗ trợ từ model. Đang dùng bài ngoại tuyến."
@@ -588,6 +618,10 @@ def _guide(q: Question,result: Advice,root: Path,client: LocalOllama|None,
             or BLOCK.search(fold(q.goal))):
         audit.reason="restricted"
         return result
+    if result.conversation and result.conversation.subject=="compose":
+        audit.task="intent"
+        audit.reason="deterministic"
+        return result
     if result.scope!="knowledge" or not result.sources or not result.index_version:
         audit.reason="no_grounded_lesson"
         return result
@@ -597,8 +631,11 @@ def _guide(q: Question,result: Advice,root: Path,client: LocalOllama|None,
         audit.reason="insufficient_evidence"
         return result
     def current()->bool:
-        return kb.active(root)==result.index_version and not any(
-            s.id.split(":")[0] in kb.revoked(root) for s in result.sources)
+        try:
+            return kb.active(root)==result.index_version and not any(
+                s.id.split(":")[0] in kb.revoked(root) for s in result.sources)
+        except (ValueError,OSError,sqlite3.Error):
+            return False
     pick=""
     if current():
         options={

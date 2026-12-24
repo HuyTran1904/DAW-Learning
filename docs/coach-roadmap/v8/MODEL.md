@@ -7,3 +7,7 @@ Giao diện gửi guided=true. Server dựng đáp án có kiểm chứng trư�
 ## Hợp âm D9 gồm những nốt gì?
 
 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M, digest 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0. Edge cold71 1d538f và warm71 f27650. CPU 100% bộ nhớ model. Cùng input 2ecef91ef46d1369ac4181c3bb1f0bd8b2f27d910ce726d954652086787bcdbe, 364/7 token, 9813,47 và 607,61 ms gồm tải 4716,5 và 5,3 ms. Hai lần trả pick=notes, hiển thị câu hỏi đọc nốt D9 từ thấp lên cao theo Jazz Chord Basics. Tắt AI trả câu tự kiểm chung, 0 lần. fallback71 a8be04 dùng DAW_DISABLE_LOCAL_MODEL=1 trên server thử, kiểm lại câu gốc. Không suy ra hiệu quả học tập từ hai lần gọi.
+
+## Ý định
+
+real72 0f334e, Edge gửi “Kể mình nghe vì sao chọn vòng này” sau vòng R&B Rê thứ. CPU, 1414,88 ms, 129/9 token, pick=explain, áp dụng vào routing và hiển thị AI đọc yêu cầu. Bản gốc giữ revision, không có clip. modes72 kiểm cùng 372 lượt mỗi nhánh. Mười hai đề xuất được áp dụng, tắt AI vẫn đúng bằng nhau. Không có căn cứ bật mặc định.

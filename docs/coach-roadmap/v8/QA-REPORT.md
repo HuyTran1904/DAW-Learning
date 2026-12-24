@@ -11,3 +11,7 @@ red701 16 lỗi, edgeRed701 12 lỗi trước sửa. guard701 PASS 247 (gồm ch
 ## 7.1 · Bài học có nguồn · từ 510acc0
 
 red71 lỗi → guard71 23 PASS. web71 lỗi TypeScript trường tùy chọn → web71b PASS, show71b, pc71b, cold71, warm71, fallback71 PASS. Suy luận bài D9 trên UI 2/2 áp dụng.
+
+## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
+
+red72 lỗi kiểu unit, unit72 48/120. modes72 4b1c7a đạt 120/120 và 372/372 mỗi chế độ tắt, lỗi và Qwen. Lượt thật 12/12 áp dụng, 339 quy tắc, 21 hỏi lại. Không cải thiện hay làm sai thêm so với tắt. dialog72 giữ 120/120. guard72 263 PASS, web72, show72, pc72 2, real72 1 PASS.

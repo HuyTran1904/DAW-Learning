@@ -31,7 +31,7 @@ class Decision(Strict):
     action: Action
     operations: list[Operation]=Field(max_length=6)
     preserve: list[FieldName]=Field(max_length=6)
-    ambiguous: list[Literal["key","tempo","bars","base","meter","style"]]=Field(max_length=6)
+    ambiguous: list[Literal["key","tempo","bars","base","meter","style","unit"]]=Field(max_length=6)
     evidence: str=Field(min_length=1,max_length=500)
 
 
@@ -86,3 +86,27 @@ def suggest(client: LocalOllama,model: str,text: str,prior: dict) -> Decision:
     if client.cancelled or obj.get("done") is not True or obj.get("done_reason")=="length":
         raise ValueError("incomplete local response")
     return Decision.model_validate_json(obj["message"]["content"])
+
+class IntentStep(Strict):
+    field: Literal["tempo","bars","key","mode","style","playback","composition"]
+    action: Literal["set","delta","keep","deny","preview","listen","undo","ask","explain"]
+    value: int|str|None
+    evidence: str=Field(min_length=1,max_length=500)
+    condition: Literal["current_loop","has_previous","has_layer"]
+    revision: str=Field(pattern="^[a-f0-9]{20}$")
+
+
+def conversational(text:str,revision:str)->IntentStep|None:
+    """Read-only language where 'nghe' can request either audio or an explanation."""
+    phrase=" ".join(fold(text).strip(" .?!").split())
+    if not revision or not re.fullmatch(
+        r"(?:(?:ke|noi|giai thich|cho|bat mi) (?:minh |em |toi )?(?:nghe )?(?:vi sao|tai sao|ly do) (?:chon |xep )?"
+        r"|(?:cho (?:em |minh |toi )?nghe lai|bat lai) )(?:vong|loop|vong hop am) nay(?: voi| dum minh| giup em)?",phrase):
+        return None
+    action="explain" if re.search(r"vi sao|tai sao|ly do",phrase) else "listen"
+    return IntentStep(field="playback" if action=="listen" else "composition",action=action,
+                      value=None,evidence=text,condition="current_loop",revision=revision)
+
+
+def check_step(text:str,revision:str,proposal:IntentStep)->bool:
+    return proposal==conversational(text,revision)

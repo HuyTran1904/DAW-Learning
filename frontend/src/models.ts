@@ -186,6 +186,7 @@ export type Composition = {
   tempo?: number;
 };
 export type Conversation = {
+  focus?: number;
   revision?: string;
   undo?: Composition | null;
   composition?: Composition | null;

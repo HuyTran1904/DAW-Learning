@@ -1268,3 +1268,7 @@ Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ 
 ## 7.1 · Bài học có nguồn · từ 510acc0
 
 AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển thị trường được áp dụng và lỗi ngoại tuyến. red71 lỗi → guard71 23 PASS. web71 lỗi TypeScript trường tùy chọn → web71b PASS, show71b, pc71b, cold71, warm71, fallback71 PASS. Suy luận bài D9 trên UI 2/2 áp dụng.
+
+## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
+
+Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất nghe lại hoặc giải thích trong phạm vi vòng hiện tại. Sửa lệnh gián tiếp, giữ bản trước, nghe riêng lớp và hoàn tác. Bộ tự soạn 40 họ × 3 bối cảnh, chưa kiểm độc lập. red72 lỗi kiểu unit, unit72 48/120. modes72 4b1c7a đạt 120/120 và 372/372 mỗi chế độ tắt, lỗi và Qwen. Lượt thật 12/12 áp dụng, 339 quy tắc, 21 hỏi lại. Không cải thiện hay làm sai thêm so với tắt. dialog72 giữ 120/120. guard72 263 PASS, web72, show72, pc72 2, real72 1 PASS.

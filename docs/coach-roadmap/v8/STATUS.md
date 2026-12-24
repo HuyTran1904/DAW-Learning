@@ -11,3 +11,7 @@
 ## 7.1 · Bài học có nguồn · từ 510acc0
 
 AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển thị trường được áp dụng và lỗi ngoại tuyến.
+
+## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
+
+Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất nghe lại hoặc giải thích trong phạm vi vòng hiện tại. Sửa lệnh gián tiếp, giữ bản trước, nghe riêng lớp và hoàn tác. Bộ tự soạn 40 họ × 3 bối cảnh, chưa kiểm độc lập.

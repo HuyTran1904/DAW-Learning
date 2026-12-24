@@ -11,3 +11,7 @@ Giữ before8, restored8 và các khóa v7. Kiểm V01–V12, nhãn và clap.
 ## 7.1 · Bài học có nguồn · từ 510acc0
 
 Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật rộng.
+
+## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
+
+7.3 chạy tools.open73, tools.open67, dev và devFL. Chưa mở bộ kín.

@@ -27,6 +27,7 @@ class Composition(Model):
 
 
 class Conversation(Model):
+    focus: int = Field(default=0,ge=0,le=3)
     revision: str = Field(default="",pattern=r"^(?:[a-f0-9]{20})?$")
     undo: Composition | None = None
     composition: Composition | None = None
@@ -74,12 +75,16 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
         if re.fullmatch(r"(?:vay |gio )?xuat (?:rieng )?tung kenh",plain):
             return Continuation("Xuất WAV riêng từng kênh Mixer trong FL Studio")
     old=state.composition if state else None
-    if re.fullmatch(r"(?:hoan tac(?: thay doi(?: vua roi)?)?|undo|quay lai ban truoc)",plain):
+    if re.fullmatch(r"(?:hoan tac(?: thay doi(?: vua roi)?| phan vua sua)?|undo|quay lai ban truoc)",plain):
         if not state or not state.undo or state.subject!="compose":
             return Continuation(raw,clarify="undo")
         before=state.undo
         return Continuation(f"Viết vòng hợp âm {before.style} {before.bars} ô giọng {before.key} {before.mode}",before,intent="undo")
     if old and state and state.subject=="compose":
+        if re.fullmatch(r"(?:cho (?:minh )?)?nghe rieng",plain):
+            if not state.focus:
+                return Continuation(raw,clarify="style")
+            plain=f"nghe cach phoi {state.focus} rieng"
         sample=re.fullmatch(r"nghe cach phoi(?: ([123]))?( rieng)?",plain)
         if sample:
             if not old.style or old.bars<2:
@@ -94,7 +99,7 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
     if old and state and (state.subject=="compose" or returning):
         proposed=old
         listen=False
-        if stop or returning or plain in ("tai sao lai nhu vay","ngay mai em nen hoc gi","vi sao"):
+        if stop or returning or plain in ("tai sao lai nhu vay","ngay mai em nen hoc gi","vi sao","van giu cai truoc","giu cai truoc","giu ban hien tai"):
             pass
         elif plain in ("gio lam trong","lam trong","chuyen sang trong"):
             return Continuation("Dùng FPC trong FL Studio đánh pad kick",old,drums=True)
@@ -140,6 +145,8 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
         plan=turn.plan
         audition_state=turn.advance(state)
         result.conversation=state if turn.preview else audition_state
+        if turn.focus:
+            result.conversation=audition_state.model_copy(update={"focus":turn.focus})
         if turn.preview:
             result.preview_revision=audition_state.revision
             result.summary=f"Nghe tạm {plan.tempo} BPM · Chưa lưu. "+result.summary
@@ -147,6 +154,20 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
             result.summary="Đã hoàn tác · "+result.summary
         elif turn.intent=="stop":
             result.summary="Đã dừng nghe · "+result.summary
+        if carry and not turn.preview and turn.intent!="create" and carry!=plan:
+            change=[]
+            if (carry.key,carry.mode)!=(plan.key,plan.mode):
+                def key_name(c:Composition)->str:
+                    return c.key+(" thứ" if c.mode=="minor" else " trưởng")
+                change.append(f"{key_name(carry)} → {key_name(plan)}")
+            for field,unit in (("style",""),("bars"," ô"),("tempo"," BPM")):
+                x,y=getattr(carry,field),getattr(plan,field)
+                if x!=y:
+                    change.append(f"{x} → {y}{unit}")
+            if carry.tempo==plan.tempo and change:
+                change.append(f"giữ {plan.tempo} BPM")
+            if change:
+                result.next_action=" · ".join(change)+". "+result.next_action
         if turn.comparison:
             reference=turn.comparison
             result.explanation+=(

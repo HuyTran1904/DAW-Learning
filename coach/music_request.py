@@ -109,8 +109,8 @@ def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
         if prior is None:
             return None,True
         value=prior+(-1 if delta[1] in ("giam","ha","tru","bot") else 1)*value
-    if re.search(r"\b(?:khong doi|giu nguyen|dung doi) (?:tempo|toc do|bpm)\b" if field=="tempo"
-                 else r"\b(?:khong doi|giu nguyen|dung doi) (?:so o|do dai)\b",text) and value!=prior:
+    if re.search(r"\b(?:khong doi|giu(?: nguyen)?|dung doi) (?:tempo|toc do|bpm)\b" if field=="tempo"
+                 else r"\b(?:khong doi|giu(?: nguyen)?|dung doi) (?:so o|do dai)\b",text) and value!=prior:
         return None,True
     valid=40<=value<=220 if field=="tempo" else 1<=value<=128
     return (value,False) if valid else (None,True)
@@ -137,7 +137,7 @@ def scoped(raw: str) -> tuple[str,bool]:
         text=normalize(part).strip(" .!?")
         if not text:
             continue
-        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong|luu)\b",text):
+        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh|oi) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong|luu|use)\b",text):
             # A preserve constraint ('không đổi tempo') must also guard
             # a conflicting positive edit in the next clause.
             if re.fullmatch(r"(?:dung|khong) doi (?:tempo|bpm|toc do|do dai|so o|giong)",text):
@@ -155,6 +155,10 @@ def scoped(raw: str) -> tuple[str,bool]:
 
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
     preview=bool(old and re.search(r"\b(?:đừng|không|dung|khong) (?:cần )?(?:lưu|luu)\b",raw,re.I))
+    if old and (re.search(r'["“][^"”]+["”]',raw) or
+                re.search(r"\b(?:bao|noi|dan|khuyen) (?:dung|khong|nen)\b",fold(raw))):
+        # Quoted or reported instructions are evidence for discussion only.
+        return MusicRequest(action="explain",daw=daw,preserve=tuple(prior or {}))
     raw,refused=scoped(raw)
     raw=re.sub(r"\bở\b","tại",raw,flags=re.I)
     text=normalize(raw)
@@ -249,7 +253,7 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
         action="listen"
     if refused and old and action=="other":
         action="change"
-    if old and (re.search(r"\b(?:phat lai|nghe lai|cho nghe|replay)\b",text)
+    if old and (re.search(r"\b(?:phat lai|play lai|nghe lai|cho nghe|replay)\b",text)
                 or preview and re.search(r"\b(?:try|nghe|phat)\b",text)):
         action="listen"
     return MusicRequest(action=action,preview=preview,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
