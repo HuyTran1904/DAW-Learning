@@ -33,11 +33,13 @@ def choices(kind:Goal,rows:list[Finding],why:bool)->dict[str,tuple[str,str]]:
 
 
 def guide(kind:Goal,rows:list[Finding],revision:str,goal:str,limit:str,local:bool,
-          why:bool,client:LocalOllama)->tuple[Inference,str,str]:
-    audit=Inference(task="review",revision=revision,requested=MODEL if local else "")
+          why:bool,client:LocalOllama,model:str=MODEL)->tuple[Inference,str,str]:
+    audit=Inference(task="review",revision=revision,requested=model if local else "")
     options=choices(kind,rows,why)
     chosen=next(iter(options))
     if local:
+        if model not in (MODEL,"qwen2.5:0.5b"):
+            raise ValueError("unavailable review model")
         total,avail=memory()
         if total and avail<4096:
             audit.reject("memory")

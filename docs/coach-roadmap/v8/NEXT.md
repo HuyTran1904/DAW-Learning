@@ -39,3 +39,11 @@ Chạy red76 và bổ sung lựa chọn phản hồi có kiểm tra số đo.
 ## 7.8 · Cổng snapshot và tải · từ 9bc4464
 
 7.9 khóa 60 ca và chạy ABCD tuần tự. Không chạy model khi pytest toàn kho đang dùng CPU.
+
+## 7.9–8.0 · Đang chạy · từ 2a22be0
+
+Kiểm tra kết quả guard78b, web79 và contrast79. Chạy lại đầy đủ trên commit ứng viên. Có thể chạy 8.0 qua tools.road40. Chỉ dùng seal khi các mốc đủ điều kiện. Không ghi đè khóa.
+
+## 7.9 · Khóa đề trước suy luận · từ 2a22be0
+
+Tiếp tục contrast79 sau guard78b. Giữ log kể cả khi có ca lỗi. Không dùng điểm tự đo để khẳng định giảng tốt hơn.

@@ -1296,3 +1296,11 @@ Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhó
 ## 7.8 · Cổng snapshot và tải · từ 9bc4464
 
 Chặn lệch phiên bản, số lượng, ID trùng, sai split hoặc hết hạn khi ghi và đọc. Dữ liệu thật 0/0/0. Không huấn luyện, không chi phí. scale78 3333c7 1k/10k/50k/62,5k PASS, nhập lại 0 ghi, restore được. guard78 45/46 do bộ đọc cũ, guard78c 46 PASS sau sửa. guard78b khởi động cả bộ ngoài dự kiến, theo dõi riêng. web78, show78 và pc78 PASS. project78 kiểm tokenizer 126 bản nháp, 0 lỗi ở 1024, 0 được duyệt. dry78 mã 2 BLOCKED.
+
+## 7.9–8.0 · Đang chạy · từ 2a22be0
+
+Đã khóa 60 ca theo digest 8ff1c2c4, đầu ra 4 chế độ tách biệt. Nhánh feature/daw-learning-8-teacher-pc. Chưa chốt phiên bản kiểm định. red80 thiếu module, receipts80 20 PASS. guard78b ngoài dự kiến vẫn đang chạy toàn bộ Python. Đợi tiến trình kết thúc trước contrast79. Không đánh giá kín trong giai đoạn chuẩn bị.
+
+## 7.9 · Khóa đề trước suy luận · từ 2a22be0
+
+Khóa 8ff1c2c4 gồm 20 intent, 20 bài giảng, 20 bài đo. A ngoại tuyến, B 0,5B, C 4B, D lỗi tách riêng. Chấm mù và hiệu quả học viên chờ người độc lập. guard79 23 PASS. web79 và web79b PASS. show79b, pc79b 3 PASS, xác nhận đúng viewport và zoom. Danh sách PC 192 ca nếu có cả hai WAV xuất FL riêng.
