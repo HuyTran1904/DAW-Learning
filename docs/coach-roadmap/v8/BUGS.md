@@ -15,3 +15,7 @@ Lỗi unit gây ValidationError, câu trích dẫn và phủ định đổi temp
 ## 7.4 · Chín bài nghe · từ 9baca11
 
 Đã ẩn MIDI trong bài nghe mù và sửa công thức kiểm biên theo thời gian MIDI.
+
+## 7.5 · Ba bài nộp MIDI · từ 92c35ea
+
+Trùng khóa tạo khối trống đã tách danh tính bài khỏi clap.

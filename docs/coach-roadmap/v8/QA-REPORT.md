@@ -23,3 +23,7 @@ guard73 71 PASS, web73, show73, pc73 PASS. dev73 1/0,9933 MRR, old73 0,96481, ra
 ## 7.4 · Chín bài nghe · từ 9baca11
 
 red74 thiếu lời giải và sai biên do dùng độ dài PCM làm tròn thay vì thời gian MIDI. redEdge74 lộ hai link. music74 95 PASS gồm 45 cấu hình. web74, show74, pc74 7 PASS, đã xem ảnh guided.
+
+## 7.5 · Ba bài nộp MIDI · từ 92c35ea
+
+red75 thiếu module → pairs75 31 PASS. guard75 44 PASS. web75b, show75b PASS. pc75 trùng React key, pc75b ba clap PASS, ba bài mới trượt do chọn nhầm hai nút Dừng. pc75c 3 PASS sau giới hạn vùng chọn.

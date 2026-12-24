@@ -23,3 +23,7 @@ Khóa đề và chạy tools.bench72, kiểm luồng ý định trước bật r
 ## 7.4 · Chín bài nghe · từ 9baca11
 
 7.5 kiểm ba mục tiêu riêng rồi tiếp tục phản hồi model.
+
+## 7.5 · Ba bài nộp MIDI · từ 92c35ea
+
+Chạy red76 và bổ sung lựa chọn phản hồi có kiểm tra số đo.

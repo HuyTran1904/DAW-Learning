@@ -275,9 +275,12 @@ export type Explanation = {
   review: string;
 };
 export type Finding = {
-  title: string;
-  evidence: string;
-  limit: string;
+  id: string;
+  bar: number;
+  a: number;
+  b: number | null;
+  unit: string;
+  detail: string;
   check: string;
 };
 export type Guidance = {
@@ -468,6 +471,19 @@ export type Receipt = {
   document: string;
   differences: Array<string>;
 };
+export type Region75 = {
+  bar: number;
+  clips: Array<CoachClip>;
+};
+export type Report75 = {
+  kind: "voices" | "hats" | "hook";
+  goal: string;
+  revision: string;
+  priority: string;
+  findings: Array<Finding>;
+  regions: Array<Region75>;
+  limit: string;
+};
 export type Response = {
   choice: string;
 };
@@ -499,7 +515,7 @@ export type ReviewResult = {
   section_rate?: number;
   curve?: Array<number | null>;
   criteria?: Array<Criterion>;
-  findings?: Array<Finding>;
+  findings?: Array<coach__music_readings__Finding>;
   metric?: ReviewMetric | null;
   evidence: string;
   limitation: string;
@@ -761,4 +777,10 @@ export type WorkshopAudio = {
   seconds: number;
   bpm: number;
   prompt: string;
+};
+export type coach__music_readings__Finding = {
+  title: string;
+  evidence: string;
+  limit: string;
+  check: string;
 };

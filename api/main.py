@@ -19,6 +19,7 @@ from coach.curriculum import BY_ID
 from coach.first_session import save_session
 from coach.weekly import LOCAL_ZONE, add_minutes
 from .song38 import song_router
+from .studies75 import router as studies_router
 from .clap68 import router as clap_router
 from .labs37 import router as workshops_router
 from . import classroom as service
@@ -99,6 +100,8 @@ def create_app(path: Path) -> FastAPI:
                     limit=1024*1024
                 if item.kind in {"groove","voicing"}:
                     limit=512*1024
+            if request.url.path.startswith("/api/v1/studies/"):
+                limit=1024*1024
             if request.url.path=="/api/v1/clap/take":
                 limit=512*1024
             if request.url.path=="/api/v1/clap/wave":
@@ -403,6 +406,7 @@ def create_app(path: Path) -> FastAPI:
     api.include_router(workshops_router)
     api.include_router(song_router(path))
     api.include_router(clap_router(path))
+    api.include_router(studies_router)
     app.include_router(api)
     if BUILD.is_dir():
         app.mount("/assets", StaticFiles(directory=BUILD/"assets"), name="assets")

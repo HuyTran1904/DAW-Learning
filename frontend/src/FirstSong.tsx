@@ -6,6 +6,7 @@ import {Audition} from "./Workshops";
 import {StudioReview} from "./StudioReview";
 import {compareMetric, displayValue, measures} from "./submissionMetrics";
 import {adjust, goal, initialSong, marks, markStep, paths, stages, starting} from "./songCourse";
+import {Studies} from "./Studies";
 import {ClapLab} from "./ClapLab";
 import "./song.css";
 
@@ -158,6 +159,7 @@ export function FirstSong(){
     </div>
     <div role="status">{status}{dirty?" · Chưa lưu":""}</div>
     {pending&&<button disabled={busy} onClick={()=>save(pending.song)}>Gửi lại cùng lượt</button>}
+    <Studies key={JSON.stringify(['study',profile,project,song.style])} profile={profile} project={project} style={song.style}/>
     <ClapLab key={JSON.stringify([profile,project,song.style])} profile={profile} project={project} style={song.style}/>
     <fieldset disabled={busy||!!pending} className="songGrid">
       <div className="labSteps">{stages.map(([label],j)=>

@@ -23,3 +23,7 @@ FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 
 ## 7.4 · Chín bài nghe · từ 9baca11
 
 Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ MIDI khi nghe mù. Kiểm hiển thị C, C7 rồi D7 sau đổi giọng. Thẩm định âm nhạc bởi giáo viên BLOCKED.
+
+## 7.5 · Ba bài nộp MIDI · từ 92c35ea
+
+Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc tệp và nghe từng ô. Chưa kiểm FL reimport. Chỉ so đúng bốn ô và kênh của bài. Chưa nhận dạng 808 từ âm thanh.
