@@ -1,0 +1,104 @@
+{
+  "id": "R02.05",
+  "problem": "Ba lượt đều mang tên “đoạn cuối”. Bạn nhớ có một chữ nhả rất đúng nhưng sau khi đóng phiên không tìm lại được. Cần ghi gì trước khi bấm tiếp?",
+  "input": "Ba lượt cá nhân có nét khác nhau trong cùng câu, một thư mục nguồn không chỉnh và một dự án dùng bản sao để tập đặt tên.",
+  "alternative": "Không thu mới thì tạo ba cách ngắt trên câu đàn của bạn, ghi rõ là nhánh chỉnh từ một nguồn, không đếm thành ba lượt thu thật.",
+  "minutes": [
+    3,
+    9,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.03",
+      "why": "Giữ mục tiêu từng lần thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.04",
+      "why": "Ghi điều vừa thay đổi trên câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ nhớ lượt hay nhất nằm ở track màu xanh, người mở dự án ở bố cục khác có tìm đúng không?",
+  "explain": "Mã xác định vật liệu, mốc xác định phần giá trị trong vật liệu. Đánh giá có thể đổi sau khi nghe cả bài nên không nên dùng chữ “tốt nhất” làm mã duy nhất.",
+  "principles": [
+    "Gắn mã phiên, đoạn và số lượt, rồi ghi ánh xạ tới nguồn. Phân biệt số lượt biểu diễn với lần biên tập trên cùng lượt.",
+    "Tách dữ kiện nghe được như phụ âm đến trước nhịp khỏi nhận xét như thích cách này. Trạng thái chọn, dự phòng hay chờ cần ngày hoặc số phiên."
+  ],
+  "example": "Ví dụ hai clip ở hai vị trí cùng trỏ về một WAV. Đổi tên clip thứ hai thành lượt mới sẽ thổi phồng số lần thu. Người làm ghi chung mã nguồn với hai vị trí đặt, đối chiếu đầu âm rồi giữ cả hai như hai cách dựng.",
+  "exception": "Hai tệp trùng thời lượng vẫn có thể là hai lần diễn khác nhau. Dùng thêm mốc phân biệt, tên nguồn và lịch sử, để chờ nếu chưa chắc.",
+  "steps": [
+    {
+      "action": "Trong Playlist mở thông tin từng clip, đối chiếu tên tệp hoặc pattern. Ghi mã ngắn trên nhãn clip và bảng nối với nguồn, không đổi tên tệp gốc trên đĩa.",
+      "check": "Từ mỗi mã chỉ ngược được về đúng vật liệu.",
+      "undo": "Nếu hai tên cùng trỏ một nguồn, dùng chung mã gốc và thêm mã nhánh."
+    },
+    {
+      "action": "Nghe từng lượt từ cùng điểm. Ngay sau khi dừng, ghi vị trí, điều nghe được, sở thích và trạng thái. Đổi thứ tự track trên bản phụ, tìm lại chỉ bằng phiếu.",
+      "check": "Xác định được lượt và chỗ đáng giữ dù màu và vị trí đổi.",
+      "undo": "Nếu hai mốc giống nhau, ghi thêm chi tiết trước hoặc sau, kiểm cả hai và để mở khi chưa phân biệt."
+    }
+  ],
+  "checkpoint": "Sau khi cắt đầu clip một nhịp, mốc tính từ đầu tệp và mốc trên Playlist còn trùng không?",
+  "compare": "Đối chiếu một mốc trong tệp với vị trí trong bài. Nêu hệ quy chiếu của cả hai và đọc lại bằng mã, tránh dùng thứ tự hiển thị.",
+  "vary": "Thử đặt cùng nguồn ở đoạn sau. Ghi hai mốc sử dụng nhưng giữ một lịch sử nguồn.",
+  "problems": [
+    {
+      "sign": "Mở đúng tên lại nghe khác",
+      "test": "Kiểm thư mục tương đối, thời lượng và một âm phân biệt.",
+      "remedy": "Gắn mã phiên riêng cho tên bị trùng rồi mở lại từ bảng, không chép đè."
+    },
+    {
+      "sign": "Bảng chỉ có tốt hoặc lỗi",
+      "test": "Giấu nhận xét và tìm thông tin đủ để chỉ lại âm.",
+      "remedy": "Thêm mốc, dấu quan sát và trạng thái tách riêng. Nếu chưa nghe khác, ghi chưa phân biệt."
+    }
+  ],
+  "hints": [
+    "Cái gì sẽ còn nguyên khi đổi màu track?",
+    "Mốc này tính từ đâu?",
+    "Tách một hàng thành mã nguồn và các lần dùng trong bài."
+  ],
+  "assignment": "Lập nhật ký ba lượt hoặc ba nhánh cá nhân. Làm rõ một cặp dễ nhầm, đổi thứ tự rồi tìm đoạn đáng giữ chỉ bằng mã. Tách điều nghe được khỏi sở thích.",
+  "output": "Lưu bảng nối mã với nguồn, mốc dùng trong bài và kết quả tìm lại.",
+  "evidence": [
+    "Mã phiên, đoạn, lượt hoặc nhánh và nguồn",
+    "Mốc, dữ kiện, sở thích và trạng thái",
+    "Cặp dễ nhầm và cách kiểm lại"
+  ],
+  "marker": "Mốc kiểm · thời điểm trong nguồn và vị trí clip trên Playlist",
+  "media": "none",
+  "required": [],
+  "limit": "Nhãn FL có thể khác tên tệp gốc. Ghi đúng tên chưa chứng minh đã chọn đúng lượt hay có quyền chia sẻ.",
+  "recheck": "Đóng phiên, chọn một mã từ sổ và tìm đúng tiếng trước khi xem lại phần nhận xét.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Định danh không nhầm",
+      "levels": [
+        "Dựa vào màu",
+        "Có mã chưa gắn nguồn",
+        "Ba mục truy được, phân biệt lượt với nhánh",
+        "Nhập thêm tên trùng mà vẫn tìm về nguồn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Ghi chú hữu ích",
+      "levels": [
+        "Chỉ ghi hay dở",
+        "Có mô tả chưa có mốc",
+        "Tách dữ kiện và sở thích kèm vị trí đúng hệ",
+        "Giải thích lại khi trạng thái chọn thay đổi"
+      ]
+    }
+  ],
+  "recall": "Chuyển một clip vào giữa bài và cắt khoảng im đầu trên bản sao. Cập nhật bảng ba mục, kiểm cả hai loại mốc.",
+  "week": "Tổ chức ba tệp cá nhân từ phiên khác dùng quy tắc đặt tên lẫn lộn. Giữ nhãn gốc, lập mã chung và thử tìm hai tên dễ lẫn.",
+  "onward": "R02.06 dùng bảng này để quyết định có thật sự cần thêm một lượt diễn.",
+  "source": "Ba nguồn cá nhân hoặc nhánh tự biên tập. Chỉ ghi mã tương đối, không chép đường dẫn chứa tên riêng vào sổ.",
+  "review": "Phép kiểm là truy lại vị trí sau khi đổi bố cục, không chấm theo mẫu đặt tên cố định.",
+  "version": 91,
+  "participation": true
+}

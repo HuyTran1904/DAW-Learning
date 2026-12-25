@@ -104,3 +104,25 @@ describe("Independent practice decisions", () => {
     ).toBe(42);
   });
 });
+
+it("accepts saved projects with empty fields for other types of delivery", () => {
+  const work = {
+    code: "qa01",
+    name: "QA",
+    first: "v1",
+    final: "v2",
+    origin: "QA",
+    response: "QA",
+    receipt: "QA",
+    source: "self",
+    location: "",
+    delivery: "",
+  };
+  const log = {
+    unit: "Z02.10",
+    version: 91,
+    brief: 1,
+    works: [work],
+  } as StudyLog;
+  expect(missingWork(log, true)).toBe("");
+});

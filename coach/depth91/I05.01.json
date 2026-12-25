@@ -1,0 +1,112 @@
+{
+  "id": "I05.01",
+  "problem": "Kéo nhóm bè xuống hết mà vẫn nghe rõ lời bên trái. Nếu giảm cả Master cho vừa, điều gì sẽ xảy ra khi bè trở lại?",
+  "input": "Một bản sao project có hai lớp tách kênh, một nhóm chung và một kênh nhận hiệu ứng. Chọn câu có khoảng nghỉ sau âm cuối.",
+  "alternative": "Thiếu hiệu ứng thì dùng hai đường khô trên bản thử ở mức thấp để học dò nhánh. Ghi phần đuôi vang chưa kiểm.",
+  "minutes": [
+    4,
+    12,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.03",
+      "why": "Theo đường chung tới Master.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Phân biệt ngắt một lớp với nghe riêng một nhóm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Sau khi ngắt đường từ nhóm đến Master, tín hiệu nào có thể tới tai mà không đi qua nhóm?",
+  "explain": "Đường thẳng từ insert nguồn hoặc đường qua kênh hiệu ứng riêng vẫn có thể tới Master. Vang đã sinh trước lúc ngắt còn có thể tắt dần dù không có tín hiệu mới.",
+  "principles": [
+    "Insert là kênh nhận âm. Bus gom nhiều kênh để điều khiển chung. Send rẽ một phần tín hiệu sang một kênh khác. Return đưa kết quả xử lý trở lại bản phối. Một nguồn có thể đi nhiều đường.",
+    "Phân biệt tiếng trực tiếp còn lặp đúng từng phụ âm với phần vang tan sau khi âm dừng. Quan sát đồng hồ kênh khi có cú mới để biết nhánh nào vẫn được cấp tín hiệu."
+  ],
+  "example": "Hai bè đã về bus nhưng một bè còn nối thẳng tới Master. Tắt đường ra của bus vẫn nghe rõ đầu từ mới. Tạm ngắt nhánh trực tiếp ấy, bật lại bus rồi cân ở cùng độ lớn. Nếu điều khiển chung đã đúng ý thì giữ một đường khô.",
+  "exception": "Nén song song có chủ đích cũng cho hai đường có đầu tiếng. Trước khi gỡ phải biết nhánh đó thêm gì và ai điều khiển tổng.",
+  "steps": [
+    {
+      "action": "Trong Mixer chọn từng insert, chép các đích đang nhận thành sơ đồ mũi tên. Lần tiếp cho tới Master, ghi nhánh khô và nhánh có hiệu ứng.",
+      "check": "Hai nguồn có đường đi liên tục, chỉ ra được chỗ rẽ đầu tiên.",
+      "undo": "Nếu không thấy kênh nháy khi phát đúng câu, quay về Channel Rack kiểm đích Mixer trước."
+    },
+    {
+      "action": "Chụp trạng thái rồi trên bản sao ngắt riêng đường từ bus tới Master. Chạy lại từ trước câu, nghe âm mới lẫn phần tan. Tắt lần lượt từng đường nghi ngờ rồi trả lại.",
+      "check": "Biết nhánh nào đưa tiếng khô mới ra ngoài nhóm.",
+      "undo": "Nếu mọi thứ im, kiểm xem return có đi qua chính bus vừa ngắt. Đừng nối ngược đầu ra về đầu vào."
+    },
+    {
+      "action": "Trả đường bus. Bỏ một nhánh dư nếu có, kiểm tỷ lệ khô và vang ở cả câu đơn lẫn hai bè cùng vào.",
+      "check": "Giảm nhóm cho kết quả dự kiến, không mất vai cần giữ.",
+      "undo": "Nếu phần xa bị lộ, xem lại điểm tách send và cách điều khiển return trước khi chỉnh fader."
+    }
+  ],
+  "checkpoint": "Nếu chỉ nghe âm cuối nhạt dần mà chữ kế không xuất hiện, bằng chứng phát đôi đã đủ chưa?",
+  "compare": "Cân độ lớn ở đầu ra nghe khi so sơ đồ cũ và mới. Dừng khi mỗi đường còn lại có nhiệm vụ và thử ngắt cho đúng kết quả dự đoán.",
+  "vary": "Cho hai nguồn dùng chung một vang nhưng một nguồn ở gần hơn. Dự báo trước tác động của việc tắt từng nguồn.",
+  "problems": [
+    {
+      "sign": "Ngắt nhóm vẫn nghe tiếng khô",
+      "test": "Tắt riêng return và nghe một từ mới.",
+      "remedy": "Nếu tiếng mất, kiểm lượng âm trực tiếp trong hiệu ứng. Nếu còn, dò đích thứ hai từ insert."
+    },
+    {
+      "sign": "Gỡ nhánh xong mất cả bè",
+      "test": "Kiểm đường từ nguồn qua nhóm tới Master bằng đồng hồ từng kênh.",
+      "remedy": "Trả nối cũ, xác lập đường chính trước rồi mới thử bỏ đường phụ."
+    },
+    {
+      "sign": "Hai sơ đồ nghe như nhau",
+      "test": "Chọn câu có cả hai nguồn và ngắt nhánh cần kiểm từ trước câu.",
+      "remedy": "Đánh dấu nhánh chưa xác minh nếu nó chưa từng nhận âm ở đoạn đó."
+    }
+  ],
+  "hints": [
+    "Cú mới đi qua kênh nào?",
+    "Ngắt đầu ra nhóm và nghe xem còn âm mới hay chỉ còn đuôi.",
+    "Trả đường nhóm, thử từng kết nối thẳng ra Master trên bản sao và đối chiếu sơ đồ."
+  ],
+  "assignment": "Bàn giao một nhóm có hai nguồn để người khác hạ nhóm đúng ý. Vẽ đường khô và đường phụ, dự đoán rồi kiểm một lần ngắt. Bảo vệ việc giữ hoặc gỡ một nhánh.",
+  "output": "Lưu sơ đồ cùng bản sao project có thể mở lại để lặp phép ngắt.",
+  "evidence": [
+    "Đường đi và nhiệm vụ từng nhánh",
+    "Dự đoán, âm mới còn lại và quyết định"
+  ],
+  "marker": "Mốc nghe · đầu câu sau khi ngắt và khoảng tan cuối câu",
+  "media": "optional",
+  "required": [],
+  "limit": "Đồng hồ nhảy trên insert chưa cho biết âm nghe được đi qua đích nào. Sơ đồ không thể hiện hết xử lý bên trong plugin.",
+  "recheck": "Mở lại bản sao, chọn nguồn còn lại làm điểm xuất phát và kiểm từng đích theo sơ đồ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Theo tín hiệu",
+      "levels": [
+        "Chỉ biết Master",
+        "Tìm được insert",
+        "Truy được cả đường rẽ và kiểm ngắt",
+        "Phát hiện return qua một nhóm khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Dò nhánh dư",
+      "levels": [
+        "Hạ tổng khi còn tiếng",
+        "Nghi một đường đôi",
+        "Tách đầu mới khỏi đuôi và kiểm từng nhánh",
+        "Giữ được xử lý song song có nhiệm vụ"
+      ]
+    }
+  ],
+  "recall": "Thiết lập vang chung cho hai nguồn xa gần khác nhau, vẽ lại đường đi rồi chứng minh có thể bỏ một nguồn mà vang của nguồn kia vẫn còn.",
+  "week": "Kiểm một nhóm có đường xử lý song song. Tìm cách đổi mức toàn nhóm mà không vô tình thay tỷ lệ hai nhánh, đối chiếu ở đoạn chỉ có một lớp.",
+  "onward": "Khi không còn mức tăng ngoài dự kiến do nối đường, tìm đỉnh theo từng tầng ở I05.02.",
+  "source": "Mixer của FL Studio, sơ đồ do người học ghi từ bản sao và phép ngắt theo đường ra.",
+  "review": "Kiểm tiếng mới thay vì suy phát đôi từ đuôi vang còn sót.",
+  "version": 91
+}

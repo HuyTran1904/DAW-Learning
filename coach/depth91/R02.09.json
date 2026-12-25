@@ -1,0 +1,109 @@
+{
+  "id": "R02.09",
+  "problem": "Biên bản ghi “lấy lượt 3, mai làm tiếp”. Mở lại có hai lượt 3 và một lần thu chưa rõ được phép dùng tới đâu. Làm thế nào tìm đúng việc mà không nghe lại cả buổi?",
+  "input": "Một phiên có ít nhất hai nguồn, một nhánh đã sửa và một quyết định còn mở. Dùng mã vai thay tên riêng.",
+  "alternative": "Dùng hai nhánh câu đàn tự làm. Trên phiếu tập cố ý bỏ mã phiên ở một dòng để luyện phát hiện, giữ bảng gốc riêng.",
+  "minutes": [
+    3,
+    9,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.05",
+      "why": "Đối chiếu mã với vật liệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.08",
+      "why": "Phân biệt đề nghị với quyết định.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.09",
+      "why": "Kiểm mở lại dự án.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tên clip trùng nhưng phần đầu đã được cắt khác nhau, cần mốc nào để kiểm bạn đang mở đúng bản?",
+  "explain": "Biên bản phiên phải nối được yêu cầu với nguồn, thay đổi, quyết định và hành động kế tiếp. Một mắt xích còn thiếu có thể khiến buổi sau sửa nhầm vật liệu.",
+  "principles": [
+    "Ghi mốc trong bài và dấu nghe đối chứng trong nguồn. Ghi lý do chọn và phần còn phải hỏi theo người có vai trò quyết định.",
+    "Dòng tiếp tục bắt đầu bằng việc cụ thể và điều kiện được làm. Tránh chỉ ghi tên tác vụ mà chưa nêu nguồn và phạm vi."
+  ],
+  "example": "Trong ví dụ, phiên chiều chỉ cho thử lại lời cuối. Dòng nháp ghi lấy lượt ba nhưng trùng phiên sáng. Đối chiếu khoảng thở và mã thư mục mới biết bản chiều bắt đầu trước nhịp. Sửa phiếu, mở lại và nghe đúng hơi đó trước khi tiếp tục.",
+  "exception": "Nếu nguồn không đối chiếu được, ghi thiếu và dừng phần phụ thuộc. Đoán dựa vào ngày gần nhất có thể thay nhầm bản đã được chọn.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn đoạn định làm tiếp, mở thông tin nguồn và ghi mã phiên, nhánh, clip, mốc và một dấu nhận ra. Ghi cả việc còn chờ.",
+      "check": "Có thể chỉ ra hai ứng viên dễ nhầm và chi tiết phân biệt.",
+      "undo": "Nếu chỉ có một nguồn dùng hai lần, ghi hai lần đặt riêng."
+    },
+    {
+      "action": "Đóng dự án đã lưu. Chỉ nhìn bản ghi rút gọn để mở lại. So mã, điểm vào và dấu nghe với bảng gốc, tìm một lỗi rồi sửa ngay trên phiếu.",
+      "check": "Mở đúng mốc và biết thao tác nào chưa được làm.",
+      "undo": "Nếu không nghe khác, kiểm liên kết nguồn và lịch sử. Chưa đủ căn cứ thì giữ trạng thái chưa chắc."
+    }
+  ],
+  "checkpoint": "Khi xác định đúng take nhưng chưa rõ quyền ghép, bạn được tiếp tục việc nào?",
+  "compare": "So thời điểm và lựa chọn chỉ từ phiếu cũ với phiếu sửa. Kiểm lại một lượt không dùng danh sách gần đây trong FL.",
+  "vary": "Thử giả định người đọc không biết cách đặt màu của bạn. Bỏ mô tả màu và thay bằng chức năng, nguồn cùng mốc.",
+  "problems": [
+    {
+      "sign": "Mở đúng phiên nhưng sai lượt",
+      "test": "So mã thư mục và vị trí bắt đầu trong nguồn với clip đang phát.",
+      "remedy": "Tách dòng bị trùng mã, sửa liên kết trên phiếu trước khi tiếp tục ghép."
+    },
+    {
+      "sign": "Đề xuất biến thành việc đã chốt",
+      "test": "Tìm ai đã quyết định và phạm vi có thực của phản hồi.",
+      "remedy": "Chuyển lại sang chờ, ghi điều kiện mở và kiểm hành động kế tiếp không vượt phần đã rõ."
+    }
+  ],
+  "hints": [
+    "Bạn sẽ mở tệp nào nếu không còn danh sách gần đây?",
+    "Một mã có thể trỏ tới hai lần dùng không?",
+    "Đọc riêng dòng tiếp tục và thử tìm đúng hơi trước khi xem toàn bộ bảng."
+  ],
+  "assignment": "Tìm lỗi gây mở sai trong một biên bản phiên thật của bạn hoặc phiếu cố ý bỏ dữ kiện. Khôi phục liên kết, ghi nguồn, lý do, phần chờ và thao tác đầu tiên. Đóng rồi mở lại chỉ từ phiếu đã sửa.",
+  "output": "Lưu hai phiên bản biên bản, ghi rõ lỗi chủ động nếu có, cùng kết quả tìm lại.",
+  "evidence": [
+    "Dòng gây nhầm và hai ứng viên",
+    "Chuỗi nguồn, mốc, lựa chọn, lý do và quyền dùng",
+    "Kết quả mở lại, việc tiếp và điều còn phải hỏi"
+  ],
+  "marker": "Mốc kiểm · nơi bắt đầu lại và dấu nghe xác nhận đúng lượt",
+  "media": "none",
+  "required": [],
+  "limit": "Mở thành công trên máy mình chưa kiểm được máy khác hay quyền chuyển tài liệu phiên.",
+  "recheck": "Khởi đầu từ thư mục làm việc của bản sao, đối chiếu đúng dấu nghe rồi đọc lại phạm vi trước khi chỉnh.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Sửa mắt xích thiếu",
+      "levels": [
+        "Chọn theo trí nhớ",
+        "Nhận ra mã mơ hồ",
+        "Đối chiếu nguồn và kiểm mốc sau khi sửa",
+        "Phát hiện hai lần dùng chung vật liệu ở dự án khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Biên bản để tiếp tục",
+      "levels": [
+        "Chỉ tên lượt",
+        "Có việc tiếp thiếu điều kiện",
+        "Tách phần đã quyết, lý do, giới hạn và câu hỏi",
+        "Giữ được riêng tư khi rút gọn cho vai khác"
+      ]
+    }
+  ],
+  "recall": "Tìm dòng thiếu mã nhánh sau một lần thay đuôi. Ghi lại quyết định và kiểm mở ở cả trước lẫn sau chỗ sửa.",
+  "week": "Lập biên bản bàn giao nội bộ cho một buổi tự diễn khác. Cố ý che một trường rồi tìm lỗi, sửa và thử phục hồi mà không lộ thông tin riêng.",
+  "onward": "R02.10 cần một biên bản đủ để bạn vừa kết thúc vừa có đường quay lại cả phiên.",
+  "source": "Ghi chú riêng của bạn và nguồn có phạm vi rõ. Bài không yêu cầu gửi tài liệu cho người khác.",
+  "review": "Đánh giá qua hành động khôi phục quan sát được. Thiếu chứng cứ thì để chờ thay vì hoàn tất bằng trí nhớ.",
+  "version": 91,
+  "participation": true
+}

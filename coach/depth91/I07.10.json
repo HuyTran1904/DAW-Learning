@@ -1,0 +1,147 @@
+{
+  "id": "I07.10",
+  "problem": "Bản thứ tư còn nhiều điều muốn sửa nhưng bạn chỉ được ưu tiên một vấn đề. Làm sao chứng minh phiên chốt tốt hơn cho bài này chứ không chỉ nghe mới lạ?",
+  "input": "Một bài khác ba sản phẩm trước, có phiên trước sửa, project chỉnh được và một đoạn tham chiếu có quyền nghe. Dành một khoảng nghỉ riêng trước khi chốt.",
+  "alternative": "Dùng một sản phẩm cũ của bạn làm mốc nội bộ nếu thiếu tham chiếu bên ngoài. Không có người góp ý thì so hai thứ tự và ghi giới hạn tự nghe.",
+  "minutes": [
+    6,
+    22,
+    40
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.05",
+      "why": "Viết hai dự đoán cạnh tranh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.06",
+      "why": "Xếp một ưu tiên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.07",
+      "why": "Kiểm vùng ngoài mục tiêu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.09",
+      "why": "Bảo vệ cả lựa chọn giữ gốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu B sửa hết lỗi ở mốc chính mà làm mất lý do người nghe chờ đến điệp khúc, bạn sẽ chọn bản nào?",
+  "explain": "Tùy mục tiêu đặt trước. Có thể giữ A, giới hạn sửa vào đúng sự kiện rồi xuất lại B hoặc chưa chốt nếu cả hai không đáp ứng yêu cầu bắt buộc.",
+  "principles": [
+    "Một vòng sửa có thể kiểm lại bắt đầu bằng điều người nghe cần làm, tiếp đến là mốc lỗi và hai cách giải thích. Dự đoán trước, thử từ cùng phiên gốc rồi đo lại hệ quả ở mục tiêu và vùng phải bảo vệ.",
+    "Hai phép kiểm nên cho thông tin khác nhau. Tắt một nhánh kiểm cơ chế trong project. Nghe bản xuất đã cân ở cả câu hoặc nhận dạng kín kiểm hệ quả nghe. Hai lần nhìn cùng đồng hồ chưa kiểm được giá trị âm nhạc."
+  ],
+  "example": "Nhấn mở điệp khúc mất lực. Có thể do đuôi đoạn trước hoặc do bộ nén nhóm chưa hồi. Trả gốc giữa lần ngắt đuôi và lần thử nhóm. Nếu chỉ đổi hồi giúp cú đầu nhưng làm nền phồng ở phiên khúc, thử giới hạn xử lý. Mở bản xuất và gõ theo từ câu dẫn sau khi nghỉ trước khi chốt.",
+  "exception": "Nếu bản tham chiếu dùng một nhịp nghỉ mà bản của bạn cố tình đi liền, khác biệt về lực chưa chắc là lỗi. Có thể ưu tiên điều khác sau khi xác nhận mục tiêu riêng.",
+  "steps": [
+    {
+      "action": "Nghe cả bài không chỉnh, xếp ba dấu và chọn một theo vai bị mất. Chọn mốc tương đương ở nguồn đối chiếu, ghi điểm khác. Lưu và xuất A.",
+      "check": "Có vấn đề lặp được, mục tiêu nghe, một mốc cùng đường và một mốc ngoài vùng.",
+      "undo": "Nếu không tái hiện, ghi chưa chắc và chọn dấu khác đủ cơ sở, không tạo lỗi."
+    },
+    {
+      "action": "Viết hai nguyên nhân với dự đoán khác nhau. Thử từng cách từ A trong DAW, ghi điều bác bỏ một cách. Tạo B từ lựa chọn có lý do hoặc giữ B là phiên thử bị bác.",
+      "check": "Biết thay đổi nào tác động đúng mốc và điều chưa cô lập được.",
+      "undo": "Nếu cả hai cùng tác động, kiểm đường chung và thử mức nhẹ. Không tuyên bố nguyên nhân duy nhất."
+    },
+    {
+      "action": "Xuất B cùng vùng. Căn hai dấu, cân độ lớn, so ba mốc rồi nghỉ. Trở lại nghe trọn theo thứ tự ngược, kiểm tệp cuối từ đầu đến hết đuôi.",
+      "check": "Có hai kiểu kiểm, quyết định sau nghỉ và điểm còn chưa chắc được ghi rõ.",
+      "undo": "Nếu chỉ nhận ra nhờ lệch mốc, căn lại và bỏ kết luận từ lượt cũ. Nếu mục tiêu khác bị hỏng, trả A hoặc giới hạn sửa và xuất lại."
+    }
+  ],
+  "checkpoint": "Một dấu nào sẽ buộc bạn bỏ B ngay cả khi nhận ra nó trong mọi lượt ABX?",
+  "compare": "So A/B cùng vùng và mức. Đánh giá nhận biết và sở thích ở hai dòng riêng. Dừng khi đã kiểm mục ưu tiên, hai vùng bảo vệ và bản giao hoặc ghi rõ chưa thể giao.",
+  "vary": "Giữ cùng hồ sơ thử nhưng đổi mục tiêu từ lời sang lực nhịp. Nêu lựa chọn nào còn đúng mà không phải chỉnh thêm.",
+  "problems": [
+    {
+      "sign": "Sửa càng nhiều càng khó biết lý do",
+      "test": "So danh sách thay đổi A tới B và thử trả từng nhánh về gốc.",
+      "remedy": "Dựng lại một B tối thiểu có thể kiểm rồi nghe cả ba mốc."
+    },
+    {
+      "sign": "Thắng tại mốc lỗi nhưng hỏng đoạn khác",
+      "test": "So vùng cùng đường xử lý khi vai chính nghỉ.",
+      "remedy": "Giới hạn thay đổi hoặc giữ A nếu lợi ích không bù được mất mát."
+    },
+    {
+      "sign": "Không nhận ra sau nghỉ",
+      "test": "Kiểm đúng phiên, mức, vị trí và dấu từng dùng.",
+      "remedy": "Ghi chưa phân biệt ổn định, không dùng điểm ABX hoặc công làm thay cho phán đoán nghệ thuật."
+    }
+  ],
+  "hints": [
+    "Việc nào khiến bản này khó dùng nhất?",
+    "Chọn một phép thử làm hai giả thuyết dự đoán khác nhau và một mốc ngoài vùng.",
+    "Trả A, chỉ thay một nhánh, xuất lại B rồi nghe cả câu theo thứ tự ngược sau nghỉ."
+  ],
+  "assignment": "Hoàn tất bài độc lập thứ tư. Ưu tiên một vấn đề, dùng mốc tham chiếu đúng vai, hai giả thuyết và hai cách kiểm khác nhau. Chốt sau nghỉ, nêu tác dụng phụ và điều còn chưa chắc. Được chọn bản trước.",
+  "output": "Giữ project và hai bản trọn tại thư mục bài 4 cho I08.10. Nộp WAV A trước và B thử cùng vùng, nếu vượt giới hạn ghi mốc tương ứng của trích đoạn trên bản trọn.",
+  "evidence": [
+    "Ưu tiên, mốc tham chiếu và điểm khác",
+    "Hai giả thuyết, dự đoán và phép loại trừ",
+    "Cách kiểm thứ hai, mức bù, dấu chính và hai vùng bảo vệ",
+    "Sau nghỉ, nhận biết, sở thích, tên tệp chốt và điểm chưa chắc"
+  ],
+  "marker": "Mốc nghe · sự kiện cần sửa, nơi cùng đường và một đoạn đối chứng khác",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Chỉ tiêu kỹ thuật và kết quả nghe kín không tự quyết định biểu cảm. Nộp trích đoạn không xác nhận đã nghe cả bài.",
+  "recheck": "Từ tệp chốt tìm lại ba mốc theo hồ sơ, thử bác lý do chọn bằng bản còn lại và xác nhận đầu đuôi.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Ưu tiên cho bài 4",
+      "levels": [
+        "Chỉnh không mục tiêu",
+        "Nêu một lỗi",
+        "Có mốc tham chiếu đúng vai và lý do chọn việc",
+        "Giữ khác biệt có ý đồ với tham chiếu"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Loại trừ",
+      "levels": [
+        "Đổi nhiều biến",
+        "Thử một cách",
+        "Hai dự báo và hai kiểu kiểm từ gốc",
+        "Tìm được yếu tố chung làm kết quả nhập nhằng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm sau nghỉ",
+      "levels": [
+        "Theo ấn tượng đầu",
+        "Nghe lại một đoạn",
+        "Căn mốc, cân mức, đảo thứ tự và nghe ba mốc",
+        "Tách phân biệt ngắn khỏi hệ quả toàn bài"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Chốt có giới hạn",
+      "levels": [
+        "Không rõ bản giao",
+        "Đặt tên bản chọn",
+        "Mở lại, ghi tổn thất và điều chưa chắc",
+        "Chứng minh khi nên giữ gốc hoặc hoãn giao"
+      ]
+    }
+  ],
+  "recall": "Chọn một bài khác có thay đổi ảnh hưởng cả nhóm. So với mốc mới, loại trừ hai nguyên nhân, nộp A/B và kiểm hai vùng ngoài sau nghỉ trước khi chọn.",
+  "week": "Từ một đề mới cần giữ tương phản tự nhiên dù nguồn tham khảo rất đều, nghe trọn trước khi sửa. Chọn một ưu tiên và hai cách kiểm cho hai giả thuyết, nộp hai phiên rồi bảo vệ quyết định sau nghỉ.",
+  "onward": "Chuyển bốn cặp phiên đã có sang hệ thống lưu và phục hồi của I08.01, chuẩn bị bài thứ năm.",
+  "source": "Hồ sơ mốc, phép thử trong project, đối chiếu đầu ra và quyết định do người học tự ghi.",
+  "review": "Kiểm bằng hai phương pháp, không tính hai lần phát cùng cặp là hai bằng chứng độc lập.",
+  "version": 91
+}

@@ -1,0 +1,101 @@
+{
+  "id": "Z01.04",
+  "problem": "Bạn vừa nghe thử được một tiếng nhưng mẫu phát lại im. Hãy xác định cái gì chứa âm và cái gì ra lệnh phát.",
+  "input": "Một WAV ngắn đã kiểm, dự án thử trống, click tắt và âm lượng thấp.",
+  "alternative": "Có thể chọn một kênh nhạc cụ có sẵn thay mẫu thu. Dùng chuột, không cần bàn phím đàn.",
+  "minutes": [
+    4,
+    9,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.03",
+      "why": "Tìm đúng tiếng cần thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.01",
+      "why": "Biết dừng phát.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tắt ô sáng cuối cùng trên hàng có xóa WAV khỏi máy không? Sau khi tắt bạn còn nghe thử được không?",
+  "explain": "Ô là lệnh kích trong mẫu. Bỏ lệnh vẫn giữ kênh và tệp. Nếu cả nghe thử cũng im thì phải kiểm nguồn, trạng thái kênh hoặc đầu ra.",
+  "principles": [
+    "Channel Rack là giá chứa các kênh phát tiếng. Với kênh Sampler, tệp cung cấp âm, bộ phát đọc âm khi được kích. Mỗi hàng có thể trỏ tới nguồn khác.",
+    "Pattern là mẫu lệnh có thể phát lặp. Các ô ngang trên hàng chia thời gian thành bước. Một ô được bật có thể kích lại sau mỗi vòng. Hai cú bạn nghe chưa chắc đến từ hai ô."
+  ],
+  "example": "Chỉ một ô sáng nhưng nghe hai cú sát nhau. Nghi WAV có hai tiếng. Nghe thử riêng tệp thấy hai cú cả khi mẫu dừng. Tắt bước làm cả hai cùng mất. Giữ một bước nếu cần cặp tiếng, đổi nguồn nếu chỉ cần một cú.",
+  "exception": "Một tiếng ngân qua ranh giới có thể còn nghe sau khi tắt bước. Đợi hết đuôi rồi nghe thêm một vòng mới kiểm lệnh có lặp không.",
+  "steps": [
+    {
+      "action": "Kéo bản sao WAV vào vùng trống của Channel Rack. Đối chiếu tên hàng vừa thêm. Chọn một Pattern chưa có lệnh.",
+      "check": "Hàng mới hiện và nguồn nghe được khi thử. Chưa có ô sáng trên hàng.",
+      "undo": "Nếu kéo nhầm lên kênh có sẵn, hoàn tác và tạo hàng mới trong dự án thử."
+    },
+    {
+      "action": "Bật một ô bằng chuột trái. Chọn Pattern trên thanh phát, Play qua hai vòng rồi Stop. Dùng chuột phải tắt ô đó và thử lại.",
+      "check": "Cú trở lại ở cùng bước khi bật và mất ở vòng mới sau khi tắt. Tệp nguồn còn nguyên.",
+      "undo": "Nếu vẫn phát, kiểm các hàng khác và tên Pattern, thử tắt riêng hàng vừa tạo rồi phục hồi."
+    }
+  ],
+  "checkpoint": "Tắt ô và nghe thử tệp riêng. Nếu tiếng mất trong cả hai, đừng thêm bước để bù, hãy quay lại kiểm nguồn.",
+  "compare": "Giữ cùng WAV, cùng mức và cùng Pattern. So khi có một lệnh và khi không có lệnh. Chờ đuôi tắt trước khi chốt.",
+  "vary": "Đổi nguồn trên một hàng thử mới, giữ vị trí bước và so điều gì đổi ở đầu tiếng, điều gì vẫn lặp đúng lúc.",
+  "problems": [
+    {
+      "sign": "Nghe thử có tiếng nhưng vòng im",
+      "test": "Kiểm đang ở Pattern nào và bước sáng thuộc hàng nào.",
+      "remedy": "Chọn lại đúng mẫu, bật một bước duy nhất rồi kiểm qua đủ vòng. Không tăng âm lượng."
+    },
+    {
+      "sign": "Nghe hai cú thay vì một",
+      "test": "Dừng mẫu, phát tệp đơn lẻ. Nếu chỉ có một cú, kiểm thêm hàng bị kích.",
+      "remedy": "Tắt riêng hàng nghi ngờ rồi nghe hai vòng. Nếu tệp vốn có hai cú, chọn nguồn khác thay vì xóa kênh."
+    }
+  ],
+  "hints": [
+    "Nơi nào giữ tiếng và nơi nào ra lệnh?",
+    "Tắt ô duy nhất, đợi qua vòng sau rồi nghe riêng WAV.",
+    "Chọn đúng Pattern và hàng, bật một bước, so qua hai vòng rồi tắt lại bước ấy."
+  ],
+  "assignment": "Với tiếng khác, làm cho việc nghe thử vẫn hoạt động nhưng mẫu chủ động im. Sau đó khôi phục một lần kích trong mỗi vòng.",
+  "output": "Lưu bản thử và mô tả trạng thái hàng ở hai lần phát. Không cần xuất âm thanh.",
+  "evidence": [
+    "Tên nguồn, mẫu đã chọn và điều xảy ra khi bỏ lệnh"
+  ],
+  "marker": "Mốc nghe · bước nào phát ở vòng thứ hai",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không thấy ô sáng. Lượt nghe có thể bị lẫn với click hoặc đuôi tệp.",
+  "recheck": "Tắt click, nghe riêng nguồn rồi kiểm một vòng trọn sau khi bỏ bước.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kích và ngắt",
+      "levels": [
+        "Không tìm đúng hàng",
+        "Bật được bước",
+        "Tự tắt đúng lệnh, giữ được nguồn",
+        "Đổi mẫu và khôi phục đúng hàng"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích số cú",
+      "levels": [
+        "Đếm cú như đếm bước",
+        "Biết vòng lặp lại",
+        "Tách bước khỏi số âm có sẵn trong tệp",
+        "Phân biệt thêm trường hợp đuôi chồng qua vòng"
+      ]
+    }
+  ],
+  "recall": "Dùng nguồn khác có đuôi dài. Làm một lượt có lệnh rồi một lượt chỉ còn đuôi và giải thích cách nhận biết.",
+  "week": "Hai hàng cùng phát khiến bạn tưởng nguồn bị đúp. Tìm đường phát thêm và giữ hàng mong muốn mà không xóa tệp.",
+  "onward": "Giữ một kênh thử để chuyển sang xem nốt trên Piano roll.",
+  "source": "Image-Line · Channel Rack & Step Sequencer. Thao tác ở chế độ bước.",
+  "review": "Một bước không nhất thiết cho một âm. Nghe thử riêng rồi tắt lệnh để quyết định đổi nguồn hay bỏ bước.",
+  "version": 91
+}

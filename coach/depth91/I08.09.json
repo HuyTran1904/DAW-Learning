@@ -1,0 +1,117 @@
+{
+  "id": "I08.09",
+  "problem": "Bạn mở FLP trong thư mục sao và nghe bình thường. Khi kiểm lại, một clip vẫn đọc WAV ở thư mục thu ban đầu. Nếu chuyển máy, bản sao có thật sự dùng được?",
+  "input": "Phiên chốt, danh sách take, plugin và WAV nghe đối chứng. Chuẩn bị thư mục thử mới đủ chỗ cho bản sao, chỉ dùng nguồn được phép sao chép.",
+  "alternative": "Không có máy thứ hai thì mở bản sao ở thư mục khác trên cùng máy, kiểm từng đường nguồn và ghi giới hạn máy vẫn có plugin, thư viện và đường tìm kiếm cũ.",
+  "minutes": [
+    5,
+    18,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.03",
+      "why": "Quản lý đường nguồn dùng chung.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Xác định đúng hai biên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.08",
+      "why": "Nhận diện phiên chốt sau phản hồi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Mở được dự án mà không hiện cảnh báo thiếu tệp có bảo đảm mọi tài nguyên đều nằm trong gói không?",
+  "explain": "DAW có thể tự tìm thấy dữ liệu ở nơi cũ hoặc nhạc cụ có thể dùng thư viện đã cài. Cần kiểm đường thật của mỗi nguồn và tách điều chưa chứng minh.",
+  "principles": [
+    "Khôi phục dự án để chỉnh tiếp cần dữ liệu dự án, take đúng, công cụ và các phụ thuộc. Khôi phục âm thanh để nghe có thể chỉ cần tệp in ra đã kiểm. Hai mức này khác nhau về điều còn chỉnh được.",
+    "Zipped loop package gom FLP và các mẫu liên quan. Đừng giả định gói có mọi dữ liệu do plugin tự quản lý. Ghi tên, phiên bản và nguồn cần cài riêng. Bản in audio có thể giữ âm nhưng mất quyền sửa bên trong nhạc cụ."
+  ],
+  "example": "Mở gói thử thấy giọng đúng nhưng phần đàn đọc thư viện ngoài. Giữ nhánh chỉnh, xuất riêng phần đàn từ cùng điểm đầu có cả đuôi và nạp vào bản phục hồi thay thế. Nếu mở lại nghe khớp, ghi phục hồi được âm, còn phụ thuộc thư viện khi muốn đổi nốt.",
+  "exception": "Tệp stereo trọn bài đáp ứng đề nghe duyệt nhưng không cho đổi một từ hát. Đừng hứa bàn giao project chỉnh được từ tệp nghe. Không đưa thư viện chưa rõ quyền vào gói để lấp chỗ thiếu.",
+  "steps": [
+    {
+      "action": "Lưu phiên chốt, ghi đường tương đối của FLP, take đang dùng, tệp giao và công cụ phụ thuộc. Tạo bản thử bằng File, Export, Zipped loop package nếu các nguồn được phép, hoặc sao riêng vật liệu được phép.",
+      "check": "Có thư mục thử tách biệt và danh sách thứ phải cài riêng. Nguồn gốc còn nguyên.",
+      "undo": "Nếu một gói chứa tài nguyên chưa được phép sao chép, dừng đóng gói đó, chỉ lập danh mục phụ thuộc và dùng phương án hợp lệ."
+    },
+    {
+      "action": "Giải nén bản thử vào thư mục mới. Đóng phiên gốc đã lưu, mở FLP từ nơi mới. Kiểm đường thực của từng clip trong kênh nguồn và nguồn ngoài trong từng plugin, nhất là tệp trùng tên.",
+      "check": "Phân biệt tệp trong bản sao, tệp còn đọc ngoài và phụ thuộc chưa biết.",
+      "undo": "Nếu còn trỏ về cũ, nối đúng take trong thư mục thử, lưu dưới tên phục hồi mới rồi mở lại. Không đổi tên hoặc xóa nguồn gốc để thử."
+    },
+    {
+      "action": "Đối chiếu bản phục hồi với WAV chốt tại đầu, chuyển vai và đuôi. Với một nguồn cần plugin, chuẩn bị phiên thay thế bằng audio tự xuất, tắt đúng phần gốc trên nhánh thử.",
+      "check": "Biết phần nào còn sửa được, phần nào chỉ nghe lại và điểm nào chưa thử ngoài máy.",
+      "undo": "Nếu âm dày gấp đôi, kiểm còn phát cả bản in lẫn nhạc cụ hoặc chạy qua cùng hiệu ứng hai lần. Giữ nguyên nhánh chỉnh."
+    }
+  ],
+  "checkpoint": "Nếu gỡ đường dẫn cũ khỏi danh mục ghi trên giấy, có nguồn nào bạn chưa chỉ ra được tệp tương ứng trong bản sao không?",
+  "compare": "Cân mức khi so WAV và bản phục hồi, kiểm cả tên đường trước khi nghe. Dừng khi có danh sách rõ phục hồi được gì và phần nào còn chặn bàn giao.",
+  "vary": "Chọn một take có tên dễ nhầm, dùng dấu âm như hơi lấy đà để xác minh đúng lượt thay vì chỉ so tên.",
+  "problems": [
+    {
+      "sign": "Mở nơi mới vẫn đọc đường cũ",
+      "test": "So đường thực của clip với thư mục phục hồi, kiểm cả tệp trùng tên.",
+      "remedy": "Nối lại trên phiên thử và xác minh sau lần đóng mở thứ hai. Không thay đổi bản nguồn."
+    },
+    {
+      "sign": "Plugin mở nhưng ra tiếng mặc định",
+      "test": "So preset, phiên bản và thư viện ngoài với WAV mốc.",
+      "remedy": "Ghi phụ thuộc thiếu, dùng bản in đã kiểm nếu mục tiêu chỉ cần âm. Giữ phiên chỉnh gốc."
+    },
+    {
+      "sign": "Nghe không khác dù còn đường ngoài",
+      "test": "Đối chiếu danh mục nguồn, kiểm clip có thật được phát ở ba mốc không.",
+      "remedy": "Ghi chưa tự chứa, tìm thêm nơi nguồn ấy hoạt động. Không dùng cảm giác giống để xác nhận gói đủ."
+    }
+  ],
+  "hints": [
+    "Nguồn nào có thể được tìm ở ngoài gói?",
+    "Bắt đầu từ một clip trùng tên và xem đường đang đọc trong phiên sao.",
+    "Liên kết lại đúng take chỉ trên bản thử, lưu tên khác và mở lại từ thư mục mới."
+  ],
+  "assignment": "Phục hồi phiên chốt vào một thư mục mới mà không đụng bản gốc. Kiểm nguồn thực, ba mốc nghe và một phương án thiếu plugin. Ghi rõ khả năng chỉnh tiếp, chỉ nghe và việc chưa xác minh.",
+  "output": "Lưu bản thử riêng cùng bảng đường tương đối, tên công cụ, ba mốc và danh sách thiếu. Chỉ ghi tóm tắt vào sổ, không tải dự án lên mạng.",
+  "evidence": [
+    "Gói, nguồn đã kiểm, phụ thuộc ngoài và bản gốc được bảo toàn",
+    "Ba mốc so lại, phương án thay plugin và phần còn chỉnh được"
+  ],
+  "marker": "Mốc kiểm · FLP phục hồi, vị trí take và ba điểm nghe lại",
+  "media": "none",
+  "required": [],
+  "limit": "Thử trên cùng máy không chứng minh mở được ở máy sạch. Đường trong plugin có thể chưa quan sát được và phải ghi rõ.",
+  "recheck": "Đóng phiên thử, mở từ chính danh mục đã viết, so mốc đầu cuối và kiểm lại một đường từng đi ra ngoài thư mục.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phục hồi có kiểm nguồn",
+      "levels": [
+        "Chỉ mở từ gần đây",
+        "Mở bản sao",
+        "Kiểm đường thực và ba mốc trên bản riêng",
+        "Phát hiện tệp trùng tên hoặc phụ thuộc ẩn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân định khả năng giao",
+      "levels": [
+        "Hứa mở mọi máy",
+        "Kể được một phụ thuộc",
+        "Phân biệt nghe, chỉnh và phần chưa thử",
+        "Nêu phương án in âm và cái giá mất chỉnh sửa"
+      ]
+    }
+  ],
+  "recall": "Dựng bản thử không cần một nhạc cụ đã dùng bằng audio tự xuất, không gỡ plugin. Kiểm ba mốc và ghi phần còn phải có nhạc cụ nếu muốn đổi nốt.",
+  "week": "Từ hai nhánh dùng take khác nhau nhưng có tên gần giống, lập gói riêng cho bản được chọn. Kiểm ba mốc, đường thực và cách giữ phần nghe được nếu một hiệu ứng thiếu.",
+  "onward": "Chỉ đưa vào hồ sơ I08.10 những trạng thái đã ghi đúng mức kiểm được, kể cả phần chưa phục hồi.",
+  "source": "File Menu của Image-Line về Zipped loop package, danh mục tài nguyên và việc mở từ thư mục thử tại máy.",
+  "review": "Không yêu cầu phá đường gốc để thử. Tách mở được, tự chứa và khả năng biên tập.",
+  "version": 91
+}

@@ -1,0 +1,103 @@
+{
+  "id": "R04.02",
+  "problem": "Hai tệp cùng tên bài, một bản diễn còn bè và một bản nghe không giọng. Sau khi sắp theo tên, làm sao chọn đúng mà không phải mở cả hai?",
+  "input": "Ba tệp đã xuất thuộc một dự án trong thư mục thử, có hai phiên bản của một vai trò. Bật hiển thị phần mở rộng khi kiểm.",
+  "alternative": "Có thể dùng ba bản xuất ngắn cá nhân. Nếu cùng nội dung thì chỉ dùng để thử tìm tên, ghi rõ chưa phân biệt vai trò bằng tai.",
+  "minutes": [
+    3,
+    9,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.04",
+      "why": "Biết việc từng tệp phục vụ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.01",
+      "why": "Tách thư mục thử khỏi vật liệu liên kết.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tên “final mới nhất” còn có nghĩa gì khi người nhận chỉ có bản đó và một bản “final sửa”?",
+  "explain": "Tên tệp là khóa tìm nhanh cho bảng kê. Đặt phần ổn định lên trước, phần thay đổi có thứ tự sau và để phần mở rộng phản ánh tệp đã xuất.",
+  "principles": [
+    "Mã bài phân biệt tác phẩm. Vai trò nêu phần có mặt. Số phiên cho biết bản nào thay bản nào trong cùng vai. Ghi định dạng đầy đủ trong bảng.",
+    "Ghi chú quan hệ thay thế riêng. Phiên mới nhất có thể vẫn chờ duyệt trong khi bản trước là bản dùng được."
+  ],
+  "example": "Ví dụ trong gói thử, bai07_dien-co-be_v03.wav và bai07_khong-giong_v03.wav cùng số nhưng khác vai. Phiếu yêu cầu để bè nên chọn bản diễn, nghe lại đúng điểm bè đáp trước khi đưa vào danh sách.",
+  "exception": "Nếu đầu nhận đã cung cấp quy tắc riêng, dùng quy tắc đó và thêm bảng ánh xạ về mã nội bộ. Không tự đổi tên nguồn mà FL đang dùng.",
+  "steps": [
+    {
+      "action": "Từ Playlist ghi các vai thực có ở một mốc. Trong thư mục bản sao, đặt tên cho các bản xuất riêng theo mã, vai, số phiên có cùng độ dài. Giữ đuôi tệp thật.",
+      "check": "Sắp theo tên thấy các phiên cùng vai nằm cạnh nhau.",
+      "undo": "Nếu hai tên chỉ khác chữ hoa, thêm dấu phân biệt có nghĩa thay vì dựa vào kiểu chữ."
+    },
+    {
+      "action": "Lập bảng tên cũ, mới, nguồn, trạng thái. Đóng cửa sổ nghe, sắp ngược theo tên rồi tìm bản được phép dùng cho một nhiệm vụ. Mở trong phiên trống để xác minh.",
+      "check": "Chọn đúng phiên ngay cả khi bản mới hơn chưa chốt.",
+      "undo": "Nếu nghe khác bảng, kiểm nguồn xuất rồi sửa ánh xạ. Đổi đuôi chữ không chuyển đổi định dạng."
+    }
+  ],
+  "checkpoint": "Bản nghe mới hơn bản diễn có đương nhiên thay thế bản diễn không?",
+  "compare": "So lựa chọn theo tên với điều nghe được và thông tin tệp. Đổi cách sắp theo ngày rồi tìm lại. Ghi lỗi kể cả khi hai tệp phát giống nhau.",
+  "vary": "Thêm một bản có cùng số phiên cho ngôn ngữ khác. Chọn vị trí mã ngôn ngữ sao cho không che vai trò.",
+  "problems": [
+    {
+      "sign": "Mở nhầm bản chưa chốt",
+      "test": "Kiểm bảng có ghi trạng thái độc lập số phiên không.",
+      "remedy": "Chỉ rõ bản thay thế theo từng vai và thử tìm lại theo yêu cầu cũ."
+    },
+    {
+      "sign": "Đổi tên xong dự án báo thiếu nguồn",
+      "test": "Dò liên kết xem tệp vừa đổi có được dùng lại trong FL không.",
+      "remedy": "Giữ nguyên nguồn gốc, dùng bản sao xuất độc lập và thử mở từ phiên lưu an toàn."
+    }
+  ],
+  "hints": [
+    "Nếu chỉ đọc tên có biết còn bè không?",
+    "Hai số phiên đang so có cùng vai không?",
+    "Tìm một bản cũ đang được dùng dù có bản nháp mới hơn."
+  ],
+  "assignment": "Đặt tên ba bản giao trên thư mục thử theo quy tắc của bạn. Từ một yêu cầu cụ thể, chọn đúng vai và phiên khi đảo thứ tự, mở kiểm rồi ghi quan hệ thay thế.",
+  "output": "Lưu bảng tên trước sau kèm mã bài, vai, định dạng và quyết định sử dụng.",
+  "evidence": [
+    "Quy tắc đặt tên và ánh xạ ba tệp",
+    "Bản thay thế, bản chờ và việc cần dùng",
+    "Kết quả tìm sau đổi thứ tự và mở xác minh"
+  ],
+  "marker": "Mốc kiểm · dòng mục lục dẫn đến đúng bản giao",
+  "media": "none",
+  "required": [],
+  "limit": "Tên đúng chưa xác nhận nội dung và định dạng. Tệp giống tiếng vẫn cần kiểm nguồn xuất.",
+  "recheck": "Ẩn cột ngày và thử tìm bản cho nhiệm vụ thứ hai chỉ bằng tên cùng bảng.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tên truy được vai",
+      "levels": [
+        "Chỉ ghi final",
+        "Có mã bài thiếu phiên",
+        "Tìm đúng vai, phiên và đuôi khi đảo thứ tự",
+        "Giữ liên kết khi phải đổi quy tắc đầu nhận"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Quan hệ thay thế",
+      "levels": [
+        "Coi mới nhất là chốt",
+        "Có trạng thái chung",
+        "Phân biệt thay thế theo vai và xác nhận khi mở",
+        "Xử lý tên gần trùng khi thêm ngôn ngữ"
+      ]
+    }
+  ],
+  "recall": "Nhận thêm tệp thử cùng vai nhưng chờ duyệt. Sắp lại ba bản và chỉ đúng bản tiếp tục được dùng.",
+  "week": "Lập hệ tên cho hai bài có bản diễn và bản nghe ở hai ngôn ngữ. Chọn ba tệp dễ nhầm, kiểm lại khi chỉ có bảng rút gọn.",
+  "onward": "R04.03 dùng mã vai để kiểm các nhóm tách khi nhập lại vào cùng phiên.",
+  "source": "Tệp tự xuất, không đổi phần mở rộng để giả làm định dạng khác. Mã minh họa không phải tên bắt buộc.",
+  "review": "Chấm theo tìm đúng việc và đúng phiên, không bắt học thuộc một quy tắc tên.",
+  "version": 91
+}

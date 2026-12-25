@@ -1372,3 +1372,137 @@ fullPython qua 3245 ca trong 593,60 giây, hai cảnh báo thư viện. Sau khi 
 pcCourse qua 14/14 gồm hai WAV từ FL, ABX và phục hồi lịch ôn. pcLinks qua 2/2, mở đủ 65 kỹ năng cũ và 42 đề. finalChecks qua 93/93 ca Python. Đã bổ sung docs/zero/GUIDE.md, STATUS.md, TRIAL.md và phần chạy trong README. Đang kiểm lại trên bản build thống nhất.
 
 Zero to Pro · 24/12/2026 · pcFinal qua 35/35 trên Edge headless một worker, mở đủ 350 bài và chụp bài cuối 35 học phần. Đã kiểm ảnh Z01.08 ở zoom 125%, mục tiêu và yêu cầu nghe nằm trước phần mở sổ. waveRed tái hiện lỗi WAVEX, đã sửa định dạng và chặn quá 300 giây. waveChecks qua 94/94 và pcWave qua 5/5 gồm hai WAV xuất từ FL Studio. Đã kiểm kỹ thuật, còn nghiệm thu thao tác MIDI trong DAW, thẩm định giáo trình và thử học viên theo docs/zero/TRIAL.md. Chưa đánh giá hiệu quả học tập.
+
+## 9.1 · Tự học chuyên sâu · 870bbbff
+
+Đã chụp 350 ID và các đích cũ trong docs/zero/9.1/baseline.tsv. before91 qua 75/75, beforeEdge91 qua 9/9 gồm mở 350 trang v1 bằng bàn phím. Kiểm danh sách cố định qua, kiểm nội dung riêng Z01.08 trượt vì chưa có nguồn bài 9.1. Bài chuẩn F04.02 nối F04.01. Không sửa học liệu v1.
+
+Z01.08 · first91 25/25 ca Python, sau đó test_depth91 5/5 gồm sổ cũ và khôi phục. firstWeb91 lint, typecheck, 59 Vitest và build qua. firstUI91 trượt vì aside kế thừa vị trí thanh bên che Lưu tự kiểm. Đổi sang div, build lại, fixedUI91 qua luồng Z01.08 trên Edge, xem ảnh 1366 × 768. Cần đồng bộ thời lượng ở mục lục và bỏ nhắc thiết bị trùng. Chưa kiểm thực hành trong DAW.
+
+9.1 · F04.02, P02.06, I08.10, A06.05 đã viết bản đầu. Lệnh trio91 hỏng do ký tự phân luồng của Windows trong bộ lọc, trials91 qua 5/5 Edge khi dùng lớp ký tự, gồm bản nháp Z01.08, F04.02, P02.06 và hai lượt nộp WAV. test_depth91 qua 9/9 ở mốc năm bài. Tiếp theo kiểm portfolio, A01.10 và luồng trọn của bảy ID.
+
+9.1 · standardWeb91 qua lint, typecheck, 59 Vitest và build. standards91 qua 16/17, mọi bài chuẩn mở và phục hồi nháp. Ca I08.10 trượt vì nhãn mốc khớp 6 trường. Chọn nhãn chính xác của bài, kiểm lại trên thư viện tạm. Python test_depth91 qua 14/14, gồm chặn kết nối từ backend, ID, trùng, quy tắc nộp và phiên bản. Đã cập nhật phiếu thử, chưa có người tham gia.
+
+standardFix91 qua 17/17 Edge trên Windows, một worker headless không GPU, gồm hai WAV có sẵn từ FL Studio. Bảy ID đã kiểm từ bài giảng, lưu mở lại tới nộp và tự kiểm. Đã xem ảnh A06.05. Kiểm thao tác DAW và học viên vẫn để trống. Đang làm Z01.
+
+Z01 · Đọc lại mười đề độc lập và kiểm trùng. test_depth91 qua 23/23, build qua. moduleZ0191 qua 13/13 ca Edge gồm mở lại cả mười bài, nộp Z01.02 không WAV, Z01.08 có WAV và Z01.10 bàn giao. Xem ảnh Z01.02 ở 1366 × 768. Sổ, lịch và hồ sơ dựa trên dữ liệu thử. Còn 334 ID chưa biên soạn lại, kế tiếp Z02.01–10.
+
+Z02 · Đã rà riêng 10 đề, bổ sung nhánh không thiết bị, phân biệt đầu lệnh, đuôi và điểm nghe. backendZ0291 127/127, webZ0291 qua lint, typecheck, 59 Vitest và build. moduleZ0291 qua 12/12 Edge gồm 10 nháp và 2 luồng nộp WAV. Đã sửa cấu hình package sau cảnh báo setuptools, tools.pack91 so đủ 26 JSON và các bảng. pySuite91 chạy từ trạng thái 26 bài. Tiếp theo F01.01–10. Dữ liệu thực hành ngoài FL và đánh giá học viên để trống.
+
+F01.01–07 đang biên soạn. Lỗi 409 khi phát lại v1 vào sổ rỗng đã tái hiện riêng qua test_restore_without_promoting. Đường lưu hiện hành chỉ cho tiếp tục lượt v1 đã có, công cụ khôi phục có thể phát lại lịch sử. 57/57 ca selfstudy và depth91 qua. pySuite91 trước đó có 3.281 qua, 1 trượt stale trong test_model71 do DAW_DISABLE_LOCAL_MODEL=1 bỏ qua client thử xóa nguồn. Bỏ biến riêng trong ca kiểm có client cô lập, không bật model thật.
+
+F01.01–10 · Đã rà 10 đề gồm chia đôi và ba, lặp, độ trôi, gõ trước và sau sửa. backF0191 qua 145/145, moduleF0191 qua 12/12 Edge gồm nộp F01.07 và F01.10 rồi khởi động lại, ôn 48 giờ và một tuần. pyRepair91 chạy lại bộ đầy đủ sau sửa stale. Kế tiếp F02.01–10. Thay đổi hiển thị bước ở Hôm nay cần kiểm lại trên bundle mới.
+
+F02.01–10 · Đọc lại 10 đề về cao độ tương đối, nhãn MIDI và nốt trụ. moduleF0291 12/12 Edge, backF0291 155/155, webF0291 qua lint, typecheck, 59 Vitest, build, diff. tools.pack91 xác nhận 46 JSON. Bộ pyRepair91 từ mốc 36 ID qua 3293 ca, 2 cảnh báo, chưa gồm nhóm F02. Tiến độ docs/zero/9.1/progress.tsv ghi 46 bài mở và 15 bài kiểm luồng. Kế tiếp F03.01.
+
+F03 · Đã rà 10 đề nối bè, nghe riêng bass, vị trí câu đáp, phân biệt ảnh hưởng của nền với độ dài và xuất vòng 3. backF0391 qua 165 ca, tools.pack91 đủ 56 tệp. moduleF0391 qua 12/12 Edge gồm F03.03 và F03.10 trọn luồng, đã xem ảnh 1366 × 768. course46pc qua 92/92 từ mốc trước F03, gồm phóng 125/150%, phục hồi và hai WAV FL có sẵn. Công cụ tổng hợp từng đọc nhầm chữ failed trong tên ca thành lỗi. Đã kiểm mã thoát, tổng kết, số ca và SHA-256 thay cho dò từ rời, verifyF0391 65/65. Tiến độ 56 ID mở lại, 17 kiểm luồng, chưa xác nhận DAW hoặc học viên. Tiếp theo F04.01, giữ F04.02, làm F04.03–10.
+
+F04 · 10/10 ID đã mở bằng Edge, giữ nguyên bài chuẩn F04.02. Đã rà 10 đề về đầu, độ dài, lực, lưới và quan hệ giữa các lớp. backF0491 175/175, tools.pack91 đủ 65 tệp, moduleF0491 13/13 gồm nộp F04.02, F04.08 không tệp và F04.10 có WAV. Đã xem ảnh F04.08. Tổng 65 ID mở lại, 19 kiểm luồng riêng. Kế tiếp F05.01–10, chú ý cặp WAV của F05.08 và hồ sơ năm vòng F05.10.
+
+F05.01–07 · Phát hiện khi nộp lượt cũ v1 cho bài nay buộc WAV, máy chủ lấy điều kiện mới và trả 422 dù v1 từng cho nộp không tệp. legacyWavRed91 đã trượt đúng kiểm này. Tách hợp đồng gốc ba ID khỏi dữ liệu 9.1 và chạy lại legacyWavFix91 trên 350 ID, tổng 102 ca qua, 1 cảnh báo. webF0591 qua lint, typecheck, 59 ca Vitest, build, diff sau sửa nhãn WAV cặp. Tiếp tục F05.08–10 rồi kiểm cả nhóm.
+
+F05 · Đã đọc lại 10 đề, sửa rõ đầu vào cần kênh đối chứng ở F05.03 và đề xuất phát từ dự án trống ở F05.10. backF0591 qua 186/186, đóng gói build_py đủ 75 JSON và ba bảng, moduleF0591 qua 13/13 Edge gồm F05.03 không tệp, F05.08 cặp WAV và F05.10 WAV cùng năm mã dự án. Đã xem ảnh F05.10 1366 × 768. Mốc 75 ID mở lại, 22 ID trọn luồng, chưa xác nhận DAW. Chạy lại py75lessons91 và depth75pc trên mốc cố định. Tiếp P01.01.
+
+Đối chiếu mốc 75 ID cố định có cả bản sửa 409/422 · py75lessons91 qua 3.334 ca, 2 cảnh báo thư viện. depth75pc qua 103 ca Edge gồm 75 nháp, 22 luồng, kiểm 350 đích từ mục lục, WAV FL có sẵn và zoom 125/150%. Chữ ký bộ học liệu 51a6393f0725b738d614d2cbea46cc2c0abba30eba1c05e389d428957850e920. P01 soạn ở vùng tách tới khi hai bộ trên kết thúc.
+
+P01 · Đọc lại đủ 10 đề phân tích, đối chiếu phiếu nguồn, mốc năng lượng, giả thuyết về không gian, hai hướng thử và brief demo. backP0191 196/196, moduleP0191 12/12 Edge gồm kiểm trọn P01.07 và P01.10, xem ảnh 1366 × 768. webP0191 qua lint, typecheck, Vitest 59/59, build và diff. build_py có 85 JSON. Cập nhật docs/zero/9.1/progress.tsv bằng tools.depth91 depth75pc moduleP0191. 85/350 đã tích hợp, 24 ID có luồng đầy đủ, chưa xác minh trong DAW hoặc thẩm định độc lập. Kế tiếp P02.01, giữ chuẩn P02.06, kiểm hết học phần trước P03. Xem docs/zero/9.1/STATUS.md.
+
+P02 · Khớp mốc 85 đã kiểm, tiếp tục P02.07 sau ngắt, giữ nguyên chuẩn P02.06. Rà 10 đề về nhấn, cú ma, swing, chia ba, pocket, đuôi hat và lần đổi đoạn. backP0291 235/235, moduleP0291 13/13 Edge gồm trọn P02.05, P02.06 và P02.10, đã xem ảnh P02.10 ở 1366 × 768. build_py đủ 94 JSON. Bảng 350 ID có 94 tích hợp và 26 kiểm luồng. Tiếp P03.01–10.
+
+P03 · Rà 10 đề, từ dò phần thân đến vai hai đoạn. Ghi giới hạn Root note, Cut itself và loa mô phỏng. backP0391 245/245, moduleP0391 12/12 Edge gồm P03.07 và P03.10 toàn luồng. Xem ảnh P03.10 1366 × 768, build_py đủ 104 JSON. Tiến độ 104 tích hợp, 28 kiểm luồng. Kế P04.01–10. Kiểm thử tự động chưa xác nhận âm thanh trên loa hay nghe bằng người thật.
+
+P04 · Rà 10 đề, tách gõ, nhớ, kiểm lời và phần chỉ nghe đàn. paths94pc 22/22 cho P02, P03, Z01.08 và A06.05, kiểm bàn phím, liên kết nền, thiếu thiết bị và giữ chế độ học. P04.05, P04.07 và P04.10 đã kiểm nộp. backP0491 255/255, moduleP0491 13/13. Đã xem ảnh P04.10, build_py đủ 114 bài. 114 tích hợp, 31 kiểm luồng, 236 còn thiếu. Tiếp theo P05.01.
+
+P05 · Rà đủ 10 đề, kiểm đơn và ghép, mono, phạm vi dùng mẫu, thay nguồn và demo hai màu. Kiểm trọn P05.07 với hai WAV, P05.10 với một WAV. backP0591 265/265, moduleP0591 12/12. Đã xem ảnh P05.10, build_py đủ 124 bài. 124 tích hợp, 33 kiểm luồng, 226 còn thiếu. Tiếp theo P06.01.
+
+P06 · Rà 10 đề, làm rõ tắt chế độ lặp ở P06.01. P06.04 so cùng vùng, P06.05 so hai độ dài, P06.10 truy vòng và chọn demo, đã kiểm trọn ba luồng. webP0591 qua lint, typecheck, Vitest 59/59, build và diff tại mốc 124. backP0691 275/275, moduleP0691 13/13. Đã xem ảnh P06.10, build_py đủ 134 bài. 134 tích hợp, 36 kiểm luồng, 216 còn thiếu. Tiếp theo P07.01.
+
+P07 · Rà đủ 10 đề. Đã kiểm trọn P07.01 không WAV, P07.07 nguồn phản hồi, P07.08 so cặp, P07.10 nộp đại diện và điền năm hồ sơ QA. Cấp 2 đủ 70 bài tích hợp, 19 ID có kiểm trọn luồng. backP0791 285/285, moduleP0791 14/14. Đã xem ảnh P07.10, build_py đủ 144 bài. 144 tích hợp, 40 kiểm luồng, 206 còn thiếu. Tiếp theo I01.01.
+
+9.1 · Sau P07, inventory144red tái hiện lỗi xóa chứng cứ thủ công ở bảng tiến độ tạm. inventory144fix 178/178, một cảnh báo Starlette. tools.depth91 giữ ba cột theo ID và kiểm phiên bản, tệp, SHA-256 học liệu chuẩn hóa xuống dòng, dừng trước khi ghi nếu lệch. Tạo lại bảng 350 ID, 144 có học liệu, 40 luồng, chưa thêm xác nhận thủ công. Kiểu API và models.ts khớp.
+
+9.1 mốc 144 · py144lessons91 toàn bộ 3.404 qua, không trượt hoặc bỏ qua, hai cảnh báo. web144pc lint, typecheck, Vitest 59 qua, build và diff thành công. Mã nguồn 3e36b8582e1c46f2c88ecf362a6c283bf6916aa58bfe0361329b0ca4335ad902. depth144pc chạy riêng cùng mã. I01.01–10 đã soạn trong .local-grading/depth91-staging trong lúc giữ mốc 144 để kiểm tổng, chưa tính vào số tích hợp.
+
+Mốc 144 · py144lessons91 3.404/3.404, hai cảnh báo Starlette và Altair. web144pc lint, typecheck, Vitest 59/59, build và diff. depth144pc Edge 190/190 trên một worker, gồm mục lục 350 bài qua bàn phím, 144 bài sâu, 40 luồng, hai tệp từ FL và zoom 125%, 150%. Mã nguồn cả ba lượt 3e36b8582e1c46f2c88ecf362a6c283bf6916aa58bfe0361329b0ca4335ad902. Bảng chứng cứ thay các lượt gộp bằng depth144pc, không cộng dồn.
+
+I01 · Rà 10 đề, phân biệt âm chung với nốt treo, gốc với đáy, nhịp gõ với nhịp đổi hòa âm. Đã kiểm trọn ba luồng I01.05, I01.06 và I01.10. Ba bản đầu I02 đã soạn tách biệt, chưa tính vào tích hợp. backI0191 296/296, moduleI0191 13/13. Đã xem ảnh I01.10, build_py đủ 154 bài. 154 tích hợp, 43 kiểm luồng, 196 còn thiếu. Tiếp theo I02.01.
+
+9.1 · keys154pc 212/212 và hai cảnh báo thư viện. API cục bộ self/keys dùng bộ đọc MIDI cũ, tách số đo khỏi cửa sổ bốn phách, báo thiếu CC64 khác với 0 ms, giới hạn loại 0/1, PPQ, 512 KiB và 256 đầu nốt. Không trả tên track. Kiểm bằng sự kiện thử phi âm nhạc, chưa xác nhận bàn phím hay pedal tại máy.
+
+9.1 · webKeys154pc lint, typecheck, Vitest 59, build và diff qua cho giao diện đo tùy chọn. Lúc chuẩn bị ca Edge, nhập tiện ích kiểm thử test_audio ngoài pytest thiếu đường dẫn tests. Đã đặt đúng đường dẫn khi đọc mẫu sự kiện phi âm nhạc để kiểm I02.06. Cần chạy Edge sau khi tích hợp I02.
+
+I02 · Rà 10 đề. Đã kiểm trọn I02.05 và I02.10, đo CC64 ở I02.06 bằng sự kiện thử. keysPedal91 trượt vì mở bảng trước khi khôi phục xong, keysRestore91 qua sau khi đợi đúng dữ liệu, không tăng timeout. Chưa thử bàn phím hay pedal thật. backI0291 353/353, moduleI0291 12/12. Đã xem ảnh I02.10, build_py đủ 164 bài. 164 tích hợp, 45 kiểm luồng, 186 còn thiếu. Tiếp theo I03.01.
+
+I02 · keysI0291b Edge 13/13 thay lượt moduleI0291 trong bảng, có trọn I02.06. Đã xem lại ảnh sau sửa hiển thị tên tệp và vị trí nút ghi nốt, thử tệp lỗi và khôi phục số đo. keysWeb164b lint, typecheck, Vitest 59, build và diff qua. 164 bài tích hợp, 46 luồng. Kế I03.01.
+
+I03 · Đọc lại 10 đề. So cùng lời của phiên khúc hai, phân biệt đường chuyển vai với tên đoạn và yêu cầu hai bản trọn để rà câu chuyện. Kiểm trọn I03.05, I03.06 và I03.10. backI0391 363/363, moduleI0391 13/13. Đã xem ảnh I03.10, build_py đủ 174 bài. 174 tích hợp, 49 kiểm luồng, 176 còn thiếu. Tiếp theo I04.01.
+
+I04 · Đối chiếu hướng dẫn thu ngoài của Image-Line và mic của Shure, rà 10 đề. Đã kiểm luồng I04.01, I04.05 và I04.10 có nhánh thiếu thiết bị, không xác nhận thu giọng thật hay đặt mic. backI0491 373/373, moduleI0491 13/13. Đã xem ảnh I04.10, build_py đủ 184 bài. 184 tích hợp, 52 kiểm luồng, 166 còn thiếu. Tiếp theo I05.01.
+
+I05 · Rà 10 đề, kiểm đủ I05.03, .06 và .10. Đã xem bảng phổ Welch hai mốc, kiểm đổi WAV xóa dòng cũ và mốc ngoài tệp không xóa bảng. webI0591 lỗi thiếu tham số info khi chụp ảnh, sửa xong webI0591b qua lint, kiểu, 59 Vitest, build và diff. Kết quả đo trên tín hiệu kiểm thử không thay nghiệm thu học viên. backI0591 385/385, moduleI0591 13/13. Đã xem ảnh I05.10, build_py đủ 194 bài. 194 tích hợp, 55 kiểm luồng, 156 còn thiếu. Tiếp theo I06.01.
+
+I05 bổ sung · threeMarks91 không chạy do ký tự lọc trên Windows, threeMarks91b 6/7 phát hiện tràn ngang khi so ba mốc ở bản build cũ. Đã đổi sang xếp dọc, webMarks91 qua lint, kiểu, 59 ca, build và diff, threeMarks91c 7/7 gồm MIDI lỗi và so ba mốc. Ảnh cho thấy đơn vị giây bị xuống dòng, chuyển đơn vị lên tiêu đề để kiểm tiếp.
+
+I06 · Rà 10 đề, đối chiếu các trang COMP, đường gửi, delay và Automation Clip của Image-Line. Kiểm đủ I06.02, .05, .10. Kiểm lại tiêu đề bảng ba mốc tại I05.03 bằng webMarks91d và threeMarks91d 2/2, không còn tràn. backI0691 395/395, moduleI0691 13/13. Đã xem ảnh I06.10, build_py đủ 204 bài. 204 tích hợp, 58 kiểm luồng, 146 còn thiếu. Tiếp theo I07.01.
+
+I07 · Kiểm CSV phiên ABX cục bộ qua tests/test_blind91.py 4/4. abxTrial91 trượt 1/2 khi mở bảng trước lúc nháp phục hồi, đã đợi đúng nội dung rồi kiểm hiện và bỏ dòng. webBlind91b qua lint, kiểu, 59 Vitest, build, diff. abxTrial91b qua 2/2 ở I07.03. Chuỗi chọn A cố định chỉ kiểm phần mềm.
+
+I07 · Rà 10 đề, kiểm đủ I07.01, .03, .07, .10. Lượt đầu backI0791 trượt 2/409 do vòng P02.06 đọc thêm I07.03 rồi quay về P02.06. Nối I07.01 và .03 với kỹ năng F05, giữ P02.06. Đã thử CSV từ phiên tám lượt, kiểm mốc và mở nháp. backI0791b 409/409, moduleI0791b 14/14. Đã xem ảnh I07.10, build_py đủ 214 bài. 214 tích hợp, 62 kiểm luồng, 136 còn thiếu. Tiếp theo I08.01.
+
+I08 · Giữ bài chuẩn I08.10, rà đủ nhóm. Kiểm luồng I08.03, .05, .06, .09, .10. Đã tái hiện thiếu dữ liệu định dạng trước khi sửa, kiểm sổ cũ, WAV mono, stereo và đếm khung bằng 0. Đã xem ảnh I08.06. waveFormat91 qua lint, kiểu, 59 Vitest, build và diff. Chưa thử mở gói FLP thật. backI0891 419/419, moduleI0891 15/15. Đã xem ảnh I08.10, build_py đủ 223 bài. 223 tích hợp, 66 kiểm luồng, 127 còn thiếu. Tiếp theo A01.01.
+
+Kiểm xuyên cấp sau I08 · py223lessons91 qua 3498 ca với 2 cảnh báo. depth223pc qua 295 ca Edge một worker, gồm khôi phục nháp, tự kiểm, zoom và hai WAV đã có từ FL Studio. Không bỏ qua ca nào. 223 bài tích hợp, 66 kiểm luồng. Mã nguồn Edge db6f8891a5cad954effc2c79281f8898b4d1c4a7aba35f93804d61059e75b7be.
+
+A01 · Rà 10 đề tái hòa âm, bổ sung 9 bài và giữ bài chuẩn. A01.06 và .08 tự chọn hướng đệm, điểm nhường, có lý do đổi dạng riêng và giữ nhãn cũ trong sổ v1. webCreative91 qua lint, kiểu, unit, build và diff. backA0191 429/429, moduleA0191 14/14. Đã xem ảnh A01.10, build_py đủ 232 bài. 232 tích hợp, 69 kiểm luồng, 118 còn thiếu. Tiếp theo A02.01.
+
+A02 · Rà hai đường chuyển và bản giữ tông. Từ ảnh phát hiện chỉ dẫn cũ hai phương án, sửa mục tiêu và tự kiểm, bảo toàn sổ v1. Kiểm lại đủ ba WAV, tệp trùng, cờ thiếu và bằng chứng vùng hát. webObjective91 qua đủ 5 bước. backA0291b 440/440, moduleA0291b 14/14. Đã xem ảnh A02.10, build_py đủ 242 bài. 242 tích hợp, 73 kiểm luồng, 108 còn thiếu. Tiếp theo A03.01.
+
+A03 · Rà 10 đề groove, phép tính nhóm ba qua ô tám đơn vị, đổi tick sang ms, dấu chung và ba cảm giác qua ba cảnh. Gắn bảng MIDI tự chọn cho .01, .03, .08. Kiểm trọn .01, .02, .05, .07, .08, .10. backA0391 450/450, moduleA0391 16/16. Đã xem ảnh A03.10, build_py đủ 252 bài. 252 tích hợp, 79 kiểm luồng, 98 còn thiếu. Tiếp theo A04.01.
+
+A04 · Rà 10 đề thiết kế âm thanh, kiểm thử riêng .02, .03, .04, .06, .07, .08, .10. Đối chiếu Mixer, đường xuất và WaveShaper. Gắn bảng phổ cho .04, .06, tách kiểm pha bằng tai khỏi số đo năng lượng dải. backA0491 460/460, moduleA0491 17/17. Đã xem ảnh A04.10, build_py đủ 262 bài. 262 tích hợp, 86 kiểm luồng, 88 còn thiếu. Tiếp theo A05.01.
+
+A05 · Rà 10 đề từ chỉ đạo tới sản phẩm cho lead, kiểm trọn .01, .02, .04, .05, .06, .08, .10. Tách thanh điệu, ngữ điệu và chuyển âm tiết, ghi hạn chế khi dùng tiếng thay. Bảng MIDI .04 và phổ .06, .07 tùy chọn. backA0591 470/470, moduleA0591 17/17. Đã xem ảnh A05.10, build_py đủ 272 bài. 272 tích hợp, 93 kiểm luồng, 78 còn thiếu. Tiếp theo A06.01.
+
+A06 · Giữ đúng bài chuẩn .05, rà đủ 10 đề. Kiểm .06 bằng tín hiệu cùng và đảo cực, mức −12 dB, nhớ mốc, trả gốc, từ mono sang stereo. Ảnh .06 đã hiện tên tệp trong phiên. webPicker91 qua lint, kiểu, 64 Vitest, build và diff. Đề .10 so ba cách sửa với gốc. backA0691 479/479, moduleA0691 17/17. Đã xem ảnh A06.10, build_py đủ 281 bài. 281 tích hợp, 99 kiểm luồng, 69 còn thiếu. Tiếp theo A07.01.
+
+Bảng Độ lớn và đỉnh · levels91 qua 297 ca Python với một cảnh báo, lint, typecheck, 64 Vitest, build và diff. Dùng cùng vùng cho RMS, đỉnh, LUFS, crest và nội suy 4×. Chưa xác minh máy đo dBTP. Đang biên soạn A07 và chuẩn bị thử Edge trên WAV có sẵn.
+
+A07 · Lượt backA0791 trượt 1/490 do chuyển bài tìm lỗi duy nhất sang sáng tạo. Giữ A07.09 tìm lỗi, viết lại đề mở A07.05 và kiểm đủ năm dạng. Bảng đo phân biệt đoạn với cả tệp, nội suy 4× chưa xác minh dBTP. Kiểm tám luồng gồm lưu số đo và phục hồi. backA0791b 490/490, moduleA0791b 18/18. Đã xem ảnh A07.10, build_py đủ 291 bài. 291 tích hợp, 107 kiểm luồng, 59 còn thiếu. Tiếp theo A08.01.
+
+A08 · Sửa điều kiện tự kiểm bản lưu có trường tùy chọn rỗng, thêm hai hướng từng sản phẩm cấp 4. Ca hồi quy bản lưu đỏ trước sửa. webBriefs91 qua lint, kiểu, 65/65 Vitest, build và diff. Chờ thử API và khởi động lại A08.10 cùng nhóm.
+
+A08 · Rà 10 đề đổi phong cách, nghe chéo và bảo vệ câu. Hồ sơ ba dự án có hai hướng riêng mỗi đề, chặn hướng trùng, lưu rồi mở sau restart. Cấp 4 đạt 24/80 đề tự sáng tạo. backA0891 501/501, moduleA0891 16/16. Đã xem ảnh A08.10, build_py đủ 301 bài. 301 tích hợp, 113 kiểm luồng, 49 còn thiếu. Tiếp theo R01.01.
+
+R01 · Rà 10 đề nhận brief, thời gian thực, nguồn, câu cần hỏi và kiểm hai hướng. Cả 10 ID qua luồng nộp, kiểm và mở lại. backR0191 511/511, moduleR0191 20/20. Đã xem ảnh R01.10, build_py đủ 311 bài. 311 tích hợp, 123 kiểm luồng, 39 còn thiếu. Tiếp theo R02.01.
+
+R02 · Chọn hình thức tham gia mỗi lượt, phân biệt tự làm, mô phỏng và có người khác theo tự khai. webParticipants91 qua lint, kiểm kiểu, Vitest 65/65, build và diff. Còn kiểm luồng thực tế cùng 10 bài R02.
+
+R02 · Rà 10 đề làm việc với nghệ sĩ, sửa thiếu dạng biến đổi ở R02.08, thiết kế hai đường nghe ở R02.03. Ghi hình thức tham gia từng lượt và thử không tự dùng lại lựa chọn cũ. backR0291 521/521, moduleR0291 20/20. Đã xem ảnh R02.10, build_py đủ 321 bài. 321 tích hợp, 133 kiểm luồng, 29 còn thiếu. Tiếp theo R03.01.
+
+R03 · webRevision91 65/65 Vitest, lint, typecheck, build, diff. Đã thêm kiểm phiên CSV ở R03.05, kiểm số đo cho R03.06 và phiên sửa sau khi nộp đúng cặp WAV ở R03.10. Chờ chạy cùng học liệu.
+
+R03 · Rà 10 đề phản hồi. Kiểm tám lượt ABX với CSV, đo mức cùng vùng, nộp A/B mới hiện đề sửa, đổi A bỏ C cũ và mở lại đúng cặp sau khởi động. backR0391 533/533, moduleR0391 20/20. Đã xem ảnh R03.10, build_py đủ 331 bài. 331 tích hợp, 143 kiểm luồng, 19 còn thiếu. Tiếp theo R04.01.
+
+R04 · Công cụ đối chiếu tên thư mục không tải lên, phân biệt lỗi thiếu, thừa, trống, trùng, hoa thường, đường dẫn không hợp lệ. webManifest91 qua lint, typecheck, Vitest 68/68, build và diff. Chờ kiểm hai thư mục thật từ Edge.
+
+R04 · Rà 10 đề bàn giao, thử hai thư mục cục bộ. Edge lần đầu 16/20, trượt 2 ca mở bảng trước khi sổ nạp xong và 2 ca nhầm ô chọn thư mục với nộp âm thanh. Đợi kết quả khôi phục, kiểm duy nhất trường thư mục và không có audio. Chọn thư mục tiếng Việt, sổ chỉ lưu số lượng. webManifest91b qua 68 Vitest, lint, kiểu, build và diff. backR0491b 543/543, moduleR0491b 20/20. Đã xem ảnh R04.10, build_py đủ 341 bài. 341 tích hợp, 153 kiểm luồng, 9 còn thiếu. Tiếp theo R05.01.
+
+R05 · Rà 9 bài mới và bài chuẩn R05.10, đủ 35 học phần, 65 liên kết cũ. Xem cả ảnh hồ sơ EP sau khi nhận đề thay đổi. Cấp 5 đạt 20/50 bài sáng tạo. backR0591 552/552, moduleR0591 20/20. Đã xem ảnh R05.10, build_py đủ 350 bài. 350 tích hợp, 162 kiểm luồng, 0 còn thiếu. Tiếp theo kiểm xuyên cấp.
+
+25/12/2026 · Bản kiểm xuyên cấp 11c6fbbdfe554bb75c55dae2ecc2a4a847bd85469a87b64122a33be62115df16. install350pc cài wheel riêng và đọc khớp 350 bài, API khớp kiểu, web350pc lint, typecheck, Vitest 68/68, build và diff đều qua. py350lessons91 và depth350pc (706 ca Edge) đang chạy. Không cộng lượt trùng. Khi có kết quả kiểm steps.jsonl và mã nguồn, chạy tools.depth91 depth350pc nếu Edge đạt toàn bộ, đối chiếu theo ID trước khi cập nhật bảng. Chưa có nghiệm thu giáo viên, học viên hoặc từng bài trong FL.
+
+9.1 · chain350pc bị chặn ở socketpair của vòng lặp Windows. chain350pcb cho phép chính cặp nội bộ đó, qua 10 ID sáu cấp, 31 bản ghi QA, hai dự án, hai lần khôi phục. Đã kiểm liên kết, nhánh chẩn đoán, so chéo 3.500 đoạn và đo dung lượng cùng thời gian tải. Chi tiết trong docs/zero/9.1/STATUS.md. Chờ kết luận pytest và Edge toàn bộ.
+
+25/12/2026 · py350lessons91 qua 3.631 ca trong 606,97 giây, không trượt hoặc bỏ qua. Hai cảnh báo về API sắp ngừng hỗ trợ trong Starlette và Altair. Đã so lại SHA-256 từng log của web350pc, py350lessons91, install350pc và chain350pcb. Bốn lượt có cùng source_digest. Chờ kết luận 706 ca Edge của depth350pc.
+
+9.1 · depth350pc đã đi qua 350 mã ở phần mở, kiểm nội dung và khôi phục nháp. Đã xem ảnh A06.06, I02.06 và R05.10. Đang chạy nhóm nộp bài, chưa dùng lượt đang chạy để cập nhật progress.tsv.
+
+25/12/2026 · depth350pc trượt Solo F02.06, ô ghi mốc nghe có cụm “độ chắc chắn” trùng nhãn danh sách chọn. Không dùng lượt này cập nhật bảng. Đã chọn theo vai trò combobox và tên chính xác, kiểm cả lựa chọn tùy loại bài. Thêm hồi quy sổ sáu cấp vào tests/test_depth91.py. Đổi phần luyện biến thể F01.03 sang đếm thầm qua một phách, F03.01 sang phân biệt âm vực thấp với đổi chất hợp âm. Giữ nguyên hai đề và tiêu chí. Đã đọc các cặp gần nhất sau sửa, điểm giống cao nhất 0,337. chainreg91 qua 391 ca và API khớp kiểu. Mã mới 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740. Đang kiểm lại web350pcb, install350pcb, py350lessons91b. Cần chạy fixLabels91 và depth350pcb, kiểm đủ kết quả mới trước khi cập nhật progress.tsv. Bảng cũ là ảnh chụp trước khi sửa F01.03 và F03.01.
+
+9.1 · Bản sau sửa F02.06 qua py350lessons91b 3.632 ca (hai cảnh báo), web350pcb 68 Vitest, lint, kiểu, build, diff và install350pcb đọc đủ 350 bài trong wheel. Chưa dùng lượt Edge trượt để tính tiến độ.
+
+Lượt depth350pc kết thúc với 705 qua, 1 trượt, 0 bỏ qua. Ở F02.06, tìm theo một phần nhãn “Độ chắc chắn” trúng cả ô ghi mốc và danh sách chọn. Đã sửa kiểm thử theo vai trò combobox và tên chính xác, kiểm cả giá trị tùy loại bài. Không đổi nhãn của học viên. Lượt lọc fixLabels91 bị npm.cmd trên Windows diễn giải dấu gạch đứng thành đường ống, chưa khởi chạy ca nào. Dùng lớp ký tự cho fixLabels91b, 18/18 qua. Không cộng các lượt này vào tổng.
+
+25/12/2026 · Bản 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740 đã qua kiểm kiểu API, web350pcb, install350pcb và py350lessons91b. Đang chạy depth350pcb (706 ca), chưa dùng kết quả dở để cập nhật bảng. progress.tsv đang giữ mốc trước lần sửa hai bài luyện F01.03 và F03.01. Đợi kết quả, đối chiếu source_digest và nhật ký trước khi chạy tools.depth91 depth350pcb.
+
+25/12/2026 · 9.1 đã kiểm xuyên cấp. 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740. depth350pcb 706/706, py350lessons91b 3.632/3.632, web350pcb 68/68 Vitest, lint, typecheck, build, diff, kiểu API và install350pcb qua. Không cộng lượt cũ. Đã xác minh SHA-256, dùng tools.depth91 depth350pcb để cập nhật đúng 350/350 ID ở nội dung tự rà, mở và khôi phục nháp, nộp và tự kiểm. Xem docs/zero/9.1/STATUS.md, checks.json, progress.tsv. Còn 0/350 có biên bản thử DAW, 0/350 có thẩm định độc lập và 0/350 có người học thử. Bước tiếp theo là Z01.08 trên FL Studio theo docs/zero/TRIAL.md. Không điền kết quả khi chưa có bằng chứng. Chưa commit hoặc đẩy nhánh.

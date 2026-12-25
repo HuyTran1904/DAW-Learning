@@ -1,0 +1,111 @@
+{
+  "id": "A04.02",
+  "problem": "Bạn kéo bản vừa xuất trở lại project và nó đột nhiên dày hơn. Có phải bản in đã hay hơn nguồn đang chạy?",
+  "input": "Một đoạn tự tạo có hiệu ứng nghe rõ trên một insert, tức kênh xử lý trong Mixer. Lưu phiên trước khi xuất và ghi nguồn từng thành phần.",
+  "alternative": "Không có micro, dùng tiếng do bạn tự thiết kế đã lưu. Nếu quyền tái sử dụng một phần chưa rõ, thay bằng nguồn tự làm trước khi in.",
+  "minutes": [
+    6,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.09",
+      "why": "Kiểm chênh giữa project và tệp xuất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.08",
+      "why": "Cắt vật liệu cá nhân và giữ biên sạch.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi bật lại WAV đã có hiệu ứng, đường nào có thể khiến cùng hiệu ứng tác động lần thứ hai?",
+  "explain": "Resampling ở đây là in kết quả xử lý thành âm thanh mới để có thể cắt, đặt lại hoặc đổi vai. Bản in giữ kết quả nghe tại lần xuất chứ không chứa mọi điều khiển của nguồn.",
+  "principles": [
+    "Tách ba thứ cần so. Nguồn khô giúp nhận ra xử lý, tiếng đang qua hiệu ứng là mốc cần tái hiện, bản nhập lại giúp kiểm đường phát.",
+    "Nếu nguồn đang chạy cùng WAV hoặc WAV đi lại qua chính hiệu ứng đã in, tổng khác ngay. Đổi định dạng không làm mất điều kiện sử dụng của vật liệu gốc."
+  ],
+  "example": "Bạn in một đuôi vang trên insert rồi phát lại qua insert ấy. Phần cuối dài và đục. Chuyển WAV qua kênh sạch, tắt nguồn cũ, nghe lại trước khi rút đuôi trong tệp.",
+  "exception": "Một hiệu ứng thay đổi tự do theo thời gian có thể tạo hai lần in hơi khác. Không kết luận sai đường tiếng chỉ vì hai lần không trùng từng mẫu.",
+  "steps": [
+    {
+      "action": "Ghi nguồn, quyền, phiên, đường tới Master và vùng gồm cả đuôi. Trong bản thử chỉ để nguồn cần in và đường cần nghe. Chọn xuất WAV thông thường từ cùng vùng trong Playlist.",
+      "check": "Không còn tiếng khác ở chỗ nguồn im.",
+      "undo": "Nếu hiệu ứng phụ thuộc một tín hiệu điều khiển, giữ đường điều khiển và kiểm nó không lọt ra tổng."
+    },
+    {
+      "action": "Xuất A khi bỏ xử lý màu, B khi bật lại. Giữ cùng vùng có dư đuôi, bật Enable insert effects, bỏ Enable master effects nếu muốn in trước Master. Ghi trạng thái từng lượt.",
+      "check": "A và B có khác biệt nghe được, đầu cuối đều nguyên.",
+      "undo": "Nếu B bị cắt, mở rộng vùng cả hai và xuất lại cùng quy tắc đuôi."
+    },
+    {
+      "action": "Đưa B vào Audio Clip ở đúng gốc, qua insert sạch. Luân phiên nghe B và nguồn đang xử lý, mỗi lúc một đường, cùng qua Master một lần.",
+      "check": "Quan hệ đầu và đuôi gần với phiên đang chạy, không tăng bất ngờ.",
+      "undo": "Nếu còn khác, kiểm đường gửi vang và âm lượng clip rồi thử ở project sạch."
+    }
+  ],
+  "checkpoint": "Vì sao so riêng A với B chưa trả lời bản in B có trở về đúng đường nghe?",
+  "compare": "Cân mức nghe A/B để mô tả dấu đã in, sau đó so B với phiên đang xử lý từ cùng mốc. Dừng khi chỉ ra được dấu và kiểm đường về hoặc còn nêu được điểm chưa khớp.",
+  "vary": "Lấy riêng phần đuôi của B làm ứng viên cho một vai khác. Giữ nguyên tệp B và ghi biên trích.",
+  "problems": [
+    {
+      "sign": "Bản nhập to gần như gấp đôi",
+      "test": "Tắt riêng nguồn cũ, theo dõi các nhánh vẫn phát.",
+      "remedy": "Chỉ giữ một đường từ WAV tới tổng, trả mức trước khi cân lại."
+    },
+    {
+      "sign": "Đuôi trong B không có khi nghe riêng",
+      "test": "So trạng thái đường gửi và vùng xuất với lúc đang chạy.",
+      "remedy": "Phục hồi đường cần in trên bản sao, mở rộng vùng rồi thử lại cả cặp."
+    }
+  ],
+  "hints": [
+    "Bản nào phải giống B nhất?",
+    "Tắt nguồn cũ còn bao nhiêu đường tới Master?",
+    "Thử mở WAV trong phiên sạch để tách vấn đề xuất khỏi vấn đề phát."
+  ],
+  "assignment": "In một đặc điểm tự chọn từ nguồn của bạn. Nộp bản trước và sau xử lý, xác minh bản nhập với đường đang chạy và chỉ cách quay về nguồn. Nêu căn cứ sử dụng cho cả vật liệu lẫn phần đã in.",
+  "output": "Lưu hai WAV cùng vùng, project trước in, chuỗi xử lý, ghi chú đường nhập và nơi tìm lại nguồn.",
+  "evidence": [
+    "Xuất xứ, quyền và giới hạn dùng",
+    "Vùng, đường in và trạng thái hiệu ứng",
+    "Khác biệt A/B và so B với nguồn đang xử lý"
+  ],
+  "marker": "Mốc nghe · đầu tiếng, nơi hiệu ứng rõ và đuôi sau nhập",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tệp đọc được không xác nhận quyền hoặc cấu hình Mixer. Quy trình xuất thông thường này không mô tả chế độ Split mixer tracks.",
+  "recheck": "Đóng bản thử sau khi lưu. Mở lại B ở một kênh sạch, so luân phiên với phiên cũ và nghe cả khoảng sau nguồn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "In đúng tầng xử lý",
+      "levels": [
+        "Không xác định tầng in",
+        "Có WAV đã xử lý",
+        "Có cặp khô và in, kiểm riêng đường nhập ở hai mốc",
+        "Phát hiện và sửa lần xử lý kép ở dự án mới"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Truy nguyên bản in",
+      "levels": [
+        "Chỉ có tên tệp",
+        "Tìm lại nguồn",
+        "Ghi nguồn, phạm vi dùng, phiên và chuỗi tái hiện",
+        "Tái hiện từ sổ và chỉ ra phần không thể tái tạo y hệt"
+      ]
+    }
+  ],
+  "recall": "In một nguồn tự làm khác có đuôi dài hơn. So hai tệp và kiểm đường nhập khi Master có xử lý.",
+  "week": "Chuẩn bị cặp khô và in cho một nguồn mới. Trích đuôi bản in làm vật liệu phụ rồi dùng sổ tìm lại phiên trước trích.",
+  "onward": "A04.03 sẽ thử chia vai cho những phần khác nhau của cùng bản in.",
+  "source": "Image-Line, Export Project Dialog, mục Effects. Nguồn và phạm vi dùng do người học ghi.",
+  "review": "Xác định riêng bằng chứng hiệu ứng có tác dụng và bằng chứng bản nhập không đi qua hiệu ứng lần nữa.",
+  "version": 91
+}

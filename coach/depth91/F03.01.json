@@ -1,0 +1,107 @@
+{
+  "id": "F03.01",
+  "problem": "Ba phím cùng vang mà bạn không biết tiếng nào làm cả khối đổi màu. Tìm vai trò từng nốt thay vì nhớ một hình bàn tay.",
+  "input": "Một kênh đàn phát được nhiều nốt đồng thời, Pattern thử riêng và một gốc trong vùng giữa dễ nghe.",
+  "alternative": "Không cần đàn thật, dùng chuột. Nếu chỉ có nguồn phát một tiếng mỗi lúc, so các quãng rời và ghi chưa kiểm âm đồng thời.",
+  "minutes": [
+    5,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.07",
+      "why": "Tách hai dạng bậc ba.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.03",
+      "why": "Đếm cả phím đen.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.05",
+      "why": "Đặt nốt thử bằng chuột.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Từ một hợp âm ba trưởng ở dạng gốc, muốn chuyển sang ba thứ cùng gốc, có phải hạ cả ba nốt xuống một bán âm không?",
+  "explain": "Hạ cả khối giữ nguyên quan hệ bên trong nên vẫn là ba trưởng ở gốc khác. Với hai loại đang xét, giữ gốc và quãng năm, chỉ hạ bậc ba trưởng một bán âm.",
+  "principles": [
+    "Hợp âm ba ở bài này gồm gốc làm mốc, nốt ba xác định sự khác nhau trưởng hoặc thứ, và nốt năm đúng cách gốc bảy bán âm. Trong cách xếp sát gốc ở đáy, nốt ba ở trên gốc bốn bán âm với trưởng, ba với thứ.",
+    "Nghe gốc với năm riêng trước. Hai nốt này không đủ phân biệt hai loại trên. Thêm nốt ba rồi đổi riêng nó. Lắng nghe phần giữa hòa vào hai bên thế nào, không gán sẵn cảm xúc.",
+    "Một hợp âm có thể được rải theo thời gian. Thử đồng thời ở đây chỉ để cô lập khoảng cách, không bắt mọi phần đệm phải đánh thành khối."
+  ],
+  "example": "Ở một gốc tự chọn, nghe cặp ngoài khá ổn nhưng khi thêm nốt giữa thấy cọ sát nốt trên. Đếm từ gốc phát hiện đã đếm bốn phím trắng thay vì bốn bán âm. Dời riêng nốt ba về đúng khoảng và thử lại cả khối. Nếu còn đục, kiểm âm vực trước khi kết luận sai cấu trúc.",
+  "exception": "Hợp âm ba giảm hoặc tăng có quãng năm khác. Cách giữ năm đúng để nghe đổi nốt ba chỉ áp dụng cho so sánh trưởng với thứ ở đây.",
+  "steps": [
+    {
+      "action": "Trên Piano roll chọn gốc, đặt nốt thứ hai cách bảy hàng phía trên, cùng điểm bắt đầu và độ dài. Thử từng phím rồi nghe cả cặp.",
+      "check": "Nghe được hai cao độ, chỉ được khoảng đo từ gốc.",
+      "undo": "Nếu chỉ tiếng sau vang lên, thử tiếng đàn hỗ trợ nhiều nốt cùng lúc."
+    },
+    {
+      "action": "Thêm nốt ba trưởng ở vị trí đã đếm. Lưu lại. Trên bản sao hạ riêng nốt này một hàng. Tắt thử từng thành phần rồi hoàn tác.",
+      "check": "Gốc và năm đứng yên. Khi bỏ nốt ba hai bản thu về cùng cặp.",
+      "undo": "Nếu âm ngoài cùng đổi theo, kiểm lựa chọn nhiều nốt và hoàn tác trước khi dịch riêng."
+    }
+  ],
+  "checkpoint": "Có thể chỉ nốt làm phân biệt hai bản mà không dùng từ vui hay buồn không? Nếu chưa, nghe riêng gốc với ba rồi nghe lại đủ ba.",
+  "compare": "Cùng nguồn, lực, độ dài và âm vực. Đổi thứ tự nghe và thử bỏ nốt ba. Dừng khi tự dựng lại ở gốc khác, không cần nhớ vị trí cũ.",
+  "vary": "Giữ một hợp âm vừa dựng. Trong bản sao, đưa cả ba nốt xuống một quãng tám rồi nghe ở cùng mức. Nếu tiếng trở nên đục, kiểm khoảng từ gốc trước khi quyết định đổi hợp âm hay đổi âm vực. Trả về vị trí cũ để thử lại phán đoán.",
+  "problems": [
+    {
+      "sign": "Cả khối nghe đục",
+      "test": "Tách từng cặp và đếm khoảng. Thử đưa toàn bộ lên một quãng tám.",
+      "remedy": "Nếu khoảng đúng và vùng trên rõ hơn, chọn lại âm vực thay vì dời riêng nốt ba."
+    },
+    {
+      "sign": "Không nghe hai màu khác",
+      "test": "Bỏ nốt năm, so gốc với ba rồi kiểm kênh có phát đa âm không.",
+      "remedy": "Dùng tiếng ít hiệu ứng, giữ cùng mức và thử lại. Nếu chỉ phân biệt bằng hình, ghi rõ phần tai còn thiếu."
+    }
+  ],
+  "hints": [
+    "Hai bản còn khác nếu bỏ nốt giữa không?",
+    "So cặp gốc và năm trước khi thêm ba.",
+    "Từ gốc đếm bảy hàng cho năm, bốn cho ba trưởng. Hạ riêng ba một hàng rồi thử lại."
+  ],
+  "assignment": "Chọn gốc mới, tự dựng ba thứ rồi chuyển thành ba trưởng cùng gốc. Chứng minh nốt nào quyết định sự khác nhau và điều giữ nguyên khi mở lại.",
+  "output": "Hai cách xếp cùng gốc trong bản thử, ghi vai trò từng nốt và kết quả nghe khi bớt một nốt.",
+  "evidence": [
+    "Khoảng từ gốc đến hai nốt còn lại và kết quả bỏ riêng nốt ba"
+  ],
+  "marker": "Mốc nghe · cặp âm giúp nhận ra màu",
+  "media": "optional",
+  "required": [],
+  "limit": "Đếm đúng khoảng xác nhận cấu trúc theo bàn phím chuẩn, không chứng minh màu hợp với bài của bạn.",
+  "recheck": "Bỏ nốt ba ở cả hai bản. Nếu vẫn khác, kiểm lại hai nốt ngoài và mức trước.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dựng đúng quan hệ",
+      "levels": [
+        "Chỉ chép hình",
+        "Xác định được gốc",
+        "Dựng và đổi riêng ba trong khi giữ năm",
+        "Tự kiểm trên gốc có phím đen"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận chức năng",
+      "levels": [
+        "Chỉ nói hay hoặc dở",
+        "Nghe đổi khi thấy hình",
+        "Bỏ ba rồi thêm lại để kiểm bằng tai",
+        "Phân biệt thay màu với đục do âm vực"
+      ]
+    }
+  ],
+  "recall": "Dựng lại từ một phím đen, xác định nốt cần thay để đổi màu mà không dịch gốc. Nghe riêng cặp dễ lẫn.",
+  "week": "Trong một bản đệm cá nhân chỉ nghe rõ hai tiếng ngoài, kiểm còn thiếu nốt ba hay nốt ấy bị che. Chọn thêm, đổi chỗ hoặc giữ mơ hồ theo ý đồ.",
+  "onward": "Giữ tên ba nốt để thử đổi vị trí nốt đáy ở F03.02.",
+  "source": "Lý thuyết hợp âm ba trưởng và thứ, Piano roll theo 12 bán âm.",
+  "review": "Hạ cả khối không đổi chất trưởng. Giữ cặp ngoài và bỏ nốt ba làm phép đối chứng rồi tự chọn âm vực.",
+  "version": 91
+}

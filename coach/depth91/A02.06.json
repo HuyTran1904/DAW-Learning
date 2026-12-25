@@ -1,0 +1,112 @@
+{
+  "id": "A02.06",
+  "problem": "Bạn muốn người nghe cảm thấy đang lao tới chỗ chuyển dù trống và lời không tăng tốc. Dồn thêm đổi nền làm câu gấp lên nhưng chữ bị vụn.",
+  "input": "Nền tự viết có ít nhất hai lần đổi trước điểm sang giọng mới. Giữ trống và lead trên lớp riêng, lưu thời điểm đích.",
+  "alternative": "Nếu thiếu trống, dùng click để giữ lưới trong lúc chỉnh, tắt khi đánh giá. Dùng tiếng đệm khô trước nếu đuôi dài làm khó nhận lúc đổi.",
+  "minutes": [
+    4,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.08",
+      "why": "Kiểm nhịp đổi dưới lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.01",
+      "why": "Tìm nơi xác nhận đổi tâm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có thể tăng nhịp hòa âm mà BPM và tổng số phách trước đích không đổi không?",
+  "explain": "Có thể rút thời gian ở một vài khối để các lần đổi gần nhau hơn, đồng thời kéo dài chỗ khác. Cần giữ đúng điểm đến để nghe hiệu quả của phân bố thời gian.",
+  "principles": [
+    "Nhịp hòa âm là tốc độ và cách phân bố các lần thay hòa âm. Nhiều lần đánh lại cùng khối có thể làm bề mặt bận hơn nhưng chưa chắc tăng số lần đổi. Một bè lướt cũng chưa chắc tạo một khối mới.",
+    "Dồn lần đổi vào cuối có thể tạo mong đợi hoặc làm mất nhấn lời. Giãn thời gian giữ một nền đôi khi tăng căng vì tai phải chờ lâu. So theo trọng âm và cảm giác tới đích, không theo số khối mỗi ô riêng lẻ."
+  ],
+  "example": "Đệm đổi ngay giữa một từ kéo dài. Thử giữ nền qua từ đó rồi dồn phần chuyển vào khe nghỉ, vẫn tới đích cũ đúng nhịp. Nếu gõ thấy tiến nhanh hơn mà nhắc được trọn chữ, giữ cách phân bố mới.",
+  "exception": "Một phần trống đã dồn nhiều có thể cần nền đứng lâu để người nghe còn điểm tựa. Làm cả hai cùng nhanh lên dễ khiến mốc sang giọng bị chìm.",
+  "steps": [
+    {
+      "action": "Trên bản sao khoanh vùng từ nhấn đầu tới đích. Vạch những lần đổi khối thật và đánh dấu riêng nhịp đánh lại cùng khối. Đếm khoảng cách theo phách.",
+      "check": "Có lịch đổi ban đầu, tổng số phách và vị trí từ không muốn cắt ngang.",
+      "undo": "Nếu phân vân nốt lướt, nghe bass và các bè còn lại từ trước tới sau nốt đó rồi ghi cách hiểu."
+    },
+    {
+      "action": "Trong Piano roll tạo A và B giữ thứ tự khối. Ở B dời một lần đổi về gần đích, điều chỉnh điểm kết nốt trước để không hở hoặc chồng ngoài ý. Giữ trống, tempo và lead.",
+      "check": "Khoảng thời gian từng khối đổi, tổng không đổi và đích vào đúng vị trí.",
+      "undo": "Nếu đích trượt, đặt lại mốc cuối rồi làm từ đó ngược về trước. Kiểm đuôi đang giữ qua thay đổi."
+    },
+    {
+      "action": "Nghe từ đoạn xa hơn khi có và không có click. Thử một cách trì hoãn lần đổi quan trọng dù trống đang dồn.",
+      "check": "Biết bản nào tiến gấp, bản nào làm chờ và chữ nào rõ hơn.",
+      "undo": "Nếu chỉ nghe phần gõ gấp, tắt trống để kiểm riêng nền rồi trả đầy đủ trước khi chọn."
+    }
+  ],
+  "checkpoint": "Khi chỉ đánh lại hợp âm cũ nhanh hơn, bạn thay lịch hòa âm hay thay cách phát? Hãy gõ hai lớp nhịp riêng.",
+  "compare": "Cân độ lớn nền, dùng cùng điểm xuất phát và cùng điểm đến. Dừng khi cảm giác tiến phù hợp mà không vô tình xé chữ hoặc đổi độ dài đoạn.",
+  "vary": "Giữ nguyên số lần đổi nhưng dời điểm dày nhất về đầu. Kiểm cảm giác buông ra trước lúc tâm mới xuất hiện.",
+  "problems": [
+    {
+      "sign": "Đoạn dài hơn sau khi sửa",
+      "test": "Đếm lại số phách và kiểm nốt cuối cùng trước đích.",
+      "remedy": "Khóa hai biên, chỉ đổi ranh giới giữa các khối bên trong rồi kiểm nhịp trống cũ."
+    },
+    {
+      "sign": "Lời như bị ngắt giữa chừng",
+      "test": "Nghe cùng chữ với nền giữ và nền đổi dưới phần ngân.",
+      "remedy": "Trả khoảng ổn định dưới trọng âm, chuyển phần di động tới khe hoặc sau nhấn."
+    },
+    {
+      "sign": "Không cảm thấy nhanh hơn",
+      "test": "Gõ từng lần thực sự đổi và so với đầu nhịp của đàn.",
+      "remedy": "Nếu chỉ đổi nhịp phát, thử dịch ranh giới hòa âm thật. Nếu không có ích, giữ bản cũ."
+    }
+  ],
+  "hints": [
+    "Bạn vừa dời cả đích hay một biên bên trong?",
+    "Tắt trống, gõ lần đổi thật rồi đối chiếu chữ.",
+    "Giữ nguyên hai biên ngoài, kéo dài nền dưới chữ và rút khối kế cùng lượng đó."
+  ],
+  "assignment": "Nén hoặc giãn lịch đổi nền trước một lần chuyển tâm. Giữ số phách, thứ tự khối, lead và trống. So hai lịch theo lực tiến, khả năng hiểu câu và mốc xác nhận mới.",
+  "output": "Lưu hai pattern cùng bảng phách đổi và tên bản được chọn trong phiên thử.",
+  "evidence": [
+    "Hai lịch đổi, số phách chung và điểm tới",
+    "Lực tiến, trọng âm lời và tác dụng khi có trống"
+  ],
+  "marker": "Mốc nghe · lần đổi được dời, chữ gần nhất và lúc chốt tâm mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Nhiều lớp cùng đổi làm khó quy cảm giác nhanh chậm cho một nguyên nhân. Giữ các lớp ngoài thử nghiệm cố định.",
+  "recheck": "Gõ mốc đích trên cả hai bản khi không nhìn lưới rồi kiểm lại lịch phách và điểm cuối trong Playlist.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đổi phân bố thời gian",
+      "levels": [
+        "Thay tempo",
+        "Dời một lần đổi",
+        "Giữ tổng, thứ tự và phân biệt đánh lại",
+        "Tạo hai hướng tiến trái nhau với cùng vật liệu"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe lực chờ dưới lời",
+      "levels": [
+        "Đếm khối thay nghe",
+        "Nghe chỗ gấp",
+        "So nhấn, ý câu và đích khi có trống",
+        "Giữ nền lâu hơn để tăng chờ trong đoạn dồn"
+      ]
+    }
+  ],
+  "recall": "Dùng nền có trống dày, trì hoãn lần đổi quan trọng mà không trượt đích. So hai lịch và ghi chỗ người nghe còn bám được nhịp.",
+  "week": "Với câu có nhiều lần đánh lại cùng hợp âm, tạo hai lịch biến đổi lực tiến khác nhau mà giữ bề mặt tiết tấu. Kiểm xem nhận dạng điểm chuyển có phụ thuộc click không.",
+  "onward": "Trước khi cố định tâm và nhịp cho người hát, đánh giá thời gian ở từng vùng giọng ở A02.07.",
+  "source": "Lịch phách trong Piano roll và thử dời biên nội bộ trên cùng một câu học viên tự viết.",
+  "review": "Khác I01.08, ở đây bắt buộc giữ tổng phách và đích đổi tâm để cô lập phân bố thời gian.",
+  "version": 91
+}

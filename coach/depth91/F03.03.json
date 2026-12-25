@@ -1,0 +1,112 @@
+{
+  "id": "F03.03",
+  "problem": "Hai khối đệm đúng nốt nhưng chỗ đổi làm câu giật lên. Tìm một bè có thể ở yên để nghe rõ chuyển động của phần còn lại.",
+  "input": "Hai hợp âm do bạn tự chọn có chung ít nhất một tên nốt. Giữ nhịp chuyển và tiếng đàn. Không cần viết thêm giai điệu.",
+  "alternative": "Dùng chuột trên Piano roll. Nếu khó theo ba giọng, thử hai bè trước rồi trả nốt còn lại để kiểm.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.02",
+      "why": "Đổi cách xếp không đổi tên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.04",
+      "why": "Theo khoảng nhảy từng bè.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai bên có nốt cùng tên nhưng cách nhau một quãng tám. Bạn đã có một bè đứng yên chưa?",
+  "explain": "Chưa. Nốt chung theo tên giúp tìm ứng viên. Để cùng một bè đứng yên về cao độ cần giữ đúng vùng, không chỉ cùng chữ. Có thể vẫn đánh lại ở điểm đổi.",
+  "principles": [
+    "Dẫn bè là theo đường đi của từng phần qua thời gian. Đọc dọc giúp nhận các thành phần của khối. Đọc ngang cho biết tiếng nào giữ, tiếng nào lên xuống hoặc đổi vai.",
+    "Giữ nguyên cao độ khác giữ liền âm. Hai hình chạm nhau vẫn có thể kích lại đầu tiếng. Một hình kéo qua biên có thể không nhấn lại. Chọn theo việc muốn liền hay đánh dấu nhịp."
+  ],
+  "example": "Hai tên nốt trùng nhau nhưng bè cao nhảy cả quãng ở lần sau. Thử đặt nốt chung cùng hàng, đưa hai bè khác đến vị trí gần. Khi nghe riêng bè trên thấy đường bớt giật, ghép lại vẫn nhận ra đổi nền. Chọn cách mới nếu câu chính không mất trọng tâm.",
+  "exception": "Đoạn cần bật mở có thể cần bước nhảy rõ hoặc nhấn lại nốt chung. Đường ngắn nhất không luôn là cách diễn đạt tốt nhất.",
+  "steps": [
+    {
+      "action": "Trên Piano roll của bản sao, đánh dấu hai phía điểm chuyển. Đọc tên từng khối, chỉ một tên chung và ghi hàng trước, sau.",
+      "check": "Biết nốt chung chỉ trùng tên hay trùng cả hàng.",
+      "undo": "Nếu không có tên chung, chọn cặp khác cho lượt đầu và giữ cặp cũ làm thử thách sau."
+    },
+    {
+      "action": "Xếp lại khối sau để tên chung đứng cùng hàng. Thử các vị trí gần cho những bè còn lại, giữ đủ tên. Nghe riêng đường trên rồi cả khối.",
+      "check": "Ngân hoặc chỉ được đường bè cao, gọi được bè đứng yên.",
+      "undo": "Nếu hai bè chéo hoặc biến mất, hoàn tác một lần di chuyển và kiểm đủ số tiếng trước."
+    },
+    {
+      "action": "So giữ một hình qua biên với hai hình chạm nhau trên hàng chung. Giữ các bè khác cố định.",
+      "check": "Nghe đầu nhấn có trở lại hay không khi vẫn cùng cao độ.",
+      "undo": "Nếu nguồn phát trọn làm khó so, dùng tiếng phím nhạy với nhả hoặc chỉ ghi kiểm hình."
+    }
+  ],
+  "checkpoint": "Bè nào thực sự nhảy xa nhất? Nếu không phải bè chung, dừng sửa nó và tách nghe đúng đường bị giật.",
+  "compare": "Khớp thời điểm đổi, lực và độ dài phần còn lại. Nghe trước và sau biên cả khi có câu chính. Dừng khi nêu được đánh đổi giữa liền mạch và nhấn.",
+  "vary": "Lấy cặp không có tên chung. Chọn một bè cần liền nhất và thử hai đường thay vì cố thêm một nốt chung.",
+  "problems": [
+    {
+      "sign": "Giữ nốt rồi vẫn giật",
+      "test": "Nghe riêng bè cao và nhìn điểm đổi quãng tám của từng hàng.",
+      "remedy": "Đưa một bè khác về vị trí gần hơn, kiểm lại tên. Không dịch toàn bộ khối."
+    },
+    {
+      "sign": "Không nghe khác giữa giữ và đánh lại",
+      "test": "Thử riêng hàng chung với âm có đầu rõ. Xem hai hình có chồng hay bị hụt không.",
+      "remedy": "Điều chỉnh mép cho đúng biên rồi so. Nếu nguồn không phản ứng, ghi giới hạn và giữ cách có mục đích."
+    },
+    {
+      "sign": "Chỗ nối thành đục",
+      "test": "So vị trí hai bè thấp sau khi xếp gần, tạm tắt bass ngoài.",
+      "remedy": "Tách khoảng thấp trên bản sao và kiểm trong cả đoạn. Giữ bè chung nếu còn hợp."
+    }
+  ],
+  "hints": [
+    "Cùng tên hay cùng hàng?",
+    "Nghe riêng đường trên rồi hàng chung, sau đó ghép lại.",
+    "Đặt nốt chung ở cùng hàng trên hai phía, đưa một bè còn lại gần hơn rồi thử nhấn lại hoặc giữ liền."
+  ],
+  "assignment": "Làm hai cách nối cùng hai khối. Một cách giữ đúng cao độ chung, cách kia ưu tiên hướng bè trên. Chọn theo mục tiêu câu và chỉ điều phải hy sinh.",
+  "output": "Giữ A/B, ghi nốt chung, hướng bè trên và có kích lại ở biên hay không.",
+  "evidence": [
+    "Hàng trước sau của nốt chung và đường đi của bè trên",
+    "Tác dụng khi nhấn lại hoặc kéo qua điểm đổi"
+  ],
+  "marker": "Mốc nghe · trước và sau lúc đổi nền",
+  "media": "optional",
+  "required": [],
+  "limit": "Trùng hàng không cho biết tiếng có liền thật. Nhạc cụ, pedal và cách kích lại có thể đổi kết quả.",
+  "recheck": "Tách nghe đúng bè gây giật rồi ghép trở lại khi giữ thời gian đổi cố định.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Theo bè ngang",
+      "levels": [
+        "Chỉ đọc khối",
+        "Tìm tên chung",
+        "Kiểm vùng, đủ nốt và hướng bè trên",
+        "Dẫn một bè gần khi không có nốt chung"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ liền",
+      "levels": [
+        "Ép mọi bước ngắn",
+        "Nhận có nhấn lại",
+        "So giữ liền với tái kích rồi chọn theo câu",
+        "Đổi bối cảnh và chủ động giữ một bước nhảy hữu ích"
+      ]
+    }
+  ],
+  "recall": "Dùng hai khối khác cùng một tên ở vùng khác nhau. Chọn bè để giữ, so hai cách kích qua biên.",
+  "week": "Hai nền mới không có tên chung và lead đang ngân. Tìm cách cho một bè đi gần mà vẫn tạo tương phản, bảo vệ lựa chọn trước một cách nhảy xa.",
+  "onward": "Giữ đường bè trên làm đối chứng khi thay riêng bass ở F03.04.",
+  "source": "Khái niệm dẫn bè và vị trí nốt trong Piano roll. Không đặt quy tắc phong cách cố định.",
+  "review": "Tên chung chưa bảo đảm bè đứng yên. Kiểm hàng và lần kích, chọn liền hoặc nhấn theo chức năng.",
+  "version": 91
+}

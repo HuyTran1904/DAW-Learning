@@ -1,0 +1,117 @@
+{
+  "id": "I05.02",
+  "problem": "Master còn hiển thị khoảng trống nhưng tiếng trống vỡ ở câu cuối. Hạ âm lượng loa có giúp bản xuất sạch hơn không?",
+  "input": "Bản có ít nhất một nhóm đi qua hiệu ứng thay đổi theo mức vào, một đoạn dày và một đoạn có điểm nhấn lớn. Chụp các mức cũ.",
+  "alternative": "Chưa có xử lý dạng này thì theo dõi đầu ra insert và tổng trên bản khô. Ghi chưa thử phản ứng của hiệu ứng.",
+  "minutes": [
+    5,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.01",
+      "why": "Xác định đúng thứ tự tín hiệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.02",
+      "why": "Biết kiểm dấu hiệu quá tải ở nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "So màu tiếng khi đã cân độ lớn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nơi nhiều nhạc cụ nhất có nhất thiết là nơi ít khoảng dự phòng nhất?",
+  "explain": "Các đỉnh có thể rơi lệch nhau. Một âm đơn có đầu rất mạnh hoặc cú đẩy mức ở câu cuối có thể vượt đỉnh của cả cụm.",
+  "principles": [
+    "Headroom là phần chênh còn lại đến giới hạn đã chọn ở một điểm đo. Với đỉnh mẫu −4 dBFS, còn 4 dB tới mốc 0 dBFS tại đó. Đây không phải chỉ tiêu phải đạt cho mọi kênh.",
+    "Bộ xử lý phi tuyến có thể đổi màu khi mức vào đổi. Hạ sau nó làm nhỏ cả phần đã méo. Đường số dấu phẩy động có thể chứa mức vượt mốc 0 bên trong, vì thế chỉ báo đỏ chưa xác định tầng nào đã cắt mất đỉnh."
+  ],
+  "example": "Đo đầu ra nhóm trước và sau một tầng tạo màu ở cú cuối. Hạ trước tầng khiến đầu trống thoát hơn, hạ sau chỉ làm tiếng vỡ nhỏ đi. Khi đã bù mức nghe, chọn hạ trước nếu muốn giữ đầu tự nhiên.",
+  "exception": "Với âm bass cần độ ráp ổn định, giữ mức kích tầng tạo màu rồi hạ ở đầu ra có thể đúng ý hơn. Tiếp tục kiểm nơi ghi tệp.",
+  "steps": [
+    {
+      "action": "Chạy từ đầu đến hết bản, ghi thời điểm đỉnh trên Master và điểm nghi ngờ theo tai. Tách hai điểm nếu khác nhau.",
+      "check": "Có giá trị, đơn vị và vị trí đo cho từng mốc.",
+      "undo": "Nếu đồng hồ còn giữ đỉnh lượt trước, đặt lại hoặc phát từng vùng và theo dõi lại."
+    },
+    {
+      "action": "Tại nhóm liên quan, kiểm chỉ báo vào và ra plugin nếu có. Khi thiếu, trên bản sao đặt đồng hồ đo lần lượt ngay trước rồi sau tầng đó, không đổi mức.",
+      "check": "So được cùng cú tại hai vị trí, biết đỉnh có từ trước hay xuất hiện sau xử lý.",
+      "undo": "Nếu chỉ có đồng hồ sau chuỗi, ghi rõ thiếu phép đo đầu vào. Thử tắt từng tầng và cân lại để khoanh vùng."
+    },
+    {
+      "action": "Thử giảm nhỏ trước tầng và giảm sau tầng ở hai bản sao. Cân độ lớn bằng đường nghe riêng, kiểm bản xuất mở lại.",
+      "check": "Xác định thay đổi nào tác động vào màu tiếng và còn bao nhiêu khoảng tới giới hạn đầu ra.",
+      "undo": "Nếu bộ giới hạn cuối đang bù cho cả hai, kiểm riêng trước nó ở mức nghe thấp rồi trả chuỗi và xác minh lại."
+    }
+  ],
+  "checkpoint": "Hạ fader cuối có thể làm số đỉnh giảm nhưng giữ nguyên vết bẹt ở đâu?",
+  "compare": "Đổi thứ tự nghe hai bản đã cân. Dừng khi đỉnh qua đoạn nhấn không vượt giới hạn giao đã đặt và màu tiếng còn đúng ý. Không cố đẩy sát trần.",
+  "vary": "Thêm một lần đẩy mức có chủ đích ở đoạn thưa trên bản sao. Kiểm nó có đổi nơi cần dự phòng không.",
+  "problems": [
+    {
+      "sign": "Đỉnh thấp nhưng nghe vỡ",
+      "test": "Mở riêng tệp gốc rồi nghe trước tầng đầu ở mức nhỏ.",
+      "remedy": "Nếu méo đã nằm trong nguồn, tìm take sạch hơn hoặc ghi rõ phần không thể cứu bằng giảm mức sau."
+    },
+    {
+      "sign": "Giảm đầu vào làm mất chất",
+      "test": "So với hạ sau tầng ở cùng độ lớn cảm nhận.",
+      "remedy": "Nếu cần giữ màu, trả mức vào và kiểm khoảng trống ngay sau tầng."
+    },
+    {
+      "sign": "Không nghe khác giữa hai cách",
+      "test": "Xem hai vị trí chỉnh có thật nằm hai phía một tầng nhạy mức không.",
+      "remedy": "Giữ cách dễ điều khiển nếu không tìm thấy thay đổi màu lặp lại."
+    }
+  ],
+  "hints": [
+    "Tại điểm nào bạn đang lấy 0 làm mốc?",
+    "Nghe trước và sau một tầng với độ lớn gần nhau.",
+    "Đặt hai bản thử quanh đúng tầng đó và chạy lại cả cú cuối ngoài vòng lặp."
+  ],
+  "assignment": "Tìm điểm cần dự phòng nhất trong bản của bạn, so hai vị trí hạ mức và quyết định giữ màu hay bảo vệ đầu tiếng. Ghi điều chưa đo được.",
+  "output": "Giữ bản trước, sau và bảng đỉnh theo thời điểm, tầng, đơn vị, giới hạn đã chọn.",
+  "evidence": [
+    "Đỉnh đo, tầng và khoảng còn lại",
+    "Hai vị trí hạ mức, màu tiếng và kiểm bản mở lại"
+  ],
+  "marker": "Mốc nghe · cú có đỉnh đo cao nhất và cú nghi vỡ",
+  "media": "optional",
+  "required": [],
+  "limit": "Đỉnh mẫu không đo đỉnh giữa các mẫu hay xác nhận mọi plugin đều sạch.",
+  "recheck": "Đóng project, mở tệp giao riêng rồi dò lại hai cú, so với tín hiệu ngay trước khi xuất ở độ lớn tương đương.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc khoảng dự phòng",
+      "levels": [
+        "Không rõ điểm đo",
+        "Ghi một số trên Master",
+        "Ghi mốc, đơn vị và hai phía của tầng hoặc giới hạn đo",
+        "Tìm được đỉnh bất ngờ sau thay đổi mức tự động"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn nơi hạ",
+      "levels": [
+        "Giảm loa để sửa tệp",
+        "Hạ một đầu ra",
+        "So hai vị trí đã cân và giữ màu cần thiết",
+        "Đổi chiến lược khi mục tiêu từ sạch sang có màu"
+      ]
+    }
+  ],
+  "recall": "Kiểm câu kết có thay đổi mức tự động, đối chiếu đỉnh với điệp khúc và bảo vệ vị trí hạ mức khi mở lại.",
+  "week": "Thử một nguồn cần giữ màu ráp trong nhóm phải giao sạch. Phân tách độ ráp mong muốn với vỡ do cộng mức, kiểm cả bản có và không có lớp phụ.",
+  "onward": "I05.03 đổi từ câu hỏi cao đến đâu sang năng lượng tập trung ở đâu.",
+  "source": "Đồng hồ ở các vị trí đã đánh dấu trong Mixer và đỉnh mẫu WAV khi mở lại.",
+  "review": "Không đồng nhất đèn đỏ nội bộ với mẫu đã bị cắt hay dùng một số dự phòng bắt buộc.",
+  "version": 91
+}

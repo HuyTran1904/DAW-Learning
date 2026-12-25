@@ -1,0 +1,97 @@
+{
+  "id": "P05.06",
+  "problem": "Nền nghe cuốn hút khi phát một mình nhưng cứ đến cuối câu lại kéo tai khỏi người hát. Hãy xác định lúc nào chuyển động có ích.",
+  "input": "Hai nguồn được phép dùng, một giữ đều, một đổi màu chậm. Dùng cùng lệnh giữ dài dưới đoạn dẫn tự làm có chỗ nghỉ.",
+  "alternative": "Chỉ có một nguồn, tạo hai bản in từ nó, dùng thay đổi mức nhẹ ở bản hai. Chỉ kết luận về nhấp nhô mức.",
+  "minutes": [
+    4,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.04",
+      "why": "Nhận ra màu đổi sau khi cân mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giữ một phím và không đổi lực, bề mặt âm thanh có đứng yên không?",
+  "explain": "Mức, độ sáng hoặc cảm giác rộng vẫn có thể thay đổi theo thời gian. Một lần nghe chưa chắc gặp cùng pha chuyển động.",
+  "principles": [
+    "Texture là cảm giác bề mặt như mịn, sạn hay rung, do các chi tiết bên trong âm tạo nên. Hãy chỉ ra nó biến đổi ở đâu thay vì chỉ đặt tên.",
+    "Theo dõi một điểm dễ mất ở câu dẫn. Nếu chính lúc nền sáng lên cũng là lúc điểm ấy biến mất, thử giảm riêng độ biến đổi trước khi kết luận do mức chung."
+  ],
+  "example": "Đuôi chữ nhỏ trùng đợt nền phồng. Thử nền đứng và nền chuyển động ở mức gần nhau. Nếu chữ trở lại với nền đứng, thử giảm độ phồng trên chính nguồn động. Chỉ giữ thay đổi khi chữ còn rõ qua vài lượt.",
+  "exception": "Ở chỗ người hát nghỉ lâu, cùng đợt phồng có thể giữ mạch cho tới câu sau.",
+  "steps": [
+    {
+      "action": "Trong Piano roll kéo dài một nốt nền qua cả chỗ có câu và chỗ nghỉ. Cho hai nguồn đọc cùng phần này, bật từng nguồn ở Channel Rack.",
+      "check": "Mô tả được lúc mức đổi và lúc màu đổi khi nghe riêng.",
+      "undo": "Nếu chỉ nghe đuôi vang, bỏ xử lý phụ và kiểm phần giữa nốt."
+    },
+    {
+      "action": "Trong Playlist bật câu dẫn. Đánh dấu lúc nền giành chú ý, thử bản ít chuyển động hơn ngay tại đó.",
+      "check": "Theo được cuối câu và vẫn nhận biết nền trong khoảng nghỉ.",
+      "undo": "Nếu khác cả cao độ nghe được, chọn lại cặp nguồn gần nhau rồi so."
+    }
+  ],
+  "checkpoint": "Khi phát lại từ sớm hơn, chỗ nền nổi có đi theo câu dẫn hay thay vị trí? Điều đó thay đổi lựa chọn thế nào?",
+  "compare": "Cân mức trên cả đoạn giữ, đổi thứ tự và nghe ít nhất hai lần từ các điểm bắt đầu khác nhau. Thay nguồn chỉ cho thấy phương án nào hợp tổng thể.",
+  "vary": "Đặt chuyển động vừa bỏ vào khoảng trống sau câu, xem nó nối ý hay làm người nghe đợi sai điểm vào.",
+  "problems": [
+    {
+      "sign": "Lượt nào cũng khác",
+      "test": "Nghe riêng nốt dài từ cùng mốc, kiểm chuyển động có tự chạy không.",
+      "remedy": "In một lượt cục bộ làm đối chứng rồi kiểm lại với nhạc cụ phát trực tiếp."
+    },
+    {
+      "sign": "Không nhận thấy chuyển động",
+      "test": "Giữ lâu hơn, tắt câu dẫn và nghe riêng độ sáng rồi riêng mức.",
+      "remedy": "Thử một biến đổi dễ nghe trên cùng nguồn, thu nhỏ lại. Nếu vẫn khó tách, ghi điều chưa chắc."
+    }
+  ],
+  "hints": [
+    "Tai rời câu ở âm tiết nào?",
+    "Đổi nền nhưng giữ nguyên đoạn dẫn và điểm vào.",
+    "Tạm thay nền bằng bản giữ đều, sau đó chỉ cho bản động xuất hiện trong khoảng nghỉ."
+  ],
+  "assignment": "Làm câu dẫn có vẻ gần hơn bằng cách đổi độ bận của nền. Giữ nguyên câu dẫn, chỉ ra nơi chuyển động giúp và nơi nó cản.",
+  "output": "Lưu hai lựa chọn nền dưới cùng một câu và bản đồ chú ý trong sổ.",
+  "evidence": [
+    "Chi tiết bề mặt và lúc nó thay đổi",
+    "Điểm theo được câu dẫn qua hai lượt"
+  ],
+  "marker": "Mốc nghe · cuối vế dẫn qua khoảng nghỉ",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai nguồn khác nhau còn có thể khác phổ và vị trí nghe, chưa cô lập được nguyên nhân nếu chưa thử trên cùng nguồn.",
+  "recheck": "Đảo thứ tự phát, tự nhắc lại cuối câu sau mỗi lượt và kiểm lúc nhạc trở vào.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo bề mặt",
+      "levels": [
+        "Chỉ ghi hay",
+        "Gọi tên một chất",
+        "Định vị chuyển động ở hai bối cảnh",
+        "Tách cảm giác do mức và do màu khi đổi điểm phát"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đặt nền theo câu",
+      "levels": [
+        "Đổi cả lead",
+        "Có hai nền",
+        "Chọn theo sự chú ý và khoảng nghỉ",
+        "Giải thích lúc nên để nền thành tâm điểm"
+      ]
+    }
+  ],
+  "recall": "Dưới một câu không có lời, giữ nguyên nét kết và thử hai mức chuyển động để người nghe theo được nốt tàn.",
+  "week": "Dựng một đoạn mà nền nhận vai dẫn trong khoảng nghỉ dài rồi trao lại vai. Kiểm cả khi nghe từ giữa khoảng nghỉ.",
+  "onward": "Mang phần chuyển động có ích vào phép thử bỏ lớp ở P05.07.",
+  "source": "Thử nghe chú ý có điểm neo, đối chứng cùng nguồn khi có thể.",
+  "review": "Bề mặt giàu chi tiết có thể làm câu lùi. Kiểm lại khi điểm khởi phát thay đổi.",
+  "version": 91
+}

@@ -1,0 +1,119 @@
+{
+  "id": "Z02.09",
+  "problem": "Bạn nghe hết đuôi trong FL nhưng bản gửi ngắn hơn, hoặc mở nhầm WAV cũ. Hãy kiểm đúng tệp qua ba dấu hiệu trước khi giao.",
+  "input": "Dự án có mốc đầu, giữa và đuôi dễ nhận. Chọn đoạn có tiếng ngắn dưới năm phút. Lưu FLP trước khi xuất.",
+  "alternative": "Không cần plugin trả phí. Chọn nguồn cá nhân và đoạn thử ngắn nếu dự án dài. Để kiểm toàn bài dài, nghe ở máy và ghi rõ đoạn nào ứng dụng đã đo.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.09",
+      "why": "Đặt mã riêng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.08",
+      "why": "Xác định phần dẫn cần giữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.06",
+      "why": "Ước lượng độ dài vùng theo ô.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng bốn ô 4/4 ở 120 BPM, tại sao tệp có thể dài hơn tám giây mà không hề sai nhịp?",
+  "explain": "Có 16 phách, mỗi phách nửa giây nếu tempo cố định. Tám giây chỉ là phần bốn ô. Phần ngân giữ thêm, khoảng chờ hoặc vùng chọn khác có thể đổi thời lượng tệp.",
+  "principles": [
+    "Export là ghi kết quả phát thành tệp độc lập. Full song lấy bố cục từ Playlist, nhưng vùng thời gian được chọn có thể giới hạn phần xuất. Kiểm thước trước khi tin tên chế độ.",
+    "Đuôi là âm còn sau điểm cuối định trước. Để nó tắt tự nhiên hợp với đoạn kết, còn tệp cần ghép vòng chính xác có thể cần biên chặt. Đếm số phách nhân 60 chia BPM để ước thời lượng ở tempo cố định, sau đó cộng phần chờ hoặc đuôi nếu thật sự nằm ngoài vùng đã đếm."
+  ],
+  "example": "Dự kiến bốn ô ở 120 BPM, tệp mở ra gần bốn giây và thiếu cả phần giữa. Nghi vùng chọn chỉ ôm hai ô. Xem thước, sửa vùng trên bản thử rồi xuất mã khác. Nếu ba dấu hiệu đều trở lại, chọn tệp mới dù đuôi khiến nó dài hơn tám giây.",
+  "exception": "Với tempo thay đổi, tính toàn bài từ một số BPM sẽ sai. So vị trí thời gian đầu cuối và nghe ba mốc trực tiếp.",
+  "steps": [
+    {
+      "action": "Trong Song phát đoạn định giao, ghi ba dấu hiệu cùng thứ tự. Nhìn vùng chọn trên thước Playlist và kiểm phần chờ, phần sau âm cuối.",
+      "check": "Chỉ được điều gì cần giữ trước khi xuất, kể cả khoảng im có chủ ý.",
+      "undo": "Nếu kéo vùng nhầm, bỏ chọn để giao toàn bài hoặc chọn lại đúng đoạn rồi nghe từ trước đầu."
+    },
+    {
+      "action": "Dùng File → Export → WAV. Đặt tên khác có mã, kiểm Full song, phạm vi và lựa chọn xử lý đuôi. Xuất vào thư mục giao thử.",
+      "check": "Tìm thấy đúng tên mới trong Explorer. Đọc thời lượng dự kiến trước khi mở.",
+      "undo": "Nếu tên đã tồn tại, hủy và chọn mã mới. Nếu chỉ nghe mẫu lặp, kiểm chế độ xuất."
+    },
+    {
+      "action": "Mở WAV từ thư mục bằng trình phát ngoài FL. Ghi mốc rồi chọn WAV A vào sổ để xem thời lượng và đỉnh mẫu.",
+      "check": "Đối chiếu đầu, giữa, đuôi và chênh thời gian so với dự tính.",
+      "undo": "Nếu sai, giữ cả bản lỗi, sửa đúng một thiết lập rồi xuất mã khác và chọn lại tệp."
+    }
+  ],
+  "checkpoint": "Chỗ giữa có dấu hiệu chỉ xuất hiện trong bản mới không? Nếu chưa, mở theo thư mục và mã thay vì danh sách phát gần đây.",
+  "compare": "Dùng cùng đầu nghe, cân nhỏ và nghe cùng một câu từ trước mốc. Chốt khi đúng tên, đủ ba dấu và giải thích được phần thời gian chênh.",
+  "vary": "Từ cùng dự án, giao một đoạn ngắn có đuôi tự nhiên thay vì toàn bài. Nêu ranh giới mới trước khi xuất.",
+  "problems": [
+    {
+      "sign": "Tệp mất đoạn đầu",
+      "test": "So vạch bắt đầu vùng xuất với hơi hoặc phần chờ đã ghi.",
+      "remedy": "Chọn lại đầu vùng sớm hơn, xuất tên mới rồi kiểm cả ba mốc. Đừng kéo cả bài."
+    },
+    {
+      "sign": "Đuôi cụt",
+      "test": "So chỗ âm tắt trong Song với biên cuối và chế độ xử lý đuôi.",
+      "remedy": "Thử giữ phần ngân hoặc mở rộng vùng trên bản sao, so thời lượng và nghe tới hết. Không để đuôi thừa nếu đích là vòng khít."
+    },
+    {
+      "sign": "Tệp im hoặc giống bản cũ",
+      "test": "Kiểm tên, thời điểm lưu, trạng thái kênh và Master khi phát đúng vùng.",
+      "remedy": "Sửa đường mất tiếng nếu cần, xuất mã riêng rồi mở trực tiếp. Nếu hai bản không nghe khác, ghi chưa phân biệt, không dựa vào tên."
+    }
+  ],
+  "hints": [
+    "Mốc nào trong ba điểm khác dự tính đầu tiên?",
+    "So số ô và phần đuôi với thời lượng tệp đang mở.",
+    "Kiểm vùng trên Playlist trước khi chọn Full song, giữ đuôi theo mục đích và xuất tên mới để đối chiếu."
+  ],
+  "assignment": "Xuất một đoạn theo giới hạn tự đặt và mở đúng WAV mới bằng đường dẫn. Giải thích thời lượng thực so với dự tính và chọn cách xử lý phần đuôi.",
+  "output": "Ghi mã FLP và WAV. Nộp WAV A có tiếng, giữ bản thử nếu phải xuất lại. Chỉ dùng trích đoạn trong giới hạn của sổ.",
+  "evidence": [
+    "Ba dấu hiệu ở đầu, giữa và đuôi bản xuất",
+    "Số ô hoặc thời gian vùng chọn, dự tính, kết quả và lý do chênh"
+  ],
+  "marker": "Mốc nghe · điểm phân biệt bản giao với bản cũ",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Thời lượng và đỉnh mẫu không chứng minh chọn đúng nguồn, đủ lớp hoặc không bị cụt đuôi.",
+  "recheck": "Mở từ đường dẫn đã ghi, nghe điểm giữa để nhận phiên bản rồi kiểm đầu và cuối.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chọn vùng và tệp",
+      "levels": [
+        "Mở theo tên gần nhất",
+        "Xuất được WAV",
+        "Tự kiểm mã và đủ ba mốc ngoài FL",
+        "Xuất đoạn khác giữ đúng phần dẫn và đuôi"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích độ dài",
+      "levels": [
+        "Tin độ dài mặc định",
+        "Đọc thời lượng thực",
+        "Đối chiếu số phách, BPM và phần dư",
+        "Xác định khi công thức không dùng được và kiểm trực tiếp"
+      ]
+    }
+  ],
+  "recall": "Xuất một vùng mới có khoảng chờ và âm cuối ngắn. Dự tính độ dài rồi kiểm bằng ba mốc trên chính tệp.",
+  "week": "Một nơi cần đoạn lặp khít, một nơi cần kết tự nhiên từ cùng chất liệu khác. Quyết định phạm vi hai bản và kiểm lại từng đích.",
+  "onward": "Đưa WAV đã kiểm vào hồ sơ cấp 0 và dùng làm bản đối chứng khi tìm lỗi.",
+  "source": "Image-Line · Exporting Audio & MIDI, Song mode và Tail. Tùy phiên bản, đối chiếu theo chức năng.",
+  "review": "Full song vẫn chịu vùng chọn. So ba mốc và dự tính thời lượng, tự chọn giữ đuôi theo mục đích giao.",
+  "version": 91
+}

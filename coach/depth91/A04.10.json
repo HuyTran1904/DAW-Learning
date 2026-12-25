@@ -1,0 +1,149 @@
+{
+  "id": "A04.10",
+  "problem": "Bạn gửi cho chính mình của tháng sau một thư viện nhỏ. Nếu chỉ có thư mục và sổ ghi, liệu bạn có tạo lại được dấu âm sắc ở cả hai cảnh mà không lần mò project cũ?",
+  "input": "Ba nguồn có xuất xứ rõ, bản in đã chuẩn bị, một đoạn của bạn đi qua hai cảnh khác mật độ. Thời gian buổi này dành cho biên tập, thử lại và thu gọn.",
+  "alternative": "Không có plugin cũ, dùng bản in được phép hoặc nguồn tự làm khác và ghi mức khác biệt. Không đóng gói vật liệu chưa rõ quyền. Dùng thư mục thử riêng trên máy.",
+  "minutes": [
+    7,
+    23,
+    30
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.03",
+      "why": "Xây họ âm sắc khác vai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.06",
+      "why": "Kiểm lớp chồng khi gộp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.07",
+      "why": "So khi rút lớp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.09",
+      "why": "Phân biệt gần màu với mất vai.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu ngày mai mất tên preset, chỉ dẫn nào trong sổ giúp bạn phục hồi đúng ý đồ nghe?",
+  "explain": "Thư viện phục vụ một ý đồ cần cho biết tiếng làm việc gì, từ đâu và có thể dùng lại đến đâu. Kiểm bằng cách tái dựng một chi tiết và nghe ở hai hoàn cảnh, không chỉ tìm thấy tệp.",
+  "principles": [
+    "Ghi mã riêng, lối đi tương đối tính từ thư mục gốc của gói, nguồn và phạm vi dùng, vai, biên trích, chuỗi xử lý, phiên, cách thay thế. Phân biệt tệp có thể dựng lại với bản in chỉ còn kết quả.",
+    "Bản sắc xuyên cảnh có thể nằm ở cách nhả hoặc bề mặt trong khi vai đổi. Một lớp đáng bỏ nếu nhiệm vụ của nó đã có người khác gánh và thử tắt không lấy mất dấu cần giữ."
+  ],
+  "example": "Nguồn nhấn dùng ở cảnh thưa và làm phần đuôi ở cảnh dày. Khi bỏ lớp phủ, dấu nhả cũ trở lại nhưng cảnh thưa thiếu nhịp báo. Có thể rút riêng ở cảnh dày nếu bảng ghi rõ điểm giao nhiệm vụ.",
+  "exception": "Một tiếng khó nhận khi solo trong bản tổng có thể điều khiển độ động của đường khác. Gỡ hẳn nó khỏi gói có thể làm kết quả khác. Kiểm cả đường điều khiển.",
+  "steps": [
+    {
+      "action": "Chọn một ý đồ và giới hạn số nguồn. Trong thư mục thử lập bảng từng nguồn cùng vị trí tương đối và cách tái tạo. Để riêng nguồn chưa đủ căn cứ.",
+      "check": "Mỗi tiếng được dùng đều tìm lại được và có ghi phần quyền chưa xác nhận.",
+      "undo": "Nếu thiếu mắt xích, thay bằng nguồn của bạn hoặc lưu nháp, chưa xác nhận gói dùng lại được."
+    },
+    {
+      "action": "Tạo hai cảnh liên tiếp. Xuất A đủ lớp. Tắt lần lượt rồi chọn một lớp rút một phần hoặc toàn bộ để xuất B. Cân mức nghe, thử mono và stereo.",
+      "check": "Mỗi cảnh có một nơi nghe được nét chung và một ghi nhận ảnh hưởng khi bỏ.",
+      "undo": "Nếu chưa có lớp thừa, giữ A và nêu tổn thất khiến bạn bác B."
+    },
+    {
+      "action": "Sao chép gói thử sang thư mục khác. Mở project trống, từ bảng tìm nguồn trong bản sao và dựng lại một dấu. Kiểm đường tệp thực tế rồi nghe cạnh bản ban đầu.",
+      "check": "Biết phần dựng lại được, phần lệ thuộc bản in và phần thiếu.",
+      "undo": "Nếu máy vẫn tìm về thư mục cũ, chọn lại tệp trong bản sao. Không di chuyển hoặc xóa thư viện gốc."
+    }
+  ],
+  "checkpoint": "Khi phát đúng bản in nhưng không sửa được thông số, bạn đã phục hồi điều gì và điều gì còn thiếu?",
+  "compare": "Nghe A/B từ cảnh thưa qua cảnh dày ở mức gần nhau, gộp rồi trả stereo. So chi tiết dựng lại riêng và trong câu. Dừng khi xác định được nhiệm vụ mất đi hoặc căn cứ giữ bản tối giản.",
+  "vary": "Giả sử công cụ chính không có ở máy đích. Thử tái hiện cùng ý đồ bằng một đường thay thế, ghi điều không thể khôi phục.",
+  "problems": [
+    {
+      "sign": "Gói mở được nhưng không tìm ra cách tạo tiếng",
+      "test": "Lần theo bảng từ đầu ra đến vùng trích và kênh gốc.",
+      "remedy": "Bổ sung biên, thứ tự xử lý và phiên. Thử dựng lại từ sổ mà không mở bản cũ."
+    },
+    {
+      "sign": "Cảnh thưa đúng, đoạn đông mất màu",
+      "test": "Tắt từng lớp ở đúng đoạn đông, giữ mốc dẫn làm chuẩn.",
+      "remedy": "Giao lại vai hoặc bỏ phần che có kiểm chứng, nghe lại cả hai cảnh."
+    },
+    {
+      "sign": "Bỏ một lớp làm mức cả nhóm đổi",
+      "test": "Kiểm đường điều khiển và hiệu ứng chung khi tắt.",
+      "remedy": "Phân biệt im ở tổng với ngừng cấp tín hiệu điều khiển rồi thử lại có ghi điều kiện."
+    }
+  ],
+  "hints": [
+    "Dấu nào đáng mang từ cảnh thứ nhất sang cảnh thứ hai?",
+    "Khi tắt một lớp, ai nhận phần việc bị bỏ?",
+    "Trong project trống, tìm một tiếng chỉ bằng vị trí tương đối và bản ghi vai."
+  ],
+  "assignment": "Xây thư viện nhỏ từ nguồn của bạn cho hai cảnh nối nhau. Đặt giới hạn nguồn và một ý đồ chung. Nộp đủ lớp và một cách rút, bảo vệ quyết định ở từng cảnh sau thử tắt, gộp và dựng lại một chi tiết trong phiên trống.",
+  "output": "Nộp WAV A đủ và B đã rút cùng vùng qua hai cảnh. Giữ gói nguồn, bảng truy vết, dự án tái dựng và ghi chú thay thế tại máy.",
+  "evidence": [
+    "Ý đồ, giới hạn và vai theo cảnh",
+    "Mã, đường tương đối, nguồn và phạm vi dùng từng tiếng",
+    "Biên, xử lý và bản thay",
+    "Thử bỏ từng lớp, mono và stereo",
+    "Mở bản sao, đường thật và chỗ chưa dựng được",
+    "Quyết định theo hai cảnh"
+  ],
+  "marker": "Mốc nghe · nét chung ở hai cảnh và lúc bản tái dựng khác hoặc giống gốc",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Sổ do học viên ghi. Hai WAV không xác nhận quyền, đường dẫn độc lập, việc dựng từ đầu hoặc khả năng mở ở máy khác.",
+  "recheck": "Để project chính đóng, tìm lại một nguồn khác từ bảng ở thư mục sao rồi so nó trong cả hai cảnh với bản đã nộp.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Truy nguồn và giới hạn",
+      "levels": [
+        "Không rõ tiếng từ đâu",
+        "Có tên và vị trí",
+        "Mỗi tiếng có đường tương đối, phạm vi dùng và cách tạo hoặc giới hạn bản in",
+        "Thay được nguồn thiếu căn cứ và kiểm lại ảnh hưởng tới gói"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận màu xuyên cảnh",
+      "levels": [
+        "Chỉ mô tả preset",
+        "Nhận dấu ở cảnh thưa",
+        "Chỉ được hai mốc qua tắt lớp và gộp",
+        "Đổi cách phân vai vẫn nhận ra dấu ở cảnh mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ bản rút hoặc bản đủ",
+      "levels": [
+        "Chỉ so số kênh",
+        "Đã tắt một lớp",
+        "Thử từng lớp, giải thích vai và chi phí mỗi cảnh",
+        "Phát hiện phụ thuộc ẩn hoặc trường hợp phải trả một phần"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Dựng lại từ sổ",
+      "levels": [
+        "Chỉ mở phiên cũ",
+        "Phát được tệp in",
+        "Dựng lại chi tiết từ gói sao trong phiên trống và ghi sai khác",
+        "Thiếu công cụ vẫn tìm được cách thay, chỉ rõ phần không thay được"
+      ]
+    }
+  ],
+  "recall": "Đảo mật độ hai cảnh, giới hạn ít nguồn hơn. Nộp bản đủ và bản rút cùng bảng cập nhật, dựng lại một đầu tiếng khác từ bản sao.",
+  "week": "Dùng họ tiếng cho ý mới khác tiết tấu và bố cục. Thay một công cụ, nộp cặp đủ và rút qua hai cảnh, kiểm đường nguồn, sắc thái và khả năng tái dựng.",
+  "onward": "A05.01 chuyển từ thiết kế nguồn sang diễn đạt ý đồ để người thu hiểu.",
+  "source": "Thư mục cá nhân, sổ truy vết và phép dựng lại do người học thực hiện ngoại tuyến.",
+  "review": "Xem tách biệt nghe được dấu, giữ vai và kiểm đường nguồn. Bản gốc có thể thắng dù đề yêu cầu thử rút.",
+  "version": 91
+}

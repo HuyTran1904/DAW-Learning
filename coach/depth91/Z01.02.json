@@ -1,0 +1,96 @@
+{
+  "id": "Z01.02",
+  "problem": "Bạn mở FL và thấy bài hôm qua. Hãy bắt đầu một chỗ làm trống, lưu và tìm lại nó mà không đụng bản trước.",
+  "input": "Một thư mục thử do bạn tạo. Lưu công việc đang mở trước khi chuyển dự án.",
+  "alternative": "Chỉ cần chuột và thư mục ghi được. Không cần tệp tiếng, thiết bị thu hay mạng.",
+  "minutes": [
+    3,
+    7,
+    6
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.01",
+      "why": "Biết dừng phiên trước.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Một tệp .flp nhỏ có chắc mang theo mọi âm thanh bạn từng kéo vào không?",
+  "explain": "FLP ghi trạng thái dự án và có thể chỉ lưu nơi tìm mẫu bên ngoài. Mở được một dự án trống kiểm được thao tác lưu, chưa kiểm được khả năng chuyển cả bài có mẫu.",
+  "principles": [
+    "Project là phiên làm việc, khác bản âm thanh để nghe. Mẫu khởi đầu có thể nạp sẵn kênh, hiệu ứng hoặc clip. Empty là cách bắt đầu ít thành phần nhất.",
+    "Save as tạo tệp ở tên bạn chọn và chuyển nơi lưu hiện hành sang đó. Hai tệp trùng tên ở hai thư mục vẫn khác nhau. Khi tìm lại, đọc cả tên thư mục cha."
+  ],
+  "example": "Mở Buoi1 trong danh sách gần đây thấy clip cũ. Nghi trùng tên. Đóng không ghi đè, mở bằng đường dẫn thư mục thử. Nếu bản này trống và tên thư mục đúng, giữ nó và thêm mã dự án để tránh nhầm.",
+  "exception": "Một kênh mặc định có thể có mặt dù không có lệnh phát nào. Không cần xóa mọi hàng để chứng minh chưa có clip.",
+  "steps": [
+    {
+      "action": "Khi phiên cũ đã lưu, dùng chức năng tạo dự án mới từ mẫu Empty trong FL. Xem Playlist là vùng xếp bài và Channel Rack là nơi chứa nguồn.",
+      "check": "Không còn clip của bài cũ. Tắt click thì phiên chưa có lệnh phát có thể im.",
+      "undo": "Nếu thấy bố cục cũ, dừng và kiểm dự án trước khi lưu."
+    },
+    {
+      "action": "Chọn File → Save as. Trong thư mục thử tạo thư mục Buoi1, lưu Buoi1-v01.flp. Đóng rồi mở lại từ chính thư mục ấy.",
+      "check": "Đọc đúng tên và phần đuôi FLP. Kiểm lại Playlist.",
+      "undo": "Nếu thấy hỏi thay tệp có sẵn, hủy và dùng tên mới. Không chấp nhận ghi đè theo thói quen."
+    }
+  ],
+  "checkpoint": "Có thể tìm tệp bằng thư mục mà không dùng danh sách gần đây không? Nếu không, xem lại nơi lưu trước khi thêm nội dung.",
+  "compare": "So hai bản bằng thư mục và trạng thái clip. Không dùng sự im lặng để nhận diện dự án.",
+  "vary": "Tạo phiên thứ hai khác tên trong thư mục khác, quay về đúng bản đầu bằng chuột.",
+  "problems": [
+    {
+      "sign": "Không thấy tệp",
+      "test": "Xem thư mục đang mở và loại tệp hiển thị. So tên dự án trên thanh tiêu đề.",
+      "remedy": "Dùng Save as để xem lại đường dẫn rồi hủy, mở đúng nơi bằng Explorer và kiểm đuôi tệp."
+    },
+    {
+      "sign": "Không nghe khác giữa hai bản",
+      "test": "Khi cả hai đều trống, âm thanh không phân biệt được đường dẫn.",
+      "remedy": "Kiểm tên thư mục cha và tên tệp sau mở. Không thêm tiếng vào bản cũ chỉ để thử."
+    }
+  ],
+  "hints": [
+    "Tên thư mục nào phân biệt hai buổi?",
+    "So tệp đang mở với tên đầy đủ trong Explorer.",
+    "Lưu tên mới trong thư mục thử, đóng rồi mở trực tiếp tệp đó."
+  ],
+  "assignment": "Tạo hai dự án trống không ghi đè nhau. Đóng cả hai và tìm lại bản thứ hai mà không dùng lịch sử.",
+  "output": "Hai FLP riêng ở máy. Ghi tên tương đối và dấu hiệu nhận diện khi mở lại, không cần đường dẫn cá nhân.",
+  "evidence": [
+    "Thư mục tương đối và tên hai bản, bản nào đã mở lại"
+  ],
+  "marker": "Kiểm thư mục · dấu hiệu nhận đúng dự án trống",
+  "required": [],
+  "media": "none",
+  "limit": "Sổ chỉ lưu ghi chú, không đọc ổ đĩa hay kiểm các mẫu ngoài.",
+  "recheck": "Mở từ thư mục cha và so tên dự án với ghi chú.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tạo và mở lại",
+      "levels": [
+        "Chưa tìm được FLP",
+        "Lưu được theo chỉ dẫn",
+        "Tự mở lại đúng bản theo thư mục",
+        "Tìm lại giữa hai thư mục có tên gần giống"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Hiểu phạm vi lưu",
+      "levels": [
+        "Nhầm FLP với WAV",
+        "Phân biệt được đuôi tệp",
+        "Giải thích phiên trống và nguồn ngoài",
+        "Chỉ ra thiếu sót khi chỉ chép FLP sang chỗ khác"
+      ]
+    }
+  ],
+  "recall": "Tạo chỗ làm cho một buổi khác, dùng tên có mã buổi rồi tự mở lại từ thư mục thử.",
+  "week": "Hai người có bản trùng tên trong hai thư mục. Diễn tập trên hai bản sao, chỉ ra cách tách chúng mà không mất bản nào.",
+  "onward": "Giữ thư mục dự án này để ghi nơi lấy WAV trong Z01.03.",
+  "source": "Image-Line · Menu Bar, File và Project. Tùy mẫu mặc định của bản cài.",
+  "review": "Im tiếng không xác định được dự án trống. Dùng đường dẫn và nội dung Playlist, tự quyết định cách đặt mã tránh trùng.",
+  "version": 91
+}

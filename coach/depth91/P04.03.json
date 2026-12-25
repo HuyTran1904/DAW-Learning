@@ -1,0 +1,102 @@
+{
+  "id": "P04.03",
+  "problem": "Hai kênh đều có câu hay khi đứng riêng nhưng ghép lại giống hai người nói cùng lúc. Cần dấu hiệu nào để nghe ra một lời đáp?",
+  "input": "Hai vế do bạn nghĩ và hai kênh riêng trong Channel Rack. Giữ phần nền có thể tắt.",
+  "alternative": "Nếu có một tiếng, dùng hai kênh cùng màu để thử ranh và tiết tấu, chưa cần đổi nhạc cụ.",
+  "minutes": [
+    4,
+    13,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.07",
+      "why": "Nghe chỗ thở của một câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.02",
+      "why": "Chỉ được đỉnh nhấn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đưa hai bè về mức nghe gần nhau, bạn còn nhận ai hỏi và ai đáp bằng dấu nào?",
+  "explain": "Thời điểm người thứ hai nhận lượt và một nét gợi vế trước có thể đủ. Đổi màu giúp phân biệt người nói nhưng không tự nối hai ý.",
+  "principles": [
+    "Ở F03.07 bạn kiểm hai vế liền nhau. Ở đây cần phân vai giữa hai nguồn, có lúc đuôi nguồn thứ nhất vẫn còn khi nguồn sau vào.",
+    "Nhắc lại tiết tấu cuối vế hỏi là một cách nối. Cách khác là đáp bằng hướng đi tương phản sau cùng một khoảng chờ. Chọn dấu vừa đủ để không nghe như lặp nguyên."
+  ],
+  "example": "Khi hai bè dùng cùng màu và cùng mức, bạn vẫn nhận lượt nhờ cách câu sau nhắc điểm nhấn của câu trước. Khi đổi sang tiếng ngân dài thì mất ranh. Giữ tiết tấu, thử nhả bè hỏi sớm để bảo vệ đầu đáp.",
+  "exception": "Đáp chồng có thể tạo hứng thú nếu đỉnh hai vai không tranh nhau. Đừng tách quá xa khiến câu hỏi đã bị quên.",
+  "steps": [
+    {
+      "action": "Đặt hai vế tự làm vào hai kênh ở Piano roll. Trong Mixer cân mức nghe tương đương. Tắt rồi trả từng kênh ở đoạn giao.",
+      "check": "Chỉ điểm cuối còn quan trọng của vế hỏi và điểm nhận lượt của đáp.",
+      "undo": "Nếu chỉ nhận nhờ một bên lớn hơn, nghe lại hai bên cùng tiếng trên bản thử."
+    },
+    {
+      "action": "Tạo một bản đáp nhắc tiết tấu phần cuối của hỏi. Tạo bản khác dùng khoảng chờ và hướng tương phản. Giữ câu hỏi nguyên.",
+      "check": "Nghe cả cặp từ trước đỉnh. Ghi dấu báo mối liên hệ ở từng bản.",
+      "undo": "Nếu cả hai lấn, rút một đuôi hoặc dời cụm đáp, chỉ thử một cách mỗi lần."
+    }
+  ],
+  "checkpoint": "Khi nghe không nhìn kênh, bạn biết lúc nào phải chuyển tay từ người hỏi sang người đáp không?",
+  "compare": "Giữ mức và nền, đổi thứ tự A và B. Chọn khi vừa nghe được mối liên hệ vừa nhận ra đáp có thông tin mới.",
+  "vary": "Đổi vai hai kênh ở lần lặp. Kiểm dấu chung còn tác dụng khi thứ tự người nói thay đổi.",
+  "problems": [
+    {
+      "sign": "Hai bè như hai độc tấu",
+      "test": "Gõ riêng nhịp cuối của hỏi và đầu đáp, xem có điểm chung hay chỗ nhường.",
+      "remedy": "Trả một nhấn quen ở đáp rồi kiểm khi cùng mức."
+    },
+    {
+      "sign": "Có tiếng vào mà không rõ đổi vai",
+      "test": "Nghe cặp với âm sắc ngắn, so đỉnh hai vế.",
+      "remedy": "Giữ nốt và thử rút đuôi hỏi. Nếu ranh vẫn mờ, kiểm có phải hai đỉnh đang tranh nhau."
+    }
+  ],
+  "hints": [
+    "Bạn nghe thấy ai vừa nhường chỗ?",
+    "Tắt nền, cân hai kênh và chỉ thời điểm bàn giao.",
+    "Thử trả một nhấn cuối của hỏi vào đáp sau một khoảng thở ngắn."
+  ],
+  "assignment": "Tự làm đối thoại hai bè có hai phương án nhận lượt. Chọn bản còn nghe rõ vai khi mức gần nhau và giải thích chi tiết vừa gợi ý cũ vừa báo câu mới.",
+  "output": "Hai kênh lưu riêng với hai cách vào đáp và mốc chuyển chú ý.",
+  "evidence": [
+    "Đỉnh của hỏi, đầu đáp và dấu chung",
+    "Điều còn nhận ra khi cùng mức và sau khi đổi vai"
+  ],
+  "marker": "Mốc nghe · lúc chuyển từ bè hỏi sang bè đáp",
+  "media": "optional",
+  "required": [],
+  "limit": "Nhận ra nhờ vị trí trái phải chưa chứng minh quan hệ câu. Tự nghe có thể điền vai từ trí nhớ.",
+  "recheck": "Nghe ở giữa trường âm hoặc cùng màu trên bản thử, rồi trả cách phối để so.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo lượt",
+      "levels": [
+        "Dựa vào tên kênh",
+        "Tách được hai tiếng",
+        "Chỉ chỗ nhận lượt khi cùng mức",
+        "Nhận vai khi đảo thứ tự hai kênh"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Phát triển đáp",
+      "levels": [
+        "Chép nguyên vế",
+        "Tạo vế mới rời rạc",
+        "Giữ một dấu chung và một khác biệt",
+        "Để chồng có chủ ý mà không mất ranh"
+      ]
+    }
+  ],
+  "recall": "Đổi người hỏi, giữ cùng âm sắc hai bên và tạo ranh bằng thay đổi thời gian vào. Kiểm không nhìn kênh.",
+  "week": "Dựng đối thoại giữa một câu lời riêng và một bè đàn trong đoạn khác. Thử hai cách để đàn nhận câu mà không che chữ cuối.",
+  "onward": "Khi người hỏi là giọng thật, kiểm khoảng cho hơi thở ở P04.04.",
+  "source": "Nghe hai kênh riêng và ghép trên vật liệu do học viên tạo.",
+  "review": "Đổi màu không bảo đảm đối thoại. Cân mức và kiểm dấu nhận lượt rồi chọn giữa nhắc lại và tương phản.",
+  "version": 91
+}

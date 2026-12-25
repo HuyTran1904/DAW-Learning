@@ -1,0 +1,101 @@
+{
+  "id": "Z01.09",
+  "problem": "Bản thử nghe kém hơn hôm qua, nhưng Undo không còn sau khi đóng. Hãy tạo đường quay lại trước khi sửa.",
+  "input": "Một FLP thử chứa một clip dễ nhận. Chuẩn bị thư mục riêng có chỗ cho hai bản. Không dùng dự án duy nhất để thử.",
+  "alternative": "Chỉ cần chuột và một nguồn ngắn. Chưa có đầu nghe thì đối chiếu số clip, ghi rõ chưa kiểm bằng tai.",
+  "minutes": [
+    3,
+    9,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.02",
+      "why": "Lưu và mở theo đường dẫn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Xếp clip trên trục bài.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu sửa xong rồi mới Save as, bản trước còn nguyên không?",
+  "explain": "Chỉ khi chưa ghi thay đổi vào tệp cũ. Save cập nhật bản hiện hành. Tạo tệp mới trước khi sửa giúp tránh bấm Save nhầm vào gốc.",
+  "principles": [
+    "Tên v01 và v02 là quy ước tự đặt. FL không tự biết bản nào tốt hơn. Chọn bản theo dấu hiệu có thể kiểm lại như số lần một clip đi vào.",
+    "Hai FLP có thể còn đọc chung một WAV. Thay nội dung ngay trên tệp nguồn có thể làm cả hai bản khác đi. Nếu cần sửa chính âm, tạo bản sao nguồn và đặt tên riêng trước."
+  ],
+  "example": "v01 phát một lần. Muốn thử thêm lần nhắc, lưu thành v02 rồi đặt clip thứ hai. Mở lại v01 chỉ có một lần, v02 có hai. Khi lần nhắc làm câu mất gọn, dùng v01 để tạo nhánh khác và vẫn giữ v02 để đối chiếu.",
+  "exception": "Sao chép FLP không thay thế sao lưu cả thư mục khi di chuyển máy. Nếu cùng mất nguồn, cả hai bản đều có thể im.",
+  "steps": [
+    {
+      "action": "Kiểm trên Playlist chỉ có một clip trong vùng thử. Lưu tên mới kết thúc bằng v01.flp rồi chọn File → Save as thành v02.flp trước khi thay đổi.",
+      "check": "Tên hiện hành là v02, trong Explorer có cả hai tệp.",
+      "undo": "Nếu ứng dụng hỏi ghi đè, hủy và đặt mã chưa dùng. Đừng đổi v01 thành v02 bằng đổi tên."
+    },
+    {
+      "action": "Trong v02 đặt thêm một lần clip sau lần đầu, giữ khoảng ngắn để phân biệt. Lưu, đóng rồi mở từng FLP từ thư mục.",
+      "check": "Phát Song từ đầu thấy v01 một lần vào, v02 hai lần. Kiểm tên trước khi đóng.",
+      "undo": "Nếu hai bản giống nhau, đừng lưu thêm. Đối chiếu tên, vùng lặp và số khối từng bản."
+    }
+  ],
+  "checkpoint": "Chỉ vào tên tệp sẽ bị cập nhật nếu bấm Save bây giờ. Nếu còn là v01, dừng và tạo nhánh.",
+  "compare": "Nghe cùng vùng bao trọn hai vị trí, không lặp. So cả hình và tiếng để tránh nhầm tiếng đúp sẵn trong WAV.",
+  "vary": "Từ bản có hai lần, tạo nhánh rút ngắn phần cuối. Quay lại bản dài bằng cách mở tệp, không dùng Undo.",
+  "problems": [
+    {
+      "sign": "Cả hai cùng có hai lần",
+      "test": "So số clip thật với vùng lặp và đường dẫn từng bản.",
+      "remedy": "Nếu lặp, phát từ đầu không lặp. Nếu đã ghi đè gốc, tìm bản sao riêng và lưu phục hồi dưới mã mới. Không hứa lấy lại được."
+    },
+    {
+      "sign": "Hai bản nghe không khác",
+      "test": "Kiểm Song thay vì Pattern và xem vùng phát có bỏ clip sau không.",
+      "remedy": "Mở rộng tới sau clip cuối rồi nghe lại. Nếu mất nguồn, phục hồi từ bản sao mẫu trước khi chọn."
+    }
+  ],
+  "hints": [
+    "Tên nào đang nằm trên cửa sổ lúc bạn bắt đầu sửa?",
+    "Đóng bản đã lưu, mở từng đường dẫn và đếm khối trước khi phát.",
+    "Dùng Save as tạo v02 từ v01, chỉ thêm clip sau khi thấy tên v02, lưu rồi so hai bản trong Song."
+  ],
+  "assignment": "Tạo bản thử có thêm một lần vào. Sau khi đóng chương trình, tìm lại bản cũ và chứng minh có thể quay về mà không làm mất bản thử.",
+  "output": "Hai FLP độc lập về bố cục, ghi tên và dấu hiệu nhận ra bản muốn giữ.",
+  "evidence": [
+    "Tên bản trước, bản thử và số lần vào sau khi mở từng tệp"
+  ],
+  "marker": "Kiểm phiên bản · bản chọn và vị trí phân biệt",
+  "media": "none",
+  "required": [],
+  "limit": "Hai tên khác nhau không chứng minh có hai bản độc lập về nguồn. Sổ không phục hồi được tệp đã ghi đè.",
+  "recheck": "Đóng từng bản rồi mở lại từ đường dẫn. Đối chiếu số khối trong cùng vùng phát.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách bản trước sửa",
+      "levels": [
+        "Chưa có bản gốc",
+        "Lưu theo tên gợi ý",
+        "Tách trước thao tác và mở đúng hai bản",
+        "Tạo nhánh thứ ba từ đúng bản đã chọn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Phục hồi",
+      "levels": [
+        "Chỉ dựa vào Undo",
+        "Tìm lại một tệp",
+        "So hai dấu hiệu và quay về không ghi đè",
+        "Nhận ra nguồn dùng chung và tách khi cần"
+      ]
+    }
+  ],
+  "recall": "Đổi phần đầu của một phiên khác, giữ bản có khoảng chờ cũ. Tìm lại bản dài sau khi mở lại FL.",
+  "week": "Một bản sao dùng chung mẫu nguồn với bản giao đã duyệt. Lập nhánh để thử thay chính mẫu, chứng minh bản đã duyệt không đổi.",
+  "onward": "Đưa mã bản được chọn và nguồn dùng chung sang phiếu bàn giao Z01.10.",
+  "source": "Image-Line · Menu Bar, File. Không dựa vào tính năng sao lưu tự động.",
+  "review": "Save as sau khi lỡ ghi đè không cứu gốc. Buộc kiểm tên trước sửa, mở lại hai bản và quyết định nhánh cần giữ.",
+  "version": 91
+}

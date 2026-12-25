@@ -1,0 +1,112 @@
+{
+  "id": "A07.07",
+  "problem": "Tên tệp ghi 24 bit nhưng nơi nhận báo sai định dạng. Bạn sẽ đối chiếu điều gì ngoài phần mở rộng .wav?",
+  "input": "Bản nguồn chất lượng tốt nhất còn giữ và một yêu cầu có số kênh, Hz và kiểu mẫu. Nếu chưa có yêu cầu thật, dùng đề thử WAV stereo PCM 16 bit ở 44.100 Hz.",
+  "alternative": "Không cần công cụ trả phí. Mở WAV trong sổ xem Mono hoặc Stereo, tần số và kiểu mẫu. Nếu chưa xuất được đúng kiểu, nộp tệp đang rà và ghi rõ bị từ chối.",
+  "minutes": [
+    5,
+    11,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.06",
+      "why": "Kiểm phần đầu và đuôi thực tế.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.04",
+      "why": "Biết khi nào phải đo lại sau thay đổi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đổi tần số từ 48.000 xuống 44.100 Hz có tự biến mẫu 24 bit thành 16 bit không?",
+  "explain": "WAV là vỏ tệp. Tần số lấy mẫu là số mẫu mỗi giây trên một kênh, độ sâu bit mô tả cách biểu diễn mức. PCM_16 là số nguyên 16 bit, PCM_24 là số nguyên 24 bit. FLOAT là số thực dấu phẩy động 32 bit trong cách hiển thị này.",
+  "principles": [
+    "Đổi tần số lấy mẫu cần tính lại chuỗi mẫu theo trục thời gian, không phải chỉ thay nhãn Hz. Đổi về ít mức số nguyên hơn gây sai số lượng tử. Hai thao tác có thể cùng diễn ra nhưng trả lời hai yêu cầu khác nhau.",
+    "Dither thêm nhiễu rất nhỏ để giảm sự phụ thuộc của sai số lượng tử vào tín hiệu. Với lần xuất cuối về 16 bit, nếu dùng hãy đặt tại bước cuối phù hợp và kiểm có plugin khác đã làm chưa. Không đoán trạng thái dither qua tiêu đề WAV."
+  ],
+  "example": "Tệp thu 48.000 Hz giao 44.100 Hz PCM 16. Trở về phiên gốc, chuẩn bị đúng tần số đích và chọn kiểu số cuối, ghi công cụ chịu trách nhiệm dither. Mở tệp xuất, kiểm cả đuôi và đỉnh sau chuyển.",
+  "exception": "Đổi tệp 16 bit lên 24 bit không khôi phục phần đã mất. Tệp có dung lượng lớn hơn vẫn có thể sai số kênh hoặc sai nguồn.",
+  "steps": [
+    {
+      "action": "Lập phiếu yêu cầu trước khi mở hộp xuất. Từ project kiểm tần số đang dùng, phiên nguồn và tác động trên Master.",
+      "check": "Có các cột yêu cầu, giá trị đã chọn, giá trị đọc lại và việc còn thiếu.",
+      "undo": "Nếu thiếu quy định về tần số hoặc kiểu số, đánh dấu cần hỏi, không tự đặt làm chuẩn chung."
+    },
+    {
+      "action": "Trong hộp xuất FL Studio chọn WAV và độ sâu phù hợp, kiểm tần số xuất theo cấu hình phiên. Ghi lựa chọn Dithering nếu có và kiểm tầng cuối. Lưu tên phiên mới.",
+      "check": "Biết khâu nào đổi tần số, khâu nào giảm độ sâu.",
+      "undo": "Nếu không chắc phiên bản đang xuất ở Hz nào, kiểm tệp thật trước khi thay cấu hình, không đổi thiết bị phát để đoán."
+    },
+    {
+      "action": "Đưa đúng tệp vừa giao thử vào sổ. Đọc kênh, Hz và mã mẫu, nghe mở đầu và kết, kiểm đỉnh. So từng dòng với phiếu.",
+      "check": "Xác nhận đạt từng trường hoặc khoanh đúng dòng sai.",
+      "undo": "Nếu lệch, quay lại nguồn tốt, xuất phiên khác và mở lại. Không đổi tên để giả lập chuyển đổi."
+    }
+  ],
+  "checkpoint": "Vì sao tệp WAV có đúng độ sâu bit vẫn chưa chứng minh đã dùng đúng quy trình dither?",
+  "compare": "So tệp đích với nguồn tại cùng thời điểm và mức phát. Nghe đuôi ở mức bình thường. Dừng giao khi thông tin sai dù tai không phân biệt được.",
+  "vary": "Đổi nơi nhận sang yêu cầu giữ tần số gốc nhưng độ sâu khác. Đánh dấu phần quy trình không còn cần làm.",
+  "problems": [
+    {
+      "sign": "Tệp có chữ 24 nhưng sổ báo PCM_16",
+      "test": "Kiểm đúng vị trí, thời điểm và phiên được chọn.",
+      "remedy": "Xuất lại từ nguồn phù hợp và xác nhận bằng dữ liệu đọc lại."
+    },
+    {
+      "sign": "Đuôi xuất có nhiễu nhẹ",
+      "test": "Đối chiếu tín hiệu trước chuyển, lựa chọn dither và chuỗi xuất.",
+      "remedy": "Rà có nhiều bước lượng tử hoặc nền phòng, không kết luận từ âm xì một mình."
+    }
+  ],
+  "hints": [
+    "Đầu nhận cần vỏ tệp hay kiểu mẫu nào?",
+    "Hz và số bit mô tả hai trục gì?",
+    "Đặt yêu cầu cạnh dòng đọc lại của tệp thay vì cạnh tên tệp."
+  ],
+  "assignment": "Kiểm một WAV theo phiếu nhận cụ thể. Đối chiếu kênh, tần số, kiểu mẫu, đầu đuôi và đỉnh. Ghi nguồn, quyết định dither và hướng sửa nếu thiếu. Có thể kết luận chưa giao được.",
+  "output": "Nộp WAV đang kiểm và lưu phiếu đối chiếu, phiên gốc cùng tên tệp thay nếu đã sửa.",
+  "evidence": [
+    "Yêu cầu và căn cứ chọn nguồn",
+    "Kênh, Hz, kiểu số đã chọn và đọc lại",
+    "Điểm đổi tần số, độ sâu và dither nếu dùng",
+    "Đầu đuôi, đỉnh và trạng thái giao"
+  ],
+  "marker": "Mốc nghe · tiếng đầu và điểm đuôi hòa vào nền",
+  "measure": "levels",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Thông tin tệp không xác nhận độ phân giải thực của nguồn trước đó hoặc lịch sử dither. Đuôi khác 0 có thể là nhiễu nhỏ.",
+  "recheck": "Mở lại từ thư mục giao ở bản sao sạch, che tên và đối chiếu dữ liệu với yêu cầu rồi nghe hai mép.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc đúng tệp nhận",
+      "levels": [
+        "Tin tên tệp",
+        "Đọc được một trường",
+        "Kiểm kênh, tần số, kiểu số và hai mép từ WAV",
+        "Phát hiện sai thông tin sau khi đổi yêu cầu hoặc chuyển phiên"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Trình bày đường chuyển đổi",
+      "levels": [
+        "Gộp Hz với bit",
+        "Biết bước giảm độ sâu",
+        "Ghi nguồn, trình tự xử lý và tình trạng dither có căn cứ",
+        "Chỉ ra khâu bỏ được khi đổi nơi nhận và giới hạn chưa xác minh"
+      ]
+    }
+  ],
+  "recall": "Chọn một yêu cầu giữ Hz gốc nhưng đổi độ sâu. Nộp WAV mục tiêu, kiểm lại từng trường và quyết định về dither.",
+  "week": "Chuẩn bị hai bản cho hai đề khác độ sâu từ một nguồn. Nộp một tệp cần kiểm chính, ghi thông số mở lại của cả hai và lý do chọn bản lưu.",
+  "onward": "A07.08 kiểm thêm bản nghe thử đã qua mã hóa mất dữ liệu.",
+  "source": "Image-Line, hộp Export Project Dialog và tùy chọn Dithering. Kiểm lại trên phiên bản đang dùng.",
+  "review": "Tách đúng kiểu tệp khỏi chất lượng nguồn. Từ chối bản không đạt có thể là quyết định đúng.",
+  "version": 91
+}

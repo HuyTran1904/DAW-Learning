@@ -1,0 +1,102 @@
+{
+  "id": "F03.06",
+  "problem": "Chép nguyên câu thì dễ đoán, đổi kết lại nghe như sang bài khác. Bạn có thể bỏ bao nhiêu mà vẫn nhận ra ý ban đầu?",
+  "input": "Một ý ngắn do bạn tự nghĩ, đủ để gõ lại cách vào và chỉ hướng lên xuống sau một lần nghe.",
+  "alternative": "Nếu chưa chơi đàn, dùng giọng và tay gõ. Vẽ điểm phát âm trên giấy, mũi tên cho hướng, thử lại trên Piano roll khi cần so.",
+  "minutes": [
+    4,
+    13,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.05",
+      "why": "Lần đúng một đường giữa nền.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "F01.01",
+      "why": "Giữ mạch đếm khi gõ lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ cao độ và chỉ gõ, còn dấu hiệu nào giúp nhận ra ý riêng của bạn?",
+  "explain": "Một mô-típ là mẩu ý bạn có thể nhận ra khi nó trở lại. Khoảng chờ, điểm nhấn và hướng đi có thể cùng tạo dấu riêng. Thử tách từng dấu hiệu để kiểm điều tai đang dùng.",
+  "principles": [
+    "Tiết tấu thể hiện qua thời điểm vào, kéo dài và nghỉ. Đường nét cho biết các nốt đi lên, đi xuống hay đứng yên. Giữ đường nét không bắt buộc giữ đúng độ lớn từng bước.",
+    "Một thay đổi ở cuối nghe có quan hệ với đầu nếu người nghe đã kịp nhận ra dấu chung. Bật lại nền để kiểm vì chính nền lặp cũng có thể làm hai ý xa nhau nghe như một cặp."
+  ],
+  "example": "Khi gõ trên bàn, bạn nhận ra lần trở lại nhờ một khoảng chờ đặc biệt. Sau khi lấp khoảng ấy, hai lần vẫn đi cùng hướng nhưng khó nhận nhau. Giữ khoảng chờ là một giả thuyết đáng thử hơn việc thêm tiếng mới.",
+  "exception": "Một tiết tấu quá quen có thể phù hợp với nhiều câu. Nếu gõ gì cũng thấy giống, cần kiểm thêm hướng tại một điểm đặc trưng.",
+  "steps": [
+    {
+      "action": "Gõ lại ý của bạn khi không nhìn lưới. Trong Piano roll đánh dấu khoảng chờ hoặc điểm nhấn bạn nhận ra và chỉ hướng phần kết.",
+      "check": "Gõ lần thứ hai vẫn chỉ đúng chỗ đó so với mạch đếm.",
+      "undo": "Nếu gõ dài quá dễ quên, rút ý đến phần ngắn nhất còn phân biệt được."
+    },
+    {
+      "action": "Chép sang vùng riêng, giữ mọi vị trí ngang, độ dài và lực. Thay cao độ ở kết theo ý bạn. Nghe hai lần liền, sau đó bỏ thử dấu chung trên bản phụ.",
+      "check": "Chỉ nơi bắt đầu khác và điều mất đi khi bỏ dấu chung.",
+      "undo": "Nếu vẫn giống hệt, nghe riêng phần kết. Kiểm bản sao có đang dùng chung dữ liệu với bản đầu."
+    }
+  ],
+  "checkpoint": "Gõ cả hai không ngân. Chúng còn cùng tiết tấu không? Ngân riêng kết để xác nhận có thay đổi thực.",
+  "compare": "Cùng tiếng, cùng tốc độ, tắt nền khi thử nhận diện rồi bật lại. Giữ thay đổi đủ rõ để mô tả mà vẫn gõ hoặc chỉ được một dấu chung.",
+  "vary": "Thay vì giữ thời điểm, giữ chuỗi hướng đi rồi phân bố lại các khoảng nghỉ. Nêu bản nào dễ nhớ hơn sau khi ngừng một lúc.",
+  "problems": [
+    {
+      "sign": "Hai lần nghe rời nhau",
+      "test": "Gõ không cao độ và so điểm phát đầu tiên bị xê dịch. Nếu trùng hết, kiểm nhấn và hướng mở đầu.",
+      "remedy": "Trả lại riêng một dấu đã mất. Nghe với nền tắt để tránh lấy sự lặp của đệm làm bằng chứng."
+    },
+    {
+      "sign": "Nghe như lặp nguyên xi",
+      "test": "Hát hai phần kết rồi đặt cạnh nhau trên lưới. Kiểm nốt đổi có bị bè khác che.",
+      "remedy": "Nếu thay đổi chỉ nghe khi tách, làm rõ nó bằng khoảng trống ở đệm, thử lại trước khi viết lại cả câu."
+    }
+  ],
+  "hints": [
+    "Bạn nhớ được điều gì khi không ngân nốt nào?",
+    "Đảo thứ tự hai lần, gõ phần chung và dừng ngay lúc nghe thấy khác.",
+    "Trả nguyên nhịp vào và chỗ nghỉ của ý đầu, chỉ thay hướng phần kết rồi nghe khi tắt đệm."
+  ],
+  "assignment": "Từ một ý mới của chính bạn, tạo một lần trở lại có kết khác. Chứng minh một dấu riêng còn nguyên bằng cách thử bỏ nó rồi quyết định có trả lại không.",
+  "output": "Giữ ý gốc, biến thể và ghi kết quả khi thiếu dấu nhận diện.",
+  "evidence": [
+    "Dấu nhận diện gõ hoặc chỉ được và nơi kết đổi",
+    "Điều xảy ra khi bỏ dấu đó lúc tắt đệm"
+  ],
+  "marker": "Mốc nghe · điểm nhận ra ý cũ trước kết mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Nhận ra ý do mình làm dễ hơn nhận ra ý của người khác. Lời mô tả không chứng minh mọi người đều nhớ.",
+  "recheck": "Nghỉ một lát rồi nghe không nền, gõ lại trước khi mở lưới kiểm.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Gọi đúng dấu chung",
+      "levels": [
+        "Chỉ nói giống",
+        "Chỉ một chỗ chung trên hình",
+        "Tái hiện dấu và thử bỏ để nghe tác dụng",
+        "Phân biệt nhận ra nhờ nền hay nhờ chính câu"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Biến đổi có chủ ý",
+      "levels": [
+        "Chép nguyên",
+        "Đổi nhưng mất dấu",
+        "Giữ một dấu và nghe rõ khác biệt ở kết",
+        "Đổi sang giữ hướng thay vì giữ tiết tấu vẫn có liên hệ"
+      ]
+    }
+  ],
+  "recall": "Không xem bản cũ, gõ lại dấu bạn nhớ, tự nghĩ một kết khác rồi mở bản cũ đánh dấu chỗ trí nhớ đã thay đổi.",
+  "week": "Trong một đoạn mới hãy để ý trở lại ở một tiếng khác, giữ hướng nhưng đổi khoảng chờ. Kiểm bằng cách trả về cùng tiếng và nghe lại.",
+  "onward": "Dùng lần trở lại làm ứng viên cho vế đáp rồi tìm chỗ lấy hơi ở F03.07.",
+  "source": "Phân tích mô-típ qua tiết tấu và đường nét trên ý do người học tự tạo.",
+  "review": "Cùng nền dễ cho cảm giác họ hàng giả. Tách nền rồi bỏ thử dấu chung để người học chọn phần cần giữ.",
+  "version": 91
+}

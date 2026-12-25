@@ -1,0 +1,121 @@
+{
+  "id": "A06.07",
+  "problem": "Bật thêm một đường gửi vang thì tiếng như qua ống dù từng nhánh nghe đầy. Có phần trực tiếp nào trở về trễ không?",
+  "input": "Một nguồn tự có gửi tới một insert hiệu ứng và còn đường trực tiếp. Lưu sơ đồ gốc, chọn tiếng có đầu rõ cùng một đoạn ngân.",
+  "alternative": "Không cần hai mic. Dùng hai tuyến từ cùng nguồn trong bản sao. Nếu có mỗi bản tổng, ghi mốc nghi ngờ và chuẩn bị phiên có thể tắt nhánh trước khi xác nhận lỗi.",
+  "minutes": [
+    6,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.04",
+      "why": "Theo dõi nhánh song song.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.06",
+      "why": "Nghe tổng và hiệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.06",
+      "why": "Kiểm độ trễ qua nhiều cao độ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu phần khô dư trở về hoàn toàn đồng thời và cùng dấu với gốc, nó gây thay đổi gì khác với khi trễ một ít?",
+  "explain": "Khi cộng hai bản gần giống có một bản chậm hơn, các vùng tăng và giảm có thể lặp dọc phổ như răng lược. Trễ cố định làm một số chu kỳ lệch gần nửa vòng và số khác gần trùng nhau.",
+  "principles": [
+    "Với hai bản y hệt cùng mức cùng cực, một bản trễ 1 ms, đáy đầu theo mô hình ở 500 Hz, khoảng giữa các đáy là 1.000 Hz. Công thức đáy đầu là 1 chia hai lần độ trễ tính theo giây.",
+    "Phần vang thật có nhiều phản xạ khác nhau. Không suy độ trễ một plugin chỉ từ một chỗ hụt. Tín hiệu khô trùng hoàn toàn và đồng thời chỉ cộng mức nếu đường sau còn tuyến tính."
+  ],
+  "example": "Nhánh vang đang trả cả Dry trong khi nguồn đi thẳng tới Master. Trên bản thử tắt Dry ở nhánh, giữ phần vang và bù lại mức nghe. Nếu bớt rỗng, kiểm thêm các khe khác có trộn đường khô vào sau hiệu ứng không.",
+  "exception": "Một hiệu ứng tạo màu bằng trễ ngắn cố tình tạo răng lược. Bỏ nó có thể phá chuyển động. Nêu vùng muốn giữ hiệu ứng và nơi lời cần đứng vững.",
+  "steps": [
+    {
+      "action": "Vẽ nguồn, đường trực tiếp, đường gửi, núm pha trên plugin và khe, điểm cộng. Tắt riêng đầu ra từng đường, giữ cấp tín hiệu vào nhánh.",
+      "check": "Biết phần khô có mặt bao nhiêu lần và khi nào màu rỗng xuất hiện.",
+      "undo": "Nếu tắt nguồn làm mất luôn nhánh, kiểm lại bằng tắt riêng đường trực tiếp đến tổng trên bản sao."
+    },
+    {
+      "action": "Giữ phiên A. Ở B đưa nhánh về chỉ hiệu ứng nếu mục tiêu là vang thuần, so khi bù mức. Nếu đã thuần, thử bỏ một tầng gây trễ trên nhánh, ghi cả thay đổi màu.",
+      "check": "Xác định thao tác nào tác động khi hai đường cùng mở.",
+      "undo": "Nếu tắt plugin đồng thời thay bù trễ, chưa quy được nguyên nhân riêng. Kiểm thêm trạng thái trung tính hoặc bản in cùng gốc."
+    },
+    {
+      "action": "Nghe ba trạng thái riêng, cộng, gộp mono qua hai cao độ và đoạn chuyển. Hoàn tác rồi thử lại bước hiệu quả nhất.",
+      "check": "Hiệu quả lặp được và không chỉ tốt ở một nốt.",
+      "undo": "Nếu chỉ mono một nhánh đã mỏng, xử lý độ rộng của nhánh đó trước khi dời đường trực tiếp."
+    }
+  ],
+  "checkpoint": "Nếu thay tỷ lệ Dry làm bản bớt to, bằng chứng nào còn ủng hộ nghi ngờ lọc răng lược sau bù?",
+  "compare": "So gốc và bản thử cùng mức ở phần đầu và thân. Chuyển Gốc sang Mid tại mốc nhớ nếu có stereo. Dừng khi đường gây thay đổi đã rõ hoặc đánh dấu chỉ mới có tương quan.",
+  "vary": "Thử giảm mức nhánh thay vì loại hẳn khi màu trễ là chủ ý, kiểm mốc lời.",
+  "problems": [
+    {
+      "sign": "Tuyến riêng bình thường, tổng rỗng",
+      "test": "Kiểm Dry trong plugin và tỷ lệ pha của khe Mixer.",
+      "remedy": "Chỉ giữ một đường trực tiếp cho phép thử, bù mức rồi nghe lại thân."
+    },
+    {
+      "sign": "Tắt nhánh vẫn mỏng",
+      "test": "Kiểm phần mở rộng của kênh gốc và đường sao ngoài Mixer.",
+      "remedy": "Rà lại đường khô trước, nghe một kênh rồi so khi gộp."
+    },
+    {
+      "sign": "Bỏ một plugin nghe khác hẳn",
+      "test": "So mức, tín hiệu khô và thay đổi màu cùng lúc bypass.",
+      "remedy": "Ghi biến chưa tách và thử trạng thái trung tính nếu có, tránh nhập bù trễ theo phỏng đoán."
+    }
+  ],
+  "hints": [
+    "Màu rỗng xuất hiện ở lần cộng nào?",
+    "Khe đang trả lại bao nhiêu phần trực tiếp?",
+    "Giữ đường gửi hoạt động và chỉ ngắt đường trực tiếp về tổng."
+  ],
+  "assignment": "Rà một nhánh gửi ở hai mốc nguồn. So gốc với bản thay đổi đúng một điểm nghi ngờ. Tách tăng mức do bản khô dư khỏi dấu phụ thuộc thời gian và nêu điều chưa chứng minh.",
+  "output": "Nộp cặp WAV tổng cùng vùng, lưu sơ đồ các nhánh và kết quả nghe khi chỉ giữ từng đường.",
+  "evidence": [
+    "Đường trực tiếp, gửi và nơi cộng",
+    "Biến thử và phần chưa cô lập",
+    "Hai mốc khi riêng, cộng, mono và quyết định"
+  ],
+  "marker": "Mốc nghe · đầu rõ và thân kéo dài ở hai cao độ hoặc hai cú",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Dải phổ rộng có thể che răng lược hẹp. Hai tệp tổng chưa xác nhận độ trễ plugin hay số đường khô.",
+  "recheck": "Trả thiết lập cũ rồi lặp đúng một thay đổi, nghe ở mức gần nhau. Ghi chỗ dấu biến mất hoặc vẫn còn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tìm tuyến nhân bản",
+      "levels": [
+        "Tắt nguồn thay vì tách nhánh",
+        "Nghe riêng được phần trả",
+        "Chỉ ra điểm cộng, phần khô và đường qua khe",
+        "Vẽ lại được tuyến có nhiều đường trả và tìm đường dư ở dự án khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm nghi ngờ lọc răng lược",
+      "levels": [
+        "Gọi mọi đổi màu là triệt pha",
+        "Phát hiện lúc cộng đổi tiếng",
+        "Bù mức, so hai mốc và tách hiện tượng có sẵn ở nhánh",
+        "Phát hiện điều kiện cản kết luận khi plugin đổi cả màu lẫn độ trễ"
+      ]
+    }
+  ],
+  "recall": "Dùng nhánh trễ khác trên một nguồn mới. Nộp cặp trước sau và ghi khi nào muốn giữ một phần hiệu ứng răng lược.",
+  "week": "So hai đường cùng nguồn hoặc hai mic được phép nếu có. Nộp cặp tổng, kiểm đường riêng và nêu vì sao hai mic có thể không tuân mô hình hai bản giống hệt.",
+  "onward": "A06.08 chuyển từ kiểm bất thường đường tiếng sang thiết kế chuyển mức theo câu.",
+  "source": "Sơ đồ Mixer tự vẽ cùng phép cộng mô hình hai tín hiệu trễ.",
+  "review": "Không tự nhận đã đo chính xác thời gian trễ nếu chỉ nghe đổi màu sau thao tác bypass.",
+  "version": 91
+}

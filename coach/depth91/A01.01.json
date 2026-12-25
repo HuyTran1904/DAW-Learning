@@ -1,0 +1,117 @@
+{
+  "id": "A01.01",
+  "problem": "Mỗi khi bạn đổi nền để câu hát thú vị hơn, từ quan trọng nhất lại nghe như chưa đến nơi. Trước khi tái hòa âm, hãy chọn điều cần giữ nguyên trong cách người nghe cảm nhận câu.",
+  "input": "Lead của chính bạn có lời hoặc trọng âm rõ cùng nền tách được. Giữ bản gốc và đánh dấu một chỗ dừng, một chỗ đi qua.",
+  "alternative": "Không có bản thu giọng thì dùng lead tự viết trên Piano roll. Gõ theo âm tiết tưởng tượng và ghi chưa xác minh độ rõ lời thật.",
+  "minutes": [
+    5,
+    15,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.07",
+      "why": "Nghe một nốt đổi vai khi nền đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.08",
+      "why": "Biết tốc độ đổi nền ảnh hưởng lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.05",
+      "why": "Nhận trọng âm của câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nốt ngân lâu nhất có nhất thiết là nốt cần giữ quan hệ hòa âm cũ không?",
+  "explain": "Một nốt ngắn mang chữ nhấn có thể quan trọng hơn một nốt dài làm cầu sang ý mới. Thời lượng là một dấu hiệu, cần xét cả nhịp, lời và cảm giác tới đích.",
+  "principles": [
+    "Nốt neo là điểm bạn chọn bảo vệ trong lần thay nền. Có thể giữ vai ổn định, giữ sức căng đang đợi giải hoặc chỉ giữ độ nổi. Giữ nguyên cao độ lead chưa chắc giữ được các quan hệ ấy.",
+    "Vạch ranh giữa điểm neo và phần được phép thay. Một nốt lướt thường nhận hướng từ đường đi hai phía. Đặt hợp âm mới ngay dưới nó có thể biến bước lướt thành điểm nhấn cạnh tranh."
+  ],
+  "example": "Một từ ngắn kết ý rơi trước nốt ngân trang trí. Thử thay nền ở nốt ngân nhưng giữ quan hệ bass với từ kết. Nếu câu vẫn chốt đúng chữ và phần ngân mở ra được ý kế, chọn đó làm vùng tự do thay vì đóng băng mọi nốt dài.",
+  "exception": "Một điểm neo có thể chủ đích cần bất ổn. Nếu biến nốt treo thành âm ổn định sớm, người nghe mất lý do chờ phần đáp dù giai điệu vẫn đúng.",
+  "steps": [
+    {
+      "action": "Trong Playlist tắt nền và nghe trọn lead. Gõ trọng âm trước khi mở Piano roll. Ghi điểm muốn nghỉ, điểm muốn đi tiếp và một nốt có thể lướt.",
+      "check": "Có ít nhất hai vai khác nhau kèm dấu theo tai, chưa dựa vào tên hợp âm.",
+      "undo": "Nếu mọi nốt đều quan trọng, thử nói câu theo nhịp tự nhiên hoặc ngân đường chính bỏ trang trí trên lượt thử."
+    },
+    {
+      "action": "Trả bass trước rồi từng bè giữa. Ở mỗi dấu ghi nốt lead đang thuộc hợp âm, tạo màu hay muốn chuyển tiếp và điều bạn cần giữ.",
+      "check": "Có thể giải thích một quan hệ đổi khi thêm bè dù lead giữ nguyên.",
+      "undo": "Nếu chưa nhận ra đích, nghe từ trước điểm đó tới sau khi giải, bỏ bè cao dễ hút chú ý."
+    },
+    {
+      "action": "Trong pattern nền riêng thử trì hoãn một lần đổi dưới nốt lướt. Giữ lead nguyên, so với bản trì hoãn ngay dưới neo.",
+      "check": "Nhận ra chỗ đổi nào tác động đến lời hoặc sự chờ đợi.",
+      "undo": "Nếu hai phép thử đổi cả nhịp lead, trả clip gốc và chỉ tác động nốt đệm ở bản sao."
+    }
+  ],
+  "checkpoint": "Khi bỏ bè giữa, điểm nghỉ đổi chỗ hay chỉ mất màu? Điều nào trên sơ đồ cần ghi là ràng buộc?",
+  "compare": "Cân hai nền, nghe từ cùng phần lấy đà mà không nhìn nốt. Dừng khi giải thích được một neo phải giữ và một vùng thật sự có thể thử.",
+  "vary": "Đổi mục tiêu từ giữ cảm giác chốt sang giữ một câu hỏi chưa khép. Sửa tiêu chí neo, không sửa giai điệu.",
+  "problems": [
+    {
+      "sign": "Đánh dấu mọi nốt thành neo",
+      "test": "Thử ngân lại chỉ những điểm khiến lời đổi nghĩa hoặc câu đổi hướng.",
+      "remedy": "Bỏ một lần đổi nền dưới đường lướt rồi kiểm câu còn nhận diện được không."
+    },
+    {
+      "sign": "Giữ đúng nốt mà câu mất đích",
+      "test": "So lead với bass riêng rồi thêm bè sát nhất.",
+      "remedy": "Trả quan hệ cũ tại điểm đến, chỉ đổi bên cạnh và nghe lại từ trước nhấn."
+    },
+    {
+      "sign": "Không nghe ra lúc neo đổi vai",
+      "test": "Kéo dài vùng nghe qua cả câu trả lời và thử dừng ngay sau dấu.",
+      "remedy": "Nếu vẫn chưa rõ, ghi neo tạm theo trọng âm và điều phải kiểm thêm với lời."
+    }
+  ],
+  "hints": [
+    "Bạn mong người nghe nghỉ ở âm nào?",
+    "Nghe một lần chỉ có bass và lead rồi thêm đúng bè gần nhất.",
+    "Giữ nền dưới một trọng âm, trì hoãn đổi ở nốt đi qua và kiểm toàn câu."
+  ],
+  "assignment": "Lập bản đồ cho một lead tự có. Chọn một điểm phải giữ quan hệ, một điểm được phép đổi và thử làm ngược giả thuyết của bạn. Ghi lợi hại khi trả nền.",
+  "output": "Lưu phiên có dấu cùng bản gốc và bản thử không đổi lead. Ghi rõ cơ sở theo lời hoặc theo nhạc cụ.",
+  "evidence": [
+    "Nốt, chữ hoặc nhấn, vai với bass và điều phải giữ",
+    "Vùng được đổi, phép thử ngược và cảm giác khi trả bè"
+  ],
+  "marker": "Mốc nghe · một điểm neo và một âm đi qua với cả hai phía của câu",
+  "media": "optional",
+  "required": [],
+  "limit": "Bản đồ nêu cách nghe có chủ đích, không chứng minh mọi người nghe cùng một điểm đến. Bản không lời chưa kiểm được thanh điệu và nghĩa.",
+  "recheck": "Ngân lại khi tắt màn hình, dừng trước và sau neo rồi kiểm bản thử có làm đổi nơi muốn nghỉ không.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Định vị neo",
+      "levels": [
+        "Chỉ chọn nốt dài",
+        "Nhận một trọng âm",
+        "Đối chiếu lời hoặc nhấn với bass và bè giữa",
+        "Giữ được một neo căng chứ không chỉ âm ổn định"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giới hạn tái hòa âm",
+      "levels": [
+        "Cấm đổi toàn câu",
+        "Chỉ một vùng thử",
+        "Nêu quan hệ cần giữ và kiểm bằng phép thử ngược",
+        "Thay giới hạn khi ý nghĩa câu thay đổi"
+      ]
+    }
+  ],
+  "recall": "Trên lead gần như toàn nốt ngắn, tìm neo bằng trọng âm và khoảng nghỉ. Kiểm một thay đổi ngay dưới neo so với dưới nốt lướt.",
+  "week": "Dùng cùng một cao độ lặp ở hai câu khác ý. Chọn nơi cần chốt và nơi cần kéo dài chờ đợi, thử đổi nền rồi ghi quan hệ thực sự phải bảo vệ.",
+  "onward": "A01.02 thử dẫn tới một đích tạm trong vùng đã cho phép đổi.",
+  "source": "Bản đồ trọng âm của lead do người học sở hữu và thử tách bass, bè giữa trong Playlist.",
+  "review": "Phân biệt giữ nốt với giữ chức năng, không gán mọi nốt dài là neo.",
+  "version": 91
+}

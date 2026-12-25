@@ -1,0 +1,110 @@
+{
+  "id": "I03.05",
+  "problem": "Muốn câu sau có lực, bạn tăng số cú lẫn số lớp. Bản mới nghe to nhưng không rõ nó đang đầy hơn, gấp hơn hay chỉ che mất lời.",
+  "input": "Một đoạn tự làm có số ô cố định, một phần nhịp tách được và một bè có thể ngân. Dùng lại những nguồn sẵn có trong bài.",
+  "alternative": "Chỉ có một nhạc cụ, dùng hai đường cùng tiếng để thử thêm cú và thêm phần giữ. Chưa kiểm ảnh hưởng khi thay màu nguồn.",
+  "minutes": [
+    4,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.04",
+      "why": "Nghe hai bè hoạt động.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.04",
+      "why": "Loại ảnh hưởng của mức khi so đoạn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Giữ nguyên số ô và tốc độ có đồng nghĩa năng lượng cảm nhận không đổi?",
+  "explain": "Không. Nhiều đầu âm thường kéo sự chú ý theo nhịp, còn âm giữ có thể làm nền đầy mà không khiến người nghe gõ nhanh hơn.",
+  "principles": [
+    "Mật độ theo thời gian mô tả số lần có sự kiện mới trong một vùng. Độ dày cùng lúc liên quan tới bao nhiêu đường còn vang chồng. Đếm riêng đầu âm và lớp còn nghe để phân biệt hai việc.",
+    "Đếm ở cùng một khoảng và kiểm bằng tai. Thêm bè giữ vẫn có ít nhất một đầu mới. Ghi cả thay đổi phụ ấy và đừng quy toàn bộ cảm giác cho số lượng."
+  ],
+  "example": "Một câu đáp cần thêm lực đẩy. A cho nhịp bận hơn trên nguồn cũ. B đưa một nền ngân vào sau nhấn. Nếu A làm khó nhắc lời còn B lấp khoảng thở, thử dời thay đổi sang nửa sau câu đáp hoặc giữ gốc.",
+  "exception": "Khi nhiều lớp chen vào cùng vùng, bớt một bè có thể khiến đường còn lại nghe rộng hơn và rõ hướng hơn dù mức tổng giảm.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn cùng vùng có lead và khoảng nghỉ. Ghi số đầu của hàng thử và số vai đang vang ở giữa khoảng, giữ nguyên số ô.",
+      "check": "Nói được đang đếm điều gì mà không nhầm số kênh với số cú.",
+      "undo": "Nếu đuôi dài làm khó đếm, cô lập từng nguồn để xác nhận lúc còn nghe."
+    },
+    {
+      "action": "Tạo A chỉ thay nhịp đánh của một hàng. Tạo B từ gốc, đưa một bè ngân có sẵn trong bài vào vùng ấy, không đổi hàng nhịp.",
+      "check": "Một bản tăng số lần chạm chủ yếu, bản kia tăng phần chồng kéo dài.",
+      "undo": "Nếu đổi cả hòa âm ngoài ý, chọn nốt đã có trong nền hoặc ghi rõ màu mới ảnh hưởng."
+    },
+    {
+      "action": "Cân mức nghe hai bản rồi gõ theo một lượt và nhắc câu chính lượt khác. Kiểm khoảng trống trước câu sau.",
+      "check": "Biết bản nào tạo chuyển động, bản nào tăng độ đầy và khi nào mất chữ.",
+      "undo": "Nếu cả hai quá bận, thử bớt một vai trên bản riêng rồi nghe lại."
+    }
+  ],
+  "checkpoint": "Bạn muốn người nghe gõ nhiều hơn hay cảm thấy không gian được lấp? Nếu chỉ nghe lớn hơn, cân lại theo vùng chung.",
+  "compare": "Nộp hai bản cùng số ô và vùng xuất, cùng lead. So mỗi bản với gốc sau khi cân, giữ nhịp nghe và mức gần nhau, không lấy đỉnh bằng nhau làm bằng chứng.",
+  "vary": "Làm chỗ mở rộng bằng cách giảm số lớp đồng thời, giữ nguyên tổng thời gian và nhịp chính.",
+  "problems": [
+    {
+      "sign": "Câu chính chìm ở cả hai",
+      "test": "Tắt từng thay đổi trước và sau âm tiết nổi, nghe chỗ nào lời trở lại.",
+      "remedy": "Chỉ cho phần tăng hoạt động vào nửa sau câu đáp rồi kiểm lần vào kế."
+    },
+    {
+      "sign": "Không nghe khác độ đầy",
+      "test": "So riêng giữa hai đầu âm, kiểm bè ngân có tắt sớm hoặc bị che.",
+      "remedy": "Thử kéo dài trong bản sao. Nếu chỉ nghe ở solo, ghi mức độ ảnh hưởng thấp và giữ gốc nếu cần."
+    }
+  ],
+  "hints": [
+    "Điều mới xuất hiện ở cú chạm hay khoảng giữa hai cú?",
+    "Đếm riêng số đầu âm và lớp còn ngân tại cùng mốc.",
+    "Trả nhịp về gốc rồi chỉ để một bè giữ, so với bản chỉ thay hoạt động của hàng nhịp."
+  ],
+  "assignment": "Thay đổi năng lượng một câu mà giữ số ô, tốc độ và lead. So một cách đổi mật độ nhịp với một cách đổi độ dày cùng lúc, chỉ ra tác dụng phụ ở lời hoặc nhấn chính.",
+  "output": "Xuất WAV A và B cùng vùng, giữ gốc và ghi cách đếm tại một khoảng chung.",
+  "evidence": [
+    "Đầu âm và lớp còn vang ở mốc so",
+    "Sức đẩy, độ đầy và dấu hiệu câu chính còn rõ"
+  ],
+  "marker": "Mốc nghe · giữa hai cú và đầu câu liền sau",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Số cú và số lớp không tự đo năng lượng cảm nhận. Khác biệt về màu, độ dài và độ lớn vẫn có thể ảnh hưởng.",
+  "recheck": "Nghe đảo thứ tự khi không nhìn, gõ rồi nhắc lại câu chính trước khi đọc số đếm.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Phân biệt hai loại mật độ",
+      "levels": [
+        "Đếm kênh",
+        "Nhận bản bận",
+        "Đếm và nghe riêng cú mới với lớp đang vang",
+        "Nêu được khi thêm bè cũng thay số cú"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn năng lượng phù hợp",
+      "levels": [
+        "Chọn to nhất",
+        "Có hai bản",
+        "Cân mức và bảo vệ câu trong cùng số ô",
+        "Tìm phương án bớt lớp khi cả hai lấn lời"
+      ]
+    }
+  ],
+  "recall": "Dùng đoạn khác làm hai bản cùng độ dài, một giảm số cú và một giảm lớp giữ. Chọn cách mở chỗ cho giọng mà không mất đà.",
+  "week": "Ở phần đầu rất thưa, tạo lực vào đích bằng cách đổi nhịp ở một bản, đổi thời lượng chồng của lớp có sẵn ở bản kia. Không đưa nguồn mới vào bài.",
+  "onward": "Giới hạn không thêm nhạc cụ sẽ được giữ khi viết lại cả phiên khúc hai ở I03.06.",
+  "source": "So cửa sổ thời gian cố định ở hai bản Playlist, kiểm bằng gõ và theo câu dẫn.",
+  "review": "Mật độ đầu âm khác độ dày cùng lúc. So cả tác dụng dưới lời và phần giữa các cú.",
+  "version": 91
+}

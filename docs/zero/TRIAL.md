@@ -11,11 +11,11 @@
 
 ## Đề tương đương
 
-| Nhóm | Buổi đầu | Sau ít nhất 48 giờ | Sau một tuần |
-|---|---|---|---|
-| Mới | Mở dự án, tìm lỗi im khi chuyển cách phát, xuất và mở lại WAV | Tệp khác, kiểm vùng phát và điểm vào | Dự án trống mới, đổi đường ra của kênh rồi tự phục hồi và giao |
-| Hay dừng ở vòng | Dùng vòng riêng, đổi vai ở đoạn sau và chốt kết | Ý mới, đổi người dẫn và cách tạo tương phản | Ý mới khác, mở bằng nền, tự sửa chỗ nối và kiểm đuôi |
-| Đã có sản phẩm | Giữ lead, thử hai cách làm điệp khúc mở | Đổi chất liệu, giữ bass và giới hạn bè đệm | Đổi brief, sửa độ rõ, giao lại bản ngắn và bản không giọng |
+| Nhóm | Đầu vào trước học | Ngay sau học | Sau ít nhất 48 giờ | Sau một tuần |
+|---|---|---|---|---|
+| Mới | Mở một tệp hợp lệ, chỉ cách dừng và tìm tín hiệu cuối trên bản thử bị tắt kênh | Mở dự án, tìm lỗi im khi chuyển cách phát, xuất và mở lại WAV | Tệp khác, kiểm vùng phát và điểm vào | Dự án trống mới, đổi đường ra của kênh rồi tự phục hồi và giao |
+| Hay dừng ở vòng | Phát triển một vòng khác thành bài có vào, đổi và kết, bảo vệ hai quyết định cùng một lớp bỏ đi | Dùng vòng riêng, đổi vai ở đoạn sau và chốt kết | Ý mới, đổi người dẫn và cách tạo tương phản | Ý mới khác, mở bằng nền, tự sửa chỗ nối và kiểm đuôi |
+| Đã có sản phẩm | Từ brief lời rõ nhưng nền dày, giao thử rồi nhận yêu cầu giữ một lớp cũ và so tác dụng phụ | Giữ lead, thử hai cách làm điệp khúc mở | Đổi chất liệu, giữ bass và giới hạn bè đệm | Đổi brief, sửa độ rõ, giao lại bản ngắn và bản không giọng |
 
 Giữ quỹ thời gian và điều kiện nghe tương đương trong từng nhóm. Không mở lời giải trước lượt độc lập. Dùng nguồn tự làm hoặc có quyền, không nhập MIDI đáp án. Cho phép xin gợi ý, ghi nhận mức cao nhất và số lần mở. Nếu dùng thay thế, ghi rõ phần nào chưa kiểm. Không gán kết quả cho buổi chưa diễn ra.
 
@@ -39,3 +39,26 @@ Dùng bản thử tách khỏi thư viện chính. Ghi cho từng bước mã t�
 | Loop tám ô tự viết | Xuất WAV A và MIDI riêng bass kênh 2, kick 36 kênh 10. Dời một đầu nốt bass, xuất B cùng vùng. Nghe solo, ghép và toàn bài | Ghi mốc trước khi đo, có dấu sớm/trễ đúng chiều và giữ được A nếu hợp ý | Thiếu tempo, đổi kick, chênh vùng, nốt mới ngoài cửa sổ | |
 | Giọng hoặc lead riêng | Giữ phần chính, viết hai nền, xuất A/B, so mono và bỏ một lớp. Nộp cặp, nhận yêu cầu mô phỏng, sửa và xuất C | Ghi hai mốc, hai cách giải, đánh đổi, bản bảo vệ | Đổi tempo, lẫn tệp, lead bị che hoặc gợi ý tính nhầm lượt | |
 | Ba tác phẩm độc lập | Khóa bản đầu, thay yêu cầu, giao lại EP vào thư mục thử, đối chiếu manifest, mở bằng phiên sạch | Tìm đủ nguồn, đúng thứ tự, phiên bản và credit, nghe đầu cuối | Đường dẫn về thư mục cũ, thiếu quyền, thiếu plugin, đếm trùng một bài | |
+
+### Bổ sung 9.1 · kiểm độc lập
+
+Ghi cho từng mốc trước học, ngay sau, sau 48 giờ và sau 7 ngày tính từ tự kiểm đầu. Tách tín hiệu học viên báo và điều người quan sát kiểm được. Mỗi nhóm ghi số bắt đầu ___, hoàn thành ___, bỏ dở ___, lý do nếu tự nguyện ___, thời gian tự làm ___, bước đầu cần trợ giúp ___, số lần can thiệp ___, gợi ý cao nhất ___, lỗi tự tìm ___, bằng chứng sửa ___, giới hạn thiết bị ___ và quyết định khác khi đổi đề ___. Không điền kết quả cho người vắng. Ghi nhận xét của người nghe độc lập trên phiếu riêng.
+
+| Bài | Đầu vào và thao tác bổ sung | Cần quan sát | Khôi phục khi sai | Kết quả |
+|---|---|---|---|---|
+| F04.02 | Pattern cá nhân, kéo một cột lực, hoàn tác, kéo mép phải, đổi nguồn | Mép trái cố định, ghi màu và đuôi riêng, chấp nhận nguồn không phản ứng | Đóng bản thử, dùng lại gốc | |
+| I08.10 | Bốn tác phẩm đã có và dự án trống, đặt hạn, xuất hai phương án, nghỉ, nghe ba mốc | Năm mã riêng có thể tìm lại từ bảng kê, một sửa quan trọng hoặc lý do trả A | Quay về A và so vùng xuất trên bản sao | |
+| A06.05 | Đoạn có trầm phình và mốc sạch, so gốc, tự động hóa và nếu có thì LOW trong Maximus | Cân mức, kiểm trung tính, giọng, thân bass, lực kick, ghi edition và giới hạn | Bỏ qua plugin, trở về bản sao chưa sửa, tách kết quả chọn phương pháp khỏi thao tác | |
+| R05.10 | Trên gói thử đổi thứ tự và bổ sung bản không giọng sau khi đã giao lần đầu | Theo đường tương đối, phát lại hai chỗ nối, ghi chi phí và phần bị chặn | Trả thứ tự cũ từ bảng kê, giữ cả hai phiên bản | |
+
+### Thực hành liên học phần trên PC
+
+Dùng dự án riêng và ghi phiên bản FL Studio, mã phiên làm việc, thiết bị, dấu hiệu nghe, điều chưa kiểm được và cách thử lại. Không ghi danh tính hay chép tệp học viên vào báo cáo.
+
+| Bài | Chuẩn bị và kiểm | Kết quả mong đợi | Cách trở về | Kết quả thực tế |
+|---|---|---|---|---|
+| F01.10–F02.10 | Hai vòng tự làm, tắt click rồi trả lại, đổi âm vực của nốt trụ ở bản riêng | Chỉ được chỗ tay lạc và nơi cao độ đổi nhưng vai vẫn giữ hoặc mất | Mở lại mẫu ban đầu, so hai mốc từ giữa | |
+| F03.10 | Hai cách xếp dưới cùng câu hỏi đáp, tắt rồi trả bass, xuất WAV | Chỉ đúng hướng bè trên từng cách và nghe lại từ giữa qua biên | Trở về cách xếp gốc, kiểm từng bè và vùng xuất | |
+| F04.08–10 | Tách một lần dùng mẫu, thử lực và thời điểm riêng, nghe bốn lượt | Chỉ một lần đổi, mốc cần giữ không lệch, WAV vào đúng một lần ở biên | Mở bản trước tách, so mã mẫu và mép nốt | |
+| F05.03–10 | Hai nguồn qua nhóm, một kênh ngoài, nghe nhỏ và gộp mono trên bản thử, mở lại năm dự án | Hạ nhóm không đổi kênh ngoài, bản giao đã trả stereo, năm mục tiêu tra được từ mã | Trả đường gửi, mức cũ và nguồn gốc, thử lại qua đường sạch | |
+| P01.10 | Phiếu nguồn, vòng có trước và ba mốc theo câu riêng. Giữ nguồn ngoài bản demo | Tìm được hai cách phát triển ở mốc khó, giải thích thay đổi bằng tai, không lệ thuộc chi tiết nguồn | Đóng nhánh thử, trở lại vòng cũ và chỉ giữ ghi chú vai | |

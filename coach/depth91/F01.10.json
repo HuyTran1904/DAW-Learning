@@ -1,0 +1,132 @@
+{
+  "id": "F01.10",
+  "problem": "Bạn biết phách một vì vừa nhìn Playlist. Người nghe mở từ giữa vòng có tìm được nó khi có khoảng nghỉ không?",
+  "input": "Dự án riêng trống hoặc bản sao, tiếng do bạn chọn, thời gian cho hai cách đặt điểm tựa. Tự quyết định độ dài vòng và vị trí im.",
+  "alternative": "Không cần người nghe khác. Bắt đầu ở vài vị trí không nhìn thước sau khi nghỉ. Dùng chuột nhập ý của bạn thay đàn. Đánh dấu tự thử.",
+  "minutes": [
+    5,
+    20,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.02",
+      "why": "Tạo điểm tựa bằng tương phản.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.04",
+      "why": "Giữ thời gian lúc nghỉ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.05",
+      "why": "Dựng vòng không hụt phách.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.09",
+      "why": "Sửa một yếu tố rồi đối chứng.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu vào được từ đầu nhưng mỗi lần phát từ giữa đều phải đợi đến vòng sau, điều gì còn chưa kiểm?",
+  "explain": "Bạn có thể đang dựa vào thao tác bấm Play hoặc hình thay vì dấu hiệu trong câu. Cần thử vào từ nhiều chỗ khi không có click rồi đối chiếu nơi bạn gọi là một.",
+  "principles": [
+    "Điểm tựa là chi tiết trở lại đủ rõ để người nghe tổ chức chu kỳ. Có thể dùng tương phản lực hoặc một khoảng trống gợi chờ đợi. Cần nghe cả điều xuất hiện lẫn điều được bỏ.",
+    "Giữ nhịp đều khác với nhận đúng đầu vòng. Bạn có thể bước chân đều nhưng luôn gọi phách khác là một. Tách hai nhận xét này khi tự đánh giá. Một phương án có thể cố ý mơ hồ nếu lần trở lại sau đó trả lại được hướng."
+  ],
+  "example": "Nghe từ giữa luôn gõ đều nhưng nhận nhầm cú đáp là một. Giả thuyết cú đáp nổi hơn dấu đầu. Trong bản sao chỉ làm nhẹ cú đáp. Nếu nhận đúng mốc nhưng sức bật mất, thử giữ lực và đổi khoảng chờ ở một bản khác. Chọn bản giúp tìm mốc mà vẫn giữ ý đồ.",
+  "exception": "Làm mọi phách đều to có thể khiến người nghe đi đều nhưng mất dấu đầu câu. Nếu khoảng nghỉ đã đủ gợi hướng, thêm một lớp không nhất thiết có ích.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt vùng lặp theo số ô bạn chọn. Trên kênh riêng tự dựng câu có điểm tựa và một phần im. Lưu A, ghi điều muốn người nghe nhận ra.",
+      "check": "Có thể chỉ lúc mạch vẫn tiếp tục dù tay hoặc nguồn nghỉ.",
+      "undo": "Nếu vùng sai độ dài, sửa theo F01.05 trước khi đổi câu."
+    },
+    {
+      "action": "Tắt click. Đặt vạch ở giữa, rời mắt khỏi thước, gõ qua hai chỗ nối rồi mở hình để kiểm vị trí bạn gọi là một.",
+      "check": "Ghi chỗ phải dò lại và chân có đều hay phải chờ. Thử từ một vị trí khác.",
+      "undo": "Nếu nhớ hình quá rõ, nghỉ rồi thử lại. Không gắn nhãn người nghe độc lập khi tự làm."
+    },
+    {
+      "action": "Tạo B chỉ đổi điểm nhấn hoặc chiều dài phần nghỉ trong khi vẫn giữ độ dài vòng. Thử lại hai điểm bắt đầu, lưu bản chọn.",
+      "check": "Ghi một tác dụng và một chi phí ở cả phần vào lẫn điểm nối.",
+      "undo": "Nếu chưa cải thiện, trở lại A, viết giả thuyết khác rồi thay riêng một chi tiết."
+    }
+  ],
+  "checkpoint": "Bạn giữ được bước nhưng gọi sai đầu ô hay thực sự phải ngừng chân? Nếu chỉ sai đầu, kiểm trọng âm trước khi rút khoảng nghỉ.",
+  "compare": "Cùng BPM, nguồn và vùng lặp, cùng hai điểm vào thử, không click. Đổi thứ tự A/B. Dừng khi có thể theo qua hai lần nối và giải thích giới hạn tự nghe.",
+  "vary": "Đổi nơi khoảng trống xuất hiện, thử tạo điểm tựa bằng bỏ bớt thay vì tăng lực.",
+  "problems": [
+    {
+      "sign": "Bước đều nhưng sai đầu vòng",
+      "test": "Đánh dấu nơi tự gọi một rồi đối chiếu thước sau hai vòng.",
+      "remedy": "Thử giảm một dấu cạnh tranh rồi kiểm từ vị trí khác. Không đổi tempo để sửa cảm giác đầu."
+    },
+    {
+      "sign": "Mất bước ở chỗ im",
+      "test": "So khi gõ chân liên tục với khi dừng chân, kiểm biên đủ số phách.",
+      "remedy": "Nếu biên đúng, thử rút độ im mà giữ độ dài vùng. Nghe xem còn đủ tương phản không."
+    },
+    {
+      "sign": "Không thấy khác giữa hai cách",
+      "test": "Giữ một vị trí bắt đầu khó, che hình và đổi thứ tự hai lượt.",
+      "remedy": "Nếu hai cách cùng rõ, giữ cách ít lớp hơn hoặc chọn theo sức bật. Không tự ghi có người khác kiểm."
+    }
+  ],
+  "hints": [
+    "Bạn bị mất bước hay mất số một?",
+    "Phát từ giữa khi không có click rồi chỉ vị trí tự gọi là một trước khi xem thước.",
+    "Giữ độ dài vòng, thử làm nhẹ riêng cú dễ nhầm là đầu. So lại hai điểm vào trước khi thay khoảng nghỉ."
+  ],
+  "assignment": "Tự viết vòng đầu tiên có một khoảng im. Cho người nghe hoặc chính bạn bắt mạch từ giữa. Thử hai cách dẫn tới điểm tựa, giữ bản phù hợp và nêu lỗi đã tự sửa.",
+  "output": "Giữ mã vòng 1, phiên bản trước và sau trong FLP. Ghi kết quả hai điểm bắt đầu để đưa vào bộ năm vòng ở F05.10. WAV cặp là tùy chọn.",
+  "evidence": [
+    "Ý đồ điểm tựa, phần im và vị trí hai lần bắt đầu",
+    "Kết quả đi qua hai chỗ nối ở A và B, giới hạn người nghe"
+  ],
+  "marker": "Mốc nghe · chỗ dò lại phách và mốc một thực tế",
+  "required": [],
+  "media": "optional",
+  "limit": "Sổ không biết người thử có nhìn màn hình hay là người độc lập. Tự bắt đúng từ trí nhớ chưa chứng minh người khác cũng theo được.",
+  "recheck": "Bắt đầu lại ở vị trí khác sau khi nghỉ. Đếm qua hai lần nối, ghi riêng bước chân và số một.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tìm lại chu kỳ",
+      "levels": [
+        "Chỉ bám hình",
+        "Qua được một vòng cùng click",
+        "Tự bắt từ giữa, phân biệt bước và đầu qua hai lần nối",
+        "Bảo toàn hướng khi đổi vị trí nghỉ trong vòng khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Tạo điểm tựa",
+      "levels": [
+        "Không nêu ý đồ",
+        "Thêm một dấu nhấn",
+        "So hai giải pháp và chọn theo khả năng vào lại",
+        "Giữ được nét riêng khi giảm dấu hiệu rõ nhất"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Sửa và đối chứng",
+      "levels": [
+        "Ghi đè A",
+        "Chỉ nghe bản sau",
+        "Giữ A, sửa một biến và so hai điểm",
+        "Phát hiện dựa vào trí nhớ và tự đổi phép kiểm"
+      ]
+    }
+  ],
+  "recall": "Tạo vòng khác có chỗ im ở vị trí bất ngờ hơn. Chọn cách dẫn lại không dựa vào cú to nhất, tự kiểm sau khi nghỉ.",
+  "week": "Đổi sang bối cảnh có bè chính vào trước phách. Tự thiết kế vòng giữ được mạch mà không tranh với bè chính. Chứng minh bằng hai điểm vào.",
+  "onward": "Lưu vòng 1 và ghi điều kiện thử. Sang F02 dùng khả năng đảo thứ tự nghe để kiểm cao độ.",
+  "source": "Bài tạo sản phẩm cá nhân dùng Playlist và Channel Rack. Không có nhạc mẫu hay đáp án sáng tác.",
+  "review": "Gõ đều chưa chắc nhận đúng một. Thử hai điểm vào, tự chọn giảm nhấn hay đổi chỗ nghỉ dựa trên mạch và điểm tựa.",
+  "version": 91
+}

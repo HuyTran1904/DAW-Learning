@@ -1,0 +1,117 @@
+{
+  "id": "A02.01",
+  "problem": "Cả nhóm đồng ý đoạn sau đã sang giọng khác, nhưng không ai chỉ được có phải đổi ngay tại hợp âm chung hay không. Hãy tách nơi có thể hiểu lại với lúc tai thật sự tin vào tâm mới.",
+  "input": "Hai giọng gần đã chọn và hai đoạn tự viết, mỗi đoạn có nơi nghỉ nhận ra được. Cần một khối có cùng gốc và chất lượng trong cả hai thang đang xét.",
+  "alternative": "Dùng Piano roll hoặc viết tên nốt của các khối lên giấy trước khi nghe trên đàn có sẵn. Nếu chưa xác định được tâm, dùng hai đoạn đã có điểm về rõ và ghi phần còn nghi.",
+  "minutes": [
+    5,
+    15,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.01",
+      "why": "Tìm nơi nghỉ từ cả câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.02",
+      "why": "Phân biệt nhấn tạm và đổi tâm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.05",
+      "why": "Theo đường bè qua hai khối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chỉ vì một hợp âm nằm trong cả hai giọng, người nghe có bắt buộc chuyển cách nghe ngay khi hợp âm ấy vang lên không?",
+  "explain": "Không. Hợp âm chung mở khả năng diễn giải khác. Các sự kiện dẫn tới và rời nó mới giúp tai chọn điểm quy chiếu.",
+  "principles": [
+    "Hợp âm cầu nối là một khối được hiểu theo giọng trước và sau. Với cách nối trong thang ở bài này, so đủ thành phần khối ở cả hai nơi. Trùng một nốt hoặc chỉ trùng gốc trong khi loại hợp âm đổi là trường hợp khác.",
+    "Viết số bậc từ hai âm chủ và gọi nhiệm vụ tại mỗi phía. Một khối cho cảm giác nghỉ ở giọng cũ có thể thành bước chuẩn bị của giọng mới. Điểm chuyển trong phân tích có thể đến trước khi người nghe thấy cách về mới ổn định."
+  ],
+  "example": "Hai đoạn có một khối chung. Phát tới đó thì còn muốn quay về cũ. Phát qua câu kế có đường bass và lời khép ở tâm mới thì cảm giác đổi. Giữ khối nếu nối êm, ghi mốc nghe thấy xác nhận muộn hơn thay vì gán cho hợp âm đứng riêng.",
+  "exception": "Nếu đích chỉ xuất hiện một lần rồi cả câu quay về điểm nghỉ cũ, cách nghe như nhấn tạm có thể hợp lý hơn. Không cần gọi mọi đích mới là chuyển giọng.",
+  "steps": [
+    {
+      "action": "Trên hai bản sao ghi âm chủ dự kiến và các cao độ thực của khối ứng viên. Tìm gốc, loại và bậc của cùng khối ở mỗi giọng.",
+      "check": "Có hai cách gọi kiểm được bằng từng nốt, kể cả khi bass không ở gốc.",
+      "undo": "Nếu một nốt khác dấu hóa, kiểm đang so đủ cùng loại khối. Chọn khối chung đơn giản hơn thay vì bỏ qua âm khác."
+    },
+    {
+      "action": "Trong Playlist ghép hai đoạn qua một lần phát khối chung. Tách bass và bè cao, kiểm khoảng di chuyển hai phía rồi trả giọng.",
+      "check": "Không có cú ghép thừa, nghe được bè nào giữ và bè nào báo thay đổi.",
+      "undo": "Nếu cùng hợp âm nhưng khựng, so cách xếp và nhịp vào trước khi tìm khối mới."
+    },
+    {
+      "action": "Dừng ngay trước, trên và sau khối. Mỗi lượt thử ngân nơi muốn về, sau đó phát trọn câu xác nhận.",
+      "check": "Chỉ ra mốc sớm nhất nghe ra tâm mới hoặc ghi chưa rõ.",
+      "undo": "Nếu sau câu vẫn muốn về cũ, thử làm rõ một đường hướng tới đích ở bass hoặc bè trên, không tăng cả đoạn."
+    }
+  ],
+  "checkpoint": "Nếu chỉ nghe từ đúng khối chung, bạn còn xác định được nó từng đóng vai gì trong giọng cũ không?",
+  "compare": "So hai bản có và thiếu phần xác nhận sau cầu ở cùng mức. Dừng khi mô tả được hai vai và điều khiến điểm về mới đứng vững.",
+  "vary": "Giữ đường trên đi liền, đổi cách bass rời khối. Kiểm tâm mới có đến sớm hơn hay chỉ rõ hơn.",
+  "problems": [
+    {
+      "sign": "Trùng gốc nhưng khối nghe đổi đột ngột",
+      "test": "So bậc ba và bảy thực trong hai cách viết.",
+      "remedy": "Ghi đúng loại, thử một khối có cùng thành phần trong cả hai thang để kiểm riêng cách nối này."
+    },
+    {
+      "sign": "Tâm mới chỉ thoáng qua",
+      "test": "Dừng ở cuối cả đoạn rồi thử ngân nơi nghỉ.",
+      "remedy": "Nếu vẫn về cũ, ghi nhấn tạm hoặc củng cố đích mới bằng hướng câu kế rồi thử lại."
+    },
+    {
+      "sign": "Không nghe ra lúc đổi",
+      "test": "So hai đầu riêng trước, sau đó ghép và đánh dấu khi dự đoán nơi về thay đổi.",
+      "remedy": "Chấp nhận một khoảng chưa rõ. Không suy tai đã nghe chỉ vì giấy có hai số bậc."
+    }
+  ],
+  "hints": [
+    "Khối chung có trùng đủ nốt không?",
+    "Hát nơi muốn về khi dừng ngay trên cầu và sau câu tiếp.",
+    "Viết lại hai bậc từ hai chủ, giữ khối ở một nơi rồi chỉ chỉnh đường rời nó."
+  ],
+  "assignment": "Dùng một hợp âm chung cho hai đoạn thuộc hai giọng gần của bạn. Ghi vai ở mỗi phía và tìm lúc tâm mới được nghe rõ bằng hai lần dừng. Thử bỏ bằng chứng xác nhận để phản biện.",
+  "output": "Lưu bản nối và phiên thử rút xác nhận cùng ghi chú hai tâm và đường bè.",
+  "evidence": [
+    "Thành phần khối, gốc và bậc theo hai chủ",
+    "Mốc nghe đổi tâm, vai bass và phép thử thiếu xác nhận"
+  ],
+  "marker": "Mốc nghe · trước cầu, trên cầu và cuối câu mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Điểm chuyển được phân tích và mốc cảm nhận có thể khác nhau giữa người nghe. Phép thử chỉ minh họa cách nghe của bạn.",
+  "recheck": "Mở lại từ giữa đoạn cũ, gõ chỗ đổi cảm giác rồi so với lúc chỉ nghe phần sau.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xác nhận khối chung",
+      "levels": [
+        "Chỉ có chung một âm",
+        "Tìm được gốc",
+        "Kiểm đủ nốt và hai vai từ hai tâm",
+        "Đọc đúng khi bass đảo hoặc có âm ngoài khối"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe tâm mới",
+      "levels": [
+        "Đánh theo vạch nối",
+        "Ngân được một chủ",
+        "Phân biệt lúc có thể đổi với lúc xác nhận",
+        "Nêu được trường hợp chỉ nhấn tạm sau đối chứng"
+      ]
+    }
+  ],
+  "recall": "Chọn hai giọng gần khác, giữ đường trên qua cầu và thay đường bass. Ghi hai vai của khối và mốc xác nhận khi nghe từ xa.",
+  "week": "Một câu sau cố ý mơ hồ tới chữ cuối. Dùng cùng khối làm cầu, so hai cách xác nhận muộn và giải thích lúc nào không nên gọi chuyển giọng.",
+  "onward": "Ở A02.02 thử bỏ hẳn khối nối để nghe phần nhịp có thể gánh việc gì.",
+  "source": "Music Theory for the 21st-Century Classroom, Modulations with Diatonic Pivot Chords.",
+  "review": "Không đánh đồng vị trí phân tích của cầu với thời điểm tai nhận tâm.",
+  "version": 91
+}

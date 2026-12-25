@@ -1,0 +1,102 @@
+{
+  "id": "P01.01",
+  "problem": "Bạn có một tệp làm mình muốn sáng tác ngay nhưng không nhớ nó từ đâu. Làm sao học từ cách phát triển của một đoạn mà vẫn biết phần nào được phép mang sang dự án?",
+  "input": "Dùng bản xuất của chính bạn từ cấp 1 với thông tin nguồn đã lưu, hoặc tệp cục bộ có cho phép dùng để nghe học. Không cần tải thêm nhạc.",
+  "alternative": "Không chắc về nguồn bên ngoài thì để nó ngoài bài. Chọn một vòng tự làm có thể mở lại và xác định từng lớp do bạn sử dụng.",
+  "minutes": [
+    5,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.10",
+      "why": "Tìm lại mã tác phẩm và ghi chú nguồn.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Mở đúng tệp theo phiên bản.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ biết ai đã gửi một tệp mà không biết phạm vi họ đồng ý, bạn có thể khẳng định điều gì về việc đưa một phần âm thanh ấy vào bản giao?",
+  "explain": "Tên người gửi giúp lần lại nguồn. Nó không cho biết bạn đã được đồng ý cho những việc nào. Trong bài này chỉ chọn nguồn có căn cứ cho việc nghe học, giữ phần âm thanh bên ngoài dự án sáng tác.",
+  "principles": [
+    "Hồ sơ nguồn cần đủ để tìm lại phiên bản và biết giới hạn sử dụng đã xác nhận. Tách điều biết chắc, điều còn thiếu và quyết định có dùng cho lần học này hay không. Không tự điền quyền còn thiếu.",
+    "Đặt câu hỏi có thể kiểm khi quay lại đúng mốc. Tách quan sát như lớp chính ngừng khỏi suy đoán như người làm dùng công cụ nào. Giữ quan hệ nghe được làm dữ liệu học."
+  ],
+  "example": "Bạn có bản xuất cá nhân đã ghi nguồn và một tệp chỉ có tên viết tắt. Chọn bản cá nhân, ghi mã, phiên bản và mốc trước lúc chuyển. Hỏi lớp nào còn giữ nhịp khi đường dẫn nghỉ. Có thể kiểm bằng nghe lại mà không cần dùng âm thanh của tệp khác.",
+  "exception": "Một dự án do bạn lưu vẫn có thể chứa phần của người khác. Nếu thiếu thông tin của một lớp, chọn một bản tự làm rõ nguồn hơn, không suy quyền từ tên thư mục.",
+  "steps": [
+    {
+      "action": "Mở thư mục của vòng đã chọn, tìm ghi chú nguồn và đối chiếu phiên bản. Ghi vào sổ mã tệp, nguồn, căn cứ cho việc nghe và giới hạn sử dụng. Không ghi dữ liệu liên lạc riêng.",
+      "check": "Có thể chỉ đúng bản dự định nghe và một hành động chưa được xác nhận.",
+      "undo": "Nếu thiếu ghi chú, dừng dùng bản đó, quay lại dự án có thông tin đầy đủ hơn."
+    },
+    {
+      "action": "Trong Playlist riêng chỉ để nghe, phát từ trước một mốc thay đổi. Viết câu hỏi về vai trò và dự đoán trước lần nghe thứ hai.",
+      "check": "Tìm lại được sự kiện cả khi không nhìn sóng và nêu điều sẽ bác bỏ dự đoán.",
+      "undo": "Nếu mốc mơ hồ, neo vào một lần bắt đầu hoặc ngừng cụ thể rồi ghi thời gian tính từ đầu tệp."
+    }
+  ],
+  "checkpoint": "Một người đọc sổ có chỉ đúng tệp và biết quan sát nào cần thử lại mà không lấy chất liệu sang bài mới không?",
+  "compare": "Đối chiếu hai nguồn khả dĩ bằng cùng câu hỏi. Xét thông tin nguồn trước, khả năng nghe được dấu hiệu sau. Không phát tệp chưa rõ quyền để so.",
+  "vary": "Chọn nguồn cá nhân có cách chuyển đối lập, giữ nguyên câu hỏi và đổi mốc thử. Ghi phạm vi bạn không định tái sử dụng.",
+  "problems": [
+    {
+      "sign": "Có nhiều tệp cùng tên",
+      "test": "Đối chiếu thư mục dự án, mã xuất và mốc đặc trưng với ghi chú.",
+      "remedy": "Dùng mã riêng cho đúng bản, giữ nguyên nguồn cũ và thử tìm lại sau khi đóng."
+    },
+    {
+      "sign": "Câu hỏi chỉ là vì sao hay",
+      "test": "Đọc câu hỏi và thử nêu dấu hiệu khiến câu trả lời có thể sai.",
+      "remedy": "Thay cảm tính bằng một vai vào hoặc rời ở mốc cụ thể. Nếu không tách được, ghi chưa rõ chứ không gán tên nhạc cụ."
+    }
+  ],
+  "hints": [
+    "Bạn biết chắc gì về phiên bản và việc được làm với nó?",
+    "Chọn một lần ngừng nghe được rồi hỏi còn lớp nào hoạt động.",
+    "Thử dùng bản xuất của chính mình, ghi căn cứ nghe riêng và một dấu hiệu có thể phủ định dự đoán."
+  ],
+  "assignment": "Chọn một nguồn hợp lệ và giải thích vì sao bỏ một ứng viên khác. Lập phiếu nguồn, đặt câu hỏi có thể bị bác bỏ tại một mốc và ghi rõ điều không chuyển sang bản demo.",
+  "output": "Phiếu mã nguồn và phạm vi sử dụng, câu hỏi, dự đoán và mốc kiểm. Không nộp tệp tham khảo.",
+  "evidence": [
+    "Mã và phiên bản, căn cứ nghe, phần chưa rõ và lựa chọn thay thế",
+    "Câu hỏi tại mốc, dấu hiệu bác bỏ và giới hạn chuyển sang demo"
+  ],
+  "marker": "Mốc kiểm · sự kiện để tìm lại trong nguồn đã chọn",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ chỉ lưu lời khai, không xác minh quyền hay danh tính. Nếu cần làm việc chưa được đồng ý, giữ phần đó ngoài sản phẩm.",
+  "recheck": "Tìm tệp từ mã đã ghi, đối chiếu thông tin nguồn rồi nghe lại riêng mốc có câu hỏi.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Giới hạn nguồn",
+      "levels": [
+        "Dựa vào tên tệp",
+        "Ghi được xuất xứ",
+        "Tách căn cứ nghe và phạm vi chưa rõ",
+        "Phát hiện lớp chưa rõ trong dự án cá nhân và đổi nguồn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn câu hỏi",
+      "levels": [
+        "Chỉ nói thích",
+        "Có mốc nhưng chưa có phép thử",
+        "Nêu vai trò, dự đoán và điều bác bỏ",
+        "Giữ câu hỏi khi đổi sang nguồn tương phản"
+      ]
+    }
+  ],
+  "recall": "Dùng phiên bản cá nhân khác cùng mục tiêu. Lập phiếu mới và kiểm xem mốc cũ có còn là chỗ phù hợp để hỏi không.",
+  "week": "Chọn giữa hai dự án của mình cho một demo khác. Kiểm nguồn từng lớp, ghi một giới hạn khiến bạn đổi lựa chọn và đặt câu hỏi mới về chỗ chuyển.",
+  "onward": "Giữ mã và câu hỏi để thử đặt ranh đoạn qua hai lượt nghe ở P01.02.",
+  "source": "Hồ sơ nguồn do học viên tự quản. Quy trình chọn tư liệu cho lớp học ngoại tuyến.",
+  "review": "Người gửi và phạm vi đồng ý là hai thông tin khác nhau. Kiểm hồ sơ trước khi chọn nguồn và câu hỏi.",
+  "version": 91
+}

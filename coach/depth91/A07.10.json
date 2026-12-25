@@ -1,0 +1,144 @@
+{
+  "id": "A07.10",
+  "problem": "Một bản chính để giữ và một bản để người nhận nghe thử. Sau lần xuất cuối bạn phát hiện đã có hai tệp gần trùng tên. Gói nào thật sự đủ điều kiện giao?",
+  "input": "Một pre-master đã chọn, hai phương án xử lý và phiếu yêu cầu về người nghe, động học, định dạng, trần cần kiểm, thứ tự và phiên. Chuẩn bị các bản trước buổi duyệt.",
+  "alternative": "Nếu chưa có nơi nhận, tự đặt đề giả định trước khi đo. Dùng WAV nghe thử riêng nếu đề cho phép. Thiếu codec hoặc phép đo bắt buộc thì ghi chưa đủ để giao, vẫn thực hành kiểm gói tại máy.",
+  "minutes": [
+    7,
+    18,
+    25
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.04",
+      "why": "Phân biệt ước lượng với xác nhận đỉnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.07",
+      "why": "Rà thông số tệp thật.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.08",
+      "why": "Hiểu giới hạn khi nghe bản nén.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.09",
+      "why": "Kiểm thứ tự không đổi mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bản nhiều lực nhất thiếu một bước xác nhận bắt buộc, bạn sẽ giữ bản nghệ thuật nào và báo trạng thái giao ra sao?",
+  "explain": "Master là phiên cuối được chuẩn bị cho một đầu nhận. Quyết định thích phương án nào và quyết định gói đã đủ điều kiện giao là hai việc cần bằng chứng riêng.",
+  "principles": [
+    "Chọn tệp theo vai. Bản chính xuất từ nguồn đã kiểm, bản nghe thử đi từ phiên đã chốt với đường chuyển đổi có ghi chép. Đổi định dạng hoặc mức sau lần đo làm phát sinh phiên phải kiểm lại.",
+    "Điều kiện bắt buộc có thể chặn giao. Sở thích về độ sáng hoặc khoảng động cần so ở cùng mức và trong bối cảnh người nghe. Một chỉ số đơn lẻ không thay được hai quyết định."
+  ],
+  "example": "A giữ được khoảng thở, B dày hơn nhưng đầu trống mất sau khi cân. Bạn chọn A, phát hiện tệp nghe thử còn trỏ về B. Tạo lại tệp nghe từ A, kiểm đúng mốc trống và ghi mã trước khi đổi trạng thái gói.",
+  "exception": "Bản chủ ý thưa có thể nhỏ hơn bản trước trong tuyển tập. Chỉnh chỉ để số bằng nhau có thể phá đường kể. Kiểm mục đích, thứ tự và điều kiện người nhận trước.",
+  "steps": [
+    {
+      "action": "Lập bảng điều kiện bắt buộc và ưu tiên nghệ thuật. Tạo thư mục giao thử riêng, ghi mã gốc và hai ứng viên. Đặt tên chỉ rõ phiên và vai.",
+      "check": "Có thể chọn đúng tệp chính mà không dựa vào ngày sửa gần nhất.",
+      "undo": "Nếu hai tệp cùng tên vai, gắn mã phiên riêng trong bản sao và đối chiếu lại nguồn."
+    },
+    {
+      "action": "So hai ứng viên sau cân, kiểm đoạn thưa và mạnh, mono và hệ phát có thật. Chọn bản và lập tệp nghe từ đúng phiên đó. Nghe lại sau chuyển đổi.",
+      "check": "Ghi chi phí của hướng bị loại cùng thiết bị hoặc codec còn thiếu.",
+      "undo": "Nếu không còn xác định được phiên mẹ, dựng lại đường xuất trước khi ký vào phiếu thực hành."
+    },
+    {
+      "action": "Mở chính bản chính từ thư mục sao, đọc số kênh, Hz, kiểu, hai mép, đỉnh, độ lớn và vùng đo. Mở tệp nghe độc lập, thử thứ tự, kiểm một dấu nhận dạng ở cả hai.",
+      "check": "Mỗi yêu cầu có trạng thái đạt, lệch hoặc chưa kiểm cùng mốc.",
+      "undo": "Nếu chỉ đo một đoạn, chưa đánh dấu toàn bài. Thiếu công cụ phù hợp thì giữ cờ chờ."
+    },
+    {
+      "action": "Thử đổi một yêu cầu trên phiếu sao. Xác định tệp nào phải làm lại, giữ bản đã kiểm và thử mở phiên thay từ thư mục riêng.",
+      "check": "Có quyết định giao thử hoặc hoãn, người khác có thể lần theo đường sửa.",
+      "undo": "Nếu thay tệp chính, kiểm lại cả bản nghe phát sinh từ nó trước khi kết luận."
+    }
+  ],
+  "checkpoint": "Có thể chọn bản A làm hướng chốt và vẫn phải hoãn giao vì bản nghe thử không đúng phiên không?",
+  "compare": "Nghe liên tục từ đầu đến cuối cả hai tệp giao khi có thể. Kiểm so sánh theo sự kiện thay vì cùng giây nếu tệp nén có đệm. Chặn giao khi thiếu điều kiện bắt buộc, ghi riêng lỗi chưa ảnh hưởng mục đích nghe thử.",
+  "vary": "Đổi đề từ bản nghe gần sang ưu tiên tương phản lớn. Xác định điều kiện kỹ thuật nào giữ nguyên và quyết định nghệ thuật nào phải nghe lại.",
+  "problems": [
+    {
+      "sign": "Bảng đủ mục nhưng nghe nhầm phiên",
+      "test": "So một chi tiết đã thay có trong nhật ký với tệp trong thư mục giao.",
+      "remedy": "Tách nhánh cũ khỏi gói thử, tạo lại bản nghe từ đúng bản chính rồi kiểm lại dấu ấy."
+    },
+    {
+      "sign": "Tệp chính đúng nhưng đầu nhận yêu cầu khác sau cùng",
+      "test": "Khoanh đúng yêu cầu mới và phiên chịu ảnh hưởng.",
+      "remedy": "Quay nguồn tốt nhất, xuất mã mới, đo lại và giữ đường phục hồi."
+    },
+    {
+      "sign": "Chỉ nghe đoạn giữa nên bỏ mất đuôi",
+      "test": "Phát từ trước câu cuối đến sau lúc nghĩ là hết.",
+      "remedy": "Sửa vùng xuất nếu hụt, kiểm lại cả hai mép trên tệp thay."
+    }
+  ],
+  "hints": [
+    "Tệp nào là nguồn trực tiếp của bản nghe?",
+    "Điều gì bắt buộc chưa xác nhận được?",
+    "Tìm mã phiên bằng mốc nghe thay vì nhìn tên rồi mở lại cả gói."
+  ],
+  "assignment": "Tự thiết kế gói master cho một đầu nhận có thật hoặc giả định. Đặt ưu tiên, tạo hai hướng khác nhau về động học trong cùng ràng buộc, chọn bản chính và chuẩn bị bản nghe từ đó. Kiểm gói sau khi chép, thử thay một yêu cầu và quyết định giao thử hay hoãn.",
+  "output": "Nộp WAV chính đang duyệt hoặc đoạn ghi rõ phạm vi nếu tệp vượt giới hạn. Lưu gói cục bộ gồm bản chính, bản nghe thử nếu có, ứng viên khác, phiếu đo và mã phiên thay. Không gửi ra ngoài.",
+  "evidence": [
+    "Đầu nhận, điều kiện bắt buộc và ưu tiên",
+    "Hai hướng, bù mức và lý do chọn",
+    "Mã nguồn, bản chính, bản nghe và thứ tự",
+    "Kiểu tệp, hai mép, vùng, đỉnh và độ lớn",
+    "Thiết bị, codec và phần chưa xác minh",
+    "Thay yêu cầu, kết quả mở lại và quyết định"
+  ],
+  "marker": "Mốc nghe · dấu xác định phiên, nhấn mạnh nhất và cuối đuôi",
+  "measure": "levels",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Chỉ tệp WAV chọn trong sổ được phân tích. Bảng không chứng minh đã mở hết gói, kiểm mọi hệ hay có phê duyệt thật. Phiếu này là thực hành.",
+  "recheck": "Đóng phiên dựng, mở lại từ bản sao thư mục giao và dùng bảng tìm cả hai tệp. So dấu phiên ở mức phát cố định rồi rà điều kiện chưa kiểm.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xác minh tệp giao",
+      "levels": [
+        "Chỉ xem tên",
+        "Đọc định dạng một tệp",
+        "Kiểm đúng phiên, hai mép, vùng và đơn vị của số đo",
+        "Phát hiện bước phải đo lại sau thay yêu cầu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ hướng master",
+      "levels": [
+        "Chọn theo số lớn",
+        "Nêu một ưu tiên",
+        "So hai thiết kế ở cùng mức và giải thích đánh đổi trên hai cảnh",
+        "Đổi ưu tiên động học và chủ động đảo hoặc giữ lựa chọn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Ra quyết định giao",
+      "levels": [
+        "Tự coi đã được duyệt",
+        "Liệt kê tệp",
+        "Truy đúng đường bản nghe và nêu quyết định kèm điều còn thiếu",
+        "Phát hiện lệch phiên trong gói sao và chặn giao đến khi kiểm lại"
+      ]
+    }
+  ],
+  "recall": "Đổi định dạng nghe thử, giữ bản chính nếu phù hợp. Nộp WAV đang kiểm, so hai hướng và ghi điều kiện phải mở lại sau chuyển đổi.",
+  "week": "Tự lập đề cho đầu nhận khác cần giữ khoảng động của bài mới. Dựng hai hướng, nộp WAV chính và kiểm lại cả gói sau một thay đổi về thứ tự hoặc định dạng.",
+  "onward": "Trong A08.01 giữ bản đã duyệt làm đối chứng khi thử đổi ngôn ngữ phong cách.",
+  "source": "Phiếu đầu nhận và gói giao thử tại máy, không có hành vi phát hành tự động.",
+  "review": "Đừng trừ điểm vì chủ động hoãn khi bằng chứng thiếu. Không chấm kỹ năng chưa có thao tác thực.",
+  "version": 91
+}

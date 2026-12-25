@@ -1,0 +1,139 @@
+{
+  "id": "I08.10",
+  "problem": "Bạn luôn tìm được một chỗ muốn sửa sau khi đã xuất. Lần này hãy chốt một bài bắt đầu từ trống theo tiêu chí đặt trước và tìm lại đúng bản giao khi mở máy lần sau.",
+  "input": "Bốn sản phẩm đã làm ở I03, I04, I06, I07 và một dự án trống cho bài thứ năm. Tách buổi sáng tác khỏi buổi kiểm giao. Thời gian tự làm là quỹ thử ban đầu, có thể cần nhiều buổi.",
+  "alternative": "Không có giọng thu thì dùng bè dẫn tự viết. Thiếu sản phẩm trước, lưu nháp và quay về học phần còn thiếu. Không dùng các lần xuất lại để lấp danh sách.",
+  "minutes": [
+    10,
+    60,
+    180
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.01",
+      "why": "Đặt mục đích và hạn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Nghe điểm vào và đuôi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.09",
+      "why": "Khôi phục ở nơi khác.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "So khi cân mức.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu B có vẻ rộng hơn ngay khi tăng mức nghe thì bạn có đủ lý do giữ B không? Hãy định trước chỗ nào phải nghe rõ sau thay đổi.",
+  "explain": "Bản lớn hơn có thể khiến nền nhỏ dễ nghe thấy hơn. Cần cân ở một đoạn không đổi rồi kiểm điểm vào, chỗ cần sửa và chỗ dễ bị ảnh hưởng. Mọi phép so đều cần cùng biên phát.",
+  "principles": [
+    "Brief là lời cam kết về người nghe, chức năng của bài và điều phải giữ. Hãy viết nó dưới dạng có thể bác bỏ, chẳng hạn người nghe có thể nhận ra lúc bè dẫn đổi vai mà không nhìn màn hình. Chốt trước số lượt sửa và giờ dừng để hạn chế đổi mục tiêu giữa chừng.",
+    "Phối khí thay đổi ai chơi, lúc nào, khoảng trống nào còn lại. Đổi mức toàn bản có thể làm nổi tất cả nhưng không tạo khoảng trống ở một câu cụ thể. Giữ bản A để việc thử B luôn đảo ngược được.",
+    "Một dự án có nhiều phiên bản. Hồ sơ năm bài phải cho thấy năm mục đích và quá trình riêng, kể cả khi chọn quay về bản đầu. Tên tệp không chứng minh nội dung hay quyền."
+  ],
+  "example": "Mục tiêu là nghe được lần bè chính trở lại. Tại lần nghe đầu, ghi điểm vào, chỗ trở lại và đuôi. Sau nghỉ, nghi bè đáp còn kéo quá dài. Trong B cho bè ấy nghỉ sớm hơn. Khi cân mức, nếu nghe rõ đầu câu nhưng đoạn nối bị hụt lực, quay về A và ghi yêu cầu nào được ưu tiên.",
+  "exception": "Nếu cả A và B đều mất đầu khi mở ngoài FL, không chọn bằng sở thích. Sửa phạm vi xuất rồi kiểm lại trước khi đánh giá phối khí.",
+  "steps": [
+    {
+      "action": "Trong FL mở dự án trống, lưu vào thư mục mới. Ghi người nghe, quỹ giờ, một điều phải nhận ra và một điều không được mất.",
+      "check": "Chỉ vào dấu hiệu sẽ giúp quyết định dừng trước khi thêm tiếng.",
+      "undo": "Nếu chỉ ghi ‘hay hơn’, đổi thành câu hỏi có mốc nghe cụ thể."
+    },
+    {
+      "action": "Tự dựng chất liệu, bố cục và kết ở Playlist. Lưu FLP A, xuất Song A. Nghe liên tục ngoài màn hình, ghi ba mốc trước khi xem phân tích.",
+      "check": "Từ mỗi mốc tìm lại đúng vai trò trong Playlist. Đặt giờ nghỉ rồi đóng dự án.",
+      "undo": "Nếu còn vòng lặp chưa kết, quay về I03.08 và chốt biên bài trước khi mix."
+    },
+    {
+      "action": "Mở A sau nghỉ, lưu thành B. Chọn một nguyên nhân ưu tiên. Thử thay một vai hoặc khoảng nghỉ rồi xuất cùng vùng, không thay chuỗi trên Master.",
+      "check": "Cân trên đoạn không đổi. Đảo thứ tự nghe tại cả ba mốc. Ghi một điều được và một điều mất.",
+      "undo": "Nếu B chỉ to hơn, giảm mức phát B rồi so lại. Có thể giao lại A với mã giao riêng."
+    },
+    {
+      "action": "Trong thư mục giao thử đặt bản chọn và bảng kê. Đóng phiên, mở lại tệp đích từ đường dẫn tương đối rồi điền hồ sơ năm bài.",
+      "check": "Mỗi dòng truy ra mục tiêu, nguồn, A, lần sửa, bản giao và cách tự xác nhận mở được.",
+      "undo": "Nếu thiếu nguồn, dùng bản sao an toàn để bổ sung. Không di chuyển bản gốc để thử."
+    }
+  ],
+  "checkpoint": "Đọc lại brief mà không nhìn Mixer. Nếu chưa nói được thay đổi quan trọng nhất ở mốc thứ hai, tạm dừng sửa và nghe lại bản đầu.",
+  "compare": "So từ cùng điểm trước mỗi mốc, dùng một mức thiết bị. Kiểm toàn bài lần cuối, kể cả đuôi sau im. Dừng khi điều ưu tiên đạt mà hai mốc còn lại không vi phạm giới hạn.",
+  "vary": "Giữ vật liệu nhưng đổi hoàn cảnh từ nghe tập trung sang làm nền lời nói. Viết lại thứ tự ưu tiên và xác định có còn chọn B không.",
+  "problems": [
+    {
+      "sign": "Không phân biệt A và B",
+      "test": "Đổi thứ tự ở cùng mức phát. Xem thay đổi có nằm đúng đoạn xuất không.",
+      "remedy": "Nếu mốc đúng vẫn không rõ, chọn bản ít sửa, ghi giới hạn rồi nghe liền bài thay vì tăng gain."
+    },
+    {
+      "sign": "Lỗi lan sang đoạn khác",
+      "test": "Kiểm Pattern dùng chung và đường điều khiển tự động ngoài vùng sửa.",
+      "remedy": "Tạo bản riêng cho lần xuất hiện cần đổi. Đối chiếu đoạn sạch trước rồi trở về chỗ sửa."
+    },
+    {
+      "sign": "Giao nhầm phiên bản",
+      "test": "So đường dẫn và dấu hiệu nghe tại mốc thay đổi, không chỉ so ngày lưu.",
+      "remedy": "Tạo thư mục giao mới, chép bản đã chọn rồi mở trực tiếp. Không ghi đè A và B."
+    }
+  ],
+  "hints": [
+    "Điều nào trong brief sẽ khiến bạn trả lại bản giao?",
+    "Cân tại đoạn không sửa. Khi đảo thứ tự còn chọn cùng phiên bản không?",
+    "Mở B trên bản sao và phục hồi riêng lớp vừa đổi. So lại ba mốc rồi giữ bản ít tổn thất."
+  ],
+  "assignment": "Tự làm bài thứ năm từ trống. Đặt hạn, ghi ba mốc trước phân tích, nghỉ rồi thử một phương án sửa. Giao bản chọn kèm hồ sơ năm bài. Bảo vệ cả quyết định dừng.",
+  "output": "Giữ FLP và hai bản xuất A/B tại máy, ghi mã hai bản và bản chọn. Điền hồ sơ năm tác phẩm ở lần chính. Có thể đo hai trích đoạn WAV ngắn cùng vùng.",
+  "evidence": [
+    "Người nghe, mục tiêu, thời hạn và dấu hiệu phải dừng",
+    "Ba mốc trước phân tích và ưu tiên sau nghỉ",
+    "Mã A và B, cách cân mức, bản chọn và kết quả mở lại"
+  ],
+  "marker": "Mốc nghe · đoạn dễ hỏng ngoài vùng sửa",
+  "required": [],
+  "media": "optional",
+  "limit": "Hồ sơ là tự khai. Ứng dụng đối chiếu trường trống và tên trùng, không đọc FLP, xác nhận tác giả hay kiểm đủ năm tác phẩm độc lập.",
+  "recheck": "Tìm đúng bản theo mã giao thay vì danh sách gần đây. Đối chiếu ba mốc với điều kiện dừng trước khi sửa tiếp.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Chốt đúng ưu tiên",
+      "levels": [
+        "Không có hạn",
+        "Ghi hạn nhưng đổi mục tiêu khi so",
+        "Sau nghỉ thử một thay đổi và chốt theo ba mốc",
+        "Đổi brief và bảo vệ cả quyết định giữ A"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm hệ quả",
+      "levels": [
+        "Chưa giữ A",
+        "Có bản thử chưa cân",
+        "So A/B cùng mức và phát hiện lỗi ngoài đoạn sửa",
+        "Lặp trên bài mới và bác bỏ lợi ích do to hơn"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Truy lại hồ sơ",
+      "levels": [
+        "Chỉ có tên tệp",
+        "Mở được bản gần nhất",
+        "Truy đủ năm mục tiêu, nguồn, lần sửa và bản giao",
+        "Khôi phục ở bản sao khác, phát hiện và xử lý thiếu nguồn"
+      ]
+    }
+  ],
+  "recall": "Làm bản ngắn mới trong quỹ giờ giảm một nửa. Tự chốt điều có thể bỏ, thử một bản sửa và chứng minh vẫn nhận ra ý chính.",
+  "week": "Nhận yêu cầu giao một bài khác có phần đầu để dành cho lời dẫn và đuôi đủ tự nhiên. Bảo vệ điểm dừng mới, giao hai phương án và kiểm mở ở thư mục khác.",
+  "onward": "Giữ mã bài, brief và ba mốc để thử lại với ràng buộc nghệ sĩ ở A08.",
+  "source": "Quy trình tự kiểm I03–I08, sổ sản phẩm cục bộ và FL Studio Online Manual · Export.",
+  "review": "Đổi tên dễ bị xem là đủ năm bài. Yêu cầu truy vai trò, thay đổi và bản mở lại, tách phán đoán về mức khỏi quyết định phối.",
+  "version": 91
+}

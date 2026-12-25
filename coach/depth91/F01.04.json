@@ -1,0 +1,101 @@
+{
+  "id": "F01.04",
+  "problem": "Bỏ một cú giữa câu làm cú kế đến sớm. Giữ nguyên thời gian của chỗ nghỉ và chọn khi nào khoảng im có ích.",
+  "input": "Pattern cá nhân có vài cú dễ đếm và một bản sao. Chọn một cú ở giữa, tránh mép vòng trong lần đầu.",
+  "alternative": "Không có tệp thì gõ một câu đều do bạn chọn, nhấc tay qua một lần chạm. Có thể kiểm chân mà không ghi âm.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.03",
+      "why": "Đếm được phần nhỏ bị bỏ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.05",
+      "why": "Xóa và phục hồi một lệnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bỏ một tiếng có buộc cả câu ngắn đi không? Nếu chỉ xóa hình nốt giữa, phách nào của cú sau thay đổi?",
+  "explain": "Xóa lệnh không tự rút phần thời gian nó từng chiếm. Nếu không dời các sự kiện sau và không đổi vùng lặp, cú sau vẫn có mốc cũ.",
+  "principles": [
+    "Khoảng nghỉ là thời gian vẫn trôi dù một bè không phát lệnh. Độ dài của nó được nghe nhờ dự đoán lần quay lại. Một lớp nghỉ chưa chắc toàn bài im.",
+    "Tai thường muốn lấp khoảng trống bằng cú đến sớm. Dùng chân giữ mạch, tay nghỉ còn miệng tiếp tục chia nhỏ để kiểm xem lỗi nằm ở đếm hay ở vị trí nốt."
+  ],
+  "example": "Bỏ cú giữa trong Pattern khiến người gõ theo vào trước cú kế. So trên lưới thấy nốt sau không dời. Khi giữ chân gõ qua chỗ trống, tay lại gặp đúng nốt. Vì vậy giữ bố cục và tập đếm thay vì kéo nốt kế sớm.",
+  "exception": "Một đuôi dài vẫn lấp chỗ vừa xóa. Nếu muốn cảm giác có khe, kiểm đuôi tiếng trước chứ đừng bỏ thêm cú cần thiết.",
+  "steps": [
+    {
+      "action": "Lưu phiên bản thử của câu. Trong Piano roll ghi mốc nốt sau và xóa đúng một hình giữa. Giữ cùng vùng phát trong Song.",
+      "check": "Vị trí nốt sau chưa đổi. Nghe thiếu một lượt nhưng độ dài câu vẫn như cũ.",
+      "undo": "Nếu nhiều chỗ cùng mất, hoàn tác rồi kiểm Pattern có đang dùng chung."
+    },
+    {
+      "action": "Nghe lại với chân giữ phách, tay nghỉ qua chỗ thiếu. Đọc thầm phần nhỏ rồi trở lại cùng nốt đã đánh dấu.",
+      "check": "So tay với âm khi về, nghe cả lúc không có click.",
+      "undo": "Nếu vào sớm, rút quãng nghỉ thử xuống một phần nhỏ, sau đó trở về độ dài ban đầu."
+    }
+  ],
+  "checkpoint": "Chỉ đúng lần đếm không còn tiếng. Nếu bạn nhảy luôn số ấy, luyện một lượt chỉ nói số trước khi gõ.",
+  "compare": "So trước và sau khi xóa cùng tempo, không co vùng lặp. Kết thúc khi nghe được không gian mới và trở lại đúng mà không cần nhìn.",
+  "vary": "Đổi từ nghỉ một lớp sang nghỉ chung. Thử giữ phần chia nhỏ trong đầu thay cho chân.",
+  "problems": [
+    {
+      "sign": "Vào sớm sau khoảng trống",
+      "test": "Đối chiếu vị trí nốt kế với A rồi giữ chân đều khi tay nghỉ.",
+      "remedy": "Nếu lưới không đổi, tập đếm xuyên chỗ im rồi thử lại. Không kéo nốt theo lần gõ hụt."
+    },
+    {
+      "sign": "Không nghe ra chỗ nghỉ",
+      "test": "Thử riêng bè đã xóa, nghe xem có đuôi hoặc bè khác lấp không.",
+      "remedy": "Nếu còn ngân, rút phần nhả trên bản thử. Nếu do bè khác, thử bỏ lớp đó rồi phục hồi và quyết định có cần im toàn bộ."
+    }
+  ],
+  "hints": [
+    "Cú sau ở mốc cũ hay đã bị kéo theo?",
+    "So một lượt có gõ chân đầu đến cuối với một lượt chân cũng dừng.",
+    "Trên bản sao, xóa riêng nốt giữa và đếm thầm qua vị trí trống. Gõ lại đúng nốt mốc cũ."
+  ],
+  "assignment": "Tạo một khoảng nghỉ có chủ ý trong câu của bạn. Giữ nguyên lần vào tiếp theo, chứng minh bằng nghe và một cách kiểm khác.",
+  "output": "Lưu hai lượt và ghi số phần nghỉ, mốc trở lại cùng lý do giữ khe.",
+  "evidence": [
+    "Mốc trước khi bỏ cú, phần thời gian còn lại và cách kiểm lần về"
+  ],
+  "marker": "Mốc nghe · cuối phần nghỉ",
+  "media": "optional",
+  "required": [],
+  "limit": "Khoảng sóng nhỏ chưa xác nhận ý định nghỉ. Lượt gõ tay không đo được chính xác thời điểm.",
+  "recheck": "So nốt sau ở cùng vạch rồi nghe với và không có chân giữ nhịp.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ thời lượng",
+      "levels": [
+        "Bỏ cả thời gian",
+        "Nghỉ tay khi được nhắc",
+        "Đếm qua khe và vào lại đúng mốc",
+        "Đổi độ dài khe vẫn giữ vị trí tiếp theo"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ trống",
+      "levels": [
+        "Càng im càng tốt",
+        "Nghe ra thiếu cú",
+        "Nêu lý do nghỉ riêng hay nghỉ chung",
+        "Thử trên câu khác và nhận tác dụng của đuôi"
+      ]
+    }
+  ],
+  "recall": "Dùng một khe dài hơn giữa hai mốc khác. Tự chọn cách giữ mạch trong lúc không gõ.",
+  "week": "Đoạn có hai lớp nghỉ lệch nhau. Đổi một chỗ thành nghỉ chung, kiểm xem lần trở lại có còn dễ nhận khi bỏ click.",
+  "onward": "Mang khoảng nghỉ ra sát biên để kiểm chiều dài vòng ở F01.05.",
+  "source": "Image-Line · Piano roll và Playlist, đối chiếu bằng bản cá nhân.",
+  "review": "Bỏ cú khác bỏ thời gian. Cố định nốt kế, tách lỗi đếm khỏi đuôi lấp khe và chọn phạm vi nghỉ.",
+  "version": 91
+}

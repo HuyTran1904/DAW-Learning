@@ -1,0 +1,124 @@
+{
+  "id": "P05.10",
+  "problem": "Bạn đã chọn được nhiều tiếng đẹp nhưng khi đổi tiếng giữa bài, người nghe tưởng sang bài khác. Hãy kể một thay đổi bằng màu mà vẫn nhận ra ý cũ.",
+  "input": "Một ý tự viết, hai cách phát đủ quyền sử dụng, project mới và nơi lưu bản nghe.",
+  "alternative": "Không có nhạc cụ thứ hai, dùng hai cách đặt đường bao của cùng nguồn. Nếu chỉ có clip, làm trên hai bản sao với mép khác nhau.",
+  "minutes": [
+    5,
+    18,
+    25
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.07",
+      "why": "Biện hộ cho lớp phụ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.09",
+      "why": "Kiểm thay nguồn trong cả hai bối cảnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Muốn người nghe nhận ra đổi màu, có cần đổi cả câu, cao độ và tốc độ cùng lúc?",
+  "explain": "Khi mọi thứ đổi, khó biết người nghe theo dấu nào. Giữ một nét nhận diện giúp kiểm riêng vai trò của âm sắc.",
+  "principles": [
+    "Âm sắc giúp phân biệt hai tiếng ở cao độ và mức gần nhau. Cạnh, độ sáng, cách tàn đều có thể báo một góc nhìn khác. Chọn một ý định có thể nghe kiểm như từ rụt rè sang dứt khoát.",
+    "Tổ chức mở để nhận ý, phát triển để nghe lại ý trong tình huống khác và kết để biết thay đổi đi tới đâu. Một điểm chung qua ranh giới có thể là nhịp hoặc nét kết quen."
+  ],
+  "example": "Một câu nền mờ trở thành lời chính. Thử giữ nguyên thời điểm vào nhưng đưa cạnh rõ hơn ở lần trở lại. Nếu nhắc lại được cùng nét và chỉ đúng chỗ đổi khi che Playlist, giữ. Nếu chỉ nghe to lên, cân lại và thử bằng độ dài âm.",
+  "exception": "Một cú ngắt hẳn trước màu mới có thể diễn tả do dự. Nối bằng đuôi vang khi đó sẽ làm hỏng khoảng chờ.",
+  "steps": [
+    {
+      "action": "Trong Playlist lưu bản mới. Đặt ý gốc ở hai vị trí với hai màu, giữ một nét dễ nhắc lại và đánh dấu điểm đổi dự kiến.",
+      "check": "Có thể chỉ ra điều cần nhận ra và điều phải đổi.",
+      "undo": "Nếu không nhận ra cùng ý, trả một bản về nguồn gốc và kiểm nốt cùng nhịp."
+    },
+    {
+      "action": "Dựng mở, phần phát triển và kết. Tắt lớp phụ nổi nhất hoặc bỏ đoạn nối thử một lượt.",
+      "check": "Nhận ra cái gì thực sự báo chỗ chuyển và kết có dứt được không.",
+      "undo": "Nếu ghép bị rời, giữ một chi tiết qua mép rồi so với khoảng ngắt."
+    },
+    {
+      "action": "Xuất toàn đoạn ra WAV. Phát lại ngoài project, không nhìn mốc và ghi thời điểm bạn nhận ra đổi màu.",
+      "check": "Bản xuất còn đủ đầu và đuôi, ý định nghe lại được.",
+      "undo": "Nếu chỉ thấy đổi nhờ hình, trở lại hai cách phát và thử tương phản rõ hơn ở cùng mức."
+    }
+  ],
+  "checkpoint": "Nếu trả cả hai lần về một tiếng, điều gì trong câu chuyện biến mất? Nếu không mất gì, xem lại mục tiêu màu.",
+  "compare": "Đối chiếu bản một màu và bản hai màu ở mức gần nhau. Nghe qua ranh giới rồi nghe từ đầu để kiểm cả liên kết lẫn tương phản.",
+  "vary": "Giới hạn một nguồn duy nhất, thay cách vào và khoảng im để tạo hai góc nhìn.",
+  "problems": [
+    {
+      "sign": "Cảm giác ghép hai bài",
+      "test": "Nghe lại hai lần ở cùng màu, kiểm đường nét và nhịp.",
+      "remedy": "Nếu vẫn rời, khôi phục điểm chung trước khi sửa âm sắc."
+    },
+    {
+      "sign": "Không nghe được chuyển",
+      "test": "Đảo thứ tự hai nguồn trên cùng một câu, cân rồi thử chỉ ra khác biệt.",
+      "remedy": "Nếu solo rõ mà tổng che, bỏ thử lớp cạnh tranh, tránh thêm tiếng mới ngay."
+    },
+    {
+      "sign": "Mất phần cuối",
+      "test": "Đối chiếu điểm dừng WAV với đuôi khi phát trong project.",
+      "remedy": "Mở rộng vùng xuất đủ phần tàn, nghe lại từ trước cú kết."
+    }
+  ],
+  "hints": [
+    "Điều gì phải nhận ra ở cả hai lần?",
+    "Tạm phát cả hai bằng cùng một tiếng rồi so với bản đổi màu.",
+    "Giữ nét kết, đổi một đặc điểm đầu âm và tắt lớp phụ trong lần kiểm."
+  ],
+  "assignment": "Tự làm demo có mở, phát triển và kết. Cho cùng một ý chuyển qua hai màu phục vụ một thay đổi có chủ đích. Kiểm xem có thể bỏ bớt gì.",
+  "output": "Lưu project theo phiên bản, xuất một WAV trọn demo vào thư mục nghe và giữ phương án bị loại tại máy.",
+  "evidence": [
+    "Ý định, nét giữ và nơi nghe thấy màu đổi",
+    "Thử bỏ chi tiết, kết quả và lựa chọn cho phần kết"
+  ],
+  "marker": "Mốc nghe · lần ý trở lại trong màu khác",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Bạn biết trước kịch bản nên có thể đoán đúng điểm chuyển. Ghi rõ tự nghe hay có người nghe độc lập.",
+  "recheck": "Để qua một buổi, phát chỉ WAV, ghi điểm chuyển trước khi đối chiếu dấu trong project.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Vai trò của màu",
+      "levels": [
+        "Đổi tùy chỗ",
+        "Có hai màu",
+        "Cùng ý, đổi có lý do và có kết",
+        "Bảo vệ lựa chọn trước bản một màu đã cân"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Theo dõi không nhìn",
+      "levels": [
+        "Dựa vào tên clip",
+        "Gọi tên màu",
+        "Chỉ mốc và nét còn nhận ra",
+        "Tìm được nguyên nhân khi đổi mà nghe không ra"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Giảm vật liệu",
+      "levels": [
+        "Mọi lớp đều giữ",
+        "Có thử bỏ",
+        "Nêu được cái mất hoặc lợi khi bớt",
+        "Tái hiện ý định với ít nguồn hơn"
+      ]
+    }
+  ],
+  "recall": "Dùng một nguồn và một ý khác. Làm demo hai trạng thái, ghi chỗ chuyển và thử bỏ chi tiết nối.",
+  "week": "Tạo đoạn mở rồi phát triển ngược về màu xuất phát. Ở kết hãy khiến lần trở về có nghĩa khác, so với bỏ lần trở về và lưu quyết định.",
+  "onward": "Giữ demo như một ứng viên cho P07.10. P06.01 sẽ dùng chính câu chuyện để kiểm cấu trúc khi giấu hình.",
+  "source": "So phiên bản một màu với hai màu trên vật liệu tự làm, nghe lại tệp xuất.",
+  "review": "Hai preset chưa tạo thành câu chuyện. Kiểm cả nét giữ, thời điểm chuyển và kết khi rút lớp.",
+  "version": 91
+}

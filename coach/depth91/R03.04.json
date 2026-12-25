@@ -1,0 +1,103 @@
+{
+  "id": "R03.04",
+  "problem": "Bạn muốn trả câu đáp về như cũ nhưng giữ mức vang mới. Sau khi đóng FL, lời ghi “v3 tốt hơn” không giúp tháo riêng lần sửa đầu.",
+  "input": "Một phiên gốc giữ riêng và hai thay đổi trên bản sao. Chọn một thay đổi liên quan clip và một thay đổi trên Mixer.",
+  "alternative": "Nếu không có hiệu ứng riêng, dùng thời điểm kết nốt và mức kênh. Không dùng lịch sử Undo làm bản lưu dài hạn.",
+  "minutes": [
+    3,
+    10,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "R03.03",
+      "why": "Xác định tệp cha và mốc đối chứng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.09",
+      "why": "Tìm đúng vật liệu khi mở lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Mở lại phiên trước cả hai thay đổi sẽ làm mất phần nào vẫn cần giữ?",
+  "explain": "Nhật ký có thể đảo ghi rõ đối tượng, giá trị hoặc vị trí trước và sau, lý do, phụ thuộc và cách kiểm. Quay lại toàn phiên chỉ phù hợp khi được phép bỏ hết thay đổi sau đó.",
+  "principles": [
+    "Với clip, ghi tên nguồn, lần xuất hiện và mốc theo thước bài. Với mức, ghi đúng kênh, tham số và phần automation điều khiển nó.",
+    "Sửa thứ hai có thể được chọn vì sửa thứ nhất. Hoàn tác đúng tham số không bảo đảm quan hệ nghe vẫn đúng."
+  ],
+  "example": "Ví dụ dịch câu đáp muộn hơn rồi giảm vang để đuôi khỏi lấn. Khi trả câu về vị trí cũ, mức vang mới làm khe bị khô. Nhật ký cho phép giữ đúng mức đã yêu cầu nhưng đánh dấu cần nghe lại thay vì lặng lẽ đổi cả hai.",
+  "exception": "Nếu phần đã cắt chỉ còn trong một WAV đã gộp, ghi thông số không tái tạo được nguồn. Trước khi chỉnh phá hủy phải có bản nguồn riêng để phục hồi.",
+  "steps": [
+    {
+      "action": "Trên bản sao, đánh dấu một clip và một tham số liên quan. Ghi trạng thái cũ, thử thay clip, nghe và lưu. Lặp với tham số ở nhánh tiếp.",
+      "check": "Mỗi dòng có mã cha, dấu nghe và một thao tác đảo cụ thể.",
+      "undo": "Nếu không biết tham số nào, tắt từng thay đổi trên bản thử trước khi ghi."
+    },
+    {
+      "action": "Đóng và mở lại nhánh cuối. Lưu bản phục hồi mới, trả riêng clip theo nhật ký, giữ tham số sau. Phát qua cả hai mốc.",
+      "check": "Đối chiếu được phần trở lại và phần vẫn khác bản đầu.",
+      "undo": "Nếu nút tự chạy về giá trị khác, kiểm automation trong Playlist rồi sửa đúng nguồn điều khiển trên bản sao."
+    }
+  ],
+  "checkpoint": "Khi giữ chính xác mức mới mà cảm giác vang vẫn khác, điều nào đã đổi trong tín hiệu đi vào?",
+  "compare": "So bản đầu, bản cuối và bản phục hồi ở cùng mức nghe. Thử lại với phần xử lý sau tạm tắt để phân biệt thao tác sai với quan hệ đã thay.",
+  "vary": "Đổi thứ tự yêu cầu, giữ lần sửa clip và trả tham số cũ. Kiểm xem hai dòng ghi đủ để đảo cả hai chiều không.",
+  "problems": [
+    {
+      "sign": "Mở đúng tên nhưng sửa nhầm lần lặp",
+      "test": "Dò vị trí trên thước và các clip dùng chung pattern.",
+      "remedy": "Trở lại bản riêng, tách đúng lần xuất hiện rồi thử hoàn tác cục bộ."
+    },
+    {
+      "sign": "Không nghe phần cần giữ",
+      "test": "So tham số lúc phát và nghe riêng đường nhận.",
+      "remedy": "Nếu nguồn không còn đi qua đó, ghi phụ thuộc bị mất và xin xét lại thay vì tự thêm xử lý."
+    }
+  ],
+  "hints": [
+    "Mã cha của lần cuối là gì?",
+    "Bạn cần giữ thay đổi nào dù quay lại?",
+    "Thử viết một dòng chỉ vị trí cũ và vị trí mới đủ cho người khác tìm."
+  ],
+  "assignment": "Ghi hai thay đổi có liên quan trên một bản của bạn. Đóng phiên rồi phục hồi riêng thay đổi đầu mà vẫn giữ thay đổi sau. Ghi một hệ quả cần kiểm bằng tai.",
+  "output": "Lưu nhật ký hai dòng có mã cha, bản phục hồi và dấu xác nhận sau mở lại.",
+  "evidence": [
+    "Đối tượng, mã cha và giả thuyết từng lần",
+    "Trước, sau và cách đảo riêng",
+    "Điều còn giữ, dấu nghe và phụ thuộc"
+  ],
+  "marker": "Mốc kiểm · vị trí trả lại và nơi xác nhận thay đổi sau vẫn hoạt động",
+  "media": "none",
+  "required": [],
+  "limit": "Mức hiển thị trùng chưa bảo đảm âm thanh trùng nếu nguồn hoặc tuyến xử lý đã đổi.",
+  "recheck": "Từ nhánh cuối mới mở, làm lại thao tác trên bản sao khác chỉ theo sổ và đối chiếu hai mốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Ghi đủ để đảo",
+      "levels": [
+        "Chỉ ghi tên phiên",
+        "Ghi thao tác thiếu trạng thái cũ",
+        "Khôi phục đúng một việc khi mở lại",
+        "Xử lý được tham số do automation chi phối"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giữ thay đổi sau",
+      "levels": [
+        "Trả toàn bộ",
+        "Còn thông số chưa kiểm tiếng",
+        "So đủ ba trạng thái và nêu phụ thuộc",
+        "Dự đoán được vấn đề khi đảo thứ tự yêu cầu"
+      ]
+    }
+  ],
+  "recall": "Ghi nhật ký hai sửa đổi ở mức kênh và vị trí gửi. Trả riêng mức sau khi đóng mở rồi kiểm phần gửi.",
+  "week": "Trong bài khác có ba lần sửa, phục hồi phần đầu cũ trong khi giữ lần cuối. Ghi rõ cách xác định số phận lần giữa và kiểm lại.",
+  "onward": "R03.05 dùng mã bản chính xác để tổ chức so kín mà không lộ tên thay đổi.",
+  "source": "Nhánh trên máy và phiếu thao tác của riêng bạn, không cần tệp lịch sử hệ thống.",
+  "review": "Đánh giá qua thử đảo thật sau đóng phiên, không suy từ số phiên bản.",
+  "version": 91
+}

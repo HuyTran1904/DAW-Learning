@@ -1,0 +1,111 @@
+{
+  "id": "Z02.08",
+  "problem": "Bạn đặt khối âm thanh sát vạch nhưng nghe cú gõ đến sau phách. Hãy xác định thứ cần căn là mép khối, hơi lấy đà hay cú chính.",
+  "input": "Một WAV riêng có khoảng im hoặc hơi ngắn trước âm chính. Chép bản thử, chọn một vạch đích đã đếm.",
+  "alternative": "Nếu chưa có bản thu, dùng WAV đã xuất với khoảng chờ ở Z01.10. Không cần cắt tệp gốc hay thiết bị ghi.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.06",
+      "why": "Xác định phách đích bằng đếm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Dời clip trên Playlist.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.07",
+      "why": "Chọn cú giữ điểm tựa.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Mép trái nằm đúng phách nhưng dạng sóng còn phẳng một đoạn. Dời cả clip sớm lên có làm tiếng chạy nhanh hơn không?",
+  "explain": "Dời toàn khối làm mọi điểm trong tệp tới sớm cùng một lượng. Tốc độ bên trong không đổi nếu không kéo giãn. Khoảng cách từ mép đến cú chính vẫn giữ nguyên.",
+  "principles": [
+    "Đầu tệp là nơi bắt đầu đọc dữ liệu. Đầu âm là lúc tín hiệu xuất hiện. Điểm tai bám để đặt nhịp có thể còn muộn hơn, nhất là khi có hơi hoặc tiếng lên dần.",
+    "Snap là lực hút vị trí vào các vạch khi kéo. Lưới quá thô có thể làm hai vị trí thử đều rơi vào cùng chỗ. Phóng lớn để nhìn khoảng cách, dùng độ chia mịn hơn để điều chỉnh."
+  ],
+  "example": "WAV có tiếng hít trước chữ cần rơi vào phách. Căn mép làm chữ muộn. Trên bản sao dời cả khối để chữ khớp click, giữ phần hít đi trước. Nếu câu còn tự nhiên và không đụng câu trước, chọn cách này thay vì xóa hơi.",
+  "exception": "Âm bật nhẹ phía trước có thể là một phần nét chơi. Đặt đỉnh lớn nhất đúng vạch đôi khi làm đầu nghe quá sớm. Tai và mục đích câu quyết định mốc.",
+  "steps": [
+    {
+      "action": "Đặt bản sao vào Playlist ở Song, chọn vạch đích sau đầu bài để có chỗ lùi. Phóng to mép trái, nghe cùng click từ trước đó.",
+      "check": "Chỉ riêng mép tệp và nơi tai nhận cú chính.",
+      "undo": "Nếu không thấy phần đầu, chọn vùng rộng hơn rồi thu phóng lại. Không sửa nguồn gốc."
+    },
+    {
+      "action": "Giữ thân clip kéo sớm một ít, tránh kéo hai mép. Đổi độ chia Snap nếu cần. Phát lại cùng vùng, sau đó tắt click.",
+      "check": "Cú chính gần mốc hơn, thời lượng và hơi đầu không đổi.",
+      "undo": "Nếu khối dài ngắn khác, hoàn tác vì có thể đã cắt hay kéo giãn. Trả lưới ban đầu sau khi thử."
+    }
+  ],
+  "checkpoint": "Nghe từ trước hơi. Nếu chữ trúng nhưng hơi biến mất, kiểm điểm bắt đầu phát và mép clip trước khi chấp nhận.",
+  "compare": "Giữ cùng nguồn, tempo và click, chỉ thay vị trí. So thêm không click với lớp giữ mốc. Dừng khi cú đến đúng chủ ý mà phần dẫn vẫn nghe trọn.",
+  "vary": "Thử tệp có im thật trước cú, so cách dời nguyên khối với thu ngắn riêng khoảng im trên bản sao.",
+  "problems": [
+    {
+      "sign": "Kéo mà không nghe khác",
+      "test": "Phóng lớn kiểm mép có trở về cùng vạch do Snap không. So một lần dịch rõ để học dấu hiệu.",
+      "remedy": "Chọn lưới mịn và đặt lại. Nếu chưa phân biệt, giữ gốc, không tiếp tục dịch ngẫu nhiên."
+    },
+    {
+      "sign": "Mọi tiếng đều có vẻ muộn",
+      "test": "So nguồn có đầu gọn khác trên cùng đường và nghe click đã xuất thử nếu có.",
+      "remedy": "Nếu cả hai cùng trễ khi thao tác trực tiếp, kiểm đường nghe trước. Không dời toàn bộ bố cục."
+    },
+    {
+      "sign": "Mất hơi lấy đà",
+      "test": "Nghe tệp riêng từ đầu rồi phát Playlist từ trước clip.",
+      "remedy": "Chừa thêm chỗ ở đầu, trả mép gốc rồi dời thân. Kiểm cả câu trước."
+    }
+  ],
+  "hints": [
+    "Tai bạn đang chờ mép khối hay cú chính?",
+    "Nghe từ trước khối rồi phóng lớn khoảng từ mép tới âm.",
+    "Trên bản sao kéo thân clip sớm hơn ở lưới mịn, giữ phần trước cú và thử lại không click."
+  ],
+  "assignment": "Đặt âm chính khớp mốc tự chọn mà không mất phần chuẩn bị. Chứng minh tốc độ bên trong và thời lượng không bị đổi.",
+  "output": "Lưu hai vị trí thử và ghi vì sao giữ hoặc bỏ phần trước âm.",
+  "evidence": [
+    "Khoảng cách giữa mép và điểm tai bám, cách kiểm còn phần chuẩn bị"
+  ],
+  "marker": "Mốc nghe · phách đích và âm chính",
+  "media": "optional",
+  "required": [],
+  "limit": "Đỉnh lớn nhất không nhất thiết là mốc nhịp. Ứng dụng không đo vị trí khối trong FL.",
+  "recheck": "Bắt đầu sớm hơn mốc để nghe phần dẫn, rồi kiểm cả lúc bỏ click.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dời đúng đối tượng",
+      "levels": [
+        "Kéo giãn ngoài ý muốn",
+        "Đặt được mép",
+        "Dời thân, giữ thời lượng và đầu",
+        "Tự đổi lưới khi nguồn có phần lấy đà"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn điểm căn",
+      "levels": [
+        "Mặc định theo đỉnh",
+        "Nhận ra khoảng im",
+        "Bảo vệ điểm nghe và kiểm với cả câu",
+        "Giữ cả hơi lấy đà trên nguồn mới có giọng"
+      ]
+    }
+  ],
+  "recall": "Chọn một tiếng có phần im thật dài hơn. Đặt vào phách đã đếm, thử một cách có thể hoàn tác rồi kiểm.",
+  "week": "Một câu hát có hơi và phụ âm đi trước nguyên âm. Tự chọn điểm bám cho cả câu, so hai cách và giải thích cách nào tránh cảm giác bị cắt.",
+  "onward": "Ghi lại phần dẫn cần giữ khi xuất đoạn trong Z02.09.",
+  "source": "Image-Line · The Playlist, vị trí và Snap của clip.",
+  "review": "Đỉnh sóng không đồng nhất nhịp. Nghe từ trước mép và chọn điểm giữ hơi thay vì cắt bừa.",
+  "version": 91
+}

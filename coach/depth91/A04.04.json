@@ -1,0 +1,133 @@
+{
+  "id": "A04.04",
+  "problem": "Muốn thêm độ sạn vào thân mà giữ cú vào rõ. Khi nhân đôi kênh, bạn chỉ nghe mọi thứ to lên. Màu nằm ở đâu?",
+  "input": "Một nguồn tự có với cú đầu rõ và phần kéo dài, một kênh Mixer trống, một hiệu ứng có thể tạo bão hòa như Fruity WaveShaper nếu có.",
+  "alternative": "Dùng hiệu ứng đổi màu sẵn có với điều khiển tín hiệu xử lý riêng. Nếu chỉ thử được bằng EQ, xác nhận đường song song và ghi chưa kiểm bão hòa.",
+  "minutes": [
+    7,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.03",
+      "why": "Đi theo từng đường tới tổng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Bù mức khi so.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.05",
+      "why": "Tách đầu khỏi thân.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi kéo kênh phụ xuống hết, tiếng nào phải còn nguyên? Khi chỉ nghe kênh phụ, có gì khác nguồn?",
+  "explain": "Song song là trộn một nhánh đã đổi màu với đường trực tiếp. Bão hòa làm mức ra không còn tăng tỷ lệ thuận với mức vào ở vùng bị uốn, có thể thêm thành phần hài và làm bớt nổi đỉnh.",
+  "principles": [
+    "Trong WaveShaper trục ngang là mức vào, trục dọc là mức ra. Đường thẳng qua gốc với độ dốc không đổi chỉ thay hệ số mức. Uốn nhẹ phần biên cho độ dốc giảm để nghe khác biệt ở các đỉnh mạnh.",
+    "Mức trước hiệu ứng tác động cả mức lẫn màu khi đường cong không tuyến tính. Mức sau hiệu ứng dùng để pha nhánh đã có màu. Hạ mức nghe trước khi thử."
+  ],
+  "example": "Tăng mức gửi làm phần nhấn nhám hơn cả dự kiến. Trả về điểm màu vừa đủ, sau đó thay mức fader của nhánh phụ. Nếu cú đầu vẫn rõ mà thân nổi hơn khi đã cân tổng, có căn cứ giữ nhánh.",
+  "exception": "Một nguồn vốn dày có thể chỉ thêm rít khi bão hòa. Bỏ hẳn nhánh là lựa chọn hợp lệ. Đẩy lớn đầu ra không chứng minh đã thay độ nhám.",
+  "steps": [
+    {
+      "action": "Chọn kênh nguồn trong Mixer, giữ đường trực tiếp tới Master. Tạo đường gửi audio sang một insert trống cũng đi tới Master. Hạ fader nhánh mới trước khi nghe.",
+      "check": "Tắt nhánh phụ còn đúng một đường khô. Mở nhẹ nghe được tín hiệu qua nhánh.",
+      "undo": "Nếu đồng hồ nhánh không có tín hiệu nghe được, kiểm có chọn nhầm đường chỉ sidechain hoặc mức gửi bằng 0."
+    },
+    {
+      "action": "Trên nhánh phụ, để Mix của hiệu ứng về phía xử lý và kiểm núm pha ngoài khe. Nếu dùng WaveShaper, so đường thẳng với đường cong dịu ở mức vào nhỏ rồi lớn hơn, bù lại đầu ra.",
+      "check": "Nghe riêng nhánh có thể mô tả thay đổi giữa cú nhẹ và mạnh.",
+      "undo": "Nếu chỉ thêm mức, kiểm đường cong có tác động lên vùng tín hiệu thực, tránh tăng đầu vào vô hạn."
+    },
+    {
+      "action": "Giữ mức gửi và màu, đưa fader phụ từ thấp lên rồi cân lại tổng sau khi ghép. Kiểm gộp mono và nghe qua cú kế.",
+      "check": "Lợi ích ở thân còn nghe khi cú đầu và khoảng trống vẫn rõ.",
+      "undo": "Nếu rỗng, kiểm đường trùng và độ trễ trước khi tăng thêm lớp."
+    }
+  ],
+  "checkpoint": "Vì sao hạ fader nhánh sau hiệu ứng có thể giữ chất sạn khác với hạ mức gửi vào nó?",
+  "compare": "So A chỉ nguồn và B có nhánh ở cùng độ lớn cảm nhận. Kiểm cả đoạn nhẹ, đoạn mạnh và khi gộp. Chọn A nếu B chỉ thắng lúc lớn hơn.",
+  "vary": "Giữ độ nhám, đổi sang tiếng ngắn hơn rồi chọn lại mức pha sao cho không che khoảng nối.",
+  "problems": [
+    {
+      "sign": "Bật nhánh thấy lớn nhưng màu y hệt",
+      "test": "Nghe riêng phần xử lý, kiểm Mix và phần đường cong đang dùng.",
+      "remedy": "Loại phần khô thừa và thử một thay đổi màu nhỏ ở nhánh trước khi ghép."
+    },
+    {
+      "sign": "Ghép nghe như mất ruột",
+      "test": "Gộp mono rồi tắt luân phiên nhánh và hiệu ứng, bù mức sau mỗi lần.",
+      "remedy": "Kiểm độ trễ, đường gửi lặp và bản sao ngoài ý muốn. Bỏ nhánh nếu chưa giữ được thân."
+    },
+    {
+      "sign": "Đầu mạnh vỡ còn đầu nhẹ không đổi",
+      "test": "Giảm mức trước hiệu ứng rồi bù sau để so.",
+      "remedy": "Chọn lại vùng hoạt động của đường cong, kiểm cú mạnh nhất trước khi pha."
+    }
+  ],
+  "hints": [
+    "Phần tăng nằm trước hay sau biến đổi?",
+    "Còn bao nhiêu đường khô khi tắt nhánh?",
+    "Giữ mức vào cố định rồi chỉ thay fader phụ, cân tổng trước khi nghe lại."
+  ],
+  "assignment": "Thêm màu song song cho một nguồn có nhấn mạnh và nhẹ. So thay mức vào với thay mức pha. Giữ đường gốc, kiểm mono và bảo vệ quyết định dùng hay bỏ nhánh ở hai mốc.",
+  "output": "Nộp hai WAV cùng vùng trước và sau pha. Lưu sơ đồ gửi, cấu hình và phép kiểm nhánh riêng.",
+  "evidence": [
+    "Đường khô, gửi và vị trí bù mức",
+    "Thử trước và sau hiệu ứng",
+    "Đầu, thân và cú kế khi gộp",
+    "Giữ hoặc bỏ và giới hạn thiết bị"
+  ],
+  "marker": "Mốc nghe · một cú mạnh, một cú nhẹ và khe trước cú sau",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phổ hoặc peak của bản tổng không tự cho biết mức bão hòa, đường khô thừa hoặc độ trễ. Cần nghe nhánh riêng.",
+  "recheck": "Mở lại ở mức nhỏ. Tắt nhánh, bật lại với tổng đã cân rồi thử bỏ hiệu ứng riêng và so dấu nghe.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm soát đường song song",
+      "levels": [
+        "Không tìm được đường trực tiếp",
+        "Tách được hai nhánh",
+        "Kiểm đường khô, nhánh xử lý và vị trí bù",
+        "Phát hiện phần khô lặp trên cấu hình khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Tách thay màu khỏi tăng mức",
+      "levels": [
+        "Chọn bản to",
+        "Nghe khác biệt ở nhánh riêng",
+        "So trước và sau xử lý qua hai mức đánh, kiểm khi gộp",
+        "Đổi nguồn và nhận ra lúc thêm màu chỉ gây hại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ cú đầu",
+      "levels": [
+        "Chỉ nghe thân",
+        "Nhận ra đầu bị tù",
+        "Chọn mức pha hoặc bỏ nhánh theo đầu và khoảng sau",
+        "Dời sang câu nhanh, giữ được khoảng nối và mô tả đánh đổi"
+      ]
+    }
+  ],
+  "recall": "Dùng tiếng ngắn khác và kiểm khoảng trống ở hai mức đánh. Nộp cặp khô và ghép cùng sơ đồ.",
+  "week": "Trên câu có nhấn lớn bất ngờ, so cách đổi lượng pha với chỉnh trước hiệu ứng. Nộp bản trực tiếp và một thử nghiệm, nêu trường hợp muốn trả nguyên nguồn.",
+  "onward": "A04.05 dùng tương phản màu để hướng chú ý thay vì phủ cả đoạn.",
+  "source": "Image-Line, Mixer và Fruity WaveShaper. Đối chiếu đường thực tế trong project.",
+  "review": "Chỉ tự xác nhận phần bão hòa khi thực sự nghe và kiểm thao tác phi tuyến. Phân biệt với kỹ năng đi đường song song.",
+  "version": 91
+}

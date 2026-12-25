@@ -1,0 +1,117 @@
+{
+  "id": "F04.07",
+  "problem": "Vòng đúng nhịp nhưng các cú phụ đều cứng. Thay đổi gì để nghe như cách tay bạn gõ mà không làm điểm tựa trôi?",
+  "input": "Một vòng hai lớp của bạn. Chọn một cú làm mốc, một nhóm cú phụ và một tiếng phản ứng với lực đánh nếu có.",
+  "alternative": "Gõ nhẹ trên mặt bàn để tìm quy luật, dùng chuột nhập. Với tiếng bỏ qua lực, giữ lại phép thử không đổi và kiểm thời gian riêng.",
+  "minutes": [
+    5,
+    14,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.02",
+      "why": "Đổi lực riêng và kiểm độ nhạy.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.04",
+      "why": "Giữ cú mốc khi dịch cú khác.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.05",
+      "why": "Nhận ra lớp phụ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ giảm lực một số cú phụ mà giữ đầu nốt, bạn có còn cảm thấy cả vòng đi về phía trước như cũ?",
+  "explain": "Humanize ở đây là diễn lại một nét bạn gõ được. Sự khác nhau có thể nằm ở lực, cách đặt sớm muộn hoặc độ ngân. Muốn biết thứ nào giúp, thử từng thứ từ cùng bản đầu.",
+  "principles": [
+    "Hãy mô tả quy luật theo vai của cú. Chẳng hạn tiếng lấy đà có thể nhẹ hơn tiếng đích. Nếu gõ lại nhiều lượt mà điểm nhấn cứ đổi, chưa có đủ lý do gán cho mỗi cú một giá trị cố định.",
+    "Thay lực có thể đổi màu đầu tiếng và làm tai tưởng nó đến sớm. Thay vị trí có thể đổi khoảng trống trước cú kế. Đối chiếu cạnh trái, bề dài và cột Velocity để biết bạn thực sự đã sửa gì."
+  ],
+  "example": "Tay gõ nhẹ phần dẫn còn cú đích chắc. Bản đổi lực cho cảm giác bớt cứng, bản dịch đầu lại làm cả đoạn nghiêng. Nếu khi nghe cả vòng bạn vẫn đón đúng cú đích ở bản lực, có lý do giữ nó.",
+  "exception": "Mạch lặp đều có thể là điểm tựa cần thiết dưới một bè tự do. Nếu biến thiên làm cả hai lớp khó theo, giữ lớp đệm đều.",
+  "steps": [
+    {
+      "action": "Gõ lớp phụ qua hai lần lặp, nói thành lời cú nào bạn luôn chơi khác. Đánh dấu một đầu kick không được di chuyển. Lưu bản gốc.",
+      "check": "Gõ lại vẫn cùng điểm nhấn và cùng điểm hẹn với kick.",
+      "undo": "Nếu chưa lặp lại được, thu hẹp còn một nhóm và chậm lại khi tập."
+    },
+    {
+      "action": "Tạo B chỉ sửa cột Velocity theo cách tay gõ. Từ gốc tạo C chỉ đổi thời điểm nhóm phụ có chủ ý. Trong Piano roll kiểm lại các thuộc tính còn lại.",
+      "check": "B giữ mép nốt, C giữ lực và chiều dài. Kick ở nguyên cả ba bản.",
+      "undo": "Nếu tay lỡ kéo mép hoặc dịch chung cả nhóm, hoàn tác và tạo lại đúng nhánh."
+    },
+    {
+      "action": "Nghe từ giữa vòng qua hai lần trở lại. Gõ chân ở mốc lớn và thử ngân hoặc gõ theo lớp phụ.",
+      "check": "Nêu bản nào gần tay nhất, bản nào làm mốc khó đón và lý do.",
+      "undo": "Nếu không nhận lại được khác biệt khi đảo thứ tự, ghi chưa rõ và giữ bản gốc."
+    }
+  ],
+  "checkpoint": "Không nhìn lưới, bạn dựa vào âm nào để nhận bản thay lực? Mở lưới kiểm có vô tình đổi đầu không.",
+  "compare": "Cân mức nghe cả đoạn, giữ nguồn và tempo. So gốc với từng nhánh trước khi đặt B cạnh C. Chọn bản nghe ra quy luật mà vẫn đón đúng cú mốc.",
+  "vary": "Dùng nguồn ngân được, thử một nhánh chỉ thay thời gian giữ phím để diễn cùng nét tay, không đổi lực hay đầu.",
+  "problems": [
+    {
+      "sign": "Cả vòng cứ chậm dần",
+      "test": "Gõ theo kick khi tắt lớp phụ, kiểm vị trí của nó qua hai vòng và khoảng từ cú phụ đến mốc.",
+      "remedy": "Trả đầu lớp phụ, thử riêng lực. Nếu vẫn trôi, kiểm độ dài vòng và tempo trước."
+    },
+    {
+      "sign": "Các cú khác nhau nhưng vẫn vô hồn",
+      "test": "Che hình và gõ lại quy luật. So điểm tay nhấn với cú nghe nổi nhất.",
+      "remedy": "Bỏ thay đổi không gõ lại được, giữ một nét lặp có lý do và nghe trong cả nền."
+    },
+    {
+      "sign": "Đổi lực không nghe ra",
+      "test": "Tách một nốt, thử hai lực cách xa vừa đủ ở mức nghe nhỏ. So màu và độ lớn.",
+      "remedy": "Nếu tiếng không phản ứng, ghi giới hạn, thử trên nguồn nhạy lực cho cả hai bản. Đừng dùng lệch nhịp để chứng minh lực."
+    }
+  ],
+  "hints": [
+    "Tay bạn tự làm nhẹ cú nào mỗi lần trở lại?",
+    "Đặt ngón chân vào kick và thử gõ lớp phụ hai lượt không nhìn hình.",
+    "Từ bản đầu tạo riêng một nhánh lực và một nhánh vị trí. Kiểm cú hẹn trước khi chọn."
+  ],
+  "assignment": "Diễn lại một quy luật tay trên lớp phụ của bạn. So bản chỉ đổi lực với bản chỉ đổi thời điểm, chọn hoặc bỏ cả hai sau khi thử giữ phách qua hai vòng.",
+  "output": "Gốc, hai nhánh tách biến, mô tả quy luật và kết quả gõ theo khi ghép đầy đủ.",
+  "evidence": [
+    "Quy luật tay và mốc giữ nguyên trong ba bản",
+    "Điều nghe riêng ở nhánh lực, nhánh thời điểm và qua hai vòng"
+  ],
+  "marker": "Mốc nghe · cú phụ hướng tới điểm tựa",
+  "media": "optional",
+  "required": [],
+  "limit": "Không có một lượng ngẫu nhiên chung cho cảm giác tự nhiên. Dữ liệu nốt mô tả lệnh, không cho biết người khác có thích cách chơi.",
+  "recheck": "Gõ lại không xem hình, đảo thứ tự hai nhánh, kiểm vị trí kick trên lưới sau khi nghe.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Mô tả nét tay",
+      "levels": [
+        "Thay đổi tùy ý",
+        "Gọi một cú mạnh",
+        "Tái hiện quan hệ nhấn lặp lại và kiểm bằng tai",
+        "Diễn cùng nét bằng độ ngân trên nguồn khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn biến có ích",
+      "levels": [
+        "Đổi đồng thời mọi thứ",
+        "So một nhánh với gốc",
+        "Tách lực và thời điểm, kiểm hai vòng rồi chọn",
+        "Giải thích khi nền đều phục vụ bè tự do tốt hơn"
+      ]
+    }
+  ],
+  "recall": "Tìm một nhóm cú mà tay luôn thả sớm. Thử diễn nét ấy bằng độ dài, kiểm xem đổi lực có gây cùng cảm giác không.",
+  "week": "Tự làm một vòng mới có một lớp chơi tự do. Thử cho nền đều rồi cho nền cùng lơi, quyết định lớp nào cần giữ ổn định và chỉ mốc kiểm.",
+  "onward": "Tách riêng lần muốn đổi nét tay khỏi các lần dùng chung mẫu ở F04.08.",
+  "source": "Đối chiếu cột lực và hai mép nốt với cách gõ lặp của học viên.",
+  "review": "Lệch ngẫu nhiên không bảo đảm tự nhiên. Gõ lại quy luật, so riêng lực và vị trí rồi quyết có nên đổi.",
+  "version": 91
+}

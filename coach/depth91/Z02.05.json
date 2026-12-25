@@ -1,0 +1,96 @@
+{
+  "id": "Z02.05",
+  "problem": "Khi tiếng gõ ngừng bạn vô thức đi nhanh hơn. Hãy giữ nhịp qua phần im và nhận ra mình trở lại sớm hay muộn.",
+  "input": "FL Studio ở 4/4, metronome nghe nhỏ, chuột và bàn tay gõ nhẹ. Để phiên tiếp tục chạy khi tắt tiếng gõ.",
+  "alternative": "Không cần thu âm. Có thể chạm đầu ngón tay, nhẩm hoặc quan sát đèn phách. Nếu chỉ quan sát, ghi chưa kiểm được bằng tai.",
+  "minutes": [
+    4,
+    9,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.01",
+      "why": "Bật tắt click và dừng chủ động.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tắt metronome có làm thời gian dừng không? Nếu tay chạm trước click khi bật lại, lần chạm đó sớm hay muộn?",
+  "explain": "Công tắc chỉ tắt tiếng gõ. Transport là bộ điều khiển chạy và dừng thời gian. Tay tới trước tiếng là sớm so với tiếng bạn nghe, chưa đủ chứng minh bạn tăng tốc suốt quãng đó.",
+  "principles": [
+    "Pulse là mạch đều bạn cảm nhận và tiếp tục ngay cả khi thiếu âm. Tempo là tốc độ của mạch, đo bằng BPM, số phách mỗi phút. Trong bài 4/4 này một phách là một nốt đen.",
+    "Ở 60 BPM một phách dài một giây. 120 BPM làm mỗi phách còn nửa giây. Cùng bốn phách sẽ chiếm thời gian khác nhau. Bạn đang giữ khoảng cách giữa các lần chạm chứ không đợi một số giây cố định."
+  ],
+  "example": "Sau bốn phách im, tay tới sớm. Giả sử thao tác bấm chuột gây vội. Thử gõ bằng tay còn lại và chỉ im hai phách. Nếu trở lại sát hơn, tăng lại bốn phách để kiểm, chưa kết luận mình luôn nhanh.",
+  "exception": "Nếu tay luôn nghe chậm ngay cả khi click không tắt, cần kiểm đường nghe hoặc độ trễ trước khi quy cho khả năng giữ nhịp.",
+  "steps": [
+    {
+      "action": "Chọn tốc độ đếm thoải mái ở ô tempo trên thanh công cụ. Bật metronome và Play. Gõ đều qua vài phách, đếm thành tiếng.",
+      "check": "Không phải gấp tay để chạy theo. Nghe rõ từng lần tay chạm so với click.",
+      "undo": "Nếu rối, Stop, chọn chậm hơn rồi bắt đầu lại. Không đổi tốc độ giữa phép so."
+    },
+    {
+      "action": "Giữ tay gõ, tắt metronome bằng tay kia trong bốn phách tự đếm. Bật lại khi vẫn phát. Lặp ba lần.",
+      "check": "Ghi tay trước, gần cùng hay sau tiếng ở lần gặp lại. Nghe cả phách kế.",
+      "undo": "Nếu lỡ bấm sai, đánh dấu lượt hỏng. Thử hai phách im rồi tăng lại bốn."
+    }
+  ],
+  "checkpoint": "Vạch còn đi trong đoạn im không? Nếu dừng, bạn đã bấm Stop. Khởi động lại và chỉ đổi công tắc gõ.",
+  "compare": "Dùng một tốc độ, cùng cách chạm và cùng đầu nghe. Không sửa tay ngay trước click đầu trở lại. Dừng sau ba lượt mô tả được cả hướng lệch lẫn mức chắc chắn.",
+  "vary": "Thử tốc độ khác và dự đoán bốn phách im dài hơn hay ngắn hơn. Giữ cùng số phách.",
+  "problems": [
+    {
+      "sign": "Tay hay tới trước",
+      "test": "Đếm đều ra tiếng rồi so hai và bốn phách im. Xem lệch có tăng theo khoảng im không.",
+      "remedy": "Giữ chuyển động liên tục, giảm quãng im đến khi trở lại ổn định rồi tăng dần. Không giật tay chờ click."
+    },
+    {
+      "sign": "Không nghe được hướng lệch",
+      "test": "Hạ lực gõ để không che click, xem khi click bật liên tục có phân biệt được không.",
+      "remedy": "Dùng đầu nghe ổn định, thử ngắn hơn và ghi chưa rõ nếu vẫn lẫn. Không tự gán số mili giây."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm nhịp hay chờ lúc bấm chuột?",
+    "So lần bật liên tục với lần có hai phách im.",
+    "Giữ Play chạy, đếm đều bốn phách khi metronome tắt, bật lại và nghe lần chạm kế."
+  ],
+  "assignment": "Gõ qua khoảng thiếu click, làm ba lần, mô tả hướng lệch và một cách tự kiểm nguyên nhân trước khi đổi tempo.",
+  "output": "Nhật ký tốc độ, số phách im và ba lần gặp lại. Không cần ghi âm.",
+  "evidence": [
+    "BPM, số phách im, kết quả từng lượt và lần bấm sai nếu có"
+  ],
+  "marker": "Mốc nghe · lần tay và click gặp lại",
+  "media": "none",
+  "required": [],
+  "limit": "Không đo tay, độ trễ hay sai số thời gian. Một lần trùng không chứng minh giữ nhịp ổn định.",
+  "recheck": "So lần không tắt click với lần im hai phách trước khi thử bốn phách.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe lúc trở lại",
+      "levels": [
+        "Mất mạch khi im",
+        "Theo được hai phách im",
+        "Ghi hướng lệch qua ba lượt bốn phách",
+        "Giữ đếm và mô tả sai lệch ở tốc độ khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Đọc nguyên nhân",
+      "levels": [
+        "Đổ lỗi tempo ngay",
+        "Nêu một lần vội",
+        "Tách lệch khi bấm chuột với lượt bình thường",
+        "Nhận giới hạn khi nguồn nghe có trễ"
+      ]
+    }
+  ],
+  "recall": "Đổi tốc độ và độ dài phần im. Tự chọn một khoảng phù hợp rồi kiểm bằng ba lượt trở lại.",
+  "week": "Dùng một đoạn nghỉ trong bản riêng, che phần hình và tiếp tục đếm. Xác định tiếng trở lại đúng phách hay là một âm lấy đà.",
+  "onward": "Giữ tay gõ đều và nhóm bốn lần thành một ô tại Z02.06.",
+  "source": "Image-Line · Toolbar, tempo và metronome. Bài kiểm tương đối trong 4/4.",
+  "review": "Chạm sớm một lần không chứng minh trôi nhịp. So có và không bấm, tự chọn độ dài phần im.",
+  "version": 91
+}

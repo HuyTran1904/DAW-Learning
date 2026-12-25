@@ -1,0 +1,117 @@
+{
+  "id": "I08.03",
+  "problem": "Bạn lưu B dưới tên mới, sửa take rồi mở A. Vì sao trong A cũng mất hơi lấy đà cũ?",
+  "input": "Một project thử có clip trỏ tới WAV tự thu, hai thư mục A và B cùng bản nguồn dự phòng chưa chỉnh. Dùng vật liệu bạn có thể sao chép tại máy.",
+  "alternative": "Nếu chỉ dùng nhạc cụ ảo, xuất một trích đoạn tự làm để dùng làm nguồn thử rồi nạp vào project riêng. Đừng thử ghi đè bản duy nhất.",
+  "minutes": [
+    4,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.02",
+      "why": "Theo nguồn từng âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.09",
+      "why": "Quay về phiên cũ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.05",
+      "why": "Phân biệt lượt thu với đoạn được dùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Lệnh Save as tạo hai FLP. Có thể vẫn chỉ tồn tại một WAV được cả hai dùng không?",
+  "explain": "Có. Tệp dự án giữ thông tin sắp xếp và tham chiếu tới tài nguyên ngoài. Đổi tên FLP chưa bảo đảm tách bản ghi trên đĩa.",
+  "principles": [
+    "Nhánh là phiên phát triển từ một trạng thái chung, có lý do thử riêng. Sửa vị trí clip trong B chỉ đổi cách dùng tư liệu ở phiên đó. Thay nội dung của tệp dùng chung có thể đổi cả các phiên khác khi nạp lại.",
+    "Ghi nhận ba lớp riêng gồm lượt thu gốc, phiên biên tập và bản xuất để nghe. Nhiều clip có thể dùng một take. Một thao tác cần sửa dữ liệu thật phải có tệp đích mới và cách kiểm lại đường dẫn."
+  ],
+  "example": "A giữ hơi để kết tự nhiên, B thử kết gọn. Lưu B bằng Save as rồi xuất riêng phần biên tập thành tên mới, thay clip trong B và kiểm đường nguồn. Mở lại A còn hơi, B kết gọn thì mới so ý đồ.",
+  "exception": "Nếu chỉ đổi vị trí một clip trong Playlist và giữ nguyên WAV gốc, hai phiên có thể cùng đọc tệp gốc. Nhân mọi tệp không kiểm soát có thể khiến bạn dùng nhầm take.",
+  "steps": [
+    {
+      "action": "Ở phiên đã lưu ghi mã cha, tên WAV và vị trí clip. Dùng File, Save as tạo B với tên nói rõ ý định. Xem tên phiên đang mở trước khi sửa.",
+      "check": "Tìm được cả hai FLP và phân biệt vai trò của chúng.",
+      "undo": "Nếu thư mục chưa đúng, dừng biên tập, lưu lại B sang thư mục riêng và kiểm tên trước."
+    },
+    {
+      "action": "Trên B, xuất phần cần sửa hoặc sao chép WAV được phép sang tên mới. Nạp bản mới vào kênh riêng, tắt clip cũ tại đúng vùng và kiểm đường tệp nguồn của kênh mới.",
+      "check": "Chỉ B phát tệp riêng tại mốc cần thay, không phát đôi. Bản gốc còn nguyên.",
+      "undo": "Nếu hai kênh vẫn đọc cùng đường dẫn, nối lại bản mới trong B. Không xóa, đổi tên hoặc ghi đè tệp gốc để kiểm."
+    },
+    {
+      "action": "Lưu B, đóng rồi mở A và B lần lượt từ thư mục. Nghe mốc trước, trong và sau chỗ đổi. Đối chiếu tên tệp đang được đọc.",
+      "check": "Khôi phục được trạng thái gốc và bản thử ngay cả sau khi đóng.",
+      "undo": "Nếu A cũng thay, dừng lưu vào A. Mở một bản sao dự phòng và nối lại take nguyên đã kiểm."
+    }
+  ],
+  "checkpoint": "Nếu B chỉ di chuyển clip chứ không viết lại mẫu, điều gì có thể chia sẻ và điều gì vẫn phải tách?",
+  "compare": "Cùng vùng và mức nghe, so cả cách kết và biên ghép. Dừng khi mở đúng từng nhánh và tìm lại được nguồn độc lập với danh sách tệp gần đây.",
+  "vary": "Tạo hướng kết khác chỉ bằng vị trí và khoảng nghỉ. Ghi lý do tiếp tục dùng chung một take nguyên.",
+  "problems": [
+    {
+      "sign": "A mở lại nghe giống B",
+      "test": "So đường dẫn thực của hai clip và kiểm tệp gốc với bản dự phòng.",
+      "remedy": "Nếu cùng tệp đã bị sửa, phục hồi từ dự phòng sang tên mới và nối trên bản sao của A. Không lưu đè A."
+    },
+    {
+      "sign": "B nghe to bất thường",
+      "test": "Tắt riêng clip mới rồi nghe xem bản cũ còn phát song song không.",
+      "remedy": "Tắt đúng sự kiện cũ trong B, kiểm cả đuôi và các lần dùng khác."
+    },
+    {
+      "sign": "Không nghe khác sau khi tách",
+      "test": "Kiểm đang mở đúng nhánh và hai WAV có thực sự khác nội dung chưa.",
+      "remedy": "Nếu mới sao chép, nghe giống là đúng. Kiểm bằng đường dẫn và một sửa có thể hoàn tác trên B."
+    }
+  ],
+  "hints": [
+    "Bạn đã tạo tệp dự án mới hay cả tệp âm thanh mới?",
+    "So đường nguồn thật của clip tại cùng mốc khi mở lần lượt từng phiên.",
+    "Giữ A đóng, nạp tệp tên riêng vào B, tắt clip cũ ở vùng thử rồi lưu và mở lại cả hai."
+  ],
+  "assignment": "Từ một phiên có take chung, tạo nhánh thử một lựa chọn nghệ thuật khác. Ghi rõ thứ được chia sẻ, thứ cần tách và chứng minh mở lại A vẫn giữ ý định gốc.",
+  "output": "Giữ hai FLP, take nguyên, bản chỉnh riêng nếu có và sơ đồ phiên cha tới phiên con trong thư mục bài.",
+  "evidence": [
+    "Mã cha, tên hai nhánh và lý do tách",
+    "Nguồn chung, tệp riêng và điều đã kiểm khi mở lại"
+  ],
+  "marker": "Mốc kiểm · đường tệp thực và vùng được thay trong mỗi phiên",
+  "media": "none",
+  "required": [],
+  "limit": "Tên khác nhau không chứng minh dữ liệu khác nhau. Bản sao cùng ổ chưa bảo vệ khỏi mất thiết bị.",
+  "recheck": "Không dùng danh sách mở gần đây, tìm lại hai nhánh từ sơ đồ và nghe B trước A qua cả hai biên.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Quản lý phụ thuộc",
+      "levels": [
+        "Chỉnh trực tiếp take duy nhất",
+        "Có hai tên FLP",
+        "Tách nơi cần ghi và kiểm nguồn sau nạp",
+        "Giải thích được khi nào nên giữ dùng chung"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Xử lý nhầm phiên",
+      "levels": [
+        "Lưu tiếp khi phát hiện sai",
+        "Nhận ra nhầm",
+        "Dừng ghi và phục hồi thử từ bản riêng",
+        "Tìm được clip dùng chung ngoài vùng cần chỉnh"
+      ]
+    }
+  ],
+  "recall": "Tạo hai cách kết từ một take mà chỉ đổi cách sắp xếp. Chỉ ra dữ liệu nào còn dùng chung và kiểm cả hai khi mở lại.",
+  "week": "Một nhánh cần biên tập hơi thở trong tệp, nhánh kia cần giữ bản diễn gốc để đổi bố cục. Chuẩn bị nhánh, kiểm đường thực và thử quay về sau khi đóng dự án.",
+  "onward": "Chọn một nhánh đang giữ đúng câu chuyện để rà bố cục ở I08.04.",
+  "source": "File Menu của FL Studio về Save as, đối chiếu tham chiếu WAV và phiên bản nghe lại.",
+  "review": "Phân biệt lưu tên mới với độc lập dữ liệu và tránh thao tác phá hủy trên bản duy nhất.",
+  "version": 91
+}

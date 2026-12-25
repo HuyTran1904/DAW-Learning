@@ -1,0 +1,132 @@
+{
+  "id": "A01.06",
+  "problem": "Bản đệm mới nghe giàu màu khi tắt giọng. Giọng vào lại như có một giai điệu cạnh tranh ngay phía trên. Hãy tự viết hai cách đệm cùng giữ một sắc thái và cùng để lời đứng trước.",
+  "input": "Lead bạn giữ nguyên được qua cả hai bản, nền có một nốt mở rộng bạn muốn bảo vệ, đường bass riêng và một câu nơi đệm được lộ ra.",
+  "alternative": "Không có thu giọng thì dùng lead nhạc cụ của bạn có chỗ ngân và chỗ bật rõ. Chỉ kết luận về nét và nhấn, ghi chưa nghe lời thực.",
+  "minutes": [
+    6,
+    18,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.03",
+      "why": "Xác định quan hệ nốt mở rộng với gốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.05",
+      "why": "Theo từng bè khi đổi thế xếp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.08",
+      "why": "Kiểm gộp không làm mất vai.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ nốt cao nhất của đệm làm giọng rõ hơn, đã chắc cần bỏ chính lớp màu ấy khỏi hòa âm?",
+  "explain": "Có thể chính vị trí cao, âm lượng, cách tấn công hoặc đường đi làm nó nổi. Thử giữ cao độ theo lớp tên nốt nhưng đổi quãng tám, thời điểm hoặc chỗ phân công.",
+  "principles": [
+    "Nốt mở rộng được gọi theo quan hệ với gốc. Bậc chín tương ứng lớp cao độ bậc hai ở quãng tám khác, nhưng chức năng và cách xếp còn tùy nền. Đưa nốt đó xuống bè trong thay đổi khoảng cách với giọng và những âm bên cạnh.",
+    "Giới hạn số bè buộc bạn phân biệt âm xác định loại hợp âm, âm tạo nét riêng và phần được nhân đôi. Khi bass đã nói rõ gốc, có thể thử bỏ bản trùng gốc ở đệm. Đừng tùy tiện bỏ bậc ba hoặc bảy nếu chính chúng đang cho biết hướng của khối."
+  ],
+  "example": "Muốn giữ cảm giác trong ở cuối câu, A để nốt màu hiện ở khoảng cao chỉ khi giọng nghỉ. B cho nó nằm ở bè trong suốt câu, bỏ một nốt trùng. Nếu B giữ màu liên tục nhưng làm giọng đục khi mono, thử A và kiểm nốt đáp không trở thành câu chính mới.",
+  "exception": "Khi ý đồ là đối thoại và nốt cao phải trả lời giọng, chôn nó vào giữa sẽ làm mất cuộc trò chuyện. Lúc ấy thay lượt xuất hiện có thể phù hợp hơn đổi âm vực.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đánh dấu gốc, âm quyết định chất khối, âm mở rộng, nốt trùng và khoảng lead đi qua. Tắt từng nốt trên bản thử, nghe cả lúc có lời và khi đệm lộ.",
+      "check": "Biết nốt nào làm mất bản sắc khi bỏ và nốt nào có thể nhường.",
+      "undo": "Nếu tắt một nốt mà cả đường bass biến mất, tách kênh trên bản sao để kiểm riêng từng trách nhiệm."
+    },
+    {
+      "action": "Tạo hai pattern riêng dưới một clip lead khóa vị trí. Ở một bản giữ màu bằng cách xếp, bản kia tự chọn cách phân lượt hoặc thay chiều đi của bè. Giữ cùng số bè tối đa do bạn đặt.",
+      "check": "Hai cách giải quyết có cơ chế khác nhau, nghe được đường dẫn của bè màu vào và ra khỏi chữ.",
+      "undo": "Nếu cả hai chỉ khác mức, trả cùng mức rồi đổi vị trí hoặc thời điểm có lý do."
+    },
+    {
+      "action": "Nghe stereo rồi gộp mono trên đường kiểm. Nhắc lời hoặc gõ nhấn, sau đó ngân theo màu ở chỗ giọng nghỉ. Trả stereo và xuất cùng vùng.",
+      "check": "Ghi phương án còn cả chữ lẫn dấu riêng và điều đã nhường trong phương án kia.",
+      "undo": "Nếu cả hai cùng mờ, giảm một bè phụ, kiểm lại bậc xác định loại và thử mở khoảng quanh giọng."
+    }
+  ],
+  "checkpoint": "Nốt nào bây giờ ở trên cùng khi giọng dừng? Nó nối tới đâu và có vô tình ra lệnh cho tai theo nó cả khi giọng trở lại không?",
+  "compare": "Cân mức cả nền nhưng không thay lead. So hai mốc và hai chế độ nghe. Dừng khi đạt giới hạn bè và bảo vệ được điều quan trọng, hoặc quay lại thiết kế nếu cả hai chỉ còn rõ khi solo.",
+  "vary": "Tưởng tượng người đệm chỉ giữ được ít hơn một bè. Chọn phần hy sinh và thử xem đường bass có gánh được vai đã bỏ không.",
+  "problems": [
+    {
+      "sign": "Bỏ một nốt làm khối mất định danh",
+      "test": "Nghe riêng bass với bậc ba và bảy thích hợp rồi trả nốt màu.",
+      "remedy": "Khôi phục âm xác định trước, bỏ nốt trùng khác và kiểm chuyển động vào khối sau."
+    },
+    {
+      "sign": "Giọng rõ ở stereo nhưng mất lúc gộp",
+      "test": "Tắt một bè cạnh giọng khi mono và thử khô riêng.",
+      "remedy": "Nếu mất do cùng vùng, dời bè hoặc đổi lượt. Nếu do hiệu ứng rộng, kiểm đường khô trước."
+    },
+    {
+      "sign": "Không nhận ra màu trong bản đầy",
+      "test": "Tắt bật đúng nốt ở khoảng giọng nghỉ rồi ghép lại với bass.",
+      "remedy": "Nếu chỉ nghe khi solo, thử giao nó một điểm đáp rõ hoặc chủ động bỏ để trả chỗ cho giọng."
+    }
+  ],
+  "hints": [
+    "Nốt nào đang làm hai việc cùng lúc?",
+    "Nghe đường cao nhất không giọng, rồi gộp mono và tìm điểm nó giành nhấn.",
+    "Giữ bass, một âm xác định và nốt màu, trả thêm từng bè đến giới hạn bạn đặt."
+  ],
+  "assignment": "Tự thiết kế hai cách đệm mang cùng một màu mở rộng cho lead cố định, với tối đa ba bè đệm ngoài bass. Tự chọn cách đặt màu và thời điểm xuất hiện. Chứng minh hai hướng khác nhau bằng vai bè, độ rõ và thử gộp.",
+  "output": "Nộp WAV A/B stereo cùng vùng có cả giọng hoặc lead thay thế và khoảng đệm lộ. Giữ pattern, ghi lựa chọn bỏ nốt và kết quả mono.",
+  "evidence": [
+    "Nốt màu, vai xác định và giới hạn bè",
+    "Hai nguyên tắc thiết kế cùng đường đi vào ra",
+    "Dấu lead, màu khi gộp, phần bỏ và lựa chọn"
+  ],
+  "marker": "Mốc nghe · nơi giọng đi sát nốt màu và khoảng giọng nghỉ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đếm số bè đệm là tự khai từ project. Hai WAV không xác minh lead tuyệt đối giống nhau, thế tay chơi được hay độ rõ lời đối với người khác.",
+  "recheck": "Mở lại cặp, đảo thứ tự và thử bỏ một bè từ bản chọn. Kiểm cái gì còn lại khi nghe mono trước stereo.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phân bổ ba bè",
+      "levels": [
+        "Nhân lớp vượt giới hạn",
+        "Đếm được số bè",
+        "Giữ âm xác định và màu bằng lựa chọn bỏ có lý do",
+        "Rút thêm một bè mà còn nối được chức năng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai thiết kế độc lập",
+      "levels": [
+        "Chỉ đổi mức",
+        "Có đổi một vị trí",
+        "Hai cách tổ chức khác nhau giữ cùng dấu màu",
+        "Đổi nhiệm vụ của nốt màu khi giọng dừng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ tiếng dẫn",
+      "levels": [
+        "Chỉ nghe đệm",
+        "Nghe cùng lead",
+        "Đối chiếu chữ và màu trong stereo và mono",
+        "Phân biệt mất do cạnh tranh với mất do xử lý rộng"
+      ]
+    }
+  ],
+  "recall": "Viết hai nền mới cho người đệm chỉ dùng hai bè ngoài bass. Giữ một nốt màu chủ đạo và chỉ ra điều kiện khiến bạn bỏ nó ở một chữ. Nộp cặp và kiểm gộp.",
+  "week": "Thiết kế hai phương án tối đa ba bè cho đoạn giọng đổi từ thấp sang cao. Cho cùng nốt màu đổi vai, bảo vệ cả hai âm vực trong mono và nêu cách điều chỉnh khi chơi trực tiếp.",
+  "onward": "A01.07 kiểm đường giải khi chính nốt màu bị biến đổi và trở thành điểm căng.",
+  "source": "Open Music Theory về thành phần hợp âm mở rộng. Thử giới hạn số bè và nghe gộp bằng hai phiên tự làm.",
+  "review": "Đề mở đánh giá cách chọn nốt và phân vai. Không buộc một vị trí nốt màu duy nhất.",
+  "version": 91,
+  "creation": "Tự thiết kế hai cách phân công tối đa ba bè đệm ngoài bass cho cùng lead, giữ một màu mở rộng và kiểm khi gộp mono."
+}

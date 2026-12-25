@@ -1,0 +1,112 @@
+{
+  "id": "I07.02",
+  "problem": "Hai bản xuất trông dài bằng nhau. Khi chuyển A sang B, tiếng trống bỗng sắc và như kéo bạn về trước. Có thể B chỉ lớn hơn hoặc cắt mất một khoảng im đầu.",
+  "input": "Hai phiên từ cùng nguồn có một đầu âm dễ tìm và một đoạn với mật độ khác. Chỉ dùng âm thanh được phép mở trong DAW.",
+  "alternative": "Nếu không có đồng hồ độ lớn, căn theo cùng chữ hoặc nhịp và hạ bản nghe lớn hơn từng ít một. Ghi rõ cân bằng tai.",
+  "minutes": [
+    5,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.01",
+      "why": "Chọn quan hệ và đoạn tương đương.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Biết so ở mức nghe gần nhau.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nhập cùng số giây cho A và B có bảo đảm chuyển qua đúng cùng một đầu trống?",
+  "explain": "Không nếu hai bản có độ trễ, khoảng đầu khác nhau hoặc bị cắt khác điểm. Trước tiên khớp sự kiện rồi mới so mức trên vùng tương ứng.",
+  "principles": [
+    "Căn mốc nghĩa là chọn cùng sự kiện với cùng phần dẫn trước. Sai lệch có thể tạo cú lặp hoặc hụt khi đổi nguồn. Nếu hai mốc xa nhau không cùng khớp, có thể còn sai tốc độ hoặc cấu trúc.",
+    "LUFS là thước ước lượng độ lớn có trọng số. Dùng trên cùng một vùng để có điểm bắt đầu. Cùng đỉnh mẫu chưa chắc cùng độ lớn và cân trung bình không làm hai đường động giống nhau."
+  ],
+  "example": "Cú gõ đầu ở A tại 8,2 giây và B tại 8,5 giây. Muốn chừa nửa giây lấy đà, thử A từ 7,7 và B từ 8,0. Khi đã khớp và giảm bản to, nếu cảm giác B sắc biến mất, bỏ giả thuyết về độ sắc và kiểm mốc sau.",
+  "exception": "Với hai bản diễn khác nhau không có cùng thời điểm từng cú, cố kéo giãn để khớp có thể làm mất điều đang đánh giá. So theo câu và ghi giới hạn thay vì đổi qua lại giữa cú.",
+  "steps": [
+    {
+      "action": "Trong Playlist trên phiên sạch đặt mỗi bản trên một đường riêng, chỉ phát một bản mỗi lúc. Phóng to một cú đầu và một cú xa, ghi thời điểm tương ứng trước khi dịch.",
+      "check": "Hai dấu tương ứng khớp sau cùng một dịch chuyển hoặc bạn biết chúng đang trôi.",
+      "undo": "Nếu dấu sau lệch, kiểm phiên xuất và tempo. Chỉ dùng vùng ngắn thật sự khớp khi chưa tìm được nguyên nhân."
+    },
+    {
+      "action": "Hạ bản lớn hơn trên đường nghe thử. Với So sánh ABX, nhập riêng Mốc A và Mốc B, chọn độ dài chung 0,5–8 giây, bật cân loudness và xem báo đã cân hay mức gốc.",
+      "check": "Biết điều kiện thực khi so, không mặc định đánh dấu ô là cân thành công.",
+      "undo": "Nếu còn mức gốc do đoạn im hoặc quá ít tín hiệu, chọn vùng có âm. Nếu cần bù thủ công hãy so trong Mixer."
+    },
+    {
+      "action": "Phát A rồi B, nghỉ ngắn rồi đảo B trước. Ghi một khác biệt ngoài to nhỏ và kiểm bằng mốc có mật độ khác.",
+      "check": "Mô tả được điều còn ổn định hoặc điều đổi theo thứ tự.",
+      "undo": "Nếu luôn thích bản sau, giấu tên và đổi thứ tự vào lượt khác trước khi quyết định."
+    }
+  ],
+  "checkpoint": "Nếu sự khác biệt chỉ nghe lúc chuyển nhưng không còn khi nghe riêng từ trước cú đầu, bạn cần xem lại mốc nào?",
+  "compare": "Cùng đoạn dẫn và thiết bị, thử bù nhẹ quanh điểm ngang tai. Dừng khi có nhận xét lặp lại không phụ thuộc bản to hơn hoặc ghi chưa chắc.",
+  "vary": "Cố ý chọn B muộn hơn một chút trên phiên thử, nghe chỗ hụt lúc đổi rồi trả lại đúng mốc. Không dùng lượt sai căn làm bằng chứng âm sắc.",
+  "problems": [
+    {
+      "sign": "Đổi bản nghe hai cú liền",
+      "test": "Kiểm chênh thời gian ở đầu đoạn và ở cuối.",
+      "remedy": "Dịch lại bản thử theo dấu thật, kiểm thêm một cú giữa rồi mới so."
+    },
+    {
+      "sign": "Vùng đầu vừa nhưng vùng sau chênh",
+      "test": "So độ lớn từng đoạn và kiểm bản nào thay đổi động học nhiều hơn.",
+      "remedy": "Ghi riêng mức bù cho từng câu khi đánh giá màu. Nếu kiểm động học toàn bài, giữ một mức bù chung và nêu lý do."
+    },
+    {
+      "sign": "Sau cân không còn nhận ra",
+      "test": "Đổi thứ tự và nghe liền từng câu từ cùng phần dẫn.",
+      "remedy": "Ghi khả năng mức hoặc mốc gây ấn tượng đầu. Không thêm xử lý để tạo người thắng."
+    }
+  ],
+  "hints": [
+    "Hai cú tương ứng nằm ở giây nào trong từng tệp?",
+    "So chênh mốc đầu với cuối trước khi đổi gain.",
+    "Lùi cùng một khoảng từ một cú dễ nhận trong mỗi tệp, hạ bản lớn và nghe lại theo thứ tự ngược."
+  ],
+  "assignment": "Kiểm một ấn tượng ban đầu trên hai bản cùng nguồn. Dùng hai dấu để kiểm căn, cân mức rồi đảo thứ tự. Ghi nhận xét còn đứng vững và điểm có thể gây nhầm.",
+  "output": "Giữ cặp gốc nguyên vẹn, ghi mốc riêng, cách bù và kết quả ở sổ. Nếu nộp thêm WAV, dùng bản bạn có quyền sử dụng.",
+  "evidence": [
+    "Hai cặp dấu và độ lệch theo thời gian",
+    "Mức bù, cách kiểm và dấu còn nghe khi đảo thứ tự"
+  ],
+  "marker": "Mốc nghe · thời gian tương ứng A và B ở đầu và cuối vùng",
+  "media": "optional",
+  "required": [],
+  "limit": "Tùy chọn cân trong phòng ABX chỉ áp dụng cho đoạn nghe thử khi đo được cả hai. Mức bù không thay tệp gốc.",
+  "recheck": "Mở cặp từ đầu, nhập mốc đã ghi, so B trước ở câu khác và xem mức bù ban đầu còn phù hợp không.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Căn sự kiện",
+      "levels": [
+        "Cùng giây là đủ",
+        "Khớp một cú",
+        "Kiểm hai dấu và bù trên vùng tương ứng",
+        "Phát hiện trôi theo thời gian và thu phạm vi so"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích khác biệt",
+      "levels": [
+        "Chọn bản lớn",
+        "Có đổi thứ tự",
+        "Tách cảm giác do căn, mức và màu",
+        "Nêu lý do giữ hay đổi mức bù theo câu hỏi"
+      ]
+    }
+  ],
+  "recall": "So hai bản có khoảng im đầu khác nhau. Kiểm một thay đổi độ sáng khi cân lại theo câu có nhiều tiếng gõ và ghi mốc xa.",
+  "week": "Dùng bản nén và bản giữ động học, căn hai dấu. So kết luận khi dùng một mức bù cho cả bài và khi cân riêng đoạn nhỏ để trả lời hai câu hỏi khác nhau.",
+  "onward": "Dùng cặp đã căn và cân để kiểm phân biệt khi chưa biết X ở I07.03.",
+  "source": "Đường nghe riêng trong Mixer và trạng thái cân của So sánh ABX. Cách tính mức bù nằm trong coach.reference.",
+  "review": "Hai WAV dài bằng nhau không thay kiểm mốc và mức cảm nhận.",
+  "version": 91
+}

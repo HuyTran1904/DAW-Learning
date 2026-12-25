@@ -1,0 +1,151 @@
+{
+  "id": "A03.10",
+  "objective": "Thiết kế ba phương án nhịp, mỗi phương án có cảm giác riêng và đi qua cả ba đoạn. Kiểm nét chung khi bớt lớp và đổi tốc độ.",
+  "problem": "Khách nghe thích nhịp ở đoạn đầu thưa, nhưng vào lời dày thì mất nét và đến đoạn nối lại khó vào. Bạn sẽ giữ điều gì khi chính bối cảnh đang đổi?",
+  "input": "Một đoạn do bạn làm có phần thưa, phần dày lời và phần nối. Chuẩn bị bản trước chỉnh, một tempo gốc và một tốc độ thử khác.",
+  "alternative": "Chưa có ca sĩ, dùng câu nói tự thu hoặc lớp dẫn tự làm mô phỏng mật độ âm tiết. Ghi rõ chưa kiểm lời nếu dùng tiếng thay. Lưu nháp trước khi có đủ ba WAV.",
+  "minutes": [
+    7,
+    23,
+    35
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.02",
+      "why": "Kiểm tác động chung và riêng của swing.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.07",
+      "why": "Để trống đối thoại với lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.08",
+      "why": "Kiểm khoảng lệch ở tốc độ mới.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.09",
+      "why": "Bác nguyên nhân trước khi sửa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ tiếng dễ nhận nhất, bạn muốn người nghe vẫn nhận ra nhịp bằng quan hệ nào?",
+  "explain": "Bối cảnh là việc nhịp phải phục vụ ở từng đoạn. Cảm giác là cách người nghe muốn chuyển động theo. Ba đoạn khác mật độ chưa chứng tỏ bạn tạo được ba cảm giác.",
+  "principles": [
+    "Chọn một dấu nhận diện có thể gõ hoặc mô tả bằng quan hệ giữa các vai. Quyết định dấu nào phải bền và phần nào được thay để nhường trọng tâm.",
+    "Tách hai phép thử. So các hướng trong cùng bối cảnh để nghe khác biệt, rồi theo một hướng qua ba bối cảnh để nghe độ bền. Chạy thử tốc độ khác riêng vì chiều dài tính theo giây sẽ đổi."
+  ],
+  "example": "Một câu trả lời ngắn dễ nghe ở đoạn trống nhưng đè âm đầu khi giọng dày. Thử giữ điểm trở về và thay phần chuẩn bị, rồi tắt tiếng đặc trưng. Nếu mất hết nhận diện, thử giữ quan hệ nhấn bằng một vai khác.",
+  "exception": "Đặt ba bộ tiếng mới trên cùng quan hệ thời gian có thể đổi màu rất mạnh. Nếu gõ lại vẫn y hệt và không chỉ ra được thay đổi trọng âm, hãy kiểm lại giả thuyết về ba cảm giác.",
+  "steps": [
+    {
+      "action": "Khoanh ba vùng trên Playlist. Ghi một nhãn cảm giác do bạn chọn cho mỗi hướng, dấu chung và điều sẽ khiến bạn bác từng hướng.",
+      "check": "Có thể mô tả hướng mà không đọc tên nhạc cụ.",
+      "undo": "Nếu ba nhãn gần giống nhau, thử mô tả cách chân và câu đáp liên hệ."
+    },
+    {
+      "action": "Tạo ba phiên độc lập từ cùng nền, cùng vùng và tempo. Thử từng hướng xuyên cả ba đoạn. Mỗi lần tắt một vai để kiểm dấu còn lại.",
+      "check": "Có bảng ba hàng ba cột, mỗi ô ghi một dấu nghe được hoặc điều chưa phân biệt.",
+      "undo": "Nếu chỉ khác khi solo, trả giọng và làm lại quan hệ nhấn ở đúng vùng bị che."
+    },
+    {
+      "action": "Thử từng phiên ở tốc độ mới. So theo mốc nhạc, kiểm đầu và đuôi ở điểm nối, ghi phần cần làm lại. Trở về tempo gốc để xuất.",
+      "check": "Biết hướng nào bền và hướng nào cần sửa ở tốc độ khác.",
+      "undo": "Nếu audio không còn khớp, kiểm biên và cách co giãn trước khi sửa nhịp."
+    }
+  ],
+  "checkpoint": "Nếu hướng tốt nhất dưới lời dày yếu nhất ở đoạn thưa, cần giữ nó hay ghép hướng và kiểm lại điều gì?",
+  "compare": "Ngang mỗi vùng, đổi thứ tự A/B/C và cân mức. Sau đó nghe dọc từng phiên không dừng. Nếu chỉ nhận ra bản nhờ độ lớn, bù mức và chấm lại. Có thể chưa chọn nếu dấu không lặp lại.",
+  "vary": "Thử cho khoảng im gánh dấu nhận diện, kiểm người đếm có tìm lại được phách khi đoạn nối kết thúc.",
+  "problems": [
+    {
+      "sign": "Ba hướng chỉ khác ở phần đầu",
+      "test": "Che màn hình, gõ lại từng đoạn dày và so cách vào chữ.",
+      "remedy": "Giảm lớp tranh nhấn hoặc thay phân vai, kiểm lại từ trước câu."
+    },
+    {
+      "sign": "Dấu nhận diện mất khi tắt tiếng chính",
+      "test": "Giữ vị trí và trọng âm, thay tiếng chính bằng tiếng trung tính.",
+      "remedy": "Chọn quan hệ có thể chuyển vai, thử lại khi không dùng tiếng đặc trưng."
+    },
+    {
+      "sign": "Tempo mới làm nhịp lảo đảo",
+      "test": "Tách một cặp cú, đo phần phách rồi nghe đuôi trước cú sau.",
+      "remedy": "Thử sửa đúng yếu tố thay đổi và đối chiếu với bản chưa sửa cùng tốc độ."
+    }
+  ],
+  "hints": [
+    "Bạn muốn bàn chân làm gì ở mỗi phiên?",
+    "Bỏ màu tiếng đi còn dấu chung nào?",
+    "Chọn một ô yếu trong bảng và đổi một quan hệ trước khi viết lại nguyên đoạn."
+  ],
+  "assignment": "Tự thiết kế ba cảm giác nhịp có chung một dấu nhận diện. Mỗi phiên đi qua cùng đoạn thưa, dày lời và nối. Giữ độ dài, tempo gốc và phần dẫn khi xuất. Tự chọn giới hạn lớp, thử cả ba ở tempo khác và bảo vệ bản dùng cuối.",
+  "output": "Nộp WAV A, B, C cùng vùng ở tốc độ gốc. Lưu project ba phiên, bảng chín nhận xét và bản thử đổi tốc độ tại máy.",
+  "evidence": [
+    "Ba ý đồ, giới hạn lớp và dấu chung",
+    "A qua thưa, dày, nối",
+    "B qua thưa, dày, nối",
+    "C qua thưa, dày, nối",
+    "Tắt vai, đổi tempo và phần đã sửa",
+    "Phiên chọn, đánh đổi và cách vào lại"
+  ],
+  "marker": "Mốc nghe · dấu chung ở chỗ thưa, chữ khó nhất và phách trở về",
+  "media": "triple",
+  "required": [
+    "A",
+    "B",
+    "C"
+  ],
+  "limit": "Ba tệp khác nhau chưa chứng minh ba cảm giác khác nhau. Bản không có lời thật chưa cho kết luận về độ rõ tiếng Việt.",
+  "recheck": "Đổi thứ tự bản, đếm xuyên điểm nối rồi mô tả từng hướng trước khi mở sổ. Kiểm lại ô yếu nhất ở tốc độ thử.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Phân biệt ba cảm giác",
+      "levels": [
+        "Đổi tên bản",
+        "Nhận một hướng trong đoạn thưa",
+        "Mô tả sự khác nhau của ba hướng ở cùng vùng và khi thêm lời",
+        "Đổi thứ tự, đổi tiếng vẫn tìm lại dấu hoặc phát hiện hướng chưa phân biệt"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ nét qua ba cảnh",
+      "levels": [
+        "Chỉ giữ một âm sắc",
+        "Có dấu ở hai đoạn",
+        "Bảng chín ô chỉ rõ lúc giữ hoặc thay vai và giá phải trả",
+        "Chuyển dấu sang khoảng nghỉ vẫn tìm lại được phách"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Sửa ở tempo khác",
+      "levels": [
+        "Chỉ phát nhanh rồi chấp nhận",
+        "Chỉ ra đoạn lung lay",
+        "Thử ba phiên, kiểm đầu và đuôi, đối chiếu trước sau",
+        "Dự báo đúng phần dễ vỡ và sửa tối thiểu ở lần đổi tốc độ mới"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Bảo vệ bản dùng cuối",
+      "levels": [
+        "Chọn theo độ lớn",
+        "Gọi tên bản thích",
+        "Dẫn mốc nghe, hướng bị loại và điều còn thiếu",
+        "Đổi ưu tiên giữa người hát và người chơi, giải thích quyết định mới"
+      ]
+    }
+  ],
+  "recall": "Dùng câu dẫn khác, lấy khoảng nghỉ làm dấu chung. Xuất ba hướng cùng vùng qua ba cảnh, kiểm lại chỗ nối ở tốc độ thứ hai.",
+  "week": "Với yêu cầu ưu tiên người chơi vào lại sau khoảng im, thiết kế ba hướng mới có giới hạn ít lớp hơn. Nộp ba bản qua đủ ba cảnh, thử đổi tempo và giải thích cái giá về lời.",
+  "onward": "Sang A04.01 lập bảng màu từ phiên còn giữ nhận diện khi thay tiếng.",
+  "source": "Ba bản của học viên và nhật ký tự nghe theo từng bối cảnh.",
+  "review": "Không gộp ba đoạn thành ba hướng. Chỉ nâng đánh giá khi người làm kiểm được cả hai chiều và nêu rõ phần chưa thử.",
+  "version": 91
+}

@@ -1,0 +1,101 @@
+{
+  "id": "Z02.06",
+  "problem": "Bạn đếm đủ bốn nhưng tiếng đầu vòng vẫn rơi vào số ba. Hãy tìm đầu ô thật trước khi sửa vị trí tiếng.",
+  "input": "Mở phần thử 4/4 có đồng hồ gõ. Chọn vùng có ít nhất ba ô liên tiếp trên Playlist.",
+  "alternative": "Dùng chuột và một clip ngắn riêng thay chơi đàn. Nếu chưa có clip, dùng đếm và vạch số ô rồi bổ sung phép nghe sau.",
+  "minutes": [
+    4,
+    10,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.05",
+      "why": "Gõ đều mà không bám hình.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Đặt khối và chọn Song.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Phóng to Playlist làm hiện nhiều đường dọc hơn. Số phách trong cùng một ô có tăng không?",
+  "explain": "Không. Vạch nhỏ chia thời gian để đặt chính xác hơn. Dấu số ô và nhịp 4/4 vẫn quy định bốn phách đen từ đầu ô này tới đầu ô tiếp theo.",
+  "principles": [
+    "Phách là từng lần mạch đập. Ô nhịp là nhóm phách lặp lại theo cách tổ chức đã chọn. Với 4/4, đếm một, hai, ba, bốn rồi trở về một. Đầu ô là vị trí trong chu kỳ, không nhất thiết là cú to nhất.",
+    "Phần lấy đà có thể bắt đầu trước đầu ô. Nếu lấy tiếng đầu tiên làm số một mà bỏ qua cách cả câu trở về, bạn có thể giữ mạch đều nhưng đặt sai đầu nhóm."
+  ],
+  "example": "Người tập đếm mỗi vạch nhỏ là một phách. Đến giữa ô đã quay về một. Bật click và chỉ đếm theo tiếng tới số ô kế, thấy có bốn phách thực. Giữ vị trí clip, đổi cách đọc thước.",
+  "exception": "Nếu dự án đổi số chỉ nhịp, quy tắc bốn phách không còn áp dụng cho mọi đoạn. Chọn đoạn 4/4 cố định trước khi làm bài này.",
+  "steps": [
+    {
+      "action": "Chọn Song, nhấp vào vạch có số ô trên thước Playlist. Bật click và đếm từ một tới bốn theo tiếng cho tới số ô kế.",
+      "check": "Lần một kế tiếp rơi đúng vạch số tiếp theo, dù có nhiều vạch nhỏ nằm giữa.",
+      "undo": "Nếu không khớp, Stop và kiểm nhịp 4/4 cùng vị trí đặt vạch ban đầu."
+    },
+    {
+      "action": "Đặt một clip ngắn có đầu rõ ở đầu ô sau. Phát từ ô trước, đếm qua ba lần lặp có biên trọn ô.",
+      "check": "Chỉ ra số một trước khi nhìn clip. Sau ba vòng không phải đổi cách đếm.",
+      "undo": "Nếu mỗi vòng trôi thêm, kiểm mép vùng lặp có thừa hoặc thiếu phần ô rồi thử không lặp."
+    }
+  ],
+  "checkpoint": "Thử bắt đầu ở phách ba, nói ba, bốn trước khi trở về một. Nếu lại gọi cú đầu là một, nhìn hai vạch số ô để đặt lại mốc.",
+  "compare": "Giữ tempo và nhịp. Đếm khi thấy thước, rồi che hình phần giữa và mở lại ở số một. Dừng khi chỉ đúng đầu ô qua ba vòng.",
+  "vary": "Giữ nguyên đầu ô nhưng đặt một tiếng lấy đà trước nó. Phân biệt lúc nghe tiếng đầu và lúc trở về một.",
+  "problems": [
+    {
+      "sign": "Tiếng mốc rơi vào ba",
+      "test": "Kiểm bạn đang đếm vạch nhỏ hay click, thử bắt đầu từ vạch có số.",
+      "remedy": "Đếm bốn tiếng đều tới vạch kế rồi mới xét có cần dời clip. Tránh sửa đúng clip theo cách đếm sai."
+    },
+    {
+      "sign": "Không nghe đầu ô nổi bật",
+      "test": "Tìm vị trí bằng số ô, đặt một dấu âm ngắn trên bản thử rồi nghe khi bỏ dấu.",
+      "remedy": "Nếu vẫn khó, tiếp tục đếm trong đầu và kiểm lại bằng thước. Không tăng mức cú đầu để ép mọi câu cùng cách nhấn."
+    }
+  ],
+  "hints": [
+    "Đâu là vạch có số ô, đâu là vạch phụ?",
+    "So số click giữa hai số ô với số vạch nhìn thấy.",
+    "Đưa vạch tới đầu ô đã biết, đếm bốn phách rồi kiểm lần một kế với thước."
+  ],
+  "assignment": "Bắt đầu từ giữa ô, tìm lần một kế tiếp và đánh dấu bằng tiếng của mình. Giữ vị trí qua ba vòng rồi giải thích nếu cú lớn nhất nằm ở chỗ khác.",
+  "output": "Lưu vị trí bắt đầu, số ô đích và kết quả ba vòng.",
+  "evidence": [
+    "Số phách đã đếm trước lần một và kết quả qua ba vòng"
+  ],
+  "marker": "Mốc nghe · số ô và điểm tựa để nhận ra một",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không đọc nhịp dự án. Kết luận bốn phách chỉ dùng cho đoạn 4/4 đã kiểm.",
+  "recheck": "Tắt lặp rồi đếm từ giữa ô qua hai vạch có số trước khi đặt lại biên.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc thước",
+      "levels": [
+        "Đếm mọi vạch nhỏ",
+        "Tìm đầu bằng hình",
+        "Chỉ đúng một từ giữa ô",
+        "Tự sửa sai biên lặp khi đổi độ phóng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ chu kỳ",
+      "levels": [
+        "Bắt đầu đếm lại mỗi cú to",
+        "Qua được một ô",
+        "Giữ số một qua ba lần lặp",
+        "Không nhầm tiếng lấy đà với phách đầu"
+      ]
+    }
+  ],
+  "recall": "Đổi vị trí bắt đầu và độ phóng, dự đoán số phách tới đầu ô sau mà không dịch clip.",
+  "week": "Một câu của bạn có lấy đà và một khoảng nghỉ qua vạch. Tìm đầu ô sau nghỉ, chứng minh bằng hai lần phát từ vị trí khác nhau.",
+  "onward": "Dùng mốc một đã biết để xét lớp nào giữ nhịp ở Z02.07.",
+  "source": "Image-Line · Playlist và Toolbar. Phạm vi thực hành là 4/4 cố định.",
+  "review": "Cú to nhất có thể lệch đầu ô. Đếm từ phách ba, xác định nên sửa lưới hay cách đếm.",
+  "version": 91
+}

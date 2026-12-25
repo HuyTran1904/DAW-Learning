@@ -1,0 +1,122 @@
+{
+  "id": "A05.07",
+  "problem": "Đầu một chữ có tiếng bụp lớn. Lọc hết phần trầm làm cả lời mỏng đi. Liệu bạn có thể cứu đúng chỗ đó?",
+  "input": "Một lượt giọng có tiếng bụp, một chữ sạch để so và lượt thay nếu có. Giữ bản chưa lọc.",
+  "alternative": "Dùng bản có quyền chỉnh tại máy khi thiếu mic. Thiếu lượt thay, so giảm mức ngắn với lọc cục bộ, ghi chưa thử phòng thu hoặc góc mic.",
+  "minutes": [
+    5,
+    10,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.02",
+      "why": "Đối chiếu đường hơi với vị trí mic.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.08",
+      "why": "Bảo vệ phần trầm có ích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.02",
+      "why": "Chọn phạm vi thay take.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tiếng bụp đến trước phần có cao độ, bạn cần giữ phần nào sau nó để giọng còn đầy?",
+  "explain": "Một luồng khí chạm màng mic có thể tạo xung trầm ngắn. Thân nguyên âm cũng có năng lượng thấp. Chỉ thấy một đỉnh trầm chưa đủ quy nguyên nhân cho gió.",
+  "principles": [
+    "Tiếng bụp có thể trùng cú kick, rung chân mic hoặc tín hiệu đã vỡ. Cần nghe đường giọng riêng, xác định nó có đi với phát âm và xem phần sau còn sạch hay không.",
+    "Lọc thông cao giảm phần dưới vùng chuyển của bộ lọc. Dùng trên cả câu để cứu một khoảnh khắc có thể làm mất phần cần giữ. Thử giới hạn thời gian và nghe lúc chuyển vào ra."
+  ],
+  "example": "Giọng riêng có một cú trầm ở mép chữ rồi thân đều. Thử giảm ngắn phần đầu. Nếu vẫn nghe rạn qua nguyên âm, so với lượt khác thay cả từ và kiểm hướng câu.",
+  "exception": "Nếu giọng riêng sạch và cú bụp chỉ xuất hiện khi có bass, xử lý giọng để bớt trầm là nhầm nguồn. Trả bản gốc và thử tắt riêng bass.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe solo giọng ở mức nhỏ. So một âm đầu bị nghi với chữ sạch, rồi trả trống và bass từng đường.",
+      "check": "Ghi được phần bụp, thời điểm nguyên âm ổn định và nguồn chưa loại trừ.",
+      "undo": "Nếu không có giọng tách, ghi thiếu thay vì gán lỗi cho mic."
+    },
+    {
+      "action": "Trong bản A thử lọc trầm trên đoạn ngắn bằng một đường riêng có biên chuyển êm. Trả toàn bộ thân giọng sau sự cố, nghe cả hai mép.",
+      "check": "Bụp dịu hơn mà không nảy tiếng mới khi bộ lọc vào ra.",
+      "undo": "Nếu giọng rỗng, thu hẹp đoạn hoặc giảm mức can thiệp. Kiểm có hai bản chồng ngoài ý không."
+    },
+    {
+      "action": "Trong bản B thay bằng take khác hoặc giảm mức phần đầu, giữ phần còn lại. Đối chiếu cả đường cảm xúc và chữ sạch.",
+      "check": "Biết phương án nào giữ thân tốt hơn và có cần ghi lại không.",
+      "undo": "Nếu nguồn đã méo nặng ở cả hai bản, giữ gốc và đánh dấu cần lượt mới thay vì tiếp tục khoét."
+    }
+  ],
+  "checkpoint": "Khi xung trầm hết nhưng tiếng rạn vẫn còn, điều gì khiến bạn chọn thay take?",
+  "compare": "So A/B cùng độ nổi ở chữ sạch, nghe trần rồi trong nền. Dừng lọc khi thân bắt đầu mỏng hoặc không còn lợi ích lặp lại.",
+  "vary": "Nếu có điều kiện và người tham gia đồng ý, kiểm một lượt khác với góc mic lệch đường hơi, giữ cùng khoảng cách tương đối và mức thu phù hợp.",
+  "problems": [
+    {
+      "sign": "Giảm trầm nhưng vẫn nghe va",
+      "test": "Kiểm trống, rung chân mic và tiếng va có đi cùng âm đầu ở lượt khác không.",
+      "remedy": "Chỉ xử lý nguồn đã xác định, ưu tiên thay vùng nếu bản gốc hỏng."
+    },
+    {
+      "sign": "Hết bụp nhưng mất thân",
+      "test": "Tắt lọc ở đầu phần ngân rồi so chữ sạch.",
+      "remedy": "Trả mức sớm hơn, dùng cách giảm ngắn hoặc thay lượt khi hai phần chồng nhau."
+    },
+    {
+      "sign": "Mép sửa phát tiếng tách",
+      "test": "Nghe riêng đầu và cuối vùng xử lý.",
+      "remedy": "Làm êm ranh giới và kiểm có thay đổi đột ngột ở đường song song."
+    }
+  ],
+  "hints": [
+    "Tiếng va có còn khi giọng im?",
+    "Đâu là phần thấp phải bảo vệ?",
+    "So cùng nguyên âm trước và sau khi trả xử lý về bình thường."
+  ],
+  "assignment": "Xử lý một mốc bụp nghi do đường hơi. So lọc cục bộ với thay take hoặc chỉnh mức tay. Loại một nguyên nhân cạnh tranh, kiểm thân sau phụ âm và một chữ không lỗi. Đề nghị thu lại nếu cần.",
+  "output": "Nộp cặp thử cùng vùng kể cả khi bác cả hai. Giữ bản trần, biên sửa và ghi chú phép thử mic nếu có.",
+  "evidence": [
+    "Dấu nghi ngờ và nguồn đã loại",
+    "Hai cách xử lý, biên và chữ sạch",
+    "Thân, độ rạn và điều kiện cần lượt khác"
+  ],
+  "marker": "Mốc nghe · đầu bụp, nguyên âm liền sau và chữ đối chứng",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phổ theo đoạn có thể gồm cả nguyên âm. Không xác định mic, góc đặt hoặc nguyên nhân vật lý từ một bản tổng. Chỉ đánh dấu đã thử thu khi thực hiện thật.",
+  "recheck": "Mở lại phần chưa chỉnh và hai thử nghiệm ở cùng mức chữ sạch, nghe riêng độ đầy sau chỗ bụp trước khi nghe lại phần đầu.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách xung khỏi tiếng có ích",
+      "levels": [
+        "Lọc toàn bài vì một cú",
+        "Khoanh được xung",
+        "Loại nguồn khác và bảo vệ thân cùng chữ đối chứng",
+        "Nhận ra dấu hiệu cần đổi lượt khi phép lọc thất bại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn sửa hoặc thay",
+      "levels": [
+        "Cố giữ bản méo bằng mọi giá",
+        "Nêu được một khó khăn",
+        "So hai bản theo độ sạch và đường diễn, ghi điều chưa thử",
+        "Chuyển quyết định khi lượt thay khác cách nhấn"
+      ]
+    }
+  ],
+  "recall": "Kiểm một chữ đầu khác có nguyên âm trầm dài. Nộp hai phép thử, nghe chỗ trả mức và so chữ sạch.",
+  "week": "Với take mới, so xử lý cục bộ với lượt thu khác góc nếu có hoặc lần giảm tay khác. Nộp cùng vùng và phân biệt phòng ngừa với sửa sau thu.",
+  "onward": "A05.08 giữ nguyên đường chính và chọn chính xác phần được đưa tới hiệu ứng.",
+  "source": "Lượt thu được phép và nhật ký kiểm nguồn của học viên.",
+  "review": "Đừng chấm việc đặt mic từ một tệp được gửi sẵn. Kiểm tác hại ở phần ngay sau điểm lỗi.",
+  "version": 91
+}

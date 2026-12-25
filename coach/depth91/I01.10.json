@@ -1,0 +1,136 @@
+{
+  "id": "I01.10",
+  "problem": "Bạn làm được nhiều hợp âm lạ nhưng khi câu chính trở lại, phương án thích lúc solo lại che đúng chỗ cần nghe. Hãy tự viết hai nền có lập luận khác nhau.",
+  "input": "Một đoạn demo của bạn có câu dẫn cố định, khoảng nghỉ và câu sau. Có thể dùng đường nhạc cụ tự nhập thay giọng. Giữ tệp nguồn chưa sửa.",
+  "alternative": "Không có nhạc cụ thật, viết bè bằng chuột và thử bằng một tiếng cơ bản. Nếu chưa có lời, thay tiêu chí rõ chữ bằng khả năng nhắc lại nét chính.",
+  "minutes": [
+    6,
+    24,
+    32
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.05",
+      "why": "Theo đường đi riêng của bè.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.08",
+      "why": "Giữ trọng tâm khi đổi nền.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.09",
+      "why": "Chọn giữ hay giảm một va chạm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu một nền nghe giàu màu hơn khi tắt lead thì ta đã có lý do chọn nó cho toàn câu chưa?",
+  "explain": "Cần kiểm tương quan. Nốt dẫn có thể bổ sung màu vốn thiếu hoặc trở thành một khoảng cọ mới. Điều phù hợp trong khoảng nghỉ có thể gây hại khi câu chính đang kể.",
+  "principles": [
+    "Đặt mục tiêu bằng cảm giác theo thời gian. Chẳng hạn muốn chờ qua nốt ngân rồi dịu khi nghỉ, hoặc tới nơi sớm để khoảng nghỉ thật thoáng. Chọn hướng bè và lúc thay nền phục vụ mục tiêu đó.",
+    "Hai phương án có giá trị khi kiểm hai cách nghe, không chỉ hai tên hợp âm. Một nền ít đổi có thể lấy sức căng từ bè trong, nền khác dùng chuyển động bass hoặc thời điểm đổi khối. Với đoạn xoay quanh một tâm giữ dài, hãy mô tả đổi màu thay cho gán chức năng cưỡng ép."
+  ],
+  "example": "Câu hát kéo dài trước khi đáp. A cho bass tới sớm, B để bè giữa còn di chuyển qua nốt giữ. Khi tắt hát B cuốn hơn, nhưng khi có hát nét đáp chìm. Bớt một âm ở B rồi so lại. Nếu chỉ A còn giữ rõ cả khoảng lấy hơi, chọn A dù đệm riêng đơn giản.",
+  "exception": "Một đoạn đệm chủ ý tiếp lời khi giọng nghỉ cần đủ nét riêng. Rút mọi chuyển động để bảo vệ lead có thể làm khoảng nghỉ thành thời gian chết.",
+  "steps": [
+    {
+      "action": "Trong Playlist giữ một clip lead dùng chung, đánh dấu nốt trọng tâm, nơi muốn căng và khoảng nghỉ. Viết hai dự đoán khác nhau trước khi mở Piano roll.",
+      "check": "Hai ý định có thể kiểm bằng tai tại cùng mốc.",
+      "undo": "Nếu chỉ khác tên tiếng, giới hạn cùng nguồn và xác định lại điều muốn nghe ở chỗ nghỉ."
+    },
+    {
+      "action": "Dựng hai phần đệm của bạn trên hai nhóm riêng. Dò bè chịu trách nhiệm cho điểm căng qua cả chỗ giải, kiểm đáy và nốt gần lead nhất.",
+      "check": "Nêu được bước cụ thể dẫn tới khác biệt của hai nền.",
+      "undo": "Nếu chỉ đổi tên thế mà không nghe khác, thử thay cách đi tới mốc hoặc lúc đổi nền ở một bản."
+    },
+    {
+      "action": "Nghe riêng hai nền và ghi lựa chọn tạm. Bật lại lead, nghe từ câu trước qua hết khoảng nghỉ tới câu sau. Thử bỏ một âm ở bản dày hơn.",
+      "check": "Biết vì sao giữ hay đảo quyết định sau khi có câu chính và bớt âm.",
+      "undo": "Nếu câu sau mất hướng, kiểm âm nối sang câu ấy trước khi thêm màu."
+    },
+    {
+      "action": "Xuất hai bản có lead cùng vùng. Đảo thứ tự nghe và ghi mốc căng, mốc nghỉ cùng kết luận.",
+      "check": "Tệp nghe lại khớp phương án trong project và không có lớp thử phát trùng.",
+      "undo": "Nếu có lệch mức chung, cân lại và xuất lại cả cặp trước khi chọn."
+    }
+  ],
+  "checkpoint": "Khi trả lead, âm nào đổi vai? Nếu không đổi lựa chọn, chi tiết nào chịu được cả phép thử bỏ âm?",
+  "compare": "So A và B cùng nguồn dẫn, tempo, âm sắc đệm và mức cảm nhận gần nhau. Khi có nhiều biến khác, dùng thêm phép thử đổi một bè trên bản sao để giải thích, không gán toàn bộ kết quả cho một nốt.",
+  "vary": "Thử giữ bass trong cả hai nền, tạo hướng khác bằng bè trên. Kiểm có phải dời lần đổi khối mới giữ được chỗ thở.",
+  "problems": [
+    {
+      "sign": "Hai bản cùng cảm giác",
+      "test": "Nghe riêng đường bass và bè trong, gõ lúc căng dịu ở mỗi bản.",
+      "remedy": "Nếu đều tới cùng cách, thử một đường đến mới thay vì đổi tiếng, rồi đối chiếu có lead."
+    },
+    {
+      "sign": "Solo thích nhưng tổng đục",
+      "test": "Tắt lần lượt nốt màu và phần đuôi trước mốc.",
+      "remedy": "Giữ bản rút nếu lời rõ mà hướng còn nguyên, cân lại để so."
+    },
+    {
+      "sign": "Chọn được đoạn đầu nhưng hỏng câu tiếp",
+      "test": "Phát từ trước khoảng nghỉ đến nhấn đầu sau đó, theo một bè qua biên.",
+      "remedy": "Đổi riêng cách rời hoặc để bè nghỉ rồi nghe lại toàn đoạn."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe chờ qua chỗ nào và được nghỉ ở đâu?",
+    "Ghi hai lựa chọn trước và sau khi trả câu dẫn, khoanh mốc đổi ý.",
+    "Giữ cùng câu, thử một cách để bass tới sớm và một cách để bè trong dẫn đi lâu hơn, kiểm cả câu sau."
+  ],
+  "assignment": "Tự viết hai nền cho cùng một câu chính trong demo. Bảo vệ lựa chọn bằng đường đi một bè, một điểm căng và một điểm nghỉ. Giải thích lúc nghe có lead làm đổi hoặc củng cố quyết định.",
+  "output": "Lưu dự án hai nhánh và WAV A, B cùng vùng có lead, kèm sơ đồ bè và ghi chú khi tắt lead.",
+  "evidence": [
+    "Ý định từng nền và đường bè tạo khác biệt",
+    "Mốc căng, mốc nghỉ và cách nối câu tiếp",
+    "Chọn khi tắt rồi bật lead, ảnh hưởng khi bớt một âm"
+  ],
+  "marker": "Mốc nghe · từ điểm căng qua chỗ nghỉ đến đầu câu kế",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "WAV tổng không xác nhận nốt riêng hoặc sự giống nhau của hai clip dẫn. Giữ bản làm việc để kiểm các giả định.",
+  "recheck": "Nghe hai tệp theo thứ tự ngược, mô tả điểm nghỉ trước khi xem sơ đồ rồi mở lại đúng bè để kiểm.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Hai nền có thể so",
+      "levels": [
+        "Đổi cả lead",
+        "Có hai phần đệm",
+        "Giữ cùng lead và vùng, dò được bè qua biên",
+        "Cô lập một thay đổi để kiểm giải thích"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe trong câu",
+      "levels": [
+        "Chỉ so đệm",
+        "Nhận một chỗ cọ",
+        "Theo điểm căng, nghỉ và đầu câu kế với lead",
+        "Phân biệt tác dụng của âm thêm khi câu đổi vai"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ lựa chọn hòa âm",
+      "levels": [
+        "Đếm số nốt",
+        "Nêu sở thích",
+        "Liên hệ đường bè với mục tiêu và thử bớt",
+        "Bảo vệ được phương án đơn giản hoặc lơ lửng theo bối cảnh"
+      ]
+    }
+  ],
+  "recall": "Với câu mới, cố định bass và tự viết hai cách dẫn bè trên. So trước và sau khi có lead, ghi điểm căng và cách nhường câu kế.",
+  "week": "Từ đoạn có một âm nền kéo dài, tạo hai cách đổi màu mà vẫn dành chỗ cho câu đáp quan trọng hơn câu đầu. Nộp cặp cùng vùng và giải thích bằng đường bè thay vì buộc kết theo chức năng.",
+  "onward": "Đưa nền đã chọn sang I02 để thử nhịp đệm, lực và cách nhả trên cùng khung hòa âm.",
+  "source": "Phép thử cùng câu trên hai nền tự viết, đối chiếu lần lượt theo từng bè, khối đệm và tổng.",
+  "review": "Nhiều nốt hơn không tự tạo chiều sâu. Giữ bằng chứng về đường đi và khoảng nhường ngay cả khi không đổi lựa chọn.",
+  "version": 91
+}

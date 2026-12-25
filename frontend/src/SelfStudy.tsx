@@ -6,10 +6,26 @@ import type {
   RecordEntry,
   StudyLog,
   Unit,
+  UnitCard,
+  DeepLesson,
   WaveProof,
 } from "./models";
 import { request } from "./http";
 import "./selfstudy.css";
+import { ListeningTools } from "./ListeningTools";
+import { ManifestCheck } from "./ManifestCheck";
+import { BlindEvidence } from "./BlindEvidence";
+import { LevelMeasurements } from "./LevelMeasurements";
+import { SpectrumMeasurements } from "./SpectrumMeasurements";
+import { KeyMeasurements } from "./KeyMeasurements";
+import { Teaching, Evidence, Review91, task } from "./DeepStudy";
+import {
+  localDate,
+  localDay,
+  reviewDates,
+  searchText,
+  symptoms,
+} from "./studyReview";
 import { gear, styleBriefs } from "./styleBriefs";
 import {
   missingWork,
@@ -79,7 +95,14 @@ const scales = [
   ],
 ];
 const remember = "self.pc.1";
-function last(): { id: string; name: string; book?: Notebook } {
+function last(): {
+  id: string;
+  name: string;
+  book?: Notebook;
+  minutes?: number;
+  step?: number;
+  product?: string;
+} {
   try {
     const item = JSON.parse(localStorage.getItem(remember) || "null");
     if (
@@ -119,18 +142,19 @@ export function CalendarStudy({ day }: { day: string }) {
       (r, i, list) =>
         list.findIndex((x) => x.entry.unit === r.entry.unit) === i,
     )
-    .filter((r) => {
-      const at = Date.parse(r.saved) + 48 * 3600000;
-      return (
-        new Date(at + 7 * 3600000).toISOString().slice(0, 10) <= day &&
-        !rows.some(
-          (x) =>
-            x.entry.unit === r.entry.unit &&
-            x.entry.independent &&
-            Date.parse(x.saved) >= at,
+    .flatMap((r) =>
+      reviewDates(rows.filter((x) => x.entry.unit === r.entry.unit))
+        .filter(
+          (t) =>
+            !t.done &&
+            localDay(t.at) <= day &&
+            (t.challenge !== "week" ||
+              rows.some(
+                (x) => x.entry.unit === r.entry.unit && x.entry.version === 91,
+              )),
         )
-      );
-    });
+        .map((t) => ({ ...r, ...t })),
+    );
   return (
     <details>
       <summary>Tự làm nhạc · {due.length} bài ôn đến ngày này</summary>
@@ -141,14 +165,11 @@ export function CalendarStudy({ day }: { day: string }) {
         </p>
       )}
       {due.map((r) => (
-        <p key={r.entry.unit}>
+        <p key={r.entry.unit + r.challenge}>
           <Link to={root + "/" + r.entry.unit}>
-            Làm đề mới · {r.entry.unit}
+            Làm đề mới · {r.entry.unit} · {r.label}
           </Link>{" "}
-          · từ{" "}
-          {new Date(Date.parse(r.saved) + 48 * 3600000).toLocaleString("vi", {
-            timeZone: "Asia/Ho_Chi_Minh",
-          })}
+          · từ {localDate(r.at)}
         </p>
       ))}
       <Link to={root}>Mở sổ và chọn bài khác</Link>
@@ -156,17 +177,29 @@ export function CalendarStudy({ day }: { day: string }) {
   );
 }
 export function ResumeStudy() {
-  const { id, name } = last();
+  const { id, name, book, minutes, step, product } = last();
   return (
     <Link className="continueSelf" to={id ? root + "/" + id : root}>
       Tự làm nhạc{" "}
-      <span>{name ? "Tiếp tục · " + name : "Bắt đầu với FL Studio"} →</span>
+      <span>
+        {name
+          ? "Tiếp tục · " +
+            name +
+            (book ? " · " + book.project : "") +
+            (typeof product === "string" && product ? " · " + product : "") +
+            (typeof step === "number" ? " · bước " + (step + 1) : "") +
+            (typeof minutes === "number"
+              ? " · " + minutes + " phút dự kiến"
+              : "")
+          : "Bắt đầu với FL Studio"}{" "}
+        →
+      </span>
     </Link>
   );
 }
 export function SelfStudy({ skills }: { skills: Skill[] }) {
   const { id } = useParams();
-  const [units, load] = useState<Unit[]>([]);
+  const [units, load] = useState<UnitCard[]>([]);
   const [problem, fail] = useState("");
   const [rows, set] = useState<RecordEntry[]>([]);
   const [book, open] = useState<Notebook>();
@@ -175,7 +208,7 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
   );
   const [busy, wait] = useState(false);
   useEffect(() => {
-    request<Unit[]>("self/units")
+    request<UnitCard[]>("self/index")
       .then(load)
       .catch(() => fail("Chưa mở được giáo trình. Thử tải lại."));
   }, []);
@@ -192,6 +225,32 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
     }
   }
   const u = units.find((t) => t.id === id || t.legacy.includes(id || ""));
+  const [detail, show] = useState<{ unit: Unit; course?: DeepLesson }>();
+  useEffect(() => {
+    if (!u) return;
+    let live = true;
+    fail("");
+    Promise.all([
+      request<Unit>("self/unit/" + u.id),
+      u.version === 91 ? request<DeepLesson>("self/lesson/" + u.id) : undefined,
+    ])
+      .then(([unit, course]) => {
+        if (
+          unit.id !== u.id ||
+          unit.version !== u.version ||
+          (course && (course.id !== unit.id || course.version !== unit.version))
+        )
+          throw Error();
+        if (live) show({ unit, course });
+      })
+      .catch(() => {
+        if (live)
+          fail("Không tải được bài. Hãy tải lại để kiểm tra phiên bản.");
+      });
+    return () => {
+      live = false;
+    };
+  }, [u]);
   const formNode = !book && (
     <form
       onSubmit={(e) => {
@@ -249,10 +308,14 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
       {!id && formNode}
       {!units.length ? null : !id ? (
         <Index units={units} rows={rows} />
-      ) : u ? (
+      ) : u && detail?.unit.id !== u.id ? (
+        <p>Đang mở học liệu…</p>
+      ) : u && detail ? (
         <Lesson
           key={u.id + JSON.stringify(book)}
-          {...{ u, rows, set, book, formNode, skills }}
+          u={detail.unit}
+          course={detail.course}
+          {...{ rows, set, book, formNode, skills }}
           next={units.find((x) => x.prior === u.id)}
         />
       ) : (
@@ -295,7 +358,7 @@ const diagnoses = [
     "R04.10",
   ],
 ];
-function Index({ units, rows }: { units: Unit[]; rows: RecordEntry[] }) {
+function Index({ units, rows }: { units: UnitCard[]; rows: RecordEntry[] }) {
   const [q, find] = useState(""),
     [time, limit] = useState(180);
   const recent = rows.at(-1);
@@ -306,10 +369,11 @@ function Index({ units, rows }: { units: Unit[]; rows: RecordEntry[] }) {
       (!kit || (kit === "basic" ? !gear(t.id) : gear(t.id).includes(kit))) &&
       (!style || ["P01.01", "A08.02", "A08.10"].includes(t.id)) &&
       t.minutes <= time &&
-      [t.id, t.goal, t.module, t.listen, t.test, ...t.legacy]
-        .join(" ")
-        .toLowerCase()
-        .includes(q.trim().toLowerCase()),
+      searchText(
+        [t.id, t.goal, t.module, t.listen, symptoms[t.id], ...t.legacy].join(
+          " ",
+        ),
+      ).includes(searchText(q)),
   );
   return (
     <>
@@ -382,6 +446,29 @@ function Index({ units, rows }: { units: Unit[]; rows: RecordEntry[] }) {
         </label>
       </div>
       <StudyProgress rows={rows} />
+      {rows.length > 0 && (
+        <details>
+          <summary>Theo sản phẩm trong dự án này · tự khai</summary>
+          {Array.from(
+            new Set(rows.map((r) => r.entry.product.trim()).filter(Boolean)),
+          ).map((name) => (
+            <details key={name}>
+              <summary>{name}</summary>
+              {rows
+                .filter((r) => r.entry.product.trim() === name)
+                .map(({ entry: v, revision }) => (
+                  <p key={v.unit + revision}>
+                    <Link to={root + "/" + v.unit}>
+                      {v.unit} · bản {revision}
+                    </Link>{" "}
+                    · {phases[v.state]} · {v.reason || "Còn thiếu quyết định"} ·{" "}
+                    {v.result || "Kiểm lại sau sửa"}
+                  </p>
+                ))}
+            </details>
+          ))}
+        </details>
+      )}
       {style && (
         <p>
           Ba đề theo phong cách · nghe, đổi cách phối và tự làm. Dùng nhạc của
@@ -410,7 +497,8 @@ function Index({ units, rows }: { units: Unit[]; rows: RecordEntry[] }) {
                   >
                     {t.id} · {t.goal}
                   </Link>{" "}
-                  · {t.minutes} phút · {modes[t.mode]}{" "}
+                  · {t.version === 91 ? "9.1 · đọc và tập " : ""}
+                  {t.minutes} phút · {modes[t.mode]}{" "}
                   {r && phases[r.entry.state]}
                 </p>
               );
@@ -438,6 +526,12 @@ function Index({ units, rows }: { units: Unit[]; rows: RecordEntry[] }) {
     </>
   );
 }
+const participationLabels = {
+  solo: "Tự thực hiện · không có người khác",
+  scenario: "Mô phỏng · chưa có phản hồi thực",
+  collaboration: "Có người tham gia · tự khai, chưa xác minh",
+};
+
 function History({ row: r }: { row: RecordEntry }) {
   const e = r.entry;
   return (
@@ -451,18 +545,42 @@ function History({ row: r }: { row: RecordEntry }) {
       <p>
         {e.style} {e.observation} ·{" "}
         {e.ratings
-          .map((n, i) => scales[i]?.[0] + " " + (n === -1 ? "chưa rõ" : n))
+          .map(
+            (n, i) =>
+              scales[i]?.[0] +
+              " " +
+              (n === -1 ? "chưa rõ" : n === -2 ? "không áp dụng" : n),
+          )
           .join(" / ")}
       </p>
+      {e.participant && (
+        <p>Hình thức tham gia · {participationLabels[e.participant]}</p>
+      )}
       {e.works?.map((w, i) => (
         <p key={i}>
-          {w.name} · {w.origin} · {w.first} → {w.final} ·{" "}
+          {w.code} {w.name} · {w.location} {w.delivery} · {w.origin} · {w.first}{" "}
+          → {w.final} ·{" "}
           {w.source === "listener"
             ? "Người nghe tự khai"
             : w.source === "scenario"
               ? "Mô phỏng"
               : "Tự nghe"}{" "}
           · {w.response} · {w.receipt}
+          {w.approach_a && <> · Hướng A · {w.approach_a}</>}
+          {w.approach_b && <> · Hướng B · {w.approach_b}</>}
+        </p>
+      ))}
+      <p>
+        Phiên bản đề và tiêu chí · {e.version === 91 ? "9.1" : "1"} ·{" "}
+        {e.challenge === "week"
+          ? "Một tuần"
+          : e.challenge === "recall"
+            ? "48 giờ"
+            : "Luyện"}
+      </p>
+      {e.answers?.map((a) => (
+        <p key={a.prompt}>
+          {a.prompt} · {a.value}
         </p>
       ))}
       {e.handover}
@@ -473,7 +591,7 @@ function History({ row: r }: { row: RecordEntry }) {
       {e.files.map((f) => (
         <p key={f.slot}>
           {f.slot} · {f.seconds.toFixed(2)} s · {f.rate} Hz ·{" "}
-          {f.digest.slice(0, 10)}
+          {f.digest.slice(0, 10)} <WaveFormat proof={f} />
         </p>
       ))}
       {e.timing}
@@ -484,6 +602,8 @@ function fresh(u: Unit, brief: number): StudyLog {
   return {
     unit: u.id,
     version: u.version,
+    route: u.level >= 3 || brief > 1 ? "solo" : "learn",
+    challenge: brief === 1 ? "main" : "practice",
     brief,
     help: 0,
     state: "read",
@@ -508,9 +628,10 @@ type Props = {
   book?: Notebook;
   rows: RecordEntry[];
   set: (r: RecordEntry[]) => void;
-  next?: Unit;
+  course?: DeepLesson;
+  next?: UnitCard;
 };
-function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
+function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
   const history = rows.filter((r) => r.entry.unit === u.id),
     previous = history.at(-1);
   const asked = new URLSearchParams(location.search).get("style");
@@ -518,6 +639,9 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
   const [e, edit] = useState<StudyLog>(
     () => previous?.entry || { ...fresh(u, 1), style: chosen },
   );
+  const d = e.version === 91 ? course : undefined;
+  const objective = e.version === 1 ? (u.legacy_listen ?? u.listen) : u.listen;
+  const mode = e.version === 1 ? (u.legacy_mode ?? u.mode) : u.mode;
   const style = styleBriefs.find(([s]) => s === e.style);
   const kind = ["P01.01", "A08.02", "A08.10"].indexOf(u.id);
   const [mediaVersion, resetMedia] = useState(0);
@@ -534,7 +658,7 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
   }, [dirty, busy]);
   const a = u.id === "Z01.08",
     b = u.id === "P02.06",
-    c = u.id === "A01.10",
+    c = d ? d.media === "revision" : u.id === "A01.10",
     transfer = e.brief > 1;
   const submitted = history.some(
     (x) =>
@@ -561,6 +685,9 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
         previous?.entry.brief === e.brief ? previous.entry : fresh(u, e.brief);
       const entry = {
         ...base,
+        challenge: e.challenge,
+        route: e.route,
+        step: e.step,
         state: "draft",
         help: e.help + 1,
         independent: false,
@@ -576,7 +703,14 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
       try {
         localStorage.setItem(
           remember,
-          JSON.stringify({ book, id: u.id, name: u.goal }),
+          JSON.stringify({
+            book,
+            id: u.id,
+            name: u.goal,
+            product: entry.product,
+            step: d ? (entry.step ?? 0) : undefined,
+            minutes: d && entry.route === "solo" ? d.minutes[2] : u.minutes,
+          }),
         );
       } catch {
         say("Đã lưu mức hỗ trợ vào sổ. Trình duyệt không nhớ bài gần nhất.");
@@ -608,7 +742,14 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
       try {
         localStorage.setItem(
           remember,
-          JSON.stringify({ book, id: u.id, name: u.goal }),
+          JSON.stringify({
+            book,
+            id: u.id,
+            name: u.goal,
+            product: entry.product,
+            step: d ? (entry.step ?? 0) : undefined,
+            minutes: d && entry.route === "solo" ? d.minutes[2] : u.minutes,
+          }),
         );
       } catch {
         say("Đã lưu vào sổ. Trình duyệt không nhớ điểm tiếp tục.");
@@ -623,7 +764,9 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
       wait(false);
     }
   }
-  const due = history.find((r) => r.entry.state === "checked");
+  const due = history.find(
+    (r) => r.entry.brief === 1 && r.entry.state === "checked",
+  );
   const text = (
     key: "reason" | "marker" | "product" | "result" | "context" | "feedback",
     label: string,
@@ -646,13 +789,42 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
       />
     </label>
   );
-  const need = a ? ["A"] : b || c ? ["A", "B"] : [],
+  const need = d ? d.required : a ? ["A"] : b || c ? ["A", "B"] : [],
     has = need.every((k) => e.files.some((f) => f.slot === k && f.peak > 0));
-  const ready = !!(has && e.marker.trim() && e.product.trim());
+  const incomplete = d?.evidence.find((_, i) => !e.answers?.[i]?.value.trim());
+  const mismatched =
+    d &&
+    ["pair", "triple", "revision"].includes(d.media) &&
+    differentLengths(e.files);
+  const wrongChannels =
+    d?.measure === "stereo" && e.files.some((f) => f.channels !== 2);
+  const ready = !!(
+    (!d?.participation || e.participant) &&
+    !wrongChannels &&
+    has &&
+    e.marker.trim() &&
+    e.product.trim() &&
+    !incomplete &&
+    !mismatched
+  );
+  const ratingMissing = d
+    ? d.criteria.some((c) => e.ratings[c.axis] === -1) ||
+      d.criteria.every((c) => e.ratings[c.axis] < 0)
+    : e.ratings.includes(-1);
   const missing =
+    (d?.participation && !e.participant
+      ? "Chọn hình thức tham gia của lượt này."
+      : "") ||
+    (wrongChannels
+      ? "Chọn WAV stereo hai kênh để so Mid và Side. Có thể lưu nháp."
+      : mismatched
+        ? "Độ dài lệch trên 50 ms. Xuất lại đúng cùng vùng."
+        : incomplete
+          ? "Cần ghi · " + incomplete
+          : "") ||
     missingWork(e, submitted) ||
     (!ready
-      ? "Ghi mốc và tên sản phẩm" +
+      ? (d ? "Ghi quan sát và tên sản phẩm" : "Ghi mốc và tên sản phẩm") +
         (has ? "." : " rồi chọn WAV có tín hiệu " + need.join(", ") + ".")
       : c &&
           !transfer &&
@@ -662,14 +834,14 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
         ? "Nộp A/B trước, xử lý phản hồi rồi thêm WAV C."
         : !e.choice || !e.reason.trim() || !e.result.trim() || !e.confidence
           ? "Ghi quyết định, lý do, cách tự sửa và độ chắc chắn."
-          : e.ratings.includes(-1)
+          : ratingMissing
             ? "Tự đối chiếu các tiêu chí. Có thể lưu nháp khi chưa đủ dữ liệu."
             : "");
   return (
     <>
       <div className="snav">
-        {u.id} · {u.module} · {u.minutes} phút ·{" "}
-        {transfer ? "Đề vận dụng" : modes[u.mode]}{" "}
+        {u.id} · {u.module} · {d ? "Đọc và tập " : ""}
+        {u.minutes} phút · {transfer ? "Đề vận dụng" : modes[mode]}{" "}
         {skills
           .filter((s) => u.legacy.includes(s.id))
           .map((s) => (
@@ -680,11 +852,36 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
                 : s.steps + "/3 bước cũ"}
             </Link>
           ))}{" "}
-        {u.prior && <Link to={root + "/" + u.prior}>Ôn nền {u.prior}</Link>}
+        {u.prior && <Link to={root + "/" + u.prior}>Bài trước {u.prior}</Link>}
       </div>
       <h1>{u.goal}</h1>
-      <p className="brief">{transfer ? "Đề mới · " + u.transfer : u.listen}</p>
-      {e.brief > 2 && (
+      <p className="brief">
+        {transfer
+          ? "Đề mới · " + (d ? task(d, e, u.transfer) : u.transfer)
+          : objective}
+      </p>
+      {d && (
+        <>
+          <small>
+            9.1 · Đọc {d.minutes[0]} phút · Tập {d.minutes[1]} phút · Tự làm{" "}
+            {d.minutes[2]} phút
+          </small>
+          <p>{d.input}</p>
+          {!transfer && (
+            <p>
+              <b>Đề độc lập · </b>
+              {d.assignment}
+            </p>
+          )}
+        </>
+      )}
+      {course && !d && (
+        <p>
+          Bạn đang tiếp tục lượt cũ theo tiêu chí v1. Sau tự kiểm, chọn đề mới
+          để học 9.1.
+        </p>
+      )}
+      {!d && e.brief > 2 && (
         <p>
           Đổi vật liệu một lần nữa.{" "}
           {e.brief % 2
@@ -710,19 +907,27 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
           {style && <p>{style[kind + 1]}</p>}
         </>
       )}
-      <small>
-        {gear(u.id)} Chuột, bàn phím và tai nghe ở mức nhỏ. Dùng project riêng
-        và tệp bạn có quyền sử dụng. Ứng dụng không tự ghi âm.{" "}
-        {a
-          ? "Chuẩn bị một WAV ngắn. Stop để dừng."
-          : b
-            ? "Cần loop tám ô tự viết."
-            : c
-              ? "Giữ cố định một đoạn lead hoặc giọng hát."
-              : ""}
-      </small>
+      {!d && (
+        <small>
+          {gear(u.id)} Chuột, bàn phím và tai nghe ở mức nhỏ. Dùng project riêng
+          và tệp bạn có quyền sử dụng. Ứng dụng không tự ghi âm.{" "}
+          {a
+            ? "Chuẩn bị một WAV ngắn. Stop để dừng."
+            : b
+              ? "Cần loop tám ô tự viết."
+              : c
+                ? "Giữ cố định một đoạn lead hoặc giọng hát."
+                : ""}
+        </small>
+      )}
       {formNode}
-      {book && (
+      {d && !book && (
+        <p>
+          Mở sổ để chọn cách học, thực hành hoặc tự làm từ đề. Ghi tên tự chọn,
+          không cần tài khoản.
+        </p>
+      )}
+      {book && !d && (
         <details>
           <summary>Đầu vào, cách nộp và giới hạn</summary>
           <p>
@@ -746,146 +951,225 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
       <fieldset disabled={busy || !book}>
         <div className="study-grid">
           <div>
-            <section>
-              <h2>
-                {u.level >= 3 || transfer || u.mode === 5
-                  ? "Chỉ xem đề"
-                  : "Thực hành trong FL Studio"}
-              </h2>
-              {!transfer && u.level < 3 && u.mode !== 5 && (
-                <>
-                  {u.mode === 4 && !a ? (
-                    <p>
-                      Ghi hai nguyên nhân có thể xảy ra và một phép thử giúp
-                      loại trừ trước khi mở gợi ý.
-                    </p>
-                  ) : (
-                    <p>{u.test}</p>
-                  )}
+            {d ? (
+              <Teaching {...{ d, e, patch }} reveal={() => void revealHint()} />
+            ) : (
+              <section>
+                <h2>
+                  {u.level >= 3 || transfer || mode === 5
+                    ? "Chỉ xem đề"
+                    : "Thực hành trong FL Studio"}
+                </h2>
+                {!transfer && u.level < 3 && mode !== 5 && (
+                  <>
+                    {mode === 4 && !a ? (
+                      <p>
+                        Ghi hai nguyên nhân có thể xảy ra và một phép thử giúp
+                        loại trừ trước khi mở gợi ý.
+                      </p>
+                    ) : (
+                      <p>{u.test}</p>
+                    )}
+                    <details>
+                      <summary>Giải thích thuật ngữ</summary>
+                      {u.theory}
+                    </details>
+                  </>
+                )}
+                {c && !transfer && (
+                  <p>
+                    {u.theory} {u.test}
+                  </p>
+                )}
+                {a && !transfer && (
+                  <>
+                    <label>
+                      Bạn thấy gì khi phát?
+                      <select
+                        value={seen}
+                        onChange={(ev) =>
+                          patch({ observation: ev.target.value })
+                        }
+                      >
+                        <option value="">Chọn quan sát</option>
+                        <option>Vạch chạy ngoài clip</option>
+                        <option>Kênh không nhảy</option>
+                        <option>Kênh nhảy, Master im</option>
+                        <option>Master nhảy, tai im</option>
+                      </select>
+                    </label>
+                    {seen && (
+                      <p>
+                        {
+                          [
+                            "Đặt lại điểm bắt đầu, kiểm vùng lặp.",
+                            "Thử Song rồi kiểm trạng thái bật của kênh.",
+                            "Lần theo đường nối sang đầu ra tổng.",
+                            "Dừng, giảm mức và kiểm thiết bị nghe.",
+                          ][
+                            [
+                              "Vạch chạy ngoài clip",
+                              "Kênh không nhảy",
+                              "Kênh nhảy, Master im",
+                              "Master nhảy, tai im",
+                            ].indexOf(seen)
+                          ]
+                        }{" "}
+                        Hãy thử trực tiếp. Ứng dụng không đọc Mixer.
+                      </p>
+                    )}
+                  </>
+                )}
+                {(u.level >= 3 || u.id.endsWith(".10")) && !c && (
                   <details>
-                    <summary>Giải thích thuật ngữ</summary>
+                    <summary>Khái niệm và giới hạn</summary>
                     {u.theory}
                   </details>
-                </>
-              )}
-              {c && !transfer && (
+                )}
+                {e.help >= 1 && (
+                  <p>
+                    1 ·{" "}
+                    {a
+                      ? "Tín hiệu ngừng ở đâu giữa tệp gốc và tai nghe?"
+                      : b
+                        ? "Cú trống bị che từ đầu nốt bass hay bởi đuôi nốt trước?"
+                        : c
+                          ? "Điểm căng còn nghe rõ nếu bỏ bè sát giọng nhất?"
+                          : u.question}
+                  </p>
+                )}
+                {e.help >= 2 && (
+                  <p>
+                    2 · {u.method}{" "}
+                    {(transfer || u.level >= 3 || mode >= 4) && u.test}
+                  </p>
+                )}
+                {e.help >= 3 && <p>3 · {u.fix}</p>}
+                {e.help < 3 && (
+                  <button onClick={() => void revealHint()}>
+                    Gợi ý mức {e.help + 1}
+                  </button>
+                )}
                 <p>
-                  {u.theory} {u.test}
+                  Đã dùng {e.help}/3 mức · Mở gợi ý sẽ lưu mức hỗ trợ ngay. Bạn
+                  vẫn được tự kiểm.
                 </p>
-              )}
-              {a && !transfer && (
-                <>
-                  <label>
-                    Bạn thấy gì khi phát?
-                    <select
-                      value={seen}
-                      onChange={(ev) => patch({ observation: ev.target.value })}
-                    >
-                      <option value="">Chọn quan sát</option>
-                      <option>Vạch chạy ngoài clip</option>
-                      <option>Kênh không nhảy</option>
-                      <option>Kênh nhảy, Master im</option>
-                      <option>Master nhảy, tai im</option>
-                    </select>
-                  </label>
-                  {seen && (
-                    <p>
-                      {
-                        [
-                          "Đặt lại điểm bắt đầu, kiểm vùng lặp.",
-                          "Thử Song rồi kiểm trạng thái bật của kênh.",
-                          "Lần theo đường nối sang đầu ra tổng.",
-                          "Dừng, giảm mức và kiểm thiết bị nghe.",
-                        ][
-                          [
-                            "Vạch chạy ngoài clip",
-                            "Kênh không nhảy",
-                            "Kênh nhảy, Master im",
-                            "Master nhảy, tai im",
-                          ].indexOf(seen)
-                        ]
-                      }{" "}
-                      Hãy thử trực tiếp. Ứng dụng không đọc Mixer.
-                    </p>
-                  )}
-                </>
-              )}
-              {(u.level >= 3 || u.id.endsWith(".10")) && !c && (
-                <details>
-                  <summary>Khái niệm và giới hạn</summary>
-                  {u.theory}
-                </details>
-              )}
-              {e.help >= 1 && (
-                <p>
-                  1 ·{" "}
-                  {a
-                    ? "Tín hiệu ngừng ở đâu giữa tệp gốc và tai nghe?"
-                    : b
-                      ? "Cú trống bị che từ đầu nốt bass hay bởi đuôi nốt trước?"
-                      : c
-                        ? "Điểm căng còn nghe rõ nếu bỏ bè sát giọng nhất?"
-                        : u.question}
-                </p>
-              )}
-              {e.help >= 2 && (
-                <p>
-                  2 · {u.method}{" "}
-                  {(transfer || u.level >= 3 || u.mode >= 4) && u.test}
-                </p>
-              )}
-              {e.help >= 3 && <p>3 · {u.fix}</p>}
-              {e.help < 3 && (
-                <button onClick={() => void revealHint()}>
-                  Gợi ý mức {e.help + 1}
-                </button>
-              )}
-              <p>
-                Đã dùng {e.help}/3 mức · Mở gợi ý sẽ lưu mức hỗ trợ ngay. Bạn
-                vẫn được tự kiểm.
-              </p>
-            </section>
+              </section>
+            )}
             <section>
-              <h2>Bằng chứng</h2>
+              <h2 id="proof91" tabIndex={-1}>
+                Bằng chứng
+              </h2>
               {text(
                 "context",
                 transfer
                   ? "Chất liệu mới và điều kiện đã đổi"
-                  : "Dự đoán trước khi đo · khi sửa lỗi, ghi hai giả thuyết",
+                  : d
+                    ? d.predict
+                    : "Dự đoán trước khi đo · khi sửa lỗi, ghi hai giả thuyết",
               )}
               {text(
                 "marker",
-                c
-                  ? "Hai mốc · xử lý nốt căng và chỗ tranh với giọng"
-                  : "Mốc nghe · ô, phách hoặc giây và điều bạn nghe",
+                d
+                  ? d.marker
+                  : c
+                    ? "Hai mốc · xử lý nốt căng và chỗ tranh với giọng"
+                    : "Mốc nghe · ô, phách hoặc giây và điều bạn nghe",
               )}
               {text("product", "Sản phẩm · tên bản lưu, nguồn và quyền dùng")}
-              <p>
-                {a
-                  ? "Nộp WAV A sau khi mở lại."
-                  : b || c
-                    ? "Nộp WAV A và B cùng vùng. Cân mức nghe trước khi so."
-                    : "Giữ bản trước và sau. Có thể chọn WAV để kiểm."}{" "}
-                Chọn lại tệp sau khi mở sổ. Chỉ lưu số đo.
-              </p>
-              {b && (
-                <Groove
-                  key={"m" + e.brief + "-" + mediaVersion}
-                  {...{ e, patch, wait }}
+              {d?.participation && (
+                <label>
+                  Hình thức tham gia
+                  <select
+                    value={e.participant || ""}
+                    onChange={(ev) =>
+                      patch({
+                        participant: ev.target.value as StudyLog["participant"],
+                      })
+                    }
+                  >
+                    <option value="">Chọn cho lượt này</option>
+                    {Object.entries(participationLabels).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  <small>
+                    Chỉ ghi mã vai. Không ghi tên riêng. Lựa chọn này không xác
+                    nhận quyền thu hay chia sẻ.
+                  </small>
+                </label>
+              )}
+              {d && <Evidence {...{ d, e, patch }} />}
+              {d?.measure === "manifest" && (
+                <ManifestCheck
+                  key={u.id + "-" + e.brief + "-" + mediaVersion}
+                  saved={e.timing}
+                  save={(timing) => patch({ timing })}
                 />
               )}
-              <Waves
-                key={e.brief + "-" + mediaVersion}
-                {...{ e, patch, wait }}
-                slots={
-                  a
-                    ? ["A"]
-                    : c && submitted && !transfer
-                      ? ["A", "B", "C"]
-                      : ["A", "B"]
-                }
-              />
-              <p>{nextStudy(u, e, !!due)}</p>
+              {d?.measure === "abx" && (
+                <BlindEvidence
+                  key={u.id + "-" + e.brief + "-" + mediaVersion}
+                  saved={e.timing}
+                  save={(timing) => patch({ timing })}
+                />
+              )}
+              {d?.media !== "none" && (
+                <>
+                  <p>
+                    {a || d?.media === "single"
+                      ? "Nộp WAV A sau khi mở lại."
+                      : d?.media === "triple"
+                        ? "Nộp WAV A, B và C cùng vùng. Cân mức nghe trước khi so."
+                        : need.includes("B")
+                          ? "Nộp WAV A và B cùng vùng. Cân mức nghe trước khi so."
+                          : "Giữ bản trước và sau. Có thể chọn WAV để kiểm."}{" "}
+                    Chọn lại tệp sau khi mở sổ. Chỉ lưu số đo.
+                  </p>
+                  {d?.measure === "keys" && (
+                    <KeyMeasurements
+                      key={u.id + "-" + e.brief + "-" + mediaVersion}
+                      saved={e.timing}
+                      save={(timing) => patch({ timing })}
+                    />
+                  )}
+                  {b && (
+                    <Groove
+                      key={"m" + e.brief + "-" + mediaVersion}
+                      {...{ e, patch, wait }}
+                    />
+                  )}
+                  <Waves
+                    edges={
+                      u.id.startsWith("I08.") ||
+                      u.id.startsWith("A07.") ||
+                      u.id.startsWith("R04.")
+                    }
+                    revision={c}
+                    measure={d?.measure}
+                    key={e.brief + "-" + mediaVersion}
+                    {...{ e, patch, wait }}
+                    slots={
+                      a || d?.media === "single"
+                        ? ["A"]
+                        : d?.media === "triple" ||
+                            d?.media === "experiment" ||
+                            (c && submitted && !transfer)
+                          ? ["A", "B", "C"]
+                          : ["A", "B"]
+                    }
+                  />
+                </>
+              )}
+              <p>
+                {d
+                  ? missing && !ready
+                    ? missing
+                    : d.output
+                  : nextStudy(u, e, !!due)}
+              </p>
               <button disabled={!ready} onClick={() => save("submitted")}>
                 Nộp bản này
               </button>
@@ -907,7 +1191,9 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
           </div>
           <div>
             <section>
-              <h2>Tự kiểm · đề {e.brief}</h2>
+              <h2 id="review91" tabIndex={-1}>
+                Tự kiểm · đề {e.brief}
+              </h2>
               <p>
                 {transfer
                   ? "Kiểm đúng ràng buộc mới và ghi thay đổi so với lượt trước."
@@ -917,7 +1203,7 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
                       ? "Ghi cú kick cần giữ rõ, độ lơi muốn giữ và mốc so khi nghe đủ lớp. Không có stem hoặc MIDI thì chỉ kết luận điều nghe được."
                       : c
                         ? "Kiểm độ hợp đề, mạch câu, độ rõ của lead, bằng chứng A/B và lý do chọn. Nêu riêng đánh đổi ở hai mốc."
-                        : u.listen}
+                        : objective}
               </p>
               <label>
                 Quyết định
@@ -927,8 +1213,10 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
                     patch({ choice: ev.target.value as StudyLog["choice"] })
                   }
                 >
-                  <option value="">Chọn sau khi nghe</option>
-                  <option value="own">Giữ phương án riêng</option>
+                  <option value="">Chọn sau khi đối chiếu</option>
+                  <option value="own">
+                    Giữ phương án riêng, kết hợp hoặc làm lại
+                  </option>
                   {e.files.map((f) => (
                     <option key={f.slot}>{f.slot}</option>
                   ))}
@@ -953,36 +1241,42 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
                   onChange={(ev) => patch({ confidence: ev.target.value })}
                 >
                   <option value="">Chọn mức</option>
-                  <option>Cần nghe thêm</option>
+                  <option>
+                    {d?.media === "none" ? "Cần kiểm thêm" : "Cần nghe thêm"}
+                  </option>
                   <option>Khá rõ</option>
                   <option>Đã kiểm lại</option>
                 </select>
               </label>
-              <details>
-                <summary>Đối chiếu 6 tiêu chí</summary>
-                {scales.map(([title, ...values], i) => (
-                  <label key={title}>
-                    {title}
-                    <select
-                      value={e.ratings[i]}
-                      onChange={(ev) =>
-                        patch({
-                          ratings: e.ratings.map((v, j) =>
-                            i === j ? Number(ev.target.value) : v,
-                          ),
-                        })
-                      }
-                    >
-                      <option value={-1}>Chưa đủ dữ liệu</option>
-                      {values.map((v, j) => (
-                        <option key={v} value={j}>
-                          {j} · {v}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </details>
+              {d ? (
+                <Review91 {...{ d, e, patch }} />
+              ) : (
+                <details>
+                  <summary>Đối chiếu 6 tiêu chí</summary>
+                  {scales.map(([title, ...values], i) => (
+                    <label key={title}>
+                      {title}
+                      <select
+                        value={e.ratings[i]}
+                        onChange={(ev) =>
+                          patch({
+                            ratings: e.ratings.map((v, j) =>
+                              i === j ? Number(ev.target.value) : v,
+                            ),
+                          })
+                        }
+                      >
+                        <option value={-1}>Chưa đủ dữ liệu</option>
+                        {values.map((v, j) => (
+                          <option key={v} value={j}>
+                            {j} · {v}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </details>
+              )}
               {transfer && !e.help && (
                 <label>
                   <input
@@ -999,7 +1293,35 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
               <button disabled={!!missing} onClick={() => save("checked")}>
                 Lưu tự kiểm
               </button>
-              {due && (
+              {due &&
+                d &&
+                reviewDates(history).map((r) => (
+                  <div key={r.challenge}>
+                    <p>
+                      {r.label} · {localDate(r.at)} UTC+7 ·{" "}
+                      {r.done
+                        ? "Đã thử lại độc lập"
+                        : Date.now() < r.at
+                          ? "Chưa tới hạn · luyện sớm không tính lần ôn"
+                          : "Đã đến hạn · cần lượt mới độc lập"}
+                    </p>
+                    <button
+                      disabled={dirty}
+                      onClick={() => {
+                        edit({
+                          ...fresh(u, e.brief + 1),
+                          challenge: r.challenge,
+                        });
+                        change(true);
+                        say("");
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      Đề {r.label}
+                    </button>
+                  </div>
+                ))}
+              {due && !d && (
                 <p>
                   Ôn bằng đề khác từ{" "}
                   {new Date(
@@ -1071,6 +1393,20 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
                   ? phases[previous.entry.state]
                   : "")}
           </span>
+          {d && (
+            <>
+              <button
+                onClick={() => document.getElementById("proof91")?.focus()}
+              >
+                Bằng chứng
+              </button>
+              <button
+                onClick={() => document.getElementById("review91")?.focus()}
+              >
+                Tự kiểm
+              </button>
+            </>
+          )}
           {next && <Link to={root + "/" + next.id}>Tiếp · {next.id} →</Link>}
         </div>
       )}
@@ -1085,8 +1421,42 @@ function Lesson({ skills, formNode, u, book, rows, set, next }: Props) {
     </>
   );
 }
+function differentLengths(files: WaveProof[]) {
+  const seconds = files.map((f) => f.seconds);
+  return (
+    seconds.length > 1 && Math.max(...seconds) - Math.min(...seconds) > 0.05
+  );
+}
+
+function WaveFormat({
+  proof: f,
+  edges = false,
+}: {
+  proof: WaveProof;
+  edges?: boolean;
+}) {
+  if (!f.channels || !f.subtype)
+    return <small> · Chưa lưu định dạng. Chọn lại WAV để kiểm.</small>;
+  return (
+    <small>
+      {" "}
+      · {f.channels === 1 ? "Mono" : "Stereo"} · {f.subtype}
+      {edges && f.leading_zero != null && f.trailing_zero != null && (
+        <span className="wave-edges91">
+          Khung mẫu bằng 0 sau giải mã trên mọi kênh · Đầu {f.leading_zero} (
+          {(f.leading_zero / f.rate).toFixed(4)} s) · Cuối {f.trailing_zero} (
+          {(f.trailing_zero / f.rate).toFixed(4)} s). Nhiễu rất nhỏ cũng có thể
+          kết thúc khoảng này. Tự nghe điểm vào và đuôi.
+        </span>
+      )}
+    </small>
+  );
+}
 type Slot = WaveProof["slot"];
 function Waves({
+  revision,
+  edges,
+  measure,
   e,
   patch,
   slots,
@@ -1094,12 +1464,18 @@ function Waves({
 }: {
   e: StudyLog;
   patch: (p: Partial<StudyLog>) => void;
+  revision: boolean;
+  edges: boolean;
+  measure?: DeepLesson["measure"];
   slots: Slot[];
   wait: (v: boolean) => void;
 }) {
+  const [files, choose] = useState<Partial<Record<Slot, File>>>({});
   const [urls, set] = useState<Partial<Record<Slot, string>>>({});
+  const [names, nameFiles] = useState<Partial<Record<Slot, string>>>({});
   const refs = useRef<HTMLAudioElement[]>([]);
   const [warning, warn] = useState("");
+  const [loading, setLoading] = useState(false);
   const live = useRef(new Set<string>());
   useEffect(() => {
     const all = live.current;
@@ -1109,6 +1485,7 @@ function Waves({
     };
   }, []);
   async function load(file: File, k: Slot) {
+    setLoading(true);
     wait(true);
     try {
       const r = await fetch("/api/v1/self/wave?slot=" + k, {
@@ -1123,17 +1500,25 @@ function Waves({
         throw Error();
       const old = urls[k];
       if (old) {
+        refs.current[slots.indexOf(k)]?.pause();
         URL.revokeObjectURL(old);
         live.current.delete(old);
       }
       const url = URL.createObjectURL(file);
       live.current.add(url);
       const next = { ...urls, [k]: url };
-      const replacing = e.files.some(
-        (x) => x.slot === k && x.digest !== f.digest,
-      );
+      const previous = e.files.find((x) => x.slot === k);
+      const replacing =
+        !!previous &&
+        (previous.digest !== f.digest ||
+          previous.rate !== f.rate ||
+          previous.seconds !== f.seconds ||
+          (previous.channels != null && previous.channels !== f.channels));
       const resetRevision =
-        replacing && k !== "C" && e.files.some((x) => x.slot === "C");
+        revision &&
+        replacing &&
+        k !== "C" &&
+        e.files.some((x) => x.slot === "C");
       if (resetRevision && next.C) {
         refs.current[2]?.pause();
         live.current.delete(next.C);
@@ -1141,7 +1526,20 @@ function Waves({
         delete next.C;
       }
       set(next);
-      if (!e.files.some((x) => x.slot === k && x.digest === f.digest)) {
+      nameFiles((oldNames) => ({
+        ...oldNames,
+        [k]: file.name,
+        ...(resetRevision ? { C: undefined } : {}),
+      }));
+      if (measure === "spectrum" || measure === "levels") {
+        const selected = { ...files, [k]: file };
+        if (resetRevision) delete selected.C;
+        choose(selected);
+      }
+      if (previous && !replacing) {
+        // Refresh missing legacy metadata without erasing the learner's ratings.
+        patch({ files: e.files.map((x) => (x.slot === k ? f : x)) });
+      } else {
         patch({
           files: [
             ...e.files.filter(
@@ -1171,6 +1569,7 @@ function Waves({
           ". Kiểm tệp trùng, định dạng, dung lượng hoặc kết nối. Số đo đang hiện là bản trước.",
       );
     } finally {
+      setLoading(false);
       wait(false);
     }
   }
@@ -1180,12 +1579,26 @@ function Waves({
         const f = e.files.find((x) => x.slot === k);
         return (
           <div key={k}>
-            <label>
-              WAV {k}
+            <label className="wave-picker91">
+              <span>
+                {loading
+                  ? "Đang kiểm tệp…"
+                  : urls[k]
+                    ? "Đổi WAV " + k
+                    : "Chọn WAV " + k}
+              </span>
+              <small>
+                {urls[k]
+                  ? names[k]
+                  : f
+                    ? "Đã lưu số đo · Chọn lại để nghe"
+                    : "Chưa mở tệp"}
+              </small>
               <input
+                aria-label={"WAV " + k}
                 type="file"
                 accept=".wav"
-                disabled={!e.marker.trim()}
+                disabled={loading || !e.marker.trim()}
                 onChange={(ev) => {
                   const file = ev.target.files?.[0];
                   ev.target.value = "";
@@ -1196,16 +1609,45 @@ function Waves({
             {urls[k] && (
               <audio
                 controls
+                key={urls[k]}
                 aria-label={"Nghe " + k}
                 src={urls[k]}
                 ref={(n) => {
                   if (n) refs.current[i] = n;
+                  else delete refs.current[i];
                 }}
                 onPlay={() =>
                   refs.current.forEach((n, j) => {
                     if (j !== i) n.pause();
                   })
                 }
+              />
+            )}
+            {urls[k] && f && (
+              <ListeningTools
+                key={"listen" + urls[k]}
+                slot={k}
+                stereo={f.channels === 2}
+                expanded={measure === "stereo"}
+                player={() => refs.current[i]}
+              />
+            )}
+            {measure === "levels" && f && files[k] && (
+              <LevelMeasurements
+                key={"level" + urls[k]}
+                file={files[k]}
+                proof={f}
+                saved={e.timing}
+                save={(timing) => patch({ timing })}
+              />
+            )}
+            {measure === "spectrum" && f && files[k] && (
+              <SpectrumMeasurements
+                key={urls[k]}
+                file={files[k]}
+                proof={f}
+                saved={e.timing}
+                save={(timing) => patch({ timing })}
               />
             )}
             {f && (
@@ -1215,13 +1657,45 @@ function Waves({
                   ? "đỉnh mẫu " + (20 * Math.log10(f.peak)).toFixed(1) + " dBFS"
                   : "im lặng"}{" "}
                 · {urls[k] ? "đang mở" : "số đo đã lưu"}
+                <WaveFormat proof={f} edges={edges} />
               </p>
             )}
           </div>
         );
       })}
+      {(measure === "spectrum" || measure === "levels") && e.timing && (
+        <div>
+          <h3>
+            {measure === "levels" ? "Mức đã ghi vào sổ" : "Phổ đã ghi vào sổ"}
+          </h3>
+          {e.timing.split("\n").map((line, i, all) => (
+            <p key={i}>
+              {line}{" "}
+              <button
+                type="button"
+                onClick={() =>
+                  patch({ timing: all.filter((_, j) => j !== i).join("\n") })
+                }
+              >
+                Bỏ phép đo {i + 1}
+              </button>
+            </p>
+          ))}
+        </div>
+      )}
       {urls.A && urls.B && (
         <div className="snav">
+          <button
+            onClick={() => {
+              const node = refs.current[0];
+              if (node) {
+                node.currentTime = 0;
+                void node.play().catch(() => warn("Chưa mở được bản A."));
+              }
+            }}
+          >
+            Nghe lại A từ đầu
+          </button>
           {slots.map(
             (slot, i) =>
               urls[slot] && (
@@ -1232,7 +1706,11 @@ function Waves({
                       refs.current.find((n) => !n.paused)?.currentTime ?? 0;
                     const node = refs.current[i];
                     if (!node) return;
-                    node.currentTime = position < node.duration ? position : 0;
+                    if (position >= node.duration)
+                      return warn(
+                        "Mốc nằm ngoài bản đích. Dừng rồi chọn vùng chung.",
+                      );
+                    node.currentTime = position;
                     void node
                       .play()
                       .catch(() =>
@@ -1265,15 +1743,12 @@ function Waves({
           </button>
         </div>
       )}
-      {e.files.length >= 2 &&
-        Math.max(...e.files.map((f) => f.seconds)) -
-          Math.min(...e.files.map((f) => f.seconds)) >
-          0.05 && (
-          <p>
-            Độ dài các bản khác nhau. Kiểm điểm đầu, vùng xuất và phần đuôi
-            trước khi so. Không suy ra cùng tempo từ độ dài.
-          </p>
-        )}
+      {differentLengths(e.files) && (
+        <p>
+          Độ dài các bản khác nhau. Kiểm điểm đầu, vùng xuất và phần đuôi trước
+          khi so. Không suy ra cùng tempo từ độ dài.
+        </p>
+      )}
       {warning && <p role="alert">{warning}</p>}
       <small>
         Ghi mốc trước để mở chọn tệp. WAV tối đa 96 MiB, 5 phút. Đỉnh mẫu toàn
@@ -1304,7 +1779,8 @@ function Groove({
 }) {
   const [a, first] = useState<File>(),
     [b, second] = useState<File>(),
-    [status, say] = useState("");
+    [status, say] = useState(""),
+    [selected, selectBar] = useState(1);
   async function measure() {
     if (!a || !b) return;
     wait(true);
@@ -1352,9 +1828,33 @@ function Groove({
         Đo thay đổi
       </button>
       <p>{status || "Số đã lưu nếu có. Chọn lại cả cặp khi đo lại."}</p>
-      {e.timing.split("\n").map((line, i) => (
-        <p key={i}>{line}</p>
-      ))}
+      {e.timing && (
+        <>
+          <p>{e.timing.split("\n")[0]}</p>
+          {e.timing
+            .split("\n")
+            .slice(1)
+            .map((_, i) => (
+              <button
+                key={i}
+                aria-pressed={selected === i + 1}
+                onClick={() => selectBar(i + 1)}
+              >
+                Ô {i + 1}
+              </button>
+            ))}
+          <p aria-live="polite">{e.timing.split("\n")[selected]}</p>
+          <details>
+            <summary>Xem cả tám ô</summary>
+            {e.timing
+              .split("\n")
+              .slice(1)
+              .map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
+          </details>
+        </>
+      )}
       Độ phân giải theo tick từng bản, ms làm tròn. Không đo đuôi tiếng thực hay
       chấm độ hay.
     </details>

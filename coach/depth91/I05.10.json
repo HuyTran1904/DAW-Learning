@@ -1,0 +1,142 @@
+{
+  "id": "I05.10",
+  "problem": "Bạn đã sửa từng kênh rất kỹ nhưng khi phát cả bài vẫn phải đuổi theo fader. Hãy tìm xem một cân bằng cố định có thể kể được bao nhiêu phần câu chuyện.",
+  "input": "Một bài do bạn thực hiện có mở, phát triển, kết và các nguồn tách được. Lưu phiên chưa mix. Chọn ba vùng có nhiệm vụ khác nhau.",
+  "alternative": "Nếu bài dài quá giới hạn sổ, giữ hai bản trọn tại máy và nộp cùng một trích đoạn có chuyển vai. Ghi mốc ở bản trọn riêng. Thiếu plugin ngoài, chỉ cần fader và EQ có sẵn.",
+  "minutes": [
+    6,
+    22,
+    28
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.02",
+      "why": "Theo dõi các đỉnh khi cộng lớp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.06",
+      "why": "Kiểm ích lợi thực của EQ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.09",
+      "why": "Xác định vai còn rõ khi nghe nhỏ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một cân bằng tĩnh có đòi hỏi mọi nhạc cụ to như nhau và luôn nghe đủ ở mọi đoạn?",
+  "explain": "Tĩnh nói về việc giữ các quyết định mức và vị trí trong lần thử. Bản phối và cách chơi vẫn chuyển động. Có thể để một vai lùi nếu nó giúp câu chuyện.",
+  "principles": [
+    "Cân tĩnh là đặt quan hệ nền giữa các kênh trước khi viết thay đổi theo thời gian. Trên bản sao phân biệt chuyển động thuộc nhạc cụ với tự động hóa fader dùng để cứu mix. Giữ phần diễn tấu và tạm gác phần cứu mức nếu tách được.",
+    "Đặt thứ tự ưu tiên trước khi chạm nút. Một bản có thể ưu tiên rõ lời suốt câu, bản khác ưu tiên sức bật ở đoạn cao. Cái giá phải gọi được bằng chi tiết nghe cụ thể. Những chỗ không thỏa đồng thời trở thành đề bài cho lượt sau."
+  ],
+  "example": "A cho giọng rất gần nên cú trống vào điệp khúc mất lực. B ưu tiên nhịp, một chữ ở đoạn thưa lại lùi. Sau khi cân mức, phần cứng của đàn dịu đi nhờ EQ mà nhịp còn. Chỗ đệm chen câu đáp thì sửa độ dài giữ thân tốt hơn cắt tiếp. Chọn nền B nếu cao trào là trọng tâm và đánh dấu chữ còn cần cứu.",
+  "exception": "Với bài kể chuyện mà chữ ấy đổi nghĩa câu, đánh đổi ở B có thể không chấp nhận được. Chọn A và để lại việc nhấn trống cho lượt khác.",
+  "steps": [
+    {
+      "action": "Mở phiên thử, chép sơ đồ nhóm và đánh dấu ba đoạn. Ghi vai chính mỗi nơi rồi cân A bằng mức và vị trí, nghe xuyên bài không chạm fader.",
+      "check": "Biết chỗ nào đứng vững, chỗ nào phải với tay chỉnh. Đầu ra còn khoảng dự phòng.",
+      "undo": "Nếu thay mức mà không tác dụng, tìm điều khiển tự động đang ghi đè hoặc đường phát đôi trên bản sao."
+    },
+    {
+      "action": "Từ cùng phiên gốc cân B với ưu tiên khác. Tại hai mốc tranh chỗ, thử EQ có đối chứng tắt bật và một sửa từ nguồn có đối chứng hạ mức. Chỉ giữ phần có ích.",
+      "check": "Ghi riêng chỗ chỉnh vùng có lợi và chỗ sửa nguồn ít hại hơn, kể cả lần thử thất bại.",
+      "undo": "Nếu chưa tìm được lợi ích EQ, tìm một xung đột thực khác. Ghi thiếu minh chứng thay vì giữ một đường cong vô ích."
+    },
+    {
+      "action": "Xuất A và B cùng điểm đầu cuối. Mở lại trên đường nghe sạch, cân độ lớn, nghe toàn bài rồi kiểm ba đoạn ở mức nhỏ. Ghi một mốc còn cần thay đổi theo thời gian.",
+      "check": "Giải thích được chọn A, B hoặc bỏ cả hai dựa vào vai đã đặt.",
+      "undo": "Nếu khác biệt do bản to hơn hoặc phần đuôi bị cắt, sửa cách xuất và so lại trước khi viết nhận xét."
+    }
+  ],
+  "checkpoint": "Nếu giữ fader này cố định, đoạn nào phải trả giá? Đó là lỗi phân vai hay chỉ một sự kiện cần xử lý riêng?",
+  "compare": "Nghe toàn bản đã cân trước khi lặp từng mốc. Dừng khi chọn được nền tĩnh có lý do và ghi rõ việc chưa giải quyết, không thêm tự động hóa để che phép thử.",
+  "vary": "Đổi giới hạn còn một EQ. Những gì chuyển sang sửa từ nguồn, những gì giữ nguyên vì có nhiệm vụ?",
+  "problems": [
+    {
+      "sign": "Mix đẹp ở đoạn dày nhưng câu đầu quá gần",
+      "test": "Phát từ mở bài, thử một mức trung gian và kiểm lại cao trào.",
+      "remedy": "Nếu hai đoạn đòi hỏi trái nhau, chọn nền ưu tiên và ghi điểm cần chuyển mức sau."
+    },
+    {
+      "sign": "Cắt nhiều mà vẫn đục",
+      "test": "Trả phẳng một nhóm và tắt từng lớp khi nghe cả bài.",
+      "remedy": "Đổi âm vực, màu hoặc độ dài của một vai dư trước, rồi xét lại từng EQ."
+    },
+    {
+      "sign": "Không phân biệt hai ưu tiên",
+      "test": "Kiểm tệp có đúng hai phiên, cân lại và thử gõ hoặc nhắc lời theo mục tiêu.",
+      "remedy": "Nếu vẫn không có khác biệt, thiết kế lại B với ưu tiên nghe được hoặc ghi chưa đạt đối chứng."
+    }
+  ],
+  "hints": [
+    "Chỗ nào bạn định đẩy fader theo bản năng?",
+    "Thử giữ tay khỏi Mixer và chấm ba mốc bằng hai nhiệm vụ nghe khác nhau.",
+    "Quay về phiên gốc, dựng từng nền quanh một vai khác nhau rồi trả từng lớp theo thứ tự cần thiết."
+  ],
+  "assignment": "Tạo hai cân bằng tĩnh có ưu tiên khác nhau cho một bài trọn. Bảo vệ lựa chọn qua ba đoạn, chứng minh một lần EQ giúp ích và một lần nên sửa từ nguồn sau khi cân mức. Chỉ ra việc còn phải làm và cái giá chấp nhận được.",
+  "output": "Lưu hai phiên project, hai bản trọn và nộp WAV A/B cùng vùng. Nếu nộp trích đoạn, ghi vị trí quy đổi sang bản trọn.",
+  "evidence": [
+    "Hai ưu tiên và phép cân mức",
+    "Ba đoạn, vai được lợi và chi tiết hy sinh",
+    "Thử EQ hữu ích và đối chứng sửa nguồn",
+    "Quyết định nền, mốc còn vướng và giới hạn bản nộp"
+  ],
+  "marker": "Mốc nghe · mở, chuyển vai và kết trên bản trọn cùng vùng ứng với WAV",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Độ dài tương ứng không xác nhận hai bản đã căn đúng nhịp, cân độ lớn hay đại diện toàn bài. Hai bản khác nhiều biến cần kiểm từng thao tác riêng.",
+  "recheck": "Nghỉ rồi phát bản không chọn trước, kiểm lại ba đoạn và thử bỏ đúng một sửa đổi để xem lý do còn đứng vững không.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Bản tĩnh kiểm lại được",
+      "levels": [
+        "Không phân biệt phiên",
+        "Có hai bản",
+        "Cùng vùng, cân mức và giữ fader cố định",
+        "Tách được chuyển động diễn tấu khỏi sửa mức"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai ưu tiên có chủ đích",
+      "levels": [
+        "Chọn bản to",
+        "Nêu vai cần rõ",
+        "Đối chiếu lợi hại qua ba đoạn",
+        "Đổi lựa chọn khi mục tiêu nghe đổi"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "EQ hay nguồn",
+      "levels": [
+        "Chỉnh theo thói quen",
+        "Có thử tắt EQ",
+        "Dẫn chứng EQ hữu ích và sửa nguồn tốt hơn ở mốc khác",
+        "Bỏ được xử lý thừa sau đổi phối khí"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Chuyển sang lượt sau",
+      "levels": [
+        "Muốn sửa tất cả",
+        "Ghi một điểm yếu",
+        "Khoanh sự kiện không thể giải bằng mức tĩnh",
+        "Phân biệt lỗi cần sửa nguồn với điểm cần chuyển động"
+      ]
+    }
+  ],
+  "recall": "Từ một bản chưa mix khác, dùng tối đa một EQ mỗi phiên. Nộp hai cân bằng, theo ba đoạn và chỉ ra chỗ đáng dùng EQ so với chỗ phải giải bằng nguồn.",
+  "week": "Cân bài có vai chính đổi giữa hai nhạc cụ đối đáp. Nộp hai ưu tiên tĩnh, kiểm qua ba đoạn khi nghe nhỏ, đối chiếu EQ với sửa nguồn và đề xuất một chuyển động duy nhất cho lượt sau.",
+  "onward": "Mang mốc cần chuyển động sang I06.01 để nghe đầu, thân và khoảng hồi trước khi nén.",
+  "source": "Hai phiên Mixer, WAV đã mở lại và ghi chú ba mốc trên bài do người học tự làm.",
+  "review": "Tách quyết định toàn bài khỏi thử một biến. Không chấm đạt minh chứng EQ khi chỉ có lần thử bất lợi.",
+  "version": 91
+}

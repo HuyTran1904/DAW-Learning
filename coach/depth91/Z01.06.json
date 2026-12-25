@@ -1,0 +1,101 @@
+{
+  "id": "Z01.06",
+  "problem": "Mẫu nghe được nhưng khi xây bài bạn muốn nó vào sau một khoảng chờ. Hãy kiểm lúc bắt đầu và lúc kết thúc mà không sửa mẫu.",
+  "input": "Một Pattern có dấu hiệu âm dễ nhớ trong dự án thử. Mở Playlist, tắt click.",
+  "alternative": "Chưa có đàn thì dùng mẫu một lệnh của Z01.05. Không cần kéo WAV mới.",
+  "minutes": [
+    4,
+    10,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.04",
+      "why": "Phân biệt nguồn và mẫu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.05",
+      "why": "Tạo dấu hiệu nghe được.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Đặt cùng mẫu ở giữa Playlist rồi chọn Pattern. Bạn có nghe khoảng trống đầu Playlist không?",
+  "explain": "Pattern đọc mẫu đã chọn. Muốn nghe cả trục sắp xếp cần Song và điểm bắt đầu trước clip. Bên trong mẫu cũng có thể có khoảng chờ riêng.",
+  "principles": [
+    "Playlist xếp bài theo thời gian từ trái sang phải. Clip Pattern là khối gọi lại một mẫu. Mép trái clip là lúc mẫu bắt đầu chạy, chưa chắc là lúc có tiếng.",
+    "Nhiều clip có thể cùng gọi một Pattern. Dời một khối thay lúc khối ấy vào. Sửa nốt trong mẫu có thể làm tất cả lần dùng thay đổi."
+  ],
+  "example": "Mẫu bắt đầu bằng một chỗ im. Đặt clip sau một khoảng trống, thấy vạch vào khối mà chưa nghe. Thử Pattern từ đầu cũng phải đợi. Vậy phần chờ gồm khoảng ngoài clip và phần bên trong. Giữ nhịp lấy đà, chỉ dời khối nếu cần đổi vị trí cả câu.",
+  "exception": "Vùng lặp đang chọn có thể bỏ qua đầu bài. Dời khối để bù lúc này sẽ sai khi phát toàn bài.",
+  "steps": [
+    {
+      "action": "Chọn Pattern đã kiểm. Trong Playlist dùng công cụ vẽ đặt một khối sau điểm đầu, để trống bên trái.",
+      "check": "Tên trên khối trùng tên mẫu và nhìn rõ hai mép.",
+      "undo": "Nếu đặt nhầm nguồn, hoàn tác rồi chọn mẫu từ danh sách Pattern trước khi vẽ."
+    },
+    {
+      "action": "Chọn Song, nhấp thước ở đầu bài, Play tới sau mép phải rồi Stop. Thử lại ở Pattern.",
+      "check": "Chỉ ra lúc vạch chạm khối, tiếng đầu và lúc âm cuối tắt. So thời gian chờ.",
+      "undo": "Nếu hai lần đều vào ngay, kiểm đang phát từ điểm nào, bỏ vùng chọn cũ rồi thử lại."
+    }
+  ],
+  "checkpoint": "Khi vạch vừa rời clip mà vẫn nghe đuôi, hãy kiểm mẫu ở Pattern trước khi cắt khối.",
+  "compare": "Giữ mẫu và tốc độ. So riêng Song với Pattern từ đầu tương ứng, rồi giữ Song và chỉ dời khối. Dừng khi dự đoán đúng khoảng chờ.",
+  "vary": "Đặt hai lần cùng mẫu cách nhau khoảng nghỉ. Dời lần hai để thay khoảng nghỉ mà không đổi lần đầu.",
+  "problems": [
+    {
+      "sign": "Không nghe khoảng chờ",
+      "test": "Kiểm Song và vạch có bắt đầu ngay trong clip không.",
+      "remedy": "Đưa vạch về đầu, tắt lặp vùng rồi nghe đến mép trái. Không kéo dài mẫu để tạo khoảng ngoài."
+    },
+    {
+      "sign": "Vạch qua khối nhưng im",
+      "test": "Mở mẫu được ghi trên khối và thử Pattern. So với mẫu định đặt.",
+      "remedy": "Nếu sai mẫu, hoàn tác clip rồi đặt đúng mẫu. Nếu mẫu cũng im, về Z01.04 kiểm lệnh."
+    }
+  ],
+  "hints": [
+    "Bạn muốn nghe riêng mẫu hay cả bố cục?",
+    "So cùng mẫu khi phát từ đầu Song và đầu Pattern.",
+    "Đặt clip cách đầu Playlist, chọn Song và đưa vạch về trước phần trống rồi bấm Play."
+  ],
+  "assignment": "Tạo hai lần xuất hiện của một mẫu. Dự đoán khoảng chờ đầu và giữa hai lần, chỉ đúng điểm kết khi phát toàn bài.",
+  "output": "Lưu FLP với hai clip, ghi vị trí vào và điểm âm thực sự tắt.",
+  "evidence": [
+    "Chế độ phát và hai vị trí khối, điều khác khi nghe riêng mẫu"
+  ],
+  "marker": "Mốc nghe · lúc vào lần hai và đuôi cuối",
+  "required": [],
+  "media": "optional",
+  "limit": "Thời lượng WAV không cho biết tên Pattern hoặc clip nào đang được chọn.",
+  "recheck": "Bắt đầu trước khoảng trống và so lần vào thứ hai với mép trái, rồi thử mẫu riêng.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xếp khối",
+      "levels": [
+        "Chỉ phát mẫu",
+        "Đặt một clip",
+        "Chủ động đặt hai lần có khoảng nghỉ",
+        "Đổi lần hai mà giữ lần đầu trong dự án khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Đọc khoảng im",
+      "levels": [
+        "Nghe im là cho rằng lỗi",
+        "Thấy vạch vào clip",
+        "Phân biệt khoảng ngoài với khoảng trong mẫu",
+        "Phân biệt được cả trường hợp vùng phát bị giới hạn"
+      ]
+    }
+  ],
+  "recall": "Dùng mẫu khác có tiếng đầu muộn. Đặt hai clip sao cho bạn dự đoán được thời điểm âm đầu dù vị trí mép khác.",
+  "week": "Một bản mở lại mất phần chờ đầu dù bố cục có khoảng trống. Xác định lỗi chế độ, vị trí hay nội dung rồi giao một lần phát đúng.",
+  "onward": "Giữ một clip làm nguồn duy nhất cho bài theo tín hiệu Z01.07.",
+  "source": "Image-Line · The Playlist và Toolbar. Kiểm trên bản sao với chức năng vẽ.",
+  "review": "Mép clip dễ bị coi là thời điểm âm vào. Tách hai khoảng chờ trong Song và Pattern để chọn dời khối hay giữ nguyên.",
+  "version": 91
+}

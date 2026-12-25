@@ -1,0 +1,117 @@
+{
+  "id": "A01.09",
+  "problem": "Mỗi chỗ đều có nốt lạ, nhưng tới cao trào thì không còn gì nghe đặc biệt. Nên bỏ màu ngay tại cao trào hay bớt một lần chuẩn bị trước đó?",
+  "input": "Bản tái hòa âm tự làm có ít nhất hai lần thay đổi nổi và một điểm định làm cao trào. Giữ lead nguyên, tạo bản sao để bớt từng lần.",
+  "alternative": "Nếu mới thử một thay đổi, dùng đoạn gốc có các mức căng khác nhau để kiểm. Ghi chỗ nào do cách phối, không tự thêm nốt lạ chỉ để đủ số.",
+  "minutes": [
+    5,
+    15,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.03",
+      "why": "Tìm bậc mang màu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.08",
+      "why": "Xem khoảng trống như một lựa chọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.07",
+      "why": "Kiểm tác dụng ngoài mốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giản lược làm cao trào nổi hơn, có chứng minh hợp âm gốc ở cao trào phức tạp quá không?",
+  "explain": "Có thể chính những điểm trước đó đã dùng hết tương phản. Thử bớt từng nơi từ cùng bản gốc mới biết quan hệ nào cần điều chỉnh.",
+  "principles": [
+    "Phân cấp độ căng là tạo chênh giữa nơi chờ, nơi mở và nơi lắng. Một nốt lạ giữa nền quen có thể nổi hơn cả khối dày đã lặp nhiều lần. Mật độ, âm vực, nhấn và màu tiếng cũng tham gia.",
+    "Tách sửa bằng bớt một lần đổi, bớt một âm trong khối và trả một bè về đường cũ. So cùng lead và nhịp để biết việc bỏ có làm mất dấu nhận diện hoặc làm đứt đường đi không."
+  ],
+  "example": "Ba chỗ đổi đều có bè trên bật mạnh. Thử A bớt lần đổi ngay trước đỉnh và B giữ chuẩn bị nhưng rút nốt màu ở đỉnh. Nếu A làm đích sáng rõ, B lại giống hụt câu, giữ A rồi kiểm xem đường bè đặc trưng còn cần nối ở đoạn đầu không.",
+  "exception": "Khi mục đích là giữ căng liên tục cho đến một khoảng nghỉ, nhiều điểm dày ngang nhau có thể đúng. Hãy kiểm lực của chính khoảng nghỉ thay vì áp một cao trào khác vào.",
+  "steps": [
+    {
+      "action": "Nghe từ đầu đoạn không nhìn tên hợp âm, đặt ba dấu cho chuẩn bị, điểm nổi nhất theo tai và nơi bạn muốn nổi. Ghi nếu hai dấu trùng nhau.",
+      "check": "Có thứ tự nghe thực so với ý định, biết vai nào kéo chú ý.",
+      "undo": "Nếu chỉ nhận ra chỗ trống vào mạnh, nghe lead và nền riêng trước rồi trả trống để kiểm nguồn tương phản."
+    },
+    {
+      "action": "Từ cùng bản tạo A bớt đúng một biến đổi trước đỉnh, B bớt ngay tại đỉnh. Giữ các mức và lead. Chỉ đường bè bị ảnh hưởng qua cả hai biên.",
+      "check": "Hai thử nghiệm khác vị trí, không phải B đã chứa cả thay đổi của A.",
+      "undo": "Nếu nốt mới bỏ làm khối mất định danh, trả bè thiết yếu rồi bỏ đúng phần màu cần thử."
+    },
+    {
+      "action": "Nghe cả hành trình có lời. Thử đưa lại đúng một đường bè mang bản sắc trong phiên giản lược trước khi chọn.",
+      "check": "Chỉ được điều nào làm đích rõ, điều nào làm mất nhận diện và cách kiểm qua câu sau.",
+      "undo": "Nếu không tìm thấy lợi ích, trở về gốc và xem lại phần nhịp, âm vực hoặc phối khí."
+    }
+  ],
+  "checkpoint": "Khi bạn ngừng nhìn tên hợp âm, chỗ muốn nghe lại nhất có trùng với nơi định làm đỉnh không? Dấu nào khiến bạn chọn nó?",
+  "compare": "So gốc với mỗi bản ở cùng độ lớn, không lặp riêng khối đỉnh. Dừng khi bảo vệ được phân cấp và một đường bè riêng, kể cả khi không bỏ gì.",
+  "vary": "Giới hạn còn một điểm bất ngờ giữa hai neo. Thay vị trí của nó và nghe nơi bắt đầu chờ đợi thay đổi thế nào.",
+  "problems": [
+    {
+      "sign": "Bớt xong nghe mất bản sắc",
+      "test": "Ngân lại đường bè bạn nhớ ở gốc, thử trả riêng bè ấy vào bản thưa.",
+      "remedy": "Giữ đường đặc trưng, giảm phần nhân đôi hoặc đổi ở một mốc khác."
+    },
+    {
+      "sign": "Cao trào vẫn chìm",
+      "test": "Nghe khi bớt nhịp nổi hoặc lớp âm sắc thay đổi cùng lúc.",
+      "remedy": "Nếu nguyên nhân nằm ở lớp khác, trả hòa âm rồi thử giảm cạnh tranh ở nguồn đó."
+    },
+    {
+      "sign": "Các bản gần như nhau",
+      "test": "So từng cặp từ trước điểm chuẩn bị và kiểm đúng phiên trên Playlist.",
+      "remedy": "Nếu không nghe ra khác biệt có ích, chọn cách dễ tái tạo và ghi dấu chưa xác minh."
+    }
+  ],
+  "hints": [
+    "Bạn muốn dành lần bất ngờ cho đâu?",
+    "So bớt trước đỉnh với bớt ngay tại đỉnh từ hai bản cùng gốc.",
+    "Khôi phục riêng nét bè có thể ngân lại, để bớt những lớp trùng rồi kiểm với lời."
+  ],
+  "assignment": "Chẩn đoán một đoạn có nhiều màu trong bản của bạn. Xếp thứ bậc ba dấu, thử hai vị trí giản lược độc lập và quyết định bỏ, trả hoặc giữ nguyên dựa trên cả đường bè và câu hát.",
+  "output": "Lưu gốc cùng hai nhánh thử riêng, sơ đồ điểm căng và phiên chọn trong thư mục dự án.",
+  "evidence": [
+    "Ba dấu dự kiến và điều nghe thật",
+    "Hai nơi thử bớt, nét riêng cần giữ và tác động lên câu sau"
+  ],
+  "marker": "Mốc nghe · vùng chuẩn bị qua nơi cần nổi tới khi câu lắng",
+  "media": "optional",
+  "required": [],
+  "limit": "Không có số hợp âm lạ tối đa chung. Phép thử còn chịu ảnh hưởng của cách diễn và âm vực.",
+  "recheck": "Sau nghỉ, phát bản không chọn trước, gõ lại ba dấu rồi kiểm xem quyết định còn đứng vững khi có toàn bộ nhạc cụ.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm chỗ dư",
+      "levels": [
+        "Xóa mọi âm lạ",
+        "Thử bớt một điểm",
+        "So hai vị trí cùng gốc và nghe hành trình",
+        "Phát hiện nguyên nhân ngoài hòa âm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ bản sắc",
+      "levels": [
+        "Chỉ đếm số nốt",
+        "Gọi tên màu thích",
+        "Bảo vệ trật tự nhấn và đường bè qua lời",
+        "Giữ căng liên tục khi khoảng nghỉ cần lực đối lập"
+      ]
+    }
+  ],
+  "recall": "Chọn hai nốt neo và chỉ cho phép một lần đổi bất ngờ giữa chúng. So hai nơi bỏ trong bản gốc và kiểm điểm đến sau giản lược.",
+  "week": "Trên một câu cần giữ căng tới khoảng nghỉ, kiểm bớt trước và ngay ở điểm dừng. Tự quyết định có phá quy tắc một đỉnh hay không, chứng minh bằng ba dấu và nét bè riêng.",
+  "onward": "Dùng quyết định đã có về neo, màu, khoảng trống và độ rõ để hoàn thành hai hướng đệm ở A01.10.",
+  "source": "Đối chiếu hai nhánh giản lược và thử hoàn lại riêng nét bè có nhiệm vụ.",
+  "review": "Đánh giá phân cấp nghe được thay vì số tên hợp âm đặc biệt.",
+  "version": 91
+}

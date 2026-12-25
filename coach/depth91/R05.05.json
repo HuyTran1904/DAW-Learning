@@ -1,0 +1,103 @@
+{
+  "id": "R05.05",
+  "problem": "Bạn đặt hai tệp sát nhau trên Playlist nhưng nghe vẫn như nghỉ hai lần. Khoảng chờ đến từ bên trong tệp, cách xếp hay trình phát?",
+  "input": "Đuôi của bài trước và đầu của bài sau ở tốc độ gốc. Chọn hai điểm có ý nghĩa, một nơi âm cuối thực sự lùi đi và một nơi ý tiếp theo xuất hiện.",
+  "alternative": "Có thể nghe bằng FL Studio và một trình phát cục bộ đang có. Nếu chỉ có một cách phát, ghi chưa đối chiếu được khoảng do trình phát thêm.",
+  "minutes": [
+    4,
+    12,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.04",
+      "why": "Khóa thứ tự khi thử khe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Tách im lặng khỏi phần đuôi cần giữ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai tệp tiếp giáp trên thước thì từ âm cuối nghe được đến tiếng đầu bài sau có nhất thiết bằng không không?",
+  "explain": "Khoảng chờ nghe thấy gồm phần còn lại sau dấu cuối bài trước, khe bạn đặt và phần trước dấu đầu bài sau. Chọn dấu theo tai rồi kiểm thời gian, tránh coi mọi đuôi nhỏ là im lặng.",
+  "principles": [
+    "Khi hai tệp không chồng, tính từ dấu cuối đến mép phải, cộng khe trên Playlist và từ mép trái tệp sau tới dấu đầu. So với khoảng đo trực tiếp giữa hai dấu.",
+    "Trình phát từng tệp có thể chuyển khác một bản nối liền. Phân biệt bằng cách phát cùng hai tệp theo thứ tự và nghe bản tham chiếu liên tục."
+  ],
+  "example": "Ví dụ minh họa, sau đuôi còn 0,4 giây, khe đặt 0,3 giây và bài sau có 0,5 giây trước điểm vào. Tổng chờ 1,2 giây. Nếu muốn ngắn hơn, thử rút 0,3 giây trên Playlist trước khi nghĩ tới cắt tệp.",
+  "exception": "Khi đuôi còn vang dưới đầu bài kế, hai vai đang chồng. Ghi thời gian chồng thay vì gọi là khoảng im âm. Kiểm riêng việc tách hai bài cho người nghe từng tệp.",
+  "steps": [
+    {
+      "action": "Trong Playlist phóng lớn chỗ nối. Đặt hai dấu bằng tai, ghi giây trên thước và vị trí mép clip. Đo ba phần khi hai tệp đứng riêng.",
+      "check": "Tổng ba phần gần bằng thời gian giữa hai dấu theo độ chính xác bạn đọc được.",
+      "undo": "Nếu không khớp, kiểm đang đọc giây hay ô nhịp và vị trí cắt đầu clip."
+    },
+    {
+      "action": "Lưu hai cách xếp chỉ khác khe bên ngoài. Nghe từ trước lần nhả cuối qua cả ý đầu ở mức cố định. Xuất thử đoạn nối riêng để đối chiếu phát tuần tự hai tệp.",
+      "check": "Ghi chỗ muốn hít vào và chỗ bài mới có vẻ đến quá sớm hoặc quá muộn.",
+      "undo": "Nếu hai cách như nhau, tăng khác biệt của khe trên bản thử rồi thu hẹp. Không cắt đuôi thật để ép thấy khác."
+    }
+  ],
+  "checkpoint": "Khi khe trên Playlist đã bằng không mà vẫn dài, bạn cần dò phần nào trước khi đổi vị trí hai bài?",
+  "compare": "So hai cách nối bằng cùng nguồn, sau đó so bản liền với trình phát từng tệp. Không lấy hai bản khác độ dài làm cặp đồng bộ. Chọn theo việc giữ đuôi và ý định nghỉ.",
+  "vary": "Thử giữ nguyên độ dài khe nhưng đổi nhịp ngắt ở phần dẫn trên bản sao, xem cảm giác chờ thay đổi ra sao.",
+  "problems": [
+    {
+      "sign": "Cắt im xong mất hơi cuối",
+      "test": "Nghe riêng mép cuối so với nguồn ở mức ổn định.",
+      "remedy": "Trả phần tàn còn ý nghĩa, thử đổi khoảng ngoài tệp hoặc dời điểm vào bài kế."
+    },
+    {
+      "sign": "Chỉ có khoảng hụt trên trình phát",
+      "test": "Phát bản nối liền ở cùng thiết bị và rà chế độ chuyển bài.",
+      "remedy": "Ghi khác biệt của cách phát, không tự cắt tệp gốc để bù khi chưa biết đầu nhận."
+    }
+  ],
+  "hints": [
+    "Bạn đang đo từ mép hay từ tiếng?",
+    "Phần chờ nào đã nằm trong tệp?",
+    "Đặt hai clip sát nhau rồi nghe riêng đầu và đuôi để phân rã phần còn lại."
+  ],
+  "assignment": "Thử hai khoảng cách cho một cặp bài đã cố định thứ tự. Ghi ba thành phần, tự đo trực tiếp, chọn theo sức thở của đuôi và thử phát tệp riêng. Nêu giới hạn nếu chỉ có một môi trường.",
+  "output": "Lưu hai bố cục và bảng thời gian, có thể kèm một WAV tham chiếu nối. Không sửa đè bản chốt.",
+  "evidence": [
+    "Dấu nghe, ba thời lượng và phép cộng kiểm",
+    "Hai khe và cảm giác tới câu sau",
+    "Bản liền, phát tệp riêng, điều kiện và lựa chọn"
+  ],
+  "marker": "Mốc nghe · lần cuối còn đuôi và dấu xuất hiện của bài sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Mốc tai nghe phụ thuộc mức và phòng. Khoảng tính trên Playlist không dự đoán chính xác mọi trình phát.",
+  "recheck": "Mở lại bản xếp đã chọn, nghe từ trước đuôi mà không nhìn số, đánh dấu lại rồi đối chiếu độ lệch.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách thành phần khoảng chờ",
+      "levels": [
+        "Chỉ đo khe vẽ",
+        "Nhận ra im đầu hoặc cuối",
+        "Đo ba phần và đối chiếu khoảng thực",
+        "Phân biệt thêm phần chồng hoặc trễ của trình phát"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Chọn theo chỗ thở",
+      "levels": [
+        "Cắt tới sát dạng sóng",
+        "Nghe khác ngắn dài",
+        "Kiểm đủ đuôi, đầu và ý định nghỉ ở hai cách",
+        "Giữ được chủ đích khi phát từng bản riêng"
+      ]
+    }
+  ],
+  "recall": "Chọn cặp có phần im đầu dài hơn. Đo lại từ dấu nghe, thử hai khe và bảo vệ đuôi bài trước.",
+  "week": "Chuẩn bị cặp mới cần cảm giác liền mạch. So ít nhất hai cách, ghi mốc kể cả phần chồng nếu có và kiểm khi mở từng tệp độc lập.",
+  "onward": "R05.06 phát liền cả EP với khe đã chọn và ghi mọi lúc muốn chạm mức nghe.",
+  "source": "Dùng tệp của bạn. Các con số minh họa để kiểm phép cộng, không phải tiêu chuẩn khoảng cách.",
+  "review": "Tách được sai lệch trình phát và lựa chọn âm nhạc, không suy khoảng im chỉ từ dạng sóng.",
+  "version": 91
+}

@@ -1,0 +1,112 @@
+{
+  "id": "P02.09",
+  "problem": "Tới đoạn đổi bộ trống, nhịp như khựng lại dù nốt nằm đúng vạch. Tay đánh lệch, nguồn phát chậm hay bạn đang nghe một điểm nhấn khác?",
+  "input": "Hai đoạn nối nhau, nguồn trống cũ và mới có thể đổi trên bản thử, một lớp làm mốc không đổi.",
+  "alternative": "Nếu chỉ có hai tệp tổng, dùng chúng khoanh nơi khựng rồi thử giả thuyết trên hai tiếng cá nhân có đầu khác nhau. Ghi chưa tách được bản gốc.",
+  "minutes": [
+    5,
+    14,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P02.05",
+      "why": "Tìm cặp làm lệch mạch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.04",
+      "why": "Dịch một sự kiện và bảo vệ các cú khác.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một tiếng có khoảng im trước khi bật và một tiếng lớn dần từ đầu lệnh có nên được cắt đầu giống nhau?",
+  "explain": "Không. Cắt phần yên có thể làm âm đến gần lệnh hơn. Cắt cả phần lớn dần sẽ đổi nét chạm. Trước tiên hãy tách vị trí lệnh, lúc bắt đầu có âm và lúc tai nhận được cú nhấn.",
+  "principles": [
+    "Transient là biến đổi nhanh ở đầu tiếng. Nó giúp tai định vị thời điểm, nhưng không phải mọi âm đều có cú bật rõ.",
+    "Sai lệch do một nốt đặt nhầm thường đi theo sự kiện đó. Nếu thay tiếng cũ mà nhịp lại liền dù giữ lệnh, cần kiểm đầu nguồn và lực cảm nhận trước khi nắn."
+  ],
+  "example": "Bạn thay một tiếng có đầu rất rõ bằng tiếng mềm hơn. Đổi lại tiếng cũ, chân đón đúng. Phóng to mẫu mới thấy âm đã có ngay nhưng lên chậm. Thử giữ dáng âm và đặt riêng cú này sớm hơn chút, chỉ giữ nếu cả đoạn không bị lao.",
+  "exception": "Một bước lùi có thể là chủ ý để phần sau lơi hơn. Nếu quan hệ mới lặp ổn và điểm tựa không trôi, giữ cách chơi ấy cũng hợp lý.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn đoạn nghe đủ hai phía. Gõ và đánh dấu cú làm chân chững. Trong Piano roll so vị trí và lực với cú cùng vai ở lần trước.",
+      "check": "Ghi mốc trước khi xem hình rồi đối chiếu chỗ lệch thực.",
+      "undo": "Nếu cả nhóm đổi, giữ riêng một hàng làm mốc rồi thêm từng lớp."
+    },
+    {
+      "action": "Trên bản riêng giữ lệnh và thay lại nguồn cũ. Sau đó trả nguồn mới, nghe riêng đầu và xem dạng sóng nếu là mẫu âm thanh.",
+      "check": "Ghi khựng theo bộ tiếng hay theo vị trí nốt. Tách khoảng yên khỏi âm lên mềm.",
+      "undo": "Nếu vô tình đổi cả hiệu ứng, trả tuyến Mixer cũ và so lại với mức nghe gần nhau."
+    },
+    {
+      "action": "Nếu có khoảng yên, thử dời điểm bắt đầu phát trên bản sao mẫu. Ở nhánh khác giữ nguyên mẫu và dịch riêng sự kiện nghi vấn.",
+      "check": "So kết quả qua chỗ nối và lần phát bình thường của cùng tiếng ở nơi khác.",
+      "undo": "Nếu mất nét hoặc phát sinh tiếng tách, trả đầu mẫu và bỏ nhánh ấy."
+    }
+  ],
+  "checkpoint": "Nghe từ giữa đoạn mới, bạn còn thấy muộn ở mọi cú hay chỉ đúng lần đầu chuyển?",
+  "compare": "Giữ một điểm tựa và tốc độ cố định. So từng nhánh với gốc, không ghép hai thay đổi trước khi xác định tác dụng.",
+  "vary": "Đổi sang đầu sắc hơn và tìm cách tránh cảm giác lao về trước khi chân vẫn đếm đều.",
+  "problems": [
+    {
+      "sign": "Chỉ lần chuyển đầu bị trễ",
+      "test": "Nghe khi bỏ đuôi lớp cũ, kiểm đầu nốt ngoài vùng và độ dài clip.",
+      "remedy": "Sửa đúng lớp lấn hoặc biên clip. Tránh cắt đầu của tất cả lần dùng mẫu."
+    },
+    {
+      "sign": "Nguồn nào cũng nghe muộn",
+      "test": "Thử cùng vị trí với click và xem cú mốc có tự dịch không.",
+      "remedy": "Nếu chỉ sự kiện đó trượt, dịch trên bản tách rồi kiểm lại khi tắt click."
+    },
+    {
+      "sign": "Hai nguồn nghe như nhau",
+      "test": "Kiểm đã đổi đúng kênh, so đầu khi tắt nền và mức hai tiếng.",
+      "remedy": "Nếu không lặp được dấu hiệu, giữ gốc và ghi chưa xác định, không nắn cả câu."
+    }
+  ],
+  "hints": [
+    "Điều gì thay đổi ngay khi đổi bộ tiếng?",
+    "Phát hai nguồn trên đúng cùng lệnh và cùng tuyến.",
+    "Trả mẫu cũ để thử, rồi chỉ trên bản riêng phân biệt khoảng yên với tiếng lên chậm."
+  ],
+  "assignment": "Điều tra một chỗ chuyển groove trong demo. So giả thuyết về thời điểm với giả thuyết về tiếng, chọn một cách sửa hoặc giữ gốc và chỉ một tác dụng phụ đã kiểm.",
+  "output": "Lưu hai nhánh thử và bản chọn, kèm mốc khựng và một lần phát khác cần bảo vệ.",
+  "evidence": [
+    "Vị trí đầu lệnh, đặc điểm đầu âm và kết quả đổi nguồn",
+    "Phép thử vị trí, tác dụng ở chỗ nối và chỗ dùng lại"
+  ],
+  "marker": "Mốc nghe · lần đầu đổi bộ tiếng",
+  "media": "optional",
+  "required": [],
+  "limit": "Hình sóng có tín hiệu chưa nói chính xác lúc người nghe nhận nhấn. Thiếu mẫu rời thì chưa xác minh được khoảng yên đầu nguồn.",
+  "recheck": "Khôi phục gốc để tái hiện rồi bật từng nhánh, nghe cả từ trước lẫn sau chỗ đổi.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách lệnh và tiếng",
+      "levels": [
+        "Căn toàn đoạn",
+        "Khoanh chỗ khựng",
+        "Giữ nốt đổi nguồn và giữ nguồn thử vị trí",
+        "Phân biệt khoảng yên với âm lớn dần"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ cách chơi",
+      "levels": [
+        "Cắt mọi đầu tiếng",
+        "Kiểm một mốc",
+        "So cả chỗ chuyển và lần dùng khác",
+        "Giữ được cảm giác lơi có chủ đích khi đổi tiếng"
+      ]
+    }
+  ],
+  "recall": "Chọn một cú nghe sớm trong đoạn mới, giữ đầu nốt và thử thay bằng tiếng dịu hơn. Xác định khi nào đổi vị trí mới đáng thử.",
+  "week": "Dựng lần chuyển có hai lớp đổi màu nối tiếp. Cô lập từng lớp khiến chân đổi cách gõ và kiểm lại sau khi tắt click.",
+  "onward": "Dùng cách truy nguyên này để tự cứu chỗ chuyển giữa hai cảnh ở P02.10.",
+  "source": "So lệnh, đầu âm và điểm nhận nhấn trong dự án có thể khôi phục.",
+  "review": "Không cắt đầu mềm như khoảng yên. Thử cùng lệnh khác nguồn rồi tự chọn dựa trên hai mốc.",
+  "version": 91
+}

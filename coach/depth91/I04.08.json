@@ -1,0 +1,112 @@
+{
+  "id": "I04.08",
+  "problem": "Đường đo cao độ cong ở đầu chữ và dao động ở cuối khiến bạn muốn kéo thẳng tất cả. Nhưng liệu việc đó có làm biến mất cách luyến nhận diện?",
+  "input": "Một câu của bạn có âm giữ nghe rõ, nền xác định được và bản gốc chưa sửa. Chuẩn bị một tiếng phím để đối chiếu ở cùng cao độ dự kiến.",
+  "alternative": "Không có công cụ sửa cao độ, so với lượt khác hoặc thu lại khi có quyền và điều kiện. Nếu chỉ có lead đàn, kiểm quan hệ với nền, chưa đánh giá luyến giọng và dấu lời.",
+  "minutes": [
+    6,
+    16,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.07",
+      "why": "Tách phần vào khỏi thân chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.09",
+      "why": "Kiểm nốt cọ cùng bè đệm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đường đo đi qua nhiều nốt ở đầu chữ có chứng minh người hát sai đích không?",
+  "explain": "Không. Một chuyển động ngắn có thể là đường tới đích, còn tiếng phụ âm ít tính tuần hoàn có thể khiến công cụ ước lượng không ổn định.",
+  "principles": [
+    "Tách ba vùng nghe, phần vào, thân ngân và phần rời. Luyến là chuyển cao độ có chủ ý, rung có thể dao động quanh một tâm trong phần giữ. Cần xác định nốt đích mong muốn trong hòa âm trước khi nghĩ đến sửa.",
+    "Đối với lời tiếng Việt, đường đi còn có thể giúp nhận ra cách nói và nghĩa trong ngữ cảnh. Nghe lại cả từ khi có nền. Một phím tham chiếu chỉ giúp so với giả định cao độ, không đánh giá nét diễn."
+  ],
+  "example": "Thân âm nghe thấp so với điểm đến nhưng đầu lướt lên rất có duyên. So một take khác giữ thân vững và một bản chỉ sửa phần giữ nếu công cụ có sẵn. Nếu bản chỉnh mất đuôi rung, thu hẹp vùng sửa hoặc giữ take phù hợp hơn.",
+  "exception": "Một nốt cọ chủ ý trước khi nền đổi có thể nghe ổn ngay khi bật hợp âm kế. Ép nó về nốt dễ chịu ở nền trước làm hỏng đường tới.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe cả từ trên nền, đánh dấu phần vào, thân và rời. Đối chiếu nền với nốt bạn cho là đích bằng một phím ở cùng vùng.",
+      "check": "Nêu được chỗ vướng nằm ở đâu và dấu nào cần giữ.",
+      "undo": "Nếu chưa chắc đích, tắt lần lượt bè cạnh tranh và thử giả thuyết khác trước khi sửa giọng."
+    },
+    {
+      "action": "Solo bản khô rồi trả nền. Trên bản sao chọn take thay thế hoặc chỉnh giới hạn ở vùng thân bằng công cụ đang có. Không chỉnh hàng loạt theo lưới.",
+      "check": "Đầu luyến, nhịp chữ và đuôi còn tự nhiên trong cả từ.",
+      "undo": "Nếu nghe tiếng máy hoặc đổi nghĩa, hoàn tác và thử thay cả cụm hoặc giữ gốc."
+    },
+    {
+      "action": "So gốc và thử ở mức gần nhau, từ chữ trước tới hợp âm sau. Kiểm lại bằng cách đọc lời rồi nghe khi không nhìn đồ thị.",
+      "check": "Nêu được tác dụng lên đích, độ rõ từ và đường cảm xúc.",
+      "undo": "Nếu chỉ đồ thị trông thẳng hơn, giữ gốc khi không nghe lợi ích nhất quán."
+    }
+  ],
+  "checkpoint": "Bạn đang nghe thân nốt chưa tới, giai điệu cố tình đi ngang qua hay nền đổi dưới nó? Hãy phát lại đến sau chỗ giải.",
+  "compare": "Dùng cùng nền và mức. So từng phương án với gốc, ghi phần nào đổi ngoài cao độ khi thay take. Không coi khoảng cách đồ thị tới lưới là điểm chấm.",
+  "vary": "Đổi sang một chữ rung ở cuối. Thử giữ nguyên đuôi và kiểm phần giữa có cần can thiệp không.",
+  "problems": [
+    {
+      "sign": "Đường đo nhảy đúng chỗ xát",
+      "test": "Nghe riêng vùng có nguyên âm rõ, kiểm tín hiệu bè khác lẫn vào không.",
+      "remedy": "Bỏ vùng không có đích rõ khỏi phép sửa, kiểm lại cả chữ."
+    },
+    {
+      "sign": "Sửa xong đúng phím nhưng nghe cứng",
+      "test": "Đối chiếu chỗ vào và độ rung sau đích với bản gốc.",
+      "remedy": "Trả hai mép, thu vùng sửa về thân hoặc chọn cách không chỉnh."
+    },
+    {
+      "sign": "Không nghe khác khi trả nền",
+      "test": "So hai bản khi chỉ còn nền và giọng, bỏ bớt lớp khác rồi trả lại.",
+      "remedy": "Nếu không cải thiện ở bối cảnh đích, giữ gốc và ghi chưa đủ căn cứ. Không sửa thêm theo số đo."
+    }
+  ],
+  "hints": [
+    "Điểm khiến bạn phân vân nằm trước, trong hay sau thân ngân?",
+    "Đối chiếu thân với một phím rồi nghe đến hợp âm sau khi không nhìn đường đo.",
+    "Giữ hai mép, thử riêng vùng giữa hoặc một lượt nguyên khác rồi nhắc lại cả từ."
+  ],
+  "assignment": "Kiểm một nốt giữ có chuyển động ở mép. So nguồn gốc với một phương án thay đổi, quyết định giữ hay sửa dựa vào đích hòa âm, cách phát âm và nét cần bảo vệ.",
+  "output": "Giữ bản gốc và lựa chọn thử riêng, ghi vùng can thiệp và giới hạn. Chỉ dùng tệp đủ quyền tại máy.",
+  "evidence": [
+    "Giả định nốt đích, ba vùng và quan hệ với nền",
+    "Phương án thử, từ hoặc nét còn giữ và điều chưa chắc"
+  ],
+  "marker": "Mốc nghe · lúc vào, thân ngân và khi rời nốt",
+  "media": "optional",
+  "required": [],
+  "limit": "Ước lượng cao độ có thể nhầm khi hơi mạnh, nhiều âm cùng lúc hoặc lẫn đuôi. Không suy kỹ năng hát từ một mẫu.",
+  "recheck": "Đổi thứ tự hai bản, nghe khi không nhìn lưới rồi đối chiếu từ đầu cụm đến hợp âm kế.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách chuyển động cao độ",
+      "levels": [
+        "Theo đồ thị",
+        "Nhận một phần ngân",
+        "Phân biệt vào, thân, đuôi và kiểm đích với nền",
+        "Loại khả năng công cụ nhầm hoặc nền mới tạo cọ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ cách diễn",
+      "levels": [
+        "Ép toàn bộ",
+        "Thử một chỉnh",
+        "So có giới hạn và bảo vệ nét luyến hay nghĩa từ",
+        "Chọn không sửa hoặc thay cả lượt khi chỉnh làm cứng"
+      ]
+    }
+  ],
+  "recall": "Dùng một âm có rung cuối ở câu khác, giữ phần rời và so hai cách xử lý thân mà không ép toàn bộ.",
+  "week": "Trên đoạn có nền đổi giữa nốt ngân, kiểm xem vấn đề thuộc giọng hay nền. So một lần thay take hoặc thay bè đỡ với gốc rồi bảo vệ nét vào.",
+  "onward": "Sau khi đã khoanh cao độ, I04.09 kiểm vì sao một chữ vẫn mất khi trả cả bản phối.",
+  "source": "Phép nghe ba vùng và đối chiếu phím với nền, không yêu cầu phần mềm chỉnh giọng trả phí.",
+  "review": "Phần vào và đuôi không tự là lỗi. Không đánh đồng đường thẳng với diễn đạt rõ.",
+  "version": 91
+}

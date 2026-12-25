@@ -1,0 +1,107 @@
+{
+  "id": "I04.06",
+  "problem": "Bạn đã xóa mọi hơi thở cho sạch nhưng bây giờ người kể như không kịp chuẩn bị cho câu sau. Hãy quyết định hơi nào cần giữ và điều gì chỉ nên lùi.",
+  "input": "Một bản giọng hợp lệ có hơi nghe được và câu sau. Nếu vừa ghép, giữ hai lượt nguyên để truy phần lấy hơi.",
+  "alternative": "Không thể tự thu, dùng giọng có sẵn được phép chỉnh. Nếu chỉ có lead đàn, dùng phần lấy đà thử độ liền và ghi chưa kiểm hơi người. Không có nguồn phù hợp thì lưu phần dự đoán.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.05",
+      "why": "Xác định một hơi thuộc lượt nào.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một âm nhỏ trong khe lời có nhất thiết là tạp âm vô ích?",
+  "explain": "Nó có thể báo cường độ câu mới hoặc giữ cảm giác liên tục giữa hai ý. Kiểm xem bỏ đi làm gì thay đổi trước khi quyết.",
+  "principles": [
+    "Phần lấy hơi là một sự kiện theo thời gian có thể dẫn vào nhấn. Phân biệt tiếng khí ngắn, âm cuối từ trước, tiếng phòng kéo suốt và hai hơi do ghép chồng.",
+    "Thử giảm mức cục bộ trên clip sao, giữ thời gian chuẩn bị. Tắt hẳn là một đối chứng để biết điều gì mất, không phải kết quả mặc định."
+  ],
+  "example": "Một hơi lớn chen cú trống nhẹ. Khi xóa, câu sau bật ra quá đột ngột. Thử giảm riêng giữa hơi và giữ đầu cùng nhịp lấy đà. Nếu còn nghe chuẩn bị mà cú trống rõ lại, giữ mức đó.",
+  "exception": "Trước một câu nhỏ gần như nói, hơi rõ có thể là điểm thân mật cần nhất. Giảm chỉ vì nó cao trên hình sóng có thể làm giọng xa đi.",
+  "steps": [
+    {
+      "action": "Trên Playlist nghe nguyên cụm, khoanh hơi nghi ngờ. Solo lần lượt các take và kiểm nó có chứa phụ âm hay đuôi từ trước không.",
+      "check": "Chỉ được hơi bắt đầu và hết ở đâu, có bị nhân khi ghép không.",
+      "undo": "Nếu lẫn đầu chữ, mở rộng ngữ cảnh và đánh dấu vùng không được chạm."
+    },
+    {
+      "action": "Tạo ba lượt so từ gốc, giữ nguyên, giảm mức vùng hơi và tắt vùng thử mà không rút thời gian. Làm êm hai mép ở bản đã đổi.",
+      "check": "Câu sau vẫn vào cùng chỗ, không có bước nhảy hay phụ âm cụt.",
+      "undo": "Nếu như bị hút im bất thường, hoàn tác và thu hẹp phần giảm, trả tiếng phòng tự nhiên."
+    },
+    {
+      "action": "Trả nền, nghe từ câu trước đến sau nhấn kế, so nhịp thở và chi tiết nền từng bị che.",
+      "check": "Chọn được giữ, giảm hoặc bỏ phần trùng theo câu.",
+      "undo": "Nếu không rõ ở loa, thử tai nghe sẵn có ở mức dễ chịu và ghi điều chưa phân biệt."
+    }
+  ],
+  "checkpoint": "Nếu giữ cùng độ dài khoảng trống mà cảm giác vội thay đổi, tai đang dựa vào dấu nào của hơi?",
+  "compare": "Cùng câu, cùng mốc và mức giọng hai bên. So cả khi giữ và khi tắt, không dồn các clip lại vì sẽ đổi nhịp câu.",
+  "vary": "Chọn chỗ hai hơi từ hai lượt chen nhau, so giữ hơi trước với giữ hơi dẫn câu sau.",
+  "problems": [
+    {
+      "sign": "Gọt hơi xong mất đầu chữ",
+      "test": "Phát chậm để khoanh phụ âm rồi kiểm lại ở tốc độ gốc.",
+      "remedy": "Trả đầu chữ, chỉ giảm vùng khí còn lại và nghe nguyên vế."
+    },
+    {
+      "sign": "Có hai nhịp hít sát nhau",
+      "test": "Solo hai take nguyên, kiểm vùng chồng tạo hai hơi hay vốn có trong một lượt.",
+      "remedy": "Nếu do ghép, giữ một hơi phù hợp nhịp vào, kiểm lại cả mốc ra."
+    },
+    {
+      "sign": "Không nghe khác khi hạ",
+      "test": "Xác minh vùng chỉnh nằm đúng clip đang phát, nghe riêng rồi trong nền.",
+      "remedy": "Nếu đã đủ kín trong tổng, giữ gốc, không tiếp tục giảm vì hình sóng."
+    }
+  ],
+  "hints": [
+    "Bạn muốn còn nghe dấu chuẩn bị nào trước câu tới?",
+    "Giữ khoảng thời gian bằng nhau, so bỏ với giảm mức.",
+    "Trả đầu và cuối hơi, thử giảm vùng giữa rồi so lại với cả câu gốc."
+  ],
+  "assignment": "Kiểm một hơi trước điểm nhấn. So giữ, giảm và tắt khi không dịch câu. Chọn theo độ tự nhiên và chi tiết phía sau, ghi rõ giới hạn nếu thử trên nét lấy đà của đàn.",
+  "output": "Lưu bản sao ba trạng thái, ghi vùng đã chạm và kết quả khi ghép vào nền.",
+  "evidence": [
+    "Nguồn của hơi hoặc nét lấy đà, phần không được cắt",
+    "Kết quả ba trạng thái, nhấn sau và lựa chọn"
+  ],
+  "marker": "Mốc nghe · từ cuối ý trước đến sau nhấn kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Hình sóng không nhận diện chắc hơi và phụ âm. Với bản nhạc cụ chỉ kiểm được thời gian và cảm giác chuẩn bị.",
+  "recheck": "Phát không nhìn hai lần từ câu trước, tự đánh dấu lúc muốn vào câu mới và đối chiếu ba trạng thái.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận dạng vùng hơi",
+      "levels": [
+        "Xóa theo hình",
+        "Khoanh khoảng nghỉ",
+        "Tách hơi với chữ hai bên bằng nghe",
+        "Nhận ra hơi đôi do vùng ghép"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ nhịp chuẩn bị",
+      "levels": [
+        "Bỏ hết",
+        "Giảm một lần",
+        "So ba trạng thái không đổi thời gian",
+        "Chọn khác khi hơi trở thành chi tiết biểu đạt"
+      ]
+    }
+  ],
+  "recall": "Tìm một đoạn có hai hơi gần nhau, so giữ từng hơi với gốc khi câu kế vào sớm hơn. Nếu không có, kiểm hai lần lấy đà tương đương trên nguồn đang dùng.",
+  "week": "Trong đoạn kể rất nhẹ chuyển sang câu mạnh, thử hai mức xử lý khác nhau ở hai khoảng nghỉ. Chỉ ra khi nào giữ hơi giúp người nghe đoán được lực câu tới.",
+  "onward": "Giữ nguyên hơi đã chọn để kiểm lúc phụ âm và phần ngân rơi vào nhịp ở I04.07.",
+  "source": "Kiểm ba trạng thái trên clip sao, lấy nhịp câu kế và tiếng phòng làm mốc.",
+  "review": "Giảm hơi không được vô tình đổi thời điểm vào câu. Hơi trùng do nối cần được tách khỏi nét diễn.",
+  "version": 91
+}

@@ -1,0 +1,144 @@
+{
+  "id": "R01.10",
+  "problem": "Ca sĩ cần nghe rõ từng câu, nền ít lớp nhưng liên tục chuyển động, lại muốn giữ hết những màu đã thử. Chỉ còn hai buổi. Bạn đề xuất điều gì để họ quyết định trước khi thu?",
+  "input": "Một câu tự viết có chỗ lấy hơi, phần nền tách được, giới hạn giọng dự kiến. Đề mô phỏng nghe qua tai nghe, không có tiền thuê thêm, tối đa hai buổi do bạn đặt giờ và một vòng sửa.",
+  "alternative": "Dùng lead phím nếu không có người hát. Tự kiểm trọng âm, ghi rõ chưa đánh giá được chữ và sức bền. Không cần thu giọng hay gửi nhạc cho ai.",
+  "minutes": [
+    6,
+    18,
+    45
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.03",
+      "why": "Khoanh giới hạn giọng cần thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.07",
+      "why": "Thử ưu tiên đối lập.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.09",
+      "why": "Bảo vệ phần kiểm khi thiếu giờ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu người hát chỉ nghe một đoạn để quyết định, đoạn nào có thể làm lộ xung đột giữa chuyển động và độ rõ?",
+  "explain": "Bản định hướng giúp chọn điều đáng phát triển. Cần đặt cùng vấn đề vào hai cách xử lý rồi cho thấy quyết định hôm nay sẽ khóa hay để ngỏ phần nào của buổi thu.",
+  "principles": [
+    "Chuyển động có thể đến từ nhịp, hướng bè hoặc cách vai thay nhau. Chọn phép thử mà tai còn theo được khi giảm số lớp.",
+    "Đưa ràng buộc lên phiếu trước khi phối. Viết nguyên yêu cầu, người nghe, giả định, câu hỏi, mốc duyệt, giờ công và điều bỏ nếu thiếu giờ.",
+    "Đừng dùng bản nghe đầu để hứa luôn bản phát hành. Giữ dự án sửa được cho đến khi tông và phần hát được thử."
+  ],
+  "example": "Đề khác muốn đoạn mở đứng yên nhưng vẫn báo rõ lần vào. Một hướng chỉ thay độ dài đệm, hướng kia đổi vai ngay trước điểm vào. Nếu hướng hai báo dễ hơn nhưng chiếm hơi đầu, phải nghe người diễn thử trước khi khóa. Tạm giữ cả hai và hoãn trang trí.",
+  "exception": "Khi đang chọn chính tông cho ca sĩ, giữ cùng cao độ để so hai cách phối chưa trả lời được câu hỏi ấy. Tách lượt thử tông riêng trước khi duyệt hướng.",
+  "steps": [
+    {
+      "action": "Tạo phiếu có giờ nhận, hạn hai buổi và một điều cần hỏi vì mâu thuẫn. Trong Playlist đánh dấu câu dày, khe và kết. So vùng giọng với đáy, đỉnh và câu lặp.",
+      "check": "Mọi cam kết có một mốc nghe hoặc cách mở tệp. Phần chưa có người trả lời được để mở.",
+      "undo": "Nếu vượt giới hạn dự kiến, quay lại bản phím và chuẩn bị nhánh dịch trước khi phối tiếp."
+    },
+    {
+      "action": "Lưu hai hướng riêng trên cùng lead. Tự đặt giới hạn số vai cùng lúc và cách tạo chuyển động. Thử bỏ một lớp ở từng hướng.",
+      "check": "Ghi điều còn chuyển động và mốc giữ được trọng âm hoặc chữ.",
+      "undo": "Nếu một bản chỉ hơn ở mức, cân lại và kiểm quan hệ giữa điểm nhấn nền và câu."
+    },
+    {
+      "action": "Xuất cùng đoạn có cả kết. Mở lại hai tệp, bấm giờ so với quỹ. Chốt việc sẽ làm sau khi có phản hồi, tên người cần quyết định theo vai và việc sẽ hoãn.",
+      "check": "Hai tệp truy được về hai nhánh, còn thời gian cho vòng sửa hoặc có đề nghị đổi hạn.",
+      "undo": "Nếu thiếu giờ, ngừng hạng mục thêm, giữ phép kiểm và cập nhật phạm vi có thể hứa."
+    }
+  ],
+  "checkpoint": "Bạn có cần xác nhận giữ hết màu ở mọi thời điểm hay chỉ cần chúng từng xuất hiện?",
+  "compare": "Cân mức và nghe đảo thứ tự tại cùng câu. Đọc lại từ khó hoặc gõ trọng âm, đếm vai đang chuyển động, nghe đuôi rồi chọn bản tạm. Nêu dấu sẽ khiến bạn đổi lựa chọn.",
+  "vary": "Rút thời lượng buổi sau còn một nửa, giữ hạn. Chọn một câu hỏi cần trả lời ngay để tránh làm lại.",
+  "problems": [
+    {
+      "sign": "Nền ít lớp mà vẫn lấn câu",
+      "test": "Solo lead, bật từng vai qua đúng phụ âm hoặc điểm nhấn.",
+      "remedy": "Dời hoạt động cạnh tranh sang khe hợp lý rồi kiểm lại cả kết."
+    },
+    {
+      "sign": "Hai hướng đều ngoài vùng hát dự kiến",
+      "test": "Rà cả đỉnh và đáy sau khi hạ thử trên bản phím.",
+      "remedy": "Nếu không đủ chỗ, đề xuất sửa câu và giữ trạng thái chờ người hát."
+    },
+    {
+      "sign": "Phiếu không đủ chỗ cho vòng sửa",
+      "test": "Tính ngược giờ mở gói và kiểm thời gian chờ duyệt.",
+      "remedy": "Bỏ biến thể chưa cam kết hoặc báo phải đổi lịch. Ghi phần phải hỏi trước."
+    }
+  ],
+  "hints": [
+    "Người hát cần quyết định gì đầu tiên?",
+    "Điểm nào vừa dày vừa cần nghe rõ nhất?",
+    "Gõ riêng nhịp nền ở hai hướng và kiểm chỗ nó trùng trọng âm."
+  ],
+  "assignment": "Nhận đề ca sĩ cần rõ câu, nền chuyển động ít lớp nhưng muốn giữ đủ màu trong hai buổi không thuê thêm. Tự lập phiếu, làm hai hướng nghe đầu và bảo vệ một hướng. Chỉ rõ điều phải hỏi, mốc duyệt và việc cắt nếu trễ.",
+  "output": "Nộp hai WAV cùng đoạn từ hai dự án nhánh và phiếu có đủ căn cứ để nhận hoặc hoãn bước thu.",
+  "evidence": [
+    "Người nghe, lời gốc, mâu thuẫn và câu hỏi",
+    "Vùng dự kiến, ba mốc hoặc giới hạn của nhạc cụ",
+    "Giờ, chi phí, mốc duyệt và việc cắt",
+    "Cách tạo chuyển động từng hướng và phép rút lớp",
+    "Nguồn, tên bản, thời lượng, kiểm kết và quyết định"
+  ],
+  "marker": "Mốc nghe · câu cần rõ nhất và điểm nhạc phải dẫn tiếp",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không có người thật tham gia thì chưa biết tông có phù hợp hay đề đã được duyệt. Bản nghe không xác nhận quyền phát hành.",
+  "recheck": "Mở lại hai mã khi không nhìn phiếu. Thử chọn bằng tiêu chí viết trước rồi rà xem còn kịp lượt sửa.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Phiếu đủ để quyết định",
+      "levels": [
+        "Chép lại tính từ",
+        "Có câu hỏi chung",
+        "Tách yêu cầu, giả định, giới hạn và tiêu chí ở mốc",
+        "Viết lại phạm vi khi nhận điều kiện trái dự kiến"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe câu trên nền động",
+      "levels": [
+        "Chỉ đếm lớp",
+        "Có một dấu nghe",
+        "So rõ câu, chuyển động và kết khi rút lớp",
+        "Phân biệt lỗi phát âm với lỗi phân vai trong ngữ cảnh mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn hướng có thể giao",
+      "levels": [
+        "Không có hướng dự phòng",
+        "Hai bản khác nhưng thiếu chi phí",
+        "Bảo vệ bản chọn, việc hoãn và phần chờ duyệt",
+        "Đảo ưu tiên vẫn giữ lượt kiểm"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Sẵn sàng cho lượt sau",
+      "levels": [
+        "Không tìm lại được nhánh",
+        "Có mã tệp",
+        "Mở lại được, truy nguồn và chỉ ba mốc cần thử",
+        "Đổi lịch vẫn tìm đúng nhánh và điểm phục hồi"
+      ]
+    }
+  ],
+  "recall": "Đổi sang câu có đỉnh lặp và ít chỗ thở, chỉ còn một buổi. Tự lập lại phiếu, hai hướng và điều phải hỏi trước khi khóa.",
+  "week": "Nhận tiết mục không giọng cần báo vào rõ nhưng giấu cao trào, hạn rút ngắn. Chọn hai cách báo, thay kiểm giọng bằng ba mốc diễn tấu, giao hai bản và lịch mới.",
+  "onward": "R02.01 đem phiếu này vào buổi chuẩn bị làm việc với người thể hiện.",
+  "source": "Đề mô phỏng, trần chi ngoài bằng không. Dùng chất liệu riêng, ghi tình trạng nguồn theo từng nhánh.",
+  "review": "Yêu cầu hai hướng hợp lệ, tách quyền quyết định của nghệ sĩ khỏi lựa chọn tạm của người sản xuất.",
+  "version": 91
+}

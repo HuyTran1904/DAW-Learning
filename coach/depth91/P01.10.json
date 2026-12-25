@@ -1,0 +1,134 @@
+{
+  "id": "P01.10",
+  "problem": "Bạn có một vòng đáng giữ và nhiều ghi chú tham khảo nhưng chưa biết kéo nó thành demo thế nào. Hãy chốt hướng bằng ba mốc có việc phải làm, đủ cụ thể để mở dự án ngày mai.",
+  "input": "Một vòng cá nhân có mã gốc, phiếu nguồn hợp lệ, bản đồ nghe và brief của bạn. Dùng bản sao trống phần phát triển trên Playlist.",
+  "alternative": "Không cần thêm tài liệu bên ngoài. Lấy một vòng tự làm khác làm nguồn quan sát. Không có dự án tách lớp của nguồn thì ghi rõ chỉ nghe được bản tổng.",
+  "minutes": [
+    6,
+    19,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.01",
+      "why": "Xác định phạm vi dùng tư liệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.03",
+      "why": "Lập đường năng lượng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.07",
+      "why": "Nêu điều còn là giả thuyết.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.09",
+      "why": "Đặt tiêu chí nghe và dừng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ hết thời gian và tên tiếng của bản tham khảo, còn quyết định nào giúp bạn biết khi nào demo của chính mình cần đổi hướng?",
+  "explain": "Bản đồ định hướng trả lời người nghe bám vào đâu, điều gì phát triển và lấy gì làm dấu kết. Mốc đặt theo chiều dài câu của bạn. Cần một phép thử nhỏ để biết hướng đó có khả thi trước khi phối cả bài.",
+  "principles": [
+    "Tách bốn lớp thông tin. Cấu trúc nói phần nào đang làm gì. Hòa âm nói nền cao độ ở yên hay chuyển và câu còn chờ tới đâu. Màu tiếng mô tả đặc điểm nhận ra vai. Không gian cho biết gần xa và trái phải theo tai nghe.",
+    "Bản đồ năng lượng kết nối các quan sát nhưng không quyết định thay bạn. Ghi điều muốn tăng hoặc giảm tại từng mốc và thử ít nhất hai cách ở mốc khó nhất. Có thể bỏ một giả định ban đầu khi cách thứ nhất không phù hợp với câu riêng."
+  ],
+  "example": "Bạn dự đoán cần thêm bè để kéo tới phần chính. Nghe lại thấy nguồn thực ra rút bớt nền trước khi vai dẫn trở lại. Trên vòng riêng, thử bớt lớp cạnh tranh và thử đổi hướng nền. Nếu cách bớt lớp giữ nhịp và làm rõ lượt vào, chọn hướng đó và bỏ yêu cầu phải thêm bè.",
+  "exception": "Một vòng có thể đủ sức giữ nguyên nền hòa âm trong khi vai và mật độ thay đổi. Đừng ép đổi hợp âm mỗi lần đổi phần chỉ để điền bản đồ.",
+  "steps": [
+    {
+      "action": "Ghi dự đoán trước khi nghe. Trên nguồn được phép, nghe theo từng nhiệm vụ rồi đối chiếu ở cùng ranh. Ghi điều kiểm được về cấu trúc, hòa âm, màu tiếng và không gian cùng phần chưa chắc.",
+      "check": "Đánh dấu một giả thuyết giữ hoặc bỏ có mốc làm căn cứ. Chỉ dùng mô tả chức năng cho bước tiếp.",
+      "undo": "Nếu không nhận ra tên hợp âm, mô tả chuyển động nền và cảm giác chờ, ghi giới hạn thay vì đoán."
+    },
+    {
+      "action": "Đóng nguồn. Mở bản sao vòng cá nhân, đặt ba mốc trên Playlist hoặc trong sổ theo ô của bạn. Ghi vai dẫn và hướng năng lượng tại điểm vào, điểm phát triển và điểm kết.",
+      "check": "Có thể chỉ tại sao mỗi mốc ở đó bằng một dấu trong chính câu của bạn.",
+      "undo": "Nếu các mốc chỉ dựa trên số giây nguồn, gõ lại câu riêng và dời mốc đến nơi vai thực sự đổi."
+    },
+    {
+      "action": "Thử hai hướng ở mốc khó nhất trên hai bản riêng. Nghe từ trước mốc qua câu sau, kiểm hai dấu của brief và điều không được mất. Lưu mã phương án chọn.",
+      "check": "Có quyết định cho buổi sau, một cách bị bỏ và lý do có thể thử lại.",
+      "undo": "Nếu chưa phân biệt, thu hẹp về một vai và ghi phép kiểm còn thiếu. Không chép thêm lớp từ nguồn."
+    }
+  ],
+  "checkpoint": "Che mọi ghi chú tham khảo. Bạn có thể mở đúng vòng, thử từ mốc thứ hai và nói điều phải nghe ở mốc cuối không?",
+  "compare": "Cùng vòng và mức phát, so hai cách ở một mốc rồi nghe hàng mốc từ đầu. Chọn cách phục vụ brief mà vẫn giữ dấu của vòng gốc. Dừng khi đã đủ định hướng để dựng demo.",
+  "vary": "Giữ vòng nhưng đổi hoàn cảnh nghe. Thay một ưu tiên và thử hướng phát triển khác, chỉ rõ phần còn dùng lại được.",
+  "problems": [
+    {
+      "sign": "Bản đồ chỉ là thời lượng nguồn",
+      "test": "Đọc từng mốc không nhìn số giây và nêu vai phải đổi. So với chỗ kết câu riêng.",
+      "remedy": "Đặt lại từ điểm hẹn của vòng mình, ghi chức năng trước rồi mới ghi ô."
+    },
+    {
+      "sign": "Ghi nhiều mà không biết làm gì",
+      "test": "Chọn một mốc, thử nêu hai hành động khác nhau cùng phục vụ nó.",
+      "remedy": "Đổi mô tả cảm tính thành dấu nghe, thử một lần thêm hoặc rút vai rồi kiểm. Bỏ yêu cầu thiếu căn cứ."
+    },
+    {
+      "sign": "Bản thử quá giống nguồn",
+      "test": "Đối chiếu vòng cá nhân trước khi phân tích và nguồn của từng lớp mới.",
+      "remedy": "Gỡ phần lệ thuộc, quay lại P01.08 và thử một cơ chế khác trên nét riêng. Giữ tệp tham khảo ngoài bản demo."
+    }
+  ],
+  "hints": [
+    "Dấu nào trong vòng riêng cho bạn biết nên rời lần lặp?",
+    "Viết ba việc cần nghe ở lúc vào, phát triển và kết mà không dùng thời gian của nguồn.",
+    "Ở mốc khó, thử hai cách đổi vai rồi kiểm nghe theo brief, giữ mã ứng viên và ghi lý do bỏ cách kia."
+  ],
+  "assignment": "Chọn một vòng cũ, tự lập brief và bản đồ ba mốc cho demo mới từ quan sát có nguồn. Thử hai hướng tại một mốc, giữ bằng chứng lựa chọn và giới hạn vay mượn khi đóng tham khảo.",
+  "output": "Phiếu nguồn, dự đoán đã đối chiếu, bản đồ theo ô, tiêu chí dừng và mã hai nhánh thử từ dự án cá nhân. Chưa yêu cầu bản mix cuối.",
+  "evidence": [
+    "Mã vòng và nguồn, phạm vi cho phép và chất liệu chủ động bỏ",
+    "Dự đoán so với cấu trúc, hòa âm, màu, không gian tại ranh",
+    "Ba mốc theo câu riêng, vai chính và hướng năng lượng",
+    "Hai nhánh thử, hai dấu kiểm, giới hạn và quyết định buổi sau"
+  ],
+  "marker": "Mốc kiểm · ô của demo cần so hai hướng",
+  "media": "none",
+  "required": [],
+  "limit": "Bản đồ và nhánh thử cho biết cách bạn lập quyết định. Chưa chứng minh demo hoàn thiện hay quyền sử dụng được người ngoài xác nhận.",
+  "recheck": "Mở đúng nhánh từ mã, phát qua mốc khó và tự nói phép kiểm mà không đọc lại phần giảng. Đối chiếu bản đồ sau khi nghe.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Từ nghe sang giả thuyết",
+      "levels": [
+        "Chép nhãn đoạn",
+        "Nêu một dấu nghe",
+        "Đối chiếu dự đoán với bốn góc nghe và phần chưa rõ",
+        "Đổi giả thuyết khi nguồn tương phản cho dấu khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Ba mốc có chức năng",
+      "levels": [
+        "Mượn thời gian nguồn",
+        "Ghi ba điểm",
+        "Nêu vai, năng lượng và dấu kiểm ở mốc của câu riêng",
+        "Điều chỉnh một mốc khi đổi hoàn cảnh nghe"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Chốt hướng riêng",
+      "levels": [
+        "Phụ thuộc vật liệu tham khảo",
+        "Có ý nhưng chưa thử",
+        "So hai hướng từ cùng vòng và chọn theo brief",
+        "Chuyển nguyên tắc sang vòng mới có cấu trúc khác"
+      ]
+    }
+  ],
+  "recall": "Chọn vòng khác cùng kho, lập ba mốc mới trước khi xem ghi chú. Thử hai hướng vào vai dẫn và ghi điều đổi ý sau nghe.",
+  "week": "Tự phân tích một nguồn hợp lệ khác. Chuyển hai quan sát thành brief mới cho demo có điều kiện nghe khác, so hai nhánh riêng và mở lại từ mã đã lưu.",
+  "onward": "Dùng mốc cần lực đẩy làm vùng thử quan hệ kick và bass ở P02. Giữ nguyên đường dẫn về dự án gốc.",
+  "source": "Tổng hợp P01 trên ghi chú nghe, phiếu nguồn và các nhánh thử tự tạo trong Playlist.",
+  "review": "Bản đồ dễ thành bản sao thời gian. Bỏ mốc nguồn, thử hai hướng trên câu riêng rồi tự chốt việc tiếp theo.",
+  "version": 91
+}

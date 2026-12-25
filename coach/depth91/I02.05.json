@@ -1,0 +1,113 @@
+{
+  "id": "I02.05",
+  "problem": "Mỗi tay riêng đều ổn nhưng ghép lại thì tay giữ mạch chạy theo tay đang đệm lệch. Cần biết hai đường tách ở đâu và gặp lại được không.",
+  "input": "Một đoạn hai bè tự viết có mốc gặp đầu, một vùng khác nhịp đánh và mốc gặp sau. Ghi từng lượt nếu có phím.",
+  "alternative": "Không phím, gõ hai tay trên mặt bàn ở nhịp thoải mái hoặc nhập từng bè trên kênh riêng. Ghi đó là kiểm nhịp hay lập trình, chưa kiểm chơi đàn hai tay.",
+  "minutes": [
+    5,
+    17,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.01",
+      "why": "Biết kiểm mốc sau khi di chuyển.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.02",
+      "why": "Phân biệt thời gian vào và nhấn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có nên kéo tất cả đầu nốt hai tay trùng nhau để bài nghe chắc?",
+  "explain": "Không khi sự lệch là ý định. Cần điểm chung ở các mốc đã chọn và mỗi đường còn đúng vai giữa các mốc.",
+  "principles": [
+    "Phối hợp hai tay có thể dựa vào cùng một phách lớn dù mỗi bên chia nhỏ khác. Chọn một mốc cùng xuất phát và một nơi cần gặp lại. Tách mốc bắt buộc trùng khỏi cú cố ý xen giữa.",
+    "Nếu có MIDI, so đầu nốt của hai bè tại một mốc bằng thời gian tay phải trừ tay trái. Số dương nghĩa là bên phải đến sau. So hai mốc cho biết quan hệ có đổi, chưa cho biết tay nào lệch so với nhịp gốc."
+  ],
+  "example": "Hai tay vào cùng lúc, sau chỗ tay phải dồn thì trái cũng tới đích sớm. Nếu chỉ đo chênh hai tay sẽ vẫn thấy gần nhau. Gõ phách lớn độc lập hoặc dùng mốc nhịp trong project để phát hiện cả hai cùng chạy.",
+  "exception": "Một cặp đầu âm lệch nhẹ có thể tạo nét rải có chủ ý. Tiêu chí là lặp lại được hướng đó và trở về đúng mốc kế, không phải xóa mọi độ lệch.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu hai mốc gặp và ghi cú nào giữa chúng phải xen. Thử riêng từng bên chậm, vừa gõ một bên vừa đọc nhịp bên kia.",
+      "check": "Mỗi đường còn mẫu riêng và dự đoán được mốc sau.",
+      "undo": "Nếu mất phách, giảm đoạn tập xuống hai mốc gần hơn và giữ một đường trước."
+    },
+    {
+      "action": "Ghép chậm trên phím nếu có. Ghi một lượt không nắn, rồi thử lượt khác sau khi chỉ tập chỗ bên giữ mạch bị kéo theo.",
+      "check": "Nghe được lúc bắt đầu nhập nhầm nhịp hoặc xác định không tái hiện.",
+      "undo": "Nếu căng, dừng chơi và dùng nhánh gõ hoặc bản chuột, không đánh giá ngón."
+    },
+    {
+      "action": "Trong Piano roll hoặc bảng đo MIDI, nhận từng bên bằng track, kênh hay nốt đã đánh dấu. Đọc giờ vào ở hai mốc, so cả với phách lớn.",
+      "check": "Ghi được độ lệch có dấu hoặc ghi mốc nghe nếu không đo. Nhận ra trường hợp cả hai cùng sớm.",
+      "undo": "Nếu không tách được tay từ dữ liệu, dùng hai nhãn bè thay cho tay. Không ghép nốt chỉ vì chúng gần nhau nhất."
+    }
+  ],
+  "checkpoint": "Khi hai tay vẫn cùng tới mà cả câu chạy nhanh lên, phép so nào đã bỏ sót? Hãy đặt lại phách lớn để kiểm.",
+  "compare": "Cùng tốc độ và nguồn, nghe riêng từng bè, ghép rồi so hai lượt chưa nắn. Chỉ so số đo khi cùng mốc, xác định được sự kiện và biết vị trí bắt đầu.",
+  "vary": "Đổi tay giữ mạch trong câu khác, giữ một lần chủ ý tách rồi gặp, kiểm chỗ tay kia bị kéo theo.",
+  "problems": [
+    {
+      "sign": "Tay đều bắt chước tay dồn",
+      "test": "Tạm gõ đều bên đó và đọc nhịp bên kia mà chưa chơi cao độ.",
+      "remedy": "Khi còn giữ được phách mới ghép lại đoạn ngắn, kiểm mốc sau."
+    },
+    {
+      "sign": "Không nghe sai dù số đo khác",
+      "test": "Kiểm có ghép nhầm một cú xen với mốc chung hoặc dùng hai nguồn có đầu âm khác nhau.",
+      "remedy": "Chọn lại nốt bằng mốc chức năng, nghe cùng tiếng trước khi diễn giải."
+    },
+    {
+      "sign": "Không có dấu tay trong MIDI",
+      "test": "Kiểm kênh và đường nốt đã ghi, hỏi một cao độ có thể thuộc cả hai không.",
+      "remedy": "Ghi chưa xác định, thử lượt riêng của từng bên để định vị thay vì suy tay từ cao thấp."
+    }
+  ],
+  "hints": [
+    "Mốc nào cần cùng tới, cú nào cần lệch?",
+    "Giữ phách lớn bên ngoài rồi so cả hai đường với nó.",
+    "Gõ bên giữ mạch, đọc bên xen và chỉ ghép lại đoạn hai mốc ở tốc độ kiểm soát được."
+  ],
+  "assignment": "Tạo hai đường cần tách nhịp rồi gặp lại. So hai lượt qua hai mốc chung, bảo vệ một cú lệch chủ ý và nêu rõ phần đã chơi hay chỉ mô phỏng.",
+  "output": "Lưu hai lượt chưa nắn hoặc hai bản nhập. Nếu có MIDI, ghi PPQ, tempo, nốt, kênh và mốc ghép bằng bảng đo tùy chọn.",
+  "evidence": [
+    "Cách tạo hai đường, mốc chung và cú lệch muốn giữ",
+    "Căn cứ ghép, chênh hai bên và đối chiếu phách lớn hoặc giới hạn nghe"
+  ],
+  "marker": "Mốc nghe · lúc tách và lần gặp lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Track hay kênh không tự chỉ ra tay nào chơi. Độ lệch lệnh còn chịu cách ghi và không đo được phối hợp cơ thể khi nhập tay.",
+  "recheck": "Đổi thứ tự hai lượt, gõ phách lớn qua chỗ lệch, xác minh bên nào thực sự tới sớm so với mốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách và gặp",
+      "levels": [
+        "Ép trùng mọi cú",
+        "Đánh dấu một mốc",
+        "Hai đường riêng qua hai mốc với phép kiểm phách lớn",
+        "Phát hiện cả hai cùng lệch dù chênh nhỏ"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Diễn giải bằng chứng",
+      "levels": [
+        "Suy tay từ cao độ",
+        "Nêu cách ghi",
+        "Nhận đúng điều kiện ghép hoặc ghi chưa đủ",
+        "Giải thích khi dấu thời gian khác dấu nghe"
+      ]
+    }
+  ],
+  "recall": "Đổi bên giữ mạch, thử hai lượt ở đoạn mới và kiểm bên ít cú có vô thức tăng theo bên nhiều cú không.",
+  "week": "Giữ hai mốc gặp nhưng đặt một khoảng nghỉ ở bên từng giữ mạch. Thử chuyển nhiệm vụ sang bên kia, kiểm lúc trở lại bằng nguồn nhịp độc lập.",
+  "onward": "Hai đầu có thể gặp đúng mà đuôi vẫn chồng. Kiểm phần giữ bằng pedal ở I02.06.",
+  "source": "Thời điểm note-on trong Piano roll hoặc báo cáo MIDI cục bộ. Ghép theo mốc đã xác định trước.",
+  "review": "Không đồng nhất gần nhau với đúng nhịp. Đối chiếu mốc ngoài và phân biệt tay thật với hai kênh nhập.",
+  "version": 91,
+  "measure": "keys"
+}

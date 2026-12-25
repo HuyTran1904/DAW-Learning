@@ -1,0 +1,101 @@
+{
+  "id": "F02.05",
+  "problem": "Bạn muốn câu nghe như đã về nhà nhưng nốt thấp nhất lại khiến tai chờ tiếp. Thử tìm chỗ nghỉ bằng cả câu.",
+  "input": "Một câu ngắn bạn tự ngân hoặc đã có trong dự án. Chừa phần cuối để thử hai điểm dừng, giữ nguyên mọi phần trước.",
+  "alternative": "Không có mic, thử bằng phím trên màn hình hoặc ngân thầm. Nếu không chắc nốt, làm trong vùng hẹp và ghi hai ứng viên.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.04",
+      "why": "So hai đích từ cùng một nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.04",
+      "why": "Nhận tác dụng của khoảng nghỉ.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nốt cuối cùng bạn chơi có chắc là âm chủ không? Nếu kéo dài khoảng nghỉ, cảm giác kết có đổi dù giữ cao độ không?",
+  "explain": "Âm cuối có thể để mở. Im lâu cũng gợi kết nên cần so hai đích trong cùng thời lượng và nghe lại điều đã xảy ra trước đó.",
+  "principles": [
+    "Âm chủ là cao độ có vai trò điểm tựa của giọng trong một bối cảnh. Cảm giác muốn quay lại có thể được củng cố bởi chỗ nhấn, sự lặp và hướng đi của nhiều nốt. Một âm đứng riêng không đủ chỉ ra vai trò đó.",
+    "Tách ‘đã dừng phát’ với ‘nghe như đã giải quyết’. Ngân thầm nốt bạn muốn trở về ngay cả khi câu cố tình dừng ở một nốt khác. Dự đoán riêng trước khi thử tiếng nền."
+  ],
+  "example": "Bạn cho rằng nốt thấp nhất phải là đích. Giữ câu, thay đúng nốt cuối lên một ứng viên khác và giữ độ dài. Nếu lần sau ít muốn hát tiếp hơn, kiểm lại bằng cách bỏ nền tạm. Khi cảm giác vẫn còn, chọn ứng viên sau làm điểm tựa thử.",
+  "exception": "Một câu rất ngắn, một đoạn chuyển giọng hay đoạn cố ý không có trung tâm rõ có thể cho hai đích thuyết phục. Ghi điều cần nghe thêm, không ép đoán một tên.",
+  "steps": [
+    {
+      "action": "Nghe câu riêng trên Pattern hoặc ngân lại. Dừng trước âm kết, thử giữ trong đầu tiếng muốn đáp. Ghi dự đoán trước khi dò phím.",
+      "check": "Có thể chỉ một hoặc hai ứng viên và chỗ trong câu khiến bạn nghĩ vậy.",
+      "undo": "Nếu trí nhớ trôi, nghe lại từ cùng điểm, giảm số phím cần thử."
+    },
+    {
+      "action": "Tạo hai bản chỉ khác nốt dừng, cùng độ dài và khoảng nghỉ. Nghe đổi thứ tự, thử thêm một âm nền tạm của bạn rồi bỏ nó.",
+      "check": "Phân biệt điểm nghỉ còn rõ khi không có nền với điểm do nền gợi.",
+      "undo": "Nếu cả câu đổi vì Pattern dùng chung, hoàn tác và tách bản thử trước."
+    }
+  ],
+  "checkpoint": "Nếu chỉ bản kết dài hơn có vẻ ổn, cân lại độ dài rồi mới xét cao độ. Khi còn phân vân hãy ghi rõ cả hai.",
+  "compare": "Giữ câu trước, nhịp và âm sắc, cân mức. Đừng lặp một đích quá nhiều trước khi nghe đích kia. Chốt một đích hoặc chỉ ra bằng chứng còn thiếu.",
+  "vary": "Dùng cùng đích ở quãng tám khác. Đổi cao thấp của vùng và xem sức hút về còn hay không.",
+  "problems": [
+    {
+      "sign": "Nốt nào cũng nghe ổn",
+      "test": "Thử nghe thêm phần trước của câu rồi bỏ tiếng nền tạm.",
+      "remedy": "Nếu vẫn hòa, giữ hai giả thuyết. Đừng lấy âm cuối làm đáp án mặc định."
+    },
+    {
+      "sign": "Cứ chọn tiếng thấp hơn",
+      "test": "Đổi quãng tám của một ứng viên nhưng giữ tên phím và độ dài.",
+      "remedy": "Nếu lựa chọn chạy theo vùng thấp, thử lại trong cùng vùng rồi ghi ảnh hưởng của âm vực."
+    }
+  ],
+  "hints": [
+    "Bạn đang nghe câu khép hay chỉ nghe nó ngừng?",
+    "Giữ khoảng nghỉ bằng nhau và thử lại không có tiếng nền.",
+    "Dừng trước nốt cuối, ngân thầm điều muốn nghe, tìm hai ứng viên rồi so cả câu với từng đích."
+  ],
+  "assignment": "Trên câu tự có, thử hai chỗ dừng với thời gian như nhau. Bảo vệ một điểm tựa hoặc nêu rõ vì sao câu chưa xác định được.",
+  "output": "Ghi hai đích, tín hiệu từ phần trước và điều đổi khi bỏ nền tạm.",
+  "evidence": [
+    "Ứng viên dự đoán, ứng viên còn lại và tác dụng của nền hoặc khoảng nghỉ"
+  ],
+  "marker": "Mốc nghe · chỗ muốn dừng hoặc muốn đi tiếp",
+  "media": "optional",
+  "required": [],
+  "limit": "Không nhận diện giọng tự động. Cảm giác dừng của một người chưa xác định duy nhất giọng của cả bài.",
+  "recheck": "Đảo thứ tự hai kết với cùng thời gian, rồi thử lại khi bỏ phần nền.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe điểm tựa",
+      "levels": [
+        "Chọn nốt cuối mặc định",
+        "Nhận ra một chỗ muốn nghỉ",
+        "So hai đích cùng thời lượng và nghe phần trước",
+        "Tìm lại điểm tựa khi đổi âm vực hoặc ghi lý do mất nó"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích bất định",
+      "levels": [
+        "Gọi nốt thấp là chủ",
+        "Nêu ứng viên",
+        "Giải thích vai trò nền và thời gian",
+        "Giữ hai giả thuyết khi bối cảnh mới không đủ rõ"
+      ]
+    }
+  ],
+  "recall": "Tự chọn câu bỏ ngỏ, dự đoán điểm về trước khi thử âm nền và kiểm lại khi tắt nền.",
+  "week": "Câu mới kết ở âm thấp nhưng lặp lại về điểm khác. Phân biệt nơi dừng cục bộ và nơi ổn định cả vòng, chọn kết cho ý định của bạn.",
+  "onward": "Giữ một điểm tựa đã chọn để kiểm cấu trúc âm giai ở F02.06.",
+  "source": "Luyện tai theo bối cảnh, không suy giọng từ một nốt.",
+  "review": "Câu ngừng do thời gian không đồng nghĩa đã về chủ. Khớp độ dài và bỏ nền, cho phép hai cách hiểu có lý do.",
+  "version": 91
+}

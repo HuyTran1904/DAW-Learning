@@ -1,0 +1,112 @@
+{
+  "id": "I03.09",
+  "problem": "Nghe hết bài bạn nhớ tiếng ngân trang trí nhưng quên câu cuối đáng lẽ phải đọng lại. Hãy tìm đúng yếu tố lấy mất trọng tâm.",
+  "input": "Đoạn kết tách được vai chính, bè đáp và xử lý đuôi, cùng bản nghe trọn của bạn. Viết trước một ý muốn đọng lại.",
+  "alternative": "Không có đường vang riêng, so bản nguồn khô sẵn có hoặc tạm rút phần đáp ở bản sao. Nếu chỉ có bản in, ghi chưa tách được đuôi khỏi nguồn.",
+  "minutes": [
+    4,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.08",
+      "why": "Loại lỗi xuất cụt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.07",
+      "why": "Xác định chức năng lần về cuối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu âm cuối của tệp là âm của vai phụ thì chắc chắn nó đã lấn vai chính không?",
+  "explain": "Chưa. Điều nhớ nhất có thể xảy ra trước âm tàn rất lâu. Cần tách nội dung được nhớ khỏi thứ còn phát cuối.",
+  "principles": [
+    "Trọng tâm kết là điều người nghe mang theo khi bài dừng. Cạnh của một câu đáp mới, độ sáng của đuôi hoặc một tín hiệu quen báo quay lại đều có thể kéo trí nhớ đi nơi khác.",
+    "Ở P06 đã kiểm cách khép và độ dài tệp. Lần này cần biết sự chú ý bị đổi lúc nào, do lớp nào và tác động có còn rõ sau cả hành trình không."
+  ],
+  "example": "Một câu cuối rất nhỏ, tiếng đáp nổi sau nó và vang khá lâu. Bỏ riêng đáp thì nhớ lại được câu, chỉ rút vang lại không đổi. Thử cho đáp kết sớm hơn, nghe trọn. Nếu câu được giữ và vẫn thấy dư âm, chọn cách dời đáp.",
+  "exception": "Nếu bè đáp chính là lời kết thay cho người hát, nhớ nó hơn không phải lỗi. Viết lại đích cho trung thực rồi kiểm khả năng trao vai trước đó.",
+  "steps": [
+    {
+      "action": "Phát tệp từ đầu khi không nhìn. Ngay lúc kết, ghi điều còn nhớ rồi mới mở phiếu đích. Sau đó lặp riêng phần kết trong Playlist.",
+      "check": "Phân biệt ký ức sau toàn bài và ấn tượng khi chỉ nghe đoạn cuối.",
+      "undo": "Nếu tệp tắt giữa âm, sửa vùng xuất theo P06.08 rồi làm lại."
+    },
+    {
+      "action": "Trong Mixer hoặc Playlist tắt riêng bè đáp, nghe rồi trả lại. Sau đó chỉ rút đường vang trên bản khác và nghe cùng mốc.",
+      "check": "Nhận ra ứng viên nào thực sự kéo sự chú ý, kể cả khi không phải cả hai.",
+      "undo": "Nếu bè đáp cấp cả đường vang, ghi quan hệ đó và so thêm với đáp khô để bớt nhầm."
+    },
+    {
+      "action": "Chọn một sửa nhỏ và xuất lại cả bài. Nghe từ trước lần về cuối rồi nghe một lượt trọn sau khi nghỉ.",
+      "check": "Nói được điều đọng lại và kết có ý khép hay mở.",
+      "undo": "Nếu vẫn chờ một lần nữa, tìm dấu từng dùng báo quay lại, thay hoặc giữ nó theo chủ ý."
+    }
+  ],
+  "checkpoint": "Bạn muốn sửa vì đuôi còn dài hay vì tai chuyển sang ý khác? Nếu chỉ độ dài đổi, hãy nhắc lại xem thông tin cuối có thực sự khác.",
+  "compare": "Cân mức theo câu cuối chung, so gốc với từng lần rút, không chỉnh cả đáp và vang cùng lúc. Đối chiếu sau một lượt toàn bài.",
+  "vary": "Rút gọn kết cho buổi biểu diễn, quyết định dấu nào cả nhóm cần giữ để hiểu lúc dừng.",
+  "problems": [
+    {
+      "sign": "Câu vẫn mờ khi tắt đáp",
+      "test": "Nghe riêng nguồn chính rồi thêm nền và đường vang từng bước.",
+      "remedy": "Nếu nền khác mới che, trả đáp và sửa đúng vai rồi nghe liền."
+    },
+    {
+      "sign": "Không nghe khác giữa hai đuôi",
+      "test": "Kiểm đường vang có đang nhận tín hiệu hay âm tàn nằm trong chính mẫu.",
+      "remedy": "Thử bản khô khả dụng, ghi chưa tách được khi đuôi đã in, không quy chắc cho hiệu ứng."
+    },
+    {
+      "sign": "Nghe riêng tốt nhưng cả bài vẫn lạc",
+      "test": "Nghe từ lần xuất hiện trước của cùng dấu, kiểm nó từng báo điều gì.",
+      "remedy": "Đổi dấu cuối hoặc chỗ trao vai trước kết rồi kiểm lại sau khi nghỉ."
+    }
+  ],
+  "hints": [
+    "Điều nào bạn nhắc lại ngay khi bản phát dừng?",
+    "So lượt không đáp với lượt chỉ giảm đuôi, mỗi lần trở về gốc.",
+    "Giữ câu cuối, cho đáp rời sớm hơn và kiểm trước khi thay cả phần kết."
+  ],
+  "assignment": "Sửa một đoạn kết mất trọng tâm bằng cách thử hai nguyên nhân riêng. Chọn điều cần đọng, kiểm sau khi nghe trọn và ghi lý do giữ hoặc thay vai cuối.",
+  "output": "Lưu bản gốc, hai phép thử và tệp chọn trên máy. Ghi điều còn nhớ trước khi xem ghi chú cũ.",
+  "evidence": [
+    "Đích muốn đọng và điều nhớ sau một lượt",
+    "Kết quả bỏ đáp, kiểm đuôi hoặc giới hạn tách, quyết định sau nghe trọn"
+  ],
+  "marker": "Mốc nghe · từ câu cần nhớ đến dấu cuối người nghe còn theo",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự biết trước câu có thể làm thay đổi trí nhớ. Không dùng một lượt tự kể làm xác nhận của khán giả.",
+  "recheck": "Ngày sau nghe bản đã loại trước, ghi ý đọng thay vì độ dài rồi đối chiếu tệp chọn.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Loại nguyên nhân mất ý",
+      "levels": [
+        "Cắt mọi đuôi",
+        "Tắt được một lớp",
+        "Tách hai phép thử và xác định giới hạn",
+        "Phát hiện bè đáp cũng cấp vang gây nhầm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm điều đọng lại",
+      "levels": [
+        "Dựa thời lượng",
+        "Nghe riêng kết",
+        "So ký ức sau toàn bài và đoạn riêng",
+        "Phân biệt trao vai có ý với mất trọng tâm"
+      ]
+    }
+  ],
+  "recall": "Thử kết trình diễn ngắn hơn, kiểm hai yếu tố có thể làm mất dấu dừng và nghe lại sau lần về cuối.",
+  "week": "Ở tác phẩm khác giao hẳn vai chốt cho bè phụ. Thử hai cách rút vai chính, kiểm điều đọng sau toàn bài và lý do người nghe có thể đợi thêm.",
+  "onward": "Đưa phép thử trọng tâm cuối vào bản tự sửa toàn bài ở I03.10.",
+  "source": "Phiếu điều nhớ sau khi dừng, kiểm tách đường đáp và đường vang trong project.",
+  "review": "Ý đọng lại và âm cuối cùng có thể khác nhau. Nghe toàn bài trước khi sửa chi tiết kết.",
+  "version": 91
+}

@@ -1,0 +1,112 @@
+{
+  "id": "I01.03",
+  "problem": "Âm thêm vào khiến đệm nghe rộng khi solo nhưng chữ dài nhất của lead bỗng khó nhận. Có cần thay cả hợp âm?",
+  "input": "Một câu có nốt giữ lâu và khối đệm do bạn viết, biết gốc. Giữ bản đơn giản để đối chiếu.",
+  "alternative": "Nếu không có giọng, chọn nốt ngân nổi trên một đường đàn. Kiểm khả năng theo nốt, không suy độ rõ phụ âm.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.02",
+      "why": "Đếm khoảng từ gốc và nhận ra âm bảy.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.05",
+      "why": "Nghe điểm lead bị hòa lẫn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng tên nốt màu, chuyển nó xa lead một quãng tám có để nguyên cảm giác cọ không?",
+  "explain": "Quan hệ tên bậc với gốc được giữ nhưng khoảng cách thực với lead, vùng nghe và độ nổi có thể đổi.",
+  "principles": [
+    "Quãng chín là quãng hai mở thêm một quãng tám. Chín trưởng cách gốc 14 bán âm trong hệ chia đều. Khi chuyển vị trí xếp, nốt cùng tên có thể nằm sát câu chính hoặc ở vùng thưa hơn.",
+    "Cách gọi thêm chín vào hợp âm ba thường được ghi add9 khi không có âm bảy. Ký hiệu 9 đứng riêng sau gốc thường hàm ý có bảy thứ trong cách ghi hợp âm phổ biến. Hãy kiểm nốt thật thay vì chỉ dựa tên. Mục tiêu là biết màu mới làm gì dưới một âm tiết cụ thể."
+  ],
+  "example": "Lead giữ một nốt ngay cạnh nốt màu ở bè trên. Bỏ màu thì nghe lại rõ đuôi chữ. Dời màu xuống một quãng tám nhưng vẫn trên bass, giữ nhịp và cân lại. Nếu màu còn đẹp mà vùng dưới bị đục, thử để nó đến sau chữ và so luôn bản bỏ.",
+  "exception": "Khi đoạn cần một điểm cọ kéo dài có chủ đích, dời xa có thể làm mất sức hút. Chỉ giữ điểm cọ khi còn theo được câu và nghe rõ lúc nó chấm dứt.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đánh dấu nốt ngân và khoảng nó thực sự trùng đệm. Trên bản sao xác định gốc, thêm riêng âm chín trưởng ở một bè, giữ các âm khác.",
+      "check": "Ghi được nốt màu tính từ gốc và khoảng gần nhất với lead.",
+      "undo": "Nếu lead đã chứa chính màu ấy, thử nơi khác hoặc ghi đang thử nhân đôi."
+    },
+    {
+      "action": "Chép thành bản thứ hai, dịch riêng nốt màu một quãng tám để thay khoảng cách với lead. Kiểm nó không vô tình thành bass mới.",
+      "check": "Biết bản nào còn nghe rõ thân và lúc nhả của nốt chính.",
+      "undo": "Nếu dời xuống chạm đáy, thử lên trên hoặc đổi bè đệm khác, ghi biến chưa cô lập."
+    },
+    {
+      "action": "Nghe lần lượt khi bỏ màu, thêm gần và thêm xa. Chọn một bản rồi thử rút ngắn phần trùng chữ.",
+      "check": "Phân biệt ảnh hưởng vị trí với ảnh hưởng thời gian.",
+      "undo": "Nếu mọi bản đều che, trả đệm đơn giản và kiểm những lớp còn lại."
+    }
+  ],
+  "checkpoint": "Lúc nào bạn muốn nghe độ cọ, và lúc nào cần nghe rõ nhất chính chữ ấy? Hai khoảng có thật sự phải trùng nhau?",
+  "compare": "Cố định lead, bass, cách phát và mốc đánh. Cân mức đệm, nghe từ trước lúc ngân qua khi dứt, đối chiếu với bản bỏ màu để tránh thiên vị tiếng mới.",
+  "vary": "Để nốt màu trả lời sau khi hết chữ. Xét nó còn làm giàu hòa âm hay đã trở thành một nét đáp riêng.",
+  "problems": [
+    {
+      "sign": "Vùng thấp đục sau khi dời",
+      "test": "Tắt bass rồi trả lại, kiểm nốt màu đã chui xuống dưới bè trầm chưa.",
+      "remedy": "Chọn cách trải khác hoặc cất màu dưới chữ, không tăng độ sáng cả nhóm để bù."
+    },
+    {
+      "sign": "Không nghe ra nốt thêm",
+      "test": "Nghe riêng lead và bè màu, tắt từng nốt trùng tên ở các bè khác.",
+      "remedy": "Nếu chỉ là nhân đôi, ghi rõ, thử bỏ bớt một lần nhân và kiểm lại trong tổng."
+    },
+    {
+      "sign": "Cọ còn dù đã bỏ màu",
+      "test": "Nghe đệm gốc cùng lead rồi kiểm đuôi từ hợp âm trước.",
+      "remedy": "Tách đuôi cũ trước khi quy lỗi cho âm chín, giữ gốc nếu màu không liên quan."
+    }
+  ],
+  "hints": [
+    "Khoảng gần nhất với lead nằm ở chữ nào?",
+    "Giữ tên nốt, đổi duy nhất quãng tám của bè màu và so với bỏ nó.",
+    "Trả về nền đơn giản, bật lại âm thêm sau chỗ ngân để thử nhiễu do cùng thời điểm."
+  ],
+  "assignment": "Thử một màu mở rộng ở hai vị trí quanh câu chính. So với không thêm, chọn phiên bản bảo vệ điều muốn người nghe theo và giải thích một cách xử lý ít nốt hơn.",
+  "output": "Lưu ba cách xếp dưới cùng câu và ghi khoảng trùng với lead trong sổ.",
+  "evidence": [
+    "Gốc, âm mở rộng, vị trí gần và xa so với lead",
+    "Chữ hoặc nốt cần bảo vệ, lợi ích so với bản ít nốt"
+  ],
+  "marker": "Mốc nghe · phần ngân trùng màu và lúc âm chính rời",
+  "media": "optional",
+  "required": [],
+  "limit": "Đổi quãng tám còn làm đổi chất âm và độ to của nhạc cụ. Không kết luận mọi va chạm cùng tên quãng đều khó chịu.",
+  "recheck": "Đảo thứ tự ba bản, nhắc lại nét chính trước khi nhìn bản đang phát.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Khoanh khoảng cọ",
+      "levels": [
+        "Chỉ nghe solo",
+        "Chỉ nốt ngân",
+        "So gần, xa và bỏ màu trong tổng",
+        "Nhận ra đuôi trước hoặc âm nhân đôi gây nhiễu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Dành chỗ dưới lead",
+      "levels": [
+        "Chọn nhiều âm nhất",
+        "Có thử rút nốt",
+        "Chọn theo dấu cần bảo vệ và lợi ích",
+        "Đổi thời điểm khi đổi âm vực gây hại"
+      ]
+    }
+  ],
+  "recall": "Dùng nốt kết mới và cùng bass, thử hai cách đặt màu ở phần đệm dưới nó. Ghi khi nào bản bỏ màu diễn đạt kết tốt hơn.",
+  "week": "Đổi sang câu có khoảng nghỉ ngay sau nốt dài. Kiểm một âm mở rộng trước, trong và sau khoảng nghỉ ở hai vùng, chọn khi vai trò chuyển từ đệm sang đáp.",
+  "onward": "I01.04 thay chính nốt thấp nhất thay vì chỉ thay vị trí bè trong.",
+  "source": "Lý thuyết quãng ghép và ký hiệu hợp âm mở rộng theo Open Music Theory. Kiểm bằng các nốt thực trong dự án.",
+  "review": "Khoảng từ gốc và khoảng tới lead trả lời hai câu hỏi khác nhau. Đặt cạnh phương án không thêm.",
+  "version": 91
+}

@@ -1,0 +1,112 @@
+{
+  "id": "P03.06",
+  "problem": "Tới nốt 808 mới bạn còn nghe một cao độ cũ rung phía dưới. Cần dừng đuôi nào để vẫn giữ được cú lướt mong muốn?",
+  "input": "Một lần chuyển giữa hai nốt trên kênh trầm riêng. Lưu cấu hình gốc và một bản thử không ảnh hưởng đoạn khác.",
+  "alternative": "Nếu thiếu 808, dùng nguồn ngân dài có thể thay lúc nhả. Khi chỉ có tệp tổng hãy khoanh dấu nghi ngờ, chưa khẳng định số tiếng cùng phát.",
+  "minutes": [
+    6,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.05",
+      "why": "Nhận cao độ kéo dài sau cú lướt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.03",
+      "why": "Phân biệt nhả phím và âm tàn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai hình nốt không đè lên nhau có loại trừ việc nghe hai đuôi cùng lúc không?",
+  "explain": "Không. Nguồn có thể phát hết mẫu hoặc tiếp tục phần tàn sau khi nhận lệnh nhả. Ngoài ra một đường vang có thể mang âm cũ qua nốt mới.",
+  "principles": [
+    "Đa âm là khả năng nhiều tiếng trên cùng nguồn vang một lúc. Thử giới hạn một tiếng nếu nhạc cụ hỗ trợ để kiểm giả thuyết. Có chế độ một tiếng đồng thời đổi tính chất nối hoặc lướt, nên phải nghe cả đầu mới.",
+    "Cut itself của FL Studio có giới hạn với nốt Piano roll. Lệnh cắt có thể chỉ chuyển tiếng sang phần nhả. Vì thế hãy kiểm đường bao âm lượng và nghe kết quả, đừng dựa riêng vào nút đang sáng."
+  ],
+  "example": "Bạn rút nốt cũ mà tiếng vẫn phủ nốt mới. Bật thử đường bao âm lượng trên bản sao có hỗ trợ và giảm phần nhả. Khi chỗ đổi rõ nhưng bắt đầu có tiếng tách, trả lại một phần đuôi, ghép kick và kiểm độ liền.",
+  "exception": "Một tiếng lướt có thể đi qua nhiều cao độ mà không có hai tiếng cùng lúc. Cắt đứt đường lướt sẽ phá ý định nếu đó là chuyển động duy nhất.",
+  "steps": [
+    {
+      "action": "Trong Piano roll tạm bỏ nốt mới rồi nghe đuôi cũ qua vị trí đổi. Hoàn tác và làm ngược lại. Tắt riêng đường vang trên bản thử.",
+      "check": "Chỉ được phần cũ còn nghe và hướng đi riêng của nốt mới.",
+      "undo": "Nếu âm cũ chỉ trở lại khi bật hiệu ứng, kiểm nhánh gửi trước khi giới hạn giọng."
+    },
+    {
+      "action": "Trên bản sao, thử chế độ một tiếng nếu nguồn có. Quay về gốc rồi thử riêng đường bao mức âm với thời gian nhả ngắn hơn.",
+      "check": "Nghe rõ lúc nốt mới thành trung tâm và kiểm còn cú lướt nào cần giữ.",
+      "undo": "Nếu nguồn không hỗ trợ, thử một bản dùng tiếng đáp ứng lúc nhả và ghi giới hạn đổi nguồn."
+    },
+    {
+      "action": "Ghép kick lại, nghe từ nốt trước qua sau mốc đổi ở mức nhỏ.",
+      "check": "Đầu kick vẫn rõ, không có tiếng tách mới và điểm đến không bị cụt.",
+      "undo": "Nếu chỉ xuất hiện tiếng tách khi rút, nới phần tàn một ít rồi thử lại."
+    }
+  ],
+  "checkpoint": "Khi bỏ nốt mới, âm cũ còn chạy qua mốc bao lâu? Nó có biến mất khi tắt đường vang không?",
+  "compare": "Giữ lực, cao độ đích và tempo, so từng nhánh với gốc, nghe thêm một chỗ cần lướt. Chọn bản giữ hướng và phân biệt được nốt mới.",
+  "vary": "Thử một lần nối có chủ đích. Xác định đầu nào phải liền và đuôi nào cần tắt.",
+  "problems": [
+    {
+      "sign": "Bật cắt mà vẫn chồng",
+      "test": "Kiểm kiểu nhập nốt, đuôi khi nhả và hiệu ứng gửi.",
+      "remedy": "Thử đường bao có đáp ứng thực, nghe lại từng nốt tách rồi ghép."
+    },
+    {
+      "sign": "Nốt mới bị hụt hoặc có tiếng tách",
+      "test": "So nhánh một tiếng với gốc khi tắt kick, nghe lúc chuyển có mất lần kích không.",
+      "remedy": "Trả kiểu phát cũ rồi thử nhả mềm hơn trên bản riêng."
+    },
+    {
+      "sign": "Không nhận ra khác biệt",
+      "test": "Bỏ lần lượt mỗi sự kiện, kiểm chỉ một tiếng đang lướt hay hai cao độ cùng kéo.",
+      "remedy": "Giữ cú lướt nếu chỉ một đường và điểm đến rõ. Nếu thiếu căn cứ, lưu gốc."
+    }
+  ],
+  "hints": [
+    "Bạn còn nghe âm cũ khi bỏ hẳn nốt mới không?",
+    "Tắt riêng nhánh vang và kiểm cùng mốc.",
+    "Thử giảm phần nhả trên nguồn sao, trả lại một phần nếu mất nét liền."
+  ],
+  "assignment": "Chọn một lần chuyển bass có đuôi nghi chồng. Phân biệt trượt cao độ với tiếng còn dư, so hai hướng xử lý và giữ một lần nối có chủ ý.",
+  "output": "Bản thử và gốc cùng mốc, ghi kiểu phát, thay đổi đã hoàn tác và kết quả trong trống.",
+  "evidence": [
+    "Điều nghe khi bỏ từng nốt và tắt hiệu ứng",
+    "Kết quả giới hạn tiếng hoặc nhả, dấu lướt cần giữ và đầu kick"
+  ],
+  "marker": "Mốc nghe · nơi nốt mới tiếp quản phần ngân",
+  "media": "optional",
+  "required": [],
+  "limit": "Một số nguồn đơn âm tự đổi cách nối. Hết tiếng cũ chưa chứng minh phép thử chỉ thay số giọng.",
+  "recheck": "Trả cách phát ban đầu, so lại hai nhánh qua mốc lỗi và một chỗ cần ngân.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh đuôi cũ",
+      "levels": [
+        "Nhìn độ dài hình",
+        "Tắt cả kênh",
+        "Tách từng nốt và đường vang",
+        "Phân biệt với một tiếng đang lướt"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ chuyển động",
+      "levels": [
+        "Cắt hết",
+        "Làm rõ điểm đến",
+        "Giữ cú lướt và không thêm tiếng tách",
+        "Đổi cách xử lý khi chuyển kiểu nguồn"
+      ]
+    }
+  ],
+  "recall": "Tìm lần nối khác vẫn nghe đuôi dù lệnh cũ đã nhả. Kiểm nhánh vang trước khi chỉnh nguồn.",
+  "week": "Làm một đoạn có cả lần chuyển cần rõ nốt lẫn một lần lướt liền. So cách sửa tại từng nốt với cách đổi toàn kênh, giữ bản ít mất nét hơn.",
+  "onward": "Khi đã nghe rõ chuyển nốt, thử đường bass trên loa nhỏ ở P03.07.",
+  "source": "Image-Line, Channel Settings, Cut Groups và Volume Envelope. Kiểm theo kiểu nhập nốt và nhạc cụ.",
+  "review": "Nút cắt không bảo đảm im tức thời. Tắt nốt mới và nghe đuôi rồi tự chọn mức giữ lướt.",
+  "version": 91
+}

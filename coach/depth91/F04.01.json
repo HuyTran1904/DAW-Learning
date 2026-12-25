@@ -1,0 +1,102 @@
+{
+  "id": "F04.01",
+  "problem": "Bạn kéo nốt ngắn đi mà hai tiếng vẫn dính. Hãy tìm xem cần đổi lúc nhả hay đổi cách nguồn tiếng phản ứng khi nhả.",
+  "input": "Một Pattern của bạn có hai lần đánh cách nhau. Chọn tiếng có thể giữ được và lưu riêng bản thử.",
+  "alternative": "Dùng chuột vẽ lệnh trong Piano roll. Nếu chỉ có mẫu trống phát hết, dùng nó kiểm trường hợp không đổi và để trống kết luận về tiếng có thể giữ.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Tìm hai mép của một nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.07",
+      "why": "Nghe chỗ trao lượt giữa hai vế.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Khi kéo riêng cạnh phải về trước mà không đụng cạnh trái, tiếng thứ hai sẽ vào sớm hơn hay chỉ khoảng chờ có thể thay đổi?",
+  "explain": "Cạnh trái ra lệnh bắt đầu, cạnh phải đặt lúc nhả. Giữ đầu nốt thứ hai cố định để có thước nghe khoảng nghỉ. Phần âm tàn sau nhả có thể chiếm một phần hoặc toàn bộ khe trên hình.",
+  "principles": [
+    "Độ dài lệnh còn gọi là thời gian giữ phím. Âm nghe được còn tùy cách nguồn giảm sau nhả, thường ghi Release. Nếu có bàn đạp giữ âm, nguồn hỗ trợ nó có thể tiếp tục ngân khi đã nhả phím.",
+    "Một mẫu phát trọn sau một lần kích có thể bỏ qua nhả. Với nguồn giảm tự nhiên rất nhanh, kéo dài ở phần đã tắt cũng khó nghe ra. Muốn phân biệt, thử nhả sớm lúc âm vẫn rõ."
+  ],
+  "example": "Lệnh đầu ngắn hơn hẳn mà hai tiếng vẫn dính. Tách riêng, lần này nhả khi tiếng còn lớn. Nếu đuôi vẫn y nguyên trên mẫu gõ nhưng ngắn đi trên tiếng đàn, hãy giữ kết quả riêng cho từng nguồn.",
+  "exception": "Khi cần nét liền, giữ âm qua lúc tiếng mới vào có thể đúng ý. Đừng biến mọi khe trên hình thành khoảng im.",
+  "steps": [
+    {
+      "action": "Tại Piano roll của đúng kênh, chỉ hai đầu đánh và cột Velocity dưới nốt đầu. Nghe rồi chạm tay lúc nghe tiếng đầu lắng.",
+      "check": "Ghi chỗ lắng so với đầu tiếng sau, kể cả nếu không nghe khe.",
+      "undo": "Nếu lẫn với nền, thử riêng kênh ở cùng mức."
+    },
+    {
+      "action": "Trên bản sao kéo mép phải nốt đầu về sớm, sau đó thử sát đầu nốt kế. Giữ hàng, hai đầu đánh và lực.",
+      "check": "So khe lệnh với khe nghe được ở hai lần, thử lại khi ghép nền.",
+      "undo": "Nếu cả nốt chạy sang trái, hoàn tác, phóng to và trỏ đúng mép phải trước khi kéo."
+    }
+  ],
+  "checkpoint": "Khi nhả sớm hơn, đầu tiếng sau còn đúng chỗ và lực cũ không? Khoảng lặng có thật sự rộng ra?",
+  "compare": "Nghe hai cách nhả trên cùng nguồn và mức. So ngược thứ tự, chỉ giữ bản cho khoảng thở mong muốn mà không xô lần đánh sau.",
+  "vary": "Giữ hai độ dài đó trên nguồn thứ hai nếu có. Tìm giới hạn mà kéo dài thêm không còn nghe ra tác dụng.",
+  "problems": [
+    {
+      "sign": "Rút nhiều mà tiếng vẫn dài",
+      "test": "Tắt riêng hiệu ứng vang trên bản thử, kiểm có dữ liệu pedal và thử nhả ngay sau đầu tiếng.",
+      "remedy": "Nếu nguồn phát trọn, ghi rõ và chuyển cả phép so sang tiếng đáp ứng nhả. Trả lại hiệu ứng để nghe trong câu."
+    },
+    {
+      "sign": "Âm sau dường như đến sớm",
+      "test": "So cạnh trái trên lưới và gõ phách qua chỗ nghỉ khi tắt tiếng trước.",
+      "remedy": "Nếu đầu vẫn trùng, thử một cách nhả ở giữa thay vì dịch đầu để bù cảm giác."
+    }
+  ],
+  "hints": [
+    "Bạn muốn thay đổi lúc chạm hay lúc buông?",
+    "Nghe riêng nốt đầu và chỉ lúc âm thực sự biến mất.",
+    "Giữ cột lực, rút đúng mép phải khi âm còn rõ rồi so với một tiếng có khả năng ngân."
+  ],
+  "assignment": "Tìm một chỗ cần thở trong câu tự làm. Tạo một bản nối và một bản ngắt chỉ bằng lúc nhả. Nêu bằng chứng nếu nguồn đang dùng không cho tạo cả hai.",
+  "output": "Hai cách giữ phím lưu ở bản riêng, ghi mốc nhả và điều nghe trước tiếng kế.",
+  "evidence": [
+    "Hai đầu đánh cố định, vị trí nhả từng bản và tên nguồn",
+    "Khe nghe được so với khe lệnh, giới hạn đáp ứng nhả"
+  ],
+  "marker": "Mốc nghe · trước đầu tiếng thứ hai",
+  "media": "optional",
+  "required": [],
+  "limit": "Khoảng lệnh có thể đọc trên hình. Không suy ra độ dài âm từ đó khi chưa nghe và chưa kiểm nguồn.",
+  "recheck": "Nghe riêng rồi ghép lại, đối chiếu đầu lần đánh sau với phách cũ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Điều khiển nhả",
+      "levels": [
+        "Dời cả nốt",
+        "Kéo được một mép",
+        "Giữ đầu và lực khi tạo hai độ dài",
+        "Kiểm lại cả khoảng giữ ở nguồn khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe khe thực",
+      "levels": [
+        "Suy từ hình",
+        "Nghe khi tách",
+        "Đối chiếu khe trong cả câu hoặc chỉ rõ nguồn không đáp",
+        "Tách tác động của đuôi vang khỏi lúc nhả"
+      ]
+    }
+  ],
+  "recall": "Chọn hai lần đánh khác. Tìm lúc nhả ngắn nhất vẫn cho cảm giác liền, kiểm xem kéo dài thêm có lợi không.",
+  "week": "Trong dự án mới, tạo một ranh câu bằng thời gian giữ phím. Thay nguồn và kiểm điều phải sửa để ranh vẫn còn.",
+  "onward": "Giữ nguyên hai mép để thử riêng lực đánh ở F04.02.",
+  "source": "Piano roll của FL Studio, kiểm mép nốt cùng phản ứng thực của nguồn.",
+  "review": "Khe lệnh dễ bị coi là im lặng. Nhả sớm khi âm còn rõ và chọn khoảng thở theo đáp ứng nguồn.",
+  "version": 91
+}

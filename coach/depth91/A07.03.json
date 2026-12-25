@@ -1,0 +1,117 @@
+{
+  "id": "A07.03",
+  "problem": "Khách nói bản giao nghe vỡ ở cú mạnh. Bạn giảm bản đã xuất xuống, đồng hồ hết đỏ nhưng tiếng rạn vẫn còn. Phải quay lại đâu?",
+  "input": "Một phiên nguồn trước giới hạn, bản đã xử lý và vùng có cú mạnh cùng một cú bình thường. Giữ mức nghe nhỏ khi rà.",
+  "alternative": "Thiếu project cũ, so một bản được phép sử dụng trước và sau giảm mức. Chỉ ghi phần rạn còn nghe, chưa xác định được khâu tạo ra hoặc cách lấy lại đỉnh.",
+  "minutes": [
+    5,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.02",
+      "why": "Theo đúng thứ tự xử lý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.02",
+      "why": "Khoanh nơi đầu tiên bị quá tải.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.04",
+      "why": "Nghe đầu cú.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đỉnh đã bị cắt trong tệp gốc, giảm sau đó có dựng lại được phần dạng sóng bị mất không?",
+  "explain": "Limiter thay đổi mức quanh đỉnh với diễn biến phụ thuộc thiết kế và thiết lập. Hard clipping ép các giá trị vượt biên về biên, có thể tạo méo. Một limiter bị thúc mạnh cũng có thể làm đầu tiếng biến dạng.",
+  "principles": [
+    "Mức thấp ở tệp cuối chưa chứng minh đường đi sạch. Dạng sóng bẹt là dấu cần kiểm, không phải căn cứ duy nhất. Cần so với bản trước tầng nghi ngờ tại đúng cú.",
+    "Đụng biên mẫu số nguyên có thể chỉ thoáng qua. Nguồn float có thể chứa giá trị trên mốc danh định mà chưa mất dữ liệu tại khâu đó. Kiểm đường phát và lần chuyển sang định dạng giao."
+  ],
+  "example": "Cú gõ có cạnh xé khi vào limiter mạnh. Giảm đầu vào trên bản sao, giữ thiết lập và cân lại mức phát. Nếu ít xé hơn còn bản trước xử lý sạch, quay lại cách kiểm soát cú này thay vì hạ fader sau xuất.",
+  "exception": "Đàn có méo chủ đích từ đầu. Nếu nó có cùng nét ở bản thu riêng và bản sau, đừng tự quy mọi cạnh thô cho limiter cuối.",
+  "steps": [
+    {
+      "action": "Nghe nhỏ tệp đã nhận và phiên trước giới hạn, đánh dấu lần đầu xuất hiện tiếng rạn. Kiểm cú khác cùng loại ở mức thấp.",
+      "check": "Có mốc so và biết tầng nào chưa có bản trước.",
+      "undo": "Nếu mọi tệp đều rạn, thử đường phát khác hoặc giảm mức theo dõi trước khi kết luận."
+    },
+    {
+      "action": "Giữ A như đã nghe. Dựng B từ trước tầng nghi ngờ với mức vào thấp hơn hoặc sửa riêng một cú nếu có nguồn. Ghi mức ra và bù khi nghe.",
+      "check": "Tách giảm trước khỏi hạ bản đã in, không cố tạo vỡ để minh họa.",
+      "undo": "Nếu chỉ có tệp sau xử lý, so với bản giảm mức và ghi giới hạn kết luận."
+    },
+    {
+      "action": "Đọc số mẫu chạm biên và đỉnh ở cùng vùng. Nghe cả nhấn sau và phần thở. Mở lại chính tệp sẽ giao thử.",
+      "check": "Có quan sát nghe đi cùng hoặc trái với số.",
+      "undo": "Nếu thiếu bản sạch, ghi yêu cầu lấy lại nguồn và dừng ở bản đánh dấu cần sửa."
+    }
+  ],
+  "checkpoint": "Vì sao số mẫu chạm biên bằng 0 sau khi giảm không chứng minh tiếng rạn đã biến mất?",
+  "compare": "Nghe A/B với phần thân gần mức nhau, đảo thứ tự rồi kiểm cả cú yên. Giữ hướng ít phá đầu nếu đạt yêu cầu. Không cố khôi phục phần đã mất chỉ bằng đổi mức.",
+  "vary": "Thử đặt thay đổi ở đúng một sự kiện trong bản rời để không kéo cả nhóm theo.",
+  "problems": [
+    {
+      "sign": "Vạch đỉnh an toàn mà tiếng vẫn rách",
+      "test": "So với tệp gần nguồn hơn và thử hạ mức nghe độc lập.",
+      "remedy": "Phân biệt méo đã in và quá tải đường phát. Quay về trước điểm xuất hiện nếu có."
+    },
+    {
+      "sign": "Đầu bớt rạn nhưng cú sau chìm",
+      "test": "Nghe đồng hồ hồi ở nhấn kế và so khi sửa riêng cú lớn.",
+      "remedy": "Giảm tác động chung hoặc rút mức tại nguồn, kiểm lại mốc yên."
+    }
+  ],
+  "hints": [
+    "Bạn còn bản nào gần nguồn nhất?",
+    "Mức vừa hạ nằm trước hay sau nơi nghi ngờ?",
+    "Chọn đúng cú lớn và một cú sạch làm đối chứng rồi nghe ở mức tương đương."
+  ],
+  "assignment": "Điều tra một dấu rạn hoặc nguy cơ mất đầu cú trên bản tự có. So tệp ban đầu với thay đổi ít can thiệp hơn. Ghi vị trí giảm mức, kiểm cú thường và nêu khi nào cần xin lại nguồn.",
+  "output": "Nộp cặp cùng vùng, lưu đường phiên trước xử lý nếu có và bảng đỉnh, mẫu chạm biên, mốc nghe.",
+  "evidence": [
+    "Dấu nghi ngờ và tầng đầu có thể kiểm",
+    "Vị trí thay mức và dữ kiện biên mẫu",
+    "Cú lớn, cú thường và quyết định quay nguồn"
+  ],
+  "marker": "Mốc nghe · cạnh đầu gây nghi ngờ và âm sau khi hồi",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Số mẫu chạm biên, dạng sóng và một lần nghe chưa đủ để nhận diện thuật toán hoặc chứng minh clipping ở khâu cụ thể.",
+  "recheck": "Mở tệp trước và sau bằng đường sạch, hạ mức nghe chung rồi nghe lại hai cú. So vị trí thay đổi đầu tiên với giả thuyết.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phân biệt giảm trước và sau",
+      "levels": [
+        "Coi hết đỏ là đã sửa",
+        "Ghi được đỉnh tệp",
+        "Tách vị trí giảm, dấu méo và giới hạn đếm mẫu",
+        "Giải thích được tệp có đỉnh thấp nhưng vẫn còn méo từ trước"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khoanh khâu cần quay lại",
+      "levels": [
+        "Thêm xử lý cuối tùy ý",
+        "Nghe ra một dấu rạn",
+        "Có đối chứng cú thường và phiên sớm nhất kiểm được",
+        "Đổi dự án, chỉ ra lúc nên xử lý một cú thay vì giới hạn toàn bộ"
+      ]
+    }
+  ],
+  "recall": "Dùng bản khác có một cú nhô đơn lẻ. Nộp gốc với cách giảm trước tầng cuối, kiểm lại cú kế.",
+  "week": "Kiểm một tệp đã in có tiếng méo chủ ý. So hai mức can thiệp, nộp cặp và ghi dữ kiện còn thiếu để phân biệt lỗi với màu nguồn.",
+  "onward": "A07.04 phân biệt đỉnh được lưu trong mẫu với đỉnh giữa các mẫu.",
+  "source": "Hai phiên có quyền dùng cùng bảng đo của sổ và nhật ký đường xử lý.",
+  "review": "Đừng chấm theo số mẫu chạm biên ít nhất. Tìm dấu nghe và xác định chỗ không thể kết luận.",
+  "version": 91
+}

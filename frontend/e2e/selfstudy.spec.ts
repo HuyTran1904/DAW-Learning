@@ -47,13 +47,11 @@ for (const [unit, width, height] of [
         .getByLabel("WAV A", { exact: true })
         .setInputFiles(fixture(false));
       await expect(ui.getByText(/A · 8.00 s/)).toBeVisible();
-      await ui
-        .getByLabel("WAV A", { exact: true })
-        .setInputFiles({
-          name: "bad.wav",
-          mimeType: "audio/wav",
-          buffer: Buffer.from("bad"),
-        });
+      await ui.getByLabel("WAV A", { exact: true }).setInputFiles({
+        name: "bad.wav",
+        mimeType: "audio/wav",
+        buffer: Buffer.from("bad"),
+      });
       await expect(ui.getByRole("alert")).toContainText("bản trước");
       if (unit !== "Z01.08") {
         await ui
@@ -65,6 +63,33 @@ for (const [unit, width, height] of [
         await click("Ghi mốc đang nghe");
         await expect(ui.getByLabel(/Mốc nghe|Hai mốc/)).toHaveValue(/Nghe B/);
         await click("Dừng nghe");
+      }
+      if (unit === "Z01.08") {
+        await expect(
+          ui.getByText("Nộp bản này", { exact: true }),
+        ).toBeDisabled();
+        await ui
+          .getByLabel(/Chặng cuối còn tín hiệu/)
+          .fill(
+            "Kênh nguồn im khi vạch ở ngoài clip. Đặt vạch trước clip thì tổng nhảy.",
+          );
+      }
+      if (unit === "P02.06") {
+        await ui
+          .getByLabel(/Dự đoán trước khi đo và khác/)
+          .fill("QA · một cú mờ khi ghép");
+        await ui
+          .getByLabel(/Biến duy nhất/)
+          .fill("QA · rút đuôi ở vùng xuất cũ");
+      }
+      if (unit === "A01.10") {
+        await ui
+          .getByLabel(/Cách giữ cùng lead/)
+          .fill("QA · cố định lead và tempo");
+        await ui
+          .getByLabel(/Điểm đến của nốt/)
+          .fill("QA · so điểm căng và chữ ở mono");
+        await expect(ui.getByText(/Đoạn điệp khúc cần mở hơn/)).toHaveCount(0);
       }
       await click("Nộp bản này");
       await expect(ui.getByRole("status")).toContainText("Đã nộp");
@@ -83,7 +108,13 @@ for (const [unit, width, height] of [
         .fill("Giữ A nghe rõ ở đầu");
       await ui.getByLabel(/Bước sửa|Phép thử loại/).fill("Đã so lại trước sau");
       await ui.getByLabel("Độ chắc chắn").selectOption({ index: 1 });
-      await ui.getByText("Đối chiếu 6 tiêu chí").click();
+      await ui
+        .getByText(
+          unit === "Z01.08"
+            ? "Đối chiếu 2 tiêu chí riêng"
+            : "Đối chiếu 3 tiêu chí riêng",
+        )
+        .click();
       for (const s of await ui.locator("details select").all())
         await s.selectOption("1");
       await click("Lưu tự kiểm");

@@ -1,0 +1,113 @@
+{
+  "id": "I02.01",
+  "problem": "Câu đàn của bạn liền trên hình nhưng cứ tới lúc đổi vị trí tay lại có một tiếng nhô hoặc một khe hở. Hãy tách chuyện di chuyển khỏi phản ứng của nhạc cụ.",
+  "input": "Một đoạn của chính bạn vừa tầm với, có một chỗ cần chuyển vị trí. Nếu có bàn phím, chọn tiếng dễ nghe đầu âm và lưu hai lượt ngắn để so.",
+  "alternative": "Không có phím, đánh dấu nơi dự kiến đổi tay trên Piano roll. So hai cách nối bằng chuột, chỉ ghi kết quả nghe của bản nhập, chưa kiểm ngón.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.02",
+      "why": "Phân biệt lực và độ dài nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.05",
+      "why": "Theo một đường riêng qua điểm nối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Thấy velocity cao ở ngay chỗ chuyển có đủ chứng minh dùng sai ngón không?",
+  "explain": "Chưa. Velocity là giá trị của sự kiện nốt lúc nhấn. Bàn phím, cách ánh xạ, câu có nhấn chủ ý và phản ứng của tiếng đều có thể ảnh hưởng.",
+  "principles": [
+    "Đổi vị trí tay nghĩa là chuẩn bị để chơi phần kế mà vẫn kiểm soát lúc rời nốt trước. Đổi ngón ở khoảng nghỉ hoặc luồn ngón cái khi phù hợp đều là lựa chọn, không có một cách dùng cho mọi hướng.",
+    "Nghe tách ba dấu hiệu. Cú sau tới trễ, nốt trước bị buông sớm và cú sau sáng bật là ba vấn đề khác nhau. Khi so hai lượt, kiểm thời điểm vào, độ dài rồi lực, mỗi lần một điều."
+  ],
+  "example": "Ngay sau vị trí đổi, có khoảng im nhỏ nhưng đầu nốt mới vẫn tới đúng nhịp. Thử chuẩn bị tay sớm hơn ở chỗ có khoảng nghỉ, so hai lượt chậm. Nếu giữ được nốt trước đủ lâu và không phải với, giữ cách đó cho lượt thử tiếp.",
+  "exception": "Ở cuối một vế cần lấy hơi, khe ngắn có thể đúng ý. Nối kín bằng pedal sẽ che dấu ngắt và không cho biết tay đã chuyển thế nào.",
+  "steps": [
+    {
+      "action": "Trong Piano roll khoanh nốt trước, nốt sau và một điểm tựa xa hơn. Nghe không pedal rồi gõ theo, ghi nơi muốn nối hoặc ngắt.",
+      "check": "Xác định được khe, độ trễ hoặc đầu nhô ở đúng mốc.",
+      "undo": "Nếu tiếng có đuôi dài, đổi tạm sang cùng một âm ngắn cho cả hai lượt kiểm."
+    },
+    {
+      "action": "Với phím thật, thử chậm hai cách chuyển thoải mái trên cùng đoạn, một cách chuẩn bị ở chỗ nghỉ, một cách đổi ngón khác phù hợp. Thu riêng từng lượt nếu có thể.",
+      "check": "Cả hai về được mốc sau, biết cách nào ít gây nhấn ngoài ý.",
+      "undo": "Nếu căng hoặc đau, dừng chơi. Thu hẹp đoạn và dùng nhánh quan sát thay vì cố luyện tiếp."
+    },
+    {
+      "action": "So hai lượt trong Piano roll nếu có MIDI, phát lại cùng nguồn. Với chuột, thử giữ thời điểm nốt sau rồi chỉ đổi đuôi nốt trước trên bản sao.",
+      "check": "Biết dấu nào do nối lệnh và điều chưa kiểm về tay.",
+      "undo": "Nếu cả hai nghe như nhau, nghe các nốt cô lập và giữ bản thuận hơn khi có thể chơi lại."
+    }
+  ],
+  "checkpoint": "Cú sau tới trễ hay chỉ nốt trước buông sớm? Hãy thử gõ ở mốc sau trước khi nhìn lưới.",
+  "compare": "Giữ tốc độ chậm như nhau, tắt pedal cho lượt kiểm và nghe từ trước điểm chuyển. So lượt khác sau khi nghỉ, không suy khả năng vận động từ một lần đúng.",
+  "vary": "Chọn một câu chuyển hướng ngược lại, kiểm có cần đổi điểm chuẩn bị và dấu nhấn.",
+  "problems": [
+    {
+      "sign": "Khe vẫn có dù điểm vào đúng",
+      "test": "Kiểm lúc nốt trước tắt và nghe thử khi kéo dài riêng nó trên bản sao.",
+      "remedy": "Nếu khe mất, thử cách nhả muộn hơn khi chơi chậm, không dời cả câu."
+    },
+    {
+      "sign": "Không nghe khác lực",
+      "test": "Kiểm dữ liệu hai lượt và xem tiếng đàn có phản ứng với velocity không.",
+      "remedy": "Thử nguồn nhạy lực rồi trả tiếng cũ. Nếu không đo được, chỉ ghi điều đã nghe."
+    },
+    {
+      "sign": "Chỉ vấp khi tăng tốc",
+      "test": "Gõ mốc và thử riêng hai phía ở tốc độ thoải mái.",
+      "remedy": "Giữ tốc độ kiểm được, rút đoạn thử, không cố vượt tầm với."
+    }
+  ],
+  "hints": [
+    "Ngay trước cú nhô có một khoảng im không?",
+    "Gõ nhịp vào của nốt sau rồi nghe riêng lúc buông nốt trước.",
+    "So bản giữ nguyên đầu và chỉ đổi đuôi trước trên bản sao, sau đó thử chậm nếu có phím."
+  ],
+  "assignment": "Chọn một chỗ chuyển vị trí trong câu của bạn. So hai cách đi qua, giữ một điểm tựa phía sau và phân loại bằng chứng từ tay thật hoặc từ bản nhập.",
+  "output": "Lưu hai lượt hoặc hai bản mô phỏng, ghi cách thử, dấu nhấn và giới hạn về vận động.",
+  "evidence": [
+    "Loại đầu vào, vị trí chuyển và mốc gặp lại",
+    "Đầu nốt, đuôi và lực ở hai cách, phần chưa kiểm tay"
+  ],
+  "marker": "Mốc nghe · hai nốt hai bên chỗ chuyển vị trí",
+  "media": "optional",
+  "required": [],
+  "limit": "MIDI cho thấy sự kiện ghi được, không cho biết ngón nào đã dùng hay tay có thoải mái. Không có phím thì chưa xác minh động tác.",
+  "recheck": "Thử lại sau nghỉ từ xa hơn ở tốc độ dễ chịu. Với bản chuột, kiểm lại bằng nguồn có độ nhả khác.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe điểm gãy",
+      "levels": [
+        "Chỉ nói vấp",
+        "Chỉ đúng mốc",
+        "Phân biệt vào trễ, buông sớm và nhô lực",
+        "Kiểm lại khi đổi tiếng hoặc hướng"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn phép thử tay",
+      "levels": [
+        "Suy ngón từ lưới",
+        "Ghi thiết bị",
+        "So hai cách, phân biệt chơi và nhập",
+        "Nêu được điều cần kiểm lặp trên phím thật"
+      ]
+    }
+  ],
+  "recall": "Đảo hướng câu ở chất liệu mới. Thử hai cách đi qua một vị trí khác và kiểm cú nhấn ngoài ý khi không pedal.",
+  "week": "Chọn câu có khoảng ngắt chủ ý sát chỗ chuyển. Giữ khoảng thở trong khi tránh một khe thứ hai, nêu chính xác phần đã thử bằng phím hay chuột.",
+  "onward": "Ghi chỗ cần chuẩn bị khi đọc bản dẫn từ giữa câu ở I02.02.",
+  "source": "Image-Line, Piano roll và phần liên kết note-on velocity trong MIDI Settings. Đánh giá thao tác tay cần phím thật.",
+  "review": "Không quy lực nhấn hay ngón tay trực tiếp từ cột MIDI. Dùng cả thời điểm vào và nhả.",
+  "version": 91,
+  "measure": "keys"
+}

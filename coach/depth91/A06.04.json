@@ -1,0 +1,123 @@
+{
+  "id": "A06.04",
+  "problem": "Một từ chói lên hai lần nhưng hạ EQ cả câu lại làm đoạn kể tối. Có cách nào giữ phần sáng cần thiết không?",
+  "input": "Một nguồn có hai lần chói khác mức, một chỗ sáng vừa và EQ điều khiển được gain của một dải. Lưu trước xử lý.",
+  "alternative": "Không có EQ động, dùng Automation Clip trên mức tăng giảm của một dải EQ. Ghi rõ đã thử lịch vẽ tay, chưa kiểm bộ phát hiện theo tín hiệu.",
+  "minutes": [
+    6,
+    13,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.06",
+      "why": "Khoanh vùng nghe có căn cứ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.02",
+      "why": "Chọn lúc cần phản ứng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.06",
+      "why": "Phân biệt cạnh giọng và tiếng khác.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu từ gây chói chuyển sang vị trí mới, đường giảm theo thời gian có còn đi theo nó không?",
+  "explain": "Dynamic EQ là cân bằng phổ có mức tác động thay đổi theo tín hiệu điều khiển. Một dải có thể giảm khi sự kiện đủ mạnh rồi trở lại. Lịch vẽ tay chỉ đi theo thời gian đã đặt.",
+  "principles": [
+    "Chọn vùng cần thay, khoảng rộng và mức giảm tối đa trước khi tối ưu lúc kích. Bộ phát hiện có thể nghe chính dải đó hoặc nguồn khác tùy công cụ. Kiểm cái gì làm nó hoạt động.",
+    "Thời gian bắt đầu và trở về ảnh hưởng cạnh đầu và chữ kế. Thu hẹp tần số chưa chắc sửa được lỗi do giữ giảm quá lâu."
+  ],
+  "example": "Một tiếng đàn chói chỉ khi đánh mạnh. Cắt cố định làm mất nét ở câu nhẹ. So cắt đúng dải trong thời gian nốt mạnh với giảm trực tiếp lực ở nguồn. Nếu nguồn đã sửa được và không mất cách diễn, bỏ tầng EQ có thể tốt hơn.",
+  "exception": "Nếu toàn bộ nguồn quá sắc từ đầu đến cuối, lịch hạ nhấp nhô có thể tạo thêm bất ổn. So với EQ cố định hoặc thay nguồn trước khi dựng điều khiển.",
+  "steps": [
+    {
+      "action": "Nghe hai chỗ chói và một chỗ vừa. Tắt nguồn nghi ngờ, thử sửa tại nguồn trên bản sao. Nếu vẫn cần, dùng một dải EQ giảm nhẹ để tìm vùng tác động rõ nhất.",
+      "check": "Giảm khó chịu ở mốc lỗi, biết âm nào bị lấy đi tại mốc sạch.",
+      "undo": "Nếu không tìm được vùng có lợi riêng, kiểm lại lớp tranh thay vì tăng độ cắt."
+    },
+    {
+      "action": "Xuất A giảm cố định. Từ gốc dựng B cùng vùng chỉ giảm lúc cần, bằng EQ động nếu có hoặc tự động hóa gain dải về trung tính ngoài mốc. Lưu mức và điểm hồi.",
+      "check": "Phân biệt điều khiển bởi âm thanh với chạy theo vị trí.",
+      "undo": "Nếu EQ tự kích ở mốc sạch, kiểm nguồn phát hiện và ngưỡng. Nếu vẽ tay, kiểm điểm neo trước sau."
+    },
+    {
+      "action": "Đổi mức hoặc dời sự kiện trên bản thử, nghe thời điểm can thiệp và chữ kế. Trả vị trí nguồn trước khi so hai WAV.",
+      "check": "Biết cách nào bám sự kiện mới và lúc nào phải vẽ lại.",
+      "undo": "Nếu cả automation cũng di chuyển, thử lại với đường điều khiển cố định để tách nguyên nhân."
+    }
+  ],
+  "checkpoint": "Nếu lần chói thứ hai nhỏ hơn nhưng vẫn khó chịu, bạn chọn sửa điều kiện kích hay đặt một lần sửa riêng?",
+  "compare": "Cân mức A/B ở phần không chói, nghe ba mốc trong nền, đối chiếu bản sửa nguồn. Dừng khi không đánh đổi thêm phần sáng ở chữ thường.",
+  "vary": "Đổi sang một cộng hưởng thấp xuất hiện ở một nốt, kiểm độ dài ngân thay vì đầu chữ.",
+  "problems": [
+    {
+      "sign": "Mọi chữ đều kích giảm",
+      "test": "So tín hiệu điều khiển ở mốc sạch, tắt lớp ngoài ý.",
+      "remedy": "Sửa nguồn kích hoặc ngưỡng, kiểm lại cả lần chói nhẹ."
+    },
+    {
+      "sign": "Cạnh hết nhưng chữ kế sẫm",
+      "test": "Nghe đuôi giảm khi phát từ trước lỗi.",
+      "remedy": "Rút thời gian hồi hoặc đưa điểm trả gần hơn, kiểm có nảy mức không."
+    },
+    {
+      "sign": "Vẽ xong dời câu lại chói",
+      "test": "So vị trí đường điều khiển với sự kiện đã dời.",
+      "remedy": "Đặt lại các điểm theo câu mới hoặc thử công cụ theo tín hiệu nếu thật sự cần."
+    }
+  ],
+  "hints": [
+    "Mốc sáng nào phải nguyên vẹn?",
+    "Bộ xử lý đang chờ âm hay chờ vị trí?",
+    "So chỉ một dải ở mức cố định với mức trở về trung tính sau sự cố."
+  ],
+  "assignment": "Kiểm một vùng thỉnh thoảng chói. Thử sửa nguồn, so cắt cố định và cắt có chọn thời điểm. Đổi vị trí hoặc mức một lần trên bản thử, bảo vệ hai mốc lỗi và mốc sạch.",
+  "output": "Nộp cặp WAV cố định và chọn thời điểm cùng vùng. Lưu bản gốc, phép sửa nguồn và dấu hiệu kích hoặc đường vẽ.",
+  "evidence": [
+    "Nguồn, vùng và độ rộng thử",
+    "Cách điều khiển, mức giảm và lúc trả",
+    "Hai lần chói, mốc sạch và thử thay sự kiện",
+    "Lựa chọn so với sửa nguồn"
+  ],
+  "marker": "Mốc nghe · lần mạnh, lần nhẹ và phần sáng không muốn mất",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Số đo theo dải chưa xác định chính xác vùng chói ngắn hoặc detector đã kích. Tách dữ kiện nghe, thao tác tay và thiết bị thực có.",
+  "recheck": "Mở lại từ trước mỗi mốc rồi nghe một lần toàn câu. So mốc sạch với gốc khi bỏ hoàn toàn xử lý.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chọn điều kiện can thiệp",
+      "levels": [
+        "Gọi mọi EQ là động",
+        "Ghi vùng bị hạ",
+        "Giữ vùng so được, chỉ rõ lịch hay tín hiệu và kiểm khi dời",
+        "Lập lại phép thử trên vùng thấp với đuôi dài"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Bảo vệ mốc không lỗi",
+      "levels": [
+        "Chỉ nghe chữ lớn",
+        "So câu sạch sau sửa",
+        "Kiểm ba mốc và chữ sau, so sửa nguồn",
+        "Nhận ra lúc cắt cố định hoặc bỏ xử lý cho kết quả ổn định hơn"
+      ]
+    }
+  ],
+  "recall": "Đổi sang một tiếng gõ chói không đều. Nộp hai cách cắt, thử thay mức và kiểm cú bình thường.",
+  "week": "Xử lý cộng hưởng trầm ở hai nốt khác lực. Thử nguồn trước, nộp cặp cùng dải và kiểm hồi ở nốt kế.",
+  "onward": "A06.05 xem khi nào cần chia dải để điều khiển động học một vùng lớn hơn.",
+  "source": "So sánh EQ cố định, đường mức theo thời gian và thiết bị theo tín hiệu nếu có.",
+  "review": "Không dùng kết quả lịch vẽ tay để tự xác nhận đã cài bộ phát hiện động.",
+  "version": 91
+}

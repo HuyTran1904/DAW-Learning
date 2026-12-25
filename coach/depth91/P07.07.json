@@ -1,0 +1,102 @@
+{
+  "id": "P07.07",
+  "problem": "Bạn hỏi “trống đoạn sau to quá đúng không?” và được trả lời “ừ”. Từ câu này chưa biết người nghe tự chú ý điều gì.",
+  "input": "Một WAV đã kiểm, mục tiêu demo ghi riêng, đồng hồ phát và sổ. Chỉ dùng nội dung được phép cho người khác nghe.",
+  "alternative": "Làm một mình, nghỉ rồi tự nghe một lượt và ghi nhãn tự phản biện. Không cần mời ai hoặc chia sẻ tệp ra ngoài.",
+  "minutes": [
+    4,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.01",
+      "why": "Tách đích khỏi mong muốn được đồng ý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.06",
+      "why": "Chọn đúng phiên bản nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hỏi người nghe “đoạn nào bị mất lời?” có trung lập hoàn toàn không?",
+  "explain": "Câu hỏi đã giả định có lỗi. Có thể bắt đầu bằng điều họ theo được rồi cho phép nói không có chỗ nào khó.",
+  "principles": [
+    "Phản hồi dùng được có bối cảnh, một mốc có thể phát lại và mô tả trải nghiệm. “Tôi không còn gõ theo được” là quan sát, “hãy đổi trống” là đề nghị giải pháp cần thử.",
+    "Hỏi mở trước khi nêu nghi ngờ. Tách lời người nghe khỏi cách bạn diễn giải. Không có mốc lỗi vẫn có thể ghi nơi họ theo rõ nhất để bảo vệ khi sửa."
+  ],
+  "example": "Nghe nói “đoạn giữa hơi bí”, bạn hỏi “lúc đó bạn đang theo âm nào, nghe giúp mình lại chỗ ấy được không?”. Nếu họ chỉ nơi tiếng đáp che cuối câu, ghi dấu thời gian và lời mô tả, để giả thuyết về đệm ở cột riêng.",
+  "exception": "Khi xác minh một lỗi kỹ thuật đã định vị, yêu cầu nghe đúng mốc là hữu ích. Ghi đây là lượt kiểm có định hướng, tách khỏi phản ứng đầu.",
+  "steps": [
+    {
+      "action": "Trong trình phát cục bộ, mở đúng mã WAV và ẩn sơ đồ. Viết một câu hỏi không chứa đáp án, nghe liền một lượt hoặc để người tự nguyện nghe tại máy.",
+      "check": "Biết nguồn nhận xét là tự nghe hay người khác, bản nào và điều kiện nào.",
+      "undo": "Nếu đã lỡ nêu giả thuyết, ghi lượt có gợi trước, không sửa lại lịch sử."
+    },
+    {
+      "action": "Ghi lời mô tả trước, phát lại để lấy mốc và hỏi điều họ còn nghe được. Sau đó mới so với mục tiêu riêng.",
+      "check": "Tìm lại đúng chi tiết mà chưa phải quyết cách sửa.",
+      "undo": "Nếu họ không nhớ, ghi chưa rõ và lấy một mốc tích cực có thật, không điền hộ."
+    }
+  ],
+  "checkpoint": "Bỏ phần giải pháp khỏi ghi chú, bạn còn biết nghe lại ở đâu và cần theo điều gì không?",
+  "compare": "So câu hỏi đầu với cách hỏi có chứa sẵn giả thuyết trên giấy. Không coi lượt hỏi sau khi nghe lặp như phản ứng tự nhiên lần đầu.",
+  "vary": "Thay mục đích tìm lỗi bằng tìm chỗ muốn nghe lại, xem điều ấy có đúng điểm bạn định nhấn.",
+  "problems": [
+    {
+      "sign": "Chỉ có chữ hay hoặc dở",
+      "test": "Xin mô tả một âm còn nhớ và chỗ nó xuất hiện, không gợi tên nhạc cụ.",
+      "remedy": "Phát lại để định vị, ghi hạn chế nếu vẫn không có mốc."
+    },
+    {
+      "sign": "Không thấy điều người nghe nói",
+      "test": "Kiểm đúng phiên bản, cách nghe và mốc tính từ đâu.",
+      "remedy": "Ghi chưa tái hiện trên thiết bị của mình, không bác cảm nhận hoặc bịa sự đồng thuận."
+    }
+  ],
+  "hints": [
+    "Bạn vừa hỏi về trải nghiệm hay đề nghị họ đồng ý?",
+    "Gạch tên lỗi bạn đoán ra khỏi câu rồi đọc lại.",
+    "Hỏi họ đã theo chi tiết nào và khi nào điều đó đổi, nếu có. Ghi lời trước suy đoán."
+  ],
+  "assignment": "Lấy một nhận xét có thể kiểm lại mà không báo trước điều bạn nghi. Phân biệt mô tả, giả thuyết của mình và nguồn phản hồi, kể cả khi không có lỗi.",
+  "output": "Lưu phiếu cạnh đúng WAV, dùng nhãn vai trò ẩn danh và mốc. Không ghi tên riêng hay lưu giọng người khác.",
+  "evidence": [
+    "Mã bản, nguồn nhận xét, điều kiện và câu hỏi",
+    "Lời mô tả tại mốc, giả thuyết riêng và giới hạn"
+  ],
+  "marker": "Mốc nghe · điểm người nghe hoặc chính bạn chỉ lại được",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự phản biện không phải duyệt độc lập. Một lượt không đủ đại diện cho người nghe khác.",
+  "recheck": "Mở đúng tệp tại mốc, nghe thêm ngữ cảnh và ghi phần tái hiện được trước khi thử sửa.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Câu hỏi không dẫn",
+      "levels": [
+        "Cài sẵn kết luận",
+        "Hỏi mở nhưng thiếu bối cảnh",
+        "Cho phép không có lỗi, ghi nguồn và mốc",
+        "Phân biệt phản ứng đầu với kiểm có gợi trước"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tách lời khỏi suy đoán",
+      "levels": [
+        "Chép giải pháp làm sự thật",
+        "Có mô tả",
+        "Tìm lại được chi tiết và nêu giả thuyết riêng",
+        "Giữ trạng thái chưa tái hiện khi đổi điều kiện"
+      ]
+    }
+  ],
+  "recall": "Dùng bản khác, hỏi điều muốn nghe lại thay cho chỗ mất dấu. Đối chiếu một mốc với đích ban đầu.",
+  "week": "Thu nhận xét cho một bản ngắn khi mục tiêu là người nghe vào đúng lúc. Tách điều họ làm được ở lượt đầu khỏi lượt sau khi đã cho biết mốc.",
+  "onward": "Dùng phiếu để thử một thay đổi có thể rút lại ở P07.08.",
+  "source": "Phiếu nhận xét tại máy, phân biệt tự quan sát với phản hồi tự nguyện.",
+  "review": "Hỏi có mốc mà không cài giả định. Để trống kết luận kỹ thuật khi chỉ có một mô tả.",
+  "version": 91
+}

@@ -1,0 +1,112 @@
+{
+  "id": "I01.01",
+  "problem": "Ở F02 bạn tìm nốt có cảm giác về nhà. Giờ bass dừng đúng nốt ấy mà câu vẫn như chờ tiếp. Hãy tìm phần nào của hòa âm làm bạn đổi ý.",
+  "input": "Một đoạn demo của bạn có bè trầm, bè trên và câu chính tách được. Chọn hai nơi có thể dừng, một trước chỗ dự tính về.",
+  "alternative": "Nếu mới có một đường nhạc, tách thử nốt thấp và các nốt còn lại từ phần đệm tự viết bằng chuột. Nếu chỉ có bản tổng, ghi cảm giác dừng, chưa quy cho bass.",
+  "minutes": [
+    6,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.05",
+      "why": "Tìm cảm giác trở về bằng một nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.02",
+      "why": "Tách nốt thấp nhất khỏi gốc hợp âm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có thể suy ra tâm giọng chỉ từ nốt bass cuối đoạn không?",
+  "explain": "Nốt cuối là manh mối. Giai điệu, cách nhấn, thời gian đứng và điều xảy ra trước đó có thể khiến tai chọn điểm tựa khác.",
+  "principles": [
+    "Tâm giọng là cao độ được nghe như điểm quy tụ. Trong cách nghe theo chức năng, ta xét vai trò của hợp âm quanh tâm ấy. Có nơi cho cảm giác yên, nơi rời điểm tựa để chuẩn bị và nơi thúc về. Tên gọi chỉ có ích khi dự đoán được cảm giác dừng trong câu cụ thể.",
+    "Một đoạn lặp có thể xoay quanh một âm giữ dài hoặc đổi màu theo điệu thức mà không có lực hút về kiểu quen thuộc. Điệu thức ở đây chỉ cách các bậc quanh tâm tạo màu riêng. Hãy mô tả dấu lặp, độ ngân và nhấn khi chúng giải thích tốt hơn."
+  ],
+  "example": "Câu kết có bass trở về nhưng bè giữa còn hướng lên. Tắt bè trên và thử dừng. Nếu chỉ bass nghe đã yên, cho lại từng bè rồi giữ bass khi thử hai điểm dừng. Khi một bè làm tai chờ rõ, ghi điểm về của bass và của toàn câu riêng.",
+  "exception": "Một tiếng trầm kéo suốt có thể làm mốc dù bè trên thay đổi liên tiếp. Ép mỗi thay đổi vào vai thúc về dễ bỏ qua chuyển động màu mới là ý chính.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt hai dấu, một trước chỗ dự tính về và một sau. Nghe từ cùng mốc, dừng ở từng dấu và thử ngân thầm nốt muốn nghe tiếp nếu có.",
+      "check": "Ghi cảm giác chưa yên, yên hoặc chưa rõ trước khi nhìn tên nốt.",
+      "undo": "Nếu cú bấm dừng làm cả hai cụt, tạo hai bản để phần âm cuối tự tàn, không cắt giữa âm."
+    },
+    {
+      "action": "Cho riêng bass phát rồi bật lại khối đệm và cuối cùng câu chính, kiểm hai dấu mỗi lượt.",
+      "check": "Xác định lớp làm quyết định dừng đổi hoặc giữ nguyên.",
+      "undo": "Nếu bass không rõ trên loa, dò cùng cao độ ở vùng nghe rõ hơn để tìm tên, không dùng bản nâng quãng kết luận sức nặng."
+    },
+    {
+      "action": "Trong Piano roll bản sao giữ một nốt trầm qua biên, để bè trên đổi như cũ. So với bass gốc rồi trả lại.",
+      "check": "Mô tả được chuyển động còn nghe dù nền trầm đứng yên.",
+      "undo": "Nếu nốt giữ tự tạo va chạm lớn, ghi biến nhiễu và thử bỏ bass thay vì cố gán chức năng."
+    }
+  ],
+  "checkpoint": "Có lớp nào về trước lớp khác? Nếu chỉ cảm thấy hết vì cả nhóm ngừng, thử để cùng độ ngân ở hai chỗ rồi nghe lại.",
+  "compare": "So cùng độ dài dẫn tới mốc trong từng cặp, cân mức khi thêm bè và tránh xem tên hợp âm. Phân biệt dừng vì nhịp câu với hướng đi của cao độ.",
+  "vary": "Thử một đoạn có nền giữ lâu. Xem mô tả bằng màu quanh điểm tựa có dự đoán tốt hơn mô tả bằng lực hút về không.",
+  "problems": [
+    {
+      "sign": "Nốt nào dừng cũng như kết",
+      "test": "Để nhịp nền qua cả hai điểm, chỉ ngừng khối hòa âm.",
+      "remedy": "Nếu cảm giác khép đổi theo nhịp, ghi nhịp là yếu tố chính rồi kiểm riêng cao độ."
+    },
+    {
+      "sign": "Không nghe khác khi tắt bass",
+      "test": "Kiểm có lớp khác nhân đôi vùng trầm và thử nghe bass riêng.",
+      "remedy": "Tắt lớp nhân đôi, kiểm lại trong tổng và ghi giới hạn loa nếu chưa chắc."
+    },
+    {
+      "sign": "Không tìm ra một tâm",
+      "test": "Thử ngân nốt đọng lại sau vài vòng và sau khi bắt đầu từ giữa.",
+      "remedy": "Nếu đổi, mô tả hai điểm quy tụ hoặc hiệu ứng lặp. Không ép chọn trưởng hay thứ."
+    }
+  ],
+  "hints": [
+    "Bạn muốn nghe thêm vì cao độ, vì nhịp hay vì câu chưa nói hết?",
+    "So bass một mình, đệm đủ rồi cả câu tại cùng điểm dừng.",
+    "Giữ nền trầm ở bản sao và bật lại từng bè trên, ghi lúc dự đoán đổi."
+  ],
+  "assignment": "Trên demo của bạn, bảo vệ một điểm có thể nghỉ và một điểm còn dẫn đi. Kiểm giả thuyết bằng bass và toàn bộ các bè, nêu khi cách gọi chức năng không đủ.",
+  "output": "Lưu hai mốc cùng bản thử tách bè, ghi sơ đồ các lớp và điều tai mong tiếp.",
+  "evidence": [
+    "Hai điểm dừng và dấu hiệu ổn định hay chờ",
+    "Dự đoán đổi ra sao khi thêm bè và cách hiểu khác"
+  ],
+  "marker": "Mốc nghe · ngay trước và sau điểm dự tính về",
+  "media": "optional",
+  "required": [],
+  "limit": "Đây là cách nghe theo bối cảnh. Một nốt cuối hoặc một lần đo cao độ không xác định duy nhất tâm giọng.",
+  "recheck": "Bắt đầu phát từ giữa đoạn, ghi lại hai lựa chọn trước khi xem sơ đồ và đối chiếu khi trả về bản đủ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách cảm giác dừng",
+      "levels": [
+        "Dựa nốt cuối",
+        "Chỉ một điểm yên",
+        "So hai mốc ở bass, đệm và toàn câu",
+        "Phân biệt lực hút cao độ với nhịp ngừng"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích theo bối cảnh",
+      "levels": [
+        "Gán tên theo hình",
+        "Đoán một tâm",
+        "Dùng hướng bè để bảo vệ hoặc bác cách gọi",
+        "Nêu được khi màu quanh âm giữ giải thích tốt hơn"
+      ]
+    }
+  ],
+  "recall": "Chọn câu khác có điểm về bị trì hoãn. So lúc bass tới với lúc bè trên cho phép nghỉ và giữ mạch khi nghe cả câu.",
+  "week": "Dùng một vòng chủ ý không khép mạnh. Thử hai chỗ bắt đầu, chọn cách giải thích bằng điểm tựa hoặc đổi màu và ghi điều sẽ khiến bạn đổi ý.",
+  "onward": "I01.02 theo riêng một nốt thêm vào khối đệm để xem nó kéo tai đi đâu.",
+  "source": "Open Music Theory, phần chức năng hòa âm và Modal Schemas. Thử trên chất liệu tự viết.",
+  "review": "Không đồng nhất nốt trầm cuối với tâm. Mô tả bằng dấu nghe khi các lớp cho câu trả lời khác nhau.",
+  "version": 91
+}

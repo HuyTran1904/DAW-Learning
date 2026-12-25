@@ -1,0 +1,107 @@
+{
+  "id": "F05.05",
+  "problem": "Bạn cứ tăng kênh này rồi kênh khác, đến khi tổng rất lớn mà vẫn không rõ ý chính. Thử cân lại chỉ bằng thanh mức và một điểm tựa.",
+  "input": "Bản sao có phần chính, nhịp và một lớp đệm. Chọn đoạn thưa và dày. Ghi mức đầu của từng kênh và giữ thiết bị nghe ở mức nhỏ dễ chịu.",
+  "alternative": "Chưa có giọng thì chọn một nhạc cụ dẫn. Với tai nghe thông thường, ghi điều theo được ở mức nhỏ và để riêng kết luận về đáy sâu.",
+  "minutes": [
+    4,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.04",
+      "why": "Tìm lớp gây che trong toàn bài.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.02",
+      "why": "Kiểm khoảng dự phòng ở tổng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi hạ một lớp đang che, câu chính có thể tiến ra trước dù fader của chính nó đứng yên không?",
+  "explain": "Fader là thanh thay đổi mức trên đường kênh. Tai so quan hệ giữa các lớp. Chọn một lớp làm mốc để mỗi lần đưa lớp khác lên, bạn biết cần dừng theo dấu hiệu nào.",
+  "principles": [
+    "Điểm tựa là phần cần theo được trong đoạn đang xét. Mốc này có thể là nhịp ở đoạn đầu và giọng ở đoạn khác. Nghe ở mức nhỏ giúp thử xem phần ưu tiên còn hiện ra, nhưng không cho biết toàn bộ âm trầm.",
+    "Cân fader không giống thay gain trước một hiệu ứng. Nếu tín hiệu đi qua bộ xử lý ở nhóm sau đó, quan hệ mức có thể thay đổi tiếp. Kiểm lại trong tổng và để ý điều khiển tự động."
+  ],
+  "example": "Bạn giữ mức câu hát, kéo đệm từ nhỏ lên tới lúc nghe đủ màu. Một chút nữa thì âm cuối bị che, nên lùi lại và kiểm khi trống vào. Nếu vẫn đón được nhịp và hiểu câu, lưu vị trí để so sau khi nghỉ.",
+  "exception": "Một lớp tạo không khí có thể chỉ nhận ra lúc lấy đi. Cố làm từng lớp đều nổi dễ đẩy nền lên trước và mất thứ tự ưu tiên.",
+  "steps": [
+    {
+      "action": "Trong Mixer lưu A, ghi vị trí các fader và chọn điểm tựa. Trên B giảm các lớp cạnh tranh, giữ điểm tựa cố định. Phát đoạn dày ở mức nhỏ.",
+      "check": "Chỉ một chi tiết của điểm tựa cần nghe rõ và một dấu nhịp cần giữ.",
+      "undo": "Nếu fader tự trở lại khi phát, kiểm điều khiển tự động trên bản sao. Không xóa chuyển động của bản gốc."
+    },
+    {
+      "action": "Đưa từng lớp từ nhỏ lên vừa đủ vai, thử lùi lại khi che. Sau mỗi lớp kiểm cả đoạn thưa lẫn dày và cột Master.",
+      "check": "Ghi vị trí đầu, vị trí chọn, chi tiết còn nghe và dự phòng ở đoạn dày.",
+      "undo": "Nếu lại phải tăng mọi thứ, trả B và thử hạ riêng lớp lấn đầu tiên."
+    },
+    {
+      "action": "Nghỉ ngắn rồi so A và B ở mức nghe gần nhau. Gõ theo nhịp đồng thời lần câu chính.",
+      "check": "Cả hai nhiệm vụ còn làm được và nêu rõ lớp nào ít nổi hơn.",
+      "undo": "Nếu chỉ thích B vì lớn, giảm bên lớn khi nghe so và đảo thứ tự."
+    }
+  ],
+  "checkpoint": "Khi lấy lớp vừa thêm ra, mất chức năng gì? Khi trả vào, điểm tựa bị lấy mất chi tiết nào?",
+  "compare": "Cố định hiệu ứng, pan và đoạn phát. Chọn khi theo được ý chính và nhịp ở mức nhỏ mà đoạn đông vẫn còn dự phòng. Giữ A nếu B lấy mất phần cần thiết.",
+  "vary": "Đổi điểm tựa từ trống sang giọng hoặc nhạc cụ dẫn. Cân lại bằng fader rồi ghi lớp thay đổi vai nhiều nhất.",
+  "problems": [
+    {
+      "sign": "Lớp nào cũng đòi tăng",
+      "test": "Nghe lại đoạn dày từ điểm tựa, thêm lần lượt tới lúc chi tiết đầu tiên biến mất.",
+      "remedy": "Hạ đúng lớp vừa thêm rồi kiểm ở đoạn thưa. Không tăng Master để lấy lại độ rõ."
+    },
+    {
+      "sign": "Cân nhỏ ổn nhưng bật lại trống là chìm",
+      "test": "Nghe cùng mốc khi giảm nhẹ trống, kiểm mức ở nhóm nhận cả hai.",
+      "remedy": "Nếu chỉ vướng một đoạn, lưu riêng ghi chú mốc đó. Tránh hạ cả bản khi đoạn khác đã ổn."
+    }
+  ],
+  "hints": [
+    "Chi tiết nào phải còn ngay khi bạn nghe nhỏ?",
+    "Giữ thanh của lớp chính, giảm một đối thủ rồi thử gõ nhịp.",
+    "Đưa lớp gây che từ dưới lên, dừng khi nó vừa đủ vai rồi so lại đoạn dày và thưa."
+  ],
+  "assignment": "Cân một đoạn của bạn bằng fader, giữ một điểm tựa và không thêm xử lý. Thử một cách ưu tiên khác, bảo vệ bản chọn bằng hai mốc và điều còn theo được khi nghe nhỏ.",
+  "output": "Hai trạng thái Mixer đã lưu, mức của lớp thay đổi chính và kết quả nghe sau nghỉ.",
+  "evidence": [
+    "Điểm tựa, lớp cạnh tranh, mức trước sau và dự phòng tổng",
+    "Dấu nhịp và chi tiết chính ở đoạn thưa, đoạn dày sau nghỉ"
+  ],
+  "marker": "Mốc nghe · nơi lớp đệm vừa bắt đầu che",
+  "media": "optional",
+  "required": [],
+  "limit": "Một mức nghe nhỏ không đại diện cho mọi thiết bị. Cột đỉnh cũng không đo được thứ tự chú ý của tai.",
+  "recheck": "Nghỉ ngắn, nghe bản ít ưu tiên trước rồi đảo thứ tự, gõ nhịp và lần lại câu ở cả hai mốc.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Cân theo vai",
+      "levels": [
+        "Tăng toàn bộ",
+        "Chọn được mốc",
+        "Cân từng lớp và bảo vệ chi tiết ở hai đoạn",
+        "Đổi điểm tựa mà vẫn giữ chức năng phần nền"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm sau nghỉ",
+      "levels": [
+        "Dựa vào cột mức",
+        "Theo được một lớp",
+        "Nghe nhỏ vẫn theo ý chính lẫn nhịp",
+        "Nhận ra quyết định bị chi phối bởi độ lớn khi đảo thứ tự"
+      ]
+    }
+  ],
+  "recall": "Dùng một đoạn thưa khác, thêm từ từ lớp tạo không khí. Kiểm nó bằng cách lấy đi rồi trở lại, nêu điểm bắt đầu gây che.",
+  "week": "Từ một bản cân cũ, chọn vai dẫn mới và tự cứu một đoạn bị chìm chỉ bằng hạ bớt. Kiểm đoạn đông nhất và quyết định có giữ bản sửa.",
+  "onward": "Giữ hai mức đã chọn để thử thay đổi vị trí trái phải ở F05.06.",
+  "source": "Mixer fader, quan hệ giữa các lớp và kiểm đỉnh tổng ở cùng đoạn.",
+  "review": "Rõ hơn không đòi hỏi tăng kênh chính. Giữ mốc, hạ đối thủ rồi chọn theo hai đoạn sau nghỉ.",
+  "version": 91
+}

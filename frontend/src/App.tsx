@@ -314,7 +314,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     }
                   />
                 </Routes>
-                {pathname.startsWith("/learn/self")?<small>6 cấp · 35 học phần · 350 bài</small>:<small>
+                {pathname.startsWith("/learn/self")?<small>9.1 · Tự học chuyên sâu · 350 bài</small>:<small>
                   {data.lessons.filter((l) => l.steps === 3).length}/
                   {data.lessons.length} bài đủ bước{" "}
                   <progress

@@ -61,7 +61,7 @@ test("Independent · blank to portfolio revision with changed delivery @pc", asy
 }, info) => {
   await page.goto(server.url + "/learn/self/Z01.02");
   const ui = await openBook(page);
-  await ui.getByLabel(/Mốc nghe ·/).fill("Trống, chưa đặt clip");
+  await ui.getByLabel(/Kiểm thư mục ·/).fill("Trống, chưa đặt clip");
   await ui.getByLabel(/Sản phẩm · tên/).fill("Buoi1-v01");
   await ui.getByText("Lưu nháp", { exact: true }).click();
   await expect(ui.getByRole("status")).toContainText("đã lưu");
@@ -70,6 +70,10 @@ test("Independent · blank to portfolio revision with changed delivery @pc", asy
   await ui.getByLabel(/Mốc nghe ·/).fill("đầu, giữa và cuối");
   await ui.getByLabel(/Sản phẩm · tên/).fill("EP thử nghiệm luồng");
   await expect(ui.getByText("Thay đổi mô phỏng sau bản đầu")).toHaveCount(0);
+  await ui.getByLabel(/Người nghe, chủ đề/).fill("QA · kiểm gói thử");
+  await ui
+    .getByLabel(/Thứ tự bản đầu/)
+    .fill("QA · ba bài lần lượt mở, phát triển, kết");
   await ui.getByText("Nộp bản này", { exact: true }).click();
   await expect(ui.getByText("Thay đổi mô phỏng sau bản đầu")).toBeVisible();
   for (let i = 0; i < 3; i++) {
@@ -86,6 +90,18 @@ test("Independent · blank to portfolio revision with changed delivery @pc", asy
       .getByLabel(/Bản đầu ·/)
       .nth(i)
       .fill("v01");
+    await ui
+      .getByLabel(/Mã dự án gốc/)
+      .nth(i)
+      .fill("QA-" + i);
+    await ui
+      .getByLabel(/Đường dẫn tương đối/)
+      .nth(i)
+      .fill("ep/" + i + ".wav");
+    await ui
+      .getByLabel(/Vai trò, phiên bản/)
+      .nth(i)
+      .fill("QA · diễn tập phục hồi");
     await ui.getByLabel("Nguồn phản hồi").nth(i).selectOption("scenario");
     await ui
       .getByLabel(/Nhận xét, sửa/)
@@ -105,10 +121,10 @@ test("Independent · blank to portfolio revision with changed delivery @pc", asy
   await ui.getByLabel(/Lý do chọn/).fill("đổi chỗ để mạch nghe dễ theo");
   await ui.getByLabel(/Phép thử loại/).fill("nghe lại hai đầu");
   await ui.getByLabel("Độ chắc chắn").selectOption({ index: 1 });
-  await ui.getByText("Đối chiếu 6 tiêu chí").click();
+  await ui.getByText("Đối chiếu 4 tiêu chí riêng").click();
   for (const s of await ui
     .locator("details")
-    .filter({ hasText: "Đối chiếu 6 tiêu chí" })
+    .filter({ hasText: "Đối chiếu 4 tiêu chí riêng" })
     .locator("select")
     .all())
     await s.selectOption("1");
@@ -205,6 +221,9 @@ if (process.env.DAW_FACTORY_RENDER && process.env.DAW_FACTORY_SILENT) {
     const ui = await openBook(page);
     await ui.getByLabel(/Mốc nghe ·/).fill("đầu tệp");
     await ui.getByLabel(/Sản phẩm · tên/).fill("Kiểm WAV đã xuất trước đây");
+    await ui
+      .getByLabel(/Chặng cuối còn tín hiệu/)
+      .fill("Đối chiếu tệp với cột mức.");
     for (const [folder, silent] of [
       [process.env.DAW_FACTORY_SILENT!, true],
       [process.env.DAW_FACTORY_RENDER!, false],

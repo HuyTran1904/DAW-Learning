@@ -1,0 +1,118 @@
+{
+  "id": "F01.07",
+  "problem": "Bạn lên nhịp rất chắc ở đầu nhưng cuối câu phải chờ click. Phân biệt một lần vào sai với tốc độ thay đổi dần và trễ trên đường nghe.",
+  "input": "Đoạn đếm đều ít nhất bốn ô. Chọn trước ba cú có cùng vai ở đầu, giữa, cuối. Giữ tempo cố định.",
+  "alternative": "Có phím thì tự ghi MIDI vào Pattern thử. Không phím, gõ tay và ghi hướng bằng tai ở ba mốc qua nhiều lượt. Không có số đo thì để trống phần số.",
+  "minutes": [
+    6,
+    16,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.06",
+      "why": "Chỉ hướng lệch theo một mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.01",
+      "why": "Giữ tay đều.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.01",
+      "why": "Nhận diện đường ra.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu cả ba lần đều đến muộn gần như nhau, có đủ căn cứ nói bạn chơi càng lúc càng chậm không?",
+  "explain": "Chưa. Chậm dần thường làm khoảng trễ tăng qua câu. Cùng muộn một lượng có thể do điểm bắt đầu, độ trễ nghe hoặc ý đồ đặt sau phách. Phải kiểm điều kiện phát.",
+  "principles": [
+    "So hướng và độ lớn của sai lệch ở nhiều điểm. Lệch gần như cố định gợi ý dời cả nhóm để thử. Độ lệch tăng về một phía gợi ý kiểm tốc độ. Chỉ một cú nhảy rồi trở lại gợi ý một sự cố cục bộ.",
+    "Độ trễ là khoảng thời gian giữa thao tác và lúc bạn nghe phản hồi. Bộ đệm, đường không dây hoặc xử lý có thể góp phần. Nốt ghi vào Piano roll không phản ánh đầy đủ thời điểm âm tới tai. Đừng đổi cài đặt hệ thống hay kết luận do tay khi chưa so.",
+    "Nếu đọc được số tick, dùng cùng độ chia phách PPQ. Ví dụ chậm 10, 11, 9 tick quanh ba mốc gợi một khoảng chung. Trễ 3, 17, 32 tick có hướng tăng. Đây là minh họa cách đọc, không phải ngưỡng đạt."
+  ],
+  "example": "Tiếng đàn ảo nghe muộn đều. Thử gõ tay trực tiếp theo cùng click thấy tay không có xu hướng trễ thêm. Trên lệnh ghi, đầu và cuối cũng gần nhau về độ lệch. Chọn kiểm đường nghe trước khi luyện nhanh hơn, ghi chưa tách được phần trễ thiết bị.",
+  "exception": "Một đoạn cố ý chậm dần hoặc có điều khiển tempo làm lưới tham chiếu đổi theo. Chọn đoạn tốc độ cố định trước khi dùng phép thử.",
+  "steps": [
+    {
+      "action": "Bật click. Nếu có phím, chọn kênh nhạc cụ thử và chức năng Record chỉ cho nốt MIDI. Xác nhận không thu mic, ghi một lượt rồi dừng. Hoặc gõ trực tiếp và ghi ba mốc bằng tai.",
+      "check": "Giữ lượt chưa nắn. Có đủ vị trí đầu, giữa, cuối với cùng loại cú.",
+      "undo": "Nếu đã tự căn lưới khi thu, không dùng lượt đó để suy ra độ trôi. Làm lượt gõ trực tiếp."
+    },
+    {
+      "action": "Trong Piano roll phóng lớn lần lượt ba mép trái và so vạch phách tương ứng. Với lượt tay, ghi sớm, trễ, gần trùng hay chưa chắc.",
+      "check": "Mô tả độ lệch tăng, ổn định hay có một điểm bất thường.",
+      "undo": "Nếu chọn nhầm phách, đếm lại từ đầu ô. Không so hai nốt có cách nhấn khác nhau."
+    },
+    {
+      "action": "Trên bản sao thử dời cả nhóm vừa đủ bù ở đầu, hoặc gõ lại sau một lần đếm vào rõ. So giữa và cuối, thử cả khi gõ tay không nghe tiếng đàn ảo.",
+      "check": "Nếu cuối vẫn lệch tăng, sửa đầu chưa đủ. Nếu chỉ nghe trễ qua phần mềm, ghi nghi vấn đường nghe.",
+      "undo": "Hoàn tác dịch nhóm. Khi không có bản ghi, không báo số mili giây."
+    }
+  ],
+  "checkpoint": "Chỉ ra một dự đoán có thể bác bỏ lý do bạn chọn. Ví dụ dời đầu xong mà cuối vẫn trượt thì lỗi không chỉ ở điểm vào.",
+  "compare": "Không đổi tempo, nguồn hay độ dài giữa hai lượt đầu. Tách phép kiểm đường nghe thành lượt riêng. Dừng sau khi có xu hướng lặp hoặc xác định chưa đủ dữ liệu.",
+  "vary": "Gõ câu dài gấp đôi. Giữ cách đếm vào cũ rồi thử đổi riêng cách chia nhỏ bên trong.",
+  "problems": [
+    {
+      "sign": "Mọi mốc cùng trễ",
+      "test": "So tay trực tiếp với tiếng đàn ảo, rồi nghe bản ghi phát lại.",
+      "remedy": "Nếu chỉ đường nghe trễ, ghi điều kiện và thử đầu nghe có dây sẵn có nếu tiện. Không kéo hàng loạt nốt bù khi chưa rõ."
+    },
+    {
+      "sign": "Cuối ngày càng sớm",
+      "test": "Xem đầu có ổn không, giữa đã sớm chưa. Đếm thêm phần nhỏ qua chỗ trống.",
+      "remedy": "Làm lượt ngắn hơn cùng BPM rồi tăng độ dài. So mốc cuối mới thay vì hạ tốc độ để báo cải thiện."
+    },
+    {
+      "sign": "Không nghe hướng nhất quán",
+      "test": "So lại ba cú cùng chức năng, bỏ đoạn có đổi tempo hoặc fill.",
+      "remedy": "Thu thêm một lượt tự nguyện hoặc ghi chưa chắc. Không lấy một cú lạc làm kết luận cho cả câu."
+    }
+  ],
+  "hints": [
+    "Độ lệch đang giữ nguyên hay tích lũy?",
+    "So đầu, giữa, cuối bằng cùng mốc rồi gõ tay không qua đàn ảo.",
+    "Trên bản sao bù riêng điểm vào cho cả nhóm. Nếu cuối vẫn lệch, hoàn tác và thử chia nhỏ khi gõ lại."
+  ],
+  "assignment": "Ghi một lượt có ba mốc và thử một sửa có căn cứ. Tách trôi, lệch cố định và giới hạn đường nghe. Chứng minh bằng lượt thứ hai hoặc giải thích điều chưa đo.",
+  "output": "Giữ hai lượt cá nhân và nhật ký ba mốc. Nếu có MIDI, ghi PPQ hoặc đơn vị đã dùng. Tự khai khi chỉ nghe bằng tay.",
+  "evidence": [
+    "Đầu, giữa, cuối ở lượt gốc và đơn vị hoặc hướng nghe",
+    "Kết quả thử lần hai và cách loại trừ trễ đường nghe"
+  ],
+  "marker": "Mốc nghe · vị trí đầu tiên xu hướng thay đổi",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ không đo được thời gian từ phím đến loa. Hướng nghe bằng tay không phải số đo MIDI. Ba điểm gợi giả thuyết, chưa chứng minh nguyên nhân.",
+  "recheck": "Thử bù cùng một lượng ở đầu rồi đối chiếu cuối câu. Tách kiểm nghe trực tiếp khỏi bản qua nhạc cụ.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đọc xu hướng",
+      "levels": [
+        "Kết luận từ một cú",
+        "Nhận ra một hướng",
+        "So ba mốc, phân biệt trôi và lệch đều",
+        "Nhận ngoại lệ có đổi tempo hoặc trễ thiết bị"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Chọn phép sửa",
+      "levels": [
+        "Căn toàn câu ngay",
+        "Thử dời điểm vào",
+        "Dự đoán và kiểm lại hai vị trí khác",
+        "Đổi độ dài câu, bác bỏ được một nguyên nhân cạnh tranh"
+      ]
+    }
+  ],
+  "recall": "Ghi lượt dài hơn với cách đếm vào khác. So ba mốc và chọn dời điểm đầu hay tập giữ tốc độ.",
+  "week": "Khi đổi tiếng nhạc cụ, bạn nghe chậm dần nhưng vị trí sự kiện tương tự. Thiết kế phép thử tách đầu âm chậm, trễ nghe và độ trôi thật.",
+  "onward": "Nếu chỉ cú sát biên bị sai, chuyển sang F01.08 kiểm vùng lặp.",
+  "source": "FL Studio Online Manual · Piano roll, Audio Settings. Không yêu cầu chỉnh driver hoặc bộ đệm.",
+  "review": "Trễ đều không có nghĩa chậm dần. Ba mốc và lượt tay trực tiếp kiểm giả thuyết trước khi quyết định luyện hay sửa điểm vào.",
+  "version": 91
+}

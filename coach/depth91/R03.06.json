@@ -1,0 +1,108 @@
+{
+  "id": "R03.06",
+  "problem": "Một bên muốn đoạn đầu nghe to ngay, bên kia muốn giữ cú bật khi vào điệp khúc. Sau khi cân mức, điều họ cùng cần còn lại là gì?",
+  "input": "Một bản riêng có đoạn nhẹ và đỉnh rõ, hai vai góp ý giả định. Ghi nơi nghe và mục tiêu chung trước khi sửa.",
+  "alternative": "Không có limiter ngoài thì thử chỉnh từng điểm nổi bằng mức clip hoặc automation trên bản phụ. Ghi phương pháp, tránh gọi đó là phép đo loa đích.",
+  "minutes": [
+    4,
+    14,
+    22
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.01",
+      "why": "So mức và tương phản ở đúng vùng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.03",
+      "why": "Giữ gốc cho hai phép sửa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Giữ đỉnh không vượt giới hạn có bảo đảm cú đánh còn cảm giác bật khi mức trung bình tăng không?",
+  "explain": "Khoảng cách giữa phần nhẹ và mạnh có thể thay đổi khác với độ nổi của đầu tiếng. Hai người nghe có thể nói về hai thang thời gian khác nhau.",
+  "principles": [
+    "So cú đánh với phần thân ngay sau nó, rồi so bước từ câu nhỏ sang đoạn lớn. Một con số toàn tệp không tách được hai việc.",
+    "Dùng mức trung bình và đỉnh tại cùng cửa sổ để đặt câu hỏi. Hiệu giữa đỉnh và RMS là một chỉ dấu về dạng tín hiệu ở cửa sổ đó, không đo cảm xúc hay tự chọn bản tốt."
+  ],
+  "example": "Ví dụ cần nghe được lời đầu khi mở nhỏ. Bản kiểm đỉnh mạnh giúp nâng phần nhỏ nhưng làm cú vào bẹt. Hướng khác dọn lớp che trước câu và để đỉnh như cũ. Nếu cả hai đều rõ lời, so lại cú vào ở cùng mức rồi mới chọn.",
+  "exception": "Nếu hai mục đích thật sự dành cho hai nơi phát, hai bản ghi đúng nơi dùng có thể hợp lý hơn một thỏa hiệp. Kiểm được phép giao thêm và thời gian trước khi đề xuất.",
+  "steps": [
+    {
+      "action": "Tạo hai nhánh cùng gốc. Định nghĩa điều cả hai bên cần, thiết kế A ưu tiên tương phản và B kiểm đỉnh nhiều hơn. Không để quá mức khi xuất.",
+      "check": "Hai nhánh có lý do riêng ở phần nhỏ lẫn cú vào.",
+      "undo": "Nếu chỉ khác fader tổng, quay lại thiết kế quan hệ giữa các phần."
+    },
+    {
+      "action": "Chọn WAV trong sổ, mở phần đo mức của từng bản. Đo cùng vùng chứa cú vào, ghi đỉnh và RMS rồi nghe cả đoạn khi giảm bên lớn hơn để cân.",
+      "check": "Ghi riêng số đo gốc với mức đã bù khi nghe. So cả chỗ trước đỉnh.",
+      "undo": "Nếu số đo là của cửa sổ cũ, kiểm giây đầu và độ dài, đo lại cả hai trước khi ghi."
+    }
+  ],
+  "checkpoint": "Điều gì sẽ làm bạn thay đổi đề nghị khi hai bản có số đo gần nhau mà câu đầu nghe rõ khác hẳn?",
+  "compare": "Nghe hai bản cùng mức ở chỗ lời rồi qua đoạn lớn. Đổi thứ tự và thử mức nhỏ. Tách điều chung đạt được khỏi tác dụng phụ, ưu tiên theo nơi dùng thực tế đã nêu.",
+  "vary": "Đổi bên cần nổi thành người muốn nhạc chạy dưới lời nói. Xét lại quyết định nào cần duyệt và có cần hai đầu ra không.",
+  "problems": [
+    {
+      "sign": "Bản mạnh chỉ hơn ở mức gốc",
+      "test": "Cân mức rồi nghe riêng đà vào.",
+      "remedy": "Nếu ưu thế mất và cú vào yếu hơn, thử xử lý điểm nhô thay cho cả đoạn rồi so lại."
+    },
+    {
+      "sign": "Số đo gần nhau nhưng nghe khác",
+      "test": "Kiểm vùng có cùng phần im và đúng cùng cú không.",
+      "remedy": "Căn lại cửa sổ, nghe đầu và thân riêng. Nếu vẫn khác, ghi giới hạn thay vì ép số giải thích hết."
+    }
+  ],
+  "hints": [
+    "Điểm chung hai bên muốn theo được là gì?",
+    "Một bên nghe đỉnh hay đang so hai đoạn?",
+    "Tạo một hướng bảo vệ cú vào và một hướng bảo vệ câu nhỏ, cân mức rồi nghe lại."
+  ],
+  "assignment": "Tự thiết kế hai phương án cho góp ý trái hướng “to ngay” và “giữ động học”. Xác định mục tiêu chung, so ở hai thang thời gian và đề nghị một bản hoặc hai bản có điều kiện. Ghi điều phải đánh đổi.",
+  "output": "Cặp WAV cùng vùng có phần nhẹ và đỉnh. Ghi cửa sổ đo, kết quả nghe và quyết định theo nơi dùng.",
+  "evidence": [
+    "Hai vai, điều chung và xung đột",
+    "Cách xử lý, vùng và số đo từng bản",
+    "Cú vào, bước chuyển sau cân mức và đề nghị"
+  ],
+  "marker": "Mốc nghe · câu nhẹ và cú đánh đầu tiên của đoạn lớn",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Số đo trên một đoạn không thay thế việc mở toàn bài và không xác nhận người đề nghị đã chấp thuận.",
+  "recheck": "Chọn lại cặp, ghi đúng mốc và thời lượng đo, thử đi từ đoạn lớn về nhỏ rồi đối chiếu quyết định.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Hai thang tương phản",
+      "levels": [
+        "Chỉ ghi bản to hơn",
+        "Có nghe cú vào",
+        "Tách cú với thân và đoạn nhẹ với đoạn lớn sau cân mức",
+        "Nhận ra giới hạn của cửa sổ đo mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Phương án cho hai bên",
+      "levels": [
+        "Theo người nói sau",
+        "Có hai lựa chọn thiếu mục đích",
+        "Đề nghị theo điểm chung và chi phí cụ thể",
+        "Biết tách đầu ra khi đổi nơi nghe"
+      ]
+    }
+  ],
+  "recall": "Đổi xung đột thành tiếng gõ cần bật nhưng nền cần đều. Tạo hai hướng, so mức ở cú gõ và cả đoạn rồi chọn.",
+  "week": "Giọng cần lùi mà lời vẫn rõ. Không đổi mức toàn kênh giọng. Viết hai lời giải, đo cùng vùng, nghe cả chữ lẫn khoảng cách và ghi giới hạn nhận xét.",
+  "onward": "R03.07 xét khi nào thêm một bản riêng đã vượt thỏa thuận ban đầu.",
+  "source": "Nguồn tự làm và hai ý kiến giả định. Số đo lấy từ WAV do bạn chọn.",
+  "review": "Mục tiêu là quyết định nghệ thuật có căn cứ dưới ràng buộc thật của đề, không lấy điểm lớn nhất.",
+  "version": 91,
+  "measure": "levels",
+  "creation": "Tạo hai bản giải quyết ưu tiên đối nghịch, kiểm đầu tiếng lẫn bước chuyển rồi chọn một hoặc tách hai đầu ra theo mục đích."
+}

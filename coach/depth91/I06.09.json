@@ -1,0 +1,112 @@
+{
+  "id": "I06.09",
+  "problem": "Mở vang đúng từ cuối để dẫn sang đoạn mới. Nghe từ đầu thì đẹp, nhưng phát từ giữa lại ướt cả câu sau. Cần một chuyển cảnh có thể phát lại từ nhiều điểm.",
+  "input": "Một tham số gửi tới đường hiệu ứng đã kiểm, đoạn trước và đoạn sau có thể phát liên tục. Lưu bản riêng và ghi giá trị ban đầu.",
+  "alternative": "Chưa có vang thì dùng mức của một lớp nền trên insert riêng. Nếu chưa tự động hóa được, vẽ ý định trên giấy và ghi chưa xác nhận khi tua.",
+  "minutes": [
+    5,
+    14,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.06",
+      "why": "Tách gửi và trả.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.08",
+      "why": "Xác định điểm phải rõ khi chuyển cảnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đưa nút gửi về thấp có dập ngay phần vang đã sinh không? Hạ kênh về có giống thế không?",
+  "explain": "Đóng gửi chặn âm mới đi vào, phần vang cũ có thể còn tan. Hạ kênh về làm nhỏ ngay cả phần đang phát và tác động các nguồn dùng chung.",
+  "principles": [
+    "Automation ghi cách một điều khiển đổi theo thời gian. Automation Clip đặt các điểm và đường nối giữa chúng trong Playlist. Độ cao điểm quyết định giá trị điều khiển, hình đường quyết định lúc và tốc độ thay đổi.",
+    "Một đoạn có bốn việc cần chỉ rõ. Xác lập nền trước chuyển, bắt đầu rời nền, đạt trạng thái mới và giữ hoặc quay về. Đặt điểm ở cả hai phía giúp tránh đoạn dốc dài ngoài ý. Tua giữa câu có thể bỏ mất nguồn âm từng kích phần vang trước đó."
+  ],
+  "example": "Chỉ muốn tiếng đáp cuối đi xa. Tăng send ngay trên phần đuôi, trả về trước chữ mới. Nếu nghe từ giữa không còn đuôi nhưng nút vẫn đúng, phát sớm hơn để có nguồn kích. Nếu nút sai mới kiểm đường điều khiển.",
+  "exception": "Muốn cả căn phòng biến mất đột ngột để tạo khoảng lặng, đóng send có thể không đủ. Cân nhắc điều khiển riêng phần về nếu mọi nguồn trên đó đều phải dừng.",
+  "steps": [
+    {
+      "action": "Trên bản sao trong Mixer đặt send ở mức nền đã nghe. Nhấp phải điều khiển gốc và chọn Create automation clip. Tìm clip điều khiển trong Playlist, kiểm nó ứng với đúng nguồn.",
+      "check": "Khi sửa thử một điểm rồi phát, đúng nút chuyển động. Không đổi nguồn dùng chung khác.",
+      "undo": "Nếu nhầm nút, hoàn tác và chọn lại send của nguồn đang xét thay vì fader return."
+    },
+    {
+      "action": "Đặt điểm giữ mức trước và tại lúc rời nền. Thêm điểm đạt mức mong muốn, điểm quay về rồi giữ mức sau chuyển. Kéo từng điểm khi nghe cả câu, tránh bước nhảy ngoài ý.",
+      "check": "Mức trước đoạn không tự trôi. Cử động chỉ xảy ra trong vùng chọn.",
+      "undo": "Nếu đầu câu cũng đổi, kiểm đường nối từ điểm xa trước đó và thêm mốc cùng giá trị sát vùng cần giữ."
+    },
+    {
+      "action": "Chạy từ trước câu, giữa đường chuyển rồi sau điểm trả. Ghi vị trí thật của nút và nghe đuôi khi có đủ âm kích.",
+      "check": "Tách sai trạng thái nút khỏi khác biệt do thiếu phần vang trước điểm tua.",
+      "undo": "Nếu nút bị giành lại, tìm clip trùng, điều khiển đã liên kết hoặc dữ liệu tự động khác trên cùng tham số. Tắt từng nguồn điều khiển trên bản sao."
+    }
+  ],
+  "checkpoint": "Tua qua từ đã gửi thấy im đuôi nhưng nút đúng. Trước khi vẽ lại đường, cần phát từ mốc nào?",
+  "compare": "So bản cố định với bản chuyển ở cùng độ lớn trước đoạn và cùng điểm xuất phát. Dừng khi nghe rõ đổi cảnh nhưng không nghe thấy bước nhảy ngoài ý ở hai biên.",
+  "vary": "Thử đưa hiệu ứng lên sớm hơn một chút, giữ giá trị đỉnh như cũ. So cảm giác chuẩn bị và độ rõ chữ ngay trước.",
+  "problems": [
+    {
+      "sign": "Từ đầu bài đã nhiều vang",
+      "test": "Theo nút gửi trước mốc đầu tiên và kiểm giá trị khi bắt đầu phát.",
+      "remedy": "Thiết lập trạng thái nền rõ từ đầu trên bản thử, kiểm lại sau khi lưu và mở."
+    },
+    {
+      "sign": "Tua vào giữa nghe khô",
+      "test": "So giá trị nút và phát lại từ trước âm kích.",
+      "remedy": "Nếu chỉ thiếu đuôi đã qua, giữ đường và ghi mốc phát chuẩn. Nếu nút sai, dò điều khiển trùng."
+    },
+    {
+      "sign": "Thấy đường chạy nhưng không nghe",
+      "test": "Kiểm return có tín hiệu và câu còn phát lúc gửi tăng không.",
+      "remedy": "Đưa vùng tăng vào đúng phần âm có ích rồi nghe từ trước câu. Bỏ chuyển động nếu không có vai trò."
+    }
+  ],
+  "hints": [
+    "Bạn đang mở cửa vào hay hạ toàn phần về?",
+    "Nhìn nút ở cùng thời điểm khi phát từ hai nơi khác nhau.",
+    "Giữ hai điểm biên ở mức nền và tạo một lần đổi nhỏ nằm trọn trong câu có âm."
+  ],
+  "assignment": "Tạo chuyển cảnh bằng đúng một tham số. Chứng minh giữ được trạng thái ngoài vùng, so hai điểm bắt đầu phát và phân biệt thiếu âm kích với sai đường điều khiển.",
+  "output": "Lưu project mới có Automation Clip được đặt tên theo nguồn và điều khiển, kèm mốc phát chuẩn để kiểm sau khi mở.",
+  "evidence": [
+    "Tham số, lý do và các điểm giữ trước sau",
+    "Vị trí nút khi tua, phần nghe khác và cách kiểm lại"
+  ],
+  "marker": "Mốc nghe · đầu chuyển, đỉnh chuyển và sau khi trả mức",
+  "media": "optional",
+  "required": [],
+  "limit": "Giá trị nút giống nhau không tái tạo bộ nhớ của vang hoặc delay nếu không phát phần trước.",
+  "recheck": "Mở lại project, bắt đầu sau điểm trả rồi phát trọn từ câu trước. So đúng vị trí nút và âm đầu đoạn mới.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giới hạn chuyển động",
+      "levels": [
+        "Cả bài trôi",
+        "Tạo được clip",
+        "Giữ được hai phía và chỉ đổi đúng nút",
+        "Kiểm liên kết trùng và trạng thái sau mở lại"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Dò lỗi khi tua",
+      "levels": [
+        "Vẽ lại theo cảm giác",
+        "Thử hai vị trí",
+        "Phân biệt trạng thái tham số và đuôi cũ",
+        "Chọn đúng điều khiển khi nhiều nguồn chung return"
+      ]
+    }
+  ],
+  "recall": "Làm một lớp đệm lùi trong một câu rồi trở lại. Kiểm khi tua vào giữa, so với thay đổi có đuôi và xác nhận mức cũ sau câu.",
+  "week": "Tạo cảm giác thu hẹp trước cao trào bằng một tham số khác. Giữ rõ tín hiệu dẫn khi gộp mono và kiểm việc nghe từ giữa có làm hiểu sai chuyển động không.",
+  "onward": "Dùng một đường chuyển đã kiểm cho bài độc lập I06.10.",
+  "source": "Image-Line về Automation Clips trong Playlist và điều khiển gốc của Mixer.",
+  "review": "Kiểm cả nút và tín hiệu có trước khi tua, không quy mọi khác biệt cho lỗi tự động hóa.",
+  "version": 91
+}

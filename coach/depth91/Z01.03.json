@@ -1,0 +1,101 @@
+{
+  "id": "Z01.03",
+  "problem": "Hai thư mục đều có tệp mang tên giống nhau. Hãy tìm lại đúng tiếng sau khi đóng cửa sổ duyệt.",
+  "input": "Một hoặc hai WAV ngắn của bạn, âm lượng đã hạ. Chỉ thao tác trên bản sao.",
+  "alternative": "Nếu Browser chưa hiện thư mục, dùng Windows Explorer. Thiếu mic có thể dùng hai bản xuất thử từ nguồn sẵn có được phép.",
+  "minutes": [
+    3,
+    8,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.01",
+      "why": "Dừng phát và nhận đầu nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.02",
+      "why": "Nhận diện thư mục cha.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nghe được một tiếng trong Browser rồi bấm Play mà im. Tệp đã hỏng hay bạn mới chỉ nghe thử?",
+  "explain": "Nghe thử đọc tệp trực tiếp. Play cần nội dung đặt trong bài hoặc lệnh phát mẫu. Chưa đặt gì thì không thể kết luận hỏng.",
+  "principles": [
+    "Browser là khung duyệt nguồn. Nhánh là thư mục, mục con có thể là một tệp. Đường dẫn trả lời tệp nằm ở đâu, không trả lời nó có được phép dùng hay không.",
+    "Nghe lúc tiếng xuất hiện rồi nghe nó tắt. Đầu có thể bén hoặc mềm, đuôi có thể ngắn hoặc kéo dài. Để ý độ ngân sau phần rõ nhất, đừng chỉ chọn tiếng to hơn."
+  ],
+  "example": "Hai tệp cùng tên, một tắt ngay, một còn vang. Nghi bản đã cắt nằm ở thư mục thử. Nghe luân phiên ở mức vừa, ghi tên thư mục có đuôi ngắn. Đóng nhánh, mở lại theo ghi chú, nghe đúng chỗ tắt rồi mới chọn.",
+  "exception": "Nếu hai bản sao thực sự giống nhau thì tai không phân biệt được. Ưu tiên bản có hồ sơ nguồn rõ và đường dẫn ổn định.",
+  "steps": [
+    {
+      "action": "Mở Browser, bung nhánh chứa WAV hoặc đến thư mục bằng Explorer. Chọn tệp để nghe thử ở mức nhỏ.",
+      "check": "Nghe đầu và đuôi, ghi thư mục cha cùng tên tệp.",
+      "undo": "Nếu không phát thử tự động, mở bản sao bằng trình phát tại máy rồi dừng."
+    },
+    {
+      "action": "Thu nhánh lại. Đọc ghi chú và tìm tệp lần nữa mà không dùng danh sách gần đây.",
+      "check": "Đúng cả tên thư mục và dấu hiệu âm. Playlist chưa tự có clip mới.",
+      "undo": "Nếu sai đuôi, kiểm tệp trùng tên ở nhánh bên cạnh, không đổi tên tệp đang được dự án dùng."
+    }
+  ],
+  "checkpoint": "Nếu nhắm mắt không nhận lại được tiếng, bằng chứng nào còn dùng được? Hãy kiểm vị trí trước khi gắn nhãn.",
+  "compare": "Giữ cùng đầu nghe và để tiếng trước tắt hết. Đổi thứ tự và so cả đầu lẫn đuôi. Chốt khi tìm lại đúng tệp hai lần.",
+  "vary": "Chọn một tiếng có đuôi phù hợp khoảng nghỉ ngắn thay vì ưu tiên đầu rõ.",
+  "problems": [
+    {
+      "sign": "Browser không có thư mục",
+      "test": "Tìm đúng tệp trong Explorer để tách lỗi đường dẫn với mục chưa hiện.",
+      "remedy": "Dùng tệp từ Explorer và xác minh phát được, đừng di chuyển cả thư mục nguồn."
+    },
+    {
+      "sign": "Hai tiếng nghe như nhau",
+      "test": "Nghe rời từng tệp đến hết, kiểm thời lượng và thư mục.",
+      "remedy": "Nếu vẫn trùng, ghi không phân biệt bằng tai và chọn bằng nguồn đã biết. Không suy quyền từ tên."
+    }
+  ],
+  "hints": [
+    "Bạn nhớ tên tệp hay cả nơi đặt nó?",
+    "Nghe hết đuôi từng bản riêng rồi so thư mục cha.",
+    "Thu nhánh Browser, mở lại theo đường dẫn đã ghi và thử tệp trong Explorer."
+  ],
+  "assignment": "Tìm một tiếng dùng được cho bài riêng giữa các bản gần giống. Chứng minh lần tìm lại và giải thích chọn bằng tai hay bằng nguồn.",
+  "output": "Ghi tên tương đối, xuất xứ và dấu hiệu chọn trong sổ, giữ nguyên nguồn gốc.",
+  "evidence": [
+    "Thư mục, tên WAV và căn cứ được dùng"
+  ],
+  "marker": "Mốc nghe · đầu tiếng và lúc đuôi tắt",
+  "media": "optional",
+  "required": [],
+  "limit": "Không kiểm quyền hay đọc Browser. Cùng tên không bảo đảm cùng mẫu.",
+  "recheck": "Mở lại bằng đường dẫn rồi so phần đuôi khi nghe riêng.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tìm lại nguồn",
+      "levels": [
+        "Chỉ nhớ tên",
+        "Tìm lại khi được chỉ nhánh",
+        "Mở lại đúng tệp từ thư mục và ghi nguồn",
+        "Xử lý được hai nhánh có tên trùng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận dấu hiệu",
+      "levels": [
+        "Chỉ chọn tiếng lớn",
+        "Mô tả một đầu âm",
+        "So cả đuôi và nêu giới hạn tai nghe",
+        "Đổi chức năng và bảo vệ cách chọn khác"
+      ]
+    }
+  ],
+  "recall": "Ở thư mục khác, tìm lại một tiếng có đầu mềm mà không dựa vào tên gợi ý.",
+  "week": "Một dự án thử trỏ tới bản dài nhưng cần bản cắt ngắn. Xác định đúng nguồn thay và cách kiểm mà không phá liên kết cũ.",
+  "onward": "Mang bản sao đã chọn sang Channel Rack tại Z01.04.",
+  "source": "Image-Line · Browser, Channel Rack. Phát thử phụ thuộc thiết lập.",
+  "review": "Nghe thử khác đặt clip. Học viên dùng đuôi và thư mục để quyết định khi tên trùng.",
+  "version": 91
+}

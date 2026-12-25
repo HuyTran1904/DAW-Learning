@@ -1,0 +1,112 @@
+{
+  "id": "I03.07",
+  "problem": "Điệp khúc đầu làm bạn muốn nghe lại, nhưng tới lần cuối mọi thứ đã quen. Hãy tìm điều có thể để dành thay vì làm lần cuối to hơn.",
+  "input": "Bản phối của bạn có ít nhất hai lần trở lại cùng một ý, vùng chuyển trước lượt cuối và bản gốc đã lưu.",
+  "alternative": "Nếu chỉ có một nguồn, thử giới hạn âm vực hoặc nhịp ở lượt đầu rồi trả lại ở lượt cuối. Nếu chỉ có bản tổng, phác dự đoán và làm thử trên project tách được.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.06",
+      "why": "Giữ bước đi tiếp sau phiên khúc hai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.07",
+      "why": "Dùng khoảng trống trước cửa vào.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có phải cách duy nhất làm lần cuối đáng chờ là thêm một lớp chưa từng xuất hiện?",
+  "explain": "Không. Cùng một tài nguyên trở lại sau khi vắng cũng có thể đổi chức năng. Hãy xác định cảm giác muốn dành cho cuối trước khi chọn thứ để giữ lại.",
+  "principles": [
+    "Tài nguyên phối khí có thể là vùng cao, một kiểu nhấn, độ ngân hoặc chính khoảng im. Nếu đầu bài đã dùng hết một kiểu tương phản, việc lặp nguyên ở cuối có thể chỉ xác nhận điều tai đã biết.",
+    "Tách sức mạnh tại một thời điểm khỏi đường đi tới đó. Cùng một bản cuối nghe sau một đoạn dày liên tục có thể mệt hơn sau một đoạn vừa rút vai. Vì vậy cần kiểm theo thứ tự cả bài."
+  ],
+  "example": "Câu cao được nhân ở cả hai điệp khúc. Thử để lượt đầu chỉ một đường rõ, lượt cuối giữ nguyên bản nhân. Nếu khi nghe toàn bài, lượt đầu còn dễ nhớ và lần cuối mới có cảm giác vượt lên, giữ bản dành lại. Nếu mở mất nhận diện, thử dành kiểu nhấn khác.",
+  "exception": "Một bản kể chuyện đặt đỉnh ngay đầu rồi dần thu vào có thể cần lần cuối thân mật hơn. Khi ấy bớt hoạt động lúc kết là một đích có lý do.",
+  "steps": [
+    {
+      "action": "Trong Playlist ghi mốc hai lần trở lại, nghe riêng mỗi lượt rồi phát liền. Ghi điều tai đã nhận đủ ở lần đầu và điều muốn nghe mới ở cuối.",
+      "check": "Chọn được một yếu tố có thể cất mà không xóa ý chính.",
+      "undo": "Nếu không tách lớp được, chọn một nhấn hoặc một vùng cao trên bản sao phần tự viết."
+    },
+    {
+      "action": "Lưu A giữ hiện trạng, B chỉ trì hoãn yếu tố ấy khỏi lượt đầu. Giữ nguyên lượt cuối và mức đầu ra, phát cả hành trình.",
+      "check": "Nhận ra nếu cùng một lần cuối nay có sức nặng khác dù dữ liệu ở đó không đổi.",
+      "undo": "Nếu lượt đầu nhạt, cất ít hơn hoặc trả yếu tố chính và thử tài nguyên khác."
+    },
+    {
+      "action": "Thử thêm phương án giữ lượt đầu nhưng rút hoạt động trước lần cuối. Đổi thứ tự nghe sau khi nghỉ.",
+      "check": "Phân biệt lợi ích do tiết chế từ sớm với do khoảng thở gần đích.",
+      "undo": "Nếu chỉ thấy mệt sau nhiều lần chỉnh, nghỉ rồi kiểm lại một lượt trọn trước khi sửa tiếp."
+    }
+  ],
+  "checkpoint": "Lượt đầu mất điều gì khi bạn cất tài nguyên? Nếu nó mất cả lý do để nhớ, chi tiết nào ít thiết yếu hơn có thể thay thế?",
+  "compare": "Giữ cùng đoạn cuối làm đối chứng, nghe từ đầu mỗi bản ở mức ổn định. Chấm riêng sức hút lượt đầu, mức chờ và khả năng theo ý khi tới cuối.",
+  "vary": "Đảo hướng, đặt đỉnh sớm và thử làm lần về cuối như lời nhắc gần hơn bằng một thay đổi vai.",
+  "problems": [
+    {
+      "sign": "Đầu yếu sau khi rút",
+      "test": "Thử nhắc nét nhận diện ngay sau lượt đầu rồi so với A.",
+      "remedy": "Trả phần giúp nhớ, cất chỉ một dấu nhịp hoặc vùng chưa cần tới."
+    },
+    {
+      "sign": "Cuối vẫn mệt",
+      "test": "Nghe riêng lần cuối rồi nghe cả phần trước. Nếu riêng ổn, kiểm độ dày liên tục.",
+      "remedy": "Rút một câu trùng chức năng hoặc chừa một nhịp nghỉ trên bản thử, không tăng mức."
+    },
+    {
+      "sign": "Không nghe khác khi trì hoãn",
+      "test": "Kiểm hai nhánh có đang phát cùng pattern đã sửa và còn lớp khác nhân nét đó không.",
+      "remedy": "Tách đúng phiên bản và nghe lại. Nếu khác biệt không đáng kể, chọn mục tiêu cuối khác."
+    }
+  ],
+  "hints": [
+    "Thứ bạn đang dành lại có cần để người nghe nhớ bài ngay từ đầu không?",
+    "So cùng lượt cuối sau hai hành trình khác nhau.",
+    "Giữ nguyên đích, cất đúng một vai ở lượt đầu và thử tiếp bản chỉ bớt ở ngay trước lượt cuối."
+  ],
+  "assignment": "Thiết kế đường tới lần trở về cuối có chức năng khác lần đầu. So hai phương án dùng cùng vật liệu, bảo vệ cả sức hút ban đầu và đích cuối mà không dựa vào tăng mức.",
+  "output": "Lưu hai nhánh phối, ghi yếu tố để dành hoặc rút và mốc hai lần trở lại. Có thể nộp đoạn nghe minh họa, giữ cả bài để tự kiểm.",
+  "evidence": [
+    "Ý định của hai lượt và tài nguyên được phân phối lại",
+    "Kết quả nghe riêng, nghe trọn và tổn thất ở lượt đầu"
+  ],
+  "marker": "Mốc nghe · lần nhận diện đầu và lúc ý chính trở lại cuối",
+  "media": "optional",
+  "required": [],
+  "limit": "Một đoạn cắt quanh đích không thể kiểm sức chờ tích lũy của toàn bài. Ghi điều kiện và thứ tự nghe.",
+  "recheck": "Ngày sau nghe bản đã loại trước, ghi lúc muốn nghe lại và lúc bắt đầu mệt, so với mốc đã dự đoán.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe lực theo hành trình",
+      "levels": [
+        "Chỉ nghe đoạn cuối",
+        "Tìm một đỉnh",
+        "Phân biệt nghe riêng với sau lần đầu",
+        "Tách mệt do lặp lúc sửa khỏi mật độ của bài"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Dành chỗ phát triển",
+      "levels": [
+        "Đẩy mức",
+        "Bớt một lớp",
+        "Giữ lý do nhớ từ đầu và đổi nhiệm vụ lần cuối",
+        "Đổi cách phân phối khi cần đặt đỉnh sớm"
+      ]
+    }
+  ],
+  "recall": "Thử giữ vùng cao cho cuối ở một bài khác. So với bản dùng từ đầu, ghi ảnh hưởng lên nét đầu tiên người nghe nhớ.",
+  "week": "Tạo một hành trình đạt đỉnh sớm rồi trở về gần gũi hơn. Dùng hai cách giảm hoạt động, kiểm câu cuối còn đủ quan trọng khi nghe trọn.",
+  "onward": "Giữ một dấu chung để nối hai vùng tương phản ở I03.08.",
+  "source": "So hai phiên bản cùng phần đích, thay bối cảnh trước đích trên Playlist.",
+  "review": "Một lần về cuối khác chức năng có thể nhỏ hơn. Kiểm chi phí đặt lên lượt đầu và mạch cả bài.",
+  "version": 91
+}

@@ -1,0 +1,97 @@
+{
+  "id": "P02.04",
+  "problem": "Đang chia đôi, bạn chuyển sang chia ba rồi hụt ngay phách đầu đoạn sau. Bạn đếm ba lần chạm hay ba khoảng?",
+  "input": "Hai vùng cạnh nhau trong dự án tập, cùng nhịp và tốc độ, có click hoặc lớp đánh dấu phách rõ.",
+  "alternative": "Dùng chân giữ phách, gõ tay trên bàn. Không cần ghi MIDI để tự kiểm cách đếm.",
+  "minutes": [
+    4,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P02.03",
+      "why": "Nhận khoảng dài ngắn trong một phách.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tính cả đầu phách này và đầu phách kế là hai trong ba lần chạm, có mấy khoảng giữa ba lần đó?",
+  "explain": "Chỉ có hai khoảng. Để chia ba đều cần ba khoảng bằng nhau, điểm biên bên phải là đầu của phách mới.",
+  "principles": [
+    "Chia đôi đều đặt một điểm bên trong, chia ba đều đặt hai điểm bên trong. Đếm từ biên trái và giao biên phải cho lượt tiếp để không đếm trùng.",
+    "Một cặp swing dài gấp đôi ngắn có thể nằm trên hai vị trí của khung chia ba. Khi gõ đủ cả ba phần, số lần vào khác đi. Nhiều cách lắc còn không theo tỉ lệ đó."
+  ],
+  "example": "Bạn gõ nghe đúng ở giữa câu nhưng dồn hai tiếng khi trở về. Kiểm thấy đã gõ cuối nhóm tại đầu phách kế rồi nhấn thêm lần nữa. Bỏ lần đếm trùng, chân và tay gặp lại được tại biên.",
+  "exception": "Khi câu cần một khoảng nghỉ, không cần phát âm cả ba điểm. Vẫn phải đếm thầm đủ khoảng để không đánh mất phách.",
+  "steps": [
+    {
+      "action": "Trong Playlist cho phát qua hai vùng. Chân theo click đều, tay chia đôi rồi chia ba. Chỉ riêng điểm chân chạm lúc đổi.",
+      "check": "Đếm thầm tiếp được qua vùng cuối mà không đổi tốc độ chân.",
+      "undo": "Nếu tay kéo chân chạy, dừng tay một phách rồi vào lại ở nhịp chậm hơn."
+    },
+    {
+      "action": "Trên bản Piano roll thử, so lưới nửa phách với một phần ba phách. Đặt dấu thử cho từng điểm trong phách cuối rồi đếm tới biên kế.",
+      "check": "Có hai điểm bên trong khi chia ba. Khi trở lại chia đôi, đầu kế chỉ chạm một lần.",
+      "undo": "Nếu thừa một tiếng, kiểm nốt chồng ở biên trước khi dịch cả nhóm."
+    }
+  ],
+  "checkpoint": "Ngừng gõ điểm giữa của nhóm ba, bạn nghe còn mấy lần vào trong phách? Điểm tựa có dịch không?",
+  "compare": "Giữ click, không đổi tốc độ khi qua ranh. So gõ ba phần với cặp dài ngắn rồi tắt click để kiểm trở về.",
+  "vary": "Chèn một đoạn chia ba ngắn ở giữa câu chia đôi. Chọn thời điểm đổi để không che trọng âm lời tự đọc.",
+  "problems": [
+    {
+      "sign": "Ba tiếng đều mà mất đầu ô",
+      "test": "Đếm khoảng giữa các đầu, kiểm lần cuối có trùng biên phải không.",
+      "remedy": "Giao biên ấy cho lượt mới, gõ lại từ phách trước."
+    },
+    {
+      "sign": "Không nghe khác swing",
+      "test": "Gõ đủ ba phần rồi chỉ nhấc tay ở điểm trong đầu tiên. Đếm số đầu âm.",
+      "remedy": "Đưa điểm vừa bỏ trở lại. Nếu bị che, bỏ nền, giữ chân đều rồi ghép sau."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm vạch hay khoảng?",
+    "Đặt ngón tại hai đầu phách, đếm số điểm bên trong.",
+    "Gõ đủ ba phần mà để lần chạm ở biên phải thuộc về phách mới."
+  ],
+  "assignment": "Tự chọn nơi đổi từ hai phần sang ba rồi trở về. Kiểm hai biên khi có và không click, giải thích một chỗ dễ đếm thừa và vì sao chia ba khác cặp lắc.",
+  "output": "Hai mốc đổi, sơ đồ khoảng hoặc ảnh cá nhân lưu riêng và kết quả chân gặp tay.",
+  "evidence": [
+    "Số khoảng, điểm bên trong và biên phải thuộc phách nào",
+    "Kết quả hai ranh lúc bỏ click"
+  ],
+  "marker": "Mốc kiểm · phách trở về sau nhóm ba",
+  "media": "optional",
+  "required": [],
+  "limit": "Đếm đúng trên hình không xác nhận độ đều của tay. Nếu chỉ quan sát lưới, ghi chưa thử gõ.",
+  "recheck": "Gõ từ một phách trước ranh qua hai lượt đổi, để click trở lại sau biên cuối.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chia đúng khoảng",
+      "levels": [
+        "Đếm biên hai lần",
+        "Chia được khi đứng riêng",
+        "Đổi hai chiều không mất đầu",
+        "Giữ mạch dù bỏ phát một phần"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân biệt với swing",
+      "levels": [
+        "Gọi chung là lắc",
+        "Đếm được số tiếng",
+        "Chỉ hai vị trí bên trong và điều xảy ra khi bỏ một điểm",
+        "Giải thích một cặp dài ngắn khác khung ba đều"
+      ]
+    }
+  ],
+  "recall": "Bắt đầu từ chia ba, đổi sang hai trong một vùng ngắn rồi trở lại. Tìm lần đầu tay kéo chân và tự sửa.",
+  "week": "Trên câu khác, thử khoảng nghỉ trong nhóm ba rồi quay về chia đôi khi tiếng chính vào. Kiểm lại không click.",
+  "onward": "Tách vai giữ phách và vai đáp dùng cách chia khác ở P02.05.",
+  "source": "Đếm phân đoạn giữa hai click và kiểm mốc trong Piano roll.",
+  "review": "Ba lần chạm bao gồm cả hai biên chỉ cho hai khoảng. Giao biên cho lượt kế và chọn chỗ trở về.",
+  "version": 91
+}

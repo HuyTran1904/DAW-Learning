@@ -69,6 +69,31 @@ export type Award = {
   reason: string;
   xp: number;
 };
+export type BandReading = {
+  low: number;
+  high: number;
+  percent: number | null;
+  peak_hz: number | null;
+};
+export type BandReport = {
+  start: number;
+  duration: number;
+  spacing: number;
+  bands: Array<BandReading>;
+};
+export type BlindReading = {
+  session: string;
+  focus: string | null;
+  matched: boolean | null;
+  start_a: number;
+  start_b: number;
+  seconds: number;
+  gain_a: number;
+  gain_b: number;
+  targets: string;
+  choices: string;
+  score: number;
+};
 export type Block = {
   skill: string;
   minutes: number;
@@ -232,7 +257,50 @@ export type Day = {
   note: string;
   exports: Array<string>;
 };
+export type DeepLesson = {
+  id: string;
+  version: 91;
+  problem: string;
+  input: string;
+  alternative: string;
+  minutes: Array<number>;
+  prerequisites: Array<Foundation>;
+  predict: string;
+  explain: string;
+  principles: Array<string>;
+  example: string;
+  exception: string;
+  steps: Array<PracticeStep>;
+  checkpoint: string;
+  compare: string;
+  vary: string;
+  problems: Array<Diagnosis>;
+  hints: Array<string>;
+  assignment: string;
+  output: string;
+  evidence: Array<string>;
+  marker: string;
+  objective?: string | null;
+  creation?: string | null;
+  participation?: boolean;
+  measure?: "keys" | "spectrum" | "abx" | "stereo" | "levels" | "manifest" | null;
+  required: Array<"A" | "B" | "C">;
+  media: "none" | "single" | "pair" | "triple" | "revision" | "optional" | "experiment";
+  limit: string;
+  recheck: string;
+  criteria: Array<StudyCriterion>;
+  recall: string;
+  week: string;
+  onward: string;
+  source: string;
+  review: string;
+};
 export type Deliverable = {
+  approach_a?: string;
+  approach_b?: string;
+  code?: string;
+  location?: string;
+  delivery?: string;
   name: string;
   origin: string;
   first: string;
@@ -252,6 +320,11 @@ export type Detail = {
   question: string;
   options: Array<string>;
   review: string | null;
+};
+export type Diagnosis = {
+  sign: string;
+  test: string;
+  remedy: string;
 };
 export type Domain = {
   id: string;
@@ -292,6 +365,11 @@ export type Finding = {
   detail: string;
   check: string;
 };
+export type Foundation = {
+  id: string;
+  kind: "C\u1ea7n thao t\u00e1c" | "N\u00ean bi\u1ebft" | "\u0110\u1ecdc th\u00eam";
+  why: string;
+};
 export type Guidance = {
   listen: string;
   criteria: Array<Criterion>;
@@ -325,6 +403,24 @@ export type Journal = {
   expected: number | null;
   expected_note: string;
 };
+export type KeyReport = {
+  digest: string;
+  ppq: number;
+  tempo_changes: number;
+  rows: Array<KeyRow>;
+};
+export type KeyRow = {
+  track: number;
+  channel: number;
+  pitch: number;
+  start_ms: number;
+  velocity: number;
+  hold_ms: number | null;
+  sustain_ms: number | null;
+  bpm: number;
+  default_tempo: boolean;
+  issue: string;
+};
 export type Lesson = {
   id: string;
   title: string;
@@ -336,6 +432,18 @@ export type Lesson = {
   due: boolean;
   confirmed: boolean;
   reason: string;
+};
+export type LevelReport = {
+  start: number;
+  duration: number;
+  whole: boolean;
+  rms_dbfs: number | null;
+  sample_dbfs: number | null;
+  crest_db: number | null;
+  lufs: number | null;
+  interpolated_dbfs: number | null;
+  peak_time: number | null;
+  rails: number;
 };
 export type Library = {
   resume: string;
@@ -448,6 +556,11 @@ export type Plan = {
 export type Playback = {
   source: "A" | "B" | "X";
   milliseconds: number;
+};
+export type PracticeStep = {
+  action: string;
+  check: string;
+  undo: string;
 };
 export type Profile = {
   kind: string;
@@ -683,6 +796,10 @@ export type StrikeReading = {
   duration: number;
   lane: number;
 };
+export type StudyAnswer = {
+  prompt: string;
+  value: string;
+};
 export type StudyCard = {
   topic: string;
   group: string;
@@ -693,6 +810,11 @@ export type StudyCard = {
   terms?: Array<string> | null;
   daw?: string | null;
   listening?: boolean | null;
+};
+export type StudyCriterion = {
+  axis: number;
+  title: string;
+  levels: Array<string>;
 };
 export type StudyLog = {
   unit: string;
@@ -712,10 +834,15 @@ export type StudyLog = {
   feedback: string;
   timing: string;
   independent: boolean;
+  participant?: "" | "solo" | "scenario" | "collaboration";
   style?: string;
   works?: Array<Deliverable>;
   handover?: string;
   observation?: string;
+  answers?: Array<StudyAnswer>;
+  route?: "learn" | "guide" | "solo";
+  challenge?: "main" | "practice" | "recall" | "week";
+  step?: number;
 };
 export type StudyLogWrite = {
   profile: string;
@@ -778,8 +905,6 @@ export type Unit = {
   id: string;
   module: string;
   mode: number;
-  question: string;
-  method: string;
   level: number;
   legacy: Array<string>;
   prior: string;
@@ -787,10 +912,26 @@ export type Unit = {
   minutes: number;
   goal: string;
   listen: string;
+  legacy_listen?: string | null;
+  legacy_mode?: number | null;
+  question: string;
+  method: string;
   theory: string;
   test: string;
   fix: string;
   transfer: string;
+};
+export type UnitCard = {
+  id: string;
+  module: string;
+  mode: number;
+  level: number;
+  legacy: Array<string>;
+  prior: string;
+  version: number;
+  minutes: number;
+  goal: string;
+  listen: string;
 };
 export type Update = {
   project: string;
@@ -815,6 +956,10 @@ export type WaveProof = {
   seconds: number;
   peak: number;
   rate: number;
+  channels?: 1 | 2 | null;
+  subtype?: string | null;
+  leading_zero?: number | null;
+  trailing_zero?: number | null;
 };
 export type Window = {
   first: string;

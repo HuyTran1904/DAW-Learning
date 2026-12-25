@@ -1,0 +1,122 @@
+{
+  "id": "I01.05",
+  "problem": "Bạn nghe bốn khối hòa âm ổn nhưng cố nhắc lại bè giữa thì nó như biến mất. Tìm một đường đi cho từng bè qua ba lần đổi.",
+  "input": "Bốn vị trí hòa âm liên tiếp trong phần tự viết, ba bè có thể tách và câu chính để nghe lại. Dùng cùng tiếng rõ ở lượt kiểm đầu.",
+  "alternative": "Không có bàn phím MIDI, trong Piano roll dùng chuột chép riêng phần thấp, giữa, cao thành các kênh thử. Có thể dò từng đường bằng một ngón thay vì hát.",
+  "minutes": [
+    6,
+    20,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.09",
+      "why": "Dò chỗ nối gây giật.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.04",
+      "why": "Đọc nốt đáy khi đổi cách xếp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ở lần đổi sau, nốt nằm giữa theo chiều cao có nhất thiết tiếp tục bè giữa ban đầu không?",
+  "explain": "Không khi hai đường vượt nhau hoặc gặp cùng một nốt. Phải theo nguồn và cách nối, không chỉ xếp lại theo cao độ sau mỗi lần đổi.",
+  "principles": [
+    "Một bè là đường âm người nghe có thể theo qua thời gian. Dẫn bè là chọn cách từng đường nối tới khối tiếp theo. Một âm chung có thể đứng yên trong khi các âm khác đi gần, nhảy hoặc nghỉ.",
+    "Hai bè giao cắt khi đổi thứ tự cao thấp. Chúng cũng có thể cùng gặp một nốt rồi tách. Những lúc đó tai dễ gộp hai vai. Tách kênh cho phép thử từng đường, chưa chắc khi ghép tai sẽ theo được cả ba."
+  ],
+  "example": "Bè giữa bước lên và chạm đúng nốt bè cao đang giữ, sau đó nhảy xa. Thử đặt bè giữa ở vị trí khác rồi so với để nó nghỉ lúc trùng. Nếu khoảng nghỉ giúp người nghe nhận ra lần tái nhập và hợp âm vẫn đủ ý, chọn nghỉ.",
+  "exception": "Khi hai đường chủ ý hội tụ để nhấn một điểm, việc nghe thành một tiếng có thể là đích. Hãy kiểm chúng có tách ra rõ khi cần không.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack chuẩn bị ba kênh cùng tiếng, tắt bản gốc. Trong từng Piano roll chép một bè xuyên bốn vị trí, giữ thời gian và lực ban đầu.",
+      "check": "Ghi được ba đường, mỗi đường có nốt hoặc chỗ nghỉ tại cả bốn vị trí.",
+      "undo": "Nếu ghép lại dày bất thường, kiểm bản gốc còn phát hoặc nốt bị chép đôi."
+    },
+    {
+      "action": "Nghe từng bè, dò lại trên phím và đánh dấu bước khó nhất. Ghép từng cặp qua chỗ đó, chỉ lúc hai đường giao hoặc trùng.",
+      "check": "Biết khó do bước của chính bè hay do khó phân biệt khi đi cùng.",
+      "undo": "Nếu mất dấu ngay từ solo, giảm tốc độ thử rồi trở lại tốc độ gốc trước khi chọn."
+    },
+    {
+      "action": "Ở chỗ mất dấu, so hai cách giữ ý hòa âm, chẳng hạn đổi vị trí một nốt và để một bè nghỉ. Ghép cả ba, cuối cùng trả lead.",
+      "check": "Nhắc được hướng mỗi bè và chỉ điều được mất trong tổng.",
+      "undo": "Nếu mất âm xác định màu chính, trả nó về bè khác hoặc giữ gốc và ghi lý do."
+    }
+  ],
+  "checkpoint": "Bước khó nhất khi nghe riêng có trùng lúc bạn mất dấu trong tổng không? Nếu khác, thử nghe lại đúng cặp giao nhau.",
+  "compare": "Cân mức ghép và giữ cùng nhịp, gốc cùng âm sắc. So đường riêng trước khi ghép, rồi đánh giá đồng thời độ rõ của lead và hướng chuyển động.",
+  "vary": "Giữ cố định một bè cao trong đoạn thích hợp, tìm hai hướng khác nhau cho phần dưới và kiểm có lúc nào thành một khối đứng quá lâu.",
+  "problems": [
+    {
+      "sign": "Bè biến mất chỉ khi ghép",
+      "test": "Nghe từng cặp và kiểm cùng cao độ, cùng thời điểm hoặc giao cắt.",
+      "remedy": "Thử đổi vị trí một bè hay cho nghỉ, kiểm lúc tách lại thay vì tăng mức ngay."
+    },
+    {
+      "sign": "Đường đi gần nhưng thiếu hướng",
+      "test": "Dò xem cả ba cùng đứng hoặc cùng nhích vào một lúc ở mọi mốc.",
+      "remedy": "Thử một bước xa có đích hoặc đổi thời điểm nghỉ, so khả năng nhắc lại."
+    },
+    {
+      "sign": "Không nghe khác hai cách",
+      "test": "Cô lập mốc thay đổi, nghe bè sửa với đúng một bè cạnh nó rồi ghép dần.",
+      "remedy": "Nếu khác ở cặp mà không ở tổng, ưu tiên bản dễ tái hiện và ghi lớp che."
+    }
+  ],
+  "hints": [
+    "Bạn mất đường nào và từ lần đổi thứ mấy?",
+    "So riêng bè đó với lúc thêm bè gần nhất, giữ nguyên âm sắc.",
+    "Ghi ba hàng theo nguồn qua bốn cột, khoanh ô trùng, thử để một bè nghỉ đúng ô ấy và nghe lại khi về."
+  ],
+  "assignment": "Dẫn ba bè riêng qua ba lần đổi hòa âm trong câu của bạn. So hai cách xử lý bước khó nhất, bảo vệ cả đường riêng và cảm giác khi có lead.",
+  "output": "Lưu ba kênh thử, bản ghép và sơ đồ ba hàng bốn mốc, ghi nốt hoặc nghỉ và hướng dịch.",
+  "evidence": [
+    "Ba đường qua bốn mốc và bước khó nhất",
+    "So hai cách nối, điều còn theo được khi ghép lead"
+  ],
+  "marker": "Mốc nghe · trước và sau chỗ dễ mất dấu một bè",
+  "media": "optional",
+  "required": [],
+  "limit": "Tách kênh cho biết sự kiện thuộc đường nào, không chứng minh tai phân biệt được từng bè trong tổng.",
+  "recheck": "Chọn một đường khi không nhìn, dò lại qua ba lần đổi rồi so với hàng đã ghi ở tốc độ gốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ danh tính bè",
+      "levels": [
+        "Chỉ ghi tên hợp âm",
+        "Theo một bè",
+        "Ba đường đủ bốn mốc, xác định bước khó",
+        "Theo đúng nguồn qua giao cắt hoặc nghỉ"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe cặp và tổng",
+      "levels": [
+        "Dựa hình",
+        "Nghe riêng từng đường",
+        "Định vị mất dấu khi ghép và khi thêm lead",
+        "Phân biệt hội tụ có chủ ý với mất nét ngoài ý"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách nối",
+      "levels": [
+        "Luôn đi gần",
+        "Có thử đổi thế",
+        "So hai cách theo đường riêng và toàn câu",
+        "Giữ hướng khi một bè buộc đứng yên"
+      ]
+    }
+  ],
+  "recall": "Ở đoạn mới có bốn vị trí, giữ một bè cao xuyên suốt. So hai cách dẫn phần dưới để còn chuyển động mà không tranh câu.",
+  "week": "Dùng ba bè có một lần hội tụ chủ ý rồi tách. Giữ qua ba lần đổi, so hai cách giúp người nghe theo lại bè giữa ở mốc cuối.",
+  "onward": "Chọn một nốt đứng lại khi nền đổi để thử độ căng và lúc dịu ở I01.06.",
+  "source": "Thử dẫn bè bằng ba đường tách, so từng cặp rồi nghe toàn khối trong Piano roll.",
+  "review": "Dẫn gần không giải quyết mọi mất dấu. Kiểm khi giao, gặp và tách bằng cả tai lẫn đường nốt.",
+  "version": 91
+}

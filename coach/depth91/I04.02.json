@@ -1,0 +1,107 @@
+{
+  "id": "I04.02",
+  "problem": "Một số phụ âm bật thành tiếng bụp trầm. Lùi xa mic thì bớt bụp nhưng giọng nghe lẫn phòng. Hãy tìm điều nên đổi trước.",
+  "input": "Mic đang có, tai nghe, vị trí có thể đánh dấu, câu nói của bạn có phụ âm bật và một nguyên âm dài, khoảng lặng ngắn sau câu. Giữ quyền dùng tại máy.",
+  "alternative": "Thiếu mic, dùng hai lượt giọng sẵn có được phép nghe. Khoanh tiếng gió, độ rõ, âm phòng. Ghi chưa biết vị trí thực và chưa thực hành đặt mic. Nếu không có giọng hợp lệ, lưu kế hoạch và hoãn phần nghe.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.01",
+      "why": "Mở đúng tệp khô, không nghe nhầm đường vang.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tiếng trầm mạnh khi lại gần có luôn là hơi bật vào mic không?",
+  "explain": "Hơi có thể gây bụp rất ngắn theo phụ âm. Độ trầm của cả nguyên âm thay đổi khi tới gần có thể liên quan đặc tính mic, giọng hoặc vị trí trong phòng.",
+  "principles": [
+    "Nhiều mic định hướng có hiệu ứng gần, tức âm trầm có thể tăng khi nguồn tới gần. Mức thay đổi tùy loại mic. Phân biệt với luồng khí đập vào màng ở một số phụ âm.",
+    "Đi lệch nhẹ đường thổi trực tiếp có thể giảm bụp nhưng cũng thay màu. Khi lùi xa mic, tỷ lệ âm trực tiếp so với tiếng phòng có thể giảm. So riêng góc trước rồi mới đổi khoảng cách."
+  ],
+  "example": "Một lượt gần có tiếng bụp đúng âm bật nhưng phần ngân rõ. Giữ khoảng cách, dịch mic lệch đường khí và hướng mặt thu về nguồn. Nếu giảm bụp mà âm chính vẫn rõ, ưu tiên cách ấy trước khi lùi xa làm phòng nổi.",
+  "exception": "Khi người nói di chuyển và chênh mức lớn, đứng quá sát có thể gây thay đổi màu qua từng từ. Khoảng xa hơn ổn định có thể đáng chọn nếu phòng không lấn lời.",
+  "steps": [
+    {
+      "action": "Kiểm mặt thu theo tài liệu mic, đánh dấu khoảng cách thoải mái và giữ gain đủ khoảng dự phòng. Ghi cùng câu ở hướng cũ rồi lệch nhẹ khỏi luồng hơi, giữ khoảng cách.",
+      "check": "Có hai lượt cùng điều kiện ngoài hướng, không báo quá tải.",
+      "undo": "Nếu một lượt vỡ, giảm mức trước điểm thu và làm lại cả cặp. Không thổi thử trực tiếp vào mic."
+    },
+    {
+      "action": "Giữ hướng đã chọn, thử một khoảng xa hơn. Trên Playlist căn để nghe cùng âm tiết, cân mức phát theo nguyên âm, giữ các bản gốc.",
+      "check": "Phân biệt bụp ở đầu, độ rõ trong thân và âm phòng sau chữ.",
+      "undo": "Nếu lần đọc thay đổi nhiều, ghi cặp không tương đương rồi thử lại hoặc dừng khi cần nghỉ."
+    },
+    {
+      "action": "Nghe lượt chọn với nền và khi không nền. Ghi vị trí có thể tái lập, hoặc mã tệp nếu chỉ luyện nghe.",
+      "check": "Còn nhận chữ và không phải cố tăng mức khi vào chỗ nhẹ.",
+      "undo": "Nếu mọi vị trí đều bụp, thử màng chắn gió phù hợp nếu đã có, giữ lại cặp ít nhiễu để kiểm."
+    }
+  ],
+  "checkpoint": "Dấu trầm kéo hết nguyên âm hay chỉ xảy ra lúc bật? Nếu cả hai cùng đổi, thử lại với khoảng cách cố định.",
+  "compare": "Đảo thứ tự cùng câu sau khi cân mức nghe theo thân, so hướng trong một cặp và khoảng cách trong cặp khác. Với WAV không có sơ đồ chỉ báo khác biệt nghe.",
+  "vary": "Đổi sang câu nhẹ nhiều hơi, kiểm xem lựa chọn cho âm bật có còn giữ đủ chi tiết nhỏ.",
+  "problems": [
+    {
+      "sign": "Bụp ở mọi vị trí",
+      "test": "So đúng đầu phụ âm với nguyên âm mạnh và kiểm báo quá tải ở đầu vào.",
+      "remedy": "Nếu vỡ cả nguyên âm, kiểm gain trước. Nếu chỉ ở luồng hơi, thử đổi hướng, không cắt trầm cả câu ngay."
+    },
+    {
+      "sign": "Lùi xa làm chữ mờ",
+      "test": "Nghe âm tàn sau câu và khoảng yên trong cùng phòng khi cân mức phát.",
+      "remedy": "Thử trở gần hơn với góc đã chọn, kiểm lại phụ âm lẫn mức phòng."
+    },
+    {
+      "sign": "Không nhận ra thay đổi",
+      "test": "Đối chiếu nhãn vị trí, kiểm đúng mặt thu và cùng cường độ đọc.",
+      "remedy": "Nếu hai bản vẫn không phân biệt đáng tin, chọn vị trí dễ lặp và ghi giới hạn thiết bị."
+    }
+  ],
+  "hints": [
+    "Âm lạ nằm ở hơi bật, thân giọng hay khoảng sau câu?",
+    "Chỉ đổi một yếu tố ở mỗi cặp, cân theo nguyên âm rồi đảo thứ tự.",
+    "Trở lại khoảng ban đầu, giữ mức thu và đưa mic ra khỏi đường gió một chút trước khi thử xa hơn."
+  ],
+  "assignment": "Chọn điều kiện thu cho một câu có phụ âm bật và đoạn nhẹ. So độ rõ, gió và phòng. Nếu chỉ có tệp sẵn, chọn lượt phù hợp để biên tập và ghi điều chưa biết về mic.",
+  "output": "Lưu mã lượt và sơ đồ góc, khoảng cách nếu có. Ghi nhận xét vào sổ, giữ tệp giọng tại máy trong phạm vi đã cho phép.",
+  "evidence": [
+    "Mã hai lượt, hướng và khoảng cách đã kiểm hay chưa biết",
+    "Bụp, thân chữ, âm phòng và lý do ưu tiên"
+  ],
+  "marker": "Mốc nghe · đầu bật, nguyên âm giữ và khoảng sau câu",
+  "media": "optional",
+  "required": [],
+  "limit": "Tệp trộn không xác nhận khoảng cách, hướng hay kiểu thu của mic. Hai lần đọc cũng có thể khác lực.",
+  "recheck": "Ghi lại một lượt từ vị trí đã đánh dấu nếu có thể hoặc nghe đảo hai tệp không nhìn tên. Báo điều không lặp lại được.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Phân biệt ba dấu",
+      "levels": [
+        "Chỉ ghi nhiều bass",
+        "Khoanh được một âm",
+        "Tách bụp, thân và âm phòng tại mốc",
+        "Loại được quá tải hoặc khác lực trước khi chọn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn phép so mic",
+      "levels": [
+        "Suy vị trí từ WAV",
+        "Có nhãn hai lượt",
+        "Tách biến đã thử và điều chưa biết",
+        "Đánh giá lại cho giọng nhẹ với tiêu chí khác"
+      ]
+    }
+  ],
+  "recall": "Thử câu rất nhẹ có một âm bật ở cuối. So hai điều kiện hoặc hai lượt, chú ý cái giá phải trả về độ rõ của hơi.",
+  "week": "Chọn điều kiện cho một câu chuyển từ nhỏ sang mạnh khi không đổi gain giữa câu. Kiểm mức phòng, âm bật và tính lặp lại, phân biệt phần chưa thử trên phần cứng.",
+  "onward": "Dùng điều kiện đã chọn làm mốc để hai take chỉ khác ý đồ diễn ở I04.03.",
+  "source": "Shure, How to Record and Mix Vocals và Microphone Techniques for Recording. Đọc thêm tài liệu đúng mic đang dùng.",
+  "review": "Không dùng độ trầm để đoán khoảng cách từ WAV. Tách hơi đột ngột, màu thân và phòng.",
+  "version": 91
+}

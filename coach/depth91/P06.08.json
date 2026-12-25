@@ -1,0 +1,99 @@
+{
+  "id": "P06.08",
+  "problem": "Bạn bấm dừng ở cuối nhưng người nghe vẫn chờ một lượt nữa. Cần phân biệt kết chưa rõ với bản xuất cắt mất đuôi.",
+  "input": "Câu cuối tự làm có tiếng tàn, hai bản sao dự án và trình phát tệp trên máy.",
+  "alternative": "Nếu mọi tiếng đều ngắn, dùng khoảng im sau lần nhấn cuối để kiểm cảm giác khép. Không cần thêm vang để làm bài.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.07",
+      "why": "Phân biệt đợi quay lại với dừng hẳn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hết âm và nghe thấy câu đã khép có luôn trùng thời điểm?",
+  "explain": "Ý có thể khép từ cú cuối trong khi âm còn tàn. Ngược lại tệp có thể hết trước khi người nghe thấy đủ.",
+  "principles": [
+    "Outro là phần đưa người nghe ra khỏi bài. Kết dứt có thể dựa trên một điểm đồng lòng, kết rút dần cho tai nhận biết từng vai rời đi. Cả hai cần chỗ cho âm cuối hoàn thành việc của nó.",
+    "Đánh dấu ba lúc riêng, khi bạn nghĩ bài kết, âm cuối còn nghe và tệp dừng. So chúng giúp chọn sửa cách kể hay sửa vùng xuất."
+  ],
+  "example": "Các lớp ngừng cùng lúc nhưng vang mất đột ngột ở WAV. Nghe project còn tàn tự nhiên nên thử mở rộng vùng xuất. Nếu hết cảm giác bị cắt mà vẫn chờ thêm câu, tiếp tục sửa hình thức kết.",
+  "exception": "Một cú ngắt gọn giữa chuyển động có thể đúng mục đích. Xác nhận cú ngắt lặp lại trong project và không kèm tiếng tách ngoài ý.",
+  "steps": [
+    {
+      "action": "Trong Playlist giữ cùng đoạn đi tới kết. Ở A cho các vai chốt cùng điểm, ở B để từng vai rời, giữ một dấu quen cuối.",
+      "check": "Khi giấu hình, ghi lúc nghĩ bài đã xong và có còn chờ thêm.",
+      "undo": "Nếu cả hai như nghỉ giữa câu, nghe lại dấu từng dùng để báo quay lại và thử thay nó."
+    },
+    {
+      "action": "Xuất bản chọn qua hết phần tàn. Phát WAV ngoài FL từ trước kết, đối chiếu với project ở cùng mức.",
+      "check": "Tách được thời điểm khép ý, âm tàn và điểm hết tệp.",
+      "undo": "Nếu âm dừng sớm, kiểm vùng xuất và để thêm chỗ rồi xuất lại trước khi sửa nhạc."
+    }
+  ],
+  "checkpoint": "Bạn đã biết bài hết trước khi tệp dừng chưa? Vì sao lần ngừng này khác lần nghỉ ở giữa?",
+  "compare": "So hai cách kết từ cùng đoạn trước, không xem thời lượng còn lại. Kiểm riêng WAV với đúng bản trong project.",
+  "vary": "Rút ngắn thời gian dành cho kết một nửa, vẫn để lại dấu nhận diện quan trọng nhất.",
+  "problems": [
+    {
+      "sign": "Kết nghe như chờ",
+      "test": "Phát một đoạn nghỉ giữa bài rồi phát kết, tìm tín hiệu chung.",
+      "remedy": "Thay cách rời của vai cuối, thử lại không nhìn. Đừng chỉ nối thêm im."
+    },
+    {
+      "sign": "Không nghe phần đuôi khác",
+      "test": "So riêng nguồn tàn trong project với WAV và kiểm trình phát có lặp tự động.",
+      "remedy": "Tắt lặp, thử bản có dư khoảng cuối. Nếu không khác, giữ khoảng vừa đủ."
+    }
+  ],
+  "hints": [
+    "Dấu nào báo đây là lần cuối?",
+    "Nghe cùng một kết trong project và ở tệp ngoài.",
+    "Tạo bản xuất có thêm khoảng cuối, so trước khi đổi cách rút vai."
+  ],
+  "assignment": "Tạo hai cách kết cho một ý của bạn. Chọn cách nói rõ ý định khép hoặc để ngỏ và kiểm phần tàn trên bản xuất.",
+  "output": "Giữ cả hai cách trong bản sao, lưu WAV bản chọn đủ đoạn đi tới kết và phần tàn.",
+  "evidence": [
+    "Dấu kết của hai cách và điều còn chờ",
+    "Mốc khép, âm cuối, hết tệp và kiểm ngoài DAW"
+  ],
+  "marker": "Mốc nghe · từ dấu kết đến khi âm tàn hết",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Âm rất nhỏ có thể dưới khả năng nghe ở chỗ bạn. Ghi khoảng chưa rõ, tránh tăng âm lượng để cố tìm.",
+  "recheck": "Mở lại đúng tệp với lặp tắt, nghe một lần từ giữa bài rồi so mốc đã ghi.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Ý định khép",
+      "levels": [
+        "Dựa vào hết tệp",
+        "Tìm thấy cú cuối",
+        "Nêu dấu làm khép hoặc chờ ở cả hai bản",
+        "Phân biệt kết để ngỏ với nghỉ giữa bài"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Bảo toàn phần tàn",
+      "levels": [
+        "Chưa nghe tệp",
+        "Nghe WAV riêng",
+        "So đúng bản và ba mốc cuối",
+        "Sửa đúng nơi khi tệp và dự án khác nhau"
+      ]
+    }
+  ],
+  "recall": "Làm kết ngắn cho một đoạn nhiều đuôi chồng nhau, so hai cách giữ dấu chính rồi xuất bản chọn.",
+  "week": "Làm một kết mở cho đoạn sẽ nối với phần khác. So với kết độc lập và kiểm cả riêng tệp lẫn khi ghép thử.",
+  "onward": "Dùng các mốc nghe từ mở đến kết để khoanh đoạn mất chú ý ở P06.09.",
+  "source": "Đối chiếu phát lại bản làm việc và WAV bằng trình phát cục bộ không lặp.",
+  "review": "Kết nhạc và giới hạn tệp là hai quyết định. Chỉ sửa cấu trúc khi đã loại lỗi xuất.",
+  "version": 91
+}

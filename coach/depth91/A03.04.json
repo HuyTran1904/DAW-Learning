@@ -1,0 +1,108 @@
+{
+  "id": "A03.04",
+  "problem": "Bạn nghe hai bè dường như vấp nhau giữa câu nhưng lại nhập chính xác ở đầu. Làm sao giữ từng lớp đều mà không kéo một lớp theo lớp kia?",
+  "input": "Một khoảng thời gian cố định trong dự án thử, hai tiếng khác nhau, một mốc chung có thể tắt.",
+  "alternative": "Dùng hai tay trên hai bề mặt hoặc một tay và giọng đếm. Ghi bảng điểm gặp nếu chưa có máy.",
+  "minutes": [
+    5,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.03",
+      "why": "Chia đều một khoảng trước khi chồng hai cách chia.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.05",
+      "why": "Giữ mốc qua điểm lặp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ba phần bằng nhau và hai phần bằng nhau trên cùng một phách có cùng chạm ở giữa phách không?",
+  "explain": "Chia ba trong bài này nghĩa là đặt ba phần bằng nhau vào thời gian của một phách. Lớp còn lại chia phách đó đôi. Nhịp chồng 3 trên 2 hiện ra khi nghe đồng thời hai cách chia độc lập.",
+  "principles": [
+    "Sáu phần nhỏ bằng nhau là thước chung ngắn nhất. Mỗi phần của lớp ba dài hai đơn vị. Mỗi phần của lớp hai dài ba đơn vị. Tại nửa phách, lớp ba đang ở bên trong phần thứ hai.",
+    "Lớp nhanh hơn có thể làm bạn đổi cách đếm. Duy trì mốc lớn bằng chân, kiểm đều trên từng lớp riêng rồi mới so quan hệ."
+  ],
+  "example": "Một người gõ đều hai phần còn bạn chia ba. Nếu buộc hai bên trùng cả ở nửa khoảng, bạn đã bóp thời gian của ít nhất một bên. Tách tay, đo lại từng khoảng trên thước sáu phần rồi ghép.",
+  "exception": "Ba âm trong một phách có thể dài ngắn tùy ý. Đếm đủ ba chưa chứng minh đã chia đều. Swing của một cặp cũng chưa phải hai lớp độc lập.",
+  "steps": [
+    {
+      "action": "Trong Piano roll khoanh một phách từ mốc này đến mốc kế. Đặt lưới chia theo phách cho từng hàng trên bản thử, một chia đôi, một chia ba. Bỏ swing trong lượt kiểm.",
+      "check": "Hai hàng cùng kết thúc chu kỳ trên cùng vạch.",
+      "undo": "Nếu lưới đang chia theo bước, trở về phách lớn và kiểm số khoảng giữa hai vạch."
+    },
+    {
+      "action": "Nghe riêng từng hàng khi chân giữ phách. Tắt click và gõ hàng bị tắt trên hàng còn lại. Đổi vai.",
+      "check": "Từng lớp trở lại cùng lúc mà không tăng tốc cuối chu kỳ.",
+      "undo": "Giảm tốc cả hai hoặc chỉ tay vào thước sáu phần trước khi gõ."
+    },
+    {
+      "action": "Ghép lớp và bỏ dấu đầu ở một vòng, dự kiến điểm gặp kế rồi bật lại.",
+      "check": "Còn theo được điểm hẹn khi dấu vắng.",
+      "undo": "Khôi phục mốc ở mỗi chu kỳ rồi chỉ bỏ sau khi giữ được một vai."
+    }
+  ],
+  "checkpoint": "Nếu đổi lớp to hơn mà khoảng cách thực không đổi, bạn dễ nghe nhầm phách ở đâu?",
+  "compare": "Cân lại hai lớp. So nghe ghép với lúc tự gõ bù một lớp, dừng khi nêu được lớp nào bị kéo và ở đoạn nào.",
+  "vary": "Giữ tỷ lệ nhưng mở khoảng chung thành hai phách. Xem động tác nào cần chậm đi.",
+  "problems": [
+    {
+      "sign": "Giữa chu kỳ nghe như hai cú cùng lúc",
+      "test": "Tắt luân phiên, đếm độ dài từng phần trên cùng thước.",
+      "remedy": "Sửa cách chia của hàng không đều trước khi chỉnh âm lượng."
+    },
+    {
+      "sign": "Càng ghép càng nhanh",
+      "test": "Nghe click chỉ ở biên chu kỳ và kiểm lần trở lại.",
+      "remedy": "Hạ tempo luyện, giữ chân ở biên và đổi tay đánh lớp nhanh."
+    }
+  ],
+  "hints": [
+    "Bạn đang gọi khoảng nào là một vòng?",
+    "Bao nhiêu đơn vị nhỏ chia hết cho cả hai cách chia?",
+    "Thử vẽ sáu ô trống và đánh dấu biên từng phần riêng."
+  ],
+  "assignment": "Chồng hai cách chia đều 3 và 2 trên một khoảng tự chọn. Dự kiến nơi gặp, thử giữ từng vai khi vắng lớp kia và phát hiện một lần bị kéo hoặc tự tạo sai lệch thử để kiểm.",
+  "output": "Lưu hai hàng riêng, bản ghép và sơ đồ có đơn vị. Nếu làm tay, ghi cách thực hiện cùng kết quả đổi vai.",
+  "evidence": [
+    "Biên chu kỳ và cách chia",
+    "Lượt đổi vai, nơi nhập lại",
+    "Chỗ bị kéo và phép kiểm"
+  ],
+  "marker": "Mốc nghe · giữa khoảng và biên kế khi dấu đầu tắt",
+  "media": "optional",
+  "required": [],
+  "limit": "Sơ đồ đúng chưa cho thấy hai tay chơi độc lập. Ghi rõ phần chỉ dựng bằng máy.",
+  "recheck": "Đổi âm sắc hai hàng, gõ bù lớp im rồi mở lại ở chu kỳ kế.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ đúng tỷ lệ",
+      "levels": [
+        "Chỉ đếm tổng số cú",
+        "Chia đúng một lớp",
+        "Cả hai lớp đều riêng và chung biên",
+        "Đổi độ dài khoảng chung vẫn xây được hai lớp"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Theo lớp bị che",
+      "levels": [
+        "Mất mốc ngay khi ghép",
+        "Nghe được lớp lớn hơn",
+        "Theo riêng từng vai và tìm đúng biên khi mất dấu",
+        "Nhận chỗ bị kéo khi đảo âm sắc rồi kiểm bằng gõ bù"
+      ]
+    }
+  ],
+  "recall": "Thử lại trên khoảng dài hơn với vai chính đổi sang lớp còn lại. Dự kiến điểm không gặp ở giữa.",
+  "week": "Cho lớp ba chỉ xuất hiện một phần câu mới. Xác định chu kỳ ngầm và lần trở về, so khi bỏ tín hiệu đầu.",
+  "onward": "A03.05 giữ một cách chia nhưng dời vị trí nhóm nhấn qua ô.",
+  "source": "Thước phân số tự lập và hai lớp do học viên thực hiện.",
+  "review": "Kiểm xem người giải thích có nói được mỗi lớp đều theo thước nào mà không cần nhìn hàng nốt.",
+  "version": 91
+}

@@ -1,0 +1,102 @@
+{
+  "id": "P01.05",
+  "problem": "Trước khi câu mới vào bạn tưởng cả bài vừa dừng, nhưng chân vẫn gõ đều. Lớp nào đã rời đi và còn tín hiệu gì dẫn sang phần sau?",
+  "input": "Một chỗ nghe như có khoảng thở trong nguồn hợp lệ, một vòng riêng có các lớp tách được.",
+  "alternative": "Nếu chỉ có một bè, thử nghe chỗ dừng phát mới trong khi đuôi cũ còn. Chưa có đường tách thì mô tả điều nghe được và thử trên vòng cá nhân.",
+  "minutes": [
+    4,
+    11,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.04",
+      "why": "Nhận ra phần tàn của tiếng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.07",
+      "why": "Nhận ranh hỏi đáp trên một đường.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu tiếng dẫn ngừng nhưng còn đuôi và lớp giữ phách, bạn sẽ gọi đó là im toàn bộ hay một chỗ nhường vai?",
+  "explain": "Ở F03.07 bạn tìm chỗ thở giữa hai vế của một câu. Bây giờ hãy lần việc rút lớp trong cả bản phối. Khoảng trống có thể để một vai khác nổi lên mà mức của nó không hề tăng.",
+  "principles": [
+    "Phân biệt lần phát mới cuối cùng, tiếng còn tàn và lúc vai khác bắt đầu. Mỗi dấu trả lời một câu khác nhau về cách đoạn chuyển.",
+    "Khi gõ xuyên chỗ nghỉ, bạn có thể dựa vào lớp đang phát hoặc chỉ vào trí nhớ nhịp. Thử bắt đầu nghe ngay trong khoảng ấy để xem còn tín hiệu bên ngoài nào."
+  ],
+  "example": "Sau khi câu ngừng, bạn vẫn nghe tiếng gõ mảnh và một vệt đuôi. Vào nghe từ giữa khe vẫn gõ tiếp được. Trong vòng riêng bạn thử rút nền thay cho tiếng dẫn, giữ một mốc để thử xem câu sau có nổi mà không tăng mức không.",
+  "exception": "Có thể cố ý dừng hẳn để phá kỳ vọng rồi vào lại bất ngờ. Nếu ý đồ là mất mốc, việc thêm một lớp dẫn có thể làm cú trở lại yếu đi.",
+  "steps": [
+    {
+      "action": "Nghe xuyên điểm nghỉ, gõ phách và ghi lần vào cuối của từng vai bạn nhận ra. Lần sau bắt đầu ngay trong khe, nghe phần tàn và phần phát mới.",
+      "check": "Ghi điều mất trước, điều còn lại và cú đón câu mới. Nêu khi chỉ đang tự đếm.",
+      "undo": "Nếu không phân biệt được đuôi, nghe tới trước cú trở lại rồi dừng và lặp riêng vùng đó ở mức vừa."
+    },
+    {
+      "action": "Đóng tham khảo. Trên bản sao Playlist cá nhân, tách phần cần thử và tắt riêng một vai khác với vai đã quan sát. So với bản đủ lớp qua điểm trở lại.",
+      "check": "Nêu lớp nào bỗng nổi và chân có còn đón đúng phách, dù không nâng mức.",
+      "undo": "Nếu cả đoạn cùng mất, kiểm clip dùng chung nhiều kênh và tách đúng lớp trên bản thử trước khi rút."
+    }
+  ],
+  "checkpoint": "Vào từ giữa khe, bạn nghe một sự kiện mới hay chỉ nghe phần kéo dài của sự kiện trước? Điều đó đổi kết luận ra sao?",
+  "compare": "Giữ nguyên mức phần trở lại, so từ trước khoảng thở và từ trong khe. Chọn rút lớp khi hướng chú ý đúng mục tiêu, ghi rõ nếu thích dừng hẳn.",
+  "vary": "Đổi từ rút một vai sang cho cả nhóm nghỉ. Dự đoán thay đổi về kỳ vọng rồi kiểm bằng cùng cú trở lại.",
+  "problems": [
+    {
+      "sign": "Tưởng im hết nhưng còn âm",
+      "test": "Nghe khe riêng, phân biệt đầu tiếng lặp với đuôi giảm dần. Kiểm có tiếng mới ở mốc phách.",
+      "remedy": "Ghi chính xác vai ngừng, giữ điều chưa rõ ở dạng giả thuyết. Không suy từ hình sóng nhỏ."
+    },
+    {
+      "sign": "Rút lớp xong câu sau hụt",
+      "test": "So khi trả mốc giữ nhịp nhưng vẫn bỏ lớp đệm. Gõ qua biên và nghe lại từ trong khe.",
+      "remedy": "Giữ một tín hiệu dẫn nếu cần mạch liền hoặc rút ngắn khoảng nghỉ, thử riêng từng phương án."
+    }
+  ],
+  "hints": [
+    "Ai ngừng trước khi bạn có cảm giác trống?",
+    "Bắt đầu nghe ngay trong khoảng ấy để tách trí nhớ nhịp khỏi âm đang có.",
+    "Trên vòng riêng giữ nguyên câu sau, tắt một vai duy nhất rồi kiểm nơi chân đón lại."
+  ],
+  "assignment": "Phân tích một khoảng thở ở bản tham khảo. Trên vòng riêng thử đạt tác dụng tương tự bằng cách rút một vai khác. Giữ hoặc bỏ khoảng đó sau khi kiểm lúc trở lại.",
+  "output": "Ba mốc mất, còn, trở lại và bản thử cá nhân với một quyết định rút lớp.",
+  "evidence": [
+    "Vai dừng, tiếng còn lại và dấu đón câu mới khi vào từ giữa",
+    "Vai khác đã thử bỏ và thay đổi chú ý trong vòng riêng"
+  ],
+  "marker": "Mốc nghe · giữa khoảng chờ trước lần vào",
+  "media": "none",
+  "required": [],
+  "limit": "Không nghe thấy chưa chứng minh im tuyệt đối. Trí nhớ phách có thể giúp gõ qua một đoạn không có tiếng.",
+  "recheck": "Nghe từ trong khe, rồi từ trước một câu. Trả lớp đã rút và so cùng mốc vào.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Đọc khoảng thở",
+      "levels": [
+        "Gọi mọi khoảng thưa là im",
+        "Nghe một tiếng mất",
+        "Phân biệt tiếng mới, đuôi và mạch tự đếm",
+        "Chỉ được khoảng ngừng toàn nhóm có chủ ý"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Chuyển vai rút",
+      "levels": [
+        "Sao vị trí cắt",
+        "Rút được một lớp",
+        "Dùng vai khác để đổi chú ý và kiểm điểm vào",
+        "Chọn giữa ngắt hẳn và giữ mốc theo mục tiêu mới"
+      ]
+    }
+  ],
+  "recall": "Lấy đoạn khác có đuôi dài. Ghi hai thời điểm ngừng phát mới và hết đuôi rồi thử giữ mạch bằng một vai khác trên bản riêng.",
+  "week": "Trong demo của bạn so một lần dừng hẳn với một lần chỉ bỏ vai chính. Chọn theo cảm giác chờ và độ rõ của phần trở lại khi nghe từ xa.",
+  "onward": "Dùng vai trò của khoảng thở để chọn hai phần có cùng nhiệm vụ ở P01.06.",
+  "source": "Phân tích rút lớp qua hai điểm vào và đối chiếu bản sao Playlist của học viên.",
+  "review": "Gõ tiếp có thể nhờ nhớ phách. Thử vào giữa khe rồi tự quyết có cần tín hiệu dẫn.",
+  "version": 91
+}

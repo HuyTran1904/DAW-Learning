@@ -1,0 +1,117 @@
+{
+  "id": "A01.02",
+  "problem": "Một điểm đến ở giữa câu lướt qua quá nhanh dù bạn muốn nó có sức hút riêng. Làm sao nhấn nó mà khi câu khép người nghe vẫn nhớ tâm ban đầu?",
+  "input": "Một lead của bạn và nền có điểm dừng tạm trên một hợp âm trưởng hoặc thứ không phải chủ. Cần xác định được gốc đích và nơi câu thực sự khép.",
+  "alternative": "Dùng Piano roll và âm đàn đơn giản, không cần bàn phím. Nếu câu chưa có tâm rõ, chọn một câu khác có điểm nghỉ dễ nghe để thử trước.",
+  "minutes": [
+    6,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.01",
+      "why": "Giữ điểm neo và xác định vùng được đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.01",
+      "why": "Nhận chức năng dẫn về và điểm nghỉ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.02",
+      "why": "Theo hướng đi của bậc bảy.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu muốn làm một hợp âm thứ nổi lên như đích tạm, hợp âm át dẫn tới nó có buộc phải là thứ theo không?",
+  "explain": "Trong cách tạo lực hút đang xét, dùng hợp âm trưởng hoặc át bảy có gốc ở quãng năm đúng trên gốc đích. Bậc ba trưởng của hợp âm ấy cho âm dẫn nửa cung dưới đích, kể cả khi đích là thứ.",
+  "principles": [
+    "Dominant phụ là hợp âm đóng vai át đối với một nơi tạm được nhấn. Ký hiệu V của đích mô tả quan hệ này. Đếm bảy bán âm từ gốc đích để tìm gốc át trong hệ chia đều, chú ý đếm từ gốc chứ không lấy nốt bass ở thế đảo.",
+    "Nghe âm dẫn hướng lên gốc đích và nếu có bậc bảy của át, thử nghe nó đi xuống bậc ba của đích. Đây là hướng giải thường gặp. Tâm thực của đoạn phụ thuộc cả nơi dừng, thời gian ở lại và cách những hợp âm sau xác nhận."
+  ],
+  "example": "Muốn câu phụ có điểm tựa nhưng chưa kết bài, thử thay một phần chuẩn bị bằng át phụ. Dừng ngay tại đích rồi nghe qua câu kết cũ. Nếu đích tạm rõ hơn và kết cũ vẫn nghe như về nhà, giữ cách dẫn ngắn. So với bản chỉ thay bass.",
+  "exception": "Nếu giai điệu giữ lâu một nốt cách âm dẫn nửa cung đúng trên chữ trọng tâm, sức hút mới có thể biến thành cọ phá lời. Không bắt buộc dùng át phụ để chứng minh đã học.",
+  "steps": [
+    {
+      "action": "Trong Piano roll ghi gốc của đích, nốt trầm đang chơi và nốt chủ toàn câu. Từ gốc đích dò lên một quãng năm đúng rồi xác định âm cao hơn gốc vừa tìm bốn bán âm.",
+      "check": "Âm vừa xác định nằm nửa cung dưới gốc đích khi quy về cùng quãng tám.",
+      "undo": "Nếu lệch, kiểm đã đếm từ gốc đích hay từ bass đảo. Đếm số lần dịch, không tính phím đầu là một."
+    },
+    {
+      "action": "Trên pattern đệm riêng thử khối át ở vùng được phép thay. Nghe hai bè gồm âm dẫn và đích của nó, sau đó trả bass và lead. Nếu dùng bậc bảy, kiểm riêng bè ấy.",
+      "check": "Có thể ngân hoặc chỉ đường đi tới đích, xác định chữ nào bắt đầu chịu căng.",
+      "undo": "Nếu cọ đúng neo, thử đổi cách xếp hoặc rút thời gian chuẩn bị. Nếu quan hệ vẫn hại câu, quay về nền gốc."
+    },
+    {
+      "action": "Nghe hai lần dừng, lần đầu ở đích phụ, lần sau hết câu. Đảo bản cũ và mới đã cân mức.",
+      "check": "Phân biệt lực hút cục bộ với thay đổi cảm giác ở kết thật.",
+      "undo": "Nếu đích phụ chiếm kết, thử bớt thời gian ở đó hoặc kiểm đường trở về trong cả đoạn."
+    }
+  ],
+  "checkpoint": "Nếu bass đích là bậc ba của hợp âm, bạn tìm gốc át từ âm nào? Kiểm lại bằng khoảng nửa cung của âm dẫn.",
+  "compare": "Giữ lead, độ dài câu và mức nghe. So nền cũ, át phụ và đường bass riêng. Dừng khi đích phụ rõ đủ mà chữ và tâm cuối còn đúng.",
+  "vary": "Giữ gốc đích nhưng đổi cách vào không dùng âm dẫn nửa cung. Chọn cách dịu hơn nếu câu cần đi liền.",
+  "problems": [
+    {
+      "sign": "Lực hút về sai âm",
+      "test": "Ghi riêng gốc đích và nốt bass, kiểm bậc ba của át.",
+      "remedy": "Tính lại từ gốc, nghe từng bè trước khi trả đủ hợp âm."
+    },
+    {
+      "sign": "Có màu lạ nhưng lời lùi",
+      "test": "Giữ nguyên lead, tắt riêng bè mang âm dẫn.",
+      "remedy": "Nếu hết cọ, thử quãng tám khác hoặc dẫn ngắn trước chữ. So cả cách không thêm át."
+    },
+    {
+      "sign": "Chưa nhận ra đích tạm",
+      "test": "Nghe hai bản từ phần chuẩn bị qua đúng điểm dừng, rồi phát hết câu.",
+      "remedy": "Nếu đích vốn đã mạnh, giữ nền ít thay đổi và ghi giới hạn của dấu nghe."
+    }
+  ],
+  "hints": [
+    "Đích đang ở thế gốc hay đảo?",
+    "Dừng ở đích tạm rồi dừng ở kết thật, đối chiếu hai cảm giác.",
+    "Dò lại từ gốc đích, nghe riêng bước nửa cung rồi mới trả giọng."
+  ],
+  "assignment": "Làm rõ một hợp âm ngoài chủ trong câu bạn sở hữu. So cách dẫn bằng át phụ với một cách không dùng nó. Giải thích chuyển động bè, chi phí với chữ neo và tâm còn nghe ở cuối.",
+  "output": "Lưu hai nhánh nền dưới cùng lead kèm ghi chú gốc đích, âm dẫn và cách kiểm hai điểm nghỉ.",
+  "evidence": [
+    "Gốc đích, bass thật, âm dẫn và đường giải",
+    "So hai cách vào, chữ neo và cảm giác khi nghe hết câu"
+  ],
+  "marker": "Mốc nghe · phần chuẩn bị, đích tạm và kết chính",
+  "media": "optional",
+  "required": [],
+  "limit": "Một dấu hóa hoặc một chuyển động nửa cung chưa chứng minh chuyển giọng. Cần nghe phần tiếp nối và cách kết.",
+  "recheck": "Mở lại với lead tắt rồi bật. Nghe từ câu trước đến kết thật, xác định nơi nào còn nghe như tâm lâu dài.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xây quan hệ át phụ",
+      "levels": [
+        "Đo từ bass bất kỳ",
+        "Tìm được gốc đích",
+        "Kiểm quãng năm và âm dẫn với đích",
+        "Xử lý đúng khi đích ở thế đảo"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phân biệt điểm tựa",
+      "levels": [
+        "Gọi mọi dấu lạ là chuyển giọng",
+        "Nghe thêm căng",
+        "So lực hút tạm với kết cả câu",
+        "Chọn cách ít hút hơn khi trọng âm bị phá"
+      ]
+    }
+  ],
+  "recall": "Chọn đích khác ở thế đảo, so át phụ và một cách vào không qua át. Kiểm lại quan hệ giữa nốt trầm thực và gốc.",
+  "week": "Ở câu có lead ngân qua phần chuẩn bị, thử nhấn đích phụ nhưng không làm âm ngân thành trọng tâm căng. Ghi khi nên bỏ át phụ để giữ tâm câu.",
+  "onward": "A01.03 thử đổi màu quanh cùng tâm thay vì tạo một đích tạm.",
+  "source": "Music Theory for the 21st-Century Classroom, Tonicization và Writing Secondary Dominants. Kiểm trên nền tự viết.",
+  "review": "Tách gốc khỏi bass và nhấn tạm khỏi xác lập giọng mới.",
+  "version": 91
+}

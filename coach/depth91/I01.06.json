@@ -1,0 +1,115 @@
+{
+  "id": "I01.06",
+  "problem": "Bạn muốn có một chút chờ trước khoảng nghỉ, nhưng nốt giữ nghe như nhập nhầm. Hãy kiểm lúc chuẩn bị và thời điểm căng dịu đi.",
+  "input": "Một bè tự viết có thể giữ qua lần đổi đệm, phần trước nghe rõ nốt đó và một khoảng nghỉ sau. Dùng tiếng có thể ngân.",
+  "alternative": "Không có pedal, kéo dài nốt bằng chuột trong Piano roll. Nếu nguồn tàn quá nhanh, dùng một tiếng giữ được để thử cả hai bản.",
+  "minutes": [
+    6,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.05",
+      "why": "Theo cùng bè qua điểm đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.03",
+      "why": "Kiểm thời lượng âm thực.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bất cứ nốt nào kéo ngang qua chỗ đổi hợp âm cũng là nốt treo tạo căng phải không?",
+  "explain": "Nếu nó vẫn thuộc cả hai khối, có thể chỉ là nốt chung. Nếu âm thực đã tắt, đường vẽ dài chưa tạo ra cọ nghe được.",
+  "principles": [
+    "Với kiểu nốt treo đang thử, một âm hợp với nền đầu được giữ sang nền mới, trở thành âm ngoài khối tạo căng rồi đi xuống một bậc liền tới âm thích hợp. Ba phần là chuẩn bị, treo và giải. Giải là lúc quan hệ căng dịu đi.",
+    "Trong cách viết khác, tai có thể thấy dịu vì phần dưới thay đổi trong khi âm trên vẫn đứng. Mô tả cơ chế ấy riêng. Không phải mọi màu nghịch đều cần xử lý theo lối nốt treo vừa học."
+  ],
+  "example": "Ngay trước lúc nghỉ, âm đứng lại cọ qua nền mới rồi mới về đích. A đưa nó về sớm, B giữ lâu hơn. Nếu B làm rõ hướng đi nhưng còn đủ khoảng im sau nốt đích, giữ B. Nếu chỉ nghe một cục âm gắt, kiểm lại phần chuẩn bị.",
+  "exception": "Một nốt màu được giữ suốt cả đoạn có thể là nét nhận diện. Bắt nó đi xuống đúng lúc nền đổi sẽ làm mất cảm giác lơ lửng mong muốn.",
+  "steps": [
+    {
+      "action": "Trong Piano roll chỉ ra âm thuộc nền cũ, vị trí đổi nền và âm đích của cùng bè ở nền sau. Solo cặp bè để nghe quan hệ ở hai phía.",
+      "check": "Xác định được trước đổi nó đã vang, sau đổi nó còn và có tạo cọ hay không.",
+      "undo": "Nếu vẫn là nốt chung, chọn một biên khác trong phần của bạn hoặc ghi đây là đối chứng không treo."
+    },
+    {
+      "action": "Trên bản A cho bè đến đích sớm. Ở B giữ nốt chuẩn bị lâu hơn qua biên, lùi đầu nốt đích nhưng giữ cuối câu và khoảng nghỉ.",
+      "check": "Hai bản chỉ khác chỗ chuyển trong cùng bè, nghe được thời gian chờ.",
+      "undo": "Nếu thành hai âm đè nhau, kiểm đầu nốt sau và phần nhả, trả bản gốc trước khi thử lại."
+    },
+    {
+      "action": "Trả các lớp khác vào, nghe từ trước khi nốt chuẩn bị xuất hiện đến hết nghỉ.",
+      "check": "Chỉ được lúc căng bắt đầu, lúc dịu và điều còn nghe ở chỗ nghỉ.",
+      "undo": "Nếu đích quá ngắn để nhận ra, thu thời gian treo hoặc chọn giải sớm."
+    }
+  ],
+  "checkpoint": "Nếu chỉ phát từ ngay biên, điểm cọ có nghe khác không? Bạn cần phần phía trước dài đến đâu để hiểu nguồn gốc nó?",
+  "compare": "So hai WAV cùng vùng và mức, giữ nhịp nền cùng khoảng nghỉ. Nghe lại từ xa và sát biên, tránh nhầm cú vào to với lực căng.",
+  "vary": "Giữ nốt trên đứng yên, thử để nền dưới làm dịu ở đầu một câu mới. Mô tả điều khác với cách giải trong chính bè.",
+  "problems": [
+    {
+      "sign": "Nốt treo như lỗi nhập",
+      "test": "Nghe riêng phần chuẩn bị xem có phát đủ trước biên, rồi kiểm cao độ đích.",
+      "remedy": "Cho âm đầu rõ hơn bằng thời lượng hoặc đổi nơi thử, kiểm lại với đệm."
+    },
+    {
+      "sign": "Không nghe căng khác",
+      "test": "Kiểm âm có tắt sớm hoặc vẫn là thành phần chung ở nền sau.",
+      "remedy": "Thử tiếng ngân và cô lập cặp bè. Nếu vẫn yên, ghi phản ví dụ, không ép báo có cọ."
+    },
+    {
+      "sign": "Đích đến nhưng chưa dịu",
+      "test": "Tắt đường vang, nghe nốt cũ có còn nằm dưới đích hay một bè khác vừa vào.",
+      "remedy": "Sửa đuôi trên bản sao hoặc dời lần vào khác rồi kiểm riêng nguyên nhân."
+    }
+  ],
+  "hints": [
+    "Bạn nghe rõ nốt ấy trước khi nó thành nốt cọ chưa?",
+    "So từ trước chỗ đổi với phát từ ngay lúc đổi.",
+    "Cho nốt tới đích ngay ở một bản, bản kia lùi chỗ chuyển trong cùng bè nhưng giữ khoảng nghỉ."
+  ],
+  "assignment": "Dùng một nốt giữ trong câu của bạn để so hai thời điểm dịu trước khoảng nghỉ. Bảo vệ bản chọn bằng dấu chuẩn bị, nơi căng và phần nghe sau đó.",
+  "output": "Lưu WAV A và B cùng vùng bao cả chuẩn bị và nghỉ, ghi đường bè và hai điểm giải dự kiến.",
+  "evidence": [
+    "Nốt giữ, quan hệ với nền hai phía và nguồn tạo căng",
+    "Mốc dịu từng bản, khoảng nghỉ còn lại và lựa chọn"
+  ],
+  "marker": "Mốc nghe · từ khi âm được chuẩn bị đến sau điểm dịu",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nốt ngoài khối không bảo đảm ai cũng thấy căng. Cảm giác còn tùy màu, vị trí và ngữ cảnh quen.",
+  "recheck": "Nghe lại hai tệp theo thứ tự đảo, chỉ mốc dịu bằng tay trước khi xem nốt thực.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Theo quan hệ treo",
+      "levels": [
+        "Gọi mọi nốt dài là treo",
+        "Chỉ chỗ cọ",
+        "Nêu chuẩn bị, đổi quan hệ và giải",
+        "Phân biệt nốt chung và cách nền tự đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đặt độ chờ",
+      "levels": [
+        "Kéo tùy ý",
+        "Có hai độ dài",
+        "Chọn theo đích và khoảng nghỉ còn nghe",
+        "Điều chỉnh khi đích bị che bởi âm tàn"
+      ]
+    }
+  ],
+  "recall": "Dùng một câu mới có khoảng nghỉ ngắn hơn, xuất hai bản cùng vùng và chọn lúc dịu còn đủ chỗ cho âm đích.",
+  "week": "Đặt điểm căng ngay khi câu mới vào. Giữ nốt trên, so hai thời điểm đổi nền dưới để dịu. Phân biệt với giải trong bè và nộp cặp cùng vùng.",
+  "onward": "Theo nốt giữ sang I01.07 để kiểm khi chính nền làm đổi ý nghĩa của nó.",
+  "source": "Fundamentals, Function, and Form của Andre Mount, phần Nonharmonic Tones, đối chiếu trên phần tự viết.",
+  "review": "Tách nốt chung, nốt treo và âm tàn ngoài ý bằng kiểm cả trước và sau biên.",
+  "version": 91
+}

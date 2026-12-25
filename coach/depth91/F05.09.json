@@ -1,0 +1,119 @@
+{
+  "id": "F05.09",
+  "problem": "Bạn kéo WAV vừa xuất vào lại bài và thấy nó bí hơn hẳn. Tệp thật sự khác hay vừa bị xử lý thêm một lần?",
+  "input": "Dự án đã lưu, một WAV xuất từ chính nó, bản ghi vùng xuất và một phiên trống để nghe kiểm. Giữ nguyên bản đầu.",
+  "alternative": "Dùng trình phát cục bộ khi chưa tạo được phiên trống. Ghi rõ nếu chưa biết trình phát có đổi mức hay thêm xử lý.",
+  "minutes": [
+    5,
+    13,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.09",
+      "why": "Xác định tệp và vùng đã xuất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.01",
+      "why": "Theo đường qua Master.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân mức khi đối chiếu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu WAV đã mang tác động của Master rồi đi qua cùng chuỗi đó lần nữa, bạn đang so hai cách xuất hay hai cách phát?",
+  "explain": "Tệp tổng có thể đã chứa xử lý của bản gốc. Kéo nó vào đường có hiệu ứng sẽ áp dụng thêm xử lý lúc nghe. Phải tách đường nghe khỏi việc xuất trước khi sửa bản phối.",
+  "principles": [
+    "Dự án mới cũng có thể mở theo mẫu kèm hiệu ứng. Đường sạch cần kiểm từ clip, insert tới Master, cả mức phát và thiết lập gộp mono. Không mặc định cửa sổ trống đồng nghĩa không xử lý.",
+    "Nếu chỉ mất đầu hoặc đuôi, ưu tiên so vùng và cách kết thúc. Nếu cả giữa bài khác, kiểm phiên bản, nguồn đang bật, tự động hóa và xử lý có mặt khi xuất. Thử từng biến rồi mở lại đúng tệp."
+  ],
+  "example": "Bản đưa vào phiên gốc bị ép ở chỗ đông, bản mở qua đường sạch lại khớp. Thấy Master phiên gốc còn bộ nén hoạt động, bạn giữ tệp và thay phương pháp nghe kiểm. Nếu cả đường sạch cũng hụt đuôi, quay lại khâu chọn vùng.",
+  "exception": "Nhạc cụ có biến thiên mỗi lần phát có thể cho chi tiết khác giữa hai lần xuất. Không coi mọi sai khác nhỏ là lỗi Master khi chưa thử lặp lại cùng cấu hình.",
+  "steps": [
+    {
+      "action": "Ghi tên bản, vùng, chế độ phát Song, trạng thái Mute và Solo, xử lý tổng cùng đuôi. Nghe dự án ở ba mốc đầu, giữa và cuối.",
+      "check": "Mỗi mốc có một chi tiết có thể nhận lại trong WAV.",
+      "undo": "Nếu chưa chắc tệp thuộc lần lưu nào, xuất từ bản đã biết sang tên riêng trước."
+    },
+    {
+      "action": "Mở WAV trong phiên kiểm riêng. Trong Mixer xem đường từ clip đến Master có xử lý hay mức khác không. Chỉ phát một bản, cân gần mức và nghe ba mốc.",
+      "check": "Phân loại khác biệt ở biên hay xuyên cả tệp. Ghi số lần đi qua chuỗi tổng.",
+      "undo": "Nếu còn đi qua xử lý ngoài ý, bỏ qua trên phiên kiểm rồi thử lại. Không tháo chuỗi của dự án gốc."
+    },
+    {
+      "action": "Nếu vẫn lệch, đổi một điều kiện xuất có căn cứ trên bản sao và xuất tên mới. Nếu tệp vốn đúng, giữ nguyên và thay đường kiểm.",
+      "check": "Mở lại tệp đã chọn và chỉ dấu hiệu xác nhận ở cả ba mốc.",
+      "undo": "Nếu khác biệt thay đổi mỗi lượt, ghi chưa lặp lại được và kiểm nguồn phát có biến thiên."
+    }
+  ],
+  "checkpoint": "Mô tả đường từ WAV tới loa. Đoạn nào đã đi qua xử lý khi xuất, đoạn nào chỉ mới thêm lúc bạn so?",
+  "compare": "Nghe cùng chi tiết ở mức gần nhau trên cùng thiết bị. Kiểm khác biệt còn hay mất khi chỉ đổi đường phát, sau đó mới kết luận có cần xuất lại.",
+  "vary": "Xuất bản bỏ một bè chính trên bản sao. Kiểm tiếng trực tiếp lẫn đuôi gửi và xác nhận các lớp còn lại đúng yêu cầu.",
+  "problems": [
+    {
+      "sign": "Chỉ hụt đầu hoặc cuối",
+      "test": "So vị trí đầu trong Playlist, vùng xuất, độ dài và phần ngân sau nốt cuối.",
+      "remedy": "Sửa đúng vùng hoặc lựa chọn giữ đuôi, xuất tên khác rồi mở lại. Chưa cần đổi cân bằng."
+    },
+    {
+      "sign": "Chỉ khác khi nhập về bài",
+      "test": "Kiểm WAV có đi qua nhóm hoặc Master đã áp dụng khi xuất và có phát chồng bản gốc không.",
+      "remedy": "Nghe riêng trên tuyến sạch, giảm mức bản lớn trước khi kết luận."
+    },
+    {
+      "sign": "Thiếu cả một lớp ở giữa",
+      "test": "Đối chiếu Mute, Solo, nhóm và phiên bản dự án với ghi chú lúc xuất.",
+      "remedy": "Trả đúng trạng thái cần giao, xuất lại và kiểm cả mốc ở hai bên lớp từng thiếu."
+    }
+  ],
+  "hints": [
+    "Bạn nghe khác trong tệp ở mọi nơi hay chỉ một đường phát?",
+    "Kiểm một mốc giữa trước để tách vấn đề biên khỏi thay đổi toàn bản.",
+    "Mở riêng WAV trong phiên mới đã kiểm Master, so mức rồi đối chiếu lại đầu, giữa và cuối."
+  ],
+  "assignment": "Kiểm một WAV của bạn so với dự án qua đường phát riêng. Tìm hoặc loại trừ xử lý hai lần, quyết định có cần xuất lại và xác nhận tệp cuối bằng ba mốc.",
+  "output": "WAV đã chọn, sơ đồ đường so, ghi chú phiên bản và điều kiện giữ hoặc xuất lại.",
+  "evidence": [
+    "Tên phiên bản và đường qua xử lý khi xuất, khi nghe",
+    "Dấu hiệu đầu, giữa, cuối và phép thử khiến giữ hoặc xuất lại"
+  ],
+  "marker": "Mốc nghe · vị trí nghi khác giữa WAV và dự án",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Ứng dụng không biết hiệu ứng nào đang chạy trong FL Studio hay trình phát khác. Ba mốc không chứng minh hai tín hiệu giống từng mẫu.",
+  "recheck": "Đóng phiên so, mở đúng WAV theo tên và kiểm lại ba chi tiết trên đường không áp thêm xử lý.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách xuất khỏi phát",
+      "levels": [
+        "Sửa mix ngay",
+        "Nghe ngoài dự án",
+        "Kiểm đường, mức và ba mốc trước khi kết luận",
+        "Nhận ra biến thiên khi xuất lặp cùng cấu hình"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Kiểm đúng bản giao",
+      "levels": [
+        "Ghi đè không đối chiếu",
+        "Biết tên tệp",
+        "Giữ gốc và mở lại bản chọn theo điều kiện đã ghi",
+        "Giao bản bỏ một bè mà kiểm cả đường gửi liên quan"
+      ]
+    }
+  ],
+  "recall": "Mở lại một WAV khác qua hai đường đã biết. Dự đoán mốc dễ lộ thêm xử lý rồi kiểm ở cùng mức trước khi đổi cấu hình xuất.",
+  "week": "Từ bản có nhiều lớp, xuất phiên bản không có bè dẫn theo ý định riêng. Kiểm đuôi của bè đó, nhạc nền còn lại và hồ sơ khôi phục.",
+  "onward": "Dùng phép kiểm bản giao cho vòng thứ năm và hồ sơ cả năm vòng ở F05.10.",
+  "source": "Image-Line, Playlist, Mixer và Export WAV. Kiểm trực tiếp phiên bản do người học lưu.",
+  "review": "Phiên trống có thể còn xử lý mặc định. Kiểm cả tuyến trước khi quyết định xuất lại hay sửa đường nghe.",
+  "version": 91
+}

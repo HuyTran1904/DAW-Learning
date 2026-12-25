@@ -1,0 +1,101 @@
+{
+  "id": "Z02.04",
+  "problem": "Bạn đã rút ngắn hình nốt nhưng vẫn không có khoảng im. Hãy tìm phần nào đang tiếp tục phát sau khi nhả.",
+  "input": "Một nốt thử trên tiếng phím và một mẫu gõ phát trọn nếu có. Tắt click, để vùng sau nốt đủ dài.",
+  "alternative": "Chỉ có một nguồn thì thử nó ở hai độ dài. Ghi rõ chưa kiểm kiểu phát thứ hai. Dùng chuột thay pedal hay đàn.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Giữ mép trái khi kéo đuôi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.02",
+      "why": "Loại đuôi vang do hiệu ứng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Rút hình nốt còn một nửa có đảm bảo âm nghe được cũng ngắn còn một nửa?",
+  "explain": "Không. Hình nốt mô tả thời gian giữ lệnh. Bộ phát có thể còn nhả dần, phát trọn mẫu hoặc đã tự tắt trước đó.",
+  "principles": [
+    "Ghi hai điểm riêng. Mép phải là lúc lệnh nhả được gửi. Điểm cuối bạn nghe là lúc âm đã nhỏ tới mức không còn nhận ra trong điều kiện hiện tại. Hai điểm không bắt buộc trùng.",
+    "Release là phần âm giảm sau khi thả phím. Pedal giữ có thể trì hoãn nhả. Mẫu one-shot có thể tiếp tục đến cuối tệp dù đã nhả. Vang ở Mixer lại là phần âm do xử lý sau nguồn."
+  ],
+  "example": "Nốt ngắn hơn nhưng khe vẫn đầy. Nghi hiệu ứng vang. Tắt vang riêng rồi phát lại, nếu âm ngắn đi mà vẫn còn lấn, thử thời gian nhả trên bản sao. Nếu chỉ lượt sau tạo đúng khe, giữ thay đổi nhỏ nhất ở nguồn thay vì dời nốt sau.",
+  "exception": "Một âm gảy có thể tự tắt khi vẫn đang giữ phím. Kéo dài lệnh thêm không kéo dài được phần mẫu đã hết.",
+  "steps": [
+    {
+      "action": "Trong Piano roll chọn nốt đứng riêng, nhìn vị trí mép phải. Phát từ trước đầu rồi nghe tới khi âm biến mất.",
+      "check": "Chỉ riêng hai điểm nhả và hết nghe. Ghi theo vạch gần nhất, không cần đo mili giây.",
+      "undo": "Nếu có âm khác che, tắt các lớp khác rồi lặp ở cùng mức."
+    },
+    {
+      "action": "Kéo mép phải vào gần đầu, giữ hàng và mép trái. Nghe lại rồi hoàn tác. Thử trên mẫu gõ khác nếu có.",
+      "check": "So độ thay đổi khoảng im của hai nguồn. Nếu đuôi không đổi, kiểm phản ứng với nhả.",
+      "undo": "Nếu đầu âm bị dời, hoàn tác và phóng to trước khi kéo. Đừng cắt tệp gốc."
+    }
+  ],
+  "checkpoint": "Khi tắt hiệu ứng ở Mixer, đuôi còn kéo không? Nếu có, quay về nguồn trước khi kết luận do vang.",
+  "compare": "Giữ cùng mức và khoảng nghỉ sau lệnh, đợi hết đuôi trước mỗi lần. Dừng khi xác định nốt nhả sớm hơn có thực sự chừa khoảng không.",
+  "vary": "Đặt một âm kế tiếp của chính bạn. Chọn giữ đuôi nối liền hay tạo khe đủ nghe mà không đổi lúc vào.",
+  "problems": [
+    {
+      "sign": "Kéo ngắn nhưng không nghe khác",
+      "test": "So một nốt giữ lâu và một nốt nhả ngay khi không có pedal. Kiểm kiểu phát trọn mẫu.",
+      "remedy": "Thử nguồn nhạy với nhả. Nếu có khác ở nguồn mới, ghi giới hạn của nguồn cũ và không kéo đầu nốt."
+    },
+    {
+      "sign": "Đuôi kéo dài sau cả hai nguồn",
+      "test": "Bỏ qua vang chung ở Mixer, chờ âm tắt rồi thử từng kênh.",
+      "remedy": "Nếu khe trở lại, điều chỉnh lượng vang riêng trên bản sao. Kiểm lại toàn đoạn, đừng rút tất cả nốt."
+    }
+  ],
+  "hints": [
+    "Bạn đang đánh dấu lúc nhả hay lúc không còn nghe?",
+    "So khi bỏ qua vang, giữ nguyên hai mép trước.",
+    "Kéo riêng mép phải của một nốt đứng riêng, nghe hết đuôi rồi hoàn tác và thử trên nguồn khác."
+  ],
+  "assignment": "Tìm tiếng có thể tạo khoảng nghỉ bằng rút nốt. Đối chiếu với một trường hợp không đáp ứng hoặc giải thích vì sao chưa thử được.",
+  "output": "Lưu hai trạng thái của nốt và ghi cả lúc nhả lẫn chỗ âm tắt.",
+  "evidence": [
+    "Vị trí nhả trước và sau, thay đổi của khoảng nghỉ, loại nguồn đã thử"
+  ],
+  "marker": "Mốc nghe · điểm cuối âm còn nghe được",
+  "media": "optional",
+  "required": [],
+  "limit": "Số đo tệp không xác nhận thời điểm nhả hay kiểu phát của nhạc cụ.",
+  "recheck": "Nghe riêng một nốt với phần sau trống. Bỏ vang rồi so lần nữa ở mức cũ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe khe nghỉ",
+      "levels": [
+        "Coi mép phải là hết âm",
+        "Nghe đuôi khi được chỉ",
+        "Ghi tách hai mốc ở cả hai độ dài",
+        "Phân biệt đuôi nguồn với vang khi đổi tiếng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm chỗ can thiệp",
+      "levels": [
+        "Cắt nguồn ngay",
+        "Thử rút nốt",
+        "Kiểm pedal, kiểu phát hoặc hiệu ứng trước khi sửa",
+        "Chọn đúng cách chừa khe trong đoạn có âm kế"
+      ]
+    }
+  ],
+  "recall": "Trên tiếng mới, thử tạo khe ngắn chỉ bằng thay thời gian giữ. Nêu căn cứ nếu không thể.",
+  "week": "Một tiếng kéo sang ô mới dù nốt đã kết thúc. Tách đuôi xử lý khỏi cơ chế phát, giữ tự nhiên mà vẫn nghe rõ âm sau.",
+  "onward": "Giữ một khoảng nghỉ có chủ ý để tập đếm khi tiếng biến mất ở Z02.05.",
+  "source": "Image-Line · Piano roll và Channel Sampler. Phản ứng nhả phụ thuộc cấu hình.",
+  "review": "Điểm hết nghe phụ thuộc mức. Đối chiếu hai độ dài, thử bỏ vang rồi chọn sửa lệnh hay sửa nguồn.",
+  "version": 91
+}

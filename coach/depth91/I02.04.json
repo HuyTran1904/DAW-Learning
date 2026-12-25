@@ -1,0 +1,107 @@
+{
+  "id": "I02.04",
+  "problem": "Khi đệm thành khối thì câu mới rất rõ, chuyển sang rải lại bị một nốt cuối vướng vào. Hãy tìm nơi nên dừng tay.",
+  "input": "Một đoạn đệm tự viết có hai nền nối nhau, lead có khoảng lấy hơi. Bắt đầu với tiếng có đầu rõ, tắt pedal ở bản thử.",
+  "alternative": "Không có đàn, dùng chuột dời từng nốt trong Piano roll, lưu bản khối riêng. Không kết luận tay có chơi được tốc độ này.",
+  "minutes": [
+    4,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.03",
+      "why": "Nhận chỗ nhường câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.03",
+      "why": "Nghe thời gian tàn sau lệnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nốt rải cuối nằm trước vạch đổi thì chắc chắn không che chữ sau chứ?",
+  "explain": "Nó có thể vẫn ngân hoặc nằm sát đầu chữ tới mức tai theo nhầm. Cần nghe cả sau lúc nốt ấy bắt đầu.",
+  "principles": [
+    "Arpeggio là cách phát lần lượt các âm của hợp âm. Hướng rải và khoảng giữa các cú tạo thành một đường phụ có thể dẫn tai lên gần lead hoặc kéo tai xuống thấp.",
+    "Xét ba mốc của nốt cuối riêng biệt, khi phát, khi nhả và khi hết nghe. Nốt phát đúng có thể vẫn vướng do phần ngân. Đôi khi giải pháp nằm ở số lần phát trước khoảng nghỉ."
+  ],
+  "example": "Cú rải cuối lên đúng vùng chữ mới. A rút đuôi cú đó, B dừng mẫu sớm hơn một cú. Nếu A vẫn kéo chú ý khỏi phụ âm mà B giữ nhịp nhờ bass, chọn B. Nếu B giống vấp, thử đổi hướng rải trước khi bỏ.",
+  "exception": "Một nốt rải cố ý đón đầu câu mới có thể nối hai ý rất tốt. Khi nó dẫn tới chữ mà không che, giữ lại rồi kiểm chỗ lấy hơi khác.",
+  "steps": [
+    {
+      "action": "Trong Piano roll tạo bản sao phần đệm, dời lần lượt các đầu nốt của một khối theo hướng tự chọn, giữ nguyên nhóm âm và mốc chuyển nền.",
+      "check": "Nghe từng cú riêng và vẫn biết thời điểm đổi nền.",
+      "undo": "Nếu xuất hiện bè trùng, kiểm bản khối có còn bật và tắt nó khi thử."
+    },
+    {
+      "action": "Ghép lead. Đánh dấu cú cuối, thử chỉ rút phần giữ ở một bản rồi so với ngừng rải sớm ở bản kia.",
+      "check": "Nhận ra do thân kéo dài hay do chính đầu cú hút tai.",
+      "undo": "Nếu vẫn vướng, nghe khô và kiểm đường vang trước khi bỏ nốt khác."
+    },
+    {
+      "action": "Đặt lại trong câu dài rồi câu ngắn của bạn. Giữ kiểu rải nếu nó còn phục vụ cả hai, thử chừa một khoảng.",
+      "check": "Nêu được lúc cần ngừng vì hơi của câu chứ không do hết ô.",
+      "undo": "Nếu câu bị rỗng, trả một điểm tựa ở vùng khác và kiểm lại với bass."
+    }
+  ],
+  "checkpoint": "Khi thu ngắn đuôi, cú cuối có còn cạnh tranh không? Nếu còn, thử nghe nó như một bè đối đáp riêng.",
+  "compare": "So bản khối, bản rải và bản đã sửa cùng vùng và mức gần nhau. Kiểm lúc người nghe cần nắm câu mới, không chỉ độ đều của mỗi cú.",
+  "vary": "Giữ nền lâu hơn, thử hai nhóm rải tách bằng khoảng im, chọn khoảng ngắt theo nhịp thở.",
+  "problems": [
+    {
+      "sign": "Nốt cuối như đánh vào nền mới",
+      "test": "Nghe không pedal, so lúc nhả với khi bass mới bắt đầu.",
+      "remedy": "Nếu phần giữ vượt mốc, rút nó và kiểm cả cách chuyển hợp âm."
+    },
+    {
+      "sign": "Không nghe khác khi rút",
+      "test": "Nghe riêng lần chạm cuối, thử bỏ hẳn cú trên bản sao.",
+      "remedy": "Nếu chỉ bỏ mới rõ, chọn đổi hướng hoặc điểm dừng. Nếu vẫn không khác, trả bản nguyên và kiểm lớp khác."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe tiếp tục theo đệm tới đâu?",
+    "So tắt riêng cú cuối với chỉ thu ngắn đuôi nó.",
+    "Thử dừng nhóm trước phần lấy hơi rồi trả từng cú tới khi bắt đầu tranh câu."
+  ],
+  "assignment": "Biến một phần đệm khối của mình thành đường rải biết dừng. So hai cách bảo vệ đầu câu sau và giải thích quan hệ giữa độ dài câu với hướng rải.",
+  "output": "Lưu khối gốc và hai lần xử lý vùng cuối, ghi mốc đầu, nhả và dấu âm tàn.",
+  "evidence": [
+    "Cú cuối, mốc nhả và lúc còn nghe",
+    "Hai cách chừa chỗ và ảnh hưởng lên câu kế"
+  ],
+  "marker": "Mốc nghe · cú rải cuối qua chỗ đổi nền",
+  "media": "optional",
+  "required": [],
+  "limit": "Khoảng lệnh trong MIDI không đo phần âm tàn của nhạc cụ hoặc phòng. Cần đối chiếu bản nghe.",
+  "recheck": "Đổi sang tiếng tàn lâu hơn rồi kiểm giải pháp có còn giữ rõ câu mới ở cùng tốc độ không.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe đuôi nhóm rải",
+      "levels": [
+        "Chỉ đếm cú",
+        "Khoanh cú cuối",
+        "Tách ảnh hưởng đầu cú và âm tàn",
+        "Phát hiện đổi nguồn làm thay điểm dừng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Định hình câu đệm",
+      "levels": [
+        "Rải tới hết ô",
+        "Có một lần ngắt",
+        "So hai cách theo hơi và đầu câu mới",
+        "Đổi hướng khi không thể bỏ cú giữ mạch"
+      ]
+    }
+  ],
+  "recall": "Làm một cách rải có khoảng ngắt trên nền giữ dài. So hai lần ngừng và chọn lần vẫn cho nghe cả hướng đi.",
+  "week": "Trên đoạn mà câu dẫn đi xuống vùng đệm, so đổi hướng rải với kết nhóm sớm, kiểm cả lúc đảo vai ở câu sau.",
+  "onward": "Dùng một chỗ ngắt để luyện hai đường tách ra rồi gặp lại tại I02.05.",
+  "source": "Piano roll, đối chiếu vị trí lệnh và đuôi nghe được trên cùng tiếng.",
+  "review": "Không phải nốt đứng trước vạch là đã nhường chỗ. Thử bỏ đầu cú riêng với rút đuôi.",
+  "version": 91
+}

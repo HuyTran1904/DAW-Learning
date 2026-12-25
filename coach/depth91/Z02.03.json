@@ -1,0 +1,101 @@
+{
+  "id": "Z02.03",
+  "problem": "Một tiếng mới sáng và nổi hơn. Làm sao biết nó đã cao lên hay chỉ dễ nghe hơn?",
+  "input": "Chọn tiếng đàn có thể ngân theo và hai phím phản ứng rõ trong Piano roll. Đặt mức nghe nhỏ.",
+  "alternative": "Nhấp phím trên màn hình thay đàn. Không cần hát ra tiếng, chỉ hướng tay lên xuống theo cảm giác trầm bổng.",
+  "minutes": [
+    3,
+    8,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Tìm hàng cao độ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.02",
+      "why": "Bỏ qua xử lý màu.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Giữ nguyên phím rồi hạ thanh mức của kênh. Bạn có phải đổi nốt đang ngân theo không?",
+  "explain": "Thông thường không. Hạ mức làm âm nhỏ đi. Đổi phím trên tiếng đàn định cao mới thường làm thay đổi nốt cần ngân theo.",
+  "principles": [
+    "Cao độ là cảm giác trầm hay bổng. Với một tiếng có dao động lặp rõ, tốc độ lặp là manh mối cho cao độ. Độ lớn là cảm giác mạnh hay nhỏ. Hai cảm giác có thể ảnh hưởng nhau nên phải thay riêng từng yếu tố.",
+    "Âm sắc giúp nhận ra cùng nốt được chơi bởi hai nhạc cụ. Một tiếng nhiều thành phần cao có thể sáng hơn mà không chuyển nốt. Tránh dùng lực đánh để thử riêng mức vì một số đàn đổi cả màu theo lực."
+  ],
+  "example": "Phím cao nghe nhỏ hơn phím thấp. Dự đoán nếu đây chỉ là mức thì hạ tiếng thấp sẽ làm hai tiếng cùng nốt. Thử ở độ lớn gần nhau vẫn phải ngân lên để khớp phím cao. Quyết định đó là đổi cao độ, giữ lại ghi chú về chênh mức.",
+  "exception": "Với tiếng xì hoặc cú gõ ít cao độ rõ, đổi hàng có thể gọi một mẫu khác. Ghi khó xác định rồi chuyển sang tiếng ngân để kiểm.",
+  "steps": [
+    {
+      "action": "Ở Piano roll, nghe hai phím cách nhau rõ trên cùng tiếng đàn. Giữ mức kênh, so hướng đi bằng giọng thầm.",
+      "check": "Nhận ra phải đưa giọng lên hay xuống khi đổi phím.",
+      "undo": "Nếu chỉ nghe hai loại tiếng khác nhau, đổi sang nguồn có nốt ngân ổn định."
+    },
+    {
+      "action": "Quay lại cùng một phím. Ghi mức kênh ban đầu, chỉ giảm thanh âm lượng kênh rồi nghe lại. Đưa thanh về đúng mức cũ.",
+      "check": "Cảm giác gần xa có thể đổi, nhưng vẫn ngân theo cùng nốt.",
+      "undo": "Nếu sắc thái đổi nhiều, kiểm hiệu ứng phụ thuộc mức, bỏ qua trên bản thử rồi so lại."
+    }
+  ],
+  "checkpoint": "Đổi thứ tự phát hai phím. Hướng trầm bổng có đảo không? Nếu không chắc, chọn hai phím xa hơn rồi thu hẹp.",
+  "compare": "Dùng cùng âm sắc, độ dài gần nhau và cùng đầu nghe. Dừng khi nhận đúng yếu tố thay đổi cả khi tiếng cao nhỏ hơn.",
+  "vary": "Đổi sang đàn màu tối hơn và kiểm một phím cũ. Tách cảm giác tối với cảm giác thấp.",
+  "problems": [
+    {
+      "sign": "Âm lớn luôn nghe cao hơn",
+      "test": "Nghe cùng phím ở hai mức rồi thử hai phím có mức gần nhau.",
+      "remedy": "Ngân thầm trước khi nhìn phím. Nếu vẫn lẫn, chọn khoảng rộng hơn, không tăng âm."
+    },
+    {
+      "sign": "Không nghe thay đổi khi đổi phím",
+      "test": "Xem hai nốt có thực sự ở hai hàng và kênh có phát cùng một mẫu cố định không.",
+      "remedy": "Thử tiếng đàn định cao khác. Nếu chỉ đổi màu, không kết luận lỗi tai."
+    }
+  ],
+  "hints": [
+    "Bạn cần đổi nốt ngân hay chỉ ngân nhỏ đi?",
+    "Giữ phím, chỉ giảm mức kênh rồi trả lại.",
+    "So hai phím xa nhau trên tiếng ngân, sau đó dùng một phím cho cả hai lần và chỉ giảm thanh mức."
+  ],
+  "assignment": "Tạo hai phép so trên nguồn khác. Một cặp chỉ đổi mức và một cặp đổi cao độ ở mức nghe gần nhau. Tự giải thích cách phân biệt.",
+  "output": "Ghi thao tác, hướng cảm nhận của hai cặp và lần nào chưa chắc.",
+  "evidence": [
+    "Điều giữ nguyên ở từng cặp và hướng trầm bổng khi đảo thứ tự"
+  ],
+  "marker": "Mốc nghe · cặp dễ nhầm nhất",
+  "media": "none",
+  "required": [],
+  "limit": "Không có máy dò cao độ ở bước này. Đánh giá dựa vào bạn nghe và điều khiển đã đổi.",
+  "recheck": "Nghe cùng phím ở hai mức trước khi thử lại cặp khác phím.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách mức và cao độ",
+      "levels": [
+        "Dựa hoàn toàn vào độ to",
+        "Nghe hướng ở hai phím xa",
+        "Phân biệt hai cặp khi đảo thứ tự",
+        "Giữ được nhận định trên nguồn có màu khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích ngoại lệ",
+      "levels": [
+        "Mọi âm sáng đều cao",
+        "Nhận ra màu khác",
+        "Nêu điều mình giữ cố định",
+        "Biết khi nào phải đổi nguồn vì cao độ không rõ"
+      ]
+    }
+  ],
+  "recall": "Chọn nhạc cụ khác và làm tiếng bổng nhỏ hơn tiếng trầm. Dự đoán rồi kiểm hướng trước khi nhìn lại.",
+  "week": "Một lớp mới sáng hơn khiến bạn nghi đang sai nốt. Chọn cách phân biệt sai cao độ với chỉ khác màu hoặc mức ngay trong dự án.",
+  "onward": "Chọn một phím ngân rõ để kiểm chỗ nhả nốt ở Z02.04.",
+  "source": "Image-Line · Piano roll và điều khiển mức kênh. Kiểm tương đối bằng tai.",
+  "review": "Sáng dễ bị nghe thành cao. So cùng phím ở hai mức và đảo vị trí âm lớn để chọn biến thực sự thay đổi.",
+  "version": 91
+}

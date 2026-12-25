@@ -1,0 +1,149 @@
+{
+  "id": "A02.10",
+  "objective": "So ba phương án cho cùng giới hạn giọng. Thử hai đường chuyển tông và một cách giữ tông, rồi chọn bản có thể tập và vào lại khi lỡ nhịp.",
+  "problem": "Người biểu diễn muốn điệp khúc cuối mở ra nhưng không thể dành nhiều buổi tập cho một đoạn chuyển khó. Hãy chọn giữa hai đường đổi tâm và một hướng giữ tông bằng cách thử chúng trong cùng điều kiện.",
+  "input": "Lead tự viết, giới hạn giọng có nguồn rõ, điểm cao trào, cách đếm và thời gian chuyển. Chọn cùng một vùng có đủ phần chuẩn bị, đích và phần sau cho cả ba phương án.",
+  "alternative": "Nếu chưa có người diễn, đặt giới hạn dự kiến có nhãn, dùng MIDI và kiểm bằng gõ. Ghi chưa xác nhận với giọng thật hoặc ban nhạc. Không bắt ai thử ngoài vùng thoải mái.",
+  "minutes": [
+    6,
+    24,
+    30
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.02",
+      "why": "Đặt dấu vào cho chuyển thẳng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.04",
+      "why": "Kiểm điểm rời của âm giữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.07",
+      "why": "Chọn vùng giọng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.09",
+      "why": "Xét cách không chuyển tông.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai đường chuyển đều tới cùng đích đúng nhịp, người biểu diễn cần thêm thông tin gì để biết bản nào có thể tập và vào lại?",
+  "explain": "Cần tín hiệu báo, nhịp lấy đà, vùng phải giữ lâu và cách trở về hoặc kết. Khả năng nhập lại khi lỡ một dấu cũng quan trọng với biểu diễn.",
+  "principles": [
+    "Thiết kế đường chuyển gồm lý do đổi tại đó, điều giúp theo tới đích, dấu xác nhận sau khi tới và quyết định có trở lại hay không. Các phương án phải cùng trả lời một mục tiêu biểu cảm để so có ý nghĩa.",
+    "Cách giữ tông là một đối chứng có đầu tư. Dùng đường bè, tương phản mật độ hoặc khoảng chờ để tạo đỉnh. Ghi riêng chi phí tập, nguy cơ rơi nhịp, độ lộ lời và giới hạn thiết bị chưa thử."
+  ],
+  "example": "Một phiên dùng khối chung cho người đệm có đường dự báo. Phiên khác đổi thẳng sau nhịp báo. Bản giữ tông làm thưa phần trước rồi mở bè đáp. Nếu đường nối êm nhất lại đòi nốt giữ quá lâu còn đường thẳng dễ đếm, ưu tiên đường thẳng khi giọng vẫn phù hợp. Chọn giữ tông nếu cả hai vượt giới hạn.",
+  "exception": "Nếu dấu nhận diện của bài là khoảng lặng cố ý khiến người nghe bất ngờ, nối quá êm có thể xóa dấu ấy. Có thể cho người diễn một chỉ dẫn vào riêng không cần vang trong bản giao.",
+  "steps": [
+    {
+      "action": "Ghi brief, tông đầu, đích thử, giới hạn người hát, số phách có thể dùng và tiêu chí đạt đỉnh. Đánh dấu trên Playlist từ phần chuẩn bị tới câu ổn định sau chuyển.",
+      "check": "Có mốc dự báo, phần lấy đà và khoảng đủ dài để kiểm vùng giọng.",
+      "undo": "Nếu chưa có giới hạn thật, ghi giả định và tên việc phải hỏi người hát, không ghi đã xác nhận."
+    },
+    {
+      "action": "Trên ba nhánh riêng làm hai đường chuyển khác cơ chế tới cùng đích và một hướng giữ nguyên tâm ban đầu. Giữ nhịp, vùng xuất và ý chính. Tự viết cách kết hoặc quay về cho từng nhánh.",
+      "check": "Có thể chỉ ra đường bass, bè trên và tín hiệu tập của cả ba. Bản giữ tông cũng có phương án tạo lực.",
+      "undo": "Nếu A và B chỉ khác nhạc cụ, thay nguyên tắc nối ở một nhánh. Nếu vùng giọng vượt giới hạn, sửa hoặc đánh dấu không đủ điều kiện."
+    },
+    {
+      "action": "Xuất ba bản cùng vùng rồi đếm qua mốc khi tắt click. Thử bắt lại từ ngay trước câu mới. So ở mức nghe tương đương và ghi phần người diễn chưa kiểm.",
+      "check": "Có đánh giá về lực đỉnh, khả năng theo nhịp và công tập cho từng bản, không chỉ tên tông.",
+      "undo": "Nếu dễ nhầm mốc, bổ sung tín hiệu lấy đà hoặc chỉ dẫn trên phiếu tập, thử lại từ phần trước."
+    }
+  ],
+  "checkpoint": "Nếu người hát bỏ lỡ dấu vào, nơi nào trong câu họ còn có thể trở lại? Chỉ đúng phách và âm làm mốc cho từng hướng.",
+  "compare": "Nghe C giữ tâm trước, rồi hai bản đổi theo thứ tự đảo ở lượt hai. Dừng khi chọn được một bản thỏa giới hạn và nêu lý do cụ thể hai bản kia chưa phù hợp, hoặc ghi cả ba còn phải sửa.",
+  "vary": "Đổi yêu cầu từ kết ở nơi mới sang trở lại giọng đầu. Kiểm chi phí của đường về với người hát và người đệm.",
+  "problems": [
+    {
+      "sign": "Cả hai đường đều nhập sai",
+      "test": "Gõ từ trước phần lấy đà và kiểm một mốc sau chuyển không có click.",
+      "remedy": "Sửa tín hiệu nhịp hoặc điểm tái nhập, không thêm hợp âm nếu lỗi là thời điểm."
+    },
+    {
+      "sign": "Nốt cao được nhưng câu sau quá dài",
+      "test": "Đọc thời gian ở vùng giới hạn và kiểm tất cả lần nhắc.",
+      "remedy": "Thử tái phân vai hoặc phương án giữ tông, đánh dấu phần chưa được người diễn xác minh."
+    },
+    {
+      "sign": "Ba bản khác trên lưới nhưng không khác về đỉnh",
+      "test": "Đảo thứ tự đã cân và đánh dấu chỗ muốn gõ nhấn.",
+      "remedy": "Nếu đều đạt, chọn bản ít rủi ro tập hơn. Nếu đều hụt, quay về cách tích lũy trước đỉnh."
+    }
+  ],
+  "hints": [
+    "Điều người biểu diễn cần biết trước nhất là gì?",
+    "Thử đếm qua ba phương án khi không nhìn vị trí phát.",
+    "Giữ cùng đích cho A và B, chọn hai cơ chế nối thật khác rồi dùng C để kiểm đỉnh có cần đổi tâm không."
+  ],
+  "assignment": "Tự làm ba phương án dùng cho buổi tập với cùng giới hạn giọng và cùng vùng thời gian. A và B đi theo hai đường đến cùng tâm mới, C ở tâm cũ. Thiết kế tín hiệu vào, cách kết và chọn bản theo sức hát dự kiến, chi phí tập và hiệu quả cao trào.",
+  "output": "Nộp ba WAV A, B, C cùng đầu cuối, khác nội dung. Giữ ba project hoặc nhánh, phiếu đếm và dấu nhập lại. Ghi đầu ra nào chưa được người thật thử.",
+  "evidence": [
+    "Giới hạn giọng, nguồn thông tin và mục tiêu đỉnh",
+    "Đường bass, bè trên và cách tới hoặc rời đích của A, B",
+    "C tạo đỉnh thế nào khi giữ tâm",
+    "Dấu vào lại, chi phí từng bản, quyết định và phép thử còn thiếu"
+  ],
+  "marker": "Mốc nghe · lấy đà, lúc xác nhận tâm và vị trí có thể nhập lại ở từng bản",
+  "media": "triple",
+  "required": [
+    "A",
+    "B",
+    "C"
+  ],
+  "limit": "Tệp có tín hiệu và cùng thời lượng chưa xác nhận đúng giọng, cùng vùng âm nhạc hoặc biểu diễn được. Đếm trên máy không thay thử tập thật.",
+  "recheck": "Từ phiếu tập, mở ngẫu nhiên một bản, đếm qua mốc rồi bắt lại ở câu sau. Đối chiếu ba tệp với vùng giọng và phần chưa xác nhận.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Ba đường có thể tập",
+      "levels": [
+        "Chỉ có bản dịch cao độ",
+        "Có hai phiên đổi",
+        "Hai cơ chế chuyển và một cách giữ tông có dấu vào",
+        "Có phương án nhập lại sau khi lỡ mốc"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe đích và cao trào",
+      "levels": [
+        "Theo số bán âm",
+        "Nhận được ranh giới",
+        "So lực đỉnh, nơi xác nhận và kết của ba phiên",
+        "Chọn giữ tông khi cao trào không phụ thuộc dịch"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Khả năng thực hiện",
+      "levels": [
+        "Khẳng định từ MIDI",
+        "Nêu giới hạn cao nhất",
+        "Kiểm vùng lâu, hai cực và chi phí tập của từng phiên",
+        "Đổi lựa chọn khi giới hạn hoặc thời gian tập đổi"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phiếu diễn",
+      "levels": [
+        "Không rõ tên phiên",
+        "Ghi tông",
+        "Ghi nhịp báo, điểm vào lại, lý do và điều chưa thử",
+        "Phân biệt phần nghe thấy với chỉ dẫn riêng cho người chơi"
+      ]
+    }
+  ],
+  "recall": "Đổi vị trí đỉnh về giữa và yêu cầu kết ở giọng đầu. Nộp hai đường chuyển có cách về khác nhau và một hướng giữ tông, kiểm dấu tái nhập và chi phí từng bản.",
+  "week": "Đổi giới hạn vùng hát và rút thời gian tập. Tự làm hai cách tới cùng tâm mới và một cách giữ tâm, nộp đủ ba WAV. So dấu vào khi không có click và ghi phần phải xác nhận với người diễn.",
+  "onward": "Trong A03.01, dùng mốc đếm còn đáng tin ở ba bản để kiểm vị trí đầu âm nhỏ hơn một phách.",
+  "source": "Ba bản trên chất liệu người học, phiếu tập và giới hạn được ghi rõ nguồn. Hướng chuyển đối chiếu Music Theory for the 21st-Century Classroom.",
+  "review": "Chấm phương án giữ tông theo cùng tiêu chí với hai đường chuyển. Không suy biểu diễn thật từ bản máy.",
+  "version": 91
+}

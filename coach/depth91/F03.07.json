@@ -1,0 +1,102 @@
+{
+  "id": "F03.07",
+  "problem": "Hai vế đủ khác trên màn hình mà nghe thành một câu dài khó lấy hơi. Chỗ nào thực sự báo lượt đáp?",
+  "input": "Hai vế tự nghĩ có nét chung. Bạn cần chỉnh được cả mép cuối vế hỏi lẫn vị trí vào của cả vế đáp.",
+  "alternative": "Đọc hai vế bằng một âm tiết tùy chọn hoặc gõ rồi thở tự nhiên. Đánh dấu bằng cử chỉ nếu không tiện phát tiếng.",
+  "minutes": [
+    4,
+    11,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.06",
+      "why": "Nhận diện mối liên hệ giữa hai vế.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Kiểm đuôi còn vang khi nghe lại.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu nốt đã hết trên lưới nhưng âm vẫn ngân đến khi câu mới vào, bạn có nghe thấy chỗ nghỉ không?",
+  "explain": "Khoảng thở là chỗ tai nhận ra một ý vừa nhường lượt. Mép lệnh điều khiển và lúc âm thực sự lắng xuống có thể cách nhau. So hai thời điểm vào khi giữ nguyên tiếng để nghe tác dụng của khoảng đó.",
+  "principles": [
+    "Phần âm còn sau lúc thả nốt hoặc tiếng vang trong phòng có thể lấp khoảng trống trên lưới. Ngược lại, nền vẫn chạy nhưng bè chính nhường chỗ cũng đủ chia câu.",
+    "Dời cả vế đáp giữ quan hệ bên trong nó nhưng đổi vị trí so với mạch phách. Cảm giác vội hoặc chậm có thể đến từ trọng âm mới, kể cả khi khoảng thở đã đủ."
+  ],
+  "example": "Bạn nhấc tay đúng ranh khi gõ khô nhưng khi bật tiếng có đuôi dài, tay vẫn đi tiếp. Thử giữ nguyên lượt đáp, rút phần phát trước. Nếu ranh trở lại, chưa cần đẩy cả lượt đáp trễ hơn.",
+  "exception": "Hai người đối đáp có thể chen lời có chủ ý. Nếu vẫn nhận ra lượt mới qua đổi hướng, tạo im lặng tuyệt đối có thể làm mất sức bật.",
+  "steps": [
+    {
+      "action": "Nghe hai vế khi che hình, chạm tay lúc nghe đổi lượt. Mở Piano roll so với điểm thả lệnh cuối vế đầu và đầu vế đáp.",
+      "check": "Phân biệt khe trên lưới với khoảng nghe được. Giữ mốc tay để kiểm lại.",
+      "undo": "Nếu tay đánh dấu theo trống, tạm tắt trống rồi nghe riêng câu."
+    },
+    {
+      "action": "Trên bản sao rút ngắn cuối vế đầu. Từ bản đã rút, làm hai vị trí vào của cả cụm đáp, giữ các khoảng trong cụm.",
+      "check": "Ngân hoặc chỉ hai vế khi không nhìn. Đối chiếu chỗ lấy hơi và phách chịu nhấn.",
+      "undo": "Nếu mất một nốt khi dịch, hoàn tác và kiểm cả đầu lẫn cuối vùng chọn, nhất là ngay mép vòng."
+    }
+  ],
+  "checkpoint": "Bạn có nghe được chỗ đổi lượt khi bật nền mà không cần nhìn khoảng trắng trên lưới không?",
+  "compare": "Giữ đuôi vế hỏi như nhau khi so hai vị trí đáp. Nghe thêm một phách sau kết. Chọn bản còn nhận rõ hai lượt và giữ được đà.",
+  "vary": "Xóa khoảng nghỉ trên bản phụ, thử phân câu bằng đổi hướng giai điệu ở lượt đáp. Xác định chỗ tai đổi vai.",
+  "problems": [
+    {
+      "sign": "Thấy khe nhưng nghe dính",
+      "test": "Tắt riêng hiệu ứng vang trên bản thử. Nghe lại âm cuối khi tắt lượt đáp.",
+      "remedy": "Nếu đuôi lấp khe, rút nốt trước hoặc giảm độ ngân của riêng tiếng ấy rồi bật lại hiệu ứng để so."
+    },
+    {
+      "sign": "Tách được nhưng hụt đà",
+      "test": "Gõ phách đều xuyên khoảng nghỉ. Kiểm tiếng nhấn của đáp rơi ở đâu sau khi dời.",
+      "remedy": "Trả vị trí đáp, thử bỏ một nốt lấy đà của nó. Tránh nén thời gian của cả cụm làm mất nhịp riêng."
+    }
+  ],
+  "hints": [
+    "Tay bạn đổi lượt lúc nào so với lúc âm cuối lắng?",
+    "Cho nền chạy, tắt câu đáp và thử tự ra dấu vào.",
+    "Giữ nguyên điểm nhấn của đáp, rút mép cuối câu trước một chút rồi nghe không nhìn lưới."
+  ],
+  "assignment": "Tự làm hai vế nghe như trao lượt. Chọn giữa hai thời điểm đáp, ghi chỗ bạn có thể lấy hơi và thử xem nền có làm mất ranh ấy không.",
+  "output": "Một cặp vế đã chọn và cách vào bị bỏ, kèm dấu chỉ ranh khi nghe không nhìn.",
+  "evidence": [
+    "Ranh nghe được so với mép lệnh",
+    "Vị trí nhấn ở hai cách đáp và lý do chọn"
+  ],
+  "marker": "Mốc nghe · chỗ nhường lượt dù nền còn chạy",
+  "media": "optional",
+  "required": [],
+  "limit": "Hơi thở là cách thử phân câu, không có độ dài nghỉ đúng cho mọi giọng hoặc mọi tốc độ.",
+  "recheck": "Che hình, ra dấu đổi lượt khi nghe riêng rồi khi có nền. So vị trí với phách nhấn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe ranh câu",
+      "levels": [
+        "Chỉ nhìn khe",
+        "Nghe ranh khi gõ khô",
+        "Chỉ ranh khi có nền và tiếng ngân",
+        "Nhận lượt đáp cả khi không để khe"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giữ đà khi sửa",
+      "levels": [
+        "Co cả câu",
+        "Dời được một cụm",
+        "So hai điểm vào và kiểm phách nhấn",
+        "Phân biệt vướng đuôi với lệch nhấn khi đổi tiếng"
+      ]
+    }
+  ],
+  "recall": "Tự nghĩ một cặp vế khác, giữ cố định điểm vào của đáp và tìm độ dài cuối câu hỏi vừa cho bạn kịp thở.",
+  "week": "Tạo hai lượt nối sát trên một nền khác, để người nghe nhận ra lượt qua hướng đi. Thử thêm một khoảng nghỉ rồi bảo vệ bản bạn chọn.",
+  "onward": "Sau khi đã rõ ai đang đáp, thử quyết định câu đáp mời đi tiếp hay cho phép dừng ở F03.08.",
+  "source": "Phân câu qua thời điểm phát và tắt thực nghe, đối chiếu lệnh trong Piano roll.",
+  "review": "Khe MIDI dễ bị hiểu như im lặng. Kiểm đuôi riêng rồi tự quyết định chỗ thở và trọng âm.",
+  "version": 91
+}

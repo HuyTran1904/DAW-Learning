@@ -1,0 +1,117 @@
+{
+  "id": "F04.02",
+  "problem": "Bạn muốn nhấn một tiếng nhưng kéo cả hàng lớn lên. Hãy tạo trọng âm mà không làm cú đó đến sớm hay dài thêm.",
+  "input": "Một Pattern của bạn có vài nốt tách nhau trên cùng kênh. Lưu một bản riêng. Chọn nốt nghe được cả đầu và chỗ tắt.",
+  "alternative": "Dùng chuột trên Piano roll thay đàn thật. Nếu chỉ có mẫu trống phát hết một lần, giữ kết quả không đổi và thử thêm tiếng đàn có sẵn nếu có.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Định vị đúng nốt và kênh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.01",
+      "why": "Kiểm từ lúc đánh đến lúc nhả.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "F01.02",
+      "why": "Tìm trọng âm bằng tai.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu làm cột dưới một nốt cao hơn, mép trái hay phải của nốt có tự dịch đi không? Điều gì có thể đổi ngoài độ to?",
+  "explain": "Hai mép vẫn ở chỗ cũ. Velocity là giá trị lúc kích nốt. Nhạc cụ có thể dùng nó chọn một mẫu sáng, điều khiển mức hoặc bỏ qua. Đừng suy ra lực tay thật từ cột này.",
+  "principles": [
+    "Hãy nghe ba việc riêng. Khi nào âm bắt đầu so với nhịp? Cú chạm nổi ra thế nào so với hai bên? Sau lúc nhả còn nghe đuôi không? Trên Piano roll, mép trái đặt thời điểm, bề ngang giữ lệnh, cột Velocity mang thông tin cú đánh.",
+    "Một tiếng gắt hơn có thể tạo ấn tượng đến trước dù vị trí lệnh không đổi. Ngược lại, kéo mép phải chỉ hoãn lệnh nhả. One-shot là kiểu phát hết mẫu sau một lần kích. Release là phần âm giảm sau nhả nên có thể lấp khoảng nghỉ."
+  ],
+  "example": "Một cú giữa câu bị chìm. Giả sử thiếu nhấn, tăng riêng cột của cú ấy. Nếu đầu âm sáng hơn nhưng khoảng im phía sau vẫn dài như cũ, thử trả lực cũ rồi kéo đuôi. Khi chỉ phép đầu làm nổi cú mà không nuốt khoảng nghỉ, giữ thay đổi lực.",
+  "exception": "Với bộ gõ dùng cùng mẫu ở mọi mức lực, cột đổi nhưng tiếng không đổi. Dời thời điểm để cố làm to sẽ phá quan hệ với phách. Có thể chọn một nguồn nhạy lực hơn hoặc giảm cú lân cận.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack mở Piano roll của tiếng đã chọn. Phóng to nốt riêng lẻ, chép vị trí hai mép và chiều cao cột ở làn Velocity bên dưới.",
+      "check": "Khi phát Pattern, vạch cắt mép trái đúng cú cần nhấn.",
+      "undo": "Sai tiếng thì kiểm tên kênh và số Pattern, nghe lại trước khi kéo."
+    },
+    {
+      "action": "Chọn riêng nốt, kéo cột Velocity của nó, giữ hai mép. Phát từ trước cú ấy đến sau cú kế.",
+      "check": "Nghe độ nổi và màu đầu âm, kiểm các cột khác đứng yên.",
+      "undo": "Nếu đổi cả nhóm, hoàn tác, bỏ chọn nhóm rồi thử trên nốt không chồng."
+    },
+    {
+      "action": "Hoàn tác tới chiều cao gốc. Kéo riêng mép phải hình nốt để chừa khe trước tiếng sau, không kéo thân.",
+      "check": "Mép trái và lực không đổi. Nghe lúc tắt và khoảng im, rồi so với lần chỉ đổi lực.",
+      "undo": "Nếu bị hút sang vạch khác, hoàn tác và chọn lưới Snap mịn hơn. Trả về A trước khi quyết định."
+    }
+  ],
+  "checkpoint": "Nếu cả đầu lẫn cuối cùng dịch, bạn đã kéo thân nốt. Trả mép trái về mốc cũ trước khi so trọng âm.",
+  "compare": "Giữ nguyên nhạc cụ, mức kênh, tempo và hai nốt kề. Xen bản gốc giữa hai phép thử. So trước trong Pattern rồi nghe cả bài. Dừng khi chỉ đúng cú nổi hơn mà chân vẫn giữ cùng phách.",
+  "vary": "Chuyển mục tiêu sang làm nhẹ cú phụ thay vì làm mạnh cú chính. So độ nổi tương đối và khoảng trống với bản trước.",
+  "problems": [
+    {
+      "sign": "Cột đổi mà không nghe khác",
+      "test": "So hai mức cách nhau rõ ở cùng nốt với mức phát nhỏ. Thử cùng thao tác trên tiếng khác để kiểm cách ánh xạ lực.",
+      "remedy": "Nếu chỉ nguồn sau đáp ứng, ghi giới hạn của nguồn đầu. Trả lực cũ rồi nghe lại, đừng kéo cả kênh."
+    },
+    {
+      "sign": "Rút nốt mà đuôi vẫn dài",
+      "test": "Tắt pedal giữ tiếng trên bản sao, thử nốt đứng một mình. Phân biệt mẫu phát trọn với đuôi sau nhả.",
+      "remedy": "So trên nguồn có phản ứng khi nhả. Nếu vẫn ngân, ghi riêng độ dài lệnh và âm nghe được, không cắt đầu nốt kế."
+    },
+    {
+      "sign": "Cú nghe như đến sớm",
+      "test": "Nhìn mép trái trước và sau, thử trả màu cũ bằng cách hoàn tác thay lực.",
+      "remedy": "Nếu mép đứng yên và cảm giác biến mất, thử mức lực gần gốc hơn trong cả đoạn trước khi sửa lưới."
+    }
+  ],
+  "hints": [
+    "Đầu, độ nổi hay chỗ nhả đã đổi?",
+    "Giữ nguyên hai mép rồi so cùng một cột ở hai mức.",
+    "Hoàn tác thay lực, kiểm đúng cột gốc rồi kéo riêng mép phải. So phần im trước nốt kế."
+  ],
+  "assignment": "Từ câu của mình, làm nổi một cú mà không thêm nốt. Tạo bản đối chứng chỉ đổi thời gian giữ. Chọn bản theo nhịp câu, chấp nhận cả hai cùng không hiệu quả nếu kiểm được nguyên nhân.",
+  "output": "Lưu Pattern gốc và phiên bản chọn trong FLP riêng. Ghi hai phép kiểm ở Piano roll. Có thể thêm WAV để nghe lại.",
+  "evidence": [
+    "Hai mép trước và sau lần chỉ đổi Velocity, điều nghe ở đầu âm",
+    "Lực đã phục hồi, mép được kéo và đuôi thực sau nhả"
+  ],
+  "marker": "Mốc nghe · kênh, ô và cú định nhấn",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ nhận ghi chú tự khai. WAV không cho biết chính xác lực, vị trí hay độ dài lệnh MIDI.",
+  "recheck": "Kiểm hai mép và cột bên dưới trước khi so. Nếu mọi thứ cùng đổi, quay lại Pattern gốc và tách hai lượt.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Cô lập lệnh",
+      "levels": [
+        "Đổi cả kênh",
+        "Tìm được cột cần kéo",
+        "Giữ hai mép, phục hồi lực rồi chỉ đổi đuôi",
+        "Lặp hai phép trên nguồn khác và phát hiện ánh xạ khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe trọng âm",
+      "levels": [
+        "Nhầm dài với mạnh",
+        "Nghe được cú khác sau khi chỉ",
+        "Tách độ nổi, màu với khoảng nghỉ ở cùng phách",
+        "Giữ trọng âm khi đổi tiếng hoặc giải thích vì sao phải đổi cách"
+      ]
+    }
+  ],
+  "recall": "Đổi sang nhạc cụ khác. Dự đoán phản ứng với lực và nhả, thử riêng rồi chuyển trọng âm mà giữ điểm vào.",
+  "week": "Một lớp gõ phát trọn che mất câu đáp. Giữ nhịp gốc và chọn làm nhẹ, đổi tiếng hoặc chừa khoảng im. Chứng minh vì sao một cách thất bại.",
+  "onward": "Giữ Pattern và đánh dấu nốt không được dời khi thử Snap ở F04.03.",
+  "source": "Image-Line · FL Studio Online Manual · Piano roll, Event editor target. Phản ứng phụ thuộc nhạc cụ.",
+  "review": "Cột cao thường bị đồng nhất với âm to. Hai phép riêng và phép đổi nguồn buộc phân biệt màu, mức, thời điểm rồi chọn cú cần nhấn.",
+  "version": 91
+}

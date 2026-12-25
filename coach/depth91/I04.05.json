@@ -1,0 +1,133 @@
+{
+  "id": "I04.05",
+  "problem": "Một chữ đã rõ hơn sau khi ghép nhưng giữa câu nghe như đổi người hoặc đổi phòng. Tìm mối nối không đánh mất phần diễn của lượt chính.",
+  "input": "Hai take hợp lệ của cùng câu, một lượt trục và một lượt có phần muốn thay. Giữ nguyên hai tệp, làm trên bản sao trong Playlist.",
+  "alternative": "Thiếu mic, dùng hai take sẵn có được phép chỉnh. Chỉ có lead nhạc cụ thì thử nối đầu, thân và đuôi, ghi chưa kiểm phụ âm, giọng và hơi. Không có quyền dùng thì dừng ở sơ đồ.",
+  "minutes": [
+    6,
+    20,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.04",
+      "why": "Chọn trục bằng cả câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.08",
+      "why": "Sửa tiếng tách khi cắt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Kéo vùng chồng mờ dài hơn có luôn làm chỗ đổi take khó nghe hơn không?",
+  "explain": "Không. Khi hai lần phát âm chưa trùng, giữ cả hai lâu có thể tạo tiếng kép, đổi màu hoặc làm mờ phụ âm.",
+  "principles": [
+    "Comping giọng là chọn phần từ nhiều lượt để ghép thành một đường trình diễn. Khác comping piano, ở đây mục tiêu là duy trì một mạch nói hoặc hát. Hãy chọn cả đơn vị phát âm kèm hơi cần thiết, đừng chỉ cắt theo hình.",
+    "Crossfade là cho một đoạn giảm dần trong lúc đoạn kia tăng dần. Nó có thể làm êm bước nhảy ở mép, nhưng không tự sửa khác biệt về giọng, thời điểm, cao độ hay âm phòng giữa hai lần diễn."
+  ],
+  "example": "Chữ trên trục bị cụt, lượt phụ đủ đầu nhưng lấy hơi dài hơn. Nối ở giữa nguyên âm làm màu đổi rõ. Thử thay cả cụm từ sau hơi, giữ đúng một lần bật chữ. Nếu trôi khỏi nhịp sau, so với lấy cả vế phụ hoặc giữ trục.",
+  "exception": "Khi hai lượt khó khớp màu ngay cả ở khoảng im, một câu trọn còn chút xước có thể tự nhiên hơn bản ghép từng âm rất sạch.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt hai take ở hai đường, đối chiếu cùng từ và nhịp nền. Tắt luân phiên, ghi cả phần thở trước và nhả sau. Giữ một bản trục chưa cắt.",
+      "check": "Xác định được đoạn nào thật sự cải thiện và hai đầu cần nối.",
+      "undo": "Nếu có lệch cố định, kiểm mốc xuất và lấy đà. Không kéo giãn toàn take chỉ để khớp một chữ."
+    },
+    {
+      "action": "Trên bản sao thử A thay tại vùng nghỉ, B đổi sát một phụ âm sao cho chỉ một lần bật chữ còn nghe. Để dư hai mép cho lần sửa sau.",
+      "check": "Cả trước và sau phần thay không mất nghĩa hay lặp đầu âm.",
+      "undo": "Nếu có hai phụ âm, rút một phía hoặc chuyển sang thay cả cụm."
+    },
+    {
+      "action": "Phóng to mép có tiếng tách, thử fade ngắn bằng tay nắm nếu phiên bản hỗ trợ. So khi giữ một mép riêng và khi hai mép chồng.",
+      "check": "Nghe êm mà không xuất hiện rỗng, tiếng đôi hoặc khoảng phòng đổi đột ngột.",
+      "undo": "Nếu không có tay nắm, dùng công cụ chỉnh mức trên bản sao hoặc chọn vùng ít tiếng hơn. Hoàn tác khi kéo dài làm mờ chữ."
+    },
+    {
+      "action": "Solo từ câu trước qua cả hai mép rồi nghe với nền. So trực tiếp với giữ trọn câu trục ở cùng mức.",
+      "check": "Biết phương án nào sửa đúng vấn đề và cái giá về mạch diễn.",
+      "undo": "Nếu chỉ ổn trong tổng, ghi lỗi còn nghe ở solo và thử vị trí khác trước khi khóa."
+    }
+  ],
+  "checkpoint": "Bạn nghe đổi người ngay ở mép hay suốt phần thay? Nếu suốt phần thay, rút fade có giải quyết đúng nguyên nhân không?",
+  "compare": "Giữ bản trục làm đối chứng. Xuất A và B ở cùng vùng có cả hai mép, cân theo phần không thay. Che hình và nghe qua cả câu, không chỉ lặp vài mili giây.",
+  "vary": "Thử đoạn có hơi kéo qua ranh giới. Chọn để hơi đi cùng phần sau hay thay cả vế, giải thích chỗ đổi.",
+  "problems": [
+    {
+      "sign": "Hai đầu chữ bật liên tiếp",
+      "test": "Tắt lần lượt hai clip ở phần chồng và đếm lần phát âm.",
+      "remedy": "Chỉ giữ một phụ âm, kiểm lại cả đầu và thân sau khi ghép."
+    },
+    {
+      "sign": "Giọng đổi màu suốt phần lấy thêm",
+      "test": "So hai take nguyên trên cùng đường khô, nghe tiếng phòng lúc ngừng.",
+      "remedy": "Nếu màu nguồn khác, chọn phần dài hơn có biên tự nhiên hoặc giữ trục, tránh dùng fade dài để giấu."
+    },
+    {
+      "sign": "Có tiếng lách ở mép",
+      "test": "Nghe từng bản nguyên tại cùng từ rồi so khi tắt chồng.",
+      "remedy": "Nếu chỉ bản ghép có, chuyển mép tới vùng ít âm và làm êm vừa đủ, nghe lại ở tốc độ gốc."
+    },
+    {
+      "sign": "Không phân biệt được các mối nối",
+      "test": "Phát đảo thứ tự khi giấu tên và thử nhắc lại chữ mục tiêu.",
+      "remedy": "Nếu đều tốt, chọn bản ít cắt hơn và giữ đường khôi phục. Không tự khẳng định mọi người đều không nhận ra."
+    }
+  ],
+  "hints": [
+    "Bạn đang nghe hai lần bắt đầu hay một âm đổi màu giữa chừng?",
+    "So lần lượt từng take nguyên, bản ghép và bản chỉ giữ một phía tại mép.",
+    "Đưa mối nối khỏi thân nguyên âm, giữ một lần phát phụ âm rồi thử thay cả cụm nếu màu vẫn lệch."
+  ],
+  "assignment": "Từ hai lượt được phép, làm hai phương án ghép cho cùng chỗ yếu. Kiểm hai mép ở solo và trong tổng, chọn so với giữ nguyên câu trục. Nêu phần chưa kiểm nếu dùng nhạc cụ.",
+  "output": "Lưu project có hai đường gốc và bản ghép. Xuất WAV A, B cùng khoảng thử có cả hai mép, chỉ chọn tệp được phép xử lý tại máy.",
+  "evidence": [
+    "Mã trục, nguồn thay và lý do chọn đơn vị ghép",
+    "Vị trí hai mép, dấu còn nghe ở solo và trong tổng",
+    "Kết quả so với trục và cách trở lại nếu ghép kém"
+  ],
+  "marker": "Mốc nghe · đường vào và đường ra của vùng thay",
+  "media": "optional",
+  "required": [],
+  "limit": "Không thể xác thực hai take cùng người hay quyền dùng bằng số đo WAV. Lead thay thế không kiểm lời, hơi hay màu phòng của giọng.",
+  "recheck": "Mở hai WAV không nhìn tên, thử chỉ mối nối rồi đối chiếu với các mép đã ghi. Nghe lại câu trục trước khi chốt.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Nối có thể phục hồi",
+      "levels": [
+        "Cắt mất gốc",
+        "Có một đường ghép",
+        "Giữ hai gốc, kiểm hai mép và một lần phát đầu",
+        "Thử thay cả cụm khi mép nhỏ không ổn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Phân biệt lỗi nối",
+      "levels": [
+        "Kéo fade mọi chỗ",
+        "Nghe một dấu lạ",
+        "Phân biệt tiếng tách ở mép, phụ âm đôi và khác màu nguồn",
+        "Loại giải pháp chỉ che lỗi trong tổng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ mạch diễn",
+      "levels": [
+        "Ưu tiên chữ sạch",
+        "So hai cách cắt",
+        "Bảo vệ ghép hoặc trục khi nghe trọn",
+        "Đổi đơn vị chọn khi hơi nối dài"
+      ]
+    }
+  ],
+  "recall": "Thử hai cách giao một hơi nối dài ở câu khác. Xuất cùng vùng, ghi phần hơi thuộc take nào và kiểm sau khi trả nền.",
+  "week": "Với hai lượt khác rõ về âm phòng hoặc màu nguồn, so ghép ngắn với thay trọn vế và giữ trục. Nộp hai cách thử rồi chọn theo câu trước sau.",
+  "onward": "Giữ lại vùng có hơi để kiểm riêng vai của nó trong I04.06.",
+  "source": "Image-Line, Playlist Audio Clip fades. Thử trên bản sao, kiểm mép theo ngữ cảnh và phiên bản tại máy.",
+  "review": "Ghép giọng khác đệm piano dù dùng chung từ comping. So cả đơn vị phát âm, hai mép và câu trục.",
+  "version": 91
+}

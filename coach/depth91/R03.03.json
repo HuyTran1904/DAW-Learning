@@ -1,0 +1,112 @@
+{
+  "id": "R03.03",
+  "problem": "Hai bản sửa đều làm lời rõ hơn, nhưng B được làm tiếp từ A. Làm sao biết cần cả hai thay đổi hay chỉ một?",
+  "input": "Một đoạn có chữ hoặc nét lead dễ bị che và câu đáp tách riêng. Giữ một bản gốc chỉ dùng để đối chiếu và một cửa sổ có cả từ bên cạnh.",
+  "alternative": "Không có lời thì tự chơi một câu với nét nhả ngắn, lấy khả năng đếm đầu tiếng làm dấu thay cho hiểu lời.",
+  "minutes": [
+    4,
+    12,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.03",
+      "why": "Tạo hai nhánh độc lập.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.09",
+      "why": "Đặt nền quanh trọng âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.02",
+      "why": "Khoanh vùng bị phàn nàn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu B vừa giữ phần hạ nền của A vừa đổi câu đáp, việc đưa B ra so với gốc kiểm được giả thuyết nào?",
+  "explain": "Một phép thử hữu ích chỉ đổi phần gắn với nguyên nhân cần xét. A và B có thể khác nhau ở nhiều chỗ so với nhau. Muốn hiểu riêng từng nguyên nhân, cần nghe từng bản với cùng gốc.",
+  "principles": [
+    "Ghi mã cha, phạm vi sửa và phần bất biến. Bảo vệ cả một mốc không định sửa để nhận ra tác động phụ.",
+    "Nếu gốc đã đổi vì nguồn dùng chung, mọi đối chiếu sau đó mất điểm tựa. Giữ thêm một WAV tham chiếu trước khi chỉnh."
+  ],
+  "example": "Ví dụ nghi bè che chữ vì mức hoặc vì vào cùng lúc. Một nhánh hạ riêng bè. Nhánh kia giữ mức nhưng lùi câu đáp. Nếu chỉ nhánh sau giữ lực mà chữ vẫn rõ, ưu tiên nó, rồi kiểm xem câu sau có bị đè.",
+  "exception": "Có lúc cần kết hợp hai xử lý. Chỉ thử bản kết hợp sau khi biết tác dụng riêng của từng hướng và ghi rõ nó kế thừa điều gì.",
+  "steps": [
+    {
+      "action": "Lưu gốc và xuất đoạn đối chứng. Chọn hai mốc trong Playlist. Viết mỗi giả thuyết kèm một dự đoán dễ sai. Tạo A bằng một thay đổi.",
+      "check": "Tắt đúng thay đổi làm đoạn trở về quan hệ cũ.",
+      "undo": "Nếu tắt vẫn khác, dò automation hoặc clip dùng chung trước khi tiếp."
+    },
+    {
+      "action": "Mở lại gốc, kiểm với WAV tham chiếu rồi lưu B. Thử một quan hệ âm nhạc khác. Đặt hai nhánh cùng mốc bắt đầu và kết thúc.",
+      "check": "B không còn dấu can thiệp của A và tác động lên mốc canh đã được ghi.",
+      "undo": "Nếu B kế thừa A, mở lại đúng mã cha, chỉ mang sang phần thay đổi cần kiểm."
+    }
+  ],
+  "checkpoint": "Khi cả hai bản đều tốt hơn gốc nhưng một bên làm hỏng câu sau, phép so nào cho thấy điều đó?",
+  "compare": "Cân mức khi nghe, so gốc với A rồi gốc với B. Đảo thứ tự A/B sau cùng. Nêu tác dụng từng thay đổi ở cả chữ đích và chữ canh.",
+  "vary": "Giữ mức tổng, chuyển vấn đề sang độ dài bè che phần lấy hơi. Thử hai thiết kế trên cùng vật liệu.",
+  "problems": [
+    {
+      "sign": "Bản sửa chỉ thắng khi nghe to",
+      "test": "Hạ mức phát bản lớn ở đầu ra nghe, không thay tệp.",
+      "remedy": "Nếu hết lợi thế, thu hẹp sửa vào quan hệ hai vai rồi nghe lại ngang mức."
+    },
+    {
+      "sign": "Tắt thao tác mà không trở về gốc",
+      "test": "Đối chiếu mã cha, trạng thái hiệu ứng và liên kết nguồn.",
+      "remedy": "Phục hồi nhánh sạch từ phiên riêng, thử lại trước khi kết hợp bất kỳ thay đổi nào."
+    }
+  ],
+  "hints": [
+    "Bạn mở phiên nào trước khi tạo B?",
+    "Mốc nào cần còn nguyên?",
+    "Tắt riêng thay đổi của B rồi so với bản đối chứng ban đầu."
+  ],
+  "assignment": "Tự thiết kế hai cách trả độ rõ cho một câu trên cùng bản cha. Mỗi hướng kiểm nguyên nhân khác, giữ một mốc bên cạnh. Chọn lời giải hoặc bác cả hai bằng đối chiếu có thể làm lại.",
+  "output": "Nộp hai WAV cùng vùng của hai nhánh, giữ WAV gốc tại máy và ghi sơ đồ kế thừa.",
+  "evidence": [
+    "Mã gốc, nhánh và cách xác nhận độc lập",
+    "Hai giả thuyết, thao tác và kết quả so gốc",
+    "Tác dụng ở mốc canh, hướng chọn và lý do"
+  ],
+  "marker": "Mốc nghe · tiếng cần cứu và tiếng bên cạnh cần giữ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ứng dụng không thấy lịch sử dự án gốc. Cùng thời lượng và khác mã tệp chưa chứng minh hai nhánh độc lập.",
+  "recheck": "Mở lại mỗi nhánh, tắt đúng thay đổi rồi kiểm cả hai mốc với WAV gốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Hai thử nghiệm độc lập",
+      "levels": [
+        "B làm tiếp từ A ngoài ý muốn",
+        "Có tên cha chưa thử ngược",
+        "Kiểm được mỗi nhánh trở lại gốc",
+        "Phát hiện quan hệ dùng chung khi đổi dự án"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thiết kế cách cứu câu",
+      "levels": [
+        "Chỉ tăng cả bản",
+        "Hai cách nhưng cùng một lý do",
+        "Tách nguyên nhân và chọn theo hai mốc",
+        "Đề xuất bản kết hợp kèm phép kiểm riêng"
+      ]
+    }
+  ],
+  "recall": "Trên một câu mới bị chìm cuối, thử hai nguyên nhân liên quan tới khoảng nghỉ và phần đáp, kiểm từ gốc sạch.",
+  "week": "Đổi sang bass khó theo. Tạo hai nhánh từ cùng gốc, một đổi tiếng, một đổi độ dài. So độ rõ và kiểm cú gõ cần giữ.",
+  "onward": "R03.04 biến thao tác vừa chọn thành nhật ký có thể hoàn tác riêng từng phần.",
+  "source": "Dự án tự làm, chỉ cần lưu mã tương đối và ghi điều đã kiểm trên máy.",
+  "review": "Đề buộc bảo vệ quan hệ nhân quả bằng mã cha và mốc canh thay vì so hai kết quả cuối đơn thuần.",
+  "version": 91,
+  "creation": "Tự xây hai lời giải cho độ rõ dựa trên hai nguyên nhân, giữ mốc ngoài vùng và có thể bác cả hai bằng đối chứng với bản cha."
+}

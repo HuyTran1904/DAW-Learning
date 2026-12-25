@@ -1,0 +1,102 @@
+{
+  "id": "P06.03",
+  "problem": "Phiên khúc đầu theo được từng câu. Lượt sau thêm lời, tiếng trả lời cũ chồng vào chỗ cần nghe và làm câu chuyện đứt.",
+  "input": "Hai lượt kể tự làm có độ dày khác nhau, một lớp trả lời và một lớp giữ nhịp.",
+  "alternative": "Thay lời bằng hai câu nhạc cụ của bạn có độ dài khác nhau. Theo phần kết câu thay cho chữ và ghi rõ chưa kiểm độ rõ lời.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.07",
+      "why": "Nhắc lại câu để tìm chỗ mất dấu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.02",
+      "why": "Giữ một dấu người nghe đã biết.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Giữ nguyên nền ở phiên khúc sau có đảm bảo người nghe vẫn theo được từng chữ?",
+  "explain": "Điểm lấy hơi có thể đã dời. Tiếng đáp vốn lấp khoảng nghỉ nay có thể trùng nội dung mới.",
+  "principles": [
+    "Verse hay phiên khúc thường kể thêm thông tin. Một lớp trả lời là thứ tai chuyển tới khi câu chính nhường chỗ. Hãy xác định ai đang được theo, ở đâu và trong bao lâu.",
+    "Mật độ là số sự kiện ta phải theo trong một khoảng. Cùng số kênh nhưng nhiều đầu âm hơn vẫn có thể nghe bận. Khi lời dày lên, bớt vài lần trả lời đôi khi làm chuyển động nền dễ nghe hơn."
+  ],
+  "example": "Ở lượt đầu, tiếng đáp tới sau một từ ngắn. Lượt sau chữ kéo dài qua đúng chỗ ấy. Thử dời đáp đến sau chữ rồi so với bỏ đáp. Nếu khoảng thở quá ngắn khiến cả hai vội, bỏ đáp tại đó và giữ nền đều.",
+  "exception": "Nếu hai giọng cố ý đối thoại chồng nhau, khoảng giao có thể gây háo hức. Kiểm người nghe còn nhắc lại được ý chính trước khi tách.",
+  "steps": [
+    {
+      "action": "Trong Playlist tắt phần đáp, đánh dấu đầu và cuối của từng câu ở hai lượt. Nghe lại với đáp và khoanh một chỗ tranh vai.",
+      "check": "Chỉ ra được điểm kết hoặc chữ bị mất ở lượt nào.",
+      "undo": "Nếu không thấy tranh, thử nghe ở mức nhỏ và ghi nơi cả hai vẫn rõ."
+    },
+    {
+      "action": "Trên bản sao lượt sau, dời hoặc bỏ một đáp vào khoảng có chỗ. Giữ nền dẫn nhịp qua biên và phát đến phần tiếp theo.",
+      "check": "Nghe được cuối câu, vẫn chờ phần sau và phân biệt hai lượt.",
+      "undo": "Nếu mất đà, trả một chuyển động nền đều trước khi thêm đáp mới."
+    }
+  ],
+  "checkpoint": "Chi tiết nào khiến bạn biết đây là lượt kể sau? Nếu chỉ do lời mới, nghe riêng phần đệm để tìm chỗ có thể kể cùng lời.",
+  "compare": "Giữ mức và câu kể của lượt sau, so đệm cũ với đệm đã đổi. Chấm bằng khả năng nhắc lại ý và nhận ra tín hiệu tới phần kế.",
+  "vary": "Đảo tình huống cho lượt sau rất thưa lời. Tìm nơi một đáp dài có ích hơn việc giữ khoảng trống.",
+  "problems": [
+    {
+      "sign": "Dời đáp vẫn che chữ",
+      "test": "Nghe đuôi đáp trước với đầu chữ tiếp, tắt riêng xử lý vang.",
+      "remedy": "Rút đuôi hoặc bỏ lượt đáp, nghe lại cả biên sau."
+    },
+    {
+      "sign": "Hai lượt không khác khi nghe tổng",
+      "test": "Chỉ nghe nền và gõ lúc đáp vào, kiểm đã sửa nhầm pattern chung chưa.",
+      "remedy": "Khôi phục bản đầu, làm riêng clip lượt sau và thử khác biệt lớn hơn rồi thu lại."
+    }
+  ],
+  "hints": [
+    "Khoảng thở nào đã đổi ở lượt sau?",
+    "Bỏ tiếng đáp, thử nhắc lại phần kết câu rồi bật lại.",
+    "Trả nền giữ nhịp, cất một đáp trùng chữ và thử nó ở chỗ nghỉ kế."
+  ],
+  "assignment": "Dựng hai phiên khúc cùng dấu nhận diện. Lượt sau phải mang lượng thông tin khác, vẫn gợi bước tiếp và có cách phân vai riêng. So với giữ nguyên đệm.",
+  "output": "Lưu hai lượt nối nhau cùng bản đối chứng đệm cũ, ghi sơ đồ câu và đáp.",
+  "evidence": [
+    "Chi tiết giữ chung và thay đổi ở lượt sau",
+    "Khoảng thở khó, lời hoặc nét kết còn nghe và tín hiệu đi tiếp"
+  ],
+  "marker": "Mốc nghe · điểm đáp ở hai lượt kể",
+  "media": "optional",
+  "required": [],
+  "limit": "Theo được đường nhạc cụ không chứng minh người nghe hiểu lời. Tự thuộc lời cũng có thể che lỗi.",
+  "recheck": "Phát lượt sau trước khi nghe lượt đầu rồi kiểm xem điểm tựa chung còn rõ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo câu và đáp",
+      "levels": [
+        "Đếm số kênh",
+        "Chỉ một chỗ chen",
+        "Định vị kết câu và đáp ở hai lượt",
+        "Phát hiện đuôi đáp lấn sang câu kế"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Phát triển lượt kể",
+      "levels": [
+        "Chép nguyên",
+        "Thêm lớp bất kỳ",
+        "Phân vai theo khoảng thở và giữ hướng đi",
+        "Bảo vệ một chỗ cố ý chồng hoặc bỏ hẳn"
+      ]
+    }
+  ],
+  "recall": "Thử một lượt kể sau với nhiều khoảng nghỉ ngắn, so một đáp kéo dài với cách chia lại vai mà không tăng số lớp.",
+  "week": "Dành lượt hai cho nhạc cụ kể lại ý trước đó. Tạo khác biệt khi mất lời, kiểm dấu nối sang phần sau và lựa chọn giữ hoặc bỏ tiếng đáp.",
+  "onward": "Đặt cuối phiên khúc cạnh điệp khúc để nghe độ tương phản ở P06.04.",
+  "source": "Sơ đồ vị trí câu, đáp và khoảng lấy hơi trên hai lượt tự làm.",
+  "review": "Xếp cùng số lớp không bảo đảm cùng mật độ. Thử cả lượt sau và biên đi tiếp.",
+  "version": 91
+}

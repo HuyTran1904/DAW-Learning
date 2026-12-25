@@ -1,0 +1,112 @@
+{
+  "id": "P07.06",
+  "problem": "Bấm phát đúng điệp khúc thì ổn, nghe từ trước lại có một cú đúp và mất đầu chữ. Hãy lần theo những thứ vượt qua đường chia đoạn.",
+  "input": "Một bản thô có chỗ lấy đà trước biên, lớp nhịp và một âm tàn. Nếu có điều khiển mức tự chạy, giữ nó trên bản sao để kiểm.",
+  "alternative": "Chỉ có WAV tổng, phát từ hai vị trí rồi soi biên ở bản nghe. Không kết luận về trạng thái plugin khi không có project.",
+  "minutes": [
+    4,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.05",
+      "why": "Kiểm thay đổi theo thời gian.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.08",
+      "why": "Phân biệt lỗi mép và tiếng gốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi chỉ nghe từ vạch đầu đoạn mới, bạn đã kiểm đủ mối nối chưa?",
+  "explain": "Có thể bỏ mất nốt lấy đà, đuôi từ đoạn trước và diễn biến điều khiển. Tín hiệu thực khi đi tới biên cần được nghe từ xa.",
+  "principles": [
+    "Lấy đà là phần thuộc về câu tới nhưng bắt đầu trước biên đếm. Cú đúp có thể do hai clip cùng chứa một nhấn hoặc do một lần lặp hiệu ứng.",
+    "Âm phát và đường điều khiển có lịch sử. Bắt đầu phát giữa chừng có thể cho kết quả khác tùy nguồn. Dùng lượt đi qua và WAV trọn làm mốc chính thay vì đoán theo hình."
+  ],
+  "example": "Cú trống nghe dày bất thường chỉ khi chạy liền. Tắt tạm cuối lớp trống cũ. Nếu mất một cú nhưng phần lấy đà còn, thử bỏ phần chồng. Nếu tiếng đúp còn khi chỉ phát một nguồn, kiểm nhánh lặp trước khi cắt.",
+  "exception": "Hai cú gần nhau có thể là nét biểu diễn chủ ý. Nếu tạo lực vào đúng ý và không che câu, giữ cả hai với ghi chú.",
+  "steps": [
+    {
+      "action": "Trên Playlist khoanh từng biên, nghe từ trước một câu rồi thử bắt đầu ngay biên. Ghi đầu chữ, cú nhịp và đuôi còn lại.",
+      "check": "Xác định lỗi chỉ khi bắt đầu giữa chừng hay có ở lượt đi qua.",
+      "undo": "Nếu đoạn trước chưa đủ dài để vang ổn định, phát từ xa hơn."
+    },
+    {
+      "action": "Phóng to quanh mốc, tắt riêng clip nghi chồng, sau đó trả lại và thử đường hiệu ứng hoặc điều khiển mức trên bản sao.",
+      "check": "Tìm được phép thử làm lỗi biến mất mà không cắt câu lấy đà.",
+      "undo": "Nếu chưa tách được, giữ nguyên gốc và kiểm từng nguồn từ trước biên."
+    },
+    {
+      "action": "Chỉnh một nguyên nhân, xuất vùng có đủ phần trước và sau. Phát WAV từ đầu vùng.",
+      "check": "Cả nhấn, lấy đà và đuôi còn theo chủ ý.",
+      "undo": "Nếu chỉ khi xuất mới lỗi, kiểm đầu vùng xuất và đối chiếu bản xuất toàn bài."
+    }
+  ],
+  "checkpoint": "Lỗi nghe trên tệp chạy liền hay chỉ khi đặt con trỏ vào giữa? Điều nào cần sửa trước khi giao?",
+  "compare": "Cùng một mốc đích, so hai điểm khởi phát rồi so bản gốc và sửa khi phát liền. Không lấy việc mất phần trước do tua làm bằng chứng cắt hỏng.",
+  "vary": "Tạo bản ngắn bỏ một câu trước điệp khúc, giữ nguyên phần lấy đà thuộc câu sau.",
+  "problems": [
+    {
+      "sign": "Hai cú gần sát",
+      "test": "Tắt lần lượt clip cũ và mới, sau đó tắt nhánh lặp để phân biệt.",
+      "remedy": "Chỉ bỏ phần thừa đã xác định, gõ qua mối nối để kiểm."
+    },
+    {
+      "sign": "Đầu câu bị hụt",
+      "test": "Solo từ trước vạch, xem âm đầu đã tới trước điểm cắt chưa.",
+      "remedy": "Mở lại biên từ bản gốc và đem theo phần lấy đà khi dịch đoạn."
+    },
+    {
+      "sign": "Không nghe lại lỗi",
+      "test": "So một lượt phát liền và WAV đủ phần trước, ghi trạng thái điều khiển.",
+      "remedy": "Nếu chỉ xảy ra khi tua, ghi giới hạn phát lại, tránh cắt vào bản đang đúng."
+    }
+  ],
+  "hints": [
+    "Điều gì đã bắt đầu trước vạch mà vẫn nghe sau đó?",
+    "So đi qua, bắt đầu tại biên và WAV xuất trọn.",
+    "Trên bản sao tắt riêng clip cũ, trả nó rồi thử nhánh vang trước khi sửa mép."
+  ],
+  "assignment": "Rà các chỗ nối của bản thô. Chọn biên rủi ro nhất, kiểm bằng hai điểm phát và một bản xuất, quyết định sửa hay giữ có căn cứ.",
+  "output": "Lưu bảng biên theo thời gian, project đã kiểm và WAV nghe tại máy. Có thể đính kèm đoạn khó.",
+  "evidence": [
+    "Hai điểm phát, lấy đà và phần còn qua biên",
+    "Phép loại nguyên nhân, quyết định và xác nhận trên WAV"
+  ],
+  "marker": "Mốc nghe · trước biên một câu đến nhấn đầu sau biên",
+  "media": "optional",
+  "required": [],
+  "limit": "Không nghe lỗi khi tua chưa xác nhận bản phát liền. Tệp trộn không nhận diện được clip gây lỗi.",
+  "recheck": "Phát bản xuất từ xa hơn và kiểm thêm biên kế sau để phát hiện lệch do dịch nhóm.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách nguồn lỗi nối",
+      "levels": [
+        "Cắt theo vạch",
+        "Nhận ra một dấu",
+        "Tách lịch sử phát khỏi chồng clip bằng phép thử",
+        "Loại được lỗi chỉ do tua hoặc chọn vùng xuất"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Giữ phần vượt biên",
+      "levels": [
+        "Mất lấy đà",
+        "Giữ cú đầu",
+        "Kiểm lấy đà, nhấn và đuôi trong WAV",
+        "Kiểm cả biên sau khi dịch"
+      ]
+    }
+  ],
+  "recall": "Làm bản ngắn từ một đoạn khác có lấy đà sớm. Kiểm cả hai điểm phát và WAV để tránh bỏ đầu câu.",
+  "week": "Dựng biên có đuôi chồng có chủ ý kèm thay đổi mức. Xác định phần chồng nào cần giữ khi rút ngắn đoạn trước, kiểm trên tệp xuất.",
+  "onward": "Chọn một mốc còn phân vân để lấy nhận xét không dẫn dắt ở P07.07.",
+  "source": "Đối chiếu trạng thái phát Playlist với bản xuất đi qua biên trên máy.",
+  "review": "Một vạch thời gian không chia hết phần âm. Phân loại lỗi phát giữa chừng và lỗi thực trong bản giao.",
+  "version": 91
+}

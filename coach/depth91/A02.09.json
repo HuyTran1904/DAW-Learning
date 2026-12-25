@@ -1,0 +1,121 @@
+{
+  "id": "A02.09",
+  "problem": "Điệp khúc cuối mất sức hút. Bạn nâng tông và nghe có vẻ lớn hơn, nhưng khó nói đó là đỉnh của câu chuyện hay chỉ có dải cao nổi lên.",
+  "input": "Phiên có đường dẫn tới điệp khúc cuối, giới hạn diễn tấu đã ghi và bản gốc để quay về. Chọn một dấu nghe dự kiến tại đỉnh.",
+  "alternative": "Nếu thiếu người hát, thử bằng lead nhạc cụ rồi ghi rủi ro theo vùng nốt và thời lượng. Không ghi đã phù hợp biểu diễn khi chỉ mới nghe bản máy.",
+  "minutes": [
+    5,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.07",
+      "why": "Kiểm vùng hát bền.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.08",
+      "why": "Kiểm đệm sau dịch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Cân và đảo thứ tự nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nâng toàn bộ cao độ có tăng khoảng cách giữa nốt cao nhất của lead và các bè khác không?",
+  "explain": "Nếu mọi nốt được dịch đều, các khoảng tương đối giữ nguyên. Tác dụng có thể đến từ độ cao tuyệt đối mới, màu tiếng đổi, bất ngờ ở ranh giới hoặc việc người nghe liên tưởng tới nỗ lực diễn.",
+  "principles": [
+    "Cao trào là nơi tích lũy trước đó tìm được điểm bùng lên hoặc lắng xuống theo ý đồ. Một tông cao hơn có thể tạo tương phản nhưng cũng tốn vùng hát và làm âm sắc thay đổi. Phải nghe từ khi bắt đầu tích lũy.",
+    "So hai giả thuyết nghệ thuật bằng hai thiết kế. Để tìm cơ chế, thêm một đối chứng trở về bản gốc hoặc tắt riêng lớp vừa mở. Khi một bản đổi cách xếp còn bản kia đổi tông, không thể gán mọi khác biệt cho tông."
+  ],
+  "example": "Bản A giữ tông, mở khoảng giữa các bè và rút nền trước lần trở lại. B đổi tông giữ số lớp. B nổi hơn khi bật riêng nhưng cuối câu hát nằm lâu ngoài giới hạn dự kiến. Sau cân và nghe từ đoạn dẫn, A cũng có đỉnh rõ. Chọn A cho phiên cần hát lặp nhiều lần.",
+  "exception": "Nếu đổi tông làm chữ chuyển ý nghe như bước sang một góc nhìn khác và người diễn xác nhận trong vùng phù hợp, giữ cách đổi dù chuẩn bị nhiều hơn. Đừng loại chỉ vì nó là thủ pháp quen.",
+  "steps": [
+    {
+      "action": "Phát bản gốc từ trước đoạn dồn, đánh dấu lúc muốn tai chuyển đối tượng và một dấu không được mất ở cuối. Ghi tiêu chí ngoài độ lớn.",
+      "check": "Có cách kiểm như gõ điểm bùng hoặc nhắc đúng chữ kết.",
+      "undo": "Nếu đỉnh đã tới quá sớm, thử bớt lực ở phần chuẩn bị trước khi quyết định nâng."
+    },
+    {
+      "action": "Trong hai phiên cùng nguồn tạo A giữ tông nhưng thay phân bố âm vực, B chuyển tông ở ranh giới và giữ mật độ gần gốc. Kiểm đường hát dài, nốt thấp và khả năng báo vào.",
+      "check": "Có hai hướng cùng nhắm một nhiệm vụ và danh sách điều khác ngoài cao độ.",
+      "undo": "Nếu dịch làm tệp cũ lệch, xử lý phần in trước khi so. Nếu vượt giới hạn, ghi B chỉ là bản thử."
+    },
+    {
+      "action": "Xuất cùng vùng gồm phần dẫn. Cân hai bản tại mốc tương ứng, nghe liền tới cuối rồi đảo thứ tự. So thêm với phiên gốc để kiểm lợi ích riêng.",
+      "check": "Biết hướng nào tạo đỉnh đúng nơi và chi phí đối với phần kết.",
+      "undo": "Nếu B chỉ thắng khi to hơn, hạ bản nghe thử rồi kiểm lại. Nếu cả hai đuối, xem lại độ dài chuẩn bị."
+    }
+  ],
+  "checkpoint": "Nếu hai bản đều có đỉnh đúng chỗ, điều kiện nào về người diễn hoặc lần lặp cuối sẽ phân định lựa chọn?",
+  "compare": "Căn theo điểm chuyển, giữ thiết bị và không nâng riêng đoạn đích để làm nó thắng. Dừng khi có thể giải thích bằng dấu âm nhạc và giới hạn diễn.",
+  "vary": "Thử hạ tâm và bớt lớp tại nơi muốn tạo cảm giác lớn về ý nghĩa. Kiểm khoảnh khắc im trước lời có đủ sức làm đỉnh không.",
+  "problems": [
+    {
+      "sign": "Bản nâng luôn có vẻ mạnh khi nghe riêng",
+      "test": "Đảo thứ tự đã cân và phát từ phiên khúc liền trước.",
+      "remedy": "Nếu mất lợi ích trong mạch dài, xem lại sức chờ và tương phản trước đoạn."
+    },
+    {
+      "sign": "Đỉnh rõ nhưng câu kết kiệt sức",
+      "test": "Đếm phần nằm lâu ngoài vùng đã thống nhất, so bản giữ tông.",
+      "remedy": "Ưu tiên thiết kế trong giới hạn, hoặc ghi cần xác minh lại, không yêu cầu cố hát."
+    },
+    {
+      "sign": "Không nhận ra đỉnh ở bản nào",
+      "test": "Gõ mốc chú ý đầu tiên mà không nhìn hình và so với dự kiến.",
+      "remedy": "Nếu điểm nổi đã tới ở đoạn trước, thử tiết chế phần trước rồi so lại với gốc."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe nhớ tới chữ hay nhớ cú nhảy?",
+    "So từ đầu đoạn dẫn và chỉ nơi ý chính đạt lực mạnh nhất.",
+    "Giữ tông ở A, mở khoảng đệm rồi cân với B đổi tông trước khi kiểm vùng hát cuối."
+  ],
+  "assignment": "Kiểm một đề nghị nâng tông bằng một cách đạt đỉnh không đổi tông và một cách có chuyển. Nộp cùng vùng, chỉ ra biến gây nhiễu, chi phí biểu diễn và dấu khiến bạn chọn hoặc bác cả hai.",
+  "output": "Lưu WAV A giữ tâm và B đổi tâm, kèm bản gốc ở máy. Ghi giới hạn người hát đã biết hoặc còn dự kiến.",
+  "evidence": [
+    "Đỉnh cần nghe, điều giữ và thay đổi phụ",
+    "Mức bù, kết quả qua đoạn dẫn và chi phí vùng hát",
+    "Quyết định và điều kiện có thể làm đổi ý"
+  ],
+  "marker": "Mốc nghe · nơi bắt đầu tích lũy, đỉnh dự kiến và câu kết",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "So hai thiết kế không cô lập riêng tác động chuyển tông. Cần thử tách biến và người diễn thật để xác nhận các nhận xét liên quan.",
+  "recheck": "Nghỉ rồi nghe từ đoạn trước theo thứ tự ngược. Chỉ vào mốc đỉnh trước khi đọc dòng ghi chú và kiểm lại bản gốc.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Phản biện đề nghị nâng",
+      "levels": [
+        "Luôn nâng",
+        "Thử thêm phiên giữ tông",
+        "Cân và nêu ít nhất một nhiễu ngoài cao độ",
+        "Tách lại một biến bằng phiên gốc"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Cân nhắc biểu diễn",
+      "levels": [
+        "Theo độ lớn",
+        "Nhận ra đỉnh",
+        "Kiểm cả dấu kết và chi phí của hai hướng",
+        "Chọn đổi xuống hoặc giữ tông khi nó phục vụ đích hơn"
+      ]
+    }
+  ],
+  "recall": "So bản mở rộng đệm ở tông cũ với bản chuyển xuống nhưng giữ nhịp. Nộp cả hai và kiểm vì sao đỉnh còn hoặc mất khi nghe từ xa.",
+  "week": "Đặt cao trào ở câu lắng cuối cùng. So cách giữ tông và cách đổi tâm có giảm lớp, nộp hai hướng, kiểm ảnh hưởng của khoảng nghỉ và giới hạn diễn lại.",
+  "onward": "Đưa lý do cần hay không cần chuyển tông vào hồ sơ ba phương án ở A02.10.",
+  "source": "So hai thiết kế có đối chiếu gốc, mốc tích lũy và bản đồ vùng giọng.",
+  "review": "Tách quyết định nghệ thuật khỏi kết luận nhân quả về một biến duy nhất.",
+  "version": 91
+}

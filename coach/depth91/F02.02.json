@@ -1,0 +1,96 @@
+{
+  "id": "F02.02",
+  "problem": "Một nơi ghi C4, nơi khác ghi C5. Đừng dịch nốt cả quãng tám chỉ vì chữ số khác. Tìm cách đối chiếu cùng một lệnh.",
+  "input": "Một dự án thử có kênh đàn định cao và Piano roll. Nếu có màn hình báo số nốt MIDI, dùng để kiểm số thật.",
+  "alternative": "Không có bộ đọc số, dùng một mốc giả định là 60 trên giấy và đếm 12 hàng để luyện quan hệ. Ghi rõ chưa đọc số thực từ FL.",
+  "minutes": [
+    4,
+    10,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.01",
+      "why": "Tìm hai vị trí cùng tên.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một người nói ‘Đô giữa là 60’ nhưng chữ số sau C trên thiết bị của bạn khác họ. Có cần đổi lệnh ngay không?",
+  "explain": "Chưa. Số sau tên có thể dùng quy ước đánh số quãng tám khác nhau. So số MIDI thực nếu có, rồi nghe trên cùng nguồn trước khi dời.",
+  "principles": [
+    "Số nốt MIDI là số nguyên từ 0 đến 127. Hai số kề cách một bán âm theo ánh xạ đàn thông thường. MIDI 60 thường gọi là Đô giữa. Nhãn quãng tám là cách phần mềm đặt tên, không phải một lệnh riêng.",
+    "Đếm mười hai lần sang phím liền kề kể cả đen để tới cùng tên cao hơn một quãng tám. 60 cộng 12 là 72. Không đếm phím gốc thành bước thứ nhất. Với đàn lên dây chuẩn không dịch giọng, quãng tám trên có tần số gấp đôi."
+  ],
+  "example": "Hai cửa sổ đặt chữ số khác nhau, cùng báo số 60. Chuyển qua cùng tiếng thử thấy chúng trùng cao độ. Giữ số lệnh và ghi hai nhãn. Nếu một nơi thực sự gửi 72, tìm xem dịch quãng nằm ở thao tác nhập hay nguồn trước khi sửa.",
+  "exception": "Hai lệnh cùng số có thể phát cao độ khác vì nhạc cụ dịch quãng, chỉnh dây hoặc gán mẫu. Không thể suy ra âm phát chỉ bằng so hai số.",
+  "steps": [
+    {
+      "action": "Tại Piano roll tìm một Đô giữa vùng nhìn. Ghi nhãn đang hiện nếu có, đối chiếu với số sự kiện từ bộ đọc sẵn có hoặc ghi chưa biết.",
+      "check": "Phân biệt được chữ trên phím với số lệnh đã kiểm. Đánh dấu giả định nếu dùng mốc trên giấy.",
+      "undo": "Nếu không có nơi đọc số, không suy nó từ độ cao giọng của mình."
+    },
+    {
+      "action": "Di chuyển lên mười hai hàng kề, tính cả đen. Kiểm cùng hình cụm và thử hai phím ở cùng tiếng. Trở xuống để kiểm ngược.",
+      "check": "Cùng tên phím, cao độ khác. Chênh 12 nếu có số thật.",
+      "undo": "Nếu lệch tên, kiểm đã đếm cả hàng đen hoặc đếm luôn điểm xuất phát chưa."
+    }
+  ],
+  "checkpoint": "Đếm xuống từ phím vừa tìm. Nếu không trở lại đúng hàng cũ, ghi từng lần di chuyển trước khi tra nhãn.",
+  "compare": "Cố định kênh và trạng thái dịch giọng. Tách ba cột tên hiện, số biết được và điều nghe. Dừng khi giải thích được điều nào mới là giả định.",
+  "vary": "Đổi tiếng nhạc cụ mà giữ nguyên sự kiện. Kiểm lời giải thích còn đúng nếu tiếng phát ra ở vùng khác.",
+  "problems": [
+    {
+      "sign": "Chênh một chữ số dù cùng cao độ",
+      "test": "Đối chiếu số lệnh từ hai nơi nếu có, kiểm cùng nhạc cụ.",
+      "remedy": "Nếu số khớp, lưu quy ước tên thay vì dịch cả phần. Thiếu số thì giữ bản gốc, chưa kết luận."
+    },
+    {
+      "sign": "Cùng số nhưng nghe không giống",
+      "test": "So trạng thái dịch quãng và thử tiếng đàn chung thay vì hai mẫu khác nhau.",
+      "remedy": "Bỏ dịch trên bản sao và so lại. Nếu vẫn không phân biệt, chỉ ghi điều xác minh được bằng hàng và số."
+    }
+  ],
+  "hints": [
+    "Đó là nhãn hiển thị hay số sự kiện?",
+    "Đếm mười hai lần di chuyển và kiểm ngược về điểm cũ.",
+    "Tách bảng tên hiện, số đọc được và kết quả nghe. Giữ nguyên số lệnh khi chỉ nhãn thay đổi."
+  ],
+  "assignment": "Lập đối chiếu hai phím cùng tên ở hai quãng. Thử trên tiếng khác và nêu khi nào nên giữ nguyên lệnh dù nhãn khác.",
+  "output": "Ghi hai hàng đối chiếu, đánh dấu số thực, số suy ra từ giả định và phần chưa xác minh.",
+  "evidence": [
+    "Tên hai phím, số bước, nguồn số MIDI và tình trạng dịch quãng"
+  ],
+  "marker": "Mốc nghe · hướng đổi trên cùng nguồn",
+  "required": [],
+  "media": "none",
+  "limit": "Không đo tần số hay đọc sự kiện trong bài này. Số giả định không phải minh chứng nhập xuất MIDI.",
+  "recheck": "Dùng chung một tiếng, kiểm hai vị trí cách 12 hàng và trạng thái dịch trước khi đổi nốt.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Tách tên khỏi số",
+      "levels": [
+        "Đổi nốt theo nhãn",
+        "Đọc tên từng phím",
+        "Ghi rõ số thật hoặc giả định và chênh 12 bước",
+        "Phân biệt đổi nhãn với dịch nguồn trong phiên mới"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Đếm quãng tám",
+      "levels": [
+        "Đếm luôn phím đầu",
+        "Theo cụm tới phím kế",
+        "Đếm đủ cả hai chiều không lệch",
+        "Dùng được mốc không phải Đô trên kênh khác"
+      ]
+    }
+  ],
+  "recall": "Chọn mốc khác Đô, tìm cùng tên thấp hơn. Đổi nhạc cụ và ghi giới hạn của cách so bằng tai.",
+  "week": "Hai người chuyển một phần MIDI cho nhau. Một bên nghe cả vùng cao hơn dù tên hiển thị giống. Đề xuất hai phép kiểm trước khi sửa lệnh hàng loạt.",
+  "onward": "Giữ cách đếm theo lần di chuyển để so bước hẹp và rộng ở F02.03.",
+  "source": "Quy ước số nốt MIDI 1.0 và bàn phím 12 bán âm. Nhãn quãng tùy ứng dụng.",
+  "review": "C4 và C5 không đủ để kết luận chênh quãng giữa hai hệ. Đối chiếu số và đường phát, tách giả định khỏi đo thật.",
+  "version": 91
+}

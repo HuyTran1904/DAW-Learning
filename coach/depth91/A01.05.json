@@ -1,0 +1,117 @@
+{
+  "id": "A01.05",
+  "problem": "Giữa hai nền có một khoảng nghe hơi đứng. Thêm hợp âm thì lập tức kéo sự chú ý khỏi chữ đích. Làm sao tạo chuyển động mà vẫn giữ hai đầu quan trọng hơn?",
+  "input": "Một câu có hai điểm tựa rõ, bass tách được và lead đi qua. Đánh dấu phách nặng, chỗ lấy đà và lúc cần tới.",
+  "alternative": "Nếu đang dùng một nhạc cụ đệm duy nhất, tách bản sao thành đường thấp và phần trên để thử riêng bằng Piano roll.",
+  "minutes": [
+    4,
+    14,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.08",
+      "why": "Nghe nhịp thay hòa âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.08",
+      "why": "Theo bước bass vào đích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.01",
+      "why": "Giữ thứ bậc của neo.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu có thêm một nốt bass giữa hai hợp âm, đã nhất thiết xuất hiện một hợp âm lướt độc lập chưa?",
+  "explain": "Một nốt trầm đi qua có thể chỉ nối hai vị trí dưới bè trên giữ nguyên. Cần nghe phần còn lại có tạo thành một khối trung gian và khối ấy làm gì trong câu.",
+  "principles": [
+    "Hợp âm lướt là khối có vai trò nối giữa hai điểm tựa. Sức nặng của nó chịu ảnh hưởng của vị trí nhịp, độ dài, nét bè nổi và cách các âm chuyển tiếp. Gọi là lướt nói về chức năng, không đồng nghĩa bắt buộc phải dùng nốt ngoài thang.",
+    "Đặt hai đầu trước rồi theo đường đi từng bè giữa chúng. Giữ một nốt chung hoặc dùng một bè tiến gần đích có thể cho cảm giác nối mà không cần thêm nhiều nốt. So với cách chỉ di chuyển bass."
+  ],
+  "example": "Bass đi qua một âm trung gian khi câu hát còn đang lấy đà. Thử cho một bè trong cùng hướng tới đích, giữ phần trên đã ổn. Nếu nghe như tới sớm, giảm trọng lượng khối giữa và đặt trở lại ở phần nhẹ. Giữ bản bass riêng nếu đã đủ chuyển động.",
+  "exception": "Một câu cần nhấn bất ngờ ngay chỗ trung gian có thể hưởng lợi từ khối nặng. Lúc ấy gọi nó là điểm nhấn mới và kiểm lại bản đồ câu thay vì cố làm nó vô hình.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đánh dấu hai điểm tựa, khóa vùng của lead. Trên bản sao cho bass nối hai đầu bằng một chuyển động ngắn, giữ bè trên như cũ. Nghe cả câu.",
+      "check": "Có đường bass có thể ngân mà vẫn nhận ra nơi muốn tới.",
+      "undo": "Nếu bước trầm tự thành điểm nhấn, thử đổi độ dài hoặc vị trí trước khi thêm bè."
+    },
+    {
+      "action": "Tạo phiên thứ hai có một khối nối. Chọn nốt theo đường đi vào và ra của từng bè, nghe riêng các bè chuyển rồi ghép lead.",
+      "check": "Ghi được âm chung, âm chuyển và điểm chúng tới. Không có bè bật lên ngoài ý.",
+      "undo": "Nếu không hát theo được một đường, trả bè đó về âm chung hoặc bỏ bớt phần nhân đôi."
+    },
+    {
+      "action": "Gõ nơi bạn cảm thấy câu đặt chân ở cả hai bản. Chỉ đổi vị trí nhịp của khối lướt và nghe lại.",
+      "check": "Phân biệt tác động của thời điểm với bản thân các cao độ.",
+      "undo": "Nếu đích bị lấn, rút khối hoặc để chỉ bass nối và nghe qua chữ kế."
+    }
+  ],
+  "checkpoint": "Điểm tới trong bản đồ câu có dịch về khối mới không? Nếu có, bạn muốn chấp nhận sự thay đổi ấy chứ?",
+  "compare": "Giữ hai điểm đầu cuối và mức nghe. So bass lướt với cả khối ở cùng mốc. Dừng khi đạt chuyển động mong muốn với ít cạnh tranh nhất.",
+  "vary": "Giữ bass gốc và chuyển động một bè ở trên qua khoảng nối. So với phương án đã chọn theo cảm giác đến sớm hay muộn.",
+  "problems": [
+    {
+      "sign": "Khối lướt nghe như đích mới",
+      "test": "Gõ phách nhấn, thử cùng khối ở phần nhẹ và nghe nốt cao nhất.",
+      "remedy": "Bớt độ dài hoặc lực bè trên rồi kiểm lại chữ đích."
+    },
+    {
+      "sign": "Bass mượt nhưng cả khối bị giật",
+      "test": "Ngân đường cao nhất và một bè trong đi qua hai biên.",
+      "remedy": "Đổi thế xếp để tránh bước nhảy không cần, thử giữ âm chung rồi trả lead."
+    },
+    {
+      "sign": "Không nhận khác biệt với chỉ bass",
+      "test": "Nghe phần giữa khi tắt trầm rồi ghép lại ở mức ngang.",
+      "remedy": "Nếu vai nối không rõ hơn khi ghép, giữ bass riêng và ghi lý do không thêm khối."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe dừng ở đâu?",
+    "So cùng một đường bass khi cố định và khi thay phần trên.",
+    "Trả hai điểm tựa, chỉ thêm một bè có đường tới rõ rồi đặt phần nối ở chỗ ít nhấn hơn."
+  ],
+  "assignment": "Nối hai điểm tựa trong câu của bạn bằng hai phiên, một chỉ di chuyển bass và một có khối lướt. Chứng minh cách chọn bằng đường bè, trọng âm và nơi thực sự nghe như đích.",
+  "output": "Giữ hai pattern đệm và dấu lực tới đích, ghi phần thêm hoặc bỏ khỏi khối lướt.",
+  "evidence": [
+    "Hai điểm tựa, vị trí nhịp và đường bè qua khối",
+    "So với chỉ bass, trọng âm lời và quyết định"
+  ],
+  "marker": "Mốc nghe · từ điểm tựa trước qua âm lướt đến chữ đích",
+  "media": "optional",
+  "required": [],
+  "limit": "Một khối có thể được nghe như thế đảo, âm ngoài hợp âm hay sự kiện riêng tùy ngữ cảnh. Không suy vai chỉ từ độ ngắn.",
+  "recheck": "Che Piano roll, gõ lại chỗ đến theo hai phiên rồi đối chiếu với điểm đích đã vạch trước.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dẫn qua khối",
+      "levels": [
+        "Chèn khối không xét hai phía",
+        "Nối được bass",
+        "Chỉ đường đi riêng của bè và hai điểm tựa",
+        "Đổi được bè chuyển khi bass phải đứng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phân cấp trọng âm",
+      "levels": [
+        "Mọi điểm nặng như nhau",
+        "Thấy thêm chuyển động",
+        "Kiểm vị trí, sức nặng và điểm đến của lời",
+        "Nhận ra khi một khối đã thành đích mới"
+      ]
+    }
+  ],
+  "recall": "Nối hai khối xa hơn bằng bè trên đi liền trong khi giữ bass cũ. So với nối bằng bass và ghi phần nào có sức nặng ngoài dự kiến.",
+  "week": "Trên một câu đảo phách, giữ khối trung gian qua vạch nhịp rồi thử phiên rút trước vạch. Đối chiếu với chỉ bass và kiểm nơi lời thật sự tới đích.",
+  "onward": "Khi đường nối đã rõ mà phần cao còn tranh với giọng, thử giới hạn số bè ở A01.06.",
+  "source": "Đối chiếu từng bè và trọng âm nghe được trên hai bản đệm riêng của người học.",
+  "review": "Không mặc định mọi âm bass đi qua là một lần đổi hợp âm.",
+  "version": 91
+}

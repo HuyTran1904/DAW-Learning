@@ -1,0 +1,148 @@
+{
+  "id": "R03.10",
+  "problem": "Hai phương án đã sẵn sàng thì người giao việc đổi yêu cầu. Làm sao phản hồi mà vẫn biết mình vừa thay phần nào, điều gì giữ nguyên và khi nào nên quay về bản trước?",
+  "input": "Một dự án riêng có câu chính qua ranh giới phiên khúc và điệp khúc. Dùng lại hai nền A01.10 nếu có, hoặc tự viết hai cách đỡ cùng một lead. Có tệp cha, mã bản và quyền sửa.",
+  "alternative": "Không có ca sĩ thì giữ cùng nét lead đàn ở cả hai bản. Đánh dấu chưa kiểm lời hay ý kiến người hát. Không cần bản thu của người khác.",
+  "minutes": [
+    6,
+    18,
+    60
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.10",
+      "why": "Giữ hai nền và dấu đối chiếu của đường chính.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.03",
+      "why": "Tách hai phép sửa cùng gốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.08",
+      "why": "Kiểm phần không định đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.09",
+      "why": "Bảo vệ quyết định cuối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi thay yêu cầu giữa chừng, bạn sẽ chọn một trong hai bản làm gốc sửa bằng tiêu chí nào để còn biết chính xác phần vừa đổi?",
+  "explain": "Chia nhật ký thành lúc giao bản đầu và lúc nhận yêu cầu mới. Giữ nguyên cặp trước để không nhầm cải thiện đã có từ đầu với tác dụng của lần sửa.",
+  "principles": [
+    "Trước nộp, nêu người nghe, mục tiêu và hai mốc. Một mốc nơi câu cần dẫn được, một mốc nơi nền dễ giành sự chú ý. Kiểm cả hai hướng trong cùng điều kiện.",
+    "Sau khi nhận phản hồi, tách phần được phép đổi và phần phải giữ. Đặt hai cách hiểu, thử trên hai nhánh cùng cha. Chỉ xuất C cho phương án cần kiểm sâu và giữ nhánh kia tại máy.",
+    "Hồ sơ nên cho thấy lý do chọn cả khi trả lại A hoặc B. Ghi điều gì đã thử, tác dụng phụ, phiên bản sẽ giao và phần chưa có người thật xác nhận."
+  ],
+  "example": "Tình huống tập khác yêu cầu kết dứt sớm nhưng người nghe vẫn phải nhận ra lần đáp. Một hướng thu ngắn phần ngân, hướng kia đưa câu đáp lên trước. Cách đầu mất nét nhả, cách sau vướng từ cuối. Tạm giữ bản cũ, ghi mốc vướng và hỏi lại ưu tiên thay vì giấu rủi ro.",
+  "exception": "Khi góp ý chỉ ra tệp sai phiên bản, hãy xác định nguồn trước. Sáng tạo thêm một bản sẽ làm khó tìm đúng vật liệu hơn.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt hai mốc và giữ ý chính tự viết. Xuất hai cách tổ chức nền từ cùng ranh giới, kiểm file và ghi mã cha. Ghi lựa chọn tạm trước khi nộp A/B.",
+      "check": "Mở lại cả hai, nghe ra khác biệt và tìm được cùng câu ở cùng thời điểm.",
+      "undo": "Nếu lệch, kiểm vùng chọn và đoạn dẫn. Xuất lại cùng cửa sổ trước khi nộp."
+    },
+    {
+      "action": "Ở lượt chính, nộp cặp rồi đọc yêu cầu vừa hiện. Chọn gốc, lưu hai nhánh. Mỗi nhánh thử một nguyên nhân và rút một lớp để kiểm phần thật sự gây khác biệt.",
+      "check": "Có thể gọi tên điều cần giữ, dấu có lợi và mốc kiểm hệ quả ở mỗi nhánh.",
+      "undo": "Nếu không thấy yêu cầu, kiểm đã nộp đúng cặp trong đề chính. Thay A hoặc B thì phải nộp lại cặp mới."
+    },
+    {
+      "action": "Xuất ứng viên C cùng vùng. Ghi hai cách, phần loại, mốc nghe và chi phí vào phản hồi. So C với đúng gốc ở stereo và mono. Mở lại từ mã và chốt hoặc giữ gốc.",
+      "check": "Tìm lại được mốc trong và ngoài vùng, phần đã đảo và bản dự định dùng.",
+      "undo": "Nếu C chỉ là bản xuất lại giống hệt gốc, đừng đổi tên để nộp. Thử một thay đổi có mục đích và giữ quyền chọn gốc sau so."
+    }
+  ],
+  "checkpoint": "Nếu C tốt hơn B nhưng thực tế được dựng từ A, còn thiếu phép nghe nào trước khi kết luận?",
+  "compare": "Cân mức C với bản cha. Nghe từ trước ranh giới qua hai mốc, thử bỏ lớp rồi trả lại, kiểm mono. So thêm phương án không xuất. Nêu điều sẽ khiến bạn không giao C dù nó giải quyết một phần góp ý.",
+  "vary": "Nhận lại cùng ý kiến với hạn chỉ đủ thử một hướng. Dùng nhật ký để quyết định thử gì trước, ghi phần rủi ro còn lại.",
+  "problems": [
+    {
+      "sign": "Chỉ nghe khác ở mốc ngoài vùng",
+      "test": "Rà đường dùng chung và so automation trước điểm vào.",
+      "remedy": "Thu hẹp can thiệp, kiểm lại cả hai mốc trước khi xuất C."
+    },
+    {
+      "sign": "Lần đổi xóa dấu nhận diện của câu",
+      "test": "Ngân đường chính trên gốc và nhánh sửa khi rút nền.",
+      "remedy": "Trả dấu cần giữ hoặc bác nhánh đó, kiểm lại trong phối. Không tự thay điều đã khóa."
+    },
+    {
+      "sign": "Mất liên hệ giữa C và bản gốc",
+      "test": "Đối chiếu tên phiên, thay đổi trong nhật ký và mốc không sửa.",
+      "remedy": "Mở lại đúng bản cha rồi thử đảo thao tác. Nếu đổi cặp đầu, lưu lịch sử và đánh giá lại."
+    }
+  ],
+  "hints": [
+    "Bạn vừa nhận thêm ràng buộc nào?",
+    "Mốc nào đủ để phân biệt hai cách hiểu?",
+    "Tắt đúng lớp vừa sửa rồi nghe từ câu trước trên cả gốc và nhánh mới."
+  ],
+  "assignment": "Giao A/B cho cùng một câu qua hai nền do bạn quyết định. Ghi hướng tạm và hai mốc. Sau khi nộp, xử lý yêu cầu mới bằng hai nhánh, nộp C để so với đúng bản cha và bảo vệ lựa chọn cuối, kể cả giữ bản trước.",
+  "output": "Lượt chính nộp A/B cùng vùng trước. Sau đó ghi hai cách sửa, mốc, lý do loại và thêm WAV C cùng vùng. Đề ôn dùng cặp trước và sau, không cần C.",
+  "evidence": [
+    "Mục tiêu, mã cha và điều phải giữ",
+    "Hai hướng ở lượt đầu hoặc trước và sau khi ôn",
+    "Hai mốc kiểm, bản ưu tiên ban đầu và lý do"
+  ],
+  "marker": "Mốc nghe · một điểm của câu chính và một điểm nền dễ tranh",
+  "media": "revision",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Yêu cầu từ ứng dụng là mô phỏng. Một cặp và một bản sửa không xác minh việc phối trên toàn bài hoặc ai đã duyệt.",
+  "recheck": "Từ sổ mở đúng bản cha cùng ứng viên, tắt thay đổi và tìm lại điểm đã ghi trước khi quyết định lần nữa.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Truy lại vòng sửa",
+      "levels": [
+        "Không có bản trước",
+        "Có tên nhưng thiếu gốc",
+        "Xác định cặp, cha và thao tác đã thử",
+        "Phục hồi một phần độc lập sau đổi yêu cầu"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe tác dụng sau sửa",
+      "levels": [
+        "Chỉ nói bản mới tốt hơn",
+        "Mô tả mốc đích",
+        "So hai mốc, rút lớp và kiểm mono",
+        "Phát hiện lợi ích biến mất khi nghe ở bối cảnh khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai lời giải cho thay đổi",
+      "levels": [
+        "Chỉ thử một thao tác không lý do",
+        "Nêu hai cách nhưng không phân biệt",
+        "Tách nguyên nhân, bảo vệ điều giữ và nêu giá",
+        "Đổi ưu tiên mà vẫn chọn được phương án có căn cứ"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Bảo vệ bản giao",
+      "levels": [
+        "Mặc định chọn bản cuối",
+        "Nêu sở thích",
+        "Giải thích lý do loại một hướng và điều còn chờ",
+        "Đề xuất thử tiếp nếu cả hai hướng đều có giới hạn"
+      ]
+    }
+  ],
+  "recall": "Nhận đề đổi độ dài câu kết nhưng giữ dấu vào của phần sau. Thử hai hướng, nộp gốc và bản chọn trong cùng khung đủ dài, ghi phép loại và hai mốc.",
+  "week": "Với bài khác, đổi đối tượng từ nghe riêng sang tập nhóm và rút thời gian kết. Tự quản lý vòng hai, thử hai cách và nộp cặp trước sau cùng cửa sổ, ghi quyết định về phần đánh đổi.",
+  "onward": "R04.01 biến lựa chọn cuối thành danh sách đầu ra đúng mục đích sử dụng.",
+  "source": "Nguồn cá nhân có thể dùng từ A01.10. Lưu mã phiên và trạng thái mô phỏng, không nhập tên khách hàng.",
+  "review": "Giấu nội dung thay đổi ở đề chính tới sau nộp. Phân biệt nhánh sửa với quyết định phải giao, để ngỏ đường giữ bản cũ.",
+  "version": 91,
+  "objective": "Giao hai bản định hướng cùng câu chính. Nhận thay đổi sau khi nộp, thử hai cách, kiểm bản sửa và giải thích phần đã chọn hoặc loại."
+}

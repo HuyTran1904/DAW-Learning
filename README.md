@@ -1,5 +1,9 @@
 # Music Production Coach AI
 
+## 9.1 · Tự học chuyên sâu · bản thử nghiệm
+
+Trong **Hôm nay → Tự làm nhạc**, mở một bài 9.1 để xem mục tiêu, đầu vào và thời gian tự làm. Cùng một mã bài có đường học từ đầu, thực hành theo từng bước và tự làm từ đề. Chọn lưu nháp để trở lại đúng bước. Sổ cũ dùng tiêu chí cũ cho lượt đang làm. Xem [cách chạy, sao lưu và phạm vi kiểm](docs/zero/9.1/README.md) và [tiến độ từng ID](docs/zero/9.1/progress.tsv). Cả 350 bài có nội dung 9.1 và đều đã qua [kiểm thử mở, lưu nháp, nộp và tự kiểm trên Edge](docs/zero/9.1/STATUS.md). Các cột kiểm thử phần mềm, thực hành trong FL Studio, giáo viên duyệt và học viên thử được theo dõi riêng.
+
 ## Tự làm nhạc · Zero to Pro trên PC
 
 Từ project trống đến gói giao EP, với FL Studio trên Windows. Chạy `npm.cmd --prefix frontend run build` sau khi cập nhật giao diện, sau đó chạy `.\start-v2.cmd` và chọn **Hôm nay → [Tự làm nhạc](http://127.0.0.1:8765/learn/self)**. Học ngoại tuyến, không cần bật AI. Chọn [buổi đầu](http://127.0.0.1:8765/learn/self/Z01.01), [tìm lỗi mất tiếng](http://127.0.0.1:8765/learn/self/Z01.08), [kick và bass](http://127.0.0.1:8765/learn/self/P02.06) hoặc [phối dưới giọng hát](http://127.0.0.1:8765/learn/self/A01.10).

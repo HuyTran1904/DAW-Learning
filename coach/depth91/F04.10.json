@@ -1,0 +1,145 @@
+{
+  "id": "F04.10",
+  "problem": "Vòng trống và bass có đủ lớp nhưng cứng, còn mỗi lần biến thể lại làm bạn lỡ phách trở về. Hãy làm rõ một nét chuyển động mà vẫn gõ xuyên cả vòng.",
+  "input": "Dự án mới có nguồn kick, một lớp phụ và bass được phép dùng. Chọn chỗ lưu hai phiên bản và một WAV nghe lại.",
+  "alternative": "Không cần bộ pad hoặc đàn. Dùng chuột nhập sau khi gõ thử trên bàn. Loa thiếu trầm thì kiểm đầu trống và mốc thời gian, ghi rõ phần đáy chưa xác nhận.",
+  "minutes": [
+    6,
+    22,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.06",
+      "why": "Nghe đầu trống khi có bass.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.07",
+      "why": "Tách thử lực và thời điểm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.09",
+      "why": "Kiểm chỗ quay lại.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Đối chiếu WAV với vùng cần giao.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu người nghe chỉ được gõ một mốc qua biến thể, bạn chọn mốc nào? Dấu hiệu nào cho thấy cách sửa đã làm nó mất đi?",
+  "explain": "Groove là cảm giác chuyển động nảy sinh từ quan hệ lặp giữa các lớp. Một điểm tựa đáng tin cho phép các cú khác thay đổi mà người nghe vẫn đoán được lúc trở lại.",
+  "principles": [
+    "Ghi ý định theo quan hệ, chẳng hạn muốn lớp phụ đẩy tới một mốc trong khi bass còn chừa đầu trống. Kiểm từng lớp bằng cách tắt rồi bật để phân biệt phần nào thật sự mang chuyển động.",
+    "Một biến thể có hai biên, lúc rời mẫu quen và lúc quay về. Nếu chỉ sửa từng nốt khi nghe riêng, ta dễ bỏ sót khoảng hụt xuất hiện ở lần trở về. Dùng cả phát Song và nghe lại WAV."
+  ],
+  "example": "Lớp phụ nghe mềm hơn sau khi đổi lực nhưng khi ghép bass, chân vẫn trễ ở lần trở về. Tắt biến thể không hết, tắt bass thì hết. Giữ phép thử lực riêng rồi thử rút đuôi bass ở một nhánh khác. So cả cú tốt trước khi chọn.",
+  "exception": "Khoảng nghỉ chung có thể khiến bạn không nghe thấy mốc mà vẫn đếm qua được. Nếu đặt chân đúng lúc các lớp trở lại, không nhất thiết phải điền thêm tiếng.",
+  "steps": [
+    {
+      "action": "Tự gõ cách chuyển động mong muốn. Trong Channel Rack và Piano roll dựng phần giữ mốc, bass và lớp phụ. Lưu A và đánh dấu một chỗ cứng cùng một cú không được dịch.",
+      "check": "Khi bỏ lớp phụ, bạn vẫn đón được mốc qua hai lượt. Ghi quan hệ bass với kick.",
+      "undo": "Nếu mốc chưa rõ, đơn giản hóa phần giữ nhịp rồi thêm từng hàng để tìm nơi lạc."
+    },
+    {
+      "action": "Tách một lượt trong Playlist làm biến thể. Lưu B chỉ sửa một thuộc tính ở chỗ cứng so với bản đã có biến thể, giữ bản có biến thể chưa sửa làm đối chứng.",
+      "check": "So đầu, độ dài, lực và nốt bảo vệ trước sau. Gõ qua cả lúc vào lẫn lúc ra biến thể.",
+      "undo": "Nếu lần đầu đổi theo, trả gốc và kiểm nguồn Pattern. Nếu nhiều thuộc tính đổi, cô lập từng thử nghiệm."
+    },
+    {
+      "action": "Phát từ giữa phần quen qua biến thể và nghe bốn lượt. Xuất bản chọn thành WAV, mở lại kiểm hai biên và lần quay đầu.",
+      "check": "Chỉ một chỗ đỡ cứng hoặc nêu lý do bỏ sửa, xác định điểm chân trở lại trong tệp.",
+      "undo": "Nếu xuất thiếu phần quay lại, kiểm vùng chọn. Nếu chỉ WAV bị đúp, thử phát thẳng và so đuôi."
+    }
+  ],
+  "checkpoint": "Tắt riêng biến thể, rồi trả biến thể và tắt lớp chia nhỏ. Trường hợp nào làm chân đón lại mốc? Thử bác bỏ dự đoán đầu.",
+  "compare": "So hai bản có cùng biến thể trước và sau sửa ở mức tương đương, qua cả đoạn quen. Chỉ giữ thay đổi nếu nét tay nghe rõ hơn mà không làm mất mốc.",
+  "vary": "Thử một lần nghỉ chung rồi để hai lớp trở lại khác thời điểm. Chọn dấu hiệu giữ người nghe trong mạch khi thiếu tiếng.",
+  "problems": [
+    {
+      "sign": "Mềm khi tách nhưng cứng trong vòng",
+      "test": "So khi rút lớp phụ với khi chỉ tắt bass. Gõ lại nhấn bạn muốn nghe.",
+      "remedy": "Chỉnh một thuộc tính ở lớp che nhấn thay vì rải lệch lên mọi hàng. Trả bản cũ nếu chỉ hay khi tách."
+    },
+    {
+      "sign": "Mất phách sau biến thể",
+      "test": "Nghe xuyên chỗ trở về khi thay biến thể bằng mẫu quen. Kiểm đầu mốc và đuôi trước đó.",
+      "remedy": "Giữ mốc gốc, thử rút một đuôi hoặc bớt một cú dẫn ở hai nhánh riêng rồi kiểm cả vòng."
+    },
+    {
+      "sign": "WAV nghe đúp chỗ quay lại",
+      "test": "Mở riêng đầu và cuối tệp, so phát thẳng hai lượt trong Playlist.",
+      "remedy": "Kiểm vùng và chế độ đuôi xuất trước khi sửa nốt. Đặt tên tệp mới và mở lại để tránh nghe nhầm."
+    }
+  ],
+  "hints": [
+    "Bạn muốn chân gặp lại lớp nào sau biến thể?",
+    "Gõ mốc qua vòng khi tắt lần lượt biến thể và lớp phụ, giữ nguyên tốc độ.",
+    "Chọn một điểm cứng, lưu bản có biến thể rồi chỉ đổi lực hoặc vị trí tại điểm đó. So khi ghép lại bass."
+  ],
+  "assignment": "Tự làm vòng thứ tư với trống và bass, có một biến thể rồi trở về. Chọn một chỗ cứng, thử sửa mà bảo vệ điểm tựa, kiểm cả vòng rồi xuất phương án bạn giữ.",
+  "output": "WAV vòng 4 đã mở lại, mã dự án và hai bản cùng biến thể trước sau sửa để đưa vào bộ năm vòng.",
+  "evidence": [
+    "Ý đồ chuyển động, mốc bảo vệ và nơi vào, ra biến thể",
+    "Điểm cứng, thuộc tính sửa và quan hệ bass với kick",
+    "Kết quả gõ xuyên bốn lượt, hai biên trong WAV và lựa chọn cuối"
+  ],
+  "marker": "Mốc nghe · phách trở về sau biến thể",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "WAV không cho biết chính xác vị trí lệnh MIDI. Chỉ kết luận về lực và thời gian lệnh khi đã kiểm trong dự án. Phản hồi về groove là tự đánh giá.",
+  "recheck": "Mở lại WAV và bản trước sửa, gõ từ giữa qua hai biên rồi kiểm mốc gốc trong Piano roll.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ mốc gốc",
+      "levels": [
+        "Đổi cả vòng",
+        "Nêu cú mốc",
+        "Cô lập một thuộc tính và kiểm cú mốc",
+        "Giữ được điểm hẹn qua nghỉ chung"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe chuyển động",
+      "levels": [
+        "Chỉ nhìn lưới",
+        "Gõ được phần quen",
+        "Gõ xuyên biến thể và kiểm bốn lượt",
+        "Nhận lại mạch khi hai lớp trở vào khác lúc"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Xử lý chỗ cứng",
+      "levels": [
+        "Rải ngẫu nhiên",
+        "Tìm một chỗ khó gõ",
+        "Tắt từng lớp, so hai bản rồi kiểm WAV",
+        "Phân biệt lỗi xuất với lỗi phát lệnh trên vòng khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định sửa",
+      "levels": [
+        "Chọn vì bản mới",
+        "Kể điều thay đổi",
+        "Cân độ mềm với điểm tựa trong cả vòng",
+        "Bảo vệ quyết định bỏ sửa khi bối cảnh thay đổi"
+      ]
+    }
+  ],
+  "recall": "Làm vòng khác với biến thể ở vị trí mới. Bảo vệ mốc ở lớp phụ, thử sửa một chỗ cứng chỉ bằng độ dài rồi nghe lại bản xuất.",
+  "week": "Từ dự án mới tạo khoảng nghỉ chung, cho trống và bass trở vào khác thời điểm. So hai giải pháp giữ mạch và giao WAV có kiểm chỗ trở lại.",
+  "onward": "Giữ mã và mốc vòng 4. Sang F05 kiểm đường tín hiệu và độ cân bằng để chuẩn bị bàn giao đủ năm vòng.",
+  "source": "Tổng hợp F04 bằng Pattern, Playlist, đối chiếu nốt và bản xuất riêng của học viên.",
+  "review": "Thêm biến thể và sửa lực cùng lúc dễ làm sai phép so. Giữ hai bản cùng biến thể rồi chọn theo chân gõ và mốc quay lại.",
+  "version": 91
+}

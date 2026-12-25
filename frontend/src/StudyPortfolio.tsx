@@ -1,6 +1,7 @@
 import type { Deliverable, RecordEntry, StudyLog, Unit } from "./models";
 import { Link } from "react-router-dom";
 import { products } from "./styleBriefs";
+import { reviewDates, localDate } from "./studyReview";
 
 const required: Record<string, number> = {
   "Z02.10": 1,
@@ -30,7 +31,11 @@ export function missingWork(e: StudyLog, submitted: boolean) {
   if (!count || e.brief !== 1) return "";
   if (
     works.length < count ||
-    works.some((w) => Object.values(w).some((v) => !v.trim()))
+    works.some((w) =>
+      [w.name, w.origin, w.first, w.response, w.final, w.receipt].some(
+        (v) => !v.trim(),
+      ),
+    )
   )
     return "Bổ sung hồ sơ sản phẩm và kết quả mở lại.";
   if (
@@ -46,6 +51,39 @@ export function missingWork(e: StudyLog, submitted: boolean) {
     )
   )
     return "Kiểm tra trùng sản phẩm hoặc phiên bản.";
+  if (e.version === 91) {
+    const codes = works.map((w) => w.code?.trim().toLowerCase());
+    if (codes.some((c) => !c) || new Set(codes).size !== works.length)
+      return "Ghi mã dự án riêng cho mỗi tác phẩm.";
+    if (
+      e.unit === "A08.10" &&
+      works.some(
+        (w) =>
+          !w.approach_a?.trim() ||
+          !w.approach_b?.trim() ||
+          w.approach_a.trim().toLowerCase() ===
+            w.approach_b.trim().toLowerCase(),
+      )
+    )
+      return "Ghi hai hướng khác nhau và mốc kiểm cho từng đề.";
+    if (e.unit === "R05.10") {
+      const paths = works.map((w) =>
+        w.location?.trim().replaceAll("\\", "/").toLowerCase(),
+      );
+      if (
+        paths.some(
+          (p) =>
+            !p ||
+            p.startsWith("/") ||
+            p.includes(":") ||
+            p.split("/").includes(".."),
+        ) ||
+        new Set(paths).size !== paths.length ||
+        works.some((w) => !w.delivery?.trim())
+      )
+        return "Kiểm đường dẫn tương đối riêng và thông tin giao của từng tệp.";
+    }
+  }
   if (e.unit === "R05.10" && (!submitted || !e.handover?.trim()))
     return "Nộp bản đầu, nhận đề đổi rồi kiểm gói giao mới.";
   return "";
@@ -83,7 +121,7 @@ export function WorkForm({
           <label>
             {title}
             <textarea
-              value={w[k]}
+              value={w[k] ?? ""}
               maxLength={n}
               rows={n > 200 ? 2 : 1}
               onChange={(ev) => set({ [k]: ev.target.value })}
@@ -95,6 +133,41 @@ export function WorkForm({
             <summary>
               {i + 1} · {w.name || "Ghi sản phẩm"}
             </summary>
+            {e.version === 91 &&
+              field("code", "Mã dự án gốc · một mã cho mỗi tác phẩm", 80)}
+            {e.version === 91 && e.unit === "A08.10" && (
+              <>
+                <strong>
+                  {
+                    [
+                      "Giữ giọng gần và đủ lực · A05.10",
+                      "Đổi phong cách · A08.10",
+                      "Sửa mix · A06.10",
+                    ][i]
+                  }
+                </strong>
+                {field(
+                  "approach_a",
+                  "Hướng A · tên bản, mốc và điều đạt được",
+                  320,
+                )}
+                {field(
+                  "approach_b",
+                  "Hướng B · thay đổi, mốc và điều đánh đổi",
+                  320,
+                )}
+              </>
+            )}
+            {e.version === 91 && e.unit === "R05.10" && (
+              <>
+                {field("location", "Đường dẫn tương đối trong gói", 180)}
+                {field(
+                  "delivery",
+                  "Vai trò, phiên bản, định dạng, đầu và đuôi, credit",
+                  320,
+                )}
+              </>
+            )}
             {field("name", "Tên và mục đích", 100)}
             {field(
               "origin",
@@ -129,6 +202,10 @@ export function WorkForm({
           <p>
             Đổi thứ tự hai bài và thêm bản không giọng. Giao lại hoặc ghi rõ
             phần thiếu nguồn. Không gửi tệp ra ngoài.
+          </p>
+          <p>
+            Ghi chi phí cả hai thay đổi, việc chấp nhận hay từ chối và kết quả
+            so xuyên suốt trước khi chốt.
           </p>
           <label>
             Danh mục tệp, credit, case study, lịch sử thay đổi và kiểm mở gói
@@ -175,18 +252,26 @@ export function StudyProgress({ rows }: { rows: RecordEntry[] }) {
       })}
       {[...completed].map((id) => {
         const relevant = checks.filter((r) => r.entry.unit === id);
-        const due = Date.parse(relevant[0].saved) + 48 * 3600000;
-        const attempt = relevant.find(
-          (r) => r.entry.independent && Date.parse(r.saved) >= due,
-        );
         return (
           <p key={id}>
-            <Link to={"/learn/self/" + id}>{id}</Link> ·{" "}
-            {attempt
-              ? "Tự khai đã làm lại sau 48 giờ. Hãy đổi dự án."
-              : Date.now() >= due
-                ? "Đến hạn. Tự làm đề khác."
-                : "Ôn từ " + new Date(due).toLocaleString("vi")}
+            <Link to={"/learn/self/" + id}>{id}</Link>
+            {reviewDates(relevant)
+              .filter(
+                (r) =>
+                  r.challenge === "recall" ||
+                  relevant.some((x) => x.entry.version === 91),
+              )
+              .map((r) => (
+                <span key={r.challenge}>
+                  {" "}
+                  · {r.label} ·{" "}
+                  {r.done
+                    ? "Tự khai đã làm lại độc lập"
+                    : Date.now() >= r.at
+                      ? "Đến hạn"
+                      : "Ôn từ " + localDate(r.at) + " UTC+7"}
+                </span>
+              ))}
           </p>
         );
       })}
@@ -198,7 +283,7 @@ export function nextStudy(u: Unit, e: StudyLog, checked: boolean): string {
     return "Chọn đoạn ngắn và ghi mốc trước. Chưa có chỗ để đối chiếu.";
   if (e.ratings[0] === 0)
     return (
-      "Ôn thao tác nền " +
+      "Xem lại thao tác. Bài trước trong mục lục · " +
       (u.prior || "ở bài này") +
       " rồi thử lại trên bản sao."
     );

@@ -1,0 +1,107 @@
+{
+  "id": "R01.08",
+  "problem": "Bản phối đã được khóa trong tình huống mô phỏng. Đề mới muốn câu điệp khúc dứt sớm hơn mà không đổi điểm vào đoạn sau. Bản không giọng có phải làm lại không?",
+  "input": "Dự án riêng có một câu chính lặp, lớp đáp và nền. Giữ một bản nghe trước thay đổi, đánh mã và ghi tệp nào đang phụ thuộc vào câu ấy.",
+  "alternative": "Chưa có take thì dùng lead phím. Nếu chưa làm bản không giọng, ghi đó là đầu ra dự kiến và tắt lead để kiểm thay đổi nền.",
+  "minutes": [
+    4,
+    14,
+    24
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.03",
+      "why": "Giữ hai nhánh không đè nhau.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.04",
+      "why": "Xác định nội dung từng tệp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi chỉ sửa lead, đường gửi vang, bè và nhạc nền bị nén theo lead có thể thay đổi ở đâu?",
+  "explain": "Một yêu cầu mới có phạm vi trực tiếp và phần bị kéo theo. Bản không giọng vẫn có thể khác nếu bạn viết lại câu đáp hoặc để lead điều khiển độ lớn của lớp khác.",
+  "principles": [
+    "Lưu dự án tên mới không tự sao riêng mọi tệp thu dùng chung. Giữ nguồn cũ nguyên vẹn, dùng tệp mới cho phần thay.",
+    "Xét từng đầu ra bằng chuỗi câu hỏi. Nó dùng nguồn nào, qua tuyến nào, điểm nào cần nghe lại và ai phải duyệt lại?"
+  ],
+  "example": "Ví dụ, chuyển chỗ ngắt làm bè giữ một mình. Hướng đầu rút bè, giữ phần nhạc đã giao. Hướng sau giữ bè rồi cho nhạc đáp sớm. Nếu tắt toàn bộ giọng mà hướng sau vẫn khác, phải liệt kê cả bản nhạc vào phạm vi sửa.",
+  "exception": "Nếu giá trị cần sửa chỉ nằm trong nhãn phiên bản, không có lý do tự động tái xử lý âm thanh. Kiểm đúng nhãn và tính đúng tệp trước.",
+  "steps": [
+    {
+      "action": "Trong File lưu phiên với mã mới. Đánh dấu giới hạn sửa ở Playlist, ghi một vùng canh trước và sau. Tách pattern lặp cần sửa khỏi các lần dùng khác.",
+      "check": "Chạm thử một nốt trên bản phụ, lần lặp ngoài phạm vi không đổi. Hoàn tác phép thử.",
+      "undo": "Nếu chỗ khác cũng đổi, tạo mẫu riêng rồi kiểm lại trước khi viết."
+    },
+    {
+      "action": "Tạo hai hướng đáp ứng đề từ cùng gốc. Sau mỗi hướng nghe có lead, không lead và phần canh. Đối chiếu bản gốc đã lưu ở cùng mốc.",
+      "check": "Biết chính xác đầu ra nào đổi và cách lấy lại bản trước.",
+      "undo": "Nếu mất đối chứng, mở bản lưu riêng và xuất lại vào thư mục mới trước khi kết luận."
+    }
+  ],
+  "checkpoint": "Một bản không giọng vẫn khác sau khi tắt lead. Đó là lỗi hay là chi phí của phương án vừa chọn?",
+  "compare": "Cân mức A/B ở cùng vùng có cả hai phần canh, kiểm thêm từng bản với gốc. Chọn theo lợi ích của câu mới và số quyết định phải mở lại.",
+  "vary": "Giả định bản không giọng đã gửi đi và không thể đổi. Tìm giải pháp vẫn tuân thủ hoặc ghi vì sao cần nới phạm vi.",
+  "problems": [
+    {
+      "sign": "Câu ở đoạn khác cũng ngắn lại",
+      "test": "So tên pattern và đường dẫn clip nguồn của hai lần dùng.",
+      "remedy": "Trở về bản riêng, sửa trên nguồn tách và kiểm lần lặp cuối."
+    },
+    {
+      "sign": "Hai hướng nghe giống khi tắt lead",
+      "test": "Kiểm có thay đổi bè hoặc tuyến nền nào thật sự đi vào bản không giọng.",
+      "remedy": "Nếu không, giữ đầu ra cũ ở trạng thái chờ đối chiếu. Kiểm cả đuôi trước khi loại khỏi danh sách."
+    }
+  ],
+  "hints": [
+    "Tệp nào chứa đúng phần bị đổi?",
+    "Khi tắt lead còn khác gì?",
+    "Khoanh một cửa sổ sửa và hai cửa sổ canh rồi thử một hướng chỉ đổi vai chính."
+  ],
+  "assignment": "Từ một bản đã đánh mã, tự tạo hai cách kết câu điệp khúc sớm mà giữ mốc đoạn sau. Chọn một, lập danh sách tệp chịu tác động, việc phải duyệt lại và chứng minh vẫn mở được bản gốc.",
+  "output": "Hai WAV cùng vùng của hai đề xuất, mã gốc, bảng ảnh hưởng và kết quả thử khôi phục.",
+  "evidence": [
+    "Thay đổi, giới hạn và mã gốc",
+    "Hai cách kết câu và vùng canh",
+    "Tệp liên quan, điều phải duyệt lại và cách trở về"
+  ],
+  "marker": "Mốc nghe · điểm dứt mới và ranh giới không được xê dịch",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nghe giống ở hai vùng canh chưa chứng minh toàn dự án bất biến. Chưa có giao nhận thật trong tình huống này.",
+  "recheck": "Đóng nhánh thử, mở đúng bản cũ từ mã và kiểm cả mốc sửa lẫn một lần lặp xa hơn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Bảo toàn nhánh",
+      "levels": [
+        "Sửa trực tiếp không giữ gốc",
+        "Có tên mới chưa kiểm nguồn",
+        "Mở lại được gốc và kiểm lần dùng chung",
+        "Tìm được phụ thuộc ẩn ở một đầu ra khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giá của thay đổi",
+      "levels": [
+        "Không rõ thứ phải duyệt",
+        "Liệt kê phần lead",
+        "Hai hướng, tác động và quyết định theo ranh giới",
+        "Đổi hướng hợp lý khi một đầu ra bị khóa"
+      ]
+    }
+  ],
+  "recall": "Yêu cầu mới kéo dài tiếng cuối nhưng không đổi độ dài bài. Viết hai cách xử lý và kiểm bản không lead cùng bản lưu trước.",
+  "week": "Đổi độ dài phần mở sau khi chốt một bài khác. Làm hai hướng trong cùng khung so đủ dài, ghi mốc nào dịch và quyết định nào có thể giữ.",
+  "onward": "R01.09 sẽ buộc chọn phần sửa trong thời gian chỉ còn một buổi.",
+  "source": "Nhánh dự án cá nhân và tình huống khóa giả định. Không ghi đè tệp dùng chung.",
+  "review": "Đánh giá cả giải pháp phối lẫn khả năng quay lại. Không coi mọi tệp xuất đều tự động phải làm lại.",
+  "version": 91,
+  "creation": "Hai cách kết sớm phải giữ mốc sau. Người học tự viết, chọn hướng, chứng minh giới hạn sửa và kiểm chi phí duyệt lại."
+}

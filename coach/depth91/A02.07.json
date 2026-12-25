@@ -1,0 +1,119 @@
+{
+  "id": "A02.07",
+  "problem": "Một ca sĩ có thể chạm nốt cao nhất một lần. Điều đó có đủ để chọn tông cho ba lần điệp khúc liên tiếp không? Hãy tìm phần câu mà người hát phải ở lâu nhất trước khi quyết định.",
+  "input": "Lead có lời hoặc đường MIDI đơn âm, ba câu đại diện cho thấp, cao và ở lâu. Nếu có người hát tự nguyện, hỏi vùng họ muốn dùng và hạn chế của buổi diễn.",
+  "alternative": "Không có người hát vẫn lập được bản đồ dự kiến bằng Piano roll hoặc số đo MIDI. Ghi chưa thử với giọng thật, không suy ra sức hát từ số nốt hoặc giới tính.",
+  "minutes": [
+    5,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.02",
+      "why": "Nhận vị trí đổi tông thật.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.01",
+      "why": "Theo đường đi qua thay đổi vị trí.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.03",
+      "why": "Biết ghi từng lượt với mục tiêu riêng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai đường hát có cùng nốt thấp nhất và cao nhất có chắc đặt yêu cầu như nhau lên người diễn?",
+  "explain": "Một đường chỉ chạm cao một lần, đường kia ở sát vùng cao nhiều câu liền. Thời gian duy trì, độ lặp, cách phát chữ và khoảng thở khác nhau.",
+  "principles": [
+    "Âm vực toàn bài trải từ nốt thấp nhất đến cao nhất. Tessitura mô tả vùng cao độ được sử dụng đáng kể trong phần hát. Hãy xét cả tần suất và thời lượng thay vì đếm số đầu nốt rồi suy ra vùng dễ hát.",
+    "Dịch tông đồng đều giữ tương quan quãng trong giai điệu nhưng đưa cả câu thấp lẫn câu cao sang vị trí khác. Hạ để tránh một đỉnh có thể làm lời thấp khó nghe. Nên so cả phương án viết lại một điểm trong giới hạn đề, nếu được phép."
+  ],
+  "example": "Một đỉnh ngắn xuất hiện một lần còn vùng gần cao lặp suốt đoạn đáp. Bản thấp hơn giúp đoạn lặp rời vùng người hát muốn tránh nhưng đẩy câu mở xuống dưới giới hạn họ đề nghị. Kiểm lại phiên gốc và cân nhắc dời riêng đỉnh hoặc đổi cách chia câu thay vì chốt ngay bản thấp.",
+  "exception": "Một ca sĩ có thể chủ động chọn vùng cao cho chất giọng mong muốn. Không dùng bảng MIDI thay quyết định của họ và không buộc thử lại nốt khó để chứng minh điều gì.",
+  "steps": [
+    {
+      "action": "Trong Piano roll tách riêng đường hát chính. Đánh dấu nốt thấp, cao và vùng lặp lâu, ghi cả lần trở lại cuối. Có thể nạp MIDI đơn âm vào bảng đo nốt, đọc thời điểm và độ dài lệnh.",
+      "check": "Chọn được ba câu đại diện, có mốc hoặc trường độ cho vùng ở lâu.",
+      "undo": "Nếu có bè đôi hoặc nốt chồng làm sai tổng, tách lead trước. Không cộng đuôi pedal như thời gian người hát giữ hơi."
+    },
+    {
+      "action": "Trên bản sao dịch các lớp có cao độ cùng khoảng, giữ trống không cao độ và nhịp. So ba câu với vùng người hát đề nghị hoặc giới hạn dự kiến đã ghi rõ.",
+      "check": "Ghi rủi ro dịch chuyển ở cả hai đầu và độ dài phần lặp, không chỉ nốt cực đại.",
+      "undo": "Nếu chưa có giọng thật, dùng tiếng thay thế và đánh dấu dự kiến. Nếu có audio in sẵn, kiểm riêng vì dịch MIDI không đổi tệp đó."
+    },
+    {
+      "action": "Nếu có người hát, mời họ tự chọn câu muốn thử ở mức thoải mái, ghi nhận xét được phép. Không yêu cầu họ thử nốt khó. Nếu không, nghe phần đệm với lead thay thế ở cả ba mốc.",
+      "check": "Có quyết định tạm hoặc đã trao đổi, nguồn nhận xét và giới hạn rõ.",
+      "undo": "Nếu có dấu không thoải mái thì dừng thử. Xem lại đề và cách phân câu, không ép hoàn tất một take."
+    }
+  ],
+  "checkpoint": "Khi hạ toàn bài để cứu một nốt đỉnh, câu nào có nguy cơ bị đẩy ra khỏi giới hạn phía dưới?",
+  "compare": "Cân mức hai bản, đặt cùng lời ở mỗi mốc và kiểm lần điệp khúc cuối. Dừng ở đề xuất tạm nếu chưa có xác nhận từ chính người hát.",
+  "vary": "Giữ tông nhưng thử phân chia lại phần đáp hoặc thay giới hạn đỉnh khi đề cho phép, ghi phần ý nghĩa cần bảo vệ.",
+  "problems": [
+    {
+      "sign": "Chọn tông theo một nốt",
+      "test": "So tổng thời gian ở vùng lặp và khoảng nghỉ qua cả bài.",
+      "remedy": "Bổ sung câu ở lâu và câu thấp làm đối chứng trước khi chốt."
+    },
+    {
+      "sign": "MIDI có quá nhiều nốt cùng lúc",
+      "test": "Kiểm số track, kênh và các nốt giữ chồng trong Piano roll.",
+      "remedy": "Xuất riêng đường hát dự kiến, ghi thời lượng chưa rõ khi thiếu lệnh kết nốt."
+    },
+    {
+      "sign": "Bản thay thế nghe giống nhau về độ dễ",
+      "test": "Kiểm nốt thực đã dịch và hỏi có giọng thật nào xác nhận chưa.",
+      "remedy": "Ghi hai phương án còn khả thi trên giấy và giới hạn chưa kiểm. Không khẳng định vừa giọng."
+    }
+  ],
+  "hints": [
+    "Bạn đang đo cực trị hay phần phải lặp lâu?",
+    "Đặt cạnh nhau lần chạm cao ngắn với câu kéo dài gần đó.",
+    "Tách lead, ghi ba câu thấp, cao, ở lâu rồi dịch một bản sao và kiểm cả giới hạn dưới."
+  ],
+  "assignment": "Đề xuất tông cho một lead cụ thể bằng hai phương án. Lập bản đồ ba câu, nêu đánh đổi của phần thấp với phần lặp lâu và phân biệt giới hạn tự đặt với ý kiến của người hát.",
+  "output": "Lưu hai phiên và bảng ba vùng, ghi rõ có hay không ý kiến người diễn. Chỉ đính kèm dữ liệu được phép dùng.",
+  "evidence": [
+    "Hai tông, giới hạn và nguồn giới hạn",
+    "Ba câu, thời lượng hoặc độ lặp và phần đổi ở đệm",
+    "Đề xuất, phần chưa xác nhận và cách thử tiếp"
+  ],
+  "marker": "Mốc nghe · câu thấp, đỉnh ngắn và vùng hát lặp lâu",
+  "measure": "keys",
+  "media": "optional",
+  "required": [],
+  "limit": "Độ dài lệnh MIDI không đo hơi, cường độ hát hay sự thoải mái. Không dùng bài để xác định loại giọng hay sức khỏe.",
+  "recheck": "So lại lần điệp khúc cuối với đầu trong hai tông, kiểm đường thấp và hỏi ý kiến người diễn nếu điều kiện cho phép.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc vùng dùng thực",
+      "levels": [
+        "Chỉ xem đỉnh",
+        "Ghi hai cực",
+        "Có ba mốc kèm thời lượng hoặc độ lặp",
+        "Tách đúng bè chính và xử lý dữ liệu thời gian thiếu"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn của đề xuất",
+      "levels": [
+        "Khẳng định hát được từ MIDI",
+        "Biết cần thử",
+        "Phân biệt dự kiến và ý kiến thật, nêu đánh đổi",
+        "Đổi phương án khi giới hạn dưới trở thành vấn đề"
+      ]
+    }
+  ],
+  "recall": "Đổi sang một giới hạn giả định hẹp hơn ở phần thấp, dán nhãn bài toán dự kiến. So hai tông ở ba câu và nêu phần đệm cần sửa.",
+  "week": "Chọn một bài có điệp khúc cuối kéo dài hơn các lần trước. Kiểm hai phương án cả khi giữ tông và khi cân nhắc đổi tông cuối, ghi độ lặp, giới hạn thấp và điều cần hỏi người hát.",
+  "onward": "A02.08 kiểm phần đệm có còn dùng được sau khi chuyển tông cho giọng.",
+  "source": "Khái niệm âm vực và tessitura đối chiếu nghiên cứu Tessa về phân bố thời lượng cao độ. Sổ chỉ cung cấp dữ liệu lệnh MIDI do người học chọn.",
+  "review": "Không suy sức hát từ cực trị, không ép người hát thử ngoài vùng họ chọn.",
+  "version": 91
+}

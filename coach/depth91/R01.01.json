@@ -1,0 +1,103 @@
+{
+  "id": "R01.01",
+  "problem": "Bạn nhận dòng “muốn gần nhưng lớn”. Vặn giọng lên có thể khiến nền lép đi mà người đặt bài vẫn thấy xa. Trước khi động vào mix, bạn cần biết gì?",
+  "input": "Một đoạn tự làm có đường chính và nền, kèm lời nhắn mô phỏng dành cho người nghe tai nghe. Ghi rõ là bài tập, chưa có khách hàng.",
+  "alternative": "Chưa có giọng thì dùng câu đàn tự chơi, thử nghe đầu âm thay chữ. Nếu chỉ có bản tổng, đánh dấu chi tiết không thể cô lập.",
+  "minutes": [
+    4,
+    9,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.09",
+      "why": "Biến tính từ thành hành động nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.10",
+      "why": "Phân biệt độ gần với lực của cả bài.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi nói “lớn”, người nghe muốn tăng mức, mở không gian hay đặt điệp khúc cao hơn về cảm xúc?",
+  "explain": "Brief là thỏa thuận về mục đích, giới hạn và thứ cần giao. Tính từ giúp mở cuộc nói chuyện. Một phép thử có thể bác bỏ cách bạn hiểu nó trước khi mất công sửa.",
+  "principles": [
+    "Ghi nguyên lời nhắn trước khi diễn giải. Trong cột kế ghi ai nghe, ở đâu và việc họ cần làm.",
+    "Tiêu chí hữu ích có mốc, điều kiện, dấu muốn nghe và dấu phải xem lại. Đánh dấu giả định cho đến khi có trả lời."
+  ],
+  "example": "Trong ví dụ “sáng nhưng êm”, người phối thử xem có nghe phần cuối tiếng khi mở nhỏ và có phải giảm mức ở nguyên âm lớn hay không. Nghe rõ đuôi nhưng vẫn muốn vặn nhỏ ở đỉnh thì mục tiêu thứ hai còn mở. Hỏi về đỉnh trước khi tăng cả vùng cao.",
+  "exception": "Nếu người gửi ghi rõ hai tệp và hạn, giữ nguyên dữ kiện đó. Không biến số tệp thành vấn đề thẩm mỹ cần đoán.",
+  "steps": [
+    {
+      "action": "Kéo chọn trong Playlist từ cuối câu nhỏ qua đầu đoạn mở. Ghi hai cách hiểu cho từng tính từ và đánh dấu phần lời nhắn thực sự xác nhận.",
+      "check": "Đổi cách hiểu sẽ làm thay đổi ít nhất một việc cần nghe.",
+      "undo": "Nếu cả hai chỉ dẫn tới tăng fader, thử đặt một cách hiểu vào vai nền."
+    },
+    {
+      "action": "Phát lại ở một mức cố định, thử tắt lớp phụ rồi trả lại. Viết câu hỏi đưa ra hai lựa chọn có hệ quả khác nhau.",
+      "check": "Dù chưa có trả lời vẫn biết thử gì trước và hoãn gì.",
+      "undo": "Nếu không nghe khác, chuyển tới chỗ nền thật sự đổi, hoặc giữ trạng thái chưa phân biệt."
+    }
+  ],
+  "checkpoint": "Có thể kiểm hai tiêu chí ở cùng mốc mà một cái đạt, một cái chưa đạt không?",
+  "compare": "So hai cách diễn giải trên cùng đoạn. Chọn giả định tạm ít tốn sửa nhất và nêu tín hiệu sẽ khiến bạn bỏ nó.",
+  "vary": "Đổi từ tai nghe sang nghe nền trong phòng, xem câu hỏi nào phải đổi trước.",
+  "problems": [
+    {
+      "sign": "Hai tiêu chí cùng nói to hơn",
+      "test": "Hạ mức nghe cả đoạn và xem cả hai có cùng mất ý nghĩa không.",
+      "remedy": "Tách vị trí người kể khỏi quan hệ giữa hai đoạn, thử lại từng việc."
+    },
+    {
+      "sign": "Sổ ghi đã duyệt dù không có ai trả lời",
+      "test": "Tìm câu gốc chứa quyết định đó.",
+      "remedy": "Chuyển về dự kiến, ghi mốc cần xác nhận trước khi làm tiếp."
+    }
+  ],
+  "hints": [
+    "Ai dùng bản này?",
+    "Chỉ vào một chỗ nghe được mỗi tính từ.",
+    "Viết câu hỏi mà hai câu trả lời sẽ khiến bạn sửa hai lớp khác nhau."
+  ],
+  "assignment": "Giải nghĩa đề mô phỏng “gần nhưng lớn” cho một đoạn khác của bạn. Đặt hai tiêu chí có thể kiểm riêng, thử nghe rồi ghi một câu hỏi có thể đổi hướng làm.",
+  "output": "Lưu phiếu nhận đề gắn mã đoạn, giữ bản nghe trên máy.",
+  "evidence": [
+    "Lời gốc, người nghe và phần tự giả định",
+    "Hai tiêu chí, dấu bác bỏ và kết quả thử",
+    "Câu hỏi và quyết định chờ"
+  ],
+  "marker": "Mốc nghe · điểm có thể đạt một yêu cầu nhưng trượt yêu cầu kia",
+  "media": "none",
+  "required": [],
+  "limit": "Phiếu cho thấy cách bạn hiểu đề. Chỉ người giao việc mới xác nhận được ý định của họ.",
+  "recheck": "Đọc lại riêng lời gốc rồi kiểm câu nào trên phiếu đang thêm một cam kết.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Tách cam kết và suy diễn",
+      "levels": [
+        "Kể lại bằng tính từ",
+        "Nêu được người nghe",
+        "Phân biệt lời gốc, giả định và câu phải hỏi",
+        "Phát hiện giả định thay đổi khi đổi bối cảnh"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm nghĩa bằng tai",
+      "levels": [
+        "Chỉ có thông số",
+        "Có mốc nghe chung",
+        "Hai tiêu chí có thể trượt độc lập",
+        "Sửa cách hiểu khi gặp một đoạn phản bác"
+      ]
+    }
+  ],
+  "recall": "Nhận đề “dịu mà vẫn có lực” cho đoạn kết khác. Viết hai tiêu chí và một câu hỏi sau khi kiểm ở mức nhỏ.",
+  "week": "Nhạc nền cần “có mặt nhưng đừng lấn lời nói”. Thử với chính lời đọc của bạn, ghi hai tiêu chí và phần cần hỏi người dựng.",
+  "onward": "Ở R01.02, cùng lời nhắn sẽ có hai cách mở khi người nghe đến từ hai hoàn cảnh khác nhau.",
+  "source": "Tình huống giả định phục vụ học nghề, đối chiếu trên âm thanh bạn có quyền dùng.",
+  "review": "Bài đánh giá cách nhận yêu cầu còn thiếu, không tự điền lời phê duyệt.",
+  "version": 91
+}

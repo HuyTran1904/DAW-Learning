@@ -103,9 +103,9 @@ def create_app(path: Path) -> FastAPI:
                     limit=512*1024
             if request.url.path.startswith("/api/v1/studies/") or request.url.path=="/api/v1/self/groove":
                 limit=1024*1024
-            if request.url.path=="/api/v1/clap/take":
+            if request.url.path in {"/api/v1/clap/take", "/api/v1/self/keys"}:
                 limit=512*1024
-            if request.url.path in {"/api/v1/clap/wave", "/api/v1/self/wave"}:
+            if request.url.path in {"/api/v1/clap/wave", "/api/v1/self/wave", "/api/v1/self/spectrum", "/api/v1/self/levels"}:
                 limit=MAX_UPLOAD_BYTES
             if request.url.path in {"/api/v1/songs", "/api/v1/self/save"}:
                 limit=256*1024

@@ -1,0 +1,121 @@
+{
+  "id": "A05.03",
+  "problem": "Điệp khúc dày hơn nhưng nghe như hai lần phát âm ở đầu mỗi chữ. Căn phần nào và nên để khác phần nào?",
+  "input": "Một giọng chính và một lượt diễn độc lập cùng đường chính. Chọn mốc âm đầu, thân ngân và phụ âm kết.",
+  "alternative": "Có thể tự đọc hai lượt hoặc dùng hai lượt lead tự chơi để tập căn. Nếu chỉ có một tệp, thử bản sao làm đối chứng và lưu nháp, chưa có bằng chứng bè đôi thật.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.07",
+      "why": "Căn lúc nhận ra âm tiết.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.02",
+      "why": "Chọn phần diễn cần bảo vệ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.07",
+      "why": "Kiểm khi gộp mono.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu sao chép một tệp và giữ nguyên mọi thông số, bạn nghe được lượt diễn thứ hai hay chỉ thấy lớn hơn?",
+  "explain": "Bè đôi là một lượt diễn khác hỗ trợ cùng đường chính. Hai tín hiệu giống hệt, cùng mức, cùng thời điểm và cùng đường cộng tuyến tính chỉ tăng biên độ. Không có thêm khác biệt diễn.",
+  "principles": [
+    "Lệch ở âm đầu dễ lộ hai lần phát âm. Một chút khác biệt trong phần ngân có thể tạo độ dày. Căn theo chức năng từng phần trước khi cân nhắc dời cả câu.",
+    "Hai lượt có thể nhả khác lúc. Chú ý cả âm cuối trước khoảng nghỉ. Nếu chữ đuôi còn treo, căn mỗi đầu sẽ không giải quyết được."
+  ],
+  "example": "Bè đôi vào sau một chút ở âm xát rồi nhập thân tốt. Kéo toàn bộ lượt cho khớp âm đầu lại làm nguyên âm vội. Trả về và thử giảm đúng phần xát ở bè đôi, giữ phần ngân để so.",
+  "exception": "Khi hai giọng cố ý diễn như một đám đông, độ phân tán là đặc điểm chính. So với mục tiêu gần gũi trước khi xóa mọi khác biệt.",
+  "steps": [
+    {
+      "action": "Đặt hai take vào hai đường riêng trên Playlist. Chọn giọng dẫn theo ý định, nghe solo từng lượt và đánh dấu ba phần của một chữ.",
+      "check": "Biết khác biệt ở đầu, thân hay lúc dứt.",
+      "undo": "Nếu chỉ là bản sao, tìm lượt khác hoặc ghi thiếu trước khi tự chấm phần diễn đôi."
+    },
+    {
+      "action": "Giữ giọng chính, hạ bè đôi rồi đưa dần vào. Tạo A chưa căn và B chỉ xử lý một phần phụ âm hoặc điểm dứt của bè phụ.",
+      "check": "Không mất nguyên âm và điểm đổi chữ còn tự nhiên.",
+      "undo": "Nếu mép lộ, mở rộng phần lấy đà hoặc chọn cách giảm mức cục bộ thay vì cắt bỏ."
+    },
+    {
+      "action": "Nghe cùng nhạc ở stereo và mono, tắt bè đôi rồi trả lại ở mức tổng gần nhau.",
+      "check": "Có thể nói điều gì dày hơn và giọng chính còn gần không.",
+      "undo": "Nếu chỉ thấy rộng khi tách hai bên, thử đưa về giữa để kiểm phụ âm trùng."
+    }
+  ],
+  "checkpoint": "Bạn còn nghe hai lượt khi phần đầu rõ hơn nhưng đuôi vẫn tắt hai lần không?",
+  "compare": "So cặp có cùng hai take, trước và sau căn. Lấy bản chỉ giọng chính làm mốc thứ ba. Bỏ bè phụ ở vùng làm mất nét nếu lợi ích không lặp lại.",
+  "vary": "Chỉ giữ bè đôi từ nửa sau câu. So thời điểm người nghe bắt đầu thấy thay đổi khoảng cách.",
+  "problems": [
+    {
+      "sign": "Đầu chữ vẫn đúp dù hai mép khớp",
+      "test": "Tìm âm đầu thực sau phần im hoặc hơi của mỗi tệp.",
+      "remedy": "Sửa đúng vùng phát âm bè phụ và nghe lại thân."
+    },
+    {
+      "sign": "Mono nghe mỏng bất thường",
+      "test": "Kiểm có dùng bản sao trễ thay lượt thật, rồi tắt từng hiệu ứng mở rộng.",
+      "remedy": "Trở về hai lượt chưa mở rộng và thử vai hẹp hơn, giữ hướng ít tổn thất."
+    },
+    {
+      "sign": "Khớp từng chữ nhưng mất tự nhiên",
+      "test": "Nghe lại hai lượt chưa chỉnh qua một câu dài.",
+      "remedy": "Trả sai khác ở phần ngân, giữ chỉnh sửa nơi thực sự khó hiểu."
+    }
+  ],
+  "hints": [
+    "Bạn nghe hai lần ở đầu hay cuối?",
+    "Nơi hai lượt cùng có ích nằm ở đâu?",
+    "Giữ thân và chỉ giảm phụ âm phụ trên một chữ thử."
+  ],
+  "assignment": "Căn hai lượt riêng cùng đường chính cho một đoạn đông. So bản chưa căn với bản sửa cục bộ, dùng giọng đơn làm mốc. Bảo vệ một sai khác muốn giữ và một chỗ cần thu gọn qua mono và stereo.",
+  "output": "Nộp hai WAV cùng vùng có cả hai lượt. Ghi nơi lưu từng take, bản đơn và phần chưa thể xác nhận nếu dùng nhạc cụ.",
+  "evidence": [
+    "Nguồn hai lượt và lựa chọn giọng chính",
+    "Đầu, thân, đuôi trước sau",
+    "Tắt bè, gộp và quyết định giữ sai khác"
+  ],
+  "marker": "Mốc nghe · lúc có nguy cơ đúp chữ và phần ngân muốn bảo vệ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai tệp xuất khác nhau không chứng minh đã thu hai lượt. Hai lead nhạc cụ giúp tập căn nhưng không xác nhận độ rõ phụ âm.",
+  "recheck": "Nghe bản B nhỏ ở giữa rồi tắt bè phụ. So phần mất đi với lần nghe A ở cùng độ lớn cảm nhận.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ giọng chính làm mốc",
+      "levels": [
+        "Nhân đôi cùng tệp rồi gọi là take mới",
+        "Phân biệt được hai lượt",
+        "Căn phần cần thiết trên bè phụ và kiểm cả ba phần",
+        "Đổi câu, tìm được trường hợp nên giảm mức thay vì dời"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Tách độ dày khỏi đúp chữ",
+      "levels": [
+        "Chọn theo độ lớn",
+        "Nghe lỗi khi solo",
+        "So với giọng đơn và nghe qua mono, stereo trong nền",
+        "Đổi mật độ, xác định khi nào bỏ bè giúp giữ khoảng cách"
+      ]
+    }
+  ],
+  "recall": "Thử bè đôi chỉ ở nửa sau câu mới. Nộp trước và sau chỉnh, so mốc vào với giọng đơn.",
+  "week": "Dùng đoạn đổi từ lời ngắn sang ngân dài. Nộp hai lượt ghép trước và sau xử lý, bảo vệ chỗ cần khác và chỗ cần nhập.",
+  "onward": "A05.04 thêm một đường cao độ khác, kiểm cả nghĩa lời lẫn hòa âm.",
+  "source": "Hai lượt diễn độc lập do người học có quyền sử dụng, hoặc bài tập thay thế có ghi giới hạn.",
+  "review": "Kiểm xuất xứ lượt trước khi gọi là bè đôi. Đừng coi căn càng sát càng đạt.",
+  "version": 91
+}

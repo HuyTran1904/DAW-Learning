@@ -11,6 +11,9 @@ def test_no_call_when_disabled(tmp_path:Path)->None:
 
 @pytest.mark.parametrize("fault",["empty","tag","bad","timeout","stale","partial"])
 def test_never_label_unverified_as_ai(tmp_path:Path,monkeypatch:pytest.MonkeyPatch,fault:str)->None:
+    # Exercise only the injected in-process client, even on an offline PC.
+    # A global opt-out would skip the simulated mid-request source removal.
+    monkeypatch.delenv("DAW_DISABLE_LOCAL_MODEL", raising=False)
     from coach import knowledge as kb
     q=Question(question="Hợp âm D9 gồm những nốt gì?",local=True,guided=True,device="cpu")
     class Broken(LocalOllama):

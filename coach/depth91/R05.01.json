@@ -1,0 +1,108 @@
+{
+  "id": "R05.01",
+  "problem": "Bạn có ba bài riêng, cùng tên thể loại nhưng ghép lại nghe như ba người kể chuyện khác nhau. Điều gì khiến người nghe muốn đi tiếp từ bài này sang bài kia?",
+  "input": "Ba tác phẩm độc lập của bạn, có mã dự án, bản nghe và ghi chú ban đầu. EP ở đây là tập ngắn gồm ít nhất ba tác phẩm.",
+  "alternative": "Nếu chưa có ba bài hoàn thiện, có thể tập nhận xét với ba ý riêng. Ghi rõ đang thử bằng đoạn và giữ nháp cho tới khi đủ tác phẩm, không nhân bản một bài.",
+  "minutes": [
+    4,
+    10,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.01",
+      "why": "Theo dõi hành trình của từng tác phẩm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.01",
+      "why": "Gọi tên đặc điểm nghe được.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.01",
+      "why": "Tìm lại nguồn dùng được.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ hết tựa bài và hình ảnh, hai chi tiết nào vẫn khiến bạn tin ba người kể đang ở cùng một thế giới?",
+  "explain": "Một tuyên bố nghệ thuật nói bạn muốn ai nghe, trải nghiệm gì và bằng lựa chọn âm nhạc nào. Nó hữu ích nếu giúp bạn loại một cách nối không hợp và giữ một khác biệt có chủ đích.",
+  "principles": [
+    "Tìm quan hệ nghe lặp lại thay cho cùng một đồ vật. Chẳng hạn cách nền lùi khi lời đến và cách đuôi câu để lại khoảng chờ. Mỗi nhận định cần mốc ở từng bài.",
+    "Viết thêm giới hạn của ý chung. Nếu buộc cả ba bài cùng mở, cùng lên và cùng kết, vai trò riêng có thể mất."
+  ],
+  "example": "Ví dụ ba tác phẩm đều cho phần dẫn đứng một mình trước khi cả nhóm vào. Bài cuối đảo lại, nhóm rút đi để còn tiếng chính. Người biên tập giữ cách đảo vì nó cùng đặt trọng tâm vào khoảnh khắc còn một tiếng nhưng làm rõ kết thúc.",
+  "exception": "Một bài có thể được giữ để phá quy luật. Ghi vị trí phá, mục đích và cách đưa người nghe trở lại, thay vì sửa mô tả quá rộng để mọi ứng viên đều khớp.",
+  "steps": [
+    {
+      "action": "Nhập ba bản stereo lên các track riêng trong Playlist, giữ tốc độ gốc. Che tên, nghe một đoạn mở và kết mỗi bài. Ghi hành động của vai chính và một đặc tính nền.",
+      "check": "Có hai dấu cụ thể có thể tìm lại ở cả ba, hoặc một ngoại lệ được khoanh rõ.",
+      "undo": "Nếu chỉ ghi nhãn phong cách, thử gõ lúc các vai nhường nhau thay vì gọi tên tiếng."
+    },
+    {
+      "action": "Viết một câu về người nghe và ý chung. Phát hai điểm nối, thử bỏ tạm bài giữa. Ghi một điều phải để riêng cho từng bài.",
+      "check": "Nêu được điều mất khi bỏ một bài và điều sẽ hỏng nếu ép ba bài giống nhau.",
+      "undo": "Nếu bỏ đi không mất gì, đánh dấu ứng viên cần xét lại ở bước chọn bài."
+    }
+  ],
+  "checkpoint": "Bạn sẽ dùng câu tuyên bố này để từ chối thay đổi cụ thể nào?",
+  "compare": "Đọc câu chủ đích sau khi nghe không nhìn tên, dò sáu mốc cho hai dấu chung. Sửa tuyên bố khi bằng chứng phản bác, giữ một khoảng khác biệt có lý do.",
+  "vary": "Giả định người nghe chỉ chú ý tới cách kể bằng nhạc cụ. Tìm bằng chứng khác không phụ thuộc lời.",
+  "problems": [
+    {
+      "sign": "Ba bài chỉ chung một preset",
+      "test": "Ngân câu chính và gõ chỗ ngắt, bỏ qua tên tiếng.",
+      "remedy": "Tìm quan hệ phân vai khác. Nếu chưa thấy, cân nhắc thay ứng viên thay vì nhận xét chung chung."
+    },
+    {
+      "sign": "Tuyên bố đúng với mọi bài",
+      "test": "Thử áp nó cho một tác phẩm ngoài nhóm hoặc một cách kết đối lập.",
+      "remedy": "Viết rõ chi tiết nào sẽ không phù hợp và kiểm lại với bài lệch nhất."
+    }
+  ],
+  "hints": [
+    "Bạn muốn ai ở lại qua cả ba bài?",
+    "Nếu tắt hình, dấu nào trở lại?",
+    "Ghi cách nền nhường vai chính lúc đầu và cuối trước khi gọi tên màu chung."
+  ],
+  "assignment": "Nhận diện hai quan hệ nghe liên kết ba tác phẩm của bạn và một ngoại lệ. Viết một câu chủ đích cho người nghe cụ thể, nêu giới hạn giúp từng bài còn riêng và một quyết định câu ấy làm thay đổi.",
+  "output": "Lưu câu chủ đích, ba mã tác phẩm và bảng hai dấu nghe theo từng bài.",
+  "evidence": [
+    "Người nghe, chủ đề và câu chủ đích",
+    "Ba mã cùng hai dấu có mốc mỗi bài",
+    "Ngoại lệ, giới hạn và quyết định biên tập"
+  ],
+  "marker": "Mốc nghe · chỗ bài lệch nhất vẫn còn hoặc cố tình phá liên hệ",
+  "media": "none",
+  "required": [],
+  "limit": "Tự nghe không thay cho phản ứng của nhóm người nghe dự kiến. Ba ý nháp chưa phải một EP hoàn thiện.",
+  "recheck": "Đảo thứ tự ba đoạn, dò hai dấu không đọc tên rồi xem có còn bảo vệ được ngoại lệ không.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe ra quan hệ",
+      "levels": [
+        "Chỉ nêu nhãn",
+        "Có chi tiết ở một bài",
+        "Đối chiếu hai dấu qua ba bài, chỉ rõ ngoại lệ",
+        "Tìm được liên hệ khác khi bỏ một loại tín hiệu"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Chủ đích có sức chọn",
+      "levels": [
+        "Lời giới thiệu chung",
+        "Có đối tượng chưa có giới hạn",
+        "Câu chủ đích giúp giữ hoặc loại một thay đổi",
+        "Đổi đối tượng vẫn nêu được điều không nên đồng nhất"
+      ]
+    }
+  ],
+  "recall": "Nghe lại ba phần giữa thay phần mở. Viết câu chủ đích không dùng tên thể loại, tìm hai dấu cùng ngoại lệ mới.",
+  "week": "Đổi người nghe cho một bộ ba trong kho cá nhân. Lập tiêu chí liên kết khác, đối chiếu mốc và xem tác phẩm nào không còn hợp.",
+  "onward": "R05.02 thử hai cách chọn bài và kiểm dự án gốc để tránh đếm phiên bản thành tác phẩm.",
+  "source": "Ba ý riêng hoặc tác phẩm tự hoàn thành có mã nguồn. Không dùng album ngoài làm điều kiện học.",
+  "review": "Kiểm khả năng tìm dấu có phản ví dụ. Câu giới thiệu đẹp chưa chứng minh bộ ba có liên hệ.",
+  "version": 91
+}

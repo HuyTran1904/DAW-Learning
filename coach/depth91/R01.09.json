@@ -1,0 +1,103 @@
+{
+  "id": "R01.09",
+  "problem": "Còn một buổi, trong danh sách vừa có tiếng lấy hơi hơi lớn vừa có bản giao bị cắt mất chữ cuối. Việc nào có thể hoãn và khi nào phải báo chưa giao được?",
+  "input": "Bản thử có điểm vào, câu cần rõ và phần đuôi. Đặt hạn một buổi theo thời gian đã đo. Lập ba thẻ việc gồm một điều kiện giao, một lỗi nghe và một ý muốn thử.",
+  "alternative": "Nếu bản của bạn chưa có lỗi, trên bản sao cố tình chọn thiếu vùng cuối để kiểm. Ghi rõ lỗi tự tạo và không dùng tệp này làm bản giao.",
+  "minutes": [
+    3,
+    10,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.05",
+      "why": "Tính quỹ sửa sau khi giữ lượt kiểm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.08",
+      "why": "Tách việc bắt buộc khỏi sửa lan.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu một lần xuất lại chiếm hết thời gian còn lại, bạn có đủ căn cứ để hứa giao một tệp chưa mở không?",
+  "explain": "Ưu tiên bằng hậu quả nếu không làm. Nhầm phiên bản, thiếu nguồn được phép dùng hoặc mất phần bắt buộc có thể khiến gói không dùng được. Lựa chọn màu phụ thường có thể chờ.",
+  "principles": [
+    "Trừ thời gian kiểm và một đường lui trước khi xếp việc. Việc bắt buộc vượt quỹ thì phải báo nguy cơ lỡ hạn.",
+    "Thử phân biệt tệp hỏng do vùng xuất với nguồn vốn đã thiếu. Chi phí khắc phục và việc cần hỏi khác nhau."
+  ],
+  "example": "Trong ca tập, tệp thiếu chữ cuối nhưng phát trong Song vẫn đủ. Mốc chọn kết thúc ngay giữa chữ. Người phối trả vùng chọn, hoãn thêm bè và nhập lại bản xuất. Chỉ khi đầu, chữ cuối và đuôi đều đúng mới ghi đạt phần đó.",
+  "exception": "Một tiếng nhỏ vẫn có thể là tín hiệu vào của nghệ sĩ. Nếu đề bắt buộc tín hiệu này, không xếp nó cuối chỉ vì nhỏ.",
+  "steps": [
+    {
+      "action": "Đặt dự án và tệp thử cạnh nhau ở cùng điểm gốc trong phiên kiểm, chỉ bật một bản mỗi lượt. Ghi nơi bắt đầu khác.",
+      "check": "Biết lỗi nằm trong nhạc, sau lúc xuất hay chưa phân biệt được.",
+      "undo": "Nếu không nghe khác, rà đúng tên và thử vùng cuối bằng mắt lẫn tai, giữ kết luận có giới hạn."
+    },
+    {
+      "action": "Đánh dấu việc chặn giao, việc cải thiện và việc tùy chọn. Từ đồng hồ tính quỹ rồi sửa việc chặn trên nhánh riêng. Kéo bản mới vào phiên trống.",
+      "check": "Có số phút còn lại sau kiểm và bằng chứng tại điểm lỗi.",
+      "undo": "Nếu vẫn hụt, dừng biến thể phụ. Ghi phương án lùi về bản đủ chuẩn nếu có hoặc đề nghị gia hạn."
+    }
+  ],
+  "checkpoint": "Nếu đã sửa được chữ cuối mà chưa rõ quyền một nguồn, có thể ghi sẵn sàng phát hành không?",
+  "compare": "Nghe cả trước và sau chỗ lỗi, kiểm đầu, đuôi và mã. So với lịch khi hoãn việc phụ. Chọn giao thử nội bộ hay giữ lại theo điều kiện chưa đạt.",
+  "vary": "Đổi giả định để bản phụ trở thành bản duy nhất người nhận dùng được. Xếp lại việc với cùng quỹ.",
+  "problems": [
+    {
+      "sign": "Sửa nhiều lần vẫn hụt",
+      "test": "Nghe câu trong dự án trước điểm kết và rà đuôi hiệu ứng với vùng được chọn.",
+      "remedy": "Nếu nguồn đã thiếu, tìm bản đủ trước khi xuất lại. Nếu chỉ sai vùng, sửa vùng và nghe đến im."
+    },
+    {
+      "sign": "Càng làm càng thiếu thời gian",
+      "test": "So lần xuất thật với ước lượng và đếm vòng chỉnh không có tiêu chí dừng.",
+      "remedy": "Khóa việc thêm mới, tính lại lượt bắt buộc và ghi rõ nếu không thể kịp."
+    }
+  ],
+  "hints": [
+    "Bỏ việc nào sẽ khiến người nhận không dùng được?",
+    "Lỗi có sẵn trước khi xuất không?",
+    "Giữ chỗ cho lượt mở cuối và thử bỏ toàn bộ việc trang trí khỏi lịch."
+  ],
+  "assignment": "Tìm một lỗi chặn giao ở bản thử, xác định nguyên nhân và sửa trong ngân sách một buổi. Lập danh sách hoãn có lý do. Nếu thiếu giờ, ghi đúng giới hạn và phương án phục hồi.",
+  "output": "Lưu mã hai bản, thứ tự việc và kết quả mở lại đầu, câu quan trọng, đuôi.",
+  "evidence": [
+    "Hạn, quỹ thực và thứ tự theo hậu quả",
+    "Lỗi, phép phân biệt và mã bản sửa",
+    "Kết quả mở, việc hoãn và điểm phải báo"
+  ],
+  "marker": "Mốc kiểm · vị trí lỗi trước và sau xuất",
+  "media": "none",
+  "required": [],
+  "limit": "Kiểm một lỗi không chứng minh mọi nguồn đều đủ quyền hay mọi định dạng đều đạt.",
+  "recheck": "Dùng đúng tệp đã chọn trong danh sách, nhập vào dự án trống và tua qua ba mốc lần nữa.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm lỗi chặn giao",
+      "levels": [
+        "Chỉ ghi đang gấp",
+        "Nêu được lỗi",
+        "Phân biệt nguồn và xuất, sửa và kiểm lại",
+        "Đổi cách cứu khi lỗi nằm ở nguồn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Ưu tiên theo hậu quả",
+      "levels": [
+        "Cắt luôn khâu kiểm",
+        "Có việc hoãn chưa rõ lý do",
+        "Bảo vệ việc chặn giao và nêu giới hạn giờ",
+        "Biết dừng khi không còn phương án kịp và đúng"
+      ]
+    }
+  ],
+  "recall": "Giả sử chỉ còn một lần xuất. Chẩn đoán một điểm đầu bị mất, thử trước trong dự án và chọn đường lui nếu tệp sai.",
+  "week": "Bản nghe phụ trở thành bản dùng chính ở dự án khác. Tìm lỗi khiến bản đó chưa dùng được, sửa và lập lại danh sách hoãn với nửa buổi.",
+  "onward": "R01.10 kết hợp cách cắt phạm vi này với quyết định làm bản định hướng.",
+  "source": "Tệp thử và giờ tự đo. Mọi lỗi chủ động chỉ đặt trên bản riêng.",
+  "review": "Bài xét cả lúc cần dừng. Không thưởng việc đánh dấu hoàn thành một tệp chưa kiểm.",
+  "version": 91
+}

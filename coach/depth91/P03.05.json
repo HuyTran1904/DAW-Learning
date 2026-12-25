@@ -1,0 +1,107 @@
+{
+  "id": "P03.05",
+  "problem": "Tên mẫu 808 ghi một nốt, nhưng khi bấm đúng phím ấy bạn lại nghe chênh với nền. Đầu gõ, đuôi hay ánh xạ phím đang đánh lừa tai?",
+  "input": "Bản sao kênh Sampler chứa một mẫu 808 có quyền dùng, một tiếng phím làm chuẩn, một chỗ đổi nền.",
+  "alternative": "Không có 808, dùng tiếng trầm có phần đầu lướt và đuôi rõ. Không có bộ dò thì so xen kẽ với phím. Chưa có nguồn phù hợp thì chỉ tập quy trình dò ở P03.01.",
+  "minutes": [
+    6,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.01",
+      "why": "Chọn vùng nghe cao độ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Đọc nhãn phím và quãng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nốt gốc trong Sampler có tự phát hiện tần số thật của phần âm đang ngân không?",
+  "explain": "Nó đặt quan hệ giữa phím và cách phát mẫu. Phải xác định riêng âm đang có ở tốc độ và cao độ tham chiếu rồi mới kiểm ánh xạ.",
+  "principles": [
+    "Trong bài, 808 chỉ tiếng trầm có thể vừa tạo cú đánh vừa mang cao độ kéo dài. Đầu có thể lướt nhanh, vì vậy nhiều lần dò ở đầu chưa chắc cho nốt nền.",
+    "Phím gốc của mẫu là phím dùng làm mốc chuyển cao độ. Nó khác gốc của hợp âm và âm chủ của bài. Khi đặt lại mốc, những lệnh cũ trên kênh có thể phát ra nốt khác."
+  ],
+  "example": "Đuôi khớp một phím sáng nhưng kênh đang phát cao độ ấy ở phím khác. Trên bản sao, đặt phím gốc theo nốt tự nhiên đã dò khi không có dịch cao độ phụ. Kiểm lại phím đó và phím thứ hai, nếu cả hai khớp mới thử trong nền.",
+  "exception": "Đuôi vẫn trượt hoặc nằm giữa hai phím thì chỉ đổi tên phím gốc chưa giải quyết được lệch nhỏ. Không ép nhãn duy nhất khi mẫu không có phần đứng.",
+  "steps": [
+    {
+      "action": "Trong Sampler trên bản sao ghi phím gốc, các chỉnh Pitch và điều khiển lướt. Nghe ở phím gốc khi đã loại trừ dịch phụ trên bản thử. So đầu và hai vị trí ở đuôi với phím chuẩn.",
+      "check": "Ghi vị trí hai lần dò gần nhau và quãng tương ứng.",
+      "undo": "Nếu hai điểm khác nhau, tìm đoạn ổn định khác, không lấy trung bình cả cú lướt."
+    },
+    {
+      "action": "Ở phần bàn phím xem trước trong Miscellaneous của Sampler, nhấp phải phím muốn đặt làm gốc nếu cần. Dùng Piano roll thử phím đó và một phím khác với lực bằng nhau.",
+      "check": "Cả hai đuôi khớp phím tham chiếu tương ứng. Ghép nền và kiểm đầu với kick.",
+      "undo": "Nếu hướng dịch sai, trả phím gốc đã ghi, kiểm lại quãng, Pitch và nguồn có theo phím không."
+    }
+  ],
+  "checkpoint": "Nếu chỉ phím đầu khớp, bạn còn thiếu bằng chứng nào về cách mẫu thay đổi theo phím?",
+  "compare": "Cùng mức, cùng đoạn đuôi, thử hai phím trước sau thay đổi. Chọn dựa trên nền thực, không chỉ trên màn hình bộ dò.",
+  "vary": "Đổi sang mẫu có đuôi ngắn hơn. Xác định có đủ thông tin để gán một nốt hay chỉ dùng nó như cú gõ.",
+  "problems": [
+    {
+      "sign": "Bộ dò nhảy tên liên tục",
+      "test": "So khi tắt kick, bỏ đoạn lướt và nghe thân kéo dài.",
+      "remedy": "Nếu vẫn trôi, ghi vùng cao độ và thử mẫu ổn định hơn thay vì chỉnh từng lần nhảy."
+    },
+    {
+      "sign": "Khớp ở gốc nhưng phím khác sai",
+      "test": "Kiểm phím thứ hai có thực đổi cao độ, xem điều khiển Pitch và lớp phát chồng.",
+      "remedy": "Tắt từng biến trên bản riêng, thử lại hai phím. Trả gốc nếu nguồn không đáp ứng như dự đoán."
+    },
+    {
+      "sign": "Khớp phím mà vào nền vẫn cọ",
+      "test": "Nghe phần ngân qua lúc đổi hợp âm, so khi tắt nốt bass khác.",
+      "remedy": "Kiểm nốt đã chọn cho nền trước khi đổi ánh xạ cả kênh."
+    }
+  ],
+  "hints": [
+    "Tên tệp đang nói về đầu hay đuôi?",
+    "Dò hai điểm ở phần ngân, đối chiếu phím gốc đang đặt.",
+    "Lưu gốc, thử đặt mốc theo âm tự nhiên của mẫu rồi so hai phím với tiếng chuẩn."
+  ],
+  "assignment": "Trên mẫu trầm chưa kiểm, xác minh phím gốc bằng hai phím thử. Quyết định có chỉnh hay giữ, nêu trường hợp chưa đủ dữ kiện và kiểm một chỗ có cả kick lẫn nền.",
+  "output": "Bản nguồn không đổi và kênh thử lưu riêng, hai kết quả dò cùng thiết lập có thể trả lại.",
+  "evidence": [
+    "Phím gốc ban đầu, vùng đuôi, chỉnh cao độ phụ và hai phím đối chiếu",
+    "Quyết định ánh xạ và điều nghe khi có kick, nền"
+  ],
+  "marker": "Mốc nghe · sau đoạn lướt của 808",
+  "media": "optional",
+  "required": [],
+  "limit": "Ứng dụng không đọc Sampler. Bộ dò có thể bám họa âm hoặc nhầm quãng. Hai phím thử chỉ xác nhận vùng bạn đã kiểm.",
+  "recheck": "Đóng mở lại bản thử, kiểm hai phím ở cùng lực rồi nghe lần đổi nền trên đúng kênh.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xác minh ánh xạ",
+      "levels": [
+        "Tin tên tệp",
+        "Thử một phím",
+        "Ghi gốc và kiểm hai phím trên đuôi",
+        "Phát hiện nguồn không theo phím như dự kiến"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Gọi đúng phần âm",
+      "levels": [
+        "Gọi đầu gõ là nốt nền",
+        "Nhận ra lướt",
+        "Tách cao độ dài, gốc mẫu và vai hòa âm",
+        "Nêu được khi nào nên dừng dò"
+      ]
+    }
+  ],
+  "recall": "Kiểm một mẫu chưa ghi tên nốt, chọn hai thời điểm ở đuôi trước khi xem thiết lập rồi thử trả lại thiết lập cũ.",
+  "week": "Dùng hai tiếng trầm, một có nốt kéo dài và một chỉ có cú rơi. Phân vai cho chúng, nêu tiếng nào đủ căn cứ để chơi theo nền và kiểm tại lần đổi hợp âm.",
+  "onward": "Sau khi xác nhận nốt, kiểm hai đuôi cũ mới chồng nhau ở P03.06.",
+  "source": "Image-Line, Miscellaneous Channel Settings, Preview Keyboard và Root note của Sampler.",
+  "review": "Phím gốc không tự dò cao độ. Kiểm hai đuôi và hai phím trước khi đổi cách phát cả kênh.",
+  "version": 91
+}

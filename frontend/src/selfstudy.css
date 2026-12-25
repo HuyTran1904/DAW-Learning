@@ -180,3 +180,98 @@
   display: inline-block;
   padding: 5px;
 }
+
+.teaching nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.self .teaching button[aria-pressed="true"] {
+  background: #304d70;
+  color: #fff;
+  border-color: #89caff;
+  box-shadow: inset 0 -3px #95d9ff;
+}
+.self .teaching details,
+.self .rubric91 details {
+  padding: 10px 13px;
+  background: #172337;
+}
+.self .step91 {
+  padding: 14px 16px;
+  border-left: 3px solid #65cbb8;
+  background: #122536;
+  border-radius: 4px 12px 12px 4px;
+}
+.self .step91 strong,
+.self .step91 small {
+  color: #a4e6db;
+}
+.self .step91 p {
+  margin: 8px 0;
+}
+.self .notes91 {
+  padding: 2px 12px 10px;
+  background: #151f31;
+  border-radius: 10px;
+}
+.self .rubric91 select {
+  white-space: normal;
+}
+.self [tabindex="-1"] {
+  scroll-margin-top: 24px;
+}
+.self .teaching h2 {
+  line-height: 1.45;
+}
+
+.self .key-measurements {
+  margin-block: 12px;
+  padding: 8px 12px;
+  border: 1px solid #42536c;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.self .key-measurements select {
+  max-width: 100%;
+}
+
+.self .spectra91 { min-width: 0; margin-block: 0.6rem; }
+.self .spectra91 input { max-width: 9rem; }
+.self .spectra-scroll { overflow-x: auto; }
+.self .spectra91 table { width: 100%; font-variant-numeric: tabular-nums; text-align: left; font-size: 0.875rem; }
+.self .spectra91 :is(td,th) { padding: 0.35rem; white-space: nowrap; }
+.self .spectra91 meter { display: block; width: 100%; height: 0.45rem; }
+
+.self .spectra91 .three-marks td span { display: block; }
+.self .spectra91 .three-marks th { white-space: normal; overflow-wrap: anywhere; }
+.self .spectra91 .three-marks { table-layout: fixed; }
+.self .spectra91 .three-marks meter { min-width: 0; }
+.self .spectra91 .three-marks td { white-space: normal; overflow-wrap: anywhere; }
+
+.self .wave-edges91 { display: block; line-height: 1.6; margin-top: 0.4rem; }
+
+.self .listen91 { margin-block: .6rem; background: #142338; padding: .6rem .9rem; border: 1px solid #3e536f; border-radius: .7rem; }
+.self .listen91 summary { color: #c6e4ff; font-weight: 600; cursor: pointer; }
+.self .listen91 .snav { margin: .55rem 0; }
+.self .listen91 input[type=range] { accent-color: #83d8cb; min-height: 24px; }
+.self .listen91 button[aria-pressed=true] { background: #294761; border-color: #98dcff; box-shadow: inset 0 -3px #95d9ff; }
+
+.self .wave-picker91 { position: relative; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; cursor: pointer; border-radius: .6rem; padding: .5rem 0; }
+.self .wave-picker91 span { display: inline-block; color: #d7eeff; background: #20374f; padding: .7rem 1rem; border: 1px solid #6083a0; border-radius: .6rem; }
+.self .wave-picker91 small { overflow-wrap: anywhere; }
+.self .wave-picker91:focus-within span { outline: 3px solid #95d9ff; outline-offset: 3px; }
+.self .wave-picker91:has(input:disabled) span { color: #bec9d8; background: #273243; border-color: #536173; }
+.self .wave-picker91 input[type="file"] { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.self .listen91 .snav[role=group] { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .45rem; }
+
+.self .levels91 { padding: .75rem; margin: .75rem 0; border: 1px solid #3d556f; border-radius: .7rem; background: #172337; }
+.self .levels91 input { max-width: 9rem; }
+.self .levels91 dl div { display: flex; flex-wrap: wrap; justify-content: space-between; border-bottom: 1px solid #374a61; gap: .5rem; padding: .4rem; }
+.self .levels91 dd { margin: 0; font-variant-numeric: tabular-nums; color: #a7e0eb; }
+
+.self .manifest91 { padding: .8rem 1rem; margin-block: .9rem; background: #172337; border: 1px solid #405b76; border-radius: .7rem; overflow-wrap: anywhere; }
+.self .manifest91 summary { color: #c6e4ff; font-weight: 600; cursor: pointer; }
+.self .manifest91 li { color: #ffd6b3; }
+.self .manifest91 input { max-width: 100%; }
+.self .manifest91 button { margin: .5rem .5rem .5rem 0; }

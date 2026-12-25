@@ -1,0 +1,102 @@
+{
+  "id": "I06.01",
+  "problem": "Một chữ bật khỏi câu, nhưng hạ fader làm các chữ còn lại biến mất. Tìm đúng độ dài của vấn đề trước khi chọn cách điều khiển.",
+  "input": "Giọng hoặc nhạc cụ có câu nhẹ, điểm nhấn và phần ngân. Có thể nghe riêng nguồn và cả nhóm.",
+  "alternative": "Dùng một clip tự thu thay cho nhiều kênh. Kiểm bên trong câu, ghi chưa thử tác động của bus.",
+  "minutes": [
+    4,
+    11,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.10",
+      "why": "Nhận ra giới hạn của cân bằng tĩnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Đưa hai lần nghe về độ lớn tương đương.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đỉnh mẫu cao nhất có luôn trùng chữ khiến bạn giật mình nhất không?",
+  "explain": "Một cú ngắn có thể lên rất cao nhưng qua nhanh. Một phần ngân thấp hơn mà kéo dài vẫn có thể lấn cả lời sau.",
+  "principles": [
+    "Dynamics là cách mức âm thay đổi theo thời gian. Đường bao mức mô tả âm đi từ đầu vào phần giữ rồi tắt ra sao. Cần phân biệt biến thiên trong một tiếng, giữa các chữ và giữa hai đoạn.",
+    "Chọn phạm vi sửa theo điều lặp lại. Một đầu bật lẻ có thể chỉnh trên clip. Nếu nhiều lần hát mạnh cùng lấn, thử bộ nén. Nếu cả đoạn lùi, xem lại mức của đoạn và quan hệ với nền."
+  ],
+  "example": "Chữ đầu lớn, hai chữ sau vừa đủ. Hạ nguyên câu làm mất chữ cuối. Trên bản sao chỉ giảm chữ đầu, nghe từ hơi vào. Nếu câu còn nhấn mà theo được chữ cuối, giữ sửa cục bộ.",
+  "exception": "Nếu nhấn lớn là lời gọi mở đầu đoạn mới và phần sau cố tình như lời thầm, làm đều sẽ phá ý. Hãy kiểm chi tiết đáng giữ thay vì mặc định mức nào cũng cần bằng nhau.",
+  "steps": [
+    {
+      "action": "Phát một câu trên Playlist ba lượt ở mức cố định. Lượt đầu ghi ý nhấn, lượt hai khoanh chỗ nhỏ nhất và lớn nhất theo tai, lượt ba theo riêng đuôi.",
+      "check": "Có mốc cho một sự kiện ngắn và cả câu, biết điểm cần giữ.",
+      "undo": "Nếu thay đổi nhận xét sau mỗi lượt, nghỉ rồi gõ theo chữ nhấn mà chưa nhìn sóng."
+    },
+    {
+      "action": "Nghe nguồn riêng rồi bật nhóm. Trên bản sao tách vùng quanh chữ nhô, hạ mức clip ở vùng ấy và làm êm hai mép. So với hạ cả kênh.",
+      "check": "Chữ kế vẫn rõ, không thêm tiếng ghép và câu còn sắc thái.",
+      "undo": "Nếu cả nhóm cùng hụt khi cú khác vào, trả clip và kiểm xử lý chung trước khi hạ từng chữ."
+    }
+  ],
+  "checkpoint": "Từ nhỏ nhất có thật thiếu mức khi nghe riêng hay chỉ mất khi nhạc cụ khác vào?",
+  "compare": "So hai cách ở cùng mức phần không sửa. Nghe từ trước điểm nhấn qua chữ cuối, dừng khi ý nhấn còn và không phải với tay chỉnh.",
+  "vary": "Chọn một câu có đầu yếu nhưng phần ngân nhô ra. Đổi phạm vi sửa mà không làm đầu âm lùi thêm.",
+  "problems": [
+    {
+      "sign": "Hạ một chữ mà cả nền phồng lên",
+      "test": "Theo mức giảm trên bus lúc chữ đó vào, thử nghe bản sao chưa nén chung.",
+      "remedy": "Nếu do nhóm, trả mức chữ và thử kiểm soát nguồn kích trước khi sửa riêng."
+    },
+    {
+      "sign": "Không nghe khác dù thấy đỉnh cao",
+      "test": "Nghe không nhìn sóng và gõ lại điểm nhấn ở tốc độ thật.",
+      "remedy": "Nếu chỉ là đỉnh ngắn còn đủ dự phòng, giữ sắc thái và ghi chưa cần sửa."
+    }
+  ],
+  "hints": [
+    "Cái gì thay đổi ngay sau chữ mạnh?",
+    "Nghe riêng đuôi và kiểm cả nhóm có cùng lùi không.",
+    "Thử hạ đúng vùng nhô trên bản sao, giữ nguyên chữ kế và trả nếu mất nhấn."
+  ],
+  "assignment": "Khoanh một chênh lệch thật trong câu. So hai phạm vi điều khiển, tự quyết định nên giữ biểu cảm hay sửa và chỉ ra dấu hiệu sẽ khiến bạn đổi ý.",
+  "output": "Lưu bản gốc cùng bản thử và ba dấu trên Playlist để có thể nghe lại.",
+  "evidence": [
+    "Ý nhấn, điểm nhỏ và điểm lớn theo tai",
+    "Phạm vi thử, phần phải giữ và kết quả với nền"
+  ],
+  "marker": "Mốc nghe · từ một nhịp trước nhấn đến hết phần ngân",
+  "media": "optional",
+  "required": [],
+  "limit": "Độ cao hình sóng không đo độ quan trọng của chữ hoặc ý nhấn người diễn muốn giữ.",
+  "recheck": "Nghe lại không nhìn hình từ đoạn trước, rồi mở riêng lớp cần kiểm và đối chiếu lựa chọn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận độ dài biến thiên",
+      "levels": [
+        "Chỉ nhìn đỉnh",
+        "Nghe ra điểm nổi",
+        "Phân biệt đầu, thân và mức cả câu",
+        "Tìm ra phản ứng chéo từ bus"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn phạm vi",
+      "levels": [
+        "Hạ tất cả",
+        "Sửa được một điểm",
+        "Đối chiếu hai cách và giữ ý nhấn",
+        "Giữ chênh lệch có chủ đích khi vai đổi"
+      ]
+    }
+  ],
+  "recall": "So một cú đầu rất mạnh có đuôi nhỏ với một tiếng giữ lớn. Ghi vì sao cùng một lần giảm mức có thể chỉ phù hợp một tiếng.",
+  "week": "Chọn câu nói gần như thì thầm ngay sau đoạn mạnh. Xác định chỗ cần giữ tương phản và kiểm xem thay quan hệ với nền có tốt hơn chỉnh cả câu không.",
+  "onward": "Nếu chỗ vượt mức lặp nhiều lần, thử đặt ngưỡng hoạt động ở I06.02.",
+  "source": "Mốc theo tai, đường bao clip và kiểm tương tác trên nhóm bằng phiên Mixer thử.",
+  "review": "Không lấy đỉnh mẫu thay cho mức cảm nhận hay chủ đích diễn tấu.",
+  "version": 91
+}

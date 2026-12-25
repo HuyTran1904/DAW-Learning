@@ -1,0 +1,102 @@
+{
+  "id": "P02.07",
+  "problem": "Tiếng hi-hat mở báo đoạn mới rất rõ nhưng che âm đầu câu vào. Đuôi nên dừng ở đâu?",
+  "input": "Một chỗ vào câu có lớp gõ cao riêng và một âm tiết hoặc nốt cần nổi. Dùng nền đã chọn ở P02.06 nếu có.",
+  "alternative": "Dùng tiếng gõ có phần ngân và đường dẫn nhạc cụ nếu thiếu giọng hoặc hi-hat.",
+  "minutes": [
+    4,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.01",
+      "why": "Kiểm nguồn có đáp ứng lúc nhả.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Tách hai lớp tranh chú ý.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nhả nốt trước khi câu vào có chắc phần xòe đã tắt lúc cần nghe chữ không?",
+  "explain": "Hi-hat mở có phần kim loại ngân sau cú đánh. Đuôi thực còn tùy nguồn và tiếng khác có thể cắt nó. Phải nghe qua chỗ gặp.",
+  "principles": [
+    "Tách vai báo chuyển của đầu tiếng khỏi vai lấp khe của đuôi. Giữ đầu cố định để kiểm phần tàn.",
+    "Một mẫu phát trọn có thể bỏ qua lệnh nhả. Đổi mẫu thường đổi cả màu và đầu tiếng, cần ghi rõ nếu phép so có thêm biến."
+  ],
+  "example": "Khi nghe riêng hat, đuôi phủ tới sau phụ âm đầu. Rút phần ngân thì phụ âm rõ nhưng chỗ chờ trống. Thử độ dài trung gian rồi nghe từ câu trước, giữ khi vẫn nhận ra dấu báo chuyển.",
+  "exception": "Tiếng dẫn có đầu chậm đôi khi chịu được một chút chồng âm. Đừng cắt hết phần xòe nếu vẫn lần được câu vào.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu lúc câu vào. Nghe riêng tiếng gõ, riêng câu rồi ghép cặp, chạm tay lúc đuôi chìm.",
+      "check": "Chỉ được khoảng chồng và tiếng cần nghe rõ.",
+      "undo": "Nếu đuôi chỉ có khi bật hiệu ứng, kiểm đường vang trước khi sửa lệnh."
+    },
+    {
+      "action": "Trong Piano roll trên bản sao chỉ đổi cạnh phải của nốt gõ. Nếu nguồn bỏ qua, thử phần nhả của bản tiếng riêng.",
+      "check": "Hai phiên bản khác phần tàn nhưng chung điểm vào. Nghe cả bass và câu.",
+      "undo": "Nếu cùng kênh làm mọi cú đổi, quay về nguồn cũ và tách kênh thử riêng."
+    }
+  ],
+  "checkpoint": "Khi bỏ đuôi, bạn mất tín hiệu chuyển đoạn hay chỉ mất phần che?",
+  "compare": "Cân mức đầu cú, nghe hai độ ngân từ trước mốc tới sau chữ đầu. Chọn theo độ rõ và cảm giác chuẩn bị.",
+  "vary": "Thử đuôi dài vào khoảng nghỉ của giọng rồi kiểm lần trở lại kế tiếp.",
+  "problems": [
+    {
+      "sign": "Nốt ngắn mà âm dài như cũ",
+      "test": "Thử nhả sớm hơn trên tiếng tách, tắt riêng đường vang.",
+      "remedy": "Nếu mẫu phát trọn, dùng nguồn ngắn hơn và ghi giới hạn đổi màu. Kiểm lại đầu gõ."
+    },
+    {
+      "sign": "Chữ vẫn mờ",
+      "test": "Tắt hoàn toàn hat và nghe cùng câu.",
+      "remedy": "Nếu vẫn mờ, trả hat rồi khoanh lớp cạnh tranh khác. Không tiếp tục cắt đuôi vô ích."
+    }
+  ],
+  "hints": [
+    "Bạn cần bảo vệ phần nào của tiếng vào?",
+    "Nghe phần sau cú gõ một mình qua mốc của chữ.",
+    "Giữ đầu gõ, so hai đuôi thực rồi thử bỏ hẳn tiếng gõ làm đối chứng."
+  ],
+  "assignment": "Chọn nơi mở đuôi tiếng gõ cao trong demo. So hai độ ngân, giải thích vì sao cho phép chồng hoặc cần nhường ở chính chỗ câu vào.",
+  "output": "Hai nhánh nguồn cùng mốc và ghi chú về tiếng dẫn khi ghép.",
+  "evidence": [
+    "Đầu tiếng cần rõ, vị trí tàn của hai đuôi",
+    "Nét chuyển đoạn được giữ hoặc mất khi rút"
+  ],
+  "marker": "Mốc nghe · chữ đầu dưới tiếng xòe",
+  "media": "optional",
+  "required": [],
+  "limit": "Đổi mẫu có thể đổi cả đầu và phổ. Nếu chỉ có WAV tổng, chưa xác định chắc lớp nào che.",
+  "recheck": "Nghe từ giữa câu trước, bỏ hat một lần rồi trả bản chọn ở cùng mức.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe phần tàn",
+      "levels": [
+        "Đo theo lệnh",
+        "Nghe riêng đuôi",
+        "Chỉ chồng âm và tác dụng khi ghép",
+        "Tách được vang ngoài nguồn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giữ tín hiệu chuyển",
+      "levels": [
+        "Cắt mọi đuôi",
+        "Rút một nốt",
+        "So hai cách và kiểm nguồn có đáp ứng",
+        "Bỏ cách sửa khi nguyên nhân là lớp khác"
+      ]
+    }
+  ],
+  "recall": "Đổi sang tiếng gõ khác. Tìm trường hợp kéo nốt không đổi phần ngân, thử một cách kiểm nguồn.",
+  "week": "Dùng hai lần vào ở demo mới, một có giọng nghỉ dài và một câu vào sát. Đặt đuôi khác nhau theo dấu hiệu nghe được.",
+  "onward": "Dùng âm cần bảo vệ làm đích cho câu trống nối ở P02.08.",
+  "source": "Đối chiếu độ dài lệnh, đuôi thực và mốc câu dẫn trên đường riêng.",
+  "review": "Rút nốt có thể vô hiệu với mẫu phát trọn. Thử tắt tiếng gõ rồi cân giữa báo chuyển và rõ lời.",
+  "version": 91
+}

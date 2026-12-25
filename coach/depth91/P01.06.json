@@ -1,0 +1,102 @@
+{
+  "id": "P01.06",
+  "problem": "Bạn thấy nguồn thứ hai có phần dẫn rõ hơn, nhưng đang so phần mở đầu ít lớp với đoạn cao trào. Làm sao biết sự khác biệt còn khi hai phần làm cùng một việc?",
+  "input": "Hai phần được phép nghe, có thể nằm trong một bản cá nhân. Chọn cùng nhiệm vụ như đưa câu chính trở lại sau khoảng nghỉ.",
+  "alternative": "Không có hai bản phù hợp, dùng hai lần trở lại trong cùng dự án. Nếu chỉ một phần có trống, giới hạn câu hỏi ở vai chung.",
+  "minutes": [
+    4,
+    14,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.02",
+      "why": "Nhận chức năng trước sau ranh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân mức và đảo thứ tự.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai phần cùng được gọi là điệp khúc nhưng một bên chỉ dẫn vào, một bên đã có câu chính, phép so nào còn công bằng?",
+  "explain": "Tên đoạn chưa nói thời điểm vai dẫn hoạt động. Hãy ghép theo việc người nghe cần theo ở mốc đó. Cùng chức năng giúp giảm một nguyên nhân gây lệch nhưng không xóa mọi khác biệt về tốc độ, giọng hay chất tiếng.",
+  "principles": [
+    "Để so cách chuẩn bị, lấy khoảng dẫn tương ứng. Để so độ rõ khi câu đã vào, neo vào lần phát đầu của vai ấy. Phân biệt so cùng số phách với cùng số giây khi tempo khác.",
+    "Cân mức nghe trước khi nhận xét, sau đó kiểm một dấu ngoài độ lớn. Ghi cả điều không thể đối chiếu vì thiếu lớp tương ứng. Không buộc hai nguồn khác bài có cùng chiều dài tệp."
+  ],
+  "example": "Một bên có khoảng dẫn dài, bên kia vào ngay. Đặt mốc ở đầu câu chính giúp nghe được cả hai cùng lúc bắt vai. Bạn có thể so tiếng nào cạnh tranh với đầu câu, nhưng chưa thể kết luận về độ dày trống nếu một bên không có trống.",
+  "exception": "Nếu mục đích là so cách tạo tương phản giữa mở và cao trào, hai chức năng khác nhau lại chính là đối tượng. Khi đó hãy so mức thay đổi trong từng bản trước khi đối chiếu hai bản.",
+  "steps": [
+    {
+      "action": "Trong Playlist chỉ để nghe, đặt mỗi nguồn trên một hàng. Ghi vị trí bắt đầu nhiệm vụ chung trong từng tệp và chọn khoảng quan sát có cùng đơn vị.",
+      "check": "Nói được câu hỏi áp dụng cho cả hai và một yếu tố phải để ngoài phép so.",
+      "undo": "Nếu một bên chưa có vai cần nghe, tìm mốc khác hoặc thu nhỏ câu hỏi. Không kéo giãn để ép trùng."
+    },
+    {
+      "action": "Chỉ phát một bên mỗi lần, giảm bên lớn trên đường kiểm. Nghe lượt đầu theo vai dẫn, lượt sau từ thứ tự ngược theo phần đệm quanh nó.",
+      "check": "Ghi khác biệt còn lại sau khi cân, điều nghe ngược với dự đoán và một giới hạn.",
+      "undo": "Nếu nhận xét đổi theo thứ tự, thử nghỉ và neo lại mốc. Chưa phân biệt được thì chưa chọn cách áp dụng."
+    }
+  ],
+  "checkpoint": "Hai cửa sổ đều có đúng nhiệm vụ bạn đang hỏi không? Đổi câu hỏi sang phần kết thì phải đổi mốc nào?",
+  "compare": "Cố định mốc theo sự kiện và giữ mức bù, đổi thứ tự. Chỉ chuyển sang demo một khác biệt diễn tả được ở cả hai phía.",
+  "vary": "So hai phần kết khác cách rút lớp. Nêu một điều không thể so nếu một bản mờ dần còn bản kia dừng ngay.",
+  "problems": [
+    {
+      "sign": "Một bản lúc nào cũng dày hơn",
+      "test": "Kiểm thời điểm vai dẫn đã bắt đầu chưa, có cùng phần nhịp và khoảng quan sát không.",
+      "remedy": "Ghép lại theo lần vào cùng chức năng. Ghi phần không có đối ứng thay vì đánh giá thấp bản thưa."
+    },
+    {
+      "sign": "Cân mức xong khó nhận khác",
+      "test": "Đảo thứ tự, chỉ theo một dấu như độ dài khoảng chờ trước câu.",
+      "remedy": "Nếu dấu hiệu không lặp, giữ nhận xét về mức ban đầu và chọn câu hỏi khác. Không đoán tên hiệu ứng để lấp chỗ trống."
+    }
+  ],
+  "hints": [
+    "Bạn đang so tên đoạn hay công việc của nó?",
+    "Neo mỗi bên vào lúc vai chính thật sự bắt đầu rồi đếm cùng đơn vị.",
+    "Nếu chỉ một bên có trống, bỏ nhận xét về trống và thử kiểm khoảng trống ngay trước câu."
+  ],
+  "assignment": "Ghép hai phần cùng chức năng từ nguồn hợp lệ. Sau khi cân mức và đảo thứ tự, viết một khác biệt có thể kiểm, một điều không so được và một lựa chọn cho demo.",
+  "output": "Phiếu hai nguồn có mã, mốc riêng, nhiệm vụ chung, mức bù và giới hạn. Không cần giao tệp tham khảo.",
+  "evidence": [
+    "Hai mốc, vai chung và khoảng quan sát từng bên",
+    "Khác biệt qua hai thứ tự nghe, phần không đối chiếu và lựa chọn"
+  ],
+  "marker": "Mốc nghe · sự kiện tương ứng ở từng nguồn",
+  "media": "none",
+  "required": [],
+  "limit": "Hai bản khác nhau còn nhiều biến. Đây là đối chiếu theo vai, chưa đủ xác nhận nguyên nhân kỹ thuật hoặc phương án hay hơn cho mọi bài.",
+  "recheck": "Tìm lại từng mốc từ mã tệp, phát ngược thứ tự ở cùng mức bù rồi kiểm có còn mô tả đúng hai phía.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Ghép đúng chức năng",
+      "levels": [
+        "Chọn theo tên đoạn",
+        "Có một vai chung",
+        "Neo đúng sự kiện và cùng đơn vị, nêu giới hạn",
+        "Tự ghép lại khi nhiệm vụ đổi sang kết bài"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn kết luận",
+      "levels": [
+        "Xếp hạng theo độ lớn",
+        "Nhận ra khác biệt",
+        "Dẫn hai mốc sau cân và điều chưa so được",
+        "Phân biệt quan sát ổn định với nguyên nhân cần thử"
+      ]
+    }
+  ],
+  "recall": "Tìm hai lần phần dẫn trở lại trong cùng bài. Đổi mốc từ lúc vào sang khoảng chuẩn bị và nêu kết luận nào phải đổi theo.",
+  "week": "So hai kết bài từ nguồn khác, một rút dần và một ngừng rõ. Tự đặt tiêu chí tương ứng rồi đề xuất một cách kết khác cả hai.",
+  "onward": "Chọn một khác biệt đủ rõ để lập hai giả thuyết cạnh tranh ở P01.07.",
+  "source": "So theo vai trò cấu trúc, giữ nguyên tốc độ nguồn và ghi mức bù trên đường nghe.",
+  "review": "Tên phần chưa đủ ghép mốc. Kiểm hai vai cùng hoạt động rồi chọn giới hạn cho kết luận.",
+  "version": 91
+}

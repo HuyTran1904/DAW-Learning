@@ -1,0 +1,113 @@
+{
+  "id": "R02.04",
+  "problem": "Bạn muốn câu nghe do dự hơn, nhưng lời nhắc “hát có cảm xúc vào” không chỉ ra điều gì để thử. Làm sao để người diễn còn quyền đề xuất cách khác?",
+  "input": "Một câu tự nghĩ có khoảng ngắt, bản tự diễn đầu và chỗ nghỉ giữa hai lần thử. Chỉ làm cùng người khác khi họ muốn tham gia và đã thống nhất phạm vi.",
+  "alternative": "Không có mic thì tự chơi một câu đàn hai cách, hoặc chỉnh hai lần nhả nốt trên bản riêng. Ghi mô phỏng, chưa có trao đổi thực.",
+  "minutes": [
+    4,
+    12,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.01",
+      "why": "Chuyển ý đồ thành dấu nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.02",
+      "why": "Phân biệt ưu tiên với suy đoán.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.03",
+      "why": "Kiểm điều kiện nghe trước khi hướng dẫn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu yêu cầu vừa nhẹ hơn, vừa muộn hơn, vừa ít hơi hơn, làm sao biết thay đổi nào giúp câu nghe do dự?",
+  "explain": "Một lời mời thử có điểm đến, vị trí và một biến. Để người diễn chọn cách thực hiện hoặc giữ cách cũ. Đánh giá điều nghe được trên bản thu thay vì mô tả tính cách người hát.",
+  "principles": [
+    "Khởi đầu từ nét cần giữ. Việc này giúp hướng mới không vô tình lấy mất dấu người diễn muốn bảo vệ.",
+    "Hai lượt có thể khác cả khi không đổi lời nhắc. Phát cùng câu trong nền, ghi biến ngoài dự kiến trước khi chọn."
+  ],
+  "example": "Tình huống cần một câu bớt vội. Người hướng dẫn hỏi có muốn giữ cách nhấn đầu rồi thử chờ trước chữ cuối không. Nghe lại thấy quãng chờ làm mất đà. Họ trả điểm vào và thử đổi cách nhả. Chấp nhận dừng ở bản trước nếu người diễn chọn vậy.",
+  "exception": "Nếu mốc vào không nghe rõ trong tai, chỉnh đường nghe trước. Thêm chỉ dẫn về nhịp có thể làm sai nguyên nhân.",
+  "steps": [
+    {
+      "action": "Nghe lượt gốc trong Playlist. Khoanh một từ hoặc một lần nhả. Viết hai lời mời thử theo hai giả thuyết riêng, mỗi lời chỉ nêu một thay đổi và cách từ chối.",
+      "check": "Có thể nói lại mỗi lời trong một hơi và biết dấu nào cần nghe.",
+      "undo": "Nếu câu phán xét con người, đổi chủ ngữ thành đoạn nhạc và mô tả điều muốn thử."
+    },
+    {
+      "action": "Trên hai track riêng đặt hai cách thể hiện từ cùng mốc. Phát từng track, nghỉ giữa lượt, không ép làm lại. Giữ nguyên bản gốc.",
+      "check": "Nêu được điều thực sự khác, điều muốn giữ và điều chưa xác nhận.",
+      "undo": "Nếu hai bản lẫn nhau, tắt hẳn track còn lại, kiểm cả đuôi rồi nghe lại."
+    }
+  ],
+  "checkpoint": "Nếu không muốn thử hướng thứ hai, có cách nào tiếp tục bằng nguồn cá nhân mà không gán kết quả cho người diễn?",
+  "compare": "Cân mức hai bản, nghe từ trước câu. Thử che phần hình, chỉ điểm cảm giác đổi. Đưa cả lựa chọn giữ gốc vào nhật ký cùng lý do.",
+  "vary": "Đổi mục tiêu sang quả quyết nhưng không tăng mức. Tìm một lời mời thử khác vẫn bảo vệ nét đầu.",
+  "problems": [
+    {
+      "sign": "Không nghe thay đổi như dự kiến",
+      "test": "So riêng vị trí ngắt rồi nghe cả câu với nền.",
+      "remedy": "Làm rõ một dấu dễ nhận, tự minh họa trên bản riêng nếu được phép. Không ép thu thêm."
+    },
+    {
+      "sign": "Đạt ý nhưng mất nét riêng",
+      "test": "Đối chiếu điểm người diễn muốn giữ với bản đầu.",
+      "remedy": "Trả nét ấy, thử thay phần nền hoặc ngừng ở bản cũ. Ghi rõ ai chọn."
+    }
+  ],
+  "hints": [
+    "Điểm nào nhất định giữ?",
+    "Bạn có thể bỏ bớt mấy động từ khỏi lời nhắc?",
+    "Chỉ xin thử một hơi hoặc một lần ngắt, kèm quyền giữ nguyên."
+  ],
+  "assignment": "Chọn một chuyển biến thái độ trong câu của bạn. Viết hai lời mời thử khác nhau và tạo hai hướng diễn, tự mô phỏng phần chưa được đồng ý bằng nguồn riêng. Chọn hoặc giữ gốc, giải thích bằng mốc nghe.",
+  "output": "Hai WAV cùng khung từ nguồn được phép, kèm hai lời nhắc, quyền dừng và nhật ký quyết định.",
+  "evidence": [
+    "Ý đồ, nét giữ và hai câu mời thử",
+    "Hai lượt, điều nghe được và thay đổi ngoài dự kiến",
+    "Ai chọn, khả năng giữ gốc và lúc dừng"
+  ],
+  "marker": "Mốc nghe · từ hoặc nét đàn nơi thái độ đổi",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai WAV không cho biết người khác có thấy được tôn trọng. Phần tự diễn không đánh giá được giao tiếp trực tiếp.",
+  "recheck": "Đọc lại lời nhắc, gạch phán xét cá nhân rồi nghe lại xem thay đổi còn quy về đúng một vị trí không.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Lời mời có thể thực hiện",
+      "levels": [
+        "Phán xét chung",
+        "Chỉ vị trí nhưng giao nhiều việc",
+        "Hai hướng mỗi hướng một việc và có thể từ chối",
+        "Điều chỉnh lời khi người diễn nêu ưu tiên khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách kể",
+      "levels": [
+        "Chỉ ưu tiên lượt mới",
+        "Mô tả một thay đổi",
+        "So hai hướng với nét cần giữ và bảo vệ lựa chọn",
+        "Biết dừng khi phương án cũ hợp hơn"
+      ]
+    }
+  ],
+  "recall": "Thử hai lời mời để câu hỏi nghe bớt gấp mà vẫn giữ nhấn đầu. Tự diễn và kiểm trong nền.",
+  "week": "Chọn câu kết cần bình tĩnh hơn trên bài khác. Tạo hai cách thể hiện không phán xét người hát, so với ý định trước và ghi người có quyền quyết định.",
+  "onward": "R02.05 biến hai lượt gần giống thành những mã tìm lại được sau buổi.",
+  "source": "Lời nhắc do bạn viết, bản tự thể hiện hoặc nguồn có đồng thuận đúng phạm vi. Có thể hoàn thành hoàn toàn một mình.",
+  "review": "Đánh giá hướng dẫn qua khả năng làm thử và so lại. Không coi lựa chọn dừng là thất bại.",
+  "version": 91,
+  "participation": true,
+  "creation": "Người học chọn chuyển biến cảm xúc, tự viết hai lời mời và hai cách diễn, giữ quyền dừng rồi bảo vệ phương án bằng nghe lại."
+}

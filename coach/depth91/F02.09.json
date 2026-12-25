@@ -1,0 +1,116 @@
+{
+  "id": "F02.09",
+  "problem": "Một chỗ gợn trong câu khiến bạn muốn kéo ngay về thang âm. Hãy xác định đó là lỗi nhập hay nốt nối có lý do.",
+  "input": "Một câu ngắn của bạn có điểm gây chú ý và nốt kế tiếp. Giữ phiên gốc, chọn đoạn có cả phần đi vào và đi ra.",
+  "alternative": "Nếu không có dự án, tự ngân một câu cá nhân và tìm lại trên phím bằng chuột. Không cần bộ dò giọng hay plugin.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.06",
+      "why": "Kiểm thang theo gốc đã chọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.08",
+      "why": "Tìm ứng viên bằng tai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.04",
+      "why": "Tách lệnh dài với đuôi nguồn.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Một nốt nằm ngoài thang có phải luôn cần thay? Nếu chỉ rút phần ngân mà tai chấp nhận thì bạn vừa kiểm được điều gì?",
+  "explain": "Không. Vị trí nhấn và thời gian ở lại có thể làm nốt nổi như điểm trụ hoặc lướt nhanh tới đích. Rút ngắn chỉ kiểm tác dụng của thời gian, chưa chứng minh cao độ đúng tuyệt đối.",
+  "principles": [
+    "Nốt trụ là chỗ câu dựa lâu hoặc nhấn mạnh trong bối cảnh. Nốt lướt giúp nối hai điểm, thường ngắn và ít được nhấn hơn. Cùng một cao độ có thể đổi vai khi thay vị trí và thời lượng.",
+    "Thử bác bỏ từng lý do. Nếu nhiều nốt cùng lệch so với nền, kiểm dịch giọng của kênh. Nếu chỉ một chỗ cọ, nghe cả nốt đi tới trước khi sửa. Một nốt ngoài âm giai có thể là nét màu được chủ ý giữ."
+  ],
+  "example": "Nốt nghi lạc nằm giữa hai điểm vững. Bản đổi cao độ nghe phẳng, bản chỉ nhả sớm hơn làm rõ lực đi tới mà giữ nét lướt. Nếu lần nghe cả nền vẫn giữ được đích, chọn rút thời gian. Ghi lại vì sao không chọn bản khớp thang.",
+  "exception": "Một nốt sai thực sự do nhập nhầm hàng có thể vẫn khó chịu dù rất ngắn. Nếu nó cần ngân rõ theo ý câu, không che lỗi bằng làm nó gần như biến mất.",
+  "steps": [
+    {
+      "action": "Trong Piano roll bản sao khoanh nốt nghi ngờ bằng cách chọn riêng nó. Nghe từ trước chỗ gợn đến sau nốt đích, thử với và không có nền.",
+      "check": "Ghi dự đoán là sai hàng, quá dài hay cả kênh bị dịch.",
+      "undo": "Nếu mọi nốt đều lệch, kiểm nguồn và thiết lập dịch trước. Không dời từng nốt."
+    },
+    {
+      "action": "Lưu A. Ở B chỉ đổi cao độ nốt nghi ngờ, giữ hai mép. Trở lại A, ở lượt khác giữ cao độ và chỉ kéo mép phải.",
+      "check": "Phân biệt tác dụng của đổi đường đi với đổi thời gian cọ. Kiểm nốt sau không bị dời.",
+      "undo": "Nếu hai phép thử chồng nhau, mở lại A và đặt tên rõ cho từng bản."
+    },
+    {
+      "action": "Nghe lại cả câu ở cùng mức, không nhìn màu lưới. Chỉ ra điểm đến và chủ đích giữ, thay hoặc rút.",
+      "check": "Xác định được nốt còn làm nhiệm vụ gì trong bản chọn.",
+      "undo": "Nếu cả ba đều không hợp, thử thay đích trong một bản mới, giữ lại phép thử ban đầu."
+    }
+  ],
+  "checkpoint": "Bạn đang giải thích bằng vị trí nốt trong câu hay chỉ vì hàng không được tô sáng? Nếu chỉ có hình, tắt nhìn và so hai lượt.",
+  "compare": "Cùng nguồn, nhịp, điểm vào và nền. Chỉ thay một biến mỗi lượt, không so bản to hơn. Dừng khi nêu được tác dụng lên nốt đích và một phương án bị bác bỏ.",
+  "vary": "Giữ nốt lướt nhưng đổi điểm đến trong câu mới. Kiểm xem lựa chọn vừa giữ còn thuyết phục không.",
+  "problems": [
+    {
+      "sign": "Chỗ nào cũng lạc",
+      "test": "So cả bè với mốc nền, thử kênh không dịch giọng.",
+      "remedy": "Nếu cả đường cùng thay, phục hồi dịch quãng hoặc dịch giọng trên bản sao. Không dùng thang để nắn tự động."
+    },
+    {
+      "sign": "Rút nốt mà vẫn cọ",
+      "test": "Nghe đuôi trong solo rồi tắt vang riêng. Kiểm thời gian nhả thực.",
+      "remedy": "Nếu đuôi dài, thử âm gọn hơn rồi so trong câu. Đừng xóa luôn nốt tiếp."
+    },
+    {
+      "sign": "Không phân biệt vai nốt",
+      "test": "Hát hoặc chỉ hai điểm hai bên rồi thử bỏ riêng nốt giữa.",
+      "remedy": "Nếu nét đi tới biến mất khi bỏ, thử giữ phiên bản ban đầu. Ghi chưa chắc nếu chỉ thấy khác khi nhìn."
+    }
+  ],
+  "hints": [
+    "Điểm tựa nào đến ngay sau chỗ gợn?",
+    "Thử hai lần tách biệt, một lần đổi hàng và một lần đổi thời gian.",
+    "Trở về gốc, giữ hàng rồi nhả sớm một chút. So điểm đến với bản chỉ đổi hàng."
+  ],
+  "assignment": "Tìm một chỗ gợn trong câu riêng. Thử chỉnh cao độ và thời lượng độc lập, chọn giữ hoặc sửa bằng cách bảo vệ vai trò nốt đích.",
+  "output": "Giữ bản gốc và hai phép thử trong thư mục riêng, ghi phương án giữ cùng một đánh đổi.",
+  "evidence": [
+    "Nốt nghi ngờ và đích đến, điều nghe ở hai phép thử riêng"
+  ],
+  "marker": "Mốc nghe · chỗ cọ và nơi dịu lại",
+  "required": [],
+  "media": "optional",
+  "limit": "Không tự động suy ra nốt sai từ thang. Số đo WAV không xác minh vai trò hòa âm hay ý đồ.",
+  "recheck": "Nghe cả câu trước và sau điểm cọ, quay về A giữa hai phép thử để loại thay đổi chồng.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Thử riêng hai nguyên nhân",
+      "levels": [
+        "Sửa toàn bộ",
+        "Thay một hàng",
+        "So giữ hàng và giữ độ dài từ cùng gốc",
+        "Tách lỗi dịch toàn kênh với một nốt khi đổi câu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định về nốt lướt",
+      "levels": [
+        "Xóa vì ngoài thang",
+        "Nhận ra một điểm cọ",
+        "Nêu điểm đến và lý do giữ hoặc sửa",
+        "Khi đích đổi giải thích vì sao quyết định đổi theo"
+      ]
+    }
+  ],
+  "recall": "Trên câu khác, chọn một nốt nhấn gây cọ. Thử giữ nó đủ dài và tìm xem cần đổi cao độ hay đổi nền.",
+  "week": "Một nốt lướt cũ thành nốt cuối do câu bị cắt ngắn. Đánh giá lại vai trò, thử hai kết và nêu điều làm bạn đổi quyết định.",
+  "onward": "Giữ một nốt trụ và một nốt nối làm vật liệu tự chọn cho vòng F02.10.",
+  "source": "Phân tích vai trò nốt theo bối cảnh và chỉnh từng sự kiện trên Piano roll.",
+  "review": "Tô sáng thang dễ bị hiểu là đúng sai. So sửa hàng và thời gian riêng trước khi chọn giữ màu hoặc xử lý lỗi.",
+  "version": 91
+}

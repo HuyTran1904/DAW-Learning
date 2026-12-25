@@ -1,0 +1,115 @@
+{
+  "id": "I05.08",
+  "problem": "Một tiếng ù bám sau nhiều nốt. Khoét đúng đỉnh cao nhất làm nốt trầm nhất biến mất nhưng tiếng ù vẫn còn. Cần tìm xem cái gì đang đứng yên.",
+  "input": "WAV từ một nguồn tự thu hoặc tự tạo có ba nốt khác nhau, mỗi phần giữ ít nhất nửa giây, kèm project còn chỉnh được. Ưu tiên đoạn có khoảng nghỉ.",
+  "alternative": "Nếu chỉ có nốt ngắn, chọn ba cụm cùng nguồn rồi ghi hạn chế do mỗi cửa sổ chứa nhiều âm. Có thể dùng tai nghe hiện có và để trống kiểm tra loa khác.",
+  "minutes": [
+    5,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.03",
+      "why": "So cùng dải qua nhiều mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.06",
+      "why": "Giảm một vùng có thể hoàn tác.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đỉnh giữ cùng hàng 60–250 Hz ở ba nốt có chứng minh nó đứng yên không?",
+  "explain": "Một hàng chứa nhiều tần số. Ngay cả cùng một điểm lưới cũng có thể gom hai tần số gần nhau. Cần ghi vị trí đỉnh, khoảng cách lưới và nghe chỗ đổi nốt.",
+  "principles": [
+    "Âm có cao độ thường có thành phần cơ bản và các họa âm liên quan. Khi đổi nốt, nhiều thành phần đi theo. Cộng hưởng là khi hệ đáp ứng mạnh quanh vùng riêng, có thể nổi rõ chỉ ở nốt kích thích vùng đó.",
+    "Một tiếng nền liên tục có thể còn khi nhạc cụ nghỉ. Âm do phòng nghe có thể đổi theo chỗ ngồi và không hiện trong số đo tệp. Cùng bị gọi là ù nhưng ba trường hợp cần các cách kiểm khác nhau."
+  ],
+  "example": "Ba nốt khác nhau có phần ngân cùng nhô quanh một vị trí trong bảng. Thử giảm hẹp trên nguồn, bù mức rồi nghe cả nốt thấp. Nếu tiếng đeo bám bớt mà vẫn ngân theo được ba nốt, so lại với phương án chỉ sửa nốt gây kích mạnh nhất.",
+  "exception": "Một bè giữ nốt dưới ba nốt chính cũng tạo đỉnh đứng yên có chủ đích. Tắt bè đó trước khi coi đỉnh là lỗi. Không đủ bằng chứng thì giữ nguyên.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu ba thân nốt và một khoảng nghỉ. Nghe riêng nguồn rồi cả bản, hát theo chỗ đi lên xuống và mô tả phần ù.",
+      "check": "Phân biệt phần nào theo giai điệu và phần nào dường như kéo ngang.",
+      "undo": "Nếu nhiều bè cùng ngân, xuất lại riêng lớp nghi để kiểm."
+    },
+    {
+      "action": "Mở WAV A ở sổ, đo ba cửa sổ bằng nhau trên phần thân. Ghi hàng đang theo, Hz mạnh nhất và bước lưới. So vị trí qua từng nốt.",
+      "check": "Biết đỉnh di chuyển, nằm cùng ô hoặc bị đỉnh khác vượt qua.",
+      "undo": "Nếu đỉnh cần theo yếu hơn một âm khác trong hàng, ghi bảng không tách được. Dùng phổ chi tiết trong DAW để dò thêm."
+    },
+    {
+      "action": "Trên bản sao dùng dải Peaking giảm nhẹ quanh vị trí nghi, thu hẹp vừa đủ. Cân bù và tắt bật khi nghe ba nốt, khoảng nghỉ và toàn mix.",
+      "check": "Biết tiếng nào bớt và nốt nào yếu thân. Có căn cứ bỏ hoặc giữ phép thử.",
+      "undo": "Nếu nốt cần giữ mất độ chắc, giảm lượng cắt, thử sửa riêng lần phát lỗi hoặc trả gốc."
+    }
+  ],
+  "checkpoint": "Khi hai giá trị lệch ít hơn bước lưới, bạn có thể khẳng định chúng là hai âm khác nhau từ bảng này không?",
+  "compare": "Nghe A gốc rồi bản thử đã cân theo cả chiều xuôi và ngược. Dừng khi phần ù giảm lặp lại mà cao độ vẫn dễ theo, hoặc giữ A nếu chỉ làm yếu nốt.",
+  "vary": "Đổi sang một chỗ nghe khác nếu có. Giữ cùng WAV và kiểm cảm giác ù có đổi trong khi bảng vẫn y nguyên.",
+  "problems": [
+    {
+      "sign": "Cùng hàng nhưng đỉnh chạy theo nốt",
+      "test": "Đọc số Hz từng mốc rồi nghe lại hướng lên xuống.",
+      "remedy": "Trả EQ, kiểm cách chơi và thân nhạc cụ trước khi cắt cố định."
+    },
+    {
+      "sign": "Ù chỉ ở một chỗ ngồi",
+      "test": "So cùng tệp trên tai nghe hoặc vị trí khác ở mức nhỏ.",
+      "remedy": "Ghi giới hạn phòng nghe và tránh in một vết cắt vào bản giao khi chưa kiểm thêm."
+    },
+    {
+      "sign": "Không nghe khác sau khi giảm",
+      "test": "Kiểm đúng kênh bằng tắt nguồn, so cả đoạn nghỉ và ba nốt.",
+      "remedy": "Nếu không xác nhận được bằng tai, bỏ phép giảm thử. Không tăng mạnh để tìm tiếng ù."
+    }
+  ],
+  "hints": [
+    "Tiếng nghi ngờ biến mất khi nào?",
+    "Đo hai nốt xa nhau và đối chiếu khoảng nghỉ.",
+    "Tắt riêng bè giữ rồi thử giảm nhẹ trên bản sao của đúng nguồn, kiểm nốt trầm nhất."
+  ],
+  "assignment": "Điều tra một âm nổi kéo dài. Nộp WAV gốc có ba mốc, ghi dấu đi theo nốt hoặc đứng yên, thử một sửa đổi có thể hoàn tác và bảo vệ phần thân. Được phép kết luận chưa đủ bằng chứng.",
+  "output": "Giữ WAV A chưa sửa, ba phép đo và phiên thử trong DAW. Ghi rõ quyết định cuối trong sổ.",
+  "evidence": [
+    "Ba vùng đo, vị trí đỉnh và bước lưới",
+    "Âm cần bảo vệ, thử sửa và cách loại một nguyên nhân khác"
+  ],
+  "marker": "Mốc nghe · ba phần thân và khoảng nghỉ gần nhất nếu có",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Mỗi hàng chỉ hiện một cực đại. Đỉnh yếu hơn có thể bị giấu và hai âm gần nhau có thể không tách được.",
+  "recheck": "Lặp phép đo từ cùng WAV sau khi dời nhẹ cửa sổ trong mỗi nốt, nghe lại khi đã tắt xử lý và so với ghi chú.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Phân biệt đứng yên và di chuyển",
+      "levels": [
+        "Cắt đỉnh cao nhất",
+        "Nhận một hàng",
+        "Theo Hz qua ba mốc và ghi độ phân giải",
+        "Biết khi cực đại đổi chủ và cần kiểm nguồn khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Bảo toàn thân tiếng",
+      "levels": [
+        "Làm mất nốt",
+        "Thử giảm một dải",
+        "Kiểm các nốt bị ảnh hưởng và hoàn tác khi cần",
+        "Tách vấn đề của vị trí nghe khỏi vấn đề đã ghi"
+      ]
+    }
+  ],
+  "recall": "Trên một WAV có âm chói thoáng qua ở một trong ba câu, đối chiếu ba mốc cùng âm sắc. Thử sửa clip riêng và so với chỉnh suốt kênh.",
+  "week": "Tìm một bản có bè giữ dưới giai điệu di chuyển. Nộp WAV có đủ ba mốc, tắt bè trong project để kiểm giả thuyết và so giữ nguyên với giảm vùng cố định.",
+  "onward": "I05.09 kiểm xem khi giảm mức nghe, phần mất trước có còn là vấn đề của riêng tệp không.",
+  "source": "Bảng Welch của sổ, Fruity Parametric EQ 2 và phép nghe qua từng nốt trên bản sao.",
+  "review": "Không biến một hàng Hz hay một đỉnh cố định thành chẩn đoán chắc chắn.",
+  "version": 91,
+  "measure": "spectrum"
+}

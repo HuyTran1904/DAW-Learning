@@ -177,3 +177,19 @@ def test_wave_extensible_and_duration() -> None:
     assert proof(silence(300*8000),"B").seconds==300
     with pytest.raises(ValueError):
         proof(silence(300*8000+1),"B")
+
+def test_export_evidence_checks_both_channels_across_blocks() -> None:
+    import numpy as np
+    from tests.test_audio import wav
+    from api.selfstudy import proof, WaveProof
+    samples = np.zeros((140000,2))
+    samples[66001,1] = 0.25
+    samples[67000,0] = -0.5
+    f = proof(wav(samples,"PCM_24"),"A")
+    assert (f.channels,f.subtype,f.leading_zero,f.trailing_zero)==(2,"PCM_24",66001,72999)
+    legacy = WaveProof.model_validate(f.model_dump(include={"slot","digest","rate","seconds","peak"}))
+    assert legacy.channels is legacy.subtype is legacy.leading_zero is legacy.trailing_zero is None
+    mono = proof(wav(samples[:,0]),"B")
+    assert (mono.channels,mono.subtype,mono.leading_zero,mono.trailing_zero)==(1,"FLOAT",67000,72999)
+    silent = proof(wav(np.zeros(8000)),"A")
+    assert silent.leading_zero is None and silent.trailing_zero is None and silent.peak==0

@@ -1,0 +1,105 @@
+{
+  "id": "A08.05",
+  "problem": "Phiên bản thân mật nghe rõ từng chữ. Đến bản cả nhóm hát cùng thì chỉ còn một đám vang. Làm sao giữ khoảng cách mới mà còn hiểu câu?",
+  "input": "Lead khô của bạn, lớp bè riêng và một đường gửi tới hiệu ứng vang. Chọn hai từ nằm hai bên một khe thở.",
+  "alternative": "Thay bằng nhạc cụ tự chơi có hai nét ngắt, dùng lớp đáp cùng nhạc cụ. Chỉ đánh giá nét phát âm của tiếng đàn.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.08",
+      "why": "Đưa vang vào cuối chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.06",
+      "why": "So đường giữa với toàn cảnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tại cùng mức lead trực tiếp, từ sau khe thở có thể mất vì phần nào của từ trước?",
+  "explain": "Đuôi vang và phụ âm của bè có thể cùng kéo qua khe. Khi chúng lấp tương phản giữa im và tiếng mới, tăng cả kênh giọng có thể làm đuôi to thêm.",
+  "principles": [
+    "Khô là đường trực tiếp. Trên đường gửi chỉ vang, kiểm không lặp thêm đường khô khi mở hiệu ứng.",
+    "Nghe gần còn do chi tiết đầu tiếng và hơi thở. Độ lớn hay lượng vang riêng lẻ không xác định được khoảng cách."
+  ],
+  "example": "Bè vào sớm làm chữ cuối như có hai đầu. Tắt vang vẫn nghe hai đầu nên người phối giữ không gian và dời điểm vào bè. Nếu đầu chữ đã rõ mà chữ sau vẫn chìm, mới kiểm đuôi.",
+  "exception": "Hát đồng thanh có thể không cần một người dẫn nổi bật. Hãy thử chép cụm từ của cả nhóm trước khi đẩy một giọng lên.",
+  "steps": [
+    {
+      "action": "Solo lead trong Mixer rồi thêm đường vang và bè từng thứ. Ở mỗi lượt, quay mặt khỏi lời, đọc lại hai tiếng.",
+      "check": "Ghi thành phần đầu tiên làm nghe lẫn từ sau.",
+      "undo": "Nếu thuộc lòng, gõ thời điểm nghe được từng đầu tiếng rồi kiểm khi tắt lớp."
+    },
+    {
+      "action": "Lưu A cho cảm giác gần bằng cách thử bớt bè và mức gửi. B trả không gian rộng hơn, sửa vị trí bè hoặc khoảng gửi trong khe. Giữ cùng nguồn khô.",
+      "check": "Cả hai còn hai lần phát âm tách được và B cho thấy vai nhóm.",
+      "undo": "Nếu thay đổi mức gửi không có tác dụng, nghe riêng kênh nhận và kiểm tuyến tín hiệu."
+    }
+  ],
+  "checkpoint": "Khi tắt vang mà vẫn nghe hai đầu chữ, nên thử lớp nào trước?",
+  "compare": "Xuất cùng vùng gồm cả đuôi. So mức tương đương ở stereo rồi nghe tổng mono trong DAW. Chọn theo vai người kể và khả năng đọc từ, ghi cả lúc hai tiêu chí trái nhau.",
+  "vary": "Giữ khoảng nghỉ, đổi cách bè kết câu. Thử xem có thể lùi giọng mà không kéo dài vang không.",
+  "problems": [
+    {
+      "sign": "B mất câu khi nghe mono",
+      "test": "Nghe riêng đường khô ở mono, thêm bè rồi thêm vang.",
+      "remedy": "Giữ đường khô ổn định, rà bè nhân đôi gây hụt và thử thu hẹp lớp phụ."
+    },
+    {
+      "sign": "Đoạn gần bị cụt hơi",
+      "test": "Nghe trước và sau khi giảm gửi tại cuối tiếng.",
+      "remedy": "Lùi điểm giảm khỏi phần còn mang nghĩa, kiểm lúc nền trở lại."
+    }
+  ],
+  "hints": [
+    "Nghe không rõ đầu hay đuôi?",
+    "So chỉ khô với khô cộng bè.",
+    "Tạm ngừng gửi ngay trước chữ sau để thử vai của đuôi cũ."
+  ],
+  "assignment": "Biến một câu độc thoại thành lời cả nhóm. Giữ hai điểm phát âm nhận ra được, thay ít nhất một quyết định về bè và một về không gian. Chọn phương án cho đoạn mở.",
+  "output": "Hai WAV trùng thời gian và ghi chú kết quả ở hai chế độ nghe.",
+  "evidence": [
+    "Hai nét phát âm và lớp gây che",
+    "Vai người kể ở A và B, kiểm mono và bản chọn"
+  ],
+  "marker": "Mốc nghe · thời điểm âm sau bắt đầu dưới đuôi cũ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự nghe câu đã thuộc dễ điền phần thiếu. Ví dụ nhạc cụ chưa thử được độ rõ lời.",
+  "recheck": "Nghe nhỏ từ câu liền trước, ghi các điểm vào trước khi xem chữ hoặc nốt.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách tiếng và đuôi",
+      "levels": [
+        "Chỉ ghi xa hay gần",
+        "Nghe chỗ lẫn",
+        "Cô lập tác nhân và kiểm mono",
+        "Dự đoán được chỗ lẫn trong câu khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Khoảng cách của người kể",
+      "levels": [
+        "Chỉ tăng giảm âm lượng",
+        "Có hai không gian",
+        "Giữ nét nói khi chuyển vai nhóm",
+        "Chọn khác đi khi đổi vai đoạn mở"
+      ]
+    }
+  ],
+  "recall": "Đặt câu có nhiều âm ngắn giữa hai lần ngân vào hai khoảng cách, so độ liền và khả năng đếm âm.",
+  "week": "Thử trên lead nhạc cụ mới gợi nhịp nói của bạn. Làm một bản gần và một bản hòa nhóm rồi kiểm trên tổng mono.",
+  "onward": "Ở A08.06, nghe kỹ nhấn và khoảng thở vốn có của người kể.",
+  "source": "Giọng và bè tự thu hoặc hai lớp đàn tự chơi. Chỉ lưu mô tả đã bỏ thông tin riêng tư.",
+  "review": "Tách ba nguyên nhân gồm mức trực tiếp, bè và đuôi. Không gán chất lượng ca từ cho phép thử nhạc cụ.",
+  "version": 91
+}

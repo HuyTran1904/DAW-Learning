@@ -1,0 +1,107 @@
+{
+  "id": "F05.03",
+  "problem": "Bạn hạ cả nhóm trống xuống nhưng vẫn nghe một lớp chạy bên dưới. Tìm đường vòng trước khi cân lại nhóm.",
+  "input": "Hai nguồn riêng trong dự án thử, mỗi nguồn có một insert, thêm một insert trống và một kênh khác để kiểm bên ngoài nhóm. Ghi đường cũ và giảm mức nghe.",
+  "alternative": "Không cần thiết bị ngoài. Có thể dùng hai đoạn WAV hợp lệ sẵn có, chọn phần có chỗ riêng và chỗ cùng phát.",
+  "minutes": [
+    5,
+    14,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.01",
+      "why": "Theo một nguồn đến đúng insert.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.02",
+      "why": "Đọc tổng khi có nhiều lớp.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu nguồn vừa đi thẳng Master vừa qua nhóm tới Master, hạ thanh nhóm tới im có làm nguồn biến mất không?",
+  "explain": "Bus là đường nhận nhiều tín hiệu để điều khiển chung. Khi vẫn còn nhánh đi thẳng, chỉ phần qua bus thay đổi theo thanh nhóm. Hãy vẽ cả hai lối trước khi tháo một lối.",
+  "principles": [
+    "Insert nhận nhóm phải dẫn được tới Master. Từ từng nguồn chọn đích là nhóm, tránh gửi ngược nhóm về nguồn. Một vòng tín hiệu tự trở về có thể gây hồi tiếp, hãy dừng nếu chưa rõ hướng.",
+    "Fader nhóm thay mức ra của cả nhóm. Trên đường nhóm không xử lý và không có nhánh khác, tỉ lệ hai lớp trước nhóm được giữ khi kéo thanh chung. Bộ nén sau đó có thể làm cảm nhận đổi khác."
+  ],
+  "example": "Khi kéo nhóm về im, chỉ còn tiếng vang của lớp thứ hai. Kiểm đường gửi thấy nó còn tới một kênh hiệu ứng riêng. Đó có thể là chủ ý, hãy thử tắt nhánh ấy trên bản sao rồi quyết định có muốn nó cùng đi theo nhóm không.",
+  "exception": "Một đường song song có thể dùng để pha hiệu ứng. Không xóa mọi nhánh khác chỉ vì sơ đồ thử đơn giản hơn.",
+  "steps": [
+    {
+      "action": "Đặt tên insert trống là Nhóm thử. Trong Mixer xác nhận nó chỉ ra Master, không đi về hai nguồn. Lần lượt chọn từng insert nguồn, dùng điều khiển định tuyến dưới đích nhóm để gửi tới nhóm và bỏ đường thẳng dư tới Master trên bản tập.",
+      "check": "Khi phát riêng từng lớp, cột nguồn, nhóm và tổng cùng phản ứng. Kiểm từng hướng nguồn đến nhóm đến tổng.",
+      "undo": "Nếu không rõ chiều, dừng phát, hoàn tác theo sơ đồ cũ và chọn lại nguồn trước khi thay đường."
+    },
+    {
+      "action": "Từ mức nhỏ kéo fader nhóm xuống im rồi trả đúng mức. Lặp riêng từng nguồn và khi ghép cả hai.",
+      "check": "Cả hai đi theo nhóm. Ghi phần còn sót và đường nó đi nếu có.",
+      "undo": "Nếu nhóm im mà tổng còn tín hiệu, kiểm đường gửi phụ, đường trực tiếp và các clip khác trước khi hạ Master."
+    }
+  ],
+  "checkpoint": "Có thể chỉ ít nhất một điểm cắt duy nhất làm im cả hai nguồn nhưng không làm im kênh khác không?",
+  "compare": "Giữ hai fader nguồn, hiệu ứng và mức thiết bị. So sơ đồ trước sau tại cùng đoạn, nghe từng lớp rồi ghép để xác nhận nhóm điều khiển đúng phạm vi.",
+  "vary": "Trên bản riêng đưa một lớp ra khỏi nhóm. Dự đoán phần còn lại khi tắt nhóm, kiểm và cân gần mức nghe ban đầu.",
+  "problems": [
+    {
+      "sign": "Nhóm có vạch mà không ra tổng",
+      "test": "Chọn nhóm, xem đường ra Master, trạng thái tắt và fader.",
+      "remedy": "Trả đúng một đường tới tổng rồi thử từng nguồn ở mức nhỏ. Không nối nhóm về nguồn."
+    },
+    {
+      "sign": "Kéo hết nhóm vẫn còn bản khô",
+      "test": "Chọn từng nguồn, kiểm còn đi thẳng Master hay có bản chồng trên Playlist.",
+      "remedy": "Bỏ đúng đường thừa ở bản thử và kéo lại nhóm. Giữ lại các nhánh có chủ ý trong sơ đồ."
+    },
+    {
+      "sign": "Mức nhảy khi vừa định tuyến",
+      "test": "Dừng phát và kiểm một nguồn có đang tới tổng bằng hai lối.",
+      "remedy": "Hạ mức nghe, chọn một lối trong bài thử và kiểm đỉnh tổng trước khi nghe ghép."
+    }
+  ],
+  "hints": [
+    "Tín hiệu nào không đi qua thanh bạn vừa hạ?",
+    "Mở riêng từng nguồn, kéo nhóm xuống và quan sát Master.",
+    "Chọn nguồn còn nghe, kiểm cả đường thẳng tới Master lẫn đường qua Nhóm thử, chỉ bỏ đường thẳng không cần."
+  ],
+  "assignment": "Gom hai lớp của bạn vào một nhóm, chứng minh cả hai đi theo một thanh mà kênh khác vẫn độc lập. Sau đó tách một lớp và kiểm lại dự đoán.",
+  "output": "Hai sơ đồ tuyến, tên các insert và kết quả khi hạ nhóm ở từng trạng thái.",
+  "evidence": [
+    "Đường của hai nguồn tới Master trước và sau tách",
+    "Điều còn nghe khi kéo nhóm xuống và kiểm kênh ngoài"
+  ],
+  "marker": "Mốc kiểm · hai lớp cùng phát qua nhóm",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ không đọc Mixer. Tiếng còn sót có thể là đường hiệu ứng có chủ ý, cần lần đường mới kết luận.",
+  "recheck": "Phát từng nguồn khi nhóm nhỏ rồi im, trả mức và kiểm tổng cùng kênh ngoài nhóm.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Định tuyến một chiều",
+      "levels": [
+        "Không rõ nguồn và đích",
+        "Một nguồn qua nhóm",
+        "Hai nguồn qua nhóm, không có đường khô dư",
+        "Tách một nguồn mà kênh còn lại vẫn đi đúng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giải thích tín hiệu sót",
+      "levels": [
+        "Hạ Master để chữa",
+        "Nghe được phần sót",
+        "Truy được nhánh trực tiếp hoặc gửi phụ",
+        "Giữ nhánh song song có lý do và kiểm phạm vi"
+      ]
+    }
+  ],
+  "recall": "Dùng hai nguồn khác, vẽ tuyến từ trí nhớ rồi kiểm bằng việc hạ nhóm. Thử tách ngược lớp bạn từng để trong nhóm.",
+  "week": "Mở dự án có nhóm và hiệu ứng riêng. Dự đoán phần đuôi khi hạ nhóm, kiểm từng lối rồi quyết định nên cho phần nào đi cùng nhóm.",
+  "onward": "Dùng sơ đồ để biết tắt một kênh ảnh hưởng tới ai trong F05.04.",
+  "source": "Image-Line Mixer, đường gửi giữa insert và Master trong bản thử cục bộ.",
+  "review": "Tiếng sót không nhất thiết là bản khô. Hạ nhóm, lần nhánh và quyết định có giữ đường phụ.",
+  "version": 91
+}

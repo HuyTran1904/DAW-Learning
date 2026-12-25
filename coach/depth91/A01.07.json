@@ -1,0 +1,117 @@
+{
+  "id": "A01.07",
+  "problem": "Nốt biến âm nghe căng đúng ý khi đặt riêng, nhưng lúc về vẫn thấy chói. Bạn cần xác định bè nào chưa đi tới nơi hoặc phần đuôi nào còn giữ tiếng cũ.",
+  "input": "Một vùng át có đích rõ trong nhạc của bạn, lead cố định và một bè có thể sửa riêng. Có thể tắt pedal và vang trên bản thử.",
+  "alternative": "Dùng tiếng ngắn, khô trong bản sao nếu chưa có pedal. Kiểm chồng nốt bằng độ dài lệnh, ghi chưa thử giữ bằng thiết bị.",
+  "minutes": [
+    6,
+    16,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.02",
+      "why": "Nghe hướng giải của âm bảy.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.06",
+      "why": "Kiểm ảnh hưởng của pedal.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.04",
+      "why": "Xác định cặp định hướng trên át.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hạ bậc chín của át một bán âm, có cần hạ cả âm gốc hoặc giọng hát để khối vẫn đúng không?",
+  "explain": "Không. Đó là thay đổi một thành phần tương đối với gốc giữ nguyên. Cần chọn đích đến của riêng âm ấy dưới lead và kiểm tương tác với các bè còn lại.",
+  "principles": [
+    "Trên át bảy, có thể thử bậc chín giáng hoặc thăng, bậc năm giáng hoặc thăng. Dấu biến âm so với khoảng chuẩn tính từ gốc hợp âm, không nhất thiết là thao tác hạ hoặc nâng một phím trắng. Bậc chín trưởng cách gốc 14 bán âm, hạ một còn 13.",
+    "Âm biến đổi tạo kỳ vọng tùy cách xếp và cách đi tới khối sau. Bước nửa cung tới âm của đích là một khả năng dễ kiểm. Nếu đuôi còn kéo sang lúc về, tai có thể nghe hai cao độ cùng lúc dù đầu nốt mới đặt đúng."
+  ],
+  "example": "Một bè mang chín giáng có thể đi xuống nửa cung tới lớp cao độ của gốc át cũ khi âm ấy có mặt ở đích. Nghe riêng đường này rồi ghép giọng. Nếu bản ngắn tách rõ còn bản dài khó chịu, kiểm thời lượng và pedal trước khi đổi cao độ.",
+  "exception": "Không phải âm gần nhất luôn cho hướng tốt. Nếu nó nhân đôi đúng nốt lead làm câu dày hoặc làm một bè khác đứt, thử đích khác có ý nghĩa hoặc giữ át không biến đổi.",
+  "steps": [
+    {
+      "action": "Trong Piano roll trên bản sao xác định gốc át và đích. Viết trước âm muốn đạt trong bè trong, đo khoảng của nốt định đổi với gốc. Kiểm bản chưa biến âm.",
+      "check": "Có một âm đích thuộc khối sau và biết nốt thử là bậc nào.",
+      "undo": "Nếu không tách được gốc khỏi bass đảo, nghe lại cặp ba và bảy với gốc trước."
+    },
+    {
+      "action": "Chỉ đổi một bậc năm hoặc chín một bán âm có chủ ý. Ngân đường đi qua điểm giải rồi so trường độ ngắn với trường độ giữ lâu hơn, không đổi lead.",
+      "check": "Chỉ được thời điểm căng mạnh nhất và khi nào hết cọ.",
+      "undo": "Nếu cùng lúc còn bản không đổi của nốt, thử tắt riêng nó rồi so xem va chạm đến từ đâu."
+    },
+    {
+      "action": "Kiểm hết lệnh nốt, phần giữ pedal và vang từng thứ một. Nghe lại cả đoạn khi trả hiệu ứng, so với bỏ nốt biến âm.",
+      "check": "Phân biệt sai đường đi với phần ngân chồng. Có thể chọn bỏ biến âm nếu lời rõ hơn.",
+      "undo": "Nếu còn cọ khi đã khô và hết chồng, tìm quan hệ giữa nốt mới tới và lead tại đích, không cắt ngắn mọi bè."
+    }
+  ],
+  "checkpoint": "Khi tắt vang mà điểm về vẫn chói, dấu gì giúp bạn tách lệnh còn chồng với nốt đích vốn đang tranh giọng?",
+  "compare": "Cân độ lớn, giữ cùng mốc và đường bass. So phiên không đổi, đổi ngắn và đổi dài. Dừng khi căng đúng lúc và nghe được cách giải hoặc bảo vệ lý do còn treo.",
+  "vary": "Chuyển thử biến âm sang bè nằm thấp hơn lead. Kiểm khoảng cách với bè bên dưới và tác động vào giọng ở cùng thời lượng.",
+  "problems": [
+    {
+      "sign": "Nghe như hai nốt cãi nhau suốt vùng",
+      "test": "Tắt nốt không biến đổi đang trùng vai hoặc kiểm bè khác giữ phiên bản cũ.",
+      "remedy": "Chọn giữ một bản trong lượt thử, ghép lại với giọng trước khi chốt."
+    },
+    {
+      "sign": "Tới đích vẫn nghe căng",
+      "test": "So khô, tắt giữ pedal rồi trả từng đường đuôi.",
+      "remedy": "Rút lệnh hoặc nhả pedal nếu nguồn chồng. Nếu đuôi vang mang nốt cũ, xử lý riêng phần gửi."
+    },
+    {
+      "sign": "Khó nhận biến âm trong bài",
+      "test": "Nghe bè dẫn với bass rồi thêm phần còn lại.",
+      "remedy": "Nếu chỉ thấy khi nhìn nốt, bỏ phiên phức tạp hoặc đổi vị trí để nghe được tác dụng thật."
+    }
+  ],
+  "hints": [
+    "Bạn muốn bè ấy tới nốt nào?",
+    "Giữ cao độ, thử hai trường độ khi chưa bật vang.",
+    "Dò lại bậc từ gốc át, cho riêng bè thử đi tới âm đã chọn rồi trả pedal sau cùng."
+  ],
+  "assignment": "Thử một biến âm trên át của một câu khác. Đo từ gốc, chỉ rõ đường tới đích, kiểm hai trường độ và so với bỏ biến âm khi có giọng. Ghi lúc cần sửa đuôi thay vì đổi nốt.",
+  "output": "Lưu ba trạng thái trong project, ghi nốt trước sau, thời điểm nhả và bản được giữ.",
+  "evidence": [
+    "Bậc đổi, khoảng từ gốc và nốt đích",
+    "Hai trường độ, pedal hoặc đuôi, ảnh hưởng lên lead khi so bản bỏ"
+  ],
+  "marker": "Mốc nghe · lúc căng nhất và phần đầu khối đến sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Cùng vị trí phím có thể mang cách viết khác. Khoảng theo phím giúp thử quan hệ, không tự xác nhận chức năng hoặc độ dễ chịu.",
+  "recheck": "Từ âm đích đi ngược tới âm biến đổi, hát hoặc chỉ hướng đi rồi nghe cả câu có và không có đuôi xử lý.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chọn và dẫn biến âm",
+      "levels": [
+        "Dời tùy phím",
+        "Xác định một bậc",
+        "Tính đúng khoảng và chỉ nơi tới trong bè",
+        "Chọn lại đích khi âm gần nhất tranh lead"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Phân biệt kéo căng",
+      "levels": [
+        "Xóa cả hợp âm",
+        "Thử rút nốt",
+        "So hai trường độ và cô lập đuôi",
+        "Tách xung đột cao độ khỏi chồng lệnh hoặc vang"
+      ]
+    }
+  ],
+  "recall": "Đổi một thành phần khác trên át, cho nó giải vào bè trong. So hai độ dài với phiên bỏ âm và kiểm lời lúc về.",
+  "week": "Trên một câu có đệm ngân qua điểm đổi khối, thử một biến âm cần giữ lâu rồi chọn cách giải muộn hoặc bỏ. Dẫn chứng hai thời lượng và kiểm riêng lớp ngân.",
+  "onward": "Nếu nền đổi càng nhiều càng tranh, I01.08 giúp ôn nhịp hòa âm trước khi thử khoảng trống ở A01.08.",
+  "source": "Open Music Theory về Altered and Extended Dominants, đối chiếu bằng khoảng cách và thao tác tách đuôi.",
+  "review": "Không dạy mọi biến âm buộc giải cùng hướng. Tìm cả nguyên nhân ngoài cao độ.",
+  "version": 91
+}

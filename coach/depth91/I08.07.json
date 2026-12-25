@@ -1,0 +1,121 @@
+{
+  "id": "I08.07",
+  "problem": "Bạn có hai bản đều đạt kỹ thuật. Một phiên để giọng sát tai, phiên kia mở chỗ cho nhịp dẫn. Người nhận cần hiểu vì sao chọn một hướng mà không phải học tên từng plugin.",
+  "input": "Hai phiên của cùng bài với ưu tiên khác nhau, cùng vùng và thời lượng, brief và tiêu chí bắt buộc. Đặt tên trung tính trước khi nghe.",
+  "alternative": "Nếu hai phương án dài khác nhau, giữ cả hai bản trọn và xuất hai trích đoạn tương ứng cùng độ dài cho sổ. Ghi tác dụng dài nào chưa thể nghe trong trích đoạn.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.06",
+      "why": "Kiểm bản nghe đủ hai đầu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.09",
+      "why": "Bênh vực cả phía không chọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Đối chiếu sau cân.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Câu “B thêm 2 dB và nhiều vang hơn” cho người nhận biết được họ sẽ nghe rõ điều gì, mất điều gì chưa?",
+  "explain": "Đó là mô tả thao tác. Cần nối nó với một thay đổi có thể tìm lại, mục tiêu nghe và cái giá người nhận có thể cân nhắc.",
+  "principles": [
+    "Hai phương án hợp lệ phải cùng giữ điều bắt buộc. Sau đó mới phân biệt ưu tiên có thể đánh đổi. Nếu một bản còn mất chữ bắt buộc, đó là lỗi cần xử lý, chưa phải một hướng nghệ thuật ngang hàng.",
+    "Một lời giới thiệu hữu ích chỉ chỗ nên nghe, mô tả tác động và nêu điều kiện lựa chọn. Tránh tên thiên vị như bản chuẩn và bản lỗi trước khi người nghe tự so."
+  ],
+  "example": "Ở câu kết, A giữ giọng gần nên nghe cả hơi lấy đà nhưng nhịp đáp nhẹ. B cho nhịp đáp tiến lên, vẫn hiểu lời nhưng mất một phần thân mật. Nếu đề cần nghe riêng lời lúc khuya, chọn A và nêu tình huống biểu diễn có thể ưu tiên B.",
+  "exception": "Nếu B mạnh chỉ vì to hơn trên toàn bài, chưa có hai hướng. Cân ở vùng không đổi rồi nghe lại điểm tương phản trước khi trình bày.",
+  "steps": [
+    {
+      "action": "Đặt A và B trên hai đường nghe tách trong Playlist sạch, chỉ bật một bản mỗi lần. Đánh dấu một mốc chung cần giữ và mốc có khác biệt rõ nhất.",
+      "check": "Cả hai bản đều qua điều kiện bắt buộc ở mốc chung.",
+      "undo": "Nếu một bản trượt, đưa lại vào nhánh thử và xử lý lỗi trước khi gọi là lựa chọn."
+    },
+    {
+      "action": "Nghe A/B rồi B/A đã cân. Viết một câu bênh mỗi bên không dùng tên công cụ, gồm người nghe được gì và điều bị giảm.",
+      "check": "Có thể chỉ đúng chi tiết trong từng bản ở mốc đã ghi.",
+      "undo": "Nếu hai câu đều chỉ nói hay hơn, thử đổi nhiệm vụ từ nhắc lời sang gõ theo câu đáp."
+    },
+    {
+      "action": "Chọn bản phù hợp đề và nêu đúng một thay đổi yêu cầu có thể làm bạn đổi bên. Mở lại hai WAV từ tên giao.",
+      "check": "Lời giới thiệu không lẫn phiên, tên và mốc khớp.",
+      "undo": "Nếu chỉ trích đoạn cho thấy khác biệt, ghi phần ngoài vùng cần nghe thêm trước khi chốt cả bài."
+    }
+  ],
+  "checkpoint": "Nếu xóa mọi tính từ khen, người nghe còn biết lúc nào và nên chú ý đến vai nào không?",
+  "compare": "Đảo thứ tự, giữ cùng phần dẫn và mức cảm nhận. Dừng khi cả hai có lý do âm nhạc và bạn biết mục tiêu nào quyết định.",
+  "vary": "Giới hạn lời giới thiệu trong một câu cho mỗi bản. Giữ dấu âm cụ thể, bỏ tên xử lý.",
+  "problems": [
+    {
+      "sign": "Bản mạnh luôn là bản lớn",
+      "test": "Hạ bản lớn rồi nghe lại phần có cả giọng và nhịp.",
+      "remedy": "Nếu hết tương phản, thử một ưu tiên phân vai khác trên bản sao."
+    },
+    {
+      "sign": "Mốc nghe trỏ nhầm hướng",
+      "test": "Mở lại theo tên trong phiếu và đối chiếu sự kiện đặc trưng.",
+      "remedy": "Sửa nhãn cùng mốc trước khi giới thiệu, tránh dựa vào thứ tự thư mục."
+    },
+    {
+      "sign": "Không phân biệt lợi hại",
+      "test": "Nghe từng bản tới hết câu sau ở hai nhiệm vụ khác nhau.",
+      "remedy": "Nếu vẫn giống nhau, ghi chưa có hướng hai có ý nghĩa và quay lại thiết kế lựa chọn thật."
+    }
+  ],
+  "hints": [
+    "Điều bắt buộc nào cả hai phải giữ?",
+    "Thử nhắc lời ở một lượt rồi gõ nhịp ở lượt khác.",
+    "Chọn đúng một điểm tương phản, viết một điều được và một điều mất cho từng bên."
+  ],
+  "assignment": "Trình bày hai hướng khả thi cho cùng một brief. Nộp A/B, chỉ nơi cả hai đạt và nơi chúng đánh đổi khác nhau. Chọn bản chính và nêu một điều kiện khiến bản kia hợp hơn.",
+  "output": "Lưu hai WAV cùng vùng và phiếu giới thiệu theo tên tệp. Ghi liên hệ với bản trọn nếu dùng trích đoạn.",
+  "evidence": [
+    "Điều kiện chung và dấu kiểm ở hai bản",
+    "Lợi hại của A và B tại mốc tương phản",
+    "Bản chính, lý do và điều kiện đổi hướng"
+  ],
+  "marker": "Mốc nghe · điểm bắt buộc và điểm bộc lộ khác biệt rõ nhất",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tên trung tính không làm người đã thực hiện quên bản nào là bản nào. Ghi riêng phần tự đánh giá và phần người nhận thực sự phản hồi.",
+  "recheck": "Đọc lời giới thiệu khi không nhìn Mixer, mở bản phụ trước rồi kiểm cả hai điểm đúng như mô tả.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Giới thiệu cho người nghe",
+      "levels": [
+        "Liệt kê plugin",
+        "Có một câu cho mỗi bản",
+        "Nêu dấu, ích lợi và tổn thất của cả hai",
+        "Giải thích được bằng nhiệm vụ nghe không cần thuật ngữ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn theo đề",
+      "levels": [
+        "Luôn chọn bản mới",
+        "Có bản ưa thích",
+        "Kiểm điều bắt buộc rồi chọn theo ưu tiên",
+        "Chỉ rõ khi yêu cầu đổi làm bản phụ hợp hơn"
+      ]
+    }
+  ],
+  "recall": "Đảo ưu tiên từ thân mật sang dễ theo nhịp khi biểu diễn. Nộp hai bản phù hợp, kiểm lại điều bắt buộc và ghi có cần đổi bên không.",
+  "week": "So hai hướng cho người nghe chỉ được nghe trích đoạn ngắn trước khi nghe trọn. Nộp cùng vùng, nêu cái giá chỉ lộ ở ngữ cảnh dài và điều có thể đổi khuyến nghị.",
+  "onward": "I08.08 dùng hai câu giới thiệu để đối chiếu phản hồi mà không gán lời cho người khác.",
+  "source": "Hai WAV của học viên và phiếu lựa chọn dựa trên điều kiện của brief.",
+  "review": "Phân biệt khác biệt do mức với ưu tiên nghệ thuật và tách lỗi bắt buộc khỏi sở thích.",
+  "version": 91
+}

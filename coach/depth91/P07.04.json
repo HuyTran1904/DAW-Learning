@@ -1,0 +1,104 @@
+{
+  "id": "P07.04",
+  "problem": "Bạn có tám ô mở rất trau chuốt nhưng bấm phát đến cuối vẫn gặp chỗ trắng do chưa viết. Cần một bản chạy trọn trước lượt sửa chi tiết.",
+  "input": "Phiếu đích, ý của bạn và bản dẫn tạm. Chọn một khoảng làm việc đủ để xuất và nghe lại.",
+  "alternative": "Chưa có nhiều tiếng, dùng một nguồn duy nhất và các biến thể do bạn tự làm. Đánh dấu chỗ chủ ý im.",
+  "minutes": [
+    3,
+    12,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.01",
+      "why": "Chọn điều kiện dừng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.03",
+      "why": "Có bản dẫn truyền nhịp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bản thô cần đủ mọi lớp mới cho biết đoạn giữa dẫn tới đâu không?",
+  "explain": "Chỉ cần đủ vai cho người nghe theo hành trình. Nếu điểm kết chưa tồn tại, sửa độ sáng ở mở chưa giúp kiểm hành trình ấy.",
+  "principles": [
+    "Khung là phiên bản tối thiểu có thể đi từ đầu qua thay đổi đến kết. Khoảng im chủ ý có nhiệm vụ và điểm vào lại, khác vùng trống chưa có quyết định.",
+    "Chia buổi thành lượt dựng, lượt nghe trọn và lượt sửa một trở ngại. Ghi ý tưởng trang trí riêng để không ngắt lượt dựng."
+  ],
+  "example": "Bạn mất phần lớn buổi vào trống mở. Thử đặt điểm kết trước, nối tới nó bằng một lần biến đổi vai dẫn đã có. Nếu nghe trọn và biết chỗ nào chưa dẫn tới kết, ưu tiên sửa chỗ ấy thay vì thay bộ trống.",
+  "exception": "Nếu chính chất tiếng là nhịp điệu nhận diện, cần đủ nét ấy trong khung. Cất mọi chi tiết có thể làm bản thô không kiểm được mục tiêu.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt ba mốc mở, đổi hướng và kết. Điền câu giữ vai chính ở mỗi mốc trước khi thêm lớp.",
+      "check": "Phát một lượt biết ý xuất phát và nơi nó tới.",
+      "undo": "Nếu bí ở giữa, thử một biến thể ngắn từ chất liệu mình đã viết rồi kiểm có cần giữ."
+    },
+    {
+      "action": "Phát ở Song không quay vòng, ghi lần đầu bị đứt hướng. Sửa đúng một chỗ, xuất WAV thô và phát ngoài DAW.",
+      "check": "Đi trọn được ba mốc và phân biệt im chủ ý với đoạn thiếu.",
+      "undo": "Nếu tệp chỉ có đoạn đầu, kiểm vùng chọn khi xuất, không viết đè cách phối vội."
+    }
+  ],
+  "checkpoint": "Nếu gỡ chi tiết vừa tốn công nhất, bạn còn kiểm được đích không? Điều gì cần làm ngay vì thiếu nó không nghe trọn được?",
+  "compare": "So bản trước và sau một sửa từ đầu đến cuối, cùng mức. Chọn bản đủ kiểm mục tiêu sớm nhất và ghi việc hoãn.",
+  "vary": "Thử bắt đầu từ kết, sau đó dựng mở và chỉ viết phần giữa khi biết cần đi đâu.",
+  "problems": [
+    {
+      "sign": "Mở cứ kéo dài",
+      "test": "Kiểm lúc đầu tiên ý chính đã nhận ra được, thử bỏ lượt thừa.",
+      "remedy": "Dành thời gian vừa có cho kết rồi nghe lại mạch."
+    },
+    {
+      "sign": "Không nhận ra đoạn chưa xong",
+      "test": "Nghe không nhìn, ghi nơi không đoán được ai tiếp tục rồi đối chiếu mốc.",
+      "remedy": "Thử một bản nối đơn giản, bỏ nó nếu khoảng im hiện tại đã có chức năng rõ."
+    }
+  ],
+  "hints": [
+    "Bạn chưa thể phát đến đâu?",
+    "Tạm ẩn lớp trang trí và nghe đường dẫn tới kết.",
+    "Đặt chất liệu của chính bạn vào điểm kết trước, sau đó chỉ sửa chỗ không dẫn được tới nó."
+  ],
+  "assignment": "Trong thời gian đã tự chốt, làm một bản thô nghe liền từ mở tới kết. So thứ tự ưu tiên ban đầu với điều phải sửa sau một lượt nghe trọn.",
+  "output": "Lưu project khung và WAV toàn đoạn ở thư mục bản thô, kèm danh sách việc hoãn.",
+  "evidence": [
+    "Ba mốc và việc của khoảng trống nếu có",
+    "Việc sửa sau khi nghe trọn và việc hoãn"
+  ],
+  "marker": "Mốc nghe · lần đầu mất hướng hoặc nơi có nguy cơ đứt",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Có WAV dài không chứng minh mọi phần đã có ý. Cần nghe lại hành trình.",
+  "recheck": "Phát tệp từ thư mục lưu, kể ba mốc mà chưa xem ghi chú và so với phiếu đích.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dựng tới đích",
+      "levels": [
+        "Chỉ một vòng",
+        "Có hai đầu rời",
+        "Tệp đi trọn mở, đổi hướng và kết",
+        "Kiểm khoảng im và bản mở lại ngoài project"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Ưu tiên sau lượt nghe",
+      "levels": [
+        "Chỉ trang trí",
+        "Có việc hoãn",
+        "Chọn sửa theo chỗ đứt đã nghe",
+        "Đổi thứ tự làm mà vẫn giữ đúng đích"
+      ]
+    }
+  ],
+  "recall": "Dựng từ đoạn kết cho ý khác, ghi phần phải sửa khi nối ngược về mở. Nộp bản thô đã nghe trọn.",
+  "week": "Làm khung cho demo bắt buộc có một khoảng dừng dài. Kiểm vì sao người nghe vẫn biết bài chưa kết và hoãn phần trang trí ít ảnh hưởng.",
+  "onward": "P07.05 dùng bản khung để nghe hai cực mật độ khi cân nháp.",
+  "source": "Rà thứ tự làm việc bằng bản xuất thô ở chế độ Song và phiếu đích.",
+  "review": "Nghe trọn là phép kiểm sớm. Bản khung chưa phải bản khóa.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "P07.03",
+  "problem": "Bạn gõ được câu dẫn bằng chuột nhưng khi thử nhắc theo lại không còn chỗ thở. Hãy tạo bản tạm giúp kiểm câu trước khi có người hát.",
+  "input": "Câu do bạn viết, nền có mốc vào, nhạc cụ có sẵn hoặc bản giọng tự thu đã cho phép dùng. Không cần gửi giọng đi đâu.",
+  "alternative": "Không mic, dùng Piano roll. Nếu không thể thử hát, gõ nhịp câu và đánh dấu chỗ ngắt dự kiến, giữ trạng thái chưa kiểm giọng.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.02",
+      "why": "Dành chỗ cho vai dẫn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.03",
+      "why": "So độ dài lệnh với tiếng nhả.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có khoảng trống giữa hai nốt trên màn hình thì người hát chắc chắn lấy hơi được chưa?",
+  "explain": "Chưa. Phụ âm, tốc độ, cách nối từ và người hát đều ảnh hưởng. Đuôi nhạc cụ còn có thể khiến chỗ ngắt nghe chưa rõ.",
+  "principles": [
+    "Lead tạm là đường dẫn tai dùng kiểm nhịp câu và nét chính trước khi chốt cách thể hiện. Âm vực viết trải từ nốt thấp nhất tới cao nhất của câu. Đó không phải giới hạn an toàn hay khả năng của người hát.",
+    "Tách thời điểm bắt đầu nốt khỏi lúc tai nhận ra âm, nhất là tiếng vào mềm. Để ý chữ cuối trước lúc nghỉ và đầu ý sau, thử rút phần giữ trước khi dời điểm vào."
+  ],
+  "example": "Tiếng đàn ngân qua ranh giới từ làm câu nghe liền một hơi. Thử rút đuôi một nốt trước biên, nghe lại với nền và gõ lời. Nếu ngắt nghe rõ mà điểm nhấn không dời, giữ để thử giọng sau.",
+  "exception": "Một chỗ nối ý cố tình liền có thể mất nghĩa nếu ngắt giữa từ. Thử tìm chỗ thở ở biên ý trước đó.",
+  "steps": [
+    {
+      "action": "Trong Piano roll nhập câu riêng hoặc đặt bản thu của mình vào Playlist. Đánh dấu đầu câu, chỗ nghỉ và cuối, ghi vùng cao thấp biết được.",
+      "check": "Chỉ ra được lần vào và khoảng dự kiến nghỉ, ghi rõ nguồn là đàn hay giọng.",
+      "undo": "Nếu không biết cao độ bản thu, ghi chưa đo, không đoán theo tên nhạc cụ."
+    },
+    {
+      "action": "Nghe với nền, gõ hoặc đọc nhịp lời ở mức thoải mái. Trên bản sao thử đổi thời điểm nhả quanh một biên ý rồi phát lại.",
+      "check": "Nghe được dấu ngắt và nhấn sau còn đúng chỗ.",
+      "undo": "Nếu mất chữ, hoàn tác và chuyển vị trí nghỉ sang biên khác. Không cố hát ngoài vùng thoải mái."
+    }
+  ],
+  "checkpoint": "Khoảng trống nằm giữa hai lệnh hay thực sự nghe được ở cuối chữ? Nếu chưa rõ, tắt vang tạm rồi kiểm lại.",
+  "compare": "Cùng tốc độ và câu nền, so bản cũ và mới tại một chỗ lấy đà và một chỗ nghỉ. Tách cảm giác nhắc theo khỏi kết luận hát được.",
+  "vary": "Đổi sang tiếng có đầu mềm hơn và thử giữ cảm giác vào câu mà không đổi nhịp nền.",
+  "problems": [
+    {
+      "sign": "Có khe vẫn nghe dính",
+      "test": "Solo nguồn, kiểm đuôi vang và phần nhả khi giữ lệnh cũ.",
+      "remedy": "Rút đuôi trên bản thử, trả nền rồi kiểm chỗ ngắt."
+    },
+    {
+      "sign": "Không phân biệt nhấn bằng tai",
+      "test": "Gõ nhịp chữ trước, so với đầu âm nghe được thay vì cạnh nốt vẽ.",
+      "remedy": "Đổi tạm sang nguồn có cạnh rõ để định vị, sau đó thử lại tiếng cũ."
+    },
+    {
+      "sign": "Câu quá dài khi thử",
+      "test": "Đọc nhẹ riêng lời, xác định nơi cần ngừng trước khi hết ý.",
+      "remedy": "Chia lại theo nghĩa và giữ một bản chờ người hát kiểm. Không ép kéo hơi."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người khác vào ở chữ hay nhấn nào?",
+    "So gõ câu riêng với nghe nhạc cụ trên nền.",
+    "Đặt một khoảng nghỉ tại ranh giới ý rồi thử nhấc đuôi trước khi dời cả câu."
+  ],
+  "assignment": "Tạo lead tạm truyền được nhịp kể, có một chỗ nghỉ hợp ý và một điểm vào dễ nhận. Ghi rõ điều còn phải thử với người thể hiện.",
+  "output": "Lưu bản tạm và phương án nhả khác trong project, ghi loại nguồn và phạm vi đã kiểm.",
+  "evidence": [
+    "Nguồn, âm vực biết được và phần chưa xác minh",
+    "Nhịp vào, biên ý nghỉ và điều đổi khi nhả"
+  ],
+  "marker": "Mốc nghe · cuối cụm trước hơi và đầu cụm kế",
+  "media": "optional",
+  "required": [],
+  "limit": "MIDI không chứa hơi thở hay phát âm thực. Một người thử cũng không đại diện cho mọi giọng.",
+  "recheck": "Mở lại từ một câu trước, gõ vị trí dự định vào mà không nhìn lưới rồi nghe phần nhả.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Độ rõ nhịp kể",
+      "levels": [
+        "Theo ô vẽ",
+        "Nghe một nhấn",
+        "Xác định đầu, nghỉ, nhấn sau trong tổng",
+        "Tách trễ do đầu âm khỏi trễ của lệnh"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn bản tạm",
+      "levels": [
+        "Khẳng định ai cũng hát được",
+        "Nêu loại nguồn",
+        "Ghi vùng biết được, biên nghĩa và điều cần thử",
+        "Thay phương án khi cách phát ảnh hưởng câu"
+      ]
+    }
+  ],
+  "recall": "Đổi nguồn có phần nhả dài cho câu mới. Chọn điểm nghỉ mà vẫn giữ được nét kết và nói rõ giới hạn thử giọng.",
+  "week": "Làm hai cách thể hiện một ý nhiều chữ trên nền có chỗ ngắt bất ngờ. Kiểm người thể hiện còn đoán được điểm vào lại không, ghi rõ nếu chỉ tự gõ.",
+  "onward": "Giữ bản dẫn đủ kiểm để dựng khung trước khi trang trí tại P07.04.",
+  "source": "Đối chiếu lệnh trong Piano roll, tiếng phát và nhịp đọc tự nguyện ở máy.",
+  "review": "Khe MIDI là giả thuyết về chỗ thở. Không dùng nó chứng nhận khả năng hát.",
+  "version": 91
+}

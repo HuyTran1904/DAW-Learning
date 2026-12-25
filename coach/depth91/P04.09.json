@@ -1,0 +1,107 @@
+{
+  "id": "P04.09",
+  "problem": "Một chữ trong hook càng kéo dài càng khó theo. Đó là căng hòa âm cần giải quyết hay hai bè ở gần nhau khiến bạn nghe nhầm đường?",
+  "input": "Lead hoặc giọng tách khỏi đệm, một bè có thể di chuyển riêng, giữ bass để kiểm lại.",
+  "alternative": "Dùng nhạc cụ thay lời để thử cao độ. Đánh dấu chưa xác nhận âm tiết nếu không có giọng.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.05",
+      "why": "Lần theo câu khi đệm ở gần.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.08",
+      "why": "Nghe đích đến qua lúc đổi nền.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đưa bè đệm sang quãng khác mà giữ tên nốt, điều gì giúp bạn phân biệt cạnh tranh vùng với cọ do kéo dài?",
+  "explain": "Nếu đường chính nổi rõ trở lại nhưng vẫn còn cảm giác căng đến lúc nền đổi, có thể có cả hai vấn đề. Kiểm thêm thời gian hai nốt cùng vang.",
+  "principles": [
+    "Cọ ở đây là cảm giác căng tại một mốc khi nốt chính gặp nền. Độ nổi phụ thuộc khoảng đặt, thời gian, âm sắc và điểm giải quyết sau đó.",
+    "F03.05 thử giãn khoảng để giữ đường chính. Bây giờ cần kiểm cả thời điểm đổi hòa âm với bass mà không di chuyển câu hát. Một hợp âm đổi muộn làm hai nền gặp nhau khác đi."
+  ],
+  "example": "Một tiếng kéo từ nền cũ sang mới nghe gắt. Giãn bè giúp phân biệt hai đường nhưng tiếng còn gợn. Dời riêng lần vào của bè gây cọ muộn hơn, thời gian cọ ngắn lại. Nếu khi bật bass chỗ chuyển chùng đi thì cân nhắc giữ độ căng cũ.",
+  "exception": "Độ căng có chủ đích có thể làm từ khóa đáng nhớ. Nếu còn hiểu rõ chữ và nghe được điểm giải quyết, giữ gốc là lựa chọn có căn cứ.",
+  "steps": [
+    {
+      "action": "Trên bản riêng bật lead rồi thêm từng bè ở mốc vướng. Trong Piano roll thử chuyển đúng một nốt đệm sang quãng khác, giữ tên và nhịp.",
+      "check": "Ghi khả năng theo câu và mức căng thành hai nhận xét.",
+      "undo": "Nếu mất hẳn đường nền, kiểm nốt đã dời có đè bè khác không."
+    },
+    {
+      "action": "Trở về gốc. Giữ cao độ và thử thay lúc vào hoặc buông của bè cọ để rút khoảng trùng. Không chạm sự kiện lead.",
+      "check": "Đối chiếu độ căng trước sau và hướng đi của nền khi bật bass.",
+      "undo": "Nếu bass đã báo hợp âm mới trước đó, thử nghe từng cặp rồi kiểm toàn khối. Tránh vô tình dịch toàn nhóm."
+    }
+  ],
+  "checkpoint": "Bạn đã thay quan hệ dọc giữa các bè hay thời gian chúng ở cùng nhau? Mốc nào vừa được giải quyết?",
+  "compare": "So gốc với từng nhánh cùng mức. Nghe cả chữ sau mốc căng. Chọn bản bảo vệ câu và còn hướng về điểm đến.",
+  "vary": "Thử giữ nguyên cả thời gian lẫn cao độ của mọi bè, chỉ thay màu một tiếng đệm và nghe độ rõ.",
+  "problems": [
+    {
+      "sign": "Giãn bè mà vẫn cọ",
+      "test": "Giữ riêng cặp, đánh dấu đoạn cùng ngân và lúc nền đổi.",
+      "remedy": "Thử rút phần chồng của một bè, trả lại quãng gốc để tách hai phép thử."
+    },
+    {
+      "sign": "Hết cọ nhưng câu mất hướng",
+      "test": "So nốt tiếp sau và đường trầm trên gốc với bản sửa.",
+      "remedy": "Trả một phần thời gian căng, nghe giải quyết trong tổng. Không thay cả hợp âm vội."
+    },
+    {
+      "sign": "Không thấy khác biệt khi solo",
+      "test": "Cho từng lớp vào lại, kiểm hiệu ứng chung và đầu trùng phụ âm.",
+      "remedy": "Nếu chỉ mất chữ khi nhiều lớp cùng vào, trở lại P04.06 trước khi quy cho cao độ."
+    }
+  ],
+  "hints": [
+    "Bạn mất dấu câu hay vẫn nghe câu nhưng thấy căng?",
+    "Tắt một bè, ghi rõ hai nhận xét đó tách nhau.",
+    "Từ gốc thử giãn quãng, hoàn tác rồi thử rút thời gian chồng, giữ nguyên lead."
+  ],
+  "assignment": "Giữ nguyên lead của bạn. Chọn một điểm khó nghe, so thay khoảng bè với thay thời điểm đổi nền rồi giải thích quyết định khi bass trở lại.",
+  "output": "Bản gốc và hai nhánh thử, mốc bắt đầu cọ và điểm giải quyết.",
+  "evidence": [
+    "Cặp gây vướng và đoạn cùng ngân",
+    "Độ rõ câu, độ căng ở hai phép thử và vai bass khi ghép"
+  ],
+  "marker": "Mốc nghe · nơi nốt chính đi qua lần đổi nền",
+  "media": "optional",
+  "required": [],
+  "limit": "Thay quãng có thể thay luôn màu nhạc cụ. Nghe bớt gắt chưa đủ chứng minh nốt cũ sai.",
+  "recheck": "Bật lại đúng âm vực và thời gian ban đầu, thử từ câu trước rồi kiểm nốt sau chỗ căng.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Phân biệt nguyên nhân",
+      "levels": [
+        "Đổi cả hợp âm",
+        "Tìm được bè nghi vấn",
+        "Tách thử quãng và thời gian khi giữ lead",
+        "Nhận ra hai nguyên nhân cùng tồn tại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ điểm đến",
+      "levels": [
+        "Xóa mọi cọ",
+        "Giữ câu chính",
+        "Chọn theo độ rõ và hướng dẫn của bass",
+        "Giữ độ căng có chủ đích ở bối cảnh khác"
+      ]
+    }
+  ],
+  "recall": "Tìm một chữ khác vẫn rõ dù có căng. Rút thử thời gian trùng và giải thích vì sao nên trả lại hoặc giữ.",
+  "week": "Ở demo khác, giữ lead và nhịp đổi nền cố định. So hai cách phân bố bè đệm để giữ cảm giác chờ mà không lẫn câu chính.",
+  "onward": "Dùng mốc đã kiểm làm chỗ thử độ nhớ trong bản demo P04.10.",
+  "source": "Đối chứng bằng tách bè, chuyển quãng và thay thời gian trên nhánh độc lập.",
+  "review": "Cọ và mất đường là hai dấu riêng. So hai biến rồi kiểm cả bass trước khi chọn giữ căng.",
+  "version": 91
+}
