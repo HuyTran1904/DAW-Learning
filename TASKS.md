@@ -1689,3 +1689,7 @@ PASS py8 181/181, py8b 20/20, build8, L3 --dry-run mô phỏng. FAIL pc8 3 ca tr
 ## 11.9 · từ ecb5795
 
 PASS py9 89/89. tools.teaching12 24/24 kiểm tra xác định (mỗi nhóm 8), .local-grading/v12/cards9/blind.csv chưa thẩm định. Edge pc9 7/7, xem ảnh 1366 và 1920 thấy còn gợi ý đích, sửa và thêm assertion. PASS pc9b 5/5 qua Hôm nay, tự kiểm, A/B, ẩn mẫu, thử lại tắt AI, lưu hai lần và restart. Ảnh trong pc9b/results. Tiếp theo toàn bộ hồi quy và cài sạch. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 12.0 candidate · từ 50d7395
+
+PASS lint, typecheck, test:unit 233/233, build SHA-256 index 94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d. PASS pkgchecks 45/45. PASS Ollama local qwen2.5:0.5b CPU 100% via review76.guide, một lượt thật (cpu12/ollama.json). IN_PROGRESS pytest đầy đủ all12/pytest.log và Edge candidate/test.log, 943 ca liệt kê, một worker. NOT RUN cài sạch. Live BLOCKED. Tiếp theo kiểm gói và đối chiếu tổng theo ID. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

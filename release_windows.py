@@ -115,6 +115,13 @@ def preview_files(root: Path) -> list[Path]:
         files.extend(root / name for name in COURSE_FILES)
         if (root/"coach/gemini11.py").is_file():
             files.append(root/"tools/live11.py")
+            if (root/"coach/graph12.py").is_file():
+                files.append(root/"tools/reconcile12.py")
+                files.extend(root/"docs/v12"/name for name in (
+                    "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",
+                    "LIVE-GEMINI.md", "ARCHITECTURE.md", "ROLLBACK.md", "results.json",
+                    "first.json", "errors.json",
+                ))
             files.extend(root/"docs/v11"/name for name in (
                 "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",
                 "baseline.json", "offline.json",

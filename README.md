@@ -1,4 +1,4 @@
-# DAW Learning 11.5 · Bản phát triển PC
+# DAW Learning 12.0 · Ứng viên phát triển PC
 
 **FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
 
@@ -23,7 +23,13 @@ npm.cmd --prefix frontend ci
 
 Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist chỉ cần chạy `.\install.cmd` và `.\start-v2.cmd` trong thư mục mới. Trước khi nâng cấp, đọc [cách sao lưu và phục hồi cả hai SQLite](docs/v10/MIGRATION.md). Tệp WAV, MIDI của bạn cần giữ riêng.
 
-### Học với Coach 11.5
+### Học với Coach trên PC
+
+Trong Học tập → Làm bài nhạc đầu tiên, chọn một phong cách rồi mở bài MIDI bốn ô. Nộp A, chỉ sửa một điểm trong Piano roll và xuất B từ cùng mốc. Nghe A và B cùng ô, lưu số đo nếu cần rồi chọn **Tự làm lại không xem mẫu**. Lượt này tắt AI. Mục tiêu là tự nhận ra điều mình muốn giữ khi nghe lại.
+
+Bản thử giữ GraphRAG và bộ điều phối sau hai cờ độc lập, mặc định tắt. Gemini thật còn chờ cấp quyền và nghiệm thu. Xem [thiết lập PC](docs/v12/SETUP-WINDOWS.md), [giới hạn Gemini](docs/v12/LIVE-GEMINI.md), [kiến trúc](docs/v12/ARCHITECTURE.md), [đánh giá](docs/v12/EVAL.md), [kiểm thử](docs/v12/TEST-RESULTS.md), [khôi phục](docs/v12/ROLLBACK.md) và [tiến độ](docs/v12/PROGRESS.md).
+
+### Thiết lập đã có từ 11.5
 
 - Mở [Hồ sơ → Cài đặt Coach](http://127.0.0.1:8765/profile) để chọn ngoại tuyến, Ollama hoặc Gemini. Mặc định ngoại tuyến. [Thiết lập và hạn mức](docs/v11/SETUP-WINDOWS.md) giải thích dữ liệu chia sẻ và cách tắt.
 - Vào [Studio → Phân tích](http://127.0.0.1:8765/studio/analyze), hỏi “Sidechain compression là gì?” rồi kiểm nguồn và thử trên bản sao trong FL Studio.
