@@ -1,7 +1,7 @@
 import {test} from "./server";
 import {expect} from "@playwright/test";
 
-const cases:[string,string,number][]=[["Đừng tăng lên 100 BPM, chỉ chuyển sang Mi thứ","E",88],["Giữ nguyên giọng, đừng chuyển sang Mi thứ","D",88],["Đừng phát thử","D",88],["Không giảm 5 bpm","D",88],["Giảm đi 5 BPM","D",83],["Không phải 88 BPM, ý mình là 95 BPM","D",95]];
+const cases:[string,string,number][]=[["Chưa muốn tăng lên 100 BPM","D",88],["Khoan hay chuyen sang Mi thu","D",88],["Tăng thêm 5 BPM","D",93],["Đừng đổi tempo, chỉ chuyển sang Mi thứ","E",88],["Đừng tăng lên 100 BPM, chỉ chuyển sang Mi thứ","E",88],["Giữ nguyên giọng, đừng chuyển sang Mi thứ","D",88],["Đừng phát thử","D",88],["Không giảm 5 bpm","D",88],["Giảm đi 5 BPM","D",83],["Không phải 88 BPM, ý mình là 95 BPM","D",95]];
 for(const [q,key,bpm] of cases){
   test("PC isolated Vietnamese edit "+q+" @pc",async({page,server})=>{
     await page.goto(server.url+"/studio/analyze");

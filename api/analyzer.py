@@ -50,7 +50,11 @@ def measure(data: bytes, start: float, duration: float | None, end: bool,
     check=level_check(report)
     peak=np.abs(report.samples).max(axis=1)
     envelope=[float(block.max()) for block in np.array_split(peak,min(320,len(peak)))]
-    bins=np.unique(np.geomspace(1,len(report.frequencies),240).astype(int)-1)
+    # Partition every Welch bin exactly once. Keep the actual coordinate
+    # of each maximum, including DC and Nyquist, never the band centre.
+    edges=np.unique(np.geomspace(1,len(report.power)+1,241).astype(int)-1)
+    edges[-1]=len(report.power)
+    bins=np.array([lo+np.argmax(report.power[lo:hi]) for lo,hi in zip(edges,edges[1:])])
     power=10*np.log10(np.maximum(report.power[bins],1e-16))
     result=Analysis(start=report.source_start,duration=len(report.samples)/report.rate,
                     total=info.seconds,format=f"{info.container} · {info.subtype}",

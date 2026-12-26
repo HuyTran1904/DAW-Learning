@@ -1,0 +1,5 @@
+# Nhật ký 11 · feature/daw-learning-11-gemini-coach-pc
+
+## 11.0 · từ 1778e6f
+
+main và origin/main cùng 1778e6fbeabdc6953af1a46fc2465dfa19a067b7. Hai prompt 10 và 11 chưa theo dõi được giữ riêng. Python 3.11.9, Node 22.22.0, môi trường có sẵn theo README. DAW_RUN, DAW_KB, DAW_LIBRARY dưới .local-grading/v11. Năm câu ngoại tuyến trong baseline.json. tools.open67 và open73 đạt cả hai cấu hình FTS. pytest test_v11 từ 1 đạt 6 trượt lên 7 đạt, cùng test_audio, test_release701, test_context70 đạt 40/40. npm run build và test:e2e:pc -- --workers=1 welch11 negation641 đạt 11/11. Phổ giữ cực đại theo dải, nhãn 6000, 12000 và 4995,7 Hz. Sửa giới hạn phủ định và kiểm lượt sau. Tiếp theo là kiểm soát cloud.

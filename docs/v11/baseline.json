@@ -1,0 +1,158 @@
+[
+  [
+    "EQ là gì?",
+    [
+      "fl-peq2:Fruity Parametric EQ 2"
+    ],
+    "Đổi EQ quanh 2 kHz có làm tiếng gảy dịu đi?",
+    "Đồ thị cho biết vùng nào có năng lượng để thử nghe kỹ hơn.",
+    {
+      "request_id": "5e92d2044244431d82de0d0feff5145d",
+      "revision": "",
+      "task": "teaching",
+      "status": "off",
+      "requested": "",
+      "received": "",
+      "digest": "",
+      "device": "",
+      "prompt_version": "coach-choice-1",
+      "input_hash": "",
+      "reason": "disabled",
+      "calls": 0,
+      "elapsed_ms": 0,
+      "load_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "valid": false,
+      "completed": false,
+      "cached": false,
+      "applied_field": "",
+      "choice": ""
+    }
+  ],
+  [
+    "EQ dùng để làm gì khi vocal bị chìm?",
+    [
+      "pop-bvs:Say Yes"
+    ],
+    "Giọng chính bị lấp ở câu nào? Hãy đánh dấu mốc nghe.",
+    "",
+    {
+      "request_id": "9ba76af2d7824a34a5b961ef26e2308b",
+      "revision": "",
+      "task": "teaching",
+      "status": "off",
+      "requested": "",
+      "received": "",
+      "digest": "",
+      "device": "",
+      "prompt_version": "coach-choice-1",
+      "input_hash": "",
+      "reason": "disabled",
+      "calls": 0,
+      "elapsed_ms": 0,
+      "load_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "valid": false,
+      "completed": false,
+      "cached": false,
+      "applied_field": "",
+      "choice": ""
+    }
+  ],
+  [
+    "Sidechain compression là gì?",
+    [
+      "web-comp:DynamicsCompressorNode · threshold"
+    ],
+    "Ngưỡng nén ảnh hưởng chữ hát nhấn mạnh thế nào?",
+    "Ngưỡng xác định vùng mức mà máy nén bắt đầu kiềm tiếng lớn.",
+    {
+      "request_id": "65146e6c70084e4cae7640b8e38ec8b0",
+      "revision": "",
+      "task": "teaching",
+      "status": "off",
+      "requested": "",
+      "received": "",
+      "digest": "",
+      "device": "",
+      "prompt_version": "coach-choice-1",
+      "input_hash": "",
+      "reason": "disabled",
+      "calls": 0,
+      "elapsed_ms": 0,
+      "load_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "valid": false,
+      "completed": false,
+      "cached": false,
+      "applied_field": "",
+      "choice": ""
+    }
+  ],
+  [
+    "Kick và bass của mình có che nhau không?",
+    [
+      "trap-potila:Mixing Your Trap Beat",
+      "fl-mixer:Mixer Controls"
+    ],
+    "Không thể xác nhận che lấp từ bản mix.",
+    "",
+    {
+      "request_id": "ca0d939e1806444fa8536221c204ba1e",
+      "revision": "",
+      "task": "teaching",
+      "status": "off",
+      "requested": "",
+      "received": "",
+      "digest": "",
+      "device": "",
+      "prompt_version": "coach-choice-1",
+      "input_hash": "",
+      "reason": "disabled",
+      "calls": 0,
+      "elapsed_ms": 0,
+      "load_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "valid": false,
+      "completed": false,
+      "cached": false,
+      "applied_field": "",
+      "choice": ""
+    }
+  ],
+  [
+    "Pop R&B của mình bị lấn giọng, kick mờ và chorus nhỏ hơn verse. Nên sửa gì trước?",
+    [
+      "pop-verse:Verse-Chorus Form · 12.1"
+    ],
+    "Làm sao nhận ra điệp khúc khi âm lượng không đổi?",
+    "Verse thường kể tiếp câu chuyện, điệp khúc thường đưa ta về một ý quen.",
+    {
+      "request_id": "71b3d16aa71c4451bad6db06bd697f05",
+      "revision": "",
+      "task": "teaching",
+      "status": "off",
+      "requested": "",
+      "received": "",
+      "digest": "",
+      "device": "",
+      "prompt_version": "coach-choice-1",
+      "input_hash": "",
+      "reason": "disabled",
+      "calls": 0,
+      "elapsed_ms": 0,
+      "load_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "valid": false,
+      "completed": false,
+      "cached": false,
+      "applied_field": "",
+      "choice": ""
+    }
+  ]
+]

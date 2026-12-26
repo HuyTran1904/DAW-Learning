@@ -137,7 +137,7 @@ def scoped(raw: str) -> tuple[str,bool]:
         text=normalize(part).strip(" .!?")
         if not text:
             continue
-        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh|oi) )*(?:dung|khong|khoan)(?: (?:muon|can|co|nen))? (?:doi|tang|giam|ha|nang|chuyen|sua|phat|nghe|bat|play|them|bot|tru|cong|luu|use)\b",text):
+        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh|oi) )*(?:dung|khong|khoan|chua)(?: (?:hay|voi|muon|can|co|nen)){0,2} (?:doi|tang|giam|ha|nang|chuyen|sua|cho nghe|phat|nghe|bat|play|them|bot|tru|cong|luu|use)\b",text):
             # A preserve constraint ('không đổi tempo') must also guard
             # a conflicting positive edit in the next clause.
             if re.fullmatch(r"(?:dung|khong) doi (?:tempo|bpm|toc do|do dai|so o|giong)",text):
@@ -155,7 +155,7 @@ def scoped(raw: str) -> tuple[str,bool]:
 
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
     preview=bool(old and re.search(r"\b(?:đừng|không|dung|khong) (?:cần )?(?:lưu|luu)\b",raw,re.I))
-    if old and (re.search(r'["“][^"”]+["”]',raw) or
+    if old and (re.search(r"""["“‘'][^"”’']+["”’']""",raw) or
                 re.search(r"\b(?:bao|noi|dan|khuyen) (?:dung|khong|nen)\b",fold(raw))):
         # Quoted or reported instructions are evidence for discussion only.
         return MusicRequest(action="explain",daw=daw,preserve=tuple(prior or {}))

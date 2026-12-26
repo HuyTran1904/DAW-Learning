@@ -1,34 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Analysis, Metric } from "./models";
 
-const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-
-function hzToNote(hz: number): string {
-  if (hz < 16 || !Number.isFinite(hz)) return "";
-  const midi = 69 + 12 * Math.log2(hz / 440);
-  const nearest = Math.round(midi);
-  if (nearest < 12 || nearest > 127) return "";
-  return NOTE_NAMES[((nearest % 12) + 12) % 12] + (Math.floor(nearest / 12) - 1);
-}
-
-function smoothCatmullPath(coords: readonly (readonly [number, number])[]): string {
-  if (!coords.length) return "";
-  if (coords.length === 1) return `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
-  let d = `M${coords[0][0].toFixed(1)},${coords[0][1].toFixed(1)}`;
-  for (let i = 0; i < coords.length - 1; i++) {
-    const p0 = coords[Math.max(0, i - 1)];
-    const p1 = coords[i];
-    const p2 = coords[i + 1];
-    const p3 = coords[Math.min(coords.length - 1, i + 2)];
-    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
-    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
-    d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
-  return d;
-}
-
 const ACOUSTIC_BANDS = [
   { name: "Sub", from: 20, to: 60, color: "rgba(214, 178, 124, 0.045)", tip: "Lực rung siêu trầm (808 sub, đáy kick)" },
   { name: "Bass", from: 60, to: 250, color: "rgba(255, 255, 255, 0.02)", tip: "Thân trầm & độ ấm nền của bản phối" },
@@ -150,123 +122,8 @@ export function MeterBridge({
   );
 }
 
-// Standby Mastering Inspector Shell shown on Left Column before uploading WAV (Matches Banani Image 5)
-export function StandbyInspectorShell() {
-  return (
-    <div className="standbyInspector" aria-hidden="true">
-      <div className="standbyMetricsGrid">
-        {[
-          ["SAMPLE PEAK", "— dBFS", "cyan", 78],
-          ["INTEGRATED", "— LUFS", "cyan", 64],
-          ["RMS", "— dBFS", "neutral", 58],
-          ["CREST FACTOR", "— dB", "gold", 74],
-        ].map(([label, val, tone, pct]) => (
-          <div className="standbyTile" key={String(label)}>
-            <small>{label}</small>
-            <strong>{val}</strong>
-            <span className="meterBarTrack">
-              <span
-                className={"meterBarFill " + tone}
-                style={{ width: `${pct}%`, opacity: 0.72 }}
-              />
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="spectrumFrame standbySpectrumCard">
-        <div className="spectrumCardHead">
-          <strong>Phân tích phổ tần · Logarithmic Spectrum</strong>
-          <span className="spectrumHeadIcons">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
-              <path d="M3 13V3M8 13V3M13 13V3M1.5 6h3M6.5 10h3M11.5 5h3" />
-            </svg>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
-              <path d="M2 4h12M2 8h12M2 12h12M5 2.5v3M11 6.5v3M7 10.5v3" />
-            </svg>
-          </span>
-        </div>
-        <div className="zoneTabsBar">
-          {["Sub", "Bass", "Low-Mid", "Vocal Mid", "Air"].map((z, idx) => (
-            <span key={z} className={idx === 2 ? "activeZone" : ""}>
-              {z}
-            </span>
-          ))}
-        </div>
-        <svg viewBox="0 0 640 198" className="auroraSpectrumPlot">
-          <defs>
-            <linearGradient id="standbyGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e8ca96" stopOpacity="0.34" />
-              <stop offset="68%" stopColor="#d6b27c" stopOpacity="0.09" />
-              <stop offset="100%" stopColor="#d6b27c" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {[22, 50, 78, 106, 134, 162].map((y, idx) => (
-            <g key={y}>
-              <line
-                x1="14"
-                x2="598"
-                y1={y}
-                y2={y}
-                stroke="rgba(255,255,255,0.055)"
-              />
-              <text x="632" y={y + 3.5} textAnchor="end" fill="#6e6e78" fontSize="10">
-                {[0, -12, -24, -36, -48, -60][idx]}
-              </text>
-            </g>
-          ))}
-          {[14, 78, 138, 198, 272, 334, 396, 474, 536, 598].map((x, idx) => (
-            <g key={x}>
-              <line
-                x1={x}
-                x2={x}
-                y1="22"
-                y2="162"
-                stroke="rgba(255,255,255,0.045)"
-              />
-              <text
-                x={x}
-                y="184"
-                textAnchor={idx === 0 ? "start" : idx === 9 ? "end" : "middle"}
-                fill="#7a7a85"
-                fontSize="10"
-              >
-                {["20", "50", "100", "200", "500", "1k", "2k", "5k", "10k", "20kHz"][idx]}
-              </text>
-            </g>
-          ))}
-          {/* Secondary Reference Contour */}
-          <path
-            d="M 14 134 C 72 86, 128 62, 186 72 C 232 80, 250 74, 290 78 C 344 84, 392 48, 444 76 C 492 102, 536 70, 598 122"
-            fill="none"
-            stroke="rgba(202, 206, 218, 0.34)"
-            strokeWidth="1.25"
-          />
-          {/* Primary Champagne Gold Curve & Gradient Fill */}
-          <path
-            d="M 14 148 C 76 108, 132 76, 190 88 C 232 96, 248 74, 272 74 C 318 74, 384 62, 438 86 C 488 108, 536 84, 598 138 L 598 162 L 14 162 Z"
-            fill="url(#standbyGold)"
-          />
-          <path
-            d="M 14 148 C 76 108, 132 76, 190 88 C 232 96, 248 74, 272 74 C 318 74, 384 62, 438 86 C 488 108, 536 84, 598 138"
-            fill="none"
-            stroke="#e4c38e"
-            strokeWidth="1.9"
-          />
-          {/* Crosshair & Readout Pill */}
-          <line x1="272" x2="272" y1="22" y2="162" stroke="rgba(214, 178, 124, 0.5)" />
-          <line x1="14" x2="598" y1="74" y2="74" stroke="rgba(214, 178, 124, 0.32)" />
-          <circle cx="272" cy="74" r="4.5" fill="#f5e3c2" stroke="#0d0d10" strokeWidth="1.5" />
-          <g transform="translate(282, 82)">
-            <rect width="142" height="23" rx="6" fill="#17171c" stroke="rgba(255,255,255,0.12)" />
-            <text x="71" y="15" textAnchor="middle" fill="#e8e8ee" fontSize="10.5" fontFamily="ui-monospace, Consolas, monospace">
-              440 Hz · A4 · Chờ đo
-            </text>
-          </g>
-        </svg>
-      </div>
-    </div>
-  );
+export function StandbyInspectorShell({status}: {status: string}) {
+  return <p role="status" className="spectrumFrame">{status}</p>;
 }
 
 export function AudioCharts({
@@ -309,43 +166,12 @@ export function AudioCharts({
     return padT + ((3 - clamped) / 99) * plotH;
   };
 
-  const { linePath, refContourPath, areaPath, peakIdx } = useMemo(() => {
-    if (!data.db.length) return { linePath: "", refContourPath: "", areaPath: "", peakIdx: 0 };
-    let best = 0;
-    const rawCoords = data.db.map((v, i) => {
-      if (v > data.db[best]) best = i;
-      const hz = data.frequencies[i] ?? minHz;
-      const x =
-        data.frequencies.length === data.db.length
-          ? hzToX(hz)
-          : padL + (i * plotW) / Math.max(1, data.db.length - 1);
-      const y = dbToY(v);
-      return [x, y] as const;
-    });
-    // Smooth decimation if high bin count, otherwise direct Catmull-Rom
-    const step = Math.max(1, Math.floor(rawCoords.length / 32));
-    const sampled: [number, number][] = [];
-    const refSampled: [number, number][] = [];
-    for (let i = 0; i < rawCoords.length; i += step) {
-      const slice = rawCoords.slice(i, Math.min(rawCoords.length, i + step));
-      const avgX = slice.reduce((s, p) => s + p[0], 0) / slice.length;
-      const avgY = slice.reduce((s, p) => s + p[1], 0) / slice.length;
-      const peakY = Math.min(...slice.map((p) => p[1]));
-      sampled.push([avgX, avgY]);
-      refSampled.push([avgX, Math.max(padT + 4, peakY - 8)]);
-    }
-    const lastPt = rawCoords[rawCoords.length - 1];
-    if (sampled[sampled.length - 1][0] < lastPt[0] - 1) {
-      sampled.push([lastPt[0], lastPt[1]]);
-      refSampled.push([lastPt[0], Math.max(padT + 4, lastPt[1] - 6)]);
-    }
-    const line = smoothCatmullPath(sampled);
-    const refLine = smoothCatmullPath(refSampled);
-    const area =
-      `${line} L${sampled.at(-1)![0].toFixed(1)},${(padT + plotH).toFixed(1)} ` +
-      `L${sampled[0][0].toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
-    return { linePath: line, refContourPath: refLine, areaPath: area, peakIdx: best };
-  }, [data.db, data.frequencies]);
+  const silent = !data.envelope.some(v => v > 0);
+  const peakIdx = data.db.indexOf(Math.max(...data.db));
+  const linePath = silent ? "" : data.db.map((db, i) =>
+    (i ? "L" : "M") + hzToX(data.frequencies[i]) + "," + dbToY(db)
+  ).join(" ");
+  const areaPath = linePath && linePath + " L" + hzToX(maxHz) + "," + (padT + plotH) + " L" + padL + "," + (padT + plotH) + " Z";
 
   const peakEnvIdx = useMemo(() => {
     let best = 0;
@@ -358,7 +184,7 @@ export function AudioCharts({
   const activeBin = hoverIdx ?? peakIdx;
   const activeHz = data.frequencies[activeBin] ?? 0;
   const activeDb = data.db[activeBin] ?? -160;
-  const activeBand = ACOUSTIC_BANDS.find(
+  const activeBand = silent ? undefined : ACOUSTIC_BANDS.find(
     (b) => activeHz >= b.from && activeHz < b.to,
   );
 
@@ -377,6 +203,8 @@ export function AudioCharts({
           </button>
         </div>
 
+        <p data-testid="welch-peak">{silent ? "Im lặng · không có đỉnh phổ" :
+          "Đỉnh phổ · " + data.frequencies[peakIdx].toFixed(1) + " Hz · " + data.db[peakIdx].toFixed(1) + " dB/Hz"}</p>
         {showBands && (
           <div className="zoneTabsBar" aria-hidden="true">
             {ACOUSTIC_BANDS.map((b) => (
@@ -484,14 +312,6 @@ export function AudioCharts({
             );
           })}
 
-          {refContourPath && (
-            <path
-              d={refContourPath}
-              fill="none"
-              stroke="rgba(202, 206, 218, 0.32)"
-              strokeWidth="1.2"
-            />
-          )}
           {areaPath && <path d={areaPath} fill="url(#atelierWelchGold)" />}
           {linePath && (
             <path
@@ -502,7 +322,7 @@ export function AudioCharts({
             />
           )}
 
-          {data.frequencies[activeBin] != null && (
+          {!silent && data.frequencies[activeBin] != null && (
             <g aria-hidden="true">
               <line
                 x1={hzToX(activeHz)}
@@ -544,11 +364,7 @@ export function AudioCharts({
                   fontSize="10.5"
                   fontFamily="ui-monospace, Consolas, monospace"
                 >
-                  {activeHz >= 1000
-                    ? `${(activeHz / 1000).toFixed(2)}kHz`
-                    : `${Math.round(activeHz)} Hz`}
-                  {hzToNote(activeHz) ? ` · ${hzToNote(activeHz)}` : ""} ·{" "}
-                  {activeDb.toFixed(1)} dB
+                  {activeHz.toFixed(1)} Hz · {activeDb.toFixed(1)} dB/Hz
                 </text>
               </g>
             </g>
@@ -600,8 +416,9 @@ export function AudioCharts({
       </div>
 
       <small className="welchFootNote">
-        Welch · bin log đến {data.frequencies.at(-1)} Hz, sàn −160 dB. Tỷ lệ năng
-        lượng không tự chỉ định dải cần chỉnh EQ.
+        Welch · mật độ công suất theo biên độ toàn thang. Mỗi dải giữ đỉnh thật.
+        Đồ thị cắt ở −96 dB/Hz. Đỉnh phổ có thể là họa âm, chưa xác định cao độ cơ bản
+        hay dải cần chỉnh EQ.
       </small>
     </div>
   );

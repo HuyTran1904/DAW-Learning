@@ -176,8 +176,8 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
             <div className="atelierDropStatusBar">
               <span className="dropFileStatusText" aria-hidden="true">
                 {file
-                  ? `Đang phân tích: ${file.name} · ${data ? data.format : `${(file.size / (1024 * 1024)).toFixed(2)} MiB`}`
-                  : "Đang phân tích: Chưa chọn tệp · WAV / FLAC / MP3 ≤ 96 MiB"}
+                  ? `${busy ? "Đang đo" : data ? "Đã đo" : "Đã chọn"} · ${file.name} · ${data ? data.format : `${(file.size / (1024 * 1024)).toFixed(2)} MiB`}`
+                  : "Chưa chọn tệp · WAV / FLAC / MP3 ≤ 96 MiB"}
               </span>
               <div className="dropBarActions">
                 {file && (
@@ -334,7 +334,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               </section>
             </>
           ) : (
-            <StandbyInspectorShell />
+            <StandbyInspectorShell status={busy ? "Đang đo phổ…" : file ? "Chọn Đo âm thanh để xem phổ." : "Chưa chọn tệp âm thanh."} />
           )}
         </div>
 
