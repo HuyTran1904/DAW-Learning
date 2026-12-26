@@ -162,9 +162,38 @@ export function FirstSong(){
     {pending&&<button disabled={busy} onClick={()=>save(pending.song)}>Gửi lại cùng lượt</button>}
     <Studies key={JSON.stringify(['study',profile,project,song.style])} profile={profile} project={project} style={song.style}/>
     <ClapLab key={JSON.stringify([profile,project,song.style])} profile={profile} project={project} style={song.style}/>
+    <div className="songTimelineRibbon" aria-hidden="true">
+      <div className="songRibbonMeta">
+        <span>TIẾN TRÌNH SẢN XUẤT 10 CHẶNG</span>
+        <span>
+          {song.steps.filter((s) => !s.stale && ["checked", "submitted", "skipped"].includes(s.mark)).length}/10 hoàn tất · Bản {rev}
+        </span>
+      </div>
+      <div className="songRibbonTrack">
+        {stages.map(([label], idx) => {
+          const st = song.steps[idx];
+          const stateClass =
+            idx === i
+              ? " current"
+              : st.stale
+                ? " stale"
+                : st.mark === "checked" || st.mark === "submitted"
+                  ? " done"
+                  : st.mark === "tried" || st.mark === "read"
+                    ? " active"
+                    : "";
+          return (
+            <div key={label} className={"songRibbonNode" + stateClass}>
+              <b>{String(idx + 1).padStart(2, "0")}</b>
+              <small>{idx === 6 && song.vocal ? "Vocal" : label}</small>
+            </div>
+          );
+        })}
+      </div>
+    </div>
     <fieldset disabled={busy||!!pending} className="songGrid">
       <div className="labSteps">{stages.map(([label],j)=>
-        <button key={label} aria-current={j===i?"step":undefined} onClick={()=>jump(j)}>
+        <button key={label} data-mark={song.steps[j].stale ? "stale" : song.steps[j].mark} aria-current={j===i?"step":undefined} onClick={()=>jump(j)}>
           {j+1}. {j===6&&song.vocal?"Vocal":label}<small>{song.steps[j].stale?"Kiểm lại":marks[song.steps[j].mark]}</small>
         </button>)}</div>
       <div className="labBody" key={epoch}>

@@ -5,6 +5,7 @@ import type { Library } from "./score";
 import { request } from "./http";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { LessonBody } from "./LessonBody";
+import { SkillConstellation } from "./SkillConstellation";
 
 type Props = { data: Library; refresh: () => void };
 export function plain(s: string) {
@@ -58,6 +59,7 @@ function PathMap({data}:{data:Library}){
  return <section className="pathMap"><h2>Bạn đang ở đây</h2>
  {current?<p>{current.title} · {current.objective} <Link to={"/learn/"+current.id}>Mở bài</Link></p>:<p>Đã đủ bước trong chặng này.</p>}
  <small>Cần ôn · {due.map(l=>l.title).join(", ")||"Chưa có bài đến hạn"}</small>
+ <SkillConstellation lessons={path} activeGoal={data.goal} resumeId={current?.id || data.resume} />
  <details><summary>Bản đồ lộ trình · {path.length} bài</summary>
  {path.map(l=><details key={l.id}><summary>{l.title} · {l.due?"Đến hạn ôn":l.confirmed?"Có minh chứng":l.steps>=3?"Đủ bước":l.steps?"Đang học":"Chưa học"}</summary>
  <p>Bài nền · {l.prerequisites.map(name).join(", ")||"Không yêu cầu"} <Link to={"/learn/"+l.id}>Học bài này</Link></p></details>)}
@@ -160,7 +162,19 @@ export function Journey({ data, refresh }: Props) {
       {visible.map((l, i) => (
         <Fragment key={l.id}>
           {l.level !== visible[i - 1]?.level && <h3>{l.level}</h3>}
-          <Link to={"/learn/" + l.id} className="row lessonNode">
+          <Link
+            to={"/learn/" + l.id}
+            className={
+              "row lessonNode" +
+              (l.confirmed
+                ? " nodeConfirmed"
+                : l.due
+                  ? " nodeDue"
+                  : l.steps === 3
+                    ? " nodeDone"
+                    : "")
+            }
+          >
             <b>{String(i + 1).padStart(2, "0")}</b>
             <div>
               {l.title}

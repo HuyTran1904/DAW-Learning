@@ -16,7 +16,7 @@
   --focus: #a2eaff;
   --action: #a4e5ef;
   --action-ink: #102130;
-  --control: 9px;
+  --control-radius: 9px;
   --card: 16px;
   --elevation: 0 6px 20px #03081433;
   --motion: 140ms ease-out;
@@ -34,7 +34,7 @@ main :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible,
 :where(.study10, .lab10, .work10, .guide10)
   :is(button, select, input, textarea) {
   font: inherit;
-  border-radius: var(--control);
+  border-radius: var(--control-radius);
   max-width: 100%;
   accent-color: var(--action);
 }
@@ -52,7 +52,7 @@ main .action10:hover {
   align-items: center;
   background: var(--action);
   color: var(--action-ink);
-  border-radius: var(--control);
+  border-radius: var(--control-radius);
   padding: 10px 16px;
   font-weight: 700;
   box-shadow: var(--elevation);

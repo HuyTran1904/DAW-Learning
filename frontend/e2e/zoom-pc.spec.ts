@@ -89,7 +89,7 @@ for (const percent of [100, 125, 150, 200])
               fromSurface: true,
             });
             await writeFile(
-              "../.local-grading/pc-2.1.1-2.2/zoom-" + percent + ".png",
+              info.outputPath("zoom-" + percent + ".png"),
               Buffer.from(shot.data, "base64"),
             );
             await cdp.detach();

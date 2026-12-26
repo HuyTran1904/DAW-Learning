@@ -9,6 +9,7 @@ import "./style.css";
 import "./night.css";
 import "./glow.css";
 import "./design10.css";
+import "./aurora.css";
 import { trackMedia } from "./playbackFocus";
 trackMedia();
 const router=createBrowserRouter([{path:"*",element:<App store={http} label="2.2 · Thư viện cục bộ" />}]);

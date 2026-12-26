@@ -37,19 +37,41 @@ export function ListeningComparison({
   const labels = ["A", "B", "X"];
   const remaining = labels.filter((_, i) => !heard.includes(i));
   return (
-    <div className="listeningComparison" ref={panel}>
-      <div className="tools">
-        {concealed ? (
-          <>
-            <strong>Âm X giống mẫu nào?</strong>
-            <button type="button" onClick={() => changeMode(false)}>Về nghe có hướng dẫn</button>
-          </>
-        ) : (
-          <button type="button" onClick={() => changeMode(true)}>Thử nghe giấu đáp án</button>
-        )}
+    <div className="listeningComparison atelierBlindAbCard" ref={panel}>
+      <div className="tools atelierBlindCardHead">
+        <strong className="blindCardTitle">
+          {concealed ? "Âm X giống mẫu nào?" : "Kiểm tra nghe mù · A/B"}
+        </strong>
+        <button
+          type="button"
+          className={"atelierBlindToggleBtn" + (concealed ? " isBlindOn" : "")}
+          onClick={() => changeMode(!concealed)}
+        >
+          {concealed ? "Về nghe có hướng dẫn" : "Thử nghe giấu đáp án"}
+          <span className="blindSwitchTrack" aria-hidden="true">
+            <span className="blindSwitchKnob" />
+          </span>
+        </button>
       </div>
       {concealed ? (
-        <p>Nghe A và B, rồi so với X. Có thể đổi mẫu giữa chừng. Các mẫu đã cân mức âm trung bình (RMS).</p>
+        <>
+          <p className="blindSubHint">
+            Nghe A và B, rồi so với X. Có thể đổi mẫu giữa chừng. Các mẫu đã cân mức âm trung bình (RMS).
+          </p>
+          <div className="blindCurtainBanner" aria-hidden="true">
+            {labels.map((lbl, idx) => (
+              <div
+                key={lbl}
+                className={
+                  "blindOrb" + (heard.includes(idx) ? " heard" : "")
+                }
+              >
+                <span>{lbl}</span>
+                <small>{heard.includes(idx) ? "Đã nghe" : "🔒 Ẩn"}</small>
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <p className="beatPrompt">{prompt}</p>
       )}

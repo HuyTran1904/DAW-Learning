@@ -3,7 +3,15 @@ import { nextAction } from "./plan";
 import { RouteFocus } from "./RouteFocus";
 import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
+import { CommandPalette } from "./CommandPalette";
 import { Cover } from "./Cover";
+import {
+  RadialGauge,
+  HeroGrooveStrip,
+  AtelierLoungeBento,
+  WeeklyHeatStrip,
+  DomainMasteryGrid,
+} from "./ProgressShowcase";
 import { useEffect, useState, useRef } from "react";
 import { StudyHome } from "./StudyHome";
 import "./selfstudy.css";
@@ -61,6 +69,87 @@ const tabs = [
   ["progress", "Tiến độ", ChartNoAxesColumn],
 ] as const;
 const title = "Sửa tiếng clap vào trễ";
+function ClapHeroCard({
+  reviewClap,
+  active,
+  draftStep,
+  expectedMinutes,
+  latestMessage,
+  clapCell,
+  launch,
+  targetScore,
+  draftScore,
+}: {
+  reviewClap: boolean;
+  active: boolean;
+  draftStep: number;
+  expectedMinutes?: number;
+  latestMessage?: string;
+  clapCell: number;
+  launch: React.ReactNode;
+  targetScore: Score;
+  draftScore: Score;
+}) {
+  const { play, playing, position, level, deviceError } = usePlayer();
+  const offsetMs = ((clapCell - 13) * 600) / 4;
+  return (
+    <section className="hero atelierHeroSplit">
+      <div className="heroMainPane">
+        <b>
+          {reviewClap
+            ? "ĐẾN HẠN ÔN"
+            : active
+              ? "TIẾP TỤC · BƯỚC " + (draftStep + 1)
+              : "BÀI ĐẦU TIÊN"}{" "}
+          ·{" "}
+          {expectedMinutes ? expectedMinutes + " PHÚT · " : ""}
+          100.0 BPM
+        </b>
+        <h2>{title}</h2>
+        <p>
+          {reviewClap
+            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
+            : active
+              ? draftStep === 4
+                ? latestMessage
+                : "Bạn đang ở bước " +
+                  steps[draftStep] +
+                  ". Clap thứ hai ở ô " +
+                  clapCell +
+                  "."
+              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
+        </p>
+        <HeroGrooveStrip
+          score={active && !reviewClap ? draftScore : targetScore}
+          playing={!!playing}
+          position={position}
+        />
+        <div className="tools heroFooterBar">
+          {launch}
+          <button
+            className="ghostListenBtn"
+            aria-pressed={!!playing}
+            onClick={() => play(targetScore, "Mẫu", true)}
+          >
+            {playing ? "Dừng mẫu" : "Nghe mẫu"}
+          </button>
+          {deviceError && <p role="alert">{deviceError}</p>}
+          {expectedMinutes && (
+            <small className="heroDurationTag" aria-hidden="true">
+              {expectedMinutes}:00
+            </small>
+          )}
+        </div>
+      </div>
+      <Cover
+        active={!!playing}
+        position={position}
+        level={level}
+        offsetMs={reviewClap ? 0 : active ? offsetMs : 150}
+      />
+    </section>
+  );
+}
 function HomeListen({
   score,
   label = "Nghe mẫu",
@@ -143,7 +232,17 @@ function DailyTime() {
 }
 export function App({ store, label }: { store: Store; label: string }) {
   const [data, set] = useState<Library>(),
-    [error, fail] = useState(false);
+    [error, fail] = useState(false),
+    [liveAudio, setLiveAudio] = useState("");
+  useEffect(() => {
+    function onAudio(e: Event) {
+      const detail = (e as CustomEvent<{ active: boolean; label?: string }>)
+        .detail;
+      setLiveAudio(detail?.active ? detail.label || "Đang phát" : "");
+    }
+    window.addEventListener("daw-audio-state", onAudio);
+    return () => window.removeEventListener("daw-audio-state", onAudio);
+  }, []);
   const sequence = useRef(0);
   function reload() {
     const token = ++sequence.current;
@@ -230,27 +329,27 @@ export function App({ store, label }: { store: Store; label: string }) {
   return (
     <>
       <aside className="sidebar">
-        <strong>
+        <strong className="atelierBrand">
           <svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs>
-              <linearGradient id="brandWave">
-                <stop stopColor="#80c8dc" />
-                <stop offset="1" stopColor="#c3a7ed" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M1 20h5l4-8 5 17 5-25 5 31 5-21 4 6h5"
-              fill="none"
-              stroke="url(#brandWave)"
-              strokeWidth="2.6"
-              strokeLinejoin="round"
-              strokeLinecap="round"
+            <circle
+              cx="20"
+              cy="20"
+              r="17.5"
+              fill="#0f0f12"
+              stroke="#d6b27c"
+              strokeOpacity="0.65"
+              strokeWidth="1.3"
             />
+            <line x1="13" y1="24" x2="13" y2="17" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
+            <line x1="17.6" y1="26" x2="17.6" y2="12" stroke="#f4f4f6" strokeWidth="2" strokeLinecap="round" />
+            <line x1="22.3" y1="25" x2="22.3" y2="15" stroke="#d6b27c" strokeWidth="2" strokeLinecap="round" />
+            <line x1="27" y1="23" x2="27" y2="18" stroke="#a1a1aa" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <span>
-            DAW Learning<small>Studio · {STUDIO_VERSION}</small>
+            DAW LEARNING<small title={"Studio " + STUDIO_VERSION}>ATELIER</small>
           </span>
         </strong>
+        <small className="sidebarLabel navGroupLabel">Điều hướng</small>
         <nav>
           {tabs.map(([path, name, Icon]) => (
             <NavLink key={path} to={"/" + path}>
@@ -260,6 +359,7 @@ export function App({ store, label }: { store: Store; label: string }) {
           ))}
         </nav>
         <div className="practiceExtras">
+          <small className="sidebarLabel">Công cụ Studio</small>
           <Link to="/practice/ear">
             <Headphones />
             Luyện tai
@@ -340,6 +440,17 @@ export function App({ store, label }: { store: Store; label: string }) {
               </span>
             </span>
           </span>
+          {liveAudio && (
+            <span className="liveAudioPill" aria-hidden="true">
+              <span className="eqBars">
+                <i />
+                <i />
+                <i />
+              </span>
+              {liveAudio}
+            </span>
+          )}
+          <CommandPalette lessons={data.lessons} />
           <span className="scoreline">
             <span>
               <Flame />
@@ -360,20 +471,27 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/today"
             element={
               <>
-                <h1>Hôm nay</h1>
-                <StudyHome data={data}/>
+                <div className="loungeTopBar">
+                  <div>
+                    <small className="loungeEyebrow" aria-hidden="true">
+                      PRIVATE STUDIO LOUNGE · HÔM NAY
+                    </small>
+                    <h1>Hôm nay</h1>
+                  </div>
+                </div>
+                <StudyHome data={data} />
                 <div className="todayGrid">
                   {nextLesson || free ? (
-                    <section className="hero" aria-label="Luyện kỹ năng">
-                      <div>
+                    <section className="hero atelierHeroSplit">
+                      <div className="heroMainPane">
                         <b>
                           {nextLesson
-                            ? "Bài theo lộ trình · Dự kiến " +
+                            ? "BÀI THEO LỘ TRÌNH · " +
                               nextLesson.minutes +
-                              " phút · " +
+                              " PHÚT · " +
                               nextLesson.steps +
-                              "/3 bước"
-                            : "Tự luyện"}
+                              "/3 BƯỚC"
+                            : "TỰ LUYỆN · CONSOLE ABX"}
                         </b>
                         <h2>
                           {nextLesson?.title ||
@@ -387,60 +505,53 @@ export function App({ store, label }: { store: Store; label: string }) {
                         </p>
                         {launch}
                       </div>
-                      <Cover />
+                      <Cover mode="lesson" />
                     </section>
                   ) : (
-                    <section className="hero" aria-label="Luyện kỹ năng">
-                      <div>
-                        <b>
-                          {reviewClap
-                            ? "ĐẾN HẠN ÔN"
-                            : active
-                              ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
-                              : "LUYỆN NHỊP TÙY CHỌN"}{" "}
-                          ·{" "}
-                          {expectedMinutes
-                            ? "Dự kiến " + expectedMinutes + " phút · "
-                            : ""}
-                          100 BPM
-                        </b>
-                        <h2>{title}</h2>
-                        <p>
-                          {reviewClap
-                            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
-                            : active
-                              ? data.draft.step === 4
-                                ? data.results[0]?.message
-                                : "Bạn đang ở bước " +
-                                  steps[data.draft.step] +
-                                  ". Clap thứ hai ở ô " +
-                                  (1 + data.draft.score.notes[3].tick / 600) +
-                                  "."
-                              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
-                        </p>
-                        <div className="tools">
-                          {launch}
-                          <HomeListen score={data.target} />
-                        </div>
-                      </div>
-                      <Cover />
-                    </section>
+                    <ClapHeroCard
+                      reviewClap={reviewClap}
+                      active={active}
+                      draftStep={data.draft.step}
+                      expectedMinutes={expectedMinutes}
+                      latestMessage={data.results[0]?.message}
+                      clapCell={1 + (data.draft.score.notes[3]?.tick ?? 0) / 600}
+                      launch={launch}
+                      targetScore={data.target}
+                      draftScore={data.draft.score}
+                    />
                   )}
-                  <section className="plan">
-                    <h2>
-                      <CalendarDays /> Kế hoạch hôm nay
-                    </h2>
+                  <section className="plan atelierPlanCard">
+                    <h2>Kế hoạch hôm nay</h2>
+                    <div className="planRingBanner">
+                      <RadialGauge
+                        value={completed}
+                        max={4}
+                        tone="gold"
+                        label={`${completed}/4`}
+                      />
+                      <div>
+                        <strong>{completed * 25}% hoàn thành</strong>
+                        <p className="planTip">{nextStep}</p>
+                      </div>
+                    </div>
                     <progress
                       aria-label="Số bước luyện hôm nay"
                       value={completed}
                       max={4}
                     />
-                    <Link to="/practice/clap">
-                      Sửa đúng clap{" "}
+                    <Link
+                      to="/practice/clap"
+                      className={data.rewards.clap_today ? "planDone" : ""}
+                    >
+                      <span>Sửa đúng clap</span>
                       <b>{data.rewards.clap_today ? "✓ 1/1" : "0/1"}</b>
                     </Link>
-                    <Link to="/practice" state={{ advance: true }}>
-                      Luyện nghe EQ · ABX{" "}
+                    <Link
+                      to="/practice"
+                      state={{ advance: true }}
+                      className={data.rewards.eq_today === 3 ? "planDone" : ""}
+                    >
+                      <span>Luyện nghe EQ · ABX</span>
                       <b>
                         {data.rewards.eq_today === 3 ? "✓ " : ""}
                         {data.rewards.eq_today}/3
@@ -448,16 +559,17 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                     {data.rewards.review && (
                       <Link to="/practice/clap">
-                        {data.rewards.review_due
-                          ? "Đến hạn ôn clap"
-                          : "Lịch ôn clap"}{" "}
-                        · {data.rewards.review}
+                        <span>
+                          {data.rewards.review_due
+                            ? "Đến hạn ôn clap"
+                            : "Lịch ôn clap"}{" "}
+                          · {data.rewards.review}
+                        </span>
                       </Link>
                     )}
                     {due && due.id !== nextLesson?.id && (
                       <Link to={"/learn/" + due.id}>Ôn · {due.title}</Link>
                     )}
-                    <p className="planTip">{nextStep}</p>
                     <small>Tự ghi hôm nay · {data.today ?? 0} phút</small>
                     <Journal data={data} refresh={reload} />
                   </section>
@@ -498,13 +610,15 @@ export function App({ store, label }: { store: Store; label: string }) {
                     <ChevronRight />
                   </Link>
                 )}
-                <h3>Góc tự luyện</h3>
-                <div className="homeLinks">
+                <AtelierLoungeBento
+                  latest={latest}
+                  streak={data.rewards.streak}
+                />
+                <div className="homeLinks atelierCompactLinks">
                   <Link to="/progress/calendar" className="row">
                     <CalendarDays />
                     Lịch học ngày và tuần <ChevronRight />
                   </Link>
-
                   <Link className="row" to="/learn">
                     <Map />
                     Hành trình của tôi
@@ -584,9 +698,17 @@ export function App({ store, label }: { store: Store; label: string }) {
                 <StudioRibbon kind="progress" title="Tiến độ" />
                 <div className="progressCards">
                   <section>
-                    <h2>
-                      <CalendarDays /> Hôm nay
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <CalendarDays /> Hôm nay
+                      </h2>
+                      <RadialGauge
+                        value={completed}
+                        max={4}
+                        tone="cyan"
+                        label={`${completed}/4`}
+                      />
+                    </div>
                     <p>
                       {completed}/4 bước · {data.today ?? 0} phút tự ghi
                     </p>
@@ -605,9 +727,21 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                   <section>
-                    <h2>
-                      <AudioLines /> Phân biệt EQ
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <AudioLines /> Phân biệt EQ
+                      </h2>
+                      <RadialGauge
+                        value={eq_correct}
+                        max={Math.max(1, eq_total)}
+                        tone="violet"
+                        label={
+                          eq_total
+                            ? `${Math.round((eq_correct / eq_total) * 100)}%`
+                            : "–"
+                        }
+                      />
+                    </div>
                     <p>
                       {eq_total
                         ? eq_correct + "/" + eq_total + " lượt đúng"
@@ -624,9 +758,30 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                   <section>
-                    <h2>
-                      <Drum /> Nhịp clap
-                    </h2>
+                    <div className="cardHeadGauge">
+                      <h2>
+                        <Drum /> Nhịp clap
+                      </h2>
+                      <RadialGauge
+                        value={
+                          latest
+                            ? Math.max(
+                                0,
+                                150 -
+                                  Math.abs(latest.score.notes[3].tick - 7200) /
+                                    4,
+                              )
+                            : 0
+                        }
+                        max={150}
+                        tone={latest?.passed ? "mint" : "peach"}
+                        label={
+                          latest
+                            ? `${Math.abs(latest.score.notes[3].tick - 7200) / 4}ms`
+                            : "–"
+                        }
+                      />
+                    </div>
                     <p>
                       {latest
                         ? "Độ lệch gần nhất · " +
@@ -647,6 +802,8 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </Link>
                   </section>
                 </div>
+                <WeeklyHeatStrip />
+                <DomainMasteryGrid lessons={data.lessons} />
                 <section className="milestones">
                   <b>Hành trình kỹ năng</b>
                   <p>
@@ -708,19 +865,26 @@ export function App({ store, label }: { store: Store; label: string }) {
                     </p>
                   ))}
                   <h3>Thành tích</h3>
-                  {[
-                    "Thực hành lần đầu",
-                    "Ba ngày liên tiếp",
-                    "Sửa đúng clap",
-                    "Trở lại đúng hẹn",
-                  ].map((name) => (
-                    <div className="achievement" key={name}>
-                      {data.rewards.achievements.includes(name)
-                        ? "✓ Đã đạt"
-                        : "Chưa đạt"}{" "}
-                      · {name}
-                    </div>
-                  ))}
+                  <div className="achievementGrid">
+                    {[
+                      "Thực hành lần đầu",
+                      "Ba ngày liên tiếp",
+                      "Sửa đúng clap",
+                      "Trở lại đúng hẹn",
+                    ].map((name) => {
+                      const unlocked = data.rewards.achievements.includes(name);
+                      return (
+                        <div
+                          className={
+                            "achievement " + (unlocked ? "unlocked" : "locked")
+                          }
+                          key={name}
+                        >
+                          {unlocked ? "✓ Đã đạt" : "Chưa đạt"} · {name}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </section>
                 <h3>Lịch sử bài clap</h3>
                 {!data.results.length && (
@@ -935,7 +1099,9 @@ function Editor({
           <div className="scroll">
             <div className="grid">
               {Array.from({ length: 16 }, (_, i) => (
-                <small key={i}>{i + 1}</small>
+                <small key={i} className={i % 4 === 0 ? "beatStartLabel" : ""}>
+                  {i + 1}
+                </small>
               ))}
               {["Kick", "Clap"].map((track) => (
                 <div className="lane" key={track}>
@@ -949,13 +1115,24 @@ function Editor({
                           i * step,
                     );
                     const selected = track === "Clap" && current === i;
+                    const beatAlt = Math.floor(i / 4) % 2 === 1;
+                    const targetGhost =
+                      track === "Clap" && i === 12 && current !== 12;
                     return (
                       <button
                         key={i}
                         disabled={track === "Kick" || busy}
                         aria-label={track + " bước " + (i + 1)}
                         aria-pressed={!!note}
-                        className={note ? track : ""}
+                        className={
+                          [
+                            note ? track : "",
+                            beatAlt ? "beatGroupAlt" : "",
+                            targetGhost ? "targetBeatGhost" : "",
+                          ]
+                            .filter(Boolean)
+                            .join(" ")
+                        }
                         style={
                           selected
                             ? { touchAction: "none", cursor: "grab" }
@@ -1021,6 +1198,26 @@ function Editor({
               )}
             </div>
           </div>
+        </div>
+        <div
+          className={"timingCaliper " + (current === 12 ? "onBeat" : "offBeat")}
+          aria-hidden="true"
+        >
+          <span className="caliperBadge">
+            {current === 12 ? "CHUẨN PHÁCH 4" : "THƯỚC ĐO NHỊP"}
+          </span>
+          <strong>
+            {current === 12
+              ? "Độ lệch 0 ms · Khớp phách 4 (Ô 13)"
+              : `Lệch ${current > 12 ? "+" : ""}${(current - 12) * 150} ms so với phách 4 (Ô 13)`}
+          </strong>
+          <small>
+            {current === 12
+              ? "Nghe lại Bản của tôi để cảm nhận tiếng vỗ tay khóa chặt vào nhịp."
+              : current > 12
+                ? "Clap 2 đang vào sau phách 4 · Kéo hoặc bấm mũi tên trái về ô 13."
+                : "Clap 2 đang vào sớm trước phách 4 · Dịch sang phải về ô 13."}
+          </small>
         </div>
         <div className="tools">
           <button

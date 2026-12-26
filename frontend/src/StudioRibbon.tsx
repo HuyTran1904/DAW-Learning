@@ -12,59 +12,56 @@ export function StudioRibbon({
     studio: SlidersVertical,
     progress: Award,
   }[kind];
+  const subtitle = {
+    learn: "ATELIER CURRICULUM · 65 KỸ NĂNG",
+    studio: "PRECISION DAW WORKSPACE",
+    progress: "HỒ SƠ ĐỘ CHUẨN & MINH CHỨNG",
+  }[kind];
   return (
-    <h1 className={"ribbon " + kind}>
-      <Icon aria-hidden="true" />
-      {title}
+    <h1 className={"ribbon atelierRibbon " + kind}>
+      <span className="ribbonCrest" aria-hidden="true">
+        <Icon />
+      </span>
+      <span className="ribbonCopy">
+        <small aria-hidden="true">{subtitle}</small>
+        <span>{title}</span>
+      </span>
       <svg
         aria-hidden="true"
         className="filament"
-        viewBox="0 0 420 92"
+        viewBox="0 0 360 56"
         preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient id="ribbonTint">
-            <stop stopColor="#62dfff" stopOpacity="0" />
-            <stop offset=".38" stopColor="#55e9ff" />
-            <stop offset=".76" stopColor="#ab88ff" />
-            <stop offset="1" stopColor="#ef9fff" />
+          <linearGradient id="atelierHairline" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#d6b27c" stopOpacity="0" />
+            <stop offset="55%" stopColor="#d6b27c" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#f4f4f6" stopOpacity="0.18" />
           </linearGradient>
         </defs>
-        <g stroke="url(#ribbonTint)" fill="none">
-          {Array.from({ length: 13 }, (_, i) => (
-            <path
+        <line
+          x1="10"
+          y1="28"
+          x2="350"
+          y2="28"
+          stroke="url(#atelierHairline)"
+          strokeWidth="1"
+        />
+        {Array.from({ length: 24 }, (_, i) => {
+          const h = 4 + Math.sin(i * 0.45) ** 2 * 26;
+          return (
+            <line
               key={i}
-              opacity={0.8 - i * 0.048}
-              d={`M0 ${55 + i * 3} C90 ${-55 + i * 11} 124 ${138 - i * 7} 210 46 S340 ${125 - i * 8} 425 ${23 + i * 3}`}
+              x1={140 + i * 8}
+              y1={28 - h / 2}
+              x2={140 + i * 8}
+              y2={28 + h / 2}
+              stroke="#d6b27c"
+              strokeOpacity={0.14 + (i / 24) * 0.36}
+              strokeWidth="1.2"
             />
-          ))}
-        </g>
-        {kind === "studio"
-          ? Array.from({ length: 36 }, (_, i) => {
-              const height = 4 + Math.sin(i * 0.36) ** 2 * 46;
-              return (
-                <rect
-                  key={i}
-                  x={130 + 7 * i}
-                  y={46 - height / 2}
-                  width="3"
-                  height={height}
-                  rx="1.5"
-                  fill={i < 16 ? "#80edff" : "#d7a8ff"}
-                />
-              );
-            })
-          : [
-              [119, 50],
-              [210, 46],
-              [265, 15],
-              [363, 57],
-            ].map(([cx, cy], i) => (
-              <g key={cx} fill={i < 2 ? "#80faff" : "#e1a3ff"}>
-                <circle cx={cx} cy={cy} r="10" opacity=".2" />
-                <circle cx={cx} cy={cy} r="4" stroke="white" />
-              </g>
-            ))}
+          );
+        })}
       </svg>
     </h1>
   );

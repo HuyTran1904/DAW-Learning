@@ -103,26 +103,32 @@ function Month({
           {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((k) => (
             <small key={k}>{k}</small>
           ))}
-          {data.month.map((d, i) => (
-            <button
-              key={d.date}
-              style={
-                !i
-                  ? {
-                      gridColumnStart:
-                        ((new Date(d.date + "T12:00:00Z").getUTCDay() + 6) %
-                          7) +
-                        1,
-                    }
-                  : undefined
-              }
-              aria-current={day === d.date ? "date" : undefined}
-              onClick={() => choose(d.date)}
-            >
-              {Number(d.date.slice(-2))}
-              <small>{d.actual ?? "–"}</small>
-            </button>
-          ))}
+          {data.month.map((d, i) => {
+            const mins = d.actual ?? 0;
+            const heat =
+              mins >= 60 ? 4 : mins >= 30 ? 3 : mins >= 15 ? 2 : mins > 0 ? 1 : 0;
+            return (
+              <button
+                key={d.date}
+                data-heat={heat}
+                style={
+                  !i
+                    ? {
+                        gridColumnStart:
+                          ((new Date(d.date + "T12:00:00Z").getUTCDay() + 6) %
+                            7) +
+                          1,
+                      }
+                    : undefined
+                }
+                aria-current={day === d.date ? "date" : undefined}
+                onClick={() => choose(d.date)}
+              >
+                {Number(d.date.slice(-2))}
+                <small>{d.actual ?? "–"}</small>
+              </button>
+            );
+          })}
         </div>
         <small>
           Dòng dưới là phút đã ghi. Dấu – là chưa ghi. Ngày ghi phút không tự

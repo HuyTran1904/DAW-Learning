@@ -178,30 +178,32 @@ review61	frontend/review61.cjs	Đọc, chuyển tiếp hoặc phát	React	theo n
 bench-bank	frontend/scripts/bench-bank.ts	Kiểm thử / công cụ	QA	22050, 48000		6,9,14,30,31,32,33,34	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 measure-bank	frontend/scripts/measure-bank.ts	Kiểm thử / công cụ	QA	theo nguồn		1	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 measure-contrasts	frontend/scripts/measure-contrasts.ts	Kiểm thử / công cụ	QA	theo nguồn		2,8	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
-Analyzer	frontend/src/Analyzer.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		175,212,299	Rà liên kết và tệp đầu vào
-App	frontend/src/App.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		54,64,71,177,180,276,544,609,790,973,989,995,1000	Rà liên kết và tệp đầu vào
+Analyzer	frontend/src/Analyzer.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		109,158,264,291	Rà liên kết và tệp đầu vào
+App	frontend/src/App.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		62,93,153,160,238,241,243,244,276,279,376,658,732,954,1150,1166,1172,1177	Rà liên kết và tệp đầu vào
 Arranger	frontend/src/Arranger.tsx	Dựng hoặc kết xuất	React	48000		18,70,76,116,120,150,162,200,201,354	Nâng cấp · kiểm lại PCM và vòng đời
+AudioInspector	frontend/src/AudioInspector.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		153,272	Rà liên kết và tệp đầu vào
 BlindEvidence	frontend/src/BlindEvidence.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		34,89	Rà liên kết và tệp đầu vào
 ClapLab	frontend/src/ClapLab.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		66,78	Rà liên kết và tệp đầu vào
 CoachMemory	frontend/src/CoachMemory.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		130,131	Rà liên kết và tệp đầu vào
-CoachPlayer	frontend/src/CoachPlayer.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		12,119,120,122,123,132,141,144,148,155,166,210,226,272	Rà liên kết và tệp đầu vào
+CoachPlayer	frontend/src/CoachPlayer.tsx	Dựng hoặc kết xuất	React	theo nguồn		17,124,125,127,128,137,146,149,153,160,171,212,233,259,307	Chờ phân loại từng đầu ra
+CommandPalette	frontend/src/CommandPalette.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		164,165	Rà liên kết và tệp đầu vào
 Compare	frontend/src/Compare.tsx	Dựng hoặc kết xuất	React	theo nguồn		10,21,22,39,42,63,80,119,189	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
 ContrastLab10	frontend/src/ContrastLab10.tsx	Đọc, chuyển tiếp hoặc phát	React	48000		6,83,125,127,139	Nâng cấp · kiểm lại PCM và vòng đời
-Daily	frontend/src/Daily.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		31,39,94,95,96,99,100,101,468,512,513,514,515,521,522,523,524,583,1049	Rà liên kết và tệp đầu vào
+Daily	frontend/src/Daily.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		30,72,127,128,129,132,133,134,527,571,572,573,574,580,581,582,583,643,1225	Rà liên kết và tệp đầu vào
 FirstSong	frontend/src/FirstSong.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		50,51	Rà liên kết và tệp đầu vào
 GuideLab	frontend/src/GuideLab.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		180,215	Nâng cấp · kiểm lại PCM và vòng đời
-Journey	frontend/src/Journey.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		183	Rà liên kết và tệp đầu vào
+Journey	frontend/src/Journey.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		197	Rà liên kết và tệp đầu vào
 KeyMeasurements	frontend/src/KeyMeasurements.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		110	Rà liên kết và tệp đầu vào
-LessonBody	frontend/src/LessonBody.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		77,83	Rà liên kết và tệp đầu vào
+LessonBody	frontend/src/LessonBody.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		88,94	Rà liên kết và tệp đầu vào
 ListeningComparison	frontend/src/ListeningComparison.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		6,23	Rà liên kết và tệp đầu vào
 ListeningTools	frontend/src/ListeningTools.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		11,27,47,152	Rà liên kết và tệp đầu vào
 ManifestCheck.test	frontend/src/ManifestCheck.test.ts	Kiểm thử / công cụ	QA	theo nguồn		4,13,15,16,33	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 ManifestCheck	frontend/src/ManifestCheck.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		87	Rà liên kết và tệp đầu vào
-MixCoach	frontend/src/MixCoach.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		884,1134	Rà liên kết và tệp đầu vào
-Practice	frontend/src/Practice.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		162,179,278,310	Rà liên kết và tệp đầu vào
+MixCoach	frontend/src/MixCoach.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		862,1227	Rà liên kết và tệp đầu vào
+Practice	frontend/src/Practice.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		175,192,291,345	Rà liên kết và tệp đầu vào
 Projects	frontend/src/Projects.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		274	Rà liên kết và tệp đầu vào
 RhythmTimeline.test	frontend/src/RhythmTimeline.test.tsx	Kiểm thử / công cụ	QA	theo nguồn		3,10	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
-Roll	frontend/src/Roll.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		3,163,274,279,322,323,324,416,593,615	Rà liên kết và tệp đầu vào
+Roll	frontend/src/Roll.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		3,302,450,456,506,507,508,687,906,918	Rà liên kết và tệp đầu vào
 RouteFocus	frontend/src/RouteFocus.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		32,35	Rà liên kết và tệp đầu vào
 SectionMap	frontend/src/SectionMap.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		117,118,120,121,130,162	Rà liên kết và tệp đầu vào
 SelfStudy	frontend/src/SelfStudy.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		266,267	Rà liên kết và tệp đầu vào
@@ -210,7 +212,7 @@ Stages10	frontend/src/Stages10.tsx	Đọc, chuyển tiếp hoặc phát	React	th
 Starter	frontend/src/Starter.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		76,80,88,89	Rà liên kết và tệp đầu vào
 StemActivity	frontend/src/StemActivity.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		135	Rà liên kết và tệp đầu vào
 Studies	frontend/src/Studies.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		79,131,140	Rà liên kết và tệp đầu vào
-Studio	frontend/src/Studio.tsx	Đọc, chuyển tiếp hoặc phát	React	44100, 48000		4,105,201,573,581,586,610	Nâng cấp · kiểm lại PCM và vòng đời
+Studio	frontend/src/Studio.tsx	Đọc, chuyển tiếp hoặc phát	React	44100, 48000		4,105,201,595,603,608,632	Nâng cấp · kiểm lại PCM và vòng đời
 StudioReview	frontend/src/StudioReview.tsx	Dựng hoặc kết xuất	React	theo nguồn		86,108,110,118,126,317,332	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
 StudyMedia	frontend/src/StudyMedia.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		14,39,183,193,276,298,401	Nâng cấp · kiểm lại PCM và vòng đời
 StudyShelf	frontend/src/StudyShelf.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		148,163,244	Rà liên kết và tệp đầu vào
@@ -221,7 +223,8 @@ Workshops	frontend/src/Workshops.tsx	Đọc, chuyển tiếp hoặc phát	React	
 app.test	frontend/src/app.test.tsx	Kiểm thử / công cụ	QA	48000		4,7,25,26	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 arrange10.test	frontend/src/arrange10.test.ts	Kiểm thử / công cụ	QA	48000		2,8,22,27,30	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 arrange10	frontend/src/arrange10.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		247	Nâng cấp · kiểm lại PCM và vòng đời
-audio	frontend/src/audio.ts	Dựng hoặc kết xuất	React	theo nguồn		9,15,51,53,54,76,79,93,94,96,99,100,118,119,121,122,141,147,155,174,189	Nâng cấp · kiểm lại PCM và vòng đời
+audio	frontend/src/audio.ts	Dựng hoặc kết xuất	React	theo nguồn		9,15,51,53,54,76,79,93,94,96,99,100,123,124,126,127,146,152,160,179,194	Nâng cấp · kiểm lại PCM và vòng đời
+auroraUi.test	frontend/src/auroraUi.test.tsx	Kiểm thử / công cụ	QA	48000		4,39,53,54,71,90,96,103	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 comparison10	frontend/src/comparison10.ts	Dựng hoặc kết xuất	React	22050, 48000		44,47,56,65,72,93	Nâng cấp · kiểm lại PCM và vòng đời
 contrasts10.test	frontend/src/contrasts10.test.ts	Kiểm thử / công cụ	QA	24000, 48000, 96000		6,28,56,61,71	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 contrasts10	frontend/src/contrasts10.ts	Đọc, chuyển tiếp hoặc phát	React	48000		611,612,613,618,622,623,637,638,639,646,677	Nâng cấp · kiểm lại PCM và vòng đời
@@ -231,7 +234,7 @@ drums10	frontend/src/drums10.ts	Dựng hoặc kết xuất	React	theo nguồn		6
 flGuides	frontend/src/flGuides.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		120	Rà liên kết và tệp đầu vào
 legacyDrum	frontend/src/legacyDrum.ts	Dựng hoặc kết xuất	React	22050		2	Giữ tham chiếu thí nghiệm và lịch sử
 listeningTools.test	frontend/src/listeningTools.test.ts	Kiểm thử / công cụ	QA	theo nguồn		15	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
-main	frontend/src/main.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		15	Rà liên kết và tệp đầu vào
+main	frontend/src/main.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		16	Rà liên kết và tệp đầu vào
 partsWorker	frontend/src/partsWorker.ts	Dựng hoặc kết xuất	React	48000		1,6,7	Nâng cấp · kiểm lại PCM và vòng đời
 pcm10.test	frontend/src/pcm10.test.ts	Kiểm thử / công cụ	QA	44100, 48000		5,7,8,9,10,11,12,45	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
 pcm10	frontend/src/pcm10.ts	Đọc, chuyển tiếp hoặc phát	React	44100, 48000		9,33,49,62	Nâng cấp · kiểm lại PCM và vòng đời
