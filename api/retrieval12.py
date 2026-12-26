@@ -32,9 +32,13 @@ def attach(q: Question, a: Advice, root: Path) -> None:
     from .coaching import source
     if (q.context!="studio" or q.local or a.routing=="restricted" or a.first_song
             or a.conversation and a.conversation.composition or q.conversation and q.conversation.composition
-            or q.daw not in ("","FL Studio") or a.clips and not a.observations):
+            or q.daw not in ("","FL Studio")):
         return
-    if g.restricted(q.question,q.daw):
+    if reason:=g.mismatch(q.question):
+        clear(a)
+        a.summary=reason
+        return
+    if a.clips and not a.observations or g.restricted(q.question,q.daw):
         return
     if not g.topics(q.question,q.daw):
         return

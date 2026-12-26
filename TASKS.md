@@ -1677,3 +1677,7 @@ PASS tools.graph11, open67, open73 (exit 0, .local-grading/v12/old). FTS Top 1 l
 ## 11.7 · từ c66019c
 
 PASS pytest py7 170/170, npm build, Edge pc7 5/5 avec DAW_GRAPH12=1. tools.eval12 --sets graph11 hold12 (MiniLM CPU, seed 1201) tại .local-grading/v12/hold7. Top 1 cũ 12/12, mới 50/60, Recall@3 113/124, đủ sau cắt 28/30. FAIL nhận sai 2/30 (n20, n25), giữ cờ tắt. Chuyển hai ca thành hồi quy và khóa sealed12 trước khi sửa, 118 ca giữ nguyên, chỉ 2 ca thay mới. Nhãn tạm, live BLOCKED. Tiếp theo sửa phạm vi rồi thử agent. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 11.7 scope · từ 94ade89
+
+FAIL red7 tái hiện lấy nguồn vocal cho câu chấm MIDI. PASS green7 pytest tests/test_graph12.py 10/10, green7pc Edge coach12.spec với graph 2/2. Đã chặn cả API khi thiếu âm thanh hoặc phiên bản FL chưa có căn cứ. Tiếp theo so sánh bốn chế độ trên sealed12, agent tắt mặc định. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

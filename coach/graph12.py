@@ -209,8 +209,19 @@ def walk(root: Path, key: str, topics: tuple[str,...]) -> dict[str, list[str]]:
     return paths
 
 
+def mismatch(question: str) -> str:
+    text=fold(question)
+    if re.search(r"\bfl(?: studio)? (?:(?:phien ban|ban|version) )?v?\d+\b",text):
+        return "Chưa xác minh thao tác cho phiên bản FL Studio này. Kiểm mục Help trong bản đang cài."
+    if (re.search(r"\b(midi|tick|note)\b",text)
+            and re.search(r"\b(vocal|giong hat|mastering|eq|am sac|mix)\b",text)
+            and re.search(r"\b(diem|danh gia|chat luong|cham|nhan xet|do)\b",text)):
+        return "MIDI chỉ ghi sự kiện nốt. Cần bản thu để kiểm âm thanh. Hãy nghe cùng câu khi bật và tắt phần đệm."
+    return ""
+
+
 def restricted(question: str, daw: str = "") -> bool:
-    return daw not in ("","FL Studio") or bool(re.search(
+    return bool(mismatch(question)) or daw not in ("","FL Studio") or bool(re.search(
         r"\b(ableton|logic|cubase|reaper|audacity|garageband|bitwig|pro tools|studio one|"
         r"fl(?: studio)? (?:v?\d+|mobile)|clap|abx|nghe mu|dap an|bi an|xp|ignore|"
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"
