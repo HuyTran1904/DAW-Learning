@@ -625,7 +625,8 @@ export function Piano({ score, target, initial, previous, save, busy }: Props) {
           bass, 10 trống (36/39/42). Không hỗ trợ pedal, automation hay nốt
           trùng cao độ chồng nhau. Nốt ngoài vùng hiển thị dùng danh sách chọn.
         </small>
-        {error && <p role="alert">{error}</p>}
+        {player.deviceError && <p role="alert">{player.deviceError}</p>}
+      {error && <p role="alert">{error}</p>}
       </fieldset>
     </div>
   );

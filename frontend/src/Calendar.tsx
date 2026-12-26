@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CalendarStudy } from "./SelfStudy";
+import { CalendarStudy } from "./CalendarStudy";
 import { request } from "./http";
 import type { Calendar as Data, Plan, Target } from "./models";
 const budgets = {

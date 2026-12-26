@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams, useBlocker } from "react-router-dom";
+import { Link, useParams, useBlocker, useLocation } from "react-router-dom";
 import type {
   Lesson as Skill,
   Notebook,
@@ -8,195 +8,23 @@ import type {
   Unit,
   UnitCard,
   DeepLesson,
-  WaveProof,
 } from "./models";
 import { request } from "./http";
-import "./selfstudy.css";
-import { ListeningTools } from "./ListeningTools";
+
+import { useStages, ListenStage } from "./Stages10";
+import { UnsavedChangesDialog } from "./UnsavedChangesDialog";
 import { ManifestCheck } from "./ManifestCheck";
 import { BlindEvidence } from "./BlindEvidence";
-import { LevelMeasurements } from "./LevelMeasurements";
-import { SpectrumMeasurements } from "./SpectrumMeasurements";
 import { KeyMeasurements } from "./KeyMeasurements";
 import { Teaching, Evidence, Review91, task } from "./DeepStudy";
-import {
-  localDate,
-  localDay,
-  reviewDates,
-  searchText,
-  symptoms,
-} from "./studyReview";
+import { localDate, reviewDates } from "./studyReview";
 import { gear, styleBriefs } from "./styleBriefs";
-import {
-  missingWork,
-  nextStudy,
-  WorkForm,
-  StudyProgress,
-} from "./StudyPortfolio";
+import { missingWork, nextStudy, WorkForm } from "./StudyPortfolio";
 
-const root = "/learn/self";
-const modes = [
-  "",
-  "Nhận biết",
-  "Làm theo",
-  "Biến đổi",
-  "Sửa lỗi",
-  "Tự sáng tạo",
-];
-const phases = {
-  read: "Đã xem",
-  draft: "Đang luyện",
-  submitted: "Đã nộp",
-  checked: "Đã tự kiểm",
-  skipped: "Bỏ qua",
-};
-const scales = [
-  [
-    "Kỹ thuật",
-    "Chưa lặp được thao tác",
-    "Làm được theo hướng dẫn",
-    "Tự mở lại và tái hiện",
-    "Tái hiện khi đổi thiết lập",
-  ],
-  [
-    "Nghe",
-    "Chưa định vị được",
-    "Nghe sau khi được chỉ mốc",
-    "Chỉ đúng mốc và mô tả",
-    "Kiểm lại trong toàn bài khác",
-  ],
-  [
-    "Quyết định",
-    "Chưa chọn",
-    "Chọn theo mẫu",
-    "Chọn theo mục tiêu nghe",
-    "Bảo vệ đánh đổi trước ràng buộc mới",
-  ],
-  [
-    "Tự sửa",
-    "Chưa tìm ra vấn đề",
-    "Sửa theo chỉ dẫn và chỉ ra chỗ sửa",
-    "Tự thử và đối chiếu cùng mốc",
-    "Đề mới, loại giả thuyết khác và kiểm tác dụng phụ",
-  ],
-  [
-    "Giải thích",
-    "Chưa có lý do",
-    "Nêu thao tác",
-    "Nối thao tác với điều nghe thấy",
-    "Giải thích cả trường hợp ngoại lệ",
-  ],
-  [
-    "Vận dụng",
-    "Thử lại chưa được",
-    "Đổi điều kiện có trợ giúp",
-    "Tự áp dụng vào đoạn khác",
-    "Tự hoàn tất đề khác và kiểm lại",
-  ],
-];
-const remember = "self.pc.1";
-function last(): {
-  id: string;
-  name: string;
-  book?: Notebook;
-  minutes?: number;
-  step?: number;
-  product?: string;
-} {
-  try {
-    const item = JSON.parse(localStorage.getItem(remember) || "null");
-    if (
-      typeof item?.name !== "string" ||
-      !/^[ZFPIAR]0[1-8]\.(0[1-9]|10)$/.test(item?.id) ||
-      typeof item?.book?.profile !== "string" ||
-      typeof item?.book?.project !== "string"
-    ) {
-      return { id: "", name: "" };
-    }
-    return item;
-  } catch {
-    return { id: "", name: "" };
-  }
-}
-export function CalendarStudy({ day }: { day: string }) {
-  const [rows, load] = useState<RecordEntry[]>([]);
-  const [failed, fail] = useState(false);
-  const [book] = useState(() => last().book);
-  useEffect(() => {
-    if (!book) return;
-    let live = true;
-    request<RecordEntry[]>("self/read", "POST", book)
-      .then((data) => {
-        if (live) load(data);
-      })
-      .catch(() => {
-        if (live) fail(true);
-      });
-    return () => {
-      live = false;
-    };
-  }, [book]);
-  const due = rows
-    .filter((r) => r.entry.state === "checked" && r.entry.brief === 1)
-    .filter(
-      (r, i, list) =>
-        list.findIndex((x) => x.entry.unit === r.entry.unit) === i,
-    )
-    .flatMap((r) =>
-      reviewDates(rows.filter((x) => x.entry.unit === r.entry.unit))
-        .filter(
-          (t) =>
-            !t.done &&
-            localDay(t.at) <= day &&
-            (t.challenge !== "week" ||
-              rows.some(
-                (x) => x.entry.unit === r.entry.unit && x.entry.version === 91,
-              )),
-        )
-        .map((t) => ({ ...r, ...t })),
-    );
-  return (
-    <details>
-      <summary>Tự làm nhạc · {due.length} bài ôn đến ngày này</summary>
-      {failed && <p>Chưa đọc được sổ gần nhất.</p>}
-      {book && (
-        <p>
-          {book.profile} / {book.project} · lịch UTC+7 · tự kiểm
-        </p>
-      )}
-      {due.map((r) => (
-        <p key={r.entry.unit + r.challenge}>
-          <Link to={root + "/" + r.entry.unit}>
-            Làm đề mới · {r.entry.unit} · {r.label}
-          </Link>{" "}
-          · từ {localDate(r.at)}
-        </p>
-      ))}
-      <Link to={root}>Mở sổ và chọn bài khác</Link>
-    </details>
-  );
-}
-export function ResumeStudy() {
-  const { id, name, book, minutes, step, product } = last();
-  return (
-    <Link className="continueSelf" to={id ? root + "/" + id : root}>
-      Tự làm nhạc{" "}
-      <span>
-        {name
-          ? "Tiếp tục · " +
-            name +
-            (book ? " · " + book.project : "") +
-            (typeof product === "string" && product ? " · " + product : "") +
-            (typeof step === "number" ? " · bước " + (step + 1) : "") +
-            (typeof minutes === "number"
-              ? " · " + minutes + " phút dự kiến"
-              : "")
-          : "Bắt đầu với FL Studio"}{" "}
-        →
-      </span>
-    </Link>
-  );
-}
+import { root, modes, phases, scales } from "./studyLabels";
+import { Waves, Groove, differentLengths } from "./StudyMedia";
+import { Index, History, participationLabels } from "./StudyCatalog";
+import { last, remember } from "./studyMemory";
 export function SelfStudy({ skills }: { skills: Skill[] }) {
   const { id } = useParams();
   const [units, load] = useState<UnitCard[]>([]);
@@ -212,6 +40,43 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
       .then(load)
       .catch(() => fail("Chưa mở được giáo trình. Thử tải lại."));
   }, []);
+  const navigation = useLocation();
+  const [pending, setPending] = useState(() => {
+    const recent = last();
+    return navigation.state?.resumeStudy === true &&
+      recent.book &&
+      id &&
+      (recent.id === id || recent.id === navigation.state?.anchor)
+      ? { book: recent.book, id, anchor: recent.id }
+      : undefined;
+  });
+  const restoring = pending && id === pending.id;
+  useEffect(() => {
+    if (!pending || !restoring) return;
+    let live = true;
+    request<RecordEntry[]>("self/read", "POST", pending.book)
+      .then((entries) => {
+        if (!live) return;
+        if (!entries.some((r) => r.entry.unit === pending.anchor)) {
+          fail(
+            "Chưa tìm thấy lượt lưu trong thư viện này. Kiểm tra lại tên sổ.",
+          );
+          return;
+        }
+        set(entries);
+        open(pending.book);
+      })
+      .catch(() => {
+        if (live)
+          fail("Chưa đọc được sổ gần nhất. Kiểm tra kết nối rồi mở lại.");
+      })
+      .finally(() => {
+        if (live) setPending(undefined);
+      });
+    return () => {
+      live = false;
+    };
+  }, [pending, restoring]);
   async function resume() {
     wait(true);
     fail("");
@@ -306,7 +171,9 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
       </div>
       {problem && <p role="alert">{problem}</p>}
       {!id && formNode}
-      {!units.length ? null : !id ? (
+      {restoring ? (
+        <p role="status">Đang khôi phục sổ và bước đã lưu…</p>
+      ) : !units.length ? null : !id ? (
         <Index units={units} rows={rows} />
       ) : u && detail?.unit.id !== u.id ? (
         <p>Đang mở học liệu…</p>
@@ -324,278 +191,6 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
         </p>
       )}
     </div>
-  );
-}
-const diagnoses = [
-  [
-    "Từ dự án trống, phát và mở lại một WAV của bạn. Vướng ở đường tiếng hay bản xuất?",
-    "Z01.08",
-    "Z02.09",
-  ],
-  [
-    "Làm vòng mới, gõ qua hai vòng rồi nghe mono. Vướng ở nhịp hay cân bằng?",
-    "F01.01",
-    "F05.05",
-  ],
-  [
-    "Biến một loop thành demo có kết. Cú trống bị chìm hay đoạn sau chưa khác?",
-    "P02.06",
-    "P06.04",
-  ],
-  [
-    "Nghe lại bản hoàn chỉnh sau khi nghỉ. Lời bị che hay đuôi bài bị cắt?",
-    "I05.07",
-    "I08.06",
-  ],
-  [
-    "Đổi màu đệm cho một lead rồi kiểm ở loa khác. Vướng ở hòa âm hay khả năng chuyển hệ?",
-    "A01.10",
-    "A07.06",
-  ],
-  [
-    "Tự thử giao lại một EP khi đổi yêu cầu. Khó diễn giải phản hồi hay đóng gói?",
-    "R03.01",
-    "R04.10",
-  ],
-];
-function Index({ units, rows }: { units: UnitCard[]; rows: RecordEntry[] }) {
-  const [q, find] = useState(""),
-    [time, limit] = useState(180);
-  const recent = rows.at(-1);
-  const [kit, choose] = useState(""),
-    [style, pick] = useState("");
-  const filtered = units.filter(
-    (t) =>
-      (!kit || (kit === "basic" ? !gear(t.id) : gear(t.id).includes(kit))) &&
-      (!style || ["P01.01", "A08.02", "A08.10"].includes(t.id)) &&
-      t.minutes <= time &&
-      searchText(
-        [t.id, t.goal, t.module, t.listen, symptoms[t.id], ...t.legacy].join(
-          " ",
-        ),
-      ).includes(searchText(q)),
-  );
-  return (
-    <>
-      <h1>Bạn muốn làm gì hôm nay?</h1>
-      <div className="starts">
-        <Link to={root + "/Z01.08"}>Tôi chưa từng dùng DAW</Link>
-        <Link to={root + "/P02.06"}>Tôi đã biết làm beat</Link>
-        <Link to={root + "/A01.10"}>Tôi muốn hoàn thiện bài đang làm</Link>
-      </div>
-      <p>
-        Muốn học tuần tự?{" "}
-        <Link to={root + "/Z01.01"}>Bắt đầu từ thiết bị và mức nghe</Link> ·{" "}
-        <Link to={root + "/I08.01"}>Chốt một bài đang dở</Link>
-      </p>
-      {recent && (
-        <p>
-          <Link to={root + "/" + recent.entry.unit}>
-            Tiếp tục {recent.entry.unit} · {phases[recent.entry.state]}
-          </Link>
-        </p>
-      )}
-      <details>
-        <summary>Kiểm tra trình độ</summary>
-        {diagnoses.map(([task, ...ids], i) => (
-          <p key={task}>
-            Cấp {i} · {task}{" "}
-            {ids.map((k) => (
-              <Link key={k} to={root + "/" + k}>
-                {units.find((t) => t.id === k)?.goal}{" "}
-              </Link>
-            ))}
-          </p>
-        ))}
-        Chọn nơi bạn vướng, không cần hoàn thành bài trước. Tự khai không cấp
-        chứng nhận.
-      </details>
-      <div className="snav">
-        <label>
-          Tìm theo mục tiêu
-          <input value={q} onChange={(e) => find(e.target.value)} />
-        </label>
-        <label>
-          Thể loại
-          <select value={style} onChange={(ev) => pick(ev.target.value)}>
-            <option value="">Mọi phong cách</option>
-            {styleBriefs.map(([name]) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Thiết bị và điều kiện
-          <select value={kit} onChange={(ev) => choose(ev.target.value)}>
-            <option value="">Tất cả</option>
-            <option value="basic">Bộ cơ bản</option>
-            {["Phím đàn", "Mic", "giọng", "Hệ nghe", "cộng tác"].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Thời gian tối đa
-          <select value={time} onChange={(e) => limit(Number(e.target.value))}>
-            {[15, 25, 45, 90, 180].map((n) => (
-              <option key={n} value={n}>
-                {n} phút
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <StudyProgress rows={rows} />
-      {rows.length > 0 && (
-        <details>
-          <summary>Theo sản phẩm trong dự án này · tự khai</summary>
-          {Array.from(
-            new Set(rows.map((r) => r.entry.product.trim()).filter(Boolean)),
-          ).map((name) => (
-            <details key={name}>
-              <summary>{name}</summary>
-              {rows
-                .filter((r) => r.entry.product.trim() === name)
-                .map(({ entry: v, revision }) => (
-                  <p key={v.unit + revision}>
-                    <Link to={root + "/" + v.unit}>
-                      {v.unit} · bản {revision}
-                    </Link>{" "}
-                    · {phases[v.state]} · {v.reason || "Còn thiếu quyết định"} ·{" "}
-                    {v.result || "Kiểm lại sau sửa"}
-                  </p>
-                ))}
-            </details>
-          ))}
-        </details>
-      )}
-      {style && (
-        <p>
-          Ba đề theo phong cách · nghe, đổi cách phối và tự làm. Dùng nhạc của
-          bạn hoặc nguồn được phép.
-        </p>
-      )}
-      {!filtered.length && <p>Không có bài khớp. Thử bỏ một điều kiện lọc.</p>}
-      {Array.from(new Set(filtered.map((t) => t.module))).map((m) => {
-        const list = filtered.filter((t) => t.module === m);
-        return (
-          <details key={m} open={!!q || !!style}>
-            <summary>
-              Cấp {list[0].level} · {m} ({list.length})
-            </summary>
-            {list.map((t) => {
-              const r = rows.filter((r) => r.entry.unit === t.id).at(-1);
-              return (
-                <p key={t.id}>
-                  <Link
-                    to={
-                      root +
-                      "/" +
-                      t.id +
-                      (style ? "?style=" + encodeURIComponent(style) : "")
-                    }
-                  >
-                    {t.id} · {t.goal}
-                  </Link>{" "}
-                  · {t.version === 91 ? "9.1 · đọc và tập " : ""}
-                  {t.minutes} phút · {modes[t.mode]}{" "}
-                  {r && phases[r.entry.state]}
-                </p>
-              );
-            })}
-          </details>
-        );
-      })}
-      <details>
-        <summary>Hồ sơ tự kiểm · {rows.length} bản lưu</summary>
-        {rows
-          .slice()
-          .reverse()
-          .map((r) => (
-            <History key={r.entry.unit + r.revision} row={r} />
-          ))}
-      </details>
-      <div className="snav">
-        <Link to="/progress/calendar">Lịch học và ôn</Link>
-        <Link to="/learn/song">Làm bài nhạc đầu tiên</Link>
-        <Link to="/learn">Cây kỹ năng</Link>
-        <Link to="/practice/ear">Luyện tai</Link>
-        <Link to="/studio/compare">So sánh mù</Link>
-        <Link to="/studio/portfolio">Portfolio</Link>
-      </div>
-    </>
-  );
-}
-const participationLabels = {
-  solo: "Tự thực hiện · không có người khác",
-  scenario: "Mô phỏng · chưa có phản hồi thực",
-  collaboration: "Có người tham gia · tự khai, chưa xác minh",
-};
-
-function History({ row: r }: { row: RecordEntry }) {
-  const e = r.entry;
-  return (
-    <details>
-      <summary>
-        {e.unit} · {e.product} · {phases[e.state]} · đề {e.brief} · v
-        {r.revision}
-      </summary>
-      {new Date(r.saved).toLocaleString("vi")} · Hỗ trợ {e.help}/3 ·{" "}
-      {e.independent ? "Tự khai làm lại độc lập" : "Luyện tập"}
-      <p>
-        {e.style} {e.observation} ·{" "}
-        {e.ratings
-          .map(
-            (n, i) =>
-              scales[i]?.[0] +
-              " " +
-              (n === -1 ? "chưa rõ" : n === -2 ? "không áp dụng" : n),
-          )
-          .join(" / ")}
-      </p>
-      {e.participant && (
-        <p>Hình thức tham gia · {participationLabels[e.participant]}</p>
-      )}
-      {e.works?.map((w, i) => (
-        <p key={i}>
-          {w.code} {w.name} · {w.location} {w.delivery} · {w.origin} · {w.first}{" "}
-          → {w.final} ·{" "}
-          {w.source === "listener"
-            ? "Người nghe tự khai"
-            : w.source === "scenario"
-              ? "Mô phỏng"
-              : "Tự nghe"}{" "}
-          · {w.response} · {w.receipt}
-          {w.approach_a && <> · Hướng A · {w.approach_a}</>}
-          {w.approach_b && <> · Hướng B · {w.approach_b}</>}
-        </p>
-      ))}
-      <p>
-        Phiên bản đề và tiêu chí · {e.version === 91 ? "9.1" : "1"} ·{" "}
-        {e.challenge === "week"
-          ? "Một tuần"
-          : e.challenge === "recall"
-            ? "48 giờ"
-            : "Luyện"}
-      </p>
-      {e.answers?.map((a) => (
-        <p key={a.prompt}>
-          {a.prompt} · {a.value}
-        </p>
-      ))}
-      {e.handover}
-      <p>
-        {e.context} {e.marker} {e.choice} {e.reason} {e.result} {e.confidence}{" "}
-        {e.feedback}
-      </p>
-      {e.files.map((f) => (
-        <p key={f.slot}>
-          {f.slot} · {f.seconds.toFixed(2)} s · {f.rate} Hz ·{" "}
-          {f.digest.slice(0, 10)} <WaveFormat proof={f} />
-        </p>
-      ))}
-      {e.timing}
-    </details>
   );
 }
 function fresh(u: Unit, brief: number): StudyLog {
@@ -634,7 +229,7 @@ type Props = {
 function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
   const history = rows.filter((r) => r.entry.unit === u.id),
     previous = history.at(-1);
-  const asked = new URLSearchParams(location.search).get("style");
+  const asked = new URLSearchParams(window.location.search).get("style");
   const chosen = styleBriefs.find(([s]) => s === asked)?.[0] || "";
   const [e, edit] = useState<StudyLog>(
     () => previous?.entry || { ...fresh(u, 1), style: chosen },
@@ -650,6 +245,21 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
     [msg, say] = useState("");
   const seen = e.observation || "";
   const blocker = useBlocker(dirty || busy);
+  const location = useLocation();
+  const resumed = useRef(false);
+  useEffect(() => {
+    if (resumed.current || !book || !previous || !location.state?.resumeStudy)
+      return;
+    resumed.current = true;
+    const target = document.querySelector<HTMLElement>(
+      ".self .teaching .step91, .self .teaching .brief, .self #proof91",
+    );
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    }
+  }, [book, previous, location.state]);
   useEffect(() => {
     if (!dirty && !busy) return;
     const warn = (ev: BeforeUnloadEvent) => ev.preventDefault();
@@ -722,7 +332,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
     }
   }
   async function save(state: StudyLog["state"]) {
-    if (!book) return;
+    if (!book || busy) return false;
     const entry = {
       ...e,
       state,
@@ -754,18 +364,26 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
       } catch {
         say("Đã lưu vào sổ. Trình duyệt không nhớ điểm tiếp tục.");
       }
+      return true;
     } catch (err) {
       say(
         err instanceof Error && err.message === "conflict"
           ? "Sổ đã thay đổi. Sao chép ghi chú trước khi mở lại."
           : "Chưa lưu. Kiểm kết nối, tệp và nội dung. Đề độc lập cần sản phẩm mới, không dùng lại WAV cũ.",
       );
+      return false;
     } finally {
       wait(false);
     }
   }
   const due = history.find(
     (r) => r.entry.brief === 1 && r.entry.state === "checked",
+  );
+  const view = useStages(
+    d,
+    e,
+    !!due && previous?.entry.state === "checked",
+    !!book,
   );
   const text = (
     key: "reason" | "marker" | "product" | "result" | "context" | "feedback",
@@ -838,7 +456,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
             ? "Tự đối chiếu các tiêu chí. Có thể lưu nháp khi chưa đủ dữ liệu."
             : "");
   return (
-    <>
+    <div {...view.frame}>
       <div className="snav">
         {u.id} · {u.module} · {d ? "Đọc và tập " : ""}
         {u.minutes} phút · {transfer ? "Đề vận dụng" : modes[mode]}{" "}
@@ -855,12 +473,21 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
         {u.prior && <Link to={root + "/" + u.prior}>Bài trước {u.prior}</Link>}
       </div>
       <h1>{u.goal}</h1>
+      {location.state?.resumeStudy &&
+      previous?.entry.files.length &&
+      mediaVersion === 0 ? (
+        <p>
+          Đã mở sổ và giữ số đo. Chọn lại WAV trên máy để nghe. Tệp gốc không
+          lưu vào sổ.
+        </p>
+      ) : null}
       <p className="brief">
         {transfer
           ? "Đề mới · " + (d ? task(d, e, u.transfer) : u.transfer)
           : objective}
       </p>
-      {d && (
+      {view.toolbar}
+      {d && (!view.guided || view.stage === 0) && (
         <>
           <small>
             9.1 · Đọc {d.minutes[0]} phút · Tập {d.minutes[1]} phút · Tự làm{" "}
@@ -889,7 +516,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
             : "Đổi mục đích sử dụng, nêu hai ràng buộc mới trước khi làm."}
         </p>
       )}
-      {kind >= 0 && (
+      {kind >= 0 && (!view.guided || view.stage === 0) && (
         <>
           <label>
             Đề phong cách
@@ -948,11 +575,19 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
           )}
         </details>
       )}
-      <fieldset disabled={busy || !book}>
+      {d && view.guided && view.stage === 2 && (
+        <ListenStage d={d} objective={objective} />
+      )}
+      <fieldset hidden={!book} disabled={busy || !book}>
         <div className="study-grid">
           <div>
             {d ? (
-              <Teaching {...{ d, e, patch }} reveal={() => void revealHint()} />
+              <Teaching
+                stage={view.guided ? view.stage : undefined}
+                navigate={view.move}
+                {...{ d, e, patch }}
+                reveal={() => void revealHint()}
+              />
             ) : (
               <section>
                 <h2>
@@ -1191,158 +826,172 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
           </div>
           <div>
             <section>
-              <h2 id="review91" tabIndex={-1}>
-                Tự kiểm · đề {e.brief}
-              </h2>
-              <p>
-                {transfer
-                  ? "Kiểm đúng ràng buộc mới và ghi thay đổi so với lượt trước."
-                  : a
-                    ? "Đường tiếng đã thông ở đâu? Sau khi mở lại, bạn có nghe đúng bản vừa giao không?"
-                    : b
-                      ? "Ghi cú kick cần giữ rõ, độ lơi muốn giữ và mốc so khi nghe đủ lớp. Không có stem hoặc MIDI thì chỉ kết luận điều nghe được."
-                      : c
-                        ? "Kiểm độ hợp đề, mạch câu, độ rõ của lead, bằng chứng A/B và lý do chọn. Nêu riêng đánh đổi ở hai mốc."
-                        : objective}
-              </p>
-              <label>
-                Quyết định
-                <select
-                  value={e.choice}
-                  onChange={(ev) =>
-                    patch({ choice: ev.target.value as StudyLog["choice"] })
-                  }
-                >
-                  <option value="">Chọn sau khi đối chiếu</option>
-                  <option value="own">
-                    Giữ phương án riêng, kết hợp hoặc làm lại
-                  </option>
-                  {e.files.map((f) => (
-                    <option key={f.slot}>{f.slot}</option>
-                  ))}
-                </select>
-              </label>
-              {text(
-                "reason",
-                a
-                  ? "Đường tín hiệu bạn đã kiểm"
-                  : "Lý do chọn và điều phải đánh đổi",
-              )}
-              {text(
-                "result",
-                a
-                  ? "Bước sửa và kết quả nghe khi mở lại"
-                  : "Phép thử loại trừ, bản sửa và tác dụng phụ",
-              )}
-              <label>
-                Độ chắc chắn
-                <select
-                  value={e.confidence}
-                  onChange={(ev) => patch({ confidence: ev.target.value })}
-                >
-                  <option value="">Chọn mức</option>
-                  <option>
-                    {d?.media === "none" ? "Cần kiểm thêm" : "Cần nghe thêm"}
-                  </option>
-                  <option>Khá rõ</option>
-                  <option>Đã kiểm lại</option>
-                </select>
-              </label>
-              {d ? (
-                <Review91 {...{ d, e, patch }} />
-              ) : (
-                <details>
-                  <summary>Đối chiếu 6 tiêu chí</summary>
-                  {scales.map(([title, ...values], i) => (
-                    <label key={title}>
-                      {title}
-                      <select
-                        value={e.ratings[i]}
-                        onChange={(ev) =>
-                          patch({
-                            ratings: e.ratings.map((v, j) =>
-                              i === j ? Number(ev.target.value) : v,
-                            ),
-                          })
-                        }
-                      >
-                        <option value={-1}>Chưa đủ dữ liệu</option>
-                        {values.map((v, j) => (
-                          <option key={v} value={j}>
-                            {j} · {v}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                </details>
-              )}
-              {transfer && !e.help && (
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={e.independent}
-                    onChange={(ev) => patch({ independent: ev.target.checked })}
-                  />{" "}
-                  Tôi tự làm lại với sản phẩm khác, không xem lời giải
-                </label>
-              )}
-              <p>
-                {missing || "Đủ mục tự ghi. Chưa được người thật xác nhận."}
-              </p>
-              <button disabled={!!missing} onClick={() => save("checked")}>
-                Lưu tự kiểm
-              </button>
-              {due &&
-                d &&
-                reviewDates(history).map((r) => (
-                  <div key={r.challenge}>
-                    <p>
-                      {r.label} · {localDate(r.at)} UTC+7 ·{" "}
-                      {r.done
-                        ? "Đã thử lại độc lập"
-                        : Date.now() < r.at
-                          ? "Chưa tới hạn · luyện sớm không tính lần ôn"
-                          : "Đã đến hạn · cần lượt mới độc lập"}
-                    </p>
-                    <button
-                      disabled={dirty}
-                      onClick={() => {
-                        edit({
-                          ...fresh(u, e.brief + 1),
-                          challenge: r.challenge,
-                        });
-                        change(true);
-                        say("");
-                        window.scrollTo(0, 0);
-                      }}
-                    >
-                      Đề {r.label}
-                    </button>
-                  </div>
-                ))}
-              {due && !d && (
+              <div className="evaluation">
+                <h2 id="review91" tabIndex={-1}>
+                  Tự kiểm · đề {e.brief}
+                </h2>
                 <p>
-                  Ôn bằng đề khác từ{" "}
-                  {new Date(
-                    Date.parse(due.saved) + 48 * 3600000,
-                  ).toLocaleString("vi")}
-                  . Có thể luyện ngay.
+                  {transfer
+                    ? "Kiểm đúng ràng buộc mới và ghi thay đổi so với lượt trước."
+                    : a
+                      ? "Đường tiếng đã thông ở đâu? Sau khi mở lại, bạn có nghe đúng bản vừa giao không?"
+                      : b
+                        ? "Ghi cú kick cần giữ rõ, độ lơi muốn giữ và mốc so khi nghe đủ lớp. Không có stem hoặc MIDI thì chỉ kết luận điều nghe được."
+                        : c
+                          ? "Kiểm độ hợp đề, mạch câu, độ rõ của lead, bằng chứng A/B và lý do chọn. Nêu riêng đánh đổi ở hai mốc."
+                          : objective}
                 </p>
-              )}
-              {due && (
-                <button
-                  disabled={dirty}
-                  onClick={() => {
-                    edit(fresh(u, e.brief + 1));
-                    change(true);
-                    say("");
-                    window.scrollTo(0, 0);
-                  }}
-                >
-                  Làm đề mới
+                <label>
+                  Quyết định
+                  <select
+                    value={e.choice}
+                    onChange={(ev) =>
+                      patch({ choice: ev.target.value as StudyLog["choice"] })
+                    }
+                  >
+                    <option value="">Chọn sau khi đối chiếu</option>
+                    <option value="own">
+                      Giữ phương án riêng, kết hợp hoặc làm lại
+                    </option>
+                    {e.files.map((f) => (
+                      <option key={f.slot}>{f.slot}</option>
+                    ))}
+                  </select>
+                </label>
+                {text(
+                  "reason",
+                  a
+                    ? "Đường tín hiệu bạn đã kiểm"
+                    : "Lý do chọn và điều phải đánh đổi",
+                )}
+                {text(
+                  "result",
+                  a
+                    ? "Bước sửa và kết quả nghe khi mở lại"
+                    : "Phép thử loại trừ, bản sửa và tác dụng phụ",
+                )}
+                <label>
+                  Độ chắc chắn
+                  <select
+                    value={e.confidence}
+                    onChange={(ev) => patch({ confidence: ev.target.value })}
+                  >
+                    <option value="">Chọn mức</option>
+                    <option>
+                      {d?.media === "none" ? "Cần kiểm thêm" : "Cần nghe thêm"}
+                    </option>
+                    <option>Khá rõ</option>
+                    <option>Đã kiểm lại</option>
+                  </select>
+                </label>
+                {d ? (
+                  <Review91 {...{ d, e, patch }} />
+                ) : (
+                  <details>
+                    <summary>Đối chiếu 6 tiêu chí</summary>
+                    {scales.map(([title, ...values], i) => (
+                      <label key={title}>
+                        {title}
+                        <select
+                          value={e.ratings[i]}
+                          onChange={(ev) =>
+                            patch({
+                              ratings: e.ratings.map((v, j) =>
+                                i === j ? Number(ev.target.value) : v,
+                              ),
+                            })
+                          }
+                        >
+                          <option value={-1}>Chưa đủ dữ liệu</option>
+                          {values.map((v, j) => (
+                            <option key={v} value={j}>
+                              {j} · {v}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                  </details>
+                )}
+                {transfer && !e.help && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={e.independent}
+                      onChange={(ev) =>
+                        patch({ independent: ev.target.checked })
+                      }
+                    />{" "}
+                    Tôi tự làm lại với sản phẩm khác, không xem lời giải
+                  </label>
+                )}
+                <p>
+                  {missing || "Đủ mục tự ghi. Chưa được người thật xác nhận."}
+                </p>
+                <button disabled={!!missing} onClick={() => save("checked")}>
+                  Lưu tự kiểm
                 </button>
-              )}
+              </div>
+              <div className="reviewSchedule">
+                {!due && view.guided && (
+                  <p>
+                    Hoàn tất tự kiểm để lên lịch ôn sau 48 giờ và 7 ngày. Bạn
+                    vẫn có thể đọc lại lịch sử bên dưới.
+                  </p>
+                )}
+                {due &&
+                  d &&
+                  reviewDates(history).map((r) => (
+                    <div key={r.challenge}>
+                      <p>
+                        {r.label} · {localDate(r.at)} UTC+7 ·{" "}
+                        {r.done
+                          ? "Đã thử lại độc lập"
+                          : Date.now() < r.at
+                            ? "Chưa tới hạn · luyện sớm không tính lần ôn"
+                            : "Đã đến hạn · cần lượt mới độc lập"}
+                      </p>
+                      <button
+                        disabled={dirty}
+                        onClick={() => {
+                          edit({
+                            ...fresh(u, e.brief + 1),
+                            challenge: r.challenge,
+                          });
+                          change(true);
+                          say("");
+                          view.move(0);
+                          window.scrollTo(0, 0);
+                        }}
+                      >
+                        Đề {r.label}
+                      </button>
+                    </div>
+                  ))}
+                {due && !d && (
+                  <p>
+                    Ôn bằng đề khác từ{" "}
+                    {new Date(
+                      Date.parse(due.saved) + 48 * 3600000,
+                    ).toLocaleString("vi")}
+                    . Có thể luyện ngay.
+                  </p>
+                )}
+                {due && (
+                  <button
+                    disabled={dirty}
+                    onClick={() => {
+                      edit(fresh(u, e.brief + 1));
+                      change(true);
+                      say("");
+                      view.move(0);
+                      window.scrollTo(0, 0);
+                    }}
+                  >
+                    Làm đề mới
+                  </button>
+                )}
+              </div>
             </section>
             {history
               .slice()
@@ -1355,6 +1004,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
       </fieldset>
       {book && (
         <div className="savebar">
+          {view.bottom}
           <button
             className="cta"
             disabled={!book || busy || (!!previous && !dirty)}
@@ -1393,7 +1043,7 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
                   ? phases[previous.entry.state]
                   : "")}
           </span>
-          {d && (
+          {d && !view.guided && (
             <>
               <button
                 onClick={() => document.getElementById("proof91")?.focus()}
@@ -1407,456 +1057,19 @@ function Lesson({ course, skills, formNode, u, book, rows, set, next }: Props) {
               </button>
             </>
           )}
-          {next && <Link to={root + "/" + next.id}>Tiếp · {next.id} →</Link>}
+          {next && (!view.guided || view.stage === 6) && (
+            <Link to={root + "/" + next.id}>Tiếp · {next.id} →</Link>
+          )}
         </div>
       )}
       {blocker.state === "blocked" && (
-        <div className="savebar" role="alert">
-          Có thay đổi chưa lưu.<button onClick={blocker.reset}>Ở lại</button>
-          <button disabled={busy} onClick={blocker.proceed}>
-            Bỏ thay đổi
-          </button>
-        </div>
+        <UnsavedChangesDialog
+          busy={busy}
+          stay={blocker.reset}
+          leave={blocker.proceed}
+          save={() => save("draft")}
+        />
       )}
-    </>
-  );
-}
-function differentLengths(files: WaveProof[]) {
-  const seconds = files.map((f) => f.seconds);
-  return (
-    seconds.length > 1 && Math.max(...seconds) - Math.min(...seconds) > 0.05
-  );
-}
-
-function WaveFormat({
-  proof: f,
-  edges = false,
-}: {
-  proof: WaveProof;
-  edges?: boolean;
-}) {
-  if (!f.channels || !f.subtype)
-    return <small> · Chưa lưu định dạng. Chọn lại WAV để kiểm.</small>;
-  return (
-    <small>
-      {" "}
-      · {f.channels === 1 ? "Mono" : "Stereo"} · {f.subtype}
-      {edges && f.leading_zero != null && f.trailing_zero != null && (
-        <span className="wave-edges91">
-          Khung mẫu bằng 0 sau giải mã trên mọi kênh · Đầu {f.leading_zero} (
-          {(f.leading_zero / f.rate).toFixed(4)} s) · Cuối {f.trailing_zero} (
-          {(f.trailing_zero / f.rate).toFixed(4)} s). Nhiễu rất nhỏ cũng có thể
-          kết thúc khoảng này. Tự nghe điểm vào và đuôi.
-        </span>
-      )}
-    </small>
-  );
-}
-type Slot = WaveProof["slot"];
-function Waves({
-  revision,
-  edges,
-  measure,
-  e,
-  patch,
-  slots,
-  wait,
-}: {
-  e: StudyLog;
-  patch: (p: Partial<StudyLog>) => void;
-  revision: boolean;
-  edges: boolean;
-  measure?: DeepLesson["measure"];
-  slots: Slot[];
-  wait: (v: boolean) => void;
-}) {
-  const [files, choose] = useState<Partial<Record<Slot, File>>>({});
-  const [urls, set] = useState<Partial<Record<Slot, string>>>({});
-  const [names, nameFiles] = useState<Partial<Record<Slot, string>>>({});
-  const refs = useRef<HTMLAudioElement[]>([]);
-  const [warning, warn] = useState("");
-  const [loading, setLoading] = useState(false);
-  const live = useRef(new Set<string>());
-  useEffect(() => {
-    const all = live.current;
-    return () => {
-      all.forEach((url) => URL.revokeObjectURL(url));
-      all.clear();
-    };
-  }, []);
-  async function load(file: File, k: Slot) {
-    setLoading(true);
-    wait(true);
-    try {
-      const r = await fetch("/api/v1/self/wave?slot=" + k, {
-        method: "POST",
-        headers: { "x-classroom": "1" },
-        body: file,
-        signal: AbortSignal.timeout(30000),
-      });
-      if (!r.ok) throw Error();
-      const f: WaveProof = await r.json();
-      if (e.files.some((x) => x.slot !== k && x.digest === f.digest))
-        throw Error();
-      const old = urls[k];
-      if (old) {
-        refs.current[slots.indexOf(k)]?.pause();
-        URL.revokeObjectURL(old);
-        live.current.delete(old);
-      }
-      const url = URL.createObjectURL(file);
-      live.current.add(url);
-      const next = { ...urls, [k]: url };
-      const previous = e.files.find((x) => x.slot === k);
-      const replacing =
-        !!previous &&
-        (previous.digest !== f.digest ||
-          previous.rate !== f.rate ||
-          previous.seconds !== f.seconds ||
-          (previous.channels != null && previous.channels !== f.channels));
-      const resetRevision =
-        revision &&
-        replacing &&
-        k !== "C" &&
-        e.files.some((x) => x.slot === "C");
-      if (resetRevision && next.C) {
-        refs.current[2]?.pause();
-        live.current.delete(next.C);
-        URL.revokeObjectURL(next.C);
-        delete next.C;
-      }
-      set(next);
-      nameFiles((oldNames) => ({
-        ...oldNames,
-        [k]: file.name,
-        ...(resetRevision ? { C: undefined } : {}),
-      }));
-      if (measure === "spectrum" || measure === "levels") {
-        const selected = { ...files, [k]: file };
-        if (resetRevision) delete selected.C;
-        choose(selected);
-      }
-      if (previous && !replacing) {
-        // Refresh missing legacy metadata without erasing the learner's ratings.
-        patch({ files: e.files.map((x) => (x.slot === k ? f : x)) });
-      } else {
-        patch({
-          files: [
-            ...e.files.filter(
-              (x) => x.slot !== k && (!resetRevision || x.slot !== "C"),
-            ),
-            f,
-          ],
-          choice: "",
-          ...(replacing
-            ? { ratings: scales.map(() => -1), timing: "", confidence: "" }
-            : {}),
-          independent: false,
-        });
-      }
-      warn(
-        replacing
-          ? "Đã đổi bản " +
-              k +
-              ". Kiểm lại mốc, nhận xét và mức tự chấm." +
-              (resetRevision ? " Hãy nộp cặp mới trước khi chọn lại C." : "")
-          : "",
-      );
-    } catch {
-      warn(
-        "Không nhận được WAV " +
-          k +
-          ". Kiểm tệp trùng, định dạng, dung lượng hoặc kết nối. Số đo đang hiện là bản trước.",
-      );
-    } finally {
-      setLoading(false);
-      wait(false);
-    }
-  }
-  return (
-    <>
-      {slots.map((k, i) => {
-        const f = e.files.find((x) => x.slot === k);
-        return (
-          <div key={k}>
-            <label className="wave-picker91">
-              <span>
-                {loading
-                  ? "Đang kiểm tệp…"
-                  : urls[k]
-                    ? "Đổi WAV " + k
-                    : "Chọn WAV " + k}
-              </span>
-              <small>
-                {urls[k]
-                  ? names[k]
-                  : f
-                    ? "Đã lưu số đo · Chọn lại để nghe"
-                    : "Chưa mở tệp"}
-              </small>
-              <input
-                aria-label={"WAV " + k}
-                type="file"
-                accept=".wav"
-                disabled={loading || !e.marker.trim()}
-                onChange={(ev) => {
-                  const file = ev.target.files?.[0];
-                  ev.target.value = "";
-                  if (file) void load(file, k);
-                }}
-              />
-            </label>
-            {urls[k] && (
-              <audio
-                controls
-                key={urls[k]}
-                aria-label={"Nghe " + k}
-                src={urls[k]}
-                ref={(n) => {
-                  if (n) refs.current[i] = n;
-                  else delete refs.current[i];
-                }}
-                onPlay={() =>
-                  refs.current.forEach((n, j) => {
-                    if (j !== i) n.pause();
-                  })
-                }
-              />
-            )}
-            {urls[k] && f && (
-              <ListeningTools
-                key={"listen" + urls[k]}
-                slot={k}
-                stereo={f.channels === 2}
-                expanded={measure === "stereo"}
-                player={() => refs.current[i]}
-              />
-            )}
-            {measure === "levels" && f && files[k] && (
-              <LevelMeasurements
-                key={"level" + urls[k]}
-                file={files[k]}
-                proof={f}
-                saved={e.timing}
-                save={(timing) => patch({ timing })}
-              />
-            )}
-            {measure === "spectrum" && f && files[k] && (
-              <SpectrumMeasurements
-                key={urls[k]}
-                file={files[k]}
-                proof={f}
-                saved={e.timing}
-                save={(timing) => patch({ timing })}
-              />
-            )}
-            {f && (
-              <p>
-                {k} · {f.seconds.toFixed(2)} s · {f.rate} Hz ·{" "}
-                {f.peak
-                  ? "đỉnh mẫu " + (20 * Math.log10(f.peak)).toFixed(1) + " dBFS"
-                  : "im lặng"}{" "}
-                · {urls[k] ? "đang mở" : "số đo đã lưu"}
-                <WaveFormat proof={f} edges={edges} />
-              </p>
-            )}
-          </div>
-        );
-      })}
-      {(measure === "spectrum" || measure === "levels") && e.timing && (
-        <div>
-          <h3>
-            {measure === "levels" ? "Mức đã ghi vào sổ" : "Phổ đã ghi vào sổ"}
-          </h3>
-          {e.timing.split("\n").map((line, i, all) => (
-            <p key={i}>
-              {line}{" "}
-              <button
-                type="button"
-                onClick={() =>
-                  patch({ timing: all.filter((_, j) => j !== i).join("\n") })
-                }
-              >
-                Bỏ phép đo {i + 1}
-              </button>
-            </p>
-          ))}
-        </div>
-      )}
-      {urls.A && urls.B && (
-        <div className="snav">
-          <button
-            onClick={() => {
-              const node = refs.current[0];
-              if (node) {
-                node.currentTime = 0;
-                void node.play().catch(() => warn("Chưa mở được bản A."));
-              }
-            }}
-          >
-            Nghe lại A từ đầu
-          </button>
-          {slots.map(
-            (slot, i) =>
-              urls[slot] && (
-                <button
-                  key={slot}
-                  onClick={() => {
-                    const position =
-                      refs.current.find((n) => !n.paused)?.currentTime ?? 0;
-                    const node = refs.current[i];
-                    if (!node) return;
-                    if (position >= node.duration)
-                      return warn(
-                        "Mốc nằm ngoài bản đích. Dừng rồi chọn vùng chung.",
-                      );
-                    node.currentTime = position;
-                    void node
-                      .play()
-                      .catch(() =>
-                        warn("Không phát được. Thử WAV PCM trên máy."),
-                      );
-                  }}
-                >
-                  So cùng mốc · {slot}
-                </button>
-              ),
-          )}
-          <button
-            onClick={() => {
-              const playing = refs.current.find((n) => !n.paused);
-              if (!playing)
-                return warn("Phát một bản rồi đánh dấu lúc đang nghe.");
-              patch({
-                marker: (
-                  e.marker +
-                  " · " +
-                  playing.getAttribute("aria-label") +
-                  " " +
-                  playing.currentTime.toFixed(2) +
-                  " s"
-                ).slice(0, 400),
-              });
-            }}
-          >
-            Ghi mốc đang nghe
-          </button>
-        </div>
-      )}
-      {differentLengths(e.files) && (
-        <p>
-          Độ dài các bản khác nhau. Kiểm điểm đầu, vùng xuất và phần đuôi trước
-          khi so. Không suy ra cùng tempo từ độ dài.
-        </p>
-      )}
-      {warning && <p role="alert">{warning}</p>}
-      <small>
-        Ghi mốc trước để mở chọn tệp. WAV tối đa 96 MiB, 5 phút. Đỉnh mẫu toàn
-        tệp, làm tròn 0,1 dB, không đo độ rõ hay chất lượng. Nghe lại ở mức nhỏ.
-      </small>
-      <button
-        onClick={() =>
-          refs.current.forEach((n) => {
-            n.pause();
-            n.currentTime = 0;
-          })
-        }
-      >
-        Dừng nghe
-      </button>
-    </>
-  );
-}
-
-function Groove({
-  e,
-  patch,
-  wait,
-}: {
-  e: StudyLog;
-  patch: (p: Partial<StudyLog>) => void;
-  wait: (v: boolean) => void;
-}) {
-  const [a, first] = useState<File>(),
-    [b, second] = useState<File>(),
-    [status, say] = useState(""),
-    [selected, selectBar] = useState(1);
-  async function measure() {
-    if (!a || !b) return;
-    wait(true);
-    try {
-      const res = await fetch("/api/v1/self/groove?size=" + a.size, {
-        method: "POST",
-        headers: { "x-classroom": "1" },
-        body: new Blob([a, b]),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!res.ok) throw Error();
-      const lines: string[] = await res.json();
-      patch({ timing: lines.join("\n").slice(0, 5900) });
-      say("Đã đo cặp này.");
-    } catch {
-      say(
-        "Chưa so được cặp mới. Kiểm kênh, nhịp, tempo cố định và kick. Giữ số đo trước nếu có.",
-      );
-    } finally {
-      wait(false);
-    }
-  }
-  return (
-    <details>
-      <summary>So đầu nốt và độ ngân MIDI · tùy chọn</summary>
-      Chỉ xuất bass kênh 2 và kick nốt 36 kênh 10 giữ nguyên. Tám ô 4/4 từ đầu,
-      cùng tempo cố định, tối đa 256 nốt và 512 KiB mỗi bản. Ghép cùng cao độ
-      trong ±1/8 phách. Thiếu MIDI thì chỉ mô tả điều nghe thấy, không kết luận
-      nguồn gây che.
-      {[first, second].map((set, i) => (
-        <label key={i}>
-          MIDI {i ? "B" : "A"}
-          <input
-            type="file"
-            accept=".mid,.midi"
-            disabled={!e.marker.trim()}
-            onChange={(ev) => {
-              set(ev.target.files?.[0]);
-              say("Đã đổi tệp. Số đo cũ chưa cập nhật.");
-            }}
-          />
-        </label>
-      ))}
-      <button disabled={!a || !b} onClick={measure}>
-        Đo thay đổi
-      </button>
-      <p>{status || "Số đã lưu nếu có. Chọn lại cả cặp khi đo lại."}</p>
-      {e.timing && (
-        <>
-          <p>{e.timing.split("\n")[0]}</p>
-          {e.timing
-            .split("\n")
-            .slice(1)
-            .map((_, i) => (
-              <button
-                key={i}
-                aria-pressed={selected === i + 1}
-                onClick={() => selectBar(i + 1)}
-              >
-                Ô {i + 1}
-              </button>
-            ))}
-          <p aria-live="polite">{e.timing.split("\n")[selected]}</p>
-          <details>
-            <summary>Xem cả tám ô</summary>
-            {e.timing
-              .split("\n")
-              .slice(1)
-              .map((line, i) => (
-                <p key={i}>{line}</p>
-              ))}
-          </details>
-        </>
-      )}
-      Độ phân giải theo tick từng bản, ms làm tròn. Không đo đuôi tiếng thực hay
-      chấm độ hay.
-    </details>
+    </div>
   );
 }

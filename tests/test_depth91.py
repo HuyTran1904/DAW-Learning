@@ -30,8 +30,9 @@ import sqlite3
 import pytest
 from fastapi import HTTPException
 from api.depth91 import ids, lesson, check_graph
-from api.selfstudy import StudyLog, StudyLogWrite, StudyAnswer, WaveProof, validate, history
+from api.selfstudy import StudyLog, StudyLogWrite, WaveProof, validate, history
 from api.song38 import Notebook
+from tests.study_fixtures import sample
 
 
 def test_depth_map() -> None:
@@ -44,18 +45,6 @@ def test_depth_map() -> None:
         assert not set(d.hints) & {d.assignment,d.week,d.recall,d.example}
         assert len({x.sign for x in d.problems}) == len(d.problems)
         assert all(len(set(c.levels)) == 4 for c in d.criteria)
-
-
-def sample(uid: str) -> StudyLog:
-    course = lesson(uid)
-    return StudyLog(unit=uid,version=91,brief=1,help=0,state="submitted",marker="đối chiếu",
-        choice="own", reason="ca thử", result="tự khai",confidence="thử nghiệm",
-        participant="scenario" if course.participation else "",
-        product="fixture",files=[WaveProof(slot=k,digest=k.lower()*64,seconds=1,peak=.1,rate=44100,channels=2)
-                                for k in course.required],
-        ratings=[1 if i in {c.axis for c in course.criteria} else -1 for i in range(6)],
-        context="giả thuyết",feedback="",timing="",independent=False,
-        answers=[StudyAnswer(prompt=p,value="bằng chứng thử") for p in course.evidence])
 
 
 @pytest.mark.parametrize("uid",sorted(ids()))

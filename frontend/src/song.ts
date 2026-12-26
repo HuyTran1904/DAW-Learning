@@ -1,4 +1,5 @@
-import { render, type Playback } from "./audio";
+import { wave24 } from "./pcm10";
+import { renderBuses, type Playback } from "./audio";
 import type { Project, Note } from "./models";
 export const lanes = ["Kick", "Clap", "HiHat", "Bass"] as const;
 export function song(project: Project): Playback {
@@ -28,37 +29,16 @@ export function song(project: Project): Playback {
       });
     }
   }
-  return { ...pattern, beats: project.mode === "PAT" ? 4 : 16, notes };
+  return { ...pattern, fullTails:true, beats: project.mode === "PAT" ? 4 : 16, notes };
 }
 
-export function wav(project: Project) {
-  const rate = 24000;
-  const pcm = render(song(project), rate);
-  const buffer = new ArrayBuffer(44 + pcm.length * 2),
-    view = new DataView(buffer);
-  function tag(pos: number, s: string) {
-    for (let i = 0; i < s.length; i++) view.setUint8(pos + i, s.charCodeAt(i));
-  }
-  tag(0, "RIFF");
-  view.setUint32(4, buffer.byteLength - 8, true);
-  tag(8, "WAVEfmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, rate, true);
-  view.setUint32(28, rate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  tag(36, "data");
-  view.setUint32(40, pcm.length * 2, true);
-  pcm.forEach((p, i) =>
-    view.setInt16(
-      44 + 2 * i,
-      Math.round(Math.max(-1, Math.min(1, p)) * 32767),
-      true,
-    ),
-  );
-  return new Blob([buffer], { type: "audio/wav" });
+export function wav(project: Project, rate: 44100 | 48000 = 48000,track?:Note["track"]) {
+  const {pcm,stems}=renderBuses(song(project),rate);
+  const data=track?stems.get(track):pcm;
+  if(!data)throw new Error("Bè không có tín hiệu");
+  return new Blob([wave24([data], rate)], {
+    type: "audio/wav",
+  });
 }
 export function saveBlob(blob: Blob, name: string) {
   const link = document.createElement("a");

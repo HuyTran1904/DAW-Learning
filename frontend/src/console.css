@@ -336,7 +336,7 @@
   }
 }
 @media (min-width: 1280px) {
-  #root:has(aside) {
+  #root:has(.sidebar) {
     margin: 16px auto;
     width: calc(100% - 32px);
     max-width: 1700px;
@@ -348,19 +348,19 @@
     overflow: clip;
     box-shadow: 0 12px 30px #080e1980;
   }
-  body:has(aside) {
+  body:has(.sidebar) {
     background:
       radial-gradient(ellipse at top right, #232b47, transparent 56%), #0e141e;
     display: flow-root;
   }
-  #root:has(aside) aside {
+  #root:has(.sidebar) .sidebar {
     position: sticky;
     top: 0;
     height: calc(100dvh - 34px);
     padding: 0 10px;
     background: #1a2432;
   }
-  #root:has(aside) aside strong {
+  #root:has(.sidebar) .sidebar strong {
     height: 68px;
     margin: 0 -10px 12px;
     padding: 0 10px;
@@ -368,10 +368,10 @@
     text-transform: uppercase;
     font-size: 14px;
   }
-  #root:has(aside) aside strong svg {
+  #root:has(.sidebar) .sidebar strong svg {
     color: var(--a);
   }
-  #root:has(aside) main {
+  #root:has(.sidebar) main {
     margin: 0;
     padding: 0 16px 20px;
     max-width: none;
@@ -382,7 +382,7 @@
     padding: 0 18px;
     background: #1b2534;
   }
-  #root:has(aside) nav a,
+  #root:has(.sidebar) .sidebar nav a,
   .practiceExtras a {
     font-size: 14px;
     min-height: 42px;
@@ -596,7 +596,7 @@ header .scoreline span {
     margin-bottom: 12px;
   }
 }
-aside strong span small {
+.sidebar strong span small {
   display: block;
   font-size: 10px;
   letter-spacing: 0.05em;
@@ -608,7 +608,7 @@ aside strong span small {
   color: #c4b6e4;
   border-radius: 4px;
 }
-aside strong > svg {
+.sidebar strong > svg {
   width: 36px;
   height: 36px;
 }
@@ -649,15 +649,15 @@ aside strong > svg {
   }
 }
 @media (max-width: 1279px) {
-  aside strong span {
+  .sidebar strong span {
     display: none;
   }
 }
 @media (min-width: 1280px) {
-  #root:has(aside) aside strong {
+  #root:has(.sidebar) .sidebar strong {
     gap: 10px;
   }
-  #root:has(aside) aside strong span small {
+  #root:has(.sidebar) .sidebar strong span small {
     display: block;
   }
 }
@@ -719,3 +719,19 @@ aside strong > svg {
     gap: 10px;
   }
 }
+
+.daily .kit-trigger {
+  font-size: 12px;
+  min-height: 26px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.kit-dialog h3 { margin-top: 0; }
+.kit-dialog label { display: flex; justify-content: space-between; align-items: center; margin-block: 12px; }
+.kit-dialog .kit-sounds { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 18px; }
+.kit-dialog .kit-sounds button { flex-direction: column; gap: 3px; min-height: 54px; }
+.kit-dialog .kit-sounds small { color: #a7daf7; }
+.daily .pads button { overflow-wrap: anywhere; }
+
+.kit-dialog label { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.kit-dialog p { font-size: 15px; line-height: 1.55; }

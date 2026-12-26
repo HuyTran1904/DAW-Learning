@@ -1,0 +1,286 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { searchText, symptoms } from "./studyReview";
+import { root, modes, phases, scales } from "./studyLabels";
+import { styleBriefs, gear } from "./styleBriefs";
+import { StudyProgress } from "./StudyPortfolio";
+import type { RecordEntry, UnitCard } from "./models";
+import { WaveFormat } from "./StudyMedia";
+const diagnoses = [
+  [
+    "Từ dự án trống, phát và mở lại một WAV của bạn. Vướng ở đường tiếng hay bản xuất?",
+    "Z01.08",
+    "Z02.09",
+  ],
+  [
+    "Làm vòng mới, gõ qua hai vòng rồi nghe mono. Vướng ở nhịp hay cân bằng?",
+    "F01.01",
+    "F05.05",
+  ],
+  [
+    "Biến một loop thành demo có kết. Cú trống bị chìm hay đoạn sau chưa khác?",
+    "P02.06",
+    "P06.04",
+  ],
+  [
+    "Nghe lại bản hoàn chỉnh sau khi nghỉ. Lời bị che hay đuôi bài bị cắt?",
+    "I05.07",
+    "I08.06",
+  ],
+  [
+    "Đổi màu đệm cho một lead rồi kiểm ở loa khác. Vướng ở hòa âm hay khả năng chuyển hệ?",
+    "A01.10",
+    "A07.06",
+  ],
+  [
+    "Tự thử giao lại một EP khi đổi yêu cầu. Khó diễn giải phản hồi hay đóng gói?",
+    "R03.01",
+    "R04.10",
+  ],
+];
+export function Index({
+  units,
+  rows,
+}: {
+  units: UnitCard[];
+  rows: RecordEntry[];
+}) {
+  const [q, find] = useState(""),
+    [time, limit] = useState(180);
+  const recent = rows.at(-1);
+  const [kit, choose] = useState(""),
+    [style, pick] = useState("");
+  const filtered = units.filter(
+    (t) =>
+      (!kit || (kit === "basic" ? !gear(t.id) : gear(t.id).includes(kit))) &&
+      (!style || ["P01.01", "A08.02", "A08.10"].includes(t.id)) &&
+      t.minutes <= time &&
+      searchText(
+        [t.id, t.goal, t.module, t.listen, symptoms[t.id], ...t.legacy].join(
+          " ",
+        ),
+      ).includes(searchText(q)),
+  );
+  return (
+    <>
+      <h1>Bạn muốn làm gì hôm nay?</h1>
+      <div className="starts">
+        <Link to={root + "/Z01.01"}>Tôi chưa từng dùng DAW</Link>
+        <Link to={root + "/P02.06"}>Tôi đã biết làm beat</Link>
+        <Link to={root + "/A01.10"}>Tôi muốn hoàn thiện bài đang làm</Link>
+      </div>
+      <p>
+        Muốn học tuần tự?{" "}
+        <Link to={root + "/Z01.01"}>Bắt đầu từ thiết bị và mức nghe</Link> ·{" "}
+        <Link to={root + "/I08.01"}>Chốt một bài đang dở</Link>
+      </p>
+      {recent && (
+        <p>
+          <Link to={root + "/" + recent.entry.unit}>
+            Tiếp tục {recent.entry.unit} · {phases[recent.entry.state]}
+          </Link>
+        </p>
+      )}
+      <details>
+        <summary>Kiểm tra trình độ</summary>
+        {diagnoses.map(([task, ...ids], i) => (
+          <p key={task}>
+            Cấp {i} · {task}{" "}
+            {ids.map((k) => (
+              <Link key={k} to={root + "/" + k}>
+                {units.find((t) => t.id === k)?.goal}{" "}
+              </Link>
+            ))}
+          </p>
+        ))}
+        Chọn nơi bạn vướng, không cần hoàn thành bài trước. Tự khai không cấp
+        chứng nhận.
+      </details>
+      <div className="snav">
+        <label>
+          Tìm theo mục tiêu
+          <input value={q} onChange={(e) => find(e.target.value)} />
+        </label>
+        <label>
+          Thể loại
+          <select value={style} onChange={(ev) => pick(ev.target.value)}>
+            <option value="">Mọi phong cách</option>
+            {styleBriefs.map(([name]) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Thiết bị và điều kiện
+          <select value={kit} onChange={(ev) => choose(ev.target.value)}>
+            <option value="">Tất cả</option>
+            <option value="basic">Bộ cơ bản</option>
+            {["Phím đàn", "Mic", "giọng", "Hệ nghe", "cộng tác"].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Thời gian tối đa
+          <select value={time} onChange={(e) => limit(Number(e.target.value))}>
+            {[15, 25, 45, 90, 180].map((n) => (
+              <option key={n} value={n}>
+                {n} phút
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <StudyProgress rows={rows} />
+      {rows.length > 0 && (
+        <details>
+          <summary>Theo sản phẩm trong dự án này · tự khai</summary>
+          {Array.from(
+            new Set(rows.map((r) => r.entry.product.trim()).filter(Boolean)),
+          ).map((name) => (
+            <details key={name}>
+              <summary>{name}</summary>
+              {rows
+                .filter((r) => r.entry.product.trim() === name)
+                .map(({ entry: v, revision }) => (
+                  <p key={v.unit + revision}>
+                    <Link to={root + "/" + v.unit}>
+                      {v.unit} · bản {revision}
+                    </Link>{" "}
+                    · {phases[v.state]} · {v.reason || "Còn thiếu quyết định"} ·{" "}
+                    {v.result || "Kiểm lại sau sửa"}
+                  </p>
+                ))}
+            </details>
+          ))}
+        </details>
+      )}
+      {style && (
+        <p>
+          Ba đề theo phong cách · nghe, đổi cách phối và tự làm. Dùng nhạc của
+          bạn hoặc nguồn được phép.
+        </p>
+      )}
+      {!filtered.length && <p>Không có bài khớp. Thử bỏ một điều kiện lọc.</p>}
+      {Array.from(new Set(filtered.map((t) => t.module))).map((m) => {
+        const list = filtered.filter((t) => t.module === m);
+        return (
+          <details key={m} open={!!q || !!style}>
+            <summary>
+              Cấp {list[0].level} · {m} ({list.length})
+            </summary>
+            {list.map((t) => {
+              const r = rows.filter((r) => r.entry.unit === t.id).at(-1);
+              return (
+                <p key={t.id}>
+                  <Link
+                    to={
+                      root +
+                      "/" +
+                      t.id +
+                      (style ? "?style=" + encodeURIComponent(style) : "")
+                    }
+                  >
+                    {t.id} · {t.goal}
+                  </Link>{" "}
+                  · {t.version === 91 ? "9.1 · đọc và tập " : ""}
+                  {t.minutes} phút · {modes[t.mode]}{" "}
+                  {r && phases[r.entry.state]}
+                </p>
+              );
+            })}
+          </details>
+        );
+      })}
+      <details>
+        <summary>Hồ sơ tự kiểm · {rows.length} bản lưu</summary>
+        {rows
+          .slice()
+          .reverse()
+          .map((r) => (
+            <History key={r.entry.unit + r.revision} row={r} />
+          ))}
+      </details>
+      <div className="snav">
+        <Link to="/progress/calendar">Lịch học và ôn</Link>
+        <Link to="/learn/song">Làm bài nhạc đầu tiên</Link>
+        <Link to="/learn">Cây kỹ năng</Link>
+        <Link to="/practice/ear">Luyện tai</Link>
+        <Link to="/studio/compare">So sánh mù</Link>
+        <Link to="/studio/portfolio">Portfolio</Link>
+      </div>
+    </>
+  );
+}
+export const participationLabels = {
+  solo: "Tự thực hiện · không có người khác",
+  scenario: "Mô phỏng · chưa có phản hồi thực",
+  collaboration: "Có người tham gia · tự khai, chưa xác minh",
+};
+
+export function History({ row: r }: { row: RecordEntry }) {
+  const e = r.entry;
+  return (
+    <details>
+      <summary>
+        {e.unit} · {e.product} · {phases[e.state]} · đề {e.brief} · v
+        {r.revision}
+      </summary>
+      {new Date(r.saved).toLocaleString("vi")} · Hỗ trợ {e.help}/3 ·{" "}
+      {e.independent ? "Tự khai làm lại độc lập" : "Luyện tập"}
+      <p>
+        {e.style} {e.observation} ·{" "}
+        {e.ratings
+          .map(
+            (n, i) =>
+              scales[i]?.[0] +
+              " " +
+              (n === -1 ? "chưa rõ" : n === -2 ? "không áp dụng" : n),
+          )
+          .join(" / ")}
+      </p>
+      {e.participant && (
+        <p>Hình thức tham gia · {participationLabels[e.participant]}</p>
+      )}
+      {e.works?.map((w, i) => (
+        <p key={i}>
+          {w.code} {w.name} · {w.location} {w.delivery} · {w.origin} · {w.first}{" "}
+          → {w.final} ·{" "}
+          {w.source === "listener"
+            ? "Người nghe tự khai"
+            : w.source === "scenario"
+              ? "Mô phỏng"
+              : "Tự nghe"}{" "}
+          · {w.response} · {w.receipt}
+          {w.approach_a && <> · Hướng A · {w.approach_a}</>}
+          {w.approach_b && <> · Hướng B · {w.approach_b}</>}
+        </p>
+      ))}
+      <p>
+        Phiên bản đề và tiêu chí · {e.version === 91 ? "9.1" : "1"} ·{" "}
+        {e.challenge === "week"
+          ? "Một tuần"
+          : e.challenge === "recall"
+            ? "48 giờ"
+            : "Luyện"}
+      </p>
+      {e.answers?.map((a) => (
+        <p key={a.prompt}>
+          {a.prompt} · {a.value}
+        </p>
+      ))}
+      {e.handover}
+      <p>
+        {e.context} {e.marker} {e.choice} {e.reason} {e.result} {e.confidence}{" "}
+        {e.feedback}
+      </p>
+      {e.files.map((f) => (
+        <p key={f.slot}>
+          {f.slot} · {f.seconds.toFixed(2)} s · {f.rate} Hz ·{" "}
+          {f.digest.slice(0, 10)} <WaveFormat proof={f} />
+        </p>
+      ))}
+      {e.timing}
+    </details>
+  );
+}

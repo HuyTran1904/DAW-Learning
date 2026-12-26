@@ -339,7 +339,7 @@ def create_app(path: Path) -> FastAPI:
 
     @api.post("/backup")
     def backup() -> Response:
-        return Response(backups.backup(path),media_type="application/vnd.sqlite3")
+        return Response(backups.backup(path),media_type="application/zip")
 
     @api.post("/recover")
     async def recover(request: Request, confirm: str="") -> backups.Snapshot:

@@ -26,7 +26,7 @@ export function Profile() {
       });
       if (!r.ok) throw Error();
       if (task === "backup") {
-        saveBlob(await r.blob(), "daw-learning.sqlite3");
+        saveBlob(await r.blob(), "daw-learning-10.zip");
         say("Đã kiểm tra bản sao và gửi tới trình duyệt.");
       } else {
         set(await r.json());
@@ -51,10 +51,12 @@ export function Profile() {
       <h1>Hồ sơ cục bộ</h1>
       <p>
         Dữ liệu được xử lý trên máy. Bản sao chứa ghi chú, lịch sử, số đo và bản
-        nháp. Giữ tệp ở nơi riêng tư.
+        nháp. Gói ZIP gồm thư viện và sổ tự học, sáng tác, clap nếu đã tạo. Lưu
+        riêng lịch ôn trong trình duyệt và tệp WAV, MIDI, FLP. Gói không mã hóa,
+        hãy giữ ở nơi riêng tư.
       </p>
       <section>
-        <h3>Sao lưu SQLite</h3>
+        <h3>Sao lưu thư viện và sổ học</h3>
         <button
           className="cta"
           disabled={busy}
@@ -73,7 +75,7 @@ export function Profile() {
           Kiểm tra bản sao
           <input
             type="file"
-            accept=".sqlite3,.sqlite,.db"
+            accept=".zip,.sqlite3,.sqlite,.db"
             disabled={busy}
             onChange={(e) => {
               const f = e.target.files?.[0];
@@ -86,21 +88,32 @@ export function Profile() {
         <p role="status">{busy ? "Đang kiểm tra…" : status}</p>
         {snapshot && (
           <>
+            {snapshot.legacy ? (
+              <p role="alert">
+                Bản SQLite cũ chỉ chứa thư viện chính. Không có sổ tự học, lịch
+                sử sáng tác và bài clap. Giữ tệp .songs.sqlite3 gốc và tạo gói
+                ZIP mới nếu còn máy cũ.
+              </p>
+            ) : (
+              <p>
+                {snapshot.notebook
+                  ? "Gói 1 · Có sổ học kèm theo"
+                  : "Gói 1 · Chưa có sổ riêng tại thời điểm sao lưu"}
+              </p>
+            )}
             <dl className="metrics">
-              {snapshot.counts
-                .filter((c) => c.count > 0)
-                .map((c) => (
-                  <div key={c.title}>
-                    <dt>{c.title}</dt>
-                    <dd>{c.count}</dd>
-                  </div>
-                ))}
+              {snapshot.counts.map((c) => (
+                <div key={c.title}>
+                  <dt>{c.title}</dt>
+                  <dd>{c.count}</dd>
+                </div>
+              ))}
             </dl>
             {snapshot.identifier ? (
               <>
                 <p>
-                  Dừng phiên V2 bằng Ctrl+C rồi mở bản phục hồi từ thư mục dự
-                  án. Chạy start-v2.cmd không tham số để trở về thư viện cũ.
+                  Dừng máy chủ bằng Ctrl+C rồi mở bản phục hồi từ thư mục dự án.
+                  Chạy start-v2.cmd không tham số để trở về thư viện cũ.
                 </p>
                 <code>.\\start-v2.cmd --copy {snapshot.identifier}</code>
               </>

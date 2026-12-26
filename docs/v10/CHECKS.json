@@ -1,0 +1,556 @@
+{
+  "base": "f6f37c68c4b2923767990149dae70a64256fd03b",
+  "runs": {
+    "v10baseline": {
+      "run": "20261225-172703-e4d68b-v10baseline",
+      "source_digest": "4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "lint",
+          "exit": 0,
+          "seconds": 5.196,
+          "log_sha256": "2e040670702036008919039628fc7a1061045344aa5cae71c387c6d707a1c4da"
+        },
+        {
+          "step": "typecheck",
+          "exit": 0,
+          "seconds": 7.535,
+          "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f"
+        },
+        {
+          "step": "test-unit",
+          "exit": 0,
+          "seconds": 7.08,
+          "counts": {
+            "passed": 68,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "272b2713794b7b02c52182c40e81fca4ca05d3ad95cb82542754af617745e1ab"
+        },
+        {
+          "step": "build",
+          "exit": 0,
+          "seconds": 12.862,
+          "log_sha256": "12da6ee1a329df982eb0a8c84bf8f7b5fb9cd7f9abde2e3aefcc7dfee787078c"
+        },
+        {
+          "step": "diff",
+          "exit": 0,
+          "seconds": 0.057,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "step": "pytest",
+          "exit": 0,
+          "seconds": 623.842,
+          "counts": {
+            "passed": 3632,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "678274e6175e4fb2a2f7a97baafde15b9454a5a28b77a505e96792fe435070cd"
+        }
+      ]
+    },
+    "v10depth": {
+      "run": "20261225-185358-a2acc3-v10depth",
+      "source_digest": "3c043589c573c774263d802b5105720a1541e96c90860fec3adc91b79c4ff87f",
+      "workers": "3",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 1779.176,
+          "counts": {
+            "passed": 696,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "f3b4eed33642f9811b0d4af99903190cfe85f8e064f72b3b1bb3d9004a8815ed"
+        }
+      ]
+    },
+    "rc10py": {
+      "run": "20261225-191156-87c736-rc10py",
+      "source_digest": "310303cd7fbb9dc0577f7b6882c7fd45b1f0be955ddc1d42d9e2a2fe3b40c0fa",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "pytest",
+          "exit": 0,
+          "seconds": 728.199,
+          "counts": {
+            "passed": 3641,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "90dded21ce55fa183906e485b13395ff2d68ff1e004cd5f6ee0c5c5635294dd7"
+        }
+      ]
+    },
+    "rc10web": {
+      "run": "20261225-192340-50c874-rc10web",
+      "source_digest": "e7a1bf9c68848dde8b49a208faf4d9bc8ae862f54679dd8d5ecccec8b8d6f0cf",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "lint",
+          "exit": 0,
+          "seconds": 5.05,
+          "log_sha256": "2e040670702036008919039628fc7a1061045344aa5cae71c387c6d707a1c4da"
+        },
+        {
+          "step": "typecheck",
+          "exit": 0,
+          "seconds": 7.599,
+          "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f"
+        },
+        {
+          "step": "test-unit",
+          "exit": 0,
+          "seconds": 10.887,
+          "counts": {
+            "passed": 144,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "e6635794243845c9e0eacea10496fe13fbddfb3f82da5b5b67be9793ea3e019b"
+        },
+        {
+          "step": "build",
+          "exit": 0,
+          "seconds": 11.371,
+          "log_sha256": "d27118b0ac767ceafa52a37e495e87881edee38c532bb33fb61952729f7cbd3e"
+        },
+        {
+          "step": "diff",
+          "exit": 0,
+          "seconds": 0.069,
+          "log_sha256": "139667ddb34c0ac7a3437ec08d66fac3dc21c56289ed54fa9286ac0061d98430"
+        }
+      ]
+    },
+    "rc10edge": {
+      "run": "20261225-191421-e85405-rc10edge",
+      "source_digest": "6f8d2525d101fe94753b2a507628d8c939bab2efc5d051bfdc0befe43a9378de",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 626.168,
+          "counts": {
+            "passed": 32,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "4ee20b8f12eafa57a23ff5ada37594cf78dc9b9fd5b100668bcfca5a82e03413"
+        }
+      ]
+    },
+    "rc10pc": {
+      "run": "20261225-191734-f10a7e-rc10pc",
+      "source_digest": "6f8d2525d101fe94753b2a507628d8c939bab2efc5d051bfdc0befe43a9378de",
+      "workers": "2",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 677.721,
+          "counts": {
+            "passed": 225,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "c735c093394bf204720d7615645f123e887f8d10c6a26df959bbb9cf888df38c"
+        }
+      ]
+    },
+    "rc10latest": {
+      "run": "20261225-192445-551027-rc10latest",
+      "source_digest": "e7a1bf9c68848dde8b49a208faf4d9bc8ae862f54679dd8d5ecccec8b8d6f0cf",
+      "workers": "2",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 145.099,
+          "counts": {
+            "passed": 34,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "db23529e23530c84d07591b60f75e925760a65493fb5a23ebc54407925c1d373"
+        }
+      ]
+    },
+    "win10check": {
+      "run": "20261225-192646-95d0c1-win10check",
+      "source_digest": "e7a1bf9c68848dde8b49a208faf4d9bc8ae862f54679dd8d5ecccec8b8d6f0cf",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 61.24,
+          "counts": {
+            "passed": 12,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "cff065f23ba69eac7a15c9f164d352446edaa37347153ff92fa024fcda5461f6"
+        }
+      ]
+    },
+    "rc10perf": {
+      "run": "20261225-192859-46450f-rc10perf",
+      "source_digest": "e7a1bf9c68848dde8b49a208faf4d9bc8ae862f54679dd8d5ecccec8b8d6f0cf",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 15.29,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "a055fe2779ad2304dd7a22e85e8f4cb3eec9ffeb231034f707bf9ed9b595afa1"
+        }
+      ]
+    },
+    "pcEar10": {
+      "run": "20261225-195729-106ddc-pcEar10",
+      "source_digest": "69465e6a65d06e87934f7704d7f1c5abd13787681b508112354530d35ce90eeb",
+      "workers": "2",
+      "steps": [
+        {
+          "step": "lint",
+          "exit": 0,
+          "seconds": 3.901,
+          "log_sha256": "2e040670702036008919039628fc7a1061045344aa5cae71c387c6d707a1c4da"
+        },
+        {
+          "step": "typecheck",
+          "exit": 0,
+          "seconds": 6.302,
+          "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f"
+        },
+        {
+          "step": "test-unit",
+          "exit": 0,
+          "seconds": 9.566,
+          "counts": {
+            "passed": 230,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "24bc6b2f7c8dec249199641001467672b3c6b93efbba3cae58ee2d94498d28cd"
+        },
+        {
+          "step": "build",
+          "exit": 0,
+          "seconds": 9.885,
+          "log_sha256": "47815f794e22bd69fb2eff4367328f3fbdd620f6844036a0b26d673c51e50abd"
+        },
+        {
+          "step": "diff",
+          "exit": 0,
+          "seconds": 0.064,
+          "log_sha256": "139667ddb34c0ac7a3437ec08d66fac3dc21c56289ed54fa9286ac0061d98430"
+        },
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 370.065,
+          "counts": {
+            "passed": 31,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "8ff73a781fc0b2f4a926dc29e295c5863143d99fa7530a3e44e4dd38f6fd78a5"
+        }
+      ]
+    },
+    "finalEar10": {
+      "run": "20261226-123157-8ac2b4-finalEar10",
+      "source_digest": "abe3c023c5fff7453138662bcebb02a9f7c66f2cb169c5ecbc12ce06a2c42f23",
+      "workers": "2",
+      "steps": [
+        {
+          "step": "lint",
+          "exit": 0,
+          "seconds": 7.114,
+          "log_sha256": "2e040670702036008919039628fc7a1061045344aa5cae71c387c6d707a1c4da"
+        },
+        {
+          "step": "typecheck",
+          "exit": 0,
+          "seconds": 7.219,
+          "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f"
+        },
+        {
+          "step": "test-unit",
+          "exit": 0,
+          "seconds": 10.533,
+          "counts": {
+            "passed": 230,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "4df03bdd5de7622fbb1291efc3894d7d14324fa480130353a34951e87bed5c43"
+        },
+        {
+          "step": "build",
+          "exit": 0,
+          "seconds": 9.919,
+          "log_sha256": "2ffcdb3717665ccce02ff095a0e624c01efc86639506b7b4f26535dcc2d14bb7"
+        },
+        {
+          "step": "diff",
+          "exit": 0,
+          "seconds": 0.069,
+          "log_sha256": "139667ddb34c0ac7a3437ec08d66fac3dc21c56289ed54fa9286ac0061d98430"
+        },
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 36.804,
+          "counts": {
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "4d8080a37ac80e0d265c96dee69c94d30384b4be489ff72adc14baf035c27ba1"
+        }
+      ]
+    },
+    "deskLong10": {
+      "run": "20261226-123714-eab731-deskLong10",
+      "source_digest": "ab84ba0c935d66eef17f78dd0d8f210b69a294c836f97e6b1ce1f185632062d8",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 38.056,
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "bc629d32bbf9994a2f88a606b049c5ec3e88d966e73e2ea32722181b1c481961"
+        }
+      ]
+    },
+    "winEar10": {
+      "run": "20261226-123517-b9c15c-winEar10",
+      "source_digest": "b970ecd1b8c5af92bf2edcbf02577bec6d7cf92757fdc37b1ad417c2623d7766",
+      "workers": "2",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 307.731,
+          "counts": {
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "8ead4e93e6fca03717a71cb61673c22615a93f667b4c13bfe246bd6b0c03bb5f"
+        }
+      ]
+    },
+    "pcmApi10": {
+      "run": "20261225-200154-18d257-pcmApi10",
+      "source_digest": "abe3c023c5fff7453138662bcebb02a9f7c66f2cb169c5ecbc12ce06a2c42f23",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "pytest",
+          "exit": 0,
+          "seconds": 22.138,
+          "counts": {
+            "passed": 403,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "7f7be14dbccf9e2c227ca3f344c8c679cedbc5753057904703c0f95a63cc25ba"
+        }
+      ]
+    },
+    "perfEar10": {
+      "run": "20261226-124035-f62cb3-perfEar10",
+      "source_digest": "ab84ba0c935d66eef17f78dd0d8f210b69a294c836f97e6b1ce1f185632062d8",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 15.707,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "f5b0e890ef19391440f7161db8a59ac7e4728d36d65ccd5841db90c3b9c3df57"
+        }
+      ]
+    },
+    "perfPreviousEar10": {
+      "run": "20261226-124126-db155f-perfPreviousEar10",
+      "source_digest": "ab84ba0c935d66eef17f78dd0d8f210b69a294c836f97e6b1ce1f185632062d8",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 20.698,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "44547164c8691a5a479fbf888f13cabe7b4f23c016b2b1f42e2199872c0d29ac"
+        }
+      ]
+    },
+    "perfSourceEar10": {
+      "run": "20261226-124100-4e2131-perfSourceEar10",
+      "source_digest": "ab84ba0c935d66eef17f78dd0d8f210b69a294c836f97e6b1ce1f185632062d8",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 15.709,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "e3a57a0f867d45008fc87a16658aa6f7be7b8d886865a6ac3d82aeeb40abf47d"
+        }
+      ]
+    },
+    "frameEar10": {
+      "run": "20261226-124213-051c81-frameEar10",
+      "source_digest": "f99498893eb21e9a791ab3f7764c2b238f20a3c2a176a33e444a56522b354295",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 15.353,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "1821d3506ec2a7d431f003c5c9517a04a51edb11a625b6d41a969e0d7892cd03"
+        }
+      ]
+    },
+    "framePreviousEar10": {
+      "run": "20261226-124230-7a94ae-framePreviousEar10",
+      "source_digest": "f99498893eb21e9a791ab3f7764c2b238f20a3c2a176a33e444a56522b354295",
+      "workers": "1",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 15.823,
+          "counts": {
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "8a5a1daa20a925ccb1497a7de91e992341109e667324e5fd30c662206f5c625d"
+        }
+      ]
+    }
+  },
+  "packaging": {
+    "release_windows.py": "a4bcf87f62e83eab0058f1d2b94cfee78277e73e49b8b13104688b357bd48a63",
+    "requirements-win311.lock": "a1c2509e335e3def95096e126654e4ccafa996dd4d2d9029d9d695adb168007f",
+    "requirements-v2-win311.lock": "58e20279b8e9383b37114cd31b21873c3d1c903c7ba3291942b1c58f415d5230",
+    "pyproject.toml": "8868b3f4b2ae8e1a809eba47c47417dc5b39a690900224eb1b2ec23222af4abf",
+    ".github/workflows/windows-tests.yml": "cbe848c577b02c560afd3567a310acdf8572b6c18dae772b4cbf34f12f9d112f",
+    "DAW-Learning-2-preview-win64.zip": "caa4c039ad8833cb0cff4ea63c548a491e47c4b931859d6fb494c49ecf3e0a52",
+    "setup/tests.txt": "98fad438261a47c44f65b5b0a9dbf43a23e12e66fcc46c39da5f6ad64355e97a",
+    "setup/install-log.txt": "41d08f9bd6a97bf8db3927e7646bac9e7fef4f3c987d279bd008ed38aa10dc7a",
+    "pc-list.txt": "f938e177e05aea207e910ed67ddf0bcde60efd9c6580749f252d242d336d8b1f",
+    "preview-probe.log": "c01f6dcb0766d1cde38d4e9670a31028582501ca07f60cb60f62b1db02b471b8"
+  },
+  "screenshots": {
+    "arrange.png": "52761a521525e958b9e59c30f6ae40ff287daa991f291d8aec2adecb13411ad0",
+    "audition.png": "bcfeff86a84d8d4ab378e7f7ab4d6b3958b1ab10c9077d647ebb177e7979cb47",
+    "coach.png": "b7a03e9d95295818622cd8b247c5c50904c78d1a46c5bd3a6119b93184d97f06",
+    "dialog.png": "ef2e4a0a5812f851c13e27cd0786a32f26e21b2971ef1069256155267246f176",
+    "fl.png": "238902175f8dd360c23c599ec7e28b91b805a880d17a8c5c921df28020e225ce",
+    "home.png": "bf650e14e9cfd10bc5a2f350b69b33efa3f645596f65827bd69c2d687d06e995",
+    "inversion.png": "8ce461f8188928458acc28bea3f31684433d9b5275d504d41c3c78e6f23a844b",
+    "kit.png": "e0038e1ae7927a2cee3807a6e5d11ba19dddc23342269e62a662db333ee05051",
+    "learn-1366.png": "429f3a76521132bd753416dfe3e6b09eb561bb01bd2390829098c9c597d57e34",
+    "leave-1366.png": "5ec6f5a78215517b11306fb97141a7716010f0d5edaf57abb4a75c5bf5a33401",
+    "leave-800.png": "d22b66b34f7ea0f4196b1792fc81797cb369ff7119767565b5d86ee4adf183dc",
+    "listen.png": "0f4e466e124a7ddb94b291733a36196269f2c3ba88c6c159020a0e4010593c9a",
+    "meter58.png": "64ac8d3993dcd3a38cdd70d72e974c675a5913b967bf37f2b88f381db095e290",
+    "practice-1366.png": "1d56ce2bb277390101b4caa9955b546bb39970039d40c19d83b1e59bed944ec4",
+    "preview.png": "c002ebcbf2dd1495b5eb6cc09281be712dade041099a014ae4ab891ab9eb87a6",
+    "progress-1366.png": "628f5dca4ff75f63df14128b4bf3536f7f31e90c26b888b89a3d2306c80e1cb3",
+    "resume.png": "4508c59667e850f9d29755e86cdd57b0d31841708ba7c01a99da2464b97c332e",
+    "returning.png": "0acc93efed307779106c50c8a175d5f7e0cecd5e3487c9f13baa9ec655bdafe6",
+    "stage.png": "e1ac137546e150765a8091963dd27a8edc09daf4b61bbe6705c0773f3a44e425",
+    "studio-1366.png": "855f4e669c32e60cbcb5c41c04a7d7cbc37967bbf67f184fc1e08d6b12da0518",
+    "today-1366.png": "8d453b803930e9585e140a6ee574a2f684351351dbaec50ee5da0ba491a4d827",
+    "voice.png": "59f5ca95be46352a227e90f9bcc05031ed77120e11d1959f34caef0ca679abce",
+    "wave-desk.png": "598c518a092f1f57b3f6a494a4a8fdc9cb5f4c6291b59108678a46757c553329"
+  },
+  "packaging_20261225": {
+    "release_windows.py": "3e065ce5bc71273ce55e321062fce10637857056ad618982fd4e9ba3d2f5909e",
+    "requirements-win311.lock": "a1c2509e335e3def95096e126654e4ccafa996dd4d2d9029d9d695adb168007f",
+    "requirements-v2-win311.lock": "58e20279b8e9383b37114cd31b21873c3d1c903c7ba3291942b1c58f415d5230",
+    "pyproject.toml": "8868b3f4b2ae8e1a809eba47c47417dc5b39a690900224eb1b2ec23222af4abf",
+    ".github/workflows/windows-tests.yml": "48331501eef385ee6470e7926fda634d326b1278af449289237799ae89e1bdca",
+    "DAW-Learning-2-preview-win64.zip": "df093507f518564d4043ecf1c24a38604fbbd317292cf3430061949b29d41b70",
+    "setup/tests.txt": "dae888619969c14b62fbc5a5cde9c43a97e882b57aa808050b3e535c69b0f97f",
+    "setup/install-log.txt": "225d22796e3e8373819a8852b5e4e0db336d24b54ae35d3d2c1908514b303c11"
+  },
+  "audit": {
+    "AUDIO_ASSETS.tsv": "b59b60adeab81f1dfb1c6f8ba7954941763694fba6a6984273eac0b770950afb",
+    "AUDIO_PATHS.tsv": "8dc856f100e26aa9c0a261b482ff94573e3e16126172c762193d1313c2987a67",
+    "BANK_AUDIO.tsv": "e0c7a2f814be0d7e6cd4ffd2425f39fb77ce4af4ef795448ab208ca6133ea99d",
+    "BASELINE_FILES.tsv": "a1fb863b4012a1d1759a60190a2370e3bdbb2527d7f1fcdef74bc0b5588fa5fd",
+    "CONTRASTS.tsv": "500559ca8f4b5dd6173cdfb7d1dd2d623c2e175d205bc91bd4bc65fc71e17639",
+    "LESSON_AUDIT.tsv": "9179106bcb63d89881ec8cf34c9c179205708e6f73314907a3762a62253b880d",
+    "LISTENING_LINKS.tsv": "f7d9e709e42a260788a0998c1adc677a7c5720a137448725e0276c665dd611d4",
+    "PC_COVERAGE.tsv": "d60e732625774fbdd3f39b0121102606506ca91221d04549d634bcd7883c77fa",
+    "REFERENCE_AUDIO.tsv": "2dbdfd52c133b6abba88561bf8546384c52bd677fb532b8adca14cbe491bce31"
+  }
+}

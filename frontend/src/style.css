@@ -26,7 +26,7 @@
 body {
   margin: 0;
 }
-aside {
+.sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: 234px;
@@ -34,19 +34,19 @@ aside {
   padding: 32px 16px;
   background: #17171e;
 }
-strong,
+.sidebar > strong,
 button,
 a,
 .tools,
 header,
 .hero,
-nav a,
+.sidebar nav a,
 h3 {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-strong {
+.sidebar > strong {
   padding: 0 12px;
   margin-bottom: 56px;
   font-size: 19px;
@@ -56,7 +56,7 @@ svg {
   width: 21px;
   height: 21px;
 }
-strong svg {
+.sidebar > strong svg {
   color: var(--peach);
   width: 30px;
   height: 30px;
@@ -72,7 +72,7 @@ summary {
 }
 button,
 .cta,
-nav a {
+.sidebar nav a {
   font: inherit;
   border: 0;
   border-radius: 13px;
@@ -84,18 +84,18 @@ button {
 }
 button:hover:enabled,
 .row:hover,
-nav a:hover {
+.sidebar nav a:hover {
   background: #49455e;
 }
 button:disabled {
   cursor: default;
 }
-nav a {
+.sidebar nav a {
   justify-content: flex-start;
   color: var(--sub);
   margin: 6px 0;
 }
-nav a.active,
+.sidebar nav a.active,
 .on {
   background: #39304e;
   color: #dbcaff;
@@ -134,9 +134,9 @@ h1 {
   font-size: clamp(28px, 3vw, 42px);
 }
 h2 {
-  font-size: clamp(32px, 4vw, 57px);
+  font-size: var(--type-section);
   margin: 15px 0;
-  max-width: 12em;
+
 }
 h3 {
   font-size: 22px;
@@ -261,11 +261,11 @@ summary {
   outline-offset: 2px;
 }
 @media (max-width: 1000px) {
-  aside {
+  .sidebar {
     width: 90px;
   }
-  strong,
-  nav a {
+  .sidebar > strong,
+  .sidebar nav a {
     font-size: 0;
     gap: 0;
     justify-content: center;
@@ -276,25 +276,25 @@ summary {
   }
 }
 @media (max-width: 700px) {
-  aside {
+  .sidebar {
     inset: auto 0 0;
     width: auto;
     padding: 4px 0 max(4px, env(safe-area-inset-bottom));
     z-index: 3;
     border-top: 1px solid var(--line);
   }
-  nav {
+  .sidebar nav {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
   }
-  nav a {
+  .sidebar nav a {
     font-size: 11px;
     flex-direction: column;
     padding: 6px 0;
     margin: 0;
     gap: 4px;
   }
-  strong {
+  .sidebar > strong {
     display: none;
   }
   main {
@@ -559,17 +559,17 @@ textarea {
   max-width: 100%;
 }
 @media (max-width: 700px) {
-  #root:has(main + aside),
-  #root:has(aside + main) {
+  #root:has(main + .sidebar),
+  #root:has(.sidebar + main) {
     display: flex;
     flex-direction: column;
     height: 100dvh;
   }
-  aside {
+  .sidebar {
     position: static;
     order: 2;
   }
-  aside + main {
+  .sidebar + main {
     flex: 1;
     min-height: 0;
     overflow: auto;

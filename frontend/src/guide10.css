@@ -1,0 +1,52 @@
+.diagram10 {
+  background: var(--surface-mid);
+  border: 1px solid var(--outline);
+  border-radius: var(--card);
+  margin: 12px 0;
+  padding: 16px;
+}
+.chain10 {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.chain10 button {
+  flex: 1;
+  position: relative;
+  justify-content: center;
+  min-width: 100px;
+}
+.chain10 button + button:before {
+  content: "→";
+  position: absolute;
+  left: -26px;
+  color: var(--action);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chain10 button + button:before {
+    animation: route10 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes route10 {
+    from {
+      transform: translateX(-3px);
+    }
+    to {
+      transform: translateX(3px);
+    }
+  }
+}
+.guide10 .diagram10 p {
+  max-width: none;
+}
+.guide10 .diagram10 details {
+  padding: 0;
+  background: none;
+  margin: 0;
+  box-shadow: none;
+}
+.guide10 .source10 select {
+  width: auto;
+}
+
+.guide10>.transport10 label{white-space:nowrap}.guide10>.transport10 select{width:auto}

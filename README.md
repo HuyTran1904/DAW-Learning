@@ -1,3 +1,39 @@
+# DAW Learning 10.0 · Bản phát triển PC
+
+**FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
+
+### Mở dự án trên Windows
+
+Nếu đã cài dự án trên máy này và vừa cập nhật mã giao diện, chạy trong PowerShell ở gốc dự án.
+
+```powershell
+npm.cmd --prefix frontend run build
+.\start-v2.cmd
+```
+
+Mở [Hôm nay](http://127.0.0.1:8765/today). Nếu cổng 8765 đã được dùng, kiểm tra địa chỉ này trước. Để cập nhật phiên cũ, lưu bài, dừng đúng cửa sổ máy chủ bằng Ctrl+C rồi chạy lại. Giữ nguyên đường dẫn thư viện. Không bật thêm AI để học.
+
+Máy mới cần Python 3.11 x64 và Node 22. Chạy các bước sau trước hai lệnh trên. Cần kết nối khi cài phụ thuộc từ mã nguồn.
+
+```powershell
+.\install.cmd --no-pause
+.\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
+npm.cmd --prefix frontend ci
+```
+
+Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist chỉ cần chạy `.\install.cmd` và `.\start-v2.cmd` trong thư mục mới. Trước khi nâng cấp, đọc [cách sao lưu và phục hồi cả hai SQLite](docs/v10/MIGRATION.md). Tệp WAV, MIDI của bạn cần giữ riêng.
+
+### Thử 10.0
+
+- [Học buổi đầu](http://127.0.0.1:8765/learn/self/Z01.01) và mở sổ theo từng phần.
+- Mở sổ [Đảo hợp âm](http://127.0.0.1:8765/learn/self/F03.02) hoặc [Nhóm phách 5/8](http://127.0.0.1:8765/learn/self/A03.06). Chọn **Nghe thử** để so A/B/X, xem lưới nốt và tải MIDI hoặc WAV để thử lại trong FL Studio.
+- Với [bài kiểm đầu ra](http://127.0.0.1:8765/learn/self/Z01.08), mở một WAV ở bước **Nghe thử** để so đầu và cuối trên máy. Tệp không tự lưu khi chuyển bước.
+- [Phòng nghe](http://127.0.0.1:8765/studio/sound) để đối chiếu trống, phím, bass và synth, nghe X và tải phiếu nhận xét.
+- [Sơ đồ FL Studio](http://127.0.0.1:8765/studio/fl) để học thao tác và so WAV giọng cục bộ.
+- [Bản phối](http://127.0.0.1:8765/studio/arrange) để nghe từng bè, thử Solo, so mức A/B và tải MIDI, WAV.
+
+Xem [kết quả kiểm tra](docs/v10/ACCEPTANCE.md), [giới hạn âm thanh](docs/v10/SOUND_LIBRARY.md) và [tiến độ](docs/v10/PROGRESS.md). Các ghi chú dưới đây mô tả những bản trước.
+
 # Music Production Coach AI
 
 ## 9.1 · Tự học chuyên sâu · bản thử nghiệm

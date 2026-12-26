@@ -11,18 +11,18 @@
     inset 0 0 0 1px #94b4eb36, inset 0 2px #ffffff05, 0 6px 18px #03081433;
   --light: linear-gradient(105deg, #47d6ff, #8683ff 55%, #cf78ff);
 }
-body:has(aside) {
+body:has(.sidebar) {
   background:
     radial-gradient(ellipse at 88% 0, #333665, transparent 50%),
     radial-gradient(ellipse at 6% 100%, #352349, transparent 45%), #0b101c;
   background-attachment: fixed;
 }
-#root:has(aside) {
+#root:has(.sidebar) {
   background:
     radial-gradient(ellipse at top right, #182039, transparent 60%), var(--bg);
 }
 @media (min-width: 1280px) {
-  #root:has(aside) {
+  #root:has(.sidebar) {
     border-color: #40516b;
     box-shadow:
       0 14px 42px #050918a6,
@@ -36,19 +36,19 @@ body:has(aside) {
       ),
       radial-gradient(ellipse at top right, #182039, transparent 60%), var(--bg);
   }
-  #root:has(aside) aside {
+  #root:has(.sidebar) .sidebar {
     overflow-y: auto;
     scrollbar-width: thin;
   }
 }
-#root aside,
+#root .sidebar,
 main header {
   background: linear-gradient(125deg, #202c3e, #192334 63%, #1f293c);
 }
-aside strong svg,
+.sidebar strong svg,
 .module > svg,
 .timeToday svg,
-nav .active svg,
+.sidebar nav .active svg,
 .daily h2 > svg,
 .scoreline svg,
 .row > svg:first-child {
@@ -60,7 +60,7 @@ header .module {
 .module small {
   color: var(--sub);
 }
-nav a.active,
+.sidebar nav a.active,
 button.on,
 button[aria-pressed="true"]:not(.grid button) {
   background: linear-gradient(110deg, #324664, #40365c);
@@ -286,7 +286,7 @@ main progress::-webkit-progress-value,
 @media (prefers-reduced-motion: no-preference) {
   button,
   .row,
-  nav a {
+  .sidebar nav a {
     transition:
       box-shadow 0.16s,
       border-color 0.16s,
@@ -493,10 +493,10 @@ fieldset.room {
     --control: #8595ac;
     --light: linear-gradient(105deg, var(--a), var(--lav));
   }
-  #root:has(aside) {
+  #root:has(.sidebar) {
     background: var(--bg);
   }
-  #root:has(aside) aside {
+  #root:has(.sidebar) .sidebar {
     background: var(--sidebar);
   }
   #root main header {

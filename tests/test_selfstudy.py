@@ -106,8 +106,9 @@ def test_restore_without_promoting(tmp_path: Path) -> None:
     blob = backup(db)
     path = recover(tmp_path,blob,recover(tmp_path,blob,"").digest)
     copy = tmp_path/f"recovered-{path.identifier}.sqlite3"
-    with closing(sqlite3.connect(side)) as src, closing(sqlite3.connect(str(copy)+".songs.sqlite3")) as dst:
-        src.backup(dst)
+    assert path.notebook and not path.legacy
+    assert side.is_file()
+    with closing(sqlite3.connect(str(copy)+".songs.sqlite3")) as dst:
         assert dst.execute("PRAGMA integrity_check").fetchone()==("ok",)
     assert history(copy,key)==full and revisions(copy,read)==saved and load_progress(copy)["pulse"]==old
 

@@ -31,11 +31,17 @@ for (const [unit, width, height] of [
       if (unit === "Z01.08") {
         await page.goto(server.url + "/today");
         await page.locator(".continueSelf").click();
-        await ui.getByText("Tôi chưa từng dùng DAW").click();
+        await expect(ui.getByText("Tôi chưa từng dùng DAW")).toHaveAttribute(
+          "href",
+          "/learn/self/Z01.01",
+        );
+        await ui.getByLabel("Tìm theo mục tiêu").fill(unit);
+        await ui.getByRole("link", { name: /^Z01[.]08 ·/ }).click();
       } else await page.goto(server.url + "/learn/self/" + unit);
       await ui.getByLabel("Hồ sơ làm nhạc").fill("Thử");
       await ui.getByLabel("Tên dự án").fill("Riêng");
       await click("Mở sổ trên máy");
+      await click("Sổ đầy đủ");
       await expect(ui.getByText("Đổi sổ ở mục lục")).toBeVisible();
       await expect(ui.getByText(/Ollama|Dùng AI/)).toHaveCount(0);
       if (unit === "Z01.08")
@@ -122,7 +128,9 @@ for (const [unit, width, height] of [
       await server.restart();
       await page.goto(server.url + "/today");
       await page.locator(".continueSelf").click();
-      await click("Mở sổ trên máy");
+      await expect(ui.getByText("Đổi sổ ở mục lục")).toBeVisible();
+      await click("Sổ đầy đủ");
+      await expect(ui.getByText(/Chọn lại WAV trên máy/)).toBeVisible();
       await expect(ui.getByText("Đã dùng 1/3", { exact: false })).toBeVisible();
       await expect(ui.locator("audio")).toHaveCount(0);
       await click("Làm đề mới");

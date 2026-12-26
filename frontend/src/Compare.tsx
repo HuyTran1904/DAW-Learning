@@ -1,3 +1,4 @@
+import { claimPlayback, observePlayback } from "./playbackFocus";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { request } from "./http";
@@ -34,8 +35,10 @@ export function Compare() {
   }
   useEffect(() => {
     refresh();
+    const release = observePlayback(node, stop);
     window.addEventListener("blur", stop);
     return () => {
+      release();
       window.removeEventListener("blur", stop);
       stop();
       void ctx.current?.close();
@@ -56,8 +59,8 @@ export function Compare() {
     show(undefined);
     mark([]);
     say("Đang chuẩn bị đoạn nghe…");
-    const audio = (ctx.current ??= new AudioContext());
     try {
+      const audio = (ctx.current ??= new AudioContext());
       await audio.resume();
       const params = new URLSearchParams({
         split: String(a.size),
@@ -98,7 +101,13 @@ export function Compare() {
   function play(source: Source) {
     if (!ctx.current || !trial || !buffers.current) return;
     const audio = ctx.current;
-    void audio.resume();
+    claimPlayback(node);
+    void audio.resume().catch(() => {
+      if (node.current === next) {
+        stop();
+        say("Kiểm tra thiết bị và bấm nghe lại.");
+      }
+    });
     const offset = node.current
       ? (audio.currentTime - start.current) % trial.cue.duration
       : 0;
@@ -270,16 +279,32 @@ export function Compare() {
             </button>
           ) : (
             <>
-            <p>
-              Đúng {score}/8 lượt. Một phiên chưa xác nhận kỹ năng. Hãy thử lại
-              với câu nhạc khác ở cùng mức nghe.
-            </p>
-            <details>
-              <summary>Nghe lại và đối chiếu 8 lượt</summary>
-              <p>X dùng cùng đoạn âm thanh với bản đúng của mỗi lượt. Đối chiếu ở cùng vị trí, không suy ra bản nào hay hơn.</p>
-              <div className="tools">{(["A","B"] as const).map(k=><button key={k} onClick={()=>play(k)}>Phát lại {k}</button>)}<button onClick={stop}>Dừng nghe lại</button></div>
-              {trial.actual.map((k,i)=><p key={i}>Lượt {i+1} · chọn {trial.choices[i]} · X trùng {k} <button onClick={()=>play(k)}>Nghe X lượt {i+1}</button></p>)}
-            </details></>
+              <p>
+                Đúng {score}/8 lượt. Một phiên chưa xác nhận kỹ năng. Hãy thử
+                lại với câu nhạc khác ở cùng mức nghe.
+              </p>
+              <details>
+                <summary>Nghe lại và đối chiếu 8 lượt</summary>
+                <p>
+                  X dùng cùng đoạn âm thanh với bản đúng của mỗi lượt. Đối chiếu
+                  ở cùng vị trí, không suy ra bản nào hay hơn.
+                </p>
+                <div className="tools">
+                  {(["A", "B"] as const).map((k) => (
+                    <button key={k} onClick={() => play(k)}>
+                      Phát lại {k}
+                    </button>
+                  ))}
+                  <button onClick={stop}>Dừng nghe lại</button>
+                </div>
+                {trial.actual.map((k, i) => (
+                  <p key={i}>
+                    Lượt {i + 1} · chọn {trial.choices[i]} · X trùng {k}{" "}
+                    <button onClick={() => play(k)}>Nghe X lượt {i + 1}</button>
+                  </p>
+                ))}
+              </details>
+            </>
           )}
           <button
             disabled={busy}

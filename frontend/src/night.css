@@ -17,16 +17,16 @@
   --round: 15px;
   font-variant-numeric: tabular-nums;
 }
-aside {
+.sidebar {
   background: var(--sidebar);
 }
-aside strong {
+.sidebar strong {
   font-size: 15px;
   padding: 0;
   gap: 6px;
   margin-bottom: 34px;
 }
-aside strong small,
+.sidebar strong small,
 .scoreline {
   color: var(--reward);
 }
@@ -65,10 +65,10 @@ textarea {
 }
 button:hover:enabled,
 .row:hover,
-nav a:hover {
+.sidebar nav a:hover {
   background: #354256;
 }
-nav a.active,
+.sidebar nav a.active,
 .on,
 button[aria-pressed="true"]:not(.grid button) {
   background: #363650;
@@ -88,17 +88,17 @@ button[aria-pressed="true"]:not(.grid button) {
   background: #202d40;
 }
 @media (min-width: 701px) {
-  aside {
+  .sidebar {
     width: 84px;
     padding: 18px 10px;
   }
-  aside strong,
-  nav a {
+  .sidebar strong,
+  .sidebar nav a {
     font-size: 0;
     gap: 0;
     justify-content: center;
   }
-  aside strong small {
+  .sidebar strong small {
     display: none;
   }
   main {
@@ -108,17 +108,17 @@ button[aria-pressed="true"]:not(.grid button) {
   }
 }
 @media (min-width: 1280px) {
-  aside {
+  .sidebar {
     width: 206px;
     padding: 18px 12px;
   }
-  aside strong,
-  nav a {
+  .sidebar strong,
+  .sidebar nav a {
     font-size: 15px;
     gap: 8px;
     justify-content: flex-start;
   }
-  aside strong small {
+  .sidebar strong small {
     display: inline;
   }
   main {
@@ -132,7 +132,7 @@ button[aria-pressed="true"]:not(.grid button) {
   header {
     gap: 8px;
   }
-  aside strong {
+  .sidebar strong {
     display: none;
   }
   .scoreline {

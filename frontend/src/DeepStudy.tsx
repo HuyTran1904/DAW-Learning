@@ -21,7 +21,13 @@ export function Teaching({
   e,
   patch,
   reveal,
-}: { reveal: () => void } & Props) {
+  stage,
+  navigate,
+}: {
+  reveal: () => void;
+  stage?: number;
+  navigate: (step: number) => void;
+} & Props) {
   const [index, choose] = useState(0);
   const route = e.route || "learn",
     step = e.step || 0;
@@ -36,7 +42,10 @@ export function Teaching({
           <button
             key={value}
             aria-pressed={value === route}
-            onClick={() => patch({ route: value })}
+            onClick={() => {
+              patch({ route: value });
+              navigate(value === "learn" ? 1 : 3);
+            }}
           >
             {["Học từ đầu", "Có hướng dẫn", "Tự làm từ đề"][i]}
           </button>
@@ -60,7 +69,7 @@ export function Teaching({
         ))}
         <small>{d.source}</small>
       </details>
-      <details open={route === "learn"}>
+      <details open={stage === 1 || route === "learn"}>
         <summary>Hiểu nguyên lý · đọc tự do</summary>
         <strong>{d.predict}</strong>
         <details>
@@ -99,7 +108,13 @@ export function Teaching({
               Bước tiếp theo
             </button>
           ) : (
-            <button onClick={() => document.getElementById("proof91")?.focus()}>
+            <button
+              onClick={() =>
+                stage === undefined
+                  ? document.getElementById("proof91")?.focus()
+                  : navigate(4)
+              }
+            >
               Ghi bằng chứng
             </button>
           )}

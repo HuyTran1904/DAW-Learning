@@ -47,6 +47,9 @@ export function Studio({ refresh }: { refresh: () => void }) {
         <Link to="/studio/analyze">AI Coach · Phân tích bài của tôi</Link>
         <Link to="/studio/history">Lịch sử dự án</Link>
         <Link to="/studio/compare">Đối chiếu A/B và ABX</Link>
+        <Link to="/studio/arrange">Phối theo từng bè</Link>
+        <Link to="/studio/fl">Sơ đồ FL Studio và bài nghe</Link>
+        <Link to="/studio/sound">Phòng nghe nhạc cụ · A/B/X</Link>
         <Link to="/studio/stems">Phân tích stem</Link>
         <Link to="/studio/portfolio">Portfolio và bàn giao</Link>
       </div>
@@ -100,6 +103,7 @@ function Workspace({
   const [key, title, hint] = task,
     url = "studio/" + key;
   const player = usePlayer();
+  const [exportRate, setExportRate] = useState<44100|48000>(48000);
   const [room, set] = useState<Room>(),
     [busy, wait] = useState(false),
     [status, say] = useState(""),
@@ -278,6 +282,7 @@ function Workspace({
       {status === "Chưa lưu" && (
         <button onClick={() => update(project)}>Thử lưu lại</button>
       )}
+      {player.deviceError && <p role="alert">{player.deviceError}</p>}
       {error && <p role="alert">{error}</p>}
       {!roll && (
         <div className="tools">
@@ -558,12 +563,23 @@ function Workspace({
           >
             Làm lại nhiệm vụ
           </button>
+          <label>WAV · PCM 24 bit
+            <select value={exportRate} onChange={e=>setExportRate(e.target.value==="44100"?44100:48000)}>
+              <option value={44100}>44,1 kHz</option><option value={48000}>48 kHz</option>
+            </select>
+          </label>
           <button
             disabled={!playback.notes.length}
-            onClick={() => saveBlob(wav(project), "daw.wav")}
+            onClick={() => saveBlob(wav(project,exportRate), "daw.wav")}
           >
             Xuất WAV
           </button>
+          <details>
+            <summary>Tải từng bè cùng mốc</summary>
+            <p>Giữ nguyên bộ trộn giữa các lần tải. Trong Playlist của FL Studio, đặt các WAV tại cùng điểm đầu, không cắt phần im lặng. Chỉ xuất bè đang bật trong {mode}.</p>
+            {lanes.map(lane=><button key={lane} disabled={!playback.notes.some(n=>n.track===lane)}
+              onClick={()=>saveBlob(wav(project,exportRate,lane),mode+"-"+lane+".wav")}>Tải bè {lane}</button>)}
+          </details>
           <button
             disabled={!playback.notes.length}
             onClick={() =>

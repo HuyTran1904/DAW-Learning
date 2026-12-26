@@ -275,3 +275,23 @@
 .self .manifest91 li { color: #ffd6b3; }
 .self .manifest91 input { max-width: 100%; }
 .self .manifest91 button { margin: .5rem .5rem .5rem 0; }
+
+.leave-study {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 24px;
+  width: min(520px, 90vw);
+  max-height: 85dvh;
+  overflow: auto;
+  color: #f3f6fc;
+  border: 1px solid #60769c;
+  border-radius: 16px;
+  background: #172336;
+  box-shadow: 0 16px 56px #03071299;
+}
+.leave-study::backdrop { background: rgb(5 10 20 / 76%); }
+.self .leave-study h2 { margin: 0; font-size: 22px; }
+.leave-study > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.self .step91 { scroll-margin-block: 24px 120px; }
+.self .step91:focus-visible { outline: 2px solid #85d5ff; outline-offset: 2px; }

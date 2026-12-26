@@ -62,10 +62,21 @@ for (const width of [1366, 390])
         await press(button);
         const bytes = await readFile(await (await event).path());
         if (button.includes("WAV")) {
-          expect(bytes.readUInt32LE(40)).toBe(24000 * 2 * 9.6);
-          expect(
-            bytes.subarray(44 + 24000 * 2 * 8).some((b) => b !== 0),
-          ).toBeTruthy();
+          const check = (wav: Buffer, rate: number) => {
+            expect(wav.toString("ascii", 0, 4)).toBe("RIFF");
+            expect(wav.readUInt16LE(20)).toBe(1);
+            expect(wav.readUInt16LE(22)).toBe(1);
+            expect(wav.readUInt32LE(24)).toBe(rate);
+            expect(wav.readUInt16LE(34)).toBe(24);
+            expect(wav.readUInt32LE(40)).toBe(rate * 3 * 9.6);
+            expect(wav.length).toBe(44 + rate * 3 * 9.6);
+            expect(wav.subarray(44 + rate * 3 * 8).some((b) => b !== 0)).toBeTruthy();
+          };
+          check(bytes, 48000);
+          await page.getByLabel("WAV · PCM 24 bit").selectOption("44100");
+          const second = page.waitForEvent("download");
+          await press(button);
+          check(await readFile(await (await second).path()), 44100);
         } else {
           expect(bytes.toString("ascii", 0, 4)).toBe("MThd");
           page.once("dialog", (dialog) => dialog.accept());

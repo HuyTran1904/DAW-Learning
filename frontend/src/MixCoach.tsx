@@ -8,6 +8,7 @@ import { RecallPanel, PracticeComparison } from "./RecallPanel";
 import { progressSummary, reviewSchedule } from "./reviewSchedule";
 import { reviewRecall } from "./submissionMetrics";
 import { ReviewBook } from "./ReviewBook";
+import {CoachNotebook} from "./CoachNotebook";
 import type { Advice, Analysis, CoachQuestion, Lesson, StudyCard } from "./models";
 import { Workshops, usePublishedLabs } from "./Workshops";
 import { StudyShelf } from "./StudyShelf";
@@ -544,6 +545,7 @@ export function MixCoach({
           </button>
         </div>
       )}
+      {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       <form
         className="askDesk"
         onSubmit={(e) => {

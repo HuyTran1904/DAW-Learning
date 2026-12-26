@@ -705,6 +705,8 @@ export type Snapshot = {
   digest: string;
   counts: Array<Count>;
   identifier: string | null;
+  legacy: boolean;
+  notebook: boolean;
 };
 export type Song = {
   version: 1;

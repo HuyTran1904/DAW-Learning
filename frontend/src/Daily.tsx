@@ -1,4 +1,7 @@
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { claimPlayback, observePlayback } from "./playbackFocus";
+import { KitPicker } from "./KitPicker";
+import { variants, kits } from "./drums10";
 import { nextAction } from "./plan";
 import { MixCoach } from "./MixCoach";
 import { Link, useLocation, useNavigationType } from "react-router-dom";
@@ -34,6 +37,7 @@ function wave(clip: AudioBuffer, scale: number) {
   }).join("");
 }
 function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
+  const [kit, setKit] = useState(deck.kit);
   const [beat, run] = useState(false),
     [tempo, bpm] = useState(deck.rate),
     [swing, set] = useState(deck.swing);
@@ -56,6 +60,7 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
   }
   useLayoutEffect(() => {
     function press(e: KeyboardEvent) {
+      if (document.querySelector("dialog[open]")) return;
       if (
         e.shiftKey ||
         e.ctrlKey ||
@@ -100,7 +105,8 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
     <section className="drums">
       <h2>
         <Grid3X3 />
-        Drum Pad <small>{beat ? "Đang chạy" : "12 phím"}</small>{" "}
+        Drum Pad{" "}
+        <KitPicker deck={deck} pause={pause} active={kit} apply={setKit} />
         <Link to="/studio">16 bước →</Link>
       </h2>
       <div ref={root} className="pads">
@@ -112,12 +118,13 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
               pause();
               if (deck.beat !== undefined) deck.silence();
               run(false);
-              deck.hit(i);
+              claimPlayback(deck);
+              deck.hit(i, undefined, deck.kit, true);
               light();
             }}
           >
             <small>{keys[i].toUpperCase()}</small>
-            {n}
+            {i === 5 ? variants.accent[kits[kit][5]] : n}
           </button>
         ))}
       </div>
@@ -165,10 +172,15 @@ function Drums({ deck, pause }: { deck: Deck; pause: () => void }) {
           aria-pressed={beat}
           onClick={() => {
             pause();
-            if (beat) deck.silence();
-            else deck.sequence();
-            light();
-            run(!beat);
+            claimPlayback(deck);
+            try {
+              if (beat) deck.silence();
+              else deck.sequence();
+              light();
+              run(deck.beat !== undefined);
+            } catch {
+              deck.error("Kiểm tra thiết bị âm thanh rồi bấm phát lại.");
+            }
           }}
         >
           {beat ? "Dừng nhịp" : "Phát nhịp"}
@@ -424,6 +436,12 @@ export function Daily({ data }: { data: Library }) {
           });
       void send();
     });
+    d.error = (text) => {
+      if (alive) {
+        say(text);
+        window.dispatchEvent(new Event("deckstop"));
+      }
+    };
     retries.current.clear();
     let alive = true;
     sessionStorage.setItem("dailyEQ", id);
@@ -490,11 +508,13 @@ export function Daily({ data }: { data: Library }) {
         paint(d.offset);
       }
     }
+    const release = observePlayback(d, stop);
     window.addEventListener("keydown", escape);
     window.addEventListener("focus", sync);
     window.addEventListener("blur", stop);
     window.addEventListener("pagehide", stop);
     return () => {
+      release();
       d.close();
       alive = false;
       window.clearTimeout(timer);
@@ -558,18 +578,24 @@ export function Daily({ data }: { data: Library }) {
   function play(i: number) {
     if (!retries.current.size) say("");
     window.dispatchEvent(new Event("deckstop"));
-    deck!.play(
-      i,
-      () => {
-        mark(-1);
-        paint(deck!.offset);
-      },
-      () => {
-        mark(-1);
-        say("Trình duyệt chặn âm thanh. Bấm phát để thử lại.");
-      },
-    );
-    mark(i);
+    claimPlayback(deck!);
+    try {
+      deck!.play(
+        i,
+        () => {
+          mark(-1);
+          paint(deck!.offset);
+        },
+        () => {
+          mark(-1);
+          say("Trình duyệt chặn âm thanh. Bấm phát để thử lại.");
+        },
+      );
+      mark(i);
+    } catch {
+      pause();
+      say("Chưa mở được thiết bị âm thanh. Kiểm tra đầu ra rồi thử lại.");
+    }
   }
   function move(t: number) {
     pause();
@@ -702,6 +728,7 @@ export function Daily({ data }: { data: Library }) {
                 <Repeat2 />
               </button>
               <select
+                title="Thay tốc độ sẽ đổi cả cao độ"
                 aria-label="Tốc độ phát"
                 defaultValue="1"
                 onChange={(e) => {
@@ -924,7 +951,7 @@ export function Daily({ data }: { data: Library }) {
           </button>
         </section>
         <Equalizer deck={deck} trial={trial} play={play} />
-        <Drums deck={deck} pause={pause} />
+        <Drums key={id} deck={deck} pause={pause} />
         <section className="master">
           <h2>
             <Medal />

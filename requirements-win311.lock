@@ -1,4 +1,5 @@
 altair==5.5.0
+annotated-types==0.8.0
 attrs==26.1.0
 blinker==1.9.0
 cachetools==6.2.6
@@ -26,6 +27,8 @@ pluggy==1.7.0
 protobuf==6.33.6
 pyarrow==26.0.1
 pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
 pydeck==0.9.3
 Pygments==2.21.0
 pyloudnorm==0.1.1
@@ -42,6 +45,7 @@ streamlit==1.46.1
 tenacity==9.2.1
 toml==0.10.2
 tornado==6.6.2
+typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0

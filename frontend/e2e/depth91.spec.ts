@@ -46,6 +46,12 @@ for (const filename of files91) {
       await ui.getByLabel("Hồ sơ làm nhạc").fill("qa");
       await ui.getByLabel("Tên dự án").fill("kiểm tra giao diện");
       await click("Mở sổ trên máy");
+      await expect(ui.locator("#stages10")).toBeVisible();
+      await expect(ui.locator("#review91")).toBeHidden();
+      await expect(
+        ui.locator("#stages10").getByText("Nghe thử", { exact: true }),
+      ).toHaveCount(d.media === "none" ? 0 : 1);
+      await click("Sổ đầy đủ");
       await click("Học từ đầu");
       const teaching = ui.locator(".teaching");
       const preparation = teaching.getByText("Chuẩn bị và kỹ năng nền");
@@ -202,6 +208,7 @@ for (const filename of files91) {
         expect(leaks).toEqual([]);
         await page.reload();
         await click("Mở sổ trên máy");
+        await click("Sổ đầy đủ");
         // The lesson renders once without the book and remounts when history arrives.
         await expect(panel).toContainText("2 cảnh báo");
         await expect(panel).toContainText("0 cảnh báo");
@@ -220,6 +227,7 @@ for (const filename of files91) {
       await expect(ui.getByRole("status")).toContainText("đã lưu");
       await page.reload();
       await click("Mở sổ trên máy");
+      await click("Sổ đầy đủ");
       if (["I07.03", "R03.05"].includes(id)) {
         const panel = ui.locator(".blind91");
         await expect(panel).toContainText("Chọn AAAAAAAA");
@@ -294,6 +302,7 @@ for (const id of files91
       await ui.getByLabel("Hồ sơ làm nhạc").fill("qa");
       await ui.getByLabel("Tên dự án").fill("Thử nộp");
       await click("Mở sổ trên máy");
+      await click("Sổ đầy đủ");
       await click("Tự làm từ đề");
       if (d.media === "none") {
         // Directory metadata is local only. No audio upload controls in paperwork lessons.
@@ -565,6 +574,7 @@ for (const id of files91
         await server.restart();
         await page.goto(server.url + "/learn/self/" + id);
         await click("Mở sổ trên máy");
+        await click("Sổ đầy đủ");
         await expect(revision).toBeVisible();
         await ui
           .getByLabel(/Hai cách sửa/)
@@ -612,8 +622,7 @@ for (const id of files91
         name: "Độ chắc chắn",
         exact: true,
       });
-      const uncertain =
-        d.media === "none" ? "Cần kiểm thêm" : "Cần nghe thêm";
+      const uncertain = d.media === "none" ? "Cần kiểm thêm" : "Cần nghe thêm";
       await confidence.selectOption({ label: uncertain });
       await expect(confidence).toHaveValue(uncertain);
       await ui.locator(".rubric91 > summary").click();
@@ -640,6 +649,7 @@ for (const id of files91
         await server.restart();
         await page.goto(server.url + "/learn/self/" + id);
         await click("Mở sổ trên máy");
+        await click("Sổ đầy đủ");
         await expect(fields.nth(1)).toHaveValue(
           "QA · giữ câu chính ở phương án B",
         );
@@ -667,6 +677,7 @@ for (const id of files91
       await server.restart();
       await page.goto(server.url + "/learn/self/" + id);
       await click("Mở sổ trên máy");
+      await click("Sổ đầy đủ");
       await expect(ui.getByText(/Đã dùng 3/)).toBeVisible();
       await expect(ui.locator(".brief")).toContainText(d.recall);
       await click("Đề 7 ngày");

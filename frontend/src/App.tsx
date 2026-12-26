@@ -5,7 +5,8 @@ import { useLocation } from "react-router-dom";
 import { StudioRibbon } from "./StudioRibbon";
 import { Cover } from "./Cover";
 import { useEffect, useState, useRef } from "react";
-import { SelfStudy, ResumeStudy } from "./SelfStudy";
+import { StudyHome } from "./StudyHome";
+import "./selfstudy.css";
 import { FirstSong } from "./FirstSong";
 import { Journey, Journal, Preview } from "./Journey";
 import { Daily } from "./Daily";
@@ -19,8 +20,13 @@ import { Compare } from "./Compare";
 import { Profile } from "./Profile";
 import { Diagnostic, Ear, Stems } from "./Practice";
 import { Roll } from "./Roll";
+import { lazy, Suspense } from "react";
 import { Studio } from "./Studio";
 import { NavLink, Link, Navigate, Route, Routes } from "react-router-dom";
+const SelfStudy=lazy(async()=>({default:(await import("./SelfStudy")).SelfStudy}));
+const Arranger=lazy(()=>import("./Arranger"));
+const GuideLab=lazy(()=>import("./GuideLab"));
+const SoundLab=lazy(()=>import("./SoundLab"));
 import {
   AudioLines,
   Box,
@@ -62,10 +68,10 @@ function HomeListen({
   score: Score;
   label?: string;
 }) {
-  const { play, playing } = usePlayer();
+  const { play, playing, deviceError } = usePlayer();
   return (
     <button aria-pressed={!!playing} onClick={() => play(score, "Mẫu", false)}>
-      {playing ? "Dừng mẫu" : label}
+      {deviceError || (playing ? "Dừng mẫu" : label)}
     </button>
   );
 }
@@ -223,7 +229,7 @@ export function App({ store, label }: { store: Store; label: string }) {
   );
   return (
     <>
-      <aside>
+      <aside className="sidebar">
         <strong>
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <defs>
@@ -303,6 +309,14 @@ export function App({ store, label }: { store: Store; label: string }) {
                     element={<>Nhịp cơ bản · Bước {data.draft.step + 1}/5</>}
                   />
                   <Route path="/studio" element="Studio · Phòng thực hành" />
+                  <Route path="/studio/arrange" element="Studio · Phối theo từng bè" />
+                  <Route path="/studio/sound" element="Studio · Phòng nghe nhạc cụ" />
+                  <Route path="/studio/fl" element="Studio · Thực hành FL Studio" />
+                  <Route path="/studio/analyze" element="Studio · AI Coach" />
+                  <Route path="/studio/compare" element="Studio · Đối chiếu A/B và ABX" />
+                  <Route path="/studio/stems" element="Studio · Phân tích stem" />
+                  <Route path="/studio/history" element="Studio · Lịch sử dự án" />
+                  <Route path="/studio/portfolio" element="Studio · Portfolio và bàn giao" />
                   <Route
                     path="*"
                     element={
@@ -314,7 +328,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                     }
                   />
                 </Routes>
-                {pathname.startsWith("/learn/self")?<small>9.1 · Tự học chuyên sâu · 350 bài</small>:<small>
+                {pathname.startsWith("/learn/self")?<small>Tự học chuyên sâu · 350 bài</small>:<small>
                   {data.lessons.filter((l) => l.steps === 3).length}/
                   {data.lessons.length} bài đủ bước{" "}
                   <progress
@@ -346,10 +360,11 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/today"
             element={
               <>
-                <h1>Hôm nay</h1><ResumeStudy/>
+                <h1>Hôm nay</h1>
+                <StudyHome data={data}/>
                 <div className="todayGrid">
                   {nextLesson || free ? (
-                    <section className="hero">
+                    <section className="hero" aria-label="Luyện kỹ năng">
                       <div>
                         <b>
                           {nextLesson
@@ -375,14 +390,14 @@ export function App({ store, label }: { store: Store; label: string }) {
                       <Cover />
                     </section>
                   ) : (
-                    <section className="hero">
+                    <section className="hero" aria-label="Luyện kỹ năng">
                       <div>
                         <b>
                           {reviewClap
                             ? "ĐẾN HẠN ÔN"
                             : active
                               ? "TIẾP TỤC · BƯỚC " + (data.draft.step + 1)
-                              : "BÀI ĐẦU TIÊN"}{" "}
+                              : "LUYỆN NHỊP TÙY CHỌN"}{" "}
                           ·{" "}
                           {expectedMinutes
                             ? "Dự kiến " + expectedMinutes + " phút · "
@@ -509,7 +524,7 @@ export function App({ store, label }: { store: Store; label: string }) {
             path="/learn"
             element={<Journey data={data} refresh={reload} />}
           />
-          <Route path="/learn/self/:id?" element={<SelfStudy skills={data.lessons}/>}/>
+          <Route path="/learn/self/:id?" element={<Suspense fallback={<p role="status">Đang mở giáo trình…</p>}><SelfStudy skills={data.lessons}/></Suspense>}/>
           <Route
             path="/learn/song" element={<FirstSong />}
           />
@@ -524,6 +539,7 @@ export function App({ store, label }: { store: Store; label: string }) {
                 <h1 id="daily">Luyện tập hằng ngày</h1>
                 <Daily data={data} />
                 <h3>Bài tập khác</h3>
+                <Link className="row" to="/studio/sound">Phòng nghe nhạc cụ · A/B/X</Link>
                 <Link className="row" to="/practice/ear">
                   <AudioLines />
                   Luyện tai
@@ -544,6 +560,9 @@ export function App({ store, label }: { store: Store; label: string }) {
               </>
             }
           />
+          <Route path="/studio/arrange" element={<Suspense fallback={<p role="status">Đang mở bản phối…</p>}><Arranger/></Suspense>} />
+          <Route path="/studio/fl" element={<Suspense fallback={<p role="status">Đang tải sơ đồ…</p>}><GuideLab/></Suspense>} />
+          <Route path="/studio/sound" element={<Suspense fallback={<p role="status">Đang mở phòng nghe…</p>}><SoundLab/></Suspense>} />
           <Route path="/studio" element={<Studio refresh={reload} />} />
           <Route
             path="/studio/analyze"
@@ -768,7 +787,7 @@ function Editor({
   store: Store;
   refresh: () => void;
 }) {
-  const { play, playing, stop, position } = usePlayer();
+  const { play, playing, stop, position, deviceError } = usePlayer();
   const [draft, setDraft] = useState(data.draft),
     [status, setStatus] = useState(""),
     [result, show] = useState(data.results[0]),
@@ -898,7 +917,7 @@ function Editor({
       <section>
         <div className="tools">
           <b>PIANO ROLL</b>
-          <small role="status">{status}</small>
+          <small role="status">{deviceError || status}</small>
           {status === "Chưa lưu" && (
             <button onClick={() => save(score, draft.step)}>Thử lại</button>
           )}

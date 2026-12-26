@@ -18,6 +18,10 @@ def test_preview_rejects_private_files_in_build(tmp_path: Path) -> None:
     for name in ("index-demo.js", "index-demo.css", "be-vietnam-pro-demo.woff2"):
         (assets / name).touch()
     assert assets / "index-demo.js" in preview_files(tmp_path)
+    for chunk in ("Arranger", "arrange10", "partsWorker", "SelfStudy", "SoundLab", "GuideLab", "vendor"):
+        path=assets / f"{chunk}-12345678.js"
+        path.touch()
+        assert path in preview_files(tmp_path)
     (assets / "private.wav").touch()
     with pytest.raises(ValueError, match="Unexpected frontend asset"):
         preview_files(tmp_path)
@@ -32,7 +36,7 @@ def test_kit_is_reproducible_and_excludes_private_data(tmp_path: Path) -> None:
     (tmp_path/"requirements-win311.lock").write_text("A_b==2\n")
     wheel = tmp_path/"a_b-2-py3-none-any.whl"
     wheel.write_bytes(b"demo")
-    for name in ("practice.sqlite3", "coach/private.wav", "tests/session.csv", ".env"):
+    for name in ("practice.sqlite3", "coach/private.wav", "tests/session.csv", "tests/test_unreviewed.py", "docs/personal.md", ".env"):
         (tmp_path/name).write_bytes(b"private")
     kit = build(tmp_path, tmp_path, tmp_path/"out")
     expected = kit.read_bytes()
@@ -60,6 +64,19 @@ def test_reject_incompatible_missing_and_duplicate_wheels(tmp_path: Path, tag: s
     (good/"demo-1-py3-none-any.whl").touch()
     with pytest.raises(ValueError, match="Check Windows"):
         locked_wheels(lock, good)
+
+
+def test_runtime_catalog_and_installer_are_included_once() -> None:
+    from release_windows import COURSE_FILES, sources
+
+    files = [p.relative_to(ROOT).as_posix() for p in sources(ROOT)]
+    assert len(files) == len(set(files))
+    assert not set(files).intersection(COURSE_FILES)
+    assert {"coach/references.tsv", "coach/coach_notes.json", "coach/studio_exercises.json",
+            "coach/practice_cards.json", "tests/test_install.py"} <= set(files)
+    assert "tests/conftest.py" in files
+    assert "tests/test_backup10.py" in COURSE_FILES
+    assert "tests/test_backup10.py" not in files
 
 
 def test_studio_css_uses_local_fonts() -> None:

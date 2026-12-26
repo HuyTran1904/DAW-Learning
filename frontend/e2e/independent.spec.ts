@@ -8,6 +8,7 @@ async function openBook(page: Page) {
   await ui.getByLabel("Tên dự án").fill("bài thử");
   await ui.getByRole("button", { name: "Mở sổ trên máy" }).click();
   await expect(ui.getByText("Đổi sổ ở mục lục")).toBeVisible();
+  if(!page.url().endsWith("/learn/self"))await ui.getByRole("button",{name:"Sổ đầy đủ"}).click();
   return ui;
 }
 
@@ -22,6 +23,7 @@ test("Independent · diagnosis, 14 styles, discard, saved help, offline rollback
   await ui
     .getByRole("link", { name: "Vì sao bass và kick chưa ăn nhau?" })
     .click();
+  await ui.getByRole("button",{name:"Sổ đầy đủ"}).click();
   await ui.getByText("Gợi ý mức 1").click();
   await expect(ui.getByText(/Đã dùng 1/)).toBeVisible();
   await ui.getByLabel(/Mốc nghe ·/).fill("sẽ hủy");
@@ -52,6 +54,7 @@ test("Independent · diagnosis, 14 styles, discard, saved help, offline rollback
   }
   await ui.getByRole("link", { name: /A08.10 ·/ }).click();
   await expect(ui.getByText(/Đặt một chất liệu tự viết/)).toBeVisible();
+  await ui.getByRole("button",{name:"Thực hành",exact:true}).click();
   await expect(ui.getByText("Gợi ý mức 1")).toBeVisible();
 });
 

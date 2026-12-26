@@ -1,3 +1,5 @@
+import { kits, drum } from "./drums10";
+import { inspectPcm, PcmCache } from "./pcm10";
 import { PlaybackMeter } from "./playback";
 export type Band = { hz: number; db: number; q: number };
 export const initial: Band = { hz: 2500, db: -6, q: 1 };
@@ -23,7 +25,7 @@ export class Deck {
     if (!this.output) {
       const { frequency, gain, Q } = this.filter;
       const volume = this.out.gain.value;
-      this.output = new AudioContext({ sampleRate: this.decoder.sampleRate });
+      this.output = new AudioContext();
       this.out = this.output.createGain();
       this.out.gain.value = volume;
       this.out.connect(this.output.destination);
@@ -40,7 +42,7 @@ export class Deck {
   clips: AudioBuffer[] = [];
   private hits = new Map<
     AudioBufferSourceNode,
-    { index: number; when: number }
+    { index: number; when: number; until: number; gain: GainNode }
   >();
   beat?: number;
   speed = 1;
@@ -101,7 +103,9 @@ export class Deck {
   }
   volume(value: number) {
     this.measure();
-    this.out.gain.value = value;
+    if (this.output)
+      this.out.gain.setTargetAtTime(value, this.output.currentTime, 0.005);
+    else this.out.gain.value = value;
   }
   stop() {
     window.clearTimeout(this.resumeTimer);
@@ -166,51 +170,72 @@ export class Deck {
         if (this.output?.state !== "running") failed();
       }, 1200);
   }
-  hit(i: number, when = this.ctx.currentTime) {
-    void this.ctx.resume();
-    const sr = this.ctx.sampleRate;
-    const buf = this.ctx.createBuffer(1, Math.floor(sr * 0.65), sr),
-      d = buf.getChannelData(0);
-    const freq = [
-      55, 190, 850, 7200, 5900, 460, 40, 1040, 1350, 4300, 125, 660,
-    ][i];
-    const decay = [9, 25, 22, 65, 10, 20, 7, 43, 37, 30, 12, 6][i];
-    let seed = 45,
-      prev = 0;
-    for (let k = 0; k < d.length; k++) {
-      const t = k / sr;
-      seed = (seed * 16807) % 2147483647;
-      const n = seed / 1073741824 - 1;
-      const tone = Math.sin(
-        2 * Math.PI * freq * t +
-          (i === 0 || i === 10 ? 11 * (1 - Math.exp(-70 * t)) : 0),
+  kit = "Pop";
+  velocity = 0.84;
+  private readonly bank = new PcmCache();
+  private counter = 0;
+  private generation = 0;
+  error: (message: string) => void = () => {};
+
+  hit(i: number, when?: number, kitName = this.kit, vary = false) {
+    try {
+      const ctx = this.ctx;
+      const generation = this.generation;
+      void ctx.resume().catch(() => {
+        if (generation === this.generation) this.fail();
+      });
+      const sr = ctx.sampleRate;
+      const variant = vary ? this.counter++ % 3 : 0;
+      const kit = kits[kitName];
+      const key = [sr, kitName, i, variant, this.velocity].join("/");
+      const samples = this.bank.sample(key, () =>
+        drum(i, sr, kit, this.velocity, variant),
       );
-      const x = [
-        tone,
-        n + 0.4 * tone,
-        n * (0.65 + 0.35 * Math.cos(t * 320)),
-        n - prev,
-        n - prev,
-        tone + 0.25 * n,
-        tone,
-        tone + 0.5 * Math.sin(15500 * t),
-        n + 0.6 * tone,
-        n - prev,
-        tone,
-        tone + 0.4 * Math.sin(t * 10120),
-      ][i];
-      d[k] = 0.38 * x * Math.exp(-t * decay);
-      prev = n;
+      const buf = ctx.createBuffer(1, samples.length, sr);
+      buf.getChannelData(0).set(samples);
+      const at = when ?? ctx.currentTime;
+      let budget = 0;
+      const overlapping: GainNode[] = [];
+      for (const [source, hit] of this.hits) {
+        if (i === 3 && hit.index === 4 && hit.when <= at) {
+          hit.gain.gain.cancelScheduledValues(at);
+          hit.gain.gain.setValueAtTime(hit.gain.gain.value, at);
+          hit.gain.gain.linearRampToValueAtTime(0, at + 0.012);
+          source.stop(at + 0.014);
+        }
+        if (hit.until > at && source.buffer) {
+          const start = Math.max(0, Math.floor((at - hit.when) * sr));
+          const remaining = source.buffer.getChannelData(0).subarray(start);
+          if (remaining.length)
+            budget += inspectPcm(remaining).peak * hit.gain.gain.value;
+          overlapping.push(hit.gain);
+        }
+      }
+      const s = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      const { peak } = inspectPcm(samples);
+      const scale = Math.min(1, 0.95 / (budget + peak));
+      if (scale < 1)
+        for (const prior of overlapping) {
+          prior.gain.setValueAtTime(prior.gain.value * scale, at);
+        }
+      gain.gain.value = scale;
+      s.buffer = buf;
+      s.connect(gain).connect(this.out);
+      this.hits.set(s, { index: i, when: at, until: at + buf.duration, gain });
+      s.onended = () => {
+        s.disconnect();
+        gain.disconnect();
+        this.hits.delete(s);
+      };
+      s.start(at);
+    } catch {
+      this.fail();
     }
-    const s = this.ctx.createBufferSource();
-    s.buffer = buf;
-    s.connect(this.out);
-    this.hits.set(s, { index: i, when });
-    s.onended = () => {
-      s.disconnect();
-      this.hits.delete(s);
-    };
-    s.start(when);
+  }
+  private fail() {
+    this.silence();
+    this.error("Không phát được Drum Pad. Kiểm tra thiết bị và thử lại.");
   }
   // Do not light scheduled hits before their Web Audio start time.
   padLights() {
@@ -225,10 +250,16 @@ export class Deck {
   }
   sequence() {
     this.silence();
+    const generation = this.generation;
     let next = this.ctx.currentTime + 0.03,
       i = 0;
     const schedule = () => {
-      while (next < this.ctx.currentTime + 0.12) {
+      if (next < this.ctx.currentTime - 0.12)
+        next = this.ctx.currentTime + 0.03;
+      while (
+        next < this.ctx.currentTime + 0.12 &&
+        generation === this.generation
+      ) {
         const step = 30 / this.rate;
         this.hit(
           [0, 3, 1, 3, 0, 3, 2, 4][i % 8],
@@ -239,12 +270,15 @@ export class Deck {
       }
     };
     schedule();
-    this.beat = window.setInterval(schedule, 40);
+    if (generation === this.generation)
+      this.beat = window.setInterval(schedule, 40);
   }
   silence() {
+    this.generation++;
     window.clearInterval(this.beat);
     this.beat = undefined;
-    for (const s of this.hits.keys()) {
+    for (const [s, hit] of this.hits) {
+      hit.gain.disconnect();
       s.stop();
       s.disconnect();
     }
@@ -253,6 +287,7 @@ export class Deck {
   close() {
     this.stop();
     this.silence();
+    this.bank.clear();
     void this.output?.close();
   }
 }

@@ -30,6 +30,10 @@ for (const width of [1366, 390])
           )
           .first()
           .waitFor();
+        if (tab === "today") {
+          await expect(page.locator(".study10 a.action10")).toBeVisible();
+          await expect(page.locator(".journey10")).toContainText("Tuần này");
+        }
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({
           path:

@@ -1,0 +1,933 @@
+Tệp	Ca kiểm thử	Lượt đạt
+active-recall35.spec.ts	PC compares daily self-assessments without counting same-day retries or sending history	rc10pc
+active-recall35.spec.ts	PC recalls the same public FL Studio chapter without sending the learner's attachment	rc10pc
+active-recall35.spec.ts	PC review handles catalog loss, retry and a scope switch before loading	rc10pc
+active-recall35.spec.ts	PC review rebuilds the last exercise in the chosen key after profile reload	rc10pc
+active-recall35.spec.ts	PC review rebuilds the saved ninth with its own A/B pair after profile reload	rc10pc
+analyzer.spec.ts	analyzer 1366	rc10pc
+arrange10.spec.ts	Arrangement worker keeps five stems in phase	rc10latest, win10check, rc10edge, rc10pc, finalEar10, deskLong10
+arrangement35.spec.ts	PC marker map reads a local WAV, seeks through a transition and clears stale results	rc10pc
+audio-pc.spec.ts	mute, short loops, failed evidence and lost answer	rc10pc
+auditions10.spec.ts	Audit real stage availability and lesson links across the 350 IDs	rc10edge, pcEar10
+aural35.spec.ts	PC Coach ear comparisons use the played sample, hide visual cues and reset on a new lesson	rc10pc
+aural35.spec.ts	PC Coach plays the requested beat frequency and retains the tones only on follow-up	rc10pc
+aural35.spec.ts	PC keeps the named minor key through playback and follow-up without exposing the blind sample	rc10pc
+aural35.spec.ts	PC ninth follows the requested root through explanation and blind listening	rc10pc
+calendar.spec.ts	study calendar 1366	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Anh đừng chuyển sang Mi thứ nhé	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Bạn tăng giúp mình 5 BPM được không?	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Bạn đừng phát thử	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Bạn đừng tăng lên 100 BPM nhé	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Cho mình thử ở 92 BPM nhưng đừng lưu	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Giữ 88 BPM, đừng tăng. Chuyển sang Trap giúp mình	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Hạ xuống 80 BPM và phát lại	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Không đổi giọng, chuyển sang Mi thứ	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Làm ơn đừng giảm 5 BPM	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Tăng 5 BPM rồi giảm 2 BPM giúp mình	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Đổi từ 88 lên 95	rc10pc
+changes701.spec.ts	PC revision 701 Vietnamese edit Đừng đổi từ 88 lên 100 BPM, chỉ phát lại	rc10pc
+clap-pc.spec.ts	clap quest 1366	rc10pc
+clap-pc.spec.ts	clap quest 1920	rc10pc
+clap68.spec.ts	Eight bars through B and recall Modern Pop	rc10pc
+clap68.spec.ts	Eight bars through B and recall Pop R&B	rc10pc
+clap68.spec.ts	Eight bars through B and recall Trap	rc10pc
+coach-storage-pc.spec.ts	restore scoped Coach JSON and cross-tab file isolation	rc10pc
+coach351.spec.ts	PC asks all twelve studio requests	rc10pc
+coach351.spec.ts	PC ignores late answers and shows the failed request without stealing focus	rc10pc
+coach351.spec.ts	PC rejects a late meter without storing a score	rc10pc
+coach351.spec.ts	PC reply visible immediately 1280	rc10pc
+coach351.spec.ts	PC reply visible immediately 1366	rc10pc
+coach351.spec.ts	PC reply visible immediately 1440	rc10pc
+coach351.spec.ts	PC reply visible immediately 1536	rc10pc
+coach351.spec.ts	PC reply visible immediately 1920	rc10pc
+color74.spec.ts	PC color labels follow A and B without leaking in blind mode	rc10pc
+compare.spec.ts	blind comparison 1366	rc10pc
+controls-pc.spec.ts	all pads, keyboard isolation, escape and cleanup	rc10pc
+controls-pc.spec.ts	correct and incorrect ABX, load retry, matching EQ position	rc10pc
+conversation36.spec.ts	PC a new WAV clears the old marker after a Pattern question	rc10pc
+conversation36.spec.ts	PC carries a musical idea across topics, forgets attachments, saves only a chosen sketch	rc10pc
+counterpoint35.spec.ts	PC follows a tie across two voices, then hides and isolates a part	rc10pc
+curriculum.spec.ts	course 1366	rc10pc
+daily-controls.spec.ts	daily controls, pad PCM, EQ dragging and enlarged layout	rc10pc
+daily-controls.spec.ts	two tabs keep the first saved EQ answer	rc10pc
+daily.spec.ts	daily 1344	rc10pc
+daily.spec.ts	daily 1366	rc10pc
+daily.spec.ts	daily 1440	rc10pc
+demo10.spec.ts	Open listening tool from F05.06 without losing work	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+demo10.spec.ts	Open listening tool from I04.05 without losing work	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+demo10.spec.ts	Open listening tool from P03.05 without losing work	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+demo10.spec.ts	Open listening tool from R04.03 without losing work	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+depth91.spec.ts	Depth A01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A03.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A04.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A05.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A06.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A07.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth A08.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F03.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F04.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth F05.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I03.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I04.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I05.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I06.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I07.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth I08.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P03.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P04.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P05.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P06.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth P07.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R03.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R04.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth R05.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z01.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.01 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.02 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.03 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.04 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.05 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.06 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.07 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.08 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.09 · offline lesson and draft	v10depth
+depth91.spec.ts	Depth Z02.10 · offline lesson and draft	v10depth
+depth91.spec.ts	Solo A01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A02.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A03.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A04.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A05.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A06.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A07.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo A08.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F01.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F02.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F03.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F04.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo F05.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I01.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I02.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I03.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I04.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I05.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I06.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I07.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo I08.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P01.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P02.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P03.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P04.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P05.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P06.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo P07.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R01.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R02.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R03.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R04.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo R05.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z01.10 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.01 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.02 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.03 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.04 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.05 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.06 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.07 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.08 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.09 · submit, diagnose, review, restart	v10depth
+depth91.spec.ts	Solo Z02.10 · submit, diagnose, review, restart	v10depth
+dialogue-pc.spec.ts	five turns and isolated PC memory	rc10pc
+drag.spec.ts	drag clap, undo, redo, measure audio buffer, stop	rc10pc
+ear10.spec.ts	5/8 example keeps two groups of five at desktop split width	pcEar10, finalEar10, deskLong10, winEar10
+ear10.spec.ts	Compare local FL Studio exports at native sample rates	pcEar10, finalEar10, deskLong10, winEar10
+ear10.spec.ts	F03.02 plays a chord inversion, exports the comparison and drops playback on source switch	pcEar10, finalEar10, deskLong10, winEar10
+ear10.spec.ts	Local windows handle malformed files, ABX, mono reset and privacy	pcEar10, finalEar10, deskLong10, winEar10
+ear10.spec.ts	Long stereo excerpt, phase cancellation and repeated audio release	deskLong10
+ear10.spec.ts	Swapping C retains the correct sources and cancels identical normalized trials	pcEar10, finalEar10, deskLong10, winEar10
+export57.spec.ts	PC signed PCM peak and silent FL Studio render	rc10pc
+fl-arrangement35.spec.ts	PC FL arrangement gives a seekable four-bar guide only in sighted mode	rc10pc
+fl-editing35.spec.ts	FL editing PC compares a shared beat, then clears both timelines for blind listening	rc10pc
+fl-editing35.spec.ts	PC Coach resolves two named editors without overwriting the main DAW	rc10pc
+fl-editing35.spec.ts	PC loops only one beat and keeps absolute time when switching or disabling the loop	rc10pc
+fl-main35.spec.ts	PC FL shortcuts open Image-Line chapters and keep custom DAW notes local	rc10pc
+fl-main35.spec.ts	PC Studio starts in FL, respects explicit choices and restores a project's DAW	rc10pc
+fl-mix35.spec.ts	PC FL ping pong shows alternating stereo peaks and keeps blind trials private	rc10pc
+fl-rhythm35.spec.ts	PC FL rhythm timeline follows beat seeks and hides timing clues in blind playback	rc10pc
+fl-style35.spec.ts	PC Coach uses the genre field for a missing style and respects a named override	rc10pc
+fl-style35.spec.ts	PC FL Jersey club keeps the three hits aligned with the displayed beat	rc10pc
+fl-vocal35.spec.ts	PC FL vocal practice keeps the pitch axis, rests and blind playback separate	rc10pc
+fl-writing35.spec.ts	PC FL songwriting plays both rhythms and hides note positions in blind mode	rc10pc
+fl-writing35.spec.ts	PC writing lyrics is distinct from recalling repeated mistakes	rc10pc
+fl10.spec.ts	FL signal diagrams and controlled trial with local input	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+guess-pc.spec.ts	no silent guesses	rc10pc
+harmony35.spec.ts	Follow chord changes by ear and keyboard without leaking the blind answer	rc10pc
+headless52.spec.ts	PC Edge smoke uses headless software rendering	rc10pc
+home-resume10.spec.ts	Home waits for the real notebook, then offers recovery if unavailable	rc10latest, win10check, rc10edge, rc10pc, pcEar10
+home10.spec.ts	First session personal choices and skip	rc10latest, rc10edge, rc10pc, pcEar10
+independent.spec.ts	Independent · blank to portfolio revision with changed delivery	rc10latest, rc10pc, pcEar10
+independent.spec.ts	Independent · diagnosis, 14 styles, discard, saved help, offline rollback	rc10latest, rc10pc, pcEar10
+independent.spec.ts	Independent · late response and cancel selected bar	rc10latest, rc10pc, pcEar10
+independent.spec.ts	Independent · real FL renders distinguish silent from signal	rc10latest, rc10pc, pcEar10
+intent72.spec.ts	PC reserved instructions and contextual solo	rc10pc
+inversion35.spec.ts	PC written chord examples play locally and never become file markers	rc10pc
+isolation-pc.spec.ts	Profile clears audio attachments	rc10pc
+isolation-pc.spec.ts	Review isolation genre	rc10pc
+isolation-pc.spec.ts	Review isolation pending	rc10pc
+isolation-pc.spec.ts	Review isolation profile	rc10pc
+isolation-pc.spec.ts	Review isolation project	rc10pc
+journey.spec.ts	journey 1366	rc10pc
+kits10.spec.ts	Drum kit preview, cancel and choke	rc10latest, win10check, rc10edge, rc10pc
+leave50.spec.ts	PC protect unfinished song back	rc10pc
+leave50.spec.ts	PC protect unfinished song change	rc10pc
+leave50.spec.ts	PC protect unfinished song sidebar	rc10pc
+leave50.spec.ts	PC protect unfinished song wav	rc10pc
+lesson-requests35.spec.ts	PC Coach preserves notes and meter in conversational requests	rc10pc
+lesson-requests35.spec.ts	PC plays the entered notes and keeps the line for a follow-up only	rc10pc
+lesson.spec.ts	clap 1366	rc10pc
+lesson.spec.ts	clap 1440	rc10pc
+library-recovery35.spec.ts	PC handles one reset while loading the library and keeps manual recovery	rc10pc
+listening-pc.spec.ts	controlled audition Pop	rc10pc
+listening-pc.spec.ts	controlled audition R&B	rc10pc
+listening-pc.spec.ts	controlled audition Trap	rc10pc
+loop-pc.spec.ts	new round keeps readable hover	rc10pc
+loop-pc.spec.ts	pad state follows input and audio clock	rc10pc
+loop-pc.spec.ts	turn off loop after three wraps at 0.75	rc10pc
+loop-pc.spec.ts	turn off loop after three wraps at 1.25	rc10pc
+mastering35.spec.ts	Master delivery uses the selected editor and never implies a measured peak	rc10pc
+matrix-pc.spec.ts	PC viewport 1280x640	rc10pc
+matrix-pc.spec.ts	PC viewport 1280x720	rc10pc
+matrix-pc.spec.ts	PC viewport 1344x756	rc10pc
+matrix-pc.spec.ts	PC viewport 1366x768	rc10pc
+matrix-pc.spec.ts	PC viewport 1440x900	rc10pc
+matrix-pc.spec.ts	PC viewport 1536x864	rc10pc
+matrix-pc.spec.ts	PC viewport 1920x1080	rc10pc
+matrix-pc.spec.ts	computed PC contrast and keyboard focus	rc10pc
+memory57.spec.ts	PC memory deletion reaches the other tab without reviving a cleared goal	rc10pc
+midi-tools35.spec.ts	PC Coach asks for the tool when a copied goal omits the product	rc10pc
+midi-tools35.spec.ts	PC Coach goes from a plain MIDI editing question to an audible change and releases the previous example	rc10pc
+mix-coach.spec.ts	discard delayed measurement after WAV change and twenty route changes	rc10pc
+mix-coach.spec.ts	mix coach aligned AB	rc10pc
+mix-coach.spec.ts	offline questions, cancellation, context isolation	rc10pc
+mix-example35.spec.ts	PC Coach plays local mix examples on request and drops them on topic change	rc10pc
+music52.spec.ts	PC Vietnamese keys, tempo, revisions and two eight bar previews	rc10pc
+music52.spec.ts	PC start Modern Pop by consent	rc10pc
+music52.spec.ts	PC start Neo-Soul by consent	rc10pc
+music52.spec.ts	PC start Pop Ballad by consent	rc10pc
+music52.spec.ts	PC start Pop R&B by consent	rc10pc
+music52.spec.ts	PC start Trap by consent	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Giảm đi 5 BPM	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Giữ nguyên giọng, đừng chuyển sang Mi thứ	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Không giảm 5 bpm	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Không phải 88 BPM, ý mình là 95 BPM	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Đừng phát thử	rc10pc
+negation641.spec.ts	PC isolated Vietnamese edit Đừng tăng lên 100 BPM, chỉ chuyển sang Mi thứ	rc10pc
+notebook10.spec.ts	Offline Coach uses actual notebook and discloses missing audio	rc10latest, win10check, rc10edge, rc10pc
+novice40.spec.ts	PC novice gets from a first question to a revised song next day	rc10pc
+novice40.spec.ts	PC unavailable MiniLM falls back then restores FTS alone	rc10pc
+path-pc.spec.ts	advance once and resume	rc10pc
+path-pc.spec.ts	navigation learn	rc10pc
+path-pc.spec.ts	navigation studio	rc10pc
+path-pc.spec.ts	path map	rc10pc
+pcm-lessons10.spec.ts	Local browser playback through lesson sources 1	winEar10
+pcm-lessons10.spec.ts	Local browser playback through lesson sources 2	winEar10
+pcm-lessons10.spec.ts	Local browser playback through lesson sources 3	winEar10
+pcm-lessons10.spec.ts	Local browser playback through lesson sources 4	winEar10
+performance10.spec.ts	PC audio startup and repeat metrics	rc10latest, rc10edge, rc10pc
+personal-review35.spec.ts	Coach PC separates plugin instructions, WAV checks and MIDI evidence	rc10pc
+personal-review35.spec.ts	PC selects export from FL Studio and editing in the destination without changing preferences	rc10pc
+placement57.spec.ts	PC Coach model switch warns before a large automatic load and never starts it	rc10pc
+practice.spec.ts	practice 1366	rc10pc
+profile.spec.ts	safe snapshot 1366	rc10pc
+projects.spec.ts	projects 1366	rc10pc
+recording35.spec.ts	PC Coach distinguishes a new recording from a missed take across short replies	rc10pc
+recording35.spec.ts	PC asks a FL Studio question with an attached WAV then measures exactly the requested time	rc10pc
+recording35.spec.ts	PC flags a peak at the cut without moving the learner's selection	rc10pc
+recording35.spec.ts	PC separates trying MIDI Out from recording notes and recalling a step roll	rc10pc
+recording35.spec.ts	PC true peak reports interpolation separately and keeps the measured range	rc10pc
+recovery.spec.ts	retry after shutdown and protect stale tab	rc10pc
+review-pc.spec.ts	multi bar MIDI and stem review	rc10pc
+revision571.spec.ts	PC fresh and independent edits 0	rc10pc
+revision571.spec.ts	PC fresh and independent edits 1	rc10pc
+revision571.spec.ts	PC fresh and independent edits 2	rc10pc
+revision571.spec.ts	PC revise, audition and invalidate delayed clips	rc10pc
+rewards.spec.ts	earned rewards 1366	rc10pc
+rhythm35.spec.ts	PC Coach plays the selected rhythm, seeks by step and clears the grid on a topic change	rc10pc
+rhythm35.spec.ts	PC compares 3+3+2 with an even triplet on a shared clock	rc10pc
+roll.spec.ts	Piano Roll 1366	rc10pc
+self-links.spec.ts	PC · all style listening, arranging and independent prompts open	rc10pc
+self-links.spec.ts	PC · open all old skills, check legacy links and no new mastery	rc10pc
+selfstudy.spec.ts	Self study every unit via index and keyboard	rc10latest, rc10edge, rc10pc, pcEar10
+selfstudy.spec.ts	Self study offline A01.10	rc10latest, rc10edge, rc10pc, pcEar10
+selfstudy.spec.ts	Self study offline P02.06	rc10latest, rc10edge, rc10pc, pcEar10
+selfstudy.spec.ts	Self study offline Z01.08	rc10latest, rc10edge, rc10pc, pcEar10
+session-pc.spec.ts	complete PC session 1366	rc10pc
+session-pc.spec.ts	complete PC session 1920	rc10pc
+song38.spec.ts	PC retry lost reply, stale tab, dependency change and restore	rc10pc
+song38.spec.ts	PC simulated first song and revision instrumental	rc10pc
+song38.spec.ts	PC simulated first song and revision vocal	rc10pc
+sound10.spec.ts	Audio output rejection can be retried and navigation releases context	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+sound10.spec.ts	Synchronized ABX keeps both clocks running	rc10latest, win10check, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+stages10.spec.ts	Progressive practice keeps work and size	rc10latest, rc10edge, rc10pc, pcEar10, finalEar10, winEar10
+starter.spec.ts	first session 1366	rc10pc
+stems35.spec.ts	PC local activity by section, threshold, solo, retry and file isolation	rc10pc
+studies75.spec.ts	PC four-bar review Modern Pop	rc10pc
+studies75.spec.ts	PC four-bar review Pop R&B	rc10pc
+studies75.spec.ts	PC four-bar review Trap	rc10pc
+studio.spec.ts	five missions 1366	win10check, rc10edge, rc10pc
+study-cards35.spec.ts	PC each step appears once and a single chapter identifies its teaching evidence	rc10pc
+study-cards35.spec.ts	PC lesson search respects ratios, aliases, and repeated numbers	rc10pc
+study-cards35.spec.ts	PC study list retries, filters in Vietnamese and opens a verified chapter by keyboard	rc10pc
+style35.spec.ts	PC listening criteria stay separate from measurements	rc10pc
+style66.spec.ts	Compare, loop, isolate and restore Modern Pop	rc10pc
+style66.spec.ts	Compare, loop, isolate and restore R&B	rc10pc
+style66.spec.ts	Compare, loop, isolate and restore Trap	rc10pc
+submissions35.spec.ts	PC review history with two measured MIDI takes, different dates and scoped storage	rc10pc
+teacher-pc.spec.ts	timestamp and B payload 1366	rc10pc
+teacher-pc.spec.ts	timestamp and B payload 1440	rc10pc
+teacher-pc.spec.ts	timestamp and B payload 1536	rc10pc
+teacher-pc.spec.ts	timestamp and B payload 1920	rc10pc
+today-pc.spec.ts	home keyboard resume, failed attempt and review	rc10pc
+transport.spec.ts	20 changes of lesson close all audio contexts	rc10pc
+transport.spec.ts	20 loops of one beat	rc10pc
+undo65.spec.ts	PC undo an atomic change, no stale playback or state across reload	rc10pc
+v10.spec.ts	Beginner route	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	PC lesson split window widths	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	PC notebook preview and restore	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	PC stay during save cancels departure	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	PC two tabs cannot overwrite a newer notebook	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	Readable lesson and modal	rc10latest, rc10edge, rc10pc, pcEar10
+v10.spec.ts	Resume saved step	rc10latest, rc10edge, rc10pc, pcEar10
+visual.spec.ts	five tabs 1366	rc10latest, rc10edge, rc10pc
+workshops37.spec.ts	PC genre workshop from first lesson through project Modern Pop	rc10pc
+workshops37.spec.ts	PC genre workshop from first lesson through project Neo-Soul	rc10pc
+workshops37.spec.ts	PC genre workshop from first lesson through project Pop Ballad	rc10pc
+workshops37.spec.ts	PC genre workshop from first lesson through project Pop R&B	rc10pc
+workshops37.spec.ts	PC genre workshop from first lesson through project Trap	rc10pc
+workspace35.spec.ts	Coach workspace PC with recall, self-review and audio drop	rc10pc
+workspace35.spec.ts	PC Coach clears unsupported workstation steps and still teaches meter	rc10pc
+workspace35.spec.ts	PC Coach explains why, simplifies and schedules the same theory topic	rc10pc
+workspace35.spec.ts	PC Coach offers a stock EQ exercise and clears incompatible plugin steps	rc10pc
+workspace80.spec.ts	PC controls on desktop 1366 at 100%	rc10pc
+workspace80.spec.ts	PC controls on desktop 1920 at 100%	rc10pc
+workspace80.spec.ts	PC controls on desktop 1920 at 125%	rc10pc
+zoom-pc.spec.ts	Edge desktop zoom 100	rc10latest, rc10edge, rc10pc
+zoom-pc.spec.ts	Edge desktop zoom 125	rc10latest, rc10edge, rc10pc
+zoom-pc.spec.ts	Edge desktop zoom 150	rc10latest, rc10edge, rc10pc
+zoom-pc.spec.ts	Edge desktop zoom 200	rc10latest, rc10edge, rc10pc

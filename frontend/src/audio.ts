@@ -1,57 +1,100 @@
+import { voice, keyboards, basses } from "./voices10";
+import { drum, kits } from "./drums10";
+import { PcmCache, inspectPcm } from "./pcm10";
 import { useEffect, useRef, useState } from "react";
+import { headroom } from "./pcm10";
+import { claimPlayback } from "./playbackFocus";
 import type { Score } from "./score";
 
+const voices = new PcmCache();
 // Deterministic mono buffer, shared by playback and signal tests.
-export type Playback = Omit<Score, "beats"> & { beats: number };
-export function render(score: Playback, rate: number) {
+export type Playback = Omit<Score, "beats"> & {
+  beats: number;
+  fullTails?: boolean;
+};
+export function renderBuses(
+  score: Playback,
+  rate: number,
+  colors?: { keys: string; bass: string; kit: string },
+) {
+  const stems = new Map<Score["notes"][number]["track"], Float32Array>();
   const seconds = 60 / score.bpm;
   const pcm = new Float32Array(Math.round(rate * seconds * score.beats));
-  let seed = 41;
   for (const n of score.notes) {
     const start = Math.round((n.tick / score.ppq) * seconds * rate);
-    if (n.track === "Piano" || n.track === "Bass") {
-      const size = Math.min(
-        pcm.length - start,
-        Math.round((n.length / score.ppq) * seconds * rate),
-      );
-      const f = 440 * 2 ** ((n.pitch - 69) / 12);
-      for (let i = 0; i < size; i++) {
-        const phase = (2 * Math.PI * i * f) / rate;
-        const envelope = Math.min(
-          1,
-          i / (rate * 0.005),
-          (size - i) / (rate * 0.015),
-        );
-        const wave = Math.sin(phase) + 0.22 * Math.sin(phase * 2);
-        pcm[start + i] +=
-          ((envelope * wave * n.velocity) / 440) *
-          (n.track === "Piano" ? Math.exp((-2 * i) / rate) : 1);
-      }
-      continue;
+    if (start < 0 || start >= pcm.length) continue;
+    const size = Math.min(
+      pcm.length - start,
+      Math.round((n.length / score.ppq) * seconds * rate),
+    );
+    if (size < 1) continue;
+    let bus = stems.get(n.track);
+    if (!bus) {
+      bus = new Float32Array(pcm.length);
+      stems.set(n.track, bus);
     }
-    for (let i = 0; i < rate * 0.23 && start + i < pcm.length; i++) {
-      const t = i / rate;
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      const clap =
-        (seed / 2147483648 - 1) *
-        (0.6 + 0.4 * Math.sin(370 * t)) *
-        Math.exp(-19 * t);
-      const kick =
-        Math.sin(2 * Math.PI * (53 * t + 2 * (1 - Math.exp(-55 * t)))) *
-        Math.exp(-15 * t);
-      pcm[start + i] +=
-        ((n.track === "HiHat"
-          ? clap * Math.exp(-65 * t)
-          : n.track === "Clap"
-            ? clap
-            : kick) *
-          n.velocity) /
-        180;
+    const melodic = n.track === "Piano" || n.track === "Bass";
+    const instrument =
+      n.track === "Piano"
+        ? keyboards[colors?.keys ?? "Grand Piano"]
+        : basses[colors?.bass ?? "Finger Bass"];
+    const key = [
+      rate,
+      n.track,
+      n.pitch,
+      n.velocity,
+      melodic ? size : "",
+      colors?.keys,
+      colors?.bass,
+      colors?.kit,
+    ].join("/");
+    const samples = voices.sample(key, () =>
+      melodic
+        ? voice(instrument, n.pitch, n.velocity, size, rate)
+        : drum(
+            n.track === "Kick" ? 0 : n.track === "Clap" ? 2 : 3,
+            rate,
+            colors ? kits[colors.kit] : undefined,
+            n.velocity / 127,
+          ),
+    );
+    // Keep the isolated clap drill's 230 ms window. A long kick tail
+    // must not impersonate an onset in the empty comparison slot.
+    const end = Math.min(
+      samples.length,
+      pcm.length - start,
+      melodic || score.fullTails ? Infinity : Math.round(0.23 * rate),
+    );
+    for (let i = 0; i < end; i++) {
+      const edge =
+        end < samples.length ? Math.min(1, (end - i - 1) / (0.006 * rate)) : 1;
+      bus[start + i] += samples[i] * edge;
     }
   }
-  return pcm;
+  let peak = 0;
+  for (const bus of stems.values()) {
+    peak = Math.max(peak, inspectPcm(bus).peak);
+    for (let i = 0; i < pcm.length; i++) pcm[i] += bus[i];
+  }
+  peak = Math.max(peak, inspectPcm(pcm).peak);
+  // Leave headroom even for subsets whose cancellation disappears on solo.
+  if (colors)
+    for (let i = 0; i < pcm.length; i++) {
+      let bound = 0;
+      for (const bus of stems.values()) bound += Math.abs(bus[i]);
+      peak = Math.max(peak, bound);
+    }
+  if (peak > 0.92)
+    for (const bus of [...stems.values(), pcm]) {
+      for (let i = 0; i < bus.length; i++) bus[i] *= 0.92 / peak;
+    }
+  return { pcm, stems };
+}
+export function render(score: Playback, rate: number) {
+  return renderBuses(score, rate).pcm;
 }
 export function usePlayer() {
+  const [deviceError, complain] = useState("");
   const [level, setLevel] = useState(0);
   const audio = useRef<AudioContext | null>(null),
     source = useRef<AudioBufferSourceNode | null>(null),
@@ -93,9 +136,22 @@ export function usePlayer() {
       stop();
       return;
     }
-    window.dispatchEvent(new CustomEvent("daw-play", { detail: audio }));
-    const ctx = (audio.current ??= new AudioContext());
-    void ctx.resume();
+    claimPlayback(audio);
+    complain("");
+    let ctx: AudioContext;
+    function blocked() {
+      stop();
+      complain("Không phát được âm thanh. Kiểm tra thiết bị và bấm phát lại.");
+    }
+    try {
+      ctx = audio.current ??= new AudioContext();
+      void ctx.resume().catch(() => {
+        if (source.current === node) blocked();
+      });
+    } catch {
+      blocked();
+      return;
+    }
     const pcm = render(score, ctx.sampleRate),
       buffer = ctx.createBuffer(1, pcm.length, ctx.sampleRate);
     buffer.copyToChannel(pcm, 0);
@@ -109,6 +165,7 @@ export function usePlayer() {
             Math.exp((-i * 160) / ctx.sampleRate);
       }
     }
+    if (click) headroom(buffer.getChannelData(0));
     const offset =
       source.current && loop
         ? (ctx.currentTime - start.current) % buffer.duration
@@ -148,5 +205,5 @@ export function usePlayer() {
     }
     update();
   }
-  return { playing, play, stop, position, level };
+  return { playing, play, stop, position, level, deviceError };
 }

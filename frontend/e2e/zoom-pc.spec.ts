@@ -2,7 +2,7 @@ import { chromium, expect } from "@playwright/test";
 import { test } from "./server";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-for (const percent of [125, 150])
+for (const percent of [100, 125, 150, 200])
   test(
     "Edge desktop zoom " + percent,
     { tag: "@pc" },
@@ -27,6 +27,7 @@ for (const percent of [125, 150])
           "practice",
           "learn",
           "studio",
+          "studio/sound",
           "progress",
           "learn/self/Z01.08",
           "learn/self/A01.10",
@@ -54,7 +55,9 @@ for (const percent of [125, 150])
           expect(result.dpr).toBeCloseTo(percent / 100, 2);
           expect(result.scroll).toBeLessThanOrEqual(result.width);
           if (tab.startsWith("learn/self")) {
+            if (percent===200) await page.locator(".brief").scrollIntoViewIfNeeded();
             await expect(page.locator(".brief")).toBeInViewport();
+            if (percent===200) await page.getByRole("button", {name:"Mở sổ trên máy"}).scrollIntoViewIfNeeded();
             await expect(
               page.getByRole("button", { name: "Mở sổ trên máy" }),
             ).toBeInViewport({ ratio: 1 });
@@ -72,7 +75,10 @@ for (const percent of [125, 150])
             await cdp.detach();
           }
           if (tab === "practice") {
+            // At 200% the two panels stack in a 494 CSS-pixel viewport.
+            if (percent===200) await page.locator(".coach").scrollIntoViewIfNeeded();
             await expect(page.locator(".coach")).toBeInViewport({ ratio: 1 });
+            if (percent===200) await page.getByRole("button", {name:"Nghe lại X"}).scrollIntoViewIfNeeded();
             await expect(
               page.getByRole("button", { name: "Nghe lại X" }),
             ).toBeInViewport({ ratio: 1 });
