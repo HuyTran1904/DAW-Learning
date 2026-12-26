@@ -26,7 +26,7 @@ export const test = base.extend<{
           cwd: process.env.DAW_TEST_ROOT || "..",
           // Keep the index across restarts of this test only. An inherited
           // DAW_KB can point at a learner's pinned or out-of-date catalog.
-          env: { ...process.env, DAW_KB: join(root, "index") },
+          env: { ...process.env, GEMINI_API_KEY: "", DAW_KB: join(root, "index") },
           stdio: ["pipe", "pipe", "inherit"],
         },
       );

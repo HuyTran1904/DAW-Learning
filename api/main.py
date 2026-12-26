@@ -36,6 +36,8 @@ from coach.studio_review import MeterConflict
 from .study_catalog import StudyCard, study_cards
 from coach.progress import ProgressConflict
 from coach.tutor import LocalOllama
+from coach.budget11 import Budget, Settings
+from coach.gemini11 import Action, Context, Audit, generate
 
 
 async def cancellable_coach(request: Request, question: mix_coach.Question, a: bytes, b: bytes,
@@ -294,6 +296,25 @@ def create_app(path: Path) -> FastAPI:
                    include_listening: bool = False) -> list[StudyCard]:
         return study_cards(knowledge.DEFAULT, include_terms=include_terms, include_daw=include_daw,
                            include_listening=include_listening)
+
+    app.state.library11 = path
+
+    @api.get("/coach-settings")
+    def coach_settings() -> dict:
+        return {**Budget(path).status(), "configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
+
+    @api.post("/coach-settings")
+    def save_settings(settings: Settings) -> dict:
+        if settings.provider == "gemini" and not settings.consent:
+            raise HTTPException(422, "Cần đồng ý trước khi chọn Gemini.")
+        Budget(path).status(settings)
+        return coach_settings()
+
+    @api.post("/coach-check")
+    async def check_connection(action: Action, request: Request) -> Audit:
+        audit, _ = await generate(path, action, Context(question="Check connection"),
+                                  disconnected=request.is_disconnected)
+        return audit
 
     @api.post("/coach-input")
     def coach_input(item: mix_coach.Question) -> bool:

@@ -23,3 +23,9 @@ runs5/
 /.ml6/
 /.private6/
 *.adapter
+
+.env
+.env.*
+*.private.json
+*.log
+*.har

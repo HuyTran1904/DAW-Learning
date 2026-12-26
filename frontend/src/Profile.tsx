@@ -1,3 +1,4 @@
+import { CoachSettings } from "./CloudCoach";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Snapshot } from "./models";
@@ -49,6 +50,7 @@ export function Profile() {
     <>
       <Link to="/today">← Hôm nay</Link>
       <h1>Hồ sơ cục bộ</h1>
+      <CoachSettings />
       <p>
         Dữ liệu được xử lý trên máy. Bản sao chứa ghi chú, lịch sử, số đo và bản
         nháp. Gói ZIP gồm thư viện và sổ tự học, sáng tác, clap nếu đã tạo. Lưu
