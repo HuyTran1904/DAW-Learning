@@ -52,7 +52,7 @@ export function Profile() {
       <h1>Hồ sơ cục bộ</h1>
       <CoachSettings />
       <p>
-        Dữ liệu được xử lý trên máy. Bản sao chứa ghi chú, lịch sử, số đo và bản
+        Thư viện được lưu trên máy. Bản sao chứa ghi chú, lịch sử, số đo và bản
         nháp. Gói ZIP gồm thư viện và sổ tự học, sáng tác, clap nếu đã tạo. Lưu
         riêng lịch ôn trong trình duyệt và tệp WAV, MIDI, FLP. Gói không mã hóa,
         hãy giữ ở nơi riêng tư.

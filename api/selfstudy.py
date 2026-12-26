@@ -23,6 +23,7 @@ from .key_measure import KeyReport, measure_keys
 
 
 class UnitCard(Model):
+    durations: list[int] = []
     id: str
     module: str
     mode: int
@@ -64,7 +65,7 @@ def catalog() -> dict[str, Unit]:
         course = lesson(uid) if uid in ids() else None
         changed = course is not None and course.creation is not None
         objective = course.objective if course is not None else None
-        units[uid] = Unit(id=uid, module=name, mode=5 if changed else original,
+        units[uid] = Unit(durations=list(course.minutes) if course else [],id=uid, module=name, mode=5 if changed else original,
                           legacy_mode=original if changed else None, question=question,
                           method=method, level="ZFPIAR".index(uid[0]),
                           legacy=[k for k, dest in links if dest == uid], version=91 if uid in ids() else 1,

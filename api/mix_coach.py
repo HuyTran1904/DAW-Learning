@@ -2,7 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 from math import log10
-from coach.intent import Intent, request_intent, window
+from coach.intent import fold, Intent, request_intent, window
 from coach.acoustics import INTERPOLATION_GUARD, db, interpolated_peak
 from typing import Literal
 
@@ -237,6 +237,20 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         result.limitations.append("Chỉ đo vùng đã chọn. Chưa biết đây là khoảng nghỉ chủ ý hay lỗi đường tín hiệu.")
         result.verify = "Phát cùng vùng ở chế độ Song, xem đồng hồ Master rồi xuất lại và đo cùng mốc."
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
+        return result
+    if any(term in fold(q.question) for term in ("dinh pho","pho welch","spectral peak","tan so manh nhat")):
+        result=Advice(scope="welch",lesson_id="spectrum",summary="Đỉnh phổ Welch của đoạn đang chọn.",
+            limitations=["Đỉnh có thể là họa âm. Chưa xác định được cao độ cơ bản, nguồn âm hay mức EQ cần chỉnh."],
+            next_action="Trong Mixer, solo từng Insert ở mức nhỏ và đối chiếu cùng đoạn trong Fruity Parametric EQ 2.",
+            verify="Xuất lại từ cùng mốc, giữ nguyên mức và so cả tần số lẫn mật độ công suất.")
+        for label,x in zip("AB",reports):
+            if not x.peak:
+                return clarify("Một bản im lặng.", "Kiểm tra mute và xuất lại cùng mốc.")
+            i=int(np.argmax(x.power))
+            for key,name,value,unit in (("hz","Đỉnh phổ",x.frequencies[i],"Hz"),
+                                       ("density","Mật độ công suất",10*np.log10(max(x.power[i],1e-16)),"dB/Hz")):
+                result.observations.append(Observation(id=label+"."+key,metric=label+" · "+name,
+                    value=float(value),unit=unit,start=start,end=end))
         return result
     topic = intent.skill
     # Reuse the analyzer's guarded interpolation over the exact decoded selection.

@@ -188,3 +188,72 @@ def test_study_cloud_uses_verified_metric_only(ready,kind,bad,monkeypatch):
     report=client.post(why,content=a+b,headers=headers).json()
     assert report["cloud"]["status"]=="simulated",report["cloud"]
     assert report["findings"]==original["findings"] and report["regions"]==original["regions"]
+
+
+def test_cancel_during_inference_keeps_reservation(ready):
+    checks=0
+    closed=False
+    async def disconnect():
+        nonlocal checks
+        checks+=1
+        return checks>1
+    async def wait(request):
+        nonlocal closed
+        try:
+            await asyncio.sleep(5)
+        finally:
+            closed=True
+        return reply({"connection":"ready"})
+    a,v=call(ready,wait,disconnected=disconnect)
+    assert not v and closed and a.reason=="cancelled" and a.held and a.elapsed_ms<3000
+
+
+@pytest.mark.parametrize("text",["C%3A%5Cmusic%5Ctake.wav", "me%40test.com", "notes/project.txt", "https%3A%2F%2Fexample.com"])
+def test_encoded_paths(ready,text):
+    assert call(ready,lambda r:pytest.fail(),text)[0].reason=="privacy"
+
+
+def test_bad_usage_and_model(ready):
+    def wrong(r):
+        data=json.loads(reply({"connection":"ready"}).content)
+        data["usageMetadata"]["totalTokenCount"]=120
+        return httpx.Response(200,json=data)
+    audit,value=call(ready,wrong)
+    assert value is None and audit.held and audit.reason=="unverified"
+
+
+def test_ai_coach_wav_does_not_send_samples(ready,monkeypatch):
+    from io import BytesIO
+    import numpy as np
+    import soundfile as sf
+    from urllib.parse import quote
+    from fastapi.testclient import TestClient
+    from api import lesson11
+    from api.main import create_app
+    from api.coaching import Question
+    from coach import knowledge as kb
+    db,action=ready
+    kb.prepare()
+    client=TestClient(create_app(db),base_url="http://127.0.0.1",headers={"x-classroom":"1"})
+    audio=BytesIO()
+    sf.write(audio,.1*np.sin(np.arange(96000)*np.pi/4),48000,format="WAV")
+    raw=audio.getvalue()
+    def post(q):
+        return client.post("/api/v1/mix-coach?size="+str(len(raw)),content=raw,
+                           headers={"x-question":quote(q.model_dump_json())}).json()
+    q=Question(question="Đo đỉnh phổ của tôi",daw="FL Studio",guided=True)
+    baseline=post(q)
+    async def simulate(*args,**kwargs):
+        def handler(req):
+            value=json.loads(json.loads(req.content)["contents"][0]["parts"][0]["text"])
+            fact=value["facts"][0]
+            assert "6000.0 Hz" in fact
+            assert not any(k in str(value) for k in ("clips","waveform","samples","base64","UklGR"))
+            data=lesson_data()
+            data.update(limit="Chỉ xét đoạn đo.",claims=[dict(kind="measured",text=fact[3:],evidence_ids=["M0"])])
+            return reply(data)
+        return await generate(*args,**kwargs,transport=httpx.MockTransport(handler))
+    monkeypatch.setattr(lesson11,"generate",simulate)
+    r=post(q.model_copy(update={"cloud":action}))
+    assert r["cloud"]["status"]=="simulated",r["cloud"]
+    assert r["observations"]==baseline["observations"] and r["conversation"]==baseline["conversation"]

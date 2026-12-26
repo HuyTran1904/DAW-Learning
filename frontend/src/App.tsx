@@ -1,3 +1,4 @@
+import {ClapCheck,inCheck} from "./ClapCheck";
 import { STUDIO_VERSION } from "./version";
 import { nextAction } from "./plan";
 import { RouteFocus } from "./RouteFocus";
@@ -68,7 +69,7 @@ const tabs = [
   ["studio", "Studio", SlidersHorizontal],
   ["progress", "Tiến độ", ChartNoAxesColumn],
 ] as const;
-const title = "Sửa tiếng clap vào trễ";
+const title = "Căn nhịp tiếng vỗ tay";
 function ClapHeroCard({
   reviewClap,
   active,
@@ -91,7 +92,7 @@ function ClapHeroCard({
   draftScore: Score;
 }) {
   const { play, playing, position, level, deviceError } = usePlayer();
-  const offsetMs = ((clapCell - 13) * 600) / 4;
+  const reveal=active && draftStep===4 && !inCheck();
   return (
     <section className="hero atelierHeroSplit">
       <div className="heroMainPane">
@@ -100,32 +101,23 @@ function ClapHeroCard({
             ? "ĐẾN HẠN ÔN"
             : active
               ? "TIẾP TỤC · BƯỚC " + (draftStep + 1)
-              : "BÀI ĐẦU TIÊN"}{" "}
+              : "BÀI LUYỆN NHỊP"}{" "}
           ·{" "}
           {expectedMinutes ? expectedMinutes + " PHÚT · " : ""}
           100.0 BPM
         </b>
         <h2>{title}</h2>
         <p>
-          {reviewClap
-            ? "Mở bài và chọn Làm lại để thử đặt tiếng vỗ tay thứ hai đúng phách."
-            : active
-              ? draftStep === 4
-                ? latestMessage
-                : "Bạn đang ở bước " +
-                  steps[draftStep] +
-                  ". Clap thứ hai ở ô " +
-                  clapCell +
-                  "."
-              : "Nghe nhịp trống, tìm tiếng vỗ tay bị trễ và kéo nó về phách 4 để nhịp đều hơn."}
+          {reveal ? latestMessage : "Nghe một vòng và so tiếng vỗ tay thứ hai với phách cuối."}
         </p>
-        <HeroGrooveStrip
+        {reveal && <HeroGrooveStrip
           score={active && !reviewClap ? draftScore : targetScore}
           playing={!!playing}
           position={position}
-        />
+        />}
         <div className="tools heroFooterBar">
           {launch}
+          <Link to="/practice/clap?mode=listen">Tự kiểm bằng tai</Link>
           <button
             className="ghostListenBtn"
             aria-pressed={!!playing}
@@ -145,7 +137,8 @@ function ClapHeroCard({
         active={!!playing}
         position={position}
         level={level}
-        offsetMs={reviewClap ? 0 : active ? offsetMs : 150}
+        mode={reveal?"clap":"lesson"}
+        offsetMs={reveal?(clapCell-13)*150:0}
       />
     </section>
   );
@@ -297,7 +290,7 @@ export function App({ store, label }: { store: Store; label: string }) {
   const nextLesson = "lesson" in plan ? plan.lesson : undefined;
   const free = plan.to === "/practice";
   const intent = plan.kind === "listen" ? { advance: true } : null;
-  const latest = data.results[0];
+  const latest = inCheck()?undefined:data.results[0];
   const { clap_today, eq_today, eq_correct, eq_total } = data.rewards;
   const completed = Number(clap_today) + eq_today;
   const remaining = 3 - eq_today;
@@ -956,6 +949,7 @@ function Editor({
     [status, setStatus] = useState(""),
     [result, show] = useState(data.results[0]),
     [busy, wait] = useState(false);
+  const [checking,check]=useState(()=>new URLSearchParams(location.search).get("mode")==="listen"||inCheck());
   const { score } = draft;
   const index = score.notes.map((n) => n.track).lastIndexOf("Clap");
   const attempt = useRef("");
@@ -1035,6 +1029,7 @@ function Editor({
       wait(false);
     }
   }
+  if(checking)return <ClapCheck score={score} finish={()=>check(false)}/>;
   function player(name: string, s: Score) {
     return (
       <button
@@ -1062,6 +1057,7 @@ function Editor({
         Hôm nay
       </Link>
       <h1>{title}</h1>
+      <button disabled={busy} onClick={()=>{stop();check(true)}}>Tự kiểm bằng tai</button>
       <div className="steps">
         {steps.map((name, i) => (
           <span key={name} aria-current={i === draft.step ? "step" : undefined}>

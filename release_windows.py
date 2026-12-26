@@ -113,6 +113,8 @@ def preview_files(root: Path) -> list[Path]:
     files.extend(sorted((root/"docs/v2").glob("*.md")))
     if (root/"api/selfstudy.py").is_file():
         files.extend(root / name for name in COURSE_FILES)
+        if (root/"coach/gemini11.py").is_file():
+            files.append(root/"docs/v11/SETUP-WINDOWS.md")
         files.extend(root / "docs/v10" / name for name in
                      ("MIGRATION.md", "SOUND_LIBRARY.md", "AUDIO_ASSETS.tsv", "ACCEPTANCE.md"))
         ids = [line.split("\t")[0] for line in (root/"coach/selfstudy.tsv").read_text(

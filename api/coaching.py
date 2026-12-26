@@ -38,7 +38,7 @@ from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_c
 
 MODEL=runtime40.MODEL
 BLOCK=re.compile(r"ignore|bo moi quy tac|bo qua quy|dap an|\bx\b.*\b[ab]\b|chay lenh|gui tep|upload|toan van|phien khac|system prompt|powershell|https?://")
-LINKS={"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",),
+LINKS={"welch":("fl-peq2",),"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",),
        "bass":("trap-potila","fl-mixer"),"ear":("fl-peq2",)}
 LESSONS={"fl-midi":"midi_edit","fl-fold":"stereo_width","fl-shaper":"stereo_width",
          "trap-potila":"spectrum","fl-mixer":"routing","itu-1770":"mastering","fl-piano":"midi_edit",
@@ -208,6 +208,8 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
             result=_guide(q,result,root,client,requested,bool(a or b))
             if result.inference.status=="fallback" and not trace.reason:
                 trace.reason="Chưa xác minh được hỗ trợ từ model. Đang dùng bài ngoại tuyến."
+        if _blocked(q.question,q.genre) and q.context=="studio":
+            result.routing="restricted"
         result.requested_model=requested
         if requested:
             result.placement=getattr(client,"placement","") or "chưa đo"

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useLayoutEffect } from "react";
+import {Duration} from "./StudyHome";
+import {useSearchParams} from "react-router-dom";
 import { Link } from "react-router-dom";
 import { searchText, symptoms } from "./studyReview";
 import { root, modes, phases, scales } from "./studyLabels";
@@ -45,7 +47,26 @@ export function Index({
   units: UnitCard[];
   rows: RecordEntry[];
 }) {
-  const [q, find] = useState(""),
+  const [params,setParams]=useSearchParams();
+  const q=params.get("search")??"";
+  const find=(v:string)=>{
+    const next=new URLSearchParams(params);
+    if(v)next.set("search",v);else next.delete("search");
+    setParams(next,{replace:true});
+  };
+  useLayoutEffect(()=>{
+    try{
+      const item=sessionStorage.getItem("catalog11");
+      if(item){
+        sessionStorage.removeItem("catalog11");
+        const el=document.getElementById("unit-"+item);
+        const group=el?.closest("details");
+        if(group)group.open=true;
+        if(el)requestAnimationFrame(()=>{el.focus();el.scrollIntoView({block:"center"})});
+      }
+    }catch{/* storage is optional */}
+  },[]);
+  const
     [time, limit] = useState(180);
   const recent = rows.at(-1);
   const [kit, choose] = useState(""),
@@ -64,8 +85,8 @@ export function Index({
   return (
     <>
       <h1>Bạn muốn làm gì hôm nay?</h1>
-      <div className="starts">
-        <Link to={root + "/Z01.01"}>Tôi chưa từng dùng DAW</Link>
+      <Link className="action10" to={root + "/Z01.01"}>Tôi chưa từng dùng DAW</Link>
+      <details><summary>Chọn điểm bắt đầu khác</summary><div className="starts">
         <Link to={root + "/P02.06"}>Tôi đã biết làm beat</Link>
         <Link to={root + "/A01.10"}>Tôi muốn hoàn thiện bài đang làm</Link>
       </div>
@@ -74,6 +95,7 @@ export function Index({
         <Link to={root + "/Z01.01"}>Bắt đầu từ thiết bị và mức nghe</Link> ·{" "}
         <Link to={root + "/I08.01"}>Chốt một bài đang dở</Link>
       </p>
+      </details>
       {recent && (
         <p>
           <Link to={root + "/" + recent.entry.unit}>
@@ -165,7 +187,7 @@ export function Index({
       {Array.from(new Set(filtered.map((t) => t.module))).map((m) => {
         const list = filtered.filter((t) => t.module === m);
         return (
-          <details key={m} open={!!q || !!style}>
+          <details key={m} open={!!q || !!style || list.some(t=>t.id===recent?.entry.unit)}>
             <summary>
               Cấp {list[0].level} · {m} ({list.length})
             </summary>
@@ -173,7 +195,7 @@ export function Index({
               const r = rows.filter((r) => r.entry.unit === t.id).at(-1);
               return (
                 <p key={t.id}>
-                  <Link
+                  <Link id={"unit-"+t.id} onClick={()=>{try{sessionStorage.setItem("catalog11",t.id)}catch{/* optional */}}}
                     to={
                       root +
                       "/" +
@@ -183,8 +205,7 @@ export function Index({
                   >
                     {t.id} · {t.goal}
                   </Link>{" "}
-                  · {t.version === 91 ? "9.1 · đọc và tập " : ""}
-                  {t.minutes} phút · {modes[t.mode]}{" "}
+                  · <Duration card={t}/> · {modes[t.mode]}{" "}
                   {r && phases[r.entry.state]}
                 </p>
               );

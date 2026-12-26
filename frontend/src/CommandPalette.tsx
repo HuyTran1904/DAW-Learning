@@ -53,7 +53,7 @@ const QUICK_TOOLS: ToolEntry[] = [
   },
   {
     id: "tool-clap",
-    title: "Sửa tiếng clap vào trễ (Beat Sequencer)",
+    title: "Căn nhịp tiếng vỗ tay (Beat Sequencer)",
     subtitle: "Luyện cảm giác nhịp 100 BPM trên lưới 16 bước",
     to: "/practice/clap",
     tag: "Nhịp",

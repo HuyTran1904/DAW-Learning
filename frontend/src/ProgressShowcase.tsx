@@ -186,19 +186,19 @@ export function AtelierLoungeBento({
           <div>
             <small>LUFS</small>
             <strong className="emeraldText">
-              {lufsMetric != null ? lufsMetric.toFixed(1) : "−14.0"}
+              {lufsMetric != null ? lufsMetric.toFixed(1) : "—"}
             </strong>
           </div>
           <div>
             <small>PEAK</small>
             <strong className="emeraldText">
-              {peakMetric != null ? peakMetric.toFixed(1) : "−1.0"}
+              {peakMetric != null ? peakMetric.toFixed(1) : "—"}
             </strong>
           </div>
           <div>
             <small>OFFSET</small>
             <strong className="goldText">
-              {offsetMs === 0 ? "0 ms" : `+${offsetMs} ms`}
+              {!latest ? "—" : offsetMs === 0 ? "0 ms" : `+${offsetMs} ms`}
             </strong>
           </div>
         </div>
@@ -215,9 +215,9 @@ export function AtelierLoungeBento({
         </div>
         <h4>Từ nhịp trống đến bản xuất đầu tiên</h4>
         <div className="bentoSegments" aria-hidden="true">
-          <span className="done" />
-          <span className="done" />
-          <span className="done" />
+          <span />
+          <span />
+          <span />
           <span />
           <span />
         </div>

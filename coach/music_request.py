@@ -94,6 +94,8 @@ def quantity(text: str,field: str,prior: int|None) -> tuple[int|None,bool]:
     item=matches[-1]
     if not item[1].isdigit() or len(item[1])>3:
         return None,True
+    if re.search(r"\b\d+\s+(?:hay|hoac|or)\s*$",text[:item.start()]):
+        return None,True
     value=int(item[1])
     prefix=text[:item.start()].strip()
     if len(matches)>1:

@@ -96,3 +96,32 @@
     padding: 0;
   }
 }
+
+.cloudSettings,.blindClap11 {
+  border: 1px solid #53483c;
+  border-radius: 16px;
+  padding: clamp(18px,2vw,30px);
+  background: linear-gradient(125deg,#24211f,#19191e 72%);
+  color: #eee6d9;
+  line-height: 1.65;
+}
+.cloudSettings button[aria-pressed=true],.blindClap11 button:hover:not(:disabled){
+  background: #ecd0a2;
+  color: #241b13;
+}
+.cloudSettings .tools,.blindClap11 .tools,.support11 {flex-wrap:wrap;gap:10px;margin:14px 0}
+.cloudSettings input {width:7rem}
+.cloudSettings :focus-visible,.blindClap11 :focus-visible,.support11 :focus-visible {outline:2px solid #f7d5a2;outline-offset:4px}
+.support11 {font-size: .88rem}
+.support11 small {text-transform:uppercase;letter-spacing:.08em}
+main .study10+.todayGrid .hero .cta {background:#2e2923!important;color:#f3d3a1!important;border:1px solid #746048!important;box-shadow:none!important}
+main .study10+.todayGrid .heroMainPane > h2 {font-size:1.4rem}
+main .study10+.todayGrid .heroFooterBar {margin-top:14px!important}
+main .study10+.todayGrid .heroFooterBar a {font-size:.92rem}
+main .cloudSettings {display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-items:center}
+main .cloudSettings h2,main .cloudSettings .inference,main .cloudSettings [aria-live] {grid-column:1/-1}
+main .cloudSettings .tools {align-items:end}
+main .blindClap11 {max-width:860px;margin:4vh auto}
+main .blindClap11 .tools button {min-width:100px}
+main .blindClap11 [role=status] {color:#edd5ad}
+main .study10+.todayGrid .hero .cta:hover {background:#43372a!important;color:#fff3dd!important}

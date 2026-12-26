@@ -1,3 +1,4 @@
+import {inCheck} from "./ClapCheck";
 import {useProvider,action,Teaching,Receipt} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -267,6 +268,10 @@ export function MixCoach({
   }
   async function submit(b?: File, shortcut?: string, picked?: ReviewCard, editor?: CoachQuestion["editor_choice"]) {
     if (busy || pending.current) return;
+    if(inCheck()){
+      say("Hãy hoàn tất lượt tự kiểm clap hoặc mở hướng dẫn trước khi hỏi Coach.");
+      return;
+    }
     reset();
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
     if (!card && !shortcut && !b && recall()) return;
@@ -365,6 +370,11 @@ export function MixCoach({
         return;
       }
       if (!abort.signal.aborted) {
+        if(result.routing==="restricted"){
+          show(result);
+          say("");
+          return;
+        }
         session.current = {
           previous: result.topic ?? "",
           symbol: result.symbol || undefined,
@@ -745,6 +755,8 @@ export function MixCoach({
             </small>
           </div>
           {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
+          {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
+            <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}
           {!blind && answer.lesson11 && <Teaching lesson={answer.lesson11}/>}
           {!answer.cloud && answer.inference && <details className="inference">
             <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
@@ -814,14 +826,14 @@ export function MixCoach({
                   )}
                 </div>
               )}
-              {answer.scope !== "missing" && (
+              {!answer.lesson11 && answer.scope !== "missing" && (
                 <div className="atelierActionHeader">
                   <small>
                     HÀNH ĐỘNG TRONG {daw === "other" ? "DAW" : daw.toUpperCase()}
                   </small>
                 </div>
               )}
-              <div className="atelierKeycapActionRow">
+              <div hidden={!!answer.lesson11} className="atelierKeycapActionRow">
                 {!blind && answer.scope !== "missing" && daw === "FL Studio" && (
                   <span className="flKeycapsCol" aria-hidden="true">
                     {/playlist|pattern|clip/i.test(answer.next_action) && (

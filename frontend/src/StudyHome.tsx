@@ -114,6 +114,10 @@ export function studyPlan(
           : "Mở bài",
   };
 }
+export function Duration({card}:{card:UnitCard}){
+  const d=card.durations;
+  return <>{d?.length===3?"Đọc "+d[0]+" phút · Tập "+d[1]+" phút · Tự làm "+d[2]+" phút":card.minutes+" phút"}</>;
+}
 export function StudyHome({ data }: { data: Library }) {
   const [recent] = useState(last);
   const [cards, setCards] = useState<UnitCard[]>([]);
@@ -242,7 +246,7 @@ export function StudyHome({ data }: { data: Library }) {
       <div className="journey10">
         <div>
           <small>
-            {card?.module ?? "Tự làm nhạc"} · {unit}
+            Tiếp tục học · {card?.module ?? "Tự làm nhạc"} · {unit}
             {card && " · Cấp " + card.level}
           </small>
           <h2>{card?.goal ?? (recent.name || "Bắt đầu với FL Studio")}</h2>
@@ -295,7 +299,7 @@ export function StudyHome({ data }: { data: Library }) {
         <div>
           <b>Buổi học {minutes && "· " + minutes + " phút"}</b>
           <p>
-            {expected ? "Bài dự kiến " + expected + " phút. " : ""}
+            {card && <><Duration card={card}/><br/></>}
             {expected && Number(minutes) < expected
               ? "Chia nhỏ, làm một bước rồi lưu nháp."
               : dues.length
@@ -306,6 +310,7 @@ export function StudyHome({ data }: { data: Library }) {
             {dues.length} lượt ôn tự học đến hạn
           </Link>
           <small>
+            350 bài để thực hành, 65 kỹ năng để tra theo mục tiêu. Cùng một lộ trình.<br/>
             {checked}/350 bài tự kiểm · {count}/{data.lessons.length} kỹ năng đủ
             bước
           </small>

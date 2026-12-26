@@ -1,3 +1,4 @@
+import {StudyHome} from "./StudyHome";
 import { StudioRibbon } from "./StudioRibbon";
 import { Fragment, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
@@ -90,7 +91,9 @@ export function Journey({ data, refresh }: Props) {
   return (
     <>
       <StudioRibbon kind="learn" title="Hành trình của tôi"/>
-      <div className="tools" role="group" aria-label="Công cụ học tập">
+      {!q&&<StudyHome data={data}/>}
+      <div className="tools support11" role="group" aria-label="Công cụ học tập">
+        <small>Bổ trợ</small>
         <Link to="/learn/self">Tự làm nhạc</Link>
         <Link to="/learn/song">Làm bài nhạc đầu tiên →</Link>
         <Link to="/learn/start">Buổi học đầu tiên →</Link>
@@ -214,7 +217,7 @@ export function Preview({ data, refresh }: Props) {
       )}
       {l.id === "midi_edit" && (
         <Link className="cta" to="/practice/clap">
-          Sửa tiếng clap vào trễ
+          Căn nhịp tiếng vỗ tay
         </Link>
       )}
       {l.id === "piano_triads" && (

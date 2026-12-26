@@ -3,6 +3,8 @@ import asyncio
 import json
 import os
 import re
+import sqlite3
+from urllib.parse import unquote
 import time
 from pathlib import Path
 from threading import BoundedSemaphore
@@ -62,9 +64,15 @@ class Probe(Strict):
 
 def payload(context: Context, instruction: str, response: type[Strict], key: str) -> dict:
     text = context.model_dump_json()
-    plain = " ".join([context.question, context.goal, context.revision, *context.facts, *context.constraints])
-    if PRIVATE.search(plain) or key in text or any(PRIVATE.search(s) for s in (context.question,context.goal)):
-        raise ValueError("privacy")
+    # Inspect each field independently. Reject encoded paths and split credentials,
+    # while retaining ordinary A/B notation, 4/4 and technical units.
+    for value in (context.question,context.goal,context.revision,*context.facts,*context.constraints):
+        decoded = unquote(unquote(value))
+        compact = "".join(decoded.split())
+        if (PRIVATE.search(decoded) or key in compact or re.search(
+                r"(?i)\b(?:[a-z]:/|www\.|\w+/(?:\w+/)*[\w.-]+\.[a-z]{2,6}\b)|[\x00-\x1f]", decoded)
+                or re.search(r"[A-Za-z0-9+/_=-]{48,}", decoded)):
+            raise ValueError("privacy")
     body = {"systemInstruction": {"parts": [{"text": instruction}]},
             "contents": [{"role": "user", "parts": [{"text": text}]}],
             "generationConfig": {"responseMimeType": "application/json",
@@ -82,11 +90,40 @@ def reconcile(data: dict, ledger: Budget, audit: Audit) -> None:
     counts = [usage.get(k, 0) for k in ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount")]
     if not all(type(n) is int and 0 <= n <= 10**7 for n in counts) or not counts[0]:
         return
-    if usage.get("totalTokenCount") != sum(counts):
+    if type(usage.get("totalTokenCount")) is not int or usage.get("totalTokenCount") != sum(counts):
         return
     audit.input_tokens, audit.output_tokens, audit.thoughts = counts
     audit.usd = ledger.settle(audit.request_id, *counts)
     audit.held = False
+
+
+async def receive(body: dict, key: str, transport: httpx.AsyncBaseTransport | None,
+                  disconnected: Callable[[], Awaitable[bool]] | None) -> tuple[int,bytes]:
+    async def send() -> tuple[int,bytes]:
+        async with httpx.AsyncClient(transport=transport, trust_env=False, follow_redirects=False,
+                                     timeout=httpx.Timeout(22, connect=5)) as client:
+            async with client.stream("POST", URL+":generateContent", json=body,
+                                     headers={"x-goog-api-key": key}) as result:
+                if result.status_code != 200:
+                    return result.status_code,b""
+                raw = bytearray()
+                async for chunk in result.aiter_bytes():
+                    raw.extend(chunk)
+                    if len(raw) > 65536:
+                        return -1,b""
+                return 200,bytes(raw)
+    if not disconnected:
+        return await send()
+    task=asyncio.create_task(send())
+    try:
+        while not task.done():
+            await asyncio.wait([task],timeout=.15)
+            if not task.done() and await disconnected():
+                return 0,b""
+        return task.result()
+    finally:
+        task.cancel()
+        await asyncio.gather(task,return_exceptions=True)
 
 
 async def generate(library: Path, action: Action, context: Context, *,
@@ -106,6 +143,10 @@ async def generate(library: Path, action: Action, context: Context, *,
 
     if not key:
         return reject("missing_key")
+    if not re.fullmatch(r"[A-Za-z0-9_\-.]+",key):
+        return reject("invalid_key")
+    if transport is not None and not isinstance(transport,httpx.MockTransport):
+        return reject("disabled")
     if transport is None and (os.getenv("CI") or os.getenv("PYTEST_CURRENT_TEST")
                               or auto and os.getenv("DAW_GEMINI_LIVE") != "1"):
         return reject("disabled")
@@ -122,18 +163,10 @@ async def generate(library: Path, action: Action, context: Context, *,
             return reject(reason)
         audit.calls, audit.held, audit.usd = 1, True, HOLD/NANO
         audit.provider = "mock" if transport is not None else "gemini"
-        async with httpx.AsyncClient(transport=transport, trust_env=False, follow_redirects=False,
-                                     timeout=httpx.Timeout(22, connect=5)) as client:
-            async with asyncio.timeout(27):
-                async with client.stream("POST", URL+":generateContent", json=body,
-                                         headers={"x-goog-api-key": key}) as result:
-                    if result.status_code != 200:
-                        return reject(f"http_{result.status_code}")
-                    raw = bytearray()
-                    async for chunk in result.aiter_bytes():
-                        raw.extend(chunk)
-                        if len(raw) > 65536:
-                            return reject("oversize")
+        async with asyncio.timeout(27):
+            status,raw=await receive(body,key,transport,disconnected)
+        if status!=200:
+            return reject("cancelled" if status==0 else "oversize" if status==-1 else f"http_{status}")
         data = json.loads(raw)
         reconcile(data, ledger, audit)
         if disconnected and await disconnected():
@@ -148,9 +181,11 @@ async def generate(library: Path, action: Action, context: Context, *,
         if candidate["finishReason"] != "STOP":
             return reject("incomplete")
         content = "".join(p["text"] for p in candidate["content"]["parts"] if not p.get("thought"))
-        if key in content or audit.held:
+        if key in content or audit.held or not audit.output_tokens:
             return reject("unverified")
         parsed = response.model_validate_json(content)
+        if key in parsed.model_dump_json():
+            return reject("unverified")
         if validate:
             validate(parsed)
         audit.applied = [k for k, v in parsed.model_dump().items() if v]
@@ -158,6 +193,8 @@ async def generate(library: Path, action: Action, context: Context, *,
         return audit, parsed
     except (TimeoutError, httpx.TimeoutException):
         return reject("timeout")
+    except (OSError,sqlite3.Error):
+        return reject("unavailable")
     except httpx.HTTPError:
         return reject("network")
     except (ValueError, LookupError, TypeError, AttributeError, OverflowError, RecursionError):

@@ -19,3 +19,7 @@ tools.open67, tools.open73 đạt FTS và MiniLM. tools.graph11 trên 30 ca cho 
 ## 11.4 · từ ca75013
 
 python -m api.contracts cập nhật kiểu. pytest test_gemini11, review76, rubric75, classroom đạt 83/83 sau khi sửa hai ca đổi A/B dùng sai kích thước bản đầu. npm typecheck và build đạt. Edge studies75 review-pc 4/4. Giải thích riêng theo vị trí, giữ revision và so số đo, swing tự chọn, ôn 48 giờ và 7 ngày theo hồ sơ. Chưa gọi Gemini thật. Tiếp theo Atelier và kiểm tích hợp.
+
+## 11.5 · tích hợp PC · từ 6b2d215
+
+Bản pc5 đạt Edge 10/10 cho clap, home, hành trình và cloud. Ảnh tại .local-grading/v11/pc5/results ở 1366×768 và 1920×1080. Lint, typecheck và 233 Vitest đạt. Đã giảm độ nổi hành động phụ sau khi xem ảnh. Gói kit5 cài riêng qua kiểm dependency, thiếu Tcl/Tk của tiện ích cũ. Hai ca bổ sung tái hiện lỗi lệnh có hai số và Coach lấy đỉnh mẫu thay vì đỉnh phổ, đã sửa. Pytest ba tệp v11, gemini11, graph11 đạt 53/53 gồm hủy đang gửi, so số đo WAV, năm câu hội thoại. Lượt full1 và accept11 đang chạy, chưa chốt toàn bộ. Tiếp tục xem log và chạy lại các phần đổi sau build.

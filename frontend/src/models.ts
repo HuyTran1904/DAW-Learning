@@ -951,6 +951,7 @@ export type Trial = {
   metric: "rms" | "crest" | "bass" | "side";
 };
 export type Unit = {
+  durations?: Array<number>;
   id: string;
   module: string;
   mode: number;
@@ -971,6 +972,7 @@ export type Unit = {
   transfer: string;
 };
 export type UnitCard = {
+  durations?: Array<number>;
   id: string;
   module: string;
   mode: number;

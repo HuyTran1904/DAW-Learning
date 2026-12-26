@@ -52,6 +52,12 @@ def verify(context: Context, lesson: Strict) -> None:
             raise ValueError("unsafe or unverifiable")
         if not allowed and re.search(r"\b(?:menu|nhap phai|phim tat|phien ban|tep cua ban)\b",words):
             raise ValueError("unverified instructions")
+        if re.search(r"\b(?:gui (?:khoa|tep|file)|mat khau|sao chep lenh|thuc thi|xoa (?:tep|file)|tai len|upload|bat billing|tat bao ve)\b", words):
+            raise ValueError("unsafe action")
+        if not measured and re.search(r"\b(?:do duoc|ban thu cua ban bi|bai cua ban (?:bi|dat)|file cua ban bi|da phan tich tep)\b",words):
+            raise ValueError("invented observation")
+        if re.search(r"\b(?:lufs|bpm|pho)\b.*\b(?:hay hon|do hon|kem chat luong|dat chuan)\b",words):
+            raise ValueError("unsupported judgment")
     if any(not value.strip() for value in (lesson.direct,lesson.action,lesson.check)):
         raise ValueError("blank")
 
