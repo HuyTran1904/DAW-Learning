@@ -23,3 +23,7 @@ FAIL red7 tái hiện lấy nguồn vocal cho câu chấm MIDI. PASS green7 pyte
 ## 11.8 · từ d1dc982
 
 PASS py8 181/181, py8b 20/20, build8, L3 --dry-run mô phỏng. FAIL pc8 3 ca trùng lời khuyên và agent 11/12 vì chặn cả ứng viên ngoài phạm vi. Sửa và chạy lại PASS pc8b 8/8, final8 tools.eval12 --sets graph11 sealed12 --modes fts hybrid graph agent với rerank CPU, cũ 12/12, mới 50/60, 113/124, 28/30, sai 0/30. Xem docs/v12/results.json và errors.json. Hai cờ vẫn tắt, agent chưa tăng độ phủ. L1–3 thật BLOCKED. Tiếp theo bài tự làm và phiếu sư phạm. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 11.9 · từ ecb5795
+
+PASS py9 89/89. tools.teaching12 24/24 kiểm tra xác định (mỗi nhóm 8), .local-grading/v12/cards9/blind.csv chưa thẩm định. Edge pc9 7/7, xem ảnh 1366 và 1920 thấy còn gợi ý đích, sửa và thêm assertion. PASS pc9b 5/5 qua Hôm nay, tự kiểm, A/B, ẩn mẫu, thử lại tắt AI, lưu hai lần và restart. Ảnh trong pc9b/results. Tiếp theo toàn bộ hồi quy và cài sạch. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

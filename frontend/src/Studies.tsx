@@ -25,6 +25,10 @@ export function Studies(props:Identity){
 
 function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   const [sample,setSample]=useState<CoachClip[]>([]);
+  const [independent,setIndependent]=useState(false);
+  const [intentChanged,setIntentChanged]=useState(false);
+  const independentTitle=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{if(independent)independentTitle.current?.focus()},[independent]);
   const [a,setA]=useState<File>();
   const [b,setB]=useState<File>();
   const [reply,setReply]=useState<Report75>();
@@ -32,8 +36,8 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   const [busy,wait]=useState(false);
   const provider=useProvider();
   const [override,enable]=useState<boolean>();
-  const local=override??provider?.provider==="ollama";
-  const cloud=!local&&provider?.provider==="gemini";
+  const local=!independent&&(override??provider?.provider==="ollama");
+  const cloud=!independent&&!local&&provider?.provider==="gemini";
   const [swing,setSwing]=useState(false);
   const [share,setShare]=useState(false);
   const [memory,rememberGoal]=useState<{rev:string;at:number;ids:string[]}[]>([]);
@@ -116,7 +120,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     controller.current=abort;
     wait(true);showWhy(undefined);say(local?"Đang xử lý cục bộ · CPU":"Đang đo tại máy…");
     try{
-      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why+"&swing="+swing,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider)},
+      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why+"&swing="+swing,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(cloud?provider:undefined)},
         signal:abort.signal,body:second?new Blob([first,second]):first});
       const data=await res.json();
       if(abort.signal.aborted)return;
@@ -126,7 +130,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         const ids=report.findings.filter(m=>(m.b??m.a)!==0).map(m=>m.id);
         updateMemory(true,[{rev:report.performance,at:Date.now(),ids},...memory].slice(0,12));
       }
-      setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
+      setIntentChanged(false);setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
       say(second?"Đã so cùng vị trí trên A và B.":"Đã đo A. Nghe lại trước khi sửa và nộp B.");
     }catch{if(!abort.signal.aborted)say("Chưa nhận được kết quả. Bản trước vẫn được giữ.")}
     finally{if(controller.current===abort)wait(false)}
@@ -141,7 +145,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     wait(true);say("Đang kiểm tra vị trí…");
     try{
       const params=new URLSearchParams({size:String(a.size),why:"true",selected,revision:reply.revision,swing:String(swing)});
-      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider),...(on&&share&&repeated.includes(selected)&&memory.some(m=>m.rev===reply.performance&&m.ids.includes(selected))?{"x-share-repeat":"1"}:{})},signal:signal.signal,body:b?new Blob([a,b]):a});
+      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(cloud?provider:undefined),...(on&&share&&repeated.includes(selected)&&memory.some(m=>m.rev===reply.performance&&m.ids.includes(selected))?{"x-share-repeat":"1"}:{})},signal:signal.signal,body:b?new Blob([a,b]):a});
       const data=await res.json();
       if(signal.signal.aborted)return;
       if(!res.ok||data.revision!==reply.revision)throw Error();
@@ -161,12 +165,13 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         setSwing(e.target.checked);
         showWhy(undefined);
         if(reply){
-          setReply({...reply,lesson11:null,cloud:null});
+          setIntentChanged(true);
+          setReply({...reply,lesson11:null,cloud:null,trace12:[],sources12:[]});
           explain("");
           say("Đã đổi ý định. Số đo giữ nguyên. Bấm Vì sao ở đây để nghe giải thích theo mục tiêu mới.");
         }
       }}/>Tôi chủ động dùng swing</label>}
-    <details>
+    {!independent&&<details>
       <summary>Ghi nhớ mục tiêu trên máy</summary>
       <label><input type="checkbox" checked={on} disabled={!key||busy} onChange={e=>updateMemory(e.target.checked,memory)}/>Lưu theo hồ sơ và bài này</label>
       <p>{tasks[kind][1]} · {memory.length} phiên bản khác nhau. Không suy ra thành thạo.</p>
@@ -176,18 +181,26 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         {cloud&&on&&<label><input type="checkbox" checked={share} onChange={e=>setShare(e.target.checked)}/>Chia sẻ việc lệch lặp lại khi hỏi tại vị trí đó</label>}
         <button disabled={busy} onClick={()=>updateMemory(false,[])}>Xóa ghi nhớ</button>
       </>}
-    </details>
-    <p>{tasks[kind][1]} Bài riêng 120 BPM, khác với tempo dự án. {kind==="hats"&&"Ghép cùng nốt 42, kênh 10 trong ±60 tick ở PPQ 480 kể cả qua vạch ô. Bài lưới yêu cầu lệch 0 tick."}</p>
-    {sample.length===2&&<>
+    </details>}
+    <p>{!independent&&tasks[kind][1]} Bài riêng 120 BPM, khác với tempo dự án. {kind==="hats"&&"Ghép cùng nốt 42, kênh 10 trong ±60 tick ở PPQ 480 kể cả qua vạch ô. Bài lưới yêu cầu lệch 0 tick."}</p>
+    {independent&&<section className="practice12">
+      <h3 tabIndex={-1} ref={independentTitle}>Tự làm lại từ trí nhớ</h3>
+      <p>{kind==="hats"?"Tạo Pattern trống, đếm bốn ô rồi gõ lại hi-hat. Nghe hai lần trước khi nhìn lưới.":
+        kind==="voices"?"Giữ bass của đề, ẩn ba bè cũ rồi hát đường trên. Tự xếp lại ba bè ở đầu mỗi ô.":
+        "Giữ cao độ và độ dài hợp âm của đề. Gõ nhịp lấy đà rồi tự đặt lần vào thứ hai ở ô cuối."}</p>
+      <p>Dự đoán trước rồi nộp bản mới vào A. Lượt này chạy trên máy và tắt AI.</p>
+      <button type="button" disabled={busy} onClick={()=>{setIndependent(false);confirm(false)}}>Xem lại mẫu</button>
+    </section>}
+    {!independent&&sample.length===2&&<>
       <CoachPlayer clips={sample} range={[0,8]} say={say}/>
       <div className="tools">{sample.map((c,i)=><a key={c.name} href={"data:audio/midi;base64,"+c.midi}
         download={kind+(i?"-target":"-start")+".mid"}>Tải {i?"đích":"đề"} MIDI</a>)}</div>
     </>}
-    <p>Nhập đề vào FL Studio, sửa trong Piano roll và xuất bốn ô từ đầu. Giữ kênh 1 cho hợp âm, 2 cho bass và 10 cho trống.</p>
+    <p>{!independent&&"Nhập đề vào FL Studio, sửa trong Piano roll và xuất bốn ô từ đầu. "}Giữ kênh 1 cho hợp âm, 2 cho bass và 10 cho trống.</p>
     <label><input type="checkbox" checked={ready} disabled={busy} onChange={e=>confirm(e.target.checked)}/>
       Tôi chọn mục tiêu này, đã kiểm kênh, 4/4, 120 BPM và mốc đầu tại tick 0</label>
-    <p><label><input type="checkbox" disabled={busy} checked={local} onChange={e=>enable(e.target.checked)}/>
-      Dùng AI chấm trên máy · Qwen 4B · CPU</label></p>
+    {!independent&&<p><label><input type="checkbox" disabled={busy} checked={local} onChange={e=>enable(e.target.checked)}/>
+      Dùng AI chấm trên máy · Qwen 4B · CPU</label></p>}
     <div className="tools">
       {["A","B"].map((slot,i)=><label key={slot}>Bản MIDI {slot}
         <input type="file" accept=".mid,.midi" disabled={!ready||busy||!!i&&!a} onChange={e=>{
@@ -198,7 +211,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       {busy&&<button type="button" onClick={()=>{controller.current?.abort();wait(false);say("Đã hủy. Giữ bản trước.")}}>Hủy</button>}
     </div>
     <p role="status">{status}</p>
-    <label>Phục hồi lịch ôn của bài này
+    {(!independent||reply)&&<><label>Phục hồi lịch ôn của bài này
       <input type="file" disabled={!key||busy} accept=".json" onChange={e=>{
         const file=e.target.files?.[0];e.target.value="";if(file)void restoreSchedule(file)
       }}/>
@@ -208,14 +221,14 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       {saved.map(item=><p key={item}>{item}</p>)}
       <button type="button" onClick={()=>saveBlob(new Blob([JSON.stringify({version:1,key,items:saved})],{type:"application/json"}),"lich-on-"+kind+".json")}>Sao lưu lịch ôn</button>
       <button type="button" onClick={()=>store([])}>Xóa lịch ôn</button>
-    </details>}
+    </details>}</>}
     {reply&&row&&region&&<section className="measured">
       {whyResult?<ReviewTeaching report={whyResult}/>:selected===reply.priority&&<ReviewTeaching report={reply}/>}
-      {kind==="hats"&&swing?<p>Chênh lưới có thể là chủ ý. Nghe bản của bạn và bản đích thẳng, chú ý khoảng cách xen kẽ. Giữ cách nhún nếu hợp với bass.</p>:
+      {intentChanged?<p>Đã đổi mục tiêu. Hãy xem số đo và chọn “Vì sao ở đây?” để kiểm lại.</p>:kind==="hats"&&swing?<p>Chênh lưới có thể là chủ ý. Nghe bản của bạn và bản đích thẳng, chú ý khoảng cách xen kẽ. Giữ cách nhún nếu hợp với bass.</p>:
         <p>{row.b===null?"Chưa có B để so.":row.direction==="equal"?"Đi ngang về độ lệch.":row.direction==="closer"?"Tiến bộ ở vị trí này.":row.direction==="farther"?"Xa đích hơn ở vị trí này.":"Chưa đủ cơ sở so sánh."}</p>}
       {!whyResult?.cloud&&!reply.cloud&&<p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
         {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>}
-      <p>Nên sửa gì trước? · Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
+      {!intentChanged&&<p>Nên sửa gì trước? · Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>}
       <div className="tools">
         <button type="button" disabled={!a||busy} onClick={()=>local&&!picked&&a?void send(a,b,true):void whyHere()}>Tại sao?</button>
         <button type="button" disabled={!a||busy} onClick={whyHere}>Vì sao ở đây?</button>
@@ -230,7 +243,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}
         onClick={()=>{controller.current?.abort();wait(false);say("");explain("");showWhy(undefined);manual(true);select(m.id)}}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
-          m.direction==="farther"?"Lệch hơn":m.direction==="closer"?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
+          intentChanged?"Xem số đo":m.direction==="farther"?"Lệch hơn":m.direction==="closer"?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
       {here&&<p>{here}</p>}
       <h3>Ô {row.bar} · A {row.a}{row.b!==null?" → B "+row.b:""} {row.unit}</h3>
       <details className="numbers"><summary>Đối chiếu số đo MIDI · PPQ 480</summary>
@@ -239,7 +252,19 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <CoachPlayer key={reply.revision+selected} clips={region.clips} range={[0,2]} say={say}/>
       <p>{row.check}</p>
       {changed.length>0&&<small>{changed.length} vị trí thay đổi. Kiểm tra cả những ô lệch hơn.</small>}
-      <p>{reply.limit}</p>
+      {!intentChanged&&<p>{reply.limit}</p>}
+      {b&&<section className="practice12">
+        <h3>Giữ A hay chọn B?</h3>
+        <p>{kind==="voices"?"Nghe qua chỗ nối hai ô. Nếu bè trên mất hướng hoặc nốt cọ có chủ ý biến mất, hãy giữ A.":
+          kind==="hats"?"Gõ theo phách rồi nghe lại cùng ô. Nếu B đều hơn nhưng mất độ nhún bạn muốn, hãy giữ A.":
+          "Cân mức nghe trước khi so. Nếu chỉ thấy B lớn hơn, giữ A rồi thử ngân câu hook khi đã tắt nhạc."}</p>
+        <p>Một vị trí khớp đích chưa nói lên toàn bài. Hãy lưu số đo nếu muốn xem lại trước khi bắt đầu lượt mới.</p>
+        {!independent&&<button type="button" disabled={busy} onClick={()=>{
+          window.dispatchEvent(new Event("stopcoach"));
+          setA(undefined);setB(undefined);setReply(undefined);showWhy(undefined);
+          manual(false);explain("");select("");confirm(false);say("");setIndependent(true);
+        }}>Tự làm lại không xem mẫu</button>}
+      </section>}
     </section>}
   </>;
 }

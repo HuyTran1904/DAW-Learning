@@ -10,3 +10,14 @@
 .studies .numbers{padding:10px 14px;border-left:2px solid #82b8e6;background:#1a2c43;margin:12px 0}
 .studies .numbers summary{cursor:pointer;color:#bde5ff}
 .studies .reviewSource{font-size:14px;color:#afc4e4}
+
+.studies .practice12 {
+  margin-block: 1rem;
+  padding: 1rem 1.2rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border-inline-start: 3px solid #79bcb1;
+  border-radius: .5rem;
+}
+.studies .practice12 h3 { margin: 0 0 .5rem; }
+.studies .practice12 p { max-width: 72ch; line-height: 1.55; }
+.evidenceSteps { overflow-wrap: anywhere; }

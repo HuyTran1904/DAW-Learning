@@ -86,9 +86,9 @@ def assess(kind:Goal,left:bytes,right:bytes)->Report75:
     performance=sha256(repr(events).encode()).hexdigest()[:24]
     return Report75(kind=kind,goal=GOOD[kind],revision=revision,performance=performance,
         priority=priority.id,findings=findings,regions=regions,
-        limit={"voices":"Ghép theo thứ tự cao độ từng ô kể cả đảo bè. Bước nhảy quãng tám có thể là chủ ý.",
+        limit={"voices":"Ghép theo thứ tự cao độ từng ô kể cả đảo bè. Bước nhảy quãng tám có thể là chủ ý. Nốt cọ chưa chắc là lỗi.",
                "hats":"Nốt 42 kênh 10, ghép ±60 tick xuyên ô, tính theo ô đích, dung sai 0. Âm là sớm, dương là trễ. Chia ba có thể là chủ ý. Chưa có kênh 808 xác nhận để so với kick.",
-               "hook":"Chỉ so điểm vào của phần đệm đã đánh dấu, chưa đánh giá được giọng hát."}[kind]+
+               "hook":"Chỉ so điểm vào của phần đệm đã đánh dấu, chưa đánh giá được giọng hát. Cân mức nghe trước khi so sức hút của hook."}[kind]+
             " Sai số làm tròn tối đa nửa tick ở PPQ 480. MIDI không cho biết chất lượng mix.")
 
 
