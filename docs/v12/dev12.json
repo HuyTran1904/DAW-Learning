@@ -1,0 +1,5 @@
+{
+  "sha256": "e6c8f544abd20ad6ca637e2ff8abee181211cc63e49819c0b611f8bdc092b716",
+  "labels": "Codex, provisional, chưa có chuyên gia duyệt",
+  "criteria": "family|approved alternatives per intent (+ separates intents, comma separates IDs), - means abstain|prompt. Directed paths must start at a matched topic and reach a listed approved source within two steps. Same DAW, source section and generation only. No diagnosis from missing evidence."
+}

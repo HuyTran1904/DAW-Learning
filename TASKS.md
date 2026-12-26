@@ -1669,3 +1669,7 @@ PASS hồi quy từ HEAD 96f73524, origin/feature/daw-learning-11-gemini-coach-p
 ## 11.6 · từ 9fecc60
 
 BLOCKED live 0/2, thiếu cờ và sổ đồng ý, chưa truy vấn tài khoản. Không có lệnh gọi Google. PASS python -m tools.live12 --dry-run --case L1 và L2 qua Edge và FastAPI, số liệu mô phỏng tách trong .local-grading/v12/receipts. L2 đọc JSON lớn ban đầu FAIL do Edge bỏ body, đã chuyển đối chiếu finding ở server và mã câu tự kiểm trong DOM. Từng có 1/161 lỗi do thêm số đo của ô khác khi câu hỏi về vị trí không đổi. Chỉ thêm khi có hai chiều trái nhau, pytest nhóm cũ và runner đạt 161/161 tại b2. Tiếp theo đóng băng holdout, đánh giá graph và giữ tắt mặc định. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 11.7 freeze · từ a271777
+
+PASS tools.graph11, open67, open73 (exit 0, .local-grading/v12/old). FTS Top 1 lần lượt 1/12, 129/135, 149/153. Graph cũ 3/12, Top 3 12/12, sai 0/3. PASS kiểm SHA-256 chuẩn LF và số ca 60/30/30, dev 6/2/2 riêng. Nhãn tạm của Codex, NOT RUN thẩm định chuyên gia. Tiếp theo biên dịch và thử trên dev. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
