@@ -32,3 +32,7 @@ Nếu đã gửi nhưng không có usage đáng tin, giữ nguyên khoản dự 
 ~~~powershell
 .\.venv\Scripts\python.exe -m tools.reconcile12 REQUEST_ID --proof DOCUMENT_PATH --confirmed-no-charge
 ~~~
+
+## Đối chiếu cuối
+
+L1, L2, L3 mô phỏng đã qua trên SHA df24afa với index 94021ba9. Xem [biên nhận đã lọc](acceptance.json). Không lấy chi phí mô phỏng làm usage thật. Sổ gốc chưa có consent, cờ chưa bật. BLOCKED 0/3 ca thật đã chạy, 0 request đã gửi, không có token hoặc ước tính do gửi thử, giữ 0 USD. Trần thử còn tối đa 3 lượt và 0,10 USD, phụ thuộc quyền và hạn mức tháng. Chưa kiểm hóa đơn. Nếu chỉ có một suất, ưu tiên L3.

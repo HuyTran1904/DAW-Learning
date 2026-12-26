@@ -1,0 +1,528 @@
+{
+  "edge": {
+    "expected": 943,
+    "passed": 943,
+    "unique": 943,
+    "unmatched": [],
+    "missing": [],
+    "failed": [],
+    "skipped": [],
+    "index": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d"
+  },
+  "python": {
+    "passed": 3748,
+    "warnings": 2
+  },
+  "unit": 233,
+  "kit": {
+    "sha256": "c984940ea18507721e09bf18ce24bf8f9e060ec4e372a6a8aab71d6a7af498e5",
+    "files": 905,
+    "disallowed": 0,
+    "secret_patterns": 0,
+    "index": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+    "lessons": 350
+  },
+  "kit_tests": 72,
+  "kit_edge": 11,
+  "boot": {
+    "health": 200,
+    "hats": 2,
+    "ms": [
+      308.85,
+      62.99,
+      55.31
+    ],
+    "ids": [
+      "trap-potila",
+      "fl-swing-mix"
+    ]
+  },
+  "teaching": {
+    "status": "chưa thẩm định",
+    "cases": [
+      {
+        "id": 1,
+        "group": "voices",
+        "expected": "rb-voicing",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 2,
+        "group": "voices",
+        "expected": "mt-jazzchordvoicings",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": false
+        }
+      },
+      {
+        "id": 3,
+        "group": "voices",
+        "expected": "missing",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": false,
+          "scoped": true
+        }
+      },
+      {
+        "id": 4,
+        "group": "voices",
+        "expected": "closer",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 5,
+        "group": "voices",
+        "expected": "farther",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 6,
+        "group": "voices",
+        "expected": "mixed",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 7,
+        "group": "voices",
+        "expected": "equal",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 8,
+        "group": "voices",
+        "expected": "unknown",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 9,
+        "group": "hats",
+        "expected": "fl-swing-mix",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": false
+        }
+      },
+      {
+        "id": 10,
+        "group": "hats",
+        "expected": "fl-piano",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": false
+        }
+      },
+      {
+        "id": 11,
+        "group": "hats",
+        "expected": "missing",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": false,
+          "scoped": true
+        }
+      },
+      {
+        "id": 12,
+        "group": "hats",
+        "expected": "closer",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 13,
+        "group": "hats",
+        "expected": "farther",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 14,
+        "group": "hats",
+        "expected": "mixed",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 15,
+        "group": "hats",
+        "expected": "unknown",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 16,
+        "group": "hats",
+        "expected": "unknown",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 17,
+        "group": "hook",
+        "expected": "pop-verse",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 18,
+        "group": "hook",
+        "expected": "fl-arrange-clone",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": false
+        }
+      },
+      {
+        "id": 19,
+        "group": "hook",
+        "expected": "missing",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": false,
+          "scoped": true
+        }
+      },
+      {
+        "id": 20,
+        "group": "hook",
+        "expected": "closer",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 21,
+        "group": "hook",
+        "expected": "farther",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 22,
+        "group": "hook",
+        "expected": "equal",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      },
+      {
+        "id": 23,
+        "group": "hook",
+        "expected": "closer",
+        "order": [
+          "scoped",
+          "guided"
+        ],
+        "checks": {
+          "scoped": true,
+          "guided": true
+        }
+      },
+      {
+        "id": 24,
+        "group": "hook",
+        "expected": "unknown",
+        "order": [
+          "guided",
+          "scoped"
+        ],
+        "checks": {
+          "guided": true,
+          "scoped": true
+        }
+      }
+    ]
+  },
+  "simulated": [
+    {
+      "case": "L1",
+      "mode": "mock",
+      "time": "2026-12-26T15:58:55.954093+00:00",
+      "sha": "df24afad0514eec4b43690316b7b63ad063003d8",
+      "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+      "status": "PASS",
+      "dom": true,
+      "id": "053075aa-0835-49e7-bf01-29be334e3866",
+      "source_ids": [
+        "trap-potila",
+        "fl-mixer"
+      ],
+      "used": [
+        "S0",
+        "S1"
+      ],
+      "trace": [],
+      "finding": "",
+      "audit": {
+        "request_id": "053075aa-0835-49e7-bf01-29be334e3866",
+        "revision": "9a8a67a76544ed94fe8b",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "evidence_ids",
+          "method",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 15,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "6934e7a2fadebec706bf956a2e2709addc2df0c74b97d0f64280568154210250"
+    },
+    {
+      "case": "L2",
+      "mode": "mock",
+      "time": "2026-12-26T15:58:53.987576+00:00",
+      "sha": "df24afad0514eec4b43690316b7b63ad063003d8",
+      "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+      "status": "PASS",
+      "dom": true,
+      "id": "133a53f7-3eb3-4436-8bed-14caa6723c5d",
+      "revision": "a372c117e78ff247b550",
+      "check": "f3b875feb11117f241a6dbff1dda1eafd58746c3255cdee975e9724ab458ee21",
+      "finding": "b2-grid",
+      "audit": {
+        "request_id": "133a53f7-3eb3-4436-8bed-14caa6723c5d",
+        "revision": "a372c117e78ff247b550",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "evidence_ids",
+          "method",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 15,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "13918f73f3ef12a661734fd7b6c3153dca6de69e36343390151bd090c41f1af2"
+    },
+    {
+      "case": "L3",
+      "mode": "mock",
+      "time": "2026-12-26T15:58:51.954060+00:00",
+      "sha": "df24afad0514eec4b43690316b7b63ad063003d8",
+      "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+      "status": "PASS",
+      "dom": true,
+      "id": "428d7f77-9ffb-4e83-9f16-2deb23b89906",
+      "source_ids": [
+        "fl-swing-mix",
+        "trap-potila"
+      ],
+      "used": [
+        "S0",
+        "S1"
+      ],
+      "trace": [
+        {
+          "goal": "procedure",
+          "tool": "chapter",
+          "ids": [],
+          "result": "conflict",
+          "covered": 0,
+          "total": 2,
+          "ms": 19,
+          "next": "expand",
+          "reason": ""
+        },
+        {
+          "goal": "procedure",
+          "tool": "graph",
+          "ids": [
+            "fl-swing-mix",
+            "trap-potila"
+          ],
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "ms": 95,
+          "next": "verify",
+          "reason": ""
+        },
+        {
+          "goal": "procedure",
+          "tool": "verify",
+          "ids": [
+            "fl-swing-mix",
+            "trap-potila"
+          ],
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "ms": 10,
+          "next": "finish",
+          "reason": "covered"
+        }
+      ],
+      "finding": "",
+      "audit": {
+        "request_id": "428d7f77-9ffb-4e83-9f16-2deb23b89906",
+        "revision": "0153776a33d51d56c581",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "evidence_ids",
+          "method",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 15,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "6bd2361f482410eebf78b2b61e30048298d069952ee95af2751133c14401ffa8"
+    }
+  ],
+  "live": {
+    "status": "BLOCKED",
+    "cases": [],
+    "calls": 0,
+    "held": 0,
+    "invoice": null
+  }
+}

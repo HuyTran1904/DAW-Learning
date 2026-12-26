@@ -1676,7 +1676,7 @@ PASS tools.graph11, open67, open73 (exit 0, .local-grading/v12/old). FTS Top 1 l
 
 ## 11.7 · từ c66019c
 
-PASS pytest py7 170/170, npm build, Edge pc7 5/5 avec DAW_GRAPH12=1. tools.eval12 --sets graph11 hold12 (MiniLM CPU, seed 1201) tại .local-grading/v12/hold7. Top 1 cũ 12/12, mới 50/60, Recall@3 113/124, đủ sau cắt 28/30. FAIL nhận sai 2/30 (n20, n25), giữ cờ tắt. Chuyển hai ca thành hồi quy và khóa sealed12 trước khi sửa, 118 ca giữ nguyên, chỉ 2 ca thay mới. Nhãn tạm, live BLOCKED. Tiếp theo sửa phạm vi rồi thử agent. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+PASS pytest py7 170/170, npm build, Edge pc7 5/5 với DAW_GRAPH12=1. tools.eval12 --sets graph11 hold12 (MiniLM CPU, seed 1201) tại .local-grading/v12/hold7. Top 1 cũ 12/12, mới 50/60, Recall@3 113/124, đủ sau cắt 28/30. FAIL nhận sai 2/30 (n20, n25), giữ cờ tắt. Chuyển hai ca thành hồi quy và khóa sealed12 trước khi sửa, 118 ca giữ nguyên, chỉ 2 ca thay mới. Nhãn tạm, live BLOCKED. Tiếp theo sửa phạm vi rồi thử agent. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
 
 ## 11.7 scope · từ 94ade89
 
@@ -1697,3 +1697,7 @@ PASS lint, typecheck, test:unit 233/233, build SHA-256 index 94021ba94c6a856894e
 ## 12.0 offline · từ 20c3d47
 
 PASS all12 3748 ca Python, 2 cảnh báo. PASS matrix12 24 ca rerank. PASS cài sạch kit12, 72 ca, start-v2.cmd --test và HTTP tại boot12b. Xem TEST-RESULTS. Edge IN_PROGRESS 83/943 ID đã khớp, log .local-grading/v12/candidate/test.log, không khởi động lại suite nếu còn chạy. Tiếp theo đối chiếu đủ ID, chạy gói qua Edge và dry-run L1–L3. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 12.0 handoff · từ df24afa
+
+PASS Edge nguồn 943/943 ID duy nhất (106 tệp, 0 bỏ qua, 0 trượt), kitpc12 11/11, L1–3 mô phỏng df24afa đúng build. Xem docs/v12/acceptance.json và TEST-RESULTS.md. Luồng đối chứng cũ đạt 17/24, graph 24/24 theo tiêu chí máy. NOT RUN thẩm định người dạy. BLOCKED Gemini thật 0/3 do thiếu cờ và đồng ý, chưa gửi, không giữ tiền. Không phát hành. Phiên sau kiểm git status và tools.live12 --report trước, chỉ chạy --run --resume khi chủ máy đã cấp quyền, không cấp lại suất. Giữ mặc định ngoại tuyến. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
