@@ -1594,6 +1594,8 @@ async function main() {
       await send('DOM.setFileInputFiles',{objectId:beatInput,files:[path.join(dir,'beat.json')]});
       await pressButton('Áp dụng nhịp đã tải');
       await until(()=>evaluate("document.body.innerText.includes('11 đầu nốt được dời')"));
+      // Restoring the pattern changes the checkbox widget key during the rerun.
+      await idle();
       console.log('Edited and restored the 16-step groove and verified the exported stem kit.');
       await navTo('Thử dịch một nốt trong tám ô nhịp');
       await until(()=>evaluate("document.body.innerText.includes('Bass ô 5, bước 7') && Boolean(document.querySelector('.st-key-beat-eight-bars iframe')?.contentDocument?.querySelector('#play'))"));

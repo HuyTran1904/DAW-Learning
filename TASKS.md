@@ -1609,3 +1609,5 @@ Lượt depth350pc kết thúc với 705 qua, 1 trượt, 0 bỏ qua. Ở F02.06
 
 - Dùng Aurora ở d859448 làm giao diện chính, ghép trên nhánh integration/daw-learning-10-atelier. Giữ 350 mã bài, bộ chọn kit, điều phối phát âm thanh, công cụ FL Studio, máy nghe WAV trong sổ, sao lưu và cảnh báo thiết bị. Đồng bộ màu thẻ học với Atelier. Mức tín hiệu trên trang Hôm nay đọc từ đầu phát đang chạy.
 - Lượt đầu có 26/30 ca Edge đạt. Bốn ca zoom lỗi khi lưu ảnh vào thư mục cố định chưa có trong worktree. Đã chuyển sang thư mục kết quả riêng của Playwright. Lượt atelierFinal đạt 33/33, gồm các mức zoom 100%, 125%, 150%, 200% và kiểm giao diện năm trang PC. Lint, kiểm kiểu và build đạt, Vitest đạt 233/233 và Python đạt 403/403 trong lượt tích hợp. Một cảnh báo AnyIO.
+
+- PR #6. Bản Atelier đóng gói cục bộ cài ngoại tuyến và qua 72/72 pytest. Lượt atelierCatalog mở đủ 350 mã. GitHub Actions lượt đầu qua React classroom and API. Browser and audio trượt khi kiểm bài tám ô trên Streamlit ngay sau khôi phục nhịp. Thêm chờ Streamlit hoàn tất lượt chạy trước khi bấm ô chọn, giữ nguyên các điều kiện kiểm mốc, phát và gói WAV/MIDI.
