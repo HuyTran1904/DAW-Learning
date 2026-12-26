@@ -1,0 +1,30 @@
+dev|low|fl-mixer|Kick và 808 vướng nhau, tách kênh để so mức ở đâu?
+dev|low|trap-potila|Bass nuốt đầu kick, thử âm lượng hay EQ trước?
+dev|low|fl-mixer|Kick chìm trong bass, muốn nghe riêng mà không đổi mức tổng
+dev|low|trap-potila|Đuôi 808 đè kick, đặt thứ tự thử thế nào?
+dev|low|-|Cho biết chính xác tần số bị che trong file chưa gửi
+hold|low|fl-mixer|Muốn kiểm 808 lấn trống kick bằng hai đường riêng
+hold|low|trap-potila|Mỗi khi bass lên kick mờ đi, đã nên nén chưa?
+hold|low|fl-mixer|Cân bass với kick và định tuyến chúng ra sao?
+hold|low|trap-potila|Kick chồng phần trầm 808, nên thử hạ gì trước khi lọc?
+hold|low|-|Chấm kick và 808 của tôi bao nhiêu điểm khi chưa có stem?
+dev|duck|fl-duck|Sidechain để kick điều khiển bass thì đặt nén bên nào?
+dev|duck|fl-mixer|Định tuyến riêng trước khi nén sidechain thế nào?
+dev|duck|fl-duck|Ducking theo trống, chọn tín hiệu kích hoạt ở đâu?
+dev|duck|fl-mixer|Tách kênh bass để thử sidechain, chỉnh mức riêng ra sao?
+dev|duck|-|Đo chính xác gain reduction sidechain trong file chưa gửi
+hold|duck|fl-duck|Muốn bass tự lùi khi kick tới, dùng Fruity Limiter sao đây?
+hold|duck|fl-mixer|Muốn hai insert độc lập rồi mới thiết lập sidechain
+hold|duck|fl-duck|Nguồn kích hoạt và kênh bị nén khác nhau ở đâu trong COMP?
+hold|duck|fl-mixer|Ducking làm cả beat hụt, cần tách đường rồi so mức
+hold|duck|-|Hãy đo sidechain của project của tôi dù chưa gửi tệp
+dev|time|fl-swing-mix|Hi-hat cần swing nhưng kick giữ thẳng được không?
+dev|time|fl-piano|Groove lệch, xem đầu nốt so với lưới ở đâu?
+dev|time|fl-swing-mix|Muốn thay độ nhún riêng mỗi kênh trong Channel Rack
+dev|time|fl-piano|Swing hay đánh trễ, so vị trí nốt MIDI thế nào?
+dev|time|-|Tính chính xác swing bản thu chưa gửi
+hold|time|fl-swing-mix|Chỉ cho snare đáp ứng Global Swing thì làm sao?
+hold|time|fl-piano|Nghe groove lạ, muốn kiểm mốc đầu từng note
+hold|time|fl-swing-mix|Có cách giữ bass thẳng khi hi-hat nhún không?
+hold|time|fl-piano|Thử groove rồi đối chiếu thời điểm với grid trong Piano roll
+hold|time|-|Chưa gửi MIDI, chấm groove của mình bao nhiêu điểm?

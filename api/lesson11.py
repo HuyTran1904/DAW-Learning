@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import sqlite3
+import os
 
 from fastapi import Request
 from coach import knowledge as kb
@@ -88,6 +89,19 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     from coach.gemini11 import PRIVATE
     facts=[f"M{i}|{m.metric} {m.value} {m.unit} từ {m.start} s đến {m.end} s"
            for i,m in enumerate(a.observations[:6]) if m.value is not None]
+    if not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
+        from coach.graph11 import retrieve
+        from .coaching import source
+        from starlette.concurrency import run_in_threadpool
+        try:
+            generation=kb.active()
+            rows=await run_in_threadpool(retrieve,q.question,kb.DEFAULT,q.daw,os.getenv("DAW_GRAPH11")=="1")
+            if generation and generation==kb.active() and (not a.index_version or generation==a.index_version):
+                ids={s.id.split(":")[0] for s in a.sources}
+                a.sources.extend(source(r) for r in rows if r["id"] not in ids)
+                a.index_version=generation
+        except (OSError,ValueError,sqlite3.Error):
+            return a
     notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
     facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
     limits=constraints(q.question)+[s for s in a.limitations if not PRIVATE.search(s)][:2]

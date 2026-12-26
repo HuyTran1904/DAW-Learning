@@ -144,7 +144,7 @@ def test_two_generated_explanations(ready,monkeypatch):
     version=knowledge.active(root)
     a=coach(q,root=root)
     monkeypatch.setattr(knowledge,"DEFAULT",root)
-    monkeypatch.setattr(knowledge,"active",lambda:version)
+    monkeypatch.setattr(knowledge,"active",lambda *args:version)
     before=a.model_dump(exclude={"lesson11","cloud","mode"})
     for text in ("Nghe tiếng đàn trước.","So tiếng hát và đàn."):
         data=lesson_data()

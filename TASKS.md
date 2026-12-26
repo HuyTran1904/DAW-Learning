@@ -1625,3 +1625,7 @@ httpx 0.28.1 đã khóa. Chỉ dùng Helium, sổ giao dịch riêng, dự phòn
 ## 11.2 · từ d22ec78
 
 pytest tests/test_gemini11.py tests/test_v11.py đạt 33/33 sau khi sửa bộ lọc chặn nhầm UUID nội bộ. Hai lời giảng mô phỏng hợp lệ thay đổi nội dung và giữ trường gốc. Build đạt, Edge cloud11 novice40 đạt 4/4, gồm thay lời giảng ở UI và thử ngoại tuyến. Chưa xác minh tài khoản, không có token thật. Tiếp theo đánh giá truy xuất.
+
+## 11.3 · từ 16357b4
+
+tools.open67, tools.open73 đạt FTS và MiniLM. tools.graph11 trên 30 ca cho Top 3 giữ lại từ 5 lên 12/12, Top 1 mới 3/12. Giữ cờ thử nghiệm. Xem EVAL.md. Sửa việc thêm nguồn không cần thiết vào câu EQ đơn ý, pytest test_graph11 và test_gemini11 từ 28 đạt 1 trượt lên 29/29. Edge cloud11 đạt 2/2. Tiếp theo giải thích MIDI và WAV.
