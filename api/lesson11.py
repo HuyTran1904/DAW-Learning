@@ -136,7 +136,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         from coach.graph12 import restricted
         if restricted(q.question,q.daw) or a.scope=="missing":
             return a
-    if not a.graph_generation and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
+    if not a.graph_generation and not a.trace12 and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
         from coach.graph11 import retrieve
         from .coaching import source
         from starlette.concurrency import run_in_threadpool
@@ -164,10 +164,12 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                 return a
             notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
         except ERRORS:
-            if a.graph_generation:
+            if a.graph_generation or a.trace12:
                 clear(a)
             a.cloud.reason="unavailable"
             return a
+    if a.graph_generation or a.trace12:
+        facts=facts[:6-len(notes)]
     facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
     limits=constraints(q.question)+[s for s in a.limitations if not PRIVATE.search(s)][:2]
     if not any(f.startswith("M") for f in facts):
@@ -183,7 +185,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         nonlocal plan
         plan=compose(context,lesson,summary=a.summary,action=a.next_action,
                      limitation=next(iter(a.limitations),"Chưa đo bài của bạn."),
-                     required={f"S{i}" for i in range(min(len(notes),6-len(a.observations)) if a.graph_generation else min(len(notes),len(context.topics)))})
+                     required={f"S{i}" for i in range(len(notes) if a.graph_generation or a.trace12 else min(len(notes),len(context.topics)))})
         verify(kb.DEFAULT,a)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")

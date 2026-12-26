@@ -337,9 +337,11 @@ def create_app(path: Path) -> FastAPI:
         if not 0 <= size <= len(raw) or max(size,len(raw)-size)>MAX_UPLOAD_BYTES:
             raise ValueError("size")
         question=mix_coach.Question.model_validate_json(unquote(request.headers.get("x-question","")))
-        if question.local and question.context=="studio":
-            return await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
-        result = await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
+        from coach.agent12 import on
+        if (question.local or on()) and question.context=="studio":
+            result=await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
+        else:
+            result=await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
         if question.cloud:
             from .lesson11 import augment
             return await augment(request,question,result,app.state.library11)

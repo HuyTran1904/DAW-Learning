@@ -1681,3 +1681,7 @@ PASS pytest py7 170/170, npm build, Edge pc7 5/5 avec DAW_GRAPH12=1. tools.eval1
 ## 11.7 scope · từ 94ade89
 
 FAIL red7 tái hiện lấy nguồn vocal cho câu chấm MIDI. PASS green7 pytest tests/test_graph12.py 10/10, green7pc Edge coach12.spec với graph 2/2. Đã chặn cả API khi thiếu âm thanh hoặc phiên bản FL chưa có căn cứ. Tiếp theo so sánh bốn chế độ trên sealed12, agent tắt mặc định. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 11.8 · từ d1dc982
+
+PASS py8 181/181, py8b 20/20, build8, L3 --dry-run mô phỏng. FAIL pc8 3 ca trùng lời khuyên và agent 11/12 vì chặn cả ứng viên ngoài phạm vi. Sửa và chạy lại PASS pc8b 8/8, final8 tools.eval12 --sets graph11 sealed12 --modes fts hybrid graph agent với rerank CPU, cũ 12/12, mới 50/60, 113/124, 28/30, sai 0/30. Xem docs/v12/results.json và errors.json. Hai cờ vẫn tắt, agent chưa tăng độ phủ. L1–3 thật BLOCKED. Tiếp theo bài tự làm và phiếu sư phạm. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

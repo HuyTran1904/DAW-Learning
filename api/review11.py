@@ -1,5 +1,7 @@
 """Only typed, locally computed findings leave the submission pipeline."""
 from typing import TYPE_CHECKING
+import os
+from coach import agent12
 from coach import graph12 as graph, knowledge as kb
 from .retrieval12 import ERRORS, enabled
 from fastapi import Request
@@ -18,7 +20,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     if trial and (trial.case!="L2" or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
         return
     def current() -> None:
-        if getattr(report,"graph_generation",""):
+        if getattr(report,"graph_generation","") or getattr(report,"trace12",[]):
             graph.checked(kb.DEFAULT,report.index_version,report.graph_generation,
                           tuple(s.id.split(":")[0] for s in report.sources12))
     options=trial.options(context,action.epoch) if trial else {}
@@ -32,6 +34,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     try:
         current()
     except ERRORS:
+        report.trace12=[]
         report.sources12=[]
         return
     audit,lesson=await generate(request.app.state.library11,action,context,response=LessonChoice,
@@ -50,6 +53,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     try:
         current()
     except ERRORS:
+        report.trace12=[]
         report.sources12=[]
         audit.status,audit.reason,audit.applied="fallback","revoked",[]
         return
@@ -68,7 +72,16 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
         query={"voices":"Xếp bè R&B","hats":"Swing hi-hat" if swing else "Vị trí nốt so với lưới",
                "hook":"So hook và verse"}[report.kind]
         try:
-            result=await run_in_threadpool(graph.search,query,kb.DEFAULT)
+            if agent12.on():
+                turn=await run_in_threadpool(agent12.resolve,query,kb.DEFAULT,
+                    graph=os.getenv("DAW_GRAPH12")=="1",revision=report.revision,
+                    current=lambda:report.revision,finding=row.metric)
+                if turn.stop!="covered":
+                    return
+                report.trace12=turn.trace
+                result=turn.result
+            else:
+                result=await run_in_threadpool(graph.search,query,kb.DEFAULT)
             if result.rows:
                 report.sources12=[source(r) for r in result.rows]
                 report.index_version=result.generation

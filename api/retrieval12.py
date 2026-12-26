@@ -1,5 +1,8 @@
 """Attach verified sources to PC lessons without changing grade or composition."""
 from pathlib import Path
+from typing import Callable
+from coach import agent12
+from coach.evidence12 import MetricPair
 import os
 import sqlite3
 
@@ -14,6 +17,7 @@ def enabled() -> bool:
 
 
 def clear(a: Advice) -> None:
+    a.trace12=[]
     a.sources=[]
     a.claims=[]
     a.lesson11=None
@@ -28,7 +32,19 @@ def clear(a: Advice) -> None:
     a.missing_inputs=[a.next_action]
 
 
-def attach(q: Question, a: Advice, root: Path) -> None:
+def paired(a: Advice, revision: str) -> MetricPair|None:
+    for left in a.observations:
+        if not left.id.startswith("A.") or left.value is None:
+            continue
+        for right in a.observations:
+            if (right.id=="B."+left.id[2:] and right.value is not None and right.unit==left.unit
+                    and (right.start,right.end)==(left.start,left.end)):
+                return MetricPair(id=left.id,finding=left.metric,region=f"{left.start}–{left.end} s",
+                        revision=revision,criterion="so cùng đoạn",unit=left.unit,a=left.value,b=right.value)
+    return None
+
+
+def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None=None) -> None:
     from .coaching import source
     if (q.context!="studio" or q.local or a.routing=="restricted" or a.first_song
             or a.conversation and a.conversation.composition or q.conversation and q.conversation.composition
@@ -43,7 +59,15 @@ def attach(q: Question, a: Advice, root: Path) -> None:
     if not g.topics(q.question,q.daw):
         return
     try:
-        result=g.search(q.question,root,q.daw)
+        if agent12.on():
+            revision=kb.digest([r.model_dump() for r in a.observations])[:20]
+            state=agent12.resolve(q.question,root,graph=os.getenv("DAW_GRAPH12")=="1",
+                daw=q.daw,revision=revision,finding=paired(a,revision),cancelled=cancelled,
+                current=lambda:kb.digest([r.model_dump() for r in a.observations])[:20])
+            a.trace12=state.trace
+            result=state.result
+        else:
+            result=g.search(q.question,root,q.daw)
         if not result.rows or len(result.rows)<min(4,len(result.intents)):
             clear(a)
             return
@@ -51,6 +75,8 @@ def attach(q: Question, a: Advice, root: Path) -> None:
         a.index_version=result.generation
         a.sources=[source(row) for row in result.rows]
         if a.observations:
+            if "low" in result.intents:
+                a.limitations.append("Các số đo chỉ thuộc đoạn đã chọn. Chưa tách được kick và bass để xác nhận che lấp.")
             return
         primary=result.rows[0]
         guides=[g.ROUTES[n] for n in result.intents[:len(result.rows)]]
@@ -83,7 +109,7 @@ def attach(q: Question, a: Advice, root: Path) -> None:
 
 def verify(root: Path, a: Advice) -> None:
     from .coaching import source
-    if not a.graph_generation:
+    if not a.graph_generation and not a.trace12:
         return
     ids=tuple(s.id.partition(":")[0] for s in a.sources)
     rows=g.checked(root,a.index_version,a.graph_generation,ids)

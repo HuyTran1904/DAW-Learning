@@ -5,7 +5,7 @@ export type Settings = {
   limit:number; measured:number; held:number; available:number; spent:number; estimate:number; pending:number; warning:boolean;
   configured:boolean; model:string; epoch:string;
 };
-import type {Audit, TeachingPlan as Lesson} from "./models";
+import type {Audit, Source, Step, TeachingPlan as Lesson} from "./models";
 const headers={"x-classroom":"1","content-type":"application/json"};
 const endpoint="/api/v1/coach-settings";
 
@@ -119,7 +119,27 @@ export function coachHeaders(s?:Settings):Record<string,string>{
   return s?.provider==="gemini"?{"x-coach-action":JSON.stringify(action(s))}:{};
 }
 
-export function ReviewTeaching({report}:{report:{cloud?:Audit|null;lesson11?:Lesson|null}}){
+type EvidenceTrail={trace12?:Step[]; sources12?:Source[]; limit?:string; advice?:string};
+
+export function EvidenceDetails({steps,sources,limit,check}:{steps?:Step[];sources?:Source[];limit?:string;check?:string}){
+  if(!steps?.length&&!sources?.length)return null;
+  const labels={chapter:"Tra chương",graph:"Bổ sung qua sơ đồ kiến thức",refine:"Tra lại đúng mục",
+    verify:"Đối chiếu nguồn",finding:"Đọc số đo của bản nộp"};
+  return <details className="evidenceSteps">
+    <summary>Vì sao Coach gợi ý bước này?</summary>
+    <ol>{steps?.map((step,i)=><li key={i}>
+      {labels[step.tool]} · {step.covered}/{step.total} ý có nguồn
+      {step.next==="expand"?" · Cần tìm thêm căn cứ":""}
+      {step.ids.length>0&&<small> · {step.ids.join(", ")}</small>}
+    </li>)}</ol>
+    {sources?.map(s=><p key={s.id}><strong>{s.section}</strong> · {s.note}</p>)}
+    {limit&&<p>{limit}</p>}
+    {check&&<p>{check}</p>}
+  </details>;
+}
+
+export function ReviewTeaching({report}:{report:EvidenceTrail & {cloud?:Audit|null;lesson11?:Lesson|null}}){
   return <>{report.cloud&&<Receipt audit={report.cloud}/>}
-    {report.lesson11&&<Teaching lesson={report.lesson11}/>}</>;
+    {report.lesson11&&<Teaching lesson={report.lesson11}/>}
+    <EvidenceDetails steps={report.trace12} sources={report.sources12} limit={report.limit} check="Lặp cùng ô ở cùng tốc độ. Nghe A rồi B, đối chiếu vị trí với số đo bên dưới."/></>;
 }

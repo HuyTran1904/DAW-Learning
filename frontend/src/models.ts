@@ -34,6 +34,7 @@ export type Advice = {
   listen_window?: Array<number>;
   lesson_id?: string | null;
   missing_inputs?: Array<string>;
+  trace12?: Array<Step>;
   graph_generation?: string;
   index_version?: string;
   requested_model?: string;
@@ -650,6 +651,7 @@ export type Region75 = {
 };
 export type Report75 = {
   sources12?: Array<Source>;
+  trace12?: Array<Step>;
   graph_generation?: string;
   index_version?: string;
   cloud?: Audit | null;
@@ -847,6 +849,17 @@ export type Statement = {
   kind: "measured" | "reference";
   text: string;
   evidence_ids: Array<string>;
+};
+export type Step = {
+  goal: "knowledge" | "procedure" | "review" | "comparison";
+  tool: "chapter" | "graph" | "refine" | "verify" | "finding";
+  ids: Array<string>;
+  result: "matched" | "partial" | "empty" | "conflict" | "invalid";
+  covered: number;
+  total: number;
+  ms: number;
+  next: "expand" | "verify" | "lookup" | "finish" | "ask" | "stop";
+  reason?: string;
 };
 export type StrikeReading = {
   bar: number;

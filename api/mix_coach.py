@@ -20,6 +20,7 @@ from coach.runtime40 import Tag, Device, MODEL
 
 from coach.gemini11 import Action, Audit
 from coach.teaching11 import TeachingPlan
+from coach.agent12 import Step
 
 
 class CoachQuestion(Model):
@@ -160,6 +161,7 @@ class Advice(Model):
     listen_window: list[float] = []
     lesson_id: str | None = None
     missing_inputs: list[str] = []
+    trace12: list[Step] = []
     graph_generation: str = ""
     index_version: str = ""
     requested_model: str = ''

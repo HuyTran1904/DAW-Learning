@@ -24,10 +24,12 @@ class Region75(Model):
 
 from coach.gemini11 import Audit
 from coach.teaching11 import TeachingPlan
+from coach.agent12 import Step
 
 
 class Report75(Model):
     sources12: list[Source] = []
+    trace12: list[Step] = []
     graph_generation: str = ""
     index_version: str = ""
     cloud: Audit | None = None

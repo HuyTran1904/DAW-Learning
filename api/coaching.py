@@ -212,8 +212,10 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
             result.routing="restricted"
         from .retrieval12 import attach, enabled
         if q.guided and enabled() and not private_text(q) and not _blocked(q.goal):
-            attach(q,result,root)
-            if result.graph_generation:
+            attach(q,result,root,(lambda:client.cancelled) if client else None)
+            if result.trace12:
+                trace.retrieval="Agent 12"
+            elif result.graph_generation:
                 trace.retrieval="Graph 12"
         result.requested_model=requested
         if requested:

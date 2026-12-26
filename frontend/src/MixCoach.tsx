@@ -1,5 +1,5 @@
 import {inCheck} from "./ClapCheck";
-import {useProvider,action,Teaching,Receipt} from "./CloudCoach";
+import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
@@ -765,6 +765,8 @@ export function MixCoach({
           {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
             <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}
           {!blind && answer.lesson11 && <Teaching lesson={answer.lesson11}/>}
+          {!blind && !!answer.trace12?.length && <EvidenceDetails steps={answer.trace12}
+            sources={answer.sources} limit={answer.limitations?.[0]} check={answer.verify}/>}
           {!answer.cloud && answer.inference && <details className="inference">
             <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
             <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
