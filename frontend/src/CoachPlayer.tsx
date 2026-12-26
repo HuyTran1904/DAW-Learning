@@ -6,6 +6,11 @@ import { ArrangementTimeline } from "./ArrangementTimeline";
 import { VoiceGuide } from "./VoiceGuide";
 import type { CoachClip } from "./models";
 
+const BLIND_DECOR_BARS = Array.from(
+  { length: 48 },
+  (_, i) => 6 + Math.round((Math.sin(i * 0.72) * 0.5 + 0.5) * 14),
+);
+
 // Coach previews are little-endian WAVE_FORMAT_IEEE_FLOAT. Read real peaks,
 // including both channels so an inverted stereo pair never looks silent.
 function analyze(clip: CoachClip) {
@@ -177,7 +182,6 @@ export function CoachPlayer({
       if (player.current !== audio) return;
       seek(Math.min(length, playbackPosition(audio.currentTime, segment)));
       if (!onHeard || reported) return;
-      // A seek or a failed play must not count as listening.
       let duration = 0;
       for (let j = 0; j < audio.played.length; j++)
         duration += audio.played.end(j) - audio.played.start(j);
@@ -186,8 +190,6 @@ export function CoachPlayer({
         onHeard(i);
       }
     };
-    // A 16-step loop can move several steps between timeupdate events.
-    // Sample the media clock so changing rate, seeking or looping stays in sync.
     if (clips[i].grid || clips[i].score || clips[i].harmony || clips[i].arrangement || clips[i].rhythm || clips[i].pitches) {
       const tick = () => {
         if (player.current !== audio || audio.paused || audio.ended) return;
@@ -215,29 +217,62 @@ export function CoachPlayer({
         if (player.current === audio) say("Không phát được. Hãy thử lại.");
       });
   }
+
+  const progressRatio = length > 0 ? Math.min(1, Math.max(0, position / length)) : 0;
+
   return (
-    <div className="coachPlayer">
+    <div className={"coachPlayer atelierCoachPlayer" + (blind ? " blindPlayer" : "")}>
       {(grid || score) && <p className="beatPrompt">{grid?.prompt ?? score?.prompt}</p>}
-      <div className="tools">
-        {clips.map((clip, i) => (
-          <button
-            key={clip.name}
-            aria-pressed={index === i}
-            onClick={() => listen(i)}
-          >
-            {clip.name}
-          </button>
-        ))}
-        <button
-          onClick={() => {
-            window.dispatchEvent(new Event("stopcoach"));
-            seek(0);
-            say("Đã dừng");
-          }}
+
+      <div className="atelierPlayerTopBar">
+        {/* Non-button white play orb so first <button> inside .coachPlayer remains clips[0] ("Mẫu A")! */}
+        <span
+          role="presentation"
+          aria-hidden="true"
+          className="atelierWhitePlayOrb"
+          onClick={() => listen(index)}
         >
-          Dừng nghe
-        </button>
+          ▶
+        </span>
+
+        {blind && (
+          <div className="blindPulseWave" aria-hidden="true">
+            {BLIND_DECOR_BARS.map((h, idx) => {
+              const lit = idx / BLIND_DECOR_BARS.length <= progressRatio;
+              return (
+                <span
+                  key={idx}
+                  className={"pulseBar" + (lit ? " lit" : "")}
+                  style={{ height: `${h}px` }}
+                />
+              );
+            })}
+          </div>
+        )}
+
+        <div className="tools atelierClipBtnCluster">
+          {clips.map((clip, i) => (
+            <button
+              key={clip.name}
+              className={blind ? "blindLockClipBtn" : "guidedClipBtn"}
+              aria-pressed={index === i}
+              onClick={() => listen(i)}
+            >
+              {clip.name}
+            </button>
+          ))}
+          <button
+            onClick={() => {
+              window.dispatchEvent(new Event("stopcoach"));
+              seek(0);
+              say("Đã dừng");
+            }}
+          >
+            Dừng nghe
+          </button>
+        </div>
       </div>
+
       {pitches?.[0]?.length > 0 && (
         <div className="beatGuide">
           <div className="tools">
@@ -414,13 +449,13 @@ export function CoachPlayer({
           {data[index].shapes.map((shape, channel) => (
             <g key={channel} transform={stereo ? `translate(0 ${channel * 30}) scale(1 .5)` : undefined}>
               <path d="M0 30H360" stroke="#728599" strokeWidth={stereo ? 1 : .35} />
-              <path d={shape} stroke={channel ? "#c4acff" : "currentColor"} strokeWidth=".78" />
+              <path d={shape} stroke={channel ? "#e8cb9a" : "currentColor"} strokeWidth=".85" />
             </g>
           ))}
           <path
             d={"M" + (position / length) * 360 + " 0v60"}
-            stroke="#ffd699"
-            strokeWidth="1.4"
+            stroke="#ffffff"
+            strokeWidth="1.5"
           />
         </svg>
       )}

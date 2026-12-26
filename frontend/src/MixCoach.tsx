@@ -122,7 +122,7 @@ export function MixCoach({
     if (!node) return;
     const rect = node.getBoundingClientRect();
     const bottom = node.querySelector(".firstAction")?.getBoundingClientRect().bottom ?? rect.bottom;
-    if (rect.top < 96 || bottom > window.innerHeight - 12)
+    if (rect.top < 68 || bottom > window.innerHeight - 12)
       node.scrollIntoView({block:"start", behavior:"instant"});
   }, [answer, busy, ear, status]);
 
@@ -425,223 +425,239 @@ export function MixCoach({
   return (
     <section
       className={
-        "mixCoach" + (ear ? "" : " teacherDesk") + (focus ? " focusMode" : "")
+        "mixCoach atelierCoachDesk" +
+        (ear ? "" : " teacherDesk") +
+        (focus ? " focusMode" : "")
       }
       aria-label="Trợ lý học nhạc"
     >
-      <small>{ear ? "BÀI NGHE · EQ" : "STUDIO  /  COACH"}</small>
-      <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
-      {!ear && (
-        <p>
-          {file
-            ? data
-              ? "Đoạn đã chọn từ " +
-                data.start.toFixed(3) +
-                " s · " +
-                data.duration.toFixed(3) +
-                " s"
-              : "Bản A · " + file.name.slice(0, 40) + " · Toàn tệp"
-            : "Hỏi kiến thức ngay hoặc chọn âm thanh A ở trên để đo."}
-        </p>
-      )}
-      {!ear && (
-        <>
-          <div className="tools">
-            <button
-              aria-pressed={knowledge}
-              onClick={() => {
-                removeB();
-                readOnly(true);
-              }}
-            >
-              Hỏi kiến thức
-            </button>
-            <button
-              aria-pressed={!knowledge}
-              onClick={() => {
-                reset();
-                setSelection(undefined);
-                readOnly(false);
-              }}
-            >
-              Phân tích bài
-            </button>
-            <label>
-              DAW chính
-              <select
-                value={daw}
-                onChange={(e) => {
-                  reset();
-                  setSelection(undefined);
-                  setTurns([]);
-                  session.current = { previous: "", marker: [] };
-                  setPrefs({ ...prefs, daw: e.target.value });
-                }}
-              >
-                <option>FL Studio</option>
-                <option>Ableton Live</option>
-                <option>Audacity</option>
-                <option value="other">Phần mềm khác</option>
-              </select>
-            </label>
-            {daw === "other" && (
-              <label>
-                Tên DAW
-                <input
-                  maxLength={120}
-                  value={prefs.daw === "other" ? "" : prefs.daw}
-                  placeholder="Tên trên hồ sơ"
-                  onFocus={() => setEditingDaw(true)}
-                  onBlur={() => setEditingDaw(false)}
-                  onChange={(e) => setPrefs({ ...prefs, daw: e.target.value || "other" })}
-                />
-              </label>
-            )}
-            <label>
-              Cách giải thích{" "}
-              <select
-                value={prefs.level}
-                onChange={(e) => {
-                  reset();
-                  setPrefs({
-                    ...prefs,
-                    level: e.target.value as Prefs["level"],
-                  });
-                }}
-              >
-                <option value="new">Mới học</option>
-                <option value="basic">Đã biết cơ bản</option>
-                <option value="deep">Đi sâu</option>
-              </select>
-            </label>
-          </div>
-        </>
-      )}
-      {!ear && (
-        <div className="sessionActions tools">
-          <StudyShelf
-            workshops={()=>openLab("")}
-            key={scope}
-            daw={daw === "other" ? "" : daw}
-            disabled={busy}
-            choose={chooseCard}
-          />
-          <button
-            type="button"
-            onClick={() => {
-              clearTurn();
-              ask("");
-            }}
-          >
-            Cuộc trò chuyện mới
-          </button>
-          <button
-            type="button"
-            aria-pressed={focus}
-            onClick={() => setFocus(!focus)}
-          >
-            Tập trung
-          </button>
+      <div className="atelierCoachTopHead">
+        <div className="coachTitleInline">
+          <small>{ear ? "BÀI NGHE · EQ" : "STUDIO / COACH"}</small>
+          <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
+          {!ear && (
+            <span className="coachClipContext">
+              {file
+                ? data
+                  ? `· Đoạn ${data.start.toFixed(3)}s (${data.duration.toFixed(3)}s)`
+                  : `· Bản A: ${file.name.slice(0, 32)}`
+                : "· Hỏi kiến thức hoặc đo tệp A"}
+            </span>
+          )}
         </div>
-      )}
+        {!ear && (
+          <div className="sessionActions tools atelierSessionPills">
+            <StudyShelf
+              workshops={()=>openLab("")}
+              key={scope}
+              daw={daw === "other" ? "" : daw}
+              disabled={busy}
+              choose={chooseCard}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                clearTurn();
+                ask("");
+              }}
+            >
+              Cuộc trò chuyện mới
+            </button>
+            <button
+              type="button"
+              aria-pressed={focus}
+              onClick={() => setFocus(!focus)}
+            >
+              Tập trung
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Banani Image 5 Pill Prompt Bar + Compact Studio Parameter Strip */}
       <form
-        className="askDesk"
+        className="askDesk atelierAskForm"
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
         }}
       >
-        {!ear && (
-          <label>
-            Mục tiêu buổi học
+        <div className="atelierPromptPillCard">
+          <span className="pillWaveGlyph" aria-hidden="true">
+            <svg viewBox="0 0 28 22" fill="none">
+              <line x1="2" y1="10" x2="2" y2="12" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="6" y1="7" x2="6" y2="15" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="10" y1="3" x2="10" y2="19" stroke="#f0d5a6" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="14" y1="5" x2="14" y2="17" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="18" y1="2" x2="18" y2="20" stroke="#f0d5a6" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="22" y1="7" x2="22" y2="15" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="26" y1="9.5" x2="26" y2="12.5" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </span>
+          <label className="questionBox atelierPillInputBox">
+            <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
             <input
-              maxLength={120}
-              value={prefs.goal}
-              placeholder="Ví dụ · Giữ bass rõ khi nghe bằng một loa"
+              required
+              maxLength={500}
+              value={question}
               onChange={(e) => {
                 reset();
-                setPrefs({ ...prefs, goal: e.target.value });
+                setSelection(undefined);
+                ask(e.target.value);
               }}
             />
           </label>
-        )}
-        <label className="questionBox">
-          Câu hỏi cho Coach
-          <input
-            required
-            maxLength={500}
-            value={question}
-            onChange={(e) => {
-              reset();
-              setSelection(undefined);
-              ask(e.target.value);
-            }}
-          />
-        </label>
-        <div className="tools">
-          {!ear && (
-            <label>
-              Thể loại (tùy chọn)
-              <input
-                maxLength={60}
-                value={genre}
-                onChange={(e) => {
-                  reset();
-                  session.current.conversation = undefined;
-                  style(e.target.value);
-                }}
-                placeholder={prefs.genre || "Ví dụ · Trap"}
-              />
-            </label>
-          )}
-          {!ear && (
-            <label>
-              <input
-                type="checkbox"
-                checked={local}
-                onChange={(e) => {
-                  reset();
-                  enable(e.target.checked);
-                }}
-              />{" "}
-              <span>Dùng Ollama trên máy</span>
-            </label>
-          )}
-          {!ear && local && <>
-            <label>Mô hình
-              <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
-                <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
-              </select>
-            </label>
-            <label>Thiết bị
-              <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
-                <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
-              </select>
-            </label>
-            <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
-            {device==="auto" && model.startsWith("qwen3:8b") && (
-              <div className="modelWarning" role="status">
-                <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
-                <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
-              </div>
-            )}
-          </>}
-          {!ear && (
-            <label>
-              <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
-              <span>Thử xếp hạng MiniLM</span>
-            </label>
-          )}
           {busy ? (
-            <button type="button" onClick={reset}>
+            <button type="button" className="pillCancelBtn" onClick={reset}>
               Hủy
             </button>
           ) : (
-            <button className="cta" type="submit">
+            <button className="cta atelierPillSubmitBtn" type="submit">
               Hỏi Coach
             </button>
           )}
         </div>
+
+        {!ear && (
+          <div className="atelierCoachMicroConsole">
+            <div className="tools microRow">
+              <button
+                type="button"
+                aria-pressed={knowledge}
+                onClick={() => {
+                  removeB();
+                  readOnly(true);
+                }}
+              >
+                Hỏi kiến thức
+              </button>
+              <button
+                type="button"
+                aria-pressed={!knowledge}
+                onClick={() => {
+                  reset();
+                  setSelection(undefined);
+                  readOnly(false);
+                }}
+              >
+                Phân tích bài
+              </button>
+              <label className="microField">
+                DAW chính
+                <select
+                  value={daw}
+                  onChange={(e) => {
+                    reset();
+                    setSelection(undefined);
+                    setTurns([]);
+                    session.current = { previous: "", marker: [] };
+                    setPrefs({ ...prefs, daw: e.target.value });
+                  }}
+                >
+                  <option>FL Studio</option>
+                  <option>Ableton Live</option>
+                  <option>Audacity</option>
+                  <option value="other">Phần mềm khác</option>
+                </select>
+              </label>
+              {daw === "other" && (
+                <label className="microField">
+                  Tên DAW
+                  <input
+                    maxLength={120}
+                    value={prefs.daw === "other" ? "" : prefs.daw}
+                    placeholder="Tên trên hồ sơ"
+                    onFocus={() => setEditingDaw(true)}
+                    onBlur={() => setEditingDaw(false)}
+                    onChange={(e) => setPrefs({ ...prefs, daw: e.target.value || "other" })}
+                  />
+                </label>
+              )}
+              <label className="microField">
+                Cách giải thích{" "}
+                <select
+                  value={prefs.level}
+                  onChange={(e) => {
+                    reset();
+                    setPrefs({
+                      ...prefs,
+                      level: e.target.value as Prefs["level"],
+                    });
+                  }}
+                >
+                  <option value="new">Mới học</option>
+                  <option value="basic">Đã biết cơ bản</option>
+                  <option value="deep">Đi sâu</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="tools microRow">
+              <label className="microField growField">
+                Mục tiêu buổi học
+                <input
+                  maxLength={120}
+                  value={prefs.goal}
+                  placeholder="Ví dụ · Giữ bass rõ ở loa mono"
+                  onChange={(e) => {
+                    reset();
+                    setPrefs({ ...prefs, goal: e.target.value });
+                  }}
+                />
+              </label>
+              <label className="microField">
+                Thể loại (tùy chọn)
+                <input
+                  maxLength={60}
+                  value={genre}
+                  onChange={(e) => {
+                    reset();
+                    session.current.conversation = undefined;
+                    style(e.target.value);
+                  }}
+                  placeholder={prefs.genre || "Trap / R&B"}
+                />
+              </label>
+              <label className="microCheck">
+                <input
+                  type="checkbox"
+                  checked={local}
+                  onChange={(e) => {
+                    reset();
+                    enable(e.target.checked);
+                  }}
+                />{" "}
+                <span>Dùng Ollama trên máy</span>
+              </label>
+              <label className="microCheck">
+                <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
+                <span>Thử xếp hạng MiniLM</span>
+              </label>
+            </div>
+
+            {local && (
+              <div className="tools microRow">
+                <label className="microField">Mô hình
+                  <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
+                    <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
+                  </select>
+                </label>
+                <label className="microField">Thiết bị
+                  <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
+                    <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
+                  </select>
+                </label>
+                <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
+                {device==="auto" && model.startsWith("qwen3:8b") && (
+                  <div className="modelWarning" role="status">
+                    <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
+                    <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </form>
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
         <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
@@ -661,73 +677,7 @@ export function MixCoach({
           ))}
         </div>
       )}
-      <div hidden={focus} className="coachPanels">
-        {!ear && (
-          <div className="memoryBox">
-            <CoachMemory
-              prefs={prefs}
-              openHistory={openHistory}
-              resumeLoop={(composition) => {
-                clearTurn();
-                session.current.conversation = {subject:"compose",composition};
-                void submit(undefined,"Quay lại hợp âm");
-              }}
-              change={(p) => {
-                reset();
-                setPrefs(p);
-              }}
-              forget={forget}
-            />
-          </div>
-        )}
-        {!ear && (
-          <StudioReview
-            key={scope}
-            genre={genre || prefs.genre}
-            stop={stop}
-            history={prefs.submissions}
-            add={(row) =>
-              setPrefs((p) => ({ ...p, submissions: [row, ...p.submissions] }))
-            }
-          />
-        )}
-        {file && !knowledge && (
-          <details key={"meter" + scope}>
-            <summary>Đo theo ô nhịp · tempo cố định</summary>
-            <p>
-              Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô
-              5.
-            </p>
-            <div className="tools">
-              {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
-                (key, i) => (
-                  <label key={key}>
-                    {
-                      [
-                        "BPM nốt đen",
-                        "Tử số nhịp",
-                        "Mẫu số nhịp",
-                        "Đầu ô 1 (giây)",
-                      ][i]
-                    }
-                    <input
-                      type="number"
-                      step={i === 0 || i === 3 ? "any" : 1}
-                      min={i === 3 ? 0 : 1}
-                      value={meter[key]}
-                      onChange={(e) => {
-                        reset();
-                        setMeter({ ...meter, [key]: e.target.value });
-                      }}
-                    />
-                  </label>
-                ),
-              )}
-            </div>
-          </details>
-        )}
-      </div>
-      <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 112}}>
+      <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 76}}>
         {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
       </span>
       {!ear && openKey!==undefined && <Workshops key={scope} initial={openKey} stop={stop}
@@ -745,60 +695,11 @@ export function MixCoach({
             : card);
         }} />
       )}
-      {!ear && !focus && (
-        <div className="studyPlan">
-          {turns.length > 0 && (
-            <details>
-              <summary>Lịch sử phiên · {turns.length}</summary>
-              {turns.map((t, i) => (
-                <div key={i}>
-                  <b>{t.question}</b>
-                  <p>{t.summary}</p>
-                </div>
-              ))}
-            </details>
-          )}
-          {prefs.submissions.length > 0 && (
-            <ReviewBook
-              key={scope}
-              entries={prefs.submissions}
-              lessons={lessons}
-              update={(submissions) => setPrefs((p) => ({ ...p, submissions }))}
-              plan={(review) => setPrefs((p) => ({ ...p, review }))}
-            />
-          )}
-          {stats.length > 0 && (
-            <details>
-              <summary>Lịch ôn · {stats.length} kỹ năng</summary>
-              <p>
-                Tối đa 32 lượt gần nhất. Mỗi ngày lấy lần tự đánh giá cuối cùng
-                để so sánh. Lưu hồ sơ để xem lại sau.
-              </p>
-              {stats.map((s) => (
-                <div className="scheduledLesson" key={s.name}>
-                  <p>{s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
-                    {new Date(s.due).toLocaleDateString("vi-VN")}</p>
-                  {s.days.length > 1 && <PracticeComparison key={scope} item={s} />}
-                  {s.topic && <button type="button" disabled={busy}
-                    aria-label={"Ôn ngay · " + s.label}
-                    onClick={() => { reset(); review(s.topic); }}>Ôn ngay</button>}
-                </div>
-              ))}
-              <button
-                type="button"
-                onClick={() => { review(undefined); setPrefs({ ...prefs, attempts: [] }); }}
-              >
-                Xóa lịch ôn trong phiên
-              </button>
-            </details>
-          )}
-        </div>
-      )}
       {answer && (
         <article
           ref={responsePanel}
           className={"auroraCoachReply" + (blind ? " isBlind" : "")}
-          style={{ scrollMarginTop: 112 }}
+          style={{ scrollMarginTop: 76 }}
         >
           <div className="coachMetaBar">
             <span
@@ -814,6 +715,7 @@ export function MixCoach({
               }
               aria-hidden="true"
             >
+              <i className="scopeDot" />
               {blind
                 ? "CHẾ ĐỘ NGHE MÙ"
                 : (answer.observations ?? []).length > 0
@@ -822,7 +724,7 @@ export function MixCoach({
                     ? "CẦN THÊM DỮ KIỆN"
                     : "HƯỚNG DẪN SƯ PHẠM"}
             </span>
-            <small>
+            <small className="coachModeRightPill">
               {answer.mode} {answer.model_id}
               {answer.requested_model && (
                 <small>
@@ -893,7 +795,7 @@ export function MixCoach({
               {answer.explanation && (
                 <div className="atelierEvidenceBox">
                   <small className="evidenceEyebrow" aria-hidden="true">
-                    BẰNG CHỨNG &amp; GIỚI HẠN ÂM HỌC
+                    BẰNG CHỨNG ĐO &amp; GIỚI HẠN ÂM HỌC
                   </small>
                   <p>{answer.explanation}</p>
                   {!!(answer.limitations ?? []).length && (
@@ -905,32 +807,39 @@ export function MixCoach({
               )}
               {answer.scope !== "missing" && (
                 <div className="atelierActionHeader">
-                  <small>HÀNH ĐỘNG TRONG DAW</small>
-                  {!blind && daw === "FL Studio" && (
-                    <span className="flKeycapsRow" aria-hidden="true">
-                      {/playlist|pattern|clip/i.test(answer.next_action) && (
-                        <kbd>F5</kbd>
-                      )}
-                      {/channel rack|step/i.test(answer.next_action) && (
-                        <kbd>F6</kbd>
-                      )}
-                      {/piano roll|nốt|hợp âm|velocity/i.test(
-                        answer.next_action,
-                      ) && <kbd>F7</kbd>}
-                      {/mixer|insert|eq|fader|mono|kênh/i.test(
-                        answer.next_action,
-                      ) && <kbd>F9</kbd>}
-                    </span>
-                  )}
+                  <small>
+                    HÀNH ĐỘNG TRONG {daw === "other" ? "DAW" : daw.toUpperCase()}
+                  </small>
                 </div>
               )}
-              <p className="firstAction">
-                {blind
-                  ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
-                  : answer.style_focus
-                    ? answer.mix_prompt
-                    : answer.next_action}
-              </p>
+              <div className="atelierKeycapActionRow">
+                {!blind && answer.scope !== "missing" && daw === "FL Studio" && (
+                  <span className="flKeycapsCol" aria-hidden="true">
+                    {/playlist|pattern|clip/i.test(answer.next_action) && (
+                      <kbd>F5</kbd>
+                    )}
+                    {/channel rack|step/i.test(answer.next_action) && (
+                      <kbd>F6</kbd>
+                    )}
+                    {/piano roll|nốt|hợp âm|velocity/i.test(
+                      answer.next_action,
+                    ) && <kbd>F7</kbd>}
+                    {/mixer|insert|eq|fader|mono|kênh/i.test(
+                      answer.next_action,
+                    ) && <kbd>F9</kbd>}
+                    {!/playlist|pattern|clip|channel rack|step|piano roll|nốt|hợp âm|velocity|mixer|insert|eq|fader|mono|kênh/i.test(
+                      answer.next_action,
+                    ) && <kbd>FL</kbd>}
+                  </span>
+                )}
+                <p className="firstAction">
+                  {blind
+                    ? "Nghe lần lượt A, B và X. Chọn mẫu giống X trước khi xem lời giải."
+                    : answer.style_focus
+                      ? answer.mix_prompt
+                      : answer.next_action}
+                </p>
+              </div>
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (
@@ -1179,6 +1088,121 @@ export function MixCoach({
             <Link to={"/learn/" + answer.lesson_id}>Mở bài liên quan →</Link>
           )}
         </article>
+      )}
+      <div hidden={focus} className="coachPanels">
+        {!ear && (
+          <div className="memoryBox">
+            <CoachMemory
+              prefs={prefs}
+              openHistory={openHistory}
+              resumeLoop={(composition) => {
+                clearTurn();
+                session.current.conversation = {subject:"compose",composition};
+                void submit(undefined,"Quay lại hợp âm");
+              }}
+              change={(p) => {
+                reset();
+                setPrefs(p);
+              }}
+              forget={forget}
+            />
+          </div>
+        )}
+        {!ear && (
+          <StudioReview
+            key={scope}
+            genre={genre || prefs.genre}
+            stop={stop}
+            history={prefs.submissions}
+            add={(row) =>
+              setPrefs((p) => ({ ...p, submissions: [row, ...p.submissions] }))
+            }
+          />
+        )}
+        {file && !knowledge && (
+          <details key={"meter" + scope}>
+            <summary>Đo theo ô nhịp · tempo cố định</summary>
+            <p>
+              Điền đủ bốn ô khi hỏi theo ô nhịp. Khoảng ô 3 đến 5 bao gồm cả ô
+              5.
+            </p>
+            <div className="tools">
+              {(["tempo", "beats", "beat_unit", "first_beat"] as const).map(
+                (key, i) => (
+                  <label key={key}>
+                    {
+                      [
+                        "BPM nốt đen",
+                        "Tử số nhịp",
+                        "Mẫu số nhịp",
+                        "Đầu ô 1 (giây)",
+                      ][i]
+                    }
+                    <input
+                      type="number"
+                      step={i === 0 || i === 3 ? "any" : 1}
+                      min={i === 3 ? 0 : 1}
+                      value={meter[key]}
+                      onChange={(e) => {
+                        reset();
+                        setMeter({ ...meter, [key]: e.target.value });
+                      }}
+                    />
+                  </label>
+                ),
+              )}
+            </div>
+          </details>
+        )}
+      </div>
+      {!ear && !focus && (
+        <div className="studyPlan">
+          {turns.length > 0 && (
+            <details>
+              <summary>Lịch sử phiên · {turns.length}</summary>
+              {turns.map((t, i) => (
+                <div key={i}>
+                  <b>{t.question}</b>
+                  <p>{t.summary}</p>
+                </div>
+              ))}
+            </details>
+          )}
+          {prefs.submissions.length > 0 && (
+            <ReviewBook
+              key={scope}
+              entries={prefs.submissions}
+              lessons={lessons}
+              update={(submissions) => setPrefs((p) => ({ ...p, submissions }))}
+              plan={(review) => setPrefs((p) => ({ ...p, review }))}
+            />
+          )}
+          {stats.length > 0 && (
+            <details>
+              <summary>Lịch ôn · {stats.length} kỹ năng</summary>
+              <p>
+                Tối đa 32 lượt gần nhất. Mỗi ngày lấy lần tự đánh giá cuối cùng
+                để so sánh. Lưu hồ sơ để xem lại sau.
+              </p>
+              {stats.map((s) => (
+                <div className="scheduledLesson" key={s.name}>
+                  <p>{s.label} · cần tập lại {s.repeat}/{s.count} lần · ôn{" "}
+                    {new Date(s.due).toLocaleDateString("vi-VN")}</p>
+                  {s.days.length > 1 && <PracticeComparison key={scope} item={s} />}
+                  {s.topic && <button type="button" disabled={busy}
+                    aria-label={"Ôn ngay · " + s.label}
+                    onClick={() => { reset(); review(s.topic); }}>Ôn ngay</button>}
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => { review(undefined); setPrefs({ ...prefs, attempts: [] }); }}
+              >
+                Xóa lịch ôn trong phiên
+              </button>
+            </details>
+          )}
+        </div>
       )}
       {file && !knowledge && (
         <details

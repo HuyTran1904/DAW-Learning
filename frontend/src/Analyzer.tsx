@@ -110,13 +110,15 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
       .catch(() => say("Trình duyệt không phát được định dạng này."));
   }
   return (
-    <>
-      <Link to="/studio">← Studio</Link>
-      <h1 className="studioTitle">Phân tích âm thanh</h1>
-      <p>
-        WAV, FLAC hoặc MP3 được hỗ trợ trên máy · tối đa 96 MiB, 300 giây. Tệp
-        dài được đo theo đoạn. Âm thanh ở lại trên máy.
-      </p>
+    <div className="atelierAnalyzePage">
+      <div className="atelierAnalyzeTopStrip">
+        <Link className="backPillLink" to="/studio">← Studio</Link>
+        <h1 className="studioTitle">Phân tích âm thanh</h1>
+        <p className="analyzeSpecSub">
+          WAV, FLAC hoặc MP3 trên máy · tối đa 96 MiB, 300 giây · Âm thanh ở lại 100% cục bộ.
+        </p>
+      </div>
+
       <div className="atelierAnalyzeDesk">
         <div className="atelierInspectorCol">
           <fieldset
@@ -140,9 +142,16 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
             }}
           >
             <label className="atelierDropZoneLabel">
-              <span className="dropIconBox" aria-hidden="true">↑</span>
-              <span>Chọn âm thanh · hoặc kéo thả WAV / FLAC vào đây</span>
+              <span className="dropTrayGlyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 15V4" />
+                  <path d="m7 9 5-5 5 5" />
+                  <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
+                </svg>
+              </span>
+              <span className="dropPrimaryCopy">Kéo thả tệp WAV / FLAC vào đây</span>
               <input
+                className="srOnlyFile"
                 aria-label="Chọn âm thanh"
                 ref={input}
                 type="file"
@@ -163,57 +172,83 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
                 }}
               />
             </label>
+
+            <div className="atelierDropStatusBar">
+              <span className="dropFileStatusText" aria-hidden="true">
+                {file
+                  ? `Đang phân tích: ${file.name} · ${data ? data.format : `${(file.size / (1024 * 1024)).toFixed(2)} MiB`}`
+                  : "Đang phân tích: Chưa chọn tệp · WAV / FLAC / MP3 ≤ 96 MiB"}
+              </span>
+              <div className="dropBarActions">
+                {file && (
+                  <>
+                    <button className="cta compactMeasureCta" onClick={() => measure("full")}>
+                      Đo âm thanh
+                    </button>
+                    <button className="compactMeasureBtn" onClick={() => measure("end")}>
+                      Đo 10 giây cuối
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="changeFileBtn"
+                  onClick={() => input.current?.click()}
+                >
+                  Đổi tệp
+                </button>
+              </div>
+            </div>
+
             {file && (
-              <>
-                <div className="activeFileBar" aria-hidden="true">
-                  <span>Đang chọn: {file.name}</span>
-                  <small>{(file.size / (1024 * 1024)).toFixed(2)} MiB</small>
-                </div>
-                <div className="tools">
-                  <button onClick={() => measure("full")}>Đo âm thanh</button>
-                  <button onClick={() => measure("end")}>Đo 10 giây cuối</button>
-                </div>
-                <div className="tools">
-                  <label>
-                    Từ giây
-                    <input
-                      type="number"
-                      min={0}
-                      step={0.1}
-                      value={start}
-                      onChange={(e) => {
-                        selectRange(true);
-                        say("Chọn Đo đoạn để dùng mốc mới.");
-                        renew((n) => n + 1);
-                        audio.current?.pause();
-                        set(undefined);
-                        at(+e.target.value);
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Độ dài (giây)
-                    <input
-                      type="number"
-                      min={0.5}
-                      step={0.5}
-                      value={length}
-                      onChange={(e) => {
-                        selectRange(true);
-                        say("Chọn Đo đoạn để dùng mốc mới.");
-                        renew((n) => n + 1);
-                        audio.current?.pause();
-                        set(undefined);
-                        duration(+e.target.value);
-                      }}
-                    />
-                  </label>
-                  <button onClick={() => measure("range")}>Đo đoạn</button>
-                </div>
-              </>
+              <div className="tools measureRangeRow">
+                <label>
+                  <span>Từ giây</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={0.1}
+                    value={start}
+                    onChange={(e) => {
+                      selectRange(true);
+                      say("Chọn Đo đoạn để dùng mốc mới.");
+                      renew((n) => n + 1);
+                      audio.current?.pause();
+                      set(undefined);
+                      at(+e.target.value);
+                    }}
+                  />
+                </label>
+                <label>
+                  <span>Độ dài (giây)</span>
+                  <input
+                    type="number"
+                    min={0.5}
+                    step={0.5}
+                    value={length}
+                    onChange={(e) => {
+                      selectRange(true);
+                      say("Chọn Đo đoạn để dùng mốc mới.");
+                      renew((n) => n + 1);
+                      audio.current?.pause();
+                      set(undefined);
+                      duration(+e.target.value);
+                    }}
+                  />
+                </label>
+                <button className="compactMeasureBtn" onClick={() => measure("range")}>
+                  Đo đoạn
+                </button>
+              </div>
             )}
           </fieldset>
-          <p role="status">{status}</p>
+
+          {status ? (
+            <p className="analyzeStatusBanner" role="status">{status}</p>
+          ) : (
+            <p className="srOnlyStatus" role="status">{status}</p>
+          )}
+
           {busy && !status.includes("lưu") && (
             <button
               onClick={() => {
@@ -241,18 +276,20 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
           )}
           {data ? (
             <>
-              <b>
-                {data.format} · {data.start.toFixed(3)}–
-                {(data.start + data.duration).toFixed(3)} s /{" "}
-                {data.total.toFixed(3)} s
-              </b>
-              <div className="tools">
-                <button onClick={play}>Nghe đoạn đã đo</button>
-                <button onClick={() => audio.current?.pause()}>Dừng</button>
+              <div className="measuredClipStrip">
+                <b>
+                  {data.format} · {data.start.toFixed(3)}–
+                  {(data.start + data.duration).toFixed(3)} s /{" "}
+                  {data.total.toFixed(3)} s
+                </b>
+                <div className="tools">
+                  <button onClick={play}>Nghe đoạn đã đo</button>
+                  <button onClick={() => audio.current?.pause()}>Dừng</button>
+                </div>
               </div>
-              <MeterBridge values={data.metrics} />
+              <MeterBridge values={data.metrics} compactLabels />
               <AudioCharts data={data} />
-              <section>
+              <section className="atelierAnalysisSummaryCard">
                 <h3>{data.title}</h3>
                 <p>{data.evidence}</p>
                 <p>{data.limitation}</p>
@@ -261,36 +298,39 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
                   {data.loudness} LUFS của một đoạn không đại diện toàn bài.
                 </small>
               </section>
-              <section>
-                <h3>Lưu số đo</h3>
+              <section className="atelierSaveVersionCard">
+                <div className="saveCardHead">
+                  <h3>Lưu số đo</h3>
+                  <Link to="/studio/history">Lịch sử dự án →</Link>
+                </div>
                 <p>
                   Thư viện giữ tên, số đo và mã kiểm tra tín hiệu. Không lưu tệp
                   âm thanh.
                 </p>
-                <label>
-                  Tên dự án
-                  <input
-                    value={project}
-                    maxLength={100}
-                    onChange={(e) => name(e.target.value)}
-                  />
-                </label>
-                <label>
-                  Phiên bản
-                  <input
-                    value={version}
-                    maxLength={100}
-                    onChange={(e) => take(e.target.value)}
-                  />
-                </label>
-                <button
-                  disabled={busy || !project.trim() || !version.trim()}
-                  onClick={() => measure("save")}
-                >
-                  Lưu phiên bản
-                </button>
-                <p>{status}</p>
-                <Link to="/studio/history">Lịch sử dự án →</Link>
+                <div className="saveVersionRow">
+                  <label>
+                    Tên dự án
+                    <input
+                      value={project}
+                      maxLength={100}
+                      onChange={(e) => name(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Phiên bản
+                    <input
+                      value={version}
+                      maxLength={100}
+                      onChange={(e) => take(e.target.value)}
+                    />
+                  </label>
+                  <button
+                    disabled={busy || !project.trim() || !version.trim()}
+                    onClick={() => measure("save")}
+                  >
+                    Lưu phiên bản
+                  </button>
+                </div>
               </section>
             </>
           ) : (
@@ -310,9 +350,10 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
           />
         </div>
       </div>
-    </>
+    </div>
   );
 }
+
 export function History({ latest = false }: { latest?: boolean }) {
   const [items, set] = useState<Version[]>(),
     [params, change] = useSearchParams(),

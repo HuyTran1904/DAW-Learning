@@ -99,5 +99,11 @@ describe("Hybrid Aurora UI components", () => {
     expect(view.getByText(/Δ 1.000/)).toBeTruthy();
     expect(view.getByLabelText("Phổ Welch")).toBeTruthy();
     expect(view.getByText("Mid / Vocal")).toBeTruthy();
+
+    const compact = render(<MeterBridge values={sample.metrics} compactLabels />);
+    expect(compact.getByText("SAMPLE PEAK")).toBeTruthy();
+    expect(compact.getByText("-1.3 dBFS")).toBeTruthy();
+    expect(compact.getByText("INTEGRATED")).toBeTruthy();
+    expect(compact.getByText("-14.2 LUFS")).toBeTruthy();
   });
 });
