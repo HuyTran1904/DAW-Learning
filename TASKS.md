@@ -1649,3 +1649,7 @@ Lượt pytest -q --tb=short full1 3680 đạt, full2 3697 đạt, mỗi lượt
 ## 11.5 · mục lục và PC · từ 53ae1ca
 
 Edge headless accept11 237 đạt, 1 trượt ở Z01.02, 0 bỏ qua. Sửa vì nhóm đã mở và phục hồi tìm kiếm khi bấm Tự làm nhạc. npm run build, Edge coach11.spec 5/5, selfstudy.spec 4/4 gồm 350/350 lượt mở bằng bàn phím, xác nhận focus khi trở về và 35 ảnh cuối học phần. Các ca tích hợp 243/243 đã qua khi tính cả kiểm lại theo nhóm. Không tính 696 ca Depth và Solo vào số trên. full3 đạt 3703 ca, 2 cảnh báo, 0 trượt, 0 bỏ qua. Kiểm package pytest test_release_windows và test_install đạt 14/14 sau khi thêm tài liệu và tools.live11 vào danh sách tệp cho phép. Tiếp theo đóng gói, xem kết quả full-final và Edge theo nhóm.
+
+## 11.5 · xác nhận bản dựng · từ 1c1e753
+
+Các lệnh pytest -q --tb=short đạt 3704/3704 (hai cảnh báo), Edge test:e2e:pc -- --workers=1 nhóm focus-final đạt 40/40, kit-final kiểm SHA-256 và install.cmd --no-pause đạt 72/72 (một cảnh báo). Không trượt hoặc bỏ qua trong ba lượt này. Đã khởi chạy depth91.spec trong .local-grading/v11/depth-final, 350 Depth và 346 Solo. Đợi kết quả, thử Edge trên gói cài riêng. Cờ live chưa bật, không gửi Google.
