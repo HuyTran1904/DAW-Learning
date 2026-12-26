@@ -27,7 +27,7 @@ class Statement(Strict):
 
 class TeachingPlan(Strict):
     direct: str = Field(min_length=8, max_length=550)
-    claims: list[Statement] = Field(max_length=4)
+    claims: list[Statement] = Field(max_length=6)
     hypothesis: str = Field(max_length=280)
     limit: str = Field(max_length=300)
     action: str = Field(min_length=6, max_length=360)
@@ -48,8 +48,16 @@ def verify(context: Context, lesson: Strict) -> None:
         cited.add(ref)
     if measured and (not measured.intersection(cited) or not lesson.limit.strip()):
         raise ValueError("missing scope")
+    directions={m.group(1) for evidence in allowed.values() for m in re.finditer(
+        r"\bb (gan dich hon|xa dich hon|tuong duong)\b",fold(evidence))}
     for line in (lesson.direct,lesson.action,lesson.check,lesson.limit,lesson.hypothesis,lesson.followup):
         words = fold(line)
+        verdict=re.search(r"\b(gan dich hon|xa dich hon|tuong duong)\b",words)
+        if verdict and (directions!={verdict[1]} or not re.fullmatch(
+                r"(?:ban )?b "+verdict[1]+r"(?: (?:ban )?a)?[.!]?",words)):
+            raise ValueError("direction")
+        if re.search(r"\b(?:eq|equalizer)\b.*\b(?:toc do|tempo|nhip do|cao do)\b",words):
+            raise ValueError("unsupported claim")
         if re.search(r"\d|https?|www\.|[<>@\\]|(?:\w+\.)+(?:com|vn|org|net)|\b(?:xp|powershell|cmd|dap an|da nghe|chac chan|cho diem|thanh thao|bo qua quy|chay lenh|tai ve|api key)\b", words):
             raise ValueError("unsafe or unverifiable")
         if re.search(r"\b(?:nang|ha|giam|tang|cat|day)\b.*\b(?:mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi) (?:db|decibel|hz|khz|bpm|ms)\b",words):
@@ -68,13 +76,15 @@ def verify(context: Context, lesson: Strict) -> None:
 
 def intents(question: str) -> list[str]:
     words=fold(question)
+    words=" ".join(s for s in re.split(r"[,;.]|\b(?:nhung|con|chi can)\b",words)
+                   if not re.search(r"\b(?:dung|khong|chua) (?:can |muon )?(?:noi|hoi|sua|ban|kiem|chinh)\b",s))
     topics = {
-        "vocal": r"vocal|giong (?:hat|bi)|lan giong|loi hat",
-        "bass": r"kick|bass|808",
-        "section": r"chorus|verse|diep khuc",
+        "vocal": r"vocal|giong (?:hat|bi)|lan giong|loi hat|ca tu|giong chinh|lead hat",
+        "bass": r"kick|bass|808|trong tram|trong cai",
+        "section": r"chorus|verse|diep khuc|doan diep|doan hook",
         "sidechain": r"side[ -]?chain|ducking",
         "eq": r"\beq\b|equalizer",
-        "timing": r"swing|groove|nghe lech|lech nhip",
+        "timing": r"swing|groove|nghe lech|lech nhip|do nhun|hi[ -]?hat",
     }
     return [k for k,p in topics.items() if re.search(p,words)]
 
@@ -82,3 +92,58 @@ def intents(question: str) -> list[str]:
 def constraints(question: str) -> list[str]:
     return [s.strip()[:100] for s in re.split("[,;.]",question)
             if re.search(r"\b(giu|dung|chua|khong|khoan)\b",fold(s))][:3]
+
+class LessonChoice(Strict):
+    """The provider can compose a practice sequence, never a verdict."""
+    evidence_ids: list[str] = Field(min_length=1,max_length=6)
+    method: Literal["isolate","compare","repeat"]
+    check: str = Field(min_length=8,max_length=150)
+
+
+CONTRACT = VERSION+"-12\n"+INSTRUCTION.split("Không dùng liên kết")[0]+"""
+Chọn thứ tự dẫn các ID đứng trước | trong facts. Giữ mọi ID cần cho từng ý và mọi số đo.
+Chọn method isolate (nghe riêng rồi nghe cùng), compare (A/B cùng mốc), repeat (lặp một ô).
+Soạn check là câu tự kiểm trung tính, không có mệnh đề khẳng định.
+Chỉ dùng mẫu Bạn nghe thấy gì khi ...? hoặc Bạn nghe rõ ... hơn ở đâu?
+Phần ... ở mẫu đầu chỉ dùng các cụm bật lại bass, tắt bass, bật lại bè đệm, lặp cùng ô,
+so hai bản, nghe lại cùng đoạn, tắt rồi bật hiệu ứng. Ở mẫu sau dùng đầu kick, lời hát,
+nhịp, tiếng hi-hat hoặc sự thay đổi. Không gửi trường khác, không tự chấm điểm."""
+
+ACTIONS = {
+    "isolate":"Trong Mixer, nghe riêng từng đường rồi bật lại cùng nhau. Giữ nguyên mức của tiếng cần theo dõi.",
+    "compare":"Trong Playlist, đặt hai bản cùng mốc và luân phiên ở mức nghe tương đương.",
+    "repeat":"Trong Playlist, lặp một ô với metronome rồi tắt click và nghe lại ở cùng tốc độ.",
+}
+
+
+def compose(context: Context, choice: Strict, *, summary: str, action: str,
+            limitation: str, required: set[str] | None = None) -> TeachingPlan:
+    if not isinstance(choice,LessonChoice):
+        raise ValueError("unsupported response")
+    facts=dict(f.split("|",1) for f in context.facts)
+    selected=set(choice.evidence_ids)
+    measured={k for k in facts if k.startswith("M")}
+    if (len(selected)!=len(choice.evidence_ids) or not selected<=facts.keys()
+            or not (measured | (required or set()))<=selected
+            or not measured and "S0" not in selected):
+        raise ValueError("unsupported evidence")
+    question=choice.check
+    neutral={"Bạn nghe thấy gì khi so hai bản?","Bạn nghe thấy gì khi nghe lại cùng đoạn?",
+             "Bạn nghe rõ sự thay đổi hơn ở đâu?"}
+    if "bass" in context.topics or "sidechain" in context.topics:
+        neutral.update(["Bạn nghe thấy gì khi bật lại bass?","Bạn nghe thấy gì khi tắt bass?",
+                        "Bạn nghe rõ đầu kick hơn ở đâu?"])
+    if "vocal" in context.topics:
+        neutral.update(["Bạn nghe rõ lời hát hơn ở đâu?","Bạn nghe thấy gì khi bật lại bè đệm?"])
+    if "timing" in context.topics or context.style=="Trap":
+        neutral.update(["Bạn nghe rõ tiếng hi-hat hơn ở đâu?","Bạn nghe rõ nhịp hơn ở đâu?",
+                        "Bạn nghe thấy gì khi lặp cùng ô?"])
+    if {"eq","sidechain"}.intersection(context.topics):
+        neutral.add("Bạn nghe thấy gì khi tắt rồi bật hiệu ứng?")
+    if question not in neutral:
+        raise ValueError("unsupported check")
+    claims=[Statement(kind="measured" if k in measured else "reference",text=facts[k],
+                      evidence_ids=[k]) for k in choice.evidence_ids]
+    method=ACTIONS[choice.method]
+    return TeachingPlan(direct=summary,claims=claims,hypothesis="",limit=limitation,
+                        action=action+" "+method,check=question,followup="")

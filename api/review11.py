@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from fastapi import Request
 
 from coach.gemini11 import Action, Context, generate
-from coach.teaching11 import INSTRUCTION, VERSION, TeachingPlan, verify
+from coach.teaching11 import CONTRACT, LessonChoice, compose
 
 if TYPE_CHECKING:
     from .studies75 import Report75
@@ -12,12 +12,18 @@ if TYPE_CHECKING:
 
 async def explain(request: Request, report: "Report75 | ReviewResult", context: Context) -> None:
     action=Action.model_validate_json(request.headers["x-coach-action"])
-    audit,lesson=await generate(request.app.state.library11,action,context,response=TeachingPlan,
-        instruction=VERSION+"\n"+INSTRUCTION,validate=lambda l:verify(context,l),
+    plan=None
+    def validate(choice: LessonChoice) -> None:
+        nonlocal plan
+        plan=compose(context,choice,summary=context.facts[0].partition("|")[2],
+            action=getattr(report,"advice","") or getattr(report,"action",""),
+            limitation=context.constraints[0][:300])
+    audit,lesson=await generate(request.app.state.library11,action,context,response=LessonChoice,
+        instruction=CONTRACT,validate=validate,
         disconnected=request.is_disconnected)
     report.cloud=audit
-    if isinstance(lesson,TeachingPlan):
-        report.lesson11=lesson
+    if isinstance(lesson,LessonChoice) and plan:
+        report.lesson11=plan
 
 
 async def study(request: Request, report: "Report75", selected: str, why: bool, swing: bool) -> None:
@@ -27,17 +33,13 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
         report.advice="Giữ bản nhún, so hi-hat với bản thẳng ở cùng tốc độ. Kiểm riêng nhát thiếu hoặc thừa trước khi dời nốt."
     if not request.headers.get("x-coach-action"):
         return
-    metric=f"{row.id} · ô {row.bar} · lệch so với đích A {row.a:+} {row.unit}"
-    if row.b is not None:
-        metric+=f", B {row.b:+} {row.unit}"
+    assert row.metric is not None
+    metric=row.metric.describe(report.revision)
     constraints=[report.limit[:340]]
     if request.headers.get("x-share-repeat")=="1":
         constraints.append("Học viên báo đã gặp lại vị trí này, cần thử lại độc lập.")
     if row.b is not None:
-        change=abs(row.b)-abs(row.a)
-        status="gần đích hơn" if change<0 else "xa đích hơn" if change>0 else "cùng độ lệch tuyệt đối"
-        metric+=f" · B {status}"
-        if any(abs(r.b)>abs(r.a) for r in report.findings if r.id!=selected and r.b is not None):
+        if any(r.direction=="farther" for r in report.findings if r.id!=selected):
             constraints.append("Có vị trí khác xa đích hơn. Không suy rộng thay đổi này cho toàn bài.")
     await explain(request,report,Context(question="Vì sao ở vị trí này?" if why else "Nên thử gì trước?",
         style={"hats":"Trap","voices":"Pop R&B","hook":"Modern Pop"}[report.kind],

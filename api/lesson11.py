@@ -7,7 +7,7 @@ import os
 from fastapi import Request
 from coach import knowledge as kb
 from coach.gemini11 import Audit, Context, generate
-from coach.teaching11 import TeachingPlan, INSTRUCTION, VERSION, constraints, intents, verify
+from coach.teaching11 import LessonChoice, CONTRACT, compose, constraints, intents
 from coach.intent import fold
 from .mix_coach import Question, Advice
 from .lesson_plan import private_text
@@ -15,6 +15,7 @@ from .lesson_plan import private_text
 
 def teach_offline(q: Question, a: Advice, root: Path) -> None:
     from .coaching import source
+    from .turn36 import Conversation
     topics = intents(q.question)
     words = fold(q.question)
     if a.routing=="restricted":
@@ -43,34 +44,40 @@ def teach_offline(q: Question, a: Advice, root: Path) -> None:
             or q.previous and q.question=="ôn kiến thức" or a.choices or a.first_song
             or re.search(r"\b(?:ableton|audacity|reaper|logic pro|cubase|cham diem|may db|bao nhieu (?:db|hz|diem)|fl(?: studio)? 20\d\d)\b",words)):
         return
+    follow=bool(q.conversation and q.conversation.pending and re.search(
+        r"\b(?:con (?:phan|y|cai|van de)|tiep theo|tiep tuc|roi sao)\b",words))
+    queue=list(q.conversation.pending) if follow and q.conversation else []
+    if follow:
+        topics=[queue.pop(0)]
     refs: list[str] = []
-    if "sidechain" in topics and re.search(r"la gi|nghia|hoat dong|dung de",words):
+    if "sidechain" in topics and re.search(r"la gi|nghia|hoat dong|dung|cach|the nao|lam sao|lam the|ket noi|kich hoat",words):
         refs=["fl-duck"]
         direct="Nén sidechain dùng mức của một tín hiệu để điều khiển độ nén trên tín hiệu khác."
         explain="Ví dụ kick là nguồn kích hoạt. Đặt máy nén trên bass để bass lùi lúc kick đánh rồi trở lại giữa hai cú."
         action="Trong Mixer, gửi kick bằng Sidechain to this track tới bass. Trong Fruity Limiter của bass, chọn COMP và chọn kick làm SIDECHAIN."
         check="Tắt rồi bật nén ở cùng mức nghe. Bass có trở lại trước cú kick kế tiếp không?"
-    elif "vocal" in topics and re.search(r"chim|lan|lap|mo|nho",words):
+    elif "vocal" in topics and (follow or re.search(r"chim|lan|lap|mo|nho|kho nghe|khong ro|che|duoi|chut|nuot|mat loi|yeu",words)):
         refs=["fl-mixer","pop-bvs"]
         direct="Kiểm mức giọng trước khi chỉnh EQ. Giọng nhỏ và giọng bị nhạc cụ che có thể nghe khá giống nhau."
         explain="EQ tăng hoặc giảm từng vùng tần số. Nếu lời chỉ mờ khi bật một bè, hãy thử giảm nhẹ vùng cạnh tranh trên bè đó."
         action="Lặp câu khó nghe trong Playlist. Giữ giọng cố định, hạ từng bè đệm một trong Mixer."
         check="Cân mức nghe A và B ở cùng câu. Lời rõ hơn mà giọng vẫn tự nhiên không?"
-        if "section" in topics:
+        if "section" in topics and "bass" in topics:
             refs.append("pop-verse")
+            queue=["vocal","bass"]
             direct="So chorus với verse trước. Chênh mức giữa hai đoạn có thể làm bạn đánh giá sai cả giọng lẫn kick."
             action="Đánh dấu đoạn cuối verse và đầu chorus. So ở mức gốc rồi cân mức nghe tạm trên bản sao."
             explain="Sau đó kiểm lời hát với từng bè đệm, rồi tắt và bật bass để nghe đầu kick. Mỗi lần chỉ đổi một yếu tố."
         if "bass" in topics:
             refs.append("trap-potila")
             check+=" So thêm độ rõ của kick khi bass vào, giữ nguyên mốc phát."
-    elif "eq" in topics and re.fullmatch(r"(?:cho (?:minh|em) hoi )?(?:eq|equalizer) (?:la gi|dung de lam gi)[ ?!.]*",words):
+    elif "eq" in topics and re.search(r"\b(?:eq|equalizer) (?:la (?:cai )?gi|la sao|nghia la gi|dung (?:de )?lam gi)\b",words):
         refs=["fl-peq2"]
         direct="EQ là bộ cân bằng âm sắc. Nó tăng hoặc giảm một vùng tần số mà không cần đổi mức toàn bộ âm thanh."
         explain="Ví dụ giảm phần trầm của tiếng đàn có thể giúp bạn nghe phần thân tiếng mỏng đi."
         action="Mở Fruity Parametric EQ 2 trên Insert của đàn, lặp một câu và hạ nhẹ một vùng trầm."
         check="Bật và tắt EQ ở mức nghe tương đương. Bạn nghe phần nào thay đổi khi cả ban nhạc cùng chơi?"
-    elif "bass" in topics and re.search(r"kick",words) and re.search(r"bass|808",words) and re.search(r"che|lap|lan",words):
+    elif "bass" in topics and (follow or re.search(r"kick|trong tram",words) and re.search(r"bass|808",words) and re.search(r"che|lap|lan|tat|mute|ro hon|mat|mo|chim",words)):
         refs=["trap-potila","fl-mixer"]
         direct="Chưa có stem kick và bass riêng nên chưa thể xác nhận hai tiếng che nhau."
         explain="Nếu đầu kick chỉ mất rõ khi bass vào, che lấp là một giả thuyết cần thử."
@@ -84,6 +91,9 @@ def teach_offline(q: Question, a: Advice, root: Path) -> None:
         return
     if not set(refs).issubset({r["id"] for r in rows}):
         return
+    if queue or follow:
+        a.conversation=Conversation(pending=queue)
+    rows.sort(key=lambda r:refs.index(r["id"]))
     a.sources=[source(r) for r in rows[:4]]
     a.index_version=generation
     # A new chapter must not inherit the old review key from the first FTS hit.
@@ -151,14 +161,21 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     style={"r&b":"Pop R&B","pop r&b":"Pop R&B","modern pop":"Modern Pop","trap":"Trap"}.get(q.genre.strip().lower(),"")
     context=Context(question=q.question, goal=q.goal, level=q.level, topics=intents(q.question),
                     style=style,facts=facts, constraints=limits,revision=rev)
-    def validate(lesson: TeachingPlan) -> None:
-        verify(context,lesson)
+    if not facts:
+        a.cloud.reason="no_evidence"
+        return a
+    plan=None
+    def validate(lesson: LessonChoice) -> None:
+        nonlocal plan
+        plan=compose(context,lesson,summary=a.summary,action=a.next_action,
+                     limitation=next(iter(a.limitations),"Chưa đo bài của bạn."),
+                     required={f"S{i}" for i in range(min(len(notes),len(context.topics)))})
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
-    audit,lesson=await generate(library,q.cloud,context,instruction=VERSION+"\n"+INSTRUCTION,
-                                response=TeachingPlan,validate=validate,disconnected=request.is_disconnected)
+    audit,lesson=await generate(library,q.cloud,context,instruction=CONTRACT,
+                                response=LessonChoice,validate=validate,disconnected=request.is_disconnected)
     a.cloud=audit
-    if isinstance(lesson,TeachingPlan):
-        a.lesson11=lesson
+    if isinstance(lesson,LessonChoice) and plan:
+        a.lesson11=plan
         a.mode="Gemini" if audit.status=="applied" else "Mô phỏng"
     return a

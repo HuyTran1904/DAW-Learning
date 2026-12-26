@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 export type Settings = {
   provider: "offline"|"ollama"|"gemini";
-  limit:number; spent:number; estimate:number; pending:number; warning:boolean;
+  limit:number; measured:number; held:number; available:number; spent:number; estimate:number; pending:number; warning:boolean;
   configured:boolean; model:string; epoch:string;
 };
 import type {Audit, TeachingPlan as Lesson} from "./models";
@@ -40,8 +40,9 @@ export function Receipt({audit:a}:{audit:Audit}){
     unavailable:"Không mở được dữ liệu trên máy.",disabled:"Kết nối bị tắt.",
   };
   return <details className="inference">
-    <summary>{a.status==="applied"?"Gemini · Đã xác thực":a.status==="simulated"?"Mô phỏng":
+    <summary>{a.status==="applied"?"Gemini đã soạn hướng dẫn":a.status==="simulated"?"Mô phỏng":
       "Ngoại tuyến · "+(reason[a.reason??""]||"Không xác minh được phản hồi.")}</summary>
+    {a.status==="applied"&&<small>Ứng dụng đã đối chiếu trường sử dụng. Chưa có giáo viên thẩm định.</small>}
     <p>{a.received||a.requested} · {a.calls} lượt · {a.elapsed_ms} ms · {a.input_tokens} token vào · {a.output_tokens} ra · {a.thoughts} suy luận</p>
     <p>{a.held?"Đang dự phòng":"Ước tính"} {(a.usd??0).toFixed(6)} USD · {a.reason}</p>
     {a.applied?.length?<p>Đã dùng · {a.applied.join(", ")}</p>:null}
@@ -86,7 +87,7 @@ export function CoachSettings(){
       <button key={provider} disabled={busy} aria-pressed={provider===s.provider}
         onClick={()=>void apply({...s,provider})}>{["Ngoại tuyến","Ollama","Đồng ý dùng Gemini"][i]}</button>)}</div>
     <p>{s.limit<s.spent+s.estimate?<strong>Không đủ hạn mức cho lượt mới. Bạn vẫn có thể học ngoại tuyến. </strong>:
-        s.warning && <strong>Đã dùng từ 80% hạn mức. </strong>}{s.spent.toFixed(5)} USD tháng này · {s.pending} lượt chờ đối soát. Ước tính riêng của ứng dụng có thể khác hóa đơn Google.</p>
+        s.warning && <strong>Đã dùng từ 80% hạn mức. </strong>}Theo usage {s.measured.toFixed(5)} USD · đang giữ {s.held.toFixed(5)} USD ({s.pending} lượt) · còn {s.available.toFixed(5)} USD tháng này. Ước tính riêng của ứng dụng có thể khác hóa đơn Google.</p>
     <div className="tools">
       <label>Hạn mức USD/tháng <input type="number" min="0" max="100" step="0.01" value={s.limit}
         disabled={busy} onChange={e=>set({...s,limit:Number(e.target.value)})}/></label>

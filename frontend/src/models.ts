@@ -86,6 +86,7 @@ export type Audit = {
   thoughts?: number;
   usd?: number;
   held?: boolean;
+  http_status?: number | null;
 };
 export type Award = {
   day: string;
@@ -235,6 +236,7 @@ export type Composition = {
   tempo?: number;
 };
 export type Conversation = {
+  pending?: Array<"vocal" | "bass" | "section" | "timing">;
   focus?: number;
   revision?: string;
   undo?: Composition | null;
@@ -388,6 +390,8 @@ export type Finding = {
   unit: string;
   detail: string;
   check: string;
+  direction?: "closer" | "farther" | "equal" | "unknown";
+  metric?: MetricPair | null;
 };
 export type Foundation = {
   id: string;
@@ -498,6 +502,19 @@ export type Measure = {
 export type Metric = {
   name: string;
   value: number | null;
+};
+export type MetricPair = {
+  id: string;
+  finding: string;
+  region: string;
+  revision: string;
+  criterion: string;
+  unit: string;
+  a: number;
+  b?: number | null;
+  rule?: "target" | "range" | "higher" | "lower" | "describe";
+  target?: number | null;
+  upper?: number | null;
 };
 export type Milestone = {
   mark: "new" | "read" | "tried" | "submitted" | "checked" | "skipped";

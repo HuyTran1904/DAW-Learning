@@ -758,6 +758,9 @@ export function MixCoach({
               )}
             </small>
           </div>
+          {!blind&&!!answer.conversation?.pending?.length&&<p>Còn lại · {answer.conversation.pending.map(t=>({
+            vocal:"độ rõ lời hát",bass:"kick và bass",timing:"độ nhún",section:"chênh lệch giữa các đoạn"
+          })[t]).join(" · ")} <button type="button" disabled={busy} onClick={()=>void submit(undefined,"Còn phần kia thì sao?")}>Tiếp tục ý sau</button></p>}
           {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
           {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
             <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}

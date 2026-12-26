@@ -7,6 +7,7 @@ import mido
 from pydantic import BaseModel
 from .practice_score import Note,Score
 from .style66 import pair
+from .evidence12 import MetricPair, Direction
 from .onsets import align, describe
 
 Goal=Literal["voices","hats","hook"]
@@ -24,6 +25,14 @@ class Finding(BaseModel):
     unit:str
     detail:str
     check:str
+    direction:Direction="unknown"
+    metric:MetricPair|None=None
+
+    def bind(self,kind:Goal,revision:str,expressive:bool=False)->None:
+        self.metric=MetricPair(id=kind+"."+self.id,finding=self.id,region=f"ô {self.bar}",
+            revision=revision,criterion=GOOD[kind],unit=self.unit,a=self.a,b=self.b,
+            target=0,rule="describe" if expressive else "target")
+        self.direction=self.metric.direction(revision=revision,unit=self.unit)
 
 
 def references(kind:Goal)->tuple[Score,Score]:

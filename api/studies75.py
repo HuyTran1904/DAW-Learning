@@ -73,6 +73,8 @@ def assess(kind:Goal,left:bytes,right:bytes)->Report75:
              for i in range(1,5)]
     priority=max(findings,key=lambda m:abs(m.b if m.b is not None else m.a))
     revision=sha256(kind.encode()+len(left).to_bytes(4,"big")+left+right).hexdigest()[:20]
+    for row in findings:
+        row.bind(kind,revision)
     # A new comparison is not necessarily a new performance. Ignore file
     # metadata and changes to A when the same B is assessed again.
     events = tuple((n.tick,n.length,n.channel,n.pitch,n.velocity) for n in (b or a))
@@ -109,6 +111,9 @@ async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=Fa
         from coach.review76 import explain_here
         report.advice = explain_here(kind,item)
         report.inference = Inference(task="review",revision=report.revision,requested="")
+        if swing and report.kind=="hats":
+            for row in report.findings:
+                row.bind(kind,report.revision,True)
         if not local:
             await study(request,report,item.id,True,swing)
         return report
@@ -123,6 +128,9 @@ async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=Fa
         report=await run_in_threadpool(feedback,kind,body[:size],body[size:],local,why,client)
         monitor.cancel()
         await asyncio.gather(monitor,return_exceptions=True)
+        if swing and report.kind=="hats":
+            for row in report.findings:
+                row.bind(kind,report.revision,True)
         if not local:
             await study(request,report,report.priority,why,swing)
         return report

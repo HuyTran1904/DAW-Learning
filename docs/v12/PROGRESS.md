@@ -1,0 +1,5 @@
+# Nhật ký 12 · feature/daw-learning-12-agentic-coach-pc
+
+## 11.5.1 · từ 96f7352
+
+PASS hồi quy từ HEAD 96f73524, origin/feature/daw-learning-11-gemini-coach-pc cùng SHA. Chạy nguyên phụ lục tests/test_followup115.py 2 đạt 7 trượt trước sửa (before/result.log). EQ sai với nguồn đúng lọt qua MockTransport. Sửa biên xuất thành LessonChoice, quy tắc khoảng, đích, chiều và chỉ mô tả, xử lý câu tư vấn, hàng chờ chủ đề và sổ đối soát. Cập nhật test hợp đồng theo schema mới. pytest nhóm followup115, gemini11, v11, graph11, negation641, context70, policy69, clap68, rubric75, review76 đạt 159/159 gồm phụ lục 9/9 và phục hồi sổ trên bản sao. Build và Edge --workers=1 coach12 coach11 cloud11 studies75 negation641 22/22, 0 bỏ qua. Log và ảnh .local-grading/v12/a4 và pc115. Live BLOCKED vì chủ máy chưa bật cờ. Tiếp theo runner riêng và sổ dùng chung. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

@@ -129,6 +129,24 @@ def needs_classifier(raw: str) -> bool:
     return bool(MUSICAL_CUE.search(text) and not LESSON_ONLY.search(text))
 
 
+def clause_intent(text: str) -> str:
+    """Classify the relation between a speech act and an edit, independent of filler words."""
+    tokens=text.split()
+    if not tokens:
+        return "other"
+    verbs={"doi","tang","giam","ha","nang","chuyen","sua","phat","nghe","bat","play","them","bot","tru","cong","luu","use"}
+    edit=next((i for i,t in enumerate(tokens) if t in verbs),None)
+    if edit is None:
+        return "other"
+    before=tokens[:edit]
+    if (any(t in {"neu","lieu"} for t in before) or
+        re.search(r"\b(?:gia su|gia nhu|nghi sao|theo ban|co nen|se ra sao|thi sao|co on khong)\b",text)):
+        return "consult"
+    if any(t in {"dung","khong","chua","khoan"} for t in before) and "khong phai" not in text:
+        return "defer"
+    return "edit"
+
+
 def scoped(raw: str) -> tuple[str,bool]:
     """Drop prohibited edits before collecting numbers, keys or listen cues."""
     protected=re.sub(r"\b(?:dùng|đúng)\b","use",raw,flags=re.I)
@@ -139,7 +157,7 @@ def scoped(raw: str) -> tuple[str,bool]:
         text=normalize(part).strip(" .!?")
         if not text:
             continue
-        if re.match(r"^(?:(?:ban|anh|chi|em|minh|toi|xin|nho|hay|lam on|vui long|giup minh|oi) )*(?:dung|khong|khoan|chua)(?: (?:hay|voi|muon|can|co|nen)){0,2} (?:doi|tang|giam|ha|nang|chuyen|sua|cho nghe|phat|nghe|bat|play|them|bot|tru|cong|luu|use)\b",text):
+        if clause_intent(text)=="defer":
             # A preserve constraint ('không đổi tempo') must also guard
             # a conflicting positive edit in the next clause.
             if re.fullmatch(r"(?:dung|khong) doi (?:tempo|bpm|toc do|do dai|so o|giong)",text):
@@ -161,6 +179,9 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
                 re.search(r"\b(?:bao|noi|dan|khuyen) (?:dung|khong|nen)\b",fold(raw))):
         # Quoted or reported instructions are evidence for discussion only.
         return MusicRequest(action="explain",daw=daw,preserve=tuple(prior or {}))
+    if old and clause_intent(normalize(raw).strip(" .!?"))=="consult":
+        suggested,_=quantity(normalize(raw),"tempo",None)
+        return MusicRequest(action="explain",daw=daw,tempo=suggested,preserve=tuple(prior or {}))
     raw,refused=scoped(raw)
     raw=re.sub(r"\bở\b","tại",raw,flags=re.I)
     text=normalize(raw)

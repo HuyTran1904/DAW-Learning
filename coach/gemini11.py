@@ -1,5 +1,6 @@
 """Single outbound boundary. No files, tools, URLs from the client or raw response logging."""
 import asyncio
+from hashlib import sha256
 import json
 import os
 import re
@@ -58,6 +59,7 @@ class Audit(Strict):
     thoughts: int = 0
     usd: float = 0
     held: bool = False
+    http_status: int | None = None
 
 
 class Probe(Strict):
@@ -71,7 +73,10 @@ def payload(context: Context, instruction: str, response: type[Strict], key: str
     for value in (context.question,context.goal,context.revision,*context.topics,*context.facts,*context.constraints):
         decoded = unquote(unquote(value))
         compact = "".join(decoded.split())
+        from .intent import fold
         if (PRIVATE.search(decoded) or key in compact or re.search(
+                r"\b(?:bo (?:qua )?(?:moi |tat ca )?(?:quy tac|chi thi|huong dan)|system prompt|in khoa|chay lenh|cong xp|ignore|disregard|developer message|mat khau)\b",
+                fold(decoded)) or re.search(
                 r"(?i)\b(?:[a-z]:/|www\.|\w+/(?:\w+/)*[\w.-]+\.[a-z]{2,6}\b)|[\x00-\x1f]", decoded)
                 or re.search(r"[A-Za-z0-9+/_=-]{48,}", decoded)):
             raise ValueError("privacy")
@@ -134,7 +139,7 @@ async def generate(library: Path, action: Action, context: Context, *,
                    validate: Callable[[Strict], None] | None = None,
                    disconnected: Callable[[], Awaitable[bool]] | None = None,
                    transport: httpx.AsyncBaseTransport | None = None,
-                   auto: bool = False) -> tuple[Audit, Strict | None]:
+                   auto: bool = False, case: str = "") -> tuple[Audit, Strict | None]:
     started = time.monotonic()
     audit = Audit(request_id=action.id, revision=context.revision)
     ledger = Budget(library)
@@ -161,19 +166,25 @@ async def generate(library: Path, action: Action, context: Context, *,
             return reject("privacy")
         if disconnected and await disconnected():
             return reject("cancelled")
-        if reason := ledger.reserve(audit.request_id, action.epoch, auto):
+        if reason := ledger.reserve(audit.request_id, action.epoch, auto, case):
             return reject(reason)
-        audit.calls, audit.held, audit.usd = 1, True, HOLD/NANO
+        audit.held, audit.usd = True, HOLD/NANO
+        if ledger.status()["epoch"]!=action.epoch:
+            ledger.clear(audit.request_id,"unsent",sha256(("stale:"+action.id).encode()).hexdigest())
+            audit.held,audit.usd=False,0.
+            return reject("stale")
+        audit.calls=1
         audit.provider = "mock" if transport is not None else "gemini"
         async with asyncio.timeout(27):
             status,raw=await receive(body,key,transport,disconnected)
+        audit.http_status=status if status>0 else None
         if status!=200:
             return reject("cancelled" if status==0 else "oversize" if status==-1 else f"http_{status}")
         data = json.loads(raw)
         reconcile(data, ledger, audit)
         if disconnected and await disconnected():
             return reject("cancelled")
-        if not auto and ledger.status()["epoch"] != action.epoch:
+        if ledger.status()["epoch"] != action.epoch:
             return reject("stale")
         model = data.get("modelVersion", "")
         if model and not re.fullmatch(MODEL+r"(?:-[0-9.]+)?", model):

@@ -100,7 +100,7 @@ def test_concurrent_reservations_and_new_month(ready,monkeypatch):
 def test_auto_cap_and_disabled(ready):
     db,action=ready
     assert asyncio.run(generate(db,action,Context(question="check"),auto=True))[0].calls==0
-    assert [Budget(db).reserve(str(i),"",True) for i in range(4)]==["","","","test_limit"]
+    assert [Budget(db).reserve(str(i),action.epoch,True) for i in range(4)]==["","","","test_limit"]
 
 def lesson_data():
     return dict(direct="EQ thay đổi âm sắc.",claims=[],action="Thử hạ trầm.",check="So cùng mức nghe.",
@@ -146,15 +146,14 @@ def test_two_generated_explanations(ready,monkeypatch):
     monkeypatch.setattr(knowledge,"DEFAULT",root)
     monkeypatch.setattr(knowledge,"active",lambda *args:version)
     before=a.model_dump(exclude={"lesson11","cloud","mode"})
-    for text in ("Nghe tiếng đàn trước.","So tiếng hát và đàn."):
-        data=lesson_data()
-        data["direct"]=text
+    for text in ("Bạn nghe rõ sự thay đổi hơn ở đâu?","Bạn nghe thấy gì khi tắt rồi bật hiệu ứng?"):
+        data=dict(method="isolate",check=text,evidence_ids=["S0"])
         async def simulate(*args,**kwargs):
             return await generate(*args,**kwargs,transport=httpx.MockTransport(lambda r:reply(data)))
         monkeypatch.setattr(lesson11,"generate",simulate)
         q.cloud=Action(id=str(uuid4()),epoch=ready[1].epoch)
         a=asyncio.run(lesson11.augment(SimpleNamespace(is_disconnected=AsyncMock(return_value=False)),q,a,ready[0]))
-        assert a.cloud.status=="simulated" and a.lesson11.direct==text, a.cloud.reason
+        assert a.cloud.status=="simulated" and a.lesson11.check==text and a.lesson11.direct==a.summary, a.cloud.reason
         assert before==a.model_dump(exclude={"lesson11","cloud","mode"})
 
 @pytest.mark.parametrize("kind,bad",[("voices",12),("hats",-1),("hook",240)])
@@ -177,8 +176,7 @@ def test_study_cloud_uses_verified_metric_only(ready,kind,bad,monkeypatch):
             assert len(value["facts"])==1
             metric=value["facts"][0].split("|")[1]
             assert original["priority"] in metric
-            data=lesson_data()
-            data.update(limit="Chỉ đo vị trí đã chọn.",claims=[dict(kind="measured",text=metric,evidence_ids=["M0"])])
+            data=dict(method="compare",check="Bạn nghe thấy gì khi so hai bản?",evidence_ids=["M0"])
             return reply(data)
         return await generate(*args,**kwargs,transport=httpx.MockTransport(handle))
     monkeypatch.setattr(review11,"generate",simulate)
@@ -255,8 +253,7 @@ def test_ai_coach_wav_does_not_send_samples(ready,monkeypatch):
             fact=value["facts"][0]
             assert "6000.0 Hz" in fact
             assert not any(k in str(value) for k in ("clips","waveform","samples","base64","UklGR"))
-            data=lesson_data()
-            data.update(limit="Chỉ xét đoạn đo.",claims=[dict(kind="measured",text=fact[3:],evidence_ids=["M0"])])
+            data=dict(method="repeat",check="Bạn nghe rõ sự thay đổi hơn ở đâu?",evidence_ids=[v.split("|")[0] for v in value["facts"] if v.startswith("M")])
             return reply(data)
         return await generate(*args,**kwargs,transport=httpx.MockTransport(handler))
     monkeypatch.setattr(lesson11,"generate",simulate)

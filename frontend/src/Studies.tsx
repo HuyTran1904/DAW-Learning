@@ -212,7 +212,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     {reply&&row&&region&&<section className="measured">
       {whyResult?<ReviewTeaching report={whyResult}/>:selected===reply.priority&&<ReviewTeaching report={reply}/>}
       {kind==="hats"&&swing?<p>Chênh lưới có thể là chủ ý. Nghe bản của bạn và bản đích thẳng, chú ý khoảng cách xen kẽ. Giữ cách nhún nếu hợp với bass.</p>:
-        <p>{row.b===null?"Chưa có B để so.":Math.abs(row.b)===Math.abs(row.a)?"Đi ngang về độ lệch.":Math.abs(row.b)<Math.abs(row.a)?"Tiến bộ ở vị trí này.":"Xa đích hơn ở vị trí này."}</p>}
+        <p>{row.b===null?"Chưa có B để so.":row.direction==="equal"?"Đi ngang về độ lệch.":row.direction==="closer"?"Tiến bộ ở vị trí này.":row.direction==="farther"?"Xa đích hơn ở vị trí này.":"Chưa đủ cơ sở so sánh."}</p>}
       {!whyResult?.cloud&&!reply.cloud&&<p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
         {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>}
       <p>Nên sửa gì trước? · Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
@@ -230,7 +230,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}
         onClick={()=>{controller.current?.abort();wait(false);say("");explain("");showWhy(undefined);manual(true);select(m.id)}}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
-          m.b!==null&&Math.abs(m.b)>Math.abs(m.a)?"Lệch hơn":m.b!==null&&Math.abs(m.b)<Math.abs(m.a)?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
+          m.direction==="farther"?"Lệch hơn":m.direction==="closer"?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
       {here&&<p>{here}</p>}
       <h3>Ô {row.bar} · A {row.a}{row.b!==null?" → B "+row.b:""} {row.unit}</h3>
       <details className="numbers"><summary>Đối chiếu số đo MIDI · PPQ 480</summary>
