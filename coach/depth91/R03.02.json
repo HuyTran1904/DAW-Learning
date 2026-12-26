@@ -1,0 +1,103 @@
+{
+  "id": "R03.02",
+  "problem": "Nghe câu “giọng chưa tới”, bạn định hỏi “thêm vang nhé?”. Nếu họ đồng ý cho nhanh, bạn vẫn chưa biết vấn đề nằm ở đâu.",
+  "input": "Một đoạn tự sản xuất có hai vị trí giọng hoặc lead khác chức năng. Dùng lời góp ý mô phỏng và ghi đúng nguồn.",
+  "alternative": "Không cần người nghe. Dùng câu đàn và thử tìm hai mốc có cách phát âm khác nhau, ghi là bài tập đặt câu hỏi.",
+  "minutes": [
+    3,
+    8,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.02",
+      "why": "Diễn đạt lại ưu tiên mà không đặt lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.01",
+      "why": "Tách hai giả thuyết có thể kiểm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một người chưa biết tên hiệu ứng có thể trả lời câu hỏi của bạn bằng cách chỉ đúng khoảnh khắc họ nghe thấy không?",
+  "explain": "Câu hỏi nêu sẵn nguyên nhân dễ làm người nghe đi theo khung của bạn. Bắt đầu bằng trải nghiệm, sau đó thu hẹp bằng đoạn nhạc và hệ quả.",
+  "principles": [
+    "Hỏi mở để biết người nghe chờ điều gì, nghe được gì. Câu tiếp theo dùng mốc hoặc lần lặp giúp hai bên cùng chỉ vào một chỗ.",
+    "Nêu cách hiểu của mình sau khi đã có mô tả. Nếu chưa có mô tả, giữ giả thuyết riêng để thử, không biến nó thành câu trả lời."
+  ],
+  "example": "Trong ví dụ “câu này lạnh”, hỏi “Bạn muốn cảm thấy gì khi câu chuyển sang đoạn kế?” rồi mở hai lần cùng một ý. Nếu chỉ lần sau gây chú ý, so khác biệt ở nền trước khi đổi màu toàn giọng.",
+  "exception": "Câu hỏi đóng vẫn hữu ích khi cần xác nhận đúng tên tệp hoặc lần lặp. Nó không thay được câu mở khi chưa rõ ý định.",
+  "steps": [
+    {
+      "action": "Chép góp ý mô phỏng vào sổ. Viết ngay câu định hỏi, rồi gạch các từ gợi sẵn thao tác và kết luận. Viết lại một câu mở.",
+      "check": "Người đọc có thể trả lời bằng trải nghiệm của họ, kể cả điều bạn chưa đoán.",
+      "undo": "Nếu câu chỉ mời trả lời có hoặc không, thử hỏi lúc nào và chuyện gì xảy ra."
+    },
+    {
+      "action": "Trong Playlist đặt hai marker ở hai khả năng khác nhau. Phát từng đoạn với một phần dẫn, viết câu hỏi thứ hai chỉ giúp tìm vùng.",
+      "check": "Có thể chỉ một lần lặp mà không cần tên nốt hay plugin.",
+      "undo": "Nếu nghe như nhau, chọn điểm có bối cảnh khác hoặc ghi chưa khoanh được."
+    }
+  ],
+  "checkpoint": "Khi người nghe chỉ nói “lần hai”, bạn vừa biết thêm vị trí hay đã biết lý do?",
+  "compare": "So câu cũ với câu mới bằng cách nghĩ ra hai câu trả lời trái nhau. Thử dùng từng câu để khoanh đoạn, ghi đó là giả định và giữ phần chưa biết.",
+  "vary": "Đổi nhiệm vụ từ tìm vị trí sang xác nhận có đang nghe cùng phiên bản. Nhận ra khi nào câu đóng đủ dùng.",
+  "problems": [
+    {
+      "sign": "Câu hỏi vẫn ép chọn một trong hai cách sửa",
+      "test": "Tìm chỗ đưa tên nút vào trước khi mô tả âm.",
+      "remedy": "Thay bằng câu hỏi về việc người nghe muốn theo dõi ở đoạn đó, để ngỏ cách khác."
+    },
+    {
+      "sign": "Mốc nghe khớp giây nhưng sai bản",
+      "test": "Đối chiếu điểm vào đầu và mã phiên của hai bản.",
+      "remedy": "Ghi kèm dấu âm trước mốc, xác nhận tệp trước khi so lần lặp."
+    }
+  ],
+  "hints": [
+    "Người nghe cần biết thuật ngữ nào để trả lời?",
+    "Bỏ tên công cụ, câu hỏi có còn nghĩa không?",
+    "Dùng vai trò câu trước để giúp tìm chỗ, chưa nêu nguyên nhân."
+  ],
+  "assignment": "Soạn câu hỏi mở cho “giọng chưa tới”, sau đó một câu khoanh vùng. Thử hai mốc trên bản riêng, ghi cách mỗi câu trả lời có thể đổi phép kiểm và điều chưa biết.",
+  "output": "Lưu bản câu hỏi trước sửa, bản sau và hai mốc giả định. Không cần gửi tin nhắn.",
+  "evidence": [
+    "Góp ý gốc, nguồn và câu hỏi ban đầu",
+    "Câu mở, câu tìm vùng và mã bản",
+    "Hai mốc thử và điều chưa được trả lời"
+  ],
+  "marker": "Mốc kiểm · lần lặp hoặc dấu âm để hai bên cùng tìm đúng vùng",
+  "media": "none",
+  "required": [],
+  "limit": "Kịch bản câu trả lời chỉ để kiểm cách hỏi, chưa phải lời người tham gia.",
+  "recheck": "Đọc lại bỏ mọi tên hiệu ứng, phát từ mốc ghi trên phiếu rồi tự chỉ câu cần nghe.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Độ mở của câu hỏi",
+      "levels": [
+        "Đề nghị sẵn công cụ",
+        "Hỏi chung chưa có mục đích",
+        "Hỏi về trải nghiệm rồi tìm vùng không gợi đáp án",
+        "Biết chuyển sang xác nhận đóng khi chỉ thiếu mã"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Khoanh đúng đoạn",
+      "levels": [
+        "Không biết đang nghe bản nào",
+        "Có một số giây",
+        "Có mã, hai mốc và ngữ cảnh phân biệt",
+        "Sửa được lệch mốc do hai phiên khác đầu"
+      ]
+    }
+  ],
+  "recall": "Đổi nhận xét thành “đoạn này thiếu cảm giác gần”. Viết lại hai câu hỏi rồi thử ở hai lần cùng câu có nền khác.",
+  "week": "Thử đề trống “không đẩy được bài”. Khoanh hai mốc mà không nêu tên bộ gõ trong câu hỏi đầu, ghi phần cần người nghe trả lời.",
+  "onward": "R03.03 đem hai khả năng đã khoanh thành hai nhánh sửa độc lập.",
+  "source": "Câu nhận xét minh họa do đề đặt. Không dùng lời giả để xác nhận bất kỳ thay đổi nào.",
+  "review": "Người học phải chỉ được thông tin mới thu từ từng câu hỏi, không học thuộc một mẫu trao đổi.",
+  "version": 91
+}

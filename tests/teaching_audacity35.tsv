@@ -1,0 +1,13 @@
+source	goal
+aud-noise-reduction	Audacity làm sao lấy mẫu nhiễu để giảm tiếng quạt đều?
+aud-noise-gate	Noise Gate trong Audacity bị cụt đuôi chữ thì chỉnh Hold thế nào?
+aud-notch-filter	Lọc tiếng ù một tần số bằng Notch Filter trong Audacity
+aud-filter-curve-eq	Đặt điểm điều khiển trên Filter Curve EQ trong Audacity ra sao?
+aud-reverb	Audacity Reverb muốn giữ đầu tiếng hát rõ thì chỉnh pre-delay ở đâu?
+aud-auto-duck	Trong Audacity dùng Auto Duck để nhạc nhỏ khi giọng vào thế nào?
+aud-adjustable-fade	Audacity thay đường cong ở giữa Adjustable Fade ra sao?
+aud-crossfade-tracks	Crossfade Tracks trong Audacity chọn Constant Gain hay Constant Power?
+aud-loudness-normalization	Loudness Normalization trong Audacity có giữ cân bằng trái phải không?
+aud-limiter	Limiter của Audacity chỉnh Make-up target khác với Threshold thế nào?
+aud-amplify	Muốn đặt đỉnh sau khi tăng mức bằng Amplify ở Audacity
+aud-compressor	Compressor của Audacity với ratio 4:1 đọc đồ thị thế nào?

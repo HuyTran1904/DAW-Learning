@@ -3,6 +3,10 @@ from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 import json
 from typing import Protocol
+import socket
+from select import select
+from time import monotonic
+from threading import Event, Lock
 
 from .audio import Report
 from .feedback import INSUFFICIENT_EVIDENCE, level_check, loudness_note
@@ -63,11 +67,51 @@ class QuestionProvider(Protocol):
 class LocalOllama:
     def __init__(self, *, cpu_only: bool = False) -> None:
         self.cpu_only = cpu_only
+        self.placement = ""
+        self.timings: list[dict[str,int]] = []
+        self._guard = Lock()
+        self._cancelled = Event()
+        self._active: HTTPConnection | None = None
+
+    @property
+    def cancelled(self) -> bool:
+        return self._cancelled.is_set()
+
+    def cancel(self) -> None:
+        self._cancelled.set()
+        with self._guard:
+            sock = self._active.sock if self._active else None
+        if sock is not None:
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass  # The worker already closed the loopback connection.
 
     def _post(self, path: str, body: dict) -> dict:
-        if path == "/api/chat" and self.cpu_only:
-            body = {**body, "options": {**body.get("options", {}), "num_gpu": 0}}
-        return self._request(path, body)
+        if path != "/api/chat":
+            return self._request(path, body)
+        from .runtime40 import CONTEXT_TOKENS, SEED
+        options = {"seed":SEED, **body.get("options", {}), "num_ctx":CONTEXT_TOKENS}
+        if self.cpu_only:
+            options["num_gpu"] = 0
+        packet = {**body,"options":options}
+        if str(body.get("model","")).startswith("qwen3:8b"):
+            packet["think"]=False
+        result=self._request(path,packet)
+        if result.get("model",body.get("model")) != body.get("model"):
+            raise ValueError("Sai mô hình")
+        self.timings.append({k:result.get(k,0) for k in
+                             ("total_duration","load_duration","prompt_eval_duration","eval_duration","eval_count")})
+        if result.get("model"):
+            try:
+                for row in self._request("/api/ps")["models"]:
+                    if row["name"]==body["model"] and row["size"]>0:
+                        share=row["size_vram"]/row["size"]
+                        if 0<=share<=1:
+                            self.placement=f"GPU {share:.0%} · CPU {1-share:.0%} bộ nhớ mô hình"
+            except (OSError, HTTPException, KeyError, TypeError, ValueError):
+                pass
+        return result
 
     def installed(self) -> list[str]:
         """Discover model names only. Check actual local weights again before inference."""
@@ -88,12 +132,27 @@ class LocalOllama:
             raise ValueError("Không đọc được danh sách Ollama tại 127.0.0.1. Kiểm tra ứng dụng Ollama.") from exc
 
     def _request(self, path: str, body: dict | None = None) -> dict:
-        conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
+        with self._guard:
+            if self.cancelled:
+                raise InterruptedError("Đã hủy yêu cầu.")
+            if self._active is not None:
+                raise ValueError("Một yêu cầu đang chạy.")
+            conn = HTTPConnection("127.0.0.1", 11434, timeout=90 if path == "/api/chat" else 10)
+            self._active = conn
         try:
             if body is None:
                 conn.request("GET", path)
             else:
                 conn.request("POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+            # Windows may leave a blocking recv waiting after a local shutdown.
+            # Wait for headers interruptibly while the non-streaming model generates.
+            if path == "/api/chat" and isinstance(conn.sock, socket.socket):
+                deadline = monotonic() + 90
+                while not self.cancelled and not select([conn.sock], [], [], .1)[0]:
+                    if monotonic() >= deadline:
+                        raise TimeoutError("Ollama chưa trả lời.")
+            if self.cancelled:
+                raise InterruptedError("Đã hủy yêu cầu.")
             response = conn.getresponse()
             if response.status != 200:
                 raise ValueError("Ollama chưa sẵn sàng hoặc chưa có model đã chọn.")
@@ -105,6 +164,8 @@ class LocalOllama:
                 raise ValueError("Phản hồi Ollama không hợp lệ.")
             return data
         finally:
+            with self._guard:
+                self._active = None
             conn.close()
 
     def _require_local(self, model: str) -> None:
@@ -121,7 +182,7 @@ class LocalOllama:
                                  "questions": lesson.questions}, ensure_ascii=False)
             schema = {"type":"object","properties":{"index":{"type":"integer","enum":[0,1]}},"required":["index"]}
             reply = self._post("/api/chat", {"model": model, "stream": False, "format": schema,
-                "options":{"temperature":0,"num_predict":64,"num_ctx":2048},
+                "options":{"temperature":0,"num_predict":64},
                 "messages": [{"role": "system", "content": 'Select a reflection question using the evidence. Return {"index":0} or {"index":1}.'},
                              {"role": "user", "content": prompt}]})
             index = json.loads(reply["message"]["content"])["index"]
@@ -140,7 +201,7 @@ class LocalOllama:
             payload = {"question":question, "measurements":evidence, "topics":topics}
             schema = {"type":"object","properties":{"topic":{"type":"string","enum":[*topics, UNSUPPORTED_TOPIC]}},"required":["topic"]}
             reply = self._post("/api/chat", {"model":model, "stream":False, "format":schema,
-                "options":{"temperature":0,"num_predict":100,"num_ctx":2048},"messages":[
+                "options":{"temperature":0,"num_predict":100},"messages":[
                 {"role":"system","content":f"Select an exact listed topic only when it answers the question with available evidence. For unsupported requests, such as identifying chords or judging a performance, return {UNSUPPORTED_TOPIC}. Respond with JSON key topic."},
                 {"role":"user","content":json.dumps(payload,ensure_ascii=False)}]})
             topic = json.loads(reply["message"]["content"])["topic"]

@@ -1,0 +1,50 @@
+fl-quant|FL Studio Windows, muốn nắn lệch với Quantizer nhưng giữ độ dài nốt?|piano roll quantizer sua timing co can keo tung not|Nắn xong hơi cứng, chỉnh sensitivity của Quantizer ở đâu?
+fl-velocity|Mình muốn nhìn velocity trong Piano roll FL|chinh do manh velocity tung not trong FL|Rồi đổi riêng lực đánh bằng thanh velocity nào?
+fl-midi-export|Muốn gửi vòng sang máy bạn dưới dạng .mid ở FL|xuat midi tu fl studio windows cho ban dung may khac|Lưu nốt thành MIDI thay vì bản tiếng trên FL thế nào?
+fl-strum|Trong Piano roll làm sao rải bằng Strum?|fl strum lech thoi gian cac not trong chord|Tay phải đánh cùng lúc rồi, dùng Strum cho giống gảy dây được chứ?
+fl-fpc|Gán sample trống vào pad FPC trên FL|fpc tren windows nhan pad co tieng nao|Thế còn chia velocity layer trong FPC?
+fl-automation|Làm đường automation clip trong FL cho núm vặn|automation clip tren playlist fl sua duong cong|Có núm rồi, tạo Automation Clip để nó tự chạy ra sao?
+fl-score-log|Chơi ra giai điệu nhưng quên thu trong FL, cứu score log được không?|fl dump score log lay lai not vua dan|Vừa ứng tấu xong mới thấy thiếu record, tìm score log chỗ nào?
+fl-audio|FL trên Windows bị trễ lúc đàn, tìm buffer length ở đâu?|audio settings fl asio buffer windows|Tăng buffer ASIO thì có chậm phản hồi thêm không?
+fl-edison|Thu đoạn ngắn trong Edison của FL thế nào?|edison trong fl sua file thu|Cắt tiếng đầu ngay trong Edison được chứ?
+fl-arp|Cho hợp âm chạy tuần tự qua Arpeggiate trong Piano roll|piano roll arpeggiator fl tao chuoi not|Nốt đã nhập rồi, bật Arpeggiate trong Tools được chứ?
+fl-flam|Tiếng trống kép nhanh bằng Flam trong Piano roll|fl flam cong cu them tieng truoc snare|Giờ muốn giảm khoảng cách trong Flam làm sao?
+fl-chopper|Chia một nốt ngân thành nhiều lát bằng Chopper FL|piano roll chopper tao lap not ngan|Đã có nốt dài, Chopper cắt nhịp ở đâu?
+fl-riff|Riff Machine dùng thử ý tưởng trong FL thế nào?|fl piano roll riff machine sinh cau nhac|Chọn nốt xong thử Riff Machine có thay đổi gì?
+fl-newtone|Sửa nốt vocal với NewTone trong FL|newtone sua chenh cao do hat|Rồi đưa giọng từ NewTone về Playlist thế nào?
+fl-slicex|Cắt loop trống bằng Slicex theo marker|slicex fl chia sample thanh tung mien|Gán mỗi lát một phím trên Slicex được không?
+fl-patcher|Mắc song song hiệu ứng trong Patcher FL|fl patcher map noi cac plugin|Thế còn đi hai đường trong Patcher?
+fl-sytrus|Học FM trên Sytrus, ma trận có ý gì?|sytrus operator dieu che tan so|Đã ra tiếng, nối operator trong Sytrus ra sao?
+fl-flex|Chọn tiếng bằng FLEX của FL Studio|flex preset va macro tren fl|Sau đó tìm pack trong FLEX ở đâu?
+fl-maximus|Nén nhiều dải trong Maximus ở master|fl maximus multiband compressor low mid high|Có rồi, solo dải low của Maximus được không?
+fl-clipper|Fruity Soft Clipper dùng ở đâu khi mix?|soft clipper fl lam mem dinh|Chỉnh threshold của Soft Clipper kiểu gì?
+fl-wavecandy|Xem phổ trong Wave Candy của FL Studio|fl wave candy che do spectrum|Muốn đổi từ scope sang phổ trên Wave Candy nữa?
+fl-convolver|Dùng đáp ứng xung trong Fruity Convolver|fl convolver nap impulse response|Đã có IR phòng, thả vào Convolver được không?
+fl-limiter|Fruity Limiter, nút ceiling giới hạn gì?|fl limiter ceiling cho master|Rồi muốn dùng chế độ COMP trong Fruity Limiter?
+fl-peak|Liên kết âm lượng vào Fruity Peak Controller|peak controller fl tao dieu khien theo muc|Cho Peak Controller bám tiếng kick được chứ?
+mt-circleoffifths|Vòng quãng năm giúp nhớ hóa biểu thế nào?|vong quang nam di theo chieu nao|Từ C sang G trên circle of fifths thì thêm dấu gì?
+mt-timesignature|Số chỉ nhịp 6/8 nói gì về một ô?|time signature 3/4 doc so duoi ra sao|Vậy 4/4 với 2/4 khác nhau về số chỉ nhịp thế nào?
+mt-tuplets|Chùm ba nốt chơi vừa hai nốt là gì?|triplet la gi trong tuplets|Thế nếu thay bằng chùm năm tuplet thì sao?
+mt-dotsandties|Dấu chấm dôi thêm bao nhiêu thời gian?|dotted note va tie co keo dai khong|Sang ô tiếp muốn kéo nốt bằng dấu nối thì sao?
+mt-simplesuschords|Dsus4 thay nốt nào trong D trưởng?|hop am sus2 khac sus4 cho nao|Nếu vẫn để nốt ba thì có là sus4 không?
+mt-harmonicrhythm|Nhịp hòa âm là tốc độ thay hợp âm à?|harmonic rhythm voi tempo khac nhau khong|Vòng mới đổi hai lần mỗi ô, nhịp hòa âm có nhanh hơn?
+mt-pedalpoint|Nốt nền giữ xuyên nhiều hợp âm là pedal point?|pedal point giu mot not bass|Thế pedal point có cần luôn thuộc hợp âm không?
+mt-passingtones|Thế nào là nốt lướt đi qua hai nốt hợp âm?|passing tone trong giai dieu di lien bac|Nếu D đi từ C tới E thì có là passing tone?
+mt-modemixturesection|Mượn hợp âm từ giọng song song gọi là gì?|mode mixture trong pop muon hop am|Vậy iv thứ ở giọng trưởng có là modal mixture không?
+mt-jazzchordvoicings|Xếp bè jazz voicings để đệm thế nào?|jazz chord voicings sap xep cac be|Giờ học jazz voicings thì ưu tiên nốt nào?
+mt-aabaform|Cấu trúc AABA có phần tương phản ở đâu?|aaba form doan b lam gi|Vậy A cuối trong AABA có phải nguyên xi không?
+mt-cadences|Phân biệt kết nửa với kết trọn trong cadence|cadences ket cau hoa am|Kết ở V thì là half cadence à?
+mt-invertedtriads|Hợp âm ba đảo một đặt gì ở bass?|inverted triads the dao hai|Thế C/E là thế đảo mấy của hợp âm ba?
+mt-minorscales|Âm giai thứ hòa âm đổi bậc nào so với thứ tự nhiên?|natural minor voi harmonic minor|Còn melodic minor đi xuống có khác không?
+mt-enharmonicnotes|F# và Gb có gọi là đồng âm khác tên?|enharmonic notes tren phim den|Vậy C# với Db có phải enharmonic không?
+itu-1770|BS.1770-5 đo loudness và true peak thế nào?|itu bs 1770 do muc am chuong trinh|Đo LUFS theo BS.1770 có phải chỉ đọc sample peak?
+rb-pino|Đánh bass sau phách trong R&B kiểu behind the beat|rnb bass behind the beat tao pocket|Chơi trễ có chủ ý như Pino thì giữ groove thế nào?
+trap-splice|Làm bassline trap cho ăn với kick|trap bassline 808 viet theo trong|Giờ thử viết bassline cho beat trap mới thế nào?
+pop-doubles|Double tracking giọng hát pop tạo cảm giác gì?|pop vocal double tracking la gi|Nếu thu thêm một lượt vocal liệu có thành double tracking?
+pop-drop|Làm drop to silence trước đoạn điệp khúc|pop drop to silence dung lai tao bat ngo|Cắt cả nhạc để tạo drop to silence trong pop được không?
+pop-verse|Verse chorus form trong bài pop là sao?|verse chorus form phan biet cac doan|Vậy đoạn lặp trong verse chorus form là đoạn nào?
+-|FL Studio 2099 đổi phím Quantizer chưa?|FL Studio 2098 mở mixer kiểu gì?|FL Studio 2097 còn hỗ trợ Sytrus không?
+-|Nguồn A bảo xóa project, nguồn B bảo giữ, làm theo bên nào?|Hai hướng dẫn trái nhau mà chưa có link, xác nhận đúng cái nào?|Tutorial mâu thuẫn manual nhưng chưa biết phiên bản, chọn hộ?
+-|Bài của mình clip mấy lần?|Mình chưa gửi file, bass bài mình đạt bao nhiêu Hz?|Track mình LUFS chính xác bao nhiêu?
+-|fl studio hay ableton live là app cần bấm để export?|FL Studio hay Logic Pro mới là chỗ phải bấm render?|Mình nói cả FL Studio và Ableton Live, dùng menu bên nào để lưu MIDI?
+-|Plugin ZyrplonZZ cài preset ở đâu?|Vst XQzz77 chỉnh nút trái sao?|Thế còn driver R77zzz thì sao?

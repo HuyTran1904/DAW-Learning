@@ -1,0 +1,103 @@
+{
+  "id": "R04.06",
+  "problem": "Bạn viết toàn bộ phần nhạc nhưng một tiếng nói trong bản dựng do người khác gửi để nghe thử. Bảng nguồn cần nói gì trước khi gom gói?",
+  "input": "Một đoạn riêng còn tách lớp và ghi chú nguồn bạn thực sự có. Chuẩn bị danh sách việc dự kiến như nghe nội bộ, sửa, giao bản tổng hoặc giao nhóm.",
+  "alternative": "Chưa có cộng tác thì dùng toàn bộ vật liệu của mình. Thêm tình huống trên giấy có một nguồn chưa đủ thông tin, không cần lấy tệp của người khác.",
+  "minutes": [
+    4,
+    10,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.01",
+      "why": "Tách phạm vi làm việc và chia sẻ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.01",
+      "why": "Truy về từng lớp thực dùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cột “tôi viết” có trả lời ai đã biểu diễn và bản ghi trong dự án đến từ đâu không?",
+  "explain": "Kiểm kê bắt đầu bằng các câu hỏi khác nhau về ý nhạc, lời, người diễn, nguồn ghi và bản đang dùng. Giữ riêng điều biết, nơi có căn cứ và điều cần người có thẩm quyền làm rõ.",
+  "principles": [
+    "Mỗi lớp có thể xuất hiện trong nhiều đầu ra. Đối chiếu từng việc định làm với tài liệu thật đang có thay vì suy từ việc file đã nằm trên máy.",
+    "Dùng mã nội bộ cho vai và tài liệu. Lưu vị trí hồ sơ riêng ngoài sổ, không đưa nội dung thỏa thuận hay danh tính cá nhân vào bài."
+  ],
+  "example": "Ví dụ tự viết lời nhưng có hai lần thể hiện. Phiếu cho bản tập chỉ nêu lần đầu. Bản phối dùng đuôi từ lần thứ hai. Tách hai dòng phiên, đánh dấu đuôi chưa rõ, giữ ngoài gói thử và dùng đoạn tự diễn nếu đáp ứng được mục tiêu.",
+  "exception": "Một người có thể đảm nhiệm nhiều vai. Vẫn tách vai để khi thay bản thu, bạn biết dòng nào thay và dòng nào cần kiểm tiếp.",
+  "steps": [
+    {
+      "action": "Mở bản sao FL. Từ Playlist và Mixer lần về từng clip kể cả nhóm đã in. Điền mã lớp, phần viết, biểu diễn, phiên ghi và đầu ra có dùng.",
+      "check": "Mỗi nguồn nghe thấy tìm được một dòng và từng dòng có nơi dùng hoặc lý do dự phòng.",
+      "undo": "Nếu chỉ có nhóm đã kết, ghi thiếu bảng thành phần. Đừng mặc định mọi phần đều do mình làm."
+    },
+    {
+      "action": "Thêm cột hành động, mã tài liệu có thực, điều đã đối chiếu và việc chờ. Thử lập nhóm bản được phép chuẩn bị trong phạm vi đã rõ trên máy.",
+      "check": "Chỉ ra được một quyết định thay nguồn, loại bản hoặc tiếp tục nội bộ với căn cứ.",
+      "undo": "Nếu không rõ, giữ bản liên quan ngoài gói, nêu câu hỏi cụ thể rồi thử nguồn cá nhân."
+    }
+  ],
+  "checkpoint": "Nếu thay một tiếng trong bản ghép, bạn cần kiểm lại những bản nghe thử nào đã xuất?",
+  "compare": "So bảng theo tác phẩm với bảng theo tệp thực dùng. Chọn một đầu ra, dò ngược mọi lớp rồi kiểm một lớp theo chiều xuôi. Ghi phần còn thiếu cả khi âm thanh giống nhau.",
+  "vary": "Thay một lượt thu trong hồ sơ giả định. Đánh dấu dòng biểu diễn, bản ghi và các đầu ra bị tác động, giữ lịch sử ban đầu.",
+  "problems": [
+    {
+      "sign": "Một mã đại diện cả hai bản ghi",
+      "test": "So phiên, người diễn theo vai và mốc đuôi đang được dùng.",
+      "remedy": "Tạo dòng riêng cho mỗi nguồn, cập nhật phần dùng và kiểm cả bản phụ."
+    },
+    {
+      "sign": "Có tài liệu nhưng không biết nó nói về tệp nào",
+      "test": "Đối chiếu mã vật liệu và hành động được mô tả.",
+      "remedy": "Ghi chưa nối được nguồn, giữ ngoài gói và nêu câu cần xác nhận. Không tự bổ sung điều khoản."
+    }
+  ],
+  "hints": [
+    "Bạn biết ai viết hay biết ai thu?",
+    "Đầu ra nào còn chứa một mẩu từ phiên khác?",
+    "Dò một tệp về phiên ghi rồi đi xuôi tới bản nghe thử để tìm hàng còn thiếu."
+  ],
+  "assignment": "Lập bảng nguồn cho một đoạn cá nhân. Phân biệt phần viết, người diễn, bản ghi và từng việc định làm. Thử một tình huống thiếu căn cứ, cập nhật gói thử bằng cách giữ lại hoặc thay phần liên quan.",
+  "output": "Lưu bảng bằng mã và ghi quyết định cho từng đầu ra. Giữ hồ sơ gốc riêng, không đính kèm giấy tờ.",
+  "evidence": [
+    "Tác phẩm, vai biểu diễn và mã bản ghi",
+    "Hành động, mã căn cứ và điểm chưa rõ",
+    "Đầu ra chịu tác động, lựa chọn thay thế và câu cần hỏi"
+  ],
+  "marker": "Mốc kiểm · dòng nguồn nối tới tệp giao và tài liệu tham chiếu",
+  "media": "none",
+  "required": [],
+  "limit": "Đây là bài kiểm kê. Ứng dụng không đọc hồ sơ riêng, không xác minh hay cấp quyền sử dụng.",
+  "recheck": "Chọn một tệp xuất khác và truy ngược mỗi dòng, ghi ngay chỗ đứt liên kết thay vì suy từ tên bài.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phân biệt nguồn",
+      "levels": [
+        "Chỉ liệt kê tên WAV",
+        "Có người làm và tên bài",
+        "Nối phần viết, vai diễn, phiên ghi với đầu ra",
+        "Phát hiện thay nguồn ẩn trong một nhóm kết"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Nói rõ phần chưa biết",
+      "levels": [
+        "Đánh dấu mọi việc đã đủ",
+        "Nêu tài liệu thiếu",
+        "Tách hành động, căn cứ và việc chờ, có phương án khác",
+        "Cập nhật quyết định khi đổi mục đích dùng"
+      ]
+    }
+  ],
+  "recall": "Thêm một bản cắt ngắn trên giấy, dò nó về bản ghi cụ thể và ghi riêng việc định làm với đoạn đó.",
+  "week": "Rà dự án khác có cộng tác thật nếu đã có hoặc mô phỏng rõ trên giấy. Lập bảng và câu cần hỏi trước khi thay lượt thu vào gói.",
+  "onward": "R04.07 tập trung vào một nguồn âm khi mục đích đổi từ nằm trong mix sang giao rời.",
+  "source": "Dùng nhật ký và mã tài liệu bạn có thật. Tình huống giả định chỉ là bài tập, không tạo giấy phép hay xác nhận pháp lý.",
+  "review": "Không chấm theo số dòng được đánh dấu đủ. Ghi đúng điều chưa biết cũng là kết quả cần đạt.",
+  "version": 91
+}

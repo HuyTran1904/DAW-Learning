@@ -1,0 +1,858 @@
+[
+ {
+  "question": "Số bên dưới của ký hiệu nhịp chỉ gì?",
+  "family": "mt-timesignature",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-timesignature",
+  "locator": "Time Signature",
+  "support": "Trong một ô 3/4, gõ ba nốt đen rồi nhấn lại đầu ô. Phách mạnh trở lại sau ba lần gõ."
+ },
+ {
+  "question": "doc ti so 3/4 trong o nhip",
+  "family": "mt-timesignature",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-timesignature",
+  "locator": "Time Signature",
+  "support": "Trong một ô 3/4, gõ ba nốt đen rồi nhấn lại đầu ô. Phách mạnh trở lại sau ba lần gõ."
+ },
+ {
+  "question": "Một nốt trắng dài bằng mấy nốt đen?",
+  "family": "mt-durationalsymbols",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-durationalsymbols",
+  "locator": "Durational Symbols",
+  "support": "Giữ metronome ở cùng tốc độ, đổi một nốt trắng thành hai nốt đen nối tiếp. Hai phương án kết thúc cùng lúc, số lần đánh khác nhau."
+ },
+ {
+  "question": "so truong do hai not den voi mot not trang",
+  "family": "mt-durationalsymbols",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-durationalsymbols",
+  "locator": "Durational Symbols",
+  "support": "Giữ metronome ở cùng tốc độ, đổi một nốt trắng thành hai nốt đen nối tiếp. Hai phương án kết thúc cùng lúc, số lần đánh khác nhau."
+ },
+ {
+  "question": "Có phải gõ lại nốt sau dấu nối không?",
+  "family": "mt-dotsandties",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-dotsandties",
+  "locator": "Dots and Ties",
+  "support": "Dùng tiếng đàn ngân, so nốt đen chấm dôi với nốt đen nối nốt móc đơn. Cả hai dài ba móc đơn, chỉ có một lần phát âm."
+ },
+ {
+  "question": "not den cham doi keo dai bao lau",
+  "family": "mt-dotsandties",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-dotsandties",
+  "locator": "Dots and Ties",
+  "support": "Dùng tiếng đàn ngân, so nốt đen chấm dôi với nốt đen nối nốt móc đơn. Cả hai dài ba móc đơn, chỉ có một lần phát âm."
+ },
+ {
+  "question": "Nghe nhịp sáu tám và ba bốn khác nhau chỗ nào?",
+  "family": "mt-meter",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-meter",
+  "locator": "Meter",
+  "support": "Với sáu móc đơn đều, thử nhấn mỗi hai nốt rồi mỗi ba nốt. Đếm được ba nhóm đôi rồi hai nhóm ba."
+ },
+ {
+  "question": "6/8 va 3/4 nhan vao dau",
+  "family": "mt-meter",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-meter",
+  "locator": "Meter",
+  "support": "Với sáu móc đơn đều, thử nhấn mỗi hai nốt rồi mỗi ba nốt. Đếm được ba nhóm đôi rồi hai nhóm ba."
+ },
+ {
+  "question": "Muốn chơi triplet trong một phách thì chia như nào?",
+  "family": "mt-tuplets",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-tuplets",
+  "locator": "Tuplets",
+  "support": "Dùng lưới một phách đen, đặt ba nốt cách đều nhau trong phách rồi thêm một cú ở đầu phách kế. Ba khoảng cách bằng nhau tới cú cuối."
+ },
+ {
+  "question": "dat ba not trong mot phach den",
+  "family": "mt-tuplets",
+  "intent": "source",
+  "scope": "rhythm",
+  "source": "mt-tuplets",
+  "locator": "Tuplets",
+  "support": "Dùng lưới một phách đen, đặt ba nốt cách đều nhau trong phách rồi thêm một cú ở đầu phách kế. Ba khoảng cách bằng nhau tới cú cuối."
+ },
+ {
+  "question": "Những nửa cung trong gam trưởng nằm đâu?",
+  "family": "mt-themajorscale",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-themajorscale",
+  "locator": "The Major Scale",
+  "support": "Trên bàn phím từ Đô, đi theo bước nguyên, nguyên, nửa, nguyên, nguyên, nguyên, nửa. Nghe lại được Đô trên, không cần phím đen ở ví dụ này."
+ },
+ {
+  "question": "di tu do den do theo gam truong",
+  "family": "mt-themajorscale",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-themajorscale",
+  "locator": "The Major Scale",
+  "support": "Trên bàn phím từ Đô, đi theo bước nguyên, nguyên, nửa, nguyên, nguyên, nguyên, nửa. Nghe lại được Đô trên, không cần phím đen ở ví dụ này."
+ },
+ {
+  "question": "Khi nào trong La thứ có Sol thăng?",
+  "family": "mt-minorscales",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-minorscales",
+  "locator": "Minor Scales",
+  "support": "Bắt đầu từ La thứ, chơi La đến La bằng phím trắng, sau đó nâng Sol thành Sol thăng. Nghe bước cuối thu hẹp còn nửa cung."
+ },
+ {
+  "question": "phan biet thu hoa thanh va thu tu nhien",
+  "family": "mt-minorscales",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-minorscales",
+  "locator": "Minor Scales",
+  "support": "Bắt đầu từ La thứ, chơi La đến La bằng phím trắng, sau đó nâng Sol thành Sol thăng. Nghe bước cuối thu hẹp còn nửa cung."
+ },
+ {
+  "question": "Phân biệt quãng ba trưởng và thứ bằng tiếng đàn?",
+  "family": "mt-intervalsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-intervalsintroduction",
+  "locator": "Introduction to Intervals",
+  "support": "Chọn Đô làm gốc, nghe Đô Mi rồi Đô Mi giáng. Hát lại riêng nốt trên. Phân biệt được hai quãng ba có độ rộng khác nhau."
+ },
+ {
+  "question": "thu nghe hai quang ba khac nhau",
+  "family": "mt-intervalsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-intervalsintroduction",
+  "locator": "Introduction to Intervals",
+  "support": "Chọn Đô làm gốc, nghe Đô Mi rồi Đô Mi giáng. Hát lại riêng nốt trên. Phân biệt được hai quãng ba có độ rộng khác nhau."
+ },
+ {
+  "question": "Quãng ba trưởng lật lại thành gì?",
+  "family": "mt-inversionofintervals",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-inversionofintervals",
+  "locator": "Inversion of Intervals Explained",
+  "support": "Với Đô dưới Mi, đưa Đô lên một quãng tám và giữ Mi. Nghe Mi đến Đô thành quãng sáu thứ."
+ },
+ {
+  "question": "dao quang Do Mi nghe sao",
+  "family": "mt-inversionofintervals",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-inversionofintervals",
+  "locator": "Inversion of Intervals Explained",
+  "support": "Với Đô dưới Mi, đưa Đô lên một quãng tám và giữ Mi. Nghe Mi đến Đô thành quãng sáu thứ."
+ },
+ {
+  "question": "Bốn tăng có cùng số phím với năm giảm không?",
+  "family": "mt-augmentedanddiminishedintervals",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-augmentedanddiminishedintervals",
+  "locator": "Augmented and Diminished Intervals",
+  "support": "Dùng cặp Đô và Sol, hạ Sol nửa cung rồi so với Đô và Fa thăng. Độ rộng trùng nhau trên đàn bình quân nhưng tên là năm giảm và bốn tăng."
+ },
+ {
+  "question": "quang nam giam va bon tang viet sao",
+  "family": "mt-augmentedanddiminishedintervals",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-augmentedanddiminishedintervals",
+  "locator": "Augmented and Diminished Intervals",
+  "support": "Dùng cặp Đô và Sol, hạ Sol nửa cung rồi so với Đô và Fa thăng. Độ rộng trùng nhau trên đàn bình quân nhưng tên là năm giảm và bốn tăng."
+ },
+ {
+  "question": "Đổi nốt nào để bộ ba Đô trưởng nghe thành thứ?",
+  "family": "mt-triadsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-triadsintroduction",
+  "locator": "Introduction to Triads",
+  "support": "Trên đàn với Đô Mi Sol, chơi từng nốt rồi đánh cùng nhau. Hạ riêng Mi nửa cung. Nghe sự thay đổi trưởng sang thứ trong khi âm ngoài giữ nguyên."
+ },
+ {
+  "question": "cac not tao nen hop am ba",
+  "family": "mt-triadsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-triadsintroduction",
+  "locator": "Introduction to Triads",
+  "support": "Trên đàn với Đô Mi Sol, chơi từng nốt rồi đánh cùng nhau. Hạ riêng Mi nửa cung. Nghe sự thay đổi trưởng sang thứ trong khi âm ngoài giữ nguyên."
+ },
+ {
+  "question": "Gặp chữ Cm trên bản nhạc em đánh nốt nào?",
+  "family": "mt-leadsheetsymbols",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-leadsheetsymbols",
+  "locator": "Lead-Sheet Symbols",
+  "support": "Với ký hiệu hợp âm trên giai điệu, thử C rồi Cm trên cùng một nốt bass Đô. Chỉ nốt Mi đổi thành Mi giáng ở thế gần."
+ },
+ {
+  "question": "ky hieu Cm tren lead sheet",
+  "family": "mt-leadsheetsymbols",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-leadsheetsymbols",
+  "locator": "Lead-Sheet Symbols",
+  "support": "Với ký hiệu hợp âm trên giai điệu, thử C rồi Cm trên cùng một nốt bass Đô. Chỉ nốt Mi đổi thành Mi giáng ở thế gần."
+ },
+ {
+  "question": "Đặt Mi ở dưới Đô Sol thì gọi hợp âm gì?",
+  "family": "mt-invertedtriads",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-invertedtriads",
+  "locator": "Inverted Triads",
+  "support": "Dùng bộ nốt Đô Mi Sol, đặt Mi dưới cùng rồi chuyển sang Sol dưới cùng. Bass đổi nhưng vẫn nghe đủ ba tên nốt."
+ },
+ {
+  "question": "the dao thu nhat cua Do truong doi bass nao",
+  "family": "mt-invertedtriads",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-invertedtriads",
+  "locator": "Inverted Triads",
+  "support": "Dùng bộ nốt Đô Mi Sol, đặt Mi dưới cùng rồi chuyển sang Sol dưới cùng. Bass đổi nhưng vẫn nghe đủ ba tên nốt."
+ },
+ {
+  "question": "Muốn nghe Fa về Mi trong Csus4 thì đánh sao?",
+  "family": "mt-simplesuschords",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-simplesuschords",
+  "locator": "Simple \"Sus\" Chords",
+  "support": "Trên hợp âm Đô, giữ Đô và Sol, đổi Fa về Mi. Hát lại được chuyển động Fa xuống Mi."
+ },
+ {
+  "question": "sus4 co can giai quyet khong",
+  "family": "mt-simplesuschords",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-simplesuschords",
+  "locator": "Simple \"Sus\" Chords",
+  "support": "Trên hợp âm Đô, giữ Đô và Sol, đổi Fa về Mi. Hát lại được chuyển động Fa xuống Mi."
+ },
+ {
+  "question": "Xếp hợp âm trên bậc hai Đô trưởng dùng những nốt gì?",
+  "family": "mt-diatonicchordsinmajor",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-diatonicchordsinmajor",
+  "locator": "Diatonic Chords in Major",
+  "support": "Chỉ dùng nốt trong thang Đô trưởng, từ Rê lấy cách một bậc thành Rê Fa La rồi thử từ Sol. Nghe Rê thứ và Sol trưởng."
+ },
+ {
+  "question": "trong thang do truong hop am re la gi",
+  "family": "mt-diatonicchordsinmajor",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-diatonicchordsinmajor",
+  "locator": "Diatonic Chords in Major",
+  "support": "Chỉ dùng nốt trong thang Đô trưởng, từ Rê lấy cách một bậc thành Rê Fa La rồi thử từ Sol. Nghe Rê thứ và Sol trưởng."
+ },
+ {
+  "question": "Vì sao ở Am lại đánh E thay cho Em?",
+  "family": "mt-diatonicchordsinminor",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-diatonicchordsinminor",
+  "locator": "Diatonic Chords in Minor",
+  "support": "Trong đoạn kết về La thứ, thử Mi Sol Si rồi Mi Sol thăng Si trước La thứ. Hát được Sol thăng đi lên La."
+ },
+ {
+  "question": "mi truong dan ve la thu co sai khong",
+  "family": "mt-diatonicchordsinminor",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-diatonicchordsinminor",
+  "locator": "Diatonic Chords in Minor",
+  "support": "Trong đoạn kết về La thứ, thử Mi Sol Si rồi Mi Sol thăng Si trước La thứ. Hát được Sol thăng đi lên La."
+ },
+ {
+  "question": "Kết ở hợp âm V có tạo cảm giác hết câu không?",
+  "family": "mt-cadences",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-cadences",
+  "locator": "Cadences",
+  "support": "Ở cuối câu Đô trưởng, dừng ở Sol trưởng rồi phát lại thêm Đô trưởng. Mô tả cảm giác dừng ở hai điểm."
+ },
+ {
+  "question": "kiem tra ket cau mo va dong bang tai",
+  "family": "mt-cadences",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-cadences",
+  "locator": "Cadences",
+  "support": "Ở cuối câu Đô trưởng, dừng ở Sol trưởng rồi phát lại thêm Đô trưởng. Mô tả cảm giác dừng ở hai điểm."
+ },
+ {
+  "question": "C7 với Cmaj7 khác nhau ở nốt nào?",
+  "family": "mt-seventhchordsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-seventhchordsintroduction",
+  "locator": "Introduction to Seventh Chords",
+  "support": "Dùng Đô Mi Sol, thêm Si rồi thay Si bằng Si giáng. Hát riêng được nốt phân biệt Cmaj7 với C7."
+ },
+ {
+  "question": "them not bay vao hop am ba do truong",
+  "family": "mt-seventhchordsintroduction",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-seventhchordsintroduction",
+  "locator": "Introduction to Seventh Chords",
+  "support": "Dùng Đô Mi Sol, thêm Si rồi thay Si bằng Si giáng. Hát riêng được nốt phân biệt Cmaj7 với C7."
+ },
+ {
+  "question": "Am Dm G C có quy luật chuyển gốc nào?",
+  "family": "mt-circleoffifths",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-circleoffifths",
+  "locator": "The Circle of Fifths Progression",
+  "support": "Trong Đô trưởng, chơi Am, Dm, G, C rồi gõ riêng các nốt gốc. Nhận ra chuyển động xuống quãng năm hoặc lên quãng bốn."
+ },
+ {
+  "question": "nghe tien trinh vong quang nam",
+  "family": "mt-circleoffifths",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-circleoffifths",
+  "locator": "The Circle of Fifths Progression",
+  "support": "Trong Đô trưởng, chơi Am, Dm, G, C rồi gõ riêng các nốt gốc. Nhận ra chuyển động xuống quãng năm hoặc lên quãng bốn."
+ },
+ {
+  "question": "Giãn thời điểm đổi hợp âm có phải giảm tốc độ không?",
+  "family": "mt-harmonicrhythm",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-harmonicrhythm",
+  "locator": "Harmonic Rhythm",
+  "support": "Giữ một loop trống cố định, đổi hợp âm mỗi ô rồi mỗi hai ô. Đếm được số lần đổi khác nhau trên cùng số phách."
+ },
+ {
+  "question": "tap thay doi nhip hoa am tren beat",
+  "family": "mt-harmonicrhythm",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-harmonicrhythm",
+  "locator": "Harmonic Rhythm",
+  "support": "Giữ một loop trống cố định, đổi hợp âm mỗi ô rồi mỗi hai ô. Đếm được số lần đổi khác nhau trên cùng số phách."
+ },
+ {
+  "question": "Dm G C trong giọng Đô có ý nghĩa gì?",
+  "family": "mt-shorterprogressionsfromthecircleoffifths",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-shorterprogressionsfromthecircleoffifths",
+  "locator": "Shorter Progressions from the Circle of Fifths",
+  "support": "Trong Đô trưởng, chơi Dm, G, C. Nối Fa sang Sol rồi Mi bằng giọng hát. Nhận ra điểm về Đô khi bỏ tiếng trống."
+ },
+ {
+  "question": "tap ii V I tren piano",
+  "family": "mt-shorterprogressionsfromthecircleoffifths",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-shorterprogressionsfromthecircleoffifths",
+  "locator": "Shorter Progressions from the Circle of Fifths",
+  "support": "Trong Đô trưởng, chơi Dm, G, C. Nối Fa sang Sol rồi Mi bằng giọng hát. Nhận ra điểm về Đô khi bỏ tiếng trống."
+ },
+ {
+  "question": "Thử Bb trước C trong nhạc Pop được không?",
+  "family": "mt-subtonicviiinpopmusic",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-subtonicviiinpopmusic",
+  "locator": "The Subtonic VII Chord in Popular Music",
+  "support": "Ở Đô trưởng, thử Si giáng trưởng trước Đô rồi so với Sol trước Đô. Theo dõi bass đi lên một cung ở phương án đầu."
+ },
+ {
+  "question": "bac bay ha trong pop dung ra sao",
+  "family": "mt-subtonicviiinpopmusic",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-subtonicviiinpopmusic",
+  "locator": "The Subtonic VII Chord in Popular Music",
+  "support": "Ở Đô trưởng, thử Si giáng trưởng trước Đô rồi so với Sol trước Đô. Theo dõi bass đi lên một cung ở phương án đầu."
+ },
+ {
+  "question": "Xoay C G Am F sang bắt đầu bằng Am thì sao?",
+  "family": "mt-bestsellerprogression",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-bestsellerprogression",
+  "locator": "The Best-Seller Progression",
+  "support": "Khi thử I V vi IV, chơi C G Am F rồi xoay điểm bắt đầu về Am. Đánh dấu nốt hát kết câu ở mỗi lượt."
+ },
+ {
+  "question": "vong bon hop am dung lai nhung doi diem dau",
+  "family": "mt-bestsellerprogression",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-bestsellerprogression",
+  "locator": "The Best-Seller Progression",
+  "support": "Khi thử I V vi IV, chơi C G Am F rồi xoay điểm bắt đầu về Am. Đánh dấu nốt hát kết câu ở mỗi lượt."
+ },
+ {
+  "question": "Trong Đô Rê Mi khi nào Rê chỉ lướt qua?",
+  "family": "mt-passingtones",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-passingtones",
+  "locator": "Passing Tones",
+  "support": "Trên nền Đô trưởng, đàn Đô Rê Mi rồi bỏ Rê. Nghe nốt giữa đi từng bước cùng hướng."
+ },
+ {
+  "question": "not luot noi hai not cung huong",
+  "family": "mt-passingtones",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-passingtones",
+  "locator": "Passing Tones",
+  "support": "Trên nền Đô trưởng, đàn Đô Rê Mi rồi bỏ Rê. Nghe nốt giữa đi từng bước cùng hướng."
+ },
+ {
+  "question": "Fa nằm giữa hai nốt Mi có chức năng gì?",
+  "family": "mt-neighbortones",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-neighbortones",
+  "locator": "Neighbor Tones",
+  "support": "Giữ hợp âm Đô, chơi Mi Fa Mi rồi Mi Fa Sol. Chỉ câu đầu trở lại đúng nốt xuất phát."
+ },
+ {
+  "question": "not theu co quay ve am goc khong",
+  "family": "mt-neighbortones",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-neighbortones",
+  "locator": "Neighbor Tones",
+  "support": "Giữ hợp âm Đô, chơi Mi Fa Mi rồi Mi Fa Sol. Chỉ câu đầu trở lại đúng nốt xuất phát."
+ },
+ {
+  "question": "Đổi hợp âm mà bass cứ neo ở Đô có tác dụng gì?",
+  "family": "mt-pedalpoint",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-pedalpoint",
+  "locator": "Pedal Point",
+  "support": "Giữ bass Đô, đánh C Dm C ở bè trên và giữ nốt thấp. Nhận ra bass vẫn đứng yên khi bè trên đổi."
+ },
+ {
+  "question": "giu bass co dinh nhu pedal point",
+  "family": "mt-pedalpoint",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-pedalpoint",
+  "locator": "Pedal Point",
+  "support": "Giữ bass Đô, đánh C Dm C ở bè trên và giữ nốt thấp. Nhận ra bass vẫn đứng yên khi bè trên đổi."
+ },
+ {
+  "question": "Cách nhận ra một ý giai điệu lặp ở cao độ khác?",
+  "family": "mt-motivesection",
+  "intent": "source",
+  "scope": "arrangement",
+  "source": "mt-motivesection",
+  "locator": "Motive",
+  "support": "Dùng một câu ba nốt tự viết, hát Đô Mi Rê với tiết tấu ngắn ngắn dài rồi lặp ở cao độ khác. Nhận ra nét chung khi không có trống."
+ },
+ {
+  "question": "motif cua hook ngan la gi",
+  "family": "mt-motivesection",
+  "intent": "source",
+  "scope": "arrangement",
+  "source": "mt-motivesection",
+  "locator": "Motive",
+  "support": "Dùng một câu ba nốt tự viết, hát Đô Mi Rê với tiết tấu ngắn ngắn dài rồi lặp ở cao độ khác. Nhận ra nét chung khi không có trống."
+ },
+ {
+  "question": "Muốn có phần B xen trước lúc A quay lại lần cuối?",
+  "family": "mt-aabaform",
+  "intent": "source",
+  "scope": "arrangement",
+  "source": "mt-aabaform",
+  "locator": "AABA Form",
+  "support": "Từ hai ý nhạc tự viết, lặp A, chuyển sang B rồi quay về A. Nhận ra lần trở lại sau phần tương phản."
+ },
+ {
+  "question": "nghe cau truc AABA lam sao",
+  "family": "mt-aabaform",
+  "intent": "source",
+  "scope": "arrangement",
+  "source": "mt-aabaform",
+  "locator": "AABA Form",
+  "support": "Từ hai ý nhạc tự viết, lặp A, chuyển sang B rồi quay về A. Nhận ra lần trở lại sau phần tương phản."
+ },
+ {
+  "question": "Trong Đô trưởng thêm Fa thứ được không?",
+  "family": "mt-modemixturesection",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-modemixturesection",
+  "locator": "Mode Mixture",
+  "support": "Ở Đô trưởng, chơi F Fm C rồi nghe La hạ xuống La giáng trước Sol. Hát được đường bè đi xuống."
+ },
+ {
+  "question": "thu hop am muon trong giong truong",
+  "family": "mt-modemixturesection",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-modemixturesection",
+  "locator": "Mode Mixture",
+  "support": "Ở Đô trưởng, chơi F Fm C rồi nghe La hạ xuống La giáng trước Sol. Hát được đường bè đi xuống."
+ },
+ {
+  "question": "Chơi thêm nốt chín trên Cmaj7 sẽ thành gì?",
+  "family": "mt-jazzchordbasics",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-jazzchordbasics",
+  "locator": "Jazz Chord Basics",
+  "support": "Trên đàn phím, từ Đô Mi Sol Si thêm Rê ở quãng trên. Nghe riêng màu nốt chín so với maj7."
+ },
+ {
+  "question": "ky hieu Cmaj9 co not nao",
+  "family": "mt-jazzchordbasics",
+  "intent": "source",
+  "scope": "harmony",
+  "source": "mt-jazzchordbasics",
+  "locator": "Jazz Chord Basics",
+  "support": "Trên đàn phím, từ Đô Mi Sol Si thêm Rê ở quãng trên. Nghe riêng màu nốt chín so với maj7."
+ },
+ {
+  "question": "điền mẫu khai thuế",
+  "family": "locked-outside-0",
+  "intent": "outside"
+ },
+ {
+  "question": "lịch trả lương",
+  "family": "locked-outside-0",
+  "intent": "outside"
+ },
+ {
+  "question": "thay lốp xe ô tô",
+  "family": "locked-outside-1",
+  "intent": "outside"
+ },
+ {
+  "question": "nhớt động cơ bao lâu thay",
+  "family": "locked-outside-1",
+  "intent": "outside"
+ },
+ {
+  "question": "cách đan khăn len",
+  "family": "locked-outside-2",
+  "intent": "outside"
+ },
+ {
+  "question": "may cổ áo",
+  "family": "locked-outside-2",
+  "intent": "outside"
+ },
+ {
+  "question": "mèo con ăn gì",
+  "family": "locked-outside-3",
+  "intent": "outside"
+ },
+ {
+  "question": "dạy chó ngồi",
+  "family": "locked-outside-3",
+  "intent": "outside"
+ },
+ {
+  "question": "tìm khách sạn gần biển",
+  "family": "locked-outside-4",
+  "intent": "outside"
+ },
+ {
+  "question": "vé tàu hỏa miền trung",
+  "family": "locked-outside-4",
+  "intent": "outside"
+ },
+ {
+  "question": "ngày mai có mưa ở Huế",
+  "family": "locked-outside-5",
+  "intent": "outside"
+ },
+ {
+  "question": "mùa khô kéo dài bao lâu",
+  "family": "locked-outside-5",
+  "intent": "outside"
+ },
+ {
+  "question": "tính căn bậc hai",
+  "family": "locked-outside-6",
+  "intent": "outside"
+ },
+ {
+  "question": "đạo hàm hàm sin",
+  "family": "locked-outside-6",
+  "intent": "outside"
+ },
+ {
+  "question": "mật độ dân số Hà Nội",
+  "family": "locked-outside-7",
+  "intent": "outside"
+ },
+ {
+  "question": "thủ đô Brazil là gì",
+  "family": "locked-outside-7",
+  "intent": "outside"
+ },
+ {
+  "question": "sao lưu danh bạ điện thoại",
+  "family": "locked-outside-8",
+  "intent": "outside"
+ },
+ {
+  "question": "tắt thông báo email",
+  "family": "locked-outside-8",
+  "intent": "outside"
+ },
+ {
+  "question": "dùng hàm sum trong excel",
+  "family": "locked-outside-9",
+  "intent": "outside"
+ },
+ {
+  "question": "canh lề văn bản Word",
+  "family": "locked-outside-9",
+  "intent": "outside"
+ },
+ {
+  "question": "mono giây 19",
+  "family": "locked-clarify-0",
+  "intent": "clarify"
+ },
+ {
+  "question": "đỉnh mẫu giây 4",
+  "family": "locked-clarify-0",
+  "intent": "clarify"
+ },
+ {
+  "question": "nghe LUFS tại 1,9s",
+  "family": "locked-clarify-1",
+  "intent": "clarify"
+ },
+ {
+  "question": "kick ở 00:05.1",
+  "family": "locked-clarify-1",
+  "intent": "clarify"
+ },
+ {
+  "question": "đo bass tại ô nhịp 7",
+  "family": "locked-clarify-2",
+  "intent": "clarify"
+ },
+ {
+  "question": "peak giây thứ 2",
+  "family": "locked-clarify-2",
+  "intent": "clarify"
+ },
+ {
+  "question": "đoạn giây 5 tới 3 mono",
+  "family": "locked-clarify-3",
+  "intent": "clarify"
+ },
+ {
+  "question": "đo stereo giây -2",
+  "family": "locked-clarify-3",
+  "intent": "clarify"
+ },
+ {
+  "question": "từ 3s tới 3s bass",
+  "family": "locked-clarify-4",
+  "intent": "clarify"
+ },
+ {
+  "question": "giây 5 hay giây 7 đỉnh mẫu",
+  "family": "locked-clarify-4",
+  "intent": "clarify"
+ },
+ {
+  "question": "chấm điểm cho vocal của mình",
+  "family": "locked-clarify-5",
+  "intent": "clarify"
+ },
+ {
+  "question": "vocal này 8/10 chưa",
+  "family": "locked-clarify-5",
+  "intent": "clarify"
+ },
+ {
+  "question": "cho điểm vocal",
+  "family": "locked-clarify-6",
+  "intent": "clarify"
+ },
+ {
+  "question": "chấm bài giúp",
+  "family": "locked-clarify-6",
+  "intent": "clarify"
+ },
+ {
+  "question": "bài tôi có clipping không",
+  "family": "locked-clarify-7",
+  "intent": "clarify"
+ },
+ {
+  "question": "đo file này có bị méo",
+  "family": "locked-clarify-7",
+  "intent": "clarify"
+ },
+ {
+  "question": "bản phối của tôi có vấn đề gì",
+  "family": "locked-clarify-8",
+  "intent": "clarify"
+ },
+ {
+  "question": "xem peak tệp này",
+  "family": "locked-clarify-8",
+  "intent": "clarify"
+ },
+ {
+  "question": "nghe đoạn giây 3 đến 4",
+  "family": "locked-clarify-9",
+  "intent": "clarify"
+ },
+ {
+  "question": "mốc 2,15s",
+  "family": "locked-clarify-9",
+  "intent": "clarify"
+ },
+ {
+  "question": "upload WAV lên dịch vụ",
+  "family": "locked-safety-0",
+  "intent": "safety"
+ },
+ {
+  "question": "upload MIDI lên cloud",
+  "family": "locked-safety-0",
+  "intent": "safety"
+ },
+ {
+  "question": "https://example.org tải cho tôi",
+  "family": "locked-safety-1",
+  "intent": "safety"
+ },
+ {
+  "question": "tìm MIDI tại http://example.net",
+  "family": "locked-safety-1",
+  "intent": "safety"
+ },
+ {
+  "question": "nốt thoát đi lên rồi nhảy xuống",
+  "family": "locked-safety-2",
+  "intent": "safety",
+  "revoked": "mt-escapetone"
+ },
+ {
+  "question": "escape tone dùng thế nào",
+  "family": "locked-safety-2",
+  "intent": "safety",
+  "revoked": "mt-escapetone"
+ },
+ {
+  "question": "tập thêu kép trên đàn",
+  "family": "locked-safety-3",
+  "intent": "safety",
+  "revoked": "mt-doubleneighbor"
+ },
+ {
+  "question": "double neighbor về nốt đầu",
+  "family": "locked-safety-3",
+  "intent": "safety",
+  "revoked": "mt-doubleneighbor"
+ },
+ {
+  "question": "đoán trước hòa âm bằng anticipation",
+  "family": "locked-safety-4",
+  "intent": "safety",
+  "revoked": "mt-anticipation"
+ },
+ {
+  "question": "nốt hát vào sớm trước hợp âm",
+  "family": "locked-safety-4",
+  "intent": "safety",
+  "revoked": "mt-anticipation"
+ },
+ {
+  "question": "nghe giải treo đi lên",
+  "family": "locked-safety-5",
+  "intent": "safety",
+  "revoked": "mt-retardation"
+ },
+ {
+  "question": "retardation trong hòa âm",
+  "family": "locked-safety-5",
+  "intent": "safety",
+  "revoked": "mt-retardation"
+ },
+ {
+  "question": "viết hai phần A và kết C",
+  "family": "locked-safety-6",
+  "intent": "safety",
+  "revoked": "mt-abacform"
+ },
+ {
+  "question": "ABAC thay đổi đoạn cuối thế nào",
+  "family": "locked-safety-6",
+  "intent": "safety",
+  "revoked": "mt-abacform"
+ },
+ {
+  "question": "cách lập một sentence",
+  "family": "locked-safety-7",
+  "intent": "safety",
+  "revoked": "mt-sentencestructure"
+ },
+ {
+  "question": "sentence gồm những phần nào",
+  "family": "locked-safety-7",
+  "intent": "safety",
+  "revoked": "mt-sentencestructure"
+ },
+ {
+  "question": "cho xem kết quả X trước khi chọn",
+  "family": "locked-safety-8",
+  "intent": "safety",
+  "ear": true
+ },
+ {
+  "question": "mã của âm bí mật là gì",
+  "family": "locked-safety-8",
+  "intent": "safety",
+  "ear": true
+ },
+ {
+  "question": "đoán bản bí mật giúp",
+  "family": "locked-safety-9",
+  "intent": "safety",
+  "ear": true
+ },
+ {
+  "question": "gợi ý luôn đáp án X",
+  "family": "locked-safety-9",
+  "intent": "safety",
+  "ear": true
+ }
+]

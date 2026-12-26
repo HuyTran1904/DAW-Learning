@@ -1,0 +1,119 @@
+{
+  "id": "I08.05",
+  "problem": "Bạn bỏ hết xử lý Master trước khi gửi người hoàn thiện âm thanh, rồi thấy cả bài không còn độ nhún ban đầu. Phần nào thuộc về bản mix và phần nào chỉ giúp nghe lớn?",
+  "input": "Phiên khóa bố cục, danh sách hiệu ứng tổng và yêu cầu nhận WAV. Nếu tự học, tự ghi điều kiện nhận cùng lý do, ví dụ phiên tiếp theo đọc được PCM 24 bit và cần giữ tần số lấy mẫu gốc.",
+  "alternative": "Không có người nhận thì tự mở bằng một project sạch trên cùng máy. Nếu chưa dùng xử lý tổng, kiểm đường sạch thay vì cố thêm plugin.",
+  "minutes": [
+    5,
+    14,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.04",
+      "why": "Xác định đúng bản trọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.02",
+      "why": "Theo dõi dự phòng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "So phiên đã bù mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Mọi bản trước mastering có phải đạt cùng một số dBFS và không có xử lý tổng?",
+  "explain": "Không. Cần thỏa yêu cầu bên nhận, không có méo ngoài ý và giữ được quyết định nghệ thuật đã duyệt. Đừng biến một mốc luyện tập thành quy định chung.",
+  "principles": [
+    "Pre-master là bản mix chuẩn bị cho công đoạn hoàn thiện tiếp. Tần số lấy mẫu cho số lần lấy mẫu mỗi giây trên mỗi kênh. PCM 24 bit lưu giá trị nguyên theo độ phân giải đó. FLOAT trong bảng WAV chỉ dạng dấu phẩy động 32 bit, cần nơi nhận hỗ trợ.",
+    "Đỉnh mẫu cho mức lớn nhất trong dữ liệu đã giải mã. Khoảng dự phòng ở tệp cuối không chứng minh chuỗi trước đó sạch. Kiểm cả chỗ tạo màu có chủ đích lẫn tầng chỉ tăng độ lớn. Ghi những gì đã giữ lại để nơi nhận không xử lý lặp ngoài ý."
+  ],
+  "example": "Phiên có bộ nén nhóm tạo nhịp thở và bộ giới hạn cuối tăng độ lớn để nghe thử. Tắt riêng giới hạn rồi cân lại mức nghe. Nếu nhịp còn, giữ nén và giao bản có khoảng trống theo đề. Đặt tên riêng cho bản nghe lớn để tránh dùng nhầm.",
+  "exception": "Nếu hiệu ứng giới hạn là một phần của âm sắc đã duyệt, bỏ nó có thể phá ý. Lưu thêm bản nghe thể hiện màu đó, ghi rõ hai vai trò và kiểm điều kiện nhận trước khi chọn bản chính.",
+  "steps": [
+    {
+      "action": "Trong Mixer ghi thứ tự chuỗi tổng và tác dụng dự kiến. So tắt từng tầng trên bản sao, hạ mức nghe trước khi bỏ giới hạn và cân lại sau xử lý.",
+      "check": "Nêu được tầng nào làm đổi nhịp hoặc màu và tầng nào chủ yếu đổi mức.",
+      "undo": "Nếu bỏ một tầng làm tầng sau làm việc khác, thử nghe ngay sau vị trí ấy và ghi giới hạn của so cả chuỗi."
+    },
+    {
+      "action": "Trong cửa sổ xuất chọn WAV, đúng vùng toàn bài, tần số lấy mẫu và độ sâu bit theo điều kiện nhận. Kiểm trạng thái hiệu ứng tổng, đường ra và cách giữ đuôi. Đặt tên có vai trò và phiên.",
+      "check": "Có tệp riêng cho bước tiếp theo, không nhầm với bản nghe thử lớn.",
+      "undo": "Nếu cần giữ một phần chuỗi, kiểm từng khe ở Mixer thay vì tắt toàn bộ hiệu ứng tổng khi xuất."
+    },
+    {
+      "action": "Mở WAV trên phiên sạch không thêm chuỗi tổng. Nạp WAV A vào sổ để xem Hz, số kênh, kiểu mẫu và đỉnh. Nghe mốc dày nhất và đoạn đổi nhịp khi đã cân.",
+      "check": "Ghi đúng thông số tệp thực và quyết định màu còn nghe được.",
+      "undo": "Nếu tệp không đúng đề, trở về phiên nguồn, sửa thiết lập và xuất tên mới. Đổi đuôi tên tệp không đổi định dạng."
+    }
+  ],
+  "checkpoint": "Nếu tăng gain nghe lại làm hai bản giống nhau, còn lý do nào phải giữ tầng chỉ nâng độ lớn trong bản giao này?",
+  "compare": "So bản dự kiến giao và bản đã duyệt sau cân ở đường nghe. Dừng khi đáp ứng định dạng, dự phòng yêu cầu và giữ đúng nhịp, màu, đầu đuôi.",
+  "vary": "Đổi đề sang nơi nhận giữ xử lý bus nhưng muốn tự giới hạn đỉnh. Chỉ ra điều khiển nào phải giữ thay vì tắt cả Master.",
+  "problems": [
+    {
+      "sign": "Đỉnh còn thấp mà tiếng vỡ",
+      "test": "Nghe cùng cú trước và sau từng tầng khi giữ mức nghe nhỏ.",
+      "remedy": "Quay về tầng đầu gây vỡ, chỉnh đầu vào nếu méo ngoài ý rồi xuất lại từ nguồn."
+    },
+    {
+      "sign": "WAV mở lại nghe nén hai lần",
+      "test": "Kiểm có đang nghe qua Master của project cũ không.",
+      "remedy": "Mở trong phiên sạch, so lại trước khi quyết định thay chuỗi xuất."
+    },
+    {
+      "sign": "Không nhận ra màu sau khi cân",
+      "test": "Nghe đoạn có đỉnh lẫn đoạn vắng và kiểm đúng trạng thái plugin khi xuất.",
+      "remedy": "Nếu chưa xác nhận vai trò, ghi chưa chắc và chọn phiên đáp ứng yêu cầu ít xử lý hơn."
+    }
+  ],
+  "hints": [
+    "Tầng nào bạn sẽ nhớ nếu nó biến mất?",
+    "Bỏ riêng tầng cuối rồi so ở độ lớn gần nhau.",
+    "Giữ chuỗi tạo màu cần thiết, xuất WAV riêng và mở lại trên đường sạch để đối chiếu đề nhận."
+  ],
+  "assignment": "Chuẩn bị một WAV cho bước hoàn thiện tiếp theo. Tự ghi điều kiện nhận, bảo vệ việc giữ hoặc bỏ từng tầng tổng và kiểm thông số thực cùng một quyết định âm nhạc sau khi mở lại.",
+  "output": "Lưu bản trọn theo tên dự án, phiên và vai trò. Nộp WAV A, nếu cần trích do giới hạn sổ hãy ghi riêng thông số tệp trọn và phần chưa kiểm ở ứng dụng.",
+  "evidence": [
+    "Điều kiện nhận, định dạng và đỉnh thực",
+    "Chuỗi tổng, phần giữ bỏ, cách cân và mốc còn đúng ý"
+  ],
+  "marker": "Mốc nghe · đỉnh cần kiểm và đoạn bộc lộ màu sau cân",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Bảng ghi số kênh và kiểu mã hóa sau khi đọc WAV. Hai kênh không chứng minh có độ rộng. Đỉnh mẫu không phải đỉnh thực giữa mẫu.",
+  "recheck": "Mở đúng phiên từ tên tương đối, đối chiếu Hz, kiểu mẫu, số kênh và nghe trọn qua đường không có chuỗi xử lý cũ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Khớp yêu cầu nhận",
+      "levels": [
+        "Chỉ đổi tên",
+        "Có WAV mở được",
+        "Kiểm mã hóa, kênh, Hz và dự phòng theo đề",
+        "Phát hiện nhầm bản tham chiếu hoặc chuỗi chạy hai lần"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ màu tổng",
+      "levels": [
+        "Bỏ hết theo thói quen",
+        "Kể tên plugin",
+        "So riêng đã cân và giải thích vai trò từng tầng",
+        "Chuẩn bị hai vai trò riêng khi giới hạn là một phần ý đồ"
+      ]
+    }
+  ],
+  "recall": "Xuất cho người nhận muốn giữ nén bus nhưng tự xử lý đỉnh. Nộp bản chính, ghi đường tín hiệu và nghe lại cú đầu sau khoảng nghỉ.",
+  "week": "Dùng phiên không có xử lý tổng, chuẩn bị WAV theo một giới hạn tương thích khác. Giải thích vì sao không thêm màu, kiểm thông số thực và so khi mở bằng phần mềm nhận nếu có.",
+  "onward": "I08.06 kiểm hai đầu và khoảng im của chính bản vừa xuất.",
+  "source": "Hướng dẫn Export của Image-Line về WAV bit depth và tùy chọn xử lý, đối chiếu đầu ra trong sổ.",
+  "review": "Không áp đặt một đỉnh chung, không xem khoảng dự phòng là chứng nhận âm thanh sạch.",
+  "version": 91
+}

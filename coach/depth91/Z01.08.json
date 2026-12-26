@@ -1,0 +1,133 @@
+{
+  "id": "Z01.08",
+  "problem": "Nút Play sáng nhưng bạn không nghe tệp vừa đặt. Hãy tìm chặng cuối còn tín hiệu, sửa đúng một chỗ rồi kiểm bản xuất độc lập.",
+  "input": "Một WAV ngắn có tiếng mà bạn được dùng. Trước khi mở, hạ mức nghe, tìm nút Stop hình vuông cạnh Play. Bấm Stop bất cứ khi nào chưa chắc âm lượng.",
+  "alternative": "Không có mic hoặc đàn vẫn dùng được WAV riêng đã có. Nếu chưa có tệp, xuất một lần thử từ tiếng có sẵn được phép dùng trong FL. Chưa có thiết bị nghe thì chỉ theo dõi đồng hồ, để phần nghe ở bản nháp.",
+  "minutes": [
+    5,
+    15,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.01",
+      "why": "Chọn đầu ra, dừng phát an toàn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Đặt clip trong vùng phát của Song.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.07",
+      "why": "Theo một kênh tới đầu ra tổng.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Bạn nghe được WAV bên ngoài FL. Có thể loại trừ lỗi ở đầu ra FL chưa? Đồng hồ nào bạn kỳ vọng nhảy?",
+  "explain": "Chưa. Hai chương trình có thể dùng hai đầu ra khác nhau. Tệp nghe được chỉ chứng minh một đường phát hoạt động. Thử đúng clip trong FL trước khi đổi thiết bị.",
+  "principles": [
+    "Tệp → clip → kênh → Mixer → Master → thiết bị. Tệp chứa mẫu âm, clip chỉ chỗ phát trên Playlist (trục bài). Kênh cấp tiếng. Mixer là bàn trộn, Master là đầu ra tổng thông thường. Đồng hồ mức là cột di chuyển khi có tín hiệu ở điểm đo. Vạch chạy chỉ cho biết thời gian đang đi.",
+    "Song đọc bố cục trên Playlist. Pattern lặp mẫu đang chọn, có thể không chứa lệnh nào cho clip ấy. Mute tạm ngắt một đường. Một kênh có thể đi thẳng tới Master hoặc qua nhóm kênh, thậm chí có lối ra riêng. Theo đường thực, không tự nối thêm đường thứ hai."
+  ],
+  "example": "WAV mở ngoài FL có tiếng. Trong Song, vạch chạy qua khoảng trống sau clip, kênh im. Nếu chỉ sai vị trí thì phát lại từ mép trái sẽ có tiếng. Đặt lại vạch, thấy đồng hồ lên đúng đầu âm, nghe đúng tiếng, phát lần nữa từ chỗ trống thấy im. Giữ nguyên thiết bị, sửa điểm bắt đầu.",
+  "exception": "Master có thể nhảy vì click giữ nhịp. Tắt click rồi kiểm đúng nhịp lên xuống của tệp trước khi kết luận tiếng đã qua Master.",
+  "steps": [
+    {
+      "action": "Mở WAV bằng trình phát trên máy ở mức nhỏ, nghe đầu và đuôi rồi dừng. Kéo đúng tệp vào vùng trống trên Playlist của dự án thử.",
+      "check": "Thấy clip có sóng, tên khớp. Nhớ dấu hiệu đầu tiếng để nhận lại.",
+      "undo": "Nếu cả ngoài FL cũng im, thử tệp khác đã biết có tiếng. Không tăng Master."
+    },
+    {
+      "action": "Trên thanh phát chọn Song, nhấp thước thời gian trước clip. Bấm Play, theo vạch qua clip rồi Stop. Lặp với Pattern.",
+      "check": "So lúc vạch cắt clip với lúc nghe thấy âm. Pattern có thể im hoặc phát tiếng khác.",
+      "undo": "Chọn lại Song và nhấp đúng đầu. Nếu vạch quay sớm, bỏ vùng lặp trên thước."
+    },
+    {
+      "action": "Trong Channel Rack tìm hàng nguồn clip. Tắt đèn bật kênh, phát qua clip, dừng rồi bật lại. Sau đó thử bắt đầu sau clip khi kênh đang bật.",
+      "check": "Hai lần có thể cùng im nhưng chỉ lần đầu vạch đi qua phần có sóng. Xem cả cột mức kênh được gán và Master trong Mixer.",
+      "undo": "Khôi phục đèn ban đầu, quay lại trước clip. Nếu còn tiếng, tắt riêng các lớp khác trên bản sao để tìm bản trùng."
+    },
+    {
+      "action": "Trong Song chọn đoạn từ trước đầu tiếng tới sau đuôi. Dùng chức năng xuất WAV của FL, lưu tên mới. Đóng dự án sau khi lưu, mở riêng WAV vừa xuất.",
+      "check": "Đối chiếu cả đầu và đuôi với lần nghe Song. Nộp WAV A này.",
+      "undo": "Nếu chỉ tệp xuất sai, kiểm vùng chọn và chế độ xuất, giữ tệp gốc để so."
+    }
+  ],
+  "checkpoint": "Bạn vừa nghe tiếng của clip hay tiếng gõ nhịp? Tắt riêng nguồn. Nếu đồng hồ vẫn nhảy như cũ, tắt click và tìm kênh khác trước khi đi tiếp.",
+  "compare": "Giữ nguyên đầu ra, mức nghe và đúng tệp. Mỗi lần chỉ đổi một trạng thái, khôi phục trước lần kế. Dừng khi phát lại đúng đầu và đuôi hai lần cả trong Song và ngoài FL.",
+  "vary": "Đặt clip sau một khoảng trống. Nhờ chính mình phân biệt phần chờ có chủ ý với kênh bị tắt bằng vạch và đồng hồ.",
+  "problems": [
+    {
+      "sign": "Vạch không chạy",
+      "test": "Bấm Stop, chọn Song rồi Play. Nếu thời gian đứng cả với dự án thử, kiểm thiết bị trong Audio settings.",
+      "remedy": "Chọn lại đầu ra đang sẵn dùng ở mức thấp, thử Play ngắn và kiểm bộ đếm. Không thay driver."
+    },
+    {
+      "sign": "Vạch chạy ngoài clip",
+      "test": "Kiểm vùng lặp và vị trí đầu. Một vùng trống không kích nguồn.",
+      "remedy": "Đặt đầu phát trước clip và kiểm vạch qua sóng. Không di chuyển cả bài."
+    },
+    {
+      "sign": "Kênh không nhảy",
+      "test": "Vạch đã qua sóng chưa? So Song với Pattern và thử đúng tệp ngoài FL để tách lỗi nguồn.",
+      "remedy": "Khôi phục đúng chế độ, bật lại kênh hoặc tìm đúng tệp. Kiểm cột mức trùng đầu tiếng trước khi xét Mixer."
+    },
+    {
+      "sign": "Kênh nhảy, Master im",
+      "test": "Theo kênh được gán trong Mixer qua từng nhóm. Nhóm cuối có bị tắt hay đang gửi sang đầu ra khác?",
+      "remedy": "Khôi phục đúng đường đã lưu trên bản sao. Chỉ khi cả nhóm và tổng phản ứng theo clip mới thử nghe. Không nối tắt chồng đường."
+    },
+    {
+      "sign": "Master nhảy, tai im",
+      "test": "Stop, giảm mức. Đối chiếu đầu ra FL với thiết bị nghe và trạng thái tắt tiếng của Windows.",
+      "remedy": "Chọn đúng đầu nghe, thử ngoài FL rồi thử lại trong FL. Nếu không phân biệt được, dừng và ghi chưa xác minh thay vì tăng âm."
+    }
+  ],
+  "hints": [
+    "Chặng cuối nào còn phản ứng theo chính clip khi bạn tắt click?",
+    "Phát cùng đoạn hai lần, chỉ tắt kênh ở lần sau. So vạch, kênh và tổng.",
+    "Bật lại kênh, chọn Song, nhấp trước clip rồi phát nhỏ. Theo đồng hồ từ nguồn tới đầu ra, dừng ở chặng đầu tiên im."
+  ],
+  "assignment": "Dùng bản sao, tạo một lần im tiếng có thể phục hồi. Tìm lỗi bằng quan sát, sửa một nơi và giao WAV A nghe được sau khi đóng dự án.",
+  "output": "Giữ bản FLP thử, WAV A tên riêng và ghi chặng cuối có tín hiệu, phép thử cùng kết quả mở lại. Nếu thiếu đầu, xuất bản mới trước khi nộp lại.",
+  "evidence": [
+    "Chặng cuối còn tín hiệu và điều đã thay đổi khi thử lại"
+  ],
+  "marker": "Mốc nghe · vị trí vạch so với clip",
+  "required": [
+    "A"
+  ],
+  "media": "single",
+  "limit": "Ứng dụng chỉ kiểm tệp và đỉnh mẫu. Có mẫu khác 0 chưa chứng minh nghe đúng tiếng hoặc đúng đầu ra. Ứng dụng không đọc Mixer.",
+  "recheck": "So tiếng đầu và đuôi ngoài FL với đúng đoạn trong Song ở mức nhỏ, ghi nơi đầu tiên khác.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Lần đường tiếng",
+      "levels": [
+        "Chỉ nhìn nút Play",
+        "Theo chỉ dẫn thấy một cột mức",
+        "Đối chiếu vạch, kênh, tổng và chỉ chỗ mất tiếng",
+        "Tìm được điểm đứt mới trên đường có nhóm kênh"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Cứu và kiểm tệp",
+      "levels": [
+        "Chưa phát lại",
+        "Nghe lại được trong Song",
+        "Sửa một chặng và kiểm cả hai đầu WAV độc lập",
+        "Tự phân biệt lỗi vùng xuất với lỗi kênh trên tệp khác"
+      ]
+    }
+  ],
+  "recall": "Đổi WAV, đặt ở vị trí mới. Mở lại sau khi đóng, tự tìm lý do nếu chỉ nghe được ngoài dự án và giao tệp đúng.",
+  "week": "Một bản giao mất đầu hoặc thiếu một lớp dù trong Song nghe đủ. Làm lại tình huống trên bản sao hai lớp, xác định khâu sai và giao bản khôi phục.",
+  "onward": "Giữ WAV đã kiểm làm mốc trước khi học lưu phiên bản tại Z01.09.",
+  "source": "Image-Line · FL Studio Online Manual · Mixer, Playlist, Transport. Đối chiếu chức năng, cần thử trên bản cài của bạn.",
+  "review": "Vạch chạy dễ bị hiểu là tín hiệu. Tắt click và đổi riêng điểm phát để phân biệt lỗi vùng với mute trước khi chọn đường sửa.",
+  "version": 91
+}

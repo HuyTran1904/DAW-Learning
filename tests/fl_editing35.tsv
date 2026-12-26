@@ -1,0 +1,31 @@
+source	goal
+fl-slicer	Dùng nốt điều khiển từng lát của loop trong Fruity Slicer như thế nào?
+fl-slicer	Muốn đổi nhịp của một lát trong loop bằng Piano roll
+fl-slicer	Đưa các lát của vòng trống ra thành từng nốt để xếp lại trong FL
+fl-slicex	Muốn bấm phím để chỉ phát tiếng snare trong loop thì làm thế nào?
+fl-slicex	Gán mỗi vùng cắt của loop cho một phím trong Slicex
+fl-slicex	Lấy riêng một tiếng trống trong vòng sample ra để chơi trên bàn phím
+fl-slip	Trượt phần âm thanh bên trong mà không kéo hai đầu clip
+fl-slip	Làm sao giữ nguyên hai mép nhưng đổi đoạn nghe thấy trên Playlist?
+fl-slip	Slip Edit trong FL kéo cái gì vậy?
+fl-gross	Muốn beat lặp giật trước lúc vào điệp khúc
+fl-gross	Tạo hiệu ứng stutter bằng Gross Beat trong FL
+fl-gross	Chọn Time slot để làm tiếng lặp nhanh trước chorus
+fl-claw	Muốn cứ bốn nốt hi hat lại bỏ một nốt trong Piano roll
+fl-claw	Trash every thay đổi cái gì trong Claw Machine?
+fl-claw	Cách xóa nốt theo chu kỳ mà không phải chọn từng cái
+fl-loop-steps	Kênh trống chỉ có bốn bước làm sao cho chạy hết pattern dài?
+fl-loop-steps	Cho hàng trống lặp tiếp tới hết câu đàn mà không cần vẽ lại
+fl-loop-steps	Loop step channels khác gì Loop all channels?
+fl-swing-mix	Làm sao để swing chỉ tác động lên hi hat mà kick vẫn đúng phách
+fl-swing-mix	Global swing có phải sẽ làm tất cả kênh đều nhún không?
+fl-swing-mix	Chỉ tăng độ nhún cho một hàng trống trong Channel Rack
+fl-glue	Nối hai nốt cùng hàng để nghe liền một tiếng
+fl-glue	Muốn ghép hai nốt cùng cao độ đứng sát nhau trong FL
+fl-glue	Glue contiguous có giúp bỏ tiếng nhấn thứ hai không?
+fl-random	Thử nhiều cách nhấn mạnh nhẹ mà không thay đổi giai điệu trong FL
+fl-random	Chỉ random velocity trong Piano roll thì làm sao
+fl-random	Đổi Seed phần Levels mà không đổi vị trí nốt
+fl-transpose	Muốn tăng câu bass lên 12 bán âm mà không đổi nhịp
+fl-transpose	Chuyển cả giai điệu lên một quãng tám mà không phải vẽ lại
+fl-transpose	Transpose trong Piano roll có thay đổi khoảng cách giữa các nốt không?

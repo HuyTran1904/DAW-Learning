@@ -1,0 +1,116 @@
+{
+  "id": "A04.09",
+  "problem": "Một tiếng vừa vào là cảm giác như bật sang bài khác. Nên cho nó chung không gian, đổi nguồn hay giữ độ lạ ấy?",
+  "input": "Phiên có một lớp đáng nghi, một lớp làm chuẩn và cùng câu nốt có thể thử bằng nguồn khác. Lưu bản trước xử lý.",
+  "alternative": "Với audio đã in, dùng hai phiên thu cùng câu nếu có. Nếu cách diễn cũng đổi, ghi thêm biến này và giảm mức chắc chắn.",
+  "minutes": [
+    5,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.01",
+      "why": "Tìm dấu màu xuyên vai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.06",
+      "why": "Kiểm đường vang chung.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.09",
+      "why": "Thay nguồn theo vùng còn chỗ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi cắt vang khỏi cả hai lớp, chi tiết nào còn khiến bạn thấy chúng xa nhau?",
+  "explain": "Cùng không gian là một khả năng. Tốc độ hiện lên, phần hạt ở đầu và cách tắt cũng có thể khiến nguồn tiến ra ngoài nhóm. Chẩn đoán cần cả lượt bỏ hiệu ứng và lượt thay chính nguồn.",
+  "principles": [
+    "Vang có thể nối khoảng cách nhưng làm mềm nhấn. Đổi nguồn có thể sửa cạnh tiếng nhưng tước mất nét đáp riêng. Mỗi cách phải giữ một nhiệm vụ nghe được.",
+    "Hiệu ứng trên tổng có thể che chênh lệch hoặc làm chênh lệch tăng khi nguồn mới vào. Bù mức khi kiểm riêng việc bỏ xử lý chung."
+  ],
+  "example": "Lớp đáp vẫn như đứng sát tai khi mọi tiếng đã đi qua một phòng vang. Thử nguồn có đầu mềm hơn trên cùng MIDI, trả lượng vang ban đầu. Nếu lời đáp mất uy lực, cân nhắc giữ đầu cũ và chỉ thay cách nhả.",
+  "exception": "Một âm ngoài nhóm báo nhân vật hoặc phân cảnh khác. Nếu sau khi tắt nó người nghe mất tín hiệu đổi cảnh, cần cân nhắc cái giá của việc làm nó hòa hẳn.",
+  "steps": [
+    {
+      "action": "Tắt từng nguồn khi chuyển đoạn. Chọn lớp làm thay đổi cảm giác nhiều nhất, ghi đầu, khoảng cách và phần nhả so với lớp chuẩn.",
+      "check": "Có dấu ở mốc cụ thể, không chỉ là tên nhạc cụ.",
+      "undo": "Nếu lớp nào tắt cũng làm tổng đổi, kiểm xử lý chung đã cân mức."
+    },
+    {
+      "action": "Ở A thử đưa lớp nghi ngờ vào cùng không gian qua đường gửi, giữ phần trực tiếp có thể kiểm. Ở B trở về gốc và thay nguồn giữ nguyên nốt, độ dài lệnh và vị trí.",
+      "check": "Mỗi cách kiểm một nhóm nguyên nhân, biết phần chưa giữ được như đáp ứng lực đánh.",
+      "undo": "Nếu B vượt vùng phát tốt, chọn nguồn khác tương thích trước khi kết luận."
+    },
+    {
+      "action": "So cả hai với gốc khi bật rồi tạm bỏ hiệu ứng tổng trên bản thử. Nghe khi lớp chuẩn biến mất và trở lại.",
+      "check": "Phân biệt gần màu hơn với mất tiếng nói riêng.",
+      "undo": "Nếu hiệu ứng tổng chi phối, thử hạ mức vào tổng trên cả ba và ghi đây là lượt kiểm khác."
+    }
+  ],
+  "checkpoint": "Điều gì còn nhận ra khi cả hai lớp đứng trong cùng phòng?",
+  "compare": "Cân mức theo nền và độ nổi của lớp đổi. Nghe mỗi hướng xuyên hai đoạn. Chọn theo nhiệm vụ của lớp và dấu chung còn giữ. Nếu gốc hợp ý hơn, nộp hai thử nghiệm và giải thích.",
+  "vary": "Giữ nguồn đối lập nhưng giới hạn số lần xuất hiện. Kiểm hiệu quả tại lần vào cuối.",
+  "problems": [
+    {
+      "sign": "Thêm vang khiến mọi thứ xa hơn mà vẫn lệch",
+      "test": "Nghe khô phần đầu từng lớp sau khi cân.",
+      "remedy": "Nếu cạnh đầu là điểm khác, giảm thay đổi không gian và thử nguồn có cách vào hợp hơn."
+    },
+    {
+      "sign": "Thay nguồn nghe liền nhưng khó tìm câu đáp",
+      "test": "Tắt rồi bật nguồn thay trong đoạn đông.",
+      "remedy": "Khôi phục một thuộc tính đối lập có ích, nghe khi trả lớp chuẩn."
+    }
+  ],
+  "hints": [
+    "Chính xác khi nào bạn tưởng đã đổi bài?",
+    "Bỏ không gian có còn khác ở phần nhả?",
+    "Đặt hai bản cùng nốt cạnh nhau, chỉ nghe đầu rồi kiểm cả câu."
+  ],
+  "assignment": "Chọn một lớp lệch bối cảnh. Kiểm phương án cùng không gian và phương án thay nguồn trên cùng câu. Phân biệt tác động xử lý chung, bảo vệ một khác biệt hữu ích và chọn giữ, sửa hoặc bỏ.",
+  "output": "Lưu bản gốc và nộp hai WAV thử cùng vùng. Ghi lại thiết lập gửi và nguồn thay để tái hiện.",
+  "evidence": [
+    "Lớp chuẩn, lớp nghi ngờ và dấu lệch",
+    "Hai phép thử, biến giữ và biến còn lẫn",
+    "Khi bỏ xử lý tổng và cái giá của đồng nhất"
+  ],
+  "marker": "Mốc nghe · lúc lớp lạ xuất hiện và lần phải nhận ra nó trong đoạn đông",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không có phép đo tự động cho cảm giác thuộc cùng một bài. Khi thay cả cách diễn, chưa tách được riêng hiệu ứng của màu nguồn.",
+  "recheck": "Mở lại không xem tên phiên, nghe từ trước lần vào và thử mô tả cả nét chung lẫn vai khác biệt ở hai bản.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh đúng dấu lệch",
+      "levels": [
+        "Đổi tất cả cùng lúc",
+        "Nhận diện một lớp",
+        "Tách thử không gian và nguồn, kiểm ảnh hưởng tổng",
+        "Nhận ra khi biến gây nhiễu là cách diễn hoặc vùng phát"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Cân bằng hòa nhập và cá tính",
+      "levels": [
+        "Làm mọi vai giống nhau",
+        "Nói được vai cần giữ",
+        "So khả năng nhận ra vai theo hai mốc và bảo vệ lựa chọn",
+        "Đổi ý đồ cảnh, tìm được lúc nên giữ tương phản"
+      ]
+    }
+  ],
+  "recall": "Tìm nguồn lạ ở phần nhả trong một câu khác. Nộp hai phép thử và ghi cách bảo toàn phần đầu.",
+  "week": "Chọn một lớp cố ý đối lập trong dự án mới. So đổi không gian với đổi nguồn, kiểm giới hạn xuất hiện và bảo vệ phần đối lập cần thiết.",
+  "onward": "Mang quy tắc vừa kiểm tới sổ thư viện A04.10.",
+  "source": "Nhật ký tắt nguồn, bản trước xử lý và hai phiên thử ở máy.",
+  "review": "Kiểm xem người làm đã chủ động giữ nét riêng nào. Gần nhau hơn chưa đủ nếu lớp mất chức năng.",
+  "version": 91
+}

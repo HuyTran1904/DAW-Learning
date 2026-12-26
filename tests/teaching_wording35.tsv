@@ -1,0 +1,37 @@
+source	goal
+pop-bury	Những dấu hiệu nào báo cho mình biết bài hát vừa đổi phần vậy?
+pop-form	Khi nghe lại đoạn A sau đoạn B thì có cảm giác gì?
+fl-playlist	Mở lại cùng một câu ở hai bản xuất sao cho đúng chỗ
+fl-piano	Bass đi sau kick một chút thì nghe khác ra sao
+fl-quant	Nên căn nhịp bao nhiêu để còn giữ độ nhún
+fl-mixer	Giảm riêng bass mà vẫn giữ nguyên đường kick kiểu gì
+fl-eq	Low shelf thì làm phần trầm thay đổi như thế nào
+fl-balance	Nhường chỗ cho vocal chỉ ở một câu thì phải làm sao
+fl-export	Nếu xuất các bè riêng thì chúng có còn khớp phách không
+fl-automation	Muốn cho tiếng pad to dần trong hai ô thì làm thế nào
+fl-strum	Rải từ dưới lên và từ trên xuống thì nghe khác nhau ra sao
+fl-sampler	Phần đuôi kick có chạm vào tiếng tiếp theo hay không
+trap-splice	Bass có nhất thiết phải đi cùng với kick hay không
+pop-drop	Khoảng lặng ngay trước câu hát có giúp nhận ra đoạn mới không
+pop-verse	Nhận ra điệp khúc khi âm lượng không thay đổi bằng cách nào
+pop-contrast	Điệp khúc có nhất thiết phải nhiều chữ như verse không
+rb-voicing	Đổi chỗ các nốt có giữ được màu hợp âm không
+rb-earned	Bật reverb lên thì giọng và nhịp nhấn có còn rõ không
+jazz-scale	Đổi nốt kết trên Dm7 thì màu câu đàn thay đổi ra sao
+fl-audio	Nên giảm độ trễ bao nhiêu để máy vẫn phát ổn định
+fl-misc	Buông phím rồi mà sao tiếng vẫn còn ngân
+fl-route	Tiếng vang đang được gửi qua đường nào
+fl-fold	Khi gộp về mono tiếng guitar có bị mỏng đi không
+fl-map	Vặn núm sang phải mà tham số lại giảm thì làm thế nào
+fl-dx	Làm cách nào để đổi chất kim loại mà vẫn giữ nốt phím
+fl-ppq	Vì sao đã phóng to mà vẫn không đặt nốt mịn hơn được trong FL
+fl-pr-limit	Chuyển một câu nhạc sang vùng thấp để tránh nốt vượt tầm bằng cách nào
+fl-pitcher	Muốn giữ tiếng lướt khi đang chỉnh giọng hát thì làm sao
+fl-balance	Làm cách nào nhường chỗ cho giọng hát ở đúng một câu
+mt-meter	Có thể phân biệt nhịp 3/4 và 6/8 bằng tai thế nào
+mtlab-naples	Đặt bass cho N6 trong Đô thứ như thế nào
+mtlab-chorale	Làm sao để đệm sát từng nốt của bè trên
+mtlab-diminished	Tại sao F♯ giảm lại đứng được trước Sol trưởng
+fl-audio-shift	Làm sao để dời cùng lúc vài tiếng trong loop thu âm bằng NewTime
+fl-phaser	Đổi chất tiếng quét mà vẫn giữ nhịp quét bằng cách nào
+lm-whole-tone	Nếu các nốt kề nhau đều cách nhau đúng một cung thì sẽ nghe như thế nào

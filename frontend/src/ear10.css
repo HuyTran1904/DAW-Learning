@@ -1,0 +1,117 @@
+.listen10 .lab10 {
+  max-width: 880px;
+  margin: 16px 0;
+}
+.self .listen10 .lab10 p {
+  font-size: var(--reading-size);
+  line-height: 1.65;
+}
+.self .listen10 .lab10 .player10 {
+  padding: 16px;
+  margin-block: 12px;
+}
+.self .listen10 .player10 svg {
+  height: 144px;
+}
+.self .listen10 .player10 input[type="range"] {
+  margin: 0;
+  padding: 0;
+  min-height: 24px;
+}
+.self .listen10 .transport10 label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+}
+.self .listen10 .transport10 button {
+  margin: 0;
+}
+.self .listen10 .transport10 input[type="range"] {
+  max-width: 170px;
+}
+.self .listen10 .lab10 button[aria-pressed="true"] {
+  background: #a4e5ef;
+  color: #102130;
+}
+.desk10 h3 {
+  margin: 0.6rem 0;
+}
+.self .desk10 fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  margin: 0;
+}
+.self .desk10 fieldset > label {
+  max-width: 320px;
+}
+.self .desk10 input {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0.25rem 0;
+}
+.self .desk10 .files10,
+.self .desk10 .offsets10 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.self .desk10 .offsets10 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+}
+.self .desk10 label {
+  min-width: 0;
+}
+
+.self .listen10 {
+  max-width: 940px;
+  margin-inline: auto;
+}
+.self .listen10 .example10 > details svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 15px sans-serif;
+  background: #0e192a;
+  border-radius: 8px;
+}
+.self .listen10 .example10 > small,
+.self .listen10 .desk10 small {
+  color: #b9cee6;
+}
+.self .listen10 .desk10 .action10 {
+  margin-top: 12px;
+}
+.self .listen10 .desk10 .offsets10 button {
+  margin: 0;
+}
+.self .listen10 .desk10 input[type="file"]::file-selector-button {
+  border: 1px solid #547392;
+  border-radius: 5px;
+  padding: 6px 10px;
+  background: #213957;
+  color: #f1f6ff;
+  cursor: pointer;
+}
+.self .listen10 .desk10 [role="alert"] {
+  color: #ffc4ac;
+}
+
+.self .lesson10[data-stage="2"] .savebar {
+  position: static;
+}
+.self .listen10 .example10 .transport10 > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.self .listen10 .example10 > details .transport10 {
+  gap: 24px;
+}
+.self .listen10 .lab10 :is(summary, input, button, select):focus-visible {
+  outline-offset: 3px;
+}
+.self .listen10 .player10 svg text {
+  font-size: 9px;
+}

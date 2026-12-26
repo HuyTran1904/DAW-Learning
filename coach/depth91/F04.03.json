@@ -1,0 +1,102 @@
+{
+  "id": "F04.03",
+  "problem": "Muốn đặt tiếng phụ đúng giữa hai phách nhưng kéo chuột một chút là nó nhảy sang phách kế. Hãy chọn độ chia phù hợp rồi trả lại lưới cho việc khác.",
+  "input": "Một ô nhịp có hai mốc phách kề nhau đã nghe rõ, một nốt thử nằm ở hàng khác. Dùng bản sao của Pattern.",
+  "alternative": "Không cần đàn. Nếu chưa nghe được click, dùng vạch đếm phách để kiểm hình rồi để riêng phần xác nhận nghe.",
+  "minutes": [
+    3,
+    9,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.01",
+      "why": "Chỉ hai phách liên tiếp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.05",
+      "why": "Kéo một nốt trong Piano roll.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi đổi Snap trên thanh Piano roll nhưng chưa kéo gì, các nốt đang có sẽ tự chạy theo vạch mới không?",
+  "explain": "Snap to grid là độ hút khi chỉnh vị trí. Chọn mức phù hợp giúp tay chạm đúng điểm cần. Đổi thiết lập lúc dừng chỉnh không phải lệnh dồn các nốt cũ về vạch.",
+  "principles": [
+    "Giữa hai phách cần một điểm cách đều hai đầu. Nếu chỉ có chỗ đặt ở mỗi phách, chọn chia nửa phách hoặc một độ chia nhỏ hơn có chứa điểm giữa. Chia ba đều không có điểm đúng nửa.",
+    "Snap to grid điều khiển thời gian. Snap to scale giới hạn cao độ. Khi Snap thời gian đặt Line, độ phóng có thể làm độ chia thay đổi. Main lấy thiết lập chung. Ghi lựa chọn tại chính cửa sổ đang sửa."
+  ],
+  "example": "Bạn phóng gần thấy nhiều đường nhưng nốt vẫn nhảy cả phách. Mở Snap của Piano roll thấy đang theo thiết lập chung. Chọn rõ nửa phách, thử kéo lại và gõ qua hai khoảng bằng nhau, rồi trả mức cũ.",
+  "exception": "Muốn giữ một cú lơi do mình chơi, lưới thô có thể xóa độ lệch trong lần kéo tới. Đừng di chuyển cú đó chỉ để xem nó có khớp không.",
+  "steps": [
+    {
+      "action": "Dừng ghi. Trong Piano roll phóng tới hai phách, ghi Snap hiện tại, tìm biểu tượng nam châm Snap to grid. Thử kéo nốt phụ với mức một phách rồi hoàn tác.",
+      "check": "Hai mốc chính đứng yên, thấy giới hạn các điểm đặt được.",
+      "undo": "Nếu nốt chỉ đổi cao độ, kiểm đã kéo ngang và mở đúng Snap theo thời gian."
+    },
+    {
+      "action": "Chọn mức nửa phách, đặt đầu nốt phụ ở giữa, giữ hàng và chiều dài. Nghe với click rồi trả lưới cũ mà không kéo nữa.",
+      "check": "Từ mốc đầu tới nốt phụ bằng từ đó tới mốc sau trên lưới. Nghe và gõ lại.",
+      "undo": "Nếu vẫn xê dịch, kiểm đang chọn một nốt, kiểm vạch phách thật và độ lệch ban đầu. Thử đặt mới nốt thử trên đúng vạch."
+    }
+  ],
+  "checkpoint": "Chỉ ra hai điểm biên, điểm giữa và mức Snap hiện tại. Nốt vừa đặt còn ở giữa khi đổi lưới lại không?",
+  "compare": "Giữ tempo và nguồn. So một lần đặt sát phách với một lần ở giữa. Dùng cùng mức phóng khi kiểm hình và click khi nghe.",
+  "vary": "Đặt một cú phụ lệch nhẹ có chủ ý trên lưới mịn hơn, trả về mức thô để chỉnh một chỗ khác rồi kiểm cú lệch vẫn nguyên.",
+  "problems": [
+    {
+      "sign": "Không hút vào giữa",
+      "test": "Đếm số phần bằng nhau trong một phách. Kiểm có đang chia ba hoặc theo Main.",
+      "remedy": "Chọn độ chia có điểm giữa ở Piano roll, giữ tempo và thử lại trên nốt riêng."
+    },
+    {
+      "sign": "Giữa trên hình nhưng nghe muộn",
+      "test": "Thử tiếng có đầu rõ trên cùng vị trí. Kiểm đầu mẫu có khoảng im hoặc âm lên chậm.",
+      "remedy": "Nếu sai khác theo nguồn, đánh dấu đó là độ trễ nghe và giữ mốc lưới cho bài thử. Không kéo cả nhịp để bù."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm phách hay đếm tất cả đường mảnh?",
+    "Dùng hai đầu phách làm thước và tìm vạch chia đều khoảng ấy thành hai.",
+    "Đổi Snap to grid ở Piano roll thành nửa phách, thử đặt một nốt mới rồi trả thiết lập cũ."
+  ],
+  "assignment": "Đặt một tiếng phụ chính giữa hai phách khác trong câu của bạn. Chọn mức hút đủ dùng, sau đó sửa chỗ khác bằng lưới thô mà vẫn bảo toàn ba mốc.",
+  "output": "Pattern đã lưu và ba vị trí kiểm lại cùng hai thiết lập lưới đã dùng.",
+  "evidence": [
+    "Hai phách biên và khoảng hai phía của nốt phụ",
+    "Mức hút lúc đặt, mức trả lại và kết quả nghe với click"
+  ],
+  "marker": "Mốc nghe · tiếng ở giữa hai phách",
+  "media": "optional",
+  "required": [],
+  "limit": "Đặt đúng tọa độ không xác nhận đầu âm nghe đúng giữa. Tốc độ lên tiếng của nguồn có thể làm sai cảm nhận.",
+  "recheck": "Mở lại mẫu và đếm hai nửa với click, kiểm hàng nốt và cột lực không đổi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chọn độ chia",
+      "levels": [
+        "Đổi tempo để kéo",
+        "Đặt gần giữa",
+        "Đặt đúng nửa, giữ hai mốc và phục hồi Snap",
+        "Giữ được điểm lệch chủ ý khi quay lại lưới thô"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích vị trí",
+      "levels": [
+        "Đếm mọi vạch là phách",
+        "Chỉ được phách",
+        "Nêu vì sao mức chia cho phép đặt giữa",
+        "Thử nguồn khác khi lưới và tai không khớp"
+      ]
+    }
+  ],
+  "recall": "Trong ô khác thử mức chia ba, dự đoán vì sao khó đặt đúng nửa rồi tự chọn cách sửa ít đụng tới các nốt có sẵn.",
+  "week": "Chọn một đoạn có cả cú đúng giữa và cú lơi. Đổi độ phóng và mức hút để sửa điểm khác, kiểm hai cú cũ sau khi mở lại.",
+  "onward": "Khi đã biết vị trí đích, thử chọn đúng một cú cần nắn ở F04.04.",
+  "source": "Image-Line, Piano roll, Snap to grid và độ chia theo mức phóng.",
+  "review": "Không đếm đường mảnh thành phách. So hai khoảng và thử đầu âm khác trước khi quyết định dịch nốt.",
+  "version": 91
+}

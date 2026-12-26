@@ -1,0 +1,147 @@
+{
+  "id": "I06.10",
+  "problem": "Bạn muốn người nghe thấy nhân vật từ rất gần bước ra một khoảng rộng. Khi mở không gian, từ quan trọng nhất lại chìm. Hãy tự hoàn tất bài thứ ba với hai cảnh nghe phân biệt được.",
+  "input": "Project trống, giọng tự thu hoặc được phép dùng, một lớp đáp và một nền có thể tăng mật độ. Tự đặt hạn chốt, tạo thư mục riêng cho bài thứ ba.",
+  "alternative": "Nếu thiếu mic, dùng câu thu cũ có quyền hoặc nhạc cụ mang một dấu nhấn nhận diện. Trường hợp nhạc cụ chỉ chứng minh rõ nhịp và nét dẫn. Ghi thiếu kiểm lời để bổ sung khi có giọng.",
+  "minutes": [
+    6,
+    24,
+    38
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.10",
+      "why": "Chốt một cân bằng tĩnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.06",
+      "why": "Chọn tỷ lệ gần xa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.08",
+      "why": "Bảo vệ vai khi mono.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.09",
+      "why": "Kiểm biên chuyển cảnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tắt mọi hiệu ứng, hai cảnh vẫn phải khác nhau bằng cách nào? Chi tiết nào bắt buộc đi qua cả hai?",
+  "explain": "Có thể đổi mật độ, khoảng nghỉ và cách phân vai trước. Giữ một từ hoặc nét đáp dễ nhận qua cả hai cảnh để người nghe còn điểm bám khi chiều sâu thay đổi.",
+  "principles": [
+    "Tiền cảnh là phần ta chủ động chú ý, hậu cảnh giúp cảm nhận bối cảnh và chiều sâu. Nguồn gần thường có chi tiết đầu rõ so với phản xạ. Một bè xa vẫn có thể tạm nắm vai dẫn khi tiền cảnh ngừng.",
+    "Cảnh rộng có thể do thêm lớp đáp xa quanh giọng gần hoặc do chính một nguồn rời xa để vai khác tiến lên. Mỗi lựa chọn đổi nơi phải bảo vệ lời, độ tương phản và nhịp. Đặt thử thách ở đoạn đông nhất."
+  ],
+  "example": "Một câu kể mở đầu khô, sang cảnh hai bè xa đáp rộng còn người kể ở giữa. Khi nền dày tiếng đáp kéo qua từ chốt. Thử rút đuôi chung rồi so với bớt riêng lượng gửi của bè. Nếu cách thứ hai giữ được cảm giác rộng của phần còn lại, chọn nó và nghe lại mono.",
+  "exception": "Khi ý đồ là nhân vật biến mất sau lời cuối, giữ mọi âm tiết tiếp theo thật gần làm hỏng kết. Có thể chuyển nhiệm vụ dẫn cho một nhạc cụ sau chữ cần hiểu cuối cùng.",
+  "steps": [
+    {
+      "action": "Trong project mới ghi một câu mô tả mỗi cảnh, đánh dấu điểm chuyển và từ phải nghe. Dựng trọn mở, hai cảnh và kết trên Playlist. Cân nền khô rồi xuất A có cả đuôi dự kiến.",
+      "check": "Có thể kể lại đường đi và theo vai chính từ đầu tới cuối dù chưa thêm vang.",
+      "undo": "Nếu lúc dày đã mất lời, bớt một lớp hoặc đổi chỗ đáp trước khi xử lý không gian."
+    },
+    {
+      "action": "Trên bản B thử một cách tạo khoảng cách và một chuyển động cần thiết. Kiểm chỗ câu dẫn đi qua nền đông nhất, so với một cách khác giữ rõ lời.",
+      "check": "Chỉ được dấu hiệu gần xa ngoài độ lớn và cái giá của từng cách.",
+      "undo": "Nếu tất cả đều lùi, giữ khô một vai rồi thêm từng đường về. Nếu bị hụt theo nhịp, thử tắt bộ nén nhóm trước khi đổ cho vang."
+    },
+    {
+      "action": "Xuất B cùng vùng với A. Nghỉ, cân độ lớn khi mở lại, nghe trọn ở stereo, nghe nhỏ rồi gộp kiểm mono. Ghi một thay đổi cuối có lý do và chốt tệp đã nghe lại.",
+      "check": "Có quyết định cuối, nhiệm vụ ở hai cảnh còn nghe được và đuôi kết không bị cắt.",
+      "undo": "Nếu đổi cảnh chỉ nghe thấy khi mở rất to, thử tương phản bằng khoảng nghỉ hoặc phân vai. Xuất lại cả cặp nếu vùng thay đổi."
+    }
+  ],
+  "checkpoint": "Ở đoạn dày nhất, người nghe có theo được từ mốc hay chỉ còn nhận ra giọng? Kiểm khi không nhìn văn bản.",
+  "compare": "Đổi thứ tự hai bản ở cùng độ lớn, phát từ trước điểm chuyển rồi nghe cả kết. Dừng ở hạn đã đặt khi dấu gần xa và vai dẫn qua được ba cách nghe, ghi rõ phần còn thiếu nếu chưa đạt.",
+  "vary": "Đảo chủ thể di chuyển. Giữ nền ở một khoảng cách cố định và cho câu đáp tiến lên đúng một lần.",
+  "problems": [
+    {
+      "sign": "Cả bài đều như ở xa",
+      "test": "Tắt từng đường về rồi thử giữ khô vai chính.",
+      "remedy": "Giảm gửi đúng nguồn trước khi rút đuôi cả phòng, kiểm lại lần đáp ở cảnh sau."
+    },
+    {
+      "sign": "Lời chỉ mất khi thêm lớp",
+      "test": "Giữ nguyên không gian, ngắt lớp mới rồi tắt riêng vang của lớp đó.",
+      "remedy": "Nếu do nét chơi, dời đáp. Nếu do phần vang, sửa đường gửi rồi kiểm cả câu."
+    },
+    {
+      "sign": "Người nghe khó nhận ra hai cảnh",
+      "test": "Nghe không nhìn Playlist và ghi lúc nhận thấy thay đổi đầu tiên.",
+      "remedy": "Thử đổi mật độ hoặc đặt một khoảng trống có chủ đích, kiểm lại khi đã cân mức. Ghi chưa rõ nếu vẫn khó nhận."
+    }
+  ],
+  "hints": [
+    "Chi tiết nào cần đứng trước khi mọi thứ cùng chơi?",
+    "Nghe đoạn dày khi tắt vang một vai và khi bỏ riêng lớp mới.",
+    "Trả một vai khô ở giữa, đưa một bè ra sau rồi dựng lại chuyển cảnh quanh đúng chữ mốc."
+  ],
+  "assignment": "Từ project trống hoàn thành một bài mới có hai không gian và một chỗ tăng mật độ. Tự chọn ai ở gần, điều phải hiểu và thời điểm đổi. Nộp trước sau, sau khi nghỉ hãy kiểm lời, nghe nhỏ và gộp mono để bảo vệ lựa chọn. Nếu dùng nhạc cụ thay giọng, chỉ ra phần chưa thể kết luận về lời.",
+  "output": "Lưu project và hai bản trọn vào thư mục bài 3, ghi bản chốt cho I08.10. Nộp WAV A/B cùng vùng. Nếu quá giới hạn giữ bản trọn tại máy và cắt cùng đoạn chứa chuyển cảnh lẫn chỗ dày.",
+  "evidence": [
+    "Hai cảnh, vai được giữ và thời hạn",
+    "Mốc thay mật độ, hai cách giữ rõ và tổn thất",
+    "Kiểm stereo, nhỏ, mono và phần chưa kiểm trên hệ khác",
+    "Việc sửa sau nghỉ, tên bản chốt và vị trí hai WAV trong bài"
+  ],
+  "marker": "Mốc nghe · trước chuyển, lúc dày và đuôi kết của bài 3",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ứng dụng đọc thông số tệp, không xác nhận độ rõ lời, nguồn gốc project trống hoặc trải nghiệm ngoài thiết bị đã thử.",
+  "recheck": "Ngày sau nghe lại từ đầu không nhìn tên, đánh dấu thời điểm đổi cảnh và từ nhận ra. So với ý định ban đầu rồi kiểm đuôi tệp cuối.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Kể chuyện bằng khoảng cách",
+      "levels": [
+        "Thêm hiệu ứng không rõ vai",
+        "Chỉ ra hai đoạn",
+        "Hai cảnh có vai và điểm chuyển nghe được sau cân",
+        "Đảo vai gần xa nhưng vẫn nối được ý"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ dấu dẫn",
+      "levels": [
+        "Chưa có mốc",
+        "Theo được ở chỗ thưa",
+        "Kiểm lời hoặc nét thay thế khi dày, nhỏ và mono",
+        "Chỉ ra điều phụ thuộc thiết bị hoặc người nghe mới"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Chẩn đoán cảnh bị phủ",
+      "levels": [
+        "Giảm hết vang",
+        "Tắt được một đường",
+        "So hai nguyên nhân và kiểm lại sau nghỉ",
+        "Sửa riêng nguồn gây phủ mà giữ không gian chung"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Chốt bài 3",
+      "levels": [
+        "Chưa có bản trọn",
+        "Có một bản nghe",
+        "Giữ project, cặp trước sau và mở lại cả đuôi",
+        "Tự kiểm lại từ bản đã lưu trên đường nghe khác"
+      ]
+    }
+  ],
+  "recall": "Làm một bài ngắn khác từ trống, chỉ dùng một hiệu ứng thời gian. Chốt hai phiên sau khi nghỉ, kiểm vai dẫn ở đoạn dày và ghi hạn chốt như bài gốc.",
+  "week": "Hoàn tất một bài mới mà nhân vật gần phải rời xa để vai khác tiếp lời. Giới hạn một lần sửa sau khi nghỉ, nộp hai phiên, thử khi mono và bảo vệ nhấn mới ngay lúc nền dày.",
+  "onward": "Lấy một quyết định còn nghi ngờ trong bài 3 để kiểm có đối chứng ở I07.01. Giữ cả hai phiên cho hồ sơ I08.10.",
+  "source": "Project do người học tự dựng, đối chiếu ba cách nghe và hai tệp xuất mở lại.",
+  "review": "Yêu cầu bài trọn và nêu giới hạn nếu chỉ nộp trích đoạn. Tách nghe lời khỏi kiểm bằng nhạc cụ.",
+  "version": 91
+}

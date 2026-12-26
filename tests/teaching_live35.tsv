@@ -1,0 +1,25 @@
+source	goal
+live-pool-extract	Trong Ableton trích groove từ riêng đoạn điệp khúc được không?
+live-pool-extract	Lấy nhịp điệu riêng từng ô bằng Extract Groove trong Live
+live-pool-commit	Vì sao Commit Groove trong Live xong lại hiện None?
+live-pool-commit	Trong Ableton sau khi commit grooves xem kết quả ở đâu?
+live-pool-voice	Làm sao áp groove riêng snare mà không kéo cả hi-hat trong Ableton?
+live-pool-voice	Tách snare để thử nhấn lệch khỏi hi-hat trong Ableton Live
+live-pool-velocity	Để Velocity âm trong Groove Pool của Live thì tiếng nhấn đổi thế nào?
+live-pool-velocity	Đảo lực nhấn bằng Groove Velocity trong Ableton được không?
+live-launch-mode	Trong Ableton muốn thả phím dừng clip ngay thì dùng chế độ nào?
+live-launch-mode	Phân biệt Gate và Toggle ở Launch Mode trong Ableton
+live-launch-legato	Đổi clip giữa ô trong Ableton mà không quay về phách đầu thế nào?
+live-launch-legato	Trong Live chuyển vòng bằng Legato Mode có giữ vị trí cũ không?
+live-launch-grid	Vì sao bấm phát trong Ableton mà clip vào muộn tới đầu ô?
+live-launch-grid	Clip Quantization trong Ableton có dịch từng nốt không?
+live-launch-chain	Làm sao dùng Follow Actions của Live để thỉnh thoảng lặp lại đoạn đầu?
+live-launch-chain	Trong Ableton Chance A và Chance B điều khiển hướng chuyển clip thế nào?
+live-midi-chop	Làm sao chèn khoảng nghỉ trong một nốt dài với Chop MIDI của Ableton?
+live-midi-chop	Pattern toggles trong Chop của Live dùng để tạo nhịp nghỉ ra sao?
+live-midi-connect	Connect MIDI của Ableton lấp quá nhiều khoảng nghỉ thì chỉnh gì?
+live-midi-connect	Muốn chừa chỗ thở bằng Connect Density trong Ableton Live
+live-midi-gliss	Trong Ableton Glissando Start làm tiếng lướt bắt đầu ở đâu?
+live-midi-gliss	Xem đường uốn của Glissando MPE trong Ableton ở đâu?
+live-midi-permute	Đổi thứ tự cao độ nhưng giữ nhịp bằng Recombine trong Live được không?
+live-midi-permute	Trong Ableton Recombine Mirror đảo cao độ hay đảo tiết tấu?

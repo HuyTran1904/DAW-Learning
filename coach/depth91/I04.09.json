@@ -1,0 +1,112 @@
+{
+  "id": "I04.09",
+  "problem": "Khi nghe riêng bạn đọc được cả câu. Thêm nền thì mất một phụ âm và nghĩa từ thay đổi. Sửa take hay sửa phần phối trước?",
+  "input": "Một đoạn có chữ hoặc nét dẫn dễ mất, nguồn gốc chưa ghép nếu có, lớp sáng và đường vang có thể tắt riêng.",
+  "alternative": "Thiếu giọng được phép, dùng lead có đầu nhỏ và một lớp gõ. Chỉ báo độ rõ của đầu âm. Nếu chỉ có WAV tổng, khoanh chữ, ghi chưa thể quy nguyên nhân.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.05",
+      "why": "Kiểm phụ âm qua mối nối.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.09",
+      "why": "Thử bỏ lớp trước khi sửa mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nâng giọng giúp nghe rõ hơn, có đủ để kết luận cả đường giọng vốn quá nhỏ không?",
+  "explain": "Không. Tăng mức có thể che lấp vấn đề cục bộ như một cú gõ trùng phụ âm. Kiểm nơi chữ bị mất lần đầu trong chuỗi.",
+  "principles": [
+    "So ba trạng thái, phần thu nguyên, giọng sau ghép và giọng với nền. Chữ hỏng sẵn ở nguồn cần cách khác chữ chỉ biến mất do biên cắt hoặc do che trong tổng.",
+    "Âm xát ngắn có thể chia vùng nghe với tiếng gõ sáng. Vang từ chữ trước cũng có thể phủ thời điểm mới. Thử tắt từng yếu tố rồi trả lại trước khi thử tiếp."
+  ],
+  "example": "Một phụ âm rõ khi solo sau ghép, mất khi thêm nền. Tắt riêng tiếng gõ thì nghe lại, tắt vang không giúp. Thử hạ một cú ở mốc đó. Nếu chữ rõ và vẫn gõ theo được, chọn sửa nền thay vì tăng cả đường hát.",
+  "exception": "Nếu bản gốc có đầu chữ nhưng bản ghép mất cả khi tắt nền, làm thưa nhạc không khôi phục được phần đã cắt. Trở lại điểm ghép.",
+  "steps": [
+    {
+      "action": "Trong Playlist ghi từ bạn nghe ở mức nhỏ khi có nền trước khi xem lời. Nghe lại cùng mốc ở take nguyên và ở bản ghép khô.",
+      "check": "Biết trạng thái đầu tiên làm mất chi tiết.",
+      "undo": "Nếu nguyên đã thiếu, tìm lượt có đủ chữ, kiểm cả cụm trước khi thay."
+    },
+    {
+      "action": "Nếu bản ghép còn rõ, bật tổng. Trong Mixer tắt riêng lớp sáng, trả lại rồi tắt riêng nhánh vang. Ghi kết quả từng lần.",
+      "check": "Xác định được một nguyên nhân có thể lặp hoặc biết giả thuyết nào không được ủng hộ.",
+      "undo": "Nếu hai phép thử đều giúp, nghe thêm khi tắt cả hai, thử trả từng lớp để xem có tác động kết hợp."
+    },
+    {
+      "action": "Trên bản sao sửa tại đúng khâu đã khoanh. So với một phương án khác và nghe từ câu trước qua chữ sau, gõ nhịp kiểm tác dụng phụ.",
+      "check": "Chữ trở lại mà không lộ vết nối hoặc mất cú giữ mạch.",
+      "undo": "Nếu phải tăng cả giọng để nghe một chữ, hoàn tác và thử thay nguồn hoặc dời một cú cạnh tranh."
+    }
+  ],
+  "checkpoint": "Chữ mất lần đầu khi bật khâu nào? Hãy trả khâu ấy lại để kiểm kết quả có lặp trước khi chọn sửa.",
+  "compare": "Cân theo lời ở vùng không sửa, giữ cùng thiết bị và cùng đoạn. Đảo thứ tự, ghi từ nghe được trước khi nhìn lời. Có thể giữ gốc nếu cảm giác không tái hiện.",
+  "vary": "Chọn một chữ chỉ mất ở mức nhỏ, so dời thời điểm lớp tranh với trao nó cho một khoảng khác.",
+  "problems": [
+    {
+      "sign": "Solo cũng không rõ",
+      "test": "So bản nguyên với bản ghép tắt hiệu ứng.",
+      "remedy": "Nếu chỉ ghép mất, trả mép từ nguồn. Nếu cả hai thiếu, thử lượt khác có quyền dùng rồi nghe lại nguyên vế."
+    },
+    {
+      "sign": "Tắt lớp sáng không giúp",
+      "test": "Trả lớp, tắt vang rồi nghe riêng đuôi chữ trước.",
+      "remedy": "Thu phần vang cục bộ nếu nó che, kiểm khoảng nghỉ còn tự nhiên."
+    },
+    {
+      "sign": "Không phân biệt được sau nhiều lượt",
+      "test": "Tạm nghỉ, nghe lại từ xa khi chưa đọc lời và kiểm đúng mã bản.",
+      "remedy": "Ghi chưa tái hiện, giữ gốc, không đánh giá độ rõ cho người khác bằng việc mình thuộc câu."
+    }
+  ],
+  "hints": [
+    "Ở bước nào từ nguồn tới tổng chữ thôi còn rõ?",
+    "So take gốc với bản ghép khô rồi mới thêm lần lượt nền và vang.",
+    "Trả mức giọng ban đầu, tắt đúng một cú nghi che và nghe lại cả từ trước khi thử chỉnh khác."
+  ],
+  "assignment": "Khoanh một chữ hoặc dấu dẫn bị mất. Phân biệt nguồn, đường ghép và lớp che, thử hai hướng xử lý rồi chọn theo độ rõ cùng một chi tiết cần giữ ở nền.",
+  "output": "Lưu nhánh trước sau và nhật ký bật tắt tại cùng mốc, ghi mức nghe và phần chưa kiểm được.",
+  "evidence": [
+    "Chi tiết cần nhận, trạng thái đầu mất và phép bật lại",
+    "Hai hướng xử lý, độ rõ sau sửa và chi phí ở phần đệm"
+  ],
+  "marker": "Mốc nghe · âm tiết dễ mất và cú cạnh tranh gần nhất",
+  "media": "optional",
+  "required": [],
+  "limit": "Người đã thuộc lời dễ tự điền phần thiếu. Không suy khả năng hiểu lời của người mới chỉ từ lượt tự nghe.",
+  "recheck": "Sau khi nghỉ, giấu lời và phát bản chưa sửa trước. Nhắc điều nghe được, thử đảo thứ tự với bản chọn.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh điểm mất",
+      "levels": [
+        "Tăng toàn bộ giọng",
+        "Biết mốc chữ",
+        "Đối chiếu nguyên, ghép, tổng và thử bật lại",
+        "Nhận ra nhiều nguyên nhân cùng góp hoặc giới hạn của tệp"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Sửa đúng nơi",
+      "levels": [
+        "Chỉnh mọi lớp",
+        "Thử một cách",
+        "So hai hướng theo độ rõ và nhịp nền",
+        "Chọn giữ khi chưa tái hiện hoặc khi mất nghĩa khác"
+      ]
+    }
+  ],
+  "recall": "Dùng một từ khác dễ mất lúc nghe nhỏ. Thử thay thời điểm đầu lớp tranh và thay phân vai, đối chiếu với nguồn nguyên.",
+  "week": "Tìm chỗ câu đáp che một từ quan trọng ở lượt hai nhưng lượt một vẫn rõ. Kiểm từng khâu và chọn cách cứu mà còn phân biệt hai lượt.",
+  "onward": "I04.10 áp dụng cách truy mốc này khi chọn bản giọng cho bài hoàn chỉnh thứ hai.",
+  "source": "Đối chiếu take nguyên, bản ghép khô và bản phối, mỗi lượt thay một đường nghe.",
+  "review": "Mất chữ chỉ ở tổng khác mất phụ âm ngay khi ghép. Tách khả năng tái hiện khỏi trí nhớ lời.",
+  "version": 91
+}

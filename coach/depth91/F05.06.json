@@ -1,0 +1,97 @@
+{
+  "id": "F05.06",
+  "problem": "Hai bè chen ở giữa, đưa sang hai bên thì nghe thoáng nhưng cả đoạn như nghiêng về một tai. Cần mở bao nhiêu để vẫn giữ trọng tâm?",
+  "input": "Hai bè có chỗ cùng vang và chỗ một bè nghỉ. Giữ một tiếng giữa để đối chiếu, ghi mức và vị trí cũ.",
+  "alternative": "Nếu chỉ có một loa hoặc đường nghe đang gộp, dùng đồng hồ trái phải để đọc phân bố và ghi chưa đánh giá được vị trí bằng tai.",
+  "minutes": [
+    4,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.05",
+      "why": "Cố định cân bằng trước khi đổi vị trí.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai núm đi xa tâm như nhau nhưng một bè dài và dày hơn, bạn có chắc hai bên sẽ cân không?",
+  "explain": "Pan điều chỉnh cách tín hiệu phân bố trái phải. Cảm giác cân còn phụ thuộc mức, thời lượng và màu của từng bè. Hãy nghe cả lúc chỉ còn một bên hoạt động.",
+  "principles": [
+    "Một tiếng đơn ở giữa thường nghe như nằm giữa hai loa được đặt và nghe cân. Nguồn stereo đã có thông tin khác nhau ở hai kênh. Tác động của pan còn tùy cách điều khiển hai kênh đó.",
+    "Vị trí tách hai bè có thể giúp bạn theo từng đường. Nếu thay đổi đồng thời làm một bè nhỏ đi, cần kiểm xem tai đang thích vị trí mới hay chỉ thích lớp đó nhẹ hơn."
+  ],
+  "example": "Khi cả hai bè chạy, bạn theo được từng bên. Đến lúc bè ngắn nghỉ, phần còn lại kéo cả câu sang trái. Đưa riêng bè dài về gần giữa hơn, nghe lại lúc chúng gặp và lúc tách rồi quyết định.",
+  "exception": "Một tiếng trả lời ngắn từ một phía có thể là điểm chú ý mong muốn. Cân bằng không yêu cầu hai cột luôn bằng nhau ở mọi thời điểm.",
+  "steps": [
+    {
+      "action": "Trên bản thử chọn đúng hai insert ở Mixer. Ghi vị trí Pan, nghe khi cả hai gần giữa. Chỉ tiếng ở tâm, đánh dấu chỗ bè thứ hai nghỉ.",
+      "check": "Có hai mốc để so và xác định được bè khó theo ở bản đầu.",
+      "undo": "Nếu cả tiếng tham chiếu giữa cũng lệch, kiểm đường nghe bằng một nguồn giữa quen thuộc trước."
+    },
+    {
+      "action": "Giữ fader và nguồn. Dịch nhẹ từng Pan sang hai phía, nghe riêng mỗi lần đổi rồi ghép cả hai. Trả thử về giữa.",
+      "check": "Ghi khả năng theo hai bè và vị trí cảm nhận của tiếng mốc ở cả lúc một bè nghỉ.",
+      "undo": "Nếu một bên nặng, giảm độ lệch của bè chiếm ưu thế. Nếu mức đổi đáng kể, thử cân mức ở nhánh riêng."
+    }
+  ],
+  "checkpoint": "Khi một bè dừng, bạn còn nghe điểm tựa ở giữa không? Nhắm mắt rồi chỉ vị trí trước khi nhìn núm.",
+  "compare": "Dùng chính hai mốc đã chọn. So bản gần giữa và bản mở, kiểm độ rõ từng bè, ưu tiên giữ tâm ở phần cần ổn định.",
+  "vary": "Đặt một tiếng đáp ngắn sang một phía. Thử giữ phía kia yên hoặc để một lớp khác đối thoại rồi chọn theo hướng chú ý.",
+  "problems": [
+    {
+      "sign": "Hai núm đối xứng mà tai vẫn nghiêng",
+      "test": "Tắt từng bè, so thời lượng vang và mức từng bên tại chỗ nghỉ.",
+      "remedy": "Thu vị trí của bè trội về gần tâm, nghe cả câu. Đừng tăng bên kia chỉ để cột bằng nhau."
+    },
+    {
+      "sign": "Pan mà hầu như không nghe chuyển",
+      "test": "Kiểm đường có đang gộp mono và nguồn có thực sự tới insert đang chọn không.",
+      "remedy": "Trả tuyến nghe stereo nếu có, thử trên nguồn đơn. Nếu chỉ một loa, ghi giới hạn thay vì đẩy núm hết cỡ."
+    }
+  ],
+  "hints": [
+    "Bên nào còn vang lâu hơn khi bè kia nghỉ?",
+    "Giữ một tiếng tham chiếu giữa, thử đưa một bè về tâm rồi nghe lại.",
+    "Giảm riêng độ lệch của bè dài, so mốc cùng phát và mốc chỉ một bè còn vang."
+  ],
+  "assignment": "Tách hai bè trong dự án của bạn bằng vị trí. So hai mức mở và chỉ một chỗ cần giữ tâm, một chỗ cho phép lệch có chủ ý.",
+  "output": "Ghi hai cách đặt Pan, mức fader giữ nguyên và hai nhận xét theo thời điểm.",
+  "evidence": [
+    "Nguồn mỗi bên, vị trí thử và tiếng làm tâm",
+    "Khi hai bè cùng vang, khi một bè nghỉ và giới hạn đường nghe"
+  ],
+  "marker": "Mốc nghe · bên còn lại khi một bè ngừng",
+  "media": "optional",
+  "required": [],
+  "limit": "Cột trái phải phản ánh mức, không xác nhận hình ảnh âm thanh người nghe cảm nhận. Đường một loa không đủ để kết luận stereo.",
+  "recheck": "Đưa hai bè về tâm rồi áp lại cách đặt, kiểm lúc thưa và lúc đông ở cùng mức.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe vị trí",
+      "levels": [
+        "Dựa hoàn toàn vào núm",
+        "Chỉ ra bên trội",
+        "Theo cả hai bè và tiếng tâm qua chỗ nghỉ",
+        "Phát hiện thay mức dễ bị nhầm với thay vị trí"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ mở",
+      "levels": [
+        "Luôn mở tối đa",
+        "Thử một vị trí",
+        "So hai độ mở và bảo vệ trọng tâm",
+        "Dùng lệch ngắn có mục đích ở câu khác"
+      ]
+    }
+  ],
+  "recall": "Thử hai nguồn có độ dài trái ngược. Đưa nguồn dài về gần tâm từng chút rồi xác định lúc nào khó theo bè ngắn.",
+  "week": "Trong đoạn mới có bè đáp, tự chọn phía phát và thời gian kéo chú ý. Thử gộp mono và ghi điều còn lại khi không còn hướng trái phải.",
+  "onward": "Kiểm cách xếp khi hai bên cùng gộp về một đường ở F05.07.",
+  "source": "Image-Line Mixer, Pan và mức trái phải. Đánh giá vị trí bằng đường nghe stereo.",
+  "review": "Hai góc bằng nhau không bảo đảm cân. Nghe lúc một bè nghỉ rồi quyết định độ lệch có chủ ý.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "R03.09",
+  "problem": "Người nghe đề nghị lấp mọi khoảng nghỉ bằng câu đáp. Bản thử bớt trống nhưng mất khoảnh khắc chờ trước cao trào. Bạn sẽ từ chối thế nào để họ vẫn nghe thấy điều được coi trọng?",
+  "input": "Đoạn tự viết có khoảng nghỉ giữ vai trò rõ, bản gốc có thể phục hồi và mục tiêu mô phỏng cần giữ sức bật khi trở lại.",
+  "alternative": "Chỉ có nhạc cụ đơn thì dùng khoảng ngân và nhả giữa hai cụm. Đổi cách lấp bằng chính tiếng đó, không cần giọng hay bè ngoài.",
+  "minutes": [
+    4,
+    12,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "R03.06",
+      "why": "So ưu tiên theo nơi nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.08",
+      "why": "Kiểm lợi ích cùng tác động phụ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chưa thử một phiên bản thực sự có lợi cho góp ý, bạn có đủ căn cứ nói rằng cách này không dùng được không?",
+  "explain": "Lập luận thuyết phục bắt đầu bằng điều đề nghị giải quyết được. Sau đó chỉ nơi phương án đi ngược một ưu tiên đã ghi và đưa lựa chọn khác có thể thử.",
+  "principles": [
+    "Giữ bản cũ là một quyết định cần bằng chứng. Cho đề nghị cơ hội hợp lý, tránh cố tình làm bản thử quá dày để dễ bác.",
+    "Tách câu mình nghe thấy khỏi câu mình đề nghị. Nêu mốc, lợi ích, chi phí, lựa chọn và câu có thể khiến bạn đổi ý."
+  ],
+  "example": "Đề khác muốn đẩy bè lên cho ấm. Trong bản thử nghe rõ bè hơn ở câu dài nhưng mất phần lấy hơi dẫn vào lời. Người phối tạm giữ gốc, đề nghị chỉ mở bè sau tiếng đầu. Nếu ưu tiên chuyển sang hát tập thể, họ sẽ xét lại.",
+  "exception": "Khi góp ý cứu được một vấn đề bắt buộc và không làm hỏng điều đã chốt, hãy chấp nhận. Bài không yêu cầu phải bác ý kiến bằng mọi giá.",
+  "steps": [
+    {
+      "action": "Ghi ưu tiên rồi thử góp ý trên bản phụ trong Playlist. Đánh dấu nơi nó giúp và một nơi có nguy cơ mất tác dụng cũ.",
+      "check": "Nêu được ít nhất một lý do hợp lý để chọn bản được đề nghị.",
+      "undo": "Nếu không tìm ra, thử cách thể hiện tử tế hơn hoặc ghi chưa chứng minh được lợi ích."
+    },
+    {
+      "action": "Từ gốc tạo một giải pháp khác cho cùng nhu cầu. Tự chọn cách dùng khoảng trống. So cả hai với gốc và ghi lời trả lời ngắn cho người không dùng DAW.",
+      "check": "Đọc phiếu biết phải nghe đâu, chọn gì và khi nào đổi quyết định.",
+      "undo": "Nếu lời trả lời chỉ nói thích, thay bằng điều kiểm được ở hai mốc."
+    }
+  ],
+  "checkpoint": "Câu nào trong phản hồi của bạn vẫn đúng nếu người nghe chọn hướng ngược lại?",
+  "compare": "Cân mức, giấu tên, đổi thứ tự phát và nghe cả phần trở lại. Chọn giữ gốc, nhận đề nghị hoặc dùng giải pháp khác. Nếu chưa phân biệt, giữ trạng thái chờ.",
+  "vary": "Giả định cùng đoạn nay dùng để tập động tác, cần giữ nhịp liên tục. Dò điều nào trong lời phản hồi phải viết lại.",
+  "problems": [
+    {
+      "sign": "Bên phản đối chỉ nghe mất khoảng im",
+      "test": "Phát riêng lần đáp có ích và phần ngay sau nó.",
+      "remedy": "Ghi lợi ích trước, đưa người nghe về cùng mốc rồi mới chỉ hệ quả."
+    },
+    {
+      "sign": "Đổi thứ tự lại đổi lựa chọn",
+      "test": "So mức phát, thời điểm bắt đầu và đuôi mỗi tệp.",
+      "remedy": "Nghỉ, phát lại cùng vùng. Nếu còn dao động, không khẳng định chắc và giữ bản dễ đảo."
+    }
+  ],
+  "hints": [
+    "Góp ý đang bảo vệ điều gì?",
+    "Điểm có lợi có trùng điểm gây hại không?",
+    "Viết câu phản hồi sao cho người nghe có thể tự bác nó bằng một lần phát."
+  ],
+  "assignment": "Nhận đề mô phỏng muốn lấp khoảng nghỉ. Viết hai cách làm có giá trị riêng, một cách thực hiện sát đề và một cách bạn đề nghị. So với gốc, viết phản hồi bảo vệ lựa chọn và điều kiện khiến bạn đổi ý.",
+  "output": "Cặp WAV hai hướng cùng khoảng, mã gốc và lời phản hồi chỉ chỗ nghe lợi ích lẫn chi phí.",
+  "evidence": [
+    "Nhu cầu và ưu tiên đã đặt",
+    "Hai giải pháp, mốc được và mất",
+    "Quyết định, lời trả lời và điều kiện đảo"
+  ],
+  "marker": "Mốc nghe · khe vừa xử lý và khoảnh khắc trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phản hồi tự viết không chứng minh người khác chấp nhận. Nếu chưa có lợi ích nghe được, ghi rõ giới hạn thử.",
+  "recheck": "Đọc lời trả lời khi phát theo thứ tự ngược. Gạch mọi nhận xét không thể tìm lại bằng mốc.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Lập luận có thể kiểm",
+      "levels": [
+        "Chỉ nói không thích",
+        "Nêu lý do một phía",
+        "Có lợi ích, chi phí, mốc và điều kiện đổi",
+        "Bảo vệ lựa chọn đối lập khi ưu tiên đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Phương án thay thế",
+      "levels": [
+        "Chưa thử góp ý",
+        "Có hai tệp chưa đáp cùng nhu cầu",
+        "Hai cách xử lý hợp lý và gốc đối chiếu",
+        "Biết nhận góp ý khi không tìm ra thiệt hại"
+      ]
+    }
+  ],
+  "recall": "Mô phỏng đề muốn thêm lực vào mọi lần kết. Tạo hai cách đáp ứng rồi giải thích nơi không nên dùng toàn bộ.",
+  "week": "Đổi bài và đổi mục tiêu sang giữ bước liên tục. Tạo hai hướng xử lý đoạn thưa, thử bảo vệ quyết định ngược với lần trước bằng mốc thật.",
+  "onward": "R03.10 đặt bạn vào vòng sửa có yêu cầu mới chỉ xuất hiện sau khi nộp bản đầu.",
+  "source": "Đề mô phỏng để luyện cách trả lời, không gửi tin nhắn hay dùng phản hồi cá nhân không có phép.",
+  "review": "Chấm cả khả năng nhận lời góp ý đúng. Tránh tạo một phương án yếu chỉ để minh họa lý do từ chối.",
+  "version": 91,
+  "creation": "Tự viết hai cách giải quyết khoảng nghỉ và một phản hồi có mốc kiểm. Hướng giữ gốc, nhận đề hoặc thay thế đều cần lý do."
+}

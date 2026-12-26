@@ -1,0 +1,114 @@
+{
+  "id": "I07.03",
+  "problem": "Biết trước bản nào vừa sửa khiến bạn luôn nghe nó rõ hơn. Bạn muốn biết mình có nhận ra thay đổi khi tên bản bị giấu không.",
+  "input": "Hai WAV được phép dùng từ cùng một câu, chỉ khác một quyết định. Chọn trước một dấu để nghe và vùng chung 0,5–8 giây. Dùng thiết bị nghe ổn định.",
+  "alternative": "Nếu chưa có hai bản, lưu hai phiên từ nguồn của mình, phiên thứ hai đổi duy nhất lượng gửi. Thiếu đường phát thì chỉ chuẩn bị kế hoạch thử, chưa ghi kết quả nghe.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.02",
+      "why": "Căn và cân trước khi giấu đáp án.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Tìm trước dấu riêng của một lớp bằng cách nghe tách rồi ghép lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đoán đúng X một lần, đã đủ chứng minh nghe ra khác biệt và bản B tốt hơn chưa?",
+  "explain": "Một lựa chọn giữa hai khả năng có thể đúng do may mắn. Ngay cả khi nhận ra ổn định, điều đó cũng chưa trả lời nên dùng phương án nào cho bài.",
+  "principles": [
+    "A và B là hai mẫu đã biết. X dùng lại một trong hai nhưng chưa cho biết mẫu nào. Nhiệm vụ là nhận dạng X theo dấu đã định, không bỏ phiếu cho bản ưa thích. Trong ứng dụng mỗi lượt chọn lại X nên có thể gặp nhiều lượt cùng đáp án.",
+    "Một mốc lệch, tiếng bật ở mép hay độ lớn khác nhau cũng có thể giúp đoán đúng. Lặp lại trên mốc khác đã loại những dấu phụ ấy để kiểm điều bạn thật sự đang phân biệt."
+  ],
+  "example": "Muốn biết phần vang ngắn hơn có nghe ra không. Người học để ý khoảng trống sau từ cuối. Nếu chọn X theo tiếng tạch khi quay vòng, dù chọn đúng vẫn cần xuất lại cặp có mép sạch và thử câu khác trước khi kết luận về vang.",
+  "exception": "Khi nhiệm vụ là chọn phiên kể chuyện tốt hơn qua cả đoạn, tám lượt ngắn có thể làm mất ngữ cảnh. Sau kiểm phân biệt hãy nghe trọn rồi ghi sở thích riêng.",
+  "steps": [
+    {
+      "action": "Ghi dấu định nghe vào sổ và lưu nháp. Mở So sánh ABX ở thẻ mới, chọn Tệp A và B, nhập mốc riêng đã khớp và độ dài chung. Chọn mục nghe và chuẩn bị, kiểm trạng thái cân.",
+      "check": "Mẫu có phần dẫn và dấu cần nghe, không dùng tên để nhận X.",
+      "undo": "Nếu nghe lệch ngay khi đổi, dừng, chọn cặp khác để nhập lại mốc. Không tính phiên lỗi vào nhận xét."
+    },
+    {
+      "action": "Ở mỗi lượt nghe A, B rồi X. Dùng Dừng nếu cần nghe lại từ đầu, ghi lý do ngắn trước khi chọn X là A hoặc X là B. Làm đủ tám lượt không xem đáp án.",
+      "check": "Có lựa chọn trước khi biết kết quả và biết lúc nào phải đoán.",
+      "undo": "Nếu chỉ theo mức lớn, ghi đây là dấu nhiễu. Hoàn thiện cân ở một phiên mới thay vì sửa điều kiện giữa lượt."
+    },
+    {
+      "action": "Mở phần đối chiếu sau khi lưu, so từng lựa chọn với X. Có thể xuất CSV đúng phiên và đọc ở phần bằng chứng, kiểm mốc trước khi ghi. Nghe trọn hai bản rồi mới ghi sở thích.",
+      "check": "Phân biệt số đúng, dấu hiệu thực dùng, mức chắc và quyết định nghệ thuật.",
+      "undo": "Nếu CSV không đúng mốc, bỏ phiên khỏi nháp và chọn đúng bản. Khi chưa lưu được, thử lưu lại trước khi rời phòng."
+    }
+  ],
+  "checkpoint": "Một lượt đoán đúng nhờ im lặng dài hơn ở đầu tệp kiểm được điều gì về lượng vang?",
+  "compare": "Duy trì cùng mức nghe và một dấu suốt phiên. Dừng sau số lượt đã định, ghi cả lần không chắc, không lặp tới khi có điểm đẹp.",
+  "vary": "Làm một cặp luyện có khác biệt rõ trên đúng tham số, sau đó quay về cặp ban đầu ở câu mới. Giữ riêng kết quả hai điều kiện.",
+  "problems": [
+    {
+      "sign": "Chỉ nghe ra lúc lặp vòng",
+      "test": "So hai mẫu từ đầu sau khi dừng, kiểm mép và độ dài tương ứng.",
+      "remedy": "Chọn vùng sạch có đủ dấu bên trong, bắt đầu phiên khác và đánh dấu phiên trước có nhiễu."
+    },
+    {
+      "sign": "Chọn theo điều mình thích",
+      "test": "Đọc lại câu hỏi X trùng mẫu nào và thử mô tả bằng một dấu cụ thể.",
+      "remedy": "Ghi sở thích sau phiên ở dòng riêng, không dùng nó làm lý do nhận dạng."
+    },
+    {
+      "sign": "Không phân biệt được",
+      "test": "Kiểm mức và mốc, thử mẫu luyện thay đổi rõ hơn cùng loại.",
+      "remedy": "Nếu vẫn khó, ghi chưa nhận ra trong điều kiện này. Không suy rằng hai bản đồng nhất hoặc tai kém."
+    }
+  ],
+  "hints": [
+    "Bạn đang nhận ra điều gì hay muốn bản nào thắng?",
+    "Dừng rồi nghe từ đầu hai mẫu để loại tiếng chuyển bản.",
+    "Chọn dấu ở giữa cửa sổ, nghe A, B, X và chốt trước khi xem lại cuối phiên."
+  ],
+  "assignment": "Tự thực hiện một phiên tám lượt kín với cặp chỉ khác một quyết định. Ghi dấu định nghe, lựa chọn, điều làm nhiễu, kết quả và nhận xét sở thích riêng sau khi nghe dài hơn.",
+  "output": "Lưu mã phiên hoặc CSV tại máy cùng ghi chú. Chỉ cần ghi tóm tắt trong sổ. Nếu đính kèm WAV thì chỉ dùng hai bản của chính mình. Ghi riêng nếu có lượt chưa hoàn tất.",
+  "evidence": [
+    "Dấu dự đoán, mức và cách căn hai bản",
+    "Lựa chọn tám lượt, số đúng, lần đoán và nhiễu",
+    "Nhận biết khác gì sở thích sau khi nghe dài"
+  ],
+  "marker": "Mốc nghe · giây đầu A, B, độ dài và vị trí dấu trong vòng",
+  "measure": "abx",
+  "media": "optional",
+  "required": [],
+  "limit": "CSV cho biết lựa chọn và mốc, không xác minh người thực hiện, chất lượng bản phối hay dấu thật sự đã dùng. Một phiên không xác nhận kỹ năng.",
+  "recheck": "Dùng một câu khác có cùng thay đổi, kiểm lại mốc và mép. Chốt số lượt trước khi thử và so cả những lần không nhận ra.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ phép thử kín",
+      "levels": [
+        "Biết trước X",
+        "Có chọn X",
+        "Ghi dấu, kiểm mốc và chốt đủ tám lượt trước đáp án",
+        "Loại được dấu phụ bằng một phiên khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Diễn giải kết quả",
+      "levels": [
+        "Chọn đúng nghĩa là hay",
+        "Ghi số đúng",
+        "Ghi cả lần đoán và tách sở thích khỏi nhận biết",
+        "Thu hẹp kết luận khi đổi câu làm kết quả đảo"
+      ]
+    }
+  ],
+  "recall": "Tự kiểm một thay đổi nhỏ ở đầu âm trên mốc mới. Làm tám lượt, ghi cách loại dấu chuyển vòng và tách kết quả khỏi bản bạn thích.",
+  "week": "Lấy hai phiên khác nhau ở đuôi câu thay vì đầu. Chọn vùng đủ nghe đuôi mà không có dấu cắt, làm tám lượt và so với sở thích khi nghe cả đoạn chuyển.",
+  "onward": "I07.04 biến dấu bạn đã theo thành ghi chú đủ cho lần nghe lại độc lập.",
+  "source": "Phòng So sánh ABX của ứng dụng, phiên tám lượt và CSV xuất tại máy. Không dùng lịch sử thay bằng chứng nhận thức.",
+  "review": "Không đặt mức đạt theo số đáp án đúng. Chấm cách thực hiện và giới hạn kết luận.",
+  "version": 91
+}

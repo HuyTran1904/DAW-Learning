@@ -1,0 +1,91 @@
+:root {
+  --type-body: 16px;
+  --type-detail: 14px;
+  --type-section: clamp(19px, 1.6vw, 24px);
+  --reading: 1.65;
+  --unit: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --surface-low: #101927;
+  --surface-mid: #192538;
+  --surface-high: #263650;
+  --outline: #4b607c;
+  --calm: #c4d2e5;
+  --focus: #a2eaff;
+  --action: #a4e5ef;
+  --action-ink: #102130;
+  --control-radius: 9px;
+  --card: 16px;
+  --elevation: 0 6px 20px #03081433;
+  --motion: 140ms ease-out;
+}
+main :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible,
+.sidebar a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+:where(.study10, .lab10, .work10, .guide10) {
+  font-size: var(--type-body);
+  line-height: var(--reading);
+  overflow-wrap: anywhere;
+}
+:where(.study10, .lab10, .work10, .guide10)
+  :is(button, select, input, textarea) {
+  font: inherit;
+  border-radius: var(--control-radius);
+  max-width: 100%;
+  accent-color: var(--action);
+}
+:where(.study10, .lab10, .work10, .guide10)
+  :is(select, textarea, input:not([type="checkbox"], [type="range"])) {
+  background: var(--surface-low);
+  border: 1px solid var(--outline);
+  color: var(--ink);
+  padding: var(--space-2);
+}
+main .action10,
+main .action10:hover {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  background: var(--action);
+  color: var(--action-ink);
+  border-radius: var(--control-radius);
+  padding: 10px 16px;
+  font-weight: 700;
+  box-shadow: var(--elevation);
+}
+main .action10:hover {
+  background: #c8f5fd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main .action10 {
+    transition: background var(--motion);
+  }
+}
+.lab10 section {
+  margin: 0;
+}
+.lab10 .transport10 label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+.lab10 .player10 details {
+  padding: 12px;
+  margin: 10px 0;
+}
+.lab10 .source10 label {
+  display: flex;
+  gap: 4px;
+}
+.lab10 .transport10 button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--action-ink);
+}
+main .hero h2 {
+  max-width: unset;
+}

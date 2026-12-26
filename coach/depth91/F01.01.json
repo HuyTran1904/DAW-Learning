@@ -1,0 +1,101 @@
+{
+  "id": "F01.01",
+  "problem": "Gõ đều khi có trống, nhưng mất hướng ngay khi tay nghỉ. Tìm lần chạm đầu tiên phải đuổi theo mốc.",
+  "input": "Metronome trong FL, mặt bàn hoặc đầu gối, hai lượt tám phách ở cùng tốc độ thoải mái. Gõ nhẹ để còn nghe click.",
+  "alternative": "Không có phím MIDI, chỉ cần cử động tay. Nếu không thể gõ, nhắc một âm tiết đều, không thu hay lưu giọng.",
+  "minutes": [
+    3,
+    8,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.05",
+      "why": "Đã biết theo mạch khi click tắt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.06",
+      "why": "Nhóm được bốn phách.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu click vẫn chạy, nghỉ tay hai phách có phải khởi động lại số đếm không?",
+  "explain": "Không. Khác Z02.05, lần này mốc ngoài không mất. Chính động tác tay bị ngắt. Giữ số đếm liên tục giúp kiểm bạn có rút ngắn khoảng nghỉ hay không.",
+  "principles": [
+    "Phách là chỗ để đặt lần chạm, không phải mọi âm thanh đi qua. Giữa hai lần chạm tay vẫn cần thời gian chuẩn bị. Vung cao hơn có thể làm cú sau muộn.",
+    "Lần trở lại lệch chưa chắc cả câu trôi. Để ý từ lần chạm đầu nào bạn phải tăng hay giảm tốc. Ghi riêng trước nghỉ, ngay khi trở lại và sau đó."
+  ],
+  "example": "Lượt liên tục khớp, sau nghỉ tay tới sớm rồi lại khớp. Nghi tay đợi tiếng thay vì giữ chuyển động. Thử giữ cổ tay di chuyển không chạm bàn trong chỗ nghỉ. Nếu lần trở lại ổn hơn thì giữ cử động nhỏ, chưa cần đổi BPM.",
+  "exception": "Nếu vẫn lệch giống nhau khi không nghỉ, thao tác dừng tay chưa giải thích được lỗi. Thử so tiếng tay trực tiếp với đường nghe ở F01.07.",
+  "steps": [
+    {
+      "action": "Chọn nhịp 4/4 và tốc độ dễ đếm, bật click, Play. Đếm tám phách, chạm tay nhẹ mỗi phách và nghe tiếng tiếp xúc.",
+      "check": "Ghi lần đầu tiên nghe hai tiếng tách nhau, hoặc chưa phân biệt được.",
+      "undo": "Nếu tay che click, gõ trên vải và giảm lực. Không tăng mức tai nghe để bù."
+    },
+    {
+      "action": "Giữ tốc độ và click. Trong lượt tám phách tiếp theo, tự chọn hai phách liên tiếp để tay im trong khi vẫn đếm. Gõ trở lại và Stop.",
+      "check": "Bạn gọi đúng số đang đến và cho biết tay đến trước hay sau mốc.",
+      "undo": "Nếu phải nhảy số, thử nghỉ một phách rồi tăng lên hai. Giữ vai thả lỏng."
+    }
+  ],
+  "checkpoint": "Nếu sau nghỉ bạn dừng luôn tiếng đếm, làm lại với chân giữ mạch liên tục và tay chỉ chạm lúc cần.",
+  "compare": "Giữ cùng tốc độ, vật chạm và quãng lấy đà. So lượt liên tục với lượt có nghỉ rồi lặp ở cùng chỗ. Dừng khi mô tả được một lỗi cụ thể hoặc giới hạn nghe.",
+  "vary": "Chuyển hai phách im qua đầu ô, dùng đếm thầm thay nói thành tiếng.",
+  "problems": [
+    {
+      "sign": "Vừa nghỉ xong đã vội",
+      "test": "Thử giữ cử động tay trong không khí qua hai phách im.",
+      "remedy": "Nếu bớt vội, giảm biên độ cho đều rồi thử bỏ chuyển động thừa. Không chạy đuổi theo khi lỡ một cú."
+    },
+    {
+      "sign": "Không nghe hướng lệch",
+      "test": "Gõ nhẹ xen một lần click trống để nhận màu hai tiếng.",
+      "remedy": "Đặt lại tay ở mức nhỏ và so một lần chủ ý chậm. Nếu vẫn lẫn, ghi chưa rõ và kiểm bằng chuyển động."
+    }
+  ],
+  "hints": [
+    "Chỗ nghỉ làm tay dừng hay làm bạn ngừng đếm?",
+    "So một lượt tám phách liên tục với một lượt nghỉ tay hai phách.",
+    "Đếm xuyên chỗ im, để tay vẫn đi nhưng không chạm bàn, rồi nghe cú đầu trở lại."
+  ],
+  "assignment": "Tự giữ tám phách, có hai phách tay nghỉ. Chỉ ra mốc đầu tiên cần sửa và chứng minh lần thử sau giữ được câu.",
+  "output": "Ghi hai lượt, tốc độ và vị trí nghỉ. Không cần tải bản thu.",
+  "evidence": [
+    "Lần chạm trước, ngay sau khoảng nghỉ và thay đổi trong lượt hai"
+  ],
+  "marker": "Mốc nghe · lần đầu tay đi trước hoặc sau click",
+  "media": "none",
+  "required": [],
+  "limit": "Nhật ký không đo mili giây. Chưa nghe lệch không chứng minh khớp tuyệt đối.",
+  "recheck": "Giữ click chạy, đổi riêng cách tay chuyển động lúc nghỉ rồi so cú trở lại.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ tám phách",
+      "levels": [
+        "Ngừng đếm khi tay nghỉ",
+        "Đếm được khi có người nhắc",
+        "Qua hai phách im và gọi đúng số trở lại",
+        "Đổi chỗ nghỉ qua biên ô mà không lạc"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm chỗ mất mạch",
+      "levels": [
+        "Chỉ nói không đều",
+        "Chỉ được một lần vấp",
+        "Thử đổi cử động và so ba vị trí",
+        "Kiểm lại trong đoạn không có trống"
+      ]
+    }
+  ],
+  "recall": "Đổi vị trí nghỉ sang nửa sau của lượt mới, tiếp tục đếm trong đầu. So độ ổn định khi không nhìn vạch.",
+  "week": "Chọn đoạn của mình không có trống. Tạo mốc bằng tay, giữ mạch qua một khoảng trống và kiểm với nhịp gốc khi lớp trống trở lại.",
+  "onward": "Dùng lần gõ ổn định để thay lực mà không dời tay ở F01.02.",
+  "source": "Bài tập vận động và nghe tương đối, dùng metronome của FL.",
+  "review": "Đếm dừng cùng tay dễ rút ngắn khoảng nghỉ. Giữ click và so ba vị trí để chọn cách tiếp tục chuyển động.",
+  "version": 91
+}

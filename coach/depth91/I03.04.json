@@ -1,0 +1,112 @@
+{
+  "id": "I03.04",
+  "problem": "Hai bè đều có nét riêng khi nghe một mình, nhưng bật chung chỉ thấy một đường dày. Làm sao cho tai theo được từng đường khi cả hai vẫn chuyển động?",
+  "input": "Hai bè tự viết cùng đi qua một chỗ có bước nhảy, mỗi bè trên một kênh, có thể bật lần lượt. Giữ cùng tiếng ở lần nghe đầu.",
+  "alternative": "Dùng chuột chép từng bè sang kênh thử. Nếu chưa thể hát riêng, dò bằng một phím tại từng mốc rồi gõ cách nhấn của bè đó.",
+  "minutes": [
+    5,
+    18,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.05",
+      "why": "Định vị lúc hai bè gặp và tách.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.03",
+      "why": "Kiểm quyền nhường câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai bè chuyển động ngược hướng có tự bảo đảm nghe được cả hai không?",
+  "explain": "Không. Chúng vẫn có thể trùng lúc phát, nhập vào nhau ở vùng hẹp hoặc che một đầu âm. Hướng đi chỉ là một dấu phân biệt.",
+  "principles": [
+    "Đối âm ở bài này là tổ chức hai đường có thể nhận ra riêng và vẫn hợp khi đi cùng nhau. So cách từng đường đi lên, đi xuống hay đứng, cách chia nhịp và nơi từng đường nghỉ.",
+    "Ở I01 bạn kiểm bước của một bè trong khối. Lần này cần nhắc được cả hai ý khi đều đang hoạt động. Tách nhấn qua thời gian có thể hiệu quả hơn tách hẳn sang hai âm sắc."
+  ],
+  "example": "Hai bè cùng nhảy và nhấn vào một lúc, sau đó đều nghỉ. Thử cho bè thứ hai đi ngược ở bước đó, giữ nhịp. Nếu vẫn dính, trả hướng cũ và thử dời một nhấn. Giữ cách giúp nhắc lại được cả hai mà mốc đến chung còn rõ.",
+  "exception": "Khi hai bè cần đồng thanh đúng một cú để kết, nghe thành một đường là có chủ ý. Hãy kiểm độ riêng ở trước và sau thay vì buộc tách tại cú kết.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đánh dấu bước nhảy của bè chính và vị trí bè phụ ngay trước và sau. Nghe lần lượt, nhắc hướng và gõ nhấn từng bè.",
+      "check": "Nhận được nét riêng khi không có bè kia.",
+      "undo": "Nếu một bè đã khó theo riêng, làm rõ một điểm nghỉ trước khi thử ghép."
+    },
+    {
+      "action": "Tạo hai bản, ở một bản cho hai đường cùng hướng tại bước nhảy, bản kia cho bè phụ đi hướng khác, giữ nhịp và âm sắc. Kiểm lại quan hệ với nền.",
+      "check": "Nêu được nơi hai đường nhập thành một và bắt đầu tách.",
+      "undo": "Nếu âm mới cọ ngoài ý, đổi đích trong phạm vi nền hoặc thử giữ nguyên cao độ và chỉ so cách nhấn riêng."
+    },
+    {
+      "action": "Nghe nhỏ cả hai bè. Theo riêng một bè bằng tai trong khi bè kia còn phát, sau đó đổi nhiệm vụ. Kiểm bằng tắt luân phiên.",
+      "check": "Nhắc lại được mỗi đường từ trước cú nhảy đến sau điểm gặp.",
+      "undo": "Nếu chưa, trả bản gốc rồi thử cho một bè nghỉ ngắn hoặc nhấn lệch và kiểm lại."
+    }
+  ],
+  "checkpoint": "Bạn đang nhận ra hai đường nhờ hướng, nhờ đầu nốt hay do chênh mức? Thử cùng tiếng và mức gần nhau trước khi trả màu riêng.",
+  "compare": "So hai hướng ở cùng nhịp rồi mới so cách nghỉ. Ghi phần cao độ và hòa âm không thể giữ nguyên. Nghe lại trong tổng trước khi chọn.",
+  "vary": "Giữ hai vùng tách nhau trừ một điểm gặp có chủ đích, thử giúp tai nhận đúng từng bè sau đó.",
+  "problems": [
+    {
+      "sign": "Hai đường dính ở mọi cú",
+      "test": "Gõ riêng thời gian nhấn của từng bè, xem có trùng hoàn toàn.",
+      "remedy": "Cho một bên nghỉ ở nhấn khó nhất và so với chỉ đổi hướng."
+    },
+    {
+      "sign": "Không nghe bè phụ ở mức nhỏ",
+      "test": "Tắt lead rồi đưa lại từng lớp, kiểm có mất khi cùng vùng hay khi có âm thứ ba.",
+      "remedy": "Dời vùng hoặc nhấn của đúng nguồn gây che, cân lại trước khi chọn."
+    },
+    {
+      "sign": "Nghe hai đường nhưng mất đích",
+      "test": "So điểm tới chung khi solo rồi ghép với nền.",
+      "remedy": "Trả một nhấn chung ở đích và cho hai bè tách ở phần trước, kiểm cả hành trình."
+    }
+  ],
+  "hints": [
+    "Từ chỗ nhảy tới điểm gặp, bạn còn nhắc được hướng của từng bè không?",
+    "Gõ hai đường nhấn, so xem chúng có trùng khi cao độ đã đi ngược.",
+    "Giữ một bè nguyên, cho bè kia nghỉ tại một đầu trùng, nghe lại khi cả hai trở vào."
+  ],
+  "assignment": "Tạo hai đường cùng hoạt động qua một bước nhảy. So hai cách giữ tính riêng và bảo vệ một nơi chúng cần gặp. Kiểm cả hai khi nghe nhỏ trong tổng.",
+  "output": "Lưu hai phương án và đường nghe riêng từng bè, ghi mốc nhập và tách.",
+  "evidence": [
+    "Hướng, cách nhấn và điểm nghỉ của hai bè",
+    "Kết quả nhắc từng đường khi ghép và vai trò điểm gặp"
+  ],
+  "marker": "Mốc nghe · trước bước nhảy đến sau điểm hai bè gặp",
+  "media": "optional",
+  "required": [],
+  "limit": "Tắt riêng xác định nguồn, không xác nhận người nghe theo được bè đó khi ghép. Nghe nhỏ phụ thuộc thiết bị.",
+  "recheck": "Không nhìn, theo bè phụ trước rồi đổi sang bè chính ở lượt sau và dò lại từng đường.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo hai đường đồng thời",
+      "levels": [
+        "Chỉ nghe khối",
+        "Nhớ một bè",
+        "Theo từng bè khi cả hai phát, kiểm bằng tắt",
+        "Nhận ra cách tách lại sau hội tụ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ tính riêng và đích",
+      "levels": [
+        "Đổi tiếng tùy ý",
+        "Thử hai hướng",
+        "So hướng với nhấn và giữ mốc gặp",
+        "Dùng chỗ nhập có chủ đích thay vì tách suốt"
+      ]
+    }
+  ],
+  "recall": "Viết hai đường hoạt động ở hai vùng, chỉ gặp một mốc. So hai cách tách lại và kiểm khả năng nhắc riêng ở mức nhỏ.",
+  "week": "Giữ hai bè trong cùng vùng ở đoạn mới, không đổi tiếng hay tăng mức. Dùng hai cách tổ chức để vẫn nghe được hướng riêng và cùng về đích.",
+  "onward": "I03.05 phân biệt tác động của nhiều đường chuyển động với nhiều cú trong một đường.",
+  "source": "Thử nghe từng bè trong cặp và trong tổng, đối chiếu các mốc cùng hướng, ngược hướng và nghỉ.",
+  "review": "Đi ngược không đủ tạo độc lập. Cần kiểm đồng thời khả năng theo từng đường và chức năng lúc gặp.",
+  "version": 91
+}

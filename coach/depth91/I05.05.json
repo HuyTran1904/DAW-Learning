@@ -1,0 +1,117 @@
+{
+  "id": "I05.05",
+  "problem": "Hạ đàn đệm thì lời rõ nhưng bài mất cảm giác đầy. Có cách giữ sức nâng mà không để hai vai tranh cùng khoảng?",
+  "input": "Một câu đệm có nhiều nốt tự viết và một câu chính cố định. Lưu phiên bản trước khi chỉnh Piano roll.",
+  "alternative": "Nếu chỉ có audio tách lớp, thử bớt một lượt đáp hoặc thay bằng âm ngắn tự có. Ghi chưa kiểm cách xếp nốt bên trong.",
+  "minutes": [
+    4,
+    13,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.04",
+      "why": "Xác định phần bị che.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.09",
+      "why": "Đổi tiếng theo nhiệm vụ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.09",
+      "why": "Theo nét chính giữa các bè.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đổi cách xếp nốt mà giữ nguyên tên hợp âm, điều gì vẫn có thể thay đổi?",
+  "explain": "Khoảng cách tới giọng, độ dày ở giữa và cách bè nối sang hợp âm sau đều có thể đổi. Nốt cao nhất còn có thể trở thành một giai điệu thứ hai.",
+  "principles": [
+    "Phối khí phân vai bằng âm vực, chất tiếng, thời điểm và độ dài. Hạ mức làm nhỏ cả phần đang giúp bài lẫn phần đang cản. Sửa từ nguồn cho phép chọn phần nào ở lại.",
+    "Đổi âm vực có thể đổi cả âm sắc nhạc cụ. Đổi tiếng lại có thể đổi đường bao. Kiểm nốt dài và nét đi giữa hai hợp âm để biết cái giá của khoảng trống vừa tạo."
+  ],
+  "example": "Đệm dày ở giữa che giọng nhưng nốt cao đang trả lời rất hay. Trên bản sao dời một bè trong sang vị trí khác còn chơi được. Nếu lời rõ mà câu trả lời vẫn liền hơn bản chỉ hạ mức, giữ cách xếp mới.",
+  "exception": "Dời xuống có thể làm phần trầm chật thêm. Nếu xung đột chỉ dài một chữ, rút đuôi ngay trước chữ đó có thể giữ hòa âm xác đáng hơn.",
+  "steps": [
+    {
+      "action": "Đánh dấu chỗ tranh và chỗ đệm đứng riêng trong Playlist. Lưu bản A chỉ hạ fader đến khi nghe được vai chính.",
+      "check": "Ghi rõ phần nào của nền bị mất theo.",
+      "undo": "Nếu hạ ít đã giải quyết cả hai đoạn, giữ A làm phương án nghiêm túc."
+    },
+    {
+      "action": "Trên bản B trả fader, tạo bản pattern riêng cho đoạn thử. Chọn một bè trong Piano roll và đổi âm vực hoặc thay chất tiếng đệm ở kênh riêng. Giữ nhịp và câu chính.",
+      "check": "Nghe được tác động của một lựa chọn nguồn. Đoạn khác còn nguyên.",
+      "undo": "Nếu mọi nơi dùng chung pattern đều đổi, hoàn tác và tách bản thử trước khi sửa."
+    },
+    {
+      "action": "Nghe ngang từng bè qua chỗ nối, sau đó nghe dọc cả hợp âm và giọng. Cân A và B ở đường nghe.",
+      "check": "Biết phần làm rõ lời có gây bước nhảy hoặc làm trống phần tựa không.",
+      "undo": "Nếu nét trên biến mất, khóa nó và thử thay riêng một lớp ở giữa."
+    }
+  ],
+  "checkpoint": "Nếu solo đệm thấy bớt đầy nhưng trong bản phối nghe đủ hơn, bạn sẽ dựa vào mục đích nào để chọn?",
+  "compare": "Đảo A/B với cùng khoảng dẫn và mức nghe. Dừng khi vai chính rõ và phần nâng còn đúng tại chỗ đệm lộ ra.",
+  "vary": "Giữ đúng cao độ mọi bè. Dùng độ dài hoặc chất tiếng để tạo khoảng thở ngang câu.",
+  "problems": [
+    {
+      "sign": "Bè phụ thành giai điệu chính",
+      "test": "Ngân theo âm nổi nhất sau khi dời, đối chiếu nét trên ban đầu.",
+      "remedy": "Trả âm vực và thử chất tiếng ít đầu gõ hơn, kiểm lại lúc giọng nghỉ."
+    },
+    {
+      "sign": "Mất nền ở phần thưa",
+      "test": "So pattern cũ và mới tại đoạn không có giọng.",
+      "remedy": "Giới hạn đổi bè vào vùng tranh, nối lại câu và nghe cả bước ra."
+    },
+    {
+      "sign": "Hai bản nghe gần như nhau",
+      "test": "Kiểm B có dùng đúng pattern riêng và A đã trả các chỉnh sửa nguồn chưa.",
+      "remedy": "Chọn cách ít thay đổi hơn nếu không có lợi ích lặp lại ở cả hai mốc."
+    }
+  ],
+  "hints": [
+    "Nốt hoặc phần tiếng nào buộc phải còn?",
+    "Nghe nền giữa hai câu, sau đó giữ đúng phần vừa có ích khi giọng trở vào.",
+    "Khóa bè trên và thử thay một bè trong trên bản sao duy nhất của đoạn xung đột."
+  ],
+  "assignment": "Bảo vệ một yếu tố nhận diện của đệm khi giải phóng chỗ cho vai dẫn. So cách chỉ thay mức với một cách sửa nguồn, nêu lựa chọn dựa trên cả chỗ tranh và chỗ thoáng.",
+  "output": "Giữ hai phiên A và B cùng vùng trong thư mục project, ghi tên pattern hoặc clip đã tách.",
+  "evidence": [
+    "Yếu tố phải giữ và vùng tranh",
+    "Đổi mức so với đổi nguồn, cách nối và tổn thất"
+  ],
+  "marker": "Mốc nghe · giọng đi vào và phần đệm lộ sau đó",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai âm sắc có thể khác cả đầu lẫn độ ngân. Phép so không cô lập riêng phổ nếu thay nhạc cụ.",
+  "recheck": "Mở lại phiên chưa sửa, nghe nét cần giữ rồi tìm nét ấy trong cả hai bản khi che tên.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Bảo vệ vai đệm",
+      "levels": [
+        "Xóa cả đệm",
+        "Giữ được hợp âm",
+        "Giữ dấu nhận diện và làm rõ vai dẫn ở mức tương đương",
+        "Thay giải pháp khi đệm phải đứng trước"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Tách vùng sửa",
+      "levels": [
+        "Mọi lần lặp đều đổi ngoài ý",
+        "Tạo bản thử",
+        "Kiểm đúng đoạn đổi và hai mối nối",
+        "Chuyển giữa hai cách xếp mà không phá đường bè"
+      ]
+    }
+  ],
+  "recall": "Giữ nguyên nốt cao nhất của một bè đệm khác. Tìm chỗ cho giọng thấp và so với hạ mức khi hợp âm cuối ngân một mình.",
+  "week": "Trong bài chỉ còn audio, giữ tiết tấu đặc trưng ở điệp khúc nhưng giải phóng chỗ cho lời phiên khúc. So sửa cấu trúc clip với đổi mức và kiểm chỗ trở về.",
+  "onward": "Nếu sửa nguồn làm mất đặc trưng cần giữ, thử giới hạn vùng tác động ở I05.06.",
+  "source": "Piano roll, Playlist, cách nối bè và đối chiếu âm lượng riêng ở đầu ra nghe.",
+  "review": "Không buộc phương án phức tạp thắng cách hạ fader.",
+  "version": 91
+}

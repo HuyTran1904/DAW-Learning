@@ -1,0 +1,127 @@
+{
+  "id": "F02.10",
+  "problem": "Vòng của bạn nghe có vẻ kết chỉ vì mọi tiếng cùng dừng. Hãy tạo và kiểm một điểm tựa cao độ ngay cả khi vòng chạy tiếp.",
+  "input": "Dự án mới của riêng bạn. Chọn tiếng đàn, âm vực dễ nhớ, giới hạn độ dài vòng và một cao độ muốn trở về.",
+  "alternative": "Vẽ nốt bằng chuột, tìm lại điểm tựa bằng cách nhấp phím thay hát. Không cần mic hoặc công cụ nhận giọng.",
+  "minutes": [
+    6,
+    19,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.05",
+      "why": "So cảm giác dừng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.09",
+      "why": "Xác định nốt trụ và vai nốt nối.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.10",
+      "why": "Giữ mạch qua chỗ nối.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu khi bỏ khoảng nghỉ bạn không còn chắc đâu là điểm về, điều gì có thể đã gợi cảm giác kết?",
+  "explain": "Thời gian dừng hoặc điểm nhấn có thể tạo cảm giác khép. Thử giữ độ dài và nhấn nhưng chỉ đổi cao độ đích. Nếu cảm giác vẫn đổi thì cao độ có góp phần.",
+  "principles": [
+    "Ở vòng đầu bạn giữ mạch thời gian. Vòng này phải kiểm thêm nơi tai muốn quay về. Một điểm tựa có thể được củng cố nhờ thời lượng, nhấn, sự trở lại hoặc quan hệ với nền. Thử từng yếu tố để biết cái nào đang dẫn cảm giác.",
+    "Vòng lặp biến phần đầu thành phần tiếp nối ngay sau kết. Một đích bỏ ngỏ ở cuối có thể được giải quyết ở đầu vòng kế. Cần nghe cả lúc dừng phát và lúc đi xuyên biên."
+  ],
+  "example": "Bản A kết ngay trên nốt định làm trụ nhưng nghỉ dài. B đổi riêng cao độ cuối, giữ thời lượng, vẫn có vẻ kết khi dừng. Nghe xuyên vòng, B tạo hướng rõ về âm đầu hơn. Nếu mục đích là muốn nghe thêm lượt nữa, giữ B và chỉ ra điểm về ở đầu thay vì cuối.",
+  "exception": "Nếu muốn một tín hiệu kết thúc độc lập, cảm giác chỉ khép khi quay vòng có thể không phù hợp. Chọn kết đứng riêng được dù nghe lặp ít thúc hơn.",
+  "steps": [
+    {
+      "action": "Trong Playlist tạo vùng lặp trên bản trống. Tự viết một ý ngắn trong Piano roll, ghi âm mục tiêu trước khi thử nền. Lưu A.",
+      "check": "Sau khi dừng, bạn chỉ được nốt muốn trở về bằng giọng thầm hoặc phím.",
+      "undo": "Nếu có quá nhiều ứng viên, bớt nốt trang trí trên bản sao, nghe lại rồi trả dần."
+    },
+    {
+      "action": "Tạo B từ A bằng cách đổi chỗ dừng cao độ, giữ đúng độ dài và khoảng im. Nghe từng kết riêng rồi qua hai lần lặp.",
+      "check": "Xác định bản nào kết ngay, bản nào dựa vào đầu vòng sau hoặc cả hai còn mở.",
+      "undo": "Nếu vô tình làm một nốt to hơn, trả lực và mức kênh như A trước khi chọn."
+    },
+    {
+      "action": "Thử thêm một nốt nền tạm của bạn để kiểm giả thuyết, sau đó tắt. Đổi vùng nghe của điểm về một quãng tám để kiểm lại.",
+      "check": "Ghi nơi cảm giác còn rõ không cần phần nền gợi ý và điều thay khi đổi vùng.",
+      "undo": "Nếu cả hai đều mất hướng, trở về câu tối giản, chọn lại điểm muốn nhấn rồi thử một thay đổi."
+    }
+  ],
+  "checkpoint": "Tắt phần nền và bắt đầu từ giữa. Bạn còn tìm được cùng tên phím muốn trở về không? Nếu không, ghi nền đang góp gì trước khi sửa thêm.",
+  "compare": "Cố định nhịp, màu, lực và thời gian kết ở A/B. Đảo thứ tự, nghe liên tục và sau nghỉ. Dừng khi giải thích được cách kết hoạt động cho đúng đích sử dụng.",
+  "vary": "Giữ nốt cuối nhưng thay thời lượng khoảng nghỉ. Phân biệt cảm giác do dừng lâu với cảm giác do điểm tựa cao độ.",
+  "problems": [
+    {
+      "sign": "Câu nào cũng nghe kết",
+      "test": "So hai bản khi không dừng phát ở mép. Kiểm có cùng một khoảng im dài không.",
+      "remedy": "Rút riêng khoảng im trên hai bản thử, nghe lại rồi phục hồi. Không kết luận từ hành động Stop."
+    },
+    {
+      "sign": "Nền quyết định mọi thứ",
+      "test": "Tắt lớp trầm, ngân lại điểm về và kiểm với phím.",
+      "remedy": "Nếu thiếu nền không còn hướng, chọn giữ nền có lý do hoặc sửa đường câu để tự đứng. Không cần ép một giải pháp."
+    },
+    {
+      "sign": "Không nghe khác giữa A/B",
+      "test": "Mở hai Pattern, kiểm chúng không cùng tham chiếu, đặt hai đích cách rõ hơn để tập.",
+      "remedy": "Nếu vẫn mơ hồ, ghi hai cách hiểu và thử lại sau nghỉ với một âm sắc khác. Không chấm theo số nốt trong thang."
+    }
+  ],
+  "hints": [
+    "Bạn muốn về ngay ở cuối hay nhờ đầu vòng sau?",
+    "Giữ nguyên khoảng nghỉ, chỉ thay đích rồi nghe xuyên biên.",
+    "Tắt nền tạm, dừng trước kết và thử ngân điểm muốn tới. Dùng phím kiểm lại, sau đó nghe đủ vòng."
+  ],
+  "assignment": "Tự viết vòng thứ hai có điểm về nghe được. Tạo hai kết cùng thời lượng, bảo vệ một cách bằng nghe xuyên vòng và tìm lại điểm tựa ở vùng khác.",
+  "output": "Giữ vòng 2 và hai bản kết. Lưu mã bản chọn, nguồn, mốc và giới hạn phép thử cho hồ sơ năm vòng. Có thể thêm WAV đối chiếu.",
+  "evidence": [
+    "Cao độ muốn trở về, vị trí hai cách kết và mốc qua biên",
+    "Kết quả khi bỏ nền và khi thử cùng tên ở âm vực khác"
+  ],
+  "marker": "Mốc nghe · nơi thực sự có cảm giác về",
+  "media": "optional",
+  "required": [],
+  "limit": "Tìm được một điểm tựa không tự xác nhận giọng duy nhất. Ứng dụng không nghe được ý đồ hay kiểm bạn hát đúng.",
+  "recheck": "Bắt đầu từ giữa, giữ khoảng im như nhau, tắt nền rồi tìm lại điểm tựa trước khi xem hình.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Điểm về",
+      "levels": [
+        "Chỉ trông vào Stop",
+        "Tìm được khi có nền",
+        "Chỉ mốc qua biên và nghe sau bỏ nền",
+        "Tìm lại ở vùng khác và mô tả tác động của màu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ kết",
+      "levels": [
+        "Chọn ngẫu nhiên",
+        "Nêu một hướng mong muốn",
+        "So hai đích cùng thời lượng theo mục tiêu",
+        "Đổi quyết định có lý do khi dùng làm kết đứng riêng"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Đổi bối cảnh",
+      "levels": [
+        "Lặp y bản đầu",
+        "Đổi theo chỉ dẫn",
+        "Tách thử cao độ khỏi thử thời gian",
+        "Tạo vòng mới trì hoãn đích mà vẫn giữ mạch"
+      ]
+    }
+  ],
+  "recall": "Tự làm vòng khác có điểm về chỉ xuất hiện sau khi quay vòng. Thử nghe từ hai vị trí, không dùng nền trợ giúp lúc kiểm.",
+  "week": "Một vòng mới cần vừa lặp được vừa có bản kết độc lập. Thiết kế hai cách chốt, chỉ điều phải thay về cao độ hoặc thời gian và cách kiểm.",
+  "onward": "Giữ vòng 2 để thử thay bè nền nhưng bảo toàn điểm tựa khi học hợp âm ở F03.",
+  "source": "Thực hành tự biên soạn trên vật liệu cá nhân. Không cung cấp nhạc mẫu.",
+  "review": "Điểm dừng không luôn là điểm về. So hai kết bằng thời lượng, kiểm khi bỏ nền và qua biên để tự chọn nơi khép.",
+  "version": 91
+}

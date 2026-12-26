@@ -1,0 +1,58 @@
+source	goal
+pop-form	Em muốn phác sơ đồ các phần intro, verse, chorus cho một ca khúc pop, nên bắt đầu nghe từ đâu?
+fl-playlist	Trong FL em muốn gắn nhãn để nhảy ngay tới đầu đoạn điệp khúc khi đang ở Playlist
+rb-pino	Tại sao người chơi bass R&B cố tình đặt nốt hơi trễ so với trống mà vẫn nghe chắc nhịp?
+trap-splice	Làm beat trap thì có nên cho nốt 808 bám vào gốc của từng hợp âm không?
+trap-potila	Trong beat Trap làm sao nghe xem tiếng kick và đuôi 808 có đang giành chỗ ở phần trầm?
+fl-quant	Trong FL em muốn kéo các nốt đánh lệch lại gần lưới một chút thôi để còn cảm giác tay người
+fl-sampler	Trong Sampler của FL muốn tiếng lên từ từ rồi tắt dần sau khi em nhấc tay thì chỉnh phần nào?
+fl-mixer	Em muốn hạ riêng âm lượng đàn piano mà giữ nguyên trống trong FL Studio
+fl-eq	Em muốn dùng EQ hạ cả phần trầm của một nhạc cụ trong FL, làm sao so sánh cho công bằng?
+fl-balance	Ở một câu hát trong FL em chỉ muốn phần nhạc nền nhỏ xuống rồi to trở lại thì dùng Fruity Balance thế nào?
+fl-export	Em gửi cho người mix mỗi kênh trong Mixer một tệp WAV riêng bằng cách nào trong FL?
+fl-automation	Trong FL Studio làm sao vẽ đường để núm thay đổi theo từng đoạn bài hát?
+fl-strum	Các nốt hợp âm trong Piano roll FL đang vào một lượt, muốn chúng vang từ dây thấp đến dây cao như guitar thì làm sao?
+pop-drop	Em cho cả phần nhạc im bặt một chút ngay trước câu hook thì có tác dụng gì?
+rb-earned	Trong R&B em nghe đuôi vang của câu trước lấn lời câu sau, nên kiểm tra giọng cùng nhịp trống thế nào?
+pop-contrast	Khi lên điệp khúc có thể đổi khoảng cách giữa các chữ hát để khác đoạn verse không?
+pop-bvs	Làm bè cho điệp khúc pop dày hơn mà không che lời của người hát chính thì nên nghe điều gì?
+pop-doubles	Vì sao thu hai lượt cùng một câu hát lại nghe khác nhân đôi một file giọng?
+rb-voicing	Vẫn là một hợp âm trong R&B, đổi cách chia nốt giữa hai tay thì màu có đổi không?
+itu-1770	Để đo độ lớn cả chương trình và đỉnh giữa các mẫu theo chuẩn phát sóng thì đọc tài liệu nào?
+fl-limiter	Đặt trần cho tín hiệu ra bằng Fruity Limiter trong FL có khác vặn núm gain không?
+fl-shaper	Trong FL muốn dùng Stereo Shaper để chỉ nghe phần chung của hai bên trái phải thì làm sao?
+live-utility	Trong Ableton Live muốn tạm nghe bản phối với chiều rộng bằng không thì dùng thiết bị nào?
+fl-peq2	Trong Fruity Parametric EQ 2, nhìn hình phổ thay đổi theo thời gian có giúp em tìm vùng bị dư không?
+fl-misc	Trong FL em đã nhả nốt MIDI mà tiếng đàn còn kéo đuôi thì kiểm tra thời gian nhả ở đâu?
+fl-midi	Em cắm đàn USB vào FL, gõ phím mà đèn MIDI không chớp thì cần kiểm tra gì đầu tiên?
+fl-fold	Trong FL nghe thử toàn bộ bản phối như phát qua một loa để kiểm tra tương thích bằng cách nào?
+fl-route	Em có ba đường giọng trong FL và muốn cả ba cùng dùng một reverb để đỡ tốn máy
+fl-audio	Bấm phím là thấy đèn nhận ngay nhưng loa trong FL kêu chậm hơn, chỉnh đâu để dễ chơi hơn?
+pop-verse	Vì sao bài pop hay đổi lời ở mỗi verse nhưng điệp khúc lại quay về cùng một lời?
+pop-blues	Em phải đếm mấy ô nhịp một vòng blues cổ điển và nên nghe lúc nào đổi hợp âm?
+jazz-scale	Khi solo jazz trên Dm7 em nên nghe nốt nào ở cuối câu để so màu hai thang âm?
+web-filter	Làm âm thanh tối dần trên trình duyệt bằng cách hạ tần số cắt của bộ lọc nào?
+web-comp	Trong Web Audio, nút nào quyết định mức mà âm bắt đầu bị nén?
+web-delay	Em muốn làm tiếng vọng bằng Web Audio, khoảng thời gian đợi nằm ở tham số nào?
+web-pan	Viết nhạc bằng JavaScript muốn cho một tiếng chạy dần từ loa trái qua loa phải thì dùng node nào?
+web-gain	Làm sao tăng giảm âm lượng thật mượt trên web bằng cách hẹn trước giá trị gain?
+web-wave	Trong Web Audio em muốn đổi một tiếng hình sin thành răng cưa mà cao độ vẫn như cũ
+web-analyse	Trong trình duyệt, em muốn nhìn rõ hai đỉnh tần số ở gần nhau thì tăng kích thước FFT có giúp không?
+web-conv	Em có mẫu âm đáp ứng xung của phòng, muốn giả lập tiếng vang trong JavaScript thì đặt nó ở đâu?
+web-source	Khi tăng tốc phát một đoạn ghi sẵn trên Web Audio thì tông có lên theo không?
+welch	Chia tín hiệu ra nhiều đoạn rồi lấy trung bình phổ của các đoạn để làm gì?
+peak-find	Trong SciPy muốn bỏ bớt các đỉnh nhỏ đứng sát một đỉnh lớn thì đặt khoảng cách nào?
+resample	Đổi sample rate bằng SciPy mà muốn hạn chế gập phổ thì phải lọc thế nào?
+fft	Tại sao lấy FFT bằng NumPy trên âm thanh thực lại có cả phần tần số âm?
+window	Trước khi lấy FFT, làm mềm hai đầu khung có giúp bớt nhòe năng lượng qua các tần số khác không?
+mir-beat	Librosa tìm vị trí từng phách rồi trả chúng về dạng số khung hay giây?
+mir-rms	Trong librosa tại sao đổi độ dài khung lại làm thay đổi đường biểu diễn độ lớn RMS?
+mir-onset	Trong librosa em muốn lấy danh sách thời điểm bắt đầu của từng tiếng gõ
+aud-norm	Trong Audacity, đường sóng nằm hẳn phía trên vạch không thì đưa nó về chính giữa thế nào?
+aud-click	Em thu từ đĩa than, trong Audacity dùng công cụ gì để giảm các tiếng nổ lách tách riêng lẻ?
+fl-pattern	FL Studio có cách nào chuyển qua một Pattern còn trống để em không viết đè phần cũ không?
+fl-record	Trong FL nghe được khi chơi đàn MIDI nhưng bấm thu xong không thấy nốt nào hiện trong Piano roll
+fl-fpc	Em muốn gán một phím đàn MIDI cho đúng ô trống kick của FPC trong FL
+fl-edit	Trong Piano roll FL em muốn bỏ chọn toàn bộ nốt mà vẫn giữ chúng trên màn hình
+fl-velocity	Cho từng tiếng hi hat trong Channel Rack mạnh nhẹ xen kẽ ở đâu?
+fl-midi-export	Trong FL Studio muốn mang phần nốt sang phần mềm khác để sửa tiếp thay vì xuất ra âm thanh thì làm cách nào?

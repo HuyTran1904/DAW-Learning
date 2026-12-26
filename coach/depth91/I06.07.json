@@ -1,0 +1,112 @@
+{
+  "id": "I06.07",
+  "problem": "Tiếng lặp của từ cuối nghe hay khi phát riêng nhưng lại như có người nói chen vào đầu câu mới. Cần đặt tiếng đáp vào đúng khe trống.",
+  "input": "Một cụm tự có với khoảng nghỉ nhìn được trên Playlist, một nơi nghỉ ngắn hơn và một kênh trống cho delay.",
+  "alternative": "Nếu không có delay, sao chép một âm cuối của chính bạn sang track riêng, dịch và hạ mức để thử một lần đáp. Ghi chưa kiểm đường hồi tiếp.",
+  "minutes": [
+    4,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.06",
+      "why": "Giữ một đường khô khi dùng send.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.04",
+      "why": "Tìm khoảng thở thật của câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Còn nửa giây tới chữ kế, vậy một tiếng lặp sau 400 ms có chắc lọt trong khe?",
+  "explain": "Cần tính từ lúc âm được gửi và tính cả chiều dài âm lặp. Phần đầu có thể lọt mà phần cuối vẫn vắt sang chữ kế.",
+  "principles": [
+    "Delay phát lại tín hiệu sau thời gian chờ. Feedback đưa một phần kết quả trở lại đầu vào để sinh các lần tiếp theo. Mức tiếng đầu và số lần còn nghe rõ là hai việc khác nhau.",
+    "Nếu tempo tính theo nốt đen, một phách đen dài 60000 chia BPM mili giây. Ở 120 BPM là 500 ms. Đồng bộ nhịp giúp thử một khoảng đều, nhưng ranh giới lời có thể không trùng lưới."
+  ],
+  "example": "Từ cuối dài 180 ms, tính từ đầu từ đến đầu câu mới có 600 ms. Lặp sau 500 ms kết thúc khoảng 680 ms, lấn 80 ms nếu không có đuôi khác. Thử sau 250 ms, nghe lại xem từ gốc và lần đáp đã tách mà vẫn để hở chữ kế chưa.",
+  "exception": "Nếu chủ đích là hai lớp đối thoại chồng, có thể cho đuôi đáp đi qua phần ngân mới. Vẫn phải nghe được chữ hoặc nhấn làm mốc.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu đầu và cuối âm sẽ gửi cùng đầu câu sau. Đo khoảng từ đầu âm gốc, dự đoán lần đáp sẽ kết ở đâu.",
+      "check": "Có ba mốc và một dự đoán nằm trước hay sau mốc kế.",
+      "undo": "Nếu phần cuối có hơi dài, tách phần muốn nhắc trên clip thử thay vì đưa cả hơi vào delay."
+    },
+    {
+      "action": "Trên kênh nhận riêng dùng Fruity Delay 3, đưa Dry về 0 và Feedback Level về tối thiểu. Gửi ít âm cuối, giữ đường khô. Thử Time với Tempo Sync rồi một khoảng ngắn hơn.",
+      "check": "Nghe một lần đáp chính và gõ được chữ kế mà không bị kéo lệch.",
+      "undo": "Nếu cả câu bị lặp, ngắt gửi và dùng clip đuôi riêng làm nguồn vào hiệu ứng, tránh thêm đường khô."
+    },
+    {
+      "action": "Nếu muốn thêm lần đáp, tăng hồi tiếp từng ít một ở mức nghe thấp, giữ dưới ngưỡng tích lũy. Nghe sang câu mới và để bản chạy qua điểm kết.",
+      "check": "Mỗi lần nhỏ dần, không che từ mới và không cụt đuôi khi xuất.",
+      "undo": "Nếu lần lặp lớn dần, ngắt kênh về, đưa hồi tiếp về tối thiểu, kiểm không có đường gửi vòng trước khi bật lại nhỏ."
+    }
+  ],
+  "checkpoint": "Nếu ngay tiếng đáp đầu đã đè chữ thì giảm feedback thôi có giải được vị trí không?",
+  "compare": "So hai thời gian ở mức tiếng đáp gần nhau, nghe từ trước khoảng nghỉ thay vì chỉ nghe khe. Dừng khi nhận ra câu trả lời và vẫn theo đúng câu mới.",
+  "vary": "Giữ Time, chỉ thu ngắn âm đưa vào. Kiểm chỗ đáp có bớt chật mà vẫn còn nhận ra chất từ cuối không.",
+  "problems": [
+    {
+      "sign": "Đáp đầu chạm đúng từ mới",
+      "test": "Tắt hồi tiếp, đo lại đầu và đuôi lần đầu.",
+      "remedy": "Đổi thời gian hoặc rút phần gửi. Phát cả câu để kiểm lại."
+    },
+    {
+      "sign": "Đáp đầu ổn nhưng câu sau rối",
+      "test": "Đếm lần còn nghe sau khi nguồn dừng.",
+      "remedy": "Hạ hồi tiếp trước khi hạ cả kênh về, nghe lại phần cuối bài."
+    },
+    {
+      "sign": "Không nghe ra lần đáp",
+      "test": "Kiểm kênh nhận có âm và thử khoảng trống dài hơn độ trễ.",
+      "remedy": "Nếu hai tiếng nhập một, tách thêm thời gian ở đoạn thử rồi điều chỉnh lại theo khe thật."
+    }
+  ],
+  "hints": [
+    "Bạn tính khoảng trống từ đầu hay cuối âm?",
+    "Cho còn đúng một lần đáp và gõ theo chữ kế.",
+    "Chỉ gửi phần đuôi muốn nhắc, rút Time cho tới khi cả lần đáp kết thúc trước câu mới."
+  ],
+  "assignment": "Tạo một lần đáp có vai trò nhịp trong khe câu. Dự đoán vị trí kết, so hai khoảng trễ và kiểm ít nhất một chỗ khe ngắn hơn. Bảo vệ lựa chọn số lần đáp.",
+  "output": "Lưu vùng thử có câu sau và bản mở lại có đuôi cuối. Ghi rõ plugin hay bản sao clip.",
+  "evidence": [
+    "Ba mốc gốc, thời gian chờ và dự đoán điểm kết",
+    "Hai cách đáp, số lần nghe được và tác động tới câu kế"
+  ],
+  "marker": "Mốc nghe · đầu âm gửi, lần đáp cuối và đầu câu tiếp",
+  "media": "optional",
+  "required": [],
+  "limit": "Phép cộng đơn giản chưa tính đuôi vang, thay đổi tempo hay biến đổi bên trong hiệu ứng.",
+  "recheck": "Tắt hình lưới, gõ theo câu mới khi có rồi không có đáp. Mở lại bản xuất kiểm chỗ kết.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Căn cả độ dài",
+      "levels": [
+        "Chỉ nghe một tiếng lặp",
+        "Đặt được đầu đáp",
+        "Tính cả đuôi và kiểm vị trí qua hai khe",
+        "Điều chỉnh phần gửi khi tempo thay đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn số lần nhắc",
+      "levels": [
+        "Để mặc định",
+        "Phân biệt lần đầu",
+        "Chọn theo nhịp và giữ câu kế rõ",
+        "Bỏ đáp ở khe không đủ chỗ mà vẫn giữ ý đối thoại"
+      ]
+    }
+  ],
+  "recall": "Đặt một lần nhắc lệch phách cho nhạc cụ ở chỗ giọng vừa nghỉ. So hai khoảng trễ và kiểm khi giọng trở lại sớm hơn.",
+  "week": "Trên bản có thay đổi tempo, thử giữ thời gian tuyệt đối và đồng bộ nhịp hoặc đặt bản sao clip tương ứng. Ghi số lần nhắc còn hợp trước và sau chuyển đoạn.",
+  "onward": "Khi phần đáp được trải sang hai bên, kiểm nó còn đúng vai lúc gộp mono ở I06.08.",
+  "source": "Tài liệu Image-Line về Fruity Delay 3, Time, Tempo Sync, Feedback Level và tín hiệu khô.",
+  "review": "Tính độ dài từ lúc phát âm gốc và kiểm cả lần đáp cuối.",
+  "version": 91
+}

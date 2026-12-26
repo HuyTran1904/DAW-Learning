@@ -1,0 +1,117 @@
+{
+  "id": "A02.04",
+  "problem": "Giữ một âm trầm qua phần chuyển khiến đoạn đầu có sức chờ, sang nửa sau lại như bass chơi nhầm. Hãy tìm lúc nào nên cho nó rời vị trí.",
+  "input": "Đoạn của bạn có vài lần đổi nền, một đích mới và đường bass tách được. Chọn âm trầm có ý nghĩa ở ít nhất một đầu của vùng thử.",
+  "alternative": "Không cần pedal vật lý. Dùng chuột đặt độ dài nốt hoặc lặp lại cùng cao độ trên tiếng có đuôi ngắn.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.03",
+      "why": "Theo một cao độ đổi vai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.02",
+      "why": "Tìm vùng bass nghe rõ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.04",
+      "why": "Tách gốc khối khỏi nốt thấp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Giữ chân pedal trên đàn để mọi nốt kéo dài có tương đương với pedal point không?",
+  "explain": "Pedal point là một cao độ được giữ hoặc nhắc lại qua các hòa âm chuyển động. Pedal ngân trên đàn là điều khiển kéo dài âm, có thể giữ cả những nốt khác ngoài ý.",
+  "principles": [
+    "Một âm trầm cố định tạo mốc khi các bè phía trên dịch chuyển. Nó có thể hòa hợp với một khối, cọ với khối khác rồi trở thành chỗ tựa trở lại. Căng có chủ đích cần có chỗ bắt đầu, duy trì và cách rời nghe được.",
+    "Trong vùng thấp, quá nhiều bè gần nhau hoặc đuôi chồng làm khó theo cao độ. Tách vấn đề âm vực khỏi quan hệ hòa âm bằng cách giữ đúng lớp nốt và đổi vị trí một bè đệm lên cao trên bản thử."
+  ],
+  "example": "Âm trầm giữ qua một lần đổi tạo lực chờ tốt, nhưng khi nền mới đã về thì người nghe vẫn bám tâm cũ. So nhả ngay trước khi đến với nhả sau nhấn đầu. Nếu nhả sớm làm đích rõ và câu vẫn đủ lực, dùng cách sớm.",
+  "exception": "Nếu đoạn mới muốn giữ hai cách hiểu đồng thời một lúc, để bass cũ kéo sang có thể đúng. Cần chỉ được ai xác nhận tâm mới khi bass cuối cùng rời đi.",
+  "steps": [
+    {
+      "action": "Trên Piano roll tách bass. Giữ phiên đi theo từng khối, tạo phiên cố định một cao độ qua các lần đổi, tắt pedal ngân cho lượt kiểm đầu.",
+      "check": "Nghe một đường trầm đứng trong khi phần trên đổi, biết lúc nào âm trầm nằm ngoài khối.",
+      "undo": "Nếu tiếng bị tắt tự nhiên, thử nhắc lại cao độ và giữ cùng nhịp ở bản bass di động để so công bằng."
+    },
+    {
+      "action": "Nghe đoạn chật nhất với bass và một bè giữa. Dời riêng bè giữa lên quãng tám ở bản thử, sau đó trả vị trí cũ và rút độ dài từng lần bass nếu đang lặp.",
+      "check": "Biết độ đục đổi theo cách xếp hay theo chiều dài âm trầm.",
+      "undo": "Nếu vẫn khó phân biệt, nghe trên một tiếng có cao độ rõ hơn rồi kiểm lại âm sắc dự định."
+    },
+    {
+      "action": "Đặt hai điểm rời khác nhau quanh lần đổi quan trọng. Nghe đầy đủ và gõ lúc cảm giác chờ kết thúc.",
+      "check": "Chỉ được lúc áp lực nhả và lúc tâm mới được xác nhận.",
+      "undo": "Nếu cả hai chưa có đích, trả chuyển động bass ở khối cuối rồi kiểm riêng vai các bè trên."
+    }
+  ],
+  "checkpoint": "Khi chuyển một bè lên cao mà cọ vẫn còn nhưng từng nốt đã rõ, bạn giải quyết được phần gì, phần gì còn phải chọn?",
+  "compare": "So bass đứng và di động cùng độ lớn, cùng nhịp phát, giữ lead. Dừng khi biết âm giữ còn làm mốc tới lúc nào và vì sao cần rời.",
+  "vary": "Đưa âm giữ lên bè trên, phục hồi đường bass di động. Kiểm vai dẫn có bị hút lên cao và điểm chờ còn ở chỗ cũ không.",
+  "problems": [
+    {
+      "sign": "Trầm dính thành một dải",
+      "test": "Kiểm thời điểm kết mỗi nốt và nghe riêng bè thấp sát bass.",
+      "remedy": "Rút đuôi chồng hoặc mở khoảng giữa hai bè, thử lại ở tiếng thật."
+    },
+    {
+      "sign": "Bản giữ nghe như sai gốc",
+      "test": "Đánh dấu khối nào bắt đầu cọ và nơi cọ dự định kết thúc.",
+      "remedy": "Rút phạm vi giữ nếu cọ tiếp qua điểm chốt. Nếu muốn trì hoãn, làm rõ thời điểm bass thoát."
+    },
+    {
+      "sign": "Không nghe khác với bass di động",
+      "test": "Kiểm có lớp trầm khác vẫn đi theo gốc ở cả hai bản không.",
+      "remedy": "Tắt lớp nhân đôi rồi so lại. Nếu chủ ý vẫn đạt như nhau, chọn cách dễ chơi hơn."
+    }
+  ],
+  "hints": [
+    "Có một nốt giữ hay nhiều đuôi bị pedal kéo theo?",
+    "So âm trầm với một bè kề và đổi riêng khoảng cách bè.",
+    "Giữ bass một cao độ tới trước đích rồi thử thả sau nhấn đầu để tìm nơi hướng đi rõ hơn."
+  ],
+  "assignment": "So bass giữ và bass di động qua một phần chuyển. Chọn hai nơi nhả để kiểm, phân biệt cọ có chủ đích với đục do xếp bè và bảo vệ cách xác nhận tâm sau.",
+  "output": "Lưu hai đường bass cùng dấu vào, nơi căng và điểm rời được chọn trên Playlist.",
+  "evidence": [
+    "Cao độ giữ, khối đổi và nơi cọ",
+    "Hai điểm rời, phép tách độ đục và kết quả với đường di động"
+  ],
+  "marker": "Mốc nghe · khối đầu cọ, lúc bass nhả và dấu về sau đó",
+  "media": "optional",
+  "required": [],
+  "limit": "Việc một âm không thuộc khối phía trên không tự làm nó sai. Thiết bị khó tái hiện trầm có thể hạn chế đánh giá.",
+  "recheck": "Tắt riêng phần trầm rồi trả đúng lúc nhả, kiểm bằng cả đường dẫn cao và nhịp nền ở mức tương đương.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo cao độ xuyên khối",
+      "levels": [
+        "Nhầm với chân pedal",
+        "Tìm một nốt dài",
+        "Nêu vai thay đổi và mốc hết căng",
+        "Nhận ra trầm nhân đôi làm sai phép so"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn vị trí rời",
+      "levels": [
+        "Giữ tới hết theo thói quen",
+        "Có bản bass khác",
+        "So hai mốc, khoảng bè và tác dụng khi đổi tâm",
+        "Dời âm giữ lên trên có lý do và kiểm lại vai"
+      ]
+    }
+  ],
+  "recall": "Chuyển âm giữ lên bè cao trong đoạn khác, so hai nơi nhả khi bass di động. Kiểm lại độ chật thấp và độ nổi của bè cao.",
+  "week": "Dựng điểm giữ bằng các lần gõ cùng nốt thay vì kéo dài. So với bass di động cùng nhịp, kiểm hai cách rời và xem hiệu ứng đến từ nhấn hay hòa âm.",
+  "onward": "A02.05 viết một đường trên độc lập sau khi đã kiểm vai của âm đứng yên.",
+  "source": "Music Theory for the 21st-Century Classroom, Pedal Point. Đối chiếu nốt lặp và nốt ngân trong Piano roll.",
+  "review": "Cô lập một cao độ và kiểm các bè gần trước khi quy lỗi cho nghịch âm.",
+  "version": 91
+}

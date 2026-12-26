@@ -42,13 +42,23 @@ def load_progress(path: Path) -> dict[str, LessonProgress]:
                 for key, a, b, c, resources, evidence, stamp in rows if key in BY_ID}
 
 
-def save_progress(path: Path, skill: str, entry: LessonProgress) -> None:
+class ProgressConflict(ValueError):
+    """Another editor saved a new revision before this write."""
+
+
+def save_progress(path: Path, skill: str, entry: LessonProgress, *, expected: str | None = None) -> None:
     if skill not in BY_ID:
         raise ValueError("Kỹ năng không tồn tại.")
     if max(len(entry.resources), len(entry.evidence)) > 4000:
         raise ValueError("Mỗi phần ghi chú có thể chứa tối đa 4.000 ký tự.")
     with closing(sqlite3.connect(path)) as conn, conn:
         conn.execute(SCHEMA)
+        if expected is not None:
+            conn.execute("BEGIN IMMEDIATE")
+            stamp = "updated" if _has_timestamp(conn) else "''"
+            row = conn.execute(f"SELECT {stamp} FROM lesson_progress WHERE skill=?", (skill,)).fetchone()
+            if (row[0] if row else "") != expected:
+                raise ProgressConflict
         if entry.steps == 0 and not (entry.resources.strip() or entry.evidence.strip()):
             conn.execute("DELETE FROM lesson_progress WHERE skill=?", (skill,))
         else:

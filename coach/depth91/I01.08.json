@@ -1,0 +1,115 @@
+{
+  "id": "I01.08",
+  "problem": "Bạn không dời lời nhưng khi đổi đệm, từ quan trọng lại nghe như rơi vào chỗ khác. Thử tìm xem lần đổi hợp âm nào đang kéo chú ý.",
+  "input": "Một câu của bạn có từ muốn nhấn, hai nền liên tiếp và phần lấy hơi trước câu. Chuẩn bị bản lead cố định và dấu nhịp trống.",
+  "alternative": "Không có lời, dùng một điểm nhấn có chủ ý của câu nhạc cụ. Ghi vị trí nhấn thay cho từ và chưa kết luận về nghĩa câu hát.",
+  "minutes": [
+    5,
+    13,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.07",
+      "why": "Giữ lead trong khi thay đệm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.03",
+      "why": "Xác định chỗ lấy hơi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đánh lại cùng hợp âm nhiều lần trong một câu có nhất thiết làm nhịp hòa âm nhanh hơn?",
+  "explain": "Không. Số lần phát có thể tăng trong khi nền hòa âm không đổi. Hãy phân biệt cú đánh mới với lúc nhóm âm đỡ câu thay đổi.",
+  "principles": [
+    "Nhịp hòa âm là tốc độ và vị trí các lần đổi hòa âm. Có thể giữ nhịp gõ đều mà kéo thời gian của một khối qua chữ quan trọng. Khi nhiều bè cùng chuyển một lúc, tai dễ coi chỗ đó là trọng tâm.",
+    "Một lần đổi ngay dưới chữ có thể nâng đỡ nghĩa hoặc tranh với phụ âm. Khi thử dời nó, giữ nhịp đánh đệm và lời như cũ để tránh thay quá nhiều nguyên nhân."
+  ],
+  "example": "Người hát nhấn ở giữa câu, nền lại chuyển mạnh trước đó một chút. A cho đổi ngay tại chữ, B giữ nền cũ đi qua chữ và đổi sau. Nếu A làm chữ bật rõ còn B khiến câu lơ lửng quá lâu, chọn A khi chỗ thở cuối vẫn đủ.",
+  "exception": "Ở một chữ cần nghe nhỏ như thủ thỉ, chuyển động đồng loạt có thể làm người nghe chỉ chú ý nhạc. Giữ nền qua chữ đôi khi tốt hơn tạo nhấn mới.",
+  "steps": [
+    {
+      "action": "Nghe riêng lead từ lúc lấy hơi, đánh dấu trọng tâm trước khi mở phần đệm. Trong Piano roll ghi riêng danh sách cú đánh và các lần thực sự đổi khối.",
+      "check": "Nhìn được cú nào chỉ lặp và lần đổi nào gần trọng tâm nhất.",
+      "undo": "Nếu không nhận ra trọng tâm, đọc lại câu theo nghĩa hoặc chọn một nhấn nhạc cụ cụ thể."
+    },
+    {
+      "action": "Trên bản A đặt lần đổi ở trọng tâm. Trên B giữ nền cũ qua đó và chuyển tại một cú sau đã có. Giữ các thời điểm đánh, lực và thứ tự khối.",
+      "check": "Nêu được điều đổi là thời lượng từng nền, không phải số cú.",
+      "undo": "Nếu bass còn đổi ở chỗ cũ, kiểm toàn bộ bè, đồng bộ lần đổi trước khi so."
+    },
+    {
+      "action": "Nghe từ lúc lấy hơi đến sau câu ở cả hai bản. Nhắc lại chữ nghe nổi và gõ các lần nền đổi.",
+      "check": "Biết chữ nào nhận chú ý thực tế và câu có bị vụn.",
+      "undo": "Nếu chỉ nghe thấy tiếng trống, tắt tạm nhịp rồi trả lại để xác minh."
+    }
+  ],
+  "checkpoint": "Khi bỏ trống, bạn còn gõ đúng chỗ hòa âm đổi không? Nếu nhầm cú đánh lại, nghe riêng hai bè tạo khác biệt.",
+  "compare": "Xuất cùng vùng, giữ nguyên lead và mức trống. So từ chỗ lấy hơi, lặp lần nữa chỉ theo bass, sau cùng nghe tổng để chọn.",
+  "vary": "Dồn thay đổi về cuối một câu thưa rồi thử bỏ bớt lần đổi ít thông tin nhất.",
+  "problems": [
+    {
+      "sign": "Câu bị chia vụn",
+      "test": "Đánh dấu chỗ nền đổi giữa một từ hay giữa cụm nghĩa, bỏ thử một lần.",
+      "remedy": "Nếu ý liền hơn, kiểm đường bass và giữ ít lần đổi khi đích còn rõ."
+    },
+    {
+      "sign": "Không nhận ra hai lịch đổi",
+      "test": "Nghe đệm riêng, kiểm các bè thực sự đổi cùng lúc và nốt cũ còn ngân không.",
+      "remedy": "Rút đuôi gây nhiễu trên bản thử rồi đặt lại trong tổng, không đổi nhịp lời."
+    },
+    {
+      "sign": "Chữ chính vẫn chìm",
+      "test": "So lead riêng rồi thêm lại một cú đệm ở mức thấp hơn.",
+      "remedy": "Nếu mức là nguyên nhân, trả lịch gốc và kiểm cân theo P07.05."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm tiếng gõ hay lần nền đổi nghĩa?",
+    "Nghe lead rồi gõ riêng các mốc thay hợp âm, đặt cạnh trọng tâm đã ghi.",
+    "Giữ các cú đánh có sẵn, hoãn việc đổi nhóm âm sang một cú sau chữ rồi so từ chỗ lấy hơi."
+  ],
+  "assignment": "Tạo hai cách phân bố cùng các hợp âm dưới một câu cố định. Chọn theo điều người nghe chú ý và khoảng thở, tách quyết định này khỏi nhịp đánh.",
+  "output": "Nộp hai WAV cùng vùng lấy đà tới hết câu. Lưu sơ đồ cú đánh, đổi nền và trọng tâm ở từng bản.",
+  "evidence": [
+    "Mốc cú đánh, đổi khối và trọng tâm dự kiến",
+    "Điều nổi khi nghe, ảnh hưởng lên cụm nghĩa hoặc đường nét"
+  ],
+  "marker": "Mốc nghe · từ hơi lấy đà tới chữ hoặc nhấn sau lần đổi",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nhắc lại chữ quen có thể dựa trí nhớ. Không suy ra người nghe khác đã hiểu đúng nghĩa.",
+  "recheck": "Giấu tên bản, gõ lúc đổi nền rồi ghi chữ nổi trước khi đối chiếu sơ đồ.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Phân tách hai nhịp",
+      "levels": [
+        "Đếm mọi cú là đổi",
+        "Nhận một lần đổi",
+        "Vẽ đúng hai lịch trên cùng nhịp đánh",
+        "Tìm ra bass đổi sớm hoặc đuôi cũ gây nhầm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Trọng tâm của câu",
+      "levels": [
+        "Chỉ xem lưới",
+        "Nghe lead riêng",
+        "Nêu chữ hoặc nhấn nổi khi đổi hai lịch",
+        "Kiểm lại khi trống trở vào và câu đổi mật độ"
+      ]
+    }
+  ],
+  "recall": "Làm cặp so cho một câu kết thưa hơn. Dồn một lần đổi về cuối ở một bản và kiểm có vô tình nhấn sai chỗ.",
+  "week": "Dùng câu có một từ kéo qua chỗ nhịp mạnh. So hai lịch để giữ liền ý dù trống đặt nhấn khác. Kiểm bằng nhắc lại cả cụm.",
+  "onward": "I01.09 khoanh âm cọ khi điểm đổi đã rõ mà chữ vẫn khó theo.",
+  "source": "Đối chiếu nhịp hòa âm và nhịp đánh trên cùng lời và cùng phần đệm tự làm.",
+  "review": "Tốc độ tay đệm khác tốc độ đổi hòa âm. Giữ các điểm đánh để nghe riêng vai của lịch đổi.",
+  "version": 91
+}

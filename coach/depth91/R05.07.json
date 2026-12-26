@@ -1,0 +1,108 @@
+{
+  "id": "R05.07",
+  "problem": "Bạn nhớ đã dọn phần trầm ở bài giữa, nhưng gói cuối có hai lần xuất cùng tên. Có cách nào chứng minh quyết định đó đi vào đúng bản đang nghe?",
+  "input": "Ba mã tác phẩm, một lần sửa có thật ở mỗi bài, tệp trước và sau hoặc ghi chú phần còn thiếu. Dùng bản sao của danh sách để tập tìm lỗi.",
+  "alternative": "Không có góp ý ngoài thì ghi tự phản biện. Nếu thiếu tệp trước, giữ hàng đó là thiếu, có thể làm một thử nghiệm mới có lưu gốc nhưng không gán nó cho quá khứ.",
+  "minutes": [
+    3,
+    10,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "R03.04",
+      "why": "Đảo được một bước chỉnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.09",
+      "why": "Kiểm đúng tệp và vai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R05.06",
+      "why": "Dò mốc qua cả chuỗi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có hai tên file và ngày sửa đã đủ nói ai yêu cầu thay đổi, thay điều gì và vì sao bản đó được chọn chưa?",
+  "explain": "Truy nguyên cần đi cả hai chiều. Từ câu hỏi nghe tới giả thuyết, nhánh, thao tác, mốc kiểm rồi tệp cuối. Từ một WAV quay về đúng lý do nó thay thế bản trước.",
+  "principles": [
+    "Giữ mã tác phẩm ổn định qua các phiên, ghi mã phiên cha và tên tệp xuất riêng. Gắn nhận xét với đúng bản đã nghe.",
+    "Ghi nguồn của quyết định. Phân biệt tự nghe, mô phỏng, phản hồi thật do bạn ghi nhận và phần chưa có chứng cứ. Không lấp chỗ trống bằng một câu nhớ mang máng."
+  ],
+  "example": "Ví dụ bản nháp cuối giảm bass ở đoạn vào. Bản gói lại dùng một WAV xuất trước lần sửa. Tên file giống nhau nhưng nghe dấu ngắt ở mốc canh và kiểm thư mục phiên phát hiện khác. Tạo dòng thay thế rồi nghe lại cả hai mối nối.",
+  "exception": "Nếu bản cuối chủ động quay lại phiên cũ, thiếu thay đổi mới trong WAV có thể là đúng. Tìm dòng quyết định trả lại trước khi kết luận giao nhầm.",
+  "steps": [
+    {
+      "action": "Từ danh sách EP chọn một quyết định mỗi bài. Ghi nguồn ý kiến, mã cha, nhánh, thao tác, mốc, lý do và tệp được chọn. Trên bảng thử che một liên kết.",
+      "check": "Hai hàng còn lại lần được xuôi và ngược, biết mắt xích nào đang thiếu.",
+      "undo": "Nếu chỉ có ghi chú mới, ghi rõ ngày nhìn lại, tách khỏi lời người tham gia lúc đó."
+    },
+    {
+      "action": "Mở tệp cuối từ đúng gói, so mốc với bản trước trong Playlist. Dò lại phiên lưu để phục hồi hàng bị che rồi đối chiếu bảng gốc.",
+      "check": "Bản được chọn có dấu nghe dự đoán hoặc có lý do ghi nhận đã trả lại.",
+      "undo": "Nếu âm giống nhau, kiểm thêm mã nguồn, không tự nhận bản nào cũng được."
+    }
+  ],
+  "checkpoint": "Khi một lần sửa nằm ở điểm nối, cần ghi thêm mã của bài nào bên cạnh?",
+  "compare": "So kết quả tìm từ phiếu xuống WAV với từ WAV về phiếu. Chỉ xác nhận dòng có nguồn, mốc và kết quả kiểm. Ghi cách xử lý riêng phần không thể truy.",
+  "vary": "Đưa phiên mới vào giữa EP. Đánh dấu những ghi chú về cả hai chỗ nối trở nên cũ dù hai bài biên không thay tệp.",
+  "problems": [
+    {
+      "sign": "Đúng tên nhưng không nghe dấu sửa",
+      "test": "So ngày xuất và điểm đối chứng với cả nhánh bị loại.",
+      "remedy": "Mở đúng phiên cha, rà xem có quyết định hoàn tác không rồi thay trên bản sao nếu sai."
+    },
+    {
+      "sign": "Nhận xét gắn nhầm phiên",
+      "test": "Đối chiếu dấu nhạc được mô tả với phiên thực sự có nó.",
+      "remedy": "Đánh dấu chưa rõ nếu thiếu căn cứ. Tự nghe lại và tạo dòng mới thay vì sửa nguồn phát biểu."
+    }
+  ],
+  "hints": [
+    "Bạn đang truy tác phẩm hay truy lần xuất?",
+    "Ở phiên nào dấu sửa xuất hiện lần đầu?",
+    "Từ WAV đi ngược từng bước tới mốc quyết định và khoanh liên kết đầu tiên bị đứt."
+  ],
+  "assignment": "Tìm một liên kết thiếu hoặc sai trên bảng thử của bộ ba. Truy mỗi bài từ yêu cầu đến WAV và ngược lại, khôi phục dòng có căn cứ rồi ghi điều chưa xác minh. Nêu rõ nếu chủ động che một trường.",
+  "output": "Lưu bảng ba chuỗi quyết định và ghi chú phục hồi, giữ riêng bản bảng trước sửa.",
+  "evidence": [
+    "Ba mã, nguồn ý kiến và mốc từng bài",
+    "Bản cha, thay đổi, lựa chọn và tệp cuối",
+    "Mắt xích thiếu, đối chiếu hai chiều và giới hạn"
+  ],
+  "marker": "Mốc kiểm · một quyết định có thể dò từ WAV về yêu cầu ban đầu",
+  "media": "none",
+  "required": [],
+  "limit": "Không thể xác nhận phản hồi của người khác chỉ từ tệp và thời gian chỉnh. Ghi cả khi bản trước không còn.",
+  "recheck": "Đổi thứ tự bảng và chọn ngẫu nhiên một tệp để truy ngược mà không nhìn cột tên tác phẩm.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm liên kết sai",
+      "levels": [
+        "Dựa vào ngày gần nhất",
+        "Có hai tệp khả nghi",
+        "Đối chiếu mốc và ghi cách phục hồi hoặc điểm bị chặn",
+        "Phân biệt sai bản với quyết định chủ ý quay lại"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Nhật ký xuyên ba bài",
+      "levels": [
+        "Chỉ kể lần sửa",
+        "Đủ tên nhưng thiếu lý do",
+        "Mỗi bài có nguồn, phiên, lý do và kết quả",
+        "Rà được tác động sang bài khác khi đổi bản giữa"
+      ]
+    }
+  ],
+  "recall": "Che liên kết ở bài kết và thử tìm lại từ một điểm đuôi. Rà cả ba dòng sau khi phục hồi.",
+  "week": "Thử đề đổi bản giữa EP. Cập nhật lịch sử ba bài, tìm ghi chú không còn đúng và kiểm lại cả hai lần nối.",
+  "onward": "R05.08 chọn chuỗi quyết định khó nhất để trình bày cho người chưa mở dự án bao giờ.",
+  "source": "Nhật ký có thật và mã tệp cục bộ. Lỗi che trường chỉ đặt trên bản thử có ghi nhãn.",
+  "review": "Bằng chứng có thể thiếu một mắt xích. Đánh giá cách phát hiện và trung thực về giới hạn thay vì tạo lại lịch sử.",
+  "version": 91
+}

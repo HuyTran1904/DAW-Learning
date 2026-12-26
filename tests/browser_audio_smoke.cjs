@@ -581,7 +581,10 @@ async function main() {
       if(!zoom)await send("Emulation.clearDeviceMetricsOverride");
     }
     if(process.env.COACH_CAPTURE){
-      for(const pageName of ['Phòng học','Audio Analyzer','Giáo trình của tôi']){
+      const baseline = process.env.COACH_CAPTURE==='before';
+      const screens = {'Phòng học':'home','Audio Analyzer':'analyzer','Giáo trình của tôi':'course'};
+      if(baseline)Object.assign(screens,{'Cây kỹ năng':'lesson','Luyện tai':'ear','Lịch sử dự án':'history'});
+      for(const pageName of Object.keys(screens)){
         await until(()=>evaluate("Array.from(document.querySelectorAll('label')).some(e=>e.textContent.trim()==="+JSON.stringify(pageName)+")"));
         await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(pageName)+").click()");
         await until(()=>evaluate("document.querySelector('h1')?.textContent.includes("+JSON.stringify(pageName)+")"));
@@ -630,7 +633,15 @@ async function main() {
         }
         const shot=await send('Page.captureScreenshot' ,{format:'png'});
         await fs.mkdir('.local-grading',{recursive:true});
-        const screen=pageName==='Phòng học'?'home':pageName==='Audio Analyzer'?'analyzer':'course';
+        const screen=screens[pageName];
+        if(baseline)console.log(screen,width,await evaluate(`(()=>{
+          const frames=Array.from(document.querySelectorAll("iframe"));
+          const frame=frames.find(f=>f.getAttribute("srcdoc")?.includes("createBufferSource"));
+          const play=frame?.contentDocument?.querySelector("#play");
+          const main=document.querySelector('[data-testid="stMain"]');
+          const saves=Array.from(main.querySelectorAll("button")).filter(b=>/^Lưu/.test(b.innerText)).map(b=>[b.innerText,b.getBoundingClientRect().top]);
+          return {height:main.scrollHeight,playY:play?frame.getBoundingClientRect().top+play.getBoundingClientRect().top:null,saves}
+        })()`));
         await fs.writeFile(path.join('.local-grading',process.env.COACH_CAPTURE+'-'+screen+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
       }
       await send('Emulation.clearDeviceMetricsOverride');
@@ -1583,6 +1594,8 @@ async function main() {
       await send('DOM.setFileInputFiles',{objectId:beatInput,files:[path.join(dir,'beat.json')]});
       await pressButton('Áp dụng nhịp đã tải');
       await until(()=>evaluate("document.body.innerText.includes('11 đầu nốt được dời')"));
+      // Restoring the pattern changes the checkbox widget key during the rerun.
+      await idle();
       console.log('Edited and restored the 16-step groove and verified the exported stem kit.');
       await navTo('Thử dịch một nốt trong tám ô nhịp');
       await until(()=>evaluate("document.body.innerText.includes('Bass ô 5, bước 7') && Boolean(document.querySelector('.st-key-beat-eight-bars iframe')?.contentDocument?.querySelector('#play'))"));
@@ -1730,8 +1743,16 @@ async function main() {
       for(const type of ['keyDown','keyUp'])
         await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
       for(let i=1;i<=5;i++){
-        await until(()=>evaluate("document.body.innerText.includes('Câu "+i+"/5 ·') && Boolean(document.querySelector('form, [data-testid=stForm] label'))"));
-        await evaluate("document.querySelector('[data-testid=stForm] [role=radiogroup] label').click()");
+        await until(()=>evaluate(`(()=>{
+          const app = document.querySelector('[data-testid=stApp]');
+          const heading = Array.from(document.querySelectorAll('h3'))
+            .find(node => node.textContent.includes('Câu ${i}/5 ·'));
+          const option = document.querySelector('[data-testid=stForm] [role=radiogroup] label');
+          if (app?.getAttribute('data-test-script-state') !== 'notRunning' || !heading || !option)
+            return false;
+          option.click();
+          return true;
+        })()`));
         const ready = name => until(()=>evaluate("Array.from(document.querySelectorAll('button')).some(b=>b.innerText.trim()==="+JSON.stringify(name)+" && !b.disabled)"));
         await ready('Kiểm tra');
         await pressButton('Kiểm tra');

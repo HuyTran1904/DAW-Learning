@@ -1,0 +1,106 @@
+{
+  "id": "A08.04",
+  "problem": "Muốn chuyển một đoạn từ cảm giác cả nhóm cùng bước sang trò chuyện, bạn giao nhịp cho ai khi người giữ nhịp cũ bắt đầu trả lời?",
+  "input": "Ba lớp tự làm tách được trên Playlist. Một câu dẫn, một lớp chia phách và một đường trầm.",
+  "alternative": "Chỉ có hai tiếng thì dùng âm vực khác nhau cho hai nhiệm vụ trên cùng nhạc cụ, tách pattern để thử riêng.",
+  "minutes": [
+    4,
+    13,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.02",
+      "why": "Kiểm lúc bàn giao câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.02",
+      "why": "Giữ dấu chính khi nền đổi cách chia.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giữ bộ tiếng và bỏ người gõ đều, dấu gì giúp bạn vào lại đúng lúc?",
+  "explain": "Người nghe có thể bám vào sự lặp của khoảng cách giữa các điểm nhấn. Một lớp nhận đủ các điểm tựa có thể để dành phần giữa cho đối thoại.",
+  "principles": [
+    "Vai là việc lớp âm làm cho người nghe. Gọi tên bằng động từ như dẫn, giữ bước, hỏi lại rồi chỉ mốc chứng minh.",
+    "Khi kiêm vai, cần một tín hiệu cho biết lúc đổi việc. Đuôi câu, chỗ đổi trường độ hoặc khoảng im đều có thể làm ranh giới."
+  ],
+  "example": "Lớp gảy vẫn gõ đều khi giọng đã hết câu. Bản khác để nó đợi tới chỗ lấy hơi mới đáp. Bass nhận một số điểm nhấn cũ. Gõ chân qua chỗ nghỉ cho biết đã giao đủ việc chưa.",
+  "exception": "Khoảng rơi tự do có thể là chủ đích. Thử vào lại cùng đoạn sau trước khi vội lấp trống.",
+  "steps": [
+    {
+      "action": "Phát đoạn A trong Song, lần lượt mute từng track độc lập. Vẽ bảng ba cột trước, trong và sau câu.",
+      "check": "Ghi khi nào mất mạch bước, khi nào mất lời đáp.",
+      "undo": "Nếu tắt một track mất hai vai cùng lúc, tách clip trên bản sao và thử lại."
+    },
+    {
+      "action": "Ở B, chuyển lớp chia đều sang đáp cuối câu bằng pattern riêng. Tự chọn lớp nhận việc giữ bước. Chỉ chuyển những nhấn bạn cần.",
+      "check": "Gõ tiếp qua câu đáp rồi thử tắt lớp nhận việc.",
+      "undo": "Nếu còn track khác gõ y hệt, thử rút nó để nghe đúng tác dụng."
+    }
+  ],
+  "checkpoint": "Làm sao biết tiếng đáp đang đối thoại hay chỉ lặp đuôi câu?",
+  "compare": "Nghe A/B cùng mức, giấu danh sách track. Ghi ai dẫn ở mỗi khoảng rồi đếm qua đoạn hụt. Dừng khi nghe ra hai cách phân vai và vào lại có chủ ý.",
+  "vary": "Thử để cùng một lớp vừa giữ bước vừa đáp ở hai phần khác nhau mà không đổi tiếng.",
+  "problems": [
+    {
+      "sign": "Bản đối thoại mất lực",
+      "test": "Trả riêng điểm tựa đầu câu cho lớp nhận nhịp, bỏ phần trang trí.",
+      "remedy": "Nếu lấy lại được đà, giữ phần tối thiểu rồi nghe trước và sau đoạn chuyển."
+    },
+    {
+      "sign": "Đáp che đầu câu mới",
+      "test": "Tắt lead để đoán chỗ nó trở lại rồi bật kiểm.",
+      "remedy": "Rút đuôi câu đáp hoặc để lớp khác nhận phần kết. Nghe lại cả âm lấy hơi."
+    }
+  ],
+  "hints": [
+    "Lớp nào vắng là bạn bước sai?",
+    "Chỉ gõ tay vai trò của từng lớp.",
+    "Cho lớp nhận việc vào sớm hơn một nhấn và so lần bàn giao cũ."
+  ],
+  "assignment": "Từ cùng bộ tiếng, tự đặt hai cảnh đối lập cho một đoạn có điểm quay lại. Viết hai cách phân công mới. Một lớp phải đổi việc, một lớp phải kiêm nhiệm. Chọn cảnh phục vụ ý đồ hơn và nêu cái giá.",
+  "output": "Giao hai bản phối cùng vùng WAV và bảng vai thay đổi theo đoạn trong sổ.",
+  "evidence": [
+    "Hai cảnh và bảng ai làm gì ở mỗi ranh giới",
+    "Thử rút người nhận việc, điều mất và phương án giữ"
+  ],
+  "marker": "Mốc nghe · nhấn cuối trước lúc đổi vai và lần trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Gõ đúng nhịp chỉ kiểm được điểm tựa của bạn, chưa nói được người khác thấy cảnh nào thuyết phục.",
+  "recheck": "Ngày sau thử ngân từng vai khi chỉ còn lead rồi bật lại nền.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Phân công hai cảnh",
+      "levels": [
+        "Chỉ đổi tên tiếng",
+        "Một lớp đổi việc nhưng để trống vai cũ ngoài ý muốn",
+        "Nghe rõ bàn giao và lý do kiêm vai",
+        "Bảo vệ được cả phương án để trống có chủ đích"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm người nhận",
+      "levels": [
+        "Chưa rút lớp",
+        "Nghe thấy mỏng hơn",
+        "Xác định đúng chỗ mất chức năng và sửa",
+        "Làm lại với đội hình ít tiếng hơn"
+      ]
+    }
+  ],
+  "recall": "Đổi vai ngay khi lead vẫn đang ngân. Tạo hai cảnh, thử rút người nhận việc rồi tìm giới hạn giữ mạch.",
+  "week": "Tự thiết kế hai cách kết cho một đoạn khác với hai nguồn âm. Kiểm một nguồn đổi từ nền sang dẫn mà người kia còn giữ đường về.",
+  "onward": "A08.05 thử giao khoảng thở cho không gian thay cho nhạc cụ.",
+  "source": "Bộ tiếng và đoạn tự viết có mã nguồn lưu trên máy. Không cần preset bổ sung.",
+  "review": "Đề để ngỏ cảnh, lớp nhận nhịp và cách kiêm vai. Kiểm bằng việc mất chức năng khi rút lớp.",
+  "version": 91,
+  "creation": "Tự đặt hai cảnh với cùng nguồn, viết hai cách bàn giao và kiêm vai, kiểm hậu quả khi bỏ người nhận việc rồi bảo vệ lựa chọn."
+}

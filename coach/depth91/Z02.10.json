@@ -1,0 +1,135 @@
+{
+  "id": "Z02.10",
+  "problem": "Một dự án tự làm có hai lớp. Bạn vẫn nghe được một lớp nên tưởng đã xuất đúng. Hãy tìm nơi mất lớp còn lại và giao lại phiên bản có thể mở để sửa.",
+  "input": "Bắt đầu từ trống, hai nguồn tự có mà bạn nhận ra riêng rẽ, một thư mục thử và thiết bị nghe. Ghi trước lúc mỗi lớp phải xuất hiện.",
+  "alternative": "Không cần thu hoặc đàn thật. Tạo một lớp từ tiếng có sẵn bằng chuột và dùng một WAV hợp lệ làm lớp còn lại. Nếu chưa có WAV, thử xuất trước một âm của chính dự án.",
+  "minutes": [
+    6,
+    24,
+    25
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.08",
+      "why": "Cô lập đường im.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.01",
+      "why": "Phân biệt nguồn và lệnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.07",
+      "why": "Nhận ra vai trò lớp bị mất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Kiểm đúng bản xuất.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Master vẫn nhảy và WAV có tín hiệu. Dữ kiện nào còn thiếu để biết một lớp có bị mất không?",
+  "explain": "Chỉ một lớp cũng đủ làm tổng có mức. Cần một dấu hiệu thời gian cho từng lớp và đối chứng lúc chủ động tắt riêng nó. So cả tín hiệu tổng chưa chỉ ra nguồn.",
+  "principles": [
+    "Z01.08 xét đường của một tiếng. Ở đây phải phân biệt ba tình huống. Im ngay tại nguồn, mất trên đường gom, hoặc chỉ mất trong tệp sau xuất. Đi từ điểm cuối còn đúng đến điểm đầu sai.",
+    "Một lớp không nổi bật có thể vẫn làm nền khác đi. Thử bỏ rồi trả lại ở cùng mốc. Nếu tác dụng chỉ xuất hiện sau khi tắt lớp còn lại, cần xem chúng che nhau hay đường đã bị tắt thật.",
+    "Lần giao có thể phục hồi gồm một bản trước, một bản đã sửa, thông tin nguồn và phép thử lại sau khi đóng. Số bản lưu không thay thế được một lần mở đúng bản chọn."
+  ],
+  "example": "Một âm lấy đà chỉ nằm ở đầu. Trong Song nghe được cả hai nguồn, WAV vẫn có mức nhưng mất dấu lấy đà. So thấy vùng chọn bắt đầu muộn. Mở đầu vùng về trước dấu này và xuất mã mới. Nếu dấu đầu trở lại mà phần sau giữ nguyên, chọn sửa vùng, để Mixer như cũ.",
+  "exception": "Nếu phần im ở đầu là chủ ý và cả hai lớp vào đúng kế hoạch, cắt cho dạng sóng đầy hơn lại phá bố cục. Luôn so với ý định đã ghi.",
+  "steps": [
+    {
+      "action": "Tạo dự án mới, đặt hai nguồn ở vị trí do bạn chọn và lưu v01. Phát Song, ghi hai mốc phân biệt. Thử tắt từng nguồn rồi trả lại.",
+      "check": "Bạn nghe hoặc chỉ được điều mất tại từng mốc khi bỏ một lớp.",
+      "undo": "Nếu khó phân biệt, tách thời điểm vào trên bản tập rồi ghép lại sau khi nhận ra."
+    },
+    {
+      "action": "Lưu thành bản thử. Gây một lần im bằng cách tắt đúng kênh hoặc phát sai vùng. Dự đoán nơi tín hiệu dừng rồi lần theo vạch, kênh, insert và Master.",
+      "check": "Nhận ra khi nào tổng có mức dù lớp cần nghe vắng. Sửa một chặng rồi kiểm hai mốc.",
+      "undo": "Nếu cả hai cùng mất, dừng, mở lại v01 và kiểm vị trí đang thay trước khi làm lại."
+    },
+    {
+      "action": "Xuất WAV của bản đã sửa vào thư mục giao. Đóng phiên, mở tệp ngoài FL, sau đó mở lại đúng FLP từ thư mục. Điền một dòng hồ sơ cấp 0.",
+      "check": "Cả hai dấu hiệu đều có ở bản nghe và bản có thể sửa. Chỉ được nơi chứa nguồn.",
+      "undo": "Nếu chỉ WAV thiếu lớp, so phạm vi xuất và mã tệp trước khi động tới đường Mixer. Lưu bản sửa tên mới."
+    }
+  ],
+  "checkpoint": "Bạn có thể làm một lớp biến mất mà cột tổng vẫn lên không? Nếu chưa, thử riêng các kênh trên bản sao và giữ mốc đối chứng.",
+  "compare": "Nghe ở cùng mức nhỏ, cùng vùng và hai mốc. Thử cả khi từng lớp đứng riêng và khi ghép. Dừng lúc đúng ý định sau lần đóng mở và giải thích được nguyên nhân.",
+  "vary": "Đổi từ lỗi phát im sang lỗi giao nhầm phiên bản. Dùng phiếu thay vì dựa vào lịch sử gần đây.",
+  "problems": [
+    {
+      "sign": "Cả phiên im",
+      "test": "Dùng WAV gốc ngoài FL, kiểm vạch cắt đúng clip rồi nhìn cột mức đầu tiên.",
+      "remedy": "Phục hồi từng chặng về trạng thái v01 và kiểm lại ở mức thấp. Không tăng toàn bộ để dò."
+    },
+    {
+      "sign": "Tổng có mức nhưng thiếu một lớp",
+      "test": "Tắt lớp đang nghe rõ, xem nguồn còn lại có phản ứng đúng mốc không.",
+      "remedy": "Nếu có tín hiệu riêng, thử giảm lớp che rồi nghe ghép. Nếu cột đứng yên, kiểm lệnh và mute trước."
+    },
+    {
+      "sign": "Mở WAV không thấy khác sau sửa",
+      "test": "So đường dẫn, tên phiên bản và vùng xuất với điểm đã sửa. Mở FLP đúng mã để đối chứng.",
+      "remedy": "Xuất tệp tên mới từ đúng vùng, nghe lại bằng trình phát khác và ghi điều chưa chắc nếu vẫn lẫn."
+    }
+  ],
+  "hints": [
+    "Nguồn nào còn phát khi bạn tắt lớp dễ nghe nhất?",
+    "So mốc nhận diện từng lớp trong Song rồi bên ngoài FL.",
+    "Mở bản sao tốt, trả từng kênh về trạng thái đó rồi xuất lại cùng vùng có đủ hai mốc dưới tên mới."
+  ],
+  "assignment": "Từ trống dựng hai lớp dễ kiểm. Tự tạo một trạng thái im, sửa bằng giả thuyết và giao lại phiên có đủ lớp. Chứng minh chính bản giao mở lại đúng.",
+  "output": "Giữ FLP trước và sau sửa, WAV giao có tiếng, nguồn và hồ sơ một tác phẩm. Nộp WAV A sau khi nghe lại ngoài FL.",
+  "evidence": [
+    "Hai nguồn và dấu hiệu nhận diện riêng, dự đoán chặng sai",
+    "Vị trí cuối còn tín hiệu, phép thử và điều thay đổi sau sửa"
+  ],
+  "marker": "Hai mốc · dấu nhận diện mỗi lớp trong WAV đã mở",
+  "required": [
+    "A"
+  ],
+  "media": "single",
+  "limit": "Đỉnh khác 0 không đếm được số lớp. Mã tệp, quyền dùng và khả năng mở lại do người học tự xác nhận.",
+  "recheck": "Nghe ngoài FL ở từng mốc, sau đó thử tắt luân phiên hai kênh trong dự án đã mở lại.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Khôi phục có kiểm",
+      "levels": [
+        "Chỉ xem Master",
+        "Khôi phục khi được chỉ",
+        "Chứng minh hai đường hoạt động sau mở lại",
+        "Phân biệt lỗi phát và lỗi xuất trên phiên khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Chẩn đoán một biến",
+      "levels": [
+        "Sửa nhiều nơi cùng lúc",
+        "Thử tắt một lớp",
+        "Chỉ đúng chặng sai và kiểm cả lớp còn lại",
+        "Tách che lấp khỏi mất lệnh ở bối cảnh mới"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Hồ sơ cấp 0",
+      "levels": [
+        "Chỉ nhớ tên gần nhất",
+        "Có một WAV",
+        "Truy nguồn, hai phiên bản và phép mở lại",
+        "Tự phát hiện giao nhầm và thay đúng bản không ghi đè"
+      ]
+    }
+  ],
+  "recall": "Dùng hai nguồn khác. Chọn tình huống tổng vẫn có mức nhưng một phần mất. Tự khôi phục và giao bản nghe mới.",
+  "week": "Một người nhận mở nhầm bản thiếu đoạn cuối trong thư mục có nhiều phiên. Thiết kế lại gói thử, kiểm từng dấu hiệu và ghi cách tránh lặp sai sót.",
+  "onward": "Đưa phiên đã mở lại được vào hồ sơ rồi dùng khả năng nghe mốc để tập giữ phách ở F01.",
+  "source": "Quy trình kiểm Z01 và Z02. Image-Line · Mixer và Exporting Audio & MIDI.",
+  "review": "Tổng có mức vẫn thiếu lớp. So tắt từng kênh và nhận diện ở hai mốc trước khi kết luận đã giao đủ.",
+  "version": 91
+}

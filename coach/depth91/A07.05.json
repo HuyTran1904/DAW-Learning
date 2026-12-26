@@ -1,0 +1,129 @@
+{
+  "id": "A07.05",
+  "problem": "Đẩy limiter thêm một chút thì điệp khúc có vẻ lớn, nhưng khi nghe ở cùng mức, tiếng trống hết bật và hơi thở trồi lên. Chốt ở đâu?",
+  "input": "Pre-master của bạn có một cú cao, một cụm dày và một lần lấy hơi. Giữ nguồn trước giới hạn. Chọn ưu tiên giữa lực và độ lớn cho lần giao thử.",
+  "alternative": "Một limiter có sẵn là đủ. Đường thứ hai có thể hạ riêng cú trước khi tới cùng limiter. Không có limiter, thử chỉnh đỉnh bằng tay và ghi chưa kiểm mức can thiệp tự động.",
+  "minutes": [
+    6,
+    13,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.03",
+      "why": "Kiểm méo và tác động đã in.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.04",
+      "why": "Phân biệt phép đo giới hạn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.03",
+      "why": "Nghe cách hồi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi cú lớn duy nhất buộc bộ giới hạn làm việc mạnh, có nhất thiết để nó định hình phần còn lại không?",
+  "explain": "Mức can thiệp là lượng và thời gian bộ giới hạn thay đổi tín hiệu. Hai phiên có trần đặt giống nhau có thể khác rõ về lực vì mức vào và cách hồi khác nhau.",
+  "principles": [
+    "Giới hạn một tầng đơn giản khi đỉnh phân bố đều. Xử lý đỉnh cá biệt trước có thể bớt việc cho tầng cuối. Nhiều tầng liên tiếp có thể cộng dồn tác động lên đầu âm và nhịp thở.",
+    "Tìm ranh giới theo chính chất liệu. Ghi lần cuối còn giữ được đầu và lần đầu bạn nghi mất lực nếu gặp. Không cố gây vỡ để tìm bằng được một con số."
+  ],
+  "example": "Một cú đầu câu kích giảm kéo qua bè đáp nhỏ. Giảm riêng cú trên nguồn rồi giữ limiter ở mức nhẹ hơn. Nếu bè đáp rõ lại mà cú đầu không bị bẹt, so xem lợi ích có đáng thêm lần sửa nguồn không.",
+  "exception": "Một bản vốn đã kiểm soát đỉnh có thể không được lợi từ thêm tầng. Khi cả hai hướng thử đều mất sức, giữ bản gốc nếu đáp ứng điều kiện hoặc ghi chưa sẵn sàng giao.",
+  "steps": [
+    {
+      "action": "Ghi mục tiêu và mốc trên bản trước giới hạn. Trong phiên thử tăng mức vào từng ít một ở mức nghe nhỏ, bù sau khâu kiểm để nghe lại. Ghi giá trị còn ổn và ranh giới bắt đầu đổi nếu nghe thấy.",
+      "check": "Có dấu cụ thể ở nhấn, hơi hay khoảng sau. Không cần tìm ranh giới bằng mọi giá.",
+      "undo": "Nếu chỉ nghe to dần, xuất thử và hạ mức phát bên ngoài chuỗi ở sổ."
+    },
+    {
+      "action": "Lập A chỉ dùng một tầng cuối, B xử lý trước một cú ở nguồn hoặc bằng một tầng nhẹ có mục đích rồi qua tầng cuối. Kiểm lúc cả hai tầng tác động.",
+      "check": "Biết phần việc của từng tầng và chi phí khi cùng giảm.",
+      "undo": "Nếu cả hai cùng làm bẹt một cú, bỏ khâu phụ rồi thử mức vào khác."
+    },
+    {
+      "action": "Xuất cùng vùng, đo đúng tệp, giảm mức nghe bản trội và đảo thứ tự. Nghe từ đoạn thưa qua chỗ dày rồi đến hơi tiếp.",
+      "check": "Nêu được lực còn lại khi không còn lợi thế về mức.",
+      "undo": "Nếu hai cách ngang nhau, chọn cách dễ phục hồi hơn và kiểm lại trần theo đề."
+    }
+  ],
+  "checkpoint": "Lúc nào xử lý trước làm cú cao yếu đi nhiều hơn chính limiter?",
+  "compare": "So A/B với pre-master sau bù theo độ lớn cảm nhận. Tách so nhấn riêng và so cả chuyển đoạn. Dừng ở mức ít tác động nhất thỏa ràng buộc hoặc ghi cần thay mục tiêu.",
+  "vary": "Đổi ưu tiên sang giữ tương phản mạnh giữa hai cảnh, xem điểm chấp nhận có thay đổi không.",
+  "problems": [
+    {
+      "sign": "Cú bị bẹt dù đồng hồ chỉ giảm thoáng qua",
+      "test": "Nghe chính cạnh đầu so với gốc và bỏ tầng trước.",
+      "remedy": "Kiểm xử lý chồng hoặc hạ mức vào, đo lại WAV."
+    },
+    {
+      "sign": "Hơi nổi và nhịp chao sau cú",
+      "test": "Theo dõi thời gian hồi qua khoảng nghỉ, nghe khi chỉ giữ một tầng.",
+      "remedy": "Thử đổi hồi hoặc giảm lượng can thiệp, đối chiếu ở phần nhẹ."
+    }
+  ],
+  "hints": [
+    "Mốc nào sẽ khiến bạn dừng tăng?",
+    "Tầng nào đang trả mức khi bè đáp vào?",
+    "Bỏ chỉnh đỉnh trước, cân lại và chỉ nghe cú thứ hai."
+  ],
+  "assignment": "Tự đặt yêu cầu cho hai hướng master cùng bài, một ưu tiên cảm giác tiến gần và một giữ khoảng thở. Tự chọn vị trí can thiệp và cách chia việc, tối đa hai tầng mỗi hướng. Giữ nguyên một điểm nhấn và cùng giới hạn đầu nhận. Thử đối chứng một tầng với xử lý đỉnh trước, xác định điểm dừng và bảo vệ lựa chọn sau cân mức.",
+  "output": "Nộp hai hướng WAV cùng vùng, lưu pre-master và bản thử đối chứng. Ghi vị trí nhấn phải giữ, cách kiểm đỉnh và điều chưa đo được.",
+  "evidence": [
+    "Mục tiêu, ranh giới nghe và mức thử",
+    "Ý đồ, sơ đồ hai hướng và đối chứng một tầng với chia việc",
+    "Nhấn, hơi, số đo và lựa chọn sau cân"
+  ],
+  "marker": "Mốc nghe · cú cao, nhấn kế và chỗ lấy hơi khi nhóm hồi",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Crest của cả đoạn không đo riêng độ bật một cú. Trần đặt trong limiter chưa xác nhận true peak sau mã hóa.",
+  "recheck": "Nghe B trước A ở mức tương đương, đánh dấu lúc bắt đầu mất lực. Trả bản đầu, xem nhận định có còn đứng vững.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Chốt theo ranh giới nghe",
+      "levels": [
+        "Tăng tới khi đạt số mong muốn",
+        "Nhận một thay đổi",
+        "Kiểm ba dấu sau bù và nêu điểm dừng hoặc giới hạn chưa tìm thấy",
+        "Đổi ưu tiên giao và bảo vệ một mức can thiệp khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm tầng gây mất lực",
+      "levels": [
+        "Thêm tầng liên tục",
+        "Thử bỏ một tầng",
+        "So chia việc với một tầng, nghe đầu và hồi, đo lại bản cuối",
+        "Nhận ra khi nên sửa một cú ở nguồn hoặc trả nguyên bản mới"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Tạo hai hướng trong một giới hạn",
+      "levels": [
+        "Đổi mức phát để phân biệt",
+        "Gọi tên hai ưu tiên",
+        "Thiết kế hai độ tương phản có thể chỉ ra sau cân, bảo vệ nhấn chung và giới hạn tầng",
+        "Đổi điều kiện đầu nhận vẫn giữ được khác biệt có chủ ý hoặc biết khi phải thu hẹp"
+      ]
+    }
+  ],
+  "recall": "Chọn bài thưa có một cú cao bất ngờ. Thiết kế hai hướng về khoảng cách, mỗi hướng tối đa hai tầng. So một tầng với chia việc, nộp cặp và kiểm nhấn sau.",
+  "week": "Ở bài mới cần giữ độ động qua đoạn đông, tự đặt hai ưu tiên khác nhau cho cùng trần. Giới hạn hai tầng mỗi phiên. Nộp cặp, kiểm đối chứng một tầng, giải thích phần lực và độ lớn đã đánh đổi.",
+  "onward": "A07.06 kiểm quyết định vừa chọn khi thay điều kiện phát.",
+  "source": "Tín hiệu trước giới hạn, cặp WAV và đồng hồ thiết bị người học có.",
+  "review": "Đừng chọn hướng phân nhiều tầng chỉ vì mức giảm của từng tầng nhỏ hơn. Kiểm kết quả cộng dồn.",
+  "version": 91,
+  "objective": "Tạo hai hướng master khác đường tương phản từ một nguồn. Giới hạn mỗi hướng tối đa hai tầng kiểm soát đỉnh, giữ một nhấn chung và chọn sau khi cân mức.",
+  "creation": "Tự đặt hai hướng master khác tương phản, giữ nhấn chung và giới hạn giao. Tối đa hai tầng mỗi hướng, tự chọn nơi can thiệp và thử phản biện sau bù mức."
+}

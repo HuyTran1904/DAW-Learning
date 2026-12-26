@@ -1,0 +1,111 @@
+{
+  "id": "A04.05",
+  "problem": "Bạn muốn một khoảnh khắc nổi gai rồi trở lại êm dưới câu hát. Cứ nâng fader thì giọng bị lùi. Còn cách nào khác?",
+  "input": "Một đoạn có lời hoặc bè dẫn rõ, một khoảng nghỉ và hai chất tiếng có bề mặt khác nhau của bạn.",
+  "alternative": "Dùng một nguồn với bản sạch và bản có màu từ A04.04. Nếu thiếu giọng thật, kiểm bằng bè dẫn và giới hạn kết luận ở độ nổi của bè.",
+  "minutes": [
+    4,
+    11,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.01",
+      "why": "Mô tả màu không dựa vào tên nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.04",
+      "why": "Phân biệt bị che với thiếu mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nghe nhỏ, bạn đoán lớp nhám sẽ giành chú ý nhất ở lúc có lời hay lúc lời dừng?",
+  "explain": "Nhám và mịn là mô tả cảm nhận trong bối cảnh. Có thể nghe nhám ở phần hạt lạo xạo, rung nhanh hoặc cạnh gắt. Hãy chỉ ra chi tiết cụ thể làm bạn dùng từ đó.",
+  "principles": [
+    "Tương phản còn phụ thuộc thứ tự và thời lượng. Một nét ngắn trên nền đều có thể nổi hơn cùng nét kéo suốt câu vì tai đã quen với nền.",
+    "Giàu âm cao có thể kéo chú ý nhưng không phải mọi âm sáng đều nhám. So màu khi cân độ lớn rồi nghe lại cả câu trước khi kết luận."
+  ],
+  "example": "Một lớp hạt kéo dài qua chữ đầu. Hạ cả lớp thì khoảng nghỉ quá trống. Giữ mức, rút điểm kết trước chữ và thử nghe nhỏ. Nếu chữ rõ mà khoảng trống vẫn có chuyển động, thời lượng là cách can thiệp đáng giữ.",
+  "exception": "Có lúc ý đồ là làm câu bị xước ngay khi giọng vào. Khi ấy thử giữ cạnh thô trên chữ ít mang nghĩa và kiểm từ khóa phía sau.",
+  "steps": [
+    {
+      "action": "Nghe hai nguồn solo ở mức gần nhau. Đặt tên cho chi tiết nhám và chi tiết mịn rồi chọn mốc cần đổi sự chú ý.",
+      "check": "Có mô tả nghe lại được, chẳng hạn phần hạt xuất hiện khi nhả.",
+      "undo": "Nếu chỉ phân biệt bằng to nhỏ, cân lại rồi chọn nguồn có tương phản khác."
+    },
+    {
+      "action": "Trong Playlist đặt lớp nhám ở khoảng nghỉ trên bản A. Bản B giữ cùng mức nhưng cho nó đi qua ranh giới lời. Bảo toàn vị trí phần dẫn.",
+      "check": "Có thể nói từ nào hoặc nốt nào bị hút sự chú ý.",
+      "undo": "Nếu khác cả cao độ và độ dài, thử lại bằng hai bản cùng nguồn chỉ khác điểm kết."
+    },
+    {
+      "action": "Nghe nhỏ ở cả hai hướng, rút thời lượng trước khi thử đổi mức. Trả nền mịn và nghe từ câu trước.",
+      "check": "Biết tương phản còn tồn tại ở mức thấp không.",
+      "undo": "Nếu chỗ kết gây tách, xử lý mép trước khi đánh giá màu."
+    }
+  ],
+  "checkpoint": "Vì sao lớp nhám nghe rõ khi đứng riêng lại có thể biến mất khi ghép?",
+  "compare": "Cân mức cả đoạn A và B, lấy giọng làm mốc. Tìm thời điểm chú ý rời giọng và quay lại. Chọn thời lượng ngắn hơn nếu không mất ý đồ.",
+  "vary": "Đảo chiều sang từ nhám đến mịn ở đoạn kết. Thử trả cạnh thô vào đúng một khoảng ngắn.",
+  "problems": [
+    {
+      "sign": "Nghe nhám thành vai chính suốt câu",
+      "test": "Cắt thử bản sao ngay trước nguyên âm quan trọng.",
+      "remedy": "Rút thời gian xuất hiện rồi nghe lại trước khi hạ cả kênh."
+    },
+    {
+      "sign": "Bỏ hạt thì hết sáng nhưng câu vẫn gắt",
+      "test": "Tắt lớp sáng khác và nghe riêng đầu giọng.",
+      "remedy": "Tìm đúng nguồn gây gắt, trả lại phần hạt vô can và kiểm tổng."
+    }
+  ],
+  "hints": [
+    "Tai rời giọng ở đâu?",
+    "Hạt nằm ở đầu hay kéo dài tới sau chữ?",
+    "Giữ mức và chỉ thay thời điểm kết rồi nghe lại câu trước."
+  ],
+  "assignment": "Đặt chuyển đổi giữa hai bề mặt quanh một khoảng nghỉ. So hai độ dài ở cùng mức lớp, ghi khi tai đổi đích và quyết định cần giữ hay bỏ cạnh nhám.",
+  "output": "Nộp hai WAV cùng vùng với phần dẫn không đổi, lưu vị trí hai biên và mức đã dùng.",
+  "evidence": [
+    "Dấu nhận ra nhám và mịn",
+    "Ranh giới, mức và chỗ tranh chú ý",
+    "Nghe nhỏ và chọn điểm kết"
+  ],
+  "marker": "Mốc nghe · khoảng nghỉ và lần đầu câu dẫn trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không có một dải tần cố định biểu thị độ nhám. Kết luận chỉ áp dụng cho hai nguồn và mức đã so.",
+  "recheck": "Nghe liên tiếp với màn hình khuất, nói vai đang nổi nhất trước và sau ranh giới rồi đối chiếu thời điểm đã chọn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo sự đổi chú ý",
+      "levels": [
+        "Chỉ gọi tên sáng tối",
+        "Mô tả một dấu riêng",
+        "Định vị dấu nhám, mịn và lúc tai quay về câu",
+        "Đảo chiều tương phản vẫn nhận ra nguồn giành chú ý"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Kiểm thời lượng trước mức",
+      "levels": [
+        "Chỉ nâng fader",
+        "Thử một lần rút",
+        "So hai thời lượng cùng mức, kiểm ở âm lượng nhỏ",
+        "Giữ được ý đồ ở câu mới mà không che chi tiết chính"
+      ]
+    }
+  ],
+  "recall": "Dùng một câu kết dịu, đảo chiều chuyển màu và nộp hai bản khác thời điểm rời của lớp thô.",
+  "week": "Thử nguồn nhám ở phần nhả thay vì đầu. So hai thời lượng dưới đoạn lời dày khác và bảo vệ một ngoại lệ.",
+  "onward": "A04.06 xem xét vì sao khi hai lớp cùng vang, có phần âm thanh biến mất.",
+  "source": "Nhận xét nghe và thời điểm cắt trên vật liệu của học viên.",
+  "review": "Chỉ tính kết luận khi đã so cả lúc có và không có giọng. Không đồng nhất màu sáng với bề mặt nhám.",
+  "version": 91
+}

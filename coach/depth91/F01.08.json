@@ -1,0 +1,112 @@
+{
+  "id": "F01.08",
+  "problem": "Cú đầu vòng sau như lao tới trong khi phần trước vẫn đều. Cần biết tay đã nuốt một nhịp nghỉ hay phần mềm quay lại quá sớm.",
+  "input": "Một câu hai ô 4/4 của bạn, có khoảng nghỉ ở cuối và một cú đầu dễ nhận. Dùng bản sao và ghi điểm cuối trên thước.",
+  "alternative": "Không có thiết bị thu, đặt clip thử bằng chuột rồi gõ theo. Nếu chỉ có hai tay, một tay giữ mạch, tay kia đóng vai cú trở lại. Ghi chưa kiểm biên phần mềm.",
+  "minutes": [
+    4,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.05",
+      "why": "Đặt đúng biên vùng hai ô.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.07",
+      "why": "Xem lỗi một cú hay cả câu.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Bạn nghe vấp đúng lúc FL quay về đầu. Nếu phát liền hai bản sao không bật lặp mà vẫn vấp, còn nên sửa ngay vùng lặp không?",
+  "explain": "Chưa nên. Lỗi vẫn có khi không quay vòng nên cần kiểm vị trí sự kiện, đuôi tiếng và chính cách đếm. Nếu chỉ vấp khi bật lặp, ưu tiên kiểm biên và thời gian quay.",
+  "principles": [
+    "Khác bài đặt biên, bài này buộc thử hai nguyên nhân độc lập. Phần mềm có thể bỏ mất thời gian nếu mép chọn nằm trước vạch dự định. Tay cũng có thể vội ở chỗ thiếu âm dù thời gian trên máy không đổi.",
+    "Khoảng giữa cú cuối và cú đầu không quyết định riêng độ dài ô. Đếm từ hai phách trước biên tới hai phách sau. Nếu hai mốc ngoài vẫn khớp mà riêng giữa nghe gấp, kiểm nội dung câu hoặc tiếng lấy đà."
+  ],
+  "example": "Tay luôn vội sau một khoảng trống. Tạo hai lần xuất hiện nối tiếp đủ ô, tắt lặp rồi chỉ nghe click và câu. Máy đều, nhưng khi gõ theo vẫn có cú tay chen sớm. Chọn giữ nguyên biên và luyện hai phách hai bên thay vì nới vòng.",
+  "exception": "Một cú báo trước phách một có thể tạo cảm giác gấp có chủ ý. Nếu điểm tựa sau đó vẫn đúng và không buộc chân đổi mạch, thử giữ nó.",
+  "steps": [
+    {
+      "action": "Trên Playlist chọn đúng hai ô rồi phát lặp từ hai phách cuối. Đếm cả chỗ trống, ghi lần click cuối và lần đầu vòng mới.",
+      "check": "Chỉ ra nhịp nghỉ chiếm bao nhiêu phần trước khi nghe cú đầu trở lại.",
+      "undo": "Nếu không rõ số đếm, phát từ đầu ô cuối và tạm bỏ các lớp trang trí."
+    },
+    {
+      "action": "Trên bản sao đặt hai lần của cùng câu sát hai vạch đầu tương ứng, để nguyên khoảng nghỉ. Bỏ lặp vùng và phát liên tục qua chỗ nối, một lần chỉ nghe, một lần gõ.",
+      "check": "So với lượt trước. Ghi lỗi có theo máy, theo tay hay theo một tiếng cụ thể.",
+      "undo": "Nếu bản sao dính mép tiếng thay vì đầu ô, hoàn tác, căn theo số ô rồi thử lại."
+    },
+    {
+      "action": "Chỉ sửa giả thuyết có bằng chứng. Đưa mép phải đúng biên nếu vùng sai, hoặc tập chân qua bốn phách quanh biên nếu tay vội.",
+      "check": "Đếm lại hai lần từ giữa ô không cần thêm một tiếng đệm để tìm chân.",
+      "undo": "Nếu vẫn hụt, quay về bản gốc và tắt riêng âm cuối để kiểm phần ngân."
+    }
+  ],
+  "checkpoint": "Không gõ tay, click có quay sớm không? Nếu không, ghi lại điều chỉ xuất hiện khi bạn tham gia.",
+  "compare": "Giữ nguyên câu và tốc độ. So lặp với phát thẳng cùng hai mép, rồi mới thay thao tác tay. Kết thúc khi loại được ít nhất một lý do và lặp được cách sửa.",
+  "vary": "Chuyển khoảng nghỉ từ cuối ô sang trước cú nhấn ở giữa. Kiểm xem vấp đi theo khoảng im hay ở nguyên tại biên.",
+  "problems": [
+    {
+      "sign": "Chỉ vấp khi lặp",
+      "test": "Xem đầu và cuối vùng trên thước, nghe click khi tắt clip.",
+      "remedy": "Sửa đúng một mép rồi nghe ba lần nối. Không thêm nốt để bù phần thời gian bị cắt."
+    },
+    {
+      "sign": "Chỉ tay vấp",
+      "test": "Phát thẳng hai bản, thử để chân tiếp tục đều trong lúc tay nghỉ.",
+      "remedy": "Nói thầm phần chia nhỏ bị bỏ, rồi bỏ tiếng đếm và kiểm lại. Giữ tốc độ cũ."
+    },
+    {
+      "sign": "Hai lượt không nghe khác",
+      "test": "Tắt tiếng cuối và xem có lớp lấy đà trùng với đầu vòng không.",
+      "remedy": "Nếu chỉ bỏ lớp mới hết cảm giác gấp, thử giảm riêng lớp đó rồi phục hồi. Nếu chưa phân biệt, ghi chưa đủ căn cứ."
+    }
+  ],
+  "hints": [
+    "Nếu không có thao tác quay vòng, chỗ gấp còn không?",
+    "Phát liên tục hai bản cạnh nhau rồi so với một bản lặp.",
+    "Canh hai lần xuất hiện đúng vạch ô, tắt lặp và đếm hai phách trước cùng hai phách sau biên, trước tiên không gõ."
+  ],
+  "assignment": "Chọn vòng có một chỗ hụt ở cuối. Đặt hai giả thuyết, làm phép loại trừ rồi sửa riêng nguyên nhân được ủng hộ. Giữ được nhịp nghỉ ban đầu.",
+  "output": "Lưu vùng trước và sau hoặc ghi kết quả tập tay. Nêu một giả thuyết bị bác bỏ và căn cứ.",
+  "evidence": [
+    "Hai nguyên nhân dự đoán và kết quả phát thẳng so với lặp",
+    "Điều đã sửa và số đếm qua điểm nối khi thử lại"
+  ],
+  "marker": "Mốc nghe · lần một sau khoảng nghỉ",
+  "media": "optional",
+  "required": [],
+  "limit": "Không đo chuyển động tay hay biên trên Playlist. Một cú vội không chứng minh lỗi của người chơi.",
+  "recheck": "Phát qua hai bản cạnh nhau đã canh vạch, bỏ tay khỏi lượt đầu rồi so khi tham gia.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Loại nguyên nhân",
+      "levels": [
+        "Sửa cả tay và vùng",
+        "Nhận ra một chỗ sai",
+        "Thử lặp và phát thẳng, bác bỏ một lý do",
+        "Khi đổi chỗ nghỉ vẫn tách được lỗi nội dung và biên"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Nối hai phía",
+      "levels": [
+        "Mất phách nghỉ",
+        "Đếm lại nhờ hình",
+        "Giữ hai phách trước sau ở tốc độ cũ",
+        "Tự nối được khi bắt đầu giữa câu khác"
+      ]
+    }
+  ],
+  "recall": "Dời chỗ im ở một câu mới, tự xác định biên hay tay gây hụt rồi kiểm bằng cách khác.",
+  "week": "Một câu kết có lấy đà sang phần sau, khi phát thẳng ổn nhưng nghe lặp lại khó vào. Tự chọn sửa phạm vi luyện hay thay câu, nêu cơ sở.",
+  "onward": "Mang mốc hay hụt vào ghi chú trước lần chơi lại ở F01.09.",
+  "source": "Image-Line · The Playlist, thao tác vùng chọn. Đối chiếu bằng câu của học viên.",
+  "review": "Vấp ở biên không chứng minh biên sai. So phát thẳng trước khi quyết định tập tay hay sửa vùng.",
+  "version": 91
+}

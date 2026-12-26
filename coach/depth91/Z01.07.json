@@ -1,0 +1,111 @@
+{
+  "id": "Z01.07",
+  "problem": "Bạn kéo thanh trên bàn trộn nhưng tiếng không đổi. Trước khi điều chỉnh, tìm đúng đường mà một nguồn đi qua.",
+  "input": "Một clip có tiếng, một dự án sao và hai kênh Mixer trống đang đi tới Master. Hạ mức thiết bị và tắt click.",
+  "alternative": "Nếu không còn kênh trống, tạo bản thử mới với đúng một nguồn. Không cần bàn trộn ngoài.",
+  "minutes": [
+    5,
+    10,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.04",
+      "why": "Nhận diện kênh nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Phát đúng đoạn bằng Song.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một khối nằm ở hàng thứ ba của Playlist. Cột số ba trong Mixer có chắc nhận âm của nó?",
+  "explain": "Không thể suy từ vị trí hình. Số đích trên kênh nguồn mới cho biết đường thường dùng. Một số chế độ liên kết sẵn có thể làm chúng trùng nhau, hãy kiểm thực tế.",
+  "principles": [
+    "Mixer là bàn trộn. Insert là một đường xử lý có số riêng, có đồng hồ mức và thanh chỉnh mức. Master là nơi gom các đường thông thường trước khi gửi ra đầu nghe.",
+    "Gán đích cho nguồn là chọn đường đi, khác với chỉ chọn cột để xem. Tiếng có thể đi thẳng tới tổng hoặc qua đường nhóm. Nếu thêm một đường song song, mức nghe có thể tăng dù không chạm thanh mức."
+  ],
+  "example": "Master lên đúng lúc clip nhưng cột đang chọn đứng yên. Trên nguồn thấy số khác. Chuyển sang xem đúng cột, tắt nguồn rồi bật lại thấy cả hai cột đáp ứng theo. Dừng ở đó, không cần thêm dây gửi.",
+  "exception": "Nếu nguồn đi thẳng đến tổng, không có cột trung gian nhảy cũng là hợp lý. Không tạo thêm đường chỉ để nhìn đủ đồng hồ.",
+  "steps": [
+    {
+      "action": "Dừng phát. Mở kênh đang tạo tiếng trong Channel Rack, ghi số đích Mixer hiện có. Trong Mixer chọn một insert trống có đường tới Master.",
+      "check": "Nhận ra số cột, thanh mức và đồng hồ. Chưa có tiếng mới vì chỉ đang chọn cột.",
+      "undo": "Nếu cột đã có hiệu ứng hoặc nhận nguồn khác, chọn cột trống khác. Không ngắt dây của bài đang làm."
+    },
+    {
+      "action": "Tại kênh nguồn đặt đích Mixer đúng số vừa chọn. Phát đoạn ngắn trong Song, theo đồng hồ insert rồi Master.",
+      "check": "Hai cột lên theo cùng tiếng. Khi tắt riêng nguồn và chờ hết đuôi, cả hai ngừng.",
+      "undo": "Nếu chỉ một cột lên, dừng và kiểm đường nối từ cột đó. Trả số đích cũ nếu không chắc."
+    },
+    {
+      "action": "Đổi sang insert trống thứ hai, giữ thanh mức như trước. Phát lại rồi phục hồi đích ban đầu.",
+      "check": "Cột đầu thôi phản ứng, cột thứ hai thay chỗ. Tổng vẫn nhận âm.",
+      "undo": "Nếu mức đột ngột khác, Stop rồi đối chiếu hiệu ứng và đường gửi, đừng kéo các thanh để dò."
+    }
+  ],
+  "checkpoint": "Vì sao chỉ nhấp vào cột chưa làm tiếng đổi đường? Chỉ số đích trên nguồn trước khi tiếp tục.",
+  "compare": "Một nguồn, cùng vùng và mức. Dùng lần tắt nguồn làm đối chứng để loại click và đuôi. Dừng khi dự đoán đúng cột nào sẽ im.",
+  "vary": "Thử một kênh khác có số đích không trùng hàng Playlist, lần ngược từ tổng về nguồn.",
+  "problems": [
+    {
+      "sign": "Master lên nhưng cột đã chọn im",
+      "test": "Tắt riêng nguồn, xem tổng có ngừng không rồi đọc số đích.",
+      "remedy": "Nếu đang đi trực tiếp, gán thử insert trống và kiểm lại. Không thêm đường gửi thứ hai."
+    },
+    {
+      "sign": "Insert lên nhưng không nghe",
+      "test": "Xác định Master có phản ứng cùng nhịp không. Nếu có, kiểm đầu ra, nếu không, xem cột có đang tắt.",
+      "remedy": "Khôi phục số đích cũ và nghe thử ở mức nhỏ. So đường tốt với đường thử trước khi sửa."
+    },
+    {
+      "sign": "Đổi cột nhưng nghe không khác",
+      "test": "Kiểm hai cột có cùng mức và đều trống không.",
+      "remedy": "Dùng việc đồng hồ chuyển cột làm bằng chứng. Không thêm hiệu ứng chỉ để nghe khác."
+    }
+  ],
+  "hints": [
+    "Bạn chọn cột để xem hay đã đổi đích ở nguồn?",
+    "Tắt riêng nguồn và tìm cột ngừng theo nó.",
+    "Ghi số đích cũ, đặt số insert trống trên kênh nguồn rồi so đồng hồ đó với Master."
+  ],
+  "assignment": "Chuyển một nguồn qua hai insert trống, dự đoán cột nào sẽ tắt mỗi lần. Trả lại đúng đường ban đầu và chứng minh không nhân đôi tiếng.",
+  "output": "Lưu sơ đồ nguồn, số đích và đầu ra trong sổ. Giữ FLP thử riêng.",
+  "evidence": [
+    "Số đích trước và sau, đồng hồ phản ứng khi tắt riêng nguồn"
+  ],
+  "marker": "Quan sát · điểm cuối còn tín hiệu",
+  "required": [],
+  "media": "none",
+  "limit": "Sổ không truy cập Mixer. Hai cột cùng nhảy chưa chứng minh không có đường song song.",
+  "recheck": "Tắt nguồn duy nhất, đợi hết đuôi rồi đối chiếu số đích và cột mức khi phát lại.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Gán đường",
+      "levels": [
+        "Chỉ chọn cột",
+        "Đổi được một đích",
+        "Đổi hai đích rồi trả đường cũ",
+        "Tự theo được kênh không trùng hàng Playlist"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Đọc đồng hồ",
+      "levels": [
+        "Đoán theo số hàng",
+        "Nhận biết cột có âm",
+        "Tách nguồn với click bằng lần tắt riêng",
+        "Giải thích trường hợp đi thẳng tổng hoặc qua nhóm"
+      ]
+    }
+  ],
+  "recall": "Trong phiên khác, dùng một nguồn đi thẳng tổng và một lần qua cột trống. Chứng minh đường thay dù màu tiếng giữ nguyên.",
+  "week": "Một đường đang đi qua nhóm trung gian. Vẽ các chặng, tìm nơi mất âm khi tắt nhóm trên bản thử và phục hồi mà không thêm đường mới.",
+  "onward": "Dùng sơ đồ để khoanh chặng mất tiếng tại Z01.08.",
+  "source": "Image-Line · Mixer và Channel Rack. Bài giới hạn ở định tuyến đơn thông thường.",
+  "review": "Chọn cột khác với đổi đích. Kiểm bằng chuyển cột và tắt nguồn, tự quyết định khi nào không thêm đường.",
+  "version": 91
+}

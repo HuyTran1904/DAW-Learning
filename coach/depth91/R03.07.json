@@ -1,0 +1,108 @@
+{
+  "id": "R03.07",
+  "problem": "Đề ban đầu chỉ yêu cầu làm rõ vocal. Sát hạn lại có đề nghị “hạ tông chút thôi”. Việc này tác động tới những bản nào ngoài kênh giọng?",
+  "input": "Phiếu mục tiêu cũ, bản demo có phần phím và một lớp đã kết thành audio. Giữ nhánh gốc và danh sách bản cần giao.",
+  "alternative": "Nếu không có giọng thu, dùng lead đàn đã xuất từ dự án cá nhân. Ghi chưa có dữ liệu thử lại với người hát.",
+  "minutes": [
+    4,
+    10,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.08",
+      "why": "Rà bè khi đổi tông.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.08",
+      "why": "Khoanh tệp chịu tác động.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.05",
+      "why": "Tính giờ kiểm còn lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Dịch đường phím xuống có tự đổi cao độ của tệp bè đã xuất từ hôm trước không?",
+  "explain": "Phạm vi ban đầu gồm mục đích, vật liệu, đầu ra, thời hạn và lượt sửa. Thay đổi đòi thu hoặc lập trình lại có thể là một công việc mới dù người yêu cầu diễn đạt ngắn.",
+  "principles": [
+    "Theo dấu từ lead qua bè, bass, nhạc cụ có cao độ, clip đã kết và bản dùng trên sân khấu. Kiểm cả âm vực sau khi dịch.",
+    "Tách thời gian làm mẫu khỏi thời gian triển khai toàn bộ và chờ duyệt. Một phép thử có thể đảo không đồng nghĩa đồng ý đổi toàn bài."
+  ],
+  "example": "Ví dụ bản phím hạ vừa tai nhưng bè đã thu giữ cao độ cũ. Nếu thời gian chỉ đủ thử điệp khúc, người phối giữ bản giao cũ, ghi rõ đoạn minh họa và hỏi có chấp nhận đổi hạn để thu lại không.",
+  "exception": "Nếu thỏa thuận đã có hai tông và nhạc cụ đều sửa được, yêu cầu này có thể nằm trong phạm vi. Đọc lại điều đã hứa trước khi từ chối.",
+  "steps": [
+    {
+      "action": "Gạch dưới phần mục tiêu cũ bị thay. Trong Playlist đánh dấu đoạn ngắn đại diện có cả bè và bass. Liệt kê nguồn chỉnh bằng nốt và nguồn cần xử lý riêng.",
+      "check": "Mỗi nguồn có cách kiểm và một người quyết định theo vai.",
+      "undo": "Nếu thiếu đường nguồn, mở thông tin clip. Để chờ phần chưa xác định thay vì ước lượng như đã biết."
+    },
+    {
+      "action": "Trên nhánh thử dịch phần phím của đoạn, so với lớp audio giữ nguyên rồi mute lớp này. Bấm giờ kiểm. Ghi phần cần thu lại, xuất lại hoặc chờ.",
+      "check": "Có bằng chứng về một phụ thuộc và giới hạn của bản mẫu.",
+      "undo": "Nếu không nghe khác, kiểm mình đang phát đúng pattern mới và thử ở chỗ cả hai nguồn cùng vang."
+    }
+  ],
+  "checkpoint": "Tại sao không thể lấy phút sửa đoạn ngắn nhân số đoạn để cam kết thời gian thu lại cả bài?",
+  "compare": "So danh sách việc giữ đề cũ với đề mới. Trừ giờ kiểm bắt buộc, ghi ước lượng có khoảng và một phương án hạn chế có thể quay lại.",
+  "vary": "Đổi yêu cầu từ toàn bài sang bản phím thử một đoạn. Tìm ranh giới khiến phần việc trở lại đúng thỏa thuận.",
+  "problems": [
+    {
+      "sign": "Bản mẫu nghe ổn nhưng bản không giọng lệch",
+      "test": "Rà các stem kết từ tông cũ, đối chiếu mốc bass với nền mới.",
+      "remedy": "Tách mã tông, cập nhật danh sách cần xuất lại và chỉ thử trên nhánh riêng."
+    },
+    {
+      "sign": "Ước lượng chỉ tính thời gian kéo nốt",
+      "test": "Kiểm dòng cho thu lại, người duyệt và thử gói.",
+      "remedy": "Bổ sung phần chờ, ghi rủi ro trễ và đề nghị giới hạn trước khi nhận."
+    }
+  ],
+  "hints": [
+    "Bạn đã hứa kết quả gì?",
+    "Tệp nào đứng yên khi nốt đổi?",
+    "Chọn đoạn ngắn nhất có cả nốt sửa được và tệp đã kết."
+  ],
+  "assignment": "Biến đề sửa độ rõ thành tình huống xin đổi tông. Làm bản thử có giới hạn, lập bảng công việc thêm rồi đề xuất giữ hoặc đổi phạm vi dựa trên một phụ thuộc đã kiểm.",
+  "output": "Lưu phiếu trước và sau, mã bản thử riêng và ước lượng giờ cùng điều cần xác nhận.",
+  "evidence": [
+    "Cam kết ban đầu và yêu cầu thêm",
+    "Mẫu đã thử, nguồn chịu tác động và cách kiểm",
+    "Thời gian, việc phải đổi và trạng thái quyết định"
+  ],
+  "marker": "Mốc kiểm · vị trí một nguồn chưa theo thay đổi mới",
+  "media": "none",
+  "required": [],
+  "limit": "Thời gian làm mẫu không đo được thời gian chờ người khác. Phiếu không thay đổi thỏa thuận thực tế.",
+  "recheck": "Mở bản cũ, kiểm lại điểm đại diện và rà từng tệp trong bảng trước khi quyết định làm rộng ra.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dò phụ thuộc",
+      "levels": [
+        "Chỉ xem kênh lead",
+        "Liệt kê nguồn chung",
+        "Kiểm một phụ thuộc, chỉ đúng đầu ra và thời gian chờ",
+        "Tìm được hạng mục còn thiếu khi thay yêu cầu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giới hạn nhận sửa",
+      "levels": [
+        "Nhận ngay hoặc bác ngay",
+        "Nhận ra việc thêm",
+        "Đề xuất phạm vi dựa trên giờ và bản thử có thể đảo",
+        "Chọn cách đổi thứ tự khi hạn bất biến"
+      ]
+    }
+  ],
+  "recall": "Đề mới chỉ đổi tông cho một đoạn biểu diễn. Kiểm ranh giới vào và ra, ghi phần tăng thêm so với giữ tông.",
+  "week": "Mô phỏng yêu cầu thêm đoạn sát ngày giao. Làm mẫu trên bản riêng, kiểm ảnh hưởng tới mốc và bản phụ, đề xuất việc khác phải giảm.",
+  "onward": "R03.08 kiểm tác động ngoài đoạn đã khoanh ngay cả khi thay đổi được phép.",
+  "source": "Phiếu tình huống và các lớp thuộc dự án riêng. Không phải báo giá hay cam kết thực hiện bên ngoài.",
+  "review": "Điểm mới là phát hiện ranh giới việc làm qua thử phụ thuộc, không chỉ nghĩ cách đổi tông.",
+  "version": 91
+}

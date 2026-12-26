@@ -1,0 +1,125 @@
+{
+  "id": "P06.10",
+  "problem": "Bạn có một vòng cấp 1 đã lưu nhưng kéo dài nó chỉ thành nhiều lượt giống nhau. Hãy làm hai đường phát triển rồi hoàn tất một demo.",
+  "input": "Mã bài cấp 1, tên phiên bản vòng của bạn, thư mục mới và khả năng nghe bản xuất ngoài DAW.",
+  "alternative": "Chỉ có WAV vòng cũ, làm trên bản sao bằng cách sắp lát và khoảng nghỉ. Nếu chưa có vòng, quay lại sản phẩm F01.10, lưu một lượt riêng rồi mới tiếp tục.",
+  "minutes": [
+    5,
+    20,
+    32
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.01",
+      "why": "Theo dấu lúc cần thay đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.09",
+      "why": "Chọn giữa hai giả thuyết bằng mốc nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai bản có cùng vòng và cùng độ dài có buộc phải lên đỉnh cùng chỗ không?",
+  "explain": "Điều người nghe biết ở đầu sẽ thay đổi kỳ vọng sau đó. Bạn có thể dành một vai cho cuối hoặc cho nó xuất hiện sớm rồi rút đi.",
+  "principles": [
+    "Đường phát triển là thứ tự các thay đổi có lý do từ mở tới kết. Đánh dấu điều nghe được chứ không chỉ ghi tên phần. Hãy mô tả người nghe đang theo gì, đang chờ gì và khi nào được đáp.",
+    "Giữ vật liệu xuất phát giống nhau cho hai hướng. Một hướng có thể tích lũy đến đỉnh, hướng kia mở đầy rồi để một chi tiết đứng một mình. Hãy tìm cái giá của mỗi hướng ở phần giữa."
+  ],
+  "example": "Vòng gốc có tiếng đáp rất dễ nhớ. A cất nó tới sát cuối. B cho nghe sớm rồi bỏ một lượt. Nếu nghe B khiến bạn chờ đáp trở lại còn A chưa tạo lý do chờ, chọn B, rút phần lặp thừa và kiểm lại khi giấu Playlist.",
+  "exception": "Nếu người nghe cần bắt được ý ngay từ mở để tham gia, một đỉnh muộn không bù được việc thiếu điểm tựa ban đầu.",
+  "steps": [
+    {
+      "action": "Trong thư mục mới lưu hai bản từ cùng vòng. Ghi mã bài, tên bản gốc, nét muốn giữ và phác hai thứ tự đổi vai.",
+      "check": "Mở được nguồn và phân biệt hai hướng ngay cả khi bỏ tên đoạn.",
+      "undo": "Nếu chỉ khác tên preset, đổi thời điểm tiết lộ vai quan trọng ở một hướng."
+    },
+    {
+      "action": "Trong Playlist dựng mỗi hướng tới cả kết, dùng thay đổi mật độ hoặc khoảng trống có chủ đích. Ghi mốc dự kiến vào giấy riêng.",
+      "check": "Mỗi hướng có mở, thay đổi đáng nghe và điểm dừng.",
+      "undo": "Nếu chỉ dài hơn vòng, thử rút một vai trước khi nó trở lại và nghe từ đầu."
+    },
+    {
+      "action": "Xuất bản nghe mỗi hướng. Che sơ đồ cũ, phát ngoài DAW và vẽ mốc nghe lại. So với dự định, sửa một biên yếu rồi xuất bản chọn.",
+      "check": "Tìm được một quyết định đổi sau khi nghe hoặc lý do giữ nguyên, tệp trọn đầu đuôi.",
+      "undo": "Nếu mốc lệch do im đầu, căn từ âm đầu trước khi sửa cấu trúc."
+    }
+  ],
+  "checkpoint": "Bạn có thể chỉ chỗ đổi vai mà không nhìn tên phần không? Nếu chưa, theo riêng vai cũ qua biên, xác định nó đã nhường chỗ chưa.",
+  "compare": "Nghe hai bản cùng mức từ đầu, so dấu giữ từ vòng, vị trí đỉnh, phần chờ và cách kết. Độ dài có thể khác. Ghi rõ ai đã nghe.",
+  "vary": "Đổi ràng buộc thành chỉ được dùng các tiếng đã có trong vòng, thử tạo đỉnh bằng khoảng nghỉ.",
+  "problems": [
+    {
+      "sign": "Hai sơ đồ nghe giống nhau",
+      "test": "Che tên, ghi thứ tự vai dẫn và vị trí đỉnh từng bản.",
+      "remedy": "Nếu chỉ khác màu, thay thời điểm chuyển quyền dẫn rồi vẽ lại."
+    },
+    {
+      "sign": "Không nhận ra đoạn thứ hai",
+      "test": "Gõ qua mốc dự kiến, thử tắt nền giữ nhịp hoặc bass từng lượt.",
+      "remedy": "Nếu nền lặp che biên, đổi một vai ở đó và nghe cả từ mở, tránh đẩy mức toàn đoạn."
+    },
+    {
+      "sign": "Không truy được vòng",
+      "test": "Mở bản gốc theo mã và đối chiếu nét còn giữ trong demo.",
+      "remedy": "Tìm đúng phiên bản, ghi quan hệ trước khi đưa vào hồ sơ. Nếu không rõ, làm lại từ vòng có mã."
+    }
+  ],
+  "hints": [
+    "Người nghe còn nhận ra gì từ vòng đầu?",
+    "Vẽ hai đường chỉ bằng vai dẫn và lúc chúng đổi.",
+    "Thử một bản dành vai mạnh nhất cho cuối và bản kia cho nghe sớm rồi cất, hoàn tất cả kết trước khi chọn."
+  ],
+  "assignment": "Từ cùng một vòng cấp 1 có mã, tự phát triển hai đường đi khác nhau. Chốt một demo có mở, tương phản, cao điểm và kết. Kiểm chuyển đoạn khi không nhìn bố cục.",
+  "output": "Lưu hai project và bản nghe, nộp một WAV trọn demo đã chọn. Ghi mã vòng cùng tên phiên bản, giữ bản kia tại máy.",
+  "evidence": [
+    "ID cấp 1, bản nguồn và dấu còn nhận ra",
+    "Hai đường phát triển, đỉnh và lý do loại một hướng",
+    "Mốc dự kiến, mốc nghe không nhìn và sửa đổi sau đối chiếu"
+  ],
+  "marker": "Mốc nghe · chỗ đổi vai và đỉnh của bản giao",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Ứng dụng đọc WAV, quan hệ với vòng và mốc nghe giấu hình do bạn ghi. Tự nghe chưa thay cho người thử độc lập.",
+  "recheck": "Mở tệp từ thư mục giao, vẽ lại một lượt khi giấu hình rồi lần theo mã về đúng vòng gốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Từ nguồn tới tệp",
+      "levels": [
+        "Không có mã",
+        "Nêu tên vòng",
+        "Truy ngược đúng phiên bản và phát trọn demo",
+        "Mở lại cả hướng bị loại để kiểm quyết định"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai đường phát triển",
+      "levels": [
+        "Kéo dài vòng",
+        "Đổi một lớp",
+        "Hai hướng rõ, có mở, đỉnh và kết",
+        "Chọn theo cái giá của từng hướng ở đoạn giữa"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Kiểm ngoài Playlist",
+      "levels": [
+        "Chỉ đọc tên phần",
+        "Nhận ra một mốc",
+        "Đối chiếu sơ đồ nghe với dự định",
+        "Sửa và xác minh biên yếu trên bản xuất khác"
+      ]
+    }
+  ],
+  "recall": "Lấy vòng cấp 1 khác, đổi vai dẫn và cách dựng đỉnh so với lượt trước. Thử hai hướng, nộp bản chọn với sơ đồ nghe.",
+  "week": "Dùng một vòng có mã để làm demo cần kết sớm hơn thường lệ. So hai đường tới đỉnh khi không được thêm nguồn, kiểm người nghe vẫn nhận ra nét gốc và kết có chủ ý.",
+  "onward": "Đưa bản chọn vào danh sách ứng viên P07, giữ đường về vòng cấp 1 và phiên bản đã loại.",
+  "source": "Đối chiếu nguồn, hai bản dựng và sơ đồ nghe từ WAV trên máy.",
+  "review": "Hai cách phát triển phải khác tổ chức thời gian. Tách kiểm bản xuất, truy nguồn và cảm nhận người nghe.",
+  "version": 91
+}

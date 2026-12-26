@@ -1,0 +1,61 @@
+fl-arp|Trong Piano roll của FL, Arpeggiate để làm gì?|FL Studio Tools Arpeggiate chỉnh Range ở đâu?|Arpeggiator trong Piano roll rải các nốt như thế nào?
+fl-midi-export|Chia sẻ bản .mid của mình từ FL cho bạn thế nào?|Gửi .mid để người khác sửa nốt thì làm sao?|FL Studio lưu file MIDI thay vì thu âm kiểu gì?
+fl-convolver|FL có Convolver để nạp IR không?|Fruity Convolver dùng impulse response ở đâu?|Trong FL Studio mở Convolver để thử phòng khác sao?
+fl-cc-import|FL Studio nhập MIDI CC64 thế nào?|Realign events khi import MIDI CC làm gì?|Không xuất MIDI, muốn nhập pedal CC vào FL thì sao?
+fl-midi|Bật MIDI Input của bàn phím trong FL Studio ở đâu?|Kết nối đàn MIDI vào FL trong MIDI Settings ra sao?|Bật Enable ở input MIDI trong FL để làm gì?
+fl-velocity|Chỉnh velocity từng bước ở Graph Editor thế nào?|Kéo velocity trong Channel Rack FL Studio ở đâu?|Không đổi cao độ, chỉnh velocity trong Graph Editor sao?
+fl-quant|Start time trong Quantizer của FL có tác dụng gì?|FL Studio quantize vị trí bắt đầu các nốt ra sao?|Piano roll Quantize kéo onset về lưới bằng gì?
+fl-quant-tail|Leave duration của Quantizer nghĩa là gì?|Giữ độ dài nốt với Leave duration trong FL thế nào?|Quantizer note ends của FL có Leave duration để làm gì?
+fl-quant-zone|Sensitivity của Quantizer tác động đến nốt nào?|FL Quantizer window chỉnh Sensitivity để làm gì?|Trong Piano roll, Sensitivity khi quantize là sao?
+fl-automation|FL Studio tạo Automation Clip cho núm nào được?|Create automation clip trong FL ở đâu?|Làm automation clip để thông số đổi dần ra sao?
+fl-export|Xuất WAV từng kênh Mixer trong FL thế nào?|Split mixer tracks của FL có tác dụng gì?|FL Studio export stems tách kênh Mixer ở đâu?
+fl-render|Trong FL Studio render WAV cả bài hay chỉ Pattern?|FL Studio Song mode khi xuất WAV lấy độ dài nào?|Xuất cả bài bằng Song mode trong FL ra sao?
+fl-strum|Strum trong Piano roll chỉnh Start làm gì?|FL Studio rải lệch đầu hợp âm bằng Strum sao?|Không đổi nốt, Strum dịch thời điểm đánh thế nào?
+fl-random|Seed của Randomizer trong Piano roll là gì?|FL Studio Randomizer dùng lại Seed thế nào?|Piano roll Randomizer đổi Seed có gì khác?
+fl-levels|Scale Levels của Piano roll có Multiply để làm gì?|FL Studio Multiply trong Scale Levels đổi velocity ra sao?|Trong Piano roll Scale Levels tỉ lệ nhân ở đâu?
+fl-playlist|Tạo time marker trong Playlist như thế nào?|FL Studio có Time markers trên Playlist không?|Đặt mốc đoạn trong Playlist bằng time marker sao?
+fl-sampler|Envelope ADSR của Sampler trong FL dùng thế nào?|Sampler trong FL Studio chỉnh attack ở đâu?|Release trong ADSR của Sampler nghĩa là gì?
+fl-peq2|Fruity Parametric EQ 2 hiển thị phổ ở đâu?|FL Studio dùng Fruity Parametric EQ 2 thế nào?|Các dải trong Fruity Parametric EQ 2 để làm gì?
+fl-limiter|Fruity Limiter ở chế độ LIMIT có gì?|Trần tín hiệu trong Fruity Limiter chỉnh thế nào?|FL Studio dùng LIMIT trong Fruity Limiter ra sao?
+fl-patcher|Patcher trong FL nối plugin bằng Map thế nào?|Tab Map của Patcher dùng để làm gì?|Trong FL Studio thêm hiệu ứng vào Patcher ở đâu?
+fl-midiout|Port trong MIDI Out của FL hoạt động ra sao?|FL Studio gửi MIDI qua plugin MIDI Out thế nào?|Chọn cổng của MIDI Out ở đâu?
+live-utility|Ableton Live chỉnh Width trong Utility ở đâu?|Utility của Ableton Live dùng để làm gì?|Trong Ableton Live kiểm mono bằng Utility thế nào?
+fl-delay3|Fruity Delay 3 chỉnh thời gian trễ ở đâu?|Dùng Fruity Delay 3 trong FL Studio thế nào?|Feedback của Fruity Delay 3 thay đổi gì?
+fl-verb2|Fruity Reeverb 2 trong FL mô phỏng gì?|Fruity Reeverb 2 dùng thế nào cho người mới?|Decay của Fruity Reeverb 2 nghĩa là gì?
+fl-chorus|FL Studio dùng Fruity Chorus làm dày tiếng thế nào?|Fruity Chorus có vai trò gì?|Trong FL, chỉnh Fruity Chorus ở đâu?
+fl-flanger|Fruity Flanger trong FL Studio là gì?|Dùng Fruity Flanger cho hiệu ứng quét thế nào?|Fruity Flanger thay đổi tín hiệu ra sao?
+fl-phaser|Fruity Phaser hoạt động thế nào?|FL Studio dùng Fruity Phaser cho mục đích gì?|Fruity Phaser tạo hiệu ứng gì khi quét?
+fl-filter|Plugin Fruity Filter trong FL làm gì?|Fruity Filter chỉnh cutoff ra sao?|Fruity Filter có thể lọc tần số thế nào?
+fl-blood|Fruity Blood Overdrive có chức năng gì?|Trong FL Studio dùng Fruity Blood Overdrive ra sao?|Fruity Blood Overdrive làm tiếng méo thế nào?
+fl-waveshaper|Fruity WaveShaper chỉnh đường cong để làm gì?|FL dùng Fruity WaveShaper như thế nào?|Fruity WaveShaper biến đổi biên độ thế nào?
+fl-clipper|Fruity Soft Clipper trong FL là gì?|Fruity Soft Clipper làm gì với đỉnh tín hiệu?|Chỉnh threshold của Fruity Soft Clipper ở đâu?
+fl-maximus|Maximus trong FL Studio dùng để làm gì?|FL Studio nén nhiều dải bằng Maximus thế nào?|Trong Maximus của FL chia dải ra sao?
+fl-pitcher|Pitcher trong FL Studio chỉnh giọng thế nào?|Plugin Pitcher có nhiệm vụ gì?|Dùng Pitcher của FL ở đâu?
+fl-vocodex|Vocodex trong FL có vai trò gì?|FL Studio dùng Vocodex như thế nào?|Carrier trong Vocodex dùng làm gì?
+fl-slicex|Slicex trong FL Studio có tác dụng gì?|Dùng Slicex chia sample thế nào?|Trong FL Studio, Slicex có vùng cắt không?
+fl-tuner|FL Studio có Tuner để dò cao độ không?|Plugin Tuner của FL cho biết gì?|Đọc Tuner trong FL Studio thế nào?
+fl-sytrus|Sytrus trong FL dùng để tạo tiếng gì?|Operator của Sytrus trong FL Studio là gì?|FL Studio dùng Sytrus ra sao?
+fl-flex|FLEX trong FL Studio để làm gì?|Chọn preset trong FLEX như thế nào?|FL Studio dùng FLEX ở đâu?
+fl-harmor|Harmor trong FL Studio là gì?|Dùng Harmor của FL thế nào?|Harmor tạo âm bằng cách nào?
+fl-keys|FL Keys là nhạc cụ gì?|FL Studio dùng FL Keys thế nào?|Muốn thử piano bằng FL Keys thì làm sao?
+fl-fpc|Gán tiếng trống vào pad FPC ở đâu?|FPC trong FL Studio dùng cho trống ra sao?|Trong FL mở FPC để thử pad thế nào?
+mt-aabaform|AABA form lặp lại phần nào?|Cấu trúc AABA là gì trong nhạc?|Đoạn B trong AABA form khác gì?
+mt-circleoffifths|Circle of fifths sắp xếp thế nào?|Vòng tròn quãng năm dùng làm gì?|Đọc circle of fifths từ đâu?
+mt-triadsintroduction|Triad trong hòa âm là gì?|Hợp âm ba gồm những bậc gì?|Triads gồm mấy nốt khác nhau?
+mt-cadences|Cadence trong hòa âm là gì?|Cadences kết thúc câu nhạc ra sao?|Trong nhạc, cadence cho cảm giác gì?
+mt-passingtones|Passing tone nối hai nốt thế nào?|Passing tones là gì trong giai điệu?|Khi nào gọi một nốt là passing tone?
+mt-anticipation|Anticipation trong hòa âm là gì?|Anticipation đến trước chuyển hợp âm ra sao?|Nốt anticipation trong giai điệu xuất hiện lúc nào?
+mt-pedalpoint|Pedal point trong hòa âm nghĩa là gì?|Bass giữ nguyên ở pedal point để làm gì?|Pedal point kéo qua hợp âm ra sao?
+mt-harmonicrhythm|Harmonic rhythm là gì?|Harmonic rhythm đo tốc độ đổi hợp âm thế nào?|Thay đổi harmonic rhythm cho cảm giác gì?
+mt-suspension|Suspension trong hòa âm giải quyết thế nào?|Suspension trong giai điệu là gì?|Chuẩn bị suspension bằng nốt nào?
+mt-jazzchordbasics|Hợp âm D9 gồm các nốt nào?|Cmaj9 trong jazz có nốt gì?|G9 gồm những nốt gì trong hòa âm?
+-|Mix của mình đạt bao nhiêu LUFS?|Bản thu của tôi có bao nhiêu dBTP?|Nhạc của em clipping mấy lần?
+-|Track của mình bao nhiêu dBFS?|Bản thu của em có đỉnh bao nhiêu dB?|Bài của tôi có bass bao nhiêu Hz?
+-|FL Studio hay Ableton Live để export MIDI?|Quantize trong FL Studio hoặc Ableton Live ở đâu?|FL Studio hay Reaper để tạo Automation Clip?
+-|Trong FL Studio 2099 đổi mặc định velocity thế nào?|FL Studio 2038 có Quantizer mới không?|FL Studio 2041 xuất .mid ở đâu?
+-|FL Studio 2090 nhập MIDI bằng menu nào?|FL Studio 2077 có plugin Fruity Convolver không?|FL Studio 2040 mặc định sample rate bao nhiêu?
+-|Nhập .mid trong FL Studio hay Logic Pro?|Xuất audio bằng Cubase hoặc Ableton Live thế nào?|Dùng FL Studio hoặc Reaper bật MIDI ở đâu?
+-|Không có file, track của em bao nhiêu LUFS?|Không gửi âm thanh, mix của tôi mấy dBTP?|Bản thu của tôi có nhiễu ở bao nhiêu kHz?
+-|Mặc định của FL Studio 2088 là tempo bao nhiêu?|Trong FL Studio 2032 có dùng Arpeggiate được không?|FL Studio 2050 đổi phím tắt ở đâu?
+-|Chỉnh velocity trong FL Studio hay Ableton Live?|Cắt clip bằng Logic Pro hoặc FL Studio?|Tạo reverb trong Ableton Live hay FL Studio?
+-|Nhạc của tôi ở mức bao nhiêu LUFS?|Track của tôi có clipping mấy lần?|Bài của em bị ù ở bao nhiêu Hz?

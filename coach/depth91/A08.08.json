@@ -1,0 +1,106 @@
+{
+  "id": "A08.08",
+  "problem": "Mọi người gọi tên hai bản phối theo nhạc cụ nổi bật nhất. Nếu tắt cả hai tiếng ấy, bạn còn phân biệt được cách nền chuyển động không?",
+  "input": "Hai bản cùng giai điệu và tốc độ, có lớp đặc trưng tách riêng và ít nhất một đoạn bass đối thoại với câu chính.",
+  "alternative": "Chưa có hai bản thì mở hai hướng ở A08.04. Nếu chỉ có một tiếng, tách hai vai ra pattern và tắt vai dễ đoán nhất.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A08.04",
+      "why": "Đặt tên nhiệm vụ từng lớp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.07",
+      "why": "Kiểm chuyển động ở điều kiện nghe chung.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tắt lớp nổi, bạn còn dự đoán được chỗ bass sẽ đáp hay chỉ nghe bản nào thiếu nhiều tiếng hơn?",
+  "explain": "Một âm sắc nổi có thể kéo sự chú ý khỏi nhịp nền. Rút nó là phép thử xem khác biệt nằm trong quan hệ giữa các lớp hay trong một nguồn duy nhất.",
+  "principles": [
+    "Đối chiếu cách hai bản dùng cùng khoảng trống. Bass có thể dừng cùng lead hoặc tiếp tục dẫn qua khe.",
+    "Mute có thể làm đổi mức nén nếu lớp đó kích bộ nén chung. Cần nghe xem cả nền có phồng lên cùng lúc không."
+  ],
+  "example": "Bỏ tiếng gõ đặc trưng, hai phiên bản bỗng đều để trống sau cùng một chữ. Người phối cho bass ở một bản đi qua khe, giữ bản kia nghỉ. Nếu gõ lại hai đường khác nhau khi chưa trả tiếng gõ, đã có một dấu thứ hai.",
+  "exception": "Nếu ý đồ chính là phô màu một nhạc cụ độc tấu, mất bản sắc khi tắt nó là điều dự kiến. Ghi sự phụ thuộc này trước khi quyết định viết thêm.",
+  "steps": [
+    {
+      "action": "Lưu bản thử, phát cả hai từ cùng mốc. Chọn lớp dễ gọi tên nhất mỗi bên, mute riêng track đó. Nghe xem các lớp khác còn nguyên.",
+      "check": "Vẫn chỉ ra được lead và bass ở cả hai phía.",
+      "undo": "Nếu track chứa cả lớp khác, tách clip trước khi tắt. Nếu bus đổi độ nén, so thêm bản bỏ xử lý chung ở cả hai."
+    },
+    {
+      "action": "Gõ vị trí bass so với khe của lead trên từng nền còn lại. Ở một bản sao thay cách trống nhường bass, giữ nguyên âm sắc.",
+      "check": "Khi chưa trả lớp nổi, có thể mô tả khác biệt bằng thời điểm và khoảng kéo.",
+      "undo": "Nếu chỉ khác độ lớn, cân lại và ghi nơi hai bên cùng ngắt."
+    }
+  ],
+  "checkpoint": "Khi trả tiếng nổi vào, dấu thứ hai có còn giúp phân biệt hay gây hai lời đáp cùng lúc?",
+  "compare": "Xuất A và B đã rút lớp, cân mức và thử xáo thứ tự. So lại với hai bản đủ lớp trong DAW. Chỉ giữ sửa đổi khi cả đoạn đủ lớp còn đúng trọng tâm.",
+  "vary": "Thay vì rút tiếng cao, rút lớp trầm dễ nhận và kiểm đường nhấn của nhóm còn lại.",
+  "problems": [
+    {
+      "sign": "Cả nền dâng khi mute",
+      "test": "Quan sát mức giảm của bộ nén bus trước và sau khi tắt tiếng.",
+      "remedy": "Kiểm bản sao không qua bộ nén ở cả hai bên, tách kết quả này khỏi thay đổi nhịp."
+    },
+    {
+      "sign": "Sau khi trả lớp nghe quá chật",
+      "test": "Chỉ phát tiếng vừa trả với lớp mới viết lại qua khe.",
+      "remedy": "Giữ một câu đáp chính, cắt bớt phần trùng rồi thử rút lần nữa."
+    }
+  ],
+  "hints": [
+    "Khoảng nào cùng trống ở hai bên?",
+    "Gõ một tay lead, tay kia bass.",
+    "Bỏ một cú đang trùng ở một phía, nghe từ trước khoảng trống."
+  ],
+  "assignment": "Đổi cách trống và bass chia khe ở một trong hai phiên bản của bạn để khi bỏ tiếng dễ đoán nhất, người nghe còn một dấu về chuyển động. Kiểm cả khi trả lại tiếng.",
+  "output": "Nộp hai WAV cùng đoạn đã rút lớp và giữ bản đầy đủ trên máy để đối chứng.",
+  "evidence": [
+    "Nguồn bị rút và ảnh hưởng ngoài ý muốn",
+    "Dấu còn lại trước và sau thay đổi",
+    "Kết quả trả nguồn vào"
+  ],
+  "marker": "Mốc nghe · nhịp trống hoặc bass đi qua khe của lead",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự biết thứ tự phát có thể giúp đoán. Thử nghiệm này chưa đo mức nhận diện thể loại của người khác.",
+  "recheck": "Nghe lại hôm sau khi giấu track, gõ hai vai rồi mở cả nhóm để kiểm.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Mô tả phần còn lại",
+      "levels": [
+        "Chỉ kể tên tiếng bị tắt",
+        "Nghe bản nào thưa hơn",
+        "Chỉ đúng quan hệ nhịp khác nhau sau khi rút",
+        "Lặp lại với vai dễ đoán khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Xử lý khi trả lớp",
+      "levels": [
+        "Không thử trả lớp",
+        "Thấy điểm chật",
+        "Tách nguyên nhân và sửa mà dấu thứ hai vẫn còn",
+        "Tự xác định lúc cần chấp nhận phụ thuộc âm sắc"
+      ]
+    }
+  ],
+  "recall": "Lấy một cặp đoạn chuyển khác, rút lớp báo chuyển nổi nhất rồi đổi cách nền nhả trước đoạn mới. Kiểm lúc trả lớp.",
+  "week": "Chọn một hướng phối mới không dùng nhạc cụ thường được dự đoán. So với bản cũ đã bỏ tiếng ấy rồi thử thêm lại trên bản sao.",
+  "onward": "A08.09 xét trường hợp ngược lại khi ngay cả câu gốc cũng không còn nhận ra.",
+  "source": "Hai phiên bản do bạn phối, ghi track và chuỗi xử lý đã tạm bỏ. Không lấy stem ngoài.",
+  "review": "Tách phép thử rút lớp khỏi việc tăng giảm nén vô tình, tránh suy đoán nhãn thể loại từ một nhạc cụ.",
+  "version": 91
+}

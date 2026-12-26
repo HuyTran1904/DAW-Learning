@@ -1,0 +1,112 @@
+{
+  "id": "A03.05",
+  "problem": "Bạn muốn điểm nhấn băng qua đầu ô nhưng bản lặp cứ gãy ở mỗi vạch. Có phải đổi số chỉ nhịp mới làm được?",
+  "input": "Nền 4/4 của bạn có mốc ô rõ, một bè có thể đổi trọng âm, vùng đủ dài để nhóm trở về.",
+  "alternative": "Không có bộ gõ riêng, dùng một tiếng trong Piano roll có đáp ứng lực đánh. Tập đếm trên giấy trước khi xuất hai bản.",
+  "minutes": [
+    5,
+    13,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.04",
+      "why": "Tìm khoảng chung nhỏ nhất giữa hai chu kỳ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.02",
+      "why": "Làm rõ nhấn bằng lực đánh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nhóm dài ba đơn vị và ô dài tám đơn vị cùng cỡ thì qua mấy ô điểm đầu nhóm mới trùng đầu ô lần kế?",
+  "explain": "Trọng âm là nơi tai nhận sức nặng. Đặt nó theo nhóm không chia hết độ dài ô sẽ làm nó đi qua các vị trí khác nhau trong ô dù tempo đứng yên.",
+  "principles": [
+    "Lấy bội chung nhỏ nhất của độ dài nhóm và ô sau khi quy về cùng đơn vị. Đó là độ dài tới lần cùng bắt đầu kế tiếp nếu cùng xuất phát và không đặt lại giữa đường.",
+    "Ở đây cả hai lớp dùng cùng lưới nhỏ, khác cách nhóm. A03.04 lại chia cùng một khoảng thành hai số phần khác nhau."
+  ],
+  "example": "Với nhóm ba và ô tám, bội chung nhỏ nhất là 24 đơn vị, tức ba ô hay tám nhóm. Cuối ô đầu mới đi qua hai đơn vị của nhóm thứ ba. Lặp lại từ đầu ngay lúc ấy làm mất đơn vị còn lại của nhóm.",
+  "exception": "Một cú ngắt để trao chỗ cho lời có thể đáng giá hơn việc về đúng chu kỳ. Khi phá quy luật hãy chỉ ra điểm đáng lẽ gặp và điểm thực sự trở lại.",
+  "steps": [
+    {
+      "action": "Chọn đơn vị nhỏ đang có trong nền. Vẽ vạch ô và biên nhóm khác độ dài, dự báo vị trí đầu nhóm ở ô sau và điểm hội.",
+      "check": "Có phép tính theo cùng đơn vị.",
+      "undo": "Nếu hai lớp trùng lại mỗi ô, thử độ dài nhóm mà độ dài ô không chia hết cho nó."
+    },
+    {
+      "action": "Trong Playlist kéo vùng làm việc qua đủ số ô. Viết nhấn trên một pattern độc lập dài đủ chu kỳ, giữ nền cố định. So với lặp một ô.",
+      "check": "Nghe được nhấn đi qua vạch khi mẫu dài chơi.",
+      "undo": "Kiểm mép clip và vị trí đầu phát, tránh khởi động lại nhóm khi tua."
+    },
+    {
+      "action": "Tạo phương án ngắt ở một dấu chuyển đoạn tự chọn. Trả phần trước và sau vào cùng vùng xuất.",
+      "check": "Gõ được đầu ô của nền ở cả hai phương án.",
+      "undo": "Bớt trọng lượng nhấn phụ nếu nó che hẳn trục đang cần."
+    }
+  ],
+  "checkpoint": "Khi nhấn chính rơi sang chỗ mới, bằng chứng nào cho thấy tempo vẫn giữ?",
+  "compare": "So liên tục và ngắt có chủ đích ở mức tương đương, nghe từ một ô trước chỗ rẽ. Dừng khi phân biệt được cái giá của việc mất đà với lợi ích vào đoạn.",
+  "vary": "Thay đổi độ dài nhóm nhưng giữ nguyên số ô nghe thử. Nếu chưa hết chu kỳ, ghi điểm gặp dự kiến ngoài vùng.",
+  "problems": [
+    {
+      "sign": "Nhấn luôn về đầu mỗi ô",
+      "test": "So độ dài pattern và vùng lặp phát.",
+      "remedy": "Mở rộng cả hai qua điểm hội, kiểm riêng lần qua vạch đầu."
+    },
+    {
+      "sign": "Bị cuốn sang đếm theo nhóm",
+      "test": "Tắt bè nhóm rồi gõ nền, bật lại khi đang đếm.",
+      "remedy": "Giảm một lớp tranh mốc hoặc để lộ một phần đầu ô rồi thử lại."
+    }
+  ],
+  "hints": [
+    "Hai độ dài có cùng đơn vị chưa?",
+    "Mốc hội đầu tiên chia hết cho hai số nào?",
+    "Thử viết nhiều vạch ô liền nhau trước khi khoanh nhóm."
+  ],
+  "assignment": "Thiết kế hai đường nhấn vượt ô cho cùng đoạn chuyển 4/4. Một đường giữ quy luật, đường kia tự chọn lúc phá và cách nhập lại. Dùng cùng nền, tự giới hạn số lớp và bảo vệ lựa chọn theo câu nhạc.",
+  "output": "Xuất cặp WAV cùng vùng đi qua dấu rẽ. Đính kèm vị trí bản nháp dài và phép tính.",
+  "evidence": [
+    "Đơn vị, hai độ dài và điểm hội",
+    "Ràng buộc lớp và cách phá nhóm",
+    "Tổn thất, lợi ích và nơi lấy lại trục"
+  ],
+  "marker": "Mốc nghe · vạch đầu tiên nhấn đi qua và điểm nhập sau thay đổi",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phép tính dự báo vị trí lặp nếu tuân thủ quy tắc. Nó không chứng minh người nghe nhận được trọng âm.",
+  "recheck": "Gõ ô khi nghe một bản không nhìn màn hình. Đổi thứ tự rồi thử chỉ vào vị trí hai cách tách nhau.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dự báo điểm hội",
+      "levels": [
+        "Nhầm số ô với số nhóm",
+        "Theo được vạch đầu",
+        "Tính đúng điểm hội và xác nhận trong bản dài",
+        "Đổi đơn vị hoặc độ dài nhóm vẫn dự báo được"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn lúc phá nhấn",
+      "levels": [
+        "Ngắt do cắt clip thiếu",
+        "Có lần ngắt nhưng chưa thử bản liền",
+        "So hai hướng, bảo vệ cách vào đoạn và giới hạn lớp",
+        "Dời ranh giới, thiết kế lại đầu vào mà không mất trục"
+      ]
+    }
+  ],
+  "recall": "Đổi độ dài nhóm trên nền khác. Làm hai bản liền và ngắt, thử cho nhóm bắt đầu ngay ở đầu một ô mới.",
+  "week": "Nhận một đoạn chuyển có câu lấy đà dài của chính bạn. Đặt hai hướng nhấn và giải thích việc giữ hoặc hoãn điểm hội qua ranh giới.",
+  "onward": "A03.06 thử thay chính chiều dài ô khi câu nhạc không vừa.",
+  "source": "Bảng nhóm nhấn của người học và phép tính bội chung.",
+  "review": "Kiểm nhấn có đang vượt ô thật hay chỉ biến mất ở cuối clip. Không thưởng điểm cho chu kỳ dài hơn.",
+  "version": 91,
+  "creation": "Chọn chu kỳ, giới hạn lớp và nơi phá nhóm vượt ô. So đường liên tục với cách ngắt do người học tự thiết kế, dự báo lúc nhập lại."
+}

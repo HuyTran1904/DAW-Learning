@@ -1,0 +1,107 @@
+{
+  "id": "I02.02",
+  "problem": "Bạn có thể đánh theo khi mở cả project nhưng nếu bắt đầu giữa bài lại lệch nền một ô. Hãy làm bản dẫn đủ để quay lại đúng chỗ.",
+  "input": "Một câu của bạn có nhịp, số ô đã kiểm, phần dẫn và đệm riêng. Giấy hoặc sổ ghi ký hiệu. Đếm từ phách mạnh đã xác định.",
+  "alternative": "Không đọc khuông thành thạo, làm bảng theo ô với tên nốt chính, trường độ hoặc lời gợi nhịp của riêng bạn. Ghi rõ là bản ghi rút gọn.",
+  "minutes": [
+    5,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.01",
+      "why": "Tìm gốc và các thành phần hợp âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.08",
+      "why": "Đánh dấu lúc nền đổi dù nhịp gõ giữ nguyên.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một ký hiệu hợp âm đặt trên đầu ô có bắt buộc mọi nốt phải đánh cùng lúc ở đúng âm vực của bản gốc không?",
+  "explain": "Không. Nó cho biết hòa âm ở đó. Trừ chỉ dẫn cụ thể, cách trải, nhịp đệm và phân tay là lựa chọn của người chơi.",
+  "principles": [
+    "Lead sheet là bản dẫn gồm đường giai điệu theo thời gian và ký hiệu hòa âm, có thể có lời và dấu hình thức. Đọc vị trí ký hiệu so với phách để biết lúc đổi. Một ô có thể có nhiều lần đổi hoặc không đổi.",
+    "Đoạn lấy đà nằm trước phách đầu ô đầy đủ. Nếu tính nó là một ô trọn mà không ghi rõ cách đánh số, mốc vào giữa bài có thể lệch. Ghi cả vị trí trong Playlist lẫn số ô âm nhạc của bản dẫn."
+  ],
+  "example": "Một câu có phần lấy đà, lần đổi thứ hai nằm giữa ô. Khi đọc từ giữa, bạn đổi ngay trên phách đầu vì chỉ ghi tên theo hàng. Bổ sung số phách và dấu lấy đà, thử đọc lại khi tắt đệm. Nếu khớp cả câu sau, giữ cách ghi mới.",
+  "exception": "Với phần mở tự do chưa có nhịp ổn định, ép mọi âm vào ô đều có thể gây sai. Đánh dấu tín hiệu vào nhịp và chỉ đánh số ô từ đó.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe từ trước câu, đếm thành tiếng và tìm phách đầu của ô đầy đủ. Đối chiếu với lưới, ghi phần lấy đà riêng.",
+      "check": "Chỉ được vị trí ô đầu của bản dẫn trong project và chỗ cần phát sớm.",
+      "undo": "Nếu nhấn dẫn làm nhầm phách mạnh, tạm nghe cùng nhịp đệm và đếm qua hai ô."
+    },
+    {
+      "action": "Ghi đường chính của bạn, ký hiệu nền và từng mốc đổi theo ô, phách. Tắt đệm cũ, thử đọc từ một ô giữa bằng phím hoặc nhập trên kênh mới.",
+      "check": "Vào đúng giai điệu và biết nền nào đang còn hiệu lực.",
+      "undo": "Nếu ô bắt đầu không có ký hiệu, lần ngược tới lần đổi gần nhất và ghi lời nhắc."
+    },
+    {
+      "action": "So với bản gốc khi nghe riêng từng đệm cùng câu dẫn, kiểm một chỗ nghỉ và lần đổi sau nó.",
+      "check": "Chỉ khác cách xếp có chủ ý, không trượt mốc theo thời gian.",
+      "undo": "Nếu lệch dần, kiểm số phách mỗi ô và lần đổi nhịp trước khi sửa nốt."
+    }
+  ],
+  "checkpoint": "Từ một ô không có ký hiệu mới, bạn biết đánh gì bằng cách nào? Hãy tìm dấu gần nhất còn hiệu lực.",
+  "compare": "Đọc từ đầu rồi từ giữa khi ẩn phần đệm. So lớp đỡ câu và mốc đổi, không coi khác voicing, tức cách xếp nốt, là lỗi nếu đề cho phép.",
+  "vary": "Giữ nguyên bản dẫn, chọn cách đệm thưa hơn để người mới dễ xác định mốc vào.",
+  "problems": [
+    {
+      "sign": "Lệch đều một ô",
+      "test": "Đặt cạnh nhau mốc phách đầu trên giấy và lúc nhịp ổn định trong Playlist.",
+      "remedy": "Sửa quy ước đếm phần lấy đà rồi thử vào từ hai vị trí."
+    },
+    {
+      "sign": "Không nghe khác khi đọc sai",
+      "test": "Tắt lead, chơi riêng hai nền tại mốc nghi rồi thêm lại lead.",
+      "remedy": "Nếu cùng nhóm âm được giữ qua biên, chọn thêm một mốc đổi thật để kiểm khả năng đọc."
+    }
+  ],
+  "hints": [
+    "Bạn tính từ âm đầu nghe thấy hay phách đầu ô đầy đủ?",
+    "Giấu đệm cũ, đọc nền tại một ô không có lần đổi mới.",
+    "Ghi lại ô đầy đủ đầu tiên và phách của từng ký hiệu, bắt đầu từ một ô trước chỗ lệch."
+  ],
+  "assignment": "Tự ghi bản dẫn cho đoạn của bạn rồi dùng nó để vào lại từ giữa khi giấu phần đệm cũ. Kiểm lúc nền đổi và phân biệt lựa chọn cá nhân với lỗi đọc.",
+  "output": "Lưu bản dẫn cạnh project, kèm mã phiên bản và bản thử đọc lại hoặc ghi chú đối chiếu.",
+  "evidence": [
+    "Ô nhạc so với Playlist, cách ghi lấy đà và mốc đổi",
+    "Điểm vào giữa, kết quả đọc và phần tự chọn khi đệm"
+  ],
+  "marker": "Mốc nghe · lúc vào giữa và lần nền thay kế tiếp",
+  "media": "optional",
+  "required": [],
+  "limit": "Bản ghi theo ô rút gọn có thể thiếu cao độ hoặc trường độ chi tiết. Tự nhớ bài không chứng minh người khác đọc được.",
+  "recheck": "Sau khi nghỉ, chọn một mốc không phải đầu câu và ghi dự đoán trước khi mở đệm cũ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Định vị trên bản dẫn",
+      "levels": [
+        "Chỉ có tên hợp âm",
+        "Có số ô",
+        "Đối chiếu phách đổi, lấy đà và ô đầu",
+        "Tìm được nền tiếp diễn ở ô không ghi mới"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Đọc lại từ giữa",
+      "levels": [
+        "Chỉ bật theo gốc",
+        "Đọc từ đầu",
+        "Vào đúng giữa và kiểm lần đổi sau",
+        "Tìm lệch do quy ước đếm thay vì sửa nốt đúng"
+      ]
+    }
+  ],
+  "recall": "Dùng đoạn khác có hai lần đổi trong một ô. Làm bản dẫn và thử từ giữa khi không xem nốt đệm đã viết.",
+  "week": "Làm bản dẫn cho phần mở tự do đi vào nhịp đều. Kiểm tín hiệu vào và hai mốc đọc lại ở phần đều với cách đệm khác.",
+  "onward": "Đem bản dẫn có mốc rõ vào thử đệm cùng một đường bass riêng ở I02.03.",
+  "source": "Ký hiệu hợp âm theo Open Music Theory, kiểm điểm đổi theo sơ đồ phách của đoạn tự làm.",
+  "review": "Bản dẫn giữ thông tin cần thiết để vào đúng. Không đòi tái hiện mọi nốt đệm cũ.",
+  "version": 91
+}

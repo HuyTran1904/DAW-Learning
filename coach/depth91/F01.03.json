@@ -1,0 +1,106 @@
+{
+  "id": "F01.03",
+  "problem": "Bạn thêm tiếng giữa phách rồi vô tình tăng tốc. Chia đôi một phách, sau đó thử chia ba để nhận ra hai cách chuyển động.",
+  "input": "Metronome chậm đủ để nói ba âm tiết trong một phách. Chân giữ số đếm, tay chạm các phần nhỏ.",
+  "alternative": "Có thể chỉ đọc số và tiếng đệm. Dùng thước Piano roll để kiểm khoảng cách, không cần nhập nốt hoặc ghi âm.",
+  "minutes": [
+    5,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.06",
+      "why": "Biết ranh giới phách và ô.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.01",
+      "why": "Giữ mốc liên tục.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ở cùng BPM, chia một phách thành ba phần đều có làm phách sau đến muộn hơn chia đôi không?",
+  "explain": "Không. Khoảng giữa hai click giữ nguyên. Ba phần chiếm cùng quãng thời gian nên mỗi phần ngắn hơn. Chia ba một phách cũng không tự đổi nhịp 4/4 thành 3/4.",
+  "principles": [
+    "Khoảng từ click tới click kế là một phách trong bài. Khi chia đôi, tiếng ‘và’ đặt chính giữa. Khi chia ba đều, hai tiếng đệm đặt ở một phần ba và hai phần ba khoảng đó.",
+    "Những chữ có số trùng mốc lớn. Khi tay bỏ gõ trên số và chỉ gõ tiếng đệm, mốc vẫn chạy trong đầu. Nếu tay lôi chân theo, hãy tách riêng từng bộ phận trước."
+  ],
+  "example": "Tiếng ‘và’ sát số sau khiến câu nghe như nhảy cóc. Đoán nửa đầu dài quá. Gõ hai nửa nhỏ bằng nhau giữa mỗi lần chân chạm, rồi chỉ giữ tiếng giữa. Nếu chân vẫn rơi đúng click, giữ cách đọc đó.",
+  "exception": "Trong một cách nhún có chủ ý, hai phần có thể dài ngắn khác nhau. Chỉ sửa về giữa khi mục tiêu là chia đôi đều, không dùng bài này để ép mọi nhịp giống nhau.",
+  "steps": [
+    {
+      "action": "Trong FL bật click chậm. Đọc số trên click và ‘và’ ở giữa. Chạm tay ở cả hai, lượt sau chỉ chạm ở ‘và’.",
+      "check": "Số đọc tiếp theo gặp đúng click, tiếng giữa không dính hai bên.",
+      "undo": "Nếu bị dồn, trên thước Piano roll tìm điểm giữa hai phách liền nhau, đọc lại chậm hơn."
+    },
+    {
+      "action": "Giữ nguyên tốc độ. Đọc số và hai tiếng đệm cách đều trong một phách, rồi trở lại chia đôi ở phách kế.",
+      "check": "Chân không tăng tốc. Hai tiếng đệm nằm trong phách, không đẩy số tiếp ra sau.",
+      "undo": "Nếu nói ba phần bị vấp, dừng rồi chọn tốc độ chậm hơn cho cả hai phép. Không đổi BPM lúc chuyển."
+    }
+  ],
+  "checkpoint": "Có bao nhiêu khoảng đều từ số này tới số kế? Đừng tính tiếng số kế hai lần. Nếu nhầm, chỉ vào vạch đầu và cuối rồi đặt tiếng giữa.",
+  "compare": "Giữ một tốc độ cho cả lượt và so số chạm chân trước, trong và sau khi chia. Dừng khi đổi cách chia mà không mất phách chính.",
+  "vary": "Đổi vai tay và chân. Tay giữ phách theo click, miệng đọc đều các phần nhỏ. Chọn một phách để ngừng đọc nhưng vẫn đếm thầm. Khi đọc lại, số đầu có gặp tay không? Thử bỏ tiếng ở chỗ khác để phân biệt mất mốc trong khoảng im với vấp khi phát âm.",
+  "problems": [
+    {
+      "sign": "Tiếng giữa sát số sau",
+      "test": "Nghe riêng khoảng từ số đến tiếng đệm và từ đệm về số.",
+      "remedy": "Kéo đều cách phát âm, giảm tốc cho cả lượt rồi thử bỏ chạm ở số. Không kéo riêng phách sau."
+    },
+    {
+      "sign": "Chia ba làm lạc ô",
+      "test": "Đếm chân bốn số trong khi chỉ đọc ba âm tiết ở một khoảng.",
+      "remedy": "Trở về nói số trên click, thử từng phách rồi ghép. Đừng đổi số chỉ nhịp."
+    },
+    {
+      "sign": "Không nghe được khác nhau",
+      "test": "Chỉ chạm tiếng nằm giữa các click. Đếm còn một hay hai tiếng phụ.",
+      "remedy": "Làm chậm, dùng hai âm tiết rõ khác nhau, kiểm lại khi bỏ hình. Chưa chắc thì ghi chỗ nhầm."
+    }
+  ],
+  "hints": [
+    "Chân có đổi tốc độ theo tay không?",
+    "Gõ riêng những tiếng nằm giữa hai click, đếm số tiếng còn lại.",
+    "Đọc số đúng click, chia đều bằng một tiếng đệm rồi hai tiếng đệm. Giữ số sau khớp click."
+  ],
+  "assignment": "Chuyển giữa phách không chia và phách chia đôi. Làm một lượt đối chiếu chia ba. Chỉ ra cách nào dễ mất mốc và điều bạn sửa.",
+  "output": "Lưu ghi chú tốc độ, vị trí chuyển, số phần và kết quả lúc trở lại.",
+  "evidence": [
+    "Phách chọn chia đôi, lượt thử chia ba và tình trạng chân khi đổi"
+  ],
+  "marker": "Mốc nghe · số đếm đầu sau lần chuyển",
+  "required": [],
+  "media": "none",
+  "limit": "Không đo khoảng thời gian từng tiếng đệm. Gõ đúng số lần chưa chứng minh chia đều.",
+  "recheck": "Bỏ gõ ở số rồi nghe vị trí tiếng phụ so với hai click bao quanh.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chia đều",
+      "levels": [
+        "Đổi tốc độ theo số tiếng",
+        "Chia đôi được khi nhìn",
+        "Chuyển chia đôi và giữ click kế",
+        "Thử chia ba rồi về hai không đổi chân"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Đọc số phần",
+      "levels": [
+        "Nhầm chia ba với ô ba phách",
+        "Đếm được tiếng giữa",
+        "Giải thích khoảng chung và số chia",
+        "Phân biệt lệch vô tình với kiểu nhún chủ ý"
+      ]
+    }
+  ],
+  "recall": "Dùng tốc độ khác, chỉ gõ phần giữa ở nửa đầu lượt rồi trở lại phách chính. Nhận xét điểm chuyển.",
+  "week": "Câu mới của bạn có hai đoạn cùng tempo nhưng mật độ khác. Kiểm xem nên đổi cách chia hay thực sự đổi tốc độ và bảo vệ lựa chọn.",
+  "onward": "Giữ các mốc nhỏ trong đầu dù tay nghỉ tại F01.04.",
+  "source": "Bài tập chia phách đều trong 4/4, không yêu cầu tệp nhạc.",
+  "review": "Ba phần trong phách dễ bị nhầm thành ba phách trong ô. Cố định chân rồi so số tiếng còn giữa hai click.",
+  "version": 91
+}

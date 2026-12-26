@@ -1,0 +1,109 @@
+{
+  "id": "R05.04",
+  "problem": "Ba bài theo thứ tự tăng tempo vẫn khiến đoạn giữa hụt đà. Có phải bài nhanh nhất nên đứng cuối, hay chính cách bài trước rời đi mới quyết định cảm giác đến đích?",
+  "input": "Ba WAV riêng được chọn ở R05.02, ghi độ dài gốc và một dấu để xác nhận không bị kéo tốc độ khi nhập.",
+  "alternative": "Nếu máy không tải được ba dự án lớn, dùng bản stereo đã xuất. Có thể luyện bằng đoạn đầu cuối, nhưng cần nghe trọn để chốt hành trình.",
+  "minutes": [
+    4,
+    12,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.01",
+      "why": "Viết ý định cho cả bộ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R05.03",
+      "why": "Theo chi tiết trở lại.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.01",
+      "why": "Xác định điểm tới trong từng bài.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một bài chậm vào ngay với lớp dày và giọng cao có thể tiếp sức tốt hơn bài nhanh mở bằng khoảng im trong hoàn cảnh nào?",
+  "explain": "Năng lượng cảm nhận thay đổi theo mật độ, âm vực, sức nhấn, ý nghĩa và độ dài chờ. Phải xét cả phần cuối bài đi trước và phần đầu bài đến sau.",
+  "principles": [
+    "Vẽ đường đi qua ba vai. Viết điều người nghe sẽ chờ sau mỗi lần kết, rồi so với điều bài tiếp theo đưa ra.",
+    "Giữ nguyên các tệp và khoảng nối khi thử đổi thứ tự. Chỉ thử đổi độ dài khe sau đó để tách lỗi thứ tự khỏi lỗi khoảng cách."
+  ],
+  "example": "Ví dụ bài nhanh bắt đầu rất thưa. Đặt sau kết tan dần, cả hai tạo hai lần nghỉ liền. Thay bằng bài chậm vào thẳng câu hỏi giữ được tò mò. Nếu vẫn muốn khoảng lặng lớn, thứ tự trước lại đáng thử.",
+  "exception": "Bước hụt có thể là điểm để nghe lại ý cũ. Nếu chủ đích cần khoảng lùi trước lần kết, đừng sửa chỉ vì đồ thị đi xuống.",
+  "steps": [
+    {
+      "action": "Đặt ba bản trên Playlist theo thứ tự đầu, tắt các đường xử lý ngoài dự kiến. Kiểm độ dài, không co giãn. Ghi ở hai chỗ nối nét vừa dứt và nét đầu tiên nghe tiếp.",
+      "check": "Thời gian phát từng tệp đúng với nguồn và không bị chồng vô tình.",
+      "undo": "Nếu clip khớp theo tempo dự án thay vì tốc độ gốc, nhập lại với thời gian gốc rồi so độ dài."
+    },
+    {
+      "action": "Lưu danh sách thứ hai với thứ tự khác. Giữ mức từng bản và cùng quy tắc khoảng nghỉ. Nghe xuyên hai mối nối rồi phát toàn bộ ở mức thiết bị cố định.",
+      "check": "Mỗi tuyến có lý do cho vai mở và kết, cùng chỗ muốn nghỉ đầu tiên.",
+      "undo": "Nếu khác biệt do khoảng trống nằm sẵn trong tệp, ghi số thời gian thực và thử riêng biến khoảng cách."
+    }
+  ],
+  "checkpoint": "Nếu chỉ cần rút khe để giải quyết chỗ chùng, lý do đổi vị trí bài giữa còn đứng vững không?",
+  "compare": "So hai thứ tự không nhìn tiêu đề. Ở tuyến yếu hơn thử thay riêng một khoảng nghỉ, nghe lại và chọn theo hành trình đã viết. Đánh dấu nếu chưa nghe hết.",
+  "vary": "Đặt điều kiện bài cuối không phải bài mạnh nhất. Tìm chi tiết khiến người nghe vẫn nhận ra đây là lời kết.",
+  "problems": [
+    {
+      "sign": "Bài giữa như mở lại từ đầu",
+      "test": "Nghe từ câu cuối trước nó, đo khoảng tới lần có ý chính tiếp theo.",
+      "remedy": "So chuyển chỗ bài với rút khe trên bản phụ. Giữ cách phục vụ mục đích nghỉ đã đặt."
+    },
+    {
+      "sign": "Không phân biệt được hai hành trình",
+      "test": "Ghi bằng động từ việc từng bài làm và nghe thử khi bỏ tiêu đề.",
+      "remedy": "Nếu hai bài cùng chức năng, thay nhiệm vụ bài cuối hoặc xét lại ứng viên, không tăng âm lượng để tạo đỉnh giả."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe chờ gì sau bài đầu?",
+    "Nơi hụt xảy ra trước hay sau khi bài mới phát?",
+    "Thử giữ vị trí nhưng đổi một khe, rồi trả khe và đổi vị trí."
+  ],
+  "assignment": "Thiết kế hai thứ tự có hành trình năng lượng khác nhau cho ba bài. Giữ bản và mức, giải thích hai điểm nối của mỗi hướng và nhiệm vụ kết. Thử riêng một thay đổi khoảng nghỉ rồi chọn.",
+  "output": "Lưu hai danh sách, bảng bốn điểm nối và lý do đặt bài cuối. Ghi thời lượng thực đã nghe.",
+  "evidence": [
+    "Hai thứ tự và mục tiêu từng tuyến",
+    "Bốn lần chuyển và dấu năng lượng ngoài tempo",
+    "Thử một khe, thời lượng nghe và lý do chọn kết"
+  ],
+  "marker": "Mốc nghe · cặp đuôi và đầu khiến bạn cân nhắc đổi thứ tự",
+  "media": "none",
+  "required": [],
+  "limit": "Cảm giác đà của một người có thể thay đổi theo thứ tự thử. Nghe trích đoạn chưa kiểm được mệt tai trên toàn bộ EP.",
+  "recheck": "Ngày khác phát tuyến thứ hai trước, giữ mức cũ và ghi lần muốn nghỉ trước khi đọc ghi chú.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe xuyên ranh giới",
+      "levels": [
+        "Chỉ xếp BPM",
+        "Nêu cảm giác từng bài",
+        "Giải thích đuôi và đầu qua bốn lần chuyển",
+        "Phân biệt hụt do khoảng cách với vai bài"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Tổ chức đường năng lượng",
+      "levels": [
+        "Chỉ có một danh sách",
+        "Đổi chỗ chưa đổi mục đích",
+        "Hai tuyến hợp lý có vai kết và căn cứ chọn",
+        "Bảo vệ được bài kết nhẹ trong một ý đồ khác"
+      ]
+    }
+  ],
+  "recall": "Buộc giữ bài mở, thiết kế hai cách đi tới kết khác nhau và thử riêng một khoảng im. Ghi khi nào muốn nghe tiếp.",
+  "week": "Lấy bộ ba khác, thử hai tuyến đều mở bằng bài lặng nhất. Thiết kế bước sang phần mạnh, kiểm cả hai mối nối và giải thích vị trí kết.",
+  "onward": "R05.05 giữ thứ tự đã chọn rồi đo phần khoảng nghỉ thật do tệp và trình phát tạo ra.",
+  "source": "Ba WAV thuộc các tác phẩm độc lập của bạn. Ghi mã thay cho tựa thật nếu cần riêng tư.",
+  "review": "Chấm quyết định tổ chức theo mạch nghe với hai biến được tách riêng. Không mặc định kết phải là cực đại.",
+  "version": 91,
+  "creation": "Tự dựng hai hành trình năng lượng từ ba tác phẩm, tách tác dụng thứ tự khỏi khe nghỉ và bảo vệ vai kết qua cả bốn điểm nối."
+}

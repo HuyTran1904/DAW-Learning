@@ -1,0 +1,111 @@
+.work10 nav,
+.stageTools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.self .work10 label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+.self .work10 select,
+.self .work10 button,
+.self .savebar button {
+  margin: 0;
+  display: inline-flex;
+  width: auto;
+  min-height: 36px;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.work10 nav {
+  margin-top: 8px;
+  scroll-margin-top: 16px;
+}
+.work10 nav [aria-current="step"] {
+  background: var(--action);
+  color: var(--action-ink);
+  box-shadow: none;
+}
+.self .lesson10 fieldset,
+.self .lesson10 .brief {
+  font-size: var(--reading-size);
+}
+.lesson10:not([data-stage="all"]) .study-grid {
+  display: block;
+  max-width: 900px;
+  margin: auto;
+}
+.lesson10:not([data-stage="all"])
+  .study-grid
+  > div:first-child
+  > :not(.teaching),
+.lesson10:not([data-stage="all"]) .study-grid > div + div,
+.lesson10:not(
+    [data-stage="all"],
+    [data-stage="0"],
+    [data-stage="1"],
+    [data-stage="3"]
+  )
+  .teaching,
+.lesson10[data-stage="0"]
+  .teaching
+  > :not(nav, h2, p:first-of-type, details:first-of-type),
+.lesson10[data-stage="1"] .teaching > :not(details:nth-of-type(2)),
+.lesson10[data-stage="3"] .teaching > details:nth-of-type(-n + 2),
+.lesson10[data-stage="4"] .study-grid > div:first-child .teaching,
+.lesson10[data-stage="5"] .reviewSchedule,
+.lesson10[data-stage="6"] .evaluation {
+  display: none;
+}
+.lesson10[data-stage="4"] .study-grid > div:first-child > :not(.teaching),
+.lesson10:is([data-stage="5"], [data-stage="6"]) .study-grid > div + div {
+  display: block;
+}
+.self .lesson10[data-layout="Thu gọn"] :is(p, section, details) {
+  margin: 4px 0;
+}
+.self .lesson10[data-layout="Thu gọn"] :is(section, details) {
+  padding: 8px 12px;
+}
+.lesson10[data-layout="Cạnh FL Studio"] .study-grid {
+  display: block;
+}
+.lesson10[data-layout="Cạnh FL Studio"] {
+  max-width: 740px;
+  margin: auto;
+}
+#root:has(
+  .lesson10:is([data-layout="Tập trung"], [data-layout="Cạnh FL Studio"])
+) {
+  background: var(--bg);
+}
+#root:has(
+    .lesson10:is([data-layout="Tập trung"], [data-layout="Cạnh FL Studio"])
+  )
+  :is(.sidebar, main > header) {
+  display: none;
+}
+#root:has(
+    .lesson10:is([data-layout="Tập trung"], [data-layout="Cạnh FL Studio"])
+  )
+  main {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1080px;
+}
+.self .lesson10 .savebar {
+  gap: 6px;
+}
+.self .lesson10 :is(button, input, textarea, select, summary) {
+  scroll-margin-bottom: 120px;
+}
+@media (max-width: 1120px), (max-height: 650px) {
+  .self .lesson10 .savebar {
+    position: static;
+  }
+}

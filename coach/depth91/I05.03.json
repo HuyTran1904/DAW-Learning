@@ -1,0 +1,116 @@
+{
+  "id": "I05.03",
+  "problem": "Đoạn nghe bí lại có ít năng lượng trầm hơn đoạn nghe thoáng. Bạn có bỏ nhận xét đầu tiên chỉ vì nhìn thấy thanh ngắn hơn?",
+  "input": "WAV tự xuất có hai đoạn liền nhau, mỗi đoạn đủ hai giây. Chọn một âm cần theo dõi xuyên cả hai đoạn và chừa chỗ đo thêm ở một nốt khác.",
+  "alternative": "Không cần plugin phân tích. Có thể xuất một trích đoạn ngắn từ project học, giữ hai mốc và ghi rõ giới hạn của đoạn trích.",
+  "minutes": [
+    5,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.08",
+      "why": "Giữ độ lớn nghe ổn định.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.02",
+      "why": "Phân biệt đỉnh mẫu toàn tệp với phép đo trong một đoạn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tăng đồng đều mọi tần số trong một đoạn mà không gây méo, phần trăm công suất dải thấp có tăng theo không?",
+  "explain": "Khi cùng nhân biên độ với một số, công suất từng dải và tổng cùng nhân với bình phương số đó. Tỷ lệ vẫn giữ dù âm lớn hơn.",
+  "principles": [
+    "Phổ cho biết năng lượng phân bố theo tần số. Hz là số chu kỳ mỗi giây. Trong sổ, mỗi hàng gom một khoảng Hz. Phần trăm bằng công suất dải chia cho công suất toàn phổ đo được rồi nhân 100. Các dải rộng khác nhau nên đừng xếp chúng thành bảng hay dở.",
+    "Phép Welch lấy trung bình nhiều lát ngắn. Một cú rất ngắn có thể bị phần ngân dài lấn trong con số. Tần số ghi bên cạnh là điểm lưới có công suất lớn nhất trong hàng ấy, có thể là họa âm hoặc một nhạc cụ khác."
+  ],
+  "example": "Đoạn sau thêm tiếng sáng. Tỷ lệ 60–250 Hz giảm dù bass không đổi trên Mixer. Tắt riêng lớp mới trên bản sao, nghe lại và đo cùng cửa sổ. Nếu bass trở lại rõ, kiểm quan hệ với lớp mới trước khi tăng trầm.",
+  "exception": "Đổi sang nốt thấp thật sự cũng có thể dồn công suất sang hàng khác. Muốn nói về bass phải xem nó chơi gì, không chỉ nhìn tổng.",
+  "steps": [
+    {
+      "action": "Nghe WAV khi chưa mở bảng. Ghi mốc đầu theo giây, dự đoán một dải sẽ đổi theo hướng nào và gọi tên chi tiết nghe được.",
+      "check": "Có câu dự đoán có thể sai, chẳng hạn phần thân mờ hơn ở câu sau.",
+      "undo": "Nếu mới có tính từ chung, chọn một tiếng để ngân hoặc gõ theo tới khi mất dấu."
+    },
+    {
+      "action": "Ghi mốc vào sổ, chọn WAV A, mở Đo phổ. Nhập giây bắt đầu và độ dài, đo hai vùng bằng nhau không vắt qua chỗ đổi câu. Ghi hai phép đo vào nháp.",
+      "check": "Cùng mã WAV, hai khoảng thời gian riêng. Đọc một hàng theo chiều ngang, ghi cả tỷ lệ và tần số mạnh nhất.",
+      "undo": "Nếu gặp dấu gạch, kiểm đoạn có im hoặc vượt miền tần số tệp. Dời vào thân tiếng, đừng ghi số không thay dữ liệu thiếu."
+    },
+    {
+      "action": "Che bảng, nghe lại hai mốc từ trước điểm vào. Chuyển cửa sổ qua một nốt khác, kiểm dự đoán còn đúng không.",
+      "check": "Tách được điều tai nhận thấy, điều bảng cho thấy và điều còn cần thử với nguồn.",
+      "undo": "Nếu kết luận đảo khi dời rất ít, kiểm xem một cú ngắn vừa lọt vào cửa sổ nào."
+    }
+  ],
+  "checkpoint": "Nếu tỷ lệ trầm giảm mà mức riêng của bass vẫn giữ, thành phần nào khác có thể làm mẫu số tăng?",
+  "compare": "Cân mức nghe ngoài tệp. Đảo thứ tự hai đoạn rồi kiểm lại cùng một vai. Dừng ở nhận xét mô tả nếu chưa tách được nguyên nhân.",
+  "vary": "Đo một cửa sổ ngắn quanh đầu âm và một cửa sổ dài gồm cả đuôi. Nêu câu hỏi nào cần mỗi cách đo.",
+  "problems": [
+    {
+      "sign": "Thấy đỉnh nên muốn cắt ngay",
+      "test": "Theo đỉnh qua các nốt và so lúc nhạc cụ nghỉ.",
+      "remedy": "Nếu đỉnh di chuyển cùng nốt, kiểm vai trò phần thân trước khi thử EQ."
+    },
+    {
+      "sign": "Phổ gần giống nhưng câu sau khó nghe",
+      "test": "Nghe riêng lúc hai đầu âm trùng nhau và dời cửa sổ sát cú đó.",
+      "remedy": "Kiểm thời điểm chồng, không ép cả câu có phổ khác."
+    },
+    {
+      "sign": "Không nghe điều bảng cho thấy",
+      "test": "So lại ở mức dễ chịu, cùng thiết bị và giấu bảng.",
+      "remedy": "Đánh dấu chưa nhận ra thay vì tăng loa hoặc sửa chỉ theo mắt."
+    }
+  ],
+  "hints": [
+    "Bạn vừa mất dấu tiếng nào?",
+    "So đúng một hàng trên hai đoạn bằng nhau và nghe lại khi che bảng.",
+    "Chọn lại hai giây nằm trọn trong từng câu, bỏ khoảng im và kiểm lớp vừa xuất hiện."
+  ],
+  "assignment": "Dùng một WAV để kiểm một dự đoán của tai trên hai mốc và thử phá kết luận bằng mốc thứ ba. Chỉ ra một điều bảng chưa giải thích được và cách kiểm tiếp trong project.",
+  "output": "Nộp WAV A chứa các mốc, ghi kết quả bằng bảng trong sổ hoặc chép số đo từ công cụ tương đương kèm cách đo.",
+  "evidence": [
+    "Dự đoán trước khi xem phổ và vai đang theo",
+    "Cửa sổ, hàng Hz, số đo và chỗ mắt tai chưa khớp",
+    "Mốc thử lại và giới hạn suy luận"
+  ],
+  "marker": "Mốc nghe · ghi đầu và độ dài từng cửa sổ trong WAV A",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Tỷ lệ không cho mức tuyệt đối. Bảng không định danh nguồn, vị trí trái phải hoặc lý do một chữ bị che.",
+  "recheck": "Đổi thứ tự nghe, đo lại từ các giây đã lưu rồi tách một nguồn nghi ngờ trong Mixer để kiểm suy luận.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Đặt giả thuyết bằng tai",
+      "levels": [
+        "Đọc tên dải sau khi xem",
+        "Mô tả một câu",
+        "Dự đoán trước và đối chiếu hai mốc theo một vai",
+        "Tìm được mốc khiến phải sửa nhận xét"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích số đo",
+      "levels": [
+        "Coi đỉnh là lỗi",
+        "Đọc được tỷ lệ",
+        "So cùng hàng, đúng cửa sổ và nêu giới hạn",
+        "Tách tác động mẫu số khỏi thay đổi của nguồn bằng thử riêng"
+      ]
+    }
+  ],
+  "recall": "Trên WAV khác cùng một nhạc cụ ở hai âm vực xa, dự đoán hàng đổi, kiểm ở hai câu và một nốt quay về. Nêu điều cần kiểm khi đỉnh đi theo nốt.",
+  "week": "Chọn một bản có cú ngắn che đầu câu và đuôi ngân dài. Dùng ba mốc trong WAV để thử liệu lấy trung bình có giấu vấn đề, đề xuất phép nghe tách riêng.",
+  "onward": "I05.04 thử tắt từng nghi phạm khi phổ chưa nói được ai che ai.",
+  "source": "Đo Welch từ WAV A bằng cùng bộ phân tích cục bộ với Audio Analyzer. Đối chiếu bằng cửa sổ trên Playlist.",
+  "review": "Cho phép dự đoán sai có lý giải. Tách tỷ lệ, độ lớn và độ rõ.",
+  "version": 91,
+  "measure": "spectrum"
+}

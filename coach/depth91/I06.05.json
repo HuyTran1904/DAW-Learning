@@ -1,0 +1,131 @@
+{
+  "id": "I06.05",
+  "problem": "Kick và bass rõ khi tách nhưng nhập lại thì cú đá mất cạnh. Kéo bass xuống cả bài khiến phần giữa các cú trống rỗng.",
+  "input": "Kick và bass trên hai insert khác nhau, có một đoạn kick đều và một đoạn đổi nhịp. Lưu bản khô để so.",
+  "alternative": "Nếu thiếu plugin nhận tín hiệu điều khiển ngoài, vẽ thay đổi mức bass trên Playlist. Ghi rõ đây là phương án viết tay và chưa thử định tuyến sidechain.",
+  "minutes": [
+    6,
+    17,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "P02.06",
+      "why": "Xác định lúc kick và bass tranh chỗ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.01",
+      "why": "Theo đúng đường khô.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.03",
+      "why": "Chọn cách hồi giữa hai lần kích.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Muốn mức bass hạ theo kick, bộ nén nằm trên kênh nào và nghe lệnh từ đâu?",
+  "explain": "Đặt bộ nén trên bass. Âm thanh đi qua nó là bass, tín hiệu để quyết định lúc giảm là kick. Đường nghe kick riêng vẫn giữ.",
+  "principles": [
+    "Sidechain là đường tín hiệu dùng để điều khiển bộ xử lý. Trong bài này, cú kick trên đường đó kích giảm mức bass. Độ sâu và thời gian quyết định phần nốt bass nào còn nghe được.",
+    "Giảm có thể bắt đầu quá chậm để lộ đầu kick hoặc kéo quá dài làm lỡ nốt bass kế. Khi kick dồn, các lần giảm có thể nối nhau. Kiểm nhịp bất thường trước khi tin vào một vòng đều."
+  ],
+  "example": "Kick vào cuối nốt bass kéo dài. Bản giảm theo kick làm rõ cú đầu nhưng nuốt luôn nốt bass đáp. Thử giảm nông hơn và trả sớm. Nếu chỉ một chỗ vẫn vướng, rút nốt cũ tại đó rồi so với bản có nén.",
+  "exception": "Khi chính bass phải nhấn cùng kick, làm nó hụt mọi lần có thể phá chủ ý. Đổi độ dài hoặc màu kick có thể giữ được một cú chung chắc hơn.",
+  "steps": [
+    {
+      "action": "Trong Mixer đặt Fruity Limiter trên bass. Chọn insert kick, nhấp phải công tắc gửi ở insert bass rồi chọn Sidechain to this track. Giữ đường kick ra nhóm trống.",
+      "check": "Nghe kick như trước khi chưa nén, không có thêm kick khô trên đường bass.",
+      "undo": "Nếu kick mất, kiểm đã chọn nhầm lệnh có chữ only chưa. Trả đường chính đã chụp, kiểm không bật gửi âm thường."
+    },
+    {
+      "action": "Mở COMP trên bass, nhấp phải SIDECHAIN chọn insert kick. Đặt tỷ lệ trên 1 rồi hạ ngưỡng đến khi đường giảm chạy theo cú kick. Giữ âm lượng theo dõi nhỏ.",
+      "check": "Dấu giảm theo cả cú kick lệch và ngừng khi kick nghỉ đủ lâu dù bass còn ngân.",
+      "undo": "Nếu đường vẫn chạy theo bass, kiểm tên đích và nguồn trong bộ chọn, tránh dựa vào số thứ tự kênh."
+    },
+    {
+      "action": "Thử ATT đủ bắt phần tranh và REL để nghe lại nốt tiếp. So bật tắt, sau đó so với rút nốt bass trên bản pattern riêng. Xuất hai bản cùng vùng.",
+      "check": "Giữa các cú còn nghe đường bass, nhịp dồn không làm mất cả câu.",
+      "undo": "Nếu giảm liên tục, giảm độ sâu và kiểm đuôi chính kick. Thử viết tay tại vài điểm thay vì ép mọi cú kích như nhau."
+    }
+  ],
+  "checkpoint": "Lúc kick nghỉ nhưng bass đổi nốt, đường giảm có phản ứng mới không? Điều đó nói gì về nguồn điều khiển?",
+  "compare": "Giữ kick cùng mức, cân độ lớn hai bản nghe rồi gõ theo kick và ngân theo bass ở hai lượt. Dừng khi rõ cả nhấn lẫn phần đáp, trừ chỗ cố ý tạo nhún.",
+  "vary": "Thay một cú kick đều bằng khoảng nghỉ trên bản sao và kiểm xem đường viết tay có còn làm hụt bass vô cớ không.",
+  "problems": [
+    {
+      "sign": "Kick bỗng to gấp khi nối",
+      "test": "Tạm bỏ nén và ngắt riêng đường nghe của kick tới nhóm, kiểm tín hiệu khô lọt ra bass.",
+      "remedy": "Trả đường nghe chính và nối lại bằng sidechain, kiểm riêng khi không có nốt bass."
+    },
+    {
+      "sign": "Bass biến mất ở chỗ dồn",
+      "test": "Theo REL và chiều dài kick, quan sát đường giảm trước cú kế.",
+      "remedy": "Thử giảm lượng nén trước, sau đó chỉnh hồi hoặc rút một nốt. Xác nhận câu đáp còn nguyên."
+    },
+    {
+      "sign": "Không nghe tác động",
+      "test": "Xem ngưỡng có bị vượt bởi kick đúng lúc bass còn phát không.",
+      "remedy": "Chọn lại mốc chồng. Nếu không có xung đột thực thì giữ bản gốc và ghi rõ."
+    }
+  ],
+  "hints": [
+    "Tín hiệu nào phải đổi mức?",
+    "Kiểm lúc bass còn ngân nhưng kick đã ngừng đủ lâu.",
+    "Chọn lại SIDECHAIN từ COMP trên bass, hoặc vẽ mức xuống rồi về quanh đúng một cú để so."
+  ],
+  "assignment": "Làm rõ một cặp kick và bass qua đoạn có thay đổi mật độ. Nộp hai phương án cùng vùng, giải thích lúc nào nên nhường và khi nào cần giữ nhấn chung. Đối chiếu thêm độ dài nốt.",
+  "output": "Lưu sơ đồ điều khiển hoặc đường vẽ tay, WAV A trước và B sau, kèm mốc kiểm không còn cú kích.",
+  "evidence": [
+    "Đường nghe và nguồn điều khiển hoặc giới hạn viết tay",
+    "Cú kích, phần hồi, đoạn dồn và chỗ nghỉ",
+    "So với sửa nốt, điều giữ lại sau cân mức"
+  ],
+  "marker": "Mốc nghe · một cú trùng, một cú dồn và lúc kick nghỉ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai WAV không chứng minh đường sidechain nối đúng. Phải thử ngắt điều khiển trong project và kiểm riêng đường âm.",
+  "recheck": "Mở lại bản sao, bỏ một cú kick rồi trả lại. So mức bass ở đúng mốc và kiểm cả lúc chuyển đoạn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách đường điều khiển",
+      "levels": [
+        "Cộng đôi kick",
+        "Có mức thay đổi",
+        "Chứng minh đúng nguồn và đường nghe hoặc ghi rõ giới hạn vẽ tay",
+        "Kiểm lại định tuyến khi kick đổi nhóm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe phần hồi",
+      "levels": [
+        "Chỉ nghe kick",
+        "Nhận bass hụt",
+        "Theo đầu kick và nốt đáp ở hai mật độ",
+        "Giữ nhấn chung có chủ đích khi đổi nhịp"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn mức nhường",
+      "levels": [
+        "Luôn nén sâu",
+        "Có so tắt bật",
+        "So sau cân mức với cách rút nốt",
+        "Bỏ điều khiển tự động ở nơi nó phá câu"
+      ]
+    }
+  ],
+  "recall": "Dùng đoạn có một cú kick bị bỏ và một cụm dồn. Nộp trước sau, kiểm có hụt bass ở chỗ im không và so với sửa độ dài.",
+  "week": "Ở bài khác, cần giữ kick và bass nhấn chung ở đầu câu nhưng tách ở phần đáp. Nộp hai phiên, so xử lý tự động hoặc viết tay với sửa nốt và bảo vệ cả hai ý đồ.",
+  "onward": "Sau khi tách đường điều khiển, I06.06 dùng đường gửi có âm thật để làm gần xa.",
+  "source": "Image-Line hướng dẫn Mixer Sidechain và bộ chọn SIDECHAIN ở trang COMP của Fruity Limiter.",
+  "review": "Phân biệt có cặp WAV với có bằng chứng nối đúng. Đường vẽ tay không xác minh thao tác sidechain.",
+  "version": 91
+}

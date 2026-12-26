@@ -1,0 +1,109 @@
+{
+  "id": "R05.03",
+  "problem": "Ba bài đổi hẳn tiếng dẫn. Dùng chung một preset làm cả bộ dễ nhận hơn nhưng lại xóa mất góc riêng của bài giữa. Còn cách nào tạo liên hệ?",
+  "input": "Ba đoạn từ ba dự án riêng và một lớp bạn còn sửa được ở mỗi bài. Chọn một điểm cần giữ khác nhau ở từng bài.",
+  "alternative": "Chưa có plugin chung thì làm việc với độ dài, khoảng nghỉ và cách nhường nền. Thử trên ba đoạn riêng và ghi chưa nghe xuyên toàn bộ.",
+  "minutes": [
+    4,
+    14,
+    22
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.02",
+      "why": "Giữ ba vai khác nhau.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.10",
+      "why": "Xác định dấu âm sắc cá nhân.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.08",
+      "why": "Thử bỏ chi tiết dễ đoán.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đổi hẳn nhạc cụ nhưng giữ cách tiếng xuất hiện rồi lùi đi, bạn còn nhận ra sợi dây nối ba bài không?",
+  "explain": "Tai có thể nhận ra một cách chuyển động lặp lại giữa những nguồn khác nhau, như cách đuôi âm trả khoảng trống cho câu mới. Chọn quan hệ có thể chỉ bằng mốc và có thể chủ động rút đi.",
+  "principles": [
+    "Nhìn trên hai quy mô. Ở một tiếng, nghe đầu và độ tàn. Ở một đoạn, nghe vai trò của tiếng đó với sự xuất hiện của lớp khác.",
+    "Thiết kế một dấu chung và giới hạn nơi được dùng. Để mỗi bài giữ riêng một chiều như âm vực, độ dày hoặc khoảng cách người kể."
+  ],
+  "example": "Ví dụ ba đoạn đều có một chi tiết nhỏ lùi sau cú vào chính. Bài giữa vốn rất thưa, lặp nhiều làm chi tiết thành chủ đề. Thử để nó xuất hiện duy nhất trước đoạn về. Nếu vẫn có liên hệ, giữ cách dùng tiết kiệm hơn.",
+  "exception": "Nếu điểm chung làm mất tương phản quan trọng ở bài cuối, có thể dùng chính sự vắng mặt để kết ý. Phải cho thấy người nghe có cơ hội nhận ra quy luật trước đó.",
+  "steps": [
+    {
+      "action": "Trên ba bản sao đánh dấu một mốc có chức năng tương đương. Dùng Piano roll hoặc automation thử cùng một quan hệ giữa âm dẫn và nền, giữ tiếng dẫn riêng từng bài.",
+      "check": "Có thể mô tả quan hệ bằng động từ và chỉ được dấu ở từng đoạn.",
+      "undo": "Nếu chỉ nghe vì một tiếng lặp giống nhau, thay nguồn ở bài giữa rồi kiểm lại."
+    },
+    {
+      "action": "Lập hướng khác dùng quan hệ thời gian thay cho cùng chất tiếng. Xếp ba đoạn trong Playlist, thử bỏ dấu ở bài giữa của mỗi hướng.",
+      "check": "Biết phần nào khiến chuỗi mất liên hệ và phần nào bảo vệ nét riêng.",
+      "undo": "Nếu bỏ đi không thay đổi, xem quan hệ có sẵn ở nền khác hoặc dấu chưa đủ rõ. Chưa cần tăng mức."
+    }
+  ],
+  "checkpoint": "Khi tháo dấu ở bài giữa làm chuỗi dễ nghe hơn, bạn chọn rút hẳn hay thu hẹp thời điểm xuất hiện dựa trên điều gì?",
+  "compare": "Nghe hai chuỗi cùng thứ tự và mức, trả dấu vào rồi nghe nguyên từng bài. Nếu bản rút gọn gắn tốt nhưng cả bài lại gượng, chọn theo cả bài và ghi lý do.",
+  "vary": "Giữ nhạc cụ của bài mở ngoài hai bài còn lại. Thử làm người nghe chờ cùng loại đáp ở hai màu khác.",
+  "problems": [
+    {
+      "sign": "Nghe thành ba bản phối của một ý",
+      "test": "Ẩn tên và ghi khác biệt về vai từng bài sau khi thêm dấu.",
+      "remedy": "Giảm số lần xuất hiện hoặc đổi mật độ từng nơi. Thử lại khi chỉ giữ dấu ở một mốc."
+    },
+    {
+      "sign": "Dấu mất khi đổi tiếng",
+      "test": "Tắt lớp chính và gõ lại quan hệ bạn định giữ.",
+      "remedy": "Nếu không gõ được, thiết kế lại thời điểm nhả hoặc điểm nền vào rồi kiểm với tiếng mới."
+    }
+  ],
+  "hints": [
+    "Ba vai giống nhau ở động tác nào?",
+    "Đặc điểm riêng nào không được đánh mất?",
+    "Bỏ dấu đúng một bài trong chuỗi rồi đặt lại ở một điểm khác."
+  ],
+  "assignment": "Viết hai cách kết nối âm sắc cho ba đoạn không trùng tiếng dẫn. Một hướng dựa vào cách âm xuất hiện, một hướng dựa vào quan hệ giữa các vai. Rút dấu ở bài giữa và chọn cách bảo vệ cả ba cá tính.",
+  "output": "Lưu hai chuỗi thử, có thể kèm WAV trích. Ghi mã và mốc trên cả ba dự án cùng phép rút dấu.",
+  "evidence": [
+    "Ba mã, dấu chung và vùng riêng",
+    "Hai thiết kế, mốc áp dụng từng bài",
+    "Kết quả bỏ dấu, trả lại và lựa chọn"
+  ],
+  "marker": "Mốc nghe · lần dấu xuất hiện ở mỗi bài và chỗ rút thử",
+  "media": "optional",
+  "required": [],
+  "limit": "Các trích đoạn giúp tìm quan hệ. Chúng không chứng minh độ bền của ý tưởng suốt ba bài đầy đủ.",
+  "recheck": "Nghe ở thứ tự đảo, thử mô tả quan hệ không gọi tên nhạc cụ rồi kiểm lại từng bài nguyên.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận ra quan hệ qua ba màu",
+      "levels": [
+        "Chỉ có tên preset",
+        "Tìm thấy ở hai bài",
+        "Đủ ba mốc và kiểm bằng rút dấu",
+        "Giải thích được tác dụng khi cố ý để vắng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thiết kế sự thống nhất",
+      "levels": [
+        "Sao chép một lớp",
+        "Hai ý chưa bảo vệ vai riêng",
+        "Chọn giữa hai quan hệ có giới hạn cho từng bài",
+        "Chuyển được quan hệ sang bộ tiếng khác"
+      ]
+    }
+  ],
+  "recall": "Giữ ba bài nhưng đổi sang đoạn kết. So hai cách dùng độ ngân, bỏ một dấu và kiểm lại khi nghe từ trước đó.",
+  "week": "Trên bộ ba mới, thiết kế hai quan hệ nhịp ngắt thay cho màu âm giống nhau. Thử đổi tiếng và rút dấu rồi chọn hướng.",
+  "onward": "R05.04 dùng sự trở lại hoặc vắng mặt của dấu này để cân nhắc thứ tự.",
+  "source": "Đoạn của ba dự án cá nhân, không cần cài thêm nhạc cụ hay dùng đoạn nhạc bên ngoài.",
+  "review": "Đánh giá khả năng tạo một quan hệ âm nhạc sống được qua ba cách phối thay vì đếm tiếng dùng chung.",
+  "version": 91,
+  "creation": "Thiết kế hai mối liên hệ âm sắc cho ba tiếng dẫn khác nhau, thử rút một dấu và bảo vệ vùng riêng từng tác phẩm."
+}

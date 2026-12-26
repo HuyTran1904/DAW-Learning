@@ -1,0 +1,108 @@
+{
+  "id": "I07.01",
+  "problem": "Bản của bạn nghe ít lực cạnh một bài đã hoàn thiện. Nhưng bạn đang so phiên khúc chỉ còn hai lớp với điệp khúc đông nhất của bài kia. Hãy chọn lại mốc có thể trả lời một câu hỏi.",
+  "input": "Một bản phối của bạn và một bản đối chiếu có quyền nghe. Ghi cách nhận diện bản, không cần đưa tệp tham chiếu vào ứng dụng.",
+  "alternative": "Dùng một sản phẩm cũ tự làm đã giải quyết tốt vấn đề cần học. Nếu chưa có, so hai đoạn trong cùng dự án và ghi giới hạn của đối chiếu nội bộ.",
+  "minutes": [
+    4,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.05",
+      "why": "Chọn nguồn làm mốc giữa các lớp trong một đoạn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.10",
+      "why": "Tách nhiệm vụ nghe khỏi độ lớn chung.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai đoạn đều mang tên điệp khúc có đủ tương đương để so độ rõ giọng không?",
+  "explain": "Một đoạn có thể là hợp xướng làm nền, đoạn kia chỉ một người dẫn. Tên đoạn giống nhau nhưng yêu cầu hiểu lời và mật độ cạnh giọng khác nhau.",
+  "principles": [
+    "Reference là mốc giúp đặt câu hỏi về một quan hệ âm thanh. Trước hết xác định điều cần học, chẳng hạn tỷ lệ giữa giọng và nhịp khi cả hai cùng kể câu. Sau đó tìm đoạn thể hiện chính quan hệ ấy.",
+    "So nhiệm vụ của vai, số lớp cùng hoạt động và vị trí trong câu. Ghi ít nhất một khác biệt như âm vực hoặc mức nén bản hoàn thiện. Nó quyết định phạm vi điều có thể học chứ không bắt hai bản phải giống nhau."
+  ],
+  "example": "Bạn muốn biết tiếng gõ có lấn từ đầu không. Hai đoạn khác tốc độ nhưng cùng có giọng đơn đi vào trên nhịp gõ thưa. Chọn từ trước lúc giọng vào qua cú đáp đầu. So độ nổi tương đối, không suy rằng hai bài phải dùng cùng mức kênh.",
+  "exception": "Nếu vấn đề là khoảng thở giữa các cú, khác tốc độ có thể làm cặp trên kém phù hợp. Cần tìm đoạn có khoảng nghỉ thực gần hơn.",
+  "steps": [
+    {
+      "action": "Nghe toàn phần liên quan trên trình phát được phép dùng, viết một câu hỏi chỉ có hai vai. Trong Playlist bài mình đánh dấu đầu và cuối vùng có đủ cả hai.",
+      "check": "Có thể mô tả việc cần theo bằng nghe, như nhắc được đầu từ khi trống vào.",
+      "undo": "Nếu hỏi cả màu lẫn lực và không gian, giữ một quan hệ cho lượt đầu."
+    },
+    {
+      "action": "Tìm hai vùng ứng viên trong bản tham chiếu. Ghi thời gian riêng từng bản, ai dẫn và lớp nào cùng tranh lúc ấy. Chọn một, bác một rồi cân mức nghe sơ bộ.",
+      "check": "Mốc vào tương đương về chức năng, có nêu điều khác chưa loại được.",
+      "undo": "Nếu không có đoạn tương xứng, thu hẹp câu hỏi hoặc đổi bản thay vì so phần đông với phần vắng."
+    }
+  ],
+  "checkpoint": "Nếu tắt vai chính ở mỗi đoạn, phần còn lại có đặt trở ngại tương tự cho người hát hay không?",
+  "compare": "Đổi thứ tự nghe ở mức tương đương. Dừng khi xác định được một quan hệ cần học và một điều không nên suy từ cặp đó.",
+  "vary": "Dùng lại cặp vừa chọn cho câu hỏi về độ dài đuôi vang. Tìm lý do phải đổi mốc hoặc bảo vệ việc giữ mốc.",
+  "problems": [
+    {
+      "sign": "Bản tham chiếu luôn có vẻ hay hơn",
+      "test": "Chỉ theo một đầu âm và hạ mức nghe bản to hơn.",
+      "remedy": "Ghi điều khác ngoài độ lớn, hoãn kết luận về toàn bài."
+    },
+    {
+      "sign": "Không tìm thấy đoạn có cùng nhạc cụ",
+      "test": "So vai kể câu và vai giữ nhịp trước khi xét tên tiếng.",
+      "remedy": "Chọn quan hệ tương đương, ghi không đối chiếu được màu cụ thể."
+    },
+    {
+      "sign": "Không nghe khác ở hai mốc",
+      "test": "Phát lại từ trước lúc hai vai giao nhau, kiểm chúng có cùng hoạt động không.",
+      "remedy": "Nếu vẫn gần nhau, ghi chưa có lý do sửa quan hệ ấy và đổi câu hỏi."
+    }
+  ],
+  "hints": [
+    "Bạn muốn học mối quan hệ nào?",
+    "Đọc tên hai vai và so lúc cả hai cùng vào.",
+    "Đánh dấu một câu ngắn ở mỗi bản, bỏ ứng viên có thêm bè làm thay đổi vai dẫn."
+  ],
+  "assignment": "Lập phiếu tham chiếu cho một vấn đề trong bài của bạn. Bảo vệ cặp mốc đã chọn trước một ứng viên bị loại, ghi điều có thể so và giới hạn không nên bắt chước.",
+  "output": "Lưu tên phiên và mốc trong sổ. Giữ bản tham chiếu tại nơi được phép nghe, không nộp âm thanh của người khác.",
+  "evidence": [
+    "Câu hỏi, hai vai và nguồn được phép nghe",
+    "Hai mốc chọn, ứng viên bỏ và lý do",
+    "Điều không tương đương và phạm vi kết luận"
+  ],
+  "marker": "Mốc nghe · thời gian đầu cuối riêng cho bản mình và bản tham chiếu",
+  "media": "none",
+  "required": [],
+  "limit": "Bản hoàn thiện khác cách thu và xử lý. Quan hệ nghe được không cho biết thiết lập gốc của từng kênh.",
+  "recheck": "Từ phiếu đã đóng một lúc, tìm lại hai đoạn mà không dựa vào vị trí phát cũ. Kiểm hai vai có thật cùng làm việc.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Chọn cặp có thể so",
+      "levels": [
+        "Chọn theo tên bài",
+        "Cùng tên đoạn",
+        "So đúng vai và mật độ, loại một mốc",
+        "Đổi mốc khi câu hỏi chuyển sang quan hệ thời gian"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giới hạn tham chiếu",
+      "levels": [
+        "Muốn sao thông số",
+        "Nhận hai bản khác",
+        "Chỉ ra nhiễu cụ thể và điều còn so được",
+        "Thu hẹp câu hỏi khi thiếu cặp tương đương"
+      ]
+    }
+  ],
+  "recall": "Chọn một đoạn thưa có điểm nghỉ quan trọng. Tìm cặp mốc mới, bác một ứng viên chỉ hợp ở đoạn đông và ghi giới hạn.",
+  "week": "Đổi từ độ rõ của lead sang khả năng nghe đuôi sau đoạn dồn. Chọn lại điểm bắt đầu kể cả âm kích và bảo vệ việc đổi nguồn nếu cần.",
+  "onward": "I07.02 kiểm ảnh hưởng của độ lớn và lệch điểm vào trước khi kết luận.",
+  "source": "Phiếu mốc nghe do người học tạo cho hai nguồn được phép sử dụng.",
+  "review": "Không yêu cầu sao chép bản tham chiếu hoặc nhận thông số mix từ bản đã hoàn thiện.",
+  "version": 91
+}

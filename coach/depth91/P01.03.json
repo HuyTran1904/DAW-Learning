@@ -1,0 +1,102 @@
+{
+  "id": "P01.03",
+  "problem": "Đoạn sau nghe bận và có lực hơn. Bạn định thêm một nhạc cụ, nhưng liệu chỉ một bè chơi dày hơn đã đủ tạo cảm giác ấy?",
+  "input": "Hai khoảng bằng nhau trên nguồn hợp lệ, ở hai phía ranh P01.02. Cần nghe được một mạch chung để so.",
+  "alternative": "Không có tệp dài, dùng hai phần trong vòng 4. Gõ thay cho phần đếm khó tách và đánh dấu chỗ chưa chắc.",
+  "minutes": [
+    5,
+    13,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.02",
+      "why": "Khoanh đúng hai phía cần nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.05",
+      "why": "Tách vai giữ mốc khỏi lớp chia.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu nhạc cụ vẫn vậy mà một lớp có nhiều lần phát âm hơn trong cùng thời gian, cột nào trên bản đồ của bạn cần đổi?",
+  "explain": "Vẽ hai đường riêng. Một đường cho số vai đang nghe được, một đường cho số sự kiện của cùng một vai trong một khoảng. Vẽ thêm cảm giác năng lượng của chính bạn để xem khi nào ba đường đi khác hướng.",
+  "principles": [
+    "Vai là công việc như giữ nhịp, nâng nền hoặc dẫn câu. Nhiều tiếng có thể cùng làm một việc. Sự kiện là lần vào mới bạn chỉ ra được, không đếm kéo dài của cùng tiếng thành nhiều lần.",
+    "Năng lượng cảm nhận có thể tăng vì điểm nhấn, vùng cao, hòa âm còn căng hoặc không gian mở ra. Đếm lớp chỉ cung cấp một phần bằng chứng. Cân mức để kiểm ảnh hưởng của độ lớn."
+  ],
+  "example": "Sau ranh, bạn vẫn gõ được cùng những vai cũ nhưng phải gõ tay nhanh hơn cho lớp phụ. Khi gõ lại ở tốc độ cũ, đoạn dường như dịu đi. Thử tăng hoạt động của một vai trong demo trước khi quyết định thêm lớp.",
+  "exception": "Một đoạn chỉ còn một tiếng căng kéo dài có thể gây chờ đợi mạnh hơn đoạn nhiều cú đều. Không chỉnh đường năng lượng cho trùng với số lần gõ.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu hai khoảng cùng số phách ở cùng tốc độ. Nghe mỗi đoạn, ghi vai nào còn, đến hay rời. Đánh dấu dấu hỏi khi không phân biệt được.",
+      "check": "Có thể chỉ một dấu âm cho từng vai đã ghi. Không biến số vai thành số kênh thật.",
+      "undo": "Nếu tốc độ khác, so riêng theo giây hoặc theo phách và ghi đơn vị, không trộn hai loại."
+    },
+    {
+      "action": "Chọn cùng một vai có mặt hai bên, gõ lại từng lần phát mới rồi đếm. Nghe thêm lượt không đếm và vẽ mũi tên mức năng lượng từ trước qua ranh tới sau.",
+      "check": "Ghi được quan hệ giữa số vai, số lần vào và cảm giác. Chỉ ra một yếu tố khác có thể giải thích.",
+      "undo": "Nếu không nghe rõ, nghe đoạn ngắn hơn ở cả hai phía và ghi khoảng ước lượng thay vì bịa số."
+    }
+  ],
+  "checkpoint": "Bạn có thể mô tả trường hợp năng lượng tăng mà số vai giữ nguyên không? Mốc nào ủng hộ hoặc bác ý đó?",
+  "compare": "Nghe ngược thứ tự ở mức gần nhau. Kiểm cùng đơn vị, cùng vai và cùng độ dài. Giữ tên nguyên nhân ở mức giả thuyết nếu chưa tách được.",
+  "vary": "Chọn đoạn ít lớp nhưng bận. Dự đoán cách làm bận hơn trong vòng riêng mà không tăng số kênh rồi thử bỏ thay đổi.",
+  "problems": [
+    {
+      "sign": "Cứ nghe to là đếm thêm lớp",
+      "test": "Giảm bên lớn và chỉ từng vai bằng cách gõ hoặc ngân. Kiểm vai đó đã có trước ranh chưa.",
+      "remedy": "Gộp các tiếng cùng chức năng khi chưa tách được. Ghi mức chắc thay cho phỏng đoán số track."
+    },
+    {
+      "sign": "Số cú bằng nhau mà cảm giác khác",
+      "test": "Nghe lại điểm nhấn, màu và chuyển động nền trầm khi giữ số đếm cũ.",
+      "remedy": "Đánh dấu yếu tố khác cần thử, không ép sửa số đếm để giải thích năng lượng."
+    }
+  ],
+  "hints": [
+    "Bạn vừa nghe thêm một nhiệm vụ hay thêm một lần vào của cùng nhiệm vụ?",
+    "Giữ độ dài hai đoạn bằng nhau, gõ riêng lớp bận nhất ở cả hai.",
+    "Ghi ba dòng cho vai, lần vào và năng lượng. Khoanh nơi các dòng không tăng cùng nhau."
+  ],
+  "assignment": "Lập bản đồ năng lượng trước, tại và sau một lần chuyển. Dùng hai khoảng đối chiếu để quyết định thử thêm vai, thay hoạt động của vai cũ hay giữ mật độ trong demo riêng.",
+  "output": "Bản đồ ba mốc với vai, số lần phát, đơn vị, cảm giác và một dự đoán để thử trên vòng của bạn.",
+  "evidence": [
+    "Khoảng so, đơn vị và những vai còn hoặc đổi",
+    "Số lần vào của cùng vai, ba mốc năng lượng và yếu tố chưa tách"
+  ],
+  "marker": "Mốc nghe · ranh hai cửa sổ đếm",
+  "media": "none",
+  "required": [],
+  "limit": "Số vai nghe được không cho biết số track trong dự án. Năng lượng ở đây là cảm giác, chưa phải phép đo công suất.",
+  "recheck": "Đổi thứ tự, cân mức nghe và gõ cùng một vai qua hai cửa sổ trước khi xem lại bản đồ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Đếm cùng điều kiện",
+      "levels": [
+        "So đoạn dài ngắn khác nhau",
+        "Đếm một phía",
+        "Giữ cùng đơn vị, cùng vai và tách số lớp",
+        "Giải thích phần bất định khi hai tiếng hòa nhau"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Đọc đường năng lượng",
+      "levels": [
+        "Đồng nhất to với dày",
+        "Nêu hướng thay đổi",
+        "Dùng hai quan sát và một giải thích khác",
+        "Tìm trường hợp ít lớp hơn mà cảm giác tăng"
+      ]
+    }
+  ],
+  "recall": "Lấy hai khoảng mới có cùng số vai. Gõ đếm và dự đoán phần nào tạo cảm giác gấp rồi thử lại sau khi giảm mức bên lớn.",
+  "week": "Trong vòng cá nhân làm hai phương án tăng năng lượng, một giữ số vai và một giữ mức hoạt động của vai dẫn. Lập lại bản đồ rồi quyết định theo ý đồ.",
+  "onward": "Nếu số đếm chưa giải thích được thay đổi, theo màu âm qua ranh ở P01.04.",
+  "source": "Đếm theo cửa sổ trên bản tham khảo hợp lệ và đối chiếu mức năng lượng tự cảm nhận.",
+  "review": "Số tiếng không đo thay năng lượng. Giữ cùng đơn vị, kiểm vai và chọn cách thử ít thay đổi nhất.",
+  "version": 91
+}

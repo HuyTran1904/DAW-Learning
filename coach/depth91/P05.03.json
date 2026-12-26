@@ -1,0 +1,112 @@
+{
+  "id": "P05.03",
+  "problem": "Nền vào mềm đúng ý ở nốt dài nhưng nốt ngắn gần như biến mất. Bạn cần điều chỉnh phần lên hay mức giữ?",
+  "input": "Một nguồn có đường bao âm lượng, một lệnh ngắn, một lệnh dài và một khoảng hở trước câu đáp. Lưu trạng thái gốc.",
+  "alternative": "Nếu nhạc cụ không cho chỉnh, vẽ lại hình mức theo thời gian bằng tay rồi thử fade trên clip sao. Ghi chưa kiểm phản ứng lúc nhả phím.",
+  "minutes": [
+    6,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.02",
+      "why": "Tách xử lý phụ khỏi nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.03",
+      "why": "Kiểm độ dài lệnh và âm tàn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tăng Sustain có nhất thiết làm âm tiếp tục lâu hơn sau khi buông không?",
+  "explain": "Sustain thường là mức khi giữ phím, Release chi phối phần tàn sau nhả. Nếu âm bắt đầu tàn từ mức lớn hơn, có thể nghe lâu hơn dù chưa đổi thời gian Release.",
+  "principles": [
+    "ADSR mô tả đường bao. Attack đi lên ban đầu, Decay đi từ đỉnh về mức Sustain, Release bắt đầu khi nhả. Một số nguồn thêm Hold giữ đỉnh trước Decay hoặc có đường cong khác.",
+    "Nốt ngắn có thể bị nhả khi âm còn đi lên. Với mẫu kết thúc sớm, tăng Sustain cũng không tự tạo thêm phần âm chưa có. Đảm bảo đang chỉnh âm lượng chứ không phải màu lọc."
+  ],
+  "example": "Nốt ngắn mờ đi khi kéo Attack, nốt dài vẫn đạt mức quen. Trả Attack ngắn hơn đến lúc nhận được cả hai, rồi so hai độ nhả để đuôi không lấn câu đáp.",
+  "exception": "Nền có chủ ý tràn lên sau tiếng dẫn có thể cần đầu rất chậm. Để lớp khác giữ nhịp nếu nốt ngắn không mang thông tin cần nghe.",
+  "steps": [
+    {
+      "action": "Trên bản nguồn riêng mở đường bao âm lượng, thường ghi Volume hoặc VOL. Tăng riêng Attack rồi trả lại, nghe hai độ dài lệnh.",
+      "check": "Chỉ nốt nào chưa tới mức mong muốn trước khi nhả.",
+      "undo": "Nếu không đổi, kiểm đường bao đã bật và đúng đích, thử tắt hiệu ứng ngoài."
+    },
+    {
+      "action": "Trên nốt dài giảm mức Sustain để lộ khác biệt giữa đỉnh và thân. Thử thay Decay với cùng Sustain rồi trả cả hai về gốc.",
+      "check": "Nghe phần rơi sau đỉnh khác với mức đứng lâu.",
+      "undo": "Nếu mẫu đã tự tắt, chọn nguồn có thân giữ đủ lâu để phân biệt."
+    },
+    {
+      "action": "Chỉ đổi Release, nghe phần sau lúc buông. Sau khi biết từng tác động mới phối hợp đầu và đuôi cho nền.",
+      "check": "Nốt ngắn còn làm được việc, nền dứt đúng ý trước đáp.",
+      "undo": "Nếu nghe tách ở mép, nới nhả và thử buông sớm thay vì cắt gấp."
+    }
+  ],
+  "checkpoint": "Nốt dài thay đổi lúc còn giữ hay sau khi nhả? Tham số nào là mức thay vì thời gian?",
+  "compare": "Cùng lực và vị trí phím, so từng thay đổi với gốc, nghe lại trong nền ở mức gần nhau. Không lấy một thiết lập cho mọi độ dài.",
+  "vary": "Tạo nền vào chậm dưới câu dài nhưng chừa chỗ cho đáp ngắn, kiểm cả lúc đổi tốc độ.",
+  "problems": [
+    {
+      "sign": "Nốt ngắn mất đầu",
+      "test": "Trả Attack cũ, kiểm đầu có hiện lại ở cùng lực không.",
+      "remedy": "Rút thời gian lên hoặc tách nguồn cho nốt ngắn nếu đầu chậm là chủ ý của nền."
+    },
+    {
+      "sign": "Không nghe Sustain",
+      "test": "Giữ phím lâu, xem Decay có kịp về mức giữ trước lúc nhả và mẫu có còn âm.",
+      "remedy": "Thử trên nguồn ngân liên tục, giữ giới hạn của mẫu cũ."
+    },
+    {
+      "sign": "Rút Release mà vẫn vang",
+      "test": "Tắt hiệu ứng ngoài rồi so đuôi khi buông sớm.",
+      "remedy": "Nếu vang thuộc nhánh khác, trả Release và kiểm nhánh ấy theo P05.02."
+    }
+  ],
+  "hints": [
+    "Âm mất khi vừa vào, đang giữ hay đã nhả?",
+    "Dùng cùng phím, thử một lần ngắn một lần dài.",
+    "Đưa Attack về gốc rồi thay Release riêng, sau đó kiểm thân bằng mức Sustain."
+  ],
+  "assignment": "Tạo một lớp nền có đầu không tranh câu và đuôi nhường đúng lượt đáp. Dùng hai độ dài để chứng minh tác dụng của phần lên, mức giữ và nhả.",
+  "output": "Nguồn gốc và bản chỉnh lưu riêng cùng sơ đồ mức ở nốt ngắn, nốt dài.",
+  "evidence": [
+    "Đáp ứng hai lệnh với Attack và đoạn Decay về Sustain",
+    "Lúc nhả, phần còn sau đó và chi tiết đáp cần giữ"
+  ],
+  "marker": "Mốc nghe · đầu ngắn và khoảng sau phím dài",
+  "media": "optional",
+  "required": [],
+  "limit": "Đường bao tùy nhạc cụ. Hình trên màn hình không xác nhận biên độ tại loa khi còn xử lý khác.",
+  "recheck": "Mở lại thiết lập, thử đảo thứ tự dài và ngắn rồi ghép câu đáp.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đọc ADSR",
+      "levels": [
+        "Gọi mọi nút là thời gian",
+        "Biết đầu và đuôi",
+        "Phân biệt mức giữ, thời gian rơi và nhả bằng tai",
+        "Giải thích nốt bị nhả khi còn đang lên"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Chỉnh theo độ dài",
+      "levels": [
+        "Chỉ thử một nốt",
+        "Thay một nút",
+        "Tách từng biến và kiểm hai độ dài",
+        "Chọn cách khác khi mẫu không còn thân"
+      ]
+    }
+  ],
+  "recall": "Đổi nguồn có phần thân ngắn hơn. Tìm khi nào tăng mức giữ không giúp và thử một chỉnh sửa bảo vệ cú đầu.",
+  "week": "Trên câu mới có nhiều chỗ ngắt, so một đường bao chung và hai cách phát riêng. Kiểm nơi lời đáp cần khoảng trống nhất.",
+  "onward": "Giữ đường mức để thử thay riêng màu lọc tại P05.04.",
+  "source": "Image-Line, Channel Settings, phần Envelope với Attack, Hold, Decay, Sustain và Release.",
+  "review": "Sustain là mức trong phép thử này. Tách hai thời lượng trước khi chọn giải pháp cho cả câu.",
+  "version": 91
+}

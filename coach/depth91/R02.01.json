@@ -1,0 +1,104 @@
+{
+  "id": "R02.01",
+  "problem": "Đã hẹn làm thử một đoạn, nhưng chưa rõ có được bấm thu, giữ tệp hay dùng làm bài học. Bạn có thể chuẩn bị tới đâu ngay bây giờ?",
+  "input": "Một phiên trống, đoạn cá nhân để thử đường phát và phiếu mục tiêu gồm người tham gia theo vai, phạm vi dùng và thời điểm dừng.",
+  "alternative": "Làm một mình bằng tài liệu của bạn. Chọn tự thực hiện hoặc mô phỏng theo đúng hoàn cảnh, không tạo chữ ký hay lời đồng ý thay ai.",
+  "minutes": [
+    4,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.01",
+      "why": "Phân biệt đường phát với đường thu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.06",
+      "why": "Ghi phạm vi quyết định theo vai.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Người khác cho nghe một lần có đồng nghĩa được lưu một bản để ngày mai ghép thử không?",
+  "explain": "Tách các hành động nghe, ghi lại, chỉnh, giữ và chia sẻ. Một người có thể đồng ý thử cách hát trong phòng nhưng không đồng ý lưu giọng. Điều chưa rõ phải để chờ trước khi thao tác.",
+  "principles": [
+    "Phiếu đầu buổi ghi đích nghe, phần cần thử, ai có thể yêu cầu dừng và cách nhận biết đã dừng. Ghi bằng vai, không cần đưa danh tính vào sổ học.",
+    "Thư mục riêng cần biết ai có thể mở và có đang tự đồng bộ hay không. Nếu chưa kiểm, chỉ dùng tệp của chính bạn để thử."
+  ],
+  "example": "Tình huống giả định chỉ cho nghe tại chỗ. Người sản xuất thấy có thể đánh dấu thời điểm nhưng chưa được giữ giọng. Họ tập quy trình trên nguồn mình, để mục ghi và ghép ở trạng thái chờ. Không dùng phần nghe một lần cho bản giao.",
+  "exception": "Tự thu trên nền mượn vẫn cần rà nguồn nền. Quyết định với giọng của mình không thay đổi phạm vi sử dụng lớp khác.",
+  "steps": [
+    {
+      "action": "Trong FL mở bản thử của bạn, để nút Record tắt và kiểm input trên kênh Mixer không nhận mic. Ghi vị trí lưu cục bộ bằng mã thư mục.",
+      "check": "Khi chỉ phát đoạn thử có tín hiệu ra, không tạo take mới.",
+      "undo": "Nếu chưa phân biệt được đường ghi, dừng phát, quay về phiên trống không chọn đầu vào."
+    },
+    {
+      "action": "Lập bảng theo hành động và từng nguồn. Tập tín hiệu dừng bằng cách ngừng phát đoạn cá nhân, đối chiếu thư mục trước sau.",
+      "check": "Có cách dừng rõ, không phát sinh bản ghi ngoài dự kiến. Mục chưa rõ có người cần hỏi.",
+      "undo": "Nếu thấy tệp mới, dừng quy trình, xác định nguồn và đường thu trước khi làm tiếp. Không chia sẻ."
+    }
+  ],
+  "checkpoint": "Phần nào vẫn làm được khi một người đồng ý thử nhưng chưa cho ghi?",
+  "compare": "So hai phiếu giả định chỉ nghe và cho ghi nội bộ. Đi từng bước từ mở tới đóng. Nếu quy trình giống hệt, chỉ ra bước nào cần tách trước khi thao tác.",
+  "vary": "Đổi buổi trực tiếp thành nhận một take đã có. Xem lại quyền chỉnh sửa và nơi lưu thay vì mặc định từ việc đã nhận tệp.",
+  "problems": [
+    {
+      "sign": "Nút thu tắt nhưng mic vẫn vào tai",
+      "test": "Dừng phát và quan sát kênh có đầu vào, kiểm cả phần nghe trực tiếp ở thiết bị.",
+      "remedy": "Ngừng đường nghe không cần thiết, không thử bằng người khác. Quay về WAV riêng để kiểm."
+    },
+    {
+      "sign": "Phiếu chỉ ghi được dùng",
+      "test": "Thử trả lời riêng có được cắt và có được chia sẻ không.",
+      "remedy": "Tách từng hành động và đánh dấu phần phải hỏi, chỉ tiếp tục phần đã rõ."
+    }
+  ],
+  "hints": [
+    "Bạn định tạo thêm bản sao ở đâu?",
+    "Nếu có tín hiệu dừng, việc đầu tiên là gì?",
+    "Đi từ phần được nghe tới phần định giữ và khoanh bước chưa rõ."
+  ],
+  "assignment": "Lập kế hoạch cho phiên thử một đoạn của bạn. Xác định mục tiêu, vai, quyền thu và giới hạn dùng từng nguồn. Tập dừng trên âm thanh cá nhân rồi ghi phần có thể tiếp tục khi chưa được ghi giọng.",
+  "output": "Lưu phiếu và nhật ký thử dừng, không đính kèm giọng người khác hay giấy tờ riêng.",
+  "evidence": [
+    "Mục tiêu, vai và ranh giới buổi",
+    "Từng nguồn, việc cho phép và việc chờ",
+    "Tín hiệu dừng, nơi lưu và kết quả thử"
+  ],
+  "marker": "Mốc kiểm · lúc chuyển từ nghe thử sang hành động cần đồng ý",
+  "media": "none",
+  "required": [],
+  "limit": "Phiếu là ghi nhận quy trình của bạn. Ứng dụng không kiểm được đồng thuận hay quyền sử dụng.",
+  "recheck": "Mở lại phiên thử không thu, đọc từng mục trước khi chạm điều khiển và đối chiếu thư mục.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm đường dừng",
+      "levels": [
+        "Bắt đầu bằng thu",
+        "Có cách dừng chưa thử",
+        "Thử trên nguồn riêng và kiểm tệp phát sinh",
+        "Phát hiện đường nghe ngoài dự kiến trong phiên khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phạm vi từng nguồn",
+      "levels": [
+        "Gộp mọi hành động",
+        "Ghi vai nhưng thiếu giới hạn",
+        "Tách rõ hành động, nơi lưu và phần chờ",
+        "Lập lại phiếu khi chỉ được nghe một lần"
+      ]
+    }
+  ],
+  "recall": "Đổi sang phiên chỉ cho nghe và chọn đoạn tại chỗ. Tập dừng và ghi điều phải bỏ khỏi kế hoạch lưu.",
+  "week": "Thiết kế quy trình nhận take từ xa trên giấy. Dùng tệp cá nhân tập kiểm mã nguồn và hạn dùng, ghi câu cần xác nhận trước khi mở hoặc sửa tệp thật.",
+  "onward": "R02.02 ghi lại điều người diễn thực sự ưu tiên trong phạm vi đã thống nhất.",
+  "source": "Tệp riêng để thử đường phát. Không cần mở mic, kết nối ngoài hoặc mời người khác.",
+  "review": "Hình thức tham gia và quyền nguồn là hai vấn đề riêng. Ghi mô phỏng không tạo quyền dùng âm thanh.",
+  "version": 91,
+  "participation": true
+}

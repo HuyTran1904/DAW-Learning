@@ -1,0 +1,121 @@
+{
+  "id": "A05.08",
+  "problem": "Bạn chỉ muốn một chữ cuối vọng lại, nhưng câu trước cũng lặp và chữ mở đoạn sau bị lấp. Nên đóng núm nào để đuôi còn tự tắt?",
+  "input": "Một kênh giọng hoặc lead tự có, đường gửi riêng và đoạn có câu tiếp theo. Giữ bản trước tự động hóa.",
+  "alternative": "Thiếu delay, dùng vang thuần trên nhánh riêng để thử cửa gửi. Nếu chỉ có một đường tiếng, dùng bản trích riêng làm đầu vào hiệu ứng và ghi chưa thử tự động hóa send.",
+  "minutes": [
+    5,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.07",
+      "why": "Đặt tiếng lặp trong khe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.06",
+      "why": "Tách đường gửi khỏi tiếng trực tiếp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.06",
+      "why": "Chọn phần phụ âm cần giữ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi khóa đầu vào của nhánh sau một chữ, phần tiếng đã đi vào bộ lặp có còn tiếp tục không?",
+  "explain": "Delay throw là cho một mảnh chủ đích đi vào đường lặp. Đóng tín hiệu gửi ngăn vật liệu mới đi vào. Đóng đầu ra nhánh sẽ làm mất cả phần đuôi đang nghe.",
+  "principles": [
+    "Trên nhánh gửi chỉ lấy phần hiệu ứng để đường trực tiếp không bị nhân. Feedback là lượng tín hiệu hồi vào bộ lặp, ảnh hưởng số lần lặp nghe được và độ dài đuôi. Bắt đầu thấp.",
+    "Thời điểm mở quyết định phụ âm nào đi vào. Thời gian trễ quyết định lúc nó trở ra. Hai quyết định liên quan nhưng không thay nhau được."
+  ],
+  "example": "Chữ cuối có âm xát dài. Nhánh lặp làm xì nổi trên câu mới. Giữ độ trễ, thử mở sau âm xát, đóng sau thân. Nếu chữ lặp mất nhận diện, thử trả một phần phụ âm rồi giảm hồi tiếp thay vì lùi thêm.",
+  "exception": "Một lần lặp bị ngắt đúng vào điểm đổi cảnh có thể có chủ đích. Khi ấy ghi rõ đang điều khiển đầu ra và làm êm mép, đừng nhầm với để đuôi tự tắt.",
+  "steps": [
+    {
+      "action": "Trong Mixer giữ đường giọng tới tổng, gửi thêm tới một insert chứa delay chỉ lấy phần xử lý. Đặt hồi tiếp thấp, tắt mức gửi và kiểm đường trần.",
+      "check": "Giọng không đổi mức bất ngờ và không có vật liệu mới vào nhánh.",
+      "undo": "Nếu nghe hai bản khô, kiểm núm Dry và Mix trong hiệu ứng lẫn khe."
+    },
+    {
+      "action": "Tạo Automation Clip từ núm gửi có thể tự động hóa, đặt mức nền bằng 0. Mở êm cho chữ đích rồi về 0 sau phần cần lấy. Nghe riêng nhánh trả trong khi nguồn còn cấp tín hiệu.",
+      "check": "Nghe đúng phần đã chọn và đuôi vẫn tắt dần khi cửa đóng.",
+      "undo": "Nếu nhánh im khi solo, kiểm có tắt luôn đường cấp không. Tách nghe trả trên bản sao."
+    },
+    {
+      "action": "Giữ cửa gửi, so hai độ dài đuôi bằng hồi tiếp hoặc hai cửa khác nhau với cùng độ trễ. Trả cả câu sau và thử gộp.",
+      "check": "Không lặp dư tiếng trước, không che từ vào sau.",
+      "undo": "Nếu có cạnh gắt, kiểm phụ âm đi vào trước khi giảm toàn bộ tín hiệu trả."
+    }
+  ],
+  "checkpoint": "Thay núm nào nếu tiếng lặp đầu đúng nhưng tiếng lặp thứ hai đè từ mới?",
+  "compare": "So hai bản cùng mức đường trực tiếp từ trước chữ đích. Chuyển qua lượt tắt hiệu ứng và nghe hết câu sau. Giữ ít lượt lặp hơn nếu ý đáp vẫn rõ.",
+  "vary": "Dùng đuôi vang thay lặp và kiểm điều gì thay đổi về khoảng cách người kể.",
+  "problems": [
+    {
+      "sign": "Vọng cả âm cuối của từ trước",
+      "test": "Nghe đầu vào nhánh khi kéo điểm mở muộn dần.",
+      "remedy": "Thu hẹp cửa gửi, kiểm cả độ dốc mở và hơi trước chữ."
+    },
+    {
+      "sign": "Đuôi mất đúng lúc đóng",
+      "test": "Kiểm đang tự động hóa fader trả hay núm gửi.",
+      "remedy": "Chuyển điều khiển về lượng gửi nếu muốn đuôi rơi tự nhiên."
+    },
+    {
+      "sign": "Lặp trúng chữ nhưng che câu mới",
+      "test": "Đếm lần lặp chồng lên từ kế và nghe một lượt hồi tiếp thấp.",
+      "remedy": "Điều chỉnh hồi tiếp hoặc thời gian trễ, nghe lại khi gộp."
+    }
+  ],
+  "hints": [
+    "Bạn muốn chặn âm mới hay cắt đuôi cũ?",
+    "Phụ âm nào thực sự lọt vào nhánh?",
+    "Nghe chỉ lần lặp đầu trước khi tăng hồi tiếp."
+  ],
+  "assignment": "Cho một chữ hoặc một âm dẫn đi vào hiệu ứng riêng. So hai cách chọn vùng gửi hoặc hai đuôi, giữ đường chính cố định. Kiểm tiếng trước, dấu đích và câu sau ở stereo lẫn mono.",
+  "output": "Nộp hai WAV cùng vùng gồm cả đuôi. Lưu đường điều khiển, điểm mở đóng và ghi cách nghe riêng phần trả.",
+  "evidence": [
+    "Âm đích và vùng cho qua",
+    "Đường gửi, đường trả và biến đổi giữa hai bản",
+    "Mốc lặp dư, lần vào sau và thử gộp"
+  ],
+  "marker": "Mốc nghe · ranh giới trước chữ, tiếng đáp và từ mở câu kế",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không đọc được núm đang điều khiển từ WAV. Với tiếng thay hoặc chỉ có vang, ghi đúng phần chưa kiểm về lời và hồi tiếp.",
+  "recheck": "Phát từ trước cửa gửi rồi giữ phát tới sau câu kế. So khi giảm hẳn lượng gửi trước chữ với khi chỉ khóa sau chữ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phân biệt gửi và trả",
+      "levels": [
+        "Cắt cả giọng chính",
+        "Tách được nhánh",
+        "Chọn đúng chữ, giữ đường trực tiếp và kiểm đuôi sau khi đóng",
+        "Thiết kế lại được cho cả đuôi tự tắt và đuôi ngắt chủ ý"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Đặt tiếng đáp không tranh câu",
+      "levels": [
+        "Chỉ nghe solo hiệu ứng",
+        "Nhận ra một lần lặp dư",
+        "So hai cách qua ba mốc, nghe cả khi gộp",
+        "Chuyển sang khoảng ngắn hơn và kiểm phần phụ âm còn nhận ra"
+      ]
+    }
+  ],
+  "recall": "Dùng chữ đầu có phụ âm rõ ở câu khác. Nộp hai cửa gửi và kiểm phần lấy đà trước đó.",
+  "week": "Đổi sang đuôi vang cho đoạn kết mới. So hai cách gửi cùng mốc, nộp cặp và mô tả thay đổi khoảng cách khi về mono.",
+  "onward": "Trong A05.09 thử điều khiển bè đệm thay vì gửi thêm tín hiệu từ giọng.",
+  "source": "Đường gửi Mixer và Automation Clip trong FL Studio trên phiên của học viên.",
+  "review": "Cần nghe trước, trong và sau cửa. Không kết luận đúng cách điều khiển chỉ vì nghe ít lặp.",
+  "version": 91
+}

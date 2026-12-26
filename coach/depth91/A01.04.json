@@ -1,0 +1,117 @@
+{
+  "id": "A01.04",
+  "problem": "Bạn thích lực giải của át bảy nhưng muốn đường trầm tiến vào đích bằng bước sát hơn. Thay gốc có thể làm giọng cọ dù hai âm dẫn vẫn nghe quen. Hãy kiểm cả ba đường.",
+  "input": "Một câu của bạn có hợp âm át bảy về đích rõ, bass có thể đổi và lead cố định. Tách hai bè giữa ra để nghe riêng.",
+  "alternative": "Nếu chưa tách kênh, lưu một bản sao pattern, ghi vị trí gốc, bậc ba và bảy trên Piano roll. Tắt từng nốt trên bản thử thay vì thay cả nhạc cụ.",
+  "minutes": [
+    6,
+    18,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.02",
+      "why": "Xác định gốc và âm dẫn tới đích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.05",
+      "why": "Nghe từng bè qua điểm chuyển.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.04",
+      "why": "Phân biệt đảo và thay gốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đổi bass sang một nốt khác của chính hợp âm át có phải đã thay át cách ba cung không?",
+  "explain": "Đó có thể chỉ là thế đảo. Phép thay ở đây dùng một hợp âm át bảy khác có gốc cách gốc cũ sáu bán âm. Cần kiểm cả các thành phần còn lại.",
+  "principles": [
+    "Trong hợp âm át bảy, bậc ba trưởng cách gốc bốn bán âm và bậc bảy thứ cách gốc mười bán âm. Hai âm này cách nhau sáu bán âm, gọi là quãng ba cung. Khi gốc mới cao hơn gốc cũ sáu bán âm, bậc ba mới nằm ở vị trí mười, bậc bảy mới ở vị trí mười sáu, tương đương bốn sau khi trừ quãng tám.",
+    "Trên đàn chia đều hai cao độ có thể giữ nguyên nhưng đổi vai và cách viết. Khi át gốc đi xuống quãng năm đúng về đích, gốc thay thế nếu đặt sát ngay trên đích sẽ đi xuống nửa cung. Phần còn lại của khối và quan hệ với giọng không tự động giữ nguyên."
+  ],
+  "example": "Bản gốc có bước bass nhảy vào đích. Giữ hai bè dẫn, thay gốc, tạm bỏ bậc năm cũ và nghe riêng bước trầm sát đích. Nếu hướng tới đích còn rõ nhưng lead thành âm cọ, thử cách xếp khác hoặc trả át cũ dưới chữ dài. Chọn theo tác dụng lên lời.",
+  "exception": "Nếu câu cần sức bật của một bước trầm rộng, bước nửa cung có thể làm điểm đến quá mềm. Thế đảo của át ban đầu là lựa chọn đối chứng khác, không phải cùng thủ pháp.",
+  "steps": [
+    {
+      "action": "Trên Piano roll chỉ ra gốc át cũ, đánh dấu bậc ba và bảy. Nghe riêng hai bè qua cách chúng tới đích, ghi bè nào đổi và bè nào ở lại.",
+      "check": "Kiểm được khoảng sáu bán âm giữa hai thành phần khi quy về một quãng tám.",
+      "undo": "Nếu sai, kiểm có phải hợp âm trưởng bảy trưởng hoặc khối thiếu bậc ba không. Chọn đúng loại trước."
+    },
+    {
+      "action": "Trong pattern B đặt gốc mới cách sáu bán âm, giữ hai bè đã đánh dấu và kiểm vai mới. Bỏ các bản trùng gốc và bậc năm cũ trong phép thử tối giản.",
+      "check": "Nghe được đường bass mới, xác định hai âm hoán đổi vai mà không cần di chuyển chúng.",
+      "undo": "Nếu vẫn nghe gốc cũ, truy lớp bass nhân đôi hoặc pedal và tạm ngắt trên phiên thử."
+    },
+    {
+      "action": "Thêm lead, nếu cần thử bậc năm theo gốc mới riêng. So với A và một thế đảo cũ. Nghe một lần theo giọng, một lần theo bass tới đích.",
+      "check": "Biết chỗ cọ là do gốc mới, nốt thêm hay cách xếp.",
+      "undo": "Nếu hướng về mờ, bỏ phần thêm, nghe đích sau cặp dẫn rồi quyết định có nên trả A."
+    }
+  ],
+  "checkpoint": "Giữ bậc năm cũ bên trên gốc mới có chắc vẫn tạo bậc năm đúng không? Hãy đếm lại khoảng thay vì nhìn hình bàn phím.",
+  "compare": "So từ cùng hợp âm trước tới sau đích ở mức cân. Dừng khi biết lý do dùng bước bass mới và chi tiết nào phải bảo vệ trong lead.",
+  "vary": "Dùng một lần vào đích có lead ngân qua cả hai khối. Thử thế đảo trước để đánh giá có cần đổi gốc thật không.",
+  "problems": [
+    {
+      "sign": "Chỉ thấy bass khác nhưng không có lực về",
+      "test": "Tắt phần trang trí và nghe từng bè dẫn tới đích trong bản gốc và B.",
+      "remedy": "Trả đúng hai âm định hướng, kiểm đường giải và thời điểm bass đổi."
+    },
+    {
+      "sign": "Lead cọ mạnh ngay khi thay gốc",
+      "test": "Bỏ bậc năm và bản trùng, so giọng với riêng gốc mới.",
+      "remedy": "Nếu chính gốc xung đột, thử vị trí khác trong câu hoặc giữ át cũ. Không sửa giai điệu để cứu mẹo."
+    },
+    {
+      "sign": "Không nhận ra đổi vai hai bè",
+      "test": "Nghe hai bè riêng rồi thêm lần lượt từng gốc.",
+      "remedy": "Cặp riêng giống nhau là điều dự kiến. Kiểm khoảng từ từng gốc và bước bass về đích."
+    }
+  ],
+  "hints": [
+    "Bạn đã thay gốc hay đổi nốt thấp nhất?",
+    "Nghe hai bè dẫn không bass rồi trả gốc cũ và mới.",
+    "Giữ bậc ba và bảy cũ, tạm bỏ âm trùng, kiểm từng khoảng từ gốc cách sáu bán âm."
+  ],
+  "assignment": "Thử thay một át bảy trong câu tự có. Đối chiếu với đổi thế đảo, giải thích vai mới của hai âm dẫn và quyết định theo bass, lực giải và chữ mốc.",
+  "output": "Lưu nền gốc, nền thay và ghi chú thử đảo. Đánh dấu hai bè cùng vị trí và cách chúng đến đích.",
+  "evidence": [
+    "Gốc cũ mới, cặp đổi vai và đường bass",
+    "Cách giải từng bè, tác động vào lead và lựa chọn so với đảo"
+  ],
+  "marker": "Mốc nghe · từ trước át đến sau điểm về và chữ đi qua",
+  "media": "optional",
+  "required": [],
+  "limit": "Tên tương đương cao độ trên đàn chia đều không đảm bảo cách viết hoặc chức năng giống hệt trong mọi ngữ cảnh.",
+  "recheck": "Tự dựng lại hai vai bằng số bán âm từ gốc, kiểm khi chỉ nghe bass và lead rồi trả đủ bè.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tái lập phép thay",
+      "levels": [
+        "Chỉ đổi bass tùy ý",
+        "Đếm được sáu bán âm",
+        "Chứng minh đổi vai ba và bảy, kiểm nốt còn lại",
+        "Tách được thế đảo và vai của nốt giữ thêm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ đường giải",
+      "levels": [
+        "Mặc định mới hay hơn",
+        "Theo được bass",
+        "So lực về, hai bè và lời cùng mức",
+        "Giữ gốc cũ khi bước rộng hoặc âm lead quan trọng hơn"
+      ]
+    }
+  ],
+  "recall": "Dùng một đích có âm ngân dễ cọ, thử thay át và thử đảo. Ghi âm nào đổi vai và vì sao một cách ít ảnh hưởng lời hơn.",
+  "week": "Ở chỗ có bass giữ từ trước, kiểm phép thay trên các bè trên rồi thử đổi cả gốc trầm. Phân biệt đổi màu với thay đường dẫn thật và chọn cách giữ mục đích câu.",
+  "onward": "Nếu chỉ cần nối nhẹ hai nơi, cân nhắc một khối lướt ở A01.05.",
+  "source": "Open Music Theory, Substitutions. Kiểm thêm bằng số bán âm trong một hợp âm át bảy và nghe từng bè trên chất liệu cá nhân.",
+  "review": "Giữ cặp ba và bảy không có nghĩa bê nguyên cả khối cũ trên một bass mới.",
+  "version": 91
+}

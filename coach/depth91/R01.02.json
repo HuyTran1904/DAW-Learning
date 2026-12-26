@@ -1,0 +1,107 @@
+{
+  "id": "R01.02",
+  "problem": "Người nghe chủ động mở bài từ đầu có thể chờ câu chính. Người vừa bước vào một hoạt động chỉ có ít giây để nhận tín hiệu. Bạn sẽ mở cùng một bài ra sao?",
+  "input": "Chọn một đoạn có dấu nhận diện do bạn tự viết. Đặt hai tình huống giả định và cùng một giới hạn thời gian cho hai phần mở.",
+  "alternative": "Không cần người tham gia. Dùng đồng hồ trong Playlist và tự gõ khi nhận ra dấu, ghi rõ bạn đã biết trước câu.",
+  "minutes": [
+    4,
+    11,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.01",
+      "why": "Tách bối cảnh thật và giả định.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.01",
+      "why": "Vạch đường đi tới câu chính.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đưa toàn bộ câu chính lên đầu có luôn làm người nghe biết lúc nào nên tham gia không?",
+  "explain": "Nhận ra chất liệu và biết lúc vào là hai nhiệm vụ. Dấu xuất hiện sớm có thể giúp việc đầu, nhưng phải có quan hệ rõ với điểm đến mới giúp được việc sau.",
+  "principles": [
+    "Chọn thời điểm bắt đầu tính từ lúc người nghe thực sự vào cuộc. Nếu có tiếng dẫn trước mốc này, nó không giúp người đến muộn.",
+    "Đo thời gian đến tín hiệu đầu và đến lúc ý chính hiện đủ. Ghi thêm vai trò đoạn giữa để phân biệt chuẩn bị với chờ vô ích."
+  ],
+  "example": "Bản mở cho người tập cần biết lúc bắt đầu. Lần thử đầu nghe được tiếng báo rất sớm nhưng không đoán nổi khi nào bước. Tác giả thay phần nối bằng động tác lặp có kết thúc rõ. Nếu đếm tới điểm vào được cả lúc bỏ hình, bản này đáng thử tiếp.",
+  "exception": "Đề muốn giữ bất ngờ có thể cần trì hoãn nhận diện. Đừng loại chỉ vì tín hiệu đầu tới muộn nếu đó là điều đã thống nhất.",
+  "steps": [
+    {
+      "action": "Đặt con trỏ Playlist ở đầu đoạn, đánh dấu giới hạn và điểm vào dự kiến. Nghe từ đầu và từ giữa phần dẫn.",
+      "check": "Ghi điều còn đủ để nhận biết khi lỡ tín hiệu đầu.",
+      "undo": "Nếu nghe được vì nhìn con trỏ, che thước và dùng tay gõ mốc."
+    },
+    {
+      "action": "Lưu hai phương án cùng chiều dài. Với một hướng thử cho người nghe chờ một câu trả lời, hướng kia thử báo sớm. Tự quyết định phần còn lại dẫn đi đâu.",
+      "check": "Nêu được việc từng đoạn mở làm ngoài chiếm thời gian.",
+      "undo": "Nếu chỉ cắt bớt, trả khung cũ rồi đổi vai lớp dẫn hoặc thứ tự hé lộ."
+    }
+  ],
+  "checkpoint": "Dấu đầu và điểm được phép vào khác nhau bao lâu, khoảng giữa có cần thiết không?",
+  "compare": "Cân mức hai WAV, nghe cả hai trong từng tình huống. Đổi thứ tự, ghi giây nhận ra và giây vào. Chọn bằng nhiệm vụ, tránh suy đoán phần trăm khán giả thích.",
+  "vary": "Giả sử mất hai giây đầu ở cả hai hướng. Tìm cách dự phòng mà không nhắc lại nguyên câu.",
+  "problems": [
+    {
+      "sign": "Biết bài gì nhưng vào sai",
+      "test": "Gõ thử sau tín hiệu mà không nhìn lưới.",
+      "remedy": "Làm rõ ranh giới kết phần dẫn rồi kiểm từ một vị trí đến muộn."
+    },
+    {
+      "sign": "Không nghe hai hướng khác nhau",
+      "test": "So thứ tự các vai và mốc lộ dấu trên hai bản.",
+      "remedy": "Nếu mọi thứ trùng, đổi cách báo trước điểm đến rồi thử cùng thời lượng."
+    }
+  ],
+  "hints": [
+    "Ai biết trước phần tiếp theo?",
+    "Bạn muốn người nghe làm gì ở giây nào?",
+    "Rút dấu sớm nhất và thử bước vào từ giữa."
+  ],
+  "assignment": "Tự thiết kế hai mở đầu cùng thời lượng cho một bài, một để nghe liền mạch và một cần nhận ra nhanh. Đặt hai người nghe cụ thể, giới hạn, cách dẫn và phép thử. Chọn hướng cho từng hoàn cảnh.",
+  "output": "Lưu hai WAV từ cùng điểm bắt đầu tới cùng ranh giới, kèm phiếu thử chéo.",
+  "evidence": [
+    "Hai người nghe giả định và hành động",
+    "Thời hạn, mốc nhận ra và mốc vào từng bản",
+    "Chọn bản cùng rủi ro nếu nghe muộn"
+  ],
+  "marker": "Mốc nghe · tín hiệu đầu và điểm ý chính đủ rõ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự gõ lại không đo khả năng giữ chân khán giả. Chưa có người thử thì ghi giả định.",
+  "recheck": "Đổi thời điểm bắt đầu nghe ở cả hai, thử đánh dấu lại mà không nhìn đồng hồ.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Thiết kế điểm vào",
+      "levels": [
+        "Chỉ đổi độ dài",
+        "Có hai hướng chưa rõ người dùng",
+        "Phân vai phần mở theo hai nhiệm vụ và giữ hạn",
+        "Thay cách dẫn khi mất đầu mà vẫn đạt mục đích"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm cách nhận tín hiệu",
+      "levels": [
+        "Chỉ ghi thời lượng tổng",
+        "Ghi giây lộ ý",
+        "Phân biệt nhận ra với vào đúng và thử chéo",
+        "Chỉ ra cảnh bản nhanh lại bất lợi"
+      ]
+    }
+  ],
+  "recall": "Đổi điểm tiếp xúc thành lúc vừa dứt lời giới thiệu. Viết hai cách mở và kiểm khi câu giới thiệu dài thêm.",
+  "week": "Soạn hai hướng mở màn trực tiếp cho người diễn và người xem. Thử mốc đếm vào trong FL, ghi điều còn phải kiểm trên sân khấu.",
+  "onward": "Ở R01.03, kiểm người hát có đủ điều kiện vào đúng câu bạn vừa chuẩn bị không.",
+  "source": "Đầu bài tự viết, chân dung người nghe do bạn giả định. Không có số liệu khảo sát.",
+  "review": "Đánh giá hành động nghe và cấu trúc dẫn, không lấy tốc độ lộ hook làm chuẩn chung.",
+  "version": 91,
+  "creation": "Tự dựng hai cảnh tiếp xúc, viết hai mở đầu cùng thời lượng và chọn bằng phép thử nhận dấu lẫn điểm vào."
+}

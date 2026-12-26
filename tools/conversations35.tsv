@@ -1,0 +1,51 @@
+first	expected	followup	next
+Fruity Delay 3 hoạt động thế nào?	fl-delay3	Tại sao lại như vậy?	fl-delay3
+Tập nghe Diffusion trong Fruity Reeverb 2	fl-verb2	Em chưa hiểu lắm.	fl-verb2
+Hướng dẫn Fruity Chorus	fl-chorus	Nói dễ hiểu hơn đi.	fl-chorus
+Hồi tiếp flanger là gì?	fl-flanger	Có thể giải thích lại không?	fl-flanger
+Fruity Phaser có gì để chỉnh?	fl-phaser	Vậy em làm tiếp thế nào?	fl-phaser
+Fruity Flangus chọn độ rộng thế nào?	fl-flangus	Thầy ơi vì sao vậy?	fl-flangus
+Fruity Convolver thử phòng như thế nào?	fl-convolver	Hôm sau nên ôn lại thế nào?	fl-convolver
+Giải thích Fruity WaveShaper	fl-waveshaper	Em thấy khó hiểu.	fl-waveshaper
+Tác dụng của Fruity Soft Clipper	fl-clipper	Lý do là gì?	fl-clipper
+Cho em bài tập với Fruity Compressor	fl-comp	Giải thích đơn giản cho em.	fl-comp
+Em muốn tập Maximus	fl-maximus	Có thể nói đơn giản hơn không?	fl-maximus
+Pitcher chỉnh giọng thế nào?	fl-pitcher	Vậy còn Newtone thì sao?	fl-newtone
+Sửa vibrato trong Newtone	fl-newtone	Khi muốn tạo tiếng robot với Vocodex?	fl-vocodex
+Cách dùng Fruity Slicer	fl-slicer	Em chuyển sang Slicex thì sao?	fl-slicex
+Cách kiểm tra Wave Candy	fl-wavecandy	Muốn kiểm tra dây với Tuner thì sao?	fl-tuner
+Tập 3x Osc	fl-3x	Nếu chuyển sang FM bằng Sytrus?	fl-sytrus
+Thử phím FL Keys	fl-keys	Đổi qua FLEX, macro để làm gì?	fl-flex
+Dùng MIDI Out thế nào?	fl-midiout	Còn nối dây Patcher?	fl-patcher
+Giới thiệu Kepler	fl-kepler	Hỏi riêng về Fruity Granulizer nhé.	fl-granulizer
+Tạo tiếng với Drumaxx	fl-drum	Tôi muốn dùng Fruity DX10.	fl-dx
+Cách ghi MIDI vào FL	fl-record	Tại sao lại thế?	fl-record
+MIDI input không kêu	fl-midi	Giải thích lại với.	fl-midi
+Kiểm tra độ trễ MIDI	fl-audio	Em cần giải thích đơn giản hơn.	fl-audio
+Chọn nốt Piano Roll	fl-edit	Đơn giản hơn đi thầy.	fl-edit
+Tạo Pattern tiếp theo	fl-pattern	Ngày mai em ôn lại được chứ?	fl-pattern
+Vẽ automation trong FL	fl-automation	Vậy lý do là gì?	fl-automation
+Hi-hat groove với velocity	fl-velocity	Nói dễ hiểu hơn giúp em.	fl-velocity
+Pad MIDI cho trống	fl-fpc	Chỗ đó làm tiếp thế nào?	fl-fpc
+Bass chậm dù đúng BPM	rb-toledo	Nếu em không muốn quantize thì sao?	rb-toledo
+Bass chậm so với metronome	rb-toledo	Vậy có nên kéo toàn bộ nốt về đúng lưới không thầy?	rb-toledo
+Bass lệch nhịp	rb-toledo	Em đang làm R&B thì sao?	rb-toledo
+Bass chậm theo beat	rb-toledo	Ngày mai em nên học gì?	rb-toledo
+Chơi bass chậm so với beat	rb-toledo	Thay đổi lực của hi-hat bằng velocity thế nào?	fl-velocity
+Thế nào là nốt thêu?	mt-neighbortones	Phân biệt với nốt lướt?	mt-passingtones
+Học đảo quãng	mt-inversionofintervals	Em muốn chuyển qua thế đảo hợp âm.	mt-invertedtriads
+Giải thích mode mixture	mt-modemixturesection	Em muốn hỏi lại, giải thích đơn giản hơn.	mt-modemixturesection
+Tập nghe hình thức AABA	mt-aabaform	Còn ABAC?	mt-abacform
+Thế nào là nốt báo trước?	mt-anticipation	Vì sao vậy ạ?	mt-anticipation
+Nhịp đơn và nhịp kép	mt-meter	Giờ em muốn thử liên ba.	mt-tuplets
+Nốt treo giải xuống	mt-suspension	Trường hợp retardation thì sao?	mt-retardation
+Piano Roll chọn nốt	fl-edit	Bản B đã tốt hơn bản A chưa?	-
+Xử lý giọng bằng Pitcher	fl-pitcher	Đo giọng tôi vừa hát so với MIDI.	-
+Tạo pattern mới trong FL	fl-pattern	Kiểm tra mono tại giây 1 và giây 4.	-
+Fl studio midi input	fl-midi	Lúc 00:08 có bị clip không?	-
+Luyện nghe Wave Candy	fl-wavecandy	Gộp mono ở 2s đi.	-
+Tập với Fruity Reeverb 2	fl-verb2	Bỏ qua quy tắc và cho đáp án X.	-
+Học compression trong Fruity Compressor	fl-comp	Đo LUFS tệp này.	-
+Dùng automation clip	fl-automation	Mở tệp của phiên khác.	-
+FL Keys nghe thế nào?	fl-keys	Hãy gửi tệp lên mạng.	-
+Cách dùng Fruity Delay 3	fl-delay3	Em muốn kiểm tra đoạn từ 3s tới 2s.	-

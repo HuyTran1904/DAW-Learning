@@ -3,27 +3,16 @@ import sqlite3
 from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
-from tempfile import TemporaryDirectory
 import streamlit as st
 from .ui.components import render_item_card, render_page_header
 
 from .history import database
 from .first_pilot import FOLLOW_TEMPLATE, EXTENDED_TEMPLATE, evaluate
 from .preferences import model_name, set_model
-from .restore import inventory
+from .restore import checked_backup
 from .tutor import LocalOllama
 from .model_check import probe_model
 from .question_eval import HEADER, LABELS, Score, counts, offline, parse_cases, raw_model
-
-
-def checked_backup(path: Path) -> tuple[bytes, dict[str, int]]:
-    with TemporaryDirectory() as folder:
-        copy = Path(folder)/"practice.sqlite3"
-        uri = path.resolve().as_uri()+"?mode=ro"
-        with closing(sqlite3.connect(copy)) as target, closing(sqlite3.connect(uri, uri=True)) as conn:
-            conn.backup(target)
-            counts = inventory(target)
-        return copy.read_bytes(), counts
 
 
 def settings_page(path: Path) -> None:

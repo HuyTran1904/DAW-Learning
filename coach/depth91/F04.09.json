@@ -1,0 +1,113 @@
+{
+  "id": "F04.09",
+  "problem": "Đầu vòng đầu nghe gọn, đến lượt hai lại có một cú đúp. Có thật hai nốt cùng phát, hay là phần còn lại của tiếng cuối?",
+  "input": "Bản sao dự án có mốc cuối và đầu vòng rõ. Chọn một tiếng cần vào đúng một lần, chừa đủ chỗ nghe trước biên.",
+  "alternative": "Nếu vòng đang sạch, ở nhánh tập tự thêm một clip ngắn trùng mốc để tập tắt kiểm. Ghi là tình huống chủ động và giữ gốc an toàn.",
+  "minutes": [
+    4,
+    13,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.08",
+      "why": "Sửa một lần dùng mẫu mà không ảnh hưởng bản khác.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.01",
+      "why": "Phân biệt lúc nhả với lúc tắt tiếng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nghe từ ngay đầu đã sạch mà chỉ nghe đúp khi đi qua biên, phần nào từ lượt trước cần kiểm trước khi xóa nốt?",
+  "explain": "Một nốt mới có thể chạm phần cuối còn vang. Cũng có thể hai clip cùng phát sự kiện ở biên. Cắt đuôi không xóa lần kích thứ hai, còn bỏ đầu mới dễ tạo lỗ hổng.",
+  "principles": [
+    "Nghe hai tiếng tách sát nhau và nghe một cú dày hoặc lớn bất thường là hai dấu hiệu khác nhau. Hai lần kích trùng khít có thể nhập thành một cú, nên phải kiểm số lệnh và clip.",
+    "Đặt hai lượt liền nhau trong Playlist cho phép thử qua biên mà không cần đầu phát tự quay về. Nếu chỉ lỗi khi tự lặp, cần kiểm cả giới hạn vùng và cách nguồn giữ trạng thái qua lần quay lại."
+  ],
+  "example": "Khi tắt clip nghi chồng, phần đầu biến mất hoàn toàn. Bật lại clip và chỉ rút đuôi nốt trước trên bản thử, cú vào trở nên rõ. Giữ đầu mới và kiểm đường cũ có bị cụt khi nghe trọn vòng.",
+  "exception": "Hai nhạc cụ có thể cùng đánh để tạo một cú dày có chủ ý. Chỉ loại nguồn khi xác định nó gây lần vào thừa hoặc phá ý định nghe.",
+  "steps": [
+    {
+      "action": "Ở Playlist bật Song, nghe từ đầu rồi nghe từ trước biên qua lượt sau. Trên bản tập xếp hai lượt nối tiếp, tắt tự lặp, phóng to vùng biên và tắt từng clip nghi chồng.",
+      "check": "Ghi lỗi có trong lần phát thẳng hay chỉ khi quay lại, và clip nào còn tạo đầu tiếng.",
+      "undo": "Nếu mất cả mốc, bật lại clip ngay. Xem cả hàng khác và vùng chọn trước khi kết luận."
+    },
+    {
+      "action": "Mở Piano roll của mẫu nghi vấn, kiểm số lần kích hai phía biên. Từ bản gốc thử rút riêng nốt cũ trên mẫu đã tách và so với lần tắt clip.",
+      "check": "Phân biệt mất một đầu kích với đuôi cũ ngắn lại. Kiểm cả độ liền của phách trước.",
+      "undo": "Nếu đuôi vẫn còn, tạm tắt tiếng vang hoặc độ trễ lặp trên bản riêng, rồi trả lại để kiểm đúng nguyên nhân."
+    },
+    {
+      "action": "Giữ thay đổi nhỏ nhất phù hợp. Phát ít nhất bốn lượt từ trước biên và thử lại một lần không lặp.",
+      "check": "Nghe một lần vào đúng ý ở mỗi lượt và không xuất hiện khe mới.",
+      "undo": "Nếu chỉ phát lặp mới lỗi, so điểm cuối vùng với đầu lượt kế, lưu giới hạn chưa phân biệt được thay vì xóa nốt."
+    }
+  ],
+  "checkpoint": "Tắt clip nào thì mất hẳn đầu mới? Rút nốt nào chỉ đổi phần đuôi? Giải thích vì sao hai phép thử cho thông tin khác nhau.",
+  "compare": "Cùng tốc độ, nguồn, mức và điểm vào trước mốc. Đối chiếu phát thẳng qua hai lượt với phát vòng. Giữ bản qua bốn lượt không có cú thừa lẫn hụt.",
+  "vary": "Tìm một vòng khác bị hẫng, thử khôi phục đuôi hoặc trả vùng phát về đúng biên, mỗi lần chỉ đổi một thứ.",
+  "problems": [
+    {
+      "sign": "Đầu vòng lớn bất thường",
+      "test": "Tắt từng clip nằm cùng mốc, xem còn mấy đầu kích. Nghe lại từ trước biên.",
+      "remedy": "Nếu trùng ngoài ý, để tắt đúng bản dư rồi kiểm nơi khác dùng chung Pattern trước khi bỏ clip."
+    },
+    {
+      "sign": "Có bóng tiếng trước cú mới",
+      "test": "Giữ nguyên đầu và thử rút đuôi cũ. Tắt riêng hiệu ứng lặp để phân biệt tiếng nhắc lại.",
+      "remedy": "Chỉnh phần đuôi hoặc lượng hiệu ứng đã xác định, nghe cả phách cũ để tránh cụt."
+    },
+    {
+      "sign": "Chỉ lỗi khi bật Loop",
+      "test": "So phát thẳng với phát qua vùng chọn. Kiểm mép vùng có lấy cả đầu sự kiện sau không.",
+      "remedy": "Đặt lại biên rồi thử nhiều lượt. Nếu không tái hiện ổn định, giữ bản gốc và ghi rõ cách phát."
+    }
+  ],
+  "hints": [
+    "Lần vào thừa có ở ngay lần phát đầu không?",
+    "Xếp hai lượt liền nhau trên bản tập và nghe xuyên mốc khi tắt Loop.",
+    "Tắt một clip nghi trùng rồi hoàn tác trước khi thử rút đuôi cũ. Đếm đầu tiếng còn lại."
+  ],
+  "assignment": "Điều tra một điểm đúp hoặc hụt ở mép vòng của bạn. Tách lỗi clip, đuôi và vùng phát bằng phép thử riêng, kiểm quyết định qua bốn lượt và một lần phát thẳng.",
+  "output": "Bản gốc và bản thử, mô tả đường tái hiện, nguyên nhân còn phù hợp và kết quả từng lượt.",
+  "evidence": [
+    "Khác biệt giữa phát thẳng và quay vòng, số đầu kích",
+    "Kết quả tắt clip, rút đuôi và đối chiếu vùng phát",
+    "Bốn lượt sau sửa và điều nghe ngay trước biên"
+  ],
+  "marker": "Mốc nghe · cuối lượt cũ sang đầu lượt mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Nghe một cú lớn không đủ chứng minh clip trùng. Bốn lần sạch chỉ có giá trị với cách phát và vùng đã thử.",
+  "recheck": "Bắt đầu từ giữa lượt trước, so phát thẳng với bốn lượt tự lặp và thử hoàn tác để tái hiện.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Truy nguồn tiếng thừa",
+      "levels": [
+        "Xóa ngay đầu mới",
+        "Tìm kênh nghi vấn",
+        "Thử riêng clip, đuôi và vùng phát",
+        "Phân biệt lỗi chỉ khi quay lại với lần kích thật"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Bảo toàn biên",
+      "levels": [
+        "Chỉ nghe đầu",
+        "Nghe qua một lượt",
+        "Kiểm bốn lượt và cả phần trước biên",
+        "Tìm và sửa trường hợp ngược là hụt khi nối"
+      ]
+    }
+  ],
+  "recall": "Trên vòng mới thử từ hai điểm bắt đầu. Nếu chỉ nghe dày chứ không nghe hai cú, xác minh số lần kích trước khi can thiệp.",
+  "week": "Gặp một khoảng hụt, tạo hai giả thuyết về đuôi và biên vùng, so phát liên tục với tự lặp rồi ghi cách loại một giả thuyết.",
+  "onward": "Mang cách thử bốn lượt sang vòng trống và bass tự làm ở F04.10.",
+  "source": "Đối chiếu đường phát Song, phạm vi Playlist và các lần kích trong Piano roll.",
+  "review": "Cú lớn không tự chứng minh có nốt đúp. Kiểm clip cùng đuôi và giữ đầu mới nếu nó cần thiết.",
+  "version": 91
+}

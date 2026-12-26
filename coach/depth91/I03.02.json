@@ -1,0 +1,112 @@
+{
+  "id": "I03.02",
+  "problem": "Câu của bạn bắt đầu bằng một tiếng đàn và kết bằng tiếng khác, nhưng tai lại nghe hai lần bắt đầu. Hãy thử làm người nghe theo một ý qua lúc đổi nguồn.",
+  "input": "Một câu tự viết có điểm giao giữa chừng, hai tiếng khác màu, nền ổn định. Giữ bản một tiếng làm đối chứng.",
+  "alternative": "Không có hai nhạc cụ, dùng hai cách phát khác cạnh của cùng nguồn trên hai kênh. Ghi giới hạn nếu chỉ có thể làm bằng mép clip.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.01",
+      "why": "Đặt mốc đổi sự chú ý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.05",
+      "why": "Nhận ra cạnh và phần tàn riêng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai clip vừa chạm nhau trên Playlist có bảo đảm chỉ nghe một câu liền mạch không?",
+  "explain": "Không. Đầu tiếng sau có thể lên chậm, tiếng cũ đã tắt sớm hoặc hai cú chạm cùng nổi. Phần âm tai dùng để nối mới quyết định.",
+  "principles": [
+    "Bàn giao câu là để một nguồn tiếp tục hướng mà nguồn kia đã mở. Cao độ chung, nét nhịp hoặc hướng chuyển quen có thể giúp tai nối hai màu. Giữ một dấu và thay phần còn lại để biết tai dựa vào đâu.",
+    "Phân biệt khoảng nốt trùng theo lệnh với khoảng âm trùng thực. Chồng hai đuôi êm khác hẳn cho hai cạnh mạnh phát cùng lúc. Nghe cả hướng sau điểm giao."
+  ],
+  "example": "Một âm ngắn nhường cho âm lên chậm. Thử A giữ cao độ chung ngay tại biên, B cho đầu mềm vào trước khi đuôi trước tắt. Nếu chỉ B xóa khoảng hụt và vẫn nghe một nhấn, giữ B sau khi kiểm nền.",
+  "exception": "Khi chủ ý là hai nhân vật đối đáp, một khoảng hở đủ để nghe lượt mới có ích. Nối liền có thể xóa ý đối thoại.",
+  "steps": [
+    {
+      "action": "Trong Playlist giữ nguyên bản một tiếng, tạo hai đường cho nửa đầu và sau của câu. Nghe riêng từng nguồn quanh điểm giao.",
+      "check": "Nhận ra phần nào là tiếng lấy đà, phần nào tạo nhấn.",
+      "undo": "Nếu tách giữa âm dài làm tách tiếng, phục hồi và thử ở mốc nhả dễ nghe hơn."
+    },
+    {
+      "action": "Ở A cho hai nguồn gặp trên cùng cao độ trong câu. Ở B thử để phần vào nguồn sau chồng ngắn với đuôi trước. Giữ nhịp câu ngoài vùng giao.",
+      "check": "Khi che hình còn gõ được một đường nhấn liền, không có cú phụ ngoài ý.",
+      "undo": "Nếu hai nguồn tranh nhau, giảm phần trùng hoặc làm mềm đúng một đầu."
+    },
+    {
+      "action": "Trả nền, nghe từ câu trước đến sau lúc đổi. So với bản một nguồn và nhắc lại cả câu.",
+      "check": "Còn nhận ra ý cũ nhưng nghe được màu đổi ở vị trí có lý do.",
+      "undo": "Nếu chỉ liền khi solo, kiểm một lớp nền che dấu chung ở điểm giao."
+    }
+  ],
+  "checkpoint": "Bạn nối hai nguồn nhờ cao độ hay nhờ nhịp đang tiếp diễn? Nếu bỏ dấu chung ấy, có nghe thành hai câu không?",
+  "compare": "Giữ cùng mức tương đối ở hai nửa, cân vùng chồng trước khi chọn. Kiểm cả riêng cặp và toàn bài ở tốc độ gốc.",
+  "vary": "Bàn giao trong khoảng im mà không dùng chung nốt, thử để nhịp câu gợi phần còn thiếu.",
+  "problems": [
+    {
+      "sign": "Nghe hai cú chen",
+      "test": "Solo nguồn mới, so vị trí cạnh với phần nhấn còn ở nguồn trước.",
+      "remedy": "Thu ngắn chồng hoặc chỉ giữ một cạnh, kiểm lại cú tới."
+    },
+    {
+      "sign": "Nghe hụt dù mép khớp",
+      "test": "Nghe riêng độ trễ đầu thứ hai và phần tàn thứ nhất.",
+      "remedy": "Cho phần lên bắt đầu sớm hơn trên bản sao, kiểm nhấn thật không bị kéo theo."
+    },
+    {
+      "sign": "Không nhận ra màu đổi",
+      "test": "So hai nửa riêng ở cùng mức và tắt lớp nền sát vùng ấy.",
+      "remedy": "Nếu chỉ mất trong tổng, thử đổi vị trí bàn giao thay vì tăng cả nguồn sau."
+    }
+  ],
+  "hints": [
+    "Người nghe phải tiếp tục gõ qua chỗ nào?",
+    "Nghe riêng hai cạnh rồi so với bản một tiếng.",
+    "Để phần đầu mềm đi vào lúc đuôi trước còn nghe, giữ một nhấn duy nhất và thử khi trả nền."
+  ],
+  "assignment": "Chuyển một câu từ nguồn này sang nguồn khác ngay giữa ý. So hai phương án với bản một nguồn, giải thích dấu giúp nối câu và lý do chọn vị trí đổi.",
+  "output": "Lưu bản một nguồn cùng hai cách giao, đánh dấu trên Playlist và ghi bằng chứng khi nghe cả nền.",
+  "evidence": [
+    "Điểm giao, dấu chung và phần trùng nghe thực",
+    "Một đường nhấn hay hai lượt, phản ứng khi có nền"
+  ],
+  "marker": "Mốc nghe · nhấn cuối trước giao và đầu tiên sau giao",
+  "media": "optional",
+  "required": [],
+  "limit": "Mép clip không đo đầu âm cảm nhận. Với hai bản cùng nguồn chưa kiểm được khác biệt giữa nhạc cụ thật.",
+  "recheck": "Giấu Playlist, gõ qua mốc chuyển ở cả ba bản và thử nhắc lại nguyên ý.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe cạnh qua bàn giao",
+      "levels": [
+        "Tin vào mép clip",
+        "Nhận một chỗ đổi",
+        "Phân biệt hụt, trùng và liền khi có nền",
+        "Nhận ra lớp thứ ba che dấu chung"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ liên tục một ý",
+      "levels": [
+        "Đổi tiếng tùy chỗ",
+        "Thử hai cách",
+        "Chọn theo nhấn và hướng sau điểm giao",
+        "Giữ liền ngay cả khi không có cao độ chung"
+      ]
+    }
+  ],
+  "recall": "Làm lại trên một ý khác có khoảng nghỉ tại điểm giao. Thử hai cách giữ hướng qua khoảng đó mà không chung nốt.",
+  "week": "Tạo một lần đổi từ nguồn rất ngắn sang nguồn vào chậm trong đoạn đông. So hai cách giữ một nhấn và giải thích khi nào chấp nhận tách thành hai lượt.",
+  "onward": "I03.03 cần nghe hai lượt riêng nhưng vẫn còn chỗ cho câu chính trở lại.",
+  "source": "Đối chứng câu một nguồn với hai cách chia vai trên Playlist.",
+  "review": "Đổi nguồn giữa một ý khác với đối thoại giữa hai ý. Kiểm cạnh, khoảng nghe và hướng tiếp.",
+  "version": 91
+}

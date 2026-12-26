@@ -1,0 +1,132 @@
+{
+  "id": "A02.08",
+  "problem": "Bản dịch đúng khoảng trên giấy lại có bass như biến mất và lớp dây giành lời. Bạn phải thiết kế lại phần đệm cho giọng mới mà vẫn giữ một dấu nhận diện cũ.",
+  "input": "Phiên gốc, bản dịch theo yêu cầu người hát hoặc giới hạn dự kiến, một câu thấp và một vùng cao dày. Có thể tắt riêng các kênh.",
+  "alternative": "Dùng lead nhạc cụ đã dịch cố định nếu không có giọng thu. Với âm thanh đã in, ghi rõ phần chưa thể dịch sạch nếu không có nguồn gốc.",
+  "minutes": [
+    5,
+    17,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.07",
+      "why": "Xác lập vùng hát dự kiến.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.08",
+      "why": "Nghe độ mở theo âm vực.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.06",
+      "why": "Phân công nốt đệm dưới giọng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Dịch cả bản cùng một khoảng giữ được quan hệ nào và không giữ được điều gì về từng nhạc cụ?",
+  "explain": "Khoảng cách tương đối giữa các cao độ được dịch đều vẫn còn. Phạm vi chơi, màu của vùng mẫu và độ rõ khi nguồn trầm đi xuống thấp hơn có thể đổi.",
+  "principles": [
+    "Âm vực nhạc cụ là vùng phát âm, nhưng mỗi phần của vùng đó có chất và độ rõ khác nhau. Mẫu thu ở một vùng có thể đổi màu khi phát ở vùng khác. Kiểm bằng âm thanh thực sau khi dịch, không chỉ nhìn đúng số bán âm.",
+    "Đưa riêng một bè sang quãng tám khác giữ lớp cao độ nhưng có thể đổi thứ tự bè, nốt trên cùng hoặc bass của hợp âm. Phân lại nốt giữa hai nhạc cụ có thể phù hợp hơn dịch cả kênh. Bảo vệ một dấu nghe thay vì giữ nguyên hình dáng mọi khối."
+  ],
+  "example": "Bản dịch xuống có bass thấp khó theo. A đưa bass lên quãng tám ở câu thấp và dời bè giữa tránh giao nhau. B giữ hướng bass nhưng trả dấu nhận diện cho tiếng có họa âm dễ theo hơn. Nếu A rõ mà đảo cảm giác trọng lượng, so B khi gộp và kiểm lại âm mở câu.",
+  "exception": "Một cú trầm chỉ cần cảm giác chạm đáy ở đúng một mốc. Đưa cả đường lên cho dễ nghe mọi nốt có thể làm mất chính cú rơi ấy. Thử thay ở đoạn cần đọc đường trầm trước.",
+  "steps": [
+    {
+      "action": "Trong phiên đã dịch, nghe từng vai ở hai cực. Trong Piano roll ghi nốt thấp và cao của bass, bè giữa, bè trên. Trong Playlist kiểm tệp in và nhạc cụ có tự đổi theo lệnh hay không.",
+      "check": "Có một vị trí vấn đề và một chi tiết cũ cần giữ bằng tai.",
+      "undo": "Nếu có nguồn vẫn ở tông cũ, tách lỗi chưa dịch khỏi lỗi âm vực. Sửa đúng phiên có cao độ trước khi thiết kế lại."
+    },
+    {
+      "action": "Giữ nguyên lead ở tông mới, cùng nhịp và cấu trúc. Tạo hai phương án đệm từ cùng gốc. Một có thể phân lại quãng tám, một có thể thay vai hoặc chất tiếng. Theo đường từng bè qua mối nối.",
+      "check": "Hai hướng khác nhau về tổ chức, chưa làm thay nhiệm vụ của giọng hoặc đích hòa âm.",
+      "undo": "Nếu bass vượt bè giữa hoặc lớp cao tạo một đỉnh ngoài ý, kiểm lại nốt thấp nhất mỗi khối và đường đi riêng."
+    },
+    {
+      "action": "So A và B ở cùng mức, nghe nhỏ rồi gộp mono trên đường kiểm. Ngân theo bass và nhắc câu chính. Mở lại bản xuất và so một tệp đã in nếu có.",
+      "check": "Biết dấu gốc nào còn, điều gì đổi khi thực nghe và phương án nào phù hợp thiết bị hoặc người chơi hơn.",
+      "undo": "Nếu chỉ bản xuất sai, kiểm nhánh âm cũ và kênh trùng trước khi sửa thêm bè."
+    }
+  ],
+  "checkpoint": "Sau khi dời một nốt lên quãng tám, nốt nào trở thành đáy thực? Đó có đúng là vai bạn muốn người nghe bám không?",
+  "compare": "So hai thiết kế ở cùng tông mới với lead giống nhau. Dùng bản gốc để kiểm dấu nhận diện, không xem khác tông như phép thử chỉ một biến. Dừng khi vừa rõ giọng vừa có lý do cho cách đệm mới.",
+  "vary": "Cấm thay nhạc cụ. Dùng phân công nốt, khoảng nghỉ và độ dài để cứu câu thấp, ghi điều không thể giữ nếu giới hạn quá chặt.",
+  "problems": [
+    {
+      "sign": "Bản mới nghe như còn hai tông",
+      "test": "Tắt từng clip đã in và so nốt trầm với MIDI dự kiến.",
+      "remedy": "Thay bằng bản in đúng giọng từ nguồn hợp lệ, kiểm có còn phiên cũ cùng phát không."
+    },
+    {
+      "sign": "Bass rõ nhưng mất nền đỡ",
+      "test": "So nốt thấp nhất và vị trí nhấn sau khi đổi quãng tám.",
+      "remedy": "Chỉ dời phần gặp vấn đề hoặc chia lại nốt cho bè khác để giữ điểm tựa."
+    },
+    {
+      "sign": "Hai cách như nhau khi solo",
+      "test": "Nghe với lead ở điểm chật, gộp rồi mở lại stereo.",
+      "remedy": "Nếu vẫn tương đương, chọn cách dễ tái hiện và nêu điều chưa thử với người thật."
+    }
+  ],
+  "hints": [
+    "Lớp nào chưa thật sự đổi cao độ?",
+    "Nghe từ dưới lên và ghi ai đang ở thấp nhất sau khi dịch.",
+    "Giữ lead mới cố định, thử dời riêng một bè rồi nghe hai mối nối trước khi thêm lớp."
+  ],
+  "assignment": "Tự phối lại phần đệm theo hai hướng dưới cùng lead đã dịch. Giữ tempo, độ dài và một dấu nhận diện tự chọn. Bảo vệ cách xử lý ở hai cực và kiểm ít nhất một nguy cơ khi đổi âm vực.",
+  "output": "Nộp A/B cùng vùng, cùng tông đích. Giữ bản dịch chưa sửa và bản gốc riêng, ghi phần chưa thử với nguồn hoặc người diễn thực.",
+  "evidence": [
+    "Tông đích, dấu gốc và rủi ro ở hai cực",
+    "Hai thiết kế, thứ tự bè và quan hệ với giọng",
+    "Kết quả nghe nhỏ, mono và phần chưa thử"
+  ],
+  "marker": "Mốc nghe · thấp nhất của nền, đỉnh giọng và chỗ đổi thế xếp",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Cao độ MIDI không cho biết chính xác tiếng thực của mẫu hoặc người chơi. Bản nghe thử không xác minh nhạc cụ thật chơi được.",
+  "recheck": "So lại hai bản khi che tên rồi kiểm nguồn đã in và nốt thấp nhất ở đúng mốc trong project.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm sau dịch",
+      "levels": [
+        "Chỉ nhìn lưới",
+        "Tìm được một nguồn lệch",
+        "Kiểm hai cực, thứ tự bè và nguồn đã in nếu có",
+        "Tách được lỗi dịch thiếu với đổi màu do vùng phát"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai cách phối lại",
+      "levels": [
+        "Chỉ tăng mức",
+        "Thử một quãng tám",
+        "Hai hướng có tổ chức khác nhau bảo vệ cùng dấu",
+        "Giữ dấu khi cấm thay nhạc cụ"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ vai trong tông mới",
+      "levels": [
+        "Chỉ nghe riêng",
+        "Theo được lead",
+        "Theo được bass và giọng ở hai cực, nhỏ và mono",
+        "Nhận ra đổi đáy làm đổi ý đồ đi tới"
+      ]
+    }
+  ],
+  "recall": "Dịch xuống và tự dựng hai bản cứu độ rõ bè giữa bằng phân lại nốt, không đổi nhạc cụ. Nộp cùng tông và thử hai cực khi nghe nhỏ.",
+  "week": "Một bản biểu diễn có ít nhạc cụ hơn bản gốc và phải đổi tông. Thiết kế hai cách kiêm vai dưới cùng lead, giữ một dấu đặc trưng và nêu mốc cần người chơi xác nhận.",
+  "onward": "Trước khi quyết định đổi tông để tạo đỉnh, so công sức phân bè này với khả năng giữ nguyên tông ở A02.09.",
+  "source": "Bản dịch kiểm trong Piano roll, âm thực của từng kênh và WAV mở lại khi nghe nhỏ và mono.",
+  "review": "Đề mở cho phép nhiều cách giao lại nhiệm vụ giữa các bè. Thay đúng số bán âm chỉ là điểm đầu.",
+  "version": 91,
+  "creation": "Thiết kế hai cách phân lại đệm cho giọng đã dịch, giữ nét gốc tự chọn và thử rủi ro ở hai cực khi nghe nhỏ và mono."
+}

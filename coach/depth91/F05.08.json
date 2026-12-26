@@ -1,0 +1,110 @@
+{
+  "id": "F05.08",
+  "problem": "B nghe có vẻ hay ngay khi bật vì nó lớn hơn. Sau khi hạ B cho gần A, bạn còn chỉ được điều đáng giữ không?",
+  "input": "Hai WAV khác nhau do bạn xuất cùng vùng, cùng tốc độ và đuôi. Chỉ thay một quyết định cân giữa các lớp. Chọn đoạn thưa và dày.",
+  "alternative": "Không có đồng hồ độ lớn, dùng cùng một chi tiết ổn định làm chuẩn nghe. Nếu mới có A, lưu dự án riêng, sửa một quan hệ mức rồi xuất B. Thiếu B vẫn lưu nháp được.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.05",
+      "why": "Nhận ra lớp làm mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Xuất hai lần từ cùng vùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai tệp có cùng đỉnh lớn nhất, đoạn giữa của chúng có chắc nghe to ngang nhau không?",
+  "explain": "Đỉnh chỉ mô tả một thời điểm. Đoạn giữ năng lượng lâu hoặc có màu tiếng khác có thể nghe lớn hơn dù đỉnh tương tự. Cân mức nghe giúp kiểm xem lựa chọn còn đứng vững khi lợi thế lớn hơn giảm đi.",
+  "principles": [
+    "So A/B nghĩa là luân phiên hai phương án dưới cùng điều kiện. Phải kiểm đúng nội dung và điểm bắt đầu, vì cùng thời lượng vẫn có thể là hai đoạn khác nhau.",
+    "Mức bù lúc so thuộc đường nghe thử. Tách nó khỏi thay đổi cân bằng bạn đang đánh giá. Đừng sửa qua lại fader của nhạc cụ bên trong một bản khi đang so hai tệp tổng."
+  ],
+  "example": "Lượt đầu bạn chọn B vì trống có lực. Hạ toàn tệp B tới khi câu dẫn gần ngang, nghe từ B về A lại nhận ra đuôi trống B che chữ cuối. Nếu nhịp A vẫn đủ rõ, giữ A và ghi điều đã đổi quyết định.",
+  "exception": "Khi chính mục tiêu là thay mức của câu dẫn, không dùng riêng câu ấy làm mốc duy nhất để bù. So thêm một lớp tương đối ổn định và ghi giới hạn nếu không có chuẩn chung.",
+  "steps": [
+    {
+      "action": "Trong dự án so sạch, đặt hai WAV trên hai đường riêng trong Playlist, canh cùng gốc vùng xuất và kiểm một điểm ở giữa. Luân phiên tắt một bên để chỉ một tệp phát.",
+      "check": "Bắt đúng cùng sự kiện khi đổi bản, không có lúc hai tệp phát chồng.",
+      "undo": "Nếu lệch do cắt đầu hoặc đuôi, xuất lại cùng vùng. Không kéo giãn một tệp để khớp."
+    },
+    {
+      "action": "Chọn đoạn đại diện và giảm mức phát của bản có vẻ lớn tới khi gần nhau. Ghi mức bù, nghe A sang B rồi nghỉ và nghe B sang A.",
+      "check": "Chỉ một khác biệt ngoài độ lớn ở đoạn thưa và kiểm lại nó ở đoạn dày.",
+      "undo": "Nếu đổi thứ tự làm đổi lựa chọn, nghỉ và ghi chưa chắc. Kiểm lại mốc và phần xử lý tổng của dự án so."
+    }
+  ],
+  "checkpoint": "Dùng lời mô tả đầu tiếng, chỗ bị che hoặc đuôi thay cho từ hay hơn. Bạn chỉ được mốc của dấu hiệu đó trong cả hai bản không?",
+  "compare": "Giữ nguyên mức bù cho cả hai mốc. Nghe mỗi thứ tự một lần có chủ ý. Nếu không tìm thấy lợi ích lặp lại, giữ bản cũ hoặc ghi chưa phân định.",
+  "vary": "Lấy một cặp khác mà bản thay đổi lại nhỏ hơn. Dự đoán trước khi cân rồi kiểm xem phán đoán có đảo theo mức không.",
+  "problems": [
+    {
+      "sign": "Đổi bản nghe như nhảy sang chỗ khác",
+      "test": "Kiểm tiếng vào đầu, một mốc giữa và vùng chọn xuất, không chỉ số giây.",
+      "remedy": "Xuất hai tệp từ cùng vùng, giữ cùng cách xử lý đuôi. Kiểm lại khi chuyển giữa chừng."
+    },
+    {
+      "sign": "Bản bật sau luôn thắng",
+      "test": "Đảo thứ tự sau khi cân, ghi riêng nhận xét từng lượt trước khi xem tên.",
+      "remedy": "Rút ngắn vùng tới một chi tiết, nghỉ rồi thử lại. Nếu vẫn đảo, dừng ở chưa chắc."
+    },
+    {
+      "sign": "Hai đỉnh bằng nhau nhưng một bản lấn",
+      "test": "Nghe phần kéo dài thay vì cú đỉnh, thử giảm bản lấn trên đường kiểm.",
+      "remedy": "Giữ mức bù cố định và so đoạn thưa lẫn dày. Không chuẩn hóa đỉnh rồi coi như đã cân bằng tai."
+    }
+  ],
+  "hints": [
+    "Nếu cấm nói to hơn, bạn mô tả được chi tiết nào?",
+    "Chọn tiếng ít đổi làm mốc và tắt hẳn bản còn lại mỗi lần nghe.",
+    "Giảm toàn bản lớn trên đường thử rồi nghe ngược thứ tự ở hai mốc, không đổi mức bù giữa lượt."
+  ],
+  "assignment": "Nộp hai cách cân của cùng một đoạn. Bù mức nghe, đảo thứ tự rồi dùng một mốc thưa và một mốc dày để bảo vệ A, B hoặc quyết định chưa đủ căn cứ.",
+  "output": "Cặp WAV A và B cùng vùng, mức bù trên đường thử và nhật ký hai thứ tự nghe.",
+  "evidence": [
+    "Mốc chung, tiếng làm chuẩn và bên đã giảm bao nhiêu",
+    "Nhận xét A sang B, B sang A ở đoạn thưa và dày ngoài độ lớn"
+  ],
+  "marker": "Mốc nghe · cùng chi tiết trong cả hai WAV",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ứng dụng kiểm chênh thời lượng tối đa 50 ms. Điều đó không chứng minh hai đoạn đã căn cùng sự kiện hoặc nghe lớn như nhau. Cân bằng tai là ước lượng.",
+  "recheck": "Mở lại hai tệp, kiểm mốc giữa rồi nghe ngược thứ tự với đúng mức bù đã ghi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tạo phép so hợp lệ",
+      "levels": [
+        "Phát chồng hoặc khác vùng",
+        "Canh đầu",
+        "Kiểm đầu, giữa và giữ mức bù khi so",
+        "Phát hiện hai tệp cùng độ dài nhưng sai nội dung"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn sau khi cân",
+      "levels": [
+        "Chỉ chọn bản to",
+        "Nêu một khác biệt",
+        "Dẫn hai mốc và kiểm thứ tự đảo, chấp nhận chưa chắc",
+        "Đổi chuẩn nghe có lý khi lớp mốc là đối tượng sửa"
+      ]
+    }
+  ],
+  "recall": "Xuất một cặp mới có thay đổi ở lớp bạn từng dùng làm chuẩn. Chọn mốc bù khác, ghi dự đoán và nghe B trước.",
+  "week": "Dùng hai phương án cân trên một bài khác. Thử từ đoạn thưa rồi kiểm ở đoạn đông, lưu cả hai WAV và giải thích nếu không có bản thắng mọi lúc.",
+  "onward": "Nếu hai cách nghe khác nhau ngay với cùng một bản xuất, kiểm đường phát ở F05.09.",
+  "source": "So hai bản xuất cục bộ, phân biệt đỉnh mẫu với độ lớn cảm nhận và kiểm sai lệch thời lượng.",
+  "review": "Cùng đỉnh không có nghĩa cùng độ lớn. Xác minh mốc giữa, đảo thứ tự và cho phép chưa phân định.",
+  "version": 91
+}

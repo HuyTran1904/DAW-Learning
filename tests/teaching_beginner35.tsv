@@ -1,0 +1,56 @@
+source	goal
+mt-intervalsintroduction	Từ Đô lên Mi là bao nhiêu cung?
+mt-intervalsintroduction	Rê tới Fa là quãng gì?
+mt-intervalsintroduction	G đi lên B là quãng mấy
+mt-intervalsintroduction	Khoảng từ Mi giáng đến Sol gọi là gì?
+mt-intervalsintroduction	So C với E♭ cách mấy bán âm
+mt-inversionofintervals	Quãng 3 khi đảo có còn quãng 3 không
+mt-inversionofintervals	Đảo quãng 5 đúng thì được quãng nào
+mt-augmentedanddiminishedintervals	Đô với Fa thăng bằng Đô với Sol giáng về số bán âm không?
+mt-augmentedanddiminishedintervals	B và F là quãng tăng hay giảm
+mt-triadsintroduction	Đô Mi Sol và Đô Mi giáng Sol khác nhau chỗ nào
+mt-triadsintroduction	Em bấm D F# A thì hợp âm gì
+mt-triadsintroduction	C E G và C Eb G nghe khác ở đâu?
+mt-triadsintroduction	Re Fa La la hop am gi
+mt-triadsintroduction	Phân biệt Eb và Ebm bằng tai
+mt-triadsintroduction	A major với A minor khác nốt nào?
+mt-seventhchordsintroduction	Gmaj7 và G7 khác nhau ở âm nào
+mt-seventhchordsintroduction	Rê trưởng bảy khác Rê bảy ở điểm nào
+mt-seventhchordsintroduction	Đô Mi Sol Si giáng so với Đô Mi Sol Si
+mt-diatonicchordsinmajor	Tại sao trong Đô trưởng lại có Rê thứ?
+mt-diatonicchordsinminor	Vì sao giọng La thứ thường có Mi trưởng?
+mt-harmonicrhythm	Bao lâu mới sang một hợp âm khác trong bài?
+mt-anticipation	Nốt của hợp âm tới đã vang lên sớm một chút
+mt-pedalpoint	Giữ nguyên một nốt ở bè dưới dù các hợp âm phía trên thay đổi
+mt-suspension	Nốt của hợp âm trước còn ngân rồi mới xuống một bậc
+mt-retardation	Nốt của hợp âm trước còn ngân rồi mới lên một bậc
+mt-passingtones	Từ Đô lên Mi có ghé Rê ở giữa thì gọi là gì
+mt-neighbortones	Từ Đô lên Rê xong trở về Đô trên nền hợp âm C
+mt-timesignature	Số trên số dưới khi ghi 4/4 nghĩa là gì?
+mt-durationalsymbols	Hai móc đơn thì dài bằng một đen không
+mt-meter	Cảm giác đếm sáu tám khác ba bốn ra sao
+mt-meter	Tại sao 3/4 và 6/8 không giống nhau?
+lm-adding-more-notes	Bấm tuần tự mọi phím trắng đen liền nhau là thang gì
+lm-adding-more-notes	Đi liên tục từng bán cung gọi là gì?
+lm-modes	Vẫn dùng các phím trắng mà lấy Rê làm nốt chủ thì sao
+lm-19-tone	Nếu một octave chia đều thành 19 phần thì sao
+lm-whole-tone	Thang âm nào toàn các bước nguyên cung
+lm-whole-tone	Âm giai chỉ đi từng một cung có bao nhiêu nốt?
+lm-octatonic	Lần lượt một nửa cung rồi một cung và lặp lại thành thang âm nào
+lm-pentatonic	Gam gồm năm nốt có tên gọi gì vậy?
+lm-pentatonic	Thang âm 5 âm dùng viết melody được không
+lm-beat-and-tempo	Beat có phải là phách mình gõ chân không?
+lm-tempo-and-genre	Biết tốc độ BPM có biết dòng nhạc không
+lm-backbeats	Vỗ vào phách 2 và 4 trong nhịp bốn gọi là gì
+lm-make-melodies	Mới tập viết một câu melody dễ hát thì nên làm sao
+lm-make-basslines	Viết đường bass khớp với trống và hợp âm ra sao?
+lm-ride-variations	Nếu cả câu melody vào muộn một phách thì sao?
+fl-pr-scale	FL có tự sửa cao độ lúc thu MIDI theo gam được không
+fl-stamp	Piano roll tạo hợp âm bên dưới nốt giai điệu ở đâu
+fl-flip	Đảo ngược thứ tự nốt trên Piano roll làm cách nào
+fl-flam	Piano roll tạo hai cú snare sát nhau như thế nào
+fl-chopper	Cắt một nốt dài thành nhiều nốt ngắn theo mẫu trong Piano roll
+fl-levels	Trong Piano roll nhân đôi velocity cho cả nhóm nốt làm sao?
+fl-articulate	Piano roll nối liền các nốt thay vì chơi ngắt tiếng
+fl-pr-limit	Giới hạn âm vực các nốt trên Piano roll bằng công cụ nào?
+fl-arp	FL Studio rải hợp âm qua nhiều quãng tám như thế nào

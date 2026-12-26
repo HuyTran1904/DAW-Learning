@@ -1,0 +1,100 @@
+{
+  "id": "P06.07",
+  "problem": "Bạn đã thêm nhiều tiếng báo mà lần vào vẫn nhẹ. Thử tạo trọng lượng bằng thứ biến mất trước đó.",
+  "input": "Một biên có trống, đệm và câu dẫn của bạn tách riêng. Giữ cùng bản sau biên cho hai phép thử.",
+  "alternative": "Thiếu đường riêng, thử hai độ dài nghỉ trên bản in. Ghi rõ đang so độ dài thay vì vai bị rút.",
+  "minutes": [
+    4,
+    11,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.04",
+      "why": "Nghe quan hệ giữa hai phía.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khoảng trống càng dài có làm lần trở lại càng mạnh?",
+  "explain": "Chỉ khi người nghe còn giữ được kỳ vọng về lúc tới. Quá lâu có thể làm họ tưởng bài đã dừng.",
+  "principles": [
+    "Khoảng trống tương đối xuất hiện khi một vai quen biến mất dù vẫn còn âm khác. Sự trở lại có sức nặng nhờ tương phản với điều vừa thiếu.",
+    "Tách việc giữ phách khỏi việc tạo lực. Nếu rút trống, có thể câu dẫn vẫn cho biết phách. Nếu rút đệm, nhịp vẫn đều nhưng phần thân có thể hụt rõ hơn."
+  ],
+  "example": "Ngay trước điểm đổi, trống giữ đều còn câu dẫn ngân dài. A rút trống khiến người nghe không biết lúc vào. B rút đệm, vẫn gõ đúng và nghe rõ thân trở lại. Chọn B nếu muốn mạnh mà chắc.",
+  "exception": "Khoảng dừng không đoán trước có thể là chủ ý sân khấu. Khi ấy đánh giá sự bất ngờ và tín hiệu vào lại, đừng bắt mọi người gõ xuyên.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu chính xác biên và vùng ngay trước. Trên bản A tách clip trống ở mép vùng rồi tắt phần đó, giữ câu dẫn.",
+      "check": "Nghe phách nào không còn điểm tựa khi gõ qua.",
+      "undo": "Nếu tắt cả phần sau, hoàn tác và chỉ chọn lát trước biên."
+    },
+    {
+      "action": "Ở B trả trống và rút đệm trong cùng vùng. Giấu hình, tiếp tục gõ qua cả hai bản trước khi xem lại.",
+      "check": "Chỉ được lúc bạn dự đoán lần vào và cú nào xác nhận nó.",
+      "undo": "Nếu cả hai đều hụt, rút ngắn vùng hoặc trả một dấu nhịp rồi thử lại."
+    }
+  ],
+  "checkpoint": "Bạn giữ phách nhờ âm nào còn sót? Nếu không gõ được, thử một lần với vùng ngắn hơn.",
+  "compare": "A và B xuất cùng vùng, giữ nguyên mức phía sau, không tự tăng riêng phần bị rút. Nghe từ đủ xa để kịp bắt nhịp.",
+  "vary": "Thử một bản thêm đúng một dấu trước biên, so lực trở lại với bản bớt lớp.",
+  "problems": [
+    {
+      "sign": "Không nghe khoảng trống",
+      "test": "Tắt thử phần vang của lớp đã rút, kiểm có bản trùng hay đuôi lấp đầy.",
+      "remedy": "Chọn biên khác hoặc sửa riêng đuôi trên bản sao rồi nghe lại."
+    },
+    {
+      "sign": "Đoán sai lúc tới",
+      "test": "Gõ trên gốc và hai bản để loại lỗi do chưa nắm nhịp.",
+      "remedy": "Nếu chỉ trượt khi rút, để lại một dấu ngắn và thử từ xa trước biên."
+    }
+  ],
+  "hints": [
+    "Bạn dựa vào gì để đếm qua chỗ vắng?",
+    "Thử cùng khoảng nghỉ nhưng giữ lần lượt từng vai.",
+    "Trả một nhấn ngay trước vùng bỏ, gõ qua rồi so với vùng ngắn hơn."
+  ],
+  "assignment": "Thiết kế hai cách bớt vật liệu trước một lần vào, không thêm hiệu ứng báo. So sức nặng và khả năng giữ phách, nêu điều muốn người nghe dự đoán.",
+  "output": "Xuất A và B cùng vùng đủ bắt nhịp, ghi dự đoán trước khi xem lưới.",
+  "evidence": [
+    "Vai hoặc thời lượng rút và điều còn làm mốc",
+    "Lần gõ dự kiến, lần vào thật và cảm giác trở lại"
+  ],
+  "marker": "Mốc nghe · nhấn cuối còn lại qua cú vào",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự gõ có sai số và có thể dựa trí nhớ. Đây là phép thử cảm giác nhịp, không đo độ trễ máy.",
+  "recheck": "Phát từ mốc xa hơn, đảo A/B, ghi phách dự kiến trước khi nhìn điểm vào.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Cô lập khoảng rút",
+      "levels": [
+        "Đổi cả đích",
+        "Cắt được vùng",
+        "Giữ nguyên đích và không cắt hụt",
+        "Phân biệt đuôi còn với lớp phát trùng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ kỳ vọng",
+      "levels": [
+        "Chỉ xem lưới",
+        "Gọi được âm biến mất",
+        "Đối chiếu gõ và sức nặng qua biên",
+        "Biết khi nào nên trả một mốc"
+      ]
+    }
+  ],
+  "recall": "So hai độ dài rút của cùng một lớp khi câu dẫn ngắt sớm. Tìm giới hạn còn đoán được lần vào.",
+  "week": "Ở đoạn khác, so bớt một vai với thêm một dấu duy nhất. Giữ đích như nhau và thử tạo bất ngờ mà vẫn biết lúc gõ lại.",
+  "onward": "Khi không định cho lớp trở lại, kiểm người nghe có nhận ra kết ở P06.08.",
+  "source": "Thử bỏ lớp có kiểm soát và gõ qua biên ở mức nghe cố định.",
+  "review": "Khoảng vắng có thể là tín hiệu đợi thay vì kết. Ghi cách tai đếm qua nó.",
+  "version": 91
+}

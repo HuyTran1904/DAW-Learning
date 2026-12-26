@@ -1,0 +1,145 @@
+{
+  "id": "P07.10",
+  "problem": "Bạn có nhiều lần xuất nhưng chưa biết đã có năm ý độc lập chưa. Hãy hoàn thiện bộ demo có thể mở lại, rồi dùng một giới hạn mới để thử sức một ý cũ.",
+  "input": "Ba demo P04.10, P05.10, P06.10 cùng nguồn, hai ý mới do bạn phát triển và phiếu kiểm phiên bản. Chia thành nhiều buổi, lưu nháp sau mỗi bản.",
+  "alternative": "Thiếu mic, dùng lead tạm và ghi điều chưa thử. Nếu thiếu một demo, lưu phần đang có, trở lại đúng bài nguồn hoặc hoàn thiện ý riêng trước khi chốt bộ.",
+  "minutes": [
+    7,
+    35,
+    135
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.10",
+      "why": "Nhận diện ý giai điệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.10",
+      "why": "Kiểm đổi màu có chủ đích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.10",
+      "why": "Truy demo về vòng cấp 1.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.09",
+      "why": "Tìm đúng cặp phiên bản.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ba demo và hai bản rút ngắn của chúng có thành năm sản phẩm riêng chưa?",
+  "explain": "Chưa. Bản rút có thể là công việc hữu ích nhưng vẫn thuộc cùng ý. Kiểm quan hệ với nguồn, điều người nghe nhận ra và đường phát triển.",
+  "principles": [
+    "Một demo ở đây cần mở để định hướng, phần phát triển làm thay đổi điều đang đợi và kết có chủ ý. Hồ sơ ghi được vai dẫn, mốc tương phản, quyết định sửa và kết quả mở lại của từng sản phẩm.",
+    "Phân biệt mã tác phẩm với mã lần sửa. Một lần làm lại dưới giới hạn mới thuộc cùng tác phẩm, dùng để xem điều gì đáng giữ khi mất một phương tiện. Năm tên khác nhau chưa đủ chứng minh năm ý."
+  ],
+  "example": "Hai tệp đều dựa vào cùng câu và cùng bố cục, chỉ thay chất đàn. Xếp vào một mã. Dùng project trống cho ý còn thiếu, đặt mục tiêu nghe khác và tự viết vật liệu khác. Kiểm bằng cách kể lại nét riêng từng demo khi giấu tên trước khi điền hồ sơ.",
+  "exception": "Hai demo có thể dùng chung một tiếng trống tự thu mà vẫn có câu chủ đạo, đường đi và đích khác nhau. Không loại chỉ vì trùng một nguồn.",
+  "steps": [
+    {
+      "action": "Mở từng cặp P04, P05, P06 từ phiếu, ghi một câu nhận diện mỗi ý. Lần theo mã vòng của P06. Xếp bản rút và bản đổi tiếng cạnh nguồn.",
+      "check": "Tìm được ba ý riêng và một đường về vòng cũ.",
+      "undo": "Nếu trùng ý, gộp các phiên bản trong bảng kê, giữ nguyên tệp, lên kế hoạch bù bằng ý mới."
+    },
+    {
+      "action": "Từ project trống cho từng ý còn thiếu, chốt mục tiêu, số lớp, vai dẫn và giới hạn giờ. Dựng qua kết, cân nháp, lấy phản hồi hoặc tự nghe rồi khóa từng cặp.",
+      "check": "Mỗi ý phát liền có mở, diễn biến và kết, có một lựa chọn sửa được ghi.",
+      "undo": "Nếu chưa nghe trọn, quay lại P07.04. Chưa lấy được phản hồi ngoài thì ghi tự phản biện."
+    },
+    {
+      "action": "Chọn một demo và làm lại trong nhánh mới với một ràng buộc làm đổi quyết định, chẳng hạn mất một lớp quan trọng. So với gốc, lưu cả hai và chọn bản giữ.",
+      "check": "Nêu được nét cốt lõi còn nhận ra và cái giá của ràng buộc.",
+      "undo": "Nếu chỉ đổi tên, đặt giới hạn ảnh hưởng thật tới vai hoặc bố cục. Không tính nhánh này là ý thứ sáu."
+    },
+    {
+      "action": "Trong sổ mở năm mục Ghi sản phẩm. Ghi mã riêng, mục đích, nguồn, bản đầu, phản hồi đúng nguồn, bản cuối. Ở kết quả mở lại ghi vai dẫn và mốc mở, đổi, kết sau khi phát từng WAV.",
+      "check": "Có thể chọn bất kỳ mã nào, mở lại đúng tệp và nói điều khác với bốn ý kia.",
+      "undo": "Nếu nhầm phiên bản, lưu nháp, đối chiếu P07.09 và sửa đúng dòng trước khi tự kiểm."
+    }
+  ],
+  "checkpoint": "Khi che tên và bỏ khác biệt về màu, bạn còn phân biệt các ý bằng gì? Bản làm lại thuộc mã nào?",
+  "compare": "So gốc và nhánh giới hạn ở cùng mức, kiểm dấu nhận diện cùng điểm kết. Sau đó nghe năm bản theo thứ tự khác, ghi mốc thực tế từng bản.",
+  "vary": "Đổi từ giới hạn số lớp sang giới hạn thời lượng cho một ý khác. Điều nào giờ cần giữ bằng mọi giá?",
+  "problems": [
+    {
+      "sign": "Hai mã kể cùng một ý",
+      "test": "Đối chiếu nguồn, nét chính và thứ tự chuyển đoạn thay vì so tên.",
+      "remedy": "Giữ chúng như hai nhánh một tác phẩm và hoàn thiện ý khác cho vị trí thiếu."
+    },
+    {
+      "sign": "Không nhận ra phát triển",
+      "test": "Phát không nhìn, thử nói lúc vai dẫn hoặc kỳ vọng đổi ở từng bản.",
+      "remedy": "Nếu một bản chỉ lặp, trở lại P06.10 và kiểm lại hai đường phát triển."
+    },
+    {
+      "sign": "Mã đúng nhưng mở nhầm",
+      "test": "Đối chiếu dấu sửa ở giữa và phần cuối với bảng kê.",
+      "remedy": "Khoan chốt, xuất lại từ đúng project vào tên riêng và nghe lại ba mốc."
+    },
+    {
+      "sign": "Làm lại mất hẳn ý",
+      "test": "Nghe nối tiếp hai bản, thử nhắc dấu chính khi không nhìn tên.",
+      "remedy": "Trả một nét nhận diện bằng vai còn lại hoặc giữ bản gốc nếu giới hạn phá mục tiêu."
+    }
+  ],
+  "hints": [
+    "Nếu bỏ tên, người nghe phân biệt năm ý bằng gì?",
+    "Đặt hai bản giống nhất cạnh nhau, so quan hệ nguồn và mốc phát triển.",
+    "Gom các lần sửa cùng mã tác phẩm, dành một project trống cho ý còn thiếu rồi rà mở, đổi, kết."
+  ],
+  "assignment": "Hoàn tất năm demo độc lập, gồm ba bài trước và hai ý mới, có ít nhất một bản phát triển từ vòng cấp 1. Chọn một demo làm lại dưới giới hạn mới. Bảo vệ lựa chọn sau khi mở lại cả bộ.",
+  "output": "Lưu năm cặp project và WAV tại máy cùng nhánh làm lại. Đề đầu điền đủ năm hồ sơ, nộp một WAV đại diện cho quyết định làm lại. Đề ôn nộp một demo mới và ghi quan hệ nguồn riêng.",
+  "evidence": [
+    "Mã nguồn hoặc project trống, nét nhận diện và đường phát triển",
+    "Giới hạn mới, cách làm lại và lựa chọn giữ",
+    "Mốc mở, đổi và kết của WAV đại diện cùng điều chưa kiểm"
+  ],
+  "marker": "Mốc nghe · điểm cho thấy giới hạn đã đổi quyết định",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Sổ kiểm các trường và mã riêng. Một WAV đại diện cùng năm dòng tự ghi không xác minh được năm tác phẩm độc lập, quyền hay chất lượng.",
+  "recheck": "Chọn một dòng khi không mở FL, tìm đúng tệp, kiểm dấu riêng rồi làm lần lượt với các dòng còn lại và truy ngược vòng cấp 1.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Truy hồ sơ",
+      "levels": [
+        "Chỉ đếm tệp",
+        "Tìm một cặp nguồn",
+        "Mở lại đủ năm cặp, đúng mã và quan hệ vòng",
+        "Phát hiện bản trùng ý hoặc sai nhánh khi đảo thứ tự"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ năm ý",
+      "levels": [
+        "Chỉ đổi tiếng",
+        "Có nét riêng ở vài bản",
+        "Nêu vai dẫn, tương phản và kết từng ý",
+        "Phân biệt dùng chung vật liệu với xuất lại cùng tác phẩm"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Làm lại dưới giới hạn",
+      "levels": [
+        "Đổi nhãn",
+        "Ghi ràng buộc",
+        "So hai cách, nêu cái giá và quyết định",
+        "Giữ nhận diện khi đổi cả phương tiện dẫn"
+      ]
+    }
+  ],
+  "recall": "Từ project trống tạo một demo khác. Tự áp giới hạn về vai dẫn, so hai cách tạo tương phản, ghi việc tự sửa và nộp một bản đã mở lại.",
+  "week": "Tự chọn một vòng chưa dùng trong bộ năm, làm demo ngắn cho người cần vào đúng lúc. So hai cách giải quyết khi không được dùng tín hiệu đếm, nộp bản chọn với ba mốc.",
+  "onward": "Mang một demo có lý do rõ nhất sang cấp 3. Giữ bản khóa để so với lần phát triển thành bài trọn vẹn.",
+  "source": "Hồ sơ năm sản phẩm trong sổ, phiếu phiên bản và lượt nghe từng WAV tại máy.",
+  "review": "Đếm theo ý và quan hệ nguồn. Bản làm lại có giá trị học tập nhưng không được tính thêm một tác phẩm.",
+  "version": 91
+}

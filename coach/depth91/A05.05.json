@@ -1,0 +1,117 @@
+{
+  "id": "A05.05",
+  "problem": "Câu trả lời nghe duyên khi lặp riêng một đoạn nhưng lại lấy mất chỗ thở của câu sau. Nên đổi vị trí, đổi độ dài hay bỏ?",
+  "input": "Một giọng hoặc lead do bạn làm có hai câu nối nhau. Giữ nguyên khoảng nghỉ và một giới hạn thời lượng để thử chi tiết mới.",
+  "alternative": "Nếu chưa thể thu lời, tự diễn một đáp không lời hoặc dùng lead của bạn. Chỉ đánh giá nhịp đối thoại cho đến khi kiểm với giọng.",
+  "minutes": [
+    4,
+    11,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.03",
+      "why": "Đặt câu đáp có liên hệ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.06",
+      "why": "Bảo vệ hơi có ý nghĩa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.01",
+      "why": "Xác định thái độ của lời chính.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khoảng trống trên Playlist có thật sự trống khi bạn nghe cả đuôi và hơi chuẩn bị không?",
+  "explain": "Ad-lib là phần diễn thêm quanh đường chính. Một đáp có thể xác nhận, nghi ngờ hoặc đổi góc nhìn. Cần xác định nó bổ sung ý gì và phải trả chỗ cho ai.",
+  "principles": [
+    "Phân biệt thời điểm người hát kết thúc phần có lời với lúc đuôi âm, vang và hơi đã hết tác dụng. Khoảng có thể dùng thường ngắn hơn khoảng giữa hai vùng clip.",
+    "Đồng thời hay nối tiếp tạo quan hệ khác nhau. Chồng lên đuôi có thể nghe như chen ngang. Vào sau hơi có thể khiến người nghe tưởng đó là đầu câu chính mới."
+  ],
+  "example": "Đoạn đầu cần khoảng lặng để người nghe hiểu từ cuối. Một đáp đặt ngay sau âm cuối lấp mất khoảng chờ. Dời muộn lại vướng chữ kế. Thử rút phần mở của đáp rồi so với bỏ hẳn từ đầu điệp khúc.",
+  "exception": "Cố ý chen ngang có thể hợp cuộc tranh luận. Hãy kiểm cả hai ý còn nhận được và sự căng thẳng có đáng đánh đổi độ rõ hay không.",
+  "steps": [
+    {
+      "action": "Đánh dấu trên Playlist nơi nghe xong nghĩa câu, hơi và lần vào kế. Nghe cả phần vang khi đếm khoảng trống.",
+      "check": "Tìm được giới hạn thời gian theo tai và một chỗ không muốn chiếm.",
+      "undo": "Nếu hết chỗ, thử chọn khoảng khác hoặc để im, ghi lý do."
+    },
+    {
+      "action": "Đặt cùng một đáp thử ở đuôi và sau hơi. Giữ mức và độ dài để chỉ nghe tác động của vị trí.",
+      "check": "Mô tả được nó đang đáp câu trước hay như dẫn câu kế.",
+      "undo": "Nếu khác cả độ lớn, dùng cùng bản in khô và kiểm đường gửi."
+    },
+    {
+      "action": "Tự phát triển hai hướng trả lời trong giới hạn đã đặt. Nghe hết điệp khúc, tắt đáp ở lần hai rồi trả lại.",
+      "check": "Nêu được lúc chi tiết bắt đầu lặp ý.",
+      "undo": "Nếu chỉ hữu ích ở một lần, thử dành nó riêng cho lần đó."
+    }
+  ],
+  "checkpoint": "Bạn mất điều gì về câu chuyện khi tắt đáp nhưng không thay gì khác?",
+  "compare": "Đổi thứ tự A/B sau cân mức, nghe cả đầu câu mới. So thêm với im lặng. Không giữ một đáp chỉ vì đã tốn công thu.",
+  "vary": "Dùng một đáp rất nhỏ ở đoạn thưa. Kiểm khi ít âm nền liệu vai phụ có tự thành vai chính.",
+  "problems": [
+    {
+      "sign": "Hai lời như chồng nghĩa",
+      "test": "Nghe từ trước từ khóa, tắt phần hiệu ứng của đáp.",
+      "remedy": "Đổi chỗ hoặc rút đầu đáp và kiểm nghĩa câu kết trước khi tăng độ rõ."
+    },
+    {
+      "sign": "Đáp riêng rất gọn nhưng câu sau vẫn mờ",
+      "test": "Kiểm đuôi đường gửi khi phần khô ngừng.",
+      "remedy": "Rút phần lặp hoặc thu hẹp lượt gửi, kiểm lại khi ghép toàn đoạn."
+    }
+  ],
+  "hints": [
+    "Ai đang nói ở khoảng này?",
+    "Câu trước đã kịp kết nghĩa chưa?",
+    "Tắt riêng đáp rồi đếm xem bạn còn cần bao nhiêu khoảng lặng trước lượt vào."
+  ],
+  "assignment": "Viết và bố trí hai cách đáp cùng một ý chính. Mỗi phương án dùng tối đa một lượt phụ trong cùng khoảng tự giới hạn. Tự chọn sắc thái, bảo vệ hơi và chữ đầu kế tiếp, nêu trường hợp muốn giữ im lặng.",
+  "output": "Nộp hai WAV cùng vùng từ trước từ khóa tới sau lần vào mới. Giữ bản tắt đáp và vị trí hai thử nghiệm.",
+  "evidence": [
+    "Ý bổ sung và giới hạn khoảng",
+    "Vị trí, sắc thái và độ dài hai đáp",
+    "So với im, hơi và từ kế khi nghe toàn đoạn"
+  ],
+  "marker": "Mốc nghe · điểm kết nghĩa câu cũ và âm đầu câu mới",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Lead thay giúp thử thời gian. Chưa có lời thì chưa kiểm được quan hệ ý nghĩa hoặc phát âm của phần đáp.",
+  "recheck": "Nghe từ xa hơn một câu, ghi lời hoặc vai còn nhớ sau lần nghe đầu rồi so với bản tắt đáp.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Viết đối thoại thay vì lấp chỗ",
+      "levels": [
+        "Chèn vào mọi khe",
+        "Có một vị trí không đè câu",
+        "Hai cách bổ sung ý, so được với khoảng im và giới hạn tự đặt",
+        "Chuyển sang cảnh thưa và chọn đúng lúc nên bỏ đáp"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Bảo vệ ranh giới lời",
+      "levels": [
+        "Chỉ nhìn mép clip",
+        "Nghe chỗ đè âm đầu",
+        "Kiểm cả hơi, đuôi và từ kế trong điệp khúc",
+        "Phân biệt đuôi hiệu ứng với lấn chỗ do cách diễn trên câu mới"
+      ]
+    }
+  ],
+  "recall": "Đặt hai hướng đáp vào một câu thưa khác. Nộp hai bản và so khi rút hoàn toàn khoảng trả lời.",
+  "week": "Thử hai cách đáp ở điệp khúc cuối có khoảng ngắn hơn. Nộp cặp và chỉ lần xuất hiện đáng giữ nếu phải bỏ một nửa chi tiết.",
+  "onward": "A05.06 kiểm âm xát nổi quá mức khi các giọng vừa cùng vào.",
+  "source": "Hai phần ứng đáp do học viên thực hiện trên chất liệu có quyền sử dụng.",
+  "review": "Kiểm cả từ đầu câu tiếp theo trước khi chọn. Dành khoảng trống là một quyết định cần có bằng chứng.",
+  "version": 91,
+  "creation": "Thiết kế hai sắc thái trả lời trong giới hạn một lượt phụ. Người học tự chọn thời điểm và kiểm lại với im lặng khi có nguy cơ chiếm câu sau."
+}

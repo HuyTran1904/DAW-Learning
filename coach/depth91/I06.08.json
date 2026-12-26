@@ -1,0 +1,117 @@
+{
+  "id": "I06.08",
+  "problem": "Bạn vừa mở rộng câu đáp bằng delay. Trên tai nghe rất đẹp nhưng khi gộp lại thì tiếng đáp như mất một nửa chữ. Cần giữ điểm dẫn mà không bó hẹp toàn bài.",
+  "input": "Một bản stereo có lớp khô, đường hiệu ứng riêng và một tiếng giữa ổn định. Đánh dấu đoạn rộng nhất và một đoạn ít lớp.",
+  "alternative": "Dùng tai nghe bình thường với đường kiểm mono trong Mixer. Nếu chỉ có tệp stereo hoàn chỉnh, ghi chưa tách được xử lý từng nhánh.",
+  "minutes": [
+    4,
+    13,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.07",
+      "why": "Kiểm gộp đúng hai kênh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.07",
+      "why": "Theo đúng lần đáp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.06",
+      "why": "Tách phần trực tiếp và vang.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Kéo pan về giữa trên một kênh stereo có đảm bảo hai bên đã phát cùng tín hiệu không?",
+  "explain": "Kênh vẫn có thể mang thông tin trái phải khác nhau khi nút ở giữa. Cần kiểm bằng phép gộp hai bên trên đường nghe.",
+  "principles": [
+    "Pan giúp đặt vị trí, còn độ rộng cảm nhận phụ thuộc cả những khác biệt về thời gian, mức và nội dung hai tai. Khi gộp, một phần tín hiệu trái và phải ngược chiều có thể bị giảm.",
+    "Bản sao trễ rất ngắn cộng với nguồn cũng có thể làm vài vùng tần số suy nhiều hơn vùng khác, khiến âm đổi màu. Nếu chỉ mất vị trí tách riêng, lớp đó có thể vẫn đầy khi nghe một mình ở mono."
+  ],
+  "example": "Giọng trực tiếp ở giữa vẫn rõ, nhưng tiếng đáp trải hai bên mất cạnh khi gộp. Tắt đường hiệu ứng và nghe lại. Nếu chữ chính trở về, giảm phần bản sao ngắn, để phần đáp dài hơn giữ chiều rộng rồi thử lại trong cả bài.",
+  "exception": "Đuôi vang mỏng hơn ở mono chưa chắc là lỗi nếu nhiệm vụ của nó chỉ là tạo chiều rộng trên stereo. Cứu mọi chi tiết có thể làm phần giữa quá dày.",
+  "steps": [
+    {
+      "action": "Trên bản thử ghi vị trí Stereo separation ở đường kiểm toàn mix. Trong Mixer lần lượt nghe stereo và xoay hết sang phải để gộp, so độ lớn bằng tiếng mốc ở giữa.",
+      "check": "Hai phía thu vào. Ghi chính xác đầu chữ, đuôi hay cả màu bị đổi ở hai đoạn.",
+      "undo": "Nếu chỉ một tai im, kiểm có đang chỉnh pan hoặc nghe một kênh thay vì gộp cả hai không."
+    },
+    {
+      "action": "Giữ mono, nghe riêng cặp khô và hiệu ứng. Tắt return, trả lại, rồi bật dần nền. Lặp ở stereo.",
+      "check": "Biết lỗi xuất hiện khi cộng khô với hiệu ứng hay chỉ khi thêm nền.",
+      "undo": "Nếu mất tiếng ngay cả khi tắt return, kiểm nguồn khô và các xử lý trước đó."
+    },
+    {
+      "action": "Giữ điểm dẫn giữa, thử giảm phần mở rộng chỉ ở đường phụ. So với cách giảm một lớp nền cạnh tranh. Trả đường kiểm về vị trí ban đầu.",
+      "check": "Giữ được nhiệm vụ mono và còn chiều rộng cần thiết ở stereo.",
+      "undo": "Nếu toàn cảnh bị co lại, hoàn tác thay đổi trên tổng, chỉ sửa nhánh có bằng chứng."
+    }
+  ],
+  "checkpoint": "Nếu nghe cặp riêng ở mono vẫn đủ chữ, nên thử nền hay sửa độ trễ ngay?",
+  "compare": "So gốc và sửa ở cả hai chế độ cùng mốc, neo mức theo tiếng tâm. Dừng khi nhấn chính còn rõ và chiều rộng mất đi là cái giá chấp nhận được.",
+  "vary": "Thay một bản sao rộng bằng hai lượt diễn độc lập nếu có. So phần nhấn chung và độ dày khi gộp.",
+  "problems": [
+    {
+      "sign": "Gộp lại giọng rỗng",
+      "test": "So khô riêng với khô cộng bản trễ khi chưa có nền.",
+      "remedy": "Giảm bản sao gây đổi màu, giữ một đường khô rõ rồi thử lại với nền."
+    },
+    {
+      "sign": "Bè chỉ mất khi ghép",
+      "test": "Thử hạ riêng nhạc cụ cùng nhịp khi vẫn nghe mono.",
+      "remedy": "Sửa phân vai hoặc mức nền trước khi thu hẹp cả bè."
+    },
+    {
+      "sign": "Hai chế độ như nhau",
+      "test": "Nghe một đoạn có thông tin hai bên khác nhau và kiểm đúng tuyến tổng.",
+      "remedy": "Nếu nguồn đã mono hoặc vai không suy, ghi rõ điều xác minh được, trả đường nghe cũ."
+    }
+  ],
+  "hints": [
+    "Bạn mất vị trí hay mất một phần chữ?",
+    "Tắt đường rộng trong khi vẫn gộp và nghe lại cùng âm ở cả hai mật độ.",
+    "Trả đường khô giữa, thêm từng nhánh trở lại tới khi phát hiện thay đổi."
+  ],
+  "assignment": "Bảo vệ một tín hiệu dẫn qua stereo và mono. Chỉ ra thành phần được phép suy, thử một thay đổi cục bộ và kiểm lại ở hai mật độ mà không để đường nghe kiểm lọt vào bản xuất.",
+  "output": "Lưu hai trạng thái xử lý, ghi sơ đồ đường kiểm và xác nhận bản giao đã trở về định dạng dự định.",
+  "evidence": [
+    "Mốc giữa, phần được phép mất và phần phải giữ",
+    "Kết quả nghe riêng, ghép nền, sửa cục bộ và trả đường kiểm"
+  ],
+  "marker": "Mốc nghe · điểm rộng nhất và lúc vai đó đứng riêng",
+  "media": "optional",
+  "required": [],
+  "limit": "Gộp số không mô phỏng đầy đủ loa đơn hoặc phòng nghe. Thay đổi mức sau gộp có thể ảnh hưởng so sánh.",
+  "recheck": "Mở bản stereo vừa xuất trên một đường mới, kiểm hai bên rồi gộp lại và nghe từ trước chỗ đáp.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm tuyến mono",
+      "levels": [
+        "Nghe một bên",
+        "Gộp được hai kênh",
+        "Có tiếng mốc và trả đúng tuyến trước khi xuất",
+        "Kiểm lại tệp ở đường độc lập"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm nguyên nhân mất vai",
+      "levels": [
+        "Thu hẹp cả bản",
+        "Tìm lớp suy",
+        "Tách cộng khô và hiệu ứng khỏi che bởi nền",
+        "Bảo vệ điểm giữa đồng thời giữ độ mở ở nhánh khác"
+      ]
+    }
+  ],
+  "recall": "Đặt hai bè khác nhau lệch hai bên. Kiểm phụ âm chung khi gộp, thử chỉnh một bè và so cả khi nhạc nền trở lại.",
+  "week": "Trên đoạn chuyển từ hẹp sang rộng, bảo vệ nhịp báo chuyển khi nghe mono mà vẫn tạo bất ngờ ở stereo. Thử sửa đúng nhánh và xác minh bản xuất.",
+  "onward": "I06.09 điều khiển mức mở theo thời gian sau khi đã xác định phần phải giữ khi gộp.",
+  "source": "Đường kiểm Stereo separation trong Mixer và thử cô lập đường về của hiệu ứng.",
+  "review": "Phân biệt gộp với đặt pan giữa. Không bắt giữ mọi đuôi stereo khi mono.",
+  "version": 91
+}

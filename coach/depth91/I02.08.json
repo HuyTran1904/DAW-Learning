@@ -1,0 +1,112 @@
+{
+  "id": "I02.08",
+  "problem": "Hợp âm đặt ở giữa đàn nghe rõ, đưa xuống thấp lại thành một khối đục. Dời hết lên cao thì nền như mất chân. Hãy thử đổi khoảng giữa các bè.",
+  "input": "Một phần đệm của bạn ở hai vùng có bass, một bè trong và câu trên có thể giữ nguyên. Chọn tiếng có thể nghe rõ ở cả hai vùng.",
+  "alternative": "Không đàn thật, thử bằng Piano roll và vẽ ranh giới dự kiến giữa hai tay. Ghi chưa kiểm độ với. Nếu loa thiếu trầm, báo giới hạn và đừng tăng mức để bù.",
+  "minutes": [
+    4,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.04",
+      "why": "Kiểm nốt đáy nghe thực.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.07",
+      "why": "Phân biệt âm vực với lực chạm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng quãng giữa các nốt, tại sao đặt thấp có thể khó tách hơn?",
+  "explain": "Khi hạ một quãng tám, tần số mỗi nốt giảm một nửa, khoảng cách tính theo hertz giữa chúng cũng giảm. Các thành phần của tiếng có thể khó phân biệt hơn, còn kết quả phụ thuộc âm sắc và thiết bị.",
+  "principles": [
+    "Xếp thưa là tăng khoảng giữa một số bè, không nhất thiết chuyển cả khối. Thử chuyển một âm bên trong lên quãng tám trong khi vẫn giữ nốt thấp nhất và câu trên.",
+    "Không gian trên bàn phím và khoảng cách nghe được là hai tiêu chí riêng. Khi nền thoáng nhưng không với thoải mái, có thể đổi tay nhận nốt hoặc bỏ một âm nhân đôi, rồi kiểm lại chất hòa âm."
+  ],
+  "example": "Bè giữa đặt sát bass ngân làm mất dấu bước trầm. Nhấc riêng bè ấy lên. Nếu giờ nghe rõ bass nhưng chạm đúng vùng câu hát đi xuống, chỉ dùng cách xếp rộng ở chỗ câu còn cao và thử bỏ âm trùng ở chỗ còn lại.",
+  "exception": "Với tiếng gảy ngắn, khoảng gần ở thấp có thể tạo một cú đặc đúng ý. Tách quá xa dễ thành hai sự kiện rời.",
+  "steps": [
+    {
+      "action": "Trong Piano roll nghe riêng hai nốt thấp nhất rồi thêm câu trên. Ghi nơi khó phân biệt bass và nơi cảm giác trống giữa hai tay.",
+      "check": "Chỉ ra một mốc thuộc vùng thấp và một ở vùng cao.",
+      "undo": "Nếu bass mất ngay khi solo, kiểm thiết bị hoặc đổi nguồn nghe trước khi kết luận cách xếp."
+    },
+    {
+      "action": "Trên bản sao dịch một bè trong lên một quãng tám, giữ nhịp và lực. Kiểm đáy, vị trí so với lead và cao độ thực khi có chuyển quãng của nhạc cụ.",
+      "check": "Có thể theo bước bass mà không mất câu chính.",
+      "undo": "Nếu vượt qua lead, thử một bè trong khác hoặc bỏ âm lặp thay vì đổi toàn khối."
+    },
+    {
+      "action": "Đánh dấu tay dự kiến chơi từng nốt. Nếu có phím, thử chậm trong tầm thoải mái rồi nghe lúc chuyển sang khối kế.",
+      "check": "Biết chỗ phải đổi phân tay và chỗ nghe rỗng khi lên cao.",
+      "undo": "Nếu phải căng để giữ, dừng và chia lại. Bản chuột chỉ chứng minh khả năng xếp âm."
+    }
+  ],
+  "checkpoint": "Khi nhấc bè trong, bạn đã mở chỗ cho bass hay chuyển va chạm lên câu chính? Hãy nghe đúng đoạn lead xuống thấp nhất.",
+  "compare": "So bản gốc và bản dịch từng vùng, cùng nguồn, bass, nhịp và mức gần nhau. Đánh giá riêng khả năng nghe đáy và khả năng chơi.",
+  "vary": "Thử khép khoảng ở đoạn cao và mở lại ở đoạn thấp, kiểm bước nối của bè đã dịch.",
+  "problems": [
+    {
+      "sign": "Bớt đục nhưng nền rỗng",
+      "test": "Tắt lead ở phần cao, nghe khoảng giữa bass và bè kế có mất phần thân không.",
+      "remedy": "Thu hẹp riêng chỗ cao hoặc trả một âm giữa, kiểm lại trong tổng."
+    },
+    {
+      "sign": "Không nghe ra khác biệt ở thấp",
+      "test": "Kiểm riêng hai nốt khi không pedal rồi phát ở nguồn ít đuôi hơn.",
+      "remedy": "Nếu chỉ nguồn thử nghe rõ, ghi hạn chế tiếng và loa, chưa kết luận áp dụng rộng."
+    },
+    {
+      "sign": "Nghe tốt nhưng khó đặt tay",
+      "test": "Kiểm nốt nào làm tăng tầm với ở hai vị trí liên tiếp.",
+      "remedy": "Chuyển nốt sang tay khác hoặc lược một âm đã nhân, thử chậm và dừng khi không thoải mái."
+    }
+  ],
+  "hints": [
+    "Âm nào có thể dời mà vẫn giữ hai mép ngoài?",
+    "Nghe cặp bass và bè trong trước khi trả câu cao.",
+    "Trên bản sao nhấc một bè trong, đánh dấu nơi nó tiến sát lead và trả lại ở đúng nơi đó để so."
+  ],
+  "assignment": "Làm hai cách phân bố bè cho đoạn có cả vùng thấp và cao. Giữ đường ngoài, chọn theo độ rõ của đáy, độ đầy ở trên và khả năng phân tay.",
+  "output": "Lưu hai cách xếp và sơ đồ tay dự kiến. Đánh dấu rõ phần chỉ nhập chuột.",
+  "evidence": [
+    "Nốt đáy, bè dịch, đường trên và mốc nghe từng vùng",
+    "Cách phân tay, cái giá của khoảng mới và phần chưa thử thực"
+  ],
+  "marker": "Mốc nghe · chỗ thấp khó tách và lúc đệm lên cao",
+  "media": "optional",
+  "required": [],
+  "limit": "Không có một khoảng tối thiểu đúng với mọi tiếng. Piano roll không xác nhận độ với tay của người chơi.",
+  "recheck": "Đổi thiết bị nếu sẵn có hoặc nghe lại khi tắt pedal, kiểm xem cách đặt vẫn giữ được bước bass.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Đánh giá hai vùng",
+      "levels": [
+        "Chỉ chọn rộng",
+        "Nghe một mốc",
+        "Theo được bass và độ đầy ở cả hai vùng",
+        "Phân biệt tác động của nguồn tàn với khoảng bè"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách phân tay",
+      "levels": [
+        "Theo hình đẹp",
+        "Ghi tay dự kiến",
+        "Bảo vệ hai mép và tách điều đã thử",
+        "Tìm được cách khác khi khoảng cần thiết vượt tầm"
+      ]
+    }
+  ],
+  "recall": "Đổi sang câu dẫn đi thấp hơn và so hai cách phân bè ở chỗ đường chính hạ xuống, kiểm lại khi trở lên.",
+  "week": "Thử cùng khối trên tiếng có phần tàn khác. Giữ nhịp, so hai sơ đồ tay cho đoạn chuyển vùng nhanh, ghi khi nào bỏ nốt lặp tốt hơn dời.",
+  "onward": "Dùng khoảng trống vừa tạo để ứng đáp bằng ít cao độ trong I02.09.",
+  "source": "Quan hệ quãng tám với tần số và phép nghe đối chiếu bè trong ở hai vùng.",
+  "review": "Khoảng trống nghe được và tầm tay là hai phép kiểm. Không mặc định cứ xếp thưa là tốt.",
+  "version": 91
+}

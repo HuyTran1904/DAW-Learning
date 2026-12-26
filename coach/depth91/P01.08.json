@@ -1,0 +1,112 @@
+{
+  "id": "P01.08",
+  "problem": "Bạn muốn học cách đoạn sau mở ra mà cứ vô thức ngân lại câu tham khảo. Làm sao giữ bài học về phát triển mà viết bằng chất liệu của chính mình?",
+  "input": "Ghi chú về vai và năng lượng đã kiểm ở P01, một vòng cá nhân làm trước khi phân tích, dự án riêng không chứa âm tham khảo.",
+  "alternative": "Không có dự án cũ, tự dựng một ý ngắn khi chỉ nhìn mô tả nhiệm vụ. Dùng tiếng có sẵn được phép, không nhập tệp nguồn ngoài.",
+  "minutes": [
+    5,
+    14,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.03",
+      "why": "Tách vai khỏi số lần vào.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.01",
+      "why": "Biết giới hạn dùng nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.06",
+      "why": "Tìm dấu nhận diện của chính mình.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu chỉ đổi nhạc cụ mà giữ đường nét, điểm nhấn và thời gian vào giống nguồn, bạn đã thực sự rời chi tiết nhận diện nào?",
+  "explain": "Giữ quan hệ chức năng ở mức có nhiều cách thực hiện, chẳng hạn một lớp nhường chỗ cho vai mới. Bỏ các nốt, nhịp đặc trưng, mẫu tiếng, lời và mốc cố định của bản nghe. Dùng dấu riêng có sẵn ở vòng của bạn để phát triển.",
+  "principles": [
+    "Một nguyên tắc có ích phải áp dụng được cho hai chất liệu khác nhau. Nếu câu mô tả buộc bạn dùng đúng tiếng và lặp đúng từng nhát, hãy hỏi thay đổi đó phục vụ việc nghe gì.",
+    "Kiểm sự độc lập ở hai chỗ. Dự án sáng tác chỉ chứa nguồn bạn được dùng. Ý mới bám vào điểm nhấn và đường nét tự có, không cần mở lại bản tham khảo để nhớ cách chạy."
+  ],
+  "example": "Ghi chú đầu chứa tên tiếng và thời gian cụ thể. Viết lại thành nền mỏng để câu đáp nổi. Với vòng cũ, thử rút một lớp giữa hoặc làm thưa lần phát của chính lớp đó. Chọn bằng cách nghe xem có dễ lần câu đáp hơn không.",
+  "exception": "Thay cao độ toàn bộ hoặc đổi tốc độ vẫn có thể giữ nét nhận diện ban đầu. Không có số thao tác thay đổi nào tự chứng nhận tính độc lập.",
+  "steps": [
+    {
+      "action": "Đóng dự án tham khảo. Viết một dòng chỉ có vai, hành động và tác dụng mong nghe. Gạch chi tiết chỉ đúng một cách biểu diễn, đặt hai cách thực hiện khác nhau.",
+      "check": "Đọc dòng còn lại vẫn biết nghe điều gì nhưng không phải ngân một câu cụ thể.",
+      "undo": "Nếu chỉ nghĩ ra một cách, quay lại mục đích của việc thêm hoặc rút lớp và thay vai thực hiện."
+    },
+    {
+      "action": "Mở bản sao vòng của mình trên Playlist. Đánh dấu một nét đã có từ trước. Thử một cách thay đổi ở đúng điểm câu của bạn cần, không nhập dữ liệu tham khảo.",
+      "check": "Gõ hoặc chỉ nét cũ của mình và so sức rõ của vai cần nổi trước sau.",
+      "undo": "Nếu bị kéo về câu nguồn, đóng bản thử, trở lại vòng gốc cá nhân và đổi cơ chế như thay mật độ thay cho mượn đường nét."
+    }
+  ],
+  "checkpoint": "Không xem tên hay nghe lại nguồn, bạn có thể chỉ dấu riêng của mình trước lúc phân tích và một quyết định mới do câu của bạn đòi hỏi không?",
+  "compare": "So hai bản cá nhân ở cùng mức, không dùng độ giống bản gốc làm thước. Chọn theo tác dụng của việc chuyển vai và khả năng giữ nét của mình.",
+  "vary": "Chuyển một nguyên tắc đối đáp nhiều giọng sang bản chỉ có nhạc cụ. Tự tìm cách báo lượt mà không dùng câu hoặc mẫu gốc.",
+  "problems": [
+    {
+      "sign": "Ghi chú biến thành hướng dẫn chép",
+      "test": "Thử bỏ số ô, tên tiếng và nhịp cụ thể. Còn mô tả được công việc cần làm không?",
+      "remedy": "Quay về dấu hiệu nghe ở ranh, viết lại bằng vai và động từ rồi nghĩ hai cách làm khác chất liệu."
+    },
+    {
+      "sign": "Nghe bản thử vẫn gợi nguyên câu nguồn",
+      "test": "So với vòng cá nhân có trước, chỉ phần vừa thêm đã kéo điểm nhấn và đường nét ra khỏi ý của mình.",
+      "remedy": "Bỏ phần nghi ngờ trên bản sao, phát triển từ nét riêng bằng thay đổi vai hay khoảng trống. Không chỉ đổi preset."
+    },
+    {
+      "sign": "Đổi nhiều đến mất tác dụng",
+      "test": "Nghe lại vòng mình trước sau, thử gõ chỗ vai mới cần nổi.",
+      "remedy": "Trả một vai quen, giữ duy nhất một thay đổi có tác dụng nghe được rồi kiểm lại."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe chú ý ai sau chỗ chuyển?",
+    "Bỏ tên tiếng và thời điểm cụ thể, đọc lại câu còn bao nhiêu cách làm.",
+    "Từ vòng cá nhân cũ thử rút một vai hoặc làm thưa một vai, dùng câu của mình để quyết chỗ chuyển."
+  ],
+  "assignment": "Rút một quan hệ phát triển từ ghi chú đã có. Đề xuất hai cách thực hiện khác vật liệu tham khảo, thử trên vòng của bạn và giải thích dấu riêng nào đã giữ.",
+  "output": "Một dòng nguyên tắc, hai phương án và bản thử từ vòng cá nhân có ghi nguồn.",
+  "evidence": [
+    "Nguyên tắc, chi tiết bỏ và hai cách làm khác nhau",
+    "Dấu riêng có trước, nơi áp dụng và kết quả so với vòng cá nhân"
+  ],
+  "marker": "Mốc nghe · nơi vai trong bản riêng đổi việc",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ không làm phép xác nhận bản quyền hoặc độ độc lập. Nếu còn nghi ngờ về chất liệu, bỏ phần đó khỏi bản giao và giữ ghi chú để xem lại.",
+  "recheck": "Mở bản cá nhân ban đầu, kiểm danh sách nguồn, gõ lại nét đã có và so với bản phát triển khi tham khảo vẫn đóng.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Trừu tượng hóa bằng vai",
+      "levels": [
+        "Ghi cách chép lại",
+        "Gọi một thay đổi",
+        "Nêu mục đích và hai cách thực hiện",
+        "Chuyển nguyên tắc qua loại vai khác vẫn kiểm được"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Giữ dấu riêng",
+      "levels": [
+        "Dùng tệp nguồn làm lớp",
+        "Thay tiếng nhưng lệ thuộc câu mẫu",
+        "Chỉ được nét riêng trước sau và phần đã bỏ",
+        "Tạo hướng phát triển khác khi phép đầu kéo về nguồn"
+      ]
+    }
+  ],
+  "recall": "Dùng một ghi chú cũ khác, viết lại mà không dùng tên nhạc cụ. Thử áp bằng một vai khác trên vòng tự làm rồi tìm dấu nhận diện còn nguyên.",
+  "week": "Làm đoạn nhạc cụ mới dựa trên một nguyên tắc phân vai từng dùng cho giọng. Không mở nguồn khi viết, kiểm lại nguồn vật liệu và quyết định riêng.",
+  "onward": "Biến dòng nguyên tắc thành yêu cầu có thể tự nghe và chấm ở P01.09.",
+  "source": "Nhật ký nguồn và bản vòng cá nhân trước khi phân tích, kiểm thay đổi theo chức năng.",
+  "review": "Đổi tiếng có thể vẫn giữ đường nét vay mượn. So với vòng trước phân tích rồi chọn cách phát triển từ dấu riêng.",
+  "version": 91
+}

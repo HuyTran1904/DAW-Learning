@@ -1,0 +1,101 @@
+{
+  "id": "F03.02",
+  "problem": "Bạn chuyển nốt đáy lên cao, nghe nền bỗng nhẹ đi rồi tưởng hợp âm đã đổi tên. Hãy nhận ra gốc khi nó không còn thấp nhất.",
+  "input": "Một hợp âm ba trưởng hoặc thứ của bạn xếp sát, gốc ở dưới và đủ ba tên nốt khác nhau. Tạm tắt bè trầm khác.",
+  "alternative": "Không có đàn, chọn nốt trong Piano roll bằng chuột. Không chắc tên thì dùng sơ đồ phím đã kiểm ở F02.01 và ghi khoảng.",
+  "minutes": [
+    5,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.01",
+      "why": "Xác định gốc, ba và năm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Dịch đúng 12 bán âm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ chuyển gốc đang nằm dưới lên một quãng tám, nốt nào thành đáy? Gốc cũ có biến mất khỏi tập tên không?",
+  "explain": "Khi bắt đầu bằng thế sát gốc, nốt ba trở thành thấp nhất. Gốc vẫn có mặt ở vùng trên. Quan hệ tên nốt trong hợp âm vẫn còn.",
+  "principles": [
+    "Gốc là mốc dùng để gọi và xây cấu trúc hợp âm. Bass là nốt thấp nhất đang vang trong bối cảnh xét. Khi nốt ba nằm thấp nhất gọi là đảo một, khi nốt năm ở dưới là đảo hai đối với hợp âm ba đang xét.",
+    "Thế đảo liên quan nốt đáy. Cách xếp bè còn gồm khoảng cách và nốt trên cùng. Đổi vị trí hai bè trên không nhất thiết đổi thế đảo. Khi bật lại một nhạc cụ trầm riêng, nó có thể quyết định đáy thực của cả nhóm."
+  ],
+  "example": "Chuyển nốt gốc từ đáy lên trên, nghe nhẹ hơn. Kiểm ba tên vẫn nguyên, nốt ba ở dưới. Bật lại bass riêng đang giữ gốc, độ vững trở lại dù phần đệm không đổi. Gọi đúng thế của đệm riêng và mô tả đáy toàn nhóm một cách tách biệt.",
+  "exception": "Dời lên một hàng thay vì mười hai hàng đổi tên cao độ. Khi đó không thể kết luận chỉ là thế đảo. Một tập âm thiếu thành phần cũng có thể có nhiều cách đọc.",
+  "steps": [
+    {
+      "action": "Trong Piano roll lưu cách xếp gốc, ghi tên ba nốt từ thấp lên và ngân đường đáy. Tắt tạm các lớp trầm khác.",
+      "check": "Chỉ đúng gốc và nốt ngay trên nó.",
+      "undo": "Nếu thiếu nốt, quay lại kiểm khoảng ở F03.01 trước khi dịch."
+    },
+    {
+      "action": "Trên bản sao chọn riêng nốt thấp nhất rồi kéo lên đúng 12 hàng, giữ vị trí ngang. So tên và nghe lại, sau đó bật lại bass nếu có.",
+      "check": "Nghe đáy mới, nêu tên nốt trên cùng và kiểm ba tên không thay.",
+      "undo": "Nếu có hai hình đè nhau, hoàn tác và kiểm khoảng xuất phát, tránh vô tình nhân đôi nốt."
+    }
+  ],
+  "checkpoint": "Nốt mới thấp nhất có phải gốc hay chỉ là đáy của cách xếp? Xếp lại các tên thành gốc, ba, năm để kiểm.",
+  "compare": "Cùng nhạc cụ, thời lượng, lực, cùng các bè ngoài khi kiểm toàn đoạn. Dừng khi phân biệt được đáy đang nghe và gốc dùng gọi tên.",
+  "vary": "Trở về thế gốc, chuyển nốt trên cùng xuống một quãng tám để thử cách đảo giữ bè cao thấp hơn.",
+  "problems": [
+    {
+      "sign": "Tên hợp âm đổi ngoài ý muốn",
+      "test": "So từng tên trước và sau, không tính số quãng tám. Kiểm số hàng đã đi.",
+      "remedy": "Hoàn tác, dời đủ 12 hàng rồi đếm lại cặp gốc và ba trên giấy."
+    },
+    {
+      "sign": "Không nghe đáy thay đổi",
+      "test": "Tắt riêng bass khác và nghe hai nốt đáy rời. Kiểm kênh có đang giới hạn vùng thấp không.",
+      "remedy": "Ghép lại từng lớp, ghi lớp nào lấy vai đáy. Không tăng hết bè đệm khi chỉ một nốt bị che."
+    }
+  ],
+  "hints": [
+    "Nốt nào thực sự thấp nhất khi có cả bè trầm?",
+    "So danh sách tên nốt bỏ qua số quãng, rồi đọc riêng hàng dưới cùng.",
+    "Tắt bass ngoài, đưa một nốt đáy lên 12 hàng. Gọi vai trò đáy mới trước khi bật lại bass."
+  ],
+  "assignment": "Tự làm hai thế đảo từ cùng một hợp âm ba. Chọn cách có đường trên phù hợp hơn với vùng bạn muốn giữ và gọi đúng nốt đáy.",
+  "output": "Giữ hai cách xếp và ghi tên hợp âm, gốc, đáy, bè cao của từng bản.",
+  "evidence": [
+    "Ba tên nốt, nốt đáy từng thế và điều nghe khi thêm bè trầm"
+  ],
+  "marker": "Mốc nghe · nơi đáy đổi nhưng gốc còn",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ không suy tên hợp âm khi thiếu nốt. Bài xét hợp âm ba đủ tiếng và ngữ cảnh do bạn khai.",
+  "recheck": "Tách bè trầm riêng, so tên ba nốt và nghe đáy trước khi ghép lại.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đọc thế đảo",
+      "levels": [
+        "Gọi đáy là gốc mọi lúc",
+        "Nhận gốc khi xếp sát",
+        "Gọi đúng gốc và đáy sau hai lần đổi",
+        "Tách được đáy phần đệm với cả nhóm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn khoảng đặt",
+      "levels": [
+        "Dịch cả khối",
+        "Thử một thế",
+        "So đường trên và độ vững trước khi chọn",
+        "Giữ vùng cho lead khi đổi bè bass ngoài"
+      ]
+    }
+  ],
+  "recall": "Khởi đầu từ một hợp âm ba ở đảo một. Tìm gốc và chọn một cách đưa bè trên xuống thấp mà vẫn đủ ba tên.",
+  "week": "Trong một đoạn tự làm có bass giữ gốc, thử đổi vị trí các bè đệm để nhường chỗ cho lead. Ghi thế của đệm và đáy của cả đoạn.",
+  "onward": "Giữ tên và vị trí từng bè để tìm nốt chung cho lần đổi tiếp ở F03.03.",
+  "source": "Thế đảo của hợp âm ba đủ nốt, kiểm bằng Piano roll và tai.",
+  "review": "Đáy đệm chưa chắc là bass toàn bài. Tắt bass ngoài, so ba tên rồi chọn thế theo đường trên.",
+  "version": 91
+}

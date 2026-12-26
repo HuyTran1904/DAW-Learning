@@ -1,0 +1,107 @@
+{
+  "id": "F03.09",
+  "problem": "Đệm khựng đúng chỗ đổi hợp âm. Trước khi thay cả hợp âm, hãy tìm xem tai đang nghe một lỗ hổng, một cú nhảy hay hai đuôi chồng nhau.",
+  "input": "Chỗ nối của bạn nghe gãy hoặc đục. Giữ bản gốc, nghe được từng bè và có ít nhất một nhịp trước lẫn sau.",
+  "alternative": "Nếu chưa gặp lỗi, trên bản thử rút ngắn một nốt đang nối liền rồi đóng lưới để tập tìm bằng tai. Ghi là lỗi tự tạo.",
+  "minutes": [
+    4,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.03",
+      "why": "Theo riêng từng bè qua chỗ đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.07",
+      "why": "Kiểm khoảng nghe so với mép nốt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đã nghe giật khi tách riêng đường trên, thao tác nào cho biết nguyên nhân ở thời gian hay khoảng nhảy?",
+  "explain": "Đổi thế có thể thu hẹp bước nhảy nhưng không lấp một tiếng tắt sớm. Nối dài có thể che lỗ hổng nhưng làm đuôi cũ đè lên nền mới. Chỉ giữ sửa đổi làm mất đúng dấu hiệu đã khoanh.",
+  "principles": [
+    "Nghe chậm để tìm thời điểm, nghe ở tốc độ gốc để quyết định. Tốc độ đổi có thể làm đuôi âm tính theo giây chiếm tỉ lệ khác trong phách.",
+    "Bè tách riêng cho biết điểm gián đoạn nằm trong đường nào. Ghép đôi cho biết có xung đột chỉ xuất hiện khi hai đường cùng vang. Lưới mô tả lệnh, tai kiểm kết quả."
+  ],
+  "example": "Bè trên đi liền và không có khe trên hình. Khi ghép bè giữa, một vệt đục xuất hiện sau lần đổi. Bỏ đuôi cũ của bè giữa làm vệt ấy biến mất. Đổi thế bè trên lúc này sẽ sửa nhầm đường.",
+  "exception": "Một cú nhảy có chủ ý có thể báo sang đoạn mới. Nếu làm mượt khiến mất dấu chuyển đoạn, giữ lại cú nhảy và kiểm soát riêng đuôi.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe xuyên mốc ở tốc độ gốc rồi chậm hơn trên bản riêng. Chỉ thời điểm trước, ngay hay sau lần đổi. Trong Piano roll theo từng bè, rồi ghép từng cặp.",
+      "check": "Ghi tổ hợp nhỏ nhất còn tái hiện được dấu hiệu.",
+      "undo": "Nếu lỗi chỉ có lúc vòng quay lại, nghe một lần không lặp và kiểm biên vùng phát trước."
+    },
+    {
+      "action": "Thử sửa riêng mép phải nốt nghi vấn ở A. Trở về gốc, thử đổi quãng hoặc thế để thu bước nhảy ở B. Giữ bản gốc làm đối chứng.",
+      "check": "So từng bản với gốc ở tốc độ ban đầu. Ghi lỗi biến mất ở đâu và cái gì bị mất theo.",
+      "undo": "Nếu cả hai thay đổi đều không giúp, hoàn tác, kiểm đuôi hiệu ứng khi ghép cặp và lớp trùng trong Playlist."
+    }
+  ],
+  "checkpoint": "Khi hoàn tác một thay đổi, có tái hiện đúng tiếng cũ ở cùng mốc không? Nếu không, khoanh lại giả thuyết.",
+  "compare": "So gốc với từng nhánh cùng tiếng, mức và tốc độ. Chọn can thiệp nhỏ nhất còn giữ trọng âm và hướng bè hoặc bảo vệ quyết định giữ gốc.",
+  "vary": "Chuyển sang một điểm nghe đục sau lần đổi. Tìm cách rút đuôi mà vẫn giữ độ liền khi nghe cả đoạn.",
+  "problems": [
+    {
+      "sign": "Hẫng ngay trước khi đổi",
+      "test": "Nghe riêng bè nghi vấn. So mép phải nốt cũ với lúc nốt mới vào rồi kéo thử vừa tới mốc.",
+      "remedy": "Nếu lấp được khe, kiểm không mất tiếng nhấn mới. Đừng kéo dài toàn bộ bè."
+    },
+    {
+      "sign": "Giật dù âm không ngắt",
+      "test": "Chỉ đường trên qua mốc. Thử chuyển riêng nốt nhảy về quãng gần hơn với thời gian giữ nguyên.",
+      "remedy": "Kiểm nốt mới không đụng bè giữa, so chất nhấn rồi quyết định có cần thu bước nhảy."
+    },
+    {
+      "sign": "Đục ngay sau lần đổi",
+      "test": "Tắt lần lượt đuôi cũ và tiếng vang trên bản thử. Nghe mỗi cặp ở tốc độ ban đầu.",
+      "remedy": "Giảm phần chồng của đúng tiếng gây đục, trả các tiếng khác về cũ. Tránh làm cả đệm cụt."
+    }
+  ],
+  "hints": [
+    "Tiếng khó chịu nằm về bên nào của điểm đổi?",
+    "Giữ mốc cố định và thêm lại từng bè đến khi nghe lỗi trở lại.",
+    "Thử riêng mép nốt rồi hoàn tác trước khi thử đổi cách xếp. So mỗi lần với cùng bản gốc."
+  ],
+  "assignment": "Chọn một điểm nối có vấn đề trong dự án của bạn. Dùng hai phép thử loại trừ nguyên nhân khác nhau, giữ hoặc bỏ bản sửa dựa trên việc tái hiện ở tốc độ thật.",
+  "output": "Mốc lỗi trên bản gốc, hai phép thử có thể hoàn tác, một quyết định và kiểm tra tác dụng phụ.",
+  "evidence": [
+    "Bè ít nhất để tái hiện và thời điểm so với lần đổi",
+    "Kết quả thử mép nốt, thử cách xếp và kiểm ở tốc độ gốc"
+  ],
+  "marker": "Mốc nghe · trước, tại hay sau khi đổi nền",
+  "media": "optional",
+  "required": [],
+  "limit": "Ảnh nốt không chứng minh âm thực bị ngắt. Nếu chỉ tái hiện trên thiết bị phát khác, chưa quy lỗi cho hợp âm.",
+  "recheck": "Trả gốc, tái hiện dấu hiệu rồi áp lại riêng cách sửa ở tốc độ ban đầu.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Loại trừ nguyên nhân",
+      "levels": [
+        "Thay toàn bộ nền",
+        "Nghe ra mốc",
+        "Tách bè và so hai giả thuyết với gốc",
+        "Tìm được lỗi chỉ có lúc ghép hai bè ở mốc khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm hậu quả",
+      "levels": [
+        "Chỉ nhìn mép",
+        "Nghe khi chậm",
+        "Kiểm độ liền và nhấn ở tốc độ thật",
+        "Giữ được cú nhảy chủ ý khi gỡ đuôi chồng"
+      ]
+    }
+  ],
+  "recall": "Tìm một lần ngắt khác, dự đoán phía xảy ra lỗi trước khi mở lưới. Thử bác bỏ giả thuyết bằng cách giữ thời gian và chỉ đổi vị trí bè.",
+  "week": "Chọn hai điểm nối, một cần liền và một cần nhấn. Thử cùng một cách sửa ở cả hai, giải thích nơi phải trả lại bản gốc.",
+  "onward": "Dùng cách nghe xuyên mốc để kiểm lần đáp và chỗ vòng quay lại ở F03.10.",
+  "source": "Chẩn đoán từng bè bằng đối chứng và hoàn tác trong bản dự án riêng.",
+  "review": "Không gán mọi cú khựng cho hợp âm sai. Kiểm theo thời điểm và chọn mức sửa ít phá trọng âm.",
+  "version": 91
+}

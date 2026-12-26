@@ -1,0 +1,112 @@
+{
+  "id": "P06.09",
+  "problem": "Bạn hay tua qua đoạn giữa mà chưa biết vì đoạn ấy dài, quá bận hay đơn giản vì đã nghe quá nhiều. Cần một chẩn đoán có thể bác bỏ.",
+  "input": "Demo tự làm có ít nhất hai lần đổi vai. Giữ bản gốc và chuẩn bị hai bản sửa tách biệt.",
+  "alternative": "Chỉ còn WAV tổng, thử rút một lượt lặp và thử chuyển vị trí một đoạn có sẵn. Ghi chưa cô lập được vai trong tổng.",
+  "minutes": [
+    5,
+    15,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.03",
+      "why": "Xác định ai kể ở mỗi câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.08",
+      "why": "Kiểm một lượt trọn đến kết.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Mất tập trung có luôn nghĩa là thiếu sự kiện mới?",
+  "explain": "Dồn nhiều việc cùng lúc có thể khiến tai bỏ cuộc. Cần biết ngay trước đó người nghe còn theo gì và còn chờ điều gì.",
+  "principles": [
+    "Năng lượng ở đây là cảm giác chuyển động và hướng tới đích. Nó không phải số đo công suất âm thanh. Ghi hành vi cụ thể như ngừng gõ, quên câu dẫn hay muốn tua.",
+    "Dùng hai giả thuyết cho cùng một mốc với hai dự đoán khác nhau. Cắt câu lặp kiểm thời lượng. Đổi vai ở nguyên độ dài kiểm hướng chú ý. Mỗi bản phải xuất phát từ gốc."
+  ],
+  "example": "Đoạn giữa có hai câu đệm dày sau đỉnh đầu. A bỏ câu sau, B giữ đủ thời gian nhưng lùi tiếng đáp để lộ câu dẫn. Nếu B giúp nhắc lại câu và vẫn có thời gian chờ đỉnh sau, giữ B. Nếu A cũng hiệu quả, cân nhắc giới hạn độ dài.",
+  "exception": "Nếu nghỉ một buổi rồi nghe trọn mà không còn muốn tua ở đó, chưa có lý do vững để cắt. Sự mệt của người sửa là một nguyên nhân khác.",
+  "steps": [
+    {
+      "action": "Phát liền bản gốc trong Playlist khi đã nghỉ. Ghi mốc đầu muốn tua, chi tiết cuối còn nhớ và thứ mong đợi kế tiếp.",
+      "check": "Có một dấu hiệu cụ thể thay cho nhận xét chán.",
+      "undo": "Nếu không lặp lại được, giữ gốc và ghi điều kiện lần nghe trước."
+    },
+    {
+      "action": "Ở A bỏ một câu ít thông tin, dịch phần sau đồng bộ. Ở B từ gốc, giữ độ dài nhưng cho một vai dẫn rõ thay vì tranh nhau.",
+      "check": "Biết biến chính từng bản, biên không có vết cắt mới.",
+      "undo": "Nếu A vấp ngay mối nối, sửa mép trước khi thử giả thuyết."
+    },
+    {
+      "action": "Nghe từ trước mốc đủ xa đến sau đích, ghi nơi ngừng theo ở mỗi bản và thử nhắc lại câu.",
+      "check": "Chỉ ra dự đoán nào sai, phần nào của đỉnh sau được giữ.",
+      "undo": "Nếu mốc mới chỉ dịch đúng bằng thời gian cắt, so theo tên câu thay vì số giây."
+    }
+  ],
+  "checkpoint": "Bạn mất hướng từ trước hay sau đỉnh đầu? Điều gì sẽ khiến bạn từ bỏ giả thuyết đoạn quá dài?",
+  "compare": "Cân theo một câu chung, tránh tua trong lượt đo. So từng bản với gốc, sau đó đổi thứ tự khi đã nghỉ. Cho phép giữ gốc khi kết quả không ổn định.",
+  "vary": "Thử hạ mật độ đỉnh đầu hoặc đưa nó muộn hơn mà giữ nguyên đoạn bị nghi yếu.",
+  "problems": [
+    {
+      "sign": "Cắt rồi vẫn muốn tua",
+      "test": "Căn theo câu kế và kiểm điều cuối còn nhớ.",
+      "remedy": "Nếu cùng mất hướng tại câu đó, trả thời lượng và thử phân vai."
+    },
+    {
+      "sign": "Bản sửa chỉ thấy hứng ở lần đầu",
+      "test": "Nghỉ rồi đảo thứ tự, giấu tên tệp khi nghe lại.",
+      "remedy": "Ghi ảnh hưởng của sự mới lạ, không sửa nối tiếp khi chưa ổn định."
+    },
+    {
+      "sign": "Không nghe khác giữa các bản",
+      "test": "Nghe riêng vùng thay đổi và kiểm đã xuất đúng từng phiên bản.",
+      "remedy": "Nếu riêng rõ mà tổng như cũ, thử tác động ở đỉnh trước và giữ kết luận mở."
+    }
+  ],
+  "hints": [
+    "Bạn vừa mất dấu thứ gì?",
+    "So rút thời lượng với giữ thời lượng nhưng đổi thứ được chú ý.",
+    "Quay về gốc, tạm giảm một vai tranh câu ở đúng mốc rồi kiểm từ trước đỉnh."
+  ],
+  "assignment": "Chẩn đoán một đoạn mất hướng bằng hai nguyên nhân cạnh tranh. Làm hai bản thử, nêu kết quả nào bác từng dự đoán và chọn sửa hoặc giữ.",
+  "output": "Lưu gốc, hai bản thử riêng và bảng mốc theo tên câu trong sổ.",
+  "evidence": [
+    "Mốc đầu, hành vi và hai dự đoán có thể sai",
+    "Kết quả từng bản theo tên câu, lựa chọn và điều còn nghi"
+  ],
+  "marker": "Mốc nghe · lúc ngừng theo và đích ngay sau đó",
+  "media": "optional",
+  "required": [],
+  "limit": "Mệt tai, trí nhớ và thứ tự có thể làm lệch tự đánh giá. Không suy ra mọi người sẽ bỏ nghe.",
+  "recheck": "Để qua một đêm, phát từ đầu mà không đọc mốc cũ, đối chiếu bằng tên sự kiện.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Kiểm giả thuyết",
+      "levels": [
+        "Sửa hàng loạt",
+        "Nêu được một nghi vấn",
+        "Hai bản tách biến có điều kiện bác bỏ",
+        "Thử lại và nhận ra tác động do mệt"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích đường đi",
+      "levels": [
+        "Dựa vào độ to",
+        "Chỉ mốc muốn tua",
+        "Nối dấu mất với đích sau ở cả hai bản",
+        "Bác kết luận sai do mốc dịch khi cắt"
+      ]
+    }
+  ],
+  "recall": "Tìm một demo có đỉnh đến sớm. Thử dịch đỉnh và giảm độ dày đỉnh, kiểm liệu vấn đề giữa bài còn không.",
+  "week": "Với đoạn người nghe cần theo được lời dù nhạc bận, so lỗi do thông tin lời và do điểm nhấn nền. Đánh giá bằng phần kể lại được, giữ gốc nếu không tái hiện.",
+  "onward": "P06.10 dùng chính cách ghi mốc này để chọn một trong hai đường phát triển.",
+  "source": "Phép thử hai giả thuyết trên các bản Playlist độc lập, nghe trọn sau nghỉ.",
+  "review": "Chán không phải một chẩn đoán. Cho phép không sửa và ghi yếu tố làm kết quả bất định.",
+  "version": 91
+}

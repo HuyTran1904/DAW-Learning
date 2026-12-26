@@ -1,0 +1,112 @@
+{
+  "id": "I06.06",
+  "problem": "Hai bè đặt cùng mức nghe như dính vào nhau. Giảm một bè thì mất lời đáp. Bạn muốn đẩy nó về sau mà vẫn còn nghe rõ nhịp vào.",
+  "input": "Hai nguồn có lần hát hoặc chơi xen nhau và một kênh Mixer trống làm đường vang. Lưu sơ đồ trước khi nối.",
+  "alternative": "Dùng hai tiếng tự thu ngắn nếu chưa có bè hát. Nếu chỉ dùng được hiệu ứng trực tiếp từng kênh, so cùng thiết lập và ghi chưa kiểm vang chung.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.01",
+      "why": "Theo đường gửi và đường về.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.09",
+      "why": "Nhận ra chữ mất vì phần tranh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tăng lượng gửi vào vang, tiếng nghe lớn hơn có chắc đã gần hơn?",
+  "explain": "Không chắc. Năng lượng do phản xạ tăng có thể làm âm đầy hơn trong khi tỷ lệ tiếng trực tiếp giảm, khiến nguồn có vẻ lùi.",
+  "principles": [
+    "Reverb tạo cảm giác phản xạ từ không gian. Dry là phần trực tiếp, wet là phần xử lý. Giữ một đường trực tiếp riêng giúp thử đóng mở vang mà không vô tình cộng thêm bản khô.",
+    "Predelay là khoảng từ tiếng gốc đến khi vang bắt đầu. Chừa một khoảng có thể giúp giữ nét đầu. Decay chi phối thời gian phần vang tắt dần. Đuôi quá lâu phủ câu sau dù đầu đã tách rõ."
+  ],
+  "example": "Cho hai bè cùng vào một vang. Giữ bè chính gửi ít và tăng dần bè đáp. Nếu ở cùng mức cảm nhận bè đáp lùi nhưng còn biết lúc vào, giữ tỷ lệ ấy. Nếu chữ kế bị phủ, thử rút đuôi rồi kiểm cả hai bè.",
+  "exception": "Một bản thu đã dội phòng không thể trở lại thật khô chỉ bằng giảm send. Nếu muốn đưa nó gần, hãy tìm take ít vang hơn trước khi thêm xử lý.",
+  "steps": [
+    {
+      "action": "Chọn một insert trống làm đường về trong Mixer, thêm Fruity Reeverb 2. Đặt DRY về 0, WET tối đa trên đường riêng, bắt đầu lượng gửi nhỏ. Giữ đường trực tiếp của hai nguồn.",
+      "check": "Tắt riêng đường về vẫn nghe đủ hai tiếng gốc.",
+      "undo": "Nếu âm gốc cũng mất, trả đường trực tiếp. Nếu nghe thêm bản khô, kiểm cả nút trộn của khe hiệu ứng và DRY."
+    },
+    {
+      "action": "Chọn lần lượt từng nguồn, tăng nút gửi âm tới đường vang. Giữ fader khô, nghe hai lượt xen kẽ và sau đó khi cả hai cùng vang.",
+      "check": "Chỉ được vai trước và sau mà còn bắt được đầu âm của từng vai.",
+      "undo": "Nếu nghe to hơn thay vì xa hơn, cân lại mức nghe khi so và kiểm riêng lượng vang bằng cách ngắt đường về."
+    },
+    {
+      "action": "Thử DELAY của Reeverb 2 để hở đầu chữ. Trả lại rồi đổi riêng độ tắt dần. Nghe từ cuối câu trước qua chữ đầu câu mới.",
+      "check": "Biết nút nào giúp cạnh đầu và nút nào dọn đuôi. Kiểm tác động chung trên cả hai nguồn.",
+      "undo": "Nếu vang thành tiếng nhắc riêng, giảm khoảng chờ. Nếu chỉ một bè bị mờ, giảm lượng gửi của bè đó trước."
+    }
+  ],
+  "checkpoint": "Nếu rút đuôi vang chung để cứu một chữ, bè còn lại mất gì ở khoảng nghỉ?",
+  "compare": "Cân độ lớn ở đường nghe khi so cách hạ bè với cách đổi send. Dừng khi còn nghe nhịp đáp phía sau và vai chính không bị phủ.",
+  "vary": "Đảo vai gần xa giữa hai lượt thử mà không đổi vị trí trái phải, tìm yếu tố khiến một nguồn khó lùi hơn.",
+  "problems": [
+    {
+      "sign": "Bè ở xa mất điểm vào",
+      "test": "So đầu tiếng khi chỉ tắt đường vang và khi giảm lượng gửi riêng.",
+      "remedy": "Chừa thêm khoảng trước phản xạ hoặc bớt gửi, gõ lại nhịp lúc có nền."
+    },
+    {
+      "sign": "Cả bản đục sau mỗi câu",
+      "test": "Nghe đuôi trong khoảng nghỉ và tắt lần lượt từng send.",
+      "remedy": "Rút thời gian tắt nếu mọi nguồn đều kéo dài, nếu chỉ một nguồn thì giảm gửi riêng."
+    },
+    {
+      "sign": "Đổi send không nghe khác",
+      "test": "Kiểm đường về có lên mức, đúng đích và đang phát phần xử lý.",
+      "remedy": "Thử một đầu ngắn kèm khoảng nghỉ ở mức nhỏ. Nếu nguồn vốn dội, kiểm bằng tiếng khô khác."
+    }
+  ],
+  "hints": [
+    "Tắt đường về còn nghe đủ hai tiếng gốc không?",
+    "Chỉ nghe đuôi sau một tiếng ngắn rồi so với khi không gửi.",
+    "Giữ đường khô, cho một nguồn gửi ít trước rồi tăng nguồn kia từ từ đến khi nghe khác khoảng cách."
+  ],
+  "assignment": "Đặt hai vai ở hai khoảng cách bằng một không gian chung. So với cách chỉ thay mức, giải thích cách giữ đầu nhịp của vai xa và điều xảy ra khi cả hai cùng vào.",
+  "output": "Lưu sơ đồ gửi về và hai trạng thái Mixer với dấu nghe đầu và đuôi.",
+  "evidence": [
+    "Hai đường trực tiếp, lượng gửi và thứ tự gần xa",
+    "Thử hạ mức, độ rõ lúc vào và phần đuôi khi cùng chơi"
+  ],
+  "marker": "Mốc nghe · lúc vai xa đáp và lần hai vai cùng ngân",
+  "media": "optional",
+  "required": [],
+  "limit": "Khoảng cách ở đây là cảm giác nghe trong bản phối. Tỷ lệ gửi không quy đổi thành số mét.",
+  "recheck": "Đóng và mở lại đường vang từ trước câu, sau đó đảo vai nghe. Ghi dấu nào còn khiến nguồn nghe gần khi không có vang.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dựng vang chung",
+      "levels": [
+        "Mất đường khô",
+        "Nghe có vang",
+        "Ngắt được return mà giữ đủ nguồn và kiểm riêng hai send",
+        "Tìm được đường khô bị nhân đôi"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe vị trí theo chiều sâu",
+      "levels": [
+        "Chỉ nghe to nhỏ",
+        "Đặt tên vai gần",
+        "So ở mức tương đương và còn rõ đầu vai xa",
+        "Tách được tác dụng của khoảng chờ và độ tắt"
+      ]
+    }
+  ],
+  "recall": "Dùng một bè đáp ngắn phải lùi sau giọng chính nhưng vẫn rõ nhịp. So giảm mức với thay send rồi kiểm đoạn hát cùng.",
+  "week": "Chọn nguồn đã có vang sẵn và nguồn rất khô. Thử đặt chung không gian, so với chỉ thay mức và tìm giới hạn khi muốn nguồn dội phòng đứng trước.",
+  "onward": "Nếu cần nghe rõ từng tiếng đáp thay vì một đuôi tan, thử delay ở I06.07.",
+  "source": "Tài liệu Fruity Reeverb 2 về DRY, WET, DELAY và thao tác trên kênh nhận riêng.",
+  "review": "Kiểm đường khô khi tắt return và tách gần xa khỏi khác biệt độ lớn.",
+  "version": 91
+}

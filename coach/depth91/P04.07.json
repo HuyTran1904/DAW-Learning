@@ -1,0 +1,102 @@
+{
+  "id": "P04.07",
+  "problem": "Khi phát nhạc bạn hát theo ngay, tắt đi lại không biết bắt đầu từ đâu. Trí nhớ đang giữ tiết tấu, đường cao thấp hay chỉ màu tiếng?",
+  "input": "Một ý ngắn tự làm, bản gốc trong FLP và chỗ ghi lại lần thử trước khi mở dự án. Thời gian nghỉ chủ động tính riêng.",
+  "alternative": "Không tiện hát thì gõ nhịp và chỉ hướng bằng tay, sau đó nhập lại trên một Pattern trống. Không cần gửi bản thu.",
+  "minutes": [
+    4,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.01",
+      "why": "Tìm dấu nhận diện.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.04",
+      "why": "Mô tả hướng và độ rộng quãng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu gõ đúng mọi lần vào mà nhảy tới sai nốt, có cần viết lại toàn bộ tiết tấu không?",
+  "explain": "Chưa. Bạn vừa tách được phần nhớ đúng khỏi điểm quên cao độ. Giữ phần đúng để thử một thay đổi tại vị trí đó.",
+  "principles": [
+    "Tự tái hiện đòi hỏi bắt đầu khi chưa nghe lại. Nhận ra sau một âm mồi là bằng chứng khác. Ghi lúc và loại gợi ý thực tế, kể cả do tự bật một nốt.",
+    "Có thể bắt đầu khác giọng mà đường nét và khoảng vẫn đúng. So tương quan các nốt trước khi coi toàn câu sai vì khác cao độ tuyệt đối."
+  ],
+  "example": "Sau khi nghỉ bạn gõ đúng, nhưng hát tới bước nhảy thì dừng. Mở lại thấy đích bị nốt phía trước che. Thử dành một khoảng thở trước đích, nghỉ lần nữa và ghi nơi vấp mới, không lấy lượt vừa tập làm kết quả cuối.",
+  "exception": "Mệt, lạ vùng hát hoặc chưa quen cách nhập đàn đều có thể gây vấp. Nếu chỉ được đúng hướng bằng tay mà không hát đến, chưa quy cho trí nhớ.",
+  "steps": [
+    {
+      "action": "Lưu gốc, đóng dự án và làm việc khác một lúc. Ghi thời gian thực đã nghỉ. Khi chưa phát lại, gõ một lượt rồi tự ngân hoặc nhập trên mẫu trống.",
+      "check": "Giữ bản đầu chưa sửa và dấu dừng đầu tiên. Ghi nếu cần âm mồi.",
+      "undo": "Nếu lỡ nghe lại, ghi nhận hỗ trợ rồi chọn phần khác cho lượt không mồi."
+    },
+    {
+      "action": "Mở gốc, so từng vế. Đối chiếu thời điểm trước rồi hướng và bước nhảy, cuối cùng thử bằng màu tiếng khác.",
+      "check": "Chỉ điểm sai đầu tiên và phần còn đúng sau nó.",
+      "undo": "Nếu toàn câu khác giọng, căn theo nốt khởi đầu khi so tương đối, không sửa bản nhớ gốc."
+    }
+  ],
+  "checkpoint": "Nếu được nghe màu tiếng cũ nhưng không phát đúng câu, bạn có tự bắt lại được không? Phân biệt với nghe mồi giai điệu.",
+  "compare": "Dùng cùng khoảng nghỉ cho hai lần thử nếu có thể. Chỉ đổi một yếu tố ở lượt sau và ghi hiệu ứng luyện tập.",
+  "vary": "Đổi vai dẫn sang tiếng khác. Thử bắt đầu ở giữa câu để kiểm phụ thuộc phần mở.",
+  "problems": [
+    {
+      "sign": "Không thể bắt đầu",
+      "test": "Thử gõ không cao độ rồi chỉ hướng bằng tay.",
+      "remedy": "Nếu cần, mở một âm đầu và ghi có mồi. Thử lại độc lập vào dịp khác."
+    },
+    {
+      "sign": "Sai ngay một bước nhảy",
+      "test": "Thử chỉ hai nốt quanh chỗ vấp và xem có vượt vùng hát quen.",
+      "remedy": "Giữ tiết tấu, thử đổi điểm lấy hơi trước đích hoặc dùng đàn kiểm hướng, mỗi lần một thay đổi."
+    }
+  ],
+  "hints": [
+    "Bạn nhớ nhịp hay nhớ nơi nốt tới?",
+    "Gõ và chỉ hướng thành hai lượt trước khi mở gốc.",
+    "Nếu cần một mồi, ghi lại rồi so từ chỗ vấp với gốc, đừng sửa phiếu đầu."
+  ],
+  "assignment": "Sau một khoảng nghỉ thực, tái hiện ý của bạn khi không phát nền. Chỉ chỗ quên đầu tiên hoặc phần chưa chắc, phân biệt lỗi thời gian với lỗi cao độ rồi đề xuất một phép kiểm lại.",
+  "output": "Phiếu thời gian nghỉ, bản nhớ đầu trên máy, điểm khác gốc và lần kiểm có ghi hỗ trợ.",
+  "evidence": [
+    "Thời gian nghỉ thực, cách bắt đầu và âm mồi nếu có",
+    "Vị trí vấp, phần nhịp còn đúng, hướng nốt và giả thuyết"
+  ],
+  "marker": "Mốc kiểm · điểm nhớ khác gốc đầu tiên",
+  "media": "none",
+  "required": [],
+  "limit": "Một lần tái hiện không đo độ hấp dẫn với khán giả. Khoảng nghỉ ngắn này không được tính là lượt ôn sau 48 giờ của sổ.",
+  "recheck": "Đổi tiếng, chờ một khoảng tương tự và thử lại trước khi phát gốc, giữ riêng bản có mồi.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhớ không mồi",
+      "levels": [
+        "Chỉ hát cùng nền",
+        "Thử sau một gợi ý có ghi",
+        "Tái hiện trước khi mở gốc và chỉ nơi vấp",
+        "Tự bắt được từ giữa sau khi đổi tiếng"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân loại chỗ quên",
+      "levels": [
+        "Gọi cả câu sai",
+        "Chỉ được vế khó",
+        "Tách nhịp, hướng và quãng tại mốc",
+        "Loại được trường hợp khác giọng hoặc vượt vùng hát"
+      ]
+    }
+  ],
+  "recall": "Không mở gốc, thử tái hiện từ giữa câu trên một âm sắc khác. Ghi riêng phần tự nhớ và phần cần mồi rồi mới đối chiếu.",
+  "week": "Thử ý mới trong vùng giọng khác, cho một khoảng nghỉ trước bước nhảy ở một nhánh. Sau thời gian tương đương, so nơi vấp và nêu ảnh hưởng có thể từ việc tập lại.",
+  "onward": "Giữ phần nhớ ổn làm dấu chung cho lần trở lại của hook ở P04.08.",
+  "source": "So hai lượt tự tái hiện với bản gốc giữ trên máy, ghi thời gian và âm mồi riêng.",
+  "review": "Hát theo khác tự bắt đầu. So hướng tương đối và nhịp trước khi quyết định sửa giai điệu.",
+  "version": 91
+}

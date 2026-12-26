@@ -1,0 +1,112 @@
+{
+  "id": "I03.03",
+  "problem": "Bè đáp rất duyên khi nghe riêng nhưng người hát quay lại thì âm tiết đầu biến mất. Bạn phải giữ được cả điều bè phụ nói lẫn lúc nó nhường.",
+  "input": "Hai câu của bạn có lời hoặc đường dẫn rõ, một khoảng nghỉ và nguồn phụ còn chỗ trong bản phối.",
+  "alternative": "Chỉ có nhạc cụ, đánh dấu cú vào nhỏ nhất của câu sau. Kiểm độ rõ của cú, chưa kiểm phát âm hay nghĩa từ.",
+  "minutes": [
+    5,
+    17,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.09",
+      "why": "Biết ngừng một lần đáp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.02",
+      "why": "Phân biệt đổi tiếng với đổi lượt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nốt cuối của bè phụ tắt trước phách một thì câu sau chắc chắn còn nguyên đầu?",
+  "explain": "Chưa chắc. Câu sau có thể lấy đà trước phách và tiếng phụ có thể còn tàn. Cần mốc bắt đầu thực của hai phía.",
+  "principles": [
+    "Bè đối đáp đưa ra một ý riêng có liên hệ với câu trước. Khác bài giới hạn ba phím, ở đây bạn tự chọn âm vực, cách phát và độ dài sao cho người nghe nhớ được đáp nhưng vẫn nhận rõ tín hiệu quay về.",
+    "Đánh dấu ba mốc, cuối nghĩa câu trước, lúc đáp nhận lượt và lúc lead lấy lại lượt. Sự chồng ngắn có thể nối ý, còn nhấn mạnh vào cùng vùng nghe có thể khiến một phía bị bỏ qua."
+  ],
+  "example": "Bè phụ đi lên cao đúng khi ca sĩ lấy đà. A dừng trước hơi, B giữ đuôi qua hơi nhưng cho cạnh cuối lùi sớm hơn. Nếu B giữ được ý đáp và vẫn nghe rõ âm tiết đầu, giữ phần chồng có mục đích.",
+  "exception": "Một câu tự sự có khoảng nghỉ cần thiết để hiểu lời. Dù đáp không che một chữ nào, lấp kín phần nghỉ có thể phá cảm giác đó.",
+  "steps": [
+    {
+      "action": "Trên Playlist tắt bè phụ. Từ đầu câu trước đánh dấu âm kết, hơi lấy đà và chữ mới cần bảo vệ. Gõ thử thời gian còn trống.",
+      "check": "Biết thời lượng thực dành cho đáp, kể cả khi đầu chữ sớm hơn lưới.",
+      "undo": "Nếu không xác định được, nghe riêng giọng rồi trả nền và chọn mốc chắc nhất."
+    },
+    {
+      "action": "Trong Piano roll viết câu phụ riêng gợi một nét của câu trước. Làm hai kết thúc, một dứt sớm và một còn đi qua chỗ lấy đà.",
+      "check": "Nhắc lại được bè phụ khi tắt lead và chỉ đúng chỗ hai cách khác.",
+      "undo": "Nếu kết thúc nghe như mở câu thứ ba, thử thu hẹp vùng cao thấp hoặc giảm nhấn cuối."
+    },
+    {
+      "action": "Bật cả bài từ trước khoảng đáp, nghe nhỏ. Nhắc lại âm tiết đầu và nét đáp ngay sau lượt nghe, so với tắt đáp.",
+      "check": "Kiểm được cả hai ý và cảm giác khoảng nghỉ có bị mất.",
+      "undo": "Nếu chỉ nghe rõ khi solo, thử nguồn phụ có cạnh mềm hơn và so cùng mức trước khi bỏ."
+    }
+  ],
+  "checkpoint": "Bạn có nghe được người hát bắt đầu trở lại hay chỉ suy ra nhờ đã thuộc câu? Nếu không chắc, đối chiếu bản tắt bè phụ.",
+  "compare": "Cố định nền và lead, cân hai cách kết thúc, nghe từ câu trước. Để riêng lần đổi màu tiếng để không gán nhầm lợi ích cho thời lượng.",
+  "vary": "Dùng đáp bên dưới âm chính đang giữ. Chọn một dấu hiệu báo hai vai vẫn tách khi không còn khoảng nghỉ sạch.",
+  "problems": [
+    {
+      "sign": "Đầu chữ không rõ ở cả hai bản",
+      "test": "Tắt hẳn đáp và kiểm giọng riêng để tìm lỗi có sẵn.",
+      "remedy": "Nếu đầu đã mờ, trở lại nguồn dẫn. Chỉ sửa đáp khi nó thực sự làm vấn đề nặng hơn."
+    },
+    {
+      "sign": "Bè phụ biến mất",
+      "test": "Nghe cùng một mình lead, sau đó thêm lần lượt các lớp khác.",
+      "remedy": "Nếu chỉ mất khi một nền vào, dời điểm đáp hoặc rút nền ở đó rồi kiểm đủ lớp."
+    },
+    {
+      "sign": "Không nghe khác hai kết",
+      "test": "Kiểm hai nốt cuối có còn bị cùng đuôi vang làm mờ.",
+      "remedy": "Tắt tạm vang và so hai cách nhả. Nếu khi trả lại vẫn như nhau, giữ cách ít cản câu hơn."
+    }
+  ],
+  "hints": [
+    "Lượt đáp kết thúc ở đầu âm, ở lúc nhả hay ở đuôi còn nghe?",
+    "Nghe giọng với và không có đáp qua đúng phần lấy đà.",
+    "Thử dừng câu phụ trước hơi, trả lại phần đuôi từng chút rồi nhắc âm tiết đầu sau mỗi lần."
+  ],
+  "assignment": "Viết một bè đối đáp cho hai câu của bạn. Thử hai thời điểm nhường, chọn theo khả năng nhận ra bè phụ, dấu lấy đà và âm đầu câu kế.",
+  "output": "Lưu bản không đáp và hai cách kết của bè phụ, ghi dấu liên hệ và kết quả nghe trong tổng.",
+  "evidence": [
+    "Nét gợi từ câu trước, âm vực và mốc đáp",
+    "Hai mốc trao lại, âm đầu cần giữ và phép kiểm bỏ đáp"
+  ],
+  "marker": "Mốc nghe · từ lúc bè phụ nhận lượt tới âm tiết hoặc cú đầu của câu sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Cú nhạc cụ không tương đương phụ âm thật. Việc tác giả nhắc được câu có thể dựa trí nhớ.",
+  "recheck": "Đổi thứ tự bản thử khi nghỉ đủ, ghi cả nét đáp và đầu câu trước khi xem lại mốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe cả hai lượt",
+      "levels": [
+        "Chỉ solo đáp",
+        "Nhận ra một lượt",
+        "Nhắc nét phụ và đầu câu sau ở hai cách kết",
+        "Phân biệt lỗi gốc với che bởi đáp"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ chỗ thở",
+      "levels": [
+        "Điền kín khoảng",
+        "Có thử cắt ngắn",
+        "Bảo vệ việc nhường sớm hoặc chồng bằng mốc",
+        "Điều chỉnh khi không còn khoảng nghỉ sạch"
+      ]
+    }
+  ],
+  "recall": "Chọn một âm ngân dài, viết đáp bên dưới và so hai lần rời trước khi câu kế vào. Giữ khả năng nhắc lại cả hai.",
+  "week": "Làm một đoạn mà bè phụ thoáng trở thành nhân vật chính trước khi nhường lại cho lời dày. Kiểm hai thời điểm trao lại khi chỉ dùng các tiếng đã có.",
+  "onward": "Thử hai bè cùng chuyển động lâu hơn ở I03.04 và kiểm khi nào tai gộp chúng thành một.",
+  "source": "So hai kết thúc với bản tắt bè phụ, nghe quanh chỗ lấy đà thật của câu.",
+  "review": "Khoảng trống của lời có thể bắt đầu và kết thúc ngoài vạch ô. Kiểm bằng chính chữ đầu.",
+  "version": 91
+}

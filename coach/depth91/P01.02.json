@@ -1,0 +1,97 @@
+{
+  "id": "P01.02",
+  "problem": "Bạn đánh dấu chỗ chuyển khi tiếng chính vào, nhưng nghe lại thấy phần mới đã manh nha từ trước. Đặt ranh giới ở đâu để còn dùng được khi phối?",
+  "input": "Tệp đã chọn ở P01.01, có ít nhất một lần đổi vai. Cần hai lượt nghe và nơi ghi thời gian tính từ đầu tệp.",
+  "alternative": "Nếu chỉ có vòng cá nhân, dùng chỗ chuyển từ mẫu quen sang biến thể. Ghi rõ đây là ranh nhỏ trong vòng, chưa suy ra cấu trúc bài dài.",
+  "minutes": [
+    4,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.01",
+      "why": "Tìm đúng bản tham khảo và giới hạn dùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bass đổi trước còn câu chính vào sau, bạn dự đoán tay sẽ báo phần mới ngay từ thay đổi đầu hay lúc vai dẫn rõ ràng?",
+  "explain": "Ranh đoạn là nơi chức năng nghe được thay đổi. Có thể có một vùng chuyển giữa tín hiệu báo trước với lúc phần mới ổn định. Ghi hai mốc nếu một vạch làm mất thông tin.",
+  "principles": [
+    "Cấu trúc mô tả vai của từng phần như chuẩn bị, trình bày, đáp lại hay kết. Hòa âm mô tả nền cao độ đang đổi ra sao. Một lần đổi nền có thể xảy ra ngay giữa phần đang tiếp diễn.",
+    "Nghe riêng từng nhiệm vụ qua nhiều lượt giúp phát hiện thiên lệch. Lượt đầu theo kỳ vọng toàn câu, lượt sau theo đường trầm rồi nghe điểm vào của vai dẫn. Ghi độc lập trước khi đối chiếu."
+  ],
+  "example": "Bạn gõ dấu lúc tiếng thấp đổi. Lượt theo câu dẫn lại đặt mốc muộn hơn. Khi nghe từ sau dấu đầu, cảm giác chuẩn bị vẫn còn tới dấu sau. Ghi cả vùng chuyển và dùng dấu sau làm điểm tính phần mới.",
+  "exception": "Một tiếng lạ xuất hiện thoáng qua rồi mọi vai cũ trở lại có thể chỉ là điểm trang trí. Hãy nghe tiếp sau dấu thay vì đặt tên đoạn chỉ theo một cú nhấn.",
+  "steps": [
+    {
+      "action": "Nghe tệp từ đầu đoạn, nhìn ra ngoài Playlist. Chạm tay khi thấy vai đổi và ghi giây cùng điều còn nghe ở hai phía. Che ghi chú lượt đầu.",
+      "check": "Có mô tả cả trước lẫn sau dấu mà không dựa vào hình sóng.",
+      "undo": "Nếu không bắt được, rút còn hai câu cạnh nhau và nghe lại từ xa hơn một chút."
+    },
+    {
+      "action": "Lần sau theo riêng bass rồi vai chính. Đặt dấu thời gian trên Playlist của bản nghe hoặc ghi vị trí vào sổ. So hai lượt.",
+      "check": "Nêu lớp đổi trước, lớp xác nhận sau và lý do chọn một mốc hoặc một khoảng.",
+      "undo": "Nếu lệch nhiều, kiểm cùng bản và cùng gốc thời gian, rồi nghe xuyên cả hai dấu mà không dừng."
+    }
+  ],
+  "checkpoint": "Nếu dừng ngay sau dấu thứ nhất, bạn đã mô tả được phần mới chưa? Cần thêm sự kiện nào để xác nhận?",
+  "compare": "Phát qua ranh từ hai khoảng dẫn khác nhau ở cùng tốc độ. Chọn dấu giúp dự đoán đúng vai tiếp theo, giữ cả khoảng nếu còn nước đôi.",
+  "vary": "Tìm phần mở đầu rất ngắn hoặc chỗ không có khoảng im. Thử đánh dấu theo trạng thái của nền thay vì tiếng dẫn.",
+  "problems": [
+    {
+      "sign": "Lượt nào cũng chạm khác lúc",
+      "test": "So lớp bạn đang theo ở từng lần, kiểm có đổi cách tính giây không.",
+      "remedy": "Dùng gốc tệp cố định, ghi dấu báo và dấu xác nhận riêng thay vì lấy trung bình tùy tiện."
+    },
+    {
+      "sign": "Thấy sóng lớn lên nhưng nghe không đổi vai",
+      "test": "Che hình, gọi tên việc mỗi lớp đang làm trước và sau.",
+      "remedy": "Nếu vẫn cùng câu và cùng vai, đánh dấu thay đổi cường độ trong đoạn. Tìm nơi vai thực sự chuyển."
+    }
+  ],
+  "hints": [
+    "Sau mốc ấy, ai làm việc khác đi?",
+    "Một lượt chỉ theo trầm, lượt khác chỉ theo tiếng dẫn. Ghi riêng rồi mới đối chiếu.",
+    "Giữ hai dấu nếu lớp đầu mới báo trước và phải chờ lớp sau để nghe rõ phần mới."
+  ],
+  "assignment": "Trên nguồn được phép, lập bản đồ một chỗ chuyển không dựa vào khoảng im. Chọn một ranh hoặc vùng chuyển, dùng hai lượt độc lập để giải thích lựa chọn.",
+  "output": "Hai dòng ghi thời gian và vai ở hai phía, một mốc hoặc khoảng sẽ dùng khi định hình demo.",
+  "evidence": [
+    "Thời gian và dấu hiệu ở hai lượt nghe độc lập",
+    "Vai trước sau, điều còn mơ hồ và lý do chọn ranh"
+  ],
+  "marker": "Mốc nghe · từ dấu báo sang lúc vai mới ổn định",
+  "media": "none",
+  "required": [],
+  "limit": "Ranh chức năng là cách đọc có thể có nhiều đáp án. Tệp tổng không cho biết người tạo đã chia vùng dự án thế nào.",
+  "recheck": "Đổi điểm bắt đầu, che hình và chỉ phần mới bằng tai rồi so với hai ghi chú.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe vai qua ranh",
+      "levels": [
+        "Nhìn đỉnh sóng",
+        "Bắt được một dấu đổi",
+        "Chỉ hai phía qua hai lượt độc lập",
+        "Phân biệt tín hiệu báo với phần mới trong đoạn khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn mốc có lý do",
+      "levels": [
+        "Chỉ ghi số giây",
+        "Ghi một nhãn phần",
+        "Bảo vệ một mốc hoặc một khoảng theo chức năng",
+        "Sửa bản đồ khi thay đổi chỉ là trang trí"
+      ]
+    }
+  ],
+  "recall": "Tìm một phần có mở đầu ngắn khác. Dự đoán ranh bằng vai chính rồi thử bác bỏ khi chỉ nghe nền.",
+  "week": "Trên nguồn khác có lần đổi hòa âm giữa câu, chỉ một đổi nền chưa tạo đoạn và một lần đổi vai thật. Dùng bản đồ để chọn độ dài phần chuẩn bị của bạn.",
+  "onward": "Dùng hai phía vừa khoanh để so mật độ và năng lượng trong P01.03.",
+  "source": "Ghi thời gian hai lượt nghe trên WAV học viên đã chọn, đối chiếu trục Playlist.",
+  "review": "Một dấu chuyển hòa âm chưa xác định ranh đoạn. So chức năng hai phía và tự chọn khoảng nếu chuyển dần.",
+  "version": 91
+}

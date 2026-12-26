@@ -1,0 +1,127 @@
+{
+  "id": "Z01.10",
+  "problem": "Ngày mai mở lại, bạn có biết tệp nào đúng và tiếng phải xuất hiện lúc nào? Hãy bàn giao một buổi làm việc cho chính mình.",
+  "input": "Một thư mục mới, một WAV ngắn có quyền sử dụng, FL Studio với đầu ra đã kiểm. Giữ riêng bản gốc. Chọn quãng chờ ngắn để tự đếm được.",
+  "alternative": "Nếu thiếu mic, dùng nguồn riêng đã kiểm ở Z01.03. Không có tệp ngoài thì dùng kênh có sẵn để tập bố cục, ghi phần phục hồi nguồn ngoài chưa thử.",
+  "minutes": [
+    5,
+    20,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.06",
+      "why": "Đặt khoảng chờ và chọn chế độ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.08",
+      "why": "Tìm nơi mất tiếng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.09",
+      "why": "Giữ hai phiên bản.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Gửi cho bản thân mỗi tên FLP và ảnh Playlist có đủ để nghe lại trong một thư mục khác không?",
+  "explain": "Ảnh giúp nhận bố cục, nhưng FLP còn có thể tham chiếu WAV ở nơi cũ. Phải biết tệp nguồn nào được dùng và kiểm riêng bản xuất trong trình phát khác.",
+  "principles": [
+    "Một phiên có ba loại vật liệu. Dự án lưu cách phát, nguồn cung cấp tiếng và WAV xuất giữ kết quả nghe. Một WAV đúng không thay thế được khả năng mở dự án để sửa.",
+    "Phạm vi phát quyết định phần nào của bố cục được nghe. Khi xuất Song, vùng chọn trên thước có thể giới hạn đoạn. So dấu đầu và đuôi để phát hiện bản bị cắt dù tệp vẫn mở được."
+  ],
+  "example": "Mở bản giao nghe ngay tiếng đầu thay vì phải chờ. Song từ đầu vẫn có khoảng chờ. Thấy vùng chọn chỉ bắt đầu sát clip nên xuất thử từ đầu thật sang tệp mới. Nếu thời gian chờ trở lại, giữ vị trí clip và sửa phạm vi xuất.",
+  "exception": "Một tệp mở thành công ở thư mục mới trên cùng máy vẫn có thể đọc nguồn theo đường dẫn cũ. Ghi rõ điều chưa thử thay vì kết luận gói mang được sang mọi máy.",
+  "steps": [
+    {
+      "action": "Tạo thư mục thử có chỗ đặt nguồn và bản xuất. Chép WAV được phép vào đó, mở dự án trống rồi kéo bản sao vào Playlist sau khoảng chờ.",
+      "check": "Phát Song từ đầu, chỉ được khoảng im, đầu tiếng và lúc âm tắt. Lưu bản v01.",
+      "undo": "Nếu chỉ nghe click, tắt click rồi theo tín hiệu ở Z01.08."
+    },
+    {
+      "action": "Lưu thành v02. Thử phát từ sau clip rồi phục hồi điểm bắt đầu. Trong chức năng xuất WAV chọn toàn bài, kiểm phạm vi từ đầu tới hết đuôi, dùng tên kèm mã bản.",
+      "check": "Mở riêng WAV ngoài FL, đếm lại thời gian chờ và nghe hết đuôi.",
+      "undo": "Nếu tệp thiếu đầu, xem lại vùng chọn trên thước. Xuất tên mới, không cắt bù vào nguồn."
+    },
+    {
+      "action": "Ghi mã bản chọn và nguồn trong phiếu. Đóng FL sau khi lưu. Mở đúng dự án từ thư mục, lần đường nguồn qua Mixer rồi đóng và nghe WAV từ phiếu.",
+      "check": "Không cần danh sách gần đây vẫn tìm được cả dự án lẫn tệp nghe. So hai đầu như đã dự đoán.",
+      "undo": "Nếu báo thiếu mẫu, trỏ lại đúng bản sao nguồn và lưu bản phục hồi riêng, không xóa thư mục gốc."
+    }
+  ],
+  "checkpoint": "Nếu chỉ có phiếu, bạn có thể chỉ ra tệp nào mở để sửa và tệp nào mở để nghe không? Sửa nhãn trước khi đóng.",
+  "compare": "Từ cùng điểm đầu, so Song với WAV mở riêng ở mức nhỏ. Chốt khi khoảng chờ, dấu đầu, đuôi và mã bản cùng khớp.",
+  "vary": "Tạo lại trong thư mục thứ hai với khoảng chờ khác. Thử một lần tắt kênh rồi phục hồi bằng sơ đồ thay vì tăng mức.",
+  "problems": [
+    {
+      "sign": "WAV mất phần chờ",
+      "test": "So Song từ đầu với vùng đang chọn trên thước.",
+      "remedy": "Đặt đúng vùng gồm khoảng chờ, xuất bản mới rồi nghe từ giây đầu. Không dời clip khi Song đã đúng."
+    },
+    {
+      "sign": "FL báo thiếu nguồn",
+      "test": "Từ ghi chú tìm đúng tên và nghe tệp bên ngoài để loại bản trùng tên.",
+      "remedy": "Mở bản sao, chọn lại nguồn hợp lệ, lưu mã phục hồi và thử mở lại. Đừng ghi đè dự án duy nhất."
+    },
+    {
+      "sign": "Hai lần nghe đều im",
+      "test": "So tệp nguồn ngoài FL và đồng hồ kênh khi vạch đi qua.",
+      "remedy": "Khôi phục một chặng tại Z01.08 trước khi xuất lại. Nếu chưa có đầu nghe, giữ nháp, chưa chốt bản."
+    }
+  ],
+  "hints": [
+    "Tệp nào cần cho lần sửa và tệp nào cho lần nghe?",
+    "So khoảng chờ khi phát Song từ đầu với đầu WAV trong trình phát khác.",
+    "Dùng bản sao, đưa vùng xuất về từ đầu đến sau đuôi trong Song, xuất tên mới và mở riêng."
+  ],
+  "assignment": "Từ trống tạo phiên có khoảng chờ và điểm dừng. Gây một lỗi phát có thể đảo, tự sửa, giao phiên bản đã chọn và chứng minh mở lại được.",
+  "output": "Giữ hai FLP, nguồn và WAV đã nghe trong thư mục riêng. Ghi mã tương đối và kết quả khôi phục trong sổ. Có thể nộp trích đoạn WAV để xem số đo.",
+  "evidence": [
+    "Mã FLP, nơi đặt nguồn, mã WAV và dấu hiệu tìm đúng phiên bản",
+    "Lỗi đã tạo, nơi cuối có tín hiệu và kết quả sau khi đóng mở"
+  ],
+  "marker": "Mốc nghe · khoảng chờ, tiếng đầu và điểm dừng",
+  "media": "optional",
+  "required": [],
+  "limit": "WAV có tiếng không chứng minh mở được FLP. Thử cùng máy chưa xác nhận không còn phụ thuộc đường nguồn cũ.",
+  "recheck": "Đọc phiếu từ đầu, mở từng tệp theo chức năng và so đúng khoảng chờ lẫn đuôi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Vận hành phiên",
+      "levels": [
+        "Chỉ có âm nghe thử",
+        "Đặt clip theo mẫu",
+        "Tự mở từ trống, lưu, xuất và kiểm hai đầu",
+        "Tạo lại phiên đúng chức năng ở thư mục khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khôi phục đường phát",
+      "levels": [
+        "Tăng mức để dò",
+        "Phục hồi khi được chỉ",
+        "Khoanh đúng chặng và thử lại sau sửa",
+        "Tách lỗi xuất khỏi lỗi nguồn khi đổi tệp"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Phiếu bàn giao",
+      "levels": [
+        "Chưa phân biệt tệp",
+        "Có tên bản chọn",
+        "Tìm đúng nguồn, FLP và WAV từ phiếu",
+        "Phát hiện nguồn ngoài gói và khôi phục ở bản sao"
+      ]
+    }
+  ],
+  "recall": "Đổi thư mục và nguồn. Tạo khoảng chờ khác, làm sai vùng phát trên bản thử rồi tự giao bản đã phục hồi.",
+  "week": "Dự án mở được nhưng WAV giao thiếu đuôi, người nhận chỉ có phiếu. Tái hiện trên bản sao, tìm khâu sai và bàn giao bản mới không đánh mất mã cũ.",
+  "onward": "Dùng dự án và WAV cùng tên gốc để phân biệt lệnh phát với âm đã xuất trong Z02.01.",
+  "source": "Image-Line · The Playlist, Exporting Audio & MIDI và Menu Bar. Kiểm đường dẫn trong bản sao thử.",
+  "review": "Một WAV tốt có thể che chuyện FLP thiếu nguồn. Tự chọn bản bằng phiếu, kiểm riêng khả năng sửa và khả năng nghe.",
+  "version": 91
+}

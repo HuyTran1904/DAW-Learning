@@ -1,0 +1,23 @@
+.songDesk fieldset {padding:0;border:0;min-width:0}
+.songDesk h1 {font-size:24px;scroll-margin-top:100px;outline:none}
+.songGrid {margin:16px 0;display:grid;grid-template-columns: minmax(210px,26%) minmax(0,1fr);gap:24px}
+.songDesk .labSteps {max-height:none;align-self:start}
+.songDesk .labSteps button {justify-content:space-between;flex-wrap:wrap;gap:3px}
+.songDesk .labBody {min-width:0}
+.songDesk .labBody > label input,.songOptions input:not([type=checkbox]),.songOptions select {width:100%;min-width:0}
+.songOptions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+.songOptions label {display:grid;align-content:start}
+.songOptions label:last-child {display:block}
+.songDesk [role=status],.songDesk [role=alert]{color:#f4c588}
+.songDesk .tools {flex-wrap:wrap}
+
+.songPrompt {max-width:540px;padding:26px 30px;color:#f2f5ff;background:#172436;border:1px solid #677995;border-radius:16px;overflow-wrap:anywhere}
+.songPrompt::backdrop {background:#070d19bc;backdrop-filter:blur(4px)}
+
+.songDesk .clapLab {background:linear-gradient(120deg,#1b2c42,#1a2036);border:1px solid #435574;border-radius:14px;padding:16px 20px;margin-top:14px}
+.songDesk .clapLab > summary {color:#a8e6f6;font-weight:650;cursor:pointer}
+.songDesk .clapLab h3 {line-height:1.5;color:#e2e8ff}
+.songDesk .clapLab input[type=file] {display:block;max-width:100%;margin-top:6px}
+.songDesk .clapLab fieldset {margin-top:14px}
+.songDesk .clapLab .tools {margin:10px 0;gap:12px;align-items:center}
+.songDesk .clapLab label {max-width:100%}

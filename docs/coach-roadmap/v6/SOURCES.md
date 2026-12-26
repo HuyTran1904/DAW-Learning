@@ -1,0 +1,10 @@
+# Đối chiếu nguồn và phạm vi sử dụng
+
+Kiểm ngày 23/12/2026 trên máy. Lưu metadata, mã băm và trạng thái của lần kiểm vị trí. Mỗi quyền lưu nội dung, dẫn, dịch, phái sinh, truy xuất, nhúng, train, đánh giá, chuyển và phát hành có giá trị riêng. null là chưa xác nhận và không cấp quyền. Không suy luận giấy phép từ truy cập công khai. Không tự động nhập tư liệu ngoài vào huấn luyện.
+
+- Image-Line. Đã đối chiếu [Quantizer](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/pianoroll_qnt.htm) về Start time, Sensitivity và các lựa chọn giữ độ dài hoặc mốc kết thúc. Giới hạn sử dụng trang và âm thanh được mô tả trong [điều khoản của hãng](https://www.image-line.com/disclaimer). Không đưa lời trong manual, FLP hay mẫu tiếng của hãng vào bộ train.
+- MIDI Association. Đã đọc [trang giới thiệu SMF](https://midi.org/standard-midi-files) và [điều khoản](https://midi.org/terms-of-use/). Không đăng nhập để lấy bộ đặc tả, chỉ giữ metadata. MIDI trong lô mới do dự án tạo, đọc lại bằng mido.
+- Robert Hutchinson. [Giáo trình](https://musictheory.pugetsound.edu/mt21c/MusicTheory.html) có [phụ lục GFDL](https://musictheory.pugetsound.edu/mt21c/appendix-gfdl.html). Chưa đối chiếu riêng nguồn phụ, hình và ghi âm của mỗi mục. Không gán quyền train, chuyển hoặc phát hành tự động.
+- Đường dẫn https://viva.pressbooks.pub/openmusictheory/ không mở được trong lượt kiểm. Không lưu nội dung.
+
+Bộ kiểm tools.sources57 có danh sách miền, tuân thủ robots, trì hoãn theo máy chủ, giới hạn thử lại và cache. Lượt register60 tái sử dụng bằng chứng cục bộ kiểm 398 URL. So lại URL và phiên bản kho trước khi gắn trạng thái. Không tải lại toàn bộ trang. Dấu khớp chỉ xác nhận vị trí văn bản tại thời điểm cũ. Các thay đổi trên mạng sau lần đó chưa được kiểm. Các quyền của registry mới tách biệt với quyền đọc cục bộ đã cấp cho kho RAG của ứng dụng. Không có nguồn bên ngoài nào được cấp phép train trong đợt này.

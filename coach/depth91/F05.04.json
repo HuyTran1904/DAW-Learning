@@ -1,0 +1,102 @@
+{
+  "id": "F05.04",
+  "problem": "Câu chính rõ khi nghe riêng nhưng vào cả bài lại mất một chữ. Hãy tìm lớp che đúng chữ ấy mà không nhầm với việc cả nhóm cùng bị tắt.",
+  "input": "Một đoạn có câu cần theo, ít nhất hai lớp nghi vấn. Ghi trạng thái bật tắt và những kênh dùng chung nhóm.",
+  "alternative": "Dùng câu nhạc cụ của bạn nếu không có giọng. Nếu chỉ có tệp tổng, dùng dự án nhiều lớp khác để kiểm nguyên nhân, không đoán từ tệp tổng.",
+  "minutes": [
+    4,
+    12,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.03",
+      "why": "Biết khi tắt nhóm thì những nguồn nào cùng mất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.05",
+      "why": "Lần theo đường chính.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu tắt lớp A làm câu chính rõ nhưng đồng thời đuôi vang của nó cũng mất, đã đủ để quy cho tiếng khô của A chưa?",
+  "explain": "Mute làm im phần chọn. Solo giúp nghe cô lập phần muốn xét, có thể kèm đường phụ thuộc. Cả hai làm đổi bối cảnh. Cần đưa lớp nghi vấn trở lại để thử tái hiện sự che.",
+  "principles": [
+    "Nghe trong toàn bài để khoanh chữ mất, nghe riêng để nhận mặt tiếng, rồi ghép để kiểm quan hệ. Một lớp riêng lẻ nghe rất đẹp vẫn có thể lấn đúng một âm tiết.",
+    "Tắt một kênh cấp cho xử lý chung có thể làm cả nhóm đổi mức. Nếu nhiều thứ thay đổi, thử giảm nhẹ một lớp thay cho tắt hẳn và ghi giới hạn."
+  ],
+  "example": "Tắt cả nhóm đệm làm chữ cuối nổi ra. Bật lại từng lớp riêng thì chữ vẫn rõ, chỉ khi ghép cả hai mới mất. Thử giảm nhẹ từng lớp và giữ cách làm chữ rõ mà còn đủ độ dày.",
+  "exception": "Nếu câu đã thiếu chữ khi nghe một mình, tìm nguyên nhân ở nguồn hoặc cách cắt trước. Không tiếp tục hạ các lớp vô can.",
+  "steps": [
+    {
+      "action": "Phát toàn bài ở cùng mốc, chỉ đúng chữ hoặc tiếng bị mất. Trong Mixer tắt A, trả A, tắt B, trả B. Ghi thay đổi của câu chính và phần nền cùng mất.",
+      "check": "Xác định trường hợp làm chữ trở lại hoặc cả hai chưa đủ.",
+      "undo": "Nếu tắt nhầm nhóm khiến câu chính mất luôn, phục hồi các đèn trạng thái theo ghi chú rồi chọn lại nguồn."
+    },
+    {
+      "action": "Nghe riêng câu chính, sau đó ghép với A, với B, cuối cùng cả hai. Kiểm kênh nhận hiệu ứng và trả trạng thái ban đầu.",
+      "check": "Tái hiện được đúng chỗ che và chỉ tổ hợp ít lớp nhất gây nó.",
+      "undo": "Nếu mọi thứ nghe to hơn khi solo, giữ mức thiết bị và kiểm xử lý nhóm trước khi kết luận."
+    }
+  ],
+  "checkpoint": "Khi bật lại lớp nghi vấn trong toàn bài, đúng chữ cũ có mất lần nữa không? Có phần nào cùng thay đổi ngoài ý muốn?",
+  "compare": "Dùng cùng khoảng dẫn và mức ra. Đối chiếu tổ hợp ít lớp nhất với toàn bài. Kết thúc bằng mở lại đúng mọi trạng thái ban đầu.",
+  "vary": "Tìm tình huống chỉ hai nhóm cùng chạy mới nghe tiếng thừa, kiểm từng nhóm rồi từng nguồn trong nhóm.",
+  "problems": [
+    {
+      "sign": "Tắt lớp nào cũng thấy rõ hơn",
+      "test": "Kiểm chữ khi chỉ ghép từng cặp và khi có cả hai. Xem nhóm có xử lý mức chung.",
+      "remedy": "Thử giảm nhẹ từng lớp từ cùng bản gốc, chọn cách ít lấy mất nền nhất thay vì quy ngay cho lớp to nhất."
+    },
+    {
+      "sign": "Hết solo mà vẫn thiếu tiếng",
+      "test": "So từng đèn kênh với trạng thái trước thử, kiểm cả kênh nhóm và đường phụ.",
+      "remedy": "Trả đúng trạng thái đã lưu, phát qua vị trí có đủ lớp rồi mới xuất. Không bật bừa kênh vốn cần tắt."
+    }
+  ],
+  "hints": [
+    "Khi đứng riêng, câu có đủ chữ không?",
+    "Trả A trước khi tắt B, ghi cả phần vang và nhạc cụ cùng biến mất.",
+    "Ghép câu chính lần lượt với A, B và cả hai rồi trở về toàn bài để tái hiện."
+  ],
+  "assignment": "Chọn một chi tiết bị che trong bài của bạn. Tìm tổ hợp nhỏ nhất làm nó mất, thử bác bỏ bằng cách ghép lại rồi trả dự án về trạng thái trước kiểm.",
+  "output": "Nhật ký nghe toàn bài, từng cặp và cả nhóm, kèm trạng thái đã khôi phục.",
+  "evidence": [
+    "Chi tiết bị che và kết quả khi có riêng A, riêng B, cả hai",
+    "Đường phụ cùng đổi và cách kiểm đã trả Mute, Solo"
+  ],
+  "marker": "Mốc nghe · chữ hoặc đầu nốt bị che",
+  "media": "none",
+  "required": [],
+  "limit": "Tắt kênh có thể đổi tín hiệu đi vào bộ xử lý chung. Phép thử giúp khoanh tổ hợp, chưa xác định chính xác dải tần gây che.",
+  "recheck": "Nghe toàn bài, bỏ đúng lớp nghi vấn rồi bật lại và đối chiếu mốc thứ hai đang rõ.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Thu hẹp tổ hợp",
+      "levels": [
+        "Tắt nhiều lớp cùng lúc",
+        "Tìm nhóm liên quan",
+        "Ghép từng cặp và tái hiện trong toàn bài",
+        "Phát hiện tương tác chỉ khi hai nhóm cùng chạy"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Phục hồi phiên",
+      "levels": [
+        "Quên trạng thái cũ",
+        "Bật lại kênh chính",
+        "Đối chiếu cả kênh gửi và nhóm sau thử",
+        "Giữ đúng kênh vốn tắt trong một dự án khác"
+      ]
+    }
+  ],
+  "recall": "Tìm một chi tiết khác, kiểm nguồn riêng trước và chuyển sang ghép cặp. Nêu một giả thuyết bạn đã loại được.",
+  "week": "Trong bản có hai nhóm dùng chung hiệu ứng, tách tiếng khô và đuôi khi tìm chỗ che. Ghi lúc nào chưa đủ căn cứ quy cho một lớp.",
+  "onward": "Dùng lớp đã khoanh để thử cân fader với ít thay đổi nhất ở F05.05.",
+  "source": "Mute, Solo và quan hệ nguồn với nhóm trong Mixer, nghe theo tổ hợp.",
+  "review": "Solo có thể đổi bối cảnh. Trả lớp nghi vấn để tái hiện và giới hạn kết luận ở tổ hợp nghe được.",
+  "version": 91
+}

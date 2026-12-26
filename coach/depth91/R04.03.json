@@ -1,0 +1,127 @@
+{
+  "id": "R04.03",
+  "problem": "Các nhóm tách đều nghe đủ khi mở riêng nhưng ráp lại thì nền vào sớm và vang dày gấp đôi. Bạn sẽ chia nhóm thế nào để người nhận có thể thay mức mà vẫn giữ quan hệ đã phối?",
+  "input": "Dự án nhiều kênh của bạn có nhóm vào muộn, một hiệu ứng dùng chung và bản tổng tham chiếu. Đặt nhu cầu người nhận trước khi tách.",
+  "alternative": "Chỉ có hai nhạc cụ thì dùng hai kênh Mixer riêng và một đường nhận vang. Nếu chỉ còn tệp tổng, quay về một phiên tự làm có lớp tách được.",
+  "minutes": [
+    5,
+    16,
+    26
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.04",
+      "why": "Xác định phần phải giao.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.02",
+      "why": "Mã hóa vai từng tệp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.01",
+      "why": "Hiểu xử lý chung trên nhóm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi giữ đầu im của nhóm vào sau và thả mọi tệp từ cùng vạch, vì sao bạn không nên kéo tiếng đầu tiên của chúng cho trùng nhau?",
+  "explain": "Stem là bản in của một nhóm có chức năng xác định. Khoảng im đầu giữ vị trí trong bài. Nếu gọt riêng từng tệp, bạn làm mất thông tin mà người ráp cần.",
+  "principles": [
+    "Đặt ranh giới theo việc cần chỉnh, không nhất thiết theo từng kênh Mixer. Lập bản đồ tín hiệu trực tiếp, tín hiệu gửi và điểm nhận. Mỗi phần chỉ xuất hiện một lần khi ráp.",
+    "Một bộ nén tổng phản ứng theo tất cả lớp đang chạy. Từng nhóm đi qua bộ nén riêng rồi cộng lại có thể khác tổng gốc. Kiểm cả đường kích khi solo."
+  ],
+  "example": "Trong ví dụ, bộ gõ in kèm đuôi phòng, người làm lại thêm một nhóm phòng chứa cả bộ gõ. Tắt nhóm phòng thì đuôi gõ vừa lại nhưng đàn mất không gian. Họ in lại phần trực tiếp khô và để phòng chung riêng. Nếu cần hạ riêng vang của gõ thì phải phân tuyến chi tiết hơn.",
+  "exception": "Khi hiệu ứng là một phần của âm sắc và không thể tách mà giữ được quan hệ, in cùng nhóm và ghi rõ. Đừng hứa người nhận chỉnh độc lập phần đó.",
+  "steps": [
+    {
+      "action": "Trên bản sao, chọn vùng trên Playlist từ cùng gốc tới hết đuôi dài nhất. Xuất tổng tham chiếu. Trong Mixer lần theo đường của từng vai tới Master, đánh dấu cả gửi và điều khiển động học.",
+      "check": "Có bảng mỗi nguồn đi vào nhóm nào, đường nào chỉ dùng điều khiển.",
+      "undo": "Nếu một nguồn vừa đi thẳng vừa qua nhóm, nghe từng đường trước khi chốt để tránh đếm đôi."
+    },
+    {
+      "action": "Xuất WAV từng nhóm theo sơ đồ, dùng cùng vùng và quy tắc đuôi. Giữ khoảng im đầu. Nhập vào phiên trống, đặt tất cả từ cùng vạch, không thêm xử lý tổng ngoài kế hoạch.",
+      "check": "Nhóm muộn vào đúng chỗ, đuôi không đứt và không có hai lần vang.",
+      "undo": "Nếu lệch, kiểm điểm bắt đầu xuất, chế độ co giãn và vị trí từng clip trước khi dịch bằng tay."
+    },
+    {
+      "action": "Thử cách chia thứ hai theo nhu cầu khác. Ở mỗi phiên ráp hạ đúng một vai rồi trả lại. In một bản tổng từ mỗi cách ráp.",
+      "check": "Nghe ra phần nào đi theo khi thay mức, phần nào người nhận còn chỉnh riêng được.",
+      "undo": "Nếu hai bản ráp giống tiếng khi chưa thay mức, đó có thể là điều mong muốn. Thử cùng thao tác giảm vai ở hai cách chia."
+    }
+  ],
+  "checkpoint": "Nghe khớp lúc mọi mức để nguyên có đảm bảo người nhận hạ riêng nền mà không mất đuôi giọng không?",
+  "compare": "So từng tổng ráp với bản tham chiếu ở đầu, nhóm vào muộn và phần kết. Nếu hai tổng trùng, xuất cặp minh họa sau cùng một yêu cầu đổi mức có tác dụng khác nhau, ghi rõ điều đã thử.",
+  "vary": "Thay điều kiện từ cần hạ cả nhóm sang muốn điều chỉnh riêng không gian. Xem lại ranh giới nào phải đổi.",
+  "problems": [
+    {
+      "sign": "Nhịp đúng nhưng đuôi dày hơn",
+      "test": "Tắt đường hiệu ứng tách rồi nghe riêng từng nhóm khô.",
+      "remedy": "Nếu có đuôi nằm sẵn trong nhóm, in lại hoặc bỏ phần trùng. Kiểm cả nguồn khác dùng chung."
+    },
+    {
+      "sign": "Tổng ráp mất lực",
+      "test": "Đối chiếu đường nén tổng và nguồn kích khi tách với lúc nghe tổng.",
+      "remedy": "Thử tách trước xử lý chung, giữ WAV tham chiếu và ghi giới hạn tái tạo. Không tự thêm nén hai lần."
+    }
+  ],
+  "hints": [
+    "Nguồn vào muộn còn bao nhiêu khoảng im?",
+    "Mỗi đuôi đang được tính mấy lần?",
+    "Mute từng nhóm khi ráp rồi ghi chính xác phần nào biến mất ngoài dự kiến."
+  ],
+  "assignment": "Tự thiết kế và thử hai cách giao nhóm cho một đoạn có vai vào muộn. Một hướng ưu tiên giữ quan hệ đã phối, hướng kia ưu tiên sửa riêng. Kiểm ráp, tạo hai bản minh họa khi thay một vai và bảo vệ cách chia.",
+  "output": "Lưu các stem và tổng đối chứng trên máy. Nộp hai WAV cùng vùng minh họa kết quả khác nhau của hai cách chia. Nếu cần dùng phép đổi yêu cầu, ghi rõ mức và vai đã thử.",
+  "evidence": [
+    "Hai sơ đồ nhóm và đường vang",
+    "Gốc thời gian, đầu im, đuôi và kết quả nhập",
+    "Sai khác với tổng, thử đổi mức và giới hạn chỉnh"
+  ],
+  "marker": "Mốc nghe · nhóm vào muộn và đuôi đường dùng chung",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai WAV minh họa chưa chứng minh mọi tệp trong gói đều khớp. Kiểm trực tiếp từng nhóm và ghi phần không tách được.",
+  "recheck": "Tạo dự án trống khác, ráp từ bảng cũ và thử hạ một nhóm trước khi nhìn phiên gốc.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Cùng gốc và đủ đường",
+      "levels": [
+        "Căn tiếng đầu bằng mắt",
+        "Chung mốc nhưng lẫn đường gửi",
+        "Đúng nhịp, đuôi và nguồn chỉ được tính một lần",
+        "Chỉ ra sai khác do xử lý chung khi đổi cách in"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thiết kế khả năng sửa",
+      "levels": [
+        "Chia tùy tiện",
+        "Có hai danh sách",
+        "Thử hai sơ đồ và chọn theo thao tác thật",
+        "Xây lại ranh giới cho nhu cầu kiểm soát mới"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm tổng ráp",
+      "levels": [
+        "Không so với gốc",
+        "Nghe lệch chưa cô lập",
+        "Tắt từng đường tìm nguyên nhân và kiểm sau sửa",
+        "Nhận ra khi hai cách ráp giống lúc đầu nhưng khác sau chỉnh"
+      ]
+    }
+  ],
+  "recall": "Đổi nhóm vào muộn thành lớp quan trọng phải chỉnh riêng. So hai cách chia, ráp lại và kiểm sau cùng yêu cầu hạ lớp đó.",
+  "week": "Trên bài mới, làm hai phương án giữ hoặc tách vang. Giao tổng thử khi cần giảm vang của một vai và kiểm nguồn không bị tính hai lần.",
+  "onward": "R04.04 kiểm trường hợp phải loại hẳn một vai mà giữ phần còn lại đúng đề.",
+  "source": "Tự xuất từ dự án nhiều kênh được phép. Chỉ thao tác trên phiên thử, không cần công cụ tách nguồn.",
+  "review": "So khả năng chỉnh sửa sau ráp và sai lệch đường chung. Không yêu cầu tạo khác biệt vô nghĩa nếu hai tổng đã khớp.",
+  "version": 91,
+  "creation": "Tự thiết kế hai cách chia stem theo nhu cầu giữ quan hệ hay chỉnh riêng, thử ráp và thay mức để quyết định ranh giới âm nhạc."
+}

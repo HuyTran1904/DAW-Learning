@@ -1,0 +1,982 @@
+.mixCoach {
+  margin: 18px 0;
+  padding: 22px 26px;
+  border: 1px solid #4a617d;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top right, #302e50, transparent 60%), #182537;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.mixCoach h2 {
+  font-size: 21px;
+  margin: 4px 0;
+}
+.mixCoach small,
+.mixCoach a,
+.mixCoach b {
+  color: #95e2e6;
+}
+.mixCoach form > label,
+.mixCoach form > label input {
+  display: block;
+  width: 100%;
+}
+.mixCoach input:not([type="checkbox"]) {
+  padding: 10px 14px;
+  margin: 6px 0;
+  background: #101b2b;
+  color: #f6f7fe;
+  border: 1px solid #536783;
+  border-radius: 9px;
+}
+.mixCoach input[type="checkbox"] {
+  width: auto;
+}
+.mixCoach details,
+.mixCoach article {
+  padding: 12px 0;
+  border-top: 1px solid #465673;
+  margin-top: 12px;
+}
+.mixCoach summary {
+  cursor: pointer;
+  color: #dfd1ff;
+  font-weight: 600;
+}
+.mixCoach p {
+  max-width: 85ch;
+  margin: 8px 0;
+}
+.mixCoach .tools {
+  margin: 10px 0;
+  align-items: center;
+}
+
+main .mixCoach h2 {
+  max-width: none;
+  width: auto;
+  margin-block: 6px;
+}
+.mixCoach label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+.mixCoach .coachComparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.coachComparison > div {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 16px 18px 10px;
+  background: #111d2d;
+  border-radius: 12px;
+  border: 1px solid #425c75;
+}
+.coachComparison h4 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.mixCoach .coachComparison small {
+  color: #d7c6fa;
+  font-weight: 600;
+}
+.mixCoach article h3 {
+  margin: 10px 0;
+}
+
+main .mixCoach label input[type="checkbox"] {
+  flex: 0 0 17px;
+  min-width: 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.mixCoach .tools {
+  flex-wrap: wrap;
+}
+.mixCoach .tools label {
+  flex: none;
+}
+.mixCoach article a {
+  display: inline;
+}
+.daily .coach .askEar {
+  position: static;
+  display: inline-block;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  font-size: 12px;
+  padding: 1px 5px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: #b9efff;
+  box-shadow: none;
+}
+
+.mixCoach [aria-pressed="true"] {
+  background: #32375b;
+  border-color: #ae9bff;
+  color: #fff;
+}
+.mixCoach select {
+  background: #142032;
+  border: 1px solid #566a83;
+  padding: 9px;
+  border-radius: 8px;
+  color: inherit;
+}
+.coachPlayer {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1px solid #425874;
+  background: #0e1929;
+  border-radius: 12px;
+}
+.coachPlayer svg {
+  width: 100%;
+  height: 64px;
+  color: #78c8d9;
+  display: block;
+}
+.coachPlayer .channelKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 6px 0;
+  font-size: 13px;
+  color: #b8cce4;
+}
+.channelKey span:first-child {
+  color: #78c8d9;
+}
+.channelKey span:last-child {
+  color: #c4acff;
+}
+.coachPlayer .beatPrompt {
+  margin: 8px 0 12px;
+  color: #e2edff;
+}
+.beatGuide .tools > span {
+  font-size: 13px;
+  color: #b8cce4;
+}
+.beatSteps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin: 6px 0;
+}
+.mixCoach .beatSteps button {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 4px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #becde4;
+  background: #162539;
+  border: 1px solid #334861;
+}
+.beatSteps button span:first-child {
+  grid-column: 1 / -1;
+}
+.beatGuide .beatLow {
+  color: #79d9e9;
+}
+.beatGuide .beatAccent {
+  color: #d7aaff;
+}
+.mixCoach .voiceSteps button {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 22px);
+  align-items: center;
+  font-size: 14px;
+  padding: 4px;
+}
+.voiceSteps span:first-child {
+  font-size: 12px;
+}
+.mixCoach .harmonySteps button {
+  grid-template-columns: 1fr;
+  padding: 6px 0;
+  gap: 3px;
+}
+.harmonySteps strong {
+  font-size: 15px;
+  color: #aadfea;
+}
+.harmonySteps [aria-current] strong {
+  color: #ffe1b4;
+}
+.mixCoach .beatSteps button:hover {
+  background: #283c57;
+}
+.mixCoach .beatSteps button[aria-current] {
+  background: #443951;
+  color: #fff;
+  border-color: #ffda99;
+  box-shadow: inset 0 -2px #ffda99;
+}
+.mixCoach .coachPlayer input[type="range"] {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: #d6bbff;
+}
+.mixCoach .coachPlayer .tools {
+  margin: 4px 0;
+}
+.mixCoach .coachPlayer label:has(input[type="checkbox"]) {
+  margin: 4px 0;
+}
+
+.coachRows {
+  display: grid;
+  gap: 6px;
+  max-height: 250px;
+  overflow: auto;
+  padding: 8px;
+}
+.mixCoach .reviewForm input[type="number"] {
+  display: block;
+  width: 108px;
+}
+.mixCoach .reviewForm select {
+  display: block;
+}
+.mixCoach .reviewForm .tools {
+  align-items: flex-end;
+}
+
+main .studioTitle {
+  font-size: 24px;
+  margin-block: 5px;
+}
+main .studioTitle + p {
+  margin: 4px 0 10px;
+}
+main .dropAudio {
+  padding: 10px 16px;
+  border: 1px dashed #54718c;
+  border-radius: 12px;
+  background: #111e30;
+}
+main .dropAudio > label:first-child {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+main .dropAudio input[type="file"] {
+  width: auto;
+}
+.teacherDesk {
+  position: relative;
+  margin-top: 12px;
+  padding: 16px 20px;
+}
+.teacherDesk .sessionActions {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  margin: 0;
+}
+.teacherDesk > p {
+  margin-block: 2px;
+}
+.teacherDesk .askDesk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0 18px;
+}
+.teacherDesk .askDesk .questionBox {
+  grid-column: 1;
+  grid-row: 1;
+}
+.teacherDesk .askDesk .questionBox input {
+  border-color: #7e9bce;
+  background: #101d31;
+}
+.teacherDesk .askDesk input:focus {
+  outline: 2px solid #8cdded;
+  outline-offset: 2px;
+}
+.teacherDesk .askDesk > .tools {
+  grid-column: 1/-1;
+  margin: 0;
+  gap: 16px;
+  align-items: center;
+}
+.teacherDesk .askDesk > .tools label:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.teacherDesk .askDesk > .tools label:first-child input {
+  width: 160px;
+}
+.teacherDesk .askDesk .cta {
+  margin-left: auto;
+  min-width: 145px;
+}
+.teacherDesk .coachPanels:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.coachPanels > * {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.coachPanels > :has(details[open]),
+.coachPanels > details[open] {
+  flex-basis: 100%;
+}
+.coachPanels details,
+.studyPlan details {
+  padding: 10px 14px;
+  background: #142134;
+  border: 1px solid #415875;
+  border-radius: 10px;
+}
+.teacherDesk.focusMode .askDesk > label:not(.questionBox),
+.teacherDesk.focusMode .askDesk > .tools > label {
+  display: none;
+}
+.teacherDesk.focusMode .questionBox {
+  grid-column: 1/-1;
+}
+.timingRoll {
+  padding: 10px 22px;
+  background: #0d1829;
+  border-radius: 10px;
+}
+.timingLane {
+  margin: 10px 16px 6px 0;
+  max-height: 215px;
+  overflow-y: auto;
+  padding-right: 22px;
+}
+.timingLine {
+  height: 26px;
+  position: relative;
+  border-bottom: 1px solid #283950;
+}
+.timingLine i {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: #c7a4ff;
+  z-index: 1;
+  pointer-events: none;
+}
+main .timingLine button {
+  position: absolute;
+  top: 3px;
+  background: #69cccb;
+  border: 1px solid #a0efe0;
+  min-width: 14px;
+  min-height: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+}
+main .timingLine button:hover,
+main .timingLine button:focus-visible {
+  background: #ffcd85;
+}
+
+.studyPlan {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studyPlan details {
+  flex: 1 1 280px;
+}
+.studyPlan details[open] {
+  flex-basis: 100%;
+  max-height: 280px;
+  overflow: auto;
+}
+.scheduledLesson,
+.recallHeader,
+.recallPanel .tools small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scheduledLesson {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  border-top: 1px solid #405470;
+}
+.scheduledLesson p { flex: 1 1 280px; }
+.recallPanel {
+  margin: 12px 0;
+  padding: 16px 20px;
+  border: 1px solid #546f94;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #182f45, #20243e);
+  scroll-margin: 18px;
+}
+.recallPanel:focus-visible { outline: 2px solid #a2deff; }
+.recallHeader { color: #b7eff6; margin-bottom: 8px; }
+.recallHeader strong { margin: 0; padding: 0; font-size: 16px; }
+.recallHeader button { margin-left: auto; display: grid; place-items: center; }
+.recallPanel h3 { margin: 6px 0; font-size: 18px; line-height: 1.5; }
+.recallPanel .tools { margin-bottom: 0; }
+.recallPanel .tools .cta { margin-top: 0; padding: 10px 16px; }
+.recallPanel .tools small { margin-left: 4px; gap: 6px; }
+.recallPanel .tools svg { width: 16px; height: 16px; }
+main .dropAudio input::file-selector-button {
+  color: #c5eaff;
+  background: #243f54;
+  border: 1px solid #50789a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-right: 12px;
+}
+main .teacherDesk .askDesk > .tools {
+  justify-content: flex-start;
+}
+.teacherDesk .askDesk > .tools label:first-child {
+  flex-wrap: wrap;
+}
+main .studioTitle + p {
+  max-width: 100%;
+}
+
+/* Keep the ask field reachable on a desktop with text zoom. */
+@media (max-height: 660px) and (min-width: 880px) {
+  main .studioTitle {
+    display: inline;
+    margin-left: 16px;
+    font-size: 19px;
+  }
+  main .studioTitle + p {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  main .dropAudio {
+    padding: 4px 12px;
+  }
+  main .dropAudio > label:first-child {
+    margin: 0;
+    gap: 8px;
+  }
+  main .dropAudio input[type="file"] {
+    max-width: 300px;
+    margin: 0;
+    padding: 3px;
+  }
+  .teacherDesk {
+    padding: 10px 16px;
+    margin-top: 8px;
+  }
+  .teacherDesk > small {
+    display: none;
+  }
+  .teacherDesk > .tools {
+    margin-block: 4px;
+  }
+  .teacherDesk > .tools select {
+    padding: 5px;
+  }
+  .teacherDesk > .tools label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .teacherDesk .sessionActions {
+    right: 16px;
+    top: 6px;
+  }
+  .teacherDesk .sessionActions button {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+}
+
+.mixCoach .measureCard,
+.mixCoach .reviewPath {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 14px;
+  background: #132135;
+  border: 1px solid #425976;
+  border-radius: 12px;
+}
+.mixCoach .reviewPath strong,
+.mixCoach .measureCard strong {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #eaf5ff;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.mixCoach .measureCard > button {
+  justify-self: start;
+}
+.mixCoach .measureCard .tools label {
+  flex: 1 1 270px;
+}
+.mixCoach .measureCard input {
+  display: block;
+  width: 100%;
+}
+.mixCoach .reviewBook[open] {
+  max-height: 510px;
+  scrollbar-gutter: stable;
+}
+.mixCoach .reviewPath {
+  border-left: 3px solid #82cec9;
+}
+
+.mixCoach .markerEditor {
+  border: 1px solid #425976;
+  border-radius: 12px;
+  min-width: 0;
+}
+.mixCoach .markerList,
+.mixCoach .sectionLevels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 8px;
+  max-height: 270px;
+  overflow: auto;
+}
+.mixCoach .markerList .tools {
+  margin: 0;
+  gap: 8px;
+}
+.mixCoach .markerList input[type="number"] {
+  width: 96px;
+}
+.mixCoach .sectionLevels {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.mixCoach .sectionLevels button {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.mixCoach .energyMap svg {
+  width: 100%;
+  height: 106px;
+  cursor: crosshair;
+  background: #0b1526;
+}
+.mixCoach .energyMap input[type="range"] {
+  padding: 0;
+  width: 100%;
+  accent-color: #ffd48e;
+}
+
+.mixCoach .stemActivity[open] {
+  max-height: none;
+  padding: 14px;
+  background: #101b2b;
+}
+.mixCoach .stemActivity > strong {
+  margin-top: 14px;
+}
+.mixCoach .stemActivity > [role="status"]:not(:empty) {
+  display: block;
+  margin-block: 8px;
+  color: #95e2e6;
+}
+.mixCoach .stemActivity > small {
+  display: block;
+  margin-block: 8px;
+}
+.mixCoach .stemTracks {
+  padding: 4px;
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  max-height: 280px;
+  overflow: auto;
+}
+.mixCoach .stemTracks button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(72px, 36%) 54px;
+  text-align: left;
+  gap: 12px;
+}
+.mixCoach .stemTracks progress {
+  width: 100%;
+  accent-color: #80deda;
+}
+.mixCoach .stemTracks span {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+
+.listeningComparison {
+  margin-block: 10px;
+}
+.listeningComparison strong {
+  display: block;
+  font-size: 16px;
+  padding: 0;
+  margin: 0;
+}
+.listeningComparison > .tools {
+  justify-content: space-between;
+}
+.listeningComparison .coachPlayer .tools small {
+  margin: 0 auto 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.listeningComparison .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.listeningChoice {
+  padding: 12px 14px;
+  border: 1px solid #425874;
+  border-radius: 12px;
+  margin-top: 8px;
+  background: #17283c;
+}
+.listeningChoice [role="status"] {
+  color: #c8d9ee;
+  margin-top: 10px;
+}
+.listeningChoice [role="status"] strong {
+  color: #8de4da;
+}
+.listeningChoice button[aria-pressed="true"] {
+  outline: 2px solid #c4a7ff;
+  opacity: 1;
+}
+
+.teacherDesk > .tools:not(.sessionActions) {
+  align-items: flex-end;
+}
+.teacherDesk .flStarters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.teacherDesk .flStarters strong {
+  margin: 0 6px 0 0;
+  padding: 0;
+  color: #fac79a;
+  font-size: 14px;
+}
+.teacherDesk .flStarters button {
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 18px;
+  border-color: #48617f;
+  background: #1a2b43;
+  color: #d4e6ff;
+  font-size: 14px;
+}
+.teacherDesk .flStarters button:hover {
+  background: #2c4160;
+  border-color: #859fc5;
+  color: #fff;
+}
+
+.arrangementTimeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 68px;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 10px 0;
+}
+.arrangementLegend,
+.mixCoach .arrangementTimeline button {
+  display: grid;
+  align-items: center;
+  grid-template-rows: 20px repeat(3, 24px);
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c6d7ed;
+  padding: 6px;
+  border: 1px solid transparent;
+}
+.mixCoach .arrangementTimeline button {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 8px;
+  background: #15263b;
+  border-color: #354b67;
+}
+.mixCoach .arrangementTimeline button[aria-current="step"] {
+  background: #203550;
+  border-color: #96c4ee;
+  color: #fff;
+}
+.mixCoach .arrangementTimeline button:hover {
+  border-color: #e3ecff;
+  background: #293b58;
+}
+.arrangementTimeline .layerStrip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 2px;
+  align-items: center;
+  height: 24px;
+  border-radius: 3px;
+  background: #0b162680;
+}
+.arrangementLegend span:nth-child(2), .layerStrip:nth-child(2) { color: #7ed8e6; }
+.arrangementLegend span:nth-child(3), .layerStrip:nth-child(3) { color: #bd9cf7; }
+.arrangementLegend span:nth-child(4), .layerStrip:nth-child(4) { color: #f2b686; }
+.arrangementTimeline .layerStrip i {
+  background: currentColor;
+  border-radius: 2px;
+}
+.arrangementCursor {
+  position: absolute;
+  inset-block: 29px 4px;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 5px #fff8;
+}
+
+.coachPlayer:has(.arrangementTimeline) > svg,
+.mixCoach .coachPlayer:has(.arrangementTimeline) > input[type="range"] {
+  width: calc(100% - 72px);
+  margin-left: 72px;
+}
+
+.rhythmTimeline {
+  margin: 8px 0 2px;
+}
+.rhythmPair > p {
+  margin: 5px 0 10px;
+  color: #bccfe5;
+  font-size: 13px;
+}
+.rhythmPair .rhythmTimeline {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  row-gap: 4px;
+}
+.rhythmPair .rhythmLetter {
+  display: grid;
+  place-items: center;
+  background: #1d2a40;
+  color: #c3d2e7;
+  border-radius: 6px 0 0 6px;
+}
+.rhythmTimeline[data-selected="true"] .rhythmLetter {
+  background: #28536a;
+  color: #ebfbff;
+  box-shadow: inset 3px 0 #87e3f9;
+}
+.rhythmTimeline[data-selected="false"] .rhythmTrack b {
+  opacity: .45;
+}
+.rhythmPair .rhythmReadout {
+  grid-column: 2;
+  padding: 2px 0;
+  margin-top: 0;
+}
+.rhythmTrack {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+}
+.mixCoach .rhythmTrack button {
+  position: relative;
+  display: block;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  min-height: 73px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: repeating-linear-gradient(to right, #809cbe38 0 1px, transparent 1px 25%), #142236;
+  box-shadow: inset 1px 0 #708daa;
+}
+.mixCoach .rhythmTrack button span {
+  position: absolute;
+  top: 3px;
+  margin-left: 6px;
+  color: #cfdef2;
+  font-size: 14px;
+}
+.mixCoach .rhythmTrack button[aria-current] {
+  background-color: #223953;
+}
+.mixCoach .rhythmTrack button:is(:hover, :focus-visible) {
+  outline: 2px solid #a4ceef;
+  outline-offset: -2px;
+}
+.rhythmTrack i, .rhythmTrack b {
+  position: absolute;
+  pointer-events: none;
+}
+.rhythmTrack i {
+  border-radius: 2px;
+  box-shadow: inset 2px 0 #e4ffff;
+}
+.rhythmTrack .hitNow {
+  outline: 1px solid white;
+  box-shadow: 0 0 8px #83d8ff7d;
+}
+.rhythmTrack b {
+  width: 2px;
+  inset-block: 0;
+  background: #ffd699;
+}
+.rhythmReadout {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  color: #c0d3e9;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mixCoach .rhythmReadout strong {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #8cd8ef;
+}
+
+.pitchLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 2px 0 8px;
+  color: #77dbe5;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.pitchLegend span {
+  min-width: 150px;
+}
+.pitchLegend span + span {
+  color: #c5abff;
+}
+.pitchLegend small {
+  margin-left: auto;
+  color: #c0d3e9;
+  font-size: 13px;
+}
+.pitchTrack {
+  position: relative;
+  display: flex;
+}
+.mixCoach .pitchTrack button {
+  flex: 1;
+  padding: 0 8px 68px;
+  min-width: 0;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 0 #708daa;
+  background: linear-gradient(transparent 96%, #839dbe26 96%) 0 0 / 100% 17px, #142236;
+  color: #cfdef2;
+  font-size: 13px;
+  line-height: 24px;
+}
+.mixCoach .pitchTrack button[aria-current] {
+  background-color: #223953;
+}
+.mixCoach .pitchTrack button:is(:hover, :focus-visible) {
+  outline: 2px solid #a4ceef;
+  outline-offset: -2px;
+}
+.coachPlayer .pitchTrack svg {
+  position: absolute;
+  bottom: 0;
+  height: 68px;
+  pointer-events: none;
+}
+
+.recallPanel .reviewDays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.reviewDays li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #111d30;
+  border-left: 3px solid currentColor;
+  font-size: 14px;
+}
+.reviewDays .retry { color: #ffce8b; }
+.reviewDays .checked { color: #99e6dc; }
+.reviewDays time { color: #c1cfe3; font-variant-numeric: tabular-nums; }
+
+.scheduledLesson .selfComparison {
+  order: 1;
+  flex: 1 0 100%;
+  padding: 8px 12px;
+  background: #142339;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.coachAnnounce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.mixCoach .modelWarning {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #887151;
+  border-radius: 10px;
+  background: #302b2d;
+}
+.mixCoach .modelWarning p {
+  flex: 1 1 360px;
+  margin: 0;
+  color: #ffe2b9;
+}

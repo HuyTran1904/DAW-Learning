@@ -1,0 +1,106 @@
+{
+  "id": "Z01.05",
+  "problem": "Bấm thử phím có tiếng nhưng không biết cách để nó phát lại đúng lúc. Hãy vẽ, xóa và khôi phục một lệnh duy nhất.",
+  "input": "Kênh đã nghe thử được, Pattern trống và một bản sao để thực hành.",
+  "alternative": "Dùng phím vẽ ở cạnh trái Piano roll và chuột. Nếu nguồn chỉ phản ứng ở một số phím, dùng đúng hàng đã nghe được.",
+  "minutes": [
+    4,
+    9,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.04",
+      "why": "Chọn đúng kênh và mẫu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.01",
+      "why": "Dừng an toàn.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Bạn muốn tiếng đến muộn nhưng vẫn giữ nguyên cao độ. Kéo sang phải hay kéo lên hàng cao hơn?",
+  "explain": "Trục ngang là thời gian. Đổi hàng dọc gửi số nốt khác, có thể đổi cao độ hoặc kích một mẫu khác. Kéo riêng mép phải chỉ đổi lúc nhả.",
+  "principles": [
+    "Piano roll là bảng lệnh của kênh đang chọn. Phím dọc bên trái cho nghe thử. Hình chữ nhật trong lưới mới là lệnh được lưu trong mẫu.",
+    "Mép trái quyết định khi nào phát lệnh, mép phải khi nào nhả. Nếu vạch đã chạy qua mép trái trước khi bạn vẽ, hãy chờ vòng kế hoặc dừng rồi phát từ trước mốc."
+  ],
+  "example": "Phím thử có tiếng, nốt vẽ không phát. Nhìn lại thấy vạch bắt đầu sau nốt. Đặt vạch trước mép trái rồi nghe. Nếu tiếng xuất hiện khi đi qua, giữ nguyên nốt, chỉ sửa nơi phát thử.",
+  "exception": "Tiếng có phần đầu im hoặc lên từ từ có thể nghe trễ dù lệnh nằm đúng vạch. Đừng dời nốt trước khi nghe thử bản thân nguồn.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack mở Piano roll cho đúng hàng bằng trình đơn chuột phải. Chọn một phím bên trái để nghe thử nhỏ.",
+      "check": "Tên kênh đúng và phím cho tiếng nhận được.",
+      "undo": "Nếu im, thử hàng khác ở mức nhỏ rồi quay lại kênh đã kiểm. Không vẽ cả dãy để dò."
+    },
+    {
+      "action": "Với công cụ vẽ, nhấp ô trống cùng hàng sau đầu mẫu. Chọn Pattern, phát từ trước nốt và Stop sau khi nghe.",
+      "check": "Có một hình chữ nhật. Vạch chạm mép trái trước tiếng.",
+      "undo": "Nếu thấy nhiều nốt, hoàn tác nét vừa thêm. Phóng to để tránh vẽ chồng."
+    },
+    {
+      "action": "Nhấp phải đúng thân nốt vừa thử để xóa. Phát lại cùng vùng, dùng chức năng Undo trong trình đơn chỉnh sửa để phục hồi.",
+      "check": "Lần xóa mất tiếng đó, sau hoàn tác thấy nốt trở lại đúng hàng và nghe lại được.",
+      "undo": "Nếu xóa nhầm, dừng ngay rồi hoàn tác trước thao tác khác."
+    }
+  ],
+  "checkpoint": "Chỉ mép đầu và mép nhả bằng chuột. Nếu vị trí đầu đã đổi sau lúc kéo đuôi, hoàn tác và thử lại trên mép phải.",
+  "compare": "Giữ hàng phím, mức kênh và vị trí bắt đầu phát cố định. So một lượt có nốt với một lượt đã xóa, tránh click chen vào.",
+  "vary": "Dời cả hình theo chiều ngang, đoán khoảng chờ mới rồi kiểm tiếng vẫn giữ màu và cao độ.",
+  "problems": [
+    {
+      "sign": "Phím thử kêu, nốt vẽ im",
+      "test": "So mẫu đang phát và kênh ghi trên cửa sổ, xem vạch có đi qua đầu nốt.",
+      "remedy": "Phát Pattern từ trước nốt. Nếu vẫn im, kiểm mute của hàng và thử lại trước khi thay tiếng."
+    },
+    {
+      "sign": "Xóa rồi vẫn nghe",
+      "test": "Đợi hết phần ngân và xem còn hình chồng hoặc kênh khác không.",
+      "remedy": "Tắt các hàng còn lại trên bản thử, phục hồi đúng nốt bằng Undo rồi đối chiếu vòng mới. Không xóa cả mẫu."
+    }
+  ],
+  "hints": [
+    "Bạn đang nghe thử phím hay đọc lệnh trên lưới?",
+    "So vị trí bắt đầu phát với mép trái của hình vừa vẽ.",
+    "Chọn đúng Pattern, dùng bút đặt một hình cùng hàng phím có tiếng, phát từ trước hình rồi xóa và hoàn tác."
+  ],
+  "assignment": "Đặt một lần kích sau khoảng chờ tự chọn. Xóa rồi phục hồi, chỉ ra vì sao lần phát đầu có thể bị bỏ lỡ.",
+  "output": "Lưu mẫu đã phục hồi trong FLP thử và ghi lại dấu hiệu tiếng mất rồi trở lại.",
+  "evidence": [
+    "Hàng đã thử, vị trí mép trái và kết quả xóa rồi hoàn tác"
+  ],
+  "marker": "Mốc nghe · khoảng chờ dự đoán và thực tế",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ không đọc hình nốt hoặc đo trễ thiết bị. Bạn kiểm bằng vạch và tai.",
+  "recheck": "Phát từ trước mép trái, tắt click và so sau khi xóa đúng nốt.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đặt và hoàn tác",
+      "levels": [
+        "Chỉ thử phím",
+        "Vẽ được một nốt",
+        "Xóa rồi khôi phục đúng hàng và lúc vào",
+        "Phục hồi khi đổi vị trí trong mẫu mới"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Đọc hai trục",
+      "levels": [
+        "Nhầm cao độ với thời gian",
+        "Nhận trục ngang",
+        "Dự đoán được thay đổi khi kéo thân và mép",
+        "Giải thích được trường hợp nguồn có khoảng im đầu"
+      ]
+    }
+  ],
+  "recall": "Ở mẫu mới, làm tiếng vào muộn hơn mà không đổi hàng. Dự đoán rồi kiểm bằng cách phát từ hai vị trí.",
+  "week": "Một nguồn khác có đầu mềm. Tách chậm do điểm đặt lệnh với chậm do chính nguồn, chọn điều nên giữ và kiểm lại sau mở.",
+  "onward": "Dùng mẫu một nốt đã kiểm làm dấu nhận diện khi đặt lên Playlist.",
+  "source": "Image-Line · Piano roll, Draw và Delete. Nguồn âm do học viên chọn.",
+  "review": "Người mới hay nhầm thử phím với vẽ lệnh. Xóa đúng hình rồi Undo để tự chốt nguyên nhân lần phát bị mất.",
+  "version": 91
+}

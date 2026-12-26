@@ -1,0 +1,133 @@
+{
+  "id": "A08.10",
+  "problem": "Cùng một ý tự viết, bạn phải thuyết phục hai nhóm người nghe có nhu cầu khác nhau. Nếu đổi tên bản và giấu bộ tiếng, dấu nào còn chứng minh đây là một bài?",
+  "input": "Một tác phẩm riêng để đổi phong cách. Khi chốt cấp cần thêm hai dự án khác từ đề làm cho nghệ sĩ và cứu mix, mỗi dự án có hai phương án đã nghe. Có thể lưu nháp trong lúc làm tiếp.",
+  "alternative": "Chưa có ca sĩ thì dùng lead đàn và ghi giới hạn về lời. Tự phản biện nếu chưa có người nghe, đánh dấu đúng nguồn. Thiếu dự án nào thì giữ nháp và làm riêng đề đó.",
+  "minutes": [
+    8,
+    32,
+    90
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.10",
+      "why": "Kiểm phương án giữ giọng gần mà có lực.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.10",
+      "why": "Truy lại hai cách cứu cùng vấn đề mix.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.09",
+      "why": "Giữ nhận diện khi đổi cách phối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu được giữ đúng một dấu của câu qua hai cảnh, bạn sẽ bảo vệ điều gì và thử mất nó ra sao?",
+  "explain": "Khác biệt đủ lớn cần nghe được trong cách vận động, còn nhận diện phải vượt qua thay đổi ấy. Chọn trước hành động của người nghe và một dấu của tác phẩm để đánh giá hai điều riêng.",
+  "principles": [
+    "Viết đề bằng bối cảnh, nhiệm vụ, điều phải giữ và điều được đổi. Chọn một thẻ Đề phong cách hoặc viết hướng riêng trong sổ.",
+    "So theo hai trục. Một bên là groove, tốc độ đổi nền và chỗ nhường câu. Bên kia là cách trình bày lead, chất liệu, khoảng cách và bố cục. Ghi mốc cho mỗi nhận định.",
+    "Hai phương án khác với hai lần lưu. Phương án là hai lời giải có đánh đổi. Bản đầu và bản cuối ghi quá trình sửa lời giải được chọn."
+  ],
+  "example": "Bản nghe lời giữ một nhịp thở trước câu chính. Bản cho nhóm vận động bỏ nhịp chờ nên vào dễ nhưng mất nét. Thử để trống dẫn qua khe trong khi lead vẫn thở. Nếu chỉ còn nhận ra nhờ tiếng đệm cũ, quay lại cách đặt câu.",
+  "exception": "Khi cần đổi tempo cho toàn bài, không ép hai bản dài khác nhau vào phép so đồng bộ. Làm thêm hai đoạn thử cùng tốc độ và ranh giới để cô lập cách phối, rồi nghe riêng toàn bản.",
+  "steps": [
+    {
+      "action": "Chốt hai hoàn cảnh và dấu chính. Tạo hai bản lưu từ cùng ý. Đánh dấu chỗ mở, trở lại và thoát trên Playlist. Tự đặt cách vào câu và phân vai nền cho từng hướng.",
+      "check": "Gõ hoặc ngân cả hai khi tắt lớp nổi, ghi mốc còn nhận ra dấu chính.",
+      "undo": "Nếu lạc dấu, làm hai phép cứu của A08.09 trên bản phụ."
+    },
+    {
+      "action": "Phối tiếp qua đoạn sau. Thử hai cách dẫn bè, phát âm và đặt khoảng cách. Xuất cùng cửa sổ gồm cả điểm chuyển. Cân mức nghe trước khi đổi bản.",
+      "check": "Mỗi hướng có lý do nghe được cả khi chưa nhìn tên, phần tiếp theo vẫn đúng ý định.",
+      "undo": "Nếu chỉ khác màu, giữ nguyên tiếng và viết lại quan hệ nhấn cùng chỗ nền đổi."
+    },
+    {
+      "action": "Mở lại ba dự án theo thứ tự nghệ sĩ, đổi phong cách, cứu mix. Với từng đề, đối chiếu hai hướng ở cùng mốc rồi ghi bản đầu, nguồn góp ý, bản sửa và cách mở kiểm.",
+      "check": "Ba mã riêng, sáu cách làm có thể chỉ lại trên máy. Nêu cách bỏ một phương án hợp lý.",
+      "undo": "Nếu chỉ có hai lần xuất cùng lời giải, quay lại đề đó thử hướng thứ hai rồi mới tự kiểm."
+    }
+  ],
+  "checkpoint": "Điều gì khiến bạn từ chối bản dễ nhận ra nhất dù nó vẫn giữ dấu chính?",
+  "compare": "Nghe từ trước mốc chuyển trong A và B, đảo thứ tự, rút một yếu tố và nghe trọn bài. Chọn cho từng nhóm theo mục tiêu viết trước, chỉ rõ điểm một hướng làm kém hơn.",
+  "vary": "Đổi yêu cầu từ nghe tập trung sang vừa di chuyển vừa nghe. Giới hạn thêm một nguồn, chọn việc phải viết lại đầu tiên.",
+  "problems": [
+    {
+      "sign": "Bản mới nghe như bài khác",
+      "test": "Thử gõ lại trọng âm rồi ngân hướng đi với nền tắt.",
+      "remedy": "Trả đúng nét bị mất, thử trên nền mới ở lần trở lại."
+    },
+    {
+      "sign": "Hai hướng chỉ khác tiếng",
+      "test": "Mute nguồn dễ đoán rồi so đường bass và lần đổi nền ở khe.",
+      "remedy": "Chuyển vai giữ nhịp, thử đổi cách vào đoạn trước khi thay bộ tiếng."
+    },
+    {
+      "sign": "Không tìm lại được phương án đã loại",
+      "test": "Đối chiếu tên file với mốc và dự án gốc trong hồ sơ.",
+      "remedy": "Mở bản lưu riêng, bổ sung mã và lý do loại. Nếu thất lạc thì dựng thử lại và ghi ngày mới."
+    }
+  ],
+  "hints": [
+    "Ai cần nghe điều gì trong năm giây quanh điểm chuyển?",
+    "Rút lớp bạn dựa vào để gọi tên phong cách.",
+    "Giữ dấu của lead và thử cho bass dẫn qua khe mà trước đó bộ gõ đảm nhiệm."
+  ],
+  "assignment": "Tự giao hai hướng phối cho một ý của mình với hai mục đích nghe. Khác groove, hòa âm, cách thể hiện lead và không gian. Bảo vệ hai quyết định qua mốc nghe và một lần bỏ yếu tố. Chốt hồ sơ ba đề riêng, mỗi đề hai phương án có lý do.",
+  "output": "Lưu đủ hai bản phối, nộp hai WAV cùng đoạn và điền hồ sơ ba dự án ở lượt chính. Lượt ôn chỉ nộp cặp thử và ghi quyết định.",
+  "evidence": [
+    "Hai bối cảnh, yêu cầu và dấu giữ",
+    "Khác biệt về nhịp, nền và bố cục",
+    "Cách đặt lead, không gian và lần rút lớp",
+    "Hai quyết định, điều mất và phương án loại"
+  ],
+  "marker": "Mốc nghe · điểm chuyển để so hai hướng trước và sau khi bỏ lớp",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Cặp WAV chỉ kiểm được đoạn đang so. Tên dự án, nguồn phản hồi và kết quả mở lại do bạn khai, chưa có xác nhận bên ngoài.",
+  "recheck": "Mở lại bằng mã dự án, nghe qua ranh giới đã ghi và tìm cả phương án bị loại khi không nhìn sổ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận diện qua chuyển cảnh",
+      "levels": [
+        "Chỉ nêu thể loại",
+        "Chỉ dấu ở một bản",
+        "Kiểm dấu ở hai bản và khi rút lớp",
+        "Tìm lại dấu ở phần khác sau khi đổi đối tượng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định cho người nghe",
+      "levels": [
+        "Hai bản trùng nhiệm vụ",
+        "Có đổi tiếng và bối cảnh",
+        "Bảo vệ hai đánh đổi bằng quan hệ nhạc và mốc nghe",
+        "Xoay hướng khi mất một nguồn mà vẫn đáp ứng đề"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Truy nguyên lựa chọn",
+      "levels": [
+        "Chỉ có tên bản",
+        "Kể lại một cách làm",
+        "Đối chiếu được hai hướng, bản sửa và kết quả mở lại cho từng đề đang xét",
+        "Từ mốc tự dựng lại phép thử loại trên dự án khác"
+      ]
+    }
+  ],
+  "recall": "Dùng một đoạn khác của tác phẩm. Đặt hai mục đích mới, thử hai hướng nhịp và nền, đổi cách đặt lead rồi kiểm nét còn lại khi bỏ lớp báo chuyển.",
+  "week": "Bắt đầu từ dự án trống với ý mới, hai nhóm nghe mới và một hạn chế nguồn. Giao cặp thử có điểm chuyển, ghi hai quyết định và điều bạn sẽ hỏi trước khi phối hết.",
+  "onward": "R01.01 chuyển các mục đích tự đặt thành cam kết có thể kiểm và những điều cần hỏi lại.",
+  "source": "Ba tác phẩm tự sản xuất, thẻ phong cách tùy chọn, hồ sơ tự khai. Ghi nguồn, quyền và phần dùng thay thế theo từng đề.",
+  "review": "Phân biệt hai lời giải với lịch sử lưu. Đề ôn kiểm chuyển giao mà không bắt nộp lại ba hồ sơ.",
+  "version": 91
+}

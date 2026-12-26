@@ -1,0 +1,102 @@
+{
+  "id": "P02.03",
+  "problem": "Bạn thêm độ lắc mà nghe như cả hàng chạy muộn. Làm sao biết khoảng bên trong thay đổi hay cả hàng bị đẩy đi?",
+  "input": "Pattern của bạn có lớp giữ phách thẳng và hàng phụ chia đôi đều. Dùng một bản sao chưa đặt thêm độ lắc.",
+  "alternative": "Gõ phách bằng chân, tay gõ điểm xen. Có thể đánh dấu trên giấy trước khi kéo nốt bằng chuột.",
+  "minutes": [
+    5,
+    13,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.03",
+      "why": "Đọc hai biên một phách.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.01",
+      "why": "Giữ trục nhấn khi thay lớp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Lùi điểm giữa nhưng giữ cả hai biên thì khoảng nào ngắn lại? Tổng thời gian thay đổi không?",
+  "explain": "Khoảng từ điểm xen tới phách kế ngắn lại đúng phần khoảng đầu dài ra. Hai phách vẫn cách nhau như cũ.",
+  "principles": [
+    "Swing là cảm giác lắc. Ở phép thử này ta chỉ đổi quan hệ dài ngắn giữa hai khoảng liên tiếp. Lấy thời gian từ đầu phách đến điểm xen chia cho thời gian từ đó tới phách kế để đọc tỉ lệ.",
+    "Ví dụ chia một phách thành 12 phần đo bằng nhau, điểm giữa cách đầu 6 phần cho hai khoảng bằng nhau. Đẩy nó tới phần thứ 8 tính từ đầu cho khoảng 8 và 4, tỉ lệ 2 trên 1. Đây là ví dụ đo, không phải mức bắt buộc."
+  ],
+  "example": "Hàng phụ nghe kéo lùi liên tục. Kiểm thấy đầu phách trên hàng đó cũng muộn so với kick. Trả các đầu về mốc, giữ thay đổi bên trong. Nếu chân đều và tay còn lắc, lỗi trước do dời cả hàng.",
+  "exception": "Một số cách chơi lắc đổi theo tốc độ và câu. Tỉ lệ giống nhau suốt đoạn có thể làm mất cách nhả tự nhiên.",
+  "steps": [
+    {
+      "action": "Trong Piano roll ghi ba điểm ở một cặp chia đều, tính hai khoảng giữa các đầu nốt. Đánh dấu hàng giữ phách.",
+      "check": "Hai khoảng đầu bằng nhau và cộng lại đúng một phách.",
+      "undo": "Nếu thấy lệch sẵn, kiểm điều khiển Swing đang có tác dụng hay bản gốc đã chơi lơi."
+    },
+    {
+      "action": "Trên bản riêng dịch muộn chỉ các điểm xen trong cùng một hàng, giữ lực và độ dài. Gõ chân qua hai vòng.",
+      "check": "Đếm lại hai khoảng và đối chiếu các đầu phách với hàng mốc.",
+      "undo": "Nếu đuôi đè nốt kế, giảm lượng dịch rồi thử riêng ảnh hưởng của độ dài."
+    }
+  ],
+  "checkpoint": "Nếu cả ba điểm cùng trễ như nhau thì tỉ lệ còn đổi không?",
+  "compare": "Nghe thẳng và lắc cùng tempo, sau đó bật các lớp khác. Chọn mức còn thấy tay đu đưa mà chân không phải tìm lại mốc.",
+  "vary": "Thử chỉ cho một bè lắc trên nền thẳng. Tìm chỗ các cú xen bắt đầu nghe như hai lần vào ngoài ý.",
+  "problems": [
+    {
+      "sign": "Cả đoạn như chậm lại",
+      "test": "Gõ riêng đầu phách và xem các đầu của hàng phụ so với mốc.",
+      "remedy": "Cố định hai biên, bỏ dịch toàn hàng rồi kiểm khoảng bằng tổng cũ."
+    },
+    {
+      "sign": "Kéo nốt mà không nghe lắc",
+      "test": "Tách hàng phụ cùng click, kiểm lực cú xen và kiểm có lớp khác đánh thẳng trùng chức năng.",
+      "remedy": "Bỏ tạm lớp trùng để nghe, sau đó quyết định lớp nào cần giữ cách chia."
+    }
+  ],
+  "hints": [
+    "Điểm nào không được dịch?",
+    "So hai khoảng đầu đến xen và xen đến phách kế.",
+    "Trả hai biên cũ, dịch một điểm xen rồi gõ đều chân khi so."
+  ],
+  "assignment": "So một cách chia thẳng và một cách lắc trên vòng của bạn. Ghi hai khoảng đo được, tìm lúc độ lắc giúp câu và lúc nó gây va với lớp khác.",
+  "output": "Hai phiên bản với ba tọa độ đầu nốt và kết quả khi ghép đủ.",
+  "evidence": [
+    "Hai khoảng trước sau, đơn vị và tổng một phách",
+    "Lớp lắc, lớp thẳng và chỗ bắt đầu rời nhau"
+  ],
+  "marker": "Mốc nghe · điểm xen giữa hai phách giữ nguyên",
+  "media": "optional",
+  "required": [],
+  "limit": "Vị trí nốt không cho biết đầu âm thực nếu nguồn có phần dẫn. Một tỉ lệ không mô tả hết cách chơi swing.",
+  "recheck": "Giữ lớp chính, lần lượt tắt hàng xen và phần thẳng còn lại rồi so chân.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc tỉ lệ",
+      "levels": [
+        "Đo đuôi nốt",
+        "Xác định điểm xen",
+        "Đo hai khoảng và kiểm tổng không đổi",
+        "Phân biệt lệch cả hàng với đổi tỉ lệ trên mẫu khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ lắc",
+      "levels": [
+        "Dùng một mức mặc định",
+        "Nghe riêng hàng",
+        "Chọn theo độ liền khi ghép",
+        "Điều chỉnh theo tốc độ mới mà vẫn giữ trục"
+      ]
+    }
+  ],
+  "recall": "Trên một cặp khác, thử đưa điểm xen về giữa. Dự đoán và kiểm khoảng nào dài thêm khi hết lắc.",
+  "week": "Đổi tempo của bản tập, so tỉ lệ cũ với một tỉ lệ tự chọn. Giải thích quyết định theo cú va ở lớp thẳng.",
+  "onward": "Đối chiếu hai lần phát dài ngắn với ba phần đều ở P02.04.",
+  "source": "Phép đo khoảng giữa đầu sự kiện trên lưới Piano roll của học viên.",
+  "review": "Dời cả hàng không đổi tỉ lệ. Đo từ đầu đến đầu và chọn theo cảm giác khi ghép.",
+  "version": 91
+}

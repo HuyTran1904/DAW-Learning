@@ -1,0 +1,102 @@
+{
+  "id": "P03.02",
+  "problem": "Bass đứng riêng nghe đầy nhưng vào bài chỉ còn tiếng đập. Nâng quãng thì nghe nốt rõ lại lấn giọng. Chọn vùng nào?",
+  "input": "Một đường bass do bạn tạo, chỗ thấp nhất và chỗ giọng hoặc nhạc cụ dẫn xuống thấp.",
+  "alternative": "Dùng một thiết bị ở mức vừa và nhỏ, ghi rõ nếu chưa nghe được trên loa khác.",
+  "minutes": [
+    4,
+    13,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.01",
+      "why": "Dò phần ổn định của nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.05",
+      "why": "Theo vai chính khi nền đổi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tăng một quãng tám có giữ nguyên khoảng cách giữa bass và bè dưới của đệm không?",
+  "explain": "Tên nốt vẫn còn, nhưng bass tiến gần vùng đệm nếu còn ở dưới. Dễ phân biệt cao độ hơn chưa bảo đảm rõ cả bài.",
+  "principles": [
+    "Âm vực là vùng cao thấp của đường nốt. Lên một quãng tám làm tần số cơ bản gấp đôi khi nguồn theo phím bình thường.",
+    "Ở vùng thấp nhất, loa có thể phát yếu. Ở vùng cao hơn, vấn đề có thể chuyển thành hai đường chen nhau. Hãy giữ một mốc cho mỗi rủi ro."
+  ],
+  "example": "Lên quãng nghe được hướng bass khi nhỏ nhưng mất tiếng cuối câu hát. Trả quãng cũ, chỉ đổi vị trí nốt thấp khó nghe. Nếu tạo bước nhảy gắt, thử giữ bass và giãn bè đệm.",
+  "exception": "Một đoạn cần cảm giác rung dưới nền hơn là đường nốt nổi. Có thể giữ vùng thấp nếu vẫn nhận ra điểm tựa và các lớp khác rõ.",
+  "steps": [
+    {
+      "action": "Trong Piano roll sao riêng Pattern, nâng đường bass đúng 12 bán âm. Giữ đầu, lực và độ dài, xác nhận tiếng thực có đổi quãng.",
+      "check": "Nghe ra cùng đường đi ở hai vùng.",
+      "undo": "Nếu nguồn đổi mẫu theo phím, ghi thêm thay đổi màu khi so."
+    },
+    {
+      "action": "Trong Playlist cân mức hai cách, nghe nhỏ từ nốt thấp nhất qua câu dẫn thấp. Gõ bass rồi ngân câu chính.",
+      "check": "Ghi mốc dễ theo hơn và chi tiết bị lấn.",
+      "undo": "Nếu cả hai đều mờ, tắt thử bè dưới của đệm rồi trả lại để phân biệt che với mất đáy."
+    }
+  ],
+  "checkpoint": "Tách riêng bass ở mốc bị mất. Nếu nghe rõ lại, còn lý do gì để nâng cả câu?",
+  "compare": "Giữ nhịp và nguồn, so hai quãng ở cả hai mốc rồi chọn theo vai cần giữ rõ.",
+  "vary": "Chuyển riêng nốt thấp nhất và kiểm bước nhảy vào lẫn ra, không chỉ cao độ mới.",
+  "problems": [
+    {
+      "sign": "Nâng quãng làm mất lời",
+      "test": "Ghép bass với riêng giọng rồi mới thêm đệm.",
+      "remedy": "Nếu lỗi xuất hiện khi thêm đệm, thử giãn bè thấp của đệm rồi kiểm câu hát."
+    },
+    {
+      "sign": "Không nghe được nốt ở cả hai vùng",
+      "test": "Nghe tiếng phím đối chiếu trong cùng vùng và kiểm nguồn có theo phím.",
+      "remedy": "Thử thiết bị khác nếu có. Ghi giới hạn thay vì tăng trầm liên tục."
+    }
+  ],
+  "hints": [
+    "Bạn mất hướng nốt ở đâu?",
+    "Nghe lại mốc đó khi rút đệm.",
+    "So cùng đường cách nhau 12 hàng, kiểm cả lúc vai dẫn xuống thấp."
+  ],
+  "assignment": "Tìm âm vực cho bass của một đoạn có vai dẫn. Chọn giữa hai quãng hoặc một cách đổi cục bộ, nêu điểm được và nguy cơ ở nơi còn lại.",
+  "output": "Hai bản quãng, mốc trầm nhất và mốc vai dẫn xuống thấp.",
+  "evidence": [
+    "Quãng từng bản, hướng bass ở mức nhỏ",
+    "Chi tiết của vai dẫn trước sau khi thay"
+  ],
+  "marker": "Mốc nghe · nơi bass sát vùng đệm nhất",
+  "media": "optional",
+  "required": [],
+  "limit": "Một thiết bị chưa đại diện mọi loa. Thay quãng có thể làm đổi cả màu nguồn.",
+  "recheck": "Nghe đảo thứ tự khi nhỏ rồi kiểm lại ở mức quen, cùng hai mốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo hai đường",
+      "levels": [
+        "Chỉ nghe bass riêng",
+        "Nghe được một vùng",
+        "Gõ bass và chỉ vai dẫn ở hai mốc",
+        "Tách giới hạn loa với che bởi đệm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn vùng",
+      "levels": [
+        "Luôn chọn thấp nhất",
+        "Thử hai quãng",
+        "Nêu rõ lợi và mất của vị trí giữ",
+        "Sửa cục bộ và kiểm bước nhảy"
+      ]
+    }
+  ],
+  "recall": "Đổi sang câu có giọng thấp hơn. Kiểm lại lựa chọn cũ bằng cách rút bè dưới của đệm.",
+  "week": "Dùng đường trầm có nốt nhảy rộng trong demo khác, thử giữ nguyên quãng và đổi cách xếp đệm. So với chuyển riêng một nốt bass.",
+  "onward": "Sau khi giữ vùng cao độ, tìm lúc cần buông ở P03.03.",
+  "source": "Đối chiếu quãng trên Piano roll và hai vai trong Playlist.",
+  "review": "Nâng cả câu dễ giải quyết nhầm chỗ. Nghe hai điểm rủi ro trước khi quyết định phạm vi đổi.",
+  "version": 91
+}

@@ -1,0 +1,103 @@
+{
+  "id": "R01.04",
+  "problem": "Người dựng hình nhắn “gửi bản sạch với mấy track rời”. Nếu tắt hết lời nhưng họ chỉ cần bỏ một câu nói, bạn vừa làm sai đầu ra. Cần hỏi gì trước lúc xuất?",
+  "input": "Một phiên có lead, nhạc nền và đường vang. Tình huống mô phỏng cần bản đối chiếu với hình và khả năng hạ nhạc dưới lời thoại.",
+  "alternative": "Không có hình thì chọn một marker trong Playlist làm điểm vào thoại giả định. Dùng lead đàn thay giọng và chỉ kiểm sự có mặt của lớp.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.07",
+      "why": "Chọn định dạng theo đầu nhận.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.01",
+      "why": "Nhận ra chữ cần làm rõ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tệp không giọng có thay được nhóm trống riêng khi người dựng muốn đổi mức cú đánh dưới một tiếng nói không?",
+  "explain": "Bản tổng cho nghe quan hệ đã duyệt. Bản không giọng là một cách phối lại để loại thành phần đã thỏa thuận. Stem là tệp gom một nhóm theo chức năng để người nhận điều chỉnh riêng.",
+  "principles": [
+    "Tách mục đích khỏi thông số. Với mỗi tệp ghi vai trò, phần giữ hoặc bỏ, mốc xuất, đuôi, kênh, tần số lấy mẫu và độ sâu bit dự kiến.",
+    "Đầu chung giữ quan hệ thời gian khi kéo các tệp vào một phiên trống. Khoảng im đầu nhóm vào muộn là thông tin cần bảo vệ."
+  ],
+  "example": "Người dựng chỉ cần nhạc dưới phần giới thiệu. Bản không lead vẫn còn tiếng nhắc ở đường vang. Người phối kiểm riêng đường gửi và xuất lại cả khoảng im đầu. Nếu còn cần chủ động thay mức các nhóm, hỏi danh sách nhóm trước khi hứa giao thêm.",
+  "exception": "Các nhóm qua xử lý chung có thể không cộng lại giống bản tổng đã nén. Nếu cần tái tạo chính xác, phải thống nhất cách xử lý và phép so từ đầu.",
+  "steps": [
+    {
+      "action": "Lập một hàng cho mỗi việc người dựng cần làm. Trong Mixer tắt thử lớp muốn bỏ, nghe cả đường gửi ở đuôi.",
+      "check": "Nêu được lớp còn sót hoặc xác nhận chưa nghe sót ở mốc đó.",
+      "undo": "Nếu tắt kênh kéo mất nhạc khác, dò đường nhóm trước khi kết luận đã tách được."
+    },
+    {
+      "action": "Chọn cùng vùng trên Playlist. Vào File, Export, Wave file để đối chiếu tùy chọn với bảng. Xuất thử một tệp và kéo vào phiên trống cùng mốc.",
+      "check": "Tệp bắt đúng vị trí, có phần cần giữ và hết đuôi theo dự kiến.",
+      "undo": "Nếu thiếu thông số, ghi bản thử và phần cần hỏi. Đừng tự nâng nhãn thành bản chốt."
+    }
+  ],
+  "checkpoint": "Cột nào cho biết tệp dùng đúng việc ngay cả khi các thông số âm thanh đều hợp lệ?",
+  "compare": "Đối chiếu tệp thử với bản tổng ở đầu, lúc thoại và cuối. Nếu hai bản giống nhau, kiểm vùng thực sự có lớp cần bỏ và tên file vừa nhập.",
+  "vary": "Giả định người dựng chỉ có quyền thay mức toàn nhạc. Gạch các nhóm không cần, giữ phép thử cho hai bản còn lại.",
+  "problems": [
+    {
+      "sign": "Đúng độ dài nhưng sai điểm vào",
+      "test": "So cú dễ nhận sau khoảng im đầu với marker ở bản tổng.",
+      "remedy": "Xuất lại từ mốc chung và nhập vào cùng gốc, tránh căn bằng tiếng đầu của từng nhóm."
+    },
+    {
+      "sign": "Bản sạch chưa rõ phải bỏ gì",
+      "test": "Viết hai cách hiểu và kiểm nó tạo ra hai tệp khác nhau chỗ nào.",
+      "remedy": "Hỏi đích danh về lead, bè, lời nói và đuôi. Chưa trả lời thì giữ cả hai dưới dạng đề xuất."
+    }
+  ],
+  "hints": [
+    "Người nhận định xoay nút nào?",
+    "Mỗi hàng có một phép thử độc lập không?",
+    "Thử chỉ giao bản tổng trên giấy và chỉ ra thao tác nào còn thiếu."
+  ],
+  "assignment": "Soạn bảng giao cho cảnh có thoại đầu và nhạc nổi cuối. Phân biệt bản tổng, bản không giọng và nhóm tách. Chọn tệp cần thiết, thử mở một bản rủi ro nhất và ghi câu còn phải hỏi.",
+  "output": "Lưu bảng theo tên dự kiến cùng kết quả nhập lại, không cần gửi tệp cho ai.",
+  "evidence": [
+    "Việc cần làm và danh sách nhận hoặc loại",
+    "Thông số, mốc chung và đuôi từng bản",
+    "Phép mở cho từng hàng, bản đã thử và điểm chờ"
+  ],
+  "marker": "Mốc kiểm · đầu, chỗ chuyển thoại và đuôi trên phiên nhập",
+  "media": "none",
+  "required": [],
+  "limit": "Mở được một tệp trong FL chưa xác nhận cả gói tương thích phần mềm dựng.",
+  "recheck": "Đọc bảng như người nhận, mở lại tệp thử không nhìn phiên gốc rồi so vị trí với bản tham chiếu.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đặc tả từng tệp",
+      "levels": [
+        "Chỉ có tên định dạng",
+        "Có danh sách đầu ra",
+        "Gắn chức năng, vùng, đuôi và phép mở với từng hàng",
+        "Thu hẹp danh sách mà vẫn đủ việc ở đề khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phạm vi xác nhận",
+      "levels": [
+        "Tự điền thông số như đã duyệt",
+        "Nêu còn thiếu",
+        "Tách thông số dự kiến, điều đã mở và câu cần hỏi",
+        "Phát hiện cách hiểu sai dù tệp mở được"
+      ]
+    }
+  ],
+  "recall": "Lập bảng cho đoạn cần thay riêng nhóm gõ mà nền vẫn liên tục. Thử mở một nhóm vào muộn, ghi chỗ cần hỏi.",
+  "week": "Đầu nhận đổi sang chỉ stereo tổng và một bản không giọng. Loại bản dư, kiểm bằng một lần nhập và cập nhật điều còn chờ.",
+  "onward": "R01.05 dùng số lần xuất và mở lại vừa ghi để lập lịch ngược.",
+  "source": "Yêu cầu dựng phim giả định và bản của bạn. Không cần video hoặc phần mềm dựng khác.",
+  "review": "Dạy khóa điều kiện giao trước khi sản xuất. R04 mới kiểm toàn gói sau khi di chuyển.",
+  "version": 91
+}

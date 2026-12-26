@@ -1,0 +1,115 @@
+{
+  "id": "P05.09",
+  "problem": "Cứ bật đệm là mất một chữ, nhưng nâng giọng lại quá lớn ở phần thưa. Bạn cần biết đổi nguồn có giải quyết đúng chỗ không.",
+  "input": "Đoạn dẫn của bạn trên nền đệm có cả câu dày và thưa, một nguồn thay thế cùng âm vực nghe được.",
+  "alternative": "Thiếu giọng thu, dùng nét dẫn có cú nhỏ giữa hai cú mạnh. Ghi nhận khả năng nghe cú nhỏ, chưa kết luận độ rõ lời.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.01",
+      "why": "Chọn theo vai trò.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.04",
+      "why": "Biết khi lọc làm mất cạnh cần thiết.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chữ vẫn khó nghe khi tắt đệm thì nên lập tức tìm một tiếng đệm mềm hơn không?",
+  "explain": "Chưa có bằng chứng đệm gây che. Kiểm câu dẫn riêng và các lớp còn lại trước khi thay.",
+  "principles": [
+    "Che lấp là khi một tiếng khiến tiếng khác khó nhận ra. Nó phụ thuộc lúc cùng phát, phần tần số trùng nhau và mức. Nguồn mới có thể thay đổi cả ba.",
+    "Khoanh đúng âm bị mất. Nếu chỉ mất đầu, thử nguồn ít cạnh. Nếu mất sau đầu, thử nguồn bớt ngân. Giữ lệnh và cân để nghe cả cái giá phải trả ở câu thưa."
+  ],
+  "example": "Hai tiếng sắc cùng chạm lúc bật chữ. Tắt đệm thì chữ trở lại. Thay bằng nguồn vào mềm cùng vùng, nghe lại. Nếu giữ được chữ nhưng thiếu nhịp ở phần thưa, chỉ dùng tiếng mới ở chỗ dày.",
+  "exception": "Khi đệm và câu dẫn phải hợp thành một cú duy nhất, tách rõ từng tiếng có thể làm mất cảm giác thống nhất.",
+  "steps": [
+    {
+      "action": "Trên Playlist lặp từ trước chữ khó đến sau nó, tắt riêng đường đệm rồi trả lại.",
+      "check": "Chữ mất có lặp lại theo lần bật không?",
+      "undo": "Nếu không, thử tắt lớp khác từng lần, dừng đổi đệm khi chưa khoanh được nguồn."
+    },
+    {
+      "action": "Trong Channel Rack dùng bản sao phần đệm với nguồn mới. Kiểm cao độ thực, giữ nốt, lực, thời gian, đường xử lý và mức lead.",
+      "check": "Mỗi lần chỉ một đệm phát, mức đệm gần nhau khi nghe riêng.",
+      "undo": "Nếu lệch quãng, sửa lựa chọn nguồn trước khi so, tránh lén đổi bè."
+    },
+    {
+      "action": "Phát qua cả câu thưa với hai bản, chưa thêm EQ. Sau đó thử riêng một phiên bản giữ nguồn cũ và lọc nhẹ.",
+      "check": "Biết phương án nào trả chữ và còn nhịp đỡ.",
+      "undo": "Nếu bản lọc nhỏ hơn, cân lại rồi mới chọn."
+    }
+  ],
+  "checkpoint": "Tắt đệm có cứu chữ không? Nếu có, vị trí mất gợi ý thử đổi cạnh hay đuôi trước?",
+  "compare": "Xuất A cũ, B thay nguồn cùng vùng, so đảo thứ tự. Đối chiếu riêng phương án lọc ở project. Có thể giữ gốc nếu không cải thiện.",
+  "vary": "Thử chỉ đổi tiếng ở câu đông, nghe ranh giới xem màu mới có gây giật chú ý.",
+  "problems": [
+    {
+      "sign": "Nguồn mới thắng vì bé hơn",
+      "test": "Hạ nguồn cũ tới cùng mức rồi nghe lại chữ.",
+      "remedy": "Nếu tương đương, ưu tiên thao tác ít làm đổi màu ngoài ý."
+    },
+    {
+      "sign": "Không nghe khác ở chữ",
+      "test": "Tắt đệm, nghe nét dẫn riêng rồi đưa từng lớp về.",
+      "remedy": "Nếu ngay khi riêng đã mờ, dừng thay đệm và kiểm bản dẫn."
+    },
+    {
+      "sign": "Đổi xong mất nhịp",
+      "test": "Gõ theo đoạn thưa khi đổi lượt hai bản.",
+      "remedy": "Giữ nguồn cũ ở nơi cần cạnh, kiểm lại chỗ nối."
+    }
+  ],
+  "hints": [
+    "Có nghe lại chi tiết ấy khi bỏ đệm?",
+    "So riêng đầu và phần ngân tại đúng điểm mất.",
+    "Đóng các xử lý mới, trả lead về gốc và thay duy nhất nguồn đệm ở câu đó."
+  ],
+  "assignment": "Cứu một chi tiết dẫn dễ mất mà không nâng lead. So thay nguồn với một cách giữ nguồn, chọn giải pháp dùng được cả khi nền thưa.",
+  "output": "Lưu WAV A gốc và B đổi nguồn cùng khoảng, ghi thêm phép thử giữ nguồn trong project.",
+  "evidence": [
+    "Chi tiết mất và kết quả khi bỏ đệm",
+    "Lợi hại của thay nguồn so với giữ nguồn ở câu thưa"
+  ],
+  "marker": "Mốc nghe · chi tiết bị che và lần nền thưa trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "WAV tổng không chứng minh MIDI hay đường xử lý giữ nguyên. Kiểm bản sao project.",
+  "recheck": "Nghe lại từ câu thưa trước rồi đến câu dày, xác nhận vẫn chỉ ra cùng chi tiết.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh che lấp",
+      "levels": [
+        "Chỉ tăng lead",
+        "Khoanh một chữ",
+        "Tắt và trả đúng lớp để tái hiện",
+        "Loại được trường hợp nguồn dẫn tự mờ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn giải pháp cho hai cảnh",
+      "levels": [
+        "Chọn theo solo",
+        "Thử tiếng khác",
+        "So cả cách giữ nguồn sau cân",
+        "Bảo vệ nhịp và ranh giới khi đổi cục bộ"
+      ]
+    }
+  ],
+  "recall": "Với một câu có nguyên âm ngân, so hai nguồn đệm khác đuôi và kiểm phương án giữ gốc ở chỗ nghỉ.",
+  "week": "Ở project mới, xử lý hai lớp cùng sắc khi cả hai đều có lúc dẫn. So bản thay nguồn với gốc và giải thích khi nào trả vai cho tiếng cũ.",
+  "onward": "Dùng cái giá của đổi nguồn để thiết kế ranh giới màu ở P05.10.",
+  "source": "Đối chứng tắt đệm, thay nguồn và can thiệp trên nguồn gốc tại cùng mốc.",
+  "review": "Thay tiếng là giả thuyết cần kiểm. Nếu hạ gốc đã đủ, sự khác biệt chưa chắc do màu.",
+  "version": 91
+}

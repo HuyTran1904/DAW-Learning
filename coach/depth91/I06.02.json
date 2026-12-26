@@ -1,0 +1,112 @@
+{
+  "id": "I06.02",
+  "problem": "Bạn vừa làm đều câu nhưng tiếng lấy hơi cũng nổi và chữ nhấn lùi. Làm sao biết bộ nén bắt đầu động vào cả những chỗ đáng lẽ để yên?",
+  "input": "Một nguồn có nhiều lần vào mạnh và một câu nhẹ. Dùng bộ nén có chỉ báo giảm mức, tắt tự bù nếu có.",
+  "alternative": "Fruity Limiter ở trang COMP dùng được cho bài. Nếu chưa mở được bộ nén, luyện vẽ đường vào và ra theo ví dụ, ghi chưa xác minh phản ứng thật.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.01",
+      "why": "Định vị chỗ nhô.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.02",
+      "why": "Kiểm mức trước bộ xử lý.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Với ngưỡng −18 dB, tỷ lệ 3 trên 1, một mức ổn định −9 dB sẽ ra bao nhiêu trước bù nếu gối cứng và nén đã ổn định?",
+  "explain": "Mức vào vượt 9 dB. Phần vượt ở đầu ra còn 3 dB, nên đầu ra ở −15 dB và giảm 6 dB. Đây là mô hình lý tưởng trên cùng thang đo.",
+  "principles": [
+    "Threshold là ngưỡng của tín hiệu được bộ phát hiện theo dõi. Ratio mô tả độ dốc sau ngưỡng. Với nén giảm mức, tỷ lệ càng cao thì phần vượt càng ít được giữ. Knee là vùng chuyển quanh ngưỡng. Gối mềm khiến chuyển đổi từ từ.",
+    "Gain reduction cho biết lượng mức đang bị giảm. Chỉ báo này phụ thuộc cả tốc độ phản ứng và quá trình hồi. Một chữ nhỏ sau tiếng mạnh vẫn có thể bị giảm. Bù đầu ra nâng cả phần nhỏ nên hơi thở cũng dễ nghe hơn."
+  ],
+  "example": "Hai lần nhấn lớn có thể cần giảm, câu nhẹ ở giữa cần giữ. Hạ ngưỡng đến khi chỉ báo động cả lúc nhẹ rồi nâng dần. Nếu một mức cao hơn chỉ chạm hai nhấn và giữ câu nhẹ khi cân nghe, ưu tiên nó.",
+  "exception": "Một cú bất thường duy nhất có thể cần chỉnh clip riêng. Đặt ngưỡng theo cú ấy có thể gây thêm chuyển động trên cả đoạn không cần sửa.",
+  "steps": [
+    {
+      "action": "Trên insert nguồn mở Fruity Limiter, chọn COMP. Để thử riêng bộ nén, ở LIMIT đưa CEIL lên tối đa và ATT về 0, giữ đầu vào có dự phòng. Trở lại COMP, đặt RATIO trên 1, bắt đầu THRESH cao.",
+      "check": "Khi ngưỡng cao hơn tín hiệu không thấy giảm do nén. Không có tầng khác đang ghìm đỉnh.",
+      "undo": "Nếu vẫn nghe khác rõ, kiểm gain, gate và xử lý sau plugin. Dùng phiên mới có mức thấp hơn."
+    },
+    {
+      "action": "Giữ tỷ lệ, gối và thời gian, hạ THRESH tới khi thấy giảm ở nhấn mạnh. Lưu A, hạ tiếp tới khi câu nhẹ cũng bị ảnh hưởng và lưu B.",
+      "check": "Chỉ ra lúc nào bắt đầu giảm và lúc nào trở về ở hai phiên.",
+      "undo": "Nếu không thấy giảm, kiểm trang COMP, tỷ lệ, mức vào và có đang chọn nguồn điều khiển khác không."
+    },
+    {
+      "action": "Cân mức nghe sau nén, so A/B với tắt xử lý. Nghe cả hơi và nhấn kế.",
+      "check": "Chọn ngưỡng cho đúng phần cần quản lý hoặc quay về chỉnh một chữ.",
+      "undo": "Nếu câu nhẹ vẫn hụt ngay sau nhấn, chạy lại từ trước nhấn và quan sát phần hồi."
+    }
+  ],
+  "checkpoint": "Khi giảm mức vẫn kéo sang câu nhẹ, làm sao tách tác động của ngưỡng thấp khỏi phần hồi chưa xong?",
+  "compare": "Phát câu nhẹ sau im lặng rồi sau cú lớn. Giữ các điều khiển còn lại và mức nghe tương đương. Dừng khi nhấn còn rõ mà chỗ nhẹ được bảo toàn.",
+  "vary": "Ở cùng ngưỡng so hai tỷ lệ rồi ghi thứ thay đổi là độ sâu hay thời điểm bắt đầu giảm.",
+  "problems": [
+    {
+      "sign": "Nén thành một dải phẳng",
+      "test": "So chỉ báo ở phần nhẹ và phần lớn khi cùng mức vào.",
+      "remedy": "Nâng ngưỡng hoặc hạ tỷ lệ từng bước, trả lại độ nhấn và cân bù."
+    },
+    {
+      "sign": "Câu nhỏ bỗng ồn",
+      "test": "Nghe đoạn thở lúc tắt và bật bù đầu ra.",
+      "remedy": "Giảm lượng bù để so công bằng và kiểm có cần nén cả nguồn không."
+    },
+    {
+      "sign": "Không thấy tác động",
+      "test": "Theo tín hiệu vào và thử ngưỡng thấp hơn ngay tại nhấn với tỷ lệ trên 1.",
+      "remedy": "Nếu chỉ báo hoạt động mà tai chưa cần thay đổi, giữ gốc và ghi phần chưa nghe ra."
+    }
+  ],
+  "hints": [
+    "Phần nào cần hoàn toàn đứng ngoài nén?",
+    "So câu nhẹ sau im với sau cú mạnh.",
+    "Giữ RATIO, nâng THRESH cho tới khi chỉ nhấn mạnh còn làm chỉ báo giảm rồi cân bù."
+  ],
+  "assignment": "Chọn phạm vi nén cho một câu mới có tương phản. So hai ngưỡng cùng tỷ lệ, xác định chỗ nhẹ chịu ảnh hưởng và đối chiếu một cách sửa không nén.",
+  "output": "Lưu hai trạng thái plugin kèm mốc giảm. Nếu mới tính trên giấy, lưu phép tính riêng và ghi chưa kiểm âm.",
+  "evidence": [
+    "Ngưỡng, tỷ lệ, phần vượt và lượng giảm quan sát",
+    "Câu nhẹ, độ nhấn sau bù và phương án khác"
+  ],
+  "marker": "Mốc nghe · nhấn mạnh, khoảng hồi và câu nhẹ",
+  "media": "optional",
+  "required": [],
+  "limit": "Chỉ báo thực phụ thuộc cách dò mức, gối và thời gian. Không lấy phép tính ổn định để đoán chính xác đầu xung.",
+  "recheck": "Mở lại thiết lập đã chọn, phát câu nhẹ ở hai ngữ cảnh và so với bản chỉnh tay cùng độ lớn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc ngưỡng và tỷ lệ",
+      "levels": [
+        "Nhầm đầu ra với lượng giảm",
+        "Thấy chỉ báo động",
+        "Giải thích phần vượt và kiểm hai ngưỡng",
+        "Tách được hiệu ứng thời gian khỏi đường tĩnh"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ câu nhẹ",
+      "levels": [
+        "Chỉ chọn bản lớn",
+        "Nghe được nhấn bớt",
+        "So cả phần nhẹ, hơi và cách chỉnh tay",
+        "Bỏ nén khi chỉ có một lỗi lẻ"
+      ]
+    }
+  ],
+  "recall": "So hai ngưỡng trên nguồn có một đỉnh lẻ trước nhiều tiếng nhẹ. Thử sửa riêng đỉnh và ghi phương án bảo toàn câu sau tốt hơn.",
+  "week": "Dùng một câu có hai bậc nhấn đều quan trọng. Kiểm hai ngưỡng rồi thay riêng tỷ lệ, tìm cách giữ thứ bậc khi vào nền và đối chiếu với chỉnh mức câu.",
+  "onward": "Giữ thiết lập có thể nhìn rõ lúc giảm để xét thời gian trở về ở I06.03.",
+  "source": "Tài liệu Image-Line về luồng tín hiệu Fruity Limiter, COMP, THRESH, RATIO và KNEE. Ví dụ số giả định gối cứng.",
+  "review": "Kiểm cả câu nhẹ sau nhấn và câu nhẹ độc lập trước khi thay ngưỡng.",
+  "version": 91
+}

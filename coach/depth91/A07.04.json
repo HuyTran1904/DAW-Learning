@@ -1,0 +1,111 @@
+{
+  "id": "A07.04",
+  "problem": "Tệp chưa chạm 0 dBFS theo đỉnh mẫu nhưng một công cụ khác báo đỉnh cao hơn. Có đủ cơ sở xác nhận giới hạn đầu nhận yêu cầu chưa?",
+  "input": "WAV cuối của bạn có một đoạn mạnh. Chuẩn bị mô tả chỉ tiêu giao, ghi rõ đơn vị và phép đo được yêu cầu.",
+  "alternative": "Dùng bảng trong sổ để đối chiếu đỉnh mẫu và đỉnh nội suy. Không có đồng hồ true peak đã xác minh, ghi chưa xác minh dBTP và lập bước kiểm còn thiếu.",
+  "minutes": [
+    6,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.01",
+      "why": "Ghi phạm vi đo và đơn vị.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.03",
+      "why": "Không suy cắt ngọn từ một đỉnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Các điểm đo trên một đường cong đều dưới trần thì phần giữa chúng nhất thiết cũng dưới trần không?",
+  "explain": "Đỉnh mẫu là trị tuyệt đối lớn nhất trong dãy mẫu lưu. Khi dựng lại dạng sóng liên tục, cực trị có thể nằm giữa hai điểm. Nội suy ước lượng giá trị ở những vị trí xen giữa.",
+  "principles": [
+    "Sổ dùng lưới nội suy dày gấp bốn lần qua bộ lọc số. Đây là một ước lượng chịu ảnh hưởng của bộ lọc, tần số lấy mẫu và biên đoạn. Không đổi nhãn thành dBTP chỉ vì có hệ số 4×.",
+    "dBTP dùng biểu thị mức true peak so với toàn thang. Nếu đầu nhận đòi phép đo xác định, cần đúng máy đo, chế độ và đúng tệp cuối. Đỉnh ở một vùng không đại diện cho toàn bài."
+  ],
+  "example": "Hồ sơ yêu cầu xác minh trần true peak. Tệp có đỉnh mẫu bên dưới trần số và đỉnh nội suy sát hơn. Ghi hai giá trị theo đúng nhãn, dành dự phòng nếu cần rồi kiểm tệp cuối bằng công cụ phù hợp trước khi xác nhận.",
+  "exception": "Hai số gần như nhau trên một đoạn không bác khả năng có đỉnh giữa mẫu ở chỗ khác. Chênh vài phần rất nhỏ cũng có thể đến từ bộ lọc hoặc làm tròn.",
+  "steps": [
+    {
+      "action": "Đọc yêu cầu và khoanh chữ chỉ loại đỉnh. Mở WAV giao, ghi tần số lấy mẫu và mốc mạnh dự đoán trước khi xem số.",
+      "check": "Biết yêu cầu là đỉnh mẫu, true peak hay còn mơ hồ.",
+      "undo": "Nếu chỉ nói không quá trần mà thiếu đơn vị, ghi cần làm rõ và chưa xác nhận."
+    },
+    {
+      "action": "Đo cùng một vùng có khoảng đệm trước sau. Ghi đỉnh mẫu, thời điểm của đỉnh mẫu và giá trị nội suy 4×. Mở rộng biên rồi đo lại.",
+      "check": "Hai số đi cùng biên thời gian và đúng tên. Nhận ra thời điểm ghi thuộc đỉnh mẫu.",
+      "undo": "Nếu mốc sát biên, chọn lại vùng đặt sự kiện vào giữa để hạn chế ảnh hưởng mép."
+    },
+    {
+      "action": "Nếu có đồng hồ phù hợp, kiểm đúng WAV không qua thay mức, đặt lại phép đo và phát hết vùng cần duyệt. Ghi tên, chế độ và phạm vi.",
+      "check": "Tách giá trị tham khảo trong sổ khỏi phần có thể xác nhận với đầu nhận.",
+      "undo": "Nếu thiếu máy đo, giữ dòng dBTP là chưa kiểm, nêu cách kiểm khi có."
+    }
+  ],
+  "checkpoint": "Tại sao không lấy thời gian đỉnh mẫu làm thời điểm chính xác của đỉnh nội suy?",
+  "compare": "So hai lần đo có cùng sự kiện và khác biên. Nghe lại ở mức nhỏ để tìm dấu biến dạng, không nâng mức để cố nghe đỉnh xen mẫu. Dừng kết luận khi thiếu phạm vi.",
+  "vary": "Thử với bản đã chuyển tần số lấy mẫu từ cùng nguồn. Ghi đây là tệp mới cần đo lại.",
+  "problems": [
+    {
+      "sign": "Kết quả khác khi đổi vùng",
+      "test": "Kiểm có thêm cú lớn khác hoặc cắt sát điểm mạnh không.",
+      "remedy": "Đặt khoảng đệm, ghi biên mới và đối chiếu toàn tệp nếu đo được."
+    },
+    {
+      "sign": "Đồng hồ ngoài khác sổ",
+      "test": "Kiểm tên tệp, trạng thái reset, khâu bù mức và loại thuật toán.",
+      "remedy": "Căn cùng tệp cùng vùng rồi báo từng kết quả riêng theo công cụ, không ép chúng bằng nhau."
+    }
+  ],
+  "hints": [
+    "Tên đơn vị đầu nhận cần là gì?",
+    "Mốc thời gian thuộc dòng nào trong bảng?",
+    "Đặt hai dòng cạnh nhau rồi ghi rõ điều kiện để được xác nhận dòng thứ ba."
+  ],
+  "assignment": "Rà một WAV dự kiến giao. So đỉnh mẫu và ước lượng nội suy cùng vùng, đổi biên để kiểm. Lập kết luận theo yêu cầu cụ thể và ghi phần còn thiếu nếu cần true peak.",
+  "output": "Nộp WAV, phiếu hai lần đo có tên phiên, phạm vi, đơn vị, tình trạng máy đo và quyết định giao thử.",
+  "evidence": [
+    "Yêu cầu đỉnh và định dạng",
+    "Đỉnh mẫu, mốc và nội suy ở hai vùng",
+    "Máy đo ngoài nếu có, điều có thể xác nhận"
+  ],
+  "marker": "Mốc nghe · sự kiện gần đỉnh mẫu và phần trước sau khi mở rộng vùng",
+  "measure": "levels",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Lưới 4× có thể bỏ sót cực trị. Đây không phải giấy xác nhận tuân thủ chuẩn. Nghe không thấy méo cũng chưa xác minh trần.",
+  "recheck": "Mở tệp từ vị trí sẽ giao, đối chiếu phiên rồi đo lại vùng đã ghi. Nếu đổi định dạng phải kiểm lại tệp mới.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đặt đúng nhãn số đo",
+      "levels": [
+        "Gọi mọi đỉnh là dBTP",
+        "Ghi được đỉnh mẫu",
+        "Ghi hai phép đo cùng vùng và giới hạn lưới",
+        "Phát hiện sai phạm vi khi đổi tệp hoặc biên"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Kết luận theo yêu cầu",
+      "levels": [
+        "Cho qua chỉ vì không đỏ",
+        "Biết thiếu công cụ",
+        "Tách điều đã đo, điều chưa xác minh và phép thử cần làm",
+        "Đổi chỉ tiêu từ mẫu sang true peak và cập nhật điều kiện giao"
+      ]
+    }
+  ],
+  "recall": "Dùng WAV khác với cú lớn ở gần biên. Đo hai vùng và giải thích kết luận theo yêu cầu đỉnh mẫu.",
+  "week": "Kiểm bản sau chuyển định dạng mới. Nộp WAV mới, ghi hai giá trị, đối chiếu với ghi chú trước đổi và giải thích bước xác minh còn thiếu.",
+  "onward": "A07.05 dùng kết quả để đặt giới hạn kiểm và vẫn nghe lực sau limiter.",
+  "source": "ITU-R BS.1770-5 về phép đo true peak. Sổ dùng nội suy 4× cho đối chiếu nội bộ.",
+  "review": "Đánh giá đúng việc từ chối xác nhận khi thiếu phép đo, không yêu cầu điền một số dBTP suy đoán.",
+  "version": 91
+}

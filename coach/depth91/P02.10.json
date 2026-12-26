@@ -1,0 +1,131 @@
+{
+  "id": "P02.10",
+  "problem": "Hai phần trống nghe ổn khi lặp riêng, ghép lại thì chân như phải học nhịp mới. Làm sao đổi năng lượng mà vẫn nhận ra cùng một mạch?",
+  "input": "Vòng cá nhân và bản đồ demo P01.10. Chọn hai phần kề nhau có trống, lớp trầm và một vai dẫn. Dành chỗ cho hai WAV cùng vùng.",
+  "alternative": "Không có bộ pad, tự gõ rồi nhập bằng chuột. Nếu chưa xuất được cặp, lưu nháp với mốc dự đoán, giữ cả hai phiên bản dự án.",
+  "minutes": [
+    6,
+    22,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.03",
+      "why": "Phân biệt số lớp và mật độ cú.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.06",
+      "why": "Nghe kick và bass khi ghép đủ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.09",
+      "why": "Tìm nguyên nhân đổi cảm giác khi chuyển.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ lớp làm đoạn hai bận hơn, bạn còn nhận ra chỗ đổi nhờ nhấn nào? Khi nắn cú đó vào lưới, bạn muốn kiểm điều gì?",
+  "explain": "Cùng một mạch có thể mang hai mật độ. Khi mất cảm giác sau nắn, phải chỉ ra quan hệ giữa cú ấy và điểm tựa đã đổi ra sao, kể cả khi bản đúng vạch lại dễ gõ hơn.",
+  "principles": [
+    "Vòng 4 ở F04 kiểm độ đều qua một biến thể. Ở đây hai phần có chức năng riêng trong demo, cần kiểm cả lúc vào, phần mới ổn định và quan hệ với câu dẫn.",
+    "Chọn một dấu bất biến như nơi chân gặp kick. Các cú sớm có thể tạo đà, cú muộn có thể để khoảng đáp. Không có một hướng dịch đúng cho mọi lớp."
+  ],
+  "example": "Bạn muốn cảnh sau bận hơn. Thêm lớp nhỏ làm chân chạy theo nó. Khi nắn ngay cú đáp, nhịp đều hơn nhưng mất khoảng nhường giọng. Trả cú đáp và thử bớt một nhấn phụ. So toàn đoạn, giữ bản còn nghe được chữ và đón đúng mốc.",
+  "exception": "Một đoạn cố ý đảo cách đếm có thể mất điểm tựa cũ trong chốc lát. Nêu trước nơi phải nhận ra mạch trở lại để không nhầm dụng ý với lỗi.",
+  "steps": [
+    {
+      "action": "Trong Playlist tự xây hai cảnh, ghi mốc chung và vai đổi việc. Nghe từ giữa cảnh đầu tới sau lúc cảnh hai ổn định, không click. Lưu A và xuất WAV cả đoạn.",
+      "check": "Chỉ được một điểm cần sửa và một cú lệch muốn bảo vệ.",
+      "undo": "Nếu chưa thấy khác biệt về mật độ, gõ riêng một lớp trong hai khoảng bằng nhau rồi sửa cách phân bố."
+    },
+    {
+      "action": "Trong Pattern riêng thử căn cú lệch vào lưới rồi hoàn tác. Chọn đúng một quan hệ cần thử ở B. Có thể dùng chính lần nắn thử làm B để nghe lại.",
+      "check": "Ghi điều nghe khi căn và kiểm hai cảnh không vô tình đổi chung mẫu.",
+      "undo": "Nếu các cú ngoài mục tiêu dịch theo, trở về A và tách đúng lần dùng ở F04.08."
+    },
+    {
+      "action": "Xuất B cùng vùng, tốc độ, đuôi và xử lý. Chọn WAV A và B trong sổ, kiểm đầu và một mốc giữa. Cân mức nghe và đảo thứ tự.",
+      "check": "Gõ qua ranh và lần theo vai dẫn ở cả hai bản. Ghi nơi được lợi và cái giá phải trả.",
+      "undo": "Nếu hai tệp lệch, trở lại vùng chọn gốc và xuất lại, không kéo giãn một bên."
+    }
+  ],
+  "checkpoint": "Ở phần đều nhất sau chuyển, chân còn gặp mốc cũ không? Nơi nào căn lưới làm bạn thích hơn hoặc mất nét?",
+  "compare": "Nghe từ cùng mốc, so riêng lớp thay đổi rồi quyết định trong toàn đoạn. Có thể giữ A nếu B chỉ rõ hơn khi tách.",
+  "vary": "Giới hạn số tiếng trống, đổi độ dày bằng cách phân phối lại cú và khoảng nghỉ thay vì thêm kênh.",
+  "problems": [
+    {
+      "sign": "Chân chạy gấp ở cảnh hai",
+      "test": "Tắt lớp mới và thử giảm riêng mật độ lớp nền ở hai lượt khác nhau.",
+      "remedy": "Giữ cách khôi phục mốc mà tương phản vẫn nghe được rồi trả đầy đủ bass."
+    },
+    {
+      "sign": "Căn đúng nhưng mất đà",
+      "test": "Nghe vị trí tương đối của cú đáp và câu dẫn khi trả về A.",
+      "remedy": "Giữ một độ lệch có thể chỉ ra hoặc thử dịch ít hơn. Đừng nắn tiếp mọi lớp để bù."
+    },
+    {
+      "sign": "Chỉ bản xuất bị lệch",
+      "test": "So đầu, mốc giữa và cuối ở dự án sạch, kiểm đuôi và vùng xuất.",
+      "remedy": "Xuất lại từ cùng vị trí trước khi đổi Pattern. Đánh dấu chưa so được nếu chưa khớp."
+    }
+  ],
+  "hints": [
+    "Mốc nào cả hai cảnh phải gặp?",
+    "So khi rút lớp mới với khi giảm lớp cũ.",
+    "Thử đúng một cú lên vạch, hoàn tác rồi gõ qua ranh khi có cả bass và câu dẫn."
+  ],
+  "assignment": "Tự viết hai cảnh trống có mật độ khác nhau cho demo. Giao A và B chỉ khác một quyết định về groove. Chỉ nơi bản chọn tốt hơn, một độ lệch đã thử căn và điều xảy ra với mạch qua ranh.",
+  "output": "Hai WAV cùng vùng, mã dự án, ghi chú mốc chuyển và lý do giữ, bỏ hoặc thử lại một thay đổi.",
+  "evidence": [
+    "Vai và mật độ từng cảnh, mốc chung qua biên",
+    "Cú thử căn, quan hệ với phách và điều mất hoặc được",
+    "Mốc so A và B trong cả bài, đánh đổi khi có bass và vai dẫn"
+  ],
+  "marker": "Mốc nghe · lần chân đón lại mạch ở cảnh hai",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Cùng thời lượng chưa chứng minh đúng cùng đoạn. Ứng dụng không tự kết luận pocket hay xác định từng cú từ hai tệp tổng.",
+  "recheck": "Nghe ngược thứ tự từ giữa cảnh đầu, tắt click rồi gõ tiếp sau ranh. Đối chiếu đầu nốt trong dự án.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe xuyên hai cảnh",
+      "levels": [
+        "Chỉ lặp riêng",
+        "Gõ được khi có click",
+        "Theo mốc qua ranh và khi cảnh mới ổn định",
+        "Nghe được chỗ đổi vai dù bớt lớp"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm độ lệch",
+      "levels": [
+        "Nắn cả nhóm",
+        "Chọn được một cú",
+        "Thử nắn và trả lại, nghe cùng câu dẫn",
+        "Phát hiện trường hợp do đầu tiếng thay vì nốt"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn bản giao",
+      "levels": [
+        "Chọn tệp lớn hơn",
+        "Nêu khác biệt khi solo",
+        "Bảo vệ quyết định ở hai mốc đã cân mức",
+        "Đổi giải pháp hợp lý khi giới hạn số tiếng"
+      ]
+    }
+  ],
+  "recall": "Tạo hai phần khác chỉ bằng các tiếng đang có, thay lớp giữ điểm tựa. So cặp WAV mới khi gõ từ giữa phần đầu, thử căn một cú phụ.",
+  "week": "Từ dự án khác, làm cảnh sau thưa đi nhưng vẫn tăng mong đợi. So hai cách đưa bass trở lại dưới cùng phần trống bằng hai bản xuất.",
+  "onward": "Mang mốc đáy bị lẫn hoặc còn yếu sang P03.01 để kiểm cao độ và phần ngân.",
+  "source": "Bài vận dụng P02, đối chiếu Piano roll và hai bản xuất của học viên.",
+  "review": "Mật độ khác không buộc đổi phách. Kiểm điểm hẹn cả sau biên, thử nắn một cú rồi quyết định trong tổng.",
+  "version": 91
+}

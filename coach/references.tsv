@@ -1,0 +1,483 @@
+id	publisher	url	locator	topics
+fl-midi	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm	Enable	MIDI input keyboard controller ban phim midi khong keu chuot
+fl-fold	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Mono vs Stereo	gop mono stereo separation mat tieng
+fl-route	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_iorouting.htm	Routing	bus routing insert send
+fl-audio	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_audio.htm	Buffer length	latency buffer ASIO
+pop-verse	PU	https://musictheory.pugetsound.edu/mt21c/VerseChorusForm.html	chorus	verse chorus hook
+pop-blues	PU	https://musictheory.pugetsound.edu/mt21c/TwelveBarBlues.html	blues	12 bar blues
+pop-parts	PU	https://musictheory.pugetsound.edu/mt21c/FormInPopularMusic.html	form	pop form arrangement
+jazz-scale	PU	https://musictheory.pugetsound.edu/mt21c/JazzScales.html	scale	jazz scale
+web-filter	MDN	https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode	frequency	filter EQ lowpass
+web-comp	MDN	https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode	threshold	compression compressor threshold
+web-delay	MDN	https://developer.mozilla.org/en-US/docs/Web/API/DelayNode	delayTime	delay echo
+web-pan	MDN	https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode	pan	stereo pan
+web-gain	MDN	https://developer.mozilla.org/en-US/docs/Web/API/GainNode	gain	gain click
+web-wave	MDN	https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode	waveform	synth oscillator waveform
+web-analyse	MDN	https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode	fftSize	FFT spectrum analyser
+web-conv	MDN	https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode	impulse	reverb convolution
+web-source	MDN	https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode	playbackRate	playback rate pitch
+welch	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html	overlapping	Welch spectrum power density
+peak-find	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html	prominence	local peak prominence
+resample	SciPy	https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.resample_poly.html	low-pass	resample sample rate
+fft	NumPy	https://numpy.org/doc/stable/reference/routines.fft.html	frequency	FFT Nyquist
+window	NumPy	https://numpy.org/doc/stable/reference/generated/numpy.hanning.html	window	Hann window
+mir-beat	librosa	https://librosa.org/doc/0.11.0/generated/librosa.beat.beat_track.html	tempo	tempo beat tracking
+mir-rms	librosa	https://librosa.org/doc/0.11.0/generated/librosa.feature.rms.html	rms	RMS frame
+mir-onset	librosa	https://librosa.org/doc/0.11.0/generated/librosa.onset.onset_detect.html	onset	onset transient
+audio-spec	W3C	https://www.w3.org/TR/webaudio-1.0/	down-mixing	downmix stereo mono
+aud-norm	Audacity	https://manual.audacityteam.org/man/normalize.html	DC offset	normalize dc offset
+aud-click	Audacity	https://manual.audacityteam.org/man/click_removal.html	click	click removal
+fl-pattern	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm	Find next empty	Pattern playlist them mau moi
+fl-record	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm	Note recording filter	record notes ghi luu not MIDI
+fl-fpc	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm	MIDI note	FPC drum pads kick hi-hat MIDI
+fl-edit	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Deselect	select length snap chon vung bo chon keo dai not
+fl-velocity	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Graph Editor	velocity accent groove hi-hat
+fl-midi-export	FL	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm	MIDI	MIDI file export xuat not
+mt-timesignature	PU	https://musictheory.pugetsound.edu/mt21c/TimeSignature.html	Time Signature	Time Signature
+mt-durationalsymbols	PU	https://musictheory.pugetsound.edu/mt21c/DurationalSymbols.html	Durational Symbols	Durational Symbols
+mt-dotsandties	PU	https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html	Dots and Ties	Dots and Ties
+mt-meter	PU	https://musictheory.pugetsound.edu/mt21c/meter.html	Meter	Meter
+mt-tuplets	PU	https://musictheory.pugetsound.edu/mt21c/Tuplets.html	Tuplets	Tuplets
+mt-commonrhythmicnotationerrors	PU	https://musictheory.pugetsound.edu/mt21c/CommonRhythmicNotationErrors.html	Common Rhythmic Notation Errors	Common Rhythmic Notation Errors
+mt-themajorscale	PU	https://musictheory.pugetsound.edu/mt21c/TheMajorScale.html	The Major Scale	The Major Scale
+mt-minorscales	PU	https://musictheory.pugetsound.edu/mt21c/MinorScales.html	Minor Scales	Minor Scales
+mt-intervalsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/IntervalsIntroduction.html	Introduction to Intervals	Introduction to Intervals
+mt-inversionofintervals	PU	https://musictheory.pugetsound.edu/mt21c/InversionOfIntervals.html	Inversion of Intervals Explained	Inversion of Intervals Explained
+mt-augmentedanddiminishedintervals	PU	https://musictheory.pugetsound.edu/mt21c/AugmentedAndDiminishedIntervals.html	Augmented and Diminished Intervals	Augmented and Diminished Intervals
+mt-triadsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/TriadsIntroduction.html	Introduction to Triads	Introduction to Triads
+mt-leadsheetsymbols	PU	https://musictheory.pugetsound.edu/mt21c/LeadSheetSymbols.html	Lead-Sheet Symbols	Lead-Sheet Symbols
+mt-invertedtriads	PU	https://musictheory.pugetsound.edu/mt21c/InvertedTriads.html	Inverted Triads	Inverted Triads
+mt-simplesuschords	PU	https://musictheory.pugetsound.edu/mt21c/SimpleSusChords.html	Sus	Simple "Sus" Chords
+mt-diatonicchordsinmajor	PU	https://musictheory.pugetsound.edu/mt21c/DiatonicChordsInMajor.html	Diatonic Chords in Major	Diatonic Chords in Major
+mt-diatonicchordsinminor	PU	https://musictheory.pugetsound.edu/mt21c/DiatonicChordsInMinor.html	Diatonic Chords in Minor	Diatonic Chords in Minor
+mt-cadences	PU	https://musictheory.pugetsound.edu/mt21c/cadences.html	Cadences	Cadences
+mt-seventhchordsintroduction	PU	https://musictheory.pugetsound.edu/mt21c/SeventhChordsIntroduction.html	Introduction to Seventh Chords	Introduction to Seventh Chords
+mt-circleoffifths	PU	https://musictheory.pugetsound.edu/mt21c/CircleOfFifths.html	The Circle of Fifths Progression	The Circle of Fifths Progression
+mt-harmonicrhythm	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicRhythm.html	Harmonic Rhythm	Harmonic Rhythm
+mt-shorterprogressionsfromthecircleoffifths	PU	https://musictheory.pugetsound.edu/mt21c/ShorterProgressionsFromTheCircleOfFifths.html	Shorter Progressions from the Circle of Fifths	Shorter Progressions from the Circle of Fifths
+mt-harmonicfunction	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html	Harmonic Function	Harmonic Function
+mt-subtonicviiinpopmusic	PU	https://musictheory.pugetsound.edu/mt21c/SubtonicVIIinPopMusic.html	The Subtonic VII Chord in Popular Music	The Subtonic VII Chord in Popular Music
+mt-bestsellerprogression	PU	https://musictheory.pugetsound.edu/mt21c/BestsellerProgression.html	The Best-Seller Progression	The Best-Seller Progression
+mt-i-vii-vi-vii	PU	https://musictheory.pugetsound.edu/mt21c/i-VII-VI-VII.html	Progression	The i–VII–VI–VII Progression
+mt-passingtones	PU	https://musictheory.pugetsound.edu/mt21c/PassingTones.html	Passing Tones	Passing Tones
+mt-neighbortones	PU	https://musictheory.pugetsound.edu/mt21c/NeighborTones.html	Neighbor Tones	Neighbor Tones
+mt-appoggiatura	PU	https://musictheory.pugetsound.edu/mt21c/Appoggiatura.html	Appoggiatura	Appoggiatura
+mt-escapetone	PU	https://musictheory.pugetsound.edu/mt21c/EscapeTone.html	Escape Tone	Escape Tone
+mt-doubleneighbor	PU	https://musictheory.pugetsound.edu/mt21c/DoubleNeighbor.html	Double Neighbor	Double Neighbor
+mt-anticipation	PU	https://musictheory.pugetsound.edu/mt21c/Anticipation.html	Anticipation	Anticipation
+mt-pedalpoint	PU	https://musictheory.pugetsound.edu/mt21c/PedalPoint.html	Pedal Point	Pedal Point
+mt-suspension	PU	https://musictheory.pugetsound.edu/mt21c/Suspension.html	Suspension	Suspension
+mt-retardation	PU	https://musictheory.pugetsound.edu/mt21c/Retardation.html	Retardation	Retardation
+mt-motivesection	PU	https://musictheory.pugetsound.edu/mt21c/MotiveSection.html	Motive	Motive
+mt-melodicalteration	PU	https://musictheory.pugetsound.edu/mt21c/MelodicAlteration.html	Melodic Alteration	Melodic Alteration
+mt-fragmentsection	PU	https://musictheory.pugetsound.edu/mt21c/FragmentSection.html	Fragment	Fragment
+mt-phrasesection	PU	https://musictheory.pugetsound.edu/mt21c/PhraseSection.html	Phrase	Phrase
+mt-subphrase	PU	https://musictheory.pugetsound.edu/mt21c/subphrase.html	Subphrase	Subphrase
+mt-aabaform	PU	https://musictheory.pugetsound.edu/mt21c/AABAForm.html	AABA Form	AABA Form
+mt-abacform	PU	https://musictheory.pugetsound.edu/mt21c/ABACForm.html	ABAC Form	ABAC Form
+mt-harmonicallyclosedandopensections	PU	https://musictheory.pugetsound.edu/mt21c/HarmonicallyClosedAndOpenSections.html	Harmonically Closed and Open Sections	Harmonically Closed and Open Sections
+mt-sentencestructure	PU	https://musictheory.pugetsound.edu/mt21c/SentenceStructure.html	The Sentence	The Sentence
+mt-periodform	PU	https://musictheory.pugetsound.edu/mt21c/PeriodForm.html	The Period	The Period
+mt-elision	PU	https://musictheory.pugetsound.edu/mt21c/Elision.html	The Elision	The Elision
+mt-modemixturesection	PU	https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html	Mode Mixture	Mode Mixture
+mt-jazzchordbasics	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordBasics.html	Jazz Chord Basics	Jazz Chord Basics
+mt-howtowritejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToWriteJazzChords.html	How to Write Jazz Chords	How to Write Jazz Chords
+mt-howtoanalyzejazzchords	PU	https://musictheory.pugetsound.edu/mt21c/HowToAnalyzeJazzChords.html	How to Analyze Jazz Chords	How to Analyze Jazz Chords
+mt-jazzchordvoicings	PU	https://musictheory.pugetsound.edu/mt21c/JazzChordVoicings.html	Jazz Chord Voicings	Jazz Chord Voicings
+fl-delay3	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm	Tempo Sync	delay theo nhịp Fruity Delay 3
+fl-verb2	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm	Diffusion	mật độ phản xạ Fruity Reeverb 2
+fl-chorus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Chorus.htm	Depth	độ sâu chorus Fruity Chorus
+fl-flanger	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flanger.htm	Feedback	hồi tiếp flanger Fruity Flanger
+fl-phaser	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Phaser.htm	Stages	tầng phaser Fruity Phaser
+fl-flangus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flangus.htm	Spread	flangus spread Fruity Flangus
+fl-convolver	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Convolver.htm	Impulse	đáp ứng xung Fruity Convolver
+fl-love	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Love%20Philter.htm	Pattern	đồng bộ love philter Fruity Love Philter
+fl-filter	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm	Cutoff	tần số cắt Fruity Filter
+fl-blood	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Blood%20Overdrive.htm	PreAmp	blood overdrive Fruity Blood Overdrive
+fl-fastdist	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Fast%20Dist.htm	Threshold	fast dist Fruity Fast Dist
+fl-waveshaper	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20WaveShaper.htm	Oversample	chống aliasing Fruity WaveShaper
+fl-crusher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Squeeze.htm	Squarize	giảm bit Fruity Squeeze
+fl-clipper	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Soft%20Clipper.htm	Threshold	soft clipping Fruity Soft Clipper
+fl-comp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Compressor.htm	Attack	thời gian attack compressor Fruity Compressor
+fl-maximus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Maximus.htm	Saturation	saturation maximus Maximus
+fl-peak	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Peak%20Controller.htm	Decay	peak controller decay Fruity Peak Controller
+fl-send	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Send.htm	Send	đích gửi tín hiệu Fruity Send
+fl-transient	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Transient%20Processor.htm	Attack	transient processor Transient Processor
+fl-pitcher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Speed	tốc độ sửa giọng Pitcher
+fl-newtone	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Variation	giữ rung giọng Newtone
+fl-vocodex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Vocodex.htm	Carrier	sóng mang vocoder Vocodex
+fl-vocode	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Vocoder.htm	Bands	số dải vocoder Fruity Vocoder
+fl-slicex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Slicex.htm	Regions	vùng cắt slicex Slicex
+fl-slicer	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm	Slice	đưa loop lên piano roll Fruity Slicer
+fl-gross	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm	Time	gross beat time Gross Beat
+fl-wavecandy	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Wave%20Candy.htm	Vectorscope	đọc vectorscope Wave Candy
+fl-tuner	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Tuner.htm	Pitch	so dây bằng tuner Tuner
+fl-stereo	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Stereo%20Enhancer.htm	Phase	độ lệch pha stereo Fruity Stereo Enhancer
+fl-3x	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/3x%20Osc.htm	Detune	detune stereo 3x Osc
+fl-sytrus	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sytrus.htm	Operator	tổng hợp fm Sytrus
+fl-keys	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FL%20Keys.htm	Hardness	độ cứng piano FL Keys
+fl-dx	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm	Modulation	cao độ modulator Fruity DX10
+fl-drum	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Drumaxx.htm	Membrane	màng trống mô hình Drumaxx
+fl-patcher	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Patcher.htm	Map	đường sự kiện patcher Patcher
+fl-midiout	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MIDI%20Out.htm	Port	cổng midi out MIDI Out
+fl-kepler	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Kepler.htm	Chorus	chorus noise Kepler
+fl-flex	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FLEX.htm	Macros	macro flex FLEX
+fl-granulizer	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Granulizer.htm	Grain	khoảng cách hạt Fruity Granulizer
+fl-notebook	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20NoteBook%202.htm	Page	nhật ký phối khí Fruity NoteBook 2
+lm-what-are-these-sounds	Ableton	https://learningmusic.ableton.com/make-beats/what-are-these-sounds.html	sounds	thay bộ tiếng trống kit trống drum kit What are these sounds?
+lm-beat-and-tempo	Ableton	https://learningmusic.ableton.com/make-beats/beat-and-tempo.html	tempo	xung đều phách và tempo nhịp đập đều Beat and tempo
+lm-tempo-and-genre	Ableton	https://learningmusic.ableton.com/make-beats/tempo-and-genre.html	genre	tempo và thể loại thể loại theo bpm tempo and genre Tempo and genre
+lm-backbeats	Ableton	https://learningmusic.ableton.com/make-beats/backbeats.html	backbeat	backbeat vỗ phách hai bốn clap phách nào Backbeats
+lm-bars	Ableton	https://learningmusic.ableton.com/make-beats/bars.html	bars	đếm ô nhịp ranh giới ô nhịp đếm bar Bars
+lm-rock-and-house	Ableton	https://learningmusic.ableton.com/make-beats/rock-and-house.html	house	rock và house house và rock rock and house Rock and house
+lm-make-patterns-with-pitch	Ableton	https://learningmusic.ableton.com/notes-and-scales/make-patterns-with-pitch.html	pitches	tiết tấu và cao độ mẫu cao độ pattern cao độ Make patterns with pitch
+lm-adding-more-notes	Ableton	https://learningmusic.ableton.com/notes-and-scales/adding-more-notes.html	chromatic	chromatic scale thang âm sắc nửa cung liên tiếp Adding more notes
+lm-make-basslines	Ableton	https://learningmusic.ableton.com/make-basslines/make-basslines.html	basslines	vai trò bassline viết bè trầm make basslines Make basslines
+lm-around-the-world	Ableton	https://learningmusic.ableton.com/make-basslines/around-the-world.html	bassline	around the world bass hình bậc thang bass gợi hợp âm Around the World
+lm-oblivion	Ableton	https://learningmusic.ableton.com/make-basslines/oblivion.html	bassline	oblivion bass rải hợp âm arpeggio bass Oblivion
+lm-make-melodies	Ableton	https://learningmusic.ableton.com/make-melodies/make-melodies.html	melodies	viết giai điệu đơn tạo câu melody make melodies Make melodies
+lm-ride-variations	Ableton	https://learningmusic.ableton.com/make-melodies/ride-variations.html	kick	dịch cả giai điệu lệch một phách ride variations Ride variations
+lm-modes	Ableton	https://learningmusic.ableton.com/advanced-topics/modes.html	modes	điệu thức modes dorian Modes
+lm-pentatonic	Ableton	https://learningmusic.ableton.com/advanced-topics/pentatonic.html	pentatonic	ngũ cung pentatonic thang năm âm Pentatonic
+lm-whole-tone	Ableton	https://learningmusic.ableton.com/advanced-topics/whole-tone.html	whole tone	whole tone toàn cung thang sáu âm đều Whole tone
+lm-octatonic	Ableton	https://learningmusic.ableton.com/advanced-topics/octatonic.html	octatonic	octatonic thang tám âm thang giảm Octatonic
+lm-pelog	Ableton	https://learningmusic.ableton.com/advanced-topics/pelog.html	pelog	pelog gamelan và cao độ Pelog
+lm-19-tone	Ableton	https://learningmusic.ableton.com/advanced-topics/19-tone.html	octave	19-tone chia quãng tám 19 edo 19-tone
+unsw-wave	UNSW Sydney	https://newt.phys.unsw.edu.au/jw/strings.html	Travelling waves and standing waves	sóng dừng trên dây dây rung sóng đứng standing wave standing waves
+unsw-stiff	UNSW Sydney	https://newt.phys.unsw.edu.au/jw/harmonics.html	harmonic series	inharmonicity bồi âm dây đàn độ cứng dây bồi âm lệch lệch bội nguyên
+sc-comb	SuperCollider	https://doc.sccode.org/Classes/CombN.html	decaytime	CombN comb filter decay decaytime lọc răng lược
+sc-pan	SuperCollider	https://doc.sccode.org/Classes/Pan2.html	equal power	Pan2 equal power pan pan công suất không đổi pan đẳng công suất
+cs-port	Csound	https://csound.com/docs/manual/port.html	half-time	Csound port port opcode half-time port ihtim
+fl-edison	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Edison.htm	Recording Options	Edison thu trong Edison thu bằng Edison
+fl-harmless	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmless.htm	harmonic mask	Harmless harmonic mask mặt nạ họa âm
+fl-harmor	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Harmor.htm	Image Resynthesis	Harmor Harmor IMG image resynthesis
+fl-plucked	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Plucked!.htm	Decay knob	Plucked Plucked FL Plucked Gate
+fl-boobass	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/BooBass.htm	Treble	BooBass Boo Bass
+fl-formula	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Formula%20Controller.htm	Formula ctrl - Out	Formula Controller Fruity Formula Controller formula ctrl
+fl-surface	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Control%20Surface.htm	XY	Control Surface surface XY
+fl-sakura	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sakura.htm	Click/Noise	Sakura Sakura Exciter
+fl-sawer	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sawer.htm	SYNC FREQ	Sawer Sawer Sync
+fl-morphine	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Morphine.htm	BREAKPOINT EDITOR	Morphine Morphine Spectrum
+fl-gms	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/GMS.htm	RETRIG	GMS Groove Machine Synth
+fl-minisynth	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MiniSynth.htm	Pulse	MiniSynth Mini Synth
+fl-render	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/fformats_save_export.htm	Total Time	xuất WAV export wav xuất mp3 render wav xuất cả bài xuất tệp âm thanh render toàn bài
+fl-riff	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_riff.htm	Note Progression	Riff Machine Work on existing score
+fl-chopper	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_chp.htm	Time Multiplier	Chopper Time Multiplier Chop tool
+fl-arp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_arpeggiate.htm	Range pattern	Arpeggiator Range pattern Piano roll Arpeggiator
+fl-flam	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flam.htm	Before	Flam tool Flam Piano roll Flam
+fl-claw	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_claw.htm	Trash every	Claw Machine Trash every Time distortion
+fl-pr-limit	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_limit.htm	Limit selector	Limit tool Limit selector Key limiter Piano roll Limit
+fl-flip	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_flip.htm	Flip Horizontally	Flip Horizontally Flip Vertically Flip tool Preserve Start Times
+fl-random	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_random.htm	Seed	Randomizer Piano roll Randomize Pattern Seed Levels Seed
+fl-levels	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_scale.htm	Multiply	Scale Levels Scale Level Piano roll Multiply
+fl-pr-lfo	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_lfo.htm	Range	LFO tool Piano roll LFO Event Editor LFO
+fl-pr-scale	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Snap incoming MIDI	Snap to scale Snap incoming MIDI Snap PR notes Snap PR notes to scale
+fl-stamp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Chord Stamp	Chord Stamp Automatic chord Top down chord
+fl-articulate	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm	Articulate	Articulate Quick legato Piano roll legato
+mt-pitch	PU	https://musictheory.pugetsound.edu/mt21c/Pitch.html	Pitch	Pitch
+mt-notation	PU	https://musictheory.pugetsound.edu/mt21c/Notation.html	Notation	Notation
+mt-octaveregisters	PU	https://musictheory.pugetsound.edu/mt21c/OctaveRegisters.html	Octave Registers	Octave Registers
+mt-accidentals	PU	https://musictheory.pugetsound.edu/mt21c/Accidentals.html	Accidentals	Accidentals
+mt-enharmonicnotes	PU	https://musictheory.pugetsound.edu/mt21c/EnharmonicNotes.html	Enharmonic Notes	Enharmonic Notes
+mt-halfstepsandwholesteps	PU	https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html	Half Steps and Whole Steps	Half Steps and Whole Steps
+mt-majorkeysignatures	PU	https://musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html	Major Key Signatures	Major Key Signatures
+mt-minorkeysignatures	PU	https://musictheory.pugetsound.edu/mt21c/MinorKeySignatures.html	Minor Key Signatures	Minor Key Signatures
+mt-scaledegreenames	PU	https://musictheory.pugetsound.edu/mt21c/ScaleDegreeNames.html	Scale Degree Names	Scale Degree Names
+mt-analyzingchords	PU	https://musictheory.pugetsound.edu/mt21c/AnalyzingChords.html	Analyzing Chords	Analyzing Chords
+mt-romannumeralchordsymbols	PU	https://musictheory.pugetsound.edu/mt21c/RomanNumeralChordSymbols.html	Roman Numeral Chord Symbols	Roman Numeral Chord Symbols
+mt-romannumeralsofdiatonicseventhchords	PU	https://musictheory.pugetsound.edu/mt21c/RomanNumeralsOfDiatonicSeventhChords.html	Roman Numerals of Diatonic Seventh Chords	Roman Numerals of Diatonic Seventh Chords
+fl-import	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_midi.htm	Blend with Existing Data	import midi import file mid nhập midi nhập nốt midi nhập tệp mid blend with existing data which tracks to import
+fl-cc-import	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_midiimport.htm	Realign events	nhập cc import cc import midi cc cc64 realign events nhập pedal
+fl-event	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_eventeditor.htm	Turn into Automation Clip	event editor event automation turn into automation clip edit events tự động hóa theo pattern
+fl-external	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_linking.htm	Per-Project Links	link to controller per-project links global links gán núm midi liên kết núm midi gán fader
+fl-folders	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm	Browser extra search folders	browser extra search folders thư mục sample thêm thư mục vào browser thư mục tìm kiếm thư mục âm thanh
+fl-map	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_internal.htm	Mapping formula	mapping formula inverted mapping inverted log scale đảo chiều núm đảo hướng điều khiển
+aud-noise-reduction	Audacity	https://manual.audacityteam.org/man/noise_reduction.html	Get Noise Profile	noise reduction noise profile mẫu nhiễu giảm tiếng quạt mẫu tiếng ồn giảm nhiễu nền
+aud-noise-gate	Audacity	https://manual.audacityteam.org/man/noise_gate.html	Hold	noise gate gate threshold hold của gate gate cắt đuôi đóng gate
+aud-notch-filter	Audacity	https://manual.audacityteam.org/man/notch_filter.html	Q factor	notch filter lọc notch bộ lọc khấc q factor tiếng ù một tần số
+aud-filter-curve-eq	Audacity	https://manual.audacityteam.org/man/filter_curve_eq.html	Draw EQ Filter Curves	filter curve eq filter curve điểm trên đường eq điểm điều khiển eq
+aud-reverb	Audacity	https://manual.audacityteam.org/man/reverb.html	Pre-delay	pre-delay predelay pre delay độ trễ của vang reverberance
+aud-auto-duck	Audacity	https://manual.audacityteam.org/man/auto_duck.html	control track	auto duck auto ducking control track nhạc tự nhỏ nhạc nền nhỏ đi
+aud-adjustable-fade	Audacity	https://manual.audacityteam.org/man/adjustable_fade.html	Mid-fade Adjust	adjustable fade mid fade adjust mid-fade adjust đường cong fade
+aud-crossfade-tracks	Audacity	https://manual.audacityteam.org/man/crossfade_tracks.html	Constant Power 1	crossfade tracks constant gain constant power chuyển mượt hai track
+aud-loudness-normalization	Audacity	https://manual.audacityteam.org/man/loudness_normalization.html	Normalize stereo channels independently	loudness normalization normalize stereo channels independently chuẩn hóa lufs chuẩn hóa độ lớn
+aud-limiter	Audacity	https://manual.audacityteam.org/man/limiter.html	Make-up target	make-up target make up target audacity limiter limiter của audacity ngưỡng limiter trần đầu ra
+aud-amplify	Audacity	https://manual.audacityteam.org/man/amplify.html	New Peak Amplitude	amplify new peak amplitude allow clipping đỉnh sau khi tăng
+aud-compressor	Audacity	https://manual.audacityteam.org/man/compressor.html	Ratio	audacity compressor compressor của audacity đồ thị nén compression curve tỉ lệ nén tỷ lệ nén
+lm-make-beats	Ableton	https://learningmusic.ableton.com/make-beats/make-beats.html	grid boxes	lưới trống bật tắt từng ô ô trên lưới drum grid Make beats
+lm-we-will-rock-you	Ableton	https://learningmusic.ableton.com/make-beats/we-will-rock-you.html	body percussion	bộ gõ cơ thể gõ bằng cơ thể body percussion dậm chân vỗ tay We Will Rock You
+lm-single-ladies	Ableton	https://learningmusic.ableton.com/make-beats/single-ladies.html	offbeat	snare giữa hai phách clap giữ nhịp snare offbeat snare lệch phách Single Ladies
+lm-notes-and-scales	Ableton	https://learningmusic.ableton.com/notes-and-scales/notes-and-scales.html	Explore pitch	nốt cao thấp nghe cao thấp phân biệt cao độ explore pitch Explore pitch
+lm-get-up-stand-up	Ableton	https://learningmusic.ableton.com/chords/get-up-stand-up.html	skank rhythm	skank rhythm đệm reggae reggae offbeat nhịp skank Get Up, Stand Up
+lm-mary-had-a-little-lamb	Ableton	https://learningmusic.ableton.com/chords/mary-had-a-little-lamb.html	passing tones	hợp âm đệm cho giai điệu đệm cho giai điệu hòa âm cho giai điệu đặt hợp âm cho melody Mary Had a Little Lamb
+lm-good-life	Ableton	https://learningmusic.ableton.com/make-basslines/good-life.html	intricate rhythm	bass ngắn trong techno bass ngắn và kick bass techno kick đều bass Good Life
+lm-sleng-teng	Ableton	https://learningmusic.ableton.com/make-basslines/sleng-teng.html	three repeated patterns	bass cuối trong dancehall bass dancehall dancehall bass biến tấu bass cuối vòng Under Mi Sleng Teng
+lm-never-tell-you	Ableton	https://learningmusic.ableton.com/make-basslines/never-tell-you.html	empty space	bass dub techno dub techno bass khoảng trống cho bass bass thưa Never Tell You
+lm-love-will-tear-us-apart	Ableton	https://learningmusic.ableton.com/make-melodies/love-will-tear-us-apart.html	stepwise	bước liền và bước nhảy liền bậc và bước nhảy bước nhảy giai điệu steps and leaps Love Will Tear Us Apart
+lm-tour-de-france	Ableton	https://learningmusic.ableton.com/make-melodies/tour-de-france.html	question and answer	câu hỏi đáp bằng nốt cuối hỏi đáp giai điệu hỏi đáp bằng nốt câu đáp giai điệu Tour de France
+lm-praxis	Ableton	https://learningmusic.ableton.com/make-melodies/praxis.html	rhythmic	nhóm nốt lệch phách nhóm ba trên lưới bốn mẫu lặp trượt phách lặp lệch phách Praxis
+lm-ride	Ableton	https://learningmusic.ableton.com/make-melodies/ride.html	minimal techno	minimal techno techno tối giản đổi màu tiếng khi lặp biến đổi âm sắc chậm Ride
+lm-song-structure	Ableton	https://learningmusic.ableton.com/song-structure/song-structure.html	arranging	từ một loop thành bài loop thành bài phát triển vòng lặp từ pattern thành bài sắp xếp các đoạn Play with song structures
+lm-bury-it	Ableton	https://learningmusic.ableton.com/song-structure/bury-it.html	synthpop	hai điệp khúc synthpop điệp khúc lặp lại điệp khúc trở lại so hai điệp khúc Bury It
+lm-award-tour	Ableton	https://learningmusic.ableton.com/song-structure/award-tour.html	hooks	verse và hook hook hip hop hook trong hip hop đoạn rap và hook Award Tour
+lm-ni-ten-ichi-ryu	Ableton	https://learningmusic.ableton.com/song-structure/ni-ten-ichi-ryu.html	textural density	mật độ trống chia đoạn bằng mật độ bố cục drum and bass mật độ tiết tấu Ni - Ten - Ichi - Ryu
+lm-mommy-whats-a-record	Ableton	https://learningmusic.ableton.com/advanced-topics/mommy-whats-a-record.html	parallel progressions	dịch song song hợp âm hợp âm song song parallel progressions dịch nguyên khối hợp âm Mommy What's a Record
+ff-q-dynamic	FabFilter	https://www.fabfilter.com/help/pro-q/using/dynamic-eq	Dynamic Range	dynamic eq eq động dynamic range khi giọng gắt lúc giọng gắt Pro-Q 4 · Dynamic EQ
+ff-q-spectral	FabFilter	https://www.fabfilter.com/help/pro-q/using/spectral-dynamics	Spectral dynamics	spectral dynamics spectral mode động theo phổ nén cả dải Pro-Q 4 · Spectral Dynamics
+ff-q-solo	FabFilter	https://www.fabfilter.com/help/pro-q/using/solo	headphones icon	band solo solo tai nghe nghe riêng dải Pro-Q 4 · Solo
+ff-q-piano	FabFilter	https://www.fabfilter.com/help/pro-q/using/pianodisplay	Piano Display	piano display bàn phím piano bàn phím đàn trục tần số Pro-Q 4 · Piano display
+ff-q-stereo	FabFilter	https://www.fabfilter.com/help/pro-q/using/stereo	split button	split tách band trái phải left right mid side Pro-Q 4 · Stereo options
+ff-q-phase	FabFilter	https://www.fabfilter.com/help/pro-q/using/processingmode	Linear Phase	linear phase natural phase zero latency pre ringing pha tuyến tính Pro-Q 4 · Processing mode
+ff-q-analyzer	FabFilter	https://www.fabfilter.com/help/pro-q/using/analyzer	Resolution	resolution độ phân giải analyzer nhìn nốt trầm Pro-Q 4 · Spectrum analyzer
+ff-q-match	FabFilter	https://www.fabfilter.com/help/pro-q/using/eqmatch	EQ Match	eq match khớp phổ so phổ tham chiếu Pro-Q 4 · EQ Match
+ff-q-grab	FabFilter	https://www.fabfilter.com/help/pro-q/using/spectrumgrab	Spectrum Grab	spectrum grab kéo đỉnh phổ bắt đỉnh phổ Pro-Q 4 · Spectrum Grab
+ff-c-range	FabFilter	https://www.fabfilter.com/help/pro-c/using/dynamicscontrols	Range	range giới hạn số db mức nén tối đa giới hạn độ nén Pro-C 3 · Dynamics controls
+ff-c-attack	FabFilter	https://www.fabfilter.com/help/pro-c/using/timecontrols	Attack	attack đầu tiếng giữ đầu trống đầu snare Pro-C 3 · Time controls
+ff-c-sidechain	FabFilter	https://www.fabfilter.com/help/pro-c/using/sidechainsection	side chain filtering	sidechain side chain lọc bass tín hiệu điều khiển Pro-C 3 · Side chain section
+ff-c-display	FabFilter	https://www.fabfilter.com/help/pro-c/using/displays	knee display	knee display đồ thị knee đường cong nén hiển thị knee Pro-C 3 · Displays and metering
+ff-c-bypass	FabFilter	https://www.fabfilter.com/help/pro-c/using/outputoptions	Bypass	global bypass bypass bỏ qua xử lý so trước sau Pro-C 3 · Input and output options
+ff-l-workflow	FabFilter	https://www.fabfilter.com/help/pro-l/using/recommendedworkflow	Lock Output	lock output khóa đầu ra đổi preset đổi thiết lập sẵn Pro-L 2 · Recommended workflow
+ff-l-linking	FabFilter	https://www.fabfilter.com/help/pro-l/using/advancedsettings	Channel Linking	channel linking liên kết kênh stereo link đỉnh lệch Pro-L 2 · Advanced settings
+ff-l-truepeak	FabFilter	https://www.fabfilter.com/help/pro-l/using/truepeaklimiting	inter-sample peaks	true peak đỉnh giữa các mẫu đỉnh liên mẫu inter sample Pro-L 2 · True peak limiting
+ff-l-meter	FabFilter	https://www.fabfilter.com/help/pro-l/using/metering	gain change	gain change đồng hồ giảm đồng hồ pro l mức đầu ra Pro-L 2 · Metering
+ff-l-loudness	FabFilter	https://www.fabfilter.com/help/pro-l/using/loudnessmetering	Integrated	integrated short term momentary đo loudness lufs Pro-L 2 · Loudness metering
+ff-l-oversampling	FabFilter	https://www.fabfilter.com/help/pro-l/using/oversampling	aliasing	oversampling aliasing lấy mẫu vượt lấy mẫu cao Pro-L 2 · Oversampling
+ff-l-dither	FabFilter	https://www.fabfilter.com/help/pro-l/using/dithering	Dithering	dither dithering noise shaping 16 bit giảm độ sâu bit Pro-L 2 · Dithering and noise shaping
+ff-l-unity	FabFilter	https://www.fabfilter.com/help/pro-l/using/outputoptions	Unity Gain	unity gain bù gain nghe tác động limiter so mức limiter Pro-L 2 · Input and output options
+ff-ds-trigger	FabFilter	https://www.fabfilter.com/help/pro-ds/using/basiccontrols	Audition Triggering	audition triggering nghe riêng âm xì tín hiệu kích hoạt âm xì Pro-DS · Basic controls
+ff-ds-split	FabFilter	https://www.fabfilter.com/help/pro-ds/using/advancedcontrols	Split Band	split band full band wide band nén toàn dải giảm dải cao Pro-DS · Advanced controls
+ff-ds-reduction	FabFilter	https://www.fabfilter.com/help/pro-ds/using/metering	highlighted parts	màu xanh đồng hồ hiển thị metering vùng sáng Pro-DS · Metering
+ff-r-ducking	FabFilter	https://www.fabfilter.com/help/pro-r/using/maincontrols	Ducking	ducking khi có giọng vang lùi né giọng Pro-R 2 · Main controls
+ff-r-decay	FabFilter	https://www.fabfilter.com/help/pro-r/using/decayrateEQ	Decay Rate EQ	decay rate eq thời gian vang theo tần số đuôi vang trầm tắt nhanh hơn Pro-R 2 · Decay Rate EQ
+ff-r-post	FabFilter	https://www.fabfilter.com/help/pro-r/using/postEQ	Post EQ	post eq lọc đuôi vang màu tiếng vang eq sau reverb Pro-R 2 · Post EQ
+ff-r-ir	FabFilter	https://www.fabfilter.com/help/pro-r/using/irimport	impulse response	impulse response nạp ir nhập ir mô phỏng phòng ir import Pro-R 2 · Impulse response import
+ff-mb-time	FabFilter	https://www.fabfilter.com/help/pro-mb/using/basicbandcontrols	Attack	attack phần trăm tốc độ nén thời gian attack Pro-MB · Basic band controls
+ff-mb-free	FabFilter	https://www.fabfilter.com/help/pro-mb/using/expertbandcontrols	Band/Free	free band free kích hoạt dải khác dải dò tách vùng dò Pro-MB · Expert band controls
+ff-mb-phase	FabFilter	https://www.fabfilter.com/help/pro-mb/using/processingmode	Dynamic Phase	dynamic phase minimum phase pha động pha tối thiểu Pro-MB · Processing mode
+mic-pop	Shure	https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals	pop filter	pop filter màng lọc âm bật tiếng bụp phụ âm bật hơi âm bật p màng chắn hơi thu giọng microphone
+mic-proximity	Shure	https://www.shure.com/en-US/insights/microphone-choice-and-placement-secrets-for-recording	proximity effect	hiệu ứng gần hiệu ứng cận âm proximity effect hát sát micro hát sát mic thu sát mic thu sát micro micro cardioid thu giọng microphone
+mic-angle	Shure	https://www.shure.com/en-US/insights/three-reasons-why-mic-placement-matters	angle of maximum rejection	góc triệt góc ít nhạy hướng ít nhạy lọt tiếng nhạc cụ lọt tiếng vào mic angle of maximum rejection thu giọng microphone
+fl-autosave	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm	Backup (Autosave)	tự lưu autosave auto save backup sao lưu tự động khôi phục dự án revert to last autosave File Settings
+fl-template	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm	Save as template	lưu dự án mẫu dự án mẫu template save as template new from template mẫu dự án File
+fl-missing-media	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_files.htm	Recovering missing files	thiếu sample mất sample mất file âm thanh missing samples missing audio files kênh chuyển màu đỏ sample bị mất Missing audio files
+fl-project-data	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm	Store relative to the project file	project data folder thư mục dữ liệu data folder location store relative thư mục dự án Project Data Folder
+fl-plugin-scan	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm	Verify plugins	plugin manager verify plugins find installed plugins cài vst không thấy plugin quét plugin quét vst manage plugins Plugin Manager
+fl-history	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_edit.htm	edit history	hoàn tác undo edit history lịch sử chỉnh sửa lịch sử thao tác quay lại nhiều bước Edit
+fl-scaling	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_general.htm	Main GUI Scaling	gui scaling tỉ lệ giao diện tỷ lệ giao diện nút quá nhỏ nút của fl phóng to giao diện chữ quá nhỏ General Settings
+fl-underrun	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/app_opt.htm	Underruns only matter during real-time playback	underrun underruns phát bị giật fl bị giật giật khi phát rè khi phát nổ lách tách Performance
+fl-search	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/browser.htm	Type to filter	type to filter lọc sample lọc khi gõ tìm sample theo tên gõ trong browser find previous Browser
+fl-project-picker	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_view.htm	Project picker	project picker ctrl f8 clip dùng kênh clip dùng channel kênh nào trong pattern View
+fl-clone	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Clone selected	clone selected nhân đôi kênh nhân bản kênh sao chép kênh clone channel Channel Rack
+fl-idle	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_tools.htm	Switch smart disable for all plugins	smart disable plugin nghỉ tắt plugin nhàn rỗi giảm tải cpu plugin khi không dùng Tools
+fl-note-link	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Keyboard%20Controller.htm	Link assignment	fruity keyboard controller keyboard controller lực đánh điều khiển velocity điều khiển nốt điều khiển núm Fruity Keyboard Controller
+fl-xy	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20X-Y%20Controller.htm	Speed knob	fruity x y controller x y controller núm spd tốc độ điểm xy xy controller Fruity X-Y Controller
+fl-score-log	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm	Dump score log to selected pattern	score log score logger quên bấm record quên ghi midi quên nhấn record lấy lại nốt quên bật record quên thu midi Score Logger
+fl-record-move	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_automation.htm	Recording automation filter	recording automation filter automation recording filter ghi chuyển động thu automation ghi automation ghi thao tác núm ghi thao tác chuột Mouse and Controller Recording
+fl-init	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm	Initialized controls	initialized controls init song giá trị khởi tạo xóa automation xoá automation núm vẫn nhảy núm tự trở về Automation Clips
+fl-unique	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm	Make unique as sample	make unique unique as sample sửa riêng tệp nhân bản cả tệp tách riêng sample Audio Clips
+fl-performance	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_performance.htm	One Clip can play per track	performance mode kích clip kích hai clip trình diễn clip trigger clip Performance Mode
+fl-sync	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm	Send master sync	send master sync master sync đồng bộ lệnh chạy đồng bộ máy trống đồng bộ transport máy trống midi ngoài MIDI Output
+fl-count-in	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_options.htm	Recording precount	recording precount recording countdown đếm trước đếm ngược count in precount Options
+fl-typing	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm	Typing keyboard to piano	typing keyboard typing to piano phím tắt lại phát phím tắt phát nốt bàn phím máy tính phím chữ phát nốt Keyboard shortcuts
+fl-instrument-track	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_workflow.htm	Instrument track	instrument track thả nhạc cụ liên kết nhạc cụ instrument audio track đầu track playlist Playlist track headers
+fl-record-track	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_audio.htm	Audio track	thu micro thu mic audio track ghi âm trực tiếp ghi âm vào playlist thu vào playlist ghi âm qua mixer Recording into the Playlist
+fl-paint	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Paint mode	paint mode vẽ nhiều clip vẽ liên tiếp rải clip vẽ lặp draw mode Playlist
+live-pool-extract	Ableton	https://www.ableton.com/en/manual/using-grooves/	Extract Groove command	extract groove trích groove lấy groove Using Grooves
+live-pool-commit	Ableton	https://www.ableton.com/en/manual/using-grooves/	Commit Groove Button	commit groove commit grooves ghi groove Using Grooves
+live-pool-voice	Ableton	https://www.ableton.com/en/manual/using-grooves/	Grooving a Single Voice	groove riêng snare tách snare groove riêng một bè extract chain Using Grooves
+live-pool-velocity	Ableton	https://www.ableton.com/en/manual/using-grooves/	at negative values	groove velocity velocity âm đảo lực nhấn đảo nhấn Using Grooves
+live-launch-mode	Ableton	https://www.ableton.com/en/manual/launching-clips/	The Launch Mode chooser	launch mode gate và toggle thả phím dừng clip Launching Clips
+live-launch-legato	Ableton	https://www.ableton.com/en/manual/launching-clips/	Legato Mode Switch	legato mode legato clip đổi clip giữa ô Launching Clips
+live-launch-grid	Ableton	https://www.ableton.com/en/manual/launching-clips/	Clip Quantization chooser	clip quantization launch quantization clip vào muộn Launching Clips
+live-launch-chain	Ableton	https://www.ableton.com/en/manual/launching-clips/	Chance A and Chance B	follow action follow actions chance a chance b Launching Clips
+live-midi-chop	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Pattern toggles	chop midi chop transformation pattern toggles chop gaps MIDI Tools
+live-midi-connect	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Connect Transformation	connect transformation connect midi connect density MIDI Tools
+live-midi-gliss	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	Glissando Transformation	glissando transformation glissando mpe mpe glissando glissando start MIDI Tools
+live-midi-permute	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Recombine MIDI Tool	recombine recombine pitch recombine mirror MIDI Tools
+omt-cantus	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/cantusFirmus.html	a single climax	cantus firmus đỉnh giai điệu đỉnh cao độ đỉnh của giai điệu Composing a cantus firmus
+omt-voices	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/firstSpecies.html	Avoid voice crossing	đối âm loại một đối âm loại 1 đối âm 1 1 bè giao nhau first species Composing a first-species counterpoint
+omt-weak	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/secondSpecies.html	Any weak-beat dissonance	đối âm loại hai đối âm loại 2 second species đối âm 2 1 Composing a second-species counterpoint
+omt-four	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/thirdSpecies.html	dissonances in third species	đối âm loại ba đối âm loại 3 third species đối âm 4 1 Composing a third-species counterpoint
+omt-sync	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/fourthSpecies.html	The suspension	đối âm loại bốn đối âm loại 4 fourth species đối âm trì hoãn Composing a fourth-species counterpoint
+omt-hybrid	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/hybridThemes.html	Hybrid 1	chủ đề lai hybrid theme hybrid 1 dạng lai thứ nhất Hybrid themes
+omt-compound-period	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/compoundPeriod.html	16-bar period	compound period chu kỳ kép period kép cặp câu kép Compound period
+omt-compound-sentence	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/compoundSentence.html	compound basic idea	compound sentence sentence kép câu phức 16 ô câu phát triển kép Compound Sentence
+omt-ternary	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/smallTernary.html	contrasting middle	small ternary ba đoạn nhỏ hình thức ba đoạn đơn tái hiện chủ đề The Small Ternary
+omt-binary	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/smallBinary.html	Small binaries have two parts	small binary hai đoạn nhỏ hình thức hai đoạn đơn dạng hai đoạn không tái hiện The small binary
+omt-prefix	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/externalExpansions.html	Prefix	external expansion mở rộng bên ngoài tiền tố âm nhạc hậu tố âm nhạc External Expansions
+omt-internal	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/internalExpansions.html	motivic repetition	internal expansion mở rộng bên trong nới dài câu lặp trong câu Internal Expansions
+omt-lyric	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/analyzingPoetry.html	meter, tone, imagery	hình ảnh trong lời ý chính của lời liên kết lời ca thống nhất lời phân tích thơ Analyzing poetry
+omt-three-two	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/syncopation.html	Fake triplets	3 3 2 fake triplets liên ba giả ba ba hai Syncopation in pop/rock music
+omt-doo-wop	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-dooWop.html	rock ballads	doo wop ballad thập niên 50 ballad những năm 50 The "50s doo-wop" progression
+omt-puff	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-puff.html	opening of phrases	puff progression vòng puff hợp âm mở câu pop kiểu puff The "Puff" progression
+omt-lament	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-lament.html	ground bass	lament bass vòng lament đường bass than thở ground bass tiến trình lament The lament progression
+omt-relative	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-fifths.html	relative major	vòng quãng năm thứ thứ sang trưởng tương đối vòng pop rock thứ quãng năm trong pop Circle-of-fifths progression, minor mode
+omt-plagal	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockHarmony-plagal.html	Double-plagal progression	double plagal plagal kép kết biến cách kép hai lần biến cách Plagal progressions
+omt-srdc	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockForm-containers	Four-part	srdc bốn câu pop bốn câu trong pop statement response departure Form in pop/rock music – Formal containers and module structures
+omt-bridge	Hybrid Pedagogy Publishing	https://openmusictheory.github.io/popRockForm-functions	Bridge function	bridge pop bridge trong pop đoạn bridge phần bridge bridge và chorus cầu nối trong pop Form in pop/rock music – Formal functions
+sos-room	Sound On Sound	https://www.soundonsound.com/techniques/recording-vocals	Mood & Feedback	mood feedback không khí buổi thu thoải mái khi thu căng thẳng khi thu tâm lý khi thu không khí phòng thu Recording Vocals · Mood & Feedback
+sos-consonant	Sound On Sound	https://www.soundonsound.com/techniques/vocal-comping-editing	Stop In The Name Of Consonants	ghép phụ âm cắt trước phụ âm nối trước phụ âm comp phụ âm phụ âm khi ghép mất phụ âm đứt đầu chữ Vocal Comping & Editing · Stop In The Name Of Consonants
+sos-spill	Sound On Sound	https://www.soundonsound.com/techniques/tracking-vocals-without-headphones	Spill Versus Sonics	lọt nhạc loa nhạc loa lọt nhạc nền lọt thu không tai nghe thu không dùng tai nghe thu bằng loa ngoài rò nhạc nền Tracking Vocals Without Headphones · Spill Versus Sonics
+sos-comp	Sound On Sound	https://www.soundonsound.com/techniques/vocal-recording-production-masterclass	Comping & Tidying Up Your Vocal Takes	ghép câu hát ghép các câu hát ghép lượt hát chọn câu hát chọn take vocal chọn take hát comping vocal vocal comping ghép nhiều take Vocal Recording & Production Masterclass · Comping & Tidying Up Your Vocal Takes
+sos-punch	Sound On Sound	https://www.soundonsound.com/techniques/recording-vocals-computer	monitoring of effects while recording	hát chèn thu chèn một câu thu đè một câu thu vá một câu thu vá vocal punch in vocal vocal punch in điểm thu chèn Recording Vocals on a Computer
+sos-stand	Sound On Sound	https://www.soundonsound.com/techniques/capturing-good-vocal-performance	reflect the voice away	giá lời hát giá để lời tờ lời hát bản lời trước mic vừa hát vừa đọc giấy lời bài hát đọc lời khi thu Capturing A Good Vocal Performance
+sos-cue	Sound On Sound	https://www.soundonsound.com/sound-advice/q-how-can-improve-my-vocal-recordings	monitor mix while recording	giọng trong tai nghe giọng quá nhỏ trong tai tỷ lệ giọng và nhạc trong tai giọng chìm trong tai nhạc lấn trong tai mix tai nghe cho ca sĩ giọng trong headphone Q. How can I improve my vocal recordings?
+aud-chirp	Audacity	https://manual.audacityteam.org/man/chirp.html	Interpolation	chirp âm quét quét tần số sweep tuyến tính sweep logarithmic quét logarit Chirp · Interpolation
+aud-noise-colour	Audacity	https://manual.audacityteam.org/man/noise.html	Pink noise	nhiễu trắng nhiễu hồng ồn hồng ồn trắng pink noise white noise Noise · Pink noise
+aud-tone-colour	Audacity	https://manual.audacityteam.org/man/tone.html	Waveform	sóng sin và sóng vuông sóng vuông và sóng sin sine và square sin với vuông sóng sin tròn sóng vuông cùng nốt âm vuông và âm sin Tone · Waveform
+aud-tremolo	Audacity	https://manual.audacityteam.org/man/tremolo.html	Frequency (Hz)	tremolo rung âm lượng nhấp nhô âm lượng rung mức âm âm lượng lên xuống đều Tremolo · Frequency (Hz)
+aud-reverse	Audacity	https://manual.audacityteam.org/man/reverse.html	end of the audio	reverse audio đảo ngược âm thanh đảo chiều âm thanh tiếng phát ngược tiếng trống ngược phát ngược tiếng đảo ngược tiếng Reverse · end of the audio
+aud-echo-gap	Audacity	https://manual.audacityteam.org/man/echo.html	Delay time (seconds)	echo trong audacity echo của audacity tiếng vọng lặp khoảng cách tiếng vọng độ trễ tiếng vọng khoảng lặp echo nhịp lặp echo Echo · Delay time (seconds)
+aud-wah	Audacity	https://manual.audacityteam.org/man/wahwah.html	moving band-pass filter	wahwah wah wah lọc wah tiếng wah lắc bộ lọc quét bộ lọc wah Wahwah · moving band-pass filter
+aud-hard-clip	Audacity	https://manual.audacityteam.org/man/distortion.html	Hard Clipping	hard clipping cắt đỉnh cứng xén đỉnh cứng méo cắt đỉnh hard clip trong audacity đỉnh bị xén ngang Distortion · Hard Clipping
+aud-speed-pitch	Audacity	https://manual.audacityteam.org/man/change_speed.html	Speed Multiplier	change speed and pitch đổi tốc độ và cao độ tăng tốc tăng tông tăng tốc đổi tông đổi tốc độ băng tốc độ phát gốc đổi tốc độ kiểu băng Change Speed and Pitch · Speed Multiplier
+unsw-beats	UNSW Sydney	https://www.animations.physics.unsw.edu.au/jw/beats.htm	beat frequency	phách giao thoa nhịp đập giao thoa hai tần số gần nhau hai nốt gần bằng nhau hai âm lệch nhau interference beats acoustic beats phách âm học Beats · Physclips · beat frequency
+live-midi-arp	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Rate and Gate controls	arpeggiate midi arpeggiate transformation arpeggiate gate khi rải hợp âm MIDI Tools
+live-midi-lfo	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Target chooser	lfo mpe mpe lfo lfo midi tool pitch bend lên xuống MIDI Tools
+live-midi-ornament	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Flam Position parameter	flam position flam velocity flam trong ableton ornament midi flam snare MIDI Tools
+live-midi-quantize	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Quantize MIDI Tool	quantize amount quantize midi tool căn đuôi nốt midi quantize trong live quantize trong ableton MIDI Tools
+live-midi-span	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Span MIDI Tool	span legato span staccato span trong ableton span midi tool span tenuto MIDI Tools
+live-midi-strum	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Strum MIDI Tool	strum low strum high strum tension tension của strum strum trong ableton MIDI Tools
+live-midi-warp	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Preserve Time Range switch	time warp midi time warp trong ableton preserve time range time warp MIDI Tools
+live-midi-shaper	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Loop parameter below the display	velocity shaper xoay chu kỳ lực đánh rotate và division velocity shaper loop MIDI Tools
+live-midi-rhythm	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Rhythm MIDI Tool	rhythm generator rhythm midi tool steps và density rhythm trong ableton MIDI Tools
+live-midi-seed	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Seed MIDI Tool	seed generator seed midi tool seed trong ableton voices ở seed seed midi MIDI Tools
+live-midi-shape	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Shape Generator	shape generator shape midi tool jitter trong shape shape jitter shape trong ableton MIDI Tools
+live-midi-stacks	Ableton	https://www.ableton.com/en/live-manual/12/midi-tools/	The Chord Root knob	stacks midi stacks trong ableton dùng stacks chord root trong stacks stacks generator MIDI Tools
+mtlab-tonicize	PU	https://musictheory.pugetsound.edu/mt21c/Tonicization.html	Tonicization	Tonicization chủ âm tạm chủ hóa tonicization
+mtlab-apply	PU	https://musictheory.pugetsound.edu/mt21c/WritingSecondaryDominants.html	Writing Secondary Dominants	Writing Secondary Dominants át phụ hợp âm át phụ secondary dominant viết át thứ cấp
+mtlab-irregular	PU	https://musictheory.pugetsound.edu/mt21c/IrregularResoltionsOfSecondaryDominants.html	Irregular Resolutions of Secondary Chords	Irregular Resolutions of Secondary Chords át phụ đi chệch đích giải quyết bất thường át phụ giải lừa irregular resolution
+mtlab-diminished	PU	https://musictheory.pugetsound.edu/mt21c/SecondaryDiminishedChordSection.html	Secondary Diminished Chords	Secondary Diminished Chords hợp âm giảm phụ hợp âm dẫn phụ secondary diminished giảm dẫn vào
+mtlab-naples	PU	https://musictheory.pugetsound.edu/mt21c/NeapolitanIntroduction.html	The Neapolitan Chord	The Neapolitan Chord hợp âm Napoli hợp âm Neapolitan Neapolitan sixth hợp âm bậc hai giáng
+mtlab-sixth	PU	https://musictheory.pugetsound.edu/mt21c/TypesOfAugmentedSixthChords.html	Types of Augmented Sixth Chords	Types of Augmented Sixth Chords hợp âm sáu tăng hợp âm quãng sáu tăng augmented sixth sáu tăng kiểu Ý
+mtlab-descent	PU	https://musictheory.pugetsound.edu/mt21c/DescendingChromaticBassLines.html	Descending Chromatic Bass Lines	Descending Chromatic Bass Lines bass đi xuống từng nửa cung bass cromatic đi xuống bass bán cung đi xuống descending chromatic bass
+mtlab-keys	PU	https://musictheory.pugetsound.edu/mt21c/KeyRelationships.html	Key Relationships	Key Relationships giọng họ hàng gần giọng gần nhau quan hệ giữa các giọng closely related keys
+mtlab-pivot	PU	https://musictheory.pugetsound.edu/mt21c/ModulationsWithDiatonicPivotChords.html	Modulations with Diatonic Pivot Chords	Modulations with Diatonic Pivot Chords hợp âm chung để chuyển giọng hợp âm bản lề diatonic pivot chuyển giọng qua hợp âm chung
+mtlab-newkey	PU	https://musictheory.pugetsound.edu/mt21c/HowToRecognizeAKeyAfterAModulation.html	How to Recognize a Key After a Modulation	How to Recognize a Key After a Modulation nhận ra giọng mới tìm giọng mới sau chuyển điệu xác định giọng sau chuyển giọng recognize a key
+mtlab-direct	PU	https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html	Modulations Without Pivot Chords	Modulations Without Pivot Chords chuyển giọng trực tiếp nhảy thẳng sang giọng khác không dùng hợp âm cầu nối direct modulation
+mtlab-enharmonic	PU	https://musictheory.pugetsound.edu/mt21c/TheFullyDiminishedSeventhAsPivotChord.html	The Fully Diminished Seventh as Pivot Chord	The Fully Diminished Seventh as Pivot Chord chuyển giọng bằng hợp âm bảy giảm bảy giảm đối xứng fully diminished seventh as pivot đổi tên nốt đồng âm
+mtlab-sequence	PU	https://musictheory.pugetsound.edu/mt21c/ExceptionsCreatedBySequences.html	Exceptions Created by Harmonic Sequences	Exceptions Created by Harmonic Sequences chuỗi hòa âm lặp tiến hành theo mô hình harmonic sequence ngoại lệ nối hợp âm
+mtlab-symbols	PU	https://musictheory.pugetsound.edu/mt21c/ChordSymbolSpecifics.html	Chord Symbol Specifics	Chord Symbol Specifics hợp âm 6 và 13 ghi hợp âm 6 ký hiệu hợp âm mở rộng chord symbol specifics C6 và C13
+mtlab-altered	PU	https://musictheory.pugetsound.edu/mt21c/AlteredDominantSeventhChords.html	Altered Dominant Seventh Chords	Altered Dominant Seventh Chords G7alt át biến âm altered dominant hợp âm 7alt
+mtlab-pandiatonic	PU	https://musictheory.pugetsound.edu/mt21c/Pandiatonicism.html	Pandiatonicism	Pandiatonicism pandiatonicism toàn âm giai tự nhiên hòa âm tự do trong gam
+mtlab-fourths	PU	https://musictheory.pugetsound.edu/mt21c/QuintalHarmony.html	Quartal, Quintal, and Secundal Harmony	Quartal, Quintal, and Secundal Harmony chồng quãng bốn chồng quãng năm chồng quãng hai quartal harmony quintal harmony secundal harmony
+mtlab-poly	PU	https://musictheory.pugetsound.edu/mt21c/polychords.html	Polychords	Polychords đồng thời hai hợp âm ba đa hợp âm polychord chồng hai hợp âm
+mtlab-layers	PU	https://musictheory.pugetsound.edu/mt21c/Texture.html	Texture	Texture texture số lớp và chuyển động bề dày bè kết cấu âm nhạc
+mtlab-chorale	PU	https://musictheory.pugetsound.edu/mt21c/ChoraleTexture.html	Chorale Texture	Chorale Texture đệm theo kiểu chorale chorale texture hòa âm từng nốt hát
+mtlab-broken	PU	https://musictheory.pugetsound.edu/mt21c/ArpeggiatedAccompaniments.html	Arpeggiated Accompaniments	Arpeggiated Accompaniments rải hợp âm đệm đệm rải arpeggiated accompaniment rải trên bass
+mtlab-block	PU	https://musictheory.pugetsound.edu/mt21c/BlockChordAccompaniments.html	Block Chord Accompaniments	Block Chord Accompaniments đệm hợp âm theo khối block chord accompaniment tiết tấu một hai và đệm hợp âm khối
+mtlab-offbeat	PU	https://musictheory.pugetsound.edu/mt21c/AfterbeatsOffbeats.html	Afterbeats and Offbeats	Afterbeats and Offbeats afterbeat offbeat hợp âm sau phách đầu đệm giữa phách
+mtlab-clave	PU	https://musictheory.pugetsound.edu/mt21c/ThreeTwoClave.html	The 3–2 Son Clave	The 3–2 Son Clave son clave clave ba hai clave 3 2 clave 2 3
+mtlab-bass	PU	https://musictheory.pugetsound.edu/mt21c/DistinctiveBassLines.html	Distinctive Bass Lines	Distinctive Bass Lines bass riff riff bass đường trầm đặc trưng mô típ bass lặp
+mtlab-changes	PU	https://musictheory.pugetsound.edu/mt21c/StandardChordProgressions.html	Standard Chord Progressions	Standard Chord Progressions turnaround jazz jazz turnaround vòng iii vi ii V vòng ba sáu hai năm turnaround
+mtlab-scales	PU	https://musictheory.pugetsound.edu/mt21c/HowToDetermineChord-ScaleRelationships.html	How to Determine Chord-Scale Relationships	How to Determine Chord-Scale Relationships chọn thang âm theo hợp âm chord scale quan hệ gam và hợp âm chọn gam jazz
+mtlab-bebop	PU	https://musictheory.pugetsound.edu/mt21c/harmonizing-bebop-scale.html	Harmonizing the Bebop Scale	Harmonizing the Bebop Scale bebop trưởng thang bebop hòa âm bebop bebop major
+mtlab-neighbor	PU	https://musictheory.pugetsound.edu/mt21c/IncompleteNeighbor.html	Incomplete Neighbor	Incomplete Neighbor nốt láng giềng không đầy đủ nốt thêu không trọn incomplete neighbor
+mtlab-impression	PU	https://musictheory.pugetsound.edu/mt21c/Impressionism.html	Impressionism	Impressionism trường phái ấn tượng nhạc ấn tượng impressionism hòa âm ấn tượng
+aud-master-clipped	Audacity	https://manual.audacityteam.org/man/find_clipping.html	Start Threshold	audacity find clipping start threshold stop threshold chuỗi mẫu bị cắt đánh dấu clipping
+aud-master-spectrum	Audacity	https://manual.audacityteam.org/man/plot_spectrum.html	Size	audacity plot spectrum size fft kích thước fft trong audacity độ phân giải phổ
+aud-master-convert	Audacity	https://manual.audacityteam.org/man/quality_preferences.html	Conversion	audacity quality preferences high quality conversion high quality trong audacity chuyển đổi khi xuất chất lượng đổi tần số
+aud-master-rate	Audacity	https://manual.audacityteam.org/man/sample_rates.html	Bandwidth	audacity băng thông âm thanh bandwidth trong audacity giới hạn nyquist tần số lấy mẫu cho cd
+aud-master-map	Audacity	https://manual.audacityteam.org/man/advanced_mixing_options.html	Advanced Mixing Options	audacity advanced mixing options ánh xạ kênh đầu ra output channels định tuyến kênh xuất từng kênh xuất
+aud-master-album	Audacity	https://manual.audacityteam.org/man/export_multiple.html	Split files based on	audacity split files based on export multiple xuất theo nhãn tách bài theo nhãn
+aud-master-range	Audacity	https://manual.audacityteam.org/man/file_export_dialog.html	Export Range	audacity export range entire project current selection phạm vi xuất xuất vùng chọn
+aud-master-tags	Audacity	https://manual.audacityteam.org/man/metadata_editor.html	Tag and Value fields	audacity metadata editor metadata tags editor tag and value thẻ nghệ sĩ thông tin nghệ sĩ
+fl-transport	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm	Pat/Song mode	pat song mode pat song chế độ song chế độ pat chỉ nghe pattern phát cả playlist chỉ phát một pattern
+fl-tempo	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/toolbar_panels.htm	Tap - The project	tap tempo tempo tap gõ bpm gõ tempo đổi tempo đổi bpm chỉnh bpm chỉnh tempo tốc độ dự án
+fl-meter	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm	Set as time signature	set as time signature đổi số chỉ nhịp đặt số chỉ nhịp chỉnh số chỉ nhịp nhịp dự án time signature trong fl
+fl-ppq	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/songsettings_settings.htm	Timebase (PPQ)	timebase ppq ppq của dự án độ phân giải ppq ppq trong fl độ phân giải thời gian đổi ppq
+fl-zip	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm	Zipped loop package	zipped loop package gói zip đóng gói dự án gom sample chuyển dự án sang máy khác đóng gói project
+fl-pickup	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm	Pickup (takeover mode)	pickup takeover takeover mode chế độ pickup nhảy giá trị nút bị nhảy vặn núm bị nhảy
+fl-ghost	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm	Ghost channels	ghost channels ghost notes ghi chú bóng nốt mờ nốt bóng hiện nốt kênh khác nhìn nốt kênh khác
+fl-slide	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm	Slide Toggle	slide toggle slide note nốt slide trượt cao độ vuốt cao độ slide 808 trượt 808
+fl-transpose	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm	Transpose one octave up	transpose one octave transpose up transpose down nâng một quãng tám hạ một quãng tám dịch cả câu dịch cả đoạn nốt chuyển tông cả câu
+fl-glue	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm	Glue contiguous	glue contiguous piano roll glue gộp hai nốt gộp các nốt dán liền nốt ghép hai nốt nối hai nốt cùng cao độ
+fl-rack-group	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Group selected	group selected nhóm kênh gom kênh nhóm channel gom trống lọc kênh nhóm nhạc cụ
+fl-loop-steps	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Loop step channels	loop step channels loop all channels lặp kênh ngắn lặp hàng trống lặp riêng một kênh lặp từng kênh lặp step
+fl-swing-mix	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Set swingmix for selected	set swingmix for selected swing mix swingmix swing từng kênh swing riêng swing cho hi hat chỉ swing
+fl-slip	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Slip Edit	slip edit trượt nội dung dịch nội dung clip trượt bên trong clip giữ mép clip giữ nguyên mép
+fl-consolidate	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Consolidate track/s	consolidate track consolidate tracks đóng băng track gộp track thành audio gộp clip thành audio gom clip thành audio kết xuất một hàng
+fl-arrange-clone	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Copy the current arrangement	clone arrangement arrangements menu nhân đôi bố cục nhân bản bố cục thử hai bố cục hai bản phối đổi thứ tự đoạn đổi thứ tự các đoạn nhân bản arrangement
+fl-split-layers	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm	Split by channel	split by channel tách pattern tách từng nhạc cụ tách kênh trong pattern chia pattern tách riêng từng channel cho bass vào sau
+fl-mute-clip	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	mutes individual Clips	mute clip mute từng clip tắt riêng một clip tắt một clip tắt tiếng một clip ngắt một vòng mute một clip tắt riêng một đoạn
+fl-loop-return	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	Song Loop	song loop lặp từ điệp khúc lặp từ đoạn lặp bỏ qua intro bỏ qua intro khi hết bài lặp điểm quay lại điểm lặp bài
+fl-slice-fill	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist.htm	vertical slices	slice clip slice tool cắt đồng thời cắt nhiều clip cắt cùng lúc cắt dọc cắt xuyên nhiều chia đoạn trên playlist tạo khoảng ngắt
+fl-stretch-clip	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm	Stretch clips	stretch clips co giãn clip co giãn audio kéo giãn clip kéo dài audio clip khớp chiều dài vừa hai ô khớp hai ô
+fl-crossfade	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_audioclip.htm	Create crossfade	create crossfade crossfade trong fl crossfade hai clip nối hai audio clip nối hai clip chuyển mượt giữa hai chồng hai clip mờ dần hai đoạn
+fl-hold	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/playlist_automationclip.htm	Hold - Single steps	hold automation automation hold đổi mức đột ngột automation nhảy bậc nhảy bậc đổi ngay tại phách giữ mức rồi nhảy chuyển mức tức thì
+fl-polarity	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Invert phase	invert phase đảo cực tính đảo cực đảo dấu sóng đảo dấu tín hiệu đảo pha một kênh đảo pha kick
+fl-swap	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Swap channels	swap channels đổi trái phải đảo trái phải đổi hai kênh loa đảo kênh trái hoán đổi hai kênh đổi bên stereo
+fl-pan	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Panning - Pan	panning trong mixer pan stereo xoay pan pan hết trái pan hết phải pan sang một bên pan của mixer
+fl-pre-fx	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Level Faders	pre fader post fader trước hiệu ứng trước chuỗi fx sau chuỗi fx mức vào plugin giảm đầu vào máy nén fader sau hiệu ứng
+fl-solo-state	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer.htm	Restore previous state after solo	restore previous state solo unsolo giữ trạng thái mute khôi phục mute trở lại sau solo bỏ solo thoát solo
+fl-pdc	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm	Automatically applies PDC	automatic pdc plugin delay compensation bù trễ plugin bù trễ tự động trễ do plugin pdc tự động plugin gây trễ
+fl-pdc-auto	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/mixer_mixermenu.htm	Compensate automations	compensate automations automation bị trễ automation lệch đường điều khiển bị trễ bù trễ automation lệch automation
+fl-duck	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm	Sidechain to this track	sidechain to this track sidechain kick sidechain bass sidechain bằng fruity limiter kick làm bass nhỏ bass né kick bass nhường kick duck bass
+fl-knee	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm	KNEE (Blue)	knee trong fruity limiter comp knee knee mềm knee cứng chuyển vào nén đầu gối nén soft knee trong fl
+fl-solo-band	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm	Band solo on shift	band solo on shift solo band solo một band nghe riêng một dải nghe riêng dải nghe riêng band nghe riêng vùng tần số
+fl-eq-slope	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm	Filter Slope	filter slope độ dốc bộ lọc độ dốc high pass đổi độ dốc eq gentle và steep steep và gentle độ dốc lọc
+fl-eq-width	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Parametric%20EQ%202.htm	BW - Bandwidth	bandwidth eq chỉnh bw độ rộng band bề rộng band độ rộng dải eq thu hẹp band mở rộng band
+fl-room-low	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm	L.CUT (Low Cut)	low cut reverb low cut reeverb l cut reeverb đuôi vang bị ù đuôi vang bị đục cắt trầm của reverb lọc trầm tiếng vang vang bị đục
+fl-room-delay	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm	DELAY (Predelay)	predelay reeverb pre delay reverb predelay reverb trễ đầu vang khoảng trễ tiếng vang tách đầu âm khỏi vang trễ trước vang
+fl-room-width	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm	SEP (Stereo Separation)	stereo separation reeverb sep trong reeverb độ rộng tiếng vang thu hẹp tiếng vang mở rộng tiếng vang độ rộng reverb độ rộng phần vang
+fl-ping	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm	Ping pong	ping pong delay qua lại echo qua lại tiếng vọng đổi bên vọng luân phiên delay trái phải delay đảo bên
+fl-echo-filter	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm	Cutoff - Cutoff frequency	lọc tiếng vọng lọc trong feedback filter trong feedback cutoff delay 3 tiếng vọng tối dần tiếng lặp tối dần lọc từng tiếng lặp
+fl-step-roll	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Rep - Note repeat	rep trong graph editor hi hat roll lặp trong một bước chẻ một bước đánh dồn một bước chia nhỏ một step
+fl-step-shift	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Shift - Note start time offset	shift một bước đẩy trễ một bước dời riêng một cú shift trong graph editor làm trễ một step
+fl-swing-trim	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Set truncate swing notes for selected	truncate swing notes swing dính nốt swing chồng nốt ngắt nốt swing truncate swing
+fl-step-burn	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm	Burn to pattern	burn to pattern burn selected channels bước lặp thành bước thật sửa riêng lần lặp biến bước mờ
+fl-track-shift	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm	delay notes' triggering	shift cả kênh dời cả hàng trống làm trễ cả kênh trễ cả hàng channel time shift
+fl-gate-time	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm	maximum possible length	time gate giới hạn độ dài nốt gate của kênh chặn nốt quá dài rút nốt dài
+fl-hat-choke	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm	Cut Groups	cut by cut groups hat đóng ngắt hat mở ngắt open hat cắt đuôi hi hat
+fl-arp-rate	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_misc.htm	delay between the successive notes	arpeggiator time tốc độ rải rải nhanh hơn nhịp rải hợp âm thời gian giữa nốt rải
+fl-quant-zone	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm	Sensitivity	quantize sensitivity độ nhạy quantize chỉ căn nốt gần lưới phạm vi bắt lưới quantizer sensitivity
+fl-quant-tail	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm	Leave duration	leave duration leave end time giữ độ dài khi quantize giữ đuôi nốt khi căn quantize end time
+fl-pad-dynamics	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm	Velocity Range	fpc velocity range chia lớp theo lực mẫu theo lực đánh đổi mẫu theo velocity velocity split fpc
+fl-pad-cycle	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FPC.htm	Cycle (Round robin)	fpc round robin cycle trong fpc luân phiên mẫu trống thay phiên sample round robin trên pad
+fl-audio-downbeat	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm	Downbeat Marker	downbeat marker newtime phách đầu đặt phách một đánh dấu đầu ô nhịp căn đầu ô nhịp
+fl-audio-warp	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm	Warp Marker - Set	warp marker newtime sửa một cú kéo một cú trong bản thu dời một điểm audio sửa riêng một tiếng trống
+fl-audio-groove	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm	Load groove pattern	load groove pattern newtime groove groove knob áp nhịp nhún lên audio groove marker
+fl-audio-shift	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtime.htm	Shift (Markers & Knob)	shift marker newtime shift dời nhóm mốc đẩy nhiều cú cùng lúc dịch nhóm marker
+fl-tune-note	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Fine tune pitch	fine tune pitch newtone chỉnh một nốt vi chỉnh cao độ nâng vài cent chỉnh riêng một nốt hát
+fl-tune-join	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Transition - Global pitch transition	newtone transition nối hai nốt hát chuyển nốt bị gắt luyến giữa hai nốt tốc độ chuyển nốt
+fl-tune-vowel	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Formant - Enter	formant trong newtone đổi màu nguyên âm đổi màu giọng formant newtone cộng hưởng nguyên âm
+fl-tune-slice	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Cut mode - Select	cut mode newtone tách nốt hát hai nốt thành một nốt tách một khối nốt newtone cắt nốt
+fl-tune-edge	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Move note start/end independently	mép nốt newtone dời đầu chữ chỉnh đuôi chữ ranh giới hai chữ rút ngắn chữ hát
+fl-tune-score	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm	Send to piano roll - Sends	newtone sang midi giọng hát thành midi hát thành nốt ngân nga ra piano roll send score newtone
+fl-tune-floor	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Minimum Frequency	minimum frequency pitcher pitcher min ngưỡng thấp nhất pitcher bắt nhầm tiếng trầm giới hạn dò cao độ
+fl-tune-scale	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Notes (C to B)	pitcher key scale trong pitcher pitcher sai gam chọn gam cho pitcher nốt ngoài gam tắt nốt trong pitcher
+fl-tune-pass	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Bypass - Input pitches	bypass một nốt bỏ sửa một nốt giữ nguyên nốt luyến bypass từng nốt vùng bypass pitcher
+fl-tune-harmony	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Harmonize - Up to 4	pitcher harmonize hát bè bằng pitcher tạo bè bằng midi điều khiển pitcher midi out cho pitcher
+fl-tune-ref	Image-Line	https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm	Pitch reference (REF)	pitcher ref pitch reference kênh tham chiếu pitcher pitcher độc lập hai kênh pitcher stereo
+fl-write-seed-turn	Splice	https://splice.com/blog/how-to-develop-a-melody/	Applying (some) melodic variation	biến tấu đuôi câu đổi đuôi mô típ giữ nét gốc đổi một nốt cuối biến thể giai điệu
+fl-write-word-image	Splice	https://splice.com/blog/tips-writing-better-lyrics/	Make use of imagery	lời bài hát chung chung hình ảnh cho lời viết lời cụ thể lời hát trừu tượng kể bằng hình ảnh
+fl-write-word-rhyme	Splice	https://splice.com/blog/tips-writing-better-lyrics/	Try new rhyming schemes	sơ đồ vần gieo vần chéo vần aabb vần abab đổi kiểu gieo vần
+fl-write-song-bank	Splice	https://splice.com/blog/how-to-write-a-song/	Gather ideas for your song	gom ý tưởng bài hát kho ý tưởng nhạc bí ý tưởng bài hát bắt đầu từ tiêu đề lưu ý tưởng sáng tác
+fl-write-song-cut	Splice	https://splice.com/blog/how-to-write-a-song/	Edit the song	biên tập bài hát cắt lời thừa sửa bản nháp bài hát bỏ câu thừa viết lại lời bài hát
+fl-write-verse-gap	Splice	https://splice.com/blog/what-is-a-verse-song/	Leave space	chừa chỗ cho lời verse chừa khoảng cho giọng verse quá nhiều lớp đệm chen lời nhạc lấn câu hát
+fl-write-word-shape	Splice	https://splice.com/blog/what-is-a-verse-song/	Try word painting	word painting vẽ lời bằng nhạc giai điệu theo nghĩa của từ diễn tả lời bằng nốt nhạc minh họa lời
+fl-write-one-pitch	Splice	https://splice.com/blog/repeated-notes-songwriting-club/	emphasizes one repeated note	hook một nốt giai điệu một nốt lặp một cao độ chỉ dùng một nốt điệp khúc một nốt
+fl-write-hook-line	Splice	https://splice.com/blog/what-is-a-chorus-in-a-song/	How to write a memorable chorus	điệp khúc dễ nhớ viết chorus câu chốt điệp khúc hook khó nhớ câu móc điệp khúc
+fl-write-note-span	Splice	https://splice.com/blog/improve-melodies-rhythmic-variations/	variations to note length	ngắt dài ngắn giai điệu đều đều đổi trường độ giai điệu độ dài câu melody nốt dài ngắn xen kẽ
+fl-write-bridge-view	Splice	https://splice.com/blog/what-is-a-bridge-song/	Write new lyrics	viết lời bridge lời đoạn cầu bridge kể gì đổi góc kể ca từ bridge
+fl-write-answer-voice	Splice	https://splice.com/blog/how-to-create-vocal-harmonies/	Finding anchor notes and outlining filler notes	viết bè theo hợp âm nốt trụ bè hát bè phụ sai hợp âm nốt neo của bè viết bè cho giai điệu
+fl-write-five-tones	Splice	https://splice.com/blog/pentatonic-scale-music-theory/	What is the pentatonic scale	viết giai điệu ngũ cung ngũ cung trưởng thang năm âm pentatonic major major pentatonic
+fl-write-one-loop	Splice	https://splice.com/blog/songwriting-club-one-loop/	Write a song using a single loop	viết bài từ một loop chỉ một vòng lặp sáng tác trên một loop loop làm nền bài hát
+fl-write-hum-first	Splice	https://splice.com/blog/creative-songwriting-techniques/	Start with a hummable melody	ngân trước khi viết ngân giai điệu bắt đầu bằng giai điệu nghĩ melody không cần đàn ngân trước hợp âm
+fl-write-tone-first	Splice	https://splice.com/blog/creative-songwriting-techniques/	Start with a one-shot or timbre	sáng tác từ âm sắc viết từ one shot bắt đầu bằng âm thanh lấy tiếng gõ làm ý nhạc
+fl-write-time-box	Splice	https://splice.com/blog/time-constraint-songwriting-club/	write a song under a time constraint	sáng tác có giới hạn thời gian viết nhạc trong mười phút phác bài nhanh ngồi sửa mãi hay bỏ dở bài
+fl-style-rnb-five	Splice	https://splice.com/blog/pentatonic-scale-music-theory/	the vocal melodies in the track	ngũ cung rnb rnb pentatonic r&b năm nốt giai điệu rnb
+fl-style-atl-trio	Splice	https://splice.com/blog/the-sound-atl-trap/	Triplet hats and flows	hat trap atlanta hi hat bộ ba trap trap triplet hat chia ba
+fl-style-trap-keys	Splice	https://splice.com/blog/how-to-make-trap-beat-fl-studio/	Inverting your chords	đảo hợp âm trap đảo thế trap hợp âm trap trap chord inversion
+fl-style-pop-top	Splice	https://splice.com/blog/how-to-make-pop-music/	Perfect your topline	topline pop giai điệu hát pop pop topline viết topline
+fl-style-kpop-cut	Splice	https://splice.com/blog/rob-grimaldi-k-pop-production-tips/	Chop, stutter, and transpose	kpop stutter k pop cắt lead kpop lặp tiếng lead kpop
+fl-style-future-air	Splice	https://splice.com/blog/producing-future-beats-production-composition/	Adding Texture	texture future beats future beats âm nền future beats texture lớp nền future beats
+fl-style-jersey	Splice	https://splice.com/blog/drum-patterns-different-genres/	1. Jersey club	jersey club nhịp jersey kick jersey tresillo jersey
+fl-style-lofi	Splice	https://splice.com/blog/drum-patterns-different-genres/	3. Lo-fi hip hop	lofi hip hop hat lo fi lofi lệch nhịp lo fi hip hop
+fl-style-jungle	Splice	https://splice.com/blog/drum-patterns-different-genres/	8. Jungle	trống jungle jungle break snare jungle jungle drum
+fl-style-drill	Splice	https://splice.com/blog/drum-patterns-different-genres/	9. Drill	drill snare snare drill trống drill clap drill
+fl-style-dnb	Splice	https://splice.com/blog/how-to-make-basslines/	How to write a bassline for drum and bass	bass dnb bass drum and bass dnb bass bass drum n bass
+fl-style-dem	Splice	https://splice.com/blog/how-to-make-basslines/	How to write a bassline for reggaeton	bass reggaeton reggaeton bass bass cumbia cumbia bass
+fl-style-techhouse	Splice	https://splice.com/blog/how-to-make-basslines/	How to write a bassline for tech house	bass tech house tech house bass bass techhouse techhouse bass
+fl-style-techno	Splice	https://splice.com/blog/how-to-make-basslines/	How to write a bassline for techno	bass techno techno bass pluck techno techno móc kép
+fl-style-dub	Splice	https://splice.com/blog/learn-produce-dubstep-apple-garageband-splice/	Bass Line	bass dubstep dubstep bass cắt bass dubstep đảo câu dubstep

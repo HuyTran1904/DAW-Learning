@@ -1,0 +1,102 @@
+{
+  "id": "P03.04",
+  "problem": "Đầu kick rõ khi nghe riêng, bass cũng chắc. Ghép vào thì cả khối trầm kéo lê. Ai cần giữ trọng lượng sau cú chạm?",
+  "input": "Một đoạn có kick và bass tách kênh, một mốc cùng vào và một mốc kick thưa.",
+  "alternative": "Không có loa sâu thì nghe đường vào và khoảng nghỉ trên thiết bị hiện có. Hoãn kết luận về sức nặng thấp nhất.",
+  "minutes": [
+    5,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.03",
+      "why": "Tạo khe bằng lúc buông và phần tàn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.06",
+      "why": "Kiểm quan hệ hai đầu nốt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai đầu đã vào đúng ý, dịch bass khỏi kick có phải phép thử duy nhất?",
+  "explain": "Còn có thể đổi thời gian chiếm chỗ của phần thân và đổi màu nguồn. Hãy giữ vị trí đã ổn trong lúc thử hai khả năng này.",
+  "principles": [
+    "Sub là phần rất thấp của vùng trầm. Có thể nghe rõ đầu kick nhưng không tách được hai thân kéo dài trong vùng này.",
+    "Giao việc tạo cạnh cho một tiếng và giữ trọng lượng cho tiếng kia là cách thử. Vai có thể đổi ở đoạn thưa, nơi bỏ một thân làm mất hẳn điểm tựa."
+  ],
+  "example": "Rút đuôi kick làm bass rõ và vẫn còn cú chạm. Khi kick đánh một mình giữa hai câu, chính cú đó lại rỗng. Trả độ dài ở lần đơn, kiểm cách phân vai theo đoạn thay vì cắt toàn kênh.",
+  "exception": "Hai lớp ngân cùng lúc vẫn có thể hợp thành tiếng lớn đúng ý. Chỉ cần tách nếu mất đường nốt, mạch hoặc khoảng nghỉ cần nghe.",
+  "steps": [
+    {
+      "action": "Trong Mixer nghe ghép rồi lần lượt tắt hai kênh. Gõ đầu kick, ngân theo bass, ghi nơi mất từng vai.",
+      "check": "Phân biệt đầu bị che với phần thân kéo qua nhấn kế.",
+      "undo": "Nếu khó tách, tìm cú đứng riêng của mỗi tiếng trước."
+    },
+    {
+      "action": "Lưu A cho kick gọn và bass ngân. Từ gốc tạo B giữ thân kick, rút bass. So từng nhánh với gốc trước khi so A và B.",
+      "check": "Nêu lớp giữ lực sau đầu chạm ở cả hai mốc.",
+      "undo": "Nếu thiết lập đổi luôn đầu âm, ghi biến phụ và thử lại với cách sửa thời gian giữ."
+    }
+  ],
+  "checkpoint": "Nếu tắt kick ở mốc thưa, tai còn lần ra đường nốt và vị trí nhấn không?",
+  "compare": "Giữ nhịp, cao độ và mức nghe gần nhau. Chọn theo cả đoạn dày và thưa. Đừng quy tác động của hai biến cho một nguyên nhân.",
+  "vary": "Tạo một chỗ không có kick liên tục rồi tự chọn cách đưa trọng lượng qua khoảng đó.",
+  "problems": [
+    {
+      "sign": "Bản nào cũng đục",
+      "test": "Trả độ dài, thay riêng một nguồn có phần thân khác và cân mức.",
+      "remedy": "Nếu rõ lên, kiểm lại màu khi có câu chính trước khi thêm xử lý tổng."
+    },
+    {
+      "sign": "Đáy bỗng rỗng",
+      "test": "So lúc hai lớp cùng vang với lúc chỉ một lớp phát. Nghe lại ở mono.",
+      "remedy": "Trả từng thân một, kiểm có bị yếu khi ghép. Không tăng cả hai khi chưa biết vì sao."
+    }
+  ],
+  "hints": [
+    "Phần mất là cạnh hay phần ngân?",
+    "Tắt một lớp sau lúc đánh để nghe ai giữ đáy.",
+    "Thử rút kick từ bản gốc, hoàn tác rồi chỉ rút bass và kiểm cả mốc thưa."
+  ],
+  "assignment": "Đề xuất hai cách phân vai đầu và thân cho kick, bass trên cùng đoạn. So với gốc, nêu nơi cần đổi vai và lý do giữ một cách khi nghe cả bài.",
+  "output": "Hai phương án trên cùng đường nốt, ghi mốc chung và mốc thưa.",
+  "evidence": [
+    "Ai tạo cạnh và ai giữ trọng lượng ở từng bản",
+    "Đường nốt khi rút kick, điều mất tại chỗ thưa"
+  ],
+  "marker": "Mốc nghe · thân trầm sau lần cùng đánh",
+  "media": "optional",
+  "required": [],
+  "limit": "Thiết bị thiếu đáy có thể giấu phần đuôi. Nghe yếu khi ghép chưa xác định nguyên nhân pha.",
+  "recheck": "Đảo thứ tự, nghe riêng đoạn thưa rồi xuyên tới chỗ hai lớp cùng vào.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách đầu và thân",
+      "levels": [
+        "Gọi chung là yếu",
+        "Nghe khác khi tắt lớp",
+        "Chỉ đúng phần mất ở hai mốc",
+        "Phân biệt thiếu đáy khi tách với khi ghép"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Phân vai",
+      "levels": [
+        "Luôn kéo dài hai lớp",
+        "Thử rút một lớp",
+        "So từng nhánh với gốc và giữ theo chức năng",
+        "Thay đổi vai mà không làm rỗng phần thưa"
+      ]
+    }
+  ],
+  "recall": "Trên đoạn có kick thưa, cho bass giữ sức nặng trước rồi thử ngược lại. Tìm phần không thể thiếu ở mốc trống.",
+  "week": "Dùng bộ tiếng khác ở tốc độ nhanh hơn. Giữ cách đặt nhịp và xem thay màu hay rút đuôi giúp rõ hơn ở đoạn dày.",
+  "onward": "Với tiếng vừa có cú chạm vừa có nốt dài, kiểm riêng phần cao độ ở P03.05.",
+  "source": "Nghe theo thời gian của hai kênh trầm và thử trả về bản gốc.",
+  "review": "Ngắn hơn chưa chắc tốt hơn. Kiểm mốc chỉ còn một lớp trước khi chọn ai giữ đáy.",
+  "version": 91
+}

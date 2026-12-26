@@ -1,0 +1,351 @@
+ID	Phiên bản	Dạng	Kỹ năng cũ	Mục tiêu	Dự kiến minh chứng	Nâng cấp cần kiểm
+Z01.01	1	1		Nghe vừa đủ và dừng chủ động	T	Nghe rõ đầu tiếng mà không giật mình. Chỉ đúng nút dừng trước khi phát.
+Z01.02	1	2		Tạo chỗ làm riêng	D	Mở đúng bản trống không còn clip của bài trước. Giải thích vì sao không nghe tiếng khi tắt click.
+Z01.03	1	2		Tìm lại một âm thanh trong Browser	D	Chỉ đúng nguồn bằng thư mục và nhận ra đầu tiếng, kể cả khi hai tệp trùng tên.
+Z01.04	1	2		Phân biệt nguồn tiếng với lệnh phát	T	Phân biệt được nhấn nghe thử một lần với tiếng lặp theo mẫu.
+Z01.05	1	2		Vẽ và xóa một nốt thử	T	Tiếng bắt đầu đúng lúc vạch đi qua nốt. Xóa đúng nốt làm lần phát sau im.
+Z01.06	1	3		Đặt mẫu lên trục bài	T	Nghe khoảng trống trước lần vào đầu và chỉ được vị trí kết thúc.
+Z01.07	1	3		Theo một tiếng tới đầu ra	T	Chỉ đúng hai đồng hồ cùng nhảy khi nguồn phát, đọc tên kênh thay vì đoán theo hàng Playlist.
+Z01.08	1	4	signal_flow	Bấm Play nhưng không nghe tiếng	W	Nghe lại WAV từ đầu sau khi đóng và mở lại. Vẽ đường tín hiệu và nêu bước đã giúp tìm lại tiếng.
+Z01.09	1	3		Quay về bản tốt trước khi sửa	D	Mở lại v01 nghe một lần vào, v02 nghe hai lần. Nêu tệp nào phục hồi được.
+Z01.10	1	5		Bàn giao phiên làm việc đầu	D	Từ project trống tạo một đoạn có khoảng chờ và điểm dừng. Tự tìm lại đúng phiên bản sau khi đóng.
+Z02.01	1	1		Phân biệt âm thanh với MIDI	T	Giải thích vì sao đổi tiếng trên kênh làm nốt khác đi nhưng không đổi WAV bên cạnh.
+Z02.02	1	2		Nguồn và hiệu ứng khác nhau ở đâu?	T	Nghe được tiếng gốc khi bỏ hiệu ứng và giải thích vì sao tắt nguồn thì hiệu ứng hết tín hiệu sau đuôi.
+Z02.03	1	1		Cao hơn hay chỉ to hơn?	L	Chỉ ra thay đổi cao độ khi giữ gần cùng mức nghe.
+Z02.04	1	3		Tách độ dài nốt khỏi đuôi âm	L	Đánh dấu lúc nhả nốt và lúc tai không còn nghe tiếng.
+Z02.05	1	2		Giữ mạch đập khi mất click	L	Tiếng gõ tay trở về gần click mà không phải đuổi theo.
+Z02.06	1	1		Tìm đầu ô nhịp	L	Giữ tiếng đếm một ở vạch đầu ô qua ba lần lặp.
+Z02.07	1	3		Trống giữ mốc, bass giữ nền?	E	Nghe riêng và mô tả vai trò thực tế của hai lớp trong đoạn chọn.
+Z02.08	1	2		Đặt đầu âm vào đúng vạch	E	Nghe đầu tiếng trùng mốc dự định, phân biệt mép clip với lúc âm bắt đầu.
+Z02.09	1	4	export_qc	Xuất đúng đoạn và tìm đúng WAV	T	Nghe đầu, cuối và một mốc giữa trong chính tệp đã xuất. Kiểm thời lượng so với vùng định giao.
+Z02.10	1	5		Tự cứu một phiên mất tiếng	W	Bắt đầu từ trống, tự sửa một nguyên nhân im tiếng, giao project mở lại được kèm WAV nghe được.
+F01.01	1	1	pulse	Giữ phách đều bằng tay	L	Đếm tám phách liên tục, ghi lúc tay bắt đầu đi trước hoặc sau click.
+F01.02	1	2		Tạo điểm tựa mạnh và nhẹ	L	Nghe rõ đầu ô dù khoảng cách giữa các cú không đổi.
+F01.03	1	2		Chia đôi một phách	L	Hai nửa đi đều, lần đếm số khớp click.
+F01.04	1	3		Nghe chỗ im như một phần của nhịp	L	Sau khoảng nghỉ, cú trở lại đúng vị trí cũ.
+F01.05	1	3		Đếm xuyên điểm nối	L	Lần một sau vòng lặp không chen thêm hay mất một phách.
+F01.06	1	1		Phân biệt sớm và trễ	L	Nói hướng lệch của một cú so với phách trước khi nhìn Piano roll.
+F01.07	1	3		Đo độ trôi của cả câu	L	Phân biệt vào sai từ đầu với càng chơi càng nhanh.
+F01.08	1	4		Tìm nhịp bị hụt ở cuối câu	L	Nêu hai khả năng khi cú đầu vòng mới đến quá sớm.
+F01.09	1	4		Chơi lại sau một ghi chú cụ thể	L	Lượt sau cải thiện đúng mốc đã ghi, kiểm mốc khác có xấu đi không.
+F01.10	1	5		Vòng 1 · dẫn người khác vào phách	E	Tự làm vòng giúp người nghe bắt phách dù có một khoảng im. Đánh dấu chỗ nối và lỗi tự sửa.
+F02.01	1	1		Định vị tên phím	T	Tìm hai phím cùng tên qua cụm phím đen và nghe khác độ cao.
+F02.02	1	2		Ghép nhãn quãng tám với số MIDI	M	Cùng số nốt cho cùng lệnh dù chữ số quãng tám khác.
+F02.03	1	2		Nghe bước nửa cung và nguyên cung	L	Đếm được một hoặc hai bước phím kề nhau tính cả đen.
+F02.04	1	2		Phân biệt hướng và độ rộng quãng	L	Gọi được hướng đi và số bán âm giữa hai nốt của mình.
+F02.05	1	3		Tìm cảm giác trở về	L	Chọn một nốt muốn dừng và so cảm giác khi thay nốt cuối.
+F02.06	1	3	keys	Dựng và tự kiểm âm giai trưởng	M	Tìm hai chỗ bước hẹp trong một quãng tám, quay về đúng tên phím.
+F02.07	1	3		So trưởng với thứ cùng chủ	L	Nghe và chỉ được bậc ba đổi ở đâu khi giữ nốt gốc.
+F02.08	1	1		Nghe rồi tìm lại một nốt	L	Tìm phím khớp tiếng đã nhớ, phân biệt đúng tên nhưng lệch quãng tám.
+F02.09	1	4		Tìm nốt lạc trong câu của mình	M	Giải thích nốt lạ là chủ ý hay lỗi nhập bằng cách thử hai phiên bản.
+F02.10	1	5		Vòng 2 · gợi một tâm giọng	E	Tự viết vòng có điểm về rõ, hát lại hoặc gõ lại trên phím và chỉ mốc kết.
+F03.01	1	1	piano_triads	Dựng hợp âm ba	M	Nghe ba nốt riêng rồi cùng lúc và nhận ra nốt nào định màu trưởng hoặc thứ.
+F03.02	1	2		Tách nốt gốc khỏi nốt trầm nhất	M	Gọi tên hợp âm sau khi chuyển nốt thấp nhất lên một quãng tám.
+F03.03	1	2	voice_leading	Giữ nốt chung ở chỗ nối	M	Nghe một đường liên tục giữa hai khối hòa âm và chỉ được bè đứng yên.
+F03.04	1	3		Thử vai trò bass dưới hợp âm	M	Mô tả độ vững khi đổi riêng nốt trầm trong cùng phần đệm.
+F03.05	1	3		Để giai điệu đứng trên nền	E	Chỉ ra lúc nốt chính nổi và lúc nó bị hòa lẫn.
+F03.06	1	3		Giữ dấu nhận diện khi lặp	E	Người học chỉ ra yếu tố khiến lần hai vẫn nhận ra ý đầu.
+F03.07	1	3		Tạo câu trả lời có khoảng thở	E	Hát được hai vế, xác định ranh giới không cần nhìn lưới.
+F03.08	1	2		Chọn kiểu kết kín hay mở	E	So cảm giác muốn nghe tiếp và muốn dừng tại cùng một mốc.
+F03.09	1	4		Sửa điểm gãy khi nối hợp âm	E	Xác định một bè gây giật hay một khoảng trống ngoài ý muốn.
+F03.10	1	5		Vòng 3 · kể một ý có hồi đáp	E	Tự làm vòng có hai vế, nền hòa âm và lần đáp khác đi. Đánh dấu điểm nối.
+F04.01	1	1	midi_edit,piano_gate	Lập trình thời gian giữ phím	M	Nghe chỗ nhả rõ khi so nốt ngắt và nối trên cùng tiếng.
+F04.02	1	2	piano_velocity	Dùng lực đánh để tạo trọng âm	M	Nhận ra cú chính dù không thay đổi vị trí.
+F04.03	1	2		Chọn lưới hút đúng cỡ	M	Đặt được một nốt giữa hai phách mà không dời phách chính.
+F04.04	1	2		Nắn nhịp có chọn lọc	M	Sửa một cú trượt mà không mất độ lơi của phần còn lại.
+F04.05	1	2	groove	Chia việc cho hai bè trống	M	Gõ lại được xương nhịp sau khi bỏ lớp chia nhỏ.
+F04.06	1	3		Chừa chỗ cho kick trong bass	M	Nhận được đầu cú trống khi bass ngân qua phách.
+F04.07	1	3		Làm nhịp bớt máy mà không rải ngẫu nhiên	M	Nêu quy luật nhấn nhẹ và giữ được mốc chính qua hai vòng.
+F04.08	1	3		Tách biến thể khỏi mẫu gốc	M	Một lần thay ở cuối đoạn không làm thay các lần trước.
+F04.09	1	4		Loại tiếng đúp ở mép vòng	M	Chỉ nghe một lần vào ở đầu vòng thứ hai.
+F04.10	1	5		Vòng 4 · groove có chủ ý	E	Tự viết một vòng trống và bass, giữ điểm tựa qua một biến thể rồi trở lại liền mạch.
+F05.01	1	1		Theo nguồn vào tới Mixer	T	Chỉ được nơi nghe tín hiệu khô trước khi có hiệu ứng.
+F05.02	1	2	gain_staging	Tìm chỗ đầu tiên quá tải	T	Xác định nơi đỉnh chạm trần và kiểm lại bản xuất sau sửa.
+F05.03	1	2	routing	Gom hai lớp qua bus	T	Một thanh mức điều khiển được cả nhóm, không còn bản phát song song ngoài ý muốn.
+F05.04	1	4		Dùng mute và solo để khoanh vùng	T	Định vị lớp che câu chính bằng cả nghe riêng lẫn nghe chung.
+F05.05	1	2	level_balance	Đặt cân bằng bằng fader	L	Ở mức nghe nhỏ vẫn theo được ý chính và nhịp.
+F05.06	1	3		Dùng vị trí trái phải để phân vai	L	Tách được hai bè nhưng không kéo cả bản lệch về một tai.
+F05.07	1	3		Kiểm khi gộp mono	L	Nhận ra bè nhỏ đi đáng kể khi gộp hai kênh.
+F05.08	1	2		So A/B khi độ lớn gần nhau	L	Đổi thứ tự nghe và vẫn chỉ ra khác biệt ngoài độ lớn.
+F05.09	1	4		Sửa bản xuất nghe khác project	W	So được cùng đoạn mà không qua chuỗi Master hai lần.
+F05.10	1	5		Vòng 5 · cân để nghe nhỏ	E	Tự viết vòng mới không nhập đáp án, giao WAV và ghi một lỗi cân bằng đã tự sửa ở điểm nối.
+P01.01	1	1		Chọn nguồn tham khảo có thể dùng	D	Ghi xuất xứ, quyền nghe và một câu hỏi có thể kiểm tại mốc cụ thể.
+P01.02	1	2		Đánh dấu ranh giới đoạn	L	Chỉ được hai phía của một lần đổi vai trò bằng tai.
+P01.03	1	2		Vẽ đường mật độ	L	Phân biệt nhiều lớp hơn với cùng lớp chơi dày hơn.
+P01.04	1	1		Tìm màu dẫn chuyện	L	Nêu đặc điểm giúp theo được một tiếng khi đổi đoạn.
+P01.05	1	3		Khoanh khoảng trống có tác dụng	L	Chỉ rõ phần nào im và phần nào vẫn giữ chuyển động.
+P01.06	1	3		Đối chiếu hai đoạn cùng chức năng	L	Nêu khác biệt còn nghe được khi cân mức và chọn cùng vai trò.
+P01.07	1	4		Từ quan sát đến giả thuyết	L	Đề xuất hai lý do một đoạn nghe rộng hơn và một phép phân biệt.
+P01.08	1	3		Bỏ chi tiết nhận diện khi học cấu trúc	L	Bản thử giữ nguyên tắc phát triển nhưng không mượn đường giai điệu hay mẫu âm.
+P01.09	1	4		Viết yêu cầu có thể nghe lại	D	Biến chữ “cuốn” thành hai dấu hiệu và một điều cần tránh.
+P01.10	1	5		Chốt hướng cho demo phát triển từ loop	E	Tự chọn loop cũ, ghi nguồn, ba mốc phát triển và giới hạn vay mượn.
+P02.01	1	1		Định trục nhấn cho trống	M	Gõ lại được điểm nhấn chính sau khi tắt bè cao.
+P02.02	1	2		Thêm cú ma đủ nghe	M	Khi mute cú phụ, cảm giác đổi nhưng trục nhịp còn nguyên.
+P02.03	1	2		Nghe tỷ lệ lắc của nhịp	M	Chỉ đúng cú bị lùi trong cặp, phách chính không dịch.
+P02.04	1	3		Đổi cách chia mà không đổi phách	M	Đếm được hai phần đều rồi ba phần đều trên cùng mạch.
+P02.05	1	2		Khóa nhịp giữa các bè trống	M	Chỉ được một lần hai bè cùng nhấn và một lần đối đáp.
+P02.06	1	3		Vì sao bass và kick chưa ăn nhau?	W	Bản nào làm đầu kick rõ hơn mà vẫn giữ độ lơi bạn muốn? Bạn nghe thấy ở đâu? Giữ A cũng được.
+P02.07	1	3		Chọn chỗ mở đuôi hi-hat	M	Đuôi xòe kết thúc trước âm cần rõ hoặc chồng có chủ đích.
+P02.08	1	3		Viết fill có điểm đến	M	Đếm được phách một sau đoạn trống nối mà không phải tìm lại.
+P02.09	1	4		Sửa groove bị khựng khi đổi đoạn	M	Chỉ được lỗi do vị trí hay do thay âm sắc ở lần vào.
+P02.10	1	5		Trống cho hai cảnh	E	Tự viết hai đoạn có mật độ khác nhau nhưng gõ được cùng trục xuyên phần nối.
+P03.01	1	1		Bắt cao độ bass bằng tai	L	Tìm nốt trầm khớp khi so với tiếng phím sáng hơn.
+P03.02	1	2		Tìm vùng trầm còn đọc được	L	Giữ được đường bass khi nghe nhỏ và không lấn giọng.
+P03.03	1	3		Thiết kế độ dài theo nhịp thở	M	Nghe được khoảng trống trước cú nhấn tiếp.
+P03.04	1	2		Phân quyền đáy cho kick và bass	W	Chỉ được lớp nào mang trọng lượng và lớp nào mang đầu gõ.
+P03.05	1	2	bass_808	Kiểm tông của 808	L	Xác nhận cao độ phần ngân so với nền mà không dựa vào tên tệp.
+P03.06	1	3		Sửa đuôi 808 chồng nốt	M	Nghe rõ lần chuyển cao độ, không còn hai đuôi cạnh tranh.
+P03.07	1	3		Cho bass hiện trên loa nhỏ	L	Nhận ra tiết tấu bass khi phần rất trầm khó nghe.
+P03.08	1	3		Dẫn vào hợp âm kế bằng bass	M	Cảm nhận hướng chuyển mà không nhầm điểm đến.
+P03.09	1	4		Khoanh nốt trầm bỗng phình	W	Tìm được lỗi theo nốt hay theo vị trí nghe.
+P03.10	1	5		Nền trầm tự đứng được	E	Viết hai đoạn bass hỗ trợ hai chức năng, kiểm với trống và toàn bài.
+P04.01	1	1	melody	Tìm hạt nhân của giai điệu	E	Ngân lại phần ngắn nhất vẫn gợi được ý chính.
+P04.02	1	2		Vẽ đường nét có đỉnh	E	Chỉ ra đỉnh cảm nhận và so với nốt cao nhất.
+P04.03	1	3		Đặt câu hỏi và đáp ở hai bè	E	Nhận ra ai hỏi, ai đáp mà không cần khác âm lượng.
+P04.04	1	2		Dành hơi cho người hát	E	Đọc hoặc hát hết câu mà không nuốt âm cuối.
+P04.05	1	2	hook_writing	Đặt trọng âm lời Việt vào hook	L	Nghe rõ từ mang ý chính và nhận đúng nghĩa khi hát lại.
+P04.06	1	3		Thử độ rõ khi tắt hình lời	L	Nghe lại và chép được câu ở đoạn dày.
+P04.07	1	3		Kiểm khả năng hát lại sau khi nghỉ	L	Ghi được vị trí quên đầu tiên mà chưa xem nốt.
+P04.08	1	3		Phát triển hook lần hai	L	Dấu nhận diện còn rõ dù vai trò nền thay đổi.
+P04.09	1	4		Sửa giai điệu bị kẹt dưới hòa âm	E	Nêu được do nốt cọ kéo dài hay do bè đệm quá gần.
+P04.10	1	5		Demo có thể ngân lại	E	Tự dựng bản ngắn có mở, hai lần xuất hiện của ý chính và kết riêng, lưu WAV.
+P05.01	1	1	sound_design	Tuyển tiếng theo nhiệm vụ	L	Nhận ra tiếng nào giữ nền mà không hút mất chú ý khỏi lead.
+P05.02	1	1		Nghe nguồn trước hiệu ứng	L	Phân biệt độ dày có sẵn với độ dày do xử lý.
+P05.03	1	2		Nắn đường bao âm lượng	L	Nghe rõ thời gian vào và phần còn sau nhả phím.
+P05.04	1	2		Mở màu bằng bộ lọc	W	Nghe độ sáng đổi ở cùng mức cảm nhận.
+P05.05	1	2		Tách đầu gõ khỏi thân tiếng	L	Đầu âm rõ nhưng thân không lấn cú kế tiếp.
+P05.06	1	3		Chọn chất nền có chuyển động	L	Mô tả chuyển động nghe được khi giữ một nốt.
+P05.07	1	3		Chồng lớp có phân công	W	Mỗi lớp bị tắt làm mất một đặc điểm gọi tên được.
+P05.08	1	3	sample_chop	Cắt mẫu cá nhân không lộ vết	W	Đầu lát cắt đúng nhịp, không bụp và có hồ sơ nguồn.
+P05.09	1	4		Thay tiếng khi mix quá chật	L	Giọng rõ hơn mà không phải tăng mức lead.
+P05.10	1	5		Demo đổi màu theo câu chuyện	E	Tự làm demo có mở và kết, cùng một ý đi qua hai màu tiếng có lý do.
+P06.01	1	1		Kéo ý tưởng ra khỏi vòng lặp	E	Nghe một lượt không lặp và xác định nơi thiếu phát triển.
+P06.02	1	2		Mở bài có lời hứa	E	Nghe phần mở đoán được một yếu tố sẽ trở lại.
+P06.03	1	2		Để phiên khúc kể chuyện	E	Theo được từng câu chính mà vẫn thấy hướng tới phần sau.
+P06.04	1	3	arrangement	Làm điệp khúc khác phiên khúc	E	Nhận ra ranh giới khi đã cân gần bằng độ lớn.
+P06.05	1	3		Quyết định có cần đoạn dẫn	E	So lực hút vào hook khi giữ và bỏ phần chuẩn bị.
+P06.06	1	3		Cầu nối đổi góc nhìn	E	Khi trở về hook, cảm giác đổi mà vẫn nhận ra bài.
+P06.07	1	3	transitions	Chuyển đoạn bằng phép trừ	E	Cảm nhận rõ cửa vào dù không có hiệu ứng báo trước.
+P06.08	1	3		Chọn điểm hạ màn	E	Nghe được kết có ý định và đuôi không bị cụt.
+P06.09	1	4		Sửa đoạn giữa mất năng lượng	E	Tìm mốc mất tập trung và thử hai nguyên nhân.
+P06.10	1	5		Demo từ vòng đã lưu	E	Phát triển một vòng cấp 1 thành demo có mở, tương phản và kết. Ghi ID bản gốc.
+P07.01	1	1		Đặt vạch đích cho demo	D	Nêu một trải nghiệm cần có ở đoạn cuối và một tiêu chí dừng sửa.
+P07.02	1	2		Giới hạn số lớp trước khi viết	D	Nêu được việc của từng lớp và phần nào có thể thiếu.
+P07.03	1	2		Chọn cách thể hiện lead tạm	E	Lead truyền được nhịp câu và có chỗ lấy hơi.
+P07.04	1	2		Đặt thứ tự làm việc để không bỏ dở	E	Nghe được toàn khung trước khi trang trí từng đoạn.
+P07.05	1	3		Cân nền dưới bản nháp	L	Lead không chìm ở đoạn đông và không nhô quá xa khi nền rút.
+P07.06	1	3		Chạy thử các mối nối	L	Không hụt câu lấy đà, đúp cú trống hoặc cắt đuôi khi chuyển.
+P07.07	1	4		Xin nhận xét không dẫn câu trả lời	D	Thu được một mốc nghe và một mô tả, ghi rõ người phản hồi.
+P07.08	1	3		Phản hồi thành một bản sửa	W	Nêu đúng mốc nhận xét, phép thử và lý do giữ hay bỏ.
+P07.09	1	4	demo_qc	Khóa phiên bản demo	D	Mở đúng bản đã chốt, kiểm đầu cuối và phát lại sau khi đóng dự án.
+P07.10	1	5		Chốt bộ năm demo	E	Tự hoàn thiện hai demo nữa bên cạnh P04, P05, P06. Năm ý khác nhau, mỗi bản có mở và kết, một bản từ loop cũ.
+I01.01	1	1		Nghe vai trò ổn định và dẫn đi	M	Đánh dấu nơi câu muốn đứng yên và nơi muốn đi tiếp trên demo của bạn.
+I01.02	1	2	sevenths	Đặt bậc bảy có đích	M	Nghe được nốt tạo độ cọ mới và cách nó rời hợp âm.
+I01.03	1	2		Chọn nốt mở rộng theo câu hát	M	Phân biệt màu được nâng đỡ và va chạm làm mất chữ.
+I01.04	1	2		Đảo hợp âm để đổi hướng bass	M	Nêu cách bass đi liền hay nhảy làm đổi sức nặng của đoạn nối.
+I01.05	1	3		Dẫn ba bè không mất đường riêng	M	Lần theo từng bè qua ba lần đổi và chỉ ra bước khó hát nhất.
+I01.06	1	3		Đặt điểm căng trước khoảng nghỉ	M	Chỉ được lúc xuất hiện va chạm và lúc cảm giác căng dịu đi.
+I01.07	1	3		Thử đổi chức năng dưới nốt chung	M	Giữ nhận diện câu hát nhưng tạo cảm giác chờ khác ở lần hai.
+I01.08	1	3		Cân tốc độ đổi hòa âm với lời	M	Nghe được từ trọng tâm mà không bị lần đổi nền kéo lệch.
+I01.09	1	4		Giải quyết nốt cọ ở điệp khúc	E	Phân biệt va do chức năng hòa âm với do cách xếp âm vực.
+I01.10	1	5		Hai nền cho một câu chính	E	Tự viết hai phần đệm cho cùng đoạn, bảo vệ lựa chọn qua điểm căng và một điểm nghỉ.
+I02.01	1	1	finger_crossing	Đổi vị trí tay không gãy câu	M	Nghe liền qua chỗ đổi ngón mà không tăng lực bất ngờ.
+I02.02	1	2	reading,lead_sheet_comp	Đọc bản dẫn đơn giản	M	Khớp được ký hiệu hợp âm với điểm vào giai điệu và số ô.
+I02.03	1	2	band_keys	Đệm trong nhóm có bass riêng	M	Duy trì nhịp và màu hòa âm mà không giành vùng trầm.
+I02.04	1	2	broken_chords	Rải hợp âm theo độ dài câu	M	Từng nốt rải rõ và không vướng lần đổi nền.
+I02.05	1	2	keyboard_timing	Phối hợp hai tay tại điểm lệch	M	Hai đường gặp đúng mốc sau một lần chơi lệch nhau.
+I02.06	1	3	piano_pedal	Nhả pedal đúng lúc đổi nền	M	Nốt cũ không đọng đục nhưng phần nối vẫn liền.
+I02.07	1	3		Đưa giai điệu ra khỏi hợp âm cùng tay	M	Hát lại được bè chính từ một tiếng đàn duy nhất.
+I02.08	1	3		Đổi khoảng cách hai tay theo âm vực	M	Nghe nền trầm bớt đục mà đoạn cao không bị rỗng.
+I02.09	1	4	improvisation	Ứng đáp bằng ít phím	M	Một câu đáp ba cao độ có nhịp riêng và biết dừng đúng chỗ.
+I02.10	1	5		Giữ chất diễn khi sửa take	E	Tự thu hai lượt hoặc lập trình hai cách đệm, giữ một chỗ lơi có lý do và sửa một lỗi.
+I03.01	1	1		Vẽ hành trình nghe toàn bài	E	Gọi tên một đối tượng chú ý ở mỗi đoạn và mốc chuyển giao.
+I03.02	1	2		Bàn giao câu giữa hai tiếng	E	Nghe một ý liên tục khi màu tiếng đổi ở giữa.
+I03.03	1	3	countermelody	Viết bè đối đáp không tranh lời	E	Nhận ra bè phụ và nghe đủ âm tiết đầu câu chính kế.
+I03.04	1	2		Cho hai đường cùng chuyển động	E	Hát riêng được hai bè và nhận ra khi ghép ở mức nhỏ.
+I03.05	1	3		Đổi độ dày mà giữ kích thước câu	E	Năng lượng thay đổi không cần đổi số ô hoặc tăng mức tổng.
+I03.06	1	3		Viết lại phiên khúc hai	E	Người nghe nhận ra đoạn cũ và chỉ được thông tin mới.
+I03.07	1	3		Dọn đường cho cao trào cuối	E	Lần trở lại cuối khác về chức năng với lần đầu.
+I03.08	1	3		Nối đoạn bằng chi tiết xuyên suốt	E	Nghe được điểm chung ngay cả khi nhạc cụ chính đổi.
+I03.09	1	4		Sửa kết mất trọng tâm	E	Chỉ đúng ý cuối muốn đọng lại và yếu tố làm nó lu mờ.
+I03.10	1	5		Bài độc lập 1 · kể chuyện bằng phân vai	E	Từ demo riêng, hoàn thiện toàn bài có hai lần đổi trọng tâm. Lưu hai phiên bản, mốc sửa và bản cuối.
+I04.01	1	1		Chuẩn bị phiên thu không lẫn đường nghe	T	Phân biệt đường ghi khô với hiệu ứng chỉ để nghe, kiểm một đoạn ngắn.
+I04.02	1	2	mic_placement	Chọn vị trí mic qua phụ âm bật hơi	T	So độ rõ, tiếng gió và âm phòng trên cùng câu.
+I04.03	1	2		Thu nhiều lượt có mục đích	W	Có hai take khác cách nhả chữ, ghi điều kiện và lựa chọn sơ bộ.
+I04.04	1	1		Chọn take theo đường cảm xúc	W	Chọn được một lượt làm trục dù có một chi tiết chưa sạch.
+I04.05	1	2	vocal_comp	Ghép giọng không đổi người giữa câu	W	Không nghe đổi không gian hay mất phụ âm ở đường nối.
+I04.06	1	3		Giữ hơi thở có tác dụng	W	Câu còn tự nhiên mà hơi không che nhịp tiếp.
+I04.07	1	3		Căn thời điểm phát âm	W	Nhịp chữ khớp ý đồ dù phụ âm bắt đầu sớm hơn phách.
+I04.08	1	3	vocal_edit	Sửa cao độ vừa đủ	W	Giữ chỗ luyến nhận diện, sửa một nốt giữ thiếu ổn định nếu cần.
+I04.09	1	4		Cứu chữ mất trong bản phối	W	Xác định lỗi có ở take gốc hay chỉ xuất hiện khi bật nền.
+I04.10	1	5		Bài độc lập 2 · dẫn bằng giọng	E	Hoàn tất bài mới có hai lượt biên tập và bản cuối. Ghi nguồn từng take, mốc nối và lý do giữ nét diễn.
+I05.01	1	1		Kiểm sơ đồ mix trước khi chỉnh	T	Tắt bus đúng nhóm, không còn đường phát đôi hay hiệu ứng bỏ quên.
+I05.02	1	2		Dành khoảng dự phòng nơi đông nhất	L	Ghi vị trí đỉnh lớn nhất trước và sau khi vào chuỗi xử lý.
+I05.03	1	1	spectrum	Đọc phổ có đối chiếu bằng tai	W	Dự đoán vùng dư trước khi nhìn phổ, nêu một trường hợp mắt và tai khác nhau.
+I05.04	1	4		Tách che lấp khỏi mức quá nhỏ	W	Nêu lớp gây che và phép thử loại trừ lỗi mức tổng.
+I05.05	1	3		Dọn phối khí trước EQ	W	Bảo vệ lựa chọn giữa đổi tiếng, đổi âm vực và giữ phối khí.
+I05.06	1	2	eq	Đặt EQ theo giả thuyết nghe	W	Chỉ ra điều bớt khó chịu và điều mất đi sau xử lý ở cùng độ lớn.
+I05.07	1	3	vocal_eq	Giữ thân giọng khi làm rõ lời	W	Nghe được chữ mốc mà âm nguyên âm không mỏng ở đoạn vắng.
+I05.08	1	3		Loại tiếng ù mà không khoét nốt	W	Phân biệt cộng hưởng cố định với cao độ cần giữ.
+I05.09	1	4		Sửa mix thay đổi khi nghe nhỏ	W	Nêu hai vai còn theo được ở mức thấp và vai mất trước.
+I05.10	1	5		Bản mix tĩnh có chủ đích	E	Tự cân một bài nguyên vẹn, nộp hai cách ưu tiên và ghi điểm phải hy sinh.
+I06.01	1	1		Nghe chênh lệch trong một câu	W	Phân biệt một từ nhô với độ lớn cả câu và chọn cách kiểm soát.
+I06.02	1	2	compression	Chọn khi nào bộ nén hoạt động	W	Nhận ra vùng bị giảm mức và kiểm câu nhẹ có bị kéo theo.
+I06.03	1	2		Cho bộ nén hồi đúng khoảng thở	W	Nghe mức trở lại trước hay sau nhát kế và tác động lên nhịp.
+I06.04	1	3	transient_shape	Giữ đầu trống khi nén	W	Cú đầu rõ và thân gọn, không chỉ lớn hơn sau bù mức.
+I06.05	1	2	sidechain	Nhường trầm theo cú kick	W	Bass hạ đúng khi kick cần chỗ, trở lại không hụt câu.
+I06.06	1	3	space	Tạo chiều sâu bằng vang chung	W	Phân biệt gần xa khi mức nguồn khô gần bằng nhau.
+I06.07	1	3		Đặt tiếng lặp vào khe câu	W	Nghe được lần đáp mà không nhân đôi chữ tiếp theo.
+I06.08	1	3	stereo_width	Kiểm chiều rộng khi về mono	W	Chỉ ra lớp tụt khi gộp, giữ được yếu tố chính trong cả hai cách nghe.
+I06.09	1	4		Tự động hóa chuyển cảnh	W	Chuyển động nghe rõ nhưng không nhảy mức tại biên.
+I06.10	1	5		Bài độc lập 3 · gần và xa	E	Tự hoàn tất bài mới có hai không gian, lưu phiên bản trước sau và lựa chọn cuối.
+I07.01	1	1	reference_mix	Chọn đoạn tham chiếu tương đương	L	Ghi vùng so có cùng nhiệm vụ và điểm không tương đương của hai bản.
+I07.02	1	2		Cân mức trước khi tin ấn tượng	L	Sau khi đổi thứ tự, mô tả khác biệt còn lặp lại ngoài độ lớn.
+I07.03	1	2		Dùng ABX để kiểm khả năng nhận ra	L	Chốt X giống A hay B trước khi xem kết quả, ghi dấu hiệu nghe dùng để chọn.
+I07.04	1	2		Ghi lỗi để người khác tìm lại	L	Ghi mốc bắt đầu, kết thúc, lớp bị ảnh hưởng và điều nghe được.
+I07.05	1	4		Đặt hai giả thuyết cạnh tranh	L	Có một phép thử cho hai dự đoán trái nhau.
+I07.06	1	3		Chọn lỗi sửa trước	L	Xếp thứ tự theo tác động lên mục tiêu và khả năng lặp lại.
+I07.07	1	3		Bắt tác dụng phụ ngoài vùng sửa	L	Ghi một điểm tốt hơn và một chỗ phải đánh đổi hoặc chưa đổi.
+I07.08	1	3		Phân biệt mệt tai với lỗi bản phối	L	So ghi chú trước và sau nghỉ về cùng một mốc.
+I07.09	1	4		Tự phản biện một lựa chọn yêu thích	L	Trình bày được lý do âm nhạc để bỏ chi tiết ưa thích.
+I07.10	1	5		Bài độc lập 4 · sửa theo bằng chứng	E	Chốt bài khác với hồ sơ A/B, hai giả thuyết, thử loại trừ và lựa chọn sau nghỉ.
+I08.01	1	1		Viết cam kết hoàn thành bài	D	Chọn hạn cụ thể, thời lượng làm, người nghe và hai điều phải nghe được.
+I08.02	1	2		Bắt đầu sạch với vật liệu tự viết	D	Tạo bản đầu từ trống, ghi nguồn mỗi âm và mốc nhận diện ý chính.
+I08.03	1	2		Quản lý hai nhánh nghệ thuật	D	Mở đúng bản A và B mà không ghi đè nguồn dùng chung.
+I08.04	1	3		Chốt bố cục trước mix cuối	D	Nghe toàn bài không lặp, không có đoạn tạm vô ý và mọi chuyển cảnh có lý do.
+I08.05	1	3		Xuất bản trước mastering	E	Bản xuất mở đúng, còn khoảng dự phòng theo yêu cầu tiếp nhận và giữ màu chủ ý.
+I08.06	1	2		Kiểm đầu cuối và khoảng im	W	Ghi giây âm đầu, đuôi cuối và khoảng im có chủ ý.
+I08.07	1	3		Trình bày hai hướng hợp lệ	D	Mỗi phương án có một ưu điểm, một tổn thất và một mốc nghe minh họa.
+I08.08	1	3		Xử lý ý kiến trước lần khóa cuối	W	Phân loại đề nghị thành lỗi, sở thích và việc ngoài đề.
+I08.09	1	4		Phục hồi trước khi tuyên bố xong	D	Mở lại được bản chốt từ thư mục bản sao và xác định đúng tệp nguồn.
+I08.10	1	5		Bài độc lập 5 · từ trống đến bản giao	E	Tự chọn hạn, hoàn tất bài mới, nghỉ rồi tự sửa. Nộp hai bản, lựa chọn cuối và danh mục năm bài khác nhau.
+A01.01	1	1	reharm	Lập bản đồ nốt neo trước tái hòa âm	M	Giữ được các chữ trọng tâm và chỉ ra chỗ có thể đổi nền.
+A01.02	1	2		Tạo lực hút tạm tới hợp âm phụ	M	Nghe điểm đến rõ nhưng chưa nhầm thành đổi giọng dài.
+A01.03	1	2	modes	Mượn màu từ điệu thức cùng chủ	M	Chỉ đúng bậc thay đổi và nghe cách trở lại màu cũ.
+A01.04	1	3	substitution	Thử thay át cách ba cung	M	Nghe hướng bass mới và kiểm cặp nốt có lực giải dưới giai điệu.
+A01.05	1	3		Nối hai nền bằng hợp âm lướt	M	Cảm giác di chuyển tăng mà nốt lướt không chiếm điểm đến.
+A01.06	1	3		Xếp hợp âm mở rộng không che giọng	M	Nghe màu mở rộng ở cả stereo và mono, lead còn nổi.
+A01.07	1	3		Xử lý nốt biến âm trên át	M	Hát riêng được đường giải của nốt đổi và kiểm tác dụng ở lúc về.
+A01.08	1	3		Dùng khoảng trống thay cho đổi hợp âm	M	Giữ được hướng câu dù nền vắng tại một nốt căng.
+A01.09	1	4		Sửa bản tái hòa âm quá nhiều màu	M	Chọn một lần đổi cần bỏ, giải thích hướng đi rõ hơn hoặc kém đi.
+A01.10	1	5		Bản phối có màu riêng mà giọng vẫn rõ	W	Mốc một nghe nốt căng đi đâu, mốc hai nghe độ rõ của lead. So mạch câu và nét riêng khi bỏ một lớp, nghe mono và cân mức.
+A02.01	1	1	modulation	Chuyển giọng bằng hợp âm chung	M	Nghe cùng một khối mang hai vai và chỉ mốc tai nhận tâm mới.
+A02.02	1	2		Đổi giọng trực tiếp ở ranh giới	M	So cú đổi đột ngột với cách nối mềm khi cùng đích.
+A02.03	1	3		Đi tới giọng xa bằng một nốt giữ	M	Nghe nốt đứng yên đổi chức năng và đánh giá độ thuyết phục của điểm đến.
+A02.04	1	2		Giữ bass pedal qua phần chuyển	M	Xác định chỗ âm nền đứng yên tạo sức căng và khi nào cần nhả.
+A02.05	1	3		Viết bè trên như một đường độc lập	M	Hát được bè cao qua đổi tâm mà không phá nhận diện giọng chính.
+A02.06	1	3		Nén và giãn nhịp hòa âm	M	Cùng số phách nhưng cảm giác tiến tới điểm chuyển khác đi.
+A02.07	1	3		Chọn tông theo vùng hát bền	M	Kiểm cả nốt thấp, cao và vùng phải ở lâu trước khi chốt.
+A02.08	1	2		Sửa bè sau khi dịch tông	M	Bass vẫn đọc được và bè cao không lấn giọng sau lần chuyển.
+A02.09	1	4		Kiểm cao trào có cần nâng tông	E	Bảo vệ lựa chọn sau khi so hai phương án đạt đỉnh.
+A02.10	1	5		Bản chuyển tông dùng được cho biểu diễn	E	Tự thiết kế đường chuyển và trở về hoặc kết ở tâm mới, nộp hai phương án cho cùng giới hạn giọng.
+A03.01	1	1		Lập bản đồ lệch nhỏ giữa các bè	M	Chỉ ra hướng sớm trễ của một vai so với vai mốc ở ba điểm.
+A03.02	1	3		Tạo độ lơi có kiểm soát	M	Chân còn giữ đều khi một bè có cảm giác lùi.
+A03.03	1	2		Tách lệch đều với lệch từng cú	M	Phân biệt một hàng trễ ổn định với trôi dần qua ô.
+A03.04	1	2		Chồng hai cách chia cùng chu kỳ	M	Gõ riêng được hai lớp và chỉ lúc cùng trở lại đầu chu kỳ.
+A03.05	1	2		Dùng nhóm nhấn vượt vạch ô	M	Nghe điểm nhấn dịch qua vạch rồi về mà không tưởng đổi tốc độ.
+A03.06	1	3		Chọn nhịp lẻ vì câu nhạc cần	M	Đếm được các nhóm con và giải thích vì sao thêm hay bỏ một phách.
+A03.07	1	3		Đổi groove theo trọng âm lời	M	Từ chính rõ nghĩa khi lớp trống đổi nhấn.
+A03.08	1	3		Kiểm groove khi đổi tempo	M	Chỉ ra phần còn đúng theo tỷ lệ phách và phần cần đổi theo thời gian thực.
+A03.09	1	4		Sửa bè gõ bị cảm giác kéo hai hướng	M	Loại trừ ít nhất một trong lỗi lưới, độ trễ nguồn và xung đột nhấn.
+A03.10	1	5		Groove sống qua ba bối cảnh	E	Tự tạo một nhịp có dấu nhận diện qua đoạn thưa, đoạn lời dày và đoạn nối.
+A04.01	1	1		Đặt quy tắc cho bảng màu âm thanh	E	Nhận ra hai thuộc tính chung của các nguồn khác vai.
+A04.02	1	2		Thu lại tiếng tự tạo thành nguyên liệu	W	Đối chiếu bản gốc và WAV in hiệu ứng ở cùng mốc và mức.
+A04.03	1	2		Biến một chi tiết thành họ âm sắc	W	Nghe được gốc chung mà mỗi biến thể phục vụ một việc.
+A04.04	1	3		Pha màu bằng đường song song	W	Giữ được nét khô sau khi thêm lớp xử lý mạnh.
+A04.05	1	2		Đặt tương phản nhám và mịn	L	Chỉ ra điểm đổi bề mặt mà không phải tăng độ lớn.
+A04.06	1	3		Kiểm pha của lớp chồng	W	Mô tả ảnh hưởng khi cộng hai lớp ở mono và stereo qua nhiều nốt.
+A04.07	1	3		Tạo mới bằng cách rút lớp	W	Mô tả chi tiết mới lộ ra khi bớt tiếng và tác động tới năng lượng.
+A04.08	1	3		Tạo dấu chuyển từ tiếng trong bài	E	Âm chuyển gợi lại nguồn cũ và dẫn tai tới đúng điểm rơi.
+A04.09	1	4		Sửa bảng màu nghe như nhiều dự án	E	Nêu nguồn lệch ngữ cảnh và kiểm hai cách đưa nó về cùng thế giới.
+A04.10	1	5		Thư viện nhỏ có truy vết	E	Tự tạo bảng âm cho hai cảnh, ghi quyền, đường tạo và bản tối giản sau khi bỏ một lớp.
+A05.01	1	1		Chỉ đạo bằng mục tiêu nghe	D	Hai lượt khác cách nhấn một từ và có phản hồi về mức thoải mái.
+A05.02	1	2		Giữ nét riêng qua chỉnh sửa	L	Một nét luyến hoặc hơi vẫn nhận ra, vấn đề kỹ thuật giảm.
+A05.03	1	2		Chọn và căn bè đôi	L	Giọng chính dày hơn mà không nhân đôi phụ âm.
+A05.04	1	3	vocal_arrangement	Viết bè hòa âm theo lời	E	Bè phụ nâng chữ trọng tâm, không đổi nghĩa hoặc lấn câu chính.
+A05.05	1	3		Đặt ad-lib có đối thoại	W	Lời chính còn rõ và phần ứng đáp thêm ý ở khoảng nghỉ.
+A05.06	1	2	de_essing	Xử lý âm xát không làm ngọng	W	Chữ còn đủ phụ âm trong khi âm xì bớt chói.
+A05.07	1	4		Tách bật hơi khỏi âm trầm có ích	W	Giảm tiếng bụp mà chữ còn thân và không bị hụt.
+A05.08	1	3	delay_throw	Đẩy hiệu ứng vào chữ cuối	W	Tiếng vọng trả lời đúng chữ đã chọn, không lặp câu trước.
+A05.09	1	4		Cho phối khí nhường giọng theo chữ	E	Lời rõ hơn mà không tăng cả kênh giọng.
+A05.10	1	5		Brief nghệ sĩ · gần gũi nhưng đủ lực	E	Hoàn tất sản phẩm thứ nhất cấp 4 cho giọng hoặc lead riêng. Hai cách nâng điệp khúc, ghi mục tiêu và bản chọn.
+A06.01	1	1	bus_mix	Quyết định xử lý trên bus hay từng kênh	W	Nghe các lớp ảnh hưởng nhau ở một mốc có cú lớn.
+A06.02	1	2	saturation	Chọn mức bão hòa theo họa âm	W	Đường trầm dễ nhận hơn hoặc thân dày hơn sau khi bù mức, không phát sinh cạnh khó chịu.
+A06.03	1	3		Giữ cú đánh khi nén song song	W	Thân hiện rõ mà tương phản đầu cú vẫn còn.
+A06.04	1	2		Chỉ xử lý vùng chói khi cần	W	Chữ chói giảm nhưng phần yên giữ sáng.
+A06.05	1	3		Cân nhắc nén đa dải	W	Đánh giá riêng vùng trầm dao động và độ ổn định giọng ở vùng khác.
+A06.06	1	1		Phân tích giữa và biên	W	Chỉ ra tiếng nào nổi ở tổng hai kênh và ở phần khác biệt, kiểm khi gộp.
+A06.07	1	4		Tìm triệt pha trên đường gửi	W	Xác định vấn đề theo đường khô, đường gửi hay khi cộng hai đường.
+A06.08	1	3	mix_automation	Vẽ mức theo ý nghĩa câu	W	Giọng đi qua phần nền đổi mật độ mà không nghe như bị kéo lên xuống.
+A06.09	1	4		Đơn giản hóa chuỗi xử lý	W	Chỉ được tầng nào bỏ mà không mất mục tiêu, ghi điều kiện nghe.
+A06.10	1	5		Brief sửa mix · giữ lực và trả độ rõ	E	Hoàn tất sản phẩm thứ ba cấp 4 từ bản có lỗi. Nộp chẩn đoán, hai hướng sửa và một bản cuối.
+A07.01	1	1	crest_factor	Đọc độ lớn cùng tương phản động	W	Giải thích hai bản có đỉnh gần nhau nhưng độ lớn và cảm giác nhấn khác.
+A07.02	1	2		Chọn thứ tự chỉnh màu và kiểm đỉnh	W	Chỉ ra tầng làm bộ giới hạn phản ứng khác dù dùng cùng thiết lập.
+A07.03	1	3	mastering	Phân biệt giới hạn đỉnh và cắt ngọn	W	Tìm mốc đầu âm biến dạng, so xử lý ít hơn với bản nhận được.
+A07.04	1	1	intersample_peak	Đọc đúng giới hạn đỉnh nội suy	W	Phân biệt đỉnh mẫu và ước lượng true peak trên cùng bản xuất.
+A07.05	1	2	limiter_chain	Chọn độ can thiệp của limiter	W	Nêu ngưỡng bắt đầu mất lực hoặc hơi nhún trên câu.
+A07.06	1	2	translation	Kiểm cân bằng qua thiết bị	L	Nêu điểm lặp trên hai hệ và điểm chỉ có ở một hệ.
+A07.07	1	3		Chọn định dạng theo đầu nhận	W	Xác minh số kênh, tần số lấy mẫu, độ sâu bit và loại tệp so với yêu cầu.
+A07.08	1	3		Nghe bản nén sau mã hóa	W	Nhận ra chỗ dễ mất chi tiết hoặc ghi không phân biệt ổn định ở điều kiện thử.
+A07.09	1	4		Cân tương quan giữa nhiều bài	W	Giữ chủ ý bài gần và bài rộng khi phát nối không chạm núm âm lượng.
+A07.10	1	5		Duyệt gói master theo brief	E	Tự giao bản chính và bản nghe thử, ghi điều kiện đo, lỗi còn thiếu và quyết định phát hành giả định.
+A08.01	1	1		Giải mã yêu cầu phong cách	L	Viết hai đặc điểm nghe được từ nguồn hợp lệ và một giả định cần kiểm.
+A08.02	1	2		Giữ dấu giai điệu khi đổi groove	E	Ngân lại được cùng ý dù nền chuyển động khác hẳn.
+A08.03	1	3		Đổi ngôn ngữ hòa âm mà giữ lời	E	Chỉ ra nốt làm cầu nối giữa hai cách hiểu cùng câu.
+A08.04	1	3		Chuyển vai nhạc cụ giữa hai bản phối	E	Hai hướng có cách phân công khác nhau ngay cả khi dùng chung nguồn.
+A08.05	1	2		Đặt giọng trong không gian khác	E	Vẫn nghe được lời ở cả cách hát gần và cách đặt trong nhóm.
+A08.06	1	3		Đưa nét địa phương vào câu chuyện có căn cứ	E	Giải thích hai lựa chọn qua nhấn chữ, khoảng nghỉ hoặc luyến và kiểm khi bỏ một yếu tố.
+A08.07	1	3		Thiết kế theo nơi nghe	E	Chỉ ra quyết định phục vụ nghe gần và quyết định phục vụ không gian chung.
+A08.08	1	3		Kiểm bản phối khi bỏ dấu hiệu dễ đoán	E	Sau khi tắt nguồn nổi nhất, vẫn mô tả được khác biệt bằng chuyển động âm nhạc.
+A08.09	1	4		Sửa bản đổi phong cách mất nhận diện	E	Tìm chính xác mốc không còn nhận ra câu gốc và hai cách khôi phục.
+A08.10	1	5		Brief đổi phong cách · một ý hai hướng	E	Hoàn thiện sản phẩm thứ hai cấp 4, giữ ý chính tự viết. Giao hai hướng có khác biệt về groove, nền, giọng và không gian.
+R01.01	1	1		Tách mục đích khỏi mô tả cảm tính	D	Chuyển yêu cầu “gần nhưng lớn” thành hai tiêu chí nghe và một điều cần hỏi.
+R01.02	1	2		Xác định người nghe và điểm sử dụng	D	Chỉ ra hai lựa chọn khác nhau cho cùng bài ở hai hoàn cảnh.
+R01.03	1	2		Chốt giới hạn âm vực trước phối	D	Có vùng dự kiến, ba mốc cần người hát kiểm và phương án hạ tông.
+R01.04	1	2		Khóa ràng buộc định dạng	D	Lập danh sách bản cần giao và phép thử mở cho từng bản.
+R01.05	1	3		Chia lịch ngược từ ngày giao	D	Có thời gian thực cho lần nghe nghỉ, sửa và kiểm gói.
+R01.06	1	3		Đặt điều kiện duyệt theo mốc	D	Mỗi tiêu chí dẫn tới một dấu hiệu nghe hoặc phép xác minh cụ thể.
+R01.07	1	4		Gỡ hai yêu cầu trái nhau	D	Đề xuất hai cách ưu tiên cùng chi phí cụ thể.
+R01.08	1	3		Quản lý yêu cầu đổi giữa chừng	D	Nêu phần bị tác động, phiên bản giữ nguyên và mốc phải duyệt lại.
+R01.09	1	4		Cắt giảm khi sắp hết thời gian	D	Nộp được phần thiết yếu và danh sách việc hoãn có lý do.
+R01.10	1	5		Nhận brief và giao bản định hướng	D	Tự đặt lịch và làm bản nghe đầu cho ca sĩ cần câu rõ, nền có chuyển động nhưng ít lớp. Nộp hai hướng và điều cần xác nhận.
+R02.01	1	1		Chuẩn bị buổi làm việc có đồng thuận	D	Có danh sách mục tiêu, quyền thu, cách dừng và giới hạn chia sẻ.
+R02.02	1	2		Tìm ưu tiên của người hát	D	Phân biệt điều người hát nói với điều người phối tự suy đoán.
+R02.03	1	2		Chuẩn bị bản nghe trong tai	L	Người diễn có thể tìm điểm vào và nghe giọng mình, đường ghi không bị đổi ngoài ý.
+R02.04	1	3		Hướng dẫn take mà không áp đặt	D	Ghi câu hướng dẫn tôn trọng, thay đổi nghe được và quyền chọn giữ bản cũ.
+R02.05	1	2		Đặt tên và ghi chú ngay sau lượt	D	Tìm lại đúng take chỉ từ mã và mốc. Tách dữ kiện khỏi sở thích.
+R02.06	1	4		Quyết định thu thêm hay dùng bản có	D	Nêu lợi ích dự kiến của lượt thêm và khi nào cần dừng.
+R02.07	1	3		Chọn take theo câu chuyện toàn đoạn	L	Bảo vệ một lựa chọn có khuyết nhỏ nhưng giữ được diễn tiến cảm xúc.
+R02.08	1	3		Xử lý bất đồng về bản sửa	D	Có bản đối chiếu, ý kiến thực hoặc mô phỏng được ghi đúng và tiêu chí chốt.
+R02.09	1	4		Ghi biên bản phiên có thể tiếp tục	D	Mở lại đúng đoạn cần làm và phân biệt điều đã chọn với việc còn hỏi.
+R02.10	1	5		Phiên làm việc trọn vẹn	D	Tự tổ chức một buổi hoặc mô phỏng bằng nguồn cá nhân. Giao bản chọn, bản thay thế, ghi chú chỉ đạo và quyền.
+R03.01	1	1		Giải nghĩa “chưa đủ mở”	D	Nêu hai giả thuyết về độ rộng hoặc tương phản và chọn mốc phân biệt.
+R03.02	1	2		Hỏi lại mà không gợi đáp án	D	Ghi một câu hỏi mở và một cách khoanh đúng vùng có vấn đề.
+R03.03	1	2		Thiết kế hai bản sửa độc lập	E	Hai phương án xuất phát cùng bản gốc, mỗi phương án kiểm một nguyên nhân.
+R03.04	1	2		Viết nhật ký thay đổi có thể đảo	W	Tìm đúng tham số hoặc clip để hoàn tác riêng một việc.
+R03.05	1	3		Kiểm mù khi chênh lệch nhỏ	L	Phân biệt nhận diện, sở thích và phản hồi thật của người khác.
+R03.06	1	3		Xử lý hai ý kiến trái hướng	D	Nêu điều hai bên cùng cần và một lựa chọn đánh đổi.
+R03.07	1	3		Phát hiện yêu cầu vượt phạm vi	D	Phân biệt sửa theo mục tiêu ban đầu với viết lại hướng mới.
+R03.08	1	4		Kiểm hồi quy âm nhạc sau sửa	D	Chứng minh thay đổi ở điệp khúc không phá phiên khúc hoặc đuôi bài.
+R03.09	1	4		Trình bày lý do không áp dụng góp ý	D	Có minh chứng nghe cho cả lợi ích lẫn chi phí của yêu cầu mô phỏng.
+R03.10	1	5		Vòng sửa có thay đổi giữa chừng	D	Giao bản đầu rồi xử lý đề mô phỏng “mở hơn, giọng gần, giữ tempo”. Ghi hai cách, bản sửa và quyết định cuối.
+R04.01	1	1		Thu gọn project mà còn đường quay lại	D	Bản sao nhẹ hơn mở đúng mốc và bản gốc còn nguyên.
+R04.02	1	2		Đặt tên bản giao không gây nhầm	D	Từ tên và bảng mục lục chọn đúng bài, vai trò và phiên bản.
+R04.03	1	3		Xuất stems cùng mốc	W	Các nhóm mở từ cùng điểm và ghép đúng nhịp, ghi sai khác với mix tổng.
+R04.04	1	3		Làm bản không giọng đúng yêu cầu	W	Không còn phần giọng cần bỏ hoặc đuôi lọt. Bè cần giữ vẫn đúng.
+R04.05	1	2		Chuẩn bị bản nghe thử phân biệt với master	W	Nghe đúng đoạn đại diện và nhận ra tệp nào không dùng làm nguồn chính.
+R04.06	1	2	rights_inventory	Kiểm kê quyền tác phẩm và bản thu	D	Tách thông tin người viết, người diễn, nguồn ghi và phạm vi được dùng.
+R04.07	1	4	sample_log,sample_terms	Đối chiếu điều kiện sample với gói giao	D	Nêu riêng phạm vi dùng trong mix và giao lại nguồn tách.
+R04.08	1	3	song_credits	Ghi credit theo đóng góp	D	Vai trò có căn cứ và tên hiển thị đúng lựa chọn đã xác nhận.
+R04.09	1	4	distribution	Đối soát manifest trước bàn giao	D	Danh sách tệp khớp tên, vai trò, định dạng và phiên bản thực tế.
+R04.10	1	5		Diễn tập khôi phục gói bàn giao	D	Tự mở gói ở phiên sạch, kiểm đủ nguồn được phép và ghi lỗi phục hồi.
+R05.01	1	1		Viết tuyên bố nghệ thuật cho EP	D	Hai đặc điểm nghe được liên kết các bài và một giới hạn để mỗi bài còn riêng.
+R05.02	1	2		Chọn ba bài không đếm trùng phiên bản	D	Xác định nhiệm vụ riêng của từng bài và lý do loại một bản cạnh tranh.
+R05.03	1	3		Tạo sợi dây âm sắc giữa các bài	L	Nhận ra liên hệ ngay khi đổi nhạc cụ dẫn, mỗi bài vẫn có vùng riêng.
+R05.04	1	3		Xếp thứ tự theo đường năng lượng	L	Giải thích hai điểm nối và vai trò của bài cuối.
+R05.05	1	2		Chốt khoảng cách giữa các track	W	Đuôi bài trước đủ thở và đầu bài sau vào đúng cảm giác dự tính.
+R05.06	1	2		Nghe xuyên EP ở một mức	L	Ghi ba mốc có bước nhảy về giọng, bass hoặc độ sáng và quyết định giữ hay sửa.
+R05.07	1	4		Lưu dấu quyết định xuyên dự án	D	Tìm lại được một thay đổi từ yêu cầu ban đầu đến WAV cuối cùng.
+R05.08	1	3	portfolio_case	Trình bày một case study có thể kiểm	D	Người đọc biết vấn đề, hai lựa chọn, mốc A/B và điều chưa xác minh.
+R05.09	1	4	release_plan	Lập lịch giao lại portfolio	D	Mỗi bản có trạng thái, credit, ngày kiểm và bước còn chờ. Không gửi tự động.
+R05.10	1	5		Tốt nghiệp tự kiểm · EP và portfolio	D	Giao trên máy EP tối thiểu ba bài, hồ sơ nguồn, credit, lịch sử sửa, case study, manifest và bằng chứng mở lại. Không tự cấp chứng nhận.

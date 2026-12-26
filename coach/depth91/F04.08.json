@@ -1,0 +1,107 @@
+{
+  "id": "F04.08",
+  "problem": "Sửa một cú ở cuối Playlist, quay lại đầu thì cú ấy cũng đổi. Hãy tạo một biến thể riêng và chứng minh bản gốc vẫn nguyên sau khi mở lại.",
+  "input": "Dự án đã lưu bản dự phòng. Hai Pattern Clip nằm ở hai thời điểm và cùng trỏ một Pattern có ít nhất một nốt dễ nhận.",
+  "alternative": "Không cần thiết bị thu. Có thể kiểm số mẫu và sự kiện bằng mắt trước. Thiếu tiếng thì ghi chưa xác nhận tác dụng khi phát.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.06",
+      "why": "Tìm đúng clip trên Playlist.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.09",
+      "why": "Lưu nhánh trước khi sửa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu kéo một clip sang hàng Playlist khác, nó có tự sở hữu bộ nốt riêng không? Bạn sẽ kiểm điều này mà không phá bản đầu bằng cách nào?",
+  "explain": "Pattern chứa lệnh chơi. Pattern Clip đặt một lần dùng các lệnh đó vào bài. Hai vị trí có thể cùng đọc một mẫu nên chỉnh lệnh trong mẫu sẽ tác động đến mọi lần dùng nó.",
+  "principles": [
+    "Tách Pattern giúp thay nội dung nốt của một lần dùng. Chuyển vị trí clip trên trục bài chỉ đổi thời điểm nó phát. Theo dõi nguồn mẫu và thời điểm như hai thông tin riêng.",
+    "Một Pattern mới vẫn có thể điều khiển cùng nhạc cụ trong Channel Rack. Sửa tiếng hoặc hiệu ứng dùng chung có thể đổi cả hai bản ngay khi nốt đã độc lập."
+  ],
+  "example": "Bạn muốn duy nhất lượt cuối nhẹ hơn. Tách mẫu cuối rồi sửa lực một nốt. Nếu hai bộ cột lực khác nhau nhưng cả hai cùng đổi màu sau khi chỉnh nhạc cụ, nguyên nhân thứ hai là nguồn tiếng chung, không phải nốt bị sao ngược.",
+  "exception": "Muốn sửa một nốt sai ở mọi lần lặp giống nhau thì dùng chung mẫu lại hữu ích. Đừng tách từng clip trước khi xác định phạm vi sửa.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn từng Pattern Clip, ghi vị trí, tên hoặc số Pattern và một nốt đánh dấu. Lưu dự án riêng. Mở menu của đúng clip sau, chọn Make unique.",
+      "check": "Lượt đầu giữ mẫu cũ, lượt sau trỏ tới mẫu khác nhưng chưa có thay đổi nốt.",
+      "undo": "Nếu không thấy mục này, kiểm loại clip. Có thể sao nội dung sang Pattern trống rồi thay riêng lần sau trong bản dự phòng."
+    },
+    {
+      "action": "Từ clip sau mở đúng mẫu và đổi một nốt dễ nhận trong Piano roll. Chuyển về Song, nghe qua hai lần. Lưu, mở lại và xem cả hai mẫu.",
+      "check": "Sự kiện thay đổi chỉ có ở lần sau, lần đầu vẫn khớp ghi chú ban đầu.",
+      "undo": "Nếu cả hai đổi, quay về dự phòng và kiểm mẫu đang sửa cùng những clip khác trỏ tới nó."
+    }
+  ],
+  "checkpoint": "Hai mẫu đã khác mã chưa? Bạn chỉnh nốt trong Pattern hay chỉnh một thông số nhạc cụ dùng chung?",
+  "compare": "Nghe hai lần ở Song với cùng nguồn tiếng. So nốt được chọn và một nốt không đổi. Mở lại thấy đúng lần cần sửa mới giữ.",
+  "vary": "Đặt ba lần cùng mẫu, chỉ tách lượt giữa làm câu trả lời. Thử sửa một nốt chung ở hai lượt ngoài trên bản sao và dự đoán lượt giữa.",
+  "problems": [
+    {
+      "sign": "Biến thể lan ngược về đầu",
+      "test": "So mã Pattern của hai clip và mã đang mở trong Piano roll. Kiểm có clip trùng vị trí.",
+      "remedy": "Khôi phục gốc, tách đúng lần rồi sửa một nốt thử. Không dựa vào màu hoặc hàng để xác nhận độc lập."
+    },
+    {
+      "sign": "Nốt khác mà cả hai cùng đổi màu âm",
+      "test": "So hai bộ nốt và kiểm tên kênh phát cùng tuyến Mixer.",
+      "remedy": "Hoàn tác chỉnh nhạc cụ chung. Trở về phép thử chỉ đổi sự kiện, ghi nhu cầu tách kênh nếu cần đổi chất tiếng."
+    },
+    {
+      "sign": "Chỉ nghe đi nghe lại biến thể",
+      "test": "Kiểm đang phát riêng Pattern hay cả Song và vị trí bắt đầu.",
+      "remedy": "Chọn phát bài từ trước clip đầu, bỏ vùng lặp hẹp rồi so cả hai."
+    }
+  ],
+  "hints": [
+    "Hai hình trên Playlist đang đọc từ mấy bộ lệnh?",
+    "Ghi mã mẫu của mỗi lần rồi mở nốt từ chính clip bạn định đổi.",
+    "Tách clip sau bằng Make unique, kiểm mã mới rồi sửa một sự kiện, tránh chạm nhạc cụ chung."
+  ],
+  "assignment": "Dùng ba lần của một Pattern do bạn làm. Cho lần giữa đáp khác, giữ hai lần ngoài dùng chung. Chứng minh phạm vi thay đổi sau khi lưu và mở lại.",
+  "output": "Dự án có ba vị trí, hai nguồn mẫu và ghi chú sự kiện khác biệt ở giữa.",
+  "evidence": [
+    "Vị trí và mã nguồn Pattern của ba lượt sau mở lại",
+    "Nốt chỉ đổi ở giữa và thuộc tính nguồn tiếng vẫn dùng chung"
+  ],
+  "marker": "Mốc kiểm · ba clip trên Playlist",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không mở FLP để xác minh liên kết. Mã mẫu khác chưa chứng minh nhạc cụ và Mixer độc lập.",
+  "recheck": "Mở lại dự án từ thư mục đã lưu, đọc mã từng clip và kiểm sự kiện ở cả ba lần trong Song.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách đúng lượt",
+      "levels": [
+        "Sửa lan cả ba",
+        "Tạo được mẫu riêng",
+        "Lượt giữa đổi, hai lượt ngoài dùng chung sau khi mở lại",
+        "Sửa chung hai lượt ngoài mà bảo toàn lượt giữa"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm chỗ dùng chung",
+      "levels": [
+        "Dựa vào màu clip",
+        "Đọc mã mẫu",
+        "Phân biệt nốt chung với nhạc cụ chung",
+        "Truy ra trường hợp phát nhầm Pattern hoặc clip chồng"
+      ]
+    }
+  ],
+  "recall": "Tạo hai lần dùng chung và một biến thể cuối. Sửa một lỗi chung ở hai lần đầu rồi mở lại xác nhận phạm vi.",
+  "week": "Trong bài khác hãy lên danh sách chỗ cần nhận cùng một sửa và chỗ cần giữ nguyên. Tách ít mẫu nhất đủ dùng rồi kiểm cả nốt lẫn nguồn tiếng.",
+  "onward": "Dùng biến thể riêng để truy tiếng đúp tại chỗ quay vòng ở F04.09.",
+  "source": "Image-Line Playlist, Pattern Clip và Make unique. Kiểm thủ công bằng mã mẫu và nốt sau khi mở lại.",
+  "review": "Khác hàng không có nghĩa khác Pattern. Đọc mã, thử sửa một sự kiện rồi chọn phạm vi chia sẻ.",
+  "version": 91
+}

@@ -1,0 +1,94 @@
+{
+  "head": "870bbbfffb746cfb53720c5b6396f1b2379b57d5",
+  "source_digest": "4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740",
+  "pyproject_sha256": "073270aea30f1f4df9b1d9e43eedd7e4b1e8ccda8c4e450e860d1181e9c71e31",
+  "lesson_bytes_sha256": "225226ce835af6eddbf3c104d44bd2642a1bef97c45683c52257b32dbb4d8386",
+  "runs": [
+    {
+      "run": "20261225-145938-5f2531-web350pcb",
+      "steps": [
+        {
+          "step": "lint",
+          "exit": 0,
+          "seconds": 3.774,
+          "log_sha256": "2e040670702036008919039628fc7a1061045344aa5cae71c387c6d707a1c4da"
+        },
+        {
+          "step": "typecheck",
+          "exit": 0,
+          "seconds": 6.007,
+          "log_sha256": "8fa1cf5506304e8abac55868e7f1a136c9b1dde57a3981a382da4c21ea129a6f"
+        },
+        {
+          "step": "test-unit",
+          "exit": 0,
+          "seconds": 4.057,
+          "counts": {
+            "passed": 68,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "f3bec61be5f21523e5a92664c411577ba443117a082ec97d0a38ea56faa13037"
+        },
+        {
+          "step": "build",
+          "exit": 0,
+          "seconds": 9.618,
+          "log_sha256": "f2479eec1b181f70415a083ea207dde029a950b60a0a34d1f75964851b3b1e84"
+        },
+        {
+          "step": "diff",
+          "exit": 0,
+          "seconds": 0.084,
+          "log_sha256": "150ae8251ec26b56b913faae5bae7dbadf1f27f88f6ca8c11c41fabc952353e3"
+        }
+      ]
+    },
+    {
+      "run": "20261225-150021-4d83cb-py350lessons91b",
+      "steps": [
+        {
+          "step": "pytest",
+          "exit": 0,
+          "seconds": 527.946,
+          "counts": {
+            "passed": 3632,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "7c0d23d4c1bf89f3b53dc846ad4c6a93336dfed4d5c78ed884cebf5ca210feb7"
+        }
+      ]
+    },
+    {
+      "run": "20261225-150003-4882c2-install350pcb",
+      "steps": [
+        {
+          "step": "probe",
+          "exit": 0,
+          "seconds": 15.575,
+          "log_sha256": "8fedcee507145bacb43b2a02f829297b422c0307b6cc6ad2049bdd2c3b4d0636"
+        }
+      ]
+    },
+    {
+      "run": "20261225-152517-7e7622-depth350pcb",
+      "steps": [
+        {
+          "step": "edge",
+          "exit": 0,
+          "seconds": 3400.972,
+          "counts": {
+            "passed": 706,
+            "failed": 0,
+            "skipped": 0,
+            "errors": 0
+          },
+          "log_sha256": "910f287cc933d59c2da906db8e326cf6e91a4e54af869bad9fa297922986820b"
+        }
+      ]
+    }
+  ]
+}

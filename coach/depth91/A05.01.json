@@ -1,0 +1,109 @@
+{
+  "id": "A05.01",
+  "problem": "Bạn nói hát tình cảm hơn nhưng hai lượt vẫn giống nhau. Làm thế nào nói rõ điều muốn nghe mà người diễn vẫn được chọn cách làm?",
+  "input": "Một câu bạn tự viết có từ khóa và một bản nền nhẹ. Nếu có người cùng làm, thống nhất trước việc ghi, lưu và phạm vi dùng.",
+  "alternative": "Tự đọc hoặc tự diễn hai lượt, đánh dấu tự luyện. Chưa có mic, viết chỉ dẫn rồi thử nói tại chỗ và ghi phần không nghe lại được. Không điền phản ứng của người khác thay họ.",
+  "minutes": [
+    4,
+    11,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.03",
+      "why": "Tổ chức hai lượt thu có mục đích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.05",
+      "why": "Chọn trọng tâm theo nghĩa câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ở cuối câu, bạn muốn người nghe thấy người kể còn ngập ngừng hay đã quyết định? Dấu nào có thể nghe được?",
+  "explain": "Chỉ đạo là cùng thống nhất đích biểu đạt và một điểm nghe lại. Một take là một lượt diễn. Thay một biến giúp người diễn phản hồi được đề nghị nào hữu ích.",
+  "principles": [
+    "Tách lời kể về cảm xúc khỏi dấu hiệu nghe. Từ gần gũi có thể dẫn tới một cách nhả chữ hoặc một khoảng ngừng. Hãy để người diễn đề xuất cách thể hiện.",
+    "Phản hồi có ích gồm điều nghe ở đâu, tác động tới câu, một phép thử và câu hỏi xem người diễn có thoải mái không. Cho phép dừng hoặc bỏ yêu cầu."
+  ],
+  "example": "Bạn muốn câu kết như đang nói với một người. Lượt đầu phần cuối tách khỏi cả câu. Đề nghị thử một cách nối vào từ cuối, giữ phần trước. Nghe lại cùng nền và hỏi người diễn muốn giữ lượt nào cùng lý do.",
+  "exception": "Kết chữ rõ và mạnh có thể chính là cảm giác gần nếu nhân vật đang khẳng định. Không dùng từ gần để mặc định phải hát nhỏ, đổi kỹ thuật hay tiến sát mic.",
+  "steps": [
+    {
+      "action": "Đọc nghĩa câu, khoanh từ mà nếu đổi cách nhấn sẽ đổi thái độ. Tạo hai vùng take riêng trên Playlist, giữ nền và mức nghe ổn định.",
+      "check": "Có một mục tiêu và một mốc để nghe, biết lượt nào là gốc.",
+      "undo": "Nếu chưa thống nhất ý, diễn giải câu như lời nói trước khi ghi."
+    },
+    {
+      "action": "Nghe A, mô tả một điều cụ thể và mời thử B thay một điểm ở từ đó. Giữ chỉ dẫn ngắn, cho người diễn quyền chọn cách thực hiện.",
+      "check": "Ghi được yêu cầu và điều thực sự đã thử, kể cả nếu đề nghị bị từ chối.",
+      "undo": "Nếu chỉ nhận được câu trả lời mơ hồ, mời chọn giữa hai ý định thay vì ép làm lại."
+    },
+    {
+      "action": "Cân mức phát hai lượt, nghe từ câu trước và hỏi về mức thoải mái, ý muốn giữ hoặc bỏ. Lưu ghi chú không định danh.",
+      "check": "Phân biệt ý kiến của mình với điều người diễn thực sự nói.",
+      "undo": "Nếu tự luyện, ghi cảm nhận của mình và ghi chưa thử cộng tác."
+    }
+  ],
+  "checkpoint": "Một lượt đúng ý bạn nhưng người diễn không muốn dùng sẽ được xử lý ra sao?",
+  "compare": "Luân phiên hai lượt cùng ngữ cảnh, chỉ ra tác động tới từ trước và sau. Dừng khi chỉ dẫn không còn giúp làm rõ ý hoặc người diễn muốn dừng.",
+  "vary": "Thử hướng trái lại cho câu khác, vẫn cho người diễn chọn cách thực hiện.",
+  "problems": [
+    {
+      "sign": "Mỗi lượt khác quá nhiều thứ",
+      "test": "So lời đề nghị với thay đổi về mức, cách nhả và chỗ lấy hơi.",
+      "remedy": "Chọn đúng một điểm ưu tiên, kiểm lại trên hai lượt được phép dùng."
+    },
+    {
+      "sign": "Bản nghe to được chọn ngay",
+      "test": "Giảm mức phát của lượt trội và nghe từ đầu ý.",
+      "remedy": "Căn cứ bằng thời điểm, cách kết và nghĩa còn nghe được, ghi không chắc nếu lợi thế biến mất."
+    }
+  ],
+  "hints": [
+    "Câu đang nói với ai?",
+    "Thay một từ trong chỉ dẫn bằng một việc nghe được thì bạn chọn gì?",
+    "Thử diễn đạt ý định bằng cách kết chữ, không chỉ định cách dùng giọng."
+  ],
+  "assignment": "Viết một chỉ dẫn và thử hai cách nhấn cùng từ trong câu của bạn. So lại nghĩa trong nền, ghi mức thoải mái thực sự được chia sẻ và quyết định. Đánh dấu rõ lượt nào tự luyện, phần nào chưa thực hiện.",
+  "output": "Lưu phiếu chỉ dẫn, nơi giữ hai lượt nếu được phép và ghi chú nghe lại. Thiếu bản thu chỉ lưu kết quả tự thử có giới hạn.",
+  "evidence": [
+    "Ý định, từ khóa và điều giữ cố định",
+    "Chỉ dẫn và thay đổi thực nghe",
+    "Tự luyện hoặc phản hồi thật, giới hạn dùng",
+    "Lượt chọn và lý do dừng"
+  ],
+  "marker": "Mốc nghe · từ khóa cùng cách đi tới và rời chữ",
+  "media": "optional",
+  "required": [],
+  "limit": "Không suy cảm xúc hay mức thoải mái của người khác từ dạng sóng. Không tự nhận đã chỉ đạo ca sĩ khi chỉ tự đọc.",
+  "recheck": "Đọc lại duy nhất câu chỉ dẫn rồi nghe hai lượt không nhìn tên. Đối chiếu với phản hồi thực tế nếu có.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Chuyển ý định thành chỉ dẫn",
+      "levels": [
+        "Chỉ đánh giá hay dở",
+        "Nêu được từ cần đổi",
+        "Một đề nghị cụ thể có mốc nghe và quyền lựa chọn",
+        "Đổi ý định ở câu mới vẫn đưa được chỉ dẫn có thể kiểm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe tác động tới nghĩa",
+      "levels": [
+        "Quyết định theo mức",
+        "Mô tả khác biệt một chữ",
+        "Kiểm cả hai lượt cùng nền và câu lân cận",
+        "Phát hiện lúc chỉ dẫn đạt về âm nhưng làm lệch nghĩa ở ngữ cảnh khác"
+      ]
+    }
+  ],
+  "recall": "Chọn câu mới và đích cảm xúc ngược lại. Thử hai lượt, ghi riêng điều nghe và cảm nhận được phép ghi.",
+  "week": "Với đoạn có lời dày, thử một chỉ dẫn liên quan khoảng nghỉ. So hai lượt từ câu trước và quyết định khi nào nên giữ lượt đầu.",
+  "onward": "A05.02 chọn phần đáng giữ khi ghép các lượt thành một đường cảm xúc.",
+  "source": "Hai lượt do người học tự thử hoặc được người tham gia cho phép.",
+  "review": "Không cần thêm người để tập viết chỉ dẫn. Kỹ năng làm việc cùng người diễn cần phản hồi thật riêng.",
+  "version": 91
+}

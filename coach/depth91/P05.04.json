@@ -1,0 +1,102 @@
+{
+  "id": "P05.04",
+  "problem": "Bạn hạ bộ lọc và thấy nền lùi hẳn. Khi bù mức nghe, nó còn bớt sáng hay chỉ nhỏ đi?",
+  "input": "Một nguồn sáng có cả đầu gõ và phần ngân, một câu dẫn. Dùng bộ lọc thông thấp sẵn có trên nguồn hoặc insert riêng.",
+  "alternative": "Không có lọc trong nhạc cụ thì dùng EQ có kiểu thông thấp trên đường thử. Nếu chỉ có chỉnh treble, ghi là thử giảm cao, chưa kiểm đúng đường lọc.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.03",
+      "why": "Phân biệt thay mức theo thời gian.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân gần độ lớn nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ở đúng tần số cắt, mọi thành phần phía trên có biến mất tức thì không?",
+  "explain": "Bộ lọc thực có vùng chuyển tiếp. Độ dốc chi phối mức suy giảm theo tần số, còn cộng hưởng có thể nhấn vùng gần điểm cắt.",
+  "principles": [
+    "Thông thấp giữ phần thấp tương đối nhiều hơn phần cao. Cutoff đặt vị trí chuyển. Resonance là mức nhấn quanh vùng ấy trên nhiều kiểu lọc, nên giữ thấp lúc dò ban đầu.",
+    "Hạ cutoff có thể giảm cả độ lớn và độ rõ của đầu tiếng. Khi cân lại mức, kiểm cạnh để giữ nhịp và phần thân để biết nền còn che giọng không."
+  ],
+  "example": "Bản lọc làm rõ chữ nhưng tiếng gõ mất cạnh. Cân lại mức, chữ vẫn rõ. Mở bớt lọc tới khi gõ theo được ở đoạn đông, rồi kiểm lại chữ trước khi giữ.",
+  "exception": "Một lớp nền làm nhiệm vụ chia nhịp có thể cần cạnh sáng. Nếu chỉ vướng một mốc, đổi thời gian nhả ở đó có thể ít hại hơn lọc suốt bài.",
+  "steps": [
+    {
+      "action": "Trong Mixer của kênh nền sao, bật lọc thông thấp, để cộng hưởng thấp, bắt đầu khá mở. Hạ dần điểm cắt ở mức nghe nhỏ.",
+      "check": "Chỉ nơi đầu tiếng mờ và nơi thân đổi màu.",
+      "undo": "Nếu có tiếng rít hoặc mức nhảy, dừng, giảm cộng hưởng, kiểm lại cột mức rồi thử nhẹ hơn."
+    },
+    {
+      "action": "Giữ một vị trí, so khi bỏ qua với khi bật sau cân mức trên đường thử. Thêm vai dẫn vào.",
+      "check": "Nghe lại phụ âm hoặc cạnh lead và gõ nhịp nền.",
+      "undo": "Nếu bù làm tổng quá cao, hạ nhánh to thay vì nâng bên kia."
+    }
+  ],
+  "checkpoint": "Sau cân, bằng dấu gì bạn phân biệt tối màu với nhỏ đi?",
+  "compare": "Giữ độ dốc, cộng hưởng, lệnh nốt và tiếng gốc. Chọn mức lọc nhẹ nhất còn giúp vai dẫn mà nền vẫn giữ việc.",
+  "vary": "Thử một nguồn có ít cao hơn. Tìm trường hợp bỏ lọc lại phục vụ cùng mục tiêu.",
+  "problems": [
+    {
+      "sign": "Không nghe thay đổi",
+      "test": "Kiểm đúng đích, thử nguồn có đầu sáng và so khi bỏ qua.",
+      "remedy": "Nếu nguồn thiếu phần cao trong vùng thử, trả thiết lập. Không tăng cộng hưởng để ép khác biệt."
+    },
+    {
+      "sign": "Nền lùi nhưng mất mạch",
+      "test": "Gõ theo bản lọc khi tắt trống, nghe cạnh từng lần vào.",
+      "remedy": "Mở lại một phần hoặc xử lý riêng đoạn lấn, kiểm cùng lời."
+    }
+  ],
+  "hints": [
+    "Bạn nghe khác ở phần nào của tiếng?",
+    "So bật tắt sau cân rồi chỉ riêng đầu và thân.",
+    "Giữ cộng hưởng thấp, trả dần cạnh cho đến khi còn gõ theo được mà chữ vẫn rõ."
+  ],
+  "assignment": "Làm một lớp nền bớt tranh vai dẫn bằng lọc. So sau cân mức và bảo vệ một dấu nhịp, kể cả khi quyết định bỏ lọc.",
+  "output": "Thiết lập gốc, vị trí lọc thử và mốc đối chiếu trong nền.",
+  "evidence": [
+    "Dấu đầu và thân trước sau khi cân",
+    "Mốc giọng rõ và dấu nhịp phải giữ"
+  ],
+  "marker": "Mốc nghe · cạnh nền dưới tiếng dẫn",
+  "media": "optional",
+  "required": [],
+  "limit": "So bằng tai không xác nhận hai bản khớp độ lớn tuyệt đối. Cutoff không phải biên xóa toàn bộ âm cao.",
+  "recheck": "Bỏ qua rồi bật lại với mức so đã ghi, kiểm cả lúc trống nghỉ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe thay màu",
+      "levels": [
+        "Chỉ nhận ra nhỏ đi",
+        "Gọi tên sáng tối",
+        "Tách đầu và thân sau cân",
+        "Nhận ra nguồn thiếu năng lượng trong vùng lọc"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ nhiệm vụ",
+      "levels": [
+        "Lọc hết cao",
+        "Có một mức thử",
+        "Bảo vệ nhịp và chữ trong tổng",
+        "Chọn bỏ lọc ở đoạn cần cạnh"
+      ]
+    }
+  ],
+  "recall": "Trên nguồn khác, dự đoán phần nào sẽ mờ trước rồi thử hạ điểm cắt khi giữ đầu nốt và lực.",
+  "week": "Trong demo khác so thay một nguồn ít sáng với giữ nguồn cũ có lọc. Chọn khi cả hai đã cân và câu dẫn trở lại.",
+  "onward": "Nếu chỉ đầu gõ tranh nhấn, thử tách đầu và thân ở P05.05.",
+  "source": "Bộ lọc thông thấp trên kênh riêng, đối chiếu ở cùng mức và cùng nguồn.",
+  "review": "Cắt bớt cao có thể chỉ gây nhỏ đi. Cân lại, thử gõ và chọn mức lọc còn đủ vai.",
+  "version": 91
+}

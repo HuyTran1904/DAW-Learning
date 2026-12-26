@@ -1,0 +1,112 @@
+{
+  "id": "I02.09",
+  "problem": "Vừa có khoảng nghỉ bạn đã chạy quá nhiều phím và câu hát quay lại bị lấp. Hãy thử đáp bằng đúng ba cao độ mà vẫn có hướng riêng.",
+  "input": "Một khoảng nghỉ giữa hai câu tự làm, nền đỡ có thể phát lại và ba phím bạn chọn sau khi nghe với nền.",
+  "alternative": "Dùng chuột nhập hai cách đáp trên hai kênh thử, bật từng bản. Ghi đây là sắp câu, chưa kiểm khả năng ứng đáp ngay khi chơi.",
+  "minutes": [
+    4,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.04",
+      "why": "Chủ động chọn nơi ngừng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.08",
+      "why": "Kiểm vùng dành cho câu chính.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chỉ có ba cao độ thì lần đáp thứ hai có nhất thiết giống lần đầu không?",
+  "explain": "Giữ cùng ba phím vẫn có thể đổi chỗ bắt đầu, độ dài, khoảng im và điểm nhấn. Sự khác biệt cần nghe thấy ngay trong quan hệ với câu trước.",
+  "principles": [
+    "Ứng đáp là phản ứng có chủ đích với điều vừa nghe. Có thể nhắc một nét của câu hỏi để nối hoặc đối lập bằng nhịp thưa khi câu hỏi dày. Không cần lấp trọn quãng nghỉ.",
+    "Xác định điểm phải trả lượt trước khi chọn chỗ vào. Khoảng dành cho câu sau có thể bắt đầu từ hơi lấy đà, sớm hơn phách đầu. Hãy nghe cả lần trở vào chứ không dừng ngay khi đáp xong."
+  ],
+  "example": "Khoảng giữa hai câu có tiếng lấy hơi sớm. A đáp ngay sau chữ cuối rồi ngừng, B đợi rồi đáp muộn. Nếu B chen vào hơi còn A cho thấy nét hỏi đáp rõ, giữ A dù khi solo B thú vị hơn.",
+  "exception": "Nếu câu đầu cần thời gian lắng, vào sớm sẽ cắt mất dư âm. Chờ rồi dùng ít cú hơn có thể bảo vệ cả hai đầu khoảng nghỉ.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu lúc câu trước vừa nhường và mốc chuẩn bị câu mới. Chọn ba cao độ cụ thể trong vùng không tranh lead, thử từng phím với nền.",
+      "check": "Nghe được chỗ mỗi phím muốn đứng hoặc muốn đi, biết giới hạn cuối.",
+      "undo": "Nếu một phím chỉ hợp phần đầu, ghi nơi tránh nó hoặc chọn lại trước cả hai lượt."
+    },
+    {
+      "action": "Chơi hoặc nhập hai phản ứng bằng cùng bộ ba, khác cách chia thời gian. Giữ bản đầu trước khi làm bản thứ hai.",
+      "check": "Gõ lại được hai cách đáp khác nhau mà không cần nhìn cao độ.",
+      "undo": "Nếu chỉ khác thứ tự nốt, thử đổi độ dài khoảng im đầu hoặc cuối ở một bản."
+    },
+    {
+      "action": "Phát từ câu hỏi qua đáp tới lúc câu mới trở vào, so với bỏ đáp. Nghe cả đuôi nốt cuối.",
+      "check": "Câu chính trở lại rõ, biết thêm câu đáp đem lại điều gì.",
+      "undo": "Nếu chỉ có lợi khi nghe riêng, rút một phần rồi so lại với không đáp."
+    }
+  ],
+  "checkpoint": "Bạn nhận ra liên hệ với câu trước nhờ điều gì? Nếu không nói được, thử gõ riêng hai nhịp mà bỏ cao độ.",
+  "compare": "Cùng bộ ba phím, nền, tốc độ và mức, nghe theo thứ tự đảo. Chọn theo sức đối thoại và sự rõ ràng của lần vào lại, cho phép chọn im.",
+  "vary": "Đổi vai dùng ba cao độ đặt câu hỏi, để đường chính trở thành câu trả lời.",
+  "problems": [
+    {
+      "sign": "Lần nào cũng lấp kín",
+      "test": "Đánh dấu nửa sau khoảng nghỉ và giới hạn lượt thử ở đó, trừ phần lấy đà.",
+      "remedy": "Bỏ bớt lần phát, kiểm đã có lúc chủ động dừng trước câu tới."
+    },
+    {
+      "sign": "Hai lượt nghe như nhau",
+      "test": "Gõ tiết tấu từng lượt trên bàn, giữ cùng một lực.",
+      "remedy": "Nếu gõ giống nhau, thay vị trí nhấn và thời lượng nghỉ, kiểm riêng rồi trả ba phím."
+    },
+    {
+      "sign": "Đúng ba phím vẫn chen",
+      "test": "Tắt phần giữ, nghe điểm cuối nốt thật so với lúc lead chuẩn bị.",
+      "remedy": "Rút đuôi hoặc chuyển chỗ đáp, đừng ép câu sau dời đi."
+    }
+  ],
+  "hints": [
+    "Cần trao lại lượt vào lúc nào?",
+    "Tắt hẳn đáp rồi nghe xem câu hỏi còn đợi phản ứng không.",
+    "Đánh dấu trước hơi vào, chỉ cho đáp trong nửa khoảng còn trống và dừng trước dấu."
+  ],
+  "assignment": "Dùng cùng ba cao độ của bạn tạo hai lượt đáp khác nhịp cho một câu. Chọn một lượt hoặc chủ ý để im, nêu dấu nối với câu trước và cách trả chỗ cho câu sau.",
+  "output": "Giữ cả hai lượt và bản nghe không đáp trên máy. Ghi ba phím và chỗ dừng thực của mỗi lượt.",
+  "evidence": [
+    "Ba cao độ và cách đổi thời gian giữa hai lượt",
+    "Dấu liên hệ, lúc trả lượt và kết quả thử để im"
+  ],
+  "marker": "Mốc nghe · cuối câu hỏi qua đầu câu kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Bản nhập chuột không chứng minh phản xạ tức thời. Đếm ba cao độ không đánh giá chất lượng đối thoại.",
+  "recheck": "Phát lượt khác trước, tự gõ lại nhịp đáp rồi nghe cả phần lấy đà khi bật câu sau.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Làm việc trong giới hạn",
+      "levels": [
+        "Đổi cả bộ phím",
+        "Có hai lượt",
+        "Giữ ba cao độ, hai nhịp gõ khác nhau",
+        "Bảo toàn khác biệt khi đổi khoảng trống"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Trả lượt có lý do",
+      "levels": [
+        "Lấp hết",
+        "Có dừng",
+        "Chọn theo hai đầu câu và so với im",
+        "Đổi cách đáp khi câu sau lấy hơi sớm"
+      ]
+    }
+  ],
+  "recall": "Thử với khoảng ngắn hơn, giữ cùng bộ ba trong hai lượt mới và tìm cách trả lượt dù không đủ chỗ nhắc trọn nét cũ.",
+  "week": "Dùng ba phím để đặt câu hỏi cho một đường dẫn có sẵn của bạn. So hai nhịp mở và khoảng chờ, giữ lần đáp của lead không bị chen.",
+  "onward": "Lưu cả hai lượt gốc, dùng chúng để xét nên sửa đến đâu trong I02.10.",
+  "source": "Thực hành giới hạn cao độ do người học tự chọn, kiểm nhịp bằng gõ và nghe trong câu.",
+  "review": "Ba cao độ giới hạn vật liệu, không bắt buộc lấp đủ thời gian. Kiểm cả phương án im.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "I02.03",
+  "problem": "Bản đệm piano đứng riêng đủ đầy nhưng khi bass cùng vào lại đục. Lúc bass nghỉ, bỏ hết nốt gốc thì câu như không còn chỗ đặt chân.",
+  "input": "Bản dẫn của bạn có một đoạn bass hoạt động và một chỗ bass nghỉ. Tách piano, bass và câu chính thành các kênh có thể tắt riêng.",
+  "alternative": "Không có người chơi cùng, dùng phần bass của bạn đã lưu. Nếu chỉ có một nhạc cụ, đặt phần bass và đệm ở hai kênh cùng tiếng để thử quan hệ nốt.",
+  "minutes": [
+    5,
+    14,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.02",
+      "why": "Đọc ký hiệu và vị trí đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.04",
+      "why": "Xác định nốt thực sự thấp nhất.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi bass đang chơi, piano có thể bỏ gốc ở mọi hợp âm không?",
+  "explain": "Có bass chưa chắc gốc đã được nêu. Bass có thể đang đi qua âm khác, im hoặc giữ một nốt qua nhiều nền. Cần kiểm theo mốc.",
+  "principles": [
+    "Comping là cách đệm có tiết tấu, chọn nốt và phản ứng với câu chính. Ngoài chuyện đủ thành phần hợp âm, cần nghe lúc piano nên trả lời và lúc phải nhường khoảng trống.",
+    "Nếu bass đã cho biết gốc, thử để phần giữa của piano làm rõ màu và nhịp. Nếu bass đi chỗ khác, nghe tổng trước khi quyết định bổ sung điểm tựa. Thay số nốt và thay tiết tấu là hai phép thử riêng."
+  ],
+  "example": "Piano và bass cùng tấn công ở thấp làm cú đầu nặng hơn dự tính. Bỏ âm gốc trùng của piano ở bản B. Khi câu sáng ra nhưng lần nghỉ bass lại hụt, trả gốc ở đúng chỗ nghỉ rồi so với giữ suốt.",
+  "exception": "Trong đoạn cần hai nhạc cụ cùng đánh dấu một cú, tiếng trùng có thể là lý do cú ấy nổi. Bỏ nó chỉ vì trùng tên nốt sẽ làm mất chủ ý.",
+  "steps": [
+    {
+      "action": "Trên Playlist nghe riêng bass với lead, dò trên Piano roll nơi bass thực sự cho biết gốc, nơi bass nghỉ và chỗ câu còn khoảng trống.",
+      "check": "Nêu được ít nhất hai thời điểm có nhu cầu đệm khác nhau.",
+      "undo": "Nếu bass không trùng gốc, ghi âm thực thay vì suy từ tên hợp âm."
+    },
+    {
+      "action": "Trên bản sao piano thử bỏ một âm gốc trùng ở cùng các cú đánh, giữ các âm còn lại. Bật đủ lớp và nghe qua lúc bass rút.",
+      "check": "Nhận ra độ rõ ở đoạn đông và mức ổn định lúc bass nghỉ.",
+      "undo": "Nếu mất luôn cú nhịp, chọn một âm giữa đã có để làm dấu và ghi đây là phép thử thêm."
+    },
+    {
+      "action": "Thử dời một lần đáp đệm vào khoảng thở, giữ điểm tựa đã chọn rồi so trong câu.",
+      "check": "Đệm có thể đối thoại mà không làm mất nhấn chính.",
+      "undo": "Nếu chen câu sau, rút đuôi hoặc bỏ lần đáp và nghe lại từ câu trước."
+    }
+  ],
+  "checkpoint": "Tại chỗ bass nghỉ, âm nào đang thấp nhất và người nghe còn nhận được hướng đi từ đâu?",
+  "compare": "Cân tương quan piano khi thay số nốt. So bản có gốc và lược gốc trước khi đổi tiết tấu. Nghe cả khi bass hoạt động lẫn im.",
+  "vary": "Bỏ đường bass riêng trong một lượt thử, giao lại phần điểm tựa cho tay trái và kiểm vùng trầm.",
+  "problems": [
+    {
+      "sign": "Âm trầm vẫn đục",
+      "test": "Solo bass cùng piano không pedal, so lần có và không có nốt trùng.",
+      "remedy": "Nếu do đuôi còn lại, sửa nhả trước khi tiếp tục bớt thành phần."
+    },
+    {
+      "sign": "Không nghe khác hướng",
+      "test": "Tắt bass đúng mốc thử, nghe piano và lead rồi trả bass lại.",
+      "remedy": "Nếu chỉ khác khi bass nghỉ, giữ giải pháp cục bộ thay vì đổi suốt."
+    }
+  ],
+  "hints": [
+    "Có phải tay trái đang nói lại điều bass vừa nói?",
+    "Ở cùng cú, bật tắt riêng âm thấp của piano, rồi làm vậy ở đoạn bass im.",
+    "Bắt đầu bằng bản đủ, bỏ một nốt trùng ở đoạn có bass và trả nó ở khoảng nghỉ rồi nghe liền."
+  ],
+  "assignment": "Thiết kế cách đệm phản ứng với một câu có bass riêng và có khoảng bass ngừng. Bảo vệ vai của âm gốc và một quyết định về nhịp đáp bằng hai phương án.",
+  "output": "Lưu hai bản đệm theo cùng bản dẫn, ghi kết quả lúc có bass và lúc vắng.",
+  "evidence": [
+    "Nốt thấp thật, vai gốc và khoảng bass nghỉ",
+    "Cú đáp, phần cần nhường và lựa chọn trong tổng"
+  ],
+  "marker": "Mốc nghe · lúc bass rút và lần piano đáp kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Nhập bằng chuột kiểm được phân vai, chưa cho biết bạn chơi hai tay có thuận hay phản ứng được với người khác.",
+  "recheck": "Đổi thứ tự nghe các bản, gõ nhịp đệm khi bass ngừng rồi nghe lúc nó trở lại.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe điểm tựa thay đổi",
+      "levels": [
+        "Theo tên kênh",
+        "Tìm lúc bass nghỉ",
+        "Đọc đáy và vai gốc ở cả hai cảnh",
+        "Nhận ra khi bass có mặt nhưng không giữ gốc"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đệm đối thoại",
+      "levels": [
+        "Lấp mọi khe",
+        "Có một cú đáp",
+        "So lược và giữ gốc, giữ chỗ cho câu chính",
+        "Đổi phân công khi không có bass riêng"
+      ]
+    }
+  ],
+  "recall": "Trên bản dẫn khác thử hai cách đệm khi bass nghỉ nửa sau câu, giữ được cả màu và nhịp vào lại.",
+  "week": "Cho phần mở không có bass riêng, phần sau có bass đi qua âm ngoài gốc. So hai cách phân công tay trái và nhường đúng một khoảng cho vai dẫn.",
+  "onward": "Tách những cú đánh cùng lúc thành các thành phần rải ở I02.04 để nghe tác dụng lên khoảng thở.",
+  "source": "So vai đệm trong nhóm với cùng bản dẫn khi bật và tắt lớp trầm tại máy.",
+  "review": "Không bỏ gốc theo công thức. Phát hiện ai thực sự giữ điểm tựa và ai trả lời.",
+  "version": 91
+}

@@ -1,0 +1,106 @@
+{
+  "id": "F01.05",
+  "problem": "Một vòng nghe đúng lần đầu nhưng qua lần hai phải đếm chen thêm. Hãy tìm đúng độ dài vòng thay vì kéo dài tiếng cuối.",
+  "input": "Hai ô 4/4 có nội dung tự làm trên Playlist. Chọn đoạn còn chỗ trống cuối và ghi mốc đầu.",
+  "alternative": "Chỉ cần click và vùng hai ô nếu chưa có vòng riêng. Kiểm biên trước, ghi phần cảm giác với nhạc chưa thử.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.06",
+      "why": "Tìm vạch số một.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.04",
+      "why": "Đếm xuyên phần nghỉ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tiếng cuối đã tắt trước cuối ô. Có nên kéo mép vùng lặp về đúng chỗ tắt để lần vào sau liền hơn?",
+  "explain": "Nếu chủ ý là hai ô đủ, không. Phần im cuối vẫn thuộc chu kỳ. Cắt ngắn vùng sẽ làm lần một kế đến sớm.",
+  "principles": [
+    "Một vòng hai ô 4/4 chiếm tám phách kể từ đầu ô thứ nhất đến đầu ô thứ ba. Điểm đầu ô thứ ba là ranh giới, không cộng thêm chính phách đó vào vòng vừa xong.",
+    "Thời lượng nguồn là số giây trong tệp. Thời lượng phát lặp là khoảng giữa hai mép vùng chọn. Phần đuôi có thể im trước mép hoặc tràn qua. Cần kiểm cả chu kỳ số đếm và cảm giác nối."
+  ],
+  "example": "Lần nào cũng có khoảng chờ dư sau phách tám. Nghi người chơi ngập ngừng. Khi click cũng chen thêm trước lần một, nhìn thước thấy mép chọn vượt đầu ô thứ ba. Thu đúng biên rồi đếm ba vòng. Nếu không còn khoảng dư, giữ tiếng cuối nguyên.",
+  "exception": "Có câu cố ý kéo dài hoặc rút ngắn chu kỳ. Khi ấy viết trước số đếm muốn nghe và thử theo số đó, không sửa mọi vòng thành tám phách.",
+  "steps": [
+    {
+      "action": "Trong Song nhìn ba vạch số ô liên tiếp trên thước Playlist. Chọn vùng từ vạch thứ nhất tới đúng vạch thứ ba, bật lặp vùng và click.",
+      "check": "Khi tới mép phải vạch trở về đầu vùng đã chọn.",
+      "undo": "Nếu quay về đầu bài, kiểm vùng đánh dấu trên thước thay vì chỉ chọn khối clip."
+    },
+    {
+      "action": "Gõ chân qua ba vòng. Nói số ô khi vào đầu mỗi nhóm bốn, đặc biệt lần quay về sau vòng thứ hai.",
+      "check": "Mỗi vòng đủ tám chạm, số một mới không đè phách cuối hoặc phải chờ.",
+      "undo": "Nếu khó đếm, thử tắt lặp, phát một lượt qua vạch cuối và ghi điểm cần nghe lại."
+    }
+  ],
+  "checkpoint": "Đếm khoảng giữa ba vạch số lớn, không đếm số vạch. Nếu thấy ba ô, chỉ lại nơi từng ô bắt đầu và kết thúc.",
+  "compare": "Giữ nguyên vị trí clip, đoán điểm nối khi nhìn rồi quay mắt khỏi thước. Tắt click để kiểm có phải âm cuối che lần vào. Dừng khi đếm đúng cả ba chu kỳ.",
+  "vary": "Bắt đầu ở gần cuối ô thứ hai. Đừng dựa vào lần phát đầu tiên để đoán đâu là một.",
+  "problems": [
+    {
+      "sign": "Mỗi vòng hụt như nhau",
+      "test": "So mép phải với đầu ô kế rồi nghe với click khi tắt lớp nhạc.",
+      "remedy": "Nếu mốc lặp sai, chỉnh đúng vùng, kiểm ba vòng mà không dời tiếng cuối."
+    },
+    {
+      "sign": "Đủ tám nhưng nghe như thừa một cú",
+      "test": "Nghe riêng lớp có đuôi và xem có hai clip chồng ở biên không.",
+      "remedy": "Thử tắt bản chồng hoặc rút đuôi trên bản riêng rồi phục hồi. Giữ độ dài vùng nếu số đếm đã đúng."
+    },
+    {
+      "sign": "Không nghe ra điểm nối",
+      "test": "Dùng một dấu có sẵn gần cuối và đếm từ đó qua lần một.",
+      "remedy": "Kiểm bằng vạch sau khi đoán. Nối mượt có thể đúng, đừng thêm nhấn chỉ để phô điểm nối."
+    }
+  ],
+  "hints": [
+    "Bạn đang chọn hết tiếng hay hết ô?",
+    "Nghe click qua biên với lớp nhạc tạm tắt.",
+    "Đặt hai mép ở đầu ô thứ nhất và đầu ô thứ ba. Đếm hai nhóm bốn qua ba lượt rồi trả vùng cũ."
+  ],
+  "assignment": "Trên vòng hai ô có phần nghỉ cuối, xác định lần một qua ba lượt. Tách lỗi vùng lặp với một cảm giác hụt dù đủ phách.",
+  "output": "Lưu mốc đầu cuối, số đếm ba vòng và lựa chọn sửa vùng hay sửa âm.",
+  "evidence": [
+    "Hai vạch biên và điều xảy ra khi bắt đầu nghe sát cuối vòng"
+  ],
+  "marker": "Mốc nghe · lần trở về sau vòng thứ hai",
+  "required": [],
+  "media": "optional",
+  "limit": "Độ dài tệp đơn lẻ không cho biết hai biên Playlist. Ghi rõ tempo và số chỉ nhịp đã thử.",
+  "recheck": "Tắt lặp, đếm qua cùng vạch rồi lặp lại từ sát cuối để so.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đặt biên",
+      "levels": [
+        "Cắt tại âm cuối",
+        "Chọn được hai ô khi nhìn",
+        "Kiểm đúng số đếm qua ba lần quay",
+        "Đổi điểm bắt đầu mà vẫn tìm được một"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khoanh sai số",
+      "levels": [
+        "Dời nốt để bù",
+        "Thấy một lần hụt",
+        "So click và lớp nhạc để tách biên với đuôi",
+        "Chỉ ra được khi nên giữ chu kỳ khác"
+      ]
+    }
+  ],
+  "recall": "Chọn hai ô khác có phần chờ ở đầu, phát từ gần cuối rồi đếm qua ba lần nối mà không nhìn.",
+  "week": "Một vòng có tiếng cuối ngân qua đầu vòng sau. Giữ số phách ổn định và thử hai cách xử lý âm nối mà không đổi chu kỳ.",
+  "onward": "Dùng biên đã xác nhận làm mốc cố định để nghe lệch sớm hoặc trễ.",
+  "source": "Image-Line · The Playlist, vùng chọn thời gian. Đếm theo 4/4 cố định.",
+  "review": "Đếm vạch thay vì khoảng dễ dư một ô. Dùng ba vạch, kiểm khi tắt nhạc rồi quyết định sửa biên hay nguồn.",
+  "version": 91
+}

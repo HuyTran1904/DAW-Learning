@@ -1,0 +1,112 @@
+{
+  "id": "I01.04",
+  "problem": "Đường bass của bạn đi rất liền nhưng cửa vào đoạn quan trọng mất sức nặng. Bạn cần phân biệt hiệu quả của thế đảo với việc chỉ dời bass cao hơn.",
+  "input": "Hai lần đổi hợp âm tự viết có gốc xác định, bè trên và bass riêng. Chọn mốc cần tới rõ nhất.",
+  "alternative": "Dùng một nhạc cụ trên hai kênh nếu chưa có tiếng bass. Thiếu khả năng nghe trầm, kiểm nốt ở vùng rõ rồi ghi chưa đánh giá trọng lượng thật.",
+  "minutes": [
+    5,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.02",
+      "why": "Xác định gốc và nốt thấp nhất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.01",
+      "why": "Xác định nơi cho cảm giác nghỉ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đổi nốt thấp trên kênh tên Bass thì hợp âm luôn chuyển thế đảo không?",
+  "explain": "Phải xét âm thấp nhất thực sự còn phát trong tổng. Một lớp thấp hơn có thể giữ nguyên đáy. Đổi cùng tên nốt sang quãng tám khác chưa chắc đổi thế.",
+  "principles": [
+    "Với hợp âm ba, gốc ở đáy là thế gốc. Âm ba ở đáy là đảo một, âm năm ở đáy là đảo hai. Điều kiện là nốt thấp thuộc hợp âm đang xét. Bass ngoài hợp âm có thể cần cách gọi khác.",
+    "Bước gần nối các mốc với ít dịch chuyển, còn một bước nhảy có thể đánh dấu chỗ đến. Thế đảo giúp đổi đường bass mà vẫn giữ nhóm âm cơ bản. Không có quy tắc càng gần càng tốt."
+  ],
+  "example": "Đường trầm bước nhỏ suốt đoạn khiến câu cuối lướt qua. Thử trả gốc ở đúng đích, để bè trên như cũ. Nếu nghe rõ nơi tới mà bước nhảy không giành mất nét hát, giữ thay đổi cục bộ.",
+  "exception": "Đoạn phải kéo thẳng qua điểm nối có thể cần tránh cảm giác chốt. Đặt gốc mạnh ở đó dễ làm người nghe tưởng bài kết.",
+  "steps": [
+    {
+      "action": "Trong Piano roll xem từng khối của bè trên và xác định gốc. Khoanh nốt thấp thực của cả phần phối tại hai mốc, kể cả đuôi từ trước.",
+      "check": "Phân biệt gốc, âm ba, âm năm và đáy đang nghe.",
+      "undo": "Nếu một âm cấu tạo chỉ có ở bass, giữ bản đối chứng có đủ hợp âm ở bè trên trước khi thử cả hai đường."
+    },
+    {
+      "action": "Tạo A với gốc ở đáy và B ưu tiên bước gần qua âm thuộc cùng hợp âm. Giữ bè trên, độ dài và tiết tấu bass. Bật từng bản.",
+      "check": "Ghi được tên thế ở mốc đã đổi và quãng dịch so với nốt trước.",
+      "undo": "Nếu bass vượt bè khác, kiểm lại nốt thấp thực hoặc chọn vị trí trong vùng tách rõ."
+    },
+    {
+      "action": "Nghe từ câu trước, so độ liền và lực tại đích, thử trả một gốc ở mốc cần nhấn rồi so lại.",
+      "check": "Chọn được chỗ nên đi gần và chỗ cần đặt trọng lượng.",
+      "undo": "Nếu chỉ thích bản dày hơn, cân vùng trầm theo tai và kiểm nhịp câu chính."
+    }
+  ],
+  "checkpoint": "Giữ bè trên mà cảm giác đổi mạnh ở đâu? Nốt nào thực sự thấp nhất khi phần tàn trước còn ngân?",
+  "compare": "Cùng nhạc cụ, lực và đường bè trên, thử riêng bass rồi trong tổng. Ghi thay đổi âm vực không loại được khi đổi nốt.",
+  "vary": "Thay một bước gần bằng bước nhảy có mục đích, giữ đích câu như cũ. Thử ngược lại ở chỗ cần nối êm.",
+  "problems": [
+    {
+      "sign": "Thế ghi trên giấy khác điều nghe",
+      "test": "Tắt các lớp trầm ngoài kênh bass, kiểm từng nốt còn kéo qua.",
+      "remedy": "Đánh dấu đúng thời điểm đáy thay đổi và sửa cách ghi, không tự động xóa nốt giữ."
+    },
+    {
+      "sign": "Không nghe khác lực về",
+      "test": "Phát từ xa hơn và thử chỉ bass cùng bè chính, kiểm khả năng nghe trầm.",
+      "remedy": "Nếu đường đi rõ mà sức nặng như nhau, chọn theo tính liền và ghi chưa phân biệt lực."
+    },
+    {
+      "sign": "Bản gần nghe như đổi hợp âm",
+      "test": "Kiểm còn đủ các âm định tính ở bè trên và bass có nằm trong nhóm không.",
+      "remedy": "Đưa thành phần bị mất về cả hai bản, thử lại riêng thay đổi đáy."
+    }
+  ],
+  "hints": [
+    "Bạn đang gọi tên gốc hay tên nốt thấp nhất?",
+    "Nghe lớp thấp riêng, bật lại các bè khác và kiểm xem đáy có đổi không.",
+    "Tại đúng điểm đích, trả bass về gốc trong một bản và giữ đường gần ở bản kia rồi nghe từ trước."
+  ],
+  "assignment": "Viết hai đường bass cho cùng phần bè trên của bạn. Dùng ít nhất một thế đảo, chọn nơi ưu tiên nối liền hoặc nhấn đích, chứng minh bằng nốt thấp thực và cảm giác câu.",
+  "output": "Lưu hai đường bass độc lập dưới cùng bè trên, ghi gốc và đáy tại hai mốc.",
+  "evidence": [
+    "Gốc, âm thấp nhất, thế và bước tới mốc",
+    "Độ liền, sức nặng và ảnh hưởng lên câu chính"
+  ],
+  "marker": "Mốc nghe · bước vào đích và khoảnh khắc bass đổi",
+  "media": "optional",
+  "required": [],
+  "limit": "Mức trầm của loa và các âm ngân có thể khiến đáy khó nhận. Tên thế không dự đoán hết cảm giác.",
+  "recheck": "Mở lại mỗi bản, đọc đáy khi đủ lớp rồi thử gõ điểm bạn cảm thấy đến đích trước khi nhìn lưới.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Xác định thế thực",
+      "levels": [
+        "Theo tên kênh",
+        "Xác định một gốc",
+        "Đọc được đáy và thế ở hai mốc",
+        "Phát hiện âm ngoài hợp âm hoặc đáy bị giữ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đi gần hay nhảy",
+      "levels": [
+        "Chọn theo hình",
+        "Nghe riêng bass",
+        "Cân giữa mạch nối và dấu tới trong tổng",
+        "Đổi ưu tiên khi cần đi xuyên biên"
+      ]
+    }
+  ],
+  "recall": "Tìm một chỗ đường gần làm yếu mốc trong đoạn khác. Thử một bước nhảy, giữ cùng bè trên và ghi thế trước sau.",
+  "week": "Làm hai cách đi qua điểm trông như kết nhưng thực ra còn tiếp. Thử một thế đảo để trì hoãn nghỉ, kiểm đoạn kế có còn lực để tới đích sau.",
+  "onward": "Ở I01.05, theo cả ba đường qua nhiều lần đổi thay vì chỉ giữ nguyên phần trên.",
+  "source": "University of Tennessee, Seventh Chords và kiến thức thế đảo hợp âm ba ở F03.02.",
+  "review": "Tên kênh bass không quyết định thế. Cần kiểm toàn bộ nốt đang ngân tại mốc.",
+  "version": 91
+}

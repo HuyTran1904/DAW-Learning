@@ -1,0 +1,97 @@
+{
+  "id": "P06.01",
+  "problem": "Vòng của bạn nghe ổn khi lặp nhưng đến lượt thứ ba bạn đã biết trước mọi thứ. Hãy tìm chỗ cần phát triển trước khi thêm nốt.",
+  "input": "Một vòng cấp 1 của bạn có ít nhất hai vai tách được. Lưu bản mới bên cạnh bản gốc.",
+  "alternative": "Chỉ có WAV tổng, xếp các bản sao và thử một khoảng nghỉ trên bản sao. Ghi chưa thể tách từng vai.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.10",
+      "why": "Theo dõi điều giữ người nghe qua hai màu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tăng gấp đôi thời lượng bằng cách chép nguyên vòng có làm xuất hiện một phần mới không?",
+  "explain": "Có thêm thời gian nhưng chưa chắc có nhiệm vụ nghe mới. Lặp vẫn hữu ích khi người nghe cần nhớ ý hoặc duy trì vận động.",
+  "principles": [
+    "Bố cục là cách sắp vật liệu theo thời gian để tạo kỳ vọng, thay đổi và trở về. Mốc cần đổi phụ thuộc việc người nghe đang làm, như tập gõ theo hay chờ câu đáp.",
+    "Tách hai câu hỏi. Bạn đã nhận ra quy luật lúc nào? Sau đó còn điều gì đáng đợi? Chỗ nhận ra chưa nhất thiết là chỗ chán."
+  ],
+  "example": "Một vòng có câu đáp nổi ở mọi lượt. Đoán người nghe cần nhớ câu hỏi trước. Thử giấu đáp lúc mở và cho về lượt sau. Nếu gõ theo được trước khi đáp vào và nhận ra lúc nó tới, giữ bản trì hoãn.",
+  "exception": "Nếu đáp là dấu nhận diện duy nhất ở đầu, cất nó quá lâu có thể khiến lần mở không còn điểm tựa.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt ba lượt nối nhau, chọn Song và bỏ vùng lặp. Phát từ đầu đến hết, dừng trước khi quay lại.",
+      "check": "Nghe qua cả hai biên, không mắc tại một pattern.",
+      "undo": "Nếu chỉ nghe một lượt, kiểm chế độ phát và vùng chọn thời gian."
+    },
+    {
+      "action": "Không nhìn màn hình, ghi lúc đoán được sự kiện kế và lúc không còn chờ gì. Trên bản sao bỏ một clip ở một lượt, nghe lại từ đầu.",
+      "check": "Chỉ được nơi kỳ vọng đổi và vai vẫn giữ mạch.",
+      "undo": "Nếu cả ba lượt cùng đổi, hoàn tác sửa nội dung pattern dùng chung và chỉ thao tác với clip trên Playlist."
+    }
+  ],
+  "checkpoint": "Lúc nhận ra vòng và lúc muốn đổi có trùng không? Nếu chưa chắc, nghe thêm một lượt từ đầu với mục tiêu gõ theo.",
+  "compare": "Cùng độ dài và mức, so lặp nguyên với một thay đổi. Giữ nguyên nếu nhiệm vụ vẫn cần đều và thay đổi làm mất nhịp.",
+  "vary": "Thử để chi tiết dễ nhớ nhất xuất hiện ngay đầu rồi biến mất một lần, so với cho đến muộn.",
+  "problems": [
+    {
+      "sign": "Lần nào cũng nghe điểm nối gãy",
+      "test": "Nghe qua một cặp vòng ở bản nguyên, kiểm đuôi chồng hoặc khe hở.",
+      "remedy": "Chỉnh biên bản sao trước khi đánh giá phát triển."
+    },
+    {
+      "sign": "Không thấy khác",
+      "test": "Nghe riêng vai được rút ở từng lượt và kiểm có clip trùng.",
+      "remedy": "Tắt bản chồng, thử bỏ trọn một lượt rồi thu ngắn thay đổi đến mức còn nhận ra."
+    }
+  ],
+  "hints": [
+    "Bạn đợi điều gì sau khi đã thuộc vòng?",
+    "Đánh dấu hai lúc riêng, nhận ra và muốn đổi.",
+    "Giữ nguyên lượt đầu, tạm rút một vai ở lượt hai rồi trả lại, nghe khi che màn hình."
+  ],
+  "assignment": "Từ một vòng đã lưu, dựng một đoạn phát từ đầu tới cuối với chế độ lặp đã tắt và một thay đổi đáng chờ. Chỉ ra đoạn cố ý lặp và vì sao chưa nên đổi ở đó.",
+  "output": "Lưu Playlist mới, mã vòng gốc và hai mốc nghe trên sổ.",
+  "evidence": [
+    "Mã vòng và điều còn muốn chờ",
+    "Lúc nhận ra quy luật, lúc muốn đổi và phép thử"
+  ],
+  "marker": "Mốc nghe · lượt dự đoán được và nơi kỳ vọng đổi",
+  "media": "optional",
+  "required": [],
+  "limit": "Tác giả đã biết vòng nên không thể suy thời điểm mọi người sẽ chán.",
+  "recheck": "Nghe lại khi nghỉ đủ, ghi mốc trước khi mở Playlist rồi đối chiếu.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách nhớ khỏi chán",
+      "levels": [
+        "Chỉ đếm số lượt",
+        "Ghi được một mốc",
+        "Nêu hai nhận xét có dấu nghe",
+        "Đổi nhiệm vụ nghe và giải thích mốc dịch"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thay có chủ đích",
+      "levels": [
+        "Chép kéo dài",
+        "Có rút vai",
+        "Giữ mạch và tạo chờ có kiểm",
+        "Bảo vệ đoạn nên giữ nguyên"
+      ]
+    }
+  ],
+  "recall": "Dùng vòng khác có một chi tiết rất nổi. Thử trì hoãn nó và kiểm khi nào sự chờ thành trống.",
+  "week": "Dùng một vòng phục vụ gõ đều, tìm cách đổi hướng giữa bài mà không phá nhịp người tập. Ghi chỗ giờ đây cần lặp lâu hơn.",
+  "onward": "Đưa dấu nhận diện vừa chọn sang thử hai mở đầu ở P06.02.",
+  "source": "Playlist chế độ Song, so các lần xuất hiện của cùng vòng tự làm.",
+  "review": "Biết trước chưa chắc là chán. Dùng một mục đích nghe để chọn biên phát triển.",
+  "version": 91
+}

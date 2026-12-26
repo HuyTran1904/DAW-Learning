@@ -1,0 +1,107 @@
+{
+  "id": "R05.08",
+  "problem": "Portfolio có nhiều ảnh plugin nhưng người xem không biết nghe chỗ nào để hiểu bạn đã giải quyết điều gì. Hãy kể một quyết định sao cho người chưa mở dự án có thể tự kiểm.",
+  "input": "Một vấn đề có thật trên một tác phẩm, hai phương án của chính bạn được phép dùng, nhật ký vai trò và một dấu hiệu nằm ngoài vùng sửa.",
+  "alternative": "Không có khách hàng thì ghi bài tự giao và tự nghe. Nếu mất phiên trước, làm một phép so mới có ghi thời điểm thay vì dựng lại lời góp ý trong quá khứ.",
+  "minutes": [
+    4,
+    12,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.07",
+      "why": "Xác định đúng lịch sử bản.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.09",
+      "why": "Bảo vệ lựa chọn bằng lợi ích và chi phí.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một người nghe lại đúng khác biệt mà chọn ngược bạn có làm câu chuyện quyết định mất giá trị không?",
+  "explain": "Case study là bản trình bày một vấn đề qua bằng chứng và quá trình ra quyết định. Người đọc cần biết bối cảnh, phần bạn thực hiện, hai lựa chọn, nơi kiểm, kết quả nghe và giới hạn.",
+  "principles": [
+    "Tách câu mô tả có thể kiểm khỏi lời đánh giá. Viết để người khác có thể thấy cùng hiện tượng mà không cần đồng ý với sở thích của bạn.",
+    "Ghi mã và mốc chính xác trên chính tệp dùng minh họa. Nếu chỉ có quyền dùng riêng, giữ bài trong máy và không đưa âm thanh vào bản công khai."
+  ],
+  "example": "Ví dụ tác giả chọn giữ hơi cũ. Ở A còn nghe lấy đà, B gọn hơn nhưng vào như cắt giữa ý. Họ ghi cả việc B dễ ghép hơn, đưa mốc câu sau và giữ A vì muốn nghe một lần kể liền. Không gán ý đó cho ca sĩ.",
+  "exception": "Nếu bài đang trình bày một lỗi đặt tên tệp, ảnh bảng và phép mở phù hợp hơn so âm thanh. Riêng lần này hãy chọn quyết định âm nhạc có hai bản nghe được.",
+  "steps": [
+    {
+      "action": "Từ nhật ký lấy một quyết định. Xuất hoặc tìm hai đoạn cùng cửa sổ trong FL. Nghe cân mức, viết hai câu chỉ điều khác và điều dự kiến giữ nguyên.",
+      "check": "Mỗi câu dẫn tới một mốc có thể tua tới, không cần xem nút.",
+      "undo": "Nếu hai đoạn khác tốc độ hoặc sai điểm gốc, xuất lại cùng vùng trước khi dùng."
+    },
+    {
+      "action": "Viết bản ngắn theo trật tự vấn đề, vai, hai hướng, phép kiểm, lựa chọn và giới hạn. Đóng phiên, làm theo chỉ dẫn trong bài viết để mở đúng A/B.",
+      "check": "Chỉ cần bản viết là nghe được điều đang nói và tìm được chỗ kiểm hệ quả.",
+      "undo": "Nếu đọc xong vẫn không biết đang nghe nhánh nào, thêm mã, gốc thời gian và điểm bắt đầu phát."
+    }
+  ],
+  "checkpoint": "Khi bỏ tên công cụ, người xem có còn hiểu vì sao bạn loại một hướng không?",
+  "compare": "Đảo hai lượt nghe và kiểm một mốc ngoài thay đổi. Ghi điểm mạnh của bản bị loại. Nếu chỉ phân biệt nhờ mức to, cân lại rồi sửa lời nhận định.",
+  "vary": "Thử viết cho người biểu diễn thay người phối. Giữ nguyên bằng chứng, thay cách mô tả điều họ có thể làm tiếp.",
+  "problems": [
+    {
+      "sign": "Bản viết nhận công của cả nhóm",
+      "test": "Đối chiếu từng động từ với bảng vai trò và nguồn.",
+      "remedy": "Chỉ giữ phần mình thực hiện, ghi đóng góp khác bằng vai đã rõ, đánh dấu điều chưa xác nhận."
+    },
+    {
+      "sign": "Mốc hướng dẫn không nghe ra",
+      "test": "Tìm điểm neo trên WAV thay vì thời gian dự án, rà đầu cắt.",
+      "remedy": "Cập nhật mốc và bối cảnh, thu hẹp kết luận nếu vẫn không nhận khác biệt."
+    }
+  ],
+  "hints": [
+    "Bạn đã làm phần nào?",
+    "Người không biết FL cần nghe mấy giây trước dấu đó?",
+    "Viết một câu ủng hộ bản bị loại rồi đối chiếu với mục đích đã đặt."
+  ],
+  "assignment": "Chuyển một dòng nhật ký khó thành case study cho người nghe không có dự án. Giao hai trích đoạn, mốc A/B, vai thật, lợi ích và cái giá. Thử làm theo chính hướng dẫn rồi sửa phần thiếu.",
+  "output": "Nộp hai WAV cùng vùng có quyền dùng trong bài tập, giữ bản trình bày riêng và ghi bản tóm tắt có thể kiểm.",
+  "evidence": [
+    "Bối cảnh, vai và nguồn quyết định",
+    "Hai mã, cách nghe, điều khác và điều giữ",
+    "Lựa chọn, lợi ích bị bỏ và giới hạn",
+    "Kết quả tự mở lại theo lời chỉ dẫn"
+  ],
+  "marker": "Mốc nghe · dấu khác và điểm kiểm không chủ ý thay đổi",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Một trường hợp chỉ cho thấy cách bạn xử lý vấn đề này. Bài tự nghe chưa có đánh giá của người xem độc lập.",
+  "recheck": "Hôm sau mở lại hai đoạn từ chỉ dẫn mà không nhìn Playlist. Ghi chỗ phải đoán và sửa văn bản.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Câu chuyện đúng vai",
+      "levels": [
+        "Chỉ kể tên công cụ",
+        "Có vấn đề thiếu xuất xứ",
+        "Phân rõ vai, mốc, lý do chọn và phần chưa biết",
+        "Đổi đối tượng đọc mà vẫn giữ căn cứ"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phép nghe cho người đọc",
+      "levels": [
+        "Không chỉ cửa sổ",
+        "Có mốc một bản",
+        "Thử đảo A/B, nêu dấu khác và đối chứng",
+        "Sửa nhận xét khi kiểm ngoài vùng cho kết quả khác"
+      ]
+    }
+  ],
+  "recall": "Lấy một quyết định về phần mở, viết lời dẫn cho người diễn, so hai trích đoạn và sửa một chỗ phải đoán.",
+  "week": "Chọn một dự án khác nơi bạn giữ bản cũ. Trình bày đối chứng, lý do không theo sửa mới và điều cần thử ở bài tới.",
+  "onward": "R05.09 kiểm lại phiên của đoạn minh họa khi portfolio phải giao lại.",
+  "source": "Dùng bản có quyền làm bài và nhật ký tự ghi. Không đăng tải hay tự gán lời nhận xét từ bên ngoài.",
+  "review": "Gắn vai thực với một tình huống nghe cụ thể. Không suy ra năng lực chung từ một ví dụ.",
+  "version": 91
+}

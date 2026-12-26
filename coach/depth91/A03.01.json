@@ -1,0 +1,109 @@
+{
+  "id": "A03.01",
+  "problem": "Hai hàng trên lưới trông đều nhưng một bè cứ như đi sau. Bạn sẽ đặt số 0 ở đâu trước khi gọi nó là muộn?",
+  "input": "Hai bè tự chơi ở tempo cố định, có ba chỗ định đánh cùng nhau. Giữ file trước chỉnh.",
+  "alternative": "Không có bản thu tay, chọn hai hàng MIDI tự nhập và nghe qua tiếng ngắn sẵn có. Nếu chỉ có bản tổng, ghi hướng nghe và đánh dấu chỗ chưa tách được nguồn.",
+  "minutes": [
+    5,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.06",
+      "why": "Nghe sớm trễ trước khi nhìn lưới.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.05",
+      "why": "Chọn vai giữ phách trong bộ gõ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đổi vai lấy mốc ở đúng cùng một cặp cú, số nào sẽ đổi dấu?",
+  "explain": "Microtiming là chênh lệch nhỏ về thời điểm. Nhịp sống nằm cả ở quan hệ giữa các bè. Đo riêng khoảng cách đến vạch sẽ bỏ qua phần cả hai cùng xê dịch.",
+  "principles": [
+    "Gọi vị trí bè cần xét trừ vị trí mốc là độ lệch. Dương nghĩa là đến sau, âm là trước. Chỉ ghép những cú có cùng điểm hẹn dự kiến.",
+    "Tick là bước thời gian trong MIDI. PPQ cho biết số tick mỗi nốt đen. Dùng chung gốc và đơn vị. Mốc lệnh đánh, lúc bắt đầu có tín hiệu và lúc tai nhận trọng âm có thể khác nhau."
+  ],
+  "example": "Hai cú cùng sau vạch, một cú sau 9 tick, cú kia sau 5. Lấy cú 9 làm chuẩn thì cú 5 sớm 4 tick. Đổi sang tiếng có đầu mềm để xem kết luận nghe còn đứng vững không.",
+  "exception": "Một tiếng lấy đà cố tình đứng trước nhấn chính. Ghép nó với cú gần nhất để tính trễ có thể biến cả một vai đối đáp thành lỗi.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe từ trước câu, gõ theo một vai và ghi ba cặp đầu, giữa, cuối khi chưa phóng to.",
+      "check": "Có dự đoán dấu từng cặp và chỗ khó nghe.",
+      "undo": "Nếu đều như tiếng đúp, tắt luân phiên từng vai rồi trả cả hai."
+    },
+    {
+      "action": "Mở Piano roll từng kênh, đối chiếu vị trí đầu nốt từ cùng mốc, tính ba hiệu và đảo phép trừ. Kiểm vị trí clip trên Playlist.",
+      "check": "Đảo vai cho cùng độ lớn, dấu ngược nhau trừ khi bằng không.",
+      "undo": "Nếu hai pattern bắt đầu khác chỗ, quy về vị trí trong bài hoặc chọn vùng cùng gốc."
+    },
+    {
+      "action": "Trên bản sao đổi riêng nguồn có đầu chậm sang tiếng gọn. Giữ nốt và tạm bỏ swing để kiểm riêng lệnh đánh.",
+      "check": "Biết dấu nào chỉ nghe thấy ở tiếng gốc.",
+      "undo": "Trả từng thiết lập và nghe lại, tránh quy hai thay đổi cho một nguyên nhân."
+    }
+  ],
+  "checkpoint": "Nếu dấu trên lưới không đổi mà tai đổi ý thì bạn đã đo điều gì?",
+  "compare": "So cùng câu ở mức gần nhau với tiếng gốc và tiếng đối chứng, che lưới. Dừng khi chỉ ra được dấu nghe lặp lại hoặc khoanh đúng cặp chưa chắc.",
+  "vary": "Chọn mốc khác chuyển động cùng nhóm rồi so kết luận với khi lấy vạch làm mốc.",
+  "problems": [
+    {
+      "sign": "Đổi vai mà cả hai đều trễ",
+      "test": "Bạn có trừ theo vạch ở cả hai lượt không?",
+      "remedy": "Viết lại hiệu trực tiếp từng cặp rồi kiểm tổng hai chiều bằng không."
+    },
+    {
+      "sign": "Đầu nốt khớp nhưng nghe hụt",
+      "test": "So riêng đầu mẫu và nghe với swing tắt trên bản sao.",
+      "remedy": "Giữ lệnh đánh nếu chỉ tiếng gốc gây hụt. Thử điểm bắt đầu khác rồi kiểm lại sắc thái."
+    }
+  ],
+  "hints": [
+    "Cú nào bạn dùng để bước chân theo?",
+    "Nếu che vạch ô thì quan hệ giữa hai cú còn nghe ra sao?",
+    "Chỉ giữ một cặp có điểm hẹn chắc chắn và tính cả hai chiều."
+  ],
+  "assignment": "Lập bản đồ ba cặp trong một câu khác. Dự đoán bằng tai, đối chiếu vị trí, đảo mốc và bảo vệ một sai khác muốn giữ hoặc thử sửa.",
+  "output": "Lưu bảng có đơn vị cạnh bản gốc và bản thử đổi nguồn, ghi vị trí hai tệp.",
+  "evidence": [
+    "Ba điểm hẹn và vai mốc",
+    "Dự đoán, hiệu có dấu và phép đảo",
+    "Ảnh hưởng đầu tiếng và quyết định"
+  ],
+  "marker": "Mốc nghe · cặp khó phân xử nhất và chỗ hai bè nhập lại",
+  "measure": "keys",
+  "media": "optional",
+  "required": [],
+  "limit": "MIDI cho biết lệnh đánh. Chưa biết độ trễ toàn đường ra hoặc chủ ý người chơi từ ba hiệu này.",
+  "recheck": "Đóng bảng, đổi thứ tự nghe hai bản rồi mô tả lại hướng trước khi mở số.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Ghép cặp đúng gốc",
+      "levels": [
+        "Ghép theo khoảng gần nhất",
+        "Chọn đúng vai nhưng thiếu đơn vị",
+        "Ba cặp đúng điểm hẹn, đảo dấu kiểm được",
+        "Đổi vị trí clip vẫn quy đúng gốc và loại cú lấy đà"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phân biệt vị trí với cảm nhận",
+      "levels": [
+        "Dùng mắt thay lượt nghe",
+        "Đoán một cặp trước khi đo",
+        "Đối chiếu ba dự đoán với thử đổi nguồn",
+        "Tìm được tình huống mới tai khác lưới và kiểm nguyên nhân"
+      ]
+    }
+  ],
+  "recall": "Lấy bè từng xét làm mốc cho ba điểm mới. Dự đoán nơi hai cách nghe trái nhau.",
+  "week": "Dùng một bản có đoạn đổi tiếng giữa câu. Lập bản đồ qua ranh giới và đề xuất kiểm tra trước khi nắn.",
+  "onward": "Mang một cặp nghe rõ nhất sang A03.02 để thử độ lơi.",
+  "source": "Piano roll, vị trí clip và tiếng tự chọn ở máy.",
+  "review": "Tự hỏi cặp nào thực sự cùng ý định đánh. Đừng lấy độ sát lưới làm chuẩn thưởng điểm.",
+  "version": 91
+}

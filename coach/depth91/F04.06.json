@@ -1,0 +1,102 @@
+{
+  "id": "F04.06",
+  "problem": "Kick nghe rõ khi đứng riêng nhưng mất cú chạm lúc bass của phách trước còn ngân. Liệu có thể trả lại đầu trống mà không làm gãy đường trầm?",
+  "input": "Một vòng có kick và bass tách kênh, chọn một cú bị mờ và một cú còn rõ làm đối chiếu.",
+  "alternative": "Nếu không có loa nghe sâu, dùng mức nhỏ vừa nghe được đầu kick, thử riêng hai lớp và ghi chưa đánh giá đáy. Không có kênh rời thì tự tạo bài thử trên hai kênh.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.01",
+      "why": "Thay thời điểm nhả mà không dịch đầu bass.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.05",
+      "why": "Chỉ điểm tựa trống khi thêm lớp khác.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nguyên nhân nằm ở đuôi nốt trước, tắt riêng nốt đó có làm đầu kick rõ lại ngay cả khi nốt bass kế tiếp giữ nguyên?",
+  "explain": "Hai âm trầm cùng lúc có thể khiến tai khó tách đầu trống. Hãy phân biệt đuôi cũ phủ lên đầu kick với nốt mới đánh cùng lúc. Hai trường hợp đòi hỏi hai phép thử khác nhau.",
+  "principles": [
+    "Đầu cú là phần bắt vào tai, thân âm là phần còn lại sau đó. Có thể nghe rõ cú chạm mà không nghe tách được thân trầm. Nêu cụ thể phần đang thiếu.",
+    "Can thiệp thời gian giữ nốt giúp thử giả thuyết về chồng âm. Nếu nguồn vẫn ngân sau nhả hoặc có lớp khác cùng đánh, giảm thời gian lệnh chưa chắc rút được khoảng âm chồng."
+  ],
+  "example": "Một cú kick mất cạnh khi đi sau nốt bass dài. Rút đuôi giúp cạnh rõ lên nhưng chân cảm thấy rơi vào khoảng trống. Trả lại một phần đuôi và thử tại cả cú tốt để tìm mức sửa không phá đường bass.",
+  "exception": "Đôi khi hai âm được dùng như một khối. Nếu thân trầm hòa lại nhưng điểm gõ vẫn đúng ý thì không cần tách bằng mọi giá.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack nghe riêng kick rồi ghép bass, đánh dấu cú mờ và cú tốt. Trong Piano roll của bass tìm nốt đã bắt đầu trước mốc mờ.",
+      "check": "Tắt thử nốt trước trên bản sao, kiểm đầu trống ở cả hai mốc.",
+      "undo": "Nếu không có đuôi chạy tới, thử tắt riêng nốt cùng vào. Ghi lại giả thuyết mới thay vì rút nhầm."
+    },
+    {
+      "action": "Từ bản gốc tạo B. Chỉ rút mép phải nốt bass trước cú mờ. Nghe riêng bass để xác nhận âm thực đã ngắn rồi ghép hai lớp.",
+      "check": "Đầu kick thay đổi thế nào, đường bass còn liền không và cú tốt có bị ảnh hưởng không?",
+      "undo": "Nếu tiếng vẫn dài, kiểm phần nhả và tiếng vang. Trả độ dài nếu chưa có bằng chứng nghe tốt hơn."
+    }
+  ],
+  "checkpoint": "Khi trả lại đuôi cũ, có tái hiện đúng chỗ mờ không? Đầu hay thân trống đang thay đổi?",
+  "compare": "Không tăng kick, không đổi âm sắc. So A, B cùng vùng và mức rồi nghe cả vòng nhỏ hơn một chút. Giữ cách không làm mất nhịp bass ở cú vốn rõ.",
+  "vary": "Chủ động giữ một lần trùng và thử làm rõ một lần khác. Nêu vì sao chức năng của hai mốc khác nhau.",
+  "problems": [
+    {
+      "sign": "Rút đuôi mà kick vẫn mờ",
+      "test": "Nghe khi tắt hoàn toàn bass rồi nghe khi chỉ bỏ nốt mới cùng vào. Xác nhận đuôi cũ thực đã tắt.",
+      "remedy": "Trả độ dài, kiểm màu tiếng hoặc cao độ trên một bản riêng. Không kết luận cần tăng kick."
+    },
+    {
+      "sign": "Kick rõ nhưng bass mất đà",
+      "test": "Gõ theo bass riêng từ trước điểm rút qua phách sau. Kiểm khoảng trống mới.",
+      "remedy": "Trả dần đuôi và so cả vòng. Nếu lợi ích chỉ có khi tách, giữ A và ghi nguyên nhân chưa rõ."
+    }
+  ],
+  "hints": [
+    "Đuôi nào còn vang trước cú trống, nốt nào vừa bắt đầu?",
+    "Tắt lần lượt nốt trước và nốt cùng vào trên hai lượt thử riêng.",
+    "Giữ đầu và lực bass, rút riêng đuôi nốt trước rồi kiểm cả cú tốt khi ghép."
+  ],
+  "assignment": "Trên vòng của bạn, tìm một chỗ bass gặp kick và một mốc cần bảo vệ. Kiểm giả thuyết đuôi cũ bằng một thay đổi nhỏ, chọn giữ trùng hay chừa chỗ theo điều nghe được.",
+  "output": "Hai phiên bản với vị trí kick, nốt bass đã thử và đánh giá nhịp trầm sau sửa.",
+  "evidence": [
+    "Mốc mờ, mốc tốt và phần đầu hay thân bị che",
+    "Điều nghe khi bỏ nốt trước, khi rút đuôi và khi ghép đủ"
+  ],
+  "marker": "Mốc nghe · đuôi bass gặp đầu kick",
+  "media": "optional",
+  "required": [],
+  "limit": "Không suy ra quan hệ pha hay khả năng tái tạo siêu trầm từ một lần tắt tiếng. Ghi rõ phần loa không thể hiện được.",
+  "recheck": "Giữ nguyên mức kick, trả đuôi gốc rồi nghe lại mốc sửa và mốc bảo vệ qua cả vòng.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Định đúng phần chồng",
+      "levels": [
+        "Tăng trống ngay",
+        "Nghe khác khi tắt bass",
+        "Tách đuôi trước khỏi nốt mới và kiểm nhả",
+        "Loại được giả thuyết đuôi trên nguồn khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ đà trầm",
+      "levels": [
+        "Bỏ hết bass",
+        "Chọn theo kick riêng",
+        "Cân đầu trống và đường bass ở hai mốc",
+        "Bảo vệ lần trùng có ý trong bối cảnh mới"
+      ]
+    }
+  ],
+  "recall": "Tìm cú trống khác vẫn mờ dù đuôi trước đã tắt. Thử loại trừ nốt cùng vào rồi nêu điều chưa thể khẳng định.",
+  "week": "Lập một vòng mới có một mốc muốn hòa và một mốc cần tách. Nghe ở mức nhỏ, thử đúng một lần đổi đuôi và kiểm xem nhịp trầm còn nguyên không.",
+  "onward": "Giữ cú trống vừa chọn làm mốc khi thử thay đổi lực và thời gian lớp phụ ở F04.07.",
+  "source": "Kiểm khoảng chồng giữa hai kênh trong dự án riêng, chưa thay cho phép so WAV của P02.06.",
+  "review": "Tắt cả bass chưa chỉ ra nốt gây che. Tách nốt trước khỏi nốt cùng vào rồi tự cân độ rõ với độ liền.",
+  "version": 91
+}

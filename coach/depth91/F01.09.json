@@ -1,0 +1,112 @@
+{
+  "id": "F01.09",
+  "problem": "Bạn chơi lại nhiều lần nhưng không biết lần sau thực sự đỡ vấp hay chỉ chậm hơn. Biến một nhận xét thành phép thử có thể lặp.",
+  "input": "Một câu ngắn bạn chơi được, cùng tốc độ cho cả hai lần. Chọn một chỗ cần sửa và một chỗ đang ổn để bảo vệ.",
+  "alternative": "Gõ tay trực tiếp, ghi hướng lệch bằng lời nếu không thu MIDI. Có thể dùng bàn phím máy tính để kích tiếng đã thiết lập. Không cần mic.",
+  "minutes": [
+    4,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.06",
+      "why": "Gọi hướng lệch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.08",
+      "why": "Đã kiểm đường phát.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Kéo một nốt sai của A cho khớp lưới rồi nghe mượt hơn có chứng minh tay đã chơi tốt hơn chưa?",
+  "explain": "Không. Biên tập cho biết sửa vị trí có giúp sản phẩm không. Chỉ lượt chơi mới trong điều kiện tương đương mới giúp kiểm bạn đã thay đổi thao tác thế nào.",
+  "principles": [
+    "Một ghi chú dùng được nêu đúng chỗ, điều xảy ra và điều sẽ làm khác. ‘Nhịp chưa chắc’ chưa giúp chọn thao tác. Nêu cụ thể cú đầu sau khoảng im thường sớm và mục đích là trở lại đúng mốc mà không chậm cả câu.",
+    "Đối chứng là một chỗ bạn không định sửa. Nếu B ổn hơn ở điểm chính nhưng hỏng ở đoạn đối chứng, thay đổi có chi phí. Tách kết quả của lần chơi khỏi quyết định giữ bản cho sản phẩm."
+  ],
+  "example": "A đi đều nhưng chạm sớm sau nhịp nghỉ. Ghi thử tiếp tục chuyển động tay nhỏ trong đoạn im. B vào sát hơn nhưng phần trước yếu đi. Khi thử lần nữa chỉ giảm biên độ lúc nghỉ và giữ lực phần đầu, cả hai mốc ổn. Giữ lượt sau, không gọi lần sửa nốt trên A là chơi lại.",
+  "exception": "Khi mục tiêu là tập chậm để học động tác, hạ tempo có ích. Hãy ghi là lượt tập riêng và so lại ở nhịp gốc trước khi kết luận tiến bộ.",
+  "steps": [
+    {
+      "action": "Trong FL ghi tempo, vùng và nguồn click. Chơi lượt A. Nếu thu sự kiện bằng Record, dùng Pattern riêng, không sửa lệnh. Nếu gõ tay hãy ghi ngay mốc vấp.",
+      "check": "Có mã lượt và một chỗ đối chứng để quay lại.",
+      "undo": "Nếu bật căn tự động, không dùng số đo nốt đã nắn làm bằng chứng tay chơi."
+    },
+    {
+      "action": "Viết một câu nhắc trước B. Tạo Pattern trống khác nếu thu, tắt phát lượt A. Giữ cách đếm vào, chỉ đổi một hành động ở mốc chọn.",
+      "check": "Không nghe lẫn A khi chơi B. Ghi cả mốc cần sửa và mốc đối chứng.",
+      "undo": "Nếu vô tình thu chồng, dừng và giữ nguyên bản đã lưu. Tạo lượt khác riêng."
+    },
+    {
+      "action": "Nghe lại B trước A khi có bản ghi, hoặc lặp phép gõ sau nghỉ nếu chỉ dùng tay. Giữ nguyên tempo.",
+      "check": "Gọi được cái gì đổi và cái gì không. Có thể chọn A hoặc chưa chọn.",
+      "undo": "Nếu chỉ tốt khi chậm, ghi rõ tốc độ tập rồi kiểm lại ở nhịp đầu."
+    }
+  ],
+  "checkpoint": "Đọc ghi chú trước khi thử B. Bạn biết phải làm khác động tác nào trong một lần chơi chưa? Nếu không, bỏ tính từ chung và nêu một hành động.",
+  "compare": "Cùng thời gian đếm vào, BPM, nguồn và số ô. Không sửa A sau khi bắt đầu B. Dừng khi lý giải được cả hai mốc, kể cả kết quả trái chiều.",
+  "vary": "Nghỉ vài phút rồi chơi lại khi không đọc câu nhắc. Kiểm mốc chính trước khi nhìn ghi chú.",
+  "problems": [
+    {
+      "sign": "B tốt hơn nhưng dài hơn",
+      "test": "Kiểm BPM, vùng và số lần đếm vào. Đối chiếu cùng hai mốc.",
+      "remedy": "Nếu khác tốc độ, giữ B như lượt tập, chơi lại ở điều kiện gốc. Không đổi tên để coi hai lượt tương đương."
+    },
+    {
+      "sign": "Nghe như có cú đúp",
+      "test": "Tắt lượt mới, phát riêng A và xem có còn tiếng chồng.",
+      "remedy": "Tách hai Pattern, ngừng phát A khi chơi lại. Đừng xóa ngay nốt vấp nếu chưa rõ nguồn."
+    },
+    {
+      "sign": "Không nghe ra thay đổi",
+      "test": "Thu hẹp tới phách trước và sau điểm lỗi rồi mở rộng lại, đảo thứ tự nghe.",
+      "remedy": "Nếu vẫn không chắc, ghi chưa phân biệt và chọn một câu nhắc dễ quan sát hơn. Không ghi khớp tuyệt đối."
+    }
+  ],
+  "hints": [
+    "Điểm nào đang tốt mà B phải bảo vệ?",
+    "So mốc chính với mốc đối chứng ở cùng tempo trước khi chọn.",
+    "Giữ A, tắt nó lúc chơi mới. Ghi duy nhất một thay đổi thao tác, thử B và nghe hai phía mốc lỗi."
+  ],
+  "assignment": "Chơi một lượt, tự viết một câu sửa rồi chơi lại. So hai chỗ và quyết định giữ A, B hay tập lại. Phân biệt thao tác tay với chỉnh sau thu.",
+  "output": "Giữ hai mã lượt và điều kiện. Có thể thêm WAV ngắn nếu tự thu, hoặc ghi bằng tay kèm giới hạn.",
+  "evidence": [
+    "Ghi chú trước B, BPM hai lượt và cách chơi đã đổi",
+    "Mốc cần sửa và mốc đang ổn thay đổi ra sao"
+  ],
+  "marker": "Mốc nghe · lần vào cần chơi lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai tệp khác nhau không chứng minh đã chơi lại. Ghi tay không xác nhận tick MIDI hoặc kết quả luyện dài hạn.",
+  "recheck": "So ở tốc độ gốc và nghe mốc đối chứng trước. Nếu cả câu chậm hơn, tách lượt tập chậm ra.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Ghi chú dẫn tới sửa",
+      "levels": [
+        "Chỉ nhận xét chung",
+        "Chỉ mốc theo gợi ý",
+        "Ghi hành động trước B rồi thực hiện đúng một thay đổi",
+        "Lặp không cần câu nhắc sau khi đổi đoạn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn lượt giữ",
+      "levels": [
+        "Mặc định chọn lượt cuối",
+        "Nêu một chỗ tốt hơn",
+        "So hai mốc cùng điều kiện và giải thích lựa chọn",
+        "Phát hiện tiến bộ giả do đổi tốc độ hoặc chỉnh sau thu"
+      ]
+    }
+  ],
+  "recall": "Chọn một chỗ vấp khác, ghi câu nhắc mới. Nghỉ trước B rồi thử không nhìn ghi chú. Kiểm hai mốc.",
+  "week": "Một bản đã biên tập nghe chắc nhưng tay vẫn khó chơi khi có bè phụ. Kiểm một lượt mới với bè đó, phân biệt lỗi biểu diễn và lỗi bản sửa.",
+  "onward": "Chọn ghi chú có ích nhất cho lần tự viết vòng tại F01.10.",
+  "source": "Thực hành theo nhật ký, dùng Pattern riêng hoặc ghi chú tay, không thu âm nền.",
+  "review": "Một bản đã nắn không chứng minh tay tiến bộ. So hai lượt thật cùng BPM và bảo vệ mốc tốt trước khi quyết định.",
+  "version": 91
+}

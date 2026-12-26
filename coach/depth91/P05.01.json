@@ -1,0 +1,102 @@
+{
+  "id": "P05.01",
+  "problem": "Một preset rất hay khi chơi riêng lại khiến bạn quên mất câu hát. Cần nghe gì trước khi giữ nó làm nền?",
+  "input": "Một đoạn lead của bạn, hàng đệm có nốt ngắn và dài, hai nguồn hợp lệ chơi được cùng vùng.",
+  "alternative": "Không cần plugin mới. Dùng hai tiếng sẵn có, thay giọng bằng đường nhạc cụ bạn còn gõ lại được.",
+  "minutes": [
+    4,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.09",
+      "why": "Nhận lúc giai điệu bị đệm che.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân mức trước khi chọn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tiếng có đầu mờ, thân sáng và đuôi rất dài có mặc nhiên lùi về sau không?",
+  "explain": "Đầu mờ có thể nhường cú vào. Thân sáng vẫn tranh chỗ khi câu kéo dài, đuôi có thể che lượt đáp.",
+  "principles": [
+    "Register là vùng cao thấp mà tiếng đang chơi. Hai nguồn ở cùng tên phím có thể phát khác quãng, phải kiểm bằng tai trước khi quy cho màu.",
+    "Chọn theo nhiệm vụ bằng ba câu hỏi. Khi nào tiếng phải vào, phần nào cần giữ khi ngân, đến lúc ai lên tiếng thì nó nên nhường?"
+  ],
+  "example": "Bạn cần nền liền nhưng câu đáp có phụ âm nhỏ. Tiếng A đầy và ngân tới tận chữ đầu, B mộc hơn nhưng buông kịp. Nghe cả câu ở cùng mức, chọn B nếu phần giữa vẫn đủ nâng giọng.",
+  "exception": "Khi đệm phải tự dẫn trong khe nghỉ, đầu rõ có thể cần thiết. Đừng mặc định nền luôn phải mờ.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn nơi lead bắt đầu và lúc nó nghỉ. Ghi yêu cầu cho đầu, thân, đuôi trước khi duyệt tiếng.",
+      "check": "Mỗi yêu cầu có một dấu hiệu sẽ khiến bạn bỏ tiếng.",
+      "undo": "Nếu còn ghi tên preset, thay bằng điều phải nghe tại một trong hai mốc."
+    },
+    {
+      "action": "Giữ hàng nốt trong Piano roll, thử hai nguồn trên kênh riêng, mỗi lần bật một. Kiểm quãng thực rồi cân mức khi ghép.",
+      "check": "Chỉ chỗ từng nguồn nâng hoặc che câu.",
+      "undo": "Nếu một nguồn đã có vang, ghi điều đó và thử bỏ qua riêng vang nếu được."
+    }
+  ],
+  "checkpoint": "Khi tắt tiếng thắng, bạn mất chức năng nào trong lúc giọng nghỉ?",
+  "compare": "Đảo thứ tự, kiểm nốt ngắn và dài cùng đoạn dày. Dừng khi một nguồn làm đủ vai ở hai mốc mà không phải tăng lead.",
+  "vary": "Đổi nhiệm vụ sang chọn tiếng dẫn khi vùng giữa đã đông, thử một quãng khác trên bản riêng.",
+  "problems": [
+    {
+      "sign": "Luôn chọn tiếng lớn hơn",
+      "test": "Giảm nguồn trội, nghe lại từ câu trước.",
+      "remedy": "Khi lựa chọn đảo, cân lại rồi ghi riêng độ rõ của câu đáp."
+    },
+    {
+      "sign": "Hai nguồn khó phân biệt",
+      "test": "Nghe nốt giữ dài rồi khoảng trống sau nhả.",
+      "remedy": "Nếu vẫn cùng làm tốt vai, ưu tiên nguồn dễ mở lại và ghi lý do."
+    }
+  ],
+  "hints": [
+    "Ai phải được nghe đầu tiên?",
+    "So lúc lead hát với lúc nó nghỉ.",
+    "Tắt từng nguồn khi giọng trở lại, giữ tiếng nhường đúng chỗ mà còn thân ở khoảng nghỉ."
+  ],
+  "assignment": "Tuyển một tiếng đệm cho câu riêng từ hai ứng viên. Đặt tiêu chí trước, so cùng hàng nốt và bảo vệ lựa chọn cả khi lead hoạt động lẫn nghỉ.",
+  "output": "Hai mã nguồn và phiếu so đầu, thân, đuôi lưu cùng mã demo.",
+  "evidence": [
+    "Nhiệm vụ, vùng chơi và ba yêu cầu trước khi nghe",
+    "Kết quả hai mốc sau cân và lý do bỏ ứng viên kia"
+  ],
+  "marker": "Mốc nghe · lúc vai chính quay lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Đổi preset có thể đổi nhiều yếu tố cùng lúc. Đây là quyết định chọn nguồn, chưa chỉ ra thông số gây khác.",
+  "recheck": "Đóng tên tiếng, so lại khi đảo thứ tự và rút tiếng vừa chọn khỏi nền.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe theo vai",
+      "levels": [
+        "Chỉ nghe solo",
+        "Nghe một mốc",
+        "Phân biệt đầu, thân, đuôi tại hai mốc",
+        "Phát hiện lệch quãng thực"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn nguồn",
+      "levels": [
+        "Theo tên",
+        "Thử hai tiếng",
+        "Cân mức và nêu đánh đổi trong câu",
+        "Đổi tiêu chí khi nền nhận vai dẫn"
+      ]
+    }
+  ],
+  "recall": "Tuyển lại khi phần dẫn xuống thấp. Giữ nguyên hai ứng viên và tìm điều kiện khiến lựa chọn đổi chiều.",
+  "week": "Trong demo mới dùng một tiếng vừa đệm vừa đáp. Thử hai vùng chơi và ghi khi nào cần đổi nguồn thay vì đổi quãng.",
+  "onward": "Trước khi thêm xử lý, nghe phần có sẵn trong tiếng ở P05.02.",
+  "source": "Đổi nguồn trên cùng sự kiện, nghe tách và ghép trong Playlist.",
+  "review": "Tên preset không nói rõ vai. So chỗ hát và chỗ nghỉ rồi chọn theo chức năng.",
+  "version": 91
+}

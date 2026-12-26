@@ -1,0 +1,112 @@
+{
+  "id": "I05.09",
+  "problem": "Hạ mức nghe buổi tối, bạn vẫn nghe giọng nhưng mất đường bass. Sáng hôm sau bản đã tăng trầm lại quá nặng.",
+  "input": "Một đoạn thưa và một đoạn dày cùng bài, thiết bị có điều khiển mức nghe riêng. Ghi vị trí mức làm việc dễ chịu để trở về.",
+  "alternative": "Một tai nghe là đủ cho kiểm theo mức. Không có loa nhỏ thì so hai mật độ trên cùng tai nghe và ghi thiếu phép kiểm hệ khác.",
+  "minutes": [
+    4,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.10",
+      "why": "Theo vai khi nghe nhỏ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.04",
+      "why": "Phân biệt chỗ bị che và mức cả lớp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ hạ núm nghe ngoài DAW, tỷ lệ các kênh trong tệp có đổi không? Vì sao thứ tự nổi bật vẫn có thể đổi?",
+  "explain": "Tệp không thay đổi. Độ nhạy của tai theo tần số phụ thuộc mức nghe. Tiếng ồn xung quanh cũng có thể che một phần khi ta nghe nhỏ.",
+  "principles": [
+    "Ở mức thấp phần rất trầm thường khó nhận ra hơn so với vùng giữa. Một tiếng bass có cả thành phần cao hơn liên quan đến nốt có thể vẫn cho phép theo đường đi dù cảm giác rung giảm.",
+    "Tách vai trò của lực trầm và thông tin cao độ. Thử ngân theo bass, gõ theo nhịp và nhắc lại câu dẫn. Mỗi phép thử đánh giá một việc khác nhau."
+  ],
+  "example": "Ở mức nhỏ không thấy lực đáy nhưng vẫn ngân đúng lúc bass đổi nốt. Khi trả mức, phần đáy cân với trống. Giữ bản cũ nếu mục tiêu là theo đường bass. Nếu mất cả đường đi, thử màu có thân trên rõ hơn và kiểm lại.",
+  "exception": "Một đoạn chuyển cố ý để giọng lại một mình ở mức nhỏ không cần tất cả các lớp cùng nổi. Phải chọn vai cần giữ trước khi hạ.",
+  "steps": [
+    {
+      "action": "Phát bản đã xuất, chọn hai vai phải theo được và một vai có thể lùi. Đánh dấu núm nghe ở mức dễ chịu.",
+      "check": "Nêu phép thử cụ thể cho mỗi vai, như gõ đầu nhịp hoặc theo lúc đổi nốt.",
+      "undo": "Nếu vừa đổi hiệu ứng trong DAW, mở WAV đã cố định để tránh thay đổi ngoài ý."
+    },
+    {
+      "action": "Hạ dần điều khiển nghe ngoài project, dừng ở mức nhỏ vẫn thoải mái. Ghi vai nào mất trước và mất phần gì ở cả hai đoạn.",
+      "check": "Không đổi fader trong Mixer. Phân biệt mất lực với mất nhịp hoặc mất cao độ.",
+      "undo": "Nếu bị tiếng phòng che, tạm dừng và thử khi yên hơn thay vì nâng quá mức cũ."
+    },
+    {
+      "action": "Trả đúng mức làm việc. Thử một thay đổi phân vai trên bản sao nếu thật cần, cân hai bản rồi lặp lại ở mức nhỏ.",
+      "check": "Ghi có cứu được vai cần thiết và có gây thừa ở mức thường không.",
+      "undo": "Nếu chỉ có lợi lúc nghe rất nhỏ, trả gốc và thu hẹp mục tiêu."
+    }
+  ],
+  "checkpoint": "Khi cảm giác rung mất nhưng bạn vẫn gõ đúng mọi lần đổi bass, mục tiêu nào chưa đạt?",
+  "compare": "So gốc và thử ở cùng từng mức nghe, giữ nguyên thiết bị. Dừng nếu hai vai ưu tiên còn theo được và bản thường không nặng thêm.",
+  "vary": "Nếu có loa nhỏ, dùng cùng WAV kiểm thêm. So thứ tự mất vai, tránh diễn giải hai vị trí núm giống nhau là cùng mức âm.",
+  "problems": [
+    {
+      "sign": "Muốn tăng toàn dải trầm",
+      "test": "Trả mức làm việc rồi ngân theo bass ở hai đoạn.",
+      "remedy": "Nếu chỉ thiếu dấu đổi nốt, thử thay màu nguồn hoặc chừa khoảng ở lớp giữa."
+    },
+    {
+      "sign": "Mọi lớp nhỏ đi cùng lúc",
+      "test": "Chọn mốc có cú đầu và đuôi khác nhau, nghe từng vai riêng qua hai lần phát.",
+      "remedy": "Nếu thứ tự không đổi, ghi kết quả ổn định và giữ cân bằng."
+    },
+    {
+      "sign": "Kết quả lúc đúng lúc không",
+      "test": "Ghi môi trường và kiểm có tính năng tự cân âm lượng đang thay đổi không.",
+      "remedy": "Giữ một đường nghe cố định, nghỉ tai rồi lặp hai mốc. Không suy từ lượt bị nhiễu."
+    }
+  ],
+  "hints": [
+    "Bạn mất cảm giác lực hay mất thông tin?",
+    "Ngân theo bass khi hạ mức rồi gõ lại nhịp ở lần khác.",
+    "Trả núm nghe về dấu cũ, kiểm đoạn thưa trước khi quyết định sửa cả bản."
+  ],
+  "assignment": "Lập bản ghi thứ tự mất vai khi nghe nhỏ. Chọn hai nhiệm vụ âm nhạc phải còn, kiểm chúng khi mật độ đổi rồi bảo vệ quyết định sửa hoặc giữ.",
+  "output": "Lưu WAV kiểm cùng ghi chú thiết bị, cách quay về mức cũ và kết quả từng vai.",
+  "evidence": [
+    "Hai vai ưu tiên, thiết bị và hai mức tương đối",
+    "Thứ tự mất dấu, đoạn đối chứng và tác động khi trả mức"
+  ],
+  "marker": "Mốc nghe · một đoạn thưa và một đoạn dày ở hai mức",
+  "media": "optional",
+  "required": [],
+  "limit": "Vị trí núm không cho số đo áp suất âm. Kết quả gắn với thiết bị, môi trường và người nghe.",
+  "recheck": "Ngày khác thử mức nhỏ trước, sau đó về dấu làm việc. Ghi riêng khác biệt lặp lại.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo vai thay vì độ rung",
+      "levels": [
+        "Chỉ nói thiếu bass",
+        "Nhớ một tiếng mất",
+        "Tách lực, nhịp và đường nốt ở hai mức",
+        "Đổi phép kiểm khi vai dẫn thay đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ cân bằng thường",
+      "levels": [
+        "Bù mọi phần mất",
+        "Trả được mức",
+        "Thử quyết định ở cả hai mức và hai đoạn",
+        "Bác bỏ sửa đổi chỉ phù hợp một môi trường"
+      ]
+    }
+  ],
+  "recall": "Dùng câu có phần gõ rất nhẹ làm vai dẫn. Kiểm mất đầu gõ hay chỉ mất không khí quanh nó và nghe lại khi trả mức.",
+  "week": "Thử bài có hai đoạn đổi vai giữa giọng và bass. Nếu có loa nhỏ kiểm thêm một hệ, nếu không dùng hai mật độ trái ngược. Chọn chỗ được phép lùi theo từng đoạn.",
+  "onward": "Giữ danh sách vai ưu tiên để cân cả bài mà không chạy fader theo từng câu ở I05.10.",
+  "source": "Đối chiếu nghe nhỏ và nghe thường trên cùng WAV. Ghi rõ điều kiện từng lần.",
+  "review": "Không lấy một lần mất trầm làm chuẩn bù EQ cho mọi hệ.",
+  "version": 91
+}

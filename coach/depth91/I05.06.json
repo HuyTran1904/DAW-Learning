@@ -1,0 +1,122 @@
+{
+  "id": "I05.06",
+  "problem": "Phần đàn có tiếng cứng lấn câu hát. Cắt tới khi nghe thật êm lúc solo thì trong bài lại mất nét gảy. Bạn cần giữ đến đâu?",
+  "input": "Bản có lớp tranh đã khoanh được, một câu vắng và một câu dày. Cần EQ có dải dạng chuông và khả năng tắt xử lý.",
+  "alternative": "Dùng Fruity Parametric EQ 2 hoặc một EQ dạng chuông sẵn có. Nếu thiếu lớp tách, làm trên một nguồn của bạn và ghi chưa kiểm quan hệ giữa các kênh.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.03",
+      "why": "Đọc dải theo đoạn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.05",
+      "why": "Biết khi nào nên đổi từ nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân mức để tránh thiên lệch.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Thu hẹp vùng giảm trong khi giữ nguyên độ giảm tại tâm có làm mọi tần số lân cận giảm nhiều hơn không?",
+  "explain": "Với đường chuông thông thường, thu hẹp giữ phần xa tâm ít bị tác động hơn. Màu cả câu có thể đổi ít dù con số ở tâm như cũ.",
+  "principles": [
+    "EQ thay mức theo tần số. Với dải chuông, FREQ đặt tâm, gain là lượng tăng giảm tính bằng dB, BW mô tả độ rộng. Trên bộ dùng Q, Q lớn thường cho vùng hẹp hơn. Đừng nhập con số Q vào nút BW như cùng đơn vị.",
+    "Chọn độ rộng theo phạm vi điều gây khó nghe. Một vùng gắt lan qua nhiều nốt khác với một tiếng rít bám một chỗ. Chỉ thu hẹp khi cần bảo vệ phần sát bên. Làm nhỏ cả nguồn cũng dễ tạo ấn tượng dịu đi."
+  ],
+  "example": "Một lớp dây đệm nhấn gắt suốt nhiều nốt. Thử giảm nhẹ một vùng trên chính đệm, bù độ lớn rồi nghe giọng và đuôi dây ở câu thưa. Nếu lời rõ hơn mà nhịp gảy còn, thử giảm ít hơn nữa để tìm điểm đủ.",
+  "exception": "Nếu tiếng gắt chỉ ở đầu một lần đánh, cắt suốt kênh làm tối mọi lần tốt. Trở lại sửa riêng cú ấy.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn vùng có cả câu đông và vắng. Xuất A khi chưa thêm EQ, nghe rồi ghi giả thuyết về âm cần bớt và âm cần giữ.",
+      "check": "Mô tả được một cặp dấu hiệu có thể kiểm ở hai mốc.",
+      "undo": "Nếu chỉ thấy một vệt sáng trên phổ, che hình và tìm lại bằng tai trước."
+    },
+    {
+      "action": "Trên insert nghi phạm mở Fruity Parametric EQ 2 ở trạng thái phẳng, chọn một dải Peaking. Kéo điểm xuống nhẹ, thay vị trí ngang để thử vùng đã đoán. Đặt chuột trên điểm và dùng con lăn để đổi bề rộng, nhìn đường cong.",
+      "check": "Chỉ một vùng lõm thay đổi. Xác định lúc bớt gắt và lúc bắt đầu mất nét.",
+      "undo": "Nếu bị đổi thành lọc cả một phía, trả phẳng và kiểm lại loại dải. Không dò bằng cách tăng mạnh."
+    },
+    {
+      "action": "Bật tắt EQ, cân bù đầu ra để nguồn gần bằng độ lớn cũ. So với chỉ hạ toàn nguồn. Xuất B cùng vùng và mở cả hai ở sổ.",
+      "check": "Chỉ ra lợi ích riêng của chỉnh vùng hoặc lý do bỏ. Dùng cùng mốc trên hai bảng nếu cần kiểm.",
+      "undo": "Nếu chuỗi phía sau phản ứng khác, ghi tác động cả chuỗi và thử lại khi EQ ở cuối trên bản sao."
+    }
+  ],
+  "checkpoint": "Nếu chỉ hạ fader cũng làm tiếng dịu tương đương, điều gì còn trong bản EQ khiến bạn muốn giữ nó?",
+  "compare": "Chuyển A sang B giữa cùng câu rồi nghe ngược lại, giấu tên. Dừng khi giảm thêm bắt đầu lấy mất nét cần giữ hoặc khi chưa có lý do dùng EQ.",
+  "vary": "Giữ tâm và lượng giảm, so hai bề rộng trên một câu trải qua nhiều cao độ.",
+  "problems": [
+    {
+      "sign": "Bản B chỉ dễ nghe vì nhỏ",
+      "test": "So hai bản khi đã bù mức và thử giảm riêng A.",
+      "remedy": "Nếu lợi ích mất sau bù, trả phẳng và kiểm cân bằng trước."
+    },
+    {
+      "sign": "Nốt cạnh vùng thử mất thân",
+      "test": "So cùng tiếng khi đi qua nốt bên cạnh, quan sát độ rộng.",
+      "remedy": "Giảm lượng cắt hoặc thu hẹp, kiểm lại toàn câu thay vì một nốt."
+    },
+    {
+      "sign": "Bật tắt không thấy khác",
+      "test": "Kiểm đúng insert, đúng câu và thử tắt riêng dải đang chỉnh.",
+      "remedy": "Nếu không xác nhận lợi ích bằng tai, lưu thử nghiệm và bỏ EQ khỏi bản làm việc."
+    }
+  ],
+  "hints": [
+    "Bạn muốn giữ phần nào của âm?",
+    "Bù mức và so riêng một lần chỉ hạ toàn nguồn.",
+    "Trả đường phẳng, kéo nhẹ một dải chuông xuống trên lớp tranh và thử lại đoạn vắng."
+  ],
+  "assignment": "Tự đặt một giả thuyết EQ cho dự án khác. Nộp trước và sau cùng vùng, ghi cách cân, điều cải thiện và cái giá trên một câu khác. Có thể bác bỏ bản sửa.",
+  "output": "Xuất A gốc và B thử EQ cùng điểm đầu cuối. Lưu thiết lập EQ trong project riêng kể cả khi quyết định không dùng.",
+  "evidence": [
+    "Nguồn, vùng, bề rộng và lý do thử",
+    "Cân mức, vật chứng ở câu dày và câu vắng",
+    "So với chỉ đổi mức và quyết định"
+  ],
+  "marker": "Mốc nghe · thời điểm bắt đầu mỗi câu trên cả A và B",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phổ theo dải có thể bỏ sót một thay đổi hẹp. Hai đỉnh mẫu bằng nhau cũng chưa chứng minh nghe to bằng nhau.",
+  "recheck": "Mở lại hai WAV ở mức đã ghi, nghe đảo thứ tự trước khi nhìn bảng và so lại với bản chỉ hạ nguồn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm một dải",
+      "levels": [
+        "Không rõ EQ ở đâu",
+        "Đổi được đường cong",
+        "Ghi đúng nguồn, tâm, độ rộng, lượng và mức bù",
+        "Tách ảnh hưởng của xử lý tiếp theo"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ hay bỏ EQ",
+      "levels": [
+        "Theo hình vẽ",
+        "Nêu một điểm dễ chịu",
+        "So với hạ mức và kiểm mất mát ở câu khác",
+        "Bỏ EQ khi sửa cục bộ ít hại hơn"
+      ]
+    }
+  ],
+  "recall": "Trên cặp tiếng khác, thử EQ ở nguồn che thay cho nguồn cần nổi. Xuất gốc và thử, so với hạ mức và nghe chỗ nguồn che chơi một mình.",
+  "week": "Kiểm một tiếng gắt chỉ ở vài đầu âm xen câu ngân. Xuất trước và sau EQ cùng vùng, đối chiếu thêm một cách sửa từ nguồn và giải thích nên giữ bản nào.",
+  "onward": "Dùng cách bảo vệ phần thân này khi cân giọng và nhạc cụ ở I05.07.",
+  "source": "Tài liệu Fruity Parametric EQ 2 của Image-Line về Peaking, FREQ và BW. Kiểm bằng WAV trước sau do người học xuất.",
+  "review": "Chấp nhận bỏ EQ nếu có đối chứng cùng độ lớn và nghe được tổn thất.",
+  "version": 91,
+  "measure": "spectrum"
+}

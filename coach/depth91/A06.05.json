@@ -1,0 +1,171 @@
+{
+  "id": "A06.05",
+  "problem": "Ở điệp khúc, vài nốt bass tràn lên trong khi lời đã rõ. Làm sao để nốt bớt lấn mà cú kick còn lực và đoạn yên vẫn thở?",
+  "input": "Bản sao có bass, kick và giọng hoặc bè chính. Chọn đoạn chứa cả nốt phình và một nốt vốn vừa. Đánh dấu cả hai trước khi nhìn đồng hồ.",
+  "alternative": "Có đường chỉnh mức tự động là làm được A/B. Không có Maximus hoặc bộ nén đa dải tương đương, ghi C chưa thực hiện. Không nhận đã dùng plugin khi chỉ phân tích cách chọn.",
+  "minutes": [
+    14,
+    36,
+    30
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.03",
+      "why": "Khoanh vùng phổ theo dấu hiệu nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.02",
+      "why": "Xác định thời điểm bắt đầu nén.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.04",
+      "why": "Nhận ra phần đầu bị tác động.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.03",
+      "why": "Đánh giá hồi mức theo đuôi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Cân mức để tránh thiên lệch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Đổi A/B tại một mốc.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "I07.03",
+      "why": "Kiểm khi khó phân biệt.",
+      "kind": "Đọc thêm"
+    }
+  ],
+  "predict": "Nếu tiếng trầm phình ở một nốt nhưng mọi âm tiết cùng lúc cũng nhỏ đi khi bật bộ nén, phần nào đang bị tác động ngoài ý muốn?",
+  "explain": "Trên bus toàn dải, một sự kiện trầm có thể kích giảm mức cả giọng. Chỉ nén dải thấp có thể giảm liên đới, nhưng kick cũng đi qua dải này. So âm tiết và đầu kick với bản gốc trước khi chấp nhận.",
+  "principles": [
+    "Nghe hình dáng trước. Cái nhô ra chỉ là cú chạm ngắn hay thân bass còn lấn qua âm tiết sau? Nén là thay đổi mức theo tín hiệu. Trên bus (đường gom nhiều tiếng), bộ nén toàn dải có thể kéo cả nhóm xuống. Bộ đa dải cho mỗi vùng phản ứng riêng rồi cộng lại.",
+    "Crossover là vùng chuyển tiếp của các bộ lọc chia tần số. Hai bên có phần chồng, nên một nốt hoặc họa âm của nó có thể đi qua nhiều nhánh. Tùy thiết kế, lọc và ghép có thể làm đổi pha, độ trễ hoặc hình dạng đầu âm ngay cả trước khi nén. Thử trạng thái trung tính trước.",
+    "Threshold là ngưỡng bắt đầu đổi quan hệ vào và ra. Với ratio 2:1 ở đoạn thẳng phía trên ngưỡng, thêm 4 dB đầu vào chỉ thêm khoảng 2 dB đầu ra khi phản ứng đã ổn định. Knee là vùng uốn quanh ngưỡng, mềm hơn thì chuyển dần. Gain reduction chỉ phần mức bị giảm. Bù mức sau đó có thể khiến ta thích bản to hơn dù đã mất lực.",
+    "Attack chi phối tốc độ tiến tới mức giảm, release chi phối hồi về. Quá nhanh có thể làm mềm đầu kick, quá chậm có thể để đỉnh lọt qua. Hồi lâu dễ giữ cả nốt sau xuống, hồi quá nhanh có thể làm mức nhấp nhô. Mạch đo, nhìn trước và cách tính thời gian khác nhau giữa plugin.",
+    "Trong Maximus, chọn LOW để xem đường truyền vùng thấp. Trục ngang biểu diễn mức vào, dọc là mức ra. Đường chéo là truyền bằng mức. Điểm dưới đường chéo cho ra thấp hơn, trên cho ra cao hơn. Độ dốc cục bộ mới nói chênh lệch bị thu hay giãn. Nhìn điểm bắt đầu uốn và độ dốc thay vì tìm núm threshold hay ratio riêng. MASTER là tầng toàn dải sau ghép, có thể làm đổi cả giọng. Kiểm cả PRE, POST và tầng này trước khi kết luận."
+  ],
+  "example": "Điệp khúc có một nốt bass ngân che chữ cuối, phiên khúc lại cân. Thử hạ riêng thân nốt bằng đường mức, dự đoán đầu kick sẽ giữ nguyên. Nếu B trả lại chữ mà không làm nốt kế hụt, so C nén vùng thấp ở cùng độ lớn. Nếu C làm đầu kick tù ngay cả ở đoạn sạch, giữ B. Nếu hàng loạt nốt ở nhiều lớp cùng dâng không đều, thử C lại với phản ứng nhẹ hơn và kiểm cả hai mốc.",
+  "exception": "Một nốt đơn nổi thì thử giảm tại nguồn, bỏ cách đó nếu nhiều lớp cùng dâng. Một dải hẹp thỉnh thoảng hú có thể hợp EQ động (chỉ hạ vùng ấy khi cần), bỏ nếu vùng đổi rộng và thân tiếng mỏng đi. Nếu cả bài đều nặng, thử fader, đổi tiếng hoặc EQ tĩnh, bác bỏ nếu phiên khúc mất nền. Chỉ cân nhắc đa dải khi năng lượng trên vùng rộng đổi theo đoạn và xử lý toàn dải kéo cả giọng.",
+  "steps": [
+    {
+      "action": "Lưu A trong FL Studio. Trên Playlist chọn đoạn có cả mốc lỗi và mốc sạch. Trong Mixer tắt riêng bass rồi trả lại. Nghe đầu kick, phần kéo dài và từng chữ.",
+      "check": "Chỉ ra trầm đổi do một nguồn hay nhiều lớp. Ghi điểm nghi ngờ trước khi solo dải.",
+      "undo": "Nếu khi tắt bass vẫn tràn, kiểm nhóm trống và lớp nền riêng. Không nén tổng để dò."
+    },
+    {
+      "action": "Tạo bản B. Dùng đường tự động hóa mức của kênh gây lấn, đặt hai điểm neo giữ mức cũ hai bên. Chỉ hạ phần nhô giữa hai điểm.",
+      "check": "So cùng mốc, nghe xem chữ trở lại mà nhịp thở và cú đầu còn không.",
+      "undo": "Nếu mức đổi cả đoạn sau, trả điểm cuối về mức gốc. Nếu B đã đủ, ghi điều kiện để dừng."
+    },
+    {
+      "action": "Nếu có bộ đa dải, tạo C từ A, không từ B. Trên đường gom cần thử, so bypass (bỏ qua hiệu ứng) với các đường truyền thẳng, mức vào/ra không bù và không thêm bão hòa. Kiểm riêng tầng MASTER.",
+      "check": "Khi chưa nén, đổi bật/tắt và nghe vùng quanh điểm chia ở cả hai mốc. Kiểm trễ bằng cùng một cú rõ.",
+      "undo": "Nếu đã khác, xác định bộ chia, mức hoặc trễ trước. Không tìm được trạng thái đối chứng thì dừng ở B."
+    },
+    {
+      "action": "Chọn LOW trong Maximus hoặc dải tương ứng. Nghe riêng để khoanh vùng, trở về toàn mix. Chỉ uốn phần mức cao của đường truyền xuống nhẹ. Theo lượng giảm lúc nốt phình.",
+      "check": "Mức giảm nên xuất hiện ở chỗ cần xử lý. Nếu mọi cú kick đều kéo xuống, kiểm lại tín hiệu kích hoạt.",
+      "undo": "Hoàn tác điểm vừa kéo hoặc bỏ qua hiệu ứng. Nếu giọng cũng tụt, kiểm lại MASTER và dải đang chọn."
+    },
+    {
+      "action": "Ở mức nghe nhỏ, trên bản thử tăng tác động vừa đủ nhận ra. Đổi riêng ATT (tốc độ vào), khôi phục rồi đổi riêng REL (hồi). Thu tác động về mức tối thiểu nghe có ích.",
+      "check": "Phân biệt một cú bị tù với nhiều nốt sau bị giữ xuống. Cân mức phát A/B/C rồi đổi thứ tự.",
+      "undo": "Nếu chỉ thích khi C to hơn, hạ mức phát C và nghe lại. Bỏ C khi không lặp được lợi ích."
+    }
+  ],
+  "checkpoint": "Bật đường chia trung tính đã làm đổi đầu kick chưa? Nếu có, chưa được quy thay đổi cho attack. So đúng mức và kiểm khâu sau ghép trước khi tiếp tục.",
+  "compare": "Xuất cùng vùng, cùng chuỗi trừ biến thử. Khớp độ lớn phát ở đoạn sạch, giữ nguyên các tệp đo. Đổi thứ tự, nghe câu liền trước và sau. Solo chỉ để tìm vùng. Chốt trong toàn mix khi phát hiện được lợi ích lặp lại và không hỏng mốc tốt.",
+  "vary": "Chuyển từ đoạn nhiều lớp cùng phình sang bản chỉ có một tiếng bass nhô. So chi phí đặt hai điểm neo với việc đưa cả nhóm qua bộ chia.",
+  "problems": [
+    {
+      "sign": "C thắng vì lớn hơn",
+      "test": "Giảm mức phát C ở đoạn sạch đến khi giọng gần bằng A, đảo thứ tự.",
+      "remedy": "Nếu ưu thế mất, bỏ bù mức rồi thử lại. Đừng coi số giảm mức là bằng chứng nghe hay."
+    },
+    {
+      "sign": "Kick yếu",
+      "test": "So trung tính với có nén, sau đó thử giảm tác động và đổi riêng tốc độ vào.",
+      "remedy": "Nếu đầu trở lại khi phản ứng chậm hơn, kiểm đỉnh lọt ở nốt lỗi. Nếu không, so B và kiểm tầng tổng."
+    },
+    {
+      "sign": "Trầm thở phập phồng",
+      "test": "Nhìn lúc mức hồi so với nốt kế. Thử giảm mức tác động trước, rồi thử hồi riêng.",
+      "remedy": "Nếu chưa kịp về thì thử hồi nhanh hơn. Nếu rung theo từng nhát thì thử chậm hơn. Kiểm lại chữ cuối và nguồn kích hoạt."
+    },
+    {
+      "sign": "Mất tự nhiên gần điểm chia",
+      "test": "So bật trung tính với bypass, thử dịch vùng chia một lần khi đã cân mức.",
+      "remedy": "Nếu màu đổi ngay cả khi không nén, quay về B. Kiểm bằng toàn bài, không chốt bằng solo."
+    },
+    {
+      "sign": "Không nghe lợi ích ổn định",
+      "test": "Ẩn tên, nghe ngắn tại hai mốc rồi nghỉ. Thử lại đảo thứ tự.",
+      "remedy": "Giữ A nếu không có lỗi lặp lại, B nếu sửa cục bộ đủ. Ghi giới hạn hệ nghe, không tăng nén để hợp thức hóa C."
+    }
+  ],
+  "hints": [
+    "Lỗi bám một nốt, một vùng hẹp hay cả khối trầm theo đoạn?",
+    "So A với đường chia trung tính, rồi so riêng với bản chỉnh tay ở mốc sạch.",
+    "Trở về A, neo mức hai bên nốt phình, hạ riêng phần ngân rồi kiểm đầu kick và giọng trước khi quyết định cần C."
+  ],
+  "assignment": "Hạn chế phần trầm lấn ở điệp khúc, giữ rõ lời và lực kick. So bản gốc với một sửa tay. Tự quyết định có cần xử lý động, nêu bằng chứng có thể làm bạn đổi ý.",
+  "output": "Giữ A và B cục bộ. Thêm C nếu đã làm, hoặc ghi chưa thử kỹ thuật. Có thể đính kèm trích đoạn WAV. Ghi hai mốc, cách cân và lý do chọn kể cả giữ A.",
+  "evidence": [
+    "Vùng nghi ngờ, dấu hiệu tại mốc lỗi và giả thuyết cạnh tranh",
+    "A so với B sau cân mức, lực kick và lời tại mốc sạch",
+    "C đã thử trên công cụ nào hoặc lý do chưa thử, điều khiến bạn đổi ý"
+  ],
+  "marker": "Hai mốc · nốt phình và nơi đang ổn",
+  "required": [],
+  "media": "experiment",
+  "limit": "Chọn được phương pháp không xác nhận đã thao tác Maximus. Không đo thiết lập, mức giảm, pha hay độ rõ lời từ ghi chú.",
+  "recheck": "Nghe lại nốt sau mốc lỗi và đầu kick ở mốc ổn khi đảo thứ tự. Nếu lợi ích không bền, thử trả về đường đơn giản hơn.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Can thiệp ít gây hại",
+      "levels": [
+        "Chọn theo tên hiệu ứng",
+        "Làm theo và nhận ra một đổi khác",
+        "Tự cân hai phương án, kiểm hai mốc và chọn có căn cứ",
+        "Đổi nguồn, tìm tác dụng phụ và bảo vệ giữ, sửa hoặc bỏ"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Thực hiện nén đa dải nếu có",
+      "levels": [
+        "Chưa tách được dải và tổng",
+        "Tìm dải theo hướng dẫn",
+        "Tự so trung tính, sửa một biến và kiểm tầng tổng",
+        "Phát hiện lỗi vùng chia trên dự án khác và hoàn nguyên"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ lời và lực",
+      "levels": [
+        "Chỉ nhìn lượng giảm",
+        "Nghe được nốt bớt nhô",
+        "Phân biệt đầu kick với thân bass và chữ ở hai mốc",
+        "Nhận ra nốt kế bị giữ khi đổi bối cảnh"
+      ]
+    }
+  ],
+  "recall": "Bản mới chỉ có một nốt bass vượt lên, còn cả đoạn ổn. Tự chọn phạm vi sửa, so với A và bảo vệ lựa chọn không thêm xử lý nếu phù hợp.",
+  "week": "Trong bản khác, phần thân tiếng đổi màu gần vùng chia dù nốt không nhô. Tìm điều kiện làm hiện tượng xuất hiện, quyết định giữ hay bỏ đa dải và nêu bằng chứng đảo quyết định.",
+  "onward": "Giữ ghi chú mốc sạch để kiểm thay đổi phần giữa và biên tại A06.06.",
+  "source": "Image-Line · FL Studio Online Manual · Maximus và Maximus Controls, đối chiếu 24/12/2026. Chưa xác minh edition và giao diện máy học viên.",
+  "review": "Đường ở dưới đường chéo chưa nói độ dốc. Kiểm trung tính và MASTER trước, tách đánh giá chọn phương án khỏi thực hiện plugin. A hoặc B đều có thể đạt mức cao nhất về quyết định.",
+  "version": 91
+}

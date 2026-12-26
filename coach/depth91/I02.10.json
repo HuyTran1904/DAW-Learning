@@ -1,0 +1,142 @@
+{
+  "id": "I02.10",
+  "problem": "Bạn căn nốt cho thẳng lưới, nghe sạch hơn nhưng cảm giác câu thở biến mất. Làm sao sửa một lỗi mà vẫn chứng minh được chỗ lơi muốn giữ?",
+  "input": "Một bản dẫn riêng, hai lượt đệm tự chơi hoặc hai cách nhập khác nhau. Lưu gốc, nguồn phát, thông tin tempo và phần pedal nếu biết.",
+  "alternative": "Không có phím, nhập hai phương án bằng chuột và ghi rõ thử biên tập. Thiếu tệp MIDI, đối chiếu đầu nốt, độ dài và lực hai lần trong Piano roll rồi nghe WAV.",
+  "minutes": [
+    6,
+    20,
+    28
+  ],
+  "prerequisites": [
+    {
+      "id": "I02.05",
+      "why": "Phân biệt mốc chung với lệch chủ ý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.06",
+      "why": "Kiểm ngân sau nhả.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.07",
+      "why": "So biểu cảm ở cùng nguồn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một nốt lệch lưới nhiều nhất có luôn là lỗi đầu tiên cần sửa không?",
+  "explain": "Không. Nếu nó tạo khoảng chờ đúng chủ ý và tới lại mốc quan trọng, một lỗi nhỏ làm gãy bè khác có thể đáng sửa hơn.",
+  "principles": [
+    "Take là một lượt chơi hoặc thu. Chọn một lượt gốc làm A. Tạo B chỉ sửa lỗi đã định vị và một bản đối chứng nắn nhiều sự kiện theo cùng lưới. Nắn đầu nốt là đưa thời điểm bắt đầu gần mốc chia, có thể ảnh hưởng độ dài tùy công cụ.",
+    "Để kết luận về một nốt, xác nhận cùng cao độ, kênh, vị trí trong câu và cùng mốc bắt đầu. PPQ là số tick mỗi nốt đen. Khi cùng PPQ, cùng gốc thời gian và cùng tempo cố định, độ lệch mili giây bằng chênh tick nhân 60000 rồi chia cho tích BPM và PPQ. Nếu PPQ khác, đổi riêng từng vị trí sang thời gian trước khi trừ. Khi tempo thay đổi, cần tính từng đoạn hoặc đọc thời gian tích lũy của tệp."
+  ],
+  "example": "Một cú đáp vào muộn có chủ ý nhưng bè trầm tiếp theo cũng bị kéo trễ. B chỉ trả cú trầm vào mốc, giữ đáp. Bản nắn hết làm mất khoảng chờ. Nếu B gõ qua được mà vẫn nghe đáp lơi, chọn B. Nếu A thực ra đã giữ mạch, ghi lý do bỏ chỉnh.",
+  "exception": "Khi đệm phải ăn sát tín hiệu hình hoặc một nhóm đã khóa thời gian, độ lơi cũ có thể không còn hợp. So với đích sử dụng trước khi bảo vệ mọi chỗ lệch.",
+  "steps": [
+    {
+      "action": "Ghi hai lượt trên cùng bản dẫn hoặc nhập hai cách. Trong Playlist chọn một làm A vì giữ câu tốt hơn. Ghi một mốc lỗi và một mốc muốn giữ trước khi nắn.",
+      "check": "Nêu được hành vi cụ thể bị cản và dấu cho thấy chỗ lơi có ích.",
+      "undo": "Nếu chưa thấy lỗi thật, tạo một sai lệch nhỏ ở bản luyện riêng, đánh dấu lỗi chủ động và giữ lượt tự nhiên nguyên."
+    },
+    {
+      "action": "Trong Piano roll lưu bản sao B, chỉ sửa một sự kiện ở mốc lỗi. Từ A tạo bản thử nắn rộng, ghi độ chia và phần bị tác động, kiểm lại đuôi và lực.",
+      "check": "Phân biệt được phép sửa cục bộ với thay đổi diện rộng khi so hai mốc.",
+      "undo": "Nếu nắn cả bản gốc do dùng chung pattern, hoàn tác và tách bản trước khi tiếp tục."
+    },
+    {
+      "action": "Nếu có MIDI, trong bảng đo chọn nốt tương ứng ở A rồi B theo mã tệp, kênh, cao độ và lần xuất hiện. Ghi nốt vào nháp, so giờ vào B trừ A, lực và độ giữ ở cả hai mốc.",
+      "check": "Giải thích được dấu chênh lệch và biết điều gì lẽ ra không đổi.",
+      "undo": "Nếu hai tệp bắt đầu khác nhau, xuất lại cùng vùng. Không ghép tự động các lần lặp cùng cao độ khi chưa xác định được."
+    },
+    {
+      "action": "Phát ba phiên bản qua cùng nhạc cụ và nền, nghe từ câu trước sang câu sau. Sau đó đổi riêng nhạc cụ của một bản để kiểm ảnh hưởng nguồn.",
+      "check": "Chỉ ra tác dụng của sửa và điều đổi dù dữ liệu nốt vẫn nguyên.",
+      "undo": "Nếu B chỉ thắng vì khác mức, cân theo phần chung rồi nghe lại, có thể chọn A."
+    }
+  ],
+  "checkpoint": "Dấu nào còn khi đổi tiếng nhưng giữ nguyên sự kiện? Nếu chỉ nghe lỗi ở một tiếng, hãy kiểm đầu âm và độ nhả trước khi kéo nốt.",
+  "compare": "Nộp A gốc và B sửa cục bộ cùng nguồn, mức, vùng và đuôi. Giữ bản nắn rộng ở máy. So thêm bản đổi nguồn như phép thử riêng, không đưa nó vào cặp đo thời gian.",
+  "vary": "Thử cùng phép sửa trên bản dẫn có ít chỗ nghỉ hơn, kiểm lần vào lại quan trọng nhất.",
+  "problems": [
+    {
+      "sign": "Lưới đẹp nhưng câu cứng",
+      "test": "Đối chiếu khoảng chờ trước nhấn và độ dài ở nơi không định chỉnh.",
+      "remedy": "Hoàn tác ngoài mốc lỗi và kiểm lại khi bật nền, tránh nắn toàn bộ chỉ vì dễ nhìn."
+    },
+    {
+      "sign": "Không nghe khác dù số đo thay",
+      "test": "Kiểm có ghép đúng lượt nốt, cùng tốc độ, vùng xuất và nhạc cụ hay không.",
+      "remedy": "Nghe riêng hai sự kiện rồi trong tổng. Nếu khác biệt không giúp nhiệm vụ, giữ bản đơn giản hơn."
+    },
+    {
+      "sign": "Chỉ đổi tiếng đã lệch cảm giác",
+      "test": "Phát cùng dữ liệu trên hai nguồn, so riêng đầu và phần tàn.",
+      "remedy": "Chọn nguồn phù hợp hoặc chỉnh đường bao trước khi dời tiếp nốt."
+    },
+    {
+      "sign": "Thiếu thông tin pedal",
+      "test": "Xem lệnh nhả và cách FL ghi pedal theo I02.06.",
+      "remedy": "Đánh dấu chưa rõ phần ngân do CC64, kiểm trên tiếng thật và tránh quy mọi kéo dài cho tay."
+    }
+  ],
+  "hints": [
+    "Bạn muốn giữ độ lơi ở đâu vì lý do gì?",
+    "Gõ qua hai mốc ở bản gốc, sửa một chỗ và bản nắn rộng.",
+    "Tạo lại B từ A, chỉ sửa sự kiện cản mốc chung và nghe phần còn lại qua cùng nguồn trước khi nắn thêm."
+  ],
+  "assignment": "Tự tạo hai lượt đệm. Chọn một lượt, sửa một lỗi và bảo vệ một chỗ lơi khác. So với nắn rộng rồi kiểm riêng ảnh hưởng của tiếng đàn. Nêu đúng giới hạn của lượt nhập hoặc chơi.",
+  "output": "Lưu hai lượt ban đầu và các nhánh đối chứng, nộp WAV A của lượt chọn và B sửa riêng cùng vùng. Ghi rõ nếu lỗi được tạo trên bản luyện.",
+  "evidence": [
+    "Hai lượt, nguồn chơi hoặc nhập và lý do chọn A",
+    "Mốc lỗi, cách ghép sự kiện, thay đổi B và dấu lơi còn giữ",
+    "Kết quả nắn rộng so với sửa hẹp, thử đổi tiếng và giới hạn"
+  ],
+  "marker": "Mốc nghe · lỗi đã sửa và một lần lơi giữ nguyên",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Số đo lệnh không cho biết cảm xúc hay kỹ năng ngón. Tự chọn một lần chơi không chứng minh biểu diễn ổn định. Không suy từ bản chuột ra kỹ năng tay.",
+  "recheck": "Mở lại hai tệp khi ẩn tên, gõ mốc chung rồi kiểm hướng lơi. Truy về cùng nốt trong Piano roll hoặc dòng MIDI đã ghi để loại ghép nhầm.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Bảo toàn vùng ngoài lỗi",
+      "levels": [
+        "Ghi đè gốc",
+        "Có hai phiên bản",
+        "Giữ lượt gốc, định vị đúng sự kiện và kiểm hai mốc",
+        "Phát hiện nắn đổi đuôi hoặc mốc xuất ngoài ý"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phân biệt lệnh và tiếng",
+      "levels": [
+        "Chỉ nhìn lưới",
+        "Nhận một lần lệch",
+        "Nghe cùng nguồn rồi đổi riêng nguồn để kiểm",
+        "Nêu ảnh hưởng của đầu âm, lực hoặc pedal mà dữ liệu nốt chưa đủ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Ưu tiên biểu cảm",
+      "levels": [
+        "Căn mọi nốt",
+        "Có chỗ giữ",
+        "Bảo vệ chỗ lơi trước bản nắn rộng bằng mốc nghe",
+        "Đổi quyết định khi mục tiêu đồng bộ thay đổi"
+      ]
+    }
+  ],
+  "recall": "Với bản dẫn có âm vực hẹp hơn, làm hai lượt. Giữ một nhấn mềm, sửa một lỗi khác rồi so nắn rộng và đổi tiếng. Nộp cùng vùng trước và sau sửa.",
+  "week": "Đệm cho một đoạn cần gặp đúng tín hiệu vào nhưng còn khoảng tự do trước đó. Chọn giữa hai lượt, so sửa hẹp và nắn rộng ở hai mốc, thử nguồn khác rồi giao cặp WAV cùng vùng.",
+  "onward": "Dùng đoạn có nhịp thở đã kiểm làm vật liệu thử thay đổi trọng tâm cho cả bài ở I03.01.",
+  "source": "Image-Line, Piano roll và Quantizer. Bảng đo MIDI đọc sự kiện tại máy theo PPQ và bản đồ tempo, không đo nét biểu diễn.",
+  "review": "Đừng chấm biểu cảm từ độ thẳng lưới. Kiểm một thay đổi, một dấu được giữ và tác động của nguồn phát.",
+  "version": 91,
+  "measure": "keys"
+}

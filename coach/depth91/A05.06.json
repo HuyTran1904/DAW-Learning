@@ -1,0 +1,122 @@
+{
+  "id": "A05.06",
+  "problem": "Âm xì vừa bớt gắt thì người nghe lại khó nhận chữ. Bạn đã giảm sai thời điểm, sai vùng hay sai nguồn?",
+  "input": "Một take giọng được phép dùng có hai phụ âm xát khác nhau và một chữ bình thường làm đối chứng. Chọn đoạn có thể tắt riêng trống.",
+  "alternative": "Dùng lời nói tự thu nếu không có ca sĩ. Thiếu de-esser thì thử hai phạm vi chỉnh tay. Không có giọng, tập phát hiện lớp sáng nhưng chưa nộp kết luận phát âm.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.09",
+      "why": "Tách chữ bị che khỏi lỗi nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.06",
+      "why": "Đặt giả thuyết vùng âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.02",
+      "why": "Nghe lúc bộ xử lý bắt đầu làm việc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu một chỗ chói vẫn xuất hiện khi giọng tắt, bạn cần kiểm điều gì trước khi đặt de-esser lên giọng?",
+  "explain": "Âm xát có phần nhiễu do luồng khí khi phát âm. De-essing kiểm soát phần nổi quá mức theo thời gian. Mục tiêu là chữ vẫn nhận được ở mức nhỏ và chỗ bình thường không bị tối theo.",
+  "principles": [
+    "Có bộ xử lý nghe vùng nhạy để kích giảm cả tín hiệu, có cách chỉ hạ dải cần thiết. Vùng kích hoạt và vùng bị giảm có thể khác nhau. Không lấy một tần số làm quy tắc cho mọi người.",
+    "Chỉnh mức ngắn bằng tay thay đổi cả âm thanh trong khoảng ấy. Nếu ôm luôn nguyên âm tiếp theo, lỗi mới có thể là mất thân chữ chứ không còn là âm xì."
+  ],
+  "example": "Chữ đầu chói khi có hi-hat, chữ sau chói cả lúc giọng trần. Tắt hi-hat làm chữ đầu dịu. Chỉ thử hạ vùng xát ở chữ sau trước rồi so với bộ xử lý chạy cả câu.",
+  "exception": "Một phụ âm rõ có thể là lý do vẫn hiểu lời khi nghe nhỏ. Nếu giảm đến lúc nó biến mất, quay lại bản gốc và tìm mức ít hơn.",
+  "steps": [
+    {
+      "action": "Nghe tổng rồi tắt luân phiên hi-hat và giọng. Đánh dấu hai chỗ nghi ngờ cùng một chữ không chói có mức gần nhau.",
+      "check": "Mỗi dấu có nguồn nghi ngờ và chỗ bắt đầu nguyên âm.",
+      "undo": "Nếu không có đường rời, ghi chưa tách nguồn và thử trên giọng riêng khác."
+    },
+    {
+      "action": "Trong Playlist trên bản sao hạ mức cục bộ một âm xát bằng tự động hóa, trả mức trước thân chữ. So A với lần chưa động.",
+      "check": "Chói giảm mà vẫn nhận được chữ và hơi kế.",
+      "undo": "Nếu như mất phụ âm, trả bớt mức giảm hoặc rút vùng hai phía."
+    },
+    {
+      "action": "Trên B thử xử lý theo tín hiệu nếu có, kiểm lúc bộ giảm hoạt động ở cả ba mốc. Thiếu plugin thì thử một biên chỉnh tay khác. Trả hi-hat và nghe nhỏ.",
+      "check": "Chữ đối chứng không đổi ngoài ý, ghi rõ cách đã thử.",
+      "undo": "Nếu bộ giảm kích cả nguyên âm, kiểm tín hiệu kích và giảm mức tác động hoặc quay về tay."
+    }
+  ],
+  "checkpoint": "Khi chữ bình thường tối theo, bạn cần thu hẹp thời gian, vùng hay cả hai?",
+  "compare": "So A/B với gốc ở cùng độ nổi phần nguyên âm bình thường. Che lời và nghe lại hai chữ. Chọn bản giữ nhận diện, kể cả khi còn một ít cạnh.",
+  "vary": "Đổi sang chữ cùng người hát nhưng âm lượng nhỏ hơn. Kiểm phép sửa cũ có lấy mất phụ âm nhẹ không.",
+  "problems": [
+    {
+      "sign": "Chói vẫn còn khi đã hạ âm xì",
+      "test": "Tắt trống và cả bè đôi riêng rẽ.",
+      "remedy": "Sửa trên đúng nguồn sau khi xác nhận, trả giọng về trước khi thử."
+    },
+    {
+      "sign": "Chữ như bị nuốt",
+      "test": "Đối chiếu phụ âm và nguyên âm sau khi bỏ xử lý.",
+      "remedy": "Giảm ít hơn và rút điểm kết, thử lại ở mức nghe nhỏ."
+    },
+    {
+      "sign": "Chữ đối chứng cũng bị đổi",
+      "test": "Xem lúc hạ mức ở một chữ không xát.",
+      "remedy": "Kiểm ngưỡng hoặc điểm tự động hóa bị bỏ quên, trả đúng mức giữa hai lần sửa."
+    }
+  ],
+  "hints": [
+    "Lớp nào còn xì khi tắt giọng?",
+    "Mức đã trở về trước nguyên âm chưa?",
+    "Nghe chữ đối chứng trước khi chỉnh thêm chữ lỗi."
+  ],
+  "assignment": "Chẩn đoán hai vị trí xát và một chữ đối chứng. So sửa tay với cách xử lý thứ hai sẵn có. Bảo vệ độ rõ lời trong nền và ghi nguồn nhiễu chưa tách được.",
+  "output": "Nộp hai WAV cùng câu, lưu gốc và đường giảm ở máy. Ghi rõ có dùng thiết bị kiểm soát tự động hay chỉ thao tác tay.",
+  "evidence": [
+    "Ba mốc và kết quả tắt từng nguồn",
+    "Vùng tác động, cách giảm của A và B",
+    "Độ rõ và độ sáng chữ đối chứng sau khi trả nền"
+  ],
+  "marker": "Mốc nghe · hai âm xát và một chữ thường, ghi cả lúc mức trở về",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Bảng phổ theo đoạn có thể gồm nhiều âm tiết và trống. Không thể tự kết luận âm xát đúng mức hoặc phát âm đúng từ năng lượng dải cao.",
+  "recheck": "Đổi thứ tự hai bản và tự chép cụm ngắn ở mức nhỏ. So từ dễ nhầm với bản gốc trần rồi trả trống.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm đúng điều cần giảm",
+      "levels": [
+        "Giảm mọi dải cao",
+        "Xác định một chỗ xì",
+        "Kiểm hai chỗ và một đối chứng, tách giọng khỏi nhạc",
+        "Phát hiện lần kích nhầm khi đổi cách phối"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ đủ âm để hiểu",
+      "levels": [
+        "Hạ đến mất phụ âm",
+        "Nhận ra khi chữ tối",
+        "So hai cách trên cả ba mốc trong nền, nghe phần sau",
+        "Điều chỉnh lại khi đổi cường độ diễn mà không làm mất chữ nhẹ"
+      ]
+    }
+  ],
+  "recall": "Trên đoạn nói khác, chọn hai âm xát khác mức. So hai cách giảm và kiểm một chữ không xát.",
+  "week": "Dùng câu mới có hi-hat trùng một âm xát. So hai phương án sau khi kiểm nguồn, nộp cặp và bảo vệ chỗ không xử lý.",
+  "onward": "A05.07 chuyển sang tiếng bụp đầu chữ có nguồn và vùng tác động khác.",
+  "source": "Take được phép, dữ liệu thời điểm và phép thử tắt đường tại máy.",
+  "review": "Không đánh đồng bớt sáng với rõ lời. Ghi thiếu bằng chứng thay vì chấm phát âm từ nhạc cụ.",
+  "version": 91
+}

@@ -1,0 +1,108 @@
+{
+  "id": "A08.01",
+  "problem": "Bạn nhận yêu cầu đổi bài sang một phong cách chỉ bằng tên gọi. Bạn sẽ hỏi lại điều gì để hai người có thể cùng đánh giá bản thử?",
+  "input": "Hai đoạn có cùng nhãn do bạn tự làm hoặc được phép dùng tại máy. Ghi xuất xứ, mốc và lý do chọn. Không cần lấy tệp của người khác ra khỏi nơi được phép.",
+  "alternative": "Thiếu hai nguồn cùng nhãn, dùng hai phiên tự thử và chỉ ghi giả thuyết về hai phiên, chưa khái quát phong cách.",
+  "minutes": [
+    4,
+    9,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.01",
+      "why": "Chọn câu hỏi nghe trước khi đặt nhãn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.01",
+      "why": "So hai đoạn cùng chức năng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bỏ tiếng dễ nhận ra nhất, đặc điểm nào bạn vẫn mô tả được bằng một hành động của các bè?",
+  "explain": "Phong cách là một nhóm liên hệ trong cách làm nhạc, một tên có thể bao quát nhiều lựa chọn. Biến tên thành điều có thể thử trên sản phẩm của bạn.",
+  "principles": [
+    "Ghi riêng quan sát, liên tưởng và yêu cầu. Nghe thấy bass vào sau giọng là một quan sát có mốc. Thấy nó thư thái là cảm nhận. Muốn giữ mối quan hệ ấy trong điệp khúc là một yêu cầu.",
+    "Đặt hai đoạn cùng vai cạnh nhau và so cách chia nhịp, tốc độ đổi nền, lối vào lời, chất tiếng và cách chuyển đoạn. Chọn hai dấu hữu ích nhất và một chỗ chúng không khớp."
+  ],
+  "example": "Hai đoạn cùng được gọi bằng một tên có màu phím gần giống nhau. Một đoạn cho bass trả lời còn đoạn kia khóa cùng trống. Thay vì yêu cầu đúng thể loại, viết đề muốn giọng có khoảng cho bass đáp rồi thử trên nguồn của mình.",
+  "exception": "Một nhạc cụ xuất hiện trong cả hai nguồn chưa đủ để suy nó bắt buộc hoặc chứng minh xuất xứ văn hóa. Một ngoại lệ có thể là cách người làm tạo nét riêng.",
+  "steps": [
+    {
+      "action": "Chọn đoạn tương ứng, ghi nơi có quyền nghe và mốc vào ra. Nghe không đọc nhãn một lượt, gõ theo trục và đánh dấu lúc lời dừng.",
+      "check": "Có sự kiện so được ở cả hai nguồn.",
+      "undo": "Nếu một đoạn là mở đầu và đoạn kia cao trào, tìm đoạn tương đương hoặc ghi giới hạn so."
+    },
+    {
+      "action": "Lập hai cột. Nghe lần lượt nhịp và bass, rồi nền và giọng, sau đó lùi ra nghe chuyển cảnh. Tìm một điều trái dự đoán.",
+      "check": "Mỗi nhận xét có mốc nghe hoặc ghi chưa xác định được.",
+      "undo": "Nếu chỉ ghi tên tiếng, mô tả nó đang giữ, đáp hay ngừng vào lúc nào."
+    },
+    {
+      "action": "Viết yêu cầu không nêu nhãn, có một điều phải giữ và một điều được thử trái lại. Đặt câu hỏi có hai phương án cùng hợp lý.",
+      "check": "Đọc yêu cầu biết cần mở mốc nào sau khi có bản thử.",
+      "undo": "Nếu chỉ còn tính từ, thêm phép tắt một vai hoặc đổi thời điểm để kiểm."
+    }
+  ],
+  "checkpoint": "Từ hai ví dụ có thể nói về điều nghe được trong chúng hay mọi bản cùng phong cách?",
+  "compare": "Cân mức hai đoạn, đảo thứ tự và kiểm lại hai dấu khi tập trung vào vai khác. Đừng kết luận về nguồn không tách được từ bản tổng.",
+  "vary": "Thay một đoạn bằng phiên khác cùng nhãn rồi xem giả định nào phải viết lại.",
+  "problems": [
+    {
+      "sign": "Tả như danh sách nhạc cụ",
+      "test": "Thử gõ lại quan hệ nhấn khi không có màu tiếng.",
+      "remedy": "Viết lại một câu theo hành động và thời điểm trong đoạn."
+    },
+    {
+      "sign": "Hai đoạn trái hẳn nhau",
+      "test": "Kiểm có so cùng chức năng và cùng điều kiện không.",
+      "remedy": "Giữ khác biệt như hai hướng tham khảo và hỏi hướng phù hợp thay vì đặt luật chung."
+    }
+  ],
+  "hints": [
+    "Bạn có thể kiểm điều vừa viết vào giây nào?",
+    "Vai nào ngừng khi vai khác lên tiếng?",
+    "Bỏ tên thể loại khỏi yêu cầu và đọc xem còn hành động nào thử được."
+  ],
+  "assignment": "Từ hai đoạn có nguồn rõ, lập yêu cầu đổi phong cách không dùng tên nhãn. Chọn hai dấu quan sát được, một phản ví dụ và một giả định cần hỏi. Nêu cách kiểm lại trên bài của bạn.",
+  "output": "Lưu phiếu so hai nguồn, mốc, phạm vi dùng và đề thử. Không cần chuyển tệp ra ngoài.",
+  "evidence": [
+    "Hai nguồn và chức năng đoạn",
+    "Hai dấu và ngoại lệ",
+    "Đề không nhãn, câu hỏi và phép thử"
+  ],
+  "marker": "Mốc nghe · vị trí hai đoạn có hành động tương ứng hoặc trái dự đoán",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai đoạn không đại diện cho cả cộng đồng. Ghi riêng phần nghe được và phần chỉ là liên tưởng.",
+  "recheck": "Đọc lại đề khi che tên nguồn, nghe theo thứ tự ngược và gạch bỏ yêu cầu không trỏ được về mốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tìm quan hệ vượt màu tiếng",
+      "levels": [
+        "Chỉ nêu nhãn",
+        "Chỉ ra một nhạc cụ nổi",
+        "Hai dấu theo vai có mốc trên hai đoạn và một ngoại lệ",
+        "Đổi nguồn vẫn chỉ ra phần còn đúng và phần phải rút"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Viết đề kiểm được",
+      "levels": [
+        "Yêu cầu giống toàn bộ",
+        "Có một tính từ và ví dụ",
+        "Nêu giới hạn, phép thử và câu hỏi hai hướng",
+        "Viết lại khi giả định bị bác mà giữ được mục đích nghe"
+      ]
+    }
+  ],
+  "recall": "Đổi sang hai đoạn cùng vai dưới một nhãn khác. Viết đề không nhắc tên tiếng dễ đoán và giữ một câu hỏi.",
+  "week": "Từ hai phiên tự có có tốc độ khác nhau, lập đề dựa trên vai nhịp thay vì số BPM. Kiểm hai dấu và ghi ngoại lệ.",
+  "onward": "A08.02 dùng một dấu nhịp trong đề để thử thay nền dưới cùng giai điệu.",
+  "source": "Ghi chú của người học trên nguồn được quyền dùng và bảng đề phong cách của ứng dụng.",
+  "review": "Tránh biến yêu cầu riêng của một người nghe thành đặc trưng bắt buộc cho mọi nghệ sĩ.",
+  "version": 91
+}

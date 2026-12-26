@@ -1,0 +1,112 @@
+{
+  "id": "A04.07",
+  "problem": "Bạn muốn đổi cảnh mà không còn chỗ để thêm tiếng. Chi tiết đang bị che có thể tự gánh vai mới không?",
+  "input": "Một đoạn có ít nhất hai lớp riêng và một ý tưởng về cảm giác muốn thay. Giữ bản phối đầu tiên.",
+  "alternative": "Với dự án nhỏ, dùng một lớp giữ nhịp và một lớp giữ màu. Tạo biến thể bằng rút một phần câu, không cần thêm thư viện.",
+  "minutes": [
+    4,
+    10,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.04",
+      "why": "Tìm yếu tố che lấp bằng tắt riêng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.05",
+      "why": "Giữ chiều dài câu khi đổi độ dày.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ một lớp mà không đổi âm lượng các lớp còn lại, tiếng nào có thể như bước lên trước?",
+  "explain": "Bớt một nguồn có thể làm lộ chuyển động đã nằm ở nguồn khác. Đổi cảnh bằng phép trừ cần lên kế hoạch xem ai nhận chức năng bị bỏ và ai được chú ý.",
+  "principles": [
+    "Che lấp thường dễ nhận khi hai lớp chồng nhau ở thời gian và vùng âm. Khoảng im cục bộ có thể tạo tương phản mà giữ năng lượng phần còn lại.",
+    "Một lớp còn có thể kích bộ nén hoặc góp phần vào vang chung. Tắt nó có thể làm lớp khác thực sự đổi mức. Kiểm đường tương tác trước khi giải thích bằng cảm nhận."
+  ],
+  "example": "Khi rút bè giữ dài, chuyển động cuối câu của đàn chính hiện rõ nhưng mất sức nặng ở nhịp vào. Thử cho bè dài chỉ giữ phần đánh dấu đầu câu rồi rời đi. So với thêm một tiếng nhấn vào bản đông.",
+  "exception": "Có bè ít nghe rõ nhưng giữ nhịp cho lần vào mới. Nếu thiếu nó mà người đếm bị lạc, sự thoáng hơn chưa đủ để kết luận lớp thừa.",
+  "steps": [
+    {
+      "action": "Chọn điểm đổi cảnh. Trong Mixer tắt từng lớp riêng và ghi chi tiết lộ ra cùng chức năng đi mất. Kiểm đường gửi và nguồn điều khiển.",
+      "check": "Chọn được lớp có cả lợi ích lẫn chi phí khi rút.",
+      "undo": "Nếu tổng đổi mức bất thường, kiểm bộ nén chung hoặc tín hiệu điều khiển rồi nghe lại."
+    },
+    {
+      "action": "Làm hai nhánh từ bản đầu. Một nhánh thêm một dấu bằng chất liệu tự có. Nhánh kia chỉ bỏ hoặc rút tiếng, không bù bằng tiếng mới.",
+      "check": "Mỗi nhánh hướng tới cùng thay đổi cảm giác với số lớp ghi rõ.",
+      "undo": "Nếu nhánh trừ giống tắt tiếng cả đoạn, trả nhịp neo và rút cục bộ."
+    },
+    {
+      "action": "Giữ độ nổi câu chính tương đương. Nghe từ trước điểm đổi tới sau lần vào và thử trả lớp bị rút trong một khoảnh khắc.",
+      "check": "Có thể mô tả vai mới của phần vừa lộ.",
+      "undo": "Nếu mọi thứ chỉ nhỏ đi, thử rút đúng vùng tranh nhau thay vì cả câu."
+    }
+  ],
+  "checkpoint": "Điều gì cho thấy chi tiết đã có từ trước chứ không do bộ nén vừa nhả?",
+  "compare": "So hai nhánh cùng vùng, rồi nghe lại bản đầu. Chọn theo khả năng dẫn qua cảnh và năng lượng ở lần trở về. Ghi chưa chắc nếu chỉ khác mức.",
+  "vary": "Đổi ý đồ từ nhẹ đi sang dồn sức. Thử biến im lặng ngay trước mốc thành phần tạo lực.",
+  "problems": [
+    {
+      "sign": "Bớt lớp thì mất phách",
+      "test": "Gõ qua lần nối ở bản gốc rồi bản rút.",
+      "remedy": "Giữ một đoạn ngắn làm tín hiệu hoặc giao mốc cho lớp cũ khác."
+    },
+    {
+      "sign": "Lớp vừa lộ nhảy to thật",
+      "test": "Quan sát mức ở đường chung khi tắt và trả lớp, nghe khi bỏ xử lý động trên bản sao.",
+      "remedy": "Tách phần thay đổi do xử lý, kiểm lại trước khi gọi là hết che."
+    }
+  ],
+  "hints": [
+    "Điều gì đã ở đó từ đầu?",
+    "Lớp bỏ đi còn làm nhiệm vụ gì khác?",
+    "Thử trả nó chỉ ở một biên và nghe qua lần vào lại."
+  ],
+  "assignment": "Thiết kế hai cách đổi cảnh cho cùng một ý đồ. Một cách thêm tối đa một lớp tự có, một cách chỉ rút. Tự chọn dấu cần lộ và vai phải giữ. Bảo vệ lựa chọn theo lực đoạn sau và khả năng nhận ra màu cũ.",
+  "output": "Nộp hai WAV cùng vùng thêm và rút. Lưu bản ban đầu, bản đồ lớp và phiên thử trả lại.",
+  "evidence": [
+    "Ý đồ, lớp giới hạn và dấu cần lộ",
+    "Điều mất khi tắt, kiểm đường chung",
+    "So hai cảnh và kết quả trả lớp"
+  ],
+  "marker": "Mốc nghe · lúc chi tiết cũ lộ ra và nhấn đầu sau chuyển",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Từ hai tệp tổng không xác định được số kênh hoặc cách đi tín hiệu. Cần ghi thử nghiệm trong project.",
+  "recheck": "Lần lượt nghe gốc, bản rút và bản thêm không nhìn số lớp. Nói vai nào đang dẫn rồi thử đảo thứ tự.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Tạo cảnh bằng phép trừ",
+      "levels": [
+        "Chỉ giảm tổng",
+        "Bỏ được một lớp",
+        "Hai thiết kế cùng ý đồ, chỉ ra vai mới và phần mất",
+        "Đổi mục tiêu năng lượng vẫn tạo được hướng rút có chủ đích"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm chức năng ẩn",
+      "levels": [
+        "Gọi lớp nhỏ là thừa",
+        "Tắt từng lớp",
+        "Kiểm tương tác đường chung và thử trả ở biên",
+        "Phát hiện khi một lớp khó nghe lại giữ điểm vào ở cảnh mới"
+      ]
+    }
+  ],
+  "recall": "Thử đổi một cảnh yên thành căng bằng hai cách thêm và rút. Nộp cặp và ghi mốc tai chờ đợi.",
+  "week": "Ở đoạn có xử lý chung, thiết kế hai cách mở chỗ cho một vai cũ. Nộp hai nhánh và chỉ ra chỗ kết luận thay đổi khi kiểm đường chung.",
+  "onward": "A04.08 dùng phần vừa lộ làm ứng viên cho dấu chuyển.",
+  "source": "Các phiên thêm và rút từ một bản gốc có thể mở lại.",
+  "review": "Chấm khả năng đổi vai và bảo toàn điểm nối. Không mặc định ít lớp luôn tốt hơn.",
+  "version": 91,
+  "creation": "Tự chọn chi tiết bị che và nhiệm vụ cần giữ, thiết kế cảnh thêm tối đa một lớp cạnh cảnh chỉ dùng phép rút. Kiểm mất vai khi trở lại."
+}

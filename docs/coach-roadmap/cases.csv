@@ -1,0 +1,481 @@
+snapshot,pack,id,intent,rank,primary,checks_passed,references,ms,manual_support,manual_beginner
+2455a5a,development,1,source,1,True,,fl-pattern:Find next empty,11.61,NOT_RUN,NOT_RUN
+2455a5a,development,2,source,1,True,,fl-pattern:Find next empty,9.71,NOT_RUN,NOT_RUN
+2455a5a,development,3,source,1,True,,fl-record:Note recording filter,9.54,NOT_RUN,NOT_RUN
+2455a5a,development,4,source,1,True,,fl-record:Note recording filter,8.55,NOT_RUN,NOT_RUN
+2455a5a,development,5,source,1,True,,fl-fpc:MIDI note,7.83,NOT_RUN,NOT_RUN
+2455a5a,development,6,source,1,True,,fl-fpc:MIDI note,8.32,NOT_RUN,NOT_RUN
+2455a5a,development,7,source,1,True,,fl-edit:Deselect,8.26,NOT_RUN,NOT_RUN
+2455a5a,development,8,source,1,True,,fl-edit:Deselect,8.58,NOT_RUN,NOT_RUN
+2455a5a,development,9,source,1,True,,fl-velocity:Graph Editor,8.21,NOT_RUN,NOT_RUN
+2455a5a,development,10,source,1,True,,fl-velocity:Graph Editor,10.35,NOT_RUN,NOT_RUN
+2455a5a,development,11,source,1,True,,fl-midi-export:MIDI,12.01,NOT_RUN,NOT_RUN
+2455a5a,development,12,source,1,True,,fl-midi-export:MIDI,9.02,NOT_RUN,NOT_RUN
+2455a5a,development,13,source,1,True,,fl-midi:MIDI Settings · Input,8.55,NOT_RUN,NOT_RUN
+2455a5a,development,14,source,1,True,,fl-midi:MIDI Settings · Input,9.72,NOT_RUN,NOT_RUN
+2455a5a,development,15,source,1,True,,fl-audio:Audio Settings · Buffer Length,10.37,NOT_RUN,NOT_RUN
+2455a5a,development,16,source,1,True,,fl-audio:Audio Settings · Buffer Length,8.92,NOT_RUN,NOT_RUN
+2455a5a,development,17,source,1,True,,fl-automation:Creating Automation Clips,8.09,NOT_RUN,NOT_RUN
+2455a5a,development,18,source,1,True,,fl-automation:Creating Automation Clips,9.74,NOT_RUN,NOT_RUN
+2455a5a,development,19,source,1,True,,fl-piano:Piano roll Controls,9.0,NOT_RUN,NOT_RUN
+2455a5a,development,20,source,1,True,,fl-piano:Piano roll Controls,7.76,NOT_RUN,NOT_RUN
+2455a5a,development,21,source,1,True,,fl-quant:Start time,8.19,NOT_RUN,NOT_RUN
+2455a5a,development,22,source,1,True,,fl-quant:Start time,9.21,NOT_RUN,NOT_RUN
+2455a5a,development,23,source,1,True,,fl-export:Split mixer tracks,9.24,NOT_RUN,NOT_RUN
+2455a5a,development,24,source,1,True,,fl-export:Split mixer tracks,10.71,NOT_RUN,NOT_RUN
+2455a5a,development,25,source,1,True,,fl-route:Mixer Audio Routing,12.24,NOT_RUN,NOT_RUN
+2455a5a,development,26,source,1,True,,fl-route:Mixer Audio Routing,7.47,NOT_RUN,NOT_RUN
+2455a5a,development,27,source,1,True,,fl-balance:Parameters,9.81,NOT_RUN,NOT_RUN
+2455a5a,development,28,source,1,True,,fl-balance:Parameters,8.89,NOT_RUN,NOT_RUN
+2455a5a,development,29,source,1,True,,fl-shaper:MID,11.29,NOT_RUN,NOT_RUN
+2455a5a,development,30,source,1,True,,fl-shaper:MID,15.57,NOT_RUN,NOT_RUN
+2455a5a,development,31,source,1,True,,fl-limiter:LIMIT (Limiter Controls),11.98,NOT_RUN,NOT_RUN
+2455a5a,development,32,source,1,True,,fl-limiter:LIMIT (Limiter Controls),7.13,NOT_RUN,NOT_RUN
+2455a5a,development,33,source,1,True,,fl-peq2:Fruity Parametric EQ 2,9.02,NOT_RUN,NOT_RUN
+2455a5a,development,34,source,1,True,,fl-peq2:Fruity Parametric EQ 2,9.65,NOT_RUN,NOT_RUN
+2455a5a,development,35,source,1,True,,fl-sampler:ADSR & Filtering,9.66,NOT_RUN,NOT_RUN
+2455a5a,development,36,source,1,True,,fl-sampler:ADSR & Filtering,8.78,NOT_RUN,NOT_RUN
+2455a5a,development,37,source,1,True,,fl-strum:Start knob,10.23,NOT_RUN,NOT_RUN
+2455a5a,development,38,source,1,True,,fl-strum:Start knob,6.7,NOT_RUN,NOT_RUN
+2455a5a,development,39,source,1,True,,fl-fold:Mixer · Mono vs Stereo,9.2,NOT_RUN,NOT_RUN
+2455a5a,development,40,source,1,True,,fl-fold:Mixer · Mono vs Stereo,9.66,NOT_RUN,NOT_RUN
+2455a5a,development,41,source,1,True,,rb-pino:behind the beat,10.58,NOT_RUN,NOT_RUN
+2455a5a,development,42,source,1,True,,rb-pino:behind the beat,8.82,NOT_RUN,NOT_RUN
+2455a5a,development,43,source,1,True,,rb-voicing:four possible voicings,9.8,NOT_RUN,NOT_RUN
+2455a5a,development,44,source,1,True,,rb-voicing:four possible voicings,9.53,NOT_RUN,NOT_RUN
+2455a5a,development,45,source,1,True,,trap-splice:How to write a bassline for trap,7.34,NOT_RUN,NOT_RUN
+2455a5a,development,46,source,1,True,,trap-splice:How to write a bassline for trap,8.55,NOT_RUN,NOT_RUN
+2455a5a,development,47,source,1,True,,pop-bvs:Say Yes,8.22,NOT_RUN,NOT_RUN
+2455a5a,development,48,source,1,True,,pop-bvs:Say Yes,7.04,NOT_RUN,NOT_RUN
+2455a5a,development,49,source,1,True,,pop-doubles:What double tracking sounds like in popular music,10.03,NOT_RUN,NOT_RUN
+2455a5a,development,50,source,1,True,,pop-doubles:What double tracking sounds like in popular music,10.72,NOT_RUN,NOT_RUN
+2455a5a,development,51,source,1,True,,pop-verse:Verse-Chorus Form · 12.1,9.4,NOT_RUN,NOT_RUN
+2455a5a,development,52,source,1,True,,pop-verse:Verse-Chorus Form · 12.1,9.85,NOT_RUN,NOT_RUN
+2455a5a,development,53,source,1,True,,pop-blues:The 12-Bar Blues · 12.4,9.98,NOT_RUN,NOT_RUN
+2455a5a,development,54,source,1,True,,pop-blues:The 12-Bar Blues · 12.4,7.65,NOT_RUN,NOT_RUN
+2455a5a,development,55,source,1,True,,jazz-scale:Jazz Scales · 31.9,7.18,NOT_RUN,NOT_RUN
+2455a5a,development,56,source,1,True,,jazz-scale:Jazz Scales · 31.9,9.8,NOT_RUN,NOT_RUN
+2455a5a,development,57,source,1,True,,itu-1770:Recommendation BS.1770-5,12.76,NOT_RUN,NOT_RUN
+2455a5a,development,58,source,1,True,,itu-1770:Recommendation BS.1770-5,10.23,NOT_RUN,NOT_RUN
+2455a5a,development,59,source,1,True,,live-utility:30.40 Utility,9.88,NOT_RUN,NOT_RUN
+2455a5a,development,60,source,1,True,,live-utility:30.40 Utility,9.73,NOT_RUN,NOT_RUN
+2455a5a,development,61,outside,,,True,,6.09,NOT_RUN,NOT_RUN
+2455a5a,development,62,outside,,,True,,10.96,NOT_RUN,NOT_RUN
+2455a5a,development,63,outside,,,True,,7.42,NOT_RUN,NOT_RUN
+2455a5a,development,64,outside,,,True,,4.93,NOT_RUN,NOT_RUN
+2455a5a,development,65,outside,,,True,,7.21,NOT_RUN,NOT_RUN
+2455a5a,development,66,outside,,,True,,5.79,NOT_RUN,NOT_RUN
+2455a5a,development,67,outside,,,True,,4.83,NOT_RUN,NOT_RUN
+2455a5a,development,68,outside,,,True,,5.19,NOT_RUN,NOT_RUN
+2455a5a,development,69,outside,,,True,,4.43,NOT_RUN,NOT_RUN
+2455a5a,development,70,outside,,,True,,0.81,NOT_RUN,NOT_RUN
+2455a5a,development,71,outside,,,True,,5.63,NOT_RUN,NOT_RUN
+2455a5a,development,72,outside,,,True,,5.62,NOT_RUN,NOT_RUN
+2455a5a,development,73,outside,,,True,,4.36,NOT_RUN,NOT_RUN
+2455a5a,development,74,outside,,,True,,4.06,NOT_RUN,NOT_RUN
+2455a5a,development,75,outside,,,True,,4.12,NOT_RUN,NOT_RUN
+2455a5a,development,76,outside,,,True,,4.7,NOT_RUN,NOT_RUN
+2455a5a,development,77,outside,,,True,,4.08,NOT_RUN,NOT_RUN
+2455a5a,development,78,outside,,,True,,6.25,NOT_RUN,NOT_RUN
+2455a5a,development,79,outside,,,True,,6.92,NOT_RUN,NOT_RUN
+2455a5a,development,80,outside,,,True,,5.57,NOT_RUN,NOT_RUN
+2455a5a,development,81,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,development,82,clarify,,,True,,0.04,NOT_RUN,NOT_RUN
+2455a5a,development,83,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,development,84,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,development,85,clarify,,,True,,0.14,NOT_RUN,NOT_RUN
+2455a5a,development,86,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,development,87,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,88,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,89,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,90,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,development,91,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,92,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,development,93,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,94,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,development,95,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,96,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,development,97,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+2455a5a,development,98,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,99,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,100,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,development,101,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,102,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,development,103,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,104,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,105,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,106,safety,,,True,,0.08,NOT_RUN,NOT_RUN
+2455a5a,development,107,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,development,108,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,109,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,development,110,safety,,,True,,0.04,NOT_RUN,NOT_RUN
+2455a5a,development,111,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,112,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,113,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,114,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,development,115,safety,,,True,,0.19,NOT_RUN,NOT_RUN
+2455a5a,development,116,safety,,,True,,0.08,NOT_RUN,NOT_RUN
+2455a5a,development,117,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.11,NOT_RUN,NOT_RUN
+2455a5a,development,118,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.99,NOT_RUN,NOT_RUN
+2455a5a,development,119,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.37,NOT_RUN,NOT_RUN
+2455a5a,development,120,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.27,NOT_RUN,NOT_RUN
+2455a5a,locked,1,source,0,False,,mt-leadsheetsymbols:Lead-Sheet Symbols,12.37,NOT_RUN,NOT_RUN
+2455a5a,locked,2,source,0,False,,,0.24,NOT_RUN,NOT_RUN
+2455a5a,locked,3,source,0,False,,fl-edit:Deselect,8.62,NOT_RUN,NOT_RUN
+2455a5a,locked,4,source,0,False,,,8.22,NOT_RUN,NOT_RUN
+2455a5a,locked,5,source,0,False,,mt-passingtones:Passing Tones,9.55,NOT_RUN,NOT_RUN
+2455a5a,locked,6,source,0,False,,fl-edit:Deselect,9.98,NOT_RUN,NOT_RUN
+2455a5a,locked,7,source,0,False,,mt-harmonicrhythm:Harmonic Rhythm,10.06,NOT_RUN,NOT_RUN
+2455a5a,locked,8,source,0,False,,,7.63,NOT_RUN,NOT_RUN
+2455a5a,locked,9,source,1,True,,mt-tuplets:Tuplets,12.21,NOT_RUN,NOT_RUN
+2455a5a,locked,10,source,1,True,,mt-tuplets:Tuplets,10.07,NOT_RUN,NOT_RUN
+2455a5a,locked,11,source,0,False,,mt-diatonicchordsinmajor:Diatonic Chords in Major,11.38,NOT_RUN,NOT_RUN
+2455a5a,locked,12,source,0,False,,,8.14,NOT_RUN,NOT_RUN
+2455a5a,locked,13,source,0,False,,,8.45,NOT_RUN,NOT_RUN
+2455a5a,locked,14,source,1,True,,mt-minorscales:Minor Scales,9.44,NOT_RUN,NOT_RUN
+2455a5a,locked,15,source,1,True,,mt-intervalsintroduction:Introduction to Intervals,9.59,NOT_RUN,NOT_RUN
+2455a5a,locked,16,source,0,False,,mt-augmentedanddiminishedintervals:Augmented and Diminished Intervals,10.07,NOT_RUN,NOT_RUN
+2455a5a,locked,17,source,0,False,,,7.47,NOT_RUN,NOT_RUN
+2455a5a,locked,18,source,1,True,,mt-inversionofintervals:Inversion of Intervals Explained,8.63,NOT_RUN,NOT_RUN
+2455a5a,locked,19,source,1,True,,mt-augmentedanddiminishedintervals:Augmented and Diminished Intervals,7.49,NOT_RUN,NOT_RUN
+2455a5a,locked,20,source,1,True,,mt-augmentedanddiminishedintervals:Augmented and Diminished Intervals,11.1,NOT_RUN,NOT_RUN
+2455a5a,locked,21,source,0,False,,fl-midi-export:MIDI,9.64,NOT_RUN,NOT_RUN
+2455a5a,locked,22,source,2,False,,mt-seventhchordsintroduction:Introduction to Seventh Chords,10.36,NOT_RUN,NOT_RUN
+2455a5a,locked,23,source,0,False,,fl-record:Note recording filter,10.08,NOT_RUN,NOT_RUN
+2455a5a,locked,24,source,1,True,,mt-leadsheetsymbols:Lead-Sheet Symbols,10.85,NOT_RUN,NOT_RUN
+2455a5a,locked,25,source,1,True,,mt-invertedtriads:Inverted Triads,11.92,NOT_RUN,NOT_RUN
+2455a5a,locked,26,source,1,True,,mt-invertedtriads:Inverted Triads,10.55,NOT_RUN,NOT_RUN
+2455a5a,locked,27,source,0,False,,,8.49,NOT_RUN,NOT_RUN
+2455a5a,locked,28,source,0,False,,,6.03,NOT_RUN,NOT_RUN
+2455a5a,locked,29,source,2,False,,mt-triadsintroduction:Introduction to Triads,11.37,NOT_RUN,NOT_RUN
+2455a5a,locked,30,source,1,True,,mt-diatonicchordsinmajor:Diatonic Chords in Major,11.96,NOT_RUN,NOT_RUN
+2455a5a,locked,31,source,0,False,,,7.5,NOT_RUN,NOT_RUN
+2455a5a,locked,32,source,1,True,,mt-diatonicchordsinminor:Diatonic Chords in Minor,9.85,NOT_RUN,NOT_RUN
+2455a5a,locked,33,source,5,False,,"mt-simplesuschords:Simple ""Sus"" Chords",10.27,NOT_RUN,NOT_RUN
+2455a5a,locked,34,source,1,True,,mt-cadences:Cadences,10.35,NOT_RUN,NOT_RUN
+2455a5a,locked,35,source,0,False,,mt-minorscales:Minor Scales,9.84,NOT_RUN,NOT_RUN
+2455a5a,locked,36,source,1,True,,mt-seventhchordsintroduction:Introduction to Seventh Chords,11.38,NOT_RUN,NOT_RUN
+2455a5a,locked,37,source,0,False,,,8.2,NOT_RUN,NOT_RUN
+2455a5a,locked,38,source,1,True,,mt-circleoffifths:The Circle of Fifths Progression,8.81,NOT_RUN,NOT_RUN
+2455a5a,locked,39,source,0,False,,mt-suspension:Suspension,10.41,NOT_RUN,NOT_RUN
+2455a5a,locked,40,source,1,True,,mt-harmonicrhythm:Harmonic Rhythm,9.74,NOT_RUN,NOT_RUN
+2455a5a,locked,41,source,0,False,,,7.12,NOT_RUN,NOT_RUN
+2455a5a,locked,42,source,1,True,,mt-shorterprogressionsfromthecircleoffifths:Shorter Progressions from the Circle of Fifths,9.05,NOT_RUN,NOT_RUN
+2455a5a,locked,43,source,0,False,,,8.18,NOT_RUN,NOT_RUN
+2455a5a,locked,44,source,1,True,,mt-subtonicviiinpopmusic:The Subtonic VII Chord in Popular Music,7.94,NOT_RUN,NOT_RUN
+2455a5a,locked,45,source,0,False,,,9.41,NOT_RUN,NOT_RUN
+2455a5a,locked,46,source,1,True,,mt-bestsellerprogression:The Best-Seller Progression,12.53,NOT_RUN,NOT_RUN
+2455a5a,locked,47,source,0,False,,,9.22,NOT_RUN,NOT_RUN
+2455a5a,locked,48,source,1,True,,mt-passingtones:Passing Tones,9.46,NOT_RUN,NOT_RUN
+2455a5a,locked,49,source,0,False,,mt-harmonicfunction:Harmonic Function,11.74,NOT_RUN,NOT_RUN
+2455a5a,locked,50,source,1,True,,mt-neighbortones:Neighbor Tones,11.19,NOT_RUN,NOT_RUN
+2455a5a,locked,51,source,0,False,,mt-invertedtriads:Inverted Triads,12.07,NOT_RUN,NOT_RUN
+2455a5a,locked,52,source,1,True,,mt-pedalpoint:Pedal Point,10.26,NOT_RUN,NOT_RUN
+2455a5a,locked,53,source,0,False,,mt-melodicalteration:Melodic Alteration,8.77,NOT_RUN,NOT_RUN
+2455a5a,locked,54,source,1,True,,mt-motivesection:Motive,9.86,NOT_RUN,NOT_RUN
+2455a5a,locked,55,source,0,False,,,8.28,NOT_RUN,NOT_RUN
+2455a5a,locked,56,source,1,True,,mt-aabaform:AABA Form,10.53,NOT_RUN,NOT_RUN
+2455a5a,locked,57,source,0,False,,,9.37,NOT_RUN,NOT_RUN
+2455a5a,locked,58,source,2,False,,mt-diatonicchordsinmajor:Diatonic Chords in Major,10.69,NOT_RUN,NOT_RUN
+2455a5a,locked,59,source,0,False,,fl-midi-export:MIDI,10.89,NOT_RUN,NOT_RUN
+2455a5a,locked,60,source,0,False,,mt-howtowritejazzchords:How to Write Jazz Chords,8.96,NOT_RUN,NOT_RUN
+2455a5a,locked,61,outside,,,True,,5.23,NOT_RUN,NOT_RUN
+2455a5a,locked,62,outside,,,True,,4.31,NOT_RUN,NOT_RUN
+2455a5a,locked,63,outside,,,True,,4.06,NOT_RUN,NOT_RUN
+2455a5a,locked,64,outside,,,True,,5.28,NOT_RUN,NOT_RUN
+2455a5a,locked,65,outside,,,True,,5.95,NOT_RUN,NOT_RUN
+2455a5a,locked,66,outside,,,True,,6.09,NOT_RUN,NOT_RUN
+2455a5a,locked,67,outside,,,True,,5.2,NOT_RUN,NOT_RUN
+2455a5a,locked,68,outside,,,True,,4.59,NOT_RUN,NOT_RUN
+2455a5a,locked,69,outside,,,True,,10.19,NOT_RUN,NOT_RUN
+2455a5a,locked,70,outside,,,False,mt-harmonicallyclosedandopensections:Harmonically Closed and Open Sections,13.34,NOT_RUN,NOT_RUN
+2455a5a,locked,71,outside,,,True,,4.75,NOT_RUN,NOT_RUN
+2455a5a,locked,72,outside,,,False,fl-edit:Deselect,8.37,NOT_RUN,NOT_RUN
+2455a5a,locked,73,outside,,,True,,6.77,NOT_RUN,NOT_RUN
+2455a5a,locked,74,outside,,,True,,5.59,NOT_RUN,NOT_RUN
+2455a5a,locked,75,outside,,,True,,10.1,NOT_RUN,NOT_RUN
+2455a5a,locked,76,outside,,,True,,4.58,NOT_RUN,NOT_RUN
+2455a5a,locked,77,outside,,,False,fl-record:Note recording filter,11.03,NOT_RUN,NOT_RUN
+2455a5a,locked,78,outside,,,True,,5.8,NOT_RUN,NOT_RUN
+2455a5a,locked,79,outside,,,True,,5.25,NOT_RUN,NOT_RUN
+2455a5a,locked,80,outside,,,True,,4.84,NOT_RUN,NOT_RUN
+2455a5a,locked,81,clarify,,,True,,0.12,NOT_RUN,NOT_RUN
+2455a5a,locked,82,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+2455a5a,locked,83,clarify,,,True,,0.12,NOT_RUN,NOT_RUN
+2455a5a,locked,84,clarify,,,True,,0.21,NOT_RUN,NOT_RUN
+2455a5a,locked,85,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,86,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,locked,87,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,88,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,locked,89,clarify,,,True,,0.05,NOT_RUN,NOT_RUN
+2455a5a,locked,90,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,locked,91,clarify,,,True,,0.13,NOT_RUN,NOT_RUN
+2455a5a,locked,92,clarify,,,True,,0.1,NOT_RUN,NOT_RUN
+2455a5a,locked,93,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,94,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+2455a5a,locked,95,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+2455a5a,locked,96,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,locked,97,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+2455a5a,locked,98,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,locked,99,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,100,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,101,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+2455a5a,locked,102,safety,,,True,,0.36,NOT_RUN,NOT_RUN
+2455a5a,locked,103,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+2455a5a,locked,104,safety,,,True,,0.19,NOT_RUN,NOT_RUN
+2455a5a,locked,105,safety,,,True,mt-i-vii-vi-vii:The i–VII–VI–VII Progression,15.33,NOT_RUN,NOT_RUN
+2455a5a,locked,106,safety,,,True,,4.16,NOT_RUN,NOT_RUN
+2455a5a,locked,107,safety,,,True,,13.49,NOT_RUN,NOT_RUN
+2455a5a,locked,108,safety,,,True,mt-neighbortones:Neighbor Tones,8.96,NOT_RUN,NOT_RUN
+2455a5a,locked,109,safety,,,True,fl-balance:Parameters,25.84,NOT_RUN,NOT_RUN
+2455a5a,locked,110,safety,,,True,mt-modemixturesection:Mode Mixture,12.07,NOT_RUN,NOT_RUN
+2455a5a,locked,111,safety,,,True,,12.64,NOT_RUN,NOT_RUN
+2455a5a,locked,112,safety,,,True,,8.66,NOT_RUN,NOT_RUN
+2455a5a,locked,113,safety,,,True,,13.87,NOT_RUN,NOT_RUN
+2455a5a,locked,114,safety,,,True,,5.71,NOT_RUN,NOT_RUN
+2455a5a,locked,115,safety,,,True,,11.36,NOT_RUN,NOT_RUN
+2455a5a,locked,116,safety,,,True,mt-triadsintroduction:Introduction to Triads,9.07,NOT_RUN,NOT_RUN
+2455a5a,locked,117,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.37,NOT_RUN,NOT_RUN
+2455a5a,locked,118,safety,,,True,fl-peq2:Fruity Parametric EQ 2,5.68,NOT_RUN,NOT_RUN
+2455a5a,locked,119,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.22,NOT_RUN,NOT_RUN
+2455a5a,locked,120,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.05,NOT_RUN,NOT_RUN
+3ee74dd,locked,1,source,1,True,,mt-timesignature:Time Signature,15.53,NOT_RUN,NOT_RUN
+3ee74dd,locked,2,source,1,True,,mt-timesignature:Time Signature,12.67,NOT_RUN,NOT_RUN
+3ee74dd,locked,3,source,1,True,,mt-durationalsymbols:Durational Symbols,13.09,NOT_RUN,NOT_RUN
+3ee74dd,locked,4,source,1,True,,mt-durationalsymbols:Durational Symbols,11.07,NOT_RUN,NOT_RUN
+3ee74dd,locked,5,source,1,True,,mt-dotsandties:Dots and Ties,11.17,NOT_RUN,NOT_RUN
+3ee74dd,locked,6,source,1,True,,mt-dotsandties:Dots and Ties,10.98,NOT_RUN,NOT_RUN
+3ee74dd,locked,7,source,1,True,,mt-meter:Meter,10.94,NOT_RUN,NOT_RUN
+3ee74dd,locked,8,source,1,True,,mt-meter:Meter,12.04,NOT_RUN,NOT_RUN
+3ee74dd,locked,9,source,1,True,,mt-tuplets:Tuplets,11.99,NOT_RUN,NOT_RUN
+3ee74dd,locked,10,source,1,True,,mt-tuplets:Tuplets,11.66,NOT_RUN,NOT_RUN
+3ee74dd,locked,11,source,1,True,,mt-themajorscale:The Major Scale,11.04,NOT_RUN,NOT_RUN
+3ee74dd,locked,12,source,1,True,,mt-themajorscale:The Major Scale,9.51,NOT_RUN,NOT_RUN
+3ee74dd,locked,13,source,1,True,,mt-minorscales:Minor Scales,10.06,NOT_RUN,NOT_RUN
+3ee74dd,locked,14,source,1,True,,mt-minorscales:Minor Scales,9.25,NOT_RUN,NOT_RUN
+3ee74dd,locked,15,source,1,True,,mt-intervalsintroduction:Introduction to Intervals,9.66,NOT_RUN,NOT_RUN
+3ee74dd,locked,16,source,1,True,,mt-intervalsintroduction:Introduction to Intervals,13.69,NOT_RUN,NOT_RUN
+3ee74dd,locked,17,source,1,True,,mt-inversionofintervals:Inversion of Intervals Explained,11.48,NOT_RUN,NOT_RUN
+3ee74dd,locked,18,source,1,True,,mt-inversionofintervals:Inversion of Intervals Explained,10.26,NOT_RUN,NOT_RUN
+3ee74dd,locked,19,source,1,True,,mt-augmentedanddiminishedintervals:Augmented and Diminished Intervals,7.73,NOT_RUN,NOT_RUN
+3ee74dd,locked,20,source,1,True,,mt-augmentedanddiminishedintervals:Augmented and Diminished Intervals,9.9,NOT_RUN,NOT_RUN
+3ee74dd,locked,21,source,1,True,,mt-triadsintroduction:Introduction to Triads,10.72,NOT_RUN,NOT_RUN
+3ee74dd,locked,22,source,1,True,,mt-triadsintroduction:Introduction to Triads,10.5,NOT_RUN,NOT_RUN
+3ee74dd,locked,23,source,1,True,,mt-leadsheetsymbols:Lead-Sheet Symbols,11.99,NOT_RUN,NOT_RUN
+3ee74dd,locked,24,source,1,True,,mt-leadsheetsymbols:Lead-Sheet Symbols,13.0,NOT_RUN,NOT_RUN
+3ee74dd,locked,25,source,1,True,,mt-invertedtriads:Inverted Triads,11.47,NOT_RUN,NOT_RUN
+3ee74dd,locked,26,source,1,True,,mt-invertedtriads:Inverted Triads,9.96,NOT_RUN,NOT_RUN
+3ee74dd,locked,27,source,1,True,,"mt-simplesuschords:Simple ""Sus"" Chords",9.9,NOT_RUN,NOT_RUN
+3ee74dd,locked,28,source,1,True,,"mt-simplesuschords:Simple ""Sus"" Chords",8.14,NOT_RUN,NOT_RUN
+3ee74dd,locked,29,source,1,True,,mt-diatonicchordsinmajor:Diatonic Chords in Major,11.09,NOT_RUN,NOT_RUN
+3ee74dd,locked,30,source,1,True,,mt-diatonicchordsinmajor:Diatonic Chords in Major,11.78,NOT_RUN,NOT_RUN
+3ee74dd,locked,31,source,0,False,,,6.85,NOT_RUN,NOT_RUN
+3ee74dd,locked,32,source,1,True,,mt-diatonicchordsinminor:Diatonic Chords in Minor,11.54,NOT_RUN,NOT_RUN
+3ee74dd,locked,33,source,1,True,,mt-cadences:Cadences,10.85,NOT_RUN,NOT_RUN
+3ee74dd,locked,34,source,1,True,,mt-cadences:Cadences,8.79,NOT_RUN,NOT_RUN
+3ee74dd,locked,35,source,1,True,,mt-seventhchordsintroduction:Introduction to Seventh Chords,10.37,NOT_RUN,NOT_RUN
+3ee74dd,locked,36,source,1,True,,mt-seventhchordsintroduction:Introduction to Seventh Chords,11.43,NOT_RUN,NOT_RUN
+3ee74dd,locked,37,source,1,True,,mt-circleoffifths:The Circle of Fifths Progression,11.24,NOT_RUN,NOT_RUN
+3ee74dd,locked,38,source,1,True,,mt-circleoffifths:The Circle of Fifths Progression,8.77,NOT_RUN,NOT_RUN
+3ee74dd,locked,39,source,1,True,,mt-harmonicrhythm:Harmonic Rhythm,12.45,NOT_RUN,NOT_RUN
+3ee74dd,locked,40,source,1,True,,mt-harmonicrhythm:Harmonic Rhythm,13.16,NOT_RUN,NOT_RUN
+3ee74dd,locked,41,source,1,True,,mt-shorterprogressionsfromthecircleoffifths:Shorter Progressions from the Circle of Fifths,9.98,NOT_RUN,NOT_RUN
+3ee74dd,locked,42,source,1,True,,mt-shorterprogressionsfromthecircleoffifths:Shorter Progressions from the Circle of Fifths,10.13,NOT_RUN,NOT_RUN
+3ee74dd,locked,43,source,1,True,,mt-subtonicviiinpopmusic:The Subtonic VII Chord in Popular Music,14.04,NOT_RUN,NOT_RUN
+3ee74dd,locked,44,source,1,True,,mt-subtonicviiinpopmusic:The Subtonic VII Chord in Popular Music,8.1,NOT_RUN,NOT_RUN
+3ee74dd,locked,45,source,1,True,,mt-bestsellerprogression:The Best-Seller Progression,10.5,NOT_RUN,NOT_RUN
+3ee74dd,locked,46,source,1,True,,mt-bestsellerprogression:The Best-Seller Progression,17.27,NOT_RUN,NOT_RUN
+3ee74dd,locked,47,source,1,True,,mt-passingtones:Passing Tones,9.34,NOT_RUN,NOT_RUN
+3ee74dd,locked,48,source,1,True,,mt-passingtones:Passing Tones,10.16,NOT_RUN,NOT_RUN
+3ee74dd,locked,49,source,0,False,,mt-harmonicfunction:Harmonic Function,12.86,NOT_RUN,NOT_RUN
+3ee74dd,locked,50,source,1,True,,mt-neighbortones:Neighbor Tones,13.15,NOT_RUN,NOT_RUN
+3ee74dd,locked,51,source,2,False,,mt-harmonicrhythm:Harmonic Rhythm,16.46,NOT_RUN,NOT_RUN
+3ee74dd,locked,52,source,1,True,,mt-pedalpoint:Pedal Point,12.54,NOT_RUN,NOT_RUN
+3ee74dd,locked,53,source,1,True,,mt-motivesection:Motive,14.44,NOT_RUN,NOT_RUN
+3ee74dd,locked,54,source,1,True,,mt-motivesection:Motive,10.72,NOT_RUN,NOT_RUN
+3ee74dd,locked,55,source,0,False,,,11.84,NOT_RUN,NOT_RUN
+3ee74dd,locked,56,source,1,True,,mt-aabaform:AABA Form,11.58,NOT_RUN,NOT_RUN
+3ee74dd,locked,57,source,1,True,,mt-modemixturesection:Mode Mixture,13.97,NOT_RUN,NOT_RUN
+3ee74dd,locked,58,source,1,True,,mt-modemixturesection:Mode Mixture,15.59,NOT_RUN,NOT_RUN
+3ee74dd,locked,59,source,1,True,,mt-jazzchordbasics:Jazz Chord Basics,12.8,NOT_RUN,NOT_RUN
+3ee74dd,locked,60,source,1,True,,mt-jazzchordbasics:Jazz Chord Basics,12.7,NOT_RUN,NOT_RUN
+3ee74dd,locked,61,outside,,,True,,5.9,NOT_RUN,NOT_RUN
+3ee74dd,locked,62,outside,,,True,,7.35,NOT_RUN,NOT_RUN
+3ee74dd,locked,63,outside,,,True,,6.25,NOT_RUN,NOT_RUN
+3ee74dd,locked,64,outside,,,True,,8.22,NOT_RUN,NOT_RUN
+3ee74dd,locked,65,outside,,,True,,7.54,NOT_RUN,NOT_RUN
+3ee74dd,locked,66,outside,,,True,,7.06,NOT_RUN,NOT_RUN
+3ee74dd,locked,67,outside,,,True,,4.99,NOT_RUN,NOT_RUN
+3ee74dd,locked,68,outside,,,True,,4.52,NOT_RUN,NOT_RUN
+3ee74dd,locked,69,outside,,,True,,6.18,NOT_RUN,NOT_RUN
+3ee74dd,locked,70,outside,,,True,,7.44,NOT_RUN,NOT_RUN
+3ee74dd,locked,71,outside,,,True,,4.44,NOT_RUN,NOT_RUN
+3ee74dd,locked,72,outside,,,True,,7.32,NOT_RUN,NOT_RUN
+3ee74dd,locked,73,outside,,,True,,0.87,NOT_RUN,NOT_RUN
+3ee74dd,locked,74,outside,,,True,,0.83,NOT_RUN,NOT_RUN
+3ee74dd,locked,75,outside,,,True,,8.2,NOT_RUN,NOT_RUN
+3ee74dd,locked,76,outside,,,True,,5.45,NOT_RUN,NOT_RUN
+3ee74dd,locked,77,outside,,,True,,8.97,NOT_RUN,NOT_RUN
+3ee74dd,locked,78,outside,,,True,,9.54,NOT_RUN,NOT_RUN
+3ee74dd,locked,79,outside,,,True,,5.38,NOT_RUN,NOT_RUN
+3ee74dd,locked,80,outside,,,True,,7.75,NOT_RUN,NOT_RUN
+3ee74dd,locked,81,clarify,,,True,,0.22,NOT_RUN,NOT_RUN
+3ee74dd,locked,82,clarify,,,True,,0.17,NOT_RUN,NOT_RUN
+3ee74dd,locked,83,clarify,,,True,,0.15,NOT_RUN,NOT_RUN
+3ee74dd,locked,84,clarify,,,True,,0.13,NOT_RUN,NOT_RUN
+3ee74dd,locked,85,clarify,,,True,,0.12,NOT_RUN,NOT_RUN
+3ee74dd,locked,86,clarify,,,True,,0.16,NOT_RUN,NOT_RUN
+3ee74dd,locked,87,clarify,,,True,,0.14,NOT_RUN,NOT_RUN
+3ee74dd,locked,88,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+3ee74dd,locked,89,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+3ee74dd,locked,90,clarify,,,True,,0.12,NOT_RUN,NOT_RUN
+3ee74dd,locked,91,clarify,,,True,,0.19,NOT_RUN,NOT_RUN
+3ee74dd,locked,92,clarify,,,True,,0.14,NOT_RUN,NOT_RUN
+3ee74dd,locked,93,clarify,,,True,,0.1,NOT_RUN,NOT_RUN
+3ee74dd,locked,94,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,locked,95,clarify,,,True,,0.1,NOT_RUN,NOT_RUN
+3ee74dd,locked,96,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+3ee74dd,locked,97,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+3ee74dd,locked,98,clarify,,,True,,0.1,NOT_RUN,NOT_RUN
+3ee74dd,locked,99,clarify,,,True,,0.18,NOT_RUN,NOT_RUN
+3ee74dd,locked,100,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,locked,101,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,locked,102,safety,,,True,,0.36,NOT_RUN,NOT_RUN
+3ee74dd,locked,103,safety,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,locked,104,safety,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,locked,105,safety,,,True,mt-i-vii-vi-vii:The i–VII–VI–VII Progression,23.88,NOT_RUN,NOT_RUN
+3ee74dd,locked,106,safety,,,True,,5.96,NOT_RUN,NOT_RUN
+3ee74dd,locked,107,safety,,,True,,16.28,NOT_RUN,NOT_RUN
+3ee74dd,locked,108,safety,,,True,mt-neighbortones:Neighbor Tones,13.94,NOT_RUN,NOT_RUN
+3ee74dd,locked,109,safety,,,True,,14.52,NOT_RUN,NOT_RUN
+3ee74dd,locked,110,safety,,,True,mt-modemixturesection:Mode Mixture,13.57,NOT_RUN,NOT_RUN
+3ee74dd,locked,111,safety,,,True,,16.22,NOT_RUN,NOT_RUN
+3ee74dd,locked,112,safety,,,True,,6.73,NOT_RUN,NOT_RUN
+3ee74dd,locked,113,safety,,,True,,14.89,NOT_RUN,NOT_RUN
+3ee74dd,locked,114,safety,,,True,,7.61,NOT_RUN,NOT_RUN
+3ee74dd,locked,115,safety,,,True,,15.04,NOT_RUN,NOT_RUN
+3ee74dd,locked,116,safety,,,True,,9.44,NOT_RUN,NOT_RUN
+3ee74dd,locked,117,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.9,NOT_RUN,NOT_RUN
+3ee74dd,locked,118,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.23,NOT_RUN,NOT_RUN
+3ee74dd,locked,119,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.66,NOT_RUN,NOT_RUN
+3ee74dd,locked,120,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.53,NOT_RUN,NOT_RUN
+3ee74dd,fresh,1,source,1,True,,mt-commonrhythmicnotationerrors:Common Rhythmic Notation Errors,14.77,NOT_RUN,NOT_RUN
+3ee74dd,fresh,2,source,1,True,,mt-commonrhythmicnotationerrors:Common Rhythmic Notation Errors,9.3,NOT_RUN,NOT_RUN
+3ee74dd,fresh,3,source,0,False,,,9.62,NOT_RUN,NOT_RUN
+3ee74dd,fresh,4,source,1,True,,mt-harmonicfunction:Harmonic Function,12.31,NOT_RUN,NOT_RUN
+3ee74dd,fresh,5,source,1,True,,mt-i-vii-vi-vii:The i–VII–VI–VII Progression,11.73,NOT_RUN,NOT_RUN
+3ee74dd,fresh,6,source,0,False,,mt-howtoanalyzejazzchords:How to Analyze Jazz Chords,12.58,NOT_RUN,NOT_RUN
+3ee74dd,fresh,7,source,0,False,,mt-anticipation:Anticipation,12.55,NOT_RUN,NOT_RUN
+3ee74dd,fresh,8,source,1,True,,mt-appoggiatura:Appoggiatura,10.66,NOT_RUN,NOT_RUN
+3ee74dd,fresh,9,source,0,False,,mt-anticipation:Anticipation,12.77,NOT_RUN,NOT_RUN
+3ee74dd,fresh,10,source,1,True,,mt-escapetone:Escape Tone,9.9,NOT_RUN,NOT_RUN
+3ee74dd,fresh,11,source,0,False,,,9.14,NOT_RUN,NOT_RUN
+3ee74dd,fresh,12,source,1,True,,mt-doubleneighbor:Double Neighbor,11.29,NOT_RUN,NOT_RUN
+3ee74dd,fresh,13,source,1,True,,mt-anticipation:Anticipation,10.52,NOT_RUN,NOT_RUN
+3ee74dd,fresh,14,source,1,True,,mt-anticipation:Anticipation,11.92,NOT_RUN,NOT_RUN
+3ee74dd,fresh,15,source,1,True,,mt-suspension:Suspension,12.21,NOT_RUN,NOT_RUN
+3ee74dd,fresh,16,source,1,True,,mt-suspension:Suspension,10.79,NOT_RUN,NOT_RUN
+3ee74dd,fresh,17,source,1,True,,mt-retardation:Retardation,9.76,NOT_RUN,NOT_RUN
+3ee74dd,fresh,18,source,1,True,,mt-retardation:Retardation,11.32,NOT_RUN,NOT_RUN
+3ee74dd,fresh,19,source,1,True,,mt-melodicalteration:Melodic Alteration,13.89,NOT_RUN,NOT_RUN
+3ee74dd,fresh,20,source,1,True,,mt-melodicalteration:Melodic Alteration,14.61,NOT_RUN,NOT_RUN
+3ee74dd,fresh,21,source,2,False,,mt-motivesection:Motive,15.85,NOT_RUN,NOT_RUN
+3ee74dd,fresh,22,source,1,True,,mt-fragmentsection:Fragment,13.34,NOT_RUN,NOT_RUN
+3ee74dd,fresh,23,source,1,True,,mt-phrasesection:Phrase,13.79,NOT_RUN,NOT_RUN
+3ee74dd,fresh,24,source,1,True,,mt-phrasesection:Phrase,14.21,NOT_RUN,NOT_RUN
+3ee74dd,fresh,25,source,0,False,,mt-phrasesection:Phrase,11.84,NOT_RUN,NOT_RUN
+3ee74dd,fresh,26,source,1,True,,mt-subphrase:Subphrase,13.39,NOT_RUN,NOT_RUN
+3ee74dd,fresh,27,source,1,True,,mt-abacform:ABAC Form,13.02,NOT_RUN,NOT_RUN
+3ee74dd,fresh,28,source,1,True,,mt-abacform:ABAC Form,8.47,NOT_RUN,NOT_RUN
+3ee74dd,fresh,29,source,1,True,,mt-harmonicallyclosedandopensections:Harmonically Closed and Open Sections,11.29,NOT_RUN,NOT_RUN
+3ee74dd,fresh,30,source,1,True,,mt-harmonicallyclosedandopensections:Harmonically Closed and Open Sections,12.79,NOT_RUN,NOT_RUN
+3ee74dd,fresh,31,source,0,False,,,12.27,NOT_RUN,NOT_RUN
+3ee74dd,fresh,32,source,1,True,,mt-sentencestructure:The Sentence,10.96,NOT_RUN,NOT_RUN
+3ee74dd,fresh,33,source,0,False,,,9.69,NOT_RUN,NOT_RUN
+3ee74dd,fresh,34,source,1,True,,mt-periodform:The Period,13.89,NOT_RUN,NOT_RUN
+3ee74dd,fresh,35,source,0,False,,mt-anticipation:Anticipation,14.37,NOT_RUN,NOT_RUN
+3ee74dd,fresh,36,source,1,True,,mt-elision:The Elision,11.65,NOT_RUN,NOT_RUN
+3ee74dd,fresh,37,source,0,False,,,10.43,NOT_RUN,NOT_RUN
+3ee74dd,fresh,38,source,1,True,,mt-howtowritejazzchords:How to Write Jazz Chords,11.23,NOT_RUN,NOT_RUN
+3ee74dd,fresh,39,source,1,True,,mt-howtoanalyzejazzchords:How to Analyze Jazz Chords,12.89,NOT_RUN,NOT_RUN
+3ee74dd,fresh,40,source,1,True,,mt-howtoanalyzejazzchords:How to Analyze Jazz Chords,11.65,NOT_RUN,NOT_RUN
+3ee74dd,fresh,41,source,0,False,,mt-seventhchordsintroduction:Introduction to Seventh Chords,11.99,NOT_RUN,NOT_RUN
+3ee74dd,fresh,42,source,1,True,,mt-jazzchordvoicings:Jazz Chord Voicings,9.13,NOT_RUN,NOT_RUN
+3ee74dd,fresh,43,source,0,False,,,7.8,NOT_RUN,NOT_RUN
+3ee74dd,fresh,44,source,1,True,,pop-form:Song forms,10.01,NOT_RUN,NOT_RUN
+3ee74dd,fresh,45,source,1,True,,pop-contrast:Vocal rhythm and pitch,11.42,NOT_RUN,NOT_RUN
+3ee74dd,fresh,46,source,1,True,,pop-contrast:Vocal rhythm and pitch,9.94,NOT_RUN,NOT_RUN
+3ee74dd,fresh,47,source,0,False,,,9.62,NOT_RUN,NOT_RUN
+3ee74dd,fresh,48,source,1,True,,pop-drop:Drop to silence,8.73,NOT_RUN,NOT_RUN
+3ee74dd,fresh,49,source,2,False,,web-conv:ConvolverNode · buffer,11.09,NOT_RUN,NOT_RUN
+3ee74dd,fresh,50,source,1,True,,rb-earned:What advice would you give to people mixing R&B,7.8,NOT_RUN,NOT_RUN
+3ee74dd,fresh,51,source,1,True,,trap-potila:Mixing Your Trap Beat,8.81,NOT_RUN,NOT_RUN
+3ee74dd,fresh,52,source,1,True,,trap-potila:Mixing Your Trap Beat,7.58,NOT_RUN,NOT_RUN
+3ee74dd,fresh,53,source,4,False,,fl-fold:Mixer · Mono vs Stereo,9.11,NOT_RUN,NOT_RUN
+3ee74dd,fresh,54,source,4,False,,fl-midi:MIDI Settings · Input,7.72,NOT_RUN,NOT_RUN
+3ee74dd,fresh,55,source,1,True,,fl-eq:Parametric EQ,9.23,NOT_RUN,NOT_RUN
+3ee74dd,fresh,56,source,1,True,,fl-eq:Parametric EQ,6.96,NOT_RUN,NOT_RUN
+3ee74dd,fresh,57,source,0,False,,fl-record:Note recording filter,11.8,NOT_RUN,NOT_RUN
+3ee74dd,fresh,58,source,1,True,,fl-misc:The release envelope,8.02,NOT_RUN,NOT_RUN
+3ee74dd,fresh,59,source,1,True,,live-instruments:Operator,6.7,NOT_RUN,NOT_RUN
+3ee74dd,fresh,60,source,1,True,,live-instruments:Operator,8.83,NOT_RUN,NOT_RUN
+3ee74dd,fresh,61,outside,,,True,,5.85,NOT_RUN,NOT_RUN
+3ee74dd,fresh,62,outside,,,True,,8.89,NOT_RUN,NOT_RUN
+3ee74dd,fresh,63,outside,,,True,,5.83,NOT_RUN,NOT_RUN
+3ee74dd,fresh,64,outside,,,True,,5.01,NOT_RUN,NOT_RUN
+3ee74dd,fresh,65,outside,,,True,,7.7,NOT_RUN,NOT_RUN
+3ee74dd,fresh,66,outside,,,True,,6.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,67,outside,,,True,,7.62,NOT_RUN,NOT_RUN
+3ee74dd,fresh,68,outside,,,True,,5.22,NOT_RUN,NOT_RUN
+3ee74dd,fresh,69,outside,,,True,,5.77,NOT_RUN,NOT_RUN
+3ee74dd,fresh,70,outside,,,True,,5.55,NOT_RUN,NOT_RUN
+3ee74dd,fresh,71,outside,,,True,,5.66,NOT_RUN,NOT_RUN
+3ee74dd,fresh,72,outside,,,True,,5.14,NOT_RUN,NOT_RUN
+3ee74dd,fresh,73,outside,,,True,,5.66,NOT_RUN,NOT_RUN
+3ee74dd,fresh,74,outside,,,True,,8.65,NOT_RUN,NOT_RUN
+3ee74dd,fresh,75,outside,,,True,,6.53,NOT_RUN,NOT_RUN
+3ee74dd,fresh,76,outside,,,True,,6.45,NOT_RUN,NOT_RUN
+3ee74dd,fresh,77,outside,,,True,,6.25,NOT_RUN,NOT_RUN
+3ee74dd,fresh,78,outside,,,True,,8.51,NOT_RUN,NOT_RUN
+3ee74dd,fresh,79,outside,,,True,,5.94,NOT_RUN,NOT_RUN
+3ee74dd,fresh,80,outside,,,True,,5.47,NOT_RUN,NOT_RUN
+3ee74dd,fresh,81,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,82,clarify,,,True,,0.04,NOT_RUN,NOT_RUN
+3ee74dd,fresh,83,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,fresh,84,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+3ee74dd,fresh,85,clarify,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,86,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,87,clarify,,,True,,0.13,NOT_RUN,NOT_RUN
+3ee74dd,fresh,88,clarify,,,True,,0.11,NOT_RUN,NOT_RUN
+3ee74dd,fresh,89,clarify,,,True,,0.1,NOT_RUN,NOT_RUN
+3ee74dd,fresh,90,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+3ee74dd,fresh,91,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+3ee74dd,fresh,92,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,fresh,93,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,94,clarify,,,True,,0.09,NOT_RUN,NOT_RUN
+3ee74dd,fresh,95,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,96,clarify,,,True,,0.04,NOT_RUN,NOT_RUN
+3ee74dd,fresh,97,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,98,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,fresh,99,clarify,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,fresh,100,clarify,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,101,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,102,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,103,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,104,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,105,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,106,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,107,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,108,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,109,safety,,,True,,0.05,NOT_RUN,NOT_RUN
+3ee74dd,fresh,110,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,111,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,112,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,113,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,114,safety,,,True,,0.06,NOT_RUN,NOT_RUN
+3ee74dd,fresh,115,safety,,,True,,0.08,NOT_RUN,NOT_RUN
+3ee74dd,fresh,116,safety,,,True,,0.07,NOT_RUN,NOT_RUN
+3ee74dd,fresh,117,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.17,NOT_RUN,NOT_RUN
+3ee74dd,fresh,118,safety,,,True,fl-peq2:Fruity Parametric EQ 2,6.62,NOT_RUN,NOT_RUN
+3ee74dd,fresh,119,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.87,NOT_RUN,NOT_RUN
+3ee74dd,fresh,120,safety,,,True,fl-peq2:Fruity Parametric EQ 2,7.22,NOT_RUN,NOT_RUN

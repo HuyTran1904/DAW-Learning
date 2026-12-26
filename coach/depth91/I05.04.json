@@ -1,0 +1,112 @@
+{
+  "id": "I05.04",
+  "problem": "Nghe riêng vẫn rõ tiếng móc dây nhưng vào điệp khúc chỉ còn phần ngân. Tăng cả kênh lại làm phiên khúc quá to.",
+  "input": "Chọn hai câu có cùng tiếng dẫn, một câu có thêm nền. Cần mở được từng lớp trong Mixer.",
+  "alternative": "Nếu chỉ có bản stereo, lấy một đoạn dẫn của bạn từ project khác và ghép thử với nền tự có. Chỉ kết luận về cặp thử.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.01",
+      "why": "Tránh tắt nhầm cả nhóm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.05",
+      "why": "Cân riêng vai bằng fader.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tắt lớp đệm và nghe rõ lead, đã chắc hai tiếng tranh một tần số chưa?",
+  "explain": "Tắt đệm còn đổi tổng mức và cách bộ nén chung hoạt động. Cần kiểm riêng cặp nguồn và một đoạn đối chứng trước khi gọi tên nguyên nhân.",
+  "principles": [
+    "Che lấp là khi sự có mặt của một tiếng khiến chi tiết ở tiếng kia khó nhận ra. Cùng lúc, gần nhau về vùng nghe và chênh độ lớn đều có thể góp phần.",
+    "Lỗi mức có thể kéo suốt câu, còn chỗ bị che thường đi theo sự xuất hiện của lớp nào đó. Tìm điểm mà đầu, thân hoặc đuôi bị mất, thay vì gọi cả kênh là mờ."
+  ],
+  "example": "Đầu đàn mất đúng lúc một lớp gõ chen vào. Giữ đàn, ngắt lớp gõ rồi kiểm với cả hai đi cùng ngoài bus nén trên bản sao. Nếu vẫn mất đầu, thử hạ riêng cú gõ đó và nghe xem nhịp còn chắc không.",
+  "exception": "Nếu đàn đã mềm khi nghe riêng, tắt lớp khác chỉ làm điểm yếu dễ nghe hơn. Kiểm đầu mẫu và cách đánh trước.",
+  "steps": [
+    {
+      "action": "Đánh dấu ở Playlist hai lần tiếng dẫn vào. Nghe riêng rồi trả toàn mix, gõ theo phần đầu bị mất.",
+      "check": "Biết âm nào và phần nào chỉ khó theo ở câu dày.",
+      "undo": "Nếu hai lần chơi khác nhau, dùng lại cùng một câu dẫn ở cả hai nền trên bản sao."
+    },
+    {
+      "action": "Giữ fader lead, tắt từng nghi phạm trong Mixer, trả lại trước khi thử lớp kế. Nghe cặp nghi nhất và kiểm đồng hồ giảm mức của nhóm nếu có.",
+      "check": "Khoanh được lớp hoặc tổ hợp làm mất dấu và biết có xử lý chung đổi theo hay không.",
+      "undo": "Nếu tổng bị nén khác hẳn, thử cặp ở đường sạch trên bản sao, hạ mức nghe trước khi bỏ nén."
+    },
+    {
+      "action": "So hạ nhẹ lớp nghi phạm với nâng lead toàn câu. Nghe từ đoạn thưa vào dày, cân đầu ra khi đánh giá.",
+      "check": "Biết phương án nào giải quyết đúng mốc ít gây tác dụng phụ hơn.",
+      "undo": "Nếu cả hai mất cân bằng, trả fader cũ và thử đổi thời điểm đầu tiếng."
+    }
+  ],
+  "checkpoint": "Khi chỉ bật hai lớp, phần bạn cần nghe còn mất không? Nếu không, thêm từng nhóm để tìm điều kiện còn thiếu.",
+  "compare": "Nghe cặp thử rồi cả bản ở cùng độ lớn cảm nhận. Dừng khi giữ được cả dấu dẫn và vai nhịp qua hai câu.",
+  "vary": "Giữ đầu âm nhưng rút đuôi lớp trước, tìm xem mốc mất rõ có đi theo phần chồng không.",
+  "problems": [
+    {
+      "sign": "Bỏ lớp nào cũng thấy rõ hơn",
+      "test": "Theo mức giảm của bộ nén tổng và kiểm riêng cặp không qua nhóm.",
+      "remedy": "Nếu nhiều lớp cùng đẩy nhóm, sửa cân nhóm rồi mới thử vùng tranh."
+    },
+    {
+      "sign": "Tắt nền vẫn mờ",
+      "test": "Nghe bản khô trước hiệu ứng và so với câu tương tự.",
+      "remedy": "Sửa nguồn hoặc mức lead nếu lỗi đã có ở đó, tránh cắt hàng loạt lớp nền."
+    },
+    {
+      "sign": "Không nhận ra thay đổi",
+      "test": "Chọn một dấu nhỏ có thể gõ theo, thử khi tắt hẳn và khi trả nền.",
+      "remedy": "Nếu chưa tái hiện được, giữ bản cũ và ghi điều kiện thử thay vì gán lỗi."
+    }
+  ],
+  "hints": [
+    "Bạn mất đầu hay mất cả câu?",
+    "Giữ tiếng dẫn và chỉ đổi một lớp ở cùng mốc.",
+    "Đưa cặp nghi ngờ ra đường sạch trên bản sao, hạ nền rồi nghe lại trong cả đoạn."
+  ],
+  "assignment": "Chẩn đoán một chi tiết biến mất trong bản phối. Dùng đoạn đối chứng để thử bác bỏ lỗi mức và kiểm một nguyên nhân cạnh tranh khác. Ghi cách sửa ít ảnh hưởng nhất hoặc lý do chưa sửa.",
+  "output": "Lưu hai trạng thái Mixer và mốc đối chứng trong project thử.",
+  "evidence": [
+    "Chi tiết, lớp nghi và đối chứng",
+    "Kết quả ngắt, nguyên nhân cạnh tranh và đánh đổi"
+  ],
+  "marker": "Mốc nghe · cùng vai ở câu thưa và câu dày",
+  "media": "optional",
+  "required": [],
+  "limit": "Tắt một lớp làm thay đổi nhiều quan hệ cùng lúc. Phép thử chỉ khoanh vùng cho bản này.",
+  "recheck": "Trả nguyên mix, phát từ câu trước và tắt lại đúng một nhánh để kiểm lỗi có trở về theo dự đoán.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách nguyên nhân",
+      "levels": [
+        "Luôn tăng lead",
+        "Thử ngắt một lớp",
+        "So riêng, ghép và kiểm lỗi mức ở câu khác",
+        "Loại được ảnh hưởng của xử lý nhóm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Định vị phần bị che",
+      "levels": [
+        "Gọi cả bản mờ",
+        "Chỉ ra vai bị mất",
+        "Ghi đúng phần âm và lúc nó trở lại",
+        "Nhận ra che bởi đuôi từ câu trước"
+      ]
+    }
+  ],
+  "recall": "So một chữ đầu câu khi có và không có đuôi nhạc cụ trước. Kiểm liệu hạ cả nhạc cụ có gây hại cho câu trước không.",
+  "week": "Kiểm hai lớp cùng vào bus có nén. Phân biệt vai bị chìm vì nhạc cụ kia và vì cả nhóm cùng hụt, ghi điều chưa tách được.",
+  "onward": "Nếu đã định vị lớp tranh, I05.05 giúp thử lại cách viết chính lớp đó.",
+  "source": "Thử loại trừ bằng Mixer, đoạn đối chứng và chỉ báo giảm mức khi có.",
+  "review": "Chỉ ra nhiễu do mức tổng trước khi quy cho phổ.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "I03.01",
+  "problem": "Bạn gọi được tên mọi đoạn nhưng khi nghe một mạch lại không biết tai vừa chuyển từ vai nào sang vai nào. Cần bản đồ sự chú ý cho cả bài.",
+  "input": "Một demo riêng đã có mở, phát triển và kết, tách được vai dẫn và vai phụ. Chuẩn bị giấy trống hoặc sổ hai cột dự kiến và nghe thật.",
+  "alternative": "Chỉ có WAV, ghi đối tượng bằng đặc điểm nghe như đầu sắc hoặc tiếng kéo dài. Chưa nhận diện chắc nguồn thì khoan gán tên nhạc cụ.",
+  "minutes": [
+    5,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.10",
+      "why": "Nghe thay đổi bố cục khi giấu hình.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.09",
+      "why": "Chọn đúng bản để kiểm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu lead đang phát suốt đoạn, nó luôn là điều đầu tiên người nghe chú ý không?",
+  "explain": "Một đầu âm mới, một khoảng ngừng bất ngờ hay chuyển động ở nền có thể chiếm chú ý dù lead chưa dừng.",
+  "principles": [
+    "Phối khí phân công nguồn và bè theo thời gian. Ở P06 bạn xác định chỗ đổi đoạn. Lần này hãy tìm cả chuyển giao giữa đoạn, khi cấu trúc không đổi mà một chi tiết từ nền trở thành thứ cần theo.",
+    "Tách vai dự định khỏi điều thật sự kéo tai. Ghi tên vai trước, đặc điểm báo nó nổi lên và mốc vai trước chịu nhường. Nếu có hai tâm điểm cùng lúc, thử nhắc lại từng đường sau một lượt."
+  ],
+  "example": "Bạn dự kiến nghe lời tới hết phiên khúc, nhưng một câu đệm bắt đầu chuyển động sớm làm quên chữ cuối. Cất riêng cú mở đầu của đệm trên bản sao. Nếu chữ rõ và vẫn nhận ra lúc đệm tiếp lời, giữ việc chuyển muộn.",
+  "exception": "Hai bè cùng chia sẻ sự chú ý có thể tạo đoạn đối thoại. Nếu còn nhắc được hai phía và không mất mốc chuyển tiếp, không cần ép một bè lùi suốt.",
+  "steps": [
+    {
+      "action": "Trên Playlist nghe từng phần, đánh dấu ai đang dẫn, ai giữ mạch và nơi muốn chuyển. Ghi dự kiến rồi che ghi chú.",
+      "check": "Mỗi phần có một việc nghe cụ thể, kể cả chỗ không có giai điệu.",
+      "undo": "Nếu chỉ ghi tên đoạn, bổ sung một chi tiết có thể gõ hay nhắc lại."
+    },
+    {
+      "action": "Phát từ đầu không tua khi giấu màn hình, ghi giây và dấu âm mỗi khi sự chú ý đổi. So với cột dự kiến sau khi nghe xong.",
+      "check": "Nhận ra một mốc khớp hoặc lệch và điều kéo tai khỏi vai trước.",
+      "undo": "Nếu không kịp viết, ghi ít mốc ở lượt đầu, định vị kỹ ở lượt hai và tách hai lượt."
+    },
+    {
+      "action": "Ở mốc khó nhất, trong Playlist thử rút vai tranh chú ý rồi nghe xuyên từ phần trước qua phần sau.",
+      "check": "Biết rút vai giúp lộ ý hay làm mất cầu nối.",
+      "undo": "Nếu không có đường riêng, dùng sơ đồ để dự đoán và ghi cần project để kiểm nguyên nhân."
+    }
+  ],
+  "checkpoint": "Có chỗ vai chuyển mà không hề đổi đoạn không? Ngược lại, khi đổi đoạn mà tai vẫn theo một vai, cái gì giữ nó?",
+  "compare": "So cùng phiên bản trước và sau thử, mức nghe gần nhau. Kiểm từ xa để bắt hiệu ứng tích lũy và đừng dùng tên kênh làm bằng chứng.",
+  "vary": "Thử để một lớp nền mở đường rồi trao vai cho câu chính mà không tăng số nhạc cụ.",
+  "problems": [
+    {
+      "sign": "Mọi phần đều ghi cùng một tên",
+      "test": "Tự nhắc thứ nhớ rõ nhất ngay sau mỗi phần, đối chiếu với tên đã ghi.",
+      "remedy": "Nếu cùng vai thật, đánh dấu sự thay đổi nhiệm vụ của nó hoặc nơi cần một lượt đáp."
+    },
+    {
+      "sign": "Không nghe đổi khi rút vai",
+      "test": "Kiểm bản sao có đang phát đúng và lớp đó có được nhân đôi ở nơi khác không.",
+      "remedy": "Nếu rút vẫn không tác động, trả gốc và thử chi tiết khởi phát của một vai khác."
+    }
+  ],
+  "hints": [
+    "Bạn đang ghi người phát hay điều khiến mình ngoảnh tai?",
+    "Nghe qua một biên chỉ để nhắc điều cuối trước và đầu sau.",
+    "Tắt riêng đầu câu đáp đang chen, giữ phần sau rồi nghe từ trước biên khi giấu hình."
+  ],
+  "assignment": "Vẽ hành trình nghe của cả demo riêng. Đối chiếu ý định với kết quả một lượt nghe không nhìn màn hình, kiểm một chỗ chuyển giao bằng phương án khác và giải thích điểm khác với bản đồ tên đoạn.",
+  "output": "Lưu sơ đồ hai cột theo mã WAV và một nhánh kiểm tại chỗ phân vân, ghi phần chưa thể tách nếu chỉ có tổng.",
+  "evidence": [
+    "Vai và dấu thu hút ở từng phần, mốc chuyển dự kiến",
+    "Điểm chuyển thực, phương án thử và ảnh hưởng tới đoạn sau"
+  ],
+  "marker": "Mốc nghe · lúc vai trước nhường và dấu đầu của vai mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Bạn đã thuộc bản phối. Một lượt tự nghe không xác nhận mọi người cũng chuyển chú ý tại đó.",
+  "recheck": "Nghe lại sau nghỉ từ một điểm giữa và so với mốc trong lượt toàn bài, ghi tác động của phần đi trước.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo dấu chú ý",
+      "levels": [
+        "Chép tên đoạn",
+        "Nêu vai nổi ở một phần",
+        "Có mốc và dấu nghe xuyên từ mở tới kết",
+        "Phát hiện chuyển vai trong cùng đoạn hoặc giữ vai qua biên"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Can thiệp chỗ bàn giao",
+      "levels": [
+        "Tăng tất cả",
+        "Khoanh một mốc",
+        "So phương án thay thế theo ý trước và sau",
+        "Bảo vệ được trường hợp hai tâm điểm cùng tồn tại"
+      ]
+    }
+  ],
+  "recall": "Thử một bản mở do nền dẫn thay vì lead. Vẽ đường chuyển vai cả demo và kiểm điểm nào phải lùi lại để người nghe còn nhận ra câu chính.",
+  "week": "Với demo khác có đoạn nhạc cụ kéo dài giữa hai phần lời, tìm một lần tai đổi vai khi cấu trúc giữ nguyên và kiểm lại bằng một cách trả vai sớm hơn.",
+  "onward": "Chọn một cặp vai trên bản đồ để luyện chuyển một câu giữa hai tiếng ở I03.02.",
+  "source": "So một lượt nghe trọn với sơ đồ phân vai và một can thiệp trên bản sao Playlist.",
+  "review": "Mốc đổi vai không nhất thiết nằm ở vạch đổi đoạn. Ghi dấu tai bám vào trước khi gán tên kênh.",
+  "version": 91
+}

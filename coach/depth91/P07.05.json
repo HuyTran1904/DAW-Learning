@@ -1,0 +1,115 @@
+{
+  "id": "P07.05",
+  "problem": "Kéo lead lên cho rõ ở đoạn đông khiến nó nhô hẳn ra khi nền rút. Bạn cần chọn chỉnh mức chung hay giải quyết ở nơi va chạm.",
+  "input": "Bản thô có hai cực mật độ và đường dẫn tách được. Giữ bản trước cân ở thư mục riêng.",
+  "alternative": "Không có tai nghe kiểm âm, dùng thiết bị quen ở mức vừa. Nếu thiếu đường tách, quay về project khung với hai nguồn có thể chỉnh riêng.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.04",
+      "why": "Dựng đủ hai bối cảnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.09",
+      "why": "Khoanh một lớp che câu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một mức lead nghe đúng ở đoạn đông có chắc dùng được khi nền thưa không?",
+  "explain": "Không chắc. Tương quan giữa các vai thay đổi ngay cả khi fader không di chuyển.",
+  "principles": [
+    "Mix nháp là cân để đánh giá ý và cách thể hiện trong bối cảnh. Chọn một điểm tựa để tránh vừa nghe vừa đẩy mọi kênh lên. Fader là thanh chỉnh mức của đường âm.",
+    "Nếu kéo một mức cố định không phục vụ được cả hai đoạn, kiểm lớp mới vào. Automation là thay đổi điều khiển theo thời gian, chỉ nên thử sau khi biết nơi nào cần đổi và vì sao."
+  ],
+  "example": "Chữ cuối chìm khi lớp đệm đôi xuất hiện. A tăng lead cả bài và nghe quá gần ở mở. B trả lead, giảm một lớp chỉ tại chỗ chen. Nếu chữ trở lại và mở không đổi, chọn B khi nhịp vẫn rõ.",
+  "exception": "Một câu nhỏ cố ý tạo khoảng cách có thể mất dụng ý khi bị đưa ngang mọi câu. Kiểm có còn theo được nét cần nghe.",
+  "steps": [
+    {
+      "action": "Trong Playlist chọn câu đông và câu thưa. Ở Mixer giữ mức nghe ngoài cố định, thử chỉnh một fader đệm với lead làm mốc.",
+      "check": "Nghe được chữ hoặc nét khó nhất và nhận ra khi lead lộ quá xa ở đoạn thưa.",
+      "undo": "Nếu fader không tác động, kiểm kênh nhận đúng nguồn và có điều khiển tự chạy không."
+    },
+    {
+      "action": "Lưu A ở mức tĩnh tốt nhất. Trên B thử giảm một lớp chỉ ở chỗ tranh vai, nghe từ trước khi nền vào đến khi rút.",
+      "check": "So được hai cực và đường chuyển, còn cảm giác nhịp.",
+      "undo": "Nếu hẫng ở biên, thu vùng sửa hoặc trả lớp và thử thay đổi mức nhỏ hơn."
+    },
+    {
+      "action": "Kiểm đường tổng trong Mixer rồi xuất cả hai cùng khoảng chứa hai cực, nghe nhỏ trên cùng thiết bị.",
+      "check": "Không thấy quá mức ở đầu ra và không phải tự vặn loa khi đổi đoạn.",
+      "undo": "Nếu quá mức, hạ phần cấp vào phù hợp ở cả hai rồi kiểm lại, không thêm nén để giấu."
+    }
+  ],
+  "checkpoint": "Mất chi tiết ở cả hai cực hay chỉ khi lớp nào đó vào? Nếu chưa định vị, tắt từng lớp mới rồi trả lại.",
+  "compare": "So A mức tĩnh với B can thiệp theo đoạn, cân theo phần chung khi nghe. Nếu B không giúp ở cả hành trình, giữ A.",
+  "vary": "Đặt bass làm mốc thay cho lead. Kiểm điều gì phải thay để câu chính vẫn theo được.",
+  "problems": [
+    {
+      "sign": "Chỉnh xong mức tự quay lại",
+      "test": "Phát từ trước điểm đó, quan sát fader có tự chạy không.",
+      "remedy": "Kiểm điều khiển đã có trên bản sao, trả bản gốc trước khi thử đường mức mới."
+    },
+    {
+      "sign": "Không nghe khác",
+      "test": "Kiểm A và B đúng phiên bản, nghe lúc lớp cạnh tranh bật rồi tắt.",
+      "remedy": "Nếu chỉ nghe khác khi solo, giữ cách ít can thiệp hơn và ghi thiết bị."
+    },
+    {
+      "sign": "Lead rõ nhưng nhịp mất",
+      "test": "Gõ qua đoạn giảm nền rồi thử trả riêng lớp có đầu nhấn.",
+      "remedy": "Giảm lớp khác hoặc thu ngắn thay đổi, thử lại cả hai cực."
+    }
+  ],
+  "hints": [
+    "Bạn phải vặn lại loa ở chỗ nào?",
+    "Tắt lớp mới vào mà giữ lead để phân biệt che với thiếu mức chung.",
+    "Lưu một mức tĩnh trước, giảm đúng một lớp tại câu bị mất rồi kiểm đoạn thưa."
+  ],
+  "assignment": "Cân demo ở hai cực mật độ. Nộp một phương án mức tĩnh và một phương án theo đoạn, chọn theo độ rõ của câu, lực nhịp và ý định khoảng cách.",
+  "output": "Xuất WAV A và B cùng vùng bao cả hai cực, lưu trạng thái Mixer tương ứng.",
+  "evidence": [
+    "Điểm tựa, mốc đông và mốc thưa",
+    "Chi tiết giữ được, nhịp và đánh đổi của hai cách"
+  ],
+  "marker": "Mốc nghe · câu đông, lần nền rút và câu thưa",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không thể suy nguyên nhân từ mức đỉnh toàn tệp. Hai loa khác có thể cho tương quan trầm khác.",
+  "recheck": "Bắt đầu từ đoạn thưa, nghe qua cả lượt đông ở mức nhỏ rồi đảo thứ tự hai bản.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Cân qua hai cực",
+      "levels": [
+        "Chỉ solo",
+        "Nghe một đoạn",
+        "Theo được chi tiết ở hai cực và biên",
+        "Chỉ được lúc tương phản nhỏ có chủ ý"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Chọn mức hay lớp",
+      "levels": [
+        "Nâng mọi kênh",
+        "Có bản tĩnh",
+        "So với một sửa cục bộ giữ nhịp",
+        "Loại được điều khiển tự chạy và xác minh bản xuất"
+      ]
+    }
+  ],
+  "recall": "Dùng bass làm mốc cho hai bản cân ở đoạn khác. So mức tĩnh với thay đổi cục bộ khi đệm rút nhưng lead còn.",
+  "week": "Thử demo có câu dẫn rất nhẹ ngay sau phần đầy. Giữ tương phản cần thiết trong hai bản và kiểm có phải đổi mức loa để theo câu.",
+  "onward": "Kiểm biên của các lượt đổi mức ở P07.06.",
+  "source": "Mixer và Playlist, phép đối chiếu cùng cửa sổ thời gian tại hai mật độ.",
+  "review": "Mức tĩnh là phương án hợp lệ. Đòi bằng chứng tại cả hai cực trước khi thêm điều khiển.",
+  "version": 91
+}

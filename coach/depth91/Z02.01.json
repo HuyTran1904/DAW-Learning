@@ -1,0 +1,106 @@
+{
+  "id": "Z02.01",
+  "problem": "Bạn đổi tiếng đàn và thấy một phần bài vẫn phát tiếng cũ. Hãy tìm phần còn sửa được từng lệnh và phần đã trở thành âm thanh.",
+  "input": "Bản sao có một Pattern của bạn và WAV xuất từ chính mẫu đó. Đặt ở hai vùng riêng hoặc nghe từng bản bằng cách tắt bản kia.",
+  "alternative": "Dùng chuột vẽ một lệnh thử nếu không có đàn MIDI. Nếu chưa xuất được, dùng một WAV hợp lệ khác để học cách tìm đối tượng, chưa so giống tiếng.",
+  "minutes": [
+    4,
+    12,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Mở lệnh trong Piano roll.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.06",
+      "why": "Nhận diện clip mẫu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.10",
+      "why": "Chuẩn bị WAV đối chứng.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu xóa một nốt trong Pattern sau khi đã xuất, khi mở riêng WAV từ hôm qua có còn nghe nốt đó không?",
+  "explain": "Còn nếu âm ấy có trong lần xuất. WAV đã giữ tín hiệu khi đó. Sửa lệnh hôm nay không quay ngược và ghi lại tệp cũ.",
+  "principles": [
+    "MIDI mang thông tin sự kiện như bật nốt, số nốt, vận tốc kích và lúc nhả. Cần nguồn phát để nghe. Pattern của FL có thể chứa lệnh nốt tương tự, nhưng một Pattern còn có thể chứa nhiều kênh, không đồng nghĩa một tệp MIDI.",
+    "Audio là tín hiệu đã được lấy mẫu theo thời gian. Trong WAV tổng, tiếng các lớp đã cộng vào nhau. Có thể cắt hay đổi mức cả vùng, nhưng không thể chọn trực tiếp một lệnh Piano roll từ sóng đã in."
+  ],
+  "example": "Bè đàn trong mẫu nghe sáng hơn sau khi đổi nguồn, còn WAV cũ vẫn tối. Nghi đang nghe cả hai. Tắt WAV thấy chỉ tiếng mới, tắt mẫu còn tiếng cũ. Giữ WAV làm mốc và chỉnh lệnh ở mẫu rồi xuất mã mới.",
+  "exception": "Nếu hai bản cùng qua một hiệu ứng tổng, vặn hiệu ứng có thể làm cả hai đổi ở lúc nghe. Mở riêng WAV ngoài FL để tách xử lý phát với dữ liệu tệp.",
+  "steps": [
+    {
+      "action": "Trong Playlist bản thử, ghi tên clip Pattern và clip âm thanh. Mở nguồn của từng khối, tìm hình nốt ở Piano roll của kênh và dạng sóng của WAV.",
+      "check": "Hai đối tượng có thể nghe giống nhau nhưng cách sửa khác nhau.",
+      "undo": "Nếu chỉ có hai hình sóng, trở lại FLP trước khi xuất để tìm mẫu."
+    },
+    {
+      "action": "Tắt WAV, đổi một lệnh của Pattern trên bản sao rồi nghe. Khôi phục, thử đổi riêng tiếng của kênh mẫu. Tắt mẫu và phát riêng WAV.",
+      "check": "Lệnh ảnh hưởng một vị trí, tiếng mới ảnh hưởng những lệnh dùng cùng nguồn. WAV vẫn cho âm cũ.",
+      "undo": "Nếu WAV cũng đổi, bỏ qua xử lý chung trên bản thử và mở ngoài FL. Trả lại kênh cũ."
+    }
+  ],
+  "checkpoint": "Trỏ đúng nơi có thể sửa một nốt mà không cắt cả vùng sóng. Nếu không có hình nốt, xác minh đang mở đúng kênh.",
+  "compare": "Đặt cùng mức và điểm nghe, tránh phát hai lớp chồng. Dừng khi dự đoán đúng bản nào đổi trước mỗi thao tác.",
+  "vary": "Đổi yêu cầu từ sửa một cú sai sang giữ toàn bộ màu bản cũ. Chọn nguồn để sửa và nguồn để đối chiếu.",
+  "problems": [
+    {
+      "sign": "Tắt một bản mà cả hai mất",
+      "test": "Kiểm nút vừa tắt thuộc Master, nhóm chung hay đúng clip.",
+      "remedy": "Bật lại đường tổng, tắt riêng clip trên bản sao rồi nghe bản còn lại. Không chỉnh cùng lúc nhiều cột."
+    },
+    {
+      "sign": "Đổi tiếng mà không khác",
+      "test": "Thử tắt WAV và nghe phím ở kênh mẫu. Có thể mẫu không phát hoặc hai tiếng gần giống.",
+      "remedy": "Kiểm số Pattern, chọn tiếng tương phản để thử rồi hoàn tác. Không ghi đè WAV cũ."
+    }
+  ],
+  "hints": [
+    "Đối tượng nào còn lệnh nhả?",
+    "Mở WAV ngoài FL trong khi mẫu đã thay nguồn.",
+    "Tắt riêng WAV trong Playlist, thử một lệnh ở Piano roll rồi nghe lại WAV khi mẫu bị tắt."
+  ],
+  "assignment": "Lấy hai bản cùng xuất phát từ một ý. Chỉ bản có thể đổi từng lệnh, thử đổi nguồn và giải thích vì sao cần xuất lại để giao âm mới.",
+  "output": "Lưu FLP thử, giữ WAV cũ. Ghi đối tượng đã sửa và điều không đổi khi kiểm riêng.",
+  "evidence": [
+    "Tên clip mẫu, tên WAV và kết quả đổi riêng nguồn phát"
+  ],
+  "marker": "Mốc nghe · sự kiện đã thử sửa",
+  "required": [],
+  "media": "optional",
+  "limit": "Sổ không truy cập Pattern. Có dạng sóng chưa chứng minh còn dữ liệu nốt gốc.",
+  "recheck": "Nghe WAV bên ngoài, so lại sau khi chỉ sửa một lệnh rồi hoàn tác.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chọn vật liệu",
+      "levels": [
+        "Sửa nhầm tổng",
+        "Tìm được hình nốt",
+        "Đổi một lệnh không chạm WAV",
+        "Tìm đúng bản cần sửa trong dự án khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân biệt lệnh và âm",
+      "levels": [
+        "Cho rằng MIDI chứa âm đàn",
+        "Nêu được một khác biệt",
+        "Dự đoán đúng sau khi đổi nguồn và xuất lại",
+        "Tách được hiệu ứng chung khỏi thay đổi dữ liệu tệp"
+      ]
+    }
+  ],
+  "recall": "Một dự án khác có bản âm đã xuất và bản còn sự kiện. Chọn nơi đổi tiếng toàn bè mà vẫn giữ thời điểm, đưa ra phép kiểm.",
+  "week": "Bạn được nhờ dời một nốt trong tệp tổng nhưng chỉ còn WAV và một bản FLP cũ. Kiểm FLP có khớp không và giải thích giới hạn nếu không tìm lại được lệnh.",
+  "onward": "Dùng kênh phát vừa xác định để thử hiệu ứng ở Z02.02.",
+  "source": "Image-Line · Piano roll và Exporting Audio & MIDI.",
+  "review": "Pattern không đồng nhất tệp MIDI. Đổi nguồn rồi nghe tệp ngoài FL để phân biệt sửa lệnh với xử lý lúc nghe.",
+  "version": 91
+}

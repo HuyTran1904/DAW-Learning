@@ -1,0 +1,234 @@
+.teacherDesk > h2 {
+  padding-right: 480px;
+}
+.studyShelf {
+  width: min(960px, 92vw);
+  height: min(756px, 90vh);
+  box-sizing: border-box;
+  max-height: 92vh;
+  padding: 18px 22px 22px;
+  color: #edf4ff;
+  border: 1px solid #526882;
+  border-radius: 18px;
+  background: radial-gradient(ellipse 80% 58% at 10% 0%, #243853, transparent),
+    #111c2c;
+  box-shadow: 0 22px 75px #040914c4;
+  overflow: hidden;
+  text-align: left;
+}
+.studyShelf[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 12px;
+}
+.studyShelf::backdrop {
+  background: #050b18bd;
+  backdrop-filter: blur(5px);
+}
+.studyShelf .shelfHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b5ddff;
+}
+.shelfHeader h3 {
+  margin: 0;
+  color: #f4f8ff;
+  font-size: 21px;
+  flex: 1;
+}
+.shelfSearch {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+.shelfSearch svg {
+  position: absolute;
+  left: 15px;
+  color: #aad8ec;
+}
+.mixCoach .shelfSearch input[type="search"] {
+  width: 100%;
+  margin: 0;
+  padding: 12px 18px 12px 44px;
+  border-color: #546a86;
+}
+.studyShelf .shelfContent {
+  display: grid;
+  grid-template-columns: minmax(224px, 29%) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 0;
+}
+.shelfTopics,
+.shelfItems {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #51678b transparent;
+  scrollbar-width: thin;
+  padding: 4px 8px 4px 4px;
+}
+.shelfTopics {
+  border-right: 1px solid #34455b;
+}
+.shelfResults {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  gap: 6px;
+}
+.shelfResults > small {
+  padding-left: 6px;
+}
+.teacherDesk .studyShelf small {
+  margin: 0;
+  justify-self: start;
+}
+.teacherDesk .studyShelf button {
+  color: #d3dfef;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 10px;
+  min-height: 36px;
+  font-size: 14px;
+  text-align: left;
+  font-weight: 500;
+  white-space: normal;
+  line-height: 1.4;
+}
+.studyShelf .shelfTopics button {
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+.studyShelf .shelfTopics span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: #accbde;
+}
+.teacherDesk .shelfItems button {
+  width: 100%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: start;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 12px 38px 12px 15px;
+  background: #1b2a40;
+  border-color: #394e69;
+  border-radius: 11px;
+}
+.teacherDesk .shelfItems button strong {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  color: #f3f6ff;
+}
+.shelfItems button span {
+  color: #c2d0e3;
+}
+.shelfItems button svg {
+  position: absolute;
+  right: 12px;
+  color: #abbeda;
+}
+.teacherDesk .studyShelf button:hover {
+  border-color: #739dba;
+  background: #263b56;
+  color: #fff;
+}
+.teacherDesk .shelfTopics button[aria-pressed="true"] {
+  color: #fff;
+  background: #333752;
+  border-color: #746ba1;
+  box-shadow: inset 3px 0 #b499fd;
+}
+.studyShelf :focus-visible {
+  outline: 2px solid #90e3ef;
+  outline-offset: 1px;
+}
+
+
+.teacherDesk article .sourceRevision {
+  display: block;
+  color: #a7bacf;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.teacherDesk article .sourceCoverage {
+  display: block;
+  margin: 0 0 4px;
+  color: #bed1ee;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+
+
+.mixCoach article .sourceNote {
+  display: block;
+  margin-top: 4px;
+}
+.mixCoach.teacherDesk article > details {
+  padding: 12px 16px;
+}
+.mixCoach.teacherDesk article > details[open] > summary {
+  margin-bottom: 10px;
+}
+.mixCoach.teacherDesk article > details > p:last-child {
+  margin-bottom: 0;
+}
+
+.mixCoach .practiceGuide {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px 20px;
+  margin: 12px 0 16px;
+}
+.mixCoach .practiceGuide dt {
+  color: #8bdded;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mixCoach .practiceGuide .exerciseWarning {
+  color: #edc895;
+}
+.mixCoach .practiceGuide dd {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.teacherDesk .studyShelf .shelfDaw {
+  gap: 7px;
+  border-color: #566f91;
+  background: #20314a;
+  color: #e0edff;
+}
+.teacherDesk .studyShelf .shelfDaw[aria-pressed="true"] {
+  background: #224648;
+  border-color: #70cec3;
+  color: #bcfff2;
+}
+.teacherDesk .studyShelf .shelfDaw:hover {
+  border-color: #bde5ff;
+  color: white;
+}
+.shelfItems small b {
+  display: inline-block;
+  margin-right: 9px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #293f52;
+  color: #9be5e1;
+  letter-spacing: normal;
+}
+.shelfItems small .shelfPair {
+  background: #353557;
+  color: #dacdff;
+}

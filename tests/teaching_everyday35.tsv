@@ -1,0 +1,50 @@
+source	goal
+fl-map	Làm sao xoay knob theo chiều kim đồng hồ mà giá trị đi xuống?
+fl-ppq	Trong FL, nốt MIDI cứ nhảy từng nấc dù đã zoom hết cỡ
+fl-pr-limit	Ép tất cả các nốt trong Piano roll vào tầm giọng hát
+fl-strum	Hợp âm của em đánh cùng lúc nghe cứng, muốn các phím vào lần lượt
+fl-quant	Muốn sửa nốt bị lệch phách nhưng vẫn giữ cảm giác tay chơi
+fl-meter	Muốn viết bản nhạc ba phách trong FL thì cài ở chỗ nào
+fl-transport	Trong FL bấm phát chỉ nghe mỗi cái pattern chứ không nghe cả bài
+fl-piano	Kick đánh trước rồi bass mới vào thì nghe có khác không
+fl-balance	Chỉ muốn nhạc nền nhỏ xuống trong lúc người ta hát một câu thôi
+fl-autosave	FL vừa bị văng mà em chưa kịp save lại project
+fl-sampler	Kick đánh sát quá, phần cuối của cú trước tràn sang cú sau
+fl-mixer	Chỉnh âm lượng riêng của bass sao cho kick không bị ảnh hưởng
+fl-pitcher	Làm sao chỉnh cao độ mà vẫn nghe ra đoạn vuốt giữa hai nốt hát
+fl-folders	FL không thấy thư mục chứa sample bên trái màn hình
+fl-pr-scale	Sao click chuột thì nốt nằm trong gam còn đàn MIDI lại ra ngoài gam
+fl-count-in	Cài cho FL đếm vài nhịp rồi mới bắt đầu thu
+fl-audio-shift	Trong NewTime kéo cả nhóm điểm sang phải cùng nhau thế nào
+fl-velocity	Hi hat RnB nghe đều quá như máy, làm sao nhấn nhá
+fl-midi	FL nhận phím đàn rồi mà bấm vẫn không có tiếng
+mt-meter	Cùng có sáu móc đơn sao nhịp ba bốn lại khác sáu tám
+mt-timesignature	Số trên với số dưới ở đầu khuông cho mình biết gì
+mt-dotsandties	Nốt kéo qua hai ô nhịp có phải bấm đàn lại không
+mt-tuplets	Ba nốt chia đều trong thời gian bình thường đánh hai nốt gọi là gì
+mt-harmonicrhythm	Mỗi ô đổi chord hai lần thay vì một thì cảm giác có nhanh hơn không
+mt-intervalsintroduction	Cho hai nốt rồi thì đếm thế nào để biết quãng mấy
+mt-inversionofintervals	Nếu mang nốt thấp lên cao hơn nốt kia một quãng tám thì quãng ban đầu đổi thế nào
+mt-passingtones	Giai điệu đi từ Đô qua Rê đến Mi trên nền hợp âm Đô trưởng thì Rê là nốt gì
+mt-neighbortones	Đang đàn Mi đi lên Fa rồi quay ngay về Mi thì Fa gọi là gì
+mt-suspension	Giữ nốt cũ lúc đổi hợp âm rồi đi xuống một bậc là gì
+mt-pedalpoint	Bass cứ đứng im một nốt trong khi phần trên chuyển chord liên tục
+mt-cadences	Làm sao nghe ra cuối câu nhạc đã kết hẳn hay còn bỏ lửng
+mt-harmonicfunction	Vai trò của hợp âm dẫn về chủ là gì
+mt-motivesection	Có một cụm vài nốt cứ lặp đi lặp lại suốt bài thì gọi là gì
+mt-fragmentsection	Chỉ lấy một mẩu của motif ban đầu đem phát triển được không
+mt-periodform	Hai câu giai điệu giống như người hỏi người trả lời
+mt-elision	Nốt cuối của câu trước cũng là nốt đầu của câu kế tiếp
+mt-modemixturesection	Bài giọng trưởng lấy một chord ở gam thứ cùng tên được không
+mt-simplesuschords	Bỏ nốt ba của hợp âm thay bằng nốt bốn thì nó thành gì
+mt-invertedtriads	Hợp âm vẫn ba nốt cũ mà cho nốt thứ ba xuống dưới cùng thì gọi là gì
+mt-bestsellerprogression	Đô trưởng Sol trưởng La thứ Fa trưởng lặp suốt sao vẫn hay
+lm-beat-and-tempo	Hai bài BPM giống nhau sao em thấy một bài nhanh hơn
+lm-backbeats	Vỗ tay theo bài pop ở nhịp thứ hai và thứ tư gọi là gì
+lm-whole-tone	Có loại gam nào mà từ nốt này tới nốt tiếp luôn cách tròn một cung
+lm-pentatonic	Thang âm chỉ có năm âm gọi thế nào
+mic-pop	Thu giọng cứ đến chữ p hoặc b thì nghe phụp vào mic
+mic-proximity	Hát sát micro sao tiếng tự nhiên nhiều bass hơn
+pop-drop	Có nên cho nhạc im một nhịp ngay trước khi ca sĩ vào
+trap-splice	Bass trong trap nên chạy theo nốt hợp âm hay bám nhịp kick
+pop-doubles	Thu cùng một câu hát hai lần có khác gì copy ra thêm một track

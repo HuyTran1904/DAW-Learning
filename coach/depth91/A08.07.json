@@ -1,0 +1,107 @@
+{
+  "id": "A08.07",
+  "problem": "Bản dành cho nghe gần có một tiếng trả lời rất khẽ ở bên. Nếu cả nhóm nghe qua một điểm phát trong phòng, ai còn dẫn họ qua chỗ ngắt?",
+  "input": "Một đoạn riêng có phần nghỉ và trở lại. Chọn hai hoàn cảnh sử dụng cụ thể và một chi tiết cần sống sót trong cả hai.",
+  "alternative": "Chỉ có tai nghe thì thử mức nhỏ và tổng mono trong FL. Ghi là phép thử thay thế, chưa nghe trong phòng đích.",
+  "minutes": [
+    4,
+    15,
+    22
+  ],
+  "prerequisites": [
+    {
+      "id": "A06.06",
+      "why": "So tín hiệu giữa và biên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.04",
+      "why": "Phân lại chức năng khi thiếu một lớp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hạ mức rồi mới gộp kênh, dấu nhịp biến mất ở bước nào?",
+  "explain": "Hạ mức có thể làm một chi tiết mảnh khó nghe trước. Cộng trái phải có thể làm hai phần ngược dấu suy giảm. Hai trường hợp cần hai cách bố trí khác nhau.",
+  "principles": [
+    "Điều kiện nghe bao gồm khoảng cách, sự chú ý và thiết bị. Viết điều người nghe cần làm như gõ tiếp hoặc nhận ra câu đáp.",
+    "Phép thử thiết kế cần tách bản phối khỏi nơi nghe. Cho cả hai bản đi qua cả hai điều kiện rồi mới chọn."
+  ],
+  "example": "Người nghe gần cần nhận ra tiếng đáp ở xa, nhóm tập cần đếm qua lúc dừng. Bản thứ hai giao dấu trở lại cho lớp giữa. Nghe nhỏ vẫn đếm được nhưng mất cảm giác bất ngờ. Nếu cả nhóm vào quá sớm, đổi cách báo thay vì thêm lực.",
+  "exception": "Trong đoạn cố ý để người nghe chờ, đếm dễ chưa chắc phù hợp. Có thể chọn khả năng nhận ra điểm trở lại thay cho giữ bước liên tục.",
+  "steps": [
+    {
+      "action": "Tạo hai bản lưu, đặt cùng mốc vào lại. Ghi nhiệm vụ từng nhóm. Ở bản đầu thử thay mật độ quanh chi tiết nhỏ, ở bản sau tự chọn lớp báo hiệu.",
+      "check": "Mô tả được quyết định về âm nhạc của mỗi bản khi vẫn dùng một thiết bị.",
+      "undo": "Nếu chỉ khác mức tổng, trả fader rồi đổi vai hoặc khoảng im."
+    },
+    {
+      "action": "Phát mỗi bản ở mức vừa rồi giảm cùng một nấc nghe. Dùng núm gộp stereo trên bản nghe thử để kiểm mono riêng, sau đó trả đúng trạng thái cũ.",
+      "check": "Ghi bốn kết quả theo bản và bối cảnh, đánh dấu chỗ giảm rõ khi chỉ đổi một điều kiện.",
+      "undo": "Nếu mono to hơn, cân cảm giác nghe trước khi so. Đừng xuất nhầm qua thiết lập thử."
+    }
+  ],
+  "checkpoint": "Nếu bản nghe chung cũng thắng khi nghe gần, còn lý do giữ hai phiên bản không?",
+  "compare": "So A/B ở cùng mức trong từng hoàn cảnh, đổi thứ tự phát. Chọn theo nhiệm vụ viết trước, chấp nhận một bản dùng được cho cả hai nếu giải thích được.",
+  "vary": "Giữ ý nhạc, đổi đối tượng sang người đang làm việc khác. Tìm chỗ cần một tín hiệu sớm hơn.",
+  "problems": [
+    {
+      "sign": "Nhịp mất ngay khi giảm mức",
+      "test": "Thử nguyên stereo ở mức nhỏ và chỉ gõ theo tiếng trầm.",
+      "remedy": "Chuyển một dấu lên lớp dễ nghe hơn, kiểm lại ở cả mức vừa để tránh lộ thừa."
+    },
+    {
+      "sign": "Chỉ hụt sau khi gộp",
+      "test": "Nghe riêng từng bên rồi so tổng, kiểm lớp nhân đôi lệch thời gian.",
+      "remedy": "Đưa thông tin thiết yếu về nguồn giữa ổn định, trả hiệu ứng hai bên từng chút và so lại."
+    }
+  ],
+  "hints": [
+    "Bạn đang thử tai hay thử bản phối?",
+    "Ghi kết quả cho cùng một bản ở cả hai điều kiện.",
+    "Để một lớp ở giữa báo điểm về và thử rút nó."
+  ],
+  "assignment": "Thiết kế hai bản cho người nghe sát và một nhóm nghe chung, tự chọn mục đích của họ. Giữ cùng ý chính, khác cách dẫn qua khoảng nghỉ. Giao quyết định cho từng nơi sau khi thử chéo.",
+  "output": "Hai WAV cùng vùng chưa qua núm nghe thử và bảng bốn lượt so kèm điều kiện thật hay thay thế.",
+  "evidence": [
+    "Nơi nghe và nhiệm vụ từng nhóm",
+    "A gần, A chung, B gần, B chung",
+    "Chọn bản cho từng nơi và tổn thất"
+  ],
+  "marker": "Mốc nghe · lúc mất dấu trước khi trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Mức nhỏ và mono không tái tạo tiếng dội phòng, khoảng cách hay tiếng ồn của nơi phát.",
+  "recheck": "Quay lại bản xuất trên cùng thiết bị, đổi thứ tự và thử gõ mà không nhìn màn hình.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Phối theo mục đích",
+      "levels": [
+        "Chỉ ghi thiết bị",
+        "Có hai cách dẫn chưa gắn người nghe",
+        "Chọn theo nhiệm vụ sau đủ bốn lượt",
+        "Nêu được lúc một bản đáp ứng cả hai nơi"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Tách điều kiện thử",
+      "levels": [
+        "Đổi nhiều điều cùng lúc",
+        "Chỉ thử riêng mỗi nơi một bản",
+        "Tách mức và mono, ghi giới hạn thử",
+        "Đối chiếu dự đoán ở nơi mới và sửa bố trí"
+      ]
+    }
+  ],
+  "recall": "Đặt dấu báo cho lúc ngắt dài hơn. Chọn hai cách để người nghe gần và nhóm tập vẫn nhận ra điểm về, thử chéo.",
+  "week": "Làm lại với một câu mới cho người tập động tác và người nghe đọc lời. Thay hai quyết định, thử cả hai phiên bản dưới hai điều kiện đã ghi.",
+  "onward": "A08.08 sẽ rút hẳn dấu dễ đoán nhất để xem phần phối còn lại làm được gì.",
+  "source": "Đoạn cá nhân, thiết bị đang có và hai bối cảnh do bạn nêu. Không tăng âm lượng để giả lập sân khấu.",
+  "review": "Giữ độc lập hai biến là bản phối và điều kiện nghe. Không coi mono là bằng chứng nghe ngoài phòng.",
+  "version": 91,
+  "creation": "Tự thiết kế nhiệm vụ hai nhóm nghe, sáng tác cách dẫn khác nhau qua khoảng nghỉ và quyết định giao bản theo bốn lượt thử chéo."
+}

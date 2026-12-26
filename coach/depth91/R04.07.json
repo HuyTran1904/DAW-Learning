@@ -1,0 +1,103 @@
+{
+  "id": "R04.07",
+  "problem": "Bảng nguồn chỉ ghi một tiếng mẫu xuất hiện trong bài. Đề mới đòi cả stem trần của vai đó. Lỗi nào có thể xảy ra nếu bạn chép nguyên trạng thái cũ sang dòng mới?",
+  "input": "Một mẫu âm bạn tự thu hoặc tự tạo và hai danh sách đầu ra, một có bản tổng và một có thêm nhóm tách. Chỉ dùng tài liệu thực nếu có.",
+  "alternative": "Không cần tải sample. Lấy một âm cá nhân rồi đặt tình huống thiếu thông tin trên giấy. Đánh dấu đây là mô phỏng và không suy thành điều khoản thật.",
+  "minutes": [
+    4,
+    10,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "R04.06",
+      "why": "Phân biệt hành động và căn cứ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.03",
+      "why": "Dò phần thực có trong stem.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu một stem chỉ còn một tiếng đứng riêng ở cuối, tên nhóm có cho biết chính xác phần người nhận sẽ nhận được không?",
+  "explain": "Sample là đoạn âm dùng làm chất liệu. Cùng chất liệu có thể đi vào bản tổng, một nhóm đã xử lý, tệp gần như độc lập và thư mục nguồn. Mỗi cách giao tạo một câu hỏi riêng cần đối chiếu.",
+  "principles": [
+    "Đọc ghi chú theo đúng mã nguồn và phiên tài liệu. Ghi việc tài liệu thực sự đề cập, phần chưa rõ và đối tượng cần hỏi. Không suy từ tên thư viện.",
+    "Nghe cả các phần lộ riêng trong đuôi và khoảng im. Việc biến đổi âm sắc không tự trả lời câu hỏi về phạm vi dùng."
+  ],
+  "example": "Ví dụ tập trên giấy, hồ sơ chỉ mô tả lần dùng trong bản phối. Danh sách mới thêm nhóm gõ, thư mục dự án còn kèm sample gốc. Dò bảng theo tệp phát hiện hai mục mới chưa được xét. Để chúng ngoài bản thử, ghi yêu cầu làm rõ hoặc dùng nguồn cá nhân khác.",
+  "exception": "Nếu toàn bộ âm do bạn tự làm, vẫn kiểm có vật liệu nền hay bản thu của ai khác trong tệp gốc. Không cần bịa một điều kiện để hoàn thành bảng.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack xác định nguồn, lần theo Mixer tới nhóm, đường hiệu ứng và các tệp xuất. Solo nhóm rồi nghe cả cuối đoạn. Rà cả thư mục nguồn dự kiến đi kèm.",
+      "check": "Tìm được chỗ âm lộ riêng hoặc ghi chưa thấy khi kiểm những vùng nào.",
+      "undo": "Nếu không nghe rõ, đối chiếu thêm liên kết tệp. Mute trong bài không chứng minh thư mục giao không có nguồn."
+    },
+    {
+      "action": "Đặt cạnh nhau ba hàng bản tổng, stem và nguyên liệu. Đối chiếu mã tài liệu thật hoặc ghi thiếu. Tạo bảng giao mới loại phần chưa rõ, ghi cách thay thế.",
+      "check": "Mỗi hàng có hành động, căn cứ hoặc câu hỏi riêng và trạng thái rõ.",
+      "undo": "Nếu thay sample, rà lại mọi tệp đã xuất trước đó rồi kiểm bằng nguồn mới ở đúng mốc."
+    }
+  ],
+  "checkpoint": "Nếu đã thay trong bản tổng nhưng gói cũ còn stem trần, phần nào của lần kiểm phải làm lại?",
+  "compare": "Kiểm theo hai chiều từ mẫu tới danh sách rồi từ thư mục trở lại bảng. Tách kết quả nghe khỏi trạng thái hồ sơ và khoanh giả định không có căn cứ.",
+  "vary": "Đổi yêu cầu sang dự án còn chỉnh được. Dò thư mục dữ liệu mà việc chỉ giao WAV trước đó chưa đụng tới.",
+  "problems": [
+    {
+      "sign": "Nhóm được ghi không có mẫu nhưng đuôi vẫn còn",
+      "test": "Nghe đường hiệu ứng đã in và so mốc phát cuối của nguồn.",
+      "remedy": "Sửa bảng liên quan rồi dùng lại nguồn rõ phạm vi để in thử. Kiểm cả đuôi."
+    },
+    {
+      "sign": "Hai hàng giống nhau chỉ vì cùng tên thư viện",
+      "test": "Tìm đúng mã mẫu và việc định giao ở tài liệu.",
+      "remedy": "Tách các hàng chưa có căn cứ thành chờ, không tự tạo câu trích hoặc dấu duyệt."
+    }
+  ],
+  "hints": [
+    "Người nhận sẽ có trong tay tệp nào?",
+    "Có nguồn nào nằm ngoài âm thanh phát trong bài không?",
+    "Đọc riêng dòng stem khi che dòng bản tổng để xem còn căn cứ độc lập không."
+  ],
+  "assignment": "Tìm một lỗ hổng khi chuyển gói từ bản phối sang thêm nhóm tách. Dùng lỗi hồ sơ giả định nếu cần. Dò mẫu qua ít nhất hai đầu ra, sửa danh sách và nêu việc phải kiểm trước khi giao nguồn riêng.",
+  "output": "Lưu sơ đồ nguồn và bảng hành động trước sau, kèm mã tài liệu hoặc câu chờ xác nhận.",
+  "evidence": [
+    "Mẫu, đường đi và vị trí còn lộ",
+    "Căn cứ theo bản phối, nhóm và nguồn riêng",
+    "Lỗ hổng, phần loại hoặc thay và kết quả rà lại"
+  ],
+  "marker": "Mốc kiểm · nơi đầu ra mới vượt thông tin có trong bảng cũ",
+  "media": "none",
+  "required": [],
+  "limit": "Tự nghe thấy hoặc không thấy sample không xác minh điều kiện sử dụng. Khi còn nghi ngờ, ghi phần chưa đủ căn cứ.",
+  "recheck": "Mở một bản sao gói đã sửa, kiểm số tệp liên quan rồi dò lại từng đường tới đúng tài liệu.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Phát hiện phạm vi bỏ sót",
+      "levels": [
+        "Dùng một dấu cho mọi đầu ra",
+        "Biết nhóm tách là việc mới",
+        "Dò ra hàng thiếu và cập nhật cả tệp phụ",
+        "Phát hiện mẫu còn trong thư mục dự án dù mix đã thay"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Căn cứ theo hành động",
+      "levels": [
+        "Suy từ nhãn thư viện",
+        "Có nguồn thiếu mục đích",
+        "Nêu đúng phần biết, chưa biết và câu hỏi theo tệp",
+        "Lập lại quyết định khi đổi cách bàn giao"
+      ]
+    }
+  ],
+  "recall": "Thử yêu cầu thêm nhóm hiệu ứng riêng. Kiểm âm nào còn trong đuôi, so bảng với bản tổng và cập nhật phần chờ.",
+  "week": "Trên một gói khác, thêm đề nghị nhận stem trần và dự án chỉnh được. Tìm hàng thiếu, lập phương án dùng nguồn cá nhân rồi rà lại tệp liên quan.",
+  "onward": "R04.08 chuyển các đóng góp đã truy được thành credit có nguồn kiểm.",
+  "source": "Mẫu cá nhân hoặc nguồn có hồ sơ được phép rà. Không cần đăng nhập, tải hay chia sẻ tài liệu bên ngoài.",
+  "review": "Bài chẩn đoán việc sao chép trạng thái thiếu căn cứ. Không diễn giải pháp lý từ một tình huống minh họa.",
+  "version": 91
+}

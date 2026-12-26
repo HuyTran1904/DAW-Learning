@@ -1,0 +1,111 @@
+{
+  "id": "A03.02",
+  "problem": "Bạn muốn bè phụ ngả ra sau nhưng không muốn cả ban nhạc như hụt chân mỗi lần vào lại.",
+  "input": "Một mẫu trống tự làm với kick giữ mốc, bè phụ có bước xen kẽ và bass riêng. Lưu ba trạng thái thử.",
+  "alternative": "Nếu chưa thu bass, dùng bè trầm MIDI của mình. Chưa có WAV thì lưu các vị trí và thiết lập ở nháp trước.",
+  "minutes": [
+    6,
+    14,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.01",
+      "why": "Phân biệt nốt đứng ở đâu với lúc nghe thấy nhấn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.03",
+      "why": "Đếm khoảng dài ngắn trong mỗi cặp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng kéo núm Swing trên Channel Rack, kênh nào bạn muốn giữ thẳng và vì sao?",
+  "explain": "Lơi là cảm giác một vai tựa về sau trên một nền còn chắc. Swing tạo bất đều có chu kỳ trong cách chia. Dịch tay cho phép chọn ngoại lệ ngay trong cùng câu.",
+  "principles": [
+    "Trong Step Sequencer ở cấu hình bốn phách thông thường, nghe các bước chẵn trong cặp bước ngắn khi tăng Global Swing. Đừng quy cả hàng thành một độ trễ cố định.",
+    "Trong cài đặt kênh, Miscellaneous functions → Time → Swing quyết định kênh nhận bao nhiêu swing chung. Một trong hai mức bằng 0 thì kênh không nhận phần lắc ấy. Nốt đã dời tay vẫn ở vị trí đã sửa."
+  ],
+  "example": "Ở cuối câu, một cú phụ cần chờ giọng còn cú báo vòng cần đến đúng lúc. Nếu tăng swing chung khiến cả bass lung lay, thử tách mức hưởng của bass trước khi nắn thêm cú cuối.",
+  "exception": "Nguồn là đoạn audio đã có độ lắc bên trong. Chỉnh nhịp kích hoạt clip không viết lại khoảng cách giữa từng cú đã in.",
+  "steps": [
+    {
+      "action": "Chép pattern thành bản độc lập, ghi hai mức swing. Đặt swing chung về 0 trên bản dự án thử, nghe nền với bass rồi đánh dấu nhấn phải đứng yên.",
+      "check": "Gõ được mốc qua hai vòng.",
+      "undo": "Bỏ bè phụ để chắc chân trước khi thêm lại."
+    },
+    {
+      "action": "Đưa mức hưởng của kick và bass về 0, để bè phụ nhận swing, tăng từ từ. Nghe riêng bước xen rồi trả nền.",
+      "check": "Bước xen đổi quan hệ trong khi các mốc chính giữ chỗ.",
+      "undo": "Nếu không nghe, kiểm có bước chịu tác động và kênh có nhận swing không."
+    },
+    {
+      "action": "Xuất thử vùng đó. Trả swing chung về 0, dời bằng tay riêng nhóm phụ trong Piano roll, giữ cú báo vòng. Xuất cùng vùng và nghe lại với bass.",
+      "check": "Có hai cách lơi, ghi được chỗ chúng không thay nhau được.",
+      "undo": "Nếu cả hai giống nhau, thử dời riêng một cú đáp thay vì toàn hàng."
+    }
+  ],
+  "checkpoint": "Vì sao có thể nghe lơi gấp đôi dự tính khi bật lại swing ở bản sửa tay?",
+  "compare": "Cân mức hai WAV, nghe qua vòng nối, đổi thứ tự rồi so với bản thẳng. Dừng tăng khi phải đổi cách gõ chân để bám theo.",
+  "vary": "Thử đẩy câu đáp lên trước, giữ nguyên điểm rơi của kick. Kiểm chiều lơi có còn tác dụng ở câu hỏi.",
+  "problems": [
+    {
+      "sign": "Cả nền chùng xuống",
+      "test": "Tắt mức hưởng từng kênh một, kiểm xem bass có nhấn đúng bước bị tác động.",
+      "remedy": "Cô lập bè cần lơi rồi so đoạn có bass và không bass."
+    },
+    {
+      "sign": "Chỉ cú cuối nghe hai lần",
+      "test": "Tắt swing chung và kiểm nốt chồng ở hai pattern.",
+      "remedy": "Loại trùng trên bản sao hoặc hoàn tác lần dịch cuối, nghe liên tiếp hai vòng."
+    }
+  ],
+  "hints": [
+    "Chân đổi ở cú nào?",
+    "Kênh nào thực sự nhận swing chung?",
+    "So bước xen khi đưa riêng mức hưởng kênh đó về 0."
+  ],
+  "assignment": "Tạo độ lơi cho một câu của mình bằng hai phiên, một dùng swing chung có chọn kênh và một dịch thủ công. Tự chọn ngoại lệ, kiểm khi có bass và khi vắng bass rồi quyết định bản nào giữ được nhịp bước.",
+  "output": "Nộp hai WAV cùng vùng có bass, giữ bản thẳng và ghi thiết lập phục hồi hai phiên.",
+  "evidence": [
+    "Vai neo và mức hưởng từng kênh",
+    "Cú dịch tay, lý do và bước ngoại lệ",
+    "Kết quả tắt bass và nghe qua mép"
+  ],
+  "marker": "Mốc nghe · bước xen rõ nhất và lần kick trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "WAV cho so cảm giác. Không suy ngược giá trị swing hoặc vị trí nốt gốc từ bản tổng.",
+  "recheck": "Tắt màn hình lưới, gõ theo mỗi bản từ trước đoạn đổi và đếm chỗ phải lấy lại đà.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Cô lập cách tạo lơi",
+      "levels": [
+        "Dịch và bật swing cùng lúc chưa kiểm",
+        "Tắt được một nguồn tác động",
+        "So riêng hai cơ chế với cùng nền và phục hồi được",
+        "Giải thích được kênh không đổi ở pattern khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ chân khi bè đáp lùi",
+      "levels": [
+        "Chọn theo độ lệch lớn",
+        "Nghe lúc solo bè phụ",
+        "Bảo vệ ngoại lệ qua mép vòng có và không bass",
+        "Đổi vai đáp sang đẩy mà vẫn giữ mốc chung"
+      ]
+    }
+  ],
+  "recall": "Đổi kênh nhận swing trong một đoạn khác và đối chiếu với dịch tay tại câu đáp.",
+  "week": "Thử hai cơ chế ở đoạn có cả loop audio tự thu và trống MIDI. Chỉ ra phần đã in sẵn và giới hạn điều khiển.",
+  "onward": "Nếu cuối đoạn cứ chậm thêm, sang A03.03 kiểm độ trôi.",
+  "source": "Image-Line, Channel Rack & Step Sequencer, Global Swing và Channel Swing.",
+  "review": "Tự kiểm có vô tình cộng hai cách dịch hay không. Chọn bản thẳng khi cả hai bản làm mất chân.",
+  "version": 91
+}

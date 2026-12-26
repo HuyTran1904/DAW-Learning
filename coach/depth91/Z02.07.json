@@ -1,0 +1,107 @@
+{
+  "id": "Z02.07",
+  "problem": "Khi tắt một lớp trầm, bạn mất điểm gõ chân hay mất cảm giác nền? Hãy gọi tên vai trò theo điều thực sự nghe.",
+  "input": "Đoạn riêng có một tiếng gõ trầm và một lớp trầm giữ nốt, tách được hai kênh. Chọn đoạn ngắn dễ đếm.",
+  "alternative": "Chưa có cả bộ trống thì dùng hai nguồn sẵn có do bạn được phép dùng. Ghi lớp chưa thử, không cần tải mẫu hay có loa trầm.",
+  "minutes": [
+    6,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "Z02.06",
+      "why": "Đếm theo mốc độc lập với cú to.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.03",
+      "why": "Phân biệt cao độ và mức.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Sau khi tắt kick mà vẫn gõ đúng nhịp, kick có thừa không?",
+  "explain": "Chưa chắc. Bass, tiếng cao hoặc chính trí nhớ có thể giữ mạch trong lúc kick làm rõ lực ở một số chỗ. Thử bỏ nó cả khi các lớp gợi nhịp khác nghỉ.",
+  "principles": [
+    "Kick là trống trầm, thường có đầu gọn và thân thấp. Snare là trống có phần rè đặc trưng. Clap gợi nhiều cú vỗ sát nhau. Snare và clap có thể cùng tạo điểm đáp hoặc làm hai việc khác nhau. Hi-hat là tiếng chũm chọe, thường giúp nghe các phần nhỏ giữa phách.",
+    "Bass là bè trầm có thể gợi cao độ nền lẫn tiết tấu. Lead là bè bạn dễ theo thành câu chính. Không phải tiếng cao nhất luôn là lead hay tiếng thấp nhất luôn là bass. Nghe lớp nào dẫn chú ý đi qua câu và lớp nào làm chỗ dựa.",
+    "Vai trò có thể đổi theo đoạn. Để ý điều bị mất khi tắt một lớp, rồi nghe lại khi ghép. Tên tiếng chỉ giúp tìm nguồn ban đầu."
+  ],
+  "example": "Khi bỏ kick, chân vẫn đều nhưng cú đầu đoạn nhẹ hẳn. Bỏ bass thì vẫn gõ được mà mất hướng chuyển nền. Thử tắt thêm hi-hat khi chỉ còn kick để biết ai chia phách. Giữ kick vì lực điểm vào, không tăng nó để ép thành lớp giữ mọi nhịp.",
+  "exception": "Kick ngân có cao độ và bass ngắt ngắn có thể đổi vai. Đừng gán vai chỉ theo độ dài hoặc theo tên mẫu.",
+  "steps": [
+    {
+      "action": "Chọn vùng hai ô đã biết đầu. Trong Channel Rack hoặc Mixer xác định đúng hàng kick và bass bằng cách nghe từng lớp. Trả cả hai, gõ theo khi chưa tắt.",
+      "check": "Chỉ được cú đầu và nơi âm trầm ngân hoặc đổi hướng.",
+      "undo": "Nếu tắt một hàng mất cả hai, đang thao tác ở nhóm chung. Quay về từng nguồn."
+    },
+    {
+      "action": "Tắt riêng kick rồi trả lại. Lặp với bass. Nếu có lớp cao, thử bỏ tiếng chia nhỏ hoặc tiếng đáp. Cuối cùng tắt lead rồi bật lại.",
+      "check": "Ghi lần nào gõ khó hơn, lần nào mất nền, lần nào không còn câu để theo.",
+      "undo": "Nếu chỉ thấy nhỏ hơn, nghe cùng vùng ở mức cố định, nhẩm lại vai từng lớp trước khi bỏ."
+    }
+  ],
+  "checkpoint": "Nếu kick và bass đều tắt mà vẫn đếm dễ, thử bỏ click. Tìm lớp thật sự cung cấp mốc thay vì đoán.",
+  "compare": "Mỗi lần đổi một lớp rồi phục hồi, không bù tự động bằng tăng tổng. Kiểm một đoạn khác trước khi kết luận lớp nào có thể bỏ.",
+  "vary": "Chọn trầm ngắn và tiếng gõ ngân thay cặp trước. Dự đoán lại lớp nào giữ mạch khi đổi đuôi.",
+  "problems": [
+    {
+      "sign": "Hai lớp trầm khó tách",
+      "test": "Nghe riêng phần đầu và phần sau cú. So khi chỉ có nguồn mang nốt.",
+      "remedy": "Nếu loa không tái hiện đáy, ghi chưa rõ phần thấp và theo đầu tiếng. Không vặn lớn để tìm trầm."
+    },
+    {
+      "sign": "Bỏ lớp nào cũng không khác",
+      "test": "Kiểm thao tác có đúng kênh và click có giúp đếm thay không.",
+      "remedy": "Tắt click, chọn đoạn thưa, kiểm đồng hồ kênh khi mute. Nếu vẫn khó nhận, ghi hai vai có thể trùng."
+    },
+    {
+      "sign": "Không biết đâu là lead",
+      "test": "Nhẩm câu còn nhớ sau khi dừng rồi thử tắt ứng viên.",
+      "remedy": "Nghe cả đoạn lại. Nếu trọng tâm đổi giữa chừng, chia mốc thay vì ép một nhãn."
+    }
+  ],
+  "hints": [
+    "Bạn mất lực, mất phách hay mất hướng nốt?",
+    "Tắt click rồi thử gõ theo khi chỉ nghe một lớp.",
+    "Trả hết các lớp. Bỏ kick một vòng rồi trả, bỏ bass vòng sau và ghi riêng điều mất ở mỗi lần."
+  ],
+  "assignment": "Trên một đoạn của bạn, chứng minh hai lớp trầm giữ vai gì. Chọn một chỗ có thể bớt lớp và một chỗ nên giữ bằng phép tắt thử.",
+  "output": "Lập ghi chú thứ tự tắt, vai trò từng lớp đã có và giới hạn của hệ nghe.",
+  "evidence": [
+    "Điều mất khi bỏ kick, khi bỏ bass và mốc nào còn giữ được phách"
+  ],
+  "marker": "Mốc nghe · đầu cú, phần ngân hoặc điểm đổi vai",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ không phân tách nhạc cụ trong bản tổng. Phải thử bằng kênh riêng trong dự án.",
+  "recheck": "Đếm khi click tắt, lần lượt bỏ một nguồn rồi kiểm lại đoạn có ít lớp hơn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận vai",
+      "levels": [
+        "Chỉ đọc tên kênh",
+        "Tả được lớp khi nghe riêng",
+        "Tách lực, nhịp và nền bằng tắt luân phiên",
+        "Giải thích lúc đổi vai ở đoạn khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ hay bỏ",
+      "levels": [
+        "Mặc định giữ mọi lớp",
+        "Bỏ theo gợi ý",
+        "Dẫn mốc cần giữ và mốc có thể bỏ",
+        "Bảo vệ quyết định mới khi đổi độ ngân"
+      ]
+    }
+  ],
+  "recall": "Với cặp có đuôi đảo ngược, tìm lớp gợi cao độ và lớp giữ điểm vào. Tự kiểm khi cả hai cùng phát.",
+  "week": "Đoạn mới thiếu kick ở đầu, giọng vào trước. Thử để hi-hat hoặc bass giữ mạch. Chọn cách giúp người nghe theo câu mà không thêm lớp.",
+  "onward": "Lấy cú có đầu rõ nhất làm mốc kiểm vị trí ở Z02.08.",
+  "source": "Bài tập nghe phân vai trên dữ liệu tự chọn. Thao tác kênh theo Image-Line · Channel Rack và Mixer.",
+  "review": "Tắt kick mà vẫn gõ được không có nghĩa nó thừa. Kiểm đoạn thưa, tách lực khỏi vai giữ nhịp trước khi quyết định.",
+  "version": 91
+}

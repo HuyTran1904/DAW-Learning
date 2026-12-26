@@ -1,0 +1,112 @@
+{
+  "id": "I06.03",
+  "problem": "Cú đầu nghe ổn nhưng cú thứ hai như bị hút xuống. Sau một khoảng nghỉ dài thì lỗi biến mất. Hãy kiểm đường mức trở về giữa các cú.",
+  "input": "Một nhóm tiếng lặp có đoạn đều, đoạn sát và một khoảng nghỉ dài. Dùng bộ nén đã có thể nhìn thấy đường giảm mức.",
+  "alternative": "Không có trống riêng thì dùng tiếng đàn gảy hoặc lời đọc nhấn đều. Nếu chỉ vẽ đường mức tay, ghi chưa đo hồi tự động.",
+  "minutes": [
+    4,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.02",
+      "why": "Tạo được giảm mức ở cú mạnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.03",
+      "why": "Nhận ra đuôi vốn có của nguồn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu khoảng giữa hai cú dài đúng bằng số mili giây trên nút Release, mức đã chắc trở lại hoàn toàn chưa?",
+  "explain": "Còn tùy lúc tín hiệu giảm đủ để bắt đầu nhả, đường hồi của bộ nén và mức nền còn duy trì. Khoảng cách giữa đầu hai cú không phải toàn bộ thời gian được nhả.",
+  "principles": [
+    "Release chi phối tốc độ bộ nén trả lại mức khi nhu cầu giảm bớt. Nhả dài có thể kéo tác động sang cú mới. Nhả quá nhanh dễ làm phần đuôi, hơi hoặc nền trồi lên bất ngờ.",
+    "Đọc đường giảm tại ba nơi. Tìm lúc giảm sâu nhất, lúc bắt đầu trả và phần giảm còn lại ngay trước cú sau. So với cảm giác tay gõ theo nhịp, không chỉ đợi đồng hồ về không."
+  ],
+  "example": "Sau cú dài, cú kế cách gần nghe nhỏ hơn cùng cú sau khoảng trống. Rút REL vừa phải, nghe lại cùng mức. Nếu cú kế có lực mà đuôi trước không bật lên, ưu tiên thời gian ngắn hơn.",
+  "exception": "Nền muốn nhún chậm theo câu có thể cần một phần giảm còn lại giữa hai cú. Ép nhả xong mọi lần sẽ làm đuôi trồi và nhịp vội.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu một cặp sát và một cặp có nghỉ. Tắt nén, nghe xem cú sau có vốn nhỏ hơn. Bật lại từ trước cú đầu.",
+      "check": "Tách được chênh do cách chơi khỏi chênh xuất hiện sau nén.",
+      "undo": "Nếu hai cú gốc không tương đương, dùng cùng một clip tự có lặp ở hai khoảng trên bản sao."
+    },
+    {
+      "action": "Trong Fruity Limiter trang COMP giữ THRESH, RATIO, ATT và SUSTAIN cố định. So hai vị trí REL, quan sát đường mức ngay trước cú sau.",
+      "check": "Ghi được vị trí còn giảm và tiếng nền trồi lên nếu có.",
+      "undo": "Nếu đường không nhả ở cả hai, kiểm có âm kéo dài liên tục trên ngưỡng hoặc thời gian giữ đang can thiệp."
+    },
+    {
+      "action": "Bù độ lớn khi nghe từng phiên. Phát từ đoạn đều qua chỗ đổi mật độ, gõ theo nhịp trong cả bản.",
+      "check": "Biết lựa chọn nào giữ cú kế và hơi thở mong muốn.",
+      "undo": "Nếu nhả ngắn làm đuôi rung khó chịu, tăng lại từ từ hoặc giảm lượng nén rồi thử lại cả cặp."
+    }
+  ],
+  "checkpoint": "Khi cú sau đã đủ lực nhưng khoảng trống phồng lên, cần đánh giá thêm phần nào của chu kỳ?",
+  "compare": "Đảo thứ tự nghe hai thời gian nhả với cùng đoạn dẫn. Dừng khi chuyển động đúng ý cả ở lúc sát lẫn lúc thưa, không buộc đường giảm luôn chạm không.",
+  "vary": "Tạo cảm giác nhún trên riêng nền rồi kiểm một giọng không thuộc nhóm có bị cuốn theo ở đường tổng không.",
+  "problems": [
+    {
+      "sign": "Cú sau vẫn hụt khi nhả ngắn",
+      "test": "So tắt nén và quan sát đường giảm ngay trước cú.",
+      "remedy": "Nếu đã hết giảm, kiểm chính cú thứ hai và tốc độ nén đi vào thay vì rút REL tiếp."
+    },
+    {
+      "sign": "Đuôi hoặc nền thở quá rõ",
+      "test": "Nghe lúc đường mức đang đi lên, so tín hiệu chưa nén.",
+      "remedy": "Kéo dài nhả vừa đủ hoặc giảm độ sâu, kiểm tiếp đoạn nhanh nhất."
+    },
+    {
+      "sign": "Đổi REL khó nhận ra",
+      "test": "Thử cặp có khoảng trống đủ cho nguồn rơi dưới ngưỡng.",
+      "remedy": "Nếu không có lúc nhả rõ, đổi đoạn thử trước khi kết luận nút vô dụng."
+    }
+  ],
+  "hints": [
+    "Cú nào chỉ nhỏ khi có cú mạnh trước nó?",
+    "So cùng cú sau im lặng và sau đuôi dài.",
+    "Giữ các nút khác, rút REL một lượt rồi nghe cả khe giữa hai cú."
+  ],
+  "assignment": "Tìm hai khoảng cách khác nhau trong một nguồn. Quyết định mức hồi nào hỗ trợ nhịp, chỉ ra dấu còn giảm trước cú kế và cái giá trên phần đuôi.",
+  "output": "Giữ hai phiên có ghi REL và mốc vào để người khác phát lại từ cùng điểm.",
+  "evidence": [
+    "Khoảng sát, khoảng nghỉ và chỗ đường mức bắt đầu trả",
+    "Hai thời gian nhả, ảnh hưởng lên cú sau và nền"
+  ],
+  "marker": "Mốc nghe · từ trước cú kích qua khoảng trống tới cú kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Số trên nút không phải cam kết thời điểm hết giảm. Dạng hiển thị thay đổi theo plugin.",
+  "recheck": "Phát lại không lặp vòng từ trước đoạn nhanh, ghi mức còn giảm rồi kiểm sau khoảng nghỉ dài ở cùng thiết lập.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc đường hồi",
+      "levels": [
+        "Đồng nhất với khoảng cách cú",
+        "Biết khi đang giảm",
+        "Tìm lúc trả và mức còn trước cú kế",
+        "Phân biệt giữ mức, nguồn kéo dài và nhả chậm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe nhịp sau nén",
+      "levels": [
+        "Chỉ nghe cú đầu",
+        "Nghe được cú kế hụt",
+        "So cú kế lẫn đuôi ở hai mật độ",
+        "Dùng hồi chưa hết có chủ đích mà không kéo vai khác"
+      ]
+    }
+  ],
+  "recall": "Dùng câu có một âm ngân kéo qua nhịp tiếp. Xác định lúc bộ nén có thể nhả, so hai thời gian và kiểm đuôi sau khi ngắt hẳn.",
+  "week": "Thiết kế độ nhún cho lớp nền có lúc thưa và dày nhưng giữ giọng đều. Đối chiếu đường hồi của nền và kiểm khi cả hai cùng vào nhóm cuối.",
+  "onward": "Nếu đã hồi kịp mà đầu âm vẫn lép, chuyển sang tốc độ nén đi vào ở I06.04.",
+  "source": "Trang COMP của Fruity Limiter, đường giảm mức và hai khoảng thời gian vận động khác nhau.",
+  "review": "Không lấy phép chia theo tempo làm thời gian nhả đúng cho mọi tín hiệu.",
+  "version": 91
+}

@@ -1,0 +1,97 @@
+{
+  "id": "I04.04",
+  "problem": "Take thứ nhất hơi xước ở một chữ nhưng dẫn tới cuối rất thuyết phục. Take thứ hai đều hơn mà nghe xong lại không nhớ điều gì. Chọn lượt nào làm trục?",
+  "input": "Hai lượt hợp lệ của cùng đoạn có trước và sau câu trọng tâm, bản nền dùng chung và phiếu điều kiện.",
+  "alternative": "Nếu chỉ có hai bản lead cùng ý do bạn nhập, theo dấu nhấn và khoảng ngắt. Không đánh giá cách phát âm, hơi hoặc cảm xúc của người hát từ MIDI.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.03",
+      "why": "Biết điều gì thực sự khác giữa hai lượt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chọn chữ sạch nhất ở mỗi lượt có bảo đảm khi ghép sẽ kể chuyện liền mạch hơn không?",
+  "explain": "Không. Cách lấy hơi, cường độ nối sang từ sau và màu phòng có thể đi cùng một lượt. Ghép chữ riêng có thể mất mạch của cả ý.",
+  "principles": [
+    "Take trục là lượt giữ phần lớn câu chuyện và làm chuẩn khi cân nhắc thay một đoạn. Chọn bằng đường đi từ chuẩn bị, nhấn tới nhả. Lỗi cục bộ cần nêu mốc và hậu quả cụ thể.",
+    "Phân biệt nét diễn có thể giữ, khuyết điểm cản nội dung và lỗi kỹ thuật khó cứu. Chỉ sau khi có lựa chọn toàn đoạn mới phóng to xem chỗ cần xử lý."
+  ],
+  "example": "Lượt A hơi ráp ở cuối chữ nhưng vẫn hiểu và kéo tốt sang đáp. Lượt B đọc rõ chữ ấy nhưng đẩy mạnh từ đầu, tới cuối không còn thay đổi. Thử nghe cả hai cùng nền. Nếu A vẫn giữ ý và không bị méo phá chữ, chọn A làm trục, giữ B dự phòng.",
+  "exception": "Nếu chữ mất chính là thông tin quyết định nghĩa câu và không có đoạn thay phù hợp, ưu tiên lượt rõ nghĩa hơn có thể hợp lý dù đường nhấn ít bất ngờ.",
+  "steps": [
+    {
+      "action": "Trong Playlist cân hai lượt theo phần giọng chung, chỉ phát một lượt mỗi lần. Che hình, nghe trọn và ghi chỗ bắt đầu chú ý, đỉnh, chỗ buông cho từng lượt.",
+      "check": "Tự mô tả được lượt nào dẫn vào chữ trọng tâm tốt hơn và nhờ dấu nào.",
+      "undo": "Nếu bị mức to chi phối, nghe lại ở mức thấp hơn sau khi cân đầu ra từng lượt."
+    },
+    {
+      "action": "Bật cùng nền, đổi thứ tự. Chọn trục trước khi phóng to. Mở riêng chỗ chưa sạch, nghe thêm hơi vào và chữ kế để ước chi phí đổi.",
+      "check": "Có một lý do giữ nguyên hoặc một mốc cần sửa, xác định điều không được mất khi ghép.",
+      "undo": "Nếu lần chọn đảo chiều, tắt một lớp nghi che để xem khác do nền hay do chính lượt."
+    }
+  ],
+  "checkpoint": "Nếu sửa chữ chưa sạch, điều nào ở hai phía bạn cần giữ bằng mọi giá? Nếu chưa trả lời được, nghe lại nguyên cụm trước khi cắt.",
+  "compare": "So trọn hai lượt ngang mức cảm nhận, cùng bối cảnh. Ghi cả một chi tiết tốt của bản không chọn và lý do nó chưa đủ để đổi trục.",
+  "vary": "Thay nền dày bằng nền thưa hơn trên cùng hai lượt. Xem một cách kể nhỏ có còn bị che.",
+  "problems": [
+    {
+      "sign": "Chỉ chọn theo hình sóng",
+      "test": "Ẩn Playlist, ghi từ nào đọng sau lượt nghe trước khi xem đỉnh.",
+      "remedy": "Dùng mốc đó so lại hai bản, tránh dùng biên độ cao làm tiêu chí diễn."
+    },
+    {
+      "sign": "Không thấy khác về mạch",
+      "test": "Đánh dấu nhấn đầu, cuối hơi và khoảng tới đáp từng lượt.",
+      "remedy": "Nếu đều đáp ứng, chọn bản cần ít can thiệp hơn và nêu điều kiện có thể đổi quyết định."
+    }
+  ],
+  "hints": [
+    "Bạn có thể kể lại đường nhấn từ mở tới nhả bằng ba dấu nghe không?",
+    "Nghe hai lượt liền, không dừng ở chữ lỗi, rồi đảo lại khi thêm nền.",
+    "Đặt một dấu ở chữ cần nhớ và nghe từ hơi trước qua chữ sau, chọn lượt giữ ý tốt hơn trước khi xem sóng."
+  ],
+  "assignment": "Chọn một take trục cho cả đoạn, chỉ ra một ưu thế của lượt còn lại và một chỗ có thể giữ chưa hoàn hảo hoặc cần thay, kèm lý do.",
+  "output": "Lưu hai mã nguồn, phiếu nghe trước khi phóng to, lựa chọn trục và mốc dự phòng.",
+  "evidence": [
+    "Mạch nhấn từng lượt và điều thay đổi khi thêm nền",
+    "Mốc chưa sạch, cái giá nếu thay và ưu thế của bản kia"
+  ],
+  "marker": "Mốc nghe · từ phần chuẩn bị qua điểm đọng và lúc buông",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự thích một cách kể không phải phán quyết về năng lực người hát. Không suy từ hình dạng sóng ra cảm xúc.",
+  "recheck": "Đổi thứ tự nghe sau khi nghỉ, kiểm lại cả lượt với câu trước và sau, ghi nếu lựa chọn đổi.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo mạch cả lượt",
+      "levels": [
+        "Soi đỉnh sóng",
+        "Khoanh một chữ",
+        "Nêu ba dấu và tác dụng khi có nền",
+        "Nhận ra lựa chọn đảo vì che chứ không do lượt kém"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn trục và dự phòng",
+      "levels": [
+        "Chọn chữ rời",
+        "Chọn một lượt",
+        "Cân cái được và mất tại mốc cụ thể",
+        "Bảo vệ lựa chọn khác khi nghĩa câu bị đe dọa"
+      ]
+    }
+  ],
+  "recall": "Chọn trục trên đoạn kể nhẹ có một chỗ không đều, so với lượt chuẩn hơn khi giấu hình và khi có nền.",
+  "week": "Thay đổi mục đích nghe từ truyền rõ lời sang giữ mạch một đoạn xa dần. Chọn lại giữa hai lượt mới, ghi dấu khiến ưu tiên thay đổi.",
+  "onward": "Mang đúng trục và mốc dự phòng sang I04.05 để thử ghép rồi so với giữ cả câu.",
+  "source": "Phiếu nghe trọn hai take cùng ngữ cảnh và cùng mức phát, tách khỏi kiểm mép sóng.",
+  "review": "Chữ sạch nhất không mặc nhiên là lựa chọn cho cả câu. Đánh giá chi phí thay trên cả hai phía.",
+  "version": 91
+}

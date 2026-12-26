@@ -1,0 +1,7 @@
+# Nộp và sửa trên PC
+
+Mở /learn/song, nhập hồ sơ và tên bài, chọn Pop R&B, Trap hoặc Modern Pop ở chặng đầu. Mở bài 8 ô dành cho người mới. Mục tiêu tách khỏi tempo của dự án chính. Tải MIDI tự soạn 120 BPM, giữ 4/4 kênh 10 nốt 39. Nghe, nhập A, cho phép lưu độ lệch rồi mở lại, sửa trên bản sao và nộp B. Chuyển A/B để nghe lại ô của nốt lệch nhất trên A. Lưu B nếu muốn ôn. Đổi phiên học và áp dụng lại ở pattern khác. Có thể thu hồi và xóa riêng số đo theo đúng hồ sơ, bài, dòng nhạc và mục tiêu thẳng hoặc sau phách 50 ms.
+
+Phép đo Clap v1 dùng onset, không dùng đuôi sustain hoặc note-on velocity 0. Chỉ nhận tempo xác định từ đầu, đủ 16 nốt trong cửa sổ ±250 ms quanh từng mốc. Từ chối tempo thay đổi, khác nhịp hoặc kéo quá 8 ô. So cùng nốt trong phần được giao. Không xác nhận danh tính bản phối ngoài phần clap, cần giữ cùng bản và mốc 0 trước khi so. Cặp mẫu tổng hợp có kick đếm phách, sai số nghe tối đa nửa tick PPQ 480. WAV dùng ngưỡng 1% đỉnh, chỉ đo mức và mẫu đầu, sai số một sample với bước nhảy sạch, dễ sai khi có nhiễu. Không dùng stereo để chấm riêng clap.
+
+Số đo trong clap_v1 của sidecar songs.sqlite3, chỉ sau thao tác đồng ý, không ghi audio hoặc tên file, không tăng XP. Thử nộp lại và thu hồi ở tests/test_clap68.py và frontend/e2e/clap68.spec.ts. Tệp hỏng giữ A. Bộ thử PC là fixture. pilot39 --tally không có cặp thật. Cần 12 bài có đồng ý và kiểm lại ở buổi khác, ghi số hiểu, sửa và chuyển sang bài mới với mẫu số riêng. Hiện chưa ước lượng được hiệu quả.

@@ -1,0 +1,102 @@
+{
+  "id": "P02.05",
+  "problem": "Từng hàng trống nghe gọn nhưng ghép lại như ba người cùng giành lượt. Bạn muốn cú nào cùng nhấn và cú nào nên trả lời?",
+  "input": "Ba lớp của bạn gồm trống trầm, tiếng gõ giữa và tiếng gõ cao. Chuẩn bị cả bass nhưng để tắt lúc đầu.",
+  "alternative": "Dùng hai hàng nếu thiếu nguồn. Gõ tay thay hàng còn lại, ghi rõ chưa kiểm đuôi của lớp thay thế.",
+  "minutes": [
+    5,
+    14,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.05",
+      "why": "Nghe và rút từng hàng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.04",
+      "why": "Theo mạch qua thay đổi cách chia.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đẩy cả hàng đáp ra sau, cú nào đáng lẽ cần đứng chung với kick cũng bị thay đổi?",
+  "explain": "Mọi sự kiện được dịch đều mất quan hệ cũ. Cần chọn một cú đáp trên nền điểm hẹn đã xác định.",
+  "principles": [
+    "Pocket là cảm giác các lớp nằm ăn khớp quanh một mạch chung. Có thể có cú hơi trước hoặc sau phách mà khoảng cách lặp vẫn khiến bạn gõ được.",
+    "Cùng đánh dễ tạo khối nhưng cũng có thể che đầu nhau. Đan xen để lại khoảng đáp, miễn đuôi trước không lấp khe. Kiểm cả khi bass tham gia."
+  ],
+  "example": "Nghe đôi trầm và gõ giữa có điểm hẹn chắc. Thêm lớp cao lại nghe như hai nhát sát nhau. Trả đúng cú cao tại mốc chung, giữ cú đáp hơi muộn ở chỗ khác. Nếu vẫn gõ được mạch, không cần căn toàn hàng.",
+  "exception": "Cố ý tách hai đầu sát nhau có thể tạo một nhấn kép. Chỉ làm gọn khi nó kéo nhầm mạch chân so với mục tiêu.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack lần lượt ghép trầm với giữa, trầm với cao, giữa với cao. Chỉ chỗ cần gặp và chỗ cần đáp.",
+      "check": "Xác định cặp nhỏ nhất làm tay đổi mạch.",
+      "undo": "Nếu tắt hàng làm mất nhiều tiếng, kiểm đường nhóm rồi nghe từng nguồn riêng."
+    },
+    {
+      "action": "Trong Piano roll giữ nhấn chung, thử đưa riêng cú đáp hơi trước rồi hơi sau mốc tham chiếu trên hai bản. Thêm bass và phát qua ranh.",
+      "check": "Chân gặp lại cùng mốc ở cả hai. Nêu hướng kéo của từng bản.",
+      "undo": "Nếu chỉ một bên có đuôi chạm nốt kế, thử giảm độ dịch trước khi quy cho vị trí."
+    }
+  ],
+  "checkpoint": "Đặt cú đáp lên đúng vạch trên một bản thử. Mất điều gì khi tất cả đầu cùng khớp?",
+  "compare": "So hai hướng trong cả đoạn với cùng lực, độ dài, mức và tốc độ. Kiểm chỗ gặp lẫn chỗ đáp.",
+  "vary": "Để lớp cao giữ mạch còn hai lớp dưới đổi lượt. Kiểm khi bass ngừng.",
+  "problems": [
+    {
+      "sign": "Cặp nào cũng ổn nhưng cả nhóm rối",
+      "test": "Tắt cú có đuôi dài nhất ở chỗ trùng rồi bật lại, giữ các đầu khác.",
+      "remedy": "Thử đuôi gọn hơn, nghe lại ba hàng và bass trước khi giữ."
+    },
+    {
+      "sign": "Dịch mà không nghe rõ",
+      "test": "Chỉ giữ hàng mốc cùng hàng đáp, gõ tay theo khoảng cách giữa hai đầu.",
+      "remedy": "Thử hai vị trí dễ phân biệt trước rồi thu khoảng lại. Nếu mất khác biệt khi ghép, không khẳng định ai cũng nghe ra."
+    }
+  ],
+  "hints": [
+    "Cú nào phải cùng chạm, cú nào phải nhường?",
+    "Ghép từng cặp rồi ghi lúc tay bắt đầu vấp.",
+    "Cố định điểm chung, chỉ dịch cú đáp qua hai phía và nghe lại với bass."
+  ],
+  "assignment": "Tạo một chỗ nhấn chung và một chỗ đối đáp. So cú đáp trước và sau phách trong cả đoạn, chỉ quan hệ muốn giữ ngay khi nó lệch lưới.",
+  "output": "Hai nhánh thời điểm, bản đồ cặp gây vướng và lý do chọn pocket.",
+  "evidence": [
+    "Mốc gặp và cặp làm chân lệch khi ghép",
+    "Kết quả thử sớm, muộn và đúng vạch khi có bass"
+  ],
+  "marker": "Mốc nghe · điểm hẹn sau cú đáp",
+  "media": "optional",
+  "required": [],
+  "limit": "Độ lệch đầu nốt không đo hết cảm giác ăn khớp. Đuôi, chất tiếng và kinh nghiệm gõ đều có ảnh hưởng.",
+  "recheck": "Đổi thứ tự hai nhánh rồi rút và trả bass, gõ xuyên mốc chung.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách quan hệ",
+      "levels": [
+        "Chỉ nghe toàn bộ",
+        "Chỉ một nhấn",
+        "Tìm cặp và phân biệt nhấn chung với đáp",
+        "Gọi được lớp đổi vai khi rút bass"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ độ lơi",
+      "levels": [
+        "Căn cả nhóm",
+        "Dịch một cú",
+        "So hai hướng và bảo vệ điểm chung",
+        "Nhận ra khi đúng lưới làm mất đà"
+      ]
+    }
+  ],
+  "recall": "Dùng bộ gõ khác, giữ lớp cao làm chuẩn rồi thử cú trầm trước và sau mốc. Bảo vệ một quan hệ không trùng vạch.",
+  "week": "Ở đoạn chuyển mới, giao việc đáp cho lớp giữa rồi cho bass tiếp quản. Chỉ mốc cần cân lại khi đổi vai.",
+  "onward": "Đưa cách nghe cặp nhỏ nhất sang phép thử kick và bass tám ô ở P02.06.",
+  "source": "Nghe theo tổ hợp các hàng gõ và vị trí đầu nốt trên hai bản của học viên.",
+  "review": "Cả hàng lệch khác với một cú đáp lơi. Khóa chỗ gặp rồi so hai phía của một mốc.",
+  "version": 91
+}

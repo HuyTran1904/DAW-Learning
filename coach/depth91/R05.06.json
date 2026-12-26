@@ -1,0 +1,109 @@
+{
+  "id": "R05.06",
+  "problem": "Đang nghe EP ở mức dễ chịu, đến đầu bài thứ hai bạn muốn vặn nhỏ rồi lại muốn tăng khi giọng vào. Có cần hạ cả bài thứ hai không?",
+  "input": "Ba tác phẩm đã xuất theo thứ tự dự kiến. Chọn thời gian yên tĩnh đủ nghe hết. Cộng thêm thời lượng thực nếu bộ của bạn dài hơn khung tập.",
+  "alternative": "Một thiết bị quen thuộc là đủ cho lượt đầu. Nếu chưa thể nghe hết, lưu nháp với vùng đã nghe, không suy kết quả cho phần còn lại.",
+  "minutes": [
+    4,
+    18,
+    28
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.09",
+      "why": "Đối chiếu mức trong bối cảnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R05.05",
+      "why": "Loại ảnh hưởng khe nối.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R05.04",
+      "why": "Biết ý đồ từng lần chuyển.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ phần mở bài giữa sáng khác hẳn, cách nào giúp phân biệt lỗi tại một đoạn với bước nhảy kéo dài cả bài?",
+  "explain": "Giữ mức thiết bị giúp nhận ra lúc muốn tự bù. So phần có chức năng gần nhau qua nhiều bài và cả khoảnh khắc chuyển. Bắt đầu bằng thời điểm phản ứng, chưa vội kéo fader.",
+  "principles": [
+    "Ghi ba trục giọng hoặc vai dẫn, độ nặng của bass và độ sáng. Mỗi lần muốn đổi mức cần có vị trí và hướng muốn chỉnh. Nếu không có phản ứng, ghi một mốc đối chứng ổn định.",
+    "Mức tích hợp của cả bài có thể che sự chênh ở đầu bài. Dùng cùng vùng chức năng để đối chiếu và ghi rõ đo đoạn hay toàn tệp."
+  ],
+  "example": "Ví dụ tiếng gõ đầu bài giữa làm giật mình, nhưng lúc lời vào lại nhỏ vừa. Hạ cả bản khiến lời chìm. Trên nhánh khác giảm riêng điểm gõ và phát từ đuôi bài trước. Nếu đà chuyển còn nguyên và giọng không lùi, giữ sửa cục bộ.",
+  "exception": "Một cú thay đổi rõ có thể là cột mốc nghệ thuật. Nếu có chủ ý, không gây khó chịu và phần sau vẫn theo được, ghi lý do giữ tương phản.",
+  "steps": [
+    {
+      "action": "Trong Playlist xác nhận bản xuất và mức từng clip đã chốt. Nghe hết chuỗi một lần ở mức nhỏ dễ chịu, không chỉnh giữa bài. Đánh dấu thời gian bằng ghi chú ngoài phiên.",
+      "check": "Có ba mốc gồm trước và sau chuyển, kèm điều muốn làm hoặc dấu ổn định.",
+      "undo": "Nếu thấy khó chịu, dừng rồi chọn mức thấp hơn và làm lượt khác. Không cố nghe hết ở mức đó."
+    },
+    {
+      "action": "So điểm nghi vấn với một đoạn tương đương ở hai bài còn lại. Trên bản sao thử hạ cục bộ rồi thử thay cả bài riêng biệt. Phát lại cả cặp liền nhau.",
+      "check": "Xác định phần hưởng lợi và phần bị thiệt ở mỗi cách.",
+      "undo": "Nếu không nghe khác, kiểm có nạp đúng phiên và xem lại khoảng nghỉ trước tiếng đầu."
+    }
+  ],
+  "checkpoint": "Một bài có giọng vừa nhưng trầm lấn ở một đoạn cần kiểm thêm gì trước khi hạ toàn bản?",
+  "compare": "Ở lần kiểm sau giữ cùng thiết bị và thứ tự. Nếu dùng Đo mức trong sổ, chọn WAV đoạn của chính bạn, ghi biên và đối chiếu bằng tai. Chọn sửa, giữ hoặc hẹn nghe lại từng mốc.",
+  "vary": "Chuyển sang mức nghe nhỏ hơn cho cả lượt sau. Đối chiếu thay đổi nào mất tác dụng trước tiên.",
+  "problems": [
+    {
+      "sign": "Muốn vặn núm liên tục",
+      "test": "Đọc lại nhật ký xem yêu cầu tăng giảm có đảo chiều trong cùng bài không.",
+      "remedy": "Nếu có, khoanh đoạn chuyển thay vì kéo toàn bài. Nghe xuyên lại từ bản trước."
+    },
+    {
+      "sign": "Số đo không giải thích chói",
+      "test": "So cùng vị trí giọng, bật riêng lớp sáng trong phiên gốc.",
+      "remedy": "Thử xử lý đúng lớp, kiểm trong nền và ở mức nhỏ. Không kết luận từ độ lớn tích hợp."
+    }
+  ],
+  "hints": [
+    "Bạn muốn vặn núm lần đầu ở giây nào?",
+    "Sau khi giọng vào còn muốn đổi không?",
+    "So câu tương đương ở hai bài biên để tách màu âm khỏi mức tổng."
+  ],
+  "assignment": "Nghe xuyên ba tác phẩm ở một mức cố định. Ghi ba mốc về vai dẫn, bass và độ sáng, kể cả mốc ổn định nếu có. So thay đổi cục bộ với thay toàn bài trên bản thử, quyết định từng điểm.",
+  "output": "Lưu danh sách phiên, điều kiện, thời gian đã nghe và ba quyết định. Có thể ghi số đo đoạn WAV tại máy.",
+  "evidence": [
+    "Thứ tự, mức, thiết bị và thời lượng",
+    "Ba mốc, hướng muốn chỉnh và vai liên quan",
+    "Hai cách thử, kết quả nghe liền và quyết định"
+  ],
+  "marker": "Mốc nghe · phản ứng đầu tiên hoặc một chuyển đoạn không cần đổi mức",
+  "media": "optional",
+  "required": [],
+  "limit": "Một hệ phát chưa đại diện các nơi nghe khác. Số đo vùng không cho biết sự tương thích của cả EP.",
+  "recheck": "Sau nghỉ, nghe xuyên từ đầu không đọc phán đoán trước. Đối chiếu lần đầu muốn đổi mức và ghi cả khác biệt.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe dài ở điều kiện cố định",
+      "levels": [
+        "Chỉ so số đo",
+        "Có mốc nhưng đổi mức giữa bài",
+        "Đủ ba mốc bám ý đồ và điều kiện nghe",
+        "Phát hiện vấn đề phụ thuộc hệ phát hoặc mức"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khoanh độ lớn hay màu",
+      "levels": [
+        "Kéo cả bộ theo bài lớn nhất",
+        "Tìm một đoạn bất thường",
+        "So sửa cục bộ với toàn bài và thử lại chỗ nối",
+        "Giữ được tương phản có ý đồ khi xử lý điểm gây giật"
+      ]
+    }
+  ],
+  "recall": "Nghe bộ ba từ đầu ở mức nhỏ hơn. Ghi lại ba dấu và thử xem cần đổi quyết định cục bộ nào.",
+  "week": "Thử chuỗi đã biên tập lại trên thiết bị khác nếu có, hoặc ở buổi khác với mức cố định. Ghi ba mốc, đối chiếu hai cách sửa rồi giải thích thứ tự ưu tiên.",
+  "onward": "R05.07 gắn từng quyết định nghe xuyên với đúng bản trước và sau.",
+  "source": "Ba bản tự làm, mức cố định do bạn chọn. Ghi rõ nếu mới nghe một phần, không mượn kết quả từ bộ khác.",
+  "review": "Bảo vệ lựa chọn giữ tương phản. Không buộc người học tạo đủ ba lỗi khi nghe không thấy.",
+  "version": 91,
+  "measure": "levels"
+}

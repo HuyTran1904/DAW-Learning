@@ -1,0 +1,145 @@
+{
+  "id": "R02.10",
+  "problem": "Còn một giờ để có một phần diễn kể được ý và một bản dự phòng. Người diễn muốn giữ cách nhả cuối, người phối cần đủ chỗ cho câu đáp. Bạn tổ chức buổi thế nào để có thể dừng bất cứ lúc nào?",
+  "input": "Một đoạn có câu nối, nền và vật liệu được phép dùng. Đặt mục tiêu theo vai, thời điểm nghỉ, quyền thu, phạm vi sửa và nơi giữ bản riêng. Có thể chỉ dùng nguồn tự làm.",
+  "alternative": "Không có cộng tác thì tự diễn hoặc mô phỏng trên hai nhánh nhạc cụ. Đặt mục tiêu về độ ngân thay phát âm, ghi rõ không có người thật phản hồi. Không cần mic.",
+  "minutes": [
+    6,
+    20,
+    60
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.01",
+      "why": "Kiểm đồng thuận và cách dừng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.04",
+      "why": "Đề nghị từng thay đổi cụ thể.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.09",
+      "why": "Phục hồi từ biên bản.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu buổi phải dừng ngay sau lượt đầu, điều tối thiểu cần có để ngày sau vẫn tiếp tục đúng ý là gì?",
+  "explain": "Một phiên thành công để lại quyết định có thể kiểm lại và quyền lựa chọn cho người diễn. Chuẩn bị đường lui trước khi thử hướng mới giúp cả nhóm có thể từ chối một thay đổi mà không mất phần đã làm.",
+  "principles": [
+    "Chia phiên thành chuẩn bị, thử, nghe có nghỉ và tổng kết. Đổi việc theo mốc kiểm đường nghe, khả năng tìm lại nguồn và dấu hiệu cần dừng.",
+    "Mỗi lượt gắn với một câu mời, một dấu nghe và một mã. Phân biệt lượt mới với nhánh dựng. Chỉ ghi phản hồi có thực hoặc gắn nhãn mô phỏng.",
+    "Hai hướng cần đáng chọn bởi hai lý do. Chẳng hạn giữ hơi liền và nhường khoảng cho đối thoại. Người làm tự quyết định ưu tiên và điều đánh đổi."
+  ],
+  "example": "Trong buổi giả định, giữ cách kéo đuôi khiến câu đáp chồng lên. Một hướng chuyển đáp sang sau hơi, một hướng làm nền thưa ngay tại đó. Khi người diễn không muốn thử tiếp, người phối dừng phần thu, chỉ làm phần đã được phép và giữ cả bản gốc chờ xác nhận.",
+  "exception": "Nếu nguồn chỉ được nghe tại chỗ thì không đính kèm hay biên tập nó để đủ hai WAV. Chuyển sang đoạn riêng và đánh dấu phần mô phỏng, không tự đặt quyết định của người khác.",
+  "steps": [
+    {
+      "action": "Trước khi vào FL, viết phiếu mục tiêu, khung giờ, quyền và tín hiệu dừng. Mở phiên thử ở mức nhỏ, kiểm đường báo vào trên nguồn cá nhân với Record tắt.",
+      "check": "Biết ai có thể dừng, ai quyết định và đường nghe nào không đi vào bản giao.",
+      "undo": "Nếu thiếu xác nhận, chỉ làm với nguồn cá nhân và cập nhật hình thức tham gia."
+    },
+    {
+      "action": "Giữ một lượt nền tảng. Thử hai hướng theo hai lời mời riêng hoặc biên tập nhánh cá nhân. Trong Playlist gắn mã ngay sau mỗi lần, nghỉ trước khi chọn.",
+      "check": "Tìm lại được điểm nhả và câu đáp từng bản, ghi điều dự đoán sai.",
+      "undo": "Nếu trùng tên, truy lại nguồn ngay. Nếu có yêu cầu dừng, ngừng phần liên quan, không ép đủ lượt."
+    },
+    {
+      "action": "Nghe từ câu trước, chọn một bản tạm và một phương án có lý do khác. Xuất cùng vùng, ghi biên bản rồi đóng và mở lại bằng mã.",
+      "check": "Phục hồi đúng câu, nguồn và trạng thái còn hỏi, không nhầm phần tự nghe thành phản hồi thực.",
+      "undo": "Nếu không tìm lại được điểm chọn, rà hai ranh giới và nhãn nguồn trước khi chốt nhật ký."
+    }
+  ],
+  "checkpoint": "Khi câu đáp rõ hơn nhưng nét nhả đã khác, cần mở lại phần nào của thỏa thuận ban đầu?",
+  "compare": "Cân mức A/B. Nghe solo và trong nền, kiểm mốc ưu tiên cùng hệ quả ở câu sau. Nếu hai phép thử dẫn đến lựa chọn trái nhau, ghi câu cần hỏi và giữ hai hướng.",
+  "vary": "Giảm thời lượng buổi, giữ giờ nghỉ và phần tổng kết. Chọn thử nghiệm đầu tiên có giá trị ngay cả khi không có lượt sau.",
+  "problems": [
+    {
+      "sign": "Bản dự phòng không khác vai trò",
+      "test": "So hai bản khi chỉ nghe điểm nhả và câu trả lời.",
+      "remedy": "Nếu giống nhau, làm một lựa chọn khác ở nền bằng nguồn cá nhân, không yêu cầu diễn tiếp chỉ để đủ số."
+    },
+    {
+      "sign": "Phần ghi không thống nhất với biên bản",
+      "test": "Dò mã trong Playlist, vị trí trong nguồn và câu mời đi kèm.",
+      "remedy": "Để chờ dòng chưa chắc, đối chiếu bản trước rồi thử mở lại từ đầu."
+    },
+    {
+      "sign": "Ưu tiên đổi giữa chừng",
+      "test": "Tìm lần cuối mục tiêu cũ còn được áp dụng.",
+      "remedy": "Giữ nguyên lịch sử, thêm mốc đổi và rà lại những quyết định bị ảnh hưởng."
+    }
+  ],
+  "hints": [
+    "Cần giữ nét nào kể cả khi phải dừng sớm?",
+    "Bản nào cho thấy cách xử lý khác mà vẫn tôn trọng nét đó?",
+    "Giữ trọn phần diễn trên một nhánh và thử đặt lại câu đáp ở nhánh kia."
+  ],
+  "assignment": "Tổ chức một phiên có kế hoạch với nguồn cá nhân hoặc được phép. Tạo hai hướng giải quyết va chạm giữa nét nhả và câu đáp, ghi lời mời, giới hạn dừng, quyết định và cách khôi phục. Giao bản chọn cùng bản dự phòng, phân biệt tự diễn, mô phỏng và cộng tác thật.",
+  "output": "Hai WAV cùng đoạn được phép dùng, kế hoạch phiên, nhật ký và biên bản mở lại bằng mã. Chỉ ghi vai và nguồn cần thiết.",
+  "evidence": [
+    "Kế hoạch, giờ nghỉ, mục tiêu và cách dừng",
+    "Nguồn, quyền, nơi lưu và giới hạn chia sẻ",
+    "Cấu hình nghe, mã lượt và hai câu hướng dẫn",
+    "Dấu ở từng hướng và ý kiến theo nguồn",
+    "Bản chọn, dự phòng, điều còn chờ và phép mở lại"
+  ],
+  "marker": "Mốc nghe · chỗ ưu tiên của hai vai gặp nhau",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai đoạn nghe và biên bản tự khai không xác nhận sự đồng thuận, chất lượng giao tiếp hay quyền công bố.",
+  "recheck": "Ngày sau dùng phiếu tìm hai nhánh, nghe đúng điểm đổi và nhắc lại điều bạn chưa được quyết định thay người khác.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kế hoạch phiên khả thi",
+      "levels": [
+        "Chưa có nguồn xác định",
+        "Có lịch thiếu đường dừng",
+        "Kiểm nguồn, giờ, đường nghe và điều kiện dừng",
+        "Đổi kế hoạch khi phạm vi thu thay đổi"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Chỉ dẫn và phản hồi",
+      "levels": [
+        "Không phân biệt vai",
+        "Có lời mời chung",
+        "Hai yêu cầu nghe được và ý kiến ghi đúng nguồn",
+        "Thay cách hướng dẫn khi ý định đổi mà không gán lời"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách xử lý nét diễn",
+      "levels": [
+        "Chỉ một bản có lý do",
+        "Nêu được nét cần giữ",
+        "Thử hai hướng, bảo vệ lựa chọn ở cả câu đáp",
+        "Đổi ưu tiên có thể chọn lại bằng cùng căn cứ"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tiếp tục sau phiên",
+      "levels": [
+        "Không có mã",
+        "Tìm lại bằng trí nhớ",
+        "Mở đúng hai bản và nhận ra việc chờ",
+        "Sửa được liên kết sai mà giữ lịch sử"
+      ]
+    }
+  ],
+  "recall": "Tự điều hành phiên ngắn có một thay đổi về cách vào đầu câu. Dùng hai nhánh cá nhân và ghi lại kế hoạch, chỉ dẫn, quyền, lựa chọn cùng phép mở.",
+  "week": "Làm phiên mới với nửa thời gian. Sau lượt đầu đổi ưu tiên từ liền hơi sang rõ điểm ngắt, giữ nhật ký cả hai mục tiêu và giao hai hướng có thể mở lại.",
+  "onward": "R03.01 dùng đúng nguồn phản hồi trong biên bản để đặt giả thuyết trước khi sửa.",
+  "source": "Nguồn cá nhân hoặc phần được phép dùng trong phạm vi này. Không yêu cầu thu hay đăng tải thông tin cá nhân.",
+  "review": "Đề vẫn thực hiện đầy đủ bằng mô phỏng và chừa riêng đánh giá giao tiếp thực tế cho người tham gia.",
+  "version": 91,
+  "participation": true
+}

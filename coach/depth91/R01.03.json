@@ -1,0 +1,103 @@
+{
+  "id": "R01.03",
+  "problem": "Demo vừa tầm ở đoạn mở nhưng người hát phải lặp đỉnh cao nhiều lần cuối bài. Cần chốt điều gì trước khi thu bè và khóa nền?",
+  "input": "Đường hát do bạn viết còn sửa được trong Piano roll. Có khoảng hát thoải mái do người hát cung cấp hoặc ghi giả định rõ hai giới hạn để tập.",
+  "alternative": "Không có nghệ sĩ thì làm trên bản phím, giả định vùng thử hẹp hơn phạm vi giai điệu một chút. Không cần hát thử ngoài vùng thoải mái.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.07",
+      "why": "Xét cả độ dài và số lần chạm vùng biên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.08",
+      "why": "Rà bè sau khi dịch tông.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu dịch cả bài xuống để vừa nốt cao nhất, chỗ nào có thể mất độ rõ đầu tiên?",
+  "explain": "Dịch tông giữ khoảng cách giữa các nốt khi mọi nốt cùng dịch một lượng. Nó dời cả đáy xuống. Nếu đường hát rộng hơn vùng giả định, chỉ đổi tông sẽ không giải quyết được hai đầu.",
+  "principles": [
+    "Phân biệt biên cao thấp với vùng phải ở lại lâu. Ghi cả độ dài và số lần lặp, nhất là sau khoảng ít nghỉ.",
+    "Dùng cùng cách gọi quãng tám trong suốt phiếu. Nếu hai phần mềm ghi tên khác nhau, đối chiếu cùng phím vang trước khi ra quyết định."
+  ],
+  "example": "Ví dụ mô phỏng, câu cao vượt vùng dự kiến một nửa cung và câu thấp đang sát đáy. Dịch xuống một nửa cung giúp đỉnh nhưng đẩy đáy ra ngoài. Người phối giữ nguyên bản cũ và đề nghị thử đổi riêng hình dáng câu cao trước khi thu.",
+  "exception": "Một nốt ngoài vùng dự kiến không tự động là lỗi. Người thể hiện có thể muốn đổi cách xử lý ở đúng điểm ấy và cần trực tiếp xác nhận.",
+  "steps": [
+    {
+      "action": "Mở Piano roll của lead, tìm đáy, đỉnh và một câu giữ lâu hoặc lặp nhiều. Đặt ba mốc trên Playlist. Ghi cao độ và bối cảnh sau nhịp thở nào.",
+      "check": "Tìm lại được ba chỗ khác nhau trong cả bài.",
+      "undo": "Nếu đỉnh thuộc bè chứ không phải người chính, solo đúng kênh và lập bảng riêng."
+    },
+    {
+      "action": "Lưu nhánh thử hạ tông. Chọn toàn bộ nốt từng phần có cao độ liên quan, dịch cùng số nửa cung. Nghe ở ba mốc và kiểm cả nguồn âm thanh chưa dịch.",
+      "check": "Mỗi mốc có dự đoán mới, kể cả đáy. Biết phần nào phải thu lại.",
+      "undo": "Nếu nhiều đoạn dùng chung pattern, kiểm tên và cao độ trước khi dịch để tránh dịch hai lần."
+    }
+  ],
+  "checkpoint": "Khi cả hai biên đều nằm trong vùng mà đỉnh kéo dài vẫn chưa được thử, phần nào còn phải hỏi?",
+  "compare": "Đặt bảng ba mốc của gốc và nhánh hạ cạnh nhau. Đánh dấu ngoài vùng, gần biên và cần người hát thử. Giữ bản tạm có thể đảo cho tới khi có phản hồi.",
+  "vary": "Đổi giả định sang người có đáy cao hơn. Dự đoán khi nào nên viết lại một câu thay vì đổi cả tông.",
+  "problems": [
+    {
+      "sign": "Nghe có chỗ lạc dù lead đúng",
+      "test": "Tắt lần lượt bè và clip đã thu. Rà chênh lệch ở đúng ba mốc.",
+      "remedy": "Lập danh sách nguồn chưa dịch hoặc đã dịch hai lần, sửa bản phụ và kiểm cả đoạn."
+    },
+    {
+      "sign": "Nghe đàn vẫn ổn nên định khóa giọng",
+      "test": "Kiểm có ghi nhận thực của người thể hiện tại câu dài chưa.",
+      "remedy": "Để trạng thái chờ, giữ MIDI và ghi câu hỏi về độ bền khi lặp."
+    }
+  ],
+  "hints": [
+    "Đáy còn dư bao nhiêu?",
+    "Mốc nào đòi hỏi lâu nhất dù không cao nhất?",
+    "Đặt hai đầu sau khi dịch lên cùng thước rồi nhìn phần vượt ra."
+  ],
+  "assignment": "Lập phiếu chọn tông tạm cho một bài riêng. Đánh dấu ba điểm người hát cần thử, so gốc với một hướng hạ, quyết định phần được làm trước và phần chờ.",
+  "output": "Lưu hai nhánh sửa được và bảng ba mốc, ghi nguồn giới hạn hoặc mô phỏng.",
+  "evidence": [
+    "Vùng dự kiến và nguồn",
+    "Đáy, đỉnh, câu bền trước và sau dịch",
+    "Quyết định tạm, câu hỏi và nguồn phải thay"
+  ],
+  "marker": "Mốc kiểm · vị trí ba đoạn cần người thể hiện thử",
+  "media": "none",
+  "required": [],
+  "limit": "Piano roll cho biết nốt đã viết. Nó không đo sự thoải mái, kỹ thuật hay sức bền người hát.",
+  "recheck": "Mở lại nhánh gốc, kiểm ba phím rồi chuyển bản hạ và xác nhận số nửa cung tại từng vị trí.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Bản đồ ba điểm",
+      "levels": [
+        "Chỉ nêu tông",
+        "Có đáy và đỉnh",
+        "Đủ câu dài, hai biên và đối chiếu nhánh hạ",
+        "Tìm ra trường hợp đổi tông không thể giải quyết"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giới hạn cam kết thu",
+      "levels": [
+        "Tự duyệt thay người hát",
+        "Nêu tông tạm",
+        "Chỉ rõ việc chờ, việc tiếp tục và vật liệu cần giữ",
+        "Đổi người hát vẫn lập lại được chi phí sửa"
+      ]
+    }
+  ],
+  "recall": "Kiểm một đoạn có đỉnh ngắn nhưng lặp liên tục. Thử hạ và ghi ba mốc cần xác nhận ở lượt hát cuối.",
+  "week": "Nhận đề mô phỏng đổi ca sĩ khi đã có bè. Lập lại bảng vùng, so nhánh hạ và thống kê phần phải lập trình hay thu lại.",
+  "onward": "R01.04 xác định những bản sẽ phải xuất lại nếu tông tạm đổi.",
+  "source": "Nốt tự viết và giới hạn tự đặt có nhãn mô phỏng hoặc thông tin được phép ghi của người hát.",
+  "review": "Không biến phạm vi trên đàn thành xác nhận của ca sĩ. Bài mới yêu cầu quyết định hạng mục có thể làm trước.",
+  "version": 91
+}

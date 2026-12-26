@@ -1,0 +1,131 @@
+{
+  "id": "R04.10",
+  "problem": "Mở được gói thử trên máy cũ, nhưng nó vẫn lấy vài âm từ kho gốc. Nếu chỉ còn thư mục bạn định giao, còn nghe và sửa được phần nào?",
+  "input": "Dự án cá nhân, WAV stereo tham chiếu, ít nhất hai nhóm có chung mốc, bảng kê, tình trạng nguồn và ghi công. Dành chỗ cho hai bản sao ở hai vị trí riêng.",
+  "alternative": "Không đủ chỗ cho cả dự án thì tập trên đoạn ngắn với hai lớp cá nhân. Nếu chỉ có stem và bản tổng, kiểm ráp và ghi chưa kiểm phần chỉnh trong FLP.",
+  "minutes": [
+    5,
+    15,
+    30
+  ],
+  "prerequisites": [
+    {
+      "id": "R04.01",
+      "why": "Phân biệt gói nghe với gói chỉnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.07",
+      "why": "Rà từng nguồn trước khi đưa vào.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.09",
+      "why": "Đối soát tên và vai thật.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tại sao mở thành công một FLP sau khi sao chép chưa chứng minh bạn đã mang đủ vật liệu?",
+  "explain": "Máy đang dùng có thể tìm thấy plugin và nguồn ngoài gói. Thử phục hồi cần kiểm đường tệp thực, khả năng tái tạo tín hiệu và việc người nhận định làm sau khi mở.",
+  "principles": [
+    "Định nghĩa đích kiểm trước. Nghe bản tổng, ráp nhóm và sửa từ dự án là ba mức khác nhau. Dừng kết luận ở mức đã thử.",
+    "Sao sang vị trí mới giúp phát hiện phụ thuộc đường dẫn. Nếu cả hai vị trí cùng truy cập được nguồn chính, phải đọc đường thực và ghi phần chưa cô lập được."
+  ],
+  "example": "Trong ví dụ, gói đầu thiếu nhóm vang. FLP vẫn phát đủ do tìm về thư mục cũ. Ráp riêng từ thư mục mới thì đuôi mất. Sau khi bổ sung nhóm được phép, đuôi trở lại. Khả năng mở plugin trên máy khác vẫn chưa thử.",
+  "exception": "Nếu chỉ thỏa thuận giao bản stereo, thiếu plugin trong thư mục không phải lỗi giao. Ghi giới hạn và dùng gói diễn tập riêng để học phần khôi phục sâu hơn.",
+  "steps": [
+    {
+      "action": "Viết mục tiêu, mã tệp và ba dấu ở đầu, giữa, cuối. Tạo bản sao thử thứ nhất bằng cách chỉ sao những phần đã rõ phạm vi. Cố ý để thiếu một phụ thuộc của chính bạn. Không đổi tên hoặc xóa nguồn chính.",
+      "check": "Bảng kê độc lập cho biết thứ đáng lẽ có và phần chưa được đưa vào.",
+      "undo": "Nếu không thể sao nguồn ngoài, dùng bản in cá nhân được phép và ghi rõ phần không thể chỉnh."
+    },
+    {
+      "action": "So thư mục với bảng kê trong sổ hoặc theo hai cột. Mở phiên trống, nhập duy nhất các nhóm từ bản thử vào cùng vạch, so với stereo. Kiểm FLP riêng và đọc vị trí nguồn đang dùng.",
+      "check": "Xác định lỗi nghe hoặc đường dẫn trỏ ra ngoài kể cả khi FL vẫn phát.",
+      "undo": "Nếu không nghe lệch, solo vai bị thiếu và kiểm đường thực. Không đụng thư viện để ép phát sinh lỗi."
+    },
+    {
+      "action": "Tạo bản đã sửa ở vị trí thứ hai, chọn lại thư mục để đối chiếu. Đóng phiên thử và mở từ đường mới. Lặp kiểm ba mốc, thử sửa một vai trên nhánh tạm rồi quay về bản đã lưu.",
+      "check": "Có kết quả trước sau theo từng mức nghe, ráp và chỉnh. Bản gốc vẫn mở được.",
+      "undo": "Nếu thiếu plugin, dùng WAV đối chiếu để kiểm phần nghe, ghi chính xác việc chưa phục hồi và nguyên nhân."
+    }
+  ],
+  "checkpoint": "Nếu phiên trống ráp đủ nhưng FLP vẫn trỏ ổ cũ, bạn có thể tuyên bố đạt phần nào?",
+  "compare": "So tại cùng mức từ đầu im qua đoạn dày đến hết đuôi. Kiểm chỗ người nhận cần thay, định dạng, nguồn, ghi công và đường dẫn. Ghi trạng thái từng phần thay vì một dấu chung.",
+  "vary": "Đổi đích thành gói chỉ để chỉnh cân bằng nhóm. Bỏ giả định có dự án gốc, lập lại danh sách và phép thử.",
+  "problems": [
+    {
+      "sign": "Máy báo đủ nhưng đường trỏ ra ngoài",
+      "test": "So mã vị trí thực từng clip trong phiên vừa mở với thư mục thứ hai.",
+      "remedy": "Đóng gói lại nguồn được phép, liên kết bản sao và thử mở lại. Nếu chưa rõ quyền thì giữ phần đó ngoài gói và ghi bị chặn."
+    },
+    {
+      "sign": "Ráp đúng đầu nhưng đuôi khác",
+      "test": "So nhóm vang riêng, khoảng im cuối và chuỗi tổng với tham chiếu.",
+      "remedy": "Bổ sung phần thiếu hoặc bỏ đường đếm đôi. Nếu do nén chung, ghi giới hạn ráp và kèm tổng đối chiếu."
+    },
+    {
+      "sign": "Đúng âm nhưng không sửa được",
+      "test": "Tìm nguồn nốt và trạng thái plugin theo bảng.",
+      "remedy": "Tách bản in nghe được khỏi phần chỉnh còn thiếu. Chưa có nguồn thì ghi giới hạn rõ."
+    }
+  ],
+  "hints": [
+    "Người nhận cần nghe hay còn cần chỉnh?",
+    "Nguồn nào thực sự đang được đọc từ vị trí khác?",
+    "Bắt đầu từ phiên trống và chỉ lấy nhóm trong bản sao, nghe đoạn có vai bị thiếu."
+  ],
+  "assignment": "Tạo gói thử có một lỗi phục hồi có chủ ý. Phát hiện và sửa trên bản sao, đặt gói đã sửa ở vị trí khác. Thử mở độc lập, kiểm ba mốc, nguồn và khả năng chỉnh một vai. Ghi cả phần chưa kiểm được.",
+  "output": "Lưu bảng kê, lỗi và biên bản hai lần mở bằng mã vị trí. Không gửi gói lên mạng. Chỉ tự kiểm phần có bằng chứng.",
+  "evidence": [
+    "Mục đích, bản giao, nguồn và credit",
+    "Hai mã vị trí cùng lỗi đã đặt",
+    "Đường thực, cách phát hiện và thao tác sửa",
+    "Đầu giữa cuối trước sau khi ráp",
+    "Phần nghe được, sửa được và phần chờ"
+  ],
+  "marker": "Mốc kiểm · một phụ thuộc trong bản sao thứ hai và thao tác mở lại",
+  "media": "none",
+  "required": [],
+  "limit": "Thử trên cùng máy không loại trừ mọi phụ thuộc cài sẵn và không xác nhận quyền nguồn hay tương thích máy khác.",
+  "recheck": "Khởi động lại phiên FL khi đã lưu, mở bằng vị trí thứ hai, so với WAV và kiểm lại đường thật của vai từng lỗi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phục hồi từ thư mục khác",
+      "levels": [
+        "Chỉ mở từ danh sách cũ",
+        "Có bản sao chưa rà đường",
+        "Mở vị trí mới, ráp cùng gốc và đối chiếu ba mốc",
+        "Thử được khi chỉ còn nhóm và tổng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khắc phục phụ thuộc",
+      "levels": [
+        "Không có lỗi kiểm chứng",
+        "Thấy thiếu nhưng chưa dò nguyên nhân",
+        "Có trước sau, sửa đúng nguồn và xác minh",
+        "Phát hiện lỗi bị thư viện cũ che mất"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Kết luận bàn giao",
+      "levels": [
+        "Ghi đạt tất cả",
+        "Chỉ nêu mở được",
+        "Tách mức nghe, ráp, chỉnh, quyền và điều còn thiếu",
+        "Chuyển sang đích nhận mới mà không hứa quá bằng chứng"
+      ]
+    }
+  ],
+  "recall": "Đổi vị trí của một tệp con trong bản sao thử. Phát hiện bằng bảng và đường mở, khôi phục tại thư mục khác rồi kiểm ba mốc cùng giới hạn sửa.",
+  "week": "Trên dự án khác chỉ giữ stem và stereo tham chiếu trong gói tập. Gài một nhóm sai đầu, ráp và chữa ở vị trí mới. Kiểm nhịp, đuôi và giới hạn khi không có FLP.",
+  "onward": "R05.01 chọn tác phẩm cho EP từ những bản có thể truy nguyên và mở lại, không đếm các nhánh của một bài thành nhiều tác phẩm.",
+  "source": "Tệp do bạn tạo hoặc được phép chuẩn bị tại máy. Ghi mã tương đối, không tải lên hay di chuyển bản chính.",
+  "review": "Bắt buộc tìm và chữa lỗi trong gói thử. Dùng giới hạn có bằng chứng nếu chỉ phục hồi được âm thanh.",
+  "version": 91,
+  "measure": "manifest"
+}

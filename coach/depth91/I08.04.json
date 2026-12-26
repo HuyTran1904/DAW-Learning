@@ -1,0 +1,117 @@
+{
+  "id": "I08.04",
+  "problem": "Mỗi vòng nhỏ nghe hay nhưng khi phát từ đầu bạn chỉ muốn tua qua phần giữa. Có nên bỏ một đoạn hay cần thêm lý do để nó còn ở đó?",
+  "input": "Một bản có mở và kết dự kiến, project tách nhánh được và brief có hai dấu cần giữ. Cho phép dùng bản cân thô.",
+  "alternative": "Nếu chỉ có WAV, đặt vào Playlist của phiên thử và tạo một bản cắt nghe đối chứng. Ghi chưa kiểm được chuyển động từng kênh hoặc automation trong project gốc.",
+  "minutes": [
+    4,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.03",
+      "why": "Tách nhánh thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.09",
+      "why": "Phân tích lúc mất năng lượng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.06",
+      "why": "Kiểm điểm nối.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một đoạn không có nhạc cụ mới có chắc là thừa không?",
+  "explain": "Sự lặp có thể giúp nhớ, lấy đà hoặc làm yên trước đoạn sau. Cần thử xem phần tiếp theo có còn tác dụng khi bỏ đoạn ấy.",
+  "principles": [
+    "Khóa bố cục là tạm chốt thứ tự, độ dài và cách chuyển vai để các quyết định mix sau có mốc ổn định. Vẫn được mở khóa nếu có bằng chứng kết cấu làm hỏng mục tiêu.",
+    "Một chuyển đoạn tác động cả phía trước lẫn phía sau. Rút ngắn có thể làm bài đi nhanh hơn nhưng bỏ mất thời gian để lời kết trước kịp lắng hoặc để người nghe dự đoán đúng lúc trở về."
+  ],
+  "example": "Ở lần đệm trở lại, phần đầu nhắc được nét quen nhưng nửa sau không đổi vai. Thử bỏ nửa sau ở B và giữ một dấu lấy đà. Nếu điểm trở về còn lực khi nghe trọn và lời trước không bị cắt, chốt B.",
+  "exception": "Nếu người nghe cần khoảng trống để trả lời hoặc biểu diễn, chỗ bạn muốn tua khi nghe một mình có thể là cấu trúc bắt buộc. Kiểm lại brief trước khi cắt.",
+  "steps": [
+    {
+      "action": "Xuất một bản nghe nhanh toàn bài từ Playlist, tắt lặp trong trình phát và không dừng. Ghi mốc đầu tiên muốn tua hoặc cảm thấy một phần tới quá sớm.",
+      "check": "Có một câu hỏi cấu trúc với điểm bắt đầu và hệ quả ở phần sau.",
+      "undo": "Nếu chỉ bận tâm màu tiếng, ghi riêng rồi nghe theo vai chính và lúc đổi vai."
+    },
+    {
+      "action": "Trong nhánh B đánh dấu vùng, thử rút hoặc bỏ đúng một phần. Kiểm cùng lúc clip, đường mức, câu lấy đà và đuôi qua chỗ nối.",
+      "check": "Các lớp sau vẫn vào cùng nhau, không có đoạn cũ phát sót.",
+      "undo": "Nếu điểm điều khiển lệch hoặc mất đà, hoàn tác và thử khoảng ngắn hơn với toàn bộ lớp liên quan."
+    },
+    {
+      "action": "Nghe từ trước chỗ sửa qua phần tiếp, sau đó nghe trọn B không lặp. So hai dấu trong brief và rà mọi clip tạm ở đoạn cuối.",
+      "check": "Có phiên khóa, biết điều kiện nào cho phép mở lại.",
+      "undo": "Nếu nối riêng nghe ổn mà cao trào mất lực, trở lại A và thử giữ thời lượng nhưng đổi vai bên trong."
+    }
+  ],
+  "checkpoint": "Bạn vừa tiết kiệm thời gian hay làm mất một phần chuẩn bị? Hãy thử gõ lúc dự đoán phần mới sẽ vào.",
+  "compare": "So hai phiên ở độ lớn gần nhau theo cùng mốc âm nhạc. Sau chỗ cắt, dùng sự kiện tương ứng thay vì cùng số giây. Dừng khi không còn đoạn tạm vô ý và lý do từng phần đã rõ.",
+  "vary": "Làm một bản ngắn hơn có hạn độ dài nhưng phải giữ đúng nhấn kết. Tìm phần có thể rút mà không hy sinh lấy đà.",
+  "problems": [
+    {
+      "sign": "Cắt xong thấy hụt câu",
+      "test": "Nghe từ trước lời cuối, thử giữ riêng phần lấy hơi hoặc âm báo.",
+      "remedy": "Khôi phục phần chuẩn bị ngắn nhất còn cần rồi kiểm toàn đoạn."
+    },
+    {
+      "sign": "Vang nhảy hoặc âm lượng tụt sau nối",
+      "test": "So vị trí Automation Clip và điểm trở về với clip mới.",
+      "remedy": "Trả mốc điều khiển theo sự kiện, kiểm từ trước đoạn để có đủ đuôi."
+    },
+    {
+      "sign": "Không thấy khác khi nghe vòng nhỏ",
+      "test": "Phát hai bản từ một đoạn sớm hơn, không nhìn đồng hồ.",
+      "remedy": "Nếu tác dụng toàn bài không đổi, dùng hạn độ dài và chức năng thực để chọn."
+    }
+  ],
+  "hints": [
+    "Bạn muốn tua tới sự kiện nào?",
+    "Bỏ thử một lần lặp rồi nghe phần tới sau có còn đủ lực.",
+    "Trên B chỉ rút một phần, giữ dấu vào và kéo theo các lớp điều khiển tương ứng."
+  ],
+  "assignment": "Chốt bố cục sau một lượt nghe trọn không dừng. Kiểm một phương án thay độ dài, bảo vệ hai mốc của brief và ghi điều kiện khiến bạn mở khóa.",
+  "output": "Lưu phiên khóa cùng phiên thử, sơ đồ đoạn mới và bản nghe từ đầu đến hết. Không cần ép hai phiên khác thời lượng thành cặp đồng độ dài.",
+  "evidence": [
+    "Mốc muốn tua, vai đoạn và giả thuyết",
+    "Thử thay độ dài, hai mốc tương ứng và điều kiện mở khóa"
+  ],
+  "marker": "Mốc nghe · trước điểm nối và điểm đến theo từng phiên",
+  "media": "optional",
+  "required": [],
+  "limit": "Thay độ dài làm mốc thời gian phía sau đổi theo. Một lần tự nghe không cho biết mọi người đều muốn tua.",
+  "recheck": "Sau nghỉ nghe phiên khóa từ đầu đến hết, kiểm chuyển vai, vật liệu tạm, đầu lấy đà và điểm kết mà không mở cửa sổ mix.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Chốt cấu trúc",
+      "levels": [
+        "Giữ mọi vòng vì quen",
+        "Xác định một đoạn yếu",
+        "So phiên đổi độ dài với vai hai phía",
+        "Giữ phần nghỉ có nhiệm vụ dù ít sự kiện"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Toàn vẹn điểm nối",
+      "levels": [
+        "Cắt mất lớp",
+        "Ghép được hai clip",
+        "Kiểm lấy đà, đuôi, điều khiển và toàn bài",
+        "Căn lại theo sự kiện khi hai phiên lệch thời lượng"
+      ]
+    }
+  ],
+  "recall": "Thử rút đoạn mở của bản khác nhưng giữ đúng ý xuất hiện lần cuối. Kiểm mốc đến sớm hơn và chốt hoặc bác bản rút.",
+  "week": "Một phiên cần khoảng cho người khác đáp trực tiếp. Thử thêm chỗ trống thay vì rút, so toàn bài và bảo vệ độ dài bằng hai dấu thực hiện được.",
+  "onward": "Từ phiên đã khóa, I08.05 kiểm đường tổng và định dạng cho bước hoàn thiện.",
+  "source": "Playlist, bản nghe toàn bài và sơ đồ cấu trúc của hai nhánh.",
+  "review": "Không coi ngắn hơn luôn tốt hơn. Phân biệt khóa bố cục với khóa sửa mọi thứ.",
+  "version": 91
+}

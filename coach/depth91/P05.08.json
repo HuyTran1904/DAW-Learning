@@ -1,0 +1,107 @@
+{
+  "id": "P05.08",
+  "problem": "Lát cắt nghe gọn khi đứng riêng nhưng phát liền lại bụp, còn tên tệp không cho biết có được sửa hay chia sẻ. Hãy xử lý cả hai trước khi đưa vào demo.",
+  "input": "Bản thu của chính bạn, không lẫn nhạc hay giọng người khác, có hai sự kiện tách được. Lưu gốc chỉ để đọc và ghi nguồn.",
+  "alternative": "Không có mic, dùng bản thu cũ của mình hoặc tệp có điều khoản rõ cho phép chỉnh trong phạm vi bài. Nếu chưa rõ, chỉ lập phiếu nguồn và hoãn dùng tiếng.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.05",
+      "why": "Kiểm cạnh trước và sau bản cắt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một tệp tải miễn phí có đủ làm bằng chứng được phát hành các lát âm rời không?",
+  "explain": "Giá tải không mô tả quyền dùng. Cần phân biệt quyền sửa, ghép trong bản nhạc và phân phối lại nguyên liệu. Thiếu căn cứ thì để riêng.",
+  "principles": [
+    "Lát cắt là một phần được lấy theo thời gian. Ghép hai mép có mức tức thời khác xa nhau tạo bước nhảy dễ nghe thành tiếng tách. Hãy kiểm cả hai kênh và đừng nhầm cú gõ thật với lỗi mép.",
+    "Mốc cắt có thể đi trước điểm rơi để giữ hơi lấy đà. Khi dịch mép hãy giữ cú chính đúng nhịp, nghe từ trước mối nối tới sau nó."
+  ],
+  "example": "Một bản gõ bàn do mình thu có tiếng quệt trước cú gõ. Cắt sát đỉnh làm cú cụt. Lùi mép vào vùng yên, làm êm mép và căn theo cú. Nếu còn tiếng quệt đúng ý mà hết tách khi đảo lát, giữ cách cắt ấy.",
+  "exception": "Một tiếng bật đã có trong bản nguyên tại cùng chỗ có thể thuộc vật liệu. Làm mờ toàn bộ đầu sẽ mất đặc tính mà chưa sửa đúng mối nối.",
+  "steps": [
+    {
+      "action": "Trong thư mục project, tạo phiếu ghi người thu, tệp gốc, phạm vi được phép, bằng chứng và phần chưa rõ. Chỉ đưa bản sao đủ căn cứ vào Playlist.",
+      "check": "Truy ngược được mỗi lát tới nguồn và mục đích được phép.",
+      "undo": "Thiếu hồ sơ thì thay bằng nguồn tự thu rõ ràng, không gán nhãn tự do."
+    },
+    {
+      "action": "Trên Playlist phóng to, dùng công cụ cắt tách hai sự kiện còn chừa mép. Đổi thứ tự ở một đường mới, tắt bản gốc.",
+      "check": "Nghe được phần dẫn vào từng cú và xác định mối nối khó.",
+      "undo": "Nếu mất đầu, lấy lại từ bản nguyên và cắt sớm hơn."
+    },
+    {
+      "action": "Thử dịch một mép tới chỗ ít âm hoặc vuốt mức về êm rất ngắn. Phát qua nối cả khi lặp.",
+      "check": "Không có cú mới ngoài ý, nhịp chính còn nguyên.",
+      "undo": "Nếu nghe hụt, trả mép cũ, giảm độ dài vuốt và kiểm riêng từng bên."
+    }
+  ],
+  "checkpoint": "Tách ở bản nguyên hay chỉ sau khi đảo? Bạn căn theo mép hay theo cú nghe thấy, vì sao?",
+  "compare": "So bản đảo trước và sau sửa cùng mức, giữ điểm rơi. Kiểm riêng nguồn để loại tiếng có sẵn. Chấp nhận còn hơi nếu nó chuẩn bị cho cú.",
+  "vary": "Đổi vật liệu sang tiếng có hơi dài trước đầu, thử giữ hơi thay vì cắt sát.",
+  "problems": [
+    {
+      "sign": "Tách chỉ ở vòng lặp",
+      "test": "Phát một lượt qua hai bản ghép nối tiếp, nghe cuối sang đầu.",
+      "remedy": "Sửa cặp mép vòng riêng, kiểm lại cả nối bên trong."
+    },
+    {
+      "sign": "Không nghe khác khi sửa",
+      "test": "Tắt đường gốc và lặp đoạn ngắn quanh mép ở mức dễ chịu.",
+      "remedy": "Nếu cả hai đã êm, giữ bản bảo toàn đầu hơn, tránh vuốt thêm mặc định."
+    },
+    {
+      "sign": "Không biết ai thu",
+      "test": "Đối chiếu phiếu, tên cũ và tài liệu đi kèm.",
+      "remedy": "Khoanh nguồn chưa rõ, thay nguồn rồi kiểm các lát tham chiếu lại đúng tệp."
+    }
+  ],
+  "hints": [
+    "Tiếng lạ có trước khi cắt không?",
+    "Phát hai mép rời rồi ghép, thử cả khúc cuối quay về đầu.",
+    "Trở về bản sao nguyên, chừa thêm hơi, vuốt mỗi mép vừa đủ rồi căn theo cú."
+  ],
+  "assignment": "Đổi thứ tự hai lát từ một bản thu đủ căn cứ sử dụng. Giữ nét lấy đà, làm mối nối khó phát hiện và lập hồ sơ để chính bạn tìm lại nguồn sau này.",
+  "output": "Lưu bản ghép và phiếu trong thư mục riêng. Chỉ ghi mã nguồn cục bộ vào sổ, tránh thông tin cá nhân.",
+  "evidence": [
+    "Mã gốc, phạm vi dùng và căn cứ",
+    "Mép sửa, cú cần giữ và kết quả nghe vòng"
+  ],
+  "marker": "Mốc nghe · từ đuôi lát trước qua điểm rơi lát sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Ứng dụng không xác minh quyền. Phiếu tự ghi không mở rộng điều khoản gốc.",
+  "recheck": "Mở lại bằng mã nguồn, kiểm điều kiện và nghe nối khi không nhìn vị trí cắt.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ điểm rơi",
+      "levels": [
+        "Cắt cụt đầu",
+        "Có hai lát",
+        "Đảo êm và giữ được hơi",
+        "Kiểm cả biên vòng trên bản mở lại"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Truy nguyên mẫu",
+      "levels": [
+        "Chỉ có tên tải",
+        "Ghi xuất xứ",
+        "Nêu căn cứ chỉnh và giới hạn dùng",
+        "Thay nguồn khi mục đích vượt căn cứ"
+      ]
+    }
+  ],
+  "recall": "Dùng tiếng có phần tàn dài hơn, giữ đuôi cần thiết qua mối nối và ghi nguồn cho bản mới.",
+  "week": "Lập hai phương án cho demo chỉ nghe tại máy và bản dự định giao kèm nguyên liệu. Tự loại nguồn chưa rõ, cắt lại trên nguồn hợp lệ rồi kiểm mối nối.",
+  "onward": "Mang một lát đã truy nguồn vào phép thử đổi tiếng ở P05.09.",
+  "source": "Phiếu tự thu hoặc điều khoản kèm đúng tệp. Thử biên độ hai mép trên Playlist và nghe vòng.",
+  "review": "Hết tách và đủ quyền là hai phép kiểm khác nhau. Ghi phần chưa xác minh thay vì suy từ tên tệp.",
+  "version": 91
+}

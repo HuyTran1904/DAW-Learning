@@ -1,0 +1,25 @@
+id	question
+fl-transient	Trong Transient Processor em muốn tiếng gảy dây hiện rõ hơn, bắt đầu thử Attack từ đâu?
+fl-vocodex	Em có một track nói và một synth, trong Vocodex tiếng nào nên đưa vào Carrier để giữ cao độ đàn?
+fl-peak	Khi dùng Peak Controller làm nhạc lùi theo lời, chỗ nào quyết định mất bao lâu để nền nhạc trở lại sau câu hát?
+fl-verb2	Đuôi phòng Reeverb 2 nghe thành từng tiếng rời, tăng Diffusion giúp em nghe khác thế nào?
+fl-chorus	Đệm Rhodes qua Fruity Chorus bị chao quá nhiều, thử hạ Depth có giữ nguyên tốc độ chao không?
+fl-convolver	Muốn thử tiếng vỗ tay trong hai căn phòng bằng Convolver, em thay phần nào để so riêng không gian?
+fl-filter	Em muốn mở dần tiếng pad đang tối trong Fruity Filter mà chưa đụng resonance, nên thử Cutoff thế nào?
+fl-delay3	Em đổi dự án từ 76 lên 92 BPM, muốn đuôi lặp của Delay 3 vẫn đi cùng phách thì kiểm gì trước?
+fl-newtone	Có chữ cuối em hát rung có chủ ý, trong NewTone làm sao kiểm tra Variation có làm mất độ rung đó?
+fl-pitcher	Giọng luyến vào nốt đầu câu bị gãy khi bật Pitcher, chỉnh tốc độ sửa cao độ như thế nào để so?
+fl-wavecandy	Trong Wave Candy, em muốn nhìn quan hệ hai kênh khi bật bè đôi, mở kiểu hiển thị nào?
+fl-clipper	Khi hạ Threshold trên Soft Clipper em cần nghe lại phần nào của cú kick để tránh mất đầu tiếng?
+fl-slicex	Em muốn chia một câu hát theo âm tiết trong Slicex, kiểm tra biên Regions như thế nào trước khi gán phím?
+fl-slicer	Trong Fruity Slicer có lát trống mất đầu, em thử đổi cách cắt mẫu ở mục nào?
+fl-vocode	Tại sao đổi số Bands trong Fruity Vocoder có thể làm phụ âm nghe rõ hơn hoặc mờ đi?
+fl-comp	Em muốn giữ tiếng gảy đầu nốt khi dùng Fruity Compressor cho bass, chọn Attack nhanh hay chậm để thử trước?
+fl-flanger	Đuôi tiếng guitar ở Fruity Flanger gần như tự ngân mãi, thử giảm Feedback và nghe lại ở đâu?
+fl-phaser	Trong Fruity Phaser em nghe màu quét thay đổi dù tốc độ đứng yên, Stages ảnh hưởng phần nào?
+fl-gross	Em chỉ muốn thử nhạc khựng lại nửa phách bằng Gross Beat, phân biệt phần Time với chỉnh âm lượng thế nào?
+fl-tuner	Trước khi thu guitar em mở Tuner trên Insert, làm sao đọc Pitch khi đang gảy dây buông?
+fl-stereo	Em muốn kiểm sự khác nhau khi thay Phase trên Stereo Enhancer và khi giảm độ rộng, nghe một loa có ích gì?
+fl-waveshaper	Sau khi bẻ đường cong trong WaveShaper tiếng cao có thêm tiếng lạ, nên thử Oversample trong điều kiện nào?
+fl-record	Em thu được chuyển động núm lọc nhưng phần phím vừa đàn trống trơn, cần kiểm bộ lọc ghi nốt nào?
+fl-velocity	Trong Channel Rack em muốn cú snare thứ hai nhẹ đi mà giữ nguyên vị trí, Graph Editor có dùng được không?

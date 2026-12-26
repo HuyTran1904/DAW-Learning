@@ -1,0 +1,123 @@
+{
+  "id": "I02.06",
+  "problem": "Bạn đã buông phím mà hợp âm cũ còn đọng dưới bass mới. Trong Piano roll có khi nốt dài hẳn ra, có khi không thấy gì. Tìm phần do pedal và chọn lúc nhả.",
+  "input": "Một đoạn đổi nền tự làm, tiếng có thể kiểm phần ngân và hai lượt có cùng phím. Nếu có bàn đạp, kiểm nó nối đúng với nguồn đang phát.",
+  "alternative": "Không pedal, so hai độ dài nốt bằng chuột ở cùng nguồn. Ghi đây là mô phỏng thời lượng, chưa thử chân, lệnh CC64 hay cộng hưởng đàn.",
+  "minutes": [
+    6,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.03",
+      "why": "Tách phần nhả của tiếng khỏi độ dài lệnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.05",
+      "why": "Xác định mốc đổi chung.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Không thấy CC64 riêng trong tệp MIDI có chứng minh lúc thu không dùng pedal không?",
+  "explain": "Không. FL Studio có thể ghi nốt dài tới khi nhả pedal. Đường xuất cũng có thể bỏ dữ liệu điều khiển. Cần kiểm cách ghi và nghe thực.",
+  "principles": [
+    "Pedal giữ giúp âm tiếp tục sau lúc nhấc ngón. CC64 là thông điệp điều khiển thường dùng cho việc này. Theo quy ước bật tắt, giá trị 0 đến 63 là nhả, 64 đến 127 là giữ. Một số đàn còn đáp ứng mức đạp liên tục.",
+    "Tách thời điểm sự kiện kết thúc nốt, khoảng giữ thêm tới lệnh nhả pedal cùng track và kênh, rồi đuôi thực do nhạc cụ và xử lý. PPQ là số tick mỗi nốt đen, tempo quyết định thời gian của các tick. Số đo trong sổ chỉ theo sự kiện MIDI."
+  ],
+  "example": "Tại một nốt thử, lệnh kết thúc ở nửa giây, pedal còn giữ đến ba phần tư giây. Khoảng giữ thêm theo lệnh là một phần tư giây. Nếu thử nhả sớm mà nốt cũ vẫn đọng khi không pedal, kiểm Release và vang thay vì tiếp tục nhấc chân sớm hơn.",
+  "exception": "Ở đoạn cố ý hòa hai màu, nhả chính xác tại biên có thể làm thủng nền. Giữ chồng ngắn có thể đúng khi bass mới và câu chính vẫn tách được.",
+  "steps": [
+    {
+      "action": "Trong FL Studio xem thiết lập MIDI nếu có Foot pedal controls note off. Ghi trạng thái trước khi thử. Khi bật, FL có thể kéo dài lệnh nốt tới lúc nhả và giữ CC64 lại thay vì gửi tới plugin.",
+      "check": "Biết mình đang quan sát độ dài đã ghi hay tìm sự kiện pedal riêng.",
+      "undo": "Nếu không có mục này ở bản cài, không đổi cấu hình theo phỏng đoán. So nghe khô và ghi chưa rõ đường điều khiển."
+    },
+    {
+      "action": "Ghi một lượt không pedal và một lượt có pedal. Trên bản sao thử nhả gần lúc bass đổi, giữ động tác phím tương tự. Nếu nhập chuột, chỉ đổi phần giữ của nốt cũ.",
+      "check": "Nghe được độ liền trước biên và độ rõ của bass mới.",
+      "undo": "Nếu bản nào cũng đục, tắt vang phụ và kiểm tiếng khô trước khi sửa mốc."
+    },
+    {
+      "action": "Nếu có tệp MIDI, mở Đo nốt và pedal, chọn một đầu nốt trước biên ở từng bản theo mã, track, kênh và cao độ. Ghi dòng vào nháp, so giữ lệnh với ngân thêm và nghe lại cùng nguồn.",
+      "check": "Biết khi nào số đo là 0 ms, khi nào chưa rõ và khi nào có phần giữ thêm.",
+      "undo": "Nếu thiếu CC64 hoặc thiếu nhả, chỉ dùng điều đã đọc được. Không đổi chưa rõ thành số không."
+    }
+  ],
+  "checkpoint": "Khi bản ghi có lệnh nốt dài hơn nhưng thiếu CC64, bạn khẳng định được điều gì và còn phải nghe lại điều gì?",
+  "compare": "Cùng nhạc cụ, mức, tốc độ và đoạn đổi. So không giữ với giữ, rồi chỉ dời lúc nhả trên bản thử. Chọn khi nền đủ liền và điểm đến còn rõ.",
+  "vary": "Tìm một lần cần giữ chồng chủ ý. Ghi chi tiết nào sẽ mất nếu nhả sớm và dấu nào báo chồng quá lâu.",
+  "problems": [
+    {
+      "sign": "Buông pedal mà vẫn dính",
+      "test": "Xem lệnh nhả có ở đúng kênh, nghe lại bản không pedal và tắt đường vang.",
+      "remedy": "Nếu bản khô cũng dính, kiểm độ dài nốt và Release. Nếu thiếu nhả, ghi lại đầy đủ cả lúc buông rồi thử."
+    },
+    {
+      "sign": "Không nghe khác khi đạp",
+      "test": "Kiểm nguồn có nhận CC64 hay FL đang đổi độ dài nốt. Dùng một nốt ngắn để thử và nghe sau lúc nhấc ngón.",
+      "remedy": "Chọn đúng nguồn hỗ trợ theo tài liệu của nó hoặc chuyển sang mô phỏng, giữ thiết lập cũ nếu chưa chắc."
+    },
+    {
+      "sign": "Có số 0 nhưng vẫn còn âm",
+      "test": "Xác định bảng đo đang báo phần giữ thêm, không phải lúc tiếng tắt hoàn toàn.",
+      "remedy": "So riêng tiếng khô với đuôi xử lý rồi thử một mốc nhả khác. Ghi phần ngân không thuộc lệnh pedal."
+    }
+  ],
+  "hints": [
+    "Bạn đang nhìn thời điểm nhả nốt hay thời điểm âm hết nghe được?",
+    "Thử cùng một nốt ngắn khi tắt và bật giữ, sau đó kiểm kênh và lệnh nhả.",
+    "Từ bản khô, cho phần giữ ngắn hơn ngay trước bass mới, rồi trả từng nguồn vang để tìm phần còn đọng."
+  ],
+  "assignment": "So một lượt khô với một cách giữ qua chỗ đổi nền. Chọn mốc nhả dựa trên độ liền và độ rõ. Phân biệt điều đo được từ lệnh, điều nghe được và điều chưa kiểm trên thiết bị.",
+  "output": "Lưu hai lượt và ghi mốc trong sổ. Nếu có MIDI, ghi chỉ số nốt, PPQ, tempo, kênh và tình trạng CC64 cho cùng sự kiện. Không cần nộp tiếng đàn.",
+  "evidence": [
+    "Cách ghi hoặc mô phỏng, mốc nhả nốt và mức chắc chắn về pedal",
+    "Phần còn nghe dưới bass mới, lựa chọn nhả và lý do"
+  ],
+  "marker": "Mốc nghe · cuối nền cũ qua cú trầm mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Bảng dùng CC64 bật tắt trong cùng track và kênh, không đo nửa pedal, động tác chân, cộng hưởng hoặc đường xử lý. Thiếu sự kiện là chưa biết.",
+  "recheck": "Mở lại tệp theo mã, so một nốt với cùng sự kiện trong FL Studio và nghe qua biên ở tốc độ ban đầu.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách ba mốc",
+      "levels": [
+        "Gọi mọi đuôi là pedal",
+        "Nêu lúc nhấc phím",
+        "Tách lệnh, giữ thêm và đuôi nghe hoặc báo giới hạn",
+        "Giải thích trường hợp thiếu CC64 dù nốt đã dài"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn mốc nhả",
+      "levels": [
+        "Luôn nhả theo vạch",
+        "Có thử hai lượt",
+        "Bảo vệ độ liền và độ rõ của bass",
+        "Biết khi giữ chồng ngắn có chủ đích"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm phần dính",
+      "levels": [
+        "Sửa tay ngay",
+        "Tắt thử pedal",
+        "Kiểm kênh, phần nhả và vang trước khi sửa",
+        "Phân biệt 0 ms với thiếu trạng thái bằng phép thử lại"
+      ]
+    }
+  ],
+  "recall": "Thử một câu có phần ngân của nguồn dài hơn. Tìm mốc nhả trước bass đổi, đối chiếu với bản khô và ghi rõ cách ghi.",
+  "week": "Chọn một chỗ muốn giữ màu cũ sang nền mới. So với nhả dứt, kiểm một chi tiết phải còn rõ và thử lại khi bỏ xử lý vang.",
+  "onward": "Giữ cách nhả đã kiểm khi tách ảnh hưởng của lực giữa các bè ở I02.07.",
+  "source": "MIDI Association, Control Change 64. Image-Line, MIDI Settings, Foot pedal controls note off. Đối chiếu bản cài thực tế.",
+  "review": "Có thể không thấy CC64 vì đường ghi của FL. Dạy tách chưa rõ, không giữ thêm và còn đuôi sau nhả.",
+  "version": 91,
+  "measure": "keys"
+}

@@ -1,0 +1,140 @@
+{
+  "id": "I03.10",
+  "problem": "Demo có nhiều đoạn hay riêng lẻ nhưng khi nghe từ đầu, phần giữa mất hướng và kết không trả lời điều đã mở. Hãy hoàn thành bài thứ nhất bằng cách phân lại vai.",
+  "input": "Một demo riêng trong bộ P07, mã nguồn và hạn tự đặt. Dành nhiều buổi cho hai phiên bản, một lượt nghỉ và nghe lại. Không dùng thêm nhạc cụ để sửa đoạn hai.",
+  "alternative": "Nếu chưa có giọng thật, dùng đường dẫn tạm và ghi chưa kiểm lời. Có thể làm với ít nguồn bằng cách thay việc của một lớp thay vì thêm tiếng.",
+  "minutes": [
+    7,
+    28,
+    105
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.10",
+      "why": "Truy nguồn demo và mục tiêu ban đầu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.06",
+      "why": "Phát triển đoạn hai bằng nguồn cũ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.09",
+      "why": "Kiểm điều đọng sau cả bài.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một demo kéo dài gấp đôi nhờ lặp lại mọi đoạn có đủ chứng minh đã phát triển thành bài hoàn chỉnh?",
+  "explain": "Độ dài chưa cho biết câu chuyện có tiến triển. Cần nghe nơi vai chính trao lượt, điều mới xảy ra ở lượt sau và cách phần kết trả lời điều mở đầu.",
+  "principles": [
+    "Từ demo đến bài hoàn chỉnh ở đây nghĩa là không còn đoạn phải đoán thay người viết. Có thể nghe không tua từ âm đầu tới kết, xác định vai dẫn ở mỗi phần và nhận ra ít nhất hai lần chuyển sự chú ý có lý do.",
+    "Bản A phải đủ hành trình để chẩn đoán. Bản B là một quyết định biên tập dựa trên bằng chứng từ A. So một cách rút vật liệu với một cách viết lại vai đã có. Mỗi lần xuất thêm của cùng bài vẫn thuộc một mã."
+  ],
+  "example": "Ở A, phần hai lập lại vai dẫn quá sớm, rồi bè đáp giành cả câu cuối. Thử bỏ lần đáp đầu để tạo chờ, so với viết lại lúc nó nhận vai. Nếu bản viết lại giúp người nghe dõi sang phần hai nhưng kết vẫn lạc, cho nó trả lời sớm hơn ở cuối rồi kiểm trọn B sau nghỉ.",
+  "exception": "Một bài có cùng nhân vật dẫn từ đầu vẫn có thể chuyển chú ý sang nhịp hoặc nền trong khoảng nghỉ rồi trở lại. Không cần chèn vai mới chỉ để đếm hai lần chuyển.",
+  "steps": [
+    {
+      "action": "Lưu demo thành project bài riêng có mã gốc. Ghi điều muốn đọng, hạn, các nguồn được dùng và hai mốc chuyển chú ý dự kiến. Dựng bản A đến hết rồi xuất một lượt.",
+      "check": "Có tệp nghe trọn và sơ đồ từng phần kể cả lần hai, không còn đoạn trống chưa quyết.",
+      "undo": "Nếu bí phần giữa, dùng I03.06 để thử đổi việc của một nguồn rồi kiểm hướng tới kết."
+    },
+    {
+      "action": "Sau khi nghỉ, giấu Playlist, nghe A từ đầu không tua. Ghi nơi tai đổi vai, điều cuối còn nhớ và một mốc không như dự định.",
+      "check": "Tìm được lý do cần sửa hoặc một chỗ đáng thử, có âm hoặc vai cụ thể.",
+      "undo": "Nếu mọi mốc đều như dự kiến, thử bớt một lớp để kiểm nó có thật sự cần, ghi đúng là phép thử."
+    },
+    {
+      "action": "Trên hai nhánh thử tại mốc đó, một nhánh bỏ hoặc cất bớt vai, nhánh kia viết lại cách đáp. Với đoạn hai giữ tập nhạc cụ ban đầu. Chọn hướng thành B rồi phát từ trước nơi sửa tới sau đích kế.",
+      "check": "Có hai phương án có thể nghe lại và một lý do chọn gắn với cả phần kế tiếp.",
+      "undo": "Nếu chỉ thích B vì lớn hơn, cân theo đoạn chung. Nếu mất mạch, giữ A làm ứng viên cuối."
+    },
+    {
+      "action": "Xuất B và chọn bản cuối sau khi nghe trọn cả hai. Mở tệp chọn ngoài FL, kiểm đầu, hai lần chuyển, mốc sửa và đuôi. Ghi mã trong bảng bài dài.",
+      "check": "Tìm đúng cả A, B, WAV chọn và quan hệ với demo mà không cần lịch sử mở gần đây.",
+      "undo": "Nếu tệp vượt giới hạn sổ, giữ bản đầy đủ tại máy, đính đoạn đại diện có nhãn và ghi hai mốc trong bản đầy đủ riêng."
+    }
+  ],
+  "checkpoint": "Trong lượt hai, điều nào thay đổi ngoài lời và không cần tiếng mới? Nếu không gọi tên được, nghe phần nhạc riêng rồi kiểm số nguồn.",
+  "compare": "Cùng mức nghe và thiết bị, so A và B tại mốc sửa rồi nghe cả bài sau nghỉ. Đánh giá theo thứ tự chú ý và dấu kết, không theo số ô đã thêm. A có thể được chọn cuối.",
+  "vary": "Thử đi từ góc nhìn của bè phụ, chỉ cho vai quen nhận lại sau mốc đầu. Xem kết có cần hồi đáp dấu này không.",
+  "problems": [
+    {
+      "sign": "Lượt hai vẫn là bản chép",
+      "test": "Tắt lời, đối chiếu cùng một phần giữa hai lượt và sơ đồ vai đang dẫn.",
+      "remedy": "Cất một chuyển động quen, đổi vai một lớp có sẵn, kiểm lại từ đầu và ghi phần nhận diện được giữ."
+    },
+    {
+      "sign": "Chuyển vai thành khoảng hụt",
+      "test": "Nghe hai phía không có nền và kiểm lấy đà, đầu, đuôi ở mép.",
+      "remedy": "Giữ một dấu chung hoặc thu khoảng giao, so với phiên bản A khi bật nền."
+    },
+    {
+      "sign": "Mất đích cuối khi đã sửa giữa",
+      "test": "Đối chiếu dấu hiệu từng dùng báo quay lại với điều nhớ sau khi nghe B.",
+      "remedy": "Giữ hoặc bỏ tín hiệu ấy có lý do, thử nghe lại sau nghỉ thay vì nâng mọi kênh."
+    },
+    {
+      "sign": "Nhầm phiên bản",
+      "test": "Mở A và B tại mốc đã sửa rồi đối chiếu mã nguồn và tệp ngoài.",
+      "remedy": "Quay lại P07.09, ghi đúng cặp và giữ riêng bản chưa xác minh."
+    }
+  ],
+  "hints": [
+    "Ở phần nào tai bạn đổi vai sớm hơn ý định?",
+    "Nghe lượt hai không lời, so bỏ một bè với chỉ đổi chỗ nó nhận vai.",
+    "Đánh dấu hai lần trao lượt và điều phải nhớ ở kết, sửa đúng lần bàn giao yếu nhất rồi nghe trọn."
+  ],
+  "assignment": "Hoàn thiện bài độc lập thứ nhất từ demo của bạn. Tạo ít nhất hai lần chuyển trọng tâm, tự sửa đoạn hai không thêm nhạc cụ. So hai giải pháp, lưu A và B, chốt sau khi nghỉ và nghe liền mạch.",
+  "output": "Giữ hai project và WAV trọn A, B trong thư mục mã bài. Nộp WAV chọn hoặc trích đoạn đúng giới hạn có ghi vị trí trong bản đầy đủ. Ghi quan hệ với demo để dùng ở I08.10.",
+  "evidence": [
+    "Mã nguồn, A, B, tệp nộp là toàn bài hay vùng nào",
+    "Hai lần đổi vai, nét giữ và điều mới ở đoạn hai với cùng bộ nhạc cụ",
+    "Mốc sửa, hai hướng thử, kết quả nghe sau nghỉ và ý đọng"
+  ],
+  "marker": "Mốc nghe · hai lần chuyển trên bản đầy đủ và vị trí sửa",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Ứng dụng đọc một WAV. Độ hoàn chỉnh, hai phiên bản, danh sách nguồn và việc nghỉ do bạn tự kiểm. Đoạn trích không thay lượt nghe trọn.",
+  "recheck": "Mở WAV chọn từ bảng bài dài, vẽ lại hai lần trao vai rồi tìm cả B và A để nghe lại mốc sửa và kết.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Từ demo tới bài",
+      "levels": [
+        "Chỉ có một đoạn lặp",
+        "Có khung đủ",
+        "Hai bản trọn mở được, có mã nguồn và điểm sửa",
+        "Truy đúng quyết định từ bản bên ngoài khi đổi thư mục làm việc"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Kể bằng phân vai",
+      "levels": [
+        "Thêm lớp để lấp",
+        "Có một chuyển vai",
+        "Hai lần rõ và đoạn hai khác khi giữ nhạc cụ",
+        "Bảo vệ sự phát triển ngay cả khi tắt lời"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Sửa sau nghe trọn",
+      "levels": [
+        "Sửa vì thấy trống",
+        "Ghi một mốc",
+        "So bớt với viết lại, chọn sau nghỉ và kiểm kết",
+        "Trở về A hoặc chỉnh B khi sửa giữa làm hại đích"
+      ]
+    }
+  ],
+  "recall": "Từ một demo khác làm trọn bài để phần phụ mở đường. Giữ giới hạn đoạn hai, hai lần đổi vai, hai phiên bản và kiểm sau nghỉ trước khi nộp bản chọn.",
+  "week": "Từ project trống đặt hạn riêng, làm một bài có lần chuyển trọng tâm quan trọng nhất ở khoảng thưa. Giữ nguồn khi sửa đoạn hai, lưu hai lượt trọn và kiểm đích cuối qua hai phương án.",
+  "onward": "Mang mã bài thứ nhất sang hồ sơ I08.10. I04 sẽ kiểm cách một bản thu thay đổi các mốc kể chuyện vừa đặt.",
+  "source": "Hồ sơ phiên bản cục bộ, sơ đồ chú ý và phép nghe lại sau nghỉ bằng WAV trọn.",
+  "review": "Không dùng thời lượng hay tên tệp thay cho bài hoàn chỉnh. Cần hai lượt có thể đối chiếu, hai lần trao vai và một quyết định tự sửa.",
+  "version": 91
+}

@@ -1,0 +1,102 @@
+{
+  "id": "P04.01",
+  "problem": "Bạn ngân được cả câu, nhưng rút nó để nhắc lại ở chỗ khác thì mất dấu quen. Phần ngắn nào có thể đứng riêng mà vẫn gợi phần còn lại?",
+  "input": "Một câu bạn tự nghĩ, đủ dài để có đầu, giữa và kết. Lưu bản gốc trước khi cắt thử.",
+  "alternative": "Không có mic, tự nhập bằng chuột rồi dùng tay chỉ hướng và gõ phần còn nhớ. Không cần thu giọng.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.06",
+      "why": "Xác định dấu nhận diện khi lặp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.05",
+      "why": "Kiểm tác dụng khoảng nghỉ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ các nốt cao nhất mà chỉ gõ, bạn còn phân biệt câu này với một ý khác của mình không?",
+  "explain": "Có thể là khoảng chờ, trọng âm hoặc hướng qua một điểm giúp nhận ra. Muốn biết, cắt từng phía và xem điều còn tái hiện được khi không có nền.",
+  "principles": [
+    "Mô-típ là ý ngắn có thể phát triển. Khác F03.06 giữ dấu khi biến đổi, lần này hãy tìm phần tối thiểu có thể gợi lại câu, kể cả khi không xuất hiện phần đầu.",
+    "Nghe lại và tự nhớ là hai việc. Một mẩu nghe quen khi vừa phát chưa chắc giúp bạn tự bắt đầu sau khi đóng dự án."
+  ],
+  "example": "Bỏ đầu thì bạn còn gõ được nhịp, bỏ cuối thì không tìm lại cách hạ câu. Trả phần kết nhưng thử bỏ một nốt giữa. Nếu vẫn ngân tiếp được, giữ mẩu ngắn hơn để thử làm dấu nhắc.",
+  "exception": "Không phải câu nào cũng có một hạt duy nhất. Nếu phải nghe hai vế đối nhau mới nhận, giữ cặp thay vì rút tới một dấu quá chung.",
+  "steps": [
+    {
+      "action": "Trong Piano roll tạo hai bản độc lập. Bỏ thử phần đầu trên một bản và phần cuối trên bản kia. Giữ tốc độ và khoảng nghỉ bên trong.",
+      "check": "Mỗi bản chỉ thiếu một phía so với gốc.",
+      "undo": "Nếu gốc thay theo, trở về bản đã lưu và tách mẫu ở F04.08."
+    },
+    {
+      "action": "Tắt nền, nghe từng mẩu rồi dừng. Gõ hoặc ngân tiếp phần bị thiếu trước khi mở gốc.",
+      "check": "Ghi vị trí đầu tiên không tự đi tiếp được và dấu giúp bạn bắt lại.",
+      "undo": "Nếu vừa thuộc lòng cả câu, nghỉ ngắn và thử đảo thứ tự hai mẩu."
+    }
+  ],
+  "checkpoint": "Cắt thêm đúng một nốt sát dấu bạn chọn. Bạn mất khả năng gợi câu hay chỉ mất một nét trang trí?",
+  "compare": "Cùng tiếng và mức, so từ hai điểm bắt đầu. Giữ mẩu ngắn nhất trong các bản đã thử còn gợi được câu sau nghỉ.",
+  "vary": "Để cao độ nguyên nhưng lấp thử một khoảng im. Kiểm khoảng đó có thuộc phần nhận diện không.",
+  "problems": [
+    {
+      "sign": "Cắt phía nào cũng không nhận ra",
+      "test": "Giữ nhấn ở giữa và chỉ rút một nốt liền kề mỗi lượt.",
+      "remedy": "Khôi phục dần đến khi gõ lại được và đánh dấu hai đầu phần cần giữ."
+    },
+    {
+      "sign": "Mẩu nào cũng nghe quen",
+      "test": "So khi đổi tiếng và thử tái hiện trước khi phát lại.",
+      "remedy": "Nếu chỉ quen nhờ màu, kiểm dấu tiết tấu riêng. Giữ cả hai mẩu nếu chưa phân biệt."
+    }
+  ],
+  "hints": [
+    "Bạn bắt đầu ngân lại từ đâu?",
+    "Bỏ riêng hai phía, gõ phần thiếu rồi mới bật gốc.",
+    "Giữ điểm nhấn giữa và thử trả từng nốt sát nó cho tới khi nhớ lại được."
+  ],
+  "assignment": "Từ câu của mình tìm một mẩu gợi lại được phần còn lại sau nghỉ. So hai cách rút, ghi dấu cần giữ và lần cắt làm mất nhận diện.",
+  "output": "Gốc, hai bản rút trong dự án riêng và ghi chú vị trí nhớ sai đầu tiên.",
+  "evidence": [
+    "Phần đã bỏ ở hai bản và dấu còn gõ được",
+    "Điểm thử cắt thêm, khoảng nghỉ và điều tự nhớ trước khi nghe lại"
+  ],
+  "marker": "Mốc nghe · biên mẩu đủ gợi câu",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự nhớ có thiên lệch vì bạn biết câu gốc. Chưa xác nhận khán giả sẽ nhận ra.",
+  "recheck": "Đóng hình nốt, đổi tiếng khi phát mẩu rồi thử tự hoàn thành trước khi nghe gốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Khoanh hạt nhân",
+      "levels": [
+        "Phát lại toàn câu",
+        "Nhận ra khi có nền",
+        "Rút hai phía và tái hiện phần còn thiếu",
+        "Tìm dấu vẫn còn khi đổi tiếng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn điểm dừng cắt",
+      "levels": [
+        "Càng ngắn càng tốt",
+        "Giữ đoạn thích",
+        "Chỉ lần cắt làm mất dấu",
+        "Bảo vệ hai mẩu nếu cần đối đáp"
+      ]
+    }
+  ],
+  "recall": "Dùng một câu cá nhân khác, bắt đầu từ giữa và thử xem bỏ khoảng nghỉ hay bỏ nốt cuối gây khó nhớ hơn.",
+  "week": "Trong demo mới thử dùng một mẩu chỉ dựa vào nhịp nghỉ để báo ý chính trước khi nó xuất hiện đủ. Kiểm lại sau khi đóng nền.",
+  "onward": "Dùng mẩu đó làm điểm xuất phát để tìm đỉnh cảm nhận ở P04.02.",
+  "source": "Phép rút mẩu và tự tái hiện trên câu cá nhân, không cung cấp đáp án giai điệu.",
+  "review": "Nhận ra ngay sau nghe có thể do vừa nhớ. Đảo thứ tự và cắt thêm một nốt để chọn điểm dừng.",
+  "version": 91
+}

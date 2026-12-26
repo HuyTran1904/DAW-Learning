@@ -1,0 +1,112 @@
+{
+  "id": "I04.03",
+  "problem": "Bạn có nhiều tệp giọng tên gần giống nhau mà không biết mỗi lần thu muốn thử điều gì. Cần hai lượt đủ khác để chọn, đủ giống để so.",
+  "input": "Một câu do bạn có quyền thu, điều kiện đã kiểm, một mục tiêu cảm xúc và hai tên tệp riêng. Chỉ ghi khi người thể hiện đồng ý.",
+  "alternative": "Dùng hai lượt sẵn có được phép biên tập. Nếu chỉ có lead nhạc cụ, tạo hai cách nhả trên bản sao và ghi đây là thử cách kết câu, chưa luyện thu người hát.",
+  "minutes": [
+    4,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.02",
+      "why": "Kiểm vị trí và nhận thay đổi điều kiện.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.01",
+      "why": "Đặt điều kiện dừng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Thu thêm nhiều lần giống nhau có luôn tăng cơ hội chọn được câu hay không?",
+  "explain": "Nếu không xác định cần thay điều gì, khác biệt có thể chỉ do mệt hoặc đổi vị trí. Một lượt có câu hỏi cụ thể giúp biết khi nào đã đủ.",
+  "principles": [
+    "Take là một lượt thực hiện được lưu riêng. Thử thay một quyết định, như kết một chữ gọn hoặc để nó kéo tới hơi kế. Giữ cùng nguồn đệm, mức thu và vị trí trong phép so nếu có thể.",
+    "Lấy bổ sung một phần nhỏ vẫn cần ngữ cảnh trước và sau. Nếu chỉ thu riêng một âm, nhịp lấy đà và màu hơi có thể không khớp câu cũ. Ghi luôn điều kiện làm cặp so mất giá trị."
+  ],
+  "example": "Lượt đầu có nét kể rõ nhưng cuối câu ngắt ngay trước nền đổi. Lượt hai kéo chữ hơn một chút. Khi bật nền, nếu chữ dài chen câu đáp, chọn bản ngắn dù lúc nghe riêng thích bản dài.",
+  "exception": "Một lượt bị lỗi kỹ thuật ở đầu vào không phải một biến thể cảm xúc. Xử lý điều kiện trước khi yêu cầu lặp, ngừng khi người hát cần nghỉ.",
+  "steps": [
+    {
+      "action": "Ghi tên lượt, mục tiêu riêng cho cách nhả và điều giữ cố định. Trên Playlist chừa phần trước lẫn sau câu, xác nhận đường ghi và tình trạng sẵn ghi.",
+      "check": "Tìm đúng vùng vào lại và biết sẽ nghe dấu gì khi chọn.",
+      "undo": "Nếu chuẩn bị chỉ có một chữ cô lập, mở rộng vùng để đủ lấy hơi và rời chữ."
+    },
+    {
+      "action": "Thu A rồi lưu riêng, tắt nghe lại A khi ghi B. Đổi đúng một ý ở B. Với tệp có sẵn, so điều kiện ghi biết được thay vì giả định.",
+      "check": "Hai tệp mở được, không lẫn lượt cũ, biết chỗ khác hay còn thiếu.",
+      "undo": "Nếu mic, khoảng cách hoặc mức thay đổi, ghi rõ cặp chưa tương đương. Không ép người hát làm thêm."
+    },
+    {
+      "action": "Trong Playlist cân mức phát theo phần chung, nghe mỗi lượt với nền từ trước câu và chốt một lựa chọn sơ bộ.",
+      "check": "Có lý do dừng hoặc kế hoạch bổ sung cụ thể với mốc và ngữ cảnh.",
+      "undo": "Nếu chỉ thích lượt to hơn, cân lại rồi đảo thứ tự trước khi quyết định."
+    }
+  ],
+  "checkpoint": "Nếu chỉ được lấy thêm một đoạn, bạn cần điều gì chưa có ở A hoặc B? Nếu không chỉ ra được, dừng ở hai lượt.",
+  "compare": "Nghe cùng mốc theo hai thứ tự, tách nhận xét về cách nhả khỏi tiếng phòng và độ to. Giữ nguyên tệp gốc ngay cả khi chọn một phần.",
+  "vary": "Lập kế hoạch thu bổ sung cho một chữ, xác định điểm bắt đầu sớm và kết thúc muộn đủ để so với cả câu.",
+  "problems": [
+    {
+      "sign": "Nghe như hai người cùng hát",
+      "test": "Tắt các đường cũ và mở riêng WAV B ở đường sạch.",
+      "remedy": "Nếu tệp sạch chỉ một giọng, chỉnh đường nghe. Nếu B chứa A, kiểm điểm ghi theo I04.01."
+    },
+    {
+      "sign": "Không nghe khác cách nhả",
+      "test": "Gõ lúc âm dứt, kiểm phụ âm cuối và khoảng trước câu đáp.",
+      "remedy": "Nếu cùng kết quả, ghi chưa tách được. Chỉ thử ý khác khi còn nhu cầu và người hát sẵn sàng."
+    },
+    {
+      "sign": "B khác cả phòng và mức",
+      "test": "So khoảng yên, kiểm ghi chú vị trí và gain.",
+      "remedy": "Đánh dấu không đủ căn cứ gán khác biệt cho diễn xuất, dùng như hai ứng viên riêng."
+    }
+  ],
+  "hints": [
+    "Bạn muốn chữ cuối trao lại lượt lúc nào?",
+    "Nghe cùng một câu đáp sau từng lượt và gõ lúc giọng dứt.",
+    "Giữ phần trước như nhau, thử một lần nhả gọn và một lần để âm dài hơn rồi so trên nền."
+  ],
+  "assignment": "Tổ chức hai lượt có mục đích khác nhau cho cùng câu. Ghi điều kiện kiểm được, lý do chọn sơ bộ và tiêu chí dừng hoặc lấy bổ sung.",
+  "output": "Lưu hai mã take và bảng ý đồ, nguồn, điều kiện, lựa chọn. Không ghi thông tin nhận dạng cá nhân vào sổ.",
+  "evidence": [
+    "Mã A và B, ý định nhả và điều kiện giữ hoặc chưa biết",
+    "Mốc khác nhau trên nền, chọn sơ bộ và điều kiện dừng"
+  ],
+  "marker": "Mốc nghe · từ đầu lần lấy hơi qua chỗ nhả chữ",
+  "media": "optional",
+  "required": [],
+  "limit": "Bản nhập đàn không kiểm khả năng phát âm. Hai take khác điều kiện không tách được riêng hiệu quả cách nhả.",
+  "recheck": "Sau khi nghỉ, chọn tệp theo mã, nghe lại thứ tự ngược với nền và kiểm lý do lấy thêm có còn đúng.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Lưu lượt theo ý định",
+      "levels": [
+        "Ghi chồng",
+        "Có hai tên",
+        "Hai lượt truy được, mô tả biến và điều kiện",
+        "Nhận ra cặp không tương đương do đổi đường ghi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định dừng",
+      "levels": [
+        "Cứ thu thêm",
+        "Chọn theo cảm giác",
+        "Nêu dấu nghe và lý do đủ hay thiếu",
+        "Đặt vùng bổ sung vừa đủ giữ mạch và tôn trọng người hát"
+      ]
+    }
+  ],
+  "recall": "Với một chữ cuối khó rõ, so hai lượt có ngữ cảnh trước sau rồi lập kế hoạch bổ sung ít nhất có thể hoặc giải thích vì sao không cần.",
+  "week": "Ở một câu có đáp tới sớm, cho hai lượt khác nhau về cách lấy đà. Kiểm ảnh hưởng lên phần nhả và nêu khi ưu tiên giữ nguyên toàn câu thay vì thu vá.",
+  "onward": "Chọn take trục cho cả đoạn ở I04.04, chưa ghép từng chữ vội.",
+  "source": "Phiếu take do người học lập, kiểm bằng mở WAV cục bộ và đối chiếu hai đường Playlist.",
+  "review": "Phân biệt khác biệt có chủ ý với đổi điều kiện. Không đếm số lần thu làm chất lượng.",
+  "version": 91
+}

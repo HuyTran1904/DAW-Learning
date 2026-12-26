@@ -1,0 +1,134 @@
+{
+  "id": "A05.04",
+  "problem": "Bè nghe êm lúc đứng riêng nhưng dưới câu hát lại khiến chữ chính đổi sắc thái. Bạn sẽ viết đường phụ theo đường cao độ hay theo lời?",
+  "input": "Câu tiếng Việt và phần hòa âm của bạn có một lần đổi nền. Chọn chữ phải rõ và nơi bè có thể mở rộng không gian.",
+  "alternative": "Dùng Piano roll để thử đường bè trước khi có người hát. Nêu rõ phần phát âm, cách lấy hơi và khả năng hát còn chờ thử.",
+  "minutes": [
+    6,
+    15,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.05",
+      "why": "Dẫn bè độc lập qua chỗ đổi nền.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.07",
+      "why": "Xác định vùng hát dự kiến.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.02",
+      "why": "So cách nghe nghĩa trước sau.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giữ khoảng cách cao độ cố định với giọng chính, điều gì xảy ra khi hợp âm đổi dưới một chữ ngân?",
+  "explain": "Bè hòa âm tạo quan hệ cao độ với cả giọng dẫn lẫn phần nền. Có thể tạm cùng một cao độ, đứng yên khi lead chuyển hoặc nghỉ. Không bắt buộc mỗi âm tiết có một nốt bè tách rời.",
+  "principles": [
+    "Quãng đo khoảng cách hai cao độ. Cùng một quãng có thể tạo vai khác khi đặt trên bass mới. Tại điểm đổi, nghe nốt bè với bass, với lead rồi với cả hai.",
+    "Một đường bè dễ hát riêng chưa chắc giúp rõ lời khi ghép. Hai cách nhả chữ khác nhau có thể kéo tai khỏi đường kể. Kiểm chỗ lấy hơi, chuyển giữa hai tiếng và thanh điệu nghe được trong ngữ cảnh."
+  ],
+  "example": "Bè đang đứng yên khi lead đi lên. Qua chỗ đổi nền, nốt giữ tạo sức căng lấn từ khóa. Thử cho bè nghỉ ở đúng chữ, so với giữ rồi giải sau. Nghe câu kế để biết có mất lực nâng không.",
+  "exception": "Cọ ngắn có thể là chủ đích. Đừng bỏ chỉ vì nhìn thấy một nốt ngoài hợp âm nếu đường đi và điểm đến nghe rõ, nghĩa còn nguyên.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu từ khóa, nơi đổi nền và khoảng thở. Trên Piano roll ghi riêng phạm vi cho bè và vai nốt đang cân nhắc ở hai phía.",
+      "check": "Nêu được quan hệ với lead và nền ở từng phía.",
+      "undo": "Nếu chưa nghe rõ, giữ bass và lead trước rồi thêm lại phần giữa."
+    },
+    {
+      "action": "Tự viết hai cách nâng cùng chữ với một bè phụ. Thử cho bè có hướng đi riêng ở một bản và thay mật độ hoặc vị trí nghỉ ở bản kia. Giữ nguyên giọng chính.",
+      "check": "Có thể theo bè riêng qua chỗ đổi, không phải gồng để thử nốt.",
+      "undo": "Nếu bè vượt vùng dự kiến, đổi âm vực hoặc cho nghỉ, chờ người hát xác nhận."
+    },
+    {
+      "action": "Ghép cùng mức, nghe stereo rồi mono ở đoạn đông. So với khi bỏ bè đúng một chữ. Nếu có giọng, nghe phụ âm cuối và khoảng lấy hơi.",
+      "check": "Tách được lợi ích hòa âm và ảnh hưởng đến từ nghe ra.",
+      "undo": "Nếu từ đổi nghĩa, kiểm cách lên xuống giữa hai âm tiết và thử lùi điểm vào bè."
+    }
+  ],
+  "checkpoint": "Nếu chỉ nghe các cao độ bằng tiếng đàn, phần nào trong ý đồ chưa thể xác nhận?",
+  "compare": "So A/B từ trước lần đổi nền và trả bản chỉ lead. Chọn theo độ nâng từ khóa, đường đi riêng và khả năng nhận lời. Giữ khoảng trống nếu cả hai hướng che từ.",
+  "vary": "Chuyển bè xuống dưới lead và kiểm lại cả bass lẫn vùng nói tự nhiên dự kiến.",
+  "problems": [
+    {
+      "sign": "Bè vững với lead nhưng chênh khi trả nền",
+      "test": "Bật bass riêng đúng lúc đổi hòa âm.",
+      "remedy": "Xét lại vai của nốt giữ ở nền mới, chọn đường giải khác hoặc nghỉ."
+    },
+    {
+      "sign": "Nghe hai cách đọc cùng chữ",
+      "test": "So điểm tới nguyên âm và phần nhả của hai lượt.",
+      "remedy": "Thu gọn phần lời ở bè phụ hoặc cho đồng âm có chủ đích rồi nghe lại cả câu."
+    },
+    {
+      "sign": "Bè biến mất ở mono",
+      "test": "Tắt hiệu ứng rộng và nghe hai đường ở giữa.",
+      "remedy": "Sửa phân vai âm vực hoặc cách vào trước khi tăng mức."
+    }
+  ],
+  "hints": [
+    "Chữ nào phải nghe đúng ngay lần đầu?",
+    "Nốt bè còn vai gì khi chỉ còn bass?",
+    "Bỏ bè tại chỗ đổi nền rồi nói phần ý bị mất."
+  ],
+  "assignment": "Sáng tạo hai đường bè cho cùng một câu có đổi nền, chỉ một bè bổ sung mỗi phiên. Tự chọn vùng hát, vị trí cùng âm hoặc im và cách nâng từ khóa. Giữ lead, đối chiếu ý nghĩa, điểm thở và sức căng.",
+  "output": "Nộp hai WAV cùng vùng, giữ đường bè riêng và bản ghi mốc hòa âm. Ghi rõ dùng tiếng thay ở đâu.",
+  "evidence": [
+    "Chữ, âm vực và vùng còn chờ người hát",
+    "Vai bè với lead và bass ở hai phía",
+    "Cách vào, cùng âm hoặc nghỉ của A và B",
+    "Độ rõ trong đoạn dày, mono và stereo"
+  ],
+  "marker": "Mốc nghe · từ khóa qua điểm đổi nền và chỗ nhả chữ",
+  "measure": "keys",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không suy vùng hát thoải mái hoặc độ rõ lời từ nốt MIDI. Đường bè được phép khác hướng nếu bảo vệ ý đồ.",
+  "recheck": "Gõ theo chỗ thở, nghe bè riêng rồi ghép cả nền ở mức nhỏ. Ghi tiếng đầu tiên bạn nghe khác dự tính.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dẫn bè theo hai quan hệ",
+      "levels": [
+        "Chép khoảng cố định chưa kiểm",
+        "So với lead",
+        "Kiểm lead và bass trước sau đổi nền, có vùng và chỗ nghỉ",
+        "Đổi sang bè dưới, phát hiện và xử lý nơi tranh bass"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Nâng từ có chủ đích",
+      "levels": [
+        "Phủ bè toàn câu không giải thích",
+        "Chỉ định một chữ",
+        "Hai cách nâng khác nhau, có so khi bỏ và nghe trong đoạn dày",
+        "Bảo vệ một chỗ đồng âm hoặc im khi chất giọng thay đổi"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Nêu giới hạn thử giọng",
+      "levels": [
+        "Nhận đã hát được từ lưới",
+        "Nêu loại tiếng dùng",
+        "Tách phần nghe được, phần dự kiến và điều cần thử lại",
+        "Thay đổi quyết định có căn cứ khi có dữ kiện diễn mới"
+      ]
+    }
+  ],
+  "recall": "Viết hai cách đặt một bè dưới câu khác. Nộp cặp, kiểm chỗ đổi nền và chọn lúc cùng âm hoặc nghỉ.",
+  "week": "Trên câu dày hơn có chỗ ngân vượt lần đổi bass, thiết kế hai hướng giới hạn âm vực hẹp hơn và nêu chi phí khi gộp mono.",
+  "onward": "A05.05 dành một vai trả lời ở khoảng trống thay vì đi theo lời.",
+  "source": "Ghi chú phân vai hòa âm và thử giọng do học viên cung cấp.",
+  "review": "Xem có kiểm cả hợp âm lẫn chữ trước khi kết luận. Đừng mặc định khoảng rộng hơn luôn rõ hơn.",
+  "version": 91,
+  "creation": "Tự viết hai đường hòa âm dưới cùng lời và điểm đổi nền, giới hạn một bè phụ, lựa chọn nơi đồng âm hoặc nhường để bảo vệ nghĩa và khoảng thở."
+}

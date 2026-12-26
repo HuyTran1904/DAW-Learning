@@ -1,0 +1,112 @@
+{
+  "id": "I01.07",
+  "problem": "Bạn muốn lần hai của cùng câu hát có vẻ còn chờ, nhưng không muốn sửa một nốt hay cách phát chữ nào của người hát.",
+  "input": "Câu có âm giữ dài đã viết hoặc tự thu, bè đệm trước và sau nó tách riêng. Giữ một bản câu dẫn cố định.",
+  "alternative": "Không có bản thu, dùng đường nhạc cụ có nốt ngân, giữ cùng tiếng và độ dài. Chỉ nhận xét cảm giác giai điệu.",
+  "minutes": [
+    5,
+    17,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.03",
+      "why": "Biết một nốt có thể là âm mở rộng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.04",
+      "why": "Tách gốc khỏi âm thấp nhất.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu cùng một nốt chính ở cùng vị trí, cảm giác của nó có nhất thiết giữ nguyên khi đệm đổi?",
+  "explain": "Không. Vị trí của nốt đó so với gốc và với đường đi của bè dưới có thể đổi. Một âm nghe vững trên nền này có thể nghe còn chờ trên nền khác.",
+  "principles": [
+    "Đổi hòa âm dưới câu có sẵn nghĩa là thay khối đỡ hoặc đường đi tới nó trong khi giữ câu chính. Với một âm chung, thử xem nó thuộc vai nào trong từng nền, như gốc, âm ba hoặc màu mở rộng.",
+    "Đổi thế đảo chỉ đổi đáy trong cùng nhóm âm. Đổi quan hệ của nốt giữ với gốc cần thử hai cách hiểu hòa âm thực sự khác. Đừng kết luận chức năng đổi chỉ từ việc đổi tên ký hiệu."
+  ],
+  "example": "Nốt kéo dài nghe như đã kết sớm khi nó trùng gốc. Thử nền khác để nó thành âm bên trong khối rồi phát từ trước tới câu sau. Nếu nghe còn đợi nhưng bass mới gây giật, thử đổi cách nối trầm trước khi loại cả phương án.",
+  "exception": "Nếu âm giữ chính là chỗ người hát cần đáp xuống dứt khoát, tạo thêm chờ bằng đổi nền có thể đi ngược ý của câu.",
+  "steps": [
+    {
+      "action": "Trong Playlist khóa lựa chọn bằng cách giữ cùng một clip lead ở cả hai bản. Xác định nốt ngân trong Piano roll hoặc dò bằng phím, ghi hai gốc có thể đỡ nốt ấy và quan hệ dự kiến.",
+      "check": "Giải thích được hai vai của cùng cao độ.",
+      "undo": "Nếu chỉ đổi âm thấp trong cùng một khối, kiểm lại gốc bằng F03.02."
+    },
+    {
+      "action": "Thay khối đệm tại nốt ấy trên bản sao. Giữ nguyên nhịp đổi, màu và mức gần bằng. Nghe cặp lead với nền rồi phát cùng hai khối hai bên.",
+      "check": "Chỉ được cảm giác khác ở chính nốt và chi phí đi tới, rời đi.",
+      "undo": "Nếu chỉ nền mới nghe rời, theo từng bè nối và thử điều chỉnh bass riêng trên bản thứ ba."
+    },
+    {
+      "action": "Trả câu về hai lần xuất hiện trong bố cục, ngừng ngay sau âm chung ở từng lần rồi nghe tiếp.",
+      "check": "Biết lần hai mở thêm kỳ vọng hay đã làm câu khó nhận ra.",
+      "undo": "Nếu không còn nhận ra nét, kiểm hai clip lead thật sự giống nhau trước khi trách hòa âm."
+    }
+  ],
+  "checkpoint": "Với mỗi nền, nốt đang là thành phần nào? Nếu bạn bỏ câu trước, ý nghĩa chờ có còn như lúc nghe đủ không?",
+  "compare": "Dùng một bản lead duy nhất, so nền A và B ở cùng mức. Nghe cả phần vào và phần thoát, không trộn lượt sửa đường bass vào phép thử đầu.",
+  "vary": "Chuyển phép thử xuống một nốt rất ngắn. Kiểm có đủ thời gian nghe đổi vai hay chỉ nghe thêm một cú nhấn.",
+  "problems": [
+    {
+      "sign": "Nền mới nghe lạc riêng một chỗ",
+      "test": "Nghe từng cặp bè đi vào và đi ra khi tắt lead.",
+      "remedy": "Nếu bass nhảy giành chú ý, thử cách xếp khác của cùng nền và kiểm đủ hai phía."
+    },
+    {
+      "sign": "Không nghe đổi ý",
+      "test": "Kéo dài riêng đoạn thử trên bản sao, nghe nốt chính và hai gốc rồi đưa về thời lượng thật.",
+      "remedy": "Nếu chỉ nghe ra khi kéo dài, ghi giới hạn ở tốc độ thật, không buộc đổi nền."
+    },
+    {
+      "sign": "Tưởng đổi nền nhưng chỉ đổi thế",
+      "test": "Liệt kê các âm cấu tạo, tìm gốc sau khi bỏ lớp nhân đôi.",
+      "remedy": "Chọn một quan hệ với gốc khác và nghe lại từ bản lead cố định."
+    }
+  ],
+  "hints": [
+    "Bạn có thể gọi tên hai vai của nốt đó mà không dựa nốt bass không?",
+    "Nghe riêng nốt dài và từng khối rồi trả câu trước và sau.",
+    "Dùng cùng một clip dẫn, thử một nền có nốt đó là gốc và một nền coi nó là âm khác, sau đó kiểm hai biên."
+  ],
+  "assignment": "Giữ nguyên câu dẫn, thử hai cách hiểu hòa âm cho một nốt chung. Chọn cách kể cho lần hai và bảo vệ cả đoạn vào lẫn đoạn thoát.",
+  "output": "Lưu hai nền với cùng đường dẫn, ghi nốt giữ, vai so với mỗi gốc và kết quả khi đặt lại vào câu.",
+  "evidence": [
+    "Cao độ cố định và hai quan hệ thực với gốc",
+    "Hướng chờ ở lần hai, mối nối trước sau và giá phải trả"
+  ],
+  "marker": "Mốc nghe · nốt chung cùng hai biên đệm",
+  "media": "optional",
+  "required": [],
+  "limit": "Tên hợp âm có thể có hơn một cách phân tích. Ghi giả định gốc và dùng diễn biến nghe được để kiểm.",
+  "recheck": "Đảo thứ tự hai nền, thử dự đoán có thể dừng ở nốt giữ hay cần đi tiếp rồi bật phần sau.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Hai cách hiểu một nốt",
+      "levels": [
+        "Chỉ ghi tên preset",
+        "Chỉ nốt chung",
+        "Xác định gốc và quan hệ khác nhau",
+        "Loại cách giải thích chỉ do đảo hoặc đổi âm vực"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Gắn nền mới vào câu",
+      "levels": [
+        "Chỉ nghe khối riêng",
+        "Nghe với lead",
+        "So hướng chờ và hai biên khi giữ lead",
+        "Biết khi giữ nền cũ vì thời gian quá ngắn"
+      ]
+    }
+  ],
+  "recall": "Đổi sang nốt chính ngắn, thử hai vai hòa âm của nó và kiểm ý định có nghe được ở nhịp thật.",
+  "week": "Làm hai bối cảnh cho cùng một đoạn đáp. Lần đầu cần ngỏ, lần sau phải khép mà không đổi câu dẫn. Bảo vệ đường đi vào và ra ở cả hai.",
+  "onward": "Nếu nốt đúng nhưng đổi nền sai lúc, kiểm nhịp hòa âm với lời ở I01.08.",
+  "source": "Phân tích âm chung theo gốc và so hai bối cảnh hòa âm dưới cùng một nguồn dẫn.",
+  "review": "Một nốt đứng yên vẫn có thể đổi nghĩa. Tách đổi gốc, đổi thế và thời lượng nghe.",
+  "version": 91
+}

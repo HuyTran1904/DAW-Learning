@@ -1,0 +1,155 @@
+{
+  "id": "F05.10",
+  "problem": "Nghe riêng thì vòng có vẻ ổn, nhưng mở nhỏ bạn mất ý chính đúng lúc quay về đầu. Bạn có thể tự cứu bản cân này và tìm lại đủ năm vòng đã làm không?",
+  "input": "Dự án trống, nguồn hợp lệ, bốn vòng trước với mã lưu riêng, nơi giữ bản gốc và WAV vòng thứ năm. Chọn một điểm tựa cần theo khi nghe nhỏ.",
+  "alternative": "Có thể dựng bằng chuột. Thiếu vòng cũ thì lưu nháp, quay lại F01.10 đến F04.10 làm hoặc tìm lại sản phẩm thiếu. Không đổi tên một bản cho đủ hồ sơ.",
+  "minutes": [
+    7,
+    24,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.10",
+      "why": "Có vòng kiểm mạch nhịp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.10",
+      "why": "Có vòng kiểm cao độ trụ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.10",
+      "why": "Có vòng hỏi đáp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.10",
+      "why": "Có vòng kiểm chuyển động trống và bass.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.07",
+      "why": "Kiểm mono rồi trả stereo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.09",
+      "why": "Xác nhận WAV trên đường sạch.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi vặn nhỏ, chi tiết nào bạn muốn nhận ra đầu tiên và dấu nào giúp chân không lạc lúc quay về đầu?",
+  "explain": "Lần này bạn tự chọn cách cân và tiêu chí dừng. Vòng cần giữ được vai chính qua biên khi nghe nhỏ. Hồ sơ cả năm vòng cho phép kiểm lại từng kỹ năng thay vì dựa vào trí nhớ hoặc số tệp.",
+  "principles": [
+    "Nghe qua biên từ giữa vòng giúp phát hiện thay đổi đột ngột về số lớp, đuôi và mức. Nếu một tiếng vào hai lần, chỉnh fader có thể làm phần còn lại yếu đi mà không giải quyết nguyên nhân.",
+    "Giữ bản đầu, thử một thay đổi trên bản riêng rồi cân gần mức khi so. Có thể quay lại A nếu B làm hại điểm khác. Bản giao cần định danh riêng và ghi rõ nếu nội dung lấy lại từ A."
+  ],
+  "example": "Ở mức nhỏ, tiếng dẫn biến mất khi đệm trở lại đầu vòng. Kéo đệm xuống giúp tiếng dẫn rõ nhưng làm nửa sau trống. Thử giảm riêng phần cạnh tranh tại biên, nghe lại cả giữa lẫn đầu rồi gộp mono. Nếu không còn lợi ích rõ, giữ A và ghi vì sao.",
+  "exception": "Đầu vòng có thể chủ ý nổi mạnh để đánh dấu lần mới. Nếu người nghe vẫn theo được ý và không cần chỉnh mức, đừng san phẳng chỉ để hai cột giống nhau.",
+  "steps": [
+    {
+      "action": "Từ dự án trống dựng vòng mới theo vai bạn tự chọn. Ghi đường đi tới Master, cân từng lớp, lưu A. Nghe từ giữa qua đầu ở mức nhỏ, chỉ chỗ khó theo.",
+      "check": "Có một dấu nhịp và một chi tiết chính để kiểm. Nếu chưa thấy lỗi, thử hạ riêng lớp dẫn trên bản tập rồi xác định khi nó bị che.",
+      "undo": "Giữ gốc riêng, ghi rõ lỗi chủ động. Nếu nghe cú đúp, kiểm biên theo F04.09 trước khi cân."
+    },
+    {
+      "action": "Lưu B, thay đúng một quan hệ mức để cứu chỗ khó. So A và B sau khi cân mức nghe rồi thử mono. Khôi phục stereo và xuất WAV từ phương án chọn.",
+      "check": "Mở WAV theo F05.09. Nghe ở giữa, qua biên và khi nhỏ, ghi cả tác dụng phụ cùng điều còn chưa chắc.",
+      "undo": "Nếu chỉ WAV lỗi, kiểm đường xuất. Nếu B làm mất nhịp, trở lại A rồi ghi lý do trong phiên bản giao."
+    },
+    {
+      "action": "Lập hồ sơ từng vòng theo thứ tự nhịp, cao độ, hỏi đáp, chuyển động, cân bằng. Mở lại mỗi dự án, ghi mã gốc, mục tiêu và nguồn, lần sửa, lựa chọn cuối, kết quả tại mốc riêng.",
+      "check": "Năm mã dẫn tới năm dự án khác nhau, mỗi vòng có một phép thử phân biệt được với bốn vòng kia.",
+      "undo": "Nếu một dự án thiếu tệp, lưu nháp và khôi phục từ bản dự phòng. Chỉ ghi đã mở lại sau khi thực sự thử."
+    }
+  ],
+  "checkpoint": "Khi phát từ giữa thay vì từ đầu, bạn còn nhận đúng vai dẫn không? Khi mở hồ sơ, chỉ từ mã và mốc có tìm lại được quyết định của từng vòng không?",
+  "compare": "Nghe cùng thiết bị và vùng, đổi thứ tự A và B, giữ mức nhỏ ổn định. So qua biên và một mốc giữa trước khi chọn. Mở lại WAV với đường kiểm sạch.",
+  "vary": "Tạo vòng mới với vai dẫn khác. Tự chọn hai phép kiểm có ích nhất rồi giải thích vì sao không cần phép thứ ba cho quyết định hiện tại.",
+  "problems": [
+    {
+      "sign": "Đầu vòng nhảy mức",
+      "test": "Tắt từng lớp trở vào ở biên, kiểm trùng clip rồi xem mức tổng và đuôi cũ.",
+      "remedy": "Gỡ đúng lần kích thừa nếu có. Nếu do cân, hạ riêng điểm lấn và nghe lại giữa vòng."
+    },
+    {
+      "sign": "Nhỏ thì mất ý, mono càng khó theo",
+      "test": "Thử riêng lớp dẫn khi gộp rồi ghép nền, kiểm ở cả hai mốc.",
+      "remedy": "Nếu chỉ bị che khi ghép, thử hạ nền trước. Nếu suy khi tách, kiểm mở rộng. Trả stereo trước khi xuất."
+    },
+    {
+      "sign": "Hồ sơ có năm tên nhưng thiếu dự án",
+      "test": "Đối chiếu mã gốc, vị trí lưu và mục đích từng vòng. Mở lại bản đã ghi.",
+      "remedy": "Gộp các lần xuất của cùng vòng vào một hồ sơ. Quay lại bài còn thiếu để tạo sản phẩm riêng rồi kiểm."
+    }
+  ],
+  "hints": [
+    "Nếu chỉ nghe nhỏ, bạn còn nhận ra vòng này nhờ chi tiết nào?",
+    "So từ giữa qua đầu, tắt riêng lớp vừa trở lại và ghi điều còn nghe.",
+    "Giữ nguyên lớp dẫn, thử giảm lớp lấn ở bản riêng. Kiểm mono, trả stereo và mở lại WAV trước khi chọn."
+  ],
+  "assignment": "Tự làm vòng thứ năm từ dự án trống, thử cứu một điểm cân chưa ổn ở chỗ nối. Giao WAV nghe nhỏ được và hồ sơ năm vòng có mục đích riêng, nêu lý do giữ hay bỏ lần sửa.",
+  "output": "WAV vòng 5, bản đầu và bản thử, năm hồ sơ dự án với nguồn, phiên bản, mốc kiểm và kết quả mở lại. Đề ôn chỉ cần vòng mới và nhật ký riêng.",
+  "evidence": [
+    "Vai dẫn, điểm khó ở biên và quan hệ mức trước sau",
+    "Kết quả nghe nhỏ, gộp mono, trả stereo và mở WAV",
+    "Lý do giữ hoặc bỏ sửa, điều chưa kiểm và cách tìm lại bản gốc"
+  ],
+  "marker": "Mốc nghe · từ giữa qua đầu vòng đã xuất",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Sổ kiểm tính đầy đủ và mã trùng theo khai báo. Một WAV không xác nhận năm dự án độc lập, quyền nguồn hay kỹ năng thu thật.",
+  "recheck": "Mở WAV từ thư mục giao rồi chọn lại một hồ sơ cũ, tìm dự án và thử đúng mốc ghi khi không mở hướng dẫn.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Cân theo mục tiêu",
+      "levels": [
+        "Chọn theo độ lớn",
+        "Nêu vai dẫn",
+        "So hai mốc ở mức nhỏ và bảo vệ quyết định",
+        "Đổi vai và chọn phép thử khác phù hợp"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Cứu điểm nối",
+      "levels": [
+        "Tăng tổng",
+        "Tìm lớp tại biên",
+        "Tách đúp khỏi lấn mức, kiểm mono và trả stereo",
+        "Phân biệt tệp giao bị lỗi với lỗi bản cân mới"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Truy lại sản phẩm",
+      "levels": [
+        "Chỉ có tên tệp",
+        "Tìm được vòng mới",
+        "Mở lại năm dự án theo mã và mốc riêng ở đề chính",
+        "Khôi phục một liên kết thiếu rồi kiểm độc lập"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Chuyển kỹ năng",
+      "levels": [
+        "Dựa vào mẫu sẵn",
+        "Nhắc lại mục đích cũ",
+        "Dùng phép kiểm từ vòng trước để tự cứu vòng 5",
+        "Tự chọn và bác bỏ phép thử trên một vòng mới"
+      ]
+    }
+  ],
+  "recall": "Tạo vòng thứ sáu với vai dẫn mới. Tự chọn mốc kiểm nhỏ, cứu một quan hệ mức, mở lại bản xuất và ghi mã cùng kết quả. Không nộp lại năm hồ sơ.",
+  "week": "Bắt đầu một vòng khác phục vụ người nghe dùng một loa. Lập tiêu chí trước, thử bản cân thay thế, giữ hoặc bỏ có lý do rồi mở lại WAV từ nhật ký.",
+  "onward": "Chọn vòng có ý rõ nhất làm chất liệu để phát triển dài hơn ở P01. Giữ cả năm dự án gốc.",
+  "source": "Bài bàn giao cấp 1 kết hợp F01–F05, Mixer, kiểm mono, WAV và hồ sơ tự khai.",
+  "review": "Năm tệp chưa phải năm dự án. Mở lại theo mã gốc và mốc riêng, bảo vệ quyết định kể cả khi quay về A.",
+  "version": 91
+}

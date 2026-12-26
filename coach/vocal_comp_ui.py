@@ -2,7 +2,7 @@
 import streamlit as st
 from streamlit.components.v1 import html
 
-from .ab_player import wav_loop_html
+from .ab_player import lesson_audio_uri, wav_loop_html
 from .vocal_comp import Cut, Plan, Session, demo, jump, load, package, preview, quiet_point, recheck, render, restore, wav
 
 
@@ -104,7 +104,7 @@ def _listen(session: Session, plan: Plan, prefix: str) -> None:
         html(wav_loop_html(a, b, labels=labels), height=105)
     st.caption("Bật và tắt nền, so nhịp thở, phụ âm và khoảng hụt tiếng. Crossfade tuyến tính có thể "
                "làm mỏng hai take lệch pha. Nghe lại bản ghép trọn câu trước khi xuất.")
-    st.audio(wav(comp, session.rate), format="audio/wav")
+    st.audio(lesson_audio_uri(wav(comp, session.rate)), format="audio/wav")
     st.caption("Bản ghép WAV 24-bit giữ tần số lấy mẫu gốc và không chứa nhạc nền. "
                "Gói ZIP có thêm CSV, comp.json và hướng dẫn. Giữ cả hai take gốc để mở lại.")
     st.download_button("Tải gói ghép vocal", package(session, plan), "Vocal-Comp.zip",

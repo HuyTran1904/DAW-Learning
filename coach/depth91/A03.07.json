@@ -1,0 +1,117 @@
+{
+  "id": "A03.07",
+  "problem": "Lời vừa rõ khi đọc riêng, ghép trống vào lại như đang nhấn nhầm từ. Bạn có thể đổi cách nghe câu mà vẫn giữ nguyên giọng không?",
+  "input": "Câu tiếng Việt bạn tự thu, một bè gõ trầm và một bè có đầu sáng. Chọn từ cần người nghe hiểu đúng.",
+  "alternative": "Dùng câu nói tự có thay giọng hát. Nếu không có bản giọng, gõ nhịp âm tiết và ghi nháp, chưa kết luận về độ rõ chữ.",
+  "minutes": [
+    4,
+    11,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.05",
+      "why": "Liên hệ nghĩa với nhấn trong câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.07",
+      "why": "Xác định lúc nghe ra tiếng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.02",
+      "why": "Tạo độ lơi riêng cho một vai.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu cú trống đến khi nghe thấy phụ âm đầu thay vì khi nguyên âm rõ nhất, chữ nào sẽ bị hút chú ý?",
+  "explain": "Mép tệp có thể gồm khoảng im và hơi. Âm đầu gợi nhận dạng chữ, thân nguyên âm mang nhiều thông tin về cao độ và độ dài. Điểm nghe như trọng tâm có thể nằm sâu trong âm tiết.",
+  "principles": [
+    "Nhấn nghĩa là làm nổi một từ trong câu. Thanh điệu giúp phân biệt tiếng trong tiếng Việt. Đổi chỗ nhấn trống có thể đổi sự chú ý, không tự đổi đường cao độ đã hát.",
+    "Một cú gõ có thể đỡ nhấn bằng cách đến cùng lúc, cũng có thể làm chữ nổi lên vì nhường đúng khoảng. Thử hai quan hệ trên cùng bản giọng."
+  ],
+  "example": "Từ chính có âm đầu nhẹ. Khi thêm tiếng sáng đúng chỗ, bạn vẫn nghe được cao độ nhưng khó phân biệt từ. Thử dời tiếng sáng sang chỗ đáp và nghe cả câu trước khi đụng tới giọng.",
+  "exception": "Nếu nghe riêng đã nhầm từ, việc dời trống không đủ kiểm tra phát âm. Đánh dấu câu cần diễn lại, đừng quy hết cho nhịp.",
+  "steps": [
+    {
+      "action": "Nghe giọng trần không đọc chữ. Chép lại cụm nghe được, khoanh từ đổi nghĩa nếu mất và đánh dấu âm đầu, thân, hơi sau.",
+      "check": "Có khoảng cần bảo vệ và một khoảng có thể chen.",
+      "undo": "Không tách được âm đầu thì đánh dấu cả khoảng nghi ngờ, tránh gán chính xác giả."
+    },
+    {
+      "action": "Trong Piano roll giữ giọng đứng yên. So một cú trầm đỡ nhấn với cách đáp sau từ. Lần kế chỉ thay chỗ tiếng sáng.",
+      "check": "Biết thay đổi nào khiến tai hướng sang từ khác.",
+      "undo": "Nếu bản sau luôn thắng, cân lại mức và đổi thứ tự."
+    },
+    {
+      "action": "Nghe nhỏ cả câu với nền đầy đủ. Che lời rồi ghi từ nổi nhất, đối chiếu ý định.",
+      "check": "Phân biệt nghe ra từ với hiểu nhấn đúng nghĩa.",
+      "undo": "Nếu đã thuộc lòng, để hôm khác nghe lại và ghi hạn chế của việc tự chép."
+    }
+  ],
+  "checkpoint": "Bạn muốn âm nào được chú ý hay muốn cả từ được hiểu?",
+  "compare": "Nghe A/B cùng mức từ trước lúc phát âm. So lần đầu nhận chữ với ý nghĩa sau hết câu. Giữ bản đơn giản nếu thêm đáp làm nhấn sai.",
+  "vary": "Chuyển điểm quan trọng sang một từ khác trong chính câu, không chạm đường giọng.",
+  "problems": [
+    {
+      "sign": "Từ mất khi bật lớp sáng",
+      "test": "Tắt đúng lớp đó rồi giữ nguyên bè trầm.",
+      "remedy": "Dời hoặc bỏ một lần gõ và nghe lại cả từ kế."
+    },
+    {
+      "sign": "Câu có vẻ trễ dù phụ âm đúng vạch",
+      "test": "Gõ theo nguyên âm thay cho mép clip.",
+      "remedy": "Đổi quan hệ trống với thân chữ, giữ âm đầu rồi kiểm khoảng thở."
+    }
+  ],
+  "hints": [
+    "Bỏ từ nào thì câu đổi ý?",
+    "Lớp nào tranh với lúc nhận ra từ?",
+    "Nghe lại chỉ giọng và một cú trống ở hai phía của chữ."
+  ],
+  "assignment": "Tự viết hai cách đối thoại giữa trống và cùng một câu giọng. Giữ tempo, giọng và tối đa hai lớp gõ. Tự chọn cách đỡ hoặc nhường, bảo vệ một từ khóa và làm rõ cách chuyển sang từ sau.",
+  "output": "Nộp hai WAV cùng vùng có giọng, giữ giọng trần tại máy và ghi phiên đã dùng.",
+  "evidence": [
+    "Từ khóa và khoảng nhận chữ",
+    "Vai từng lớp trong hai cách",
+    "Từ nghe nổi, chỗ đổi ý và quyết định"
+  ],
+  "marker": "Mốc nghe · âm đầu, thân từ khóa và điểm vào từ sau",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự chép câu đã biết dễ bị trí nhớ dẫn dắt. Không suy độ rõ với mọi người nghe từ lần tự thử.",
+  "recheck": "Nghỉ rồi nghe một bản trước khi xem tên. Chép lại cụm và so với khi bỏ riêng bè sáng.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe được chữ và hướng nhấn",
+      "levels": [
+        "Chỉ đối chiếu lưới",
+        "Chỉ ra được từ chính khi solo",
+        "So âm đầu, thân và nhấn cả câu qua hai bản",
+        "Nhận ra từ còn rõ nhưng sai nhấn ở câu mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Viết quan hệ với lời",
+      "levels": [
+        "Dịch toàn trống không kiểm",
+        "Có thay đổi ở từ chính",
+        "Hai cách phân vai khác nhau, bảo vệ cả từ sau",
+        "Đổi mật độ lời vẫn giải thích lúc nên bỏ một cú"
+      ]
+    }
+  ],
+  "recall": "Với câu tự nói mới có từ ngắn ở cuối, thiết kế hai cách đáp và kiểm lại khi nghe nhỏ.",
+  "week": "Lấy câu dày âm tiết khác, viết hai cách chỉ với một lớp gõ. So khả năng nhận từ sau khi nghe cách ngày.",
+  "onward": "A03.08 kiểm lúc tốc độ thay đổi còn đủ khoảng cho chữ không.",
+  "source": "Giọng tự có, ghi chú tự chép và bản thử tắt từng vai.",
+  "review": "Xem lý do chọn có nhắc tới nghĩa câu hay chỉ mô tả sự trùng vạch.",
+  "version": 91,
+  "creation": "Tự thiết kế hai cách đỡ hoặc nhường từ khóa dưới cùng một câu giọng. Giới hạn hai lớp gõ và bảo vệ cả nghĩa lẫn điểm nối sang từ kế."
+}

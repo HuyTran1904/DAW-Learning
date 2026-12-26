@@ -1,0 +1,101 @@
+{
+  "id": "F02.01",
+  "problem": "Bạn nghe được một tiếng nhưng khi kéo bàn phím sang vùng khác lại mất chỗ đặt Đô. Hãy tự tìm mốc bằng hình và kiểm hướng bằng tai.",
+  "input": "Piano roll của tiếng đàn có cao độ rõ. Cuộn tới vùng nhìn thấy cả cụm hai và ba phím đen.",
+  "alternative": "Dùng chuột trên dải phím dọc. Không cần đàn thật. Nếu không nghe được, chỉ luyện chỉ phím và ghi chưa kiểm hướng.",
+  "minutes": [
+    3,
+    8,
+    6
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.05",
+      "why": "Dùng phím nghe thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.03",
+      "why": "Tách cao với to.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đô và Fa đều là phím trắng ngay dưới một cụm phím đen trên dải dọc. Điều gì phân biệt hai mốc khi giấu chữ?",
+  "explain": "Đô ở phía thấp ngay sát cặp hai phím đen. Fa ở phía thấp sát cụm ba. Cụm bị cắt ở mép cửa sổ có thể khiến bạn đếm nhầm.",
+  "principles": [
+    "Trên bàn phím ngang, cao độ thường tăng về bên phải. Trong Piano roll của FL, hướng tăng là đi lên. Muốn tìm vị trí tương ứng bên trái một cụm trên đàn, nhìn về phía thấp hơn của cụm trên màn hình.",
+    "Phím trắng theo chiều cao dần có tên C Đô, D Rê, E Mi, F Fa, G Sol, A La, B Si rồi lặp lại. Hai phím cùng tên ở hai vùng khác nhau không phát cùng cao độ tuyệt đối."
+  ],
+  "example": "Nghe thử phím trắng ngay dưới cụm tưởng là hai phím đen. Cuộn thêm thấy phím đen thứ ba trước đó bị khuất. Đó là Fa. Tìm cặp hai nguyên vẹn, chọn Đô phía thấp rồi kiểm lại tên trên nhãn nếu có.",
+  "exception": "Kênh gõ có thể đặt các mẫu khác nhau trên từng phím. Vị trí phím vẫn có tên nhưng tiếng phát ra không chắc đi từ thấp lên cao.",
+  "steps": [
+    {
+      "action": "Mở Piano roll, phóng đủ cao để thấy trọn cụm đen. Chỉ hai cụm liên tiếp, tìm phím trắng phía thấp của từng cụm.",
+      "check": "Phân biệt được Đô và Fa dù chưa nhìn chữ. Thử nhấp ở dải phím để nghe.",
+      "undo": "Nếu không thấy đủ cụm, cuộn về giữa. Không dùng nhóm bị cắt ở mép."
+    },
+    {
+      "action": "Tìm Đô cùng tên ở cụm hai kế tiếp phía trên. Nghe hai phím rời ở mức nhỏ rồi đổi thứ tự.",
+      "check": "Nghe hướng đảo lại dù hai tên giống nhau.",
+      "undo": "Nếu chỉ nghe tiếng gõ khác nhau, đổi sang tiếng đàn định cao và kiểm lại cùng vị trí."
+    }
+  ],
+  "checkpoint": "Có phải bạn đang chỉ ngay phím đen đầu cụm không? Chọn phím trắng kề phía thấp rồi kiểm số phím đen phía trên.",
+  "compare": "Cùng tiếng đàn, không thay mức. Tìm mốc bằng hình trước, nghe hướng rồi kiểm bằng nhãn. Dừng khi tìm được ở hai vùng không trông vào chữ.",
+  "vary": "Từ mốc Fa tìm một phím trắng ở giữa cụm ba, sau đó xác định lại nó từ Đô gần nhất.",
+  "problems": [
+    {
+      "sign": "Đô thành Fa",
+      "test": "Kiểm cụm đen đã hiện trọn hay còn giấu một hàng.",
+      "remedy": "Cuộn đến trọn cụm và đếm lại từ phía thấp. Đừng dùng vị trí cố định trên màn hình."
+    },
+    {
+      "sign": "Hai Đô không nghe khác độ cao",
+      "test": "So cùng hai phím bằng tiếng đàn, xem hàng có thực sự ở cụm kế hay chỉ cuộn màn hình.",
+      "remedy": "Giữ cả hai trong tầm nhìn, thử một tiếng ngân. Nếu nguồn cho cùng mẫu, ghi chỉ xác nhận tên phím."
+    }
+  ],
+  "hints": [
+    "Cụm bạn dùng có đủ hai đầu chưa?",
+    "Tìm cả nhóm hai và nhóm ba, so hai phím trắng sát phía thấp.",
+    "Trên dải phím dọc tìm cặp hai phím đen, chọn phím trắng ngay dưới rồi tìm lại ở cặp hai phía trên."
+  ],
+  "assignment": "Tìm hai Đô ở hai vùng và xác định tên một phím trắng khác theo hai đường khi che nhãn. Kiểm lại hướng bằng tai.",
+  "output": "Ghi mốc hình, tên phím tự tìm và hướng nghe khi đảo thứ tự.",
+  "evidence": [
+    "Cụm phím làm mốc, phím trắng suy ra và kết quả thử hai vùng"
+  ],
+  "marker": "Mốc nghe · hai lần gặp cùng tên",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không đọc bàn phím của FL. Tên phím không bảo đảm tiếng ra đúng cao độ.",
+  "recheck": "Cuộn tới vùng chưa quen, tìm vị trí bằng cụm trước khi đối chiếu nhãn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tự định vị",
+      "levels": [
+        "Chỉ theo chữ",
+        "Tìm một Đô theo chỉ dẫn",
+        "Phân biệt Đô và Fa ở hai vùng",
+        "Tự suy ra phím khác từ hai mốc"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận hướng",
+      "levels": [
+        "Cho rằng cùng tên là cùng độ cao",
+        "Nghe một chiều",
+        "Nhận hướng khi đảo hai phím cùng tên",
+        "Nhận ra kênh gõ không thích hợp để kiểm"
+      ]
+    }
+  ],
+  "recall": "Mở vùng phím thấp hơn, tìm một phím khác từ Fa rồi kiểm ngược từ Đô mà chưa nhìn tên.",
+  "week": "Trên một kênh mới, chọn một vị trí quen và một vị trí cùng tên ở vùng khác. Tách việc đọc đúng phím với việc nguồn phát đúng hướng.",
+  "onward": "Dùng hai vị trí cùng tên để đối chiếu số nốt trong F02.02.",
+  "source": "Image-Line · Piano roll. Tên phím theo bàn phím piano chuẩn.",
+  "review": "Mốc trái trên đàn dễ bị đọc ngược khi nhìn dải dọc. Đếm cụm trọn và tự tìm từ hai phía trước khi xem nhãn.",
+  "version": 91
+}

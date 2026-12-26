@@ -1,0 +1,120 @@
+{
+  "id": "A07.06",
+  "problem": "Tai nghe cho thấy bass ấm nhưng trên loa nhỏ bạn chỉ còn tiếng gõ. Thiết kế bản nghe được ở cả hai nơi mà không bù quá tay cho một thiết bị như thế nào?",
+  "input": "Một đoạn riêng có đường trầm, điểm lời hoặc lead cần nổi và một lần đổi cảnh. Chuẩn bị hai đường nghe nếu có, giữ nguyên WAV khi kiểm từng hệ.",
+  "alternative": "Chỉ có một thiết bị, dùng hai điều kiện trên chính nó như stereo mức thường và mono mức nhỏ. Tách thử từng biến và ghi chưa đổi thiết bị. Không coi bộ lọc mô phỏng là loa khác.",
+  "minutes": [
+    5,
+    14,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.07",
+      "why": "Tách nghe thiếu phần thấp khỏi mất đường nốt.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.09",
+      "why": "So ở mức nhỏ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.05",
+      "why": "Giữ tương phản khi cân độ lớn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ một nốt phình khi ngồi ở một vị trí, dấu nào khiến bạn chưa vội cắt nó trong master?",
+  "explain": "Khả năng chuyển giữa hệ nghe là việc ý đồ quan trọng còn nhận ra trong các điều kiện khác nhau. Không cần mọi nơi có cùng lượng trầm hay độ rộng như nhau.",
+  "principles": [
+    "Loa, phòng và vị trí cùng ảnh hưởng kết quả. Tai nghe còn khác cách hai tai nhận tín hiệu. Đổi chỗ nghe cùng lúc đổi tệp sẽ khó biết nguyên nhân.",
+    "Giữ nguyên tệp khi chuyển hệ. Tới mỗi hệ, chọn mức nghe dễ chịu và cố định trong lượt so hai hướng. Ghi riêng tác động chỉ gặp trên một hệ và dấu lặp lại."
+  ],
+  "example": "Một nốt dày trên loa tại bàn, đổi chỗ ngồi thì giảm. Tai nghe vẫn rõ. Thử giữ màu trầm và làm dấu nhịp dễ theo bằng một vai khác, đối chiếu với giảm đúng vùng nghi ngờ. Không cố ép tai nghe giống phòng.",
+  "exception": "Nếu chữ bị che ở cùng mốc trên hai hệ ngay cả khi đổi mức, cần xem lại phân vai từ mix. Sửa cân bằng toàn bài có thể làm đoạn yên mất thân.",
+  "steps": [
+    {
+      "action": "Chọn hai điều không thể mất và một nét được phép đổi. Ghi thiết bị, cách phát và mốc mức có thể lặp. Nghe tệp gốc qua từng điều kiện trước khi chỉnh.",
+      "check": "Có bảng mốc giống nhau, mỗi cột đúng một điều kiện.",
+      "undo": "Nếu hệ tự tăng cường hoặc chuẩn hóa, ghi trạng thái và đừng đổi giữa A/B."
+    },
+    {
+      "action": "Từ gốc tự dựng hai hướng khác nhau cho cùng đích. Giới hạn một thay đổi chính mỗi hướng, chừa một dấu nguyên làm đối chứng. Xuất cùng vùng.",
+      "check": "Biết mỗi hướng nhắm vấn đề nào và có thể làm hỏng điều gì.",
+      "undo": "Nếu chưa có lỗi chung, làm hai giả thuyết nhỏ trên bản sao và cho phép gốc thắng."
+    },
+    {
+      "action": "Chuyển đúng cặp WAV sang đường nghe còn lại tại máy. So ở mức tương đương trên từng hệ, đổi thứ tự. Với loa thử đổi vị trí mà không chỉnh tệp.",
+      "check": "Phân biệt dấu lặp ở hai điều kiện với dấu thay theo chỗ ngồi.",
+      "undo": "Nếu không có loa khác, chỉ đổi mono rồi mức riêng, không điền kết quả cho thiết bị chưa dùng."
+    }
+  ],
+  "checkpoint": "Khi khác biệt chỉ xảy ra lúc nghe nhỏ trên cả hai hệ, cần kiểm yếu tố nào trước khi sửa trầm?",
+  "compare": "So theo hai chiều, A/B trên một hệ rồi cùng A đi qua hai điều kiện. Nghe qua điểm đổi cảnh. Dừng khi quyết định dựa trên chi tiết lặp lại hoặc ghi cần thêm lượt.",
+  "vary": "Đổi ưu tiên từ lực thấp sang nhận ra nhịp khi thiếu trầm. Kiểm có thể đạt đích mà vẫn giữ gốc không.",
+  "problems": [
+    {
+      "sign": "Chỉ một chỗ ngồi bị ù",
+      "test": "Đổi vị trí rồi trả vị trí cũ trong cùng lượt, giữ mức.",
+      "remedy": "Ghi ảnh hưởng phòng có thể có và hoãn cắt toàn bài nếu thiếu căn cứ khác."
+    },
+    {
+      "sign": "Bản sáng luôn thắng trên loa nhỏ",
+      "test": "Đảo thứ tự và so lại độ nổi giọng, kiểm cạnh sắc trên tai nghe.",
+      "remedy": "Chọn thay đổi nhỏ hơn nếu lợi ích không bền hoặc làm giọng gắt trên hệ kia."
+    }
+  ],
+  "hints": [
+    "Bạn cần giữ lực hay nhận ra hướng nốt?",
+    "Dấu nào đi theo tệp khi đổi điều kiện?",
+    "Giữ đúng một bản và chỉ thay một điều kiện trước khi so phiên kia."
+  ],
+  "assignment": "Tự thiết kế hai bản nghe thử cho cùng người nghe mục tiêu. Mỗi bản chỉ một thay đổi chính, bảo toàn hai dấu tự chọn. So cả hai phiên trong hai điều kiện, tìm nét chung và khác, bảo vệ bản dùng hoặc quyết định giữ nguyên nguồn.",
+  "output": "Nộp hai WAV cùng vùng, bảng đối chiếu có thiết bị thật hoặc điều kiện thay, vị trí dự án và điều chưa thử.",
+  "evidence": [
+    "Người nghe, hai dấu và phần cho phép đổi",
+    "Hai hướng, mỗi hướng một thay đổi",
+    "Kết quả A và B tại điều kiện thứ nhất",
+    "Kết quả A và B tại điều kiện thứ hai",
+    "Dấu lặp, khác biệt và giới hạn"
+  ],
+  "marker": "Mốc nghe · đường trầm, điểm nổi của lead và lần đổi cảnh",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Mono hoặc mức nhỏ trên tai nghe vẫn chỉ là một thiết bị. Hai hệ cũng chưa đại diện cho mọi cách phát.",
+  "recheck": "Để hôm khác nghe lại với thứ tự đảo, giữ mức trong từng lượt. So dấu thay theo vị trí với bảng cũ trước khi sửa tiếp.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Thiết kế theo người nghe",
+      "levels": [
+        "Sửa theo một loa ngay lập tức",
+        "Có một đích chung",
+        "Hai hướng giới hạn rõ, bảo vệ hai dấu và so với gốc",
+        "Đổi đối tượng và giải thích vì sao một quyết định cần đổi"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Kiểm chuyển hệ",
+      "levels": [
+        "Gọi hai mức là hai thiết bị",
+        "Ghi được một điều kiện",
+        "Đủ hai phiên qua hai điều kiện, tách giới hạn và dấu lặp",
+        "Kiểm trên hệ khác thực và tách được tác động của vị trí hoặc mức"
+      ]
+    }
+  ],
+  "recall": "Đổi mục tiêu sang nghe nhỏ mà vẫn rõ lời. Nộp hai thay đổi khác nhau, ghi kết quả từng điều kiện và kiểm một mốc không sửa.",
+  "week": "Dùng bản khác có trầm sâu, lập hai hướng giới hạn một thay đổi rồi nghe qua hai điều kiện. Chỉ giữ thay đổi có thể bảo vệ sau khi đổi thứ tự.",
+  "onward": "A07.07 ghi đúng định dạng cho đầu nhận khi chọn phiên dùng.",
+  "source": "Nhật ký điều kiện thực tế. Không yêu cầu mua loa, tai nghe hoặc tải tệp ra ngoài.",
+  "review": "Chấm tách kỹ năng thiết kế với bằng chứng thiết bị. Có thể có lý do tốt để giữ gốc khi dấu không lặp.",
+  "version": 91,
+  "creation": "Chọn hai dấu phải giữ và thiết kế hai hướng phù hợp người nghe, giới hạn một thay đổi chính mỗi hướng. Tự quyết định theo kết quả ở hai điều kiện."
+}

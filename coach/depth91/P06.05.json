@@ -1,0 +1,97 @@
+{
+  "id": "P06.05",
+  "problem": "Nghe riêng đoạn chuẩn bị rất thích, nhưng ghép vào lại thấy chờ mãi mới tới ý chính. Bạn cần kiểm xem nó làm được việc gì.",
+  "input": "Một phần kể, một ý dễ nhớ và chất liệu nối do bạn làm. Lưu hai bản có độ dài được phép khác nhau.",
+  "alternative": "Dùng bản in từng phần. Nếu không có phần nối riêng, thử kéo dài một phần nhỏ cuối đoạn kể trên bản sao.",
+  "minutes": [
+    4,
+    13,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.04",
+      "why": "Nhận ra tương phản ở cửa vào.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có cần đoạn dẫn trước mỗi điệp khúc để người nghe biết sắp tới đích không?",
+  "explain": "Một tín hiệu ở cuối câu đã có thể làm việc ấy. Chỉ cần thêm thời gian khi nó làm thay đổi sự chờ hoặc giúp câu chính tới đúng lúc.",
+  "principles": [
+    "Hook là nét khiến người nghe nhận ra hoặc nhớ bài, có thể nằm ngoài điệp khúc. Pre-chorus là đoạn chuẩn bị từ phần kể tới điệp khúc. Ở phép thử này hook nằm ngay đầu điệp khúc.",
+    "Giữ câu đích giống hệt. So cả hành trình từ một mốc chung và riêng vài giây cuối trước hook. Cách thứ nhất lộ thời gian chờ thừa, cách sau lộ lỗi ghép mép."
+  ],
+  "example": "Lời kể vừa dứt thì hook vào gấp. Thử chèn một câu chuẩn bị có chỗ thở. Nếu dễ vào hơn nhưng lần lặp thứ hai của câu đó không thêm kỳ vọng, rút còn lần đầu rồi nghe lại.",
+  "exception": "Nếu câu kể đã kết bằng động tác lấy đà, lặp thêm một lần có thể khiến người nghe đoán nhầm chỗ hook bắt đầu.",
+  "steps": [
+    {
+      "action": "Trong Playlist lưu A với đoạn dẫn và B bỏ đoạn đó. Ở B kéo toàn bộ phần sau cùng các lớp liên quan về sát phần kể, kiểm đuôi và phần lấy đà.",
+      "check": "Hai hook có cùng âm đầu, màu, mức và nội dung sau khi tới.",
+      "undo": "Nếu B cụt, hoàn tác, dịch cả phần dẫn vào nốt đầu và kiểm đường biến đổi theo thời gian."
+    },
+    {
+      "action": "Phát từ cùng câu kể, ghi lúc mong hook tới và lúc thật sự tới ở từng bản. Sau đó nghe riêng sát biên.",
+      "check": "Phân biệt chờ quá lâu với hụt hơi do mối nối.",
+      "undo": "Nếu không chắc, rút nửa phần dẫn trên bản thứ ba và kiểm lại từ đầu."
+    }
+  ],
+  "checkpoint": "Bạn sẽ mất tín hiệu gì nếu bỏ đoạn dẫn? Nếu không chỉ ra được, nghe riêng kết câu kể rồi quyết định.",
+  "compare": "Cân theo hook, so hai hành trình khác độ dài từ cùng câu xuất phát. Ghi mốc riêng từng bản, không đệm im để ép bằng thời lượng.",
+  "vary": "Thử báo trước bằng một đoạn thưa dần, không tăng số sự kiện.",
+  "problems": [
+    {
+      "sign": "B nghe vấp dù thích vào sớm",
+      "test": "Căn hai bản theo đầu hook và nghe phần lấy đà.",
+      "remedy": "Khôi phục phần lấy đà đã cắt nhầm rồi mới phán xét thời lượng."
+    },
+    {
+      "sign": "Hai cách nghe như nhau",
+      "test": "Phát từ xa hơn và đánh dấu lần đầu bạn định ngân theo.",
+      "remedy": "Nếu không thêm tín hiệu hay hơi thở, giữ bản gọn, thử lại khi câu kể dày hơn."
+    }
+  ],
+  "hints": [
+    "Bạn sẵn sàng nghe hook từ lúc nào?",
+    "So từ đầu câu kể rồi so riêng chỗ ghép.",
+    "Giữ hook nguyên vẹn, bỏ một lần lặp trong đoạn dẫn, nghe lại cả hành trình."
+  ],
+  "assignment": "Chọn có hay không có đoạn chuẩn bị cho một hook của bạn. Bảo vệ quyết định bằng thời gian chờ, cách lấy hơi và dấu hiệu lúc tới.",
+  "output": "Giữ hai bản dài ngắn trong project, ghi mốc mong tới và tới thật cho từng bản. Có thể đính kèm bản chọn.",
+  "evidence": [
+    "Mốc chờ và tới theo từng bản",
+    "Việc đoạn chuẩn bị làm được hoặc phần dư"
+  ],
+  "marker": "Mốc nghe · tính riêng từ đầu cùng một câu kể",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai bản khác thời lượng nên không dùng đo chênh toàn tệp để kết luận sức hút.",
+  "recheck": "Đổi thứ tự nghe và thử ngân theo đúng chỗ vào khi không nhìn con trỏ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Ghép cửa vào",
+      "levels": [
+        "Cắt mất đầu hook",
+        "Có hai độ dài",
+        "Giữ cả lấy đà và câu đích",
+        "Phát hiện sai do dịch thiếu một lớp"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giá trị thời gian chờ",
+      "levels": [
+        "Theo công thức",
+        "Nêu sở thích",
+        "Ghi mốc mong và mốc tới, chọn có căn cứ",
+        "Tìm phương án ngắn hơn vẫn làm đủ việc"
+      ]
+    }
+  ],
+  "recall": "Làm hai bản có và không có phần chuẩn bị thưa tiếng. Chọn khi câu đích bắt đầu rất nhẹ.",
+  "week": "So cách đi thẳng ở lượt đầu với giữ đoạn chuẩn bị cho lượt sau. Kiểm liệu người đã biết hook có còn cần cùng tín hiệu.",
+  "onward": "P06.06 xét một khoảng rời ý cũ sau khi người nghe đã biết hook.",
+  "source": "So hai độ dài Playlist theo câu xuất phát và cùng âm đích.",
+  "review": "Cắt sai lấy đà có thể làm bản ngắn thua oan. Xác minh biên trước khi quyết định.",
+  "version": 91
+}

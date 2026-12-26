@@ -1,0 +1,102 @@
+{
+  "id": "P04.06",
+  "problem": "Bạn nghe rõ mọi chữ vì đã thuộc. Làm sao nhận ra chữ nào âm thanh thật sự cho biết và chữ nào đang được trí nhớ điền vào?",
+  "input": "Một bản thu lời của bạn hoặc tệp được phép nghe và lời có thể cất đi. Chọn đoạn dày có nhạc nền.",
+  "alternative": "Không có giọng thu thì làm phép nhớ tiết tấu trên lead nhạc cụ, ghi rõ chưa kiểm độ rõ lời. Không cần mở micro.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.05",
+      "why": "Chọn từ cần giữ nghĩa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Thử tắt từng lớp có thể che.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chép đúng một chữ nhưng bạn đã đoán nó từ cả câu thì có đủ để kết luận phụ âm nghe rõ không?",
+  "explain": "Chưa. Ghi cả độ chắc của từng vị trí trước khi đối chiếu, kể cả khi kết quả cuối trùng lời.",
+  "principles": [
+    "Âm đầu báo chữ mới, nguyên âm thường mang phần ngân, phần kết giúp khép tiếng. Một tiếng gõ trùng thời điểm có thể che một phần mà vẫn để lại nhịp đúng.",
+    "Nghe nhận ra khi nhìn chữ dễ hơn tự khôi phục không có gợi ý. Tách ba trạng thái nghe rõ, phải đoán và không nhận ra. Không xóa dấu đoán sau khi thấy đáp án."
+  ],
+  "example": "Bạn chép trúng từ khóa nhưng chỉ chắc nguyên âm. Khi tắt cú gõ cùng đầu chữ, âm đầu hiện rõ hơn. Bật lại thấy mờ lần nữa. Thử đổi độ ngân của tiếng gõ trước đó nếu đuôi mới là phần che.",
+  "exception": "Cách phát âm lướt trong câu vẫn có thể truyền đúng ý. Chỉ sửa nếu mất thông tin cần hiểu hoặc quan hệ nhịp bạn muốn giữ.",
+  "steps": [
+    {
+      "action": "Cất lời và tên clip tiết lộ đáp án. Sau khi nghỉ, phát một lượt từ trước đoạn dày. Viết riêng phần nghe được, để trống chỗ không biết và khoanh chữ đoán.",
+      "check": "Có bản ghi lần đầu trước khi xem lời.",
+      "undo": "Nếu đã đọc lại quá sớm, chuyển sang đoạn chưa thử và ghi mức quen thuộc."
+    },
+    {
+      "action": "Đối chiếu lời. Trong Mixer tắt lớp có đầu trùng chữ mờ rồi trả lại. Nghe cả khi giọng đứng riêng nếu có.",
+      "check": "Phân biệt không rõ ở nguồn với chỉ mất khi ghép.",
+      "undo": "Nếu chỉ có bản tổng, nghe hai lần ở cùng mốc và để nguyên nhân chưa xác định."
+    }
+  ],
+  "checkpoint": "Bạn nghe được chữ từ dấu âm nào? Bạn có thể chỉ âm đầu mà không dựa vào phần còn lại không?",
+  "compare": "Giữ cùng mức giọng, so bản đủ với bản rút lớp. Chỉ đề xuất sửa khi dấu hiệu lặp lại ở mốc đã ghi.",
+  "vary": "Dùng câu khác ít thuộc hơn và xem số chỗ phải đoán có đổi dù nền thưa hơn.",
+  "problems": [
+    {
+      "sign": "Chữ nào cũng thấy rõ khi nhìn",
+      "test": "So phiếu lượt đầu với lúc bật chữ, chú ý dấu hỏi dù chép đúng.",
+      "remedy": "Giữ nguyên phiếu đầu, dùng câu ít quen và làm lại trước khi đọc lời."
+    },
+    {
+      "sign": "Tắt nền vẫn không rõ",
+      "test": "Nghe giọng riêng ở cả mốc trước và sau chữ, kiểm đầu clip hay hơi thở.",
+      "remedy": "Thử cách nhả lời khác nếu có bản thu riêng. Không giảm cả nền khi chính nguồn chưa rõ."
+    }
+  ],
+  "hints": [
+    "Chỗ nào bạn biết vì nhớ câu?",
+    "Đánh dấu phần chắc trước khi nhìn chữ.",
+    "Nghe khi tắt một lớp sát âm đầu, trả lại nó và kiểm chữ đó lần nữa."
+  ],
+  "assignment": "Thực hiện lượt nghe không nhìn lời, giữ cả dấu đoán. Kiểm một vị trí nghi che, phân biệt điều tự nghe được với điều cần người khác xác nhận. Nếu chỉ dùng đàn, giới hạn ở độ rõ đầu nốt.",
+  "output": "Phiếu lần đầu và lần đối chiếu trên máy, trong sổ chỉ cần vị trí và mức chắc, không cần chép lời nguồn.",
+  "evidence": [
+    "Loại nguồn, mức quen và vị trí nghe rõ, đoán hoặc bỏ trống",
+    "Dấu âm cần bảo vệ, kết quả tắt lớp và giới hạn kết luận"
+  ],
+  "marker": "Mốc kiểm · vị trí phải đoán trước khi mở lời",
+  "media": "optional",
+  "required": [],
+  "limit": "Người viết không thể tự tạo một lượt nghe hoàn toàn chưa biết câu. Nhánh nhạc cụ không xác nhận rõ lời.",
+  "recheck": "Đổi sang đoạn ít quen, giấu lời và so dấu đoán trước khi đọc đáp án.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận ra phần thiếu",
+      "levels": [
+        "Chép khi nhìn chữ",
+        "Đánh dấu chữ mất",
+        "Giữ dấu đoán ngay cả khi đúng",
+        "Tách phần nghe thật trên câu ít quen"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tìm lớp che",
+      "levels": [
+        "Tăng toàn bộ giọng",
+        "Khoanh một tiếng",
+        "So tắt và trả lớp, kiểm nguồn hoặc ghi giới hạn",
+        "Tìm được lúc nên sửa cách nhả thay vì nền"
+      ]
+    }
+  ],
+  "recall": "Thử một câu khác sau khi cất chữ, tập trung riêng phần cuối tiếng. Ghi một chỗ có thể đúng nhờ ngữ cảnh.",
+  "week": "Từ demo khác, kiểm một đoạn thưa và một đoạn đông có cùng từ chính. Giữ nhật ký đoán rồi chọn thay đổi ít gây mất nhạc nhất.",
+  "onward": "Khi biết phần nào nghe được, thử độ nhớ của cả ý sau nghỉ ở P04.07.",
+  "source": "Ghi lời cục bộ theo lần nghe, đối chiếu tự khai với trạng thái nguồn và nền.",
+  "review": "Đoán trúng không đồng nghĩa nghe rõ. Giữ dấu đoán để chọn sửa nguồn hay lớp che.",
+  "version": 91
+}

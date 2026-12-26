@@ -1,0 +1,102 @@
+{
+  "id": "F03.08",
+  "problem": "Bạn muốn đoạn giữa dẫn sang phần mới và đoạn cuối cho phép dừng. Cùng một nốt cuối có thể làm được cả hai việc không?",
+  "input": "Câu tự làm có điểm cuối rõ, hai nền bạn tự xếp được ở mốc đó. Chừa khoảng nghe sau câu, tắt tự lặp.",
+  "alternative": "Nếu chưa có hai nền, tự ngân trên hai nốt trầm bạn đã thử ở F03.04. Ghi rõ đang so đáy, chưa so đủ hòa âm.",
+  "minutes": [
+    5,
+    13,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.04",
+      "why": "Phân biệt hướng bass với độ vững tại mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.07",
+      "why": "Tách chỗ ngắt với chỗ đổi lượt.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu giữ nguyên cả câu trên và chỉ đổi hợp âm cuối, bạn có còn muốn ngân tiếp cùng một chỗ không?",
+  "explain": "Tai có thể nghe cùng một nốt như chỗ tựa hoặc như tiếng còn chờ chuyển tùy các âm bên dưới và đoạn vừa qua. Thời gian nốt còn hiện diện cũng thay đổi lúc người nghe thấy câu khép.",
+  "principles": [
+    "Kết mở để lại mong đợi có phần sau. Kết kín cho cảm giác có thể dừng. Đây là mô tả trải nghiệm trong ngữ cảnh, cần cho người nghe đủ đoạn dẫn vào để hình thành mong đợi.",
+    "Phép thử thay nền cần giữ nốt và độ dài. Phép thử độ dài cần giữ nền, đầu nốt và điểm dừng phát. Nếu phần mềm cắt âm ở hai mốc khác nhau, ta có thể chỉ đang so hai cách cắt."
+  ],
+  "example": "Một nền làm bạn muốn ngân tiếp ngay cả khi kéo dài nốt cuối. Nền thứ hai cho phép ngừng dù độ dài ban đầu vẫn nguyên. Tại điểm này việc chọn nền có vẻ quan trọng hơn việc kéo dài, hãy thử lại khi nghe từ xa hơn.",
+  "exception": "Nốt thuộc hợp âm vẫn có thể để ngỏ nếu nhịp, bass hoặc câu trước hứa hẹn chuyển tiếp. Cảm giác dứt do cắt gấp cũng khác cảm giác câu đã về nơi muốn đến.",
+  "steps": [
+    {
+      "action": "Tắt Loop, cho phát từ trước kết qua cùng một khoảng lặng. Lưu A và B có câu trên giống nhau, chỉ khác nền dưới nốt cuối.",
+      "check": "Ngân theo đến cùng nốt rồi ghi thôi thúc hát tiếp trước khi nhìn bản nào đang phát.",
+      "undo": "Nếu câu quay lại ngay, mở rộng vùng nghe hoặc dừng thủ công sau khi hết đuôi."
+    },
+    {
+      "action": "Chọn một nền vừa thử. Sao thành C, sửa riêng mép phải nốt cuối, giữ đầu nốt. So C với đúng bản nguồn của nó.",
+      "check": "Ghi nền, độ dài và mức muốn đi tiếp của cả ba. Chỉ rõ cặp nào kiểm biến nào.",
+      "undo": "Nếu khác độ lớn, cân lại mức nghe. Nếu âm tắt sớm như nhau, kiểm tiếng có đáp lại độ dài lệnh không."
+    }
+  ],
+  "checkpoint": "Trong ba bản, có cặp nào khác cả nền lẫn độ dài? Không dùng cặp ấy để kết luận về riêng một nguyên nhân.",
+  "compare": "Đảo thứ tự khi so từng cặp, giữ đoạn dẫn và thời gian chờ giống nhau. Chốt bản giữa đoạn và bản cuối theo cảm giác còn cần câu sau.",
+  "vary": "Gắn phần tiếp sau bản bạn gọi là mở. Nếu nó cản lối vào, thử giữ nền và sửa riêng đuôi rồi nghe cả hai phần.",
+  "problems": [
+    {
+      "sign": "Bản nào cũng muốn quay về đầu",
+      "test": "Nghe một lần khi tắt vòng và chừa yên sau câu. Thử vào từ trước đoạn dẫn.",
+      "remedy": "Bỏ tín hiệu đếm hoặc điểm quay vòng làm mồi rồi ghi lại mong đợi trước khi phát tiếp."
+    },
+    {
+      "sign": "Nốt dài trên hình nhưng nghe như cũ",
+      "test": "Tách tiếng, nghe khi giữ và nhả. Kiểm mẫu phát hết tự nhiên hay bị nốt sau cắt.",
+      "remedy": "Dùng tiếng có đáp ứng lúc nhả cho cả cặp thử độ dài. Ghi giới hạn khi trở về tiếng gốc."
+    }
+  ],
+  "hints": [
+    "Bạn tự ngân tiếp vì muốn nghe giải quyết hay vì biết vòng sẽ quay lại?",
+    "Dừng tự lặp, giữ nguyên câu cao rồi so hai nền với cùng thời gian chờ.",
+    "Sao một trong hai bản, kéo riêng đuôi nốt cao và so với bản vừa sao để tách hiệu ứng độ dài."
+  ],
+  "assignment": "Làm hai cách kết cho cùng câu của bạn, một đặt giữa đoạn và một đặt cuối. Dùng bản kiểm thứ ba để phân biệt tác dụng của nền với độ dài, kể cả khi dự đoán sai.",
+  "output": "Ba bản có tên và hai cặp so, kèm vị trí sử dụng hai cách kết.",
+  "evidence": [
+    "Cặp đổi nền, cặp đổi độ dài và bản chung",
+    "Nơi muốn hát tiếp khi tắt Loop và cách dùng từng kết"
+  ],
+  "marker": "Mốc nghe · nốt kết và khoảng chờ phía sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Cảm giác khép phụ thuộc thói quen nghe. Ba bản chỉ kiểm độ dài trên một nền, chưa cho biết nó tác động như nhau trên nền khác.",
+  "recheck": "Nghe lại hai cặp từ cùng đoạn dẫn, sau đó thử có và không có phần nối thật.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách nguyên nhân",
+      "levels": [
+        "Thay cả nền lẫn đuôi",
+        "Có một cặp chỉ đổi một thứ",
+        "Dùng bản chung để kiểm hai biến riêng",
+        "Phát hiện tiếng không đáp ứng độ dài và kiểm lại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn nơi dùng kết",
+      "levels": [
+        "Dựa vào tên hợp âm",
+        "Nêu một cảm giác khi ngắt",
+        "Chọn hai vị trí với lý do nghe được",
+        "Đổi cách kết sau khi thử phần tiếp trong bối cảnh mới"
+      ]
+    }
+  ],
+  "recall": "Tự nghĩ một điểm kết trên nền khác, dự đoán trước rồi thử hai độ dài với cùng thời gian chờ. Tìm trường hợp kéo dài không giúp khép câu.",
+  "week": "Trong một đoạn mới, thử cùng nốt ở giữa và cuối. Giữ độ dài giống nhau, tự đổi nền rồi kiểm cả chỗ đi tiếp và khi dừng hẳn.",
+  "onward": "Nếu có cú khựng ngoài dự tính, kiểm từng bè ở F03.09 trước khi đổi hòa âm.",
+  "source": "So khả năng khép câu bằng thay đổi riêng nền và thời lượng trên câu học viên.",
+  "review": "Kéo dài không mặc nhiên tạo kết kín. Dùng một bản chung cho hai cặp và để người học quyết vị trí theo ngữ cảnh.",
+  "version": 91
+}

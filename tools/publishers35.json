@@ -1,0 +1,138 @@
+{
+  "Image-Line": {
+    "hosts": [
+      "www.image-line.com"
+    ],
+    "evidence": "https://www.image-line.com/company-profile",
+    "scope": "Image Line Software NV phát triển FL Studio."
+  },
+  "Ableton": {
+    "hosts": [
+      "learningmusic.ableton.com",
+      "www.ableton.com"
+    ],
+    "evidence": "https://www.ableton.com/about/",
+    "scope": "Gộp kho Learning Music và tài liệu Live."
+  },
+  "University of Puget Sound": {
+    "hosts": [
+      "musictheory.pugetsound.edu"
+    ],
+    "evidence": "https://musictheory.pugetsound.edu/",
+    "scope": "Giáo trình của Robert Hutchinson."
+  },
+  "FabFilter": {
+    "hosts": [
+      "www.fabfilter.com"
+    ],
+    "evidence": "https://www.fabfilter.com/about",
+    "scope": "Gộp cả sáu bộ hướng dẫn plugin."
+  },
+  "Audacity": {
+    "hosts": [
+      "manual.audacityteam.org"
+    ],
+    "evidence": "https://www.audacityteam.org/faq/",
+    "scope": "Dự án Audacity và cộng đồng biên soạn."
+  },
+  "Mozilla MDN": {
+    "hosts": [
+      "developer.mozilla.org"
+    ],
+    "evidence": "https://developer.mozilla.org/en-US/about",
+    "scope": "MDN do Mozilla và cộng đồng phát triển."
+  },
+  "iZotope": {
+    "hosts": [
+      "izotope.com",
+      "www.izotope.com"
+    ],
+    "evidence": "https://www.izotope.com/pages/about-us",
+    "scope": "Một nhóm bài chuyên môn về xử lý âm thanh, gộp mọi tác giả."
+  },
+  "ITU-R": {
+    "hosts": [
+      "www.itu.int"
+    ],
+    "evidence": "https://www.itu.int/pub/R-REC",
+    "scope": "Khuyến nghị của bộ phận vô tuyến ITU."
+  },
+  "Splice": {
+    "hosts": [
+      "splice.com"
+    ],
+    "evidence": "https://splice.com/terms",
+    "scope": "Distributed Creation Inc. vận hành trang Splice."
+  },
+  "Soundtrap": {
+    "hosts": [
+      "blog.soundtrap.com"
+    ],
+    "evidence": "https://www.soundtrap.com/about",
+    "scope": "Nền tảng Soundtrap và blog học sản xuất."
+  },
+  "UNSW Sydney": {
+    "hosts": [
+      "newt.phys.unsw.edu.au",
+      "www.animations.physics.unsw.edu.au"
+    ],
+    "evidence": "https://www.unsw.edu.au/newsroom/news/2020/03/musical-physicist-seeks-new-knowledge",
+    "scope": "Nghiên cứu âm học của Joe Wolfe tại UNSW."
+  },
+  "SuperCollider": {
+    "hosts": [
+      "doc.sccode.org"
+    ],
+    "evidence": "https://github.com/supercollider/supercollider",
+    "scope": "Dự án SuperCollider, bao gồm tài liệu trợ giúp."
+  },
+  "Csound": {
+    "hosts": [
+      "csound.com"
+    ],
+    "evidence": "https://csound.com/manual/intro/history-of-the-manual/",
+    "scope": "Nhóm duy trì tài liệu tham khảo Csound."
+  },
+  "librosa": {
+    "hosts": [
+      "librosa.org"
+    ],
+    "evidence": "https://librosa.org/blog/posts/1.0/",
+    "scope": "Nhóm librosa, bài công bố của Brian McFee."
+  },
+  "SciPy": {
+    "hosts": [
+      "docs.scipy.org"
+    ],
+    "evidence": "https://docs.scipy.org/doc/scipy/dev/governance.html",
+    "scope": "Dự án SciPy có cơ chế quản trị công khai."
+  },
+  "NumPy": {
+    "hosts": [
+      "numpy.org"
+    ],
+    "evidence": "https://numpy.org/doc/stable/dev/governance/governance.html",
+    "scope": "Dự án NumPy có hội đồng điều phối riêng."
+  },
+  "Shure": {
+    "hosts": [
+      "www.shure.com"
+    ],
+    "evidence": "https://www.shure.com/en-US/insights/how-to-record-and-mix-vocals",
+    "scope": "Bài về thu giọng trong mục Insights của Shure."
+  },
+  "Hybrid Pedagogy Publishing": {
+    "hosts": [
+      "openmusictheory.github.io"
+    ],
+    "evidence": "https://openmusictheory.github.io/",
+    "scope": "Giáo trình mở Open Music Theory, biên tập bởi Kris Shaffer và Robin Wharton."
+  },
+  "Sound On Sound": {
+    "hosts": [
+      "www.soundonsound.com"
+    ],
+    "evidence": "https://www.soundonsound.com/what-is-sound-on-sound",
+    "scope": "Tạp chí Sound On Sound, đối chiếu các bài kỹ thuật của cùng ban biên tập."
+  }
+}

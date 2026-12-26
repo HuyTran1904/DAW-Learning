@@ -1,0 +1,113 @@
+{
+  "id": "R02.07",
+  "problem": "Lượt hát liền có một chữ hơi xước nhưng tạo cảm giác đổi ý rất thật. Bản ghép sạch từng chữ lại giống hai người đang nói. Bạn bảo vệ bản nào trước người diễn?",
+  "input": "Hai lượt của cùng một đoạn có ít nhất ba cụm liên tiếp và khoảng đổi thái độ. Giữ mã nguồn, ý định và phần người diễn muốn giữ nếu có.",
+  "alternative": "Dùng hai cách chơi cùng câu trên một nhạc cụ, giữ dấu nhả và lực tay. Tự diễn giải ý định, không nhận xét kỹ thuật thanh nhạc.",
+  "minutes": [
+    4,
+    13,
+    22
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.05",
+      "why": "Ghép mà không làm đứt hơi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.06",
+      "why": "Chọn trong lượt hiện có.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.02",
+      "why": "Ghi ưu tiên của người diễn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỗ ghép không có tiếng tách, còn dấu gì có thể khiến câu chuyện bị đứt?",
+  "explain": "Tai theo dõi cách dồn sức, chờ và nhả qua nhiều cụm. Một đỉnh đẹp riêng lẻ có thể đến quá sớm nếu đặt sau một câu chưa chuẩn bị cho nó.",
+  "principles": [
+    "Vẽ ba trạng thái bằng động từ thể hiện ý định. Đánh dấu ranh giới dự kiến, sau đó nghe lại xem chuyển biến tới đúng lúc chưa.",
+    "Đường nối có cả mặt kỹ thuật và biểu đạt. So âm nền và tiếng tách riêng với việc đổi nhịp thở, thái độ và độ căng."
+  ],
+  "example": "Một câu tự sự chuyển sang quả quyết. Thay riêng tiếng mạnh nhất làm phần trước còn ngập ngừng bỗng thành tuyên bố. Thay trọn cụm chuẩn bị cho đỉnh cho chuyển biến mềm hơn. Nếu mất khoảng chần chừ cần thiết, lượt liền xước nhẹ vẫn đáng giữ.",
+  "exception": "Một âm làm sai nghĩa hoặc thiếu nội dung bắt buộc không thể bỏ qua chỉ vì cảm xúc hay. Tìm nhánh còn kể được chuyện mà thông tin không mất.",
+  "steps": [
+    {
+      "action": "Đặt hai lượt cùng mốc trong Playlist. Chọn một lượt liền làm A, viết ba trạng thái và nghe từ trước chỗ đổi. Đánh dấu khuyết thật sự nghe được.",
+      "check": "Ghi lúc chuyển ý và việc khuyết nhỏ có cản trở hiểu câu hay không.",
+      "undo": "Nếu hai nguồn đều sạch, chọn chênh lệch về độ dứt thay cho tự tạo lỗi."
+    },
+    {
+      "action": "Lưu nhánh B. Chọn ranh giới ghép theo ý định khác, giữ phần chuẩn bị và đuôi cần thiết. Nghe cả hai mép khi tắt nền rồi trả nền.",
+      "check": "Chỉ ra được điều B kể khác ngay cả khi không lộ đường cắt.",
+      "undo": "Nếu nghe đổi người, thử lấy cả hơi dẫn từ cùng nguồn hoặc trở lại cụm nguyên."
+    }
+  ],
+  "checkpoint": "Bản đúng chữ hơn có làm người nghe đoán kết luận trước khi nhân vật kịp đổi ý không?",
+  "compare": "So cùng cửa sổ đủ ba cụm ở mức tương đương. Nghe trọn rồi mới lặp mối nối. Ghi lý do giữ hoặc không giữ khuyết và điều cần hỏi người diễn.",
+  "vary": "Rút lớp đệm che khoảng thở, thử đổi mục tiêu từ bộc phát sang kiềm lại và xét lại lựa chọn.",
+  "problems": [
+    {
+      "sign": "Bản ghép sạch nhưng thái độ nhảy",
+      "test": "Ngân đường lực từ câu trước khi không nhìn điểm cắt.",
+      "remedy": "Dời ranh giới về nơi thái độ bắt đầu đổi và kiểm lại cả đà dẫn."
+    },
+    {
+      "sign": "Nghe mãi chỉ tập trung vào tiếng xước",
+      "test": "Nghe đoạn liền với nền ở mức nhỏ và ghi nội dung nhớ được trước khi solo.",
+      "remedy": "Nếu hiểu sai câu, sửa bằng cụm dự phòng. Nếu còn rõ, cân nhắc giữ và ghi lý do."
+    }
+  ],
+  "hints": [
+    "Người kể đổi ý ở đâu?",
+    "Lượt nào chuẩn bị cho điểm đó tốt hơn?",
+    "Đặt cả hơi dẫn và tiếng đỉnh vào cùng một lượt rồi so với lượt liền."
+  ],
+  "assignment": "Tự thiết kế hai cách kể cho cùng ba cụm bằng lượt nguyên và một bản ghép. Chọn điểm chuyển và biên tập để thể hiện hai ý đồ khác nhau. Bảo vệ lựa chọn trước một khuyết nhỏ hoặc khác biệt về độ dứt.",
+  "output": "Hai WAV cùng đoạn chứa đủ phần trước và sau, bản đồ nguồn cùng lý do chọn và điều còn hỏi.",
+  "evidence": [
+    "Ba trạng thái và điểm đổi mỗi hướng",
+    "Mã nguồn, biên ghép và điều được hoặc mất",
+    "Khuyết có thể giữ, phương án chọn và câu cần hỏi"
+  ],
+  "marker": "Mốc nghe · điểm chuyển thái độ và hai mép ghép",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nhận định về câu chuyện là diễn giải của bạn. Chưa có xác nhận của người diễn thì giữ cả hai.",
+  "recheck": "Nghe lại từ xa hơn một câu, chỉ vào thời điểm cảm thấy đổi ý trước khi mở bản đồ ghép.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Mạch kể qua ba cụm",
+      "levels": [
+        "Chấm một tiếng riêng",
+        "Tìm ra điểm chuyển",
+        "So được đà trước, chuyển ý và dư âm ở hai hướng",
+        "Nghe được mối nối đổi nghĩa dù không có tiếng tách"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đánh đổi của bản ghép",
+      "levels": [
+        "Chọn bản sạch nhất mặc định",
+        "Có lý do chưa xét khuyết",
+        "So hai cách kể và giới hạn khuyết được giữ",
+        "Điều chỉnh lựa chọn khi nền đổi hoặc ý định đảo"
+      ]
+    }
+  ],
+  "recall": "Đổi hướng từ quyết liệt sang dịu lại. Giữ một lượt liền và dựng hướng khác ở ranh giới mới, thử nghe từ câu trước.",
+  "week": "Phối thưa một đoạn khác. So một lượt nguyên với một bản ghép tự chọn, tìm chi tiết mới lộ và bảo vệ hoặc đổi quyết định.",
+  "onward": "R02.08 đặt hai người nghe có ưu tiên trái nhau trước chính mốc bạn vừa chọn.",
+  "source": "Nguồn cá nhân hoặc take được phép biên tập. Ghi rõ khi dùng nhạc cụ thay giọng.",
+  "review": "Nâng yêu cầu từ ghép êm lên tự viết đường diễn tiến và giải thích khuyết nào có thể giữ.",
+  "version": 91,
+  "participation": true,
+  "creation": "Tự xây hai đường kể qua ba cụm từ lượt nguyên và bản ghép, chọn ranh giới, bảo vệ cách xử lý một khuyết nhỏ."
+}

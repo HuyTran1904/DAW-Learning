@@ -1,0 +1,104 @@
+{
+  "id": "R02.02",
+  "problem": "Người thể hiện mô tả một câu “nghe không còn giống mình”. Nếu vội đưa mọi điểm vào về lưới, bạn có thể xóa thêm đúng điều họ muốn giữ.",
+  "input": "Một đoạn tự diễn trước và sau một chỉnh sửa nhỏ, một ghi chú ý đồ do bạn tự viết hoặc phản hồi được phép tóm tắt.",
+  "alternative": "Không cần người hát. Dùng hai cách chơi câu đàn của bạn và tự nêu ưu tiên về nhấn hoặc ngắt. Nếu đóng vai thì đánh dấu mô phỏng.",
+  "minutes": [
+    3,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.01",
+      "why": "Biết phạm vi được nghe và ghi chú.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.02",
+      "why": "Theo nét riêng qua chỉnh sửa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Câu “đừng làm đều quá” nói về sức nhấn, vị trí so với phách hay độ dài của từng âm?",
+  "explain": "Một cảm giác có thể có nhiều nguyên nhân. Giữ lời gốc riêng, đặt hai cách hiểu và tìm dấu hiệu mà kết quả của chúng sẽ khác nhau ngay tại một mốc.",
+  "principles": [
+    "Phát biểu là điều đã được nói hoặc do bạn tự nêu. Giả thuyết là lời giải thích của người phối. Không trộn cả hai vào cùng một câu trích.",
+    "Một câu hỏi tốt cho phép người diễn bác cả hai cách hiểu và nêu điều khác. Không yêu cầu họ biết tên nút xử lý."
+  ],
+  "example": "Mô phỏng muốn câu cuối bớt giống đọc. Người phối đoán thiếu nhấn hoặc thiếu chỗ lấy đà. Thử trả khoảng đợi mà giữ độ mạnh. Nếu câu nghe tự nhiên hơn thì đem cách đó ra đối chiếu, vẫn để mở khả năng người diễn muốn đổi cách nhả chữ.",
+  "exception": "Khi người diễn nói rõ muốn giữ nguyên một tiếng thở, không cần bịa thêm hai nghĩa của chỉ dẫn ấy. Tập hai cách đặt phần đệm quanh nó.",
+  "steps": [
+    {
+      "action": "Ghi ý gốc và nguồn vào sổ. Trong Playlist chọn cả câu chứa mốc tranh luận, nghe trước và sau sửa ở cùng mức.",
+      "check": "Chỉ ra một khác biệt bằng tai mà chưa gán ý muốn cho người diễn.",
+      "undo": "Nếu không nghe khác, mở rộng sang câu trước và ghi chưa nhận ra thay vì đoán."
+    },
+    {
+      "action": "Trên bản phụ trả riêng một thuộc tính đã chỉnh, chẳng hạn độ dài tiếng. Giữ các thay đổi khác. Viết câu hỏi dẫn tới hai quyết định khác nhau.",
+      "check": "Có một dấu hỗ trợ hoặc làm yếu cách hiểu đầu, cách hiểu còn lại vẫn có phép thử.",
+      "undo": "Nếu đã đổi cả thời điểm lẫn độ mạnh, trở về cùng gốc rồi làm lại một biến."
+    }
+  ],
+  "checkpoint": "Nếu thử nghiệm hợp tai bạn nhưng chưa có trả lời, hàng nào vẫn phải để mở?",
+  "compare": "So lại với và không có nền tại cùng mốc. Ghi ưu tiên tạm, một dấu ngược dự đoán và câu hỏi mở trước khi tiến xa.",
+  "vary": "Đổi ý đồ từ chính xác sang kể chuyện. Xem dấu nghe nào cần giữ dù số đo có lệch hơn.",
+  "problems": [
+    {
+      "sign": "Phiếu ghi ý kiến người khác nhưng chỉ có suy đoán",
+      "test": "Tìm nguồn của từng câu và rà hình thức tham gia.",
+      "remedy": "Chuyển ý tự đặt về giả thuyết hoặc mô phỏng, giữ nguyên điều thực sự biết."
+    },
+    {
+      "sign": "Hai mục tiêu không phân biệt được",
+      "test": "Nêu thay đổi có thể làm tốt mục này nhưng hỏng mục kia.",
+      "remedy": "Tách nhấn khỏi thời điểm hoặc nghe cùng chi tiết trong hai bối cảnh."
+    }
+  ],
+  "hints": [
+    "Bạn đã nghe lời nào thật sự?",
+    "Bạn thêm ý nào khi diễn đạt lại?",
+    "Trả riêng nhịp ngắt rồi kiểm xem câu hỏi về độ nhấn còn nguyên không."
+  ],
+  "assignment": "Lập phiếu ưu tiên cho một câu khác của bạn. Tách ý gốc và suy luận, đặt hai mục tiêu nghe tại cùng mốc, thử một cách hiểu và ghi câu hỏi cho phép chọn hướng khác.",
+  "output": "Lưu mã hai lần nghe, nguồn ý kiến và câu hỏi chưa chốt.",
+  "evidence": [
+    "Ý gốc và ai nêu theo vai",
+    "Hai cách hiểu và dấu phân biệt",
+    "Điều đã thử, kết quả và câu hỏi mở"
+  ],
+  "marker": "Mốc nghe · nét biểu đạt đang được giải thích theo hai cách",
+  "media": "none",
+  "required": [],
+  "limit": "Không có xác nhận từ người thể hiện thì chỉ biết điều bạn nghe và giả thuyết đang xét.",
+  "recheck": "Đọc lại phiếu sau khi ẩn tên bản. Gạch phần không thể quy về lời gốc hoặc mốc nghe.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Trung thực với ý gốc",
+      "levels": [
+        "Đặt lời thay người diễn",
+        "Có ghi chú thiếu nguồn",
+        "Tách phát biểu, hai giả thuyết và câu hỏi",
+        "Giữ được phần chưa biết khi đổi người thể hiện"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe để phân biệt",
+      "levels": [
+        "Dựa vào tên công cụ",
+        "Khoanh được mốc",
+        "Thay một biến và đối chiếu cùng câu",
+        "Tìm dấu bác bỏ khi đưa nền trở lại"
+      ]
+    }
+  ],
+  "recall": "Tự mô tả một câu là quá vội. So hai cách hiểu tại phần lấy đà và kiểm một biến trước khi viết câu hỏi.",
+  "week": "Mô phỏng người muốn giữ cách nói địa phương. Dùng chính giọng hoặc nhịp nói của bạn, thử hai mục tiêu nghe và ghi điều phải hỏi trước khi chỉnh.",
+  "onward": "R02.03 bố trí đường nghe để người diễn có thể tự kiểm dấu mình quan tâm.",
+  "source": "Ý đồ riêng, tình huống ghi rõ mô phỏng hoặc tóm tắt có phép. Tránh lưu thông tin nhận dạng.",
+  "review": "Phân biệt diễn giải âm nhạc với quy kết mong muốn cho người khác.",
+  "version": 91,
+  "participation": true
+}

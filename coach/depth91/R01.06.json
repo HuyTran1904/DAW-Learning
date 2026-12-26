@@ -1,0 +1,103 @@
+{
+  "id": "R01.06",
+  "problem": "Một lời “ổn rồi” sau khi nghe đoạn điệp khúc có cho phép bạn khóa cả bài và xóa phương án còn lại không?",
+  "input": "Bản riêng có hai phần tương phản, một bản xuất thử và phiếu mô phỏng có người quyết định hướng phối, người nghe lời và người nhận tệp.",
+  "alternative": "Làm một mình thì ghi tự kiểm cho từng vai. Đặt câu hỏi chờ quyết định thay vì tạo lời xác nhận của người khác.",
+  "minutes": [
+    3,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.01",
+      "why": "Xác định điều phải hỏi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.05",
+      "why": "Đặt mốc duyệt trước việc phụ thuộc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tệp nghe bị mất đầu nhưng ý tưởng đã chọn rõ, bạn mở lại quyết định nào?",
+  "explain": "Duyệt là đồng ý cho một việc cụ thể tiến thêm. Đổi câu viết chung chung thành một hàng có phiên bản, đoạn thử, tiêu chí, người có thẩm quyền và việc được làm tiếp.",
+  "principles": [
+    "Duyệt hướng trả lời nên phát triển ý nào. Duyệt bản phối xét quan hệ nghe trong ngữ cảnh và có thể cần cả bài.",
+    "Duyệt tệp kiểm đúng phiên bản, vùng, định dạng và khả năng mở. Một người có thể giữ cả ba vai nhưng vẫn cần ba kết quả."
+  ],
+  "example": "Trong bài tập, đoạn mở cần gợi chuyển động mà giữ rõ lời đầu. Gõ theo được nên có thể tiếp tục hướng nhịp. Chưa nghe lời trên nền đủ lớp nên chưa khóa mix. Tệp thử vào chậm phải kiểm vùng xuất, chưa có lý do viết lại nhịp.",
+  "exception": "Nếu nguyên nhân mất đầu nằm ngay trong bố cục, xuất lại không giải quyết được. Lần ngược tới quyết định sớm nhất gây lỗi.",
+  "steps": [
+    {
+      "action": "Đánh dấu trong Playlist một cửa sổ có tín hiệu cần duyệt. Ghi mã bản cùng một câu yêu cầu có thể trả lời bằng một dấu nghe.",
+      "check": "Người đọc biết phải bật từ đâu và điều gì khiến phải dừng.",
+      "undo": "Nếu câu còn là “đã hay chưa”, đổi thành thao tác cụ thể như nhận ra chữ đầu khi nền vào."
+    },
+    {
+      "action": "Nghe trong dự án rồi kéo WAV thử vào phiên trống. Trên ba hàng hướng, phối, tệp, điền người có thể duyệt, điều vừa kiểm và bước tiếp theo.",
+      "check": "Không hàng nào tự chuyển thành được người khác duyệt khi bạn tự nghe.",
+      "undo": "Nếu tiếng giống nhau, kiểm tiếp tên bản, đầu và cuối. Đừng bịa lỗi để phân biệt hai lượt."
+    }
+  ],
+  "checkpoint": "Ý kiến về đuôi tệp có làm mất quyết định chọn nhịp ở đầu bài không?",
+  "compare": "So cùng mốc trong dự án và bản xuất đã cân mức. Nếu khác, mở lại đúng hàng liên quan và ghi lý do, giữ quyết định độc lập còn giá trị.",
+  "vary": "Đổi người nhận từ người phối sang người dẫn sân khấu. Thêm điều kiện vào nhịp trước khi chấp nhận bản không lead.",
+  "problems": [
+    {
+      "sign": "Một dấu duyệt phủ cả ba việc",
+      "test": "Đọc lại bản nào và vùng nào người nghe thực sự đã nghe.",
+      "remedy": "Thu hẹp hàng đã kiểm, để mở phần ngoài đoạn và phần chờ người có quyền."
+    },
+    {
+      "sign": "Nghe hai phiên bản nhưng không biết duyệt cái nào",
+      "test": "Dò mã bản ở phiếu và trên file.",
+      "remedy": "Gắn lại mã duy nhất, mở đúng tệp và ghi kết quả mới, giữ ghi chú cũ kèm lý do."
+    }
+  ],
+  "hints": [
+    "Quyết định này mở đường cho việc gì?",
+    "Người đang nói có quyền chốt phần đó không?",
+    "Cố tình giả định tệp bị thiếu đuôi rồi xem hàng nào cần mở lại."
+  ],
+  "assignment": "Biến phiếu “đoạn giữa ổn, cứ làm tiếp” thành ba mốc duyệt cho bài của bạn. Chọn cửa sổ nghe, kiểm một bản xuất và chỉ ra một việc vẫn cần hỏi trước khi khóa.",
+  "output": "Lưu bảng ba hàng kèm mã phiên, tiêu chí, kết quả và phạm vi quyết định.",
+  "evidence": [
+    "Định hướng, vai quyết định và đoạn nghe",
+    "Điều đã kiểm ở bản phối và phần còn mở",
+    "Tệp thử, cách kiểm và việc được phép làm tiếp"
+  ],
+  "marker": "Mốc kiểm · đoạn được nghe so với phần chưa được xét",
+  "media": "none",
+  "required": [],
+  "limit": "Dòng ghi tự kiểm không thay thế chấp thuận thực tế và không trao quyền phát hành.",
+  "recheck": "Đổi tên hiển thị của bản sao trong danh sách thử, dùng mã và mốc để tìm lại bản trên phiếu.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Giới hạn từng lần duyệt",
+      "levels": [
+        "Dùng một chữ ổn",
+        "Có người quyết định nhưng thiếu phạm vi",
+        "Ba hàng tách biệt, có mã và điều còn chờ",
+        "Xác định đúng quyết định phải xét lại khi nguồn đổi"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Khả năng kiểm lại",
+      "levels": [
+        "Không có cách thử",
+        "Có mốc nhưng thiếu điều kiện",
+        "Lặp được nghe trong phiên và thử trên file",
+        "Phát hiện chọn nhầm bản trước khi khóa"
+      ]
+    }
+  ],
+  "recall": "Tập nhận một câu chỉ nói về âm lượng điệp khúc. Lập lại ba hàng, kiểm đầu bản xuất và phần chưa ai nghe.",
+  "week": "Làm phiếu duyệt cho bản không lead cần nhịp vào mới. Thử trên phiên trống và nêu ai còn phải xác nhận cách đếm.",
+  "onward": "R01.07 dùng ranh giới đã viết để thương lượng khi hai yêu cầu va nhau.",
+  "source": "Phát biểu mô phỏng, tên vai thay cho thông tin cá nhân. Mọi dấu nghe đến từ bản của bạn.",
+  "review": "Không cho một câu khen mở khóa mọi quyết định hoặc xóa lựa chọn cũ.",
+  "version": 91
+}

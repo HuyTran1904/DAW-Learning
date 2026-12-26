@@ -1,0 +1,51 @@
+source	goal
+fl-playlist	Em cần nhảy ngay tới chỗ bắt đầu điệp khúc trong Playlist, có thể cắm cờ không?
+fl-playlist	Muốn chia Intro và Verse bằng tên trên dòng thời gian của FL thì bấm ở đâu?
+fl-quant	Có cách nào kéo các nốt gần đúng phách mà không làm chúng đều tăm tắp không?
+fl-quant	Trong FL Studio em chỉ muốn nắn nhẹ đầu nốt đánh lệch chứ không ép thẳng hết
+fl-velocity	Để hi hat bớt như máy, làm sao xen kẽ tiếng mạnh và yếu mà không dời nốt?
+fl-velocity	Em muốn một vài cú hi hat nổi hơn các cú còn lại trong FL
+fl-sampler	Kick trong sampler cứ ngân đè lên cú kế, làm sao cho nó gọn lại?
+fl-sampler	Đuôi mẫu kick dính vào nhau thì chỉnh gì?
+fl-misc	Đã thả tay khỏi đàn mà tiếng synth vẫn kéo dài, do đâu?
+fl-strum	Em muốn hợp âm trong FL vang lần lượt như quạt chả guitar thì dùng gì?
+fl-mixer	Trong FL làm nhỏ tiếng bass mà vẫn giữ kick to như cũ kiểu gì?
+fl-route	Em muốn cho nhiều kênh giọng đi qua cùng một đường vang trong FL Studio
+fl-fold	Trong FL Studio muốn nghe thử cả bài qua một loa để xem bè nào biến mất
+fl-automation	Làm sao cho âm lượng tự to dần trước đoạn điệp khúc?
+fl-automation	Em muốn vẽ mức âm thanh thay đổi theo thời gian trên Playlist
+fl-balance	Chỉ hạ nhạc nền trong lúc ca sĩ hát một câu thì dùng gì?
+fl-audio	Bấm phím xong một lúc máy mới kêu trong FL, cần chỉnh ở chỗ nào?
+fl-audio	Cứ giảm buffer để bớt lag là loa lại lách tách trong FL
+fl-fpc	Trong FL làm sao biết nốt nào trên đàn đánh ra tiếng kick của pad?
+fl-midi	FL đã nhận tín hiệu phím mà nhấn không nghe gì thì kiểm tra đâu?
+fl-record	Làm thế nào xem FL Studio có lưu lại những nốt em vừa bấm không?
+fl-edit	Trong Piano roll muốn thu ngắn nốt ở giữa mà không xê dịch nốt sau
+fl-piano	Em kéo nốt Piano Roll mà cứ tự nhảy theo ô thì sửa ở đâu?
+fl-pattern	Trong FL có cách nào viết thêm một mẫu mới mà không xóa mẫu trước đó không?
+fl-midi-export	Em chỉ muốn chuyển nốt nhạc sang phần mềm khác, không mang theo tiếng thì xuất gì trong FL?
+fl-export	Làm sao xuất mỗi đường tiếng ra một file cùng điểm bắt đầu trong FL?
+pop-verse	Tai mình dựa vào đâu để nhận biết đoạn nào là điệp khúc và đoạn nào là phiên khúc?
+pop-drop	Có nên cho nhạc im hẳn một nhịp ngay trước khi vào giọng không?
+pop-doubles	Vì sao nhân bản một bản thu giọng không giống ca sĩ hát chồng thêm lần nữa?
+pop-bvs	Có cách nào nghe xem phần hát phụ đang che mất lời chính không?
+pop-contrast	Điệp khúc nghe giống hệt verse vì hát đều đều, có thể thay nhịp lời ra sao?
+rb-earned	Bản R&B em muốn giọng có không gian nhưng lời không bị đuôi vang nuốt mất
+trap-splice	Khi làm nhạc trap, nốt 808 có cần đánh trùng từng cú kick?
+trap-potila	Mix trap sao cho vừa rõ kick vừa nghe được 808?
+itu-1770	Tại sao hai bản ngang LUFS mà đỉnh thực lại không bằng nhau?
+itu-1770	Có thể dựa vào chỉ số độ lớn tích hợp để biết đỉnh thật không?
+mt-timesignature	Trong nhạc lý hai con số đầu khuông cho biết phách và đơn vị đếm ra sao?
+mt-durationalsymbols	Nếu giữ nguyên nhịp độ thì hai nốt móc đơn chiếm bao lâu so với nốt đen?
+mt-dotsandties	Muốn ngân tiếp nốt sang ô kế mà không gõ lại thì ký âm ra sao?
+mt-meter	Cùng sáu tiếng gõ đều, vì sao có thể nhấn thành hai nhóm hoặc ba nhóm?
+mt-tuplets	Chia đều một phách thành ba cú gõ có cần đổi BPM không?
+mt-halfstepsandwholesteps	Từ phím đàn này tới phím ngay sát cạnh nó cách nhau bao nhiêu cung?
+mt-invertedtriads	Cùng ba nốt của hợp âm mà đưa nốt khác xuống dưới cùng thì gọi là gì?
+mt-triadsintroduction	Làm sao biết một hợp âm ba là trưởng hay thứ trên đàn?
+mt-cadences	Vì sao câu nhạc dừng ở hợp âm át mà nghe như vẫn còn dang dở?
+mt-harmonicrhythm	Vẫn cùng BPM nhưng thay hợp âm hai lần một ô thay vì mỗi ô một lần thì cảm giác gì thay đổi?
+mt-pedalpoint	Nếu phần đệm thay hợp âm liên tục mà bass cứ đứng mãi một nốt thì gọi là gì?
+mt-phrasesection	Nghe tới đâu thì biết một câu giai điệu đã kết thúc?
+mt-motivesection	Một ý nhạc ngắn cứ trở lại suốt bài có tên gọi là gì?
+mt-periodform	Hai câu nhạc nghe như câu đầu đặt câu hỏi rồi câu sau trả lời có cấu trúc gì?

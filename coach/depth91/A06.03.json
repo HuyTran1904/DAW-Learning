@@ -1,0 +1,138 @@
+{
+  "id": "A06.03",
+  "problem": "Cần tiếng trống có thân dày hơn nhưng chỉ tăng nhánh nén một chút là tiếng phòng trồi lên giữa các cú. Bạn sẽ dựng hai hướng xử lý khác nhau thế nào?",
+  "input": "Một nhóm tự có có cú mạnh, cú nhẹ và khoảng hở. Còn một đường song song trống và bộ nén có thể kiểm thời gian hồi.",
+  "alternative": "Thiếu kênh gửi, thử điều khiển Dry/Wet nếu bộ nén có và kiểm hai đầu khô, ướt. Ghi chưa thử độ trễ hai tuyến riêng.",
+  "minutes": [
+    6,
+    14,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "A06.01",
+      "why": "Tách tác động trong nhóm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.04",
+      "why": "Nghe đầu cú khi nén.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.03",
+      "why": "Chọn lúc hồi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.04",
+      "why": "Kiểm phần khô thừa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi phần đã nén được bù mức, ngoài thân tiếng còn thứ gì nhỏ trước đó cũng tiến lên?",
+  "explain": "Nén song song giữ đường trực tiếp và pha một nhánh giảm tương phản mạnh hơn. Khi bù lại, phần yên có thể nổi tương đối so với đỉnh. Đuôi phòng và nhiễu cũng có thể lộ.",
+  "principles": [
+    "Ở đường nối tiếp, toàn bộ tiếng qua xử lý. Trên nhánh phụ có thể để đầu cú bị hạ nhiều hơn vì còn đường trực tiếp. Sau cộng, vẫn phải kiểm tỷ lệ đầu so với thân của kết quả cuối.",
+    "Mức hồi quá nhanh có thể khiến nền nhấp nhô. Hồi chậm có thể để cú kế đè lên phần đang giảm. Kiểm độ trễ đường ghép trước khi quy tiếng rỗng cho thời gian nén."
+  ],
+  "example": "Khi solo nhánh nén, hơi phòng kéo dài gần tới cú kế. Thử cho nhánh tham gia ít hơn ở đoạn trống. So với đường duy nhất nén nhẹ. Nếu cách sau đủ nâng cú nhỏ mà ít lộ phòng, giữ nó.",
+  "exception": "Trong một đoạn cần chất phòng quấn lấy cả nhóm, đuôi nổi có thể là điều đáng giữ. Đặt giới hạn ở nơi bắt đầu che mốc nhịp kế.",
+  "steps": [
+    {
+      "action": "Đặt ba mốc trong Playlist. Lập bản trực tiếp và một nhánh Mixer nhận cùng nguồn, bộ nén trên nhánh trả chỉ phần qua nén. Nghe hai tuyến khi bỏ nén và giảm mức tổng.",
+      "check": "Kiểm được có tiếng đúp hoặc rỗng bất ngờ khi cộng không.",
+      "undo": "Nếu ghép đã lệch, kiểm plugin gây trễ và đường trùng trước khi thiết kế."
+    },
+    {
+      "action": "Nghe riêng nhánh, thử thời gian hồi khác nhau trong khoảng hở, bù đầu ra từ thấp. Trả tín hiệu trực tiếp và tăng dần phần phụ.",
+      "check": "Ghi rõ khi thân tăng, khi phòng bắt đầu lấn và khi cú nhẹ trở lại.",
+      "undo": "Nếu khó nghe, giữ một mức pha rồi đổi từng thời gian hồi trước khi thử mức mới."
+    },
+    {
+      "action": "Thiết kế phương án đối lập dùng một đường nối tiếp. Giữ nguyên các cú, tự chọn cách nhấn để đạt cùng mục tiêu và cân tổng.",
+      "check": "Cả hai bản còn nhịp và có điểm đánh đổi riêng qua đoạn thưa.",
+      "undo": "Nếu bản song song chỉ to, bù sau tổng thay vì giảm mức đang kích nén."
+    }
+  ],
+  "checkpoint": "Điều gì nghe trên nhánh riêng cần được kiểm lại ở tổng trước khi coi là lỗi?",
+  "compare": "Nghe cùng độ lớn, đi từ khoảng hở qua cú mạnh tới cú nhẹ. So mono và stereo với gốc. Bỏ nhánh nếu chi phí về phòng cao hơn phần thân cần.",
+  "vary": "Thử chỉ cho nhánh phụ hoạt động theo đoạn. Bảo vệ phần im bằng một lần chuyển mức có chủ đích.",
+  "problems": [
+    {
+      "sign": "Hơi phòng bơm theo nhịp",
+      "test": "Nghe nhánh khi đổi hồi, giữ mức bù và so phần trống.",
+      "remedy": "Chọn lại thời gian hồi, bớt lượng pha hoặc dùng cách sửa từng cú."
+    },
+    {
+      "sign": "Tổng rỗng dù nhánh đầy",
+      "test": "Bỏ nén nhưng giữ tuyến, kiểm mono và thử bỏ plugin gây trễ.",
+      "remedy": "Sửa tuyến hoặc bù trễ theo phép kiểm, không chữa bằng tăng thân vội."
+    },
+    {
+      "sign": "Cú đầu mất sau bù mức",
+      "test": "So tỷ lệ đầu và thân với đường khô, nghe trước cú kế.",
+      "remedy": "Giảm phần nén hoặc thiết kế lại nhánh để ít lấn đầu, thử lại ở cùng độ lớn."
+    }
+  ],
+  "hints": [
+    "Bạn muốn cuốn theo phòng hay muốn khe thật yên?",
+    "Lớp nào còn nguyên đầu cú?",
+    "Đưa nhánh từ im lên đến lúc vừa nghe tác dụng rồi kiểm ngay khoảng trống."
+  ],
+  "assignment": "Tự sản xuất hai chất trống theo cùng một ý đồ về thân, đầu và khoảng thở. Giữ nguyên nguồn và nhịp. Một hướng chỉ được thêm một nhánh nén, hướng kia chỉ một đường nối tiếp. Tự đặt giới hạn tiếng phòng, cách hồi và nơi nhường.",
+  "output": "Nộp cặp WAV cùng vùng có ba mốc. Lưu hai sơ đồ, mục tiêu, mức bù và phép thử tắt nhánh.",
+  "evidence": [
+    "Mục tiêu và giới hạn tiếng phòng",
+    "Hai tuyến và cách pha hoặc nối tiếp",
+    "Hồi, đầu, thân và cú nhẹ",
+    "Bỏ nhánh, gộp mono và bản chọn"
+  ],
+  "marker": "Mốc nghe · khe hở, cú mạnh và lần gõ nhẹ sau đó",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không đo được độ trễ từng plugin hay nguồn tiếng phòng từ hai bản tổng. Điều khiển pha trộn nội bộ không chứng minh đã căn hai đường ngoài.",
+  "recheck": "Phát lại không nhìn fader, chạm theo cú nhẹ và chỉ thời điểm nghe tiếng phòng nổi. Trả gốc để kiểm nhận định.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm hai cấu trúc xử lý",
+      "levels": [
+        "Lẫn hai đường khô",
+        "Tách được nhánh",
+        "Hai tuyến đúng giới hạn, kiểm mức pha và độ trễ khi ghép",
+        "Đổi đường xử lý và phát hiện lúc nghe nhầm do tuyến"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thiết kế chất trống theo khoảng thở",
+      "levels": [
+        "Chỉ đẩy thân lớn hơn",
+        "Mô tả một chất thích",
+        "Hai cách có chủ ý khác, bù mức và chọn theo ba mốc",
+        "Đổi ý đồ về phòng và dựng lại lựa chọn phù hợp"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm cú sau",
+      "levels": [
+        "Chỉ soi đỉnh lớn",
+        "Nhận ra phần hồi",
+        "Thử đổi hồi, kiểm cú nhẹ và lúc tắt nhánh",
+        "Biết khi nào bỏ nhánh để giữ im ở đoạn thưa hơn"
+      ]
+    }
+  ],
+  "recall": "Dùng nhóm gõ ít lớp, làm hai hướng theo cùng giới hạn tuyến. Nộp hai bản và thử đổi ưu tiên sang giữ im.",
+  "week": "Với nhóm thu có nhiều tiếng phòng, thiết kế hai chất cho đoạn thưa sang đông, nộp cặp và ghi nơi cần điều khiển riêng mức pha.",
+  "onward": "A06.04 giới hạn tác động vào vùng phổ chỉ thỉnh thoảng trội lên.",
+  "source": "Hai cách đi Mixer và nhật ký nghe tại các mốc do học viên chọn.",
+  "review": "Không lấy mức giảm lớn làm thành tích. Kiểm phần nổi ngoài ý muốn và quyền chọn đường đơn giản.",
+  "version": 91,
+  "creation": "Tự đặt chất trống, giới hạn đuôi phòng và cách hồi cho hai thiết kế cùng nguồn, một nhánh nén hoặc chỉ một tuyến nối tiếp. Giữ tương phản giữa đầu và thân."
+}

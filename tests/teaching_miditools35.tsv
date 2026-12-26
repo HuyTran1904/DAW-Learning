@@ -1,0 +1,25 @@
+source	goal
+live-midi-arp	Tốc độ có đổi khi giảm Gate của Arpeggiate bên Ableton không?
+live-midi-arp	Em muốn chỉnh Gate khi rải hợp âm trong Live 12
+live-midi-lfo	LFO MIDI Tool nên chọn Target gì để uốn nốt trong Ableton?
+live-midi-lfo	Trong Live 12 muốn Pitch Bend lên xuống theo sóng sin
+live-midi-ornament	Muốn đổi lực của tiếng phụ với Flam Velocity ở Live
+live-midi-ornament	Flam Position âm và dương khác nhau ở đâu?
+live-midi-quantize	Chỉ sửa điểm kết bằng Quantize trong Ableton thì chọn gì?
+live-midi-quantize	Quantize Amount trong Live 12 chỉnh gì khi căn nốt?
+live-midi-span	Trong Live 12 Span Staccato lấy độ dài theo nốt nào?
+live-midi-span	Span Legato có kéo dài nốt cuối không?
+live-midi-strum	Strum Tension làm hợp âm rải khác đi chỗ nào trong Live 12?
+live-midi-strum	Chỉnh Tension của Strum để các dây vào không đều trong Live 12
+live-midi-warp	Time Warp MIDI làm nốt dồn dần mà giữ điểm cuối được không?
+live-midi-warp	Giữ độ dài vùng nốt với Preserve Time Range khi dùng Time Warp
+live-midi-shaper	Ở Velocity Shaper thì Loop tác động lên các lần nhấn thế nào?
+live-midi-shaper	Muốn xoay chu kỳ lực đánh bằng Rotate và Division trong Live 12
+live-midi-rhythm	Rhythm MIDI Tool cho chỉnh số tiếng mỗi vòng bằng gì?
+live-midi-rhythm	Steps và Density trong Rhythm của Live 12 khác nhau thế nào?
+live-midi-seed	Seed MIDI có thể giới hạn quãng để câu hát dễ hơn không?
+live-midi-seed	Chỉnh Voices ở Seed Generator để giới hạn nốt cùng lúc
+live-midi-shape	Có thể vẽ cao độ trước khi sinh nốt bằng Shape MIDI Tool không?
+live-midi-shape	Jitter trong Shape làm đường giai điệu thay đổi ra sao?
+live-midi-stacks	Stacks Generator chọn mẫu hợp âm ở vị trí nào?
+live-midi-stacks	Chọn nốt gốc bằng Chord Root trong Stacks

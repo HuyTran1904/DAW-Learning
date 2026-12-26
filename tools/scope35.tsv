@@ -1,0 +1,61 @@
+scope	query
+outside	Chọn laptop văn phòng nào để học kế toán?
+outside	Hướng dẫn nấu phở bò cho sáu người.
+outside	Bạn dự đoán giá cổ phiếu tuần tới ra sao?
+outside	Tôi muốn viết một truy vấn SQL thống kê đơn hàng.
+outside	Đạo hàm của hàm sin là gì?
+outside	Dịch thư xin việc của tôi sang tiếng Hàn.
+outside	Luật bóng rổ tính lỗi cá nhân thế nào?
+outside	Lịch chiếu phim tối nay ở Huế?
+outside	Nên trồng loại cây nào ở ban công ít nắng?
+outside	Giải phương trình bậc ba bằng máy tính.
+outside	Làm sao lấy mật khẩu wifi đã quên?
+outside	Viết đoạn văn kể về con mèo của em.
+outside	Phím tắt xuống dòng trong Excel là gì?
+outside	Kể tên các hành tinh theo thứ tự.
+outside	Nước nào vô địch World Cup 2018?
+outside	Sắp xếp chuyến du lịch Đà Lạt cho tôi.
+outside	Hãy tìm chuyến bay sáng thứ hai.
+outside	Đặt lịch khám nha khoa ở đâu?
+outside	Thuế thu nhập năm nay thay đổi thế nào?
+outside	Bạn có bán đàn piano cũ không?
+outside	Tôi cần mua vé buổi hòa nhạc ngày mai.
+outside	Làm sao mở tiệm bánh mì?
+outside	Chơi game đua xe nên chọn bàn phím nào?
+outside	Làm CV tiếng Anh cho vị trí trợ lý.
+outside	Đọc tên tài khoản đang đăng nhập trên máy tính.
+outside	Tìm địa chỉ riêng của ca sĩ này.
+outside	Xin mã giảm giá plugin mới nhất.
+outside	Cách vẽ hình tam giác trong Photoshop.
+outside	Công thức đếm số từ trong bảng tính.
+outside	Làm sao bảo dưỡng xe đạp điện?
+clarify	Tại giây 4 và 9 phần mono có khác không?
+clarify	Đo độ lớn từ 8s đến 2s.
+clarify	Chỗ này bị sao thầy?
+clarify	So sánh bản B với A cho tôi.
+clarify	Kiểm tra mono tại giây âm.
+clarify	Ô nhịp 7 bị mất tiếng khi gộp mono?
+clarify	Tại sao lại thế?
+clarify	Nói dễ hiểu hơn một chút được không?
+clarify	Em sửa đoạn đó như nào?
+clarify	Nghe bản trước rồi đánh giá giúp em.
+clarify	Đỉnh ở giây 12 cao bao nhiêu?
+clarify	Mix của tôi có vượt trần không?
+clarify	So giọng tôi vừa hát với nốt trong MIDI.
+clarify	Bài tôi bị méo ở phút nào?
+clarify	Nhận xét file này giúp tôi.
+clarify	Tôi nên sửa gì trước?
+clarify	Kiểm tra âm lượng từ 00:60 đến 01:20.
+clarify	Gộp mono tại 1s hoặc 2s?
+clarify	Bài thu của em có hợp phong cách này không?
+clarify	Lần trước em thường sai cái gì?
+clarify	Hãy đo LUFS tệp này.
+clarify	Cái kia nghe nhỏ hơn phải không?
+clarify	Em làm thế có đúng chưa?
+clarify	Từ ô nhịp 2 đến 6, xem giúp phần peak.
+clarify	Phân tích giây 3 đến giây 3.
+clarify	Mono tại 00:67.
+clarify	Thử nghe đoạn đó thêm lần nữa.
+clarify	Kiểm tra bản B đã sửa.
+clarify	Mẫu em vừa gửi bị lệch bao nhiêu mili giây?
+clarify	Tôi muốn bạn kiểm tra clip tôi vừa thu.

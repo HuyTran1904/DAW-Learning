@@ -1,0 +1,106 @@
+{
+  "id": "Z02.02",
+  "problem": "Sau khi tiếng gốc dừng vẫn nghe một quầng vang. Xác định đâu là nguồn và đâu là phần xử lý trước khi xóa nốt.",
+  "input": "Một tiếng gõ ngắn riêng, kênh Mixer trống, bản sao và hiệu ứng vang có sẵn nếu có.",
+  "alternative": "Không có hiệu ứng vang thì dùng bộ lọc có sẵn, thử giảm sáng thay cho kéo đuôi. Không có hiệu ứng nào, thử so nguồn với đường chỉnh mức và ghi phần đuôi chưa thử.",
+  "minutes": [
+    4,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.07",
+      "why": "Theo kênh tới insert.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.01",
+      "why": "Nhận phần đã in vào WAV.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Tắt nguồn khi vẫn còn đuôi vang có nghĩa hiệu ứng đang tự chơi lại nốt không?",
+  "explain": "Chưa thể kết luận. Hiệu ứng có thể tiếp tục trả phần tín hiệu đã nhận. Đợi đuôi dứt rồi thử khi không có lượt kích mới.",
+  "principles": [
+    "Nguồn tạo tín hiệu từ lệnh hoặc tệp. Hiệu ứng trên đường trộn nhận tín hiệu vào rồi biến đổi. Reverb tạo cảm giác âm phản xạ trong không gian. Dry là phần gốc, wet là phần đã xử lý.",
+    "Bypass tạm bỏ qua một bộ xử lý để đối chiếu. Tắt kênh nguồn ngăn tín hiệu mới đi vào. Hai thao tác khác nhau. Nếu âm vang đã nằm trong WAV, bỏ qua plugin mới không xóa được vang cũ."
+  ],
+  "example": "Một cú khô có đuôi rõ sau khi bật vang. Tắt nguồn, quầng âm giảm dần rồi im. Bật lại nguồn và bỏ qua vang, nghe cú gốc ngắn. Kết luận phần đuôi tăng thêm đến từ xử lý, giảm riêng phần wet nếu khe nghỉ bị lấp.",
+  "exception": "Một số hiệu ứng có bộ tạo tín hiệu hoặc hồi tiếp kéo dài. Nếu mức không giảm như dự kiến, dừng và bỏ qua hiệu ứng. Không tăng mức để tìm âm.",
+  "steps": [
+    {
+      "action": "Trong Mixer chọn insert đang nhận đúng tiếng, phát một cú ngắn khi chưa có hiệu ứng. Ghi lúc âm tắt.",
+      "check": "Đồng hồ riêng phản ứng đúng cú. Nghe được khoảng im sau đó.",
+      "undo": "Nếu nguồn đã vang dài, chọn tiếng khác ngắn hơn để làm đối chứng."
+    },
+    {
+      "action": "Ở ô hiệu ứng trống của insert, thêm vang sẵn có ở mức pha nhỏ. So bật với bypass sau khi đuôi cũ đã hết.",
+      "check": "Nghe phần sau cú chính dài hơn. Kiểm đầu tiếng còn nhận ra được.",
+      "undo": "Nếu không khác, kiểm đúng ô và mức pha. Bỏ qua ngay khi âm lớn bất ngờ."
+    },
+    {
+      "action": "Cho một cú đi qua rồi tắt lệnh kích tiếp theo tại nguồn. Chờ và trả lại thiết lập cũ.",
+      "check": "Phân biệt đuôi cũ với cú mới. Khi bỏ qua xử lý vẫn có âm gốc.",
+      "undo": "Nếu cả nguồn lẫn đuôi cùng mất, xem bạn có tắt cả insert hay đường tổng không."
+    }
+  ],
+  "checkpoint": "Bạn vừa ngắt tín hiệu mới hay ngắt luôn đầu ra? Nếu không chắc, làm lại bằng bỏ một bước trong Channel Rack.",
+  "compare": "Giữ nguồn và mức nghe gần nhau, để đuôi trước tắt hẳn. Chốt khi xác định được đặc điểm tăng thêm so với âm gốc.",
+  "vary": "Thay vang bằng xử lý màu trên cùng nguồn và tìm dấu hiệu ở đầu tiếng thay vì đuôi.",
+  "problems": [
+    {
+      "sign": "Không phân biệt bật tắt",
+      "test": "Kiểm số insert, trạng thái bypass và âm gốc có sẵn đuôi không.",
+      "remedy": "Thử nguồn khô và tách các cú xa nhau, nghe phần trống rồi phục hồi. Đừng tăng Master."
+    },
+    {
+      "sign": "Bỏ hiệu ứng vẫn vang",
+      "test": "Mở WAV riêng, kiểm có vang in sẵn hoặc đường gửi khác.",
+      "remedy": "Nếu tệp vốn vang, chọn nguồn khô. Nếu do đường gửi, trên bản sao tắt riêng đường ấy rồi kiểm lại."
+    }
+  ],
+  "hints": [
+    "Tiếng nào còn khi bỏ qua xử lý?",
+    "Đợi hết đuôi rồi nghe nguồn khô ở cùng vị trí.",
+    "Giữ insert bật, bỏ lệnh kích tiếp theo ở kênh nguồn và so với lần chỉ bypass ô vang."
+  ],
+  "assignment": "Chứng minh vai trò nguồn và một hiệu ứng bằng hai lần tắt khác nhau. Chọn giữ hay bỏ xử lý cho một khoảng nghỉ cần nghe rõ.",
+  "output": "Ghi tên nguồn, đường xử lý, hai trạng thái và quyết định. Lưu bản thử nếu dùng plugin trong dự án.",
+  "evidence": [
+    "Tiếng còn khi bypass và khi ngừng kích nguồn"
+  ],
+  "marker": "Mốc nghe · sau cú gốc hoặc vùng đổi màu",
+  "required": [],
+  "media": "optional",
+  "limit": "Đo đỉnh không tách phần gốc với phần hiệu ứng và không nhận diện plugin.",
+  "recheck": "Thử nghe cùng nguồn ngoài đường xử lý rồi so phần tăng thêm sau khi bật.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách hai công tắc",
+      "levels": [
+        "Chỉ tắt Master",
+        "Tìm ô hiệu ứng",
+        "Tách bypass khỏi ngắt nguồn",
+        "Thử lại trên đường khác có xử lý chung"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ khoảng trống",
+      "levels": [
+        "Chọn theo tên preset",
+        "Nghe được phần đổi",
+        "Chọn lượng xử lý dựa vào chỗ trống",
+        "Đổi mục tiêu và nhận ra đuôi đã in sẵn"
+      ]
+    }
+  ],
+  "recall": "Thử nguồn có đuôi tự nhiên và một hiệu ứng màu khác. Tìm đặc điểm còn lại sau bypass.",
+  "week": "Một bản thử vẫn vang khi bỏ hiệu ứng ở kênh chính. Tìm xem đuôi nằm trong nguồn hay trên đường khác và đề xuất cách phục hồi.",
+  "onward": "Tắt hiệu ứng mới để kiểm cao độ và mức ở Z02.03.",
+  "source": "Image-Line · Mixer, các ô hiệu ứng. Phản ứng phụ thuộc plugin.",
+  "review": "Tắt insert dễ làm mất luôn đuôi. Bỏ kích mới để kiểm, quyết định giữ quầng vang theo khoảng trống.",
+  "version": 91
+}

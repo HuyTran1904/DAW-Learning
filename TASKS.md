@@ -1,5 +1,41 @@
 # Milestones
 
+## DAW Learning 2.1 · P0–P5
+
+Đã căn lại /practice theo ảnh gốc 1344 × 756. Khung studio, biểu tượng, bộ phát, mốc lặp, tốc độ, cột tiến độ và lịch cá nhân. Edge 17/17 cùng 1/1 đúng kích thước ảnh, Vitest 2/2, lint, typecheck và build đạt. Xem .local-grading/daily-1344.png. Chưa đánh giá với người học thật.
+
+Sau c78d36e · Đã kiểm mốc 00:00 UTC+7, khôi phục X, xung đột hai tab, sửa trục Hz và thêm thang dB. Pytest daily 2/2, Edge daily và profile 10/10. Mở http://127.0.0.1:8765/practice.
+
+Edge lesson.spec 5/5 trên DB tạm. Ảnh .local-grading/p0-390.png và p0-1366.png. V2 còn CTA cố định và tên hàng mất khi cuộn.
+
+2.1 P1 · Edge 5/5, p1-390.png và p1-1366.png. Màu xanh đêm, sửa sticky. Chưa kiểm toàn bộ trạng thái tương phản.
+2.1 P2 · daily.spec 6/6 sau sửa ref thanh tua. Kiểm tra RMS, EQ, gửi lặp và tự học đạt. Còn tinh chỉnh đáy màn hình laptop.
+2.1 P3 · Sửa điều hướng sau clap và groove, thẻ Hôm nay, công cụ Studio và tiến độ. Xem p3design.log và today-390.png.
+
+2.1 P4 · 818 pytest, 2 launcher test lại trong 7/7 kiểm tra cài đặt. Bộ Edge lần đầu 36/39, sửa XP trùng, khởi tạo đầu ra âm thanh khi cần và tách cột Kick/Clap. Ảnh lanes-390.png.
+
+2.1 P5 · Kiểm thử lại 39/39 Edge, thêm 1/1 daily-controls, 17 pytest liên quan đạt sau cập nhật cấp độ bài, Vitest 2/2, lint, typecheck, build đạt. Mở /practice qua start-v2.cmd. Xem docs/v2/ACCEPTANCE.md cho ảnh, giới hạn và kết quả từng nhóm.
+
+## DAW Learning 2.0 · 19/12/2026
+
+P7g trên 44f4ea6 đã thêm /learn/start, kiểm tra lưu qua V1, hai tab và hai WAV. 16 pytest liên quan, 2 Vitest, lint, build và 33/33 Edge trên source đạt. Gói mới trong dist/starter cài riêng, 23/23 pytest đạt. Tiếp theo Duyệt nhận xét và các phần còn thiếu ở PARITY.md.
+
+Chi tiết trong docs/v2/ACCEPTANCE.md và PARITY.md. V1 vẫn mặc định.
+
+Kiểm tra tích hợp d99c215 đạt 815 ca Python trên bản sao, 2 launcher chạy riêng, 2 Vitest và 31 Playwright. V2 thử riêng ở 127.0.0.1:8765. Các ca này chưa chứng minh đủ tính năng V1. Tiếp tục theo docs/v2/HANDOFF.md.
+
+|Mốc|Trạng thái|Bằng chứng, rủi ro và bước tiếp|
+|---|---|---|
+|P0|Đạt|20 trang, 65 bài, 481 điểm kiểm tra. 800 pytest + 9 ca riêng, 5 lượt Edge, restore thử. Không dùng DB cá nhân.|
+|P1|Đang làm|Prototype có nhãn, 5 ca Edge và 2 ca Vitest. Cần kiểm tra zoom gốc và lỗi kết nối trên API.|
+|P2|Đang làm|API thật, restart, hai tab, thử lại mất phản hồi, DB chỉ đọc, hợp đồng đạt cục bộ. CI mới chưa chạy, thiếu kiểm tra tệp nhập.|
+|P3|Đang làm|Mục tiêu bass_808, tìm không dấu, nhật ký, hồ sơ buổi đầu, 10 bước, A/B, ZIP và mở lại. Thiếu bản xuất gần nhất và thử thách nghe.|
+|P4|Đạt|Luồng clap trên bản build thật, 9 ca Edge. P6 mở rộng trình biên tập.|
+|P5|Đang làm|XP, chuỗi, 4 thành tích, 65 bài, ghi chú, mẫu và ôn. Còn quản lý minh chứng, tài nguyên và kiểm thử biên.|
+|P6|Đang làm|3 bài, 5 nhiệm vụ, 20 vòng và 20 lần chuyển bài. Chưa đo từng điểm nối hoặc MIDI vật lý, cần mở rộng liên thông editor.|
+|P7|Đang làm|Có lịch học, chỉ tiêu, CSV tuần, Analyzer, lịch sử, A/B, ABX, backup, luyện tai, khảo sát, stem, đề cương và Portfolio. Tiếp tục theo PARITY.md.|
+|P8|Đang làm|ZIP thử riêng 60 wheel, cài bằng --no-index trong đường dẫn tiếng Việt, 22 ca đạt, 13 ca release và install trên source đạt. Chưa chuyển mặc định, chưa thử máy ngắt mạng.|
+
 [Báo cáo BIG UPGRADE · Windows 1.0.0rc1](docs/BIG_UPGRADE_STATUS.md)
 
 - 2026-12-19 · Phòng học là trang mở đầu. Thẻ bài học ưu tiên bài lưu dở gần nhất, gợi ý theo lịch, hiển thị phút còn lại dựa trên thời gian gắn với bài trong bảy ngày. Nhật ký theo giờ Việt Nam. Đã thử ghi thêm 15 phút, lưu một bước, về đầu trang, tải lại và học tiếp trong Chromium với thư viện trắng.
@@ -459,3 +495,1121 @@ P8 · 18/12/2026 · 742 kiểm thử của ZIP đạt trong 61,82 giây nhưng p
 - Tách Windows acceptance thành ba job có thể chạy đồng thời gồm kiểm thử mã nguồn, Edge và âm thanh, đóng gói và cài ZIP ngoại tuyến. Giữ lệnh kiểm thử, điều kiện kích hoạt và tên kết quả tổng hợp test. Lượt tự động cũ của cùng PR hoặc nhánh dừng khi có lượt mới. Các lượt thủ công dùng nhóm riêng.
 - Đọc YAML bằng PyYAML và đối chiếu với workflow cũ. Chạy lệnh tổng hợp qua Bash, đạt cả 10 tình huống gồm tất cả job thành công và từng job lỗi, bị bỏ qua hoặc bị hủy. Dùng 48 wheel có sẵn trong .local-grading để thử đóng gói bằng môi trường chỉ cần packaging theo phiên bản đã khóa. Kiểm tra SHA-256, cài sạch ngoại tuyến, pytest đạt 802 trong 79,10 giây với một cảnh báo Altair. Không tạo practice.sqlite3 tại thư mục cài thử.
 - Log CI 50315347633 của cấu hình cũ ghi khoảng 3 phút 28 giây cho các kịch bản Edge sau cài đặt. Ước tính cấu hình mới khoảng 4–6 phút khi đủ runner. Tổng phút runner có thể tăng vì các job chuẩn bị riêng. Cấu hình mới chưa chạy trên GitHub, chưa có mốc đo trực tiếp.
+
+### 19/12/2026 · Ánh sáng studio cho cả năm tab
+- Sau 0f30678, dùng chung khung desktop, phím tắt, tiến độ và lịch ngày. Thêm minh họa đàn MIDI, dải sóng trang trí đầu trang, màu nguồn phát và thanh tua đồng bộ với bài nghe. Không thay DSP, AI, cơ sở dữ liệu hay launcher.
+- Chụp Edge trước/sau trong .local-grading, tên base21- và glow- kèm tên tab và chiều rộng 1366 hoặc 390. Sửa ảnh đàn bị che trên điện thoại và viền nút A còn sáng khi chưa phát. Kiểm tra cả hai chiều rộng bằng visual.spec.ts, kiểm tra vị trí tua ở giây 1/4 bằng daily.spec.ts. Xem docs/v2/ACCEPTANCE.md để đối chiếu kết quả và giới hạn.
+
+### PC 0 · 2.1.1–2.2
+Nhánh feature/daw-learning-2-frontend f33743acb6e37848febe3b28ebfdfac264728da4, trước đó chỉ ba prompt docs chưa theo dõi. Windows 10.0.26300, Python 3.11.9, Node 22.22.0, npm 10.9.4, Edge 159.0.4402.55. npm ci tách riêng 221 gói. npm.cmd --prefix frontend run test:e2e:pc -- --list có 24 ca cũ và 3 ca mới. Build và chạy clap-pc guess-pc, 3 thất bại dự kiến. 10 XP nhưng clap 0/1 ở 1366 và 1920 cả sau F5, đoán ba lượt không phát vẫn được 3/3, ngẫu nhiên đúng 3. Ảnh và log .local-grading/pc-2.1.1-2.2/before*. Chưa chạy ngoài PC. Tiếp theo thống nhất khóa clap.
+
+### PC 1 · clap
+Khóa chính xác clap/1 cho ghi, lịch, huy hiệu và truy vấn theo ngày. Thêm clap_today và làm mới khi focus, nửa đêm UTC+7. api.contracts, pytest tests/test_classroom{,_rewards,_daily}.py đạt 16, build và test:e2e:pc -- clap-pc rewards.spec recovery.spec đạt 4. Đã xem clap-quest-1366.png với 1/1 và 10 XP. Bản sao kiểm tra là SQLite tạm. Tiếp theo khóa đoán ABX.
+
+### PC 2 · 2.1.1
+Bằng chứng phát theo lượt và nguồn, mốc 500 ms theo audio clock. Giữ lịch sử, tách tự học và lượt cũ. api.contracts, pytest -q 824 đạt 2 cảnh báo, lint/typecheck/build, test:unit 4 đạt. Lượt Edge p2 lỗi 3 ca do chữ trạng thái đẩy bảng xuống. Sửa và chạy test:e2e:pc -- --workers=3 đạt 30/30 (v211.log). Ảnh v211-silent và v211-complete-1366/1920 đối chiếu 0/3 và 3/3. Phần mềm không xác minh người nghe. Tiếp theo Hôm nay và hệ thống UI PC.
+
+### PC 3 · 2.2
+Kế hoạch và kết quả trên Hôm nay, bài phù hợp với nháp và lịch ôn, thao tác làm lại, bảng màu dịu cho PC. Dùng chung eq_counts và clap_passed. api.contracts, pytest nhóm classroom 18 đạt, build và 12 ca PC đạt trong p3.log (today-pc clap-pc guess-pc session-pc recovery.spec lesson.spec visual.spec roll.spec journey.spec). Xem p3-today-1366 và p3-passed. Ca đến hạn dùng phản hồi home điều chỉnh trong fixture, quy tắc ngày có test Python riêng. Server thử có một log đóng kết nối 10054. Tiếp theo kiểm tra sáu khu vực.
+
+### PC 4 · 2.2
+Dạng sóng PCM A/B cùng tỷ lệ đỉnh, phổ toàn mẫu và đáp ứng EQ dùng Nyquist của bộ giải mã, Q và bypass, phím tắt, thử lại tải, dừng bằng Escape và tiến độ ABX. Build và test:e2e:pc -- daily controls-pc audio-pc transport.spec session-pc --workers=3 đạt 12/12 (p4.log). Ảnh daily-1344.png đủ sáu vùng, đáy 718. Kiểm tra PCM 12 pad bằng chuột/phím, chuyển nguồn, đúng/sai, lỗi, 20 vòng và 20 lần đổi bài. Chưa thẩm âm bằng tai. Tiếp theo ma trận và hồi quy đầy đủ.
+
+### PC 5 · 2.2
+npm.cmd --prefix frontend run test:e2e:pc -- --list có 43 ca PC. Lượt đầu 42/43 do trùng liên kết ôn. Sau chỉnh, một lượt nhận thiếu âm đầu của pad. Chuyển đăng ký phím sang useLayoutEffect, sửa màu nút nộp và giữ assertion. Chạy lại --workers=3 đạt 43/43 (pc22.log), kiểm tra lại riêng ảnh zoom 2/2. pytest -q 825 đạt 2 cảnh báo, lint, typecheck, build, Vitest 4/4, diff --check đạt. Đã xem compare-pc.png và zoom-and-session.png. Chạy lại preview cục bộ bằng start-v2.cmd và kiểm tra đúng bản build trên 8765. Xem docs/v2/ACCEPTANCE.md và HANDOFF.md. Hoãn mobile, thẩm âm và quan sát người học thật.
+
+### Tiếp tục PC 2.2 · giai đoạn 3
+HEAD 5ce38bd. Hồi quy trước sửa loop-before.log tại 0,75× và 1,25×, tắt ở 0,86 s rồi cuối đoạn hiện 0,5 thay vì 1,5 s. Hover Lượt mới 1,14:1. Cả ba ca đều đỏ trước sửa. Nâng Hôm nay và Tiến độ với kế hoạch 4 bước, tỉ lệ EQ đã xác minh, độ lệch và nghe lại từ kết quả. pytest lớp học đạt 19. test:e2e:pc -- session-pc today-pc clap-pc lesson.spec rewards.spec recovery.spec có 8 đạt và một lỗi nhãn trùng, sửa câu hướng dẫn rồi chạy today-pc rewards.spec đạt 2. Đã xem learning-result và learning-progress-1366.png. Không đo mức độ thành thạo chung. Tiếp theo Loop và Drum Pad.
+
+### Tiếp tục PC 2.2 · giai đoạn 4
+Chụp vị trí trước khi đổi chế độ lặp, giữ playhead ở cuối đến lần phát mới. Lượt mới khi hover đạt 12,32:1. Pad sáng theo thời gian phát Web Audio, giảm sáng khi nghỉ, tách nhấn và phát. Đã xem loop-pads.png. loop-pc daily.spec controls-pc transport.spec đạt 11/11 (studiofix.log). daily-controls.spec controls-pc --fully-parallel --workers=4 --repeat-each=5 đạt 20/20 trong 44,2 s gồm 10 ca kiểm âm PCM 12 pad (pads4.log).
+
+### Tiếp tục PC 2.2 · giai đoạn 5
+pytest 825 đạt, hai cảnh báo thư viện. Lint, typecheck, build và Vitest 4/4 đạt. Edge 47/47 với 3 worker, không bỏ qua. Đã xem post-gallery.png, post-pc.png, post-zoom.png ở .local-grading/pc-2.1.1-2.2/. Đã chạy lại start-v2.cmd và kiểm tra /today, hash JS/CSS và trường EQ trên API ở 8765. Xem ACCEPTANCE.md và HANDOFF.md. Không thay schema, không phát triển thêm AI. Hoãn mobile và chưa thẩm âm chủ quan.
+
+### 3.0 PC · P0
+20/12/2026 · feature/daw-learning-3-coach-pc từ 3c366a8133d61fc7fe01e1e89954c91cde8f4eac, 4 prompt chưa theo dõi. Windows Python 3.11.9 Node 22.22.0, lockfile npm hiện có, 12 luồng, RAM 34,14 GB, Ollama qwen2.5:0.5b. Không có ZIP Coach. FTS5 afc804de5363c31cfd2d93ffb55ffbf5d142a2dda6a571ab6184f802b79d53ed đạt 24/24 top1, 4/4 từ chối, 30 mục 29 URL và 65 liên kết bài. .local-grading/coach-3/ có list, base.build, base.log (47/47 PC), base.pylog (824 đạt, một AppTest quá 3 s khi chạy song song, chạy lại riêng đạt trong retry). Ảnh .local-grading/pc-2.1.1-2.2/v3base*.png. Tiếp theo sửa bốn lỗi FE theo red.log và red2.log.
+
+### 3.0 PC · P1
+Trước sửa, /learn và /studio giữ 650 và 630 px (red2.log). Session lưu kết quả ABX khi CTA cần lượt mới, Hôm nay chọn signal_flow sau clap, thiếu bản đồ. Đã khôi phục cuộn theo lịch sử, focus main, kiểm tra đáp án đã lưu trước khi mở lượt, dùng nextAction và cây bài nền. Xem plan.png. Edge path.log 8/8, Vitest 13/13. today-pc giả lập đến hạn sau 3 lượt theo ưu tiên mới. Đang chạy fe.log toàn PC. Tiếp theo đo WAV cục bộ.
+
+### 3.0 PC · P2
+fe.log 51/51 PC. Tự triển khai vì thiếu ZIP. API không lưu WAV, sử dụng lại analyze, weakest_mono và mono_measurement. tests/test_mix_coach.py và nhóm liên quan 26/26, dsp.log 3/3 Edge. Ảnh v3dspmix1366.png xác nhận 4,000–4,500 s, RMS mono A bằng 0, B 0,34527 FS. Chủ đích căn mốc do người dùng xác nhận, chưa thẩm âm. Chưa nối nguồn và suy luận. Tiếp theo sổ quyền, thu thật và index riêng.
+
+### 3.0 PC · P3 · thu thật
+.local-grading/coach-3/collection.json ghi 31 URL, 27 metadata có locator, ba 404 và một robots. Đã thay URL latest bằng 0.11.0, 26 bài thử tự viết / 7 đơn vị, 1 trang mục lục chỉ metadata. Không cấp quyền nội dung gốc. 7 test thu đạt. Thiếu nguồn chuyên sâu các nhánh R&B, V-Pop, C-Pop và thẩm định độc lập. Khóa trước khi chỉnh truy xuất 60 validation + 60 test do Codex soạn, SHA256 test theo byte Windows ae2e10032d5eacb10966a5ed01fa23c2ee51f82e2d5137836238090069d2066a. Tiếp theo xây index.
+
+### 3.0 PC · P4
+Index FTS5 c1bf13de4fb3 (56 mục, không embedding). tests/test_knowledge.py cùng retrieval_eval và question_eval 20/20. CLI evaluate legacy 24/24 và 4/4. Validation cũ Hit@3 28/40, mới 40/40, Hit@1 38/40 và từ chối 10/10. Xem .local-grading/coach-3/val.json. Chưa dùng test giữ riêng. Tiếp theo tích hợp sinh phản hồi có ràng buộc.
+
+### 3.0 PC · P5
+API mix-coach nhận câu hỏi và WAV cục bộ, không lưu câu hỏi hoặc RAW. Bộ sinh giới hạn câu hướng dẫn theo ghi chú và ID đã duyệt, ghép câu hỏi nghe lại, không sinh số đo. 7 test coaching. GPU hết 90 s ở MIDI, tự dùng offline. CPU thực 9,05 s và 3,94 s cho MIDI và kick (cpu.log). Đổi sang CPU. Ảnh source.png cho thấy chữ dọc, đã sửa và đo lại chiều cao, xem coach.png. grounded.log 11/12 do Playwright xử lý hai lần lệnh hủy, cancel.log 2/2. ai.log 12/12 gồm hai phiên trọn vẹn. Chỉnh xếp hạng dựa trên validation, index 4b50dd7dd722. validation 40/40 top1 và 10/10 ngoài phạm vi. Tiếp theo đo tập test đóng băng.
+
+### 3.0 PC · P6 · khóa lượt đánh giá bổ sung
+Bộ test đầu có 40/40 nguồn đầu và 40 lượt model thật. Ví dụ LUFS cũng liệt kê nguồn phụ về cấu trúc Pop. Do đã sửa cách hiển thị trích dẫn, chuyển bộ này thành hồi quy và chỉ giữ nguồn cần cho chỉ dẫn. Thêm adapter nhập cục bộ PDF có quyền, RSS và JSON. 22/22 test lõi đạt. Khóa 60 câu mới trong coach_holdout.json SHA256 Windows 425214af824fced32bce3925e7cbf0b01e7333d0ca54388504f0db7b7d77a5ff. Câu mới vẫn dùng chung lĩnh vực và nguồn, chưa có chuyên gia độc lập. Chạy python -m tools.coach_eval --split holdout và thêm --local để so sánh.
+
+### 3.0 PC · P6 · kiểm tra lại từ chối
+Lượt holdout đầu Hit@3 39/40, ngoài phạm vi 8/10 do khớp một từ phổ thông. Chuyển thành hồi quy. Không mở rộng alias theo test. Giảm trọng số từ chung bằng bộ lọc từ dừng, ưu tiên cụm kỹ thuật trong trường chủ đề và đúng DAW, kiểm lại validation 40/40 và legacy 24/24. Khóa bộ blind bổ sung 40 câu cho 40 mục khác nhau + 20 câu âm tính, SHA256 Windows cb425ee956ecda2a989750d57299fb64ab175663a0bc26a67b7947f36dc42800. Lệnh tiếp theo tools.coach_eval --split blind --local. Có trùng kỹ năng giữa các tập, không coi là kiểm chứng ngoài dự án.
+
+### 3.0 PC · P6–P7 · đánh giá cuối và chạy ứng dụng
+Nhánh feature/daw-learning-3-coach-pc từ 3c366a8. Kho a625dd38f271, 56 mục / 54 URL. .local-grading/coach-3/blind-model.json và blind-offline.json có 39/40 đúng nguồn đầu, 40/40 top3, 10/10 ngoài và 10/10 từ chối an toàn. Câu 2 ưu tiên Fruity Balance thay vì mục Automation Clip. CPU qwen2.5:0.5b thực 40 lượt. Xem docs/COACH-3.md, có cả lệnh rollback và giới hạn. Đã chạy start-v2.cmd với DAW_LIBRARY riêng, đường dẫn lưu ở preview-path.txt, /studio/analyze trên 8765 khớp JS B3VcSK9y CSS CSsALRtW, có API, Edge trả đúng fl-midi khi chặn mạng ngoài (live.png). 13 Vitest, build, lint, typecheck và 54/54 PC đạt (final.log, matrix.png, coach.png). Có lỗi đóng socket 10054 ở server tạm. Python all.pylog 848 đạt 2 cảnh báo. Thêm kiểm tra index tăng dần và khôi phục sau lỗi, chạy nhóm 24 đạt, chờ finish.pylog toàn bộ. Hoãn mobile. Chưa thẩm âm và chưa có đối chứng người học hay producer.
+
+### 3.0 PC · P7 · kết quả cuối 20/12/2026
+Mốc kỹ thuật 27ef9ea. Python finish.pylog 849/849, hai cảnh báo thư viện. Sau đợt Edge 54/54, chạy riêng mix-coach và session-pc với DAW_KB mới, cold.log 5/5. Kiểm tra xóa fl-midi trong clean-test rồi rollback vẫn giữ cấm. collect --resume tiếp tục đúng 31 URL, không thêm bản trùng. Kết quả từng ca trong docs/coach-3-evidence.json và lệnh trong docs/COACH-3.md. Mở http://127.0.0.1:8765/studio/analyze. Chưa push. Giữ bốn prompt chưa theo dõi.
+Tiếp nhận tiếp theo ưu tiên kiểm tra quyền từng nguồn, tìm ví dụ có credit và locator cho các thể loại còn thiếu, kiểm tra người nghe mù trên bản thu được cấp phép. Khi đổi cách xếp hạng, giữ blind như hồi quy và chuẩn bị tập độc lập khác. Kiểm tra .venv/Scripts/python -m tools.coach_kb query "Đầu đoạn breakdown muốn volume nhỏ dần bằng automation clip" để tái hiện ca 2. Chưa có embedding hay kiểm thử máy mới hoàn toàn. Không bật mobile.
+
+- 5f99858 + diff · P0 IN_PROGRESS · Windows Py 3.11.9 Node 22.22. Baseline git archive 5f99858, .local-grading/road33/base/results.txt, pytest -q 849 pass. 3.0.1 A–C FAIL trước sửa · tests/test_teacher.py 38 fail 25 pass, Edge teacher-pc 1366 giây 1 sai, đóng B vẫn gửi 1024088 thay vì 512044 byte, Pattern 2 trả EQ 2. Tiếp theo · Sửa coach/intent.py, api/mix_coach.py, api/coaching.py, MixCoach.tsx. Chạy lại regression và kiểm tra Edge.
+
+- 5f99858 + diff · 3.0.1-A PASS có giới hạn · coach/intent.py và api/mix_coach.py chọn mốc trước decode. pytest tests/test_teacher.py tests/test_mix_coach.py -k 'not intent' 40 pass 28 deselect, marker.txt. Chưa xác nhận UI. Tiếp theo · Kiểm tra B và nguồn trên Edge, hồi quy toàn bộ.
+
+- 5f99858 + diff · P0 PASS baseline 5f99858 Windows Edge 54/54, FE 13/13, Python 849/849, legacy 24+4, blind 39/40, holdout 38/40 · base/results.txt và eval-*.log. 3.0.1-B/C IN_PROGRESS · 6 ghi chú Image-Line, POST /coach-input, bỏ B khi đóng, định tuyến chủ đề. pytest tests/test_{teacher,mix_coach,coaching,knowledge}.py 79 pass g2.txt. Edge --workers=1 path-pc teacher-pc 8 pass green/edge.log trước bổ sung kiểm tra bỏ B. Đã xem ảnh road33{red2,green}1366.png. Chưa đủ stress đa tab. Tiếp theo · Chạy suite trên snapshot, kiểm tra hồi quy, audit và validate riêng ở 3.1.
+
+- 455f504 + diff · 3.0.1-C FAIL sau khi sinh OpenAPI · v301/typecheck.log trùng tên Question, build bị ngắt. Đổi thành CoachQuestion và tạo lại models.ts, npm.cmd --prefix frontend run typecheck PASS. Tiếp theo · Chạy lại toàn bộ trong v301b.
+
+- 8f2a8f9 + diff · 3.0.1 8f2a8f9 PASS suite v301b · Python 912, FE 13, Edge 58, legacy 24+4, holdout 39/40 thiếu automate gain. 3.1-A/B IN_PROGRESS · collect/collection.json, run31/audit.json validate.json 113 ghi chú / 109 URL / 51 bài mới, test_partial_build lỗi token hóa hai lần đã sửa, 86 pass pilot2.txt. coach/review.py và tools hỗ trợ phân quyền, kiểm tra, chống ghi đè, adapter CPU chưa có model embedding và quyền. Xem KNOWLEDGE.md. Tiếp theo · Chạy v31, bổ sung bằng chứng Coach 3.2 và nộp bài 3.3. Còn thiếu 500 mục và đánh giá khóa.
+
+- a6a9fe1 + diff · 3.2-A/B IN_PROGRESS · tests/test_dialogue.py 2 lỗi trước sửa, 76 qua cùng tests/test_coaching.py tests/test_teacher.py, dialogue.txt. CoachMemory, CoachPlayer, api/teaching.py, model chỉ sinh câu hỏi mở đã kiểm tra. Blind CPU model32 0/40 rồi model32b 18/40 được nhận, 22 dự phòng, trung vị 1318 ms p95 1986 ms, 40 nguồn, chưa đánh giá bởi người nghe. Edge e32/edge.log 7 ca qua, đã xem ảnh e321366. 3.1 v31 Python 916 pass. Tiếp theo · Kiểm tra v31 và v32. Làm MIDI, stem và bố cục 3.3 từ tests/test_studio_review.py đang đỏ. Còn đánh giá độc lập và hoàn thiện bộ nhớ.
+
+- 184f612 + diff · 3.1 a6a9fe1 v31 Edge 57 pass 1 fail khi mở thư viện 1440, retry31 3/3. 4 bộ cũ 40/40 nguồn mỗi bộ. 3.2 184f612 v32 Python 922 pass, Edge analyzer lỗi selector chọn file JSON. 3.3 IN_PROGRESS · api/review.py, coach/studio_review.py, StudioReview.tsx, sửa mở bộ nhớ. grid3 8 lỗi do zip, grid4 56 qua. e33/edge.log 10 qua gồm analyzer, playback, MIDI, stem và hook. Đã xem ảnh e33stem. Chưa có mẫu đích để nhận nốt thiếu, chưa đánh giá người thật. Tiếp theo · Chạy suite v33, tiếp tục bộ đánh giá, gói nghe và đo tình trạng thực tế.
+
+- 938eb65 + diff · 3.3 938eb65 suite v33 Python 967 pass, lint, typecheck, build, FE unit OK. 3.2 v32 Edge 58 pass / 1 lỗi analyzer đã chạy lại e33. Mục 8 IN_PROGRESS · tools.teacher_eval development ban đầu Hit@1 58/60, ngoài phạm vi 19, làm rõ 6. Sau cập nhật ý định và bộ lọc, eval2 60/60, 20, 20. 2 tập nội bộ khóa SHA256 ở tests/coach_pc, không trùng câu sau fold hay cặp nguồn và mục, trùng 1 chủ đề. Chưa chấm sư phạm. Tiếp theo · Đóng băng, chạy locked riêng, không chỉnh theo lỗi đã xem. Hoàn thiện gói nghe và kiểm tra CLI.
+
+- 2455a5a + diff · Mục 8 FAIL tại 2455a5a · locked 24/60 Hit@1, 27/60 Hit@3, MRR 0,4283, ngoài phạm vi 17. Đã chuyển thành hồi quy, sửa cụm nhạc lý trong coach/knowledge.py, regression4 56/60, 57/60, MRR 0,9417. Khóa lại fresh.json trước lượt mới. v33 938eb65 Edge 60/60, 4 bộ cũ mỗi bộ 40 nguồn 10 từ chối 10 thiếu đều qua. Tiếp theo · Chạy fresh một lần trên snapshot đã khóa, lưu báo cáo, tạo gói thử nghe và kiểm tra luồng thật.
+
+- 3ee74dd + diff · 3.2/3.3 IN_PROGRESS 3ee74dd · fresh FAIL Hit@1 42/60 Hit@3 44 MRR 0,725. Không chỉnh theo lỗi fresh. tools.coach_turns 16/20 trước sửa, chat2 20/20 mỗi chế độ offline, lỗi giả lập, local 39 lượt có model. tools.listening_pack 12 cặp, 2 phiếu trắng NOT_RUN. sessions/edge.log 3 buổi tự động qua. Thêm nộp hai MIDI và giọng đơn với MIDI. redref 7 fail, greenref 7 pass, alltarget 141 qua. refedge/edge.log 1 qua gồm giọng 440 Hz và 2 MIDI, chưa có giọng hát người. Tiếp theo · Chạy full snapshot cuối, chụp PC, ghi kết quả và kiểm tra preview. Còn dữ liệu, đánh giá độc lập, chỉ tiêu retrieval.
+
+- 7cc0d64 + diff · 3.0.1–3.3 · 7cc0d64 PASS suite kỹ thuật integrated/results.txt 974 Python, 13 FE unit, 63 Edge, legacy 24+4, bộ cũ 4 × 60, lint typecheck build, khớp mã sinh. coach-storage-pc riêng 1/1 kiểm tra 2 tab, JSON và mất mạng. Preview 8766 Edge 159, Patterns menu, 0 request ngoài. Xem docs/coach-roadmap/EVALUATION.md. FAIL nghiệm thu truy xuất 42/60 nguồn đầu, chưa đủ dữ liệu, đánh giá nghe NOT_RUN. Tiếp theo · Tách bộ đánh giá độc lập tiếp theo trước khi sửa theo fresh. Tiếp tục dữ liệu đã kiểm chứng và phần còn thiếu liệt kê trong STATUS.md.
+
+- 2553db1 + diff · P0 · HEAD và upstream cục bộ 2553db1, diff rỗng trước sửa. baseline/ 974 Python qua, 13 FE, legacy 24/24 + 4/4, 113 mục trên 109 URL, 51 bài, 0 embedding. Fresh Hit@1 42/60 Hit@3 44/60 MRR 0,725. 3.3.1 FAIL trước sửa · tests/test_scope35.py và test_music35.py 31 lỗi 25 qua. Edge isolation-pc tái hiện mất MIDI khi đổi thể loại và giữ kết quả khi đổi hồ sơ. Suite · .local-grading/road35/. Tiếp theo · Sửa parser, MIDI, genre và scope React. Chạy lại red và kiểm tra kết quả baseline Edge basepc/edge.log.
+
+- 2553db1 + diff · 3.3.1 · 31 lỗi Python và 5 lỗi Edge trước sửa. Đã xử lý cách ly A/B, MIDI, đổi genre, hủy request và quên phiên đa tab, cùng tick, mốc giây/ô nhịp, goal và nhãn thử nghiệm. Khắc phục hồi quy Electropop và 6 ca đơn vị. units 1039 passed (2 warnings), v331 Vitest 13, pc331 Edge 69/69 gồm console, zoom và network payload (snapshot trước sửa đơn vị), xem ảnh road33/road35green1366.png. Fresh vẫn 42/60, 44/60, .725. Lệnh chạy từ root, dùng pytest -q tests và npm.cmd --prefix frontend run test:e2e:pc -- --workers=1. Suite · .local-grading/road35/. Tiếp theo · 3.4 · collector metadata 47/50 locator, rà soát bài tập tự soạn, giữ nguyên quyền bản 3.3. Tiếp tục P2–10.
+
+- f1c9b81 + diff · 3.4 P2 · 50 URL Image-Line qua collector, 47 có locator, duyệt 40 bài tự biên soạn từ 40 trang. coach/studio_exercises.json, collect, references, knowledge, review, API và test. Tổng 153/149 URL, 91 bài có exercise, 40 được nhúng riêng câu hỏi và cách luyện gốc, 113 bản cũ vẫn bị chặn. data35 15 tests, fresh 42/44 trên 60, legacy 24+4. Chưa đủ 500 bài. Đóng băng tools/eval_studio35.tsv (20 dev, 20 held khác chủ đề, chỉ cho 40 bài mới, digest da97732b3c77c961a13ada238e84817ff69392e4b8de4ead9e73893feadb1e17). Suite · .local-grading/road35/. Tiếp theo · P3 · Kiểm thử MiniLM đa ngôn ngữ CPU cục bộ, bốn chế độ. Không thay FTS mặc định.
+
+- 8f74d9a + diff · P3 · coach/hybrid.py, tools/compare_studio.py, api/coaching.py, tests/test_hybrid35.py. 13 tests đạt. bench/dev.json và held.json. Held n=20, Hit@1 FTS/dense/RRF/rerank 14/9/15/17, rerank Hit@3 17 MRR .85 FAIL. FTS mặc định. Qwen embed 501, dùng MiniLM CPU. Thử nghiệm rerank ở API chỉ sắp nguồn được FTS xác nhận. Suite · .local-grading/road35/. Tiếp theo · P4 · phân tích và kiểm chứng lập luận local. P5–10, thêm nguồn đã duyệt và mở rộng đánh giá.
+
+- 8f74d9a + diff · P4 IN_PROGRESS · api/lesson_plan.py, coaching, teaching, tests/test_lessons35.py. 41 passed. Qwen2.5:0.5b CPU qua Ollama chọn nguồn, cách giải thích và bài luyện cho các bài mới (1–2 nguồn), 3 lượt thật 7.75/3.17/3.30s. Từ chối mã ngoài bằng chứng. Chưa có đánh giá sư phạm độc lập, đường cũ vẫn sinh câu gợi mở. Suite · .local-grading/road35/. Tiếp theo · P5–6 · duy trì ngữ cảnh, cá nhân hóa và ôn bài. P7–10.
+
+- 58409af + diff · P5 · api/teaching.py, api/coaching.py, tests/test_dialog35.py. 55 passed. Câu rút gọn dùng lại nguồn hoặc đo lại đúng mốc. Không dùng số đo cũ. Một câu độc lập bị hiểu nhầm là hỏi tiếp (primary 41/60), đã giới hạn tham chiếu vì sao, cần kiểm tra lại. Suite · .local-grading/road35/. Tiếp theo · P6 · hồ sơ và bài ôn, P7 đo MIDI, P8 workspace PC, P9–10 chạy hồi quy.
+
+- 58409af + diff · P6 · CoachMemory/MixCoach. Hồ sơ v2 đọc v1, tùy chọn mục tiêu và DAW, lịch tự đánh giá 32 lượt, lịch sử 12 câu trong RAM. memory Edge 6/6. dialog2 55 passed, fresh primary khôi phục 42/60. Chưa ghép sổ bài nộp thực và lịch học toàn ứng dụng. Suite · .local-grading/road35/. Tiếp theo · P7 bổ sung phân tích MIDI và kiểm tra UI.
+
+- 58409af + diff · P7 · studio_review.py, api/review.py, test_music35.py. 117 passed, xác minh xu hướng lệch với MIDI tự tính, hợp âm đảo, bảy, chín và trường hợp có nhiều tên. Chưa suy diễn hòa âm chức năng hay bè từ stereo. Suite · .local-grading/road35/. Tiếp theo · P8–10 · workspace, kiểm tra màn hình và hồi quy. Tiếp tục bộ đánh giá độc lập và các thiếu hụt P2–7.
+
+- 58409af + diff · P8 · Analyzer, CoachPlayer, MixCoach, StudioReview và mix.css. Kéo thả, lịch sử, tập trung, tốc độ và nghe nốt trên một lane. workspace 2/2, ảnh lộ lớp phủ aside. Đã sửa và thêm kiểm tra elementFromPoint. Preview 8767 HTTP 200, Edge ở 1366, 1440, 1536, 1920, nội dung không tràn. 911×512 tương đương 150% của 1366 cần cuộn. Qwen trả bài hai nguồn trong trình duyệt. Suite · .local-grading/road35/. Tiếp theo · P9 · bộ mới ngoài phạm vi và thiếu dữ liệu. Xử lý BS.1770 bị hiểu nhầm thành thời gian. Giữ fresh ở vai trò development.
+
+- 58409af + diff · P9 IN_PROGRESS · 1070 Python passed, 2 warnings. Bốn bộ offline 60/60 sau khi sửa BS.1770. Bộ scope35 từ 28/30 và 27/30 lên 30/30 mỗi nhóm. Fresh dùng để phát triển 58/60 Hit@1 và Hit@3, MRR .9667. 300 câu mới theo 100 nguồn độc nhất, 150 dev, 150 held. pc35 67 qua, hai lỗi khởi động khi sửa mã, một lỗi ECONNRESET. retry35 11/11. stable35 đang chạy. Suite · .local-grading/road35/. Tiếp theo · Đánh giá 300 câu, tiếp tục hội thoại, dữ liệu, phân tích và P10. Không đổi mặc định, không coi fresh là nghiệm thu.
+
+- 9ccf2f3 + diff · P9–10 · 9ccf2f3 + diff. Bộ frozen35 146/150 trên dev, held 106/150 Hit@1, 118/150 Hit@3, MRR .7444 và 105/150 nguồn đầu thực tế FAIL. Không tối ưu trên nhãn held. C50 50/50 kiểm tra nguồn và chuyển lượt, chưa kiểm định chất lượng giảng. Đã sửa so velocity sau 30 FAIL, 60 ca gồm 30 tổ hợp, 12 pitch, 8 gain, 6 stem, 4 swing. verified/python.log 1130 passed, 2 warnings. finalui build, lint, unit 13/13, Edge 10/11 (today vượt 30s khi chạy song song). stable35 69/70 (workspace test mới chạy trên dist cũ). finalPreview 8767 HTTP 200, Edge 6 khung đều bấm được ô hỏi, Qwen trả lời có hai nguồn. Suite · .local-grading/road35/. Tiếp theo · Chờ clean35/edge.log cho lượt 70 ca trên mã cuối và gate35/results.txt cho bốn bộ cũ. Đọc BUGS, ARCHITECTURE, DATA-COVERAGE, MODEL-BENCHMARK, EVALUATION. Hoàn tất QA-REPORT. Vẫn còn P2 bổ sung nguồn, P3 đạt chuẩn bộ mới, P4–7 và thẩm định sư phạm. Giữ nguyên main.
+
+- 205223b + diff · P2/P9/P10 · thêm 19 bài Ableton từ 19 URL xác minh, collector, exercise, references, check_retrieval35 và test_sources35. 172 bản ghi, 168 URL, 110 bài có cấu trúc, 59 bài nhúng, 3 NXB cho bài có cấu trúc. 1141 Python, 13 unit, Edge 70/70. Held vẫn FAIL 106/150 Hit@1. 139 mã hợp lệ, 34 dẫn nguồn khác, 11 thiếu. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · Tiếp tục P3 theo thuật ngữ song ngữ và tính đặc hiệu của nguồn. Không dựa vào nhãn held để chỉnh, đánh giá lại trên tập nguyên trạng. P2 còn ít nhất 390 bài, 12 NXB. Kiểm tra 8767, trạng thái git và tránh thay đổi hồ sơ người dùng.
+
+- 1023b11 + diff · P3/P4 · thêm music_terms.py và chỉ mục mục lục song ngữ. refine35 held 119/150, 131/150, MRR .8311 FAIL. Cả 50 hội thoại và 240 câu cũ đạt. Hủy Ollama theo socket riêng, cancel35b 656ms và lượt mới trả hai nguồn. Bản sửa khởi động tự cập nhật và tôn trọng ghim rollback. bilingualgate 1155 passed, 2 warnings. Lượt trước khi đang thay đổi chữ ký LocalPlanner 1 lỗi, đã chạy lại toàn bộ. Suite · .local-grading/road35/. Tiếp theo · P2 · nâng cấp ghi chú cũ thành bài luyện có điều kiện và phép tự kiểm, giữ nguyên quyền cũ. Vẫn thiếu dữ liệu và điểm held. Chạy lại đánh giá và ứng dụng.
+
+- 9ac2938 + diff · P2 · cardsRed 6 ca chưa qua, cardsGreen 23/23. Nâng cấp 49 ghi chú thành bài luyện có câu hỏi, điều kiện, tự kiểm, lỗi và ngoại lệ. Giữ 172 bản ghi, 168 URL, 59 bài được nhúng, 159 bài có 5 trường thực hành, 8 đơn vị xuất bản theo metadata. cardsEval held vẫn FAIL 119/150, 131/150, .8311, 50 hội thoại qua, bốn bộ cũ qua. Edge cardPreview 6 khung PC, ảnh answer.png xác nhận dẫn nguồn MDN. Suite · .local-grading/road35/. Tiếp theo · theoryRed 4/11 FAIL. 51 mục lý thuyết chưa có hai mức giải thích. Sửa các nút hỏi vì sao và ôn ngày mai, kiểm tra lại với Edge và Python. Không thêm quyền.
+
+- 9ac2938 + diff · P2/P5 · 159 bài có hai mức giải thích, 51 ví dụ tự luyện lý thuyết mới. teachPy 1169 qua 2 cảnh báo, teachPC qua 16/16, teachUI qua 13, build, lint. teachEval 119/150 Hit@1, 131/150 Hit@3, .8311 MRR FAIL. Chưa đánh giá bởi giáo viên. Xem QA-REPORT, DATA-COVERAGE và TEACHER. Suite · .local-grading/road35/. Tiếp theo · sectionRed 4 lỗi gồm tham chiếu nhầm mục khi hai mục chung ID, fftSize và đáp ứng xung. Test mới tests/test_recall_sections35.py nằm ngoài commit này, tiếp tục sửa P3/P5 và kiểm tra lại.
+
+- b1795ea + diff · P3/P5 · 37 mục còn thiếu trong từ điển, sửa Simpler chuyển sang Operator, khóa cũ mơ hồ phải hỏi lại. sectionRed 4 lỗi, sectionGreen 39/39. sectionPy 1184 qua 2 cảnh báo. sectionPC 8/8, sectionPreview 6 khung Edge, Simpler qua hai lượt. sectionEval held vẫn FAIL. Giữ mặc định FTS5. Suite · .local-grading/road35/. Tiếp theo · P2 · kiểm tra các nguồn còn lại, khắc phục rủi ro kiểm tra hai locator trong một URL khi tiếp tục thu thập. Xem DATA-COVERAGE và bảng mới đầu STATUS. Chưa phát hành, chưa đổi main. 8767 dùng DB tách biệt.
+
+- 9a99c97 + diff · P2/P3/P5/P9 · 11 bài thêm, 170 có đủ trường từ 166 URL với 12 tên nhà xuất bản. Duy trì 59 bài nhúng. Sửa collector dùng cùng URL, cập nhật hai định vị iZotope, sửa ưu tiên thể loại và mã thoát CLI. verifiedPy 1187 qua 2 cảnh báo, verifiedPC 16/16, verifiedPreview mở 10 trang và kiểm tra 6 khung. verifiedEval 240/240 cũ, dev 150, held 119/150, 131/150 và .8311 FAIL. Không có mã dẫn lạ, chưa kiểm định sư phạm. Suite · .local-grading/road35/. Tiếp theo · Đọc QA-REPORT, DATA-COVERAGE, MODEL-BENCHMARK, EVALUATION, BUGS. P2 còn tối thiểu 330 bài, 3 đơn vị và thẩm định độc lập. Không thử vượt 403 rb-pino hay nhập PDF rb-toledo khi chưa xác minh. P3 ưu tiên thử truy xuất khác trên bộ phát triển độc lập mới, giữ riêng nhãn held và chỉ dùng 59 bài có quyền embed. P4–P8 tiếp tục liên kết hồ sơ với bài nộp qua nhiều buổi có đồng ý, đánh giá rubric và khả năng giảng dạy. P9–10 chưa đủ chuẩn phát hành. Chạy lại toàn bộ PC gồm ca lý thuyết sau lần thay đổi kế. Bản thử 8767 tách dữ liệu, giữ phiên ngoài phạm vi trên 8765 và 8766. Không đẩy main.
+
+- 5eaf5cf + diff · P3/P10 · checkpointPC đủ 71/71 ca Edge dùng hai worker trong 2,9 phút ở 5eaf5cf. tests/test_compare_studio35.py, tools/compare_studio.py và MODEL-BENCHMARK.md ghi số CPU, working set và kết quả đường gọi thật của MiniLM. profileTests 8/8. Trên 20 câu FL, chuyển từ xếp lại thử nghiệm sang ứng dụng chỉ giữ 14/20 nguồn đầu. termsRed 8 lỗi tên plugin trong 10 ca. Suite · .local-grading/road35/. Tiếp theo · P3 xử lý tên viết tắt plugin từ mục lục và dev, không nới điều kiện nguồn. 170 bài đủ trường, thiếu 330 và tối thiểu 3 đơn vị. Đọc STATUS, QA-REPORT và EVALUATION, giữ nguyên hai prompt người dùng. Không phát hành.
+
+- 5eaf5cf + diff · P3/P9/P10 · tên plugin rút gọn và lọc theo môi trường thao tác. 1206 Python qua, 2 cảnh báo thư viện. productPC 71/71, sau lọc workflowPC 16/16, workflowPreview 6 khung, 10 trang và các lượt hỏi Simpler, Web Audio, Peak Controller, voicing. workflowMini FL held 19/20 đúng nguồn đầu, workflowEval tổng quát 119/150 và 131/150, MRR .8311 FAIL. 118 đúng nguồn phản hồi, 24 sai, 8 không dẫn, 0 mã lạ. 240 câu cũ qua. 170 bài, 12 tên nhà xuất bản, 59 bài nhúng. Suite · .local-grading/road35/. Tiếp theo · Đọc bảng đầu STATUS, phần cuối QA-REPORT, EVALUATION, MODEL-BENCHMARK và DATA-COVERAGE. Chạy git log -1, git status -sb, git diff. Không dùng nhãn held để tối ưu. P2 tiếp tục thu thập nguồn có quyền cho ít nhất 330 bài mới và 3 đơn vị, thẩm định tính độc lập. P3 tạo bộ phát triển riêng về ngữ nghĩa và đánh giá phạm vi từ chối, giữ mặc định FTS. P4–P8 cần liên kết lịch sử bài nộp nhiều ngày có đồng ý, hoàn thiện rubric thể loại và thẩm định lời giảng. P9/P10 chưa đạt, chưa phát hành. Không bật cloud, không nới quyền. Preview PC 8767 dùng DB thử. Giữ hai prompt ngoài commit và không sửa phiên 8765, 8766.
+
+- 1f9af68 + diff · P6/P8 · nhật ký số đo 7 loại, chọn lưu v3, liên kết bài nền tảng, hỏi tiến độ hai ngày. journalAPI 52 qua, recordsFE 18 unit + lint, recordsGreen build và Edge 10/10. Xem TEACHER và QA-REPORT. Không tự lưu âm thanh hay cấp XP. Suite · .local-grading/road35/. Tiếp theo · P7 tiếp tục tiêu chí theo thể loại, nhịp và hòa âm. P2/P3 vẫn thiếu 330 bài và điểm truy xuất độc lập chưa đạt. Cần đánh giá trải nghiệm nhiều ngày với người thật. Giữ cổng cũ, dùng dữ liệu tách riêng.
+
+- 23f953a + diff · P7 · phân tích nhịp, bè, mô-típ, 21 tiêu chí tự nghe. readingsLast 58, readingsPC 8, readingsLastPC 1, readingsUI unit và lint qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P7/P8 bổ sung đường năng lượng theo marker, kiểm tra trình duyệt. P2 thiếu 330 bài, P3 chưa đạt. Giữ hai prompt ngoài commit và không sửa phiên cũ.
+
+- db5413e + diff · P7/P8 · WAV theo 2–32 mốc và biểu đồ RMS tương tác, arrFinal 68, arrUI unit và lint, arrPC 3/3 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 xác minh nguồn độc lập qua collector. P3 giữ held nguyên trạng. Kiểm tra lại toàn bộ PC và Python. Chưa đủ điều kiện phát hành.
+
+- 84f8788 + diff · P2/P3 · thêm 5 bài có định vị, sửa truy xuất ngoài chủ đề và lỗi khóa tệp Windows. preciseGreen 29/29, preciseEval 240/240 ngoại tuyến, 50/50 hội thoại, 60/60 phạm vi, held FAIL. MiniLM chạy thật. Suite · .local-grading/road35/. Tiếp theo · Đối chiếu nhóm kỹ năng với 11 chỉ tiêu. Thu kết quả cuối precisePC, precisePy, precisePreview. Xem DATA-COVERAGE. Chưa phát hành.
+
+- 22d2137 + diff · P2/P9 · 175 bài có bài tập, phân bổ chính 167/500 và 8 bài kỹ thuật khác. coverageGreen 31/31, precisePC 74/74, precisePy 1243/1243, indepUI 18/18 + lint. Xem DATA-COVERAGE và QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · Xác minh gói nghe đa dạng cho người thẩm định. Đã chạy precisePreview cổng 8767. Thu kết quả coveragePy. Không nới điều kiện nghiệm thu.
+
+- 5c29a8a + diff · P9 · tools/listening35.py và tests/test_listening35.py. Bộ nghe 12 cặp đa dạng, có đối chiếu số đo riêng và phiếu trống. coveragePy 1245 qua với 2 cảnh báo trước công cụ, listenFinal 40 qua gồm ca mới. pilot35 ZIP đã kiểm tra. Chưa có đánh giá của người thật. Suite · .local-grading/road35/. Tiếp theo · Đọc bảng đầu STATUS và phần cuối QA-REPORT, DATA-COVERAGE, EVALUATION, MODEL-BENCHMARK. Xem git log -6, git status -sb, git diff. P2 tiếp tục mở rộng nguồn được phép, 175 bài tập, 167 bài khớp chỉ tiêu và 8 bài bổ trợ. Chạy tools.coverage35 và phân loại từng mục mới. Xác minh độc lập cấp tổ chức, còn thiếu 333 bài theo phân bổ. P3 FAIL 119/150, 131/150, 0,8311 ở preciseEval. Không dựa vào nhãn held khi cải tiến. P4–P8 cần thẩm định lập luận, tính hữu ích với người mới, hồ sơ qua nhiều ngày và đánh giá riêng mật độ nhạc cụ khi có stem. P9 pilot35/DAW-Learning-PC-listening.zip có 2 phiếu trống, không chia sẻ organizer-only.json. Chưa nghiệm thu bên ngoài. P10 chưa phát hành. Giữ cổng 8765, 8766 và hai tệp prompt. Preview 8767 dùng riêng .local-grading/road35/preview. Không có thay đổi quyền embedding hay mặc định FTS5.
+
+- c17788c + diff · P3 · từ 119 lên 126 đúng nguồn đầu và từ 131 lên 138 đúng trong ba kết quả. conceptFinish 44 qua. Xem EVALUATION. Chưa đạt Hit@1 và MRR. Suite · .local-grading/road35/. Tiếp theo · P7 đo hoạt động của stem theo mốc. P3 giữ nguyên tập nghiệm thu và chỉ dùng câu riêng khi phát triển. Tiếp tục P2 theo DATA-COVERAGE.
+
+- ee2e6da + diff · P7/P8 · nghe và đo 2–16 stem theo mốc, kiểm tra đầu vào, không lưu WAV. stemsPy 1261, wrapUI 21 và lint, stemsWrapped 1, stemsUX 3 qua. Suite · .local-grading/road35/. Tiếp theo · P2 · 7 trang FL Studio đã kiểm tra ở imageExtra/collection.json. Xem DATA-COVERAGE và EVALUATION. Đánh giá lại sau khi tích hợp, giữ tập held.
+
+- 1df3c9e + diff · P2 · kiểm tra và tích hợp bảy bài Image-Line, 174/500 theo phân bổ. flPagesReady 50/50, instrumentsPreview qua 10 trang và 7 nguồn mới. Chỉ mục d6f165db3a17, MiniLM đo độc lập. Xem EVALUATION và MODEL-BENCHMARK. Suite · .local-grading/road35/. Tiếp theo · Kiểm tra nhầm hạt âm với hi-hat, thuật ngữ đồng bộ echo. Giữ nguyên tập held và chạy lại hồi quy cùng trình duyệt PC.
+
+- a80dc98 + diff · P3 · sửa ngữ nghĩa dấu tiếng Việt, phân biệt sync theo công cụ. accentGreen 27 qua. Xem EVALUATION và MODEL-BENCHMARK. 174/500 phân bổ, 8 bổ sung. Suite · .local-grading/road35/. Tiếp theo · P4 · mở rộng lập bài cục bộ có kiểm chứng ngoài 59 bài, giữ cách ly dữ liệu và kiểm tra Qwen thật. Chạy lại toàn bộ sau khi sửa cụm thời gian.
+
+- f5cd47a + diff · P4–P5 và PC · 122 bài đủ điều kiện lập bài. Kiểm tra Qwen thật và cột so sánh có nguồn. Xem QA-REPORT, ARCHITECTURE và BUGS. Suite · .local-grading/road35/. Tiếp theo · P6–P7 · hướng dẫn thế đảo bám ký hiệu, nghe trực tiếp, tách hoàn toàn khỏi nhận xét tệp. Giữ nguyên held, theo dõi P2, P3 và thẩm định.
+
+- 47dfe65 + diff · P6–P8 · hướng dẫn và nghe thế đảo trực tiếp theo ký hiệu. chordPy 1295 qua, chordUnit 21 qua và chordPC 76 qua. Xem QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P2 · 5 mục thiết kế âm thanh qua kiểm tra HTTPS tại fiveSynth/collection.json. Biên soạn từng bài, kiểm tra lại theo nhóm. Không thay đổi quyền và tập held.
+
+- 6517068 + diff · P2 · năm bài Image-Line có định vị, đạt số lượng 35/35 bài thiết kế âm thanh, 179/500 theo phân bổ. Kiểm tra 1300 Python, 76 Edge. Xem DATA-COVERAGE và QA-REPORT. Suite · .local-grading/road35/. Tiếp theo · P9 · kiểm tra hội thoại có bật Ollama và thống kê lượt phải tra cứu ngoại tuyến. P3 · tách yêu cầu xuất WAV với MIDI.
+
+- 910c190 + diff · P9 · chạy Qwen trên 100 lượt hội thoại. Đạt luồng 50/50, 81 phản hồi có mô hình được chấp nhận, 9 dự phòng và 10 làm rõ. Xem EVALUATION. Suite · .local-grading/road35/. Tiếp theo · P3 · sửa nhầm xuất WAV với MIDI, đã kiểm tra định vị trong audioExport. P4 · lập bài có kiểm chứng cho thẻ thực hành giữ nguyên quy trình chẩn đoán, đo lại trên cùng tập.
+
+- 0b5f23d + diff · P2–P5 · sửa nhầm WAV, kênh Mixer và MIDI. Đưa 60 thẻ thực hành vào luồng lập bài có kiểm chứng. 180/500 bài đúng nhóm, 8 bổ trợ. guidedDialog 50/50 luồng, 88 lượt có đóng góp được chấp nhận. Xem BUGS, QA-REPORT và MODEL-BENCHMARK. Suite · .local-grading/road35/. Tiếp theo · P9 · kiểm phiếu từ 50 hội thoại có nguồn sau chỉnh câu hướng dẫn xuất WAV. Giữ riêng kết quả tự động với kết quả của người thật. Chốt lần chạy renderFull và renderPC.
+
+- 064f224 + diff · P9 · phiếu đánh giá 50 hội thoại thực với 10 tiêu chí, tách trạng thái chưa điền và chưa rõ. renderFull 1318 qua, 2 cảnh báo. renderPC 76 qua. reviewCheck 5 qua. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P2 còn thiếu 320 bài theo 11 nhóm. P3 còn thiếu Hit@1 và MRR. P9 cần thẩm định độc lập. Xem EVALUATION và DATA-COVERAGE.
+
+- 7ce392e + diff · P3 · 166 câu phát triển mới, workFull 1329 qua, phrasePreview kiểm tra nguồn trên Edge. workEval held 128/150, 139/150, MRR 0,8878 FAIL, không thay bộ đo. Suite · .local-grading/road35/. Tiếp theo · P2 bổ sung bài Piano roll sau khi xác minh nguồn. P3 còn MRR, P9 cần người đánh giá.
+
+- 104284c + diff · P2, P3 và P8 · prFixed 1342 qua, prUnit 27, prPC 76, kiểm tra 13 nguồn Edge. 193/500 theo phân bổ. Xem DATA-COVERAGE, QA-REPORT và BUGS. prFinalEval MRR 0,8878 FAIL. Suite · .local-grading/road35/. Tiếp theo · P3 · 41/55 câu phát triển mới chưa khớp nguồn. Cần tách âm danh và thao tác khi người mới chưa gọi tên công cụ. P2 còn 307 bài, P9 chưa thẩm định độc lập.
+
+- 3aecba7 + diff · P3 · 55 câu phát triển, notesCheck 57 qua. notesVerified giảm một câu held, 127/150 và 138/150, MRR 0,8811 FAIL. Chưa phát hành. Suite · .local-grading/road35/. Tiếp theo · P4 · pitchRed 12 lỗi do bài trả lời chung cho quãng và hợp âm. Cần kiểm tra tín hiệu, theo dõi nguồn và hỏi tiếp. P3 tiếp tục kiểm tra lỗi theo các câu phát triển riêng.
+
+- 2944ebc + diff · P4–P8 · Nghe quãng và hợp âm từ ký hiệu. pitchFull 1356 qua, pitchVariant 46 qua và pitchFinalEdge 1 qua. Xem QA-REPORT và TEACHER. Tiếp theo · P3 · 12/45 câu phát triển về thao tác và nhạc lý chưa khớp. P2 thiếu 307 bài theo phân bổ, P9 thiếu đánh giá độc lập.
+
+- d39c9df + diff · P3 · 45 câu phát triển bổ sung, contrastGreen 58 qua. Sửa nhầm phách, xuất WAV, nhập MIDI và thuật ngữ giai điệu. Chưa đạt Hit@1 và MRR của bộ riêng. Tiếp theo · P2 · Đã đọc 12 mục giáo trình Robert Hutchinson, kiểm tra biên bản hutchinsonBasics trước khi nhập. Không mở quyền nhúng. Chạy lại toàn bộ sau khi thay kho.
+
+- b494a3d + diff · P2–P3 · Thêm 12 bài nhạc lý theo nguồn thật. 205/500. basicsFull 1367 qua, Edge 12/12 liên kết. Xem DATA-COVERAGE và EVALUATION. Tiếp theo · P2 · 6 định vị Image-Line đã xác minh ở importMidi/collection.json. Bổ sung nhập MIDI, CC, biên tập và điều khiển. P3 còn Hit@1, MRR và đánh giá độc lập.
+
+- a2c7079 + diff · P2–P3 · 6 mục Image-Line, 211/500 bài theo phân bổ. midiFull 1373 qua. Đã chạy ứng dụng và kiểm tra 12 liên kết trong midiReviewed. Tiếp theo · P3 · Bộ phát triển 502 câu với lời dẫn của người mới bị đổi bài 59 lần. Kiểm tra các cụm có chữ xuất, ký hiệu Em và âm giai. Chờ kết quả harmonyPC.
+
+- 719819d + diff · P3 · Sửa 61 lỗi trên 999 biến thể phát triển. naturalCheck 62 qua, harmonyPC 76 qua. naturalEval chưa đạt 2 chỉ số. Tiếp theo · P10 · Kiểm tra chi phí biên dịch biểu thức chính quy, tính lại hash và dựng nguồn trên mọi truy vấn. Đo lại trên 63 câu cố định. Baseline tìm kiếm p50 18,46 ms, p95 20,12 ms. API p50 22,59 ms, p95 26,26 ms.
+
+- f04981c + diff · P10 · perfFull 1383 qua, teacherUI 4 lượt Qwen trên Edge. Thời gian trung vị offline giảm 22,59 → 10,28 ms theo teacherStats. Chỉ mục 1a29be19df25. Xem QA-REPORT, MODEL-BENCHMARK và EVALUATION. Tiếp theo · P2 · 211/500 theo phân bổ, còn thiếu 289. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8774 dùng cơ sở dữ liệu tách biệt trong teacherFinal. Kiểm tra lại cổng trước khi dùng.
+
+- 823e1f7 + diff · P2–P10 · 12 bài Audacity, phân biệt tỷ lệ nén với mốc nghe, dùng chung tiêu chí kiểm đếm. 1399 Python, 27 unit, lint, build và 76 Edge đạt. Đã chạy MiniLM và Qwen 0.5B cục bộ. Xem QA-REPORT và DATA-COVERAGE. Tiếp theo · P2 · 223/500 theo phân bổ, còn thiếu 277. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8776 dùng cơ sở dữ liệu tách biệt trong latestServe. Kiểm tra lại cổng trước khi dùng. Xử lý 12 lỗi hostRed trong tests/test_platform35.py.
+
+- 6951b34 + diff · P3–P5 và P9–P10 · Đã lọc phần mềm khi tìm bài, xếp hạng vector, so sánh và hỏi tiếp. 1415 kiểm thử Python đạt, 2 cảnh báo. TypeScript đạt, 16/16 Edge liên quan, 15/15 lượt ngoại tuyến, 7/7 lượt bật Ollama. Mô hình cục bộ thực sự trả 6 lượt. Còn thiếu nguồn cho nhiều DAW. Hit@1 và MRR vẫn FAIL. Xem QA-REPORT, BUGS, EVALUATION và ARCHITECTURE. Tiếp theo · P2 · 223/500 theo phân bổ, còn thiếu 277. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8778 dùng cơ sở dữ liệu tách biệt trong platformServe. Kiểm tra lại cổng trước khi dùng. Đã sửa hostRed, switchRed, sameRed. Kiểm tra lại bằng tests/test_platform35.py, frontend/e2e/workspace35.spec.ts. Cần tiếp tục kiểm tra khi người học mô tả đổi dự án qua hai DAW, phủ định và tên rút gọn. Chỉ mục hiện tại 2e1f09af73a3.
+
+- d7bad1b · Mốc đã kiểm thử cho phần lọc theo phần mềm trên PC. Tiếp tục từ [NEXT.md](docs/coach-roadmap/NEXT.md). Giữ trạng thái chưa phát hành.
+
+- 23df0fc + diff · P2–P5 · 18 bài về nhịp và sáng tác trong coach/coach_notes.json và coach/references.tsv. Sửa hiểu nhầm yêu cầu ví dụ. 96 kiểm thử, 18 câu trên Edge và kiểm kê đạt. Xem DATA-COVERAGE và QA-REPORT. Tiếp theo · P2 · 241/500 theo phân bổ, còn thiếu 259. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8779 dùng cơ sở dữ liệu tách biệt trong arrangePreview. Kiểm tra lại cổng trước khi dùng. Thêm ví dụ nghe nhịp trực tiếp, chạy lại đánh giá và hồi quy PC.
+
+- e80130a + diff · P2–P10 · 6 cặp mẫu nhịp kèm lưới đồng bộ. Sửa định tuyến theo thể loại. Các tệp và lệnh trong ARCHITECTURE và QA-REPORT. 1429 Python, 27 unit, build, lint, 78 Edge PC, 40 lượt trình duyệt và 6 lượt Ollama đạt. Holdout cũ khôi phục 60/60. Vẫn thiếu 259 bài và thẩm định, hai ngưỡng P3 chưa đạt. Tiếp theo · P2 · 241/500 theo phân bổ, còn thiếu 259. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8782 dùng cơ sở dữ liệu tách biệt trong rhythmServe. Kiểm tra lại cổng trước khi dùng. Chỉ mục 4d0b5521f4cd. Kiểm tra tests/test_rhythm_example35.py, frontend/e2e/rhythm35.spec.ts và tests/teaching_genre35.tsv. Các báo cáo cuối nằm ở rhythmFinal, pulseRelease, rhythmEdge, rhythmEval, rhythmOllama, rhythmMini. Xem DATA-COVERAGE trước khi chọn nguồn mới, kiểm tra cả bài cũ trong grading_sources.tsv để tránh trùng. Phân biệt số bài, số URL và quyền nhúng.
+
+- fdaddce · Mốc kiểm thử trên PC cho sáu bài nghe nhịp và tra cứu theo thể loại. Còn các điều kiện P2, P3, P4–P8, P9–P10 trong bảng trạng thái. Chưa phát hành.
+
+- 0d5209c + diff · P2–P10 · 32 bài thực hành FabFilter đã đối chiếu, kiểm soát phiên bản và bổ sung lựa chọn công cụ có sẵn. 1455 kiểm thử Python qua, 78/79 PC ban đầu, ca liên kết qua sau khi sửa kiểm thử. 32 bài đúng nguồn qua Edge, 6/6 với Ollama. Tiếp theo · P2 · 273/500 theo phân bổ, còn thiếu 227. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8783 dùng cơ sở dữ liệu tách biệt trong fabLive. Kiểm tra lại cổng trước khi dùng. Chỉ mục 8bc23a033a96. Xem fabFixed, fabPC, fabPcFix, fabVerify, fabAudit, fabEdge, fabOllama và fabMini. Tiếp tục kiểm tra cách diễn đạt của người mới, chạy lại toàn bộ PC sau khi sửa locator. Xem DATA-COVERAGE trước khi thêm bài.
+
+- 8fc9bbc + diff · 40 câu mở theo cách người mới mô tả âm thanh. 79/79 PC, 40/40 Edge, sửa lỗi câu không dấu và kiểm tra lại 58 ca. Tiếp theo · P2 · 273/500 theo phân bổ, còn thiếu 227. Ưu tiên nhịp và mixing, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8784 dùng cơ sở dữ liệu tách biệt trong hearServe. Kiểm tra lại cổng trước khi dùng. Chỉ mục 8bc23a033a96. Xem hearPython, hearVerified, hearPC, hearEval, hearEdge. Chạy lại toàn bộ sau khi sửa lời hát không dấu. Kế tiếp kiểm tra bài nghe A/B cục bộ.
+
+- 743ce18 + diff · Sáu cặp âm thực hành A/B. DSP tạo tín hiệu cục bộ theo yêu cầu, tách khỏi phép đo trên bản nộp. 1473 Python và 80/80 PC. Sau chỉnh lời hướng dẫn, 10 Python, 27 unit, 5 PC và 6/6 Ollama qua. Tiếp theo · P2 · 273/500 theo phân bổ, còn thiếu 227. Ưu tiên FL Studio và MIDI, nhịp, sáng tác và sản xuất giọng hát, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8786 dùng cơ sở dữ liệu tách biệt trong mixFinalServe. Kiểm tra lại cổng trước khi dùng. Chỉ mục 8bc23a033a96. Xem mixRelease, mixPC, mixUI, mixEval, mixFinal, mixSorted, mixFinalEdge. Kiểm tra phân bổ trong DATA-COVERAGE trước khi thêm nguồn, đối chiếu từng mục và tránh trùng. Chỉ 59 bài cho phép nhúng ba trường bài tập. Chưa xác minh tính độc lập của 16 đơn vị. Kiểm tra lại lỗi h11 trên Windows nếu tái diễn. Không có lỗi đó trong mixPC và mixFinal.
+
+- 4e65f74 + diff · Ba bài Shure đã kiểm tra nguồn. Bổ sung đối chiếu nhà xuất bản theo từng tên miền, tách nguồn bổ trợ. Tạm dừng gửi yêu cầu tới máy chủ trả 401 hoặc 403 trong lượt thu thập. 1475 Python qua, kiểm tra riêng collector 26 qua. 13 PC và 6 câu hỏi Ollama qua. Tiếp theo · P2 · 276/500 theo phân bổ, còn thiếu 224. Ưu tiên FL Studio và MIDI, nhịp, sáng tác và sản xuất giọng hát, kiểm tra nguồn và quyền. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Dùng .venv/Scripts/python -m tools.coverage35 và -m tools.profile_teacher35. Bản xem trước 8787 dùng cơ sở dữ liệu tách biệt trong micServe. Kiểm tra lại cổng trước khi dùng. Chỉ mục e91c71ec757d. Xem micFull, micPC, micAudit, micDeniedGreen, micEdge, micMini và micEval. Tách số bài chính và bổ trợ, kiểm tra publishers.curriculum và publishers.unverified trong tools.coverage35. 15 đơn vị theo nguồn biên soạn đều có bài chính, 17 tên trong toàn kho. Chưa thẩm định độc lập. Bỏ các URL EBU trả 403. Tiếp tục với nguồn được phép cho các nhóm còn thiếu, tránh lặp mục tiêu trong DATA-COVERAGE. 59 bài được nhúng ba trường thực hành. Đợt vừa rồi thêm 32 bài FabFilter, 40 câu mở, 6 cặp nghe DSP và 3 bài thu giọng.
+
+Mốc mã đã kiểm tra 0370371 trên nhánh feature/daw-learning-3-3-teacher-pc. Gồm các thay đổi từ 8fc9bbc, 743ce18 và 4e65f74. P2 đạt 276/500 bài trong phân bổ. P3 và nghiệm thu thực tế còn mở. Chưa phát hành.
+
+- c5925be + diff · Đạt 301 bài chính nhờ 25 bài FL Studio kiểm chứng. Bổ sung 50 câu hỏi và phân biệt ghi nốt, thu micro và điều khiển. 79 kiểm thử qua sau xử lý 5 lỗi. 25/25 ảnh Edge đúng bài. Tiếp theo · P2 · 301/500 theo phân bổ, còn thiếu 199. Trong 309 bài có 8 bài bổ trợ. Mốc 300 đạt theo số bài, có 294 URL và 309 vị trí. 15 nhóm xuất bản có bài chính. Xem DATA-COVERAGE, kiểm tra kỹ từng mục và quyền. Ưu tiên nguồn độc lập ngoài Image-Line ở các nhóm thiếu nhiều như nhịp và sáng tác. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Xem trước 8788 dùng dữ liệu riêng trong sessionServe, chỉ mục eaff177cd966. Xem sessionFull, sessionReg, sessionEval, sessionMini, sessionEdge và studioCheck. Cần tiếp tục hội thoại khi thiếu thông tin về loại nguồn âm và chạy lại toàn bộ.
+
+- 0400362 + diff · Hỏi rõ khi ghi trong FL Studio, hỗ trợ lựa chọn và trả lời ngắn. 1504 Python, 27 unit và 81/81 PC. Bộ held chưa đạt. Tiếp theo · P2 · 301/500 theo phân bổ, còn thiếu 199. Trong 309 bài có 8 bài bổ trợ. Mốc 300 đạt theo số bài, có 294 URL và 309 vị trí. 15 nhóm xuất bản có bài chính. Xem DATA-COVERAGE, kiểm tra kỹ từng mục và quyền. Ưu tiên nguồn độc lập ngoài Image-Line ở các nhóm thiếu nhiều như nhịp và sáng tác. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Xem trước 8789 trong recordServe. Chỉ mục eaff177cd966. Xem recordFull, recordPC, recordFirst, recordEval, recordUI và recordOllama. Bước kế tiếp cho người học chọn đúng bài từ danh sách, độc lập với tìm kiếm tự do.
+
+- 1f5a8a1 + diff · P8 · Tìm theo tên, nguồn và nhóm trong Studio, dùng bàn phím. API chỉ trả metadata, kiểm tra quyền khi chọn, dùng chung phân nhóm. 309/309 mục mở đúng nguồn, tra bằng câu mẫu khớp đầu 198/309. Python 1507, unit 27, lint, build, Edge 82, Ollama 2/2. Xem QA-REPORT và EVALUATION. Tiếp theo · P2 · 301/500 theo phân bổ, còn thiếu 199. Trong 309 bài có 8 bài bổ trợ. Mốc 300 đạt theo số bài, có 294 URL và 309 vị trí. 15 nhóm xuất bản có bài chính. Xem DATA-COVERAGE, kiểm tra kỹ từng mục và quyền. Ưu tiên nguồn độc lập ngoài Image-Line ở các nhóm thiếu nhiều như nhịp và sáng tác. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Xem trước 8791 trong shelfLatest. Chỉ mục eaff177cd966. Xem shelfFinalFull, shelfFinalPC, shelfLint, shelfNav và shelfModel. Tiếp tục P3 với kiểm thử mở phraseRed, 8/8 biến thể câu hỏi chưa trả đúng mục. Không thay nhãn hoặc ghi đè bộ độc lập.
+
+- 0d7ae20 + diff · P3 · Chuẩn hóa câu hỏi bài tập, phân biệt ngữ cảnh, tách điểm từng mục trong hybrid. Tra lại đúng 309/309 câu mẫu. Python 1536, Edge 82, 13 câu ngoại tuyến và 5 lượt dùng qwen2.5:0.5b. Bộ độc lập vẫn FAIL, xem EVALUATION. Tiếp theo · P2 · 301/500 theo phân bổ, còn thiếu 199. Trong 309 bài có 8 bài bổ trợ. Mốc 300 đạt theo số bài, có 294 URL và 309 vị trí. 15 nhóm xuất bản có bài chính. Xem DATA-COVERAGE, kiểm tra kỹ từng mục và quyền. Ưu tiên nguồn độc lập ngoài Image-Line ở các nhóm thiếu nhiều như nhịp và sáng tác. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Xem trước 8792 trong routeServe. Chỉ mục eaff177cd966, routeFinalFull, routeFinalPC, routeFinalEval, routeFinalNav, routeFinalMini và routeEdge. 309/309 câu gốc tìm đúng bài, không phải nghiệm thu độc lập. Sửa proofRed và proofPCRed về nguồn thay đổi giữa lượt và lặp bước thực hành.
+
+- c3dc1dd + diff · P4 và P8 · Tái kiểm tra từng bài trước khi trả lời và chỉ ra căn cứ của giải thích và cách kiểm tra cho 309 mục. Xử lý bước lặp. Python 1541, Edge 83, lint, build và 27 unit. Xem BUGS, QA-REPORT và EVALUATION. Tiếp theo · P2 · 301/500 theo phân bổ, còn thiếu 199. Trong 309 bài có 8 bài bổ trợ. Mốc 300 đạt theo số bài, có 294 URL và 309 vị trí. 15 nhóm xuất bản có bài chính. Xem DATA-COVERAGE, kiểm tra kỹ từng mục và quyền. Ưu tiên nguồn độc lập ngoài Image-Line ở các nhóm thiếu nhiều như nhịp và sáng tác. P3 · 127/150, 138/150, MRR 0,8811. Cần Hit@1 ≥ 85% và MRR ≥ 0,90. Không dùng câu held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. Xem trước 8793 trong proofServe. Chỉ mục eaff177cd966, proofFull, proofFinalPC, proofEval, proofNav, proofUI và proofEdge. Tiếp tục đối chiếu 12 mục thuộc 3 chương Live 12 trong liveGroove/collection.json. Không nhúng tài liệu gốc.
+
+- 544532c + diff · P2 và P3 · 12 bài Live 12 trong coach_notes, references và study_groups, xử lý xung đột ở intent, kiểm thử teaching_live35 và test_paraphrases35. Python 1543, Edge 83, lặp 21, Ollama 6/6. Xem QA-REPORT và EVALUATION. Tiếp theo · Chỉ mục 6d2b6b63b0fc. Bản xem trước tách dữ liệu tại 8794, xem liveServe. Kiểm tra liveFull, livePC, liveRepeat, liveChecked, liveHttpChecked, liveNav, liveEval, liveMini. Xem lỗi WinError 10054 một lần ở livePC, không tái hiện 21 ca lặp. Không dùng phiên 8793 cũ. P2 còn 187 bài theo DATA-COVERAGE. 313/500, 8 bổ trợ, 297 URL, 321 vị trí, 15 nhóm chính và 59 bài được phép nhúng. Ưu tiên nguồn mới ngoài Ableton và Image-Line về giai điệu, nhịp, thể loại. P3 FAIL ở Hit@1 127/150 và MRR 0,8811. 138/150 trong ba. 126 nguồn đúng đầu, 20 khác thay vì 19, thiếu 4. Xây thêm tập phát triển độc lập từ cách nói của người học, kiểm tra nhầm nguồn thay vì chỉ tăng số câu có nguồn. Không mở câu hỏi, nhãn hoặc kết quả theo câu của held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao.
+
+- 45de6b2 · 12 bài Live 12. Tổng từ c5925be thêm 37 bài, sửa luồng ghi, tìm theo nhóm và gắn bằng chứng. Còn thiếu 187 bài theo phân bổ. Xem NEXT và QA-REPORT. Chưa phát hành 3.5.
+
+- 997b8d2 + diff · P3 · Xử lý quan hệ âm nhạc và từ đồng âm trong câu hỏi tiếng Việt. 56 câu phát triển đạt cả khi gõ không dấu, 1546 kiểm thử Python, Edge 18 câu và Ollama 6 lượt. P3 còn FAIL. Tiếp theo · Chỉ mục 6d2b6b63b0fc. Bản xem trước tách dữ liệu tại 8795, xem relationServe. Xem relationFull, relationFocus, relationEdge, relationEval. Trước đó có liveFull, livePC, liveRepeat, liveChecked, liveHttpChecked, liveNav, liveEval, liveMini. Xem lỗi WinError 10054 một lần ở livePC, không tái hiện 21 ca lặp. Không dùng phiên 8793 cũ. P2 còn 187 bài theo DATA-COVERAGE. 313/500, 8 bổ trợ, 297 URL, 321 vị trí, 15 nhóm chính và 59 bài được phép nhúng. Ưu tiên nguồn mới ngoài Ableton và Image-Line về giai điệu, nhịp, thể loại. P3 FAIL ở Hit@1 127/150 và MRR 0,8811. 138/150 trong ba. 126 nguồn đúng đầu, 20 khác thay vì 19, thiếu 4. Xây thêm tập phát triển độc lập từ cách nói của người học, kiểm tra nhầm nguồn thay vì chỉ tăng số câu có nguồn. Không mở câu hỏi, nhãn hoặc kết quả theo câu của held để sửa. P9 cần giáo viên và người mới đánh giá độc lập. Không phát hành hoặc đẩy nhánh khi chưa được giao. 21 trang Open Music Theory kiểm tra được vị trí trong omtCheck/collection.json. Bước kế tiếp soạn bài theo nguyên tác của dự án.
+
+- 105d9f4 + diff · P2, P3 et P8 · 21 bài mới từ 21 trang Open Music Theory, thêm so sánh nhịp và sửa nhầm tỉ lệ với thời gian. Qua 1560 kiểm thử Python, 27 unit, 84 Edge và 342/342 bài qua API. Tiếp theo · Chỉ mục a3f6668f9fa5. Xem omtCheck, omtFinalFull, omtFinalUI, omtFinalPC, omtFinalHttp, omtFinalNav, omtFinalMini, omtFinalEdge và omtFinalEval. P2 đạt 334/500 bài theo 11 nhóm, 8 bổ trợ, thiếu 166 theo DATA-COVERAGE. 318 URL, 342 vị trí bài, 16 nhóm xuất bản chính và 59 bài đủ quyền nhúng. Ưu tiên nguồn mới về nhịp, sáng tác, thể loại, vocal, mixing. P3 FAIL, 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 câu thiếu nguồn. Mở rộng kiểm thử từ cách hỏi thực tế. Không xem câu hỏi, đáp án, nhãn hoặc kết quả theo câu của held để sửa. P9 cần đối chiếu từng phát biểu và đánh giá độc lập của giáo viên và người mới. Chưa phát hành hoặc đẩy nhánh. Bản xem trước 8797. Đang chuẩn bị bốn ví dụ nghe từng bè. partsRed ghi nhận 4 thử nghiệm chưa có âm.
+
+- e6de7f4 + diff · P8, P10 · Tách và nghe 2 bè trong 4 bài đối âm. Sửa lệch cột so với dạng sóng và thời gian chờ kiểm thử lịch sử ABX. 1565 Python, 27 unit và 85 Edge đạt. Tiếp theo · Chỉ mục a3f6668f9fa5. Xem omtCheck, omtFinalFull, omtFinalUI, omtFinalPC, omtFinalHttp, omtFinalNav, omtFinalMini, omtFinalEdge và omtFinalEval. P2 đạt 334/500 bài theo 11 nhóm, 8 bổ trợ, thiếu 166 theo DATA-COVERAGE. 318 URL, 342 vị trí bài, 16 nhóm xuất bản chính và 59 bài đủ quyền nhúng. Ưu tiên nguồn mới về nhịp, sáng tác, thể loại, vocal, mixing. P3 FAIL, 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 câu thiếu nguồn. Mở rộng kiểm thử từ cách hỏi thực tế. Không xem câu hỏi, đáp án, nhãn hoặc kết quả theo câu của held để sửa. P9 cần đối chiếu từng phát biểu và đánh giá độc lập của giáo viên và người mới. Chưa phát hành hoặc đẩy nhánh. Phiên thử riêng ở 8798. Xem partsChecked, partsFinal, partsFinalUI, partsEdgeFinal và partsHttp. Đang đối chiếu 7 nguồn Sound On Sound cho bài thu giọng tại vocalsProbe và vocalsLocate.
+
+- 5bd0bf0 + diff · P2, P3 · Bảy bài thu giọng từ Sound On Sound, phân biệt thao tác ghép câu và đường nghe. Qua 1572 kiểm thử Python, 85 Edge và 349/349 qua API. Tiếp theo · Chỉ mục a7169c6844ae. 351 bản ghi, 349 bài, 325 URL, 349 vị trí, 17 nhóm xuất bản chính, 59 bài đủ quyền nhúng. P2 đạt 341/500 bài theo phân bổ, 8 bổ trợ, thiếu 159 theo DATA-COVERAGE. Ưu tiên groove, giai điệu, thể loại, nhạc lý và mixing. P3 FAIL 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 thiếu. Chưa có đánh giá phát biểu độc lập hay xác nhận sư phạm P9. Không xem câu hỏi, đáp án, nhãn hoặc kết quả theo câu của held để sửa. Chưa phát hành hoặc đẩy nhánh. Xem singFull, singPC, singHttp, singNav, singEval, singMini, singEdge, vocalsProbe, vocalsLocate. Hồi quy trước có partsChecked, partsFinal, partsEdgeFinal, omtFinalFull và omtFinalEval. Phiên thử ở 8799. Đang khắc phục tìm theo tên thay thế và tỉ lệ trong Tìm bài học.
+
+- 46228c3 + diff · P8 và P10 · Tìm theo thuật ngữ, tỉ lệ và nhóm số. Chỉ mục Playwright riêng từng ca. 1573 Python, 27 unit, 86 PC, 8 lượt dùng chỉ mục cũ và 15 lượt kiểm tra kết nối đều đạt. Tiếp theo · Chỉ mục a7169c6844ae. 351 bản ghi, 349 bài, 325 URL, 349 vị trí, 17 nhóm xuất bản chính, 59 bài đủ quyền nhúng. P2 đạt 341/500 bài theo phân bổ, 8 bổ trợ, thiếu 159 theo DATA-COVERAGE. Ưu tiên groove, giai điệu, thể loại, nhạc lý và mixing. P3 FAIL 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 thiếu. Chưa có đánh giá phát biểu độc lập hay xác nhận sư phạm P9. Không xem câu hỏi, đáp án, nhãn hoặc kết quả theo câu của held để sửa. Chưa phát hành hoặc đẩy nhánh. Xem singFull, singPC, singHttp, singNav, singEval, singMini, singEdge, vocalsProbe, vocalsLocate. Hồi quy trước có partsChecked, partsFinal, partsEdgeFinal, omtFinalFull và omtFinalEval. Bản thử cách ly ở 8800, thư mục termServe. Xem termsJourney, termsFinalFull, termsFinalUI, termsFinalPC, termsStale, termsTransport. Một traceback WinError 10054 lúc đóng socket như livePC, chưa tái hiện ổn định, xem BUGS. Không dùng các phiên cũ 8794–8799. Ưu tiên thêm bài có nguồn độc lập kiểm chứng được và mở rộng tập câu hỏi phát triển về thao tác thực tế mà không sửa bộ nghiệm thu.
+
+### Mốc PC e88f4d0 · 21/12/2026
+
+105d9f4 cải thiện hiểu câu hỏi tiếng Việt. e6de7f4 thêm 21 bài Open Music Theory và cặp nhịp. 5bd0bf0 thêm nghe từng bè. 46228c3 thêm 7 bài Sound On Sound. e88f4d0 sửa tìm theo tên gọi và tách chỉ mục kiểm thử. Trạng thái kỹ thuật đã xác minh trên PC trong QA-REPORT, chưa phát hành. P2 còn 159 bài, P3 chưa đạt Hit@1 và MRR. P9 còn kiểm định độc lập. Tiếp tục theo NEXT.md trong docs/coach-roadmap.
+
+- 57921d5 + diff · P2, P6, P8 · Đủ số lượng bài luyện tai, 10 cặp âm mới, luyện nhận diện X cho 16 cặp, 1591 kiểm thử Python, 27 unit và 87 Edge qua. Tiếp theo · Chỉ mục 406229a10cca. 361 bản ghi, 359 bài, 335 URL, 17 nhóm xuất bản chính, 59 bài được nhúng. 351/500 bài theo phân bổ, 8 bổ trợ, 149 còn thiếu. Luyện tai 20/20, thiết kế âm thanh 35/35 về số lượng. Ưu tiên groove, giai điệu, thể loại, nhạc lý và mixing. P3 FAIL 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 thiếu. Không xem câu hỏi hoặc nhãn của held. P9 cần giáo viên và người mới đánh giá độc lập. Chưa phát hành hoặc đẩy nhánh. Xem auralFull, auralFinalPC, auralFinalUI, auralHttp, auralNav, auralEval, auralMini, auralEdge và auralSources. Phiên cách ly 8801. 5 ca đỏ trong interferenceRed cần hỗ trợ nghe phách giao thoa theo tần số cụ thể.
+
+- 58485e1 + diff · P3, P8 · Đã phát đúng hai tần số theo câu hỏi, giữ ví dụ khi hỏi tiếp, phân biệt sóng với cấu trúc bài hát và sửa con trỏ nghe khi nhấn Escape. 1616 Python, 27 unit, 88 Edge đạt. Tiếp theo · Chỉ mục 96455af48f40. 361 bản ghi, 359 bài, 335 URL, 17 nhóm xuất bản chính, 59 bài được nhúng. 351/500 bài theo phân bổ, 8 bổ trợ, 149 còn thiếu. Luyện tai 20/20, thiết kế âm thanh 35/35 về số lượng. Ưu tiên groove, giai điệu, thể loại, nhạc lý và mixing. P3 FAIL 127/150 đúng đầu, 138/150 trong ba, MRR 0,8811. 126 nguồn đúng đầu, 19 nguồn khác, 5 thiếu. Không xem câu hỏi hoặc nhãn của held. P9 cần giáo viên và người mới đánh giá độc lập. Chưa phát hành hoặc đẩy nhánh. Xem acousticFull, acousticPC, acousticLayout, acousticLayoutUI, acousticNav, acousticHttp, acousticLab, acousticEval, acousticMini, acousticFinalEdge và acousticClose. Bản thử cách ly 8803. Cặp tần số và 22 câu nghe đã kiểm tra xong. Mở rộng tiếp nhóm còn thiếu từ nguồn được phép, đánh giá độc lập với tập held.
+
+- 58485e1 và 947329e đã lưu cục bộ. Studio chạy thử trên 127.0.0.1 cổng 8803, HTTP 200, 359 thẻ. Xem QA-REPORT.md và NEXT.md trong docs/coach-roadmap. P2 còn 149 bài, P3 chưa đạt, P9 chưa nghiệm thu.
+
+- Sau 2598c73 · P2 và P3 đang kiểm thử · 12 bài MIDI Live 12, 12 cặp âm gốc và 36 câu mở. Collector midiToolsSources kiểm 12 vị trí trong một URL. midiCatalog 107 qua, midiPairs 45 qua, liveEditNav và liveEditHttp 371/371. liveEditEdge 24 lượt mở đúng và phát được ví dụ. Chỉ mục ba9a5f5239cd. Tập held vẫn FAIL 127/150 và 138/150, MRR 0,8811. Tiếp tục kiểm thử tổng và tách hướng dẫn thực hành khỏi lỗi dễ gặp ở giao diện PC.
+
+- Sau 2598c73 · P3 và P8 · Tách hướng dẫn trong DAW khỏi so sánh A/B, thêm tên mục vào tự đánh giá và hẹn ôn. Kiểm tra 12 mẫu giấu đáp án, 25 tiêu đề đánh số, xác nhận tên công cụ trước khi dạy 32 bài. Đã sửa nhận diện mốc có nhiều dấu thập phân, thử lại một lần khi ngắt kết nối đọc thư viện. cardFull 1650 qua, cardPC 90 qua trước thay đổi xác nhận công cụ. Đang đối chiếu lượt studyFinish trên cổng 8808.
+
+- 2598c73 + diff · 12 bài MIDI và 12 cặp âm. 1651 kiểm thử Python qua, hai cảnh báo thư viện. Lint, build, 30 unit, kiểm tra 371 thẻ và 24 lượt Edge với và không dùng Ollama đều qua. studyFinishPC trượt 1/91 do bộ chọn tìm sai nhãn. Đã sửa kiểm thử, studyConfirm 4/4 và đang chạy lại toàn bộ Edge ở studyFinalPC. Kết quả truy xuất held giữ 127/150 và 138/150, MRR 0,8811. Còn 137 bài theo phân bổ và kiểm định độc lập.
+
+- 2992024 · Mã đã kiểm tra trên PC. 1.651 Python, 30 unit và 91/91 Edge đạt. Lint và build qua. Studio 8808 trả HTTP 200. Đã cập nhật QA-REPORT, DATA-COVERAGE và NEXT. Kho c032b3c36e6b có 371 bài, 363/500 theo phân bổ. P2 còn 137, P3 FAIL Hit@1 và MRR, P9 cần đánh giá độc lập. Chưa phát hành hoặc đẩy nhánh.
+
+## 2026-12-22 · Giáo trình hòa âm PC
+
+- Đối chiếu 30 URL và vị trí chương của Robert Hutchinson. Thêm 30 bài tự biên soạn cùng bài tập có điều kiện, giới hạn và cách kiểm tra. 401 thẻ, 393/500 theo nhóm, còn thiếu 107. Chỉ mục 011f0dc8093f.
+- Kiểm thử đỏ trước khi thêm bài. Bản đầu xung đột với ii–V–I, arpeggio bass và câu hỏi về đoạn đóng. Đổi trọng tâm jazz sang turnaround iii–vi–ii–V, phân biệt đệm rải và bass, giữ ký hiệu nối nốt và chiều son clave. harmOpen 100 đạt, harmSource 15 đạt, harmonyNav 401/401. harmFixedEval vẫn FAIL ở 126/150 đầu, 138/150 trong ba, MRR 0,8778. Chưa đạt nghiệm thu. Tiếp tục kiểm thử toàn bộ sau tích hợp âm thanh.
+
+### 2026-12-22 · Bài nghe tương tác và nhận diện ký hiệu
+
+- Thêm 28 cặp tại chỗ và hai cặp lưới nhịp. harPitch 39 đạt, harAud 99 đạt, harPC1 qua bàn phím, đổi A/B, giấu X, qua lại son clave. harEdge có 28 lượt ngoại tuyến và 28 lượt qwen2.5:0.5b, không lỗi. Điều chỉnh tên Rê và giữ nguyên cụm C trầm khi chồng bộ ba.
+- Bổ sung 16 câu hỏi mở về ký hiệu và thao tác. Lượt đầu sai 12/16. Sau sửa, truy vấn gốc, bỏ dấu và thêm lời dẫn đều đạt trong harmNotation2. Bổ sung bảo vệ tên tệp và số quãng tám. Đang chạy harFinalFull và harPC. P3 vẫn FAIL, chưa có nghiệm thu độc lập.
+
+### 2026-12-22 · Kiểm thử sau giao diện
+
+- harPC có 89/92 ca đạt khi chạy đồng thời. harRetryPC 5/5, gồm đủ ba ca từng vượt thời gian, cùng cấu hình giới hạn cũ. harLastPC qua sau khi sửa tiêu đề. Đã xem ảnh. harSymbols 17/17. harLastEval P3 FAIL. harFinalEdge 28 lượt qua cho 14 câu bổ sung.
+- Đã xử lý sáu lỗi từ harFinalFull liên quan đến “trong khi” và “không cùng lúc”. Không sửa đáp án cũ. Tách B♭7♯9 người học hỏi khỏi ví dụ G7 trong phần thao tác. Mẫu nghe cố định theo giáo trình.
+
+harVerified trên mã đã sửa hoàn tất 1744 kiểm thử Python đạt, hai cảnh báo thư viện Starlette và Streamlit/Altair. Không còn lỗi ở bộ công khai vừa nêu. P3 chưa đạt.
+
+### 2026-12-22 · Bàn giao bản master trên PC
+
+- Mốc hòa âm 55e3409. Tiếp tục tám bài Audacity, nguồn đã kiểm tra 8/8, không nhúng thêm. Đã đủ 25/25 bài mastering. 411 bản ghi, 409 bài, 401/500 theo phân bổ, 99 còn thiếu.
+- amTests 10 qua. Sửa đường xuất tệp nhầm FL Studio, sửa lặp câu kiểm tra sau khi thấy trên ảnh Edge. amSeparate 11 qua. amPC 2 qua, amLastPC qua sau sửa. amUI lint và 30 kiểm thử đơn vị qua. amNav và amFinalHttp 409/409. amEval held 126/150 đầu, 138/150 trong ba, MRR 0,8778. Còn FAIL.
+- Đang kiểm tra hồi quy Python, mô hình thật và phiếu thẩm định. Chưa đánh giá chuyên gia hay phát hành.
+
+amDialogues đạt 50/50 hội thoại tự động, 88/100 lượt dùng qwen2.5:0.5b. Đã tạo phiếu mới và kiểm tra 50/50 mục còn trống trên Edge. P9 cần đánh giá thật của giáo viên và người học.
+
+amFull qua 1754 kiểm thử Python, hai cảnh báo Starlette và Altair. Lượt toàn bộ bắt đầu trước thay đổi tách câu lặp. Kiểm tra sau sửa gồm amSeparate 11/11 (có ca hồi quy mới), amLastPC, amLastEdge tám câu và amFinalHttp 409 thẻ. Không cộng dồn các bộ có ca trùng nhau. amDialogues đạt 50/50 tự động. Chưa có kết quả thẩm định độc lập.
+
+### Mốc tiếp tục 5a4a8cd
+
+Mã nguồn và bài học đã lưu trong 144e986, 55e3409 và 5a4a8cd. 38 bài mới, 401/500 theo mục tiêu số lượng, còn 99. Chỉ mục 501a2a8e28e6. amFull 1754 đạt với hai cảnh báo thư viện, kiểm tra riêng sau sửa câu lặp 11/11. Phiếu thẩm định đã chuẩn bị trên máy. P3 FAIL, P9 còn cần thẩm định. Xem docs/coach-roadmap/NEXT.md. Chưa phát hành.
+
+### 2026-12-22 · Định tuyến mục tiêu và cách hỏi tự nhiên
+
+- Đầu phiên 4b898ae. Tái hiện thiếu bài 19-tone và nhầm tổ chức bản thu theo dự án với yêu cầu đo. 21/24 câu hỏi thử ban đầu chưa đúng. Sửa cách nhận cụm đã biên tập trước khi mở rộng câu, phách thứ hai và thứ tư, thư mục dự án và dịch giai điệu theo thời gian. Giữ quyền truy cập, nền tảng và xác minh mốc tệp.
+- Chỉ mục 9274edc355f8. doorOpen 157/157 qua. doorEval held vẫn FAIL với 126 đầu, 138 trong ba, MRR 0,8778. Không đọc câu và đáp án held. Chưa suy từ tiến bộ bộ công khai sang nghiệm thu.
+
+### 2026-12-22 · Bài nghe theo ký hiệu
+
+- scoreRed chín ca thất bại trước khi mở rộng. scoreV1 26 qua, scoreAud 126 qua gồm kiểm tra tần số từ WAV, điểm nối, nguồn bị thu hồi, ký hiệu kép, đổi chủ đề và lượt nghe. scorePC qua trên Edge 1366, đã xem ảnh edo và altered. Build, lint và 30 kiểm thử UI qua. Đã sửa câu dẫn chung còn nhắc tới Sol khi người học hỏi Si giáng.
+- Một ký hiệu rõ cho bậc 13 hoặc hợp âm át thay đổi nốt 5, 9 sẽ tạo hai bản phối tại máy. Chỉ chuyển ký hiệu ngắn qua lượt hỏi tiếp. Mẫu mặc định nếu không rõ. Nghe 12 và 19 bước cùng quãng tám, có lưới bậc và ẩn gợi ý khi giấu đáp án. 57 cặp nghe theo yêu cầu. Phần trắc nghiệm độc lập vẫn cần cải thiện.
+
+### 2026-12-22 · Ưu tiên FL Studio trên PC
+
+- Hồ sơ trống chọn FL Studio. Coach nhận lựa chọn từ Studio, giữ tên DAW riêng trên máy và ưu tiên câu hỏi gọi đích danh phần mềm. Thư viện mở đầu bằng Channel Rack, Piano roll, Playlist và Mixer. Bộ lọc dựa trên nguồn hiện hành, 121 bài FL Studio trong 409 bài. Không gắn nhãn Live lên giáo trình nhạc lý của cùng nhà xuất bản.
+- flPreferenceRed 11 lỗi trước khi sửa. flPref2 153 đạt. flDeskLint1 lint và 30 kiểm thử giao diện đạt. flDeskPC1 và flDeskPC2 lộ lỗi bộ chọn kiểm thử nhãn và nút xóa bộ lọc. Đã sửa, flDeskPC3 12/12 qua, kiểm tra ảnh 1366×768. Phép thử lặp lại là hỏi cách chèn tiếng gõ nhẹ trước snare, sau đó thêm “trong Ableton”, kiểm tra hai nguồn khác nhau và mở lại hồ sơ. P3 và P9 chưa đạt.
+
+### 2026-12-22 · Bài nghe FL Studio
+
+- Bổ sung 13 cặp A/B gắn với 13 bài Image-Line, nâng tổng lên 70. Các cặp dùng tín hiệu tự tổng hợp, chỉ tạo khi yêu cầu và kiểm tra lại quyền trước khi phát. Dùng bộ lọc Chỉ FL Studio và Có mẫu A/B, chọn Flam, nghe B, thử giấu đáp án rồi chuyển bài.
+- flAudio1 10/10, flSoundPC 12/12, đã xem ảnh fl-audio và fl-flam, flSoundLint lint và 30 kiểm thử đạt. flFull35 1800 đạt, một lỗi do hàm thay thế trong kiểm thử rerank chưa nhận khóa daw. Sửa chữ ký hàm thay thế, flSoundReg 98/98 đạt. Chờ chạy lại toàn bộ sau phần học liệu.
+
+### 2026-12-22 · Bổ sung 15 bài Image-Line và lối vào cho người mới
+
+- flSourcesVerified xác minh 15 vị trí. Soạn 15 bài với tình huống khác nhau và thêm 30 cách hỏi công khai. Thư viện có 424 bài, 136 thuộc FL Studio. Đã kiểm tra lại 272 đầu vào gồm câu hỏi và mục tiêu của từng bài FL trên chỉ mục 100723c4bbf7. Không dùng kết quả đó thay cho kiểm định độc lập.
+- flActionsPC 22/22. Xem ảnh và sửa khoảng trống ở hàng Bắt đầu với FL Studio. flPolish 2/2, dựng giao diện, lint và 30 kiểm thử đạt. flOllamaTest đối chiếu 18 câu trên Edge ở cả hai chế độ và ba bài có mẫu âm, không có lỗi.
+- flComplete35 có 1809 đạt và 7 lỗi. Sáu lỗi liên quan tới câu hỏi đảo quãng bị hiểu thành lệnh chuyển cao độ, một lỗi do thiếu mục từ tương ứng với quy tắc nhận diện. Thu hẹp quy tắc chuyển quãng tám, bổ sung từ điển, thêm hồi quy nhạc lý. flTheoryFix đạt 150/150. Chỉ mục mới 6b84da888546. flHttpLatest mở đúng nguồn cho cả 424 thẻ. Đang kiểm tra lại toàn bộ.
+
+### 2026-12-22 · Kiểm tra cuối đợt FL Studio
+
+- flFinal35 chạy đủ bộ trước thay đổi cuối về luyện tai, 1817 đạt với hai cảnh báo thư viện. flFullPC 94/95 qua, ca nghe nhiễu trắng và hồng chờ nút A/B quá hạn. Xác định bộ lọc phần mềm đã loại cả bài luyện tai phát ngay trong Coach có hướng dẫn bổ sung từ Audacity. Đã cho phép bài luyện tai khi không yêu cầu phần mềm đích danh. flEarCheck đạt 56/56 gồm kiểm thử mới cho tình huống này, flEarPC 4/4 gồm ca lỗi trước. Không cộng các lượt chạy lại vào số ca độc lập.
+- flReadyHttp 424/424 thẻ đúng nguồn, 272/272 đầu vào công khai từ bài Image-Line trả đúng chương. flCurrentEdge trên 8816 chạy 18 câu ở cả chế độ ngoại tuyến và Ollama qwen2.5:0.5b, đối chiếu nguồn, giới hạn và thử phát A/B cho Flam, Chopper và Articulate. Đã xem ảnh. flFinalGates dev 150/150, held 126/150 nguồn đúng đầu, 138/150 trong ba, MRR 0,8778. P3 vẫn FAIL. Chưa nghiệm thu P9.
+
+### 2026-12-22 · Bố cục bốn ô nhịp trong FL Studio
+
+- formIL35v2 xác minh 8 thao tác ở bốn trang. formFetch0 lỗi kết nối trong sandbox, formIL35 không khớp hai phím tắt nên dùng tên thao tác đã kiểm tra. formRed lỗi cú pháp tệp kiểm thử đã sửa. formBefore phát hiện hai câu bị chuyển sang Pattern và Automation chung. formAfter 12/12, formLang 176/176.
+- Thêm tám bài có minh họa tự tổng hợp 8 giây, nhịp 4/4, 120 BPM. Sơ đồ tính trên ba bè trước khi cộng, đồng bộ theo thời gian phát. formSound 98/98. formSignals phát hiện đuôi trống rất nhỏ bị làm tròn thành im lặng. Sửa đường bao trống, formSignals2 11/11. formPC1 qua 11 ca nhưng ảnh cho thấy thanh bị co ngang. Sửa CSS và thêm kiểm thử chiều rộng, formPC2 11/11, formLint sạch và 30 kiểm thử giao diện qua.
+- Thử Tìm bài học, Chỉ FL Studio, Có mẫu A/B, Bố cục. Chọn bài bỏ một lần lặp. Tua ô ba và đổi A/B. Chỉ hàng trống của B trống hẳn ở ô này. Khi giấu đáp án, sơ đồ và dạng sóng phải ẩn. Sơ đồ không phân tích bản thu cá nhân.
+
+### 2026-12-22 · Mixing trong FL Studio và cách hỏi bằng tiếng Việt
+
+- Sau 811d414, mixSourceCheck gặp lỗi kết nối, mixIL35 kiểm tra lại 17/17 vị trí trên sáu trang Image-Line. Cập nhật coach/coach_notes.json, references.tsv và study_groups.json. Nhóm Mixing 55/55, toàn bộ 441/500 theo phân bổ, còn thiếu 59. Chi tiết trong DATA-COVERAGE.md.
+- Cập nhật coach/intent.py, knowledge.py, task_concepts.py và music_terms.py. Ưu tiên đúng điều khiển khi nêu plugin và mở đúng bài khi mô tả kết quả. Chặn thay thế nguồn thu hồi. Kiểm tra riêng mệnh đề phủ định. Xem BUGS.md và tests/test_fl_mix35.py. Sau sửa từ điển mixFixed449 qua 188/188.
+- coach/fl_mix_listening.py và mix_examples.py thêm 13 cặp nghe, tổng cộng 91 cặp gồm 34 cho FL. tests/test_fl_mix_listening35.py đo kênh, năng lượng, phổ, thời điểm và âm lượng tương đối. tests/test_mix_example35.py kiểm tra WAV đơn và hai kênh. mixSignal449 qua 211/211. Các ví dụ giải thích nguyên lý, không chấm bản thu của người học.
+- frontend/src/CoachPlayer.tsx, mix.css và frontend/e2e/fl-mix35.spec.ts hiển thị và kiểm tra dạng sóng hai kênh. Mở Studio, chọn FL Studio, hỏi “Delay qua lại hai bên trong Fruity Delay 3”, nghe A và B bằng tai nghe. Xác nhận B vọng trái, phải, trái, phải. Bật nghe giấu đáp án và kiểm tra dạng sóng, tên gợi ý, chú giải đều ẩn.
+- mixPC449 đạt 97/97, mixPCFinal449 qua 9/9 ca Coach sau thay đổi cách hỏi. flSoundEdge449 đã giải mã và phát 42 mẫu mới. Chi tiết kiểm thử, giới hạn và kết quả theo từng chỉ mục xem QA-REPORT.md. P3 vẫn FAIL. Chưa đủ điều kiện phát hành.
+
+Sau sửa cuối, bốn lượt mixSuite449part0 đến mixSuite449part3 chạy đủ 149 tệp Python không trùng nhau. Đạt 363 + 736 + 398 + 432 = 1.929 kiểm thử. Còn cảnh báo API cũ trong Starlette và Altair. mixVerifiedEdge449 build lại và qua 9/9 ca PC liên quan. mixVerifiedModel449 xác minh 31 câu ở mỗi chế độ, ngoại tuyến và Ollama qwen2.5:0.5b. Giữ nguyên P3 FAIL và P9 chờ thẩm định độc lập.
+
+Mốc lưu cục bộ cho hai đợt FL Studio là 811d414 (bố cục) và 04fa1de (mixing). Bản thử cách ly dùng cổng 8817. Còn 59 bài theo phân bổ, hai chỉ số truy xuất dưới ngưỡng và thẩm định độc lập.
+
+### 2026-12-22 · Nhịp và độ nhún trong FL Studio
+
+- pocketSource16 bị chặn kết nối. pocketIL16 xác minh đủ 16/16 vị trí trên năm trang Image-Line. Thêm bài tự biên soạn vào coach/coach_notes.json, references.tsv, study_groups.json, không lưu văn bản gốc. 467 bản ghi, 465 bài gồm 8 bổ trợ. Nhóm nhịp 60/60 và tổng theo phân bổ 457/500.
+- pocketRed 14/17 ca chưa đạt. Sửa phân loại thao tác Quantizer và Pattern trong intent.py, thêm từ và mối liên hệ trong music_terms.py, task_concepts.py, knowledge.py. tests/test_fl_rhythm35.py kiểm tra cả cách hỏi không nêu tên công cụ và thu hồi nguồn. pocketLang đạt 168/168. Thử hỏi “Quantize chỉ những nốt gần lưới”, đối chiếu với Sensitivity và thử trên bản sao. Chưa kiểm tra trong bản cài FL Studio.
+
+### 2026-12-22 · Mốc nghe thực hành nhịp
+
+- ac6740f đã lưu phần nội dung. Thêm 16 cặp tổng hợp dài ba giây, 80 BPM. coach/fl_rhythm_listening.py, mix_examples.py và api/mix_lesson.py dùng cùng danh sách sự kiện. api/mix_coach.py và frontend/src/models.ts định nghĩa dữ liệu. Hiển thị trong CoachPlayer, RhythmTimeline và mix.css, ẩn toàn bộ khi nghe mù.
+- tests/test_fl_rhythm_listening35.py đo tín hiệu. frontend/e2e/fl-rhythm35.spec.ts kiểm tra phát, tua, độ lệch 75 ms và chuyển bài. pocketFull465part2 có một lỗi kiểu dữ liệu, đã sửa và chạy lại toàn nhóm 455/455. Tổng 1.972 kiểm thử Python qua sau sửa. 30 unit, lint và build qua. Xem QA-REPORT.md cho các phép kiểm tra API, Edge và Ollama. Chưa nghiệm thu giảng dạy thực tế.
+
+### 2026-12-22 · Giọng hát và cao độ
+
+- 675513b đã lưu phần nghe nhịp. singIL11 xác minh 11/11 vị trí NewTone và Pitcher. Bổ sung bài trong coach_notes.json, references.tsv và study_groups.json. 35/35 bài vocal, tổng 468/500 theo phân bổ, còn 32 bài. Chỉ mục ce1f2b3eecda.
+- Sửa định tuyến trong coach/knowledge.py, music_terms.py, task_concepts.py và api/coaching.py. tests/test_fl_vocal35.py kiểm tra xác định chương, không tự chấm giọng thiếu MIDI, phân biệt “phổ” với “phô”, thu hồi và ưu tiên DAW nêu rõ. singLang476 161/161 trước ca phân biệt dấu, bộ đầy đủ có ca này đã qua.
+- Thêm 8 cặp mẫu ở coach/fl_vocal_listening.py, mix_examples.py và kiểm tra phổ độc lập trong tests/test_fl_vocal_listening35.py. api/mix_lesson.py, mix_coach.py, frontend/src/models.ts, PitchTimeline.tsx, CoachPlayer.tsx và mix.css hiển thị cao độ từ cùng bản nhạc tổng hợp. frontend/e2e/fl-vocal35.spec.ts kiểm tra trục chung, khoảng nghỉ, phát và nghe giấu đáp án. Thử hỏi “NewTone nâng vài cent cho riêng một chữ thế nào?”, chọn giây 1 và so 216,2 Hz với 220 Hz. Minh họa không phân tích bản thu của người học.
+- Tăng kiểm tra trong tools/study_navigation35.py và tests/test_study_navigation35.py. Xem BUGS.md cho các lỗi ban đầu và QA-REPORT.md cho kết quả thực tế. Chưa đạt P3 và chưa có thẩm định P9.
+
+9b61240 lưu phần giọng hát, đường cao độ và kiểm tra dẫn nguồn. singAllPC476 build và chạy Edge 99/99 ca PC với hai worker trong 3,8 phút. Đã kiểm tra bản thử riêng cổng 8818 trả HTTP 200 và 476 thẻ. Không thay thư viện chính, chưa đẩy GitHub.
+
+## Coach PC 3.5 · Sáng tác với FL Studio
+- [x] Thêm 17 mục sáng tác và 11 cặp A/B tự tổng hợp, kiểm chứng vị trí nguồn Splice tại spArt500. Giữ giới hạn quyền nhúng và huấn luyện. Đủ 45 mục sáng tác.
+- [x] writeLast500 có 211 đạt và 1 lỗi truy vấn lament. Thu hẹp từ khóa đổi đuôi câu, chạy lại cả nhóm viết nhạc và truy vấn người mới tại writeGuard501 đạt 32/32. writePc500 build và Edge đạt 8/8, đã xem write-steps.png.
+- [ ] Thêm 15 bài thể loại, chạy lại toàn bộ cổng chất lượng.
+
+## 3.5 · Đủ số lượng 11 nhóm và kiểm tra trên Edge
+- [x] Thêm 15 mục thể loại cho FL Studio và 15 cặp nghe. 510 bản ghi qua validate, 508 chương với 500 bài theo hạn mức và tám bổ trợ. styleNav500 và styleHttp500 đã kiểm tra 508 thẻ và 440 câu của 220 thẻ FL.
+- [x] Khắc phục nhầm từ êm với em trong truy vấn trap. wordsRed500 tái hiện lỗi lời bài hát bị coi là lỗi lặp lại. wordsGreen500 đạt 10/10 sau sửa. Kiểm tra ba kết quả đúng của 3+3+2 và sai thứ tự. Đã xem ảnh Jersey club. stylePlayback500 nghe được 26 cặp mới, 52 WAV.
+- [x] styleFull500part0/1/3 qua 394, 563, 682. Phần 2 có 454 qua, một phép đo bỏ sót họa âm bậc hai. Đo tỉ số 0,16 theo tín hiệu tổng hợp, chạy lại nguyên phần tại styleRepeat500part2 qua 455/455. Tổng 2.094. Lint và 30 unit frontend qua.
+- [ ] styleEval500 FAIL P3 độc lập. Kiểm tra câu có trường thể loại riêng, chưa nhắc lại thể loại trong câu hỏi.
+
+## 3.5 · Thể loại trong hồ sơ và câu hỏi ngắn
+- [x] Bổ sung lựa chọn thể loại cho tác vụ trong coach/task_concepts.py và coach/knowledge.py. Tránh nhầm hát ngũ cung không dấu với hi-hat trong coach/intent.py. tests/test_fl_style35.py kiểm tra lựa chọn, ưu tiên câu hỏi, giới hạn và quyền nguồn. frontend/e2e/fl-style35.spec.ts kiểm tra phát đúng mẫu khi thay ngữ cảnh.
+- [x] genreHatGreen500 qua 64/64 kiểm thử chuyên biệt, genreReopen500 qua 64/64 biến thể công khai. genreAgain500 kiểm tra hai luồng Edge sau sửa vị trí thông báo. finalHttp500 qua 48 lượt từ 16 tình huống và 508 thẻ trên http://127.0.0.1:8821/studio/analyze. finalLint500 qua lint và 30 unit.
+- [x] 9bf19f2. finalFull500part0–3 qua 2.124 kiểm thử. finalEdge500 build và 103/103 Edge với ba worker. Có một lần WinError 10054 ở thao tác đóng socket phía máy chủ. Xem QA-REPORT.md. finalModel500 đạt 16 tình huống ở hai chế độ. localMini500 dùng thư viện ONNX đã có sẵn.
+- [ ] P3 vẫn FAIL ở ba chỉ tiêu truy xuất độc lập. P4–P8 còn thực hiện. P9 chưa có đánh giá thực. P10 chưa phát hành.
+
+## 2026-12-22 · Câu hỏi có lời dẫn
+- [x] F86a118 là mốc trước sửa. phrasesProbe1 có 161/508 câu lệch chương đầu khi thêm lời dẫn. requestsRed1 có bảy ca hỏng. Sửa coach/exercise_match.py và coach/intent.py, giữ nguyên câu gốc khi kiểm tra phần mềm, phạm vi và thời gian. Phân biệt hư từ ạ với đáp án A trong api/coaching.py. Bổ sung kiểm tra trong tools/study_navigation35.py và kiểm thử Python, Edge.
+- [x] requestsGreen2 qua 69, requestsGreen4 qua 36 có một số ca chạy chung. requestsAPI4 đúng 508 câu và 508 mục tiêu, trong đó 32 mục tiêu chỉ gợi ý chọn đúng sản phẩm. requestsNav4 đủ 508/508 cả câu có lời dẫn. requestsPC4 build và qua 7/7, đã xem fl-xy.png. Đây là câu công khai. Không tính vào kết quả độc lập.
+- [ ] Thử thêm các câu tự diễn đạt khi không biết tên tính năng. Giữ nguyên tập đánh giá độc lập.
+
+## 3.5 · Câu hỏi đời thường và bài nghe theo nốt nhập
+- [x] Thêm 49 câu phát triển công khai trong tests/teaching_everyday35.tsv, tách Pickup của controller khỏi nốt lấy đà. Bổ sung từ khóa, quan hệ, cách đọc các vòng hợp âm tiếng Việt trong coach/music_terms.py, task_concepts.py, intent.py và chord_search.py.
+- [x] coach/written_pitch.py, api/pitch_lesson.py và api/coaching.py tạo hai đoạn ba giây từ chuỗi ba nốt liền bậc đã kiểm tra. Giữ cùng nốt khi hỏi sâu, đọc lại quyền trước khi phát. Kiểm thử Python và Edge về tần số, nhãn nốt, tua, nghe mù và chuyển chủ đề.
+- [x] everydayRed có 7 lỗi. requestsOld1 có hai truy vấn không dấu sai trong một ca. requestsOld2 qua 13/13. melLineRed có năm lỗi thiếu tính năng, melLineGreen có sáu lỗi do thiếu tham số tạo âm. melLineGreen2 đạt 35/35 sau sửa. linePC1 build và 8/8 Edge, đã xem passing.png. lineEval1 dev đúng 150/150. P3 vẫn FAIL.
+
+## 2026-12-22 · Diễn đạt tự nhiên và chuyển chủ đề FL Studio
+- [x] 0303c9b xử lý câu có lời dẫn, a01e283 phát các nốt người học viết. Thêm 36 câu công khai. naturalBefore sai 22, naturalAfter đúng 36. Chỉ so khớp trực tiếp khi giữ thứ tự thao tác và không nhầm chương, số lượng hoặc phủ định.
+- [x] wordFullPart3 có một ca hỏng do thiếu dấu câu. wordEndingRed và wordEndingGreen tái hiện rồi sửa. wordRetry0–3 qua 2.178. wordFinalQA còn 5/12 câu hỏi bị coi là hỏi tiếp ở cả hai chế độ. wordContextRed2 hỏng năm ca, wordContextGreen qua 6/6. convoQA đúng 24/24 sau sửa. Đã xem ảnh Autosave và đổi số chỉ nhịp.
+- [x] convoFull0–3 qua 417 + 505 + 770 + 492 = 2.184 ca Python, 159 tệp khác nhau. convoNavRed rồi convoNavGreen kiểm tra chỉ số chuyển chủ đề bổ sung. convoNavAll đủ 508/508 và 440/440 lượt chuyển từ đo mono. wordAllPC đạt 105/105 trước sửa hội thoại. Lint, 30 unit và build đạt.
+- [ ] convoEval vẫn FAIL P3. Đối chiếu đường tìm kiếm thật với MiniLM trên đủ tập đã khóa. Giữ nguyên phiên bản nguồn, chỉ xem số liệu tổng hợp.
+
+- [x] convoPC build và 105/105 Edge ở ba worker trong 3,4 phút. Không thấy lỗi đóng kết nối trong đợt này.
+
+## 2026-12-22 · Phạm vi MiniLM và Fruity Slicer
+
+- [x] 6b5ab27 lưu chuyển chủ đề FL. tools/serving_probe35.py kiểm cùng một lần gọi đường tìm kiếm thật cho từng câu hỏi đã khóa. Chỉ lưu kết quả tổng hợp. probeRed35 thiếu mô-đun, probeGreen35 qua 2/2. Thử cả khi model lỗi và khi đổi phiên bản.
+- [x] probeCoverage35 thấy một chương bị rơi. slotRed35 tái hiện, slotGreen35 qua 8 test nhưng slotFL35 mất một kết quả đầu. supportedRed kiểm lại thứ tự cũ, supportedGreen và supportedRegression qua 64 ca ở bước kiểm tra rộng hơn. coach/hybrid.py giữ thứ tự chương được hỗ trợ rồi bổ sung các chương bị cắt. Không chèn nguồn chỉ xuất hiện ở tìm kiếm vector.
+- [x] slicesRed35 sai ba tình huống. Tách “lát” âm thanh và “lật” nốt trong coach/task_concepts.py. slicesGreen35 qua cả năm. slicerSuite1 phát hiện thiếu thuật ngữ trong coach/music_terms.py. Đã thêm từ vựng và slicesDictionary qua ca bị hỏng. Từ điển cập nhật chỉ mục thành 2c4191f4b4c6.
+- [x] sliceReleaseFL chạy thật trên CPU, có 59 nguồn cho phép nhúng. 20/20 câu phát triển FL Studio đúng đầu. Held nhỏ FTS5 18/20, phục vụ có MiniLM 19/20. Held lớn vẫn 125/150 đầu, 137/150 trong ba và MRR@5 0,8711. Không còn chương bị loại khỏi danh sách khi bật MiniLM. Giữ nguyên mặc định FTS5.
+- [ ] P3 còn FAIL và P9 chưa có điểm độc lập. Không suy rộng từ 20 câu hay dùng kết quả dev để báo đạt.
+
+- [x] slicerAgain1 qua 497/497. release35All0–3 chạy mới trên 160 tệp khác nhau, qua 479 + 497 + 677 + 539 = 2.192 ca. slicerPC đạt 105/105, sliceFinalPC đạt 4/4 trên bản cuối với MiniLM. sliceReleaseNav đủ 508 thẻ và 440 lượt đổi chủ đề. sliceReleaseModel kiểm nhầm phiên bản cũ nên hỏng 30 lượt. sliceReleaseUI và sliceReleaseOptIn kiểm lại đúng phiên bản mới, đạt 60/60, 30 lượt dùng Ollama. Cổng 8828 trả 200.
+
+Mốc c97d72e sau 6b5ab27. Tiếp tục theo docs/coach-roadmap/NEXT.md. P3, P4–P8, P9 và P10 còn mở.
+
+## 2026-12-22 · Biên tập nhịp và loop FL Studio
+- [x] Bắt đầu từ 612c88a. tests/fl_editing35.tsv là 30 câu phát triển công khai, tách khỏi tập độc lập. editRed35 lỗi 31 ca gồm 20 câu chọn sai hoặc thiếu nguồn và 11 ca chưa có đoạn nghe. Sửa coach/intent.py, music_terms.py và task_concepts.py. Giữ ngữ cảnh ký âm khi hỏi dấu nối, ưu tiên lặp hàng ngắn khi công việc cụ thể hơn tạo Pattern.
+- [x] Thêm 10 ví dụ ba giây trong coach/fl_rhythm_listening.py, kiểm thử WAV và thu hồi nguồn bằng tests/test_fl_editing35.py. editSound35 qua 45/45, editRoutes35 qua 175/175 có ca trùng. editNav đủ 508 chương và 440 lượt chuyển ngữ cảnh FL. editEval dev 150/150, hội thoại, phạm vi và các bộ nội bộ qua. Held vẫn FAIL 125/150, 137/150, MRR@5 0,8711.
+- [ ] Kiểm tra hai sơ đồ cùng phách, phát từ mốc bàn phím và giấu đáp án trên Edge.
+
+## 2026-12-22 · Hai hàng A/B và chọn DAW cho một câu hỏi
+- [x] Mốc 025a5ab thêm 10 cặp. Trong editSuite0 và editSuite1 có năm lỗi cùng nguyên nhân. Cụm nối hai nốt bị hiểu thành Glue khi nói về dấu nối. Đã thu hẹp quan hệ trong coach/task_concepts.py và thêm kiểm tra độc lập ở tests/test_fl_editing35.py.
+- [x] frontend/src/CoachPlayer.tsx, RhythmTimeline.tsx, mix.css thêm hai hàng dùng chung vị trí, màu theo cao độ, hiển thị nốt ngân từ phách trước và phát từ phách chọn. editPCRed thiếu chức năng. editPC1 kiểm nhầm 196 Hz ở phách đầu dù nốt đó ở phách hai. Sau khi kiểm lại mẫu, sửa kiểm tra phách một thành 147 Hz. editPC2 qua 2/2 và xem loop-compare.png. Chế độ nghe mù không có sơ đồ.
+- [x] editChoiceRed có ba ca lỗi và editExcludedRed có hai ca lỗi. Thêm coach/editor_choice.py và editor_choice trong API, tạo lại hợp đồng. Khi nêu nhiều DAW, người học chọn trên MixCoach. Không thay đổi DAW chính. editPC3 sai cách tìm bộ chọn theo nhãn. editPC4 qua 3/3, editExcludedCheck qua 9/9. beatUI đúng 10 bài trên cả hai chế độ, có WAV ở bước yêu cầu và chuyển tới phách hai. Đã xem fl-clawfalse.png. Đang chạy beatFull0–3 và beatPC.
+
+## 2026-12-22 · Lặp riêng phách
+- [x] bf5735f lưu so sánh từng phách và chọn DAW. beatFull0–3 đạt 2.261 ca Python, beatPC đạt 107 Edge và beatNav đủ 508 bài. beatMini chạy lại MiniLM CPU trên hai tập lớn và hai tập FL Studio. P3 vẫn FAIL với các ngưỡng cũ.
+- [x] Thêm frontend/src/rhythmLoop.ts, rhythmLoop.test.ts, RhythmTimeline.test.tsx và kiểm tra phát trong frontend/e2e/fl-editing35.spec.ts. Vitest ban đầu chưa có module. beatLoopPC trượt ở biên 1,500 giây. Sau sửa beatLoopPC2 qua cả ba lượt, không nới sai số. loopReleaseUI đủ 20 lượt với 10 lượt Ollama, beatMatrix không tràn ở bốn kích thước PC. beatCompactLint đạt lint và 35 unit sau khi rút gọn dòng nhịp swing.
+
+- [x] loopReleasePC qua 108/108 Edge, bản gọn qua 4/4 Edge và 16 trường hợp bố cục. beatReview 50/50 hội thoại đạt tự động, 88/100 lượt mô hình thật. beatReviewAudit ghi nhận phiếu trống ở cả hai kích thước.
+- [ ] P3 chưa đạt, tiếp tục P4–P8, P9 cần thẩm định sư phạm và độ khớp nguồn thực tế, P10 chưa sẵn sàng.
+
+- [x] Lưu mốc 8b48d90 của bài nghe theo phách và kiểm tra /studio/analyze ở cổng 8830 trả HTTP 200.
+
+- [x] Phân biệt đánh giá bài nộp và học thao tác. 23 ca Python mới gồm kiểm tra biên độ và mốc nghe trên WAV xác định, 190 ca liên quan qua ở routeScope4, 5 Edge qua ở routePC3. Đã xem mono.png. Hạn chế nhận dạng theo cụm từ, chưa suy ra nguyên nhân từ bản mix.
+- [ ] Xử lý hướng xuất/nhập của câu nêu hai DAW, chạy lại truy xuất độc lập.
+
+- [x] ce794eb ưu tiên đúng dữ liệu bài nộp. Hoàn thiện chuyển giữa hai DAW có hướng, chọn mục tiêu WAV cả bài, từng kênh hoặc MIDI khi rời FL. 36 ca editor_choice, 2.311 Python toàn bộ, lint, build, 35 unit, 5 Edge tập trung. Bản 8831 qua 24 lượt ngoại tuyến và 12 lượt bật Ollama.
+- [ ] Kiểm tra riêng đường so sánh vector cho câu cần thêm thông tin. P3 vẫn FAIL 125/150 và 137/150.
+
+- [x] af508bc chuyển DAW. transferAllPC 110/110. Đồng bộ bộ lọc trong coach/hybrid.py, thêm báo cáo tổng hợp tools/serving_probe35.py và kiểm thử test_hybrid35, test_serving_probe35. transferRegression 90/90, transferOptPC 5/5, transferDiagnosis chạy thật.
+- [ ] P3 FAIL. Cần cải thiện khả năng tìm thấy nguồn trong tập ứng viên trước khi xếp hạng. Không mở câu hoặc nhãn held. P4–P8 đang làm, P9 còn nghiệm thu và P10 chưa phát hành.
+
+- [x] Lưu checkpoint PC 85a16cb. Kiểm tra git diff --check và HTTP 200 tại cổng 8831.
+
+- [x] Truy xuất được 39 khóa từng bị giới hạn năm từ hoặc dấu câu. Bộ mở 34 câu từ 21 lên 34 đúng nguồn đầu, cả hai dạng có và không dấu. phraseSuite qua 263/263, conceptKeysEval1 qua điều hướng, phạm vi và hội thoại. P3 vẫn FAIL.
+- [x] Đã kiểm cụm dẫn “muốn học về”, phân biệt lệnh vẽ và cú đánh muộn trên tập phát triển.
+
+- [x] fc1721b khôi phục khóa dài. Tách muốn/muộn và về/vẽ, loại từ dẫn “người mới” khi nhận dạng thao tác. 32 câu mở có và không dấu. homonymFull có một lỗi xếp hạng đã sửa. contextWordsSuite2 qua 259/259.
+- [x] Mở lại đúng chương theo lịch tự đánh giá. P3 và P9 được theo dõi riêng.
+
+- [x] b8e5ef5 sửa ngữ cảnh. Tự ôn từ lịch bằng mã chương công khai. Kiểm 7 API, 37 unit và 11 Edge. Xác minh mất quyền nguồn và không gửi tệp khi ôn. Không cấp XP.
+- [x] Đo độ bao phủ diễn đạt trên tập mở và chạy lại đánh giá. Chưa chứng minh tiến bộ trên người học thật.
+
+- [x] 6bc6807 lưu lịch tự ôn. Khớp trích đoạn bài tự soạn trong coach/exercise_match.py và coach/knowledge.py. 25/25 câu mở ở mỗi kiểu gõ, 2.335 ca Python qua bốn nhóm. recallGates vẫn FAIL P3.
+- [x] Kiểm tra thử/thứ/thu khi dùng MIDI, giữ nguyên kiểm tra thiếu dữ liệu, thời gian và đảo cực.
+
+- [x] fa1f0eb phân biệt trích đoạn. recallAllPC qua 112/112 Edge. Sửa ý định thử/thứ/thu trong coach/intent.py. tryRecordRed 9 lỗi, tryRecordFix qua 15. midiFinalGates Hit@3 đạt 138/150, Hit@1 126/150, MRR 0,8778 còn dưới ngưỡng. P9 chưa có điểm người.
+- [x] f21f53b kiểm hồi quy Python, MiniLM và phiếu 50 hội thoại mới. Kiểm hai cỡ màn hình và lưu rồi mở lại phiếu trống.
+
+## 2026-12-22 · Mã ứng dụng f21f53b
+- [x] 2.350 kiểm thử Python trên đủ 166 tệp, 37 unit frontend, 113/113 Edge PC. Kiểm tra trình duyệt với cả hai chế độ trả lời trên 8832. 50/50 hội thoại qua kiểm tra tự động. Xem docs/coach-roadmap/QA-REPORT.md.
+- [ ] P3 FAIL 126/150 đầu và MRR 0,8778. Hit@3 đạt 138/150. P4–P8 còn mở. P9 cần người học và giáo viên đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.
+
+## 2026-12-23 · Trích dẫn bài giảng và thử MIDI
+- [x] Nhận diện nguyên lời giải với yêu cầu giải thích, kiểm DAW và quyền chương, không mở lại số đo mono cũ. Tách bộ tiếng trống khỏi thao tác bỏ tiếng. Thử MIDI Out không dấu khi có thao tác cụ thể. quoteIntent23 qua 95/95. quotesCards23 đúng đầu 406/406 mục tiêu và 406/406 giải thích trên tập nội bộ.
+- [ ] Kiểm các yêu cầu mở của người mới và cổng truy xuất độc lập. Không gộp điểm khớp nguyên văn vào nghiệm thu.
+
+- [x] b532c78 sửa trích đoạn nguyên văn. Thêm 50 câu mở FL Studio và nhạc lý cho cách diễn đạt mục tiêu. 25/50 lên 50/50 cả hai kiểu gõ. Hồi quy ban đầu có một lỗi ở test_natural_requests35. Sau sửa, studioVerify23 qua 50/50. Cần xác minh lại toàn bộ sau thay đổi cuối.
+- [ ] Bổ sung đối chiếu tự đánh giá nhiều ngày và làm rõ các yêu cầu nhạc lý trong hợp âm.
+
+- [x] 32c436b phân biệt mục tiêu. Lịch ôn hiển thị kết quả cuối của hai ngày thực hành, tách số lượt khỏi số ngày và cho so sánh ngay trong lịch. daysBuild23 qua lint, 39 unit và build. dayPC23 qua ba ca Edge dùng thời gian điều khiển, chưa có thẩm định người học nhiều ngày.
+
+## 2026-12-23 · Câu hỏi hòa âm và minh họa v–i, V–i
+- [x] Sau 7e6a537, thêm 40 câu mở ở tests/teaching_harmoniclistening35.tsv. Từ 30/40 lên 40/40 ở bộ mở có dấu. Kiểm tra cả kiểu gõ thường không dấu và lựa chọn FL Studio. harmonyFinal230–3 qua 2.397 ca trước khi thêm âm thanh chuyển giọng.
+- [x] Sửa ví dụ chỉ giải thích La thứ khi người học hỏi Rê thứ. Kiểm hai WAV bằng FFT, nghe mù và hỏi tiếp trong Coach. minorSure23 qua 18 ca. introMinorRed23 tái hiện lỗi “Em là người mới học” bị tính là hợp âm Em, introMinorFix23 qua sau sửa.
+- [ ] cadenceFull230–3 và cadenceEdge23 gặp lỗi khi ổ C đầy. Kiểm lại đầy đủ với vùng tạm riêng. Không dùng lượt lỗi để kết luận đạt.
+
+- [x] cleanFull230–3 đã qua 2.416 ca Python trên 168 tệp, kiểm tra danh sách không trùng hay thiếu. cleanOffline23 qua 28 lượt và cleanModel23 qua 14 lượt trên 8835 với 12 lần chạy qwen2.5:0.5b. Xem ảnh thực tế mt-diatonicchordsinminor.png. cleanGates23 còn FAIL Hit@1 và MRR@5.
+
+## 2026-12-23 · Kiểm lại 4cfef5c và dung lượng kiểm thử
+- [x] cleanEdge23 qua 115/115 PC, cleanOpt23 qua 6/6 với MiniLM. allKeysLive23 đúng giọng và âm dẫn 15/15 với lời dẫn “Em là người mới học”. cleanReview23 qua kiểm tự động 50/50, 88/100 lượt dùng Qwen. cleanSheet23 kiểm lưu, mở phiếu trống, không có điểm người dùng.
+- [x] pyproject.toml dùng tmp_path_retention_policy = "failed". leanRun230–3 kiểm lại đủ 168 tệp, 2.416 ca qua. leanSample23 ghi 119 mẫu trên bốn vùng tạm, cao nhất quan sát được 102,11 MiB, kết thúc không còn tệp tạm. Không áp dụng cho dữ liệu học.
+- [ ] P3 FAIL Hit@1 127/150, MRR@5 0,8844. Hit@3 đạt 139/150. P4–P8 tiếp tục kiểm chất lượng dạy. P9 chưa có đánh giá độc lập. P10 BLOCKED. Xem docs/coach-roadmap/NEXT.md.
+
+## 2026-12-23 · Truy xuất câu hỏi sáng tác
+- [x] tests/teaching_composition35.tsv thêm 60 câu mở từ nhịp, giọng, nốt ngoài hợp âm tới hình thức. composeBase23 có 39 đúng đầu, composeTryB23 đạt 60/60 cả tìm nguồn và trả lời. coach/music_terms.py thêm năm chủ đề còn thiếu khóa chỉ mục. coach/task_concepts.py phân biệt nốt trầm giữ xuyên nhiều hợp âm và tốc độ đổi hợp âm, cách rải và cách đánh khối. composeFocus23 có bốn lỗi do cùng một trường hợp quét tần số trong Audacity. Sửa và chạy composeTarget23 qua cả hai nhóm.
+- [ ] Kiểm tra lại bộ rộng và điểm đóng băng sau sửa. keyRedLine23 tái hiện lịch ôn mở câu hỏi La thứ sau khi học Rê thứ.
+
+- [x] composeAfter23 qua 165 ca có cả lời dẫn, câu không dấu và câu hỏi lấy ví dụ. Chỉ mục cf160d1d36a0 tạo thế hệ mới, giữ nguồn cũ. composeGate23 trước sửa đối chiếu quét tần số có 128/150 đầu, 140/150 trong ba, MRR 0,8911. Chưa đạt MRR.
+
+## 2026-12-23 · Ôn đúng ví dụ trong hồ sơ
+- [x] f83794e lưu tra cứu nhạc lý. frontend/src/reviewExample.ts tạo câu gợi nhớ từ mã ví dụ, không lưu câu hỏi. CoachMemory.tsx, MixCoach.tsx, RecallPanel.tsx, reviewSchedule.ts giữ mã mới nhất trong cùng kỹ năng và mở lại đúng ví dụ khi nguồn còn hợp lệ. keyRedLine23 xác nhận sai giọng trước sửa. repeatBuild23 qua lint, TypeScript, build và 49 unit. repeatEdge23 qua 7/7 bật MiniLM. Xem ảnh key-recall.png sau sửa nhãn và nhắc dự đoán.
+- [ ] Kiểm tiếp các tình huống phòng thu. Ghi rõ cách chọn câu phát triển và giới hạn bộ đóng băng.
+
+## 2026-12-23 · Tách hướng dẫn khỏi đo WAV
+- [x] b5ce92e lưu lịch theo ví dụ. sessionBase23 thử 57 câu phòng thu mở, đúng đầu 42. Sau khi đối chiếu phạm vi ba bài EQ, giọng R&B và jazz, ghi rõ yêu cầu thực hành trong bộ phát triển. sessionRefined23 có 45 đúng đầu trước sửa. sessionTryB23 đạt 57/57 sau sửa truy xuất.
+- [x] bleedRed23 tái hiện 10 lỗi trong 18 ca về tệp đính kèm. bleedFix23 qua 78 ca. audioCases23 qua 245 ca. lessonFetch23 kiểm kích thước Blob thật 0, 512.044, 0 cho hai câu hỏi bài học xen giữa là đo mono từ mốc 4 giây. Thử postDataBuffer và requestBodySize trước đó đều không đọc được dung lượng Blob trên Edge.
+- [ ] interRed23 tái hiện sáu lỗi khi hỏi đỉnh nội suy. Đang tích hợp phép ước lượng 4× có sẵn.
+
+## 2026-12-23 · Đỉnh nội suy của WAV
+- [x] d9441c7 tách kỹ thuật khỏi số đo. Tích hợp coach.acoustics.interpolated_peak vào API Coach. Giữ đỉnh mẫu khi chỉ hỏi đỉnh mẫu. Kiểm cả kênh, đoạn, độ dài clip, chênh lệch A/B, tệp im lặng, mục tiêu và đổi bản thu khi hỏi tiếp. interRed23 có 6 ca lỗi. interFix23 qua 25, interFull23 qua 50, interPC23 qua 4 ca Edge. Xem ảnh interpolated.png và pedal.png.
+- [ ] Phép đo nội suy chưa hiệu chuẩn dBTP. Đối chiếu bằng meter độc lập sau limiter. Cần đánh giá P3 và chạy lại toàn bộ.
+
+## 2026-12-23 · Cách hỏi nhạc lý của người mới
+- [x] 97cba3d lưu đo WAV. beginnerBase23 đúng 34/60. beginnerTryC23 đạt 60/60. Phân biệt thử với thứ, tên nốt với từ trong câu nói, số chỉ nhịp với vị trí đo. meterRed23 tái hiện 4 lỗi, meterFix23 qua 42. meterFull230–3 qua 2.455 ca trước sửa thêm cách viết tên nốt và ký âm. notationRed23 sai 3/5, notationFix23 còn 1, notationFixB23 qua 5/5.
+- [x] probesAgain23 trên 177 câu mở đạt 177/177 khi bỏ dấu, thêm lời dẫn hoặc thêm yêu cầu ví dụ sau bài compressor. 157/157 khi đặt FL Studio, loại các nhóm phần mềm khác và thư viện lập trình. Không tính là đánh giá độc lập.
+- [ ] productionBase23 còn 13/48 câu phòng thu sai nguồn đầu. Tiếp tục sửa và đánh giá lại.
+
+## 2026-12-23 · Thao tác thực tế với FL Studio
+- [x] f96b8d6 lưu phần ký âm. Sửa phân biệt MIDI input với bộ lọc ghi, tách xuất nốt khỏi xuất từng insert, kiểm mono khỏi tách Mid, onset khỏi phách, nhận dạng mức và bè. productionBase23 đúng 35/48 trước, productionTryA23 đúng 48/48 sau ở tìm kiếm lẫn API. allNew23 thử 225 câu theo ba cách, đúng 675/675 và 193/193 khi đặt DAW. allBanks23 qua 202.
+- [x] shortRed23 tái hiện 3 lỗi. Phân biệt vị trí chỉnh số chỉ nhịp với khái niệm, Glue với dấu nối, thang tám âm với khoảng cách hai nốt. shortFix23 qua 48. coach/intent.py, coach/task_concepts.py, tests/teaching_productionpractice35.tsv, tests/test_concept_index35.py và tests/test_paraphrases35.py.
+- [ ] wrapFull230–3, wrapGate23 và wrapPC23 đang chạy cách ly. Chưa xác nhận P3, P9 hoặc P10.
+
+## 2026-12-23 · Kiểm tra câu trả lời xuất tệp trong Edge
+- [x] 5d469a3. wrapOffline23 chạy thật 48 lượt trên 4 độ phân giải. Khi xem ảnh fl-export nhận thấy thiếu tên thao tác. Đã đối chiếu hướng dẫn Image-Line về Exporting Audio & MIDI và Tools. Thêm Split mixer tracks khi tách WAV, phân biệt một câu Piano roll với xuất MIDI nhiều kênh trên bản sao. Giữ nguyên checksum tài liệu ban đầu và quyền, cập nhật ghi chú tự viết và liên kết bài. coach/coach_notes.json, coach/grading_sources.tsv, coach/practice_cards.json.
+- [x] wrapFull23 có 5 ca không qua. Phần lớn liên quan phủ định “không lấy mọi đầu tiếng”. Thêm kiểm soát câu phủ định trong coach/task_concepts.py và kiểm thử tests/test_audio_export35.py, tests/test_concept_index35.py. exportRed23 sai 4/6, exportFix23 qua 114, recordCheck23 qua 39 kể cả hỏi tiếp về vặn núm. Một lần trả nguồn trống và một nhóm ví dụ có nhiều lỗi khi chạy đồng thời, chưa kết luận nguyên nhân.
+- [ ] Chạy lại stableFull230–3, stableGate23, kiểm PC và phiếu đánh giá với chỉ mục cập nhật. Không trộn kết quả giữa hai bản.
+
+## 2026-12-23 · Tái kiểm báo cáo tìm nguồn
+- [x] 6734eec là mã ứng dụng, chỉ mục b6d03e050216. tools/check_retrieval35.py dựng lại chỉ mục trong thư mục tạm, chạy lại từng câu và kiểm thứ hạng, thứ tự nguồn, tóm tắt và hành động. Từ chối kiểu dữ liệu sai. tests/test_retrieval_audit35.py dùng câu mở về xuất WAV. replayRed23 lỗi 9, replayFix23 qua cả 12 gồm 3 ca kiểm mô hình.
+- [x] replayVerify23 kiểm lại hai báo cáo stableGate23. Không có khác biệt ở 150 câu dev và 150 câu held. Hit@1 128, Hit@3 140. MRR@5 0,8911 dưới 0,90 nên lệnh held trả mã 1 đúng dự kiến. Không đọc từng câu hay đáp án đóng băng, không đổi ngưỡng.
+- [ ] P9 chưa có điểm người học hoặc giáo viên. Kiểm phiếu và tổng hợp các nhóm PC.
+
+## 2026-12-23 · Chốt lượt kiểm PC
+- [x] 6734eec và 6585bc3. stableFull230–3 qua 2.475 trên 170 tệp khác nhau, thêm 9 ca mới của tests/test_retrieval_audit35.py qua replayFix23, tổng 2.484. repeatBuild23 qua 49 unit, lint và build. stablePC23 qua 118/118 Edge. stableOpt23 qua 11/11. recordRepeat23 giữ đúng nguồn trong 120/120 hội thoại trên bốn luồng. Một lần trống nguồn trước đó chưa xác định nguyên nhân.
+- [x] stableOffline23 qua 48 lượt và stableModel23 qua 24 lượt, 22 dùng Qwen. Xem ảnh bước xuất MIDI và WAV, bài ôn Rê thứ và đỉnh nội suy. stableGate23 xác nhận mở 508 chương và 440 lần đổi bài FL. stableReview23 qua kiểm tự động 50 hội thoại, 88/100 lượt có mô hình. stableSheet23 lưu và mở lại hai phiếu trống, chưa có thẩm định.
+- [x] Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, ARCHITECTURE, BUGS, RELEASES, TEACHER, KNOWLEDGE, DATA-COVERAGE, MODEL-BENCHMARK trong docs/coach-roadmap.
+- [ ] P3 MRR@5 0,8911, thiếu 0,0089. P9 chưa chấm, P10 chưa phát hành. Không dùng điểm phát triển để thay kiểm độc lập.
+
+## 2026-12-23 · Đo sát biên với FFmpeg
+- [x] tools/peak_reference35.py dùng FFmpeg 7.1 có sẵn qua imageio_ffmpeg, không dùng tệp cá nhân. meterExternal23 và meterTail23 so đỉnh ở bốn tốc độ lấy mẫu. Giữ kết quả bất thường khi xung ở mẫu cuối. Có thêm 0,5 s im lặng thì lệch tối đa 0,0673 dB ở xung này. Chưa hiệu chuẩn.
+- [x] coach/acoustics.py và api/mix_coach.py cảnh báo riêng từng bản có đỉnh trong 32 mẫu đầu hoặc cuối nhưng giữ nguyên mốc đo. boundaryRed23 bị chặn đúng vì hai xung lệch mốc. Thêm cùng nền xác định cho A và B, boundaryRedB23 lỗi cả hai do thiếu cảnh báo. boundaryFix23 qua 15, boundaryPC23 qua 5, xem peak-at-cut.png. Kiểm tests/test_interpolated_coach35.py, tests/test_peak_reference35.py và frontend/e2e/recording35.spec.ts.
+- [ ] Đang kiểm các cách hỏi không dấu và câu có lời dẫn.
+
+## 2026-12-23 · Nhạc lý qua lời kể
+- [x] 35121f9 lưu phần kiểm WAV. tests/teaching_hearform35.tsv có 51 câu tự biên soạn. formRaw23 đúng đầu 25/51. formTry23 qua 51/51. formCheck23 còn hai lỗi do từ la không dấu và nốt đón. formMicro23 sai 1, formMicroB23 qua 5. formStressC23 đạt 51/51 ở cả bốn cách hỏi. formRetest23 qua 203. coach/task_concepts.py, coach/chord_search.py, tests/test_paraphrases35.py, tests/test_concept_index35.py.
+- [ ] formGate23 vẫn FAIL ở MRR. prodLabRed23 thử thêm 57 câu phòng thu và biên soạn, 40/57 đúng đầu. Không ghép vào đánh giá độc lập.
+
+## 2026-12-23 · Câu hỏi thao tác có ngữ cảnh
+- [x] ce4acb3 lưu nhạc lý. tests/teaching_studiorequests35.tsv gồm 57 câu tự biên soạn. prodLabRed23 đúng đầu 40/57. prodLabTry23 qua 56/57. prodContext23 còn nhầm giữa ứng tác và chọn âm giai theo nốt mở rộng. prodContextB23 qua 4. prodLabGreen23 đạt 57/57. Sửa “vẫn để thẳng phách” trong coach/intent.py và phân biệt tác vụ trong coach/task_concepts.py. prodVariantsB23 qua 57/57 cả ba cách hỏi, 40/40 với DAW phù hợp. prodRelated23 qua 204 và prodKeep23 qua 1. Kiểm tests/test_concept_index35.py, tests/test_paraphrases35.py và tests/test_scope35.py.
+- [x] soundOffline23 qua 64 lượt Edge trên 4 kích thước PC. soundGate23 vẫn FAIL ở MRR.
+- [ ] Chạy toàn bộ hồi quy, bổ sung đối chiếu hai phiếu chấm độc lập. Không tự chấm.
+
+## 2026-12-23 · Đọc hai phiếu nghiệm thu
+- [x] ab3a955 hoàn tất phần câu hỏi phòng thu. tools/review_dialogues35.html thêm hướng dẫn, nhảy tới mục chưa điền và mục cần xem lại. tools/review_dialogues35.py hỗ trợ --sheet và --compare. Đối chiếu cùng mã bộ hội thoại, không trả ghi chú. Tách chưa chấm, chưa rõ, không áp dụng, bất đồng phạm vi và bất đồng đạt/cần sửa. tests/test_review_pair35.py dùng dữ liệu đơn vị cách ly. pairRed23 thất bại 3 ca trước khi thêm tính năng, pairGreen23 qua 9.
+- [x] soundSheet23 kiểm Edge với hai phiếu trống thật, 500 mục chờ chấm, 0 có quyết định, không tính tỷ lệ. soundPC23 qua 119/119 và soundFull230–3 qua 2.503 trước khi bổ sung bài hợp âm chín.
+- [ ] Chưa có thẩm định của người học và giáo viên. Đang sửa ví dụ G9 bị dùng thay D9.
+
+## 2026-12-23 · Phát D9 theo yêu cầu
+- [x] d16cf5f lưu đối chiếu phiếu. Ảnh soundOffline23/mt-howtowritejazzchords.png phát hiện hỏi d9 đúng nguồn nhưng dùng G9. ninthRed23 sai 5. ninthFix23 qua 31. coach/chord_search.py tính chính tả tên nốt, coach/score_example.py dựng hai mẫu có cùng nốt gợi ý, coach/mix_examples.py, api/teaching.py và api/mix_lesson.py kiểm chương và ký hiệu khi nghe tiếp. tests/test_ninth35.py đối chiếu phổ và xét thu hồi chương.
+- [x] frontend/e2e/aural35.spec.ts ban đầu thiếu Enter sau khi điền gợi ý. ninthPCb23 qua sau khi thực hiện đúng thao tác. Đã xem d9-chord.png, chơi mẫu B và kiểm giấu đáp án bằng Edge. chordOffline23 qua 64 lượt. chordModel23 qua 32 lượt, 30 có Qwen. Các phép này không chứng minh khả năng nhận biết của người học.
+- [x] chordOpt23 ban đầu chỉ qua 10/13, ba ca chờ giao diện quá 5 giây khi chạy nhiều tác vụ. Đã xử lý trong b486560 và chạy lại fastOpt23.
+
+## 2026-12-23 · Tránh nạp MiniLM cho truy vấn một kết quả
+- [x] 71f5d5d hoàn tất hướng dẫn hợp âm. chordFull230–3 qua 684 + 578 + 550 + 706 = 2.518, 174 tệp đúng một nhóm. chordOpt23 có ba ca quá thời gian chờ. quickCount23 xác nhận từng câu hỏi chỉ có một ứng viên. fastRed23 lỗi ba ca vì nạp model. coach/hybrid.py giữ kiểm tra phiên bản và quyền trước khi trả thẳng kết quả không cần xếp lại. tools/serving_probe35.py vẫn chạy đầy đủ từng biến thể và so thứ hạng. tests/test_hybrid35.py, tests/test_serving_probe35.py kiểm nạp model và kiểm toán lại. fastGreen23 qua 44, fastConfirm23 qua 18, trong đó 5 ca mới trên tổng 2.523 ca khác nhau.
+- [x] fastOpt23 qua 13/13 Edge cùng timeout. fastMini23 có 121/150 câu không cần xếp lại, không đổi thứ hạng. Trên bộ FL Studio 20 câu, đạt 19/20 đúng đầu khi bật MiniLM so với 18/20 mặc định. MRR@5 bộ 150 vẫn 0,8911.
+- [x] Hoàn tất báo cáo và kiểm Edge mặc định ở readyPC23, tiếp đó finalRecall23 sau khi sửa lịch ôn và đường dẫn lưu ảnh.
+
+## 2026-12-23 · Ôn D9 qua các phiên học PC
+- [x] readyPC23 qua 120/120 trước thay đổi lịch ôn. recallRed23 tái hiện lưu D9 nhưng hỏi lại G9 và bốn ca unit thất bại. frontend/src/reviewExample.ts và MixCoach.tsx chỉ khôi phục ký hiệu đúng chương, kiểm ký hiệu và hai mẫu trước khi hiển thị. Bài ôn không đính kèm WAV. Giữ định dạng hồ sơ và nhóm theo chương.
+- [x] frontend/src/reviewExample.test.ts, frontend/e2e/active-recall35.spec.ts kiểm dấu thăng giáng, mã không hợp lệ, mở lại hồ sơ, ẩn nốt đáp án, đối chiếu D7 và D9, chuyển dự án. recallGreen23 qua 53 unit và 9 Edge. Đã xem ảnh. reviewPC23 build lại sau khi dùng chung luồng kiểm Rê thứ và D9. Đã gọi lại Playwright với '@pc' trong dấu nháy tại recallPC23.
+
+## 2026-12-23 · Tách thư mục ảnh Edge PC
+- [x] 4d229e9. recallOpt23 qua 14/14 khi bật MiniLM. realRecall23 tại 8839 mở hồ sơ, gọi lại và phát mẫu cho D9, E♭maj9, F♯m9, Dmaj9 trên bốn chiều rộng. Tám lượt gọi Coach mặc định FL Studio, không tràn ngang, lỗi console hay yêu cầu ra ngoài. Đã xem ảnh 1440.png.
+- [x] recallPC23 qua 95, lỗi 26 lần ghi ảnh ENOENT trên đường dẫn Windows tuyệt đối. Dùng capturePrefix trong mười tệp e2e cho cả đường dẫn tuyệt đối và nhãn. shotCheck23 qua TypeScript và 1 ca Edge ghi nhãn cũ. Đã xác nhận tệp ảnh tạo đúng ở cả hai chế độ.
+
+- [x] secondRecall23 kiểm thêm hai hợp âm cùng chương ở 1366, 1440, 1536 và 1920 trên bản 8839. Qua 12 lượt gọi, ôn lại đúng ký hiệu mới nhất ở cả bốn chiều rộng, vẫn một kỹ năng và không có yêu cầu ra ngoài.
+
+- [x] finalRecall23 qua 121/121 với ba worker, bao gồm zoom 125% và 150%. Kiểm ảnh Luyện tập 1366×768, tắt Loop ở 0,75× và 1,25× cùng trạng thái Drum Pad. Cập nhật STATUS, NEXT, QA-REPORT, EVALUATION, MODEL-BENCHMARK, BUGS và RELEASES.
+- [ ] P3 còn 0,8911 MRR@5 dưới 0,90. Chờ kiểm duyệt nguồn và quyền, chấm độc lập bộ chordReview23, kiểm xuất tệp trong FL Studio và theo dõi nhiều buổi học thật. Chưa đủ điều kiện phát hành.
+
+## 2026-12-23 · 3.5.1, nhánh feature/daw-learning-4-coach-pc
+| Phạm vi | Mốc ban đầu | Điều kiện |
+|---|---|---|
+| 3.5.1 | dbfc5af, R01 đếm 3/4, ô 2 sai lúc 1,5 giây, phản hồi ngoài màn hình | Kiểm MIDI, 48 ca định tuyến, Edge và restart |
+| 3.6 | 50 hội thoại cũ, MRR@5 0,8911 | 30 hội thoại dài, kiểm riêng FL và mặc định |
+| 3.7–3.8 | 508 bài, 151 cặp, chưa đủ hành trình bài đầu | Năm lộ trình và lưu mười chặng |
+| 3.9–4.0 | Bảy loại nộp, chưa thẩm định | 42 ca, thử provider và thẩm định thật |
+- [x] inventory tại .local-grading/road40/3.5.1. 510 bản ghi, 508 bài có 396 URL, 220 FL, 151 cặp gồm 94 FL. meterRed có 8 lỗi, meterGreen 112 qua. Từ chối đổi nhịp trước khi chấm. browserRed 7 lỗi. uiGreen 53 unit, lint, TypeScript, build và 7 Edge qua gồm năm kích thước, báo đổi nhịp và khởi động lại. Đã xem ảnh D9 1366. Linux chưa chạy. Dùng tools.road40 do máy chặn thực thi tệp ps1.
+- [ ] R01–R12 và kiểm thử toàn bộ.
+
+## 3.5.1 · Tiếng Việt và kiểm toán truy xuất
+- [x] 6773304 lưu phần MIDI và hiển thị. requestsRed 40 lỗi, requestsA 5 lỗi gồm nhầm voicing, requestsB 1 lỗi. routingC qua 119 gồm R01–R12, cách nói khác, trường hợp đổi ý và cặp đối chứng độ dài. pcA 9/9 gồm hai phiên 13,5 và 13,7 giây. parallel351 hai worker qua hai phiên 17,2 và 17,5 giây. Đã xem ảnh R01 đúng Dm B♭ F C.
+- [x] tools.knowledge35 và tools.check_retrieval35 giữ cấu hình mặc định, thêm --daw "FL Studio" và kiểm tra lại đúng tham số. auditDev351 10 ca, dev 150/150 và devFL 149/150. Câu còn thiếu yêu cầu một thao tác Audacity, không tự thay đổi bộ lọc DAW. live351 Edge 159 qua Today → Practice → Studio → Hỏi → phát D9. Đã dừng preview.
+- [ ] edge351 lỗi TypeScript với topic tùy chọn. edge351b đã build, phát hiện role status rỗng trùng thông báo lưu bản xuất. Giữ aria-live và chỉ gán role khi có trạng thái. Cần kiểm lại sau build.
+
+- [x] 79a45a4 ghi nhận định tuyến, công cụ đo và sửa role status. baseline351 qua 2.596 trong 475,34 giây. baselineDialogue qua 50/50, 30/30 ngoài phạm vi, 30/30 làm rõ. Có hai cảnh báo thư viện. Đã xác nhận chỉ thấy FL Studio ASIO và Shared trong thư mục cài đặt thông thường. Không dùng các kết quả này để khẳng định đã thao tác FL Studio.
+- [ ] 3.6 dialogueRed ban đầu 30 lỗi và một kiểm phổ rỗng. Bổ sung điều kiện bắt buộc hai clip, kiểm gốc Dm và tám ô, kiểm xuất MIDI. Bản thử tách riêng experiment-e4d7faf đã qua 89 ca, đang tích hợp vào nhánh.
+
+- [x] edge351b 128/129. Bản 79a45a4 tại fix351 qua lint, typecheck, 53 unit, build, Analyzer và 8 ca Coach 3.5.1. Zoom 125% và 150% xác nhận trong lượt đầy đủ. Linux chưa xác minh.
+
+## 3.6 · Hỏi tiếp và nghe vòng hợp âm
+
+- [x] talk36 114/114, gồm 30 hội thoại mới, kiểm phổ và xuất SMF. Hội thoại cũ 50/50, ngoài phạm vi và hỏi lại 30/30 mỗi nhóm. web36 qua lint, typecheck, unit, build và 5 Edge có hủy và đổi tệp. Ảnh loop.png xác nhận vòng Dm B♭ F C lặp 8 ô. Hợp đồng api.contracts sinh hai lần khớp. live36 qua hành trình thử cổng riêng.
+- [ ] Xác nhận kiểm toán mặc định và FL Studio rồi kiểm hồi quy đủ. Không thay câu hoặc nguồn đích. Kho b6d03e050216.
+
+- [x] ed01cb3, gate36 và gateFL36 đều FAIL, MRR@5 0,8911 và 0,8811. Mỗi cấu hình giảm một câu đúng nguồn chính so với mốc bàn giao. Không dùng held để điều chỉnh. Tiếp tục phần độc lập 3.7.
+- [ ] Kiểm kê thấy 22 bài gắn kỹ năng Genre, nhóm 15 fl-style, các chương riêng về pocket, đảo bè, vocal và bass. Thiếu chuỗi thực hành cùng đầu ra, đặc biệt Neo-Soul và Ballad. Tận dụng nguồn đang có và viết bài thực hành riêng.
+
+- 3.6 · full36 2632 passed, hai cảnh báo thư viện. pc36 131/131 Edge, gồm zoom 125%, 150%. Hai cổng MRR vẫn FAIL. Dữ liệu đo nằm dưới .local-grading/road40/3.6.
+
+- 3.7 · PARTIAL · 35 bài, 10 cặp A/B và MIDI. Đã đi hết năm lộ trình. Chờ duyệt chuyên môn. labs37 13 qua. inventory37 kiểm 508/508 thẻ nền, 220 FL, 440 đổi chủ đề, dev 150/150 và FL 149/150 như 3.6. workshopPC lỗi chọn hai dòng small, routes37 qua 5/5. Ảnh cho thấy khoảng trống thừa, đã sửa CSS. layout37 qua web và 9/9 Edge với hai worker, ảnh results/*/final.png và listen.png. live37 chạy thử trên Edge. Kiểm nguồn ở API khi mở, phát và tải. Chưa xác nhận từng URL thủ công.
+
+- 3.8 · PARTIAL · Hai hành trình mô phỏng 10 chặng. Chưa xuất bằng FL Studio thật. save38 22/22, web38 qua. songs38 timeout tìm nhãn Trạng thái. retry38 3/3 và final38 qua web + 8/8 Edge sau dùng combobox và thêm aria-label. live38 mở ứng dụng. Ảnh idea.png và measure.png. Tệp MIDI tổng hợp dịch 24 xuống 12 tick tại 480 PPQ, 120 BPM, đo 25 → 12,5 ms. Không chấm năng lực. Kiểm đồng thời hai tab, phản hồi lưu bị mất, khôi phục, mở lại ở 2/6/9. Ghi chú thử nghiệm không phải người học.
+
+- 3.9 · PARTIAL · 42 ca có công thức độc lập qua. Pilot 0/12 và phiếu thẩm định thật NOT_RUN. oracle39 155 qua, pilot39 66 qua (có ca trùng). decide39 qua web và 11/11 Edge, ảnh feedback.png. live39 đã dừng sau kiểm. teacher39 50/50 hội thoại hợp đồng, 79 kế hoạch và 9 câu hỏi thực qua Qwen, 2 lượt offline, 10 hỏi lại. p95 của 88 lượt xác minh là 2,423 s. Phiếu .local-grading/road40/3.9/20261223-103926-a2b491-teacher39/review.html. Chưa có người chấm.
+
+- 4.0 beta · provider A/B/C, kiểm quyền dữ liệu và dự án cho người mới. multi40 có MiniLM 4 lượt, 19/20 Qwen, giữ FTS5. install40 cài offline và mở Edge. journey40 13/13 trên bản cài riêng, freeze40 173/173. Chờ toàn bộ full40, pc40 và kiểm toán cuối.
+
+- Sau 437bd40 · cancel40 còn giữ kết nối. test_disconnect_through_fastapi_middleware đỏ trước sửa (cancelRed40), cancelGreen40 qua 16. Dùng receive sau khi đọc hết body. Lượt cancelPair40 ngắt 47 ms rồi trả đúng hai nguồn với Qwen. checkPC40 chạm giới hạn 30 s riêng recovery sau bước đã đạt mục tiêu, đang kiểm lại với ngân sách cho từng restart.
+
+- 4.0 beta · confirmCancel40 lặp lại 78 ms, Qwen dùng đúng hai chương. checkCancel40 qua 24 ca. recoveryPair40 qua 10/10 ca Edge với hai worker, riêng recovery 28,8 s. Không thay cấu hình truy xuất hoặc bộ đánh giá khóa.
+
+- 4.0 beta · chốt 437bd40 và 28f8072. verified40 2712 qua, 2 cảnh báo. bundle40 53 unit, lint, typecheck, build. pc40 139/139. checkPC40 140/141, recoveryPair40 10/10 và reopen40 11/11 sau sửa. launcher40 OK và đã dừng. finalTeacher40 50/50 hợp đồng, 88 lượt Qwen thực. lock40 MRR@5 0,8911, lockFL40 0,8811 và Hit@1 84%, đều FAIL. Chờ tập mở và thẩm định độc lập, 12 bài thật có quyền, người học, FL Studio thực, Linux và model D. Không huấn luyện, không phát hành. Xem docs/coach-roadmap/NEXT.md.
+
+## 5.0 · PC (từ 4d92e2a)
+
+PASS mục tiêu bảo vệ bản nháp, chọn thiết bị theo yêu cầu, 13 cặp cho 14 bài. Bản beta, xem LABS.md. Windows Python 3.11.9, Node 22.22.0, npm 10.9.4. Dùng .venv/Scripts/python -m tools.road40 5.0 cùng nhãn và nhóm trong .local-grading/road40/5.0/*/steps.jsonl (lệnh, thời gian, exit), head.txt và run.json. runtime50 web,edge,diff PASS 24/24, target50 PASS 25 (CPU/Auto kiểm bằng mock, 5 ca sáng tác tách riêng). suite50 và pc50 đang chạy.
+
+## 5.1 · PC (từ 5c3b92b)
+
+Bộ mở 62 câu và 20 lượt nối, 17 quyết định có cấu trúc. FTS5 77/82, giữ cấu hình cũ. tools.road40 5.1 bench51 catalog,probe tools.bench51 0 1 2 2m. Seed 5001. Nguồn hoặc trạng thái đúng, không bịa observations. Theo dõi thêm 3 trên bản sao frozen. Chi tiết cập nhật trong MODELS.md.
+
+## 5.2 · PC (từ 725a833)
+
+PASS 126 ca mục tiêu trước phần trích dài và 6/6 Edge music52 sau sửa selector. Bảo toàn mode, tempo, độ dài qua lượt và dự án cũ. Model chỉ được đề xuất ý định, nốt do công cụ quyết định. rerun52 python PASS, fix52 edge music52 PASS, front52 web,diff PASS. 4B 9/17, CPU 4/17 bài phân loại. Chưa kết luận về giảng dạy.
+
+## 5.2 · sự cố hiển thị · PC (từ aa6ed68)
+
+Đã dừng GPU và cài CUDA. Xem DISPLAY.md và MODELS.md. Đã đồng nhất kích thước ngữ cảnh và chặn benchmark GPU mặc định. lightGreen python PASS 164/164. software52 edge,diff PASS 1/1. Edge 159.0.4402.78 xác nhận headless, GPU compositing disabled_software. preview52 PASS trước khi dừng.
+
+## 5.3 · CPU · PC (từ 6ae6a5e)
+
+PASS nhập kho cục bộ, 374 ứng viên cách ly, 0 đủ quyền, 3 cặp đối chứng. Xem DATA.md. FTS5 dev MRR@5 1,0000, devFL 0,9933. review53 và controls53 exit 0. corpusFix53 python PASS 9/9. open53 catalog,dev,devFL exit 0. Nguồn đầu 150/150 và 149/150, 1 câu FL thiếu nguồn. Phát lại không lệch.
+
+## 5.4–5.5 · chỉ CPU · PC (từ 22d095b)
+
+Đã triển khai kiểm tra lô, metadata và dự toán. DATA_READY, RENTAL_PACKAGE_READY BLOCKED. Pipeline huấn luyện, CUDA và đánh giá model NOT_RUN. readiness54 PASS 11/11. runs5/doctor-l5klyxh0, readiness-kzir7qzw exit 0. prepare-3n0d18ht, audit-hfmx0fbd, export-b8v_a6k5 exit 2 như yêu cầu. Xem GPU-READINESS.md.
+
+## 5.6 · CPU · PC (từ ee6d884)
+
+Thêm ưu tiên nghe nốt lệch nhất, lựa chọn A/B trong phiên và quay lại ô chọn tệp để đo lại. Chỉ so lịch sử studio-1 cùng mục tiêu. review56 PASS 59, type56 và lightBuild56 exit 0. first56 PASS 1 Edge headless phần mềm, một worker, ca nộp hai lần và mở lại hôm sau.
+
+## 5.7 · PC beta · PC (từ 5c9cd71)
+
+Đã thêm bài ôn dựa trên số đo nhiều ngày và bảo vệ xóa hồ sơ giữa hai tab. Chưa đủ bằng chứng phát hành. Chi phí ngoài máy 0 đồng. light57 typecheck, unit 54/54 và build PASS. tabs57 edge,diff PASS 2/2 (1 worker, headless, phần mềm). audit57 lint và typecheck PASS. Không còn tác vụ đo hoặc model lúc 14:41:04.
+
+## 5.7 · GPU có giám sát · PC (từ 4f8c5dd)
+
+Chủ máy cho phép sử dụng lại. Đã chạy riêng 0.5B và 4B, giải phóng sau từng lượt, không nạp 8B. Cài lại .ml5 xong, pip check PASS. smallGpu và guarded4 probe exit 0, guardTests PASS 10/10. 82/82 đúng nguồn hoặc trạng thái, 67/69 lượt gọi được xác minh, 2 dự phòng. Xem MODELS.md và DISPLAY.md.
+
+## 5.5 · diễn tập sau cấp phép · PC (từ 8ae348e)
+
+PIPELINE_VERIFIED và LOCAL_QLORA_VERIFIED PASS trên fixture. Đã chạy LoRA CPU, QLoRA 4-bit RTX 5060 và rollback. DATA_READY và RENTAL_PACKAGE_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. proof5 python,diff 21/21. cpu-at98lxyb và cuda-8d_gmley exit 0, chạy liên tục và dừng ở bước 6 rồi tiếp tục đến 12. readiness-ozzvtvjr exit 0. offlineAfter5 82/82. Xem GPU-READINESS.md.
+
+## 5.7 · kiểm dữ liệu · PC (từ 9187b2c)
+
+Đã kiểm quyền từng nguồn, các nhóm liên thông và đường xuất chỉ dùng cục bộ. Thêm 24 câu FL độc lập với bộ chấm cũ, chờ thẩm định. dataGreen57 17/17, genresGreen 5/5. Ba lượt prepare, audit, export mới nhất đều chặn đúng với exit 2, 0 đủ quyền. Xem DATA.md.
+
+## 5.7 · giao diện và truy xuất · PC (từ d116b50)
+
+Giữ FTS5, ưu tiên FL Studio. Thêm cảnh báo 8B ở chế độ tự động và nút chuyển CPU, cập nhật nhãn 5.7 beta. pc57 153/153 Edge trước thay đổi, build57 lint/typecheck/54 unit/build PASS. placementGreen 5/5 Edge, diff PASS. compare57 chạy 150 + 150 + 24 câu mở.
+
+## 5.7 · PC và huấn luyện ngoại tuyến · PC (từ 60b0340)
+
+Đã xác minh base 0.5B, template, loss đối chứng CPU, gói diễn tập sạch, GPU doctor. Không có mẫu đủ quyền. Kết quả khóa FAIL cả hai cấu hình, xem RETRIEVAL.md. resumeGreen57 PASS 30, matrixGreen57 PASS 6. Xem GPU-READINESS.md. finalGeneral MRR@5 0,8911 và finalFL 0,8811, cùng FAIL. Chưa đủ điều kiện phát hành.
+
+## 5.6–5.7 · nghe giấu nhãn · PC (từ 0011812)
+
+Đã chuẩn bị phiếu 12 bài và lệnh nghe riêng từng vai trò trên Windows. Xem PILOT.md. Không phát âm thanh cá nhân hoặc tạo quyền giả. listenRed57 thiếu module, listenGreen57 4/4, listenFinal57 6/6. Hai lệnh tổng hợp với lô trống cho NOT_RUN. 0/12 bài thật.
+
+## 5.7 · cách ly model và sửa đường giảng bài · PC (từ e364bea)
+
+Bộ phân loại sáng tác bỏ qua các yêu cầu đã xác định là ngoài tác vụ sáng tác. Hỏi khái niệm giữ lượt gọi cho giáo án. Không thay đổi truy xuất hoặc đường FTS5 đã đo. definitionsRed57 4 FAIL, definitionsGreen57 41/41 sau sửa, gồm readiness, định nghĩa có dấu và không dấu. Không đo lại tập khóa.
+
+## 5.7 · xác minh trực tiếp · PC (từ ab37a02)
+
+Backend PASS 2765/2765, gồm toàn bộ 191 tệp kiểm thử đã theo dõi. Chuỗi 7 lượt đạt cả ngoại tuyến và Qwen 4B. start-v2.cmd mở đúng ứng dụng cổng 8765 trong thư viện tách biệt. Đã dừng tiến trình tạo riêng. Từ ab37a02, cpuFinal570, 571, 572 chạy ba nhóm CPU theo chỉ số tệp trong git ls-files chia dư 3. Lần lượt 897, 1189, 679 PASS trong 153,09, 245,09, 107,81 giây. Đã đối chiếu tên tệp từ steps.jsonl, không trùng. lessonLocal57 và liveLesson57 PASS 7/7 mỗi bên, 6 lượt dùng model. launcher57 exit 0 trong 4,86 giây. Xem MODELS.md.
+
+## 5.7 · bàn giao Windows beta · PC (từ 61fc074)
+
+Cài sạch Windows và xác minh giao diện cuối PASS. Xem ARCHITECTURE.md. Giữ beta, chưa thuê, không phát hành adapter. Chi phí ngoài máy bằng 0 đồng. newInstall57 113,944 giây qua trên bản sao từ git ls-files, đường dẫn có dấu cách, Python mới, pip check, npm ci offline, build, chỉ mục và 35 bài, readiness, package, preview Edge. verifyPC57 13/13 trong 44,5 giây với một worker headless, phần mềm, diff sạch. Đã xem ảnh 1366×768 của launcher57 và 1280×720 của placementGreen. Cổng 8765 trống sau khi kiểm tra. Đây là các ca chạy lại có chọn lọc sau pc57 153/153, không cộng trùng.
+
+## 5.7 · xuất WAV FL Studio 2026 · PC (từ ac24c4e)
+
+Đã xác minh FL Studio 26.2.1.5875 xuất WAV có âm thanh và tải vào Coach. Tách âm thanh có tín hiệu khỏi trường hợp im lặng. renderGreen 13/13 Python, flRead57 PASS, flEdge57 8/8 Edge headless, diff sạch. Đã xem hai ảnh.
+
+## 5.3 · biên soạn bổ sung và đối chiếu nguồn · PC (từ cbe4632)
+
+454 bản thảo gồm 40 ca sửa MIDI và 40 hội thoại mới, không dùng nội dung riêng. 0 lượt duyệt, 0 train. Kiểm vị trí của 510 mục. sourceFix 2/2, checkedSources57 501 vị trí khớp, 9 đối chiếu riêng. editorFix57 10/10. original57 tạo 80 bản nháp, ba lệnh prepare, audit, export chặn đúng như DATA.md.
+
+## 5.7 · Giảng thao tác FL Studio và kiểm phiếu độc lập · PC (từ 249522a)
+
+Đã sửa ba nhóm thao tác trên bản thử nghiệm riêng. Bản mặc định tiếp tục dùng FTS5. Đã tạo phiếu cho 35 bài và 24 câu FL mở, chưa nhận phiếu. Giữ beta. trialFL57 309/309. Sau khi sửa nội dung, controlRegression57 322/322, teacherEdge57 8/8 với một worker Edge headless. Xem ảnh của bốn câu hỏi. finalOpen57 đúng đầu 150/150 chung, 149/150 FL và 24/24 câu FL bổ sung, không phát sinh nhận xét đo âm thanh ngoài dự kiến. Không chạy lại hai phép đo khóa. currentPanel57, panelCheck57 và bookCheck57 cho kết quả NOT_RUN, 0/35 và 0/24. bookGreen57 đạt 68/68 gồm kiểm sửa HTML, phiếu mâu thuẫn và cấm tự cấp quyền. Đã xem SHEET.png và ORIGINAL.png trong bookCheck57. Hai trang có 59 và 80 mục, không tràn ngang ở 1280, 1536, 1920 px, không phát sinh yêu cầu ra ngoài. checkWeb57 lint, typecheck, unit 54/54 và build qua. builtPreview57 Edge 159 qua Hôm nay, Luyện tập và Phân tích trên thư viện tạm.
+
+end570, end571, end572 chạy trên CPU với cờ thử nghiệm tắt. Đã so danh sách tệp trong steps.jsonl với git ls-files, đủ 195 tệp, không trùng. 1.058 + 886 + 845 = 2.789 ca qua, 0 trượt. Cảnh báo từ Altair và Starlette. Hai ca kiểm phiếu thêm sau lúc thu thập đã chạy trong bookGreen57, không cộng dồn số ca chạy lại.
+
+## 5.7.1 · từ 054f5ea
+
+Trên 054f5ea đúng remote. R01–R12 và chuỗi MIDI/WAV qua trên API và Edge. Đã tách nguồn, đích và chênh lệch, giữ bản trước khi xung đột. Mẫu nghe và MIDI A/B dùng cùng bản nhạc. Đã có báo cáo nhận diện đầu vào ở road40. Chưa kết luận bộ đầy đủ. Dưới .local-grading/road40/5.7.1, nhãn cuối thư mục là tên lượt. Python 3.11.9, Node 22.22.0, npm.cmd 10.9.4, CPU, seed hash 0, Edge headless một worker tắt GPU. baseline6 170/170, red571 2/14, edgeRed571 0/4, green571 203/206, variants571 219/219. web571 lint, typecheck, 54/54 và build PASS. edge571 10/10. Ảnh beforeListen.png, Em ở 95 BPM, 10,11 s. Đã kiểm thời gian, onset, phổ, MIDI và hủy lượt cũ. preview571 PASS. Cảnh báo dung lượng bundle. Các lượt trước variants571 chưa có mã băm cây nguồn bổ sung, xem head.txt và steps.jsonl.
+
+## 5.7.1 · hồi quy toàn bộ · từ 9b91423
+
+IN_PROGRESS. 9b91423 đã sửa R01–R12. Bộ đầy đủ phát hiện lỗi phân loại ngoài nhóm đặt vòng. Không phát hành. full571 2791 qua, 27 trượt sau 456,01 giây. Giữ log. Không có bằng chứng chất lượng sư phạm từ kiểm thử tự động.
+
+## 5.7.1 · sửa R13 · từ 9b91423
+
+Đã giới hạn luồng sửa theo ngữ cảnh. Giữ hướng dẫn nhạc lý và thao tác FL riêng. Các ca trượt của full571 và pc571 đã kiểm lại. pc571 156/159 trong 12,1 phút. Trượt aural35, lesson-requests35 và recording35. Một lần WinError 10054 khi ngắt socket, ca today-pc vẫn qua. guard571 397/397 gồm cả 27 ca Python trượt. guardEdge571 15 passed (1.0m) gồm cả ba ca trình duyệt trượt. Không cộng lại như bộ độc lập.
+
+## 5.8 · từ f63b964
+
+R13 nằm trong f63b964. Có Decision v2 và bộ phát triển 120 câu trong 40 hội thoại, thêm 16 đối chứng. Xem BENCHMARK.md. Ngoại tuyến tiếp tục là mặc định, 24 câu trong panel58.tsv chưa có xác nhận độc lập. check58 121/121. compareFix58 136/136 mỗi chế độ sau sửa, không quy cho AI. web58 unit 54/54, lint, typecheck, build và show58 PASS. flows58 16/16 bật cờ điều khiển, một worker. Bộ đầy đủ trước đó để cờ tắt. Đã dỡ model CPU thử trước khi mở Edge.
+
+## 5.9 · từ c65afb4
+
+C65afb4 chứa 5.8. CLI warehouse59 và SQLite, import theo phần, lưu phiên bản, sao lưu và phục hồi. Số liệu trong DATA.md. Kiểm được tải kỹ thuật tới 62.500. Chưa chứng minh chống mọi paraphrase, bản dịch hoặc phân loại quyền ở quy mô đó. legacy59 590 dòng. before59 mã con 2 do thiếu quyền. fix59 42/42. migration59 590, retry59 ghi thêm 0. legacyInv59 454 cùng một tác giả. backup59, restore59, integrity59 cùng fingerprint. stressFix59 đủ 4 cỡ qua. web59 unit 54, build và show59 PASS.
+
+## 6.0 · từ 4a3a771
+
+Từ 4a3a771. Đã đạt mốc 500 ứng viên, gồm 46 mới. Chưa chia được. Dừng nhân rộng cùng tác giả theo yêu cầu tài liệu. 0/50.000 được duyệt. Kho riêng giữ 511 metadata, 0 quyền mới. fix60 55/55. register60, registryIn60, compile60, import60, repeat60, check60, count60 PASS. 46 mục ghi đúng một lần. web60 unit 54/54, lint, typecheck, build, show60 PASS.
+
+## 6.1 · từ f145e27
+
+6.0 ở f145e27. Trang duyệt 500 mục riêng trên đĩa. Kiểm hai vai trò, quyền theo phiên bản, digest, quyết định bất đồng và thu hồi. Dữ liệu BLOCKED. Đã khởi chạy full61 và pc61 tuần tự. units61 26/26. reviewEdge61 và listen61 kiểm lọc, trang 1280–1920, 8 WAV phát tắt tiếng. Xem ảnh draft.png của listen61. web61, 54 unit và show61 qua. audit61 và freeze61 mã con 2 đúng dự kiến. Không xuất tập huấn luyện.
+
+## 6.1 · hồi quy PC · từ f145e27
+
+Trang duyệt và chặn xuất thiếu quyền đã kiểm. Trường hợp chọn model khi nghe minh họa tính tại máy đã có thông báo riêng. full61 2.837 qua, 1 trượt. pc61 159/159. Sau sửa R14, fallback61 37/37, webFix61 54/54, lint, build, typecheck, showFix61 và cadence61 5/5 qua.
+
+## 6.2 · kiểm đầu vào · từ b7b1353
+
+IN_PROGRESS từ b7b1353. Đã kiểm tokenizer và config ba base, tách kiểm forward khỏi web. Xem TRAINER.md. test62 14/14. guard62 28/28. pairsFix62 22/22. auditFix62 46/46. liveAudit62 mã 2 đúng dự kiến. dry05, dry4, dry8 và doc62 qua. 126 bài có đích hợp lệ ở giới hạn 1.024, 0 mẫu train.
+
+## 6.2 · kiểm checkpoint thật · từ b7b1353
+
+Đã xác minh 0.5B, 4B, 8B và forward CPU thật. Trọng số ở .ml5 và .ml6, không commit. 8B dùng thêm đĩa. Tiny khôi phục khớp. Không chuyển mặc định. doc4, doc8, baseline05, baseline4, baseline8 và smoke62 qua. cpu-sr0tgygt khớp SHA-256 adapter ở bước 12 sau dừng tại 6. noML62 62/62. web62 và show62 qua khi môi trường ứng dụng thiếu torch, peft và transformers.
+
+## 6.3 · PC và Linux · từ b5f960a
+
+Windows và Linux CPU chạy offline bằng tiny, nạp lại trên PC đạt. Gói không có dữ liệu học viên. Chi phí thực 0 đồng. Không có giá, tốc độ máy 24 GB hoặc token train để tính tiền. Xem RUNBOOK.md. testFix63 38/38. tiny63, win63, linuxFix63, manifest63, cost63, web63, show63 PASS. Ảnh Linux được build lại từ môi trường sạch. Quay về base đúng sau chuyển về PC. GPU NOT_RUN.
+
+## 6.4 · ứng viên PC · từ bd2236b
+
+Khóa dev ở digest a34d868a9b4832443c99dc065c2279b672eb4844f096aeb9f78a9e55e3c8d4c3. FTS5, ngoại tuyến, cờ FL tắt, PYTHONHASHSEED 0, Edge 1 worker. Giữ nguyên tiêu chí Hit@1 ≥ 85%, Hit@3 ≥ 92%, MRR@5 ≥ 0,90 và replay không đổi. Chưa mở held. units64 54/54 và unitsFinal64 6/6. checkBefore64 mã 2. scale64 thành công 62.500 dòng kỹ thuật. generalDev64 Hit@1 và Hit@3 150/150, MRR 1. flDev64 149/150 cả hai, MRR 0,9933. Replay khớp. web64 54/54, show64, launcher64 PASS. currentPanel64 0/35 và 0/24. pilot64 và tally64 0/12.
+
+## 6.4 · kiểm định kín ở a2089c7 · từ a2089c7
+
+SOFTWARE_PC và SCALE_VERIFIED PASS ở a2089c7. RETRIEVAL FAIL. Giữ beta ngoại tuyến. Không thay mã truy xuất, nội dung hay ngưỡng theo kết quả kín. Sửa riêng phần tổng hợp. full64 2.860/2.860, hai cảnh báo Starlette và Altair. pc64 Edge 159/159. clean64 126,64 giây. finalGeneral64 Hit@1 128/150, Hit@3 140/150, MRR@5 0,8911. finalFl64 126/150, 139/150, 0,8811. Không lệch replay. Cả hai trượt MRR, FL còn trượt Hit@1. fixReport64 12/12.
+
+## 6.4 · bàn giao beta PC ngày 23-12-2026 · từ b226611
+
+SOFTWARE_PC, SCALE_VERIFIED PASS. RETRIEVAL FAIL. DATA_50000_READY, TRAINER_READY, RENTAL_PACKAGE_READY, TECHNICALLY_READY BLOCKED. MODEL_ACCEPTED NOT_RUN. SPEND_AUTHORIZED false. 0 đồng. Xem SUMMARY.md và GPU-READINESS.md. Giữ ngoại tuyến, chưa xuất bản. b226611 full64 2.861/2.861, web64 54/54 và lint, typecheck, build PASS. pc64 Edge 159/159, controls64 riêng 1/1. clean64, launcher64, show64, scale64, generalDev64 và flDev64 PASS. Kiểm kín chỉ một lần mỗi bộ ở a2089c7. reportFix64 4B ghi báo cáo thành công. blocked64 8B mã con 2 vì chưa đủ điều kiện. Đã kiểm đúng tên model, kiểm tra trọng số và bằng chứng Linux trên cả hai.
+
+## 6.4.1 · phủ định và kiểm kê · từ 611ce51
+
+Bắt đầu từ 611ce51. Kiểm khóa BEGIN IMMEDIATE, PRAGMA integrity_check ok, backup7, restore7, checkRestored7, check7 khớp generation 3 và digest v6. inventory7 500 bản thảo, 318 thiếu thể loại, 1 tác giả, 0 đủ quyền. before7 ở 6.1 trả 2, 6.4 ghi được báo cáo. Thu thập bản MIDI GMD đã cách ly, xem SOURCES.md. green641 181/181. web641 lint, typecheck, 54 unit và build qua. show641 preview và pc641 10/10 Edge. Tệp trong .local-grading/road40/6.4.1. Kiểm WAV dưới 2 sample và thời lượng MIDI dưới 20 micro giây, không có đuôi ngoài ô.
+
+## 6.5 · Sửa lệnh nhiều lượt · từ d81c899
+
+Đã thêm hoàn tác một bước trong phiên, định danh bản nhạc trên clip và giữ lệnh cấm khi đổi giọng, tempo hoặc xin nghe. Chưa suy rộng ra người học thật. guard65/final65 316 qua, web65 54 unit, show65 app, pc65 12/12 gồm tải lại, hủy muộn và hai tab. bench65 hai chế độ đều đúng 120/120 chuỗi, 372/372 lượt, hỏi lại 30/30, không phát sai hay sửa sai. p50 23 ms, p95 29 ms. 20 cấu trúc × 6 nền, 60 chuẩn và 60 đối chứng. Không gọi model kể cả khi có qwen2.5:0.5b.
+
+## 6.6 · Chín bài phối · từ 473736e
+
+Dùng chung score cho MIDI và WAV, tách lớp, lặp ô và hướng dẫn trong FL Studio. Xem AUDIO.md. green66 177 qua, web66 lint/typecheck/54 unit/build, show66 chạy app, pc66 7/7. Đã xem ảnh Modern Pop. Đánh giá chuyên môn còn BLOCKED.
+
+## 6.7 · Tìm nguồn và hỏi lại · từ 6e2cb65
+
+Đạt ngưỡng bộ mở. Kiểm 510 mục catalog và 1 metadata MIDI, 501 khớp, 3 BLOCKED, 3 EMPTY, 2 STALE, 1 MISSING. Không cấp quyền mới. regress67 54 qua, web67 54 unit/build, show67 app, pc67 13/13. open67 MRR 1 và 0,9933. rank67 0,93519, từ chối 15/15. Xem RETRIEVAL.md.
+
+## 6.8 · Nộp lại bài 8 ô · từ 1e5d3bf
+
+Đo đúng nốt clap ô 3 phách 2 trễ 48→12 tick, 50→12,5 ms, giảm 37,5 ms. Lưu riêng số đo sau đồng ý. Có nghe A/B, xóa, bài áp dụng và kiểm WAV. test68 4/4, regress68 152 qua, web68 54 unit/build, show68 app, pc68 3/3 Pop R&B, Trap, Modern Pop gồm gửi hỏng, tải lại và xóa. Xem ảnh clap.png. Pilot 0/12.
+
+## 6.9 · Kho và kiểm tải · từ ef1a045
+
+897 metadata đo thật, 0 mẫu train mới. Đã sao lưu và khôi phục kho v4. 500 chờ duyệt. Xem DATA-STATUS.md. measure69 5, greenLoad69 1, guard69 22 và verify69 12 qua, web69 54 unit, show69 app. load69 cả 4 cỡ tới 62500 qua. forms69 60 đề cương.
+
+## 7.0 · Ứng viên PC · từ ee2e5c3
+
+Định danh bản dựng và log, chặn dùng lại bài kín cho cùng digest. Bổ sung thử khởi động lại và xung đột cổng. Tách gói thư viện frontend, sửa nhãn cũ. guard70 65 qua, webRC lint/typecheck/54 unit/build/diff, showRC app Edge headless. Chưa dùng bài kín.
+
+## 7.0 · Sửa hồi quy trước khóa · từ 5366846
+
+Tách câu hỏi nốt lướt khỏi lệnh đổi giọng. Báo cả vị trí clap khác xấu đi và lỗi sai định dạng riêng. Kiểm thử khởi động lại backend bằng thư viện cô lập. fixContext70 163/163, pcContext70 7/7, restartClap70 3/3. Giữ cảnh báo thư viện Starlette và Streamlit trong log.
+
+## 7.0 · Phân biệt nguồn và phiên bản · từ 64a07cc
+
+Tách ngày và phiên bản tài liệu khỏi nhãn mô tả căn cứ. Chỉ đúng ô bản A khi thiếu WAV cá nhân. full70 213244-31e3ad 3074 qua, web70 54 qua. Sau sửa sources70 40/40, webSources70 lint/typecheck/54 unit/build/diff, edgeSources70 thành công.
+
+## 7.0 · Bàn giao beta PC 23/12/2026 · từ 0b09abd
+
+Ứng viên 0b09abd được khóa. SOFTWARE_PC, DIALOGUE, STYLE_AUDIO, TEACHING_FLOW qua kỹ thuật. RETRIEVAL FAIL. Chưa nghiệm thu chuyên môn, học viên, kho 50K, trainer hoặc gói thuê. SPEND_AUTHORIZED=false, DO_NOT_RENT. Xem docs/coach-roadmap/v7/SUMMARY.md. full70 3074/3074, web70 54/54, pc70 172/172, controls70 1/1 riêng, clean70 và launcher70 qua. Dev MRR@5 1,0000 và 0,9933. Bộ mở bổ sung 0,93519. Kín 0,8911 và 0,8811. current69 chặn 0/50000. 0 đồng.
+
+## 7.0.1 · Đo trước sửa · từ 8b1b27f
+
+8b1b27f, v4 khớp 4edfd16141fdaedf8808e019d9fff75c980c36faa979de8e9cc2ec03f881cb93 sau BEGIN IMMEDIATE, backup8, restore8, check8. queue8 có 500 phiếu chờ, một nhóm, 0 train/dev/test. pre8data mã con 2, pre8dialog 120/120 offline, pre8rag 125/135, 127/135, MRR 0,93519. Ollama 0.40.25, live4b hai lượt thật, 3034065140 byte, VRAM 0. red701 16 lỗi trước sửa.
+
+## 7.0.1 · Sửa lỗi đã tái hiện · từ 8b1b27f
+
+Đã tách lượt nghe tạm khỏi phiên bản đã lưu, sửa phủ định, phép lịch sự, thay đổi nhiều bước, nhãn hợp âm và duyệt các nốt clap xấu đi. Kiểm nhãn sau chuyển A/B bổ sung ở 7.4. red701 16 lỗi, edgeRed701 12 lỗi trước sửa. guard701 PASS 247 (gồm chặn 49998/1/1). web701 PASS 54, show701 PASS, pc701 PASS 29/29 Edge. first action đợi tải và cập nhật React trước khi kiểm link, 5/5 lần chạy riêng qua. Chưa xác định nguyên nhân hai lỗi lịch sử.
+
+## 7.1 · Bài học có nguồn · từ 510acc0
+
+AI mặc định tắt. Khi bật, giao diện dùng CPU mặc định, hiển thị trường được áp dụng và lỗi ngoại tuyến. red71 lỗi → guard71 23 PASS. web71 lỗi TypeScript trường tùy chọn → web71b PASS, show71b, pc71b, cold71, warm71, fallback71 PASS. Suy luận bài D9 trên UI 2/2 áp dụng.
+
+## 7.2 · Ý định và ngữ cảnh · từ 74bf6d4
+
+Mở rộng hợp đồng bước có revision, chỉ cho model đề xuất nghe lại hoặc giải thích trong phạm vi vòng hiện tại. Sửa lệnh gián tiếp, giữ bản trước, nghe riêng lớp và hoàn tác. Bộ tự soạn 40 họ × 3 bối cảnh, chưa kiểm độc lập. red72 lỗi kiểu unit, unit72 48/120. modes72 4b1c7a đạt 120/120 và 372/372 mỗi chế độ tắt, lỗi và Qwen. Lượt thật 12/12 áp dụng, 339 quy tắc, 21 hỏi lại. Không cải thiện hay làm sai thêm so với tắt. dialog72 giữ 120/120. guard72 263 PASS, web72, show72, pc72 2, real72 1 PASS.
+
+## 7.3 · Tìm nguồn · từ 0d1b2d6
+
+FTS5 đạt ngưỡng bộ mở. Phiếu claims73 609 trường và panel73b 35 bài, 24 câu FL chưa ký. Chưa kiểm định kín. guard73 71 PASS, web73, show73, pc73 PASS. dev73 1/0,9933 MRR, old73 0,96481, rag73 0,97386. panel73 thiếu catalog, đã tạo lại với catalog,probe. rank73 thiếu môi trường ONNX, dense73 chạy thật CPU và không tăng độ đúng.
+
+## 7.4 · Chín bài nghe · từ 9baca11
+
+Câu hỏi từ vùng thay đổi, lời giải sau lựa chọn và chặn lộ MIDI khi nghe mù. Kiểm hiển thị C, C7 rồi D7 sau đổi giọng. Thẩm định âm nhạc bởi giáo viên BLOCKED. red74 thiếu lời giải và sai biên do dùng độ dài PCM làm tròn thay vì thời gian MIDI. redEdge74 lộ hai link. music74 95 PASS gồm 45 cấu hình. web74, show74, pc74 7 PASS, đã xem ảnh guided.
+
+## 7.5 · Ba bài nộp MIDI · từ 92c35ea
+
+Trang Làm bài có ba rubric theo mục tiêu. Dùng mẫu có sẵn, đọc tệp và nghe từng ô. Chưa kiểm FL reimport. Chỉ so đúng bốn ô và kênh của bài. Chưa nhận dạng 808 từ âm thanh. red75 thiếu module → pairs75 31 PASS. guard75 44 PASS. web75b, show75b PASS. pc75 trùng React key, pc75b ba clap PASS, ba bài mới trượt do chọn nhầm hai nút Dừng. pc75c 3 PASS sau giới hạn vùng chọn.
+
+## 7.6 · Hỏi lại và chấm qua lần nộp · từ fe626c4
+
+Edge dùng Qwen 4B CPU cho ba mục tiêu. Phản hồi chọn ID đo và thao tác nghe, ghép số từ server. Tự chọn lưu lịch ôn tối đa 12 lượt trên cùng trình duyệt. Không dùng train, không XP. Hiệu quả học BLOCKED. red76 thiếu feedback → guard76 50 PASS. web76, show76, pc76 3 PASS, live76 0a0c04 3 PASS. Hai lượt mỗi bài, 6/6 áp dụng. Sau khi rút gọn bảng số liệu, web76b, show76b và pc76b 3 PASS.
+
+## 7.7 · Sàng lọc lô đầu · từ 508d026
+
+Train/dev/test 0/0/0. Cả 500 bản thiếu quyền, owner, teacher. Một nhóm, thiếu ít nhất hai nhóm mỗi task. Tạo desk77b, phiếu mở lại và research77, không nhập lại GMD. guard77 16 PASS, web77, show77, pc77 PASS. research77 897 train, 896 tệp duy nhất, 3 phiếu đo. audit77 mã con 2 do cổng dữ liệu BLOCKED.
+
+## 7.8 · Cổng snapshot và tải · từ 9bc4464
+
+Chặn lệch phiên bản, số lượng, ID trùng, sai split hoặc hết hạn khi ghi và đọc. Dữ liệu thật 0/0/0. Không huấn luyện, không chi phí. scale78 3333c7 1k/10k/50k/62,5k PASS, nhập lại 0 ghi, restore được. guard78 45/46 do bộ đọc cũ, guard78c 46 PASS sau sửa. guard78b khởi động cả bộ ngoài dự kiến, theo dõi riêng. web78, show78 và pc78 PASS. project78 kiểm tokenizer 126 bản nháp, 0 lỗi ở 1024, 0 được duyệt. dry78 mã 2 BLOCKED.
+
+## 7.9–8.0 · Đang chạy · từ 2a22be0
+
+Đã khóa 60 ca theo digest 8ff1c2c4, đầu ra 4 chế độ tách biệt. Nhánh feature/daw-learning-8-teacher-pc. Chưa chốt phiên bản kiểm định. red80 thiếu module, receipts80 20 PASS. guard78b ngoài dự kiến vẫn đang chạy toàn bộ Python. Đợi tiến trình kết thúc trước contrast79. Không đánh giá kín trong giai đoạn chuẩn bị.
+
+## 7.9 · Khóa đề trước suy luận · từ 2a22be0
+
+Khóa 8ff1c2c4 gồm 20 intent, 20 bài giảng, 20 bài đo. A ngoại tuyến, B 0,5B, C 4B, D lỗi tách riêng. Chấm mù và hiệu quả học viên chờ người độc lập. guard79 23 PASS. web79 và web79b PASS. show79b, pc79b 3 PASS, xác nhận đúng viewport và zoom. Danh sách PC 192 ca nếu có cả hai WAV xuất FL riêng.
+
+## 8.0 · Ứng viên beta · từ b2d0143
+
+Đối chứng ade79a 240 lượt. B dùng 44/52, C dùng 50/52, 0 sửa đúng thêm, 0 làm sai thêm. Giữ ngoại tuyến mặc định. Tách khóa theo catalog và thuật toán, kiểm biên nhận theo ứng viên. guard78b 3214 PASS, 2 cảnh báo thư viện. receipts80 20 PASS. verify_traces kiểm đúng 240 lượt. Danh sách Edge 192 với hai tệp FL. Chưa chốt bộ kín.
+
+## 8.0 · Hồi quy mở · từ 1a53f94
+
+Giữ commit ứng viên 1a53f94. Không sửa code trong khi các lượt kiểm định đang chạy. web80, show80, launcher80, open80, rank80, more80, dialog80, chains80 và scale80 đã xác thực biên nhận. Hai bộ hội thoại 120/120 mỗi bộ. full80 đang chạy.
+
+## 8.0 · Sửa hồi quy nghe mù · từ 1a53f94
+
+Phát hiện lời nhắc phía trên hiển thị mốc 20/70 ms khi giấu đáp án. Thay bằng hướng dẫn trung tính trong toàn bộ lượt nghe mù. Không sửa test hay tăng timeout. 1a53f94 full80 3226 PASS, pc80 191 PASS 1 FAIL trong 19,3 phút. webfix80, showfix80 và pcfix80 3 PASS sau sửa.
+
+## 8.0 · Ứng viên c845f42 · từ c845f42
+
+Kiểm lại toàn bộ bằng thư mục thử mới sau khi sửa lỗi che mốc nghe. web80 36de3c, show80 af9993, launcher80 2744ed, open80 bee5bf, rank80 f9731f, more80 9f5de8, dialog80 da57b8, chains80 9d24bd và scale80 b253a2 mã 0.
+
+## 8.0 beta · Chốt c845f42 · từ c845f42
+
+7 PASS, 1 FAIL truy xuất kín, 7 BLOCKED. Train/dev/test 0/0/0, 500 chờ, không thuê GPU, 0 đồng. Đã lưu bảng kiểm và khóa. Không phát hành chính thức. full80 3226 PASS, unit 54, pc80 192, clean80 PASS. model80 94/104 áp dụng. live80 5 PASS với 8/8 lượt áp dụng, fallback80 PASS. Kín 0,8911 chung và 0,8811 FL. report80 a4c74d mã con 2. Xem READINESS và QA-REPORT.
+
+## Tự làm nhạc · 1f903f6
+
+Kiểm kê trong docs/zero/BASE.md. Baseline zero/base đạt 60 ca Python. 65 kỹ năng vẫn dùng ID cũ. Tiếp theo Z01.08, P02.06, A01.10.
+
+Tự làm nhạc · A/B/C. api/selfstudy.py, coach/self*.tsv và SelfStudy.tsx. webFirst đạt lint, typecheck, unit, build, diff và showFirst. Edge pcFirst sai bộ chọn Quyết định, sửa rồi pcLook qua 3/3 kể cả restart, đổi đề và tệp hỏng. Hai lỗi timing và lời giải đều tái hiện ở red2. Kế tiếp ghép nhát và kiểm lại lời giải theo ô.
+
+zero/groove qua 58 ca Python gồm hai hồi quy red2, webSecond và showSecond đạt, pcSecond 6/6. Đã thêm ghép một-một, đếm có dấu, ô và revision, so bass tám ô. Cần thêm thử phản hồi muộn và hủy. Kế tiếp Z01–Z02.
+
+Tự làm nhạc · level0 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 22 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · F01F02 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 42 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · F03F05 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 72 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · P01P03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 101 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+pcBasics mở bằng bàn phím 72/72 gồm Z01–F05 và B/C. Đã loại dòng trắng khỏi số đếm ở các mốc dữ liệu trước. Đưa mục tiêu lên trước biểu mẫu và ẩn thanh lưu khi chưa mở sổ.
+
+Tự làm nhạc · P04P07 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 141 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I01I03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 171 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I04I06 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 201 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · I07I08 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 221 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A01A03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 250 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A04A06 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 280 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · A07A08 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 300 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · R01R03 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 330 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+Tự làm nhạc · R04R05 · coach/selfstudy.tsv. Kiểm danh mục và API trên thư viện tạm đạt. 350 bài có trong dữ liệu, số mở thực trên Edge xem docs/zero/STATUS.md.
+
+pcIndie 221, pcAdv 300, pcAllUnits 350/350 tiêu đề và mục tiêu mở từ mục lục trên Edge bằng bàn phím. Không kết luận về thao tác FL hoặc kết quả đào tạo. Đã cập nhật docs/zero/STATUS.md.
+
+webWork qua 54 Vitest, lint, typecheck và build. pcWork qua 8/8 gồm 350 bài và ABX. transfer trượt do bộ chặn mạng chặn ống nội bộ Windows, transfer2 qua 79/79 sau khi bật chặn ngay trước yêu cầu. Lưu mức gợi ý tại thời điểm mở, hỗ trợ luyện lại nhiều đề và lịch 48h. Kế tiếp kiểm gói EP, lịch, hủy thao tác và phản hồi chậm.
+
+pcDeliver 11/11 đạt gồm chuyển đề, lịch sử, mất mạng, phản hồi muộn, EP. pcSaved phát hiện ca kiểm danh sách đọc trước lúc trang mở và lỗi đọc bộ đệm Edge. Sửa kiểm bằng chờ 15 mục và so UI với API WAV riêng. Thêm câu hỏi, phép thử và phân loại 5 dạng luyện theo 35 học phần, sao lưu lịch ôn trình duyệt, nghe đổi A/B ở cùng mốc.
+
+fullPython qua 3245 ca trong 593,60 giây, hai cảnh báo thư viện. Sau khi bổ sung dạng luyện, fiveModes qua 79 ca và kiểm khớp api.contracts. pcSaved qua 29/33, hai ca đo/thể loại và hai ca yêu cầu nút sao lưu mới khi bundle chưa có. pcCourse đã qua hai ca đầu sau sửa. Tiếp theo kiểm lịch và zoom trên cùng bản build.
+
+pcCourse qua 14/14 gồm hai WAV từ FL, ABX và phục hồi lịch ôn. pcLinks qua 2/2, mở đủ 65 kỹ năng cũ và 42 đề. finalChecks qua 93/93 ca Python. Đã bổ sung docs/zero/GUIDE.md, STATUS.md, TRIAL.md và phần chạy trong README. Đang kiểm lại trên bản build thống nhất.
+
+Zero to Pro · 24/12/2026 · pcFinal qua 35/35 trên Edge headless một worker, mở đủ 350 bài và chụp bài cuối 35 học phần. Đã kiểm ảnh Z01.08 ở zoom 125%, mục tiêu và yêu cầu nghe nằm trước phần mở sổ. waveRed tái hiện lỗi WAVEX, đã sửa định dạng và chặn quá 300 giây. waveChecks qua 94/94 và pcWave qua 5/5 gồm hai WAV xuất từ FL Studio. Đã kiểm kỹ thuật, còn nghiệm thu thao tác MIDI trong DAW, thẩm định giáo trình và thử học viên theo docs/zero/TRIAL.md. Chưa đánh giá hiệu quả học tập.
+
+## 9.1 · Tự học chuyên sâu · 870bbbff
+
+Đã chụp 350 ID và các đích cũ trong docs/zero/9.1/baseline.tsv. before91 qua 75/75, beforeEdge91 qua 9/9 gồm mở 350 trang v1 bằng bàn phím. Kiểm danh sách cố định qua, kiểm nội dung riêng Z01.08 trượt vì chưa có nguồn bài 9.1. Bài chuẩn F04.02 nối F04.01. Không sửa học liệu v1.
+
+Z01.08 · first91 25/25 ca Python, sau đó test_depth91 5/5 gồm sổ cũ và khôi phục. firstWeb91 lint, typecheck, 59 Vitest và build qua. firstUI91 trượt vì aside kế thừa vị trí thanh bên che Lưu tự kiểm. Đổi sang div, build lại, fixedUI91 qua luồng Z01.08 trên Edge, xem ảnh 1366 × 768. Cần đồng bộ thời lượng ở mục lục và bỏ nhắc thiết bị trùng. Chưa kiểm thực hành trong DAW.
+
+9.1 · F04.02, P02.06, I08.10, A06.05 đã viết bản đầu. Lệnh trio91 hỏng do ký tự phân luồng của Windows trong bộ lọc, trials91 qua 5/5 Edge khi dùng lớp ký tự, gồm bản nháp Z01.08, F04.02, P02.06 và hai lượt nộp WAV. test_depth91 qua 9/9 ở mốc năm bài. Tiếp theo kiểm portfolio, A01.10 và luồng trọn của bảy ID.
+
+9.1 · standardWeb91 qua lint, typecheck, 59 Vitest và build. standards91 qua 16/17, mọi bài chuẩn mở và phục hồi nháp. Ca I08.10 trượt vì nhãn mốc khớp 6 trường. Chọn nhãn chính xác của bài, kiểm lại trên thư viện tạm. Python test_depth91 qua 14/14, gồm chặn kết nối từ backend, ID, trùng, quy tắc nộp và phiên bản. Đã cập nhật phiếu thử, chưa có người tham gia.
+
+standardFix91 qua 17/17 Edge trên Windows, một worker headless không GPU, gồm hai WAV có sẵn từ FL Studio. Bảy ID đã kiểm từ bài giảng, lưu mở lại tới nộp và tự kiểm. Đã xem ảnh A06.05. Kiểm thao tác DAW và học viên vẫn để trống. Đang làm Z01.
+
+Z01 · Đọc lại mười đề độc lập và kiểm trùng. test_depth91 qua 23/23, build qua. moduleZ0191 qua 13/13 ca Edge gồm mở lại cả mười bài, nộp Z01.02 không WAV, Z01.08 có WAV và Z01.10 bàn giao. Xem ảnh Z01.02 ở 1366 × 768. Sổ, lịch và hồ sơ dựa trên dữ liệu thử. Còn 334 ID chưa biên soạn lại, kế tiếp Z02.01–10.
+
+Z02 · Đã rà riêng 10 đề, bổ sung nhánh không thiết bị, phân biệt đầu lệnh, đuôi và điểm nghe. backendZ0291 127/127, webZ0291 qua lint, typecheck, 59 Vitest và build. moduleZ0291 qua 12/12 Edge gồm 10 nháp và 2 luồng nộp WAV. Đã sửa cấu hình package sau cảnh báo setuptools, tools.pack91 so đủ 26 JSON và các bảng. pySuite91 chạy từ trạng thái 26 bài. Tiếp theo F01.01–10. Dữ liệu thực hành ngoài FL và đánh giá học viên để trống.
+
+F01.01–07 đang biên soạn. Lỗi 409 khi phát lại v1 vào sổ rỗng đã tái hiện riêng qua test_restore_without_promoting. Đường lưu hiện hành chỉ cho tiếp tục lượt v1 đã có, công cụ khôi phục có thể phát lại lịch sử. 57/57 ca selfstudy và depth91 qua. pySuite91 trước đó có 3.281 qua, 1 trượt stale trong test_model71 do DAW_DISABLE_LOCAL_MODEL=1 bỏ qua client thử xóa nguồn. Bỏ biến riêng trong ca kiểm có client cô lập, không bật model thật.
+
+F01.01–10 · Đã rà 10 đề gồm chia đôi và ba, lặp, độ trôi, gõ trước và sau sửa. backF0191 qua 145/145, moduleF0191 qua 12/12 Edge gồm nộp F01.07 và F01.10 rồi khởi động lại, ôn 48 giờ và một tuần. pyRepair91 chạy lại bộ đầy đủ sau sửa stale. Kế tiếp F02.01–10. Thay đổi hiển thị bước ở Hôm nay cần kiểm lại trên bundle mới.
+
+F02.01–10 · Đọc lại 10 đề về cao độ tương đối, nhãn MIDI và nốt trụ. moduleF0291 12/12 Edge, backF0291 155/155, webF0291 qua lint, typecheck, 59 Vitest, build, diff. tools.pack91 xác nhận 46 JSON. Bộ pyRepair91 từ mốc 36 ID qua 3293 ca, 2 cảnh báo, chưa gồm nhóm F02. Tiến độ docs/zero/9.1/progress.tsv ghi 46 bài mở và 15 bài kiểm luồng. Kế tiếp F03.01.
+
+F03 · Đã rà 10 đề nối bè, nghe riêng bass, vị trí câu đáp, phân biệt ảnh hưởng của nền với độ dài và xuất vòng 3. backF0391 qua 165 ca, tools.pack91 đủ 56 tệp. moduleF0391 qua 12/12 Edge gồm F03.03 và F03.10 trọn luồng, đã xem ảnh 1366 × 768. course46pc qua 92/92 từ mốc trước F03, gồm phóng 125/150%, phục hồi và hai WAV FL có sẵn. Công cụ tổng hợp từng đọc nhầm chữ failed trong tên ca thành lỗi. Đã kiểm mã thoát, tổng kết, số ca và SHA-256 thay cho dò từ rời, verifyF0391 65/65. Tiến độ 56 ID mở lại, 17 kiểm luồng, chưa xác nhận DAW hoặc học viên. Tiếp theo F04.01, giữ F04.02, làm F04.03–10.
+
+F04 · 10/10 ID đã mở bằng Edge, giữ nguyên bài chuẩn F04.02. Đã rà 10 đề về đầu, độ dài, lực, lưới và quan hệ giữa các lớp. backF0491 175/175, tools.pack91 đủ 65 tệp, moduleF0491 13/13 gồm nộp F04.02, F04.08 không tệp và F04.10 có WAV. Đã xem ảnh F04.08. Tổng 65 ID mở lại, 19 kiểm luồng riêng. Kế tiếp F05.01–10, chú ý cặp WAV của F05.08 và hồ sơ năm vòng F05.10.
+
+F05.01–07 · Phát hiện khi nộp lượt cũ v1 cho bài nay buộc WAV, máy chủ lấy điều kiện mới và trả 422 dù v1 từng cho nộp không tệp. legacyWavRed91 đã trượt đúng kiểm này. Tách hợp đồng gốc ba ID khỏi dữ liệu 9.1 và chạy lại legacyWavFix91 trên 350 ID, tổng 102 ca qua, 1 cảnh báo. webF0591 qua lint, typecheck, 59 ca Vitest, build, diff sau sửa nhãn WAV cặp. Tiếp tục F05.08–10 rồi kiểm cả nhóm.
+
+F05 · Đã đọc lại 10 đề, sửa rõ đầu vào cần kênh đối chứng ở F05.03 và đề xuất phát từ dự án trống ở F05.10. backF0591 qua 186/186, đóng gói build_py đủ 75 JSON và ba bảng, moduleF0591 qua 13/13 Edge gồm F05.03 không tệp, F05.08 cặp WAV và F05.10 WAV cùng năm mã dự án. Đã xem ảnh F05.10 1366 × 768. Mốc 75 ID mở lại, 22 ID trọn luồng, chưa xác nhận DAW. Chạy lại py75lessons91 và depth75pc trên mốc cố định. Tiếp P01.01.
+
+Đối chiếu mốc 75 ID cố định có cả bản sửa 409/422 · py75lessons91 qua 3.334 ca, 2 cảnh báo thư viện. depth75pc qua 103 ca Edge gồm 75 nháp, 22 luồng, kiểm 350 đích từ mục lục, WAV FL có sẵn và zoom 125/150%. Chữ ký bộ học liệu 51a6393f0725b738d614d2cbea46cc2c0abba30eba1c05e389d428957850e920. P01 soạn ở vùng tách tới khi hai bộ trên kết thúc.
+
+P01 · Đọc lại đủ 10 đề phân tích, đối chiếu phiếu nguồn, mốc năng lượng, giả thuyết về không gian, hai hướng thử và brief demo. backP0191 196/196, moduleP0191 12/12 Edge gồm kiểm trọn P01.07 và P01.10, xem ảnh 1366 × 768. webP0191 qua lint, typecheck, Vitest 59/59, build và diff. build_py có 85 JSON. Cập nhật docs/zero/9.1/progress.tsv bằng tools.depth91 depth75pc moduleP0191. 85/350 đã tích hợp, 24 ID có luồng đầy đủ, chưa xác minh trong DAW hoặc thẩm định độc lập. Kế tiếp P02.01, giữ chuẩn P02.06, kiểm hết học phần trước P03. Xem docs/zero/9.1/STATUS.md.
+
+P02 · Khớp mốc 85 đã kiểm, tiếp tục P02.07 sau ngắt, giữ nguyên chuẩn P02.06. Rà 10 đề về nhấn, cú ma, swing, chia ba, pocket, đuôi hat và lần đổi đoạn. backP0291 235/235, moduleP0291 13/13 Edge gồm trọn P02.05, P02.06 và P02.10, đã xem ảnh P02.10 ở 1366 × 768. build_py đủ 94 JSON. Bảng 350 ID có 94 tích hợp và 26 kiểm luồng. Tiếp P03.01–10.
+
+P03 · Rà 10 đề, từ dò phần thân đến vai hai đoạn. Ghi giới hạn Root note, Cut itself và loa mô phỏng. backP0391 245/245, moduleP0391 12/12 Edge gồm P03.07 và P03.10 toàn luồng. Xem ảnh P03.10 1366 × 768, build_py đủ 104 JSON. Tiến độ 104 tích hợp, 28 kiểm luồng. Kế P04.01–10. Kiểm thử tự động chưa xác nhận âm thanh trên loa hay nghe bằng người thật.
+
+P04 · Rà 10 đề, tách gõ, nhớ, kiểm lời và phần chỉ nghe đàn. paths94pc 22/22 cho P02, P03, Z01.08 và A06.05, kiểm bàn phím, liên kết nền, thiếu thiết bị và giữ chế độ học. P04.05, P04.07 và P04.10 đã kiểm nộp. backP0491 255/255, moduleP0491 13/13. Đã xem ảnh P04.10, build_py đủ 114 bài. 114 tích hợp, 31 kiểm luồng, 236 còn thiếu. Tiếp theo P05.01.
+
+P05 · Rà đủ 10 đề, kiểm đơn và ghép, mono, phạm vi dùng mẫu, thay nguồn và demo hai màu. Kiểm trọn P05.07 với hai WAV, P05.10 với một WAV. backP0591 265/265, moduleP0591 12/12. Đã xem ảnh P05.10, build_py đủ 124 bài. 124 tích hợp, 33 kiểm luồng, 226 còn thiếu. Tiếp theo P06.01.
+
+P06 · Rà 10 đề, làm rõ tắt chế độ lặp ở P06.01. P06.04 so cùng vùng, P06.05 so hai độ dài, P06.10 truy vòng và chọn demo, đã kiểm trọn ba luồng. webP0591 qua lint, typecheck, Vitest 59/59, build và diff tại mốc 124. backP0691 275/275, moduleP0691 13/13. Đã xem ảnh P06.10, build_py đủ 134 bài. 134 tích hợp, 36 kiểm luồng, 216 còn thiếu. Tiếp theo P07.01.
+
+P07 · Rà đủ 10 đề. Đã kiểm trọn P07.01 không WAV, P07.07 nguồn phản hồi, P07.08 so cặp, P07.10 nộp đại diện và điền năm hồ sơ QA. Cấp 2 đủ 70 bài tích hợp, 19 ID có kiểm trọn luồng. backP0791 285/285, moduleP0791 14/14. Đã xem ảnh P07.10, build_py đủ 144 bài. 144 tích hợp, 40 kiểm luồng, 206 còn thiếu. Tiếp theo I01.01.
+
+9.1 · Sau P07, inventory144red tái hiện lỗi xóa chứng cứ thủ công ở bảng tiến độ tạm. inventory144fix 178/178, một cảnh báo Starlette. tools.depth91 giữ ba cột theo ID và kiểm phiên bản, tệp, SHA-256 học liệu chuẩn hóa xuống dòng, dừng trước khi ghi nếu lệch. Tạo lại bảng 350 ID, 144 có học liệu, 40 luồng, chưa thêm xác nhận thủ công. Kiểu API và models.ts khớp.
+
+9.1 mốc 144 · py144lessons91 toàn bộ 3.404 qua, không trượt hoặc bỏ qua, hai cảnh báo. web144pc lint, typecheck, Vitest 59 qua, build và diff thành công. Mã nguồn 3e36b8582e1c46f2c88ecf362a6c283bf6916aa58bfe0361329b0ca4335ad902. depth144pc chạy riêng cùng mã. I01.01–10 đã soạn trong .local-grading/depth91-staging trong lúc giữ mốc 144 để kiểm tổng, chưa tính vào số tích hợp.
+
+Mốc 144 · py144lessons91 3.404/3.404, hai cảnh báo Starlette và Altair. web144pc lint, typecheck, Vitest 59/59, build và diff. depth144pc Edge 190/190 trên một worker, gồm mục lục 350 bài qua bàn phím, 144 bài sâu, 40 luồng, hai tệp từ FL và zoom 125%, 150%. Mã nguồn cả ba lượt 3e36b8582e1c46f2c88ecf362a6c283bf6916aa58bfe0361329b0ca4335ad902. Bảng chứng cứ thay các lượt gộp bằng depth144pc, không cộng dồn.
+
+I01 · Rà 10 đề, phân biệt âm chung với nốt treo, gốc với đáy, nhịp gõ với nhịp đổi hòa âm. Đã kiểm trọn ba luồng I01.05, I01.06 và I01.10. Ba bản đầu I02 đã soạn tách biệt, chưa tính vào tích hợp. backI0191 296/296, moduleI0191 13/13. Đã xem ảnh I01.10, build_py đủ 154 bài. 154 tích hợp, 43 kiểm luồng, 196 còn thiếu. Tiếp theo I02.01.
+
+9.1 · keys154pc 212/212 và hai cảnh báo thư viện. API cục bộ self/keys dùng bộ đọc MIDI cũ, tách số đo khỏi cửa sổ bốn phách, báo thiếu CC64 khác với 0 ms, giới hạn loại 0/1, PPQ, 512 KiB và 256 đầu nốt. Không trả tên track. Kiểm bằng sự kiện thử phi âm nhạc, chưa xác nhận bàn phím hay pedal tại máy.
+
+9.1 · webKeys154pc lint, typecheck, Vitest 59, build và diff qua cho giao diện đo tùy chọn. Lúc chuẩn bị ca Edge, nhập tiện ích kiểm thử test_audio ngoài pytest thiếu đường dẫn tests. Đã đặt đúng đường dẫn khi đọc mẫu sự kiện phi âm nhạc để kiểm I02.06. Cần chạy Edge sau khi tích hợp I02.
+
+I02 · Rà 10 đề. Đã kiểm trọn I02.05 và I02.10, đo CC64 ở I02.06 bằng sự kiện thử. keysPedal91 trượt vì mở bảng trước khi khôi phục xong, keysRestore91 qua sau khi đợi đúng dữ liệu, không tăng timeout. Chưa thử bàn phím hay pedal thật. backI0291 353/353, moduleI0291 12/12. Đã xem ảnh I02.10, build_py đủ 164 bài. 164 tích hợp, 45 kiểm luồng, 186 còn thiếu. Tiếp theo I03.01.
+
+I02 · keysI0291b Edge 13/13 thay lượt moduleI0291 trong bảng, có trọn I02.06. Đã xem lại ảnh sau sửa hiển thị tên tệp và vị trí nút ghi nốt, thử tệp lỗi và khôi phục số đo. keysWeb164b lint, typecheck, Vitest 59, build và diff qua. 164 bài tích hợp, 46 luồng. Kế I03.01.
+
+I03 · Đọc lại 10 đề. So cùng lời của phiên khúc hai, phân biệt đường chuyển vai với tên đoạn và yêu cầu hai bản trọn để rà câu chuyện. Kiểm trọn I03.05, I03.06 và I03.10. backI0391 363/363, moduleI0391 13/13. Đã xem ảnh I03.10, build_py đủ 174 bài. 174 tích hợp, 49 kiểm luồng, 176 còn thiếu. Tiếp theo I04.01.
+
+I04 · Đối chiếu hướng dẫn thu ngoài của Image-Line và mic của Shure, rà 10 đề. Đã kiểm luồng I04.01, I04.05 và I04.10 có nhánh thiếu thiết bị, không xác nhận thu giọng thật hay đặt mic. backI0491 373/373, moduleI0491 13/13. Đã xem ảnh I04.10, build_py đủ 184 bài. 184 tích hợp, 52 kiểm luồng, 166 còn thiếu. Tiếp theo I05.01.
+
+I05 · Rà 10 đề, kiểm đủ I05.03, .06 và .10. Đã xem bảng phổ Welch hai mốc, kiểm đổi WAV xóa dòng cũ và mốc ngoài tệp không xóa bảng. webI0591 lỗi thiếu tham số info khi chụp ảnh, sửa xong webI0591b qua lint, kiểu, 59 Vitest, build và diff. Kết quả đo trên tín hiệu kiểm thử không thay nghiệm thu học viên. backI0591 385/385, moduleI0591 13/13. Đã xem ảnh I05.10, build_py đủ 194 bài. 194 tích hợp, 55 kiểm luồng, 156 còn thiếu. Tiếp theo I06.01.
+
+I05 bổ sung · threeMarks91 không chạy do ký tự lọc trên Windows, threeMarks91b 6/7 phát hiện tràn ngang khi so ba mốc ở bản build cũ. Đã đổi sang xếp dọc, webMarks91 qua lint, kiểu, 59 ca, build và diff, threeMarks91c 7/7 gồm MIDI lỗi và so ba mốc. Ảnh cho thấy đơn vị giây bị xuống dòng, chuyển đơn vị lên tiêu đề để kiểm tiếp.
+
+I06 · Rà 10 đề, đối chiếu các trang COMP, đường gửi, delay và Automation Clip của Image-Line. Kiểm đủ I06.02, .05, .10. Kiểm lại tiêu đề bảng ba mốc tại I05.03 bằng webMarks91d và threeMarks91d 2/2, không còn tràn. backI0691 395/395, moduleI0691 13/13. Đã xem ảnh I06.10, build_py đủ 204 bài. 204 tích hợp, 58 kiểm luồng, 146 còn thiếu. Tiếp theo I07.01.
+
+I07 · Kiểm CSV phiên ABX cục bộ qua tests/test_blind91.py 4/4. abxTrial91 trượt 1/2 khi mở bảng trước lúc nháp phục hồi, đã đợi đúng nội dung rồi kiểm hiện và bỏ dòng. webBlind91b qua lint, kiểu, 59 Vitest, build, diff. abxTrial91b qua 2/2 ở I07.03. Chuỗi chọn A cố định chỉ kiểm phần mềm.
+
+I07 · Rà 10 đề, kiểm đủ I07.01, .03, .07, .10. Lượt đầu backI0791 trượt 2/409 do vòng P02.06 đọc thêm I07.03 rồi quay về P02.06. Nối I07.01 và .03 với kỹ năng F05, giữ P02.06. Đã thử CSV từ phiên tám lượt, kiểm mốc và mở nháp. backI0791b 409/409, moduleI0791b 14/14. Đã xem ảnh I07.10, build_py đủ 214 bài. 214 tích hợp, 62 kiểm luồng, 136 còn thiếu. Tiếp theo I08.01.
+
+I08 · Giữ bài chuẩn I08.10, rà đủ nhóm. Kiểm luồng I08.03, .05, .06, .09, .10. Đã tái hiện thiếu dữ liệu định dạng trước khi sửa, kiểm sổ cũ, WAV mono, stereo và đếm khung bằng 0. Đã xem ảnh I08.06. waveFormat91 qua lint, kiểu, 59 Vitest, build và diff. Chưa thử mở gói FLP thật. backI0891 419/419, moduleI0891 15/15. Đã xem ảnh I08.10, build_py đủ 223 bài. 223 tích hợp, 66 kiểm luồng, 127 còn thiếu. Tiếp theo A01.01.
+
+Kiểm xuyên cấp sau I08 · py223lessons91 qua 3498 ca với 2 cảnh báo. depth223pc qua 295 ca Edge một worker, gồm khôi phục nháp, tự kiểm, zoom và hai WAV đã có từ FL Studio. Không bỏ qua ca nào. 223 bài tích hợp, 66 kiểm luồng. Mã nguồn Edge db6f8891a5cad954effc2c79281f8898b4d1c4a7aba35f93804d61059e75b7be.
+
+A01 · Rà 10 đề tái hòa âm, bổ sung 9 bài và giữ bài chuẩn. A01.06 và .08 tự chọn hướng đệm, điểm nhường, có lý do đổi dạng riêng và giữ nhãn cũ trong sổ v1. webCreative91 qua lint, kiểu, unit, build và diff. backA0191 429/429, moduleA0191 14/14. Đã xem ảnh A01.10, build_py đủ 232 bài. 232 tích hợp, 69 kiểm luồng, 118 còn thiếu. Tiếp theo A02.01.
+
+A02 · Rà hai đường chuyển và bản giữ tông. Từ ảnh phát hiện chỉ dẫn cũ hai phương án, sửa mục tiêu và tự kiểm, bảo toàn sổ v1. Kiểm lại đủ ba WAV, tệp trùng, cờ thiếu và bằng chứng vùng hát. webObjective91 qua đủ 5 bước. backA0291b 440/440, moduleA0291b 14/14. Đã xem ảnh A02.10, build_py đủ 242 bài. 242 tích hợp, 73 kiểm luồng, 108 còn thiếu. Tiếp theo A03.01.
+
+A03 · Rà 10 đề groove, phép tính nhóm ba qua ô tám đơn vị, đổi tick sang ms, dấu chung và ba cảm giác qua ba cảnh. Gắn bảng MIDI tự chọn cho .01, .03, .08. Kiểm trọn .01, .02, .05, .07, .08, .10. backA0391 450/450, moduleA0391 16/16. Đã xem ảnh A03.10, build_py đủ 252 bài. 252 tích hợp, 79 kiểm luồng, 98 còn thiếu. Tiếp theo A04.01.
+
+A04 · Rà 10 đề thiết kế âm thanh, kiểm thử riêng .02, .03, .04, .06, .07, .08, .10. Đối chiếu Mixer, đường xuất và WaveShaper. Gắn bảng phổ cho .04, .06, tách kiểm pha bằng tai khỏi số đo năng lượng dải. backA0491 460/460, moduleA0491 17/17. Đã xem ảnh A04.10, build_py đủ 262 bài. 262 tích hợp, 86 kiểm luồng, 88 còn thiếu. Tiếp theo A05.01.
+
+A05 · Rà 10 đề từ chỉ đạo tới sản phẩm cho lead, kiểm trọn .01, .02, .04, .05, .06, .08, .10. Tách thanh điệu, ngữ điệu và chuyển âm tiết, ghi hạn chế khi dùng tiếng thay. Bảng MIDI .04 và phổ .06, .07 tùy chọn. backA0591 470/470, moduleA0591 17/17. Đã xem ảnh A05.10, build_py đủ 272 bài. 272 tích hợp, 93 kiểm luồng, 78 còn thiếu. Tiếp theo A06.01.
+
+A06 · Giữ đúng bài chuẩn .05, rà đủ 10 đề. Kiểm .06 bằng tín hiệu cùng và đảo cực, mức −12 dB, nhớ mốc, trả gốc, từ mono sang stereo. Ảnh .06 đã hiện tên tệp trong phiên. webPicker91 qua lint, kiểu, 64 Vitest, build và diff. Đề .10 so ba cách sửa với gốc. backA0691 479/479, moduleA0691 17/17. Đã xem ảnh A06.10, build_py đủ 281 bài. 281 tích hợp, 99 kiểm luồng, 69 còn thiếu. Tiếp theo A07.01.
+
+Bảng Độ lớn và đỉnh · levels91 qua 297 ca Python với một cảnh báo, lint, typecheck, 64 Vitest, build và diff. Dùng cùng vùng cho RMS, đỉnh, LUFS, crest và nội suy 4×. Chưa xác minh máy đo dBTP. Đang biên soạn A07 và chuẩn bị thử Edge trên WAV có sẵn.
+
+A07 · Lượt backA0791 trượt 1/490 do chuyển bài tìm lỗi duy nhất sang sáng tạo. Giữ A07.09 tìm lỗi, viết lại đề mở A07.05 và kiểm đủ năm dạng. Bảng đo phân biệt đoạn với cả tệp, nội suy 4× chưa xác minh dBTP. Kiểm tám luồng gồm lưu số đo và phục hồi. backA0791b 490/490, moduleA0791b 18/18. Đã xem ảnh A07.10, build_py đủ 291 bài. 291 tích hợp, 107 kiểm luồng, 59 còn thiếu. Tiếp theo A08.01.
+
+A08 · Sửa điều kiện tự kiểm bản lưu có trường tùy chọn rỗng, thêm hai hướng từng sản phẩm cấp 4. Ca hồi quy bản lưu đỏ trước sửa. webBriefs91 qua lint, kiểu, 65/65 Vitest, build và diff. Chờ thử API và khởi động lại A08.10 cùng nhóm.
+
+A08 · Rà 10 đề đổi phong cách, nghe chéo và bảo vệ câu. Hồ sơ ba dự án có hai hướng riêng mỗi đề, chặn hướng trùng, lưu rồi mở sau restart. Cấp 4 đạt 24/80 đề tự sáng tạo. backA0891 501/501, moduleA0891 16/16. Đã xem ảnh A08.10, build_py đủ 301 bài. 301 tích hợp, 113 kiểm luồng, 49 còn thiếu. Tiếp theo R01.01.
+
+R01 · Rà 10 đề nhận brief, thời gian thực, nguồn, câu cần hỏi và kiểm hai hướng. Cả 10 ID qua luồng nộp, kiểm và mở lại. backR0191 511/511, moduleR0191 20/20. Đã xem ảnh R01.10, build_py đủ 311 bài. 311 tích hợp, 123 kiểm luồng, 39 còn thiếu. Tiếp theo R02.01.
+
+R02 · Chọn hình thức tham gia mỗi lượt, phân biệt tự làm, mô phỏng và có người khác theo tự khai. webParticipants91 qua lint, kiểm kiểu, Vitest 65/65, build và diff. Còn kiểm luồng thực tế cùng 10 bài R02.
+
+R02 · Rà 10 đề làm việc với nghệ sĩ, sửa thiếu dạng biến đổi ở R02.08, thiết kế hai đường nghe ở R02.03. Ghi hình thức tham gia từng lượt và thử không tự dùng lại lựa chọn cũ. backR0291 521/521, moduleR0291 20/20. Đã xem ảnh R02.10, build_py đủ 321 bài. 321 tích hợp, 133 kiểm luồng, 29 còn thiếu. Tiếp theo R03.01.
+
+R03 · webRevision91 65/65 Vitest, lint, typecheck, build, diff. Đã thêm kiểm phiên CSV ở R03.05, kiểm số đo cho R03.06 và phiên sửa sau khi nộp đúng cặp WAV ở R03.10. Chờ chạy cùng học liệu.
+
+R03 · Rà 10 đề phản hồi. Kiểm tám lượt ABX với CSV, đo mức cùng vùng, nộp A/B mới hiện đề sửa, đổi A bỏ C cũ và mở lại đúng cặp sau khởi động. backR0391 533/533, moduleR0391 20/20. Đã xem ảnh R03.10, build_py đủ 331 bài. 331 tích hợp, 143 kiểm luồng, 19 còn thiếu. Tiếp theo R04.01.
+
+R04 · Công cụ đối chiếu tên thư mục không tải lên, phân biệt lỗi thiếu, thừa, trống, trùng, hoa thường, đường dẫn không hợp lệ. webManifest91 qua lint, typecheck, Vitest 68/68, build và diff. Chờ kiểm hai thư mục thật từ Edge.
+
+R04 · Rà 10 đề bàn giao, thử hai thư mục cục bộ. Edge lần đầu 16/20, trượt 2 ca mở bảng trước khi sổ nạp xong và 2 ca nhầm ô chọn thư mục với nộp âm thanh. Đợi kết quả khôi phục, kiểm duy nhất trường thư mục và không có audio. Chọn thư mục tiếng Việt, sổ chỉ lưu số lượng. webManifest91b qua 68 Vitest, lint, kiểu, build và diff. backR0491b 543/543, moduleR0491b 20/20. Đã xem ảnh R04.10, build_py đủ 341 bài. 341 tích hợp, 153 kiểm luồng, 9 còn thiếu. Tiếp theo R05.01.
+
+R05 · Rà 9 bài mới và bài chuẩn R05.10, đủ 35 học phần, 65 liên kết cũ. Xem cả ảnh hồ sơ EP sau khi nhận đề thay đổi. Cấp 5 đạt 20/50 bài sáng tạo. backR0591 552/552, moduleR0591 20/20. Đã xem ảnh R05.10, build_py đủ 350 bài. 350 tích hợp, 162 kiểm luồng, 0 còn thiếu. Tiếp theo kiểm xuyên cấp.
+
+25/12/2026 · Bản kiểm xuyên cấp 11c6fbbdfe554bb75c55dae2ecc2a4a847bd85469a87b64122a33be62115df16. install350pc cài wheel riêng và đọc khớp 350 bài, API khớp kiểu, web350pc lint, typecheck, Vitest 68/68, build và diff đều qua. py350lessons91 và depth350pc (706 ca Edge) đang chạy. Không cộng lượt trùng. Khi có kết quả kiểm steps.jsonl và mã nguồn, chạy tools.depth91 depth350pc nếu Edge đạt toàn bộ, đối chiếu theo ID trước khi cập nhật bảng. Chưa có nghiệm thu giáo viên, học viên hoặc từng bài trong FL.
+
+9.1 · chain350pc bị chặn ở socketpair của vòng lặp Windows. chain350pcb cho phép chính cặp nội bộ đó, qua 10 ID sáu cấp, 31 bản ghi QA, hai dự án, hai lần khôi phục. Đã kiểm liên kết, nhánh chẩn đoán, so chéo 3.500 đoạn và đo dung lượng cùng thời gian tải. Chi tiết trong docs/zero/9.1/STATUS.md. Chờ kết luận pytest và Edge toàn bộ.
+
+25/12/2026 · py350lessons91 qua 3.631 ca trong 606,97 giây, không trượt hoặc bỏ qua. Hai cảnh báo về API sắp ngừng hỗ trợ trong Starlette và Altair. Đã so lại SHA-256 từng log của web350pc, py350lessons91, install350pc và chain350pcb. Bốn lượt có cùng source_digest. Chờ kết luận 706 ca Edge của depth350pc.
+
+9.1 · depth350pc đã đi qua 350 mã ở phần mở, kiểm nội dung và khôi phục nháp. Đã xem ảnh A06.06, I02.06 và R05.10. Đang chạy nhóm nộp bài, chưa dùng lượt đang chạy để cập nhật progress.tsv.
+
+25/12/2026 · depth350pc trượt Solo F02.06, ô ghi mốc nghe có cụm “độ chắc chắn” trùng nhãn danh sách chọn. Không dùng lượt này cập nhật bảng. Đã chọn theo vai trò combobox và tên chính xác, kiểm cả lựa chọn tùy loại bài. Thêm hồi quy sổ sáu cấp vào tests/test_depth91.py. Đổi phần luyện biến thể F01.03 sang đếm thầm qua một phách, F03.01 sang phân biệt âm vực thấp với đổi chất hợp âm. Giữ nguyên hai đề và tiêu chí. Đã đọc các cặp gần nhất sau sửa, điểm giống cao nhất 0,337. chainreg91 qua 391 ca và API khớp kiểu. Mã mới 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740. Đang kiểm lại web350pcb, install350pcb, py350lessons91b. Cần chạy fixLabels91 và depth350pcb, kiểm đủ kết quả mới trước khi cập nhật progress.tsv. Bảng cũ là ảnh chụp trước khi sửa F01.03 và F03.01.
+
+9.1 · Bản sau sửa F02.06 qua py350lessons91b 3.632 ca (hai cảnh báo), web350pcb 68 Vitest, lint, kiểu, build, diff và install350pcb đọc đủ 350 bài trong wheel. Chưa dùng lượt Edge trượt để tính tiến độ.
+
+Lượt depth350pc kết thúc với 705 qua, 1 trượt, 0 bỏ qua. Ở F02.06, tìm theo một phần nhãn “Độ chắc chắn” trúng cả ô ghi mốc và danh sách chọn. Đã sửa kiểm thử theo vai trò combobox và tên chính xác, kiểm cả giá trị tùy loại bài. Không đổi nhãn của học viên. Lượt lọc fixLabels91 bị npm.cmd trên Windows diễn giải dấu gạch đứng thành đường ống, chưa khởi chạy ca nào. Dùng lớp ký tự cho fixLabels91b, 18/18 qua. Không cộng các lượt này vào tổng.
+
+25/12/2026 · Bản 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740 đã qua kiểm kiểu API, web350pcb, install350pcb và py350lessons91b. Đang chạy depth350pcb (706 ca), chưa dùng kết quả dở để cập nhật bảng. progress.tsv đang giữ mốc trước lần sửa hai bài luyện F01.03 và F03.01. Đợi kết quả, đối chiếu source_digest và nhật ký trước khi chạy tools.depth91 depth350pcb.
+
+25/12/2026 · 9.1 đã kiểm xuyên cấp. 4bb05670647f6bf7d5be04ca5417f875ad6b6b57cd4281b6716d2bc55bdf6740. depth350pcb 706/706, py350lessons91b 3.632/3.632, web350pcb 68/68 Vitest, lint, typecheck, build, diff, kiểu API và install350pcb qua. Không cộng lượt cũ. Đã xác minh SHA-256, dùng tools.depth91 depth350pcb để cập nhật đúng 350/350 ID ở nội dung tự rà, mở và khôi phục nháp, nộp và tự kiểm. Xem docs/zero/9.1/STATUS.md, checks.json, progress.tsv. Còn 0/350 có biên bản thử DAW, 0/350 có thẩm định độc lập và 0/350 có người học thử. Bước tiếp theo là Z01.08 trên FL Studio theo docs/zero/TRIAL.md. Không điền kết quả khi chưa có bằng chứng. Chưa commit hoặc đẩy nhánh.
+
+10.0.0 · Đã tái hiện thiếu ba bảng sổ và ba lỗi Edge trên mốc f6f37c6. Quét 1.312 tệp, 373 đường cần xét gồm 205 tệp QA, 350 ID hợp lệ. v10baseline qua web, kiểm tra diff. Xem docs/v10/BASELINE_AUDIT.md. Chưa duyệt nghe.
+
+10.0.1 · fixBackup10 56/56 Python gồm hai DB, WAL, dữ liệu sai, lỗi công bố, bản cũ, lưu song song. fixWeb10 68 Vitest, lint, kiểu và build qua. fixUI10 13/13 Edge, qua đường bàn phím 350 bài, mở lại đúng bước, khôi phục, kiểm modal 8 kích thước. Tại 800×900 chữ đậm từ 0 lên 16 px, lề 56 về 0, nút Ở lại ở y=465,75. Đã xem ảnh. Chưa thử Windows sạch và chưa có kiểm chứng người học.
+
+10.0.2 · Giai đoạn đầu của lõi âm thanh. Tách nhịp thiết bị khỏi cặp ABX, thêm PCM 24 bit, kiểm đỉnh bus Studio, bộ nhớ đệm và điều phối phát. engine10 trượt kiểu Float32Array, sửa bảo toàn kiểu bộ đệm. engine10b đạt 72 Vitest, lint, kiểu, build, diff. engine10bUI 12/13 trượt kỳ vọng byte WAV cũ. export10 kiểm lại đủ năm nhiệm vụ và cả hai định dạng 44,1/48 kHz × 24 bit đúng 9,6 giây, còn tiếng sau mốc 8, MIDI nhập lại được. Không đổi PCM để đo của học viên.
+
+10.0.3 · Thay DSP 12 pad và thêm nghe thử 12 bộ, mức lực, ngắt đuôi Hat mở, lịch theo đồng hồ Web Audio. drum10 trượt hai phép kiểm dấu của mẫu cuối −0. Để mẫu cuối mặc định +0. drum10b đạt 75 Vitest gồm 12 × 12 pad tại hai tốc độ, drum10bUI 11/11 kể cả kiểm choke và loop. Đã xem ảnh và tách hộp chọn khỏi kiểu chữ tiêu đề, sẽ kiểm lại. pcTime ở lượt này 25,6 ms lần đầu, 4,2 ms trung vị năm lần tiếp gồm hai biến thể chưa đệm. Chưa đánh giá tai người.
+
+10.0.4 · Lõi tiếng phím và bass. keys10 phát hiện đuôi kick vắt vào vị trí clap đáng lẽ im. Khôi phục cửa sổ 230 ms với mép cuối 6 ms cho bài nhịp, giữ đuôi Studio. keys10b qua 78 Vitest gồm kiểm cao độ, lực, DC, độ dài, kiểu, build và 4/4 Edge trên Studio, Piano Roll, luyện tập và chọn kit. Piano mặc định Grand Piano, bass Finger Bass. Đang làm phòng nghe để thử các tiếng khác.
+
+10.0.5 · synth10 qua lint, kiểu, 81 Vitest, build và diff. DSP cho 14 màu mô phỏng, 7 nguồn âm, hai giọng unison, ADSR, lọc cộng hưởng và LFO. Kiểm hai kênh, độ dài, DC, biên độ và gộp mono. Chưa có tiếng thu nhạc cụ Đông Á được cấp quyền hoặc thẩm định âm sắc.
+
+10.0.6 · Studio có WAV từng bè cùng trục và cùng hệ số giảm đỉnh với bản tổng. stems10 83 Vitest, lint, kiểu, build, diff và stems10UI 2 Edge qua. So cộng PCM trước lượng tử ở hai tốc độ, sai lệch nhỏ hơn 1e-6, giữ khoảng im trước clap. Còn rà tác phẩm, phong cách và bản dài ngoài Studio.
+
+10.0.7 · Cặp so tiếng pad và phím 9.1/10, tham chiếu sine cho Synth, cân năng lượng RMS trên cùng vùng bằng giảm bản lớn hơn, tùy chọn mono. Vitest 85/85 gồm triệt tiêu khi hai kênh ngược dấu, 12 cặp so và giữ tín hiệu gốc. Chưa xác minh cảm nhận và toàn bộ chủ đề A/B.
+
+10.0.8 · /studio/sound dùng hai nguồn chung mốc, A/B/X, tua, vòng chọn, mono, âm lượng, tốc độ đổi cao độ, phím tắt, tải B và phiếu nghe. lab10 qua web/diff, lab10UI 7/7 Edge. Ảnh listen phát hiện h2 quá lớn và SVG hẹp hơn thanh tua, chuyển sửa .9. Chưa chứng minh chất lượng nghe hay time stretch.
+
+10.0.9 · design10 web/diff đạt. Giới hạn kiểu thanh bên, hệ biến design10, sửa dạng sóng và cỡ h2, đã xem ảnh. design10UI 9/10, chỉ 200% trượt vì kỳ vọng hai vùng hiện cùng lúc trong chiều cao 494 px. zoom10 4/4 trên 8 trang giữ nguyên kiểm tra 100–150%, riêng 200% kiểm cuộn tới từng vùng và không tràn ngang.
+
+10.0.10 · Trang Hôm nay ưu tiên Z01.01, sổ gần nhất, đề ôn đến hạn hoặc bài tiếp. Sáu lựa chọn có thể bỏ qua. Tách số bài tự kiểm khỏi số kỹ năng đủ bước. home10 85 Vitest, lint/kiểu/build/diff, home10UI 11 Edge gồm mở 350 bài bằng phím, chọn hướng và đổi mục tiêu, lưu và mở lại ba sổ. Ảnh home cho thấy lúc đang tải lịch tuần cần thông báo riêng, sửa trong .11.
+
+10.0.11 · Mặc định học từng phần, giữ sổ đầy đủ, bố cục tập trung / thu gọn / cạnh FL, toàn màn hình và cỡ chữ. stage10 qua web/diff, 11/13 Edge. Cập nhật kiểm thử tới đúng phần và phân biệt bước thực hành với tự kiểm. stage10b 4/4 Edge, đã xem ảnh thực hành và thử giữ nội dung khi đổi phần.
+
+10.0.12 · 15 sơ đồ thao tác theo tài liệu Image-Line tại /studio/fl và 22 chủ đề A/B/X, gồm WAV giọng tự chọn giữ cục bộ. fl10 qua 108 Vitest gồm thay đổi tín hiệu và ngưỡng đỉnh, lint/kiểu/build/diff. fl10UI 4/4 Edge, kiểm 15 sơ đồ và dữ liệu thử WAV không phát sinh POST. Phần nhạc nền là tín hiệu luyện ngắn. Chưa xác minh trên FL Studio hay giọng thật.
+
+10.0.13 · tools.audit10 đối chiếu ID, liên kết trước/sau, thiết bị thay thế, mốc nghe, thực hành, chẩn đoán, tiêu chí và hai đề ôn mỗi bài. LESSON_AUDIT.tsv giữ trạng thái thủ công riêng và thêm SHA-256 từng bài. 350 đạt điều kiện cấu trúc, 70 không yêu cầu WAV. curr10 403 Python đạt, một cảnh báo. Chưa xác nhận nghe hay nghiệp vụ FL cho từng bài.
+
+10.0.14 · Đề xuất giải thích hạn ôn, gợi ý, tự kiểm mức 0 lặp ở nhiều đề và tệp im. Coach trong Studio đọc sổ theo yêu cầu, chia 6 phần và 3 độ sâu, phân biệt số đo đã lưu với đoạn Studio. coach10 web/diff đạt, coach10UI 3/3 Edge gồm sổ thật cục bộ chưa có WAV, đối chiếu 120 BPM và trở lại bước 2. Chưa nghiệm thu người học. Không gọi model.
+
+10.0.15 · Tách StudyMedia, StudyCatalog, CalendarStudy, studyLabels. Tải riêng giáo trình, phòng nghe và sơ đồ. split10 108 Vitest, web/diff đạt. split10UI 7/8 gồm kiểm lỗi mở thiết bị mô phỏng và đóng ngữ cảnh. Phím mũi tên có thể đến trước khung hình tiếp theo, chuyển focus đồng bộ. split10b web và 3/3 lần lặp Edge đạt. Tải Hôm nay 252 ms, Luyện tập 285 ms, gọi start lần đầu 55,2 ms và trung vị năm lượt tiếp 2,8 ms, JS heap 8.598.436 byte trong một lần đo.
+
+10.0.16 · CI nhanh cho feature/daw-learning-10-**, PR với nhóm Windows cũ, release/10.** hoặc workflow_dispatch comprehensive chạy đầy đủ Edge PC. tools.assets10 kiểm 83 bản ghi DSP và chặn tệp nhạc độc lập chưa duyệt. Kiểm cục bộ audit10, assets10 và diff qua. Máy thiếu PyYAML, đã phân tích YAML bằng js-yaml của frontend. Chưa chạy trên GitHub, không công bố bản phát hành.
+
+10.0.17 · all10py đạt 3.640 Python, 2 cảnh báo. Trong khi chạy Edge trên bản đã dựng, bổ sung phối 5 bè 17 hướng (1/4/8/16/24 ô), xử lý 15 bài giọng từ WAV riêng, kiểm kê 115 cấu hình DSP. 17 ca dựng và 15 ca biến đổi PCM đạt. tools.listen10 đo 608 tín hiệu, không gắn cờ. Sửa danh sách tệp Windows, cài ZIP thử vào thư mục mới đạt 37/37 Python. Thiếu Tcl/Tk cho tiện ích cũ. pkgarr10 1/1 Edge từ ZIP, 24 ô V-Pop dựng 723 ms. Chờ lượt tổng sau khi ghép.
+
+10.0.17 · all10UI 217/217 Edge trên bản trước khi ghép. v10merge 143/143 Vitest, lint, kiểu, build và diff đạt. v10mergeUI 20/21, hai tab gửi nội dung giống hệt được nhận là gửi lại hợp lệ. Đổi tab cũ về bước khác và xác nhận HTTP 409, đọc lại sau tải trang. Sửa bộ chọn trùng nhãn, tab10b qua 4/4. Gói Streamlit cũ có 66 lỗi thu thập pytest do phụ thuộc ngoài gói, đang tách kiểm gói và mã nguồn.
+
+10.0.17 · py10final đạt 3.640 Python trong 662,14 giây, 2 cảnh báo. tools.bank10 đo 193 cấu hình, không gắn cờ. Đã sửa đóng gói Streamlit thiếu tài liệu tra cứu, Pydantic và conftest, giữ kiểm toàn mã nguồn riêng. Kiểm gói đạt 7/7. homeWaitRed tái hiện nháy Z01.01 và 0/350 khi chờ đọc sổ của Z01.02. Đã chặn hiển thị số chưa tải, thêm thử đọc lại. Lint và build riêng v10-updated đạt. Chờ kiểm Edge trên gói mới.
+
+10.0.17 · legacy3 cài ngoại tuyến đạt 1.355 Python, 279 bỏ qua trong môi trường thiếu API, một cảnh báo. Gói React verified còn thiếu tệp hỗ trợ kiểm sao lưu. Tách study_fixtures và thêm test_song38, giữ kiểm hồi quy cũ. zip10UI xác nhận ca đọc chậm, lỗi và thử đọc lại. Bộ chọn Chọn lộ trình trùng đoạn hướng dẫn, đổi sang truy vấn nút. Thêm chỉ dẫn nghe theo 68 mục tiêu, Vitest 144/144, lint và build v10-demo đạt.
+
+10.0.17 · Đối chiếu gói candidate-final với nguồn trùng 41 tệp API, 533 tệp coach và 34 tệp giao diện đã dựng. Cài mới đạt 72 Python, một cảnh báo. Edge auditions10 350/350 ở 960×1080. 68 liên kết trực tiếp, 212 trường hợp tự đối chiếu và 70 không cần WAV. 801 lần đo ghi hai bảng, lặp lại trùng byte. v10pcfinal 219/220 vì chọn hai nhãn ở ca hai tab trước khi sửa. Đang chạy rc10pc và rc10edge, sửa nhãn phòng sau xem ảnh.
+
+10.0.17 · v10depth Edge qua 696/696, 350 mở sổ và 346 luồng nộp. Bốn luồng đặc thù trong independent và selfstudy. rc10py 3.641/3.641, hai cảnh báo. rc10web qua lint, kiểu, 144 Vitest, build và diff sau khi sửa tiêu đề Studio, hướng dẫn giọng và tách Channel Rack khỏi màn hình hai lượt thu.
+
+10.0.18 · Bản thử PC lưu tại .local-grading/v10-win. 72 Python và 12 Edge trên gói cài cuối, khởi động API thật trên thư viện tạm và xác nhận 350 ID. rc10pc 225/225, rc10edge 32/32, rc10latest 34/34. Đối chiếu Playwright --list khớp 922 tên ca có lượt đạt qua nhiều bản dựng. Đã ghi 350 dòng kiểm giao diện, 20 ảnh, hiệu năng, bản kê và giới hạn trong docs/v10/TEST_RESULTS.md, CHECKS.json và ACCEPTANCE.md. Chưa đủ điều kiện phát hành. Chờ thẩm định từng bài, từng tiếng, giọng có quyền, FL Studio, học viên, phần cứng, Windows sạch và CI. 212 bài có lối nghe chung cần tiếp tục biên soạn ví dụ riêng khi phù hợp. Chưa commit, push hoặc merge.
+
+10.0.18a · Đọc WAV cục bộ theo đoạn 0,25–12 giây. Vitest src/wavWindow10.test.ts đạt 5/5, gồm RIFF có khối lẻ, PCM 16/24/32, float mở rộng, tệp hỏng và phép đo khoảng im. Chưa xác nhận đường nghe qua Edge.
+
+10.0.18b · Máy nghe theo đoạn WAV tại bước Nghe thử. deskEdge10 đạt web, Edge 4/5 do bộ chọn khớp hai danh sách. deskFix10 đạt 5/5 với hai worker và hai WAV FL Studio, gồm đổi C, khóa khi trùng sau cân RMS, đặt lại khi gộp mono, thử tệp lỗi và kiểm yêu cầu mạng. Chưa kiểm bằng tai hoặc mọi thiết bị.
+
+10.0.18c · 78 cặp bài tập rời 120 BPM. Vitest contrasts10.test.ts đạt 81/81 sau khi kiểm trị tuyệt đối mẫu cuối để chấp nhận cả −0. Kiểm 156 tín hiệu, độ khác sau cân mức, trần đỉnh mẫu, DC, lưới MIDI 4/4 và 5/8, không đè phím cùng kênh. Chưa chứng minh cảm nhận hoặc nhập vào FL thực tế.
+
+10.0.18d · Đọc độc lập tệp tải qua tools.contrasts10. 156 WAV và 156 MIDI hợp lệ, hai lượt khớp. Đã bổ sung kiểm CI, gói Windows chấp nhận đúng chunk arrange10, 7/7 kiểm thử đóng gói. rollEdge10 trượt 2/22 vì đếm cả tệp ẩn và khớp nhãn bố cục. Đã sửa bộ chọn và bỏ thanh lưu nổi ở bước Nghe thử sau khi xem ảnh. pcEar10 đã qua nhóm ear10 trong lúc đang duyệt 350 mã.
+
+10.0.18e · pcEar10 đạt 31/31 Edge, gồm kiểm đủ 350 mã. pcmApi10 đạt 403/403 Python, cảnh báo AnyIO. Đã ghi đúng 78 bài có ví dụ, 134 bài cần bản riêng, 68 liên kết và 70 bài không có bước nghe. finalEar10 sau bổ sung lựa chọn Chưa chắc và làm rõ hướng dẫn đạt 230/230 Vitest, lint, kiểu, build, diff và 14/14 Edge. ZIP nội bộ v10-listening chứa 350 JSON, 609 tệp API, coach và frontend/dist trùng từng byte.
+
+10.0.18f · Cài offline v10-listening mới đạt 72/72 Python, một cảnh báo AnyIO. Bản cài trả đúng 350 bài và bốn đường dẫn khi chạy api.preview.run trên loopback tạm. deskLong10 đạt 7/7 Edge, đã thử WAV stereo 24 giây ngoài bài nộp, triệt pha khi mono và giải phóng phiên phát lặp lại. Đang kiểm riêng 212 bài với hai WAV xuất sẵn từ FL.
+
+10.0.18g · winEar10 đạt 17/17 Edge trên bản cài. 212/212 máy nghe đã phát cặp WAV riêng và kiểm 78 cặp ví dụ qua Web Audio. Thêm đo thời điểm pad xuất hiện, chạy 3 lượt từng gói và ghi rõ chênh thời gian chờ Playwright trong PERFORMANCE.md. Đối chiếu PC_COVERAGE.tsv đủ 932 tên qua nhiều bản dựng, 23 ảnh, 350 mã. Bản nội bộ tại .local-grading/v10-listening. Chưa ký duyệt phát hành, còn kiểm người nghe và người học, giọng có quyền, FL Studio thực tế, thiết bị, Windows sạch và CI. Chưa commit hay đẩy GitHub.
+
+
+## Hybrid Aurora DAW UI/UX · 2026-12-24 · nhánh feature/aurora-ui-upgrade (từ 1f903f6)
+
+- **Đợt 1–6 (Giao diện đa giác quan & sư phạm trên React Frontend)**:
+  - **Đợt 1 (`aurora.css`, `CommandPalette.tsx`, `audio.ts`, `App.tsx`, `main.tsx`)**: Khôi phục chiều sâu phần cứng và ánh sáng âm học trên màn hình PC (`≥ 1100px`), bổ sung đèn báo tín hiệu âm thanh đang phát trên thanh console và hộp Tìm nhanh toàn Studio (`Ctrl+K`, tìm không dấu trên 65 bài học + 13 công cụ, chỉ mount `<dialog>` khi mở).
+  - **Đợt 2 (`ProgressShowcase.tsx`, `Cover.tsx`, `Calendar.tsx`, `App.tsx`)**: Dải lưới nhịp 16 bước tương tác thời gian thực trên Hero `/today` cùng hình MIDI controller phản hồi theo nhịp; đồng hồ Radial Gauge, biểu đồ nhiệt 7 ngày, lịch tháng phân 4 mức nhiệt và ma trận 2 lớp tách biệt *đủ 3 bước thực hành* với *minh chứng độc lập* (tuân thủ quy tắc không suy diễn thành thạo từ một lần nộp hay XP).
+  - **Đợt 3 (`SkillConstellation.tsx`, `Journey.tsx`, `LessonBody.tsx`, `FirstSong.tsx`)**: Bản đồ Chòm sao 65 kỹ năng SVG phân tầng tiên quyết có bộ lọc ánh sáng theo dòng nhạc (*Pop/V-Pop, R&B/Neo-Soul, Melodic Trap, Pop Ballad*), thanh 3 pha bài học và Timeline 10 chặng sản xuất trên trang *Làm bài nhạc đầu tiên*.
+  - **Đợt 4 (`Roll.tsx`, `Studio.tsx`, `App.tsx`)**: Piano Roll 2.0 phân biệt bàn phím trắng/đen thật, sáng phím theo đồng hồ âm thanh, thanh đọc hợp âm & nhãn vai trò quãng (*Gốc, 3M, 5P*), làn Velocity, nhóm 4 phách kiểu Channel Rack, thước đo độ lệch nhịp (`+150 ms → 0 ms`) và đồng hồ LED 12 vạch trong Studio.
+  - **Đợt 5 (`AudioInspector.tsx`, `Analyzer.tsx`, `Compare.tsx`, `Practice.tsx`)**: Phổ công suất Welch trục logarit `20 Hz – 20 kHz` có 5 vùng âm học bật/tắt và con trỏ đọc tần số + tên nốt nhạc, cụm đồng hồ Meter Bridge hiển thị thanh mức & `Δ A→B`, màn nghe mù ABX Curtain 8 lượt không lộ tên tệp và thanh tỷ lệ chia sẻ dải tần giữa các stem.
+  - **Đợt 6 (`MixCoach.tsx`, `ListeningComparison.tsx`, `auroraUi.test.tsx`)**: Nhãn phân loại phạm vi bằng chứng (*Đo trực tiếp trên tệp · Hướng dẫn sư phạm · Cần thêm dữ kiện · Chế độ nghe mù*), thẻ hành động nổi bật vừa khung `1280 × 720`, màn che Aurora trong lượt mù không rò rỉ đáp án/MIDI/tải tệp, và bộ unit test mới cho các component giao diện.
+- **Bằng chứng kiểm thử**: `python -m api.contracts` đạt; `pytest` nhóm classroom, daily, rewards, starter, v2_baseline và mix_coach đạt `28/28`; `eslint`, `tsc --noEmit`, `vite build` và Vitest đạt `57/57` (`12/12` tệp); Playwright Edge `@pc` vượt qua toàn bộ các nhóm `visual`, `matrix-pc` (7 độ phân giải `1280×640` đến `1920×1080`, tương phản chữ `9.68:1 – 12.98:1`, viền ô nhập `4.72:1`), `loop-pc` (hover `13.55:1`, trạng thái pad theo đồng hồ Web Audio), `zoom-pc` (`125%` và `150%`), `today-pc`, `lesson`, `rewards`, `calendar`, `journey`, `path-pc`, `curriculum`, `song38`, `clap-pc`, `roll`, `studio`, `transport` (20 vòng lặp và 20 lần đóng `AudioContext`), `analyzer` (WAV 120s & 300s), `compare`, `practice`, `mix-coach`, `coach351`, `color74`, `review-pc`.
+- **Giới hạn & kiểm chứng lặp lại**: Đợt nâng cấp tập trung hoàn toàn ở tầng giao diện React (`frontend/src`), không thay đổi thuật toán DSP hay schema SQLite. Cảm nhận thẩm mỹ và hiệu quả duy trì tập trung dài hạn chưa được đo trên học viên thật ngoài môi trường kiểm thử Edge tự động. Có thể kiểm chứng lặp lại bằng cách chạy `npm.cmd --prefix frontend run test:e2e:pc` trong worktree `.local-grading/aurora-ui` hoặc mở preview cục bộ để nghe A/B, bấm `Ctrl+K`, lọc chòm sao kỹ năng và rê con trỏ trên phổ Welch.
+
+
+## DAW Learning · Atelier Obsidian & Champagne Gold · 2026-12-24 · nhánh feature/aurora-ui-upgrade
+
+- **Đại tu toàn diện ngôn ngữ thị giác & bố cục theo bộ 5 màn hình Atelier (85% Obsidian `#0A0A0C` / Graphite `#111114` · 10% Platinum/Titanium · 5% Champagne Gold `#D6B27C`)**:
+  - **Khung hệ thống (`App.tsx`, `StudioRibbon.tsx`, `aurora.css`)**: Logo huy hiệu sóng âm tròn `DAW LEARNING / ATELIER`, thanh điều hướng chấm tròn vàng Champagne cho mục đang chọn, header mảnh có pill `Tìm nhanh · Ctrl+K` và huy hiệu XP vàng Champagne nổi bật; gỡ bỏ hoàn toàn màu xanh-tím cũ và các minh họa hoạt hình.
+  - **Hôm nay — Private Studio Lounge (`App.tsx`, `Cover.tsx`, `ProgressShowcase.tsx`)**: Thẻ Hero chia 2 khoang gồm hộp sóng kim 16 bước (Transient Pin Visualizer) bên trái và cụm cơ khí **Rotary Timing Dial (`CLAP OFFSET ms`) + Cột Meter 8 thanh (`dBFS`)** bên phải; thẻ kế hoạch vòng tròn vàng và hàng 3 thẻ Bento đáy (*AI MixCoach & Đo âm thanh*, *Làm bài nhạc đầu tiên 10 chặng*, *Lịch học & Nhiệt độ tuần*).
+  - **Học tập — Chòm sao 65 Kỹ năng Split-Inspector (`SkillConstellation.tsx`)**: Hàng pill lọc dòng nhạc, lưới kiến trúc 6 cột `TẦNG 1..6` nối dây Bezier vàng Champagne kèm tên bài dưới từng nút, đi đôi với ngăn **Inspector cố định bên phải** (chip bài tiên quyết bấm chuyển nhanh, mục tiêu, tiến độ bước và CTA `Mở bài học →`).
+  - **Luyện tập — Console ABX & AI Mentor Emblem (`Daily.tsx`, `aurora.css`)**: Sóng `Source A` bạc Bạch kim đối chiếu `Source B` vàng Champagne, 3 phím chọn nguồn kim loại (`Nghe X` đồng ấm, nguồn đang phát sáng vàng Champagne), phổ EQ đường cong vàng và **Huy hiệu Điêu khắc Sóng âm Hình học Vàng (Golden Guilloché Soundwave SVG)** thay thế hình đầu robot cũ.
+  - **Piano Roll 3D & Lollipop Velocity (`Roll.tsx`)**: Bàn phím trắng ngà / đen nổi 3D phủ ánh vàng trên các phím đang có nốt hợp âm, thanh nốt gốc Bạch kim (`Gốc`) & nốt quãng vàng Champagne (`3M`, `5P`), làn Velocity dạng que Lollipop tách ngang cho hợp âm đồng thời kèm số và thanh trạng thái nốt ở đáy.
+  - **Bàn đôi 2 cột Phân tích Âm thanh & AI MixCoach (`Analyzer.tsx`, `AudioInspector.tsx`, `MixCoach.tsx`)**: Cột trái gồm khung kéo-thả nét đứt, lưới `2×2` chỉ số lớn và phổ công suất Welch đường cong vàng có thanh 5 tab vùng âm học (`Sub | Bass | Low-Mid | Mid / Vocal | Air`) cùng hộp tọa độ nổi (`Hz · Nốt · dB`); cột phải gồm hộp `BẰNG CHỨNG & GIỚI HẠN ÂM HỌC` viền trái vàng và phím tắt phần cứng FL Studio (`F5`, `F6`, `F7`, `F9`).
+- **Bằng chứng kiểm thử**: `python -m api.contracts` đạt; `pytest` nhóm classroom/daily/rewards/starter/v2_baseline/mix_coach đạt `28/28`; `eslint`, `tsc --noEmit`, `vite build` và Vitest đạt `57/57` (`12/12` tệp); `28/28` ca Playwright Edge `@pc` trong đợt tổng kiểm (`analyzer`, `clap-pc` 1366 & 1920, `coach351` 5 độ phân giải + 12 yêu cầu phòng thu, `color74` ẩn gợi ý nghe mù, `matrix-pc` 7 độ phân giải `1280×640`..`1920×1080` + tương phản chữ `9.52:1 – 17.67:1` & viền ô nhập `5.32:1`, `mix-coach`, `roll`, `studio`, `visual` 5 tab, `zoom-pc` `125%` & `150%`) và nhóm `journey`, `path-pc`, `loop-pc`, `today-pc` đều đạt 100%.
+- **Giới hạn & kiểm chứng lặp lại**: Mọi thông số hiển thị lấy từ dữ liệu cục bộ thực tế trên máy (không ghi nhận thành thạo từ một lần nộp hay XP); hiệu quả thẩm mỹ và trải nghiệm học dài hạn cần đánh giá thêm trên người học thật. Có thể kiểm chứng trực tiếp tại cổng preview `http://127.0.0.1:8790/today` hoặc chạy lại `npm.cmd --prefix frontend run test:e2e:pc`.
+
+
+## DAW Learning · Atelier Precision Pass (Màn hình 3, 4, 5 khớp thiết kế Banani 1:1) · 2026-12-26 · nhánh feature/aurora-ui-upgrade
+
+- **Tái cấu trúc chính xác UI/UX cho 3 màn hình cuối theo bản vẽ Banani trong khi bảo toàn 100% tính năng hiện có**:
+  - **Màn hình 3 — Phòng luyện tai ABX, Spectrum Analyzer & Hộp trống 12-Pad (`Daily.tsx`, `aurora.css`)**: Tách rõ 2 làn sóng độc lập có tiêu đề & thước thời gian `0.00s..4.00s` (`Source A (Gốc)` bạc Bạch kim và `Source B` vàng Champagne kèm vùng tô sáng `|--- LOOP ---|`); gom thanh transport + thanh trượt fader vàng + nhóm tốc độ phân đoạn `0.75x | 1x | 1.25x` vào một hàng ngang duy nhất; mở rộng 3 thẻ nguồn cứng (`Nghe A`, `Nghe B` vàng kim loại khi phát, `Nghe X` đồng ấm kèm huy hiệu `?`) và 2 thanh đáp án rộng `50/50` (`X giống A`, `X giống B`); dựng đường cong phổ FFT spline mượt trong `Phân tích phổ tần · Spectrum Analyzer`; đưa `BPM | Swing | Tap Tempo | Phát nhịp` lên thanh công cụ gọn trên lưới 12 pad phần cứng có thanh đèn LED đáy bên trong từng pad; thiết kế lại thẻ `AI Mentor`, đồng hồ **24 vạch LED vàng Champagne** trong `Độ chuẩn đôi tai` và ô tích vuông vàng trong `NHIỆM VỤ HÀNG NGÀY`.
+  - **Màn hình 4 — Precision MIDI Atelier Piano Roll (`Roll.tsx`, `aurora.css`)**: Chia header thành 2 cột ngang hàng (cụm phát `▶ Nghe mẫu | ▶ Bản của tôi (Gold) | ■ Dừng | Metronome` + `Snap 1/16 | 1/8 | 1/4 | Off` + `− 100% +` bên trái; hộp chẩn đoán `HÒA ÂM` viền vàng đối diện bên phải); mở rộng lưới Piano Roll tự động phủ kín `100%` chiều ngang khung (`ResizeObserver`) với chiều cao hàng chuẩn `24px` giúp hiển thị trọn bàn phím 3D đen/trắng phủ vàng hợp âm, thanh thước phách `Bar 1 · 1.1..1.4`, làn `VELOCITY (0–127)` dạng que Lollipop vàng và thanh trạng thái/inspector 1 dòng ở đáy trên cùng một khung hình (ẩn hoàn toàn hộp `Choose File` thô của trình duyệt).
+  - **Màn hình 5 — Phân tích Âm thanh & AI MixCoach (`Analyzer.tsx`, `AudioInspector.tsx`, `MixCoach.tsx`, `ListeningComparison.tsx`, `CoachPlayer.tsx`, `aurora.css`)**: Cột trái ẩn chrome mặc định của `input[type=file]` trong khung kéo-thả nét đứt kèm thanh trạng thái tệp & nút `Đổi tệp`, trích xuất đúng 4 chỉ số Mastering (`SAMPLE PEAK`, `INTEGRATED`, `RMS`, `CREST FACTOR`) trên trang đo trong khi giữ nguyên nhãn đầy đủ trên `/studio/history`, và làm mượt đường cong kép (phổ chính vàng Champagne + đường bao tham chiếu) kèm tọa độ `Hz · Nốt · dB` trong `Phân tích phổ tần · Logarithmic Spectrum`; cột phải đưa thanh hỏi đáp dạng viên thuốc (Pill Prompt Capsule có biểu tượng sóng vàng 7 vạch + nút `Hỏi Coach →` vàng) lên đỉnh, đặt thẻ phản hồi ngay sát bên dưới với huy hiệu `● ĐO TRỰC TIẾP TRÊN TỆP` / `● CHẾ ĐỘ NGHE MÙ`, hộp `BẰNG CHỨNG ĐO & GIỚI HẠN ÂM HỌC` viền trái vàng, hàng phím cứng `[F5]`/`[F7]`/`[F9]` và thẻ `Kiểm tra nghe mù · A/B` có công tắc trượt vàng Champagne, nút phát tròn trắng, dải xung dọc và các nút khóa `[🔒 Mẫu A]` `[🔒 Mẫu B]`.
+- **Bằng chứng kiểm thử**: `eslint`, `tsc --noEmit`, `vite build` đạt; Vitest đạt `57/57` (`12/12` tệp, gồm kiểm thử `MeterBridge` chế độ `compactLabels`); toàn bộ bộ kiểm thử Python backend đạt `3226 passed` cùng `python -m api.contracts` mã `0`; bộ Playwright Edge `@pc` vượt qua `42/42` kịch bản (`matrix-pc` 7 độ phân giải `1280×640`..`1920×1080` + tương phản chữ `9.52:1 – 17.67:1` & viền `5.70:1`, `loop-pc` hover `10.08:1` & màu RGB từng trạng thái pad, `controls-pc`, `daily-controls`, `zoom-pc` `125%` & `150%`, `roll`, `transport` 20 vòng lặp & 20 lần đóng `AudioContext`, `studio` 5 nhiệm vụ, `analyzer`, `mix-coach`, `coach351` 5 độ phân giải + 12 yêu cầu phòng thu, `color74`, `aural35`, `clap-pc`, `visual`).
+- **Giới hạn & kiểm chứng lặp lại**: Toàn bộ âm thanh và phép đo DSP chạy 100% cục bộ trên máy, không suy diễn thành thạo từ một lần nộp; hiệu quả học tập thực tế trên người mới cần tiếp tục đánh giá qua phiên quan sát trực tiếp. Có thể kiểm chứng lặp lại ngay tại cổng preview `http://127.0.0.1:8790` (`/today`, `/learn`, `/practice`, `/practice/triad`, `/studio/analyze`) hoặc chạy `npx.cmd playwright test --grep "@pc"` trong `.local-grading/aurora-ui/frontend`.
+
+## Tích hợp giao diện Atelier và DAW Learning 10.0
+
+- Dùng Aurora ở d859448 làm giao diện chính, ghép trên nhánh integration/daw-learning-10-atelier. Giữ 350 mã bài, bộ chọn kit, điều phối phát âm thanh, công cụ FL Studio, máy nghe WAV trong sổ, sao lưu và cảnh báo thiết bị. Đồng bộ màu thẻ học với Atelier. Mức tín hiệu trên trang Hôm nay đọc từ đầu phát đang chạy.
+- Lượt đầu có 26/30 ca Edge đạt. Bốn ca zoom lỗi khi lưu ảnh vào thư mục cố định chưa có trong worktree. Đã chuyển sang thư mục kết quả riêng của Playwright. Lượt atelierFinal đạt 33/33, gồm các mức zoom 100%, 125%, 150%, 200% và kiểm giao diện năm trang PC. Lint, kiểm kiểu và build đạt, Vitest đạt 233/233 và Python đạt 403/403 trong lượt tích hợp. Một cảnh báo AnyIO.
+
+- PR #6. Bản Atelier đóng gói cục bộ cài ngoại tuyến và qua 72/72 pytest. Lượt atelierCatalog mở đủ 350 mã. GitHub Actions lượt đầu qua React classroom and API. Browser and audio trượt khi kiểm bài tám ô trên Streamlit ngay sau khôi phục nhịp. Thêm chờ Streamlit hoàn tất lượt chạy trước khi bấm ô chọn, giữ nguyên các điều kiện kiểm mốc, phát và gói WAV/MIDI.
+- GitHub Actions 51908973788 qua kiểm bài tám ô và xuất WAV/MIDI. Phần ôn xen kẽ trượt khi truy vấn thấy biểu mẫu trước khi lựa chọn trắc nghiệm được gắn vào DOM. Kiểm lại đúng tiêu đề câu, trạng thái hoàn tất lượt chạy và phần tử lựa chọn trong cùng thao tác.
+- GitHub Actions 51909821093 ghi nhận một WAV trả 404 lúc rời bàn ghép vocal. Mã tệp trong log khớp bản ghép mẫu mặc định 432.044 byte. Dùng lesson_audio_uri cho bản ghép ngắn để tránh phụ thuộc đường dẫn bị Streamlit thu hồi khi đổi nguồn. AppTest kiểm URL của bản nghe và các thao tác chỉnh mốc, 27/27 ca vocal_comp đạt.
