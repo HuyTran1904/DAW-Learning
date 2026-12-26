@@ -59,7 +59,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         const m=JSON.parse(localStorage.getItem(k+".goals")||"null");
         if(m&&Array.isArray(m.rows)&&m.rows.every((r:{ids:string[];rev:string;at:number})=>
           Array.isArray(r?.ids)&&r.ids.every(id=>/^b[1-4]-(grid|entry|v[123])$/.test(id))&&
-          typeof r.rev==="string"&&Number.isFinite(r.at))){
+          typeof r.rev==="string"&&/^[a-f0-9]{24}$/.test(r.rev)&&Number.isFinite(r.at))){
           rememberGoal(m.rows.slice(0,12));setOn(m.enabled===true);
         }
       }catch{say("Không đọc được ghi nhớ mục tiêu.")}
@@ -68,7 +68,8 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   },[kind,profile,project,style]);
   function updateMemory(enabled:boolean,rows:typeof memory){
     try{
-      localStorage.setItem(key+".goals",JSON.stringify({enabled,rows}));
+      if(!enabled&&!rows.length)localStorage.removeItem(key+".goals");
+      else localStorage.setItem(key+".goals",JSON.stringify({enabled,rows}));
       setOn(enabled);rememberGoal(rows);
       if(!enabled||!rows.length)setShare(false);
     }catch{say("Không lưu được mục tiêu trên trình duyệt này.")}
@@ -121,9 +122,9 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       if(abort.signal.aborted)return;
       if(!res.ok){say(typeof data.detail==="string"?data.detail+(reply?" Đang xem kết quả trước.":""):"Không đọc được tệp. Giữ kết quả cũ.");return}
       const report:Report75=data;
-      if(on&&!why&&!memory.some(m=>m.rev===report.revision)){
+      if(on&&!why&&!memory.some(m=>m.rev===report.performance)){
         const ids=report.findings.filter(m=>(m.b??m.a)!==0).map(m=>m.id);
-        updateMemory(true,[{rev:report.revision,at:Date.now(),ids},...memory].slice(0,12));
+        updateMemory(true,[{rev:report.performance,at:Date.now(),ids},...memory].slice(0,12));
       }
       setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
       say(second?"Đã so cùng vị trí trên A và B.":"Đã đo A. Nghe lại trước khi sửa và nộp B.");
@@ -140,7 +141,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     wait(true);say("Đang kiểm tra vị trí…");
     try{
       const params=new URLSearchParams({size:String(a.size),why:"true",selected,revision:reply.revision,swing:String(swing)});
-      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider),...(on&&share&&repeated.includes(selected)?{"x-share-repeat":"1"}:{})},signal:signal.signal,body:b?new Blob([a,b]):a});
+      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider),...(on&&share&&repeated.includes(selected)&&memory.some(m=>m.rev===reply.performance&&m.ids.includes(selected))?{"x-share-repeat":"1"}:{})},signal:signal.signal,body:b?new Blob([a,b]):a});
       const data=await res.json();
       if(signal.signal.aborted)return;
       if(!res.ok||data.revision!==reply.revision)throw Error();
@@ -148,20 +149,29 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     }catch{if(!signal.signal.aborted)say("Không xác nhận được vị trí trên bản nộp này. Kiểm kết nối và chọn lại.")}
     finally{if(controller.current===signal)wait(false)}
   }
-  const repeated=[...new Set(memory.flatMap(m=>m.ids))].filter(id=>memory.filter(m=>m.ids.includes(id)).length>=2);
+  const repeated=[...new Set(memory.flatMap(m=>m.ids))].filter(id=>
+    new Set(memory.filter(m=>m.ids.includes(id)).map(m=>m.rev)).size>=2);
   const row=reply?.findings.find(m=>m.id===selected);
   const region=reply?.regions.find(r=>r.bar===row?.bar);
   const changed=reply?.findings.filter(m=>m.b!==null&&m.b!==m.a)??[];
   const matched=reply?.findings.filter(m=>(m.b??m.a)===0).length;
   return <>
     {cloud&&<p>Gửi số đo vị trí và mục tiêu tới {provider.model} khi nộp hoặc hỏi · dự phòng {provider.estimate} USD mỗi lượt.</p>}
-    {kind==="hats"&&<label><input type="checkbox" checked={swing} disabled={busy} onChange={e=>setSwing(e.target.checked)}/>Tôi chủ động dùng swing</label>}
+    {kind==="hats"&&<label><input type="checkbox" checked={swing} disabled={busy} onChange={e=>{
+        setSwing(e.target.checked);
+        showWhy(undefined);
+        if(reply){
+          setReply({...reply,lesson11:null,cloud:null});
+          explain("");
+          say("Đã đổi ý định. Số đo giữ nguyên. Bấm Vì sao ở đây để nghe giải thích theo mục tiêu mới.");
+        }
+      }}/>Tôi chủ động dùng swing</label>}
     <details>
       <summary>Ghi nhớ mục tiêu trên máy</summary>
       <label><input type="checkbox" checked={on} disabled={!key||busy} onChange={e=>updateMemory(e.target.checked,memory)}/>Lưu theo hồ sơ và bài này</label>
       <p>{tasks[kind][1]} · {memory.length} phiên bản khác nhau. Không suy ra thành thạo.</p>
       {!!memory.length&&<>
-        <p>{repeated.length?"Lệch lưới lặp lại · "+repeated.join(", "):"Chưa có lệch lặp lại."} Thử tiếp · {repeated.length?"nghe riêng ô liên quan rồi so với đích":"tự dựng lại bốn ô không nhìn mẫu"}.</p>
+        <p>{repeated.length?"Khác mẫu ở nhiều bản · "+repeated.join(", "):"Chưa có khác biệt lặp lại."} Thử tiếp · {repeated.length?"nghe riêng ô liên quan rồi so với đích":"tự dựng lại bốn ô không nhìn mẫu"}.</p>
         <p>Ôn sau 48 giờ · {localDate(reviewAt(memory[0].at,false))} và 7 ngày · {localDate(reviewAt(memory[0].at,true))}</p>
         {cloud&&on&&<label><input type="checkbox" checked={share} onChange={e=>setShare(e.target.checked)}/>Chia sẻ việc lệch lặp lại khi hỏi tại vị trí đó</label>}
         <button disabled={busy} onClick={()=>updateMemory(false,[])}>Xóa ghi nhớ</button>

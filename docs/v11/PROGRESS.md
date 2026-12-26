@@ -23,3 +23,7 @@ python -m api.contracts cập nhật kiểu. pytest test_gemini11, review76, rub
 ## 11.5 · tích hợp PC · từ 6b2d215
 
 Bản pc5 đạt Edge 10/10 cho clap, home, hành trình và cloud. Ảnh tại .local-grading/v11/pc5/results ở 1366×768 và 1920×1080. Lint, typecheck và 233 Vitest đạt. Đã giảm độ nổi hành động phụ sau khi xem ảnh. Gói kit5 cài riêng qua kiểm dependency, thiếu Tcl/Tk của tiện ích cũ. Hai ca bổ sung tái hiện lỗi lệnh có hai số và Coach lấy đỉnh mẫu thay vì đỉnh phổ, đã sửa. Pytest ba tệp v11, gemini11, graph11 đạt 53/53 gồm hủy đang gửi, so số đo WAV, năm câu hội thoại. Lượt full1 và accept11 đang chạy, chưa chốt toàn bộ. Tiếp tục xem log và chạy lại các phần đổi sau build.
+
+## 11.5 · kiểm soát bằng chứng · từ 2edc299
+
+Lượt pytest -q --tb=short full1 3680 đạt, full2 3697 đạt, mỗi lượt 2 cảnh báo, 0 trượt, 0 bỏ qua. Sau đó kiểm tra ghi nhớ theo nốt của bản nộp cuối, giữ kết quả cục bộ khi mất kết nối, kiểm lại nguồn trước và sau suy luận. python -m api.contracts cập nhật Report75. pytest test_gemini11, test_review76 và test_rubric75 đạt 83/83. Bổ sung phép thử thật tùy chọn --lesson. pytest test_gemini11, test_v11 và test_graph11 đạt 62/62, không dùng kết nối Google. full3 đang chạy. Đã sửa lỗi typecheck do nguồn có thể vắng mặt trong ca Edge mới. Tiếp theo dựng lại PC, thử gói và kiểm giao diện.

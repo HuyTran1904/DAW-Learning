@@ -636,6 +636,7 @@ export type Report75 = {
   kind: "voices" | "hats" | "hook";
   goal: string;
   revision: string;
+  performance: string;
   priority: string;
   inference?: Inference | null;
   advice?: string;

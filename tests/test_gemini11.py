@@ -233,7 +233,13 @@ def test_ai_coach_wav_does_not_send_samples(ready,monkeypatch):
     from api.coaching import Question
     from coach import knowledge as kb
     db,action=ready
-    kb.prepare()
+    root=db.parent/"kb"
+    version=kb.build(root)
+    monkeypatch.setattr(kb,"DEFAULT",root)
+    monkeypatch.setattr(kb,"active",lambda *args:version)
+    from api import coaching
+    original=coaching.coach
+    monkeypatch.setattr(coaching,"coach",lambda *args,**kwargs:original(*args,**kwargs,root=root))
     client=TestClient(create_app(db),base_url="http://127.0.0.1",headers={"x-classroom":"1"})
     audio=BytesIO()
     sf.write(audio,.1*np.sin(np.arange(96000)*np.pi/4),48000,format="WAV")
@@ -257,3 +263,99 @@ def test_ai_coach_wav_does_not_send_samples(ready,monkeypatch):
     r=post(q.model_copy(update={"cloud":action}))
     assert r["cloud"]["status"]=="simulated",r["cloud"]
     assert r["observations"]==baseline["observations"] and r["conversation"]==baseline["conversation"]
+
+def test_check_endpoint_never_calls_without_consent(tmp_path,monkeypatch):
+    from fastapi.testclient import TestClient
+    from api.main import create_app
+    monkeypatch.setenv("GEMINI_API_KEY",BAIT)
+    calls=[]
+    async def fail(*args,**kwargs):
+        calls.append(1)
+        raise AssertionError()
+    monkeypatch.setattr(httpx.AsyncClient,"send",fail)
+    api=TestClient(create_app(tmp_path/"library.sqlite3"),base_url="http://127.0.0.1")
+    path="/api/v1/coach-settings"
+    assert api.get(path).json()["provider"]=="offline"
+    assert api.post(path,json={"provider":"gemini","consent":True}).status_code==403
+    headers={"x-classroom":"1"}
+    assert api.post(path,json={"provider":"gemini"},headers=headers).status_code==422
+    assert api.post(path,json={"provider":"gemini","consent":True},headers={**headers,"origin":"https://example.org"}).status_code==403
+    data=api.post(path,json={"provider":"gemini","consent":True},headers=headers)
+    assert data.json()["configured"] and BAIT not in data.text
+    reply=api.post("/api/v1/coach-check",json={"id":str(uuid4()),"epoch":data.json()["epoch"]},headers=headers)
+    assert reply.json()["reason"]=="disabled" and BAIT not in reply.text and not calls
+
+
+def test_no_ledger_release_on_bad_usage(ready):
+    def partial(r):
+        data=json.loads(reply({"connection":"ready"}).content)
+        del data["usageMetadata"]
+        return httpx.Response(200,json=data)
+    a,v=call(ready,partial)
+    assert v is None and a.held and Budget(ready[0]).status()["pending"]==1
+
+
+def test_bad_provider_version(ready):
+    def substituted(r):
+        data=json.loads(reply({"connection":"ready"}).content)
+        data["modelVersion"]="gemini-helium-preview"
+        return httpx.Response(200,json=data)
+    a,v=call(ready,substituted)
+    assert v is None and a.reason=="model" and not a.applied
+
+
+def test_repeated_performance_not_comparison_pair():
+    from tests.test_rubric75 import example
+    from api.studies75 import assess
+    a,b=example("hook"),example("hook",240)
+    solo=assess("hook",b,b"")
+    pair=assess("hook",a,b)
+    assert solo.revision!=pair.revision
+    assert solo.performance==pair.performance!=assess("hook",b,a).performance
+
+
+@pytest.mark.parametrize("lesson",[True,False])
+def test_cli_needs_owner_flag(monkeypatch,lesson,capsys):
+    from tools import live11
+    monkeypatch.delenv("DAW_GEMINI_LIVE",raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY",BAIT)
+    monkeypatch.setattr(httpx.AsyncClient,"get",lambda *a,**k:pytest.fail("attempted network"))
+    assert asyncio.run(live11.main(lesson))==2
+    assert BAIT not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("line",["Vocal của bạn đang quá nhỏ.","Tăng thêm ba dB ở đây."])
+def test_no_personal_diagnosis_without_measurements(line):
+    from coach.teaching11 import TeachingPlan,verify
+    data=lesson_data()
+    data["direct"]=line
+    with pytest.raises(ValueError):
+        verify(Context(question="EQ"),TeachingPlan(**data))
+
+
+def test_studio_keeps_local_wav_comparison_when_network_drops(ready,monkeypatch):
+    import numpy as np
+    from fastapi.testclient import TestClient
+    from api import review11
+    from api.main import create_app
+    from tests.test_studio_review import render
+    db,action=ready
+    client=TestClient(create_app(db),base_url="http://127.0.0.1",headers={"x-classroom":"1"})
+    x=.03*np.sin(np.arange(16000)*np.pi/16)
+    raw=render(np.r_[x,x*.5])
+    path="/api/v1/studio-review?size="+str(len(raw))
+    headers={"x-review":json.dumps(dict(kind="arrangement",origin=0,hook=1,length=1,genre="private-project"))}
+    local=client.post(path,content=raw,headers=headers).json()
+    assert local["metric"]["value"]==pytest.approx(-6.0206,abs=.001)
+    async def simulate(*args,**kwargs):
+        def dropped(req):
+            context=json.loads(json.loads(req.content)["contents"][0]["parts"][0]["text"])
+            assert "private-project" not in str(context)
+            assert "clips" not in str(context) and "UklGR" not in str(context)
+            assert "-6.02 dB" in context["facts"][0] and "Verse 0 s" in context["facts"][0]
+            raise httpx.ReadError(BAIT)
+        return await generate(*args,**kwargs,transport=httpx.MockTransport(dropped))
+    monkeypatch.setattr(review11,"generate",simulate)
+    data=client.post(path,content=raw,headers={**headers,"x-coach-action":action.model_dump_json()}).json()
+    assert data["cloud"]["reason"]=="network" and data["cloud"]["held"]
+    assert {**data,"cloud":None}==local and BAIT not in str(data)

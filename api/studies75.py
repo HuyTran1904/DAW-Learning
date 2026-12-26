@@ -32,6 +32,7 @@ class Report75(Model):
     kind:Goal
     goal:str
     revision:str
+    performance:str
     priority:str
     inference:Inference|None=None
     advice:str=""
@@ -72,7 +73,12 @@ def assess(kind:Goal,left:bytes,right:bytes)->Report75:
              for i in range(1,5)]
     priority=max(findings,key=lambda m:abs(m.b if m.b is not None else m.a))
     revision=sha256(kind.encode()+len(left).to_bytes(4,"big")+left+right).hexdigest()[:20]
-    return Report75(kind=kind,goal=GOOD[kind],revision=revision,priority=priority.id,findings=findings,regions=regions,
+    # A new comparison is not necessarily a new performance. Ignore file
+    # metadata and changes to A when the same B is assessed again.
+    events = tuple((n.tick,n.length,n.channel,n.pitch,n.velocity) for n in (b or a))
+    performance=sha256(repr(events).encode()).hexdigest()[:24]
+    return Report75(kind=kind,goal=GOOD[kind],revision=revision,performance=performance,
+        priority=priority.id,findings=findings,regions=regions,
         limit={"voices":"Ghép theo thứ tự cao độ từng ô kể cả đảo bè. Bước nhảy quãng tám có thể là chủ ý.",
                "hats":"Nốt 42 kênh 10, ghép ±60 tick xuyên ô, tính theo ô đích, dung sai 0. Âm là sớm, dương là trễ. Chia ba có thể là chủ ý. Chưa có kênh 808 xác nhận để so với kick.",
                "hook":"Chỉ so điểm vào của phần đệm đã đánh dấu, chưa đánh giá được giọng hát."}[kind]+

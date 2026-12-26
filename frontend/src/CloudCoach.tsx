@@ -33,14 +33,19 @@ export function Receipt({audit:a}:{audit:Audit}){
     consent:"Kiểm tra lại lựa chọn trong Hồ sơ.",network:"Mất kết nối.",
     http_429:"Hết hạn ngạch hoặc gửi quá nhanh.",http_403:"Chưa có quyền truy cập.",
     http_404:"Model chưa khả dụng.",http_401:"Khóa chưa hợp lệ.",
-    duplicate:"Yêu cầu đã gửi.",
+    duplicate:"Yêu cầu đã gửi.",restricted:"Giữ lượt này trên máy.",
+    revoked:"Nguồn đã thay đổi. Hãy kiểm tra lại.",model:"Phản hồi đến từ model khác.",
+    invalid:"Đã loại phản hồi sai định dạng hoặc không khớp căn cứ.",
+    unverified:"Thiếu dữ liệu xác minh.",invalid_key:"Định dạng khóa không hợp lệ.",
+    unavailable:"Không mở được dữ liệu trên máy.",disabled:"Kết nối bị tắt.",
   };
   return <details className="inference">
     <summary>{a.status==="applied"?"Gemini · Đã xác thực":a.status==="simulated"?"Mô phỏng":
       "Ngoại tuyến · "+(reason[a.reason??""]||"Không xác minh được phản hồi.")}</summary>
     <p>{a.received||a.requested} · {a.calls} lượt · {a.elapsed_ms} ms · {a.input_tokens} token vào · {a.output_tokens} ra · {a.thoughts} suy luận</p>
     <p>{a.held?"Đang dự phòng":"Ước tính"} {(a.usd??0).toFixed(6)} USD · {a.reason}</p>
-    <code style={{overflowWrap:"anywhere"}}>{a.request_id}</code>
+    {a.applied?.length?<p>Đã dùng · {a.applied.join(", ")}</p>:null}
+    <code style={{overflowWrap:"anywhere"}}>{a.request_id} {a.revision}</code>
   </details>
 }
 

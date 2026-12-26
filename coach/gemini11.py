@@ -33,11 +33,13 @@ class Action(Strict):
 
 class Context(Strict):
     question: str = Field(max_length=500)
+    topics: list[Literal["vocal","bass","section","sidechain","eq","timing"]] = Field(default_factory=list,max_length=6)
+    style: Literal["","Pop R&B","Trap","Modern Pop"] = ""
     level: Literal["new", "basic", "deep"] = "new"
     goal: str = Field(default="", max_length=240)
     facts: list[str] = Field(default_factory=list, max_length=10)
     constraints: list[str] = Field(default_factory=list, max_length=6)
-    revision: str = Field(default="", max_length=64)
+    revision: str = Field(default="", max_length=64, pattern=r"^[0-9a-f]*$")
 
 
 class Audit(Strict):
@@ -66,7 +68,7 @@ def payload(context: Context, instruction: str, response: type[Strict], key: str
     text = context.model_dump_json()
     # Inspect each field independently. Reject encoded paths and split credentials,
     # while retaining ordinary A/B notation, 4/4 and technical units.
-    for value in (context.question,context.goal,context.revision,*context.facts,*context.constraints):
+    for value in (context.question,context.goal,context.revision,*context.topics,*context.facts,*context.constraints):
         decoded = unquote(unquote(value))
         compact = "".join(decoded.split())
         if (PRIVATE.search(decoded) or key in compact or re.search(

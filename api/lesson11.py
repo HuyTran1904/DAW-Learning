@@ -22,7 +22,9 @@ def teach_offline(q: Question, a: Advice, root: Path) -> None:
             a.explanation = ("Giữ nhịp đã chọn. So cú đánh đầu với lưới rồi kiểm độ trễ thu. "
                              "Nếu chỉ các phách xen kẽ lệch đều, hãy so swing với bản thẳng trước khi sửa groove.")
         return
-    if q.daw not in ("","FL Studio") or a.clips or q.context!="studio":
+    if (q.daw not in ("","FL Studio") or a.clips or q.context!="studio"
+            or q.previous and q.question=="ôn kiến thức" or a.choices or a.first_song
+            or re.search(r"\b(?:ableton|audacity|reaper|logic pro|cubase|cham diem|may db|bao nhieu (?:db|hz|diem)|fl(?: studio)? 20\d\d)\b",words)):
         return
     refs: list[str] = []
     if "sidechain" in topics and re.search(r"la gi|nghia|hoat dong|dung de",words):
@@ -67,6 +69,11 @@ def teach_offline(q: Question, a: Advice, root: Path) -> None:
         return
     a.sources=[source(r) for r in rows[:4]]
     a.index_version=generation
+    # A new chapter must not inherit the old review key from the first FTS hit.
+    a.topic=kb.reference(rows[0]["id"],rows[0]["section"])
+    a.review_topic=""
+    a.lesson_id={"fl-duck":"routing","fl-mixer":"routing","fl-peq2":"spectrum",
+                 "trap-potila":"spectrum"}.get(refs[0])
     a.claims=[]
     a.summary,a.explanation,a.next_action,a.verify=direct,explain,action,check
     a.scope="knowledge"
@@ -81,7 +88,9 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         return a
     rev = a.conversation.revision if a.conversation and a.conversation.revision else q.cloud.id.replace("-", "")[:20]
     a.cloud=Audit(request_id=q.cloud.id, revision=rev, reason="restricted")
-    if (private_text(q) or _blocked(q.question,q.genre) or _blocked(q.goal) or
+    if re.search(r"\b(?:cham diem|bao nhieu diem|dang nghe mu|dap an|luot x|lua chon x|tong tien|billing|the tin dung|chay script)\b",fold(q.question)):
+        return a
+    if (a.routing=="restricted" or private_text(q) or _blocked(q.question,q.genre) or _blocked(q.goal) or
         a.scope=="missing" and a.missing_inputs and a.conversation or
         a.conversation and a.conversation.composition or
         re.search(r"\b(?:clap|abx|dap an|nghe mu|bi an|tieng x|doan x)\b",fold(q.question))):
@@ -102,12 +111,29 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                 a.index_version=generation
         except (OSError,ValueError,sqlite3.Error):
             return a
-    notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
+    # Reload from the verified local generation before egress. Client-facing Source
+    # fields and cached objects are not authorization to share a passage.
+    notes=[]
+    if a.sources:
+        from .coaching import source
+        try:
+            ids=tuple(s.id.partition(":")[0] for s in a.sources[:4])
+            version, approved=kb.lookup(ids,kb.DEFAULT)
+            current={s.id:s for s in map(source,approved)}
+            if version!=a.index_version or any(current.get(s.id)!=s for s in a.sources[:4]):
+                a.cloud.reason="revoked"
+                return a
+            notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
+        except (ValueError,OSError,sqlite3.Error):
+            a.cloud.reason="unavailable"
+            return a
     facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
     limits=constraints(q.question)+[s for s in a.limitations if not PRIVATE.search(s)][:2]
-    if not a.observations:
+    if not any(f.startswith("M") for f in facts):
         limits.append("Không có số đo bài nộp. Không chẩn đoán.")
-    context=Context(question=q.question, goal=q.goal, level=q.level, facts=facts, constraints=limits,revision=rev)
+    style={"r&b":"Pop R&B","pop r&b":"Pop R&B","modern pop":"Modern Pop","trap":"Trap"}.get(q.genre.strip().lower(),"")
+    context=Context(question=q.question, goal=q.goal, level=q.level, topics=intents(q.question),
+                    style=style,facts=facts, constraints=limits,revision=rev)
     def validate(lesson: TeachingPlan) -> None:
         verify(context,lesson)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
