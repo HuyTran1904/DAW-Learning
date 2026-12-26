@@ -308,10 +308,12 @@ def create_app(path: Path) -> FastAPI:
 
     @api.get("/coach-settings")
     def coach_settings() -> dict:
-        return {**Budget(path).status(), "configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
+        return {**Budget(app.state.library11).status(), "configured": bool(os.getenv("GEMINI_API_KEY", "").strip())}
 
     @api.post("/coach-settings")
     def save_settings(settings: Settings) -> dict:
+        if getattr(app.state,"trial12",None):
+            raise HTTPException(403,"Read only")
         if settings.provider == "gemini" and not settings.consent:
             raise HTTPException(422, "Cần đồng ý trước khi chọn Gemini.")
         Budget(path).status(settings)
@@ -319,6 +321,8 @@ def create_app(path: Path) -> FastAPI:
 
     @api.post("/coach-check")
     async def check_connection(action: Action, request: Request) -> Audit:
+        if getattr(app.state,"trial12",None):
+            raise HTTPException(403,"Read only")
         audit, _ = await generate(path, action, Context(question="Check connection"),
                                   disconnected=request.is_disconnected)
         return audit
@@ -338,7 +342,7 @@ def create_app(path: Path) -> FastAPI:
         result = await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
         if question.cloud:
             from .lesson11 import augment
-            return await augment(request,question,result,path)
+            return await augment(request,question,result,app.state.library11)
         return result
 
     @api.post("/analyze")

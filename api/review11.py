@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 
 async def explain(request: Request, report: "Report75 | ReviewResult", context: Context) -> None:
     action=Action.model_validate_json(request.headers["x-coach-action"])
+    trial=getattr(request.app.state,"trial12",None)
+    if trial and (trial.case!="L2" or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
+        return
+    options=trial.options(context,action.epoch) if trial else {}
     plan=None
     def validate(choice: LessonChoice) -> None:
         nonlocal plan
@@ -20,7 +24,16 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
             limitation=context.constraints[0][:300])
     audit,lesson=await generate(request.app.state.library11,action,context,response=LessonChoice,
         instruction=CONTRACT,validate=validate,
-        disconnected=request.is_disconnected)
+        disconnected=request.is_disconnected,**options)
+    if trial:
+        trial.result=audit.model_dump()
+        rows=report.findings
+        if (plan and audit.revision==report.revision
+                and [(r.a,r.b,r.direction) for r in rows]==[(1,0,"closer"),(0,1,"farther"),(0,0,"equal"),(0,0,"equal")]
+                and "240 → +30 tick" in rows[0].detail and "2160 → -24 tick" in rows[1].detail):
+            from hashlib import sha256
+            trial.check=sha256(plan.check.encode()).hexdigest()
+            trial.identifier=report.priority
     report.cloud=audit
     if isinstance(lesson,LessonChoice) and plan:
         report.lesson11=plan
@@ -36,14 +49,27 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
     assert row.metric is not None
     metric=row.metric.describe(report.revision)
     constraints=[report.limit[:340]]
+    if report.kind=="hats":
+        import re
+        # Timing descriptions are computed by align() at PPQ 480, never from file labels.
+        for item in report.findings:
+            shifts=re.findall(r"\d+ → [+-]\d+ tick",item.detail)
+            if shifts:
+                constraints.append(f"Ô {item.bar} · "+", ".join(shifts[:3]))
+            if len(constraints)>=4:
+                break
     if request.headers.get("x-share-repeat")=="1":
         constraints.append("Học viên báo đã gặp lại vị trí này, cần thử lại độc lập.")
-    if row.b is not None:
-        if any(r.direction=="farther" for r in report.findings if r.id!=selected):
-            constraints.append("Có vị trí khác xa đích hơn. Không suy rộng thay đổi này cho toàn bài.")
+    facts=["M0|"+metric]
+    if row.b is not None and row.direction in {"closer","farther"}:
+        other=next((r for r in report.findings if r.id!=selected and r.direction in {"closer","farther"}
+                    and r.direction!=row.direction),None)
+        if other and other.metric:
+            facts.append("M1|"+other.metric.describe(report.revision))
+            constraints.append("Có vị trí khác thay đổi theo chiều khác. Không suy rộng cho toàn bài.")
     await explain(request,report,Context(question="Vì sao ở vị trí này?" if why else "Nên thử gì trước?",
         style={"hats":"Trap","voices":"Pop R&B","hook":"Modern Pop"}[report.kind],
-        facts=["M0|"+metric],goal=report.goal,revision=report.revision,constraints=constraints))
+        facts=facts,goal=report.goal,revision=report.revision,constraints=constraints))
 
 
 async def studio(request: Request, report: "ReviewResult", revision: str, kind: str) -> None:

@@ -1,0 +1,81 @@
+// No routes, screenshots, traces, retries, browser storage or API credentials.
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const path=require("node:path");
+const [url,id,folder,mode,question]=process.argv.slice(2);
+async function main(){
+ const browser=await chromium.launch({channel:"msedge",headless:true,args:["--disable-gpu","--enable-automation"]});
+ try {
+  const page=await browser.newPage({viewport:{width:1366,height:768}});
+  page.setDefaultTimeout(42000);
+  let r,container;
+  if(id==="L2"){
+   await page.goto(url+"/learn/song?style=trap");
+   await page.getByLabel("Hồ sơ làm nhạc").fill("PC");
+   await page.getByLabel("Tên bài").fill("Listen");
+   await page.getByLabel("Dùng Trap cho bài mới").check();
+   await page.getByRole("button",{name:"Tạo hoặc mở bài"}).click();
+   const ui=page.locator(".studies");
+   await ui.locator("summary").first().click();
+   await ui.getByText(/Gửi số đo vị trí/).waitFor();
+   await ui.getByLabel(/Tôi chọn mục tiêu/).check();
+   for(const slot of ["A","B"]){
+    const wait=page.waitForResponse(x=>x.request().method()==="POST"&&x.url().includes("/studies/hats?"));
+    await ui.getByLabel("Bản MIDI "+slot).setInputFiles(path.join(folder,slot+".mid"));
+    const response=await wait;
+    assert(response.request().headers()["x-coach-action"]);
+    if(response.status()!==200)console.error("HTTP-"+slot+"-"+response.status());
+    assert.equal(response.status(),200);
+    await ui.locator(".measured").waitFor();
+    if(slot==="A")await ui.getByLabel("Bản MIDI B").waitFor();
+   }
+   container=ui.locator(".measured");
+   const box=container.locator(".atelierEvidenceBox").first();
+   await box.waitFor();
+   const text=await box.innerText();
+   const check=(await box.locator("p").nth(1).innerText()).replace(/^Tự kiểm · /,"");
+   assert(text.includes("b2-grid") && text.includes("xa đích hơn"));
+   assert((await container.innerText()).includes(mode==="live"?"Gemini đã soạn hướng dẫn":"Mô phỏng"));
+   const receipt=container.locator(".inference code");
+   const [id,revision]=(await receipt.textContent()).split(" ");
+   console.log(JSON.stringify({dom:true,id,revision,check:require("node:crypto").createHash("sha256").update(check).digest("hex")}));
+   return;
+  }else{
+   await page.goto(url+"/studio/analyze");
+   container=page.locator(".mixCoach article");
+   await page.locator(".mixCoach").getByText(/gemini-helium/).first().waitFor();
+   const input=page.getByLabel("Câu hỏi cho Coach");
+   await input.fill(question);
+   const wait=page.waitForResponse(x=>x.url().includes("/mix-coach?")&&x.request().method()==="POST");
+   await input.press("Enter");
+   const response=await wait;
+   const q=JSON.parse(decodeURIComponent(response.request().headers()["x-question"]));
+   assert(q.guided && q.cloud);
+   r=await response.json();
+   assert.equal(response.status(),200);
+   if(id==="L1"){
+    assert(r.sources.some(s=>s.id.startsWith("trap-potila:")));
+    assert(/chưa đo/i.test(r.lesson11.limit));
+   }
+   if(id==="L3"){
+    assert(r.trace12?.some(s=>s.tool==="graph"&&s.ids.length>0));
+    assert(r.trace12.some(s=>s.next==="expand"));
+    assert(r.lesson11.claims.length>=2);
+    assert(/kick/i.test(r.lesson11.direct)&&/nhún/i.test(r.lesson11.direct));
+   }
+  }
+  assert.equal(r.cloud.status,mode==="live"?"applied":"simulated");
+  assert.equal(r.cloud.provider,mode==="live"?"gemini":"mock");
+  assert(r.cloud.applied.length && r.cloud.calls===1 && r.cloud.http_status===200);
+  const box=container.locator(".atelierEvidenceBox").first();
+  await box.waitFor();
+  const text=await box.innerText();
+  for(const key of ["direct","action","check","limit"])assert(text.includes(r.lesson11[key]));
+  assert(!text.includes("toàn bài hay hơn"));
+  const label=await container.innerText();
+  assert(label.includes(mode==="live"?"Gemini đã soạn hướng dẫn":"Mô phỏng"));
+  console.log(JSON.stringify({dom:true,id:r.cloud.request_id,source_ids:(r.sources||[]).map(x=>x.id.split(":")[0]),
+    used:r.lesson11.claims.flatMap(c=>c.evidence_ids),trace:r.trace12||[]}));
+ }finally{await browser.close()}
+}
+main().catch(error=>{console.error("DOM validation failed at "+(error.stack?.split("\n").find(l=>l.includes("live12.cjs:"))?.match(/live12.cjs:\d+/)?.[0]||"browser"));process.exitCode=1});

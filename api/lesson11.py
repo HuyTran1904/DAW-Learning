@@ -114,6 +114,12 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if not q.cloud or q.local or q.context!="studio":
         return a
     rev = a.conversation.revision if a.conversation and a.conversation.revision else q.cloud.id.replace("-", "")[:20]
+    trial=getattr(getattr(getattr(request,"app",None),"state",None),"trial12",None)
+    if trial and trial.case not in ("L1","L3"):
+        return a
+    if trial:
+        from hashlib import sha256
+        rev=sha256(q.question.encode()).hexdigest()[:20]
     a.cloud=Audit(request_id=q.cloud.id, revision=rev, reason="restricted")
     if re.search(r"\b(?:cham diem|bao nhieu diem|dang nghe mu|dap an|luot x|lua chon x|tong tien|billing|the tin dung|chay script)\b",fold(q.question)):
         return a
@@ -172,8 +178,11 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                      required={f"S{i}" for i in range(min(len(notes),len(context.topics)))})
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
+    options=trial.options(context,q.cloud.epoch) if trial else {}
     audit,lesson=await generate(library,q.cloud,context,instruction=CONTRACT,
-                                response=LessonChoice,validate=validate,disconnected=request.is_disconnected)
+                                response=LessonChoice,validate=validate,disconnected=request.is_disconnected,**options)
+    if trial:
+        trial.result=audit.model_dump()
     a.cloud=audit
     if isinstance(lesson,LessonChoice) and plan:
         a.lesson11=plan

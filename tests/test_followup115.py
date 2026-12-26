@@ -157,3 +157,28 @@ def test_upgrade_and_restore_copy(tmp_path):
     restored=Budget(tmp_path/"recovered")
     restored.file.write_bytes(backup.read_bytes())
     assert restored.trials()==ledger.trials()
+
+
+def test_live_ledger_consent_replay_concurrency(tmp_path):
+    from coach.budget11 import Budget,Settings
+    from concurrent.futures import ThreadPoolExecutor
+    db=tmp_path/"stable"
+    ledger=Budget(db)
+    assert ledger.reserve("old","0"*32,True,"L1")=="consent"
+    epoch=ledger.status(Settings(provider="gemini",consent=True))["epoch"]
+    def reserve(i):
+        return Budget(db).reserve(str(i),epoch,True,"L3")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results=list(pool.map(reserve,range(5)))
+    assert results.count("")==1 and results.count("duplicate")==4
+    assert Budget(db).trials()["remaining"]==2
+    ledger.status(Settings())
+    assert ledger.reserve("new",epoch,True,"L1")=="consent"
+
+
+def test_runner_blocked_without_permission(monkeypatch):
+    from tools import live12
+    monkeypatch.delenv("DAW_GEMINI_LIVE",raising=False)
+    monkeypatch.setattr(live12,"report",lambda:{})
+    monkeypatch.setattr(live12,"run_ui",lambda *_:pytest.fail("unauthorized send"))
+    assert live12.execute(True,"L1",False)==2

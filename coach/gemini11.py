@@ -143,13 +143,17 @@ async def generate(library: Path, action: Action, context: Context, *,
     started = time.monotonic()
     audit = Audit(request_id=action.id, revision=context.revision)
     ledger = Budget(library)
-    key = os.getenv("GEMINI_API_KEY", "").strip()
+    key = "offline-fixture-only" if case and transport else os.getenv("GEMINI_API_KEY", "").strip()
     def reject(reason: str) -> tuple[Audit, None]:
         audit.reason = reason
         return audit, None
 
     if not key:
         return reject("missing_key")
+    if auto and transport is None:
+        from .trials12 import LIBRARY,permission
+        if library.resolve()!=LIBRARY.resolve() or not case or permission():
+            return reject("disabled")
     if not re.fullmatch(r"[A-Za-z0-9_\-.]+",key):
         return reject("invalid_key")
     if transport is not None and not isinstance(transport,httpx.MockTransport):
