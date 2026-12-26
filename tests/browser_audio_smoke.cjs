@@ -1743,8 +1743,16 @@ async function main() {
       for(const type of ['keyDown','keyUp'])
         await send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
       for(let i=1;i<=5;i++){
-        await until(()=>evaluate("document.body.innerText.includes('Câu "+i+"/5 ·') && Boolean(document.querySelector('form, [data-testid=stForm] label'))"));
-        await evaluate("document.querySelector('[data-testid=stForm] [role=radiogroup] label').click()");
+        await until(()=>evaluate(`(()=>{
+          const app = document.querySelector('[data-testid=stApp]');
+          const heading = Array.from(document.querySelectorAll('h3'))
+            .find(node => node.textContent.includes('Câu ${i}/5 ·'));
+          const option = document.querySelector('[data-testid=stForm] [role=radiogroup] label');
+          if (app?.getAttribute('data-test-script-state') !== 'notRunning' || !heading || !option)
+            return false;
+          option.click();
+          return true;
+        })()`));
         const ready = name => until(()=>evaluate("Array.from(document.querySelectorAll('button')).some(b=>b.innerText.trim()==="+JSON.stringify(name)+" && !b.disabled)"));
         await ready('Kiểm tra');
         await pressButton('Kiểm tra');
