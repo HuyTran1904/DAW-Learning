@@ -1,0 +1,10 @@
+{
+  "sha256": "f448a6a3ed91361594c6d8d8fdb4368bdfecddec8e194dba5d44177856451db2",
+  "labels": "Codex, provisional, chưa có chuyên gia duyệt",
+  "criteria": "family|approved alternatives per intent (+ separates intents, comma separates IDs), - means abstain|prompt. Directed paths must start at a matched topic and reach a listed approved source within two steps. Same DAW, source section and generation only. No diagnosis from missing evidence.",
+  "replaced": [
+    "n20",
+    "n25"
+  ],
+  "retained": 118
+}

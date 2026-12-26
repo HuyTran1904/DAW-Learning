@@ -160,6 +160,7 @@ class Advice(Model):
     listen_window: list[float] = []
     lesson_id: str | None = None
     missing_inputs: list[str] = []
+    graph_generation: str = ""
     index_version: str = ""
     requested_model: str = ''
     placement: str = ''

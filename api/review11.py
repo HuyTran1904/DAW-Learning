@@ -1,5 +1,7 @@
 """Only typed, locally computed findings leave the submission pipeline."""
 from typing import TYPE_CHECKING
+from coach import graph12 as graph, knowledge as kb
+from .retrieval12 import ERRORS, enabled
 from fastapi import Request
 
 from coach.gemini11 import Action, Context, generate
@@ -15,13 +17,23 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     trial=getattr(request.app.state,"trial12",None)
     if trial and (trial.case!="L2" or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
         return
+    def current() -> None:
+        if getattr(report,"graph_generation",""):
+            graph.checked(kb.DEFAULT,report.index_version,report.graph_generation,
+                          tuple(s.id.split(":")[0] for s in report.sources12))
     options=trial.options(context,action.epoch) if trial else {}
     plan=None
     def validate(choice: LessonChoice) -> None:
         nonlocal plan
+        current()
         plan=compose(context,choice,summary=context.facts[0].partition("|")[2],
             action=getattr(report,"advice","") or getattr(report,"action",""),
-            limitation=context.constraints[0][:300])
+            limitation=context.constraints[0][:300],required={x.split("|")[0] for x in context.facts})
+    try:
+        current()
+    except ERRORS:
+        report.sources12=[]
+        return
     audit,lesson=await generate(request.app.state.library11,action,context,response=LessonChoice,
         instruction=CONTRACT,validate=validate,
         disconnected=request.is_disconnected,**options)
@@ -35,6 +47,12 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
             trial.check=sha256(plan.check.encode()).hexdigest()
             trial.identifier=report.priority
     report.cloud=audit
+    try:
+        current()
+    except ERRORS:
+        report.sources12=[]
+        audit.status,audit.reason,audit.applied="fallback","revoked",[]
+        return
     if isinstance(lesson,LessonChoice) and plan:
         report.lesson11=plan
 
@@ -44,6 +62,19 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
     if swing and report.kind=="hats":
         report.limit+=" Lưới thẳng chỉ để đối chiếu. Swing có chủ đích cần nghe trước khi sửa."
         report.advice="Giữ bản nhún, so hi-hat với bản thẳng ở cùng tốc độ. Kiểm riêng nhát thiếu hoặc thừa trước khi dời nốt."
+    if enabled():
+        from .coaching import source
+        from starlette.concurrency import run_in_threadpool
+        query={"voices":"Xếp bè R&B","hats":"Swing hi-hat" if swing else "Vị trí nốt so với lưới",
+               "hook":"So hook và verse"}[report.kind]
+        try:
+            result=await run_in_threadpool(graph.search,query,kb.DEFAULT)
+            if result.rows:
+                report.sources12=[source(r) for r in result.rows]
+                report.index_version=result.generation
+                report.graph_generation=result.graph
+        except ERRORS:
+            return
     if not request.headers.get("x-coach-action"):
         return
     assert row.metric is not None
@@ -67,6 +98,7 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
         if other and other.metric:
             facts.append("M1|"+other.metric.describe(report.revision))
             constraints.append("Có vị trí khác thay đổi theo chiều khác. Không suy rộng cho toàn bài.")
+    facts.extend(f"S{i}|{s.note}" for i,s in enumerate(report.sources12))
     await explain(request,report,Context(question="Vì sao ở vị trí này?" if why else "Nên thử gì trước?",
         style={"hats":"Trap","voices":"Pop R&B","hook":"Modern Pop"}[report.kind],
         facts=facts,goal=report.goal,revision=report.revision,constraints=constraints))

@@ -34,6 +34,7 @@ export type Advice = {
   listen_window?: Array<number>;
   lesson_id?: string | null;
   missing_inputs?: Array<string>;
+  graph_generation?: string;
   index_version?: string;
   requested_model?: string;
   placement?: string;
@@ -648,6 +649,9 @@ export type Region75 = {
   clips: Array<CoachClip>;
 };
 export type Report75 = {
+  sources12?: Array<Source>;
+  graph_generation?: string;
+  index_version?: string;
   cloud?: Audit | null;
   lesson11?: TeachingPlan | null;
   kind: "voices" | "hats" | "hook";

@@ -131,7 +131,12 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     from coach.gemini11 import PRIVATE
     facts=[f"M{i}|{m.metric} {m.value} {m.unit} từ {m.start} s đến {m.end} s"
            for i,m in enumerate(a.observations[:6]) if m.value is not None]
-    if not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
+    from .retrieval12 import verify, clear, ERRORS, enabled
+    if enabled():
+        from coach.graph12 import restricted
+        if restricted(q.question,q.daw) or a.scope=="missing":
+            return a
+    if not a.graph_generation and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
         from coach.graph11 import retrieve
         from .coaching import source
         from starlette.concurrency import run_in_threadpool
@@ -150,6 +155,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if a.sources:
         from .coaching import source
         try:
+            verify(kb.DEFAULT,a)
             ids=tuple(s.id.partition(":")[0] for s in a.sources[:4])
             version, approved=kb.lookup(ids,kb.DEFAULT)
             current={s.id:s for s in map(source,approved)}
@@ -157,7 +163,9 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                 a.cloud.reason="revoked"
                 return a
             notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
-        except (ValueError,OSError,sqlite3.Error):
+        except ERRORS:
+            if a.graph_generation:
+                clear(a)
             a.cloud.reason="unavailable"
             return a
     facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
@@ -175,7 +183,8 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         nonlocal plan
         plan=compose(context,lesson,summary=a.summary,action=a.next_action,
                      limitation=next(iter(a.limitations),"Chưa đo bài của bạn."),
-                     required={f"S{i}" for i in range(min(len(notes),len(context.topics)))})
+                     required={f"S{i}" for i in range(min(len(notes),6-len(a.observations)) if a.graph_generation else min(len(notes),len(context.topics)))})
+        verify(kb.DEFAULT,a)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
     options=trial.options(context,q.cloud.epoch) if trial else {}
@@ -184,6 +193,14 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if trial:
         trial.result=audit.model_dump()
     a.cloud=audit
+    try:
+        verify(kb.DEFAULT,a)
+    except ERRORS:
+        clear(a)
+        a.cloud.reason="revoked"
+        a.cloud.status="fallback"
+        a.cloud.applied=[]
+        return a
     if isinstance(lesson,LessonChoice) and plan:
         a.lesson11=plan
         a.mode="Gemini" if audit.status=="applied" else "Mô phỏng"

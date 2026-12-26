@@ -12,7 +12,7 @@ from coach.rubric75 import GOOD,Goal,Finding,decode,compare,references
 from coach.practice_score import Score,Note
 from coach.style66 import encode
 from .classroom import Model
-from .mix_coach import CoachClip
+from .mix_coach import CoachClip, Source
 
 router=APIRouter()
 
@@ -27,6 +27,9 @@ from coach.teaching11 import TeachingPlan
 
 
 class Report75(Model):
+    sources12: list[Source] = []
+    graph_generation: str = ""
+    index_version: str = ""
     cloud: Audit | None = None
     lesson11: TeachingPlan | None = None
     kind:Goal

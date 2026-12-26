@@ -1673,3 +1673,7 @@ BLOCKED live 0/2, thiếu cờ và sổ đồng ý, chưa truy vấn tài khoả
 ## 11.7 freeze · từ a271777
 
 PASS tools.graph11, open67, open73 (exit 0, .local-grading/v12/old). FTS Top 1 lần lượt 1/12, 129/135, 149/153. Graph cũ 3/12, Top 3 12/12, sai 0/3. PASS kiểm SHA-256 chuẩn LF và số ca 60/30/30, dev 6/2/2 riêng. Nhãn tạm của Codex, NOT RUN thẩm định chuyên gia. Tiếp theo biên dịch và thử trên dev. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 11.7 · từ c66019c
+
+PASS pytest py7 170/170, npm build, Edge pc7 5/5 avec DAW_GRAPH12=1. tools.eval12 --sets graph11 hold12 (MiniLM CPU, seed 1201) tại .local-grading/v12/hold7. Top 1 cũ 12/12, mới 50/60, Recall@3 113/124, đủ sau cắt 28/30. FAIL nhận sai 2/30 (n20, n25), giữ cờ tắt. Chuyển hai ca thành hồi quy và khóa sealed12 trước khi sửa, 118 ca giữ nguyên, chỉ 2 ca thay mới. Nhãn tạm, live BLOCKED. Tiếp theo sửa phạm vi rồi thử agent. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.

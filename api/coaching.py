@@ -210,6 +210,11 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
                 trace.reason="Chưa xác minh được hỗ trợ từ model. Đang dùng bài ngoại tuyến."
         if _blocked(q.question,q.genre) and q.context=="studio":
             result.routing="restricted"
+        from .retrieval12 import attach, enabled
+        if q.guided and enabled() and not private_text(q) and not _blocked(q.goal):
+            attach(q,result,root)
+            if result.graph_generation:
+                trace.retrieval="Graph 12"
         result.requested_model=requested
         if requested:
             result.placement=getattr(client,"placement","") or "chưa đo"
