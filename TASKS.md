@@ -1693,3 +1693,7 @@ PASS py9 89/89. tools.teaching12 24/24 kiểm tra xác định (mỗi nhóm 8), 
 ## 12.0 candidate · từ 50d7395
 
 PASS lint, typecheck, test:unit 233/233, build SHA-256 index 94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d. PASS pkgchecks 45/45. PASS Ollama local qwen2.5:0.5b CPU 100% via review76.guide, một lượt thật (cpu12/ollama.json). IN_PROGRESS pytest đầy đủ all12/pytest.log và Edge candidate/test.log, 943 ca liệt kê, một worker. NOT RUN cài sạch. Live BLOCKED. Tiếp theo kiểm gói và đối chiếu tổng theo ID. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 12.0 offline · từ 20c3d47
+
+PASS all12 3748 ca Python, 2 cảnh báo. PASS matrix12 24 ca rerank. PASS cài sạch kit12, 72 ca, start-v2.cmd --test và HTTP tại boot12b. Xem TEST-RESULTS. Edge IN_PROGRESS 83/943 ID đã khớp, log .local-grading/v12/candidate/test.log, không khởi động lại suite nếu còn chạy. Tiếp theo đối chiếu đủ ID, chạy gói qua Edge và dry-run L1–L3. Live BLOCKED. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
