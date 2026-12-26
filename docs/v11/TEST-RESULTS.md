@@ -55,3 +55,19 @@ git diff --check
 
 - Mốc mã 1c1e753 đạt 3704/3704 pytest trong 538,47 giây với hai cảnh báo deprecation, 0 trượt, 0 bỏ qua. Edge catalog-final đạt 4/4 trong đó mở đủ 350 bài, kiểm focus sau mỗi lượt, có 35 ảnh cuối học phần. Edge focus-final kiểm lại 40/40 trên bản dựng sau sửa gồm tự kiểm, nghe, Coach, hạn mức, hồ sơ, MIDI, chống ghi đè và khôi phục sổ. Đếm theo ca duy nhất, toàn bộ 243 ca ngoài depth91.spec đã qua trong các nhóm trên.
 - Gói Windows kit-final từ 1c1e753 đạt kiểm SHA-256, cài riêng thành công, không hỏng dependency, 72/72 ca trong 23,31 giây với một cảnh báo Starlette. ZIP nằm trong .local-grading/v11/kit-final, mã SHA-256 là 25281c4da85ab767df088b104148e6102ffc30e23e7bbd67fcccad5f8b905cd5. Tiện ích cũ thiếu Tcl/Tk nên dùng chế độ console. Chưa phát hành.
+
+
+## Đối chiếu cuối theo từng ca Edge
+
+Cùng mã ứng dụng 1c1e753. So danh sách `npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 --list` với từng cặp tên tệp và tiêu đề ca đạt trong ba log cuối dưới .local-grading/v11. Đã bỏ số dòng, nhãn @pc và thời gian khi đối chiếu. Tổng 939 ca trong 104 tệp. Khớp 939, thiếu 0, trùng 0. Đây là kết quả theo nhóm sau kiểm lại.
+
+| Nhóm | Môi trường | Đạt | Trượt | Chưa chạy |
+|---|---|---:|---:|---:|
+| depth-final | Build nguồn, depth91.spec, khoảng 70 phút |696|0|0|
+| kit-edge | Gói Windows cài riêng, trừ depth91.spec, 24,7 phút |240|1|2|
+| kit-retest | Gói Windows, riêng listening-pc.spec, 15,8 giây |3|0|0|
+| Sau đối chiếu | Từng ca duy nhất |939|0|0|
+
+- Depth kiểm bài học, lưu nháp và tự làm cho cả 350 mã. Có 350 ảnh cuối luồng. Solo kiểm nộp, nhận xét, ôn và khởi động lại cho 346 mã. Bốn mã Z01.08, P02.06, A01.10, R05.10 có bài kiểm riêng trong selfstudy và independent.
+- Để lặp nhóm kit-edge, đặt DAW_TEST_ROOT tới thư mục đã giải nén và cài kit-final rồi chạy lệnh có --grep-invert ở trên. Tệp frontend/dist trong gói khớp bản dựng trên máy nguồn. Máy chủ api.e2e của từng ca chạy trong gói với thư viện tạm. Lượt đầu trượt ở beforeAll của R&B do tools.listening_pack chỉ có trong kho nguồn. Hai ca còn lại của tệp chưa được chạy. Sửa thư mục làm việc của công cụ tạo WAV kiểm thử, giữ nguyên máy chủ đích, kiểm tra kiểu thành công và tạo 24 WAV. Chạy lại bằng `npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 listening-pc.spec` trên đúng bản cài, đạt cả R&B, Trap và Pop.
+- Mốc kiểm này không bao gồm nghe thẩm định hay xác thực tài khoản Gemini. Chỉ đối chiếu được đường gọi cục bộ, hợp đồng và xử lý sự cố bằng mô phỏng. Gói thử giữ nguyên mã ứng dụng cùng tài liệu tại thời điểm đóng gói. Nhật ký và kết quả chi tiết cuối nằm trong kho nguồn.

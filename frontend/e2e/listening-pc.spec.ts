@@ -20,7 +20,7 @@ test.beforeAll(() => {
       "--index",
       join(work, "index"),
     ],
-    { cwd: process.env.DAW_TEST_ROOT || "..", windowsHide: true },
+    { cwd: "..", windowsHide: true }, // Developer fixture generator. Only the tested server runs in DAW_TEST_ROOT.
   );
 });
 test.afterAll(() => {

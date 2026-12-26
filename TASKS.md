@@ -1657,3 +1657,7 @@ Các lệnh pytest -q --tb=short đạt 3704/3704 (hai cảnh báo), Edge test:e
 ## 11.5 · 350 bài ngoại tuyến · từ 4e7190a
 
 npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 depth91.spec đã qua 350/350 Depth, 0 trượt, 0 bỏ qua và có đủ 350 ảnh *-solo.png dưới .local-grading/v11/depth-final/results. Đang chạy tiếp 346 Solo trong cùng tiến trình. Bốn ca đặc thù Z01.08, P02.06, A01.10 và R05.10 nằm ở selfstudy và independent. Đã chạy python -m api.e2e từ kit-final cài riêng với khóa bỏ trống. Trang /today khớp bản build, API tải đủ 350 bài, 65 kỹ năng và cấu hình ngoại tuyến. Chưa gọi Google.
+
+## 11.5 · kiểm cuối Edge · từ 909a2ad
+
+Mã ứng dụng 1c1e753. Edge --workers=1 depth91.spec đạt 696/696 trong khoảng 70 phút. DAW_TEST_ROOT trỏ gói Windows kit-final, --grep-invert nhóm Depth và Solo đạt 240/243, 1 trượt và 2 chưa chạy do trước đây beforeAll tìm công cụ phát triển tools.listening_pack trong bản cài. Sửa cwd của bộ tạo dữ liệu kiểm thử, giữ nguyên server trong gói, npm run typecheck đạt và tạo đủ 24 WAV. Chạy lại listening-pc.spec đạt 3/3. Đối chiếu từng tệp và tên ca của depth-final, kit-edge và kit-retest với danh sách 939 ca, khớp 939/939, không trùng, không còn trượt hoặc bỏ qua. git diff --check đạt. Không gọi Google, 0 token, 0 USD. Còn xác thực tài khoản và lời giảng live khi chủ máy bật riêng DAW_GEMINI_LIVE, thẩm định chuyên môn và nghe bằng thiết bị thực. Xem docs/v11/TEST-RESULTS.md và SETUP-WINDOWS.md.
