@@ -1653,3 +1653,7 @@ Edge headless accept11 237 đạt, 1 trượt ở Z01.02, 0 bỏ qua. Sửa vì 
 ## 11.5 · xác nhận bản dựng · từ 1c1e753
 
 Các lệnh pytest -q --tb=short đạt 3704/3704 (hai cảnh báo), Edge test:e2e:pc -- --workers=1 nhóm focus-final đạt 40/40, kit-final kiểm SHA-256 và install.cmd --no-pause đạt 72/72 (một cảnh báo). Không trượt hoặc bỏ qua trong ba lượt này. Đã khởi chạy depth91.spec trong .local-grading/v11/depth-final, 350 Depth và 346 Solo. Đợi kết quả, thử Edge trên gói cài riêng. Cờ live chưa bật, không gửi Google.
+
+## 11.5 · 350 bài ngoại tuyến · từ 4e7190a
+
+npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 depth91.spec đã qua 350/350 Depth, 0 trượt, 0 bỏ qua và có đủ 350 ảnh *-solo.png dưới .local-grading/v11/depth-final/results. Đang chạy tiếp 346 Solo trong cùng tiến trình. Bốn ca đặc thù Z01.08, P02.06, A01.10 và R05.10 nằm ở selfstudy và independent. Đã chạy python -m api.e2e từ kit-final cài riêng với khóa bỏ trống. Trang /today khớp bản build, API tải đủ 350 bài, 65 kỹ năng và cấu hình ngoại tuyến. Chưa gọi Google.
