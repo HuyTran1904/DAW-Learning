@@ -125,6 +125,7 @@ def test_panel_recover_and_change_cut() -> None:
     app = AppTest.from_string("from coach.vocal_comp_ui import vocal_panel\nvocal_panel()", default_timeout=20).run()
     app.checkbox[0].check().run()
     assert not app.exception and app.get("iframe") and app.number_input[1].value == 1460
+    assert app.get("audio")[0].proto.url.startswith("data:audio/wav;base64,")
     app.button[1].click().run()
     assert app.number_input[1].value != 1460
     app.checkbox[1].check().run()
