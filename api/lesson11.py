@@ -17,10 +17,27 @@ def teach_offline(q: Question, a: Advice, root: Path) -> None:
     from .coaching import source
     topics = intents(q.question)
     words = fold(q.question)
+    if a.routing=="restricted":
+        return
     if a.conversation and a.conversation.composition:
-        if "timing" in topics and constraints(q.question):
+        if ("timing" in topics and constraints(q.question) and not a.clips
+                and q.conversation and q.conversation.composition==a.conversation.composition):
+            a.summary=f"Giữ nguyên {a.conversation.composition.tempo} BPM. Kiểm mốc vào trước khi sửa nhịp."
             a.explanation = ("Giữ nhịp đã chọn. So cú đánh đầu với lưới rồi kiểm độ trễ thu. "
                              "Nếu chỉ các phách xen kẽ lệch đều, hãy so swing với bản thẳng trước khi sửa groove.")
+            a.next_action="Bật metronome, lặp một ô. Đối chiếu tiếng click đầu ô với nốt đầu trong Piano roll."
+            a.verify="Tắt swing trên bản sao rồi so với bản gốc. Cả ô lệch đều hay chỉ những nốt xen kẽ thay đổi?"
+            a.limitations=["Chưa có bản thu để đo độ trễ. Swing có thể là lựa chọn tạo độ nhún."]
+            a.practice=a.reflection=""
+            a.claims=[]
+            a.sources=[]
+            if q.daw in ("","FL Studio"):
+                try:
+                    version,rows=kb.lookup(("fl-swing-mix","fl-piano"),root)
+                    a.sources=[source(row) for row in rows]
+                    a.index_version=version
+                except (OSError,ValueError,sqlite3.Error):
+                    pass
         return
     if (q.daw not in ("","FL Studio") or a.clips or q.context!="studio"
             or q.previous and q.question=="ôn kiến thức" or a.choices or a.first_song

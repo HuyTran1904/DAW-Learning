@@ -78,3 +78,13 @@ def test_independent_lesson(tmp_path,prompt,cues):
     text=" ".join((a.summary,a.explanation,a.next_action,a.verify)).lower()
     assert all(cue in text for cue in cues)
     assert a.sources and a.verify and a.next_action and a.inference.calls==0
+
+
+def test_timing_followup_is_about_rhythm_not_pitch(tmp_path):
+    opts=dict(daw="FL Studio",guided=True)
+    initial=coach(Question(question="Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM",**opts),root=tmp_path)
+    question="Chưa muốn tăng lên 100 BPM. Giữ nguyên rồi giải thích vì sao nghe lệch."
+    a=coach(Question(question=question,conversation=initial.conversation,previous=initial.topic,**opts),root=tmp_path)
+    assert a.conversation.composition.tempo==88 and not a.clips
+    assert "click" in a.next_action and "swing" in a.verify and "độ trễ" in a.explanation
+    assert a.limitations and any(s.id.startswith("fl-swing-mix:") for s in a.sources)

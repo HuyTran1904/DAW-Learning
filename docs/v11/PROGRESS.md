@@ -27,3 +27,7 @@ Bản pc5 đạt Edge 10/10 cho clap, home, hành trình và cloud. Ảnh tại 
 ## 11.5 · kiểm soát bằng chứng · từ 2edc299
 
 Lượt pytest -q --tb=short full1 3680 đạt, full2 3697 đạt, mỗi lượt 2 cảnh báo, 0 trượt, 0 bỏ qua. Sau đó kiểm tra ghi nhớ theo nốt của bản nộp cuối, giữ kết quả cục bộ khi mất kết nối, kiểm lại nguồn trước và sau suy luận. python -m api.contracts cập nhật Report75. pytest test_gemini11, test_review76 và test_rubric75 đạt 83/83. Bổ sung phép thử thật tùy chọn --lesson. pytest test_gemini11, test_v11 và test_graph11 đạt 62/62, không dùng kết nối Google. full3 đang chạy. Đã sửa lỗi typecheck do nguồn có thể vắng mặt trong ca Edge mới. Tiếp theo dựng lại PC, thử gói và kiểm giao diện.
+
+## 11.5 · hội thoại liên tục · từ 166ca30
+
+Đã đối chiếu baseline.json với offline.json theo chuỗi lượt. Phép thử timing_followup trượt do lời giải về nhịp còn giao việc hát nốt kết. Sau khi đổi hành động, cách đối chứng và nguồn, pytest tests/test_v11.py tests/test_gemini11.py tests/test_graph11.py tests/test_context70.py -q đạt 65/65. Bốn WAV PCM24 có snapshot LUFS và sample peak không đổi. Lint, tsc và 233/233 Vitest đạt. Gói kit5 cài riêng đạt 72/72. Nhóm Edge accept11 trượt ở lần mở bài thứ hai khi danh mục đã giữ nhóm mở. Đang kiểm lại bằng bản dựng mới với xác nhận focus sau từng bài.
