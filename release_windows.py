@@ -114,7 +114,11 @@ def preview_files(root: Path) -> list[Path]:
     if (root/"api/selfstudy.py").is_file():
         files.extend(root / name for name in COURSE_FILES)
         if (root/"coach/gemini11.py").is_file():
-            files.append(root/"docs/v11/SETUP-WINDOWS.md")
+            files.append(root/"tools/live11.py")
+            files.extend(root/"docs/v11"/name for name in (
+                "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",
+                "baseline.json", "offline.json",
+            ))
         files.extend(root / "docs/v10" / name for name in
                      ("MIGRATION.md", "SOUND_LIBRARY.md", "AUDIO_ASSETS.tsv", "ACCEPTANCE.md"))
         ids = [line.split("\t")[0] for line in (root/"coach/selfstudy.tsv").read_text(

@@ -1,4 +1,4 @@
-# DAW Learning 10.0 · Bản phát triển PC
+# DAW Learning 11.5 · Bản phát triển PC
 
 **FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
 
@@ -22,6 +22,15 @@ npm.cmd --prefix frontend ci
 ```
 
 Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist chỉ cần chạy `.\install.cmd` và `.\start-v2.cmd` trong thư mục mới. Trước khi nâng cấp, đọc [cách sao lưu và phục hồi cả hai SQLite](docs/v10/MIGRATION.md). Tệp WAV, MIDI của bạn cần giữ riêng.
+
+### Học với Coach 11.5
+
+- Mở [Hồ sơ → Cài đặt Coach](http://127.0.0.1:8765/profile) để chọn ngoại tuyến, Ollama hoặc Gemini. Mặc định ngoại tuyến. [Thiết lập và hạn mức](docs/v11/SETUP-WINDOWS.md) giải thích dữ liệu chia sẻ và cách tắt.
+- Vào [Studio → Phân tích](http://127.0.0.1:8765/studio/analyze), hỏi “Sidechain compression là gì?” rồi kiểm nguồn và thử trên bản sao trong FL Studio.
+- Mở [Làm bài nhạc đầu tiên](http://127.0.0.1:8765/learn/song), chọn phong cách và mục **Bài MIDI 4 ô**. Nộp A rồi B, chọn ô và hỏi **Vì sao ở đây?**. Lịch ôn và ghi nhớ tùy chọn lưu trong trình duyệt.
+- Thử [nghe clap trước khi mở lưới](http://127.0.0.1:8765/practice/clap?mode=listen). Hãy nghe hết một vòng rồi chọn sớm, đúng hoặc trễ.
+
+Xem [kết quả kiểm thử](docs/v11/TEST-RESULTS.md), [đánh giá truy xuất](docs/v11/EVAL.md) và [nhật ký](docs/v11/PROGRESS.md).
 
 ### Thử 10.0
 

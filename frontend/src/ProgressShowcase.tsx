@@ -148,8 +148,8 @@ export function AtelierLoungeBento({
   }, []);
 
   const offsetMs = latest
-    ? Math.abs(latest.score.notes[3].tick - 7200) / 4
-    : 150;
+    ? (latest.score.notes[3].tick - 7200) / 4
+    : 0;
   const lufsMetric = ver?.metrics.find((m) =>
     m.name.toLowerCase().includes("lufs"),
   )?.value;
@@ -198,7 +198,7 @@ export function AtelierLoungeBento({
           <div>
             <small>OFFSET</small>
             <strong className="goldText">
-              {!latest ? "—" : offsetMs === 0 ? "0 ms" : `+${offsetMs} ms`}
+              {!latest ? "—" : offsetMs <= 0 ? offsetMs+" ms" : `+${offsetMs} ms`}
             </strong>
           </div>
         </div>

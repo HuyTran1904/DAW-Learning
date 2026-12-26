@@ -1645,3 +1645,7 @@ Lượt pytest -q --tb=short full1 3680 đạt, full2 3697 đạt, mỗi lượt
 ## 11.5 · hội thoại liên tục · từ 166ca30
 
 Đã đối chiếu baseline.json với offline.json theo chuỗi lượt. Phép thử timing_followup trượt do lời giải về nhịp còn giao việc hát nốt kết. Sau khi đổi hành động, cách đối chứng và nguồn, pytest tests/test_v11.py tests/test_gemini11.py tests/test_graph11.py tests/test_context70.py -q đạt 65/65. Bốn WAV PCM24 có snapshot LUFS và sample peak không đổi. Lint, tsc và 233/233 Vitest đạt. Gói kit5 cài riêng đạt 72/72. Nhóm Edge accept11 trượt ở lần mở bài thứ hai khi danh mục đã giữ nhóm mở. Đang kiểm lại bằng bản dựng mới với xác nhận focus sau từng bài.
+
+## 11.5 · mục lục và PC · từ 53ae1ca
+
+Edge headless accept11 237 đạt, 1 trượt ở Z01.02, 0 bỏ qua. Sửa vì nhóm đã mở và phục hồi tìm kiếm khi bấm Tự làm nhạc. npm run build, Edge coach11.spec 5/5, selfstudy.spec 4/4 gồm 350/350 lượt mở bằng bàn phím, xác nhận focus khi trở về và 35 ảnh cuối học phần. Các ca tích hợp 243/243 đã qua khi tính cả kiểm lại theo nhóm. Không tính 696 ca Depth và Solo vào số trên. full3 đạt 3703 ca, 2 cảnh báo, 0 trượt, 0 bỏ qua. Kiểm package pytest test_release_windows và test_install đạt 14/14 sau khi thêm tài liệu và tools.live11 vào danh sách tệp cho phép. Tiếp theo đóng gói, xem kết quả full-final và Edge theo nhóm.

@@ -136,6 +136,7 @@ export function usePlayer() {
     loop = true,
     region?: [number, number],
     click = false,
+    complete?: () => void,
   ) {
     if (playing === name) {
       stop();
@@ -184,7 +185,10 @@ export function usePlayer() {
     node.loopStart = from;
     node.loopEnd = to;
     node.onended = () => {
-      if (source.current === node) stop();
+      if (source.current === node) {
+        stop();
+        complete?.();
+      }
     };
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 1024;

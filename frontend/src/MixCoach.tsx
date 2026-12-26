@@ -292,7 +292,7 @@ export function MixCoach({
         ? "Đang tạo hai mẫu âm trên máy"
         : (file && !card && !shortcut && !knowledge ? "Đang đo trên máy · " : "") +
             "Đang tìm nguồn" +
-            (local ? " · Đang xử lý cục bộ" : ""),
+            (local ? " · Đang xử lý cục bộ" : cloud && !blind && !card && !shortcut ? " · Đang chuẩn bị lời giải thích" : ""),
     );
     const timer = setTimeout(() => {
       if (pending.current !== abort) return;
@@ -525,7 +525,10 @@ export function MixCoach({
             />
           </label>
           {busy ? (
-            <button type="button" className="pillCancelBtn" onClick={reset}>
+            <button type="button" className="pillCancelBtn" onClick={()=>{
+              reset();
+              if(cloud)say("Đã hủy. Lượt đã gửi vẫn có thể tính phí.");
+            }}>
               Hủy
             </button>
           ) : (
@@ -694,6 +697,7 @@ export function MixCoach({
           ))}
         </div>
       )}
+      {inCheck()&&<p>Đang tự kiểm tiếng vỗ tay. <Link to="/practice/clap?mode=listen">Quay lại bài nghe hoặc mở hướng dẫn</Link></p>}
       <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 76}}>
         {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
       </span>
@@ -790,7 +794,7 @@ export function MixCoach({
               ))}
             </div>
           )}
-          {comparison ? (
+          {answer.lesson11 ? null : comparison ? (
             <div
               className="coachComparison"
               aria-label="So sánh từng công cụ"
@@ -816,7 +820,7 @@ export function MixCoach({
               {answer.explanation && (
                 <div className="atelierEvidenceBox">
                   <small className="evidenceEyebrow" aria-hidden="true">
-                    BẰNG CHỨNG ĐO &amp; GIỚI HẠN ÂM HỌC
+                    {answer.observations?.length?"BẰNG CHỨNG ĐO & GIỚI HẠN ÂM HỌC":"GIẢI THÍCH"}
                   </small>
                   <p>{answer.explanation}</p>
                   {!!(answer.limitations ?? []).length && (
@@ -826,14 +830,14 @@ export function MixCoach({
                   )}
                 </div>
               )}
-              {!answer.lesson11 && answer.scope !== "missing" && (
+              {answer.scope !== "missing" && (
                 <div className="atelierActionHeader">
                   <small>
                     HÀNH ĐỘNG TRONG {daw === "other" ? "DAW" : daw.toUpperCase()}
                   </small>
                 </div>
               )}
-              <div hidden={!!answer.lesson11} className="atelierKeycapActionRow">
+              <div className="atelierKeycapActionRow">
                 {!blind && answer.scope !== "missing" && daw === "FL Studio" && (
                   <span className="flKeycapsCol" aria-hidden="true">
                     {/playlist|pattern|clip/i.test(answer.next_action) && (
@@ -1002,7 +1006,7 @@ export function MixCoach({
             <summary>Đối chiếu với Piano roll sau khi nghe</summary>
             <p>{answer.next_action}</p>
           </details>}
-          {!comparison && answer.verify && (
+          {!answer.lesson11 && !comparison && answer.verify && (
             <>
               {answer.symbol && !answer.demo_seconds && <small>Tự kiểm tra với bài tập gốc trong DAW</small>}
               <p>{answer.verify}</p>

@@ -12,7 +12,7 @@ function mark(active:boolean){
 }
 
 export function ClapCheck({score,finish}:{score:Score;finish:()=>void}){
-  const {play,stop,playing,position,deviceError}=usePlayer();
+  const {play,stop,playing,deviceError}=usePlayer();
   const [heard,unlock]=useState(false);
   const [hint,assist]=useState(false);
   const [message,say]=useState("");
@@ -22,14 +22,11 @@ export function ClapCheck({score,finish}:{score:Score;finish:()=>void}){
   const labels=["Sớm","Đúng","Trễ"];
   const answer=Math.sign(offset)+1;
   useEffect(()=>{mark(true)},[]);
-  useEffect(()=>{
-    if(playing&&position>.96)unlock(true);
-  },[playing,position]);
   function choose(i:number){
     stop();
     const result=i===answer;
     say((result?"Đúng rồi. ":"Thử đếm lại cùng tiếng click. ")+
-      (offset?"Tiếng thứ hai vào "+labels[answer].toLowerCase()+" "+Math.abs(offset*150)+" ms. ":"Tiếng thứ hai khớp phách. ")+
+      (offset?"Tiếng thứ hai vào "+labels[answer].toLowerCase()+" "+Math.round(Math.abs(offset)*15000/score.bpm)+" ms. ":"Tiếng thứ hai khớp phách. ")+
       "Phách bốn nằm ở ô 13. "+(offset?"Đưa nốt về đó rồi so lại ở cùng tốc độ.":"Giữ vị trí rồi nghe lại."));
     mark(false);
     try{
@@ -43,7 +40,7 @@ export function ClapCheck({score,finish}:{score:Score;finish:()=>void}){
     <h1>Tự kiểm · Nghe tiếng vỗ tay</h1>
     <p>Đếm đều theo tiếng click. Tiếng vỗ tay thứ hai rơi vào đâu so với phách thứ tư?</p>
     <div className="tools">
-      <button className="cta" onClick={()=>play(score,"clap",false,undefined,true)}>{playing?"Dừng nghe":"Nghe một vòng"}</button>
+      <button className="cta" onClick={()=>play(score,"clap",false,undefined,true,()=>unlock(true))}>{playing?"Dừng nghe":"Nghe một vòng"}</button>
       {heard&&!message&&<button onClick={()=>assist(true)}>Xin gợi ý</button>}
     </div>
     {hint&&<p>Nghe khoảng cách từ click cuối đến tiếng vỗ tay. Nếu tiếng vỗ tay đến sau, hãy chọn Trễ.</p>}

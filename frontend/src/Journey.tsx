@@ -1,6 +1,6 @@
 import {StudyHome} from "./StudyHome";
 import { StudioRibbon } from "./StudioRibbon";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import type { Library } from "./score";
 import { request } from "./http";
@@ -77,6 +77,12 @@ export function Journey({ data, refresh }: Props) {
   const visible = lessons.filter((l) =>
     plain(l.title + " " + l.objective + " " + l.id).includes(plain(q)),
   );
+  // Adjacent levels only. Reordering by category can break prerequisite order.
+  const groups: {start:number;items:typeof visible}[]=[];
+  visible.forEach((item,i)=>{
+    if(item.level!==visible[i-1]?.level)groups.push({start:i,items:[]});
+    groups[groups.length-1].items.push(item);
+  });
   async function change(goal: string) {
     set("Đang lưu…");
     try {
@@ -162,10 +168,11 @@ export function Journey({ data, refresh }: Props) {
         <p>Học từ trên xuống để đi qua các bài nền trước khi đến mục tiêu.</p>
       )}
       {!visible.length && <p>Không tìm thấy bài. Thử từ khóa ngắn hơn.</p>}
-      {visible.map((l, i) => (
-        <Fragment key={l.id}>
-          {l.level !== visible[i - 1]?.level && <h3>{l.level}</h3>}
-          <Link
+      {groups.map(({start,items})=>(
+        <details key={items[0].id} className="skillGroup11"
+          open={!!q || !start || items.some(l=>l.steps>0||l.due||l.id===data.resume)}>
+          <summary>{items[0].level} · {items.filter(l=>l.steps===3).length}/{items.length} kỹ năng đủ bước</summary>
+          {items.map((l,i)=><Link key={l.id}
             to={"/learn/" + l.id}
             className={
               "row lessonNode" +
@@ -178,7 +185,7 @@ export function Journey({ data, refresh }: Props) {
                     : "")
             }
           >
-            <b>{String(i + 1).padStart(2, "0")}</b>
+            <b>{String(start + i + 1).padStart(2, "0")}</b>
             <div>
               {l.title}
               <br />
@@ -190,8 +197,8 @@ export function Journey({ data, refresh }: Props) {
               </small>
             </div>
             <ChevronRight />
-          </Link>
-        </Fragment>
+          </Link>)}
+        </details>
       ))}
     </>
   );

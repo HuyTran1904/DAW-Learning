@@ -125,3 +125,8 @@ main .blindClap11 {max-width:860px;margin:4vh auto}
 main .blindClap11 .tools button {min-width:100px}
 main .blindClap11 [role=status] {color:#edd5ad}
 main .study10+.todayGrid .hero .cta:hover {background:#43372a!important;color:#fff3dd!important}
+
+.skillGroup11 {margin-block:10px;border:1px solid #353238;border-radius:12px;background:#121216}
+.skillGroup11 summary {cursor:pointer;padding:16px 20px;color:#ecd3ad;font-weight:600}
+.skillGroup11 summary:focus-visible {outline:2px solid #f7d5a2}
+.skillGroup11 .lessonNode {margin:8px}

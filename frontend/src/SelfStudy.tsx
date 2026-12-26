@@ -152,7 +152,8 @@ export function SelfStudy({ skills }: { skills: Skill[] }) {
   return (
     <div className="self">
       <div className="snav">
-        <Link to={root}>Tự làm nhạc</Link> · FL Studio trên Windows · Ngoại
+        <Link to={{pathname:root,search:id&&typeof navigation.state?.catalogSearch==="string"
+            ? navigation.state.catalogSearch : ""}}>Tự làm nhạc</Link> · FL Studio trên Windows · Ngoại
         tuyến
         {book && (
           <span>

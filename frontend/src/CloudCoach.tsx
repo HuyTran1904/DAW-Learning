@@ -81,11 +81,12 @@ export function CoachSettings(){
   return <section className="cloudSettings">
     <h2>Cài đặt Coach</h2>
     <p>Âm thanh, MIDI và sổ học ở lại máy. Nếu chọn Gemini, Google sẽ nhận câu hỏi đã lọc, mục tiêu, trình độ, trích đoạn và số đo cần thiết khi bạn gửi. Tránh nhập thông tin riêng tư.</p>
-    <p>{s.model} · dự phòng tối đa {s.estimate} USD mỗi lượt theo giá chuẩn. {s.configured?"Backend có khóa.":"Backend chưa có khóa."}</p>
+    <p>{s.model} · dự phòng tối đa {s.estimate} USD mỗi lượt theo giá chuẩn. {s.configured?"Máy chủ trên PC đã có khóa.":"Máy chủ trên PC chưa có khóa."}</p>
     <div className="tools">{(["offline","ollama","gemini"] as const).map((provider,i)=>
       <button key={provider} disabled={busy} aria-pressed={provider===s.provider}
         onClick={()=>void apply({...s,provider})}>{["Ngoại tuyến","Ollama","Đồng ý dùng Gemini"][i]}</button>)}</div>
-    <p>{s.warning && <strong>Đã dùng từ 80% hạn mức. </strong>}{s.spent.toFixed(5)} USD tháng này · {s.pending} lượt chờ đối soát. Ước tính riêng của ứng dụng có thể khác hóa đơn Google.</p>
+    <p>{s.limit<s.spent+s.estimate?<strong>Không đủ hạn mức cho lượt mới. Bạn vẫn có thể học ngoại tuyến. </strong>:
+        s.warning && <strong>Đã dùng từ 80% hạn mức. </strong>}{s.spent.toFixed(5)} USD tháng này · {s.pending} lượt chờ đối soát. Ước tính riêng của ứng dụng có thể khác hóa đơn Google.</p>
     <div className="tools">
       <label>Hạn mức USD/tháng <input type="number" min="0" max="100" step="0.01" value={s.limit}
         disabled={busy} onChange={e=>set({...s,limit:Number(e.target.value)})}/></label>

@@ -164,7 +164,12 @@ test("Self study every unit via index and keyboard @pc", async ({
       .filter({ hasText: x.id })
       .first();
     const d = link.locator("xpath=ancestor::details[1]");
-    await d.locator("summary").first().click();
+    // A restored group is already expanded. Verify the keyboard target both
+    // when opening a new group and when resuming within the previous one.
+    if (!(await d.evaluate(element => (element as HTMLDetailsElement).open))) {
+      await d.locator("summary").first().click();
+    }
+    await expect(link).toBeVisible();
     await link.press("Enter");
     await expect(ui.getByRole("heading", { level: 1 })).toHaveText(x.goal);
     await expect(ui.locator(".brief")).toContainText(x.listen);
@@ -173,6 +178,7 @@ test("Self study every unit via index and keyboard @pc", async ({
         path: info.outputPath("module-" + x.id + ".png"),
       });
     await ui.getByRole("link", { name: "Tự làm nhạc", exact: true }).click();
+    await expect(link).toBeFocused();
   }
   console.log("Đã mở", units.length);
 });

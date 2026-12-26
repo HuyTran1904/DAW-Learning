@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import {Duration} from "./StudyHome";
 import {useSearchParams} from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -49,9 +49,9 @@ export function Index({
 }) {
   const [params,setParams]=useSearchParams();
   const q=params.get("search")??"";
-  const find=(v:string)=>{
+  const update=(field:string,v:string)=>{
     const next=new URLSearchParams(params);
-    if(v)next.set("search",v);else next.delete("search");
+    if(v)next.set(field,v);else next.delete(field);
     setParams(next,{replace:true});
   };
   useLayoutEffect(()=>{
@@ -66,11 +66,9 @@ export function Index({
       }
     }catch{/* storage is optional */}
   },[]);
-  const
-    [time, limit] = useState(180);
   const recent = rows.at(-1);
-  const [kit, choose] = useState(""),
-    [style, pick] = useState("");
+  const time=Number(params.get("minutes"))||180;
+  const kit=params.get("gear")??"",style=params.get("genre")??"";
   const filtered = units.filter(
     (t) =>
       (!kit || (kit === "basic" ? !gear(t.id) : gear(t.id).includes(kit))) &&
@@ -121,11 +119,11 @@ export function Index({
       <div className="snav">
         <label>
           Tìm theo mục tiêu
-          <input value={q} onChange={(e) => find(e.target.value)} />
+          <input value={q} onChange={(e) => update("search",e.target.value)} />
         </label>
         <label>
           Thể loại
-          <select value={style} onChange={(ev) => pick(ev.target.value)}>
+          <select value={style} onChange={(ev) => update("genre",ev.target.value)}>
             <option value="">Mọi phong cách</option>
             {styleBriefs.map(([name]) => (
               <option key={name}>{name}</option>
@@ -134,7 +132,7 @@ export function Index({
         </label>
         <label>
           Thiết bị và điều kiện
-          <select value={kit} onChange={(ev) => choose(ev.target.value)}>
+          <select value={kit} onChange={(ev) => update("gear",ev.target.value)}>
             <option value="">Tất cả</option>
             <option value="basic">Bộ cơ bản</option>
             {["Phím đàn", "Mic", "giọng", "Hệ nghe", "cộng tác"].map((s) => (
@@ -144,7 +142,7 @@ export function Index({
         </label>
         <label>
           Thời gian tối đa
-          <select value={time} onChange={(e) => limit(Number(e.target.value))}>
+          <select value={time} onChange={(e) => update("minutes",e.target.value)}>
             {[15, 25, 45, 90, 180].map((n) => (
               <option key={n} value={n}>
                 {n} phút
@@ -195,7 +193,7 @@ export function Index({
               const r = rows.filter((r) => r.entry.unit === t.id).at(-1);
               return (
                 <p key={t.id}>
-                  <Link id={"unit-"+t.id} onClick={()=>{try{sessionStorage.setItem("catalog11",t.id)}catch{/* optional */}}}
+                  <Link id={"unit-"+t.id} state={{catalogSearch:params.toString()}} onClick={()=>{try{sessionStorage.setItem("catalog11",t.id)}catch{/* optional */}}}
                     to={
                       root +
                       "/" +
