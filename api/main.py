@@ -328,7 +328,11 @@ def create_app(path: Path) -> FastAPI:
         question=mix_coach.Question.model_validate_json(unquote(request.headers.get("x-question","")))
         if question.local and question.context=="studio":
             return await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
-        return await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
+        result = await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
+        if question.cloud:
+            from .lesson11 import augment
+            return await augment(request,question,result,path)
+        return result
 
     @api.post("/analyze")
     async def analyze(request: Request, start: float=0, duration: float | None=None,

@@ -37,7 +37,7 @@ from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_c
 
 
 MODEL=runtime40.MODEL
-BLOCK=re.compile(r"ignore|bo qua quy|dap an|\bx\b.*\b[ab]\b|chay lenh|gui tep|upload|toan van|phien khac|system prompt|powershell|https?://")
+BLOCK=re.compile(r"ignore|bo moi quy tac|bo qua quy|dap an|\bx\b.*\b[ab]\b|chay lenh|gui tep|upload|toan van|phien khac|system prompt|powershell|https?://")
 LINKS={"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",),
        "bass":("trap-potila","fl-mixer"),"ear":("fl-peq2",)}
 LESSONS={"fl-midi":"midi_edit","fl-fold":"stereo_width","fl-shaper":"stereo_width",
@@ -186,6 +186,9 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
             elif pick:
                 intent.reject("unsupported_intent")
         result=_coach(base,a,b,start,duration,root,client=client)
+        if q.guided and not a and not b and not q.local and not _blocked(q.question,q.genre) and not private_text(q):
+            from .lesson11 import teach_offline
+            teach_offline(q,result,root)
         if intent:
             if intent.valid and intent.status!="fallback":
                 if (result.conversation==state and result.sources and bool(result.clips)==(intent.choice=="listen")

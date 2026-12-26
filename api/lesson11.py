@@ -1,0 +1,107 @@
+"""Grounded explanations; never give generated text access to the grader."""
+from pathlib import Path
+import re
+import sqlite3
+
+from fastapi import Request
+from coach import knowledge as kb
+from coach.gemini11 import Audit, Context, generate
+from coach.teaching11 import Lesson, INSTRUCTION, VERSION, constraints, intents, verify
+from coach.intent import fold
+from .mix_coach import Question, Advice
+from .lesson_plan import private_text
+
+
+def teach_offline(q: Question, a: Advice, root: Path) -> None:
+    from .coaching import source
+    topics = intents(q.question)
+    words = fold(q.question)
+    if a.conversation and a.conversation.composition:
+        if "timing" in topics and constraints(q.question):
+            a.explanation = ("Giữ nhịp đã chọn. So cú đánh đầu với lưới rồi kiểm độ trễ thu. "
+                             "Nếu chỉ các phách xen kẽ lệch đều, hãy so swing với bản thẳng trước khi sửa groove.")
+        return
+    if q.daw not in ("","FL Studio") or a.clips or q.context!="studio":
+        return
+    refs: list[str] = []
+    if "sidechain" in topics and re.search(r"la gi|nghia|hoat dong|dung de",words):
+        refs=["fl-duck"]
+        direct="Nén sidechain dùng mức của một tín hiệu để điều khiển độ nén trên tín hiệu khác."
+        explain="Ví dụ kick là nguồn kích hoạt. Đặt máy nén trên bass để bass lùi lúc kick đánh rồi trở lại giữa hai cú."
+        action="Trong Mixer, gửi kick bằng Sidechain to this track tới bass. Trong Fruity Limiter của bass, chọn COMP và chọn kick làm SIDECHAIN."
+        check="Tắt rồi bật nén ở cùng mức nghe. Bass có trở lại trước cú kick kế tiếp không?"
+    elif "vocal" in topics and re.search(r"chim|lan|lap|mo|nho",words):
+        refs=["fl-mixer","pop-bvs"]
+        direct="Kiểm mức giọng trước khi chỉnh EQ. Giọng nhỏ và giọng bị nhạc cụ che có thể nghe khá giống nhau."
+        explain="EQ tăng hoặc giảm từng vùng tần số. Nếu lời chỉ mờ khi bật một bè, hãy thử giảm nhẹ vùng cạnh tranh trên bè đó."
+        action="Lặp câu khó nghe trong Playlist. Giữ giọng cố định, hạ từng bè đệm một trong Mixer."
+        check="Cân mức nghe A và B ở cùng câu. Lời rõ hơn mà giọng vẫn tự nhiên không?"
+        if "section" in topics:
+            refs.append("pop-verse")
+            direct="So chorus với verse trước. Chênh mức giữa hai đoạn có thể làm bạn đánh giá sai cả giọng lẫn kick."
+            action="Đánh dấu đoạn cuối verse và đầu chorus. So ở mức gốc rồi cân mức nghe tạm trên bản sao."
+            explain="Sau đó kiểm lời hát với từng bè đệm, rồi tắt và bật bass để nghe đầu kick. Mỗi lần chỉ đổi một yếu tố."
+        if "bass" in topics:
+            refs.append("trap-potila")
+            check+=" So thêm độ rõ của kick khi bass vào, giữ nguyên mốc phát."
+    elif "eq" in topics and re.fullmatch(r"(?:cho (?:minh|em) hoi )?(?:eq|equalizer) (?:la gi|dung de lam gi)[ ?!.]*",words):
+        refs=["fl-peq2"]
+        direct="EQ là bộ cân bằng âm sắc. Nó tăng hoặc giảm một vùng tần số mà không cần đổi mức toàn bộ âm thanh."
+        explain="Ví dụ giảm phần trầm của tiếng đàn có thể giúp bạn nghe phần thân tiếng mỏng đi."
+        action="Mở Fruity Parametric EQ 2 trên Insert của đàn, lặp một câu và hạ nhẹ một vùng trầm."
+        check="Bật và tắt EQ ở mức nghe tương đương. Bạn nghe phần nào thay đổi khi cả ban nhạc cùng chơi?"
+    elif "bass" in topics and re.search(r"kick",words) and re.search(r"bass|808",words) and re.search(r"che|lap|lan",words):
+        refs=["trap-potila","fl-mixer"]
+        direct="Chưa có stem kick và bass riêng nên chưa thể xác nhận hai tiếng che nhau."
+        explain="Nếu đầu kick chỉ mất rõ khi bass vào, che lấp là một giả thuyết cần thử."
+        action="Đặt hai stem từ cùng mốc trong Playlist. Nghe A chỉ kick rồi B có thêm bass, giữ nguyên mức kick."
+        check="Lặp cùng ô và giảm riêng bass trên bản sao. Đầu kick có rõ hơn trong toàn mix không?"
+    else:
+        return
+    try:
+        generation,rows=kb.lookup(tuple(refs),root)
+    except (OSError,ValueError,sqlite3.Error):
+        return
+    if not set(refs).issubset({r["id"] for r in rows}):
+        return
+    a.sources=[source(r) for r in rows[:4]]
+    a.index_version=generation
+    a.claims=[]
+    a.summary,a.explanation,a.next_action,a.verify=direct,explain,action,check
+    a.scope="knowledge"
+    a.missing_inputs=[]
+    a.practice=a.reflection=""
+    a.limitations=["Chưa đo bản thu. Đây là phép thử nghe, chưa xác nhận nguyên nhân."]
+
+
+async def augment(request: Request, q: Question, a: Advice, library: Path) -> Advice:
+    from .coaching import _blocked
+    if not q.cloud or q.local or q.context!="studio":
+        return a
+    rev = a.conversation.revision if a.conversation and a.conversation.revision else q.cloud.id.replace("-", "")[:20]
+    a.cloud=Audit(request_id=q.cloud.id, revision=rev, reason="restricted")
+    if (private_text(q) or _blocked(q.question,q.genre) or _blocked(q.goal) or
+        a.scope=="missing" and a.missing_inputs and a.conversation or
+        a.conversation and a.conversation.composition or
+        re.search(r"\b(?:clap|abx|dap an|nghe mu|bi an|tieng x|doan x)\b",fold(q.question))):
+        return a
+    from coach.gemini11 import PRIVATE
+    facts=[f"M{i}|{m.metric} {m.value} {m.unit} từ {m.start} s đến {m.end} s"
+           for i,m in enumerate(a.observations[:6]) if m.value is not None]
+    notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
+    facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
+    limits=constraints(q.question)+[s for s in a.limitations if not PRIVATE.search(s)][:2]
+    if not a.observations:
+        limits.append("Không có số đo bài nộp. Không chẩn đoán.")
+    context=Context(question=q.question, goal=q.goal, level=q.level, facts=facts, constraints=limits,revision=rev)
+    def validate(lesson: Lesson) -> None:
+        verify(context,lesson)
+        if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
+            raise ValueError("revoked")
+    audit,lesson=await generate(library,q.cloud,context,instruction=VERSION+"\n"+INSTRUCTION,
+                                response=Lesson,validate=validate,disconnected=request.is_disconnected)
+    a.cloud=audit
+    if isinstance(lesson,Lesson):
+        a.lesson11=lesson
+        a.mode="Gemini" if audit.status=="applied" else "Mô phỏng"
+    return a

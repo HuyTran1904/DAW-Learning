@@ -15,7 +15,7 @@ from .budget11 import Budget, HOLD, MAX_INPUT, MAX_OUTPUT, MODEL, NANO
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL
 SLOT = BoundedSemaphore(1)
-PRIVATE = re.compile(r"(?i)(?:[\\/@]|(?:https?|data|file):|[A-Za-z0-9+=_-]{32}|"
+PRIVATE = re.compile(r"(?i)(?:[\\@]|(?<![A-Za-z0-9])/|/[^\s]+/|(?:https?|data|file):|[A-Za-z0-9+=_-]{32}|"
                      r"\.(?:wav|mp3|midi?|flac|flp|png|jpe?g|zip)\b|api.?key|bearer|base64|"
                      r"system prompt|ignore|bỏ (qua |mọi )?quy tắc|chạy lệnh|password|mật khẩu)")
 
@@ -63,7 +63,7 @@ class Probe(Strict):
 def payload(context: Context, instruction: str, response: type[Strict], key: str) -> dict:
     text = context.model_dump_json()
     plain = " ".join([context.question, context.goal, context.revision, *context.facts, *context.constraints])
-    if PRIVATE.search(plain) or key in text:
+    if PRIVATE.search(plain) or key in text or any(PRIVATE.search(s) for s in (context.question,context.goal)):
         raise ValueError("privacy")
     body = {"systemInstruction": {"parts": [{"text": instruction}]},
             "contents": [{"role": "user", "parts": [{"text": text}]}],
@@ -160,7 +160,7 @@ async def generate(library: Path, action: Action, context: Context, *,
         return reject("timeout")
     except httpx.HTTPError:
         return reject("network")
-    except (ValueError, LookupError, TypeError, AttributeError, OverflowError):
+    except (ValueError, LookupError, TypeError, AttributeError, OverflowError, RecursionError):
         return reject("invalid")
     finally:
         SLOT.release()

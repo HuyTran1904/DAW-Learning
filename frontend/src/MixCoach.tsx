@@ -1,3 +1,4 @@
+import {useProvider,action,Teaching,Receipt} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CoachPlayer } from "./CoachPlayer";
@@ -130,7 +131,10 @@ export function MixCoach({
   const [rerank, rank] = useState(false);
   const [model,chooseModel]=useState<NonNullable<CoachQuestion["model"]>>("qwen2.5:0.5b");
   const [device,place]=useState<NonNullable<CoachQuestion["device"]>>("cpu");
-  const [local, enable] = useState(false);
+  const settings=useProvider();
+  const [override, enable] = useState<boolean>();
+  const local=override ?? (!ear && settings?.provider==="ollama");
+  const cloud=!ear && !local && settings?.provider==="gemini";
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
@@ -307,6 +311,7 @@ export function MixCoach({
         genre: genre || prefs.genre,
         aligned: !!b && aligned,
         local: local && !demo, model, device, guided: true,
+        cloud:cloud && !blind && !demo && !shortcut && !card ? action(settings) : undefined,
         rerank: !ear && rerank && !demo,
         context: ear ? "ear" : "studio",
       });
@@ -475,6 +480,7 @@ export function MixCoach({
         )}
       </div>
 
+      {cloud&&<small>Gửi câu hỏi đã lọc và căn cứ tới {settings.model} · dự phòng {settings.estimate} USD/lượt. <Link to="/profile">Cài đặt</Link></small>}
       {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       <form
         className="askDesk atelierAskForm"
@@ -738,7 +744,9 @@ export function MixCoach({
               )}
             </small>
           </div>
-          {answer.inference && <details className="inference">
+          {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
+          {!blind && answer.lesson11 && <Teaching lesson={answer.lesson11}/>}
+          {!answer.cloud && answer.inference && <details className="inference">
             <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
             <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
             <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
@@ -747,7 +755,7 @@ export function MixCoach({
           {answer.retrieval && <small> · {answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
-          <h3>{answer.summary}</h3>
+          {answer.lesson11 ? <details><summary>Hướng dẫn tại máy</summary>{answer.summary}</details> : <h3>{answer.summary}</h3>}
           {answer.first_song && <Link className="cta" to={"/learn/song"+(answer.song_style?"?style="+answer.song_style:"")}>Làm bài nhạc đầu tiên →</Link>}
           {!ear && skill && answer.scope !== "missing" && (
             <div className="tools">

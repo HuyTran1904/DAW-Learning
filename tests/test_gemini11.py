@@ -101,3 +101,58 @@ def test_auto_cap_and_disabled(ready):
     db,action=ready
     assert asyncio.run(generate(db,action,Context(question="check"),auto=True))[0].calls==0
     assert [Budget(db).reserve(str(i),"",True) for i in range(4)]==["","","","test_limit"]
+
+def lesson_data():
+    return dict(direct="EQ thay đổi âm sắc.",claims=[],action="Thử hạ trầm.",check="So cùng mức nghe.",
+                limit="",hypothesis="",followup="")
+
+
+def test_prompt():
+    from coach.teaching11 import INSTRUCTION,VERSION
+    assert VERSION and "Không tự nhận đã nghe file" in INSTRUCTION and "Giải thích" not in VERSION
+
+
+@pytest.mark.parametrize("line",["Giảm đúng 3 dB", "Tôi đã nghe bản thu", "Xem https://x.vn", "Bạn đã thành thạo", "Bản này đạt 10 XP"])
+def test_unsupported(line):
+    from coach.teaching11 import verify, Lesson
+    data=lesson_data()
+    data["direct"]=line
+    with pytest.raises(ValueError):
+        verify(Context(question="EQ"),Lesson(**data))
+
+
+def test_exact_evidence():
+    from coach.teaching11 import verify,Lesson
+    context=Context(question="Đo",facts=["M0|A −8 dBFS từ 0 s đến 2 s"])
+    data=lesson_data()
+    data.update(limit="Chỉ ở đoạn đang đo",claims=[dict(text=context.facts[0][3:],kind="measured",evidence_ids=["M0"])])
+    verify(context,Lesson(**data))
+    for key,value in (("kind","reference"),("text","A 8 dBFS từ 0 s đến 2 s"),("evidence_ids",["M7"])):
+        with pytest.raises(ValueError):
+            verify(context,Lesson(**{**data,"claims":[{**data["claims"][0],key:value}]}))
+
+
+def test_two_generated_explanations(ready,monkeypatch):
+    from api import lesson11
+    from api.coaching import coach,Question
+    from coach import knowledge
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+    root=ready[0].parent/"kb"
+    knowledge.build(root)
+    q=Question(question="EQ là gì?",guided=True,cloud=ready[1])
+    version=knowledge.active(root)
+    a=coach(q,root=root)
+    monkeypatch.setattr(knowledge,"DEFAULT",root)
+    monkeypatch.setattr(knowledge,"active",lambda:version)
+    before=a.model_dump(exclude={"lesson11","cloud","mode"})
+    for text in ("Nghe tiếng đàn trước.","So tiếng hát và đàn."):
+        data=lesson_data()
+        data["direct"]=text
+        async def simulate(*args,**kwargs):
+            return await generate(*args,**kwargs,transport=httpx.MockTransport(lambda r:reply(data)))
+        monkeypatch.setattr(lesson11,"generate",simulate)
+        q.cloud=Action(id=str(uuid4()),epoch=ready[1].epoch)
+        a=asyncio.run(lesson11.augment(SimpleNamespace(is_disconnected=AsyncMock(return_value=False)),q,a,ready[0]))
+        assert a.cloud.status=="simulated" and a.lesson11.direct==text, a.cloud.reason
+        assert before==a.model_dump(exclude={"lesson11","cloud","mode"})

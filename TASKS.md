@@ -1621,3 +1621,7 @@ main và origin/main cùng 1778e6fbeabdc6953af1a46fc2465dfa19a067b7. Hai prompt 
 ## 11.1 · từ 3cbbc45
 
 httpx 0.28.1 đã khóa. Chỉ dùng Helium, sổ giao dịch riêng, dự phòng tối đa 0,0306 USD/lượt. pytest tests/test_gemini11.py đạt 18/18 mô phỏng, npm run build đạt, Edge cloud11 đạt 1/1 khi bỏ khóa ở tiến trình con. Chưa chạy thật vì thiếu cờ của chủ máy. Tiếp theo nối lời giảng với bằng chứng.
+
+## 11.2 · từ d22ec78
+
+pytest tests/test_gemini11.py tests/test_v11.py đạt 33/33 sau khi sửa bộ lọc chặn nhầm UUID nội bộ. Hai lời giảng mô phỏng hợp lệ thay đổi nội dung và giữ trường gốc. Build đạt, Edge cloud11 novice40 đạt 4/4, gồm thay lời giảng ở UI và thử ngoại tuyến. Chưa xác minh tài khoản, không có token thật. Tiếp theo đánh giá truy xuất.

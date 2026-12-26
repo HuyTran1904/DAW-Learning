@@ -18,7 +18,12 @@ from coach.guidance71 import Inference
 from coach.runtime40 import Tag, Device, MODEL
 
 
+from coach.gemini11 import Action, Audit
+from coach.teaching11 import Lesson
+
+
 class CoachQuestion(Model):
+    cloud: Action | None = None
     conversation: Conversation | None = None
     question: str = Field(min_length=1, max_length=500)
     daw: Literal["", "FL Studio", "Ableton Live", "Audacity", "other"] = ""
@@ -125,6 +130,8 @@ class CoachClip(Model):
 
 
 class Advice(Model):
+    cloud: Audit | None = None
+    lesson11: Lesson | None = None
     inference: Inference | None = None
     preview_revision: str = ''
     style_focus: int = 0

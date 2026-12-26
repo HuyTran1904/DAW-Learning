@@ -97,3 +97,21 @@ export function CoachSettings(){
     {audit&&<Receipt audit={audit}/>}
   </section>
 }
+
+export type Lesson={
+  direct:string; hypothesis:string; action:string; check:string; followup:string;limit:string;
+  claims:{kind:string;text:string;evidence_ids:string[]}[];
+};
+export function Teaching({lesson:l}:{lesson:Lesson}){
+  return <section className="atelierEvidenceBox">
+    <h3>{l.direct}</h3>
+    <p><strong>Thử trước · </strong>{l.action}</p>
+    <p><strong>Tự kiểm · </strong>{l.check}</p>
+    {!!l.hypothesis&&<p>Giả thuyết · {l.hypothesis}</p>}
+    {!!l.limit&&<small>{l.limit}</small>}
+    {!!l.followup&&<p>{l.followup}</p>}
+    {l.claims.length?<details><summary>Căn cứ</summary>{l.claims.map((c,i)=>
+      <p key={i}>{c.kind==="measured"?"Số đo":"Ghi chú"} · {c.text}</p>)}</details>:
+      <small>Kiến thức chung, chưa đối chiếu với nguồn.</small>}
+  </section>
+}
