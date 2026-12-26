@@ -19,7 +19,7 @@ from coach.runtime40 import Tag, Device, MODEL
 
 
 from coach.gemini11 import Action, Audit
-from coach.teaching11 import Lesson
+from coach.teaching11 import TeachingPlan
 
 
 class CoachQuestion(Model):
@@ -131,7 +131,7 @@ class CoachClip(Model):
 
 class Advice(Model):
     cloud: Audit | None = None
-    lesson11: Lesson | None = None
+    lesson11: TeachingPlan | None = None
     inference: Inference | None = None
     preview_revision: str = ''
     style_focus: int = 0

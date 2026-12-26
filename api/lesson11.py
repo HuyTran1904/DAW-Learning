@@ -7,7 +7,7 @@ import os
 from fastapi import Request
 from coach import knowledge as kb
 from coach.gemini11 import Audit, Context, generate
-from coach.teaching11 import Lesson, INSTRUCTION, VERSION, constraints, intents, verify
+from coach.teaching11 import TeachingPlan, INSTRUCTION, VERSION, constraints, intents, verify
 from coach.intent import fold
 from .mix_coach import Question, Advice
 from .lesson_plan import private_text
@@ -108,14 +108,14 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if not a.observations:
         limits.append("Không có số đo bài nộp. Không chẩn đoán.")
     context=Context(question=q.question, goal=q.goal, level=q.level, facts=facts, constraints=limits,revision=rev)
-    def validate(lesson: Lesson) -> None:
+    def validate(lesson: TeachingPlan) -> None:
         verify(context,lesson)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
     audit,lesson=await generate(library,q.cloud,context,instruction=VERSION+"\n"+INSTRUCTION,
-                                response=Lesson,validate=validate,disconnected=request.is_disconnected)
+                                response=TeachingPlan,validate=validate,disconnected=request.is_disconnected)
     a.cloud=audit
-    if isinstance(lesson,Lesson):
+    if isinstance(lesson,TeachingPlan):
         a.lesson11=lesson
         a.mode="Gemini" if audit.status=="applied" else "Mô phỏng"
     return a

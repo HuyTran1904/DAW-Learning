@@ -23,7 +23,7 @@ class Statement(Strict):
     evidence_ids: list[str] = Field(min_length=1, max_length=1)
 
 
-class Lesson(Strict):
+class TeachingPlan(Strict):
     direct: str = Field(min_length=8, max_length=550)
     claims: list[Statement] = Field(max_length=4)
     hypothesis: str = Field(max_length=280)
@@ -34,7 +34,7 @@ class Lesson(Strict):
 
 
 def verify(context: Context, lesson: Strict) -> None:
-    if not isinstance(lesson, Lesson):
+    if not isinstance(lesson, TeachingPlan):
         raise ValueError("schema")
     allowed = dict(f.split("|",1) for f in context.facts)
     measured = {k for k in allowed if k.startswith("M")}

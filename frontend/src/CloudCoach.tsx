@@ -5,11 +5,7 @@ export type Settings = {
   limit:number; spent:number; estimate:number; pending:number; warning:boolean;
   configured:boolean; model:string; epoch:string;
 };
-export type Audit = {
-  request_id:string; revision:string; status:string; reason:string;
-  requested:string; received:string; calls:number; usd:number; held:boolean;
-  elapsed_ms:number; input_tokens:number; output_tokens:number; thoughts:number;
-};
+import type {Audit, TeachingPlan as Lesson} from "./models";
 const headers={"x-classroom":"1","content-type":"application/json"};
 const endpoint="/api/v1/coach-settings";
 
@@ -41,9 +37,9 @@ export function Receipt({audit:a}:{audit:Audit}){
   };
   return <details className="inference">
     <summary>{a.status==="applied"?"Gemini · Đã xác thực":a.status==="simulated"?"Mô phỏng":
-      "Ngoại tuyến · "+(reason[a.reason]||"Không xác minh được phản hồi.")}</summary>
+      "Ngoại tuyến · "+(reason[a.reason??""]||"Không xác minh được phản hồi.")}</summary>
     <p>{a.received||a.requested} · {a.calls} lượt · {a.elapsed_ms} ms · {a.input_tokens} token vào · {a.output_tokens} ra · {a.thoughts} suy luận</p>
-    <p>{a.held?"Đang dự phòng":"Ước tính"} {a.usd.toFixed(6)} USD · {a.reason}</p>
+    <p>{a.held?"Đang dự phòng":"Ước tính"} {(a.usd??0).toFixed(6)} USD · {a.reason}</p>
     <code style={{overflowWrap:"anywhere"}}>{a.request_id}</code>
   </details>
 }
@@ -98,10 +94,6 @@ export function CoachSettings(){
   </section>
 }
 
-export type Lesson={
-  direct:string; hypothesis:string; action:string; check:string; followup:string;limit:string;
-  claims:{kind:string;text:string;evidence_ids:string[]}[];
-};
 export function Teaching({lesson:l}:{lesson:Lesson}){
   return <section className="atelierEvidenceBox">
     <h3>{l.direct}</h3>
@@ -114,4 +106,13 @@ export function Teaching({lesson:l}:{lesson:Lesson}){
       <p key={i}>{c.kind==="measured"?"Số đo":"Ghi chú"} · {c.text}</p>)}</details>:
       <small>Kiến thức chung, chưa đối chiếu với nguồn.</small>}
   </section>
+}
+
+export function coachHeaders(s?:Settings):Record<string,string>{
+  return s?.provider==="gemini"?{"x-coach-action":JSON.stringify(action(s))}:{};
+}
+
+export function ReviewTeaching({report}:{report:{cloud?:Audit|null;lesson11?:Lesson|null}}){
+  return <>{report.cloud&&<Receipt audit={report.cloud}/>}
+    {report.lesson11&&<Teaching lesson={report.lesson11}/>}</>;
 }

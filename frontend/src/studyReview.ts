@@ -1,12 +1,13 @@
 import type { RecordEntry } from "./models";
 
+export const reviewAt=(saved:number,week:boolean)=>saved+(week?168:48)*3600000;
 export function reviewDates(records: RecordEntry[]) {
   const first = records.find(
     (r) => r.entry.state === "checked" && r.entry.brief === 1,
   );
   if (!first) return [];
   return (["recall", "week"] as const).map((challenge, index) => {
-    const at = Date.parse(first.saved) + (index ? 168 : 48) * 3600000;
+    const at = reviewAt(Date.parse(first.saved),!!index);
     // Re-saving old notes after the boundary is not a fresh attempt.
     const seen = new Set<number>();
     const done = records.some((r) => {

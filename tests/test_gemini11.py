@@ -114,22 +114,22 @@ def test_prompt():
 
 @pytest.mark.parametrize("line",["Giảm đúng 3 dB", "Tôi đã nghe bản thu", "Xem https://x.vn", "Bạn đã thành thạo", "Bản này đạt 10 XP"])
 def test_unsupported(line):
-    from coach.teaching11 import verify, Lesson
+    from coach.teaching11 import verify, TeachingPlan
     data=lesson_data()
     data["direct"]=line
     with pytest.raises(ValueError):
-        verify(Context(question="EQ"),Lesson(**data))
+        verify(Context(question="EQ"),TeachingPlan(**data))
 
 
 def test_exact_evidence():
-    from coach.teaching11 import verify,Lesson
+    from coach.teaching11 import verify,TeachingPlan
     context=Context(question="Đo",facts=["M0|A −8 dBFS từ 0 s đến 2 s"])
     data=lesson_data()
     data.update(limit="Chỉ ở đoạn đang đo",claims=[dict(text=context.facts[0][3:],kind="measured",evidence_ids=["M0"])])
-    verify(context,Lesson(**data))
+    verify(context,TeachingPlan(**data))
     for key,value in (("kind","reference"),("text","A 8 dBFS từ 0 s đến 2 s"),("evidence_ids",["M7"])):
         with pytest.raises(ValueError):
-            verify(context,Lesson(**{**data,"claims":[{**data["claims"][0],key:value}]}))
+            verify(context,TeachingPlan(**{**data,"claims":[{**data["claims"][0],key:value}]}))
 
 
 def test_two_generated_explanations(ready,monkeypatch):
@@ -156,3 +156,35 @@ def test_two_generated_explanations(ready,monkeypatch):
         a=asyncio.run(lesson11.augment(SimpleNamespace(is_disconnected=AsyncMock(return_value=False)),q,a,ready[0]))
         assert a.cloud.status=="simulated" and a.lesson11.direct==text, a.cloud.reason
         assert before==a.model_dump(exclude={"lesson11","cloud","mode"})
+
+@pytest.mark.parametrize("kind,bad",[("voices",12),("hats",-1),("hook",240)])
+def test_study_cloud_uses_verified_metric_only(ready,kind,bad,monkeypatch):
+    from fastapi.testclient import TestClient
+    from api.main import create_app
+    from api import review11
+    from tests.test_rubric75 import example
+    db,action=ready
+    client=TestClient(create_app(db),base_url="http://127.0.0.1",headers={"x-classroom":"1"})
+    a,b=example(kind,bad),example(kind)
+    url=f"/api/v1/studies/{kind}?size={len(a)}"
+    original=client.post(url,content=a+b).json()
+
+    async def simulate(*args,**kwargs):
+        def handle(req):
+            value=json.loads(json.loads(req.content)["contents"][0]["parts"][0]["text"])
+            assert "clips" not in value and "regions" not in value
+            assert value["revision"]==original["revision"]
+            assert len(value["facts"])==1
+            metric=value["facts"][0].split("|")[1]
+            assert original["priority"] in metric
+            data=lesson_data()
+            data.update(limit="Chỉ đo vị trí đã chọn.",claims=[dict(kind="measured",text=metric,evidence_ids=["M0"])])
+            return reply(data)
+        return await generate(*args,**kwargs,transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(review11,"generate",simulate)
+    headers={"x-coach-action":action.model_dump_json()}
+    why=url+"&why=true&selected="+original["priority"]+"&revision="+original["revision"]
+    assert client.post(why.replace(f"size={len(a)}",f"size={len(b)}"),content=b+a,headers=headers).status_code==409
+    report=client.post(why,content=a+b,headers=headers).json()
+    assert report["cloud"]["status"]=="simulated",report["cloud"]
+    assert report["findings"]==original["findings"] and report["regions"]==original["regions"]

@@ -289,7 +289,14 @@ def create_app(path: Path) -> FastAPI:
         raw=await request.body()
         if not 0<size<=len(raw) or ((size<len(raw))!=(settings.kind in {"lowend","vocal","reference","melody"})):
             raise ValueError("size")
-        return await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
+        result=await run_in_threadpool(review.review,settings,raw[:size],raw[size:])
+        if request.headers.get("x-coach-action"):
+            from .review11 import studio
+            from hashlib import sha256
+            revision=sha256(settings.model_dump_json().encode()+str(size).encode())
+            revision.update(raw)
+            await studio(request,result,revision.hexdigest()[:20],settings.kind)
+        return result
 
     @api.get("/study-cards", response_model_exclude_none=True)
     def study_list(include_terms: bool = False, include_daw: bool = False,

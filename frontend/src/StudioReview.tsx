@@ -1,3 +1,4 @@
+import {coachHeaders,ReviewTeaching,useProvider} from "./CloudCoach";
 import { useEffect, useRef, useState } from "react";
 import type {
   ReviewResult,
@@ -34,6 +35,7 @@ export function StudioReview({
   add: (row: Entry) => void;
   stop?: () => void;
 }) {
+  const provider=useProvider();
   const upload = useRef<HTMLInputElement>(null);
   const [decision, decide]=useState("");
   const [full, setFull] = useState(false);
@@ -188,6 +190,7 @@ export function StudioReview({
         signal: controller.signal,
         headers: {
           "x-classroom": "1",
+          ...coachHeaders(provider),
           "x-review": encodeURIComponent(JSON.stringify(settings)),
         },
         body: new Blob(b ? [a, b] : [a]),
@@ -458,6 +461,7 @@ export function StudioReview({
                   />
                 </label>
               )}
+              {provider?.provider==="gemini"&&<small>Gửi số đo đã kiểm tới {provider.model} · dự phòng {provider.estimate} USD</small>}
               {busy ? (
                 <button type="button" onClick={clear}>
                   Hủy kiểm tra
@@ -475,6 +479,7 @@ export function StudioReview({
               <small>Kết quả đo · {kinds[kind]}</small>
               <h3>{result.evidence}</h3>
               <p>{result.limitation}</p>
+              <ReviewTeaching report={result}/>
               <ReviewDecision kind={kind} result={result}/>
               {!!result.hits?.length && <TimingPriority hits={result.hits} hear={hear}/>}
               {recording &&

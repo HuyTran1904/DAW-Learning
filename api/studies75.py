@@ -1,6 +1,7 @@
 """Independent four-bar studies. No project writes, raw files or XP persistence."""
 import asyncio
 from coach.review76 import guide
+from .review11 import study
 from coach.guidance71 import Inference
 from coach.tutor import LocalOllama
 from base64 import b64encode
@@ -21,7 +22,13 @@ class Region75(Model):
     clips:list[CoachClip]
 
 
+from coach.gemini11 import Audit
+from coach.teaching11 import TeachingPlan
+
+
 class Report75(Model):
+    cloud: Audit | None = None
+    lesson11: TeachingPlan | None = None
     kind:Goal
     goal:str
     revision:str
@@ -82,7 +89,7 @@ def feedback(kind:Goal,a:bytes,b:bytes,local:bool,why:bool,client:LocalOllama)->
 
 
 @router.post("/studies/{kind}")
-async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=False,selected:str|None=None,revision:str|None=None)->Report75:
+async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=False,selected:str|None=None,revision:str|None=None,swing:bool=False)->Report75:
     body=await request.body()
     if not 0<size<=len(body) or max(size,len(body)-size)>524288:
         raise HTTPException(422,"Mỗi bản cần MIDI tối đa 512 KiB.")
@@ -96,6 +103,8 @@ async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=Fa
         from coach.review76 import explain_here
         report.advice = explain_here(kind,item)
         report.inference = Inference(task="review",revision=report.revision,requested="")
+        if not local:
+            await study(request,report,item.id,True,swing)
         return report
     client=LocalOllama(cpu_only=True)
     async def watch()->None:
@@ -105,7 +114,12 @@ async def review(kind:Goal,size:int,request:Request,local:bool=False,why:bool=Fa
                 return
     monitor=asyncio.create_task(watch())
     try:
-        return await run_in_threadpool(feedback,kind,body[:size],body[size:],local,why,client)
+        report=await run_in_threadpool(feedback,kind,body[:size],body[size:],local,why,client)
+        monitor.cancel()
+        await asyncio.gather(monitor,return_exceptions=True)
+        if not local:
+            await study(request,report,report.priority,why,swing)
+        return report
     except ValueError as exc:
         raise HTTPException(422,"Chưa đủ dữ liệu. "+str(exc)) from exc
 

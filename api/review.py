@@ -81,7 +81,13 @@ class Guidance(Model):
     criteria: list[Criterion]
 
 
+from coach.gemini11 import Audit
+from coach.teaching11 import TeachingPlan
+
+
 class ReviewResult(Model):
+    cloud: Audit | None = None
+    lesson11: TeachingPlan | None = None
     sections: list[SectionLevel]=[]
     section_rate: int=0
     curve: list[float|None]=[]

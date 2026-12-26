@@ -1,3 +1,5 @@
+import {coachHeaders,ReviewTeaching,useProvider} from "./CloudCoach";
+import {reviewAt,localDate} from "./studyReview";
 import {useEffect,useRef,useState} from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { Book, CoachClip, Report75 } from "./models";
@@ -17,7 +19,7 @@ export function Studies(props:Identity){
   const kind:Goal=props.style==="trap"?"hats":props.style==="pop"||props.style==="ballad"?"hook":"voices";
   return <details className="studies" onToggle={e=>toggle(e.currentTarget.open)}>
     <summary>Bài MIDI 4 ô · {tasks[kind][0]}</summary>
-    {open && <Workshop {...props} kind={kind}/>}
+    {open && <Workshop key={JSON.stringify([props.profile,props.project,props.style,kind])} {...props} kind={kind}/>}
   </details>;
 }
 
@@ -28,7 +30,15 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   const [reply,setReply]=useState<Report75>();
   const [status,say]=useState("");
   const [busy,wait]=useState(false);
-  const [local,enable]=useState(false);
+  const provider=useProvider();
+  const [override,enable]=useState<boolean>();
+  const local=override??provider?.provider==="ollama";
+  const cloud=!local&&provider?.provider==="gemini";
+  const [swing,setSwing]=useState(false);
+  const [share,setShare]=useState(false);
+  const [memory,rememberGoal]=useState<{rev:string;at:number;ids:string[]}[]>([]);
+  const [on,setOn]=useState(false);
+  const [whyResult,showWhy]=useState<Report75>();
   const [key,identify]=useState("");
   const [saved,remember]=useState<string[]>([]);
   useEffect(()=>{
@@ -45,9 +55,24 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         }catch{say("Không mở được lịch ôn trên máy.")}
       };
       identify(k);read();
+      try{
+        const m=JSON.parse(localStorage.getItem(k+".goals")||"null");
+        if(m&&Array.isArray(m.rows)&&m.rows.every((r:{ids:string[];rev:string;at:number})=>
+          Array.isArray(r?.ids)&&r.ids.every(id=>/^b[1-4]-(grid|entry|v[123])$/.test(id))&&
+          typeof r.rev==="string"&&Number.isFinite(r.at))){
+          rememberGoal(m.rows.slice(0,12));setOn(m.enabled===true);
+        }
+      }catch{say("Không đọc được ghi nhớ mục tiêu.")}
     });
     return ()=>{active=false};
   },[kind,profile,project,style]);
+  function updateMemory(enabled:boolean,rows:typeof memory){
+    try{
+      localStorage.setItem(key+".goals",JSON.stringify({enabled,rows}));
+      setOn(enabled);rememberGoal(rows);
+      if(!enabled||!rows.length)setShare(false);
+    }catch{say("Không lưu được mục tiêu trên trình duyệt này.")}
+  }
   function store(history:string[]){
     try{
       if(history.length)localStorage.setItem(key,JSON.stringify(history));
@@ -88,14 +113,18 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     window.dispatchEvent(new Event("stopcoach"));
     const abort=new AbortController();
     controller.current=abort;
-    wait(true);say(local?"Đang xử lý cục bộ · CPU":"Đang đo tại máy…");
+    wait(true);showWhy(undefined);say(local?"Đang xử lý cục bộ · CPU":"Đang đo tại máy…");
     try{
-      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why,{method:"POST",headers:{"x-classroom":"1"},
+      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why+"&swing="+swing,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider)},
         signal:abort.signal,body:second?new Blob([first,second]):first});
       const data=await res.json();
       if(abort.signal.aborted)return;
       if(!res.ok){say(typeof data.detail==="string"?data.detail+(reply?" Đang xem kết quả trước.":""):"Không đọc được tệp. Giữ kết quả cũ.");return}
       const report:Report75=data;
+      if(on&&!why&&!memory.some(m=>m.rev===report.revision)){
+        const ids=report.findings.filter(m=>(m.b??m.a)!==0).map(m=>m.id);
+        updateMemory(true,[{rev:report.revision,at:Date.now(),ids},...memory].slice(0,12));
+      }
       setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
       say(second?"Đã so cùng vị trí trên A và B.":"Đã đo A. Nghe lại trước khi sửa và nộp B.");
     }catch{if(!abort.signal.aborted)say("Chưa nhận được kết quả. Bản trước vẫn được giữ.")}
@@ -110,20 +139,34 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     controller.current=signal;
     wait(true);say("Đang kiểm tra vị trí…");
     try{
-      const params=new URLSearchParams({size:String(a.size),why:"true",selected,revision:reply.revision});
-      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1"},signal:signal.signal,body:b?new Blob([a,b]):a});
+      const params=new URLSearchParams({size:String(a.size),why:"true",selected,revision:reply.revision,swing:String(swing)});
+      const res=await fetch(url+"?"+params,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(local?undefined:provider),...(on&&share&&repeated.includes(selected)?{"x-share-repeat":"1"}:{})},signal:signal.signal,body:b?new Blob([a,b]):a});
       const data=await res.json();
       if(signal.signal.aborted)return;
       if(!res.ok||data.revision!==reply.revision)throw Error();
-      explain(data.advice);say("");
+      showWhy(data);explain(data.advice);say("");
     }catch{if(!signal.signal.aborted)say("Không xác nhận được vị trí trên bản nộp này. Kiểm kết nối và chọn lại.")}
     finally{if(controller.current===signal)wait(false)}
   }
+  const repeated=[...new Set(memory.flatMap(m=>m.ids))].filter(id=>memory.filter(m=>m.ids.includes(id)).length>=2);
   const row=reply?.findings.find(m=>m.id===selected);
   const region=reply?.regions.find(r=>r.bar===row?.bar);
   const changed=reply?.findings.filter(m=>m.b!==null&&m.b!==m.a)??[];
   const matched=reply?.findings.filter(m=>(m.b??m.a)===0).length;
   return <>
+    {cloud&&<p>Gửi số đo vị trí và mục tiêu tới {provider.model} khi nộp hoặc hỏi · dự phòng {provider.estimate} USD mỗi lượt.</p>}
+    {kind==="hats"&&<label><input type="checkbox" checked={swing} disabled={busy} onChange={e=>setSwing(e.target.checked)}/>Tôi chủ động dùng swing</label>}
+    <details>
+      <summary>Ghi nhớ mục tiêu trên máy</summary>
+      <label><input type="checkbox" checked={on} disabled={!key||busy} onChange={e=>updateMemory(e.target.checked,memory)}/>Lưu theo hồ sơ và bài này</label>
+      <p>{tasks[kind][1]} · {memory.length} phiên bản khác nhau. Không suy ra thành thạo.</p>
+      {!!memory.length&&<>
+        <p>{repeated.length?"Lệch lưới lặp lại · "+repeated.join(", "):"Chưa có lệch lặp lại."} Thử tiếp · {repeated.length?"nghe riêng ô liên quan rồi so với đích":"tự dựng lại bốn ô không nhìn mẫu"}.</p>
+        <p>Ôn sau 48 giờ · {localDate(reviewAt(memory[0].at,false))} và 7 ngày · {localDate(reviewAt(memory[0].at,true))}</p>
+        {cloud&&on&&<label><input type="checkbox" checked={share} onChange={e=>setShare(e.target.checked)}/>Chia sẻ việc lệch lặp lại khi hỏi tại vị trí đó</label>}
+        <button disabled={busy} onClick={()=>updateMemory(false,[])}>Xóa ghi nhớ</button>
+      </>}
+    </details>
     <p>{tasks[kind][1]} Bài riêng 120 BPM, khác với tempo dự án. {kind==="hats"&&"Ghép cùng nốt 42, kênh 10 trong ±60 tick ở PPQ 480 kể cả qua vạch ô. Bài lưới yêu cầu lệch 0 tick."}</p>
     {sample.length===2&&<>
       <CoachPlayer clips={sample} range={[0,8]} say={say}/>
@@ -157,13 +200,16 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <button type="button" onClick={()=>store([])}>Xóa lịch ôn</button>
     </details>}
     {reply&&row&&region&&<section className="measured">
-      <p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
-        {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>
+      {whyResult?<ReviewTeaching report={whyResult}/>:selected===reply.priority&&<ReviewTeaching report={reply}/>}
+      {kind==="hats"&&swing?<p>Chênh lưới có thể là chủ ý. Nghe bản của bạn và bản đích thẳng, chú ý khoảng cách xen kẽ. Giữ cách nhún nếu hợp với bass.</p>:
+        <p>{row.b===null?"Chưa có B để so.":Math.abs(row.b)===Math.abs(row.a)?"Đi ngang về độ lệch.":Math.abs(row.b)<Math.abs(row.a)?"Tiến bộ ở vị trí này.":"Xa đích hơn ở vị trí này."}</p>}
+      {!whyResult?.cloud&&!reply.cloud&&<p className="reviewSource">{reply.inference?.status==="applied"?"AI đã hỗ trợ":reply.inference?.status==="fallback"?"Đã quay về ngoại tuyến":"AI tắt"}
+        {" · "}{reply.inference?.calls} lần suy luận · {reply.inference?.elapsed_ms} ms {reply.inference?.device}</p>}
       <p>Nên sửa gì trước? · Ưu tiên ô {reply.findings.find(m=>m.id===reply.priority)?.bar} · {reply.advice}</p>
       <div className="tools">
         <button type="button" disabled={!a||busy} onClick={()=>local&&!picked&&a?void send(a,b,true):void whyHere()}>Tại sao?</button>
         <button type="button" disabled={!a||busy} onClick={whyHere}>Vì sao ở đây?</button>
-        <button type="button" disabled={busy} onClick={()=>{manual(false);select(reply.priority);explain("")}}>Nên sửa gì trước?</button>
+        <button type="button" disabled={busy} onClick={()=>{showWhy(undefined);manual(false);select(reply.priority);explain("")}}>Nên sửa gì trước?</button>
         <button type="button" disabled={!key||busy} onClick={()=>{
           const line=reply.findings.map(m=>m.id+" · A "+m.a+(m.b===null?"":" → B "+m.b)+" "+m.unit).join(" / ");
           store([line,...saved.filter(s=>s!==line)].slice(0,12));
@@ -173,7 +219,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <strong className="matchCount">{matched}/{reply.findings.length} vị trí khớp mục tiêu · {b?"B":"A"}</strong>
       <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}
-        onClick={()=>{controller.current?.abort();wait(false);say("");explain("");manual(true);select(m.id)}}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
+        onClick={()=>{controller.current?.abort();wait(false);say("");explain("");showWhy(undefined);manual(true);select(m.id)}}>Ô {m.bar}{kind==="voices"?" · bè "+m.id.slice(-1):""} · {
           m.b!==null&&Math.abs(m.b)>Math.abs(m.a)?"Lệch hơn":m.b!==null&&Math.abs(m.b)<Math.abs(m.a)?"Gần hơn":(m.b??m.a)===0?"Khớp":"Kiểm tra"}</button>)}</div>
       {here&&<p>{here}</p>}
       <h3>Ô {row.bar} · A {row.a}{row.b!==null?" → B "+row.b:""} {row.unit}</h3>
