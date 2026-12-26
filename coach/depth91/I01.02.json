@@ -1,0 +1,122 @@
+{
+  "id": "I01.02",
+  "problem": "Bạn thêm nốt thứ tư vào đệm, thấy màu hợp lúc đứng yên nhưng sang nhịp sau lại có cảm giác một bè bị bỏ quên. Hãy theo nốt đó tới đích.",
+  "input": "Một hợp âm ba tự viết có gốc đã biết, phần kế tiếp trong demo và câu dẫn tách được. Chọn bè trong dễ nghe.",
+  "alternative": "Không có đàn, dùng chuột trên Piano roll, đếm từng bước giữa hai phím kề nhau và bật từng bè. Chưa xác định gốc thì trở về F03.02.",
+  "minutes": [
+    6,
+    15,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.01",
+      "why": "Nhận dạng ba âm cấu tạo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.01",
+      "why": "Nghe lúc muốn dừng và lúc cần đi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Âm thứ tư tính từ dưới trong cách xếp hiện tại có luôn là âm bảy của hợp âm không?",
+  "explain": "Không. Khoảng cách tính từ gốc hợp âm, còn vị trí trên dưới có thể thay đổi khi đảo hoặc trải bè. Âm thứ tư cũng có thể chỉ lặp một âm cũ.",
+  "principles": [
+    "Âm bảy là nốt tạo quãng bảy với gốc theo tên bậc. Trong một quãng tám chia đều, bảy trưởng cách gốc 11 bán âm, bảy thứ 10. Từ Đô tới Si là bảy trưởng, tới Si giáng là bảy thứ. Đếm số bước từ gốc, không đếm gốc là bước một.",
+    "Trong một số cách viết theo chức năng, âm bảy thường đi xuống một bậc liền để dịu lại. Khi là màu ổn định trong phong cách khác, nó có thể đứng yên làm nốt chung hoặc đi hướng khác. Nghe cả sự di chuyển và quan hệ với lead."
+  ],
+  "example": "Bè trong có âm bảy nổi át nốt ngân của câu hát. Thử cho nó đi gần sang một âm của nền kế rồi nghe riêng. Nếu đường đó mượt nhưng tổng vẫn đặc, thử bớt âm năm ít thiết yếu và so với bỏ hẳn âm bảy. Giữ màu khi chữ trở lại và đích nghe rõ.",
+  "exception": "Nếu âm năm có biến đổi tạo nên dấu nhận diện của hợp âm, bỏ nó có thể xóa chính màu cần giữ. Thử thay âm nhân đôi thay vì rút máy móc.",
+  "steps": [
+    {
+      "action": "Trong Piano roll bản sao xác định gốc từ hợp âm gốc, đánh dấu vị trí cách 10 rồi 11 bán âm tính từ gốc. Nghe từng lựa chọn riêng cùng hợp âm, chỉ thêm một nốt mỗi lượt.",
+      "check": "Gọi được loại quãng so với gốc, phân biệt nó với nốt thấp nhất.",
+      "undo": "Nếu đếm lệch, tìm gốc ở quãng tám trên rồi lùi một hoặc hai hàng. Kiểm lại tên bậc."
+    },
+    {
+      "action": "Chọn một màu phù hợp câu. Đặt âm đó ở bè trong và tách nghe riêng cùng nốt kế của bè ấy, sau đó trả cả đệm.",
+      "check": "Nghe được nốt mới đi đâu hoặc ở lại khi nền đổi.",
+      "undo": "Nếu đường bè bị lẫn, chép riêng bè thử sang kênh tạm, tắt bản trùng."
+    },
+    {
+      "action": "Bật lại lead, so bản không thêm, bản thêm và một cách bớt âm đang tranh chỗ. Kiểm cả trước lẫn sau chỗ đổi.",
+      "check": "Chỉ ra điều đổi trong cách nghe câu và chỗ màu mất tác dụng.",
+      "undo": "Nếu cả đệm chỉ lớn hơn, cân lại mức đệm và nghe riêng chữ quan trọng."
+    }
+  ],
+  "checkpoint": "Bạn nghe âm bảy như một màu đứng hay một lực cần đi tiếp? Nốt kế của chính bè ấy ủng hộ cách nghe nào?",
+  "compare": "So từng bản với hợp âm ba cùng lực, thời lượng, bass và âm sắc, cân gần mức. Giữ câu tiếp nối trước khi phán xét, tránh chọn chỉ vì một khối đứng riêng nghe lạ.",
+  "vary": "Đổi vị trí đặt âm bảy sang bè khác dưới cùng bass, kiểm ai tiếp quản đường đi của nó khi tới câu sau.",
+  "problems": [
+    {
+      "sign": "Đếm đúng nhưng màu nghe khác dự kiến",
+      "test": "Kiểm đang đếm từ gốc hay từ bass của thế đảo, kiểm nốt ấy đã có ở lead chưa.",
+      "remedy": "Dò lại từ gốc trên kênh riêng, tránh nhân đôi một màu đã nổi."
+    },
+    {
+      "sign": "Không nhận ra khi thêm",
+      "test": "Tạm chỉ nghe gốc cùng âm mới, sau đó đưa từng bè về.",
+      "remedy": "Nếu bị lấp, dời vị trí xếp trên bản sao, nghe lại cùng lead trước khi quyết định."
+    },
+    {
+      "sign": "Nốt mới nghe như rơi mất",
+      "test": "Tách bè tại chỗ đổi, xem âm kế có nhảy xa hoặc bị một bè khác che.",
+      "remedy": "Thử nối gần hơn hoặc chủ ý ngắt có khoảng nghỉ, giữ cách nghe rõ ý hơn."
+    }
+  ],
+  "hints": [
+    "Bạn tính quãng từ nốt nào?",
+    "Nghe hai âm của cùng một bè qua chỗ đổi, tạm bỏ bè ngoài.",
+    "Đưa gốc về vị trí dễ thấy, đếm lại bước tới âm bảy rồi thử một đích gần trong nền kế."
+  ],
+  "assignment": "Thử một âm bảy trên phần đệm của bạn. Bảo vệ cách đặt và đường rời của nó hoặc quyết định bỏ, bằng cả đường bè riêng lẫn tác động lên câu chính.",
+  "output": "Lưu bản hợp âm ba và phương án thêm màu, ghi tên gốc, loại quãng và nốt hoặc khoảng nghỉ kế của bè.",
+  "evidence": [
+    "Gốc, khoảng bán âm và vị trí âm bảy",
+    "Đường đi tiếp, ảnh hưởng lên lead và lựa chọn sau cân"
+  ],
+  "marker": "Mốc nghe · từ lúc thêm màu đến nền kế tiếp",
+  "media": "optional",
+  "required": [],
+  "limit": "Khoảng cách bán âm một mình chưa cho biết cách viết tên nốt, chức năng hay độ phù hợp phong cách.",
+  "recheck": "Nghe riêng đường bè trước rồi phát cả câu không nhìn nốt, đối chiếu vị trí vừa ghi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đặt âm bảy",
+      "levels": [
+        "Đếm theo số hàng đang phát",
+        "Tìm được gốc",
+        "Xác định đúng loại bảy và khoảng từ gốc",
+        "Giữ đúng nhận diện khi đổi thế xếp"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe đường rời",
+      "levels": [
+        "Chỉ nghe hợp âm đứng",
+        "Chỉ được lúc thêm",
+        "Theo đường đi và kiểm lại với lead",
+        "Tách lỗi đích bè khỏi che trong tổng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Dùng hay bỏ màu",
+      "levels": [
+        "Thêm vì quen",
+        "Có so bản ba âm",
+        "Chọn theo nét câu và đích đến",
+        "Giữ được tính chất khi phải bớt một âm khác"
+      ]
+    }
+  ],
+  "recall": "Giữ bass, đặt âm bảy ở hai bè khác nhau của một câu mới. Chọn theo chỗ nối mà không thêm lần phát nào cho lead.",
+  "week": "Trên một đoạn có nền giữ lâu, thử nghe âm bảy như màu ổn định thay vì điểm phải giải ngay. Kiểm khi câu kế vào có cần chuyển nó hay bỏ.",
+  "onward": "I01.03 thử một âm mở rộng khác ở gần và xa nốt ngân của lead.",
+  "source": "Tài liệu Seventh Chords của University of Tennessee, đối chiếu quãng và thế đảo trên Piano roll chia đều.",
+  "review": "Xác định âm bảy theo gốc, không theo thứ tự nốt đang xếp. Lựa chọn đi tiếp phụ thuộc câu.",
+  "version": 91
+}

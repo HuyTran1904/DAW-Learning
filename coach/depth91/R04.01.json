@@ -1,0 +1,103 @@
+{
+  "id": "R04.01",
+  "problem": "Dự án có nhiều nguồn không phát ở bản chốt. Gom tất cả thì nặng, chỉ mang thứ đang nghe lại mất phương án có thể được gọi về. Bạn giữ đường quay lại bằng cách nào?",
+  "input": "Một phiên cá nhân có bản chính, một nhánh cũ và một WAV tham chiếu. Chuẩn bị thư mục thử khác thư mục gốc, đủ chỗ cho bản sao.",
+  "alternative": "Thiếu chỗ thì làm trên một phiên nhỏ gồm hai nguồn của bạn, một đang phát và một dự phòng. Không cần di chuyển hay xóa thư viện.",
+  "minutes": [
+    4,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.09",
+      "why": "Kiểm khôi phục khi thiếu nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.04",
+      "why": "Xác định quan hệ giữa bản chính và bản có thể đảo.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một clip đang tắt tiếng có thể là vật liệu bắt buộc của lần sửa sau không?",
+  "explain": "Gói làm tiếp phải chứa vật liệu dùng cho việc đã hứa. Bản lưu trữ giữ lịch sử rộng hơn. Thu gọn bằng cách chọn thứ đưa vào một bản sao mới, giữ nguyên nơi lưu gốc.",
+  "principles": [
+    "Tách ba nhóm nguồn đang dùng, phương án cần gọi lại và phần ngoài phạm vi. Tính dung lượng của cả thư mục, không chỉ riêng FLP.",
+    "Bản in ra WAV giữ được âm ở một trạng thái. Nó không thay thế khả năng sửa từng nốt hay nút của plugin gốc."
+  ],
+  "example": "Trong ví dụ, lớp đàn tắt ở đoạn đầu lại là bản dự phòng cho kết. Chỉ nhìn Playlist hiện tại sẽ bỏ sót. Người làm giữ nốt và một WAV đối chứng trong gói sửa, để các thử nghiệm khác trong kho riêng, rồi gọi lại phần kết trên bản sao.",
+  "exception": "Nếu đề yêu cầu phục hồi mọi phiên bản, bỏ nhánh cũ khỏi gói có thể trái mục đích. Khi không có phần thừa an toàn, giữ nguyên và giải thích.",
+  "steps": [
+    {
+      "action": "Mở phiên gốc để kiểm đường nguồn, lưu nhánh thử trong thư mục riêng. Ghi từng clip, kênh và plugin theo vai ở bản chốt và ở phương án cũ.",
+      "check": "Mỗi phần định để ngoài có lý do và đường quay lại bằng mã.",
+      "undo": "Nếu chưa biết một nguồn dùng ở đâu, giữ lại để kiểm. Không chạy thao tác dọn hàng loạt."
+    },
+    {
+      "action": "Tạo thư mục mới chỉ sao chép phần cần. Mở FLP bản sao, kiểm đường nguồn thực sự đang đọc rồi phát mốc chính và thử gọi lại phần dự phòng.",
+      "check": "Có số dung lượng trước sau, biết thứ gì vẫn phụ thuộc thư viện cũ.",
+      "undo": "Nếu FL tự tìm về gốc, trỏ lại bản sao trong phiên thử rồi mở lại. Không sửa hoặc đổi tên thư viện chính."
+    }
+  ],
+  "checkpoint": "WAV phát đúng mà không thể sửa được nốt cũ thì bạn đã phục hồi được phạm vi nào?",
+  "compare": "So bản chốt với WAV tham chiếu, bật nhánh dự phòng và xác nhận mã nguồn. Ghi phần tiết kiệm được và phần chưa đủ độc lập.",
+  "vary": "Giả sử máy nhận không có một nhạc cụ. Giữ đường nốt và một bản in, thử liệt kê việc người nhận còn làm được.",
+  "problems": [
+    {
+      "sign": "Phiên mở đúng dù bản sao thiếu nguồn",
+      "test": "Xem đường clip đang trỏ tới trong phiên vừa mở.",
+      "remedy": "Nếu quay về thư viện cũ, ghi phụ thuộc, bổ sung nguồn được phép và kiểm lại đường thực."
+    },
+    {
+      "sign": "Bản dự phòng chỉ còn tên",
+      "test": "Dò phiên cuối còn phát đúng và tệp nguồn của lớp tắt.",
+      "remedy": "Phục hồi vào nhánh thử từ kho được phép, so đúng mốc rồi cập nhật bảng. Không ghi đã đủ khi thiếu."
+    }
+  ],
+  "hints": [
+    "Ai sẽ mở lại để làm gì?",
+    "Tắt hôm nay có nghĩa không dùng ở nhánh nào không?",
+    "Chọn một phương án cũ và thử dựng lại chỉ từ mục lục bản sao."
+  ],
+  "assignment": "Tạo bản sao gọn cho một lần sửa xác định. Đối chiếu dung lượng, mở đúng một mốc chính và gọi lại một phương án dự phòng. Ghi lý do từng phần để ngoài và xác nhận gốc còn nguyên.",
+  "output": "Lưu bảng nguồn, mã hai thư mục, dung lượng và kết quả thử phục hồi. Không nộp thư viện.",
+  "evidence": [
+    "Phạm vi cần sửa và nguồn ba nhóm",
+    "Dung lượng trước sau và phần để ngoài",
+    "Đường thực đã kiểm, mốc chính và nhánh gọi lại"
+  ],
+  "marker": "Mốc kiểm · thao tác gọi lại phương án đang không phát",
+  "media": "none",
+  "required": [],
+  "limit": "Máy có sẵn thư viện có thể che thiếu nguồn. Mở được tại đây chưa chứng minh máy khác sửa được.",
+  "recheck": "Đóng mọi phiên của bản thử, mở lại từ thư mục mới rồi kiểm đường dùng thật thay vì danh sách gần đây.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ khả năng quay lại",
+      "levels": [
+        "Chỉ nhìn dung lượng FLP",
+        "Có bản sao chưa thử nhánh",
+        "Hai mốc phục hồi, kiểm đường và bản gốc",
+        "Phân biệt bản nghe với dự án sửa được trên cấu hình khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thu gọn theo việc cần làm",
+      "levels": [
+        "Bỏ tất cả phần đang mute",
+        "Có nhóm nguồn chưa rõ lý do",
+        "Nêu phần tiết kiệm và từng ngoại lệ cần giữ",
+        "Bảo vệ quyết định giữ đủ khi không thể cắt an toàn"
+      ]
+    }
+  ],
+  "recall": "Lập bản sao khác để chỉ thay một đoạn kết. Kiểm có thể gọi lại một kết cũ và đo dung lượng thực.",
+  "week": "Chuẩn bị dự án mới ít phụ thuộc plugin. Giữ nguồn chỉnh được và bản in, so kích thước rồi thử phần còn sửa được khi không dùng plugin trên nhánh thử.",
+  "onward": "R04.02 đặt tên để người nhận phân biệt bản sửa được với bản dùng nghe.",
+  "source": "Tệp cá nhân tại máy, chỉ làm trên bản sao và nguồn được phép. Không xóa vật liệu để thử thiếu.",
+  "review": "Đối chứng đồng thời dung lượng, đường nguồn và khả năng đảo. Không lấy thư mục nhỏ làm thước đo duy nhất.",
+  "version": 91
+}

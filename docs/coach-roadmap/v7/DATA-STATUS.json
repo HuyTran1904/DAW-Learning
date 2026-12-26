@@ -1,0 +1,105 @@
+{
+  "approved": 0,
+  "authors": 1,
+  "checks": {
+    "distribution": false,
+    "export": false,
+    "groups": false,
+    "independent": false,
+    "labels": false,
+    "permissions": false,
+    "quantity": false,
+    "split_safe": false,
+    "tokenizer": false,
+    "tokens": false,
+    "topics": false,
+    "unique": false
+  },
+  "deficit": {
+    "intent": {
+      "dev": 1250,
+      "test": 1250,
+      "train": 10000
+    },
+    "review": {
+      "dev": 1250,
+      "test": 1250,
+      "train": 10000
+    },
+    "teaching": {
+      "dev": 3750,
+      "test": 3750,
+      "train": 30000
+    }
+  },
+  "generation": 4,
+  "groups": {
+    "groups": 1,
+    "groups_missing": {
+      "intent": 2,
+      "review": 2,
+      "teaching": 2
+    },
+    "largest": 500,
+    "possible": false,
+    "reasons": {
+      "author": 499
+    },
+    "rows": 500,
+    "split": {
+      "dev": 0,
+      "test": 0,
+      "train": 0
+    },
+    "tasks": {
+      "intent": 24,
+      "review": 52,
+      "teaching": 424
+    }
+  },
+  "issues": {
+    "owner": 500,
+    "rights": 500,
+    "teacher": 500
+  },
+  "logical": "4edfd16141fdaedf8808e019d9fff75c980c36faa979de8e9cc2ec03f881cb93",
+  "physical": {
+    "candidates": 636,
+    "sources": 1408
+  },
+  "ready": false,
+  "splits": {
+    "dev": 0,
+    "test": 0,
+    "train": 0
+  },
+  "states": {
+    "missing_origin": 2,
+    "outside_scope": 120,
+    "pending": 500,
+    "privacy_check": 14
+  },
+  "tokenized": 0,
+  "topic_deficit": {
+    "Arrangement và phát triển cấu trúc": 3000,
+    "Contemporary R&B, Alternative R&B, Neo-Soul": 4000,
+    "FL Studio trên Windows, quy trình và xử lý sự cố": 3000,
+    "Hòa âm, voicing, tiến hành bè và vòng hợp âm": 4000,
+    "Hội thoại sư phạm và lộ trình cá nhân": 3000,
+    "Mastering, độ lớn và bản xuất": 2000,
+    "Melody, hook, songwriting": 3000,
+    "Mixing, cân bằng và không gian": 4000,
+    "Nhạc lý cơ bản và luyện tai": 3000,
+    "Phân tích, sửa bản nhạc và so A/B": 4000,
+    "Piano, MIDI, dynamics": 2000,
+    "Pop R&B và Modern Pop": 3000,
+    "Rhythm, groove, pocket, swing": 3000,
+    "Sound design, synthesis": 2000,
+    "Trap, melodic trap và hip-hop": 3000,
+    "V-Pop, C-Pop, K-Pop và Ballad hiện đại": 2000,
+    "Vocal production, comping và bè": 2000
+  },
+  "transfer": false,
+  "verified": 0,
+  "version": "6.9"
+}

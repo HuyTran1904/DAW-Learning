@@ -1,0 +1,107 @@
+source	goal
+fl-playlist	Làm dấu để tìm lại đoạn solo khi đang xếp bài trong FL
+fl-piano	Làm sao giảm bước nhảy khi kéo nốt trong Piano Roll?
+fl-quant	Canh lệch phách tự động mà vẫn giữ một phần cách đánh tay
+fl-sampler	Mẫu kick trong sampler ngân đè vào kick sau, nên rút ngắn phần nào
+fl-mixer	Vặn âm lượng của đúng một kênh mixer mà không ảnh hưởng cả bài
+fl-eq	Dùng EQ dạng kệ để đẩy toàn bộ phần thấp
+fl-balance	Muốn âm lượng thay đổi theo thời gian mà không động thanh trượt mixer
+fl-strum	Hợp âm trong piano roll vào y như máy, cho nốt cao vào muộn hơn nốt thấp như kiểu vuốt dây được không
+fl-automation	Có cách cho núm effect tự chạy suốt đoạn điệp khúc trên FL?
+fl-limiter	Limiter của FL, chỉnh gì để đặt trần cho đầu ra?
+fl-shaper	Muốn lấy tín hiệu ở chính giữa ảnh stereo bằng ma trận hai kênh FL
+fl-fold	Kiểm tra mất tiếng khi nghe một loa bằng núm nào trong FL?
+fl-route	Dùng chung một delay cho hai giọng bằng send như nào?
+fl-audio	Đàn phím bị chậm, hạ buffer có khiến máy kêu răng rắc không
+fl-midi	Cài để FL nhận đàn ngoài cắm cổng USB
+fl-record	Thu phím đàn chỉ lấy sự kiện nốt, bỏ phần vặn núm
+fl-velocity	Trong Channel Rack cho các nhát trống to bé khác nhau tại đâu?
+fl-fpc	Liên kết từng phím với từng mặt trống trong FL
+fl-pattern	Mình cần một pattern trống chưa ai dùng
+fl-edit	Cách thôi chọn các nốt trong cửa sổ cuộn piano
+fl-misc	Khi ngón tay đã rời phím thì âm thanh yếu dần nhanh chậm do thông số nào quyết định
+rb-pino	Bass RnB nằm phía sau nhịp trống một chút có phải đàn sai?
+rb-voicing	Muốn thay cách phân bố nốt trong hợp âm R&B cho thoáng hơn
+rb-earned	Làm sao thêm vang cho vocal RnB mà vẫn giữ lời rõ?
+trap-splice	Trong trap nên viết đường 808 bám sát trống cái hết không?
+trap-potila	Làm rõ cú đập của kick mà vẫn nghe nốt 808 trong beat trap
+pop-blues	Đếm các ô lặp của blues 12 bar như thế nào
+pop-verse	Trong nhạc pop phân biệt điệp khúc với phiên khúc bằng cách nào?
+pop-form	Cách đặt thứ tự intro verse chorus cho bài pop
+pop-drop	Nếu tắt hết nhạc một lát trước khi vào hook thì sao
+pop-contrast	Cho lời hát điệp khúc có tiết tấu khác đoạn phiên khúc
+pop-doubles	Muốn giọng dày thì nhân bản track hay hát thêm lần nữa?
+pop-bvs	Xếp bè phụ cho giọng chính để không giành mất lời
+itu-1770	Tiêu chuẩn quốc tế đo độ lớn và đỉnh thật là gì
+live-utility	Dùng Ableton ép riêng dải trầm vào giữa
+live-instruments	Trong Ableton Live chỉnh tiếng synth FM bằng hai oscillator ở đâu
+web-comp	Trong WebAudio nút nào xác định khi nào bắt đầu nén?
+web-filter	Cách làm mờ âm bằng lọc low pass trên javascript
+web-gain	Âm lượng bị tách khi vặn gain trong browser
+web-delay	JavaScript tạo echo, muốn chỉnh độ dài giữa hai tiếng
+web-wave	Tạo sóng tam giác bằng trình duyệt
+web-source	Tua nhanh mẫu trong WebAudio có đổi pitch không
+web-analyse	Muốn nhìn rõ hai tần số sát nhau trên phổ âm của trình duyệt
+web-pan	Đẩy âm về một bên trong Web Audio
+web-conv	Tái tạo không gian phòng thật bằng IR trong browser
+welch	Chia khung chồng lên nhau để ước lượng mật độ phổ
+fft	Tại sao phía sau mảng FFT lại có tần số nhỏ hơn không
+resample	Resampling file từ 48k về 44.1k mà không làm đổi pitch trong scipy
+window	Chọn cửa sổ giúp bớt rò phổ ở mép đoạn FFT
+peak-find	Tách các cực đại có khoảng cách tối thiểu trong SciPy
+mir-rms	Tính độ mạnh tín hiệu theo từng frame trong librosa
+mir-onset	Phát hiện thời điểm bắt đầu của từng nốt nhạc bằng Python librosa
+mir-beat	Xác định vị trí phách và nhịp độ nhờ librosa
+aud-norm	Trong Audacity sửa sóng nằm cao hơn đường 0
+aud-click	Làm sạch tiếng nổ tí tách trên đĩa than số hóa bằng Audacity
+mt-timesignature	Trong 3/4 số ở phía dưới nói cho mình điều gì
+mt-durationalsymbols	Một nốt đen dài bằng mấy móc đơn
+mt-dotsandties	Chấm phía sau nốt đen thì cộng thêm bao lâu?
+mt-meter	Trong sáu tám đập hai phách hay sáu phách?
+mt-tuplets	Ghi ba nốt bằng nhau vào chỗ thường dành cho hai nốt
+mt-commonrhythmicnotationerrors	Viết tiết tấu thế nào để nhìn rõ ranh giới phách trong ô
+mt-themajorscale	Quy luật cung và nửa cung trong thang âm trưởng
+mt-minorscales	Nâng bậc sáu và bảy khi đi lên trong âm giai thứ
+mt-intervalsintroduction	Đếm từ Fa đến La là quãng mấy
+mt-inversionofintervals	Khi đưa nốt dưới lên cao hơn một quãng tám, quãng ba biến thành quãng gì
+mt-augmentedanddiminishedintervals	Sáu nửa cung gọi là quãng nào
+mt-triadsintroduction	Làm sao dựng bộ ba thứ bằng cách chồng hai quãng 3?
+mt-leadsheetsymbols	Giải mã tên hợp âm viết tắt trên bản nhạc
+mt-invertedtriads	Hợp âm giữ nguyên ba nốt nhưng chuyển nốt thứ ba xuống thấp nhất
+mt-simplesuschords	Thay nốt quãng ba bằng quãng bốn trong hợp âm thì gọi là gì
+mt-diatonicchordsinmajor	Dựng hợp âm trên mỗi bậc của gam trưởng thì bậc nào là thứ
+mt-diatonicchordsinminor	Ở giọng La thứ vì sao hợp âm E có thể là trưởng
+mt-cadences	Cuối một câu đang treo ở hợp âm át có được tính là kết câu không
+mt-seventhchordsintroduction	Khác biệt của hợp âm trưởng bảy với bảy át nằm ở đâu
+mt-circleoffifths	Các hợp âm có gốc chuyển động đi xuống từng quãng 5
+mt-harmonicrhythm	Tốc độ bài vẫn vậy mà đổi chord hai lần mỗi ô thay vì một lần
+mt-shorterprogressionsfromthecircleoffifths	Vòng hai thứ bảy sang năm bảy về một trưởng bảy
+mt-harmonicfunction	Vai trò của âm chủ và âm át trong chuỗi hợp âm
+mt-subtonicviiinpopmusic	Trong nhạc pop vì sao có hợp âm trưởng ở bậc bảy hạ thấp
+mt-bestsellerprogression	Vòng một năm sáu bốn trong nhạc đại chúng
+mt-i-vii-vi-vii	Vòng La thứ Sol trưởng Fa trưởng rồi về Sol trưởng
+mt-passingtones	Giai điệu lấp quãng ba bằng một nốt ngoài hợp âm nằm ở giữa
+mt-neighbortones	Rời nốt gốc một bước rồi lập tức về lại nốt cũ
+mt-appoggiatura	Nhảy tới một nốt nghịch ở phách mạnh rồi đi một bước về nốt thuận
+mt-escapetone	Đi một bước khỏi nốt hợp âm rồi bật ngược lại bằng quãng nhảy
+mt-doubleneighbor	Lượn cả lên lẫn xuống quanh một nốt trước khi trở lại nó
+mt-anticipation	Nốt thuộc hòa âm sắp tới xuất hiện sớm trong ô trước
+mt-pedalpoint	Các bè trên chuyển hợp âm mà bè trầm nằm im trên một cao độ
+mt-suspension	Nốt thuận được nối dài thành nghịch rồi hóa giải xuống
+mt-retardation	Giữ lại nốt từ hợp âm cũ rồi giải lên thay vì đi xuống
+mt-motivesection	Đơn vị ý nhạc rất ngắn cứ trở đi trở lại trong giai điệu
+mt-melodicalteration	Cùng một mô típ nhưng lần lặp thay vài cao độ
+mt-fragmentsection	Lấy đuôi của ý nhạc ban đầu lặp riêng để phát triển
+mt-phrasesection	Dựa vào cảm giác nghỉ và chỗ lấy hơi để xác định hết một câu nhạc
+mt-subphrase	Có thể tách bên trong một câu nhạc thành các ý nhỏ hơn không
+mt-aabaform	Lặp đoạn đầu hai lần, sang cầu rồi trở lại đúng đoạn đầu
+mt-abacform	Phần thứ ba giống phần thứ nhất nhưng kết thúc bằng ý mới ở phần thứ tư
+mt-harmonicallyclosedandopensections	Đoạn nhạc chưa về chủ có được xem là khép kín không
+mt-sentencestructure	Trình bày một ý nhạc rồi lặp lại và tiếp diễn thành câu
+mt-periodform	Hai câu liên tiếp một câu hỏi một câu trả lời chắc hơn
+mt-elision	Điểm dừng câu trước và khởi đầu câu mới trùng một phách
+mt-modemixturesection	Đang ở Đô trưởng mà lấy Fa thứ từ Đô thứ gọi là gì
+mt-jazzchordbasics	Hợp âm jazz có các nốt mở rộng 9 11 13 nghĩa là sao
+mt-howtowritejazzchords	Dựng hợp âm jazz từ ký hiệu có bậc chín
+mt-howtoanalyzejazzchords	Làm sao suy ra tên hợp âm jazz khi không có nốt gốc
+mt-jazzchordvoicings	Khi chơi piano jazz nên phân chia các nốt cho tay trái tay phải thế nào

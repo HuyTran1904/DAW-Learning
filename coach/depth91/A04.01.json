@@ -1,0 +1,108 @@
+{
+  "id": "A04.01",
+  "problem": "Ba tiếng đều đẹp riêng mà ghép lại như ở ba căn phòng. Chi tiết nào khiến bạn còn nhận ra chúng thuộc cùng bài khi tắt vang?",
+  "input": "Ba nguồn bạn có quyền dùng đóng vai dẫn, nền và điểm nhấn. Chọn vùng cả ba cùng đóng góp.",
+  "alternative": "Không có thư viện riêng, dùng ba tiếng tự tạo sẵn trong project cá nhân. Nếu chỉ có bản tổng, ghi giả thuyết và quay lại khi tách vai được.",
+  "minutes": [
+    5,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.01",
+      "why": "Chọn nguồn theo việc nó phải làm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.03",
+      "why": "Nghe đầu, thân và cách nhả.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu đổi vai dẫn với nền, điều gì chứng tỏ chúng họ hàng mà vẫn phân biệt được vai?",
+  "explain": "Bảng màu là tập hợp nguồn kèm quy tắc chọn. Khó hơn chọn từng tiếng là tìm dấu chung kiểm lại được và giới hạn nằm ngoài dấu đó để từng vai còn hữu ích.",
+  "principles": [
+    "Tách hình dạng theo thời gian như đầu tròn, đuôi tắt gọn khỏi bề mặt như mịn hoặc có hạt. Chọn hai thuộc tính mô tả được bằng tai và một khác biệt cần bảo vệ.",
+    "Một hiệu ứng chung có thể tạo cảm giác cùng phòng. Muốn biết màu đã nằm trong nguồn hay do xử lý, tách lượt nghe khô và lượt có hiệu ứng."
+  ],
+  "example": "Tiếng dẫn và dấu chuyển cùng có đuôi ngắn, đầu hơi sạn. Nền dài vẫn có thể cùng họ nếu phần đổi âm giữ dấu sạn và nhả gọn ở cuối câu. Thử thay nền bằng nguồn trơn hơn rồi nghe có mất mối liên hệ không.",
+  "exception": "Một tiếng lạ chỉ xuất hiện khi đổi cảnh có thể làm dấu ranh giới tốt. Loại nó chỉ vì khác màu sẽ đánh mất chức năng.",
+  "steps": [
+    {
+      "action": "Trong Mixer nghe riêng từng vai ở mức nhỏ vừa đủ, tắt nhánh không gian trong bản thử. Mô tả đầu và lúc nhả mà không ghi tên preset.",
+      "check": "Có mô tả giúp người khác biết lúc nào cần nghe.",
+      "undo": "Nếu ba câu đều là ấm hoặc hay, thử so tiếng nào biến mất trước khi ngừng nốt."
+    },
+    {
+      "action": "Trong bản sao tráo nguồn dẫn và nền, giữ phần nốt mỗi vai ở vùng phát được. Nghe ghép rồi bật lại vang.",
+      "check": "Biết thuộc tính nào theo nguồn và khác biệt nào giữ vai rõ.",
+      "undo": "Nếu một nguồn không chơi được cùng vùng, dùng đoạn giao âm vực và ghi giới hạn."
+    },
+    {
+      "action": "Đề nghị một nguồn nằm ngoài quy tắc và thử cho thay đúng một vai.",
+      "check": "Chỉ ra tình huống ngoại lệ có ích hoặc phá mạch.",
+      "undo": "Trả lại nguồn ban đầu giữa các lần thay để giữ điểm so."
+    }
+  ],
+  "checkpoint": "Nếu cả ba tiếng chỉ giống nhau khi bật vang, bạn sẽ viết lại quy tắc ở tầng nào?",
+  "compare": "So gốc và bản tráo cùng mức, từ đầu âm tới khoảng nghỉ. Dừng khi tìm được hai dấu có thể kiểm hoặc nêu điều còn thiếu để xác minh.",
+  "vary": "Giữ hai nguồn, thử một vai đối lập chỉ ở điểm chuyển, xem còn nhận ra màu khi về đoạn cũ.",
+  "problems": [
+    {
+      "sign": "Bảng mô tả chỉ còn tên nhạc cụ",
+      "test": "Che tên, nghe riêng phần đầu rồi phần sau.",
+      "remedy": "Viết lại bằng động từ gợi cách vào và tắt tiếng, kiểm bằng thay một nguồn."
+    },
+    {
+      "sign": "Mọi vai nhập thành một khối",
+      "test": "Tắt từng vai, tìm chi tiết không còn khi mất nó.",
+      "remedy": "Nới một thuộc tính cho vai dẫn, giữ thuộc tính kia và nghe lại ở mức nhỏ."
+    }
+  ],
+  "hints": [
+    "Bạn nhận ra tiếng trước hay sau khi nó tắt?",
+    "Tắt không gian thì dấu nào còn?",
+    "So hai tiếng ở cùng vùng và thử mô tả lúc ngừng nốt."
+  ],
+  "assignment": "Lập bảng cho ba vai khác nhau trong dự án của bạn. Tìm hai dấu chung, một khác biệt cần giữ và một ngoại lệ thử. Dùng đổi vai và tắt vang để phản biện chính quy tắc đó.",
+  "output": "Lưu bảng màu kèm vị trí ba nguồn, bản tráo và ghi chú về ngoại lệ.",
+  "evidence": [
+    "Vai và dấu nghe cụ thể",
+    "Quy tắc trước sau khi tắt vang",
+    "Lần tráo và ngoại lệ được giữ hoặc bỏ"
+  ],
+  "marker": "Mốc nghe · đầu nguồn dẫn và lần nền nhả sau khi đổi vai",
+  "media": "optional",
+  "required": [],
+  "limit": "Chỉ nghe bản tổng không đủ tách xử lý chung khỏi đặc điểm gốc. Từ mô tả không chứng minh quyền dùng.",
+  "recheck": "Mở lại khi không thấy tên nguồn. Dùng đúng hai dấu đã ghi để chọn lại một nguồn phù hợp.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận thuộc tính xuyên vai",
+      "levels": [
+        "Chỉ kể tên tiếng",
+        "Mô tả một dấu lúc solo",
+        "Hai dấu kiểm qua ba vai và khi tắt vang",
+        "Thay một nguồn và dự báo đúng dấu mất hoặc còn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ khác biệt chức năng",
+      "levels": [
+        "Đòi mọi tiếng giống nhau",
+        "Phân vai nhưng chưa thử tráo",
+        "Nêu chi phí lúc tráo và bảo vệ một khác biệt",
+        "Đặt ngoại lệ ở cảnh mới và kiểm lại lúc trở về"
+      ]
+    }
+  ],
+  "recall": "Lập bảng mới từ một nguồn cũ và hai nguồn thay thế. Thử tráo vai khi không có vang.",
+  "week": "Cho một tiếng cố ý đối lập xuất hiện ở đoạn chuyển của dự án khác. Kiểm quy tắc ba vai ở cả hai phía và quyết định lúc bỏ ngoại lệ.",
+  "onward": "A04.02 lưu một dấu đã chọn thành nguyên liệu dùng lại được.",
+  "source": "Bản khô, bản có không gian và sổ mô tả của học viên.",
+  "review": "Đọc mô tả mà che tên tiếng. Có thể nghe kiểm lại ở đúng hai mốc hay chưa?",
+  "version": 91
+}

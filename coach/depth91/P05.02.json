@@ -1,0 +1,102 @@
+{
+  "id": "P05.02",
+  "problem": "Bạn định thêm vang vì tiếng riêng quá mỏng, nhưng tắt cả hiệu ứng ngoài vẫn nghe một lớp ngân. Nó đến từ đâu?",
+  "input": "Một nguồn cá nhân, kênh Mixer đã biết và đoạn gồm nốt giữ rồi đổi nốt. Ghi trạng thái ban đầu.",
+  "alternative": "Nếu không có nhạc cụ cho tắt hiệu ứng bên trong, chọn một WAV cá nhân và ghi rõ phần xử lý trước khi lưu chưa tách được.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.01",
+      "why": "Theo đường từ nguồn ra tổng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.01",
+      "why": "Mô tả thân và đuôi cần có.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi bỏ qua một hiệu ứng ở Mixer mà tiếng còn dày, bạn đã chứng minh phần dày nằm trong mẫu chưa?",
+  "explain": "Chưa. Có thể còn nhánh gửi, hiệu ứng trong nhạc cụ, nhiều lớp phát cùng lúc hoặc đuôi đã nằm trong bản thu.",
+  "principles": [
+    "Nguồn có thể phát lại mẫu đã ghi hoặc tạo âm bằng bộ dao động. Một tiếng đặt sẵn có thể kèm cả xử lý bên trong.",
+    "Bypass là cho tín hiệu đi qua mà bỏ tác động của khâu đang xét. Tắt cả insert làm mất đường chính, nên không thay được phép nghe bỏ qua từng khâu."
+  ],
+  "example": "Tắt khe vang ở Mixer, đuôi còn. Khi tắt nhánh gửi, đuôi mất. Giữ thân có sẵn, giảm riêng mức gửi thay vì chồng thêm vang để làm dày.",
+  "exception": "Một khoảng vang có sẵn trong mẫu có thể chính là phần muốn dùng. Chỉ cần biết nó còn chiếm chỗ bao lâu trước nốt mới.",
+  "steps": [
+    {
+      "action": "Nghe nốt dài và lần đổi. Từ Mixer của kênh thử, lần lượt bỏ qua một khe rồi trả lại. Kiểm các nhánh gửi.",
+      "check": "Ghi thao tác làm phần thân hoặc đuôi đổi trước tiên.",
+      "undo": "Nếu tiếng mất hẳn, kiểm bạn có tắt đường kênh thay vì khe không."
+    },
+    {
+      "action": "Trên kênh nhạc cụ sao, kiểm hiệu ứng nội bộ nếu có, so bật tắt tại cùng nốt sau cân mức.",
+      "check": "Chỉ rõ phần vẫn còn nghe và phần chưa tách được.",
+      "undo": "Nếu thiếu nút bỏ qua, thử nguồn đơn giản khác để luyện rồi giữ kết luận về nguồn cũ ở mức chưa rõ."
+    }
+  ],
+  "checkpoint": "Tại chỗ đổi nốt, lớp còn lại hỗ trợ sự liền hay làm cao độ mới khó nhận?",
+  "compare": "So từng trạng thái với gốc, cùng mức nghe và lệnh. Dừng trước khi thêm xử lý nếu nguồn đã làm đủ việc.",
+  "vary": "Thử nguồn tự ngân không cần vang, kiểm đoạn có hai lần đổi gần nhau.",
+  "problems": [
+    {
+      "sign": "Bỏ qua mà chẳng nghe khác",
+      "test": "Kiểm đúng kênh bằng tắt rồi trả, nghe phần sau lúc nhả.",
+      "remedy": "Nếu vẫn không phân biệt sau cân, giữ nhánh ít xử lý trên bản thử, không tuyên bố hiệu ứng luôn vô ích."
+    },
+    {
+      "sign": "Bản xử lý dày hơn vì lớn",
+      "test": "Giảm bên lớn, chỉ nghe khoảng chuyển giữa hai nốt.",
+      "remedy": "So lại độ liền và phần che, khôi phục mức gốc khi rời phép thử."
+    }
+  ],
+  "hints": [
+    "Bạn vừa tắt cả đường hay một khâu?",
+    "Nghe phần sau nhả khi bỏ riêng nhánh gửi.",
+    "Từ đường ngoài đi dần vào nhạc cụ, trả từng nút trước khi chuyển sang nút kế."
+  ],
+  "assignment": "Xác định phần dày của một tiếng đến từ đâu trong phạm vi có thể kiểm. Chọn giữ hay bỏ một khâu theo lần chuyển nốt.",
+  "output": "Ghi sơ đồ xử lý, hai trạng thái nghe lại được và phần bên trong chưa thể kiểm.",
+  "evidence": [
+    "Khâu thử, phần còn lại ở thân và sau nhả",
+    "Bản chọn tại chỗ đổi và giới hạn nguồn"
+  ],
+  "marker": "Mốc nghe · đuôi nguồn cũ dưới nốt mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Không tách được xử lý in sẵn chỉ bằng nút bypass của Mixer.",
+  "recheck": "Trả đúng trạng thái đầu, nghe lại hai nốt rồi bỏ qua duy nhất khâu đã chọn.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Lần đường của đuôi",
+      "levels": [
+        "Tắt cả kênh",
+        "Thử một khe",
+        "Kiểm khe và đường phụ, nêu giới hạn bên trong",
+        "Phân biệt nguồn in sẵn với nhánh gửi khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn lượng xử lý",
+      "levels": [
+        "Chọn vì lớn",
+        "Nghe riêng thân",
+        "Cân mức và giữ rõ điểm đổi",
+        "Tìm tiếng thay thế không cần khâu cũ"
+      ]
+    }
+  ],
+  "recall": "Tìm một nguồn có phần ngân đủ dài, kiểm tác dụng của cùng hiệu ứng khi nốt kế vào sớm hơn.",
+  "week": "Ở một dự án khác, nghe hai tiếng cùng vai có độ dày khác nguồn gốc. Chọn cách dùng ít xử lý vẫn rõ khi nốt đổi liên tiếp.",
+  "onward": "Khi đã biết phần nào thuộc nguồn, thử thay đường bao ở P05.03.",
+  "source": "Image-Line Mixer, Effects Slots và đường gửi. Khả năng tắt hiệu ứng nội bộ tùy nguồn.",
+  "review": "Bypass một khe chưa cô lập mọi xử lý. Lần đường trước khi quyết định cần thêm độ dày.",
+  "version": 91
+}

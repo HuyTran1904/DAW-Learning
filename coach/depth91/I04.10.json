@@ -1,0 +1,146 @@
+{
+  "id": "I04.10",
+  "problem": "Bạn đã sửa nhiều chữ riêng nhưng lúc nghe liền, câu chuyện không còn mạch như lần hát đầu. Hãy hoàn thiện bài thứ hai và truy được mỗi thay đổi quan trọng về đúng nguồn.",
+  "input": "Một ý khác bài thứ nhất, bản nền tự làm, ít nhất hai lượt dẫn có quyền chỉnh và giữ tại máy, thời hạn và thư mục riêng. Chia qua nhiều buổi, có lần nghỉ trước khi chốt.",
+  "alternative": "Không có mic, dùng lượt giọng cũ đủ quyền hoặc hai lượt lead nhạc cụ tự viết. Với đàn chỉ luyện chọn lượt, ghép và timing, tức thời điểm vào nhả. Ghi chưa kiểm mic, hơi, lời, luyến và khả năng hát.",
+  "minutes": [
+    7,
+    32,
+    120
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.04",
+      "why": "Giữ một lượt trục có đường diễn rõ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.05",
+      "why": "So hai cách nối.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.09",
+      "why": "Tìm đúng khâu mất chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.10",
+      "why": "Đã biết kiểm mạch cả bài.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bản sau sửa được nhiều lỗi nhỏ hơn, bạn có bắt buộc phải giao nó không?",
+  "explain": "Không. Một chỉnh sửa làm mất ngữ điệu hoặc giành chú ý khỏi ý chính có thể cần hoàn tác. Bằng chứng tốt có cả chỗ chủ ý không sửa.",
+  "principles": [
+    "Bài hoàn chỉnh thứ hai tập trung vào đường diễn của vai dẫn. Chọn một dấu nhận diện đầu bài, một điểm tiến triển ở đoạn sau và điều muốn giữ ở kết. Bản nền phải chừa chỗ cho cả ba.",
+    "Tạo hai lượt biên tập riêng. Lượt A giải quyết chọn nguồn và mối nối, lượt B xử lý một vấn đề trong bối cảnh như lấy đà, cao độ giữ hay phần đệm che. So B với A và với take nguyên để phát hiện phần diễn mất do chính mình sửa."
+  ],
+  "example": "Take trục có đầu câu kể rõ nhưng chữ kết bị thiếu. A lấy trọn cụm cuối từ lượt khác, phát hiện hai hơi. Giữ một hơi dẫn câu sau rồi lưu A. B chỉ rút một cú đệm che nét kết. Nếu lời rõ hơn mà nhịp bị hụt, thử chỉnh ít hơn hoặc chọn A, ghi mốc còn hạn chế.",
+  "exception": "Khi một take đã dẫn tốt và mọi lần vá đều làm câu rời, dùng nguyên lượt đó là lựa chọn hợp lý. Vẫn lưu phiên bản thử có mối nối để chứng minh vì sao không dùng.",
+  "steps": [
+    {
+      "action": "Trong thư mục bài mới lập bảng mã take, quyền, điều kiện và phần chưa biết. Trong Playlist dựng toàn bài quanh lượt trục từ mở tới kết. Giữ bản nguồn riêng.",
+      "check": "Có một ý khác bài I03, nghe hết bài xác định được ba mốc của vai dẫn và gọi lại từng nguồn.",
+      "undo": "Nếu chưa có quyền biên tập, loại tệp và dùng lead tự viết. Không đưa thông tin riêng của người thu vào sổ."
+    },
+    {
+      "action": "Trên A thử ghép một đơn vị có nghĩa. So vùng nghỉ với mép gần âm đầu, ghi nguồn hai phía, cách nhả, hơi và hai mép khi nghe riêng và trong tổng. Lưu A đủ bài.",
+      "check": "Biết đoạn nào thay, mốc nào giữ trục, hoặc lý do bỏ ghép.",
+      "undo": "Nếu nghe như đổi người, thử lấy cả vế. Khi dùng nhạc cụ chỉ kiểm nét vào, độ ngân và điểm giao."
+    },
+    {
+      "action": "Trên B từ A, chọn một lỗi còn nghe trong toàn bài và sửa một yếu tố. Giữ nguyên một nét biểu cảm có lý do. Xuất A và B từ cùng mốc, ghi nhật ký thay đổi.",
+      "check": "Có thể phát lại đúng lỗi, dấu được bảo vệ và tác dụng phụ ở câu sau.",
+      "undo": "Nếu không tái hiện, dùng lần thử như đối chứng và giữ A khi phù hợp, không ghi đã chữa một lỗi chưa biết."
+    },
+    {
+      "action": "Nghỉ rồi mở WAV của hai lượt ở phiên không thêm xử lý. Nghe trọn khi không nhìn, kiểm âm đầu, đường nối khó và đuôi, đối chiếu nguồn tại mốc sửa. Chọn bản cuối và cập nhật bảng bài dài.",
+      "check": "Mã dự án dẫn tới hai phiên bản, tệp chọn và xác minh từng vùng, có nhãn nguồn thật hoặc mô phỏng.",
+      "undo": "Nếu quá giới hạn WAV trong sổ, giữ bản đủ ở máy và nộp trích đoạn có mốc quy về bản trọn, vẫn nghe cả bài."
+    }
+  ],
+  "checkpoint": "Khi che tên lượt, bạn còn nghe được điều gì làm giọng hoặc lead này đáng giữ? Nếu không kể được, nghe lại take trục trước khi chốt.",
+  "compare": "Cân theo phần dẫn chung, so từng lượt đã biên tập với trục ở cùng câu và so A/B sau nghỉ. Nghe ít nhất một lần từ đầu tới đuôi mỗi bản. Tách tự phản biện khỏi nhận xét bên ngoài.",
+  "vary": "Đổi vai từ giọng sang nhạc cụ hoặc ngược lại nếu có nguồn phù hợp. Kiểm quyết định nào về cách ngắt không thể dùng nguyên như trước.",
+  "problems": [
+    {
+      "sign": "Mối nối thành điểm nổi nhất",
+      "test": "Solo từng bên và nghe với nền, đối chiếu hơi, đầu chữ và âm phòng.",
+      "remedy": "Thay cả vế hoặc dùng trọn trục. Phát lại từ trước điểm nối một câu."
+    },
+    {
+      "sign": "Sau sửa lead mất nhận diện",
+      "test": "Trả riêng vùng luyến, rung hoặc đầu âm ở bản sao, nghe cùng nền.",
+      "remedy": "Giữ chuyển động có chủ đích, thu vùng chỉnh lại rồi kiểm ở mức nhỏ."
+    },
+    {
+      "sign": "Giọng chỉ mất khi có nền",
+      "test": "Giữ B, tạo bản thử tắt riêng lớp cạnh tranh tại chữ.",
+      "remedy": "Ưu tiên sửa lớp nếu nó gây mất, so cả nhịp kế và giữ nhánh hoàn tác."
+    },
+    {
+      "sign": "Không truy được nguồn ghép",
+      "test": "Đối chiếu mã vùng trên Playlist với danh sách take và mở tệp tại máy.",
+      "remedy": "Khôi phục từ bản sao hợp lệ hoặc bỏ đoạn thiếu căn cứ. Chưa ghi đã kiểm khi chưa tìm được."
+    }
+  ],
+  "hints": [
+    "Nếu chỉ được giữ một đặc điểm của người dẫn, bạn chọn gì?",
+    "So đúng một cụm ở trục, A và B rồi phát liền qua đoạn kế.",
+    "Trả take trục vào chỗ nối khó, thêm lại từng thay đổi và giữ đúng phần giúp kể rõ hơn."
+  ],
+  "assignment": "Tự hoàn thiện bài riêng thứ hai do giọng hoặc lead dẫn dắt. Lưu hai lượt biên tập và bản chọn, truy nguồn từng lượt, bảo vệ một nét diễn và một quyết định giữ hay bỏ mối nối sau khi nghỉ.",
+  "output": "Giữ project A, B, WAV đầy đủ và bảng nguồn tại máy. Nộp WAV chọn được phép dùng hoặc đoạn đại diện có ghi phạm vi. Dùng một mã tác phẩm trong hồ sơ I08.10.",
+  "evidence": [
+    "Mã bài và nguồn từng lượt, quyền, nhánh giọng hay đàn và giới hạn",
+    "Mốc nối, xuất xứ hai bên, kết quả solo và tổng",
+    "A, B, thay đổi, nét diễn giữ và quyết định sau nghỉ",
+    "Phạm vi WAV nộp và ba mốc đã mở lại ở bản đầy đủ"
+  ],
+  "marker": "Mốc nghe · âm đầu, chỗ nối khó và đuôi cuối trên bản trọn",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Một WAV không xác nhận số lượt thu hoặc thao tác thật. Với lead thay thế, phần giọng và phần cứng vẫn chưa kiểm, không chuyển sang đã đạt vocal.",
+  "recheck": "Từ bảng nguồn mở lại một vùng đã thay và một vùng giữ nguyên. Phát WAV cuối ngoài chuỗi xử lý, ghi điều nghe khác sau nghỉ và kiểm đúng mã.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Truy nguồn bài hai",
+      "levels": [
+        "Chỉ có bản ghép",
+        "Có tên lượt",
+        "Mở đủ hai bản, truy được hai phía mối nối và tệp cuối",
+        "Phát hiện nhầm nguồn hoặc quyền chưa rõ trước chốt"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tự sửa trong ngữ cảnh",
+      "levels": [
+        "Chỉnh hàng loạt",
+        "Có mốc nghi",
+        "Phân biệt vấn đề gốc, ghép, nền và kiểm sau nghỉ",
+        "Bác bản sửa làm câu sau mất lực"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ tính cách đường dẫn",
+      "levels": [
+        "Chọn bản sạch nhất",
+        "Gọi tên một nét",
+        "Bảo vệ nét bằng so trục với A và B trong tổng",
+        "Chọn ít sửa có căn cứ khi cả bài tốt hơn"
+      ]
+    }
+  ],
+  "recall": "Chọn ý mới có một câu chuyển từ nhẹ sang rõ. Thử hai lượt biên tập với một mối nối ở nơi khác, giữ nét chuyển, nghe cả bài sau nghỉ và nộp bản chọn cùng mã nguồn.",
+  "week": "Từ project khác tự đặt hạn, chuyển vai dẫn sang loại nguồn khác nếu có hoặc đổi cách phát âm của nhạc cụ. Thử hai lượt, kiểm điểm nối, giới hạn đã thử và kết toàn bài trước khi giao.",
+  "onward": "Giữ mã bài hai trong bảng năm bài. I05 dùng một bản có nhiều lớp để kiểm độ rõ trước khi cân chỉnh sâu.",
+  "source": "Đối chiếu take nguyên, hai lượt trên Playlist và WAV được mở ngoài project, hồ sơ quyền do người học giữ tại máy.",
+  "review": "Học bằng lead vẫn tạo được bản phối hoàn chỉnh nhưng không chứng nhận thu và biên tập giọng người. Kiểm riêng bằng chứng cho từng phần.",
+  "version": 91
+}

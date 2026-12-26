@@ -1,0 +1,1453 @@
+{
+  "fl-midi": {
+    "section": "MIDI Settings · Input",
+    "binding": "25b8c963fb5ff4e1222d2ed143ed76d06b3ecb89b93d1488301a2e7d082c2e1f",
+    "checksum": "e9277b8eb8d3341661af7870cb3a3af088afa2174f8fc49f1deb9cb479aeb6f8",
+    "retrieved_at": "2026-12-20T05:55:01.887761+00:00",
+    "objective": "Tách lỗi nhận phím khỏi lỗi phát tiếng",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Bàn phím"
+    ],
+    "related_skills": [
+      "Đường tín hiệu"
+    ],
+    "beginner": "Đèn MIDI báo máy nhận thao tác. Kênh nhạc cụ mới tạo âm.",
+    "technical": "Sự kiện Note On đi qua cổng vào đã bật tới kênh nhận, còn âm đi qua Mixer và thiết bị ra.",
+    "exercise": {
+      "question": "Đèn MIDI sáng mà đàn vẫn im, nên kiểm tra gì?",
+      "condition": "Chơi ba phím liền nhau, sau đó dùng chuột chơi lại trên cùng nhạc cụ.",
+      "check": "Ghi lần nào có đèn và lần nào có âm.",
+      "pitfall": "Chỉ tăng loa khi chưa thấy tín hiệu vào.",
+      "exception": "Controller gửi núm điều khiển cũng có thể làm đèn sáng."
+    }
+  },
+  "fl-fold": {
+    "section": "Mixer · Mono vs Stereo",
+    "binding": "fcc8a6f3e1e231b105750e1dd051dd62ee01759e6c85aa9d1ce8d57f4283c96d",
+    "checksum": "c0cd4477b9dcf3d27970908ada6cfb16d5193ab8ee5773894348b632c5e56e21",
+    "retrieved_at": "2026-12-20T05:55:04.273371+00:00",
+    "objective": "Kiểm tra bè biến mất khi gộp kênh",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Tương thích mono"
+    ],
+    "beginner": "Gộp trái và phải giúp nghe bản phối sẽ thay đổi ra sao trên một loa.",
+    "technical": "Hai kênh có thành phần trái dấu có thể triệt bớt khi cộng về mono.",
+    "exercise": {
+      "question": "Khi gộp mono, tiếng guitar có mỏng đi không?",
+      "condition": "Lặp một câu guitar đôi. Chuyển stereo sang mono rồi trả lại, bù mức nghe.",
+      "check": "Đánh dấu chỗ tiếng mỏng đi và thử lại khi chỉ mở một bè.",
+      "pitfall": "Đánh giá chỉ bằng độ to.",
+      "exception": "Bản mono ban đầu có thể hầu như không đổi."
+    }
+  },
+  "fl-route": {
+    "section": "Mixer Audio Routing",
+    "binding": "7e601ee3afe0f059ddf60be6337809d778b2c5b04278dd611094f5311910338a",
+    "checksum": "e1fda05d4a716386e2fb2b1464fd6d6f3cdd60947229789cc10e8d64bce9e44b",
+    "retrieved_at": "2026-12-20T05:55:06.391671+00:00",
+    "objective": "Lần theo đường tiếng vang",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Bus hiệu ứng"
+    ],
+    "beginner": "Một đường gửi cho phép nghe bản có hiệu ứng cùng tiếng trực tiếp.",
+    "technical": "Nếu hai nhánh đều chứa phần khô, cộng chúng có thể làm thay đổi cả mức âm trực tiếp.",
+    "exercise": {
+      "question": "Tiếng vang đang đi qua đường nào?",
+      "condition": "Gửi một tiếng vỗ tới bus vang chỉ có hiệu ứng. Tắt rồi mở đường gửi.",
+      "check": "Kiểm tra tiếng đầu vẫn còn khi đuôi vang mất đi.",
+      "pitfall": "Tắt cả Insert nguồn khi thử đường gửi.",
+      "exception": "Nếu chỉ nối qua bus, ngắt bus có thể làm mất toàn bộ tiếng."
+    }
+  },
+  "fl-audio": {
+    "section": "Audio Settings · Buffer Length",
+    "binding": "09a95c7130b1a8e14375b1ae5779d6e547c4f0664afa174be8a8b2c8ccf4f904",
+    "checksum": "5ffafaa42ebd3f45f04f5b37d5a318ec85baf4aed5d180e10cbc578bd45ab0a6",
+    "retrieved_at": "2026-12-20T05:55:08.275793+00:00",
+    "objective": "Cân bằng độ trễ và độ ổn định",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Thiết bị âm thanh"
+    ],
+    "related_skills": [
+      "Độ trễ"
+    ],
+    "beginner": "Bộ đệm nhỏ giúp phản hồi nhanh hơn nhưng máy có ít thời gian xử lý hơn.",
+    "technical": "Độ dài một khối bằng số mẫu chia tần số lấy mẫu. Độ trễ toàn đường còn phụ thuộc driver và plugin.",
+    "exercise": {
+      "question": "Giảm độ trễ bao nhiêu thì máy vẫn phát ổn định?",
+      "condition": "Gõ tám nốt ngắn với hai cỡ đệm liền kề, giữ nguyên dự án và nhịp.",
+      "check": "So độ trễ hiển thị và số lần nghe thấy tiếng ngắt trong từng lượt.",
+      "pitfall": "Đổi cả driver lẫn bộ đệm.",
+      "exception": "Plugin có xử lý nhìn trước có thể vẫn gây trễ."
+    }
+  },
+  "pop-verse": {
+    "section": "Verse-Chorus Form · 12.1",
+    "binding": "79827a50fee15ae1386838568e88fc151605317d3d7d4b4ca7bc387b7ba6a72e",
+    "checksum": "a9f5a7673edda7f90ae102818cbaedaa4630da8faae542cdfe80d4b98826753b",
+    "retrieved_at": "2026-12-20T05:55:10.162669+00:00",
+    "objective": "Phân biệt verse và điệp khúc qua hai lượt hát",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Đếm ô nhịp"
+    ],
+    "related_skills": [
+      "Viết hook"
+    ],
+    "beginner": "Verse thường kể tiếp câu chuyện, điệp khúc thường đưa ta về một ý quen.",
+    "technical": "So sự lặp của lời, đường nét giai điệu và vị trí trở lại thay vì chỉ so âm lượng.",
+    "exercise": {
+      "question": "Làm sao nhận ra điệp khúc khi âm lượng không đổi?",
+      "condition": "Nghe hai vòng verse và điệp khúc trong một bài tự chọn. Hát lại câu lặp.",
+      "check": "Đối chiếu lời đầu và nốt kết của câu đó qua hai vòng.",
+      "pitfall": "Gọi mọi đoạn lớn tiếng là điệp khúc.",
+      "exception": "Một số bài giữ giai điệu và đổi lời xuyên suốt."
+    }
+  },
+  "pop-blues": {
+    "section": "The 12-Bar Blues · 12.4",
+    "binding": "4c64983b82071d18daeccee362e6f4fe28a0a81e1b849dbb428c6db90204fb93",
+    "checksum": "025d2f4e777723e388259781fe6da0e82ffddcf25df6f5e73be2622fe59ab18e",
+    "retrieved_at": "2026-12-20T05:55:14.529476+00:00",
+    "objective": "Nghe điểm quay vòng blues 12 ô",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Hợp âm ba"
+    ],
+    "related_skills": [
+      "Nhận dạng cấu trúc"
+    ],
+    "beginner": "Đếm theo ô giúp nhận ra lúc phần hòa âm quay về đầu.",
+    "technical": "Một mẫu ở Đô có thể dùng bốn ô C, hai F, hai C, một G, một F và hai C.",
+    "exercise": {
+      "question": "Vòng blues 12 ô trở về đầu ở đâu?",
+      "condition": "Chơi mẫu 12 ô hai vòng nhịp 4/4. Gõ tay ở ô 1, 5 và 9.",
+      "check": "Nhắm mắt chỉ lần trở lại ô 1 rồi mở lưới kiểm tra.",
+      "pitfall": "Đếm 12 phách thay cho 12 ô.",
+      "exception": "Ô cuối có thể dùng hợp âm chuyển sang vòng sau."
+    }
+  },
+  "jazz-scale": {
+    "section": "Jazz Scales · 31.9",
+    "binding": "c7aa24a8feb4621978dc6ab1058094048b9031c0ebc34244565524f676591b1c",
+    "checksum": "4d3b9f282776bc90cff92d97b2551cdcc222ed6c433fc2f2920b712690899409",
+    "retrieved_at": "2026-12-20T05:55:20.684864+00:00",
+    "objective": "So nốt tựa trên Dm7",
+    "level": "basic",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Hợp âm bảy"
+    ],
+    "related_skills": [
+      "Ứng tác"
+    ],
+    "beginner": "Nốt tựa là nơi câu nhạc tạm dừng trên nền hợp âm.",
+    "technical": "Trên Dm7, B tự nhiên và B giáng phân biệt màu Dorian và thứ tự nhiên. Cả hai đều nằm ngoài bốn nốt hợp âm.",
+    "exercise": {
+      "question": "Đổi nốt kết trên Dm7 làm màu câu đàn đổi ra sao?",
+      "condition": "Giữ Dm7, chơi D F A B rồi D F A B giáng cùng trường độ.",
+      "check": "Hát lại nốt cuối và xác định lượt nào kết thấp hơn.",
+      "pitfall": "Đổi cả nhịp và cao độ.",
+      "exception": "Hòa âm tiếp theo có thể thay đổi cảm giác ổn định."
+    }
+  },
+  "web-filter": {
+    "section": "BiquadFilterNode · frequency",
+    "binding": "45e5d2ac9a3eab9b87fa82834d2b1dd72e7615d5593dac4703d6ec772b497a72",
+    "checksum": "9f43e146af288ae52a833b4bb69f2b59154486d06e91dc35917222aa050a04f6",
+    "retrieved_at": "2026-12-20T05:55:24.732668+00:00",
+    "objective": "Nghe tần số cắt của bộ lọc thông thấp",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Âm sắc"
+    ],
+    "related_skills": [
+      "EQ"
+    ],
+    "beginner": "Hạ điểm cắt thường làm phần sáng dịu đi.",
+    "technical": "Tần số cắt xác định vùng chuyển tiếp. Độ cộng hưởng có thể làm nổi phần gần điểm cắt.",
+    "exercise": {
+      "question": "Hạ điểm cắt của lowpass thì phần nào dịu đi?",
+      "condition": "Phát hi-hat qua lowpass, lần lượt đặt 8 kHz và 2 kHz với cùng Q.",
+      "check": "Đảo thứ tự, ghi bản nào còn tiếng xì rõ hơn.",
+      "pitfall": "Chọn nhầm highpass.",
+      "exception": "Nguồn ít âm cao có thể cho khác biệt rất nhỏ."
+    }
+  },
+  "web-comp": {
+    "section": "DynamicsCompressorNode · threshold",
+    "binding": "8a1311b88c21fef827f2774fed13f3e282f3d81e4c551bf950cae4113973c8be",
+    "checksum": "5171a11a0a5455547cc3c025fb48f78b446f2c6567ad177c37f54167c6bdfaf5",
+    "retrieved_at": "2026-12-20T05:55:27.679994+00:00",
+    "objective": "Nghe tác dụng của ngưỡng nén",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mức tín hiệu"
+    ],
+    "related_skills": [
+      "Độ động"
+    ],
+    "beginner": "Ngưỡng xác định vùng mức mà máy nén bắt đầu kiềm tiếng lớn.",
+    "technical": "Với đầu vào và tỉ lệ cố định trên 1, giảm threshold thường tăng giảm ích. Knee làm vùng chuyển tiếp mềm hơn.",
+    "exercise": {
+      "question": "Ngưỡng nén ảnh hưởng chữ hát nhấn mạnh thế nào?",
+      "condition": "Lặp câu nói có một chữ nhấn. Hạ ngưỡng 6 dB, giữ nguyên thời gian đáp ứng.",
+      "check": "Quan sát reduction ở chữ nhấn rồi cân mức để so cách chữ đó nổi lên.",
+      "pitfall": "Chọn bản lớn hơn vì tưởng rõ hơn.",
+      "exception": "Tín hiệu dưới vùng tác động có thể chưa bị nén."
+    }
+  },
+  "web-delay": {
+    "section": "DelayNode · delayTime",
+    "binding": "e1e1ebcb88edc3b83348fd7e987946b969f131809a406d0cd30e79f79b7b9326",
+    "checksum": "ca489307e04df6bbe634c391cd9257e6ce070ac41e6ebb1bdf7ce460871ce72a",
+    "retrieved_at": "2026-12-20T05:55:29.685218+00:00",
+    "objective": "Ghép tiếng trễ với nhịp",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Nhịp đen"
+    ],
+    "related_skills": [
+      "Hiệu ứng thời gian"
+    ],
+    "beginner": "Tiếng lặp đến sau âm gốc một khoảng có thể đo được.",
+    "technical": "Ở 120 BPM, một phách đen dài 0,5 giây. Đặt delayTime bằng 0,25 giây cho khoảng móc đơn.",
+    "exercise": {
+      "question": "Đặt tiếng lặp vào giữa hai phách bằng cách nào?",
+      "condition": "Mở metronome 120 BPM, phát một tiếng gõ đầu ô và trộn một bản trễ 0,25 giây.",
+      "check": "Đếm một và hai rồi đổi sang 0,5 giây, kiểm tra tiếng lặp có trùng phách hai.",
+      "pitfall": "Nhập mili giây vào tham số tính bằng giây.",
+      "exception": "Một nhánh trễ đơn không tự tạo chuỗi lặp."
+    }
+  },
+  "web-pan": {
+    "section": "StereoPannerNode · pan",
+    "binding": "a65bcccb12a23cdad320347365afad7de9fe1a810f724e3a88540f02442ebd35",
+    "checksum": "6b4010fceaa1cd68f415c04c2485b0d28e4c8357d51aa943b142d1c911ff3c3a",
+    "retrieved_at": "2026-12-20T05:55:31.670600+00:00",
+    "objective": "Nhận ra ba vị trí trái giữa phải",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Hai kênh phát"
+    ],
+    "related_skills": [
+      "Không gian stereo"
+    ],
+    "beginner": "Pan đặt âm ở một vị trí trong trường nghe hai kênh.",
+    "technical": "StereoPannerNode dùng quy luật công suất đều. Với nguồn mono, giá trị −1 và 1 đưa tiếng về hai phía đối diện.",
+    "exercise": {
+      "question": "Tiếng gõ đang ở bên trái, giữa hay bên phải?",
+      "condition": "Nghe một tiếng gõ mono ở pan −1, 0 rồi 1 bằng tai nghe mức vừa.",
+      "check": "Che màn hình, chỉ hướng và so với đồng hồ hai kênh.",
+      "pitfall": "Dùng đầu ra đã gộp mono.",
+      "exception": "Tín hiệu stereo rộng có thể cho cảm giác tâm khác tiếng mono."
+    }
+  },
+  "web-gain": {
+    "section": "GainNode · gain",
+    "binding": "8c3eb8e22967b0194f4522be4b6c25ec85e53a87f33fe598d1c082e2a18c4af7",
+    "checksum": "cb8665c140caadaeef6557e1baad00293a5e603a9e7a7cf187db4fa23013907e",
+    "retrieved_at": "2026-12-20T05:55:34.063913+00:00",
+    "objective": "Loại tiếng tách khi đổi mức",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Biên độ"
+    ],
+    "related_skills": [
+      "Automation"
+    ],
+    "beginner": "Đổi âm lượng từ từ giúp tránh một bước nhảy đột ngột.",
+    "technical": "Hệ số gain nhân từng mẫu. Một bước nhảy khi mẫu khác không tạo gián đoạn dạng sóng.",
+    "exercise": {
+      "question": "Làm sao đổi gain mà không tạo tiếng tách?",
+      "condition": "Ở mức phát nhỏ, cho sóng sin 220 Hz giảm gain từ 0,2 về 0 tức thời rồi thử dốc 20 ms.",
+      "check": "Nghe điểm ngắt và phóng to dạng sóng để so độ liên tục.",
+      "pitfall": "So hai điểm cắt ở hai pha khác nhau.",
+      "exception": "Ngắt đúng điểm qua không có thể ít tách."
+    }
+  },
+  "web-wave": {
+    "section": "OscillatorNode · type",
+    "binding": "99279dc1a1a7cf5efd524a8291d205728a83c113850eee6772ecc461665358d2",
+    "checksum": "50c2fa9ac08a774f38e12f9516664730e5fc225712737b1dfca80e7773679cef",
+    "retrieved_at": "2026-12-20T05:55:35.738965+00:00",
+    "objective": "Phân biệt sóng sin và sóng vuông",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Cao độ"
+    ],
+    "related_skills": [
+      "Tổng hợp âm"
+    ],
+    "beginner": "Cùng một nốt vẫn có thể nghe tròn hoặc sắc.",
+    "technical": "Sóng vuông đối xứng lý tưởng có các họa âm lẻ, còn sóng sin đơn chỉ có tần số cơ bản.",
+    "exercise": {
+      "question": "Cùng cao độ, vì sao hai dạng sóng nghe khác nhau?",
+      "condition": "Chơi 220 Hz ở mức nhỏ, lần lượt dùng sin và vuông, cân mức nghe.",
+      "check": "So màu tiếng rồi kiểm tra đỉnh quanh 660 Hz trên phổ.",
+      "pitfall": "Nhầm tiếng sáng hơn với nốt cao hơn.",
+      "exception": "Bộ lọc sau nguồn có thể làm yếu họa âm."
+    }
+  },
+  "web-analyse": {
+    "section": "AnalyserNode · fftSize",
+    "binding": "ecd9b602265b0c6032a4c8eee956eb63d79ee358a48c68df06cc02f0909868b5",
+    "checksum": "b0ac47b88710f4237bc4856bfe5b218e00e4bf5c71986c7cbf4ef13548517b43",
+    "retrieved_at": "2026-12-20T05:55:37.758801+00:00",
+    "objective": "So độ phân giải của hai cỡ FFT",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Tần số lấy mẫu"
+    ],
+    "related_skills": [
+      "FFT"
+    ],
+    "beginner": "Khung dài chia trục tần số thành nhiều ô nhỏ hơn.",
+    "technical": "Ở 48 kHz, khoảng cách ô phổ là 46,875 Hz với 1024 mẫu và khoảng 11,72 Hz với 4096 mẫu.",
+    "exercise": {
+      "question": "Tăng fftSize có làm thay đổi tiếng đang nghe không?",
+      "condition": "Nghe hai âm 400 và 460 Hz cùng lúc. Đổi fftSize từ 1024 sang 4096.",
+      "check": "Đếm số ô giữa hai vùng đỉnh. Nghe lại xem âm gốc có đổi không.",
+      "pitfall": "Coi mỗi ô là một nốt riêng.",
+      "exception": "Cửa sổ và làm mượt cũng ảnh hưởng khả năng tách đỉnh."
+    }
+  },
+  "web-conv": {
+    "section": "ConvolverNode · buffer",
+    "binding": "d5498f4cfe3bab3c774ff133304956ef5d13cdd77c9d0ceb4208e83ebea00f30",
+    "checksum": "b2f4e5a070eb534c430674e4bac08c0d1c24e6925fc1b526b35f5f7c92ed9138",
+    "retrieved_at": "2026-12-20T05:55:40.399573+00:00",
+    "objective": "So đuôi vang của hai đáp ứng xung",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Tín hiệu khô"
+    ],
+    "related_skills": [
+      "Không gian"
+    ],
+    "beginner": "Đáp ứng xung ghi dấu cách một hệ phản ứng với tiếng ngắn.",
+    "technical": "ConvolverNode tích chập tín hiệu vào với buffer đáp ứng xung. Độ dài buffer đặt giới hạn cho phần đuôi của đáp ứng hữu hạn.",
+    "exercise": {
+      "question": "Đáp ứng xung nào cho đuôi vang nghe lâu hơn?",
+      "condition": "Dùng tiếng vỗ và hai đáp ứng xung tự tạo dài 0,3 và 1 giây. Cân mức phần vang.",
+      "check": "Đo từ tiếng vỗ tới lúc đuôi chìm dưới cùng một ngưỡng nghe.",
+      "pitfall": "Đổi cả phần trực tiếp khi thay phòng.",
+      "exception": "Khoảng im ở cuối buffer có thể làm thời lượng ghi dài hơn đuôi nghe được."
+    }
+  },
+  "web-source": {
+    "section": "AudioBufferSourceNode · playbackRate",
+    "binding": "e0bda5d56bad5ac3b250a09d7982ddf527278b0216831b2fb6560aeae71d1198",
+    "checksum": "a5f51dccda4b3b1fe12fa514dddf81a706a7660021405880f6c41c84ff5d36d7",
+    "retrieved_at": "2026-12-20T05:55:42.697805+00:00",
+    "objective": "Dự đoán cao độ khi tăng tốc mẫu",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Quãng tám"
+    ],
+    "related_skills": [
+      "Lấy mẫu"
+    ],
+    "beginner": "Phát mẫu nhanh hơn thường làm tiếng ngắn và cao hơn.",
+    "technical": "Với detune bằng 0, playbackRate bằng 2 đọc dữ liệu nhanh gấp đôi, tần số âm ổn định cũng tăng gấp đôi.",
+    "exercise": {
+      "question": "Phát mẫu nhanh gấp đôi thì nốt cao lên bao nhiêu?",
+      "condition": "Phát một nốt 220 Hz dài hai giây ở tốc độ 1 rồi 2, không lặp.",
+      "check": "Đo độ dài và thử hát theo nốt thứ hai ở quãng tám trên.",
+      "pitfall": "So với trình phát có chế độ giữ cao độ.",
+      "exception": "Tiếng ồn không có nốt rõ để hát theo."
+    }
+  },
+  "welch": {
+    "section": "scipy.signal.welch",
+    "binding": "4cf04a9bd70e4d05de625832d0b98dfbb776b968cf96403ec711b477f1ff6066",
+    "checksum": "e051ac508a3765c4470f3c5e7bbdb79cec462db6968c3dd94a99df92aa824cfb",
+    "retrieved_at": "2026-12-20T05:55:44.429777+00:00",
+    "objective": "So nền nhiễu bằng nhiều khung",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Phổ công suất"
+    ],
+    "related_skills": [
+      "Phân tích nhiễu"
+    ],
+    "beginner": "Lấy trung bình nhiều lát âm giúp bớt phụ thuộc một khoảnh khắc.",
+    "technical": "Welch chia tín hiệu thành những đoạn có cửa sổ, tính phổ công suất từng đoạn rồi tổng hợp.",
+    "exercise": {
+      "question": "Đỉnh phổ nào xuất hiện ổn định qua nhiều khung?",
+      "condition": "Nghe bốn giây quạt đều. So phổ một khung với phổ Welch của cả đoạn, cùng cỡ khung và cửa sổ.",
+      "check": "Đánh dấu đỉnh giữ nguyên tần số khi đổi vùng bắt đầu.",
+      "pitfall": "So hai đồ thị khác thang đo.",
+      "exception": "Tiếng thoáng qua có thể bị trung bình làm mờ."
+    }
+  },
+  "peak-find": {
+    "section": "scipy.signal.find_peaks",
+    "binding": "64fca6c348ec1a8fb3bceaffa54270da0eeaa5733181e290721394675f80375d",
+    "checksum": "5125a7d3f88dc364194749a4b851934314fad4f0a967369eaa6ff6651d65b888",
+    "retrieved_at": "2026-12-20T05:55:47.764584+00:00",
+    "objective": "Loại đỉnh phụ khi dò tiếng gõ",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Đường bao"
+    ],
+    "related_skills": [
+      "Nhịp trống"
+    ],
+    "beginner": "Đỉnh đáng chú ý cần nhô đủ rõ so với vùng xung quanh.",
+    "technical": "Prominence là độ nổi so với đường nền tính từ hai phía. Khoảng cách tối thiểu giữa đỉnh là một điều kiện khác.",
+    "exercise": {
+      "question": "Máy có đếm cả đuôi rung thành tiếng gõ mới không?",
+      "condition": "Thu bốn tiếng gõ có đuôi rung. Dò đỉnh trên đường bao với hai mức prominence.",
+      "check": "Phát lại từng mốc tìm được và đếm mốc thừa lẫn gõ bị bỏ sót.",
+      "pitfall": "Dò trực tiếp từng dao động của sóng âm.",
+      "exception": "Gõ rất nhẹ có thể biến mất khi nâng ngưỡng."
+    }
+  },
+  "resample": {
+    "section": "scipy.signal.resample_poly",
+    "binding": "9ece051b01fae74b5f37f6e752000686df017b1cde64519e8fc6e1672d760357",
+    "checksum": "726ce6839e8f507a65a941ed6bf6c7fb459d5e02ef174964e36a1ffa17166056",
+    "retrieved_at": "2026-12-20T05:55:50.022530+00:00",
+    "objective": "Giữ đúng tốc độ khi đổi tần số lấy mẫu",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Tốc độ lấy mẫu"
+    ],
+    "related_skills": [
+      "Xuất âm thanh"
+    ],
+    "beginner": "Đổi số mẫu mỗi giây đúng cách vẫn giữ độ dài câu nhạc gần như cũ.",
+    "technical": "Đổi 48 kHz thành 44,1 kHz dùng tỉ lệ 147/160. Lọc thông thấp giúp hạn chế gập phổ.",
+    "exercise": {
+      "question": "Làm sao đổi tần số lấy mẫu mà giữ đúng tông?",
+      "condition": "Đổi một nốt 440 Hz dài một giây từ 48 kHz sang 44,1 kHz bằng resample_poly.",
+      "check": "Kiểm tra khoảng 44100 mẫu đầu ra, nghe cao độ và đối chiếu thời lượng.",
+      "pitfall": "Chỉ sửa nhãn sample rate.",
+      "exception": "Dải sát giới hạn tần số mới có thể bị suy giảm."
+    }
+  },
+  "fft": {
+    "section": "Discrete Fourier Transform · Implementation details",
+    "binding": "c0b9280c615b77cee5ee6c366f10c5b47166b31abbb33cf4177d82c3406ccaca",
+    "checksum": "a8cdf8867079ca165fc0cc4254e01ce42c81c4bdb4a2d7af66c43fe3ede2c021",
+    "retrieved_at": "2026-12-20T05:55:52.254522+00:00",
+    "objective": "Đọc đúng hai phía phổ FFT",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Sóng sin"
+    ],
+    "related_skills": [
+      "Đọc phổ"
+    ],
+    "beginner": "Một nốt thu bằng tín hiệu thực có thể tạo hai đỉnh đối xứng trên phổ đầy đủ.",
+    "technical": "FFT của dãy thực có đối xứng liên hợp. Trong rFFT, mỗi chỉ số k ứng với k nhân tần số lấy mẫu chia số mẫu.",
+    "exercise": {
+      "question": "Một nốt có thể hiện thành hai đỉnh FFT không?",
+      "condition": "Nghe nốt 440 Hz dài đúng một giây ở 48 kHz. So FFT đầy đủ với rFFT.",
+      "check": "Tìm cặp ±440 Hz và kiểm tra phía dương chỉ còn một đỉnh chính.",
+      "pitfall": "Đếm thành hai nốt đang vang.",
+      "exception": "Âm nhạc cụ thật có thể thêm nhiều họa âm."
+    }
+  },
+  "window": {
+    "section": "numpy.hanning",
+    "binding": "1a4dd715398a60c0b2f838d5b52f8c0ee87ea1167f35c07c9285bdabad5e3231",
+    "checksum": "a759261d85f3aff214a34563a3c6dbdadad9d51835af10f6b4a7b9b6ab4d55b7",
+    "retrieved_at": "2026-12-20T05:55:54.979334+00:00",
+    "objective": "Phân biệt rò phổ với họa âm",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "FFT"
+    ],
+    "related_skills": [
+      "Rò phổ"
+    ],
+    "beginner": "Làm nhẹ hai đầu khung có thể giảm vệt lan quanh một nốt trên đồ thị.",
+    "technical": "Cửa sổ Hann giảm búp phụ so với khung chữ nhật nhưng làm búp chính rộng hơn.",
+    "exercise": {
+      "question": "Vệt quanh nốt trên phổ có phải là tiếng khác?",
+      "condition": "Nghe âm 443,5 Hz rồi xem phổ một giây có và không có Hann. Chuẩn hóa hai đỉnh về cùng mức.",
+      "check": "So độ rộng vùng đỉnh và mức vệt ở xa trên cùng thang dB.",
+      "pitfall": "Kết luận nguồn bớt cao chỉ vì đỉnh thấp hơn.",
+      "exception": "Khi khung chứa đúng số chu kỳ, phổ chữ nhật có thể đã rất tập trung."
+    }
+  },
+  "mir-beat": {
+    "section": "librosa.beat.beat_track",
+    "binding": "53ccaded27a464f83960b6be97dc3b1579dee00f4fb34f9030a3910ab8383724",
+    "checksum": "77c19cb27e355c60669490b6518bd5c4debd0ea3db81b9188d0452d207e803c6",
+    "retrieved_at": "2026-12-20T05:56:27.576503+00:00",
+    "objective": "Phát hiện nhầm nhịp gấp đôi",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Đếm phách"
+    ],
+    "related_skills": [
+      "Tempo"
+    ],
+    "beginner": "Máy có thể bắt theo bước chân hoặc các tiếng nhỏ ở giữa.",
+    "technical": "Beat tracking kết hợp độ mạnh khởi âm với ước lượng chu kỳ để chọn chuỗi phách tương đối đều.",
+    "exercise": {
+      "question": "Máy có đang đếm phách nhanh gấp đôi không?",
+      "condition": "Gõ tay theo tám ô 4/4, chạy beat_track rồi nghe click tại các phách máy tìm được.",
+      "check": "Đếm click trong một ô và thử gõ ở nửa tốc độ nếu có tám click.",
+      "pitfall": "Chỉ so con số BPM.",
+      "exception": "Nhạc co giãn nhịp có thể không có một tempo cố định."
+    }
+  },
+  "mir-rms": {
+    "section": "librosa.feature.rms",
+    "binding": "2475dfe22c5f9732828c6e1a0614fd79aa4f4ee4ad1470407fa8eb6b8adf8163",
+    "checksum": "e34d048df63951f1cf34970c86a283e0da3b465c40e050803ec1efb7e02f5119",
+    "retrieved_at": "2026-12-20T05:56:29.971863+00:00",
+    "objective": "So độ nhạy RMS với tiếng ngắn",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Biên độ"
+    ],
+    "related_skills": [
+      "Độ động"
+    ],
+    "beginner": "RMS cho biết mức hiệu dụng trong một khoảng mẫu.",
+    "technical": "Khung dài lấy trung bình bình phương trên nhiều mẫu hơn nên có thể làm đỉnh RMS ngắn kém nổi.",
+    "exercise": {
+      "question": "Vì sao khung RMS dài làm tiếng ngắn ít nổi trên đồ thị?",
+      "condition": "Nghe một snare giữa khoảng yên. Đo RMS với khung 20 ms và 200 ms, bước 10 ms.",
+      "check": "Đọc mức lớn nhất và thời gian đường mức còn cao ở từng đồ thị.",
+      "pitfall": "Dùng RMS làm giá trị đỉnh mẫu.",
+      "exception": "RMS giống nhau vẫn có thể nghe to khác nhau."
+    }
+  },
+  "mir-onset": {
+    "section": "librosa.onset.onset_detect",
+    "binding": "130269fbd0e716367ad3e8ac8b6c47a3cbdc5076f58dc4c86a419dc2e0e76a1d",
+    "checksum": "e28580e732228e1609c28fbe0cce049311018acef0c533c2c0e3d99fbacce2ee",
+    "retrieved_at": "2026-12-20T05:56:31.844525+00:00",
+    "objective": "Kiểm tra mốc đầu nốt vào mềm",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Khởi âm"
+    ],
+    "related_skills": [
+      "Căn nhịp"
+    ],
+    "beginner": "Nốt lên từ từ khó đánh dấu đầu hơn tiếng gõ sắc.",
+    "technical": "Bộ dò tìm đỉnh trên đường độ mạnh khởi âm. Vị trí đỉnh có thể muộn hơn mẫu đầu tiên khác không.",
+    "exercise": {
+      "question": "Máy đánh dấu đúng lúc nốt mềm bắt đầu chưa?",
+      "condition": "Thu xen kẽ hai nốt bật nhanh và hai nốt vuốt nhẹ. Chèn click tại mốc onset_detect.",
+      "check": "Nghe lệch click và đo lại khoảng cách tới mốc tay đánh dấu.",
+      "pitfall": "Coi khởi âm là phách mạnh.",
+      "exception": "Nhiều nhạc cụ vào cùng lúc có thể chỉ tạo một đỉnh."
+    }
+  },
+  "aud-norm": {
+    "section": "Normalize · Remove DC offset",
+    "binding": "1e63defbf432ebaa68314d7d485ccbcd159b2f4e22dcf8dfb2468d8048633c1d",
+    "checksum": "d01b8ca63329f68adb0a7ac4573e107ada37c2fe51f0c89d921a3873ada94a71",
+    "retrieved_at": "2026-12-20T05:56:05.162376+00:00",
+    "objective": "Kiểm tra lệch tâm trước khi chuẩn hóa",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Dạng sóng"
+    ],
+    "related_skills": [
+      "Biên độ đỉnh"
+    ],
+    "beginner": "Dạng sóng có thể bị đẩy khỏi đường giữa ngay cả khi không nghe được tiếng nền.",
+    "technical": "Khử DC loại thành phần trung bình. Chuẩn hóa đỉnh là một thao tác thay đổi hệ số khuếch đại riêng.",
+    "exercise": {
+      "question": "Dạng sóng có thực sự bị lệch tâm không?",
+      "condition": "Chọn bản sao một đoạn lệch tâm, chỉ bật Remove DC offset trong Normalize.",
+      "check": "So giá trị trung bình và nghe lại chỗ nối với đoạn yên ở mức nhỏ.",
+      "pitfall": "Cùng lúc thay cả mức đỉnh.",
+      "exception": "Sóng bất đối xứng nhìn bằng mắt chưa đủ để chẩn đoán lệch DC."
+    }
+  },
+  "aud-click": {
+    "section": "Click Removal",
+    "binding": "98485f93842d8d7e673f89fe0489a498221498eb1411ecf34d1374c5e4d60a6b",
+    "checksum": "0a54c16db58bac38ad2d149055843845d461266bf491c9491e26c823ff73a2d7",
+    "retrieved_at": "2026-12-20T05:56:07.634301+00:00",
+    "objective": "Bảo toàn đầu âm khi xử lý tiếng tách",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Chỉnh dạng sóng"
+    ],
+    "related_skills": [
+      "Phục hồi âm thanh"
+    ],
+    "beginner": "Tiếng tách rất ngắn có thể giống một phần đầu tiếng gõ.",
+    "technical": "Click Removal tìm các bất thường ngắn. Độ rộng và ngưỡng quyết định phần nào có thể bị can thiệp.",
+    "exercise": {
+      "question": "Xóa tiếng tách có làm cùn đầu snare không?",
+      "condition": "Chọn một đoạn vài giây có tiếng tách cạnh snare. Xử lý bản sao một lượt.",
+      "check": "Đảo A và B, nghe riêng vị trí lỗi và độ sắc đầu snare, kiểm tra dạng sóng.",
+      "pitfall": "Xử lý toàn bài trước khi thử một đoạn.",
+      "exception": "Tiếng rạn kéo dài có thể cần phương pháp khác."
+    }
+  },
+  "fl-pattern": {
+    "section": "Find next empty",
+    "binding": "a5f8589e42a0d2788375cebf91b9b267af4efd40af51af69b973e21a37709057",
+    "checksum": "801311b6cd427d71b3f057daa4f489f2ca24931a830fa6352f183aa082d74f2e",
+    "retrieved_at": "2026-12-20T07:01:55.242768+00:00",
+    "objective": "Tách Pattern mới khỏi mẫu đang dùng",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Channel Rack"
+    ],
+    "related_skills": [
+      "Playlist"
+    ],
+    "beginner": "Pattern chứa nốt. Playlist quyết định lúc mẫu vang lên trong bài.",
+    "technical": "Hai clip cùng tham chiếu tới một Pattern sẽ cùng phản ánh thay đổi của mẫu đó.",
+    "exercise": {
+      "question": "Thêm Pattern mới mà giữ mẫu cũ thế nào?",
+      "condition": "Tạo mẫu trống, thêm một clap. Đặt sau mẫu kick cũ trong Playlist và bật Song.",
+      "check": "Nghe kick rồi clap. Mở lại mẫu cũ, kiểm tra clap không xuất hiện ở đó.",
+      "pitfall": "Dán thêm một clip của cùng Pattern rồi sửa nốt.",
+      "exception": "Số mẫu trống tiếp theo phụ thuộc dự án."
+    }
+  },
+  "fl-record": {
+    "section": "Note recording filter",
+    "binding": "d719b465d9facf8ef4ff780d6b11bd888df0e75df7bb90487b00bb7997865157",
+    "checksum": "8fe331aeea2beab05b829baba26266600f7da028d4bc337f7439ee9cc67d65be",
+    "retrieved_at": "2026-12-20T07:01:57.466113+00:00",
+    "objective": "Xác nhận đã ghi được nốt",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Nhạc cụ ảo"
+    ],
+    "related_skills": [
+      "Piano roll"
+    ],
+    "beginner": "Nghe đàn trực tiếp chưa đảm bảo nốt được ghi.",
+    "technical": "Bộ lọc ghi Notes cho phép lưu sự kiện nốt vào Pattern của kênh đã chọn.",
+    "exercise": {
+      "question": "Làm sao biết FL Studio đã ghi nốt vừa đàn?",
+      "condition": "Bật Notes, ghi ba nốt khác cao độ vào Pattern riêng rồi buông tay và phát lại.",
+      "check": "Đếm ba hình chữ nhật trong Piano roll, đối chiếu thứ tự nốt nghe được.",
+      "pitfall": "Chọn nhầm kênh để kiểm tra.",
+      "exception": "Pedal giữ tiếng có thể làm độ dài nghe khác thân nốt."
+    }
+  },
+  "fl-fpc": {
+    "section": "MIDI note",
+    "binding": "aac0531319bcda89fa648b4ee5f07339a4652008ef7309f6a5a71b03edf577b4",
+    "checksum": "ef0b61cd6679571a4ca90cda3ab645657f000e376f1c0bc4891a92970292b80e",
+    "retrieved_at": "2026-12-20T07:01:59.215575+00:00",
+    "objective": "Phân biệt nốt kích pad và cao độ",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "MIDI input"
+    ],
+    "related_skills": [
+      "Ánh xạ trống"
+    ],
+    "beginner": "Mỗi phím có thể gọi một tiếng trống riêng trong FPC.",
+    "technical": "Số nốt MIDI được đối chiếu với ánh xạ pad. Hai phím cách nhau một bán âm có thể gọi hai mẫu không liên quan.",
+    "exercise": {
+      "question": "Phím nào trên đàn gọi đúng pad kick?",
+      "condition": "Chọn pad kick, ghi số nốt, kích bằng phím tương ứng rồi lặp với snare.",
+      "check": "So đèn pad và tiếng khi dùng chuột với khi dùng phím thật.",
+      "pitfall": "So tên quãng tám giữa hai phần mềm thay vì số nốt.",
+      "exception": "Bộ pad tùy chỉnh có thể đổi toàn bộ ánh xạ."
+    }
+  },
+  "fl-edit": {
+    "section": "Deselect",
+    "binding": "ba901073fc2e82dceaaa212896b78decc739c44b116216c0c7ee4b13a14ee05e",
+    "checksum": "327e0f131429cb8e242acda3439c161fd57913f0abe122280961a22acbb4c5b9",
+    "retrieved_at": "2026-12-20T07:02:01.006482+00:00",
+    "objective": "Rút một nốt mà không dịch cả câu",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Piano roll"
+    ],
+    "related_skills": [
+      "Độ dài nốt"
+    ],
+    "beginner": "Thân nốt cho biết khi nào nốt bắt đầu và được giữ bao lâu.",
+    "technical": "Kéo mép phải làm đổi điểm kết thúc, còn Snap quyết định bước lưới được phép.",
+    "exercise": {
+      "question": "Làm sao rút một nốt mà không dịch các nốt khác?",
+      "condition": "Dùng tiếng organ, bỏ chọn tất cả rồi rút nốt giữa từ một phách còn nửa phách.",
+      "check": "Nghe khoảng hở trước nốt ba và so vị trí bắt đầu của cả ba nốt.",
+      "pitfall": "Kéo phần giữa thay vì mép phải.",
+      "exception": "Mẫu one-shot có thể vẫn phát trọn tiếng."
+    }
+  },
+  "fl-velocity": {
+    "section": "Graph Editor",
+    "binding": "bec315b07e49d538e2173c25ad13b99a01524601f68014b69f2d60175317d706",
+    "checksum": "2e5bc2f17c02a2f221cb3d9ebc2e2427e6e89f1c1b8669843ec759125f1961e7",
+    "retrieved_at": "2026-12-20T07:02:53.176510+00:00",
+    "objective": "Tạo điểm nhấn không dịch nhịp",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Step sequencer"
+    ],
+    "related_skills": [
+      "Groove"
+    ],
+    "beginner": "Cùng một dãy nốt có thể đổi cảm giác nhịp nhờ lực đánh.",
+    "technical": "Velocity là giá trị gắn với từng sự kiện nốt, có thể chọn lớp mẫu hoặc điều khiển âm lượng tùy bộ tiếng.",
+    "exercise": {
+      "question": "Đổi lực hi-hat có tạo điểm nhấn khi giữ nguyên lưới?",
+      "condition": "Tạo hai mẫu tám hi-hat. Ở mẫu sau hạ lực nốt 2, 4, 6 và 8.",
+      "check": "Đảo thứ tự nghe và gõ theo những nốt nổi bật. So vị trí trên lưới.",
+      "pitfall": "Dịch nốt cùng lúc với đổi lực.",
+      "exception": "Nếu nhạc cụ bỏ qua velocity, hai lượt có thể giống nhau."
+    }
+  },
+  "fl-midi-export": {
+    "section": "MIDI",
+    "binding": "b65418cbf6d7ffb4e3ccc6f7cf11fa55a00d7645a7f357f6495b8037ff696b0a",
+    "checksum": "a61e446f5ab9afba48b3e8c9905d90ce0e2306903e4e4dab19e967955060f60d",
+    "retrieved_at": "2026-12-20T07:02:05.091116+00:00",
+    "objective": "Kiểm tra tệp MIDI sau khi xuất",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Lưu dự án"
+    ],
+    "related_skills": [
+      "Trao đổi MIDI"
+    ],
+    "beginner": "MIDI ghi thao tác chơi để nhạc cụ khác có thể diễn lại.",
+    "technical": "Thông điệp nốt mang cao độ và thời gian. Âm sắc plugin và xử lý Mixer không được đóng gói thành âm thanh trong tệp MIDI.",
+    "exercise": {
+      "question": "Tệp MIDI xuất ra có giữ đúng câu đàn không?",
+      "condition": "Trên bản sao, xuất câu đàn bốn nốt, nhập vào dự án trống và chọn tiếng piano.",
+      "check": "Phát lại, so cao độ, thứ tự và độ dài từng nốt với Piano roll cũ.",
+      "pitfall": "Xem MIDI là bản sao đầy đủ của project.",
+      "exception": "Bộ tiếng mới có thể phản ứng với lực đánh theo cách khác."
+    }
+  },
+  "pop-bury": {
+    "section": "CHVRCHES",
+    "binding": "0a9257982d8f5cbccae2e51f97f431d6c59c9fa19bd589c0fbbe2dfa0d724fef",
+    "checksum": "0485a43f0091f4e415cc2c2bfc3d03be610d992e6fcc4b21a9ccc690d0d2b4aa",
+    "retrieved_at": "2026-12-20T12:30:46.613918+00:00",
+    "objective": "Nhận ra dấu hiệu chuyển phần",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Đếm ô nhịp"
+    ],
+    "related_skills": [
+      "Phối khí Pop"
+    ],
+    "beginner": "Một lớp nhạc vào hoặc ra có thể báo cho tai biết đoạn mới bắt đầu.",
+    "technical": "Để nhận biết chức năng một phần, so mật độ các lớp và sự trở lại của giai điệu ở nhiều lần chuyển.",
+    "exercise": {
+      "question": "Dấu hiệu nào báo bài hát vừa đổi phần?",
+      "condition": "Nghe hai phần kề nhau trong ví dụ CHVRCHES rồi che tên phần và nghe lại.",
+      "check": "Gõ đúng chỗ chuyển rồi mở nhãn để so. Ghi một âm xuất hiện hoặc biến mất.",
+      "pitfall": "Đoán tên đoạn chỉ từ âm lượng.",
+      "exception": "Một thay đổi nhỏ trong cùng đoạn cũng có thể gây cảm giác chuyển phần."
+    }
+  },
+  "pop-form": {
+    "section": "Song forms",
+    "binding": "cff5bc18f5ec60091eeb6b4267066502e6342d6e183634f8d6be05bf01caf368",
+    "checksum": "8141fa8034d0ff7f6f1c7cc60df4473e26a335a7665a274ae1040e15fdc0a9c8",
+    "retrieved_at": "2026-12-20T12:30:49.587107+00:00",
+    "objective": "Nghe tác dụng của việc trở về đoạn A",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Cấu trúc bài"
+    ],
+    "beginner": "Lặp lại đoạn đã nghe có thể tạo cảm giác quen thuộc.",
+    "technical": "Trong mẫu ABA, phần cuối nhắc lại chất liệu đầu sau phần tương phản B.",
+    "exercise": {
+      "question": "Nghe lại đoạn A sau đoạn B có cảm giác gì?",
+      "condition": "Làm hai mẫu trống A và B cùng độ dài. Nghe AAB rồi ABA ở cùng tốc độ.",
+      "check": "Che Playlist và chỉ lần A quay về sau B. So vị trí với lưới.",
+      "pitfall": "Thay cả tiếng trống khi đổi thứ tự.",
+      "exception": "Bài nhạc có thể phát triển liên tục mà không trở về A."
+    }
+  },
+  "fl-playlist": {
+    "section": "Time markers",
+    "binding": "29c186639696e85b3281aae954f35964155eebaf232ea5d617c87be07391c98c",
+    "checksum": "58aacadef779ff719eaf2b6cc32f2db9abcfe3c67e5b76d10c1a8718dad9986a",
+    "retrieved_at": "2026-12-20T12:30:51.656099+00:00",
+    "objective": "Định vị cùng câu nhạc giữa hai bản",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "So sánh bản phối"
+    ],
+    "beginner": "Mốc thời gian giúp quay lại đầu câu mà không phải tìm bằng mắt mỗi lần.",
+    "technical": "Marker bám vị trí trên dòng thời gian. Hai bản xuất có khoảng lặng đầu khác nhau sẽ cần đối chiếu lại.",
+    "exercise": {
+      "question": "Làm sao mở đúng cùng một câu ở hai bản xuất?",
+      "condition": "Đặt tên mốc ở đầu điệp khúc rồi xếp hai bản xuất cùng gốc thời gian trên hai track.",
+      "check": "Solo luân phiên từ mốc, kiểm tra phụ âm đầu có cùng vị trí.",
+      "pitfall": "Căn theo mép file dù hai bản cắt đầu khác nhau.",
+      "exception": "Marker không tự đồng bộ hai bản khác tempo."
+    }
+  },
+  "fl-piano": {
+    "section": "Piano roll Controls",
+    "binding": "74834ab1a8e97d34e406fc08072896d3db97a79bdc77a18a59c741f9ffa1350d",
+    "checksum": "af5235fe4be4f3f108d908bd09aeefbb51a2449dde1ffbe9a40230ccede629ef",
+    "retrieved_at": "2026-12-20T12:30:53.951034+00:00",
+    "objective": "Nghe ảnh hưởng của vị trí đầu nốt",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Nhịp đen"
+    ],
+    "related_skills": [
+      "Pocket"
+    ],
+    "beginner": "Một nốt có thể nằm sát phách hoặc theo sau tiếng gõ một chút.",
+    "technical": "Snap đặt bước khi sửa. Dịch cả thân nốt giữ độ dài và thay độ lệch khởi âm so với lưới.",
+    "exercise": {
+      "question": "Bass lùi sau kick một chút nghe khác ra sao?",
+      "condition": "Trên bản sao dịch một nốt bass sau kick một bước lưới rất nhỏ, giữ lực và độ dài.",
+      "check": "Nghe hai vòng rồi trở về bản cũ. Ghi xem hai đầu âm tách rõ hơn ở lượt nào.",
+      "pitfall": "Dịch cả kick khiến khoảng cách cũ còn nguyên.",
+      "exception": "Tiếng có đầu mềm có thể nghe trễ dù nốt đúng lưới."
+    }
+  },
+  "fl-quant": {
+    "section": "Start time",
+    "binding": "6531c1944219f088c0f950cdd23c98b21bfc3dfb10ef4cbd1599ca0bec8948a7",
+    "checksum": "87c78a58ffb89cada4b23a5d75255a3ed164d47ae30b65e98506649cbd7b2fa2",
+    "retrieved_at": "2026-12-20T12:30:55.817884+00:00",
+    "objective": "So mức căn thời điểm bắt đầu",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Piano roll"
+    ],
+    "related_skills": [
+      "Căn nhịp"
+    ],
+    "beginner": "Căn nhịp kéo nốt về mốc đã chọn với mức thay đổi có thể điều chỉnh.",
+    "technical": "Giảm mức tác động Start time giữ lại một phần chênh lệch giữa đầu nốt gốc và vị trí đích.",
+    "exercise": {
+      "question": "Căn nhịp bao nhiêu để vẫn giữ độ nhún?",
+      "condition": "Lưu câu đàn có một nốt sớm, thử Quantizer ở hai mức Start time trên hai bản sao cùng mẫu lưới.",
+      "check": "Đo khoảng cách còn lại tới phách và so độ nhún khi nghe cùng trống.",
+      "pitfall": "Đổi cả mẫu lưới và mức căn.",
+      "exception": "Mẫu có swing có thể đưa nốt lệch khỏi lưới thẳng."
+    }
+  },
+  "fl-sampler": {
+    "section": "ADSR & Filtering",
+    "binding": "4dae5bd1f0ad7672c63b2ff75170fc082dc41fd126a8e338a95c8df116fdab44",
+    "checksum": "12388c4d75f4be8bd21a3fe701f2de07ec6b770024376e65cf7813fba760467a",
+    "retrieved_at": "2026-12-20T12:30:57.583167+00:00",
+    "objective": "Tạo khoảng thở giữa hai tiếng kick",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Sampler"
+    ],
+    "related_skills": [
+      "Đường bao âm lượng"
+    ],
+    "beginner": "Phần đuôi quá dài có thể còn vang khi tiếng sau bắt đầu.",
+    "technical": "Đường bao âm lượng quyết định mức theo thời gian. Release hoạt động sau khi nhả nốt nếu thiết lập phát cho phép.",
+    "exercise": {
+      "question": "Đuôi kick có chạm vào tiếng tiếp theo không?",
+      "condition": "Bật đường bao Volume, đặt hai kick nốt ngắn cách nhau một phách và thử hai thời gian nhả.",
+      "check": "Nghe khoảng ngay trước kick hai và solo kick đầu để kiểm tra độ dài đuôi.",
+      "pitfall": "Rút nốt MIDI trong khi tiếng vẫn chạy hết mẫu.",
+      "exception": "Chế độ ngắt tiếng cũ có thể cắt đuôi khi kích nốt mới."
+    }
+  },
+  "fl-mixer": {
+    "section": "Mixer Controls",
+    "binding": "821734d7c53499082eb55da28413bd684bd1df9cd94b401b1464091b6d25db73",
+    "checksum": "84172ed5e7b6c59faaf82843ed8e3310b0eab7d84d0f289003cfb26d443fd720",
+    "retrieved_at": "2026-12-20T12:30:59.335513+00:00",
+    "objective": "Chỉnh mức hai bè độc lập",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Channel Rack"
+    ],
+    "related_skills": [
+      "Định tuyến"
+    ],
+    "beginner": "Hai đường Mixer riêng giúp điều chỉnh tiếng này mà không kéo theo tiếng kia.",
+    "technical": "Fader của Insert thay mức tín hiệu đi qua đường đó. Bus chung phía sau vẫn có thể tác động cả hai bè.",
+    "exercise": {
+      "question": "Làm sao giảm riêng bass mà giữ nguyên đường kick?",
+      "condition": "Gán kick và bass cho hai Insert khác nhau. Giảm riêng bass 3 dB rồi hoàn tác.",
+      "check": "Solo từng bè và kiểm tra đồng hồ Insert kick khi đổi mức bass.",
+      "pitfall": "Vô tình chỉnh Master.",
+      "exception": "Máy nén trên bus chung có thể đổi phản ứng dù mức riêng của kick giữ nguyên."
+    }
+  },
+  "fl-eq": {
+    "section": "Parametric EQ",
+    "binding": "e88e20790c9b94b3a84d8d3700b2fb3a9fc64a56132056ab47a4075e52675148",
+    "checksum": "c84fe9bb51adf3e9175e5fd1f8aca81832f00971f237753c370a782978e6b4b0",
+    "retrieved_at": "2026-12-20T12:31:01.110606+00:00",
+    "objective": "Nghe cách low shelf làm nhẹ phần trầm",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Dải tần"
+    ],
+    "related_skills": [
+      "Cân bằng âm sắc"
+    ],
+    "beginner": "Low shelf có thể giảm cả vùng thấp trong một lần chỉnh.",
+    "technical": "Dạng kệ tiến về một mức gain ở phía thấp của vùng chuyển, khác dạng chuông tập trung quanh một tần số.",
+    "exercise": {
+      "question": "Low shelf làm phần trầm thay đổi thế nào?",
+      "condition": "Lặp hợp âm piano có tay trái. Thử giảm low shelf 3 dB quanh 150 Hz rồi bypass.",
+      "check": "Cân mức nghe và hát lại đường bass để so độ rõ giữa hai lượt.",
+      "pitfall": "Cắt theo hình đồ thị mà chưa nghe cùng nhạc.",
+      "exception": "Tín hiệu ít năng lượng dải thấp có thể hầu như không đổi."
+    }
+  },
+  "fl-balance": {
+    "section": "Parameters",
+    "binding": "1e4c5ed865cf1736b41e400f833815372069a78920eb93bdbecb897570f26766",
+    "checksum": "a17188b014ffee691d4dfcffe861012efa37977665d406a0bb687cc3c0780ad5",
+    "retrieved_at": "2026-12-20T12:31:02.880094+00:00",
+    "objective": "Đưa một bè đệm lùi lại dưới câu hát",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Automation"
+    ],
+    "beginner": "Vẽ mức âm lượng theo thời gian giúp nhường chỗ đúng câu cần nghe.",
+    "technical": "Fruity Balance thay mức ngay tại vị trí plugin. Đặt trước máy nén còn có thể đổi lượng nén.",
+    "exercise": {
+      "question": "Làm sao nhường chỗ cho giọng hát ở đúng một câu?",
+      "condition": "Đặt Balance cuối chuỗi bè đệm. Tạo đường giảm nhẹ dưới một câu rồi trở về mức cũ.",
+      "check": "Nghe phụ âm trong câu và kiểm tra bè đệm đã trở lại ở khoảng nghỉ.",
+      "pitfall": "Quên điểm trở về khiến bè nhỏ tới hết bài.",
+      "exception": "Nếu lời khó nghe vì phát âm thì giảm nền có thể ít hiệu quả."
+    }
+  },
+  "fl-export": {
+    "section": "Split mixer tracks",
+    "binding": "4c835fcfac1f4026bd13ec01451f272d09eba41c97209a6cf2714c2b972aabb3",
+    "checksum": "bc84116d2d99cab55c0cf7c7fb10a08265f944cf34cd88e2ca72b415d53741b4",
+    "retrieved_at": "2026-12-20T12:31:04.622526+00:00",
+    "objective": "Kiểm tra mốc đồng bộ khi xuất từng Insert",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Định tuyến"
+    ],
+    "related_skills": [
+      "Stem"
+    ],
+    "beginner": "Các bè xuất cùng một vùng sẽ dễ xếp lại để nghe chung.",
+    "technical": "Split mixer tracks xuất theo đường Mixer. Bus và đường gửi có thể chứa tín hiệu đã có ở đường riêng.",
+    "exercise": {
+      "question": "Các bè xuất riêng có còn khớp phách không?",
+      "condition": "Xuất vùng hai ô nhịp có tiếng gõ đầu ô và bass vào muộn. Nhập hai tệp riêng tại cùng mốc.",
+      "check": "Kiểm tra bass còn vào sau tiếng gõ đúng số phách. Nghe từng tệp trước khi cộng.",
+      "pitfall": "Cộng cả bus lẫn đường con mang cùng tín hiệu.",
+      "exception": "Xử lý trên Master có thể khiến bản cộng lại khác bản mix."
+    }
+  },
+  "fl-automation": {
+    "section": "Creating Automation Clips",
+    "binding": "56933130ad3e9afa5dc6e763bf4c3aa818f77188b3ba8dc0939f1597f48ce2bc",
+    "checksum": "dfb3545d9aec4757b0ee2eb6105c1e6b098cd796f06f23015ec95dda81ae0b63",
+    "retrieved_at": "2026-12-20T12:31:06.964863+00:00",
+    "objective": "Tạo chuyển động mức trong hai ô nhịp",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Điều khiển mức"
+    ],
+    "beginner": "Automation ghi cách một núm thay đổi khi bài chạy.",
+    "technical": "Các điểm điều khiển xác định giá trị theo thời gian. Độ cong giữa hai điểm quyết định tốc độ chuyển.",
+    "exercise": {
+      "question": "Làm sao cho tiếng pad lớn dần trong hai ô?",
+      "condition": "Trên một tiếng pad giữ dài, tạo Automation Clip cho mức âm, vẽ dốc tăng nhẹ trong hai ô.",
+      "check": "Phát Song từ trước đường dốc, quan sát núm và nghe thời điểm âm đạt mức cuối.",
+      "pitfall": "Thử ở Pattern khiến không nghe đường vẽ trên Playlist.",
+      "exception": "Tham số plugin bên ngoài có thể cần cách liên kết khác."
+    }
+  },
+  "fl-strum": {
+    "section": "Start knob",
+    "binding": "acec6107b71099527ef2f1bbd822246d50ecc70a150956f49e8d9216868b46c0",
+    "checksum": "7047aaeae6eebbd77bac1cbd6707a457b14701d8de19df849beb58c6afcecd77",
+    "retrieved_at": "2026-12-20T12:31:08.747246+00:00",
+    "objective": "Tạo cảm giác rải hợp âm bằng độ lệch đầu nốt",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Nốt hợp âm"
+    ],
+    "related_skills": [
+      "Diễn tấu"
+    ],
+    "beginner": "Đánh các nốt sát nhau theo thứ tự tạo cảm giác quạt dây.",
+    "technical": "Strum phân bố thời điểm đầu của nhóm nốt. Hướng rải quyết định nốt nào được nghe trước.",
+    "exercise": {
+      "question": "Rải từ dưới lên và từ trên xuống nghe khác gì?",
+      "condition": "Nhập C E G cùng lúc. Thử hai hướng Start ở độ lệch nhỏ với cùng lực đánh.",
+      "check": "Nghe chậm rồi nhìn Piano roll xác nhận nốt đầu là C hay G.",
+      "pitfall": "Dùng độ lệch quá lớn khiến hợp âm thành ba nhịp riêng.",
+      "exception": "Một tiếng có attack chậm có thể che thứ tự vào."
+    }
+  },
+  "rb-voicing": {
+    "section": "four possible voicings",
+    "binding": "38bebedfa1fc7b8480858e14fcc1e7bf8aecbd0022a8fbe846de9550066f7eca",
+    "checksum": "f67137c111d7bf288da6e57dd683daa06fc229c0447ce84d83f71875512786f0",
+    "retrieved_at": "2026-12-20T12:31:10.513182+00:00",
+    "objective": "Mở khoảng giữa các bè mà giữ chất hợp âm",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Hợp âm bốn nốt"
+    ],
+    "related_skills": [
+      "Dẫn bè"
+    ],
+    "beginner": "Cùng các tên nốt có thể được xếp gần hoặc xa nhau.",
+    "technical": "Chuyển một nốt lên quãng tám giữ lớp cao độ nhưng thay khoảng cách với bè bên cạnh.",
+    "exercise": {
+      "question": "Đổi vị trí các nốt có giữ màu hợp âm không?",
+      "condition": "Chơi C3 E3 G3 B3 rồi C3 G3 B3 E4 cùng lực và nhịp.",
+      "check": "Hát bè cao nhất ở mỗi lượt, kiểm tra bass vẫn là C3.",
+      "pitfall": "Đổi luôn nốt bass khiến khó tách hiệu ứng đảo bè.",
+      "exception": "Khoảng cách lớn có thể làm giai điệu trên cùng lấn giọng hát."
+    }
+  },
+  "fl-limiter": {
+    "section": "LIMIT (Limiter Controls)",
+    "binding": "ab3a9ae5613d6864e27b031d6cf1ab874cac1504d70441fcd055096849e2fb55",
+    "checksum": "39ae9f178f791d8ff98d351b7f8b77200039e11ab59c1acd9375230823beaa39",
+    "retrieved_at": "2026-12-20T12:31:12.621763+00:00",
+    "objective": "Nghe đầu trống khi tăng mức vào limiter",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mức đỉnh"
+    ],
+    "related_skills": [
+      "Độ động"
+    ],
+    "beginner": "Limiter có thể kìm phần đỉnh khi đưa tín hiệu vào mạnh hơn.",
+    "technical": "Giữ trần cố định, tăng mức vào có thể tăng lượng giảm ích và làm đổi tương quan đầu âm với phần thân.",
+    "exercise": {
+      "question": "Đầu kick còn sắc khi tăng mức vào limiter không?",
+      "condition": "Chọn LIMIT, giữ trần và thời gian, tăng gain đầu vào 2 dB trên bản sao loop trống.",
+      "check": "Cân mức sau xử lý, nghe độ sắc đầu kick và đối chiếu đường giảm ích.",
+      "pitfall": "So hai lượt chưa cân mức.",
+      "exception": "Nếu đỉnh chưa chạm vùng giới hạn thì mức giảm có thể bằng không."
+    }
+  },
+  "fl-shaper": {
+    "section": "MID",
+    "binding": "513169398ec637cdb24c948a30e013430da7cb1f70a130ca9e8ccea88f6d741e",
+    "checksum": "60ecae913d91af61fc0efd490a1679d79077d90ab80da00634dc1c139a530db7",
+    "retrieved_at": "2026-12-20T12:31:14.368303+00:00",
+    "objective": "Tách phần chung của hai kênh",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Stereo"
+    ],
+    "related_skills": [
+      "Tương thích mono"
+    ],
+    "beginner": "Nghe phần giữa giúp kiểm tra tiếng nào còn rõ khi cộng trái và phải.",
+    "technical": "Mid theo quy ước trung bình bằng tổng L và R chia hai. Hai thành phần đối dấu bằng nhau sẽ triệt khi cộng.",
+    "exercise": {
+      "question": "Chuyển sang Mid thì bè nào còn nghe rõ?",
+      "condition": "Nghe đoạn giọng giữa và guitar rộng ở stereo rồi chọn cấu hình Mid của Stereo Shaper.",
+      "check": "Ghi từ nào còn rõ, kiểm tra bằng cách nghe riêng trái rồi phải và trở lại stereo.",
+      "pitfall": "Coi mọi tiếng còn ở Mid là nguồn đặt chính giữa.",
+      "exception": "Tiếng lệch một bên vẫn có thể đóng góp vào Mid."
+    }
+  },
+  "fl-peq2": {
+    "section": "Fruity Parametric EQ 2",
+    "binding": "ed4975e5e7233ed4609eaf3e90561d4c2287dc90174f8a84cdee7d97c952f8cf",
+    "checksum": "e5266af57efa187827ea1e3a358dcd2e070120f3f806b0d5a5384ecec1e368b9",
+    "retrieved_at": "2026-12-20T12:31:16.175183+00:00",
+    "objective": "Nối vùng phổ với thay đổi nghe được",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Phổ tần"
+    ],
+    "related_skills": [
+      "Luyện nghe EQ"
+    ],
+    "beginner": "Đồ thị cho biết vùng nào có năng lượng để thử nghe kỹ hơn.",
+    "technical": "Vùng quanh tần số trung tâm chịu tác động tùy gain và Q. Đỉnh phổ có thể là họa âm có ích.",
+    "exercise": {
+      "question": "Đổi EQ quanh 2 kHz có làm tiếng gảy dịu đi?",
+      "condition": "Mở Fruity Parametric EQ 2 trên guitar, thử giảm 2 dB bằng một dải rộng ở 2 kHz.",
+      "check": "Bypass ở mức nghe tương đương và so tiếng gảy riêng rồi trong cả bài.",
+      "pitfall": "Cắt tất cả các đỉnh nổi trên màn hình.",
+      "exception": "Tùy cách thu, tiếng gảy rõ nhất có thể nằm ở vùng khác."
+    }
+  },
+  "fl-misc": {
+    "section": "The release envelope",
+    "binding": "a73c7782817790f4034bfe54367f94de3414cd8dee3f7ac5ca2e6c21bd5e6633",
+    "checksum": "02b56f583694c005c233fdfbf5afd09171d14a22eab3076c54e463851477fa3e",
+    "retrieved_at": "2026-12-20T12:31:17.933898+00:00",
+    "objective": "Phân biệt kết thúc nốt với kết thúc tiếng",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Piano roll"
+    ],
+    "related_skills": [
+      "Release"
+    ],
+    "beginner": "Buông phím có thể chỉ bắt đầu giai đoạn âm nhỏ dần.",
+    "technical": "Thời gian nhả của đường bao hoạt động sau Note Off. Độ dài MIDI không ấn định toàn bộ thời gian phát.",
+    "exercise": {
+      "question": "Vì sao buông phím rồi mà tiếng vẫn còn?",
+      "condition": "Giữ một nốt pad đúng một phách, tắt vang rồi thử hai mức release trên nhạc cụ có đường bao.",
+      "check": "Đếm thời gian còn nghe sau mép phải của nốt và so với lượt nhả ngắn.",
+      "pitfall": "Đo cả đuôi reverb rồi quy cho release.",
+      "exception": "Pedal giữ tiếng có thể trì hoãn lúc bắt đầu nhả."
+    }
+  },
+  "trap-splice": {
+    "publisher": "Splice",
+    "section": "How to write a bassline for trap",
+    "binding": "3ec7127d4c1af001d02c7c415f056ae8a53c0522e1d73aee255a4c5431abed1b",
+    "checksum": "6df26e891b4b58cc976386c7504960d72144a46e514065b87f3032a105d1577d",
+    "retrieved_at": "2026-12-20T12:55:21.028831+00:00",
+    "objective": "Hát bass ăn nhịp với kick",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Nhịp 4/4"
+    ],
+    "related_skills": [
+      "Groove"
+    ],
+    "beginner": "Thử cho hai bè cùng vào rồi nghe lại khi bass có nhịp riêng.",
+    "technical": "Giữ các điểm nhấn chính chung, dịch một khởi âm bass sang phần yếu của phách sẽ thay đổi mật độ điểm vào giữa hai bè.",
+    "exercise": {
+      "question": "Bass có nhất thiết phải đi cùng kick?",
+      "condition": "Giữ loop kick hai ô. Viết một bản bass cùng nhịp, một bản dời riêng nốt cuối đi một móc đơn.",
+      "check": "Gõ lại tiết tấu bass rồi bật kick, ghi đúng chỗ hai bè tách nhau.",
+      "pitfall": "Đổi cả mẫu trống khi thử câu bass.",
+      "exception": "Bass ngân dài có thể che điểm vào kế tiếp dù lưới đã tách."
+    }
+  },
+  "trap-potila": {
+    "publisher": "Soundtrap",
+    "section": "Mixing Your Trap Beat",
+    "binding": "0a1784f74f83aface85bcdc8e52abd63521292929b820f2455aa83c6a6e982ec",
+    "checksum": "f55812bef2ab3e37485fd1e9a9f2b5228021a098c6ba323cc52dcabf6506732e",
+    "retrieved_at": "2026-12-20T12:55:24.048347+00:00",
+    "objective": "Cân mức trầm theo tai",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Độ rõ của kick"
+    ],
+    "beginner": "Thử chỉnh riêng mức của một bè trước khi thêm hiệu ứng.",
+    "technical": "Quan hệ mức âm và thời lượng chồng nhau ảnh hưởng khả năng phân biệt đầu kick với phần ngân trầm. Muốn kết luận về từng bè cần đường riêng.",
+    "exercise": {
+      "question": "Làm sao nghe rõ cả kick và bass trong beat Trap?",
+      "condition": "Trên bản sao, tắt xử lý mới, giảm riêng bass 2 dB rồi nghe đoạn có kick dày ở mức vừa.",
+      "check": "Cân mức đầu ra khi so, kiểm tra từng cú kick và khả năng hát lại đường bass.",
+      "pitfall": "Chỉ nghe khi solo rồi kết luận về toàn bài.",
+      "exception": "Bản stereo duy nhất không đủ xác định chính xác đường nào gây che."
+    }
+  },
+  "pop-drop": {
+    "publisher": "iZotope",
+    "section": "Drop to silence",
+    "binding": "474e8fa304e66314838b08061050d224e52ed1a46a6eb311ecb9f107abf8e0eb",
+    "checksum": "c5bd7aed66670fd6dbbf39ecb107f0d6b46ceda351ba23c2c3027afd87292ce8",
+    "retrieved_at": "2026-12-20T12:55:27.588580+00:00",
+    "objective": "Tạo khoảng nghỉ trước giọng",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Playlist"
+    ],
+    "related_skills": [
+      "Chuyển đoạn"
+    ],
+    "beginner": "Thử bớt một âm ngay trước câu thay vì thêm tiếng nhấn.",
+    "technical": "Tạm ngắt bè đệm làm giảm mật độ trước khởi âm giọng. Điểm trở lại của bè đệm cũng có thể trở thành điểm nhấn.",
+    "exercise": {
+      "question": "Khoảng lặng trước câu hát có giúp nhận ra đoạn mới?",
+      "condition": "Tắt pad nửa phách trước câu điệp khúc trên bản sao, giữ nguyên giọng và trống.",
+      "check": "Nghe hai bản từ ô trước, chỉ điểm vào lời và ghi xem có mất mạch đếm không.",
+      "pitfall": "Cắt đuôi đột ngột làm phát sinh tiếng tách.",
+      "exception": "Với bài cần nền liên tục, khoảng trống có thể phá cảm giác liền mạch."
+    }
+  },
+  "rb-earned": {
+    "publisher": "iZotope",
+    "section": "What advice would you give to people mixing R&B",
+    "binding": "4525ffd360f4b4f70ff940e9247e16aef9f3c1fa9eb024e35bec2a2c0cf90bd1",
+    "checksum": "b37606cca104d68c30ffaf0b35ed0a88cd66fb578e900d968372901477b17391",
+    "retrieved_at": "2026-12-20T12:56:10.882583+00:00",
+    "objective": "Cân giọng với phần vang",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Nhịp trống"
+    ],
+    "related_skills": [
+      "Không gian giọng hát"
+    ],
+    "beginner": "Nghe cả câu với trống để biết tiếng vang có lấp chữ kế tiếp không.",
+    "technical": "Đuôi vang kéo qua khoảng nghỉ có thể trùng phụ âm hoặc nhịp nhấn tiếp theo. Cần so trên cùng take với mức tiếng trực tiếp cố định.",
+    "exercise": {
+      "question": "Giọng và nhịp nhấn có còn rõ khi bật reverb?",
+      "condition": "Chọn câu hát có khoảng nghỉ ngắn. Hạ riêng mức gửi vang rồi so lại cùng snare.",
+      "check": "Đọc lại chữ sau khoảng nghỉ và gõ theo snare ở cả hai lượt.",
+      "pitfall": "Tắt luôn bè trống khi so độ rõ của giọng với nhịp.",
+      "exception": "Một đuôi dài có thể là chủ ý tạo không gian."
+    }
+  },
+  "pop-contrast": {
+    "publisher": "iZotope",
+    "section": "Vocal rhythm and pitch",
+    "binding": "260ff8111a071fb97862032fbe560f26eee7efb736fe1b10c34ea9c81c897708",
+    "checksum": "a8c27566d3c0f2740b46bc951320a4eeec4487826f1308a3be55efe241967866",
+    "retrieved_at": "2026-12-20T12:56:13.485999+00:00",
+    "objective": "Tạo tương phản giữa hai phần",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Chia phách"
+    ],
+    "related_skills": [
+      "Viết hook"
+    ],
+    "beginner": "Giữ một nguyên âm lâu hơn có thể làm câu hát nổi bật sau phần lời dày.",
+    "technical": "Mật độ âm tiết và độ dài nốt có thể đổi độc lập với BPM. Giữ nguyên hòa âm giúp nghe riêng tác động của nhịp lời.",
+    "exercise": {
+      "question": "Điệp khúc có cần nhiều chữ như verse không?",
+      "condition": "Hát một câu tự viết với tám âm tiết rồi rút xuống bốn âm tiết trên cùng hai ô.",
+      "check": "Đếm điểm bắt đầu âm tiết và thử hát lại cả hai lượt không nhìn lời.",
+      "pitfall": "Thay đồng thời tông và tempo.",
+      "exception": "Một điệp khúc dày lời vẫn có thể nổi nhờ giai điệu."
+    }
+  },
+  "pop-bvs": {
+    "publisher": "iZotope",
+    "section": "Say Yes",
+    "binding": "5487c3c8f7e414cda5501d23fe418a7c1d831d08ac24fb21847d0ba45c63f9a5",
+    "checksum": "8ec27be8dd36a3820157adaee7726ed575e1af7df6c3992893ebce7c07cabfa3",
+    "retrieved_at": "2026-12-20T12:55:34.301998+00:00",
+    "objective": "Nghe vai trò bè phụ",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Cân mức"
+    ],
+    "related_skills": [
+      "Chỉnh bè"
+    ],
+    "beginner": "Nghe giọng chính trước, rồi thêm từng bè vào đúng câu đó.",
+    "technical": "Hai bè cùng phát phụ âm nhưng lệch thời điểm có thể tạo hai điểm vào. Giảm mức và chỉnh thời điểm là hai phép thử khác nhau.",
+    "exercise": {
+      "question": "Bè hát đang hỗ trợ hay làm mờ giọng chính?",
+      "condition": "Chọn hai giọng cùng lời. Tắt một bè, bật lại, rồi giảm riêng bè đó một nấc trong toàn mix.",
+      "check": "Ghi lại từ nghe thành hai lần và kiểm tra đúng vị trí đó khi solo từng bè.",
+      "pitfall": "Tăng treble giọng chính trước khi xác định bè nào lấn.",
+      "exception": "Bè đối đáp có thể được viết để nổi riêng ở cuối câu."
+    }
+  },
+  "pop-doubles": {
+    "publisher": "iZotope",
+    "section": "What double tracking sounds like in popular music",
+    "binding": "47f346f87656e4dd120ed68da61665e4a3125b819c77be5852c703e7048bbf2b",
+    "checksum": "3bf63d6575568ba78b32aadb30ac9fca49ec9f77052bf4aa3b5cf9cb0ac8b4d5",
+    "retrieved_at": "2026-12-20T12:55:37.268866+00:00",
+    "objective": "Phân biệt thu đúp và sao chép",
+    "level": "new",
+    "evidence": "creative-option",
+    "prerequisites": [
+      "Thu giọng"
+    ],
+    "related_skills": [
+      "Thu đúp"
+    ],
+    "beginner": "Hát lại cùng câu tạo ra những khác biệt nhỏ ở chữ và cao độ.",
+    "technical": "Cộng hai bản sao đồng pha cùng mức ở cùng vị trí làm tăng biên độ. Hai lượt thu riêng có thể khác thời điểm và phổ theo từng âm tiết.",
+    "exercise": {
+      "question": "Vì sao chép cùng một take chưa cho màu thu đúp?",
+      "condition": "Thu hai lượt một câu tự viết. So một take nhân đôi ở giữa với hai take riêng cũng ở giữa, cân mức đầu ra.",
+      "check": "Nghe phụ âm đầu và đuôi nguyên âm, ghi hai chỗ khác nhau rồi đối chiếu từng take.",
+      "pitfall": "Mở rộng pan ở một bản duy nhất khi so.",
+      "exception": "Hiệu ứng tạo double nhân tạo có thể chủ động thêm sai khác."
+    }
+  },
+  "itu-1770": {
+    "publisher": "ITU-R",
+    "section": "Recommendation BS.1770-5",
+    "binding": "6c3db30f5ecdecc000d4dd3033766083cf713f723f97bed4dcba9b7f7238dc25",
+    "checksum": "e710e3f29d260bb8e636b8769c50076253dfe66cf2da3ab20480260846962821",
+    "retrieved_at": "2026-12-20T12:55:40.266283+00:00",
+    "objective": "Đối chiếu loudness với true peak",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mức đỉnh"
+    ],
+    "related_skills": [
+      "Đo đỉnh thực"
+    ],
+    "beginner": "Một con số mô tả độ lớn theo thời gian, con số kia giúp kiểm tra đỉnh tín hiệu.",
+    "technical": "Đo loudness tích hợp có trọng số và ngưỡng chọn khối. True peak ước lượng đỉnh dạng sóng tái tạo có thể nằm giữa các mẫu.",
+    "exercise": {
+      "question": "Vì sao cần xem cả LUFS và dBTP?",
+      "condition": "Chọn cùng một WAV và vùng đo toàn bài trên hai đồng hồ hỗ trợ BS.1770-5. Đặt lại đồng hồ trước mỗi lượt.",
+      "check": "Ghi LUFS tích hợp và dBTP riêng, đối chiếu cài đặt và nghe đoạn có đỉnh ở mức loa an toàn.",
+      "pitfall": "Đọc dBFS đỉnh mẫu như dBTP.",
+      "exception": "Chuẩn đo không tự đặt một mục tiêu phát hành cho mọi nền tảng."
+    }
+  },
+  "live-utility": {
+    "publisher": "Ableton",
+    "section": "30.40 Utility",
+    "binding": "502ed8d9af7443be714fe4436cf930502ab7c45d8cc92058f433537c36127eb5",
+    "checksum": "25eb8cc3b5ff254ac3009fb48ba010d5372f761a2a087b16a955997f6dfdd21c",
+    "retrieved_at": "2026-12-20T12:55:43.735109+00:00",
+    "objective": "Kiểm tra bass khi chuyển mono",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Stereo"
+    ],
+    "related_skills": [
+      "Tương thích mono"
+    ],
+    "beginner": "Một nút gộp cả hai kênh, nút kia chỉ thu gọn vùng trầm.",
+    "technical": "Trong Utility, Mono tác động lên toàn dải. Bass Mono dùng tần số phân chia để giới hạn vùng trầm chuyển sang mono.",
+    "exercise": {
+      "question": "Bass Mono khác chuyển toàn bài sang mono thế nào?",
+      "condition": "Dùng đoạn có bass và hi-hat lệch bên. So bản gốc, chỉ bật Bass Mono, rồi chỉ bật Mono.",
+      "check": "Chỉ hướng hi-hat và hát theo bass ở từng lượt. Trả cả hai nút về trạng thái ban đầu.",
+      "pitfall": "Để Mono bật trong lúc thử riêng Bass Mono.",
+      "exception": "Nếu nguồn đã mono thì có thể không nghe thay đổi."
+    }
+  },
+  "live-instruments:Operator": {
+    "publisher": "Ableton",
+    "section": "Operator",
+    "binding": "70e5ce5ecd56ae22c47b59a74665772bdce1ad4e40915048d316112325dfe9d6",
+    "checksum": "9f3820d17a4be9258167b746f343025a9390d45e405141d693c25c2649750863",
+    "retrieved_at": "2026-12-20T12:55:47.430754+00:00",
+    "objective": "Nghe họa âm trong Operator",
+    "level": "basic",
+    "evidence": "technical",
+    "prerequisites": [
+      "Sóng sin"
+    ],
+    "related_skills": [
+      "Tổng hợp cộng"
+    ],
+    "beginner": "Giữ cùng phím đàn rồi thay một phần tạo màu của tiếng.",
+    "technical": "Trong Operator, chỉnh biên độ một thành phần trong bộ soạn họa âm có thể đổi phổ khi tần số cơ bản của dao động vẫn giữ nguyên.",
+    "exercise": {
+      "question": "Thêm họa âm có làm đổi nốt gốc không?",
+      "condition": "Dùng một dao động phát trực tiếp. Giữ nốt La, bắt đầu với âm cơ bản rồi tăng nhẹ họa âm thứ ba ở mức nghe nhỏ.",
+      "check": "Hát lại nốt nền trước và sau, so đỉnh phổ tại ba lần tần số gốc.",
+      "pitfall": "Vô tình dùng dao động đang điều biến dao động khác.",
+      "exception": "Nếu âm cơ bản quá yếu, cảm nhận cao độ có thể đổi."
+    }
+  },
+  "live-instruments:Simpler": {
+    "publisher": "Ableton",
+    "section": "Simpler",
+    "binding": "9d66bd31a7b8d3ad129c8ba9b2ed268bfdcc5b1a642ffceff954efafb0af1ebc",
+    "checksum": "9f3820d17a4be9258167b746f343025a9390d45e405141d693c25c2649750863",
+    "retrieved_at": "2026-12-20T12:55:47.430754+00:00",
+    "objective": "Chỉnh độ mềm của đầu tiếng Simpler",
+    "level": "new",
+    "evidence": "technical",
+    "prerequisites": [
+      "Mẫu âm thanh"
+    ],
+    "related_skills": [
+      "Đường bao âm lượng"
+    ],
+    "beginner": "Attack là thời gian tiếng lớn dần sau khi bấm phím. Tăng nhẹ để thử làm mềm phần đầu.",
+    "technical": "Trong Simpler ở chế độ Classic, đường bao biên độ thay đổi mức theo thời gian. Attack dài có thể làm đầu tiếng yếu đi ngay cả khi mốc bắt đầu mẫu giữ nguyên.",
+    "exercise": {
+      "question": "Làm sao để tiếng mẫu vào nhẹ hơn trong Simpler?",
+      "condition": "Dùng mẫu ngân dài ở Classic, tắt lọc rồi thử Attack 5 ms và 100 ms với cùng nốt giữ một giây.",
+      "check": "Đảo thứ tự nghe, so tiếng đầu và mức phần ngân rồi kiểm tra mốc phát mẫu vẫn như cũ.",
+      "pitfall": "Kéo điểm bắt đầu của mẫu thay vì chỉnh Attack.",
+      "exception": "Mẫu quá ngắn có thể kết thúc trước khi âm lượng lên tới mức mong muốn."
+    }
+  }
+}

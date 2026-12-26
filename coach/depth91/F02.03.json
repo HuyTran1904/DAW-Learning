@@ -1,0 +1,101 @@
+{
+  "id": "F02.03",
+  "problem": "Bạn luôn đi sang phím trắng kế nhưng có lần nghe sát hơn hẳn. Tìm khoảng thật thay vì đếm màu phím.",
+  "input": "Một tiếng đàn định cao, dải phím Piano roll thấy rõ cả phím đen và trắng.",
+  "alternative": "Không cần MIDI. Chỉ đường trên hình rồi nhấp phím bằng chuột. Nếu chưa nghe rõ, kiểm số bước riêng và ghi chưa nhận bằng tai.",
+  "minutes": [
+    3,
+    8,
+    7
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.01",
+      "why": "Định vị Mi và Fa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Đếm số lần chuyển phím.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Từ Mi sang Fa và từ Fa sang Sol đều đi qua hai tên liền nhau. Khoảng nào hẹp hơn, vì sao?",
+  "explain": "Mi tới Fa không có phím đen xen nên chỉ một bước kề. Fa tới Sol có một phím đen ở giữa nên cần đi hai bước. Số tên trắng không cho biết số bán âm.",
+  "principles": [
+    "Trong hệ chia đều quãng tám thành mười hai phần, mỗi lần chuyển sang phím sát bên theo cao độ là một bán âm, hay nửa cung. Hai bước như vậy là một cung.",
+    "Nghe độ sát của hai cao độ khi chúng lần lượt vang lên. Đừng dùng khoảng thời gian giữa hai lần bấm làm dấu hiệu. Đi xuống vẫn có thể là bước hẹp hay rộng."
+  ],
+  "example": "Bạn bấm hai phím trắng liền nhau và gọi một cung. Khi chỉ từng hàng thấy không còn hàng nằm giữa. Nhấp lại từng phím theo thứ tự ngược vẫn nghe sát. Sửa thành nửa cung, giữ nhận xét hướng đi riêng.",
+  "exception": "Nếu kênh phát các tiếng gõ khác loại, một hàng trên lưới không bảo đảm có thay đổi cao độ một bán âm ở đầu ra.",
+  "steps": [
+    {
+      "action": "Nhấp hai phím trắng có phím đen nằm giữa. Đoán độ rộng rồi chỉ tất cả hàng phải đi qua từ thấp đến cao.",
+      "check": "Hai lần chuyển, kể cả lần tới phím đen.",
+      "undo": "Nếu đếm ra ba, bỏ lần đứng yên ở phím đầu khỏi phép đếm."
+    },
+    {
+      "action": "Thử cặp trắng sát nhau không có đen chen. Sau đó bấm hai cặp theo chiều xuống và so khi không nhìn.",
+      "check": "Cặp sát vẫn hẹp hơn dù đổi hướng.",
+      "undo": "Nếu lẫn, giữ âm sắc và lực tương đương, nghe một cặp rồi dừng trước cặp khác."
+    }
+  ],
+  "checkpoint": "Bạn vừa đếm số phím xuất hiện hay số lần chuyển? Dùng ngón chỉ một bước qua từng hàng và kiểm lại.",
+  "compare": "Cùng tiếng và cùng độ dài nghe. Tách hướng lên xuống khỏi số bán âm. Dừng khi tìm được mỗi kiểu ở vị trí mới và kiểm đúng bằng hàng phím.",
+  "vary": "Bắt đầu ở phím đen. Tìm một bước hẹp xuống và một bước rộng xuống từ cùng mốc.",
+  "problems": [
+    {
+      "sign": "Bỏ quên phím đen",
+      "test": "Phóng to dải bên trái và chỉ từng hàng, kể cả hàng ngắn hơn.",
+      "remedy": "Đếm lại số lần dời tới đích rồi quay ngược. Không suy từ khoảng cách hình ngang."
+    },
+    {
+      "sign": "Hai khoảng nghe không khác",
+      "test": "Thử cùng điểm bắt đầu và cùng hướng, giữ mức gần nhau.",
+      "remedy": "Nếu còn lẫn, ngân thầm rồi kiểm bằng hàng. Ghi riêng kết quả tai và hình, không đổi đáp án nghe sau khi nhìn."
+    }
+  ],
+  "hints": [
+    "Có hàng nào nằm giữa hai phím vừa chọn?",
+    "Đếm từ mốc bằng số lần chuyển, sau đó đi ngược.",
+    "So một cặp sát không có đen xen với cặp phải đi qua một phím đen. Đếm cả lần vào đen."
+  ],
+  "assignment": "Tìm hai khoảng đi xuống có độ rộng một và hai bán âm. Dự đoán bằng tai trước khi kiểm trên lưới và giải thích một lần dễ đếm nhầm.",
+  "output": "Ghi hai cặp tên hoặc vị trí, dự đoán trước và số bước đối chiếu.",
+  "evidence": [
+    "Số lần chuyển ở hai cặp và hàng trung gian nếu có"
+  ],
+  "marker": "Mốc nghe · cặp sát hơn theo dự đoán",
+  "required": [],
+  "media": "none",
+  "limit": "Hàng phím chỉ xác định khoảng lệnh theo ánh xạ chuẩn, chưa kiểm nguồn có lên dây khác hay không.",
+  "recheck": "Đi lại từ cùng điểm theo một hướng, giữ khoảng nghỉ giữa hai lần nghe tương đương.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đếm hàng",
+      "levels": [
+        "Chỉ đếm phím trắng",
+        "Tìm cặp sát theo mẫu",
+        "Đếm đúng cả hai khoảng đi xuống",
+        "Bắt đầu trên phím đen vẫn xác định đúng"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe và kiểm",
+      "levels": [
+        "Lấy cao hơn làm rộng hơn",
+        "So khi nhìn phím",
+        "Dự đoán rồi ghi riêng kết quả kiểm",
+        "Nhận ra lý do đổi tiếng khiến phép nghe không chắc"
+      ]
+    }
+  ],
+  "recall": "Tìm hai khoảng đi lên khác vị trí đã dùng, trong đó có cặp xuất phát từ phím đen. Kiểm bằng đếm ngược.",
+  "week": "Một câu riêng có chỗ chuyển nghe rộng hơn dự tính dù đi qua hai tên liền. Xác định số bước và quyết định có cần thu hẹp theo ý câu.",
+  "onward": "Mở rộng cách đo cho bước nhảy ở F02.04.",
+  "source": "Bàn phím chuẩn 12 bán âm trong một quãng tám. Đối chiếu hàng Piano roll.",
+  "review": "Hai tên gần nhau chưa nói một cung. Đếm hàng trung gian và đổi hướng trước khi kết luận.",
+  "version": 91
+}

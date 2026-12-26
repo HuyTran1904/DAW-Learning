@@ -1,0 +1,112 @@
+{
+  "id": "P04.05",
+  "problem": "Bạn muốn người nghe nhớ một từ, nhưng khi hát lại câu thì từ đệm nổi hơn, thậm chí tiếng chính nghe ra nghĩa khác. Cần sửa trọng âm hay cách đặt cao độ?",
+  "input": "Câu tiếng Việt của bạn có một ý cần nhớ, hai cách đặt nhịp trên cùng nền và cách đọc tự nhiên của chính bạn.",
+  "alternative": "Không bắt buộc thu. Đọc rồi hát nhẹ khi thuận tiện. Chỉ gõ hoặc chơi đàn thì kiểm được nhấn theo thời gian, chưa kiểm được thanh điệu và độ rõ lời.",
+  "minutes": [
+    6,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.04",
+      "why": "Bảo vệ âm cuối và ranh nghĩa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.02",
+      "why": "Tách nốt cao khỏi đỉnh chú ý.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Từ mang ý có nhất thiết phải đặt trên nốt cao nhất để vừa nổi vừa nghe đúng tiếng Việt không?",
+  "explain": "Không. Lúc vào, độ dài, khoảng chờ, cách nhả và hướng đi giữa các tiếng đều có thể thay đổi sự chú ý và cách nhận ra chữ.",
+  "principles": [
+    "Hook là ý dễ gợi lại, có thể nằm ở cách nói, nhịp hoặc đường nét. Trọng âm ở đây là điểm người nói muốn làm nổi trong cụm ý. Thanh điệu là dấu hiệu góp phần phân biệt nghĩa của tiếng.",
+    "Đọc hai tiếng liền kề theo giọng của bạn rồi so hướng chuyển khi hát. Chỗ đi khác chiều là nơi đáng nghe thử, không phải lỗi mặc định. Cách phát âm, vùng giọng, ngữ cảnh và độ dài nguyên âm cũng ảnh hưởng."
+  ],
+  "example": "Một từ phụ dài hơn từ giữ nghĩa nên bạn nhắc lại nhầm điểm nhấn. Thử nhường thời gian cho từ chính mà giữ đường cao độ. Nếu nhấn đúng nhưng nghe sai chữ, trả nhịp rồi thử sửa riêng hướng tiếp cận tiếng ấy. Giữ bản có cả nghĩa và nhịp rõ.",
+  "exception": "Không có bảng cố định ghép từng dấu với một hướng nốt cho mọi giọng Việt. Một cách luyến có thể hợp người này nhưng làm người khác khó rõ lời.",
+  "steps": [
+    {
+      "action": "Đọc câu ở tốc độ nói. Gạch từ khóa và đánh dấu hướng nối hai tiếng quanh nó. Trong Piano roll đối chiếu đầu nốt, chỗ giữ nguyên âm và đầu chữ sau.",
+      "check": "Ghi chỗ từ định nhấn khác với từ bật ra khi đọc theo click.",
+      "undo": "Nếu khó chọn, nói lại ý bằng lời khác rồi xác định từ không thể mất."
+    },
+    {
+      "action": "Thử hai cách đặt trọng âm theo thời gian, giữ nguyên lời và thứ tự cao độ. Cất chữ, nói lại nghĩa sau mỗi lần. Khi có chữ nghe sai, thử riêng một thay đổi đường luyến trên bản phụ.",
+      "check": "Phân biệt nhấn nhầm với nhận sai chữ. Ghi kết quả thử có và không nền.",
+      "undo": "Nếu không thể hát để kiểm, ghi dấu nhịp đã thử và để phần nhận chữ chưa kết luận."
+    },
+    {
+      "action": "Nghe lại bản thu của mình nếu có hoặc thử hát sau khi nghỉ. Nhắc từ đầu tiên còn nhớ trước khi mở phiếu.",
+      "check": "Ghi chữ tự nhớ và chỗ phải đoán.",
+      "undo": "Nếu chỉ dựa vào trí nhớ ý định, chuyển sang kiểm nghe giấu lời ở P04.06."
+    }
+  ],
+  "checkpoint": "Bạn muốn đổi từ được chú ý hay muốn làm rõ cách phát một tiếng? Thao tác nào chỉ thử đúng vấn đề ấy?",
+  "compare": "Cùng câu, vùng giọng, mức và tempo. Chọn bản giữ được nghĩa khi nghe cả cụm, kể cả khi bản khác có nốt cao hơn.",
+  "vary": "Giữ nhịp và tự thay lời mang nghĩa khác. Xác định lại từ khóa trước khi đặt vào nốt.",
+  "problems": [
+    {
+      "sign": "Nhấn đúng mà nghe nhầm nghĩa",
+      "test": "Đọc hai tiếng sát nhau rồi so lúc hát chậm và ở tốc độ thật.",
+      "remedy": "Thử đơn giản hóa luyến hoặc đổi hướng vào trên nhánh riêng, sau đó kiểm cả câu ở giọng quen."
+    },
+    {
+      "sign": "Đúng chữ nhưng từ phụ nổi",
+      "test": "Gõ đầu âm tiết, đo thời gian từ phụ chiếm so với từ chính.",
+      "remedy": "Bớt độ ngân hoặc tạo chỗ chờ trước từ khóa. Không mặc định phải hát cao hơn."
+    },
+    {
+      "sign": "Không biết có rõ với người khác không",
+      "test": "Ghi phần tự kiểm được và chữ đang đoán vì thuộc lời.",
+      "remedy": "Chờ lượt nghe giấu chữ nếu có tệp, không ghi thành người ngoài đã xác nhận."
+    }
+  ],
+  "hints": [
+    "Nếu chỉ được giữ một từ, bạn chọn gì?",
+    "So hai tiếng quanh từ đó khi nói và khi hát.",
+    "Chỉ đổi chỗ nhấn trước, thử riêng hướng luyến khi nghĩa còn mờ."
+  ],
+  "assignment": "Tự viết một câu hook tiếng Việt, thử hai cách đặt trọng âm, bảo vệ từ mang ý trong cả cụm và chỉ một vị trí cần kiểm lại bằng giọng thật.",
+  "output": "Phiếu lời của bạn, hai cách đặt nhấn và ghi chú về nghĩa, thanh điệu, phần chưa nghe được.",
+  "evidence": [
+    "Từ khóa, hai tiếng kề và điều nghe khi đọc tự nhiên",
+    "Hai cách đặt nhấn, chỗ đổi nghĩa hoặc chưa chắc và lý do chọn"
+  ],
+  "marker": "Mốc lời · vị trí từ mang ý trong câu",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ không nghe hay chấm phương ngữ. Người viết biết trước câu có thể tự điền chữ bị mất. Đàn không thể kiểm độ rõ phát âm.",
+  "recheck": "Nghỉ rồi thử lại ở tốc độ thật khi cất chữ, đối chiếu ý nghĩa trước khi nhìn câu gốc.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Tách nghĩa và nhấn",
+      "levels": [
+        "Áp một quy tắc dấu",
+        "Chỉ được từ khóa",
+        "So lời nói với hai cách nhấn và gọi đúng vấn đề",
+        "Sửa hướng vào riêng khi nhịp đã rõ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách đặt lời",
+      "levels": [
+        "Chọn vì cao hơn",
+        "Thử một cách đọc",
+        "Giữ nghĩa cả cụm và ghi giới hạn giọng",
+        "Đổi điểm nhấn phù hợp lời mới"
+      ]
+    }
+  ],
+  "recall": "Tự đổi từ mang ý trong một câu khác, giữ tốc độ. So hai vị trí nhấn mà chưa đổi hướng nốt rồi kiểm phần nào cần hát thật.",
+  "week": "Đặt hai câu lời riêng có trọng tâm nghĩa khác nhau vào cùng một ý nhịp. Giữ hoặc thay chỗ ngân theo từng câu, kiểm lại từ nhớ sau khi nghỉ.",
+  "onward": "Dùng từ khóa như một điểm kiểm, không hiện đáp án khi chép nghe ở P04.06.",
+  "source": "Kirby và Ladd, Tone-melody correspondence in Vietnamese popular song, TAL 2016. Lấy hướng giữa hai tiếng làm câu hỏi nghe, không suy thành luật.",
+  "review": "Dấu giọng và trọng âm câu giải quyết hai việc khác nhau. Thử riêng vị trí nhấn và hướng luyến rồi chọn theo nghĩa.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "F05.07",
+  "problem": "Bè phụ rất rộng khi nghe hai bên nhưng gần như mất lúc gộp. Là do hết chỗ đứng riêng hay do hai kênh làm yếu nhau?",
+  "input": "Một đoạn stereo do bạn được dùng. Chọn bè cần giữ, một tiếng tâm làm mốc và bản sao dự án chỉ dùng nghe kiểm.",
+  "alternative": "Có thể nghe bản gộp bằng tai nghe. Nếu chỉ có một kênh phát, cần gộp đủ cả hai kênh trước khi nghe và ghi giới hạn so với stereo.",
+  "minutes": [
+    5,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.06",
+      "why": "Chỉ vai trò của vị trí hai bên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Tách và trả lớp nghi vấn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chỉ nghe tai trái có cho biết cùng kết quả với cộng cả hai kênh về giữa không? Điều gì xảy ra với tiếng chỉ có ở bên phải?",
+  "explain": "Gộp mono đưa thông tin trái và phải vào cùng đường nghe. Phần chỉ bên phải vẫn có thể góp vào tổng. Phần dao động trái chiều giữa hai bên có thể yếu đi khi cộng.",
+  "principles": [
+    "Nếu một phần tín hiệu ở hai kênh giống nhau về biên độ nhưng ngược dấu từng thời điểm, chúng triệt nhau khi cộng đều. Trong nhạc, mức giảm có thể chỉ xảy ra ở một số thành phần hoặc thời điểm.",
+    "Sau gộp, lớp vẫn có thể rõ khi nghe riêng nhưng bị che trong toàn bài vì không còn tách bằng vị trí. So cả hai bối cảnh trước khi quy cho hiệu ứng mở rộng."
+  ],
+  "example": "Nghe riêng bè ở mono vẫn rõ, ghép nền thì mất. Tắt lớp chen cùng vùng giúp nghe lại bè. Lúc này hãy thử cân nền trước khi bỏ hiệu ứng rộng. Nếu riêng bè cũng suy mạnh, thử bỏ qua hiệu ứng và gộp lại.",
+  "exception": "Một lớp không khí mỏng đi có thể chấp nhận được nếu phần dẫn và nhịp còn đủ. Không cần làm hai bản nghe giống hệt nhau.",
+  "steps": [
+    {
+      "action": "Trong bản thử ghi vị trí Stereo separation ở Mixer trên đường kiểm toàn bài. Nghe stereo, sau đó xoay sang phải hết để gộp mono. Giữ mức nhỏ và so theo tiếng tâm.",
+      "check": "Vị trí hai bên thu vào. Ghi bè nào yếu so với tiếng mốc và lúc nào.",
+      "undo": "Nếu không có khác biệt, kiểm đường đang nghe thực sự qua insert ấy và nguồn có thông tin hai bên khác nhau."
+    },
+    {
+      "action": "Nghe riêng bè nghi vấn khi gộp rồi ghép lại. Thử bỏ qua riêng hiệu ứng mở rộng nếu có, cân mức nghe và so lại ở hai chế độ.",
+      "check": "Ghi suy giảm có khi đứng riêng hay chỉ khi ghép. Trả đúng trạng thái stereo và hiệu ứng sau phép thử.",
+      "undo": "Nếu quên vị trí cũ, đóng bản thử và mở lại bản đã lưu. Không xuất nhầm tuyến đang gộp."
+    }
+  ],
+  "checkpoint": "Khi nghe riêng ở mono, bè còn giữ đầu và thân không? Bật lại nền thì điều gì đổi?",
+  "compare": "So từng mốc ở mức nghe gần nhau, lấy một tiếng tâm ổn định làm chuẩn. Ghi cả mất độ rộng và mất độ rõ, hai hiện tượng có thể khác nhau.",
+  "vary": "Thử một đoạn có bè đôi khác. Đề xuất giữ nguyên, bớt mở rộng hoặc cân lại lớp cạnh tranh, kiểm xong nhớ trả đường nghe.",
+  "problems": [
+    {
+      "sign": "Chỉ mất khi bật đủ nền",
+      "test": "Tắt một lớp cạnh tranh ở mono rồi bật lại. Kiểm bè chính riêng còn nguyên.",
+      "remedy": "Thử giảm nhẹ lớp lấn trên bản riêng và kiểm lại cả stereo, không mặc nhiên quy lỗi pha."
+    },
+    {
+      "sign": "Mất cả khi nghe riêng",
+      "test": "So trái, phải nếu tách được và tổng mono của riêng bè. Thử bỏ qua hiệu ứng tạo rộng.",
+      "remedy": "Giảm tác động mở rộng nếu cải thiện lặp lại được. Tránh đảo cực ngẫu nhiên trên cả bài."
+    },
+    {
+      "sign": "Nghe xong bản nào cũng hẹp",
+      "test": "Đối chiếu vị trí núm trên đường kiểm và Master với ghi chú ban đầu.",
+      "remedy": "Khôi phục thiết lập cũ rồi kiểm bằng đoạn có hướng rõ trước khi lưu bản giao."
+    }
+  ],
+  "hints": [
+    "Bạn đang nghe một phía hay tổng của hai phía?",
+    "Nghe riêng bè nghi vấn ở mono trước khi kết luận nó bị mất.",
+    "Thử bỏ qua đúng một xử lý tạo rộng, gộp lại và so theo cùng tiếng tâm rồi trả stereo."
+  ],
+  "assignment": "Chọn hai chi tiết có vai trò khác nhau trong bản stereo. Gộp kiểm, tìm nguyên nhân hợp lý nếu một chi tiết yếu đi, tự chọn phần phải giữ và xác nhận đã trả đường nghe.",
+  "output": "Nhật ký stereo và mono với hai mốc, phép thử tách lớp và trạng thái đường kiểm sau cùng.",
+  "evidence": [
+    "Hai chi tiết trước sau khi gộp ở cùng mức nghe",
+    "Kết quả đứng riêng, ghép nền và thiết lập đã khôi phục"
+  ],
+  "marker": "Mốc nghe · chi tiết thay đổi khi gộp",
+  "media": "optional",
+  "required": [],
+  "limit": "Nghe bè nhỏ đi chưa đo được quan hệ pha cụ thể. Một tệp tổng không luôn cho phép tách nguyên nhân theo kênh nguồn.",
+  "recheck": "Gộp lần nữa sau khi trả gốc, so bè đơn và cả nhóm, kiểm lần cuối đang nghe stereo.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Gộp đúng tuyến",
+      "levels": [
+        "Chỉ tắt một bên",
+        "Tìm được núm",
+        "Gộp cả hai kênh rồi trả đúng cấu hình",
+        "Kiểm được tuyến mới không ảnh hưởng bản giao"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Phân biệt nguyên nhân",
+      "levels": [
+        "Gọi mọi mất rộng là triệt",
+        "Nhận một bè giảm",
+        "Tách che trong nhóm với suy ngay khi solo",
+        "Thử xử lý ít hại nhất và kiểm ở cả hai chế độ"
+      ]
+    }
+  ],
+  "recall": "Chọn nguồn stereo khác, dự đoán chi tiết sẽ bớt rõ rồi thử cả tách và ghép. Ghi một điều không thể suy ra chỉ từ cảm giác hẹp.",
+  "week": "Trong bản mới có bè đôi, kiểm một yếu tố được phép mỏng và một yếu tố phải giữ. So hai phương án rồi xác nhận bản giao đã về stereo.",
+  "onward": "Để so công bằng khi mức thay đổi giữa hai bản, tiếp tục F05.08.",
+  "source": "Image-Line Mixer, Stereo separation và thao tác kiểm mono. Dùng bản riêng để tránh ghi nhầm.",
+  "review": "Một tai không đại diện tổng mono. So bè riêng và cả nhóm, chọn phần cần giữ rồi trả cấu hình.",
+  "version": 91
+}

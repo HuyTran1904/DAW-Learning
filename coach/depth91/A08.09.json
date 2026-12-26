@@ -1,0 +1,106 @@
+{
+  "id": "A08.09",
+  "problem": "Người nghe vẫn nhận ra câu mở nhưng đến đoạn cao thì tưởng đang nghe bài khác. Nên trả nhịp cũ hay dáng câu cũ?",
+  "input": "Lưu câu tự viết ban đầu và bản đổi đã lệch cả cách nhấn lẫn đường cao độ. Chọn đoạn có cùng số tiếng, cùng độ dài và nhịp độ.",
+  "alternative": "Không có bản hỏng thì làm lệch hai đặc điểm trong bản sao rồi ghi đây là lỗi chủ động. Không sửa bản nguồn.",
+  "minutes": [
+    4,
+    14,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "A08.02",
+      "why": "Theo dấu trọng âm qua hai nền.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.08",
+      "why": "Cô lập đặc điểm bị lớp nổi che.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu gõ lại được câu mà không ngân tiếp được, bằng chứng nào ủng hộ việc thử trả đường nét?",
+  "explain": "Gõ bỏ qua phần cao độ. Ngân trên các tiếng đều giảm bớt dấu tiết tấu. So hai cách giúp đặt giả thuyết, nhưng phải trả từng nét vào chính bản mới để kiểm.",
+  "principles": [
+    "Đường nét là trình tự đi lên, đi xuống hay đứng lại. Có thể trả dáng trong âm vực mới mà không chép lại toàn bộ nốt.",
+    "Tiết tấu gồm cả lúc âm kết thúc. Chỉ đưa đầu nốt về lưới chưa trả lại khoảng nghỉ."
+  ],
+  "example": "Khi tới đỉnh câu mới, người viết gõ đúng mà ngân rẽ hướng khác. Trả nhịp trên A làm lời gấp hơn. Trả chiều đi trên B giúp ngân qua đỉnh nhưng cấn nền. Họ thử giữ hướng, thu khoảng nhảy rồi kiểm lại với bass.",
+  "exception": "Nếu câu có một cao độ lặp, phép thử đường nét ít thông tin. Chọn câu khác có tương phản rõ để so hai nguyên nhân.",
+  "steps": [
+    {
+      "action": "Nghe từ câu trước. Dừng nơi lần đầu bạn không tiếp được câu theo bản gốc. Trong Playlist đánh dấu mốc và lưu trạng thái lệch.",
+      "check": "Có dự đoán trước khi mở Piano roll về điều đã đổi.",
+      "undo": "Nếu chỉ hụt khi bật bè, tắt bè và thử lại trước khi kết luận do lead."
+    },
+    {
+      "action": "Từ trạng thái lệch tạo hai bản riêng. A trả điểm vào và độ ngân theo gốc, giữ cao độ mới. B trả dáng cao độ, giữ thời gian mới.",
+      "check": "So từng bản với trạng thái lệch để kiểm đúng biến vừa trả.",
+      "undo": "Nếu B cũng có khe cũ, trở lại bản lệch rồi chỉ di nốt theo chiều dọc."
+    }
+  ],
+  "checkpoint": "Khi cả hai bản đều giúp nhận ra câu, điều gì buộc bạn loại một bản?",
+  "compare": "So A và B đã cân mức trên cùng nền. Gõ và ngân qua mốc, kiểm lại ở cao trào. Chọn cách ít làm mất nét mới, hoặc ghi chưa bên nào đủ và thử sửa cục bộ.",
+  "vary": "Chỉ trả khoảng nghỉ trước đỉnh thay cho toàn bộ tiết tấu để dò mức sửa tối thiểu.",
+  "problems": [
+    {
+      "sign": "Nghe solo nhận ra nhưng vào bài lại mất",
+      "test": "So với bass rồi thêm bè trên đúng mốc.",
+      "remedy": "Dọn lớp tranh đường hoặc điều chỉnh nền tại điểm cấn, kiểm trên cả câu."
+    },
+    {
+      "sign": "A và B đều không cứu được",
+      "test": "So thứ tự tiếng và vị trí câu so với đoạn trước.",
+      "remedy": "Nếu đầu câu đã bị cắt, phục hồi phần dẫn trước rồi lặp hai phép thử từ cùng lỗi."
+    }
+  ],
+  "hints": [
+    "Bạn bắt đầu ngân sai chỗ nào?",
+    "Tách việc gõ khỏi việc ngân đều.",
+    "Trả riêng dấu ngay trước mốc mất nhận diện và nghe qua chỗ quay về."
+  ],
+  "assignment": "Tìm lần mất nhận diện đầu tiên trong bản đổi khác. Làm hai bản cứu tách biệt từ cùng lỗi. Bảo vệ lựa chọn bằng kiểm tra ở mốc đó và một lần câu trở lại.",
+  "output": "Giao cùng vùng WAV của hai cách cứu. Giữ bản gốc và bản lỗi riêng, ghi mã đối chứng.",
+  "evidence": [
+    "Bản gốc, bản lệch và dấu bị mất",
+    "Biến trả ở mỗi bản cùng kết quả gõ và ngân",
+    "Kiểm ở lần trở lại và lý do loại"
+  ],
+  "marker": "Mốc nghe · chỗ đầu tiên không còn tiếp được câu",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đã thuộc bản gốc có thể khiến bạn nhận ra nhiều hơn người khác. Hai cách cứu có thể tương tác.",
+  "recheck": "Mở lại bản lỗi trước, gõ và ngân không nhìn nốt rồi so hai bản cứu đảo thứ tự.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Cô lập nguyên nhân mất câu",
+      "levels": [
+        "Chỉ nói khác hẳn",
+        "Khoanh được mốc",
+        "Hai phép trả riêng từ cùng lỗi có đối chứng",
+        "Phân biệt thêm lỗi do ngữ cảnh khi đổi đoạn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ dấu mà vẫn đổi phong cách",
+      "levels": [
+        "Trả nguyên bản gốc",
+        "Chọn theo sở thích chưa thử lại",
+        "Nêu được cái mất và kiểm lần câu trở lại",
+        "Giảm phần sửa vẫn giữ nhận diện ở câu khác"
+      ]
+    }
+  ],
+  "recall": "Ở câu có nốt lấy đà, so trả thời điểm lấy đà với trả chiều đi tới trọng âm. Kiểm thêm khi lặp.",
+  "week": "Trên một ý mới đã đổi âm vực, so phục hồi khe nghỉ với phục hồi nét cao độ. Thử lại khi phần đệm dày hơn.",
+  "onward": "A08.10 cần bảo vệ dấu cốt lõi trước hai yêu cầu phối khác nhau.",
+  "source": "Dùng bản gốc và các nhánh chỉnh của bạn, đánh dấu lỗi tự tạo nếu có.",
+  "review": "Giữ bản lỗi làm gốc chung của hai phép thử. Không biến kết quả ngân của một người thành đánh giá khán giả.",
+  "version": 91
+}

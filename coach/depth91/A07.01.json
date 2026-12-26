@@ -1,0 +1,122 @@
+{
+  "id": "A07.01",
+  "problem": "Hai bản có đỉnh gần bằng nhau nhưng bản thứ hai như ép sát tai và cú đầu không còn bật. Nên tin đồng hồ nào?",
+  "input": "Bản mix đã chốt trước bước xử lý bản giao và một phiên thử có mật độ hoặc mức nén khác, cùng đầu cuối và còn đường quay lại. Chọn đoạn có cả nhấn lẫn khoảng thở.",
+  "alternative": "Không cần plugin đo ngoài. Dùng bảng Độ lớn và đỉnh trong sổ. Nếu bài quá dài, xuất cùng vùng đại diện ở hai bản và ghi chưa đo cả bài.",
+  "minutes": [
+    7,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.08",
+      "why": "Bù mức trước khi so.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.09",
+      "why": "Chọn tầng cần thử.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Kiểm đúng tệp xuất và vùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giữ đỉnh mà nâng phần yên, chênh lệch giữa đỉnh và mức hiệu dụng sẽ tăng hay giảm?",
+  "explain": "Pre-master ở bài này là tệp mix đã kiểm và lưu riêng trước khi tối ưu bản giao. Ghi rõ xử lý nào là một phần của âm thanh mix đã duyệt. Không tự tháo mọi hiệu ứng tổng chỉ vì tên tệp.",
+  "principles": [
+    "Đỉnh mẫu dùng giá trị tuyệt đối lớn nhất trong vùng. RMS là căn của trung bình bình phương các mẫu, ở đây tính gộp các kênh. Crest factor bằng 20 lần log cơ số 10 của tỷ số đỉnh trên RMS, hay hiệu hai mức dBFS cùng vùng.",
+    "LUFS tích hợp ước lượng độ lớn theo trọng số và cơ chế loại các khối quá nhỏ. Phân bố phổ và thời gian ảnh hưởng kết quả. Hiệu đỉnh với LUFS không phải crest factor."
+  ],
+  "example": "A có đỉnh −2 dBFS, RMS −17 dBFS nên crest 15 dB. B có cùng đỉnh, RMS −12 dBFS nên crest 10 dB. Dự đoán B dày hơn rồi cân mức và nghe cú nhấn. Chưa thể suy lực từng cú hoặc số LUFS từ hai phép trừ.",
+  "exception": "Một khoảng im có thể kéo RMS của cả vùng xuống và làm crest tăng dù cú đầu không đổi. LUFS tích hợp có cơ chế loại khối yên nên không nhất thiết đổi tương ứng.",
+  "steps": [
+    {
+      "action": "Mở lại hai tệp, nghe một lượt trước khi nhìn số. Đánh dấu đỉnh cảm nhận và khoảng nghỉ. Kiểm cùng tốc độ, gốc và thời lượng.",
+      "check": "Có dự đoán về độ dày cùng vị trí kiểm đầu cú.",
+      "undo": "Nếu hai lần xuất khác khoảng im, xuất lại cùng vùng hoặc chọn lại mốc nhạc tương ứng."
+    },
+    {
+      "action": "Trong Độ lớn và đỉnh, nhập cùng vùng cho A và B, đo và ghi từng kết quả vào nháp. Trừ đỉnh mẫu cho RMS của mỗi bản. Kiểm nhãn toàn tệp hay chỉ đoạn.",
+      "check": "Kết quả khớp crest trong sai số làm tròn. Biết đơn vị của từng số.",
+      "undo": "Nếu thiếu số ở vùng im, chuyển sang vùng có tín hiệu. Không điền 0 thay cho chưa đo được."
+    },
+    {
+      "action": "Giảm mức nghe bản lớn hơn trong Đường nghe, dùng điểm nhớ và nghe xen kẽ. Đổi vùng đo sang đoạn thưa rồi kiểm lại.",
+      "check": "Chỉ ra lần nào số và tai cùng hướng, lần nào cần xem cấu trúc câu.",
+      "undo": "Nếu số trái dự đoán, kiểm đỉnh đơn lẻ và khoảng trống trước khi sửa âm thanh."
+    }
+  ],
+  "checkpoint": "Vì sao đổi mức phát trong sổ không được làm thay đổi crest đã ghi của tệp gốc?",
+  "compare": "Nghe A/B cả ở mức gốc vừa phải và khi cân độ lớn cảm nhận. So đầu cú, nền sau cú và cảm giác qua đoạn thưa. Chọn theo yêu cầu giữ nhấn hoặc giữ mật độ.",
+  "vary": "Đổi biên đo để thêm một khoảng nghỉ, dự báo số nào đổi nhiều rồi tính lại.",
+  "problems": [
+    {
+      "sign": "Chênh crest khác phép trừ",
+      "test": "Kiểm có dùng nhầm LUFS hoặc đỉnh toàn tệp bên ngoài bảng cho một đoạn không.",
+      "remedy": "Lấy hai số trong cùng lần đo và cùng quy ước, cho phép sai khác do làm tròn."
+    },
+    {
+      "sign": "LUFS gần nhau nhưng một câu vẫn quá mạnh",
+      "test": "Đo lại đúng vùng câu và nghe từ đoạn trước.",
+      "remedy": "Ghi chênh cục bộ, không áp một mức giảm lên cả bài khi chưa kiểm đoạn yên."
+    },
+    {
+      "sign": "Không có LUFS",
+      "test": "Kiểm vùng có tín hiệu đủ dài và có quá nhỏ không.",
+      "remedy": "Chọn vùng khác có chủ đích, ghi phần thiếu và mốc im thay vì tăng mức nguồn để ép số."
+    }
+  ],
+  "hints": [
+    "Đỉnh nào thuộc cùng vùng với RMS?",
+    "Lúc nào tai thấy cú bật nhất?",
+    "Thử đo lại với khoảng nghỉ dài hơn rồi nghe riêng đầu cú cũ."
+  ],
+  "assignment": "Đối chiếu pre-master và bản thử của bạn ở đoạn đông và thưa. Tự tính crest, ghi LUFS và đỉnh khi có. Cân mức rồi bảo vệ mức tương phản muốn giữ và chỉ ra chỗ số chưa giải thích được.",
+  "output": "Nộp hai WAV cùng vùng. Ghi tên phiên nguồn, mức xử lý đã in và bảng đo có biên thời gian.",
+  "evidence": [
+    "Phiên, vùng và sự khác nhau giữa các bản",
+    "Đỉnh, RMS, phép trừ crest và LUFS",
+    "Dấu sau bù mức ở hai cảnh và lựa chọn"
+  ],
+  "marker": "Mốc nghe · cú bật qua nền và khoảng yên dễ đổi cách đọc số",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đoạn được chọn chưa đại diện toàn bài. Không lấy trung bình LUFS các đoạn để tuyên bố số tích hợp cả bài. Không có một đích độ lớn phù hợp mọi đầu nhận.",
+  "recheck": "Đặt lại cùng mốc ở hai tệp khi mức phát đã đổi. Kiểm số gốc giữ nguyên, đảo thứ tự nghe và ghi nhận khác biệt còn lặp được.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc đúng phạm vi và đơn vị",
+      "levels": [
+        "Lấy đỉnh trừ LUFS làm crest",
+        "Ghi một cặp số",
+        "Tính đúng hai bản cùng vùng và tách nhãn toàn tệp với đoạn",
+        "Đổi khoảng im và giải thích giới hạn từng số"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận độ tương phản sau cân",
+      "levels": [
+        "Chọn bản to hơn",
+        "Nghe một cú khi chưa bù",
+        "Kiểm đầu, thân ở hai cảnh sau bù và viện dẫn mốc",
+        "Đổi bài, chỉ ra trường hợp crest cao vẫn nghe ít nhấn"
+      ]
+    }
+  ],
+  "recall": "Chọn hai phiên của câu khác có một đỉnh đơn lẻ. Nộp cặp, tính trước sau khi thêm khoảng yên và kiểm bằng tai.",
+  "week": "So hai hướng cho bài mới có chênh lớn giữa đoạn kể và đoạn dày. Nộp hai WAV, ghi phạm vi đo và bảo vệ một chênh có chủ đích.",
+  "onward": "Ở A07.02 giữ những mốc này để xem thứ tự xử lý thay đổi đỉnh ra sao.",
+  "source": "Bảng đo trên máy dùng bộ phân tích của DAW Learning và pyloudnorm. Đối chiếu khái niệm độ lớn với ITU-R BS.1770.",
+  "review": "Đọc tên vùng trước khi đọc số. Kiểm việc chọn theo yêu cầu thay vì thưởng bản có LUFS cao.",
+  "version": 91
+}

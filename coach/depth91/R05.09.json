@@ -1,0 +1,114 @@
+{
+  "id": "R05.09",
+  "problem": "Chỉ còn một buổi trước hạn, có yêu cầu đổi bài giữa sang bản không giọng. Lịch cũ vẫn ghi đủ ba tệp nhưng case study còn trỏ sang bản hát. Bạn sẽ dừng bước nào trước?",
+  "input": "Danh sách ba bài, phiên từng tệp, bảng ghi công, giới hạn nguồn, phiếu kiểm và giờ còn lại. Đặt tình huống yêu cầu đổi sau lần kiểm đầu, không gửi gì ra ngoài.",
+  "alternative": "Không có giọng thì thử loại lớp dẫn trên một bản sao cá nhân. Nếu không có nguồn riêng, lập tình huống bị chặn, nêu cách thay hợp lệ và việc chưa thể xác nhận.",
+  "minutes": [
+    4,
+    12,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.08",
+      "why": "Truy đoạn minh họa tới đúng phiên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.10",
+      "why": "Kiểm phục hồi ở vị trí mới.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.05",
+      "why": "Tính lùi từ hạn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu thay tệp giữa nhưng thời lượng không đổi, hai lần chuyển bài và ghi công nào vẫn cần xem lại?",
+  "explain": "Quyết định đổi một mục làm hết hiệu lực những lần kiểm đã dựa vào mục đó. Cần cập nhật cả người chịu trách nhiệm theo vai, ngày kiểm mới và đầu ra liên quan.",
+  "principles": [
+    "Ghi riêng trạng thái kỹ thuật và trạng thái được phép dùng. Bản mở được có thể vẫn chờ nguồn, bản có đủ ghi chú có thể chưa qua lần nghe cuối.",
+    "Tính lùi từ giờ nhận dự kiến qua mở thư mục mới, nghe đủ chuỗi, xuất và khâu chờ xác nhận. Để riêng thời gian sửa một lỗi, không dùng một khoảng giờ cho hai việc."
+  ],
+  "example": "Ví dụ bản không giọng đã sẵn nhưng case study nói về cách xử lý lời. Họ giữ bài viết cho hồ sơ nội bộ đúng mã cũ và chọn đoạn khác có thể kiểm ở gói mới. Khi thời gian không đủ, hoãn đoạn minh họa phụ và giữ lần nghe xuyên.",
+  "exception": "Nếu người nhận vẫn muốn cả hai bản, giữ hai dòng riêng theo vai. Đừng ghi bản mới thay thế tất cả khi chỉ bổ sung một đầu ra.",
+  "steps": [
+    {
+      "action": "Tạo bản sao lịch mỗi hàng có mã, vai, trạng thái, ngày kiểm, credit, nguồn và bước chờ. Cố ý giữ một liên kết cũ trên phiếu thử sau khi thay bài giữa.",
+      "check": "Tìm được ít nhất một quyết định cũ không còn căn cứ ở phiên mới.",
+      "undo": "Nếu tên không đổi, đối chiếu mốc có lời và mã tệp cha trong sổ."
+    },
+    {
+      "action": "Lập thư mục thử mới với phần được phép. Đối chiếu đường dẫn bằng bảng hoặc công cụ thư mục, mở đúng bản, kiểm hai chỗ nối và phần minh họa. Gắn ngày kiểm thật cho việc đã làm.",
+      "check": "Biết tên nào đã đúng nhưng nhận xét nào còn thuộc phiên trước.",
+      "undo": "Nếu thiếu nguồn, giữ hàng bị chặn và giờ cần để xử lý. Không biến đề xuất thành đã mở."
+    },
+    {
+      "action": "Tính lại lịch theo giờ còn lại. Giữ rà nguồn và nghe cuối, ghi một việc có thể hoãn và điều kiện phải đổi hẹn.",
+      "check": "Mỗi mục có hành động kế hoặc lý do chưa thể giao.",
+      "undo": "Nếu thiếu cả giờ kiểm tối thiểu, ghi đề xuất dời hạn và mức có thể làm nội bộ."
+    }
+  ],
+  "checkpoint": "Tệp mới đúng tên, đúng phiên nhưng chưa có phần tách cần thiết thì trạng thái kỹ thuật điền thế nào?",
+  "compare": "Đặt lịch cũ và mới cạnh nhau. Dò từ yêu cầu đổi qua bảng, credit, hai điểm nối, case study tới ngày kiểm mới. Mỗi dấu đã kiểm phải trỏ được tới đúng bản.",
+  "vary": "Giả định hạn sớm hơn một buổi và không đổi số người. Chọn việc dời sau khi đã giữ các bước không được mất.",
+  "problems": [
+    {
+      "sign": "Bảng đủ dòng nhưng bài minh họa mâu thuẫn",
+      "test": "Mở mốc ghi trong case study trên tệp mới, kiểm còn nghe lời hay không.",
+      "remedy": "Đổi tham chiếu về đúng phiên có phép hoặc thay minh họa. Kiểm lại đường dẫn mới."
+    },
+    {
+      "sign": "Mục bị chặn vẫn xuất hiện trong gói",
+      "test": "So bảng theo trạng thái với thư mục chọn thử.",
+      "remedy": "Tạo bản sao chỉ có mục đủ điều kiện, ghi thiếu và phương án. Đối chiếu lại trước khi xét lịch."
+    }
+  ],
+  "hints": [
+    "Lần nghe cuối áp dụng cho phiên nào?",
+    "Tệp nào chỉ tham chiếu tới bản đã đổi?",
+    "Lần ngược từ giờ hẹn tới hai mối nối và xác nhận còn đủ giờ nghe cả chuỗi."
+  ],
+  "assignment": "Tìm lỗi trong lịch giao lại portfolio khi một bài đổi sang không giọng. Sửa quan hệ phiên và ngày kiểm, rà bảng, credit, nguồn, hai điểm nối và case study. Lập lịch mới có việc hoãn và điều kiện dừng.",
+  "output": "Lưu hai lịch và bảng trạng thái ba bài. Có thể ghi số cảnh báo của thư mục bản sao trong sổ. Không tự gửi hoặc công bố.",
+  "evidence": [
+    "Mã bài, trạng thái kỹ thuật, nguồn, credit và ngày kiểm",
+    "Liên kết cũ, việc xác minh lại và giới hạn",
+    "Lịch ngược mới, việc hoãn và phần cần hỏi"
+  ],
+  "marker": "Mốc kiểm · một việc phải kiểm lại sau khi thay bản giữa",
+  "media": "none",
+  "required": [],
+  "limit": "Bảng đối chiếu tên không biết tệp đã bỏ giọng đúng hay chưa. Ngày tự ghi cũng không xác nhận người khác đã duyệt.",
+  "recheck": "Từ giờ giao giả định đọc ngược từng việc tới nguồn thay thế, mở đúng bản mới rồi thử mốc ghi trong câu chuyện dự án.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Phát hiện bằng chứng hết hiệu lực",
+      "levels": [
+        "Chỉ đổi tên",
+        "Rà một tệp",
+        "Sửa liên kết và dò đủ hai phía, ghi ngày và trạng thái",
+        "Tìm được minh họa cũ khi tên không đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Điều phối lịch giao lại",
+      "levels": [
+        "Giữ hạn bằng bỏ kiểm",
+        "Có giờ mới thiếu phần chờ",
+        "Bảo vệ kiểm nguồn và nghe cuối, nêu việc hoãn",
+        "Biết dừng hạng mục chưa đủ căn cứ khi hạn đổi"
+      ]
+    }
+  ],
+  "recall": "Thay bản nghe ngắn của bài kết sau lần kiểm đầu. Tìm dòng còn dùng phiên cũ, cập nhật ba trạng thái và giờ kiểm.",
+  "week": "Rút hạn giao một bộ khác xuống sớm hơn một buổi. Thay một vai ở bài mở, tìm ghi chú chưa cập nhật và bảo vệ lựa chọn hoãn.",
+  "onward": "R05.10 dùng lịch đã thử để tổ chức hai lần giao, nhận thay đổi và tự phản biện toàn bộ EP.",
+  "source": "Danh mục riêng và một thay đổi mô phỏng. Không có hành động gửi bên ngoài hoặc xác nhận quyền tự động.",
+  "review": "Chấm khả năng phát hiện chuỗi bằng chứng cũ và lập lịch có giới hạn. Không đánh dấu giao đủ khi có phần bị chặn.",
+  "version": 91,
+  "measure": "manifest"
+}

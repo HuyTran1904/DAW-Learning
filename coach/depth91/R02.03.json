@@ -1,0 +1,118 @@
+{
+  "id": "R02.03",
+  "problem": "Người hát muốn giọng rõ hơn trong tai và cần dấu vào sớm. Nếu đổi luôn mức bản giao, bạn vừa sửa hai thứ trong khi yêu cầu chỉ có một.",
+  "input": "Một nền, một bản tự diễn có sẵn và đường báo vào riêng. Chuẩn bị bản sao để tập monitor, tức bản người diễn nghe lúc làm việc.",
+  "alternative": "Không có thiết bị thu thì dùng hai WAV cá nhân trên hai kênh Mixer và thử luân phiên hai cấu hình. Không bật mic. Ghi chưa thử trễ đường thu thật.",
+  "minutes": [
+    4,
+    12,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.01",
+      "why": "Tách kênh nghe khỏi kênh ghi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.01",
+      "why": "Thống nhất tín hiệu dừng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu nghe một tiếng trực tiếp và một tiếng tới sau qua máy tính, vì sao chỉ tắt vang có thể vẫn nghe đôi?",
+  "explain": "Hai đường nghe cùng nguồn có độ trễ khác nhau có thể tạo tiếng đúp hoặc đổi màu. Cần xác định đường nào đang phát trước khi sửa cách diễn.",
+  "principles": [
+    "Bản nghe có thể thêm phần đếm trước và đổi cân bằng cho người diễn. Chọn đoạn giao và tuyến xuất độc lập để dấu báo không lọt vào bản cuối.",
+    "Dấu báo tốt giúp dự đoán được lúc vào. To nhất chưa chắc dễ theo nhất, nhất là khi nó che phần lấy hơi."
+  ],
+  "example": "Ví dụ tập bằng WAV, phần đếm rõ nhưng không nghe được pickup, tức âm lấy đà trước phách chính. Hạ riêng nền trước câu giúp nghe lại pickup. Nếu tệp giao vẫn chứa tiếng đếm thì phải rà vùng xuất hoặc tắt tuyến báo, không yêu cầu hát lại.",
+  "exception": "Người diễn có thể thích không nghe click. Thử dùng tín hiệu nhạc đã có thay vì mặc định thêm tiếng gõ.",
+  "steps": [
+    {
+      "action": "Trên bản sao nghe, đặt hai clip đúng mốc trong Playlist. Kiểm từng kênh Mixer riêng ở mức nhỏ rồi thêm dấu báo trước âm lấy đà.",
+      "check": "Gõ được lúc vào và còn theo được phần mình khi nền mở.",
+      "undo": "Nếu nghe đôi, mute lần lượt từng đường. Với thiết bị thật chỉ dùng một đường nghe chủ ý, chưa rõ thì quay về mô phỏng."
+    },
+    {
+      "action": "Lưu bản nghe riêng. Mở bản giao gốc, kiểm vùng xuất và các đường nhận. Xuất một đoạn thử rồi nhập vào phiên trống.",
+      "check": "Dấu báo dành riêng cho người diễn không lọt vào và cân bằng giao chưa bị sửa.",
+      "undo": "Nếu lọt, tìm đường gửi hoặc clip trong vùng xuất. Kiểm lại sau khi tắt đúng nguồn ở nhánh giao."
+    }
+  ],
+  "checkpoint": "Nghe rõ trong tai đã chứng minh âm thanh ghi vào không có hiệu ứng chưa?",
+  "compare": "So mốc vào ở bản nghe và bản giao, rà thêm bản khô ban đầu. Ghi điều kiểm được về tệp, phần chưa thử về đường ghi và người cần xác nhận.",
+  "vary": "Bỏ đếm, chọn một lần nhả của nền làm dấu duy nhất rồi thử bắt đầu từ trước đó.",
+  "problems": [
+    {
+      "sign": "Không nghe khác sau khi kéo mức",
+      "test": "Solo kênh cần đổi rồi theo đồng hồ mức tới đầu nhận.",
+      "remedy": "Chỉnh đúng tuyến nghe trên bản sao và đối chiếu nhánh giao trước khi lưu."
+    },
+    {
+      "sign": "Tìm đúng phách nhưng vào muộn",
+      "test": "Dò xem tín hiệu kết thúc có sau âm lấy đà không.",
+      "remedy": "Đưa báo hiệu lên trước cả âm lấy đà, gõ lại mà không nhìn lưới."
+    }
+  ],
+  "hints": [
+    "Tiếng nào chỉ người diễn cần?",
+    "Tắt đường nghe thứ hai có hết đúp không?",
+    "Phát từ trước âm lấy đà và kiểm bản giao khi tắt hẳn đường báo."
+  ],
+  "assignment": "Tự thiết kế hai bản nghe cho cùng một câu vào khó. Một người muốn có báo riêng, người kia chỉ muốn dựa vào nhạc. Sáng tạo hai cách dẫn và cân bằng phần diễn, chọn bằng thử vào rồi kiểm bản giao không lọt tín hiệu riêng.",
+  "output": "Hai WAV bản nghe cùng vùng gồm cả phần dẫn. Giữ bản giao trên máy, ghi mã và kết quả kiểm riêng từng tuyến.",
+  "evidence": [
+    "Đường nghe, đường ghi hoặc phần mô phỏng",
+    "Hai cách dẫn, phần tự diễn và kết quả vào ở A và B",
+    "Kiểm đầu ra và điều chưa xác nhận"
+  ],
+  "marker": "Mốc kiểm · dấu vào, tiếng đầu của người diễn và điểm bắt đầu giao",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phát lại WAV kiểm được cách bố trí, không đo độ trễ vòng thu hoặc sự thoải mái của một người khác.",
+  "recheck": "Đóng nhánh nghe, mở bản giao riêng và phát lại từ trước câu để tìm dấu báo bị lọt.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách bản nghe",
+      "levels": [
+        "Dùng chung không đối chiếu",
+        "Có hai nhánh",
+        "Thử vào và mở bản xuất kiểm tuyến",
+        "Khoanh được nguyên nhân nghe đúp khi đổi cấu hình"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Tín hiệu hữu ích",
+      "levels": [
+        "Chỉ tăng mức",
+        "Nghe thấy báo",
+        "Bắt được cả lấy đà mà vẫn rõ phần mình",
+        "Thay click bằng một dấu nhạc có cùng chức năng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Thiết kế cho hai cách nghe",
+      "levels": [
+        "Chỉ đổi mức tổng",
+        "Hai cách báo chưa xét mục đích",
+        "Tổ chức khác phần dẫn và cân bằng, nêu lý do chọn sau thử vào",
+        "Viết lại tín hiệu khi người diễn đổi yêu cầu"
+      ]
+    }
+  ],
+  "recall": "Thiết kế hai cách báo sau quãng nghỉ dài bằng cách thay điểm nhả và điểm vào của nền. So cùng vùng rồi kiểm đầu ra không lọt tín hiệu riêng.",
+  "week": "Tự viết hai hướng nghe đều không có click cho câu lấy đà mới. Chọn bằng thử vào, rà bản giao trong phiên trống rồi ghi điều cần thử trên thiết bị.",
+  "onward": "R02.04 chỉ đưa hướng dẫn về cách diễn sau khi đã kiểm người diễn có thể nghe điều cần thử.",
+  "source": "WAV cá nhân và cấu hình phát tại máy. Không cần ghi âm trực tiếp.",
+  "review": "Bài kiểm điều kiện biểu diễn riêng với điều kiện giao. Không suy ra độ trễ phần cứng từ một WAV.",
+  "version": 91,
+  "participation": true,
+  "creation": "Tự viết hai đường dẫn vào cho người cần tín hiệu riêng và người chỉ muốn nghe nhạc, chọn theo khả năng vào câu và kiểm độc lập bản giao."
+}

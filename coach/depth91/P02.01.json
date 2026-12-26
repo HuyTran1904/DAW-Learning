@@ -1,0 +1,102 @@
+{
+  "id": "P02.01",
+  "problem": "Cú trống bạn muốn nhấn vẫn có mặt nhưng chân lại đi theo lớp cao. Có thể làm rõ điểm hẹn mà không tăng tiếng trống ấy không?",
+  "input": "Vòng trống riêng có một hàng giữ mạch và một hàng gõ cao. Chọn một lần chuyển vai ở đoạn demo.",
+  "alternative": "Dùng tay gõ trên hai bề mặt rồi nhập bằng chuột. Không cần bộ pad.",
+  "minutes": [
+    4,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.05",
+      "why": "Tách lớp giữ mạch với lớp chia.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.02",
+      "why": "Kiểm độ nhạy lực của nguồn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tay ngừng gõ ngay trước cú chính, cú ấy có thể nổi hơn dù cột lực đứng yên không?",
+  "explain": "Tai so cú đến với những gì vừa nghe. Bớt cạnh tranh ngay trước nó có thể làm nổi trục mà vẫn giữ mức đỉnh của chính cú ấy.",
+  "principles": [
+    "Accent là điểm nhấn. Một trục nhấn là những điểm hẹn bạn còn gõ được khi bớt lớp. Ở đây cần theo nó qua chỗ đổi đoạn.",
+    "Velocity tác động tùy nguồn. Một lớp cao có đầu sắc có thể kéo chú ý dù cột lực thấp hơn hàng trầm. Không so sức nặng chỉ bằng chiều cao cột giữa hai tiếng."
+  ],
+  "example": "Chân luôn bám cú cao ngay trước điểm hẹn. Giảm lực nó vẫn không đổi màu. Bỏ thử cú ấy, chân gặp lại điểm hẹn. Nếu mất độ chạy, thử tiếng phụ mềm hơn rồi ghép lại.",
+  "exception": "Một nhấn ngược với câu hát có thể làm bật đối đáp. Đừng kéo mọi nhấn về cùng một chỗ nếu vẫn nghe rõ chữ.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack tắt hàng cao giữa vòng. Gõ nhấn chính qua lần chuyển rồi bật lại hàng ấy.",
+      "check": "Ghi cú đầu tiên khiến tay đổi nơi gõ.",
+      "undo": "Nếu lạc ngay lúc tắt, dùng click tìm lại phách rồi thử không click."
+    },
+    {
+      "action": "Tạo hai nhánh từ cùng Pattern. Trong Piano roll nhánh A chỉ giảm lực cú kề, nhánh B trả lực và bỏ riêng cú kề đó.",
+      "check": "Cú chính giữ đầu, lực và độ dài. Thử cả lúc có bass.",
+      "undo": "Nếu A và B cùng đổi, kiểm chúng có dùng chung Pattern ở F04.08."
+    }
+  ],
+  "checkpoint": "Bạn còn gõ đúng nhấn tiếp khi hàng cao trở lại không?",
+  "compare": "Nghe A rồi B và đảo lại, giữ cùng tempo và mức. Chọn theo độ rõ của trục và phần chuyển động còn giữ.",
+  "vary": "Dời trọng tâm sang một hàng khác mà vẫn giữ mạch chân cũ.",
+  "problems": [
+    {
+      "sign": "Mọi cú đều nặng",
+      "test": "Nghe lực thấp và cao trên cùng nguồn. Đầu tiếng có khác không?",
+      "remedy": "Nếu không, tạo khoảng chờ trước một điểm hẹn rồi gõ lại, tránh đẩy cả hàng lên."
+    },
+    {
+      "sign": "Nhấn mất khi thêm bass",
+      "test": "Nghe trống với riêng bass và kiểm đuôi bass trước mốc.",
+      "remedy": "Thử rút đuôi trên bản phụ theo F04.06, trả về gốc trước khi so hai cách nhấn."
+    }
+  ],
+  "hints": [
+    "Bạn tự gõ cú nào khi im lớp cao?",
+    "Giữ cú đích, nghe riêng hai hàng qua chỗ đổi.",
+    "So giảm lực cú sát trước với bỏ nó, kiểm lại chân ở lần nhấn kế."
+  ],
+  "assignment": "Tạo trục nhấn cho đoạn trống của bạn. So hai cách làm rõ nó không tăng cú đích, rồi chứng minh trục còn nhận ra khi rút và trả lớp cao.",
+  "output": "Hai Pattern độc lập và ghi chú về điểm hẹn trước sau lần đổi vai.",
+  "evidence": [
+    "Điểm tay đổi khi tắt và trả lớp cao",
+    "Điều còn lại của mạch ở nhánh lực và nhánh khoảng chờ"
+  ],
+  "marker": "Mốc nghe · cú hẹn đầu tiên sau lần chuyển",
+  "media": "optional",
+  "required": [],
+  "limit": "Tay bạn có thể theo quán tính. Một lượt gõ trúng chưa chứng minh nhấn đủ rõ.",
+  "recheck": "Bắt đầu giữa vòng và thử gõ không click, rồi kiểm lại bằng click.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo trục",
+      "levels": [
+        "Chỉ nhìn lưới",
+        "Gõ khi nghe đủ",
+        "Giữ được nhấn khi rút và trả hàng cao",
+        "Nhận ra lớp giành nhấn ở đoạn khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Tạo tương phản",
+      "levels": [
+        "Tăng mọi cú",
+        "Đổi một cột",
+        "So hai cách và nêu cái mất ở mỗi cách",
+        "Giữ được trục khi trọng âm lời đổi"
+      ]
+    }
+  ],
+  "recall": "Tìm một mốc khác bị kéo lệch bởi cú sau nó. Làm rõ mốc mà không bỏ cú trước.",
+  "week": "Trên câu nói tự đọc, bố trí nhấn trống không trùng một trọng âm lời. So với cách trùng và tự chọn theo độ rõ chữ.",
+  "onward": "Giữ trục để kiểm tác dụng của cú ma ở P02.02.",
+  "source": "Nghe bỏ lớp và đối chiếu Velocity trong Piano roll trên Pattern cá nhân.",
+  "review": "Cột cao chưa chắc thắng chú ý. Rút lớp rồi chọn giữa khoảng chờ và đổi lực.",
+  "version": 91
+}

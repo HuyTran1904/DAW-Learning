@@ -1,0 +1,112 @@
+{
+  "id": "A07.02",
+  "problem": "Bạn đã đặt giới hạn đầu ra. Chỉ thêm một chút EQ ở cuối, mở WAV lại thấy đỉnh khác. Khâu nào thực sự đứng cuối trên đường giao?",
+  "input": "Pre-master tự có, EQ, limiter và một mốc dày có nhấn dễ mất. Giữ phiên thử ở mức phát nhỏ và tệp gốc riêng.",
+  "alternative": "Có thể dùng Fruity Parametric EQ 2 và Fruity Limiter nếu có. Thiếu limiter, kiểm EQ trước và sau một bộ nén để học thứ tự, chưa xác nhận giới hạn đỉnh.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.01",
+      "why": "Đo cùng vùng và phân biệt đỉnh với độ lớn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.09",
+      "why": "Kiểm quan hệ giữa các tầng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Giữ cùng thông số trên limiter rồi đưa EQ từ trước ra sau, bộ giới hạn còn nhận cùng tín hiệu không?",
+  "explain": "Limiter là bộ kiểm soát đỉnh bằng thay đổi mức. Nó chỉ tác động lên tín hiệu đi qua nó. Xử lý tiếp phía sau có thể tạo đỉnh mới.",
+  "principles": [
+    "EQ đứng trước đổi cân bằng tần số và hình dạng đỉnh tới bộ giới hạn. EQ sau thay đổi bản đã được kiểm đỉnh. Ngay cả giảm một dải cũng có thể thay cách các thành phần cộng trong thời gian.",
+    "Trong Fruity Limiter, xem thẻ LIMIT và CEIL cho phần giới hạn. Ghi trạng thái COMP và SAT vì cùng plugin còn có khâu khác. Đừng lấy giá trị CEIL làm số đo của WAV cuối."
+  ],
+  "example": "Phần trầm làm limiter hoạt động nhiều trên một cú. Giảm nhẹ vùng đó trước limiter có thể giữ đầu cú khác với giảm sau. So đồng hồ tác động, nghe lại bass và đo đỉnh thật của hai tệp mẫu sau khi xuất.",
+  "exception": "Nếu tín hiệu không đến vùng limiter làm việc và những tầng khác tuyến tính, hai thứ tự có thể rất gần. Không cần ép limiter tác động chỉ để tạo một đáp án.",
+  "steps": [
+    {
+      "action": "Trong bản sao Mixer ghi mức vào, vùng EQ, thiết lập giới hạn và mọi tầng sau. Chọn một nhấn mạnh và một chi tiết nhỏ phía sau.",
+      "check": "Chỉ được khâu cuối cùng tới WAV, gồm mức tổng.",
+      "undo": "Nếu còn xử lý không rõ, kiểm từng khe trên bản thử và giữ cùng trạng thái cho hai lần xuất."
+    },
+    {
+      "action": "Dựng A có EQ trước limiter, B đổi thứ tự với cùng thiết lập, mỗi lần chỉ một chuỗi hoạt động. Nghe và ghi lúc limiter phản ứng.",
+      "check": "Biết phần nào tác động theo thứ tự và phần nào chỉ do mức.",
+      "undo": "Nếu quá tải, hạ mức nguồn chung cho hai bản và thử lại, đừng ghi đè bản trần."
+    },
+    {
+      "action": "Xuất cùng vùng chưa cân lại riêng từng bản. Mở WAV và đo đỉnh mẫu trước khi giảm mức phát để nghe. Thử thêm lượt bỏ tầng không cần.",
+      "check": "Có số của tệp cuối, cảm nhận sau cân và khả năng chọn đường đơn giản hơn.",
+      "undo": "Nếu vượt yêu cầu, sửa ở phiên nguồn rồi xuất tên mới và kiểm lại cả đuôi."
+    }
+  ],
+  "checkpoint": "Vì sao bù mức trước limiter để hai đầu ra to như nhau có thể làm hỏng phép thử thứ tự?",
+  "compare": "Đổi thứ tự phát A/B tại cùng nhấn, nghe sau cân, kiểm cả độ rõ lẫn dấu mức giảm. Dừng khi có hướng đáp ứng yêu cầu và giữ chi tiết, hoặc ghi thiếu tiêu chuẩn đỉnh nếu chưa đo được.",
+  "vary": "Dùng EQ giảm thay vì tăng tại cùng khu vực. Dự đoán rồi đo hướng thay đổi đỉnh sau xuất.",
+  "problems": [
+    {
+      "sign": "Dưới trần trong plugin nhưng tệp vượt",
+      "test": "Rà vị trí EQ, mức tổng và chuyển định dạng ở đường ra.",
+      "remedy": "Đo từng bản sau khâu cuối. Tạo dự phòng phù hợp đề rồi thử lại."
+    },
+    {
+      "sign": "So mãi không nhận ra khác",
+      "test": "Kiểm limiter có tác động ở chính vùng đã nghe không.",
+      "remedy": "Thử mốc mạnh khác hoặc giữ đường gọn, ghi điều kiện chưa phân biệt."
+    }
+  ],
+  "hints": [
+    "Bộ giới hạn thực sự nhận bản nào?",
+    "Sau khe giới hạn còn phép biến đổi gì?",
+    "So cùng một nhấn trên hai WAV đã xuất, không dừng ở đồng hồ plugin."
+  ],
+  "assignment": "Thử hai thứ tự EQ và giới hạn trên một pre-master. Kiểm mức vào cố định, hoạt động ở một nhấn và đỉnh WAV cuối. So với bỏ một tầng rồi chọn theo độ rõ và giới hạn đề.",
+  "output": "Nộp hai WAV cùng vùng, lưu thứ tự, tên phiên và ghi rõ phép đo chưa có.",
+  "evidence": [
+    "Thứ tự, mức vào và tầng sau",
+    "Cú kích, đỉnh mẫu hai WAV và vùng đo",
+    "Chi tiết sau cân và kết quả bỏ tầng"
+  ],
+  "marker": "Mốc nghe · cú chạm mạnh và âm nhỏ ngay sau khi trả mức",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đỉnh mẫu của WAV không kiểm chứng trần true peak hoặc hoạt động nội bộ của limiter. Thiếu thiết bị, ghi đúng mức kiểm được.",
+  "recheck": "Mở hai bản từ thư mục xuất trong phiên không có chuỗi thử, đo lại cùng biên rồi chuyển tại cùng mốc đã đánh dấu.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách thứ tự và mức",
+      "levels": [
+        "Đổi nhiều thiết lập đồng thời",
+        "Ghi hai thứ tự",
+        "Giữ điều kiện đầu vào, đo lại sau khâu cuối và ghi giới hạn",
+        "Đổi chiều EQ vẫn kiểm được nơi tạo đỉnh mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định có cần cả hai tầng",
+      "levels": [
+        "Chọn theo trần hiển thị",
+        "Nêu mốc khác biệt",
+        "So sau cân và thử bỏ một tầng khi nghe cả đầu lẫn đuôi",
+        "Bảo vệ việc bỏ xử lý trên bản đã cân tốt"
+      ]
+    }
+  ],
+  "recall": "Đổi vùng EQ trên một câu khác, nộp hai thứ tự và kiểm lại khi chỉ giảm dải thay vì nâng.",
+  "week": "Với bản mới đã cân tốt, thử hai thứ tự cho một yêu cầu màu nhỏ. Nộp cặp, so phiên bỏ một tầng và ghi cách chọn chuỗi tối giản.",
+  "onward": "Sang A07.03 kiểm khi tiếng rạn vẫn còn dù đỉnh đã được hạ.",
+  "source": "Image-Line, Fruity Limiter, sơ đồ tín hiệu và vùng LIMIT.",
+  "review": "Đọc thông số đặt và kết quả tệp ở hai dòng riêng. Không lấy một con số trong plugin làm chứng cứ tệp cuối.",
+  "version": 91
+}

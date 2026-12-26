@@ -1,0 +1,102 @@
+{
+  "id": "P01.04",
+  "problem": "Bạn nhận ra tiếng dẫn khi nó đổi đoạn nhưng không biết gọi tên nhạc cụ. Mô tả thế nào để tự chọn một nguồn khác vẫn làm được việc ấy?",
+  "input": "Hai mốc có một tiếng bạn theo được qua lúc nền đổi và một nguồn riêng có thể thử trong FL Studio.",
+  "alternative": "Không cần tìm preset đặc biệt. Dùng tay mô tả đường lớn dần hoặc tắt dần, sau đó thử một tiếng sẵn có của bạn. Nếu chưa có tiếng phù hợp, giữ phiếu mô tả để kiểm sau.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.02",
+      "why": "Tìm dấu đổi vai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.01",
+      "why": "Phân biệt lệnh nhả và phần ngân.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu hai tiếng có cao độ và độ lớn gần nhau, bạn còn nhận ra tiếng dẫn nhờ phần nào sau lúc nó bắt đầu?",
+  "explain": "Âm sắc là đặc điểm giúp phân biệt chất tiếng ngoài độ cao và độ lớn. Nghe theo thời gian giúp mô tả được điều mình cần thay vì đoán tên thiết bị.",
+  "principles": [
+    "Tách đầu âm, phần duy trì và phần tàn. Đầu có thể bật ra nhanh hoặc lớn dần. Phần giữa có thể ổn định hoặc đổi màu. Đuôi có thể tắt gọn hoặc để lại dấu trong khoảng nghỉ.",
+    "Một tiếng nghe xa đi có thể do mức tương đối, phần phản xạ nghe sau tiếng chính hoặc lớp mới che đầu. Dùng hai mốc để xem dấu nhận diện nào còn nguyên khi bối cảnh thay đổi."
+  ],
+  "example": "Bạn cho rằng tiếng dẫn đã đổi vì nghe mềm hơn. Qua hai lần nghe, phần đầu vẫn có cùng tiếng chạm ngắn, chỉ đuôi bị nền mới lấp. Bạn thử một nguồn khác có đầu rõ trên vòng cá nhân, chưa cần bắt chước đúng đuôi.",
+  "exception": "Nhiều lớp có thể hợp thành một chất tiếng. Dù mô tả đều khớp, bản tổng chưa cho biết nhạc cụ hay chuỗi xử lý chính xác.",
+  "steps": [
+    {
+      "action": "Nghe mốc đầu, dùng cử chỉ mô tả đầu và đuôi rồi chọn một tính chất phần giữa. Tìm lại dấu ấy ở mốc thứ hai khi không nhìn tên tệp.",
+      "check": "Nêu một dấu còn lại và một dấu đổi hoặc không còn nghe rõ.",
+      "undo": "Nếu chỉ nghĩ ra tên nhạc cụ, thử mô tả điều xảy ra ngay khi tiếng xuất hiện và sau khi dừng."
+    },
+    {
+      "action": "Đóng nguồn tham khảo. Trong Channel Rack chọn một tiếng của bạn và thử nó trên câu tự làm ở mức gần tiếng đang thay. Nghe khi có nền.",
+      "check": "Xác định dấu nào đủ để giữ vai dẫn và đặc điểm nào bạn chủ động làm khác.",
+      "undo": "Nếu chỉ ấn tượng khi nghe riêng, thử trong tổng ở chỗ đông. Đổi nguồn thử, không lấy mẫu từ tệp tham khảo."
+    }
+  ],
+  "checkpoint": "Bỏ tên plugin khỏi ghi chú, bạn còn tìm lại được dấu nhận diện ở hai mốc không?",
+  "compare": "Đối chiếu đầu, phần giữa, đuôi ở cùng vai. Khi thử tiếng khác, giữ nguyên câu tự làm và mức gần nhau. Chọn theo khả năng dẫn tai khi ghép.",
+  "vary": "Tìm nguồn đối lập về đuôi mà vẫn làm rõ điểm vào. Kiểm vai dẫn khi nền thưa rồi dày.",
+  "problems": [
+    {
+      "sign": "Chỉ nghe tiếng sáng hơn",
+      "test": "Cân mức, chọn hai mốc có vùng cao độ gần nhau, nghe phần đầu riêng với phần duy trì.",
+      "remedy": "Ghi sáng ở thời điểm nào. Nếu khác biệt mất khi cân, giữ mô tả về mức thay vì khẳng định đổi tiếng."
+    },
+    {
+      "sign": "Không lần được tiếng sang đoạn sau",
+      "test": "Lùi về trước ranh, theo riêng nhịp vào của tiếng đó. Kiểm lớp khác có tiếp quản đường dẫn.",
+      "remedy": "Ghi đổi vai nếu có dấu rõ, hoặc đánh dấu chưa chắc. Không mặc định một nguồn chạy suốt."
+    }
+  ],
+  "hints": [
+    "Lúc tiếng vừa ló ra bạn nghe cú chạm hay một đường lớn dần?",
+    "Gõ lại nhịp xuất hiện, rồi nghe riêng khoảng sau lúc tiếng dừng.",
+    "Ở hai mốc ghi ba phần đầu, giữ, tàn. Chọn một dấu phải còn khi thử tiếng mới."
+  ],
+  "assignment": "Mô tả màu dẫn qua hai phần bằng các dấu nghe được. Chọn một nguồn riêng khác chất liệu để thử cùng vai trên vòng tự làm, ghi điều giữ và điều muốn đổi.",
+  "output": "Phiếu hai mốc, đặc điểm theo ba phần và quyết định về nguồn thử trong dự án riêng.",
+  "evidence": [
+    "Đầu, phần giữa và đuôi của tiếng cần theo ở hai mốc",
+    "Đặc điểm cần giữ vai, nguồn thử khác đi và điều nghe khi ghép"
+  ],
+  "marker": "Mốc nghe · lúc tiếng dẫn qua chỗ nền đổi",
+  "media": "none",
+  "required": [],
+  "limit": "Bản tổng không chứng minh tên plugin, preset hoặc số lớp tạo tiếng. Ghi chưa rõ nếu không tách được phần giữa.",
+  "recheck": "Che tên nguồn, thử tìm lại hai mốc chỉ bằng mô tả rồi nghe ứng viên trong nền của mình.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận diện theo thời gian",
+      "levels": [
+        "Chỉ ghi tên tiếng",
+        "Chỉ được đầu âm",
+        "Theo dấu qua hai mốc và ghi phần đổi",
+        "Nhận ra lớp khác tiếp quản khi bối cảnh đổi"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Thay chất liệu",
+      "levels": [
+        "Muốn lấy tiếng gốc",
+        "Nêu một nguồn khác",
+        "Kiểm vai của tiếng riêng khi ghép nền",
+        "Giữ điểm vào khi đổi hẳn đặc tính đuôi"
+      ]
+    }
+  ],
+  "recall": "Dùng nguồn khác có đầu âm chậm. Tìm dấu nhận diện nằm ở phần giữa rồi thử tiếng riêng giữ dấu ấy mà có đầu khác.",
+  "week": "Ở demo khác chọn hai ứng viên đối lập để dẫn cùng câu. Thử khi nền dày, ghi chất tiếng nào giúp nhận vai sau khi cân mức.",
+  "onward": "Theo phần tàn của tiếng vừa chọn để phân biệt chỗ nghỉ thật và cảm giác thưa ở P01.05.",
+  "source": "Phân tích đường bao theo thời gian và lựa chọn tiếng riêng trên câu học viên.",
+  "review": "Dễ đoán nhạc cụ từ một tính từ. Kiểm dấu đầu và đuôi ở hai đoạn rồi chọn theo vai trong nền riêng.",
+  "version": 91
+}

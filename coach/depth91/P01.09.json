@@ -1,0 +1,102 @@
+{
+  "id": "P01.09",
+  "problem": "Ghi chú chỉ nói đoạn này cần cuốn hơn. Ngày mai mở dự án, làm sao bạn biết cách sửa nào đã đủ để dừng?",
+  "input": "Một vòng cá nhân, câu mô tả cảm giác muốn thay và ghi chú vai ở một điểm chuyển. Chọn người nghe dự kiến và hoàn cảnh nghe.",
+  "alternative": "Dùng chính bạn ở lần mở dự án tiếp theo làm người kiểm. Ghi rõ đây là tự nghe, không tạo nhận xét thay người khác.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P01.08",
+      "why": "Viết thay đổi bằng chức năng thay vì chi tiết nguồn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.05",
+      "why": "Nhận ra nhường chỗ cho vai mới.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu hai phương án dùng thiết bị khác nhau cùng đạt điều bạn muốn, câu yêu cầu hiện tại có cho phép giữ cả hai để so không?",
+  "explain": "Brief là bản yêu cầu ngắn cho việc cần làm. Viết cho tai nghe được kết quả và biết điều cần tránh. Công cụ chỉ là ứng viên, có thể thay mà không phải đổi mục tiêu.",
+  "principles": [
+    "Gắn cảm giác với một lúc cụ thể và một hành vi kiểm được, như có thể gõ qua lần đổi hay nhận ra vai dẫn khi mở nhỏ. Dùng hai dấu khác nhau để tránh kiểm cùng một điều hai lần.",
+    "Một giới hạn ngăn việc cải thiện một phía bằng cách hy sinh phía khác. Đặt trước quy tắc chọn khi hai dấu xung đột và đánh dấu lúc chưa đủ căn cứ."
+  ],
+  "example": "Mong đoạn trở lại cuốn hơn. Bạn đặt hai phép thử là gõ xuyên khe và nhận ra câu đáp ngay khi vào. Điều tránh là làm nền lấp tiếng đầu. Một bản bận hơn vượt phép gõ nhưng che đáp, nên bạn thử bản bớt lớp trước khi thêm nhạc cụ.",
+  "exception": "Khi ý đồ là gây bất ngờ, việc dự đoán đúng thời điểm trở lại có thể không phù hợp. Có thể thay bằng nhận lại mạch sau khi trở về và mô tả ai đang dẫn.",
+  "steps": [
+    {
+      "action": "Mở bản vòng trên Playlist, chọn mốc có thể phát lại. Viết người nghe, hoàn cảnh, vai dẫn, điểm thay đổi và hai dấu sẽ tìm khi nghe lại.",
+      "check": "Với mỗi dấu có thể nêu kết quả khiến bạn bác một phương án.",
+      "undo": "Nếu còn từ chung như đẹp hơn, mô tả điều tay hay tai phải làm được tại mốc."
+    },
+    {
+      "action": "Ghi một điều không được mất. Đọc lại khi che tên công cụ, nghĩ hai cách sửa và áp câu hỏi lên bản hiện tại để thử độ phân biệt.",
+      "check": "Chỉ được điều đang đạt, điều chưa đạt và lúc cần dừng hoặc thử lại.",
+      "undo": "Nếu giải pháp nào cũng được coi là đạt, siết mốc hoặc nêu sự kiện khiến bạn loại bản."
+    }
+  ],
+  "checkpoint": "Nếu bản sửa làm rõ câu mà bạn không còn gõ được nhịp, brief bảo bạn ưu tiên gì? Ghi cách xử lý trước khi sửa.",
+  "compare": "Dùng cùng đoạn, mức và thiết bị cho hai cách thử. Đối chiếu riêng hai dấu và giới hạn, chọn bản ít phải sửa hơn nếu cùng đạt.",
+  "vary": "Giữ người nghe nhưng đổi từ nghe tập trung bằng tai nghe sang phát nhỏ một loa. Viết lại dấu phụ thuộc vị trí hai bên.",
+  "problems": [
+    {
+      "sign": "Yêu cầu là tên một plugin",
+      "test": "Thử bỏ tên đó và hỏi chính xác điều cần nghe khi bật tắt.",
+      "remedy": "Viết thay đổi ở vai hoặc mốc, cất tên plugin vào danh sách phương án để còn thử cách khác."
+    },
+    {
+      "sign": "Hai tiêu chí cho kết quả trái nhau",
+      "test": "Kiểm hai tiêu chí có thật sự độc lập và điều nào cần thiết cho hoàn cảnh nghe.",
+      "remedy": "Ghi thứ tự ưu tiên cùng phần cấm hy sinh. Nếu cả hai đều bắt buộc, thử hướng khác thay vì chấm theo cảm tình."
+    }
+  ],
+  "hints": [
+    "Bạn sẽ làm gì khi nghe lại để biết đoạn này đã đủ?",
+    "Chỉ lúc một vai vào, vai khác nhường và một điều bạn không muốn mất.",
+    "Viết hai phép thử bằng hành động như lần được câu và gõ qua chỗ chuyển, rồi nêu điều khiến bạn loại bản."
+  ],
+  "assignment": "Từ một mô tả mơ hồ của chính mình, viết brief có hai dấu nghe độc lập, một giới hạn và quy tắc dừng. Dùng bản hiện tại để thử xem từng dấu có phân biệt được kết quả không.",
+  "output": "Brief có hoàn cảnh, mốc kiểm, hai dấu đạt, một điều tránh và ưu tiên khi xung đột.",
+  "evidence": [
+    "Câu ban đầu, hoàn cảnh, hai dấu có thể kiểm và mốc tương ứng",
+    "Điều không hy sinh, kết quả thử trên bản hiện tại và quy tắc dừng"
+  ],
+  "marker": "Mốc kiểm · nơi brief có thể bị bác bỏ",
+  "media": "none",
+  "required": [],
+  "limit": "Brief giúp tự quyết định trên dự án. Nếu chưa có người nghe thật, không coi giả định về phản ứng khán giả là kết quả đã kiểm.",
+  "recheck": "Để ghi chú sang một bên rồi đọc lại mà không mở thiết lập. Thử gọi đúng hai hành động nghe và một lý do phải bỏ phương án.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Yêu cầu nghe được",
+      "levels": [
+        "Chỉ nêu cảm giác",
+        "Gắn một mốc",
+        "Có hai phép thử riêng và dấu hiệu trượt",
+        "Thay phép thử khi hoàn cảnh nghe đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đặt điều kiện dừng",
+      "levels": [
+        "Sửa tới khi thích",
+        "Có điều cần tránh",
+        "Nêu cách xử lý xung đột và thử trên bản hiện tại",
+        "Chấp nhận bản đơn giản khi hai cách cùng đạt"
+      ]
+    }
+  ],
+  "recall": "Viết lại brief cho cùng vòng nhưng ưu tiên nghe nhỏ. Bỏ một yêu cầu phụ thuộc thiết bị và giải thích cách kiểm thay thế.",
+  "week": "Chọn dự án khác và đưa ra hai hướng trái nhau cùng đáp một brief. Tự chấm ở hai mốc, sửa một tiêu chí nếu nó không giúp chọn.",
+  "onward": "Dùng brief vừa kiểm để dựng bản đồ phát triển ba mốc trong P01.10.",
+  "source": "Phiếu yêu cầu tự biên tập cho bản demo, đối chiếu với lần nghe cục bộ.",
+  "review": "Tên công cụ khóa sớm giải pháp. Thử xóa tên, giữ hai dấu và tự quyết ưu tiên khi chúng xung đột.",
+  "version": 91
+}

@@ -1,0 +1,118 @@
+{
+  "id": "P03.09",
+  "problem": "Một nốt trầm phình lên ở bàn làm việc. Hạ nó xong bạn nghe tai nghe lại thấy một lỗ hổng. Nên sửa trong bài hay kiểm chỗ ngồi?",
+  "input": "Bản sao có một nốt nhô và một nốt lân cận ổn. Giữ âm lượng nghe dễ chịu. Nếu có, chuẩn bị cùng bản trên tai nghe và loa.",
+  "alternative": "Chỉ có loa thì đổi vị trí ngồi một chút với cùng bản. Chỉ có tai nghe thì so nguồn và tổ hợp lớp, ghi chưa kiểm phòng.",
+  "minutes": [
+    6,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.01",
+      "why": "Dò đúng nốt gây chú ý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.07",
+      "why": "Kiểm khi gộp hai kênh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.04",
+      "why": "Khoanh phần chồng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu cùng một tệp thay đổi mạnh về sức nặng của riêng nốt này khi bạn đổi chỗ ngồi, đã đủ lý do hạ nốt trong mọi bản giao chưa?",
+  "explain": "Chưa. Khác biệt theo vị trí gợi ý ảnh hưởng đường nghe hoặc phòng. Cần kiểm thêm liệu dấu đó còn khi tách nguồn, ghép lớp và nghe ở hệ khác.",
+  "principles": [
+    "Âm trực tiếp và âm phản xạ trong phòng có thể cộng hoặc bớt nhau tùy tần số và vị trí. Một chỗ nghe phình không có nghĩa tín hiệu gốc lớn hơn đúng bằng cảm giác đó.",
+    "Nguồn có thể có cộng hưởng, cột lực khác, nốt chồng hoặc đường tự động thay mức. Nếu chỉ phình lúc có kick, kiểm quan hệ hai lớp trước khi sửa từng nốt."
+  ],
+  "example": "Nốt phình trên loa tại bàn, giảm khi ngồi lùi và gần ngang nốt cạnh trên tai nghe. Hạ riêng nốt làm tai nghe hụt. Giữ bản gốc và ghi hạn chế vị trí thay vì cắt cả vùng thấp.",
+  "exception": "Cùng một nốt có thể vừa lớn từ nguồn vừa bị phòng làm nổi hơn. Không loại nguyên nhân thứ hai chỉ vì đã tìm ra một nguyên nhân.",
+  "steps": [
+    {
+      "action": "Trong Playlist lặp từ trước mốc tốt tới sau mốc phình. So bass riêng, với kick và toàn đoạn. Kiểm lực, nốt đè và chuyển động mức trong Piano roll và Mixer.",
+      "check": "Ghi lần đầu hiện tượng xuất hiện và cả nốt cùng tên ở chỗ khác nếu có.",
+      "undo": "Nếu không lặp được, kiểm lại đúng phiên bản và vùng phát trước khi sửa."
+    },
+    {
+      "action": "Giữ cùng tệp và mức trong từng hệ. So hai vị trí loa hoặc loa với tai nghe, lấy nốt cạnh làm chuẩn nghe.",
+      "check": "Ghi mức tương đối thay theo vị trí hay bám nốt. Chỉ đánh dấu hệ đã thử.",
+      "undo": "Nếu không có hệ thứ hai, ghi giả thuyết chưa loại. Không dùng tăng mức để ép nghe."
+    },
+    {
+      "action": "Trên nhánh kiểm, đổi tạm cao độ nốt ở cùng thời điểm rồi hoàn tác. Nếu dấu bám nguồn qua nhiều lần, thử giảm cục bộ và nghe toàn đoạn.",
+      "check": "Kiểm bản sửa có tạo hụt ở vị trí khác hay mất nhịp không.",
+      "undo": "Trả nốt cũ nếu việc đổi đã làm sai nền. Chỉ dùng phép đổi cao độ khi nghe riêng để dò."
+    }
+  ],
+  "checkpoint": "Nếu đúng nốt ấy được chơi ở lúc khác, nó có còn phình? Nếu đúng thời điểm nhưng đổi nốt thì sao?",
+  "compare": "Cân theo đoạn liền kề. So trước sau trên từng đường riêng, ưu tiên bản không tạo lỗ hổng ở chỗ vốn tốt.",
+  "vary": "Với nốt bỗng yếu, thử cả mono và tắt kick rồi mới cân nhắc tăng mức.",
+  "problems": [
+    {
+      "sign": "Phình chỉ ở một chỗ",
+      "test": "Lặp cùng tệp khi dịch vị trí, không đổi fader.",
+      "remedy": "Ghi hạn chế vị trí, đối chiếu hệ khác nếu có và giữ gốc khi chưa chắc."
+    },
+    {
+      "sign": "Phình theo lần đánh chứ không theo nốt",
+      "test": "So lực, đuôi cũ, clip trùng và kick ngay mốc.",
+      "remedy": "Gỡ một nguyên nhân trên bản sao, nghe lại cùng tên nốt ở chỗ khác để tránh sửa rộng."
+    },
+    {
+      "sign": "Hai hệ cho kết quả trái ngược",
+      "test": "So bản đã hạ với gốc theo nốt cạnh trên từng hệ và kiểm không nghe nhầm bản.",
+      "remedy": "Giảm phạm vi chỉnh hoặc hoàn tác. Nêu hệ chưa đủ dữ kiện thay vì lấy trung bình cảm tính."
+    }
+  ],
+  "hints": [
+    "Âm phình đi theo nốt, khoảnh khắc hay vị trí nghe?",
+    "Tắt kick rồi so nốt đó ở lần khác và chỗ ngồi khác.",
+    "Thử giảm duy nhất sự kiện nghi vấn trên bản sao rồi kiểm có tạo hụt nếu đổi hệ."
+  ],
+  "assignment": "Điều tra một nốt nổi hoặc hụt. Đối chiếu giả thuyết nguồn, chồng lớp và đường nghe, thử một can thiệp có thể trả lại rồi giải thích phạm vi kết luận.",
+  "output": "Nhật ký mốc lỗi, mốc chuẩn, từng tổ hợp và đường nghe đã thử, bản thử cùng gốc.",
+  "evidence": [
+    "Cao độ, thời điểm và điều xảy ra khi tắt kick",
+    "Vị trí hoặc thiết bị, biến còn thiếu và kết quả so theo nốt cạnh",
+    "Can thiệp cục bộ, tác dụng phụ và lý do giữ hoặc trả"
+  ],
+  "marker": "Mốc nghe · cặp nốt phình và nốt ổn",
+  "media": "optional",
+  "required": [],
+  "limit": "Đổi chỗ ngồi chỉ gợi ảnh hưởng của môi trường, không đo được đáp tuyến phòng. Một hệ chưa đủ xác nhận lỗi trên mọi loa.",
+  "recheck": "Phát lại gốc và nhánh thử từ cùng mốc, kiểm hệ thứ hai khi có, chú ý nốt từng ổn.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách nguyên nhân",
+      "levels": [
+        "Cắt cả dải",
+        "Khoanh một nốt",
+        "Tách thời điểm, lớp và điều kiện nghe",
+        "Nhận được hai nguyên nhân cùng tồn tại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn phạm vi sửa",
+      "levels": [
+        "Chọn theo một chỗ",
+        "Hạ thử một nốt",
+        "So nốt cạnh và bảo vệ quyết định chưa sửa nếu thiếu dữ kiện",
+        "Tránh tạo hụt khi hệ thống thay đổi"
+      ]
+    }
+  ],
+  "recall": "Tìm lần khác của cùng cao độ. Kiểm lực và đuôi trước, rồi thử thay đổi vị trí nghe khi giữ nguyên tệp.",
+  "week": "Trong demo mới có một nốt biến mất khi gộp, so mono, stereo và khi bỏ kick. Xác định bằng chứng cần có trước khi bù mức.",
+  "onward": "Dùng cách ghi kết quả theo hệ để tự kiểm bài nền trầm ở P03.10.",
+  "source": "So từng điều kiện nghe trên dự án cá nhân, tránh suy ra đáp tuyến từ cảm giác.",
+  "review": "Đỉnh nghe ở bàn có thể do phòng hoặc do nguồn. Kiểm mốc cạnh rồi tự quyết có sửa tại nguồn.",
+  "version": 91
+}

@@ -1,0 +1,112 @@
+{
+  "id": "I06.04",
+  "problem": "Nén trống để thân gọn hơn nhưng tiếng dùi biến mất. Bù thêm gain chỉ làm cả bộ ồn hơn. Cần nghe riêng tốc độ giảm mức ở đầu cú.",
+  "input": "Đoạn trống tách kênh có cú đầu sau im và nhiều cú trong nền. Dùng cùng bộ nén với bài trước.",
+  "alternative": "Thay bằng tiếng gảy tự có nếu thiếu bộ trống. So cạnh gảy và độ ngân, ghi chưa kiểm cùng bộ trống.",
+  "minutes": [
+    4,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.03",
+      "why": "Loại khả năng chưa hồi từ cú trước.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.05",
+      "why": "Tách đầu gõ khỏi thân.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đặt Attack 20 ms có đồng nghĩa 20 ms đầu hoàn toàn không chịu nén?",
+  "explain": "Không. Nó thường chi phối tốc độ tiến tới lượng giảm cần thiết. Bộ nén có thể bắt đầu phản ứng trước khi đạt mức đó.",
+  "principles": [
+    "Transient là phần thay đổi nhanh khi tiếng vừa bật. Attack nhanh có thể ghìm phần này, attack chậm hơn có thể để lọt thêm đỉnh và làm đầu nổi so với thân. Lượng thay đổi còn tùy ngưỡng và hình dáng cú đánh.",
+    "Nút attack của đường bao nhạc cụ thay chính cách âm lên. Nút ATT ở COMP thay tốc độ điều khiển mức của âm đi vào. Không chỉnh đồng thời cả hai khi muốn tìm nguyên nhân."
+  ],
+  "example": "Sau khi cân bù, bản nhanh nghe như chỉ có thân trống. Bản chậm hơn nghe rõ đầu dù mức trung bình gần nhau. Nếu đầu giúp giữ nhịp và còn khoảng dự phòng, giữ bản chậm hơn và kiểm cú lớn nhất.",
+  "exception": "Với tiếng gảy có cạnh sắc làm giật mình, mục tiêu có thể là làm mềm đầu. Cần giữ phần cao độ và độ ngân thay vì luôn làm đầu nổi.",
+  "steps": [
+    {
+      "action": "Cho cú đầu phát sau im lặng. Tại Mixer chọn đúng insert, mở COMP trên Fruity Limiter. Xác nhận có giảm mức và ghi các nút đang giữ nguyên.",
+      "check": "Cú đầu không chịu phần giảm sót từ trước, xác định được đầu chạm và thân.",
+      "undo": "Nếu cú gốc đã mềm, nghe lại trước mọi hiệu ứng và kiểm đường bao nguồn."
+    },
+    {
+      "action": "So ATT ngắn và dài hơn trong COMP, giữ REL, ngưỡng và tỷ lệ. Cân bù ở sau xử lý, nghe riêng rồi ghép bộ trống.",
+      "check": "Mô tả được độ sắc lúc chạm so với phần ngân và thay đổi đỉnh ở đầu ra.",
+      "undo": "Nếu đổi ATT mà đường giảm không đổi, kiểm đang ở COMP chứ không phải LIMIT và cú có vượt ngưỡng."
+    },
+    {
+      "action": "Nghe tới cú mạnh nhất trong cả bản và xem đỉnh nhóm. Giảm mức ra trước khi thử nếu cần.",
+      "check": "Không đổi đỉnh lấy quá tải, nhịp còn đọc được khi nghe nhỏ.",
+      "undo": "Nếu chỉ một cú vọt, xử lý riêng cú đó rồi trả ATT phù hợp với phần còn lại."
+    }
+  ],
+  "checkpoint": "Cú thứ nhất sau im khác với các cú cuối chuỗi ở điểm nào? Nếu chỉ cú cuối lép, kiểm lại REL.",
+  "compare": "Giữ độ lớn chung tương đương, gõ theo đầu âm rồi nghe độ dài thân ở lượt khác. Dừng khi quan hệ ấy phục vụ vai nhịp và còn dự phòng.",
+  "vary": "Đổi mục tiêu từ giữ độ bật sang làm mềm một tiếng sắc mà không làm đuôi biến mất.",
+  "problems": [
+    {
+      "sign": "ATT dài hơn nghe hay chỉ vì to",
+      "test": "Bù lại mức sau xử lý rồi nghe cùng nền.",
+      "remedy": "Chọn theo đầu so với thân và xem đỉnh nhóm trước khi giữ."
+    },
+    {
+      "sign": "Đầu lọt mạnh nhưng thân bị hút",
+      "test": "So lượng giảm sau đầu, đối chiếu với bản tắt.",
+      "remedy": "Giảm tỷ lệ hoặc nâng ngưỡng từng lần, nghe lại nhấn kế."
+    },
+    {
+      "sign": "Không nhận khác biệt",
+      "test": "Thử một cú cô lập vượt ngưỡng, nhìn đường giảm trong lúc chạm.",
+      "remedy": "Nếu không cần thay đổi đầu, trả gốc. Không kéo mức vào quá cao để ép khác biệt."
+    }
+  ],
+  "hints": [
+    "Cú sau im có mất đầu không?",
+    "Cân độ lớn rồi so riêng cạnh chạm và phần ngân.",
+    "Giữ REL, kéo ATT ở COMP chậm hơn một lượt, kiểm cả cú mạnh nhất trên nhóm."
+  ],
+  "assignment": "Điều khiển quan hệ đầu và thân của một nguồn. So hai tốc độ nén đi vào khi đã bù mức, chỉ ra phương án giúp vai nhịp và điều phải đánh đổi ở đỉnh.",
+  "output": "Lưu hai thiết lập với mốc đỉnh và một bản chọn trong ngữ cảnh đầy đủ.",
+  "evidence": [
+    "Đầu sau im, thân và cú trong chuỗi",
+    "Hai ATT, cách bù, đỉnh nhóm và vai cần giữ"
+  ],
+  "marker": "Mốc nghe · cú cô lập và cú lớn nhất trong nhóm",
+  "media": "optional",
+  "required": [],
+  "limit": "Thời gian ATT không xác định chính xác bao nhiêu mili giây đầu lọt qua. Đỉnh lớn hơn cũng chưa nói nhịp rõ hơn.",
+  "recheck": "Trả các xử lý còn lại, nghe từ đoạn trước và kiểm cú đầu lẫn cú dồn trên chính đầu ra nhóm.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe đầu so với thân",
+      "levels": [
+        "Chỉ so độ lớn",
+        "Định vị được cạnh",
+        "So hai tốc độ sau bù trên cú đầu và chuỗi",
+        "Tách đầu lép do chưa hồi khỏi phản ứng nhanh"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đánh đổi với đỉnh",
+      "levels": [
+        "Chọn đỉnh cao",
+        "Có kiểm mức",
+        "Giữ nhiệm vụ nhịp và kiểm giới hạn nhóm",
+        "Đảo ưu tiên khi cần làm mềm đầu"
+      ]
+    }
+  ],
+  "recall": "Trên một tiếng gảy, làm dịu đầu nhưng giữ độ ngân. Kiểm hai tốc độ và vai của tiếng ấy khi đệm cho giọng.",
+  "week": "Trong nhóm có tiếng mềm xen một cú sắc hiếm, so nén cả nhóm với chỉnh riêng cú sắc. Thử hai ATT, kiểm ảnh hưởng lên phần còn lại và chọn nơi can thiệp.",
+  "onward": "Khi chính cú trống cần kích thay đổi ở một kênh khác, học đường điều khiển I06.05.",
+  "source": "Phân biệt hai nút ATT ở COMP và LIMIT theo tài liệu Fruity Limiter của Image-Line.",
+  "review": "Tránh mô tả attack như bộ hẹn giờ bỏ qua đầu tiếng.",
+  "version": 91
+}

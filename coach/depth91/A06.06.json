@@ -1,0 +1,117 @@
+{
+  "id": "A06.06",
+  "problem": "Đoạn điệp khúc mở rất rộng nhưng khi nghe gộp, một phần đệm biến mất. Đâu là phần hai kênh có chung và điều gì chỉ tồn tại khi chúng khác nhau?",
+  "input": "Một WAV stereo của bạn có phần hẹp, phần mở và một chi tiết quan trọng. Giữ bản gốc. Cần hai kênh thật để kiểm phần khác biệt.",
+  "alternative": "Không cần plugin M/S. Chọn WAV hai kênh ở đây, mở Đường nghe A. Nếu chỉ có tệp mono, ghi nháp và tìm bản xuất stereo từ nguồn, không nhân bản mono để giả định có chiều rộng.",
+  "minutes": [
+    6,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.08",
+      "why": "So stereo và mono ở cùng mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A04.06",
+      "why": "Tách cộng hai lớp khỏi cộng hai kênh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một tiếng chỉ có bên trái sẽ xuất hiện ở Mid, Side hay ở cả hai?",
+  "explain": "Mid/Side là cách biểu diễn lại hai kênh. Ở công cụ này, Mid bằng nửa tổng trái và phải. Side bằng nửa hiệu trái trừ phải. Cộng Mid với Side thu lại trái, lấy Mid trừ Side thu lại phải.",
+  "principles": [
+    "Nếu hai kênh giống nhau thì hiệu bằng 0. Nếu hai kênh bằng nhau về mức và trái dấu ở mọi mẫu thì tổng bằng 0. Nếu chỉ có kênh trái, cả tổng lẫn hiệu đều còn tiếng.",
+    "Khi bấm Side, bạn nghe tín hiệu chênh phát giống nhau ở cả hai tai để soi chi tiết. Đó không phải ảnh stereo gốc hay phần nhạc cụ ở hai rìa. Cả giọng và vang của giọng đều có thể hiện diện."
+  ],
+  "example": "Nghe rõ đuôi lời trên Side trong khi phần chính vẫn đủ ở Mid. Trả Gốc rồi gộp, nếu chỉ không gian thu lại và từ khóa còn rõ, chưa có lý do tăng phần giữa. Nếu mất cả nhấn, tìm lớp mở rộng trong project.",
+  "exception": "Tín hiệu nằm lệch hẳn một bên có phần Side dù không dùng hiệu ứng tạo rộng. Không lấy tiếng còn trong Side để kết luận có lỗi pha hoặc phải xóa nó.",
+  "steps": [
+    {
+      "action": "Ghi dự đoán tại đoạn hẹp và mở, chọn WAV A. Phát Gốc, bấm Nhớ điểm A ngay trước mốc. Nếu cần, giảm mức nghe rồi giữ nguyên trong lần so.",
+      "check": "Có thể quay về cùng chỗ bằng Nghe lại A và nêu tiếng đang theo.",
+      "undo": "Nếu bảng báo một kênh, dừng phần tách và kiểm tệp đã chọn."
+    },
+    {
+      "action": "Chọn Mid rồi nghe lại từ điểm nhớ. Làm tương tự với Side. Ghi chi tiết còn, mất và chưa chắc cho cùng mốc. Làm lại ở vùng thứ hai.",
+      "check": "Phân biệt được chữ chính, đuôi và phần nền. Side im cũng là kết quả cần ghi.",
+      "undo": "Nếu Side im, thử vùng khác và trở về Gốc để chắc tệp đang phát. Không tăng mạnh âm lượng."
+    },
+    {
+      "action": "Chọn Gốc và giữ mức nghe nhỏ. Trong bản sao project thử giảm lớp cạnh tranh thay vì tăng Mid, nghe lại stereo và gộp.",
+      "check": "Biết sự rõ hơn có đi kèm mất không gian hay không.",
+      "undo": "Nếu chỉ có WAV tổng, so hai trạng thái nghe và nêu thử nghiệm cần nguồn rời, không nhận đã sửa lớp."
+    }
+  ],
+  "checkpoint": "Nếu nghe thấy một nhạc cụ ở cả hai chế độ thì đã xác định chính xác vị trí của nó chưa?",
+  "compare": "Từ cùng điểm, nghe Gốc, Mid, Side rồi Gốc. Sau đó so Gốc và Mid ở độ lớn cảm nhận tương đương để kiểm độ rõ, tách khỏi lần so cùng mức đặt. Dừng nếu không có tổn thất đáng sửa.",
+  "vary": "Thử mốc có một nguồn lệch trái hoặc phải do bạn biết rõ cách đặt. Kiểm dự đoán có mặt trong cả hai thành phần.",
+  "problems": [
+    {
+      "sign": "Chọn Side nghe như tắt tiếng",
+      "test": "Trở về Gốc tại cùng mốc, kiểm tệp hai kênh rồi thử phần mở.",
+      "remedy": "Ghi có thể hai kênh giống nhau ở đoạn đó. Kiểm bản xuất và đường tạo rộng trước khi kết luận."
+    },
+    {
+      "sign": "Tăng phần giữa mà giọng vẫn chìm",
+      "test": "Nghe nhạc cụ cạnh tranh trên Mid và thử tắt ở bản sao.",
+      "remedy": "Giảm đúng lớp che, trả mức giữa và nghe lại cả độ rộng."
+    },
+    {
+      "sign": "Nghe Side như nằm giữa tai",
+      "test": "Kiểm đang bật chế độ soi hiệu hai kênh.",
+      "remedy": "Trở về Gốc để đánh giá hướng. Side ở đây được phát cùng tín hiệu ra hai tai."
+    }
+  ],
+  "hints": [
+    "Hai kênh đang cộng hay trừ?",
+    "Nếu bên phải bằng không, hai phép tính còn gì?",
+    "Dùng một mốc nhớ để so lời chính và đuôi ở từng chế độ."
+  ],
+  "assignment": "Phân tích WAV stereo tự có ở hai cảnh. Lập dự đoán, nghe riêng tổng và hiệu, trở về stereo và quyết định có cần sửa tâm không. Thử một cách giảm cạnh tranh nếu có nguồn hoặc ghi rõ phép thử còn thiếu.",
+  "output": "Nộp WAV stereo gốc cùng bản đồ nghe hai cảnh và nơi giữ bản thử nếu có.",
+  "evidence": [
+    "Hai cảnh, dự đoán và dấu quan trọng",
+    "Gốc, Mid và Side ở từng cảnh",
+    "Hậu quả khi gộp và phép thử lớp cạnh tranh",
+    "Giới hạn suy luận về nguồn"
+  ],
+  "marker": "Mốc nghe · một điểm hẹp và một điểm mở có cùng dấu cần bảo vệ",
+  "measure": "stereo",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Hai kênh trong tiêu đề tệp chưa đảm bảo có khác biệt. Mid và Side không phải các đường nhạc cụ tách riêng. Chế độ nghe chỉ tác động phát cục bộ.",
+  "recheck": "Đảo thứ tự hai mốc, nghe lại cùng mức rồi cân cảm nhận. Trả Gốc trước khi kết luận phần nào cần giữ khi gộp.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc tổng và hiệu",
+      "levels": [
+        "Coi Side là kênh phải",
+        "Hiểu một phép cộng",
+        "Dự đoán được kênh giống nhau và nguồn lệch một bên, kiểm hai vùng",
+        "Giải thích trường hợp trái dấu và kiểm lại khi đổi cách đặt nguồn"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Phân biệt mất nét với mất không gian",
+      "levels": [
+        "Chỉ gọi rộng hoặc hẹp",
+        "Chỉ ra đuôi ở Side",
+        "So chi tiết cần bảo vệ qua ba chế độ tại hai mốc",
+        "Nhận ra lúc nên giảm cạnh tranh thay vì tăng giữa ở đoạn mới"
+      ]
+    }
+  ],
+  "recall": "Dùng WAV stereo khác có phần nền lệch một phía. Dự đoán rồi kiểm hai mốc và ghi tác động khi trở về Gốc.",
+  "week": "Trên một bài khác, thử làm rõ tâm bằng bớt lớp cạnh tranh nếu có nguồn. Nộp WAV stereo, ghi tổng và hiệu ở hai cảnh cùng tổn thất về không gian.",
+  "onward": "A06.07 dùng phép gộp để rà đường gửi đang nhân tín hiệu ngoài ý.",
+  "source": "Phép biến đổi tuyến tính L/R và trình nghe của sổ học tại máy.",
+  "review": "Không dùng âm lượng Side riêng làm điểm chất lượng stereo. Kiểm vai bị mất khi cộng và điều chưa thể tách.",
+  "version": 91
+}

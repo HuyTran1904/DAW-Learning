@@ -1,0 +1,112 @@
+{
+  "id": "I05.07",
+  "problem": "Bạn vừa làm rõ một chữ khó nghe, nhưng tới câu hát nhỏ thì giọng mỏng và tiếng xát nhô lên. Cần quyết định nên chạm vào giọng hay đệm.",
+  "input": "Một giọng có quyền chỉnh, một nhạc cụ cạnh giọng và đoạn vắng để nghe thân nguyên âm. Có thể tự đọc một câu trên nền tự làm.",
+  "alternative": "Nếu chưa có mic hoặc giọng tách, dùng nhạc cụ có đầu rõ và đuôi giàu thân. Đánh dấu chỉ kiểm đầu và thân, chưa kết luận độ rõ lời.",
+  "minutes": [
+    4,
+    14,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.09",
+      "why": "Xác định chữ bị mất.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.06",
+      "why": "So hai vùng tác động sau khi cân mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nghe rõ hơn tiếng xát đầu từ có đồng nghĩa dễ hiểu cả câu hơn không?",
+  "explain": "Phần xát có thể nổi hẳn nhưng âm mang nghĩa còn lại bị nền phủ. Một nguyên âm nhỏ hoặc nhòe cũng có thể khiến ta không nhận ra từ.",
+  "principles": [
+    "Tách hai câu hỏi. Bạn nhận được chữ nào mà không cần nhìn lời, và còn nhận ra chất giọng ở nguyên âm kéo dài không? Một cách sửa đạt câu đầu nhưng làm hỏng câu sau vẫn có giá phải trả.",
+    "Đệm có thể mạnh đúng lúc chữ cần rõ. Bớt cạnh sắc của đệm giữ màu giọng nhưng có thể làm nhạc cụ mất nét đáp. Kiểm nó khi giọng nghỉ."
+  ],
+  "example": "Một tiếng đàn gảy đè lên đầu từ. Bản chỉnh giọng rõ đầu nhưng tiếng xát tiếp theo bật ra khỏi câu. Bản dịu phần gảy giúp nghe chữ, giọng vẫn đầy lúc nghỉ đệm. Nếu nét gảy còn đủ dẫn nhịp, chọn bản thứ hai.",
+  "exception": "Khi chính take thiếu phụ âm, làm tối cả đệm không tạo lại âm bị thiếu. Xem take khác hoặc sửa cách phát âm nếu thu lại được.",
+  "steps": [
+    {
+      "action": "Trong Playlist tắt phần hiện lời, nghe cả cụm. Đánh dấu một chữ khó, một nguyên âm dài và một âm xát bên cạnh. So với riêng giọng.",
+      "check": "Xác định phần nào đã thiếu trong nguồn và phần nào chỉ mất khi ghép.",
+      "undo": "Nếu đã nhớ lời, ghi độ chắc và dùng một câu ít quen để đối chứng."
+    },
+    {
+      "action": "Trên hai phiên Mixer cùng gốc, A thử chỉnh nhẹ giọng ở vùng nghe thiếu, B giữ nguyên giọng và giảm cạnh tranh trên đệm. Bù mức riêng từng bản.",
+      "check": "Có thể chuyển A/B mà cả câu không nhảy độ lớn.",
+      "undo": "Nếu chỉnh giọng làm bật tiếng xát, trả gần gốc và thử thay mức riêng chữ trong phiên thứ ba."
+    },
+    {
+      "action": "Nghe lại đoạn vắng, ngân theo thân rồi gõ nhịp đàn lúc giọng nghỉ. Ghi dấu nào đổi giữa hai phương án.",
+      "check": "Quyết định bao gồm cả lời và vai của đệm.",
+      "undo": "Nếu đệm mất đáp, giới hạn mức thay đổi trong thời gian giọng vào rồi trả khi giọng dứt."
+    }
+  ],
+  "checkpoint": "Bạn vừa nhận chữ vì nghe đủ âm hay vì đã thuộc câu? Mốc nào chưa được nghe lặp nhiều?",
+  "compare": "Cùng độ lớn cảm nhận, đảo thứ tự qua cả ba dấu. Dừng khi theo được câu và màu giọng vẫn nhất quán, hoặc quay về gốc nếu cả hai giải pháp đều gây hại.",
+  "vary": "Thử một câu giọng thấp hơn, nơi phần thân trùng nền kéo dài nhưng phụ âm đã rõ.",
+  "problems": [
+    {
+      "sign": "Rõ đầu nhưng mỏng thân",
+      "test": "Nghe riêng nguyên âm dài khi đệm vừa ngừng.",
+      "remedy": "Hoàn tác thay đổi rộng trên giọng, kiểm phiên giảm đệm trên đúng chữ."
+    },
+    {
+      "sign": "Giọng êm nhưng nhịp đàn mất",
+      "test": "Gõ theo đệm lúc ca sĩ lấy hơi ở cả hai bản.",
+      "remedy": "Trả cạnh của đàn ngoài chỗ che và nghe lại đường vào câu sau."
+    },
+    {
+      "sign": "Chưa nghe khác hoặc đã thuộc lời",
+      "test": "Đổi câu và che tên hai bản, ghi lại chỉ những phần thực sự nghe thấy.",
+      "remedy": "Giữ xử lý nhẹ hơn nếu không có khác biệt ổn định. Ghi chưa kiểm với người nghe mới."
+    }
+  ],
+  "hints": [
+    "Chi tiết phải giữ khi đệm dừng là gì?",
+    "Ngân theo nguyên âm và so độ sắc của chữ kế ở hai bản.",
+    "Trả giọng gốc rồi giảm riêng lớp đánh trùng chữ, nghe đến hết khoảng lấy hơi."
+  ],
+  "assignment": "Giữ được chất giọng khi làm rõ một câu hoặc bảo vệ thân tiếng khi làm rõ đầu nhạc cụ nếu thiếu giọng thu. So tác động lên giọng với tác động lên lớp che. Nêu cả một dấu hiệu khiến bạn sẽ đổi lựa chọn.",
+  "output": "Lưu hai trạng thái độc lập từ cùng bản gốc và ghi chú mốc lời hoặc giới hạn nhạc cụ thay thế.",
+  "evidence": [
+    "Chữ hoặc đầu âm, thân và âm kế",
+    "Hai cách xử lý, vai đệm lúc nghỉ và điều kiện đổi quyết định"
+  ],
+  "marker": "Mốc nghe · chỗ khó, nguyên âm lộ và đệm trả lời",
+  "media": "optional",
+  "required": [],
+  "limit": "Người đã biết lời có thể tự điền chỗ thiếu. Phép tự nghe không thay người nghe mới.",
+  "recheck": "Đợi một lúc, đóng màn hình lời, nghe một lượt từ câu trước rồi ghi phần nghe chắc trước khi so lại.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe hai mặt của độ rõ",
+      "levels": [
+        "Chỉ thích sáng hơn",
+        "Nhận được một đầu âm",
+        "Đối chiếu đầu, thân và âm kế trong câu",
+        "Nhận ra lúc trí nhớ lời làm sai phép nghe"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn bên cần sửa",
+      "levels": [
+        "Chỉ tăng giọng",
+        "Thử đổi đệm",
+        "Cân hai phiên và kiểm cả phần đáp",
+        "Giới hạn sửa theo câu khi vai đệm đổi"
+      ]
+    }
+  ],
+  "recall": "Làm rõ giọng thấp trên nền ngân. Kiểm phụ âm đã rõ từ đầu có bị phóng đại và nguyên âm còn ấm ở khoảng vắng không.",
+  "week": "Trên một đoạn hát đối đáp, lớp từng che giọng nay phải dẫn ngay sau đó. So hai cách giữ lời lẫn nhấn đáp mà không đổi màu suốt bài.",
+  "onward": "Một âm kéo dài nổi khó chịu cả khi nghe riêng cần phép thử theo nốt ở I05.08.",
+  "source": "So lời không nhìn văn bản, giữ gốc và đổi từng kênh trong Mixer.",
+  "review": "Nghe đủ nguyên âm và nhịp đàn khi giọng nghỉ, tránh lấy độ sáng thay độ rõ.",
+  "version": 91
+}

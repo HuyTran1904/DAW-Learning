@@ -1,0 +1,102 @@
+{
+  "id": "P02.08",
+  "problem": "Đoạn trống nối chạy rất mượt, vậy mà khi câu mới vào bạn phải tìm lại phách một. Dấu hiệu nào kéo tai qua đích?",
+  "input": "Hai phần liền nhau trong demo. Chọn một điểm rơi mở phần sau và chừa đủ một ô ở mỗi phía.",
+  "alternative": "Dùng tay gõ thử rồi nhập bằng chuột, dùng âm đầu nhạc cụ thay tiếng hát. Không cần bộ trống thật.",
+  "minutes": [
+    5,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "P02.01",
+      "why": "Gõ lại được nhấn chính.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.08",
+      "why": "Tách mẫu chuyển khỏi phần lặp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ cú cuối của đoạn nối, điểm rơi kế tiếp có nổi hơn dù mức của nó không đổi không?",
+  "explain": "Có thể. Một cú gần đích có thể tranh nhấn hoặc phủ đuôi lên nó. Bỏ thử giúp tách vai dẫn đường khỏi phần gây lấn.",
+  "principles": [
+    "Fill là câu trống ngắn báo chuyển. Nghe nó theo hướng đi và chỗ đáp xuống. Xác định lúc phải đến trước khi chọn số cú.",
+    "Phách một là đầu ô đang xét. Khi giai điệu lấy đà trước ô mới, điểm bắt đầu câu và phách một có thể khác nhau. Bảo vệ cả hai dấu nếu cần."
+  ],
+  "example": "Bạn gõ được đầu ô lúc tắt fill. Khi bật, ngón tay chạm sớm theo cú chốt. Bỏ cú chốt trên bản thử khiến tay lại gặp kick và âm lấy đà của giọng rõ hơn. Giữ cách rút nếu phần dẫn vẫn có hướng.",
+  "exception": "Có đoạn cố tình giấu phách một. Khi đó hãy đặt một điểm hẹn muộn hơn để thử xem người nghe còn đón được mạch hay đã lạc.",
+  "steps": [
+    {
+      "action": "Trong Playlist phát qua đoạn nối chưa có fill. Đếm phách qua hai ô, ghi điểm hẹn và tiếng lấy đà nếu có. Tách Pattern ở cuối phần cũ.",
+      "check": "Chỉ được điểm hẹn khi không nhìn lưới.",
+      "undo": "Nếu lấy đầu giọng làm đầu ô theo thói quen, đối chiếu lại bằng click."
+    },
+    {
+      "action": "Tự gõ một câu nối hướng tới đích, nhập vào mẫu riêng. So bản đủ với bản bỏ cú chốt rồi thử rút nền thay vì bỏ cú trống.",
+      "check": "Khi tắt click, chân đón đích và tai còn nhận tiếng đầu câu mới.",
+      "undo": "Nếu bản nào cũng lệch, tắt fill kiểm lại độ dài vùng cũ trước khi sửa nhịp."
+    }
+  ],
+  "checkpoint": "Bắt đầu nghe từ trước fill một ô. Bạn gõ xuống theo cú chốt hay theo điểm hẹn?",
+  "compare": "So cùng tempo và mức, nghe đủ cả ô sau. Giữ bản báo chuyển rõ mà không bắt người nghe đếm lại.",
+  "vary": "Thay câu nối bằng một khoảng im có cùng đích. Xác định phần nào vẫn gợi mong đợi.",
+  "problems": [
+    {
+      "sign": "Cú cuối hóa thành phách một",
+      "test": "Bỏ chỉ cú ấy rồi gõ qua đích, giữ bass như cũ.",
+      "remedy": "Nếu tay về đúng, thử giảm lực hoặc bỏ hẳn cú cuối, mỗi lần một cách."
+    },
+    {
+      "sign": "Hai bản nghe như nhau",
+      "test": "Tắt lớp chia nhỏ, kiểm tiếng nối có chung vị trí với tiếng nền không.",
+      "remedy": "So lần rút nền với lần rút fill. Nếu khác biệt mất trong tổng, chọn cách đơn giản hơn."
+    }
+  ],
+  "hints": [
+    "Điểm đích có phải lúc giọng bắt đầu không?",
+    "Nghe từ ô trước và chỉ phách một khi bỏ fill.",
+    "Giữ nguyên đích, thử bỏ cú chốt rồi trả lại và rút riêng lớp nền."
+  ],
+  "assignment": "Viết một đoạn nối của bạn có điểm hẹn rõ. So hai cách nhường chỗ cho phần tới và giải thích lựa chọn khi nghe đủ một ô hai phía.",
+  "output": "Lưu câu nối và phương án đối chứng trong hai Pattern riêng cùng thời điểm chân trở lại.",
+  "evidence": [
+    "Cú đích, vị trí lấy đà và chỗ tay gặp phách",
+    "Điều còn nghe khi bỏ cú cuối so với rút nền"
+  ],
+  "marker": "Mốc nghe · phách một sau fill",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự biết trước điểm rơi có thể giúp đếm qua đoạn khó. Thử thêm từ một vị trí vào bất ngờ.",
+  "recheck": "Ẩn Playlist, gõ qua đoạn từ giữa phần cũ rồi bật click sau chỗ nối để đối chiếu.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Dẫn đến đích",
+      "levels": [
+        "Chỉ tăng số cú",
+        "Xác định đầu ô",
+        "So hai cách nhường và giữ rõ điểm hẹn",
+        "Bảo vệ được cả tiếng lấy đà sớm"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ mạch qua ranh",
+      "levels": [
+        "Dừng ở cuối fill",
+        "Theo khi có click",
+        "Gõ xuyên hai phía không click",
+        "Đón lại mạch dù đầu ô cố ý im"
+      ]
+    }
+  ],
+  "recall": "Chọn một điểm chuyển khác có câu vào sớm. Tạo khoảng trống trước đích rồi so với câu nối, giữ nguyên câu lấy đà.",
+  "week": "Trong demo khác, giấu lần đánh ở đầu ô kế. Chọn chỗ để chân gặp lại nhịp và kiểm hai cách báo điểm ấy mà không tăng mức.",
+  "onward": "Nếu vẫn thấy khựng dù đích đúng, so đầu tiếng ở P02.09.",
+  "source": "Phát Song qua biên hai phần, đối chiếu lần đếm với click trên dự án riêng.",
+  "review": "Điểm vào câu có thể sớm hơn phách một. Nghe qua ô sau rồi chọn cách nhường đích.",
+  "version": 91
+}

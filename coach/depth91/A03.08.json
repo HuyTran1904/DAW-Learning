@@ -1,0 +1,109 @@
+{
+  "id": "A03.08",
+  "problem": "Bản thu chậm nghe rất lơi. Tăng tempo, bè phụ lại dính vào cú tiếp dù trên Piano roll không đổi một nốt nào.",
+  "input": "Hai bản sao cùng nguồn MIDI, mỗi bản giữ một tempo cố định. Biết PPQ, tốc độ tính theo nốt đen và có một cặp cú cần so.",
+  "alternative": "Nếu chưa xuất được MIDI, dùng số đọc từ project và máy tính. Với audio đã in, chỉ so mốc thời gian quan sát được, không suy tick gốc.",
+  "minutes": [
+    6,
+    14,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.01",
+      "why": "Xác định dấu và gốc đo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.07",
+      "why": "Tách đuôi kéo dài khỏi vị trí đầu cú.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tốc độ tăng gấp đôi mà PPQ và độ lệch tick giữ nguyên, khoảng lệch tính theo mili giây còn bao nhiêu?",
+  "explain": "Một phút dài 60.000 mili giây. Ở tốc độ cố định, chia cho số nốt đen mỗi phút được độ dài một nốt đen. Chia tiếp cho PPQ được thời gian một tick.",
+  "principles": [
+    "Độ lệch ms bằng số tick lệch nhân 60.000 rồi chia cho tích BPM và PPQ. Cùng số tick ở cùng PPQ giữ tỷ lệ với nốt đen. Muốn giữ số ms ở tempo nhanh hơn phải tăng số tick lệch.",
+    "Công thức một tempo chỉ dùng khi khoảng đo không cắt lần đổi tốc độ. Với bản có thay đổi, tính từng phần theo tempo tương ứng hoặc so thời gian đầu nốt đã quy đổi."
+  ],
+  "example": "Ở 96 PPQ, lệch 6 tick chiếm một phần mười sáu nốt đen. 100 BPM cho 37,5 ms, 125 BPM cho 30 ms. Muốn giữ 37,5 ms ở 125 BPM cần 7,5 tick. Nếu chỉ đặt được tick nguyên, thử hai phía và ghi phần sai.",
+  "exception": "Đuôi mẫu dài cố định theo giây có thể lấn lần gõ sau dù tỷ lệ lệch đầu nốt vẫn hợp. Tăng độ phân giải không tự khắc phục chồng tiếng.",
+  "steps": [
+    {
+      "action": "Đọc Timebase trong Project Settings, không đổi PPQ. Chọn cặp ở vùng ổn định, ghi BPM và hiệu đầu nốt. Tính trước tỷ lệ và thời gian ở hai tốc độ.",
+      "check": "Có đơn vị, dấu và giá trị dự kiến cho mỗi bản.",
+      "undo": "Nếu dùng bảng MIDI tùy chọn, kiểm PPQ của tệp xuất và xem tempo có đang là mặc định hay không."
+    },
+    {
+      "action": "Ở tốc độ mới, giữ nguyên số tick trên A. Ở B tính ngược số tick cho cùng số ms, dịch đúng bè rồi ghi sai số làm tròn.",
+      "check": "Hai bản thử ở cùng tốc độ mới, chỉ khác cách giữ khoảng.",
+      "undo": "Nếu làm tròn ra cùng vị trí, ghi chưa phân biệt được và chọn cặp khác có chênh đọc được."
+    },
+    {
+      "action": "Nghe mỗi bản với đuôi gốc rồi thử rút riêng đuôi trong bản sao. Trả đuôi trước khi chốt thay đổi đầu cú.",
+      "check": "Biết tiếng dính do đầu hay đuôi nhiều hơn.",
+      "undo": "Kiểm có chế độ kéo giãn tự động nếu mẫu cũng đổi thời lượng."
+    }
+  ],
+  "checkpoint": "Vì sao đặt hai bản khác BPM cạnh nhau theo cùng số giây có thể làm bạn so nhầm câu?",
+  "compare": "So A và B cùng số ô tại tempo mới, cân mức. Nghe bản cũ riêng từ cùng điểm nhạc. Dừng ở phương án giữ được độ nhún qua câu sau hoặc ghi chưa có ưu thế.",
+  "vary": "Đổi hướng sang tempo chậm và kiểm liệu lựa chọn vừa rồi còn đúng.",
+  "problems": [
+    {
+      "sign": "Số ms trái với dự đoán",
+      "test": "So BPM, PPQ của đúng tệp và tìm lần đổi tempo trong khoảng.",
+      "remedy": "Chọn vùng ổn định rồi trừ hai thời điểm cùng gốc. Không coi BPM mặc định là xác nhận."
+    },
+    {
+      "sign": "Đầu nghe ổn nhưng cuối dính",
+      "test": "Tạm rút đuôi mà không dời cú.",
+      "remedy": "Xử lý thời lượng ở tốc độ mới trước khi thử lại hai vị trí đầu."
+    }
+  ],
+  "hints": [
+    "Bạn muốn giữ tỷ lệ hay thời gian thực?",
+    "Một nốt đen ở mỗi tốc độ dài bao nhiêu ms?",
+    "Đổi ms trở về tick để kiểm phép chia và phần dư."
+  ],
+  "assignment": "Đổi tốc độ cho câu riêng. So hai cách giữ độ lơi ở tốc độ đích, tính và kiểm một cặp có dấu. Chọn theo nhịp bước sau khi loại trừ đuôi tiếng.",
+  "output": "Lưu bản gốc, hai bản cùng tốc độ đích và bảng quy đổi. Ghi riêng số đọc và số dự đoán.",
+  "evidence": [
+    "BPM, PPQ và cặp mốc ở hai tốc độ",
+    "Tick, ms, phần làm tròn của A và B",
+    "Kiểm đuôi và lựa chọn"
+  ],
+  "marker": "Mốc nghe · cặp đổi rõ nhất và khoảng trước cú kế",
+  "measure": "keys",
+  "media": "optional",
+  "required": [],
+  "limit": "Số đo MIDI không cho thấy đầu âm phát ra thực tế. Công thức không chọn thay người nghe một độ lơi lý tưởng.",
+  "recheck": "Đo lại hiệu từ tệp xuất ở vùng ổn định rồi nghe khi tắt riêng tiếng có đuôi dài.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đổi tick và ms có điều kiện",
+      "levels": [
+        "Nhầm BPM với PPQ",
+        "Tính một chiều cho một tốc độ",
+        "Tính hai tốc độ, kiểm ngược và ghi sai số",
+        "Phát hiện chỗ không thể dùng một BPM và tách vùng đúng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tách độ lơi khỏi phần đuôi",
+      "levels": [
+        "Dời nốt đến khi hết dính",
+        "Thử rút đuôi một lần",
+        "So hai cách giữ khoảng với phép thử đuôi độc lập",
+        "Đổi nguồn và tempo, phát hiện lúc nên giữ đầu nguyên"
+      ]
+    }
+  ],
+  "recall": "Làm bản chậm hơn trên một câu mới. Đối chiếu hai cách giữ khoảng và ghi trường hợp làm tròn.",
+  "week": "Với dự án có hai vùng tempo, chọn cặp riêng trong từng vùng. Lập bảng cho cả hai và bảo vệ quyết định khi nghe qua ranh giới.",
+  "onward": "A03.09 dùng phép loại trừ này để xử lý hai bè kéo trái hướng.",
+  "source": "Image-Line, Project General Settings, Timebase. Phép tính dùng nốt đen làm đơn vị BPM.",
+  "review": "Kiểm đơn vị bằng cách tính ngược. Không dùng một con số chung để phán câu nào đúng nhịp.",
+  "version": 91
+}

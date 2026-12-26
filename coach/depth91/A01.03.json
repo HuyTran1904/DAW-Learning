@@ -1,0 +1,112 @@
+{
+  "id": "A01.03",
+  "problem": "Bạn muốn một câu đang ở màu thứ bỗng mở sáng hơn nhưng chưa muốn chuyển hẳn sang một nơi mới. Nốt nào có thể đổi trong nền mà vẫn giữ tâm và chữ chính?",
+  "input": "Một câu của bạn nghe rõ tâm, nền có bậc sáu của thang thứ tự nhiên và một bè giữa chỉnh riêng. Đánh dấu điểm về trước khi thử.",
+  "alternative": "Nếu chưa có bè giữa, tách một nốt đệm hiện có sang kênh khác, giữ nguyên thời điểm và độ dài. Dùng chuột trong Piano roll.",
+  "minutes": [
+    5,
+    15,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.01",
+      "why": "Giữ chức năng cần thiết của lead.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.01",
+      "why": "Phân biệt tâm và hợp âm thoáng qua.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Muốn thử màu Dorian trên nền thứ tự nhiên cùng chủ, thay đổi bậc sáu theo hướng nào? Có phải dời cả câu không?",
+  "explain": "Bậc sáu của Dorian cao hơn bậc sáu thứ tự nhiên một bán âm khi cùng chủ. Đích nghe thử là sự khác nhau của bậc này trong nền, giữ phần khác ổn định trước.",
+  "principles": [
+    "Mượn màu hay modal interchange dùng chất liệu của một điệu thức khác cùng âm chủ. Cùng chủ khác với dùng cùng bộ nốt nhưng đặt tâm nơi khác. Xác định âm được nghe như nơi trở về rồi mới gọi số bậc.",
+    "Một bậc thay đổi có thể làm đổi loại hợp âm nếu nó là thành phần xác định hợp âm đó. Khi bậc sáu của thang đang làm bậc ba của khối có gốc ở bậc bốn, nâng nó một bán âm có thể đổi khối thứ thành trưởng. Phải phân biệt số bậc trong thang với số bậc trong hợp âm."
+  ],
+  "example": "Một câu có bè trong giữ bậc sáu thấp. Thử bậc sáu cao hơn trên đúng một chỗ, giữ bass và lead. Nếu nghe thoáng hơn tại đó rồi vẫn muốn dừng ở chủ cũ, kiểm nốt trước sau và giữ lần đổi ngắn khi nó có ích.",
+  "exception": "Nếu lead đang ngân chính bậc sáu thấp thì thêm bản cao bên cạnh có thể gây cọ không mong muốn. Dùng mốc khác hoặc giữ nền cũ. Một dấu hóa riêng chưa xác định cả đoạn theo Dorian.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe câu từ trước điểm thử, dừng ở cuối và ngân âm chủ dự kiến. Trên Piano roll xác định bậc sáu từ âm ấy, kiểm vai của nó trong khối đang vang.",
+      "check": "Ghi được hai cách gọi theo thang và theo hợp âm.",
+      "undo": "Nếu không cảm thấy tâm ổn định, lùi sang câu trước hoặc chọn vùng có điểm về rõ hơn."
+    },
+    {
+      "action": "Tách pattern B, giữ nốt trầm và lead. Chọn đúng bậc sáu thấp của bè trong, nâng một bán âm rồi kiểm các bè khác có còn cùng nốt cũ không.",
+      "check": "Nghe được màu đổi trên cùng một khung, chỉ ra hai âm có thể va nhau.",
+      "undo": "Nếu có bản trùng, thử tắt riêng bản trùng để phân biệt màu mới với tiếng cọ do giữ cả hai."
+    },
+    {
+      "action": "Phát từ hợp âm trước qua phần sau, dừng ở cuối rồi thử ngân lại âm chủ. So bản giữ bậc cũ.",
+      "check": "Biết cách quay lại màu cũ và điều xảy ra với trọng âm lời.",
+      "undo": "Nếu cảm giác chuyển tâm ngoài ý, giới hạn thời gian mượn hoặc giữ một điểm tựa cũ qua đoạn thử."
+    }
+  ],
+  "checkpoint": "Khi đổi bậc sáu của thang, bạn đang thay gốc hay bậc ba của hợp âm tại mốc này? Lắng nghe bass trước khi trả lời.",
+  "compare": "Giữ mức và thời điểm đổi nền, so khi chỉ có bass với bè trong rồi trả lead. Dừng khi màu có vai trò và điểm về còn nghe đúng dự kiến.",
+  "vary": "Thử cùng bậc thay đổi ở một mốc khác trên nốt bass giữ, ghi nơi nào khiến chữ bị cọ lâu hơn.",
+  "problems": [
+    {
+      "sign": "Cứ nghĩ đổi màu là chuyển giọng",
+      "test": "Nghe tiếp đến điểm kết và thử ngân chủ cũ so với âm vừa nổi.",
+      "remedy": "Nếu chủ cũ vẫn ổn, mô tả đây là màu cục bộ và kiểm thêm một câu kế."
+    },
+    {
+      "sign": "Một chữ bỗng như lệch cao độ",
+      "test": "Tắt lần lượt bè đổi và các bản trùng, nghe riêng lead.",
+      "remedy": "Trả bậc cũ dưới chữ ấy hoặc dời màu sang khoảng đáp, kiểm lại lúc hai bè cùng ngân."
+    },
+    {
+      "sign": "Không nhận ra khác biệt",
+      "test": "Nghe riêng nốt thay với gốc hợp âm rồi thêm từng lớp.",
+      "remedy": "Nếu toàn bài không bộc lộ lợi ích, bỏ lần mượn và giữ nhận xét về cặp nghe riêng."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm từ âm chủ hay từ gốc hợp âm?",
+    "Cố định bass, nghe bậc thay đổi rồi thử ngân điểm về.",
+    "Đổi đúng một nốt ở bè trong bằng một bán âm, kiểm nốt trùng và trả lại ngay sau vùng thử."
+  ],
+  "assignment": "Thử một lần mượn màu cùng chủ dưới lead của bạn. Gọi tên bậc thay và vai trong khối, so hai phía của điểm mượn rồi bảo vệ hoặc rút lại thay đổi theo câu hát.",
+  "output": "Giữ bản trước và bản đổi trong project. Ghi âm chủ, vị trí bè đổi và mốc lời cần giữ.",
+  "evidence": [
+    "Âm chủ, bậc trong thang, vai trong hợp âm và hướng thay",
+    "Dấu nghe khi vào ra, tương tác với lead và quyết định"
+  ],
+  "marker": "Mốc nghe · khối trước, màu mượn và nơi trở lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Cùng cao độ có thể có nhiều cách giải thích. Một lần thay bậc sáu không đủ kết luận về điệu thức của toàn bài.",
+  "recheck": "Tắt hiển thị nốt, nghe gốc sau bản mượn và ngân điểm muốn về trước khi kiểm lại cách gọi bậc.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Hai hệ quy chiếu",
+      "levels": [
+        "Đếm từ nốt thấp nhất bất kỳ",
+        "Nhận một nốt đổi",
+        "Gọi đúng theo tâm và theo gốc khối",
+        "Giải thích được vì sao loại hợp âm đổi dù bass giữ"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Giữ tâm và lời",
+      "levels": [
+        "Chọn theo tên mode",
+        "Nghe màu khác",
+        "So hai phía, điểm về và chữ chịu tác động",
+        "Tìm ra âm cọ từ bè trùng và dời màu hợp lý"
+      ]
+    }
+  ],
+  "recall": "Giữ bass tại chỗ, thử một màu cùng chủ khi lead ngừng và khi trở lại. So ảnh hưởng đến điểm nghỉ và nêu bậc thay.",
+  "week": "Dùng câu có lớp đệm giữ một phiên bản của bậc cần đổi. Chọn một cách mượn khác hoặc bỏ lần mượn để bảo vệ chữ. Chứng minh khi nào hai phiên bản cùng vang là có chủ ý.",
+  "onward": "A01.04 giữ một cặp âm có lực dẫn trong khi thử đổi gốc thay vì chỉ đổi một bè trong.",
+  "source": "Music Theory for the 21st-Century Classroom về Mode Mixture và Equipping the Musical Ear về Dorian.",
+  "review": "Số bậc trong thang không đồng nghĩa thành phần cùng số trong hợp âm.",
+  "version": 91
+}

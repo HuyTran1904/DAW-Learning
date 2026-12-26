@@ -1,0 +1,107 @@
+{
+  "id": "P01.07",
+  "problem": "Đến phần sau, tai thấy không gian mở rộng. Bạn định mua một hiệu ứng, nhưng liệu chỉ cần đưa hai bè khác nhau sang hai bên?",
+  "input": "Hai đoạn có cùng vai dẫn, một bên nghe rộng hơn. Cần nghe stereo và có bản riêng để kiểm gộp. Chọn chất liệu tự làm cho phép thử.",
+  "alternative": "Đường một loa không cho xác nhận độ rộng. Có thể lập bảng dự đoán và thử đuôi còn nghe được ở mono, ghi rõ phần stereo chưa kiểm.",
+  "minutes": [
+    6,
+    15,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.07",
+      "why": "Gộp và trả lại stereo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P01.06",
+      "why": "So hai đoạn cùng vai sau cân mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu rộng do có hai bè hoạt động khác nhau ở hai phía, khi gộp lại bạn còn nghe hai cách phát âm riêng không?",
+  "explain": "Từ cảm giác rộng có thể đặt hai giả thuyết. Một là cách xếp các bè độc lập theo hướng. Hai là phần phản xạ hoặc đuôi khác nhau giữa hai bên. Mỗi cách gợi một dấu cần nghe khi câu chính dừng.",
+  "principles": [
+    "Với hai bè có điểm vào riêng, sau khi gộp chúng có thể vẫn giữ hai nhịp vào dù không còn vị trí. Với đuôi lan rộng, sau lần phát chính có thể còn một vùng âm tàn, nghe hẹp đi khi gộp.",
+    "Cả hai có thể cùng tồn tại hoặc cùng không đúng. So stereo và mono chỉ cho biết phần nào phụ thuộc khác biệt hai bên. Cần thêm phép thử tại khe nghỉ và thử trên vật liệu mình kiểm soát."
+  ],
+  "example": "Ở khe sau câu có một đuôi kéo dài, nhưng cũng nghe hai lần vào riêng trước khe. Gộp làm mất hướng, hai lần vào vẫn còn. Giữ cả hai giả thuyết rồi thử riêng việc đổi vị trí trên bè tự làm trước khi thêm xử lý.",
+  "exception": "Đuôi có thể nằm sẵn trong nguồn ghi âm. Nghe có đuôi chưa cho phép khẳng định dự án gốc dùng một plugin vang cụ thể.",
+  "steps": [
+    {
+      "action": "Ghi dự đoán cho hai cơ chế trước khi nghe lại. Trong Mixer của phiên thử gộp mono, theo cùng vai ở cả hai mốc, rồi trả stereo và nghe sát khe sau câu.",
+      "check": "Ghi cái còn sau gộp, cái chỉ thấy khi mở hai bên và điểm nào không phân biệt được.",
+      "undo": "Nếu lớn nhỏ chênh nhiều, cân theo mốc ổn định. Nếu thiếu khe, chọn chỗ khác có khoảng trống."
+    },
+    {
+      "action": "Đóng nguồn. Trong vòng tự làm lưu hai nhánh từ gốc, một chỉ đổi vị trí bè riêng, một chỉ đổi đuôi của xử lý sẵn có nếu có. So từng nhánh với gốc sau cân mức.",
+      "check": "Ghi nhánh nào tái hiện dấu ở khe và dấu khi gộp. Phân biệt điều đã thử với điều mới dự đoán.",
+      "undo": "Thiếu xử lý phù hợp thì chỉ thử vị trí và đánh dấu giả thuyết kia chưa kiểm. Không cần mua công cụ."
+    }
+  ],
+  "checkpoint": "Kết quả nào khiến bạn bớt tin một giả thuyết? Nếu cả hai cùng dự đoán như nhau, phép thử còn thiếu gì?",
+  "compare": "Giữ câu, mức gần nhau và vị trí nghe. So hướng khi stereo, số lần vào còn ở mono và phần tàn tại khe. Dừng ở chưa phân biệt nếu các dấu không tách được.",
+  "vary": "Đổi sang cảm giác gần. Đặt hai lý do như tiếng trực tiếp nổi hơn hoặc đuôi ngắn hơn, tự chọn phép thử tách chúng.",
+  "problems": [
+    {
+      "sign": "Cứ gộp là kết luận do hiệu ứng",
+      "test": "Nghe nhịp vào riêng và khe sau khi gộp. Thử đưa hai bè độc lập về giữa trên dự án riêng.",
+      "remedy": "Nếu chỉ vị trí cũng tái hiện được, giữ nó làm phương án cạnh tranh. Không gán tên thiết bị từ một dấu."
+    },
+    {
+      "sign": "Nghe mãi không thấy rộng khác",
+      "test": "Kiểm tuyến đã trả stereo, cân mức và xác nhận hai phần cùng nhiệm vụ.",
+      "remedy": "Nếu vẫn không phân biệt, ghi chưa có bằng chứng, đổi mốc. Không tăng quá mức hiệu ứng để buộc ra kết quả."
+    },
+    {
+      "sign": "Hai nhánh đều hợp lý",
+      "test": "So dự đoán tại một khe khác có ít lớp hơn và kiểm điều nào chỉ một nhánh làm được.",
+      "remedy": "Nếu vẫn trùng, chọn cách đủ dùng cho demo và giữ nguyên mức chưa chắc về bản gốc."
+    }
+  ],
+  "hints": [
+    "Điều gì còn khi tiếng dẫn vừa dừng?",
+    "Lập hai dự đoán riêng cho lúc gộp và cho khoảng sau câu.",
+    "Thử vị trí của hai bè trên nguồn riêng trước, trả gốc rồi thử đuôi nếu có. So dấu nào chỉ xuất hiện ở một nhánh."
+  ],
+  "assignment": "Đặt hai giải thích cho một thay đổi không gian, ghi dấu dự đoán có thể bác bỏ từng giải thích. Kiểm bằng nghe và một thử nghiệm trên nguồn của mình, nêu giới hạn kết luận.",
+  "output": "Bảng hai giả thuyết, dự đoán, quan sát, nhánh thử cá nhân và quyết định cho demo.",
+  "evidence": [
+    "Hai cơ chế, dấu hiệu dự đoán riêng và điều sẽ bác mỗi cơ chế",
+    "Mốc stereo, mono, khe sau câu và phép thử đã làm trên nguồn riêng"
+  ],
+  "marker": "Mốc nghe · khi tiếng trực tiếp nhường chỗ cho đuôi",
+  "media": "none",
+  "required": [],
+  "limit": "Mô phỏng được một dấu không chứng minh nguồn gốc dùng đúng cách đó. Thiếu stereo hoặc thiếu nguồn tách thì ghi rõ phép thử bị giới hạn.",
+  "recheck": "Trả lại vị trí và đuôi ban đầu, kiểm từng thay đổi riêng ở mốc thứ hai rồi khôi phục đường stereo.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Dự đoán phân biệt",
+      "levels": [
+        "Đoán tên plugin",
+        "Nêu hai khả năng",
+        "Có dấu riêng có thể bác từng khả năng",
+        "Đổi phép thử khi hai dự đoán trùng nhau"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm trên nguồn riêng",
+      "levels": [
+        "Suy từ bản tổng",
+        "Gộp thử một lần",
+        "Kiểm khe, gộp và một nhánh có đối chứng",
+        "Giữ kết luận mở khi cơ chế cùng tồn tại"
+      ]
+    }
+  ],
+  "recall": "Chọn chỗ nghe gần hơn. Tách giả thuyết về độ lớn khỏi độ dài đuôi và kiểm một dấu trên chất liệu riêng.",
+  "week": "Trong demo khác, thử tạo độ thoáng bằng cách bớt một lớp hoặc đổi vị trí. Ghi trước điều mong thấy khi gộp rồi chọn cách ít làm hại phần giữa.",
+  "onward": "Giữ nguyên tắc đã kiểm và bỏ chi tiết nhận diện của nguồn khi chuyển sang P01.08.",
+  "source": "Tự lập giả thuyết, kiểm Stereo separation và thử tách biến trên vật liệu của học viên.",
+  "review": "Gộp mất hướng xảy ra với nhiều cơ chế. Kiểm thêm khe sau câu, tự quyết khi nào chỉ đủ bằng chứng chọn cách làm.",
+  "version": 91
+}

@@ -1,0 +1,136 @@
+{
+  "id": "A01.10",
+  "problem": "Một nốt màu khiến phần đệm thú vị khi nghe riêng nhưng che mất chữ đầu câu. Bạn có thể giữ nét riêng khi đưa giọng về gần không?",
+  "input": "Một lead do bạn viết hoặc có quyền sử dụng. Đề Pop R&B hiện đại, hơi retro, sáng vừa, nhịp nhún Funk và nét Việt Nam hoặc Đông Á bạn có thể giải thích. Không saxophone.",
+  "alternative": "Không có mic thì giữ một bản giọng hợp lệ có sẵn hoặc dùng bè dẫn tự viết. Với bè nhạc cụ chỉ kiểm đường nét và đầu tiếng, ghi chưa kiểm độ rõ lời thật.",
+  "minutes": [
+    10,
+    40,
+    45
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.01",
+      "why": "Lập bản đồ nốt phải giữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.06",
+      "why": "Nghe khoảng cách giữa bè trên và lead.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.07",
+      "why": "Kiểm thân giọng và phụ âm.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "F05.07",
+      "why": "Thử gộp mono.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Khi gỡ bè trên, chữ rõ hơn vì hết cọ cao độ hay chỉ vì nền bớt to? Bạn cần nghe ở hai chỗ nào?",
+  "explain": "Nghe từ lúc căng đến khi dịu để theo chuyển động cao độ. Nghe riêng đầu chữ để kiểm thời điểm che. Giữ mức giọng, so thêm một lần chỉ giảm nền. Nếu cách này cũng đủ, không cần đổi hòa âm.",
+  "principles": [
+    "Nốt neo là cao độ hoặc chỗ nhấn giúp nhận ra câu. Tái hòa âm thay nền dưới cùng câu. Căng có hướng khi tai theo được một bè đến chỗ ổn định. Hai tiếng gần nhau có thể tạo chủ ý đẹp lúc nguyên âm ngân nhưng gây khó bắt chữ khi cùng bật ở phụ âm.",
+    "Giữ giọng gần có thể là giữ rõ đầu chữ và khoảng trống quanh giọng, không đồng nghĩa tăng âm lượng. Đổi thế đảo tức thay nốt nào nằm dưới cùng. Đổi khoảng cách phía trên có thể dọn chỗ mà không cần đổi bass.",
+    "Hãy mô tả nét địa phương bằng một lựa chọn có bối cảnh trong lối nhả chữ, nhấn hoặc đối đáp của chính bạn. Thử gỡ nó. Nếu chỉ còn tên preset, chưa giải thích được nó làm gì cho câu. Không dùng một nhạc cụ làm đại diện cho cả vùng."
+  ],
+  "example": "Giọng ngân qua điểm đổi nền, rồi bật phụ âm đầu câu mới. Nếu bè trên tiến sát giọng làm mất chữ, thử cho nó nghỉ đúng chỗ bật. So khi bè trở lại sau chữ. Nếu câu rõ hơn mà chuyển động căng vẫn nghe được trước đó, giữ khoảng nghỉ thay vì bỏ toàn bộ bè.",
+  "exception": "Khi bè trên là đường hồi đáp duy nhất trong khoảng nghỉ của lead, cắt quá sớm có thể làm mất câu trả lời. Thử đổi âm vực hoặc giữ nguyên nếu hai vai đã rõ.",
+  "steps": [
+    {
+      "action": "Khóa vị trí lead trong Playlist của bản sao. Đánh dấu chỗ nốt căng đi tới và chỗ cần hiểu đầu câu. Ghi tempo, mức và chuỗi trên giọng.",
+      "check": "Hai mốc chỉ ra được bằng tai khi tắt hình. Ghi nhận cả khoảng thở.",
+      "undo": "Nếu không tìm được mốc, nghe lead riêng rồi khôi phục nền trước khi viết."
+    },
+    {
+      "action": "Tự viết nền A và B trong hai phiên bản cùng chiều dài. Một hướng giữ chuyển động bè, hướng kia ưu tiên khoảng trống. Xuất cùng vùng, giữ lead và tempo.",
+      "check": "So từng mốc từ ngay trước khi bè vào. Nghe trong stereo rồi gộp mono, cân mức phát.",
+      "undo": "Nếu giọng khác giữa hai bản, trả lại cùng tệp và vị trí trước khi so."
+    },
+    {
+      "action": "Thử tắt lớp mang nét riêng trên bản sao, mô tả điều mất. Nộp cặp gốc rồi đọc yêu cầu mới. Ghi hai giả thuyết trước khi dựng C.",
+      "check": "Chỉ rõ điều C muốn đổi và một điều phải giữ, nghe lại hai mốc với bản tốt hơn trong A/B.",
+      "undo": "Nếu C chỉ lớn hơn, cân lại. Nếu vẫn mất chữ thì giữ A hoặc B và ghi chi phí thử C."
+    }
+  ],
+  "checkpoint": "Khi gỡ lớp bạn gọi là màu riêng, nhịp câu, sắc thái hay chỉ độ lớn thay đổi? Nếu chỉ nhỏ đi, cân lại và thử mô tả một dấu hiệu khác.",
+  "compare": "Cùng tệp lead và điểm vào, cùng tempo, mức nghe và vùng xuất. So mốc căng và mốc rõ chữ trước, sau đó nghe cả đoạn. Chốt khi giải thích được điểm được và mất, dù giữ A.",
+  "vary": "Thay vị trí bè đáp từ lúc giọng đang ngân sang khe nghỉ. So xem nét riêng còn qua được khi gộp mono.",
+  "problems": [
+    {
+      "sign": "Nốt căng nghe như sai",
+      "test": "Nghe đến sau chỗ đổi nền. Thử tắt riêng bè gần lead để kiểm hướng đi.",
+      "remedy": "Nếu mất hướng, thử giữ nốt neo và thay đường một bè. So chỗ đến thay vì chỉ nghe một hợp âm."
+    },
+    {
+      "sign": "Giọng lùi khi đệm vào",
+      "test": "Tắt lớp bật cùng phụ âm. Sau đó thử giữ lớp nhưng dời khoảng nghỉ.",
+      "remedy": "Nếu chữ trở lại, thử dọn đúng chỗ thay vì nâng toàn bộ giọng. Kiểm cả chữ kế."
+    },
+    {
+      "sign": "Không phân biệt hai nền",
+      "test": "Giữ lead, cân mức rồi thử gỡ một lớp khi nghe mono. Kiểm đã xuất hai Pattern riêng chưa.",
+      "remedy": "Nếu hai bản cùng tham chiếu một mẫu, tách bản và xuất lại. Nếu khác nhưng không nghe ổn định, ghi chưa phân biệt."
+    }
+  ],
+  "hints": [
+    "Nốt màu đang tạo hướng đi hay tranh đầu chữ?",
+    "Giữ mức lead, nghe cùng hai mốc khi chỉ tắt bè gần nhất.",
+    "Trên bản sao, để bè trên nghỉ ở phụ âm rồi trả lại sau chữ. So với đổi khoảng cách bè trước khi quyết định."
+  ],
+  "assignment": "Tự viết hai nền khác đường bè dưới cùng một lead theo đề đã cho. Giữ hai mốc để tự kiểm. Sau nộp xử lý phản hồi bằng phiên bản khác và bảo vệ lựa chọn cuối.",
+  "output": "Xuất A và B cùng vùng, giữ bản lead riêng. Ở lượt chính chỉ thêm C sau khi nộp A/B. Nếu thiếu giọng thật, ghi rõ giới hạn.",
+  "evidence": [
+    "Cách giữ cùng lead và tempo, hai lựa chọn tạo màu và kết quả gỡ lớp",
+    "Điểm đến của nốt căng, độ rõ đầu câu khi cân mức và gộp mono"
+  ],
+  "marker": "Hai mốc · chỗ nốt căng và chỗ cần rõ lời",
+  "required": [
+    "A",
+    "B"
+  ],
+  "media": "revision",
+  "limit": "Dấu nhận diện và thời lượng chỉ giúp kiểm tệp. Sổ không xác minh cùng lead, bản sắc vùng miền hoặc lời có nghe rõ.",
+  "recheck": "Nghe lại đầu chữ ở mốc thứ hai sau khi cân mức. Nếu bỏ lớp làm rõ chữ, kiểm mốc căng thứ nhất còn đủ hướng đi không.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Giữ nét riêng dưới lead",
+      "levels": [
+        "Chọn theo nhãn tiếng",
+        "Chỉ ra một nét khác",
+        "So hai hướng dẫn bè và thử bỏ lớp theo brief",
+        "Thích ứng với lead khác và giải thích lựa chọn giữ hoặc bỏ"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Căng và rõ",
+      "levels": [
+        "Không có mốc",
+        "Nhận ra khi solo",
+        "Chỉ ra điểm đến và chỗ tranh giọng ở hai mốc",
+        "Kiểm lại trên đoạn dày và phát hiện đổi nghĩa khi về mono"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Sửa có giới hạn",
+      "levels": [
+        "Chỉ đổi mức",
+        "Thử một bản sau góp ý",
+        "So hai giả thuyết và ghi chi phí của C hoặc quyết định quay lại",
+        "Đổi ràng buộc nhưng vẫn giữ nhận diện câu"
+      ]
+    }
+  ],
+  "recall": "Giữ lead mới có nhiều khoảng thở, tạo hai nền đối lập về khoảng cách bè. Thử xóa một dấu hiệu nhận diện và tự chọn bản ít tổn thất.",
+  "week": "Một câu mới có phụ âm dày nhưng chỉ được dùng một bè phụ và một nền liên tục. Tạo hai cách giữ màu mà vẫn nghe được chữ cuối ở mono.",
+  "onward": "Giữ bản đồ hai mốc để kiểm vùng hát khi thử chuyển giọng ở A02.",
+  "source": "Đề thực hành tự biên soạn A01.10, không kèm tác phẩm. Đối chiếu theo chức năng Playlist và Mixer trong FL Studio.",
+  "review": "Tăng mức dễ bị nhầm với gần giọng. Giữ cùng lead, đổi riêng nhịp vào và nghe hai mốc. Quyết định giữ căng hay dọn chỗ có cả hai hướng.",
+  "version": 91
+}

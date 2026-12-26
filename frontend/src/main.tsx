@@ -1,0 +1,15 @@
+import { createRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { App } from "./App";
+import { http } from "./http";
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
+import "./style.css";
+import "./night.css";
+import "./glow.css";
+import "./design10.css";
+import { trackMedia } from "./playbackFocus";
+trackMedia();
+const router=createBrowserRouter([{path:"*",element:<App store={http} label="2.2 · Thư viện cục bộ" />}]);
+createRoot(document.getElementById("root")!).render(<RouterProvider router={router}/>);

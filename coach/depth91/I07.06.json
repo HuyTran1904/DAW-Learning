@@ -1,0 +1,118 @@
+{
+  "id": "I07.06",
+  "problem": "Bạn còn một lượt sửa và xuất. Có ba ghi chú gồm giọng chìm, đuôi bị cụt và một tiếng gõ lạ khi nghe riêng. Cần biết việc nào đáng dùng lượt cuối.",
+  "input": "Bản trọn, mô tả người nghe cần theo được gì, ba ghi chú có mốc và thời gian còn lại do bạn đặt.",
+  "alternative": "Chưa có ba lỗi thì chọn cả chỗ đang nghi ngờ hoặc đang ổn cần bảo vệ. Không cần tạo lỗi cho đủ danh sách.",
+  "minutes": [
+    4,
+    10,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.04",
+      "why": "Xác định mốc và độ chắc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.05",
+      "why": "Phân biệt nguyên nhân có thể kiểm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.01",
+      "why": "Tìm lỗi đường chung.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Lỗi chỉ xảy ra một lần có luôn xếp sau lỗi lặp nhiều lần không?",
+  "explain": "Một lần cụt chữ mang ý chính hay mất đuôi cần giao có thể làm bản giao không dùng được. Phải xét nhiệm vụ trước số lần.",
+  "principles": [
+    "Ưu tiên dựa trên tác hại đối với mục tiêu, độ chắc và quan hệ phụ thuộc. Một đường nhóm phát đôi có thể gây nhiều nhận xét về mức. Sửa đường đó trước rồi đánh giá lại các nhận xét liên quan.",
+    "Tách việc phải kiểm trước khi bàn giao với việc tinh chỉnh thẩm mỹ. Dành thời gian nghe lại bản xuất. Khi một can thiệp quá rộng để kiểm trong giờ còn lại, cân nhắc trở về một phiên đã ổn định."
+  ],
+  "example": "Người nghe phải hiểu câu kết. Đuôi tệp bị cắt giữa từ cuối, giọng hơi lùi ở một bè đáp và tiếng gõ chỉ có khi solo. Kiểm vùng xuất trước, mở lại đuôi và nghe toàn câu. Hoãn hai mục kia với điều kiện xem lại khi có lượt mới.",
+  "exception": "Nếu chính một kênh sai đích khiến giọng mất ở ba đoạn, chỉnh riêng vùng xuất không cứu được mục tiêu. Cần kiểm sơ đồ trước khi xếp các lỗi mức riêng lẻ.",
+  "steps": [
+    {
+      "action": "Nghe toàn tệp không dừng. Với từng dấu ghi điều mất khi nghe trong bài, số vùng bị và liệu có lặp được.",
+      "check": "Phân biệt một lỗi có thể chỉ ra với sở thích khi nghe riêng.",
+      "undo": "Nếu không nhận lại được dấu, ghi điều kiện thử khác và hạ mức chắc, không xóa dấu gốc."
+    },
+    {
+      "action": "Trong bản sao truy quan hệ giữa ba ghi chú và đường ra. Chọn một việc, ghi ảnh hưởng mong đợi và hai điều hoãn kèm lý do.",
+      "check": "Có thứ tự, tiêu chí dừng và mốc kiểm sau thay đổi.",
+      "undo": "Nếu hai việc phụ thuộc cùng một lỗi, kiểm lỗi gốc rồi xếp lại thay vì sửa từng triệu chứng."
+    },
+    {
+      "action": "Làm một thay đổi có thể quay về. Mở bản xuất, nghe vùng ưu tiên và một vùng ngoài dự kiến rồi so hạn còn lại.",
+      "check": "Đã dành đủ thời gian kiểm hoặc quyết định quay về phiên đã kiểm.",
+      "undo": "Nếu chưa kịp xác minh, không gọi bản mới là bản chốt. Đánh dấu chưa đủ điều kiện giao nếu cả bản cũ cũng lỗi."
+    }
+  ],
+  "checkpoint": "Nếu lỗi ưu tiên được sửa, ghi chú nào có thể tự mất và ghi chú nào chắc chắn vẫn cần kiểm?",
+  "compare": "So bản trước sau đúng nhiệm vụ giao và mức nghe. Dừng khi mục bắt buộc đạt và hai việc hoãn không cản giao, hoặc ghi lý do chưa giao được.",
+  "vary": "Thay yêu cầu từ nghe bản nháp để duyệt lời sang giao tệp có đuôi liền mạch. Xếp lại ba dấu và giải thích thứ tự mới.",
+  "problems": [
+    {
+      "sign": "Mải sửa tiếng gõ solo",
+      "test": "Trả cả bài, nghe từ trước mốc và thử nhắc mục tiêu.",
+      "remedy": "Nếu không ảnh hưởng điều cần theo, hoãn và ghi nơi sẽ kiểm khi có thời gian."
+    },
+    {
+      "sign": "Sửa một chỗ sinh thêm hai lỗi",
+      "test": "So trước sau tại các nhánh đi qua cùng bus.",
+      "remedy": "Hoàn tác thay đổi rộng, tìm một sửa cục bộ có thể kiểm đủ hoặc giữ phiên ổn định."
+    },
+    {
+      "sign": "Không nhận ra lợi ích sau sửa",
+      "test": "Đảo thứ tự ở mốc đã ghi rồi nghe đoạn ngoài vùng.",
+      "remedy": "Nếu lợi ích chưa rõ và có rủi ro, giữ gốc và nêu điều cần xác minh thêm."
+    }
+  ],
+  "hints": [
+    "Điều gì làm tệp không dùng được?",
+    "Nghe cả ba dấu ở ngữ cảnh giao, xem hai dấu có chung đường không.",
+    "Dành trước thời gian mở lại tệp, chọn một sửa có thể hoàn tác cùng hai mốc kiểm."
+  ],
+  "assignment": "Xếp ba ghi chú có thật theo nhiệm vụ của bản. Dùng đúng một lượt sửa hoặc bảo vệ việc không sửa, giải thích hai việc hoãn và xác nhận tệp nào có thể dùng.",
+  "output": "Lưu hàng đợi ba mục, tên phiên và phiếu kiểm bản mở lại. Nếu chưa giao được, ghi rõ lý do.",
+  "evidence": [
+    "Ba dấu, mức chắc và quan hệ giữa chúng",
+    "Một ưu tiên, hai việc hoãn và điều kiện xem lại",
+    "Tệp đã kiểm, thời gian còn và quyết định"
+  ],
+  "marker": "Mốc kiểm · vị trí ưu tiên và một vùng cần bảo vệ sau khi xuất",
+  "media": "none",
+  "required": [],
+  "limit": "Danh sách tự xếp phản ánh mục tiêu và thời gian hiện có. Chưa có phản hồi người nhận thì không thay họ kết luận đạt.",
+  "recheck": "Đọc lại yêu cầu khi chưa xem thứ tự cũ, nghe bản mở lại và tìm một thay đổi điều kiện có thể đảo ưu tiên.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Ưu tiên theo hệ quả",
+      "levels": [
+        "Theo ý thích tức thời",
+        "Liệt kê ba dấu",
+        "Chọn một và bảo vệ hai việc hoãn theo nhiệm vụ",
+        "Xếp lại khi phát hiện phụ thuộc chung"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Khép lượt sửa",
+      "levels": [
+        "Chỉ kiểm trong project",
+        "Có tệp xuất",
+        "Mở lại đúng bản và kiểm ngoài vùng",
+        "Biết quay về hoặc dừng giao khi chưa đủ bằng chứng"
+      ]
+    }
+  ],
+  "recall": "Trong thời gian chỉ còn một lần xuất, đặt ưu tiên giữa một mốc chỉ nghe riêng, một lỗi lặp và một đuôi cần kiểm. Dùng ghi chú thật, thay dấu không có bằng vùng cần bảo vệ.",
+  "week": "Đổi yêu cầu từ duyệt ý tưởng sang giao bản dùng ngay. Xếp lại ba việc trên cùng bài, kiểm một can thiệp ảnh hưởng đường chung và nêu điều kiện phải hoãn giao.",
+  "onward": "I07.07 dành hai vùng đối chứng cho tác dụng phụ của việc vừa chọn.",
+  "source": "Phiếu ưu tiên, trạng thái đường chung và bản xuất đã mở lại.",
+  "review": "Không khuyến khích bịa lỗi hoặc hy sinh kiểm bản cuối để sửa thêm.",
+  "version": 91
+}

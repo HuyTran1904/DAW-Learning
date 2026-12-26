@@ -1,0 +1,116 @@
+{
+  "id": "R03.08",
+  "problem": "Điệp khúc mới rõ hơn, nhưng khi bật cả bài thì tiếng đàn ở phiên khúc cũng khô đi. Một thay đổi trên kênh nhận chung đã lan xa tới đâu?",
+  "input": "Bản gốc có ít nhất hai nguồn đi qua cùng một hiệu ứng, điểm cần sửa ở giữa và một đuôi nghe được sau đó.",
+  "alternative": "Nếu chưa có đường gửi, thử trên mức kênh chung của hai đoạn. Ghi lỗi cố ý trên bản sao, giữ nguyên dự án nguồn.",
+  "minutes": [
+    4,
+    14,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "I06.10",
+      "why": "Kiểm không gian trong toàn bản.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.04",
+      "why": "Trả riêng thao tác gây lệch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.08",
+      "why": "Xác định ranh giới được sửa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chỉ kéo mức kênh nhận khi phát vòng điệp khúc có tự giới hạn tác dụng vào vùng đang lặp không?",
+  "explain": "Vùng lặp giới hạn phần bạn đang nghe. Một điều khiển tĩnh vẫn tác động mọi tín hiệu đi qua nó. Đuôi xử lý còn có thể đi qua cả mốc kết của automation.",
+  "principles": [
+    "Đặt ba mốc trước, trong và sau vùng. Mốc trong cần nghe ra lợi ích. Hai mốc canh cần bảo vệ đặc tính cụ thể như nét đuôi hoặc độ gần.",
+    "Đổi mức gửi từ một nguồn khác với hạ đầu ra chung. Một bên thay lượng tín hiệu mới đi vào, bên kia có thể cắt cả phần vang đang ngân."
+  ],
+  "example": "Trong ca thử, giảm vang trên đường nhận làm lời rõ nhưng đuôi đàn trước đó cũng mất. Trả mức chung rồi giảm gửi riêng giọng ở chỗ dày. Nghe qua ranh giới thấy đuôi đàn trở lại. Nếu câu sau còn khô, kiểm điểm trả automation.",
+  "exception": "Một thay đổi có chủ ý xuyên toàn bài cần tiêu chí toàn bài. Đừng tự trả phần lan nếu đề thực sự yêu cầu cùng một màu mới cho mọi đoạn.",
+  "steps": [
+    {
+      "action": "Xuất A gốc. Trên bản sao giảm đầu ra chung khi nghe vòng. Thoát vòng và đi qua ba marker trong Playlist. Ghi lỗi tìm được, kể cả nếu chủ động đặt.",
+      "check": "Biết nguồn nào ban đầu không định sửa đã khác và ở mốc nào.",
+      "undo": "Nếu không nghe khác, solo nguồn còn lại với đường nhận rồi thử vùng nó thật sự có gửi."
+    },
+    {
+      "action": "Trả mức chung. Tạo automation cho mức gửi của đúng nguồn trên bản thử, đặt giá trị trước và sau trở lại mức cũ. Phát từ trước mốc đầu qua đuôi.",
+      "check": "Mốc trong đạt mục tiêu, hai mốc ngoài được so với A ở stereo và mono.",
+      "undo": "Nếu vẫn lệch, dò tuyến song song, kiểm đuôi còn ngân và giá trị khởi đầu."
+    },
+    {
+      "action": "Xuất B cùng vùng, đóng mở lại dự án và nhập hai tệp vào phiên trống.",
+      "check": "Dấu sửa còn sau khi mở và điểm kết không bị cắt.",
+      "undo": "Nếu kết quả khác khi phát từ giữa, phát lại từ trước phần đuôi phát sinh và kiểm trạng thái ban đầu."
+    }
+  ],
+  "checkpoint": "Vì sao nghe từ ngay sau mốc sửa có thể bỏ qua một phần đuôi đi từ trước tới?",
+  "compare": "Cân theo phần không đổi, so ba mốc trên file và lúc chạy trong dự án. Ghi riêng lợi ích, lỗi đã cứu và điểm còn nghi ngờ.",
+  "vary": "Thay nguồn mục tiêu bằng lớp gõ ngắn, thử mức gửi trở về muộn hơn rồi xác định lúc ảnh hưởng câu khác.",
+  "problems": [
+    {
+      "sign": "Vẫn đổi ở đoạn trước",
+      "test": "Kiểm mức kênh chung và điểm đầu của đường tự động lúc phát từ đầu.",
+      "remedy": "Trả giá trị ban đầu, tách đúng nguồn và nghe lại từ mốc đầu tiên."
+    },
+    {
+      "sign": "Chỉ phần đuôi bị cụt",
+      "test": "So đuôi trong Song và đuôi bản xuất rồi nghe riêng kênh nhận.",
+      "remedy": "Nếu file thiếu, sửa vùng xuất. Nếu cả hai hụt, kiểm việc hạ đầu ra khi đuôi đang ngân."
+    }
+  ],
+  "hints": [
+    "Mốc nào bắt buộc không đổi?",
+    "Có bao nhiêu nguồn qua nút vừa vặn?",
+    "Trả kênh nhận và thử chỉ thay tín hiệu mới đi vào từ một nguồn."
+  ],
+  "assignment": "Tìm và sửa một tác dụng phụ ngoài điệp khúc trên bản sao. Chứng minh lợi ích trong đoạn và kiểm hai mốc ngoài sau khi mở lại. Ghi rõ khi tự tạo lỗi.",
+  "output": "Nộp WAV gốc A và bản đã khoanh sửa B cùng vùng ba mốc. Lưu nhánh lỗi để kiểm lại nguyên nhân.",
+  "evidence": [
+    "Nguồn và thao tác gây lan",
+    "Ba mốc trước, trong, sau ở stereo và mono",
+    "Cách khoanh sửa, mở lại và kết quả trên tệp"
+  ],
+  "marker": "Mốc nghe · ba vị trí và ranh giới đuôi cần bảo vệ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ba mốc chỉ kiểm ba vùng đã chọn. Chúng chưa bảo đảm phần khác của bài không thay đổi.",
+  "recheck": "Mở lại bản đã lưu, phát từ trước tín hiệu gây đuôi rồi chuyển từng tệp ở cùng mốc canh.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Chặn tác động lan",
+      "levels": [
+        "Chỉ nghe vùng đang sửa",
+        "Phát hiện mốc ngoài đổi",
+        "Cô lập nguồn hoặc điều khiển, trả đúng quan hệ",
+        "Tìm lỗi vượt ranh giới do bộ xử lý còn giữ tín hiệu"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Kiểm sau khi mở",
+      "levels": [
+        "Chỉ nghe trong phiên",
+        "Đã xuất chưa nhập",
+        "Đủ ba mốc, hai chế độ và kiểm lại sau mở",
+        "Phân biệt lỗi xuất với trạng thái bắt đầu phát"
+      ]
+    }
+  ],
+  "recall": "Thử đổi mức một lớp đi qua nhóm chung. Tìm sai lệch ở đoạn mở, sửa trên bản riêng rồi kiểm ba điểm khi nhập WAV.",
+  "week": "Chỉnh đường vang dùng chung trong bài khác. Đặt mốc canh ở đoạn không giọng và cuối bài, kiểm cả khi chạy lại từ đầu.",
+  "onward": "R03.09 dùng tác dụng phụ vừa đo được để giải thích vì sao chưa áp dụng toàn bộ góp ý.",
+  "source": "Dự án cá nhân và nhánh lỗi có nhãn. Không thay thiết lập hệ thống hoặc bản nguồn để tạo lỗi.",
+  "review": "So sánh gốc với bản sau cứu, lưu nhánh lỗi riêng để tránh nhầm cải thiện trong vùng với an toàn toàn bài.",
+  "version": 91
+}

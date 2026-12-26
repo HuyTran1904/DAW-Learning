@@ -1,0 +1,36 @@
+{
+  "3090": {
+    "source": null,
+    "date": null,
+    "usd_hour": null,
+    "vnd_usd": null,
+    "tokens_per_second": null,
+    "speed_source": null,
+    "disk_gib": null,
+    "setup": null,
+    "download": null,
+    "evaluation": null,
+    "save": null,
+    "upload": null,
+    "storage_vnd": null,
+    "payment_vnd": null,
+    "transfer_vnd": null
+  },
+  "4090": {
+    "source": null,
+    "date": null,
+    "usd_hour": null,
+    "vnd_usd": null,
+    "tokens_per_second": null,
+    "speed_source": null,
+    "disk_gib": null,
+    "setup": null,
+    "download": null,
+    "evaluation": null,
+    "save": null,
+    "upload": null,
+    "storage_vnd": null,
+    "payment_vnd": null,
+    "transfer_vnd": null
+  }
+}

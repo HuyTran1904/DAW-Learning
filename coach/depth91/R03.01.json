@@ -1,0 +1,111 @@
+{
+  "id": "R03.01",
+  "problem": "Điệp khúc “chưa đủ mở”. Bạn thử trải nền ra hai phía mà nghe từ đầu bài vẫn thấy chật. Có thể vấn đề nằm ở câu ngay trước đó không?",
+  "input": "Một đoạn của bạn đi từ phiên khúc qua điệp khúc, có lead, hai lớp nền tách riêng và một bản gốc lưu được.",
+  "alternative": "Nếu chỉ làm với tiếng đơn kênh, tách hai vai khác nhau rồi đặt trái phải vừa phải trong Mixer. Không cần mua công cụ mở rộng. Dùng tổng mono để thử lại.",
+  "minutes": [
+    4,
+    11,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A06.06",
+      "why": "So phần giữa và hai bên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.07",
+      "why": "Dọn đường trước đỉnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.01",
+      "why": "Tách lời gốc khỏi giả định.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ nghe điệp khúc thì hai giả thuyết về độ rộng và về bước chuyển có còn phân biệt được không?",
+  "explain": "Độ rộng là cách tiếng phân bố ngang ở một thời điểm. Độ tương phản cần hai thời điểm để so. Một đoạn đã rộng vẫn có thể đến mà không tạo cảm giác đổi cảnh.",
+  "principles": [
+    "Đặt hai mốc, một nằm hẳn trong điệp khúc và một bắc qua ranh giới. Hỏi cách sửa nào còn nghe ra khi cắt bỏ phần dẫn.",
+    "Gộp kênh có thể làm yếu dấu vị trí. Nếu tác dụng còn trong mono, hãy tìm dấu về mật độ, âm vực hoặc mức trước khi kết luận."
+  ],
+  "example": "Nghe riêng đoạn lớn, người phối thấy nền A chia hai phía rõ hơn. Nghe từ trước mốc chuyển, B tạo cú mở dù điệp khúc không thay đổi. Nếu đề cần cảm giác tới đích khi nghe liền bài, B đáng thử với người đưa góp ý.",
+  "exception": "Nếu phần này được phát riêng không có câu trước, mọi thay đổi chỉ ở phần dẫn đều vắng mặt. Phải kiểm lại mục đích dùng.",
+  "steps": [
+    {
+      "action": "Lưu gốc. Đánh dấu ranh giới và một câu sau trên Playlist. Ở nhánh A chỉ đổi vị trí hai vai nền khác nhau trong Mixer tại điệp khúc, giữ lead và tempo.",
+      "check": "Nghe thay đổi khi vào thẳng đoạn sau, kiểm câu trước không bị đổi.",
+      "undo": "Nếu chỉnh cả đường chung, tạo tuyến riêng cho đoạn hoặc giới hạn thay đổi bằng automation."
+    },
+    {
+      "action": "Mở lại gốc tạo B, giữ điệp khúc cũ và rút một lớp trước ranh giới. Nghe từ hai mốc, sau đó kiểm tổng mono.",
+      "check": "B có thể khác khi nghe qua ranh giới dù đoạn sau riêng lẻ như gốc.",
+      "undo": "Nếu đoạn sau cũng đổi, kiểm đuôi vang và xử lý chung chưa kịp hồi."
+    }
+  ],
+  "checkpoint": "Bản nào còn hiệu quả khi người nghe bắt đầu sau ranh giới, và điều đó ủng hộ cách hiểu nào?",
+  "compare": "Xuất hai bản cùng vùng gồm câu trước. Cân theo mốc lead chung, đổi thứ tự nghe. So từng bản với gốc tại cả hai cửa sổ và kiểm mono.",
+  "vary": "Thay việc trải hai bên bằng đổi âm vực một vai. Tìm dấu nào còn trong mono mà không tăng độ lớn.",
+  "problems": [
+    {
+      "sign": "Mở rộng xong hụt ở mono",
+      "test": "Tắt hiệu ứng tạo biên, so từng nguồn độc lập rồi nghe tổng.",
+      "remedy": "Trả thông tin chính về giữa và thử tạo tương phản bằng phân vai hoặc âm vực."
+    },
+    {
+      "sign": "Cả hai bản vẫn như nhau",
+      "test": "Nghe riêng câu trước và rà đúng nguồn vừa sửa.",
+      "remedy": "Nếu dấu đã có nhưng không đổi cảm giác, ghi chưa phân biệt và hỏi người nghe đang nói về mốc nào."
+    }
+  ],
+  "hints": [
+    "Bạn nghe từ đâu?",
+    "Nếu không có phần dẫn thì điều gì còn lại?",
+    "Thử bấm phát ngay sau ranh giới rồi lùi về trước một câu."
+  ],
+  "assignment": "Giải nghĩa “chưa đủ mở” trên một đoạn khác. Thử một hướng về vị trí và một hướng về tương phản từ cùng gốc, giữ lead và tempo. Chọn mốc phân biệt cùng câu cần hỏi lại.",
+  "output": "Cặp WAV cùng vùng qua ranh giới, ghi hai giả thuyết và phép đối chiếu với gốc.",
+  "evidence": [
+    "Lời góp ý mô phỏng và hai dự đoán",
+    "Kết quả nghe thẳng, nghe liền và mono",
+    "Cách hiểu tạm và chi tiết cần hỏi"
+  ],
+  "marker": "Mốc nghe · ranh giới và vị trí vào thẳng đoạn sau",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "So sánh chỉ kiểm được cách hiểu khả dĩ. Chưa biết điều người phản hồi thực sự mong muốn.",
+  "recheck": "Giấu tên, đổi cửa sổ phát trước khi nhìn lại hai dự đoán.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Phân biệt rộng với mở cảnh",
+      "levels": [
+        "Chỉ tên hiệu ứng",
+        "Nêu hai khả năng",
+        "Hai mốc kiểm được tác dụng khác nhau",
+        "Phát hiện trường hợp mono hoặc phát riêng làm đổi lựa chọn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Câu hỏi dựa trên bằng chứng",
+      "levels": [
+        "Khẳng định đã hiểu",
+        "Có hỏi nhưng thiếu dấu",
+        "Dẫn ra hai hệ quả cùng phần chưa biết",
+        "Chuyển tính từ khác thành phép nghe có thể bác bỏ"
+      ]
+    }
+  ],
+  "recall": "Nhận đề đoạn sau thiếu lớn dù mức không đổi. Thử hai hướng và nghe từ giữa đoạn rồi qua điểm nối.",
+  "week": "Đề kết bài “chưa bay”. Tự định nghĩa hai cách hiểu về không gian và chuyển cảnh, kiểm bằng cặp cùng vùng trên bài khác.",
+  "onward": "R03.02 tập hỏi về đúng khoảnh khắc mà không buộc người nghe chọn giải pháp của bạn.",
+  "source": "Đề mô phỏng và nguồn cá nhân. Ghi môi trường nghe, không hứa tác dụng trên hệ khác.",
+  "review": "Phân biệt tác động cục bộ với quan hệ giữa hai đoạn qua vị trí bắt đầu nghe.",
+  "version": 91
+}

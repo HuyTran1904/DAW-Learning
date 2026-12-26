@@ -1,0 +1,112 @@
+{
+  "id": "P03.07",
+  "problem": "Tai nghe cho bạn theo được đường bass, loa nhỏ chỉ còn kick. Nên đổi tiếng bass hay dọn khoảng trong phần đệm?",
+  "input": "Một đoạn có bass riêng, mốc rõ và mốc khuất, một tiếng khác có phần trên rõ hơn. Dùng loa nhỏ và tai nghe khi có.",
+  "alternative": "Nếu thiếu loa, lọc bớt vùng thấp trên một đường nghe thử riêng rồi trả về gốc. Ghi rõ đây chỉ là mô phỏng, không xuất qua đường lọc.",
+  "minutes": [
+    5,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.02",
+      "why": "So đường nốt ở hai vùng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.05",
+      "why": "Giữ cân bằng khi nghe nhỏ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tắt đệm trên loa nhỏ và đường bass lập tức hiện lại, giả thuyết nào cần kiểm trước khi tăng trầm?",
+  "explain": "Cần kiểm che lấp bởi lớp khác. Nếu ngay khi đứng riêng cũng khó nhận ra, xem tiếng bass có đủ thành phần phát được trên đường nghe đó không.",
+  "principles": [
+    "Một loa có thể tái tạo yếu phần rất thấp. Các họa âm ở phía trên vẫn có thể gợi cao độ và nhịp của tiếng trầm. Tăng phần loa khó phát có thể ăn hết dự phòng mà không tăng độ rõ.",
+    "Đổi sang tiếng có cạnh rõ có thể giúp gõ đúng thời gian nhưng chưa chắc nghe đúng đường cao độ. Thử gõ nhịp và ngân hướng nốt riêng."
+  ],
+  "example": "Trên loa nhỏ bạn gõ được nhưng không ngân được. Tắt đệm, hướng nốt trở lại. Hạ riêng bè đệm đang tranh chỗ giúp trên loa và vẫn giữ độ tròn trên tai nghe, trong khi thay tiếng làm đầu bass lấn giọng. Giữ hướng hạ đệm.",
+  "exception": "Một lớp trầm chỉ làm nền lực có thể không cần đọc thành giai điệu trên mọi loa. Xác định trước điều cần giữ ít nhất.",
+  "steps": [
+    {
+      "action": "Trong Mixer so riêng bass với toàn bài ở mốc rõ và mốc yếu trên từng đường nghe. Gõ rồi ngân hướng nốt, không nhìn lưới.",
+      "check": "Ghi bạn mất nhịp, cao độ hay cả hai và thiết bị nào gặp.",
+      "undo": "Nếu hai đường khác độ lớn quá nhiều, cân bằng một tiếng giữa quen thuộc rồi nghe lại."
+    },
+    {
+      "action": "Giữ nốt, thử A đổi nguồn tròn sang tiếng có cạnh rõ. Trở về gốc, B chỉ hạ lớp đệm nghi lấn. So từng nhánh với gốc ở mức gần nhau.",
+      "check": "Kiểm đầu kick, đường bass và lời ở cả mốc tốt. Nêu dấu bác bỏ từng giả thuyết.",
+      "undo": "Nếu nguồn B vẫn khác A do dùng chung kênh, tách bản lưu và xác nhận đúng nguồn trước khi nghe."
+    },
+    {
+      "action": "Tắt bộ lọc thử nếu dùng. Mở lại bản chọn ở đường nghe thường, kiểm tổng và đoạn đông.",
+      "check": "Giữ được dấu quan trọng mà chưa gây lấn ở thiết bị ban đầu.",
+      "undo": "Nếu phải đổi mức cả bài để thích bản mới, cân mức so và thử lại."
+    }
+  ],
+  "checkpoint": "Khi tách bass, vấn đề còn không? Nếu chỉ cải thiện phần gõ, bạn có còn nói cao độ rõ hơn không?",
+  "compare": "Giữ cùng hai mốc và âm lượng dễ chịu. Đảo thứ tự hai cách, ưu tiên dấu bạn đã chọn trước khi thử.",
+  "vary": "Thử lớp đáp ở quãng cao từ chất liệu riêng rồi rút nó để xác định có đang làm thay toàn bộ công việc của bass.",
+  "problems": [
+    {
+      "sign": "Nghe được đầu mà không nghe nốt",
+      "test": "Tắt kick, ngân theo phần thân thay vì phần bật.",
+      "remedy": "Chọn tiếng có họa âm duy trì, kiểm lại cùng lời và phần trầm gốc."
+    },
+    {
+      "sign": "Chỉ yếu khi có đệm",
+      "test": "Thử tắt từng bè giữa, giữ mức bass.",
+      "remedy": "Hạ hoặc đổi khoảng đặt đúng bè gây che rồi so cả hai hệ."
+    },
+    {
+      "sign": "Trên loa thật khác hẳn lúc lọc",
+      "test": "Xác nhận đường lọc đã tắt, nghe ở vị trí khác với cùng tệp.",
+      "remedy": "Ưu tiên kết quả thiết bị thật cho kết luận về loa đó. Giữ ghi chú mô phỏng riêng."
+    }
+  ],
+  "hints": [
+    "Bạn còn ngân được nốt hay chỉ gõ được đầu?",
+    "Nghe solo và ghép trên cùng đường trước khi đổi loa.",
+    "Từ gốc thử tiếng nhiều cạnh, trả lại rồi hạ riêng bè cạnh tranh, kiểm mốc vốn ổn."
+  ],
+  "assignment": "Điều tra một mốc bass yếu khi đường nghe thiếu trầm. Kiểm hai nguyên nhân bằng hai nhánh riêng. Chọn cách giữ vai bass và chỉ rõ điều chưa kiểm trên thiết bị thật.",
+  "output": "Lưu hai phương án và nhật ký theo từng đường nghe, ghi nhịp và hướng nốt riêng.",
+  "evidence": [
+    "Loa thật hay mô phỏng, mốc tốt và yếu khi tách rồi ghép",
+    "Kết quả đổi nguồn, dọn đệm và tác dụng phụ ở hệ ban đầu"
+  ],
+  "marker": "Mốc nghe · nơi đường trầm mất trên đường nghe nhỏ",
+  "media": "optional",
+  "required": [],
+  "limit": "Lọc bớt trầm không mô phỏng đầy đủ loa, phòng hay méo. Không xác nhận đã nghe loa thật nếu chỉ dùng bộ lọc.",
+  "recheck": "Trả đường thử về nguyên trạng, so thứ tự ngược rồi kiểm hệ còn thiếu khi có.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Tách dấu hiệu",
+      "levels": [
+        "Chỉ nói bass yếu",
+        "Nhận được nhịp",
+        "Phân biệt nhịp với hướng cao độ khi tách và ghép",
+        "Kiểm được giới hạn của mô phỏng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Loại giả thuyết",
+      "levels": [
+        "Tăng đáy ngay",
+        "Thử đổi một nguồn",
+        "So đổi tiếng với dọn đệm, kiểm tác dụng phụ",
+        "Xử lý khi hai hệ cho lựa chọn trái nhau"
+      ]
+    }
+  ],
+  "recall": "Tìm đoạn ngược lại, hướng bass rõ nhưng đầu chìm. Kiểm kick và nét chạm của nguồn trên hai đường nghe.",
+  "week": "Trên demo khác, thử gợi cao độ bằng một lớp đáp mỏng và bằng chính màu của bass. Rút lớp đáp, nghe ở nhỏ và quyết định với cả giọng chính.",
+  "onward": "Khi đường bass đã theo được, kiểm nó dẫn tới đâu ở P03.08.",
+  "source": "Đối chiếu đường nghe thực hoặc mô phỏng có ghi nhãn, trên bản sao Mixer.",
+  "review": "Cạnh rõ giúp gõ nhưng có thể không gợi nốt. Tách hai dấu, thử hai nguyên nhân rồi bảo vệ vai bass.",
+  "version": 91
+}

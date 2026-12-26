@@ -1,0 +1,155 @@
+{
+  "id": "A05.10",
+  "problem": "Người đặt bài muốn đoạn kể như nói ngay cạnh người nghe, đến điệp khúc phải đủ lực nhưng vẫn nghe rõ từ quyết định. Bạn có thể mở rộng bài mà không đẩy giọng ra xa?",
+  "input": "Sản phẩm thứ nhất cấp 4. Dùng bài riêng đang có đoạn dẫn và điệp khúc, lead cố định, hai lượt hoặc lớp hỗ trợ được phép và một nền có thể rút. Chuẩn bị trước vật liệu, thời gian này dành cho thử và chốt.",
+  "alternative": "Không có người hát, dùng lead được phép và hai cách phối hỗ trợ. Đổi mốc lời thành đầu âm và điểm ngắt. Ghi chưa kiểm lời, lấy hơi, chỉ đạo hay biểu diễn. Không gắn phản hồi nghệ sĩ thật cho đề mô phỏng.",
+  "minutes": [
+    8,
+    27,
+    45
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.02",
+      "why": "Dựng đường kể trước khi phối thêm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.04",
+      "why": "Phân công bè theo chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.08",
+      "why": "Chọn thời điểm không gian trả lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.09",
+      "why": "Nhường bằng nền có kiểm soát.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bạn sẽ làm gì để hai yêu cầu gần và đủ lực trở thành dấu nghe được trước khi thêm một kênh?",
+  "explain": "Đề sản xuất là một thỏa thuận về điều người nghe cần nhận. Hãy định nghĩa gần bằng một chi tiết biểu diễn cần bảo toàn và lực bằng thay đổi nghe ra khi đi từ đoạn kể vào điệp khúc.",
+  "principles": [
+    "Gần có thể đến từ nét đầu chữ, khoảng thở và tỷ lệ với không gian. Lực có thể đến từ việc các vai cùng đáp, tương phản mật độ hoặc điểm trở lại sau khoảng lùi. Không dùng tăng mức phát để thay cả hai.",
+    "Giữ cùng lượt lead chính, tempo, phần lời và vùng xuất. Để mỗi hướng giải bằng cách riêng rồi dùng cùng hai mốc và một phép phản biện cho cả hai."
+  ],
+  "example": "Bè dày làm điệp khúc bật lên khi nghe rộng nhưng âm đầu từ khóa nhòe khi gộp. Bản lùi nền cho thấy hơi rõ song mất lực ở nhịp sau. Thử tắt đúng một bè của bản đầu và kiểm thời điểm trả nền của bản sau trước khi chọn.",
+  "exception": "Nếu yêu cầu thực sự cần cảm giác cả nhóm hát xa, ưu tiên gần có thể không hợp. Đó là đề khác. Ghi điều kiện làm thay đổi lựa chọn thay vì lặng lẽ đổi mục tiêu ban đầu.",
+  "steps": [
+    {
+      "action": "Mở project sản phẩm, ghi mã và tên dùng xuyên suốt hồ sơ. Chọn một từ khóa, một chi tiết gần và dấu chuyển năng lượng. Lưu bản lead trần, phiên nền và điều có thể thay.",
+      "check": "Có phép thử bác từng hướng, tên tệp và phạm vi dùng nguồn.",
+      "undo": "Nếu chưa có bài đủ hai đoạn, quay lại demo đã lưu và hoàn thiện đoạn nối trước khi chấm sản phẩm."
+    },
+    {
+      "action": "Tự dựng A nâng bằng vai giọng hoặc bè hỗ trợ. B từ gốc, đổi vai hoặc rút lớp đệm dưới lead. Giữ nguyên bản chính. Ghi vai từng lớp, thời điểm nó hỗ trợ rồi trả chỗ.",
+      "check": "Hai hướng khác cơ chế và đều đủ đầu đoạn kể đến cuối ý sau điệp khúc.",
+      "undo": "Nếu cùng chỉ tăng mức, trả giọng về gốc, tắt từng lớp và xác định tác dụng độc lập."
+    },
+    {
+      "action": "Nghe từ trước đoạn chuyển ở stereo rồi mono, mức nhỏ và mức làm việc. Che lời, nghe nhấn tiếng Việt, hơi và phần đông nhất. Sửa một điểm ở bản có tiềm năng và so lại với phiên trước.",
+      "check": "Có bằng chứng trước sau cho một thay đổi, kể cả khi quyết định hoàn tác.",
+      "undo": "Nếu phân vân, so từng yêu cầu riêng rồi xếp ưu tiên theo từ khóa đã cam kết."
+    },
+    {
+      "action": "Mở hai WAV đã xuất ở phiên sạch, kiểm đúng vùng. Lưu tên phiên chọn, vị trí bản trước sửa và phần còn cần người thật xác nhận.",
+      "check": "Tìm lại được bản giao thử và hai phương án trong hồ sơ cùng mã.",
+      "undo": "Nếu thiếu đường về nguồn, dừng ở nháp và hoàn thiện bảng kê trước."
+    }
+  ],
+  "checkpoint": "Khi mono làm mất lợi thế về độ rộng, tín hiệu nào vẫn đủ khiến điệp khúc có lực?",
+  "compare": "Cân theo đoạn kể rồi nghe liền qua điệp khúc, sau đó so riêng đoạn đông với độ lớn cảm nhận gần nhau. Đổi thứ tự. Chọn theo từ khóa và lực còn nghe ở cả hai cách so.",
+  "vary": "Giả sử người diễn muốn khoảng im rõ trước từ khóa. Kiểm chi phí bỏ bè hoặc đổi nhịp trở lại của nền trước khi sửa toàn bài.",
+  "problems": [
+    {
+      "sign": "Bè mở rộng nhưng lead như lùi",
+      "test": "Tắt bè rồi tắt riêng không gian, trả mỗi lần về gốc.",
+      "remedy": "Giữ phần giúp lực, rút ở chỗ che hơi hoặc nhấn, kiểm từ khóa khi gộp."
+    },
+    {
+      "sign": "Nền lùi rõ chữ nhưng điệp khúc hụt",
+      "test": "Gõ theo lần vào, nghe nơi mất dấu trục.",
+      "remedy": "Giữ lớp báo phách hoặc trả nền sớm hơn ở chỗ không tranh lời."
+    },
+    {
+      "sign": "Chỉ bản lớn hơn tạo cảm giác có lực",
+      "test": "So riêng đoạn cao sau bù mức và so chuyển đoạn từ cùng mức kể.",
+      "remedy": "Chọn dựa trên cả nét diễn lẫn tương phản. Nếu chưa đạt, ghi sửa tiếp thay vì tự nhận đã giao."
+    }
+  ],
+  "hints": [
+    "Tín hiệu nhỏ nào khiến người kể còn ở gần?",
+    "Gộp lại còn điều gì đổi khi vào điệp khúc?",
+    "Tắt một vai tại từ khóa và mở lại đúng sau chữ, nghe từ đoạn kể."
+  ],
+  "assignment": "Hoàn thiện sản phẩm cho đề gần gũi nhưng đủ lực. Tự đặt giới hạn lớp, giữ một lead và làm hai hướng nâng điệp khúc, một bằng bè và một bằng bố trí nền. Chọn, sửa thử, so lại và bảo vệ bản lưu theo lời, nét diễn và lực cả bài.",
+  "output": "Nộp hai WAV cùng vùng có chuyển đoạn. Lưu cả bài ở máy với mã sản phẩm, hai phiên, nhật ký sửa và bản chọn để đưa vào hồ sơ ba đề tại A08.10.",
+  "evidence": [
+    "Mã, người nghe dự kiến và hai dấu đạt",
+    "Nguồn, vai, quyền và giới hạn khi dùng lead thay",
+    "Cách nâng A và cái giá",
+    "Cách nâng B và cái giá",
+    "Lời, hơi, cảm xúc trong stereo, mono và đoạn dày",
+    "Trước sau một lần sửa và lựa chọn",
+    "Đường bản chọn, phiên gốc và việc cần xác nhận"
+  ],
+  "marker": "Mốc nghe · chi tiết gần ở đoạn kể, từ khóa điệp khúc và lúc dày nhất",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đề mô phỏng không chứng minh nghệ sĩ đã duyệt. Hai đoạn xuất không xác nhận toàn bài. Thiếu giọng, tách kỹ năng bố trí lead khỏi phát âm và điều hành buổi thu.",
+  "recheck": "Mở lại bản chọn từ hồ sơ, nghe từ đầu bài trước khi soi mốc. Gộp mono ở đoạn đông và thử bỏ lớp đã dùng để tạo lực, ghi điều khiến bạn đổi quyết định.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Giữ đường kể",
+      "levels": [
+        "Chọn theo độ lớn",
+        "Chỉ được một nét gần",
+        "So nét diễn và lực qua hai đoạn, hai chế độ và vùng đông",
+        "Nhận ra nơi hiệu quả chuyển đoạn khác với lúc nghe riêng và kiểm lại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Hai hướng sản xuất có căn cứ",
+      "levels": [
+        "Hai tệp chỉ khác mức",
+        "Có một hướng đạt một phần",
+        "Hai cách phân vai theo cùng đề, nêu chi phí mỗi cách và giới hạn lớp",
+        "Đổi yêu cầu và chỉ ra khi nên đảo lựa chọn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Phản biện bằng bản sửa",
+      "levels": [
+        "Không giữ gốc",
+        "Thử tắt một lớp",
+        "Có thay đổi kiểm trước sau và quyết định giữ hoặc hoàn tác",
+        "Tìm tác dụng phụ ở đoạn khác và thu hẹp sửa"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Hồ sơ sản phẩm đầu",
+      "levels": [
+        "Không rõ bản nào",
+        "Có tên hai phiên",
+        "Tìm lại bản chọn, nguồn, mốc, phần chưa kiểm và lý do",
+        "Dùng sổ mở đúng phiên, giải thích thay đổi khi một nguồn không còn dùng được"
+      ]
+    }
+  ],
+  "recall": "Chuyển từ khóa về cuối và giới hạn chỉ một vai hỗ trợ. Lưu mã phiên mới, làm hai hướng, thử sửa và nộp cặp cùng ghi chú trước sau.",
+  "week": "Làm đề kể chuyện cần khoảng im rộng trên bài khác từ phiên chưa dựng. Nộp hai hướng cùng lead, ghi hồ sơ mới và kiểm bản chọn qua toàn bài, mono và phần đông.",
+  "onward": "Giữ mã này cho A08.10. Trước khi tăng lực cả nhóm ở A06.01, nghe xem trống còn để chỗ cho từ khóa không.",
+  "source": "Đề nghệ sĩ mô phỏng. Người học tự lập dự án và giữ nguồn được phép tại máy.",
+  "review": "Tách phần đã làm trên lead thay, phần kiểm với giọng thật và nhận xét thực sự nhận được. Không dùng một lần giao để kết luận đã thành thạo.",
+  "version": 91
+}

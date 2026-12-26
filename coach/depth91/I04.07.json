@@ -1,0 +1,112 @@
+{
+  "id": "I04.07",
+  "problem": "Kéo đầu hình sóng của chữ vào đúng phách lại khiến câu nghe muộn. Bạn cần tìm phần âm nào thật sự mang nhấn.",
+  "input": "Một câu tự thu hoặc có quyền chỉnh với đầu phụ âm rõ, phần ngân và nhịp nền tách được. Giữ cả chữ trước lẫn chữ sau.",
+  "alternative": "Với lead nhạc cụ tự tạo, thử tiếng vào chậm và dấu nghe rõ nhất. Ghi chỉ kiểm phản ứng đầu âm, chưa kiểm phát âm tiếng Việt.",
+  "minutes": [
+    5,
+    14,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.06",
+      "why": "Giữ phần lấy đà cần thiết.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.05",
+      "why": "Phân biệt chênh mốc có chủ đích.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đầu clip, đầu phụ âm và lúc bạn tự gõ theo chữ có phải cùng một thời điểm?",
+  "explain": "Không nhất thiết. Clip có thể có hơi, phụ âm bắt đầu trước phần mang cao độ rõ. Tai cũng có thể dựa vào chính phụ âm làm nhấn nếu nó rất nổi.",
+  "principles": [
+    "Khi căn thời điểm phát âm, tách phần chuẩn bị, phần bật hoặc xát và thân nguyên âm nghe rõ. Gõ nhấn trước khi nhìn sóng để tìm mốc cảm nhận trong chính câu này.",
+    "Dịch cả chữ giữ được quan hệ bên trong nhưng thay khoảng với hai chữ bên. Dời riêng thân có thể làm đứt phụ âm. Kiểm ở cả tốc độ thật và trong câu dài trước khi chốt."
+  ],
+  "example": "Một chữ có tiếng xát dài, thân nguyên âm đang đúng điểm tựa. Đặt đầu xát lên phách làm thân tới trễ. So bản giữ cách lấy đà với bản dịch cả chữ sớm hơn. Nếu bản gốc nghe đã chắc khi có nền, không sửa chỉ vì mép đi trước.",
+  "exception": "Một tiếng bật ngắn dùng như nhấn gõ có thể là mốc chính. Căn theo thân ở mọi chữ sẽ làm mất độ sắc của chỗ ấy.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe cùng nhịp, gõ lúc bạn cảm thấy chữ rơi. Mới sau đó phóng to, nghe luân phiên tắt và bật nền để đánh dấu phụ âm và phần ngân.",
+      "check": "Có ba dấu riêng để so chứ không lấy mép clip thay cho tai.",
+      "undo": "Nếu không khoanh được, thử nghe chậm để dò rồi trả tốc độ gốc khi đánh giá."
+    },
+    {
+      "action": "Trên bản sao tách cả chữ có phần chuẩn bị, dịch một khoảng nhỏ theo giả thuyết bằng thay đổi khoảng nghỉ trước. Giữ nguyên phần sau ngoài vùng.",
+      "check": "Phụ âm không rụng, chữ kế không dịch, không tạo tiếng ghép.",
+      "undo": "Nếu khoảng trước không đủ, hoàn tác và thử nguyên cụm hoặc chọn lượt khác thay vì cắt mất đầu chữ."
+    },
+    {
+      "action": "Nghe gốc và sửa từ lời trước qua nhấn kế. So lần gõ theo chữ với lần gõ theo nhịp nền.",
+      "check": "Phân biệt sửa cảm giác vào với tạo một điểm trễ mới sau đó.",
+      "undo": "Nếu lệch cả câu cùng chiều, kiểm căn đầu tệp trước khi sửa từng chữ."
+    }
+  ],
+  "checkpoint": "Lúc bật nền, bạn đang gõ theo âm xát, thân chữ hay cú trống? Nếu không chắc, thử tắt riêng cú trống cạnh đó.",
+  "compare": "Giữ cùng mức và tốc độ gốc. Nghe từ trước hơi vào, so khi dịch cả chữ với giữ nguyên. Dừng khi vị trí nhấn và cách nối từ đều đúng ý.",
+  "vary": "Làm một câu đáp lơi có chủ ý nhưng vẫn bắt kịp điểm chung ở câu sau.",
+  "problems": [
+    {
+      "sign": "Đúng vạch mà vẫn muộn",
+      "test": "Đánh dấu khoảng từ đầu phụ âm tới phần tai gõ, so với gốc.",
+      "remedy": "Trả phần lấy đà trước vạch nếu thân mới là mốc, kiểm lại chữ tiếp."
+    },
+    {
+      "sign": "Mất chữ trước hoặc hụt hơi",
+      "test": "Nghe solo quanh cả hai mép chỉnh, so với tệp nguyên.",
+      "remedy": "Lùi điểm cắt ra vùng yên, giữ cả cụm nếu các âm dính nhau."
+    },
+    {
+      "sign": "Không phân biệt khi dịch",
+      "test": "Gõ không nhìn hình trên hai bản và kiểm vùng thử có thật sự thay đổi.",
+      "remedy": "Nếu không có lợi ích lặp lại, giữ gốc. Không suy sai chỉ vì thấy lệch lưới."
+    }
+  ],
+  "hints": [
+    "Phần nào của chữ bạn vừa gõ theo?",
+    "Giấu hình và thử gõ theo giọng riêng, sau đó trả nhịp nền.",
+    "Giữ cả đầu chữ khi dịch, dùng khoảng trống trước để thử rồi nghe đến chữ sau."
+  ],
+  "assignment": "Căn một câu theo nhấn bạn muốn nghe. Chỉ ra đầu phát, thân và điểm rơi cảm nhận, thử một dịch chuyển có thể hoàn tác và bảo vệ cả cách nối sang chữ kế.",
+  "output": "Giữ gốc và bản sao Playlist với các mốc đánh dấu, ghi rõ nếu kiểm bằng nhạc cụ.",
+  "evidence": [
+    "Đầu, thân, mốc gõ và nhịp nền",
+    "Phần dịch, khoảng trước sau và điều giữ lại"
+  ],
+  "marker": "Mốc nghe · trước khi chữ bắt đầu đến nhấn liền sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự gõ có sai số. Không có một vị trí trong nguyên âm đúng cho mọi người hát và mọi chữ.",
+  "recheck": "Phát gốc sau bản sửa ở tốc độ thật, nhắc lại cả cụm không nhìn sóng rồi so mốc gõ.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Định vị nhấn",
+      "levels": [
+        "Theo mép clip",
+        "Khoanh một đầu",
+        "So đầu, thân và nhấn theo tai với nền",
+        "Nhận ra lúc phụ âm thay thân làm điểm tựa"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Giữ nối chữ",
+      "levels": [
+        "Cắt đầu",
+        "Dời được chữ",
+        "Giữ lấy đà và mốc kế, kiểm hai mép",
+        "Chọn sửa cụm khi không có khe giữa từ"
+      ]
+    }
+  ],
+  "recall": "Ở câu khác có đầu rất ngắn, thử giữ phụ âm làm nhấn. So với một lần căn theo thân và kiểm chữ tiếp.",
+  "week": "Làm câu đáp cố ý tới muộn sau một khoảng nghỉ dài. So gốc và sửa, xác định khi nào sự lơi kéo sai cả câu kế và cách lấy lại mốc.",
+  "onward": "Khi vị trí chữ ổn, tách phần vào nốt khỏi phần cao độ duy trì ở I04.08.",
+  "source": "Đối chiếu gõ theo lời, nhịp nền và vùng phát âm trên bản sao Playlist.",
+  "review": "Mép đầu âm không đại diện mọi nhấn. Kiểm cả nguyên cụm sau khi dời.",
+  "version": 91
+}

@@ -1,0 +1,114 @@
+{
+  "id": "P07.09",
+  "problem": "Thư mục có ba tệp đều tên gần giống bản cuối. Bạn nghe đúng trong project nhưng không chắc tệp định gửi có chứa lần sửa vừa chọn.",
+  "input": "Project đã lưu, WAV dự kiến chốt, phiếu đích, nơi lưu phiên bản cũ. Không gửi tệp trong bài này.",
+  "alternative": "Nếu chưa mở được project, kiểm WAV bằng trình phát cục bộ và ghi thiếu xác nhận nguồn. Chỉ chốt khi đã mở lại nguồn.",
+  "minutes": [
+    4,
+    12,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.08",
+      "why": "Chọn đúng nhánh sau khi sửa.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.09",
+      "why": "Kiểm tệp nghe độc lập.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ngày sửa mới nhất có chứng minh đó là bản đã chọn không?",
+  "explain": "Một lần thử bị loại vẫn có thể mới hơn. Cần mã phiên bản và dấu nghe riêng của quyết định.",
+  "principles": [
+    "Khóa phiên bản là chọn một cặp project và tệp xuất để đối chiếu về sau. Giữ nguyên cặp đã chọn, mở nhánh mới nếu còn sửa. Tên gồm mã ý, số phiên bản và mục đích giúp tách bản ngắn khỏi bản đủ.",
+    "Ba điểm kiểm là âm đầu, nơi phân biệt các bản và phần tàn. Nếu giữ A thay vì B, mốc giữa cần cho thấy dấu của A còn nguyên. Thời lượng giống nhau chưa chứng minh cùng nội dung."
+  ],
+  "example": "Bản thử sau cùng làm giọng rõ nhưng mất nhịp nên đã bị loại. Hai WAV dài bằng nhau. Nghe cú nhấn đặc trưng từ thư mục giao và đối chiếu project A. Chỉ ghi mã chốt sau khi nhịp còn và đuôi không bị cắt.",
+  "exception": "Nếu hai lần xuất giống nhau vì không đổi nội dung, đừng cố tưởng tượng điểm khác. Chọn một bản xác định được nguồn, ghi lần xuất kia là bản sao.",
+  "steps": [
+    {
+      "action": "Trong thư mục dự án lưu riêng bản đã chọn. Ghi mã project, WAV, ngày, mục đích, dấu phân biệt và giới hạn. Giữ nguyên bản cũ.",
+      "check": "Tìm đúng cặp bằng phiếu khi bỏ sắp xếp theo ngày.",
+      "undo": "Nếu hai tên đụng nhau, đối chiếu trước khi đặt mã riêng trên bản sao."
+    },
+    {
+      "action": "Lưu xong mới đóng project, mở WAV từ thư mục dự kiến giao trong phiên trống không thêm xử lý. Kiểm đầu, mốc sửa và đuôi.",
+      "check": "Cả ba khớp dự định, tệp đọc được khi project nguồn đóng.",
+      "undo": "Nếu sai, giữ tệp lỗi riêng và kiểm đã xuất đúng nhánh, vùng và chế độ."
+    },
+    {
+      "action": "Mở lại project theo phiếu, so mốc sửa rồi ghi chốt hoặc hoãn.",
+      "check": "Cặp nguồn và bản nghe cho cùng quyết định.",
+      "undo": "Nếu thiếu nguồn, dừng chốt và ghi tài nguyên cần khôi phục thay vì ghi đè."
+    }
+  ],
+  "checkpoint": "Khi hai WAV bằng thời lượng, dấu nào phân biệt bản chọn với bản thử? Nếu không có, bạn truy nguồn bằng gì?",
+  "compare": "Nghe đúng mốc trong bản chọn, bản loại và tệp giao ở mức gần nhau. Kiểm bằng nội dung trước khi tin phần tên.",
+  "vary": "Tạo thêm bản nghe ngắn, đặt mục đích riêng, ghi biên cắt và kiểm không làm đổi bản đầy đủ.",
+  "problems": [
+    {
+      "sign": "Dấu ở giữa sai",
+      "test": "Đối chiếu project theo mã thay vì mở từ danh sách gần đây.",
+      "remedy": "Xuất sang tên mới từ nhánh đúng, lặp lại cả ba điểm."
+    },
+    {
+      "sign": "Không nghe khác giữa hai tệp",
+      "test": "Kiểm thay đổi dự kiến có nằm trong vùng xuất và có thực sự bật không.",
+      "remedy": "Nếu vẫn chưa phân biệt, ghi giới hạn và xuất lại từ nguồn xác định, không gán nhãn dựa vào tai."
+    },
+    {
+      "sign": "Đuôi ngắn hơn",
+      "test": "Kiểm vùng chọn và nghe tàn trong nguồn.",
+      "remedy": "Sửa vùng xuất trên bản sao, phát lại tệp đến hết."
+    }
+  ],
+  "hints": [
+    "Khi quên tên, bạn dựa dấu nào để tìm bản đã chọn?",
+    "Đối chiếu mốc sửa ở WAV với cả project chọn và nhánh loại.",
+    "Ghi một mã mới, xuất từ đúng nhánh và thử mở tệp sau khi đã lưu và đóng nguồn."
+  ],
+  "assignment": "Khóa một phiên bản demo đủ điều kiện nghe. Chứng minh tìm được cặp nguồn và WAV khi không dùng lịch sử mở gần đây, nêu lý do hoãn nếu còn lỗi.",
+  "output": "Lưu bảng kê và WAV đã kiểm cùng thư mục bản nghe, đính kèm WAV của lượt kiểm với trạng thái rõ.",
+  "evidence": [
+    "Mã cặp, ngày, mục đích và giới hạn",
+    "Ba mốc sau khi đóng nguồn, kết quả mở lại và chốt hay hoãn"
+  ],
+  "marker": "Mốc nghe · đầu, dấu quyết định và đuôi",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Ứng dụng kiểm tệp đã chọn, không thấy thư mục hay xác nhận project từng đóng. Chưa có bằng chứng bàn giao thực.",
+  "recheck": "Mở cặp theo phiếu vào lần sau, nghe mốc phân biệt trước khi xem lại ngày sửa.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Truy cặp đã khóa",
+      "levels": [
+        "Dựa ngày mới nhất",
+        "Có tên hai tệp",
+        "Tìm lại đúng cặp và kiểm ba mốc",
+        "Phân biệt bản ngắn, bản đủ và bản sao"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Ngăn giao nhầm",
+      "levels": [
+        "Ghi đè khi nghi",
+        "Phát hiện khác",
+        "Hoãn khi sai và kiểm lại tệp mới",
+        "Xác định nhánh khi hai thời lượng bằng nhau"
+      ]
+    }
+  ],
+  "recall": "Khóa bản nghe rút gọn bên cạnh bản đủ của ý khác. Kiểm ba mốc theo bản rút và sự nguyên vẹn của bản dài.",
+  "week": "Nhận lại thư mục có hai lần sửa gần nhau của chính bạn. Chọn một bản cũ có lý do, lập phiếu và kiểm lại khi tắt danh sách gần đây.",
+  "onward": "P07.10 dùng từng cặp đã chốt để lập hồ sơ năm ý độc lập.",
+  "source": "Đối chiếu bảng kê cục bộ, project đã lưu và WAV mở trong phiên trống.",
+  "review": "Tệp mới nhất có thể là lần thử bị loại. Dùng cả mã và dấu nghe, cho phép hoãn khi thiếu nguồn.",
+  "version": 91
+}

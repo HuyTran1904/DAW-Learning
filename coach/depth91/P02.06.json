@@ -1,0 +1,146 @@
+{
+  "id": "P02.06",
+  "problem": "Khi bass vào, một cú kick mất nét. Bạn cần tìm xem đầu tiếng bị lấp, đuôi trước kéo sang hay cả nền quá dày trước khi kéo nốt cho thẳng.",
+  "input": "Loop tám ô tự làm có kick (trống trầm) và bass trên hai kênh riêng, gồm một cú rõ và một cú mờ. Nghe cả đoạn trước khi mở lưới.",
+  "alternative": "Không cần đàn hay máy đo. Dùng chuột, hai kênh riêng và xuất WAV. Nếu chỉ có bản tổng, ghi điều nghe và lưu nháp tới khi có thể tắt từng lớp trong dự án của mình.",
+  "minutes": [
+    8,
+    27,
+    22
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.06",
+      "why": "Tách khoảng nghỉ bass khỏi điểm vào.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "Cân mức trước khi so.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Xuất hai bản cùng vùng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.03",
+      "why": "Thử nhận khác biệt khi giấu tên.",
+      "kind": "Đọc thêm"
+    }
+  ],
+  "predict": "Cú nào mờ khi có đủ lớp? Nếu bỏ đúng nốt bass trước cú ấy nhưng giữ nốt vào cùng kick thì điều gì sẽ thay đổi?",
+  "explain": "Nếu kick trở lại nét, đuôi trước đáng nghi. Nếu vẫn mờ, còn phải kiểm đầu bass mới và cả tiếng kick. Hai vùng phổ chung chưa chứng minh tai bị che.",
+  "principles": [
+    "Pocket là quan hệ thời điểm khiến các lớp tạo cảm giác chuyển động cùng nhau. Đừng chỉ nhìn hai mép trái. Đầu kick có thể cụt khi đầu bass cũng bật mạnh. Nếu nghe ù từ trước cú đó, nghi phần ngân cũ. Nếu cả nhiều cú đều đục, thử giảm lớp nền trước khi dời từng nốt.",
+    "Note off chỉ yêu cầu nhả. Release của nhạc cụ hoặc hiệu ứng tiếp tục phát sau nhả. Dời đầu thay quan hệ nhịp, rút đuôi thay khoảng thở. Cả hai có thể làm kick rõ hơn nhưng thay đổi độ lơi rất khác.",
+    "Khi so MIDI, một nốt chỉ ghép một lần với cùng cao độ trong cửa sổ cho phép, kể cả qua vạch ô. Dấu dương là B muộn hơn A, âm là sớm hơn. Tick là phần chia phách theo PPQ của tệp. Ngoài cửa sổ có thể thành thiếu và thừa, không cộng thành hai lỗi nhịp."
+  ],
+  "example": "Đầu đoạn rõ, cú sau một lần bass ngân bị nuốt. Nếu do đuôi, tắt riêng nốt trước sẽ giúp dù nốt mới vẫn vào cùng kick. Nghe thử thấy đầu cú rõ nhưng câu bị hẫng. Khôi phục rồi rút đuôi ít hơn. Giữ B chỉ nếu khi nghe đủ lớp vẫn còn độ kéo mong muốn.",
+  "exception": "Một cú hòa vào bass có thể cố ý mềm hơn để cú kế nổi bật. Nếu căn lưới làm chỗ lấy đà mất độ nghiêng, giữ A và chỉ ra mốc đổi chiều.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt vùng tám ô ở Song. Không nhìn Piano roll, ghi cú bị mờ và một cú vốn rõ. Trong Mixer nghe kick riêng, bass riêng, cặp rồi toàn bộ.",
+      "check": "Mô tả đầu cú và âm ngân trước nó bằng tai trong từng lượt.",
+      "undo": "Nếu solo kick cũng tù, trở lại tiếng nguồn. Trả các nút mute đúng trạng thái trước khi xuất."
+    },
+    {
+      "action": "Xuất WAV A gồm toàn đoạn. Trong Piano roll của bass ở bản sao, thử tắt nốt trước rồi trả lại. Thử riêng nốt cùng đầu kick.",
+      "check": "Ghi lượt nào làm rõ đầu mà vẫn giữ phách. So cả cú tốt để biết thay đổi có lan không.",
+      "undo": "Nếu cả hai đều không rõ, trả nguyên mẫu và thử hạ riêng lớp trầm phụ để kiểm mật độ."
+    },
+    {
+      "action": "Chọn đúng một biến. Kéo mép phải để thử đuôi hoặc dời một nốt giữ độ dài. Xuất B cùng vùng, tempo và chuỗi xử lý.",
+      "check": "Nghe đầu đoạn và cuối đoạn cùng vị trí. Đổi A/B ở mốc đã ghi, chỉnh mức phát cho tương đương.",
+      "undo": "Nếu mọi cú đều trễ giống nhau, kiểm đầu xuất và trễ xử lý. Xuất lại trước khi đo."
+    },
+    {
+      "action": "Dùng So sánh ABX trên cặp đã cân nghe, chốt lượt rồi nghe lại ở cả hai mốc.",
+      "check": "Ghi khả năng nhận ra tách khỏi sở thích và lý do giữ độ lơi.",
+      "undo": "Nếu chỉ đoán khi nhìn tên, không khẳng định nghe được. Quay lại A hoặc thử tương phản rõ hơn trên bản sao."
+    }
+  ],
+  "checkpoint": "Có phải chỉ một cú đổi? Nếu cú đối chứng cũng nhảy theo, kiểm xem bạn sửa Pattern dùng chung ở nhiều clip hay có xử lý cả bus.",
+  "compare": "Nghe từ phách trước mỗi cú, đổi thứ tự A/B, giữ cố định âm lượng thiết bị. Cân trên đoạn không sửa. Kết thúc khi giải thích được cả độ nét lẫn cảm giác chuyển động hoặc ghi chưa phân biệt.",
+  "vary": "Đổi vị trí trọng âm của bè gõ cao, giữ kick và bass. Kiểm xem cú cần lơi có đổi theo không trước khi sửa thêm.",
+  "problems": [
+    {
+      "sign": "Hai đầu tiếng tranh nhau",
+      "test": "Tắt riêng nốt vào cùng kick. So lại khi trả nốt trước.",
+      "remedy": "Nếu nét trở lại, thử dời nhẹ đầu trên bản sao và kiểm toàn câu. Không nắn cả loop."
+    },
+    {
+      "sign": "Vẫn ù dù nốt ngắn",
+      "test": "Tắt nốt trước, rồi thử giảm thời gian nhả của nguồn trên bản thử.",
+      "remedy": "Chỉ giữ thay đổi làm mất ù mà không cụt thân bass. Nghe cú tốt rồi trả thiết lập nếu bị khô."
+    },
+    {
+      "sign": "Cả đoạn dày",
+      "test": "Thử tắt lớp trầm phụ mà không sửa thời điểm. Phân biệt một cú bị che với mất nét đồng loạt.",
+      "remedy": "Giảm một lớp trước, kiểm lại cả hai mốc. Tránh kết luận chỉ vì nhìn phổ."
+    },
+    {
+      "sign": "Không nhận ra hoặc mọi cú lệch",
+      "test": "So đầu hai WAV với cú mốc cố định, nghe lại ẩn tên.",
+      "remedy": "Sửa vùng xuất nếu mốc khác. Nếu khớp mà không phân biệt được, giữ A và ghi giới hạn thay vì kéo tiếp."
+    }
+  ],
+  "hints": [
+    "Điều gì đang vang ngay trước cú mờ?",
+    "Ngắt riêng bass ở cú trước, trả lại rồi ngắt đúng nốt vào cùng cú.",
+    "Trên bản sao kéo đuôi nốt trước vào trong, không đổi đầu. Cân mức và so cả cú mờ lẫn cú rõ."
+  ],
+  "assignment": "Đánh dấu một cú mờ trong tám ô trước khi đo. Tạo hai bản chỉ khác một biến. Giữ A, B hay làm lại theo độ rõ và độ lơi, nêu được một chỗ không nên căn lưới.",
+  "output": "Lưu hai WAV A/B có tiếng cùng vùng và tên phiên bản riêng. Mô tả các lượt nghe. MIDI đối chiếu là tùy chọn.",
+  "evidence": [
+    "Dự đoán trước khi đo và khác biệt khi nghe kick, bass, cặp và toàn bài",
+    "Biến duy nhất đã sửa, cách kiểm cùng vùng và cú đối chứng"
+  ],
+  "marker": "Mốc nghe · ô, phách, cú mờ và độ lơi muốn giữ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Bản tổng không tách được bass. Hai bản dài bằng nhau chưa đảm bảo cùng đầu, tempo hoặc mức. MIDI không đo đuôi âm thực.",
+  "recheck": "Ngay mốc đã ghi, tắt riêng bass rồi bật lại. Nếu kick vẫn mờ, kiểm tiếng kick riêng trước khi rút đuôi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ đối chứng",
+      "levels": [
+        "Hai vùng khác nhau",
+        "So đúng cú sau hướng dẫn",
+        "Cùng vùng và chuỗi, chỉ đổi một biến",
+        "Nhận ra sai căn mốc trong dự án khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Tìm nguồn che",
+      "levels": [
+        "Kết luận bằng lưới",
+        "Nghe ra khi tắt cả bass",
+        "Tách được đầu, đuôi và mật độ bằng phép loại trừ",
+        "Kiểm lại ở tempo mới dù thay nhấn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Độ lơi và độ nét",
+      "levels": [
+        "Mặc định sát lưới là đúng",
+        "Nêu được cú rõ hơn",
+        "Chọn theo hai mốc trong cả đoạn, kể cả giữ A",
+        "Bảo vệ được chỗ giữ lệch khi đổi vai nhấn"
+      ]
+    }
+  ],
+  "recall": "Đổi tempo và cách nhấn trên tám ô khác. Chọn một cú nên giữ lơi và một cú cần rõ. So hai bản mà không lấy lưới làm đáp án.",
+  "week": "Trong đoạn nối sang điệp khúc, kick mất nét khi một lớp nền mới vào. Phân biệt lỗi phần ngân với lỗi mật độ rồi giữ một phiên bản cho cả hai đoạn.",
+  "onward": "Giữ cặp đã so làm nền nghe phần hi-hat mở ở P02.07.",
+  "source": "FL Studio Online Manual · Piano roll, Mixer. Ghép nốt theo coach/onsets.py và giới hạn đo trong hướng dẫn cục bộ.",
+  "review": "Trùng đầu không đồng nghĩa che. So lần lượt tắt nốt trước, nốt trùng và lớp phụ, buộc chọn giữa độ lơi với nét đầu trong toàn đoạn.",
+  "version": 91
+}

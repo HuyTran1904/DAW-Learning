@@ -1,0 +1,117 @@
+{
+  "id": "I08.02",
+  "problem": "Bạn định bắt đầu từ trống nhưng mở dự án mới đã có sẵn chuỗi tổng, tiếng trống và vài gợi ý. Làm sao xác định phần nào do mình quyết định?",
+  "input": "Brief của bài mới, một thư mục trống riêng và âm thanh bạn tự tạo hoặc công cụ được phép dùng. Giữ bản đang làm trước khi tạo dự án khác.",
+  "alternative": "Không cần mic, bàn phím MIDI hay thư viện mua ngoài. Dùng chuột và nhạc cụ có sẵn được phép dùng. Ghi giới hạn nếu bản cài không hỗ trợ mở lại.",
+  "minutes": [
+    4,
+    12,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.01",
+      "why": "Chốt ý định và tên dự án.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.04",
+      "why": "Phân biệt tiếng tạo ra và lệnh phát.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.07",
+      "why": "Theo đường qua Mixer.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Playlist trống và nhấn Play không nghe gì có đủ để kết luận không có dữ liệu hay xử lý cũ không?",
+  "explain": "Một pattern có thể chưa đặt lên Playlist. Channel Rack có thể chứa lệnh, Mixer có thể còn hiệu ứng chờ nhận tín hiệu. Cần xem cả ba nơi.",
+  "principles": [
+    "Bắt đầu từ trống là không dựa trên câu, nhịp hoặc bố cục được viết sẵn. Dùng nhạc cụ làm nguồn tiếng khác với đưa cả một đoạn đã có quyết định âm nhạc vào làm ý chính.",
+    "Nhật ký nguồn tách công cụ, vật liệu và phần bạn tự quyết. Ghi ngay khi chọn âm, gồm nguồn, quyền sử dụng đã biết, phiên bản công cụ và việc bạn tự viết hoặc thu. Không đoán quyền khi thiếu thông tin."
+  ],
+  "example": "Mẫu mở ra có bộ trống và giới hạn mức trên Master. Tạo phiên sạch, kiểm pattern và Mixer, chọn một âm đơn phù hợp và tự đặt nhịp theo ý định. Tắt lớp màu đầu tiên rồi thử gõ lại nhấn. Nếu nhấn vẫn nhận ra, ghi được phần nào do cách mình đặt.",
+  "exception": "Một âm không cao độ có chất rất riêng có thể là ý chính. Bỏ âm ấy làm mất dấu chưa chứng minh có sao chép. Mô tả cách tự tạo âm và quyết định đặt nó ở đâu.",
+  "steps": [
+    {
+      "action": "Trong FL Studio lưu phiên hiện tại rồi dùng File, New from template để chọn thiết lập trống có trên bản cài. Kiểm Playlist, từng pattern trong Channel Rack và khe xử lý trên Master.",
+      "check": "Chỉ còn những thiết lập bạn hiểu và muốn giữ. Chưa có câu nhạc dựng sẵn.",
+      "undo": "Nếu thấy dữ liệu không rõ, tạo phiên sạch khác. Không xóa dữ liệu dự án cũ để làm chỗ trống."
+    },
+    {
+      "action": "Lưu ngay bằng Save as dưới mã mới. Trong nhật ký ghi nguồn đầu, chọn nhạc cụ hoặc vật liệu tự thu, tự viết một ý có thể nhận ra bằng nhịp, nét hoặc sự thay màu.",
+      "check": "Chỉ ra đâu là âm có sẵn, đâu là quyết định của bạn và dấu nào giúp tìm lại.",
+      "undo": "Nếu phụ thuộc đoạn dựng sẵn, cất đoạn ấy ngoài phiên mới, quay lại mô tả nhiệm vụ rồi tự thực hiện từ đầu."
+    },
+    {
+      "action": "Lưu một phiên có ý đầu tiên, đóng sau khi lưu và mở lại từ thư mục mới. Phát đúng mốc nhận diện, kiểm nguồn và đường ra.",
+      "check": "Tìm lại ý mà không cần dự án khác đang mở.",
+      "undo": "Nếu thiếu nhạc cụ hoặc mẫu, ghi phụ thuộc và nối lại đúng vật liệu có quyền trên bản sao. Chưa gọi là phục hồi được nếu chưa nghe lại."
+    }
+  ],
+  "checkpoint": "Dữ liệu nào có thể còn trên một kênh dù chưa xuất hiện thành clip? Bạn đã kiểm nó ở đâu?",
+  "compare": "So phiên trống và phiên có ý bằng danh sách dữ liệu, sau đó nghe bản vừa mở lại ở mức cũ. Dừng khi tìm được nguồn từng lớp và nêu được một quyết định sáng tác riêng.",
+  "vary": "Đổi điểm xuất phát giữa nhịp tự đặt và một nét diễn tấu, ghi cái nào khiến bạn quyết định cấu trúc trước.",
+  "problems": [
+    {
+      "sign": "Vừa mở đã nghe cả câu có sẵn",
+      "test": "Kiểm chế độ Pattern và nội dung các kênh, kể cả kênh tạm tắt.",
+      "remedy": "Tạo lại phiên trống và xác minh trước khi tự viết, giữ file cũ tách riêng."
+    },
+    {
+      "sign": "Đổi nhạc cụ thấy cả mức bài đổi",
+      "test": "Kiểm plugin trên Master và đường xử lý do mẫu mang theo.",
+      "remedy": "Ghi chuỗi đang dùng, thử bỏ qua trên bản sao ở mức nhỏ và giữ đúng phần cần thiết."
+    },
+    {
+      "sign": "Mở lại không nghe ý chính",
+      "test": "Kiểm file vừa chọn, pattern có trên Playlist và kênh có nhận lệnh không.",
+      "remedy": "Mở đúng phiên, nối lại nguồn đã ghi rồi thử từ mốc đầu. Nếu còn im, quay về Z01.08."
+    }
+  ],
+  "hints": [
+    "Ý nào có trước lúc bạn đặt lệnh đầu tiên?",
+    "Xem từng pattern và đường tổng trước khi thêm lớp.",
+    "Lưu một phiên sạch riêng, tạo ý bằng một nguồn rõ xuất xứ rồi đóng mở lại đúng tệp."
+  ],
+  "assignment": "Bắt đầu một project mới từ trống. Tạo ý nhận diện riêng, lập nhật ký cho mọi nguồn đã dùng và chứng minh có thể tìm lại ý sau khi đóng mở. Nêu phần còn phụ thuộc công cụ.",
+  "output": "Lưu phiên trống, phiên đầu có âm và nhật ký nguồn cùng thư mục riêng. Ghi tên tương đối trong sổ, không nộp thư viện âm.",
+  "evidence": [
+    "Kiểm Playlist, pattern, Mixer và tên hai phiên",
+    "Nguồn, quyền đã biết, điều tự viết và kiểm sau mở lại"
+  ],
+  "marker": "Mốc kiểm · tên phiên cùng vị trí ý đầu tiên trên Playlist",
+  "media": "none",
+  "required": [],
+  "limit": "Tên file và nhật ký tự khai không chứng minh quyền sử dụng hoặc tác giả độc lập. Cần giữ bằng chứng nguồn tại máy.",
+  "recheck": "Mở phiên có âm bằng tên đã ghi, chỉ từng nguồn tạo nên ý và nghe lại mốc khi không mở phiên trước.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Khởi đầu sạch",
+      "levels": [
+        "Viết đè phiên cũ",
+        "Có project mới",
+        "Kiểm ba nơi và mở lại đúng phiên",
+        "Nhận ra dữ liệu ẩn trong mẫu không phát"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân định nguồn",
+      "levels": [
+        "Không rõ xuất xứ",
+        "Kể tên công cụ",
+        "Ghi nguồn, giới hạn và quyết định riêng từng lớp",
+        "Thay được nguồn chưa rõ quyền mà giữ ý đồ"
+      ]
+    }
+  ],
+  "recall": "Bắt đầu bằng nhịp tự viết thay cho cao độ, lưu phiên trống và phiên đầu. Kiểm xem dấu nhấn nào còn nhận ra khi thử màu khác.",
+  "week": "Khởi động một ý mới chỉ với nguồn tự thu hoặc âm do chính bạn thiết kế trong nhạc cụ sẵn có. Lưu hai phiên, mô tả phần sáng tạo nằm trong chất âm và kiểm phụ thuộc khi mở lại.",
+  "onward": "Từ phiên đầu đã kiểm, tách hai hướng nghệ thuật an toàn ở I08.03.",
+  "source": "File Menu của FL Studio, New from template, Save as và nhật ký nguồn tự ghi.",
+  "review": "Không đồng nhất trống trên Playlist với không còn lệnh hay xử lý.",
+  "version": 91
+}

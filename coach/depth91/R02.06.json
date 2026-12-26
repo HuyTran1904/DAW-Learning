@@ -1,0 +1,104 @@
+{
+  "id": "R02.06",
+  "problem": "Buổi sắp hết, nghe mãi thấy câu cuối chưa thuyết phục. Cần thêm lượt hay đang cố giải quyết bằng thu lại một vấn đề nằm ở nền?",
+  "input": "Hai lượt đã đánh mã, nền tách được và một mục tiêu chưa đạt. Chỉ dùng nguồn bạn được phép nghe và sửa.",
+  "alternative": "Dùng hai cách tự chơi một câu. Mô phỏng quyết định dừng trên giấy, không yêu cầu ai thu thêm để hoàn thành bài.",
+  "minutes": [
+    3,
+    10,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.05",
+      "why": "Tìm đúng lượt và mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.09",
+      "why": "Kiểm lớp che trước khi sửa giọng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu khi tắt nền cả hai lượt đều có âm cuối rõ, thêm một lượt hát sẽ kiểm giả thuyết nào?",
+  "explain": "Một lượt thêm đáng cân nhắc khi chỉ ra được phần thiếu, có cách thử khác và người diễn vẫn muốn tiếp tục. Khi đã muốn dừng, chọn trong nguồn hiện có hoặc hẹn dịp khác.",
+  "principles": [
+    "Phân biệt thiếu vật liệu với thiếu khả năng nghe vật liệu. Thử đường khô, nền thưa rồi cả bản để xác định nơi vấn đề xuất hiện.",
+    "Đặt điều kiện dừng trước khi so. Chẳng hạn khi đã có một cụm đầy đủ ý, có thể ưu tiên nghe lại sau nghỉ thay vì săn một âm rời."
+  ],
+  "example": "Lượt đầu có khoảng đợi đúng ý nhưng đuôi bị che, lượt sau đuôi rõ nhưng gấp. Nghe khô cho thấy lượt đầu không thiếu chữ. Người phối rút một bè đáp, nghe lại và giữ lượt đầu. Chưa có lý do đề nghị thu tiếp.",
+  "exception": "Nếu mọi nguồn đều mất đầu chữ do điểm ghi bắt đầu muộn, giảm nền không khôi phục phần chưa ghi. Có thể phải thay cách dựng hoặc để chờ buổi khác.",
+  "steps": [
+    {
+      "action": "Mute nền trong Playlist, nghe hai lượt riêng cùng một đoạn từ trước mốc lỗi. Ghi có hay không phần còn thiếu. Thêm lại lớp nghi che.",
+      "check": "Khoanh được vấn đề ở nguồn hay chỉ ở phối.",
+      "undo": "Nếu không chắc, nghỉ rồi nghe đảo thứ tự, giữ nhãn chưa rõ thay vì chọn lượt cuối."
+    },
+    {
+      "action": "Thử dùng nguyên cụm dự phòng trong bản sao. So với bản cũ qua cả hai ranh giới. Viết một câu duy nhất về lợi ích của lượt mới nếu vẫn còn thiếu.",
+      "check": "Có phương án dùng ngay, hoặc dấu cụ thể cần xin thử sau cùng điều kiện dừng.",
+      "undo": "Nếu chỉ viết muốn tốt hơn, quay về mốc và nêu điểm nghe chưa đạt. Không tự tiếp tục thu."
+    }
+  ],
+  "checkpoint": "Khi câu dự phòng sửa đúng một chữ nhưng đổi hẳn thái độ, việc còn thiếu thuộc loại nào?",
+  "compare": "So lượt gốc, dự phòng và phương án sửa nền ở cùng mức. Chọn giữ, sửa, dời hoặc xin thử thêm khi được đồng ý. Ghi chi phí và dấu hiệu khiến bạn dừng.",
+  "vary": "Giả sử không được đổi nền. Tìm lại một cụm dài hơn trong lượt dự phòng rồi đánh giá tổn thất.",
+  "problems": [
+    {
+      "sign": "Muốn sửa tiếp nhưng không chỉ ra được khác biệt",
+      "test": "Phát hai lượt đảo thứ tự khi giấu tên và gõ đúng mốc.",
+      "remedy": "Nếu không lặp lại được dấu, giữ bản ổn định và hẹn nghe lại, không tăng số lượt theo quán tính."
+    },
+    {
+      "sign": "Bản dự phòng nghe đúng riêng lẻ nhưng sai khi ghép",
+      "test": "Phát từ câu trước tới câu sau, kiểm khoảng thở hai đầu.",
+      "remedy": "Thử nguyên cụm dài hơn hoặc trả bản cũ, ghi phần thiếu cần xử lý sau."
+    }
+  ],
+  "hints": [
+    "Bạn đang thiếu âm hay thiếu khoảng trống?",
+    "Bản dự phòng đã có phần cần chưa?",
+    "Viết câu xin thử kèm dấu dừng. Nếu không viết được, xét lại lý do."
+  ],
+  "assignment": "Biến đề nghị chung “làm thêm một lần” thành quyết định có căn cứ trên hai lượt của bạn. Kiểm phần thiếu ở nguồn và trong nền, chọn phương án khi dừng ngay và điều kiện cho một lần thử khác.",
+  "output": "Lưu phiếu quyết định kèm hai mã đã kiểm, một phương án không thu thêm và giới hạn.",
+  "evidence": [
+    "Mục tiêu, hai lượt và chỗ còn thiếu",
+    "Kết quả khô, trong nền và thay cụm",
+    "Điều kiện dừng, phương án hiện có và mục đích nếu thử lại"
+  ],
+  "marker": "Mốc nghe · nơi mục tiêu bắt đầu trượt khi thêm nền",
+  "media": "none",
+  "required": [],
+  "limit": "Bản thu không cho biết người diễn còn muốn tiếp tục hay không. Mọi đề nghị phụ thuộc vào lựa chọn của họ.",
+  "recheck": "Nghe lại cụm đã chọn sau một khoảng nghỉ và đối chiếu dấu thiếu đã viết trước đó.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Chẩn đoán nhu cầu thu",
+      "levels": [
+        "Mặc định thu lại",
+        "Khoanh được âm yếu",
+        "So hai lượt và phân biệt vấn đề do phối",
+        "Nhận ra phần không thể phục hồi từ nguồn sẵn có"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định dừng",
+      "levels": [
+        "Không có điểm dừng",
+        "Nêu lựa chọn thiếu đường lui",
+        "Có phương án hiện tại, lợi ích và giới hạn lần thử",
+        "Đổi quyết định khi không được sửa nền hoặc thu thêm"
+      ]
+    }
+  ],
+  "recall": "Đổi lỗi sang một từ vào quá sớm. So hai lượt và cân nhắc thay cả cụm với đề nghị thử vào lại.",
+  "week": "Trên dự án đã kết thúc buổi thu, cấm thu thêm. Kiểm hai nguồn, chọn cách dựng khả thi và ghi điều phải chấp nhận hoặc hoãn.",
+  "onward": "R02.07 xét đường cảm xúc khi phương án dùng được vẫn còn một khuyết nhỏ.",
+  "source": "Tài liệu phiên cá nhân hoặc nguồn được phép. Không cần thực hiện lần thu bổ sung.",
+  "review": "Lý do thu thêm phải chỉ vào một mục tiêu chưa đạt. Dừng theo yêu cầu người tham gia luôn là lựa chọn hợp lệ.",
+  "version": 91,
+  "participation": true
+}

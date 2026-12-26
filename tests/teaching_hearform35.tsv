@@ -1,0 +1,52 @@
+source	goal
+mt-timesignature	Hai số xếp dọc cạnh khóa Sol cho biết gì?
+mt-durationalsymbols	Nốt có một gạch đuôi bằng bao nhiêu nốt đen?
+mt-dotsandties	Thêm dấu chấm bên phải hình nốt thì cộng thêm bao nhiêu?
+mt-meter	Đều có sáu móc đơn mà một bên đếm hai một bên đếm ba là sao?
+mt-tuplets	Làm sao chơi ba âm đều nhau vào chỗ vốn chỉ có hai âm?
+mt-commonrhythmicnotationerrors	Chép trống thế nào để nhìn cái biết ngay phách rơi vào chỗ nào?
+mt-themajorscale	Muốn tự viết gam trưởng bắt đầu ở Fa thì chỗ nào đi nửa bước?
+mt-minorscales	Tại sao khi chơi gam thứ đôi lúc phải nâng nốt áp chót?
+mt-intervalsintroduction	Hai phím cách nhau bao xa thì gọi là quãng ba?
+mt-inversionofintervals	Em đem âm thấp hơn lên hẳn một quãng tám thì khoảng cách hai âm giờ gọi là gì?
+mt-augmentedanddiminishedintervals	Đếm tên nốt giống nhau mà sao quãng này được gọi là tăng còn kia là giảm?
+mt-triadsintroduction	Muốn tạo một hợp âm từ ba nốt thì em xếp chúng cách nhau mấy bậc?
+mt-leadsheetsymbols	Bản nhạc ghi chữ m nhỏ ngay sau tên hợp âm có ý nghĩa gì?
+mt-invertedtriads	Khi hợp âm C mà nốt trầm nhất là Mi thì có còn là C nữa không?
+mt-simplesuschords	Thay âm thứ ba bằng âm thứ tư trong hợp âm thì khi nào trả về?
+mt-diatonicchordsinmajor	Làm thế nào chọn các hợp âm chỉ dùng phím trắng trong giọng Đô trưởng?
+mt-diatonicchordsinminor	Tại sao người ta hay đánh E rồi Am dù nốt Sol thăng không có trong La thứ tự nhiên?
+mt-cadences	Làm sao nghe được chỗ cuối câu giống dấu phẩy hơn là dấu chấm?
+mt-seventhchordsintroduction	Nếu em xếp thêm một quãng ba lên trên chồng ba âm thì ra loại hợp âm gì?
+mt-circleoffifths	Vì sao các gốc hợp âm cứ lần lượt đi xuống năm bậc?
+mt-harmonicrhythm	Có đoạn giữ một hợp âm suốt hai ô, có đoạn mỗi phách đổi một lần, cái này tên là gì?
+mt-shorterprogressionsfromthecircleoffifths	Tại sao Dm tới G rồi về C lại hay được dùng để kết trong jazz?
+mt-harmonicfunction	Trong một giọng vai trò của hợp âm tạo căng khác hợp âm cho cảm giác về nhà ra sao?
+mt-subtonicviiinpopmusic	Trong pop giọng Đô trưởng lấy hợp âm Si giáng trưởng từ đâu?
+mt-bestsellerprogression	Làm sao dùng C G Am F cho hai đoạn mà nghe không bị một màu?
+mt-i-vii-vi-vii	Trong giọng thứ có vòng nào cả gốc lẫn bass xuống hai bước rồi trở lên một bước không?
+mt-passingtones	Xen một âm ở giữa hai âm cách quãng ba để giai điệu đi liền hơn thì gọi là gì?
+mt-neighbortones	Chạm vào phím bên cạnh rồi về ngay phím vừa chơi là kiểu trang trí nào?
+mt-appoggiatura	Nốt ngoài hợp âm rơi đúng phách mạnh rồi đi từng bước về nốt ổn định
+mt-escapetone	Đang đi lên từng bước thì bất ngờ nhảy xuống khỏi nốt trang trí, đó là gì?
+mt-doubleneighbor	Làm sao lượn cả phía trên lẫn phía dưới rồi quay về đúng âm chính?
+mt-anticipation	Giai điệu chạm trước một nốt của hợp âm chưa tới có bị coi là sai không?
+mt-pedalpoint	Đổi hợp âm liên tục nhưng để bè dưới ngân nguyên một âm thì có tác dụng gì?
+mt-suspension	Hợp âm chuyển rồi mà bè trên còn ngân nốt cũ xong mới hạ một bậc thì gọi là gì?
+mt-retardation	Khi hòa âm đổi, nốt cũ vẫn ngân rồi mới lên nốt ngay phía trên là kỹ thuật nào?
+mt-motivesection	Một mẩu giai điệu cực ngắn cứ xuất hiện lại ở nhiều chỗ trong bài thì gọi là gì?
+mt-melodicalteration	Muốn sửa vài cao độ mà người nghe vẫn nhận ra câu ban đầu thì giữ lại yếu tố nào?
+mt-fragmentsection	Lấy đúng hai nốt cuối của mô típ để viết tiếp phần sau thì làm ra sao?
+mt-phrasesection	Em nghe một đoạn không có lời thì dựa vào đâu để biết câu nhạc vừa dứt?
+mt-subphrase	Một câu nhạc dài có thể tách thành nhiều cụm ngắn ở những chỗ nào?
+mt-aabaform	Đánh hai đoạn giống nhau rồi chen một đoạn khác vào trước khi quay về đoạn đầu
+mt-abacform	Nếu phần thứ ba trở lại giống phần đầu nhưng đoạn cuối hoàn toàn mới thì ký hiệu hình thức thế nào?
+mt-harmonicallyclosedandopensections	Một phần kết bằng hợp âm chủ còn phần kia dừng ở át, phần nào còn phải đi tiếp?
+mt-sentencestructure	Lặp ý đầu rồi bẻ nhỏ ra để tăng đà về kết thì thuộc mẫu câu nào?
+mt-periodform	Câu sau bắt đầu giống câu trước nhưng kết dứt khoát hơn thì quan hệ hai câu gọi là gì?
+mt-elision	Hợp âm kết thúc đoạn trước cũng là chỗ bắt đầu đoạn sau thì có đếm ô đó hai lần không?
+mt-modemixturesection	Tại sao đang giọng Đô trưởng lại có thể dùng Fa thứ thay vì Fa trưởng?
+mt-jazzchordbasics	Trong tên hợp âm jazz chữ maj trước số chín có ý nghĩa gì?
+mt-howtowritejazzchords	Nhìn ký hiệu D9 em cần bấm những phím nào?
+mt-howtoanalyzejazzchords	Trong jazz nếu chỉ nhìn các nốt tay phải mà không có nốt gốc thì làm sao đoán được tên hợp âm?
+mt-jazzchordvoicings	Khi chơi jazz em nên bỏ bớt nốt nào và giữ nốt nào để tay trái không đụng người chơi bass?

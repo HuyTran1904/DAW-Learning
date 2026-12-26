@@ -1,0 +1,148 @@
+{
+  "id": "R05.10",
+  "problem": "Ba bài đều nghe ổn riêng lẻ nhưng khi phát liền lại như ba dự án rời. Sau khi đổi yêu cầu, bạn còn tìm lại đúng bản đã chọn và giải thích được vì sao chúng đi cùng nhau không?",
+  "input": "EP là tuyển tập ngắn. Mang vào ít nhất ba tác phẩm khác nhau đã hoàn thành, các bản trước, nguồn và ghi chú. Thời lượng dưới đây dành riêng cho biên tập và giao thử, chưa tính sáng tác, thu hay sản xuất.",
+  "alternative": "Không có khách hàng thì ghi tình huống mô phỏng và tự phản biện. Nếu thiếu nguồn, thử với ba dự án nhỏ tự làm có đủ thành phần. Chưa đủ thì lưu nháp, không nhân bản một bài.",
+  "minutes": [
+    12,
+    90,
+    150
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.02",
+      "why": "Phân biệt tác phẩm với phiên bản.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.09",
+      "why": "Kiểm bảng kê tệp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.10",
+      "why": "Thử khôi phục ở đường dẫn khác.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.07",
+      "why": "Dự toán thay đổi ngoài phạm vi.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu hai bài có cùng tiếng trống nhưng khi nối lại mất hướng, bạn sẽ kiểm tính thống nhất bằng cách nào mà không thêm hiệu ứng?",
+  "explain": "Thử mô tả vai trò từng bài, nghe chỗ tiếp giáp khi không nhìn tiêu đề rồi đổi vị trí trên danh sách thử. Màu chung có thể đến từ cách dành khoảng trống cho giọng, chứ không buộc mọi nhạc cụ giống nhau.",
+  "principles": [
+    "Bản sắc chung cần một quan hệ người nghe nhận ra. Tương phản có chủ đích cho từng bài một việc riêng. Ghi một câu cho người nghe dự kiến, một đặc điểm nối cả bộ và một điểm mỗi bài được phép khác.",
+    "Manifest là bảng chỉ đường đến từng bản. Đường dẫn tương đối được tính từ thư mục gói, nên người nhận có thể chuyển cả gói. Credit ghi ai làm gì. Quyền dùng, tệp nguồn và ghi công là ba câu hỏi riêng. Nếu thiếu căn cứ hãy ghi chưa rõ và giữ gói thử tại máy.",
+    "Một yêu cầu mới phải lần ra được phiên bản trước, điều chỉnh, chi phí và phép kiểm sau sửa. Một case study là câu chuyện ngắn có dẫn chứng từ vấn đề đến quyết định và điều còn chưa giải quyết."
+  ],
+  "example": "Bài giữa kết rất nhỏ. Nghe riêng không lỗi, khi nối thì tiếng đầu bài sau làm giật mình. Giả thuyết là khoảng nghỉ quá ngắn. Trên bản sao tăng riêng khe nối rồi nghe từ câu cuối đến hết câu đầu. Nếu dễ theo hơn mà nhịp tổng không chùng, giữ khe mới và ghi cả hai mã phiên bản.",
+  "exception": "Một cú chuyển đột ngột có thể là điểm kể chuyện chính. Nếu kéo khe làm mất bất ngờ mà bản cũ không gây khó chịu ở mức nhỏ, giữ tương phản và ghi lý do thay vì ép đồng đều.",
+  "steps": [
+    {
+      "action": "Trong thư mục thử tạo gói v01, giữ nguồn ở nơi cũ. Ghi đối tượng nghe, chủ đề, vai trò và điểm riêng từng bài, việc đã hoàn thành và số giờ còn lại.",
+      "check": "Mỗi dòng truy được một dự án khác. Đọc ba vai trò mà không cần tên tệp.",
+      "undo": "Nếu chỉ phân biệt được bằng số phiên bản, quay lại R05.02 chọn tác phẩm khác."
+    },
+    {
+      "action": "Trên Playlist thử xếp ba bản stereo, không đổi tốc độ hoặc kéo giãn. Nghe xuyên các chỗ nối ở cùng mức. Ghi đầu, đuôi và chỗ chuyển cần giữ.",
+      "check": "Đóng Playlist rồi mở từng tệp từ gói v01. Nộp bản đầu trong sổ khi mô tả đủ ý đồ và thứ tự.",
+      "undo": "Nếu thời lượng thay đổi, kiểm khớp tempo tự động và trở lại tệp gốc. Không lưu thử lên bản nguồn."
+    },
+    {
+      "action": "Sau khi nhận đề mô phỏng, ghi việc làm được, phần cần nguồn và chi phí dự kiến. Dựng v02 ở nơi mới. So từng điểm bị ảnh hưởng rồi nghe lại cả bộ.",
+      "check": "Lần được mỗi sửa từ yêu cầu tới tệp thay thế và có lý do cho phần từ chối.",
+      "undo": "Nếu thiếu thành phần, ghi rõ còn thiếu và đề xuất phương án được phép. Không đánh dấu đã giao đủ."
+    },
+    {
+      "action": "Ghi bảng kê, chép gói thử sang thư mục trống. Đóng phiên cũ, mở từng đường dẫn tương đối, kiểm định dạng, đầu và đuôi, đối chiếu credit. Chọn một sửa để viết case study.",
+      "check": "Mỗi tệp mở đúng khi không dùng mục gần đây. Có thể giải thích một thay đổi và một quyết định giữ nguyên.",
+      "undo": "Nếu còn trỏ về thư mục nguồn, sửa liên kết trên bản sao rồi kiểm lại. Không xóa nguồn để giả lập thiếu tệp."
+    }
+  ],
+  "checkpoint": "Từ một dòng bất kỳ, bạn tìm được đúng bản, đúng vai trò và một đặc điểm nghe ở cuối tệp không? Nếu chưa, sửa bảng kê trước khi giao.",
+  "compare": "Phát xuyên hai lần với mức thiết bị cố định. Giữ nguyên tệp khi thử bố cục. Đối chiếu tổng thời gian và từng chỗ nối, tránh kết luận từ bài lớn nhất.",
+  "vary": "Đổi người nghe từ người nghe trọn bộ sang người chỉ có một phút duyệt. Chọn đoạn giới thiệu và nêu phần trải nghiệm bị mất.",
+  "problems": [
+    {
+      "sign": "Không nghe ra sợi dây chung",
+      "test": "Che tên bài, so cách giọng vào và khoảng thở. Thử bỏ bài giữa trên danh sách sao.",
+      "remedy": "Nếu mạch nghe rõ hơn, xác định vai trò còn thiếu và biên tập điểm nối. Không thêm cùng hiệu ứng lên cả ba để che."
+    },
+    {
+      "sign": "Đổi tên làm mất dấu bản chọn",
+      "test": "Tìm cùng mã trong lịch sửa và nghe lại dấu hiệu ở cuối tệp.",
+      "remedy": "Gắn một mã ổn định cho mỗi tác phẩm, ghi phiên bản riêng. Kiểm lại từ bảng kê mới."
+    },
+    {
+      "sign": "Mở trên máy cũ được nhưng bản sao thiếu",
+      "test": "Mở bằng đường dẫn tương đối trong thư mục thử. So danh sách cảnh báo với nguồn đã kê.",
+      "remedy": "Bổ sung nguồn được phép hoặc ghi phần bị chặn rồi thử lại trên bản sao khác. Không gán tình trạng đã xác minh cho quyền tự khai."
+    }
+  ],
+  "hints": [
+    "Mỗi bài đang làm việc gì mà hai bài kia không thay được?",
+    "Bắt đầu từ bảng kê thay vì danh sách mở gần đây. Tìm một bản cuối và nghe qua chỗ nối của nó.",
+    "Gắn mã dự án và mã bản riêng, kiểm từng dòng trên thư mục sao rồi lần ngược từ thay đổi tới bản đầu."
+  ],
+  "assignment": "Biên tập EP cho một nhóm người nghe xác định. Chọn ít nhất ba tác phẩm, nộp v01 trước khi nhận thay đổi, sau đó lập gói sửa và lập luận nghệ thuật có thể kiểm lại.",
+  "output": "Giữ v01, v02, bảng kê và case study trên máy. Ghi đủ vai trò, màu chung, khác biệt và phần việc đã có. Lần chính cần hồ sơ ba bài và kết quả mở bản sao.",
+  "evidence": [
+    "Người nghe, chủ đề, màu chung, phần đã làm và quỹ giờ còn lại",
+    "Thứ tự bản đầu, vai trò và dấu hiệu riêng của ít nhất ba tác phẩm"
+  ],
+  "marker": "Mốc nghe · hai điểm nối và dấu hiệu cần giữ",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ kiểm số dòng, trường trống và mã trùng, không đọc thư mục, xác nhận quyền hay thay người duyệt. Phản hồi sau nộp là mô phỏng.",
+  "recheck": "Từ mã bản đầu tìm đúng dòng đã đổi, mở bằng đường dẫn trong bản sao và nghe xuyên điểm nối có liên quan.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Mạch EP và tương phản",
+      "levels": [
+        "Chỉ gom tệp",
+        "Nêu màu chung",
+        "Chứng minh điểm chung và vai trò riêng ở hai chỗ nối",
+        "Đổi đối tượng nghe vẫn bảo vệ được lựa chọn khác biệt"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phản hồi và chi phí",
+      "levels": [
+        "Không lưu yêu cầu",
+        "Liệt kê việc sửa",
+        "Truy hai ràng buộc đến bản sửa, thời gian và điều từ chối",
+        "Đổi phạm vi mà vẫn khôi phục được lập luận và bản cũ"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Gói có thể truy nguyên",
+      "levels": [
+        "Không tìm lại bản",
+        "Mở từ máy gốc",
+        "Theo bảng kê mở được bản sao và nêu phần quyền chưa rõ",
+        "Phát hiện sai bản, sửa và kiểm lại ở vị trí mới"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tự phản biện",
+      "levels": [
+        "Khẳng định đã xong",
+        "Nêu điểm chưa thích",
+        "Đối chiếu một thay đổi bằng mốc nghe và nêu chi phí",
+        "Bảo vệ quyết định khác sau khi thử với người nghe mục tiêu mới"
+      ]
+    }
+  ],
+  "recall": "Dùng ba tác phẩm khác để lập bộ giới thiệu ngắn cho người nghe mới. Chọn điểm mở, ghi lý do không dùng một ứng viên và kiểm lại gói bằng bảng kê.",
+  "week": "Một bản trong bộ khác thiếu bằng chứng được phép giao. Tự thiết kế gói thay thế, bảo toàn ý đồ chuyển đoạn và ghi điều chưa thể cam kết.",
+  "onward": "Lưu bảng kê của lần giao đã thử và một vấn đề cần kiểm ở dự án kế. Tự kiểm không phải chứng nhận nghề nghiệp.",
+  "source": "Quy trình biên tập và diễn tập cục bộ R03–R05. Không cung cấp ý kiến pháp lý.",
+  "review": "Ba tên tệp dễ bị đếm thành ba tác phẩm. Đòi đối chiếu vai trò và nguồn, đánh giá đường truy lại thay vì tự xác nhận quyền.",
+  "version": 91
+}

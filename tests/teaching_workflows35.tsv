@@ -1,0 +1,61 @@
+source	goal
+fl-midi	Gõ phím ngoài mà FL không phát âm, chuột thì có tiếng
+fl-piano	Chỉnh snap nhỏ hơn để bass vào trễ chút trên piano roll
+fl-quant	Muốn sửa nhịp tự động nhưng đừng mất cảm giác tay
+fl-quant	FL sửa vị trí bắt đầu mà giữ độ dài note thì chỉnh ở đâu
+fl-velocity	Muốn chỉnh độ nhấn mỗi ô Channel Rack
+fl-fpc	Một phím MIDI cho mỗi tiếng của bộ trống ảo
+fl-playlist	Mixer vẫn chạy mà em cần đánh dấu chorus trên Playlist để nhảy đến nghe
+fl-route	Đường âm thanh từ insert qua bus rồi mới ra master
+fl-strum	Piano Roll có thể rải từ cao xuống thấp giống đánh đàn guitar không
+fl-balance	Can thiệp âm lượng theo từng câu mà vẫn dùng fader để cân tổng
+fl-sampler	Chỉnh cho file trống nạp vào Sampler dứt sớm sau khi nhấc phím
+fl-automation	Tạo đường điều khiển để tiếng nhỏ dần ở cuối bài trên Playlist
+fl-edit	Đang chọn nhiều nốt MIDI, muốn bỏ vùng đã chọn trong Piano roll
+fl-shaper	Chuyển sang Mid thì phần giống nhau ở hai bên sẽ thế nào
+fl-shaper	Nghe riêng tín hiệu chung giữa trái phải bằng Stereo Shaper
+fl-fold	Núm nào ở Mixer giúp thử nghe như loa mono
+fl-audio	Khi chơi nhạc cụ ảo nghe chậm, có phải do độ dài bộ đệm âm thanh?
+fl-misc	Sau khi nhả nốt chỉnh giai đoạn nào để tiếng tắt chậm hơn
+fl-mixer	Giảm riêng level của kênh đàn trong mixer
+fl-eq	Ở FL muốn hạ cả vùng bass dưới một điểm cắt bằng EQ dạng shelf
+fl-record	Đã nhận MIDI rồi, sao thao tác vặn núm được ghi mà nốt đàn lại không được lưu
+fl-pattern	FL Studio có tính năng tự tìm chỗ trống để viết mẫu nhịp mới không
+fl-midi-export	Lưu lại các note dưới dạng tệp .mid để mở bằng phần mềm khác
+fl-export	Tách mỗi đường âm thanh trên mixer để mang sang dự án khác
+fl-peq2	EQ 2 của FL dùng để nghe vùng nào đang gắt
+fl-limiter	Cách đặt ceiling trong Fruity Limiter
+rb-voicing	Xếp lại hợp âm neo soul để giọng trên đi mượt
+rb-pino	Có nhất thiết phải chỉnh bass neo soul cho khớp phách nếu đánh lùi
+rb-earned	R&B làm vang giọng mà không nhòe backbeat
+trap-potila	Làm sao trộn trống kick với sub trong trap cho bớt tranh dải dưới
+trap-splice	Chọn cao độ cho bassline trap dựa trên kick hay hợp âm?
+pop-doubles	Vocal pop thu hai lượt thật khác gì chồng cùng file thu?
+pop-bvs	Làm sao cho backing không lấn lời lead pop
+pop-contrast	Muốn hook tương phản với verse bằng cách thay đổi số âm tiết và độ cao giọng hát
+pop-drop	Ngắt hẳn nhạc nền trước đoạn điệp khúc có làm người nghe chú ý hơn không
+pop-form	Intro và bridge nên được đặt chỗ nào trong cấu trúc bài hát
+pop-verse	Lời thay đổi theo từng khổ nhưng đoạn hát lặp lại giữ nguyên có phải điệp khúc
+pop-blues	Cách nhận ra chu kỳ mười hai ô trong blues
+live-utility	Dồn bass về mono trong Utility mà không thu hẹp dải cao
+live-instruments	Operator trong Ableton tạo âm bằng điều tần như thế nào?
+web-pan	Làm cách nào đưa tiếng từ trái qua phải với Web Audio API
+web-source	Chơi cùng mẫu ở tốc độ khác trong browser thì độ cao thay đổi thế nào
+web-delay	Muốn các tiếng nhại cách nhau lâu hơn bằng Web Audio dùng tham số nào
+web-filter	Chỉnh cutoff của bộ lọc trong Web Audio
+web-comp	Điều chỉnh threshold compressor bằng JavaScript
+web-wave	Sóng nào trong Web Audio chỉ có thành phần cơ bản
+web-conv	Trong web audio tái hiện độ vang của phòng bằng phản hồi xung
+web-analyse	Lấy các mức biên độ theo tần số bằng web audio api
+web-gain	Thay đổi âm lượng mượt trong trình duyệt bằng cách nào
+mir-rms	Đo năng lượng âm theo từng cửa sổ bằng Python librosa
+mir-onset	Tìm thời điểm có tiếng gõ xuất hiện bằng librosa
+mir-beat	BPM tự động ra gấp đôi khi dò phách với librosa
+window	Làm sao tránh bị loang phổ khi cắt khung FFT
+welch	PSD tính trung bình qua các khung cửa sổ gọi là gì
+resample	Muốn đổi sampling rate mà file không đổi độ dài nên làm sao trong scipy
+fft	Tại sao FFT âm thanh thực có hai phần phổ phản chiếu?
+peak-find	Cách tính khoảng cách tối thiểu giữa hai peak với scipy
+aud-click	Công cụ nào loại bớt các tiếng click nhỏ ngẫu nhiên trên Audacity
+aud-norm	Đưa tín hiệu lệch khỏi mốc không về trục giữa trong Audacity
+itu-1770	Thuật toán tiêu chuẩn tính loudness và true peak nằm ở tài liệu nào

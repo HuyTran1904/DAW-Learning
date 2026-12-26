@@ -1,0 +1,132 @@
+{
+  "id": "A02.05",
+  "problem": "Bạn muốn đường cao có cá tính riêng khi đổi tâm. Nhưng vừa cho bè trên hát hay hơn thì người nghe nhớ nó thay cho câu chính. Hãy tự thiết kế hai cách để bè phụ có hướng mà biết nhường.",
+  "input": "Một đoạn tự viết có điểm đổi tâm, lead đã chốt và ít nhất một khoảng giọng nghỉ hoặc ngân dài. Chọn trước âm vực sử dụng được của nhạc cụ phụ.",
+  "alternative": "Không có giọng thật thì dùng một lead nhạc cụ, gõ theo chỗ lấy hơi dự kiến. Viết tên nốt hoặc lần theo Piano roll nếu không tiện hát bè trên.",
+  "minutes": [
+    5,
+    17,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.01",
+      "why": "Xác định nơi nghe đích mới.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.05",
+      "why": "Viết đường bè dễ theo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.07",
+      "why": "Giữ một vai dẫn trong cùng chất tiếng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hạ nhỏ bè cao có luôn trả vai chính cho giọng không?",
+  "explain": "Một đường vươn lên cao, đổi hướng mạnh hoặc phát đúng chỗ trống có thể vẫn hút chú ý dù nhỏ. Cần nghe cả thời điểm nhấn và thế chuyển động.",
+  "principles": [
+    "Đường bè độc lập có nơi xuất phát, hướng và điểm đến riêng. Độc lập không đòi mọi nốt phải đi ngược lead. Một âm giữ trong lúc lead đổi hoặc một khoảng im trước khi trả lời cũng tạo phân công.",
+    "Xem hai đỉnh gồm đỉnh cao độ và đỉnh chú ý. Chúng có thể khác nhau do lực, âm sắc, thời điểm và lời. Trong đoạn chuyển, bè trên có thể chỉ đường tới tâm mới hoặc tạo cầu nối còn giọng giữ cao trào."
+  ],
+  "example": "Một bè đi liền qua ranh giới giúp nối êm nhưng đạt nốt cao lúc ca sĩ nhấn chữ. Chuyển điểm nổi của bè sang khe sau chữ, hoặc trao chuyển động cho bè trong tại đó. Nếu nghe riêng vẫn nhớ hướng và ghép lại vẫn nhắc đúng lời, giữ cách phân lượt.",
+  "exception": "Hai bè có thể chủ ý cùng bật để tạo một nhấn tập thể. Nếu nhiệm vụ là cùng hô, trùng đỉnh không phải lỗi. Kiểm lại điều phải nổi sau nhấn ấy.",
+  "steps": [
+    {
+      "action": "Trên Playlist nghe lead riêng, gõ chữ quan trọng và đánh dấu khoảng nó nhường. Vạch giới hạn thấp cao cho bè mới và điểm đến sau chuyển.",
+      "check": "Có khoảng để bè nói và một điểm cấm tranh được mô tả bằng tai.",
+      "undo": "Nếu lead liên tục, tìm nơi nốt giữ ổn định hoặc nhịp ít nhấn thay vì buộc có khoảng im."
+    },
+    {
+      "action": "Trong hai pattern tự viết hai đường trên khác nguyên tắc. Thử hướng nối liên tục ở một bản và cách xuất hiện có chọn lọc ở bản kia, hoặc tự chọn hai hướng khác. Nghe từng đường không có lead.",
+      "check": "Mỗi bè tự có mạch tới đích, không vượt giới hạn, khác nhau ngoài âm lượng.",
+      "undo": "Nếu nghe như chỉ nhảy giữa các đỉnh khối, thử nối vị trí gần hơn hoặc làm rõ nơi đổi hướng."
+    },
+    {
+      "action": "Ghép lại cùng lead, cân hai nền, hát hoặc chỉ bè phụ rồi nhắc câu chính ở lượt khác. Nghe từ trước chuyển tới câu sau.",
+      "check": "Biết lúc nào tai đổi đối tượng và còn nhận ra tâm mới không.",
+      "undo": "Nếu bị hút khỏi chữ, thử đổi vị trí nhấn trước khi hạ mức. Nếu mất đường phụ, trả một dấu nhận diện ở phần đáp."
+    }
+  ],
+  "checkpoint": "Khi vắng giọng, bè ấy đi tới đâu? Khi có giọng, bạn muốn người nghe nhớ đường ấy ngay hay chỉ nhận ra khi nghe lại?",
+  "compare": "So hai cách với cùng lead và cùng điểm đến. Dừng khi mỗi bè phụ còn đường giải thích được và bản chọn đạt thứ bậc đã hứa ở chữ neo.",
+  "vary": "Cấm bè phụ vượt đỉnh của giọng tại vùng chuyển. Tìm cách mở cảm giác chiều cao bằng khoảng trống hoặc hướng đi của bè trong.",
+  "problems": [
+    {
+      "sign": "Bè cao chiếm câu chính",
+      "test": "Đánh dấu hai nơi có cùng nhấn, tắt riêng đầu bè phụ ở đó.",
+      "remedy": "Dời đỉnh phụ vào khoảng đáp hoặc giảm chuyển động ngay dưới chữ, kiểm lại cả lần đi vào."
+    },
+    {
+      "sign": "Bè riêng không theo nổi",
+      "test": "Đi từng quãng qua chỗ đổi giọng, tìm bước nhảy không có điểm tới rõ.",
+      "remedy": "Đổi thế xếp hoặc đặt khoảng lấy đà, kiểm nằm trong vùng nhạc cụ."
+    },
+    {
+      "sign": "Hai đường nghe không khác",
+      "test": "So khi nghe riêng rồi ghép, ghi âm đầu tiên còn nhớ.",
+      "remedy": "Nếu chỉ khác khi nhìn nốt, thiết kế lại thời điểm nhập hoặc hướng chung, không đơn thuần tăng mức."
+    }
+  ],
+  "hints": [
+    "Đỉnh chú ý đang thuộc ai?",
+    "Gõ theo chữ nhấn và nghe xem bè phụ có nhấn cùng nơi không.",
+    "Giữ đích mới, làm thưa bè trên quanh chữ rồi thử trao nhấn vào khoảng đáp."
+  ],
+  "assignment": "Sáng tạo hai đường phụ khác nhau cho cùng một lead qua một lần đổi tâm. Tự đặt giới hạn âm vực, bảo vệ một chữ hoặc nhấn và chỉ ra cách mỗi bè có mạch riêng. Không thay lead để nhường chỗ.",
+  "output": "Giữ hai pattern và nộp A/B cùng vùng. Ghi âm vực thực của bè phụ, đỉnh chú ý và giới hạn nếu chưa có người hát.",
+  "evidence": [
+    "Âm vực, nhấn phải giữ và điểm đích",
+    "Hai nguyên tắc dẫn bè, đường riêng và lựa chọn khi ghép",
+    "Ai chiếm chú ý qua điểm chuyển và vì sao"
+  ],
+  "marker": "Mốc nghe · nhấn chính, điểm đổi tâm và điểm bè phụ tới",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ngân được hoặc thấy nằm trong lưới chỉ là kiểm sơ bộ. Chưa có người diễn thì chưa xác nhận độ thuận tay hay giọng thực.",
+  "recheck": "Tắt hình, nghe lại hai WAV, chỉ đường bè khi nghe riêng trong dự án rồi gõ lại đúng nhấn chính khi ghép.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đường bè riêng",
+      "levels": [
+        "Chỉ nhân đôi lead",
+        "Có một nét nhận ra",
+        "Hai đường có hướng, đích và giới hạn âm vực",
+        "Đổi được thế xếp khi nhạc cụ không giữ nổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chủ động phân vai",
+      "levels": [
+        "Luôn để âm cao thắng",
+        "Giảm mức khi lấn",
+        "Tổ chức nhấn và khoảng hở theo vai đã chọn",
+        "Biết lúc cần cùng nhấn rồi nhường lại"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Theo sự chú ý",
+      "levels": [
+        "Chỉ nhìn nốt cao",
+        "Nhận đỉnh cao độ",
+        "Đối chiếu điều nhớ khi tách và ghép",
+        "Phân biệt đỉnh cao độ với điểm hút tai thực"
+      ]
+    }
+  ],
+  "recall": "Giữ đỉnh cho lead, viết hai đường trong giới hạn thấp hơn tại chỗ nhấn. Thử mở bằng hướng đi của bè giữa và nộp hai phương án.",
+  "week": "Tạo hai bè phụ thay thế cho câu gần như không có khoảng nghỉ. Tự chọn tín hiệu nhường, giữ giới hạn người chơi và nộp hai bản chứng minh đích mới vẫn rõ.",
+  "onward": "Khi muốn làm hướng đi gấp hoặc thong thả hơn mà không đổi tốc độ bài, kiểm nhịp hòa âm ở A02.06.",
+  "source": "Hai bè mới do người học thiết kế trong Piano roll, đối chiếu đường riêng với giọng và vị trí đỉnh.",
+  "review": "Đề mở chấm khả năng kiểm soát thứ bậc, không bắt mọi bè đi ngược hoặc tách nhịp tuyệt đối.",
+  "version": 91,
+  "creation": "Tự chọn hai đường bè khác cơ chế và âm vực giới hạn, bảo vệ chữ neo và tổ chức đỉnh chú ý qua một lần chuyển tâm."
+}

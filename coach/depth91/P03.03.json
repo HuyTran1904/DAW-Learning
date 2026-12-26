@@ -1,0 +1,102 @@
+{
+  "id": "P03.03",
+  "problem": "Bạn muốn có một nhịp thở trước cú trống nhưng bass chỉ chuyển từ lấn sang cụt. Có thể cho nó bắt đầu tàn sớm mà vẫn mềm không?",
+  "input": "Một kênh bass có thể chỉnh độ ngân và hai mốc, một cần hở và một cần liền.",
+  "alternative": "Thiếu điều khiển nhả, thử nốt ngắn và dài trên cùng nguồn. Đánh dấu phần chỉnh đường bao chưa làm được.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.01",
+      "why": "Phân biệt thời gian giữ phím với thời gian nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P02.06",
+      "why": "Xác định cú kick bị che.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai bản có thể cùng hết âm ở một mốc mà một bản nghe rơi gấp hơn không?",
+  "explain": "Có. Lúc bắt đầu buông và tốc độ âm tàn sau buông cùng góp vào đường đi của mức âm.",
+  "principles": [
+    "Envelope là đường bao mô tả một thuộc tính thay đổi theo thời gian. Ở đây theo mức âm. Release là giai đoạn sau nhả, trên nguồn có phản ứng với nhả.",
+    "Khác bài F04.01, lần này cần chọn giữa sửa từng lệnh và sửa đường bao có thể ảnh hưởng nhiều nốt, kể cả chỗ đang cần liền."
+  ],
+  "example": "Rút Release làm lộ cú kick nhưng nốt giữ ở câu sau thành cụt. Trả Release, kéo cạnh phải một nốt về sớm hơn. Nếu khe vẫn rõ và câu sau liền, ưu tiên sửa cục bộ.",
+  "exception": "Nguồn phát hết mẫu không theo độ dài lệnh có thể cho cùng đuôi ở mọi lần kéo. Lúc ấy phải xác minh cơ chế phát trước.",
+  "steps": [
+    {
+      "action": "Đánh dấu chỗ muốn bass lắng trong Playlist. Ở A, trong Piano roll chỉ rút cạnh phải nốt trước mốc.",
+      "check": "Nghe khi nào thân bắt đầu yếu đi và lúc nào kick rõ.",
+      "undo": "Nếu không thay đổi, kiểm đáp ứng nhả bằng một nốt đứng riêng."
+    },
+    {
+      "action": "Ở B từ gốc, giữ chiều dài lệnh và giảm riêng Release của đường bao âm lượng nếu có. So cả chỗ liền.",
+      "check": "Ghi hình dáng phần tàn và tác động lên nốt khác.",
+      "undo": "Nếu cụt, trả thiết lập rồi thử buông sớm hơn với đuôi cũ."
+    }
+  ],
+  "checkpoint": "Khe đủ cho đầu kick nhưng phần trước có còn hướng đi không?",
+  "compare": "So cùng tiếng, mức và nhịp. Chọn bản có khe vừa đủ và giữ được nốt cần liền.",
+  "vary": "Thử để một nốt bắc qua nhấn tiếp. Nêu dấu phân biệt sự liền có chủ ý với đuôi vô tình che.",
+  "problems": [
+    {
+      "sign": "Nốt nào cũng bị cụt",
+      "test": "Xem bạn đã đổi cạnh một nốt hay Release của cả nguồn.",
+      "remedy": "Trả nguồn rồi can thiệp riêng nốt gây lấn, nghe lại chỗ liền."
+    },
+    {
+      "sign": "Cả hai phép thử không đổi",
+      "test": "Tắt đường vang và kiểm đường bao đang điều khiển âm lượng hay bộ lọc.",
+      "remedy": "Dùng tiếng đáp ứng nhả để kiểm thao tác rồi ghi giới hạn của tiếng gốc."
+    }
+  ],
+  "hints": [
+    "Bạn muốn buông sớm hay tàn nhanh?",
+    "Nghe một nốt khác dùng chung nguồn sau mỗi phép thử.",
+    "Trả phần nhả gốc, rút riêng mép phải rồi so chỗ phải hở và chỗ phải liền."
+  ],
+  "assignment": "Tạo khoảng thở ở một chỗ, giữ liền ở chỗ khác. Đối chiếu thay đổi thời gian giữ với thay đổi độ tàn và bảo vệ phạm vi chỉnh.",
+  "output": "Hai lần thử lưu trong FLP riêng và nhận xét về điểm cần giữ.",
+  "evidence": [
+    "Mốc buông, lúc âm lắng và điều nghe ở đầu kick",
+    "Nốt cần liền bị tác động thế nào ở từng nhánh"
+  ],
+  "marker": "Mốc nghe · khe giữa bass và cú kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Release tùy nhạc cụ, độ dài núm không xác nhận số giây nghe được. Nếu thiếu điều khiển hãy ghi chưa thử.",
+  "recheck": "Bật lại gốc, so nốt ở xa mốc sửa rồi trở về chỗ hở.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách hai điều khiển",
+      "levels": [
+        "Thay đồng thời",
+        "Kéo được đuôi lệnh",
+        "Tách hai nhánh, kiểm nốt khác",
+        "Phát hiện nguồn bỏ qua nhả"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ thở",
+      "levels": [
+        "Rút tối đa",
+        "Lộ được kick",
+        "Giữ được cả liền lẫn hở",
+        "Bảo vệ một lần chồng có ý"
+      ]
+    }
+  ],
+  "recall": "Trên một nguồn khác, thử rút Release trước rồi trở lại độ ngân cũ. Chỉ mốc đổi quyết định của bạn.",
+  "week": "Làm hai lần chuyển trong một đường bass mới, một cần liền qua nhấn và một cần hở. Thử đạt cả hai mà không thay tiếng.",
+  "onward": "Dùng hai dạng đuôi để phân vai trọng lượng cho kick và bass ở P03.04.",
+  "source": "Image-Line, Channel Settings, đường bao âm lượng và Release.",
+  "review": "Nhả nhanh có thể làm cụt những nốt khác. Kiểm ngoài chỗ sửa để chọn mức can thiệp.",
+  "version": 91
+}

@@ -1,0 +1,145 @@
+{
+  "id": "P04.10",
+  "problem": "Bạn nghe đi nghe lại thì thấy hook rất rõ. Sau khi tắt dự án, bạn còn tự bắt đầu được ý đó và biết lần thứ hai khác gì không?",
+  "input": "Một ý tự làm, nền riêng, hai cách đi câu bạn có thể hát, chơi hoặc nhập. Cần thời gian nghỉ riêng bên ngoài buổi làm và thư mục lưu demo.",
+  "alternative": "Dùng lead nhạc cụ khi thiếu micro. Có thể gõ và chỉ hướng câu sau khi nghỉ. Ghi chưa kiểm thanh điệu, hơi và độ rõ lời hát nếu không có giọng.",
+  "minutes": [
+    6,
+    27,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.05",
+      "why": "Nếu có lời, phân biệt nhấn với nghĩa.",
+      "kind": "Nên biết"
+    },
+    {
+      "id": "P04.07",
+      "why": "Kiểm nhớ chưa nghe mồi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.08",
+      "why": "Giữ dấu khi lặp lại.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Xuất và mở lại đúng vùng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bạn muốn người nghe nhắc lại phần nào khi nền tắt? Lần hai phải cho thêm điều gì để đáng nghe tiếp?",
+  "explain": "Chọn một dấu nhận diện để thử nhớ và một nhiệm vụ khác cho lần trở lại. Hai quyết định này sẽ chỉ chỗ cần thay và chỗ cần giữ khi dựng demo.",
+  "principles": [
+    "Một demo đủ để thử ý cần có điểm vào, sự phát triển và cách hạ câu có chủ đích. Hai lần chép nguyên một vòng chưa cho biết vì sao lần hai xuất hiện.",
+    "Tách ba bằng chứng. Nghe riêng câu xem có dấu tự nhận, nghe với nền xem điểm đó còn rõ, sau nghỉ tái hiện khi chưa mở dự án. Nếu có lời, chép lại chỗ chưa chắc trước khi nhìn văn bản."
+  ],
+  "example": "Khi nghe riêng bạn gõ được hạt nhân. Có nền, bè đáp lấn đúng chữ mang ý ở lần hai. Bạn thử cho đáp nhận phần đuôi và giữ nguyên câu chính. Sau nghỉ, nhớ được điểm nhấn nhưng còn lạc bước kết. Lưu bản dễ nhận và ghi điểm kết cho lần sửa tiếp.",
+  "exception": "Một câu khó hát không mặc nhiên là ý kém nếu mục tiêu là lead nhạc cụ. Đặt phép thử theo vai, có thể dùng gõ và chỉ hướng thay vì bắt chước toàn bộ quãng.",
+  "steps": [
+    {
+      "action": "Trong Playlist dựng mở, hai lần xuất hiện của ý và kết riêng. Trên hai nhánh cùng nền thử hai cách đặt lời hoặc hướng đi của lead. Ghi trước dấu muốn nhớ.",
+      "check": "Chỉ nơi lần sau thay vai và cách kết khác lần quay về đầu.",
+      "undo": "Nếu chỉ có một vòng lặp, tắt lặp, thử một lần rút lớp hoặc thay chỗ hạ câu để báo dừng."
+    },
+    {
+      "action": "Nghe lần lượt câu riêng, nền riêng và cả bản. Nếu có lời, cất văn bản rồi ghi chữ nghe chưa rõ. Chọn một nhánh theo hai mốc và kiểm khoảng thở.",
+      "check": "Ghi khác biệt giữa mất dấu khi có đệm và tự quên khi thiếu đệm.",
+      "undo": "Nếu lẫn một nốt lúc hòa âm đổi, thử P04.09 trước khi viết lại hook."
+    },
+    {
+      "action": "Lưu dự án và xuất WAV toàn demo. Đóng dự án, nghỉ và tự gõ hoặc ngân trước khi mở tệp. Ghi thời gian, âm mồi nếu có, rồi kiểm đầu, lần trở lại và đuôi trong WAV.",
+      "check": "Tìm lại đúng hai lần xuất hiện, đối chiếu chỗ nhớ khác và xác nhận phần kết không bị cắt.",
+      "undo": "Nếu tệp hụt, sửa vùng xuất. Nếu đã nghe mồi thì ghi đúng rồi để một lượt mới kiểm độc lập."
+    }
+  ],
+  "checkpoint": "Bạn còn nhớ tiết tấu hay cả hướng nốt? Khi bật nền, phần nào gợi câu thay cho lead?",
+  "compare": "Cân mức hai cách đặt trên cùng nền, nghe qua cả đoạn dẫn và đuôi. Chốt khi biết cái gì cần giữ, điểm còn vướng và cách thử tiếp sau nghỉ.",
+  "vary": "Đổi vai từ lời sang đàn hoặc ngược lại. Giữ một dấu cốt lõi nhưng tự tìm cách kết khác.",
+  "problems": [
+    {
+      "sign": "Lần hai không nhận ra",
+      "test": "Tắt bè đáp và gõ riêng dấu chung của hai lần.",
+      "remedy": "Trả phần mở quen hoặc để đáp vào muộn hơn, kiểm lại trong nền."
+    },
+    {
+      "sign": "Sau nghỉ chỉ nhớ tiếng đệm",
+      "test": "Tắt đệm và thử gõ câu trước khi nhìn nốt, ghi vị trí quên.",
+      "remedy": "Thử làm rõ một nhấn hoặc khoảng thở của câu. Để lần nghỉ khác kiểm, không tính ngay sau tập."
+    },
+    {
+      "sign": "Kết như bị cắt",
+      "test": "Nghe khi tắt vòng trong Playlist và so đuôi WAV.",
+      "remedy": "Nếu dự án cũng cụt, thử cách buông câu. Nếu chỉ tệp cụt, kiểm độ dài vùng và xử lý đuôi."
+    }
+  ],
+  "hints": [
+    "Bạn muốn tự nhớ một dấu nào ngày mai?",
+    "Tắt riêng lead rồi tắt nền, kiểm lớp nào đang gợi dấu đó.",
+    "Giữ dấu quen ở đầu lần hai, giao một phần kết cho bè đáp rồi thử nghe sau khi nghỉ."
+  ],
+  "assignment": "Làm demo cá nhân có mở, hai lần trình bày ý chính và kết riêng. So hai phương án, kiểm lời hoặc đường lead khi tắt nền, ghi một lượt tự nhớ sau nghỉ và giao WAV của bản chọn.",
+  "output": "Demo WAV đã mở lại, mã dự án cùng hai nhánh, phiếu thử nhớ và điều muốn sửa. Giữ hồ sơ cho P07.10.",
+  "evidence": [
+    "Hai lần xuất hiện, khác biệt và dấu báo kết trong WAV",
+    "Hai cách đặt lời hoặc lead, phần rõ khi tách và khi ghép",
+    "Thời gian nghỉ, dấu tự nhớ, điểm vấp và hỗ trợ nếu có"
+  ],
+  "marker": "Mốc nghe · lần nhận ra ý trở về và điểm hạ câu",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Tệp có tín hiệu không xác nhận lời rõ, sức nhớ hoặc phản ứng của khán giả. Giữ riêng nhận xét tự khai và phần chưa thử bằng giọng.",
+  "recheck": "Mở lại đúng WAV sau khi đã tự tái hiện, so ba mốc. Để một lượt khác kiểm lại nếu cần âm mồi.",
+  "criteria": [
+    {
+      "axis": 5,
+      "title": "Phát triển demo",
+      "levels": [
+        "Chỉ lặp vòng",
+        "Có hai lần chưa phân vai",
+        "Lần hai còn dấu và có nhiệm vụ mới, có kết",
+        "Đổi vai lead nhưng giữ nhận diện trong demo khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm sau nghỉ",
+      "levels": [
+        "Hát theo bản phát",
+        "Ghi được dấu khi tắt nền",
+        "Tự tái hiện trước khi nghe và đối chiếu cả phần vấp",
+        "Tách nhớ màu, nhịp và hướng sau khi thay tiếng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn cách đặt câu",
+      "levels": [
+        "Chọn theo độ to",
+        "Có hai bản",
+        "Dẫn hai vị trí cụ thể và giới hạn lời hoặc lead",
+        "Đổi tiêu chí khi chuyển từ hát sang đàn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tự cứu bản giao",
+      "levels": [
+        "Xuất rồi bỏ qua",
+        "Nghe một mốc",
+        "Tách lỗi phối, nhớ và cắt đuôi, kiểm WAV",
+        "Tìm được mốc mới cần sửa khi đổi bối cảnh"
+      ]
+    }
+  ],
+  "recall": "Làm một demo khác có cùng nhiệm vụ nhận lại nhưng đổi vai dẫn ở lần hai. Thử bắt đầu từ giữa sau nghỉ rồi xuất WAV của bản chọn.",
+  "week": "Từ một ý mới, chuyển giữa câu nói tự viết và nhạc cụ hoặc hai kiểu phát âm khác nhau. So hai cách kết và thử nhớ khi bỏ cả màu tiếng cũ trước khi giao WAV.",
+  "onward": "Ghi tên các tiếng đang làm đúng vai. Sang P05 kiểm có thể bớt lớp hoặc thay nguồn nào trước khi xử lý.",
+  "source": "Demo cá nhân, phép thử tự nhớ, ghi chú về lời và WAV do học viên giao.",
+  "review": "Không suy sức hút từ một lượt hát theo. Kiểm dấu riêng, ghép nền rồi ghi lần nhớ trước khi phát lại.",
+  "version": 91
+}

@@ -1,0 +1,97 @@
+{
+  "id": "P05.05",
+  "problem": "Cú gõ nghe như đâm vào tai nhưng kéo nhỏ cả kênh thì không còn thân. Bạn sẽ thử hai cách sửa trên hai bản sao.",
+  "input": "Một đoạn gõ tự thu có cú gần nhau và khoảng nghỉ. Kéo vào Playlist, giữ bản nguyên vẹn ở đường riêng.",
+  "alternative": "Không có mic, dùng tiếng gõ được phép chỉnh. Nếu bản FL thiếu tay nắm fade, vẽ đường mức trên bản sao trong trình sửa âm thanh cục bộ.",
+  "minutes": [
+    4,
+    12,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.03",
+      "why": "Phân biệt thời gian vào và âm tàn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Rút ngắn đuôi có nhất thiết làm cú gõ bớt sắc không?",
+  "explain": "Nếu phần sắc nằm ngay đầu, đuôi ngắn còn có thể khiến đầu nổi hơn. Hãy nghe cả khoảng sau cú.",
+  "principles": [
+    "Transient là thay đổi nhanh ở đầu tiếng. Thân là phần tiếp theo cho ta cảm giác vật liệu và độ dày. Fade in làm mức tăng dần, fade out làm mức giảm dần.",
+    "Giữ nguyên vị trí clip để tách cảm giác vào trễ vì mất cạnh khỏi sự dịch chuyển thật trên lưới. Nghe thân ở mức tương đương trước khi phán xét đầu."
+  ],
+  "example": "Một tiếng gõ gỗ che chữ sau nó. Nghi đuôi ngân nên rút phần cuối ở bản thứ nhất, làm mềm đầu ở bản thứ hai. Nếu chỉ bản đầu trả lại chữ mà vẫn gõ theo được, giữ đầu nguyên.",
+  "exception": "Khi tiếng sắc va đúng đầu chữ, rút đuôi có thể chỉ làm tiếng mỏng mà lời vẫn khuất.",
+  "steps": [
+    {
+      "action": "Trên Playlist, phóng to cú đầu ở bản sao thứ nhất. Kéo mép fade cuối về trái, giữ đoạn đầu nguyên.",
+      "check": "Đuôi dừng êm trước cú sau, chỗ bắt đầu vẫn khớp.",
+      "undo": "Nếu thân biến mất, hoàn tác và thu ngắn vùng fade."
+    },
+    {
+      "action": "Ở bản sao khác, kéo fade đầu từ mép trái vào ít một. Đổi lượt nghe từng bản, tắt hai bản còn lại.",
+      "check": "Chỉ độ rõ của cú chạm đổi. Thân còn đủ để nhận tiếng.",
+      "undo": "Nếu tưởng nốt bị chậm, đối chiếu vị trí mép và giảm fade trước khi dịch clip."
+    }
+  ],
+  "checkpoint": "Gõ theo khi giấu màn hình. Cú nào khó bắt hơn và phần âm nào còn nằm dưới chữ kế?",
+  "compare": "So từng bản với gốc ở cùng vị trí, cân theo thân, kiểm cả trong nhạc. Dừng khi giữ được nhấn và nghe rõ chỗ cần nhường.",
+  "vary": "Dùng cú thưa hơn để thử đuôi dài làm nhiệm vụ lấp khoảng nghỉ.",
+  "problems": [
+    {
+      "sign": "Có tiếng tách mới",
+      "test": "Nghe sát chỗ kết ở tốc độ gốc rồi hoàn tác riêng mép cắt.",
+      "remedy": "Nới mép và để mức về êm, kiểm cả lượt nối vòng."
+    },
+    {
+      "sign": "Hai fade nghe giống nhau",
+      "test": "Tắt đường gốc, thử một fade dài dễ nhận rồi nghe từng mép.",
+      "remedy": "Nếu vẫn giống, kiểm clip nào thật sự phát. Trả độ dài thử, ghi ngưỡng chưa phân biệt."
+    }
+  ],
+  "hints": [
+    "Cú gây khó ở lúc chạm hay lúc tiếng sau tới?",
+    "Tắt nền và chỉ nghe khoảng giữa hai cú.",
+    "Giữ một bản gốc, rút phần cuối ở bản khác rồi phục hồi trước khi thử đầu."
+  ],
+  "assignment": "Từ cùng tiếng gõ, tạo một vế nhẹ và một câu đáp rõ cạnh mà người nghe vẫn bắt được nhịp ở cả hai. Không đổi thời điểm các cú.",
+  "output": "Lưu ba clip đối chiếu và đoạn ghép trong project mới, ghi vị trí đã sửa.",
+  "evidence": [
+    "Đầu và thân của hai cách sửa",
+    "Cú giữ nhịp và khoảng cần nhường"
+  ],
+  "marker": "Mốc nghe · từ điểm chạm qua đầu cú liền sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Vị trí trùng trên lưới không đảm bảo người nghe cảm nhận cú vào cùng lúc.",
+  "recheck": "Mở lại đoạn ghép, che Playlist, gõ theo và đổi từng vế về tiếng gốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe hai mép",
+      "levels": [
+        "Chỉ nói gắt",
+        "Khoanh được cú",
+        "Tách dấu đầu khỏi đuôi bằng hai phép thử",
+        "Nhận ra khi mất cạnh làm lệch cảm giác nhịp"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Giữ thân",
+      "levels": [
+        "Dời cú ngoài ý",
+        "Có hai bản",
+        "Giữ mốc, thân và mép êm",
+        "Kiểm lại ở khoảng nghỉ khác"
+      ]
+    }
+  ],
+  "recall": "Với một tiếng chạm có thân rất ngắn, tìm giới hạn làm mềm mà còn nhận ra chất liệu và chỗ rơi.",
+  "week": "Trên đoạn có lời tự thu, làm một cú trả lời rõ khi trống lời nhưng lùi khi trùng phụ âm. Nêu khi nào bỏ cú hợp hơn sửa mép.",
+  "onward": "Để ý các thay đổi bên trong phần thân khi sang P05.06.",
+  "source": "Image-Line, Playlist Audio Clip fades. Dùng chức năng tương đương khi phiên bản thiếu tay nắm.",
+  "review": "Đuôi ngắn không đồng nghĩa đầu mềm. Kiểm bằng hai bản sửa độc lập và khả năng bắt nhịp.",
+  "version": 91
+}

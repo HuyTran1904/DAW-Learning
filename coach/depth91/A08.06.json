@@ -1,0 +1,106 @@
+{
+  "id": "A08.06",
+  "problem": "Bạn muốn gợi một nơi mình từng sống. Ngoài tên một loại đàn, bạn có thể kể lại điều mình thực sự nghe được bằng cách nào?",
+  "input": "Một câu nói tự nghĩ về ký ức của bạn và nền tự viết. Ghi riêng ai tạo chất liệu, điều được phép dùng và điều chỉ là liên tưởng.",
+  "alternative": "Không cần ghi âm. Đọc ở hai tốc độ, ghi lại nhịp thở bằng nét bút và tự chơi câu đáp trên tiếng sẵn có.",
+  "minutes": [
+    5,
+    12,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "A08.01",
+      "why": "Phân biệt đặc điểm nghe được với giả định.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A08.05",
+      "why": "Kiểm độ rõ khi bè thay đổi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ tiếng dễ khiến bạn liên tưởng tới địa điểm, chi tiết nào còn giúp bạn nhớ câu chuyện?",
+  "explain": "Cách ngắt trước một từ và cách kéo giọng qua từ đó có thể làm thay đổi trọng tâm. Vì cùng một người cũng nói khác khi đổi hoàn cảnh, chỉ mô tả lần thể hiện cụ thể.",
+  "principles": [
+    "Nhấn có thể do độ dài, điểm vào hoặc cách phát âm. Kiểm từng yếu tố để tránh gọi mọi thay đổi là nhấn mạnh.",
+    "Ghi riêng ký ức, thao tác nghe được và nguồn. Tự nhận ra một nét quen không cho phép gán nó cho cả cộng đồng hay dùng bản thu của người khác."
+  ],
+  "example": "Một người thường dừng trước tên con đường khi kể chuyện. Họ cho nền nhường chỗ ấy và để bè đáp kéo sang sau. Khi rút bè, khoảng đợi vẫn kể được sự chần chừ nên họ giữ bản ít tiếng.",
+  "exception": "Câu nói tự nhiên có thể vướng nhịp mới. Thử thay phân vai phía dưới trước khi buộc mọi âm tiết về lưới. Kiểm lại nghĩa sau mỗi lần dời.",
+  "steps": [
+    {
+      "action": "Đọc câu hai lượt. Đánh dấu khe thở và âm kéo trong Playlist, ghi điều nào lặp lại và điều nào chỉ có ở lượt sau.",
+      "check": "Có hai vị trí bạn tự trình bày lại được.",
+      "undo": "Nếu không nghe nét lặp, chọn một cách nói có chủ ý và ghi là lựa chọn sáng tác."
+    },
+    {
+      "action": "Trên bản sao, giữ nền rồi đổi vị trí một nét theo lưới trong Piano roll. So với cách ngắt tự nhiên. Tắt lớp tô màu ở cả hai.",
+      "check": "Tìm xem trọng tâm câu đổi trước hay sau khi tắt lớp.",
+      "undo": "Nếu dời cả clip làm đổi hai nét, trả lại rồi chỉ sửa điểm vào cần thử."
+    }
+  ],
+  "checkpoint": "Bạn có thể nói gì về đoạn vừa nghe nếu không dùng tên địa phương?",
+  "compare": "Cân mức hai đoạn, đọc lại theo từng bản. Chọn cách giữ được trọng tâm mong muốn rồi rút một trong hai quyết định để kiểm lý do.",
+  "vary": "Giữ cách ngắt, thay luyến bằng nhạc cụ đáp. Kiểm xem liên tưởng cá nhân có còn mà câu vẫn rõ nghĩa.",
+  "problems": [
+    {
+      "sign": "Chỉ có tên vùng trong mô tả",
+      "test": "Giấu nhãn và tắt tiếng mang tên gợi ý, tự chỉ hai thời điểm.",
+      "remedy": "Viết lại bằng hành động cụ thể. Bỏ kết luận về xuất xứ nếu chưa có căn cứ."
+    },
+    {
+      "sign": "Dời nhấn làm nghe sai chữ",
+      "test": "Đọc không nhạc rồi nói theo bản đã dời, đối chiếu âm đổi nghĩa.",
+      "remedy": "Trả dáng nói, chuyển nhấn sang khoảng sau câu bằng nhạc cụ và nghe cả đoạn."
+    }
+  ],
+  "hints": [
+    "Bạn chờ lâu nhất ở từ nào?",
+    "Tách dấu của người kể khỏi màu tiếng đệm.",
+    "Giữ cách phát âm, thử bỏ đúng một lượt đáp sau khe."
+  ],
+  "assignment": "Chuyển một ký ức mới thành hai cách đặt câu trên một nền. Giải thích hai lựa chọn gắn với cách kể, thử bỏ một và ghi điều không thể kết luận về nguồn.",
+  "output": "Giao cặp WAV cùng khoảng và ghi chú xuất xứ, kể cả khi chỉ dùng tiếng tự chơi.",
+  "evidence": [
+    "Ký ức, nguồn và giới hạn sử dụng",
+    "Hai dấu cá nhân và nghĩa câu sau khi đổi",
+    "Chi tiết rút đi và phần còn nhận ra"
+  ],
+  "marker": "Mốc nghe · từ hoặc nét đàn ngay sau khoảng chờ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nghe ra một liên tưởng không xác nhận truyền thống, xuất xứ hay quyền khai thác.",
+  "recheck": "Bỏ tên cảnh, thử kể lại chỉ bằng mốc ngắt và cách đáp rồi so với ghi chú ban đầu.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Nêu căn cứ",
+      "levels": [
+        "Gán nhãn chung",
+        "Kể ký ức chưa có mốc",
+        "Tách rõ ký ức, hai thao tác và quyền nguồn",
+        "Chỉ ra cách hiểu khác cũng hợp lý ở một cảnh mới"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe tác dụng từng dấu",
+      "levels": [
+        "Chưa tách dấu",
+        "Chỉ nghe khác tiếng",
+        "Rút một dấu và mô tả thay đổi trọng tâm",
+        "Thử thay nhạc cụ vẫn kiểm được cách nói"
+      ]
+    }
+  ],
+  "recall": "Kể cùng sự việc cho người khác bằng một câu mới. So hai cách nhấn và rút lớp phụ để kiểm liên tưởng.",
+  "week": "Thử Pop R&B hơi retro, sáng vừa, nhún Funk, không saxophone. Gợi Việt Nam hoặc Đông Á qua trải nghiệm có căn cứ của bạn. So hai cách phân vai, thử bỏ một dấu và tránh khái quát văn hóa.",
+  "onward": "A08.07 đổi điều kiện nghe và kiểm xem dấu nhỏ vừa giữ có đến tai người nghe không.",
+  "source": "Dùng câu do chính bạn nghĩ ra, ghi nguồn cho từng tiếng. Không cần tư liệu cộng đồng hoặc bản ghi người khác.",
+  "review": "Đề kiểm khả năng giải thích và thử lại lựa chọn cá nhân. Không chấm độ giống một nền văn hóa.",
+  "version": 91
+}

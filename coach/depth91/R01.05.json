@@ -1,0 +1,103 @@
+{
+  "id": "R01.05",
+  "problem": "Lịch trông vừa đủ tới phút xuất file. Một lần nghe lại phát hiện hụt đuôi sẽ đẩy bạn quá hạn. Tính ngược thế nào để có cả lượt sửa?",
+  "input": "Một bản ngắn của bạn, đồng hồ, hạn giả định gồm ngày giờ, số buổi rảnh và trần chi phí. Chọn giờ làm sẵn có, không mua thêm dịch vụ.",
+  "alternative": "Nếu máy xuất chậm, đo một đoạn ngắn rồi ghi độ dài mẫu và giới hạn ước tính. Chưa có người hát thì đặt thời điểm nhận take giả định.",
+  "minutes": [
+    4,
+    10,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "R01.04",
+      "why": "Đếm số đầu ra phải kiểm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.09",
+      "why": "Thử thời gian mở lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Còn ba mươi phút và xuất mất mười phút, bạn có chắc kịp giao hai phiên bản không?",
+  "explain": "Thời gian xuất chỉ là một phần của đường công việc phụ thuộc nhau. Muốn nghe bản cuối cần có tệp, muốn sửa bản cuối cần có dự án còn mở được. Lập ngược từ lần kiểm cuối sẽ lộ phần thời gian đã hứa hai lần.",
+  "principles": [
+    "Phân biệt phút bạn làm với giờ chờ người khác. Một tối rảnh không bù được lần trả lời tới sau hạn.",
+    "Ngân sách giả định gồm trần tiền và số giờ công có thể dùng. Giá bằng không không tạo thêm buổi làm. Đặt điểm dừng thay đổi để còn kịp kiểm."
+  ],
+  "example": "Ví dụ hạn 18 giờ. Giữ 10 phút cuối cho mở gói, 15 phút cho lần xuất lại và 10 phút để nghe sau nghỉ. Vậy 17 giờ 25 đã phải có bản nghe. Nếu phản hồi đến 17 giờ 40 thì phải đổi phạm vi hoặc dời hạn chứ không âm thầm bỏ lượt nghe.",
+  "exception": "Có thể soạn bảng nguồn trong lúc máy xuất nếu không đụng tệp đang ghi. Không tính cùng một người đang nghe duyệt hai bản cùng lúc.",
+  "steps": [
+    {
+      "action": "Trong FL xuất thử một vùng đã biết rồi mở ở phiên trống. Đo riêng chờ xuất, thao tác kiểm và thời gian nghe cả vùng.",
+      "check": "Có ít nhất một số đo thật và nhãn cho phần còn ước lượng.",
+      "undo": "Nếu máy đang bận, ghi điều kiện và thử lại khi rảnh. Không lấy lượt nhanh nhất làm cam kết."
+    },
+    {
+      "action": "Viết giờ giao ở cuối sổ. Lùi qua kiểm gói, dự phòng sửa và xuất lại, nghỉ tai, nghe, duyệt bố cục, nhận take. Đánh dấu hạn cuối được đổi và ai cần trả lời.",
+      "check": "Mỗi việc có giờ bắt đầu, kết thúc và đầu vào. Tổng thời gian làm nằm trong số buổi rảnh.",
+      "undo": "Nếu vướng giờ chờ, chuyển việc độc lập lên trước và tính lại từ chỗ vướng."
+    }
+  ],
+  "checkpoint": "Tới giờ khóa mà chưa có take, bạn vẫn có thể hoàn tất việc nào mà không phải làm lại?",
+  "compare": "So lịch đúng hẹn với lịch nguồn trễ một buổi. Tính số phút thiếu sau khi giữ phần kiểm. Nếu bằng nhau, xem nguồn có thật sự nằm trước việc phụ thuộc hay đã có thời gian đệm.",
+  "vary": "Thêm một bản không giọng vào danh sách rồi tự quyết định giữ phạm vi hay đề xuất hạn khác.",
+  "problems": [
+    {
+      "sign": "Hai việc vừa sát nhau nhưng vẫn trễ",
+      "test": "Kiểm khoảng chờ duyệt, thời gian mở lại và phiên phải nghỉ.",
+      "remedy": "Chèn thời gian chuyển việc, tính lại giờ khóa và báo rủi ro trong phiếu."
+    },
+    {
+      "sign": "Vượt trần dù chưa chi tiền",
+      "test": "Đếm lại giờ công cho mỗi lần sửa và xuất phụ.",
+      "remedy": "Hoãn bản phụ chưa cam kết, giữ kiểm nguồn và phát lại. Nếu vẫn thiếu thì đề nghị đổi hạn."
+    }
+  ],
+  "hints": [
+    "Việc cuối thực sự là gì?",
+    "Lúc nào muộn nhất còn nhận được câu trả lời?",
+    "Từ hạn lùi đủ một lượt mở, sửa và xuất lại rồi mới đặt giờ khóa."
+  ],
+  "assignment": "Đổi lịch một dự án của bạn từ làm thuận sang lập ngược. Ghi hạn, giờ công, ngân sách giả định, mốc nhận nguồn và khóa sửa. So khi một đầu vào tới trễ, nêu phần hoãn và câu cần thống nhất.",
+  "output": "Lưu hai lịch có giờ cụ thể và một phép đo xuất rồi mở trên máy.",
+  "evidence": [
+    "Hạn, buổi rảnh và trần chi phí",
+    "Số đo thật, ước lượng, các mốc và người phụ trách",
+    "Khoảng thiếu, phần hoãn và đề nghị"
+  ],
+  "marker": "Mốc kiểm · giờ khóa muộn nhất còn đủ một lượt sửa và mở",
+  "media": "none",
+  "required": [],
+  "limit": "Một lần đo không bảo đảm thời gian cho bài dài hoặc một phiên nhiều hiệu ứng hơn.",
+  "recheck": "Đi xuôi từ giờ nhận nguồn theo lịch đã lùi, kiểm giờ đến sau khi thêm một lần xuất lỗi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tính lịch khả thi",
+      "levels": [
+        "Chỉ có hạn",
+        "Liệt kê việc chưa tính chờ",
+        "Lịch hai chiều khớp, có nghỉ, sửa và kiểm",
+        "Chỉ ra phụ thuộc làm đổi hạn ở dự án khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Cắt theo nguồn lực",
+      "levels": [
+        "Bỏ kiểm để kịp",
+        "Biết thiếu thời gian",
+        "Tính phần thiếu, bảo vệ kiểm và đề nghị phạm vi",
+        "Biết từ chối cam kết khi giảm vẫn thiếu"
+      ]
+    }
+  ],
+  "recall": "Đổi hạn sang đầu buổi sáng. Đo lại lúc mở từ máy nghỉ, so hai lịch khi người duyệt chỉ trả lời tối trước.",
+  "week": "Nhận giọng trễ nguyên một phiên trên một bài khác. Tính lại ngân sách giờ, giữ kiểm cuối và bảo vệ quyết định dời hoặc bỏ hạng mục.",
+  "onward": "R01.06 định nghĩa chính xác mỗi mốc duyệt trong lịch vừa lập.",
+  "source": "Đồng hồ máy và dự án cá nhân. Các ví dụ thời gian chỉ để tập phép tính, không phải định mức nghề.",
+  "review": "Đọc được cả giờ chờ và giờ công. Không yêu cầu thuê người hoặc mua dịch vụ.",
+  "version": 91
+}

@@ -1,0 +1,107 @@
+{
+  "id": "R02.08",
+  "problem": "Bạn nghe đầu tiếng bị muộn. Người diễn trong đề mô phỏng lại muốn giữ cảm giác kéo sau nhịp. Hai người cần nghe gì trước khi bàn chuyện sửa?",
+  "input": "Bản trước chỉnh và một vùng có nét gây tranh luận. Ghi điều từng bên muốn bảo vệ và ai có quyền chọn ở bước này.",
+  "alternative": "Tự chơi một câu đàn có điểm nhấn sau phách và đặt cả hai vai dưới nhãn mô phỏng. Không cần thu giọng hay tìm người tranh luận thật.",
+  "minutes": [
+    4,
+    12,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.02",
+      "why": "Giữ dấu diễn khi chỉnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R02.07",
+      "why": "Nghe chuyển biến trong ngữ cảnh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng một điểm vào muộn có thể giữ được độ thư thả nhưng khiến phần nào khác bị lỡ?",
+  "explain": "Hai người có thể đang đánh giá những việc khác nhau. Một bên nghe khoảng đợi, bên kia nghe chỗ kết va với câu đáp. Tách tiêu chí trước khi thương lượng mức can thiệp.",
+  "principles": [
+    "Giữ bản trước sửa truy được bằng mã. Một hướng có thể đụng vào nét diễn, hướng khác có thể đổi điều diễn ra quanh nét đó.",
+    "Nghe kín giảm ảnh hưởng của tên bản. Ghi rõ người nào biết thứ tự và ai chỉ đang tự thử. Chưa đồng thuận thì giữ cả hai nhánh."
+  ],
+  "example": "Ví dụ mô phỏng muốn giữ tiếng hít nhưng không muốn nó báo trước câu quá sớm. Một bản giảm đầu hơi, bản khác giữ hơi và dịch lớp báo. Khi nghe riêng giọng, bản đầu mất tính thân mật. Trên nền, bản sau lại che dấu vào. Phiếu phải ghi cả hai điểm chưa thỏa.",
+  "exception": "Nếu người diễn chưa cho phép chỉnh giọng, chỉ thử trên vật liệu riêng hoặc hai cách đổi nền trong phạm vi được phép. Không lấy việc làm bản thử làm lý do vượt giới hạn.",
+  "steps": [
+    {
+      "action": "Đặt mốc tranh luận và mốc hậu quả trong Playlist. Viết hai tiêu chí riêng. Lưu nguyên gốc, tự tạo hai nhánh có mức hoặc nơi can thiệp khác nhau.",
+      "check": "Có một lý do thực sự khiến mỗi bên có thể chọn một bản.",
+      "undo": "Nếu hai hướng chỉ khác mức tổng, cân lại và thiết kế hai cách bảo vệ nét diễn."
+    },
+    {
+      "action": "Phát từng bản từ câu trước, sau đó lặp vùng tranh luận. Nếu có người nghe tự nguyện, dùng mã trung tính và ghi nhận độc lập trong phạm vi cho phép.",
+      "check": "Mỗi tiêu chí có dấu nghe ở cả hai bản và có trạng thái chọn hoặc chờ.",
+      "undo": "Nếu bạn biết mã, ghi tự so có biết thứ tự. Không báo là kết quả mù."
+    }
+  ],
+  "checkpoint": "Khi cả hai đều thích một bản nhưng chưa nghe đoạn sau, điều gì vẫn chưa được kiểm?",
+  "compare": "Cân mức, nghe cả đoạn rồi thử ở mức nhỏ. Nêu bản tạm theo hai tiêu chí, quyền phủ quyết và cách quay lại. Nếu chưa có ý kiến, ghi chờ.",
+  "vary": "Đổi giả định sang cần rõ cho buổi tập và thoải mái cho bản nghe cá nhân. Xem có lý do giữ hai bản hoạt động không.",
+  "problems": [
+    {
+      "sign": "Cứ tranh luận đúng lưới mà nghe không khác",
+      "test": "Ẩn lưới, so vị trí vào tương đối với bass và điểm kết.",
+      "remedy": "Ghi chưa phân biệt nếu không lặp lại được, giữ gốc và dừng sửa vô căn cứ."
+    },
+    {
+      "sign": "Chỉ ghi kết quả bên phối",
+      "test": "Đối chiếu nguồn của mỗi nhận xét với vai và lượt.",
+      "remedy": "Tách tự nghe khỏi phản hồi có thật, ghi câu chưa hỏi và giữ hai bản khi chưa thống nhất."
+    }
+  ],
+  "hints": [
+    "Hai bên đang nghe cùng thời điểm không?",
+    "Nếu giữ nguyên người diễn thì còn lớp nào được phép đổi?",
+    "So một hướng giảm chỉnh với một hướng chuyển việc xử lý sang nền."
+  ],
+  "assignment": "Từ một bản đã căn nhịp, tạo bản giảm can thiệp riêng ở nét diễn bị kéo sớm. So hai mức chỉnh ở điểm tranh luận và câu đáp, nêu lý do hai vai có thể chọn khác nhau và ghi trạng thái chốt thật.",
+  "output": "Hai WAV cùng vùng, mã trước sửa, bảng hai ưu tiên và điều kiện quay lại.",
+  "evidence": [
+    "Nguồn từng ưu tiên và quyền quyết định",
+    "Hai can thiệp và kết quả theo hai mốc",
+    "Đề nghị, điều chưa đồng thuận và mã phục hồi"
+  ],
+  "marker": "Mốc nghe · dấu gây tranh luận và hệ quả ở câu đáp",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Mô phỏng giúp luyện cách đưa lựa chọn. Im lặng hoặc kết quả tự nghe chưa phải đồng thuận.",
+  "recheck": "Mở lại bản trước sửa và đọc phiếu từ góc của bên kia. Kiểm xem còn tái hiện được điều họ muốn giữ không.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Hai lời giải cho hai ưu tiên",
+      "levels": [
+        "Ép chọn bản đã chỉnh",
+        "Hai mức chưa gắn mục tiêu",
+        "Hai can thiệp hợp lệ có mốc so và cái giá",
+        "Giữ nét diễn bằng một lớp khác ở tình huống mới"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Trạng thái đồng thuận",
+      "levels": [
+        "Suy ra đã chấp nhận",
+        "Biết còn bất đồng",
+        "Ghi nguồn, phạm vi quyết định, cách quay lại và phần chờ",
+        "Đổi đề nghị khi ý kiến mới làm lộ tiêu chí khác"
+      ]
+    }
+  ],
+  "recall": "Đổi bất đồng sang độ dài chữ cuối. Tự thiết kế hai hướng, thử ở mốc lấy hơi sau đó và giữ đường lui.",
+  "week": "Mô phỏng tranh luận về hơi thở. Tạo hai hướng trên chất liệu cá nhân, nghe gần và trong nền, ghi phương án tạm cùng câu cần hỏi.",
+  "onward": "R02.09 đưa phần chưa thống nhất vào biên bản để buổi tới không nhầm là đã duyệt.",
+  "source": "Dùng nguồn được phép chỉnh. Nếu thay hơi bằng khe trên nhạc cụ, chỉ đánh giá nhịp ngắt.",
+  "review": "Bài biến đổi ràng buộc cách sửa ở một nét có sẵn. Kiểm tác động lên câu đáp và nguồn quyết định, không yêu cầu bên kia đồng ý.",
+  "version": 91,
+  "participation": true
+}

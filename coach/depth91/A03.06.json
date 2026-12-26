@@ -1,0 +1,108 @@
+{
+  "id": "A03.06",
+  "problem": "Câu nhạc tự nhiên kết thúc trước khi nền về đầu. Bạn muốn dành chỗ thở hay để ô ngắn đi theo câu?",
+  "input": "Câu tự viết có thể đếm thành năm đơn vị bằng nhau và một đoạn để trở lại nền đều. Chép riêng trước khi đổi nhịp.",
+  "alternative": "Không cần thay cấu hình project. Dùng vạch tạm trên giấy và gõ theo câu trên Playlist, ghi rõ phần chỉ đếm bằng tay.",
+  "minutes": [
+    5,
+    12,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.02",
+      "why": "Nghe vị trí mạnh và nhẹ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.05",
+      "why": "Tách nhóm nhấn trên ô cũ khỏi việc đổi độ dài ô.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Trong năm đơn vị, nếu lần nhấn tiếp đến sau ba thay vì hai, đâu là mốc phải giữ nguyên?",
+  "explain": "Ô 5/8 chứa năm đơn vị móc đơn. Có thể nghe thành hai nhóm ngắn rồi dài, hoặc dài rồi ngắn. Độ dài cả ô không đổi khi đổi cách nhóm với cùng tốc độ đơn vị.",
+  "principles": [
+    "Hãy đếm đều ở lớp nhỏ, sau đó cảm nhận hai nhịp lớn dài ngắn khác nhau. Nhóm 2+3 và 3+2 đề nghị hai chỗ lấy đà khác nhau.",
+    "Nhịp lẻ hữu ích khi đường nhấn và khoảng nghỉ cần nó. Thêm một đơn vị để trở về độ dài chẵn có thể giúp người khác vào dễ hơn, nhưng cũng có thể làm mất đà."
+  ],
+  "example": "Một chữ quan trọng có nguyên âm kéo dài. Nếu nhấn nhóm hai rơi giữa chữ khiến nó như đứt, đổi cách nhóm và giữ nguyên câu. Chỉ chọn sau khi kiểm từ câu trước sang câu sau.",
+  "exception": "Câu ngắn năm đơn vị vẫn có thể đứng trên ô đều dài hơn nếu khoảng trống là phần đối đáp. Không suy số chỉ nhịp từ số âm tiết.",
+  "steps": [
+    {
+      "action": "Đọc câu tự có và đánh dấu năm khoảng đều từ một đầu ô dự kiến. Trên Playlist ghi nơi trở về và lần vào lại của nền sau.",
+      "check": "Tự đếm được qua ranh giới khi không có bè nhấn.",
+      "undo": "Nếu câu phải gượng để vừa, chọn đoạn khác và ghi lý do loại câu đầu."
+    },
+    {
+      "action": "Trên hai bản sao, đổi nhóm 2+3 thành 3+2 bằng trọng âm. Không dời biên ngoài và giữ tốc độ móc đơn.",
+      "check": "Chỉ nhấn bên trong đổi chỗ, câu sau vẫn bắt đầu cùng lúc.",
+      "undo": "Khi bị lạc, chỉ giữ tín hiệu đầu mỗi nhóm và đếm đủ các đơn vị nhỏ."
+    },
+    {
+      "action": "Thử thêm hoặc bớt một đơn vị nghỉ trên bản thứ ba. Dịch cả đoạn sau tương ứng và đếm trở lại nhịp đều.",
+      "check": "Nêu được lợi ích hoặc tổn thất của độ dài lẻ.",
+      "undo": "Nếu chỗ nối lộ tiếng đúp, kiểm biên từng clip trước khi phán về nhịp."
+    }
+  ],
+  "checkpoint": "Đổi cách nhóm và đổi chiều dài ô tác động khác nhau lên lần vào kế như thế nào?",
+  "compare": "So hai cách nhóm cùng mức, rồi canh bản thay độ dài theo điểm vào câu sau. Nghe cả lấy đà. Dừng khi chọn được nơi lấy hơi hay nhấn mà không bỏ sót đơn vị.",
+  "vary": "Thử giữ nguyên chỗ thở nhưng đổi vai báo đầu nhóm sang một bè khác.",
+  "problems": [
+    {
+      "sign": "Nhóm dài bị gõ nhanh cho vừa",
+      "test": "Đếm riêng năm khoảng qua hai vòng.",
+      "remedy": "Giảm tốc cả câu rồi trả nhấn mà không rút ngắn khoảng thứ ba."
+    },
+    {
+      "sign": "Đếm đúng nhưng vào đoạn đều sai",
+      "test": "Kiểm lần nhấc tay chuẩn bị có đang bị tính thêm thành một phách.",
+      "remedy": "Đánh dấu rõ điểm lấy đà và điểm vào riêng, thử không nhìn vạch."
+    }
+  ],
+  "hints": [
+    "Biên câu có đi theo lời không?",
+    "Bạn đổi độ dài hay đổi chỗ nhấn?",
+    "Đọc chậm với năm đơn vị bằng nhau rồi bỏ các tiếng đếm phụ."
+  ],
+  "assignment": "Thử hai cách nhóm một ô lẻ cho câu riêng và một cách thay độ dài để về nhịp đều. Nêu chỗ cần thêm hoặc bỏ, chỉ cách đếm nối và bảo vệ lựa chọn kể cả khi giữ ô chẵn.",
+  "output": "Lưu bản đồ nhấn, nháp hai cách nhóm và biến thể độ dài. Ghi vị trí hoặc cách tái hiện bằng tay.",
+  "evidence": [
+    "Đơn vị và hai cách nhóm",
+    "Lấy đà, vị trí vào lại",
+    "Cái giá của việc thêm hoặc bớt"
+  ],
+  "marker": "Mốc nghe · lần đổi nhóm bên trong và đầu đoạn đều",
+  "media": "optional",
+  "required": [],
+  "limit": "Bài này kiểm bằng đếm và nghe. Đừng dùng điểm căn lưới 4/4 để xác nhận cách nhóm lẻ.",
+  "recheck": "Che bản đồ và đếm từ đoạn trước sang sau, ghi nơi phải tự nhắc rồi đối chiếu vạch đã vẽ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ đơn vị khi đổi nhóm",
+      "levels": [
+        "Đổi luôn tốc độ",
+        "Đếm được một cách",
+        "Hai cách cùng biên và vào lại đúng",
+        "Đổi chiều dài ô vẫn giải thích vị trí mới của câu sau"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích nhịp theo câu",
+      "levels": [
+        "Chọn vì lạ",
+        "Nêu chỗ nhấn ưa thích",
+        "So với đổi độ dài bằng dấu lời và khoảng thở",
+        "Nêu được tình huống nên trả về ô đều ở câu mới"
+      ]
+    }
+  ],
+  "recall": "Với câu khác, đảo chiều nhóm và thử trả một đơn vị nghỉ. Đếm lại chỗ đổi mà không nhìn bản trước.",
+  "week": "Tìm đoạn lấy đà cần bảy đơn vị. Thử hai cách nhóm và một phương án chẵn, ghi cách báo lại cho người cùng chơi.",
+  "onward": "Sang A03.07 kiểm tác động trên trọng âm tiếng nói.",
+  "source": "Cách chia đơn vị và bản đồ câu do người học tự ghi.",
+  "review": "Đối chiếu cách đếm thực với chỉ dẫn. Đừng tính một lần gõ đúng là đã quen nhịp.",
+  "version": 91
+}

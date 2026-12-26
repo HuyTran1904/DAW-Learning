@@ -1,0 +1,103 @@
+{
+  "id": "R04.08",
+  "problem": "Bạn thay một take, giữ phần bè cũ và tự biên tập lại. Dòng ghi công của bản trước còn đúng với bản giao mới ở những vai nào?",
+  "input": "Nhật ký hai phiên bản của bạn, mã nguồn, bảng người làm theo vai và một tệp cuối có thể mở kiểm.",
+  "alternative": "Làm một mình thì ghi rõ nhiều vai do một người đảm nhiệm. Đặt thay đổi nhân sự trên giấy dưới nhãn mô phỏng và không dùng tên người thật.",
+  "minutes": [
+    3,
+    9,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "R02.05",
+      "why": "Nối mã take với phần đang dùng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.06",
+      "why": "Phân biệt vai viết và vai thu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Người biên tập chọn và ghép câu có tự động trở thành người đã trình bày câu đó không?",
+  "explain": "Credit là thông tin về đóng góp. Cần biết đóng góp vào việc gì, xuất hiện ở bản nào và cách ghi tên nào đã được xác nhận. Giữ hồ sơ vai trò tách khỏi quyết định về quyền dùng.",
+  "principles": [
+    "Tách viết nhạc, lời, biểu diễn, sản xuất, thu, biên tập, mix và hoàn thiện. Chỉ ghi công việc đã có căn cứ. Một người có thể xuất hiện ở nhiều vai.",
+    "Khi thay một lượt, dò cả bè, hơi dẫn và phần ghép còn giữ. Lưu lịch sử thay vì xóa thông tin cũ theo cảm tính."
+  ],
+  "example": "Ví dụ phiên trước dùng một giọng cho cả chính và bè. Bản sau thay phần chính nhưng bè cũ vẫn còn. Bỏ toàn bộ dòng trước sẽ làm mất dấu người góp bè. Người biên tập giữ mã vai, ghi đúng phiên và để chờ cách hiển thị nếu chưa thống nhất.",
+  "exception": "Khi người tham gia chọn không nêu tên công khai, tách bản ghi nội bộ cần thiết khỏi bản trình bày. Không tự suy cách hiển thị từ tên đăng nhập hay tên tệp.",
+  "steps": [
+    {
+      "action": "Từ WAV cuối tìm ngược về bản phối và clip. Lập một hàng cho mỗi đóng góp, đánh mã nguồn và phần dùng thực tế. Tách việc viết, diễn và chỉnh.",
+      "check": "Mỗi hàng có một cách kiểm ở nhật ký hoặc phiên lưu, kể cả việc không nghe rõ bằng tai.",
+      "undo": "Nếu thiếu thông tin, đánh dấu chưa rõ vai, giữ câu hỏi thay vì tự gán công việc."
+    },
+    {
+      "action": "Trên phiếu sao, thay một take hoặc đổi người biên tập giả định. So bảng mới với bảng trước và chỉ cập nhật hàng bị ảnh hưởng. Dùng mã thay cho tên chưa xác nhận.",
+      "check": "Phân biệt phần thay, phần còn và tên hiển thị đang chờ.",
+      "undo": "Nếu hai bản nghe giống, kiểm lịch sử dựng. Không suy người thao tác từ chất âm."
+    }
+  ],
+  "checkpoint": "Nếu chỉ còn hơi dẫn của lượt cũ, cần rà thông tin nào trước khi thay danh sách vai?",
+  "compare": "Đặt hai phiên cạnh nhau và dò một đóng góp không đổi cùng một đóng góp đã khác tới đúng mã. Kiểm trạng thái tên độc lập với việc đã làm.",
+  "vary": "Thử làm bản ghi chú ngắn cho người nghe và bảng kỹ thuật nội bộ. Bỏ dữ kiện riêng tư khỏi phần trình bày, giữ mã truy ngược.",
+  "problems": [
+    {
+      "sign": "Đếm một người thành hai vì dùng hai tên",
+      "test": "Đối chiếu mã vai và lựa chọn tên đã xác nhận trong hồ sơ riêng.",
+      "remedy": "Nếu còn nghi ngờ, ghi chờ xác nhận. Không tự gộp chỉ vì tên giống."
+    },
+    {
+      "sign": "Mất công việc biên tập vì nghe như lượt liền",
+      "test": "So bảng take và các điểm ghép của phiên cuối.",
+      "remedy": "Ghi mã người phụ trách nếu có căn cứ, nếu thiếu thì để mở và kiểm lại đúng bản."
+    }
+  ],
+  "hints": [
+    "Bạn đang ghi ai làm việc gì ở bản nào?",
+    "Dòng nào vẫn đúng khi thay phần hát chính?",
+    "Tìm một phần còn giữ của phiên cũ, dò ngược tới mã người thực hiện."
+  ],
+  "assignment": "Cập nhật bảng ghi công từ phiên đầu sang phiên thay một phần diễn và một bước biên tập. Chứng minh một vai giữ nguyên, một vai thay đổi và tình trạng tên hiển thị. Dùng mô phỏng cho phần chưa có cộng tác.",
+  "output": "Lưu hai bảng bằng mã và ghi chú thay đổi, không đăng công khai tên hay tài liệu cá nhân.",
+  "evidence": [
+    "Bản, đóng góp và căn cứ từng vai",
+    "Phần giữ, phần thay và nguồn truy ngược",
+    "Tên đã xác nhận hoặc chờ và giới hạn trình bày"
+  ],
+  "marker": "Mốc kiểm · dòng đóng góp đối chiếu với mã bản cuối",
+  "media": "none",
+  "required": [],
+  "limit": "Ghi công không phải bằng chứng đã được phép công bố. Có việc chỉ kiểm được qua nhật ký, không thể nghe ra người làm.",
+  "recheck": "Từ bản ghi công rút gọn tìm lại một vai đã thay và kiểm mã nguồn còn đúng ở phiên mới.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đóng góp có căn cứ",
+      "levels": [
+        "Suy từ người đặt tên file",
+        "Liệt kê vai rời",
+        "Nối từng vai với bản, nguồn và trạng thái tên",
+        "Giữ được vai nhỏ còn sót khi thay phần chính"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Lịch sử ghi công",
+      "levels": [
+        "Đè bảng cũ",
+        "Có hai bảng chưa đối chiếu",
+        "Xác minh được dòng giữ, đổi và dòng chờ",
+        "Tách được bản nội bộ với bản trình bày không lộ danh tính"
+      ]
+    }
+  ],
+  "recall": "Thay người mix trên giấy nhưng dùng cùng take. Sửa phiếu theo mã và kiểm phần nào không được tự thay.",
+  "week": "Dựng bảng cho bản khác thay take chính và người biên tập, còn giữ một lớp cũ. Ghi dấu kiểm tên và đối chiếu hai phiên.",
+  "onward": "R04.09 đưa đúng phiên của bảng ghi công vào danh sách tệp dự định giao.",
+  "source": "Nhật ký thật bằng mã vai hoặc mô phỏng có ghi nhãn. Không tạo sự xác nhận thay người tham gia.",
+  "review": "Phân biệt ba dữ kiện gồm công việc, cách hiển thị và phạm vi dùng.",
+  "version": 91
+}

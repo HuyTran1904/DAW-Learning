@@ -1,0 +1,109 @@
+{
+  "id": "A03.03",
+  "problem": "Kéo mép trái cho cú đầu ăn khớp thì cuối đoạn vẫn rời. Dời tiếp hay kiểm lại chiều dài?",
+  "input": "Một bè gõ dài và một trục ổn định do bạn sở hữu, có điểm hẹn đầu, giữa và cuối. Làm việc trên bản sao.",
+  "alternative": "Không có audio rời, dùng hai kênh Piano roll. Có thể kiểm độ dịch của nốt, chưa kết luận về thiết bị thu.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.01",
+      "why": "Ghi hiệu theo cùng quy ước.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F01.07",
+      "why": "Phân biệt cảm giác trôi với lệch tại một điểm.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu khoảng trễ ở cuối lớn hơn ở đầu, dịch cả bè sớm lên liệu có làm hai khoảng bằng nhau?",
+  "explain": "Dịch một hàng giống như di chuyển cả thước. Khoảng giữa các vạch trên thước giữ nguyên. Bè bị co hoặc giãn cần kiểm tỷ lệ và những điểm đổi tốc độ.",
+  "principles": [
+    "Độ lệch gần như không đổi gợi ý kiểm điểm đặt clip hay đường nghe. Độ lệch tăng dần gợi ý kiểm tốc độ nguồn hoặc chiều dài vòng.",
+    "Một cú tách riêng rồi những cú sau quay về cũ cần nghe cách diễn hoặc đầu mẫu. Ba điểm là cách khoanh vùng, thêm điểm ở hai phía trước khi sửa dài đoạn."
+  ],
+  "example": "Độ muộn đo đầu, giữa và cuối là 4, 8, 12 tick. Dời sớm 4 tick cho phần dư 0, 4, 8. Đầu sạch nhưng độ chênh đầu cuối vẫn 8. Kiểm thêm tại nơi vòng lặp tiếp giáp.",
+  "exception": "Nhạc có chủ đích chậm dần mà chỉ so với click cố định sẽ giống trôi. Chọn mốc trong ban nhạc và xem bản đồ tempo trước.",
+  "steps": [
+    {
+      "action": "Trong Playlist khóa ý định ba điểm hẹn bằng ghi chú. Đọc hiệu có dấu cùng đơn vị ở cả ba và nghe xuyên đoạn.",
+      "check": "Biết lệch tăng, giữ hay chỉ nhô một lần.",
+      "undo": "Thêm hai điểm cạnh chỗ nghi ngờ nếu ba dấu chưa thành xu hướng."
+    },
+    {
+      "action": "Dùng bản sao, dịch nguyên hàng theo hiệu đầu. Ghi phần dư giữa và cuối, trả lại rồi thử sửa riêng một cú.",
+      "check": "Mỗi thử nghiệm có bảng trước sau riêng.",
+      "undo": "Tắt hút lưới nếu bước nhảy lớn hơn khoảng cần thử. Khôi phục sau khi đo."
+    },
+    {
+      "action": "So thời lượng nguồn với số phách dự định và kiểm điểm cắt lặp. Nếu có bằng chứng sai chiều dài, thử hiệu chỉnh trên bản riêng và nghe cả đuôi.",
+      "check": "Không phát sinh gãy tiếng hoặc hụt cuối vòng.",
+      "undo": "Nếu cao độ hoặc đầu tiếng đổi ngoài ý muốn, bỏ bản giãn và kiểm lại thiết lập nguồn."
+    }
+  ],
+  "checkpoint": "Một bước nhảy đúng chỗ nối khác gì một đường trôi đều?",
+  "compare": "So bản dời nguyên hàng với sửa cục bộ ở cùng mức, nghe cả trước chỗ sửa và sau đó một vòng. Chưa chắc thì giữ gốc và nêu phép đo kế.",
+  "vary": "Đổi mẫu ở nửa sau nhưng giữ vị trí MIDI để thử một nguyên nhân khác của bước nhảy.",
+  "problems": [
+    {
+      "sign": "Độ lệch tăng theo từng vòng nhưng trong vòng thì đều",
+      "test": "Đo khoảng từ đầu vòng này sang đầu vòng kế.",
+      "remedy": "Sửa biên lặp trong bản thử rồi kiểm sau vài vòng."
+    },
+    {
+      "sign": "Nghe trễ lúc chơi nhưng tệp mở lại khớp",
+      "test": "So khi nghe qua đường trực tiếp và khi phát tệp đã lưu nếu có thể.",
+      "remedy": "Kiểm đường nghe riêng, không bù hai lần vào nốt đã thu."
+    }
+  ],
+  "hints": [
+    "Sau cú lạc, cú kế có quay về không?",
+    "Sau dịch chung, hiệu cuối trừ hiệu đầu đổi bao nhiêu?",
+    "Lấy thêm điểm ngay hai phía ranh giới vòng."
+  ],
+  "assignment": "Chẩn đoán một đoạn dài của bạn. So thử dời chung và sửa một điểm, ghi phần dư, bác ít nhất một nguyên nhân và giữ phương án ít phá cách diễn nhất.",
+  "output": "Lưu bảng vị trí và ba phiên gốc, chung, riêng. Ghi bước có thể hoàn tác.",
+  "evidence": [
+    "Hiệu đầu giữa cuối và điểm bổ sung",
+    "Phần dư hai phép thử",
+    "Nguyên nhân bị loại và phần còn nghi"
+  ],
+  "marker": "Mốc nghe · điểm đầu sửa được nhưng phần sau còn khác",
+  "measure": "keys",
+  "media": "optional",
+  "required": [],
+  "limit": "Không xác định độ trễ phần cứng chỉ từ chênh nốt đã ghi. Cần phép đo đường thu riêng để khẳng định.",
+  "recheck": "Nghe lại từ trước điểm sửa, bỏ qua vòng đầu rồi đo lại ở vòng sau.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tách kiểu sai lệch",
+      "levels": [
+        "Chỉ kéo cho khớp cú đầu",
+        "Có ba mốc trước sửa",
+        "Dùng phần dư hai thử nghiệm để loại một giả thuyết",
+        "Tách bước nhảy khỏi trôi trong đoạn có đổi mẫu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ ý đồ thời gian",
+      "levels": [
+        "Nắn hết theo vạch",
+        "Giữ một cú khác lưới theo cảm tính",
+        "Nêu phần phải giữ và kiểm hậu quả ở điểm không sửa",
+        "Chọn được trục thay thế khi tempo có chủ ý thay đổi"
+      ]
+    }
+  ],
+  "recall": "Đo một đoạn có duy nhất một cú khác biệt. Dùng cả hai cách sửa và chỉ ra ảnh hưởng ngoài vùng đó.",
+  "week": "Kiểm bản có đổi tiếng ở giữa và lặp nhiều vòng. Đề xuất cách tách hai nguồn lệch rồi thử lại ở lần nối khác.",
+  "onward": "Khi hai bè không định đi cùng từng cú, dùng chu kỳ chung của A03.04.",
+  "source": "Bảng hiệu vị trí từ bản thử và thông tin tempo riêng của project.",
+  "review": "Đọc lại giả thuyết. Một đường đi qua ba số chưa chứng minh nguyên nhân cơ học.",
+  "version": 91
+}

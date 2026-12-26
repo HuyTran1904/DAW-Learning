@@ -1,0 +1,46 @@
+source	goal
+rb-earned	Khi mix R&B, reverb làm giọng lùi ở nhịp snare 2 và 4 thì nên nghe lại gì?
+rb-toledo	Neo soul có cần mọi bè đều nhấn cùng một lúc không?
+rb-pino	Tay bass đánh trễ hơn nhịp một chút trong neo soul thì kiểm tra sao
+rb-voicing	Xếp hợp âm dày hơn khi chơi piano R&B bằng cách nhân đôi một nốt?
+trap-splice	Viết đường bass cho trap theo kick hay tách khỏi trống
+trap-potila	Đã viết đường bass xong thì mix thế nào để nghe rõ kick trong trap?
+pop-bvs	Nghe riêng các bè đệm phụ cho giọng chính hay để chung với nhạc?
+pop-doubles	Hát chồng thêm một lượt y hệt vào chorus trong pop
+pop-drop	Trước hook em muốn cho phần đệm im hẳn một nhịp
+pop-contrast	Làm lời điệp khúc ít âm tiết hơn so với verse có tạo tương phản không
+pop-verse	Lời các đoạn thay đổi mà phần điệp khúc cứ quay lại là dạng nào
+pop-form	Trên trang Learning Music của Ableton em muốn sắp các phần trong bài hát
+fl-fold	Trong Mixer em cần gộp về một loa để so tiếng synth
+fl-shaper	Tách phần âm thanh giống nhau giữa hai kênh trái phải
+fl-route	Trong FL kết nối insert vào bus rồi đến master
+fl-playlist	FL Studio đặt tên vị trí đầu verse để nghe lại
+fl-edit	FL chỉ bỏ chọn nốt trong Piano Roll mà không xóa
+fl-piano	Kéo nốt tự do không dính lưới thì chọn gì trên Piano roll?
+fl-quant	Nốt chơi bằng tay bị lệch thì có thể chỉ kéo gần về lưới thôi được không
+fl-velocity	Nhấn mạnh nhẹ từng hi-hat trong mẫu FL
+fl-strum	Muốn nốt của hợp âm guitar lần lượt vào hơi lệch nhau trong FL
+fl-record	Đang nghe nốt MIDI nhưng bấm thu không lưu nốt, xem menu gì
+fl-automation	Tạo đường đổi cutoff theo thời gian bằng chuột trong FL
+fl-midi-export	Lưu dữ liệu nốt ra .mid để mở ở DAW khác
+fl-export	Muốn có file wav riêng cho từng track mixer thì làm gì
+mt-simplesuschords	Chữ sus trong Csus4 thay nốt Mi bằng gì?
+mt-diatonicchordsinmajor	Chồng quãng 3 từ mỗi bậc của giọng trưởng được những hợp âm nào
+mt-leadsheetsymbols	Chữ m trong tên hợp âm Am đại diện điều gì?
+mt-invertedtriads	Bass là nốt thứ ba trong hợp âm ba thì là đảo mấy?
+mt-minorscales	La thứ tự nhiên thêm Sol thăng trước La thành dạng nào?
+mt-augmentedanddiminishedintervals	C tới F# và C tới Gb có phải cùng một tên quãng?
+mt-inversionofintervals	Đảo quãng từ Đô tới Mi thì được gì?
+mt-harmonicrhythm	Mỗi ô đổi hợp âm hai lần thì nhịp hòa thanh có thay đổi?
+mt-suspension	Nốt cũ bị giữ qua hợp âm sau rồi lùi một bậc
+mt-retardation	Nốt của hòa âm cũ treo sang hòa âm mới rồi đi lên
+mt-anticipation	Nốt báo trước âm của hợp âm tiếp theo được chơi sớm hơn
+mt-passingtones	Đi từng bậc theo một hướng để nối hai âm hợp âm
+mt-neighbortones	Rời nốt chính một bậc rồi quay về ngay nốt ấy
+mt-escapetone	Vào từng bước rồi nhảy ngược hướng để về nốt của hợp âm
+mt-appoggiatura	Nhảy tới âm nghịch ở phách mạnh rồi giải bằng bước nhỏ
+mt-phrasesection	Nghe chỗ lấy hơi nào để tách câu giai điệu
+mt-motivesection	Nhóm nốt ngắn cứ quay lại trong bài có tên gọi là gì
+mt-fragmentsection	Cắt lấy riêng nửa đầu của motif để lặp đi lặp lại
+mt-periodform	Hai câu giống mở đầu mà câu sau kết chắc hơn thì là cấu trúc gì
+mt-elision	Lúc câu sau vào trùng với nốt kết của câu trước thì gọi là gì

@@ -1,0 +1,125 @@
+{
+  "id": "P05.07",
+  "problem": "Ghép hai lớp nghe to hơn nhưng khi nghe một loa thì thân lại rỗng. Làm sao biết lớp thứ hai đáng giữ?",
+  "input": "Hai nguồn có thể phát cùng phần của bạn trên vài cao độ. Một có đầu rõ, một có thân dài. Chuẩn bị đường nghe gộp trái phải nếu có.",
+  "alternative": "Có một nhạc cụ, dùng hai bản với đường bao khác nhau. Thiếu cách gộp mono, vẫn thử bỏ lớp và ghi phần tương thích chưa kiểm.",
+  "minutes": [
+    6,
+    16,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P05.05",
+      "why": "Xác định đặc điểm của đầu gõ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.06",
+      "why": "Đặt tiêu chí khi thêm chuyển động.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nhân đôi cùng một âm ở cùng vị trí có tự tạo thêm độ dày sau khi cân mức không?",
+  "explain": "Hai bản giống hệt cộng cùng cực tính trong đường tuyến tính chủ yếu tăng mức. Hạ về mức cũ có thể không còn khác.",
+  "principles": [
+    "Layer là một lớp trong tiếng ghép. Giao việc riêng cho từng lớp, chẳng hạn giữ cạnh và đỡ phần ngân. Pha mô tả vị trí trong chu kỳ dao động. Các thành phần trùng tần số có thể tăng hoặc bớt nhau tùy tương quan pha.",
+    "Trễ một khoảng cố định làm quan hệ pha thay đổi khác nhau theo tần số. Gộp stereo về mono là cộng hai kênh thành một tín hiệu, có thể lộ chỗ hụt. Nghe nhỏ hơn toàn bộ chưa đủ để chẩn đoán triệt tiêu."
+  ],
+  "example": "Tiếng gốc đủ thân nhưng mờ đầu. Thêm lớp ngắn, cân tổng rồi tắt thử. Nếu mất cạnh khi tắt và thân còn đều qua nhiều nốt ở mono, giữ. Nếu chỉ nốt đầu tốt còn các nốt khác rỗng, thử bỏ phần thân trùng của lớp phụ rồi so lại.",
+  "exception": "Hai lớp vốn tách nhau theo thời gian có thể tạo một cú đôi có chủ ý. Căn đỉnh trùng nhau sẽ xóa chính hiệu ứng đó.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack tách hai nguồn. Kiểm trên Piano roll cùng cao độ nghe thực và mốc vào, đưa từng nguồn tới kênh Mixer riêng.",
+      "check": "Tắt từng kênh gọi tên được phần mất ở vài nốt.",
+      "undo": "Nếu một lớp vẫn rò, kiểm đường gửi và trả hiệu ứng trước khi so."
+    },
+    {
+      "action": "Trong Mixer giảm mức tổng của bản ghép cho gần bản đơn, chuyển qua lại ở cùng đoạn. Thử gộp mono bằng chức năng nghe kiểm, trả lại stereo sau thử.",
+      "check": "Phân biệt toàn đoạn nhỏ hơn với một số nốt bị mỏng riêng.",
+      "undo": "Nếu không chắc đã gộp, đánh dấu chưa thử. Không coi đeo một bên tai là mono."
+    },
+    {
+      "action": "Trên bản sao Playlist, thử dịch rất ít lớp phụ đã in hoặc rút phần ngân của nó, mỗi lượt chỉ một biến.",
+      "check": "Kiểm lại đầu, thân ở cả nốt thấp lẫn cao và trong tổng.",
+      "undo": "Hoàn tác nếu thành hai cú hoặc chỉ cứu một nốt. So luôn phương án bỏ lớp."
+    }
+  ],
+  "checkpoint": "Sau khi cân mức, tắt lớp nào làm mất việc gì? Nếu không tả được, nghe lại từng lớp riêng rồi ghép.",
+  "compare": "A là bản đơn, B có lớp phụ, cùng vùng kể cả đuôi và mức nghe gần nhau. So trong stereo rồi mono nếu có, giữ bản đơn khi lợi ích không lặp lại.",
+  "vary": "Thử hai lớp cùng một nguồn nhưng phân vai bằng đường bao, tìm lúc bản đơn đã đủ.",
+  "problems": [
+    {
+      "sign": "Chỉ nghe to hơn",
+      "test": "Hạ bản ghép đến khi thân ngang nhau và đảo thứ tự.",
+      "remedy": "Nếu không còn dấu riêng, bỏ lớp, kiểm lại cạnh ở nền dày."
+    },
+    {
+      "sign": "Gộp lại mất thân",
+      "test": "Gộp từng nguồn riêng rồi gộp cả cặp, so cùng nốt.",
+      "remedy": "Nếu riêng đã hụt, kiểm độ rộng của nguồn ấy. Nếu chỉ ghép mới hụt, thử giảm phần chồng rồi kiểm nhiều nốt."
+    },
+    {
+      "sign": "Cú đầu bị chẻ",
+      "test": "Nghe lần lượt từng lớp ở đầu và xem khoảng lặng trước mẫu.",
+      "remedy": "Hoàn tác dịch, thử bỏ khoảng lặng ở bản sao và nghe lại với nhịp."
+    }
+  ],
+  "hints": [
+    "Nốt nào mất thân khi thêm lớp?",
+    "Cân lại rồi so từng nguồn riêng ở cùng chế độ nghe.",
+    "Giữ lớp chính, rút phần ngân lớp phụ và kiểm lại các nốt trước khi quyết định bỏ."
+  ],
+  "assignment": "Thiết kế một tiếng đủ rõ đầu và giữ thân trên nhiều cao độ. Chứng minh có cần thêm lớp hay không, báo rõ khả năng kiểm khi gộp kênh.",
+  "output": "Xuất WAV A đơn và B ghép cùng khoảng vào thư mục so lớp, ghi bản chọn và lý do.",
+  "evidence": [
+    "Việc mất khi bỏ từng lớp sau cân",
+    "Nốt dễ hụt, cách kiểm gộp và giới hạn"
+  ],
+  "marker": "Mốc nghe · đầu và thân ở hai cao độ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai bản tổng không cho biết pha của từng nguồn. Không kết luận tương thích mono nếu chưa gộp thực.",
+  "recheck": "Nhập hai WAV vào project trống, bật từng tệp, nghe từ nốt khác rồi so lại với bản ghép đang mở.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách lớp công bằng",
+      "levels": [
+        "Hai mức chênh rõ",
+        "Có đơn và ghép",
+        "Cùng vùng, cân và tắt riêng được",
+        "Kiểm độc lập đường gộp và phục hồi stereo"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Xử lý chỗ hụt",
+      "levels": [
+        "Dịch tùy ý",
+        "Khoanh một nốt",
+        "Phân biệt hụt từng nguồn với khi cộng",
+        "Bác cách sửa chỉ tốt một nốt"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Biện hộ lớp phụ",
+      "levels": [
+        "Càng nhiều càng tốt",
+        "Nêu vai dự kiến",
+        "Chọn theo dấu mất khi bỏ",
+        "Đổi quyết định trong nền khác có dẫn chứng"
+      ]
+    }
+  ],
+  "recall": "Trên một tiếng ngắn, thử lớp phụ kéo thân qua khoảng hở. Nộp bản đơn và ghép, kiểm khi các cú tiến sát nhau.",
+  "week": "Trong đoạn tự làm có cả vùng cao và thấp, thử dùng cùng lớp phụ cho hai vùng. So hai bản và quyết định nơi nào nên trả về đơn.",
+  "onward": "P05.08 kiểm quyền sử dụng trước khi cắt nguồn thành lớp mới.",
+  "source": "Phép cộng tín hiệu tuyến tính và thử tắt lớp trên cùng vùng phát. Không suy pha từ độ lớn chung.",
+  "review": "Hai bản lớn nhỏ khác nhau dễ đánh lừa. Yêu cầu chỉ ra công việc của lớp và giới hạn của kiểm mono.",
+  "version": 91
+}

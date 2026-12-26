@@ -1,0 +1,118 @@
+{
+  "id": "A04.08",
+  "problem": "Bạn cần báo đoạn mới mà tiếng chuyển có sẵn nghe lạc bài. Có thể khiến người nghe chờ đúng điểm rơi bằng vật liệu đã nghe trước đó không?",
+  "input": "Một nguồn riêng được phép tái dùng trong bài và một điểm chuyển có cú vào hoặc chữ cần bảo vệ. Có thể tách đoạn trước và sau.",
+  "alternative": "Không có hơi giọng phù hợp, chọn phần nhả từ một bản in cá nhân. Chưa xác định quyền với nguồn thì dùng âm tự tạo khác.",
+  "minutes": [
+    5,
+    12,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.02",
+      "why": "In một chi tiết và tìm lại phiên gốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.06",
+      "why": "Xác định việc cần làm ở điểm đổi cảnh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.08",
+      "why": "Kiểm mép cắt.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Sau khi tắt phần chuyển, tín hiệu nào trong đoạn trước còn khiến bạn chờ lần vào?",
+  "explain": "Dấu chuyển chuẩn bị cho điều sắp đến. Một mảnh quen có thể gợi liên hệ bằng màu hoặc cách nhả, ngay cả khi được đặt vào vai thời gian mới.",
+  "principles": [
+    "Tách mốc nguồn gợi nhớ, khoảng chuẩn bị và nơi đích cần lộ. Dấu chuyển có thể dẫn bằng tăng sức hoặc bằng rút âm. Đỉnh của dấu không nhất thiết trùng điểm rơi.",
+    "Thay độ dài tệp bằng tốc độ phát có thể đổi cả cao độ. Kiểm cách kéo giãn đang dùng và nghe dấu vết xử lý thay vì chỉ nhìn mép."
+  ],
+  "example": "Đuôi tiếng cũ kéo qua phụ âm mở đoạn mới. Thu hẹp vùng trước chữ rồi so với cách để dấu lùi dần từ sớm. Nếu chỉ khi nghe riêng mới thấy nó thú vị, kiểm xem nó còn dẫn người nghe trong cả đoạn không.",
+  "exception": "Một khoảng cắt đột ngột có thể là chủ ý. Khi dấu báo trước phá bất ngờ, thử bản không dấu và giải thích cái giá của việc vào khó hơn.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu lần nguồn xuất hiện tự nhiên và điểm cần đón. Trích một mảnh trên bản riêng, lưu đường về và biên.",
+      "check": "Nghe lại từ đoạn trước nhận ra một dấu của nguồn trong mảnh.",
+      "undo": "Nếu chỉ còn tiếng xì vô danh, mở thêm phần có nét riêng hoặc chọn nguồn khác."
+    },
+    {
+      "action": "Phát thử từ trước ranh giới. Làm một hướng xây chờ đợi và một hướng nhường khoảng bằng cùng mảnh, không đổi phần đích.",
+      "check": "Biết ở đâu người nghe có thể dự đoán lần vào ở mỗi hướng.",
+      "undo": "Nếu cả hai chỉ khác mức, thử đổi quan hệ giữa điểm kết và lần vào."
+    },
+    {
+      "action": "Tắt dấu, bật lại và nghe nhỏ từ đoạn cũ sang mới. Kiểm mép đầu cuối và phần đuôi hiệu ứng trên kênh gửi.",
+      "check": "Gõ được điểm đến và nhận ra chữ hoặc cú đầu.",
+      "undo": "Nếu còn che, rút đuôi nhánh gửi trên bản thử thay vì cắt mất đầu đoạn mới."
+    }
+  ],
+  "checkpoint": "Bạn đang bảo vệ thời điểm vạch ô hay thời điểm tai nhận ra cú đầu?",
+  "compare": "Cân hai bản theo phần đích giống nhau, nghe với và không có đoạn trước. Nếu mất ý nghĩa khi tách khỏi đoạn trước, ghi rõ quan hệ cần giữ. So thêm lần không có dấu.",
+  "vary": "Làm ngược hướng năng lượng ở một ranh giới khác, giữ dấu nhận diện nhưng đổi khoảng báo.",
+  "problems": [
+    {
+      "sign": "Có tiếng tách riêng khi chuyển",
+      "test": "Nghe mảnh trần, tắt đường gửi rồi thử lại.",
+      "remedy": "Dời điểm cắt hoặc làm mờ ngắn đúng mép. Kiểm trong nền để tránh mất tín hiệu."
+    },
+    {
+      "sign": "Dấu đẹp nhưng người nghe vào nhầm sớm",
+      "test": "Gõ lúc bạn tưởng đoạn mới bắt đầu rồi so với điểm đích.",
+      "remedy": "Dời trọng lượng của dấu hoặc bỏ một đỉnh giả, nghe lại từ câu trước."
+    }
+  ],
+  "hints": [
+    "Điểm đích cần lộ điều gì?",
+    "Mảnh mới còn chung dấu nào với đoạn trước?",
+    "Che phần hình, tắt dấu và đếm lại chỗ bạn chờ vào."
+  ],
+  "assignment": "Tự tạo hai cách báo cùng điểm chuyển từ một mảnh có nguồn rõ trong bài. Không thêm thư viện hoặc sửa đoạn đích. Chọn nét gợi nhớ, cách thay độ dài và chỗ trả khoảng trống. So với lúc không dùng dấu.",
+  "output": "Nộp hai WAV cùng vùng có cả trước và sau. Lưu mảnh, nguồn, cách xử lý và bản thử tắt dấu.",
+  "evidence": [
+    "Nguồn, căn cứ dùng và vùng trích",
+    "Hai cách báo, cách thay độ dài",
+    "Dấu gợi nhớ và kết quả khi tắt",
+    "Điểm rơi, mép và phán quyết"
+  ],
+  "marker": "Mốc nghe · lần mảnh được nhận ra và cú đầu sau chuyển",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Ứng dụng không xác minh quyền hoặc thời điểm người khác sẽ nhập cuộc. Chỉ báo kết quả tự thử và phần cần người nghe kiểm.",
+  "recheck": "Mở lại từ trước điểm chuyển không nhìn Playlist, gõ lúc đợi vào rồi so với lúc thật sự nghe thấy đích ở từng bản.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ sạch đường trích",
+      "levels": [
+        "Không tìm lại nguồn",
+        "Có mảnh dùng được khi solo",
+        "Truy được nguồn, biên và cách kéo, kiểm mép trong câu",
+        "Thay nguồn vẫn nhận ra và sửa tác dụng phụ khi đổi chiều dài"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Tạo kỳ vọng",
+      "levels": [
+        "Chỉ chèn cho đủ",
+        "Có một cách báo rõ",
+        "Hai cách có quan hệ thời gian khác, kiểm với bản tắt và bảo vệ đích",
+        "Đảo hướng năng lượng vẫn giải thích lúc nên bỏ dấu"
+      ]
+    }
+  ],
+  "recall": "Chọn lần vào dịu hơn và nguồn hợp lệ khác. Nộp hai cách báo cùng đích, đối chiếu với tắt hoàn toàn.",
+  "week": "Từ vật liệu ở đầu bài khác, làm hai dấu gợi lại ở đoạn cuối. Kiểm khi nghe từ xa và khi chỉ nghe quanh ranh giới, ghi điều phụ thuộc trí nhớ.",
+  "onward": "A04.09 kiểm xem dấu chuyển có vô tình làm bài như đổi sang dự án khác.",
+  "source": "Mảnh gốc, biên thời gian và hai bản dựng do học viên thực hiện.",
+  "review": "Đánh giá bằng lần về đích sau khi nghe cả câu trước, không bằng độ gây chú ý khi solo.",
+  "version": 91,
+  "creation": "Tự thiết kế hai cách báo cùng điểm rơi từ một mảnh có nguồn rõ. Giữ đích và giới hạn vật liệu, so với lúc không có dấu chuyển."
+}

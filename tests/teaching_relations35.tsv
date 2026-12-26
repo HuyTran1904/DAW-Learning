@@ -1,0 +1,57 @@
+source	goal
+mt-timesignature	Số trên với số dưới ở đầu khuông nhạc có ý nghĩa gì?
+mt-durationalsymbols	Hai nốt móc đơn kéo dài bằng mấy nốt đen?
+mt-dotsandties	Tại sao hai nốt cùng cao độ nối bằng đường cong mà chỉ đánh một lần?
+mt-meter	Nhịp sáu tám đếm thành hai nhóm ba hay ba nhóm hai?
+mt-tuplets	Muốn chia đều một phách thành ba tiếng thay vì hai thì viết sao?
+mt-commonrhythmicnotationerrors	Chia nhóm móc đơn thế nào cho người đọc nhìn ra phách?
+mt-themajorscale	Làm sao tự tìm các phím của một gam trưởng bất kỳ?
+mt-minorscales	Vì sao ở gam thứ khi đi lên lại nâng cả bậc sáu lẫn bảy?
+mt-intervalsintroduction	Khi gọi tên quãng thì đếm cả hai đầu hay chỉ đếm khoảng cách?
+mt-inversionofintervals	Chuyển nốt dưới lên trên một quãng tám thì tên quãng thay đổi thế nào?
+mt-augmentedanddiminishedintervals	Thế nào là một quãng bị thu hẹp so với quãng đúng?
+mt-triadsintroduction	Làm sao nghe ra hợp âm gồm ba nốt là trưởng hay thứ?
+mt-invertedtriads	Vẫn Đô Mi Sol nhưng để Mi dưới cùng thì là đảo mấy?
+mt-simplesuschords	Thay nốt thứ ba của hợp âm bằng bậc bốn có còn là trưởng không?
+mt-diatonicchordsinmajor	Chồng các nốt cách bậc trên từng bậc của gam trưởng ra những hợp âm gì?
+mt-diatonicchordsinminor	Tại sao gam La thứ lại dùng Mi trưởng thay cho Mi thứ?
+mt-cadences	Sao hết câu ở hợp âm át vẫn thấy cần đi tiếp?
+mt-seventhchordsintroduction	Thêm một quãng ba trên bộ ba thành hợp âm gì?
+mt-circleoffifths	Gốc hợp âm cứ xuống một quãng năm liên tiếp là vòng gì?
+mt-harmonicrhythm	Chuyển hai hợp âm mỗi ô thay cho một mà tempo không đổi có làm câu dồn hơn không?
+mt-harmonicfunction	Vì sao hợp âm bậc hai hay đứng trước bậc năm rồi mới về chủ?
+mt-subtonicviiinpopmusic	Đang Đô trưởng mà dùng hợp âm Si giáng trưởng trước khi về Đô có hợp lý không?
+mt-passingtones	Nốt ngoài hợp âm nằm giữa hai nốt thật và đi tiếp cùng chiều gọi là gì?
+mt-neighbortones	Từ một nốt đi sang phím bên cạnh rồi quay về ngay gọi là gì?
+mt-appoggiatura	Nốt ngoài hợp âm được nhảy tới trên phách mạnh rồi giải bằng bước nhỏ là gì?
+mt-escapetone	Đi liền một bậc tới nốt nghịch rồi nhảy ra theo hướng ngược lại?
+mt-doubleneighbor	Đánh hai nốt ở trên và dưới nốt chính rồi trở về nốt chính gọi là gì?
+mt-anticipation	Giai điệu đã hát nốt thuộc hợp âm kế tiếp trong khi phần đệm chưa đổi?
+mt-pedalpoint	Tại sao bè trầm cứ đứng yên một cao độ trong khi hòa âm bên trên đổi liên tục?
+mt-suspension	Nốt từ hợp âm cũ giữ nguyên qua lúc chuyển rồi hạ một bậc gọi là gì?
+mt-retardation	Nốt treo vẫn giữ từ hợp âm trước nhưng giải đi lên thì gọi thế nào?
+mt-motivesection	Một mẩu giai điệu ngắn cứ lặp đi lặp lại trong bài gọi là gì?
+mt-melodicalteration	Giữ nguyên cách gõ mà đổi cao độ của mô típ thì còn nhận ra không?
+mt-fragmentsection	Làm sao phát triển một ý nhạc bằng cách chỉ lấy mấy nốt đầu?
+mt-phrasesection	Lúc nào thì một câu giai điệu kết thúc?
+mt-subphrase	Giữa một câu nhạc có thể tách thành hai ý nhỏ không?
+mt-harmonicallyclosedandopensections	Kết đoạn ở giọng khác với lúc mở đầu thì gọi là đoạn đóng hay mở?
+mt-sentencestructure	Cấu trúc hai ô cộng hai ô rồi bốn ô phát triển trong nhạc là gì?
+mt-periodform	Hai câu nhạc như hỏi và đáp với lần kết sau dứt khoát hơn là dạng gì?
+mt-elision	Nếu nốt cuối câu trước cũng là nốt đầu câu sau thì phân chia ra sao?
+mt-modemixturesection	Vì sao đang giọng trưởng lại mượn hợp âm từ giọng thứ cùng tên?
+mt-jazzchordvoicings	Khi xếp hợp âm jazz lên piano nên đặt nốt ba và bảy ở bè nào?
+pop-contrast	Điệp khúc và verse có tiết tấu lời giống hệt nhau thì làm sao để nghe khác hơn?
+pop-drop	Muốn nhạc ngưng một nhịp ngay trước lúc ca sĩ vào để tăng bất ngờ thì thử gì?
+pop-doubles	Thu giọng chính hai lượt có khác nhân đôi cùng một file không?
+pop-bvs	Làm thế nào để bè phụ không lấn mất lời của ca sĩ chính?
+rb-earned	Giọng hát RnB bị nhòe chữ vì tiếng vang thì nên nghe chỗ nào?
+rb-pino	Tại sao người chơi bass trong neo soul hay vào sau tiếng trống một tí?
+trap-potila	Trong trap làm sao để nghe rõ cú đập của kick khi 808 cũng kêu?
+fl-audio	Gõ phím MIDI nghe chậm một lúc mới ra tiếng, chỉnh chỗ nào trong FL?
+fl-fold	Đang nghe bằng hai loa thì ổn, gộp một loa trong FL lại mất bè?
+fl-balance	Trong FL muốn hạ riêng tiếng nhạc đệm lúc có câu hát thì dùng Fruity Balance sao?
+fl-shaper	Muốn chỉ nghe phần khác nhau giữa hai loa trong Stereo Shaper thì sao?
+fl-route	Cho nhiều kênh trong FL dùng chung một tiếng vang bằng cách nào?
+fl-sampler	Tiếng kick trong sampler cứ ngân lấn sang cú tiếp theo, rút đuôi ở đâu?
+fl-strum	Có cách nào cho từng nốt hợp âm rơi lần lượt như quạt dây đàn không?

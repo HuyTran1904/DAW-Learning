@@ -1,0 +1,118 @@
+{
+  "id": "I08.08",
+  "problem": "Bạn nhận được câu “cho sáng hơn nữa”. Trong brief lại cần cảm giác dịu, nhưng một chữ quan trọng thật sự khó nghe. Nên sửa điều nào trước khi khóa?",
+  "input": "Phiên đã chốt tạm, brief và một ý kiến tự nguyện có thể ghi lại. Nếu chưa có góp ý, chuẩn bị tự phản biện sau khi nghỉ.",
+  "alternative": "Dùng nhận xét của chính bạn và ghi rõ tự nghe. Không lập tên người khác, không dùng phiếu này để xác nhận đã có người duyệt.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.07",
+      "why": "Giải thích hai hướng hợp lệ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.07",
+      "why": "Tránh gợi câu trả lời.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.05",
+      "why": "Kiểm nguyên nhân cạnh tranh.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một đề nghị cụ thể như tăng phần cao có tự động nghĩa là bản đang thiếu tần số cao không?",
+  "explain": "Đề nghị có thể là cách người nghe mô tả cảm giác thiếu rõ hoặc một sở thích. Tách điều họ nhận ra khỏi giải pháp họ nêu rồi thử tìm mốc.",
+  "principles": [
+    "Lỗi làm bản trượt một yêu cầu đã thống nhất và có thể tìm lại. Sở thích là ưu tiên giữa các cách đều hợp lệ. Ngoài đề là yêu cầu làm đổi mục tiêu, đầu ra hoặc khối lượng ban đầu. Một câu có thể chứa nhiều loại.",
+    "Ghi nguồn nhận xét và phạm vi được phép ghi, không cần tên riêng. Phần diễn giải của bạn phải có nhãn riêng. Khi chưa đủ mốc, để trạng thái cần kiểm thay vì tự thêm ý cho người nói."
+  ],
+  "example": "Ý kiến muốn giọng sáng hơn được kiểm ở chữ đầu điệp khúc. Chỉ khi tiếng gảy vào mới khó nhận chữ. Thử giảm cạnh tiếng gảy, nghe lại cả đoạn thưa. Nếu rõ lời mà màu dịu còn nguyên, giải quyết vấn đề quan sát được và ghi chưa áp dụng sáng toàn bài.",
+  "exception": "Khi đề mới đã được thống nhất yêu cầu màu sáng dễ bắt trên loa nhỏ, điều từng là sở thích có thể thành tiêu chí mới. Cập nhật phiên brief và thời gian trước khi sửa.",
+  "steps": [
+    {
+      "action": "Ghi một dòng nhận xét được phép dùng hoặc tự nghe sau nghỉ. Tách phần mô tả, phần đề nghị, nguồn và điều bạn đang suy đoán.",
+      "check": "Có thể phân biệt ý gốc với lời giải thích của bạn.",
+      "undo": "Nếu chưa có người góp ý, chọn tự nghe và ghi rõ điều chưa được người khác kiểm."
+    },
+    {
+      "action": "Trong Playlist thử tái hiện trên đúng phiên, cùng mốc và một vùng đối chứng. Xếp từng phần là lỗi, sở thích, ngoài đề hoặc chưa đủ mốc.",
+      "check": "Có lý do gắn với yêu cầu cụ thể, biết phần nào không cần sửa ngay.",
+      "undo": "Nếu phát hiện đang nghe phiên cũ, mở đúng tên rồi phân loại lại, không đổi bản mới vì lỗi cũ."
+    },
+    {
+      "action": "Làm một sửa có thể quay về trong nhánh riêng. Cân mức so với gốc tại mốc và đoạn ngoài vùng. Kết luận nhận, điều chỉnh, từ chối hoặc hoãn có lý do.",
+      "check": "Quyết định ghi rõ bản nào còn hiệu lực và điều gì phải kiểm thêm.",
+      "undo": "Nếu sửa làm trượt tiêu chí chính, trả gốc và lưu đề nghị cho phiên có mục tiêu khác."
+    }
+  ],
+  "checkpoint": "Nếu đã giải quyết chữ khó nghe mà người góp ý vẫn muốn sáng toàn bài, phần còn lại có thể thuộc loại nào?",
+  "compare": "So ở mức ngang nhau và đọc tiêu chí trước khi chọn. Dừng sau một thử có kiểm chứng, không biến mỗi ý kiến thành một chuỗi sửa mới.",
+  "vary": "Thay đổi thứ tự ưu tiên của đề trên một phiếu thử riêng, giữ nguyên câu góp ý và xem quyết định nào cần đổi.",
+  "problems": [
+    {
+      "sign": "Hai ý kiến ngược nhau",
+      "test": "Kiểm phiên, thiết bị, mốc và mục tiêu mà từng người đang nói tới.",
+      "remedy": "Tách theo bối cảnh sử dụng. Không cộng phiếu để tự tuyên bố lỗi."
+    },
+    {
+      "sign": "Ý kiến đòi làm lại toàn bộ",
+      "test": "So việc mới với danh sách đầu ra và hạn cũ.",
+      "remedy": "Để riêng thành đề thay đổi, bảo vệ bản đã kiểm và ghi phần chưa đồng thuận."
+    },
+    {
+      "sign": "Không nghe điều được mô tả",
+      "test": "Thử đúng điểm vào và vùng đối chứng ở mức cũ.",
+      "remedy": "Ghi chưa tái hiện, chỉ hỏi thêm mốc khi có người góp ý thực. Không ghi nhận đã sửa."
+    }
+  ],
+  "hints": [
+    "Ai quan sát, ai suy luận, ai đề nghị cách sửa?",
+    "Thử tái hiện mà chưa làm theo giải pháp được gợi ý.",
+    "So đúng một thay đổi trên bản sao với tiêu chí gốc rồi ghi phần nhận và phần hoãn."
+  ],
+  "assignment": "Xử lý một ý kiến có nguồn rõ hoặc tự phản biện sau nghỉ. Phân biệt vấn đề với đề nghị, kiểm một sửa có thể hoàn tác và viết quyết định cuối cùng theo brief.",
+  "output": "Lưu phiếu phản hồi, tên phiên nghe, nhánh thử và trạng thái quyết định. Không ghi thông tin cá nhân không cần thiết.",
+  "evidence": [
+    "Nguồn thật hoặc tự nghe, nội dung và phần diễn giải",
+    "Phân loại, điều kiện thử và tổn thất ngoài vùng",
+    "Quyết định, phiên giữ và phần cần kiểm thêm"
+  ],
+  "marker": "Mốc kiểm · phiên phản hồi, vùng liên quan và dấu đối chứng",
+  "media": "none",
+  "required": [],
+  "limit": "Một ý kiến không đại diện mọi người. Tự phản biện không thay xác nhận của người nghe khác.",
+  "recheck": "Mở bản giữ theo tên trên phiếu, kiểm lại vùng nêu ra mà không đọc đề nghị sửa rồi so với điều kiện chốt.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Truy nguồn và phân loại",
+      "levels": [
+        "Biến suy đoán thành lời người khác",
+        "Nêu nguồn",
+        "Tách nhận xét, giải pháp và tiêu chí",
+        "Phân loại lại khi brief thay đổi có ghi nhận"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Xử lý phản hồi",
+      "levels": [
+        "Đổi mọi thứ",
+        "Có thử một cách",
+        "So với gốc và quyết định dựa vào hai vùng",
+        "Bảo vệ giới hạn công việc khi phát sinh đề mới"
+      ]
+    }
+  ],
+  "recall": "Tự nghe lại sau nghỉ với ưu tiên đổi từ màu dịu sang rõ lời. Ghi nhãn tự nhận xét, thử một thay đổi và giải thích vì sao quyết định có thể khác.",
+  "week": "Xét một yêu cầu rút ngắn bài sát hạn. Tự viết đề thử nếu không có góp ý thực. Tách lỗi khỏi thay đổi phạm vi, kiểm một nhánh rút và bảo vệ lựa chọn theo hai điều kiện giao.",
+  "onward": "Phiếu cuối phải trỏ tới đúng bản sẽ được thử phục hồi ở I08.09.",
+  "source": "Nhận xét tự nguyện hoặc phiếu tự nghe có nhãn, đối chiếu với brief và phiên đã lưu.",
+  "review": "Không dựng người duyệt và không tự nhận ý kiến đã được chấp thuận.",
+  "version": 91
+}

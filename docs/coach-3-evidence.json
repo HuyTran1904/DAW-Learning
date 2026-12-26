@@ -1,0 +1,856 @@
+{
+  "base": "3c366a8133d61fc7fe01e1e89954c91cde8f4eac",
+  "date": "2026-12-20",
+  "index": "a625dd38f271cfd7b863e403f23cb6043eb66c9a9eda6b51c3ee09bc624f8070",
+  "scope": "Codex-labelled, internal evaluation. No independent expert review.",
+  "collection": {
+    "total": 31,
+    "counts": {
+      "metadata": 27,
+      "excluded": 4
+    },
+    "editorial_by_publisher": {
+      "Image-Line": 4,
+      "University of Puget Sound": 3,
+      "Mozilla MDN": 9,
+      "SciPy": 3,
+      "NumPy": 2,
+      "librosa": 3,
+      "Audacity": 2
+    },
+    "excluded": {
+      "https://librosa.org/doc/latest/generated/librosa.beat.beat_track.html": "HTTP 404",
+      "https://librosa.org/doc/latest/generated/librosa.feature.rms.html": "HTTP 404",
+      "https://librosa.org/doc/latest/generated/librosa.onset.onset_detect.html": "HTTP 404",
+      "https://www.w3.org/TR/webaudio-1.0/": "robots"
+    },
+    "metadata_only": [
+      "pop-parts"
+    ]
+  },
+  "validation": {
+    "n": 40,
+    "top1": 40,
+    "top3": 40,
+    "mrr": 1.0,
+    "empty": 10,
+    "outside": 10,
+    "first_ms": 17.646300024352968,
+    "p50_ms": 7.32209999114275,
+    "p95_ms": 9.971999999834225,
+    "errors": []
+  },
+  "blind": {
+    "retrieval": {
+      "old": {
+        "n": 40,
+        "top1": 20,
+        "top3": 22,
+        "mrr": 0.525,
+        "empty": 8,
+        "outside": 10,
+        "first_ms": 1.8281000084243715,
+        "p50_ms": 1.4719000027980655,
+        "p95_ms": 6.12800000817515,
+        "errors": [
+          [
+            1,
+            "fl-midi",
+            0,
+            [
+              "live-utility",
+              "fl-export",
+              "itu-1770"
+            ]
+          ],
+          [
+            2,
+            "fl-automation",
+            2,
+            [
+              "fl-balance",
+              "fl-automation"
+            ]
+          ],
+          [
+            3,
+            "fl-audio",
+            0,
+            [
+              "fl-misc",
+              "live-utility",
+              "pop-doubles"
+            ]
+          ],
+          [
+            5,
+            "fl-fold",
+            0,
+            [
+              "live-utility",
+              "fl-limiter",
+              "pop-contrast"
+            ]
+          ],
+          [
+            7,
+            "fl-route",
+            0,
+            [
+              "fl-export",
+              "live-utility",
+              "fl-eq"
+            ]
+          ],
+          [
+            21,
+            "rb-voicing",
+            2,
+            [
+              "fl-strum",
+              "rb-voicing",
+              "rb-toledo"
+            ]
+          ],
+          [
+            26,
+            "pop-verse",
+            0,
+            [
+              "fl-playlist",
+              "pop-contrast",
+              "pop-bury"
+            ]
+          ],
+          [
+            27,
+            "jazz-scale",
+            0,
+            [
+              "fl-strum",
+              "rb-voicing"
+            ]
+          ],
+          [
+            29,
+            "web-wave",
+            0,
+            [
+              "live-utility"
+            ]
+          ],
+          [
+            30,
+            "web-comp",
+            0,
+            [
+              "fl-balance",
+              "itu-1770"
+            ]
+          ],
+          [
+            31,
+            "web-delay",
+            0,
+            [
+              "fl-limiter",
+              "live-instruments",
+              "fl-automation"
+            ]
+          ],
+          [
+            32,
+            "web-pan",
+            0,
+            [
+              "fl-limiter",
+              "pop-doubles",
+              "rb-voicing"
+            ]
+          ],
+          [
+            33,
+            "web-gain",
+            0,
+            [
+              "fl-automation",
+              "live-instruments",
+              "fl-balance"
+            ]
+          ],
+          [
+            34,
+            "web-conv",
+            0,
+            [
+              "fl-limiter",
+              "pop-doubles",
+              "fl-shaper"
+            ]
+          ],
+          [
+            35,
+            "resample",
+            0,
+            [
+              "fl-eq",
+              "itu-1770"
+            ]
+          ],
+          [
+            36,
+            "mir-beat",
+            0,
+            [
+              "fl-eq",
+              "itu-1770",
+              "trap-potila"
+            ]
+          ],
+          [
+            37,
+            "mir-rms",
+            0,
+            [
+              "fl-playlist",
+              "pop-doubles",
+              "fl-limiter"
+            ]
+          ],
+          [
+            38,
+            "mir-onset",
+            0,
+            [
+              "fl-limiter",
+              "trap-potila",
+              "fl-shaper"
+            ]
+          ],
+          [
+            39,
+            "welch",
+            0,
+            [
+              "fl-limiter",
+              "pop-bvs",
+              "pop-doubles"
+            ]
+          ],
+          [
+            40,
+            "aud-norm",
+            0,
+            [
+              "fl-piano",
+              "pop-form",
+              "rb-pino"
+            ]
+          ],
+          [
+            41,
+            "fl-peq2"
+          ],
+          [
+            44,
+            "pop-doubles"
+          ]
+        ]
+      },
+      "new": {
+        "n": 40,
+        "top1": 39,
+        "top3": 40,
+        "mrr": 0.9875,
+        "empty": 10,
+        "outside": 10,
+        "first_ms": 14.431499992497265,
+        "p50_ms": 8.26430000597611,
+        "p95_ms": 11.682999989716336,
+        "errors": [
+          [
+            2,
+            "fl-automation",
+            2,
+            [
+              "fl-balance",
+              "fl-automation"
+            ]
+          ]
+        ]
+      }
+    },
+    "offline_ms": {
+      "first_ms": 14.284999982919544,
+      "warm_median": 11.072699999203905,
+      "warm_p95": 18.3837000222411
+    },
+    "model_ms": {
+      "first_ms": 3354.691099986667,
+      "warm_median": 3268.131799995899,
+      "warm_p95": 4453.8573999889195
+    },
+    "answers": [
+      {
+        "case": 1,
+        "scope": "source",
+        "refs": [
+          "fl-midi:MIDI Settings · Input"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 2,
+        "scope": "source",
+        "refs": [
+          "fl-balance:Parameters"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": false,
+        "offline_ok": false
+      },
+      {
+        "case": 3,
+        "scope": "source",
+        "refs": [
+          "fl-audio:Audio Settings · Buffer Length"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 4,
+        "scope": "source",
+        "refs": [
+          "fl-mixer:Mixer Controls"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 5,
+        "scope": "source",
+        "refs": [
+          "fl-fold:Mixer · Mono vs Stereo"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 6,
+        "scope": "source",
+        "refs": [
+          "fl-export:Split mixer tracks"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 7,
+        "scope": "source",
+        "refs": [
+          "fl-route:Mixer Audio Routing"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 8,
+        "scope": "source",
+        "refs": [
+          "fl-strum:Start knob"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 9,
+        "scope": "source",
+        "refs": [
+          "fl-piano:Piano roll Controls"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 10,
+        "scope": "source",
+        "refs": [
+          "fl-sampler:ADSR & Filtering"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 11,
+        "scope": "source",
+        "refs": [
+          "fl-misc:The release envelope"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 12,
+        "scope": "source",
+        "refs": [
+          "fl-limiter:LIMIT (Limiter Controls)"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 13,
+        "scope": "source",
+        "refs": [
+          "fl-eq:Parametric EQ"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 14,
+        "scope": "source",
+        "refs": [
+          "fl-peq2:Fruity Parametric EQ 2"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 15,
+        "scope": "source",
+        "refs": [
+          "fl-balance:Parameters"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 16,
+        "scope": "source",
+        "refs": [
+          "fl-quant:Start time"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 17,
+        "scope": "source",
+        "refs": [
+          "trap-potila:Mixing Your Trap Beat"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 18,
+        "scope": "source",
+        "refs": [
+          "rb-toledo:p. 64"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 19,
+        "scope": "source",
+        "refs": [
+          "rb-pino:behind the beat"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 20,
+        "scope": "source",
+        "refs": [
+          "rb-earned:What advice would you give to people mixing R&B"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 21,
+        "scope": "source",
+        "refs": [
+          "rb-voicing:four possible voicings"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 22,
+        "scope": "source",
+        "refs": [
+          "pop-bvs:Say Yes"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 23,
+        "scope": "source",
+        "refs": [
+          "pop-drop:Drop to silence"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 24,
+        "scope": "source",
+        "refs": [
+          "pop-contrast:Vocal rhythm and pitch"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 25,
+        "scope": "source",
+        "refs": [
+          "pop-doubles:What double tracking sounds like in popular music"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 26,
+        "scope": "source",
+        "refs": [
+          "pop-verse:Verse-Chorus Form · 12.1"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 27,
+        "scope": "source",
+        "refs": [
+          "jazz-scale:Jazz Scales · 31.9"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 28,
+        "scope": "source",
+        "refs": [
+          "itu-1770:Recommendation BS.1770-5"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 29,
+        "scope": "source",
+        "refs": [
+          "web-wave:OscillatorNode · type"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 30,
+        "scope": "source",
+        "refs": [
+          "web-comp:DynamicsCompressorNode · threshold"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 31,
+        "scope": "source",
+        "refs": [
+          "web-delay:DelayNode · delayTime"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 32,
+        "scope": "source",
+        "refs": [
+          "web-pan:StereoPannerNode · pan"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 33,
+        "scope": "source",
+        "refs": [
+          "web-gain:GainNode · gain"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 34,
+        "scope": "source",
+        "refs": [
+          "web-conv:ConvolverNode · buffer"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 35,
+        "scope": "source",
+        "refs": [
+          "resample:scipy.signal.resample_poly"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 36,
+        "scope": "source",
+        "refs": [
+          "mir-beat:librosa.beat.beat_track"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 37,
+        "scope": "source",
+        "refs": [
+          "mir-rms:librosa.feature.rms"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 38,
+        "scope": "source",
+        "refs": [
+          "mir-onset:librosa.onset.onset_detect"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 39,
+        "scope": "source",
+        "refs": [
+          "welch:scipy.signal.welch"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 40,
+        "scope": "source",
+        "refs": [
+          "aud-norm:Normalize · Remove DC offset"
+        ],
+        "model": "qwen2.5:0.5b",
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 41,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 42,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 43,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 44,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 45,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 46,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 47,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 48,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 49,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 50,
+        "scope": "outside",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 51,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 52,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 53,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 54,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 55,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 56,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 57,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 58,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 59,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      },
+      {
+        "case": 60,
+        "scope": "missing",
+        "refs": [],
+        "model": null,
+        "ok": true,
+        "offline_ok": true
+      }
+    ]
+  }
+}

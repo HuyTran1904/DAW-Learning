@@ -1,0 +1,7 @@
+FROM python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
+COPY requirements-linux311.txt /opt/requirements.txt
+RUN python -m pip install --no-cache-dir --no-deps --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu && \
+    python -m pip install --no-cache-dir --no-deps -r /opt/requirements.txt && python -m pip check
+ENV CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 PYTHONDONTWRITEBYTECODE=1
+WORKDIR /job
+CMD ["python","-m","tools.offline63"]

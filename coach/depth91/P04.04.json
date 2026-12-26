@@ -1,0 +1,102 @@
+{
+  "id": "P04.04",
+  "problem": "Trên đàn câu kết đủ dài, đến lúc đọc theo nhạc bạn lại nuốt mất âm cuối hoặc vội sang chữ tiếp. Cần bớt chữ hay đổi nơi nhả?",
+  "input": "Một câu tiếng Việt bạn tự viết, click ở tốc độ dự kiến và bản giai điệu trong vùng bạn có thể hát thoải mái.",
+  "alternative": "Không cần micro. Đọc ở mức dễ chịu và gõ tay. Nếu chỉ đọc, để riêng mục hát thử, không coi là đã kiểm giọng ở nốt cao.",
+  "minutes": [
+    4,
+    12,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.07",
+      "why": "Tìm ranh giữa hai vế.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.02",
+      "why": "Xác định vùng và chỗ nhấn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu vẫn thiếu thời gian dù đã giảm độ ngân, điều gì ngoài số phách đang chiếm chỗ?",
+  "explain": "Phát rõ âm đầu, giữ phần nguyên âm, khép âm cuối và chuẩn bị câu sau đều cần thời gian. Đọc dày chữ có thể chiếm hết khoảng trống tưởng đang có trên đàn.",
+  "principles": [
+    "Một dấu lấy hơi có hai nhiệm vụ, chừa thời gian và giữ mạch nghĩa. Thử đặt tại chỗ ý tạm khép trước khi ngắt giữa cụm từ.",
+    "Cùng số chữ nhưng khác âm vực và cách ngân có thể cho cảm giác khác. Hãy kiểm cả câu trước và sau. Chỉ thử trong vùng thoải mái, dừng nếu thấy gắng sức."
+  ],
+  "example": "Đọc riêng thì rõ, vào từ vế trước lại hụt chữ cuối. Rút nốt trước hơi mà câu vẫn gấp. Bỏ một từ đệm không đổi nghĩa, thử lại từ xa hơn. Nếu chữ rõ và điểm nhấn còn nguyên, giữ câu gọn.",
+  "exception": "Khoảng nghỉ dài sai chỗ có thể tách hai từ cần nghe liền. Một hơi ngắn ở ranh nghĩa có thể hợp hơn khoảng dài giữa cụm.",
+  "steps": [
+    {
+      "action": "Đọc lời riêng tự nhiên rồi theo click. Trên Playlist đánh dấu âm cuối cần giữ, chỗ lấy hơi và đầu chữ kế.",
+      "check": "Nêu chữ đầu tiên phải vội khi đọc từ vế trước.",
+      "undo": "Nếu chỉ rõ ở tốc độ chậm, ghi mốc tập và thử lại ở tốc độ dự kiến sau khi sửa."
+    },
+    {
+      "action": "Trong Piano roll rút đuôi trước dấu hơi ở A. Ở B trả trường độ, thử bớt một chữ ít quan trọng. Đọc và nếu phù hợp hát cả hai.",
+      "check": "Ghi phiên bản nào giữ nghĩa, rõ cuối chữ và kịp câu sau.",
+      "undo": "Nếu lên cao làm khó kiểm, chuyển cả câu về vùng thuận hơn trên bản thử và ghi khác biệt."
+    }
+  ],
+  "checkpoint": "Khi đọc liền hai vế, chỗ bạn muốn nghỉ có còn ở đúng ranh nghĩa không?",
+  "compare": "Cùng tốc độ, cùng vùng giọng và điểm vào. Chọn giải pháp giúp nói rõ mà không đẩy nhấn sai. Đánh giá phần hát riêng.",
+  "vary": "Giữ đủ chữ và thử lấy hơi ở ranh khác, ghi điều thay đổi về nghĩa.",
+  "problems": [
+    {
+      "sign": "Vẫn hụt ở đúng chữ cuối",
+      "test": "Đọc bỏ cao độ, kiểm còn gấp khi không ngân không.",
+      "remedy": "Nếu đọc cũng gấp, giảm mật độ chữ ở đoạn ấy. Tránh dồn âm cuối vào đầu chữ kế."
+    },
+    {
+      "sign": "Nghỉ đủ mà câu khó hiểu",
+      "test": "Đọc hai cách ngắt không nhạc, đánh dấu cụm từ bị chia.",
+      "remedy": "Dời hơi về ranh ý, thử thu phần ngân ở chữ khác rồi nghe lại câu sau."
+    }
+  ],
+  "hints": [
+    "Chữ nào mất trước khi bạn muốn lấy hơi?",
+    "Đọc cả vế trước theo click rồi so khi bỏ cao độ.",
+    "Thử một bản rút nốt và một bản bớt chữ, kiểm lại âm cuối và điểm vào sau."
+  ],
+  "assignment": "Đặt hơi cho câu riêng có hai vế. So hai phương án vẫn giữ ý chính, ghi âm cuối dễ mất và phân biệt phần đã kiểm bằng đọc với phần đã thực sự hát.",
+  "output": "Phiếu lời lưu trên máy có hai vị trí hoặc cách tạo hơi, tempo và kết quả thử từng vế.",
+  "evidence": [
+    "Cụm từ cần liền, âm cuối và mốc vào sau hơi",
+    "Mức rõ khi đọc, khi hát nếu có và điều chưa thử"
+  ],
+  "marker": "Mốc thực hành · nhả chữ trước hơi và vào lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Đọc đúng nhịp không đo sức hát hay xác định âm vực của người khác. Không cần cố kéo hơi qua chỗ khó.",
+  "recheck": "Thử lại từ vế trước ở tốc độ đã ghi, giữ giọng thoải mái và nghe cả chữ sau hơi.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Bố trí hơi",
+      "levels": [
+        "Cắt giữa cụm không kiểm",
+        "Đánh dấu hơi",
+        "Kiểm âm cuối và chữ sau từ vế trước",
+        "Tìm ranh mới khi câu dài hơn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ nghĩa",
+      "levels": [
+        "Bỏ chữ quan trọng",
+        "Thử một cách ngắt",
+        "So bớt chữ với rút ngân và nêu giới hạn",
+        "Điều chỉnh khi đổi vùng hát mà vẫn rõ ý"
+      ]
+    }
+  ],
+  "recall": "Dùng một câu khác không được bỏ chữ. Đổi nơi lấy hơi, ghi âm tiết cần trả độ dài và đọc lại từ xa hơn.",
+  "week": "Chọn một đoạn có vế cao và vế thấp. Kiểm cùng mật độ chữ ở hai vùng thuận giọng, thay cách chia câu rồi ghi riêng phần chưa hát được.",
+  "onward": "Khi đã đủ thời gian cho chữ, kiểm đúng từ mang ý ở P04.05.",
+  "source": "Đọc theo click, thử hơi theo cụm nghĩa và thời gian giữ nốt trên bản cá nhân.",
+  "review": "Đọc trôi chưa xác nhận hát được. Tách mật độ chữ và độ ngân để chọn chỗ thở không ngắt nghĩa.",
+  "version": 91
+}

@@ -52,11 +52,21 @@ PROMPTS = {
 }
 
 
+GENRE_FAMILIES = {
+    "R&B": r"r\s*(?:&|n)\s*b|rhythm\s+(?:and|&)\s+blues|soul",
+    "Trap": r"trap",
+    "Pop": r"pop|mandopop|[vckj]pop|synthpop|electropop",
+    "Ballad": r"ballad",
+}
+
+
 def genre_groups(tags: list[str]) -> list[str]:
-    labels = [tag.casefold() for tag in tags]
-    aliases = {"Pop": ("pop",), "Ballad": ("ballad",), "R&B": ("r&b", "soul"), "Trap": ("trap",)}
-    return sorted(group for group, terms in aliases.items()
-                  if any(term in label for term in terms for label in labels))
+    """Listening families only. A tag never changes an audio measurement."""
+    import re
+    import unicodedata
+    labels=[unicodedata.normalize("NFKC",tag).casefold() for tag in tags]
+    return sorted(group for group,expr in GENRE_FAMILIES.items()
+                  if any(re.search(r"\b(?:"+expr+r")\b",label) for label in labels))
 
 
 def listening_checks(skill: str, tags: list[str]) -> dict[str, str]:

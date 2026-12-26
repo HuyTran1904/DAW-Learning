@@ -1,0 +1,114 @@
+{
+  "id": "I08.06",
+  "problem": "Trong project có tiếng hít vào rất nhỏ và một đuôi vang tan dần. Bản gửi đi nghe như mất hơi đầu và ngắt giữa đuôi. Bạn cần phân biệt vùng xuất sai với khoảng im cố ý.",
+  "input": "Một WAV vừa xuất có đầu lấy đà hoặc khoảng chờ, một đoạn kết và phiên gốc. Đặt trước điều nào phải còn ở mỗi biên.",
+  "alternative": "Nếu bài quá dài, giữ WAV đầy đủ tại máy, nộp đoạn chứa biên cần sửa và ghi riêng kết quả nghe ở đầu kia. Không dùng đầu mới của trích đoạn thay cho đầu bài.",
+  "minutes": [
+    4,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I08.05",
+      "why": "Mở bản xuất trên đường sạch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.04",
+      "why": "Tách cuối lệnh khỏi đuôi tiếng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu số khung mẫu bằng 0 ở cuối bằng không, có chắc bản đã cắt mất đuôi không?",
+  "explain": "Tệp có thể còn nhiễu nhỏ tới khung cuối hoặc kết thúc đúng chủ ý. Cần so với phần lẽ ra còn nghe được trong project và kiểm cách xuất.",
+  "principles": [
+    "Một khung mẫu chứa một giá trị cho mỗi kênh ở cùng thời điểm. Sổ đếm các khung liên tiếp từ mỗi mép có mọi kênh bằng 0 sau giải mã. Chia số khung cho Hz để ra giây. Đây là khoảng bằng 0 kỹ thuật.",
+    "Mốc tai nghe được phụ thuộc nội dung, mức và môi trường. Một khoảng thở có thể có tín hiệu nhỏ. Một khoảng im số dài có thể chính là khoảng lấy đà được yêu cầu. Đo rồi mới đặt cạnh ý đồ."
+  ],
+  "example": "Đầu WAV có 24000 khung bằng 0 ở 48000 Hz, tức nửa giây. Nếu muốn chờ nửa giây trước cú vào, kiểm tiếp hơi lấy đà có nằm trong bản không. Nếu cần đồng bộ từ đầu ô, so vị trí cú với mốc project trước khi cắt.",
+  "exception": "Tệp có nhiễu nền từ lúc thu có thể báo 0 khung im ở hai đầu dù tai nghe thấy khoảng yên. Không tăng loa để săn vệt nhỏ hoặc cắt sát mẫu đầu khác 0.",
+  "steps": [
+    {
+      "action": "Mở tệp vừa xuất trong phiên sạch ở đầu timeline, tắt lặp. Nghe vào từ giây 0 và từ trước câu cuối tới khi phát hết. Ghi mốc âm đầu và âm cuối theo tai trước khi nhìn số.",
+      "check": "Có hai mốc nghe, khoảng im mong đợi và tên phiên cụ thể.",
+      "undo": "Nếu bắt đầu giữa tiếng, kiểm có đang nghe từ vị trí phát cũ hoặc đoạn chọn thay vì đầu tệp không."
+    },
+    {
+      "action": "Chọn WAV A trong sổ. Đọc số giây, Hz và hai khoảng bằng 0. Đánh dấu khác biệt với mốc nghe và so biên Playlist gốc từng phía.",
+      "check": "Phân biệt khoảng yên nghe được với khoảng bằng 0. Biết mốc nào cần kiểm lại trong project.",
+      "undo": "Nếu bảng chỉ có số đo cũ thiếu thông tin, chọn lại đúng WAV. Với tệp im toàn bộ, kiểm đường xuất trước."
+    },
+    {
+      "action": "Trên bản sao sửa vùng chọn nếu thiếu lấy đà. Kiểm Tail trong Export, thử Leave remainder khi cần giữ đuôi, kiểm cả đường tự động hóa. Xuất tên mới, mở lại từ ngoài phiên.",
+      "check": "Có đủ âm đầu, phần tan hoặc cú dừng đúng ý và tổng thời gian hợp đề.",
+      "undo": "Nếu đuôi vẫn cụt, kiểm kênh có bị tắt sớm trong project. Kéo dài vùng xuất không cứu được âm đã bị ngắt ở nguồn."
+    }
+  ],
+  "checkpoint": "Khi khoảng bằng 0 kết thúc sớm hơn âm đầu bạn nhận ra, cần nghe hoặc nhìn gì trước khi xóa phần ở giữa?",
+  "compare": "So cùng âm đầu và đoạn cuối giữa project và WAV ở mức thoải mái. Dừng khi xác nhận được cả thời gian chờ lẫn phần âm cần giữ, không tối thiểu hóa số giây im.",
+  "vary": "Đổi mục tiêu từ kết tan tự do sang dừng gọn theo hình. Ghi cách kiểm mốc chốt mà không cắt phụ âm cuối.",
+  "problems": [
+    {
+      "sign": "Hụt hơi đầu",
+      "test": "Đặt đầu vùng xuất cạnh điểm bắt đầu clip và nghe từ trước đó trong project.",
+      "remedy": "Nới vùng lấy đà rồi kiểm lại khoảng chờ với mốc đồng bộ cần giữ."
+    },
+    {
+      "sign": "Đuôi bị chặt",
+      "test": "So lúc tín hiệu còn trên Mixer với điểm dừng WAV, kiểm Tail và mức tự động.",
+      "remedy": "Chọn giữ phần tan hoặc chỉnh lại điểm tắt, xuất mới và phát tới hết không lặp."
+    },
+    {
+      "sign": "Không nghe ra chênh dù số khác",
+      "test": "Kiểm vệt nhiễu hoặc một kênh còn tín hiệu và so lại ở mức cũ.",
+      "remedy": "Ghi giới hạn theo tai và thời gian thực. Không cố cắt tới nơi cả hai kênh cùng về 0 nếu làm hỏng ý đồ."
+    }
+  ],
+  "hints": [
+    "Bạn đang nói về khung bằng 0 hay âm đầu nghe được?",
+    "So từng biên với phiên gốc từ trước âm cuối và đối chiếu thời lượng.",
+    "Nới vùng trên bản sao, giữ phần tan rồi xuất tên mới để kiểm từng đầu khi tắt vòng lặp."
+  ],
+  "assignment": "Kiểm đầu và cuối một WAV theo ý đồ thời gian. Ghi mốc nghe, khoảng bằng 0 và lý do giữ hay sửa ở từng phía. Nếu chỉnh, mở bản mới và kiểm lại cả hai đầu.",
+  "output": "Nộp WAV A đã chọn, lưu bản trước riêng và ghi rõ bản trọn hay trích đoạn cùng thời lượng gốc.",
+  "evidence": [
+    "Đầu âm và đuôi theo tai, khoảng chờ chủ ý",
+    "Hai biên kỹ thuật, thời lượng, nguyên nhân nghi và kết quả kiểm lại"
+  ],
+  "marker": "Mốc nghe · giây đầu nghe được và giây cuối còn nghe trên bản trọn",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Một khung có giá trị rất nhỏ ở chỉ một kênh vẫn ngắt chuỗi bằng 0. Sổ không đo ngưỡng nghe cá nhân hay xác định phần im thừa.",
+  "recheck": "Mở lại từ thư mục giao, phát từ đầu và từ trước câu kết, tính thử một khoảng bằng số khung chia tần số lấy mẫu.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Đọc biên tệp",
+      "levels": [
+        "Chỉ nhìn độ dài",
+        "Tìm được một biên",
+        "Ghi cả mốc tai lẫn hai khoảng kỹ thuật",
+        "Giải thích chênh do một kênh còn tín hiệu"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giữ ý đồ khi sửa",
+      "levels": [
+        "Cắt mọi khoảng yên",
+        "Sửa được một phía",
+        "Kiểm nguồn, vùng, Tail và nghe lại hai phía",
+        "Giữ được mốc đồng bộ lẫn âm lấy đà"
+      ]
+    }
+  ],
+  "recall": "Kiểm một WAV có đuôi rất nhỏ sau cú cuối. So lúc tai ngừng nghe với khoảng bằng 0 và kiểm đầu tệp sau khi xuất lại.",
+  "week": "Chuẩn bị WAV có khoảng chờ đầu bắt buộc và kết dứt theo mốc. Nộp bản đã mở lại, chứng minh hai mốc đúng yêu cầu mà vẫn bảo vệ âm cuối.",
+  "onward": "Dùng bản có biên đã xác nhận để trình bày hai hướng ở I08.07.",
+  "source": "Hướng dẫn Tail trong Export của FL Studio và phép đếm khung mẫu bằng 0 sau giải mã tại máy.",
+  "review": "Không đồng nhất im số với mất đuôi hoặc ngưỡng nghe.",
+  "version": 91
+}

@@ -1,0 +1,115 @@
+{
+  "id": "P07.08",
+  "problem": "Nhận xét “mất giọng ở đoạn sau” khiến bạn muốn kéo cả kênh lên. Làm sao kiểm một sửa nhỏ có ích mà không hy sinh nhịp?",
+  "input": "Một nhận xét đã ghi nguồn và mốc, WAV gốc còn project, khả năng xuất hai bản cùng khoảng.",
+  "alternative": "Dùng phiếu tự phản biện của P07.07 nếu chưa có người nghe. Với nhạc cụ, thay chữ bằng chi tiết dẫn khó theo.",
+  "minutes": [
+    4,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.07",
+      "why": "Tách quan sát khỏi lời khuyên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.05",
+      "why": "Kiểm cả tác dụng phụ ở đoạn thưa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Người nghe bảo tăng giọng có đồng nghĩa họ đã xác định đúng nguyên nhân không?",
+  "explain": "Đó là một phương án. Cùng hiện tượng có thể do cạnh đệm trùng chữ, cách nhả của câu hoặc mức chung.",
+  "principles": [
+    "Biến lời nhận xét thành dự đoán có thể sai. Trước khi sửa, viết dấu hiệu cần trở lại và một điều không được đánh mất. Nếu không tái hiện được, dành phép thử để tìm điều kiện xảy ra.",
+    "Bản A giữ nguyên. B chỉ đổi một yếu tố có liên hệ với giả thuyết ở mốc đó. Nghe qua cả hai phía để kiểm tác dụng phụ và giữ đường quay lại A."
+  ],
+  "example": "Chữ bị chìm đúng lúc tiếng đáp vào. B giảm riêng đáp trong câu đó. Chữ trở lại nhưng nhịp cũng xẹp. Thử thu vùng sửa trên bản khác. Nếu cả hai cách đều mất nhịp, giữ A và kiểm cách nhả ở lượt sau.",
+  "exception": "Nếu nhiều câu đều bị chìm ngay cả khi bỏ đáp, sửa riêng một mốc không kiểm đúng giả thuyết. Kiểm lại tương quan toàn kênh trước.",
+  "steps": [
+    {
+      "action": "Trong Playlist phát A từ câu trước mốc nhận xét. Viết hai nguyên nhân có thể, chọn một và ghi điều sẽ bác nó.",
+      "check": "Có một dấu mục tiêu và một yếu tố phải giữ.",
+      "undo": "Nếu chưa tái hiện, kiểm đúng WAV và điều kiện nghe, đánh dấu phép thử thăm dò."
+    },
+    {
+      "action": "Lưu B riêng, đổi một vai trong vùng nghi, xuất cùng điểm đầu và cuối như A, không chuẩn hóa riêng.",
+      "check": "Tìm được đúng một thay đổi khi mở lại project.",
+      "undo": "Nếu đã đổi cả nguồn lẫn mức ngoài dự định, quay về A và thử từng biến."
+    },
+    {
+      "action": "Nghe A và B qua biên với mức phần chung gần nhau. Thử nhắc lại câu và gõ ở chi tiết phải giữ.",
+      "check": "Nêu được cải thiện, tổn thất hoặc chưa phân biệt.",
+      "undo": "Nếu B tốt tại mốc nhưng hại sau đó, thu ngắn can thiệp trên bản riêng rồi kiểm lại."
+    }
+  ],
+  "checkpoint": "Điều gì sẽ khiến bạn từ chối chính bản vừa sửa, dù người nghe đề nghị làm vậy?",
+  "compare": "Đảo thứ tự và nghe cả từ trước mốc lẫn lúc sau. Để ngỏ hoặc giữ A khi không có lợi ích lặp lại.",
+  "vary": "Đặt thêm yêu cầu trái hướng như rõ chữ và đáp mạnh. So hai cách giải thích, chọn theo ưu tiên ghi trong phiếu.",
+  "problems": [
+    {
+      "sign": "B rõ hơn ở mọi chỗ",
+      "test": "So đoạn lẽ ra không đổi và kiểm mức xuất.",
+      "remedy": "Cân lại chỗ chung, xuất lại cùng điều kiện nếu có thay đổi ngoài ý."
+    },
+    {
+      "sign": "Không tái hiện nhận xét",
+      "test": "Đối chiếu mốc từ đầu tệp và thiết bị của lượt nghe đầu.",
+      "remedy": "Ghi chưa xác nhận, giữ gốc và thử một biến nhỏ có dự đoán rõ, không gắn nhãn đã sửa."
+    },
+    {
+      "sign": "B làm hụt nhịp",
+      "test": "Gõ qua vùng sửa, nghe riêng chỗ mất cạnh.",
+      "remedy": "Thu phạm vi hoặc hoàn tác, nghe cả trước và sau thay đổi."
+    }
+  ],
+  "hints": [
+    "Mô tả gốc có đòi đúng cách sửa đó không?",
+    "Thử tắt riêng vai nghi gây che ngay tại mốc.",
+    "Khôi phục A, chỉ đổi một lớp trong một câu ở B rồi thử nhắc lời và gõ theo."
+  ],
+  "assignment": "Từ nhận xét có nguồn, thử một sửa giới hạn trên demo. Nêu điều có thể bác giả thuyết, kiểm một tác dụng phụ và quyết định giữ A, B hay thử tiếp.",
+  "output": "Lưu hai phiên bản project, nộp WAV A gốc và B sửa cùng khoảng có cả ngữ cảnh trước sau.",
+  "evidence": [
+    "Nguồn và mô tả, hai khả năng và dự đoán bị bác khi nào",
+    "Biến duy nhất, dấu được cứu hoặc chưa và cái giá"
+  ],
+  "marker": "Mốc nghe · dấu được nhận xét và chỗ kiểm tác dụng phụ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "A/B không chứng minh người đưa nhận xét chấp nhận thay đổi. Ghi rõ ai đã nghe lại.",
+  "recheck": "Phát tệp theo thứ tự ngược sau khi nghỉ, đối chiếu với mục tiêu trước khi khóa phiên bản.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Thử lời góp ý",
+      "levels": [
+        "Làm theo ngay",
+        "Có giả thuyết",
+        "Cô lập một biến và nêu điều bác bỏ",
+        "Kiểm lại khi không tái hiện và biết hoàn tác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định sau sửa",
+      "levels": [
+        "Chọn bản mới mặc định",
+        "Chỉ xét chỗ sửa",
+        "Cân lợi ích với một mất mát cụ thể",
+        "Bảo vệ quyết định trước yêu cầu trái hướng"
+      ]
+    }
+  ],
+  "recall": "Với góp ý khác về phần kết, so A với một B chỉ đổi cách rời của một vai. Kiểm xem điểm chốt còn rõ.",
+  "week": "Xử lý hai nhận xét ngược nhau về cùng đoạn từ hai lượt nghe ghi đúng nguồn. Thử hai hướng ở project, nộp gốc và hướng cần kiểm nhất, giải thích ưu tiên.",
+  "onward": "Chỉ đưa phiên bản đã chọn và hạn chế còn lại vào bảng khóa ở P07.09.",
+  "source": "Đối chiếu bản gốc và một biến đổi cục bộ trên đúng mốc phiếu nghe.",
+  "review": "Thử một đề nghị không bắt buộc phải nhận nó. Giữ quyền quay về gốc khi B làm mất chi tiết khác.",
+  "version": 91
+}

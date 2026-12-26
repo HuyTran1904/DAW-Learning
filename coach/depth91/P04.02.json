@@ -1,0 +1,102 @@
+{
+  "id": "P04.02",
+  "problem": "Bạn muốn câu nở ở gần cuối nhưng người nghe có thể đã chú ý nhất vào nốt cao đầu tiên. Đỉnh thực sự nằm ở đâu?",
+  "input": "Một mẩu tự chọn từ P04.01 và khu vực cao độ bạn có thể ngân hoặc chơi lại thoải mái.",
+  "alternative": "Không dùng giọng thì vẽ hướng bằng tay và dò bằng chuột. Không suy ra âm vực người hát từ tiếng đàn.",
+  "minutes": [
+    4,
+    13,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.01",
+      "why": "Nhận ra phần cốt lõi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.04",
+      "why": "Chỉ hướng lên xuống và độ rộng bước nhảy.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu giữ nguyên nốt cao nhất, rút thời gian nó vang đi một nửa, điểm thu hút nhất có thể chuyển không?",
+  "explain": "Có. Đỉnh cao độ do hàng nốt quyết định. Đỉnh cảm nhận còn phụ thuộc thời gian, độ nhấn, khoảng chờ và nền đang đỡ ở đó.",
+  "principles": [
+    "Đường nét mô tả hướng cao thấp theo thời gian. Vẽ nó trước giúp tách mục đích khỏi hình có sẵn trên lưới.",
+    "Âm vực của câu trải từ nốt thấp tới nốt cao nhất. Việc đứng lâu gần biên có thể ảnh hưởng khả năng hát ngay cả khi chạm được từng nốt riêng."
+  ],
+  "example": "Bạn đánh dấu điểm nhấn sớm khi che lưới. Nó đúng nốt cao và kéo dài nhất. Trên bản phụ rút đuôi ấy, điểm nghe tự chuyển về chỗ bạn định nhấn sau khoảng chờ. Giữ bản rút nếu vẫn còn nét nhận diện.",
+  "exception": "Đỉnh đến sớm có thể mở ra đoạn trả lời lắng dần. Không nhất thiết đẩy mọi đỉnh về cuối.",
+  "steps": [
+    {
+      "action": "Vẽ hướng mong muốn và khoanh một đỉnh nghe. Tự nhập câu trong Piano roll, giữ trong vùng đã chọn. Nghe khi che hình và chạm tay nơi chú ý nhất.",
+      "check": "Có hai mốc độc lập để so với hàng nốt cao nhất.",
+      "undo": "Nếu tay đi theo trống, nghe lại khi tắt nền rồi trả nền."
+    },
+    {
+      "action": "Lưu B chỉ đổi độ dài ở một điểm đang cạnh tranh, không đổi cao độ. Nghe từ trước câu qua phần cuối.",
+      "check": "Ghi đỉnh cảm nhận có dời hay xuất hiện khoảng hụt.",
+      "undo": "Nếu âm không theo nhả, thử thay riêng lực trên nguồn nhạy lực từ bản gốc."
+    }
+  ],
+  "checkpoint": "Khi nền trở lại, điểm tay chạm có còn trùng dự đoán không? Vai nào kéo sự chú ý đi?",
+  "compare": "Giữ âm sắc và mức tổng, đảo hai bản. Chọn bản còn diễn lại được trong vùng thoải mái và có đỉnh đúng chức năng.",
+  "vary": "Giới hạn độ rộng câu hơn nữa, tạo đỉnh bằng nhịp chờ mà không vươn cao thêm.",
+  "problems": [
+    {
+      "sign": "Cứ chú ý nốt đầu",
+      "test": "Thử phát từ trước câu thay vì bắt ngay nốt đầu và so thời gian nó ngân.",
+      "remedy": "Nếu vẫn lấn, trả cao độ rồi rút riêng độ ngân hoặc giảm lực trên hai nhánh."
+    },
+    {
+      "sign": "Đỉnh nào cũng nghe như nhau",
+      "test": "Tắt đệm, gõ thời gian nhấn rồi thử ngân trong vùng thấp hơn.",
+      "remedy": "Nếu vẫn phẳng, thử thêm một khoảng chờ ở chỗ cần hướng tới. Kiểm lại khi ghép."
+    }
+  ],
+  "hints": [
+    "Đâu là nơi tay tự dừng?",
+    "Đối chiếu nơi tay dừng với nốt cao và nốt dài nhất.",
+    "Giữ đường cao thấp, rút một nhấn sớm rồi so lại khi có nền."
+  ],
+  "assignment": "Vẽ rồi tự làm một câu có đỉnh mong muốn. Thử hai cách phân bố sức nhấn trong cùng âm vực, chỉ nơi cao nhất và nơi hút tai nhất từng bản.",
+  "output": "Bản vẽ lưu riêng, hai cách nhấn và kết quả khi không nhìn hình.",
+  "evidence": [
+    "Biên âm vực, vị trí cao nhất và đỉnh bạn dự đoán",
+    "Nơi tay chạm trước sau khi đổi và ảnh hưởng của nền"
+  ],
+  "marker": "Mốc nghe · nơi chú ý nhất khi che Piano roll",
+  "media": "optional",
+  "required": [],
+  "limit": "Chưa có người nghe khác thì đây là điểm bạn cảm nhận. Âm vực trên đàn không xác nhận một giọng hát thực hiện được.",
+  "recheck": "Nghỉ rồi nghe từ câu dẫn trước, đánh dấu lại trước khi xem hình.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận đỉnh",
+      "levels": [
+        "Đọc nốt cao nhất",
+        "Chỉ một điểm bằng tai",
+        "Tách đỉnh nghe và đỉnh cao ở hai bản",
+        "Chỉ ảnh hưởng của nền khi đổi đoạn"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Điều khiển nhấn",
+      "levels": [
+        "Nâng cao liên tục",
+        "Thử đổi độ dài",
+        "Chọn theo chức năng và âm vực",
+        "Tạo đỉnh bằng chờ trong vùng hẹp"
+      ]
+    }
+  ],
+  "recall": "Viết một câu khác có nốt cao ngắn, thử để nốt thấp hơn làm điểm thu hút rồi kiểm lại không nhìn.",
+  "week": "Tạo cặp câu trong vùng vừa sức, một đạt đỉnh sớm để nhường lời và một đạt đỉnh sau. Chọn theo lượt đáp thực tế.",
+  "onward": "Dùng điểm đỉnh vừa chọn để quyết định lúc nhường cho bè đáp ở P04.03.",
+  "source": "Đối chiếu đường nét trên Piano roll với mốc do người học tự đánh dấu.",
+  "review": "Đỉnh hình không thay đỉnh nghe. Che lưới rồi thử đổi thời lượng trong cùng âm vực.",
+  "version": 91
+}

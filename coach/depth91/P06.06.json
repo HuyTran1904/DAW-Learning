@@ -1,0 +1,97 @@
+{
+  "id": "P06.06",
+  "problem": "Bạn đã nghe ý chính hai lần. Lần trở về cuối đúng nốt nhưng không còn bất ngờ. Thử đổi điều người nghe chú ý trong lúc rời ý chính.",
+  "input": "Một hook đã xuất hiện, một vai phụ từng nghe lướt qua và bản sao đoạn trở lại của chính bạn.",
+  "alternative": "Có một bản in, lấy một phần thưa nơi chi tiết phụ lộ ra. Ghi giới hạn nếu chưa thể nghe riêng lớp.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.05",
+      "why": "Phân biệt chuẩn bị cửa vào với chờ dư.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một đoạn có tiếng lạ nhất bài có tự là cầu nối tốt không?",
+  "explain": "Cần nghe nó thay đổi cách cảm nhận đoạn trở lại thế nào. Khác biệt khi đứng riêng chưa trả lời được.",
+  "principles": [
+    "Bridge là đoạn mở một góc nhìn tương phản trong bố cục đang quen. Khác phép thử đoạn dẫn, ở đây người nghe đã biết đích. Thử để một chi tiết phụ trở thành điều chính cần theo.",
+    "Chọn một nét chung để người nghe nhận ra mối liên hệ, như cách nhấn hoặc một âm tàn. Mục tiêu có thể là nhớ lại hook rõ hơn hoặc nghe ra một phần ẩn trước đó."
+  ],
+  "example": "Tiếng đáp chỉ lướt cuối hook. Trong cầu, giảm phần dẫn để câu đáp tự đứng. Khi hook trở lại nguyên vẹn, kiểm có còn nghe thấy vai đáp. Nếu chỉ nhớ màu lạ, thử giữ nhịp quen xuyên cầu.",
+  "exception": "Bài có câu chuyện rất ngắn đôi khi cần trở lại ngay. Một lần ngừng đúng lúc đủ làm mới, còn mở thêm hướng kể sẽ phân tán.",
+  "steps": [
+    {
+      "action": "Trong Playlist đặt một lần hook trước và một sau vùng thử. Giữ bản trở về không đổi, chọn chi tiết phụ ở lần đầu.",
+      "check": "Biết phải tìm lại chi tiết nào khi trở về.",
+      "undo": "Nếu nét phụ chưa nghe thấy lần đầu, chọn nét khác có thể nhận ra."
+    },
+    {
+      "action": "Ở vùng giữa, cho chi tiết ấy dẫn, giữ một dấu cũ. So với nối thẳng hoặc thay đổi ngắn ở biên.",
+      "check": "Nghe được hướng khác giữa bài và một thay đổi chú ý khi về.",
+      "undo": "Nếu như ghép nhầm bài, đưa lại dấu nhấn quen và rút bớt chất liệu mới."
+    }
+  ],
+  "checkpoint": "Bạn nghe gì khác trong cùng một hook sau đoạn cầu? Nếu câu trả lời chỉ mô tả đoạn cầu, phát lại từ trước lúc rời.",
+  "compare": "Cân theo cùng lần về. So có và không có cầu rồi nghe riêng hai lần về để kiểm chúng thực sự giống nhau trong phép thử.",
+  "vary": "Thử bỏ cầu, tạo bất ngờ bằng một lần ngừng trước hook. Đánh giá lại thời gian toàn đoạn.",
+  "problems": [
+    {
+      "sign": "Quay về bị hụt",
+      "test": "Nghe phần cuối cầu và đầu hook, gõ xuyên để tìm chỗ mất mốc.",
+      "remedy": "Thử trả một nhấn quen trước biên, giữ nguyên đích rồi kiểm lại."
+    },
+    {
+      "sign": "Không nghe thay đổi khi về",
+      "test": "Tự mô tả vai phụ ở hook đầu rồi kiểm nó có thật sự lộ trong cầu.",
+      "remedy": "Thử bớt yếu tố cạnh tranh. Nếu khi về vẫn như cũ, cân nhắc bỏ cầu."
+    }
+  ],
+  "hints": [
+    "Điều nào ở lần cuối bạn muốn người nghe để ý lần đầu tiên?",
+    "Nghe hai lần về tách riêng rồi nghe với đoạn trước chúng.",
+    "Đặt vai đáp lên trước trong bản cầu tối giản, giữ nhịp cũ và trả hook nguyên."
+  ],
+  "assignment": "Làm một đoạn đổi góc nhìn trước lần trở lại và một phương án không có đoạn ấy. Chọn theo cách bạn nghe lại cùng một ý đã quen.",
+  "output": "Lưu hai đường đi trong project, đánh dấu nét chung và điều đổi khi trở về.",
+  "evidence": [
+    "Nét phụ, dấu giữ liên hệ và lúc rời",
+    "Hai cảm nhận lúc về, phương án chọn và lý do"
+  ],
+  "marker": "Mốc nghe · cùng chi tiết ở lần đầu và lúc trở lại",
+  "media": "optional",
+  "required": [],
+  "limit": "Nghe đi nghe lại có thể tự làm tai chú ý nét phụ. Thử đổi thứ tự trước khi gán tác dụng cho cầu.",
+  "recheck": "Sau khi nghỉ, nghe bản không cầu trước, ghi điều đọng lại ở lần về rồi mới so.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Mối liên hệ qua cầu",
+      "levels": [
+        "Chỉ nêu tiếng mới",
+        "Gọi được vai phụ",
+        "Theo nét chung trước, trong và sau cầu",
+        "Phân biệt đổi kỳ vọng với đổi chính hook"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Cần rời bao xa",
+      "levels": [
+        "Mặc định thêm cầu",
+        "Có thử bỏ",
+        "Chọn theo lần trở lại và độ dài",
+        "Dùng được cách ngắn khi cầu phân tán"
+      ]
+    }
+  ],
+  "recall": "Dùng một dự án khác, thử cho vai giữ nhịp dẫn đoạn cầu. So với không cầu khi câu cuối cần đi thẳng.",
+  "week": "Để cùng một ý lúc đầu nghe gần, lúc về có cảm giác xa hơn dù không chỉnh chính ý đó. So hai bối cảnh trước nó, một không có cầu.",
+  "onward": "Thử tạo thay đổi ở riêng biên bằng phép trừ trong P06.07.",
+  "source": "Đối chứng cùng lần trở lại trong hai bối cảnh Playlist.",
+  "review": "Sự lạ nằm ở giữa không chứng minh tác dụng khi về. Kiểm trên cùng một đích.",
+  "version": 91
+}

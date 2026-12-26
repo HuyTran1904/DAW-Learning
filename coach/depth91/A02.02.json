@@ -1,0 +1,117 @@
+{
+  "id": "A02.02",
+  "problem": "Đổi giọng thẳng ở lần quay lại có thể tạo cú nhấc rất rõ, cũng có thể nghe như trình phát nhảy sang bài khác. Làm sao phân biệt cú đổi có chủ đích với một mối ghép vụng?",
+  "input": "Hai đoạn của bạn ở hai tâm khác nhau đã xác định, có một hình nhịp nhận ra được. Giữ điểm đến và chuẩn bị một cách nối mềm làm đối chứng.",
+  "alternative": "Nếu không có giọng thu, dùng lead nhạc cụ và gõ nhịp qua điểm chuyển. Để riêng việc đánh giá sức hát thực.",
+  "minutes": [
+    4,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.01",
+      "why": "Kiểm bằng chứng xác nhận đích.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.06",
+      "why": "Nghe biên ghép.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.05",
+      "why": "Giữ mạch khi ngừng click.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chuyển giọng không qua hợp âm cầu có đồng nghĩa không được phép chuẩn bị gì trước bước nhảy?",
+  "explain": "Có thể báo ranh giới bằng nhịp, khoảng lấy hơi, âm sắc hoặc mô hình câu quen. Không dùng khối cầu chỉ nói về cách nối hòa âm.",
+  "principles": [
+    "Chuyển trực tiếp đặt câu trong giọng mới cạnh phần vừa khép ở giọng cũ. Tai có thể nhận ra hình dáng và nhịp của ý được nhắc dù toàn bộ cao độ đã chuyển. Sự đột ngột là một khả năng biểu cảm.",
+    "Tách cú nhảy dự tính khỏi lệch đầu clip. Dùng đường gõ để theo mạch qua ranh giới, kiểm điểm lấy đà có thuộc câu cũ hay câu mới. Khi thêm khoảng nghỉ phải quyết định nhịp còn chạy hay cần báo vào lại."
+  ],
+  "example": "Câu mới đến đúng nhịp nhưng tựa như bị dán vì mất phần lấy đà quen. Cho tín hiệu tiết tấu cũ xuất hiện trước cửa vào rồi giữ nguyên bước đổi tâm. Nếu người nghe gõ qua được và còn bất ngờ về cao độ, giữ chuyển trực tiếp.",
+  "exception": "Có trường hợp cần người nghe mất phương hướng có chủ ý. Khi đó vẫn nên chỉ rõ dấu tái nhập để người biểu diễn biết lúc nào bắt đầu câu sau.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu nhấn cuối câu cũ, phần chuẩn bị và nhấn đầu câu mới. Tạo một phiên ghép trực tiếp ở ranh giới, giữ nguyên tốc độ.",
+      "check": "Gõ qua được và xác định được nốt nào là phần lấy đà.",
+      "undo": "Nếu mép bị mất, khôi phục clip trước khi thử hiệu ứng. Kiểm đuôi cũ có còn giữ nốt xung đột không."
+    },
+    {
+      "action": "So một bản có khoảng thở trong cùng khung nhịp và một bản liền, giữ cùng đích và mức nghe. Thử giữ một tín hiệu gõ qua ranh giới.",
+      "check": "Biết dấu nào giúp đếm và dấu nào làm mất bất ngờ.",
+      "undo": "Nếu có tiếng bật, xử lý biên bằng fade ngắn trên bản thử, nghe lại âm đầu rồi mới đánh giá chuyển giọng."
+    },
+    {
+      "action": "Trả bản nối mềm và nghe cả đoạn trước đến khi giọng mới đứng vững. Ghi chỗ cần báo vào nếu chơi cùng người khác.",
+      "check": "Phân biệt khả năng theo nhịp với cảm giác tin vào đích mới.",
+      "undo": "Nếu tâm mới không rõ ở cả hai cách, sửa cách xác nhận phía sau thay vì thêm tín hiệu báo nữa."
+    }
+  ],
+  "checkpoint": "Khi chỉ nghe lớp gõ hai phía, còn cảm giác rơi hụt không? Nếu còn, kiểm gì trước cao độ?",
+  "compare": "Cân đoạn ổn định của hai phiên, nghe từ cùng câu trước và gõ qua điểm vào. Dừng khi biết tại sao cần sự đột ngột hoặc cách nối mềm.",
+  "vary": "Cho điểm lấy đà thuộc hẳn giọng mới thay vì cũ. So cú nhấn đầu câu khi phách mạnh vẫn ở nguyên chỗ.",
+  "problems": [
+    {
+      "sign": "Như bật nhầm tệp",
+      "test": "So riêng mạch gõ, biên âm và dấu nhận diện câu.",
+      "remedy": "Khôi phục một tín hiệu liên tục rồi thử lại trước khi bỏ cách chuyển thẳng."
+    },
+    {
+      "sign": "Đuôi cũ nghịch với câu mới",
+      "test": "Tắt riêng return hoặc nhả pedal sớm trên bản thử.",
+      "remedy": "Giữ đủ phần khép rồi giảm đuôi bắc qua chỗ đổi, nghe lại hơi lấy đà."
+    },
+    {
+      "sign": "Không cảm thấy khác hai cách",
+      "test": "So ở cùng mức từ sớm hơn và thử đếm nhịp khi có khoảng nghỉ.",
+      "remedy": "Nếu đều đạt, chọn cách dễ báo vào và ít thay đổi hơn, ghi điều chưa kiểm với người diễn."
+    }
+  ],
+  "hints": [
+    "Bạn mất mạch ở nhấn hay ngay phần lấy đà?",
+    "Nghe gõ riêng qua mối nối rồi trả lead.",
+    "Giữ một tín hiệu nhịp quen, đặt đúng đầu câu mới và kiểm lại khi tắt click."
+  ],
+  "assignment": "Thử một lần chuyển thẳng và một cách nối mềm tới cùng đích. Quyết định vị trí lấy đà, so cách đếm qua ranh giới và lý do giữ hay bỏ cảm giác đột ngột.",
+  "output": "Giữ hai phiên cùng ghi chú điểm báo và vị trí đích được xác nhận trong phần sau.",
+  "evidence": [
+    "Hai tâm, mốc chuẩn bị và tín hiệu vào",
+    "So nối mềm và trực tiếp, khả năng đếm và cái giá của bất ngờ"
+  ],
+  "marker": "Mốc nghe · từ nhấn cuối phần trước đến nhấn đầu và điểm nghỉ mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Đếm một mình trên máy chưa chứng minh nhóm thật sẽ vào được khi chơi trực tiếp.",
+  "recheck": "Không nhìn Playlist, gõ từ trước khoảng nghỉ, ghi chỗ dự kiến vào rồi nghe lại cả hai phiên theo thứ tự ngược.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Căn chuyển thẳng",
+      "levels": [
+        "Cắt mất đầu",
+        "Đặt đúng nhấn",
+        "Kiểm lấy đà, đuôi và đếm qua biên",
+        "Đặt dấu tái nhập khi khoảng nghỉ làm đứt mạch"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn mức bất ngờ",
+      "levels": [
+        "Luôn nâng cho mạnh",
+        "Nêu hai cách",
+        "So cùng đích và bảo vệ ý đồ nghe",
+        "Đổi sang đi xuống khi vẫn cần sức bật"
+      ]
+    }
+  ],
+  "recall": "Chuyển trực tiếp xuống ở giữa bài, đặt cạnh một cách nối mềm. Kiểm năng lượng bằng người giữ nhịp và đường đáp thay vì mức âm.",
+  "week": "Dựng một chỗ ngắt hẳn trước câu mới ở tâm khác. So với nối mềm tới cùng đích, ghi cách báo tái nhập khi không còn lớp gõ liên tục.",
+  "onward": "Khi muốn giữ chỉ một âm chung giữa hai nơi xa hơn, chuyển sang A02.03.",
+  "source": "Music Theory for the 21st-Century Classroom, Modulations Without Pivot Chords, đối chiếu bằng gõ qua mối nối.",
+  "review": "Có thể chuẩn bị bằng nhịp ngay cả khi không dùng hợp âm chung.",
+  "version": 91
+}

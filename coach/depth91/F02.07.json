@@ -1,0 +1,101 @@
+{
+  "id": "F02.07",
+  "problem": "Bạn muốn nghe màu trưởng và thứ nhưng mỗi lần thử lại đổi cả nốt gốc. Hãy cô lập thay đổi nhỏ nhất có thể đối chiếu.",
+  "input": "Một mốc gốc tự chọn, một tiếng dễ giữ trong trí nhớ và hai ứng viên bậc ba trong cùng vùng.",
+  "alternative": "Nhấp phím rời nếu không chơi đồng thời được. Có thể ngân thầm âm gốc. Ghi rõ bạn chỉ thử quãng rời hay có nghe trong câu.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.04",
+      "why": "Đo quãng từ cùng một mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.06",
+      "why": "Biết bậc và bán âm khác nhau.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai bản nghe có vẻ sáng tối khác nhau. Nếu cả âm gốc lẫn tiếng đàn thay đổi, có thể quy ngay khác biệt cho bậc ba không?",
+  "explain": "Không. Cần giữ gốc, tiếng, vùng và mức gần nhau. Chỉ đổi bậc ba rồi kiểm xem khác biệt có còn lặp lại.",
+  "principles": [
+    "Với gốc làm điểm đo, quãng ba trưởng cách bốn bán âm, ba thứ cách ba. Hai đích cách nhau một hàng trên bàn phím chuẩn. Đó là quan hệ cao độ, không phải tên của một cảm xúc bắt buộc.",
+    "Hai âm giai trưởng và thứ tự nhiên cùng chủ còn khác ở bậc sáu và bảy. Thử riêng bậc ba chỉ giúp nghe một dấu hiệu. Muốn nói về giọng của cả đoạn phải nghe cả nền, chỗ dừng và các bậc khác."
+  ],
+  "example": "Lượt đầu bạn mô tả bản thứ là nhẹ hơn. Phát lại cùng lực, đảo thứ tự và giữ nguyên âm gốc, thấy bản ‘nhẹ’ đi theo lần bấm nhỏ chứ không theo bậc ba. Ghi lại điều ổn định hơn là một đích gần gốc hơn đúng một bán âm.",
+  "exception": "Trong một câu chủ ý lướt qua cả hai màu, nốt ở chỗ nhấn và hướng về sau có thể quan trọng hơn việc đếm số lần xuất hiện. Không bắt cả câu mang một nhãn.",
+  "steps": [
+    {
+      "action": "Ở Piano roll chọn phím gốc. Tìm hai vị trí phía trên cách ba và bốn lần chuyển hàng. Nghe lại gốc trước mỗi đích.",
+      "check": "Cùng điểm đi, hai đích nằm sát nhau. Chỉ được đích rộng hơn.",
+      "undo": "Nếu phải đổi vùng mới nghe rõ, chuyển cả phép thử và tìm lại từ cùng gốc mới."
+    },
+    {
+      "action": "Trong một câu của mình, lưu bản sao. Đổi riêng bậc ba ở cùng vị trí, giữ thời lượng và nhấn. Nghe từ trước chỗ đổi.",
+      "check": "Nêu điều có thể nhận thấy và điểm không chắc. Ghi cái gì thay khi đi vào câu đầy đủ.",
+      "undo": "Nếu cả hai lần cùng đổi, kiểm hai clip có dùng chung Pattern. Hoàn tác rồi tách phiên bản."
+    }
+  ],
+  "checkpoint": "Khi đảo thứ tự, bạn có còn chỉ đúng đích cách ba bán âm không? Nếu chỉ mô tả bằng cảm xúc, quay về đo hàng từ gốc.",
+  "compare": "Cùng tiếng và mức, không đổi gốc giữa hai lần. So quãng riêng rồi trong câu. Dừng khi nêu được khác biệt và một giới hạn của suy luận.",
+  "vary": "Thử ở vùng khác nhưng giữ quan hệ gốc và hai đích. Ghi phần thay đổi do âm vực.",
+  "problems": [
+    {
+      "sign": "Nghe hai màu như nhau",
+      "test": "Thử ngân giữ gốc trong đầu rồi luân phiên nghe hai đích ở cùng vùng.",
+      "remedy": "So khoảng một hàng giữa hai đích, trở về gốc mỗi lần. Ghi chưa nghe ổn định nếu chỉ đọc được hình."
+    },
+    {
+      "sign": "Bản nào to hơn cũng giống trưởng",
+      "test": "Đảo thứ tự và làm mức nghe tương đương, vẫn giữ nguyên gốc.",
+      "remedy": "Ghi kết quả khoảng thay cho nhãn cảm xúc. Tắt hiệu ứng làm đổi mức rồi thử lại."
+    }
+  ],
+  "hints": [
+    "Gốc có thay giữa hai lần không?",
+    "So hai đích cách nhau một hàng khi cùng đo từ một phím.",
+    "Từ cùng gốc đi ba rồi bốn bước kề, ghi hai vị trí. Đảo thứ tự nghe rồi kiểm bằng đếm."
+  ],
+  "assignment": "Từ một gốc của mình, thử hai bậc ba rồi đưa vào một câu giữ nguyên các yếu tố khác. Chọn màu theo chủ ý hoặc giải thích vì sao khác biệt chưa đủ để quyết định.",
+  "output": "Lưu tên gốc, độ rộng hai đích, kết quả nghe riêng và trong bối cảnh.",
+  "evidence": [
+    "Điều giữ nguyên, hai độ rộng và tác dụng trong câu riêng"
+  ],
+  "marker": "Mốc nghe · nơi thay bậc ba",
+  "media": "optional",
+  "required": [],
+  "limit": "Một quãng riêng chưa xác nhận giọng, cảm xúc hay chất lượng câu.",
+  "recheck": "Nghe gốc trước mỗi lượt, cân mức và đảo thứ tự hai đích rồi so với lúc có nền.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ tham chiếu",
+      "levels": [
+        "Đổi cả gốc",
+        "Tìm được một đích",
+        "Đo đúng ba và bốn bán âm từ cùng gốc",
+        "Đổi vùng vẫn cô lập được bậc ba"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Lập luận về màu",
+      "levels": [
+        "Đồng nhất trưởng với vui",
+        "Nêu cảm giác riêng",
+        "Liên hệ với câu và nêu giới hạn một quãng",
+        "Giải thích được câu dùng cả hai màu mà không gán nhãn vội"
+      ]
+    }
+  ],
+  "recall": "Giữ chủ khác và đổi nhạc cụ. So hai quãng ba khi cùng mức, ghi từ mô tả riêng thay cặp vui buồn.",
+  "week": "Một câu ngắn của bạn có hai cách đi qua bậc ba. Thử thay cách nhấn mà không thay cao độ và kiểm vai trò của bậc này có còn giống lần trước.",
+  "onward": "Thử nhớ một trong hai đích rồi tìm lại bằng tai tại F02.08.",
+  "source": "Quãng ba và thang trưởng, thứ tự nhiên cùng chủ theo hệ 12 bán âm.",
+  "review": "Trưởng không đồng nghĩa vui. Cùng gốc, cân mức và đổi thứ tự để tách mô tả cảm xúc khỏi khoảng đo.",
+  "version": 91
+}

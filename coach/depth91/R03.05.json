@@ -1,0 +1,104 @@
+{
+  "id": "R03.05",
+  "problem": "Bạn thích bản được báo là vừa sửa. Khi không còn nhãn, bạn có nhận ra đúng thay đổi và có cần giữ thêm xử lý đó không?",
+  "input": "Hai WAV cá nhân cùng vùng chỉ khác một xử lý nhỏ. Chọn đoạn có dấu cần kiểm dài từ 0,5 đến 8 giây và một vùng dài hơn để xét sở thích.",
+  "alternative": "Dùng thiết bị nghe đang có ở mức ổn định. Chưa xuất được thì lưu phiếu dự đoán, trở lại khi có cặp tệp. Không điền kết quả thay cho lượt chưa nghe.",
+  "minutes": [
+    4,
+    12,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.03",
+      "why": "Làm đủ tám lượt ABX và xuất CSV.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R03.04",
+      "why": "Truy lại thay đổi giữa hai mã.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bạn nhận đúng bản X mà vẫn thích cách kể của bản cũ, hai kết quả có mâu thuẫn không?",
+  "explain": "ABX yêu cầu chọn X khớp A hay B. Thử này xét khả năng phân biệt trong một điều kiện. Quyết định giữ thay đổi còn tùy mục tiêu và tác dụng phụ trên cả câu.",
+  "principles": [
+    "Chốt dấu, vùng và số lượt trước. Nếu thử nhiều vùng chỉ để tìm điểm cao, một kết quả thuận lợi có thể do may mắn. Giữ cả các lần không như dự tính.",
+    "Ghi ba hàng riêng cho nhận diện, sở thích và phản hồi của người khác. Hàng cuối để trống nội dung và ghi chưa có nếu chưa từng hỏi."
+  ],
+  "example": "Ví dụ sửa đuôi hơi. Người nghe bám được thay đổi nhờ tiếng ngắt ở mép xuất. Khi xuất lại hai bản cùng mép, dấu đó biến mất. Lượt đầu phải giữ trong ghi chú như bị nhiễu, chưa dùng bảo vệ sửa hơi.",
+  "exception": "Một thay đổi nhằm sửa lỗi bắt buộc của tệp có thể cần giữ dù không phân biệt bằng tai. Xác minh bằng phép kiểm tệp phù hợp.",
+  "steps": [
+    {
+      "action": "Trong FL xác nhận hai bản cùng mốc và độ dài. Ghi dấu dự đoán rồi lưu nháp. Mở Đối chiếu phiên ABX, sang So sánh ABX và chọn hai WAV. Đặt cùng vùng có dấu, kiểm cân mức.",
+      "check": "Nghe A và B không bị lệch câu, không có tiếng cắt riêng một bên.",
+      "undo": "Nếu khác đầu, xuất lại đúng cửa sổ. Không lấy khoảng im lệch làm mẹo đoán."
+    },
+    {
+      "action": "Thực hiện tám lượt, chốt từng X trước khi xem kết quả. Xuất CSV và trở lại sổ, kiểm mốc rồi ghi phiên nếu muốn. Nghe cả đoạn dài và ghi sở thích sau.",
+      "check": "Tách được lựa chọn kín, số đúng, bản muốn giữ và lý do nghiệp vụ.",
+      "undo": "Nếu chọn nhầm CSV, bỏ dòng sai trong nháp và đối chiếu mã phiên. Ghi phiên dở thay vì suy ra phần còn thiếu."
+    }
+  ],
+  "checkpoint": "Nếu nhận diện thay đổi không ổn định, bạn có thể kết luận không ai nghe ra không?",
+  "compare": "So điều dự đoán trước với dấu thực dùng, ghi nhiễu và số lượt. Quyết định giữ hay bỏ theo mục tiêu khi nghe dài, nêu điều cần thử thêm.",
+  "vary": "Đổi sang vùng ngắn hơn nằm giữa câu. Giữ thay đổi, thiết bị và mức tương đương. So hai nhật ký thay vì gộp điểm.",
+  "problems": [
+    {
+      "sign": "Chỉ đoán được nhờ bản to",
+      "test": "Kiểm tùy chọn cân mức và nghe cả đoạn xem bên nào luôn nổi.",
+      "remedy": "Thử phiên khác cân mức, giữ kết quả cũ kèm điều kiện. Không ghi đè bằng điểm mới."
+    },
+    {
+      "sign": "Không nhận ra ổn định",
+      "test": "So lại đúng mốc sau khi chốt, kiểm dấu nằm trong vòng nghe và tai đã mệt chưa.",
+      "remedy": "Nghỉ, thử tương phản lớn hơn để tập riêng rồi về cặp ban đầu vào dịp khác."
+    }
+  ],
+  "hints": [
+    "Dấu nằm ở đâu trong vòng?",
+    "Bạn đang nhận ra hiệu ứng hay nhận ra chỗ cắt?",
+    "Sau lượt kín, thử bỏ mép đầu khỏi cửa sổ rồi nghe lại."
+  ],
+  "assignment": "Biến một thay đổi nhỏ đang cân nhắc thành phép kiểm tám lượt kín. Dự đoán trước, ghi cả nhiễu, so sở thích trên đoạn dài và ra quyết định tạm. Ghi riêng có hay chưa phản hồi bên ngoài.",
+  "output": "Giữ CSV trên máy, có thể ghi tóm tắt từ CSV vào nháp. Nêu mã cặp, điều kiện và các kết luận riêng trong sổ.",
+  "evidence": [
+    "Dấu dự kiến và tiêu chí giữ",
+    "Mã phiên, cân mức, số lượt, số đúng và nhiễu",
+    "Sở thích khi nghe dài, quyết định và nguồn ý kiến khác"
+  ],
+  "marker": "Mốc nghe · giây đầu mỗi bên và thời lượng vòng kín",
+  "media": "optional",
+  "required": [],
+  "limit": "Một phiên tám lượt ngắn chưa xác nhận khả năng nghe ổn định, chất lượng bản phối hay lựa chọn của nghệ sĩ.",
+  "recheck": "Thử lại ngày khác trên chính cặp tệp với cửa sổ đã định trước. Giữ hai báo cáo riêng.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm kín có thể lặp",
+      "levels": [
+        "Xem đáp án rồi ghi",
+        "Có điểm thiếu điều kiện",
+        "Có dự đoán, mã, vùng, lượt và dấu nhiễu",
+        "Phát hiện kết quả dựa vào mép tệp và kiểm lại"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Dùng kết quả đúng việc",
+      "levels": [
+        "Gộp thích với nghe ra",
+        "Tách hai kết quả",
+        "Phân biệt cả phản hồi bên ngoài và quyết định theo đề",
+        "Bảo vệ phương án đơn giản khi bối cảnh đổi"
+      ]
+    }
+  ],
+  "recall": "Giữ thay đổi và dời vùng tới giữa câu. Làm tám lượt khác, so dấu nhận diện và điều bạn thích sau khi nghe dài.",
+  "week": "Thử kín một lần xử lý đuôi trên dự án khác. Ghi điều kiện, xét chi phí và giải thích khi nào nên chọn bản đơn giản dù nhận ra khác biệt.",
+  "onward": "R03.06 đặt kết quả này cạnh hai ưu tiên khác nhau để ra quyết định.",
+  "source": "WAV của người học và CSV từ công cụ ABX tại máy. Không dùng phiên thử của người khác làm minh chứng.",
+  "review": "Tăng độ khó so với I07.03 bằng yêu cầu quyết định giữ xử lý và phân biệt ba loại nhận định.",
+  "version": 91,
+  "measure": "abx"
+}

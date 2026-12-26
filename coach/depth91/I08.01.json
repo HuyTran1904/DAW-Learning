@@ -1,0 +1,112 @@
+{
+  "id": "I08.01",
+  "problem": "Bạn có cả thư mục ý tưởng nhưng cứ đến lúc phải làm đoạn kết lại chuyển sang tìm tiếng khác. Hãy định nghĩa xong trước khi mở bài thứ năm.",
+  "input": "Danh sách bốn bài trước, quỹ thời gian thực và nơi sẽ lưu project mới. Có thể chia nhiều buổi, cần có hạn cuối rõ.",
+  "alternative": "Nếu chưa đủ bốn bài, lập lịch bù cho đúng sản phẩm còn thiếu. Vẫn tập viết đề mới nhưng không tính các lần xuất lại là bài khác.",
+  "minutes": [
+    4,
+    10,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.06",
+      "why": "Chọn việc không thể hoãn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.01",
+      "why": "Xác định đích của một demo.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "“Hết tối nay làm một bài thật hay” thiếu quyết định nào để bạn biết có thể ngừng thêm lớp?",
+  "explain": "Thiếu người nghe, việc họ cần theo được, đầu ra kiểm lại và quy tắc khi hết giờ. Một giờ cụ thể giúp chia thời gian nhưng không tự xác định bài đã xong.",
+  "principles": [
+    "Brief là mô tả ngắn về người nghe, tình huống, tác dụng mong muốn và điều kiện bàn giao. Chuyển ý định thành hai việc có thể nghe thử. Đặt cả điều được phép bỏ và điều buộc phải giữ.",
+    "Chia quỹ thời gian cho viết trọn bản đầu, rà sau nghỉ, một lượt sửa quan trọng và mở lại tệp. Giữ giờ chốt riêng với tổng số phút làm. Một phiên nghỉ phải có thật mới có góc nghe lại."
+  ],
+  "example": "Mục tiêu là bài để nghe nhỏ cuối ngày. Cần nhận ra lần vai dẫn trở lại và nghe được đuôi kết có chủ ý. Nếu sắp hết buổi, bỏ lớp trang trí thứ hai để chừa thời gian xuất và mở lại. Không cắt khâu kiểm đuôi.",
+  "exception": "Nếu đầu ra chỉ là phác thảo xin ý kiến thì có thể để kết tạm có nhãn. Bài thứ năm lại yêu cầu bản trọn, nên không dùng tiêu chí của vòng lặp cho lần này.",
+  "steps": [
+    {
+      "action": "Trong sổ ghi người nghe, nơi nghe, hai dấu phải có và điều sẽ khiến bạn từ chối bản hiện tại. Ghi mã riêng cho bài mới.",
+      "check": "Đọc yêu cầu có thể làm hai việc để kiểm, chẳng hạn nhắc lại vai và chỉ thời điểm chuyển.",
+      "undo": "Nếu chỉ có tính từ như hay hoặc chuyên nghiệp, đổi sang một hành vi người nghe thực hiện được."
+    },
+    {
+      "action": "Ghi hạn theo ngày giờ, chia thời gian từ cuối ngược về đầu, giữ khung cho nghe sau nghỉ và kiểm bản xuất. Đặt giới hạn số lượt sửa.",
+      "check": "Tổng thời gian làm nằm trong lịch, giờ dừng thêm lớp sớm hơn giờ giao.",
+      "undo": "Nếu lịch chỉ đủ viết vòng, giảm số lớp và độ dài dự kiến trước khi bỏ phần mở, phát triển hoặc kết."
+    },
+    {
+      "action": "Thử tình huống mất phần cuối của buổi viết. Chọn một việc cắt, đánh dấu việc nào thiếu thì chỉ được lưu nháp.",
+      "check": "Còn đường hoàn thành bản trọn hoặc có lý do điều chỉnh hạn trước khi bắt đầu.",
+      "undo": "Nếu quyết định nào cũng bắt buộc, xem lại mục đích chính và tách mong muốn phụ khỏi điều kiện giao."
+    }
+  ],
+  "checkpoint": "Nếu chưa được nghe lại WAV sau khi xuất, bạn sẽ ghi trạng thái nào ngay cả khi đã đến hạn?",
+  "compare": "Đối chiếu lịch ban đầu với lịch rút bớt. Dừng lập kế hoạch khi cả hai đều kiểm được hai dấu và có phương án nếu không đủ thời gian.",
+  "vary": "Đổi hoàn cảnh từ nghe một mình sang phát cho nhóm người theo nhịp. Viết lại tiêu chí thứ hai và việc sẽ bỏ.",
+  "problems": [
+    {
+      "sign": "Tiêu chí nào cũng là cảm giác chung",
+      "test": "Thử viết câu hỏi có thể trả lời khi không nhìn project.",
+      "remedy": "Gắn từng tiêu chí với một vai, một thời điểm và dấu không đạt."
+    },
+    {
+      "sign": "Lịch không còn thời gian nghe lại",
+      "test": "Cộng cả thời gian phát trọn hai bản và mở tệp vào lần kiểm.",
+      "remedy": "Rút việc thử màu, đặt lại giờ khóa sáng tác và ghi hạn khả thi."
+    },
+    {
+      "sign": "Chưa biết hai ý đồ nghe khác gì",
+      "test": "Thử mô tả điều người nghe làm khác ở mỗi phương án.",
+      "remedy": "Nếu cùng một hành vi, thay một tiêu chí bằng yêu cầu về mạch hoặc kết, không chỉ đổi từ."
+    }
+  ],
+  "hints": [
+    "Bạn muốn ai nhận ra điều gì?",
+    "Dùng lịch có ít thời gian hơn để thử mục nào thật sự bắt buộc.",
+    "Chốt hai dấu kiểm được rồi đặt giờ ngừng thêm lớp trước khung xuất và nghe lại."
+  ],
+  "assignment": "Viết cam kết cho một bài độc lập mới. Nêu người nghe, hai dấu phải đạt, đầu ra, hạn, thời gian từng buổi, giới hạn sửa và việc bỏ đầu tiên nếu thiếu giờ.",
+  "output": "Lưu brief có ngày và mã dự án trong sổ, kèm tên thư mục dự định chứa hai phiên và bản chọn.",
+  "evidence": [
+    "Người nghe, hai dấu đạt và điều kiện chưa giao",
+    "Hạn, số phút, lúc nghỉ, lượt sửa và việc cắt trước"
+  ],
+  "marker": "Mốc kiểm · giờ khóa phần viết, giờ nghe lại và hạn giao",
+  "media": "none",
+  "required": [],
+  "limit": "Lịch là dự kiến. Chưa có tệp nghe được thì không dùng cam kết thay cho sản phẩm.",
+  "recheck": "Đọc lại vào đầu buổi sau, thử xếp lịch khi thiếu một phần thời gian và kiểm còn đủ để nghe bản trọn không.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đặt đích nghe",
+      "levels": [
+        "Chỉ nói hay",
+        "Có người nghe",
+        "Hai dấu và điều kiện không đạt cụ thể",
+        "Đổi dấu hợp lý khi đổi nơi sử dụng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn điểm dừng",
+      "levels": [
+        "Chờ có hứng",
+        "Đặt giờ giao",
+        "Chia thời gian, giới hạn sửa và bảo vệ khâu mở lại",
+        "Quyết định lưu nháp khi thiếu kiểm bắt buộc"
+      ]
+    }
+  ],
+  "recall": "Lập đề ngắn hơn cho bài khác, cắt một phần thời gian viết nhưng giữ mở, chuyển và kết. Nêu điều bỏ trước và hai phép kiểm còn lại.",
+  "week": "Chuyển đề từ nghe cá nhân sang dùng cho một buổi tập. Ghi lại hạn, hai hành vi cần quan sát và điều kiện chưa thể giao nếu không có người thử.",
+  "onward": "Dùng chính mã dự án và hai dấu này khi khởi đầu từ trống ở I08.02.",
+  "source": "Lịch thực do người học đặt và brief lưu cùng hồ sơ bài thứ năm.",
+  "review": "Cam kết có thể kiểm và thay đổi có ghi nhận, không thay bài nhạc thật.",
+  "version": 91
+}

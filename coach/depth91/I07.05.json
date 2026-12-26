@@ -1,0 +1,117 @@
+{
+  "id": "I07.05",
+  "problem": "Cứ bè vào là lời lùi. Bạn nghi do vang dài, người khác lại nghĩ do bè quá dày. Làm sao để cả hai cách giải thích đều có cơ hội bị bác?",
+  "input": "Phiên có thể tách giọng, đường vang và đệm. Chọn một chữ lùi và một chữ tương tự còn rõ.",
+  "alternative": "Nếu chỉ có nhạc cụ, thay chữ bằng một cú nhấn. Nếu chưa có return riêng, thử hai lớp tách kênh và ghi không tách được vang bên trong nguồn.",
+  "minutes": [
+    4,
+    15,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.04",
+      "why": "Viết một quan sát có thể tìm lại.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.04",
+      "why": "Loại trừ ảnh hưởng của lớp tranh.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.06",
+      "why": "Phân biệt gửi và về.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chỉ một lần tắt cả bè lẫn vang làm chữ trở lại, bạn đã phân biệt được hai nguyên nhân chưa?",
+  "explain": "Hai biến đổi cùng lúc. Có thể chỉ một thay đổi là đủ, cả hai cùng góp hoặc việc giảm tổng làm bộ nén nhả ra. Cần cùng trạng thái xuất phát.",
+  "principles": [
+    "Một giả thuyết hữu ích dự báo được khi nào vấn đề đổi và khi nào không. Chọn phép thử mà hai giải thích dự đoán khác nhau. Ghi dự đoán trước để tránh đổi lý do sau khi đã nghe.",
+    "Đối chứng là vùng hoặc trạng thái giúp nhận ra thay đổi do điều khác. Thử trên cùng chữ và một chỗ ngoài mục tiêu. Khi một nhánh tác động đường chung, kiểm thêm mức vào nhóm và độ lớn đầu ra."
+  ],
+  "example": "Giả thuyết đuôi vang dự đoán ngắt riêng vang sẽ cứu chữ dù bè vẫn phát. Giả thuyết bè khô dự đoán chữ vẫn mất. Giữ bè, ngắt return riêng của câu trước. Nếu chưa rõ, trả vang, hạ riêng bè và nghe lại. Chỉ cách hai có ích thì ưu tiên kiểm phần bè.",
+  "exception": "Nếu bè cũng cấp âm cho chính return đang kiểm, hạ bè có thể giảm cả vang. Dùng đường độc lập trên bản sao hoặc ghi chưa tách được hai tác động.",
+  "steps": [
+    {
+      "action": "Trong Playlist ghi một mốc lỗi và mốc không lỗi. Trước khi mở Mixer viết hai giả thuyết và dự đoán trái nhau cho lần tắt đầu tiên.",
+      "check": "Có thể nói kết quả nào sẽ làm bạn bỏ ý kiến ban đầu.",
+      "undo": "Nếu hai dự đoán giống nhau, chọn điểm ngắt sau chỗ rẽ tín hiệu thay vì tắt cả nhóm."
+    },
+    {
+      "action": "Lưu trạng thái gốc. Thay một nhánh trên bản sao, nghe từ trước lỗi và ghi kết quả. Trả gốc trước khi thử nhánh kia, kiểm cả mức giảm trên bus.",
+      "check": "Mỗi lần chỉ có một can thiệp được định danh và một mốc đối chứng.",
+      "undo": "Nếu tắt nhánh làm tổng nhỏ hẳn, cân bù ngoài chuỗi đang thử và đánh dấu tác động của bus."
+    },
+    {
+      "action": "Thử mức thay đổi nhỏ đủ dùng trên nguyên nhân được ủng hộ. Nếu cả hai đều giúp, đối chiếu thêm bản phối hợp nhẹ với từng cách đơn.",
+      "check": "Biết mức tối thiểu có ích và phần còn chưa tách được.",
+      "undo": "Nếu cả hai vô hiệu, mở riêng giọng trước xử lý rồi xem lại quan sát thay vì cộng thêm hai cách thất bại."
+    }
+  ],
+  "checkpoint": "Nếu bảng thử chỉ có kết quả tốt hơn ở cả hai hàng, dữ liệu nào còn thiếu để chọn?",
+  "compare": "So theo thứ tự gốc, thử thứ nhất, gốc, thử thứ hai với mức nghe tương đương. Dừng ở kết luận vừa đủ cho việc sửa, không khẳng định nguyên nhân duy nhất.",
+  "vary": "Thay mốc đối chứng bằng lúc bè không có mặt nhưng đuôi vẫn dài. Dự báo lại trước khi nghe.",
+  "problems": [
+    {
+      "sign": "Cả hai giải pháp đều cứu chữ",
+      "test": "Kiểm nhánh chung và thử riêng mức thay đổi nhỏ của từng cách.",
+      "remedy": "Chọn cách ít tổn thất hoặc phối hợp nhẹ sau khi đã kiểm riêng. Ghi giới hạn nhân quả."
+    },
+    {
+      "sign": "Nghe rõ vì cả nền nhỏ đi",
+      "test": "So với hạ tổng nền một lượng nghe tương đương.",
+      "remedy": "Nếu kết quả ngang nhau, thử cân mức đơn giản trước khi sửa cấu trúc."
+    },
+    {
+      "sign": "Không phân biệt được lần nào",
+      "test": "Nghe lại quan sát gốc sau khi nghỉ và kiểm điều kiện phát.",
+      "remedy": "Ghi chưa tái hiện hoặc bỏ cả hai giả thuyết. Chọn dấu khác thay vì đoán."
+    }
+  ],
+  "hints": [
+    "Điều gì có thể làm bạn sai?",
+    "Giữ một nhánh nguyên và chỉ ngắt nhánh mà hai dự đoán khác nhau.",
+    "Ghi trạng thái xuất phát, ngắt đúng một đường sau điểm rẽ rồi trả gốc trước thử tiếp."
+  ],
+  "assignment": "Với một lỗi lặp được, đưa ra hai giải thích cạnh tranh. Dự đoán trái nhau cho cùng một can thiệp, kiểm từng nhánh từ gốc và chọn sửa hay tạm hoãn dựa trên mốc đối chứng.",
+  "output": "Lưu phiên gốc và bản thử cùng bảng dự đoán, kết quả và yếu tố chưa kiểm soát.",
+  "evidence": [
+    "Hai giả thuyết và dự đoán trước cùng phép thử",
+    "Hai lần về gốc, đối chứng, kết quả và nghi vấn còn lại"
+  ],
+  "marker": "Mốc nghe · một điểm lỗi và một điểm thiếu điều kiện gây lỗi dự đoán",
+  "media": "optional",
+  "required": [],
+  "limit": "Bỏ một nhánh có thể làm thay đổi cách cả nhóm bị nén. Kết quả khoanh vùng chứ không chứng minh quan hệ duy nhất.",
+  "recheck": "Trở lại trạng thái gốc, đảo thứ tự thử và tìm thêm một đoạn mà hai giả thuyết cho dự đoán khác nhau.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Khả năng bác bỏ",
+      "levels": [
+        "Ghi cách sửa thay lý do",
+        "Có hai tên nguyên nhân",
+        "Hai dự báo khác nhau cho cùng can thiệp",
+        "Đặt phép kiểm mới khi cả hai cùng đúng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tách tác động",
+      "levels": [
+        "Chỉnh đồng thời",
+        "Có thử riêng",
+        "Trả gốc, kiểm ngoài vùng và nhận nhiễu",
+        "Tách được đường chung hoặc giới hạn kết luận"
+      ]
+    }
+  ],
+  "recall": "Điều tra kick mất đầu do đuôi bass hay phản ứng nhóm. Chọn phép thử có hai dự báo khác nhau, kiểm khi kick đứng riêng và trong đoạn dồn.",
+  "week": "Trên bản có bè vừa cấp vang vừa che chữ, thiết kế cách tách hai nhánh. So dự đoán với kết quả và ghi phần chưa thể tách nếu chỉ có bản xuất.",
+  "onward": "I07.06 dùng mức lặp lại và ảnh hưởng của lỗi để quyết định ưu tiên.",
+  "source": "Đối chiếu có kiểm soát bằng sơ đồ đường tín hiệu của chính project.",
+  "review": "Tránh kết luận nhân quả khi một fader thay đổi cả hai nhánh.",
+  "version": 91
+}

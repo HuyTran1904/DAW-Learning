@@ -1,0 +1,104 @@
+{
+  "id": "R04.05",
+  "problem": "Người duyệt chỉ có ít thời gian nghe, còn thư mục đang chứa cả master và các đoạn cắt. Làm sao cho họ nghe đúng điều cần quyết định mà không nhầm đoạn thử là bản chính?",
+  "input": "Một bản chốt tự xuất, hai câu hỏi cần duyệt và thời lượng tối đa cho mỗi bản nghe. Giữ nguyên master ở nơi riêng.",
+  "alternative": "Không cần định dạng nén hay trang chia sẻ. Dùng WAV từ dự án của bạn và thử chuyển tệp giữa hai thư mục cục bộ riêng.",
+  "minutes": [
+    3,
+    10,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "R04.02",
+      "why": "Tách tên vai và số phiên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Kiểm âm đầu và đuôi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu cần duyệt cách chuyển từ lời nhỏ sang điệp khúc, đoạn chỉ chứa điệp khúc mạnh nhất bỏ mất chứng cứ nào?",
+  "explain": "Bản nghe thử là trích đoạn phục vụ một câu hỏi. Cửa sổ cần đủ phần chuẩn bị, điều cần nghe và hệ quả. Điểm bắt đầu đẹp nhất chưa chắc đưa ra đủ thông tin.",
+  "principles": [
+    "Giữ quan hệ giữa giây trên đoạn thử và mốc trong master. Khi thêm khoảng im hoặc ghép không liên tục, ghi rõ cách tìm lại từng đoạn.",
+    "Phân biệt đoạn duyệt, bản giao nghe đủ và nguồn dùng làm tiếp bằng thư mục, tên và bảng phiên. Không dùng đoạn cắt để dựng lại master."
+  ],
+  "example": "Một người duyệt cần nghe cách lấy hơi. Cắt đúng đầu chữ khiến họ tưởng hơi bị xóa. Lùi đầu về câu trước, giữ đuôi và rút bớt câu sau cho vừa hạn giúp họ kiểm hơi lẫn nghĩa.",
+  "exception": "Nếu đang duyệt độ dài toàn chương trình, một đoạn rút gọn không trả lời được. Giữ bản đầy đủ và đánh dấu mốc thay vì cắt.",
+  "steps": [
+    {
+      "action": "Nhập bản chốt vào Playlist trống ở đúng tốc độ, không thêm xử lý. Viết hai câu hỏi khác nhau, chọn một khoảng cho mỗi câu. Đặt ký hiệu đầu, điểm cần xét và cuối.",
+      "check": "Mỗi cửa sổ có đủ ngữ cảnh và không vượt thời gian tự đặt.",
+      "undo": "Nếu không vừa, giảm số vấn đề hoặc báo cần nghe bản đầy đủ."
+    },
+    {
+      "action": "Xuất hai đoạn dưới tên có vai nghe thử riêng. Nghe trọn từng tệp, đối chiếu đầu và đuôi với master rồi thử tìm ngược đúng mốc.",
+      "check": "Từ mỗi đoạn xác định được bản cha và vị trí, không nhầm với tệp giao.",
+      "undo": "Nếu đuôi cụt, chọn lại ranh giới theo câu. Không tự làm nhỏ tiếng để che lỗi mà không ghi."
+    }
+  ],
+  "checkpoint": "Nếu hai đoạn đều làm người nghe chú ý tới cùng một chi tiết, câu hỏi nào vẫn chưa có bằng chứng?",
+  "compare": "Thử dùng đoạn thứ nhất để trả lời câu hỏi thứ hai rồi đổi lại. Ghi thông tin mỗi cách cắt giữ được và điều nó bỏ mất. Không so A/B đồng bộ nếu hai vùng khác nhau.",
+  "vary": "Đặt giới hạn ngắn hơn cho một bên. Thay đổi cách dẫn vào và kiểm lại có thể lần về mốc gốc.",
+  "problems": [
+    {
+      "sign": "Tên đúng nhưng nội dung là bản cũ",
+      "test": "So một dấu chỉ có sau lần sửa cuối trên master.",
+      "remedy": "Xuất lại từ đúng cha, ghi mã phiên và đánh dấu bản cũ không dùng."
+    },
+    {
+      "sign": "Không nghe ra điều cần duyệt",
+      "test": "Bật thêm phần liền trước rồi thử trả lời lại.",
+      "remedy": "Nếu chỉ hiểu khi có ngữ cảnh, dịch cửa sổ hoặc yêu cầu nghe đủ."
+    }
+  ],
+  "hints": [
+    "Người nhận phải ra quyết định gì?",
+    "Mốc nào thiếu thì quyết định mất căn cứ?",
+    "Bắt đầu từ dấu cần kiểm rồi mở rộng mỗi phía tới điểm ngắt tự nhiên."
+  ],
+  "assignment": "Tự viết hai yêu cầu duyệt khác nhau cho cùng master. Dựng hai bản nghe thử trong hạn, chọn cách mở và kết mỗi bản. Chứng minh từng đoạn trả lời được điều gì và không thể dùng thay bản chốt.",
+  "output": "Giữ hai bản nghe trên máy, ghi bảng mốc về master và phép mở. Có thể chọn WAV riêng để rà đầu cuối, không ép trùng độ dài hai đoạn.",
+  "evidence": [
+    "Hai vai duyệt và hạn",
+    "Tên hai bản thử, cha, vùng và định dạng",
+    "Kết quả nghe trọn, thử chéo và giới hạn"
+  ],
+  "marker": "Mốc nghe · giây trong bản thử tương ứng với mốc trên bản chốt",
+  "media": "optional",
+  "required": [],
+  "limit": "Một đoạn đại diện không xác nhận phần ngoài vùng. Tên tệp cũng không ngăn được người khác dùng sai mục đích.",
+  "recheck": "Sắp lẫn tên các bản trên giấy, chọn đúng tệp cho từng câu hỏi rồi mở cả đầu và cuối.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Biên tập theo câu hỏi",
+      "levels": [
+        "Chọn đoạn nổi nhất",
+        "Hai đoạn khác vị trí",
+        "Mỗi cửa sổ đủ bối cảnh cho quyết định riêng",
+        "Từ chối cắt khi mục tiêu đòi nghe trọn"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Chống nhầm nguồn",
+      "levels": [
+        "Lẫn master với đoạn",
+        "Có nhãn thử",
+        "Truy đúng cha, vùng và kiểm đuôi",
+        "Giữ ánh xạ khi đổi thời lượng hoặc thêm phần dẫn"
+      ]
+    }
+  ],
+  "recall": "Cùng một chỗ chuyển hãy dựng hai đoạn duyệt cho người kiểm lực vào và người kiểm dư âm. Thử giới hạn ngắn hơn.",
+  "week": "Làm hai đoạn từ bài khác để một người kiểm phát âm và một người kiểm quan hệ bè. Ghi câu hỏi, tên vai và cách về đúng mã nguồn.",
+  "onward": "R04.06 rà phạm vi được nghe và được dùng của từng nguồn trong bản chốt lẫn bản thử.",
+  "source": "Bản cá nhân, hai vai duyệt giả định. Tất cả thao tác tại máy.",
+  "review": "Quyết định sáng tạo nằm ở cách dựng ngữ cảnh trong hạn. Hai đoạn khác vùng không phải cặp so mù.",
+  "version": 91,
+  "creation": "Tự thiết kế hai câu hỏi duyệt và dựng hai cửa sổ có mở và kết riêng trong hạn, kiểm chéo khả năng ra quyết định."
+}

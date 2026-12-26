@@ -1,0 +1,120 @@
+{
+  "id": "A07.08",
+  "problem": "Bản WAV nghe ổn. Bản nghe thử sau mã hóa như có hạt quanh chữ xát, hay chỉ do hai lượt phát lệch thời điểm?",
+  "input": "Một WAV riêng và bản nén mất dữ liệu tạo từ chính nguồn đó bằng công cụ đã có. Chọn đoạn có âm xát hoặc đầu rất gọn và một đuôi mờ.",
+  "alternative": "Nếu không có bộ mã hóa, chuẩn bị hai mốc, kiểm kỹ thuật căn bằng hai lần mở WAV, ghi chưa so codec. Không đổi đuôi tệp hoặc nhận đã kiểm bản nén.",
+  "minutes": [
+    5,
+    13,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.03",
+      "why": "So khi chưa biết nhãn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.04",
+      "why": "Đo lại sau chuyển định dạng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.07",
+      "why": "Tìm đúng phiên nguồn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bản nghe thử bắt đầu muộn hơn một chút, cú nào sẽ lộ danh tính tệp dù bạn chưa đánh giá chất lượng?",
+  "explain": "Mã hóa mất dữ liệu như MP3 giữ một biểu diễn gọn hơn và không khôi phục đúng mọi mẫu khi giải mã. Nó khác nén động học làm thay đổi tương phản theo mức. So sau giải mã vì đó là tín hiệu đưa tới đường nghe.",
+  "principles": [
+    "Một vài cách mã hóa và giải mã có thể để phần đệm thời gian ở đầu hoặc cuối. Kiểm cùng sự kiện ở cả đầu và cuối trước khi chuyển nhanh A/B.",
+    "Giải mã bản nén thành WAV để dùng công cụ so không khôi phục dữ liệu đã bỏ. Giữ tệp nén gốc và ghi định dạng, bộ mã hóa, thiết lập cùng cách giải mã. Đỉnh có thể thay đổi sau chuyển."
+  ],
+  "example": "Bạn đoán đúng mỗi khi bản B vào chậm ở tiếng đầu. Căn lại trên bản sao rồi nghe từ giữa câu. Nếu dấu biến mất, kết quả trước gợi khác biệt thời điểm nhiều hơn khác biệt bề mặt âm.",
+  "exception": "Không nhận ra khác biệt ở một tai nghe và hai đoạn chưa chứng minh tệp nén y hệt WAV. Nhận đúng danh tính cũng chưa xác định thích bản nào.",
+  "steps": [
+    {
+      "action": "Giữ WAV nguồn và tệp nén riêng. Nhập cả hai vào Playlist sạch, không thêm hiệu ứng. Kiểm độ dài và canh một đầu âm rõ, kiểm lại sự kiện xa hơn.",
+      "check": "Biết phần lệch cố định hay trôi, ghi điều đã chỉnh trên bản nghe thử.",
+      "undo": "Nếu trôi, rà đúng nguồn và tần số trước khi so. Không kéo giãn vội."
+    },
+    {
+      "action": "Xuất hai vùng đối chứng WAV cùng biên, một từ nguồn và một từ đường đã giải mã, tránh mã hóa mất dữ liệu lần nữa. Kiểm đỉnh và giảm mức phát bản trội.",
+      "check": "Có thể chuyển tại cùng mốc mà không lộ nhãn từ khoảng im.",
+      "undo": "Nếu có bước nhảy khi đổi, kiểm mép và điểm bắt đầu trước khi gọi là méo."
+    },
+    {
+      "action": "So có nhãn để chọn hai dấu. Nếu có thể, dùng bài nghe mù ở phòng ABX với hai WAV đã căn, làm đủ tám lượt một phiên, xuất CSV và đối chiếu trong sổ. Đánh giá sở thích riêng sau đó.",
+      "check": "Phân biệt ghi chú nghe thường với kết quả khi ẩn nhãn.",
+      "undo": "Nếu thấy tên, hình sóng hoặc mốc gợi bản, ghi đó là lượt có nhãn và làm lại điều kiện khi có thể."
+    }
+  ],
+  "checkpoint": "Khi chọn có nhãn thì nghe rõ, khi ẩn lại không ổn định, điều gì còn có thể báo cáo?",
+  "compare": "Nghe luân phiên từ trước cạnh đầu và qua đuôi hai bản. Đặt điểm dừng trước khi nghe, không kéo dài chỉ để có kết quả mong muốn. Ghi điều kiện khi chưa phân biệt.",
+  "vary": "Thử cấu hình nén khác xuất thẳng từ nguồn và kiểm cả mốc từng có vấn đề lẫn mốc sạch.",
+  "problems": [
+    {
+      "sign": "Luôn nhận ra bằng khoảng trống",
+      "test": "So thời gian tới sự kiện đầu tiên và một sự kiện cuối.",
+      "remedy": "Canh hai đường rồi cắt vùng tương ứng trên bản thử, giữ nguyên tệp giao."
+    },
+    {
+      "sign": "Bản giải mã có đỉnh khác",
+      "test": "Đo cùng đoạn sau giải mã, kiểm có chuẩn hóa lúc phát không.",
+      "remedy": "Tách phép so chất lượng đã bù nghe với phép đo đầu ra gốc, quay nguồn nếu cần dự phòng."
+    },
+    {
+      "sign": "Đuôi nghe xước cả WAV",
+      "test": "Bỏ bản nén, nghe bản gần nguồn hơn.",
+      "remedy": "Ghi lỗi có trước và chuyển điểm kiểm khác nếu chưa tách được ảnh hưởng mã hóa."
+    }
+  ],
+  "hints": [
+    "Điều gì có thể tiết lộ tên bản trước khi nghe màu?",
+    "Hai điểm xa nhau đã cùng khớp chưa?",
+    "Nghe từ giữa sau khi chỉnh biên rồi ghi riêng nhận diện và thích."
+  ],
+  "assignment": "Chuẩn bị phép so WAV với bản nghe thử đã giải mã của chính bạn. Kiểm hai mốc xa nhau, bù mức phát và thử hai dấu nhạy. Báo kết quả nghe có hoặc không ẩn nhãn, giới hạn và lựa chọn. Nếu thiếu bộ mã hóa chỉ nộp kế hoạch căn, không tự chấm đã nghe codec.",
+  "output": "Giữ nguồn, tệp nén thật và hai WAV đối chứng ở máy. Có thể chọn WAV để đo hoặc chỉ ghi sổ nếu công cụ thiếu. Lưu kết quả từng lượt ẩn nếu đã thử.",
+  "evidence": [
+    "Nguồn, thiết lập nén và cách giải mã hoặc phần thiếu",
+    "Hai điểm căn, mức nghe và đỉnh",
+    "Dấu ở đầu và đuôi, điều kiện nhãn",
+    "Kết luận, giới hạn và phiên nghe thử"
+  ],
+  "marker": "Mốc nghe · một đầu âm ngắn và một đuôi thưa đã căn theo sự kiện",
+  "measure": "abx",
+  "media": "optional",
+  "required": [],
+  "limit": "Phần tệp trong sổ chỉ nhận WAV. Đo đỉnh nội suy ở A07.04 nếu cần. Sổ không chứng thực WAV này từng qua codec nào. So trong sổ có nhãn, không tính là nghe mù hoặc suy khả năng dài hạn từ một phiên.",
+  "recheck": "Đảo thứ tự mở hai bản và nghe từ giữa. Nếu có điều kiện, thử lại không lộ nhãn hôm khác và giữ cả lượt đoán sai.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chuẩn bị cặp tương đương",
+      "levels": [
+        "Chỉ đổi đuôi tên",
+        "Có nguồn và bản nén",
+        "Theo dõi giải mã, căn hai mốc và tách bù mức khỏi số đo",
+        "Phát hiện khác biệt do đệm đầu hoặc xử lý khi mở bằng đường khác"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Báo cáo đúng phạm vi",
+      "levels": [
+        "Gọi nghe thường là nghe mù",
+        "Ghi một dấu nghi ngờ",
+        "Nêu hai mốc, điều kiện, kết quả và phần chưa phân biệt",
+        "Thay cấu hình, đối chiếu lại mà không chọn lọc lượt có lợi"
+      ]
+    }
+  ],
+  "recall": "Đổi vùng sang tiếng đầu ngắn khác, rà hai mốc và đề xuất cách bỏ dấu thời gian lộ bản. Nêu phần chưa thể thử.",
+  "week": "So một cấu hình nén khác trên đoạn thưa của bài mới. Ghi phép căn, đỉnh sau giải mã, cách ẩn nhãn nếu có và đề xuất bản nghe thử.",
+  "onward": "A07.09 kiểm thứ tự phát nhiều tệp ở cùng điều kiện.",
+  "source": "Tệp nguồn và phiên mã hóa do học viên có quyền tạo cùng sổ kết quả ABX cá nhân nếu có.",
+  "review": "Báo chưa phân biệt được có thể là kết quả tốt. Thiếu bộ mã hóa vẫn là thiếu bằng chứng thao tác.",
+  "version": 91
+}

@@ -1,0 +1,114 @@
+{
+  "id": "R04.09",
+  "problem": "Danh mục ghi đủ năm tệp, thư mục cũng có năm tệp. Một bản nháp thừa có thể đang che mất đúng bản diễn cần giao. Làm sao phát hiện cả khi đếm vẫn đúng?",
+  "input": "Thư mục bản sao chỉ chứa đầu ra thử của bạn, bảng dự kiến gồm đường dẫn tương đối, mã bài, vai, phiên, định dạng, đầu và đuôi. Tách thư mục thật khỏi nơi tập.",
+  "alternative": "Không có gói lớn thì dùng hai WAV ngắn tự xuất và một ghi chú ghi công. Không chọn toàn bộ thư viện. Có thể đối chiếu bằng tay nếu trình duyệt không hỗ trợ chọn thư mục.",
+  "minutes": [
+    4,
+    13,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "R04.02",
+      "why": "Truy ngược mã và phiên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.03",
+      "why": "Kiểm đầu nhóm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.08",
+      "why": "Gắn đúng bảng ghi công.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi đổi tên WAV có giọng thành tên bản không giọng, việc dò tên tệp sẽ cho biết điều gì và bỏ qua điều gì?",
+  "explain": "Manifest là bảng kê mô tả những gì cần có. Đối chiếu hai chiều tìm tệp thiếu và tệp ngoài danh sách. Đối chiếu nội dung tìm tệp có mặt dưới tên đúng nhưng thực hiện sai vai.",
+  "principles": [
+    "Lấy bảng mong đợi từ quyết định đã chốt trước khi nhìn thư mục. Nếu chép chính danh sách thực làm chuẩn, bạn sẽ hợp thức hóa lỗi.",
+    "Đường dẫn tính từ bên trong thư mục gói. Hai tệp cùng tên ở hai thư mục con có thể khác vai. Rà cả chữ hoa thường, tệp trống và phiên bảng."
+  ],
+  "example": "Ví dụ bảng có Mix và Diễn. Thư mục lại có Mix và Nghe thử. Sau khi thay đúng Diễn, tên khớp nhưng vẫn nghe câu chính. Lúc này cần xuất lại đúng nhánh chứ không đổi nhãn thêm lần nữa.",
+  "exception": "Có thể giữ bản nháp hợp lệ trong kho cá nhân. Chỉ coi là thừa so với gói có phạm vi xác định. Không xóa kho để làm sạch lần thử.",
+  "steps": [
+    {
+      "action": "Từ yêu cầu giao lập bảng phiên dự kiến, đối chiếu thông tin dự án trong Portfolio nếu đã có. Ở một thư mục thử mới, sao phần cần giao nhưng cố ý thay một tệp bằng bản nháp khác tên.",
+      "check": "Số tệp bằng nhau mà bảng có một đường dẫn thiếu và một đường ngoài dự kiến.",
+      "undo": "Nếu không có lỗi, kiểm lại đang so hai danh sách độc lập và đúng thư mục thử."
+    },
+    {
+      "action": "Mở Đối chiếu thư mục với bảng kê. Nhập mỗi dòng một đường dẫn tương đối, bỏ tên thư mục gốc. Chọn bản sao. Ghi số cảnh báo và tự ghi loại lỗi trong sổ.",
+      "check": "Dò được dòng thừa lẫn thiếu. Tên chỉ hiện khi kiểm ở máy.",
+      "undo": "Nếu mọi hàng đều lệch, kiểm cấp thư mục đã chọn. Có thể kẻ hai cột để rà thủ công."
+    },
+    {
+      "action": "Lập bản sao mới từ danh sách đã sửa, chọn lại thư mục. Mở từng WAV trong phiên trống, đối chiếu vai ở mốc nhận diện, định dạng thực, đầu và đuôi. Mở đúng bảng ghi công.",
+      "check": "Mỗi hàng có cả kiểm tên và kết quả mở, phần chưa có dữ kiện để chờ.",
+      "undo": "Nếu tên khớp mà vai sai, dò lại nhánh xuất, thay đúng vật liệu rồi kiểm lại cả danh sách."
+    }
+  ],
+  "checkpoint": "Tại sao phải chọn lại thư mục sau khi thay một tệp cùng tên?",
+  "compare": "So hai lượt theo từng hàng. Thử đọc ngược từ một tệp đang có về yêu cầu và từ một yêu cầu tới âm thanh. Ghi cả giới hạn của lần kiểm tự động.",
+  "vary": "Đổi phiên một nhóm nhưng giữ nguyên nhóm khác. Tìm các dòng bảng, ghi chú và tệp tổng cần xét lại.",
+  "problems": [
+    {
+      "sign": "Số dòng khớp nhưng có cảnh báo",
+      "test": "Nhìn đường dẫn con, phần đuôi kép và dấu khác chữ hoa thường.",
+      "remedy": "Sửa tên bản sao theo quy tắc nhận, chọn lại và đối chiếu cả nội dung."
+    },
+    {
+      "sign": "Không có cảnh báo nhưng đầu sai",
+      "test": "Mở từng tệp ở cùng vạch, kiểm vị trí đầu và phần im bắt buộc.",
+      "remedy": "Xuất lại đúng vùng, rà định dạng bằng thông tin tệp và thử nhập lại. Không chỉ sửa bảng cho khớp."
+    }
+  ],
+  "hints": [
+    "Danh sách nào được viết trước?",
+    "Có tệp thật nào không có hàng tương ứng không?",
+    "Giữ nguyên số lượng, thử tráo một bản nghe thử trên bản sao rồi tìm hai dấu lệch."
+  ],
+  "assignment": "Tự lập bảng kê từ cam kết trước khi đóng gói. Tạo một sai lệch giữ nguyên số mục trên bản sao, tìm và sửa. Sau đó mở kiểm một tình huống đúng tên nhưng sai nội dung, ghi lại kết quả từng hàng.",
+  "output": "Lưu bảng kê trước sau và nhật ký mở, chỉ ghi số lượng từ công cụ nếu muốn. Không nộp cả thư mục.",
+  "evidence": [
+    "Mã bảng, đường tương đối, vai, phiên và định dạng",
+    "Lỗi chủ động, tệp thiếu và ngoài danh sách",
+    "Kiểm nội dung, đầu đuôi và lần đối soát sau sửa"
+  ],
+  "marker": "Mốc kiểm · dòng kê đúng tên nhưng còn phải mở xác minh",
+  "media": "none",
+  "required": [],
+  "limit": "Công cụ so tên tương đối và phát hiện tệp rỗng ở lần chọn. Nó không đọc tín hiệu, xác minh nguồn hay kiểm plugin.",
+  "recheck": "Chọn lại thư mục từ đầu, yêu cầu bản theo vai thay vì tên và kiểm tới hết đuôi.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Bắt thiếu và thừa",
+      "levels": [
+        "Chỉ đếm số lượng",
+        "Thấy một tên lạ",
+        "Tìm hai chiều và xác nhận sau sửa",
+        "Phát hiện sai vai dù tên khớp"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Bảng kê có thể dùng lại",
+      "levels": [
+        "Không có mã phiên",
+        "Tên đủ nhưng thiếu việc",
+        "Gắn vai, phiên, định dạng, đầu đuôi và kết quả mở",
+        "Đổi một nhóm vẫn chỉ được phần phải kiểm lại"
+      ]
+    }
+  ],
+  "recall": "Kiểm lại gói có hai tên giống ở thư mục con khác nhau. Gài một lỗi vị trí và một lỗi vai, sửa rồi đối soát lại.",
+  "week": "Tập giao lại stem đã sửa trong bài khác. Giữ nguyên một nhóm, làm sai phiên trên bản sao và xác minh sau khi thay, kể cả dòng trùng tên.",
+  "onward": "R04.10 mang gói sang vị trí mới và kiểm cả phần phục hồi không thể thấy trong bảng tên.",
+  "source": "Các tệp thử cá nhân. Bảng đầy đủ lưu tại máy, chỉ ghi đường tương đối cần thiết bằng mã trong sổ.",
+  "review": "Chứng minh giới hạn bằng hai lỗi khác loại. So tên đạt chưa đủ cho phép chốt gói.",
+  "version": 91,
+  "measure": "manifest"
+}

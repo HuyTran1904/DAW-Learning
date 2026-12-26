@@ -1,0 +1,118 @@
+{
+  "id": "I01.09",
+  "problem": "Mỗi lần tới điệp khúc, một nốt cọ bật lên. Bạn sắp thay cả hợp âm nhưng chưa biết đó là vấn đề của đuôi, cách xếp hay hướng hòa âm.",
+  "input": "Đoạn điệp khúc có phần trước, lead và đệm tách riêng. Giữ bản gốc, ghi mốc cọ và điều bạn muốn nghe tại đó.",
+  "alternative": "Nếu chỉ có một nhạc cụ, chép cặp bè nghi ngờ từ câu của bạn ra hai kênh. Không tách được xử lý đã in thì ghi phần đuôi chưa kiểm.",
+  "minutes": [
+    6,
+    19,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I01.03",
+      "why": "Cô lập khoảng gần với lead.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.06",
+      "why": "Phân tích lúc căng dịu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.08",
+      "why": "Kiểm mốc đổi nền.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đổi hợp âm làm hết cọ có đủ chứng minh hợp âm cũ sai không?",
+  "explain": "Không. Đổi khối cũng có thể đã dời một âm sang chỗ khác, làm đuôi ngắn đi hoặc đổi hẳn điều người nghe đang chờ.",
+  "principles": [
+    "Tách ba câu hỏi. Hai âm nào thật sự cùng vang? Với cùng thành phần, đổi khoảng cách có cứu câu? Nếu vẫn vướng, đổi quan hệ hòa âm có giữ được hướng đi từ trước đó không?",
+    "Một tiếng cọ ngắn dẫn tới nốt đích có thể đem lại nhận diện. Hãy định nghĩa lỗi bằng việc mất chữ, mất hướng hoặc kéo dài quá chỗ cần dịu thay vì xóa mọi khoảng nghịch."
+  ],
+  "example": "Đầu điệp khúc cọ dù các nốt trên lưới không chồng. Phát từ xa thì có, tắt vang của bè cũ thì hết. Kiểm bản rút đuôi với nền cũ trước khi đổi hợp âm. Nếu lời trở lại và lực dẫn còn, giữ nền. Ghi phép thử đổi khối là đối chứng.",
+  "exception": "Khi chính quan hệ với nốt hát làm câu như kết quá sớm, chỉnh khoảng cách có thể chỉ làm êm bề mặt. Cần nghe cả hợp âm trước và sau để quyết định đổi nền.",
+  "steps": [
+    {
+      "action": "Phát từ trước chỗ cọ và ngay tại mốc. Trong Mixer bật riêng hai nguồn nghi ngờ, thử bỏ đường vang và kiểm phần nhả thực.",
+      "check": "Chỉ được cặp âm, lúc bắt đầu trùng và có phụ thuộc phần trước không.",
+      "undo": "Nếu cọ có ở một nguồn đơn, kiểm bản gốc khô, tránh sửa cả nền khi chưa có cặp."
+    },
+    {
+      "action": "Lưu bản thử thứ nhất. Giữ gốc, nhóm âm và bass, đổi vị trí một bè trong để mở khoảng với lead. Nghe lại ở cùng mức.",
+      "check": "Biết tác động của khoảng cách và mặt trái của vùng mới.",
+      "undo": "Nếu nốt vừa dời thành bass mới, đổi hướng khác hoặc ghi đang thử cả thế đảo."
+    },
+    {
+      "action": "Từ bản gốc tạo bản thử thứ hai thay nền dưới cùng nốt dẫn. Cố giữ thời điểm đánh và vị trí các bè còn lại. So cả đường đi tới câu tiếp.",
+      "check": "Đánh giá được liệu giảm cọ có làm mất hướng dẫn hoặc chỗ chờ.",
+      "undo": "Nếu cả hai thử đều kém, trả bản gốc rồi kiểm riêng thời điểm dịu."
+    }
+  ],
+  "checkpoint": "Nếu gỡ phần vang đã hết cọ, bạn còn lý do gì để thay hòa âm? Nếu chưa chắc, nghe cả chữ cuối trước mốc và đích sau mốc.",
+  "compare": "So gốc và mỗi thử cùng câu, cùng mức nghe. Ghi tác động ngoài ý không thể giữ cố định. Cho phép giữ điểm cọ nếu đó là chi tiết làm đích có nghĩa.",
+  "vary": "Giữ nguyên nốt căng, chỉ đổi thời điểm nó dịu rồi kiểm xem có thể giữ toàn bộ đường hòa âm.",
+  "problems": [
+    {
+      "sign": "Cọ chỉ khi chạy từ trước",
+      "test": "Tắt lần lượt vang và đuôi của nguồn cũ, kiểm âm tắt ở đâu.",
+      "remedy": "Rút riêng phần tàn gây vướng, kiểm không tạo vết cắt rồi so lại."
+    },
+    {
+      "sign": "Cọ giảm nhưng mất đường tới",
+      "test": "Hát thầm hoặc dò bè từng dẫn tới đích ở bản cũ và mới.",
+      "remedy": "Trả nốt dẫn, thử xếp lại bè khác trước khi bỏ chức năng cũ."
+    },
+    {
+      "sign": "Không nghe khác hai cách",
+      "test": "Kiểm đúng phiên bản, phát riêng cặp nghi vấn rồi trả lead, bass và hiệu ứng lần lượt.",
+      "remedy": "Nếu khác chỉ khi solo, không kết luận bản tổng đã tốt hơn. Ghi giới hạn và giữ đường dễ kiểm."
+    }
+  ],
+  "hints": [
+    "Cặp âm cọ có thực sự cùng bắt đầu không?",
+    "Giữ nền, tắt phần đuôi cũ rồi so một lần đổi vị trí bè.",
+    "Trở về gốc sau mỗi thử. Đổi một quãng tám ở bè trong trước khi thử nền khác trên bản riêng."
+  ],
+  "assignment": "Khoanh một điểm cọ dưới lead. Kiểm đuôi, so xếp lại với đổi nền và bảo vệ giải pháp ít làm mất ý nhất, kể cả giữ nguyên.",
+  "output": "Lưu bản gốc và hai bản thử riêng, ghi cặp âm, mốc và kết quả kiểm đuôi. Có thể đính kèm bản cần nghe lại.",
+  "evidence": [
+    "Hai âm, vùng trùng và kiểm âm tàn",
+    "Kết quả đổi cách xếp so với đổi nền",
+    "Chi tiết dẫn tới đích còn hay mất và lý do quyết định"
+  ],
+  "marker": "Mốc nghe · từ âm trước điểm cọ đến khi tới đích",
+  "media": "optional",
+  "required": [],
+  "limit": "Đổi âm vực có thể đổi cả màu. Chỉ quy nguyên nhân trong phạm vi từng phép thử và thiết bị đã dùng.",
+  "recheck": "Nghe lại trong tổng từ câu trước, đảo bản chọn với gốc rồi chỉ đúng dấu được cứu và điều còn cọ.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Loại nguyên nhân",
+      "levels": [
+        "Thay cả khối ngay",
+        "Nhận ra chỗ cọ",
+        "Tách thử đuôi, khoảng cách và quan hệ nền",
+        "Phát hiện thử đổi vị trí vô tình đổi đáy"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ hướng tới",
+      "levels": [
+        "Muốn xóa mọi cọ",
+        "Nghe riêng điểm sửa",
+        "Đối chiếu hướng trước sau và câu chính",
+        "Chọn giữ cọ khi có đích và kiểm được lúc dịu"
+      ]
+    }
+  ],
+  "recall": "Ở câu khác giữ nốt căng, so đổi thời điểm giải với xếp lại và đổi nền. Kiểm cả đuôi, chọn cách giữ đích rõ nhất.",
+  "week": "Ở lần điệp khúc sau hãy giữ một va chạm có chủ ý mà không che câu đáp mới. Bác ít nhất một giải pháp nghe êm hơn bằng thử trong tổng.",
+  "onward": "Dùng kết luận về điều muốn giữ để viết hai nền có mục tiêu khác nhau ở I01.10.",
+  "source": "Chẩn đoán một biến mỗi lần trong Piano roll và Mixer, đối chiếu điểm đến của câu.",
+  "review": "Hết cọ chưa đủ. Kiểm đích hòa âm sau khi tách âm tàn, cách xếp và đổi khối.",
+  "version": 91
+}

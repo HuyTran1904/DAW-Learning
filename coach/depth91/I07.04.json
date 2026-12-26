@@ -1,0 +1,112 @@
+{
+  "id": "I07.04",
+  "problem": "Hôm qua bạn ghi “điệp khúc bí”. Hôm nay mở lại có ba điệp khúc, mỗi nơi bí theo một cách khác nhau. Hãy biến ấn tượng thành dấu có thể tìm lại.",
+  "input": "Một tệp đã chốt tên phiên, có một đoạn quay lại ít nhất hai lần. Dùng đồng hồ chạy từ đầu tệp và giấy hoặc sổ trên máy.",
+  "alternative": "Nếu chưa có bài dài, dùng hai lần lặp trong một bản nháp cá nhân. Ghi rõ hai lần có cùng nội dung hay có thay đổi.",
+  "minutes": [
+    4,
+    10,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.01",
+      "why": "Chọn quan hệ cần nghe.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Căn theo sự kiện thay vì chỉ số giây.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ghi “cắt bớt trung ở 1 phút 20” đã đủ để người khác tìm đúng vấn đề chưa?",
+  "explain": "Đó là một đề xuất can thiệp, còn thiếu sự kiện, độ dài và vai chịu ảnh hưởng. Nếu đổi bản xuất có thêm khoảng đầu thì số giây cũng chỉ nhầm chỗ.",
+  "principles": [
+    "Một ghi chú dùng được có địa chỉ và hành vi. Địa chỉ gồm phiên, thời gian đầu cuối, lần xuất hiện hoặc dấu âm nhạc. Hành vi nói phần nào mất, nhô hoặc đến muộn so với một mốc khác.",
+    "Tách điều nghe thấy, giả thuyết và hành động. Viết điều kiện phát khi hiện tượng phụ thuộc câu trước, loa hoặc mức. Ghi chưa lặp lại được nếu chỉ có ấn tượng đầu."
+  ],
+  "example": "Ở lượt điệp khúc hai, từ 1 phút 18 đến 1 phút 20, phụ âm đầu sau cú lấp trống khó nghe hơn lần đầu. Bắt đầu từ một nhịp trước cú lấp. Nếu tắt bè còn mất, ghi nhận quan sát và gạch giả thuyết bè che, không xóa mốc.",
+  "exception": "Với cảm giác mất đà kéo dài cả đoạn, ép tìm một giây lỗi có thể đánh lạc hướng. Ghi vùng bắt đầu đổi chú ý, vùng phục hồi và điều kiện nghe trọn đoạn.",
+  "steps": [
+    {
+      "action": "Phát tệp một lượt không dừng trong trình nghe. Gõ dấu giây khi thấy vướng rồi tiếp tục, chưa mở hiệu ứng.",
+      "check": "Biết vấn đề nào còn trong trí nhớ sau khi nghe cả đoạn.",
+      "undo": "Nếu không kịp ghi số, ghi lần xuất hiện và âm liền trước rồi tìm thời gian ở lượt sau."
+    },
+    {
+      "action": "Trong Playlist tìm đúng tệp, khoanh từ trước dấu đến khi ảnh hưởng hết. Ghi câu mô tả không chứa tên thao tác sửa, thêm lần xuất hiện không lỗi.",
+      "check": "Có cả địa chỉ thời gian và dấu âm nhạc độc lập với số giây.",
+      "undo": "Nếu chỉ phát từ đầu vùng không nghe ra, lùi điểm phát đến câu dẫn và ghi riêng điểm cần bắt đầu nghe."
+    },
+    {
+      "action": "Đóng dự án, đọc duy nhất ghi chú để tìm lại trên tệp đã chốt. Đánh dấu tái hiện được, chưa chắc hoặc chỉ có ở điều kiện riêng.",
+      "check": "Nghe đúng hiện tượng trước khi nhìn đường xử lý.",
+      "undo": "Nếu tìm nhầm lượt, thêm lời mốc hoặc nhạc cụ báo vào, kiểm lại một lần từ đầu."
+    }
+  ],
+  "checkpoint": "Nếu một người chưa biết bạn định sửa bằng gì đọc câu này, họ có xác định được điều cần nghe không?",
+  "compare": "So vùng có dấu với lần lặp đối chứng ở cùng mức. Dừng khi tìm lại được hoặc ghi đúng điều kiện chưa tái hiện, không viết một nguyên nhân như sự thật.",
+  "vary": "Thêm khoảng đầu ở bản sao thử. Tìm lại bằng dấu âm nhạc, cập nhật giờ mới và giữ tên bản cũ.",
+  "problems": [
+    {
+      "sign": "Đúng giây nhưng sai lần",
+      "test": "Kiểm tên bản, điểm đầu tệp và dấu báo trước.",
+      "remedy": "Ghi cả phiên và thứ tự xuất hiện, đối chiếu lại từ đầu."
+    },
+    {
+      "sign": "Nghe riêng vùng không còn lỗi",
+      "test": "Thử phát từ cả câu trước và kiểm mức nghe cũ.",
+      "remedy": "Nới phần dẫn thay vì mở rộng vô cớ vùng cần sửa."
+    },
+    {
+      "sign": "Không nhận ra nữa",
+      "test": "So đúng bản và cùng thiết bị khi chưa đọc phỏng đoán nguyên nhân.",
+      "remedy": "Giữ nhãn chưa chắc, hẹn kiểm ở lượt khác và tránh sửa theo ghi chú mơ hồ."
+    }
+  ],
+  "hints": [
+    "Ai hoặc âm gì làm bạn mất dấu?",
+    "Đối chiếu với lần trước của cùng câu.",
+    "Viết lại thành tên phiên, từ giây nào tới đâu, sau âm gì, vai nào đổi và mức chắc."
+  ],
+  "assignment": "Viết phiếu lỗi để chính bạn ngày mai tìm lại không cần mở plugin. Phân biệt vùng bị ảnh hưởng với nơi phải bắt đầu phát, thêm một lần đối chứng và mức chắc.",
+  "output": "Lưu phiếu cùng tên phiên trong sổ. Nếu chưa tái hiện, lưu điều kiện đã thử thay cho kết luận.",
+  "evidence": [
+    "Tên phiên, điểm vào nghe và hành vi nghe được",
+    "Lần đối chứng, điều kiện phát và khả năng tìm lại"
+  ],
+  "marker": "Mốc nghe · đầu cuối vùng, lần xuất hiện và dấu ngay trước",
+  "media": "none",
+  "required": [],
+  "limit": "Ghi chú tìm lại được mới xác định hiện tượng trong điều kiện cụ thể, chưa chứng minh nguyên nhân.",
+  "recheck": "Đọc phiếu sau khi nghỉ, tìm lại không nhìn Playlist rồi kiểm bằng cùng tệp và thiết bị.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Ghi quan sát",
+      "levels": [
+        "Chỉ nêu thao tác sửa",
+        "Có một giây",
+        "Có phiên, vùng, dấu và vai bị ảnh hưởng",
+        "Vẫn định vị đúng khi thời gian tệp thay đổi"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tái hiện",
+      "levels": [
+        "Sửa ngay từ trí nhớ",
+        "Nghe lại một lần",
+        "Có đoạn dẫn, đối chứng và trạng thái chắc",
+        "Tìm được điều kiện làm lỗi biến mất"
+      ]
+    }
+  ],
+  "recall": "Ghi một lỗi chỉ xuất hiện ở lần hook trở lại. Chứng minh cách phân biệt với lần đầu và kiểm nếu phát ngay từ đầu từ thì sao.",
+  "week": "Trên bản có mở đầu dài hơn phiên trước, chuyển phiếu sang mốc mới bằng dấu âm nhạc. Xác nhận hoặc bác việc lỗi còn tồn tại, giữ ghi chú cũ.",
+  "onward": "I07.05 dùng quan sát đã tách khỏi lời khuyên để thử hai nguyên nhân.",
+  "source": "Phiếu thời gian và phép tìm lại trên đúng phiên của người học.",
+  "review": "Giữ trường hợp chưa tái hiện như một kết quả hợp lệ.",
+  "version": 91
+}

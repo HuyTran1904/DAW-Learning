@@ -1,0 +1,115 @@
+{
+  "id": "A04.03",
+  "problem": "Muốn tiếng gõ và lớp nền nghe như cùng một thế giới, bạn có thể lấy chúng từ một bản thu mà không để chúng giẫm lên nhau không?",
+  "input": "Một bản in cá nhân còn đầu rõ, phần thân nghe được và một vùng trong bài cần hai vai. Giữ tệp gốc chỉ đọc.",
+  "alternative": "Dùng bản in từ A04.02 thay thu mới. Nếu chỉ có tiếng rất ngắn, thử vai nhấn và vai đáp thay cho nền dài, nêu giới hạn.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.02",
+      "why": "Truy lại nguồn của một bản in.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.05",
+      "why": "Nghe riêng đầu và thân.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.08",
+      "why": "Chọn mép không gây tiếng tách.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Phần nào của nguồn phải còn trong cả hai biến thể để người nghe nhận ra họ hàng?",
+  "explain": "Một họ âm sắc có nét chung nhưng mỗi thành viên đảm nhiệm việc khác. Chọn phần giống nhau trước khi cắt để còn cách kiểm.",
+  "principles": [
+    "Điểm bắt đầu quyết định phần nào của bản thu đi vào tiếng mới. Đường bao âm lượng quyết định phần đó xuất hiện mạnh hay nhẹ và tắt theo cách nào.",
+    "Chung nguồn chưa bảo đảm còn nhận ra nhau. Nếu tách hai vùng không chung chi tiết, thử giữ một phần thân trùng hoặc cùng cách nhả rồi so lại."
+  ],
+  "example": "Bản thu có tiếng chạm và phần rung ngắn. Cắt sát đầu cho vai gõ thì mất dấu rung. Giữ lại vừa đủ thân rồi làm mềm đầu bản nền. So khi gõ rời đi xem phần nền có còn nhắc tới âm cũ.",
+  "exception": "Cố giữ nguyên đầu sắc cho mọi vai có thể biến phần nền thành tiếng đếm thứ hai. Chọn một dấu ít tranh nhấn hơn nếu cần.",
+  "steps": [
+    {
+      "action": "Trong Playlist nghe riêng ba vùng đầu, thân, nhả. Ghi biên và một dấu muốn giữ. Đặt hai bản sao Audio Clip có thể chỉnh độc lập.",
+      "check": "Thử thay đổi một bản không làm bản kia đổi theo.",
+      "undo": "Nếu cùng thay đổi, tách bản sao độc lập trước khi sửa thuộc tính nguồn."
+    },
+    {
+      "action": "Làm vai đánh dấu và vai duy trì bằng hai vùng khác nhau. Chỉ sau khi nghe vùng trần mới chỉnh đường bao, kiểm hai mép ở mức nhỏ.",
+      "check": "Mỗi vai mất một đặc tính và còn một dấu gốc giải thích được.",
+      "undo": "Nếu nghe tách ở mép, thử dời điểm cắt hoặc làm mờ mép rất ngắn, kiểm lại cú đầu."
+    },
+    {
+      "action": "Đặt cả hai vào câu, tắt luân phiên rồi thay một vai bằng tiếng khác đã cân mức.",
+      "check": "Phân biệt được chức năng bị mất với nét họ hàng bị mất.",
+      "undo": "Nếu chỉ nhận ra vì một vai to hơn, trả cân bằng rồi thử lại."
+    }
+  ],
+  "checkpoint": "Nếu bỏ phần đầu chung mà vẫn nhận ra nguồn thì dấu hiệu nằm ở đâu?",
+  "compare": "So cặp cùng gốc với bản thay một nguồn ở mức gần nhau, nghe cả lúc vào và khoảng sau. Ngừng thêm biến đổi khi không mô tả được lợi ích trong câu.",
+  "vary": "Giới hạn một thao tác cho mỗi vai rồi thử đạt lại ý đồ cũ.",
+  "problems": [
+    {
+      "sign": "Chỉ như một tiếng bị lặp",
+      "test": "Tắt một vai và gõ theo phần còn lại.",
+      "remedy": "Phân biệt chức năng bằng vị trí hoặc độ dài trước khi đổi màu."
+    },
+    {
+      "sign": "Hai vai hợp việc nhưng mất gốc chung",
+      "test": "Nghe phần thân của nguồn rồi từng biến thể.",
+      "remedy": "Trả lại một lát trùng có dấu đặc trưng và kiểm nó có che câu không."
+    }
+  ],
+  "hints": [
+    "Chi tiết nào nghe được ở cả hai?",
+    "Tắt vai nào thì mất nhấn, vai nào thì mất độ liền?",
+    "Nghe hai vùng trần trước khi đổi đường bao."
+  ],
+  "assignment": "Tạo hai biến thể khác vai từ một nguồn tự có. Chỉ rõ phần chung, phần đã cắt và nơi mỗi vai có ích. Thử thay một vai bằng nguồn khác rồi giải thích chọn cặp nào.",
+  "output": "Nộp WAV có hai vai cùng gốc trong câu. Lưu nguồn, biên cắt, hai biến thể riêng và bản thay thử ở máy.",
+  "evidence": [
+    "Xuất xứ và biên hai vùng",
+    "Dấu giữ, đường bao và vai bị mất khi tắt",
+    "Kết quả thay nguồn và lựa chọn"
+  ],
+  "marker": "Mốc nghe · nơi hai vai nối nhau và khoảng nghe lộ dấu gốc",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Bản ghép chưa chứng minh hai tiếng xuất phát từ một tệp. Cần giữ nguồn và cách cắt để tái hiện.",
+  "recheck": "Dùng biên đã ghi để dựng lại một vai trong bản sao. So riêng rồi đặt trở lại dưới vai kia.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tạo hai biến thể độc lập",
+      "levels": [
+        "Ghi đè nguồn",
+        "Có hai bản nhưng sửa một ảnh hưởng cả hai",
+        "Có biên tái hiện, mép sạch và đường bao hợp việc",
+        "Dựng lại một vai từ ghi chú trên bản mới"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nhận họ hàng trong ngữ cảnh",
+      "levels": [
+        "Chỉ biết do tên tệp",
+        "Nghe được nét chung lúc solo",
+        "Phân biệt vai và dấu chung qua tắt và thay",
+        "Bảo vệ được dấu khác khi đầu chung gây tranh nhấn"
+      ]
+    }
+  ],
+  "recall": "Chọn tệp khác, giới hạn một phép đổi mỗi vai. Nộp bản ghép và kiểm bằng một lần thay nguồn.",
+  "week": "Tạo cặp vai cho cảnh thưa có nhiều khoảng trống. Nộp câu, thử tráo vai và ghi phần nào còn gợi gốc khi bỏ dấu dễ nhận nhất.",
+  "onward": "A04.04 giữ bản trực tiếp và pha một màu mới trên nhánh khác.",
+  "source": "Biên nguồn và các phiên cá nhân được học viên giữ tại máy.",
+  "review": "Không lấy việc hai tệp khác nhau làm bằng chứng hai vai khác nhau. Dùng phép tắt để trả lời.",
+  "version": 91
+}

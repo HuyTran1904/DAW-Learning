@@ -1,0 +1,422 @@
+Module	Đường dẫn	Dấu hiệu	Lớp	Hz có thể có trong nguồn	Hàm liên quan	Dòng	Trạng thái rà
+analyzer	api/analyzer.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	measure	44	Rà liên kết và tệp đầu vào
+clap68	api/clap68.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	respond, router, wave	11,12,112,119,124,143	Rà liên kết và tệp đầu vào
+coaching	api/coaching.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	explain_control, needs_audio, answer	52,150,536	Rà liên kết và tệp đầu vào
+counterpoint_lesson	api/counterpoint_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	illustrate_counterpoint	9,32	Rà liên kết và tệp đầu vào
+daily	api/daily.py	Dựng hoặc kết xuất	API	theo nguồn	pair, wave, encode	14,51,54,60,111	Giữ tham chiếu thí nghiệm và lịch sử
+interference_lesson	api/interference_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	illustrate_interference	51	Rà liên kết và tệp đầu vào
+inversion_lesson	api/inversion_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	_clip	16	Rà liên kết và tệp đầu vào
+labs37	api/labs37.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	audition, export	11,48,97,100,103,108,110	Rà liên kết và tệp đầu vào
+lessons	api/lessons.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	audio	73	Rà liên kết và tệp đầu vào
+listening	api/listening.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	prepare	52	Rà liên kết và tệp đầu vào
+main	api/main.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	create_app, daily_audio, starter_wav, audio, read_midi, write_midi, review_prompt, coach_input, ear_audio, listen	167,168,182,183,186,226,227,240,244,282,300,353,354,357	Rà liên kết và tệp đầu vào
+midi	api/midi.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	encode, decode_bars	12,48	Rà liên kết và tệp đầu vào
+mix_coach	api/mix_coach.py	Dựng hoặc kết xuất	API	theo nguồn	previews, measure	172,182,195,196,224,333	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+mix_lesson	api/mix_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	illustrate_mix	81	Rà liên kết và tệp đầu vào
+pitch_lesson	api/pitch_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	_clip, _illustrate_cadence	25,147	Rà liên kết và tệp đầu vào
+practice	api/practice.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	question, compare	58,143	Rà liên kết và tệp đầu vào
+review	api/review.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	listening_prompt, guidance, review	102,103,108,119,162,163,192,242,253,264	Rà liên kết và tệp đầu vào
+rhythm_lesson	api/rhythm_lesson.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	illustrate_rhythm	8,28	Rà liên kết và tệp đầu vào
+selfstudy	api/selfstudy.py	Đọc, chuyển tiếp hoặc phát	API	8000	self_router, proof, wave	108,369,403,410,426	Rà liên kết và tệp đầu vào
+song38	api/song38.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn		42	Rà liên kết và tệp đầu vào
+spectrum91	api/spectrum91.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	measure_bands, measure_levels	25,56	Giữ tham chiếu thí nghiệm và lịch sử
+studies75	api/studies75.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	clips	38	Rà liên kết và tệp đầu vào
+studio_task	api/studio_task.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	present	78,81	Rà liên kết và tệp đầu vào
+turn36	api/turn36.py	Đọc, chuyển tiếp hoặc phát	API	theo nguồn	continue_turn, audition, finish_turn	16,73,132,133,194,198,220	Rà liên kết và tệp đầu vào
+app	app.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	display	33,42,50,66,68,131	Rà liên kết và tệp đầu vào
+ab_player	coach/ab_player.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	lesson_audio_uri, loop_html, wav_loop_html	14,18,37,40,42,45,65,116,125,126,128,131	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+acoustics	coach/acoustics.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	interpolated_peak	42	Rà liên kết và tệp đầu vào
+analyzer_ui	coach/analyzer_ui.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	analyzer_header, analyze_selection, analyzer_empty	12,22,101,129,141,161	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+arrangement_listening	coach/arrangement_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	_note, _drum, stems	1,36,39,41,42,49,56,88,89	Giữ tham chiếu thí nghiệm và lịch sử
+arrangement_map	coach/arrangement_map.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	arrangement_map	32,47	Rà liên kết và tệp đầu vào
+assessment_ui	coach/assessment_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	assessment_panel	5,57	Rà liên kết và tệp đầu vào
+index	coach/assets/abx_bridge/index.html	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn		11,14	Rà liên kết và tệp đầu vào
+audio	coach/audio.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	8000	validate_wave_stream, inspect_audio, analyze, mime_type	45,52,94,98,107,112,118,131	Rà liên kết và tệp đầu vào
+bass_pitch	coach/bass_pitch.py	Dựng hoặc kết xuất	DSP / Streamlit	8000	compare_sustain, preview	45,51,53,55,58	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+beat_lab	coach/beat_lab.py	Dựng hoặc kết xuất	DSP / Streamlit	24000	_sounds, _wav, render, midi, _midi_song, kit, eight_bars, pair	82,85,103,105,117,120,126,127,130,133,180,181,183,186,187,229,238,239,245	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+beat_lab_ui	coach/beat_lab_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	beat_panel	7,53,56,102	Rà liên kết và tệp đầu vào
+cadence_lab	coach/cadence_lab.py	Dựng hoặc kết xuất	DSP / Streamlit	24000	_render, _wav, listen, midi, package, compare	82,86,88,92,99,102,105,122,132,133,177	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+cadence_ui	coach/cadence_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	_submission, cadence_panel	35,37,72,74	Rà liên kết và tệp đầu vào
+check_install	coach/check_install.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	check_install	23	Rà liên kết và tệp đầu vào
+clap68	coach/clap68.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	offsets, render, technical	16,52,60	Rà liên kết và tệp đầu vào
+counterpoint	coach/counterpoint.py	Dựng hoặc kết xuất	DSP / Streamlit	12000	render	1,33,42,55	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+course_ui	coach/course_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	course_page	3,10,26	Rà liên kết và tệp đầu vào
+curriculum_ui	coach/curriculum_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	lesson_meter, knowledge_check, practice_form, curriculum_page	9,57,58,70,72,81,82,88,186,191,202,209,210,230,234,243,252,257,262,290,294	Rà liên kết và tệp đầu vào
+daily_practice	coach/daily_practice.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	daily_practice	98	Rà liên kết và tệp đầu vào
+delivery	coach/delivery.py	Dựng hoặc kết xuất	DSP / Streamlit	16000, 8000	_inspect, delivery_kit	31,40,112,113,115,116,122,123,125,131,132	Giữ tín hiệu kiểm tra có đáp án, không dùng làm nhạc mẫu
+ear_mixing	coach/ear_mixing.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	frequency_focus, mono_stereo, dynamics, delay_tail, panning, _compressed, mid_eq, saturation, reverb	13,26,28,29,30,42,60,70,73,85,118,119,128,138	Giữ tham chiếu thí nghiệm và lịch sử
+ear_practice	coach/ear_practice.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	_phrase, mode, accent_cycle, compression, ducking, guide_tone, splice, sibilance, double_timing, oscillator_shape, synth_attack, lowpass, syllables	17,28,60,72,81,85,97,98,118,146,164,177,189,192,196,198,210	Giữ tham chiếu thí nghiệm và lịch sử
+ear_training	coach/ear_training.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	_pulse_train, _render_trial, listening_totals, wav_pair, tone, chord, read_clip	98,100,108,116,146,147,150,154,158,159,164,165,170,178,179,208,213,263,267,269,279,294	Giữ đối chứng · xem REFERENCE_AUDIO.tsv
+ear_training_ui	coach/ear_training_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	trial_player, imitation_page, ear_page, prompt, contrast_panel, detail_panel	11,24,27,41,45,51,69,75,102,105,131,236,261,263	Rà liên kết và tệp đầu vào
+editor_choice	coach/editor_choice.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	_transfer	16,41	Rà liên kết và tệp đầu vào
+exports	coach/exports.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	recent_exports	33	Rà liên kết và tệp đầu vào
+first_session	coach/first_session.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn		6,37,38	Rà liên kết và tệp đầu vào
+first_session_ui	coach/first_session_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	first_session_page	5,7,10,20,43,51,65,67,68	Rà liên kết và tệp đầu vào
+fl_listening	coach/fl_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	_percussion, synthesize	88,98,102,108,111	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+fl_mix_listening	coach/fl_mix_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	_tone, _stereo, _echo, _room, _knee, pair, field, filtered	46,47,52,53,54,69,93,99,122,144,151,152,154,156,165,167,171,175	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+fl_rhythm_listening	coach/fl_rhythm_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	synthesize, pair	1,168,179,186,187,188	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+fl_vocal_listening	coach/fl_vocal_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	phrase, _sing, synthesize, voice	49,52,54,56,58,61,72,81,88	Giữ mô phỏng · chờ giọng thu có quyền
+genre_checks	coach/genre_checks.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listening_checks	72	Rà liên kết và tệp đầu vào
+grading	coach/grading.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	grade	406	Rà liên kết và tệp đầu vào
+grading_examples	coach/grading_examples.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	patch_signal, melody_sample, wav, example, practice_files, revision_stems, examples, render, keys	25,26,29,32,35,37,43,47,51,53,55,59,62,64,67,70,71,72,75,79,80,83,84,85,89,90,94,95,96,105,106,107,108,109,110,111,112,118,119,125,127,139,141,143,146,147,149,151,152,186,187,188,189	Giữ tín hiệu kiểm tra có đáp án, không dùng làm nhạc mẫu
+grading_review_ui	coach/grading_review_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listen, audit_form, review_page, review_panel	8,33,66,68,97,103,143,208,219,238,239,259	Rà liên kết và tệp đầu vào
+grading_ui	coach/grading_ui.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	mark_sections, grading_page, play_patch, revision_panel, play_mono, bass_panel, panel	7,48,84,94,102,107,120,122,153,156,219,258,271,291,297,304,346,347,357,358,359,372,373,389,395,403,427,495	Giữ tín hiệu kiểm tra có đáp án, không dùng làm nhạc mẫu
+groove_drill	coach/groove_drill.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	drill	1,38,54,57,58,59,60,65,66	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+groove_review	coach/groove_review.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	review, audition	145,210	Rà liên kết và tệp đầu vào
+groove_review_ui	coach/groove_review_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	_practice, _listen, groove_panel	52,59,82,154	Rà liên kết và tệp đầu vào
+harmony_listening	coach/harmony_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	sound, synthesize	206,210	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+history	coach/history.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	database	23	Rà liên kết và tệp đầu vào
+history_ui	coach/history_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	grading_history, note_panel, history_page	6,42,66,91,153,164,193,216,234	Rà liên kết và tệp đầu vào
+imitation	coach/imitation.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	comparison_audio, wav, encode	28,32,37,39,140,158,162,174	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+intent	coach/intent.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	accented_non_drum, preview_control, parse, _asks_for_instruction, _timed_intent	62,139,144,186,254,259,270,274,286,293,338,362,508	Rà liên kết và tệp đầu vào
+interference	coach/interference.py	Dựng hoặc kết xuất	DSP / Streamlit	16000, 24000	render	40,43,44	Giữ tham chiếu thí nghiệm và lịch sử
+inversion	coach/inversion.py	Dựng hoặc kết xuất	DSP / Streamlit	24000	render, tone	47,51,55,57,59	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+keyboard_practice	coach/keyboard_practice.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	preview, encode	69,84,89	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+keyboard_touch	coach/keyboard_touch.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	touch_preview, touch_example, wav	110,138,141,143,146,151	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+keyboard_ui	coach/keyboard_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	practice_panel, touch_panel	36,45,70,75,104,112	Rà liên kết và tệp đầu vào
+knowledge	coach/knowledge.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	expand_music, clarify_terms, search, compatible	71,205,536,550,559,560,563,599	Rà liên kết và tệp đầu vào
+lab_audio	coach/lab_audio.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn			Giữ đối chứng · xem REFERENCE_AUDIO.tsv
+lab_ui	coach/lab_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	midi_comparison, laboratory	7,27,35,40,42,70,78,98,106,127,134,148,159	Rà liên kết và tệp đầu vào
+learner_report	coach/learner_report.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	learner_report	154	Rà liên kết và tệp đầu vào
+learning_home	coach/learning_home.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listen_card, learning_home	17,119,125,154,162	Rà liên kết và tệp đầu vào
+lesson_audio	coach/lesson_audio.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	_vocal_pair, lesson_demo, partial, tone, chord, render	114,148,149,152,154,160,162,163,170,171,178,179,181,187,192,193,195,196,217,224,226,239,243,263,270	Giữ đối chứng · xem REFERENCE_AUDIO.tsv
+lesson_meter	coach/lesson_meter.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	measure_lesson_pair	25,36	Rà liên kết và tệp đầu vào
+listening_prompt	coach/listening_prompt.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listening_prompt	4	Rà liên kết và tệp đầu vào
+mentor_ui	coach/mentor_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	daily_panel	109	Rà liên kết và tệp đầu vào
+midi_context	coach/midi_context.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	chord_clips, hat_bar, render, render	65,72,74,75,115,125,127	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+midi_context_ui	coach/midi_context_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	_chords, _hats, midi_panel	46,75,78	Rà liên kết và tệp đầu vào
+midi_listening	coach/midi_listening.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	synthesize, synthesize_notes	86,90,91,92,96,102,106	Giữ tham chiếu thí nghiệm và lịch sử
+midi_reference	coach/midi_reference.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	midi_performances, performance_map, midi_voices, lesson_midi, octave_example, audition, encode	42,51,85,97,99,129,133,165,178,204,216	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+minor_cadence	coach/minor_cadence.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	render, chord	29,37	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+mix_examples	coach/mix_examples.py	Dựng hoặc kết xuất	DSP / Streamlit	24000	_tone, _reverb, _aural_pair, _pair, preview, render, wah	84,85,106,139,149,150,152,155,158,169,170,172,173,177,178,180,189,190,192,198,201,208,209,214,221,231,243,251,252	Giữ đối chứng · xem REFERENCE_AUDIO.tsv
+model_check	coach/model_check.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	probe_model	14,15	Giữ tín hiệu kiểm tra có đáp án, không dùng làm nhạc mẫu
+mono_check	coach/mono_check.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	mono_preview, encode	51,57	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+music_terms	coach/music_terms.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn		156,258	Rà liên kết và tệp đầu vào
+musical_analysis	coach/musical_analysis.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	8000	pitch_contour	71	Rà liên kết và tệp đầu vào
+onsets	coach/onsets.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	bass_kick	72	Rà liên kết và tệp đầu vào
+overview_ui	coach/overview_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	dashboard, weekly_page, monthly_page	5,12,32,38,49,50,60,66,69,73,81,105,161,165	Rà liên kết và tệp đầu vào
+planner_ui	coach/planner_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	budget_summary, render_learning_path, render_practice, week_editor, planner_page	5,35,48,54,75,80,83,84,93,167,216,245,247,250,256	Rà liên kết và tệp đầu vào
+portfolio_ui	coach/portfolio_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	portfolio_page	6,18,50,54,63,94	Rà liên kết và tệp đầu vào
+practice_score	coach/practice_score.py	Dựng hoặc kết xuất	DSP / Streamlit	16000	wav_pair, midi, render	43,44,59,67,70,81,84	Giữ biến nghe A/B cùng lịch nguồn, đối chiếu REFERENCE_AUDIO
+practice_ui	coach/practice_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	practice_page	7,131,180,183	Rà liên kết và tệp đầu vào
+priorities	coach/priorities.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	prioritize	54	Rà liên kết và tệp đầu vào
+reference	coach/reference.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	preview	1,22,25	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+reference_ui	coach/reference_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	time_views, reference_page	6,21,25,27,41,46,72,75,76,79,83,100	Rà liên kết và tệp đầu vào
+rhythm_example	coach/rhythm_example.py	Dựng hoặc kết xuất	DSP / Streamlit	24000	render	64,71,72,74	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+rhythm_preview	coach/rhythm_preview.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	click_preview	1,11,33,47	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+rubric75	coach/rubric75.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	decode	37	Rà liên kết và tệp đầu vào
+score_example	coach/score_example.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	audio	17	Rà liên kết và tệp đầu vào
+session_ui	coach/session_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listening_reason	116	Rà liên kết và tệp đầu vào
+settings_ui	coach/settings_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	settings_page	7,19,20,59	Rà liên kết và tệp đầu vào
+starter_project	coach/starter_project.py	Dựng hoặc kết xuất	DSP / Streamlit	22050	stems, encode, starter_audio, pattern, project_zip	16,24,30,34,42,63,73,76,89,91,93	Giữ tham chiếu thí nghiệm và lịch sử
+stem_loop	coach/stem_loop.py	Dựng hoặc kết xuất	DSP / Streamlit	8000	_extract, stem_loop, encode	29,86	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+stems	coach/stems.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listening_checks	71	Rà liên kết và tệp đầu vào
+stems_ui	coach/stems_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	stems_page, loop_panel	6,16,34,37,48,50,52,55,60,64,67,115	Rà liên kết và tệp đầu vào
+studio_review	coach/studio_review.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	16000	grid	36	Rà liên kết và tệp đầu vào
+studio_task	coach/studio_task.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	studio_task	35,38,50	Rà liên kết và tệp đầu vào
+style66	coach/style66.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	encode, listening, wave	1,150,155,159,161	Rà liên kết và tệp đầu vào
+synth_lab	coach/synth_lab.py	Dựng hoặc kết xuất	DSP / Streamlit	12000, 44100	demo_midi, read_midi, _wav, render, package, isolate, pair	86,89,115,119,188,190,204,207,260,263,265,266,308	Giữ tham chiếu thí nghiệm và lịch sử
+synth_ui	coach/synth_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	12000	_comparison, _inspect, synth_panel	9,57,105,110,111,114,125,141	Rà liên kết và tệp đầu vào
+task_concepts	coach/task_concepts.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	facets	25,92,465,471,491,562,627	Rà liên kết và tệp đầu vào
+time_views	coach/time_views.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	waveform	8	Rà liên kết và tệp đầu vào
+tutor_ui	coach/tutor_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	tutor_panel	7,14,35,37	Rà liên kết và tệp đầu vào
+components	coach/ui/components.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	render_badges, render_item_card, render_tip_callout, render_task_card, render_page_header	22,30,37,45,53,67,73	Rà liên kết và tệp đầu vào
+version_analysis	coach/version_analysis.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	listening_points, add	70,80	Rà liên kết và tệp đầu vào
+version_notes	coach/version_notes.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	excerpt	40	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+version_pair	coach/version_pair.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	preview_gains, render_pair, encode	43,53,66	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+version_ui	coach/version_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	point_panel, history_trend, pair_panel	15,24,48,131,152,155	Rà liên kết và tệp đầu vào
+vocal_comp	coach/vocal_comp.py	Dựng hoặc kết xuất	DSP / Streamlit	24000, 8000, 96000	_decode, wav, demo, render, preview, _loop, package, recheck	90,97,119,121,136,137,138,139,140,143,189,199,200,217,221,222,233,237,288	Giữ mô phỏng · chờ giọng thu có quyền
+vocal_comp_ui	coach/vocal_comp_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	_inputs, _listen, _recheck, vocal_panel	6,28,71,72,73,101,104,107,118,125,142,158	Giữ mô phỏng · chờ giọng thu có quyền
+weekly_goals	coach/weekly_goals.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	preview	186	Rà liên kết và tệp đầu vào
+weekly_goals_ui	coach/weekly_goals_ui.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	preview_panel	138,139	Rà liên kết và tệp đầu vào
+written_pitch	coach/written_pitch.py	Dựng hoặc kết xuất	DSP / Streamlit	theo nguồn	render	32,42	Giữ đồng hồ MIDI hoặc quan hệ cao độ để dạy và chấm
+analyzer.spec	frontend/e2e/analyzer.spec.ts	Kiểm thử / công cụ	QA	44100, 48000		39	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+arrange10.spec	frontend/e2e/arrange10.spec.ts	Kiểm thử / công cụ	QA	48000		9,10	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+audio-pc.spec	frontend/e2e/audio-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		31	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+aural35.spec	frontend/e2e/aural35.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		22	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+changes701.spec	frontend/e2e/changes701.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		9,22	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+clap68.spec	frontend/e2e/clap68.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		13,35	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+coach-flow	frontend/e2e/coach-flow.ts	Kiểm thử / công cụ	QA	16000		27	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+coach351.spec	frontend/e2e/coach351.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		12	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+compare.spec	frontend/e2e/compare.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		18,19,26	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+controls-pc.spec	frontend/e2e/controls-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		9,12,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+curriculum.spec	frontend/e2e/curriculum.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		12	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+daily-controls.spec	frontend/e2e/daily-controls.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		10,11,92,93	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+daily.spec	frontend/e2e/daily.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		80	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+depth91.spec	frontend/e2e/depth91.spec.ts	Kiểm thử / công cụ	QA	32000		100,170,184,212,357,365,366,384,530,533	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+drag.spec	frontend/e2e/drag.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		8,9,19	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+ear10.spec	frontend/e2e/ear10.spec.ts	Kiểm thử / công cụ	QA	24000, 48000		6,20,25,26,35,43,46,97,104,128,131,134,147,165,166,185,209,210,211,219,224,235,236	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+export57.spec	frontend/e2e/export57.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		6,9,16,24	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+headless52.spec	frontend/e2e/headless52.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		3	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+independent.spec	frontend/e2e/independent.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		103,116,169,218,239,248	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+isolation-pc.spec	frontend/e2e/isolation-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		27,51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+kits10.spec	frontend/e2e/kits10.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		9,10,11,16	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listen	frontend/e2e/listen.ts	Kiểm thử / công cụ	QA	theo nguồn		2	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listening-pc.spec	frontend/e2e/listening-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		53,68	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+negation641.spec	frontend/e2e/negation641.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		8,21	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+novice40.spec	frontend/e2e/novice40.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		35	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+path-pc.spec	frontend/e2e/path-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		63	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+pcm-lessons10.spec	frontend/e2e/pcm-lessons10.spec.ts	Kiểm thử / công cụ	QA	48000		4,14,17,56,129,135	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+performance10.spec	frontend/e2e/performance10.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		17,32,40,41	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+practice.spec	frontend/e2e/practice.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		11,28,29	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+projects.spec	frontend/e2e/projects.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		33,34	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+review-pc.spec	frontend/e2e/review-pc.spec.ts	Kiểm thử / công cụ	QA	16000, 32000		20,31,42,43	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+revision571.spec	frontend/e2e/revision571.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		118,136	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+selfstudy.spec	frontend/e2e/selfstudy.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		57,58	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+session-pc.spec	frontend/e2e/session-pc.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		33	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+song38.spec	frontend/e2e/song38.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		38	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+sound10.spec	frontend/e2e/sound10.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		8,9,45,53,55,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+starter.spec	frontend/e2e/starter.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		24	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+stems35.spec	frontend/e2e/stems35.spec.ts	Kiểm thử / công cụ	QA	16000, 32000		31,32,53	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+studies75.spec	frontend/e2e/studies75.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		18	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+studio.spec	frontend/e2e/studio.spec.ts	Kiểm thử / công cụ	QA	44100, 48000		84	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+style35.spec	frontend/e2e/style35.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		27,66	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+submissions35.spec	frontend/e2e/submissions35.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		32,49	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+transport.spec	frontend/e2e/transport.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		36,37,39,43	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+workspace35.spec	frontend/e2e/workspace35.spec.ts	Kiểm thử / công cụ	QA	theo nguồn		119,120,128	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+review61	frontend/review61.cjs	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		25	Rà liên kết và tệp đầu vào
+bench-bank	frontend/scripts/bench-bank.ts	Kiểm thử / công cụ	QA	22050, 48000		6,9,14,30,31,32,33,34	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+measure-bank	frontend/scripts/measure-bank.ts	Kiểm thử / công cụ	QA	theo nguồn		1	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+measure-contrasts	frontend/scripts/measure-contrasts.ts	Kiểm thử / công cụ	QA	theo nguồn		2,8	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+Analyzer	frontend/src/Analyzer.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		175,212,299	Rà liên kết và tệp đầu vào
+App	frontend/src/App.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		54,64,71,177,180,276,544,609,790,973,989,995,1000	Rà liên kết và tệp đầu vào
+Arranger	frontend/src/Arranger.tsx	Dựng hoặc kết xuất	React	48000		18,70,76,116,120,150,162,200,201,354	Nâng cấp · kiểm lại PCM và vòng đời
+BlindEvidence	frontend/src/BlindEvidence.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		34,89	Rà liên kết và tệp đầu vào
+ClapLab	frontend/src/ClapLab.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		66,78	Rà liên kết và tệp đầu vào
+CoachMemory	frontend/src/CoachMemory.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		130,131	Rà liên kết và tệp đầu vào
+CoachPlayer	frontend/src/CoachPlayer.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		12,119,120,122,123,132,141,144,148,155,166,210,226,272	Rà liên kết và tệp đầu vào
+Compare	frontend/src/Compare.tsx	Dựng hoặc kết xuất	React	theo nguồn		10,21,22,39,42,63,80,119,189	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+ContrastLab10	frontend/src/ContrastLab10.tsx	Đọc, chuyển tiếp hoặc phát	React	48000		6,83,125,127,139	Nâng cấp · kiểm lại PCM và vòng đời
+Daily	frontend/src/Daily.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		31,39,94,95,96,99,100,101,468,512,513,514,515,521,522,523,524,583,1049	Rà liên kết và tệp đầu vào
+FirstSong	frontend/src/FirstSong.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		50,51	Rà liên kết và tệp đầu vào
+GuideLab	frontend/src/GuideLab.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		180,215	Nâng cấp · kiểm lại PCM và vòng đời
+Journey	frontend/src/Journey.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		183	Rà liên kết và tệp đầu vào
+KeyMeasurements	frontend/src/KeyMeasurements.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		110	Rà liên kết và tệp đầu vào
+LessonBody	frontend/src/LessonBody.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		77,83	Rà liên kết và tệp đầu vào
+ListeningComparison	frontend/src/ListeningComparison.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		6,23	Rà liên kết và tệp đầu vào
+ListeningTools	frontend/src/ListeningTools.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		11,27,47,152	Rà liên kết và tệp đầu vào
+ManifestCheck.test	frontend/src/ManifestCheck.test.ts	Kiểm thử / công cụ	QA	theo nguồn		4,13,15,16,33	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+ManifestCheck	frontend/src/ManifestCheck.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		87	Rà liên kết và tệp đầu vào
+MixCoach	frontend/src/MixCoach.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		884,1134	Rà liên kết và tệp đầu vào
+Practice	frontend/src/Practice.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		162,179,278,310	Rà liên kết và tệp đầu vào
+Projects	frontend/src/Projects.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		274	Rà liên kết và tệp đầu vào
+RhythmTimeline.test	frontend/src/RhythmTimeline.test.tsx	Kiểm thử / công cụ	QA	theo nguồn		3,10	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+Roll	frontend/src/Roll.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		3,163,274,279,322,323,324,416,593,615	Rà liên kết và tệp đầu vào
+RouteFocus	frontend/src/RouteFocus.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		32,35	Rà liên kết và tệp đầu vào
+SectionMap	frontend/src/SectionMap.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		117,118,120,121,130,162	Rà liên kết và tệp đầu vào
+SelfStudy	frontend/src/SelfStudy.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		266,267	Rà liên kết và tệp đầu vào
+SoundLab	frontend/src/SoundLab.tsx	Đọc, chuyển tiếp hoặc phát	React	16000, 48000		274,276	Nâng cấp · kiểm lại PCM và vòng đời
+Stages10	frontend/src/Stages10.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		148	Rà liên kết và tệp đầu vào
+Starter	frontend/src/Starter.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		76,80,88,89	Rà liên kết và tệp đầu vào
+StemActivity	frontend/src/StemActivity.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		135	Rà liên kết và tệp đầu vào
+Studies	frontend/src/Studies.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		79,131,140	Rà liên kết và tệp đầu vào
+Studio	frontend/src/Studio.tsx	Đọc, chuyển tiếp hoặc phát	React	44100, 48000		4,105,201,573,581,586,610	Nâng cấp · kiểm lại PCM và vòng đời
+StudioReview	frontend/src/StudioReview.tsx	Dựng hoặc kết xuất	React	theo nguồn		86,108,110,118,126,317,332	Giữ dữ liệu nguồn và mốc đo, không thay mẫu
+StudyMedia	frontend/src/StudyMedia.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		14,39,183,193,276,298,401	Nâng cấp · kiểm lại PCM và vòng đời
+StudyShelf	frontend/src/StudyShelf.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		148,163,244	Rà liên kết và tệp đầu vào
+SyncedPlayer	frontend/src/SyncedPlayer.tsx	Dựng hoặc kết xuất	React	theo nguồn		24,46,141,144,195,199,224	Nâng cấp · kiểm lại PCM và vòng đời
+VoiceLab	frontend/src/VoiceLab.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		18,22,26,148	Nâng cấp · kiểm lại PCM và vòng đời
+WaveDesk10	frontend/src/WaveDesk10.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		45,92,152	Nâng cấp · kiểm lại PCM và vòng đời
+Workshops	frontend/src/Workshops.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		19,39,145,146	Rà liên kết và tệp đầu vào
+app.test	frontend/src/app.test.tsx	Kiểm thử / công cụ	QA	48000		4,7,25,26	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+arrange10.test	frontend/src/arrange10.test.ts	Kiểm thử / công cụ	QA	48000		2,8,22,27,30	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+arrange10	frontend/src/arrange10.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		247	Nâng cấp · kiểm lại PCM và vòng đời
+audio	frontend/src/audio.ts	Dựng hoặc kết xuất	React	theo nguồn		9,15,51,53,54,76,79,93,94,96,99,100,118,119,121,122,141,147,155,174,189	Nâng cấp · kiểm lại PCM và vòng đời
+comparison10	frontend/src/comparison10.ts	Dựng hoặc kết xuất	React	22050, 48000		44,47,56,65,72,93	Nâng cấp · kiểm lại PCM và vòng đời
+contrasts10.test	frontend/src/contrasts10.test.ts	Kiểm thử / công cụ	QA	24000, 48000, 96000		6,28,56,61,71	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+contrasts10	frontend/src/contrasts10.ts	Đọc, chuyển tiếp hoặc phát	React	48000		611,612,613,618,622,623,637,638,639,646,677	Nâng cấp · kiểm lại PCM và vòng đời
+deck	frontend/src/deck.ts	Dựng hoặc kết xuất	React	22050		22,23,28,41,42,44,71,99,136,175,191,192,210,214,216	Nâng cấp · kiểm lại PCM và vòng đời
+drums10.test	frontend/src/drums10.test.ts	Kiểm thử / công cụ	QA	44100, 48000		10,11,24,25,27,28	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+drums10	frontend/src/drums10.ts	Dựng hoặc kết xuất	React	theo nguồn		60,116,118,123,153,174,196	Nâng cấp · kiểm lại PCM và vòng đời
+flGuides	frontend/src/flGuides.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		120	Rà liên kết và tệp đầu vào
+legacyDrum	frontend/src/legacyDrum.ts	Dựng hoặc kết xuất	React	22050		2	Giữ tham chiếu thí nghiệm và lịch sử
+listeningTools.test	frontend/src/listeningTools.test.ts	Kiểm thử / công cụ	QA	theo nguồn		15	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+main	frontend/src/main.tsx	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		15	Rà liên kết và tệp đầu vào
+partsWorker	frontend/src/partsWorker.ts	Dựng hoặc kết xuất	React	48000		1,6,7	Nâng cấp · kiểm lại PCM và vòng đời
+pcm10.test	frontend/src/pcm10.test.ts	Kiểm thử / công cụ	QA	44100, 48000		5,7,8,9,10,11,12,45	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+pcm10	frontend/src/pcm10.ts	Đọc, chuyển tiếp hoặc phát	React	44100, 48000		9,33,49,62	Nâng cấp · kiểm lại PCM và vòng đời
+playback.test	frontend/src/playback.test.ts	Kiểm thử / công cụ	QA	theo nguồn		16,30,32	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+playback	frontend/src/playback.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		21,34	Rà liên kết và tệp đầu vào
+playbackFocus	frontend/src/playbackFocus.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		14,15,18	Nâng cấp · kiểm lại PCM và vòng đời
+reviewExample.test	frontend/src/reviewExample.test.ts	Kiểm thử / công cụ	QA	theo nguồn		35	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+rhythmLoop.test	frontend/src/rhythmLoop.test.ts	Kiểm thử / công cụ	QA	24000, 32000, 8000		4,39,54,55,57	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+rhythmLoop	frontend/src/rhythmLoop.ts	Đọc, chuyển tiếp hoặc phát	React	theo nguồn		11	Rà liên kết và tệp đầu vào
+song	frontend/src/song.ts	Dựng hoặc kết xuất	React	44100, 48000		2,35,36,40	Nâng cấp · kiểm lại PCM và vòng đời
+stems10.test	frontend/src/stems10.test.ts	Kiểm thử / công cụ	QA	44100, 48000		2,8,13	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+synth10.test	frontend/src/synth10.test.ts	Kiểm thử / công cụ	QA	44100, 48000		9,11,23	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+synth10	frontend/src/synth10.ts	Dựng hoặc kết xuất	React	theo nguồn		166	Nâng cấp · kiểm lại PCM và vòng đời
+trials10.test	frontend/src/trials10.test.ts	Kiểm thử / công cụ	QA	96000		26,33,36	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+trials10	frontend/src/trials10.ts	Dựng hoặc kết xuất	React	12000, 24000, 48000		84,85,86,90,96,113,121,123,135,139,204,205,208	Nâng cấp · kiểm lại PCM và vòng đời
+vocal10.test	frontend/src/vocal10.test.ts	Kiểm thử / công cụ	QA	48000, 96000		8,9,11,13	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+vocal10	frontend/src/vocal10.ts	Đọc, chuyển tiếp hoặc phát	React	48000, 96000		48,56,61,88,99,104,105,112	Nâng cấp · kiểm lại PCM và vòng đời
+voices10.test	frontend/src/voices10.test.ts	Kiểm thử / công cụ	QA	12000, 24000, 44100, 48000		4,11,12,15,16,36	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+voices10	frontend/src/voices10.ts	Dựng hoặc kết xuất	React	theo nguồn		179	Nâng cấp · kiểm lại PCM và vòng đời
+wavWindow10.test	frontend/src/wavWindow10.test.ts	Kiểm thử / công cụ	QA	12000, 24000, 48000, 8000		50,64,85,89,93,102,104,105	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+wavWindow10	frontend/src/wavWindow10.ts	Đọc, chuyển tiếp hoặc phát	React	8000, 96000		23,133	Nâng cấp · kiểm lại PCM và vòng đời
+release_windows	release_windows.py	Đọc, chuyển tiếp hoặc phát	DSP / Streamlit	theo nguồn	preview_files, build	108,142	Rà liên kết và tệp đầu vào
+benchmark_audio	tests/benchmark_audio.py	Kiểm thử / công cụ	QA	48000	benchmark	15,17	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+benchmark_versions	tests/benchmark_versions.py	Kiểm thử / công cụ	QA	48000	export	18,22,24	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+browser_audio_smoke	tests/browser_audio_smoke.cjs	Kiểm thử / công cụ	QA	16000, 32000, 44100, 48000		18,39,82,83,84,85,122,149,199,200,201,289,305,339,340,343,433,435,439,453,457,552,553,622,639,648,653,662,768,770,782,863,887,888,900,904,927,947,970,1053,1077,1078,1137,1233,1270,1271,1278,1280,1288,1294,1302,1312,1336,1339,1351,1353,1361,1369,1379,1385,1406,1438,1457,1463,1466,1476,1484,1489,1505,1529,1530,1542,1550,1553,1554,1587,1604,1610,1641,1650,1757,1758,1759,1773,1774,1776	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+compare_ffmpeg	tests/compare_ffmpeg.py	Kiểm thử / công cụ	QA	48000	pcm_wave, main	15,17,53	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+study_fixtures	tests/study_fixtures.py	Kiểm thử / công cụ	QA	44100	sample	6,11	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_abx_history	tests/test_abx_history.py	Kiểm thử / công cụ	QA	theo nguồn	sample, test_import_replay_conflict_and_old_export, test_erase_coverage_and_rollback_on_interrupted_cleanup, test_reject_invalid_session_before_write, test_abx_backup_legacy_restore_and_corruption, test_history_filter_followup_and_removal, test_periods_separate_imports_and_hide_private_details, test_abx_profile_opens_ear_library	19,29,30,32,33,34,47,75,84,96,102,103,126,145	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_accuracy_studio	tests/test_accuracy_studio.py	Kiểm thử / công cụ	QA	theo nguồn	test_navigation_and_sample, test_latest_decision_ignores_synthetic_and_reopens_take, test_listening_preview_keeps_same_envelope_after_swapping_takes, peaks	7,58,116,120,123,124,126,130	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_acoustic_lab	tests/test_acoustic_lab.py	Kiểm thử / công cụ	QA	16000, 8000	recording, test_flac_stereo_and_loudness, test_pitch_reference_and_rhythm, test_pitch_ui_recovers_after_invalid_csv	16,33,47,55,59,91	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_alignment	tests/test_alignment.py	Kiểm thử / công cụ	QA	16000, 44100	performance, test_render_measure_and_store_on_original_time, test_declines_ambiguous_or_missing_evidence	6,13,14,36,47,49	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_arrangement35	tests/test_arrangement35.py	Kiểm thử / công cụ	QA	16000, 8000	recording, test_repeated_markers_and_fractional_section_are_weighted_by_samples, test_five_minute_map_is_bounded_and_last_bin_counts_only_present_samples, test_subsection_levels_do_not_include_other_sections, make	15,45,55,58,84	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_arrangement_audio35	tests/test_arrangement_audio35.py	Kiểm thử / công cụ	QA	theo nguồn	test_arrangement_clock_and_guide, test_entry_bar_and_drum_break, test_order_and_repeat_target, test_clip_stretch_and_automation	7,21,34,35,40,48,55,59,66,71,74	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_attachment_lessons35	tests/test_attachment_lessons35.py	Kiểm thử / công cụ	QA	theo nguồn	test_do_not_send_current_wav_for_a_lesson, test_explicit_checks_keep_the_selected_file	30,33,35,52,53	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_audio	tests/test_audio.py	Kiểm thử / công cụ	QA	48000	wav, test_tone, test_pcm_rails_and_feedback, test_silence_and_offset, test_mp3_upload_and_measurements, test_uploaded_wav_renders, test_silent_upload_withholds_loudness_and_explains_next_check, test_truncated_pcm_rejected_even_when_decoder_can_read_prefix, test_extreme_float64_rejected_before_dsp_overflows, test_float_headroom_is_preserved	15,17,23,24,25,32,37,38,49,54,67,68,90,91,104,115,116,126,130	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_audio_export35	tests/test_audio_export35.py	Kiểm thử / công cụ	QA	theo nguồn	test_export_format_and_scope	10,11,12,13,14,24	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_aural_examples35	tests/test_aural_examples35.py	Kiểm thử / công cụ	QA	theo nguồn	test_sweep_endpoints_and_midpoints_are_distinct, test_noise_octave_power, test_odd_harmonic_with_fixed_fundamental, test_beats_and_tremolo_have_distinct_spectral_causes, test_reversal_and_echo_time, test_moving_filter_and_tape_speed	6,18,26,34,46,57,60,69,74	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_backup10	tests/test_backup10.py	Kiểm thử / công cụ	QA	theo nguồn	test_all_databases_roundtrip	33	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_bass_pitch	tests/test_bass_pitch.py	Kiểm thử / công cụ	QA	16000	tone, test_bass_reference_is_independent_of_estimate, test_direct_route_and_stem_panel	10,13,20,26,28,48	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_batch57	tests/test_batch57.py	Kiểm thử / công cụ	QA	theo nguồn	test_projection_and_privacy	51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_beat_lab	tests/test_beat_lab.py	Kiểm thử / công cụ	QA	theo nguồn	test_dense_grid_midi_pcm_and_reconstructed_mix, test_only_one_bass_note_moves_and_click_stays_on_grid, test_swing_hits_and_empty_tracks, test_eight_bar_revision_changes_one_event, test_delayed_bass_releases_before_adjacent_trigger	12,17,19,21,26,27,29,39,42,44,49,56,61,100,105,126,127	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_cadence_lab	tests/test_cadence_lab.py	Kiểm thử / công cụ	QA	theo nguồn	test_midi_round_trip_and_audio, test_solo_ninth_and_missing_bar, test_input_limits_and_jitter, make	37,44,45,50,67,68,70,79	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_clap68	tests/test_clap68.py	Kiểm thử / công cụ	QA	16000, 32000	song, test_wave_measurements	13,69	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_classroom	tests/test_classroom.py	Kiểm thử / công cụ	QA	theo nguồn	test_roll_and_midi	148	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_classroom_daily	tests/test_classroom_daily.py	Kiểm thử / công cụ	QA	theo nguồn	listen, test_daily_signal_and_retries, test_day_boundary_and_recovery, test_legacy_and_wrong	14,25,26,27,31,58,63,70,129	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_classroom_starter	tests/test_classroom_starter.py	Kiểm thử / công cụ	QA	theo nguồn	test_first_session_preserves_v1_and_detects_other_tab	35,36	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_concept_index35	tests/test_concept_index35.py	Kiểm thử / công cụ	QA	theo nguồn	test_lower_range_is_not_a_drum_tail	106	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_corpus53	tests/test_corpus53.py	Kiểm thử / công cụ	QA	theo nguồn	test_scope_and_private_rows	49	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_counterpoint_audio35	tests/test_counterpoint_audio35.py	Kiểm thử / công cụ	QA	theo nguồn	test_two_parts_and_solos	1,41	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_daily_practice	tests/test_daily_practice.py	Kiểm thử / công cụ	QA	theo nguồn	test_profile_budget_is_a_preview	34	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_decisions58	tests/test_decisions58.py	Kiểm thử / công cụ	QA	theo nguồn	test_routing_boundary	40	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_delivery	tests/test_delivery.py	Kiểm thử / công cụ	QA	44100, 48000	test_practice_packet_reconstructs_same_mix, test_delivery_roundtrip_and_invalid_documents, test_local_delivery_large_wav_and_cli, test_stream_and_uploaded_file_match	18,20,21,22,24,28,29,34,45,48,53,55,80,81	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_depth91	tests/test_depth91.py	Kiểm thử / công cụ	QA	44100	test_proof_rules, test_legacy_and_two_tabs, test_review_version_and_required_criteria, test_index_offline_and_narrow, test_only_resume_legacy_attempt_from_current_ui, test_v1_replay_uses_frozen_wav_rules, test_three_style_briefs_are_comparable_only_for_v91, test_revised_audio_belongs_to_specific_submitted_pair, test_portfolio_across_levels_offline	52,96,119,151,176,190,221,229,300,310,313,375,401	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_dialog35	tests/test_dialog35.py	Kiểm thử / công cụ	QA	theo nguồn	test_context_is_measured_again, test_article_context_and_scope	11,12,14,21	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_dialogue	tests/test_dialogue.py	Kiểm thử / công cụ	QA	theo nguồn	test_marker_followup	25,27,29,30	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_dialogue36	tests/test_dialogue36.py	Kiểm thử / công cụ	QA	theo nguồn	test_capture_and_export, test_preview_chord_and_timing, test_score_exports_the_played_voicing	66,112,119,136	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ear_harmony	tests/test_ear_harmony.py	Kiểm thử / công cụ	QA	16000, 32000	test_sevenths_match_four_pitches_in_wav	35	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ear_mixing	tests/test_ear_mixing.py	Kiểm thử / công cụ	QA	16000, 32000, 8000	test_frequency_boost_measured_against_unchanged_tones, test_mono_identity_and_fold_down_spectrum, test_answer_matches_both_channels_of_rendered_wav, test_submission_and_lesson_navigation, test_synchronized_pair_is_identical_to_sequential_pcm	20,29,49,51,53,68,73,139,151,153,154,156	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ear_practice	tests/test_ear_practice.py	Kiểm thử / công cụ	QA	16000, 8000	test_answer_matches_audible_signal	32	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ear_rhythm	tests/test_ear_rhythm.py	Kiểm thử / công cụ	QA	theo nguồn	test_tempo_labels_match_wav_periods, test_count_notes_inside_each_beat, test_offbeat_accent_changes_only_relative_level	18,28,43,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ear_training	tests/test_ear_training.py	Kiểm thử / công cụ	QA	32000	test_trial_audio	13	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_editor_choice35	tests/test_editor_choice35.py	Kiểm thử / công cụ	QA	theo nguồn	test_conflicting_editors_do_not_guess_or_reuse_old_audio, test_directed_workflow_cannot_hide_measurement_or_reveal_abx, test_project_transfer_asks_what_to_preserve	20,73,89,117,131	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_everyday35	tests/test_everyday35.py	Kiểm thử / công cụ	QA	theo nguồn	test_pickup_note_is_not_a_midi_controller	53	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_exports	tests/test_exports.py	Kiểm thử / công cụ	QA	theo nguồn	test_discovery_only_direct_supported_files, test_latest_ten_by_mtime, test_export_replaced_during_read, test_invalid_size_rejected_before_read, test_export_ui_waits_for_stability_and_keeps_snapshot	14,16,18,19,24,31,41,48,56,66	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_first_session	tests/test_first_session.py	Kiểm thử / công cụ	QA	theo nguồn	test_starter_reopens_without_audio, test_sample_gain_pair, test_short_generated_audio_survives_page_change	7,11,33,34,37,39,44,45,46,49	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_editing35	tests/test_fl_editing35.py	Kiểm thử / công cụ	QA	theo nguồn	test_editing_demo_requires_request_and_current_source, sample, test_slice_moves_once_then_slicex_isolates_the_same_two_hits, test_matching_slip_windows_and_four_identical_repeats, test_hat_spacing_and_loop_extension, test_pitch_anchor_retrigger_and_fixed_dynamic_contour	10,47,48,64,69,70,72,73,74,75,77,80,84,85,86,87,88,91,95,97,99,103,104,105,106,107,109,110,114,117,119,120,122,123,125	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_listening35	tests/test_fl_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_timing_and_note_lengths, test_pitch_direction_and_register, test_dynamics_and_grace_hit_spacing, test_kick_and_bass	1,6,31,34,37,45,49,53,56,64,69,78,80,83	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_mix_listening35	tests/test_fl_mix_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_stereo_swap_and_merged_left_keep_both_notes, test_four_ping_pong_repeats_preserve_energy, test_echo_feedback_reduces_highs_on_each_pass, test_room_preserves_direct_and_changes_only_the_tail, test_polarity_and_sidechain_have_distinct_low_frequency_effects, test_soft_knee_changes_notes_near_threshold, test_eq_solo_slope_and_bandwidth, test_bass_motion_and_gap_texture	5,15,18,26,35,44,48,52,59,62,70,77,81,84,91,96	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_rhythm_listening35	tests/test_fl_rhythm_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	tone, test_only_intended_beats_change, test_roll_onsets_between_clicks_and_last_variation, test_note_off_changes_leave_short_notes_and_timing_alone, test_rate_pitch_and_level_are_independent, test_pickup_and_template_direction, test_api_timing_maps_cover_real_audio_and_do_not_claim_measurements, test_jersey_spacing_and_last_beat_triplets_in_the_waveform	9,18,29,35,36,38,42,48,54,57,59,62,63,64,68,69,71,73,74,79,80,81,82,88,94,108,109,112,113	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_style35	tests/test_fl_style35.py	Kiểm thử / công cụ	QA	theo nguồn	test_explicit_drum_cues_survive_pitch_words	103	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_vocal_listening35	tests/test_fl_vocal_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_mistuned_middle_contains_two_close_frequencies, test_vowel_keeps_fundamental_and_changes_spectral_peaks, test_split_and_shortening_affect_only_one_part, test_passing_note_and_upper_voice, test_glide_and_bend_are_audible_in_local_spectra, test_only_requested_demo_has_pitch_guides	9,21,31,39,43,50,52,60,62,74	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_fl_writing35	tests/test_fl_writing35.py	Kiểm thử / công cụ	QA	theo nguồn	test_melody_variants_only_change_the_intended_steps	57,59,62,65	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_grade_cases	tests/test_grade_cases.py	Kiểm thử / công cụ	QA	8000	test_ab_stops_at_marked_end, test_genre_prompts_cover_every_rubric, test_genre_changes_listening_task_only, test_synthetic_holdout, test_end_to_end, test_stem_grades_require_alignment_and_usable_audio, test_arrangement_keeps_gap_out_of_levels_and_in_transition	32,44,48,63,139,151,153,155,305,373,376,381	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_grading_reviews	tests/test_grading_reviews.py	Kiểm thử / công cụ	QA	theo nguồn	test_reopen_restored_pair_with_missing_or_wrong_audio	199	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_groove_drill	tests/test_groove_drill.py	Kiểm thử / công cụ	QA	theo nguồn	samples, test_drill_keeps_click_and_backing, test_stretched_onset_and_deterministic_pack, test_two_performances_audition_same_position	13,14,28,29,31,32,56,71,75	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_groove_review	tests/test_groove_review.py	Kiểm thử / công cụ	QA	theo nguồn	recording, test_exact_round_trip, test_only_one_timing_change_in_eight_bars	17,33,45,52	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_harmony	tests/test_harmony.py	Kiểm thử / công cụ	QA	16000, 8000	samples, recording, test_all_roots_and_first_inversions, test_withhold_unstable_or_ambiguous_triad	16,18,23,31,38,40,41,43	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_harmony_listening35	tests/test_harmony_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_score_matches_duration_and_has_an_audible_change, test_changed_pitch, test_pivot_resolves_differently_and_clave_rotates_whole_bars, test_trap_inversion_and_reggaeton_attacks	8,21,43,49,68,75	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_history	tests/test_history.py	Kiểm thử / công cụ	QA	48000	take	21	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_imitation	tests/test_imitation.py	Kiểm thử / công cụ	QA	48000	taps, test_pitch_needs_consistency_and_correct_octave, test_exercise_replay_and_history, test_pitch_preview_preserves_gaps_and_target, test_tap_guide_and_csv_only_pair_equal_counts	17,18,34,35,36,45,54,59,65,67,73,99	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_intent_checks	tests/test_intent_checks.py	Kiểm thử / công cụ	QA	theo nguồn	test_pocket_goal_changes_listening_check_only	11	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_interference35	tests/test_interference35.py	Kiểm thử / công cụ	QA	44100, 48000	test_two_known_frequencies_are_a_local_experiment, test_not_an_automatic_tone_generator	38,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_interpolated_coach35	tests/test_interpolated_coach35.py	Kiểm thử / công cụ	QA	48000, 96000	signal, test_interpolation_and_sample_are_labeled_and_bound_to_the_selection, test_remeasure_interpolation_does_not_reuse_the_previous_wav, test_no_invented_intersample_reading_for_silence_or_definition, test_requested_peak_overrides_goal_and_requires_a_wav, edge_signal, test_peak_warning_does_not_spread_to_an_interior_peak_or_sample_meter	20,22,32,34,48,51,55,64,66,74,82,95,111	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_inversion_demo35	tests/test_inversion_demo35.py	Kiểm thử / công cụ	QA	theo nguồn	test_two_inversions_and_followup, test_no_audio_claims_or_ear_leak	21,51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_key_measure91	tests/test_key_measure91.py	Kiểm thử / công cụ	QA	theo nguồn	test_refuse_unusable_midi	1,41	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_keyboard_practice	tests/test_keyboard_practice.py	Kiểm thử / công cụ	QA	16000	test_both_bars_match_export_and_sound, test_chords_counts_direction_and_rests, test_offsets_preserved_in_preview, test_limits_and_absent_voice, test_keyboard_panel_recovers_and_switches_to_b	16,21,23,36,40,42,57,68	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_keyboard_touch	tests/test_keyboard_touch.py	Kiểm thử / công cụ	QA	12000, 32000, 8000	test_cc64_examples_cover_both_bars, test_tempo_change_controller_and_channel_isolation, test_pedal_and_velocity_auditions_are_independent, test_hold_boundaries_and_ambiguous_voices, test_detail_panel_shows_missing_cc_and_recovers, test_lesson_audio_and_controller_values_agree, test_duration_mode_only_changes_note_ends	22,23,38,39,49,50,52,56,77,82,91,105,109,110,111,112,133,134,136	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_lab_ui	tests/test_lab_ui.py	Kiểm thử / công cụ	QA	16000	test_lab_mode_from_normal_upload	17	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_labs37	tests/test_labs37.py	Kiểm thử / công cụ	QA	16000	test_midi_audio	31,38,39	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_learning_path	tests/test_learning_path.py	Kiểm thử / công cụ	QA	theo nguồn	test_preview_does_not_change_schedule_until_accepted	86	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_lesson_checks	tests/test_lesson_checks.py	Kiểm thử / công cụ	QA	theo nguồn	test_catalog_and_audio_contract, test_lesson_score, test_sample_chop_preserves_each_audio_slice, test_mono_preview_matches_download	18,53,54,55,56,72,118	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_lesson_meter	tests/test_lesson_meter.py	Kiểm thử / công cụ	QA	theo nguồn	test_downloads_keep_pcm_and_exclude_gap, test_translation_and_tail_examples, test_invalid_duration_and_silent_pair	14,20,44,49,57	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_lesson_requests35	tests/test_lesson_requests35.py	Kiểm thử / công cụ	QA	theo nguồn	test_meter_does_not_weaken_audio_window_validation	62	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_listen57	tests/test_listen57.py	Kiểm thử / công cụ	QA	16000, 32000	wav, test_match_same_region_without_leaking_order_or_changing_pitch, test_empty_pilot_never_opens_audio_or_creates_votes, test_identical_material_cannot_count_twice	12,14,19,21,25,33,59,60,62	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_listening35	tests/test_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_pack_is_blinded_diverse_and_contains_no_review_results	26	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_listening74	tests/test_listening74.py	Kiểm thử / công cụ	QA	16000	test_regions, test_color_explanation	20,35,58	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_long_audio	tests/test_long_audio.py	Kiểm thử / công cụ	QA	44100, 48000	track, test_last_ten_seconds, test_block_boundary_and_polarity, test_small_compressed_long_decode_rejected, test_bounded_welch_matches_unbatched_scipy	14,37,39,53,61,73,78,91	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_melodic_lines35	tests/test_melodic_lines35.py	Kiểm thử / công cụ	QA	24000	test_transposed_lesson_waveform_and_recall	22,31,32	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_mentor	tests/test_mentor.py	Kiểm thử / công cụ	QA	12000, 16000, 48000	test_location_handles_silence_stereo_ties_and_chunk_boundary, test_offline_question_and_analyzer_to_lesson, test_project_mentor_reopens_measured_pair_and_ordered_note	21,24,56,69,70	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_metadata69	tests/test_metadata69.py	Kiểm thử / công cụ	QA	theo nguồn	test_measure_without_naming_drummer_or_copying_hits	7,8	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_meter351	tests/test_meter351.py	Kiểm thử / công cụ	QA	theo nguồn	meter_file	12	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_midi_context	tests/test_midi_context.py	Kiểm thử / công cụ	QA	theo nguồn	chord_file, test_hat_roll_triplet_and_straight, test_chord_panel_without_wav, hats_file, test_hat_panel_requires_explicit_note_and_fresh_tempo	14,58,65,80,95	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_midi_listening35	tests/test_midi_listening35.py	Kiểm thử / công cụ	QA	theo nguồn	test_duration_keeps_the_attack, test_flam_and_groove_cues, test_accent_phase_and_strum_spacing, test_contour_vibrato_and_chord_change	7,33,47,52,57,63,68,74,78,82,86	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_midi_reference	tests/test_midi_reference.py	Kiểm thử / công cụ	QA	16000, 48000	test_shared_tempo_running_status_and_per_channel_validation, test_type_zero_matches_csv_and_default_tempo, test_bad_file, test_unclosed_note, test_analyzer_recovers_and_compares_midi, test_academy_octave_and_synced_guide, test_preview_refuses_unplayable_notes_and_empty_windows	44,55,67,71,76,80,105,118,125	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_minor_dominant35	tests/test_minor_dominant35.py	Kiểm thử / công cụ	QA	theo nguồn	test_d_minor_raises_only_c_and_keeps_the_same_resolution	1,48	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_mix_coach	tests/test_mix_coach.py	Kiểm thử / công cụ	QA	16000, 48000, 8000	wav, test_absolute_pcm_and_repaired_b, test_insufficient, test_boundaries, test_request_bounds_and_source, test_low_peak_is_no_reason_to_reduce_insert_or_guess_silent_export	12,13,26,30,31,33,37,42,48,49,50,51,52,53,54,58,59,71,87,91,93	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_mix_example35	tests/test_mix_example35.py	Kiểm thử / công cụ	QA	12000, 8000	test_eq_and_deesser_leave_the_other_component_untouched, test_attack_changes_transient_relative_to_body, test_reverb_changes_different_parts_of_the_same_signal, test_on_demand_audio_is_local_repeatable_and_revocable	9,20,25,33,40,43,44,58,75,76	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_mixing35	tests/test_mixing35.py	Kiểm thử / công cụ	QA	44100, 48000	test_metering_topic_cannot_bypass_missing_audio_check, test_sample_rate_conversion_across_units, test_two_eq_bands_are_not_a_sample_rate_conversion	62,74,79	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_mono_check	tests/test_mono_check.py	Kiểm thử / công cụ	QA	24000, 48000, 8000	test_mono_players_preserve_center_and_cancel_only_the_reversed_layer, test_complete_cancellation_at_tail_and_unusable_inputs, test_ignore_near_silent_cancellation	18,19,20,29,32,38,44,47	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_monthly	tests/test_monthly.py	Kiểm thử / công cụ	QA	theo nguồn	test_leap_month_and_vietnamese_midnight	31	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_music35	tests/test_music35.py	Kiểm thử / công cụ	QA	theo nguồn	smf, test_rnb_aliases, test_pop_family	15,75,83	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_negation641	tests/test_negation641.py	Kiểm thử / công cụ	QA	theo nguồn	test_api, test_harmony_is_not_a_genre_example	29,36,38,59	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_ninth35	tests/test_ninth35.py	Kiểm thử / công cụ	QA	theo nguồn	test_ninth_notes_follow_the_written_symbol, test_ninth_requires_the_current_source_and_an_unambiguous_chord	32,33,45,51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_open73	tests/test_open73.py	Kiểm thử / công cụ	QA	theo nguồn		15,21	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_package63	tests/test_package63.py	Kiểm thử / công cụ	QA	96000	test_only_clean_fixture_bundle_is_accepted	32	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_paraphrases35	tests/test_paraphrases35.py	Kiểm thử / công cụ	QA	theo nguồn	test_no_false_file_export, test_backbeat_is_not_an_audio_range, test_expansion_needs_the_listening_context, test_bare_numbers_do_not_trigger_a_drum_lesson, test_named_web_audio_nodes_keep_the_correct_tool, test_audacity_delivery_steps_do_not_override_another_daw	43,48,52,65,96,162,198,234,250	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_peak_reference35	tests/test_peak_reference35.py	Kiểm thử / công cụ	QA	44100, 48000, 96000	test_only_parse_the_final_true_peak_not_the_sample_peak, test_local_meter_keeps_the_last_sample_and_detects_intersample_maxima	9,19	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_personal_review35	tests/test_personal_review35.py	Kiểm thử / công cụ	QA	theo nguồn	test_measure_instead_of_repeating_the_procedure, test_specific_evidence_before_diagnosis, test_audio_clip_is_not_clipping, test_multiple_checks_need_a_priority, test_invalid_time_remains_invalid_after_naming_a_plugin	1,31,36,54,56,64,80,82,83,90,91,98,99	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_pilot39	tests/test_pilot39.py	Kiểm thử / công cụ	QA	theo nguồn	test_pilot_is_blank_and_requires_independent_votes	12,20	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_pocket	tests/test_pocket.py	Kiểm thử / công cụ	QA	16000, 24000, 44100	test_compare_same_grid_even_if_revision_is_earlier, test_no_substitution_when_a_beat_is_missing_or_ambiguous, test_skip_ambiguous_first_beat_and_bound_metronome	16,30,39,41,43	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_prepare40	tests/test_prepare40.py	Kiểm thử / công cụ	QA	theo nguồn	sample, test_linked_examples_must_share_split, test_training_is_never_implicit	6,21,30,33	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_pulse_grid	tests/test_pulse_grid.py	Kiểm thử / công cụ	QA	16000, 44100, 48000, 8000	click_wav, test_known_pulse_with_leading_silence_and_missing_beat, test_preview_click_alignment_headroom_and_cut_tail, test_learner_can_edit_and_audition_grid	11,15,20,27,45,52,54,60,63,67,78	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_question_routing35	tests/test_question_routing35.py	Kiểm thử / công cụ	QA	theo nguồn	test_lessons_never_replace_explicit_listening_windows_or_device_context	98	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_quoted_lesson35	tests/test_quoted_lesson35.py	Kiểm thử / công cụ	QA	theo nguồn	test_keep_the_measurement_and_do_not_assume_a_quote_is_an_instruction, test_drum_kit_is_not_a_mute_action	11,39,52	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_recall_schedule35	tests/test_recall_schedule35.py	Kiểm thử / công cụ	QA	theo nguồn	test_reopen_using_current_public_question_and_the_same_chapter, test_never_reopen_measurements_or_missing_evidence_as_lessons	25,37	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_recording_intent35	tests/test_recording_intent35.py	Kiểm thử / công cụ	QA	theo nguồn	test_note_history_does_not_recover_audio_or_other_daws	29	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_reference	tests/test_reference.py	Kiểm thử / công cụ	QA	16000, 32000, 48000, 8000	tone, test_matched_previews_and_spectrum, test_reference_page, test_time_views_preserve_transitions_gain_and_shorter_duration	14,16,20,21,23,28,30,35,40,48,50,52	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_reference_windows	tests/test_reference_windows.py	Kiểm thử / công cụ	QA	16000, 48000, 8000	passage, test_abx_shares_cued_audio_without_exposing_file_names, test_player_key_tracks_decoded_passage_and_listening_mode	21,25,107,119,122	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_release701	tests/test_release701.py	Kiểm thử / công cụ	QA	theo nguồn	test_changes, test_seventh	38,40,50	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_release_windows	tests/test_release_windows.py	Kiểm thử / công cụ	QA	theo nguồn	test_preview_rejects_private_files_in_build, test_kit_is_reproducible_and_excludes_private_data	10,20,24,25,27,39	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_requests351	tests/test_requests351.py	Kiểm thử / công cụ	QA	theo nguồn	test_task	17,44	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_restore	tests/test_restore.py	Kiểm thử / công cụ	QA	theo nguồn	test_restore_and_undo_with_practice_history, test_checked_backup_preview_cancel_and_restore, test_corrupt_records_rejected_before_preview, test_windows_preview_defaults_to_cancel	20,45,79,109	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_review39	tests/test_review39.py	Kiểm thử / công cụ	QA	16000, 32000	smf, tone, wave, test_oracle, test_inversion_exchange_level_silence_and_alignment	24,35,37,40,42,51,52,68,71,76,77,91,92,96,97	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_review_history35	tests/test_review_history35.py	Kiểm thử / công cụ	QA	theo nguồn	test_pitch_retains_unknown_without_fabricating_zero, test_local_audio_metrics_have_region_and_no_media	41,43,48,50,51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_revision571	tests/test_revision571.py	Kiểm thử / công cụ	QA	theo nguồn	test_progression_sound	58,68	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_rhythm_example35	tests/test_rhythm_example35.py	Kiểm thử / công cụ	QA	24000	test_heard_beats_and_highlights	32	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_rubric75	tests/test_rubric75.py	Kiểm thử / công cụ	QA	theo nguồn	example, test_pairs, test_unreliable_input, variant	24,32,37,63	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_runtime40	tests/test_runtime40.py	Kiểm thử / công cụ	QA	theo nguồn	test_protect_private_path	40,41	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_scope35	tests/test_scope35.py	Kiểm thử / công cụ	QA	theo nguồn	test_span, test_clarify, test_bars, test_goal, test_bad_times, test_written_meter_is_not_the_ordinal_number_of_a_bar	16,17,19,26,27,33,34,36,42,44,46,49,61,78	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_scored_examples35	tests/test_scored_examples35.py	Kiểm thử / công cụ	QA	theo nguồn	samples, test_equal_divisions_span_one_octave, test_written_note_is_audible_on_request, test_thirteenths_change_one_voice	16,34,59,77	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_selfstudy	tests/test_selfstudy.py	Kiểm thử / công cụ	QA	44100, 8000	test_groove_ppq, test_renamed_media_and_guidance_cannot_become_independent, test_stale_c_and_choice, test_wave_extensible_and_duration, test_export_evidence_checks_both_channels_across_blocks, file, silence	54,135,154,168,175,189,193,195	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_sound_checks	tests/test_sound_checks.py	Kiểm thử / công cụ	QA	16000	opposite_channels, test_patch_spectrum_uses_selected_note_and_both_channels, test_patch_distinguishes_silent_tail_from_missing_onset	13,19,28	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_spectrum91	tests/test_spectrum91.py	Kiểm thử / công cụ	QA	theo nguồn	test_window_and_peaks_match_full_resolution_analyzer, test_spectrum_local_only, test_level_evidence_keeps_original_time_and_silence	16,32,51	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_starter_project	tests/test_starter_project.py	Kiểm thử / công cụ	QA	22050	test_reproducible_kit_matches_lesson_and_mixer, test_percussion_hits_match_midi_grid, test_keys_can_be_used_as_analyzer_example	9,18,21,22,30,32,36,44,47	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_stem_loop	tests/test_stem_loop.py	Kiểm thử / công cụ	QA	12000, 16000, 44100, 8000	tone, wav, test_energy_sum_polarity_and_local_change, test_channel_mapping_and_mixed_rates, test_switch_stems_and_select_window, test_fractional_loop_start_and_recheck_keep_fixed_time	16,17,20,22,27,30,32,33,46,47,50,51,61,69,76,77,82,83,87	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_stems	tests/test_stems.py	Kiểm thử / công cụ	QA	22050, 44100, 48000, 8000	recording, test_overlap_and_relative_levels, test_stems_screen, test_local_overlap_uses_common_time_and_activity, gated	15,16,27,34,38,52,54,63	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_studio_review	tests/test_studio_review.py	Kiểm thử / công cụ	QA	16000, 32000	midi, test_grid, test_map, render, test_arrangement, test_harmony, test_clips, test_reference_assignment, test_reference_pitch	12,13,29,35,36,37,39,42,44,58,59,67,86,91,100,109,115,116,119	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_studio_search	tests/test_studio_search.py	Kiểm thử / công cụ	QA	theo nguồn	test_portfolio_search_before_export_and_after_delete	56	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_study_navigation35	tests/test_study_navigation35.py	Kiểm thử / công cụ	QA	theo nguồn	test_public_navigation_requires_correct_chapter_and_evidence, sample_cards	15	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_style66	tests/test_style66.py	Kiểm thử / công cụ	QA	theo nguồn	test_score_drives_pcm_and_midi, test_unchanged_drum_stems_and_actual_voice_motion, stem	16,31,33,68,71,83	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_submission35	tests/test_submission35.py	Kiểm thử / công cụ	QA	16000, 22050	midi, wave, test_composite_submissions, test_vocal_control, test_section_gain, test_invalid_stems, test_swing_is_target_not_error	2,15,16,28,30,45,56,57,63,64,71,72,74,80	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_symbol_check35	tests/test_symbol_check35.py	Kiểm thử / công cụ	QA	theo nguồn		29	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_synth_lab	tests/test_synth_lab.py	Kiểm thử / công cụ	QA	12000	test_wavetable_band_limit, test_filter_levels_and_solo, test_frequency_shift_and_layer_onsets, test_export_mix_and_presets, test_lesson_midi_sources, test_bad_midi, test_synth_editor_capture_and_reset, test_isolation_retains_layer_position_and_short_attack, test_note_panel_hold	14,19,40,46,53,63,69,73,77,81,82,84,87,88,107,110,112,119,124,127,128,142,158	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_teacher	tests/test_teacher.py	Kiểm thử / công cụ	QA	16000, 44100, 48000	test_marker, test_invalid, test_selection, test_intent	15,20,22,29,36,53	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_teacher_plan35	tests/test_teacher_plan35.py	Kiểm thử / công cụ	QA	theo nguồn		80,81	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_teaching_goals35	tests/test_teaching_goals35.py	Kiểm thử / công cụ	QA	theo nguồn	test_numbers_and_paths_do_not_count_as_music	57	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_tutor	tests/test_tutor.py	Kiểm thử / công cụ	QA	theo nguồn	test_card_uses_measured_evidence, test_local_provider_accepts_only_prepared_questions, test_grounded_router_can_decline_unsupported_questions, test_tutor_does_not_report_a_zero_energy_band_as_dominant	14,23,47,63	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_version_analysis	tests/test_version_analysis.py	Kiểm thử / công cụ	QA	16000, 24000, 32000	recording, test_timed_fold_and_planner_follow_latest, test_peak_and_partial_final_window, test_trend_and_mentor_in_app	24,30,38,51,60,69	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_version_notes	tests/test_version_notes.py	Kiểm thử / công cụ	QA	theo nguồn	test_excerpt_starts_at_cue_and_rejects_different_audio	71,75	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_version_pair	tests/test_version_pair.py	Kiểm thử / công cụ	QA	12000, 16000, 24000, 32000, 8000	wav, test_pair_detects_separate_level_and_timbre_changes, test_mixed_rates_fold_and_bounds	10,13,15,22,25,26,41,47,48,49,51,53,57,58,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_vocal_comp	tests/test_vocal_comp.py	Kiểm thử / công cụ	QA	16000, 22050, 32000, 44100, 48000, 8000, 96000	constant, test_linear_fades_and_timeline, test_stereo_export_and_reopen, test_preview_backing_common_gain_and_crop, test_find_shared_quiet_gap_with_constraints, test_invalid_cuts, test_source_limits_and_recipe, test_export_round_trip_compares_pcm24, test_recheck_finds_channel_and_retains_original_time	11,15,23,24,48,49,55,62,64,67,71,73,79,88,103,109,110,143,158	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_weekly_goals	tests/test_weekly_goals.py	Kiểm thử / công cụ	QA	theo nguồn	test_draft_spans_two_weeks_without_changing_saved_minutes	155,161,163	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+test_written_notes35	tests/test_written_notes35.py	Kiểm thử / công cụ	QA	theo nguồn	test_interval_answer	28	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+assets10	tools/assets10.py	Kiểm thử / công cụ	QA	22050, 48000		13	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+bank10	tools/bank10.py	Kiểm thử / công cụ	QA	theo nguồn	presets, metrics, audit	1,30,42,61	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+bench51	tools/bench51.py	Kiểm thử / công cụ	QA	theo nguồn	sample	46	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+claims67	tools/claims67.py	Kiểm thử / công cụ	QA	theo nguồn	issue	20	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+coach_turns	tools/coach_turns.py	Kiểm thử / công cụ	QA	theo nguồn	run	65	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+contrast79	tools/contrast79.py	Kiểm thử / công cụ	QA	theo nguồn		38	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+contrasts10	tools/contrasts10.py	Kiểm thử / công cụ	QA	48000	exports, check_midi, audit	31,34,35,70,75	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+corpus53	tools/corpus53.py	Kiểm thử / công cụ	QA	theo nguồn		19	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+depth91	tools/depth91.py	Kiểm thử / công cụ	QA	theo nguồn		1	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+editor57	tools/editor57.py	Kiểm thử / công cụ	QA	theo nguồn	reading, measured	29,83	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+editor60	tools/editor60.py	Kiểm thử / công cụ	QA	16000	measure	41,44,56,60	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+fixtures53	tools/fixtures53.py	Kiểm thử / công cụ	QA	theo nguồn	controls	10,25,28,29,51,52	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+groove69	tools/groove69.py	Kiểm thử / công cụ	QA	theo nguồn	fetch	35	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listen10	tools/listen10.py	Kiểm thử / công cụ	QA	theo nguồn	references, measure	20,26,31,32,35,37,50	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listen57	tools/listen57.py	Kiểm thử / công cụ	QA	8000, 96000	windows, select, tally	25,44,63,151	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listening35	tools/listening35.py	Kiểm thử / công cụ	QA	theo nguồn	reference, make	51,89,91	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+listening_pack	tools/listening_pack.py	Kiểm thử / công cụ	QA	16000	compose, make, add	39,43,77,78	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+metadata69	tools/metadata69.py	Kiểm thử / công cụ	QA	theo nguồn	measure	19	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+panel57	tools/panel57.py	Kiểm thử / công cụ	QA	theo nguồn	material	19,87	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+peak_reference35	tools/peak_reference35.py	Kiểm thử / công cụ	QA	44100, 48000, 96000	probes	34	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+peft57	tools/peft57.py	Kiểm thử / công cụ	QA	theo nguồn	encode, roundtrip, sample, evaluate	55,224,240,288	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+pilot39	tools/pilot39.py	Kiểm thử / công cụ	QA	theo nguồn	summarize	73	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+research77	tools/research77.py	Kiểm thử / công cụ	QA	theo nguồn	scan	40	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+review61	tools/review61.py	Kiểm thử / công cụ	QA	theo nguồn	page	102,147,160	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe
+verify_fl57	tools/verify_fl57.py	Kiểm thử / công cụ	QA	8000	read_pcm, verify	1,18,19,39,40,42,44,46,47,56	Dữ liệu kiểm tra hoặc công cụ, không dùng làm mẫu nghe

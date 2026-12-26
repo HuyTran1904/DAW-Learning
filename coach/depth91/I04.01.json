@@ -1,0 +1,122 @@
+{
+  "id": "I04.01",
+  "problem": "Người hát muốn nghe chút vang nhưng bạn cần tệp khô để ghép sau. Bấm nghe lại trong chính kênh thu vẫn thấy vang, liệu nó đã nằm trong tệp chưa?",
+  "input": "Bản sao project, nguồn giọng được đồng ý thu và dùng tại máy, tai nghe, mic và đầu vào hợp lệ. Thu âm ngoài trên FL Studio Windows theo hướng dẫn hiện hành cần Producer Edition trở lên và thiết bị ASIO đã cấu hình.",
+  "alternative": "Thiếu mic, edition hoặc đầu vào, dùng WAV có quyền chỉnh. Phát bản gốc trên một đường không hiệu ứng rồi trên đường có vang, lập sơ đồ vị trí lấy tín hiệu. Ghi chưa thử ghi âm ngoài, không mua plugin.",
+  "minutes": [
+    6,
+    17,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.09",
+      "why": "Mở tệp ngoài chuỗi xử lý cũ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P07.09",
+      "why": "Truy đúng mã tệp và bản dự án.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hạ fader của kênh nghe có luôn cứu được tiếng mic đã vỡ trong tệp ghi trực tiếp không?",
+  "explain": "Không. Nếu lấy tín hiệu ngoài trước xử lý của Mixer, fader chỉ đổi điều nghe sau đó. Cần kiểm mức từ đầu vào và thu thử lại.",
+  "principles": [
+    "Đường ghi là nơi tín hiệu được lấy để lưu, đường nghe kiểm là những gì đến tai khi làm việc. Recording Pickup là điểm lấy để ghi. EXT lấy đầu vào ngoài, MIX có thêm tín hiệu nội bộ đi tới kênh, FX lấy sau chuỗi hiệu ứng của kênh. Kiểm tên và chức năng trên bản cài.",
+    "Khô ở đây nghĩa là chưa qua hiệu ứng thêm trong FL. Phòng, xử lý trên giao diện thu hoặc thiết bị đã có thể nằm trong âm đầu vào. Clip thu phát lại qua kênh có vang vẫn nghe ướt dù tệp lưu khô."
+  ],
+  "example": "Một câu vừa thu có đuôi lặp. Giả thuyết là clip quay về kênh nghe có hiệu ứng. Mở đúng WAV ở project kiểm trống. Nếu đuôi lặp mất, giữ bản gốc và sửa đường nghe. Nếu còn, kiểm điểm ghi và tín hiệu trước FL.",
+  "exception": "Một hiệu ứng là phần trình diễn có thể cần lưu riêng. Khi đó giữ bản có chủ ý, ghi rõ cách lấy tín hiệu và vẫn giữ một đường khô riêng nếu nguồn cho phép.",
+  "steps": [
+    {
+      "action": "Ghi sự đồng ý và phạm vi dùng. Trong bản sao kiểm thiết bị đang chọn ở cài đặt âm thanh, hạ mức nghe trước khi nối, dùng tai nghe và chọn một kênh Mixer trống cho giọng, tránh Master.",
+      "check": "Khi thử nói nhẹ, chỉ đầu vào giọng mong muốn có tín hiệu thu. Biết đang nghe trực tiếp qua thiết bị hay qua FL.",
+      "undo": "Nếu có hú, ngắt đường nghe mic ra loa và dừng thử. Nếu thiếu đầu vào hợp lệ, chuyển sang bài WAV, không đổi driver."
+    },
+    {
+      "action": "Ở Input chọn đúng cổng, kiểm điểm Recording Pickup của kênh là EXT cho lượt khô. Kiểm trạng thái sẵn ghi của riêng kênh này. Để nền trên kênh riêng, thử hiệu ứng ở phần nghe qua FL nếu dùng.",
+      "check": "Đọc câu có mức mạnh dự kiến mà đầu vào không báo quá tải, tai nghe đủ rõ và không có hai tiếng trễ nhau.",
+      "undo": "Nếu đầu vào quá mức, giảm gain tại nơi thu rồi thử lại. Nếu nghe đôi, chỉ dùng một đường nghe kiểm."
+    },
+    {
+      "action": "Ghi thử một câu đã được phép bằng chức năng thu âm vào Playlist. Dừng, bỏ trạng thái sẵn ghi và xác định đúng WAV mới. Lưu project trước khi chuyển sang phiên kiểm trống.",
+      "check": "Mở tệp trên insert và Master không thêm hiệu ứng, kiểm tiếng nền, đầu, chỗ mạnh và phần tàn.",
+      "undo": "Nếu chỉ tệp mở trong dự án cũ có vang, kiểm đường phát lại. Nếu tệp sạch vẫn lẫn nền, rà tín hiệu đầu vào hoặc rò tai nghe."
+    },
+    {
+      "action": "Ghi sơ đồ nguồn tới điểm ghi và nguồn tới tai, trả thiết lập nghe về trạng thái an toàn đã ghi và giữ tệp thử riêng.",
+      "check": "Có thể chỉ ra điều gì được phép đổi cho người hát mà không làm đổi tệp đã thu.",
+      "undo": "Nếu chưa có mic, thay phép ghi bằng so WAV gốc trên hai đường. Ghi rõ nhánh mô phỏng."
+    }
+  ],
+  "checkpoint": "Khi tắt vang trên đường nghe, tệp đã ghi có đổi không? Hãy kiểm chính tệp trên đường sạch trước khi nói hiệu ứng đã in.",
+  "compare": "So cùng một WAV qua đường sạch và đường nghe có xử lý ở mức gần nhau. Nếu nghi quá tải, kiểm đầu vào với lượt thu mới, không suy từ mức phát lại đã hạ.",
+  "vary": "Người hát cần nghe ít nền hơn trong khi mức thu giọng phải giữ. Chỉ thay đường nghe và xác minh bằng một lượt kiểm mới hoặc ghi giới hạn WAV.",
+  "problems": [
+    {
+      "sign": "Có hai giọng lệch nhau",
+      "test": "Kiểm đang nghe trực tiếp trên thiết bị lẫn qua FL hay clip cũ còn phát.",
+      "remedy": "Bỏ từng đường nghe dư trong bản thử, kiểm lại chỉ còn một giọng rồi mới thu."
+    },
+    {
+      "sign": "Tệp nghe có nhạc nền",
+      "test": "Mở WAV trong phiên trống, kiểm điểm EXT và có đầu vào thu lại âm máy hay rò tai nghe không.",
+      "remedy": "Chọn đúng đầu vào mic, giảm nền nghe, thử lại một câu rồi kiểm tệp mới."
+    },
+    {
+      "sign": "Không nghe khác khi tắt vang",
+      "test": "Dùng chính WAV thử với đuôi dễ nghe, kiểm kênh đang phát lại có đúng đường hiệu ứng không.",
+      "remedy": "Nếu nghe trực tiếp ngoài FL, tách thử bằng WAV trong Mixer. Không ghi đã kiểm đường mic từ lượt phát này."
+    },
+    {
+      "sign": "Giọng vỡ khi fader đã thấp",
+      "test": "Nghe WAV sạch ở mức nhỏ, xem đầu vào khi nói đoạn mạnh.",
+      "remedy": "Giảm gain trước điểm ghi cho lượt sau, lưu riêng bản lỗi để đối chiếu khi được phép."
+    }
+  ],
+  "hints": [
+    "Điểm tách giữa đường ghi và đường nghe ở đâu?",
+    "Mở cùng một tệp qua hai đường, chỉ một đường có xử lý.",
+    "Bắt đầu với kênh thu trống và đúng EXT nếu có đầu vào ngoài, sau đó kiểm WAV bằng phiên không hiệu ứng."
+  ],
+  "assignment": "Chứng minh phần nào được lưu và phần nào chỉ thuộc đường nghe. Kiểm một câu ngắn có quyền dùng, mở lại tệp trên đường sạch và ghi giới hạn nếu dùng WAV thay mic.",
+  "output": "Giữ tệp thử tại máy theo quyền đã thống nhất. Trong sổ chỉ ghi mã, sơ đồ đường ghi, đường nghe và kết quả, không cần đính giọng.",
+  "evidence": [
+    "Phạm vi dùng, nguồn thật hoặc WAV và điểm lấy tín hiệu",
+    "Đường nghe, kết quả mở sạch và điều chưa kiểm"
+  ],
+  "marker": "Mốc nghe · chỗ mạnh và đuôi khi mở ngoài kênh thu",
+  "media": "optional",
+  "required": [],
+  "limit": "Sổ không nhìn thấy thiết bị, sự đồng ý hay trạng thái Mixer. Bản khô trong FL vẫn có thể chứa âm phòng và xử lý phần cứng.",
+  "recheck": "Tìm lại tệp theo mã, nghe ở đường sạch trước rồi mới thêm đường nghe kiểm, xác nhận chỉ một đường giọng cần thiết đang mở.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách hai đường",
+      "levels": [
+        "Dựa tiếng tai nghe",
+        "Chỉ được đầu vào",
+        "Vẽ được đường ghi, nghe và kiểm tệp thật hoặc nguồn WAV",
+        "Thay mức nền nghe mà vẫn kiểm được tín hiệu nguồn"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Khoanh chỗ lẫn",
+      "levels": [
+        "Hạ mọi fader",
+        "Nhận ra vang hoặc tiếng đôi",
+        "Phân biệt phát lại với tín hiệu trong tệp",
+        "Kiểm được nguyên nhân khác ngoài Mixer hoặc ghi phần chưa xác minh"
+      ]
+    }
+  ],
+  "recall": "Trong bản sao khác, thay mức nền cho người nghe mà giữ nguyên nguồn. Đối chiếu đường sạch và ghi rõ dùng WAV hay có lượt thu ngoài.",
+  "week": "Chuẩn bị phiên cần giữ bản khô và một bản nghe có hiệu ứng rõ. Ghi sơ đồ, xác định đúng hai mục đích khi mở lại và giới hạn của cấu hình hiện có.",
+  "onward": "Chỉ sau khi nhận diện được tệp khô mới thử ảnh hưởng vị trí mic trong I04.02.",
+  "source": "Image-Line, Audio Recording, phần điều kiện thu ngoài và Recording Pickup. Đối chiếu bản hướng dẫn ngày 25/12/2026, kiểm lại edition tại máy.",
+  "review": "Nghe ướt không chứng minh hiệu ứng đã in. Chỉ xác nhận thu ngoài khi có thiết bị và tệp ghi thực.",
+  "version": 91
+}

@@ -1,0 +1,109 @@
+{
+  "id": "F05.02",
+  "problem": "Đã hạ Master mà một chữ vẫn rè. Hãy tìm điểm đầu tiên có dấu hiệu quá tải và phân biệt giảm mức với sửa được phần âm bị mất.",
+  "input": "Dự án có sẵn đoạn mạnh và đoạn nhẹ hơn, đường phát đã biết. Lưu bản riêng, bắt đầu với mức nghe thấp. Không tạo méo để thử.",
+  "alternative": "Với WAV sạch, thực hành đọc dự phòng và kiểm bản xuất. Nếu không có điểm nghi quá tải, ghi chưa quan sát thấy thay vì cố làm tín hiệu vỡ.",
+  "minutes": [
+    6,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.01",
+      "why": "Chỉ điểm trước và sau xử lý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Xuất vùng thử rồi mở đúng tệp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nút giảm mức đặt sau khâu đã cắt mất đỉnh sẽ làm tiếng nhỏ hơn hay vẽ lại được phần đỉnh cũ?",
+  "explain": "Clipping là khi biên độ bị cắt vì vượt khả năng biểu diễn hoặc xử lý ở một khâu. Hạ mức sau đó chỉ giảm tiếng đã bị biến đổi. Cần kiểm tín hiệu đi vào khâu ấy.",
+  "principles": [
+    "dBFS biểu thị mức so với toàn thang số. Với đỉnh mẫu ở −6 dBFS, khoảng tới 0 dBFS là 6 dB. Headroom là phần dự phòng so với mốc đã chọn, không phải mục tiêu âm lượng bắt buộc.",
+    "Một vạch cảnh báo ở đường tính toán nội bộ chưa tự chứng minh âm bị cắt. Hiệu ứng có thể méo trước đầu ra. Bản xuất PCM số nguyên có trần hữu hạn, nên kiểm cả tổng và chính tệp giao."
+  ],
+  "example": "Nguồn riêng sạch. Qua một hiệu ứng âm bắt đầu gắt, hạ fader phía sau chỉ làm nhỏ. Trên bản thử giảm mức trước hiệu ứng, cân lại mức nghe để so. Nếu chỗ gắt giảm và đoạn nhẹ còn ổn, giữ thay đổi và kiểm WAV.",
+  "exception": "Tiếng xước có thể thuộc chất tiếng ban đầu hoặc do đứt quãng khi phát. Đỉnh dưới trần vẫn có thể chứa méo từ trước. Đừng chẩn đoán bằng riêng màu cột mức.",
+  "steps": [
+    {
+      "action": "Trong Mixer phát cùng đoạn mạnh. Ghi mức đỉnh ở nơi đọc được từ kênh nguồn, nhóm và Master. So thêm đoạn nhẹ. Bỏ qua lần lượt từng khâu nghi ngờ trên bản sao ở mức nghe thấp.",
+      "check": "Khoanh chặng đầu xuất hiện thay đổi. Nơi thiếu đồng hồ đo ghi là chưa đo, không đoán số.",
+      "undo": "Nếu chỉ tổng bị cảnh báo khi ghép, nghe từng lớp rồi ghép lại để phân biệt cộng mức với lỗi riêng."
+    },
+    {
+      "action": "Hạ nhẹ trước chặng nghi vấn, so với chỉ hạ sau chặng ở mức nghe gần nhau. Xuất WAV tên mới rồi phát qua đường sạch.",
+      "check": "Kiểm đỉnh tổng, chỗ rè cũ và đoạn nhẹ trong tệp. Ghi trường hợp chưa có lợi.",
+      "undo": "Nếu nguồn đã méo, trả nhánh thử và tìm bản thu sạch hơn. Đừng tăng tín hiệu để ép lỗi xuất hiện."
+    }
+  ],
+  "checkpoint": "Lúc nào tiếng chỉ nhỏ đi, lúc nào tính chất chỗ gắt thay đổi? Chỉ rõ vị trí đồng hồ so với hiệu ứng.",
+  "compare": "Dùng cùng đoạn và cấu hình xuất. So gốc với bản sửa ở mức nghe gần nhau, giữ khi còn dự phòng và không mất lực tại đoạn tốt.",
+  "vary": "Tìm đoạn nhiều lớp vào cùng lúc. Ước lượng dự phòng từng đường và tổng bằng số đọc, nghe lại cả đoạn thưa sau khi chỉnh.",
+  "problems": [
+    {
+      "sign": "Tệp nhỏ hơn vẫn rè",
+      "test": "Nghe tệp nguồn qua đường sạch, so trước và sau xử lý nghi ngờ.",
+      "remedy": "Nếu đã rè ở nguồn, quay lại bản sạch nếu có. Hạ Master không phục hồi phần đã mất."
+    },
+    {
+      "sign": "Từng kênh ổn mà tổng cảnh báo",
+      "test": "Xem đỉnh khi ghép nhóm tại đúng mốc, kiểm có đường trực tiếp dư.",
+      "remedy": "Hạ mức đưa vào tổng ở những lớp liên quan, kiểm dự phòng và cân bằng lại. Không dựng thêm đường song song."
+    },
+    {
+      "sign": "Chỉ nghe lỗi lúc chạy dự án",
+      "test": "Mở WAV vừa xuất trong dự án sạch, đối chiếu cùng vị trí vài lần.",
+      "remedy": "Nếu không tái hiện, ghi giới hạn phát lại và kiểm riêng đường nghe, chưa kết luận tệp cắt đỉnh."
+    }
+  ],
+  "hints": [
+    "Khâu đầu tiên bạn chắc còn sạch là đâu?",
+    "Nghe cùng mốc khi bỏ qua một khâu, giữ mức nghe tương đương.",
+    "So giảm ngay trước khâu nghi ngờ với giảm sau nó, xuất bản kiểm riêng rồi mở lại."
+  ],
+  "assignment": "Trên dự án của bạn, lập bản đồ dự phòng ở một đoạn mạnh. Thử giảm ở hai vị trí, xác định chặng đáng can thiệp hoặc bảo vệ quyết định chưa sửa, rồi kiểm WAV.",
+  "output": "Một WAV đã mở lại cùng ghi chép hai điểm đo, vị trí thay đổi và giới hạn kết luận.",
+  "evidence": [
+    "Điểm đo, mức đỉnh và dự phòng ở đoạn mạnh",
+    "Kết quả giảm trước, giảm sau và kiểm đoạn nhẹ trong tệp"
+  ],
+  "marker": "Mốc nghe · đỉnh cần kiểm trong WAV",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "Đỉnh mẫu của tệp không cho biết đỉnh giữa mẫu hoặc khâu đã cắt từ trước. Không có chỉ báo riêng thì ghi chưa xác định nguyên nhân.",
+  "recheck": "Mở tệp ở đường phát sạch, so đoạn mạnh và nhẹ với dự án ở mức gần nhau.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đọc dự phòng",
+      "levels": [
+        "Coi mọi vạch đỏ là méo đã lưu",
+        "Chỉ đỉnh một điểm",
+        "Tính khoảng tới trần và chỉ vị trí đo",
+        "Giải thích trường hợp tổng cao dù từng lớp còn dư"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Can thiệp đúng chặng",
+      "levels": [
+        "Hạ tổng rồi kết luận",
+        "Tìm đoạn nghi ngờ",
+        "So trước sau khâu và nghe lại tệp",
+        "Tách lỗi nguồn, lỗi cộng mức và lỗi chỉ khi phát"
+      ]
+    }
+  ],
+  "recall": "Tìm đoạn có đỉnh tổng cao hơn lúc nghe riêng. Ghi dự phòng và kiểm xem chỉ một nguồn hay nhiều nguồn cùng gây đỉnh, xuất đoạn để đối chiếu.",
+  "week": "Dùng một bản thu khác, kiểm từ nguồn tới WAV. Nếu gặp tiếng gắt dù còn dự phòng, thử bác bỏ giả thuyết quá tải tại đầu ra.",
+  "onward": "Khi cần kiểm tổng của riêng hai lớp, học cách gom chúng qua một đường nhóm ở F05.03.",
+  "source": "Image-Line Mixer và Levels, Mixing & Clipping. Đối chiếu số đọc từng chặng với tệp xuất.",
+  "review": "Đỉnh nội bộ và méo đã ghi khác nhau. So giảm trước sau khâu rồi quyết định giữ bản sạch hay quay lại nguồn.",
+  "version": 91
+}

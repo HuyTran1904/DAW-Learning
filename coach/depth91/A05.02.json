@@ -1,0 +1,122 @@
+{
+  "id": "A05.02",
+  "problem": "Bản ghép sạch hơn nhưng câu hát như đổi người kể ở giữa. Phần nào cần trả lại dù nó chưa đều?",
+  "input": "Hai lượt cùng một câu tiếng Việt có quyền chỉnh sửa. Ghi chú một nét muốn giữ và một lỗi nghe lặp lại được ở vị trí khác.",
+  "alternative": "Dùng câu nói tự thu để kiểm đường kể và ghép. Nếu chỉ có một lượt, so hai phạm vi sửa trên bản sao và ghi chưa thử chọn giữa các take. Nhạc cụ chỉ kiểm đường nét.",
+  "minutes": [
+    6,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I04.04",
+      "why": "Chọn theo diễn biến cảm xúc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.05",
+      "why": "Nối take sạch.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A05.01",
+      "why": "Xác định ý định và từ khóa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ nghe phần trước và sau chỗ sửa, bạn có còn tin đó là một ý đang tiếp diễn?",
+  "explain": "Comping là ghép các phần từ nhiều lượt thành một lượt nghe liền. Chọn theo cung cảm xúc nghĩa là nghe cả chỗ lấy đà và nơi ý hạ xuống trước khi chọn mảnh đẹp nhất.",
+  "principles": [
+    "Thanh điệu góp phần phân biệt từ tiếng Việt. Ngữ điệu còn thể hiện cách câu hỏi, nhấn hay khép ý diễn ra. Khi đặt trong nhạc, nghe cả quan hệ cao độ giữa các âm tiết kề nhau và cách phát âm riêng của người hát.",
+    "Một nét luyến có thể nối hai chữ hoặc tạo sự do dự. Sửa cho phẳng từng nốt có thể đổi cách nhận chữ. Đọc lại theo giọng của người diễn, không ép mọi vùng giọng theo cùng một đường cao độ."
+  ],
+  "example": "Take đầu có hơi ngập ngừng đúng ý nhưng cuối bị va tiếng. Take sau rõ toàn câu mà thái độ dứt khoát. Thử thay chỉ phần va và giữ tiếng lấy hơi ban đầu. Nếu chỗ ghép đổi cách hiểu từ cuối, mở vùng thay tới một đơn vị lời trọn hơn.",
+  "exception": "Một lỗi cục bộ đôi khi cần thay cả cụm vì không có mép nào giữ nguyên cách phát âm. Giữ một hơi bằng mọi giá có thể khiến câu gãy hơn.",
+  "steps": [
+    {
+      "action": "Nghe từng lượt dưới cùng nền, không nhìn lời. Ghi cụm nghe ra, hướng lên xuống qua hai tiếng cạnh từ khóa, nơi thay đổi thái độ và dấu cần giữ.",
+      "check": "Tách được lỗi kỹ thuật khỏi lựa chọn diễn.",
+      "undo": "Nếu chưa chắc chữ, nghe trần rồi đối chiếu bản lời của chính mình, ghi chỗ còn hai cách hiểu."
+    },
+    {
+      "action": "Trên Playlist lưu gốc. Tạo A thay trọn cụm, B thay cục bộ. Giữ khoảng lấy đà, kiểm hơi có bị lặp và làm mờ mép nếu cần.",
+      "check": "Hai phương án đều xử lý cùng vấn đề và không có cú tách lộ rõ.",
+      "undo": "Nếu lộ đổi màu phòng, thử chọn biên tự nhiên khác hoặc dùng trọn take nhất quán."
+    },
+    {
+      "action": "Nghe hai phía mối ghép trước khi nghe riêng từ khóa. Thử mono ở đoạn đông, so với cách người diễn nói câu đó.",
+      "check": "Nhận ra nghĩa, nét luyến và hướng kể còn hay mất.",
+      "undo": "Nếu chữ đã sai ngay ở gốc, tìm take khác được phép dùng thay vì cố kéo cao độ theo hình."
+    }
+  ],
+  "checkpoint": "Giữ được cao độ giữa nốt có bảo đảm đường từ âm tiết trước sang sau vẫn nghe tự nhiên không?",
+  "compare": "Cân mức A/B, nghe cả câu không đọc chữ rồi soi mép. Chọn cách sửa nhỏ hơn nếu cả hai giải quyết được lỗi và giữ cùng ý. Giữ nguyên nếu chưa có mối ghép đáng tin.",
+  "vary": "Thay ưu tiên từ giữ nét do dự sang nói rõ một quyết định. Xem biên ghép còn thích hợp không.",
+  "problems": [
+    {
+      "sign": "Nghe như có hai lần lấy hơi",
+      "test": "Solo qua mối nối và định vị đầu hơi ở từng take.",
+      "remedy": "Giữ hơi thuộc đường kể đã chọn, nghe lại cùng nhạc trước khi đóng mép."
+    },
+    {
+      "sign": "Chữ vẫn đủ phụ âm nhưng nghe đổi nghĩa",
+      "test": "So phần chuyển giữa các âm tiết với bản gốc rồi nghe lời nói.",
+      "remedy": "Trả phần dẫn hoặc thay cụm trọn vẹn, tránh chỉ sửa một cao độ đứng riêng."
+    },
+    {
+      "sign": "Từng từ tốt nhưng ý bị vụn",
+      "test": "Nghe xa từ trước câu và thử một lượt liền.",
+      "remedy": "Dùng lượt liền làm xương sống và chỉ ghép nơi thật cần."
+    }
+  ],
+  "hints": [
+    "Từ nào không thể nghe thành từ khác?",
+    "Nét diễn bắt đầu trước biên bạn cắt bao lâu?",
+    "Trả một phần lấy đà rồi nghe qua hai chữ bên cạnh."
+  ],
+  "assignment": "Bảo vệ một nét diễn trong khi sửa một lỗi khác. So thay hoặc sửa cả cụm với chỉ chạm vùng lỗi. Chỉ ra cách hiểu từ trước sau, mạch cảm xúc và điều không thể kiểm nếu thiếu take hay giọng thật.",
+  "output": "Nộp hai WAV cùng vùng, giữ lượt gốc, bảng biên và ghi chú nét không sửa.",
+  "evidence": [
+    "Ý chính, từ khóa và nét giữ",
+    "Take, vùng lỗi và biên hai phiên",
+    "Nhận chữ, đường kể và hơi trước sau",
+    "Đoạn đông, mono và giới hạn"
+  ],
+  "marker": "Mốc nghe · hai âm tiết hai phía mối sửa và điểm kết ý",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nghe quen lời dễ tự điền chữ. Đường cao độ hay một phương ngữ không đủ kết luận mọi người đều hiểu đúng.",
+  "recheck": "Sau khi nghỉ, nghe từng bản từ trước câu mà không nhìn chữ. Ghi điều nghe rồi mới xem lại bản gốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Giữ nghĩa và sắc thái",
+      "levels": [
+        "Chỉ xét độ đều",
+        "Nghe một nét ở bản trần",
+        "Đối chiếu từ, chuyển âm tiết và đường kể trong nền",
+        "Tìm được nơi sửa đúng nốt nhưng mất ý ở câu mới"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Chọn phạm vi biên tập",
+      "levels": [
+        "Ghép từng âm không có mốc",
+        "Thử sửa một vùng",
+        "So hai phạm vi, kiểm hơi, mép và đoạn dày",
+        "Đổi take hoặc giữ câu liền khi sửa nhỏ gây hại"
+      ]
+    }
+  ],
+  "recall": "Chọn một nét lấy đà trên câu khác. Nộp phiên sửa rộng và hẹp, kiểm mối nối cùng cách hiểu từ cuối.",
+  "week": "Từ hai lượt mới có thái độ khác nhau, so cách ghép tối thiểu với thay cả cụm. Nộp hai bản, ghi phần còn nghi khi không đọc lời.",
+  "onward": "A05.03 giữ nhiều lượt phát đồng thời thay vì nối chúng theo chiều thời gian.",
+  "source": "Take tự có và đối chiếu quan hệ thanh điệu với giai điệu theo Kirby và Ladd.",
+  "review": "Tách chất lượng đường kể khỏi độ sạch của biên ghép. Không chấm một cách phát âm vùng miền là sai chỉ vì khác thói quen.",
+  "version": 91
+}

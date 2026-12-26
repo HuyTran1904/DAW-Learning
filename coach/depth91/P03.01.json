@@ -1,0 +1,102 @@
+{
+  "id": "P03.01",
+  "problem": "Bạn nghe bass như tiếng đập nhưng không tìm được nốt của nó. Nên dò ngay lúc chạm hay đợi tới phần ngân?",
+  "input": "Một tiếng bass của bạn có đoạn ngân, một tiếng phím sáng dễ nhận cao độ. Giữ bản gốc ở quãng đang dùng.",
+  "alternative": "Dùng chuột trên Piano roll. Nếu loa bỏ mất vùng đáy, dò ở quãng cao hơn và ghi phần chưa kiểm trong quãng gốc.",
+  "minutes": [
+    4,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.08",
+      "why": "Dò lại nốt bằng tai.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Kiểm khoảng cách một quãng tám.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tiếng đập lúc đầu rơi nhanh về một cao độ khác, nhấn phím nào sẽ giúp kiểm phần nghe như nốt kéo dài?",
+  "explain": "Tìm đoạn còn giữ được một cao độ để ngân theo. Nếu không có phần ổn định, ghi chuyển động nghe được thay vì ép một nhãn cho cả tiếng.",
+  "principles": [
+    "Pitch là cao độ nghe được. Đầu tiếng có thể nhiều nhiễu hoặc lướt nhanh. Phần thân thường dễ ghép với phím hơn khi cao độ đã lắng.",
+    "Họa âm là các thành phần ở bội nguyên của tần số cơ bản. Chúng giúp nhận nốt trầm khi thành phần thấp nhất khó nghe, nhưng tai cũng có thể bám nhầm một họa âm."
+  ],
+  "example": "Bạn dò hai lần được hai tên. Lần đầu nghe sát cú đập, lần sau nghe đoạn giữa. Lặp lại từng phần và ngân theo, nếu đầu lướt còn giữa đứng yên thì ghi tên cho đoạn giữa cùng mốc, giữ mô tả riêng cho đầu.",
+  "exception": "Bass chủ ý lướt hết chiều dài có thể không có một điểm đứng đủ lâu. Theo hướng và điểm đến nếu nhận ra được.",
+  "steps": [
+    {
+      "action": "Trong Playlist tắt trống và nền, nghe một nốt dài. Chỉ lúc đầu gõ qua đi và vùng có thể ngân đều. Thử phím sáng xen kẽ ở mức nhỏ.",
+      "check": "Ghi ứng viên và vị trí nghe, không dựa vào tên mẫu.",
+      "undo": "Nếu nghe theo kick, tắt đúng hàng kick và cả đường gửi liên quan."
+    },
+    {
+      "action": "Trong bản sao Piano roll nâng riêng sự kiện đang dò 12 bán âm nếu nguồn theo phím. So lại bằng tiếng phím rồi hoàn tác.",
+      "check": "Tên dự đoán còn khớp ở hai quãng và trong nền ban đầu.",
+      "undo": "Nếu mẫu không đổi cao độ theo phím, đổi quãng của tiếng dò thay thế. Không coi vị trí MIDI là kết quả tai."
+    }
+  ],
+  "checkpoint": "Dời mốc nghe về đầu. Nốt vẫn khớp hay chỉ có hướng trượt đi qua?",
+  "compare": "Nghe lần lượt thay vì để tiếng dò che bass. Kiểm ứng viên bên cạnh và ứng viên khác quãng, ghi mức chắc khi trở về quãng thấp.",
+  "vary": "Dò tiếng ngắn có đầu gõ mạnh. Xác định lúc dữ liệu chưa đủ để chọn một phím.",
+  "problems": [
+    {
+      "sign": "Cứ khớp ở hai quãng",
+      "test": "Nghe cặp phím cách nhau 12 bán âm, so phần trầm thực sự của tiếng gốc.",
+      "remedy": "Ghi riêng tên và quãng chưa chắc, kiểm bằng nguồn có cao độ chuẩn ở cùng vùng khi có."
+    },
+    {
+      "sign": "Nốt nào cũng chênh",
+      "test": "Kiểm phần đầu và phần tàn riêng. Xem nguồn có điều khiển trượt hoặc chỉnh cao độ không.",
+      "remedy": "Chọn cửa sổ ổn định hơn. Nếu vẫn lưng chừng, ghi giữa hai phím, chưa sửa cả câu."
+    }
+  ],
+  "hints": [
+    "Phần nào bạn ngân được mà không trượt?",
+    "So cùng một phím với đầu và thân ở hai lượt.",
+    "Tăng một quãng tám trên bản thử, dò phím rồi trả đúng 12 bán âm để kiểm."
+  ],
+  "assignment": "Chọn một tiếng bass chưa dò, tìm phím gần nhất cho đoạn bạn cho là có cao độ rõ. Thử bác bỏ bằng quãng khác và mô tả phần chưa kết luận.",
+  "output": "Ghi mã nguồn cá nhân, phím ứng viên, mốc nghe và độ chắc về tên lẫn quãng.",
+  "evidence": [
+    "Đoạn ổn định, hành vi đầu tiếng và phím đối chiếu",
+    "Kết quả khi đổi quãng và khi trả về nền"
+  ],
+  "marker": "Mốc nghe · phần thân dùng để dò bass",
+  "media": "optional",
+  "required": [],
+  "limit": "Một phím nghe gần chưa xác minh tần số tuyệt đối. Tai có thể nhận đúng tên nhưng sai quãng.",
+  "recheck": "Nghe từ điểm vào khác, dò khi che tên trên lưới rồi trả quãng và nền.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Chọn phần để dò",
+      "levels": [
+        "Bám tiếng đập",
+        "Nghe một ứng viên",
+        "Tách đầu, thân và thử loại phím cạnh",
+        "Nhận ra lúc không có điểm đứng"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Tách tên và quãng",
+      "levels": [
+        "Tin tên tệp",
+        "Ghi một phím",
+        "Đối chiếu hai quãng và ghi giới hạn",
+        "Phát hiện nguồn không theo phím"
+      ]
+    }
+  ],
+  "recall": "Dò một nốt bass ngắn hơn. Nêu chi tiết khiến bạn giảm hoặc tăng độ chắc so với lần đầu.",
+  "week": "Lấy hai âm sắc của riêng bạn, một có đầu lướt và một lên chậm. Chọn mốc dò riêng rồi kiểm vai của nốt trong nền thay đổi.",
+  "onward": "Dùng nốt đã dò để quyết định âm vực đọc được ở P03.02.",
+  "source": "So cao độ tương đối bằng đàn phím trên nguồn do học viên quản lý.",
+  "review": "Phím kích chưa bảo đảm cao độ nghe được. Dò thân rồi kiểm quãng và tự ghi mức chắc.",
+  "version": 91
+}

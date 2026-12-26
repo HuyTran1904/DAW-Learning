@@ -1,0 +1,97 @@
+{
+  "id": "P02.02",
+  "problem": "Thêm một cú nhẹ để nối nhịp nhưng người nghe lại gõ theo nó như nhấn chính. Khi nào cú phụ vừa đủ?",
+  "input": "Vòng có điểm tựa rõ từ P02.01. Dành một hàng hoặc một nốt riêng để thử.",
+  "alternative": "Gõ nhẹ bằng ngón tay trước, nhập bằng chuột. Nếu nguồn bỏ qua lực, thử tiếng ngắn ít sắc hơn.",
+  "minutes": [
+    4,
+    10,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "P02.01",
+      "why": "Kiểm trục bằng cách gõ bù.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cú phụ đã làm được việc nếu bạn khó gọi tên nó nhưng nhận ra lúc bỏ đi chưa?",
+  "explain": "Có thể. Điều cần kiểm là cảm giác nối thay đổi lặp lại được trong khi điểm mạnh không dời.",
+  "principles": [
+    "Ghost note ở đây là cú gõ nhẹ thật sự phát âm để nối chuyển động. Nó khác hình nốt mờ tham chiếu của kênh khác trong Piano roll.",
+    "Mức nhẹ phụ thuộc cú chính và khoảng trống quanh nó. Đầu sắc thu hút tai còn đuôi dài có thể lấn lần đánh kế dù tiếng nhỏ."
+  ],
+  "example": "Bạn nghe thêm một nhấn dù đã giảm lực. Tách cú phụ thấy đuôi chạm cú chính. Rút phần ngân rồi nghe cả vòng, nếu chân trở về trục nhưng tay còn cảm giác dẫn thì giữ bản ngắn.",
+  "exception": "Một cú phụ cố ý giành lượt ở đoạn đáp là nhấn mới. Gọi đúng vai thay vì ép nhỏ mọi tiếng chen giữa.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đặt một cú do bạn chọn trước mốc mạnh. Giữ nguyên các cú cũ, thử lực nhẹ hơn cú chính trên cùng nguồn.",
+      "check": "Khi gõ tay, ngón chính vẫn chạm cùng lúc.",
+      "undo": "Nếu nhấn cũ đã lùi, hoàn tác và kiểm bạn có dịch cả nhóm."
+    },
+    {
+      "action": "Nghe có, không, có bằng cách tắt riêng cú thử. Đảo lại trình tự khi ghép bass.",
+      "check": "Mô tả chỗ ngắt hoặc liền ở mỗi lần rút cú.",
+      "undo": "Nếu tắt cả hàng làm mất trục, dùng hai Pattern chỉ khác một sự kiện."
+    }
+  ],
+  "checkpoint": "Khi bỏ cú đó, tai thiếu đường dẫn hay thiếu chính phách?",
+  "compare": "So trên cả đoạn với cùng âm lượng. Giữ mức thấp nhất còn tạo khác biệt nhận lại được mà không dời nhấn.",
+  "vary": "Cho cú nhẹ rơi sau mốc, kiểm nó kéo tai sang nhấn kế hay làm đuôi mốc cũ dài hơn.",
+  "problems": [
+    {
+      "sign": "Cú ma thành điểm nhấn",
+      "test": "Nghe riêng đầu và phần còn vang khi cú chính vào.",
+      "remedy": "Thử một nguồn mềm hoặc ngắn hơn ở cùng vị trí, kiểm lại trong nhóm."
+    },
+    {
+      "sign": "Không nhận ra lúc bỏ",
+      "test": "Đổi thứ tự, gõ theo tay khi có và không có bass.",
+      "remedy": "Nếu chỉ phát hiện khi solo, thử chỗ trống hơn. Bỏ cú nếu không có ích khi ghép."
+    }
+  ],
+  "hints": [
+    "Khi bỏ cú phụ bạn còn gõ được điểm mạnh không?",
+    "Giữ ảnh nốt ngoài tầm nhìn trong lượt có và không.",
+    "Tắt duy nhất sự kiện phụ giữa hai lượt có nó rồi so nhịp tay."
+  ],
+  "assignment": "Chọn một khe trong vòng riêng, thử một cú ma và quyết định có giữ sau khi nghe rút rồi trả nó trong cả nền.",
+  "output": "Bản có và không có cú nhẹ cùng kết quả của ba lượt nghe.",
+  "evidence": [
+    "Vị trí cú ma so với nhấn và điều nghe qua ba lượt",
+    "Trục còn giữ hay bị kéo, quyết định khi có bass"
+  ],
+  "marker": "Mốc nghe · khe sát điểm mạnh",
+  "media": "optional",
+  "required": [],
+  "limit": "Việc nhìn thấy một nốt không chứng minh nó nghe ra trong bản phối. Lượt biết trước thứ tự có thể gây thiên lệch.",
+  "recheck": "Bắt đầu bằng bản không cú phụ, kiểm lần trở lại của nhấn chính.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe phần nối",
+      "levels": [
+        "Đếm nốt trên hình",
+        "Nghe riêng cú nhẹ",
+        "Chỉ được tác dụng khi rút rồi trả trong nền",
+        "Nhận ra trường hợp không cần cú nối"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giữ vai phụ",
+      "levels": [
+        "Tạo thêm nhấn",
+        "Giảm lực",
+        "Kiểm đầu hoặc đuôi khiến cú lấn",
+        "Xử lý được nguồn không nhạy lực"
+      ]
+    }
+  ],
+  "recall": "Đặt cú nối sau nhấn trên tiếng khác. Kiểm bằng thứ tự ngược và nêu phần mà tai còn chờ.",
+  "week": "Ở một đoạn thưa và một đoạn dày trong demo, thử cùng cách nối. Bảo vệ quyết định giữ ở một chỗ và bỏ ở chỗ kia nếu cần.",
+  "onward": "Giữ vị trí cú chính để so cách chia dài ngắn ở P02.03.",
+  "source": "Nghe loại trừ từng sự kiện trên phần gõ do học viên nhập.",
+  "review": "Cú nhỏ có thể thành nhấn vì đầu hoặc đuôi. Rút và trả đúng một sự kiện trước khi chọn.",
+  "version": 91
+}

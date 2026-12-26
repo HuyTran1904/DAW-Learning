@@ -1,0 +1,145 @@
+{
+  "id": "F03.10",
+  "problem": "Bạn có một vòng hòa âm chạy được, nhưng nghe lần hai không biết đâu là câu trả lời. Làm sao kể một ý có hồi đáp mà không cần chồng thêm nhạc cụ?",
+  "input": "Một dự án trống trong FL Studio, tiếng bạn được dùng, nơi lưu hai cách xếp đệm và bản WAV của vòng đã chọn.",
+  "alternative": "Không cần bàn phím hay micro. Nhập bằng chuột, chỉ hướng bè trên bằng tay. Chưa có thiết bị nghe thì lưu nháp và kiểm cách xếp, để quyết định nghe tới khi phát được.",
+  "minutes": [
+    6,
+    20,
+    17
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.03",
+      "why": "Giữ hoặc di chuyển một bè có chủ ý.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.06",
+      "why": "Chọn dấu giúp nhận ra ý trở lại.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.08",
+      "why": "Xác định mục đích của điểm kết.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.09",
+      "why": "Xuất và nghe lại đúng đoạn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi tắt bass, dấu hiệu nào sẽ giúp bạn nhận ra vế đáp? Nếu chỉ còn nền, bạn muốn nó báo điểm dừng hay kéo về đầu?",
+  "explain": "Một vòng phải kể được hai việc. Người nghe nhận ra họ hàng giữa hai vế trong một lượt và còn hiểu vì sao lần sau quay lại. Cách xếp đệm có thể hỗ trợ hoặc tranh mất dấu hiệu bạn chọn.",
+  "principles": [
+    "Tách ba đường để tự nghe. Giai điệu mang dấu nhận diện, bè trên của đệm có hướng đi riêng, bass định đáy. Đường nào dẫn tai có thể đổi theo thời điểm, nên cần chỉ rõ đang theo đường nào.",
+    "So hai cách xếp cùng tên hợp âm dưới cùng câu nhạc để nghe tác dụng của khoảng cách và hướng bè. Kiểm nơi hỏi chuyển sang đáp riêng với nơi đáp quay về đầu. Một chỗ nối làm tốt chưa bảo đảm chỗ kia cũng ổn."
+  ],
+  "example": "Bạn nhận ra lượt đáp khi hát một mình. Vào đủ nền, bè trên của đệm cũng nhảy đúng chỗ ấy nên bạn hát nhầm theo nó. Một cách xếp khác giữ bè ấy đứng yên, làm lượt đáp dễ nhận hơn nhưng chỗ quay vòng bớt bật. Thử cả vòng trước khi chọn.",
+  "exception": "Đôi khi chính bass nhận vai trả lời. Nếu tắt nó làm mất câu đáp như dự kiến, hãy chứng minh vai trò bằng lúc bật lại rồi kiểm giai điệu còn chừa chỗ.",
+  "steps": [
+    {
+      "action": "Viết bằng lời ý định cho lúc đáp và lúc quay lại. Trong dự án mới tự dựng hai vế có một dấu chung và một khác biệt. Che hình, gõ hoặc hát lại hai vế.",
+      "check": "Ra dấu lúc nhận câu đáp và lúc vòng trở lại, kể tên điều giúp bạn nhận ra.",
+      "undo": "Nếu chỉ đếm được số ô, bỏ bớt một thay đổi trong đáp rồi thử từ giữa câu."
+    },
+    {
+      "action": "Tạo nền và bass của bạn. Lưu A và B với hai cách xếp phần đệm, giữ các tên nốt, bass và câu chính. Nghe riêng và chỉ hướng bè cao nhất của đệm, rồi thử bật đủ.",
+      "check": "Chỉ ra mốc câu chính dễ theo hơn hoặc bị lẫn, kiểm có phải do bass bằng cách tắt nó.",
+      "undo": "Nếu hai bản khác cả nhạc cụ hoặc nhịp, quay lại A và chỉ đổi khoảng đặt của bè đệm."
+    },
+    {
+      "action": "Nghe từ giữa qua đầu vòng, chọn bản rồi xuất WAV đúng vùng ở chế độ Song. Mở lại tệp và nghe từ đầu, kiểm thêm khi lặp.",
+      "check": "Ghi hai mốc trong tệp và một đánh đổi giữa hai bản. Xác nhận đầu và đuôi không bị cắt ngoài ý muốn.",
+      "undo": "Nếu chỉ dự án liền còn tệp hụt, kiểm vùng xuất và đuôi ở Z02.09 trước khi sửa câu."
+    }
+  ],
+  "checkpoint": "Khi không có bass, bạn còn chỉ đúng hướng bè trên không? Khi trả bass, cảm giác ở điểm kết thay đổi thế nào so với dự định?",
+  "compare": "Cân mức A và B, nghe theo cả hai thứ tự từ cùng mốc. Dừng khi đã thử cả hai chỗ nối và giải thích được vì sao chấp nhận một điểm yếu của bản giữ.",
+  "vary": "Đổi vai đáp giữa bass và đường cao trong một phiên bản khác, giữ một dấu nhận diện. Kiểm bằng cách tắt riêng từng vai.",
+  "problems": [
+    {
+      "sign": "Không nghe lượt đáp",
+      "test": "Gõ phần chung khi tắt đệm. Nếu vẫn nhận ra, ghép lại riêng bè cao của đệm.",
+      "remedy": "Giảm cạnh tranh ở đúng điểm đáp bằng đổi cách xếp. Nếu gõ đã mất dấu, trả một điểm nhấn chung trước."
+    },
+    {
+      "sign": "Kết nghe ổn nhưng vòng quay lại giật",
+      "test": "Phát từ giữa đáp qua đầu hỏi, nghe riêng bass rồi riêng đường cao. So với phát không lặp.",
+      "remedy": "Sửa đúng bước nhảy hoặc khe ngoài ý định ở một bè. Kiểm lại chỗ đáp không bị yếu đi."
+    },
+    {
+      "sign": "Tệp xuất không giống vòng đã chọn",
+      "test": "So tên phiên bản, độ dài và hai mốc trong WAV với Playlist. Kiểm có phát cả hai phương án chồng nhau.",
+      "remedy": "Tắt bản loại, chọn lại vùng và xuất tên khác. Mở đúng bản mới trước khi nộp."
+    }
+  ],
+  "hints": [
+    "Nếu chỉ giữ một dấu để nhận ra câu hỏi trong câu đáp, bạn chọn gì?",
+    "Hát hoặc chỉ bè cao của từng nền, nghe lại câu chính với bass tắt.",
+    "Giữ nguyên hai vế và bass, đổi vị trí một bè đệm đang tranh câu đáp. Thử từ giữa qua đầu vòng trước khi xuất."
+  ],
+  "assignment": "Từ dự án trống, tự làm vòng thứ ba có hai vế liên quan và một đáp khác đi. So hai cách xếp hòa âm dưới cùng câu, chọn theo ý định và xuất vòng nghe được qua cả hai chỗ nối.",
+  "output": "Một WAV của vòng đã chọn, hai cách xếp lưu trong dự án, mốc hỏi sang đáp và đáp về đầu cùng lời tự nhận xét.",
+  "evidence": [
+    "Dấu chung, điểm đổi và hai mốc trong vòng",
+    "Hướng bè trên của đệm A và B khi tắt bass",
+    "Tác dụng khi trả bass và điều chấp nhận mất ở bản chọn"
+  ],
+  "marker": "Mốc nghe · vào đáp và trở lại đầu trong WAV",
+  "media": "single",
+  "required": [
+    "A"
+  ],
+  "limit": "WAV cho kiểm thời gian và nghe lại. Ứng dụng không xác định hộ ý định, tên hợp âm hay tác giả. Hãy giữ cả hai dự án để tự đối chứng.",
+  "recheck": "Mở lại đúng tệp, nghe qua biên vòng rồi đối chiếu đường trên và hai mốc với dự án đã lưu.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo đường trên",
+      "levels": [
+        "Chưa tách được đường",
+        "Chỉ được khi nhìn",
+        "Hát hoặc chỉ cả A và B rồi kiểm trên lưới",
+        "Tìm được chỗ tai đổi đường khi bass trở lại"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ cách xếp",
+      "levels": [
+        "Chọn bản lớn hơn",
+        "Nêu một khác biệt",
+        "Dẫn hai mốc và nêu đánh đổi theo ý định",
+        "Chọn lại có lý khi bass nhận vai đáp"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Kiểm biên vòng",
+      "levels": [
+        "Chỉ nghe đoạn giữa",
+        "Phát lại từ đầu",
+        "Tìm lỗi ở đúng bè hoặc vùng xuất và đối chiếu WAV",
+        "Sửa biên mới mà vẫn giữ chỗ trao lượt"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Tự xây lời đáp",
+      "levels": [
+        "Chưa tạo vế thứ hai",
+        "Lặp y nguyên",
+        "Tự tạo dấu chung và khác biệt nghe được",
+        "Chuyển vai đáp sang bè khác vẫn nhận được ý"
+      ]
+    }
+  ],
+  "recall": "Làm vòng khác khi không mở dự án cũ. Để nền bớt chuyển ở mốc đáp, kiểm bạn còn nghe lượt mới nhờ đâu rồi xuất bản chọn.",
+  "week": "Bắt đầu lại trên tiếng khác, để bass trả lời thay cho đường cao. So hai nền dưới cùng câu và kiểm lúc bật tắt bass trước khi giao WAV mới.",
+  "onward": "Giữ vòng và hai mốc này. Sang F04 thử thay đổi cách phát từng nốt mà vẫn giữ ý hỏi đáp.",
+  "source": "Bài tổng hợp F03 trên dự án của học viên, kiểm Playlist, Piano roll và WAV mở lại.",
+  "review": "Không đồng nhất bè đệm trên với giai điệu. Tắt bass và chỉ cả hai cách xếp, tự quyết giữa độ rõ lượt đáp với đà quay vòng.",
+  "version": 91
+}

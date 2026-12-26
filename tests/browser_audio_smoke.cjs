@@ -581,7 +581,10 @@ async function main() {
       if(!zoom)await send("Emulation.clearDeviceMetricsOverride");
     }
     if(process.env.COACH_CAPTURE){
-      for(const pageName of ['Phòng học','Audio Analyzer','Giáo trình của tôi']){
+      const baseline = process.env.COACH_CAPTURE==='before';
+      const screens = {'Phòng học':'home','Audio Analyzer':'analyzer','Giáo trình của tôi':'course'};
+      if(baseline)Object.assign(screens,{'Cây kỹ năng':'lesson','Luyện tai':'ear','Lịch sử dự án':'history'});
+      for(const pageName of Object.keys(screens)){
         await until(()=>evaluate("Array.from(document.querySelectorAll('label')).some(e=>e.textContent.trim()==="+JSON.stringify(pageName)+")"));
         await evaluate("Array.from(document.querySelectorAll('label')).find(e=>e.textContent.trim()==="+JSON.stringify(pageName)+").click()");
         await until(()=>evaluate("document.querySelector('h1')?.textContent.includes("+JSON.stringify(pageName)+")"));
@@ -630,7 +633,15 @@ async function main() {
         }
         const shot=await send('Page.captureScreenshot' ,{format:'png'});
         await fs.mkdir('.local-grading',{recursive:true});
-        const screen=pageName==='Phòng học'?'home':pageName==='Audio Analyzer'?'analyzer':'course';
+        const screen=screens[pageName];
+        if(baseline)console.log(screen,width,await evaluate(`(()=>{
+          const frames=Array.from(document.querySelectorAll("iframe"));
+          const frame=frames.find(f=>f.getAttribute("srcdoc")?.includes("createBufferSource"));
+          const play=frame?.contentDocument?.querySelector("#play");
+          const main=document.querySelector('[data-testid="stMain"]');
+          const saves=Array.from(main.querySelectorAll("button")).filter(b=>/^Lưu/.test(b.innerText)).map(b=>[b.innerText,b.getBoundingClientRect().top]);
+          return {height:main.scrollHeight,playY:play?frame.getBoundingClientRect().top+play.getBoundingClientRect().top:null,saves}
+        })()`));
         await fs.writeFile(path.join('.local-grading',process.env.COACH_CAPTURE+'-'+screen+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
       }
       await send('Emulation.clearDeviceMetricsOverride');

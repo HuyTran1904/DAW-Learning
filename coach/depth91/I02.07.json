@@ -1,0 +1,113 @@
+{
+  "id": "I02.07",
+  "problem": "Câu chính nằm trong hợp âm piano nhưng người nghe chỉ nhận ra cả khối. Bạn muốn nó nổi mà không cần chuyển sang tiếng khác.",
+  "input": "Một đường dẫn và các âm đỡ do bạn viết phát trên cùng tiếng đàn có phản ứng với lực. Giữ một bản gốc.",
+  "alternative": "Không có bàn phím cảm lực, dùng thuộc tính Velocity từng nốt trong Piano roll. Đây là thử quan hệ đầu âm, chưa kiểm phân lực các ngón.",
+  "minutes": [
+    5,
+    13,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.02",
+      "why": "Phân biệt lực và đuôi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I02.06",
+      "why": "Giữ cách nhả nhất quán khi nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tăng velocity nốt chính và giảm velocity các nốt đỡ có tạo cùng kết quả sau khi cân mức không?",
+  "explain": "Tùy nhạc cụ. Velocity có thể đổi độ sáng, mẫu phát hoặc hầu như không đổi âm lượng. Hai cách cùng làm nổi câu nhưng màu và lực của cả khối có thể khác.",
+  "principles": [
+    "Khi nhiều nốt vang cùng lúc, tai có thể bám vào đường có nét đầu rõ và hướng nối dễ theo. Xác định trước nốt nào thuộc đường này qua các khối, kể cả lúc nó không phải nốt cao nhất.",
+    "Velocity lúc vào là con số điều khiển theo nốt. Chỉnh mức ở Mixer của cả tiếng sẽ tác động mọi bè cùng kênh. Phép thử ở đây giữ cùng tiếng, cách nhả, thời điểm và pedal, thay quan hệ lực giữa các bè."
+  ],
+  "example": "Tăng riêng lực câu trên khiến đàn chuyển sang màu cứng, nghe rất rõ nhưng hết thân mật. Thử trả lực câu và giảm các nốt giữa. Nếu nhắc lại được nét chính khi nghe nhỏ mà nền còn đủ, chọn giảm phần đỡ.",
+  "exception": "Khi chính âm sắc cứng đánh dấu một cao điểm, giảm hết bè dưới có thể làm khối mất trọng lượng. Cần nghe cả nhấn trước và sau.",
+  "steps": [
+    {
+      "action": "Trong Piano roll lần theo nốt dẫn qua nhiều khối, đánh dấu một nốt dễ mất. Chơi hoặc nghe riêng đường đó, nhắc lại trước khi ghép.",
+      "check": "Biết đường tiếp tục ở đâu dù không nằm trên cùng.",
+      "undo": "Nếu lẫn bè, tách bản kiểm riêng rồi trả về một tiếng chung."
+    },
+    {
+      "action": "Ở bản sao A chọn đúng nốt dẫn, tăng dần velocity trong thuộc tính nốt. Ở B từ gốc, giảm riêng các âm đỡ tại cùng mốc. Kiểm không thay toàn bộ nốt trùng giờ vào.",
+      "check": "Bảng lực hoặc số đo cho thấy đúng nốt đổi, vị trí và độ dài không trôi.",
+      "undo": "Nếu chỉnh nhiều nốt ngoài ý, hoàn tác rồi mở thuộc tính từng nốt bằng chuột."
+    },
+    {
+      "action": "Nghe tổng ở mức nhỏ sau khi cân hai bản. Thử nhắc câu và gõ nhịp nền rồi trả mức nghe cũ.",
+      "check": "Gọi được lúc màu đổi gắt hoặc nền trở nên mỏng.",
+      "undo": "Nếu chỉ thấy cả khối to hơn, so riêng nốt dẫn bằng hai mức lực trên cùng nguồn."
+    }
+  ],
+  "checkpoint": "Khi bản A nghe rõ hơn, bạn đang nghe chính đường đi hay chỉ một nốt bỗng sáng khác hẳn? Kiểm luôn nốt ngay sau.",
+  "compare": "Giữ cùng nguồn và pedal, cân tổng theo đoạn chung. So A, B và gốc bằng khả năng nhắc lại đường chính, độ dày và màu.",
+  "vary": "Chuyển mục tiêu sang một bè giữa, thử làm rõ mà không nhân đôi nó lên trên.",
+  "problems": [
+    {
+      "sign": "Cột lực khác mà tiếng như cũ",
+      "test": "Nghe một nốt riêng ở hai lực, kiểm đầu vào có bị cố định hay nhạc cụ bỏ qua velocity.",
+      "remedy": "Dùng tiếng nhạy lực để đối chứng rồi báo giới hạn của nguồn gốc."
+    },
+    {
+      "sign": "Một nốt bật ra nhưng câu vẫn chìm",
+      "test": "Dò lại lực từng âm tiếp theo của đường chính, kiểm có đổi nhầm bè ở chỗ giao.",
+      "remedy": "Khôi phục đúng đường, chia sự chú ý qua nhiều nốt thay vì nhấn một cú."
+    },
+    {
+      "sign": "Mọi bè cùng đổi",
+      "test": "Kiểm vừa chỉnh fader kênh hay thuộc tính của nhiều nốt cùng thời điểm.",
+      "remedy": "Trả mức chung, chọn một sự kiện bằng cao độ và mốc, đo lại nốt cạnh trước khi ghép."
+    }
+  ],
+  "hints": [
+    "Bạn còn nhắc lại được nốt theo sau chỗ vừa nhấn không?",
+    "Đặt cùng nốt ở hai lực trong bản thử, nghe xem tiếng có đổi màu.",
+    "Giữ nguyên lực câu dẫn, giảm nhẹ đúng nốt giữa đang che rồi nghe cả vế ở mức nhỏ."
+  ],
+  "assignment": "Trên một tiếng duy nhất, làm rõ đường chính qua các khối bằng hai cách phân lực. Chọn dựa trên độ dễ nhắc lại và một phẩm chất đệm cần giữ.",
+  "output": "Lưu hai lượt hoặc hai bản nhập. Nếu có MIDI, đối chiếu nốt cùng cao độ, kênh và vị trí trước khi ghi velocity vào nháp.",
+  "evidence": [
+    "Đường chính và nốt đệm so cùng mốc, lực hoặc cách nghe",
+    "Khả năng nhắc lại, thay đổi màu và phần kiểm tay còn thiếu"
+  ],
+  "marker": "Mốc nghe · nốt chính dễ mất và hướng tới nốt kế",
+  "media": "optional",
+  "required": [],
+  "limit": "Hai giá trị velocity không đo áp lực ngón hoặc đảm bảo chênh mức cố định. Cùng một giá trị có thể cho tiếng khác ở nhạc cụ khác.",
+  "recheck": "Dùng cùng dữ liệu trên nguồn khác, thử nhắc lại câu khi không nhìn rồi kiểm lựa chọn có còn đúng.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo đường trong khối",
+      "levels": [
+        "Chỉ nghe cú to",
+        "Nhận một nốt",
+        "Nhắc lại được đường qua điểm dễ mất",
+        "Theo được bè giữa khi bè trên đổi hướng"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Tách tác động của lực",
+      "levels": [
+        "Tăng cả kênh",
+        "Chỉnh một nốt",
+        "So hai quan hệ lực cùng nhả và nguồn",
+        "Chứng minh được khi nhạc cụ đổi màu hoặc bỏ qua lực"
+      ]
+    }
+  ],
+  "recall": "Đặt trọng tâm vào bè giữa ở một thế khác. So tăng bè ấy với hạ bè ngoài và kiểm nốt nối tiếp khi chơi chậm.",
+  "week": "Đổi sang nguồn nhạy lực khác, giữ nguyên một bản trước và tự làm bản phù hợp hơn. Dùng cùng mốc để giải thích khác biệt do phản ứng của tiếng.",
+  "onward": "Nếu phân lực chưa đủ tách, thử khoảng cách các bè ở vùng trầm trong I02.08.",
+  "source": "Image-Line, Piano roll note properties và MIDI Settings, phần Note on velocity.",
+  "review": "Giá trị lực truyền vào khác phản ứng của âm thanh. Kiểm từng sự kiện trong cùng khối và nghe lại cả đường.",
+  "version": 91,
+  "measure": "keys"
+}

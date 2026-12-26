@@ -1,0 +1,57 @@
+source	goal
+fl-midi	Đã chọn cổng in mà phím rời không điều khiển được nhạc cụ
+fl-velocity	Muốn mấy tiếng hihat đánh xen kẽ to nhẹ thì làm sao?
+fl-piano	Chỉnh độ phân giải lưới canh thời gian trong Piano Roll
+fl-quant	Không ép hết nốt vào vạch mà chỉ sửa thời điểm đầu nốt chút thôi
+fl-playlist	Làm sao quay lại đúng đoạn chuyển giữa hai lần nghe trên Playlist?
+fl-audio	Thứ gì đánh đổi giữa tiếng nổ lụp bụp và độ trễ khi chơi ASIO?
+fl-automation	Cho núm cutoff của synth tự mở từ từ dọc Playlist
+fl-sampler	Trong Sampler chỉnh thời gian tiếng kick tắt đi sau khi nhả nốt
+fl-eq	Giảm phần dưới 100 Hz theo dạng kệ trong equalizer
+fl-export	Làm sao render từng đường từ Mixer ra các WAV rời?
+fl-balance	Tự động hóa gain nhưng muốn để nguyên fader trong FL Studio
+fl-shaper	Muốn tách tín hiệu chung L và R trong Stereo Shaper
+fl-fold	Thử bản phối còn nghe rõ khi thu về một kênh trong mixer FL
+live-utility	Trong Live tần số nào sẽ bị gộp sang mono với Utility?
+live-instruments	Tạo thêm họa âm bằng một oscillator điều chế oscillator kia trong Operator
+live-instruments	Simpler Live, vì sao tăng attack có thể nuốt mất transient?
+fl-misc	Phần đuôi ADSR làm tiếng còn vang dù đã tắt nốt MIDI
+fl-fpc	Kích từng ô drum pad bằng phím đàn
+fl-route	Nhiều insert dùng chung một reverb thì nối kênh gửi và kênh nhận ra sao?
+fl-strum	Cho các nốt đánh lệch thời gian một chút để nghe như rải dây guitar
+web-delay	Dùng WebAudio, thay đổi thời gian dội lại của tiếng bằng gì?
+web-filter	Nút biquad để lọc bớt phần cao trên browser
+web-source	Phát một buffer nhanh hơn trong trình duyệt, cao độ có tăng theo không?
+web-conv	Dùng IR của phòng thật thay vì mô phỏng bằng echo trên trình duyệt
+web-analyse	Cách lấy phổ qua AnalyserNode trong JavaScript
+web-gain	Cho gain tăng đều trong JavaScript để tiếng không bật đột ngột
+web-pan	Dùng JavaScript di chuyển tiếng từ tai trái sang tai phải
+fft	Trục tần số của numpy.fft.fftfreq đọc theo thứ tự nào?
+welch	Chia tín hiệu thành nhiều khung rồi lấy trung bình ước lượng phổ
+peak-find	Chọn đỉnh nổi hẳn lên so với nền bằng scipy
+mir-onset	librosa có hàm nào dò điểm tấn công của tiếng gảy?
+mir-rms	Phân biệt mức năng lượng trên mỗi frame với cường độ cảm nhận qua librosa
+window	Giảm rò rỉ khi đo phổ bằng cửa sổ Hanning
+resample	Dùng SciPy đổi sample rate 48000 sang 44100 theo tỷ lệ hữu tỉ
+aud-click	Loại âm click rất ngắn ở một vị trí trong Audacity
+aud-norm	Audacity khử thành phần một chiều ở đâu?
+itu-1770	Đỉnh liên mẫu khác sample peak thế nào trong chuẩn đo độ lớn
+rb-pino	Phải chăng bass trễ hơn nhịp trong R&B lúc nào cũng là sai?
+pop-drop	Có nên bỏ nhạc nền một thoáng để làm nổi câu đầu của hook?
+pop-contrast	Làm đoạn điệp khúc khác phần trước bằng cao độ giọng hát
+pop-doubles	Vì sao nhân đôi track vocal không giống thu hai lượt độc lập?
+trap-splice	Cách sắp nốt bass trong Trap khi kick đánh thưa
+trap-potila	Nghe kick và bass cùng nhau khi trộn beat trap nên chú ý mức nào?
+mt-harmonicrhythm	Vòng hợp âm nên giữ mấy phách trước khi chuyển sang cái tiếp?
+mt-suspension	Âm nghịch chuẩn bị từ trước rồi giải theo hướng xuống
+mt-retardation	Âm nghịch chuẩn bị từ trước nhưng giải theo hướng lên
+mt-passingtones	Đô Rê Mi trên hợp âm C, nốt Rê xen giữa đi cùng chiều gọi là gì?
+mt-neighbortones	Ví dụ Đô Rê Đô trên hợp âm C, nốt giữa bước đi rồi quay lại
+mt-appoggiatura	Một nốt ngoài hợp âm được nhảy tới ở phách mạnh rồi đi từng bước
+mt-escapetone	Nốt ngoài hợp âm đi từng bậc vào rồi nhảy đi hướng ngược lại
+mt-elision	Khi hai câu dùng chung một nốt ở ranh giới thì gọi là gì?
+mt-periodform	Hai câu gần giống nhau nhưng lần thứ hai kết chắc hơn
+mt-sentencestructure	Có phải câu gồm trình bày rồi nối tiếp phát triển?
+mt-howtoanalyzejazzchords	Nếu nốt bass không phải gốc thì đọc ký hiệu hợp âm jazz thế nào?
+mt-harmonicfunction	Nhóm hợp âm dẫn sang át có vai trò gì?
+mt-modemixturesection	Mượn màu từ giọng thứ có cùng nốt chủ khác điệu thứ tương đối thế nào?

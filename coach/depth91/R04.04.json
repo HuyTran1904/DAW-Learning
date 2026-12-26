@@ -1,0 +1,107 @@
+{
+  "id": "R04.04",
+  "problem": "Người hát muốn tập với có bè đáp, nhưng bản chạy nền cần bỏ mọi tiếng người. Cùng một nút mute lead có đủ cho cả hai không?",
+  "input": "Một dự án có đường chính, bè và nhạc cụ tách được. Chọn mốc bè đáp và nơi có đuôi của câu chính.",
+  "alternative": "Chưa có vocal thì đặt hai lớp đàn làm vai dẫn và đáp. Kiểm tuyến và khoảng trống, ghi đây là bản thay thế. Chỉ có stereo thì chuyển sang dự án riêng còn tách lớp.",
+  "minutes": [
+    4,
+    13,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "R04.03",
+      "why": "Theo nguồn qua nhóm và đường nhận.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.03",
+      "why": "Viết đối đáp không che vai dẫn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tắt lead mà vẫn nghe lời ở cuối, phần sót có thể nằm trên tệp nào khác?",
+  "explain": "Bản không giọng có thể cần loại cả bè, câu chen và phần in sẵn. Bản diễn lại có thể cần giữ đúng một lời đáp để báo hiệu. Ghi vai phải giữ theo từng lần xuất hiện.",
+  "principles": [
+    "Kiểm cả lớp đôi, đường vang in thành audio, nhóm đã kết và tiếng đếm. Tắt tín hiệu đi thẳng chưa chắc cắt mọi tuyến.",
+    "Khi không còn giọng, bộ nén hoặc nguồn kích có thể phản ứng khác. Nghe nền ở đúng lúc giọng từng vào trước khi quyết định sửa mức."
+  ],
+  "example": "Một bè đang giữ hai việc vừa hát cùng lead vừa đáp ở cuối. Tắt toàn kênh làm người diễn lỡ vào. Tác giả tách đúng cụm đáp trên nhánh diễn và thay tín hiệu bằng một nét nhạc cụ ở bản nền. Kiểm lại đuôi của lớp vừa tách.",
+  "exception": "Nếu đề yêu cầu đúng nhạc nền gốc để đưa vào phim, không tự viết thêm câu thay lead. Tách riêng bản đề xuất mới để xin ý kiến.",
+  "steps": [
+    {
+      "action": "Trong Playlist ghi bảng vai theo từng lần xuất hiện. Trên bản thử, loại lớp chính, nghe cả phần còn lại trong khe và solo đường nhận khi cần.",
+      "check": "Xác định được chỗ còn giọng hoặc xác nhận chưa nghe thấy trong vùng kiểm.",
+      "undo": "Nếu phần sót nằm trong tệp tổng, tìm lại nguồn tách. Không cam kết xóa sạch khi không có nguồn."
+    },
+    {
+      "action": "Lưu hai nhánh theo hai nhu cầu. Viết cách dẫn qua khoảng vắng cho từng nhánh, giữ mốc vào lại. Xuất cùng vùng rồi nghe từ trước câu qua hết đuôi.",
+      "check": "Bản nền không có lớp bị cấm trong phạm vi đã rà. Bản diễn còn đúng tín hiệu cần thiết.",
+      "undo": "Nếu nền phồng lên, so phản ứng xử lý nhóm với bản gốc trước khi đổi mức."
+    }
+  ],
+  "checkpoint": "Nếu tín hiệu đầu vào bộ nén là giọng đã tắt, bạn sẽ kiểm nền ở thời điểm nào?",
+  "compare": "Cân mức theo nhạc cụ giữ nguyên. Kiểm cả hai bản tại chỗ giọng chính, bè và đuôi, thử tự vào lại không nhìn màn hình. So thêm với gốc.",
+  "vary": "Đảo yêu cầu thành giữ bè không lời nhưng bỏ mọi chữ. Nghe cả phần cuối của bè và ghi phần chưa chắc.",
+  "problems": [
+    {
+      "sign": "Còn bóng câu hát",
+      "test": "Nghe nhóm vang riêng rồi tắt các lớp đã in.",
+      "remedy": "Thay đúng nhóm in từ nguồn sạch, thử lại cuối tiếng và lúc nền nhỏ."
+    },
+    {
+      "sign": "Bản diễn trống mốc vào",
+      "test": "Gõ điểm vào trên bản gốc, so khi bỏ lead.",
+      "remedy": "Giữ một lời đáp được yêu cầu hoặc thiết kế tín hiệu nhạc cụ riêng, xác nhận nó không lọt nhầm tệp."
+    }
+  ],
+  "hints": [
+    "Vai nào được giữ ở từng bản?",
+    "Đuôi này phát trực tiếp hay nằm sẵn trong tệp?",
+    "Tắt mọi nhóm đã in trên bản phụ rồi trả từng nhóm để tìm lớp sót."
+  ],
+  "assignment": "Tạo hai cách dẫn qua khoảng thiếu lead cho cùng đoạn. Một bản nền không giọng và một bản diễn giữ bè đáp. Tự quyết định khoảng nghỉ và tín hiệu vào, kiểm mọi đường còn tiếng rồi ghi giới hạn.",
+  "output": "Nộp hai WAV cùng vùng gồm cả đuôi, ghi bảng vai giữ bỏ và hướng dẫn người diễn tìm chỗ vào.",
+  "evidence": [
+    "Yêu cầu từng bản và vai phải tắt",
+    "Thiết kế khoảng nghỉ, tín hiệu và điểm vào",
+    "Kiểm bè, vang, phản ứng nền và giới hạn"
+  ],
+  "marker": "Mốc nghe · chỗ từng có lead, lời đáp và âm tàn",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không nghe thấy giọng ở vài mốc chưa bảo đảm sạch toàn tệp. Bài bằng nhạc cụ không kiểm được chữ.",
+  "recheck": "Phát từng bản từ đầu tới hết, nghe lại đường phụ nhỏ nhất ở nơi còn nghi ngờ.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giao đúng thành phần",
+      "levels": [
+        "Chỉ tắt kênh lead",
+        "Biết bè cần giữ",
+        "Kiểm lớp đôi, đường in và đuôi theo từng bản",
+        "Tìm được tác động gián tiếp qua xử lý nhóm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Dẫn qua chỗ trống",
+      "levels": [
+        "Hai bản cùng vai",
+        "Một bản có tín hiệu",
+        "Hai cách dẫn khác mục đích và thử vào lại",
+        "Đổi giải pháp khi cấm thêm âm mới"
+      ]
+    }
+  ],
+  "recall": "Thiết kế hai bản cho đoạn nghỉ giữa bài, một bản hoàn toàn nhạc cụ và một bản cho phép bè không lời. Thử tìm mốc về.",
+  "week": "Nhận đề sân khấu mới cần giữ đúng một câu đáp ở phần kết. Giao kèm bản không giọng, so hai đường dẫn và ghi chú chỗ vào cho từng bản.",
+  "onward": "R04.05 chọn cửa sổ nghe thử sao cho người duyệt kiểm đúng vai còn lại.",
+  "source": "Nguồn nhiều lớp cá nhân hoặc có phép. Không yêu cầu lọc giọng từ bản stereo ngoài.",
+  "review": "Phân biệt hai mục đích và yêu cầu viết cách dẫn, không đồng nhất bản diễn với mọi bản instrumental.",
+  "version": 91,
+  "creation": "Tự viết hai cách dẫn qua khoảng trống của lead theo hai đề giao khác nhau, thử tín hiệu vào, giữ hoặc bỏ bè đúng mục tiêu."
+}

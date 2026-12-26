@@ -1,0 +1,97 @@
+{
+  "id": "P07.01",
+  "problem": "Bạn ngồi chọn tiếng suốt buổi mà người nghe vẫn chưa biết đoạn cuối muốn nói gì. Hãy đặt đích để biết việc nào được phép chờ.",
+  "input": "Một ý muốn thử, người nghe dự kiến và khoảng thời gian bạn thực có hôm nay.",
+  "alternative": "Chưa mở được FL, viết phiếu trên giấy. Chỉ ghi đã lập đích, chưa ghi đạt kết quả âm thanh.",
+  "minutes": [
+    3,
+    9,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.10",
+      "why": "Nối quyết định phát triển với bản nghe.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một bản còn tiếng tạm có thể đủ để dừng buổi demo không?",
+  "explain": "Có nếu người nghe đã kiểm được đúng ý cần quyết định. Tiếng tạm phải thay khi chính nó che điều cần thử.",
+  "principles": [
+    "Demo là bản trình bày để trả lời một câu hỏi. Một tiêu chí dừng hữu ích nêu người nghe cần làm được gì, ở đâu và khi điều kiện nào đã đủ để thôi sửa.",
+    "Tách lỗi cản phép thử khỏi việc để dành. Hết giờ khi lỗi cản vẫn còn thì lưu bản đang dở kèm lý do, không gắn nhãn sẵn sàng."
+  ],
+  "example": "Cần biết cuối bài có gợi người hát vào lại đúng lúc. Dự kiến thử với giọng tạm. Nếu khi giấu hình có thể vào đúng chỗ và tệp phát hết, dừng chọn tiếng nền. Nếu đuôi che dấu vào, ưu tiên sửa đuôi.",
+  "exception": "Khi mục tiêu là duyệt màu đàn cụ thể, tiếng tạm dù đúng nhịp chưa đủ để trả lời.",
+  "steps": [
+    {
+      "action": "Trước khi mở DAW viết một dòng về người nghe, hành vi mong ở đoạn cuối, hạn thực tế và việc chưa làm.",
+      "check": "Có thể nói điều gì sẽ khiến bạn dừng hoặc hoãn.",
+      "undo": "Nếu chỉ có từ hay hơn, thay bằng việc nghe lại được như nhận ra câu trở về."
+    },
+    {
+      "action": "Trong thư mục demo lưu phiếu cạnh bản làm việc. Xếp ba việc dự định theo ảnh hưởng tới phép thử, gạch một việc để sau.",
+      "check": "Mỗi việc giữ lại có lý do và có mốc để kiểm khi mở project.",
+      "undo": "Nếu không loại được việc nào, thu mục tiêu về một câu hỏi duy nhất."
+    }
+  ],
+  "checkpoint": "Nếu chỉ còn đủ thời gian làm một việc, việc nào khiến kết luận về đoạn cuối đáng tin hơn?",
+  "compare": "So hai danh sách ưu tiên cho cùng thời hạn. Chọn danh sách vẫn kiểm được đích khi bỏ việc ít quan trọng nhất.",
+  "vary": "Đổi người nghe từ người duyệt phối sang người thử giọng, ghi việc nào đổi thứ tự.",
+  "problems": [
+    {
+      "sign": "Hết hạn mà chưa đủ",
+      "test": "Đọc lại xem hỏng ở điều kiện bắt buộc hay phần làm đẹp.",
+      "remedy": "Ghi bản dở với một bước cứu cụ thể nếu chưa kiểm được, giữ bản nghe gần nhất."
+    },
+    {
+      "sign": "Không thấy hai mục tiêu khác nhau",
+      "test": "Thử giả định thiếu giọng hoặc mất một lớp nền, xét từng phiếu còn dùng được không.",
+      "remedy": "Viết lại hành vi cần kiểm cho mỗi người nhận thay vì chỉ đổi tên họ."
+    }
+  ],
+  "hints": [
+    "Ai cần quyết định điều gì?",
+    "Thử xóa việc tốn thời gian nhất, xem còn trả lời được câu hỏi không.",
+    "Viết lại một dấu ở đoạn cuối, một cách kiểm, một hạn và một việc hoãn."
+  ],
+  "assignment": "Lập phiếu hoàn thành cho demo riêng. Chọn một trải nghiệm cuối bài, một phép kiểm, thời hạn và một đánh đổi khi thiếu thời gian.",
+  "output": "Lưu phiếu có mã ở thư mục demo, ghi tiêu chí quyết định vào sổ.",
+  "evidence": [
+    "Người nghe, hành vi cuối và cách kiểm",
+    "Hạn, việc hoãn và điều buộc lưu dở"
+  ],
+  "marker": "Mốc kiểm · dòng điều kiện dừng trong phiếu",
+  "media": "none",
+  "required": [],
+  "limit": "Kế hoạch không chứng minh bản nghe đạt. Đối chiếu khi đã có tệp.",
+  "recheck": "Đọc lại khi chưa mở project và thử quyết định trước hai tình huống thiếu thời gian.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Đích nghe kiểm được",
+      "levels": [
+        "Chỉ có tính từ",
+        "Nêu người nhận",
+        "Nêu hành vi, vị trí và phép kiểm",
+        "Biết khi mục tiêu đổi thì phép kiểm phải đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Dừng đúng điều kiện",
+      "levels": [
+        "Không có hạn",
+        "Chỉ ghi giờ",
+        "Tách lỗi cản khỏi việc hoãn",
+        "Giữ trạng thái dở khi chưa có căn cứ chốt"
+      ]
+    }
+  ],
+  "recall": "Lập phiếu phục vụ thử giọng thay cho nghe bản phối. Ghi khi nào phần đệm tạm đã đủ.",
+  "week": "Với một ý khác và chỉ nửa buổi, chọn giữa kiểm cách kết và kiểm chất tiếng. Lập phiếu cho bên được ưu tiên và nêu rủi ro bỏ bên kia.",
+  "onward": "Dùng phiếu để đặt trần số lớp trong P07.02 và kiểm lại ở P07.09.",
+  "source": "Phiếu phạm vi và điều kiện nghiệm thu cục bộ theo mục đích demo.",
+  "review": "Hạn buộc dừng làm việc, chưa bảo đảm sản phẩm đạt. Tách quyết định lưu dở khỏi quyết định chốt.",
+  "version": 91
+}

@@ -1,0 +1,90 @@
+{
+  "id": "Z01.01",
+  "problem": "Bấm Play lần đầu mà chưa biết tiếng sẽ ra đâu. Bạn sẽ chọn đúng đầu nghe, nhận ra tiếng đầu và chủ động dừng được bằng chuột.",
+  "input": "Máy Windows có FL Studio và một đầu nghe đang cắm. Đặt mức nhỏ trước khi phát. Tìm nút vuông Stop cạnh tam giác Play trước khi bấm bất cứ nút phát nào.",
+  "alternative": "Loa tích hợp cũng dùng được. Nếu chưa có đầu nghe, tập tìm tên thiết bị và Stop, ghi chưa nghe được rồi giữ nháp.",
+  "minutes": [
+    3,
+    6,
+    5
+  ],
+  "prerequisites": [],
+  "predict": "Bạn chọn tai nghe trong Windows. FL có chắc sẽ đi qua tai nghe này không? Làm sao thử mà không tăng mức lớn?",
+  "explain": "FL có thể dùng đường phát riêng. Thử ngắn ở mức thấp và kiểm tên đầu ra trong FL. Chỉ nhìn biểu tượng loa Windows chưa xác định được đường của FL.",
+  "principles": [
+    "Đầu ra đưa tín hiệu từ chương trình tới loa hoặc tai nghe. Tên thiết bị trong Audio settings là nơi bắt đầu kiểm, nhất là khi có cả màn hình nhận âm thanh qua cáp.",
+    "Metronome là tiếng gõ giữ nhịp của phần mềm. Nó cho phép thử phát mà chưa phải viết nốt nào. Vạch thời gian chạy cho biết phần mềm đang phát, tai nghe được tiếng mới là phép kiểm đường ra."
+  ],
+  "example": "Windows phát được tệp riêng qua tai nghe nhưng click của FL im. Thấy FL chọn thiết bị màn hình. Dừng, hạ mức, chọn lại đường tai nghe đang có rồi thử hai tiếng. Nếu click xuất hiện và dừng theo Stop, giữ đầu ra này.",
+  "exception": "Khi đã nghe click nhưng dự án trống không có tiếng nào khác, đó có thể là bình thường. Không đổi thiết bị chỉ vì chưa có nội dung phát.",
+  "steps": [
+    {
+      "action": "Hạ mức thiết bị. Trong FL mở phần thiết lập âm thanh Audio settings, tìm Device và đối chiếu với đầu nghe đang dùng.",
+      "check": "Đọc được tên đang chọn và nhớ thiết lập trước đó.",
+      "undo": "Nếu không nhận ra, giữ nguyên, hỏi tên từ danh sách âm thanh Windows. Không cài lại driver."
+    },
+    {
+      "action": "Trong dự án thử trống bật biểu tượng metronome trên thanh công cụ. Bấm Play, nghe ngắn rồi bấm Stop hình vuông.",
+      "check": "Vạch dừng và tiếng gõ ngừng. Bạn có thể chỉ nút này khi không nhìn tên.",
+      "undo": "Nếu không nghe, dừng lại. Kiểm công tắc gõ và đầu ra trước khi thử lần nữa. Tắt metronome khi xong."
+    }
+  ],
+  "checkpoint": "Bấm Stop trước khi đổi đầu ra. Nếu âm còn tiếp tục đều trong khi vạch dừng, kiểm nguồn phát khác.",
+  "compare": "Cùng thiết bị, cùng mức nhỏ, so khi click bật rồi tắt trong dự án trống. Dừng khi phân biệt đúng hai trạng thái và có thể ngắt ngay.",
+  "vary": "Đóng rồi mở lại FL, tìm lại đúng thiết bị từ tên thay vì vị trí dòng trong danh sách.",
+  "problems": [
+    {
+      "sign": "Vạch đi nhưng không nghe gì",
+      "test": "Xem click đã bật chưa và so với tệp riêng phát ngoài FL.",
+      "remedy": "Nếu chỉ FL im, kiểm lại thiết bị của FL ở mức nhỏ rồi phát ngắn. Không nâng mức khi chưa biết nguồn."
+    },
+    {
+      "sign": "Stop rồi vẫn nghe",
+      "test": "Xem bộ đếm đã đứng chưa. Tạm dừng trình phát khác để phân biệt.",
+      "remedy": "Nếu tiếng tới từ chương trình khác, giữ FL dừng và ngắt đúng nguồn đó. Thử lại chỉ với click."
+    }
+  ],
+  "hints": [
+    "Bạn sẽ bấm vào đâu để dừng ngay?",
+    "So tên đầu ra FL với đầu nghe thực, rồi thử click ngắn ở mức thấp.",
+    "Trong Audio settings tìm Device đang cắm, về thanh phát bật metronome, Play ngắn rồi bấm nút vuông."
+  ],
+  "assignment": "Mở lại FL từ đầu, tự kiểm đường nghe mà không dùng dự án có nhạc. Chỉ ra nguồn tiếng đang nghe và cách dừng.",
+  "output": "Lưu ghi chú tên đầu ra và dấu hiệu đã dừng. Chưa nghe được thì giữ nháp để thử khi có thiết bị.",
+  "evidence": [
+    "Tên đầu nghe, tình trạng click và điều xảy ra sau Stop"
+  ],
+  "marker": "Quan sát · nơi bạn kiểm đầu ra",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không biết thiết bị nào thực sự phát hay mức âm tại tai.",
+  "recheck": "Giữ mức nhỏ. Thử lại một lần với click tắt và một lần bật, tự dừng cả hai.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm soát phát",
+      "levels": [
+        "Chưa tìm được Stop",
+        "Dừng khi được chỉ",
+        "Tự tìm đầu ra, phát ngắn và dừng",
+        "Mở phiên khác vẫn tìm đúng thiết bị dù đổi thứ tự"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Nhận nguồn gõ",
+      "levels": [
+        "Gọi mọi tiếng là nhạc của dự án",
+        "Nhận click khi bật",
+        "Dùng bật và tắt để xác định tiếng gõ",
+        "Phân biệt được nguồn khác vẫn phát khi FL dừng"
+      ]
+    }
+  ],
+  "recall": "Ở lần mở sau, giữ mức nghe nhỏ và thử trong một dự án trống khác. Tự xác định click đang tắt hay đầu ra sai.",
+  "week": "Khi một tệp cá nhân đang phát ngoài FL, phân biệt tiếng nào thuộc ứng dụng nào bằng thao tác dừng có kiểm soát. Kết thúc với cả hai nguồn dừng.",
+  "onward": "Tắt click và giữ thiết lập đầu nghe cho dự án trống Z01.02.",
+  "source": "Image-Line · Audio Settings và Toolbar. Tên thiết bị tùy máy.",
+  "review": "Lần đầu dễ lấy vạch chạy làm bằng chứng có âm. Tách click khỏi nguồn ngoài bằng Stop rồi tự chọn đường nghe.",
+  "version": 91
+}

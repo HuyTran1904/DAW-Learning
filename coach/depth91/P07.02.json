@@ -1,0 +1,102 @@
+{
+  "id": "P07.02",
+  "problem": "Bạn mở thêm kênh mỗi khi demo thiếu lực. Đến lúc nghe lại không biết bỏ kênh nào mà vẫn giữ được câu chuyện.",
+  "input": "Phiếu đích, một đoạn mở và đoạn đông của bạn có thể tắt từng nguồn.",
+  "alternative": "Chỉ có hai lớp, đặt giới hạn hai và thử để một lớp đảm nhận hai nhiệm vụ ở hai thời điểm. Không cần tìm thêm nhạc cụ.",
+  "minutes": [
+    4,
+    11,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P07.01",
+      "why": "Chọn điều phải nghe được.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.07",
+      "why": "Phân biệt thêm vai và chỉ tăng mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai kênh có luôn là hai vai riêng không?",
+  "explain": "Một vai có thể do hai nguồn phối hợp. Một nguồn cũng có thể đi từ giữ nền sang dẫn. Đếm lớp đang phát và mô tả nhiệm vụ riêng.",
+  "principles": [
+    "Giới hạn lớp là một điều kiện tự đặt trước để buộc chọn. Quy ước đếm mỗi dòng tiếng độc lập cùng lúc, kể cả hai tiếng chồng cùng vai. Không đếm thêm một đường kỹ thuật chỉ chuyển tiếp cùng tín hiệu.",
+    "So phần đông nhất với phần mở. Cho hai lớp tranh vai thay phiên có thể giữ cả hai màu trong bài mà không vượt trần ở một thời điểm."
+  ],
+  "example": "Đặt trần ba lớp nhưng hai lớp đều trả lời trong khi nhịp và câu dẫn cùng vào. Tắt thử từng đáp. Nếu một lớp không làm mất thông tin, bỏ nó ở đó và thử để nó dẫn riêng trong khoảng nghỉ.",
+  "exception": "Khi hai nguồn cùng tạo nên một tiếng ghép cần thiết, chỉ bỏ một nửa có thể làm mất ý. Thử bỏ lớp khác trước khi sửa giới hạn đã ghi.",
+  "steps": [
+    {
+      "action": "Trước khi viết tiếp, ghi trần lớp. Trên Playlist đặt tên theo việc nghe được, kiểm cả nguồn cùng phát trong một pattern ở Channel Rack.",
+      "check": "Đếm được số lớp thực ở mở và đoạn đông.",
+      "undo": "Nếu một clip chứa cả nhóm, mở pattern để kiểm từng nguồn thay vì đếm ô."
+    },
+    {
+      "action": "Tắt lần lượt mỗi nguồn rồi trả lại trước lượt sau. Giữ một bản ít lớp hơn và phát từ mở tới đoạn đông.",
+      "check": "Nêu việc mất, còn hoặc được chuyển sang chỗ khác.",
+      "undo": "Nếu bản dày chỉ thắng vì lớn, cân mức nghe rồi so lại."
+    }
+  ],
+  "checkpoint": "Nguồn nào lấy đi mà bạn vẫn làm được việc trên phiếu? Nếu chưa rõ, thử từ đoạn thưa hơn.",
+  "compare": "Cân theo vai dẫn, nghe cả bản đủ và bản giới hạn. Giữ phương án ít lớp khi vẫn theo được đích và dấu chuyển.",
+  "vary": "Giảm trần một lớp, đặt lại thời điểm vai phụ xuất hiện để vẫn tạo được phát triển.",
+  "problems": [
+    {
+      "sign": "Tắt một kênh mất nhiều vai",
+      "test": "Kiểm kênh đó có gom nhiều nguồn ở Mixer không.",
+      "remedy": "Tắt tại nguồn trong Channel Rack và kiểm lại từng nhiệm vụ."
+    },
+    {
+      "sign": "Bớt lớp không nghe khác",
+      "test": "Solo để kiểm lớp có thật sự phát rồi bật lại trong tổng.",
+      "remedy": "Nếu bị che suốt, thử cất riêng cho khoảng nghỉ hoặc loại và nghe lại cả hai đoạn."
+    }
+  ],
+  "hints": [
+    "Bạn đếm lớp phát hay đếm hàng trên màn hình?",
+    "Tắt một lớp, kể điều không còn làm được ở đoạn đông.",
+    "Giữ vai dẫn, cho hai tiếng trả lời xuất hiện luân phiên thay vì cùng lúc."
+  ],
+  "assignment": "Chốt trần lớp trước khi phát triển một nền demo. Giữ thay đổi từ mở đến phần đông trong giới hạn đó, chứng minh một lựa chọn bỏ hoặc giữ.",
+  "output": "Lưu phương án ban đầu và bản giới hạn, ghi trần cùng bảng vai ở hai đoạn.",
+  "evidence": [
+    "Trần, quy ước đếm và số lớp từng đoạn",
+    "Việc mất khi tắt và lựa chọn phân vai"
+  ],
+  "marker": "Mốc nghe · lúc nhiều lớp cùng phát nhất",
+  "media": "optional",
+  "required": [],
+  "limit": "Số kênh Mixer không tự cho biết số nguồn. Với bản in gộp chỉ báo phần tách được.",
+  "recheck": "Mở lại bản giới hạn, tìm đỉnh số lớp khác và kiểm cả các phần tàn chồng nhau.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Kiểm trần đã đặt",
+      "levels": [
+        "Đếm tên kênh",
+        "Có giới hạn",
+        "Đếm được lớp cùng phát ở hai mốc",
+        "Phát hiện lớp ẩn trong pattern hoặc đuôi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Phân việc hữu ích",
+      "levels": [
+        "Thêm theo thói quen",
+        "Gọi tên vai",
+        "Thử bỏ và giải thích cái mất",
+        "Giữ phát triển khi giảm thêm một lớp"
+      ]
+    }
+  ],
+  "recall": "Tạo nền khác có trần thấp hơn một lớp, vẫn để người nghe nhận ra lúc đổi vai.",
+  "week": "Ở demo mới có một tiếng ghép bắt buộc, giữ hai nguồn của nó trong trần. So hai cách dành chỗ cho câu dẫn.",
+  "onward": "Dành một chỗ trong trần cho bản dẫn tạm ở P07.03.",
+  "source": "Đối chiếu nguồn đang phát trong Channel Rack với vai nghe tại hai mốc Playlist.",
+  "review": "Số đường tín hiệu và số lớp nghe không trùng nhau. Thử tắt tại nguồn trước khi bỏ.",
+  "version": 91
+}

@@ -1,0 +1,115 @@
+{
+  "id": "I07.09",
+  "problem": "Bạn mất cả buổi làm một tiếng chuyển rất tinh tế. Khi bạn định bỏ nó thì thấy tiếc, nhưng cũng không chắc người nghe cần nó. Hãy để vai trò của tiếng ấy quyết định.",
+  "input": "Một chi tiết tự thực hiện có thể ngắt riêng và phần trước sau đủ dài để nghe nó chuẩn bị điều gì. Giữ phiên gốc.",
+  "alternative": "Nếu chỉ có bản thu liền, chọn một lần lặp có thể rút bằng chỉnh clip trên bản sao. Ghi khác biệt về chỗ nối để không nhầm với lợi ích của chi tiết.",
+  "minutes": [
+    4,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.07",
+      "why": "Kiểm tác dụng ngoài mốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.08",
+      "why": "Tách ấn tượng sau nhiều lần lặp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Không nhận ra khác biệt khi nghe hai giây đúng chỗ chi tiết phát có đủ lý do xóa nó không?",
+  "explain": "Có thể nhiệm vụ của nó chỉ lộ khi nghe chuyển đoạn, hoặc người nghe còn nhớ âm ấy từ trước. Cần so đúng độ dài của câu hỏi.",
+  "principles": [
+    "Chi phí đã bỏ ra không lấy lại được bằng cách giữ thêm một lớp. Việc hữu ích là viết lý do âm nhạc mạnh nhất cho cả giữ lẫn bỏ trước khi nghe thử.",
+    "Phân biệt nghe ra âm với nghe ra hệ quả. Một âm rất nhỏ có thể báo điểm về mà khó gọi tên. Một hiệu ứng rất rõ lại có thể giành chú ý từ câu quan trọng hơn."
+  ],
+  "example": "Một đuôi đảo báo trước khi giọng trở lại. A có đuôi, B bỏ. Nghe riêng sát điểm vào không khác nhiều, nhưng nghe từ đoạn nghỉ thì B khiến người nghe hụt nhấn trở về. Nếu gõ điểm vào ổn định hơn ở A mà lời còn rõ, giữ đúng lần báo đó.",
+  "exception": "Nếu cả bài đều có dấu báo giống nhau, lần cuối có thể làm lộ cú bất ngờ. Giữ các lần trước và bỏ riêng lần cuối là lựa chọn khác cần thử.",
+  "steps": [
+    {
+      "action": "Ghi một dự đoán cho A có chi tiết và một cho B bỏ nó. Chọn một nhiệm vụ nghe không cần gọi tên chi tiết, chẳng hạn đoán khi vai chính trở lại.",
+      "check": "Mỗi lý do nói về bài, không nhắc số giờ đã làm.",
+      "undo": "Nếu chưa tìm được vai, thử gõ nhịp, kể lại mạch hoặc nhắc lời trước khi đặt giả thuyết."
+    },
+    {
+      "action": "Trên bản sao Playlist tắt đúng clip và kiểm cả phần gửi còn sót. Xuất hai bản cùng vùng. So ngắn ở mốc rồi dài từ trước lần xuất hiện đầu, cân độ lớn.",
+      "check": "Biết có nhận ra chính âm đó và có thay đổi nhiệm vụ nghe hay không.",
+      "undo": "Nếu ngắt cả track làm mất lớp khác, tách sự kiện riêng rồi xuất lại, giữ đuôi hai bản cùng độ dài."
+    },
+    {
+      "action": "Đảo thứ tự, kiểm thêm nơi chi tiết tái xuất hoặc nơi nó có thể gây tranh. Lưu ngoài phiên nếu bỏ.",
+      "check": "Có lý do giữ, giảm số lần hoặc bỏ, không mất vật liệu gốc.",
+      "undo": "Nếu kết quả đảo theo thứ tự, để cả hai và thử lại sau nghỉ."
+    }
+  ],
+  "checkpoint": "Một người không gọi tên được tiếng chuyển vẫn có thể chỉ ra tác dụng của nó bằng hành động nào?",
+  "compare": "So A/B cùng mốc ngắn và cùng đoạn dẫn dài. Dừng khi quyết định theo hệ quả nghe được, ghi chưa chắc nếu cả hai cách nghe không cho khác biệt lặp lại.",
+  "vary": "Thử để chi tiết chỉ xuất hiện ở lần quay về cuối. So sự chờ đợi với bản dùng nó từ đầu.",
+  "problems": [
+    {
+      "sign": "Luôn muốn giữ vì khó làm",
+      "test": "Viết lý do bỏ có liên quan đến câu chính và kiểm mốc đó trong B.",
+      "remedy": "Cất phiên có chi tiết vào thư mục thử, nghe B như bản độc lập trước khi quay lại."
+    },
+    {
+      "sign": "Bỏ xong cả nền đổi mức",
+      "test": "Kiểm return, đường song song và bộ nén nhóm khi clip ngừng.",
+      "remedy": "Cô lập đường phụ hoặc ghi hệ quả toàn chuỗi, không nhận là chỉ khác một âm."
+    },
+    {
+      "sign": "Không nghe ra trong vòng ngắn",
+      "test": "Nghe từ đoạn chuẩn bị và gõ theo lần vào kế.",
+      "remedy": "Nếu cả hệ quả dài cũng chưa rõ, giữ lựa chọn đơn giản hơn hoặc hoãn. Đừng tăng chi tiết chỉ để chứng minh nó còn đó."
+    }
+  ],
+  "hints": [
+    "Khi bỏ đi, điều gì đáng lẽ khó hơn?",
+    "Thử làm một nhiệm vụ nghe khi không cần biết tên lớp.",
+    "Ngắt riêng một lần xuất hiện và nghe từ đoạn trước tới sau điểm hẹn."
+  ],
+  "assignment": "Tự phản biện một chi tiết yêu thích bằng hai bản có và không. Đưa lý do mạnh nhất cho mỗi phía, so cả ngắn lẫn dài và nêu tình huống khiến bạn đổi quyết định.",
+  "output": "Giữ WAV A có chi tiết và B đã bỏ cùng vùng. Lưu vật liệu riêng kể cả khi không đưa vào phiên chốt.",
+  "evidence": [
+    "Vai dự đoán và lập luận giữ, bỏ",
+    "Dấu ngắn so với hệ quả dài, quyết định và điều kiện đổi ý"
+  ],
+  "marker": "Mốc nghe · lần xuất hiện đầu, điểm được chuẩn bị và nơi có thể bị tranh",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Biết trước chi tiết dễ làm lệch sự chú ý. Tự kiểm không cho biết mọi người nghe sẽ phản ứng giống bạn.",
+  "recheck": "Phát bản bạn không chọn trước sau khi nghỉ và làm lại nhiệm vụ nghe không nhìn timeline.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Lập luận hai phía",
+      "levels": [
+        "Viện thời gian làm",
+        "Nêu vai dự kiến",
+        "Bảo vệ cả giữ và bỏ bằng hệ quả có mốc",
+        "Nêu điều kiện cụ thể làm quyết định đảo"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Kiểm theo ngữ cảnh",
+      "levels": [
+        "Chỉ nghe solo",
+        "Nhận ra chi tiết",
+        "So nhiệm vụ khi nghe ngắn và dài",
+        "Tìm được ích lợi khó nhận ra ở vòng ngắn"
+      ]
+    }
+  ],
+  "recall": "Kiểm một lớp rất dễ nhận ra lúc solo nhưng có thể làm trễ điểm chú ý vào lời. Nộp có và không, so câu ngắn với cả đoạn.",
+  "week": "Với một dấu liên kết giữa phần đầu và phần cuối, thử bỏ lần nhắc lại. Nộp hai bản, so tác dụng gợi nhớ sau quãng dài với sự bất ngờ của bản bỏ.",
+  "onward": "I07.10 dùng lý do hai chiều để chốt một lần sửa quan trọng cho bài tiếp theo.",
+  "source": "Đối chứng bỏ lớp trên phiên riêng, cùng thời điểm phát và bài kiểm chú ý do người học chọn.",
+  "review": "Không dùng độ khó thực hiện thay cho lợi ích âm nhạc.",
+  "version": 91
+}

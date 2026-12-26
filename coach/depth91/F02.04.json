@@ -1,0 +1,101 @@
+{
+  "id": "F02.04",
+  "problem": "Bạn nhớ câu nhảy lên nhưng khi thử từ một phím khác lại nhảy quá xa. Hãy giữ cùng quan hệ giữa hai tiếng.",
+  "input": "Một cặp cao độ rời do bạn tự chọn trong vùng nghe rõ. Dùng cùng tiếng đàn và mức vừa.",
+  "alternative": "Có thể ngân thầm và chỉ hàng thay hát thật. Không cần biết tên quãng chuyên môn trước khi đo.",
+  "minutes": [
+    4,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.03",
+      "why": "Đếm bán âm kể cả phím đen.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.03",
+      "why": "Phân biệt hướng cao với to.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đổi thứ tự hai nốt rời, độ rộng có đổi theo hướng không?",
+  "explain": "Nếu đúng hai cao độ cũ chỉ đảo thứ tự, số bước tuyệt đối giữ nguyên, hướng đảo. Dời một nốt sang quãng tám khác trước khi nghe là một phép khác.",
+  "principles": [
+    "Quãng ở đây là khoảng giữa hai cao độ. Ghi hai đặc điểm độc lập là hướng và độ rộng. Cùng nốt là không bước. Khi đi xuống, số bước vẫn cho độ rộng dương dù hướng mang dấu âm.",
+    "Cao độ tương đối là khả năng tìm quan hệ từ một mốc mới. Khi cả hai nốt cùng dời một lượng, độ rộng được giữ. Khoảng thời gian giữa hai lần nhấp không tham gia phép tính này."
+  ],
+  "example": "Bạn nhớ bước lên. Trên lưới đếm được bốn lần chuyển. Khi thử từ vùng khác bạn chỉ đi ba vì bỏ qua hàng đen. Nghe lại thấy đích gần hơn. Chuyển thêm một hàng và đối chiếu lại, ưu tiên giữ độ rộng khi mục tiêu là tìm đúng quan hệ.",
+  "exception": "Nếu mục tiêu là câu hát dễ chịu ở vùng khác, giữ nguyên độ rộng có thể đẩy nốt ra ngoài tầm. Khi ấy thử mốc khác hoặc chủ động thu hẹp và ghi rõ đã đổi ý đồ.",
+  "steps": [
+    {
+      "action": "Nhấp hai phím rời trong Piano roll. Ngân theo trong đầu, ghi hướng và mức nhảy ước lượng trước khi đếm.",
+      "check": "Nói được tiếng thứ hai ở phía nào của tiếng đầu, kể cả khi âm lượng không tăng.",
+      "undo": "Nếu không rõ, giữ một âm sắc ổn định và thử cặp xa hơn để học hướng."
+    },
+    {
+      "action": "Đếm số hàng di chuyển, đảo thứ tự rồi thử tìm cùng bước nhảy từ mốc khác bằng tai. Chỉ sau đó mới kiểm hàng.",
+      "check": "Kết quả đo cặp mới khớp cả hướng và số bước hoặc lộ sai một phía.",
+      "undo": "Nếu hụt một bước, dò hàng đen gần mốc mới và kiểm bằng đếm ngược thay vì sửa cả hai nốt."
+    }
+  ],
+  "checkpoint": "Đổi thứ tự nghe. Nếu bạn vẫn mô tả ‘lên’, thử chỉ bằng tay theo chiều cao khi nghe mà không nhìn.",
+  "compare": "Giữ lực và âm sắc gần nhau, nghe hai cao độ tách nhau đủ rõ. Dừng khi tìm được cùng quan hệ từ một mốc khác và giải thích một lần sai.",
+  "vary": "Giữ độ rộng, đi xuống từ một điểm đủ cao. Sau đó giữ hướng nhưng thử khoảng nhỏ hơn để tách hai cảm giác.",
+  "problems": [
+    {
+      "sign": "Đúng hướng nhưng sai độ rộng",
+      "test": "Đếm từng hàng từ mốc và kiểm số hàng bị bỏ qua.",
+      "remedy": "Chỉ đổi phím đích rồi thử lại khi giấu hình. Đừng dời mốc để làm khớp đáp án."
+    },
+    {
+      "sign": "Nghe giống nhau dù số bước khác",
+      "test": "Kiểm có nhảy nhầm vùng cùng tên hoặc đổi màu nguồn không.",
+      "remedy": "Dùng cùng một mốc để nghe hai đích tách biệt. Nếu chưa rõ, ghi giới hạn và xác nhận số bằng hình."
+    }
+  ],
+  "hints": [
+    "Sai ở hướng hay số bước?",
+    "Giữ phím đầu rồi đổi phím cuối để tách hai độ rộng.",
+    "Đếm số lần chuyển cả phím đen từ mốc, chuyển từng ấy lần theo cùng hướng ở vùng mới."
+  ],
+  "assignment": "Tự chọn một bước nhảy, tìm lại từ vị trí khác không xem đáp án, sau đó đảo hướng và kiểm độ rộng.",
+  "output": "Ghi dự đoán, hai vị trí xuất phát, số bán âm và nơi tự sửa.",
+  "evidence": [
+    "Hướng và độ rộng hai lượt, cách sửa lần đoán đầu"
+  ],
+  "marker": "Mốc nghe · điểm xuất phát mới",
+  "media": "none",
+  "required": [],
+  "limit": "Phép đếm mô tả khoảng trên bàn phím, không xác định khả năng hát chính xác hay cách viết tên quãng.",
+  "recheck": "Giữ mốc mới, nghe đích đã chọn và một đích lệch một hàng rồi kiểm số bước.",
+  "criteria": [
+    {
+      "axis": 4,
+      "title": "Tách hai thuộc tính",
+      "levels": [
+        "Chỉ mô tả to nhỏ",
+        "Gọi được hướng",
+        "Đảo thứ tự và giải thích số bước giữ nguyên",
+        "Phân biệt đảo thứ tự với chuyển sang quãng tám khác"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Tìm lại quãng",
+      "levels": [
+        "Chỉ lặp đúng hai phím",
+        "Dời có chỉ dẫn",
+        "Tự đoán từ mốc mới và sửa bằng hàng",
+        "Kiểm đúng cả chiều xuống ở vùng khác"
+      ]
+    }
+  ],
+  "recall": "Chọn bước khác đi xuống, tìm lại từ một phím đen rồi kiểm sai lệch dự đoán.",
+  "week": "Một câu riêng phải chuyển sang vùng vừa giọng. Tìm một bước nhảy cần giữ, thử cả giữ và thu hẹp rồi giải thích theo tầm hát.",
+  "onward": "Dùng mốc và đích để so cảm giác dừng trên hai cao độ ở F02.05.",
+  "source": "Khoảng cách hàng trên bàn phím định cao theo 12 bán âm.",
+  "review": "Cùng hướng dễ bị coi là cùng quãng. Khóa phím đầu và dùng phép đảo thứ tự để chọn đích bằng tai.",
+  "version": 91
+}

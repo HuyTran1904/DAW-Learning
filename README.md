@@ -1,4 +1,87 @@
+# DAW Learning 10.0 · Bản phát triển PC
+
+**FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
+
+### Mở dự án trên Windows
+
+Nếu đã cài dự án trên máy này và vừa cập nhật mã giao diện, chạy trong PowerShell ở gốc dự án.
+
+```powershell
+npm.cmd --prefix frontend run build
+.\start-v2.cmd
+```
+
+Mở [Hôm nay](http://127.0.0.1:8765/today). Nếu cổng 8765 đã được dùng, kiểm tra địa chỉ này trước. Để cập nhật phiên cũ, lưu bài, dừng đúng cửa sổ máy chủ bằng Ctrl+C rồi chạy lại. Giữ nguyên đường dẫn thư viện. Không bật thêm AI để học.
+
+Máy mới cần Python 3.11 x64 và Node 22. Chạy các bước sau trước hai lệnh trên. Cần kết nối khi cài phụ thuộc từ mã nguồn.
+
+```powershell
+.\install.cmd --no-pause
+.\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
+npm.cmd --prefix frontend ci
+```
+
+Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist chỉ cần chạy `.\install.cmd` và `.\start-v2.cmd` trong thư mục mới. Trước khi nâng cấp, đọc [cách sao lưu và phục hồi cả hai SQLite](docs/v10/MIGRATION.md). Tệp WAV, MIDI của bạn cần giữ riêng.
+
+### Thử 10.0
+
+- [Học buổi đầu](http://127.0.0.1:8765/learn/self/Z01.01) và mở sổ theo từng phần.
+- Mở sổ [Đảo hợp âm](http://127.0.0.1:8765/learn/self/F03.02) hoặc [Nhóm phách 5/8](http://127.0.0.1:8765/learn/self/A03.06). Chọn **Nghe thử** để so A/B/X, xem lưới nốt và tải MIDI hoặc WAV để thử lại trong FL Studio.
+- Với [bài kiểm đầu ra](http://127.0.0.1:8765/learn/self/Z01.08), mở một WAV ở bước **Nghe thử** để so đầu và cuối trên máy. Tệp không tự lưu khi chuyển bước.
+- [Phòng nghe](http://127.0.0.1:8765/studio/sound) để đối chiếu trống, phím, bass và synth, nghe X và tải phiếu nhận xét.
+- [Sơ đồ FL Studio](http://127.0.0.1:8765/studio/fl) để học thao tác và so WAV giọng cục bộ.
+- [Bản phối](http://127.0.0.1:8765/studio/arrange) để nghe từng bè, thử Solo, so mức A/B và tải MIDI, WAV.
+
+Xem [kết quả kiểm tra](docs/v10/ACCEPTANCE.md), [giới hạn âm thanh](docs/v10/SOUND_LIBRARY.md) và [tiến độ](docs/v10/PROGRESS.md). Các ghi chú dưới đây mô tả những bản trước.
+
 # Music Production Coach AI
+
+## 9.1 · Tự học chuyên sâu · bản thử nghiệm
+
+Trong **Hôm nay → Tự làm nhạc**, mở một bài 9.1 để xem mục tiêu, đầu vào và thời gian tự làm. Cùng một mã bài có đường học từ đầu, thực hành theo từng bước và tự làm từ đề. Chọn lưu nháp để trở lại đúng bước. Sổ cũ dùng tiêu chí cũ cho lượt đang làm. Xem [cách chạy, sao lưu và phạm vi kiểm](docs/zero/9.1/README.md) và [tiến độ từng ID](docs/zero/9.1/progress.tsv). Cả 350 bài có nội dung 9.1 và đều đã qua [kiểm thử mở, lưu nháp, nộp và tự kiểm trên Edge](docs/zero/9.1/STATUS.md). Các cột kiểm thử phần mềm, thực hành trong FL Studio, giáo viên duyệt và học viên thử được theo dõi riêng.
+
+## Tự làm nhạc · Zero to Pro trên PC
+
+Từ project trống đến gói giao EP, với FL Studio trên Windows. Chạy `npm.cmd --prefix frontend run build` sau khi cập nhật giao diện, sau đó chạy `.\start-v2.cmd` và chọn **Hôm nay → [Tự làm nhạc](http://127.0.0.1:8765/learn/self)**. Học ngoại tuyến, không cần bật AI. Chọn [buổi đầu](http://127.0.0.1:8765/learn/self/Z01.01), [tìm lỗi mất tiếng](http://127.0.0.1:8765/learn/self/Z01.08), [kick và bass](http://127.0.0.1:8765/learn/self/P02.06) hoặc [phối dưới giọng hát](http://127.0.0.1:8765/learn/self/A01.10).
+
+350 bài trên 35 học phần và sáu cấp. Các đề phong cách, lượt luyện và phiên bản bài nộp không tăng số bài. Giữ cả thư viện và tệp cùng tên có thêm đuôi `.songs.sqlite3`. Xem [chạy, tự kiểm và phục hồi](docs/zero/GUIDE.md), [mức đã kiểm](docs/zero/STATUS.md) và [phiếu thử tự nguyện](docs/zero/TRIAL.md). Chưa đánh giá hiệu quả học tập.
+
+## DAW Learning 5.7 beta · PC
+
+Mở bằng `start-v2.cmd` rồi vào [Làm bài nhạc đầu tiên](http://127.0.0.1:8765/learn/song) hoặc gõ **em chưa biết gì** trong Studio → AI Coach. Trong Học tập → Lộ trình theo dòng nhạc có 35 bài, ví dụ A/B và MIDI tự soạn. Sổ làm nhạc lưu riêng trên máy ở tệp thêm đuôi `.songs.sqlite3` cạnh thư viện. Giữ bản sao cả hai khi chuyển máy. Khi có thay đổi, chọn Lưu rồi đi, Ở lại hoặc Bỏ thay đổi. Khi đóng tab, trình duyệt chỉ có thể cảnh báo. Sau khi mở lại cần chọn lại tệp để nghe và đo.
+
+Bản thử nghiệm chưa qua cổng truy xuất độc lập hoặc thẩm định giảng dạy. Tắt cả Ollama và MiniLM để dùng tra cứu ngoại tuyến. Xem [kiến trúc và phục hồi](docs/coach-roadmap/v5/ARCHITECTURE.md), [kiểm chứng PC](docs/coach-roadmap/v5/QA-REPORT.md) và [giới hạn](docs/coach-roadmap/v5/STATUS.md).
+
+Thử gõ **Viết vòng hợp âm R&B 4 ô nhịp giọng Dm ở 85 BPM**, sau đó **Cho mình tăng lên 8 ô** rồi **Cho em nghe thử**. Để học mà không cần mô hình, giữ Ollama và MiniLM tắt. Nếu đã cài Ollama, chọn model đã có trên máy. Với máy ít VRAM, ưu tiên Chỉ CPU hoặc quay về Cấu hình 4.0. Ứng dụng không tự tải trọng số. [Hướng dẫn đo model](docs/coach-roadmap/v5/MODELS.md) và [thử nghiệm huấn luyện riêng](docs/coach-roadmap/v5/GPU-READINESS.md).
+
+**FL Studio là DAW mặc định.** Trong **Studio → AI Coach**, thử **Phát cả bài** hoặc mở **Tìm bài học** và bật **Chỉ FL Studio** cùng **Có mẫu A/B**. [Hướng dẫn thực hành và đổi DAW theo dự án](docs/coach-roadmap/TEACHER.md#bắt-đầu-với-fl-studio).
+
+Xem [trạng thái và giới hạn](docs/coach-roadmap/STATUS.md), [cách chạy trên thư viện riêng](docs/coach-roadmap/RELEASES.md) và [bài học đầu tiên](docs/coach-roadmap/TEACHER.md). Khi nâng từ bản cũ, dựng lại kho với `.venv/Scripts/python -m tools.coach_kb build` và giao diện với `npm.cmd --prefix frontend run build`. Mở Studio → AI Coach để đo mono tại mốc, so A/B hoặc nộp MIDI và stem. Lượt hỏi thông thường dùng ngoại tuyến. Tìm nguồn và đánh giá sư phạm vẫn đang kiểm chứng.
+
+## DAW Learning 3.0 trên PC
+
+Xem [hướng dẫn Coach, kho nguồn và nghiệm thu](docs/COACH-3.md). Sau khi build, mở bằng `start-v2.cmd`, chọn Studio → AI Coach. Tra cứu ngoại tuyến luôn sẵn có, Ollama là tùy chọn. Các bước V1 bên dưới được giữ nguyên.
+
+## DAW Learning 2.0 · bản thử riêng trên Windows
+
+Trong **Hồ sơ**, chọn **Tải bản sao** để tạo snapshot. Để thử khôi phục, chọn tệp SQLite tin cậy, kiểm tra số bản ghi và xác nhận tạo bản riêng. Ứng dụng tạo tệp recovered-… cạnh thư viện thử và hiển thị lệnh mở bằng `start-v2.cmd --copy` kèm mã bản sao. Dừng phiên V2 trước khi mở lại. Chạy `start-v2.cmd` không tham số để về thư viện trước đó.
+
+Giữ `start.cmd` cho V1 và thư viện `practice.sqlite3` cạnh app.py. Bản thử React cần Python 3.11, Node 22.22.0 và mạng khi cài từ mã nguồn. Chạy trong PowerShell ở gốc dự án, sau khi đã cài V1 bằng install.cmd.
+
+```powershell
+.venv/Scripts/python -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+.\start-v2.cmd
+```
+
+Nếu có gói thử `DAW-Learning-2-preview-win64.zip`, giải nén sang thư mục mới. Dùng Python 3.11 64-bit, chạy `install.cmd` rồi `start-v2.cmd`. Bản này chứa sẵn giao diện, font và wheel, không cần Node khi chạy. Không giải nén đè lên thư viện cá nhân. Đặt `DAW_OPEN_BROWSER=0` nếu muốn tự mở trình duyệt. V1 vẫn dùng `start.cmd`. Bản thử chưa thay thế toàn bộ chức năng V1.
+
+Mở http://127.0.0.1:8765/today và dùng Ctrl+C để dừng. Nếu cổng bận, đóng đúng phiên V2 cũ. Nếu báo build_required, build lại trước khi mở máy chủ. Mặc định dữ liệu thử ở `.local-grading/v2/preview.sqlite3`. Biến DAW_LIBRARY trên tiến trình server cho phép chọn một **bản sao thử riêng**. Không đặt thành đường dẫn DB cá nhân. Khi thử nâng cấp, đóng ứng dụng ghi dữ liệu, tạo bản sao qua mục Dữ liệu và quyền riêng tư V1, dùng coach.restore.restore để phục hồi sang vị trí thử mới. Giữ nguyên bản gốc. Bản sao V2 chưa được xác nhận cho triển khai thật.
+
+Trong frontend dùng npm.cmd run lint, typecheck, test:unit, build rồi test:e2e (Edge). E2E tự tạo thư viện tạm và cổng riêng. Chạy `.venv/Scripts/python -m pytest tests/test_classroom.py tests/test_v2_baseline.py` từ gốc cho API và SQLite. Xem docs/v2/ACCEPTANCE.md.
 
 **Windows 1.0.0rc1** · [Thay đổi, bằng chứng kiểm thử và giới hạn](docs/BIG_UPGRADE_STATUS.md)
 

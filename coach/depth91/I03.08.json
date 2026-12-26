@@ -1,0 +1,112 @@
+{
+  "id": "I03.08",
+  "problem": "Đổi hẳn người dẫn khiến hai đoạn nghe như ghép nhầm, nhưng kéo vang qua biên lại làm mờ nhấn mới. Cần giữ dấu liên hệ tối thiểu nào?",
+  "input": "Hai đoạn tự làm khác mật độ hoặc màu chính, một chi tiết có thể tắt riêng trước và sau biên.",
+  "alternative": "Chỉ có âm thanh đã in, dùng một lát nền riêng do bạn tạo để thử nối. Không cắt từ bản nhạc chưa có quyền sử dụng.",
+  "minutes": [
+    5,
+    14,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.02",
+      "why": "Nối hai âm trong một câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.07",
+      "why": "So việc cất và trả một vai.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một chi tiết nối có buộc phải vang liên tục qua vạch phân đoạn không?",
+  "explain": "Không. Tai có thể nối hai lần xuất hiện cùng nhịp hoặc chất tiếng dù giữa chúng có khoảng im. Biên rõ và sự liên hệ là hai mục tiêu cần kiểm riêng.",
+  "principles": [
+    "Dấu xuyên suốt là nét nghe được mà người nghe mang từ cảnh trước sang cảnh sau. Khác việc đổi nguồn giữa một câu, ở đây có thể thay hẳn tốc độ hoạt động và trọng tâm nhưng vẫn để lại dấu quan hệ.",
+    "Ba cách thử gồm giữ một lớp qua biên, thu nó thành một nhấn hoặc gợi lại sau khoảng nghỉ. Nếu giữ quá nhiều chi tiết, tai có thể không biết ngay lúc nào vai mới bắt đầu."
+  ],
+  "example": "Đoạn trước dày, đoạn sau chỉ còn một đường mảnh. Thử để đuôi nền cũ sang phần sau. Nếu nhấn đầu mới mờ, cắt đuôi trước biên và gợi lại cùng nhịp ở khoảng thở sau. Chọn bản còn liên hệ mà nghe được nhấn đầu.",
+  "exception": "Hai đoạn cần gây cảm giác đứt hướng có thể hợp với cách cắt hẳn. Khi bỏ dấu mà điểm đến rõ và vẫn đúng ý, giữ sự đột ngột.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu hai ô trước biên và nơi vai mới nhận lượt. Lưu bản cắt dứt, phát qua biên khi không nhìn.",
+      "check": "Mô tả được cảm giác đổi cảnh và chi tiết đầu còn nhớ của phần sau.",
+      "undo": "Nếu có bụp ở mép, sửa lỗi cắt trước khi chấm tính liên tục."
+    },
+    {
+      "action": "Trên bản sao giữ một nét từ phần trước vào sau biên. Tắt và trả riêng nét đó, không đổi mức của hai vai chính.",
+      "check": "Chỉ được điều giúp nhận ra quan hệ và phần mới bị che nếu có.",
+      "undo": "Nếu nghe như vẫn ở đoạn cũ, rút lớp qua biên còn một đầu nhấn rồi so."
+    },
+    {
+      "action": "Tạo phương án chi tiết chỉ có hai bên, không vang trong khe nối. Nghe từ xa hơn qua cả câu đầu của phần mới.",
+      "check": "Biết điểm tương đồng có còn khi âm không liền và người dẫn mới có đủ chỗ.",
+      "undo": "Nếu giống hai tiếng ngẫu nhiên, giữ một nét nhịp dễ nhận hơn hoặc quay lại cách cắt dứt."
+    }
+  ],
+  "checkpoint": "Khi không có âm ở đúng biên, dấu nào nối được hai phía? Nếu chưa thể nhắc nó, nghe riêng hai lần xuất hiện.",
+  "compare": "Giữ độ dài phần trước sau và mức vai chính. So cắt hẳn, giữ liền và gợi lại theo hai câu hỏi riêng về mối liên hệ và độ rõ của đích.",
+  "vary": "Đảo hướng từ đoạn thưa vào dày, đặt lại dấu ở nơi chưa bị nhiều cú mới che.",
+  "problems": [
+    {
+      "sign": "Đuôi nối làm nhòe biên",
+      "test": "Tắt riêng đuôi rồi kiểm âm đầu mới có rõ trở lại không.",
+      "remedy": "Rút đuôi hoặc giữ một nhấn ngắn, xác nhận khi nghe từ trước hai ô."
+    },
+    {
+      "sign": "Không thấy hai đoạn liên quan",
+      "test": "Gõ lại dấu ở cả hai phía, kiểm nhịp nhận diện có đổi lẫn với màu không.",
+      "remedy": "Giữ một yếu tố chung thay vì đổi đồng thời mọi dấu, so với cắt hẳn."
+    },
+    {
+      "sign": "Ba bản nghe giống nhau",
+      "test": "Solo chi tiết kiểm nó có qua đầu ra thật không, nghe lại ở mức nhỏ có nền.",
+      "remedy": "Nếu chỉ nhận ra khi solo, đổi vị trí hoặc bỏ chi tiết và ghi giới hạn."
+    }
+  ],
+  "hints": [
+    "Ở phần sau, âm đầu tiên nào cần nghe rõ?",
+    "Tắt riêng thứ bắc qua biên rồi gõ dấu quen ở hai đầu.",
+    "Thử để đúng một nhấn cũ hoặc một lần gợi lại, giữ nguyên vai mới trong cả hai cách."
+  ],
+  "assignment": "Nối hai đoạn đổi trọng tâm mạnh. Tự chọn chi tiết xuyên suốt, so với cắt hẳn và một cách nối khác. Bảo vệ độ rõ của điểm tới và mức liên hệ bạn muốn.",
+  "output": "Lưu ba phiên bản biên và một sơ đồ dấu chung trong project, ghi lựa chọn sau lượt nghe trọn.",
+  "evidence": [
+    "Dấu hai phía và kết quả khi cắt hẳn",
+    "Tác dụng khi giữ liền hoặc gợi lại và độ rõ của nhấn mới"
+  ],
+  "marker": "Mốc nghe · hai ô trước biên đến hết câu đầu mới",
+  "media": "optional",
+  "required": [],
+  "limit": "Nhận ra chi tiết do đã xem Playlist dễ hơn nghe lần đầu. Kiểm bằng nhắc lại khi không nhìn.",
+  "recheck": "Phát bản đã chọn từ một mốc khác, ghi âm đầu mới và điều còn nhớ từ phần trước rồi mở các đường riêng.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Dấu chung qua đổi vai",
+      "levels": [
+        "Chỉ thấy mép",
+        "Nhận ra một tiếng",
+        "Nhắc dấu cả hai phía và kiểm khi bỏ",
+        "Nghe được liên hệ dù có khoảng im"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo vệ biên",
+      "levels": [
+        "Nối mọi đuôi",
+        "Có bản cắt",
+        "So ba cách theo quan hệ và đích",
+        "Chọn cắt dứt khi nối làm hại chủ ý"
+      ]
+    }
+  ],
+  "recall": "Nối đoạn thưa vào đoạn đông chỉ bằng chi tiết trước và sau khe. So với giữ liền và bỏ hoàn toàn.",
+  "week": "Đổi nhân vật chính ở lần về cuối khi không thể dùng âm tàn. So hai dấu khác nhau với cắt hẳn và kiểm lại khi nghe sau toàn bộ câu trước.",
+  "onward": "Xem chi tiết nối nào vô tình chiếm câu cuối trong I03.09.",
+  "source": "Đối chứng ba kiểu hiện diện của một nét qua biên hai cảnh trong Playlist.",
+  "review": "Nghe liền và nghe có liên hệ là hai kết quả độc lập. Kiểm cả điểm khởi động của vai mới.",
+  "version": 91
+}

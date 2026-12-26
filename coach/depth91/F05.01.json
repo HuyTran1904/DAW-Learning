@@ -1,0 +1,102 @@
+{
+  "id": "F05.01",
+  "problem": "Bạn nghe WAV chạy nhưng không biết thanh nào đang điều khiển nó. Hãy lần từ nguồn đến Mixer và chỉ chỗ có thể kiểm tiếng chưa qua xử lý.",
+  "input": "Một WAV bạn có quyền dùng, đoạn phát rõ và một dự án thử có đường Master đã kiểm. Hạ mức nghe trước khi phát.",
+  "alternative": "Bài làm được hoàn toàn với tệp. Không bật micro. Nếu thiếu giao diện thu, đánh dấu phần đầu vào phần cứng chưa kiểm.",
+  "minutes": [
+    5,
+    12,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "Z01.07",
+      "why": "Theo được cột mức tới đầu ra.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z01.08",
+      "why": "Biết dừng khi không tìm thấy tín hiệu.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Khi tắt hiệu ứng của một insert mà tiếng vẫn đổi lúc tắt xử lý trên Master, bạn đã nghe được bản khô ở đâu?",
+  "explain": "Insert là một dải kênh trên Mixer. Tệp đi qua kênh nguồn rồi tới nơi được gán. Âm khô nghĩa là chưa qua xử lý đang xét, không đảm bảo bản thân tệp chưa từng qua xử lý.",
+  "principles": [
+    "Gain đầu vào điều chỉnh mức tại điểm nhận tín hiệu. Đầu vào thu thật có thể đã biến dạng trước khi đến Mixer. Phát tệp chỉ kiểm phần sau khâu thu.",
+    "Ở bài Z01 bạn theo vạch để tìm chỗ mất tiếng. Lần này cần xác định tín hiệu đi qua khâu nào trước và sau một hiệu ứng. Master là nơi nhận tổng, có thể còn xử lý riêng."
+  ],
+  "example": "Tắt hiệu ứng trên insert, tiếng vẫn vang. Tắt đường gửi sang kênh vang trên bản thử thì phần vang biến mất. Bạn đã tìm ra một nhánh song song, cần ghi rõ đường đó khi mô tả tiếng khô.",
+  "exception": "Nếu WAV đã chứa tiếng vang, bỏ toàn bộ hiệu ứng đang mở cũng không khôi phục được tín hiệu trước lúc thu hoặc xuất.",
+  "steps": [
+    {
+      "action": "Đưa WAV lên Playlist trong bản thử, mở đúng Audio Clip và gán sang một insert trống trên Mixer. Ghi số kênh và kiểm đường tới Master ở mức nhỏ.",
+      "check": "Đầu đoạn trùng lúc cột mức insert hoạt động, tắt riêng nó làm đường chính im.",
+      "undo": "Nếu vẫn nghe, kiểm clip cùng phát, kênh gán và nhánh khác. Không đổi thiết bị thu để chữa định tuyến tệp."
+    },
+    {
+      "action": "Kiểm các khe hiệu ứng trên insert và Master. Với một xử lý sẵn có ở mức an toàn, so bật và bỏ qua riêng nó, ghi điểm trước và sau. Nếu cả hai trống, ghi đường hiện tại và vị trí sẽ đặt xử lý.",
+      "check": "Chỉ đúng chặng được bỏ qua và phần âm nào còn qua xử lý khác.",
+      "undo": "Nếu một bên bật lên quá to, dừng, hạ mức nghe rồi cân lại trước khi so. Trả trạng thái xử lý ban đầu."
+    }
+  ],
+  "checkpoint": "Nếu chỉ có tệp, bạn có xác minh được mức gain lúc thu không? Khoanh phần đường mình đã thực sự kiểm.",
+  "compare": "Phát đúng cùng một đoạn, giữ Master và thiết bị nghe. So tắt kênh với bỏ qua hiệu ứng, chỉ rõ thao tác nào ngắt đường và thao tác nào để tiếng đi tiếp.",
+  "vary": "Dùng nguồn khác cùng dự án, tìm nơi có thể đổi mức trước hiệu ứng mà không đổi mức mọi kênh.",
+  "problems": [
+    {
+      "sign": "Tắt insert mà vẫn còn tiếng",
+      "test": "Tắt từng clip cùng mốc, kiểm số đích trên kênh nguồn và đường gửi song song.",
+      "remedy": "Gán đúng insert thử rồi lặp lại thao tác tắt. Giữ nguyên Master để còn phát hiện nhánh khác."
+    },
+    {
+      "sign": "Bỏ qua xử lý mà vẫn nghe vang",
+      "test": "Nghe WAV trong dự án sạch, so nhánh gửi và Master ở cùng mức.",
+      "remedy": "Nếu vang đã nằm trong tệp, ghi giới hạn. Nếu do nhánh gửi, tách đường ấy khi cần nghe khô rồi khôi phục."
+    }
+  ],
+  "hints": [
+    "Điểm nào là nơi đầu tiên bạn thấy cột mức chạy theo tệp?",
+    "Tắt đúng insert dự đoán rồi bật lại, chỉ đường nào vẫn phát.",
+    "Theo số gán từ kênh Audio Clip sang Mixer, tắt riêng một khe hiệu ứng rồi so với tắt cả kênh."
+  ],
+  "assignment": "Từ WAV khác của bạn, vẽ đường đi tới Master, đánh dấu một điểm trước và sau xử lý. Chứng minh bằng hai thao tác có thể trả lại và ghi phần đầu vào chưa kiểm.",
+  "output": "Sơ đồ tên kênh, điểm nghe khô tương đối và kết quả hai phép thử.",
+  "evidence": [
+    "Nguồn, insert, nhánh gửi nếu có và Master",
+    "Khi tắt kênh, khi bỏ qua xử lý và giới hạn ở đầu thu"
+  ],
+  "marker": "Mốc kiểm · đoạn cột mức đi theo nguồn",
+  "media": "none",
+  "required": [],
+  "limit": "Ứng dụng không quan sát cổng thu, đường nghe trực tiếp hay mức thiết bị. Tệp chỉ kiểm tuyến phát lại.",
+  "recheck": "Đóng mở lại bản thử, tắt đúng một insert và kiểm toàn đường sau khi bật lại.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Theo đúng đường",
+      "levels": [
+        "Chỉ được Master",
+        "Tìm thấy một cột chạy",
+        "Gán và xác minh đường bằng tắt kênh",
+        "Tìm nhánh song song trên nguồn mới"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Xác định tiếng khô",
+      "levels": [
+        "Coi WAV luôn khô",
+        "Chỉ tên hiệu ứng",
+        "Nêu rõ trước sau khâu nào và giới hạn đầu thu",
+        "Tách xử lý trong tệp khỏi xử lý đang bật"
+      ]
+    }
+  ],
+  "recall": "Đổi sang một nguồn nhạc cụ trong máy. Chỉ điểm vào Mixer, so với đường WAV và ghi khâu thu nào vẫn chưa thể kiểm.",
+  "week": "Mở dự án cũ của bạn có nhánh hiệu ứng. Vẽ cả đường chính lẫn đường phụ, dự đoán tiếng còn lại khi bỏ từng nhánh rồi kiểm.",
+  "onward": "Dùng sơ đồ này để tìm chặng đầu tiên có dấu hiệu quá tải ở F05.02.",
+  "source": "Image-Line Mixer và Channel settings, kiểm đường phát tệp cục bộ.",
+  "review": "Khô chỉ có nghĩa so với khâu đang xét. Tắt riêng từng nhánh và giới hạn kết luận ở tuyến đã thử.",
+  "version": 91
+}

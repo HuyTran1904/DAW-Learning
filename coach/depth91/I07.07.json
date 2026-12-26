@@ -1,0 +1,120 @@
+{
+  "id": "I07.07",
+  "problem": "Sau khi dọn nền ở điệp khúc bạn thấy lời rõ hơn. Đến lúc mở bài, chiếc đàn đứng một mình lại mỏng như thiếu thân. Cần xác định tác dụng phụ trước khi chốt.",
+  "input": "Một bản gốc và một phiên chỉ đổi xử lý một nguồn hoặc nhóm. Cần cả lúc nguồn lộ rõ và lúc nó đứng sau một vai khác.",
+  "alternative": "Không cần plugin thêm. Thử đổi mức một nhóm ở bản sao và nghe ba mốc. Nếu bài quá dài, lưu bản trọn rồi nộp hai trích đoạn cùng vùng bao phủ các mốc gần nhau.",
+  "minutes": [
+    4,
+    12,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.06",
+      "why": "Chọn mục ưu tiên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.09",
+      "why": "Giới hạn thay đổi theo thời gian.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Căn mức và mốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nơi dễ lộ tác dụng phụ nhất có luôn là hai giây ngay cạnh chỗ vừa sửa không?",
+  "explain": "Một điều chỉnh trên kênh đi theo mọi lần kênh ấy phát. Nó có thể lộ rõ nhất tại đoạn rất xa nơi không còn nền che đi.",
+  "principles": [
+    "Vùng mục tiêu là nơi mong nghe thay đổi. Vùng bảo vệ là nơi có chi tiết không muốn mất. Chọn một vùng dùng chung đường xử lý và một vùng ít liên quan để nhận ra khác biệt toàn bản.",
+    "Nếu vùng tưởng không liên quan cũng đổi, kiểm bù mức chung, nén tổng, điểm xuất và các nguồn biến thiên giữa hai lần phát. Đừng quy tất cả cho nút vừa chạm."
+  ],
+  "example": "Cắt bớt thân đàn trên bus để giọng rõ. So cùng mức thấy lúc đàn mở bài bị mỏng, nhưng chỗ chỉ còn trống giữ nguyên. Thử giới hạn chỉnh vào đoạn có giọng, nghe lại hai mép. Nếu thân trở lại mà không có bước nhảy, ưu tiên sửa cục bộ.",
+  "exception": "Khi một tiếng rền có mặt suốt mọi lần đàn vào, áp dụng cho cả kênh có thể hợp hơn nhiều đoạn điều khiển. Phải nghe cả phần đàn lộ trước khi chọn.",
+  "steps": [
+    {
+      "action": "Trước khi nghe B, ghi trong Playlist một mốc mục tiêu, một mốc cùng nguồn ở vai khác và một mốc ngoài nhóm. Viết chi tiết cần giữ ở từng nơi.",
+      "check": "Ba dự đoán khác nhau có thể kiểm được.",
+      "undo": "Nếu mọi nguồn qua cùng bus cuối, ghi rõ mốc nào chỉ ít liên quan thay vì gọi độc lập."
+    },
+    {
+      "action": "Xuất A và B cùng vùng. Căn đầu và cân mức theo vùng ổn định. Nghe A/B ở từng dấu theo cùng thứ tự rồi đảo cả lượt.",
+      "check": "Ghi cải thiện, tổn thất hoặc chưa nghe khác riêng cho từng vùng.",
+      "undo": "Nếu cả ba cùng lớn hơn, kiểm thay đổi gain và bộ giới hạn cuối trước khi đánh giá màu."
+    },
+    {
+      "action": "Trên bản sao, so thay đổi cả kênh với giới hạn theo đoạn nếu có tổn thất. Phát qua hai mép và đoạn kết.",
+      "check": "Giữ ích lợi ban đầu và biết chi phí điều khiển thêm.",
+      "undo": "Nếu phiên cục bộ tạo bước gãy, làm đường chuyển êm hơn hoặc quay về thay đổi toàn kênh ít hơn."
+    }
+  ],
+  "checkpoint": "Nếu chi tiết mất ở mốc không có âm từ kênh vừa sửa, đường nào vẫn nối chúng?",
+  "compare": "Đối chiếu ba mốc ở cùng mức bù căn ban đầu, tránh cân từng chữ để che mất chính thay đổi cần phát hiện. Dừng khi lợi ích xứng đáng hoặc trả gốc.",
+  "vary": "Đổi vai vùng bảo vệ thành đoạn có đuôi vang kéo qua ranh giới thay vì thân âm lộ.",
+  "problems": [
+    {
+      "sign": "Bản sửa mất thân khi nền nghỉ",
+      "test": "Tắt riêng thay đổi trên cùng kênh tại đoạn thưa.",
+      "remedy": "Giới hạn theo câu hoặc giảm lượng tác động, kiểm cả khi vào lại đoạn dày."
+    },
+    {
+      "sign": "Mốc ngoài nhóm cũng đổi",
+      "test": "Kiểm đầu ra chung và xuất lại cùng bản gốc hai lần.",
+      "remedy": "Nếu hai lần gốc cũng khác, giữ nguồn biến thiên cố định trên bản sao và thử lại."
+    },
+    {
+      "sign": "Chưa nghe cải thiện ở mốc chính",
+      "test": "Đảo thứ tự và thử nghe khi không nhìn tên.",
+      "remedy": "Nếu chỉ có tổn thất, loại bản sửa. Nếu chưa rõ cả hai, giữ gốc và nêu giới hạn."
+    }
+  ],
+  "hints": [
+    "Ở đâu nguồn bị sửa đứng một mình?",
+    "Kiểm một mốc cùng kênh và một mốc đường khác.",
+    "Bỏ qua đúng xử lý khi nguồn lộ rồi thử giới hạn nó vào vùng cần thiết."
+  ],
+  "assignment": "Kiểm một thay đổi qua ba mốc đã chọn trước. Nộp gốc và thử, chỉ ra điều được lợi, phần cần bảo vệ và chọn giữ toàn kênh, giới hạn hay bỏ.",
+  "output": "Lưu WAV A/B cùng đầu cuối và phiếu ba mốc. Nếu phải nộp trích đoạn, ghi rõ phần chỉ kiểm được ở bản trọn.",
+  "evidence": [
+    "Ba dự báo trước khi nghe và dấu phải giữ",
+    "Kết quả từng mốc sau cân và quyết định phạm vi"
+  ],
+  "marker": "Mốc nghe · mục tiêu, cùng đường ở vai khác và vùng ít liên quan",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không phát hiện tổn thất ở hai mốc không bảo đảm phần còn lại nguyên vẹn. Cần nghe cả bài trước khi giao.",
+  "recheck": "Phát liền từ đoạn thưa sang dày và nghe kết. Kiểm lại mốc ít liên quan trước để tránh chỉ chờ nghe cải thiện.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm tác động ngoài vùng",
+      "levels": [
+        "Lặp đúng chỗ sửa",
+        "Kiểm thêm một đoạn",
+        "Chọn hai mốc có quan hệ khác và kiểm trước sau",
+        "Nhận ra thay đổi toàn bản hoặc nguồn không lặp"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định phạm vi",
+      "levels": [
+        "Giữ mọi sửa",
+        "Nêu được tổn thất",
+        "So cả kênh với giới hạn hoặc trả gốc",
+        "Tính cả tác hại ở biên và chi phí kiểm"
+      ]
+    }
+  ],
+  "recall": "Kiểm một sửa tiếng nền ở phần kết bằng mốc mở bài cùng đường và một đoạn không có nguồn ấy. Nộp trước sau và ghi phạm vi an toàn.",
+  "week": "Trên nhóm có nhiều bè đổi vai, so gốc và thử làm rõ một bè ở đoạn giữa. Kiểm hai bè còn lại ở hai vị trí khác nhau rồi quyết định nên đổi bus hay nguồn.",
+  "onward": "Khi nhận xét không ổn định sau nhiều lần so, chuyển sang I07.08.",
+  "source": "So ba mốc đã định trước trên hai WAV của cùng phiên và kiểm các đường chung trong Mixer.",
+  "review": "Không coi hai đoạn kiểm là bảo đảm cho toàn bài.",
+  "version": 91
+}

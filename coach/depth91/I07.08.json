@@ -1,0 +1,113 @@
+{
+  "id": "I07.08",
+  "problem": "Sau khi lặp một âm xát, bạn nghe nó khắp bài. Một lúc sau trở lại, chính câu vừa sửa nghe tối. Hãy tách nhận xét lặp lại khỏi ấn tượng phụ thuộc buổi nghe.",
+  "input": "Hai bản đã lưu cùng một câu đầy đủ, hai khoảng nghe có giờ ghi và một khoảng nghỉ không nghe giữa chúng. Dành thêm thời gian nghỉ tùy điều kiện.",
+  "alternative": "Không có người thứ hai thì dùng ghi chú riêng từng lượt. Nếu chưa thể nghỉ, lưu phiếu đầu và để lượt sau trống đến lúc thực hiện được.",
+  "minutes": [
+    3,
+    16,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.04",
+      "why": "Ghi dấu tìm lại được.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.02",
+      "why": "Kiểm mức và thứ tự.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Một lần đổi ý sau khi nghỉ có đủ để kết luận tai mệt là nguyên nhân duy nhất không?",
+  "explain": "Còn có thể do đổi thứ tự, mức nghe, tiếng nền phòng, kỳ vọng hoặc cách bạn tập trung vào một âm. Phép thử này kiểm độ ổn định của nhận xét.",
+  "principles": [
+    "Lặp một chi tiết làm ta chú ý nhiều tới nó và ít chú ý đường đi cả câu. Cảm giác khó chịu với một phần và tác động của phần đó lên mục tiêu toàn bài là hai nhận xét cần ghi riêng.",
+    "Giữ nguyên phiên, mốc, thiết bị và mức nghe thoải mái khi quay lại. Đừng vừa nghe vừa đọc kết luận cũ. Đảo thứ tự giúp tìm một nguồn thiên lệch nhưng tự nó cũng thay đổi điều kiện."
+  ],
+  "example": "Trước nghỉ bạn muốn hạ phụ âm vì vừa nghe lặp. Sau nghỉ phát cả câu thấy bản đã hạ khó hiểu từ hơn. Nghe thêm lần đối chứng ở câu khác. Nếu vấn đề không lặp lại, giữ gốc và hoãn sửa rộng.",
+  "exception": "Nếu cùng phụ âm vẫn lấn chữ kế ở nhiều lượt nghe trọn, không nên gạt bỏ bằng lý do đã nghe lâu. Khoanh riêng sự kiện rồi thử can thiệp nhỏ có đối chứng.",
+  "steps": [
+    {
+      "action": "Trong trình phát nghe một lượt toàn câu ở mức dễ chịu. Ghi giờ, thứ tự, mốc, độ chắc và ý định sửa, sau đó cất phiếu mà chưa thay project.",
+      "check": "Có bản ghi đầu độc lập và đúng tên phiên.",
+      "undo": "Nếu quên mức cũ, ghi dấu núm hiện tại và bắt đầu lại từ một lượt có thể lặp."
+    },
+    {
+      "action": "Dừng phát và rời việc nghe trong một khoảng nghỉ thực. Khi trở lại giữ thiết bị, phát từ trước câu theo thứ tự ngược. Ghi nhận xét mới trước khi xem phiếu cũ.",
+      "check": "Có hai giờ và hai mô tả không chép lại nhau.",
+      "undo": "Nếu môi trường đã đổi, đánh dấu điều kiện khác và tránh quy kết quả riêng cho việc nghỉ."
+    },
+    {
+      "action": "Mở hai phiếu. Chọn một dấu còn lặp hoặc ghi rõ điểm đảo. Kiểm lại ở một câu không được lặp trước đó.",
+      "check": "Quyết định có lý do giữ, sửa hẹp hoặc hoãn.",
+      "undo": "Nếu vẫn phân vân, lưu cả hai phiên và dừng lượt chỉnh, không tăng mức để ép kết luận."
+    }
+  ],
+  "checkpoint": "Khi bạn luôn chọn bản vừa phát sau, làm thế nào kiểm ảnh hưởng thứ tự vào một buổi khác?",
+  "compare": "Giữ nguyên tệp và thiết bị. Nếu nhận xét đảo, ưu tiên lưu hai bản và kiểm lần khác thay vì xử lý thêm. Dừng nghe khi khó chịu.",
+  "vary": "Ở lượt khác giữ cả thứ tự cố định, chỉ thay từ lặp một chữ sang nghe trọn câu rồi ghi cách thay đổi chú ý.",
+  "problems": [
+    {
+      "sign": "Đọc phiếu cũ rồi mới nhận ra",
+      "test": "Thử nghe câu chưa đánh dấu trước khi đọc nhận xét.",
+      "remedy": "Để phiếu ra ngoài tầm mắt, mô tả lại bằng từ riêng và ghi mức chắc."
+    },
+    {
+      "sign": "Sau nghỉ mọi thứ nghe nhỏ hơn",
+      "test": "Kiểm đường phát, thiết bị và vị trí điều khiển cũ.",
+      "remedy": "Khôi phục điều kiện tương đương nếu có thể. Nếu không, ghi lượt không cùng điều kiện."
+    },
+    {
+      "sign": "Không còn phân biệt hai bản",
+      "test": "Thử cùng mốc từ cả câu ở buổi khác, không tăng âm lượng.",
+      "remedy": "Giữ bản ổn định, ghi chưa thấy lợi ích thay vì chấm một phiên thắng."
+    }
+  ],
+  "hints": [
+    "Bạn vừa nghe cả ý hay chỉ một âm?",
+    "Cất ghi chú, phát từ câu trước và ghi điều gây chú ý đầu tiên.",
+    "Lưu hai phiên, dừng nghe rồi trở lại cùng mức với thứ tự đảo trước khi chọn."
+  ],
+  "assignment": "Viết hai phiếu độc lập trước và sau một khoảng nghỉ thật cho một lựa chọn đang phân vân. Nêu điều ổn định, điều bị nhiễu và quyết định có nên sửa ngay.",
+  "output": "Lưu giờ nghe, thứ tự và kết luận từng phiếu trong sổ. Để nháp nếu mới có một lần nghe.",
+  "evidence": [
+    "Điều kiện, giờ và nhận xét trước nghỉ",
+    "Giờ, thứ tự và nhận xét sau nghỉ",
+    "Điểm lặp, yếu tố chưa kiểm soát và quyết định"
+  ],
+  "marker": "Mốc nghe · câu đầy đủ và chi tiết từng bị lặp",
+  "media": "none",
+  "required": [],
+  "limit": "Tự đối chiếu không chẩn đoán sức nghe và không tách hoàn toàn kỳ vọng khỏi ảnh hưởng thời gian.",
+  "recheck": "Lặp ở buổi khác, giữ thứ tự cố định rồi mới đổi thứ tự. Kiểm xem chính mốc nào còn khó chịu trong toàn bản.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ điều kiện so",
+      "levels": [
+        "Chỉ nhớ mang máng",
+        "Có một phiếu",
+        "Có hai thời điểm, mức và thứ tự rõ",
+        "Đánh dấu được yếu tố đổi ngoài dự kiến"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định khi bất định",
+      "levels": [
+        "Sửa ngay khi đổi ý",
+        "Biết mình đổi ý",
+        "Nêu dấu lặp và lúc nên hoãn",
+        "Thiết kế lượt sau tách được thiên lệch thứ tự"
+      ]
+    }
+  ],
+  "recall": "Kiểm một quyết định về độ nặng trầm ở buổi khác. Lập hai phiếu có nghỉ, giữ thứ tự giống nhau và so phần còn lặp khi nghe cả đoạn.",
+  "week": "Với một chuyển cảnh dài, thử hai lượt có nghỉ, một lượt tập trung vào đuôi và một lượt theo vai chính. Nêu vì sao thay điểm chú ý giới hạn điều có thể quy cho nghỉ.",
+  "onward": "I07.09 dùng hai góc nghe này để chất vấn chi tiết bạn đầu tư nhiều nhất.",
+  "source": "Nhật ký nghe hai thời điểm trên cùng tệp và một mốc đối chứng chưa lặp nhiều.",
+  "review": "Không biến ảnh hưởng buổi nghe thành chẩn đoán y khoa hoặc tự điền kết quả sau nghỉ.",
+  "version": 91
+}

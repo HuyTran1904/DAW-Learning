@@ -1,0 +1,132 @@
+{
+  "id": "A01.08",
+  "problem": "Đúng lúc có chữ cần nghe nhất, mọi phương án đổi hợp âm đều kéo tai xuống nền. Nếu im một phần ở đó, câu còn đi tới được không?",
+  "input": "Lead tự viết có một nốt cần giải và hai phía đủ gợi hướng đi. Cần bass và bè giữa thay đổi độc lập trên bản sao.",
+  "alternative": "Không có giọng thu thì dùng một câu nhạc cụ của bạn có trọng âm và khoảng lấy đà rõ. Ghi chỉ kiểm đường đi của câu, chưa kiểm lời.",
+  "minutes": [
+    5,
+    16,
+    19
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.01",
+      "why": "Xác định điều cần giữ trên nốt neo.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.07",
+      "why": "Theo một đường căng và giải.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P06.07",
+      "why": "Tạo chuyển động bằng cách bớt lớp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu mọi nhạc cụ đệm ngừng đúng điểm dự kiến đổi hợp âm, cảm giác hòa âm có nhất thiết biến mất cùng lúc không?",
+  "explain": "Người nghe còn có thể dự đoán theo âm trước, đường đi của lead và nhịp đã hình thành. Khoảng nghỉ có thể làm đích đến rõ hơn hoặc làm mất căn cứ để chờ.",
+  "principles": [
+    "Khoảng trống cũng có cấu trúc. Quyết định lớp nào rời, âm nào còn, lúc nào trở lại và ai giữ nhịp trong khoảng đó. Một nốt bass còn giữ, một đuôi vang hay một lần im thật cho những lượng thông tin khác nhau.",
+    "Tách im về mặt lệnh khỏi im thực trong âm thanh. Pedal và đuôi hiệu ứng có thể tiếp tục nêu hòa âm cũ. Nghe từ trước điểm trống để biết lực dự đoán còn không rồi kiểm nơi tái nhập để biết câu thật sự đã về đâu."
+  ],
+  "example": "Một chữ căng vốn bị bè giữa cọ sát. A cho nền trả lời ngay bằng khối mới. B rút bè giữa dưới chữ và để bass làm mốc tới lúc đáp. Nếu B mở chỗ mà người nghe vẫn gõ đúng nơi vào, giữ B. Nếu lại nghe bass ép một cách giải không mong muốn, thử ngừng cả bass.",
+  "exception": "Một đoạn ít nhịp, lead còn đổi hướng tự do, có thể cần một tiếng đỡ để người nghe nhận được điểm về. Bỏ hết nền chỉ vì muốn tối giản có thể làm câu đứt.",
+  "steps": [
+    {
+      "action": "Trước khi sửa, trong Playlist đánh dấu điểm dự kiến đổi nền và nơi bạn muốn người nghe cảm thấy đến. Gõ nhịp từ câu trước khi tắt nền ở mốc đó.",
+      "check": "Có dự đoán riêng cho điểm đổi và điểm đến. Biết ai đang giữ mạch.",
+      "undo": "Nếu tắt trực tiếp cắt luôn đuôi, thử rút lệnh trong bản sao để nghe phần ngân thật thay vì ngắt cả đường ra."
+    },
+    {
+      "action": "Tự tạo hai phương án có cùng lead và cùng thời lượng. Một phương án có câu trả lời hòa âm, phương án kia dành chỗ bằng cách chọn lớp rời và cách trở về. Nghe riêng khoảng trống khi có và khi không có pedal.",
+      "check": "Chỉ được âm còn thực sự vang, khoảng nào do tai dự đoán và dấu báo trở lại.",
+      "undo": "Nếu B hụt nhịp, thử giữ một vệt nhịp hoặc rút ngắn thời gian đợi, không tự động trả cả khối."
+    },
+    {
+      "action": "Nghe liền mạch ở cùng mức phần không đổi. Nhắc lại chữ và gõ điểm tái nhập, sau đó nghe từ ngay trong khoảng trống để biết mức phụ thuộc câu trước.",
+      "check": "Có dữ kiện cho độ rõ và tính liên tục, không chỉ nhận xét ít hoặc nhiều lớp.",
+      "undo": "Nếu lần trở lại gây giật, kiểm biên clip và thứ tự các bè trở lại, thử cho một vai báo trước."
+    }
+  ],
+  "checkpoint": "Điều gì báo cho bạn biết hòa âm nên về đâu khi bass ngừng? Nếu phát từ giữa khoảng trống, dự báo ấy còn không?",
+  "compare": "Cân ở phần dẫn không đổi, không bù riêng chỗ im. So A/B ở độ rõ của chữ, khả năng giữ mạch và tác dụng của lần trở về. Dừng khi biết điều phải đánh đổi.",
+  "vary": "Thử một khoảng rỗng đúng lúc dự kiến về thay vì trước đó. Thiết kế cách xác nhận hoặc trì hoãn đích ở phía sau.",
+  "problems": [
+    {
+      "sign": "Trống trên Piano roll nhưng vẫn nghe khối cũ",
+      "test": "Tắt riêng pedal, kiểm đuôi nhạc cụ và đường vang lần lượt.",
+      "remedy": "Sửa đúng nguồn giữ âm, nghe lại qua biên và giữ phần tan có ích."
+    },
+    {
+      "sign": "Câu trở về nghe hụt",
+      "test": "Gõ theo trước điểm rút rồi kiểm dấu bị mất khi bè rời.",
+      "remedy": "Khôi phục một tín hiệu nhịp hoặc một âm nền, giữ lead nguyên rồi thử lại."
+    },
+    {
+      "sign": "Hai phương án không khác về nhiệm vụ",
+      "test": "Nghe đến sau điểm về, thử không nhìn hình và chỉ chỗ muốn nghỉ.",
+      "remedy": "Nếu vẫn tương đương, bảo vệ cách tiết kiệm hơn hoặc đổi cách tái nhập có vai trò rõ."
+    }
+  ],
+  "hints": [
+    "Ai giữ thời gian trong khoảng trống?",
+    "So từ câu trước với phát ngay trong chỗ rút, tắt riêng phần ngân cũ.",
+    "Rút bè giữa trong một khoảng tự chọn, kiểm tiếng còn lại rồi tự đặt dấu cho lần trở vào."
+  ],
+  "assignment": "Tự thiết kế một khoảng trống dưới nốt căng của lead không đổi. Đặt cạnh một hướng đệm có âm ở đó. Giữ cùng độ dài, tự chọn vai rời, cách báo trở lại và bảo vệ cả chữ lẫn hướng tới đích.",
+  "output": "Nộp hai WAV cùng vùng có đủ câu dẫn và lần trở lại. Giữ bản thử tách được phần dư vang và phần giữ có chủ ý.",
+  "evidence": [
+    "Nốt căng, điểm mong về và vai rời hoặc ở lại",
+    "Hai cách báo đích, âm còn thật và dấu do dự đoán",
+    "Kiểm nhịp, chữ và đánh đổi khi nghe cả câu"
+  ],
+  "marker": "Mốc nghe · trước khoảng rút, trong khoảng và lúc tái nhập",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Nghe ra đích khi biết trước bản phối có thể do trí nhớ. Tự gõ chỉ cho một chỉ báo về mạch, không đại diện người nghe mới.",
+  "recheck": "Đảo thứ tự hai bản sau nghỉ, dự đoán lúc vào trước khi bật lại nền và kiểm xem lời có còn rõ ở ngay điểm nhấn không.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Thiết kế khoảng trống",
+      "levels": [
+        "Chỉ tắt cả track",
+        "Khoanh vùng rút",
+        "Tự phân vai rời, giữ và tái nhập so với bản có âm",
+        "Đổi nơi đặt khoảng trống để tạo một kỳ vọng khác"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Theo điều còn nghe",
+      "levels": [
+        "Nhìn nốt để kết luận im",
+        "Nghe đuôi còn",
+        "Kiểm đuôi, nhấn và hướng khi nghe từ trước",
+        "Phân biệt dự đoán nhờ dẫn với dấu thật còn lại"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Giữ mạch trong giới hạn",
+      "levels": [
+        "Đổi lead để né",
+        "Giữ lead",
+        "Theo được nhịp và chữ qua hai cách trở về",
+        "Tìm được cách tiếp tục khi không còn bass làm mốc"
+      ]
+    }
+  ],
+  "recall": "Tạo hai hướng cho điểm về bị bỏ trống, một có âm đỡ và một không. Giữ lead, nộp cặp và kiểm kỳ vọng lúc nền tái nhập.",
+  "week": "Dùng câu có nhịp lơi và không thể dựa vào bass liên tục. Tự tạo một điểm báo mới và một hướng có khối đệm thay thế, nộp cùng vùng rồi so khả năng theo chữ và nhịp.",
+  "onward": "Đưa lựa chọn có hoặc không có âm vào lần rà những điểm đổi màu dư ở A01.09.",
+  "source": "Phép thử bỏ lớp, gõ dự đoán và cô lập pedal, đường vang trên dự án học viên.",
+  "review": "Khoảng trống là một lựa chọn biên soạn có điểm vào ra, không mặc định tắt hết sẽ tốt.",
+  "version": 91,
+  "creation": "Tự chọn lớp rời, tín hiệu giữ mạch và thời điểm tái nhập dưới nốt căng. Đối chiếu với một cách đệm có âm cùng thời lượng."
+}

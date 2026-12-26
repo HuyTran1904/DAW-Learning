@@ -1,0 +1,102 @@
+{
+  "id": "P04.08",
+  "problem": "Lần trở lại của hook hoặc giống hệt lần đầu, hoặc thay nhiều đến mức bạn không nhận ra. Cần giữ dấu nào khi nền và người đáp đổi?",
+  "input": "Hạt nhân đã thử ở P04.07, một đoạn trước và sau lần trở lại trong dự án của bạn.",
+  "alternative": "Không có giọng thu, dùng hai kênh nhạc cụ. Gõ phần chung khi tắt nền và ghi chưa kiểm độ rõ lời.",
+  "minutes": [
+    4,
+    15,
+    11
+  ],
+  "prerequisites": [
+    {
+      "id": "P04.03",
+      "why": "Chuyển ý giữa hai bè.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.07",
+      "why": "Tìm chi tiết nhớ được không mồi.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tắt nền ở lần hai, còn nhận ra hook nhờ chính câu hay chỉ nhờ bộ tiếng quen?",
+  "explain": "Có thể nhận qua điểm nhấn, khoảng chờ hoặc đường nét. Nếu phải trả cả nền mới nhận ra, hãy kiểm nét nào thuộc đệm trước khi giao nó cho bè khác.",
+  "principles": [
+    "Hook là ý cần người nghe nhận lại. Ở lần hai, dấu chung giúp hình thành kỳ vọng, còn thay đổi có thể báo câu chuyện đã sang bước khác.",
+    "Giữ nguyên câu nhưng đổi vai đệm có thể tạo phát triển. Nếu đã đổi người dẫn và điểm kết cùng lúc, khó biết đâu là nguyên nhân mất dấu."
+  ],
+  "example": "Bạn nhớ phần mở khi gõ nhưng tới lần hai bè đáp vào ngay trên nhấn đó. Trả nguyên phần mở và cho bè đáp nhận đuôi. Khi tắt nền vẫn nhận được ý mà khi ghép có tiếng trả lời mới, giữ cách trao muộn.",
+  "exception": "Đoạn cần người hát cùng đôi khi có lợi khi giữ cả câu hoàn toàn ổn định. Chỉ đổi nền nếu đã đủ tương phản.",
+  "steps": [
+    {
+      "action": "Trong Playlist lưu hai lần xuất hiện. Trước khi sửa, gõ hạt nhân khi tắt đệm rồi đánh dấu thời điểm nhận ra ở lần hai.",
+      "check": "Chỉ được một dấu phải giữ bằng hành động, không chỉ tên tiếng.",
+      "undo": "Nếu nhận ra do đệm, tách nó thành một vai để thử riêng."
+    },
+    {
+      "action": "Giữ lần đầu. Tạo hai phiên bản cho lần hai bằng Pattern độc lập, một thay nhịp kết và một giao đuôi cho bè đáp. Nghe cả đoạn dẫn vào.",
+      "check": "Đánh dấu lúc nhận ra ý quen và lúc bắt đầu có thông tin mới.",
+      "undo": "Nếu bản đầu đổi theo, kiểm liên kết ở F04.08. Nếu hai dấu đều mất, trả nguyên phần mở rồi chỉ thử một cái kết."
+    }
+  ],
+  "checkpoint": "Bạn nhận ra lần trở lại trước hay sau khi nghe phần khác? Điều đó có phù hợp với ý đồ báo trước không?",
+  "compare": "Đảo hai bản, giữ mức và phần dẫn như nhau, thử gõ lại khi tắt nền. Chọn cách bảo toàn dấu cần nhớ mà không che câu kế.",
+  "vary": "Đưa một nét ngắn của hook lên mở bài. Kiểm còn điều gì để chờ trong lần xuất hiện đủ.",
+  "problems": [
+    {
+      "sign": "Lần hai nghe thành câu lạ",
+      "test": "So riêng phần đầu của hai lần và điểm nhấn tay gõ.",
+      "remedy": "Khôi phục một dấu bị đổi, thử lại trước khi trả hết các chi tiết cũ."
+    },
+    {
+      "sign": "Đổi đuôi mà nghe như cũ",
+      "test": "Tắt nền, nghe bè đáp riêng rồi kiểm nó có bị lấp lúc ghép.",
+      "remedy": "Nếu nghe riêng rõ, nhường đúng mốc cho đáp. Nếu vai không cần đổi, thử đổi đệm thay vì sửa thêm nốt."
+    }
+  ],
+  "hints": [
+    "Bạn nhận lại nhờ nét nào khi không có nền?",
+    "Chỉ mốc xuất hiện cái mới và mốc nhận ra cái cũ.",
+    "Giữ nguyên phần mở rồi thử để bè đáp nhận riêng phần cuối."
+  ],
+  "assignment": "Phát triển lần hai của một hook tự làm theo hai hướng. Giữ một nét có thể gõ hoặc ngân lại và quyết định nơi người nghe cần nhận ra lần trở về.",
+  "output": "Hai phiên bản nhánh lần hai, thời điểm nhận ra và kết quả thử khi tắt nền.",
+  "evidence": [
+    "Dấu chung, dấu đổi, thời điểm nhận lại ở A và B",
+    "Kết quả lấy nền ra và lý do chọn vai đáp"
+  ],
+  "marker": "Mốc nghe · lúc nhận ra hook lần hai",
+  "media": "optional",
+  "required": [],
+  "limit": "Biết trước thứ tự có thể giúp bạn nhận ra sớm. Chưa có người nghe khác thì chỉ ghi phản ứng của mình.",
+  "recheck": "Phát từ phần trước ở điểm vào khác, nghỉ giữa hai lượt rồi gõ khi nền tắt.",
+  "criteria": [
+    {
+      "axis": 5,
+      "title": "Đổi mà còn dấu",
+      "levels": [
+        "Chỉ lặp y nguyên",
+        "Đổi một nét",
+        "Hai cách phát triển cùng giữ dấu tự nhớ",
+        "Nhắc từ mở bài mà vẫn còn kỳ vọng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giao vai",
+      "levels": [
+        "Thêm lớp không kiểm",
+        "Có bè đáp",
+        "Dẫn mốc nhận lại và độ rõ khi trao đuôi",
+        "Chọn giữ nguyên câu khi nền đã tạo đủ đổi"
+      ]
+    }
+  ],
+  "recall": "Tạo một lần trở về bằng cách chỉ đổi vai của đệm, giữ nguyên hook. So mốc nhận ra với lần từng đổi đuôi.",
+  "week": "Dùng hook khác trong hai bối cảnh, một mở đầu chỉ gợi và một lần xuất hiện trọn sau đoạn thưa. Kiểm sau nghỉ xem phần mở đã nói quá nhiều chưa.",
+  "onward": "Nếu mất đường nét khi phần nền đổi, tách nốt cọ và khoảng đặt bè ở P04.09.",
+  "source": "Thử hai cấu trúc trở lại trên mẫu tự làm, kiểm bằng rút nền và ghi mốc nhớ.",
+  "review": "Nhận ra nhờ đệm khác nhận ra nhờ câu. Giữ một dấu và chọn lúc nên giao phần cuối.",
+  "version": 91
+}

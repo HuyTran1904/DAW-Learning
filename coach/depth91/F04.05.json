@@ -1,0 +1,102 @@
+{
+  "id": "F04.05",
+  "problem": "Khi bật lớp gõ cao, vòng bỗng có vẻ chạy nhanh dù tempo giữ nguyên. Bạn còn gõ lại được phần xương của nhịp không?",
+  "input": "Hai nguồn trống bạn được dùng, một tiếng trầm có đầu rõ và một tiếng cao ngắn. Một Pattern mới trong Channel Rack.",
+  "alternative": "Dùng hai tay gõ ở hai bề mặt khác màu tiếng để thử vai trước, rồi nhập bằng chuột. Nếu chỉ có một nguồn, tách hai hàng và nghe lần lượt.",
+  "minutes": [
+    4,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.01",
+      "why": "Giữ phách khi bớt tiếng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.02",
+      "why": "Nghe thay đổi điểm nhấn bằng lực.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu tắt tiếng cao mà chân vẫn đi cùng tốc độ nhưng tay không còn biết chia nhỏ thế nào, lớp cao vừa làm việc gì?",
+  "explain": "Một lớp có thể giúp bạn đặt chân vào mốc lớn, lớp kia gợi cách di chuyển giữa các mốc. Mật độ tăng dễ khiến tai đổi đơn vị đếm dù nhịp nền chưa đổi.",
+  "principles": [
+    "Kick là tiếng trống trầm thường được dùng để làm rõ một số điểm tựa. Lớp gõ cao có thể chia phách thành phần nhỏ hoặc tự làm điểm tựa nếu nhấn đủ rõ.",
+    "Hai cú đến cùng lúc có thể tạo một nhấn chung. Nếu hai lớp nhấn hai chỗ khác nhau, người nghe có thể đổi nơi đặt chân. Kiểm bằng cách bỏ từng lớp thay vì suy vai từ tên nhạc cụ."
+  ],
+  "example": "Khi thêm lớp cao, chân bắt đầu chạy theo từng cú nhỏ. Tắt lớp ấy thì chân về mạch cũ. Giảm lực đúng một cú cao đang kéo nhấn đi, nghe lại xem tay vẫn chia nhỏ được mà chân giữ mốc không.",
+  "exception": "Ở đoạn cần đổi cảm giác đếm, chuyển điểm tựa sang lớp cao có thể là chủ ý. Giữ thay đổi nếu bạn còn chỉ được quan hệ giữa hai cách đếm.",
+  "steps": [
+    {
+      "action": "Trong Channel Rack đặt tên hai hàng theo vai dự kiến. Tự đặt các điểm tựa ở một hàng, cho vòng chạy và gõ chân tiếp khi tắt hàng đó.",
+      "check": "Sau khi bật lại, chân gặp đúng mốc bạn chọn qua hai lượt.",
+      "undo": "Nếu lạc, rút bớt điểm ở hàng đầu và dùng click một lượt để xác định lại phách."
+    },
+    {
+      "action": "Tự điền lớp chia nhỏ trên hàng còn lại. Nghe từng hàng, cả hai rồi bỏ lớp chia. Dùng tay gõ phần vừa bỏ khi chân vẫn giữ mạch.",
+      "check": "Chỉ ra chỗ hai hàng trùng, chỗ một hàng đứng riêng và chỗ nhấn mạnh nhất.",
+      "undo": "Nếu không tách được, tạm dùng tiếng ngắn hơn, thử lại rồi trả tiếng cũ."
+    }
+  ],
+  "checkpoint": "Tắt lớp chia giữa lúc đang chạy. Bạn có gõ lại được xương nhịp và đón đúng lúc lớp kia trở vào không?",
+  "compare": "Cùng Pattern và tempo, nghe một lượt chỉ trầm, một lượt chỉ cao rồi ghép. So vị trí chân trước và sau khi ghép, tránh coi nhiều tiếng hơn là nhanh hơn.",
+  "vary": "Giao nhiệm vụ giữ mốc cho hàng cao, để trống trầm chỉ gợi hướng. Tìm một nhấn phải đổi để chân nhận ra vai mới.",
+  "problems": [
+    {
+      "sign": "Chân tăng gấp đôi theo tiếng nhỏ",
+      "test": "Đếm thành tiếng các mốc lớn qua lúc thêm hàng cao. Xem số lần đặt chân giữa hai mốc.",
+      "remedy": "Giảm hoặc bỏ thử một nhấn phụ đang lấn. Nghe lại cùng tempo trước khi đổi toàn mẫu."
+    },
+    {
+      "sign": "Tắt hàng cao là mất phách",
+      "test": "Thử gõ lại hàng trầm một mình và đánh dấu khoảng chờ dài nhất.",
+      "remedy": "Nếu chính hàng cao giữ mốc, đổi mô tả vai hoặc thử làm rõ một điểm trầm. Đừng tự động điền kín mọi khoảng."
+    }
+  ],
+  "hints": [
+    "Lúc tắt từng hàng, phần nào bạn phải tự gõ để giữ nhịp?",
+    "Giữ chân ở mốc lớn, gõ tay theo hàng cao rồi bỏ tay giữa vòng.",
+    "Tắt một cú cao trùng điểm quan trọng, kiểm xem chỗ đặt chân đổi hay chỉ màu nhấn đổi."
+  ],
+  "assignment": "Tự dựng hai lớp trống có vai khác nhau. Chứng minh lớp nào giữ mốc bằng cách rút từng lớp và tái hiện phần xương, rồi thử giao vai giữ mốc cho lớp còn lại.",
+  "output": "Hai hàng có tên, một bản đổi vai và ghi nhận lúc rút từng lớp.",
+  "evidence": [
+    "Điểm đặt chân, chỗ hai hàng gặp và phần gõ lại khi tắt lớp chia",
+    "Nhấn đã đổi để giao vai và kết quả qua hai lượt"
+  ],
+  "marker": "Mốc nghe · lúc rút một hàng trống",
+  "media": "optional",
+  "required": [],
+  "limit": "Số cú trên một hàng không quyết định người nghe sẽ đếm theo hàng ấy. Phép gõ phản ánh cách bạn đang nghe.",
+  "recheck": "Nghe từ giữa vòng với một hàng tắt, gõ phần thiếu rồi bật lại ở mốc đã hẹn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Giữ xương nhịp",
+      "levels": [
+        "Đếm theo mọi cú",
+        "Gõ được một hàng riêng",
+        "Giữ chân khi rút và ghép từng hàng",
+        "Đổi vai mà chỉ rõ được mạch lớn"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Phân vai bằng tai",
+      "levels": [
+        "Gán vai theo tên",
+        "Nêu hàng dày hơn",
+        "Dẫn mốc mất hoặc còn khi rút từng lớp",
+        "Giải thích nhấn chung khác nhấn cạnh tranh trên mẫu mới"
+      ]
+    }
+  ],
+  "recall": "Dùng hai tiếng khác. Cho hàng thưa hơn làm phần phụ, thử rút hàng dày và chỉ phần bạn phải tự đếm.",
+  "week": "Trong vòng mới, chuyển vai giữ mốc giữa hai lớp mà không đổi tempo. Gõ xuyên điểm chuyển và sửa một nhấn nếu bị cuốn đi.",
+  "onward": "Khi đã nghe được điểm tựa của kick, kiểm nó còn rõ dưới đuôi bass ở F04.06.",
+  "source": "Đối chiếu hai hàng Channel Rack bằng nghe riêng, ghép và gõ bù.",
+  "review": "Không quy định kick luôn giữ nhịp. Thử rút từng hàng, xác định cách chân đếm rồi chọn vai.",
+  "version": 91
+}

@@ -1,0 +1,109 @@
+{
+  "id": "R05.02",
+  "problem": "Bốn WAV đang tranh ba vị trí nhưng hai tệp là hai bản phối của cùng một bài. Nếu chọn vì âm thanh khác nhau, bộ ba có thực sự gồm ba tác phẩm không?",
+  "input": "Kho riêng có ít nhất ba mã dự án gốc khác nhau. Thêm một ứng viên cạnh tranh, có thể là phiên bản khác của một bài đã chọn.",
+  "alternative": "Chỉ có ba tác phẩm thì so hai tuyển chọn bằng cách dùng hai phiên bản cho cùng một vị trí, mỗi danh sách chỉ tính bài đó một lần. Nếu còn thiếu tác phẩm, giữ phương án nháp và nêu vai phải viết thêm.",
+  "minutes": [
+    4,
+    12,
+    20
+  ],
+  "prerequisites": [
+    {
+      "id": "R05.01",
+      "why": "Dùng chủ đích làm tiêu chí chọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R04.02",
+      "why": "Nhận diện vai và phiên từ mã.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.03",
+      "why": "Dò hai nhánh về cùng ý gốc.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu thay bản thường bằng bản không giọng, điều gì trong vai trò tác phẩm có thể đổi và điều gì không khiến nó thành một tác phẩm thứ tư?",
+  "explain": "Mã gốc chỉ về ý nhạc, phiên bản chỉ một cách thể hiện. Rà cả lịch sử, đường chính và cấu trúc để phân biệt hai tác phẩm với hai bản dựng. Đổi tên dự án chưa đủ.",
+  "principles": [
+    "Một vị trí trong EP cần một nhiệm vụ. Thử nghe liền khi bỏ bài giữa để xem sự kiện cảm xúc nào biến mất.",
+    "Hai cách tuyển có thể cùng đạt chủ đích bằng hai con đường. Nêu trước ưu tiên khiến bản được chọn đáng giữ hơn bản cạnh tranh."
+  ],
+  "example": "Ví dụ hai phiên của cùng bài giữa, một bản lời kể và một bản đàn bỏ lời. Bản đàn cho người nghe nghỉ trước lời kết nhưng mất chi tiết giải thích đoạn mở. Nếu cần mạch kể bằng lời, giữ bản có giọng, ghi bản đàn là phương án của cùng vị trí.",
+  "exception": "Hai bài riêng có thể cùng một nhạc cụ và cách mở mà vẫn là tác phẩm khác. Truy nguồn quá trình viết và vai trò toàn bài trước khi loại vì giống màu.",
+  "steps": [
+    {
+      "action": "Gắn mã tác phẩm và mã phiên cho từng ứng viên. Dò dự án cha, nghe đường chính và điểm đổi đoạn. Gom các phiên cùng tác phẩm vào một hàng.",
+      "check": "Mỗi danh sách thử có ba gốc riêng và chưa dùng một bài hai lần.",
+      "undo": "Nếu chưa rõ quan hệ hai dự án, kiểm bản lưu đầu. Để chờ khi không đủ căn cứ."
+    },
+    {
+      "action": "Tạo hai danh sách Playlist có cùng mục tiêu, thay một ứng viên hoặc cách trình bày một vai. Giữ mức nghe, bỏ lần lượt từng bài rồi nghe chỗ nối còn lại.",
+      "check": "Có lý do âm nhạc cho từng vị trí và cho phần loại.",
+      "undo": "Nếu hai bài làm cùng việc, thử đổi phân vai hoặc dành một cho dự án khác."
+    }
+  ],
+  "checkpoint": "Nếu chỉ có ba tác phẩm và hai bản của bài giữa, bạn phải ghi bao nhiêu mã gốc trong mỗi tuyển chọn?",
+  "compare": "So hai danh sách từ trước vị trí thay tới sau nó. Chọn bằng điều được và mất trên toàn chuỗi, kiểm lại quan hệ mã gốc khi ẩn tên phiên.",
+  "vary": "Đặt điều kiện mới là người nghe cần khoảng nghỉ giữa hai bài nhiều lời. Chọn lại phiên cho một vị trí và xem mạch kể còn đủ không.",
+  "problems": [
+    {
+      "sign": "Ba mã mới nhưng chỉ hai ý gốc",
+      "test": "So dữ liệu nguồn và hai đường chính sau khi bỏ khác biệt âm sắc.",
+      "remedy": "Gộp nhánh cùng ý, giữ ô còn thiếu và hoàn thiện tác phẩm khác. Không tính đổi tên là hoàn thành."
+    },
+    {
+      "sign": "Không thấy khác khi đổi ứng viên",
+      "test": "Tắt hẳn vị trí đó rồi nghe liền hai bài biên.",
+      "remedy": "Nếu mạch không mất gì, đặt lại nhiệm vụ hoặc sửa lựa chọn theo một tương phản rõ hơn."
+    }
+  ],
+  "hints": [
+    "Mỗi bài làm việc gì riêng?",
+    "Mã nào chỉ khác số phiên?",
+    "Bỏ bài giữa rồi viết một câu về điều chưa được kể."
+  ],
+  "assignment": "Tự biên tập hai tuyển chọn ba tác phẩm cho cùng chủ đích. Mỗi tuyến có ba gốc khác nhau, đổi ít nhất một ứng viên hoặc phiên cho cùng vị trí. Chọn tuyến bằng phép bỏ bài và bảo vệ quyết định loại.",
+  "output": "Lưu hai danh sách theo mã gốc và phiên, bảng vai, phương án loại cùng phiên của nó nếu có.",
+  "evidence": [
+    "Mã gốc, phiên và căn cứ tách tác phẩm",
+    "Hai tuyến lựa chọn và vai từng bài",
+    "Kết quả bỏ bài, ứng viên loại và lý do"
+  ],
+  "marker": "Mốc nghe · trước và sau vị trí thay ứng viên",
+  "media": "none",
+  "required": [],
+  "limit": "Sổ có thể kiểm mã trùng nhưng không nghe thay bạn để xác minh hai tác phẩm khác nhau. Hồ sơ nguồn do bạn đối chiếu.",
+  "recheck": "Mở từng mã từ bảng, phát dấu đường chính và kiểm mỗi tuyển chọn còn đủ ba gốc sau khi gom phiên.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Phân biệt tác phẩm",
+      "levels": [
+        "Đếm mỗi WAV một bài",
+        "Có mã chưa truy gốc",
+        "Truy được ba nguồn riêng và quan hệ phiên ở cả hai tuyến",
+        "Phát hiện trùng dù tên và phối đổi"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Biên tập danh sách",
+      "levels": [
+        "Chọn theo số tệp",
+        "Nêu vai riêng chưa thử bỏ",
+        "Hai danh sách có lý do chọn và loại qua mốc nghe",
+        "Đổi ưu tiên vẫn bảo vệ được vai bài mở"
+      ]
+    }
+  ],
+  "recall": "Đặt lại nhiệm vụ bài giữa để có khoảng lặng. So hai ứng viên hoặc hai phiên hợp lệ, rà ba gốc và thử bỏ vị trí mới.",
+  "week": "Thiết kế hai tuyển chọn cho hành trình đi ngược, từ mạnh về gần. Giữ đủ ba tác phẩm và giải thích vì sao một ứng viên không nên mở.",
+  "onward": "R05.03 thử nối ba vai mà không ép ba bài phải có cùng tiếng dẫn.",
+  "source": "Tác phẩm từ kho cá nhân. Phiên bản cạnh tranh là vật liệu để cân nhắc, không cộng thêm số tác phẩm.",
+  "review": "Yêu cầu hai phương án tuyển có thể bảo vệ và một phép loại, cho phép thay phiên khi kho chỉ đủ ba gốc.",
+  "version": 91,
+  "creation": "Tự biên tập hai tuyến tuyển ba gốc, thay ứng viên hoặc phiên mà không đếm trùng, dùng phép bỏ bài để bảo vệ lựa chọn nghệ thuật."
+}

@@ -1,0 +1,116 @@
+{
+  "id": "A08.02",
+  "problem": "Nền mới làm chân muốn bước khác nhưng bạn không còn ngân đúng câu cũ. Cái gì trong cảm giác nhịp đang kéo lệch nhận diện?",
+  "input": "Một câu tự viết có dấu nhận diện ngắn và hai bè trống, bass riêng. Chọn hướng trong Đề phong cách hoặc ghi yêu cầu của bạn.",
+  "alternative": "Dùng một lead nhạc cụ tự nhập nếu chưa thu giọng. Kiểm điểm ngắt và hình dáng thay cho lời, ghi chưa kiểm cách phát âm.",
+  "minutes": [
+    4,
+    11,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A08.01",
+      "why": "Đổi nhãn phong cách thành hành động.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P04.01",
+      "why": "Tìm lõi câu giai điệu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.02",
+      "why": "Điều khiển độ lơi độc lập.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ giữ cao độ còn các cú đỡ chuyển sang âm tiết khác thì còn nhận câu bằng dấu nào?",
+  "explain": "Groove là quan hệ chuyển động nghe thấy giữa các vai. Khi đổi cách chia hoặc cách đặt nhấn dưới lead, người nghe có thể nhóm cùng đường nốt thành những ý khác nhau.",
+  "principles": [
+    "Tách ba dấu trước khi làm. Hình dáng là hướng lên xuống của câu. Trọng âm là vị trí tai bám. Khoảng im phân chia các ý. Chọn một dấu cần giữ để thử thay phần còn lại.",
+    "Trống và trầm có thể cùng làm rõ điểm đến hoặc trả lời ở hai phía. Đổi quan hệ này thường tác động cách nghe lời nhiều hơn thay tên tiếng."
+  ],
+  "example": "Bạn giữ nguyên lead và cho bass đi theo các cú phụ thay vì điểm rơi chính. Nền chuyển động hơn nhưng âm cuối như bị cắt. Thử trả riêng nhấn quanh từ khóa trước khi quyết định phải viết lại lead.",
+  "exception": "Một đường hát không nhất thiết trùng phách mạnh mới dễ nhớ. Khi khoảng chờ mới chính là dấu nhận diện, căn mọi tiếng vào nhau có thể làm mất nó.",
+  "steps": [
+    {
+      "action": "Nghe lead trần, gõ dấu nhấn, đánh dấu trên Playlist một khoảng im và điểm đến. Che màn hình rồi thử ngân lại sau một quãng nghỉ.",
+      "check": "Có mốc cụ thể để so sau khi đổi nền.",
+      "undo": "Nếu chưa nhớ, chọn hạt nhân ngắn hơn và nghe từ câu lấy đà."
+    },
+    {
+      "action": "Trên hai pattern độc lập đặt trống và bass theo hai quan hệ khác nhau, một đi cùng điểm đỡ, một làm nhiệm vụ đối đáp. Giữ nguyên lead, tempo, vùng và màu nguồn.",
+      "check": "Gõ lại được quan hệ khác nhau dù chưa nghe lead.",
+      "undo": "Nếu chỉ khác độ lớn, giữ mức rồi đổi chỗ một lần vào hoặc một lần ngừng."
+    },
+    {
+      "action": "Trả lead, tắt trống rồi tắt bass từng lần. Thử lại khi giữ một dấu từ bản đầu nhưng vẫn thay phần xung quanh.",
+      "check": "Biết vai nào làm sai cách nhóm câu và vị trí phải bảo vệ.",
+      "undo": "Nếu chỉ bị kéo ở đoạn lấy đà, thử giới hạn đổi nhấn trong khe sau câu."
+    }
+  ],
+  "checkpoint": "Khi bỏ trống mà vẫn không nhận ra câu cũ, điều gì ở bass có thể đã đổi điểm tựa?",
+  "compare": "Cân mức A/B tại cùng lead, nghe từ lấy đà. Gõ từng nền rồi ngân lại câu khi dừng cả hai. Chưa cần tăng khác biệt nếu dấu đã bị che.",
+  "vary": "Giữ các vị trí nhấn chính và chỉ thay độ dài bass ở hai hướng. So với thay vị trí.",
+  "problems": [
+    {
+      "sign": "Nhận được đường nốt nhưng hát sai chữ nhấn",
+      "test": "Nghe lại chỉ giọng và trống, chỉ nơi trọng lượng chuyển.",
+      "remedy": "Trả điểm đỡ cho từ khóa rồi kiểm nhịp mới trong khoảng khác."
+    },
+    {
+      "sign": "Hai bản nghe như thay bộ tiếng",
+      "test": "Đổi về cùng nguồn gõ, tắt xử lý tạo màu.",
+      "remedy": "Thiết kế lại quan hệ trống và trầm cho đến khi gõ ra được hai cách."
+    }
+  ],
+  "hints": [
+    "Bạn nhớ đường cao hay khoảng dừng?",
+    "Tắt vai nào thì nhấn cũ trở về?",
+    "Trả một cú sát từ khóa rồi để nguyên nền mới phía sau."
+  ],
+  "assignment": "Đặt một câu tự viết lên hai quan hệ trống và bass cho cùng yêu cầu phong cách. Giữ nguyên lead, thử tắt từng vai và chỉ ra điều không thể đổi nếu muốn người nghe nhận được câu.",
+  "output": "Nộp hai WAV cùng vùng và lưu lead rời, lựa chọn phong cách, mốc kiểm cùng bản thử tắt lớp.",
+  "evidence": [
+    "Yêu cầu và dấu nhận diện",
+    "Quan hệ nhịp A và B",
+    "Khi bỏ trống, bỏ bass và ngân lại"
+  ],
+  "marker": "Mốc nghe · lấy đà, nhấn chính và khe sau câu",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Người viết đã nhớ giai điệu từ trước. Một lần tự ngân chưa chứng minh người khác sẽ nhận ra hoặc đồng ý về nhãn phong cách.",
+  "recheck": "Để qua một khoảng nghỉ rồi mở riêng nền, thử ngân câu không đọc nốt. Đối chiếu mốc sai trước khi trả lead.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận dấu kéo câu",
+      "levels": [
+        "Chỉ gọi tên thể loại",
+        "Nêu nét khi nghe trần",
+        "Kiểm dấu trên hai nền và cô lập vai gây lệch",
+        "Đổi cách chia vẫn phát hiện trọng tâm bị đổi ở câu mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ lõi khi thay quan hệ",
+      "levels": [
+        "Thay cả lead không lưu dấu",
+        "Giữ cao độ nhưng chưa thử tắt",
+        "Giữ lead, chứng minh hai quan hệ và bảo vệ điểm cần thiết",
+        "Đổi hướng bằng thời lượng thay vì dịch nhấn và kiểm giới hạn"
+      ]
+    }
+  ],
+  "recall": "Chọn ý mới có khoảng ngắt giữa câu, thử hai nền giữ cùng lead và nộp cặp sau khi tắt từng vai.",
+  "week": "Đổi yêu cầu sang cách chia phách khác trên một câu lấy đà. Thử hai hướng và ghi điều còn nhận ra khi bỏ cả trống.",
+  "onward": "Sang A08.03 đổi cách nghe nền hòa âm dưới chính phần lời còn giữ được.",
+  "source": "Câu tự viết và thẻ Đề phong cách trong sổ. Thẻ là gợi ý thử nghiệm, không phải định nghĩa thể loại.",
+  "review": "Kiểm khác biệt bằng gõ lại chứ không suy từ tên preset. Không yêu cầu chép câu từ nguồn tham chiếu.",
+  "version": 91
+}

@@ -1,0 +1,115 @@
+{
+  "id": "I03.06",
+  "problem": "Phiên khúc hai đã đổi lời mà bản phối vẫn như tua lại. Bạn cần kể thêm một điều bằng chính những nguồn người nghe đã biết.",
+  "input": "Hai phiên khúc cùng khung hòa âm và đoạn trước khi điệp khúc trở lại. Ghi danh sách nhạc cụ hiện có và giữ bản sao lượt hai chưa sửa.",
+  "alternative": "Chỉ có vài lớp, thử đổi việc của một lớp nhịp. Nếu bản tổng không tách được, trở lại project có đường riêng để kiểm giới hạn số nhạc cụ.",
+  "minutes": [
+    5,
+    18,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.03",
+      "why": "Giữ lời rõ khi khoảng thở thay đổi.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I03.05",
+      "why": "Tách mật độ nhịp khỏi số lớp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Chép toàn bộ phiên khúc đầu rồi đổi tiếng của một kênh có chắc cho người nghe thêm thông tin về câu chuyện không?",
+  "explain": "Màu mới có thể làm tai chú ý tức thời. Phải xác định nó đưa vai nào lên trước, khiến người nghe dự đoán gì và để lại khoảng phát triển nào cho điệp khúc.",
+  "principles": [
+    "Lần này vượt yêu cầu vừa chỗ với lời ở P06.03. Bạn cần cho một chi tiết quen thay nhiệm vụ hoặc thay lúc nó lên tiếng, giữ được một nét nhận diện và một lý do để đi tới đoạn sau.",
+    "Giữ danh sách nguồn cố định. Có thể giảm hoạt động của vai cũ để lộ lớp ẩn, chuyển điểm nhấn trong một lớp nhịp hoặc trì hoãn lúc đổi. Mỗi lựa chọn làm thay đổi đường chú ý theo thời gian."
+  ],
+  "example": "Một nét đệm ngắn nằm cuối vế đầu. Lượt hai cho nó dẫn vào phần lời mới mà không thêm tiếng. Nếu nghe thú vị nhưng điệp khúc đến lại yếu, thử chỉ hé nét ấy từ giữa lượt hai. Chọn mốc còn tạo đà thay vì dùng hết từ đầu.",
+  "exception": "Khi lời sau là đoạn mang thông tin dày nhất, thay đổi rõ ngay dưới từng chữ có thể gây quá tải. Một lần bỏ đáp đúng nơi có thể kể được nhiều hơn.",
+  "steps": [
+    {
+      "action": "Trong Playlist chép lượt hai ra bản riêng, giữ nguyên lời của chính lượt ấy ở A và B. Ghi tập nguồn cho phép, dấu nghe phải còn và việc mới cần nghe được.",
+      "check": "Có thể chỉ ra một nhiệm vụ mới ngoài việc thay lời.",
+      "undo": "Nếu chưa rõ, nghe lượt một không lead và khoanh chi tiết chưa được chú ý."
+    },
+    {
+      "action": "Trong B giao lại việc của một nguồn, bớt vai đang chiếm chỗ. So từ đầu lượt hai, sau đó thử trì hoãn đổi vai đến giữa trên bản khác.",
+      "check": "Nhận ra lúc thông tin mới bắt đầu và dấu quen còn hiện diện.",
+      "undo": "Nếu lượt một cũng bị thay, khôi phục và tách nội dung dùng chung trước khi sửa tiếp."
+    },
+    {
+      "action": "Phát từ cuối lượt trước qua điệp khúc sau, đối chiếu danh sách kênh và nhạc cụ với gốc.",
+      "check": "Không thêm nhạc cụ, lời vẫn theo được, đích sau còn có việc riêng.",
+      "undo": "Nếu B tiêu hết sức đẩy, trả một chuyển động dành riêng cho đích và kiểm lại."
+    }
+  ],
+  "checkpoint": "Bạn có thể nhắc được điều mới ở lượt hai ngay cả khi tắt lời không? Nếu chưa, xác định nguồn nào đã thật sự đổi nhiệm vụ.",
+  "compare": "WAV A lượt hai với phối cũ, B phối mới. Giữ chính lời lượt hai, cùng vùng gồm cửa vào điệp khúc, cùng mức nghe. Dùng lượt một tại máy làm mốc nhận diện riêng.",
+  "vary": "Chỉ đổi cách vận hành một đường trống, không thêm lớp hay thay tiếng. Thử khi câu dẫn vẫn giữ nhịp cũ.",
+  "problems": [
+    {
+      "sign": "Chỉ nhận ra vì lời khác",
+      "test": "Tắt lời ở cả hai bản, nghe vai nào đang dẫn tại đầu và giữa.",
+      "remedy": "Thử đổi vị trí một nét trả lời hoặc cất một vai cũ, sau đó bật lại giọng ở mức cũ."
+    },
+    {
+      "sign": "B hay riêng nhưng đích yếu",
+      "test": "Nghe từ giữa lượt hai và ghi dấu nào đáng lẽ giữ tới điệp khúc.",
+      "remedy": "Trì hoãn dấu ấy hoặc rút bớt nhấn trước biên, không tăng âm lượng đích để bù."
+    },
+    {
+      "sign": "Không thấy thay đổi khi tắt một lớp",
+      "test": "Kiểm pattern có được dùng lại ở cả hai nhánh và lớp còn bị nhân ở kênh khác không.",
+      "remedy": "Tách hai nhánh thật sự, kiểm lượt đầu còn nguyên trước khi so lại."
+    }
+  ],
+  "hints": [
+    "Nét nào từng chỉ làm nền có thể kể phần mới?",
+    "Tắt lời của lượt hai rồi nghe hai bản từ cùng mốc.",
+    "Cho chi tiết cũ nhận một khoảng dẫn ở giữa lượt hai, rút vai tranh ở đó và nghe đến điệp khúc."
+  ],
+  "assignment": "Viết lại phiên khúc hai của bạn mà không thêm nhạc cụ. Giữ một dấu quen, tạo thông tin mới nghe được ngoài lời và chứng minh lần trở lại sau đó vẫn có lực.",
+  "output": "Lưu gốc và bản viết lại. Xuất WAV A và B cùng lời lượt hai, cùng vùng qua cửa vào phần sau, ghi danh sách nguồn.",
+  "evidence": [
+    "Dấu giữ, việc mới và đối chiếu nhạc cụ trước sau",
+    "Mốc đổi vai khi không lời, độ rõ khi bật lại giọng và đích kế tiếp"
+  ],
+  "marker": "Mốc nghe · nơi lượt hai bắt đầu khác và lúc điệp khúc trở lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tệp tổng không xác nhận số nhạc cụ hoặc quan hệ pattern. Cần giữ project và bảng nguồn để kiểm.",
+  "recheck": "Mở lại danh sách nguồn, nghe hai WAV ẩn tên rồi xác định dấu mới trước khi xem thay đổi trên Playlist.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Giữ giới hạn phối",
+      "levels": [
+        "Thêm nguồn ngoài đề",
+        "Có danh sách đầu",
+        "Cùng nhạc cụ, lời và vùng so, lượt đầu nguyên",
+        "Phát hiện nhánh chung làm sai bản đối chiếu"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Kể thêm ở lượt hai",
+      "levels": [
+        "Chỉ thay lời",
+        "Có một khác biệt",
+        "Nét cũ còn và vai mới nghe được tới đích",
+        "Chọn thời điểm đổi sau khi so tác động lên đoạn kế"
+      ]
+    }
+  ],
+  "recall": "Trên đoạn khác chỉ thay đường trống có sẵn ở lượt hai, giữ lời và nhạc cụ. Nộp hai bản qua biên và chỉ dấu kể mới.",
+  "week": "Làm lại một lượt hai có quá nhiều lời, không thêm tiếng và không tăng số cú. So với gốc khi nhường chỗ bằng thay đổi nhiệm vụ hoặc bỏ bớt.",
+  "onward": "I03.07 xem tài nguyên nào còn dành cho lần trở về cuối sau thay đổi này.",
+  "source": "So A và B trên cùng phần lời lượt hai, kiểm riêng với bản đầu và bảng nguồn có thật.",
+  "review": "Thay lời là biến nhiễu nếu đem hai phiên khúc khác nhau để chứng minh tiến bộ phối. Cố định lượt hai khi so.",
+  "version": 91
+}

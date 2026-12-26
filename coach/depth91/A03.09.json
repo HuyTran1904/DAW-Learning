@@ -1,0 +1,116 @@
+{
+  "id": "A03.09",
+  "problem": "Tay gõ thật kéo tới trước, trống máy như giữ lại. Kéo cả hàng vào lưới thì hai bên vẫn tranh nhau.",
+  "input": "Bản gốc có hai bè xung đột và một đoạn chuyển ngắn, còn quyền thay nguồn hoặc tắt từng lớp.",
+  "alternative": "Dùng hai hàng tự nhập với đầu tiếng khác nhau nếu thiếu tay gõ thật. Ghi rõ chỉ kiểm tương tác lập trình.",
+  "minutes": [
+    5,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A03.03",
+      "why": "Loại độ trôi và chênh chung.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.08",
+      "why": "Tách tác động thời lượng khỏi đầu tiếng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I07.05",
+      "why": "Đặt giả thuyết có thể bác.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu thay tiếng có đầu gọn mà không sửa nốt, triệu chứng nào sẽ mất khi nguyên nhân là phần lấy đà của tiếng cũ?",
+  "explain": "Nghe như có hai người dẫn có thể đến từ vị trí, đường lên của tiếng hoặc hai hệ trọng âm. Tách chúng bằng thử nghiệm thay đúng một yếu tố, rồi trả lại.",
+  "principles": [
+    "Đường lên là khoảng từ đầu tiếng đến khi nó nổi rõ. Thay hẳn mẫu cũng có thể đổi độ sáng, nên cần kiểm thêm bằng chỉnh đầu trên bản sao của chính nguồn.",
+    "Trọng âm có thể chuyển dù vị trí đứng yên. Nếu giảm một nhấn làm nhịp quy về một trục, cần nghe phần đóng góp bị mất trước khi quyết định."
+  ],
+  "example": "Bè gõ có đầu kéo dài. Tiếng thử ngắn giúp đầu câu rõ nhưng đoạn chuyển vẫn vấp. Trả mẫu, hạ đúng cú tranh nhấn ở đoạn chuyển. Có thể cần hai kết luận riêng cho hai vùng.",
+  "exception": "Đôi khi đoạn chuyển cố tình treo cảm giác phách để lần trở lại mạnh hơn. Chỉ sửa nếu nghe cả đoạn vẫn không vào lại được như ý.",
+  "steps": [
+    {
+      "action": "Đánh dấu đoạn xung đột và đoạn yên. Chọn một vai làm trục, ghi hiệu đầu nốt ở hai vùng và kiểm mức swing đang nhận.",
+      "check": "Phân biệt độ dịch trên lưới với phần thiết lập phát.",
+      "undo": "Nếu hai vai trôi dần, xử lý biên và tempo trước."
+    },
+    {
+      "action": "Trong bản sao thay đúng một nguồn bằng tiếng gọn, bù mức và nghe hai vùng. Trả mẫu trước khi thử làm yếu một nhấn.",
+      "check": "Có kết luận riêng về thay nguồn và thay trọng âm.",
+      "undo": "Nếu thay mẫu làm đổi quá nhiều màu, thử chỉnh phần đầu của chính bản sao rồi đối chứng lại."
+    },
+    {
+      "action": "So cách sửa ít can thiệp nhất với gốc qua đoạn chuyển và một vòng sau. Thử trả riêng chi tiết vừa bỏ.",
+      "check": "Nêu được cái giá về bản sắc và tác dụng khi nhịp quay về.",
+      "undo": "Nếu cả hai đều kém, hoàn tác và ghi thông tin còn thiếu."
+    }
+  ],
+  "checkpoint": "Một lần thử hết lỗi ở câu đầu đã đủ để thay nguồn cho toàn bài chưa?",
+  "compare": "Cân mức gốc và bản sửa, đổi thứ tự. Nếu chỉ bản thử lớn hơn có vẻ chắc, giảm lại. Dừng khi chọn được phương án hoặc nêu rõ vì sao cần giữ gốc.",
+  "vary": "Đổi vai lấy mốc sang tay thật rồi kiểm có còn muốn sửa đúng cú đó.",
+  "problems": [
+    {
+      "sign": "Đổi tiếng thấy đỡ nhưng bớt lực cả câu",
+      "test": "So với bản giữ nguồn và chỉ rút phần lấy đà.",
+      "remedy": "Giới hạn can thiệp ở chỗ lỗi rồi kiểm chất tiếng vùng yên."
+    },
+    {
+      "sign": "Bỏ nhấn thì hết giằng nhưng mất tín hiệu chuyển",
+      "test": "Nghe lần vào sau khi che vạch ô.",
+      "remedy": "Thử giảm thay vì xóa, hoặc chuyển trách nhiệm báo vào cho vai có sẵn."
+    }
+  ],
+  "hints": [
+    "Bạn đang theo người nào?",
+    "Thử gì để giữ thời điểm nhưng đổi trọng lượng?",
+    "Khôi phục gốc giữa mỗi phép thử và ghi kết quả riêng cho đoạn chuyển."
+  ],
+  "assignment": "Điều tra hai bè kéo ngược nhau trong đoạn của bạn. Kiểm vị trí, thay đầu tiếng và giảm nhấn tách biệt. Bác hoặc giới hạn một giả thuyết, nộp gốc cùng phương án thử ít tổn thất nhất, kể cả khi chọn gốc.",
+  "output": "Lưu WAV gốc và một WAV thử cùng đoạn. Ghi thí nghiệm còn lại cùng cách trở về nguồn.",
+  "evidence": [
+    "Hai vùng và vai giữ trục",
+    "Dấu trước sau từng phép loại trừ",
+    "Chi phí ở đoạn chuyển và phán quyết"
+  ],
+  "marker": "Mốc nghe · lúc bắt đầu giằng và lần trở về sau đoạn chuyển",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Thay âm sắc không cô lập hoàn toàn thời gian lên tiếng. Chỉ kết luận trong mức kiểm được bằng các bản thử.",
+  "recheck": "Nghe lại từ vùng yên, nhắm mắt gõ qua phần chuyển, ghi cú đầu phải sửa cách đếm.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Loại trừ nguồn gây giằng",
+      "levels": [
+        "Nắn toàn hàng",
+        "Thử được một nguyên nhân",
+        "Kiểm ba nguyên nhân tách riêng ở hai vùng",
+        "Phát hiện hai vùng cần hai giải pháp hoặc cần giữ nguyên"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Bảo toàn vai báo vào",
+      "levels": [
+        "Chỉ nghe khi solo",
+        "Nhận ra đoạn chuyển thay đổi",
+        "So sự chắc chân với tín hiệu bị mất, có cách trả lại",
+        "Đổi trục giữ nhịp vẫn ra quyết định có căn cứ"
+      ]
+    }
+  ],
+  "recall": "Trên đoạn có một âm lấy đà dài khác, thử thay nguồn và thay nhấn. Nộp gốc cùng một bản kiểm ở hai vùng.",
+  "week": "Chọn hai lớp có cách diễn khác nhau. Đổi vai dẫn giữa chừng rồi nộp cặp cho thấy cách tách chỗ tranh nhấn khỏi chỗ cố ý đổi vai.",
+  "onward": "Giữ nhật ký loại trừ cho bài ba bối cảnh A03.10.",
+  "source": "Thử nghiệm trên hai bè học viên có quyền dùng.",
+  "review": "Cần đọc đủ cả quan sát trái với dự đoán. Không thưởng việc sửa nhiều vị trí.",
+  "version": 91
+}

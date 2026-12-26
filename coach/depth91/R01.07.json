@@ -1,0 +1,107 @@
+{
+  "id": "R01.07",
+  "problem": "“Đừng bỏ tiếng nào nhưng nghe phải tối giản.” Bạn sẽ giữ tất cả lớp xuyên suốt hay giữ cho mỗi lớp một khoảnh khắc có ý nghĩa?",
+  "input": "Đoạn dày có các lớp riêng do bạn làm. Ghi giới hạn giả định về số phút sửa và một vai không được biến mất.",
+  "alternative": "Nếu ít tiếng, dùng ba vai tách ra từ phần gõ, nền và lead. Chưa có người giao việc thì giữ hai cách hiểu dưới nhãn mô phỏng.",
+  "minutes": [
+    4,
+    13,
+    21
+  ],
+  "prerequisites": [
+    {
+      "id": "I03.05",
+      "why": "Đổi mật độ trong cùng khung câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "R01.06",
+      "why": "Ghi điều kiện cần duyệt lại.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Ít lớp cùng lúc và ít loại tiếng trong cả đoạn khác nhau thế nào khi bạn nghe qua khe thở?",
+  "explain": "Hai yêu cầu có thể dùng hai thước đo khác nhau. Đếm số vai xuất hiện cả đoạn và số vai tranh nhau ở điểm dày nhất. Sau đó nghe xem vai chính có dễ theo hơn không.",
+  "principles": [
+    "Giữ mọi lớp có thể hiểu là giữ dấu nhận diện của từng lớp. Xen kẽ giúp bớt chồng nhưng có thể mất đà kéo dài.",
+    "Giảm hẳn một vai có thể làm câu chính rõ hơn. Phải ghi rõ phần trái với yêu cầu nguyên văn để hỏi trước khi chốt."
+  ],
+  "example": "Đoạn minh họa có hai bè cùng trả lời một khoảng nghỉ. Xen kẽ qua hai lượt giữ cả hai màu nhưng lượt đầu thiếu lực. Bỏ một bè suốt đoạn cho mạch liền nhưng mất màu thứ hai. Nếu cả hai màu là bắt buộc, mang bản xen kẽ ra kiểm ở lượt đầu.",
+  "exception": "Nhiều tiếng hòa thành một khối có thể nghe giản dị hơn hai câu độc lập tranh lời. Đếm track không đo trực tiếp tải chú ý.",
+  "steps": [
+    {
+      "action": "Đặt vùng nghe quanh điểm dày nhất trong Playlist. Mute từng vai để ghi chức năng và đo thời gian bạn còn cho hai phép thử.",
+      "check": "Biết tiếng nào là điều kiện bắt buộc và vì sao người nghe cần nó.",
+      "undo": "Nếu hai track chỉ là một vai ghép, đánh dấu cả nhóm trước khi đếm."
+    },
+    {
+      "action": "Tạo hai nhánh từ bản dày. Một nhánh thử phân phiên, một nhánh thử rút hẳn vai có thể thương lượng. Kiểm lúc phần sau trở lại.",
+      "check": "Có bảng lớp giữ, lớp mất, thời gian sửa và điểm trái đề ở từng nhánh.",
+      "undo": "Nếu nghe như nhau, solo hai lớp đang tranh và kiểm xem lần sửa có nằm trong vùng phát."
+    }
+  ],
+  "checkpoint": "Bạn sẽ hỏi gì để phân biệt giữ dấu của một tiếng với giữ nó vang suốt?",
+  "compare": "Nghe cùng vùng và cân mức, thử ngân lead ở chỗ dày rồi đếm vai nhớ được sau cả đoạn. Bảo vệ một hướng tạm theo ưu tiên, giữ hướng kia để đảo khi được trả lời.",
+  "vary": "Đặt vai trước đây được bỏ thành bắt buộc và giữ nguyên giờ công. Tìm phương án thứ ba từ các bản lưu.",
+  "problems": [
+    {
+      "sign": "Xen kẽ xong nghe đứt",
+      "test": "Gõ qua lần chuyển lớp rồi nghe riêng lớp giữ thời gian.",
+      "remedy": "Giữ một điểm nối ngắn và rà lại xem đã làm dày ngay trên lời chưa."
+    },
+    {
+      "sign": "Cả hai bản không đáp ứng",
+      "test": "Đối chiếu mốc còn tranh với điều kiện không được thay.",
+      "remedy": "Dừng thêm lớp, viết hai lựa chọn có giá cụ thể và xin làm rõ ưu tiên trong phiếu."
+    }
+  ],
+  "hints": [
+    "Yêu cầu nào áp dụng cho cả đoạn?",
+    "Tại điểm dày tai bạn đuổi theo mấy câu?",
+    "So một lượt cho hai vai xuất hiện ở hai thời điểm với một lượt chỉ giữ một."
+  ],
+  "assignment": "Tự giải đề “giữ hết nhưng tối giản” cho một đoạn mới. Tạo hai giải pháp âm nhạc ưu tiên khác nhau trong quỹ thời gian tự đặt. Nêu cái giá về âm nhạc, số phút và câu cần hỏi trước khi chọn.",
+  "output": "Hai WAV cùng vùng, phiếu thương lượng kèm bản có thể quay lại.",
+  "evidence": [
+    "Lớp bắt buộc và hai cách hiểu",
+    "Hai giải pháp, thời gian và điều đánh đổi",
+    "Kết quả ở điểm dày, hướng tạm và câu hỏi"
+  ],
+  "marker": "Mốc nghe · lúc khó theo vai chính nhất",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đếm vai và thời gian sửa chỉ hỗ trợ lựa chọn. Chưa có người đặt bài xác nhận cách hiểu.",
+  "recheck": "Che tên, nghe đảo thứ tự và xem bạn có còn chọn cùng bản nếu ưu tiên kia đứng đầu.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Đánh đổi thật",
+      "levels": [
+        "Chỉ đổi mức cả nhóm",
+        "Có hai bản nhưng cùng ưu tiên",
+        "Hai cách tổ chức khác nhau có chi phí và lý do",
+        "Đảo ưu tiên vẫn có phương án khả thi"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Thương lượng bằng dấu nghe",
+      "levels": [
+        "Khẳng định cả hai đều đạt",
+        "Nói được điều mất",
+        "Câu hỏi gắn mốc và điều trái yêu cầu",
+        "Nhận ra khi nào phải đề nghị đổi chính ràng buộc"
+      ]
+    }
+  ],
+  "recall": "Tự đặt hai hướng cho yêu cầu giữ nền liên tục nhưng phải có khoảng im nghe rõ. So cùng khe và ghi điều phải hỏi.",
+  "week": "Kết ngắn nhưng phải giữ hết đuôi. Cho cả hai WAV cùng khung đủ chứa đuôi dài, đánh dấu hạn trong khung rồi đề xuất hai cách xử lý và rủi ro.",
+  "onward": "R01.08 thử xem lựa chọn nào vẫn đảo được khi đề đổi sau lần nghe đầu.",
+  "source": "Các yêu cầu cố ý mâu thuẫn để tập thương lượng. Dùng bản do bạn phối và thời gian tự đo.",
+  "review": "Chấm việc nhìn ra xung đột và tạo lựa chọn kiểm được. Không tự coi cắt bớt là đã tuân thủ đề.",
+  "version": 91,
+  "creation": "Tự viết hai cách tổ chức lớp khi đề mâu thuẫn, đo giờ sửa và chứng minh chi phí âm nhạc của từng ưu tiên."
+}

@@ -1,0 +1,64 @@
+import { test as base } from "@playwright/test";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { mkdtemp, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { createInterface } from "node:readline";
+
+export const test = base.extend<{
+  server: {
+    url: string;
+    restart: () => Promise<void>;
+    stop: () => Promise<void>;
+  };
+}>({
+  server: async ({}, use) => {
+    const root = await mkdtemp(join(tmpdir(), "daw-react-"));
+    let port = "0";
+    const start = async () => {
+      const child = spawn(
+        process.platform === "win32"
+          ? ".venv/Scripts/python.exe"
+          : ".venv/bin/python",
+        ["-u", "-m", "api.e2e", root, port],
+        {
+          cwd: process.env.DAW_TEST_ROOT || "..",
+          // Keep the index across restarts of this test only. An inherited
+          // DAW_KB can point at a learner's pinned or out-of-date catalog.
+          env: { ...process.env, DAW_KB: join(root, "index") },
+          stdio: ["pipe", "pipe", "inherit"],
+        },
+      );
+      const lines = createInterface({ input: child.stdout });
+      const [line] = await Promise.race([
+        once(lines, "line"),
+        once(child, "exit").then(() => {
+          throw Error("startup");
+        }),
+      ]);
+      port = line;
+      return async () => {
+        if (child.exitCode === null) {
+          const done = once(child, "exit");
+          child.stdin.end();
+          await done;
+        }
+      };
+    };
+    let stop = await start();
+    try {
+      await use({
+        url: "http://127.0.0.1:" + port,
+        stop: () => stop(),
+        restart: async () => {
+          await stop();
+          stop = await start();
+        },
+      });
+    } finally {
+      await stop();
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+});

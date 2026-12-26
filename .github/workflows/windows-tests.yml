@@ -4,8 +4,15 @@ on:
   push:
     branches:
       - validation/accuracy-ux
+      - "feature/daw-learning-10-**"
+      - "release/10.**"
   pull_request:
   workflow_dispatch:
+    inputs:
+      comprehensive:
+        description: Run all classroom browser cases and Windows packaging
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
@@ -14,8 +21,91 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  DAW_DISABLE_LOCAL_MODEL: "1"
+  DAW_RETRIEVAL: fts
+  PYTHONUTF8: "1"
+
 jobs:
+  classroom:
+    name: React classroom and API
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-win311.lock
+            requirements-v2.txt
+            requirements-v2-win311.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: .\install.cmd --no-pause
+      - run: .\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
+      - run: .\.venv\Scripts\python.exe -m pytest -q tests/test_classroom.py tests/test_v2_baseline.py tests/test_classroom_rewards.py tests/test_classroom_starter.py tests/test_classroom_daily.py
+      - name: Validate curriculum and local audio metadata
+        run: |
+          .\.venv\Scripts\python.exe -m tools.assets10
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m tools.audit10
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git diff --exit-code -- docs/v10/LESSON_AUDIT.tsv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m tools.listen10
+      - run: .\.venv\Scripts\python.exe -m pytest -q tests/test_depth91.py tests/test_backup10.py tests/test_selfstudy.py
+      - run: npm ci
+        working-directory: frontend
+      - name: Measure rendered instrument bank
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          .\.venv\Scripts\python.exe -m tools.bank10
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m tools.contrasts10
+      - run: npm run lint
+        working-directory: frontend
+      - run: npm run test:unit
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - name: Exercise desktop audio and learning
+        working-directory: frontend
+        shell: pwsh
+        run: |
+          if ("${{ inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.') }}" -eq "true") {
+            npm run test:e2e:pc -- --workers=1
+          } else {
+            npm run test:e2e:pc -- --workers=1 v10.spec home10 home-resume10 demo10 ear10 sound10 fl10 stages10 kits10 notebook10 arrange10 studio.spec loop-pc
+          }
+      - name: Package the optional classroom and install offline
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/validation/accuracy-ux' || inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.')
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: --no-deps -r requirements-win311.lock -d .local-grading/rc-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pip download --only-binary=:all: --no-deps -r requirements-v2-win311.lock -d .local-grading/v2-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe release_windows.py --preview-wheels .local-grading/v2-wheels
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $archive = Get-Item dist/DAW-Learning-2-preview-win64.zip
+          $expected = (Get-Content -LiteralPath "$($archive.FullName).sha256").Split(" ")[0]
+          if ((Get-FileHash -LiteralPath $archive.FullName).Hash -ne $expected) { throw "Preview checksum mismatch" }
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath 'Thử ngoại tuyến'
+          Set-Location -LiteralPath (Join-Path 'Thử ngoại tuyến' $archive.BaseName)
+          .\install.cmd --no-pause
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m pytest -q tests/test_classroom.py tests/test_v2_baseline.py tests/test_classroom_rewards.py tests/test_classroom_starter.py tests/test_classroom_daily.py tests/test_install.py tests/test_backup10.py tests/test_release_windows.py tests/test_question_routing35.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path -LiteralPath 'practice.sqlite3') { throw "Unexpected learner database" }
+
   source:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/validation/accuracy-ux' || inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.')
     name: Source tests
     runs-on: windows-latest
     timeout-minutes: 25
@@ -28,10 +118,12 @@ jobs:
           cache-dependency-path: requirements-win311.lock
       - name: Install with the Windows launcher
         run: .\install.cmd --no-pause
+      - run: .\.venv\Scripts\python.exe -m pip install -r requirements-v2.txt -c requirements-v2-win311.lock
       - name: Run test suite
         run: .\.venv\Scripts\python.exe -m pytest -q
 
   browser:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/validation/accuracy-ux' || inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.')
     name: Browser and audio
     runs-on: windows-latest
     timeout-minutes: 25
@@ -63,6 +155,7 @@ jobs:
         run: .\.venv\Scripts\python.exe tests/browser_abx.py --full
 
   offline:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/validation/accuracy-ux' || inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.')
     name: Windows ZIP and offline install
     runs-on: windows-latest
     timeout-minutes: 25
@@ -96,7 +189,7 @@ jobs:
           if (Test-Path -LiteralPath 'practice.sqlite3') { throw "Tests opened a learner library" }
 
   test:
-    needs: [source, browser, offline]
+    needs: [source, browser, offline, classroom]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -107,6 +200,12 @@ jobs:
           SOURCE_RESULT: ${{ needs.source.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           OFFLINE_RESULT: ${{ needs.offline.result }}
+          FULL: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/validation/accuracy-ux' || inputs.comprehensive || startsWith(github.ref, 'refs/heads/release/10.') }}
+          CLASSROOM_RESULT: ${{ needs.classroom.result }}
         run: |
           printf 'Source: %s\nBrowser: %s\nOffline: %s\n' "$SOURCE_RESULT" "$BROWSER_RESULT" "$OFFLINE_RESULT"
-          [[ "$SOURCE_RESULT" == success && "$BROWSER_RESULT" == success && "$OFFLINE_RESULT" == success ]]
+          if [[ "$FULL" != true ]]; then
+            [[ "$CLASSROOM_RESULT" == success ]]
+            exit $?
+          fi
+          [[ "$SOURCE_RESULT" == success && "$BROWSER_RESULT" == success && "$OFFLINE_RESULT" == success && "$CLASSROOM_RESULT" == success ]]

@@ -1,0 +1,116 @@
+{
+  "id": "A06.09",
+  "problem": "Bạn tắt một plugin và mix yếu đi. Bật lại to hơn. Plugin thực sự giải quyết việc gì hay chỉ đẩy mạnh tầng kế?",
+  "input": "Chuỗi ít nhất hai tầng có quyền chỉnh, biết mục đích ban đầu và có một đoạn bộc lộ rõ hiệu ứng. Lưu nguyên chuỗi trên bản sao.",
+  "alternative": "Nếu thiếu plugin ngoài, dùng hai hiệu ứng sẵn có của bạn. Với duy nhất tệp in, ghi chưa kiểm bỏ từng tầng và thực hiện trên một nhóm khác có thể mở.",
+  "minutes": [
+    5,
+    10,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "I07.02",
+      "why": "Cân mức trước khi chọn.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.01",
+      "why": "Theo dõi tác động trong nhóm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.02",
+      "why": "Kiểm ảnh hưởng mức vào tới màu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Tắt EQ đặt trước bộ nén rồi chỉ bù ở Master có đưa bộ nén về đúng phản ứng cũ không?",
+  "explain": "Đơn giản hóa là thử bỏ có đối chứng. Bypass nghĩa là cho tín hiệu đi qua mà không áp dụng khâu đó. Tầng sau có thể nhận mức, phổ hoặc hình dạng đỉnh khác ngay cả khi đầu ra cuối cùng to tương đương.",
+  "principles": [
+    "Bù ở đúng điểm trước tầng nhạy mức để kiểm vai tăng giảm mức. Bù sau cả chuỗi để so cảm nhận. Hai thao tác trả lời hai câu khác nhau.",
+    "Khôi phục mức trung bình không khôi phục hình dạng sóng. Nếu tầng sau phản ứng khác, thử nghe trước tầng đó để tìm vai thực của tầng đang xét."
+  ],
+  "example": "Một EQ đẩy đầu ra làm bộ tạo màu kế tiếp nhám hơn. Bỏ EQ và đưa mức tương đương vào bộ tạo màu. Nếu nét nhám trở lại mà nền bớt gắt, thử thay chức năng tăng mức bằng điều khiển đơn giản rồi nghe cả đoạn nhẹ.",
+  "exception": "Một tầng bảo vệ chỉ hoạt động trên đúng một đỉnh cuối bài. Không nghe khác ở đoạn thường chưa đủ để xóa. Tìm lúc tầng có khả năng hoạt động nhất.",
+  "steps": [
+    {
+      "action": "Ghi thứ tự Mixer, chức năng dự đoán từng khe và nơi dễ nghe nó nhất. Kiểm còn automation hoặc tín hiệu điều khiển liên quan.",
+      "check": "Mỗi tầng có một lý do có thể kiểm và vùng thử.",
+      "undo": "Nếu không nhớ lý do, đánh dấu chưa biết và chọn hai vùng tương phản."
+    },
+    {
+      "action": "Bỏ từng tầng một trên bản sao, trả trạng thái trước khi thử tầng kế. Nếu tầng sau nhạy mức, so với bù ngay trước tầng đó rồi cân cả chuỗi ở đầu ra.",
+      "check": "Biết thay đổi nào còn sau bù và tác động trên tầng sau.",
+      "undo": "Nếu không đo được mức tại khe, thử nghe riêng đến trước tầng sau, ghi sai số còn lại."
+    },
+    {
+      "action": "Tạo ứng viên rút gọn và mở lại bản lưu. Kiểm đoạn nhỏ, đỉnh lớn và đường điều khiển còn hoạt động.",
+      "check": "Có thể khôi phục chuỗi đủ và mô tả nhiệm vụ bị mất nếu có.",
+      "undo": "Nếu chưa bác được lợi ích, giữ tầng nhưng ghi mốc cần thử tiếp."
+    }
+  ],
+  "checkpoint": "Bạn cần giữ một tầng mà chỉ nghe khác ở một khoảnh khắc khi nào?",
+  "compare": "So đủ và rút cùng mức, đổi thứ tự, thử cả điểm lợi nhất của tầng bị bỏ và phần không lỗi. Chưa phân biệt ổn định thì ghi điều kiện thay vì tuyên bố hai bản y hệt.",
+  "vary": "Giả sử cần chuyển dự án sang máy ít plugin, thử thay một chức năng bằng thao tác mức có sẵn.",
+  "problems": [
+    {
+      "sign": "Bỏ một tầng thì bộ nén sau ngừng phản ứng",
+      "test": "Xem mức vào và vùng kích ở hai trạng thái.",
+      "remedy": "Thử bù ngay trước bộ nén, kiểm cả phổ và đỉnh nếu phản ứng chưa trở lại."
+    },
+    {
+      "sign": "Rút xong khi mở lại bị đổi chất",
+      "test": "So liên kết điều khiển và các khe còn được cấp tín hiệu.",
+      "remedy": "Phục hồi bản đủ, thử tạm bỏ thay vì xóa rồi kiểm lại từ đầu."
+    }
+  ],
+  "hints": [
+    "Bỏ khâu này có đổi thứ đi vào khâu sau không?",
+    "Lúc nào nó phải làm việc nặng nhất?",
+    "Chọn đúng một khe, thử bù hai vị trí và nghe cùng một mốc."
+  ],
+  "assignment": "Rà một chuỗi trên nhóm tự có. Bỏ từng tầng có hoàn tác, kiểm phụ thuộc mức và nộp bản đủ cạnh ứng viên rút. Bảo vệ quyết định giữ hoặc bỏ một tầng sau khi mở lại.",
+  "output": "Lưu hai WAV cùng vùng, bản đồ khe và vị trí các phiên có thể khôi phục.",
+  "evidence": [
+    "Thứ tự, mục đích và mốc thử từng tầng",
+    "Bù trước tầng sau và sau tổng",
+    "Rủi ro khi rút, mở lại và phán quyết"
+  ],
+  "marker": "Mốc nghe · điểm tác động mạnh nhất và đoạn cần giữ nguyên",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Một phép nghe không phân biệt được chưa chứng minh hai tín hiệu giống hệt. Bù mức không thể loại hết biến đổi phổ và động học.",
+  "recheck": "Đặt thứ tự nghe ngược lại, nghe vùng hiếm xảy ra nhất rồi mở bản rút từ ổ đĩa để kiểm lại đường điều khiển.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Tìm phụ thuộc giữa các tầng",
+      "levels": [
+        "Bỏ theo tên plugin",
+        "Thử bỏ từng khe",
+        "Khôi phục giữa lượt, kiểm hai điểm bù và phản ứng tầng sau",
+        "Đổi thứ tự chuỗi trên bản khác và nhận ra khi bù mức không đủ"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Quyết định giữ hay rút",
+      "levels": [
+        "Đếm ít plugin là tốt",
+        "Liệt kê một lợi ích",
+        "Dẫn hai mốc, rủi ro và kết quả khi mở lại",
+        "Tìm được cách thay chức năng cần thiết ở môi trường ít công cụ"
+      ]
+    }
+  ],
+  "recall": "Rà nhóm khác có tầng nhạy mức đứng cuối. Nộp hai bản, chỉ ra ảnh hưởng của vị trí bù và một mốc hiếm.",
+  "week": "Giả định thiếu một công cụ ở máy nhận. Nộp bản đủ và bản dựng lại rút gọn, kiểm việc lưu mở cùng nhiệm vụ không thay thế được.",
+  "onward": "A06.10 chọn cách sửa đủ sức giải quyết đề mà không thêm khâu vô ích.",
+  "source": "Danh sách khe Mixer và phép bypass từng tầng từ phiên làm việc của học viên.",
+  "review": "Bảo toàn đường phục hồi kể cả khi quyết định chốt chuỗi ngắn hơn.",
+  "version": 91
+}

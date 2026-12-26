@@ -1,0 +1,102 @@
+{
+  "id": "F03.05",
+  "problem": "Khi tắt nền bạn ngân đúng đường chính, bật nền lại cứ hát nhầm theo bè đệm. Có thể mở chỗ cho câu hát mà vẫn giữ mức cũ không?",
+  "input": "Một câu bạn tự ngân hoặc tự nhập và phần đệm có thể chỉnh từng nốt. Chọn một tiếng bạn muốn người nghe nhớ.",
+  "alternative": "Không cần micro. Có thể chỉ bằng tay hướng cao thấp, che lưới khi nghe rồi mở ra đối chiếu.",
+  "minutes": [
+    5,
+    10,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.02",
+      "why": "Di chuyển một thành phần trong cách xếp.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Nhận lại cùng tên ở quãng tám khác.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu đệm chạm cùng cao độ với tiếng bạn muốn giữ, lúc nào tai sẽ mất dấu đường chính, ngay khi chạm hay khi hai đường rời nhau?",
+  "explain": "Hai tiếng trùng cao độ và cách phát có thể nhập lại. Khi tách ra tai còn cần một dấu hiệu để biết nên đi theo hướng nào. Hãy nghe cả nốt ngay sau chỗ chạm.",
+  "principles": [
+    "Một bè dễ theo dõi khi người nghe liên kết được các điểm phát âm, màu tiếng và hướng đi của nó. Nốt trên cùng dễ hút chú ý nhưng một đường nằm giữa vẫn có thể dẫn câu.",
+    "Dời nốt trong đệm có thể mở khoảng quanh tiếng chính mà giữ tên hợp âm. Kiểm lại cả bè mới lộ ra, vì chuyển một nốt có thể vô tình tạo đường cao khác hấp dẫn hơn."
+  ],
+  "example": "Bạn ngân theo đúng đến lúc hai bè gặp nhau, rồi lệch lên theo đệm. Khi chuyển nốt cạnh tranh ra xa, bạn vẫn lần đúng lúc chia đường dù chưa tăng tiếng chính. Đó là bằng chứng tại chỗ cho giả thuyết về khoảng đặt.",
+  "exception": "Nếu chủ ý để cả nhóm cùng nhấn một chữ, tiếng hòa vào nhau có thể hữu ích. Chỉ sửa khi người nghe lạc ở phần cần theo riêng.",
+  "steps": [
+    {
+      "action": "Trong Piano roll khoanh điểm khó, nghe câu chính một mình rồi nghe cùng đệm. Quay khỏi màn hình và chỉ hướng nốt tiếp.",
+      "check": "Đánh dấu điểm đầu tiên tay đi theo bè khác hoặc mất dấu.",
+      "undo": "Nếu chưa biết đường chính, thu ngắn vùng nghe tới trước và sau một chữ."
+    },
+    {
+      "action": "Trên bản riêng dời một nốt đệm cạnh tranh ra quãng khác, giữ nguyên câu chính. Che hình, nghe hai bản cả trước và sau mốc.",
+      "check": "Đối chiếu đường bạn vừa chỉ với đường chính trên lưới. Ghi cả nốt cao mới lộ ra.",
+      "undo": "Nếu mất nền, hoàn tác rồi thử bỏ tạm một bè giữa để khoanh nguyên nhân trước khi xếp lại."
+    }
+  ],
+  "checkpoint": "Bạn có thể lần qua mốc mà không nhìn hình không? Nếu chỉ nhớ nốt cao nhất, thử nghe từ một chỗ vào khác.",
+  "compare": "Giữ nhạc cụ, mức và tiết tấu. Đổi thứ tự hai bản, chọn cách giúp theo câu chính qua nốt kế mà vẫn giữ được màu nền muốn có.",
+  "vary": "Đưa đường chính vào giữa hai bè. Tìm một cách làm nó rõ hơn chỉ bằng thời điểm vào của một nốt đệm.",
+  "problems": [
+    {
+      "sign": "Chỉ hát theo bè cao nhất",
+      "test": "Tắt riêng bè cao rồi thử chỉ nốt sau điểm gặp, bật lại để xác nhận.",
+      "remedy": "Thử đưa nốt cạnh tranh xuống vùng còn trống. Kiểm đáy mới trước khi giữ."
+    },
+    {
+      "sign": "Vẫn mất dấu dù khoảng đã rộng",
+      "test": "Nghe phần đầu nốt chính với từng lớp đệm. Thử tạm lùi một điểm đánh đệm.",
+      "remedy": "Nếu tiếng vào cùng lúc gây lẫn, trả cao độ rồi thử cách vào khác. Đừng đồng thời tăng âm lượng và đổi bè."
+    }
+  ],
+  "hints": [
+    "Bạn lạc lúc hai tiếng chạm hay lúc chúng tách?",
+    "Giữ nguyên đường chính, tắt đúng bè mà bạn lỡ hát theo.",
+    "Đổi quãng của nốt gây lẫn trên bản sao, che lưới và chỉ hướng đi ngay sau đó."
+  ],
+  "assignment": "Làm rõ một câu của bạn tại nơi nó lẫn với nền. Giữ nguyên tiếng chính, đưa ra hai cách đặt đệm và thử ngân qua điểm dễ lạc trước khi chọn.",
+  "output": "Hai bản đệm, vị trí dễ nhầm và đường bạn thực sự theo sau điểm ấy.",
+  "evidence": [
+    "Nốt đệm cạnh tranh và biến duy nhất đã sửa",
+    "Đường theo được khi che lưới, cái giá phải trả ở nền"
+  ],
+  "marker": "Mốc nghe · lúc bè chính và đệm rời nhau",
+  "media": "optional",
+  "required": [],
+  "limit": "Một người đã thuộc câu có thể điền phần bị che từ trí nhớ. Kết quả tự nghe chỉ là một dấu hiệu.",
+  "recheck": "Đổi điểm bắt đầu và kiểm nốt ngay sau chỗ hai bè tách trước khi nhìn lại.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Lần theo câu",
+      "levels": [
+        "Chỉ nhìn các hàng nốt",
+        "Theo được khi tắt nền",
+        "Theo qua chỗ gặp khi có đệm và đối chiếu",
+        "Lần đúng ở vùng giữa từ một điểm vào khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Gỡ chỗ lẫn",
+      "levels": [
+        "Tăng mức cả bài",
+        "Khoanh đúng bè",
+        "Sửa một nốt và kiểm cả nền",
+        "Phân biệt che do khoảng đặt với tiếng cùng vào"
+      ]
+    }
+  ],
+  "recall": "Chọn một câu khác có nốt chính nằm dưới bè đệm. Tìm nơi người nghe có thể đổi đường, thử bỏ một nốt nền rồi quyết định giữ hay trả.",
+  "week": "Trong đoạn của bạn có chỗ cả nhóm cùng nhấn rồi tách, giữ nguyên lần nhấn chung và làm rõ bè dẫn sau đó. Kiểm lại từ hai điểm vào.",
+  "onward": "Khi đường hát đã rõ, thử xem điều gì làm bạn nhận ra nó ở lần lặp trong F03.06.",
+  "source": "Nghe tách dòng giai điệu, tự kiểm bằng giọng hoặc cử chỉ rồi đối chiếu Piano roll.",
+  "review": "Không mặc định giai điệu phải ở cao nhất. Nghe khi tách bè và cân nhắc mất màu nền trước khi dời.",
+  "version": 91
+}

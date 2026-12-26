@@ -1,0 +1,101 @@
+{
+  "id": "F01.06",
+  "problem": "Bạn nghe hai tiếng sít nhau nhưng không biết cú của mình nằm bên nào của phách. Tìm hướng lệch trước khi nhìn nốt.",
+  "input": "Một cú riêng dễ nhận khác tiếng click, ở giữa câu tự làm. Dùng bản sao, giữ click làm mốc.",
+  "alternative": "Không có MIDI, dời cả clip âm thanh thử trên Playlist. Không có WAV thì chạm tay hơi trước rồi hơi sau click và tự nghe giới hạn.",
+  "minutes": [
+    4,
+    11,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.05",
+      "why": "Mốc không bị đổi ở biên.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.08",
+      "why": "Nghe đầu thực thay vì chỉ nhìn mép.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bạn nghe tiếng tay rồi mới nghe click, tiếng tay trễ hay sớm so với click? Điều gì xảy ra nếu chọn tay làm mốc?",
+  "explain": "Tay sớm so với click. Đổi vai tham chiếu thì click trễ so với tay. ‘Sớm’ đứng một mình không cho biết phải dời nguồn nào.",
+  "principles": [
+    "Độ lệch có hướng. Lấy thời điểm cú đang xét trừ thời điểm mốc, âm là sớm, dương là trễ. Hai cú có thể tách ra rõ hoặc nghe như một tiếng dày. Mốc phải giữ cố định giữa các lần so.",
+    "Lệnh đặt trước vạch chưa chắc nghe sớm nếu nguồn vào chậm. Một cú lấy đà có thể lặp trước phách có chủ đích. So cả cách tiếng ấy dẫn tới điểm sau trước khi gọi là lỗi."
+  ],
+  "example": "Cú gõ nghe trước click đều ở mỗi lần chuyển, nhưng khi kéo về vạch, đầu câu kế mất lực đẩy. Nếu nghe lại vẫn đếm được đúng và vị trí lặp có chủ ý, giữ lấy đà. Nếu chỉ một lượt lạc và làm chân vấp, thử sửa riêng lượt đó.",
+  "exception": "Nếu click theo tai nghe còn tiếng đàn qua loa xa, hai đường tới tai khác nhau. Không quy vội sai lệch này cho người chơi.",
+  "steps": [
+    {
+      "action": "Trong Piano roll trên bản sao, chọn một cú ở giữa, ghi mốc ban đầu. Kéo thân sang trái một khoảng nghe rõ mà không chạm nốt khác. Giữ độ dài.",
+      "check": "Từ một phách trước, nghe màu cú thử đến trước màu click.",
+      "undo": "Nếu thứ tự không rõ, thử tiếng đầu gọn và độ lệch lớn hơn. Không thay tempo."
+    },
+    {
+      "action": "Hoàn tác, thử bên phải với cùng khoảng. Thu nhỏ cửa sổ khi nghe, gọi thứ tự trước khi nhìn, rồi giảm dần độ lệch.",
+      "check": "Có thể chỉ hướng đảo giữa hai lần hoặc điểm bắt đầu không còn chắc.",
+      "undo": "Nếu nghe hai cú khác nhau do chồng, kiểm lệnh trùng và trả lại bản gốc trước lượt mới."
+    }
+  ],
+  "checkpoint": "Gọi tên mốc và đối tượng đang dịch. Nếu đổi mốc giữa hai lượt thì thử lại trước khi kết luận.",
+  "compare": "Giữ một thiết bị và một tiếng, chỉ dời một lần vào. So từ cùng phách trước, đảo thứ tự. Dừng khi không phân biệt lặp lại được, ghi giới hạn thay vì đoán.",
+  "vary": "Chọn một cú trước phách có chủ ý và một cú ngoài ý muốn trong câu khác. Cả hai có thể cùng sớm nhưng không cùng cần sửa.",
+  "problems": [
+    {
+      "sign": "Hai tiếng dính thành một",
+      "test": "Tăng khoảng cách thử trên bản sao, nghe riêng từng nguồn để nhớ màu.",
+      "remedy": "Khi nhận được thứ tự, giảm dần. Nếu mơ hồ, quay lại mức đã nghe rõ thay vì sửa theo hình."
+    },
+    {
+      "sign": "Hình sớm nhưng nghe trễ",
+      "test": "Mở phần đầu nguồn và nghe xem có khoảng chờ hay đầu mềm.",
+      "remedy": "Thử một tiếng đầu gọn với cùng lệnh. Nếu đổi hướng cảm nhận, kiểm nguồn trước khi nắn nốt."
+    }
+  ],
+  "hints": [
+    "Tiếng nào đang làm đồng hồ cho bạn?",
+    "Nghe hai màu tiếng riêng rồi so khi kéo cú sang hai phía.",
+    "Giữ click, dịch thân một nốt trái rồi hoàn tác và thử phải. Gọi thứ tự khi không nhìn lưới."
+  ],
+  "assignment": "Chẩn đoán hướng lệch của một cú bằng tai, kiểm bằng thao tác dời ngược lại. Quyết định sửa hay giữ dựa trên mốc kế tiếp.",
+  "output": "Ghi mốc, hướng dự đoán, điều thấy trên lưới và chỗ không còn phân biệt được.",
+  "evidence": [
+    "Thứ tự hai tiếng, chiều dịch thử và tác dụng lên câu tiếp"
+  ],
+  "marker": "Mốc nghe · phách tham chiếu và cú nghi lệch",
+  "media": "optional",
+  "required": [],
+  "limit": "Không đo độ trễ tại tai. Dấu lệch trên lưới mô tả sự kiện, không tự xác định đúng sai nghệ thuật.",
+  "recheck": "Nghe lại từ phách trước với mắt rời lưới và so hai hướng quanh cùng mốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nhận hướng",
+      "levels": [
+        "Không nêu mốc",
+        "Chỉ hướng ở khoảng lớn",
+        "Gọi đúng thứ tự rồi đối chiếu hình và giới hạn",
+        "Phát hiện nguồn vào chậm gây nhầm hướng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Sửa có chủ ý",
+      "levels": [
+        "Đưa mọi cú về vạch",
+        "Thử dời một cú",
+        "Giải thích tác động tới câu sau",
+        "Tách hai trường hợp cùng sớm nhưng cần xử lý khác"
+      ]
+    }
+  ],
+  "recall": "Đổi âm sắc và chọn mốc mới ở giữa ô. Ghi chiều lệch trước khi kiểm vị trí lệnh.",
+  "week": "Một cú lấy đà nghe ổn trong câu đầu nhưng thành vấp khi đệm đổi. Thử giữ hoặc dời và nêu yếu tố khiến bạn chọn khác.",
+  "onward": "Ghi hướng ở ba mốc thay vì một cú để kiểm độ trôi ở F01.07.",
+  "source": "Đối chiếu thời gian tương đối. Quy ước dấu theo coach/onsets.py.",
+  "review": "Đổi tham chiếu làm đảo dấu. Nhận màu hai tiếng trước rồi chọn giữ lấy đà hay sửa trượt.",
+  "version": 91
+}

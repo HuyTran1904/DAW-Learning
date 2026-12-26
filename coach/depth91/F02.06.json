@@ -1,0 +1,106 @@
+{
+  "id": "F02.06",
+  "problem": "Bạn nhớ hình một âm giai trên phím trắng nhưng đổi điểm đầu là lạc. Tự tìm hai chỗ nửa cung và kiểm được chỗ đếm sai.",
+  "input": "Một hàng làm điểm xuất phát trong Piano roll, còn đủ một quãng tám phía trên. Chuẩn bị giấy ghi số bước.",
+  "alternative": "Dùng chuột lần hàng phím, không cần đàn vật lý. Có thể kiểm khoảng trên giấy trước, để trống phần tai nếu thiết bị không phát.",
+  "minutes": [
+    5,
+    14,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.03",
+      "why": "Phân biệt một và hai bán âm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.02",
+      "why": "Đếm đúng quãng tám.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.05",
+      "why": "Phân biệt chọn chủ với tìm điểm tựa.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Đi đủ mười hai bán âm và trở về cùng tên có chắc đã dựng đúng âm giai trưởng?",
+  "explain": "Chưa. Một thứ tự bước khác vẫn có thể cộng thành 12. Đối chiếu riêng hai vị trí hẹp giữa bậc ba với bốn và bảy với tám.",
+  "principles": [
+    "Âm giai là tập cao độ được sắp theo thứ tự trong một phạm vi. Ở đây bạn chọn âm chủ trước, gọi điểm đầu là bậc một. Bậc tám là điểm lặp cùng tên ở quãng trên.",
+    "Trong âm giai trưởng, độ dài bảy bước tính bằng bán âm là 2, 2, 1, 2, 2, 2, 1. Bậc đếm vị trí trong thang, bán âm đếm số lần dời hàng phím. Chọn một phím đen làm đầu không làm đổi quan hệ này."
+  ],
+  "example": "Bạn về đúng phím cùng tên nhưng nghe một bước gần cuối quá rộng. So giấy thấy đã đi một bước ngắn giữa bậc sáu và bảy rồi hai bước tới tám. Đổi vị trí riêng bậc bảy, kiểm lại hai bên. Tổng vẫn 12 nhưng điểm áp sát đích nay đúng chỗ.",
+  "exception": "Một câu tự viết có thể dùng nốt ngoài thang. Mục tiêu ở đây là kiểm cấu trúc thang chọn trước. Không dùng nó để tự động loại mọi nốt khác trong bài.",
+  "steps": [
+    {
+      "action": "Trong Piano roll chỉ điểm đầu, ghi bậc một. Đi từng bước theo số bán âm, tính cả hàng đen, dừng sau mỗi lần chuyển bậc để ghi độ rộng.",
+      "check": "Đến bậc bốn đã có năm bán âm từ đầu. Tách được số bậc và số hàng.",
+      "undo": "Nếu đã tính phím đầu như một bước, trở lại bậc một và đếm lần rời phím."
+    },
+    {
+      "action": "Đi nốt phần còn lại rồi tự nghe cặp ở mỗi chỗ bước hẹp. Kiểm ngược từ bậc tám.",
+      "check": "Cùng tên với phím đầu, tổng mười hai bước, hai cặp sát ở đúng bậc.",
+      "undo": "Nếu về cùng tên nhưng cặp sai, tìm bước hẹp đầu tiên sai và kiểm hai bên trước khi sửa."
+    }
+  ],
+  "checkpoint": "Trước khi tới bậc tám, thử chỉ bậc bảy bằng cách đi ngược từ quãng trên. Nó có khớp cách đếm đi lên không?",
+  "compare": "Giữ chủ và tiếng đàn. Đối chiếu thứ tự, tổng bước và cảm giác sát đích. Dừng khi dựng lại từ điểm khác mà không dùng màu phím làm công thức.",
+  "vary": "Chọn gốc trên phím đen, dự đoán hai vị trí hẹp trước khi đi đủ thang.",
+  "problems": [
+    {
+      "sign": "Không về cùng tên",
+      "test": "Cộng các khoảng trên giấy rồi đối chiếu số lần dời thật.",
+      "remedy": "Nếu tổng sai, tìm bước thiếu. Nếu tổng đúng, dò chỗ nhảy qua hàng đen. Không sửa riêng đích cho đẹp."
+    },
+    {
+      "sign": "Không nghe được hai chỗ hẹp",
+      "test": "Giữ một mốc, so đích cách một với hai hàng trên cùng tiếng.",
+      "remedy": "Kiểm từng cặp riêng rồi trở về cả thang. Nếu chưa chắc, tách kết quả hình khỏi kết quả tai."
+    }
+  ],
+  "hints": [
+    "Bạn đang đếm bậc hay lần chuyển hàng?",
+    "Đối chiếu hai chỗ sát trước khi kiểm tổng mười hai.",
+    "Từ đích cao đi xuống một hàng để tìm bậc bảy, kiểm chỗ nửa cung còn lại giữa ba và bốn."
+  ],
+  "assignment": "Dựng âm giai trưởng từ một điểm mới, tự chỉ hai bước hẹp. Tạo một lỗi vẫn giữ tổng 12 rồi tìm lại bằng kiểm ngược.",
+  "output": "Ghi điểm đầu, hai cặp bậc hẹp, lỗi cố ý và phép phát hiện.",
+  "evidence": [
+    "Thứ tự khoảng, tổng và bước đầu tiên sai trên bản thử"
+  ],
+  "marker": "Mốc nghe · hai chỗ hẹp và độ chắc chắn",
+  "media": "none",
+  "required": [],
+  "limit": "Đếm đúng kiểm cấu trúc trên lưới. Không chứng minh nhận giọng hoặc nghe được mọi quãng.",
+  "recheck": "Từ bậc tám tìm bảy và từ một kiểm tới bốn. Đối chiếu đường ngược với lần đầu.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Dựng thang",
+      "levels": [
+        "Chỉ lần phím trắng",
+        "Đếm đúng khi được chỉ",
+        "Giữ đúng hai vị trí hẹp và tổng 12",
+        "Dựng lại từ phím đen và kiểm ngược"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Bắt lỗi",
+      "levels": [
+        "Chỉ nhìn đích",
+        "Nhận tổng lệch",
+        "Tìm bước sai dù tổng đúng",
+        "Giải thích được vì sao cách đếm khác cho kết quả sai"
+      ]
+    }
+  ],
+  "recall": "Dùng một phím đen khác làm âm chủ. Tìm bậc gần chủ cao trước, sau đó đối chiếu từ gốc.",
+  "week": "Một câu riêng dùng một nốt khác thang vừa dựng. Kiểm do nhập sai bậc hay màu có chủ ý, giữ nguyên hoặc thay với lý do.",
+  "onward": "Giữ âm chủ để chỉ đổi bậc ba tại F02.07.",
+  "source": "Lý thuyết âm giai trưởng trong hệ chia đều 12 bán âm.",
+  "review": "Tổng 12 là điều kiện chưa đủ. Lỗi đổi chỗ bước hẹp buộc kiểm vị trí và không áp thang làm luật sáng tác.",
+  "version": 91
+}

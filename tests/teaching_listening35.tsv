@@ -1,0 +1,41 @@
+source	goal
+rb-pino	Cho tiếng bass vào trễ một chút so với phách thì cảm giác thế nào?
+rb-toledo	Khi chơi neo soul các bè có phải nhấn cùng đúng một lúc?
+trap-splice	Beat trap thì đường 808 nên đánh theo kick hay có giai điệu riêng?
+trap-potila	Trống kick và 808 trong trap lấn nhau thì nên cân âm lượng thế nào?
+pop-drop	Có nên cho nhạc đệm im hẳn ngay trước lúc vào điệp khúc?
+pop-contrast	Có nên hát thưa chữ hơn ở điệp khúc so với đoạn lời?
+pop-bvs	Nghe riêng các bè phụ để biết chúng đỡ giọng hát chính chỗ nào?
+pop-doubles	Hát chồng hai lần cùng một câu để phần điệp khúc dày lên được không?
+rb-earned	Đuôi vang che lời hát R&B khi trống đánh phách sau, nghe lại thế nào?
+rb-voicing	Trên piano có thể giãn các nốt của cùng một hợp âm R&B ra không?
+itu-1770	Dùng tiêu chuẩn nào kiểm tra độ lớn cảm nhận và đỉnh thực của bản master?
+fl-limiter	Núm trần đầu ra của Fruity Limiter ảnh hưởng tiếng trống thế nào?
+fl-fold	Trong FL kiểm tra bản phối có mất nhạc cụ khi nghe một kênh thế nào?
+live-utility	Muốn gom riêng dải trầm về giữa trong Ableton Live
+fl-audio	Nhấn phím rồi một lúc sau mới nghe tiếng trong FL phải chỉnh gì?
+fl-route	Trong FL muốn gom nhiều đường trống vào chung một đường xử lý
+fl-automation	Vẽ đường thay đổi một núm theo thời gian trong Playlist
+fl-quant	Đưa nốt gần vào lưới hơn nhưng vẫn giữ một chút độ lệch của tay chơi
+fl-strum	Trong FL làm sao để nốt thấp vang trước nốt cao như quạt đàn?
+fl-velocity	Trong FL cho tiếng hi hat xen kẽ mạnh nhẹ thì chỉnh chỗ nào?
+web-comp	Trên Web Audio thì tín hiệu vượt mức nào mới bị nén?
+web-filter	Muốn bớt tiếng cao trên trình duyệt thì kéo tần số cắt lên hay xuống?
+web-pan	Đặt một âm lệch về bên phải bằng Web Audio
+web-wave	Trong Web Audio đổi từ sóng hình sin sang sóng vuông mà giữ nguyên nốt
+web-source	Ở Web Audio tăng tốc độ đọc mẫu có làm giọng cao lên?
+web-analyse	Muốn phân biệt hai tần số sát nhau trên biểu đồ phổ trong Web Audio
+welch	Dùng scipy lấy trung bình phổ của nhiều đoạn chồng lên nhau để làm gì?
+peak-find	Tìm những đỉnh nổi bật hơn vùng xung quanh bằng scipy
+mir-beat	Trong librosa xác định vị trí từng phách chứ không chỉ số BPM ra sao?
+mir-onset	Dùng librosa tìm thời điểm mỗi nốt bắt đầu vang lên
+mir-rms	Trong librosa đo mức hiệu dụng theo từng khung như thế nào?
+window	Tại sao cần làm nhẹ hai đầu đoạn âm trước khi tính FFT trong numpy?
+mt-anticipation	Nốt của hợp âm tiếp theo xuất hiện sớm hơn lúc đệm đổi hợp âm
+mt-pedalpoint	Nếu giữ nguyên một nốt trầm dưới nhiều lần chuyển hợp âm thì gọi là gì?
+mt-harmonicrhythm	Có thể tăng số lần đổi hợp âm trong mỗi ô mà không đổi BPM không?
+mt-dotsandties	Viết một âm kéo qua hai ô nhịp mà không đánh lại ở đầu ô sau
+mt-tuplets	Chơi ba nốt đều nhau trong khoảng thời gian thường dành cho hai nốt
+mt-invertedtriads	Đưa âm ba của hợp âm ba xuống làm nốt thấp nhất thì gọi là gì?
+mt-passingtones	Hai nốt thuộc hợp âm cách nhau một quãng ba, chèn nốt đi liền bậc ở giữa
+mt-neighbortones	Từ nốt của hợp âm đi lên một bậc rồi quay về ngay nốt cũ

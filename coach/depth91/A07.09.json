@@ -1,0 +1,118 @@
+{
+  "id": "A07.09",
+  "problem": "Hai bài đều ổn khi mở riêng nhưng nghe nối thì bài sau như lao tới mặt. Chỉnh cả master, đoạn mở hay chỉ khoảng cách giữa hai bài?",
+  "input": "Hai bài tự có với đoạn kết và đầu nối được, thêm vùng cao trào mỗi bài. Giữ gốc trước khi dàn thứ tự.",
+  "alternative": "Chưa có hai bài xong, dùng hai demo khác nhau được phép và đánh dấu đây là bài tập nối đoạn, chưa duyệt một tuyển tập hoàn chỉnh.",
+  "minutes": [
+    5,
+    12,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "A07.01",
+      "why": "Phân biệt độ lớn theo vùng với toàn bài.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I08.06",
+      "why": "Giữ đuôi và khoảng im.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A07.06",
+      "why": "Tách điều kiện nghe khỏi thay đổi tệp.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai cao trào có sức tương đương mà chỉ điểm chuyển gây giật, hạ toàn bài sau sẽ làm mất gì?",
+  "explain": "Cân liên bài là thiết kế cách tai đi qua ranh giới đồng thời bảo toàn tính cách từng bài. Một bản nhỏ và gần có thể cần giữ chênh với bản mở rộng.",
+  "principles": [
+    "Tách ba thang nghe. So đuôi đầu tại ranh giới, so hai phần mạnh có vai tương đương, nghe toàn hành trình không chạm núm. Số tích hợp toàn bài chưa mô tả cú vào ngay sau khoảng im.",
+    "Độ dài khoảng nghỉ và phần dư của đuôi đổi kỳ vọng. Nếu hai bài chồng, mức tổng ở đoạn giao cũng có thể thay đổi. Kiểm lại đỉnh ở bản ghép."
+  ],
+  "example": "Một bài kết bằng hơi nhỏ, bài sau vào bằng trống. Giảm cả bài sau giúp lần vào nhưng làm cao trào yếu hơn dự định. Thử cho đuôi khép đủ lâu hoặc làm nhẹ riêng phần mở, rồi so hai cao trào lần nữa.",
+  "exception": "Nếu toàn bộ bài sau đều lấn, chỉ kéo dài khoảng im có thể trì hoãn vấn đề. Cần so các phần tương đương ở cả hai bài trước khi chọn.",
+  "steps": [
+    {
+      "action": "Xếp hai tệp riêng trên Playlist sạch, ghi vai gần hoặc rộng và mốc muốn người nghe đổi trạng thái. Cố định mức phát, nghe qua ranh giới rồi so hai đoạn mạnh.",
+      "check": "Ghi rõ vấn đề nằm ở chuyển tiếp, cả bài hay chưa chắc.",
+      "undo": "Nếu ứng dụng phát khác có tự cân, ghi điều kiện đó riêng và trở về đường nghe kiểm soát được."
+    },
+    {
+      "action": "Tạo A và B hướng tới cùng câu chuyện bằng hai quyết định khác nhau về mức, khoảng nghỉ hoặc cách đón đầu. Mỗi hướng chỉ thay một yếu tố chính. Chừa đủ vùng so chung bao trọn các đuôi.",
+      "check": "Không cắt tiếng ngân để làm vừa thời lượng. Ghi độ dài im thực từng bản.",
+      "undo": "Nếu khoảng nghỉ khác nhau, chọn chung cửa sổ đủ dài bắt đầu từ cùng mốc bài trước và kéo qua đầu bài sau."
+    },
+    {
+      "action": "Nghe xuyên từng hướng không chỉnh núm. Đảo thứ tự hai bài ở bản sao khác rồi thử trả các quyết định cũ.",
+      "check": "Nêu được điểm nào phụ thuộc thứ tự và điểm nào đi theo chính tệp.",
+      "undo": "Nếu quen tai, nghỉ rồi mở bản còn lại trước, giữ mức trong cả lượt."
+    }
+  ],
+  "checkpoint": "Khi đổi khoảng nghỉ giữa các bản vì sao nút chuyển cùng giây chưa chắc đưa bạn tới cùng âm ở bài sau?",
+  "compare": "Cân theo vùng chung trước ranh giới nếu vùng này giữ nguyên. Nghe liền mạch mỗi hướng ở một mức cố định. Căn lại theo sự kiện khi so riêng bài sau, không dùng mốc giây chung nếu đã dịch.",
+  "vary": "Đổi ý đồ từ nối êm sang tạo cú bất ngờ. Kiểm cái giá về đuôi và lực của lần vào.",
+  "problems": [
+    {
+      "sign": "Qua ranh giới phải vặn nhỏ nhưng cao trào sau lại yếu",
+      "test": "So riêng phần mở với thân cùng bài.",
+      "remedy": "Thử chỉnh riêng điểm vào hoặc khoảng nghỉ, trả mức toàn bài và kiểm cả hành trình."
+    },
+    {
+      "sign": "Đo riêng không vượt nhưng ghép lại có đỉnh cao",
+      "test": "Tắt riêng từng đuôi ở chỗ chồng.",
+      "remedy": "Sửa độ chồng hoặc mức cục bộ, đo lại đúng tệp ghép."
+    }
+  ],
+  "hints": [
+    "Điểm nào khiến tay tìm núm âm lượng?",
+    "Nếu bỏ phần chuyển, hai đoạn mạnh còn mất cân không?",
+    "Giữ toàn bộ mức và chỉ thử khoảng nghỉ trước khi quyết định."
+  ],
+  "assignment": "Tìm một điểm chuyển giữa hai bài của bạn khiến người nghe muốn vặn lại mức. Tách lỗi cục bộ khỏi mất cân bằng toàn bài bằng cách kiểm hai cao trào. So hai hướng sửa, mỗi hướng đổi một yếu tố. Đảo thứ tự để kiểm chẩn đoán và bảo vệ phần tương phản có chủ đích.",
+  "output": "Nộp hai WAV của hai cách nối cùng cửa sổ thời gian từ trước ranh giới. Giữ cả hai bài gốc, bản đảo thứ tự và ghi chú cao trào ngoài cửa sổ nếu có.",
+  "evidence": [
+    "Vai hai bài và tương phản cần giữ",
+    "Nguyên nhân nghi ngờ, hai cách sửa và điểm vào thực tế",
+    "Đuôi đầu, cao trào và mức cố định",
+    "Khi đảo thứ tự và cách chọn"
+  ],
+  "marker": "Mốc nghe · đuôi bài trước, sự kiện đầu bài sau và hai đỉnh cảm xúc",
+  "measure": "levels",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Cặp trích đoạn chưa xác nhận toàn bộ tuyển tập. Nếu dịch điểm vào, hai WAV dài bằng nhau vẫn có thể khác mốc nhạc.",
+  "recheck": "Nghe lại một lần không đặt tay lên núm, ghi khi muốn đổi mức rồi kiểm xem điều đó có còn ở thứ tự đảo không.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh vùng gây giật",
+      "levels": [
+        "Ép cùng số đo rồi bỏ qua điểm nối",
+        "Đánh dấu lần muốn đổi mức",
+        "Thử hai nguyên nhân và chỉ ra vấn đề theo biên hay cả bài",
+        "Đảo thứ tự, phát hiện khi hiệu ứng do quan hệ hai bài và sửa lại kết luận"
+      ]
+    },
+    {
+      "axis": 5,
+      "title": "Phân biệt chênh cục bộ với toàn bài",
+      "levels": [
+        "Đổi mức liên tục khi so",
+        "Nghe được chỗ giật",
+        "Giữ mức nghe, ghi cả lần vào và hai cao trào, căn đúng sự kiện",
+        "Đổi cặp mới và nhận ra lúc cần chỉnh cả bài thay vì chỉ sửa khoảng im"
+      ]
+    }
+  ],
+  "recall": "Đặt bài còn lại lên trước, nộp hai cách nối mới, kiểm sự khác nhau giữa đổi mức đầu và đổi mức toàn bài.",
+  "week": "Dàn cặp khác có đuôi dài và đầu thưa. So hai cách kể qua khoảng im hoặc chồng, nộp cặp và thử đảo thứ tự sau khi nghỉ.",
+  "onward": "A07.10 gom tệp theo thứ tự đã chọn và thử mở lại bằng chính danh sách giao.",
+  "source": "Các bản riêng, hai cửa sổ ghép và ghi chú nghe ở mức cố định của người học.",
+  "review": "Không áp mốc LUFS đồng loạt. Kiểm cả chỗ nối và điều phải bảo vệ trong từng bài.",
+  "version": 91
+}

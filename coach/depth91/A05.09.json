@@ -1,0 +1,121 @@
+{
+  "id": "A05.09",
+  "problem": "Giọng đủ gần ở phiên khúc nhưng hai chữ biến mất khi đệm dày lên. Bạn có thể trả lại nghĩa mà không tăng cả giọng không?",
+  "input": "Một đoạn có giọng riêng, ít nhất một bè đệm chỉnh được, hai từ bị che và một chỗ giọng vốn rõ.",
+  "alternative": "Thiếu giọng, dùng lớp dẫn có hai đầu âm cần nhận. Ghi chỉ kiểm sự nổi bật của lead, chưa xác nhận nghĩa lời. Thiếu stem, dựng lại bằng vật liệu riêng thay vì nhận đã tách nguồn.",
+  "minutes": [
+    5,
+    13,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "I05.05",
+      "why": "Dọn bè trước khi đổi phổ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I04.09",
+      "why": "Khoanh chỗ mất chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A03.07",
+      "why": "Kiểm quan hệ nhấn giữa trống và lời.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu tắt bè nghi ngờ mà chỉ một trong hai từ rõ lại, có nên hạ nguyên kênh ở cả hai nơi?",
+  "explain": "Nhường chỗ theo chữ là thay đổi có giới hạn cho một nguyên nhân cụ thể. Mỗi từ có thể mất vì đầu âm trùng nhau, nền kéo qua thân hoặc một câu đáp giành vai chính.",
+  "principles": [
+    "Rút nốt thay đổi cấu trúc và khoảng thở. Tự động hóa mức giữ sự kiện nhưng thay độ chú ý. Một cách có thể giữ nhịp tốt hơn và cách kia giữ hướng hòa âm tốt hơn.",
+    "Phải kiểm lúc trả mức. Trở lại quá sớm có thể đè đuôi từ, quá muộn làm sụp sức của câu đáp. Một nhạc cụ còn có thể kích bộ xử lý chung."
+  ],
+  "example": "Từ thứ nhất bị tiếng đàn gõ phủ âm đầu. Từ thứ hai còn mất ngay khi tắt đàn. Rút cú gõ ở từ thứ nhất và kiểm riêng bè ngân dưới từ thứ hai trước khi vẽ một đường giảm dài.",
+  "exception": "Nếu ngay bản giọng trần cũng không hiểu từ, tiếp tục làm mỏng nền có thể lấy mất năng lượng mà không sửa được phát âm. Trở về lựa chọn take.",
+  "steps": [
+    {
+      "action": "Nghe tổng không nhìn chữ, ghi hai vị trí mất và một vị trí rõ. Tắt từng bè tại từng vị trí, trả lại sau mỗi phép thử.",
+      "check": "Có giả thuyết riêng cho mỗi từ và nguồn đã loại.",
+      "undo": "Nếu tác động chỉ xuất hiện khi gộp, so từng bè ở mono riêng trước."
+    },
+    {
+      "action": "Trên A rút, ngắt hoặc chuyển nốt đệm quanh hai mốc. B lấy từ gốc, tạo đường tự động hóa mức riêng cho bè nghi ngờ, đặt điểm trả về mức cũ. Giữ giọng nguyên.",
+      "check": "Biết phần nền mất đi ở mỗi bản và vị trí nó trở lại.",
+      "undo": "Nếu nhịp bị hụt, thử cho câu đáp vào sau thân từ hoặc rút ngắn cửa giảm."
+    },
+    {
+      "action": "Nghe stereo rồi mono từ câu trước. Kiểm cả chữ đối chứng, năng lượng nền và dấu cuối từ ở mức nhỏ.",
+      "check": "Có thể kể từ nào rõ lên, từ nào chưa rõ và tác dụng phụ.",
+      "undo": "Nếu giọng thay mức thực do nén tổng, kiểm lại trên bản bỏ xử lý chung và ghi ảnh hưởng."
+    }
+  ],
+  "checkpoint": "Khi cùng hiểu được từ trên cả A và B, bằng chứng nào giúp bạn chọn cách ít làm yếu nhạc hơn?",
+  "compare": "So hai bản cùng mức giọng tại chỗ không sửa. Gõ theo nền và chép lại cụm qua hai lần nghe đổi thứ tự. Dừng nếu cần sửa nguồn giọng trước.",
+  "vary": "Đổi sang câu nói nhỏ ít cạnh và thử giữ một nốt đệm quan trọng bằng cách đổi vai thay vì cắt nó.",
+  "problems": [
+    {
+      "sign": "Nghe rõ nhưng nền như thủng",
+      "test": "Tắt thao tác ở từng mốc để biết mốc nào lấy mất lực.",
+      "remedy": "Rút phạm vi can thiệp hoặc chuyển nhấn sang cuối chữ, kiểm nhịp nối."
+    },
+    {
+      "sign": "Chữ đầu rõ nhưng cuối bị lấp",
+      "test": "Nghe lúc đường mức bắt đầu trở lên với phần nhả.",
+      "remedy": "Dời điểm hồi hoặc dời câu đáp rồi kiểm từ kế."
+    },
+    {
+      "sign": "Chỉ tốt khi nghe tách hai bên",
+      "test": "Gộp từng cặp giọng và bè nghi ngờ.",
+      "remedy": "Xử lý quan hệ thời gian hoặc vùng phát trước khi dựa vào vị trí stereo."
+    }
+  ],
+  "hints": [
+    "Tắt nguồn nào làm từng từ hiện ra?",
+    "Điểm nền trở lại có sớm hơn đuôi chữ không?",
+    "Nghe riêng giọng và một bè rồi đánh dấu hai biên của phần bị che."
+  ],
+  "assignment": "Cứu hai chữ trong cùng đoạn đông với giọng giữ nguyên. So sửa nốt đệm và tự động hóa mức. Bác một nguồn bị nghi, kiểm chữ sạch, mono và phần nền sau khi trả mức.",
+  "output": "Nộp hai WAV cùng vùng, lưu gốc và các điểm trả bè. Ghi mốc chưa giải quyết nếu không có cách đủ tốt.",
+  "evidence": [
+    "Hai chữ mất, chữ sạch và kết quả tắt lớp",
+    "Thay nốt ở A, biên mức ở B",
+    "Kiểm hồi, mono và tổn thất nền"
+  ],
+  "marker": "Mốc nghe · hai chữ trong đoạn dày và lần nền trở lại sau chữ cuối",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự chép lời quen có thiên lệch. Không suy mọi người nghe đều hiểu hoặc giọng trần không đổi từ mức tổng.",
+  "recheck": "Sau khi nghỉ, nghe một bản không nhìn lời, chép hai từ rồi gõ nền qua lần hồi. Đổi bản và lặp lại trước khi xem biên.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Khoanh nguồn theo từng từ",
+      "levels": [
+        "Tăng giọng suốt bài",
+        "Thử tắt một bè",
+        "Kiểm riêng hai mốc và chữ sạch, bác được một nguồn",
+        "Đổi đoạn và nhận ra lúc phải quay lại take"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ sức nền khi nhường",
+      "levels": [
+        "Hạ đến khi trống hẳn",
+        "Có một lần nhường rõ",
+        "So sửa nốt và mức qua mono, kiểm chỗ hồi và nghĩa",
+        "Tìm cách giữ chức năng của bè ở câu có mật độ khác"
+      ]
+    }
+  ],
+  "recall": "Thử một câu nhẹ hơn có hai chữ ngắn. Nộp cặp sửa nốt và mức, kiểm chỗ bè trở lại sau khi nghỉ tai.",
+  "week": "Ở bài khác có nền chuyển hòa âm dưới lời, bảo vệ một nốt quan trọng khi xử lý hai chữ. So hai bản và nêu giới hạn sau khi gộp.",
+  "onward": "A05.10 dùng một trong các cách nhường để giữ giọng gần khi mở điệp khúc.",
+  "source": "Ghi chú tắt từng vai và hai bản xuất có giọng hoặc lead của người học.",
+  "review": "Hai chữ có thể cần hai kết luận. Không tính một lần hiểu lời là đã khắc phục toàn đoạn.",
+  "version": 91
+}

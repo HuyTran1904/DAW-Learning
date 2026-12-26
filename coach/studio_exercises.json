@@ -1,0 +1,3444 @@
+[
+  {
+    "id": "fl-delay3",
+    "title": "Fruity Delay 3",
+    "locator": "Tempo Sync",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Delay%203.htm",
+    "skill": "Rhythm",
+    "beginner": "Độ trễ cố định theo mili giây không tự co theo phách.",
+    "technical": "Time ở chế độ Tempo Sync tính khoảng lặp theo bước của dự án.",
+    "section": "Fruity Delay 3 · Tempo Sync",
+    "topics": "delay theo nhịp Fruity Delay 3",
+    "concepts": [
+      "Fruity Delay 3",
+      "delay theo nhịp",
+      "Delay 3",
+      "đồng bộ echo",
+      "echo theo tempo",
+      "tempo sync"
+    ],
+    "exercise": {
+      "question": "Vì sao tiếng nhại bị trượt khi đổi tempo?",
+      "condition": "Lặp một tiếng rim, bật Tempo Sync rồi giảm BPM.",
+      "check": "Đếm số bước tới tiếng nhại đầu ở cả hai tốc độ.",
+      "pitfall": "Đếm cả đuôi reverb.",
+      "exception": "Delay tự do có thể tạo nhịp chéo có chủ đích."
+    },
+    "note": "Độ trễ cố định theo mili giây không tự co theo phách. Time ở chế độ Tempo Sync tính khoảng lặp theo bước của dự án. Lặp một tiếng rim, bật Tempo Sync rồi giảm BPM.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Rhythm",
+      "delay theo nhịp"
+    ],
+    "objective": "delay theo nhịp",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "878a98830ebe2062df9fa016264d647377be54130231b1bb8a7544b3cdea1547",
+    "checksum": "9d4a632a45902ff7a45714835b1ee3593bf9f66bf112f82f64385f8fe60629f3",
+    "retrieved_at": "2026-12-20T09:39:11.945647+00:00"
+  },
+  {
+    "id": "fl-verb2",
+    "title": "Fruity Reeverb 2",
+    "locator": "Diffusion",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Reeverb%202.htm",
+    "skill": "Mixing",
+    "beginner": "Các phản xạ sát nhau dễ hòa thành đuôi vang.",
+    "technical": "DIFF thay đổi mật độ phản xạ của phòng ảo.",
+    "section": "Fruity Reeverb 2 · Diffusion",
+    "topics": "mật độ phản xạ Fruity Reeverb 2",
+    "concepts": [
+      "Fruity Reeverb 2",
+      "mật độ phản xạ",
+      "Reeverb 2",
+      "Reverb 2",
+      "reeverb diffusion"
+    ],
+    "exercise": {
+      "question": "Làm sao để tiếng phòng bớt rời rạc?",
+      "condition": "Phát một tiếng clap qua Reeverb 2 và tăng DIFF.",
+      "check": "So độ liền của đuôi với cùng mức wet và decay.",
+      "pitfall": "Vừa tăng wet vừa tăng DIFF.",
+      "exception": "Những phản xạ tách rời có thể hợp với bộ gõ."
+    },
+    "note": "Các phản xạ sát nhau dễ hòa thành đuôi vang. DIFF thay đổi mật độ phản xạ của phòng ảo. Phát một tiếng clap qua Reeverb 2 và tăng DIFF.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "mật độ phản xạ"
+    ],
+    "objective": "mật độ phản xạ",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "e07b62d0daa7e9c9c2153e8017fc4a27eba46ad60fc8bf4bc937a5eefff0611d",
+    "checksum": "96f64c9e0bcb3ad5f39733592c610521841afca13809cebaa10b51bb6c1cf825",
+    "retrieved_at": "2026-12-20T09:39:14.071269+00:00"
+  },
+  {
+    "id": "fl-chorus",
+    "title": "Fruity Chorus",
+    "locator": "Depth",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Chorus.htm",
+    "skill": "Sound Design",
+    "beginner": "Bản sao chuyển động nhờ thời gian trễ thay đổi.",
+    "technical": "Depth mở rộng khoảng quét từ mức Delay tối thiểu.",
+    "section": "Fruity Chorus · Depth",
+    "topics": "độ sâu chorus Fruity Chorus",
+    "concepts": [
+      "Fruity Chorus",
+      "độ sâu chorus"
+    ],
+    "exercise": {
+      "question": "Làm sao nghe được độ chao của bè nhân đôi?",
+      "condition": "Giữ một nốt organ rồi tăng Depth từ nhỏ.",
+      "check": "Ngân theo nốt nền trong khi bật tắt chorus, ghi lúc nghe cao độ chao.",
+      "pitfall": "Thay cả tốc độ quét.",
+      "exception": "Hợp âm dày dễ che chuyển động."
+    },
+    "note": "Bản sao chuyển động nhờ thời gian trễ thay đổi. Depth mở rộng khoảng quét từ mức Delay tối thiểu. Giữ một nốt organ rồi tăng Depth từ nhỏ.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "độ sâu chorus"
+    ],
+    "objective": "độ sâu chorus",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "fff010954928f180ae4f4552a50f85146376e1ebf9f1e979559f794ede75ec74",
+    "checksum": "2e0b4606dfec138faa26e4ec2b5984f6acabf45da548a7bc4501bf6c70611bf0",
+    "retrieved_at": "2026-12-20T09:39:15.862950+00:00"
+  },
+  {
+    "id": "fl-flanger",
+    "title": "Fruity Flanger",
+    "locator": "Feedback",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flanger.htm",
+    "skill": "Sound Design",
+    "beginner": "Đưa một phần tiếng ra trở lại có thể làm vài dải nổi bật.",
+    "technical": "Feed tăng lượng hồi tiếp trong mạch flanger.",
+    "section": "Fruity Flanger · Feedback",
+    "topics": "hồi tiếp flanger Fruity Flanger",
+    "concepts": [
+      "Fruity Flanger",
+      "hồi tiếp flanger"
+    ],
+    "exercise": {
+      "question": "Vì sao hiệu ứng quét nghe như huýt sáo?",
+      "condition": "Hạ âm lượng nghe, phát hi-hat rồi nhích Feed từ thấp.",
+      "check": "Đưa Feed về đầu và nghe lại tiếng ngân hẹp phía sau hat.",
+      "pitfall": "Tăng mạnh hồi tiếp khi đang nghe lớn.",
+      "exception": "Mẫu ít âm cao có thể cho kết quả kín đáo."
+    },
+    "note": "Đưa một phần tiếng ra trở lại có thể làm vài dải nổi bật. Feed tăng lượng hồi tiếp trong mạch flanger. Hạ âm lượng nghe, phát hi-hat rồi nhích Feed từ thấp.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "hồi tiếp flanger"
+    ],
+    "objective": "hồi tiếp flanger",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4bae1151a0ed2b36c882b776a6253e8edcf6bdff148fd7dd6f1177061c80c7ae",
+    "checksum": "e5c5a60aec44cb3ed9a2e60bb3f518e8dea034534994a308d5d68f955fb581ec",
+    "retrieved_at": "2026-12-20T09:39:17.609256+00:00"
+  },
+  {
+    "id": "fl-phaser",
+    "title": "Fruity Phaser",
+    "locator": "Stages",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Phaser.htm",
+    "skill": "Sound Design",
+    "beginner": "Có thể thay cấu trúc bộ lọc trong khi giữ tốc độ chuyển động.",
+    "technical": "Stages chọn số tầng dịch pha trong hiệu ứng.",
+    "section": "Fruity Phaser · Stages",
+    "topics": "tầng phaser Fruity Phaser",
+    "concepts": [
+      "Fruity Phaser",
+      "tầng phaser"
+    ],
+    "exercise": {
+      "question": "Làm sao đổi chất tiếng quét mà giữ nhịp quét?",
+      "condition": "Đặt phaser trên guitar sạch rồi thay Stages với LFO cố định.",
+      "check": "Đếm chu kỳ quét và mô tả độ lõm ở giữa mỗi chu kỳ.",
+      "pitfall": "Chỉnh đồng thời tốc độ LFO.",
+      "exception": "Nguồn gần sóng sin ít bộc lộ các dải khuyết."
+    },
+    "note": "Có thể thay cấu trúc bộ lọc trong khi giữ tốc độ chuyển động. Stages chọn số tầng dịch pha trong hiệu ứng. Đặt phaser trên guitar sạch rồi thay Stages với LFO cố định.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "tầng phaser"
+    ],
+    "objective": "tầng phaser",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "040116ee7f1f2d2382c62bfa7d89cd56caf9c278ff9375743881a9355d1abc77",
+    "checksum": "cdbd70d19cb57c33e5117c7349ef10bd9374e3721aeb434f47967b418fdca203",
+    "retrieved_at": "2026-12-20T09:39:19.377525+00:00"
+  },
+  {
+    "id": "fl-flangus",
+    "title": "Fruity Flangus",
+    "locator": "Spread",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Flangus.htm",
+    "skill": "Sound Design",
+    "beginner": "Các bản quét có thể chuyển động hơi khác nhau.",
+    "technical": "SPRD điều chỉnh mức phân tán tham số giữa các flanger.",
+    "section": "Fruity Flangus · Spread",
+    "topics": "flangus spread Fruity Flangus",
+    "concepts": [
+      "Fruity Flangus",
+      "flangus spread",
+      "flangus"
+    ],
+    "exercise": {
+      "question": "Làm sao giảm cảm giác nhiều tiếng quét giống hệt nhau?",
+      "condition": "Lặp hợp âm pad và tăng Spread từng ít một.",
+      "check": "So mức đồng loạt của các gợn âm ở cùng tốc độ nền.",
+      "pitfall": "Đánh đồng Spread với nút pan.",
+      "exception": "Đồng bộ quét vẫn có ích khi nhấn chuyển đoạn."
+    },
+    "note": "Các bản quét có thể chuyển động hơi khác nhau. SPRD điều chỉnh mức phân tán tham số giữa các flanger. Lặp hợp âm pad và tăng Spread từng ít một.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "flangus spread"
+    ],
+    "objective": "flangus spread",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4d5610d9b48b0a1a077e6ba482cd65cd83684c279142716907fc30cb1e5768de",
+    "checksum": "d20e1b0bdc78f8fc67ad3b23ee3f18a0e5507abfc69033a1f9084b6bf8117c09",
+    "retrieved_at": "2026-12-20T09:39:21.154097+00:00"
+  },
+  {
+    "id": "fl-convolver",
+    "title": "Fruity Convolver",
+    "locator": "Impulse",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Convolver.htm",
+    "skill": "Mixing",
+    "beginner": "Một mẫu đáp ứng xung có thể mang dấu âm học của căn phòng.",
+    "technical": "Convolver áp phép tích chập giữa đầu vào và đáp ứng đã chọn.",
+    "section": "Fruity Convolver · Impulse",
+    "topics": "đáp ứng xung Fruity Convolver",
+    "concepts": [
+      "Fruity Convolver",
+      "đáp ứng xung",
+      "IR phòng",
+      "IR reverb",
+      "convolver FL",
+      "reverb tích chập"
+    ],
+    "exercise": {
+      "question": "Làm sao thử hai không gian trên cùng một giọng đọc?",
+      "condition": "Nạp lần lượt hai impulse có sẵn vào Convolver trên cùng một send.",
+      "check": "Cân mức đuôi rồi so độ tách giữa hai âm tiết.",
+      "pitfall": "Thay giọng đọc khi đổi phòng.",
+      "exception": "Đáp ứng tổng hợp có thể không mô phỏng phòng."
+    },
+    "note": "Một mẫu đáp ứng xung có thể mang dấu âm học của căn phòng. Convolver áp phép tích chập giữa đầu vào và đáp ứng đã chọn. Nạp lần lượt hai impulse có sẵn vào Convolver trên cùng một send.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "đáp ứng xung"
+    ],
+    "objective": "đáp ứng xung",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "76453884c4624369b1ac28b43b81fe9404b0c8e64e1b9967821f167832b8b24c",
+    "checksum": "8b9bfa246ab9834b990111c7ea61eafb0793f093feac32ab4a02fc75b5e22aee",
+    "retrieved_at": "2026-12-20T09:39:22.960065+00:00"
+  },
+  {
+    "id": "fl-love",
+    "title": "Fruity Love Philter",
+    "locator": "Pattern",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Love%20Philter.htm",
+    "skill": "Rhythm",
+    "beginner": "Đường điều khiển lặp cần một điểm bắt đầu rõ ràng.",
+    "technical": "Sync pattern changes căn envelope theo vị trí phát pattern hoặc bài.",
+    "section": "Fruity Love Philter · Pattern",
+    "topics": "đồng bộ love philter Fruity Love Philter",
+    "concepts": [
+      "Fruity Love Philter",
+      "đồng bộ love philter",
+      "Love Philter"
+    ],
+    "exercise": {
+      "question": "Vì sao nhịp lọc vào khác chỗ khi phát từ giữa bài?",
+      "condition": "Bật đồng bộ và phát cùng một pattern lọc từ hai vị trí.",
+      "check": "Ghi phách mà bộ lọc mở trong đoạn chung của hai lần phát.",
+      "pitfall": "So hai pattern có đường bao khác nhau.",
+      "exception": "Đường bao chạy tự do có thể tạo biến hóa."
+    },
+    "note": "Đường điều khiển lặp cần một điểm bắt đầu rõ ràng. Sync pattern changes căn envelope theo vị trí phát pattern hoặc bài. Bật đồng bộ và phát cùng một pattern lọc từ hai vị trí.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Rhythm",
+      "đồng bộ love philter"
+    ],
+    "objective": "đồng bộ love philter",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "f48780f0a79ac15204e52d68e6ca2e76f6ef67afad8ac4992ce336c0a707ef65",
+    "checksum": "c513a4f40c925887c5826df6f8068a616a033eadf66a10a74a7001e69538becf",
+    "retrieved_at": "2026-12-20T09:39:25.460304+00:00"
+  },
+  {
+    "id": "fl-filter",
+    "title": "Fruity Filter",
+    "locator": "Cutoff",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Filter.htm",
+    "skill": "Sound Design",
+    "beginner": "Có thể giữ nguyên nốt và giảm phần sáng.",
+    "technical": "Cutoff Freq đặt tần số cắt cho nhánh lọc, với low-pass vùng cao bị suy giảm.",
+    "section": "Fruity Filter · Cutoff",
+    "topics": "tần số cắt Fruity Filter",
+    "concepts": [
+      "Fruity Filter",
+      "tần số cắt",
+      "lọc thông thấp",
+      "lowpass filter",
+      "filter cutoff"
+    ],
+    "exercise": {
+      "question": "Làm sao làm tối một pad mà không viết lại hợp âm?",
+      "condition": "Chỉ nghe nhánh low-pass và hạ Cutoff Freq khi giữ hợp âm.",
+      "check": "Trả lại cutoff và nghe phần xì trên đầu nốt.",
+      "pitfall": "Để cả nhánh high-pass cùng vang.",
+      "exception": "Resonance cao có thể làm nổi vùng gần điểm cắt."
+    },
+    "note": "Có thể giữ nguyên nốt và giảm phần sáng. Cutoff Freq đặt tần số cắt cho nhánh lọc, với low-pass vùng cao bị suy giảm. Chỉ nghe nhánh low-pass và hạ Cutoff Freq khi giữ hợp âm.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "tần số cắt"
+    ],
+    "objective": "tần số cắt",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "58a3e50555bb32cfa7487381bf3eaa46a912024c38aef3d59866abab38c7dc8f",
+    "checksum": "c3894aec8f1cf0d2493007e950140f586a068206b92171630cbeecf4da09de86",
+    "retrieved_at": "2026-12-20T09:39:27.224240+00:00"
+  },
+  {
+    "id": "fl-blood",
+    "title": "Fruity Blood Overdrive",
+    "locator": "PreAmp",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Blood%20Overdrive.htm",
+    "skill": "Sound Design",
+    "beginner": "Đẩy tín hiệu trước mạch tạo màu khác với tăng âm sau mạch.",
+    "technical": "Pre Amp đứng trước bộ lọc sau, Post Gain điều chỉnh mức ra phía sau.",
+    "section": "Fruity Blood Overdrive · PreAmp",
+    "topics": "blood overdrive Fruity Blood Overdrive",
+    "concepts": [
+      "Fruity Blood Overdrive",
+      "blood overdrive"
+    ],
+    "exercise": {
+      "question": "Làm sao thử tiếng bẩn mà không bị đánh lừa bởi độ lớn?",
+      "condition": "Tăng nhẹ Pre Amp trên bass rồi bù giảm Post Gain.",
+      "check": "Bật tắt ở mức nghe ngang nhau và so phần rè trên nốt ngân.",
+      "pitfall": "So trực tiếp bản lớn với bản nhỏ.",
+      "exception": "Đầu vào quá yếu có thể đổi màu rất ít."
+    },
+    "note": "Đẩy tín hiệu trước mạch tạo màu khác với tăng âm sau mạch. Pre Amp đứng trước bộ lọc sau, Post Gain điều chỉnh mức ra phía sau. Tăng nhẹ Pre Amp trên bass rồi bù giảm Post Gain.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "blood overdrive"
+    ],
+    "objective": "blood overdrive",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "27ab0305ccbe794eaa33fd214c14c60138387ff2e937e409c045e043a9de4150",
+    "checksum": "bf7f5ae93bf39007260dd0314472a9163295477617169ff67190276779173d1a",
+    "retrieved_at": "2026-12-20T09:39:29.015699+00:00"
+  },
+  {
+    "id": "fl-fastdist",
+    "title": "Fruity Fast Dist",
+    "locator": "Threshold",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Fast%20Dist.htm",
+    "skill": "Sound Design",
+    "beginner": "Ngưỡng quyết định phần nào của tiếng đi vào vùng biến dạng.",
+    "technical": "THRES còn tác động cường độ biến dạng của đường tạo sóng.",
+    "section": "Fruity Fast Dist · Threshold",
+    "topics": "fast dist Fruity Fast Dist",
+    "concepts": [
+      "Fruity Fast Dist",
+      "fast dist"
+    ],
+    "exercise": {
+      "question": "Vì sao thay ngưỡng làm tiếng méo đổi chất?",
+      "condition": "Phát cùng nốt synth ở hai lực nhấn và đổi THRES.",
+      "check": "Cân mức rồi tìm lực nhấn bắt đầu nghe sạn ở mỗi thiết lập.",
+      "pitfall": "Dùng hai nốt khác cao độ.",
+      "exception": "Nếu synth bỏ qua velocity, hãy đổi mức tín hiệu đầu vào."
+    },
+    "note": "Ngưỡng quyết định phần nào của tiếng đi vào vùng biến dạng. THRES còn tác động cường độ biến dạng của đường tạo sóng. Phát cùng nốt synth ở hai lực nhấn và đổi THRES.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "fast dist"
+    ],
+    "objective": "fast dist",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "79e16fde02679536fd752a7bfed4f99bb8ec17cfbf8153490611dfcd01e986b8",
+    "checksum": "5a3700627201d5a0dfb8b209787df9a99b6dc3b5e75b6aa4a65e29d324144d20",
+    "retrieved_at": "2026-12-20T09:39:30.745984+00:00"
+  },
+  {
+    "id": "fl-waveshaper",
+    "title": "Fruity WaveShaper",
+    "locator": "Oversample",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20WaveShaper.htm",
+    "skill": "Sound Design",
+    "beginner": "Khi thêm họa âm, có thể xuất hiện tiếng phụ không đi theo nốt.",
+    "technical": "Oversample xử lý ở tốc độ lấy mẫu cao hơn rồi hạ về tốc độ dự án để hạn chế aliasing.",
+    "section": "Fruity WaveShaper · Oversample",
+    "topics": "chống aliasing Fruity WaveShaper",
+    "concepts": [
+      "Fruity WaveShaper",
+      "chống aliasing",
+      "WaveShaper",
+      "wave shaper"
+    ],
+    "exercise": {
+      "question": "Làm sao kiểm tra tiếng lạ khi bóp méo nốt cao?",
+      "condition": "Giữ nguyên đường WaveShaper và thử hai mức Oversample trên câu synth đi lên.",
+      "check": "So tiếng rít ngược chiều với chuyển động giai điệu sau khi cân mức.",
+      "pitfall": "Đổi cả đường tạo sóng.",
+      "exception": "Ở nốt thấp hoặc méo nhẹ có thể không nghe khác."
+    },
+    "note": "Khi thêm họa âm, có thể xuất hiện tiếng phụ không đi theo nốt. Oversample xử lý ở tốc độ lấy mẫu cao hơn rồi hạ về tốc độ dự án để hạn chế aliasing. Giữ nguyên đường WaveShaper và thử hai mức Oversample trên câu synth đi lên.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "chống aliasing"
+    ],
+    "objective": "chống aliasing",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "d9bee04ce8a5c490c37c61114fe86d5a46e85e631097521ec959db6281288ff3",
+    "checksum": "199ab990f598790839bd5ea0b5ec49ffd2aae194b9e440556d48c0b8939b7127",
+    "retrieved_at": "2026-12-20T09:39:32.594295+00:00"
+  },
+  {
+    "id": "fl-crusher",
+    "title": "Fruity Squeeze",
+    "locator": "Squarize",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Squeeze.htm",
+    "skill": "Sound Design",
+    "beginner": "Biên độ có ít mức để biểu diễn hơn nên dễ nghe thành bậc.",
+    "technical": "Squarize giảm độ sâu bit của dòng mẫu đầu vào.",
+    "section": "Fruity Squeeze · Squarize",
+    "topics": "giảm bit Fruity Squeeze",
+    "concepts": [
+      "Fruity Squeeze",
+      "giảm bit"
+    ],
+    "exercise": {
+      "question": "Làm thế nào tạo hạt sạn ở phần nhỏ dần của âm?",
+      "condition": "Thử Squarize trên một tiếng chuông tắt dần, giữ nguyên phần Puncher.",
+      "check": "Nghe riêng cuối tiếng chuông rồi trả Squarize về ban đầu.",
+      "pitfall": "Quy mọi tiếng sạn cho tốc độ lấy mẫu.",
+      "exception": "Nhiễu nền có thể che các bậc nhỏ."
+    },
+    "note": "Biên độ có ít mức để biểu diễn hơn nên dễ nghe thành bậc. Squarize giảm độ sâu bit của dòng mẫu đầu vào. Thử Squarize trên một tiếng chuông tắt dần, giữ nguyên phần Puncher.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "giảm bit"
+    ],
+    "objective": "giảm bit",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "2dee4cc3b4f4d4d0987ea37bf16aac002f80fe2880cb975056bdc83b97985a4d",
+    "checksum": "b7f853e1406270827eaa3116aa2c5b7a1e01b4b949353532536702c027d7a60e",
+    "retrieved_at": "2026-12-20T09:39:34.507684+00:00"
+  },
+  {
+    "id": "fl-clipper",
+    "title": "Fruity Soft Clipper",
+    "locator": "Threshold",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Soft%20Clipper.htm",
+    "skill": "Mastering",
+    "beginner": "Đỉnh lớn có thể bị ép dù phần thân còn nguyên.",
+    "technical": "Soft Clipper nén phần vượt Threshold theo đường cong mềm.",
+    "section": "Fruity Soft Clipper · Threshold",
+    "topics": "soft clipping Fruity Soft Clipper",
+    "concepts": [
+      "Fruity Soft Clipper",
+      "soft clipping",
+      "Soft Clipper"
+    ],
+    "exercise": {
+      "question": "Làm sao kiểm tra tiếng trống có mất độ bật khi cắt đỉnh?",
+      "condition": "Hạ THRES từng ít trên nhịp kick rồi cân lại mức nghe.",
+      "check": "So cạnh đầu tiếng kick với thân và xem đỉnh sau xử lý.",
+      "pitfall": "Chỉ nhìn mức đỉnh để kết luận chất lượng.",
+      "exception": "Không dùng riêng phép thử này để bảo đảm true peak."
+    },
+    "note": "Đỉnh lớn có thể bị ép dù phần thân còn nguyên. Soft Clipper nén phần vượt Threshold theo đường cong mềm. Hạ THRES từng ít trên nhịp kick rồi cân lại mức nghe.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mastering",
+      "soft clipping"
+    ],
+    "objective": "soft clipping",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "6ecefdd31b86e7404fd715e8cbb18705805c3b4f65668cb84455b5a4b3b0838c",
+    "checksum": "024748a2281ecfd3e4201cfee9f9ce5ed4fa28c8a8514c059e0584d15a58202d",
+    "retrieved_at": "2026-12-20T09:39:36.355422+00:00"
+  },
+  {
+    "id": "fl-comp",
+    "title": "Fruity Compressor",
+    "locator": "Attack",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Compressor.htm",
+    "skill": "Mixing",
+    "beginner": "Máy nén cần thời gian để áp đủ mức giảm.",
+    "technical": "Attack điều khiển tốc độ đi tới độ nén sau khi vượt Threshold.",
+    "section": "Fruity Compressor · Attack",
+    "topics": "thời gian attack compressor Fruity Compressor",
+    "concepts": [
+      "Fruity Compressor",
+      "thời gian attack compressor"
+    ],
+    "exercise": {
+      "question": "Làm sao giữ tiếng gõ đầu snare khi nén?",
+      "condition": "Đặt ngưỡng để snare kích nén rồi thử attack ngắn và dài.",
+      "check": "So tiếng gõ đầu ở cùng độ lớn cảm nhận và quan sát giảm gain.",
+      "pitfall": "Đổi luôn ratio.",
+      "exception": "Nếu không vượt ngưỡng sẽ khó nghe khác biệt."
+    },
+    "note": "Máy nén cần thời gian để áp đủ mức giảm. Attack điều khiển tốc độ đi tới độ nén sau khi vượt Threshold. Đặt ngưỡng để snare kích nén rồi thử attack ngắn và dài.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "thời gian attack compressor"
+    ],
+    "objective": "thời gian attack compressor",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "a6100471ee2ed7f1aa9aa6163ad05064945efa1b6b4f3c8c9eb3eb8b7ac7f54c",
+    "checksum": "5f6efed4d372ecde723186f8efb3dda34338be9c4a979cbeda58c6eddd71dee1",
+    "retrieved_at": "2026-12-20T09:39:38.286861+00:00"
+  },
+  {
+    "id": "fl-maximus",
+    "title": "Maximus",
+    "locator": "Saturation",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Maximus.htm",
+    "skill": "Mastering",
+    "beginner": "Có thể làm dày một vùng mà không chủ ý xử lý cả bản.",
+    "technical": "Maximus có phần saturation độc lập cho các dải và master.",
+    "section": "Maximus · Saturation",
+    "topics": "saturation maximus Maximus",
+    "concepts": [
+      "Maximus",
+      "saturation maximus"
+    ],
+    "exercise": {
+      "question": "Làm sao thử tạo màu riêng cho một dải?",
+      "condition": "Giữ master cố định, thay saturation nhẹ ở dải giữa.",
+      "check": "So giọng hát khi nghe cả bản rồi kiểm lại dải giữa ở cùng mức.",
+      "pitfall": "Vô tình chỉnh saturation trên master.",
+      "exception": "Họa âm mới vẫn có thể ảnh hưởng cảm nhận ở dải khác."
+    },
+    "note": "Có thể làm dày một vùng mà không chủ ý xử lý cả bản. Maximus có phần saturation độc lập cho các dải và master. Giữ master cố định, thay saturation nhẹ ở dải giữa.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mastering",
+      "saturation maximus"
+    ],
+    "objective": "saturation maximus",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "c67c3e24bca044edf1998a85106ea9681f17f2a337dd51bcbf2057b2edf9183c",
+    "checksum": "c63f36a855c4c0ac27cf782f5d6ba69699de42e299270d6e857ee7d68503a995",
+    "retrieved_at": "2026-12-20T09:39:42.535655+00:00"
+  },
+  {
+    "id": "fl-peak",
+    "title": "Fruity Peak Controller",
+    "locator": "Decay",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Peak%20Controller.htm",
+    "skill": "Mixing",
+    "beginner": "Tín hiệu điều khiển có thể cần thêm thời gian để quay về nền.",
+    "technical": "Decay quyết định thời gian trở về Base của Peak Controller.",
+    "section": "Fruity Peak Controller · Decay",
+    "topics": "peak controller decay Fruity Peak Controller",
+    "concepts": [
+      "Fruity Peak Controller",
+      "peak controller decay",
+      "Peak Controller"
+    ],
+    "exercise": {
+      "question": "Làm sao cho bass trở lại chậm hơn sau cú kick?",
+      "condition": "Dùng kick điều khiển ngược mức bass qua Peak Controller rồi tăng Decay.",
+      "check": "Đếm đến khi bass trở lại sau mỗi cú kick.",
+      "pitfall": "Đảo sai chiều liên kết làm bass to lên.",
+      "exception": "Các cú kick sát nhau có thể ngắt quá trình hồi."
+    },
+    "note": "Tín hiệu điều khiển có thể cần thêm thời gian để quay về nền. Decay quyết định thời gian trở về Base của Peak Controller. Dùng kick điều khiển ngược mức bass qua Peak Controller rồi tăng Decay.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "peak controller decay"
+    ],
+    "objective": "peak controller decay",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "6a31191b1374a2289ae799da045109e0d906d224053b98164bb74631d1df30db",
+    "checksum": "6bdcaa8ebeedf01f567f557b5bf7d9ec4401e577dd2b3d55a1934a325a26117d",
+    "retrieved_at": "2026-12-20T09:39:44.334498+00:00"
+  },
+  {
+    "id": "fl-send",
+    "title": "Fruity Send",
+    "locator": "Send",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Send.htm",
+    "skill": "FL Studio",
+    "beginner": "Đích gửi cần có đường nối từ kênh hiện tại.",
+    "technical": "Danh sách Send to phụ thuộc các liên kết Mixer của insert nguồn.",
+    "section": "Fruity Send · Send",
+    "topics": "đích gửi tín hiệu Fruity Send",
+    "concepts": [
+      "Fruity Send",
+      "đích gửi tín hiệu"
+    ],
+    "exercise": {
+      "question": "Vì sao không chọn được kênh nhận trong Fruity Send?",
+      "condition": "Tạo đường gửi tới kênh vang, kiểm tra Send to rồi thử tăng mức gửi thật nhẹ.",
+      "check": "Solo phần trả về để xác nhận có đuôi vang và kiểm tra không nhân đôi tín hiệu khô.",
+      "pitfall": "Quên kiểm tra đường gửi trực tiếp song song.",
+      "exception": "Nếu chỉ cần gửi cuối chuỗi, đường Mixer thông thường có thể đủ."
+    },
+    "note": "Đích gửi cần có đường nối từ kênh hiện tại. Danh sách Send to phụ thuộc các liên kết Mixer của insert nguồn. Tạo đường gửi tới kênh vang, kiểm tra Send to rồi thử tăng mức gửi thật nhẹ.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "FL Studio",
+      "đích gửi tín hiệu"
+    ],
+    "objective": "đích gửi tín hiệu",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "f2d9052ea5a15a4ff6aa3a8aacb7e45e6635b4cfa2c10163e63064d4f7ef1c72",
+    "checksum": "d10c9e20bf18779cabc99d6f5a547f4c371d2259224da8e71332f0128c02e3a9",
+    "retrieved_at": "2026-12-20T09:39:46.106238+00:00"
+  },
+  {
+    "id": "fl-transient",
+    "title": "Transient Processor",
+    "locator": "Attack",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Transient%20Processor.htm",
+    "skill": "Mixing",
+    "beginner": "Có thể tác động riêng vào phần đầu và phần tắt của âm.",
+    "technical": "Transient Processor tách điều chỉnh Attack và Decay mà không cần đặt ngưỡng nén.",
+    "section": "Transient Processor · Attack",
+    "topics": "transient processor Transient Processor",
+    "concepts": [
+      "Transient Processor",
+      "transient processor"
+    ],
+    "exercise": {
+      "question": "Làm sao rút thân trống mà vẫn giữ đầu tiếng?",
+      "condition": "Giữ Attack và giảm Decay trên tom ngân.",
+      "check": "So chiều dài đuôi tới cú kế tiếp, nghe lại phần đầu.",
+      "pitfall": "Giảm cả hai nút rồi quy kết cho Decay.",
+      "exception": "Tiếng kéo dài không có điểm gõ rõ có thể phản ứng khác."
+    },
+    "note": "Có thể tác động riêng vào phần đầu và phần tắt của âm. Transient Processor tách điều chỉnh Attack và Decay mà không cần đặt ngưỡng nén. Giữ Attack và giảm Decay trên tom ngân.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "transient processor"
+    ],
+    "objective": "transient processor",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "84dec23eda9fea76cba671edd0f80c73f63f6da0d58572280d36eea7906d9780",
+    "checksum": "b71132ff74d0e49e4297e7fd6e247d5adfde35b197f788b3c2794630baacf76c",
+    "retrieved_at": "2026-12-20T09:39:47.875538+00:00"
+  },
+  {
+    "id": "fl-pitcher",
+    "title": "Pitcher",
+    "locator": "Speed",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Pitcher.htm",
+    "skill": "Vocal Production",
+    "beginner": "Giọng cần thời gian để đi từ nốt này sang nốt kia.",
+    "technical": "Correction Speed nhanh dễ làm quá trình chuyển cao độ nghe nhân tạo.",
+    "section": "Pitcher · Speed",
+    "topics": "tốc độ sửa giọng Pitcher",
+    "concepts": [
+      "Pitcher",
+      "tốc độ sửa giọng"
+    ],
+    "exercise": {
+      "question": "Làm sao giữ tiếng lướt khi chỉnh giọng hát?",
+      "condition": "Đặt đúng gam trong Pitcher và thử tốc độ chậm hơn trên một chỗ luyến.",
+      "check": "Hát theo đường lướt ở từng bản rồi kiểm tra nốt đáp.",
+      "pitfall": "Chọn sai các nốt được phép.",
+      "exception": "Bước nhảy đột ngột có thể là hiệu ứng chủ ý."
+    },
+    "note": "Giọng cần thời gian để đi từ nốt này sang nốt kia. Correction Speed nhanh dễ làm quá trình chuyển cao độ nghe nhân tạo. Đặt đúng gam trong Pitcher và thử tốc độ chậm hơn trên một chỗ luyến.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Vocal Production",
+      "tốc độ sửa giọng"
+    ],
+    "objective": "tốc độ sửa giọng",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "620386c8edbb4295efa26c0146b98121e478c047486b210342b89cdb2c7e2c31",
+    "checksum": "c111c14bb1ac24e39f0c130a9cd5b14cef2d5a112a489d5cfb150f08f3083785",
+    "retrieved_at": "2026-12-20T09:39:49.623675+00:00"
+  },
+  {
+    "id": "fl-newtone",
+    "title": "Newtone",
+    "locator": "Variation",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm",
+    "skill": "Vocal Production",
+    "beginner": "Những dao động nhỏ trong nốt cũng tạo biểu cảm.",
+    "technical": "Variation tác động đến độ thay đổi cao độ bên trong nốt, kể cả vibrato.",
+    "section": "Newtone · Variation",
+    "topics": "giữ rung giọng Newtone",
+    "concepts": [
+      "Newtone",
+      "giữ rung giọng"
+    ],
+    "exercise": {
+      "question": "Vì sao chỉnh giọng xong nốt ngân trở nên phẳng?",
+      "condition": "Thử hai mức Variation trong Newtone trên cùng câu hát đơn.",
+      "check": "So nhịp rung ở cuối nguyên âm với bản chưa sửa.",
+      "pitfall": "Xem mọi rung động là hát sai.",
+      "exception": "Nếu nguồn hát thẳng, có thể ít có gì để so."
+    },
+    "note": "Những dao động nhỏ trong nốt cũng tạo biểu cảm. Variation tác động đến độ thay đổi cao độ bên trong nốt, kể cả vibrato. Thử hai mức Variation trong Newtone trên cùng câu hát đơn.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Vocal Production",
+      "giữ rung giọng"
+    ],
+    "objective": "giữ rung giọng",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "d98b13f7e21fd402b00eb6d3ac4d6c1034681a73a98925c09a112c8c3c9566bc",
+    "checksum": "bedc7cb3fc1598e52ad6e02417f09d8976c54579bf997cc61ee0d0e64b0f814b",
+    "retrieved_at": "2026-12-20T09:39:51.797667+00:00"
+  },
+  {
+    "id": "fl-vocodex",
+    "title": "Vocodex",
+    "locator": "Carrier",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Vocodex.htm",
+    "skill": "Vocal Production",
+    "beginner": "Một tiếng cung cấp cách nhả chữ, tiếng còn lại cung cấp chất âm.",
+    "technical": "Vocodex dùng phổ của modulator để điều khiển phổ của carrier.",
+    "section": "Vocodex · Carrier",
+    "topics": "sóng mang vocoder Vocodex",
+    "concepts": [
+      "Vocodex",
+      "sóng mang vocoder"
+    ],
+    "exercise": {
+      "question": "Vì sao thay synth lại đổi giọng robot?",
+      "condition": "Giữ giọng nói làm modulator rồi đổi carrier từ âm mỏng sang hợp âm giàu họa âm.",
+      "check": "Nghe mù và ghi lại từ nhận ra được ở từng bản.",
+      "pitfall": "Đổi cả câu nói và hợp âm.",
+      "exception": "Sự khó hiểu có thể hợp với bè nền."
+    },
+    "note": "Một tiếng cung cấp cách nhả chữ, tiếng còn lại cung cấp chất âm. Vocodex dùng phổ của modulator để điều khiển phổ của carrier. Giữ giọng nói làm modulator rồi đổi carrier từ âm mỏng sang hợp âm giàu họa âm.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Vocal Production",
+      "sóng mang vocoder"
+    ],
+    "objective": "sóng mang vocoder",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "d427dcacbba7555a3c1ed4e9dd425eb32ce8fd44e8fe17a922915461d4e90e7a",
+    "checksum": "6a271ca7005a47badbc451d973b0c0f85df249c0e8165057c8cf357d57750366",
+    "retrieved_at": "2026-12-20T09:39:53.624556+00:00"
+  },
+  {
+    "id": "fl-vocode",
+    "title": "Fruity Vocoder",
+    "locator": "Bands",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Vocoder.htm",
+    "skill": "Vocal Production",
+    "beginner": "Phân tích âm thanh theo nhiều vùng giúp mô tả khuôn phổ chi tiết hơn.",
+    "technical": "Bands đặt số dải phân tích và tổng hợp trong Fruity Vocoder.",
+    "section": "Fruity Vocoder · Bands",
+    "topics": "số dải vocoder Fruity Vocoder",
+    "concepts": [
+      "Fruity Vocoder",
+      "số dải vocoder"
+    ],
+    "exercise": {
+      "question": "Làm sao kiểm tra độ rõ của phụ âm qua vocoder?",
+      "condition": "Đổi Bands khi dùng cùng tiếng nói và cùng nguồn mang.",
+      "check": "Ghi các phụ âm bị nhầm trong hai lượt nghe cân mức.",
+      "pitfall": "Thay nguồn mang giữa chừng.",
+      "exception": "Ít dải có thể tạo chất máy móc mong muốn."
+    },
+    "note": "Phân tích âm thanh theo nhiều vùng giúp mô tả khuôn phổ chi tiết hơn. Bands đặt số dải phân tích và tổng hợp trong Fruity Vocoder. Đổi Bands khi dùng cùng tiếng nói và cùng nguồn mang.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Vocal Production",
+      "số dải vocoder"
+    ],
+    "objective": "số dải vocoder",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "1ef555ede90e0748d6728cbdf516e44f91c1e855690c88b28ba26c0c92133f48",
+    "checksum": "415e16427d811aeeff309c9d8843e3898e2f0d9f41c59b3723a360d628a25b13",
+    "retrieved_at": "2026-12-20T09:39:55.373499+00:00"
+  },
+  {
+    "id": "fl-slicex",
+    "title": "Slicex",
+    "locator": "Regions",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Slicex.htm",
+    "skill": "Rhythm",
+    "beginner": "Tách vòng thành vùng cho phép gọi lại từng tiếng bằng nốt.",
+    "technical": "Slicex ánh xạ các vùng cắt sang phím điều khiển hoặc Piano roll.",
+    "section": "Slicex · Regions",
+    "topics": "vùng cắt slicex Slicex",
+    "concepts": [
+      "Slicex",
+      "vùng cắt slicex"
+    ],
+    "exercise": {
+      "question": "Làm sao chơi riêng cú snare từ một vòng trống?",
+      "condition": "Nạp vòng trống tự thu và thử phím tương ứng vùng snare.",
+      "check": "Nghe đầu vùng rồi so với bản gốc để phát hiện mất cạnh đầu.",
+      "pitfall": "Tin tuyệt đối vào điểm cắt tự động.",
+      "exception": "Hai nhạc cụ cùng đánh vẫn nằm trong một vùng."
+    },
+    "note": "Tách vòng thành vùng cho phép gọi lại từng tiếng bằng nốt. Slicex ánh xạ các vùng cắt sang phím điều khiển hoặc Piano roll. Nạp vòng trống tự thu và thử phím tương ứng vùng snare.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Rhythm",
+      "vùng cắt slicex"
+    ],
+    "objective": "vùng cắt slicex",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "ca1177b47589029572cc19b05ee25069f56212b0ccd24de3a87f6d028bd4ac34",
+    "checksum": "14477b07e84e6da698f8ca9091e8a8271a8053888d707c839a8da06f6d36ee77",
+    "retrieved_at": "2026-12-20T09:39:58.985612+00:00"
+  },
+  {
+    "id": "fl-slicer",
+    "title": "Fruity Slicer",
+    "locator": "Slice",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Slicer.htm",
+    "skill": "Rhythm",
+    "beginner": "Có thể tái tạo thứ tự lát âm bằng chuỗi nốt.",
+    "technical": "Dump beat to piano roll ghi các nốt gọi lát âm của Fruity Slicer.",
+    "section": "Fruity Slicer · Slice",
+    "topics": "đưa loop lên piano roll Fruity Slicer",
+    "concepts": [
+      "Fruity Slicer",
+      "đưa loop lên piano roll"
+    ],
+    "exercise": {
+      "question": "Làm sao sửa vị trí một cú trong loop mà giữ các cú khác?",
+      "condition": "Đổ vòng lên pattern trống rồi dịch một nốt ở cuối câu.",
+      "check": "So với pattern chưa sửa và chỉ đúng cú bị dịch.",
+      "pitfall": "Để cả loop gốc phát chồng bên dưới.",
+      "exception": "Đuôi dài của lát kế bên có thể bị ảnh hưởng."
+    },
+    "note": "Có thể tái tạo thứ tự lát âm bằng chuỗi nốt. Dump beat to piano roll ghi các nốt gọi lát âm của Fruity Slicer. Đổ vòng lên pattern trống rồi dịch một nốt ở cuối câu.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Rhythm",
+      "đưa loop lên piano roll"
+    ],
+    "objective": "đưa loop lên piano roll",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "c14283815e5fc2a7b241fa1686f579374508db7df53710d60c6c67ced15ff13b",
+    "checksum": "2ccf563096da51aa38c7c1f61837c5db7b16b52e5345d089930d99651685dd16",
+    "retrieved_at": "2026-12-20T09:40:00.831572+00:00"
+  },
+  {
+    "id": "fl-gross",
+    "title": "Gross Beat",
+    "locator": "Time",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Gross%20Beat.htm",
+    "skill": "Arrangement",
+    "beginner": "Có thể thay thứ tự thời gian nghe mà không cắt tệp gốc.",
+    "technical": "Time Slots lưu đường ánh xạ thời gian có thể chuyển khi phát.",
+    "section": "Gross Beat · Time",
+    "topics": "gross beat time Gross Beat",
+    "concepts": [
+      "Gross Beat",
+      "gross beat time"
+    ],
+    "exercise": {
+      "question": "Làm sao tạo đoạn lặp ngắt ngay trước điệp khúc?",
+      "condition": "Thử một slot có lặp trên ô trước điệp khúc rồi trở về phát thường.",
+      "check": "Đếm phách vào điệp khúc và nghe điểm nối ở đầu ô.",
+      "pitfall": "Chỉ đổi slot âm lượng.",
+      "exception": "Nhảy vị trí đột ngột có thể gây tiếng tách."
+    },
+    "note": "Có thể thay thứ tự thời gian nghe mà không cắt tệp gốc. Time Slots lưu đường ánh xạ thời gian có thể chuyển khi phát. Thử một slot có lặp trên ô trước điệp khúc rồi trở về phát thường.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Arrangement",
+      "gross beat time"
+    ],
+    "objective": "gross beat time",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "51c8dc5a2f3d50673b6953cf6823e1643d796036206ca2475051f5712f958230",
+    "checksum": "7cef3ae987d4747ef7733df5e78134372820bd6221b00b1ad96f48385586af7d",
+    "retrieved_at": "2026-12-20T09:40:02.607721+00:00"
+  },
+  {
+    "id": "fl-wavecandy",
+    "title": "Wave Candy",
+    "locator": "Vectorscope",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Wave%20Candy.htm",
+    "skill": "Ear Training",
+    "beginner": "Hai kênh biến đổi khác nhau tạo hình khác nhau.",
+    "technical": "Vectorscope biểu diễn đồng thời biên độ trái và phải trên hai trục.",
+    "section": "Wave Candy · Vectorscope",
+    "topics": "đọc vectorscope Wave Candy",
+    "concepts": [
+      "Wave Candy",
+      "đọc vectorscope"
+    ],
+    "exercise": {
+      "question": "Làm sao đối chiếu độ rộng nghe thấy với hình đo?",
+      "condition": "Mở Wave Candy ở Vectorscope rồi đổi từ bản stereo sang mono.",
+      "check": "Phác lại hình và nghe xem bè nào hụt khi gộp.",
+      "pitfall": "Dùng diện tích hình để chấm hay dở.",
+      "exception": "Chênh lệch mức trái phải cũng làm đổi hình."
+    },
+    "note": "Hai kênh biến đổi khác nhau tạo hình khác nhau. Vectorscope biểu diễn đồng thời biên độ trái và phải trên hai trục. Mở Wave Candy ở Vectorscope rồi đổi từ bản stereo sang mono.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "đọc vectorscope"
+    ],
+    "objective": "đọc vectorscope",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "3f9997a78f0a95f652ca5df1ca5f4977d3af8c1456cab3a131c64a6600c0fd46",
+    "checksum": "40fa6dede622b04809fa0f9f79c92dda67025602c9ec8d6ab373a3fc0ea492de",
+    "retrieved_at": "2026-12-20T09:40:04.354547+00:00"
+  },
+  {
+    "id": "fl-tuner",
+    "title": "Tuner",
+    "locator": "Pitch",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Tuner.htm",
+    "skill": "Ear Training",
+    "beginner": "Hãy dự đoán cao hay thấp trước rồi kiểm tra từng tiếng.",
+    "technical": "Tuner ước lượng cao độ cho nguồn đơn âm.",
+    "section": "Tuner · Pitch",
+    "topics": "so dây bằng tuner Tuner",
+    "concepts": [
+      "Tuner",
+      "so dây bằng tuner"
+    ],
+    "exercise": {
+      "question": "Làm sao luyện nghe dây đàn bị lệch trước khi nhìn máy?",
+      "condition": "Gảy riêng một dây sau nốt chuẩn và che Tuner đến khi đoán xong.",
+      "check": "Mở lại để đối chiếu hướng lệch ở phần ngân ổn định.",
+      "pitfall": "Gảy luôn hợp âm.",
+      "exception": "Tiếng gảy đầu nốt có thể dao động mạnh."
+    },
+    "note": "Hãy dự đoán cao hay thấp trước rồi kiểm tra từng tiếng. Tuner ước lượng cao độ cho nguồn đơn âm. Gảy riêng một dây sau nốt chuẩn và che Tuner đến khi đoán xong.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "so dây bằng tuner"
+    ],
+    "objective": "so dây bằng tuner",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "ecd403b6083265f0b919d1caaa1a46d19df711515ccdee00e873abf6bb1cdb41",
+    "checksum": "a6488c231d5a3f8d1c4d21b169ce87c4983c76a20b317305b87d23c3d13c50d4",
+    "retrieved_at": "2026-12-20T09:40:06.131703+00:00"
+  },
+  {
+    "id": "fl-stereo",
+    "title": "Fruity Stereo Enhancer",
+    "locator": "Phase",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Stereo%20Enhancer.htm",
+    "skill": "Mixing",
+    "beginner": "Thay đổi tương quan hai kênh có thể làm vài thành phần cộng kém.",
+    "technical": "Phase offset tác động quan hệ thời gian giữa kênh trái và phải.",
+    "section": "Fruity Stereo Enhancer · Phase",
+    "topics": "độ lệch pha stereo Fruity Stereo Enhancer",
+    "concepts": [
+      "Fruity Stereo Enhancer",
+      "độ lệch pha stereo",
+      "Stereo Enhancer"
+    ],
+    "exercise": {
+      "question": "Vì sao tiếng bè rộng hơn nhưng yếu đi khi nghe một loa?",
+      "condition": "Thử một thay đổi nhỏ Phase offset trong Stereo Enhancer và chuyển mono.",
+      "check": "So độ rõ bè lúc trước và sau với cùng hệ số gộp.",
+      "pitfall": "Nghe mỗi bản stereo rồi suy ra kết quả mono.",
+      "exception": "Không thể xác định nhạc cụ gây hụt nếu chỉ có toàn bản."
+    },
+    "note": "Thay đổi tương quan hai kênh có thể làm vài thành phần cộng kém. Phase offset tác động quan hệ thời gian giữa kênh trái và phải. Thử một thay đổi nhỏ Phase offset trong Stereo Enhancer và chuyển mono.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Mixer"
+    ],
+    "related_skills": [
+      "Mixing",
+      "độ lệch pha stereo"
+    ],
+    "objective": "độ lệch pha stereo",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "6b5a28a4c3d8338c08184d71d35072b8befdc742827032b16ee8576f4f26b60d",
+    "checksum": "d54bf2086a90115df9c5377868cd86347450307b66b1a25161a221065ef8c365",
+    "retrieved_at": "2026-12-20T09:40:07.981522+00:00"
+  },
+  {
+    "id": "fl-3x",
+    "title": "3x Osc",
+    "locator": "Detune",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/3x%20Osc.htm",
+    "skill": "Sound Design",
+    "beginner": "Hai kênh có cao độ hơi khác sẽ dần lệch nhau.",
+    "technical": "Detune của 3x Osc tạo chênh lệch tần số giữa kênh trái và phải.",
+    "section": "3x Osc · Detune",
+    "topics": "detune stereo 3x Osc",
+    "concepts": [
+      "3x Osc",
+      "detune stereo"
+    ],
+    "exercise": {
+      "question": "Làm sao tạo chuyển động rộng trên một nốt synth dài?",
+      "condition": "Chỉ mở một oscillator rồi tăng nhẹ Detune khi giữ nốt.",
+      "check": "Nghe tốc độ phập phồng khi gộp mono và trả Detune về giữa.",
+      "pitfall": "Đổi cả cao độ nốt nền.",
+      "exception": "Một nốt rất ngắn có thể kết thúc trước khi nghe rõ chuyển động."
+    },
+    "note": "Hai kênh có cao độ hơi khác sẽ dần lệch nhau. Detune của 3x Osc tạo chênh lệch tần số giữa kênh trái và phải. Chỉ mở một oscillator rồi tăng nhẹ Detune khi giữ nốt.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "detune stereo"
+    ],
+    "objective": "detune stereo",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "90be64e0dc6bd22326503e10df1dc04f5108f8304e400d44f976d912f9a149e1",
+    "checksum": "27a2213cc39d1d8ddeb44c6ba0020b097d75f6c58e7d77a9d2db855daacb75bc",
+    "retrieved_at": "2026-12-20T09:40:09.755218+00:00"
+  },
+  {
+    "id": "fl-sytrus",
+    "title": "Sytrus",
+    "locator": "Operator",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Sytrus.htm",
+    "skill": "Sound Design",
+    "beginner": "Một dao động có thể điều khiển dao động khác.",
+    "technical": "Trong FM của Sytrus, operator điều biến làm thay đổi tần số của sóng mang.",
+    "section": "Sytrus · Operator",
+    "topics": "tổng hợp fm Sytrus",
+    "concepts": [
+      "Sytrus",
+      "tổng hợp fm"
+    ],
+    "exercise": {
+      "question": "Làm sao tạo tiếng sáng bằng một dao động không phát trực tiếp?",
+      "condition": "Ở ma trận FM, tăng nhẹ liên kết từ operator thứ hai sang sóng mang đang phát.",
+      "check": "Tắt riêng liên kết rồi so độ sáng khi giữ mức ra tương đương.",
+      "pitfall": "Đưa cả operator điều biến thẳng ra ngõ nghe.",
+      "exception": "Nối theo RM sẽ cho cơ chế khác."
+    },
+    "note": "Một dao động có thể điều khiển dao động khác. Trong FM của Sytrus, operator điều biến làm thay đổi tần số của sóng mang. Ở ma trận FM, tăng nhẹ liên kết từ operator thứ hai sang sóng mang đang phát.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "tổng hợp fm"
+    ],
+    "objective": "tổng hợp fm",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "88769d822e1c0f6ce5b8151c8fd91c0176d2b569a85ddd7ab381c8a22a69c744",
+    "checksum": "91927f500939a5b4b5103795f70edf2f9f1b3a9cb016a7817d6afa7672f79f6e",
+    "retrieved_at": "2026-12-20T09:40:11.975374+00:00"
+  },
+  {
+    "id": "fl-keys",
+    "title": "FL Keys",
+    "locator": "Hardness",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FL%20Keys.htm",
+    "skill": "Sound Design",
+    "beginner": "Cùng một lực nhấn có thể gọi màu mẫu khác.",
+    "technical": "Hardness thay đổi vùng mẫu sử dụng trong FL Keys và ảnh hưởng độ sáng.",
+    "section": "FL Keys · Hardness",
+    "topics": "độ cứng piano FL Keys",
+    "concepts": [
+      "FL Keys",
+      "độ cứng piano"
+    ],
+    "exercise": {
+      "question": "Làm sao đổi màu đàn khi vẫn giữ lực nhấn MIDI?",
+      "condition": "Phát một câu MIDI cố định qua hai vị trí Hardness.",
+      "check": "Cân mức và chỉ ra tiếng búa nào nghe rõ hơn ở cùng nốt.",
+      "pitfall": "Thu hai lượt đánh tay để so.",
+      "exception": "Thiết lập đáp ứng velocity cũng ảnh hưởng kết quả."
+    },
+    "note": "Cùng một lực nhấn có thể gọi màu mẫu khác. Hardness thay đổi vùng mẫu sử dụng trong FL Keys và ảnh hưởng độ sáng. Phát một câu MIDI cố định qua hai vị trí Hardness.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "độ cứng piano"
+    ],
+    "objective": "độ cứng piano",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "9a046e1efb3f4d5e300fca35b98f9a24e7d4329b439ff0b0c127756ef1b1726a",
+    "checksum": "d4c45bc37745e823ddeeed845f78938b0077662e8f34735919579e41f70423bf",
+    "retrieved_at": "2026-12-20T09:40:17.657284+00:00"
+  },
+  {
+    "id": "fl-dx",
+    "title": "Fruity DX10",
+    "locator": "Modulation",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20DX10.htm",
+    "skill": "Sound Design",
+    "beginner": "Tốc độ của dao động điều khiển ảnh hưởng màu tiếng.",
+    "technical": "Coarse Tune trong phần điều biến DX10 đặt tần số của modulator.",
+    "section": "Fruity DX10 · Modulation",
+    "topics": "cao độ modulator Fruity DX10",
+    "concepts": [
+      "Fruity DX10",
+      "cao độ modulator",
+      "DX10"
+    ],
+    "exercise": {
+      "question": "Làm sao đổi chất kim loại mà giữ nốt phím?",
+      "condition": "Giữ một phím và thay Coarse trong phần modulation với mức điều biến khác không.",
+      "check": "Trở lại mức cũ và nghe các thành phần cao quanh nốt chính.",
+      "pitfall": "Đổi nhầm cao độ sóng mang.",
+      "exception": "Khi tắt điều biến có thể không nghe thay đổi."
+    },
+    "note": "Tốc độ của dao động điều khiển ảnh hưởng màu tiếng. Coarse Tune trong phần điều biến DX10 đặt tần số của modulator. Giữ một phím và thay Coarse trong phần modulation với mức điều biến khác không.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "cao độ modulator"
+    ],
+    "objective": "cao độ modulator",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "1013195d3fe0fa224fc2750e03216ab09d1bcf3efd26035be9f10de7ab1773aa",
+    "checksum": "26976dd009e3327a3e8f5e9992278f2bd12fcec9e00243963cac75b4a0f42927",
+    "retrieved_at": "2026-12-20T09:40:21.194031+00:00"
+  },
+  {
+    "id": "fl-drum",
+    "title": "Drumaxx",
+    "locator": "Membrane",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Drumaxx.htm",
+    "skill": "Sound Design",
+    "beginner": "Có thể mô phỏng chuyển động của mặt trống khi bị đánh.",
+    "technical": "Drumaxx dùng mô hình màng rung có các đặc tính vật lý như độ cứng.",
+    "section": "Drumaxx · Membrane",
+    "topics": "màng trống mô hình Drumaxx",
+    "concepts": [
+      "Drumaxx",
+      "màng trống mô hình"
+    ],
+    "exercise": {
+      "question": "Vì sao đổi đặc tính mặt trống làm âm khác dù giữ mẫu tiết tấu?",
+      "condition": "Giữ một cú trống lặp đều và thay một thông số Membrane.",
+      "check": "So cao độ nghe được và phần ngân rồi hoàn tác.",
+      "pitfall": "Thay luôn lực đánh của pattern.",
+      "exception": "Mô hình không xác nhận vật liệu của một trống đã thu."
+    },
+    "note": "Có thể mô phỏng chuyển động của mặt trống khi bị đánh. Drumaxx dùng mô hình màng rung có các đặc tính vật lý như độ cứng. Giữ một cú trống lặp đều và thay một thông số Membrane.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "màng trống mô hình"
+    ],
+    "objective": "màng trống mô hình",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "e6768049b6264aad723f99f4400ec2482b4051a826eb55e12a198c40a659a4c8",
+    "checksum": "e4b3fb44f337da3c737c07145f097b25382740817c9c6c69624c54107a6317dd",
+    "retrieved_at": "2026-12-20T09:40:22.993357+00:00"
+  },
+  {
+    "id": "fl-patcher",
+    "title": "Patcher",
+    "locator": "Map",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Patcher.htm",
+    "skill": "FL Studio",
+    "beginner": "Nốt điều khiển và tiếng phát ra cần đi đúng đường riêng.",
+    "technical": "Map biểu diễn liên kết sự kiện MIDI màu xanh lá.",
+    "section": "Patcher · Map",
+    "topics": "đường sự kiện patcher Patcher",
+    "concepts": [
+      "Patcher",
+      "đường sự kiện patcher"
+    ],
+    "exercise": {
+      "question": "Vì sao nhạc cụ trong Patcher không nhận nốt?",
+      "condition": "Kiểm tra đường Events tới nhạc cụ và ngõ audio về đầu ra trước khi phát một nốt.",
+      "check": "Ngắt rồi nối lại riêng đường Events, nghe nốt mới ở mỗi lần.",
+      "pitfall": "Chỉ nối đường âm thanh.",
+      "exception": "Nhạc cụ tự chạy có thể phát dù không nhận nốt."
+    },
+    "note": "Nốt điều khiển và tiếng phát ra cần đi đúng đường riêng. Map biểu diễn liên kết sự kiện MIDI màu xanh lá. Kiểm tra đường Events tới nhạc cụ và ngõ audio về đầu ra trước khi phát một nốt.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "FL Studio",
+      "đường sự kiện patcher"
+    ],
+    "objective": "đường sự kiện patcher",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "78c0142b60a342ef768c550bdf00843624f42e68cd956c06e30f63288b420879",
+    "checksum": "c07c58d6c0ce9127eff6f17f664951a225647b99f82bee7b4e41076b0b5eb06b",
+    "retrieved_at": "2026-12-20T09:40:28.525589+00:00"
+  },
+  {
+    "id": "fl-midiout",
+    "title": "MIDI Out",
+    "locator": "Port",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/MIDI%20Out.htm",
+    "skill": "FL Studio",
+    "beginner": "Nơi gửi và nơi nhận cần dùng chung cổng.",
+    "technical": "Port trên MIDI Out chỉ định đường liên lạc với plugin hoặc giao diện MIDI.",
+    "section": "MIDI Out · Port",
+    "topics": "cổng midi out MIDI Out",
+    "concepts": [
+      "MIDI Out",
+      "cổng midi out"
+    ],
+    "exercise": {
+      "question": "Làm sao gửi nốt đến đúng plugin đích?",
+      "condition": "Đặt cổng nhận của plugin trùng cổng gửi rồi phát một nốt ngắn.",
+      "check": "Đổi tạm cổng gửi khi đã dừng và so phản hồi của đích.",
+      "pitfall": "Nhầm số kênh với số cổng.",
+      "exception": "Đích vẫn phải hỗ trợ và bật nhận MIDI."
+    },
+    "note": "Nơi gửi và nơi nhận cần dùng chung cổng. Port trên MIDI Out chỉ định đường liên lạc với plugin hoặc giao diện MIDI. Đặt cổng nhận của plugin trùng cổng gửi rồi phát một nốt ngắn.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "FL Studio",
+      "cổng midi out"
+    ],
+    "objective": "cổng midi out",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "fa76d58889a4db6d570f0e88fc99dae442abb44a653b1c4a24816f0a0ad3fad2",
+    "checksum": "0c1cb361b49f67cf7e7e12f29a07cb9bacf5b954a2e9a33c3c683cebcc72c0a7",
+    "retrieved_at": "2026-12-20T09:40:30.297060+00:00"
+  },
+  {
+    "id": "fl-kepler",
+    "title": "Kepler",
+    "locator": "Chorus",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Kepler.htm",
+    "skill": "Sound Design",
+    "beginner": "Có thể đóng mở thành phần nhiễu khi nhấn và nhả phím.",
+    "technical": "Chorus noise gate trong Kepler gắn việc mở nhiễu chorus vào sự kiện nốt.",
+    "section": "Kepler · Chorus",
+    "topics": "chorus noise Kepler",
+    "concepts": [
+      "Kepler",
+      "chorus noise"
+    ],
+    "exercise": {
+      "question": "Làm sao giữ tiếng xào xạc theo nốt mà tắt lúc nghỉ?",
+      "condition": "Bật chorus noise rồi thử gate trên câu có khoảng nghỉ dài.",
+      "check": "So nền giữa hai nốt khi bật tắt gate ở mức nghe thấp.",
+      "pitfall": "Quy nhiễu ghi sẵn trong sample cho chorus.",
+      "exception": "Nếu tắt nguồn nhiễu, gate có thể không tạo khác biệt."
+    },
+    "note": "Có thể đóng mở thành phần nhiễu khi nhấn và nhả phím. Chorus noise gate trong Kepler gắn việc mở nhiễu chorus vào sự kiện nốt. Bật chorus noise rồi thử gate trên câu có khoảng nghỉ dài.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "chorus noise"
+    ],
+    "objective": "chorus noise",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "8360aab3ce0eeba6c7cfe7265ec2c0b288fa38eb3110441317d424ab24ff23f9",
+    "checksum": "e9b254050b8ddbe50ea34316f917f32f62a0c4482f2da9c620eca90883ca7a5c",
+    "retrieved_at": "2026-12-20T09:40:35.692739+00:00"
+  },
+  {
+    "id": "fl-flex",
+    "title": "FLEX",
+    "locator": "Macros",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/FLEX.htm",
+    "skill": "Sound Design",
+    "beginner": "Mỗi tiếng có thể đặt chức năng riêng cho nút điều khiển nhanh.",
+    "technical": "Macros trong FLEX điều khiển các tham số do người tạo preset gán.",
+    "section": "FLEX · Macros",
+    "topics": "macro flex FLEX",
+    "concepts": [
+      "FLEX",
+      "macro flex"
+    ],
+    "exercise": {
+      "question": "Vì sao cùng một thanh điều khiển lại đổi tiếng khác nhau giữa các preset?",
+      "condition": "Chọn hai preset đã có trên máy và dịch một macro trong mỗi preset.",
+      "check": "Đọc nhãn rồi mô tả thay đổi nghe được sau khi đưa về điểm đầu.",
+      "pitfall": "Giả định vị trí thanh bảo đảm cùng chức năng.",
+      "exception": "Một số hiệu ứng chỉ rõ ở nốt ngân."
+    },
+    "note": "Mỗi tiếng có thể đặt chức năng riêng cho nút điều khiển nhanh. Macros trong FLEX điều khiển các tham số do người tạo preset gán. Chọn hai preset đã có trên máy và dịch một macro trong mỗi preset.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "macro flex"
+    ],
+    "objective": "macro flex",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "b422d7d3a3ff3bb21c4884011f6ab068cec2d23dbc5586b400fd147647654d0d",
+    "checksum": "dd5f336eca307f3faef5575d74647689fd233820ecabe71ef1a7a45982e0d964",
+    "retrieved_at": "2026-12-20T09:40:37.430211+00:00"
+  },
+  {
+    "id": "fl-granulizer",
+    "title": "Fruity Granulizer",
+    "locator": "Grain",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Granulizer.htm",
+    "skill": "Sound Design",
+    "beginner": "Khi các hạt phát cách xa hơn, chuỗi đi qua chậm hơn.",
+    "technical": "GR. SPACING điều chỉnh khoảng giữa các hạt lúc phát trong Granulizer.",
+    "section": "Fruity Granulizer · Grain",
+    "topics": "khoảng cách hạt Fruity Granulizer",
+    "concepts": [
+      "Fruity Granulizer",
+      "khoảng cách hạt",
+      "granulizer"
+    ],
+    "exercise": {
+      "question": "Làm sao kéo chậm chuyển động của âm hạt?",
+      "condition": "Nạp một tiếng tự thu và tăng GR. SPACING khi giữ phím.",
+      "check": "Đo thời gian đến âm tiết cuối trước và sau khi chỉnh.",
+      "pitfall": "Đổi cả chiều dài hạt.",
+      "exception": "Nếu chỉ lặp một vùng ổn định có thể khó nhận ra tốc độ."
+    },
+    "note": "Khi các hạt phát cách xa hơn, chuỗi đi qua chậm hơn. GR. SPACING điều chỉnh khoảng giữa các hạt lúc phát trong Granulizer. Nạp một tiếng tự thu và tăng GR. SPACING khi giữ phím.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Sound Design",
+      "khoảng cách hạt"
+    ],
+    "objective": "khoảng cách hạt",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "a472ca083f9112946e5d48fba930fa9d50dca0e8deb9a8f3db388b198e01c44d",
+    "checksum": "f1a6bc985eb961c7a6481221319b4c52a2bd60687acdfe9b19b4dd1dfa74f7f0",
+    "retrieved_at": "2026-12-20T09:40:39.574064+00:00"
+  },
+  {
+    "id": "fl-notebook",
+    "title": "Fruity NoteBook 2",
+    "locator": "Page",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20NoteBook%202.htm",
+    "skill": "Arrangement",
+    "beginner": "Ghi lại dự đoán nghe giúp lần sau kiểm tra quyết định phối khí.",
+    "technical": "Các trang của Fruity NoteBook 2 giữ phần chữ do người dùng nhập.",
+    "section": "Fruity NoteBook 2 · Page",
+    "topics": "nhật ký phối khí Fruity NoteBook 2",
+    "concepts": [
+      "Fruity NoteBook 2",
+      "nhật ký phối khí",
+      "Notebook 2"
+    ],
+    "exercise": {
+      "question": "Làm sao nhớ lý do bỏ lớp đàn ở verse sau khi mở lại dự án?",
+      "condition": "Ghi số ô và chữ hát cần nghe rõ, rồi tắt một lớp đàn ở verse.",
+      "check": "Mở lại ghi chú và so hai phiên bản theo đúng chữ đã ghi.",
+      "pitfall": "Ghi mỗi tên plugin mà thiếu mục đích nghe.",
+      "exception": "Ghi chú mô tả chủ ý, không xác nhận bản phối đã tốt hơn."
+    },
+    "note": "Ghi lại dự đoán nghe giúp lần sau kiểm tra quyết định phối khí. Các trang của Fruity NoteBook 2 giữ phần chữ do người dùng nhập. Ghi số ô và chữ hát cần nghe rõ, rồi tắt một lớp đàn ở verse.",
+    "author": "Image-Line",
+    "publisher": "Image-Line",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Pattern"
+    ],
+    "related_skills": [
+      "Arrangement",
+      "nhật ký phối khí"
+    ],
+    "objective": "nhật ký phối khí",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu hướng dẫn hãng và mục tra cứu, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "8aba35c6de3e7afa0d722d3332a3f39f33b8d1c7425a2744aa6af1d21ff08420",
+    "checksum": "21f4cc36461e2385951a1814976b4739b154434f625a3f2352cba066c2e0e9c8",
+    "retrieved_at": "2026-12-20T09:40:43.102603+00:00"
+  },
+  {
+    "id": "lm-what-are-these-sounds",
+    "url": "https://learningmusic.ableton.com/make-beats/what-are-these-sounds.html",
+    "title": "What are these sounds?",
+    "locator": "sounds",
+    "skill": "Sound Design",
+    "concepts": [
+      "thay bộ tiếng trống",
+      "bộ tiếng trống",
+      "kit trống",
+      "drum kit"
+    ],
+    "beginner": "Vị trí cú đánh và màu tiếng là hai thứ có thể luyện nghe riêng.",
+    "technical": "Đổi mẫu trong khi giữ nguyên chuỗi kích hoạt sẽ đổi phổ và đường bao của từng cú.",
+    "exercise": {
+      "question": "Vì sao cùng một nhịp lại cho cảm giác khác khi thay bộ tiếng?",
+      "condition": "Trong FPC, sao chép pattern rồi đổi riêng sample snare trên một kênh khác.",
+      "check": "Cân mức và gõ theo ở hai lượt nghe, ghi cú nào nổi hơn.",
+      "pitfall": "Đổi luôn vận tốc MIDI khi thay mẫu.",
+      "exception": "Hai sample có khoảng lặng đầu khác nhau có thể làm thay cả cảm giác thời điểm."
+    },
+    "section": "Learning Music · What are these sounds?",
+    "topics": "thay bộ tiếng trống kit trống drum kit What are these sounds?",
+    "note": "Vị trí cú đánh và màu tiếng là hai thứ có thể luyện nghe riêng. Đổi mẫu trong khi giữ nguyên chuỗi kích hoạt sẽ đổi phổ và đường bao của từng cú. Trong FPC, sao chép pattern rồi đổi riêng sample snare trên một kênh khác.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Sound Design",
+      "thay bộ tiếng trống"
+    ],
+    "objective": "thay bộ tiếng trống",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "2499bbe7582cbac8b6434aa1818bdeaee5b17e017a96ed7e96a28082ba3a7e3b",
+    "checksum": "040a09cf9fb8960b2918a90586795d15ccca52a0aa8e9c646a8b49cfe0c83185",
+    "retrieved_at": "2026-12-20T10:21:40.731904+00:00"
+  },
+  {
+    "id": "lm-beat-and-tempo",
+    "url": "https://learningmusic.ableton.com/make-beats/beat-and-tempo.html",
+    "title": "Beat and tempo",
+    "locator": "tempo",
+    "skill": "Rhythm",
+    "concepts": [
+      "xung đều",
+      "phách và tempo",
+      "nhịp đập đều"
+    ],
+    "beginner": "Có thể giữ nhịp chân đều khi tiếng trống chơi nhanh chậm khác nhau.",
+    "technical": "Một cách dùng beat là xung lặp nền, cách dùng khác chỉ cả mẫu tiết tấu. BPM đếm số đơn vị phách mỗi phút.",
+    "exercise": {
+      "question": "Beat là đường trống hay nhịp mình gõ chân?",
+      "condition": "Trong Channel Rack lập một hàng kick đều, thêm hi-hat xen giữa rồi tắt kick.",
+      "check": "Thử gõ chân trước và sau khi thêm hat. Bật lại kick để xác nhận điểm trùng.",
+      "pitfall": "Đếm mỗi hi-hat thành một phách.",
+      "exception": "Có thể cảm cùng một đoạn theo tốc độ gấp đôi hoặc một nửa."
+    },
+    "section": "Learning Music · Beat and tempo",
+    "topics": "xung đều phách và tempo nhịp đập đều Beat and tempo",
+    "note": "Có thể giữ nhịp chân đều khi tiếng trống chơi nhanh chậm khác nhau. Một cách dùng beat là xung lặp nền, cách dùng khác chỉ cả mẫu tiết tấu. BPM đếm số đơn vị phách mỗi phút. Trong Channel Rack lập một hàng kick đều, thêm hi-hat xen giữa rồi tắt kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "xung đều"
+    ],
+    "objective": "xung đều",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4602dca889edcaef5766e7f92c8950676dd8729b0824e3b14d833486d9b14fac",
+    "checksum": "d8157b607d36f3a18f714dc1eb7e62743db68763bcce2648f8b63824f75bdbcb",
+    "retrieved_at": "2026-12-20T10:21:44.051350+00:00"
+  },
+  {
+    "id": "lm-tempo-and-genre",
+    "url": "https://learningmusic.ableton.com/make-beats/tempo-and-genre.html",
+    "title": "Tempo and genre",
+    "locator": "genre",
+    "skill": "Genre",
+    "concepts": [
+      "tempo và thể loại",
+      "thể loại theo bpm",
+      "tempo and genre"
+    ],
+    "beginner": "Tốc độ gợi cảm giác nhưng còn có bộ tiếng và cách đặt nhịp.",
+    "technical": "Nhiều phong cách có khoảng tempo giao nhau nên BPM riêng lẻ không xác định thể loại.",
+    "exercise": {
+      "question": "Chỉ nhìn BPM có đoán được thể loại không?",
+      "condition": "Chép pattern trống sang hai kênh, thay kit ở bản B rồi thử cả hai ở cùng BPM.",
+      "check": "Ghi nhận xét trước khi nhìn tên kit. Đổi tempo cả hai và thử lại.",
+      "pitfall": "Chọn nhãn phong cách chỉ theo con số tempo.",
+      "exception": "Tên thể loại cũng có thể phản ánh bối cảnh văn hóa và cách sản xuất."
+    },
+    "section": "Learning Music · Tempo and genre",
+    "topics": "tempo và thể loại thể loại theo bpm tempo and genre Tempo and genre",
+    "note": "Tốc độ gợi cảm giác nhưng còn có bộ tiếng và cách đặt nhịp. Nhiều phong cách có khoảng tempo giao nhau nên BPM riêng lẻ không xác định thể loại. Chép pattern trống sang hai kênh, thay kit ở bản B rồi thử cả hai ở cùng BPM.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Genre",
+      "tempo và thể loại"
+    ],
+    "objective": "tempo và thể loại",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "4a900bc7f9b12843a487e754d37664d02680d1e6f495028c95b610b95ba2dab3",
+    "checksum": "4f761a974f31a0efd3cd59f243d088f797b929bf11ec60b32ea8da04478f7733",
+    "retrieved_at": "2026-12-20T10:21:46.259483+00:00"
+  },
+  {
+    "id": "lm-backbeats",
+    "url": "https://learningmusic.ableton.com/make-beats/backbeats.html",
+    "title": "Backbeats",
+    "locator": "backbeat",
+    "skill": "Rhythm",
+    "concepts": [
+      "backbeat",
+      "vỗ phách hai bốn",
+      "clap phách nào"
+    ],
+    "beginner": "Đặt tiếng vỗ tay đều vào phách thứ hai và thứ tư tạo một điểm tựa để gõ theo.",
+    "technical": "Backbeat thường làm nổi các phách 2 và 4 trong nhịp bốn. Trên lưới 16 bước, chúng bắt đầu ở bước 5 và 13.",
+    "exercise": {
+      "question": "Làm sao nghe phách nhẹ được nhấn trong một ô bốn phách?",
+      "condition": "Trong Channel Rack tạo kick từng phách. Thêm clap ở bước 5 và 13, sau đó thử dời cả hai sớm một bước.",
+      "check": "Đếm thành tiếng bốn phách rồi kiểm tra clap trùng hay đến trước tiếng đếm.",
+      "pitfall": "Nhầm số thứ tự bước với số phách.",
+      "exception": "Nhấn khác vị trí có thể là đảo phách có chủ ý."
+    },
+    "section": "Learning Music · Backbeats",
+    "topics": "backbeat vỗ phách hai bốn clap phách nào Backbeats",
+    "note": "Đặt tiếng vỗ tay đều vào phách thứ hai và thứ tư tạo một điểm tựa để gõ theo. Backbeat thường làm nổi các phách 2 và 4 trong nhịp bốn. Trên lưới 16 bước, chúng bắt đầu ở bước 5 và 13. Trong Channel Rack tạo kick từng phách. Thêm clap ở bước 5 và 13, sau đó thử dời cả hai sớm một bước.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "backbeat"
+    ],
+    "objective": "backbeat",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "9c557eaaabac999098f7adeb2c7d46c25613f2d48920b28aaac9dd2eb0a6b504",
+    "checksum": "5005c94742f431fc1202ffbe3743a29940662a014be9855d2384be8a2f68c8c0",
+    "retrieved_at": "2026-12-20T10:21:48.508826+00:00"
+  },
+  {
+    "id": "lm-bars",
+    "url": "https://learningmusic.ableton.com/make-beats/bars.html",
+    "title": "Bars",
+    "locator": "bars",
+    "skill": "Rhythm",
+    "concepts": [
+      "đếm ô nhịp",
+      "ranh giới ô nhịp",
+      "đếm bar"
+    ],
+    "beginner": "Gom các phách thành nhóm rồi nghe xem chi tiết nào đánh dấu đầu nhóm.",
+    "technical": "Độ dài pattern và số phách trong ô là hai đại lượng khác nhau. Một vòng có thể dài nhiều ô.",
+    "exercise": {
+      "question": "Làm sao tìm điểm quay vòng trong mẫu trống dài hơn một ô?",
+      "condition": "Tạo hai ô 4/4 trong FL, thêm một cú tom ở cuối ô thứ hai.",
+      "check": "Đếm số lần trở lại phách một trước khi tom lặp và so với vạch ô trong Piano Roll.",
+      "pitfall": "Cứ gặp kick là bắt đầu đếm ô mới.",
+      "exception": "Nhịp khác 4/4 cần cách nhóm phách tương ứng."
+    },
+    "section": "Learning Music · Bars",
+    "topics": "đếm ô nhịp ranh giới ô nhịp đếm bar Bars",
+    "note": "Gom các phách thành nhóm rồi nghe xem chi tiết nào đánh dấu đầu nhóm. Độ dài pattern và số phách trong ô là hai đại lượng khác nhau. Một vòng có thể dài nhiều ô. Tạo hai ô 4/4 trong FL, thêm một cú tom ở cuối ô thứ hai.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "đếm ô nhịp"
+    ],
+    "objective": "đếm ô nhịp",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "9472ec0cdab3f1b333313fdc026184701916cd8a76aab4c88ce39e94c6264552",
+    "checksum": "81f8822d2ffb2b40951e98664b6e33bd9209bbfbb6537720be97de418709e23f",
+    "retrieved_at": "2026-12-20T10:21:50.694079+00:00"
+  },
+  {
+    "id": "lm-rock-and-house",
+    "url": "https://learningmusic.ableton.com/make-beats/rock-and-house.html",
+    "title": "Rock and house",
+    "locator": "house",
+    "skill": "Genre",
+    "concepts": [
+      "rock và house",
+      "house và rock",
+      "rock and house"
+    ],
+    "beginner": "Cùng lưới và một số điểm nhấn có thể tạo cảm giác khác khi đổi tiếng và tốc độ.",
+    "technical": "Có thể giữ backbeat để nghe riêng tác động của vị trí kick, tempo và màu bộ trống.",
+    "exercise": {
+      "question": "Muốn so nhịp rock và house thì nên tách những yếu tố nào?",
+      "condition": "Trong FL giữ snare, đổi kick từ hai phách sang cả bốn phách. Sau đó mới thử bộ tiếng khác.",
+      "check": "Đánh dấu phiên bản nào làm bạn gõ chân đều hơn trước và sau khi thay kit.",
+      "pitfall": "Đổi BPM cùng lúc với mọi vị trí nốt.",
+      "exception": "Một mẫu nhịp không đại diện cho hết một phong cách."
+    },
+    "section": "Learning Music · Rock and house",
+    "topics": "rock và house house và rock rock and house Rock and house",
+    "note": "Cùng lưới và một số điểm nhấn có thể tạo cảm giác khác khi đổi tiếng và tốc độ. Có thể giữ backbeat để nghe riêng tác động của vị trí kick, tempo và màu bộ trống. Trong FL giữ snare, đổi kick từ hai phách sang cả bốn phách. Sau đó mới thử bộ tiếng khác.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [
+      "Rock",
+      "House"
+    ],
+    "prerequisites": [],
+    "related_skills": [
+      "Genre",
+      "rock và house"
+    ],
+    "objective": "rock và house",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "24f1365e72d1789785df0c7232afa1a4b59b3111d77c154f7a1acce2ae17cea8",
+    "checksum": "7664abc9197ea9c20d9b670f1d92b42a0cdb48a010990f02f3911dc73db23756",
+    "retrieved_at": "2026-12-20T10:21:52.976296+00:00"
+  },
+  {
+    "id": "lm-make-patterns-with-pitch",
+    "url": "https://learningmusic.ableton.com/notes-and-scales/make-patterns-with-pitch.html",
+    "title": "Make patterns with pitch",
+    "locator": "pitches",
+    "skill": "Melody",
+    "concepts": [
+      "tiết tấu và cao độ",
+      "mẫu cao độ",
+      "pattern cao độ"
+    ],
+    "beginner": "Giữ thời điểm đánh rồi thử chuyển vài tiếng sang nốt khác.",
+    "technical": "Đường nét cao độ có thể thay đổi độc lập với chuỗi khoảng thời gian giữa các lần vào nốt.",
+    "exercise": {
+      "question": "Làm sao biến một mẫu tiết tấu thành nét nhạc có cao độ?",
+      "condition": "Trong Piano Roll viết một ô toàn nốt Đô. Chuyển hai nốt giữa lên Sol mà giữ nguyên độ dài.",
+      "check": "Hát theo và gõ tay đồng thời. Kiểm tra tay có giữ cùng nhịp ở cả hai bản không.",
+      "pitfall": "Dịch cả chiều ngang khi kéo nốt lên.",
+      "exception": "Một âm gõ không định cao rõ có thể khó dùng để hát theo."
+    },
+    "section": "Learning Music · Make patterns with pitch",
+    "topics": "tiết tấu và cao độ mẫu cao độ pattern cao độ Make patterns with pitch",
+    "note": "Giữ thời điểm đánh rồi thử chuyển vài tiếng sang nốt khác. Đường nét cao độ có thể thay đổi độc lập với chuỗi khoảng thời gian giữa các lần vào nốt. Trong Piano Roll viết một ô toàn nốt Đô. Chuyển hai nốt giữa lên Sol mà giữ nguyên độ dài.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "tiết tấu và cao độ"
+    ],
+    "objective": "tiết tấu và cao độ",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "8695f2ee658c76f9d64f2000e38a3e938a95502e11e12c56d9987f66d3b8ce0a",
+    "checksum": "a34c35302d4f0abb66cfe9f376b3d9d73301579ce014b64a6c8983f030b5c9b9",
+    "retrieved_at": "2026-12-20T10:21:55.171686+00:00"
+  },
+  {
+    "id": "lm-adding-more-notes",
+    "url": "https://learningmusic.ableton.com/notes-and-scales/adding-more-notes.html",
+    "title": "Adding more notes",
+    "locator": "chromatic",
+    "skill": "Theory",
+    "concepts": [
+      "chromatic scale",
+      "thang âm sắc",
+      "nửa cung liên tiếp"
+    ],
+    "beginner": "Chơi lần lượt cả phím trắng và đen để nghe các bước nhỏ liên tiếp.",
+    "technical": "Thang chromatic trong hệ bình quân 12 âm dùng mọi nửa cung trong một quãng tám.",
+    "exercise": {
+      "question": "Làm sao nghe chuyển động từng phím kề nhau trên đàn?",
+      "condition": "Vẽ một nét tăng từ Đô tới Đô kế tiếp trên Piano Roll, mỗi nốt lên đúng một hàng.",
+      "check": "Đếm số bước giữa hai Đô rồi so với bản chỉ dùng các phím trắng.",
+      "pitfall": "Đếm luôn cả nốt đầu như một bước đi lên.",
+      "exception": "Cách chia này không đại diện mọi hệ lên dây."
+    },
+    "section": "Learning Music · Adding more notes",
+    "topics": "chromatic scale thang âm sắc nửa cung liên tiếp Adding more notes",
+    "note": "Chơi lần lượt cả phím trắng và đen để nghe các bước nhỏ liên tiếp. Thang chromatic trong hệ bình quân 12 âm dùng mọi nửa cung trong một quãng tám. Vẽ một nét tăng từ Đô tới Đô kế tiếp trên Piano Roll, mỗi nốt lên đúng một hàng.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Theory",
+      "chromatic scale"
+    ],
+    "objective": "chromatic scale",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "33ee92e425f9ebee4086b2f9584f29465696811faaa43a9fa93e062ba57527d1",
+    "checksum": "54a85ffdde1ee047f2562ad8d8ce9187d35618cec752a42c83e944c1079b16b0",
+    "retrieved_at": "2026-12-20T10:21:57.515377+00:00"
+  },
+  {
+    "id": "lm-make-basslines",
+    "url": "https://learningmusic.ableton.com/make-basslines/make-basslines.html",
+    "title": "Make basslines",
+    "locator": "basslines",
+    "skill": "Rhythm",
+    "concepts": [
+      "vai trò bassline",
+      "viết bè trầm",
+      "make basslines"
+    ],
+    "beginner": "Bass có thể giúp nhận ra cả nền hòa âm và chuyển động của nhịp.",
+    "technical": "Mỗi lần vào nốt trầm đồng thời có vị trí tiết tấu và quan hệ cao độ với hợp âm.",
+    "exercise": {
+      "question": "Làm sao viết bass vừa gợi hợp âm vừa ăn với trống?",
+      "condition": "Viết nốt gốc bên dưới hai hợp âm. Giữ cao độ rồi đổi vị trí nốt thứ hai so với kick.",
+      "check": "Nghe cùng trống trước rồi thêm đàn. Ghi lúc cảm giác đẩy nhịp thay đổi.",
+      "pitfall": "Chỉ nghe riêng tiếng bass khi chọn nhịp.",
+      "exception": "Bè trầm có thể đi qua âm khác gốc một cách có chủ đích."
+    },
+    "section": "Learning Music · Make basslines",
+    "topics": "vai trò bassline viết bè trầm make basslines Make basslines",
+    "note": "Bass có thể giúp nhận ra cả nền hòa âm và chuyển động của nhịp. Mỗi lần vào nốt trầm đồng thời có vị trí tiết tấu và quan hệ cao độ với hợp âm. Viết nốt gốc bên dưới hai hợp âm. Giữ cao độ rồi đổi vị trí nốt thứ hai so với kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "vai trò bassline"
+    ],
+    "objective": "vai trò bassline",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "3c46d0c31f6dd57bd6005de34981e5936eb93e99c8a52aa9a6dc1b6bfd8e5d3f",
+    "checksum": "70beded777b7cf2591d25346be54dd0863b39a963b28b11acd255ba93a4ba4dd",
+    "retrieved_at": "2026-12-20T10:21:59.690935+00:00"
+  },
+  {
+    "id": "lm-around-the-world",
+    "url": "https://learningmusic.ableton.com/make-basslines/around-the-world.html",
+    "title": "Around the World",
+    "locator": "bassline",
+    "skill": "Melody",
+    "concepts": [
+      "around the world",
+      "bass hình bậc thang",
+      "bass gợi hợp âm"
+    ],
+    "beginner": "Đường đi của các nốt trầm có thể khiến ta chờ một nền hòa âm nhất định.",
+    "technical": "Một hình đi lên lặp lại tạo liên hệ giữa các điểm đến, nhưng mỗi âm bass vẫn có thể thuộc nhiều hợp âm.",
+    "exercise": {
+      "question": "Một đường bass có thể gợi hòa âm khi chưa thêm đàn không?",
+      "condition": "Viết một nét bass đi lên của riêng bạn, lặp và thay nốt đích ở lượt cuối. Thử hai nền hợp âm khác nhau.",
+      "check": "Hát nốt bạn chờ trước khi bật đàn, ghi nền nào khớp hơn.",
+      "pitfall": "Cho rằng bass quyết định duy nhất một cách đặt hợp âm.",
+      "exception": "Không thể xác định thiết bị gốc từ hình nốt này."
+    },
+    "section": "Learning Music · Around the World",
+    "topics": "around the world bass hình bậc thang bass gợi hợp âm Around the World",
+    "note": "Đường đi của các nốt trầm có thể khiến ta chờ một nền hòa âm nhất định. Một hình đi lên lặp lại tạo liên hệ giữa các điểm đến, nhưng mỗi âm bass vẫn có thể thuộc nhiều hợp âm. Viết một nét bass đi lên của riêng bạn, lặp và thay nốt đích ở lượt cuối. Thử hai nền hợp âm khác nhau.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "around the world"
+    ],
+    "objective": "around the world",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "7032ed9abb093b6bfd0d06dbf728bea337eba88a0a447e4af8c9323199f0c81d",
+    "checksum": "b912feae2db8650fa389bc602d8d072dc6feb8c8187828fd43f3f829139b3975",
+    "retrieved_at": "2026-12-20T10:22:01.817484+00:00"
+  },
+  {
+    "id": "lm-oblivion",
+    "url": "https://learningmusic.ableton.com/make-basslines/oblivion.html",
+    "title": "Oblivion",
+    "locator": "bassline",
+    "skill": "Melody",
+    "concepts": [
+      "oblivion",
+      "bass rải hợp âm",
+      "arpeggio bass"
+    ],
+    "beginner": "Giữ hình nhịp và chuyển các nốt để khớp nền khác.",
+    "technical": "Arpeggio lần lượt phát các âm thuộc hợp âm. Chuyển cùng số bán cung giữ quan hệ quãng của mẫu.",
+    "exercise": {
+      "question": "Làm sao di chuyển một mẫu rải trầm sang hợp âm mới?",
+      "condition": "Vẽ một mẫu rải La thứ ngắn trong Piano Roll. Chép sang ô kế và nâng cả nhóm lên hai bán cung.",
+      "check": "Hát nốt đầu mỗi ô rồi kiểm tra hình tiết tấu có giữ nguyên không.",
+      "pitfall": "Chỉ chuyển nốt đầu rồi cho rằng đã chuyển cả mẫu.",
+      "exception": "Khi nền đổi tính chất trưởng thứ, dịch đều có thể không đủ."
+    },
+    "section": "Learning Music · Oblivion",
+    "topics": "oblivion bass rải hợp âm arpeggio bass Oblivion",
+    "note": "Giữ hình nhịp và chuyển các nốt để khớp nền khác. Arpeggio lần lượt phát các âm thuộc hợp âm. Chuyển cùng số bán cung giữ quan hệ quãng của mẫu. Vẽ một mẫu rải La thứ ngắn trong Piano Roll. Chép sang ô kế và nâng cả nhóm lên hai bán cung.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "oblivion"
+    ],
+    "objective": "oblivion",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "5e255626db5e738dec61412f34df6f74f711957a18f98515177569b7773e1e0c",
+    "checksum": "867ac0f75aa86a7f5a5c8109ac845cef67c1cef95272805dcd42f268fd5745d7",
+    "retrieved_at": "2026-12-20T10:22:03.989728+00:00"
+  },
+  {
+    "id": "lm-make-melodies",
+    "url": "https://learningmusic.ableton.com/make-melodies/make-melodies.html",
+    "title": "Make melodies",
+    "locator": "melodies",
+    "skill": "Melody",
+    "concepts": [
+      "viết giai điệu đơn",
+      "tạo câu melody",
+      "make melodies"
+    ],
+    "beginner": "Một đường nốt có thể được hát hoặc chơi bởi nhạc cụ.",
+    "technical": "Với bài đơn tuyến, thay đổi quãng và khoảng nghỉ giúp kiểm tra đường nét mà chưa cần thêm hợp âm.",
+    "exercise": {
+      "question": "Bắt đầu viết câu giai điệu dễ hát bằng cách nào?",
+      "condition": "Trong FL chọn một tiếng đàn đơn giản, viết một câu ngắn trong âm vực bạn hát được, để trống cuối câu.",
+      "check": "Tắt đàn rồi hát lại. So nốt đầu và nốt cuối với Piano Roll.",
+      "pitfall": "Lấp mọi khoảng trống khiến khó lấy hơi.",
+      "exception": "Một đường nhạc viết cho nhạc cụ có thể vượt âm vực người hát."
+    },
+    "section": "Learning Music · Make melodies",
+    "topics": "viết giai điệu đơn tạo câu melody make melodies Make melodies",
+    "note": "Một đường nốt có thể được hát hoặc chơi bởi nhạc cụ. Với bài đơn tuyến, thay đổi quãng và khoảng nghỉ giúp kiểm tra đường nét mà chưa cần thêm hợp âm. Trong FL chọn một tiếng đàn đơn giản, viết một câu ngắn trong âm vực bạn hát được, để trống cuối câu.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Melody",
+      "viết giai điệu đơn"
+    ],
+    "objective": "viết giai điệu đơn",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "870bf359674a26ec1edf37c6b634c5f60a88fc9d4ea90de19121668cabe69a07",
+    "checksum": "e2237d52678a2c964e8f0078e736bd164f47fd14ffed43d9c744d7112e2a2a42",
+    "retrieved_at": "2026-12-20T10:22:06.163990+00:00"
+  },
+  {
+    "id": "lm-ride-variations",
+    "url": "https://learningmusic.ableton.com/make-melodies/ride-variations.html",
+    "title": "Ride variations",
+    "locator": "kick",
+    "skill": "Rhythm",
+    "concepts": [
+      "dịch cả giai điệu",
+      "lệch một phách",
+      "ride variations"
+    ],
+    "beginner": "Nốt cũ có thể rơi vào điểm nhấn khác của trống.",
+    "technical": "Dịch cả mẫu một khoảng đều giữ các khoảng cách bên trong nhưng đổi quan hệ pha nhịp với kick.",
+    "exercise": {
+      "question": "Cùng chuỗi nốt nhưng bắt đầu muộn hơn một phách thì nghe thế nào?",
+      "condition": "Trong Playlist đặt hai bản của một nét nhạc tự viết, dời riêng bản B trễ một phách trên cùng vòng kick.",
+      "check": "Đếm và ghi nốt nào gặp kick ở từng bản. So thêm lúc đổi hợp âm.",
+      "pitfall": "Dời cả trống cùng giai điệu.",
+      "exception": "Một vòng hoàn toàn đối xứng có thể khiến hai bản nghe giống nhau."
+    },
+    "section": "Learning Music · Ride variations",
+    "topics": "dịch cả giai điệu lệch một phách ride variations Ride variations",
+    "note": "Nốt cũ có thể rơi vào điểm nhấn khác của trống. Dịch cả mẫu một khoảng đều giữ các khoảng cách bên trong nhưng đổi quan hệ pha nhịp với kick. Trong Playlist đặt hai bản của một nét nhạc tự viết, dời riêng bản B trễ một phách trên cùng vòng kick.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "beginner",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [],
+    "related_skills": [
+      "Rhythm",
+      "dịch cả giai điệu"
+    ],
+    "objective": "dịch cả giai điệu",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "7ddede8435b09deb6c7fd5b2a7e3c7001b163191efea0d9c9bcb582ddde84849",
+    "checksum": "a86b080abe8c49b6e90609496d40c83c531f85f35c51fa897b03541004863a23",
+    "retrieved_at": "2026-12-20T10:22:08.351256+00:00"
+  },
+  {
+    "id": "lm-modes",
+    "url": "https://learningmusic.ableton.com/advanced-topics/modes.html",
+    "title": "Modes",
+    "locator": "modes",
+    "skill": "Theory",
+    "concepts": [
+      "điệu thức",
+      "modes",
+      "dorian"
+    ],
+    "beginner": "Thay đổi nốt được nghe như chỗ về có thể làm đổi cảm giác cả câu.",
+    "technical": "Dùng cùng tập nốt nhưng lấy tâm khác tạo quan hệ quãng khác với tâm. Đặt nốt đầu thôi chưa đủ để xác định điệu thức.",
+    "exercise": {
+      "question": "Cùng tập phím trắng có thể gợi màu khác nhau bằng cách nào?",
+      "condition": "Trong FL chơi một nét trên phím trắng lần lượt trên nền Đô rồi Rê ngân và kết vào nốt nền mỗi bản.",
+      "check": "Tắt nền giữa chừng rồi hát nốt bạn thấy ổn định nhất, so với nốt nền.",
+      "pitfall": "Quy điệu thức chỉ theo tên nốt mở đầu.",
+      "exception": "Cách kết và hòa âm còn có thể làm mờ trung tâm."
+    },
+    "section": "Learning Music · Modes",
+    "topics": "điệu thức modes dorian Modes",
+    "note": "Thay đổi nốt được nghe như chỗ về có thể làm đổi cảm giác cả câu. Dùng cùng tập nốt nhưng lấy tâm khác tạo quan hệ quãng khác với tâm. Đặt nốt đầu thôi chưa đủ để xác định điệu thức. Trong FL chơi một nét trên phím trắng lần lượt trên nền Đô rồi Rê ngân và kết vào nốt nền mỗi bản.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "điệu thức"
+    ],
+    "objective": "điệu thức",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "5be5fa268e418beb5a3bdc1c34a1e3c778e42565551dcc18b2d001f4b05763f8",
+    "checksum": "73db0833f12828f6d155e1a5477bfa818dba6401c689e39a46bed30f02375a2e",
+    "retrieved_at": "2026-12-20T10:22:10.585713+00:00"
+  },
+  {
+    "id": "lm-pentatonic",
+    "url": "https://learningmusic.ableton.com/advanced-topics/pentatonic.html",
+    "title": "Pentatonic",
+    "locator": "pentatonic",
+    "skill": "Theory",
+    "concepts": [
+      "ngũ cung",
+      "pentatonic",
+      "thang năm âm"
+    ],
+    "beginner": "Giới hạn số nốt giúp nghe rõ hơn vai trò nhịp và khoảng nghỉ.",
+    "technical": "Một thang ngũ cung có năm lớp cao độ. Có nhiều cách chọn năm âm khác nhau.",
+    "exercise": {
+      "question": "Tập đặt giai điệu với ít lựa chọn cao độ ra sao?",
+      "condition": "Chọn Đô Rê Mi Sol La trong Piano Roll, viết hai câu cùng nốt đích và thay đổi khoảng nghỉ.",
+      "check": "Hát lại không nhìn lưới và đánh dấu âm nào được nhắc nhiều nhất.",
+      "pitfall": "Đếm hai Đô cách quãng tám thành hai lớp cao độ.",
+      "exception": "Một tập năm nốt chưa xác định phong cách hay nguồn gốc văn hóa."
+    },
+    "section": "Learning Music · Pentatonic",
+    "topics": "ngũ cung pentatonic thang năm âm Pentatonic",
+    "note": "Giới hạn số nốt giúp nghe rõ hơn vai trò nhịp và khoảng nghỉ. Một thang ngũ cung có năm lớp cao độ. Có nhiều cách chọn năm âm khác nhau. Chọn Đô Rê Mi Sol La trong Piano Roll, viết hai câu cùng nốt đích và thay đổi khoảng nghỉ.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "ngũ cung"
+    ],
+    "objective": "ngũ cung",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "2d5ec8816f8e1e27193d6e7b9dca24cee220b370185a2c63ddf05eb3ed222c30",
+    "checksum": "93c993d110b669c2b912fbd35926017defc54f0f975637caa7f95daec4184833",
+    "retrieved_at": "2026-12-20T10:22:12.840246+00:00"
+  },
+  {
+    "id": "lm-whole-tone",
+    "url": "https://learningmusic.ableton.com/advanced-topics/whole-tone.html",
+    "title": "Whole tone",
+    "locator": "whole tone",
+    "skill": "Theory",
+    "concepts": [
+      "whole tone",
+      "toàn cung",
+      "thang sáu âm đều"
+    ],
+    "beginner": "Một chuỗi bước đều có thể làm chỗ dừng khó đoán hơn.",
+    "technical": "Thang toàn cung trong bình quân 12 âm có sáu lớp cao độ, các bậc kề cách hai bán cung.",
+    "exercise": {
+      "question": "Nếu mọi nốt kề đều cách nhau nguyên cung thì nghe thế nào?",
+      "condition": "Trong Piano Roll đi từ Đô lên từng hai hàng đến Đô kế. So với câu dùng gam trưởng có cùng tiết tấu.",
+      "check": "Hát nốt kết trước khi đàn chơi và nghe xem lựa chọn của mình có đổi giữa hai mẫu không.",
+      "pitfall": "Bỏ qua cả hai hàng thay vì di chuyển đúng hai hàng.",
+      "exception": "Nền bass và cách nhấn vẫn có thể tạo cảm giác về tâm."
+    },
+    "section": "Learning Music · Whole tone",
+    "topics": "whole tone toàn cung thang sáu âm đều Whole tone",
+    "note": "Một chuỗi bước đều có thể làm chỗ dừng khó đoán hơn. Thang toàn cung trong bình quân 12 âm có sáu lớp cao độ, các bậc kề cách hai bán cung. Trong Piano Roll đi từ Đô lên từng hai hàng đến Đô kế. So với câu dùng gam trưởng có cùng tiết tấu.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "whole tone"
+    ],
+    "objective": "whole tone",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "d53ce581e11c47c15a53db375cd6cbcf72434744fa71d97a956c98db52c94778",
+    "checksum": "6b4c39ef7aaa4332eaf9666b6557cd07afe81919e9d8c0cd17812a5840e1d1fe",
+    "retrieved_at": "2026-12-20T10:22:15.059924+00:00"
+  },
+  {
+    "id": "lm-octatonic",
+    "url": "https://learningmusic.ableton.com/advanced-topics/octatonic.html",
+    "title": "Octatonic",
+    "locator": "octatonic",
+    "skill": "Theory",
+    "concepts": [
+      "octatonic",
+      "thang tám âm",
+      "thang giảm"
+    ],
+    "beginner": "Có thể xây một vòng tám âm từ hai cỡ bước luân phiên.",
+    "technical": "Octatonic dạng giảm lặp cặp khoảng cách một và hai bán cung. Đổi thứ tự cặp làm thay tập nốt khi giữ mốc.",
+    "exercise": {
+      "question": "Tạo thang âm xen kẽ nửa cung và nguyên cung thế nào?",
+      "condition": "Trong FL vẽ tám bước, luân phiên lên một rồi hai hàng. Lặp với thứ tự đảo từ cùng cao độ.",
+      "check": "Đối chiếu hai nốt thứ hai và kiểm tra cả hai đường cùng lên một quãng tám.",
+      "pitfall": "Lặp hai lần cùng cỡ bước ở giữa mẫu.",
+      "exception": "Tên octatonic cũng có thể được dùng rộng hơn cho tập tám âm."
+    },
+    "section": "Learning Music · Octatonic",
+    "topics": "octatonic thang tám âm thang giảm Octatonic",
+    "note": "Có thể xây một vòng tám âm từ hai cỡ bước luân phiên. Octatonic dạng giảm lặp cặp khoảng cách một và hai bán cung. Đổi thứ tự cặp làm thay tập nốt khi giữ mốc. Trong FL vẽ tám bước, luân phiên lên một rồi hai hàng. Lặp với thứ tự đảo từ cùng cao độ.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "FL Studio",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Theory",
+      "octatonic"
+    ],
+    "objective": "octatonic",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "02ac12c6fb684e6bf101b2c8fab8f396873457304ac2f71bbdb59503294ded93",
+    "checksum": "a9abf080f52cf1d24e47798ea06b2fe6a2bbb7b0e0f3ebc6363cfd564976f511",
+    "retrieved_at": "2026-12-20T10:22:17.495031+00:00"
+  },
+  {
+    "id": "lm-pelog",
+    "url": "https://learningmusic.ableton.com/advanced-topics/pelog.html",
+    "title": "Pelog",
+    "locator": "pelog",
+    "skill": "Ear Training",
+    "concepts": [
+      "pelog",
+      "gamelan và cao độ"
+    ],
+    "beginner": "Không phải mọi cách lên dây đều trùng các phím quen thuộc trên đàn.",
+    "technical": "Khoảng cách trong pelog có thể thay đổi theo bộ nhạc cụ. Ánh xạ vào lưới đều có thể làm mất khác biệt.",
+    "exercise": {
+      "question": "Khi so âm giai pelog với đàn phím cần thận trọng điều gì?",
+      "condition": "Nghe ví dụ tại nguồn rồi dùng giọng bắt chước một khoảng liền kề. Chỉ dùng piano làm mốc gần đúng.",
+      "check": "Luân phiên nghe hai âm đã chọn và ghi âm nào trên phím có vẻ cao hoặc thấp hơn.",
+      "pitfall": "Coi một bản mô phỏng là chuẩn cho mọi bộ nhạc cụ.",
+      "exception": "Không suy ra cách lên dây của một dàn cụ thể khi chưa đo."
+    },
+    "section": "Learning Music · Pelog",
+    "topics": "pelog gamelan và cao độ Pelog",
+    "note": "Không phải mọi cách lên dây đều trùng các phím quen thuộc trên đàn. Khoảng cách trong pelog có thể thay đổi theo bộ nhạc cụ. Ánh xạ vào lưới đều có thể làm mất khác biệt. Nghe ví dụ tại nguồn rồi dùng giọng bắt chước một khoảng liền kề. Chỉ dùng piano làm mốc gần đúng.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "pelog"
+    ],
+    "objective": "pelog",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "999ad312044ae63d83668b1a43441f8e1068325096d28605ddb3a17a069d8c9d",
+    "checksum": "e236d785191f22b5ee25eeb4d989b30f52673adad6df5e1f111e9ae9d8bf4f28",
+    "retrieved_at": "2026-12-20T10:22:19.809443+00:00"
+  },
+  {
+    "id": "lm-19-tone",
+    "url": "https://learningmusic.ableton.com/advanced-topics/19-tone.html",
+    "title": "19-tone",
+    "locator": "octave",
+    "skill": "Ear Training",
+    "concepts": [
+      "19-tone",
+      "chia quãng tám",
+      "19 edo"
+    ],
+    "beginner": "Giữ nguyên hai đầu quãng tám vẫn có thể thay đổi các nấc ở giữa.",
+    "technical": "Chia đều quãng tám thành 19 phần cho mỗi bước bằng 1200 chia 19 cent. Đó là một hệ khác với bình quân 12 âm.",
+    "exercise": {
+      "question": "Có nhất thiết phải chia quãng tám thành mười hai phần không?",
+      "condition": "Nghe ví dụ tại nguồn rồi thử trên nhạc cụ hỗ trợ chỉnh microtuning. So bước đầu tiên ở hai hệ từ cùng nốt xuất phát.",
+      "check": "Đo khoảng cent của cặp nốt đầu bằng công cụ phù hợp rồi kiểm tra điểm kết sau trọn quãng tám.",
+      "pitfall": "Dùng mười chín phím liên tiếp trên đàn lên dây chuẩn thay cho một quãng tám.",
+      "exception": "Nếu nhạc cụ chỉ hỗ trợ 12 âm đều, chỉ thực hành nghe trên ví dụ nguồn."
+    },
+    "section": "Learning Music · 19-tone",
+    "topics": "19-tone chia quãng tám 19 edo 19-tone",
+    "note": "Giữ nguyên hai đầu quãng tám vẫn có thể thay đổi các nấc ở giữa. Chia đều quãng tám thành 19 phần cho mỗi bước bằng 1200 chia 19 cent. Đó là một hệ khác với bình quân 12 âm. Nghe ví dụ tại nguồn rồi thử trên nhạc cụ hỗ trợ chỉnh microtuning. So bước đầu tiên ở hai hệ từ cùng nốt xuất phát.",
+    "author": "Ableton",
+    "publisher": "Ableton",
+    "language": "en",
+    "daw": "DAW",
+    "level": "basic",
+    "evidence": "technical",
+    "genres": [],
+    "prerequisites": [
+      "Piano Roll"
+    ],
+    "related_skills": [
+      "Ear Training",
+      "19-tone"
+    ],
+    "objective": "19-tone",
+    "explanation_author": "DAW Learning · Codex",
+    "review": "Codex · đối chiếu bài nghe công khai của Ableton, chưa thẩm định chuyên gia",
+    "status": "editorial",
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "exercise_rights": {
+      "embed": true,
+      "basis": "original exercise"
+    },
+    "revision": "b9495bfb7a34d41693527b15ebe424bb5ab7dae7109dbef930d2022e53c978a0",
+    "checksum": "a3daf0a55f7eec6118cec78a1079f274e5d3358db4521f0193514b1bb2d28a8d",
+    "retrieved_at": "2026-12-20T10:22:22.205225+00:00"
+  }
+]

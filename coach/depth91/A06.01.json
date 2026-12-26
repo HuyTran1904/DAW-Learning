@@ -1,0 +1,117 @@
+{
+  "id": "A06.01",
+  "problem": "Một cú kick lớn làm cả tiếng hi-hat như cúi xuống. Bạn đang nghe sự gắn kết của nhóm hay đang đánh mất nhịp nhỏ?",
+  "input": "Bản phối của bạn có kick, phần gõ nhỏ, một cú nổi bật và đoạn chuyển, còn các kênh riêng.",
+  "alternative": "Chưa có stem, lập lại phép thử trên nhóm trống tự có. Với duy nhất một bản tổng, chỉ ghi nghi ngờ và lưu nháp cho tới khi so được hai cách gom.",
+  "minutes": [
+    6,
+    13,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.03",
+      "why": "Xác định đường chỉ qua bus một lần.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.02",
+      "why": "Đọc thời điểm bắt đầu giảm.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.03",
+      "why": "Nghe lúc hồi giữa các cú.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu gõ nhỏ không đổi mà cứ mất sau cú lớn, tắt kick sẽ cho biết điều gì và điều gì còn chưa biết?",
+  "explain": "Drum bus là đường gom trống trước khi đến tổng. Bộ nén toàn dải đặt ở đây phản ứng với tín hiệu chung. Khi cú lớn gây giảm mức, tiếng khác đi cùng cũng chịu tác động.",
+  "principles": [
+    "Nén riêng có thể giữ vai nhỏ ổn định nhưng bớt cảm giác cùng nhấn. Đồng hồ giảm mức giúp tìm nơi bộ nén hoạt động, chưa chỉ ra tiếng nào bị hại.",
+    "Tắt kick cũng giảm che lấp và đổi mức vào. Cần so lần tắt khi có và không có nén để phân biệt hiện tượng vốn có với phần do nén thêm."
+  ],
+  "example": "Một hi-hat sau kick nghe hụt dù kick đã ngừng. Nếu dấu hụt trùng lúc đồng hồ chưa hồi và mất khi bỏ nén đã bù mức, thử chuyển bớt tác động sang kênh kick. Kiểm xem cả nhóm còn nhấc cùng nhau ở đoạn nối không.",
+  "exception": "Hi-hat biến mất ngay ở bản không nén có thể do chồng phổ hoặc nhấn. Chuyển bộ nén sang từng kênh không tự sửa xung đột phối khí.",
+  "steps": [
+    {
+      "action": "Trên Mixer cho các kênh trống qua một bus, tắt đường trực tiếp thừa. Kiểm khi hạ bus còn tiếng trống nào qua nhánh khác. Giữ giọng ngoài nhóm.",
+      "check": "Xác định được đường khô, đường gửi và nơi tới Master.",
+      "undo": "Nếu giọng cũng chìm theo bus, kiểm gán kênh và bộ nén trên tổng."
+    },
+    {
+      "action": "Tạo A dùng nén nhóm, B trả nhóm về trung tính rồi kiểm soát riêng kênh có cú lớn. Chỉnh theo mục tiêu, bù mức ở cuối từng hướng.",
+      "check": "Biết cú nào làm giảm và lúc lớp nhỏ hiện lại trong cả hai bản.",
+      "undo": "Nếu A chỉ lớn hơn, tắt bù tự động nếu có và cân lại ngoài bộ nén."
+    },
+    {
+      "action": "Trên bản thử tắt rồi trả cú lớn khi có nén và khi bypass, tức tạm bỏ bộ xử lý. Ghi thay đổi của tiếng nhỏ, kiểm lại với toàn bộ phối khí.",
+      "check": "Chỉ ra phần hụt đã có trước và phần do nhóm phản ứng.",
+      "undo": "Nếu tắt cú lớn cũng tắt tín hiệu kích đường khác, ghi rõ và cô lập đường ấy trước khi kết luận."
+    }
+  ],
+  "checkpoint": "Trường hợp nào bạn giữ một phần nhấp nhô dù có thể làm đều hơn?",
+  "compare": "Nghe A/B cùng vùng và mức cảm nhận từ trước cú lớn đến hết lần chuyển. Đổi thứ tự, so thêm với gốc. Chọn theo trục nhấn và sức sống của phần nhỏ.",
+  "vary": "Gom theo chức năng giữ nhịp và trang trí thay vì gom tất cả trống, kiểm lại lượt tắt cú lớn.",
+  "problems": [
+    {
+      "sign": "Tiếng nhỏ bị hút cả khi bỏ nén nhóm",
+      "test": "Bỏ xử lý tổng trên bản sao rồi nghe khi kick vào.",
+      "remedy": "Xem lại tương tác phía sau hoặc vị trí nhấn trước khi chỉnh bus thêm."
+    },
+    {
+      "sign": "Nén riêng giữ chi tiết nhưng nhóm rời",
+      "test": "Nghe phần vào chung ở đoạn chuyển với mức đã cân.",
+      "remedy": "Thử nén chung ít hơn và kiểm hi-hat kế, hoặc giữ gốc nếu đủ lực."
+    }
+  ],
+  "hints": [
+    "Đường nào chung giữa hai tiếng?",
+    "Cú nhỏ mất lúc kick vang hay cả sau đó?",
+    "Thử bỏ nén khi kick còn phát rồi so với lúc tắt kick."
+  ],
+  "assignment": "Chọn nơi đặt nén cho một nhóm trống của bạn. So xử lý chung với xử lý riêng, tách ảnh hưởng cú lớn khỏi phản ứng của bộ nén bằng thử tắt có đối chứng. Bảo vệ một chi tiết nhỏ và một lần vào chung.",
+  "output": "Nộp WAV nhóm và riêng trong cùng bối cảnh toàn bài. Lưu sơ đồ, bản chưa nén và cách bù.",
+  "evidence": [
+    "Tuyến qua bus và đường ngoài nhóm",
+    "Cú kích, lớp theo và lúc hồi",
+    "Thử tắt có và không nén",
+    "Lựa chọn qua điểm chuyển"
+  ],
+  "marker": "Mốc nghe · cú lớn, cú nhỏ theo sau và lúc vào chung",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Một bản tổng không chứng minh vị trí bộ nén hay thiết lập bên trong. Mức giảm không đo trực tiếp độ gắn kết.",
+  "recheck": "Đổi thứ tự nghe và gõ theo tiếng nhỏ. Mở lại bản không nén ở cùng điểm rồi ghi liệu nhịp hụt còn xuất hiện.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Khoanh đường tác động",
+      "levels": [
+        "Không rõ tín hiệu qua đâu",
+        "Gom được trống",
+        "Kiểm đường trùng và cách cú lớn điều khiển cả nhóm",
+        "Đổi cách gom vẫn tách được xử lý sau nhóm"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn vị trí theo tương tác",
+      "levels": [
+        "Chọn theo kim dao động",
+        "Nghe một chi tiết khi solo",
+        "So hai hướng trong tổng, có phép tắt đối chứng và mốc vào chung",
+        "Nhận được lúc nên giữ nhấp nhô hoặc bỏ nén ở nhóm khác"
+      ]
+    }
+  ],
+  "recall": "Đổi lớp có cú lớn sang một tiếng gõ khác. Nộp cặp nhóm và riêng, kiểm tiếng theo sau và vùng không có cú lớn.",
+  "week": "Gom theo chức năng trong đoạn mới. So nén trên nhóm giữ nhịp với nén riêng, kiểm chi tiết trang trí và giải thích tiếng nào cần đứng ngoài.",
+  "onward": "Sang A06.02 kiểm khi mục tiêu thực là nghe rõ thân tiếng trên hệ nghe hạn chế.",
+  "source": "Sơ đồ Mixer và so sánh các lượt bật tắt do người học thực hiện.",
+  "review": "Nghe cả khi không nén để tránh quy mọi chỗ chìm cho bộ xử lý.",
+  "version": 91
+}

@@ -1,0 +1,102 @@
+{
+  "id": "P03.08",
+  "problem": "Bạn thêm một nốt trầm để dẫn sang hợp âm mới nhưng tai lại dừng ở chính nốt dẫn. Làm sao giữ hướng đi mà không giành chỗ của đích?",
+  "input": "Hai hợp âm nối nhau và câu dẫn tự làm. Đánh dấu nơi nền trên thực sự đổi.",
+  "alternative": "Nếu chưa có bè riêng, dùng đoạn F03.04 và tự chỉ hướng câu chính thay cho giọng.",
+  "minutes": [
+    4,
+    11,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.04",
+      "why": "Phân biệt gốc với đường đáy.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.03",
+      "why": "Kiểm thời điểm buông.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Kéo dài nốt nối qua lúc đổi nền, bạn sẽ nghe nó như lấy đà hay như đáy mới?",
+  "explain": "Phụ thuộc lực, độ dài và nền đang vang. Khi nốt ấy chiếm phách nhấn và còn ngân sang nền mới, tai có thể nghe nó như nơi đến.",
+  "principles": [
+    "Nốt nối ở đây làm tai dự đoán nốt bass tiếp theo. Nó có thể thuộc hoặc nằm ngoài hợp âm trong chốc lát. Cần kiểm quan hệ với cả nền cũ lẫn nền mới.",
+    "Khác F03.04 chỉ thay đáy của một khối, lần này bạn phải kiểm khoảng thời gian nốt trung gian tranh với đường hát hoặc tạo sức hút tới đích."
+  ],
+  "example": "Bass đi thẳng nghe rõ đích nhưng ít đà. Thêm nốt nối làm cuối câu hát bị che. Rút riêng phần ngân và giữ đích nguyên vị trí. Nếu câu hát trở lại mà bạn còn dự đoán được đích, giữ cách rút.",
+  "exception": "Nốt nối kéo dài tạo căng có thể phù hợp khi muốn trì hoãn điểm đến. Khi đó cần nêu thời điểm sức căng thực sự được giải tỏa.",
+  "steps": [
+    {
+      "action": "Trên Playlist nghe cách đi thẳng ở A. Chạm tay khi nghe nền đổi rồi thử ngân hướng đáy trước khi mở Piano roll.",
+      "check": "Có mốc đích nghe được và câu chính làm đối chứng.",
+      "undo": "Nếu chưa biết đích nằm đâu, tắt bass và nghe nền riêng."
+    },
+    {
+      "action": "Ở B thêm một nốt nối tự chọn trước đích. Giữ nguyên vị trí và lực nốt đích, thử cả khi có và không câu chính.",
+      "check": "Ghi tai dừng ở nốt nào và chữ nào mất nếu có.",
+      "undo": "Nếu hai nốt chồng ngoài ý, thu đuôi cũ trước khi đánh giá bước đi."
+    }
+  ],
+  "checkpoint": "Nếu ngừng phát ngay trước điểm đổi, bạn mong bass tiếp tục hướng nào? Khi bật lại có gặp đúng đích không?",
+  "compare": "Cùng mức và đoạn dẫn. So một lần theo trầm, một lần theo câu chính, chọn theo nơi cần chú ý.",
+  "vary": "Để một khoảng im thay nốt nối. Thử xem người nghe còn chờ điểm đến nhờ phần trên không.",
+  "problems": [
+    {
+      "sign": "Nốt nối thành điểm dừng",
+      "test": "Nghe lực và thời gian nó chiếm so với đích.",
+      "remedy": "Thử rút ngắn rồi hoàn tác trước khi thử nốt gần đích hơn. Kiểm lại câu trên."
+    },
+    {
+      "sign": "Hai bản khó phân biệt",
+      "test": "Nghe bass riêng và kiểm đuôi nốt trước phủ lên nó không.",
+      "remedy": "Thử làm gọn đuôi trước. Nếu vẫn không giúp khi có nền, giữ cách đi thẳng."
+    }
+  ],
+  "hints": [
+    "Bạn muốn tai dừng vào lúc nào?",
+    "Nghe từ trước ranh và dừng ngay trước đích.",
+    "Trả nguyên đích, thử rút riêng nốt lấy đà rồi bật giọng."
+  ],
+  "assignment": "Tìm một chỗ đổi nền. So đường đi thẳng với đường có nốt nối do bạn chọn, bảo vệ đích và giải thích tương tác với câu chính.",
+  "output": "Hai cách đi bass đã lưu và dấu nghe trước, tại và sau lần đổi nền.",
+  "evidence": [
+    "Nốt đích, quan hệ nốt nối với hai nền",
+    "Điều thay đổi ở hướng chờ và độ rõ câu chính"
+  ],
+  "marker": "Mốc nghe · lúc nền đổi so với lúc tai dừng",
+  "media": "optional",
+  "required": [],
+  "limit": "Không phải mọi nốt nối đều mang một chức năng hòa âm cố định. Cách nghe phụ thuộc cả phần trên.",
+  "recheck": "Nghe ngược thứ tự khi chỉ có nền và bass rồi ghép vai dẫn.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Đặt trọng lượng",
+      "levels": [
+        "Thêm nốt cho đầy",
+        "Xác định đích",
+        "Kiểm lực hút và độ rõ câu chính",
+        "Chọn im lặng có chủ đích"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Lý giải hướng đi",
+      "levels": [
+        "Chỉ nêu tên phím",
+        "Mô tả hướng lên xuống",
+        "Gắn nốt nối với hai phía của ranh",
+        "Giải thích lựa chọn trì hoãn điểm đến"
+      ]
+    }
+  ],
+  "recall": "Tại chỗ chuyển khác, giữ nốt nối nhưng thay độ dài. Kiểm lúc tai bắt đầu nghe nó như điểm dừng.",
+  "week": "Trong đoạn mới thử ba phương án dẫn bằng nốt, bằng im lặng và bằng giữ đáy cũ. Chọn theo câu trên cùng điểm cần giải tỏa.",
+  "onward": "Nếu một nốt bỗng nhô hẳn lên ngoài ý muốn, kiểm nguồn và phòng ở P03.09.",
+  "source": "Nghe chức năng đường đáy trong ngữ cảnh câu tự làm.",
+  "review": "Nốt nối dài có thể đổi vai. So đi thẳng và có lấy đà, tự chọn nơi giải tỏa.",
+  "version": 91
+}

@@ -1,0 +1,97 @@
+{
+  "id": "P06.02",
+  "problem": "Bạn nghe phần mở rất nhiều lần nên biết bài sắp đi đâu. Một người chỉ nghe từ đầu có thể bám vào dấu nào?",
+  "input": "Câu chính tự làm và một chi tiết nền liên quan, lưu thành hai bản Playlist để thử mở khác nhau.",
+  "alternative": "Nếu chỉ có một bản in, chọn một mảnh có dấu nhịp rõ và dùng lại chính đoạn in đầy đủ sau đó.",
+  "minutes": [
+    4,
+    12,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.01",
+      "why": "Xác định lúc cần một sự kiện mới.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Đưa trọn ý chính vào ngay đầu có luôn làm phần mở dễ nhớ hơn?",
+  "explain": "Nó giúp định hướng sớm nhưng có thể tiêu hết sự bất ngờ. Một nét nhỏ cũng đủ nếu khi trở lại ta nhận ra mối liên hệ.",
+  "principles": [
+    "Intro là đoạn đưa người nghe vào bài. Nó có thể cho biết tốc độ, không gian hoặc một hình dáng âm thanh sẽ trở lại. Chọn một dấu có thể gõ hay miêu tả được.",
+    "Đo thời gian từ âm đầu đến lúc nhận ra dấu đó, rồi nghe chỗ nó xuất hiện lại. Khoảng chờ có nhiệm vụ nếu nó khiến lần vào chính dễ hiểu hơn."
+  ],
+  "example": "Câu chính có đuôi rất đặc trưng. So vào thẳng với mở bằng chính phần đuôi đã tách. Nếu người nghe gõ được nhịp sớm và nhận ra đuôi khi câu đủ xuất hiện, giữ cách hé trước.",
+  "exception": "Một mở đầu cố tình tự do có thể cần giấu tốc độ. Khi ấy kiểm lời hứa bằng màu sẽ trở lại, không bắt người nghe gõ sớm.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu nơi câu chính bắt đầu. Ở bản thứ nhất phát thẳng ý dẫn. Bản kia dùng một chi tiết nền quen trước cùng câu ấy.",
+      "check": "Mô tả được mỗi cách báo trước điều gì.",
+      "undo": "Nếu không có liên hệ, lấy một nét ngay trong câu sau rồi thử lại."
+    },
+    {
+      "action": "Phát từ im lặng, che màn hình và ghi số giây tới dấu đầu. Rút bớt phần chờ trên bản sao rồi nghe xuyên vào câu chính.",
+      "check": "Biết dấu còn nhận ra và câu vào có bị vội.",
+      "undo": "Nếu mất hơi lấy đà, trả mép clip rồi rút ở chỗ lặp thay thế."
+    }
+  ],
+  "checkpoint": "Tới giây nào bạn đã đoán được một điều sẽ trở lại? Nó có thực sự xuất hiện ở câu sau?",
+  "compare": "Cân theo cùng câu chính và bắt đầu cả hai từ im lặng. So theo độ rõ của dấu và độ tự nhiên khi vào, không chọn chỉ vì ngắn.",
+  "vary": "Làm lại mở đầu không trống và tìm một cách khác để người nghe gõ theo được.",
+  "problems": [
+    {
+      "sign": "Chờ lâu mà chưa có mốc",
+      "test": "Bỏ nửa đầu mở trên bản sao rồi nghe lại từ im.",
+      "remedy": "Nếu vẫn nhận ra dấu, bỏ khoảng thừa và kiểm câu sau có bị đột ngột."
+    },
+    {
+      "sign": "Không nghe khác hai mở",
+      "test": "Nghe riêng tới trước câu chính, thử nhắc lại một chi tiết.",
+      "remedy": "Nếu hai bản hé cùng lượng thông tin, thử giấu hẳn vai dẫn ở một bản rồi nghe từ đầu."
+    }
+  ],
+  "hints": [
+    "Điều đầu tiên bạn có thể gõ hoặc kể lại là gì?",
+    "Bắt đầu ngay trước câu chính để xem phần mở mất đi điều gì.",
+    "Lấy một chi tiết nền đã trở lại trong câu chính, cho nó một lượt trước câu và thử rút ngắn."
+  ],
+  "assignment": "Thiết kế hai mở đầu cho cùng một câu. Chọn bản cho người mới một dấu để theo, giải thích cái giá của việc cho biết sớm hơn.",
+  "output": "Lưu hai bản mở và câu chung trong thư mục dự án, ghi thời gian từ âm đầu.",
+  "evidence": [
+    "Dấu đầu, số giây và lần trở lại",
+    "Đánh đổi khi hé ý và lúc vào chính"
+  ],
+  "marker": "Mốc nghe · dấu nhận diện đầu tiên của từng mở",
+  "media": "optional",
+  "required": [],
+  "limit": "Tự nghe đã biết ý nên kết quả chỉ là dự đoán về lần nghe đầu của người khác.",
+  "recheck": "Đảo thứ tự vào buổi sau và ghi dấu nhớ được trước khi mở dự án.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe lời hứa",
+      "levels": [
+        "Dựa tên Intro",
+        "Mô tả âm đầu",
+        "Nối được dấu mở với câu sau bằng hai mốc",
+        "Nhận ra dấu vẫn còn sau khi rút"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn độ chờ",
+      "levels": [
+        "Mở dài tùy ý",
+        "Thử hai độ dài",
+        "Chọn theo điểm tựa và độ vội",
+        "Đổi cách mở khi cần giấu tốc độ"
+      ]
+    }
+  ],
+  "recall": "Bỏ trống khỏi phần mở của câu khác. So hai cách báo tốc độ và ghi lúc bạn bắt đầu gõ được.",
+  "week": "Mở cho một đoạn cố ý không cho đoán phách. Thử hai tín hiệu ngoài nhịp và kiểm tín hiệu nào có ý nghĩa khi phần chính tới.",
+  "onward": "Dùng điểm tựa vừa chọn để kiểm phần kể ở P06.03.",
+  "source": "So hai bản mở có cùng câu đích, đánh dấu tương đối từ âm đầu.",
+  "review": "Mở ngắn vẫn có thể thiếu định hướng. Nghe mối liên hệ ở cả hai đầu.",
+  "version": 91
+}

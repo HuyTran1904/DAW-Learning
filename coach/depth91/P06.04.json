@@ -1,0 +1,100 @@
+{
+  "id": "P06.04",
+  "problem": "Bạn tưởng điệp khúc mở bung nhưng kéo mức xuống thì nó giống hệt phần kể. Tìm cách báo biên bằng chính cách phối.",
+  "input": "Đoạn verse sang điệp khúc tự viết có phần đệm tách được. Giữ cùng tốc độ và hai vùng dài như nhau giữa hai bản.",
+  "alternative": "Chỉ có clip âm thanh, dùng cách kéo dài cảm giác ngân bằng cách chọn bản thu giữ lâu hơn hoặc rút bớt lần phát ở một phía.",
+  "minutes": [
+    4,
+    15,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "P06.03",
+      "why": "Xác định việc của đoạn kể.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai đoạn có mức nghe gần nhau, đoạn ít lớp hơn có thể là cao điểm không?",
+  "explain": "Có. Khi tai đang đợi một câu quan trọng, rút nền có thể để câu ấy chiếm trọn chú ý.",
+  "principles": [
+    "Điệp khúc là phần trở lại giữ ý chính trong cấu trúc này. Cao trào là lúc kỳ vọng được đẩy đến điểm mạnh nhất, có thể ở đó hoặc nơi khác. Âm vực là vùng cao thấp của tiếng.",
+    "Đổi độ ngân làm khoảng trống đầy hơn mà không nhất thiết thêm đầu nốt. Làm thưa ngay trước biên đổi cái tai dùng để so. Hai cách có thể cho cùng cảm giác mở nhưng khác lực đẩy."
+  ],
+  "example": "Nền ngắt liên tục ở cả hai phía. A giữ tiếng đệm lâu hơn sau biên, B để nguyên sau nhưng giảm các cú ở cuối verse. Nếu A che chữ còn B vẫn báo chỗ tới mà không mất đà, chọn B.",
+  "exception": "Nếu câu điệp khúc cần khoảng im cho người nghe đáp lại, kéo đệm phủ kín sẽ xóa chỗ tham gia dù biên rất rõ.",
+  "steps": [
+    {
+      "action": "Ở bản A, trong Piano roll của phần đệm riêng sau biên, kéo dài đuôi nốt mà giữ điểm vào. Nghe từ cuối verse.",
+      "check": "Nghe khoảng giữa các cú thay đổi mà câu chính còn rõ.",
+      "undo": "Nếu nhạc cụ tự tắt, thử nguồn có thân giữ ở cả bản đối chứng hoặc chọn biến khác."
+    },
+    {
+      "action": "Ở bản B trả đệm gốc, trên Playlist bớt sự kiện cuối verse. Cân mức nghe qua biên rồi giấu màn hình, ghi lúc tưởng sang đoạn.",
+      "check": "So được độ rõ ranh giới và sức đẩy trước đó.",
+      "undo": "Nếu chỉ thấy khác do âm lượng, giảm chênh khi nghe kiểm rồi lặp lại."
+    }
+  ],
+  "checkpoint": "Người nghe dựa vào cái gì để biết đoạn mới tới? Nếu chỉ vì lớn, thử nghe lại sau khi cân riêng hai phía.",
+  "compare": "Xuất cùng vùng, cùng giọng và tốc độ. So A và B với gốc ở mức gần nhau, nghe cả từ xa trước biên. Giữ gốc nếu hai cách cùng làm mất điểm nhấn.",
+  "vary": "Thử hạ âm vực một lớp sau biên để tạo cảm giác gần, kiểm có va với bass.",
+  "problems": [
+    {
+      "sign": "Giữ dài mà không khác",
+      "test": "Solo đệm sau biên, kiểm nốt thực có ngân tới chỗ đổi không.",
+      "remedy": "Nếu không, trả độ dài cũ và dùng khoảng trống trước biên để tạo khác biệt."
+    },
+    {
+      "sign": "Biên rõ nhưng câu mất lực",
+      "test": "Gõ theo cuối verse rồi tắt từng phần vừa thêm.",
+      "remedy": "Trả dấu nhịp trước biên hoặc chừa khoảng sau chữ quan trọng, so lại."
+    }
+  ],
+  "hints": [
+    "Bạn muốn người nghe bám vào điều gì khi tới đích?",
+    "Giảm mức đoạn sau thử xem biên còn nghe thấy không.",
+    "Giữ nguyên đích, tạm rút một lớp ngay trước nó và nghe xuyên qua."
+  ],
+  "assignment": "Tạo hai cách phân biệt phần kể và điệp khúc cùng độ dài tổng. Giữ tốc độ, tránh dựa vào tăng âm lượng. Chọn cách đưa ý chính tới cao điểm rõ hơn.",
+  "output": "Lưu WAV A và B cùng khoảng qua biên và ghi mốc nhận ra trước khi nhìn lại.",
+  "evidence": [
+    "Hai cách tạo tương phản và yếu tố giữ nguyên",
+    "Mốc nghe mù, câu chính và cái giá về lực đẩy"
+  ],
+  "marker": "Mốc nghe · ngay trước biên tới khi ý chính rõ",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Tự giấu màn hình chưa phải thử mù độc lập. Mức cảm nhận có thể còn lệch khi mật độ khác.",
+  "recheck": "Mở hai WAV theo thứ tự ngược, chỉ lúc chuyển bằng tay rồi xem lại mốc.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe qua biên",
+      "levels": [
+        "Nhìn tên đoạn",
+        "Nhận ra khi to",
+        "Tìm đúng biên sau cân và nêu dấu",
+        "Tách lực đẩy trước khỏi độ đầy sau"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Đặt cao điểm",
+      "levels": [
+        "Đẩy mức",
+        "Đổi một phía",
+        "So hai cách và kiểm ý chính",
+        "Giữ được cao điểm trong bối cảnh thưa hơn"
+      ]
+    }
+  ],
+  "recall": "Thử hai cách tạo điệp khúc ít lớp hơn phần kể. Xuất cùng vùng và kiểm dấu nào đưa ý chính lại gần nhất.",
+  "week": "Ở đoạn mới, tạo hai lần tới cùng điệp khúc nhưng dành đỉnh lớn cho lượt sau. So hai phương án cho cả hành trình, giữ độ dài bằng nhau.",
+  "onward": "Nếu biên rõ nhưng người nghe chưa sẵn sàng, kiểm nhu cầu đoạn dẫn ở P06.05.",
+  "source": "Nghe so theo độ ngân, mật độ và tương quan hai phía trong Playlist.",
+  "review": "Điệp khúc có thể là cao điểm khi thưa đi. Cân mức để kiểm dấu thực sự báo biên.",
+  "version": 91
+}

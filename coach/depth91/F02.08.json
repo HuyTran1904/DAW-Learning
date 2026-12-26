@@ -1,0 +1,101 @@
+{
+  "id": "F02.08",
+  "problem": "Nghe được một nốt nhưng càng dò nhiều phím bạn càng quên tiếng ban đầu. Hãy tìm lại bằng ít lần thử có lý do.",
+  "input": "Một nốt trong nguồn riêng, hoặc một phím nghe thử có thể phát lại. Chọn vùng chỉ vài phím để bắt đầu.",
+  "alternative": "Không cần hát ra tiếng. Dùng trí nhớ âm ngắn, chỉ hướng tay và phát lại để kiểm. Không có người hỗ trợ thì tự che nhãn, ghi là tự thử.",
+  "minutes": [
+    3,
+    11,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F02.02",
+      "why": "Phân biệt tên và quãng tám.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F02.04",
+      "why": "Nhận cao hơn hay thấp hơn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Bạn tìm thấy phím cùng tên nhưng khi đặt cạnh nguồn nghe như một tiếng ở tầng trên. Đã khớp đúng nốt chưa?",
+  "explain": "Có thể đúng tên nhưng cách quãng tám. Hãy đối chiếu cả vùng và độ cao thực thay vì dừng lại khi thấy chữ trùng.",
+  "principles": [
+    "Trí nhớ cao độ ngắn có thể bị tiếng vừa thử lấn. Tạm ngân nốt đích, thử một phím rồi trả lời đúng một câu hỏi, nốt thử cao hơn hay thấp hơn mục tiêu.",
+    "Dùng lần thử sai làm thông tin. Nếu nốt thử thấp, thu hẹp vùng tìm về phía cao. Nếu đúng tên nhưng vẫn có hai tầng cách xa, thử cùng tên ở quãng kế. Không cần nhận ra tên nốt khi không có mốc."
+  ],
+  "example": "Ngân thầm một nốt rồi thử phím giữa vùng, nghe thấp hơn. Thử phím phía trên lại cao hơn. Quay về nghe đích trước khi thử phím nằm giữa hai ứng viên. Nếu khớp sau khi đảo thứ tự, ghi cả lần đoán đầu và cách thu hẹp.",
+  "exception": "Nguồn rung cao độ hoặc bị dịch dây có thể nằm giữa hai phím chuẩn. Giữ hai ứng viên và mô tả hướng chênh thay vì cưỡng ép một đáp án.",
+  "steps": [
+    {
+      "action": "Nghe một phím trong Piano roll hoặc nốt của bạn từ WAV có thể phát lại. Rời chuột, giữ tiếng trong đầu rồi ghi vùng dự đoán.",
+      "check": "Có mốc để nghe lại và một dự đoán trước khi tìm.",
+      "undo": "Nếu vô thức nhớ hình, thử từ một đoạn âm riêng và ghi giới hạn tự thử."
+    },
+    {
+      "action": "Thử phím giữa vùng. Ghi cao, thấp hay gần khớp rồi thử lại tối đa hai phím nữa trước khi nghe lại nguồn.",
+      "check": "Mỗi bước thu hẹp hướng. So lại nốt chọn với nguồn khi đổi thứ tự.",
+      "undo": "Nếu mất đích, dừng dò, phát lại đúng nguồn. Không dùng nốt vừa thử làm đích mới."
+    }
+  ],
+  "checkpoint": "Bạn đang giữ tiếng gốc hay âm cuối vừa bấm? Nếu không chắc, chơi lại gốc rồi nêu hướng của lần thử trước.",
+  "compare": "Giữ âm sắc tương đương lúc đầu, nghe rời ở cùng mức rồi đổi thứ tự. Dừng sau một nhóm ba lần thử để tái lập trí nhớ, không coi số lần thử là điểm tài năng.",
+  "vary": "Đổi màu nhạc cụ cho phím kiểm và thử cùng tên ở quãng khác. Xác định yếu tố nào làm bạn đổi ý.",
+  "problems": [
+    {
+      "sign": "Dò mãi không khớp",
+      "test": "Giới hạn ba phím lân cận rồi nghe lại đích. Kiểm hướng của từng ứng viên.",
+      "remedy": "Nếu hai bên đều lệch, thử đoạn ổn định hơn, ghi có thể khác cách lên dây. Không kéo cả kênh theo một âm rung."
+    },
+    {
+      "sign": "Cùng tên nhưng chưa hòa",
+      "test": "So ứng viên với phím cùng tên cách 12 hàng và để ý tầng cao thấp.",
+      "remedy": "Giữ đúng vùng khi kiểm lại, dùng cùng một tiếng đàn. Nếu không nghe khác, ghi giới hạn và đối chiếu hình sau."
+    }
+  ],
+  "hints": [
+    "Bạn còn nghe nốt đích trong đầu không?",
+    "Nghe lại đích sau ba lần thử, chỉ giữ hướng cao hay thấp của ứng viên.",
+    "Tìm một phím thấp và một phím cao hơn đích, thu hẹp bên trong rồi kiểm cả quãng tám."
+  ],
+  "assignment": "Tìm lại một nốt của mình. Ghi lần đoán đầu và hai quyết định tiếp, đối chiếu tên lẫn vùng khi đổi tiếng đàn.",
+  "output": "Ghi nguồn, chuỗi phán đoán và cách kiểm lại. Giữ ghi chú cả khi chưa tìm được một phím khớp hẳn.",
+  "evidence": [
+    "Lần đoán đầu, hướng sửa, số lần nghe lại và phép thử quãng tám"
+  ],
+  "marker": "Mốc nghe · phần ổn định của nốt đích",
+  "required": [],
+  "media": "none",
+  "limit": "Không đo cao độ giọng hay kiểm trí nhớ tuyệt đối. Kết quả là quá trình tự tìm có tham chiếu.",
+  "recheck": "Đặt lại đích bằng một lần nghe nguồn rồi so với ứng viên theo thứ tự ngược.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Thu hẹp bằng tai",
+      "levels": [
+        "Dò liên tục không giữ đích",
+        "Chọn trong ba phím có nhắc",
+        "Ghi hướng từng lần và tự đặt lại mốc",
+        "Đổi màu vẫn phân biệt sai tên với sai vùng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Xử lý chưa khớp",
+      "levels": [
+        "Dừng theo nhãn",
+        "Thử phím kế",
+        "Kiểm quãng và đối chiếu lại nguồn",
+        "Nhận ra nguồn rung hoặc nằm giữa phím, ghi giới hạn"
+      ]
+    }
+  ],
+  "recall": "Đổi chất tiếng của đích, giữ vùng tìm hẹp. Tự ghi lần đầu, lần chỉnh và kết quả khi phát lại sau nghỉ.",
+  "week": "Một nốt giọng thật có phần trượt đầu và phần giữ. Nếu có nguồn được phép, chọn phần nào để tìm trên đàn. Nếu không, so hai tiếng tự có khác màu và bảo vệ mốc chọn.",
+  "onward": "Dùng phép thu hẹp để thử thay đúng một nốt nghi lạc tại F02.09.",
+  "source": "Bài tự kiểm cao độ tương đối bằng phím và nguồn cá nhân.",
+  "review": "Dò nhiều dễ thay mục tiêu bằng tiếng vừa nghe. Kiểm hướng và vùng sau nhóm ba thử, cho phép chưa khớp.",
+  "version": 91
+}

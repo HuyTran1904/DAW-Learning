@@ -1,6 +1,6 @@
 """Local measurements of key holds, note-on velocity and binary sustain."""
 import csv
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from io import BytesIO, StringIO
 from math import floor
 
@@ -35,8 +35,8 @@ class Touch:
         return round((self.end-self.release)*1000, 2)
 
 
-def touches(events: list[KeyEvent | PedalEvent], result: Comparison) -> list[Touch]:
-    """Scan the whole voice so pedal state and releases outside the bar are retained."""
+def key_spans(events: list[KeyEvent | PedalEvent]) -> list[Touch]:
+    """Read a single track/channel without imposing a metre. Beat 0 is unassigned."""
     keys: list[tuple[int, KeyEvent]] = []
     active: dict[int, list[int]] = {}
     ambiguous: set[int] = set()
@@ -71,9 +71,6 @@ def touches(events: list[KeyEvent | PedalEvent], result: Comparison) -> list[Tou
                 ends[key] = e.seconds
     rows = []
     for key, event in keys:
-        position = (event.seconds-result.origin)/result.period
-        if not -.5 <= position < 3.5:
-            continue
         issue = ""
         if key in ambiguous:
             issue = "Nốt cùng cao độ chồng nhau"
@@ -83,9 +80,19 @@ def touches(events: list[KeyEvent | PedalEvent], result: Comparison) -> list[Tou
             issue = "Thiếu mốc nhả pedal"
         elif key not in pedals:
             issue = "Chưa có CC64 lúc nhả phím"
-        rows.append(Touch(floor(position+.5)+1, event.seconds, event.midi, event.velocity,
+        rows.append(Touch(0, event.seconds, event.midi, event.velocity,
                           releases.get(key), pedals.get(key), ends.get(key), issue))
     return sorted(rows, key=lambda row: (row.start, row.note))
+
+
+def touches(events: list[KeyEvent | PedalEvent], result: Comparison) -> list[Touch]:
+    """Apply the four-beat window after resolving pedal releases outside it."""
+    rows: list[Touch] = []
+    for row in key_spans(events):
+        position = (row.start-result.origin)/result.period
+        if -.5 <= position < 3.5:
+            rows.append(replace(row, beat=floor(position+.5)+1))
+    return rows
 
 
 def touch_csv(rows: list[Touch]) -> bytes:

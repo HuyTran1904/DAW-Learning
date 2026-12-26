@@ -1,0 +1,35 @@
+Z01	Buổi đầu với FL Studio	1222233435	Vạch phát, kênh và đầu ra có phản ứng cùng một lúc không?	Thử cùng tệp ngoài dự án rồi so từng chặng ở mức nhỏ.
+Z02	Nghe, đếm và đưa âm thanh vào dự án	1213213245	Bạn đang nghe chất tiếng, vị trí hay mức âm thay đổi?	Tắt click để nghe nguồn, bật lại để kiểm mốc thời gian.
+F01	Nhịp và tai nghe	1223313445	Tay mất phách từ cú nào khi bạn tiếp tục đếm?	Thử gõ chân xuyên khoảng im và chỉ gõ tay tại mốc nghi ngờ.
+F02	Cao độ và bàn phím	1222333145	Có thể ngân điều vừa nghe trước khi tìm phím không?	So hướng đi trước rồi mới đếm khoảng cách, dùng cùng nguồn tiếng.
+F03	Hợp âm và câu nhạc	1223333245	Khi tắt bass, bạn còn nghe hướng đi của vế trên không?	Theo riêng từng đường từ trước đến sau chỗ đổi nền.
+F04	Lập trình nhạc cụ	1222233345	Bạn định đổi lúc vào, lúc buông hay sức nặng của cú đánh?	Lưu hai mẫu độc lập rồi luân phiên ở cùng tốc độ, không kéo cả nhóm nốt.
+F05	Tín hiệu và cân bằng	1224233245	Thay đổi đầu tiên xuất hiện ở nguồn, nhóm hay đầu ra tổng?	Trả mức ban đầu rồi chỉ cô lập một đường, sau đó nghe trong toàn bài.
+P01	Phân tích bài tham khảo	1221334345	Dấu hiệu nào còn nghe thấy khi bạn không nhìn hình sóng?	Ghi thời gian ở hai lượt nghe riêng và đối chiếu phần trùng nhau.
+P02	Drum programming và groove	1223233345	Lớp nào khiến chân muốn đổi cách gõ dù tempo giữ nguyên?	Gõ mạch đều, thêm lần lượt bass và từng lớp trống ở đoạn chuyển.
+P03	Bass và vùng trầm	1232233345	Bạn mất đường nốt hay mất đầu cú trống trước?	Đảo thứ tự nghe solo và nghe ghép, giữ nguyên mức nguồn tại mốc.
+P04	Melody, lời và hook	1232233345	Điều nào bạn còn ngân được sau khi đóng bản nháp?	Đọc hoặc gõ riêng tiết tấu câu, đối chiếu một lần với nền tối giản.
+P05	Chọn tiếng và thiết kế âm thanh	1122233345	Đầu âm, thân hay phần nhả đang chiếm chỗ?	Nghe một nốt ngắn và một nốt dài của cùng nguồn khi bỏ xử lý phụ.
+P06	Bố cục và năng lượng	1223333345	Tại đâu người nghe cần một điều mới để còn muốn nghe tiếp?	Nghe liền từ đoạn trước qua biên rồi thử bỏ một vai tại đúng điểm đổi.
+P07	Sản xuất demo	1222334345	Nếu chỉ còn một lần xuất, việc nào khiến demo có đầu và kết rõ nhất?	Phát bản nghe từ thư mục giao, ghi mốc đang thiếu so với mục tiêu đã viết.
+I01	Hòa âm ứng dụng	1222333345	Bạn muốn kéo sự chú ý tới nốt nào khi hòa âm đổi?	Hát riêng bè đang dịch chuyển rồi kiểm tác dụng khi lead trở lại.
+I02	Piano và biểu cảm	1222233345	Chỗ gãy có theo đường ngón hay theo vị trí nốt trên lưới?	Thử từng tay và từng bè ở tốc độ thoải mái, ghi giới hạn của bản nhập tay.
+I03	Phối khí toàn bài	1232333345	Bạn muốn người nghe chuyển sự chú ý từ ai sang ai?	So một lượt có mặt cả hai vai với một lượt nhường riêng điểm chuyển.
+I04	Thu và biên tập vocal	1221233345	Lỗi theo chính take, theo đường ghép hay chỉ theo nhạc nền?	So cùng chữ từ hai take nguyên trước khi ghép rồi nghe lại đoạn đã nối.
+I05	Mixing cân bằng và EQ	1214323345	Cần làm nguồn quan trọng rõ hơn hay làm nguồn tranh chỗ bớt bận?	Thử tắt nguồn tranh, sau đó giảm ít hơn và kiểm đoạn thưa nhất.
+I06	Dynamics và không gian	1223233345	Bạn muốn thay đổi phần tức thời hay phần ngân giữa hai sự kiện?	So đồng hồ mức với nhịp câu ở hai tốc độ biến đổi, bù mức nghe.
+I07	Nghe phản biện và sửa mix	1222433345	Quan sát nào sẽ khiến bạn đổi ý về nguyên nhân ban đầu?	So cùng mốc ở bản sửa và bản gốc rồi thử mốc không định sửa.
+I08	Hoàn tất bài độc lập	1223323345	Nếu phải trở về bản trước, chi tiết nào làm bạn tiếc nhất?	Đọc lại tiêu chí lúc mở dự án và nghe tệp xuất độc lập với phiên làm việc.
+A01	Tái hòa âm	1223333345	Nốt nào cần giữ quan hệ với giọng và nốt nào được quyền thay đổi?	Bỏ bè màu, nghe đường bass và lead rồi trả lại từng nốt căng.
+A02	Chuyển giọng và viết bè	1232333245	Ở đâu người nghe bắt đầu coi một cao độ khác là tâm?	Dừng trước và sau điểm đó, so cả giới hạn giọng lẫn hướng bass.
+A03	Groove chuyên sâu	1322233345	Mốc nào phải đứng vững để phần lệch nghe ra có chủ đích?	Đánh dấu đầu chu kỳ và nơi gặp lại, so cả khi nghe riêng từng bè.
+A04	Bản sắc âm thanh	1223233345	Còn nhận ra nguồn ban đầu sau khi bớt một lớp không?	Nghe cùng đoạn qua một kênh gộp và hai kênh, ghi phần thay đổi nhiều nhất.
+A05	Vocal production nâng cao	1223324345	Chữ hoặc nét diễn nào tuyệt đối cần nhận ra sau chỉnh sửa?	Nghe câu nối trước và sau chữ đó ở mức nhỏ rồi so với take nguyên.
+A06	Mix nâng cao	1232314345	Bạn đang giải quyết lỗi của một nguồn hay tương tác nhiều nguồn?	Thử bản xử lý ít tầng hơn, bù mức và đối chiếu cả vùng chưa có lỗi.
+A07	Mastering và kiểm tra bản giao	1231223345	Số đo đang đại diện cho vùng nào và có đúng bản sẽ giao không?	Mở chính tệp giao, so đoạn lớn nhất lẫn mốc chuyển bài, ghi đơn vị.
+A08	Thực hành theo phong cách	1233233345	Chi tiết nào giữ được nhận diện khi tắt âm sắc dễ liên tưởng nhất?	Gõ riêng tiết tấu và ngân đường chính ở hai hướng phối đã cân mức.
+R01	Làm việc từ brief	1222334345	Đâu là cam kết phải thực hiện và đâu là điều bạn đang giả định?	Đặt cạnh mỗi yêu cầu một mốc nghe hoặc một phép kiểm tệp, đánh dấu phần cần hỏi.
+R02	Làm việc với nghệ sĩ	1223243345	Điều nào người hát thực sự nêu và điều nào do bạn suy ra?	Đối chiếu ghi chú với take, tách mô phỏng khỏi lời người tham gia thực.
+R03	Sửa bài theo phản hồi	1222333445	Góp ý này có thể đang nói đến hai hiện tượng nào khác nhau?	Bắt đầu cả hai phép thử từ cùng bản lưu, nghe lại mốc góp ý trong toàn câu.
+R04	Quản lý và bàn giao	1233224345	Người nhận có thể xác định đúng nguồn và bản chỉ bằng gói giao không?	Mở bản sao ở phiên trống và dò lại từng đường dẫn, không thay thư viện gốc.
+R05	EP và portfolio	1233224345	Nghe hết chuỗi, bạn muốn lưu lại điều gì ở điểm chuyển bài?	Đổi thứ tự hai bài ở bản sao và so mức, đuôi, vai trò từng bản cùng hồ sơ nguồn.

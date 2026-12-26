@@ -1,0 +1,136 @@
+{
+  "id": "P03.10",
+  "problem": "Bass gắn chặt trống ở phần đầu nhưng sang phần sau lại khiến câu hát nặng và mất hướng. Hãy giao cho nó hai nhiệm vụ và tự chọn nơi đổi vai.",
+  "input": "Dự án demo có hai phần, lớp trống và vai dẫn riêng. Chọn mốc kiểm trên đường nghe thường và đường thiếu trầm.",
+  "alternative": "Dùng tiếng trầm có sẵn thay 808. Nếu thiếu loa nhỏ, so trên đường kiểm lọc tạm theo P03.07 và ghi là mô phỏng. Không xuất qua bộ lọc đó.",
+  "minutes": [
+    6,
+    24,
+    16
+  ],
+  "prerequisites": [
+    {
+      "id": "P03.04",
+      "why": "Chia việc cho thân kick và bass.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.07",
+      "why": "Phân biệt đường nốt với đầu gõ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.08",
+      "why": "Kiểm điểm đến theo nền.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F05.08",
+      "why": "So hai WAV sau cân mức.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu bỏ một cú bass làm rõ kick nhưng tai mất nơi đổi hợp âm, nên ưu tiên kết quả nào ở từng phần?",
+  "explain": "Căn cứ vào vai đã giao. Một phần có thể cần nhịp rõ, phần khác cần nghe điểm đến của nền. Chọn trước dấu hiệu không được mất ở mỗi phần.",
+  "principles": [
+    "Ba nguyên nhân có thể nghe giống nhau. Đầu phát cùng lúc gây tranh nhấn, phần tàn che khoảng kế, màu nguồn khiến mất nốt trên thiết bị nhỏ. Thử từng nguyên nhân từ cùng bản ban đầu.",
+    "Cách sửa nhịp có thể phá hòa âm. Tắt trống để kiểm hướng bass dưới câu chính, sau đó ghép trống để kiểm mạch. Cuối cùng luôn nghe qua ranh hai phần trong tổng."
+  ],
+  "example": "Bỏ một cú trầm giúp kick bật ra nhưng nốt báo đổi nền mất theo. Giữ dòng bass, thử tiếng kick có thân ngắn hơn. Nếu đầu gõ còn rõ và vẫn nghe chỗ đổi, giữ cách hai sau khi so mức với gốc.",
+  "exception": "Ở đoạn cố ý để bass và kick hòa thành một khối, việc nghe tách cả hai có thể ít quan trọng hơn việc giữ một điểm hẹn rõ.",
+  "steps": [
+    {
+      "action": "Trên bản sao Playlist tự viết hai phần bass có vai khác nhau. Ghi một điểm cần nghe theo nhịp, một điểm cần nghe hướng nốt và một chỗ dễ lẫn. Lưu gốc.",
+      "check": "Khi tắt rồi trả trống, chỉ được vai bass ở hai phần.",
+      "undo": "Nếu hai đoạn chỉ khác số nốt, thử bỏ một cú quan trọng và xem mất nhịp hay mất hướng nền."
+    },
+    {
+      "action": "Ở mốc dễ lẫn, trên hai nhánh riêng thử hai nguyên nhân khác nhau. Chẳng hạn giữ nốt và thay đuôi ở một nhánh, trả đuôi và thử tiếng kick khác ở nhánh kia.",
+      "check": "So mỗi nhánh với gốc. Ghi điều bác bỏ hoặc ủng hộ mỗi nguyên nhân.",
+      "undo": "Nếu đổi nguồn kéo theo mức, cân nghe và kiểm lại cả phần từng ổn. Không gộp hai sửa trước khi nghe."
+    },
+    {
+      "action": "Xác định A và B là hai phương án muốn đối chiếu. Xuất cùng vùng và chuỗi tổng, mở lại trong sổ. Nghe qua cả hai phần ở mức nhỏ và trên đường thường.",
+      "check": "Gõ nhịp, ngân hướng và kiểm câu dẫn ở cùng mốc trên mỗi bản.",
+      "undo": "Nếu bản cần giao là gốc, đưa gốc vào cặp. Nếu hai bản đều kém, ghi cần làm lại và giữ nguyên dự án ban đầu."
+    }
+  ],
+  "checkpoint": "Khi bỏ hết phần trống, điều bass còn làm được có đúng ý bạn ở phần hai không?",
+  "compare": "Đảo thứ tự, so từng ứng viên với gốc trước khi quyết định giữa A và B. Nếu A và B khác nhiều biến thì không quy chênh lệch cho một nút.",
+  "vary": "Tạo lại phần chuyển mà không dùng 808, để một khoảng nghỉ dài và chọn lớp giữ mạch trong khi bass vắng.",
+  "problems": [
+    {
+      "sign": "Mất cao độ trên loa nhỏ",
+      "test": "So riêng và ghép, thử tiếng có họa âm rõ ở đúng vùng cũ.",
+      "remedy": "Nếu chỉ mất khi ghép, dọn lớp cạnh tranh rồi kiểm điểm tốt, tránh tăng phần loa không phát được."
+    },
+    {
+      "sign": "Kick rõ nhưng nền đổi mơ hồ",
+      "test": "Nghe bản rút bass khi tắt trống, lần theo chỗ đổi hợp âm.",
+      "remedy": "Trả nốt báo đích rồi thử giảm phần tàn hoặc đổi vai kick."
+    },
+    {
+      "sign": "Chỉ đoạn nối nghe phình",
+      "test": "Tắt riêng đuôi cũ, so cùng nốt ở nơi khác và ở vị trí nghe khác.",
+      "remedy": "Chọn thay đổi tại điểm nối nếu lỗi bám thời điểm, giữ gốc nếu còn nghi đường nghe."
+    }
+  ],
+  "hints": [
+    "Điều nào cần giữ bằng mọi giá ở từng đoạn?",
+    "Tắt trống để kiểm hướng nốt, ghép lại để kiểm điểm hẹn.",
+    "Tạo hai nhánh từ gốc, một thay thời gian và một thay màu, so từng nhánh với cùng mốc."
+  ],
+  "assignment": "Tự viết nền trầm cho hai phần demo có chức năng khác nhau. Kiểm hai nguyên nhân ở một mốc yếu, giao hai WAV cùng vùng và bảo vệ một cách xử lý khi nghe nhỏ lẫn khi ghép toàn bài.",
+  "output": "Gốc và hai nhánh lưu riêng, WAV A và B, ghi vai từng phần, đường nghe và lý do giữ hoặc làm lại.",
+  "evidence": [
+    "Vai từng phần và mốc phải giữ khi ghép kick",
+    "Hai giả thuyết, bản đối chứng và kết quả từng phép thử",
+    "Điều nghe ở đường thường và đường thiếu trầm, nhãn thử thật hay mô phỏng"
+  ],
+  "marker": "Mốc nghe · nơi bass đổi từ giữ nhịp sang dẫn nền hoặc ngược lại",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Hai bản tổng không cho biết thao tác gốc hoặc phòng nghe. Không đánh dấu loa thật nếu chỉ kiểm bằng bộ lọc.",
+  "recheck": "Phát từ giữa phần đầu, nghe thứ tự ngược chỉ bằng cặp WAV, đối chiếu hai mốc với bản gốc trong dự án.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Theo hai vai",
+      "levels": [
+        "Chỉ nghe bass riêng",
+        "Chỉ được một mốc",
+        "Gõ và lần hướng qua ranh khi ghép",
+        "Theo được khi vai đổi mà trống tạm ngừng"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Tách nguyên nhân",
+      "levels": [
+        "Đổi cả chuỗi",
+        "Nêu hiện tượng",
+        "Thử hai nguyên nhân từ gốc và ghi điều bác bỏ",
+        "Khoanh được ảnh hưởng của thiết bị ở ngữ cảnh khác"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn phương án",
+      "levels": [
+        "Chọn tệp to",
+        "Thích một âm sắc",
+        "Dùng hai mốc, kiểm tác dụng phụ và giới hạn",
+        "Bảo vệ phương án đơn giản hơn khi điều kiện nghe đổi"
+      ]
+    }
+  ],
+  "recall": "Hãy làm cặp mới với trống thưa, để bass giữ mạch ở phần sau. Thử hai nguyên nhân có thể làm người nghe lạc nhịp rồi so WAV.",
+  "week": "Tạo một demo không dùng 808 có khoảng nghỉ trầm dài. So hai cách để bass trở về cùng câu chính và ghi lúc nhiệm vụ dẫn nền quan trọng hơn lực trống.",
+  "onward": "Giữ mốc nơi trầm bắt đầu tranh lời để phát triển câu và hook trong P04.",
+  "source": "Thực hành P03 trên bản gốc, hai nhánh thử và WAV do người học tự xuất.",
+  "review": "Không lấy rõ kick thay cho thành công cả đoạn. Tắt trống để kiểm hướng và so hai nguyên nhân trước khi giao.",
+  "version": 91
+}

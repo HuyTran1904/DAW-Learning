@@ -1,0 +1,133 @@
+{
+  "id": "A04.06",
+  "problem": "Từng lớp trầm nghe đầy, ghép lại thân tiếng bỗng mỏng, có nốt lại phình. Bạn nên đảo cực, dời lớp hay bỏ phần trầm phụ?",
+  "input": "Hai lớp của bạn có phần phổ giao nhau, nghe được riêng và chung ở nhiều cao độ hoặc nhiều cú. Lưu bản sao trước thử.",
+  "alternative": "Chỉ có một nguồn, tạo một bản sao trong dự án thử và giảm mức tổng trước khi ghép. Phép thử bản sao chỉ minh họa quan hệ tín hiệu tương tự.",
+  "minutes": [
+    6,
+    15,
+    14
+  ],
+  "prerequisites": [
+    {
+      "id": "F05.07",
+      "why": "So khi gộp mono.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P05.07",
+      "why": "Xác định vai lớp phụ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.08",
+      "why": "Kiểm tác dụng phụ của độ rộng.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Dời một lớp cùng số mili giây ở mọi nốt có làm mọi thành phần cộng mạnh hơn như nhau không?",
+  "explain": "Khi cộng, những dao động cùng hướng có thể tăng nhau, trái hướng có thể giảm nhau. Pha diễn tả vị trí trong một chu kỳ. Một độ trễ cố định chiếm tỷ lệ chu kỳ khác nhau ở các tần số khác nhau.",
+  "principles": [
+    "Đảo cực đổi dấu toàn bộ mẫu trên đường được chọn nhưng không dời thời gian. Với một dao động sin riêng nó tương đương lệch nửa vòng. Với tín hiệu phức tạp, nó không hoàn tác mọi độ trễ.",
+    "Khi trộn hai lớp đã có thể xảy ra triệt tiêu. Khi gộp trái phải về mono lại có thêm một phép cộng khác. Cần nghe từng lớp ở cả hai chế độ trước khi quy lỗi."
+  ],
+  "example": "Hai bản của cùng tín hiệu lệch 1 ms. Một thành phần 500 Hz có chu kỳ 2 ms, lệch nửa vòng. Thành phần 1.000 Hz có chu kỳ 1 ms, lệch cả vòng. Với mức bằng nhau và đoạn đều, phần đầu có thể hụt trong khi phần sau cộng mạnh.",
+  "exception": "Hai nguồn độc lập có pha khởi đầu thay đổi mỗi lần phát. Dời để một nốt nghe đầy ở lượt này có thể làm nốt khác rỗng ở lượt kế. Không chốt theo một khung sóng.",
+  "steps": [
+    {
+      "action": "Nghe từng lớp và tổng qua ba nốt hoặc cú trong Mixer. So stereo rồi mono ở mức nghe tương đương. Ghi đầu, thân và phần thấp bị thay đổi ở đâu.",
+      "check": "Tách được lỗi đã có khi solo với lỗi chỉ nghe khi cộng.",
+      "undo": "Nếu một lớp tự mỏng khi về mono, kiểm riêng phần tạo rộng ở lớp đó trước."
+    },
+    {
+      "action": "Trong bản sao, thử đảo cực cả lớp phụ nếu có điều khiển phù hợp. Trả nguyên rồi dời rất nhỏ riêng clip phụ và ghi hướng. So từng thử với gốc.",
+      "check": "Có bảng ba mốc cho mỗi phép thử, biết cách hoàn tác.",
+      "undo": "Nếu không có đảo cực, so hai hướng dời và ghi chưa thử đảo. Kiểm điểm bắt đầu clip không bị cắt mất."
+    },
+    {
+      "action": "Trả thời điểm cũ, thử bớt phần thấp của lớp phụ hoặc bỏ lớp. Bù mức rồi nghe qua lượt phát khác.",
+      "check": "Có phương án không lệ thuộc vào một vị trí duy nhất.",
+      "undo": "Nếu sắc thái nguồn đổi quá nhiều, thu hẹp phạm vi hoặc giữ bản gốc."
+    }
+  ],
+  "checkpoint": "Nếu bản dời đầy hơn ở nốt đầu và kém ở hai nốt sau, cái gì đã bác giả thuyết ban đầu?",
+  "compare": "So bản ghép gốc với một phương án sửa cùng mức, kiểm ba mốc trong cả hai chế độ. Dừng khi lợi ích không đổi chiều ngoài ý muốn hoặc chọn bỏ lớp.",
+  "vary": "Thay lớp phụ bằng nguồn có phần lên chậm, kiểm cảm giác mờ đầu có còn đi cùng hụt thân không.",
+  "problems": [
+    {
+      "sign": "Chỉ mono bị hụt lớn",
+      "test": "Gộp từng lớp riêng trước khi gộp tổng.",
+      "remedy": "Thu hẹp xử lý tạo rộng ở đúng nguồn nếu lỗi theo nguồn đó. Nghe lại tổng ở cả hai chế độ."
+    },
+    {
+      "sign": "Đảo cực cứu một nốt nhưng làm mất nốt khác",
+      "test": "So ở ba cao độ và phát lại từ đầu câu.",
+      "remedy": "Thử phân vai vùng thấp thay vì áp một cực tính vì nốt đầu."
+    },
+    {
+      "sign": "Dời xong đầu thành hai cú",
+      "test": "Nghe nhỏ phần gõ khi tắt phần ngân.",
+      "remedy": "Trả thời điểm, thử giảm phần trùng của lớp phụ hoặc bỏ lớp rồi kiểm lại."
+    }
+  ],
+  "hints": [
+    "Mỏng đi ngay khi bật lớp hay chỉ khi gộp?",
+    "Lớp nào tự đổi khi nghe mono?",
+    "So ba nốt sau khi trả tất cả dịch chuyển rồi tắt riêng lớp phụ."
+  ],
+  "assignment": "Kiểm cặp lớp của bạn ở ba mốc. Đối chiếu gốc với thử thời điểm và một cách giảm vùng trùng. Chọn bản theo đầu, thân và độ rộng. Phân biệt thử đảo cực thực tế với phần chỉ suy luận.",
+  "output": "Nộp hai WAV stereo cùng vùng là tổng gốc và một bản thử. Giữ bảng solo, cộng, mono và bản thử còn lại ở máy.",
+  "evidence": [
+    "Ba mốc, vai và vùng giao",
+    "Solo, cộng, gộp ở từng mốc",
+    "Dịch, đảo nếu có và giảm vùng trùng",
+    "Đánh đổi độ chắc với độ rộng"
+  ],
+  "marker": "Mốc nghe · nốt lợi nhất, nốt bất lợi nhất và một lần vào lại",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Bản tổng và tỷ lệ năng lượng từng dải chưa đủ tách nguyên nhân pha, mức hay cách phát âm. Phép cộng sóng đều chỉ giải thích một tình huống có điều kiện.",
+  "recheck": "Mở lại cả hai bản ở cùng cách gộp. Đổi thứ tự ba mốc và nghe lại lượt mới trước khi lưu lựa chọn.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Tách hai lần cộng",
+      "levels": [
+        "Chỉ nhìn sóng",
+        "So tổng stereo và mono",
+        "So từng nguồn riêng lẫn tổng ở ba mốc",
+        "Phát hiện lớp tự mất khi gộp trong một cặp khác"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Sửa có kiểm tác dụng phụ",
+      "levels": [
+        "Đảo cực theo thói quen",
+        "Dời một lớp rồi nghe một nốt",
+        "So dời với bớt vùng trùng, kiểm nốt bất lợi",
+        "Đổi nguồn và bác được cách căn chỉ tốt một lượt"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Giải thích theo chu kỳ",
+      "levels": [
+        "Gọi mọi thay đổi là pha",
+        "Biết đảo khác dời",
+        "Giải thích vì sao một độ trễ tác động khác theo tần số",
+        "Nêu giới hạn mô hình khi nguồn đổi pha từng lần"
+      ]
+    }
+  ],
+  "recall": "Dùng cặp khác có đầu rất khác nhau. So tổng gốc và một thử nghiệm, ghi cách loại trừ lệch đầu với triệt thân ở ba mốc.",
+  "week": "Với một lớp có chuyển động stereo, đối chiếu hai phương án ở nhiều lượt. Nộp gốc và bản thử, bảo vệ độ rộng hoặc độ chắc theo vai.",
+  "onward": "Nếu lớp phụ liên tục đòi sửa, sang A04.07 thử thiết kế lại bằng cách bỏ nó.",
+  "source": "Phép tính chu kỳ bằng một chia tần số và nhật ký thử lớp của người học.",
+  "review": "Đừng khẳng định triệt hoàn toàn nếu không biết hai thành phần có cùng mức và cùng dạng. Xem cả nốt kém nhất.",
+  "version": 91
+}

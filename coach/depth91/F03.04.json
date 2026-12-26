@@ -1,0 +1,102 @@
+{
+  "id": "F03.04",
+  "problem": "Phần đệm giữ nguyên mà chỗ dừng nghe như sắp đi tiếp. Tai đang bám vào hợp âm phía trên hay hướng đi của đường trầm?",
+  "input": "Một đoạn đệm do bạn làm có thể tắt bass riêng. Xác định gốc, ba và năm tại một chỗ dừng.",
+  "alternative": "Dùng hai vùng thấp và cao trên cùng Piano roll. Nếu loa làm mất nốt thấp, nâng cả phép thử lên một quãng tám và ghi rõ giới hạn.",
+  "minutes": [
+    4,
+    12,
+    9
+  ],
+  "prerequisites": [
+    {
+      "id": "F03.02",
+      "why": "Gọi tên nốt đáy dù không trùng gốc.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F03.03",
+      "why": "Lần được một bè qua chỗ đổi.",
+      "kind": "Nên biết"
+    }
+  ],
+  "predict": "Nếu đáy đi một bước nhỏ đến đoạn sau nhưng rời gốc ở điểm dừng, bạn mong câu yên hơn hay có đà hơn?",
+  "explain": "Nốt trầm có hai quan hệ cùng lúc. Nó làm nền cho các nốt đang vang và nối với nốt trầm kế tiếp. Nghe cả phần đến lẫn phần đi mới tách được hai vai này.",
+  "principles": [
+    "Dùng gốc ở đáy thường làm tên hợp âm dễ nhận. Đặt nốt ba hoặc năm ở đáy vẫn có thể giữ đủ thành phần nhưng làm đổi thế và khoảng cách với bè kế.",
+    "Khi vùng trầm có nhiều nốt sát nhau, tai có thể khó tách chúng. Nếu đổi bass vừa làm nền sáng hơn vừa đổi hướng, thử giãn bè để kiểm tra xem độ đục đã ảnh hưởng quyết định thế nào."
+  ],
+  "example": "Một bản có đáy dừng chắc khi ngắt ngay ở mốc. Bản kia nghe kém dứt khoát nhưng nối sang câu tới dễ hơn. Nếu mốc chỉ là dấu phẩy giữa đoạn, bạn có lý do giữ bản thứ hai.",
+  "exception": "Âm trầm kéo qua lúc phần trên đổi có thể tạm nằm ngoài hợp âm mới. Đừng gán tên thế đảo khi chưa kiểm các nốt thực vang.",
+  "steps": [
+    {
+      "action": "Trong FL Studio lưu hai bản độc lập. Tắt bè trầm, nghe qua điểm dừng rồi chỉ ba tên của hợp âm và nốt thấp nhất của đệm.",
+      "check": "Hai nền nghe trùng nhau, kể cả đuôi nốt trước.",
+      "undo": "Nếu sửa bản sao làm A đổi theo, hoàn tác rồi lưu riêng dự án trước khi thử."
+    },
+    {
+      "action": "Giữ bass dưới phần đệm. Ở mốc chọn gốc cho A, một thành phần khác cho B, giữ độ dài, lực và điểm đánh. So khi dừng rồi khi nối.",
+      "check": "Ghi hướng đáy đến nốt tiếp và cảm giác dừng từng lần.",
+      "undo": "Nếu một bản lấn át, cân mức nghe rồi đảo thứ tự. Nếu bass vượt bè đệm, chọn lại quãng."
+    }
+  ],
+  "checkpoint": "Chỉ bằng cách tắt bass, khác biệt của A và B còn không? Nếu còn, tìm biến thứ hai trước khi kết luận.",
+  "compare": "Nghe B rồi A ở mức tương đương. Mô tả độ vững khi dừng riêng và độ liền khi có câu sau. Chốt theo chức năng mốc.",
+  "vary": "Cho một nốt trầm đứng yên qua lần đổi nền khác. Đánh dấu khi nó thôi là thành phần hợp âm, nếu có.",
+  "problems": [
+    {
+      "sign": "Đổi bass là đục ngay",
+      "test": "Tách bass cùng riêng bè thấp của đệm. Giãn bè đệm một quãng tám mà giữ nguyên bass.",
+      "remedy": "Nếu rõ lên, áp dụng cùng cách giãn cho hai bản rồi so lại. Tránh xóa gốc chỉ vì một cách xếp bí."
+    },
+    {
+      "sign": "Không phân biệt hai đáy",
+      "test": "Nghe từng nốt rời cao hơn một quãng tám rồi trả xuống. Kiểm nốt trầm cũ còn ngân.",
+      "remedy": "Rút đuôi cũ trên bản thử nếu che tiếng. Nếu loa vẫn bỏ mất đáy, ghi nhận hướng bằng lưới và hoãn kết luận về độ vững."
+    }
+  ],
+  "hints": [
+    "Khi dừng ngay trước câu sau, bạn muốn nghỉ hay bước tiếp?",
+    "Tắt các bè trên, lần theo riêng chuyển động thấp nhất qua mốc.",
+    "So một đáy trùng gốc với một đáy gần nốt tiếp hơn rồi lắp lại đúng phần đệm."
+  ],
+  "assignment": "Chọn một chỗ chuyển trong đoạn của bạn. Làm hai phương án chỉ khác cao độ một nốt bass, chọn bản phục vụ ý định nghỉ hoặc đi tiếp và bảo vệ lựa chọn khi nghe cả câu sau.",
+  "output": "Lưu hai phương án với mốc đổi, tên nốt đáy và một lý do bỏ phương án kia.",
+  "evidence": [
+    "Gốc và đáy A, B tại mốc",
+    "Điều nghe khi dừng và khi nối sang câu tới"
+  ],
+  "marker": "Mốc nghe · nốt bass dẫn sang câu sau",
+  "media": "optional",
+  "required": [],
+  "limit": "Tên nốt xác định được trên lưới. Cảm giác vững còn phụ thuộc ngữ cảnh và khả năng phát trầm của loa.",
+  "recheck": "Tắt rồi trả bass vào cùng nền, so ngược thứ tự qua cả chỗ chuyển.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Cô lập đáy",
+      "levels": [
+        "Nền cũng đổi",
+        "Chỉ ra nốt đổi",
+        "Giữ đúng mọi bè trên và vị trí đánh",
+        "Phát hiện đuôi cũ làm sai phép so"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn theo hướng câu",
+      "levels": [
+        "Chọn theo độ lớn",
+        "Nêu cảm giác một đáy",
+        "Cân nhắc cả độ dừng lẫn đà nối",
+        "Đổi lựa chọn có lý khi mốc chuyển thành kết đoạn"
+      ]
+    }
+  ],
+  "recall": "Tìm một điểm bass đi xa trong đoạn khác. Đưa nó gần nốt kế hơn bằng thành phần hợp âm khác rồi kiểm lại độ vững.",
+  "week": "Trên nền tự làm có hai lần đổi, giữ một bass qua lần đầu và cho nó chuyển ở lần sau. Chỉ lúc nó tạo lực kéo và khi lực ấy tan hoặc còn.",
+  "onward": "Dùng nền đã chọn làm chỗ thử độ rõ của một đường hát ở F03.05.",
+  "source": "Vai trò đáy và hướng bè, đối chiếu các nốt đang vang trên bản của học viên.",
+  "review": "Đáy gần chưa chắc hợp điểm nghỉ. Kiểm ngắt và nối để học viên tự chọn ưu tiên.",
+  "version": 91
+}

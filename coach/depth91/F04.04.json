@@ -1,0 +1,102 @@
+{
+  "id": "F04.04",
+  "problem": "Cả đoạn có độ lơi bạn thích, chỉ một cú khiến chân vấp. Sửa thế nào để lần sau vẫn nghe ra cách chơi ban đầu?",
+  "input": "Một lượt tự gõ hoặc tự nhập có mốc giữ phách, một cú nghi trượt và một cú lệch bạn muốn bảo vệ. Lưu A.",
+  "alternative": "Không có MIDI keyboard, dùng chuột dịch thử riêng một cú trên bản tập. Ghi rõ đang kiểm thay đổi do bạn đặt.",
+  "minutes": [
+    5,
+    13,
+    10
+  ],
+  "prerequisites": [
+    {
+      "id": "F04.03",
+      "why": "Chọn điểm đích phù hợp cách chia phách.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "F04.01",
+      "why": "Kiểm thời gian giữ sau khi nắn.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai cú đều muộn như nhau trên lưới nhưng chỉ một cú làm đứt mạch gõ, bạn sẽ thử sửa cú nào và lấy gì làm chuẩn?",
+  "explain": "Quantize đưa thời điểm về các đích theo lưới hoặc mẫu. Nó không biết cú nào là chủ ý. Chọn mốc theo điểm tựa và so những lần có cùng vai trò trước khi chọn vùng sửa.",
+  "principles": [
+    "Độ lơi có thể lặp đều so với phách. Một cú phá quan hệ với các lần tương tự đáng thử trước. Nếu mọi cú đều lệch cùng phía, cần kiểm mốc, cách thu và độ trễ trước khi nắn từng nốt.",
+    "Trong công cụ Quantize, Start time điều chỉnh mức pha giữa vị trí cũ và đích. Leave duration giữ chiều dài lệnh khi dời đầu nên đuôi cũng di chuyển. Luôn kiểm khoảng tới tiếng kế."
+  ],
+  "example": "Một tiếng phụ thường rơi hơi sau mốc. Ở một lượt nó lại sớm hơn hẳn và kéo chân bạn đi trước. Thử trả về gần quan hệ cũ thay vì kéo tất cả lên vạch. Khi chân đều trở lại mà các cú lơi khác còn nguyên, lưu bản thử.",
+  "exception": "Cú sớm có thể là tín hiệu chủ ý dẫn sang biến thể. Nếu đưa nó về làm đoạn sau mất lực, lắng nghe cả hai phía rồi cân nhắc giữ.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đánh dấu cú nghi sai và một cú bảo vệ. Gõ qua cùng đoạn có click rồi tắt click. So vị trí đầu từng cú với phách gần nó.",
+      "check": "Nêu cú nào làm đứt mạch khi không click và độ lệch muốn giữ ở cú còn lại.",
+      "undo": "Nếu mọi cú cùng trễ, kiểm điểm đầu đoạn và thử lại trước khi xử lý."
+    },
+    {
+      "action": "Ở B chọn riêng nốt cần sửa, mở Tools → Quantize, kiểm đích trong bản xem trước, chọn Leave duration và thử thay Start time. Hoặc kéo tay khi cần điểm ngoài lưới.",
+      "check": "Chỉ đầu cần sửa di chuyển. Kiểm lại đuôi với nốt sau và đầu của cú được bảo vệ.",
+      "undo": "Nếu các nốt khác đổi, hủy thao tác, chọn lại hoặc kéo riêng bằng chuột. Khi mẫu nắn khác ý, đừng xác nhận."
+    }
+  ],
+  "checkpoint": "Bỏ click rồi gõ lại. Cú được bảo vệ còn ở vị trí và có tác dụng như trước không?",
+  "compare": "So A và B ở cùng tốc độ và mức, từ trước cú nghi trượt đến sau phách kế. Đảo thứ tự, giữ mức sửa ít nhất đủ để chân không vấp.",
+  "vary": "Thử một bản phụ đưa cả nhóm lên vạch, giữ A an toàn. Xác định chính xác cú nào mất độ lơi và trả nó lại.",
+  "problems": [
+    {
+      "sign": "Cả câu phẳng sau sửa",
+      "test": "So số nốt dịch ở bản xem trước với dự định và nghe lại cú bảo vệ.",
+      "remedy": "Quay về A, chọn một nốt rồi thử lượng dịch nhỏ hơn. Không dùng thêm thay đổi lực để che."
+    },
+    {
+      "sign": "Hết trượt nhưng nốt sau bị nuốt",
+      "test": "Nghe cặp liền nhau, kiểm đuôi mới dù chiều dài lệnh không đổi.",
+      "remedy": "Trở về A, giảm độ dịch và kiểm lại. Nếu cần sửa đuôi, lưu thành phép thử thứ hai có ghi rõ."
+    }
+  ],
+  "hints": [
+    "Cú nào đổi quan hệ với mốc trong khi các lần cùng vai vẫn đều?",
+    "Đánh dấu một cú không được động tới và nghe không click trước khi sửa.",
+    "Thử di chuyển một phần quãng tới đích trên đúng nốt vấp, giữ độ dài rồi kiểm cả đuôi."
+  ],
+  "assignment": "Trong một đoạn khác, sửa một cú làm đứt nhịp và bảo vệ một độ lệch có ý. Đưa ra kiểm chứng khi không click và giải thích vì sao chưa nắn phần còn lại.",
+  "output": "Hai bản trước và sau, mốc phách, vị trí hai cú và kết quả gõ lại.",
+  "evidence": [
+    "Cú sửa, quan hệ trước sau với phách và độ dài",
+    "Cú bảo vệ, lý do giữ và kết quả khi tắt click"
+  ],
+  "marker": "Mốc nghe · nơi chân vấp và phách kế tiếp",
+  "media": "optional",
+  "required": [],
+  "limit": "Một độ lệch trên lưới không phân biệt được ý đồ với độ trễ thu. Không quy lỗi cho người chơi chỉ từ vị trí nốt.",
+  "recheck": "Trả A nghe lại cú vấp rồi nghe B không click, kiểm đầu và đuôi cùng cú được bảo vệ.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Chọn cú cần nắn",
+      "levels": [
+        "Nắn toàn bộ theo hình",
+        "Nghe một cú lạ",
+        "So lần tương tự và giữ cú lệch có ý",
+        "Nhận ra khi nên giữ cú dẫn ở đoạn khác"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Giới hạn tác động",
+      "levels": [
+        "Không kiểm vùng chọn",
+        "Dời được cú cần sửa",
+        "Chỉ dời một đầu, kiểm độ dài và nốt sau",
+        "Phát hiện đuôi lấn và xử lý riêng"
+      ]
+    }
+  ],
+  "recall": "Từ lượt gõ mới, đánh dấu cú muốn giữ trước khi mở lưới. Thử nắn ít và nắn sát đích trên một cú khác rồi chọn khi không click.",
+  "week": "Ở một đoạn chuyển có cú dẫn sớm, làm hai cách xử lý rồi kiểm cả phần vừa đi qua và phần sắp vào. Giữ bản gốc nếu nó thuyết phục hơn.",
+  "onward": "Dùng cách chọn mốc để nghe riêng lớp giữ phách và lớp chia nhỏ ở F04.05.",
+  "source": "Image-Line Piano roll Quantizer, Start time và Leave duration, kiểm trực tiếp vị trí trước và sau.",
+  "review": "Độ lệch đều có thể là phong cách. Bảo vệ một cú và kiểm cả đuôi trước khi tự chọn lượng sửa.",
+  "version": 91
+}

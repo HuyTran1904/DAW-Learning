@@ -1,0 +1,34 @@
+import { test, expect } from "vitest";
+import { PlaybackMeter } from "./playback";
+test("audio time only, pause, seek, mute, split, blocked and rapid switches", () => {
+  const heard: number[] = [];
+  const m = new PlaybackMeter((i) => heard.push(i));
+  m.start(0, 0, 4, 1, true);
+  m.stop(0, true);
+  m.start(0, 2, 4, 1, true);
+  m.stop(2.499, true);
+  m.start(1, 4, 4, 1, true);
+  m.stop(8, false);
+  m.start(3, 8, 4, 1, true);
+  m.stop(12, true);
+  expect(heard).toEqual([]);
+  m.start(0, 20, 1, 1, true);
+  m.sample(20.001, true);
+  m.stop(21, true);
+  m.stop(22, true);
+  expect(heard).toEqual([0]);
+});
+test("non-loop tail at double speed is capped, short loops use real seconds", () => {
+  const heard: number[] = [];
+  const m = new PlaybackMeter((i) => heard.push(i));
+  m.start(1, 0, 0.8, 2, false);
+  m.stop(2, true);
+  expect(heard).toEqual([]);
+  m.start(1, 3, 0.05, 2, true);
+  m.stop(3.1, true);
+  m.start(2, 5, 0.1, 0.75, true);
+  m.sample(5.499, true);
+  expect(heard).toEqual([1]);
+  m.sample(5.5, true);
+  expect(heard).toEqual([1, 2]);
+});

@@ -1,0 +1,122 @@
+{
+  "id": "A06.08",
+  "problem": "Người kể nhỏ giọng ngay chỗ nền dày lên. Bạn muốn người nghe vẫn cảm thấy lời được nói nhỏ chứ không phải nghe một fader nhảy.",
+  "input": "Giọng hoặc bè dẫn tự có qua hai đoạn khác mật độ với một ý muốn nhấn, kênh còn có thể tự động hóa.",
+  "alternative": "Dùng câu tự nói thay giọng hát. Nếu không có bộ nén, so hai đường mức tự thiết kế và ghi chưa kiểm đối chứng bằng nén.",
+  "minutes": [
+    5,
+    13,
+    18
+  ],
+  "prerequisites": [
+    {
+      "id": "A05.09",
+      "why": "Giữ nền khi nhường chữ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.01",
+      "why": "Nghe chênh trong một câu.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I06.02",
+      "why": "Tìm lúc xử lý động bắt đầu.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu hai từ có mức giống nhau mà chỉ một từ cần nổi, thiết bị chỉ nhìn mức có phân biệt được ý không?",
+  "explain": "Automation là cho tham số thay đổi theo vị trí trong bài. Vẽ theo ý nghĩa câu bắt đầu từ hướng người kể muốn dẫn chú ý, không bắt đầu từ việc xóa hết chênh lệch.",
+  "principles": [
+    "Thay mức trước bộ nén có thể thay cả lượng giảm. Thay sau nó có thể giữ phản ứng của bộ đó nhưng vẫn tác động đường gửi sau và bộ xử lý tổng. Ghi rõ đang vẽ ở đâu.",
+    "Hai điểm neo trước và sau giới hạn thay đổi. Độ dốc tác động cảm giác tới hoặc rời. Đường bằng phẳng qua cả cụm có thể giữ được quan hệ to nhỏ bên trong cụm."
+  ],
+  "example": "Lời hạ xuống ở cuối ý trong lúc bè nền nổi lên. Nâng từng âm rất nhỏ khiến hơi ồn. Thử nhấc sớm cả cụm bằng một đường mềm rồi để câu kết tự hạ. So với chỉ cho nền tránh đúng một chữ.",
+  "exception": "Một cú đột ngột bất thường có thể cần chỉnh nguồn hoặc nén trước. Đường mức dài bù cả cụm sẽ làm từ trước cũng nhảy ra.",
+  "steps": [
+    {
+      "action": "Nghe câu khi không nhìn sóng. Ghi nơi muốn kéo người nghe lại gần và một khoảng phải để lùi. Đánh dấu lớp nền vừa đổi.",
+      "check": "Có hai mốc với ý nghĩa khác nhau và một mốc để trả mức.",
+      "undo": "Nếu không rõ ý, đọc lại như người kể và chọn một từ làm trục."
+    },
+    {
+      "action": "Trong Mixer chọn điều khiển mức đã xác định trước hoặc sau nén. Tạo Automation Clip, đặt hai neo ngoài câu rồi vẽ chuyển động trong vùng. Kiểm cả phần trước clip.",
+      "check": "Trước và sau câu giữ mức dự định, hơi không bất ngờ vọt lên.",
+      "undo": "Nếu núm tự nhảy, kiểm trạng thái khởi đầu, điều khiển khác và chỗ nhiều clip cùng tác động."
+    },
+    {
+      "action": "Dựng đường diễn khác trên bản riêng cùng giới hạn. So thêm lần nén dày hơn khi có thể, bù mức. Phát từ đầu rồi từ giữa câu.",
+      "check": "Cùng mốc cho kết quả mong đợi ở hai vị trí phát và hai đoạn mật độ.",
+      "undo": "Nếu phát giữa khác, kiểm điểm neo và đuôi bộ xử lý từ câu trước bằng cách phát lấy đà dài hơn."
+    }
+  ],
+  "checkpoint": "Một đường mức giữ nguyên tương phản của từ có thể vẫn làm thay đổi khoảng cách giọng vì đâu?",
+  "compare": "Nghe hai hướng cùng mức ở câu không sửa, qua cả lần thay nền. Trả bản không vẽ và thử nén để xác định điều gì chỉ có đường theo ý mới làm được.",
+  "vary": "Đưa vai chủ động sang bè đáp và đặt giới hạn không can thiệp vào khoảng ngay trước câu mới.",
+  "problems": [
+    {
+      "sign": "Nghe rõ động tác kéo",
+      "test": "Tắt riêng đường vẽ, kiểm có điểm quá dốc ngay trong nguyên âm.",
+      "remedy": "Dời đoạn chuyển sang khe phù hợp hoặc trải thay đổi ra xa hơn rồi nghe qua câu."
+    },
+    {
+      "sign": "Hơi thở phình theo chữ yếu",
+      "test": "Nghe riêng phần vào đầu câu khi giữ bộ nén không đổi.",
+      "remedy": "Thu hẹp vùng kéo, thử giảm nền thay vì nâng chữ và kiểm đường gửi."
+    },
+    {
+      "sign": "Từ giữa khác từ đầu",
+      "test": "Phát với ba độ dài lấy đà và theo dõi điều khiển.",
+      "remedy": "Sửa neo hay điều khiển trùng, phân biệt với đuôi hồi vốn cần thời gian."
+    }
+  ],
+  "hints": [
+    "Bạn muốn tiến gần người kể ở từ nào?",
+    "Điểm bạn vẽ đứng trước hay sau bộ nén?",
+    "Nghe riêng chỗ vào và ra khi không nhìn đường vẽ."
+  ],
+  "assignment": "Thiết kế hai cách dẫn chú ý qua cùng một câu đổi mật độ bằng đường mức tự vẽ. Giữ nguồn và số lớp, tự giới hạn vùng can thiệp và bảo vệ một khoảng lùi. Đối chiếu thêm với nén hoặc ghi thiếu. Thử phát giữa câu.",
+  "output": "Nộp hai WAV cùng vùng với hai đường mức. Lưu đường gốc, vị trí điều khiển và phép thử nén riêng.",
+  "evidence": [
+    "Ý nghĩa hai mốc và vùng không đụng",
+    "Điểm neo, vị trí trong chuỗi và chủ ý từng đường",
+    "Phát giữa, đối chứng nén và cái giá ở hơi"
+  ],
+  "marker": "Mốc nghe · chỗ nền đổi, từ trọng tâm và điểm trả mức",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Không suy được đường vẽ hoặc mức nén từ WAV. Khác biệt khi phát giữa có thể do lịch sử xử lý chứ chưa chắc do điểm neo.",
+  "recheck": "Từ cùng điểm nhớ, đổi thứ tự hai bản. Mở project, phát lấy đà rồi phát giữa và đối chiếu vị trí điều khiển.",
+  "criteria": [
+    {
+      "axis": 2,
+      "title": "Thiết kế khoảng cách theo ý",
+      "levels": [
+        "San mọi chữ bằng nhau",
+        "Nêu một điểm nhấn",
+        "Hai đường có ý nghĩa riêng, còn khoảng lùi và kiểm qua nền dày",
+        "Đổi vai dẫn sang bè đáp mà vẫn giữ khoảng trống"
+      ]
+    },
+    {
+      "axis": 3,
+      "title": "Giấu chuyển mức ngoài ý",
+      "levels": [
+        "Chỉ nghe từ đầu",
+        "Chỉ ra chỗ nhảy",
+        "Kiểm hai biên và phát giữa, thử sửa đúng nguyên nhân",
+        "Tách được ảnh hưởng của neo và đuôi nén ở câu khác"
+      ]
+    }
+  ],
+  "recall": "Thiết kế hai đường cho câu đáp cuối trên chất liệu mới. So với nén nếu có, kiểm lúc trả khoảng im.",
+  "week": "Đổi sang đoạn chuyện kể có một từ cố ý nhỏ giữa nền dày. Nộp hai cách giữ nghĩa khác nhau, thử phát từ giữa và nêu điều muốn sửa ở nguồn.",
+  "onward": "A06.09 kiểm còn cần từng lớp xử lý khi đường mức đã làm đúng nhiệm vụ không.",
+  "source": "Automation Clip của người học và thứ tự tín hiệu trong Mixer.",
+  "review": "Chấm khả năng chủ động giữ khoảng lùi. Một câu có mức đều chưa chứng minh ý diễn còn nguyên.",
+  "version": 91,
+  "creation": "Thiết kế hai đường mức theo hai cách dẫn ý, giới hạn vùng được vẽ và bảo vệ khoảng lùi qua chỗ thay mật độ. Thử phát từ giữa câu."
+}

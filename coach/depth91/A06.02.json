@@ -1,0 +1,117 @@
+{
+  "id": "A06.02",
+  "problem": "Trên tai nghe bass rất dày mà khi nghe qua thiết bị nhỏ bạn không theo được đường nốt. Thêm màu có ích hơn tăng dải sẵn có không?",
+  "input": "Một bè trầm có nốt mạnh và nhẹ, nền có giọng hoặc tiếng cạnh sắc. Dùng hiệu ứng tạo bão hòa có sẵn và EQ trung tính để so.",
+  "alternative": "Không có loa nhỏ, dùng một đường kiểm tạm bớt phần rất thấp và ghi chưa thử thiết bị khác. Nếu thiếu hiệu ứng tạo màu, so EQ với thay nguồn, không nhận đã thử bão hòa.",
+  "minutes": [
+    6,
+    12,
+    12
+  ],
+  "prerequisites": [
+    {
+      "id": "A04.04",
+      "why": "Phân biệt mức vào với lượng pha.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "P03.07",
+      "why": "Biết giới hạn đường nghe mô phỏng.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I05.03",
+      "why": "Đọc phổ có điều kiện.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Khi âm cơ bản bớt nghe thấy, dấu cao hơn nào còn thay đổi cùng đường nốt?",
+  "explain": "Với âm có cao độ rõ, họa âm nằm ở các bội nguyên của tần số cơ bản. Tai có thể dùng phần trên để lần theo cao độ khi phần thấp yếu. Điều đó không đảm bảo mọi tiếng méo sẽ rõ nốt hơn.",
+  "principles": [
+    "Một bộ bão hòa phi tuyến có thể tạo thêm thành phần phổ và đổi quan hệ đầu, thân. EQ tuyến tính thông thường thay trọng lượng thành phần đã có. Cùng nghe sáng hơn nhưng hệ quả ở nốt mạnh có thể khác.",
+    "Khi nhiều tiếng cùng vào một phần tử phi tuyến, có thể xuất hiện thành phần do tương tác giữa chúng. Kiểm từng nguồn trước khi đặt màu lên cả nhóm."
+  ],
+  "example": "Một nốt có cơ bản khoảng 60 Hz có thể có thành phần ở 120 và 180 Hz. Nếu đã nghe rõ thân trong vùng trên, thử EQ nhẹ trước. Nếu chỉ còn tiếng cạnh đều nhau khi cắt thấp, kiểm bằng cách hát thầm hướng nốt khi trả nền.",
+  "exception": "Tiếng gõ không có cao độ ổn định hoặc nguồn nhiều nhiễu không nhất thiết tạo chuỗi bội dễ đọc. Bảng năng lượng dải rộng không tách từng họa âm.",
+  "steps": [
+    {
+      "action": "Trong Mixer chọn riêng bass, khoanh nốt nhẹ và nốt mạnh nhất. Nghe với toàn dải rồi qua đường kiểm, ghi nơi mất hướng.",
+      "check": "Phân biệt thiếu lực thấp với mất nhận diện nốt.",
+      "undo": "Nếu bass bị che ngay cả ở toàn dải, thử hạ lớp tranh trước."
+    },
+    {
+      "action": "Trên A tăng nhẹ mức vào bộ tạo màu qua hai lần, bù sau mỗi thay đổi và chọn một lần. Ở B dùng nguồn gốc với EQ để làm lộ thành phần sẵn có.",
+      "check": "Mô tả được tác động ở cả nốt mạnh và nhẹ sau bù.",
+      "undo": "Nếu đầu nốt vỡ, lùi mức vào. Nếu chỉ EQ đã đủ rõ, giữ phương án đó để so."
+    },
+    {
+      "action": "Nghe hai bản với nền và chữ có âm xát. Kiểm đoạn mạnh nhất rồi bỏ đường lọc kiểm trước khi xuất.",
+      "check": "Đường nốt còn đọc được mà chữ và lực thấp không bị hy sinh quá mức.",
+      "undo": "Nếu tệp xuất bị mỏng, kiểm có in nhầm đường nghe giới hạn không."
+    }
+  ],
+  "checkpoint": "Nếu phổ cao tăng mà vẫn không theo được nốt, bạn còn cần nghe dấu nào?",
+  "compare": "Đổi thứ tự hai bản cùng mức trên cả hai đường nghe. So với nguồn gốc. Bác bão hòa nếu chỉ tạo cạnh gắt hoặc làm mọi nốt đồng màu.",
+  "vary": "Dùng một bè nhỏ ở vùng giữa và nghe phần chạm cùng phụ âm. Xem mục tiêu đã đổi từ rõ nốt sang tách khỏi nền thế nào.",
+  "problems": [
+    {
+      "sign": "Nốt lớn xé, nốt nhẹ không rõ",
+      "test": "So khi giảm đầu vào và trả mức sau hiệu ứng.",
+      "remedy": "Thử sửa một nốt ở nguồn trước khi tạo màu, kiểm lại nốt yên."
+    },
+    {
+      "sign": "Đường bass rõ hơn nhưng giọng sắc lên",
+      "test": "Tắt riêng màu khi nghe bass một mình rồi ghép nhóm.",
+      "remedy": "Đặt xử lý riêng đúng nguồn hoặc chọn EQ nếu vẫn đọc được nốt."
+    }
+  ],
+  "hints": [
+    "Bạn muốn nghe lực hay nghe hướng nốt?",
+    "Nốt mạnh chịu giá gì cho nốt nhẹ?",
+    "Giữ đầu ra tương đương và so với EQ trên đúng nguồn chưa tạo màu."
+  ],
+  "assignment": "Làm một đường trầm dễ theo hơn ở điều kiện nghe hạn chế. So hai mức vào rồi chọn một bản tạo màu đặt cạnh bản EQ. Nêu giới hạn nếu dùng nguồn thay, kiểm nốt nhẹ, nốt mạnh và cạnh giọng.",
+  "output": "Nộp hai WAV toàn dải cùng câu. Giữ gốc, các mức bù, mô tả đường kiểm và nơi nghe lại.",
+  "evidence": [
+    "Hướng nốt bị mất và điều kiện nghe",
+    "Mức vào, bù và thay đổi so với EQ",
+    "Nốt mạnh nhất, cạnh giọng và quyết định"
+  ],
+  "marker": "Mốc nghe · nơi mất đường trầm và nơi màu làm lộ cạnh nhất",
+  "measure": "spectrum",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Phổ chia dải chỉ cung cấp dấu tham khảo. Không suy từng họa âm hay đáp tuyến loa thực từ tỷ lệ năng lượng.",
+  "recheck": "Nghe lại không nhìn phổ, đánh dấu nơi hướng nốt đổi trên cả hai bản và đối chiếu với nguồn khi tắt đường lọc kiểm.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Phân biệt lực và khả năng đọc",
+      "levels": [
+        "Chọn chỉ theo bass lớn",
+        "Theo được một nốt riêng",
+        "Theo hướng nốt ở hai mức diễn và hai đường nghe",
+        "Đổi bè, phát hiện tăng sáng không giúp nhận diện"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Chọn phi tuyến có đối chứng",
+      "levels": [
+        "Tăng mức rồi gọi là dày",
+        "Có bù một lượt",
+        "So hai mức vào, EQ và rủi ro ở nốt lớn với giọng",
+        "Chọn giữ nguồn hoặc đổi cách làm khi nền dày hơn"
+      ]
+    }
+  ],
+  "recall": "Dùng bè trầm khác có nốt nhẹ liền nốt mạnh. Nộp hai cách, kiểm hướng khi bớt thấp và cạnh khi trả toàn dải.",
+  "week": "Đổi sang bè nhỏ dưới giọng nhiều âm xát. So hai mức tạo màu với EQ, nộp hai hướng và bảo vệ điều kiện nên bỏ xử lý.",
+  "onward": "A06.03 thử nâng thân bằng thay đổi động học mà giữ đường trực tiếp.",
+  "source": "Bè và đường kiểm của người học, đối chiếu nguyên lý WaveShaper ở A04.04.",
+  "review": "Kiểm đã tháo đường nghe giới hạn khỏi tệp giao. Chỉ ghi đã thử loa nhỏ nếu thật sự đổi thiết bị.",
+  "version": 91
+}

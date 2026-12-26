@@ -1,0 +1,105 @@
+{
+  "id": "A08.03",
+  "problem": "Đổi nền xong, câu hát cũ bỗng giống như đã kết ngay giữa lời. Làm sao giữ nghĩa mà đổi cảm giác chuyển động?",
+  "input": "Câu tự viết có một tiếng kéo qua chỗ nền đổi. Giữ một đường chính và tách bass, phần hợp âm ra hai pattern.",
+  "alternative": "Không thu lời thì chọn một nốt ngân trên lead, đọc câu của bạn khi nghe và ghi chỗ cần lấy hơi.",
+  "minutes": [
+    4,
+    12,
+    13
+  ],
+  "prerequisites": [
+    {
+      "id": "A01.01",
+      "why": "Đánh dấu nốt cần bảo vệ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A01.06",
+      "why": "Nghe tách nốt trong khỏi đường hát.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Cùng một nốt ngân, điều gì khiến tai muốn dừng sớm khi nền đổi bên dưới?",
+  "explain": "Tai có thể nghe nốt đó đang tạm tựa vào nền rồi trở nên ổn định. Nếu bass cũng về nơi nghỉ và cả nhóm ngắt cùng lúc, dấu chấm của nhạc dễ tới trước dấu chấm của lời.",
+  "principles": [
+    "Nhịp hòa âm là nhịp độ thay đổi hợp âm. Bè trong có thể chuyển khi nền vẫn đứng yên.",
+    "Nốt chung giữ nguyên cao độ qua hai khối. Hãy kiểm cả vai trò của nó với bass, vì giữ một phím chưa chắc giữ cảm giác."
+  ],
+  "example": "Bản kể chuyện cần đi tiếp qua chữ nối. Nền thưa giữ được hơi nhưng hơi phẳng. Người phối để bass đứng, cho một bè trong dẫn qua chữ ấy. Nếu còn nghe chữ sau như mở đoạn mới, thử dời chính điểm đáp.",
+  "exception": "Muốn diễn tả ngập ngừng có thể cho nhạc dừng trước lời. Cần nghe câu tiếp giải thích được khoảng dừng.",
+  "steps": [
+    {
+      "action": "Trong Playlist đánh dấu chữ nối và dấu chấm. Nghe lead với bass, hát tiếp trong lúc tắt lớp hợp âm.",
+      "check": "Ghi nốt đang ngân và chỗ tự nhiên muốn thở.",
+      "undo": "Nếu không giữ nổi cao độ, dò trên Piano roll của nhạc cụ đơn rồi tắt tiếng dò."
+    },
+    {
+      "action": "Lưu A với nền ít chuyển. Trên bản sao riêng của pattern đệm, giữ nốt chung và dẫn một bè trong khác qua chữ nối ở B. Để lead và bass nguyên.",
+      "check": "Khi tắt bè vừa sửa, chỗ khác biệt biến mất.",
+      "undo": "A cũng đổi thì quay về bản lưu và tạo pattern riêng cho B."
+    }
+  ],
+  "checkpoint": "Nếu bè di chuyển mà tên hợp âm giữ nguyên, bạn sẽ mô tả sự đổi màu bằng gì?",
+  "compare": "Cân mức, phát từ trước điểm nối qua hết lời. Chấm nơi muốn nghỉ trước khi nhìn dấu. Chỉ giữ chuyển động nếu chỗ kết đáp ứng ý định và còn nghe được tiếng sau.",
+  "vary": "Đảo bài toán bằng cách rút một lần đổi hợp âm ở câu dày, tìm bè đủ để dẫn về cuối.",
+  "problems": [
+    {
+      "sign": "Chữ nối vẫn thành chỗ kết",
+      "test": "Tắt hợp âm, chỉ nghe bước bass qua chữ ấy.",
+      "remedy": "Nếu cảm giác kết vẫn còn, thử trì hoãn điểm đáp bass trên bản phụ rồi nghe liền hai câu."
+    },
+    {
+      "sign": "Màu mới chỉ nghe khi solo",
+      "test": "Bật lại từng lớp ở mức phối, tìm lúc mất chuyển động.",
+      "remedy": "Dời bè tranh cùng vùng hoặc bỏ một nốt lặp, tránh tăng cả khối."
+    }
+  ],
+  "hints": [
+    "Bạn lấy hơi ở đâu khi đọc?",
+    "Gõ vào bàn đúng lúc nền đổi rồi hát đè lên.",
+    "Chỉ giữ nốt cầu, bass và một bè di chuyển để tìm chỗ đứt."
+  ],
+  "assignment": "Đổi một câu khác từ cảm giác lơ lửng sang có hướng đi rõ. Giữ nguyên lời hoặc lead. Chứng minh vai trò một nốt chung và chọn nơi dừng hợp lý.",
+  "output": "Lưu hai nền và xuất cùng đoạn WAV từ trước nốt chung qua hết câu.",
+  "evidence": [
+    "Nốt cầu và vai trò với từng nền",
+    "Nơi muốn thở ở A và B cùng quyết định"
+  ],
+  "marker": "Mốc nghe · nền đổi dưới một tiếng còn ngân",
+  "media": "pair",
+  "required": [
+    "A",
+    "B"
+  ],
+  "limit": "Đổi nghĩa lời là cách diễn giải của bạn. Nốt đồ thị trùng nhau không chứng minh chữ còn rõ.",
+  "recheck": "Che Piano roll, đọc qua dấu nối hai lần rồi kiểm lại khi tắt bè dẫn.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe nốt cầu",
+      "levels": [
+        "Chỉ ghi tên hợp âm",
+        "Tìm ra cao độ",
+        "Mô tả được sức căng hai phía",
+        "Kiểm bằng cách rút bè ở câu mới"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ ý lời",
+      "levels": [
+        "Không có điểm kết dự kiến",
+        "Có điểm nghỉ nhưng chưa so",
+        "Bảo vệ dấu câu qua A và B",
+        "Biết lúc nên đặt dấu nhạc khác lời"
+      ]
+    }
+  ],
+  "recall": "Tạo hai nền từ một câu có khoảng thở ở giữa. Giữ một cao độ qua chỗ đổi rồi kiểm có nghe nhầm thành kết bài không.",
+  "week": "Lấy câu nhiều chuyển động khác và giản lược nền. Giữ một dấu màu qua nốt cầu, nêu điều đã mất khi giản lược.",
+  "onward": "Ở A08.04, giao chuyển động vừa tìm cho một lớp vốn giữ nhịp.",
+  "source": "Dùng lời, lead và nền của chính bạn. Ghi mã hai pattern và bản lưu.",
+  "review": "Phân biệt đổi hợp âm với đổi bè để người học tự chọn cách giữ mạch kể.",
+  "version": 91
+}

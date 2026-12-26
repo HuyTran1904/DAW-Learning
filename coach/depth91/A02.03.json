@@ -1,0 +1,117 @@
+{
+  "id": "A02.03",
+  "problem": "Bạn muốn nối hai giọng nghe xa nhau mà không chèn một chuỗi chuẩn bị dài. Chỉ một cao độ giữ nguyên có thể giúp tai nhận ra sự liên hệ đến đâu?",
+  "input": "Hai đoạn tự có, mỗi đoạn nghe rõ một tâm. Chọn một cao độ thực có thể đứng trong cả hai bối cảnh, không cần cả hợp âm chung.",
+  "alternative": "Nếu nhạc cụ không giữ dài, lặp nhẹ cùng phím qua ranh giới. Ghi rằng việc nhắc lại cũng tạo một dấu nhịp so với ngân liên tục.",
+  "minutes": [
+    5,
+    16,
+    15
+  ],
+  "prerequisites": [
+    {
+      "id": "A02.01",
+      "why": "Phân biệt âm chung và hợp âm chung.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A02.02",
+      "why": "Có bản chuyển trực tiếp để so.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "I01.07",
+      "why": "Nghe thay đổi chức năng dưới nốt giữ.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Hai âm chủ nằm sát nhau trên đàn có chắc là hai giọng gần về vật liệu không?",
+  "explain": "Khoảng cách giữa hai âm chủ và lượng nốt, hợp âm chung là hai cách nhìn khác nhau. Hai thang có chủ cách nửa cung có thể có nhiều nốt khác nhau. Kiểm chính chất liệu bạn dùng.",
+  "principles": [
+    "Một nốt chung có thể nối hai khối bằng việc giữ cao độ trong khi bass và bè khác đổi hướng. Nốt ấy có thể từ thành phần ổn định trở thành màu căng hoặc ngược lại. Gọi vai trước sau từ gốc tương ứng.",
+    "Một điểm cầu không tự tạo tâm mới. Cần có ngữ cảnh sau đủ mạnh để người nghe thôi dự đoán cách về cũ. Nếu nốt giữ nằm cao nhất quá lâu, nó còn có thể kéo sự chú ý khỏi đích."
+  ],
+  "example": "Một bè trên giữ âm chung qua đoạn chuyển nhưng tới câu mới lại lấn giọng. Thử chuyển nhiệm vụ giữ cho bè giữa ngay từ trước ranh giới. Nếu tai vẫn theo được âm cầu và giờ nhận ra đích mới, chọn bè giữa. So thêm bản chuyển thẳng để biết có cần nó không.",
+  "exception": "Đôi khi cú đổi bất ngờ chính là ý đồ và âm nối làm hai nơi nghe như chưa tách. Không cần giữ âm bằng mọi giá nếu đường nhịp đã đủ nhận diện.",
+  "steps": [
+    {
+      "action": "Trong Piano roll đối chiếu tập nốt thực ở hai phía. Đánh dấu một cao độ chung, vị trí quãng tám và vai trong từng khối. Ghi khác biệt giữa hai tâm ngoài số bán âm.",
+      "check": "Có một phím nghe cùng cao độ ở hai phía và giải thích được nó đổi vai ra sao.",
+      "undo": "Nếu chỉ trùng tên nốt ở hai quãng tám khác nhau, thử đưa về cùng vị trí trước khi gọi là giữ nguyên."
+    },
+    {
+      "action": "Trên bản B cho bè đã chọn giữ qua ranh giới. Giữ nguyên thời điểm đổi nền như bản chuyển trực tiếp. Nghe với bass trước khi trả lead.",
+      "check": "Nghe được một đường đứng yên và phần nền thay đổi quanh nó.",
+      "undo": "Nếu xuất hiện cú bật ở giữa, kiểm nốt lặp do chia pattern, đường lên âm hoặc hiệu ứng đổi cao độ."
+    },
+    {
+      "action": "Thử rút âm ngay khi đích đã đủ rõ. So với giữ tới hết câu rồi dừng sau câu xác nhận và ngân âm muốn về.",
+      "check": "Có mốc thôi cần cầu nối và xác định ai đang dẫn.",
+      "undo": "Nếu âm chung kéo về giọng cũ, cho nó rời trước điểm đáp hoặc thử đặt trong bè thấp hơn mà không chen bass."
+    }
+  ],
+  "checkpoint": "Một cao độ nằm trong cả hai thang có nhất thiết ổn định trên hai hợp âm thực đang phát không?",
+  "compare": "Cân mức, nghe chuyển thẳng rồi có nốt giữ. Giữ cùng thời gian vùng chuyển và kiểm hướng đi sau khi âm chung ngừng. Dừng khi nối đủ liền mà vẫn có đích.",
+  "vary": "Giữ hình gõ quen thay cho nốt ngân. Đánh giá điều thay đổi ở sự liên tục về cao độ và mạch nhịp.",
+  "problems": [
+    {
+      "sign": "Âm tưởng đứng yên lại trượt",
+      "test": "Nghe riêng bè và kiểm điều khiển cao độ hoặc mẫu bị kéo.",
+      "remedy": "Dùng tiếng ổn định trên bản thử, giữ một phím qua biên và đối chiếu cao độ thực."
+    },
+    {
+      "sign": "Tâm sau không đứng vững",
+      "test": "Bỏ âm giữ từ đầu câu sau rồi thử dừng ở cuối câu.",
+      "remedy": "Nếu rõ hơn, rút nơi nhả. Nếu vẫn mơ hồ, xem lại cách xác nhận đích thay vì kéo dài cầu."
+    },
+    {
+      "sign": "Không nghe âm nối trong bản đầy",
+      "test": "Tắt các bè trùng và so hai bản từ câu trước.",
+      "remedy": "Nếu cả hai đã liền nhờ nhịp, dùng cách đơn giản và ghi vai nốt chung chưa được xác nhận."
+    }
+  ],
+  "hints": [
+    "Bạn giữ nguyên phím, tên nốt hay chỉ giữ nhịp?",
+    "Nghe âm chung với từng bass riêng và thử dừng sau khi nó ngừng.",
+    "Đưa đúng một cao độ qua biên ở bè trong, thả sớm rồi kiểm điểm nghỉ mới."
+  ],
+  "assignment": "Dùng một cao độ nối hai vùng xa của bạn. Giải thích khoảng xa theo vật liệu, quan hệ của âm ở hai phía và so với chuyển trực tiếp. Chọn vị trí nhả để bảo vệ đích mới.",
+  "output": "Giữ bản thẳng và bản có cầu cùng dấu cao độ, âm vực và điểm rời trong project.",
+  "evidence": [
+    "Hai tâm, phần vật liệu khác và vai nốt giữ",
+    "Vị trí nhả, dấu xác nhận mới và kết quả so chuyển thẳng"
+  ],
+  "marker": "Mốc nghe · trước, trong và sau khi nốt chung ngừng",
+  "media": "optional",
+  "required": [],
+  "limit": "Nốt chung và thành phần cùng thang không tự chứng minh tai đã đổi tâm. Âm sắc và độ ngân có thể làm cầu nổi khác nhau.",
+  "recheck": "Đóng cửa sổ nốt, nghe lại khi có và không có lead rồi tìm âm nghỉ sau khi cầu rời.",
+  "criteria": [
+    {
+      "axis": 0,
+      "title": "Chỉ đúng âm cầu",
+      "levels": [
+        "Chỉ nhìn khoảng hai chủ",
+        "Tìm nốt chung",
+        "Kiểm cao độ thực và vai ở hai khối",
+        "Nhận ra âm bị đổi bởi cách phát hoặc tự động hóa"
+      ]
+    },
+    {
+      "axis": 1,
+      "title": "Nghe nơi nhả",
+      "levels": [
+        "Cho ngân suốt",
+        "Có thử rút",
+        "So đích sau khi nhả với chuyển thẳng",
+        "Đổi sang tín hiệu nhịp khi cao độ cản chuyển tâm"
+      ]
+    }
+  ],
+  "recall": "Dùng một âm chung do nhạc cụ ngắn nhắc lại. So với chuyển thẳng và thử bỏ lần nhắc cuối để kiểm sự xác nhận tâm mới.",
+  "week": "Qua hai giọng xa khác, đặt cạnh nhau cách giữ cao độ và cách giữ hình tiết tấu. Chọn khi nào nên rời âm và đối chiếu với ghép thẳng ở cùng mốc.",
+  "onward": "Nếu âm đứng yên kéo dài qua nhiều khối ở trầm, kiểm tác dụng của pedal point trong A02.04.",
+  "source": "Music Theory for the 21st-Century Classroom, Modulations Without Pivot Chords. Kiểm bằng từng cao độ trong hai miền tự viết.",
+  "review": "Phân biệt khoảng cách chủ, vật liệu chung và chức năng thực của nốt giữ.",
+  "version": 91
+}

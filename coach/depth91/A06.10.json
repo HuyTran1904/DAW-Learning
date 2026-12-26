@@ -1,0 +1,157 @@
+{
+  "id": "A06.10",
+  "objective": "So ba phương án cứu mix với bản gốc ở cả đoạn lỗi và đoạn sạch. Lưu bản cuối với chẩn đoán, cách mở lại và phần cần xin thêm nguồn.",
+  "problem": "Đề sửa mix yêu cầu trả lại độ rõ cho phần dẫn ở đoạn lớn nhưng giữ lực trống và màu của đoạn đầu. Bạn chỉ được sửa những gì nằm trong nguồn đang có.",
+  "input": "Sản phẩm thứ ba cấp 4. Chọn bản tự có gặp lỗi thực sự, có đoạn đang tốt, còn bản trước sửa và biết mình có đường rời hay chỉ stereo. Dành riêng thời gian chuẩn bị nguồn.",
+  "alternative": "Chỉ có WAV stereo vẫn thử được hai chiến lược trên tổng. Không có EQ động, thay bằng bộ nén phù hợp nếu có. Nếu không có xử lý theo tín hiệu, lưu nháp hai cách tay và ghi phần còn thiếu.",
+  "minutes": [
+    8,
+    27,
+    48
+  ],
+  "prerequisites": [
+    {
+      "id": "A06.01",
+      "why": "Phân biệt vấn đề nguồn với tương tác chung.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.04",
+      "why": "So thay đổi theo tín hiệu với lịch vẽ.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.05",
+      "why": "Kiểm vùng chia trước khi dùng đa dải.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "A06.09",
+      "why": "Loại khâu thừa.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Nếu chỉ có bản tổng và cú kick trùng chữ mất, đề nghị nào cần thêm đường rời mới có thể kiểm?",
+  "explain": "Cứu mix là bài toán có giới hạn. Tách dấu nghe, nguyên nhân nghi ngờ và phần có thể can thiệp. Sửa ít hơn có thể đáng giá hơn chữa hẳn một chữ mà làm yếu mọi cú trống.",
+  "principles": [
+    "Từ đường rời, thử sửa nốt, nguồn hoặc phân vai trước khi điều khiển cả nhóm. Với stereo, mọi thao tác chung có thể đổi cả phần muốn giữ. Bản chưa sửa là đối chứng có quyền thắng.",
+    "So ba phương án trên cùng hai vùng. Một hướng sửa nguồn nếu có hoặc can thiệp tối giản, một hướng điều khiển mức theo thời gian bằng tay, một hướng phản ứng theo tín hiệu. Bản cuối có thể chính là một ứng viên hoặc gốc."
+  ],
+  "example": "Nếu phần trầm phình khi giọng mất, thử tắt bass ở mốc đó khi có đường rời. Nếu lời vẫn chìm, giả thuyết ban đầu yếu đi. Khi chỉ có stereo, thử giảm cục bộ có bù và nghe đầu kick. Ghi đó là phép kiểm trên tổng, chưa xác định được thủ phạm.",
+  "exception": "Một bản có vỡ đã in qua chữ chính có thể không cứu sạch bằng EQ hay nén. Ghi yêu cầu xin lại nguồn trước khâu vỡ trong phiếu mô phỏng. Không thay đổi toàn bài để che một chỗ không thể phục hồi.",
+  "steps": [
+    {
+      "action": "Lập mã sản phẩm và bản sao, ghi yêu cầu nghe, mốc lỗi và mốc sạch. Nghe gốc ở stereo, mono và mức nhỏ. Đặt hai nguyên nhân có thể bác bằng phép thử riêng.",
+      "check": "Có dấu hiệu làm đổi quyết định và danh sách việc ngoài khả năng nguồn.",
+      "undo": "Nếu chưa tái hiện được lỗi, chọn bản có mốc rõ hoặc ghi cần đối chiếu thêm, không tự tạo kết luận."
+    },
+    {
+      "action": "Tạo A ưu tiên nguồn hoặc cách tối giản trên tổng. Tạo B từ gốc với thay đổi tay theo thời gian. C từ gốc với xử lý động phù hợp. Chỉ giữ thay đổi có mục đích, ghi lúc tác động và lúc hồi.",
+      "check": "Ba đường có cách kiểm soát khác nhau và cùng điểm so.",
+      "undo": "Nếu nhánh động không kích đúng lúc, kiểm nguồn kích, thử đơn giản hơn rồi ghi chi phí kể cả khi loại."
+    },
+    {
+      "action": "Cân độ lớn để so cả ba và gốc. Đảo thứ tự ở đoạn lỗi rồi kiểm đoạn sạch, phần đầu kick và độ nổi của lead khi gộp. Chọn bản hoặc trả gốc.",
+      "check": "Có lý do loại từng hướng theo cùng tiêu chí và một giới hạn chưa xử lý.",
+      "undo": "Nếu cần kết hợp, tạo phiên mới rồi kiểm lại đủ các mốc. Không coi tổng các lợi ích riêng là kết quả chắc chắn."
+    },
+    {
+      "action": "Xuất bản chốt toàn bài riêng và mở lại từ thư mục giao thử. Ghi vị trí phiên nguồn, các bản ứng viên và điều kiện cần thêm đường rời.",
+      "check": "Tìm lại được đúng bản cuối từ mã dù chọn A, B, C hay gốc.",
+      "undo": "Nếu chưa thể chấp nhận, ghi bản nghe thử và điều kiện dừng giao, không gắn nhãn đã duyệt."
+    }
+  ],
+  "checkpoint": "Nếu cách động chỉ tốt hơn ở đoạn lỗi nhưng làm mất lực ở mốc sạch, điều gì khiến bạn chấp nhận hoặc bác bỏ nó?",
+  "compare": "Nghe mỗi phương án từ trước mốc lỗi qua lúc hồi rồi chuyển cùng vị trí ở mốc sạch. So cả gốc ở mức gần nhau. Dừng khi có lựa chọn ít tổn thất nhất hoặc khi mọi sửa đổi đều vượt giới hạn.",
+  "vary": "Giả sử bên đặt bài cấm đổi màu lead. Kiểm lại thứ tự lựa chọn và dữ liệu phải xin thêm nếu chỉ có tổng.",
+  "problems": [
+    {
+      "sign": "Lead rõ khi solo mà vẫn bị che ở bản đủ",
+      "test": "So khi tắt một bè tranh nếu có, kiểm trong mono.",
+      "remedy": "Sửa quan hệ nguồn hoặc thu hẹp cửa thay đổi, trả lại tầng không có ích khi ghép."
+    },
+    {
+      "sign": "Cú lớn đỡ phình nhưng mọi nhấn đều mất",
+      "test": "So đầu cú ở đoạn sạch và quan sát lúc tác động.",
+      "remedy": "Thử giới hạn một mốc bằng tay hoặc trở về A. Không áp toàn bài chỉ vì một nốt."
+    },
+    {
+      "sign": "Bản cuối khác phiên đã chốt",
+      "test": "Mở riêng tệp và kiểm tuyến tổng, phiên cùng vùng xuất.",
+      "remedy": "Giữ bản đã nghe đúng, sửa quy trình xuất trên bản sao và kiểm lại đầy đủ."
+    }
+  ],
+  "hints": [
+    "Điều gì trên bản gốc tuyệt đối không được mất?",
+    "Với nguồn này bạn thật sự tắt riêng được gì?",
+    "So ba hướng ở đoạn vốn tốt trước khi nghe lại lỗi."
+  ],
+  "assignment": "Thiết kế ba phương án cứu một bản của bạn theo đề giữ lực, trả độ rõ và bảo vệ màu đầu bài. Giới hạn công cụ theo nguồn, so sửa đơn giản, chỉnh tay và xử lý động với gốc. Tự chọn bản cuối, ghi lý do bác hai hướng còn lại và điều kiện dừng giao.",
+  "output": "Nộp ba WAV A, B, C cùng vùng gồm mốc lỗi và mốc sạch. Lưu gốc và bản cuối toàn bài tại máy với mã sản phẩm cho A08.10. Ghi rõ bản cuối trùng ứng viên nào hoặc khác ở đâu.",
+  "evidence": [
+    "Mã, yêu cầu, loại nguồn và giới hạn",
+    "Hai giả thuyết, phép thử và kết quả",
+    "A tại nguồn hoặc tối giản, lý do",
+    "B theo thời gian và vị trí trả",
+    "C theo tín hiệu, điều kiện kích và hồi",
+    "Gốc và ba hướng tại mốc lỗi, mốc sạch, mono",
+    "Bản chốt, đánh đổi, nơi mở lại và điều cần xin thêm"
+  ],
+  "marker": "Mốc nghe · chỗ lead mất, đầu kick và phần đang tốt phải giữ",
+  "media": "triple",
+  "required": [
+    "A",
+    "B",
+    "C"
+  ],
+  "limit": "Ba tệp khác nhau chưa chứng minh ba cách xử lý. Bản tổng không cho phép khẳng định nguyên nhân từng kênh. Sản phẩm giao thử chưa có người đặt bài phê duyệt.",
+  "recheck": "Mở lại bản cuối không qua chuỗi cũ, nghe trọn đoạn đầu và đoạn lớn. So với gốc ở mốc tốt rồi kiểm lần hồi ngay sau lỗi.",
+  "criteria": [
+    {
+      "axis": 3,
+      "title": "Bác giả thuyết trong giới hạn nguồn",
+      "levels": [
+        "Chọn plugin trước khi nghe",
+        "Ghi một dấu",
+        "Hai giả thuyết có kiểm tra và nêu phần không tách được",
+        "Đổi loại nguồn, thay phép thử và cập nhật kết luận"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Ba phạm vi sửa",
+      "levels": [
+        "Ba phiên chỉ khác mức",
+        "Một can thiệp nghe được",
+        "Ba cơ chế khác nhau, có ghi vị trí và điều kiện hồi",
+        "Phát hiện cách động tác động sai và sửa có đối chứng"
+      ]
+    },
+    {
+      "axis": 2,
+      "title": "Giữ phần đang tốt",
+      "levels": [
+        "Chỉ nghe lỗi",
+        "So lực ở một cú",
+        "Dùng cùng tiêu chí ở hai vùng và mono, có quyền trả gốc",
+        "Đổi ràng buộc, bảo vệ hoặc thay cách chốt có lý do"
+      ]
+    },
+    {
+      "axis": 4,
+      "title": "Truy vết bản chốt",
+      "levels": [
+        "Không rõ đã xuất gì",
+        "Lưu một đường dẫn",
+        "Tìm lại bản cuối, gốc, ứng viên và việc cần xin thêm",
+        "Mở gói mới, nhận ra sai phiên hoặc điều kiện chưa nên giao"
+      ]
+    }
+  ],
+  "recall": "Đổi ưu tiên sang giữ nguyên màu phần dẫn. Dùng mốc lỗi khác, nộp ba hướng và ghi lại lựa chọn bản cuối cùng việc cần thêm nguồn.",
+  "week": "Nhận tình huống chỉ còn stereo ở một bài mới. So tối giản, tay và động trong giới hạn không đổi màu lead. Nộp ba hướng, lưu bản chốt và soạn ghi chú phần cần xin lại, không gửi đi.",
+  "onward": "A07.01 kiểm chính tệp chốt này trước khi cân nhắc mastering.",
+  "source": "Đề mô phỏng trên bản có lỗi của người học. Giữ toàn bộ phiên tại máy.",
+  "review": "Bản nguyên có thể thắng. Kiểm cả ba hướng và lý do giữ trước khi tự xác nhận sản phẩm đã sẵn sàng nghe thử.",
+  "version": 91
+}

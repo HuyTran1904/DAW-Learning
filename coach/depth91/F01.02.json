@@ -1,0 +1,101 @@
+{
+  "id": "F01.02",
+  "problem": "Bạn nhấn đầu ô nhưng cả nhịp chùng xuống. Tạo sức nặng ở một phách mà khoảng cách giữa các cú không đổi.",
+  "input": "Click đều 4/4 và hai ô đã đếm quen. Dùng một tay trên cùng bề mặt.",
+  "alternative": "Dùng âm tiết nói nhỏ hoặc một hàng tiếng trong Piano roll nếu không gõ tay được. Không cần MIDI controller.",
+  "minutes": [
+    3,
+    8,
+    8
+  ],
+  "prerequisites": [
+    {
+      "id": "F01.01",
+      "why": "Tách điểm chạm khỏi vận động tay.",
+      "kind": "Cần thao tác"
+    },
+    {
+      "id": "Z02.06",
+      "why": "Giữ phách một.",
+      "kind": "Cần thao tác"
+    }
+  ],
+  "predict": "Có thể làm phách một nổi hơn mà không hề đánh nó mạnh thêm không?",
+  "explain": "Có. Giảm sức nặng tương đối của các phách quanh nó cũng làm phách một nổi ra. Tăng tất cả cùng lúc không tạo chênh lệch nhấn.",
+  "principles": [
+    "Trọng âm là điểm được cảm nhận có sức nặng hơn xung quanh. Lực, màu và độ dài đều có thể góp phần. Bài này cố định thời gian, chỉ thử sự khác nhau về lực.",
+    "Thay chỗ nhấn không tự đổi đầu ô. Não có thể bám vào tiếng nổi nhất để đếm lại từ một. Dùng chân hoặc click giữ cách nhóm cũ khi tay đổi lực."
+  ],
+  "example": "Mỗi lần vung tay cao để nhấn, tay xuống muộn. Giữ phách đầu ở lực thường, gõ các phách khác nhẹ hơn. Nếu điểm tựa vẫn rõ mà khoảng cách không giãn, chọn cách giảm xung quanh.",
+  "exception": "Khi muốn cú đáp dẫn chuyển động, làm phách một mạnh nhất có thể kéo chú ý sai chỗ. Đặt nhấn ở điểm đáp rồi kiểm còn tìm được đầu ô.",
+  "steps": [
+    {
+      "action": "Trong FL bật metronome, giữ cùng tempo. Đếm hai ô, chạm đều rồi nghe một lượt chỉ có click.",
+      "check": "Nhận ra click tự nhấn đầu ô nếu có, tách nó khỏi tiếng tay.",
+      "undo": "Nếu lẫn, đổi bề mặt gõ nhẹ và đếm trước một ô."
+    },
+    {
+      "action": "Lặp hai ô với lực khác ở đầu mỗi ô. Lượt sau giữ lực cú đầu, giảm các cú khác. Thử đoạn ngắn tắt click rồi bật lại.",
+      "check": "Nghe được điểm tựa cả khi thiếu tiếng gõ của FL và không kéo dài khoảng trước nó.",
+      "undo": "Nếu cú trước bị rút, thu nhỏ cử động rồi giảm chênh lực. Trả click sau thử."
+    }
+  ],
+  "checkpoint": "Khi tay nhấn, chân có phải đợi thêm không? Nếu có, trở về lượt ngang lực, chỉ giảm một cú phụ rồi thử lại.",
+  "compare": "So cùng tốc độ trong hai ô. Tắt click ngắn để phát hiện trọng âm do chính metronome. Chốt khi xác định được điểm nhấn mà không dựa vào click.",
+  "vary": "Chuyển sức nặng sang chỗ đáp ở giữa ô, vẫn gọi đúng một khi trở lại.",
+  "problems": [
+    {
+      "sign": "Nhấn làm chậm",
+      "test": "Chú ý độ cao tay ở cú trước phách mạnh.",
+      "remedy": "Thử làm nhẹ các cú còn lại thay vì lấy đà cao rồi nghe lại chỗ nối."
+    },
+    {
+      "sign": "Không nghe nét nhấn",
+      "test": "So gõ tay với click đơn độc. Có thể click che tương phản hoặc tay đã gõ đều.",
+      "remedy": "Tập hai mức lực khác nhau ở âm lượng thấp, bỏ click một lượt. Kiểm nhịp trở lại trước khi tăng tương phản."
+    }
+  ],
+  "hints": [
+    "Cú chính có cần mạnh hơn hay các cú bên cạnh cần nhẹ hơn?",
+    "Nghe riêng click rồi tắt nó trong lượt gõ có nhấn.",
+    "Giữ lực của cú đầu, hạ lực các cú còn lại, để chân tiếp tục đều."
+  ],
+  "assignment": "Tạo hai lượt cùng mạch nhưng khác điểm tựa, một lượt hướng vào đầu ô và một lượt hướng vào đáp. Chọn cách nhấn phù hợp hơn với đoạn của bạn.",
+  "output": "Ghi vị trí nhấn, cách tạo tương phản và chỗ kiểm không chậm lại.",
+  "evidence": [
+    "Cách đổi lực giữa hai lượt và khoảng cách cần giữ"
+  ],
+  "marker": "Mốc nghe · chỗ nhấn và phách một kế tiếp",
+  "media": "none",
+  "required": [],
+  "limit": "Mô tả lực tay là tự khai. Không suy ra cường độ âm hay vị trí chính xác từ ghi chú.",
+  "recheck": "Tắt tiếng gõ của FL qua một ô và kiểm lại khi bật. Phân biệt nhấn tay với nhấn của click.",
+  "criteria": [
+    {
+      "axis": 1,
+      "title": "Nghe điểm tựa",
+      "levels": [
+        "Nhầm cú to với đầu ô",
+        "Nhận đầu ô nhờ click",
+        "Nhận điểm nhấn riêng và vẫn đếm đúng",
+        "Đổi vai nhấn mà giữ mạch trong đoạn khác"
+      ]
+    },
+    {
+      "axis": 0,
+      "title": "Điều khiển lực",
+      "levels": [
+        "Dừng trước cú mạnh",
+        "Thay lực một lần",
+        "Hai lượt khác nhấn không thêm phách",
+        "Tự sửa bằng làm nhẹ tiếng cạnh thay vì vung cao"
+      ]
+    }
+  ],
+  "recall": "Đổi bề mặt gõ, giữ lực cú chính và tìm cách tạo tương phản mới khi click không gợi nhấn.",
+  "week": "Trong một đoạn có lời lấy đà, thử đặt nhấn theo lời hoặc theo đầu ô. Tự chọn cách giữ rõ câu mà không kéo lệch bước chân.",
+  "onward": "Giữ điểm tựa đã chọn khi chia phách nhỏ hơn ở F01.03.",
+  "source": "Thực hành accent bằng gõ tay trên mạch đếm tự chọn.",
+  "review": "Click tự nhấn đầu có thể che tay ngang lực. Bỏ click ngắn rồi quyết định đổi cú chính hay giảm cú phụ.",
+  "version": 91
+}
