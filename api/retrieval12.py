@@ -148,7 +148,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 clear(a)
                 names_used=[r["title"]+" · "+r["locator"] for r in rows]
                 a.summary=" → ".join(names_used)
-                a.next_action=" ".join(r["title"]+" · "+r["section"]+". "+r["note"] for r in rows)
+                a.next_action=" ".join((r["section"] if r["title"] in r["section"] else r["title"]+" · "+r["section"])
+                                       +". "+r["note"] for r in rows)
                 if ids==["fl-newtone"]:
                     a.next_action=("Trong NewTone, bật Advanced Edit rồi nhấp đúp nốt ngân. "
                                    "Thử thay đổi nhẹ Pitch variation của riêng nốt này. "

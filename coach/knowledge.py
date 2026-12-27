@@ -590,6 +590,8 @@ def search(query: str,root: Path=DEFAULT,genre: str="", *, daw: str="") -> tuple
             "len cao", "xuong thap", "dich tong", "nua cung", "ban cung", "chuyen tong", "dich cao do",
         }:
             return False
+        if sid=="fl-ghost" and original.intersection({"trong that","snare","kick","drum","hat","sidechain"}) and not original.intersection({"piano roll","ghost channels","kenh khac","not mo"}):
+            return False
         # A Channel Rack mention alone does not imply that the learner wants silence.
         if sid=="fl-mute-channel" and not original.intersection({
             "mute","unmute","tat tieng","tat tam","tat kenh","bat tieng","bat lai","im tieng",

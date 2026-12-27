@@ -61,3 +61,7 @@ PASS kit13a SHA trong windows.json, 922 mục, đủ 350 bài. Cài riêng, 72/7
 ## 27/12/2026 · 13.0 · từ 7fe515c · lỗi Edge 783
 
 PASS full13b 3956/3956 Python 607.48s trước sửa Ghost. Edge đã qua 350 bài liên kết, thấy 1 ca trượt tại fl-main35. Tái hiện 4/4 cờ ở ghostRed, sửa yêu cầu hiện nốt kênh khác, ghostGreen 145 qua 23.65s. Edge ddb7c28b đang chạy, thay đổi Python sau ca 799, frontend nguyên hash. Cần chạy lại luồng liên quan, toàn bộ Python, gói mới và 3 ca dry. Phiếu chuyên gia và live thật chưa có. Bốn prompt ngoài Git.
+
+## 27/12/2026 · 13.0 · từ 821554a · kiểm ngoài bộ câu
+
+Tái hiện nhầm ghost kick và ghost snare thành Alt+V. Đã giới hạn ngữ cảnh, bỏ tên chương lặp ở hướng dẫn. ghostDrumCheck 93/93 qua 10.79s. Chạy lại Python cuối, luồng Coach liên quan, đóng gói lại và kiểm dry. Frontend giữ nguyên, thay đổi sau ca 823 của lượt Edge. Bốn prompt ngoài Git.

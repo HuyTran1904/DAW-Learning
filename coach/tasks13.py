@@ -2,7 +2,7 @@
 import re
 from .intent import fold
 
-GHOST = r"ghost(?: notes?| channels?)?|not mo|(?:not|notes?) (?:cua |tu )?(?:kenh|channel) (?:khac|kia)"
+GHOST = r"ghost channels?|ghost notes?(?= (?:trong|o|tai) piano roll)|piano roll.*ghost notes?|not mo|(?:not|notes?) (?:cua |tu )?(?:kenh|channel) (?:khac|kia)"
 DENIAL = re.compile(r"\b(?:khong|chua|khoan|tranh|dung (?:dung|doi|chinh)) "
                     r"(?:(?:muon|can|dung|dung den|chinh|doi|thu|them|hoi|su dung|lam|ban ve) )*"
                     r"(side ?chain|ducking|swing|eq|velocity|quantize|gain|nen|tempo|voicing)\b")

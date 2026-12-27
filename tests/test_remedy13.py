@@ -81,3 +81,10 @@ def test_ghost_notes_are_not_a_window_request(root:Path,monkeypatch,flags:str) -
         answer=coach(Question(question=text,guided=True,daw="FL Studio"),root=root)
         assert answer.sources[0].id.startswith(key+":")
         assert cue in answer.next_action and answer.verify
+
+
+@pytest.mark.parametrize("text",["Tạo ghost snare thế nào?","Ghost kick cho sidechain","Ghost notes cho trống thật là gì?"])
+def test_drum_ghost_is_not_a_display_command(root:Path,text:str) -> None:
+    answer=coach(Question(question=text,guided=True,daw="FL Studio"),root=root)
+    assert not any(s.id.startswith("fl-ghost:") for s in answer.sources)
+    assert "Alt+V" not in answer.next_action
