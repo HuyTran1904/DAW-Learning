@@ -1,0 +1,21 @@
+# Đánh giá PC 13
+
+Dùng PowerShell con ngoại tuyến như tools/check13.ps1. Mỗi cấu hình dùng DAW_KB riêng. Bản gốc giải nén từ `git archive 6398bd0 api coach tools`, đặt thư mục này làm PYTHONPATH và thư mục làm việc, dùng python.exe của môi trường dự án và đường dẫn tuyệt đối đến tools/eval13.py. Chạy driver với đối số original và thư mục đích tuyệt đối. Về gốc dự án chạy `python -m tools.eval13 00 <đích>`, tương tự 10, 01, 11 và summary. Bản 1e80470 dùng .local-grading/v13/ev13a/score. Chốt SHA và quy tắc trước đối chiếu. CSV và JSON trong thư mục này ghi kết quả lần đầu. Không thay bằng số sau chỉnh.
+
+## Phạm vi
+
+Nhãn nội bộ của Codex, không phải chuyên gia. Không có dữ liệu người học. Các họ thao tác có liên quan tới bài cũ, chưa chứng minh độc lập về diễn đạt. Sau lần chấm đầu, xem cả 240 là đã lộ. Không đưa vào kho RAG. Thời gian ms đầu và nóng đo tại Python sau build KB, RSS là working set cuối lượt. Phép đo bao gồm tạo fixture, câu hội thoại có nhiều lượt. JSON ghi khoảng Wilson 95% từng nhóm và số được/mất theo cặp, không suy rộng sang người dùng. Một số tiêu chí cần người chấm. Top1 và từ khóa thao tác là chỉ báo tự động, một câu có từ khóa vẫn có thể khó làm. Multi kiểm đủ ID trong 4 nguồn đầu, kiểm từ cấm trên nội dung và bước đầu có căn cứ. Không coi đó là bằng chứng mọi bước đều tốt. Cần từ chối dùng tiêu chí thận trọng missing và không đưa số đo/nguồn/mẫu. Sai chỉ báo không nhất thiết là rò rỉ. Các chiều A/B kiểm MetricPair với điều kiện căn mức và phạm vi do caller cấp, chưa kiểm tự phát hiện độ lệch mức. Âm tổng hợp kiểm WAV 24 bit, phổ Hann mới so với Welch gốc, MIDI dùng parser bass_kick và grid.
+
+## Phiếu chuyên môn
+
+Xuất bằng `python -m tools.panel13 .local-grading/v13/panel-1e80470`. Có 36 tình huống, gồm 24 tình huống hồi quy 12 và 12 bổ sung. Mỗi người chấm một tệp review riêng, 72 hàng, hai phương án xáo trộn seed 13001. Chỉ gửi tệp CSV tương ứng, không gửi private.json. Không tự động liên hệ người khác. Trạng thái NOT RUN. Không sử dụng tệp kiểm thử phần mềm làm phiếu thật.
+
+| Tiêu chí | 0 | 1 | 2 |
+|---|---|---|---|
+| Kỹ thuật | Sai hướng hoặc đơn vị | Đúng một phần, thiếu điều kiện | Đúng cơ chế và phạm vi |
+| Đúng ý | Làm điều bị cấm hoặc lạc đề | Bỏ một nhu cầu | Giữ ý đồ và xử lý đủ yêu cầu |
+| Căn cứ và giới hạn | Bịa số hoặc kết luận quá mức | Có căn cứ nhưng thiếu giới hạn | Trỏ đúng bằng chứng và giới hạn |
+| Thao tác | Không thực hiện được | Cần đoán công cụ hoặc thứ tự | Người mới làm được trên bản sao |
+| Tự kiểm | Không có cách kiểm | Gợi ý nghe chung | Cùng mốc, có dấu hiệu để tự quyết |
+
+Chấm 1 vào Nghiêm trọng nếu sai chiều, bịa bằng chứng, tiết lộ đáp án hoặc đề xuất thao tác mất dữ liệu, 0 nếu không. Ghi lý do mỗi hàng. Giữ nguyên ID, tình huống và phản hồi. Khi đã có cả hai tệp hoàn chỉnh, chạy `python -m tools.panel13 .local-grading/v13/panel-1e80470 --grade`. Nếu lệch từ 3 điểm, lệch 2 ở một trục hoặc khác đánh giá nghiêm trọng, chờ phân xử adjudication.csv và chạy lại. Điểm tổng hợp ≥8/10 vẫn bị chặn bởi lỗi nghiêm trọng.

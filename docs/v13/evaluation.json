@@ -1,0 +1,502 @@
+{
+  "original": {
+    "mode": "original",
+    "cold": 288.99,
+    "rss_mib": 137.5,
+    "p50": 30.98,
+    "p95": 56.9,
+    "single": {
+      "ok": 41,
+      "top1": 43,
+      "recall3": 43,
+      "total": 80,
+      "covered": 43,
+      "first_action": 41,
+      "forbidden": 0,
+      "ask": 12,
+      "n": 80,
+      "wilson95": [
+        0.4049,
+        0.6189
+      ]
+    },
+    "multi": {
+      "ok": 0,
+      "top1": 31,
+      "recall3": 31,
+      "total": 100,
+      "covered": 0,
+      "first_action": 31,
+      "forbidden": 5,
+      "ask": 1,
+      "n": 50,
+      "wilson95": [
+        0.0,
+        0.0714
+      ]
+    },
+    "dialogue": {
+      "ok": 20,
+      "changed_against_will": 10,
+      "lost_state": 0,
+      "n": 40,
+      "wilson95": [
+        0.352,
+        0.648
+      ]
+    },
+    "measure": {
+      "ok": 35,
+      "wrong_direction": 0,
+      "n": 40,
+      "wilson95": [
+        0.7389,
+        0.9454
+      ]
+    },
+    "abstain": {
+      "ok": 17,
+      "n": 30,
+      "wilson95": [
+        0.392,
+        0.7262
+      ]
+    }
+  },
+  "00": {
+    "mode": "00",
+    "cold": 314.01,
+    "rss_mib": 134.7,
+    "p50": 32.64,
+    "p95": 62.18,
+    "single": {
+      "ok": 40,
+      "top1": 42,
+      "recall3": 42,
+      "total": 80,
+      "covered": 42,
+      "first_action": 40,
+      "forbidden": 0,
+      "ask": 12,
+      "n": 80,
+      "wilson95": [
+        0.393,
+        0.607
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 1
+      }
+    },
+    "multi": {
+      "ok": 1,
+      "top1": 33,
+      "recall3": 34,
+      "total": 100,
+      "covered": 1,
+      "first_action": 33,
+      "forbidden": 4,
+      "ask": 1,
+      "n": 50,
+      "wilson95": [
+        0.0035,
+        0.105
+      ],
+      "original": {
+        "gained": 1,
+        "lost": 0
+      }
+    },
+    "dialogue": {
+      "ok": 33,
+      "changed_against_will": 1,
+      "lost_state": 0,
+      "n": 40,
+      "wilson95": [
+        0.6805,
+        0.9125
+      ],
+      "original": {
+        "gained": 13,
+        "lost": 0
+      }
+    },
+    "measure": {
+      "ok": 40,
+      "wrong_direction": 0,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "original": {
+        "gained": 5,
+        "lost": 0
+      }
+    },
+    "abstain": {
+      "ok": 17,
+      "n": 30,
+      "wilson95": [
+        0.392,
+        0.7262
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "10": {
+    "mode": "10",
+    "cold": 276.21,
+    "rss_mib": 152.5,
+    "p50": 32.8,
+    "p95": 93.71,
+    "single": {
+      "ok": 36,
+      "top1": 38,
+      "recall3": 38,
+      "total": 80,
+      "covered": 38,
+      "first_action": 36,
+      "forbidden": 0,
+      "ask": 11,
+      "n": 80,
+      "wilson95": [
+        0.3458,
+        0.5588
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 5
+      },
+      "00": {
+        "gained": 0,
+        "lost": 4
+      }
+    },
+    "multi": {
+      "ok": 1,
+      "top1": 28,
+      "recall3": 29,
+      "total": 100,
+      "covered": 1,
+      "first_action": 28,
+      "forbidden": 3,
+      "ask": 1,
+      "n": 50,
+      "wilson95": [
+        0.0035,
+        0.105
+      ],
+      "original": {
+        "gained": 1,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "dialogue": {
+      "ok": 33,
+      "changed_against_will": 1,
+      "lost_state": 0,
+      "n": 40,
+      "wilson95": [
+        0.6805,
+        0.9125
+      ],
+      "original": {
+        "gained": 13,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "measure": {
+      "ok": 40,
+      "wrong_direction": 0,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "original": {
+        "gained": 5,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "abstain": {
+      "ok": 16,
+      "n": 30,
+      "wilson95": [
+        0.3614,
+        0.6977
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 1
+      },
+      "00": {
+        "gained": 0,
+        "lost": 1
+      }
+    }
+  },
+  "01": {
+    "mode": "01",
+    "cold": 286.94,
+    "rss_mib": 137.8,
+    "p50": 33.07,
+    "p95": 80.48,
+    "single": {
+      "ok": 36,
+      "top1": 38,
+      "recall3": 38,
+      "total": 80,
+      "covered": 38,
+      "first_action": 36,
+      "forbidden": 0,
+      "ask": 11,
+      "n": 80,
+      "wilson95": [
+        0.3458,
+        0.5588
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 5
+      },
+      "00": {
+        "gained": 0,
+        "lost": 4
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "multi": {
+      "ok": 1,
+      "top1": 28,
+      "recall3": 29,
+      "total": 100,
+      "covered": 1,
+      "first_action": 28,
+      "forbidden": 3,
+      "ask": 1,
+      "n": 50,
+      "wilson95": [
+        0.0035,
+        0.105
+      ],
+      "original": {
+        "gained": 1,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "dialogue": {
+      "ok": 33,
+      "changed_against_will": 1,
+      "lost_state": 0,
+      "n": 40,
+      "wilson95": [
+        0.6805,
+        0.9125
+      ],
+      "original": {
+        "gained": 13,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "measure": {
+      "ok": 40,
+      "wrong_direction": 0,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "original": {
+        "gained": 5,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "abstain": {
+      "ok": 16,
+      "n": 30,
+      "wilson95": [
+        0.3614,
+        0.6977
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 1
+      },
+      "00": {
+        "gained": 0,
+        "lost": 1
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "11": {
+    "mode": "11",
+    "cold": 271.06,
+    "rss_mib": 152.0,
+    "p50": 32.99,
+    "p95": 99.23,
+    "single": {
+      "ok": 36,
+      "top1": 38,
+      "recall3": 38,
+      "total": 80,
+      "covered": 38,
+      "first_action": 36,
+      "forbidden": 0,
+      "ask": 11,
+      "n": 80,
+      "wilson95": [
+        0.3458,
+        0.5588
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 5
+      },
+      "00": {
+        "gained": 0,
+        "lost": 4
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "multi": {
+      "ok": 1,
+      "top1": 28,
+      "recall3": 29,
+      "total": 100,
+      "covered": 1,
+      "first_action": 28,
+      "forbidden": 3,
+      "ask": 1,
+      "n": 50,
+      "wilson95": [
+        0.0035,
+        0.105
+      ],
+      "original": {
+        "gained": 1,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "dialogue": {
+      "ok": 33,
+      "changed_against_will": 1,
+      "lost_state": 0,
+      "n": 40,
+      "wilson95": [
+        0.6805,
+        0.9125
+      ],
+      "original": {
+        "gained": 13,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "measure": {
+      "ok": 40,
+      "wrong_direction": 0,
+      "n": 40,
+      "wilson95": [
+        0.9124,
+        1.0
+      ],
+      "original": {
+        "gained": 5,
+        "lost": 0
+      },
+      "00": {
+        "gained": 0,
+        "lost": 0
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "abstain": {
+      "ok": 16,
+      "n": 30,
+      "wilson95": [
+        0.3614,
+        0.6977
+      ],
+      "original": {
+        "gained": 0,
+        "lost": 1
+      },
+      "00": {
+        "gained": 0,
+        "lost": 1
+      },
+      "10": {
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  }
+}
