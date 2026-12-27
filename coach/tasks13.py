@@ -27,7 +27,7 @@ def operations(text: str) -> tuple[str,...]:
         names.append("empty")
     if has("limiter|gioi han dinh") and has("peak|dinh|tran|ceil|master|limit") and not has("side ?chain|duck|comp"):
         names.append("limit")
-    if has("velocity|luc danh|luc go|luc nhan|(?:doi|chinh|tang|giam) luc (?:(?:tung|moi) )?(?:not|nhat|hi ?hats?|snare|kick|trong)") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam") and not has("fpc|pad|scale levels"):
+    if has("velocity|luc danh|luc go|luc nhan|(?:doi|chinh|tang|giam) luc (?:(?:tung|moi) )?(?:not|nhat|hi ?hats?|snare|kick|trong)") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam|ha|nang") and not has("fpc|pad|scale levels"):
         names.append("force")
     if has("mo|vao|hien|bat|goi") and has("piano roll") and not has(GHOST) and not has("dau not|luoi|onset|vi tri|timing|quantize|nhap|import") and not names:
         names.append("grid")

@@ -1837,3 +1837,7 @@ Phụ lục SHA-256 094ecb26ddbf42b4b2e84b381d48a60093392febaf31462af346f11c9af5
 ## 27/12/2026 · 13.2 · sau acfbe73
 
 teach14a 1054/1054. Edge dry4 kiểm H1–H6 qua app, 3 lượt tại máy và 3 phản hồi mô phỏng. LIVE BLOCKED, đã đọc sổ v14 với 0 quyền và 0 USD. Không kích hoạt ngân sách. Xem TEST-RESULTS và LIVE-GEMINI. Tiếp 13.3.
+
+## 27/12/2026 · 13.3 · sau ec8d2b3
+
+FTS 328/350, MiniLM 347/350 Top 3. Hai nhánh đều thêm 32 và mất 0 ở Top 3, mất Top 1 I03.03. Đã lưu đối chiếu 350 dòng. phr2 100/100 ×4, r14b 1083/1083, Edge 6/6. Chưa mở đề 300, chưa đủ bằng chứng bật Graph hay Agent. Tiếp 13.4.

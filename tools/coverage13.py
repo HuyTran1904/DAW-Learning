@@ -18,9 +18,10 @@ def evaluate(dense: Path|None) -> list[dict]:
         query=r["problems"][0]["sign"]+". "+r["predict"]
         query=re.sub(r"[ZFPIRA]\d\d\.\d\d","bài trước",query,flags=re.I)
         query=re.sub(re.escape(n["goal"]),"việc này",query,flags=re.I)
-        top=engine.rank(query,dense)
+        ranking=engine.rank(query,dense,limit=5)
+        top=ranking[:3]
         scoped=engine.rank(query,dense,uid[:3])
-        output.append(dict(scoped_hit=uid in scoped,scoped=" ".join(scoped),id=uid,skill=n["skill"],goal=n["goal"],has_record=True,
+        output.append(dict(rr5=1/(ranking.index(uid)+1) if uid in ranking else 0,scoped_hit=uid in scoped,scoped=" ".join(scoped),id=uid,skill=n["skill"],goal=n["goal"],has_record=True,
             practice=bool(n["action"] and n["check"]),local_source=n["source"],internal_review=True,
             external_review="NOT RUN",share=False,query=query,top3=" ".join(top),
             module_hit=any(x[:3]==uid[:3] for x in top),hit=uid in top,rank=top.index(uid)+1 if uid in top else 0,generation=key))
@@ -68,9 +69,11 @@ def main() -> int:
     parser=argparse.ArgumentParser()
     parser.add_argument("--dense",type=Path)
     parser.add_argument("--api",action="store_true",help="Compare HTTP results for all four feature flag pairs")
+    parser.add_argument("--output",type=Path,default=Path("docs/v13"))
     args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
     rows=evaluate(args.dense)
-    path=Path("docs/v13")/("coverage-dense.csv" if args.dense else "coverage-by-lesson.csv")
+    path=args.output/("coverage-dense.csv" if args.dense else "coverage-by-lesson.csv")
     with path.open("w",encoding="utf8",newline="") as f:
         w=csv.DictWriter(f,rows[0].keys(),lineterminator="\n")
         w.writeheader()

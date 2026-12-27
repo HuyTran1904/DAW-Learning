@@ -16,7 +16,9 @@ from pydantic import BaseModel,ConfigDict
 from . import graph12 as graph, hybrid, knowledge as kb
 from .intent import fold
 
-VERSION="course-13.2"
+from . import vocabulary14
+
+VERSION="course-14.0"
 DATA=graph.DATA.parent
 LOCK=RLock()
 FILES=("selfstudy","selflinks","selfmodules","lesson_guides","lesson_checks","lesson_resources")
@@ -176,6 +178,7 @@ def explicit_skills(text: str) -> tuple[str,...]:
 class Index:
     def __init__(self,raw: bytes):
         self.nodes=json.loads(raw)["nodes"]
+        self.labels={uid:vocabulary14.labels(node["goal"]) for uid,node in self.nodes.items()}
         self.db=sqlite3.connect(":memory:",check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE passages USING fts5(uid UNINDEXED,headline,body)")
         self.db.execute("CREATE VIRTUAL TABLE viet USING fts5(uid UNINDEXED,top,body,tokenize='unicode61 remove_diacritics 0')")
@@ -217,7 +220,7 @@ class Index:
             broad,focused=self.vectors[key]
             scores[uid]+=1.5*float(query[0]@broad+query[-1]@focused)
 
-    def rank(self,text: str,dense: Path|None=None,module: str="") -> list[str]:
+    def rank(self,text: str,dense: Path|None=None,module: str="", *, limit: int=3) -> list[str]:
         words=list(dict.fromkeys(terms(text)))[:50]
         if not words:
             return []
@@ -252,11 +255,18 @@ class Index:
                 uid=graph.ROUTES[task].lesson
                 if uid in self.nodes and uid.startswith(module):
                     scores[uid]=scores.get(uid,0)+2.
+            # Conceptual paraphrases should reinforce an operation, never override
+            # an explicitly requested control or a module restriction.
+            cues=vocabulary14.concepts(text)
+            if cues:
+                for uid,tags in self.labels.items():
+                    if uid.startswith(module) and tags & cues:
+                        scores[uid]=scores.get(uid,0)+.94
             if dense and len(scores)>1:
                 shortlist=sorted(scores,key=lambda uid:(-scores[uid],uid))[:SHORTLIST]
                 scores={uid:scores[uid] for uid in shortlist}
                 self.refine(text,hybrid.minilm(dense),scores)
-            return sorted(scores,key=lambda uid:(-scores[uid],uid))[:3]
+            return sorted(scores,key=lambda uid:(-scores[uid],uid))[:limit]
 
 
 @lru_cache(maxsize=2)

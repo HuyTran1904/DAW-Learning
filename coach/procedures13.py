@@ -202,6 +202,28 @@ def targets(text: str, expand: bool) -> list[str]:
     return ids if len(ids)<=4 else []
 
 
+def separate(text: str) -> tuple[list[str],int]:
+    """Resolve local editor scope before matching controls shared by several devices."""
+    parts=[p.strip(" ,") for p in re.split(
+        r"[.!?;]+\s*|\b(?:sau do|tiep theo|ke tiep|dong thoi)\b",fold(text)) if p.strip(" ,")]
+    if not 2<=len(parts)<=3 or pattern(
+        "khong (?:dung|muon|can|mo|chinh|sua)|tranh|dung dung|cam|dung chinh|giu nguyen").search(fold(text)):
+        return [],0
+    result=[]
+    missing=0
+    for part in parts:
+        group=targets(part,True)
+        if len(group)==1:
+            result.extend(group)
+        elif not group and pattern("cong cu|plugin|trinh sua|thiet bi").search(part):
+            missing+=1
+        else:
+            return [],0
+    if not result or len(set(result))!=len(result):
+        return [],0
+    return result,missing
+
+
 def linked(text: str, root: Path) -> tuple[list[str],str,tuple[str,...]]:
     """Resolve implicit companion controls only with a verified graph anchor."""
     from . import graph12 as g

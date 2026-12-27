@@ -156,6 +156,7 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             tasks=operations(request)
             names=g.topics(request,q.daw)
         key,anchors="",()
+        unresolved=0
         if os.getenv("DAW_GRAPH12")=="1" and not agent12.on():
             try:
                 ids,key,anchors=linked(request,root)
@@ -164,6 +165,11 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 return
         else:
             ids=targets(request,agent12.on())
+            if agent12.on() and not tasks and not omitted:
+                from coach.procedures13 import separate
+                scoped,unresolved=separate(request)
+                if scoped:
+                    ids=scoped
         current=[s.id.partition(":")[0] for s in a.sources]
         if not ids and len(current)==1 and not tasks and len(names)<=1 and current[0].startswith(("fl-style-","fl-write-")):
             # A verified exercise specific to the requested genre outranks a generic window route.
@@ -227,10 +233,16 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                         a.practice13=course13.practice(root,uid=g.ROUTES[names[0]].lesson)
                     except course13.ERR:
                         a.practice13=None
+                if unresolved:
+                    question="Bạn cần dùng công cụ nào cho phần còn lại?"
+                    a.missing_inputs=[question]
+                    a.next_action+=" "+question
+                    a.limitations.append("Chỉ có căn cứ cho phần đã hướng dẫn.")
                 if agent12.on():
                     a.trace12=[agent12.Step(goal="procedure",tool="refine",tasks=ids,ids=ids,
-                        result="matched",covered=len(rows),total=len(ids),next="finish",
-                        ms=round((time.perf_counter()-start)*1000),reason="covered")]
+                        result="partial" if unresolved else "matched",covered=len(rows),total=len(ids)+unresolved,
+                        next="ask" if unresolved else "finish",ms=round((time.perf_counter()-start)*1000),
+                        reason="partial" if unresolved else "covered")]
                 return
             except ERRORS:
                 clear(a)

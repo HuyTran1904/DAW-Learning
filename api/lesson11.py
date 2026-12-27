@@ -132,7 +132,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     a.cloud=Audit(request_id=q.cloud.id, revision=rev, reason="restricted")
     if re.search(r"\b(?:cham diem|bao nhieu diem|dang nghe mu|dap an|luot x|lua chon x|tong tien|billing|the tin dung|chay script)\b",fold(q.question)):
         return a
-    if (a.routing=="restricted" or private_text(q) or _blocked(q.question,q.genre) or _blocked(q.goal) or
+    if (a.routing=="restricted" or any(step.next=="ask" for step in a.trace12) or private_text(q) or _blocked(q.question,q.genre) or _blocked(q.goal) or
         a.scope=="missing" and a.missing_inputs and a.conversation or
         a.conversation and a.conversation.composition or
         re.search(r"\b(?:clap|abx|dap an|nghe mu|bi an|tieng x|doan x)\b",fold(q.question))):

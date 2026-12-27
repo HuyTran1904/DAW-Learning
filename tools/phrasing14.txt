@@ -1,0 +1,100 @@
+edit|mép phải|Rút ngắn nốt cuối ở Piano roll nhưng giữ chỗ vào.
+edit|sang phải|Kéo dài nốt guitar ở Piano roll thế nào?
+edit|sang trái|Giảm độ dài nốt hợp âm làm sao?
+edit|sang phải|Tăng độ dài nốt nhạc lên một chút.
+edit|sang trái|Em cần cắt ngắn nốt mà không xê dịch phách.
+edit|Ctrl+D|Lỡ Ctrl+A khi ở piano roll.
+edit|bỏ chọn|Trong Piano Roll lỡ Control A.
+edit|Ctrl+D|Piano roll đang chọn nhầm vì Ctrl A, bỏ chọn đi đâu?
+edit|Ctrl+D|Lo bam ctrl+a trong piano roll.
+edit|bỏ chọn|Ctrl + A xong hủy chọn bên Piano roll thế nào?
+velocity|cao hơn|Tăng velocity cho kick nhẹ một chút.
+velocity|thấp hơn|Em hạ velocity của snare thì kéo đâu?
+velocity|cao dần|Muốn hi-hat mạnh dần theo velocity.
+velocity|thấp hơn|Giảm lực gõ nốt nhưng giữ nguyên nhịp bài.
+velocity|cao hơn|Giúp em tăng lực đánh cho nốt trống thứ ba.
+velocity|thấp dần|Cách giảm dần velocity của các nốt cuối câu.
+velocity|cao hơn|Nâng velocity từng nốt ở hi-hat.
+velocity|thấp hơn|Giam velocity cua kick ra sao a?
+velocity|cao dần|Tang dan luc danh not trong.
+velocity|thấp hơn|Giảm lực nhấn nốt bass chỗ nào?
+midi|Enable|Đàn MIDI không phát ra tiếng.
+midi|Input|Chuột bên đàn ảo ra âm, phím đàn ngoài lại im.
+midi|MIDI activity|Em bấm phím đàn không kêu dù click vẫn có âm.
+midi|Enable|Ban phim midi khong keu ma chuot nghe duoc.
+midi|Input|Bấm phím ảo kêu, controller không ra tiếng.
+record|Notes|Sắp chơi, ghi nốt MIDI bằng gì?
+record|Record|Lưu nốt MIDI từ giờ thế nào?
+record|Play|Thu nốt vào pattern trong FL.
+record|Notes|Bắt đầu ghi MIDI thì chọn gì?
+record|Stop|Thu MIDI từ bây giờ để còn sửa lại.
+score-log|Dump score log|Nốt vừa đánh chưa bật ghi thì lấy lại ở đâu?
+score-log|Dump score log|Quên bấm record khi chơi MIDI.
+score-log|Dump score log|Em muốn lấy lại nốt sau khi đàn xong.
+score-log|Dump score log|Tìm các nốt MIDI trong score log ra sao?
+score-log|Dump score log|Bản đàn vừa chơi quên ghi, còn lấy được nốt chứ?
+zip|Save as|Lưu dự án chứa nốt vào ổ cứng.
+zip|Trial|Em đang dùng Trial, save project sau khi ghi MIDI được chứ?
+zip|FLP|Lưu project sau khi đánh đàn.
+zip|Save as|Muốn lưu nốt trong project mới thì sao?
+zip|Save as|Cách save dự án MIDI để mai làm tiếp.
+pattern|F4|Tạo pattern cho đoạn điệp khúc như nào?
+pattern|F4|Cách thêm một mẫu trống với pattern?
+pattern|F4|Chọn pattern mới ở FL.
+pattern|F4|Làm sao có empty pattern?
+pattern|F4|Cần tạo pattern trong Rack.
+pattern|Split by channel|Em muốn đưa hi hat sang pattern khác và giữ clap lại.
+pattern|Split by channel|Tách hi-hat khỏi clap trong FL như nào?
+pattern|Ctrl+X|Hi hat ở cùng kênh clap, chuyển riêng ra pattern thế nào?
+pattern|Ctrl+V|Tách hi-hat khỏi kick vào pattern mới.
+pattern|Split by channel|Tôi cần đổi riêng hi hat sang pattern thứ hai.
+sampler|mẫu|Hat kín nghe gắt mà không muốn EQ.
+sampler|mẫu|Hi-hat rát tai nhưng tránh EQ.
+sampler|mẫu|Hi hat sắc quá mà không dùng equalizer.
+sampler|A/B|Hi-hat chói, đừng dùng EQ nhé.
+sampler|mẫu|Hi hat choi nhung khong dung EQ.
+balance|gain|Hi-hat hơi nhỏ trong đoạn hát.
+balance|gain|Hat đóng chìm thì thử gì?
+balance|gain|Hi hat bị yếu khi snare vào.
+balance|gain|Hi hat quá bé, cách nào kiểm tra?
+balance|gain|Hi-hat bé quá khi vào verse.
+piano|F7|Vào piano roll từ Channel Rack bằng gì?
+piano|F7|Muốn mở cửa sổ Piano roll.
+piano|F7|Cho em hiện piano roll.
+piano|F7|Gọi Piano roll của đàn piano ra sao?
+piano|F7|Mo piano roll nhanh trong FL.
+mute-channel|Mute|Muốn mute một kênh để so.
+mute-channel|Mute|Cách tắt tiếng kênh bass tạm thời?
+mute-channel|Mute|Tắt tạm channel trống.
+mute-channel|Mute|Cần mute channel lúc so bản thu.
+mute-channel|Mute|Em muốn thử mute kênh guitar.
+limiter|CEIL|Chặn peak bằng Limiter trên Master.
+limiter|CEIL|Đặt trần ở Fruity Limiter.
+limiter|CEIL|Limiter trên master làm việc thế nào?
+limiter|CEIL|Tìm CEIL trong Limiter.
+limiter|CEIL|Cách dùng Limiter giới hạn đỉnh?
+record-track|micro|Thu micro vào FL Studio.
+record-track|micro|Em cần ghi âm vocal.
+record-track|micro|Record giọng nam ra sao?
+record-track|micro|Thu lại giọng hát vào Playlist.
+record-track|micro|Muốn thu vocal trong phòng ngủ.
+room-delay|DELAY|Reverb cho giọng nữ.
+room-delay|DELAY|Cho em học pre-delay trên vocal.
+room-delay|DELAY|Muốn giọng hát có vang tự nhiên.
+room-delay|DELAY|Dùng Reeverb trên vocal ballad như thế nào?
+room-delay|DELAY|Reverb cho vocal trap nên nghe gì?
+peq2|hạ nhẹ|EQ cho hat hi-hat chói.
+peq2|hạ nhẹ|Equalizer làm dịu hi hat thế nào?
+peq2|hạ nhẹ|Đầu snare gắt, dùng EQ nào?
+peq2|hạ nhẹ|EQ2 xử lý tiếng quá chói ra sao?
+peq2|hạ nhẹ|Hi-hat bị harsh chỉnh EQ đi đâu?
+newtone|Pitch variation|NewTone có chỉnh biến thiên cao độ được chứ?
+newtone|Pitch variation|Điều khiển pitch variation trong NewTone làm gì?
+newtone|Pitch variation|Tìm chỗ chỉnh dao động trong NewTone.
+newtone|Pitch variation|Dùng NewTone đổi đường cao độ ra sao?
+newtone|Pitch variation|Muốn chỉnh cao độ bên trong chữ ở NewTone.
+tune-vowel|Formant|Dùng NewTone thử màu nguyên âm khác.
+tune-vowel|Formant|Formant trong NewTone chỉnh thế nào?
+tune-vowel|Formant|Muốn đổi cộng hưởng trong NewTone.
+tune-vowel|Formant|Đang mở NewTone, tìm nút Formant.
+tune-vowel|Formant|Chỉ em chỉnh formant của một nốt ở NewTone.

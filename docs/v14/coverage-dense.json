@@ -1,0 +1,30 @@
+{
+  "generation": "1aa752d3b6215f964f9f3a899f9802046229e247098344a0de5d1ee59461117a",
+  "dense": true,
+  "flags": {
+    "00": {
+      "count": 350,
+      "hit": 0,
+      "different": [],
+      "seconds": 0.64
+    },
+    "01": {
+      "count": 350,
+      "hit": 0,
+      "different": [],
+      "seconds": 0.55
+    },
+    "10": {
+      "count": 350,
+      "hit": 347,
+      "different": [],
+      "seconds": 24.89
+    },
+    "11": {
+      "count": 350,
+      "hit": 347,
+      "different": [],
+      "seconds": 25.91
+    }
+  }
+}

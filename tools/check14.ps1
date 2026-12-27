@@ -1,7 +1,7 @@
 param(
  [ValidateSet("baseline","stage","list","matrix","final","pc","python")] [string]$Suite="stage",
  [ValidateSet("00","01","10","11")] [string]$Flags="00",
- [string[]]$Cases=@("actions13.spec","course13.spec","memory13.spec","journey13.spec"),
+ [string[]]$Cases=@("actions13.spec","course13.spec","memory13.spec","journey13.spec","windows14.spec"),
  [guid]$RunId=[guid]::NewGuid()
 )
 $ErrorActionPreference="Stop"

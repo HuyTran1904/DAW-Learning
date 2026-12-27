@@ -38,12 +38,12 @@ RECOVER=Guide("score-log","Tìm lại nốt vừa đàn khi chưa bật ghi",
     "Chỉ lấy lại được sự kiện nốt FL đã nhận từ bộ điều khiển hoặc bàn phím gõ nốt và còn trong bộ đệm. Giọng thu qua micro không nằm trong bộ đệm này.",
     "Xem Piano roll đúng kênh trong Pattern vừa chọn, kiểm tra đầu và cuối câu rồi nghe lại trước khi cắt phần thừa.", "recover")
 SAVE=Guide("zip","Giữ project để chỉnh tiếp",
-    "Kiểm các nốt trong Piano roll đúng kênh và Pattern. Dùng File → Save as, đặt tên mới và chọn FL Studio project (.FLP).",
+    "Kiểm các nốt trong Piano roll đúng kênh và Pattern. Dùng File → Save as, đặt tên mới và chọn FL Studio project (.FLP). Nếu dùng Trial, xuất thêm WAV trước khi đóng.",
     "FLP lưu bố cục và nốt, mẫu âm bên ngoài vẫn cần có trên máy. Bản Trial thông thường cho lưu nhưng chưa mở lại được project đã lưu nếu chưa mở khóa.",
-    "Kiểm tên và thư mục tệp. Nếu dùng Trial, xuất thêm WAV trước khi đóng. Với bản đã mở khóa, mở bản sao và nghe lại đúng Pattern.")
+    "Kiểm tên và thư mục tệp. Với bản đã mở khóa, mở bản sao và nghe lại đúng Pattern.")
 SEPARATE=Guide("pattern","Giữ Clap, tách riêng phần hi-hat",
-    "Làm trên bản sao project. Ghi lại vị trí đầu và tên Pattern. Nếu hai tiếng ở hai kênh riêng, dùng Patterns → Split by channel. Lệnh này tách mọi kênh đang có nốt.",
-    "Nếu cùng một kênh, chỉ chọn hàng nốt hi-hat trong Piano roll rồi Ctrl+X. Dùng F4 lấy Pattern trống. Vào đúng kênh cũ và Ctrl+V. Căn lại vị trí theo bản gốc vì điểm dán phụ thuộc ô đang hiện.",
+    "Trên bản sao project, kiểm tra hai tiếng có chung kênh không. Nếu chung, trong Piano roll chọn riêng nốt hi-hat, Ctrl+X, lấy Pattern trống bằng F4 rồi Ctrl+V trên cùng kênh. Nếu khác kênh, dùng Patterns → Split by channel.",
+    "Khi dán, căn lại vị trí theo bản gốc vì điểm dán phụ thuộc ô đang hiện. Split by channel tách mọi kênh đang có nốt.",
     "Đặt các Pattern trong Playlist cùng mốc thay phần cũ. So vị trí, độ dài, velocity. Thử mute riêng hi-hat, Clap phải còn nguyên. Bật lại, kiểm không phát trùng với clip gốc.")
 TONE=Guide("sampler","Hi-hat sắc ở đầu hay đuôi tiếng?",
     "Tạo bản sao, giữ nguyên nốt. Thử A/B với một mẫu hi-hat mềm hơn ở cùng mức nghe. Nếu chỉ phần đuôi gây rát, quay lại mẫu cũ và thử rút đuôi trong Sampler.",
