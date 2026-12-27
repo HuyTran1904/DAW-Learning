@@ -41,3 +41,7 @@ PASS pytest tests/test_memory13.py 5/5 3.21s, hai hồ sơ, UTC 48h/7d, stale re
 ## 27/12/2026 · 12.6 · từ b8aeb6a · hành trình PC và tra cứu lại
 
 PASS lint typecheck build jourBuild2 (sửa TS18048), 54/54 pytest jourTests 7.98s kể cả 3 ca thu hồi và mất quyền. Edge jour1 lỗi nhấn khi lưu chưa xong, thêm kiểm enabled. jour2 3/3 qua 27.6s cờ 00, jourMatrix 4/4 mỗi cờ 10,01,11 (37.8/35.6/38.2s có memory13). Xem ảnh voices-pair. 49h giả lập ở đồng hồ trình duyệt, mốc ghi kiểm riêng Python, không suy ra tiến bộ thực. Cập nhật FTS có dấu, giữ đường không dấu. tools.coverage13 coverNext 289/350 Top3 FTS và 295 MiniLM, theo module 306/309, biết trước module 340/340. FAIL toàn kho. Chưa bật. Tiếp 13.0 chạy toàn bộ, gói thử, biên nhận. Bốn prompt ngoài Git.
+
+## 27/12/2026 · 13.0 · sau 1b9e1cb · mở thêm 16 họ kiểm nội bộ
+
+Lần đầu tools.transfer13 đạt 8/16 mặc định, 5/16 khi bật cờ. Sửa định tuyến nhập MIDI, bài riêng theo phong cách và lời. Tái hiện trượt 79.m19 do mất ý thứ hai, sửa giữ các ý cũ. pytest transfer4 74/74 17.20s gồm fingerprint ban đầu. transfer5 sau sửa 16/16 mỗi cờ. Đã mở tất cả, không tuyên bố độc lập. Đang chạy tools/check13.ps1 final 00 ddb7c28b trên Windows, phiên Python khởi động trước thay đổi này, cần chạy lại. Tiếp đóng gói và kiểm 4 cấu hình. Bốn prompt người dùng ngoài Git.

@@ -128,7 +128,11 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         from coach.procedures13 import targets,rows_for
         ids=targets(q.question,agent12.on())
         current=[s.id.partition(":")[0] for s in a.sources]
-        preserve_multi=len(ids)==1 and len(names)>1 and any(g.ROUTES[n].sid==ids[0] for n in names)
+        if not ids and len(current)==1 and not tasks and len(names)<=1 and current[0].startswith(("fl-style-","fl-write-")):
+            # A verified exercise specific to the requested genre outranks a generic window route.
+            ids=current
+        preserve_multi=len(ids)==1 and len(names)>1 and (ids[0].startswith(("fl-write-","fl-style-")) or
+            any(g.ROUTES[n].sid==ids[0] for n in names))
         if ids and not preserve_multi and (not tasks or len(ids)>1 and all(g.ROUTES[n].sid in ids for n in tasks)):
             if ids==current and not names and len(ids)==1 and not agent12.on():
                 return
@@ -153,6 +157,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 if not plan(q.question,(),q.daw).permitted(" ".join([a.summary,a.next_action,a.verify,a.explanation])):
                     clear(a)
                     return
+                if any(r.get("evidence")=="creative-option" for r in rows):
+                    a.limitations=["Đây là một phương án sáng tác. Giữ lựa chọn khác nếu phù hợp câu nhạc. Chưa nghe bản thu."]
                 a.missing_inputs=[]
                 a.sources=[source(r) for r in rows]
                 a.scope="knowledge"

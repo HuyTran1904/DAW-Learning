@@ -27,7 +27,7 @@ def operations(text: str) -> tuple[str,...]:
         names.append("limit")
     if has("velocity|luc danh|luc go|luc nhan") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam") and not has("fpc|pad|scale levels"):
         names.append("force")
-    if has("mo|vao|hien|bat|goi") and has("piano roll") and not has("dau not|luoi|onset|vi tri|timing|not mo|ghost|quantize") and not names:
+    if has("mo|vao|hien|bat|goi") and has("piano roll") and not has("dau not|luoi|onset|vi tri|timing|not mo|ghost|quantize|nhap|import") and not names:
         names.append("grid")
     if has("mute|tat tieng|tat tam") and has("kenh|channel") and not has("insert|mixer|clip|playlist"):
         names.append("mute")

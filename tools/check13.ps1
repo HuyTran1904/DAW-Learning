@@ -14,6 +14,7 @@ $env:DAW_DISABLE_LOCAL_MODEL="1"
 $env:DAW_RETRIEVAL="fts"
 $env:DAW_GRAPH12=$Flags.Substring(0,1)
 $env:DAW_AGENT12=$Flags.Substring(1,1)
+$env:DAW_LESSON13="0"
 $env:DAW_OPEN_BROWSER="0"
 $env:OMP_NUM_THREADS="1"
 $env:OPENBLAS_NUM_THREADS="1"

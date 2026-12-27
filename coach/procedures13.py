@@ -38,6 +38,9 @@ DEVICES={
     "quantizer":{"quant-zone":"sensitivity|vung|pham vi","quant-tail":"duoi|ket thuc"},
 }
 NAMES={
+    "import":"(?:nhap|import) (?:tep |file |track |not )?(?:midi|mid)",
+    "step-burn":"burn (?:selected channels|to pattern)|(?:lap|loop).*buoc that",
+    "vocode":"(?:fruity )?vocoder",
     "formula":"formula controller|dieu khien bang cong thuc","surface":"control surface",
     "stamp":"chord stamp|dong hop am","articulate":"articulator|articulate",
     "chopper":"chopper|(?:cat|xat|chia).*not dai.*(?:nhat|doan|not ngan)",
@@ -110,6 +113,15 @@ def targets(text: str, expand: bool) -> list[str]:
     linked=bool(re.search(r"\b(so|voi|ca hai|con|truoc khi|roi|va|sau do|tiep theo|dong thoi)\b",text))
     if re.search(r"\b(dap an|danh gia|cham diem|tai sao|vi sao|khong muon|dung chinh|tranh dung|khong dung)\b",text):
         return []
+    # A style is useful only together with the musical element being practised.
+    # Never substitute a creative suggestion for an explicit device operation.
+    creative={
+        "write-word-image":("loi|ca tu","hinh anh|giac quan|truu tuong"),
+        "write-song-cut":("loi|verse|ca tu","cat bot|bo bot|thua|lap y|bien tap"),
+        "write-verse-gap":("dem|nhac cu|be phu","chen|lan loi|chua cho|khoang trong"),
+        "style-techno":("techno","lap|pluck|moc kep|bass|nhan"),
+        "style-kpop-cut":("k ?pop","lead|stutter|lap tieng"),
+    }
     special=set()
     for device,commands in DEVICES.items():
         if not pattern(device).search(text):
@@ -125,6 +137,11 @@ def targets(text: str, expand: bool) -> list[str]:
             if name in OTHER and len(snippets)==1 and not candidates and not pattern("so|truoc khi").search(text):
                 continue
             candidates.append((m.start(),name))
+    if not candidates:
+        matches=[name for name,(topic,element) in creative.items()
+                 if pattern(topic).search(text) and pattern(element).search(text)]
+        if len(matches)==1:
+            return ["fl-"+matches[0]]
     ids=["fl-"+name for _,name in sorted(candidates)]
     if "fl-peq2" in ids and any(s in ids for s in ("fl-eq-width","fl-eq-slope","fl-solo-band")):
         ids.remove("fl-peq2")
@@ -156,7 +173,10 @@ def rows_for(ids: list[str],root: Path) -> tuple[str,list[dict]]:
         if not row.get("daw") and not (row["id"].startswith("fl-") and row.get("publisher")=="Image-Line"
                 and row["url"].startswith("https://www.image-line.com/fl-studio-learning/")):
             return False
-        if not safe_note(row) and not (
+        creative=(row.get("publisher")=="Splice" and row.get("evidence")=="creative-option"
+                  and row.get("rights_reference")==row["url"] and row["url"].startswith("https://splice.com/blog/")
+                  and "tự biên soạn" in row["review"])
+        if not safe_note(row) and not creative and not (
             row.get("explanation_author")=="DAW Learning · Codex"
             and row.get("exercise_rights",{}).get("basis")=="original exercise"
             and row.get("publisher")=="Image-Line"):

@@ -42,3 +42,14 @@ def test_no_actions_on_denial() -> None:
 def test_insufficient_basis(phrase: str,root: Path) -> None:
     a=coach(Question(question=phrase,guided=True,daw="FL Studio"),root=root)
     assert a.scope=="missing" and not a.sources
+
+
+@pytest.mark.parametrize("flags",["00","01","10","11"])
+def test_import_before_window_and_genre_before_grid(root:Path,monkeypatch,flags:str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    for question,key in [("Import MIDI vào Piano roll giữ track nào?","fl-import"),
+                         ("K-pop muốn cắt lead thành nhát nhỏ","fl-style-kpop-cut")]:
+        a=coach(Question(question=question,guided=True,daw="FL Studio"),root=root)
+        assert a.sources and a.sources[0].id.startswith(key+":")
+        assert a.limitations and a.verify and a.next_action
