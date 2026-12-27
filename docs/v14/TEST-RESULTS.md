@@ -73,3 +73,35 @@ python14a 4870/4870, exit 0, 715,57 s, cảnh báo Altair và Starlette. Bắt �
 e80558c6-e591-471a-9547-2d1cd7832adc, check14.ps1 -Suite final exit 0. 4884 pytest, 257 Vitest, 962 Edge và 23/23 ×4. 614 ảnh. dom14final 250/250 mỗi cờ với hành động hiển thị và không tràn ngang. Đối chiếu 200 tình huống không trạng thái bằng nguồn và hành động khớp 100% với API, 50 hội thoại kiểm riêng. kit14d 72/72, boots14final 4 lượt và start14 --test health 200, KB đúng. final-dry14 mô phỏng H1–H6 exit 0, quyền và chi phí 0.
 
 **Chưa chấp nhận lượt trên.** edge.err có AssertionError từ ProactorEventLoop._start_serving khi server._attach nhận kết nối sau khi bộ lắng nghe đã đóng. closeRed 2/2 lỗi trên cấu hình Uvicorn của preview và e2e. Đổi riêng loop của hai tiến trình HTTP cục bộ trên Windows sang SelectorEventLoop, không đổi hệ thống. 16 lượt đóng khi nhận mỗi launcher. closeGreen2 110/110 trong 13,74 s, closePC loop12, memory14 và windows14 8/8 trong 57 s, không còn traceback. Thêm chặn nếu Edge trả mã 0 nhưng có traceback trong stderr. Đóng lại gói vì mã máy chủ đã đổi.
+
+## 28/12/2026 · 14.0 · Ứng viên PC ngoại tuyến 97da8f8
+
+Xem [build.json](build.json) cho SHA đầy đủ, phiên bản KB, hash đầu vào, hash stdout đã lọc và kết quả. Thư mục gốc của các lượt bên dưới là `.local-grading/v14`. Windows, Python 3.11.9, Node 22.22.0, Edge 159.0.4402.78 headless, một worker, --disable-gpu. Dữ liệu thử tách riêng. FTS, không gọi model. Mặc định 00. Không nhập khóa hoặc thay đổi cài đặt chủ máy.
+
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\check14.ps1 -Suite final` kết thúc mã 0 tại `fbf54635-91ac-454c-a462-b386f4d2d765`. Mỗi bước có .out, .err và dòng trong status.jsonl.
+
+|Bước|Exit|Kết quả|Giây theo runner|
+|---|---:|---|---:|
+|list|0|962 ca, 114 tệp|3,388|
+|python|0|4.886/4.886, gồm 108/108 bắt buộc. Hai cảnh báo Starlette và Altair|781,962|
+|lint, typecheck|0 mỗi lệnh|Đạt|8,374 và 9,419|
+|unit|0|257/257, 29 tệp|43,402|
+|build|0|index.html SHA-256 dd3698bd028bd690641a0863da4ce0dd226039c90ad31dfe7b0ab36cec565f0a|14,244|
+|edge, ids|0 mỗi lệnh|962/962, khớp từng ID, 614 ảnh|6.981,881 và 0,231|
+|edge-00 / 10 / 01 / 11|0 mỗi lệnh|Cùng 23/23 từng cờ, tách khỏi tổng trên|143,603 / 171,373 / 150,759 / 169,058|
+
+Không có failed, skipped, flaky, retry, gián đoạn hoặc ID thất lạc. Không thấy traceback hay ngoại lệ callback trong cả năm stderr. Còn cảnh báo màu đầu ra của Node khi có cả NO_COLOR và FORCE_COLOR. Kiểm ở 1366×768, 1536×864, 1920×1080. Trong windows14 mức 125% qua CSS. Riêng zoom-pc dùng hồ sơ Edge tạm ở 1920 với DPR 1 / 1,25 / 1,5 / 2, kiểm bề ngang tám trang.
+
+### Đối chiếu câu trả lời
+
+- `node tools/dom14.cjs` lượt dom14loop và dom13 cho đối chứng 74cd81c. Mỗi cờ của mỗi phiên bản, 250/250 có bước thấy được tại 1366×768, không tràn ngang hay lỗi console. Đã xem lại ảnh 33 với 11, câu tự kiểm tách khỏi trạng thái. Phần giải thích đôi khi nhắc lại ý trong bước đầu.
+- Có 200 câu tĩnh khớp danh sách nguồn và hành động API của chính phiên bản đó, đối chiếu confirmed14 và base14. Khi đọc log, phép so ban đầu truy cập nhầm trường ids của hội thoại. Nhóm này lưu tóm tắt trong action và không có ids. Đã tách 50 hội thoại và kiểm tempo từ phản hồi thực trên Edge theo đề đã khóa, gồm 15 giữ, 15 nghe thử, 15 hoàn tác, 5 chuyển chủ đề. Kiểm riêng 50 ca đo trong eval14. Không dùng điểm hiển thị để kết luận chất lượng.
+- loop-dry14, `python -m tools.live14 --report` và `python -m tools.live14 --dry-run`, exit 0. H1/H3/H6 xử lý trên máy, H2/H4/H5 qua transport mô phỏng. Quyền 0, không gọi thật, chi và giữ chỗ 0 USD. Gemini live BLOCKED. Hai chuyên gia, học viên 48 giờ và 7 ngày, FL Studio bằng tay và nghe bằng tai NOT RUN.
+
+### Gói cuối và phục hồi
+
+- `python release_windows.py --wheels .local-grading/v10-wheels --preview-wheels .local-grading/v2-wheels --output .local-grading/v14/kit14e`. Gói `kit14e/DAW-Learning-2-preview-win64.zip`, SHA-256 `77ea7234c8eb2c2b6d2b6433c94186d8c50bbae2e377d2ceb4cdf5f6ee00a9e1`, 907 tệp và 350 bài. Kiểm danh mục, pc14.json, file .sha256, mẫu bí mật đã biết và từng byte api, coach, frontend/dist với checkout. Không thấy tệp bị cấm. Kiểm theo mẫu không bao quát mọi dạng bí mật.
+- `install.cmd --no-pause` trong thư mục mới có tên Máy thử, exit 0. Xem kit14e/install.log và trial.log, 72/72 trong 29,12 giây, exit 0. Cảnh báo thiếu Tcl/Tk cho tiện ích cũ. `python -m tools.kit14 ".local-grading/v14/kit14e/Máy thử/DAW-Learning-2-preview-win64"` lượt kit14boot exit 0. Bốn lần khởi động HTTP, ghi và mở lại, nguồn Ghost channels, sao lưu, khôi phục vào thư viện khác, kiểm bản gốc giữ thay đổi sau sao lưu. launch14e với `start-v2.cmd --test` và cờ 11, health và /today 200, offline, chapter → graph → verify, F04.02. Đã đọc boot.json theo BOM UTF-16 của PowerShell khi tổng hợp báo cáo.
+- rollback14e/rollback.json, 15,75 giây, exit 0. Dùng api và coach từ git archive 74cd81c tạo sổ schema 1 có một lượt tập. Chạy môi trường đã cài kit14e để nâng lên 2 khi bật gợi ý. Sao chép bản before14 sang đường dẫn riêng. Mở bằng mã 13 và so toàn bộ sổ trước nâng. Kiểm hash sổ 14 giữ nguyên và đọc lại được gợi ý mới. SQLite integrity_check đạt trên cả hai. Không thay đổi thư viện cá nhân hay sổ cấp quyền.
+
+Chỉ bàn giao bản thử ngoại tuyến. Kết quả 239/240, I08.10, giới hạn Graph/Agent và lần đầu mở đề nội bộ vẫn giữ trong BASELINE, RETRIEVAL và EVAL. Không dùng các lần chạy lại để thay thế bằng chứng độc lập.

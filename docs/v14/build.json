@@ -1,0 +1,268 @@
+{
+  "version": "14.0-pc-offline",
+  "candidate": "97da8f8b9329febf9d6b5611f8671713378c5c9d",
+  "baseline": "74cd81caad2bc3558b75c091cded60edca4e21d2",
+  "run_id": "fbf54635-91ac-454c-a462-b386f4d2d765",
+  "checked": "2026-12-28",
+  "input_sha256": "7628e64dcc6ed1120c04f5e2e7f5d82fc017c2590880b1cebd4a094a7ee739e3",
+  "knowledge_index": "110306d96f7ea36941930167bb8d677c0a1cfd1d4a5900283701844e91ddd10a",
+  "profile": {
+    "retrieval": "fts",
+    "local_model": false,
+    "gemini": false,
+    "graph": false,
+    "agent": false,
+    "edge": "headless --disable-gpu",
+    "workers": 1
+  },
+  "python": {
+    "passed": 4886,
+    "warnings": 2
+  },
+  "vitest": {
+    "passed": 257
+  },
+  "pc": {
+    "status": "PASS",
+    "project": "msedge",
+    "workers": 1,
+    "files": 114,
+    "listed": 962,
+    "unique": 962,
+    "passed": 962,
+    "missing": [],
+    "unexpected": [],
+    "retries": 0,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "did not run": 0,
+    "interrupted": 0,
+    "log_sha256": "69d51b2630effa7c44c8ae0a86c9ab5d3c9cf9e57e6d7c370424e893c30d0a5a",
+    "images": 614
+  },
+  "steps": [
+    {
+      "step": "list",
+      "seconds": 3.388,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "784801f0252021e800d7cadeb235f80b7154fd0004075b96518fccfb97b9704f"
+    },
+    {
+      "step": "python",
+      "seconds": 781.962,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "e37e45b3008ff0c9c16af65afe3b2a047628bf116d23db29b1a584bdfbc68e15"
+    },
+    {
+      "step": "lint",
+      "seconds": 8.374,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "399ffefef45afc338fb2beb3f32be9b3e0508212fef8cd8fecc6533361fcd8c9"
+    },
+    {
+      "step": "typecheck",
+      "seconds": 9.419,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "7fb23131905aba0e66a161fb62f4689fc8d6e0dddb344b617e808958be2f4a0f"
+    },
+    {
+      "step": "unit",
+      "seconds": 43.402,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "9ac6dc03a9c63f1ef28a5bacd0f6f4de48860e972305dab5d5ec0467470321ec"
+    },
+    {
+      "step": "build",
+      "seconds": 14.244,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "62499b25e309c094ba4f24b905aa49cb3103608dcdb4a9ebe837fe177e057a6b"
+    },
+    {
+      "step": "edge",
+      "seconds": 6981.881,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "69d51b2630effa7c44c8ae0a86c9ab5d3c9cf9e57e6d7c370424e893c30d0a5a"
+    },
+    {
+      "step": "ids",
+      "seconds": 0.231,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "4b0a9201e933a432f4466a3e4989983f4847b67a0bce975f21d59cded2ddc9a5"
+    },
+    {
+      "step": "edge-00",
+      "seconds": 143.603,
+      "flags": "00",
+      "exit": 0,
+      "stdout_sha256": "9672f699a3578d52646642ec903532d42398087974a979d8d7bba821fa6abc6d",
+      "passed": 23
+    },
+    {
+      "step": "edge-10",
+      "seconds": 171.373,
+      "flags": "10",
+      "exit": 0,
+      "stdout_sha256": "e5b141fc49d7eecca475e69a4a22909b014b45acb0b5c93e7621f317c71e806b",
+      "passed": 23
+    },
+    {
+      "step": "edge-01",
+      "seconds": 150.759,
+      "flags": "01",
+      "exit": 0,
+      "stdout_sha256": "1184a98a862454ca1c1be8dfd616ae52b777f0e97e0421614aa7ee81700272da",
+      "passed": 23
+    },
+    {
+      "step": "edge-11",
+      "seconds": 169.058,
+      "flags": "11",
+      "exit": 0,
+      "stdout_sha256": "e3d524d9d281cfccf4688e4d2ac8a40c9ab663b579f4bf1c08a40e91e8d45cdc",
+      "passed": 23
+    }
+  ],
+  "dom_checks": {
+    "dom13": {
+      "00": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "10": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "01": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "11": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      }
+    },
+    "dom14loop": {
+      "00": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "10": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "01": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      },
+      "11": {
+        "visible": 250,
+        "overflow": 0,
+        "errors": 0,
+        "source_and_action_match": 200,
+        "tempo_check": {
+          "topic": 5,
+          "keep": 15,
+          "preview": 15,
+          "undo": 15
+        }
+      }
+    }
+  },
+  "package": {
+    "sha256": "77ea7234c8eb2c2b6d2b6433c94186d8c50bbae2e377d2ceb4cdf5f6ee00a9e1",
+    "index": "dd3698bd028bd690641a0863da4ce0dd226039c90ad31dfe7b0ab36cec565f0a",
+    "files": 907,
+    "lessons": 350,
+    "disallowed": 0,
+    "known_secret_patterns": 0,
+    "filename": "DAW-Learning-2-preview-win64.zip"
+  },
+  "install_tests": 72,
+  "recovery": {
+    "old": "74cd81caad2bc3558b75c091cded60edca4e21d2",
+    "kit": "kit14e",
+    "versions": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "attempts": 1,
+    "integrity": true,
+    "retained_both": true,
+    "seconds": 15.75
+  },
+  "external": {
+    "gemini_live": "BLOCKED",
+    "paid_calls": 0,
+    "usd": 0,
+    "independent_panel": "NOT RUN",
+    "learner_study": "NOT RUN",
+    "listening_by_ear": "NOT RUN"
+  }
+}
