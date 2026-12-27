@@ -2,7 +2,7 @@
 
 Mặc định học ngoại tuyến. Trong Studio → AI Coach, thử hỏi về xếp bè R&B, lực hi-hat hoặc điểm vào hook. Theo liên kết **Thử 4 ô**, chọn hồ sơ riêng, so A/B và tự dựng lại khi đã ẩn mẫu. Nếu muốn hẹn ôn, bật [sổ luyện tập](docs/v13/MEMORY.md) và chọn ghi từng lượt. Xuất sổ riêng khi chuyển máy.
 
-Xem [cài đặt](docs/v13/SETUP-WINDOWS.md), [kiến trúc](docs/v13/ARCHITECTURE.md), [kiểm thử](docs/v13/TEST-RESULTS.md), [đánh giá](docs/v13/EVAL.md), [Gemini](docs/v13/LIVE-GEMINI.md), [khôi phục](docs/v13/ROLLBACK.md), [tiến độ](docs/v13/PROGRESS.md) và [quyết định phát hành](docs/v13/RELEASE.md). Chưa bật các cờ thử nghiệm. Ba lần thử Gemini của bản 12 chỉ là bằng chứng lịch sử.
+Xem [cài đặt](docs/v13/SETUP-WINDOWS.md), [kiến trúc](docs/v13/ARCHITECTURE.md), [kiểm thử](docs/v13/TEST-RESULTS.md), [đánh giá](docs/v13/EVAL.md), [Gemini](docs/v13/LIVE-GEMINI.md), [khôi phục](docs/v13/ROLLBACK.md), [tiến độ](docs/v13/PROGRESS.md) và [quyết định phát hành](docs/v13/RELEASE.md). Chưa bật các cờ thử nghiệm. Đợt [Gemini 13](docs/v13/LIVE-GEMINI.md) đã dùng đủ 3/3 lượt và xác nhận giao diện nhận kết quả. Giữ riêng bằng chứng lịch sử của bản 12.
 
 **FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
 

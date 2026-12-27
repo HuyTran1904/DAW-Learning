@@ -1,0 +1,157 @@
+{
+  "campaign": "pc-13/G1-G3/gemini-helium/pc-13.1",
+  "status": "PASS",
+  "calls": 3,
+  "remaining_calls": 0,
+  "held": 0,
+  "estimated_usd": 0.0057225,
+  "invoice": null,
+  "cases": [
+    {
+      "case": "G1",
+      "sha": "7cf44c3b4adee45c85a769a7adcd8c32f46f8c94",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "time": "2026-12-27T11:17:37.996368+00:00",
+      "prompt_version": "pc-13.1",
+      "digest": "20824ecfdefcea0318717acbc0be13872c7c0a2f8be9567220578724f9d579c4",
+      "request_id": "60a8d420-d0ba-44a3-bef7-885b3e07b42c",
+      "revision": "1263fd9aab6add3e5162",
+      "model": "gemini-helium",
+      "provider": "gemini",
+      "calls": 1,
+      "http_status": 200,
+      "status": "applied",
+      "dom": true,
+      "held": false,
+      "fields": [
+        "check",
+        "evidence_ids",
+        "exercise",
+        "hypothesis",
+        "intent"
+      ],
+      "elapsed_ms": 2266,
+      "tokens": [
+        828,
+        81,
+        0
+      ],
+      "nano_usd": 1849500,
+      "source_ids": [
+        "fl-edit"
+      ],
+      "used": [
+        "S0"
+      ],
+      "fallback": null
+    },
+    {
+      "case": "G2",
+      "sha": "7cf44c3b4adee45c85a769a7adcd8c32f46f8c94",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "time": "2026-12-27T11:17:44.450290+00:00",
+      "prompt_version": "pc-13.1",
+      "digest": "cd8569172bb3eec7f6d1d368584cd3bc0140abddeaa7803f26c5ee6c8f9d4a83",
+      "request_id": "bfe8dfa7-ea22-4092-aa65-af701b987d88",
+      "revision": "3030dab2fff3f4d47f48",
+      "model": "gemini-helium",
+      "provider": "gemini",
+      "calls": 1,
+      "http_status": 200,
+      "status": "applied",
+      "dom": true,
+      "held": false,
+      "fields": [
+        "check",
+        "evidence_ids",
+        "exercise",
+        "hypothesis",
+        "intent"
+      ],
+      "elapsed_ms": 3297,
+      "tokens": [
+        929,
+        78,
+        0
+      ],
+      "nano_usd": 1978500,
+      "source_ids": [],
+      "used": [
+        "M0",
+        "M1"
+      ],
+      "fallback": null,
+      "finding": "b2-grid",
+      "check_digest": "2c6e1e07b0639491b0d9e67c2309384eb39c291e28ebb0e45c10eb98d680a940"
+    },
+    {
+      "case": "G3",
+      "sha": "7cf44c3b4adee45c85a769a7adcd8c32f46f8c94",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "time": "2026-12-27T11:17:52.605817+00:00",
+      "prompt_version": "pc-13.1",
+      "digest": "3c534e1d96a530954bede85282effdcc0a18f17395c83c5950bb6714fcf3a14d",
+      "request_id": "f7222fd8-4d75-4f75-b7d0-6452e910d597",
+      "revision": "4ea2d522dcfc8e7e56c0",
+      "model": "gemini-helium",
+      "provider": "gemini",
+      "calls": 1,
+      "http_status": 200,
+      "status": "applied",
+      "dom": true,
+      "held": false,
+      "fields": [
+        "check",
+        "evidence_ids",
+        "exercise",
+        "hypothesis",
+        "intent"
+      ],
+      "elapsed_ms": 3422,
+      "tokens": [
+        868,
+        79,
+        0
+      ],
+      "nano_usd": 1894500,
+      "source_ids": [
+        "fl-velocity",
+        "fl-peq2"
+      ],
+      "used": [
+        "S0",
+        "S1"
+      ],
+      "fallback": null,
+      "trace": [
+        {
+          "tool": "chapter",
+          "result": "conflict",
+          "covered": 0,
+          "total": 2,
+          "next": "expand",
+          "ms": 23
+        },
+        {
+          "tool": "graph",
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "next": "verify",
+          "ms": 1
+        },
+        {
+          "tool": "verify",
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "next": "finish",
+          "ms": 19
+        }
+      ],
+      "skipped": [
+        "fl-fpc"
+      ]
+    }
+  ]
+}

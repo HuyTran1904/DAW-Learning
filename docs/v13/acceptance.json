@@ -44,12 +44,23 @@
     "installed": 72
   },
   "gemini": {
-    "live": "BLOCKED",
-    "calls": 0,
-    "authorized": 0,
-    "estimated_usd": 0,
+    "live": "PASS",
+    "calls": 3,
+    "authorized": 3,
+    "estimated_usd": 0.0057225,
     "held": 0,
-    "dry": "dry-run.json"
+    "dry": "dry-run.json",
+    "remaining": 0,
+    "invoice": null,
+    "evidence": "live-results.json",
+    "sha": "7cf44c3b4adee45c85a769a7adcd8c32f46f8c94",
+    "applied_cases": [
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "input_tokens": 2625,
+    "output_tokens": 238
   },
   "experts": {
     "status": "NOT RUN",
