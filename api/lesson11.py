@@ -168,7 +168,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                 return a
             notes=[s for s in a.sources[:4] if not PRIVATE.search(s.note) and len(s.note)<=400]
         except ERRORS:
-            if a.graph_generation or a.trace12:
+            if a.graph_generation or a.trace12 or a.practice13:
                 clear(a)
             a.cloud.reason="unavailable"
             return a

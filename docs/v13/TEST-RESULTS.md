@@ -6,7 +6,7 @@ Thư mục kiểm độc lập nằm dưới .local-grading/v13. Đọc [tiến 
 |---|---|---|
 | 12.0.1 | 20/60 thành 60/60 và 9 followup, 8 Edge ở 4 cấu hình | PASS hồi quy, chưa tái hiện timeout gốc trong môi trường này |
 | 12.1 | 3 tình huống dry-run qua Edge và fingerprint 12 giữ nguyên | PASS transport mô phỏng, BLOCKED Gemini mới |
-| 12.2 | 350 liên kết, Top 3 FTS 289/350 và MiniLM 295/350 | FAIL ngưỡng 315 bài |
+| 12.2 | 350 liên kết, Top 3 FTS 296/350 và MiniLM 315/350 | FAIL từ khóa, PASS ngưỡng nội bộ với MiniLM |
 | 12.3 | kiểm can thiệp đổi chương, từ chối, giới hạn thời gian và hủy | PASS kỹ thuật, còn thiếu bằng chứng lợi ích ngoài bộ đã mở |
 | 12.4 | lần đầu 1e80470 FAIL, xem EVAL, kiểm bổ sung có 16 họ | NOT RUN giáo viên |
 | 12.5 | 5 kiểm thử sổ và phiên Edge đóng mở lại | PASS nội bộ |

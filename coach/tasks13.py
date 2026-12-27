@@ -5,13 +5,13 @@ from .intent import fold
 GHOST = r"ghost channels?|ghost notes?(?= (?:trong|o|tai) piano roll)|piano roll.*ghost notes?|not mo|(?:not|notes?) (?:cua |tu )?(?:kenh|channel) (?:khac|kia)"
 DENIAL = re.compile(r"\b(?:khong|chua|khoan|tranh|dung (?:dung|doi|chinh)) "
                     r"(?:(?:muon|can|dung|dung den|chinh|doi|thu|them|hoi|su dung|lam|ban ve) )*"
-                    r"(side ?chain|ducking|swing|eq|velocity|quantize|gain|nen|tempo|voicing)\b")
+                    r"(side ?chain|ducking|swing|eq|velocity|luc (?:danh|go|nhan|(?:tung |moi )?(?:not|nhat))|quantize|gain|nen|tempo|voicing)\b")
 PROHIBITED = {"sidechain":"duck","ducking":"duck","swing":"swing","velocity":"force",
               "quantize":"quant","eq":"eq","gain":"gain","nen":"comp","voicing":"voices"}
 
 
 def blocked(text: str) -> tuple[str,set[str]]:
-    keys={PROHIBITED.get(m[1].replace(" ",""),m[1]) for m in DENIAL.finditer(text)}
+    keys={"force" if m[1].startswith("luc ") else PROHIBITED.get(m[1].replace(" ",""),m[1]) for m in DENIAL.finditer(text)}
     return DENIAL.sub(" ",text),keys
 
 
@@ -26,7 +26,7 @@ def operations(text: str) -> tuple[str,...]:
         names.append("empty")
     if has("limiter|gioi han dinh") and has("peak|dinh|tran|ceil|master|limit") and not has("side ?chain|duck|comp"):
         names.append("limit")
-    if has("velocity|luc danh|luc go|luc nhan|(?:doi|tang|giam) luc (?:tung )?(?:hi ?hats?|snare|kick|trong)") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam") and not has("fpc|pad|scale levels"):
+    if has("velocity|luc danh|luc go|luc nhan|(?:doi|chinh|tang|giam) luc (?:(?:tung|moi) )?(?:not|nhat|hi ?hats?|snare|kick|trong)") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam") and not has("fpc|pad|scale levels"):
         names.append("force")
     if has("mo|vao|hien|bat|goi") and has("piano roll") and not has(GHOST) and not has("dau not|luoi|onset|vi tri|timing|quantize|nhap|import") and not names:
         names.append("grid")
@@ -36,7 +36,7 @@ def operations(text: str) -> tuple[str,...]:
         names.append("input")
     if has("thu (?:am |lai )?(?:giong|hat|vocal|mic|micro|loi)|ghi am|record") and has("giong|hat|vocal|mic|micro") and not has("ban thu|edison|midi|sau khi thu"):
         names.append("recording")
-    if has("reverb|reeverb|vang|pre ?delay") and has("vocal|giong|loi hat|r&b") and not has("l.cut|sep|width|thap|am tram|giam u|duc|low cut"):
+    if has(r"reverb|reeverb|vang(?! len\b)|pre ?delay") and has("vocal|giong|loi hat|r&b") and not has("l.cut|sep|width|thap|am tram|giam u|duc|low cut"):
         names.append("space")
     if has("lufs") and has("la gi|giai thich|nghia|hieu|khai niem") and not has("fabfilter|pro l|true peak"):
         names.append("lufs")

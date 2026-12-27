@@ -183,6 +183,12 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 a.scope="knowledge"
                 a.topic=kb.reference(ids[0],rows[0]["section"])
                 a.index_version=generation
+                if len(names)==1 and ids==[g.ROUTES[names[0]].sid] and os.getenv("DAW_GRAPH12")=="1":
+                    from coach import course13
+                    try:
+                        a.practice13=course13.practice(root,uid=g.ROUTES[names[0]].lesson)
+                    except course13.ERR:
+                        a.practice13=None
                 if agent12.on():
                     a.trace12=[agent12.Step(goal="procedure",tool="refine",tasks=ids,ids=ids,
                         result="matched",covered=len(rows),total=len(ids),next="finish",
@@ -280,13 +286,13 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             if not brief.complete(a.summary,a.next_action," ".join([a.verify,a.explanation,*a.limitations])):
                 clear(a)
                 return
-        if result.graph and not tasks and len(result.intents)==1:
+        if result.graph and len(result.intents)==1:
             from coach import course13
             try:
                 a.practice13=course13.practice(root,uid=guide.lesson)
             except course13.ERR:
                 a.practice13=None
-        if q.level=="deep" and enabled():
+        if q.level=="deep" and a.practice13:
             a.explanation+=" "+str(g.lessons()[guide.lesson]["exercise"])[:240]
     except ERRORS:
         clear(a)
@@ -294,7 +300,11 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
 
 def verify(root: Path, a: Advice) -> None:
     from .coaching import source
-    if not a.graph_generation and not a.trace12:
+    if a.practice13:
+        from coach import course13
+        if course13.practice(root,uid=a.practice13.id)!=a.practice13:
+            raise ValueError("practice changed")
+    if not a.graph_generation and not a.trace12 and not a.practice13:
         return
     ids=tuple(s.id.partition(":")[0] for s in a.sources)
     rows=g.checked(root,a.index_version,a.graph_generation,ids)

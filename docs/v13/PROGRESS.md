@@ -77,3 +77,7 @@ full13e 3966/3966 Python 693.97s. matched13 hai timeout cờ 11 ở thao tác b�
 ## 27/12/2026 · 12.5 · từ f7e99fe · ôn theo đúng ô và lịch
 
 Hai lỗi mới tái hiện ở reviewDrillRed 5 qua 2 trượt. So sánh với lưới MIDI rubric75. Sửa ưu tiên lịch khi xen kỹ năng, giữ mục tiêu tự chọn, chỉ xét lượt đo độc lập. Nhắc đúng số nhát mỗi phách và vị trí bè. PASS reviewDrillGreen 10/10 trong 7,34 giây, pytest tests/test_memory13.py tests/test_journey13.py. Không thay SQLite, phép đo hoặc bản dựng. Kiểm Edge pc-00-77b63422 đang chạy. Các tệp sửa về tìm bài và báo cáo độ phủ đang kiểm riêng. Bốn prompt ngoài Git.
+
+## 27/12/2026 · 12.2 và 12.3 · từ 183d5b5 · tra bài thực hành
+
+Tái hiện hai kiểm chỉ mục thiếu, sáu ca tìm thao tác ra sai bài. Đổi liên kết của 11 thao tác, tách dự đoán nghe khỏi yêu cầu làm, chặn bài bị thu hồi, giảm lượt đọc trùng. PASS coachCourse13 pytest 322/322 trong 44,34 giây, gồm hợp đồng cũ. tools.coverage13 --api trong coverAudit13c qua 350 câu từng cặp 00/01/10/11 cho từng bộ tìm, không lệch HTTP. Top 3 toàn kho FTS 296/350 (FAIL mã 1), MiniLM CPU 315/350 (PASS nội bộ mã 0). Đúng học phần 309 và 325, chọn trước đúng học phần 343 và 348. Từ khóa Top 1 giảm từ 245 thử nghiệm xuống 236 khi ưu tiên tác vụ quá rộng, sửa lên 243. Không đổi tập, chưa kiểm độc lập. Xem coverage-*.csv và .json. Edge pc-00-77b63422 đang ở depth91, bản dựng giữ nguyên. Cần chạy lại Coach theo cờ, Python, đánh giá, gói Windows. Bốn prompt ngoài Git.

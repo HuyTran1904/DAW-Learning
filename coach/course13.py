@@ -1,6 +1,8 @@
 """PC curriculum edges. No answer keys, student data or cloud field."""
 from __future__ import annotations
+from collections import Counter, defaultdict
 from functools import lru_cache
+import math
 import json
 import os
 from pathlib import Path
@@ -131,20 +133,89 @@ def accented(text: str) -> list[str]:
     return [t for t in re.findall(r"\w+",text.lower()) if t not in STOP]
 
 
+WINDOW=16
+SHORTLIST=20
+FIELDS=("goal","problem","listen","method","exercise","action","check")
+
+
+def proximity(postings: dict[str,dict[int,list[int]]], owners: list[str],
+              words: list[str], total: int) -> dict[str,float]:
+    """Reward distinct terms near one another within the same instructional step."""
+    pairs={tuple(sorted((left,right))) for i,left in enumerate(words)
+           for right in words[i+1:i+1+WINDOW] if left!=right}
+    scores: dict[str,float]=defaultdict(float)
+    for a,b in sorted(pairs):
+        left,right=postings.get(a,{}),postings.get(b,{})
+        count=Counter(owners[line] for line in left.keys() & right.keys()
+                      if any(abs(i-j)<=WINDOW for i in left[line] for j in right[line]))
+        weight=math.log((total+1)/(len(count)+.5))
+        for uid,n in count.items():
+            scores[uid]+=weight*(1+.5*math.log(n))
+    return scores
+
+
+def unit(scores: dict[str,float]) -> dict[str,float]:
+    peak=max(scores.values(),default=0)
+    return {uid:v/peak for uid,v in scores.items()} if peak else {}
+
+
+def explicit_skills(text: str) -> tuple[str,...]:
+    """A control mentioned in a listening prediction need not be the requested lesson."""
+    from .tasks13 import operations
+    words=fold(text).strip()
+    asks_how=re.search(r"\b(cach|o dau|huong dan|lam sao|the nao de|giup|nut nao|phim nao)\b",words)
+    direct=re.match(r"(?:em |minh |toi )?(?:muon |can )?(chinh|tang|giam|doi|mute|tat|keo|rut|tao|mo|thu|bat|nhan)\b",words)
+    if not asks_how and (not direct or re.search(r"\b(neu|tai sao|vi sao|hay la)\b|\bkhong\??$",words)):
+        return ()
+    tasks=operations(text)
+    if not tasks and re.search(r"\bquanti[sz]\w*\b",words):
+        return tuple(k for k in graph.topics(text,"FL Studio") if k in ("quant","zone"))
+    return tasks
+
+
 class Index:
     def __init__(self,raw: bytes):
         self.nodes=json.loads(raw)["nodes"]
         self.db=sqlite3.connect(":memory:",check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE passages USING fts5(uid UNINDEXED,headline,body)")
         self.db.execute("CREATE VIRTUAL TABLE viet USING fts5(uid UNINDEXED,top,body,tokenize='unicode61 remove_diacritics 0')")
-        self.labels=[]
+        self.owners: list[str]=[]
+        self.positions: dict[str,dict[int,list[int]]]={}
         for uid,n in self.nodes.items():
             top=" ".join(n[k] for k in ("skill","goal","listen","problem","method","exercise","action","check"))
-            self.labels.append(top)
+            for step in [*(n[k] for k in FIELDS),*n["content"]]:
+                line=len(self.owners)
+                self.owners.append(uid)
+                for offset,w in enumerate(accented(step)):
+                    self.positions.setdefault(w,{}).setdefault(line,[]).append(offset)
             body=" ".join(n["content"])
             self.db.execute("INSERT INTO viet VALUES(?,?,?)",(uid," ".join(accented(top))," ".join(accented(body))))
             self.db.execute("INSERT INTO passages VALUES(?,?,?)",(uid," ".join(terms(top))," ".join(terms(body))))
-        self.vectors: dict[str,np.ndarray]={}
+        self.vectors: dict[tuple[str,str],np.ndarray]={}
+
+    def refine(self, text: str, model: hybrid.Encoder, scores: dict[str,float]) -> None:
+        """Compare the full request and the opening concern to complementary passages.
+
+        Only curriculum vectors persist in this index, scoped to its snapshot.
+        """
+        def encode(parts: list[str]) -> np.ndarray:
+            rows=model.encode(parts)
+            if len(rows)!=len(parts):
+                raise ValueError("incomplete encoding")
+            return np.stack([hybrid.normalized(np.asarray(row),model.dimension) for row in rows])
+
+        first=text.split(". ",1)[0]
+        query=encode([text,first] if first!=text else [text])
+        for uid in scores:
+            key=(model.revision,uid)
+            if key not in self.vectors:
+                n=self.nodes[uid]
+                overview,problem,theory,examples=encode([" ".join(n[k] for k in FIELDS),
+                    n["problem"]," ".join(n["content"][:4])," ".join(n["content"][4:8])])
+                shared=theory+examples
+                self.vectors[key]=np.stack([(overview+shared)/3,(problem+shared)/3])
+            broad,focused=self.vectors[key]
+            scores[uid]+=1.5*float(query[0]@broad+query[-1]@focused)
 
     def rank(self,text: str,dense: Path|None=None,module: str="") -> list[str]:
         words=list(dict.fromkeys(terms(text)))[:50]
@@ -172,19 +243,19 @@ class Index:
                     for uid,score in scores.items():
                         exact[uid]=exact.get(uid,0)+.1*score
                     scores=exact
-            if not scores:
-                return []
-            if dense:
-                model=hybrid.minilm(dense)
-                if model.revision not in self.vectors:
-                    self.vectors[model.revision]=np.stack([hybrid.normalized(np.asarray(v),model.dimension)
-                        for v in model.encode(self.labels)])
-                sims=self.vectors[model.revision]@hybrid.normalized(np.array(model.encode([text])[0]),model.dimension)
-                weight=max(scores.values())*.35
-                for uid,sim in zip(self.nodes,sims,strict=True):
-                    if module and not uid.startswith(module):
-                        continue
-                    scores[uid]=scores.get(uid,0)+weight*float(sim)
+            scores=unit(scores)
+            near=proximity(self.positions,self.owners,original,len(self.nodes))
+            for uid,value in unit({k:v for k,v in near.items() if k.startswith(module)}).items():
+                scores[uid]=scores.get(uid,0)+.5*value
+            # An explicit operation names the skill more precisely than a shared instrument.
+            for task in explicit_skills(text):
+                uid=graph.ROUTES[task].lesson
+                if uid in self.nodes and uid.startswith(module):
+                    scores[uid]=scores.get(uid,0)+2.
+            if dense and len(scores)>1:
+                shortlist=sorted(scores,key=lambda uid:(-scores[uid],uid))[:SHORTLIST]
+                scores={uid:scores[uid] for uid in shortlist}
+                self.refine(text,hybrid.minilm(dense),scores)
             return sorted(scores,key=lambda uid:(-scores[uid],uid))[:3]
 
 
@@ -206,10 +277,15 @@ def practice(root: Path, *, question: str="", uid: str="", dense: Path|None=None
         if not top:
             return None
         uid=top[0]
-    n=engine.nodes[uid]
-    if key!=active(root) or read(root,key)!=raw or uid in kb.revoked(root):
+    return validated(root,key,raw,engine,[uid])[0]
+
+
+def validated(root: Path,key: str,raw: bytes,engine: Index,ids: list[str]) -> list[Practice]:
+    fields=("id","goal","skill","action","check","limitation")
+    results=[Practice(**{k:engine.nodes[uid][k] for k in fields},generation=key) for uid in ids]
+    if read(root,key)!=raw or key!=active(root) or set(ids).intersection(kb.revoked(root)):
         raise ValueError("stale")
-    return Practice(**{k:n[k] for k in ("id","goal","skill","action","check","limitation")},generation=key)
+    return results
 
 
 class Lookup(BaseModel):
@@ -227,16 +303,14 @@ def suggest(root: Path, query: Lookup) -> list[Practice]:
         return []
     try:
         key=active(root)
-        engine=index(read(root,key))
+        raw=read(root,key)
+        engine=index(raw)
         model=os.getenv("DAW_MINILM")
         dense=Path(model) if model and os.getenv("DAW_RETRIEVAL")=="rerank" else None
         try:
             ids=engine.rank(query.question,dense,query.module)
         except (ValueError,ImportError,RuntimeError,OSError):
             ids=engine.rank(query.question,None,query.module)
-        matches=[item for uid in ids if (item:=practice(root,uid=uid))]
-        if any(item.generation!=key for item in matches) or active(root)!=key:
-            return []
-        return matches
+        return validated(root,key,raw,engine,ids)
     except ERR:
         return []

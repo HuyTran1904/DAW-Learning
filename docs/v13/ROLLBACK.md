@@ -5,3 +5,5 @@
 3. Để khôi phục graph trên bản sao, dùng `.\.venv\Scripts\python.exe -m coach.graph12 --activate HASH` với snapshot đã lưu cho đúng phiên bản KB. Không dùng lại khi KB hoặc quyền đã thay đổi. Chạy lại `python -m coach.graph12` nếu cần dựng mới. course13.select chỉ nhận snapshot khớp giáo trình hiện tại. Đổi lại bản mã cùng giáo trình nếu phục hồi snapshot cũ.
 4. Để thử bản 12 nguyên gốc, dùng thư mục riêng ở 6398bd0, thư viện bản sao và chế độ ngoại tuyến. Phiên bản 12 bỏ qua tệp .practice13.sqlite3. Không ghi đè bản đang học. Bản sao nguyên sổ SQLite lúc đã dừng giữ đủ lịch sử. JSON nhập lại chỉ dùng tham khảo. Xóa kỹ năng hoặc cả sổ từ UI, tránh nạp lại bản sao cũ.
 5. Giữ nguyên sổ .coach11.sqlite3 có lịch sử và khoản dự phòng. Không phục hồi hạn mức từ bản cũ hay chạy lại các ca thật đã dùng. Thiếu quyền thì giữ offline.
+
+Một số tuyến đã đổi đích thực hành, ví dụ Velocity vào F04.02, Swing vào P02.03. Đường có đích cũ không được dùng để suy ra bài mới. Sau khi nâng từ bản cũ và sao lưu, chạy `python -m coach.graph12` trên bản sao kho khi muốn thử Graph. Muốn quay lại snapshot trước đó, dùng lại mã và kho đi cùng snapshot.

@@ -27,9 +27,47 @@ def evaluate(dense: Path|None) -> list[dict]:
     return output
 
 
+def verify_api(rows: list[dict], dense: Path|None, output: Path) -> bool:
+    """Replay every unscoped query through the read-only lesson route."""
+    import os
+    from tempfile import TemporaryDirectory
+    from time import monotonic
+    from unittest.mock import patch
+    from fastapi.testclient import TestClient
+    from api.main import create_app
+
+    report={}
+    with TemporaryDirectory() as folder:
+        env=dict(DAW_RETRIEVAL="rerank" if dense else "fts",DAW_MINILM=str(dense or ""),
+                 GEMINI_API_KEY="",DAW_GEMINI_LIVE="",DAW_DISABLE_LOCAL_MODEL="1")
+        with patch.dict(os.environ,env),TestClient(create_app(Path(folder)/"audit.db"),
+                base_url="http://127.0.0.1",headers={"x-classroom":"1"}) as http:
+            for flags in ("00","01","10","11"):
+                wrong=[]
+                hits=0
+                started=monotonic()
+                with patch.dict(os.environ,DAW_GRAPH12=flags[0],DAW_AGENT12=flags[1]):
+                    for row in rows:
+                        response=http.post("/api/v1/self/practice",json={"question":row["query"]})
+                        response.raise_for_status()
+                        data=response.json()
+                        top=[r["id"] for r in data]
+                        expected=row["top3"].split() if flags[0]=="1" else []
+                        hits+=row["id"] in top
+                        if top!=expected or any(r["generation"]!=row["generation"] or not
+                                (r["action"] and r["check"] and r["limitation"]) for r in data):
+                            wrong.append(row["id"])
+                report[flags]=dict(count=len(rows),hit=hits,different=wrong,seconds=round(monotonic()-started,2))
+                print(flags,report[flags],flush=True)
+    output.write_text(json.dumps(dict(generation=rows[0]["generation"],dense=bool(dense),flags=report),
+                                indent=2)+"\n",encoding="utf8")
+    return not any(v["different"] for v in report.values())
+
+
 def main() -> int:
     parser=argparse.ArgumentParser()
     parser.add_argument("--dense",type=Path)
+    parser.add_argument("--api",action="store_true",help="Compare HTTP results for all four feature flag pairs")
     args=parser.parse_args()
     rows=evaluate(args.dense)
     path=Path("docs/v13")/("coverage-dense.csv" if args.dense else "coverage-by-lesson.csv")
@@ -39,6 +77,8 @@ def main() -> int:
         w.writerows(rows)
     hit=sum(r["hit"] for r in rows)
     print("scoped",sum(r["scoped_hit"] for r in rows),path,hit,len(rows),sum(r["rank"]==1 for r in rows),"module",sum(r["module_hit"] for r in rows))
+    if args.api and not verify_api(rows,args.dense,path.with_suffix(".json")):
+        return 2
     return int(hit<.9*len(rows))
 
 

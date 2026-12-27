@@ -29,28 +29,28 @@ class Route:
 
 
 ROUTES = {
-    "length": Route("fl-edit","F04.04","Khi cần thêm khoảng nghỉ giữa hai nốt",
+    "length": Route("fl-edit","F04.01","Khi cần thêm khoảng nghỉ giữa hai nốt",
         "Đổi độ dài bằng mép cuối để giữ vị trí đầu nốt.","Tiếng có đuôi ngân dài vẫn có thể lấn nốt sau.",
         "Lặp hai nốt trước và sau khi kéo. Đầu nốt có còn đúng vạch và khoảng nghỉ đã nghe rõ chưa?"),
-    "empty": Route("fl-pattern","Z02.01","Khi muốn viết nhịp mới",
+    "empty": Route("fl-pattern","Z01.06","Khi muốn viết nhịp mới",
         "Dùng một Pattern trống để giữ nguyên mẫu cũ.","Số Pattern trống tiếp theo tùy dự án.",
         "Thêm một bước rồi chuyển về Pattern cũ. Mẫu cũ có còn nguyên không?"),
-    "limit": Route("fl-limiter","I07.02","Khi cần chặn đỉnh trên đường tổng",
+    "limit": Route("fl-limiter","A07.05","Khi cần chặn đỉnh trên đường tổng",
         "Trang LIMIT đặt trần mức tín hiệu.","Trần này chưa bảo đảm mức true peak của tệp xuất.",
         "Cân mức nghe rồi bật tắt hiệu ứng. Quan sát đỉnh và nghe xem đầu trống còn rõ không."),
-    "force": Route("fl-velocity","I02.10","Khi nhạc cụ đáp ứng lực đánh",
+    "force": Route("fl-velocity","F04.02","Khi nhạc cụ đáp ứng lực đánh",
         "Velocity thay đổi lực của từng nốt, giữ nguyên thời điểm đánh.","Có tiếng đổi màu hoặc không phản ứng với velocity.",
         "Lặp một ô, so từng nhát với mẫu lực đều. Cường độ có đi đúng hướng mà nhịp vẫn như cũ không?"),
-    "mute": Route("fl-mute-channel","Z02.01","Khi nghe các kênh riêng trong Channel Rack",
+    "mute": Route("fl-mute-channel","F05.04","Khi nghe các kênh riêng trong Channel Rack",
         "Mute tạm tắt tiếng một kênh mà vẫn giữ nốt.","Đuôi hiệu ứng trên đường gửi có thể còn ngân.",
         "Bật lại nút đó. Kênh có phát lại ở cùng nhịp không?"),
     "input": Route("fl-midi","Z02.01","Khi kết nối bàn phím ngoài",
         "Kiểm tín hiệu MIDI đến trước khi chỉnh âm thanh.","Đèn báo MIDI chưa chứng minh đường ra loa hoạt động.",
         "Thử phím ảo trên cùng nhạc cụ. Nếu cả hai im, kiểm tra Mixer và ngõ ra âm thanh."),
-    "recording": Route("fl-record-track","P04.06","Khi cần thu micro vào Playlist",
+    "recording": Route("fl-record-track","I04.01","Khi cần thu micro vào Playlist",
         "Thu giọng vào một Audio track riêng.","Thiết bị và phiên bản FL quyết định đầu vào khả dụng.",
         "Thu thử một câu, dừng ghi và nghe lại đúng track. Kiểm đỉnh và tiếng nền trước khi thu cả bài."),
-    "space": Route("fl-room-delay","P04.06","Khi muốn lời R&B rõ mà vẫn có không gian",
+    "space": Route("fl-room-delay","I06.06","Khi muốn lời R&B rõ mà vẫn có không gian",
         "Tách lúc vang bắt đầu khỏi đầu chữ bằng pre-delay.","Quá dài có thể nghe thành tiếng nhắc lại.",
         "Bật tắt vang ở cùng mức nghe trong bản phối. Phụ âm đầu còn rõ và đuôi có lấn chữ sau không?"),
     "lufs": Route("itu-1770","A07.01","Khi so độ lớn của hai bản",
@@ -60,13 +60,13 @@ ROUTES = {
     "low": Route("trap-potila","P03.04","Khi kick và bass cùng vào",
         "Đầu kick có thể bị bass che.", "Nếu tắt bass mà kick vẫn mờ, hãy kiểm chính tiếng kick.",
         "Tắt rồi bật bass cùng một ô, giữ mức kick. Đầu kick có rõ hơn khi bớt bass không?"),
-    "route": Route("fl-mixer","I06.05","Khi có hai nguồn riêng",
+    "route": Route("fl-mixer","F05.01","Khi có hai nguồn riêng",
         "Hai tiếng có thể đi chung một đường Mixer.", "Với một bản stereo đã gộp, cần xin hai stem cùng mốc.",
         "Tắt từng Insert. Có đúng một tiếng biến mất trong khi tiếng kia giữ nguyên mức không?"),
     "duck": Route("fl-duck","I06.05","Khi muốn bass lùi theo kick",
         "Nén sidechain cho kick điều khiển mức bass.", "Nén cả Master có thể kéo cả bài xuống.",
         "Tắt rồi bật nén. Bass có trở lại trước cú kick tiếp theo mà giọng không hụt theo không?"),
-    "swing": Route("fl-swing-mix","I02.10","Khi chỉnh độ nhún từng kênh",
+    "swing": Route("fl-swing-mix","P02.03","Khi chỉnh độ nhún từng kênh",
         "Hi-hat có thể giữ độ nhún trong khi kênh khác đánh thẳng.", "Swing có chủ đích không phải lỗi lệch nhịp.",
         "Lặp cùng ô trước và sau khi giảm đáp ứng của một kênh. Nghe hi-hat so với cú đầu ô.","hats"),
     "grid": Route("fl-piano","F04.04","Khi kiểm điểm vào MIDI",
@@ -81,7 +81,7 @@ ROUTES = {
     "eq": Route("fl-peq2","I05.06","Khi so màu âm",
         "EQ là bộ cân bằng âm sắc, giúp tăng hoặc giảm từng vùng tần số.", "Phổ chồng lấn chưa chứng minh che lấp.",
         "Hạ nhẹ một vùng trên bản sao rồi bật tắt EQ ở cùng mức nghe. Câu chính rõ hơn hay chỉ mỏng đi?"),
-    "comp": Route("web-comp","I06.01","Khi học nguyên lý nén",
+    "comp": Route("web-comp","I06.02","Khi học nguyên lý nén",
         "Threshold là ngưỡng mà bộ nén dùng để bắt đầu kiểm soát phần lớn tiếng.", "Đây là nguyên lý, chưa xác định cài đặt plugin.",
         "Cân lại mức nghe rồi so chữ mạnh với chữ nhỏ. Tiếng đầu còn rõ không?"),
     "vocal": Route("pop-bvs","P04.06","Khi lời hát khó nghe cùng bè",
@@ -99,7 +99,7 @@ ROUTES = {
     "clone": Route("fl-arrange-clone","P06.04","Khi thử bố cục khác",
         "Bản sao Arrangement giúp thử thứ tự các đoạn.", "Các clip có thể vẫn dùng chung phần nhạc bên trong.",
         "Đổi vị trí một đoạn trên bản sao. So hai lối vào điệp khúc ở cùng mức nghe.","hook"),
-    "gain": Route("web-gain","I07.02","Khi đổi mức tín hiệu",
+    "gain": Route("web-gain","I05.02","Khi đổi mức tín hiệu",
         "Gain điều chỉnh biên độ.", "Tăng mức không đảm bảo chi tiết rõ hơn.",
         "So hai cách chuyển mức tại cùng mốc, nghe xem có tiếng tách hay không."),
     "loud": Route("ff-l-loudness","A07.01","Khi có Pro-L 2",
@@ -227,7 +227,7 @@ def walk(root: Path, key: str, topics: tuple[str,...]) -> dict[str, list[str]]:
                 break
             visited.add(node)
             links=[e for e in graph["edges"] if e["start"]==node and e["source"]==route.sid
-                   and e["scope"]=="FL Studio" and e["local"]]
+                   and e["scope"]=="FL Studio" and e["local"] and e["lesson"]==route.lesson]
             if len(links)!=1:
                 break
             path.append(links[0]["id"])

@@ -62,3 +62,104 @@ def test_changed_or_damaged(root,monkeypatch) -> None:
     monkeypatch.setattr(kb,"revoked",lambda _:["Z01.01"])
     with pytest.raises(ValueError):
         c.practice(root,uid="Z01.01")
+
+
+def test_step_proximity() -> None:
+    # First pair straddles two steps, second is distant, third is nearby.
+    positions={"trễ":{0:[0],2:[0],3:[0,1]},"phách":{1:[1],2:[17],3:[16]}}
+    owners=["a","a","b","c"]
+    assert set(c.proximity(positions,owners,["trễ","phách"],3))=={"c"}
+    assert c.proximity(positions,owners,["trễ","trễ"],3)=={}
+    assert c.proximity(positions,owners,["trễ"]+["x"]*16+["phách"],3)=={}
+
+
+def test_no_model_keeps_local_results(root,monkeypatch,tmp_path) -> None:
+    monkeypatch.setenv("DAW_GRAPH12","1")
+    monkeypatch.setenv("DAW_RETRIEVAL","fts")
+    query=c.Lookup(question="Điều chỉnh lực đánh từng nốt của bộ trống trong Piano roll")
+    before=c.suggest(root,query)
+    assert before
+    monkeypatch.setenv("DAW_MINILM",str(tmp_path))
+    monkeypatch.setenv("DAW_RETRIEVAL","rerank")
+    assert c.suggest(root,query)==before
+    (tmp_path/"model_quantized.onnx").write_bytes(b"damaged")
+    assert c.suggest(root,query)==before
+
+
+def test_rank_shortlist_and_cache(root,monkeypatch) -> None:
+    engine=c.Index(c.read(root,c.active(root)))
+    calls=[]
+    def encode(parts: list[str]) -> list[list[float]]:
+        calls.append(parts)
+        return [[1.,0.] for _ in parts]
+
+    model=c.hybrid.Encoder("test","a"*64,"MIT",2,encode)
+    monkeypatch.setattr(c.hybrid,"minilm",lambda _:model)
+    prompt="Nghe trống bị trễ. Đặt lại điểm đầu khi nào?"
+    top=engine.rank(prompt)
+    assert engine.rank(prompt,root)==top
+    assert 0<len(engine.vectors)<=c.SHORTLIST
+    assert calls[0]==[prompt,prompt.split(". ")[0]]
+    calls.clear()
+    assert engine.rank(prompt,root)==top
+    assert len(calls)==1 and calls[0][0]==prompt
+    assert all(uid in engine.nodes and rev==model.revision for rev,uid in engine.vectors)
+    assert not engine.rank(prompt,root,"Z99")
+    scoped=engine.rank(prompt,root,"Z01")
+    assert scoped and all(uid.startswith("Z01.") for uid in scoped)
+
+
+def test_revoke_while_ranking(root,monkeypatch) -> None:
+    monkeypatch.setenv("DAW_GRAPH12","1")
+    query=c.Lookup(question="Nghe nhịp qua thiết bị nào")
+    engine=c.index(c.read(root,c.active(root)))
+    rank=engine.rank
+
+    def revoke(*args) -> list[str]:
+        ids=rank(*args)
+        monkeypatch.setattr(kb,"revoked",lambda _:[ids[0]])
+        return ids
+
+    monkeypatch.setattr(engine,"rank",revoke)
+    assert not c.suggest(root,query)
+
+
+@pytest.mark.parametrize(("prompt","lesson"),[
+    ("Làm sao để chỉnh lực từng nốt trống?", "F04.02"),
+    ("Chỉnh lực gõ từng nhát snare trong Piano roll", "F04.02"),
+    ("giam luc moi not hi hat trong FL Studio", "F04.02"),
+    ("Kéo dài nốt ở Piano roll cho em", "F04.01"),
+    ("Mute kênh trong Channel Rack", "F05.04"),
+    ("Giảm lực căn đầu nốt bằng Quantizer", "F04.04"),
+])
+def test_concrete_task_to_lesson(root,monkeypatch,prompt: str,lesson: str) -> None:
+    from api.coaching import coach, Question
+    monkeypatch.setenv("DAW_GRAPH12","1")
+    monkeypatch.setenv("DAW_AGENT12","0")
+    rows=c.suggest(root,c.Lookup(question=prompt))
+    assert rows and rows[0].id==lesson
+    answer=coach(Question(question=prompt,daw="FL Studio",guided=True),root=root)
+    assert answer.practice13 and answer.practice13.id==lesson
+
+
+def test_learner_excludes_per_note_force() -> None:
+    from coach.tasks13 import operations
+    assert "force" not in operations("Không chỉnh lực từng nốt, chỉ đổi timing")
+
+
+def test_revoke_after_attachment(root,monkeypatch) -> None:
+    from api.coaching import coach,Question
+    from api.retrieval12 import verify
+    monkeypatch.setenv("DAW_GRAPH12","1")
+    answer=coach(Question(question="Chỉnh lực từng nốt trống",daw="FL Studio",guided=True),root=root)
+    assert answer.practice13
+    verify(root,answer)
+    monkeypatch.setattr(kb,"revoked",lambda _:["F04.02"])
+    with pytest.raises(ValueError):
+        verify(root,answer)
+
+
+def test_control_is_not_always_the_goal() -> None:
+    from coach.tasks13 import operations
+    assert not c.explicit_skills("Nếu kéo dài khoảng nghỉ, nốt cuối có còn cho cảm giác kết không?")
+    assert not operations("Hợp âm ấy vang lên trong cả hai giọng.")

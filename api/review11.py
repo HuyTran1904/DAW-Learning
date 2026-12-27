@@ -22,6 +22,10 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     if trial and (trial.case!=("G2" if modern else "L2") or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
         return
     def current() -> None:
+        if item:=getattr(report,"practice13",None):
+            from coach import course13
+            if course13.practice(kb.DEFAULT,uid=item.id)!=item:
+                raise ValueError("practice changed")
         if getattr(report,"graph_generation","") or getattr(report,"trace12",[]):
             graph.checked(kb.DEFAULT,report.index_version,report.graph_generation,
                           tuple(s.id.split(":")[0] for s in report.sources12))
