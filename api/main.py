@@ -107,6 +107,8 @@ def create_app(path: Path) -> FastAPI:
                     limit=512*1024
             if request.url.path.startswith(("/api/v1/studies/","/api/v1/practice-memory")) or request.url.path=="/api/v1/self/groove":
                 limit=1024*1024
+            if request.url.path=="/api/v1/practice-memory/drill/balance":
+                limit=32*1024**2
             if request.url.path in {"/api/v1/clap/take", "/api/v1/self/keys"}:
                 limit=512*1024
             if request.url.path in {"/api/v1/clap/wave", "/api/v1/self/wave", "/api/v1/self/spectrum", "/api/v1/self/levels"}:

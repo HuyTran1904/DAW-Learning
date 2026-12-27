@@ -17,19 +17,19 @@ from coach.rubric75 import Goal, references, decode, compare
 from .classroom import Model
 
 router = APIRouter(prefix="/practice-memory")
-Skill = Literal["hats","voices","hook","dynamics"]
+Skill = Literal["hats","voices","hook","dynamics","timing","kickbass","balance","structure"]
 DAY = 86_400_000
 
 
 class Attempt(Model):
-    kind: Goal
+    kind: Skill
     at: int = Field(ge=0,le=8640000000000000)
     revision: str = Field(pattern="^[a-f0-9]{20}$")
     fingerprint: str = Field(pattern="^[a-f0-9]{32}$")
     mode: Literal["guided","independent","sample","imported","expressive"]
-    finding: str = Field(pattern="^b[1-4]-(v[123]|grid|entry)$")
-    value: int = Field(ge=-7680,le=7680)
-    unit: Literal["bán âm","nhát lệch, thiếu hoặc thừa","tick"]
+    finding: str = Field(pattern="^b[1-4]-(v[123]|grid|entry|accent|contact|mono|density)$")
+    value: float = Field(ge=-131072,le=131072)
+    unit: Literal["bán âm","nhát lệch, thiếu hoặc thừa","tick","velocity","nhát","%","nốt"]
     review: Literal["new","48h","7d"]
     confidence: Literal["measured","unverified"]
     code: Literal["different","match","describe"]
@@ -56,6 +56,8 @@ class Plan13(Model):
     check: str
     due: list[int]
     independent: int
+    missed: list[int]
+    transfer: bool
 
 
 class View13(Model):
@@ -72,22 +74,34 @@ class Command13(Model):
 
 
 DRILLS = {
+    "timing": ("MIDI 4/4, kênh 1. Đặt tám đầu nốt đơn cách nhau nửa phách từ tick 0 ở ô 1.",
+               "Solo với click. Bài lưới thẳng cho lệch tối đa 1/96 nốt đen. Không áp dụng cho swing."),
+    "kickbass": ("MIDI 4/4, ô 1. Đặt ít nhất hai kick nốt 36 kênh 10 và bass kênh 2. Thử cho đầu bass trùng từng kick.",
+                 "Đếm kick thiếu đầu bass cùng tick. Nghe riêng rồi nghe chung. Lùi lại nếu mất độ nảy."),
+    "balance": ("WAV stereo 0,5–30 giây. Thử giữ RMS mono từ 80% RMS stereo trở lên trong bài này.",
+                "Đảo mono và stereo ở mức nghe vừa. Nếu giọng mỏng đi, thử giảm độ rộng trên một lớp, không kết luận nguyên nhân từ RMS."),
+    "structure": ("MIDI 4/4, kênh 1. Đặt ít nhất hai nốt ở mỗi ô 1 và 2. Thử cho ô 2 nhiều đầu nốt hơn ô 1.",
+                  "So số đầu nốt ô 2 trừ ô 1 rồi nghe chuyển đoạn. Nếu câu hát mất chỗ thở, quay lại."),
+
     "hats": ("Gõ hai nhát mỗi phách ở ba ô đầu. Riêng phách cuối ô 4, chia thành bốn nhát. Giữ lực đều.",
              "Solo hi-hat, so đầu nốt ở 120 BPM. Giữ độ nhún nếu đó là chủ ý."),
     "voices": ("Giữ bass và hát riêng bè trên trước khi đặt ba nốt mỗi ô.",
                "Nghe nối hai ô rồi kiểm khoảng di chuyển từng bè. Giữ nốt cọ nếu có chủ ý."),
     "hook": ("Giữ mức nghe và đổi duy nhất điểm vào của hợp âm cuối.",
              "Đảo thứ tự verse và chorus. Gõ lại mốc vào, đừng dùng độ lớn để chọn hook."),
-    "dynamics": ("Giữ nguyên vị trí hi-hat. Nhấn một nốt mỗi phách bằng Velocity trong Graph Editor.",
+    "dynamics": ("Ô 1 MIDI 4/4, tám hi-hat nốt 42 kênh 10 đều nửa phách từ tick 0. Trong Graph Editor, tăng Velocity từng nhát đầu phách cao hơn nhát kế ít nhất 10.",
                  "So hai bản đã cân mức. Nhắm mắt chỉ ra nốt nhấn rồi đối chiếu từng cột lực."),
 }
 
 
-def schedule(entries: list[Attempt]) -> list[int]:
+def schedule(entries: list[Attempt], now: int | None = None) -> list[int]:
     if not entries:
         return []
     first = entries[0].at
-    return [first+d*DAY for d in (2,7) if not any(a.at>=first+d*DAY for a in entries[1:])]
+    now = entries[-1].at if now is None else now
+    completed = {a.review for a in entries[1:]}
+    return [first+d*DAY for d, label in ((2,"48h"),(7,"7d"))
+            if label not in completed and (d==7 or now<first+7*DAY)]
 
 
 def advice(book: PracticeBook13, now: int) -> Plan13 | None:
@@ -98,20 +112,25 @@ def advice(book: PracticeBook13, now: int) -> Plan13 | None:
     by_skill: dict[Skill,list[Attempt]]={}
     for r in history:
         by_skill.setdefault(r.kind,[]).append(r)
-    overdue=min(((t,k) for k,entries in by_skill.items() for t in schedule(entries) if t<=now),
+    overdue=min(((t,k) for k,entries in by_skill.items() for t in schedule(entries,now) if t<=now),
                 default=None)
     skill = book.preference or (overdue[1] if overdue else history[-1].kind if history else "hats")
     selected = by_skill.get(skill,[])
     exercise, check = DRILLS[skill]
-    due = schedule(selected)
+    due = schedule(selected,now)
+    missed = ([selected[0].at+2*DAY] if selected and now>=selected[0].at+7*DAY and
+              all(r.review!="48h" for r in selected) else [])
+    matches = [r for r in selected if r.code=="match"]
+    transfer = any(r.review!="new" and len({p.fingerprint for p in matches
+                   if p.at<r.at and p.fingerprint!=r.fingerprint})>=2 for r in matches)
     recurring = len(selected)>1 and selected[-1].finding==selected[-2].finding and all(
         r.code=="different" for r in selected[-2:])
-    improving = (len(selected)>1 and selected[-1].finding==selected[-2].finding
+    improving = (skill in ("voices","hats","hook","timing") and len(selected)>1 and selected[-1].finding==selected[-2].finding
                  and abs(selected[-1].value)<abs(selected[-2].value))
     if recurring and not improving:
         last=selected[-1]
         bar=last.finding[1]
-        where=f"ô {bar}"
+        where="đoạn stereo" if skill=="balance" else f"ô {bar}"
         if skill=="voices":
             voice=last.finding[-1]
             where+=f", bè {voice} tính từ thấp lên"
@@ -124,7 +143,7 @@ def advice(book: PracticeBook13, now: int) -> Plan13 | None:
                 check+=" Phách cuối cách nhau 120 tick."
             check+=" Solo hi-hat rồi nghe cùng click. Nếu độ nhún là chủ ý, giữ bản gốc để so."
         reason=f"Hai lượt tự làm khác mẫu ở {where}. Gần nhất {last.value} {last.unit}."
-        exercise=f"Tập riêng ô {bar} trong 5 phút. "+exercise
+        exercise=f"Tập riêng {where} trong 5 phút. "+exercise
     elif improving or len(selected)>1 and all(r.code=="match" for r in selected[-2:]):
         reason="Sai khác đã giảm hoặc hai lượt gần nhất khớp tiêu chí đo. Cần thử trên đoạn mới sau khoảng nghỉ."
         exercise="10 phút trong FL Studio. Dựng một đoạn mới ở 96 BPM, sau đó quay về 120 BPM cho bài nộp. "+exercise
@@ -136,7 +155,8 @@ def advice(book: PracticeBook13, now: int) -> Plan13 | None:
         reason=f"Đến hạn ôn sau {interval}. "+reason
     if book.preference:
         reason="Theo mục tiêu bạn tự chọn. "+reason
-    return Plan13(skill=skill,reason=reason,exercise=exercise,check=check,due=due,independent=len(selected))
+    return Plan13(skill=skill,reason=reason,exercise=exercise,check=check,due=due,independent=len(selected),
+                  missed=missed,transfer=transfer)
 
 
 def measure(kind: Goal, left: bytes, right: bytes, revision: str, independent: bool,
@@ -174,8 +194,8 @@ def execute(library: Path, cmd: Command13, attempt: Attempt | None = None) -> Vi
         schema=db.execute("PRAGMA user_version").fetchone()[0]
         if schema==0:
             db.execute("CREATE TABLE IF NOT EXISTS notebooks(owner TEXT PRIMARY KEY, data TEXT NOT NULL)")
-            db.execute("PRAGMA user_version=1")
-        elif schema!=1:
+            db.execute("PRAGMA user_version=2")
+        elif schema not in (1,2):
             raise HTTPException(409,"Phiên bản sổ chưa được hỗ trợ.")
         row=db.execute("SELECT data FROM notebooks WHERE owner=?",(cmd.owner,)).fetchone()
         if row:
@@ -184,6 +204,21 @@ def execute(library: Path, cmd: Command13, attempt: Attempt | None = None) -> Vi
             return View13(book=book,plan=advice(book,now))
         if not secrets.compare_digest(book.token,cmd.token) or book.owner!=cmd.owner:
             raise HTTPException(409,"Sổ đã đổi ở cửa sổ khác. Tải lại trước khi lưu.")
+        # Preserve an exact v1 snapshot under the same write lock. DDL and copy
+        # roll back together, including when the requested operation fails.
+        backup=library.with_name(library.name+".before14.practice13.sqlite3")
+        if schema==1 or (cmd.action in ("erase","forget") and backup.exists()):
+            db.execute("ATTACH DATABASE ? AS old",(str(backup),))
+            if schema==1:
+                existing=db.execute("SELECT name FROM old.sqlite_master WHERE type='table'").fetchall()
+                if existing:
+                    raise HTTPException(409,"Đã có bản sao trước nâng cấp. Giữ riêng bản sao trước khi tiếp tục.")
+                db.execute("CREATE TABLE old.notebooks(owner TEXT PRIMARY KEY, data TEXT NOT NULL)")
+                db.execute("INSERT INTO old.notebooks SELECT * FROM main.notebooks")
+                db.execute("PRAGMA old.user_version=1")
+                db.execute("PRAGMA main.user_version=2")
+            if cmd.action in ("erase","forget"):
+                db.execute("DELETE FROM old.notebooks WHERE owner=?",(cmd.owner,))
         if cmd.action=="erase":
             db.execute("DELETE FROM notebooks WHERE owner=?",(cmd.owner,))
             return View13(book=PracticeBook13(owner=cmd.owner),plan=None)
@@ -205,7 +240,7 @@ def execute(library: Path, cmd: Command13, attempt: Attempt | None = None) -> Vi
             prior=[r for r in book.attempts if r.mode=="independent" and r.kind==attempt.kind]
             attempt.at=now
             if attempt.mode=="independent" and prior:
-                due=[d for d in schedule(prior) if now>=d]
+                due=[d for d in schedule(prior,now) if now>=d]
                 if due:
                     attempt.review="7d" if due[-1]==prior[0].at+7*DAY else "48h"
             book.attempts.append(attempt)
@@ -248,3 +283,71 @@ async def record(request: Request, kind: Goal,size: int,revision: str,
     except ValueError as exc:
         raise HTTPException(422,"Kiểm tra hồ sơ và MIDI.") from exc
     return await run_in_threadpool(execute,request.app.state.practice_library,cmd,entry)
+
+
+Extra = Literal["timing","dynamics","kickbass","balance","structure"]
+
+
+def drill(kind: Extra, raw: bytes, solo: bool) -> Attempt:
+    """Fixed exercises, no claim about quality outside the named criterion."""
+    from coach.inspection14 import describe, read_wave, revision, rms, timeline
+    if kind=="balance":
+        report=read_wave(raw,"wav")
+        r=describe(report)
+        if r["channels"]!=2:
+            raise ValueError("Cần WAV stereo.")
+        ratio=r["mono"]/r["rms"]
+        finding,value,unit,match="b1-mono",round(100*ratio,4),"%",ratio>=.8
+        # Discard filename, header, gain and polarity. Summarize 32 temporal windows.
+        import numpy as np
+        x=report.samples
+        signature=[(round(rms(w)/r["rms"],3),round(rms(w.mean(axis=1))/r["rms"],3))
+                   for w in np.array_split(x,32)]
+    else:
+        data=timeline(raw)
+        if any((n,d)!=(4,4) for _,n,d in data["meter"]):
+            raise ValueError("Bài này dùng 4/4.")
+        ppq=data["ppq"]
+        ns=data["notes"]
+        if kind=="kickbass":
+            kicks=[n["tick"] for n in ns if n["bar"]==1 and n["channel"]==10 and n["pitch"]==36]
+            bass={n["tick"] for n in ns if n["bar"]==1 and n["channel"]==2}
+            if len(set(kicks))<2 or not bass:
+                raise ValueError(DRILLS[kind][0])
+            signature=[sorted({t/ppq for t in seq}) for seq in (kicks,bass)]
+            missing=len(set(kicks)-bass)
+            finding,value,unit,match="b1-contact",missing,"nhát",not missing
+        elif kind=="structure":
+            bars=[[n["tick"]/ppq for n in ns if n["bar"]==k and n["channel"]==1] for k in (1,2)]
+            if min(map(len,bars))<2:
+                raise ValueError(DRILLS[kind][0])
+            signature=bars
+            diff=len(bars[1])-len(bars[0])
+            finding,value,unit,match="b2-density",diff,"nốt",diff>0
+        else:
+            row=[n for n in ns if n["bar"]==1 and (n["channel"]==1 if kind=="timing" else
+                 n["channel"]==10 and n["pitch"]==42)]
+            if len({n["tick"] for n in row})!=8 or len(row)!=8:
+                raise ValueError(DRILLS[kind][0])
+            signature=[n["tick"]/ppq for n in row]
+            if kind=="timing":
+                worst=max(abs(n["tick"]-i*ppq/2) for i,n in enumerate(row))
+                finding,value,unit,match="b1-grid",worst,"tick",worst<=ppq/96
+            else:
+                velocity=[n["velocity"] for n in row]
+                if any(abs(t-i/2)>1/96 for i,t in enumerate(signature)):
+                    raise ValueError(DRILLS[kind][0])
+                signature=velocity
+                accent=min(velocity[i]-velocity[i+1] for i in range(0,8,2))
+                finding,value,unit,match="b1-accent",accent,"velocity",accent>=10
+    fingerprint=sha256(repr((kind,signature)).encode()).hexdigest()[:32]
+    return Attempt(kind=kind,at=0,revision=revision(raw)[:20],fingerprint=fingerprint,
+                   mode="independent" if solo else "guided",finding=finding,value=value,
+                   unit=unit,review="new",confidence="measured",code="match" if match else "different")
+
+
+@router.post("/drill/{kind}")
+async def save_drill(request: Request, kind: Extra, solo: bool=False) -> View13:
+    cmd=Command13(owner=request.headers.get("x-owner",""),token=request.headers.get("x-version",""),action="read")
+    item=await run_in_threadpool(drill,kind,await request.body(),solo)
+    return await run_in_threadpool(execute,request.app.state.practice_library,cmd,item)

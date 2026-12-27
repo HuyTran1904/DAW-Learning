@@ -1845,3 +1845,7 @@ FTS 328/350, MiniLM 347/350 Top 3. Hai nhánh đều thêm 32 và mất 0 ở To
 ## 27/12/2026 · 13.4 · sau 1709d2d
 
 inspect-http 62/62, inspect-ui2 257/257 Vitest và 3/3 Edge. Nghe bằng tai NOT RUN. Chưa cấp Gemini. Tiếp 13.5, mem14red tái hiện ba ca chưa đạt về lịch ôn, vận dụng và migration.
+
+## 27/12/2026 · 13.5 · sau 7444354
+
+mem14b 85/85, mem-ui1 257 Vitest và 8 Edge. Khóa mã ứng dụng tại commit này trước mở đề nội bộ. Tiếp 13.6. Hai chuyên gia, học viên và ngân sách Gemini còn thiếu.

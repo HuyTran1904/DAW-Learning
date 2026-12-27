@@ -3,7 +3,7 @@ import type {Archive,Command13,Report75,View13} from "./models";
 import {saveBlob} from "./song";
 
 const path="/api/v1/practice-memory";
-const labels={voices:"Dẫn bè",hats:"Đúng phách",hook:"Mốc vào hook",dynamics:"Lực đánh"};
+const labels={voices:"Dẫn bè",hats:"Đúng phách",hook:"Mốc vào hook",dynamics:"Lực đánh",timing:"Thời điểm vào nốt",kickbass:"Kick và bass",balance:"Cân bằng mono",structure:"Mật độ hai ô"};
 const modes={independent:"Tự làm · tự khai",guided:"Có hướng dẫn",sample:"Trùng mẫu",imported:"Nhập lại · chưa xác minh",expressive:"Khác biệt có chủ ý"};
 type Props={profile:string;report?:Report75;a?:File;b?:File;independent:boolean;swing:boolean;locked:boolean};
 const stamp=(value:number)=>new Date(value).toLocaleString("vi");
@@ -12,6 +12,7 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
   const [data,set]=useState<View13>();
   const [message,say]=useState("");
   const [busy,wait]=useState(false);
+  const [solo,declareSolo]=useState(false);
   const [intentional,mark]=useState(false);
   const [remove,ask]=useState(false);
   const [open,toggle]=useState(false);
@@ -30,7 +31,7 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
     return ()=>{active=false;controller.current?.abort()};
     // The component is keyed by profile. Load a fresh copy whenever the drawer opens.
   },[open,profile]);
-  async function send(command:Omit<Command13,"owner">|"record",id=owner){
+  async function send(command:Omit<Command13,"owner">|"record"|File,id=owner){
     controller.current?.abort();
     const abort=new AbortController();
     controller.current=abort;
@@ -39,7 +40,16 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       let url=path;
       let body:BodyInit;
       const headers:Record<string,string>={"x-classroom":"1"};
-      if(command==="record"){
+      if(command instanceof File){
+        if(!plan||!book?.saving)return;
+        const audio=plan.skill==="balance";
+        if(!command.size||command.size>(audio?33554432:524288)||!(audio?/\.wav$/i:/\.midi?$/i).test(command.name)){
+          say("Hãy kiểm tra định dạng và kích thước.");return
+        }
+        url+="/drill/"+plan.skill+"?solo="+solo;
+        headers["x-owner"]=id;headers["x-version"]=book.token??"";
+        body=command;
+      }else if(command==="record"){
         if(!a||!report||locked)return;
         url+="/"+report.kind+"?size="+a.size+"&revision="+report.revision+"&independent="+independent+"&expressive="+(swing||intentional);
         headers["x-owner"]=id;headers["x-version"]=book?.token??"";
@@ -51,6 +61,7 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       const res=await fetch(url,{method:"POST",headers,body,signal:abort.signal});
       if(abort.signal.aborted)return;
       if(!res.ok){
+        if(res.status===422&&command instanceof File){say("Chưa ghi. Kiểm tra kênh, đầu nốt và yêu cầu bài tập.");return}
         set(undefined);
         say(res.status===409?"Sổ hoặc bản đo đã đổi. Tải lại trước khi lưu.":"Kiểm tra định dạng và chủ hồ sơ.");
         return;
@@ -58,7 +69,8 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       const next:View13=await res.json();
       if(abort.signal.aborted)return;
       set(next);
-      if(command==="record")say(next.book.token===book?.token?"Đã có lượt này.":"Đã lưu số đo trên máy.");
+      declareSolo(false);
+      if(command==="record"||command instanceof File)say(next.book.token===book?.token?"Đã có lượt này.":"Đã lưu số đo trên máy.");
       else if(command.action==="erase")say("Đã xóa sổ trên máy.");
     }catch{if(!abort.signal.aborted){set(undefined);say("Chưa kết nối được sổ luyện tập.")}}
     finally{if(controller.current===abort)wait(false)}
@@ -96,6 +108,19 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
           <strong>{labels[plan.skill]} · {plan.independent} lượt tự làm khác nhau</strong>
           <p>{plan.exercise}</p><p>{plan.check}</p>
           <small>{plan.reason} Kết quả chỉ áp dụng cho bài này.</small>
+          <p>{plan.transfer?"Đã vận dụng lại đúng tiêu chí trên đầu vào khác.":"Chưa đủ dữ liệu để xác nhận vận dụng lại."}</p>
+          {plan.missed.map(t=><p key={t}>Lỡ mốc 48 giờ · {stamp(t)}</p>)}
+          {["timing","dynamics","kickbass","balance","structure"].includes(plan.skill)&&<>
+            <label><input type="checkbox" disabled={busy} checked={solo} onChange={e=>declareSolo(e.target.checked)}/> Tôi tự làm trên một đoạn mới</label>
+            <label>Đo và ghi vào sổ · {plan.skill==="balance"?"WAV stereo":"MIDI riêng"}
+              <input type="file" disabled={busy} accept={plan.skill==="balance"?".wav":".mid,.midi"} onChange={e=>{
+                const f=e.target.files?.[0];e.target.value="";if(f)void send(f)
+              }}/>
+            </label>
+          </>}
+          {entries.filter(e=>e.kind===plan.skill).slice(-1).map(e=><p key={e.fingerprint}>
+            Gần nhất · {stamp(e.at)} · {modes[e.mode]} · {e.value} {e.unit} · {e.confidence==="unverified"?"Chưa xác minh":e.code==="match"?"Khớp tiêu chí":e.code==="different"?"Còn khác mục tiêu":"Chỉ mô tả"}
+          </p>)}
           {plan.due.map(t=><p key={t}>{Date.now()>=t?"Đến hạn ôn":"Hẹn ôn"} · {stamp(t)}</p>)}
           <button type="button" disabled={busy} onClick={()=>void send({action:"skip"})}>Bỏ qua trong 24 giờ</button>
         </section>}
@@ -111,7 +136,7 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       {book?.token&&<>
         <details>
           <summary>Xem và quản lý {entries.length} lượt</summary>
-          {entries.slice().reverse().map(r=><p key={r.fingerprint}>{stamp(r.at)} · {labels[r.kind]} · {modes[r.mode]} · {r.finding} · {r.value} {r.unit}</p>)}
+          {entries.slice().reverse().map(r=><p key={r.fingerprint}>{stamp(r.at)} · {labels[r.kind]} · {modes[r.mode]} · {r.review==="new"?"Lượt mới":r.review==="48h"?"Ôn 48 giờ":"Ôn 7 ngày"} · {r.finding} · {r.value} {r.unit}</p>)}
           <div className="tools">
             <button type="button" disabled={busy} onClick={exportBook}>Xuất bản sao sổ</button>
             {Array.from(new Set([...entries.map(r=>r.kind),...(book.preference?[book.preference]:[])])).map(skill=>
@@ -123,5 +148,15 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       </>}
       <span aria-live="polite">{busy?"Đang cập nhật sổ…":message}</span>
     </>}
+  </details>;
+}
+
+
+export function CoachBook14(){
+  const [profile,set]=useState("");
+  return <details className="memory13" onToggle={e=>{if(!e.currentTarget.open)set("")}}>
+    <summary>Chọn bài tiếp theo từ sổ trên máy</summary>
+    <label>Tên hồ sơ kèm mã nếu có<input value={profile} maxLength={48} onChange={e=>set(e.target.value)}/></label>
+    {!!profile.trim()&&<PracticeMemory key={profile} profile={profile} independent={false} swing={false} locked={false}/>}
   </details>;
 }

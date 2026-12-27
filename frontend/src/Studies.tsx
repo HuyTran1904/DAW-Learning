@@ -222,6 +222,11 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     </div>
     <p role="status">{status}</p>
     {failed&&ready&&!busy&&<button type="button" onClick={()=>void send(failed.a,failed.b,failed.why,true)}>Thử lại bản MIDI trên máy</button>}
+    {b&&reply&&<details>
+      <summary>Chuẩn bị lần tự làm</summary>
+      <label>B đã thay đổi ở ô nào? Bạn sẽ tự thử gì trên C?<textarea maxLength={600}/></label>
+      <p>Đóng mẫu, dựng câu khác trong FL Studio rồi chọn chế độ tự làm. Chỉ ghi kết quả đo vào sổ nếu bạn muốn ôn lại.</p>
+    </details>}
     <PracticeMemory key={String(independent)} profile={profile} a={a} b={b} report={reply} independent={independent}
       swing={swing} locked={busy||intentChanged}/>
     {(!independent||reply)&&<><label>Phục hồi lịch ôn của bài này

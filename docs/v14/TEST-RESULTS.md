@@ -43,3 +43,7 @@ matrix14a cùng build ui14b chạy actions13.spec windows14.spec lần lượt 1
 ## 13.4 · Đo trên máy
 
 inspectred thiếu module, inspect1 lỗi cú pháp đã sửa. inspect-http 62/62 (2,39 s) gồm 20 + 20 + 20 ca giải tích khóa trước mã và hai kiểm tra ánh xạ, HTTP, lệch một mẫu. inspect-ui2 build, lint, typecheck, Vitest 257/257. Edge 3/3, 1366×768, 1536×864 CSS 125%, 1920×1080. Kiểm tín hiệu 400 Hz, chênh −6,0206 dB, chuyển A → B → A, trùng byte và phát tự động. Đã xem ảnh 1366. Nghe bằng tai NOT RUN. Chưa xác nhận bằng stem. Cùng đoạn do người học xác nhận và kiểm tương quan bảo thủ, có thể từ chối thay đổi lớn hoặc bỏ lọt tín hiệu tuần hoàn. Bản C đổi gain chưa chứng minh tự làm.
+
+## 13.5 · Sổ và lịch ôn
+
+mem14red 3 lỗi trước sửa. mem14b 85/85 trong 9,17 s, gồm test schema 1 → 2 khi ghi lần đầu, giao dịch lỗi rồi thử lại, tách bản sao trước nâng cấp, xóa cả bản sao, đồng hồ UTC, 409, bản nhập, không nhân mốc và kiểm riêng 5 tiêu chí. mem-ui1 lint, typecheck, build, 257 Vitest. Edge 8/8 trong 46,8 s gồm ba hành trình cũ, ba bài mới, sổ và lỗi đọc ban đầu. Chưa có bằng chứng học thật sau 2/7 ngày. Hồ sơ trùng tên phải dùng mã riêng. Tự làm do người học khai và chống nộp lại theo đặc trưng, không chứng minh độc lập.

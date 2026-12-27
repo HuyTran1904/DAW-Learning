@@ -75,7 +75,7 @@ export type ApplyPreview = {
 export type Archive = {
   version?: 1;
   owner: string;
-  preference?: "hats" | "voices" | "hook" | "dynamics" | null;
+  preference?: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure" | null;
   attempts?: Array<Attempt>;
 };
 export type ArrangementMap = {
@@ -85,14 +85,14 @@ export type ArrangementMap = {
   peaks: Array<Array<number>>;
 };
 export type Attempt = {
-  kind: "voices" | "hats" | "hook";
+  kind: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure";
   at: number;
   revision: string;
   fingerprint: string;
   mode: "guided" | "independent" | "sample" | "imported" | "expressive";
   finding: string;
   value: number;
-  unit: "b\u00e1n \u00e2m" | "nh\u00e1t l\u1ec7ch, thi\u1ebfu ho\u1eb7c th\u1eeba" | "tick";
+  unit: "b\u00e1n \u00e2m" | "nh\u00e1t l\u1ec7ch, thi\u1ebfu ho\u1eb7c th\u1eeba" | "tick" | "velocity" | "nh\u00e1t" | "%" | "n\u1ed1t";
   review: "new" | "48h" | "7d";
   confidence: "measured" | "unverified";
   code: "different" | "match" | "describe";
@@ -254,7 +254,7 @@ export type Command13 = {
   owner: string;
   token?: string;
   action: "read" | "start" | "stop" | "suggest" | "pause" | "skip" | "choose" | "forget" | "erase" | "restore";
-  skill?: "hats" | "voices" | "hook" | "dynamics" | null;
+  skill?: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure" | null;
   backup?: Archive | null;
 };
 export type Comparison = {
@@ -433,6 +433,15 @@ export type Foundation = {
   kind: "C\u1ea7n thao t\u00e1c" | "N\u00ean bi\u1ebft" | "\u0110\u1ecdc th\u00eam";
   why: string;
 };
+export type Frame14 = {
+  version: "pc-14.0";
+  goal: string;
+  preserve: string;
+  explanation: string;
+  intent: string;
+  transfer: string;
+  uncertainty: string;
+};
 export type Guidance = {
   listen: string;
   criteria: Array<Criterion>;
@@ -497,9 +506,7 @@ export type Lesson = {
   reason: string;
 };
 export type LessonFrame = {
-  version: "pc-13.1" | "pc-14.0";
-  transfer?: string;
-  uncertainty?: string;
+  version: "pc-13.1";
   goal: string;
   preserve: string;
   explanation: string;
@@ -643,12 +650,14 @@ export type Plan = {
   goal: string;
 };
 export type Plan13 = {
-  skill: "hats" | "voices" | "hook" | "dynamics";
+  skill: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure";
   reason: string;
   exercise: string;
   check: string;
   due: Array<number>;
   independent: number;
+  missed: Array<number>;
+  transfer: boolean;
 };
 export type Playback = {
   source: "A" | "B" | "X";
@@ -666,7 +675,7 @@ export type Practice = {
 export type PracticeBook13 = {
   version?: 1;
   owner: string;
-  preference?: "hats" | "voices" | "hook" | "dynamics" | null;
+  preference?: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure" | null;
   attempts?: Array<Attempt>;
   token?: string;
   saving?: boolean;
@@ -1040,7 +1049,7 @@ export type Target = {
   exports: number;
 };
 export type TeachingPlan = {
-  frame13?: LessonFrame | null;
+  frame13?: LessonFrame | Frame14 | null;
   direct: string;
   claims: Array<Statement>;
   hypothesis: string;

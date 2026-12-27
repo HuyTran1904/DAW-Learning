@@ -122,7 +122,10 @@ export function FirstSong(){
     <form onSubmit={e=>{e.preventDefault();void open()}}>
       <fieldset disabled={busy} className="tools">
         <label>Hồ sơ làm nhạc<input value={profile} maxLength={48} onChange={e=>name(e.target.value)}/></label>
-        <label>Tên bài<input value={project} maxLength={60} onChange={e=>title(e.target.value)}/></label>
+        <button type="button" disabled={!profile.trim()||profile.length>35}
+            onClick={()=>name(profile.trim()+" #"+crypto.randomUUID().slice(0,10))}>Tạo mã riêng nếu trùng tên</button>
+          <small>Giữ tên kèm mã cho lần sau. Mã mới mở hồ sơ trống, không ghép sổ cũ.</small>
+          <label>Tên bài<input value={project} maxLength={60} onChange={e=>title(e.target.value)}/></label>
         {recommended&&<label><input type="checkbox" checked={apply} onChange={e=>confirmStyle(e.target.checked)}/>Dùng {paths[recommended][0]} cho bài mới</label>}
         <button className="cta" disabled={!profile.trim()||!project.trim()}>Tạo hoặc mở bài</button>
       </fieldset>
