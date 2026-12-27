@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "project": "msedge",
+  "workers": 1,
+  "files": 111,
+  "listed": 953,
+  "unique": 953,
+  "passed": 953,
+  "missing": [],
+  "unexpected": [],
+  "retries": 0,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "did not run": 0,
+  "interrupted": 0,
+  "log_sha256": "8fd857f1005523abb1776854e1d5a49e2eb2319e96d846d16e438b24389141a0",
+  "images": 600
+}

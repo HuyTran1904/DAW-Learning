@@ -1,4 +1,4 @@
-# Kết quả ứng viên PC 13 · b95049f
+# Kết quả ứng viên PC 13 · be80fc8
 
 Thư mục kiểm độc lập nằm dưới .local-grading/v13. Đọc [tiến độ](PROGRESS.md) để biết các lượt trượt trước khi sửa. Không cộng dồn lượt kiểm lại vào số ca.
 
@@ -46,3 +46,17 @@ Chạy lại tools.eval13 ev13seal cùng 4 cờ giữ nguyên phân loại và l
 PASS full13e, 3.966 ca Python trong 693,97 giây, 0 trượt, hai cảnh báo thư viện. matched13 có ba cấu hình 13/13, cấu hình 11 có 11/13. Một lần chuyển trang còn ở /learn, một lần mở thư viện bị lỗi chưa rõ nguyên nhân. Thêm kiểm focus và aria-current cho từng trang trước khi nhấn phím tiếp, giữ timeout. Thêm ca cố ý mất kết nối rồi mở lại. Chạy Edge riêng confirmed13 đạt 14/14 mỗi cấu hình 00, 10, 01, 11 với fl-main35, actions13, course13, journey13, memory13, coach12 và evidence12. Không cộng với lượt đầy đủ. G1–G3 qua dry-run, xem dry-run.json, không có lượt thật cho 13.
 
 Gói sau sửa DAW nằm trong .local-grading/v13/kit13c, cùng hash index và mã ứng dụng b95049f. SHA-256 079c329de84624da54011adcc0644eb3b7c24224a61065cc9045c8e7130fb4be. PASS kiểm 922 mục, 350 bài, cài độc lập, 72/72 trong 24,71 giây và khởi động hai lần smoke13c1, smoke13c2. Tcl/Tk vẫn thiếu cho trình phụ cũ. Xem windows.json. Không gửi bản này ra ngoài.
+
+## Ứng viên be80fc8
+
+- Kiểm đủ PC bằng tools/check13.ps1 -Suite pc -Flags 00. Thư mục pc-00-77b63422-bf49-47ce-b45c-afa6cf73243b. Lint, tsc, build, Vitest 257/257. 953/953 ca Edge trong 111 tệp, 5998,95 giây, 600 ảnh. Không retry, flaky, skipped hoặc thiếu ID. Xem [kết quả so ID](edge.json). Frontend giữ SHA-256 5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882. Trong lượt dài đã sửa Python của tra cứu, sổ, câu nhiều ý. Bổ sung kiểm mới vào hai ca actions13. Lượt này chứng minh độ phủ trên một bản dựng giao diện, có nhiều revision backend. Đã kiểm lại danh sách ID bằng currentList13.
+- Kiểm riêng ma trận 14 ca mới cùng revision. matrixD264 ban đầu trượt 2 ca tại 00. Khi chuyển từ câu hỏi bass sang so sánh hai công cụ, mã chủ đề trước làm mất một nguồn. nextTurnRed tái hiện cả bốn, nextTurnGreen qua cả bốn. Tách câu hỏi mới khỏi lời nhờ giải thích tiếp. Xem ảnh và loại phần hướng dẫn bị lặp. matrixBE80 đạt 14/14 từng cặp 00, 10, 01, 11 với fl-main35, actions13, course13, journey13, memory13, coach12, evidence12. Hai cỡ 1366×768 và 1920×1080 ở 125% cho kiểm Coach. denseBE80 chạy lại course13 với cấu hình MiniLM, 1/1 mỗi cặp, Graph tắt không gợi ý. Không cộng các ca này vào lượt đầy đủ.
+- full13i dùng `python -m pytest -q --tb=short` trên toàn bộ mã ứng dụng be80fc8, 3.999/3.999 trong 712,59 giây. Hai cảnh báo thư viện Starlette và Altair. ev13BE80 và finalPanelBE kiểm lại [hồi quy](EVAL.md), giữ nguyên các trường hợp đạt và trượt. Bảng đánh giá lần đầu vẫn là evaluation.json và cases.csv. Giữ tắt cờ thử nghiệm.
+
+- extraBE80 chạy coach11, coach351, coach-storage-pc, mix-coach, conversation36, fl-editing35 và loop12 trên Edge, 24/24 qua. Có một WinError 10054 trong callback đóng socket ở nhóm loop12 có restart. Không thấy trong lượt chạy riêng loopBE80, 2/2 qua trong 23,6 giây. Chưa xác định nguyên nhân, không cộng số lượt chạy lại. G1–G3 dryBE80 qua mô phỏng trong trình duyệt. G3 loại nguồn fl-fpc rồi xác nhận fl-velocity và fl-peq2. Kết quả thật 13 vẫn BLOCKED.
+
+### Gói kiểm cuối cho be80fc8
+
+Nằm ở .local-grading/v13/kit13d/DAW-Learning-2-preview-win64.zip. SHA-256 bc2905d335f82c833d6ad8379ceeccfe55387419957e92646c971c57a0772931. 922 mục, mã API, Coach và giao diện khớp, 350 bài. Không thấy dữ liệu riêng hay khóa ứng dụng theo phạm vi rà. Kiểm thêm 9.447 mục trong 60 wheel, cả 60 khớp bộ ngoại tuyến và offline.lock. Có 8 tệp kiểm thử PEM trong future và tornado, một chuỗi tiêu đề PEM trong arrow.dll không khớp mẫu nội dung khóa. Không sửa wheel. Chi tiết [windows.json](windows.json).
+
+Cài mới thành công trong kit13d/trial. 72/72 qua 23,44 giây gồm restore. Thiếu Tcl/Tk cho tiện ích phụ trợ, dùng --console. Hai lần khởi động bootBE1 và bootBE2 bằng start-v2.cmd --test. Mỗi lần HTTP 200 ở health và today, provider offline, có cả hai chương Swing và kick/bass, hướng dẫn Ghost, hai thẻ Phaser và Chorus, mục tiêu chỉnh lực nốt trống trả F04.02. Dừng đúng tiến trình thử sau mỗi lần. [Tổng hợp](acceptance.json) ở checkout sau khi đóng gói.

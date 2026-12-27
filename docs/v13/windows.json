@@ -1,8 +1,53 @@
 {
-  "sha256": "079c329de84624da54011adcc0644eb3b7c24224a61065cc9045c8e7130fb4be",
+  "sha256": "bc2905d335f82c833d6ad8379ceeccfe55387419957e92646c971c57a0772931",
   "index": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
   "files": 922,
   "lessons": 350,
   "disallowed": 0,
-  "known_secret_patterns": 0
+  "known_secret_patterns": 0,
+  "wheels": 60,
+  "wheel_members": 9447,
+  "wheel_secret_patterns": 9,
+  "wheels_matching_offline_cache": 60,
+  "wheel_google_key_patterns": 0,
+  "wheel_pem_markers": [
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/badcert.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/badkey.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/keycert.passwd.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/keycert.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/keycert2.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/ssl_key.passwd.pem"
+    ],
+    [
+      "future-1.0.0-py3-none-any.whl",
+      "future/backports/test/ssl_key.pem"
+    ],
+    [
+      "pyarrow-26.0.1-cp311-cp311-win_amd64.whl",
+      "pyarrow/arrow.dll"
+    ],
+    [
+      "tornado-6.6.2-cp311-abi3-win_amd64.whl",
+      "tornado/test/test.key"
+    ]
+  ],
+  "wheels_matching_lock": 60,
+  "arrow_dll_key_body_match": false
 }

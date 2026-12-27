@@ -1,0 +1,107 @@
+{
+  "candidate": "be80fc8e96355bc0b520490040f1b115b0a4ab37",
+  "release": "BLOCKED",
+  "platform": "Windows PC",
+  "frontend_sha256": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+  "tests": {
+    "pytest": {
+      "passed": 3999,
+      "warnings": 2,
+      "elapsed_s": 712.59
+    },
+    "vitest": 257,
+    "pc_combined_revisions": {
+      "evidence": "edge.json",
+      "build": "same frontend, backend changed during the suite",
+      "steps": {
+        "lint": 0,
+        "typecheck": 0,
+        "build": 0,
+        "unit": 0,
+        "list": 0,
+        "edge": 0,
+        "ids": 0,
+        "diff": 0
+      }
+    },
+    "edge_final_reruns": {
+      "overlap": true,
+      "workflows": {
+        "00": 14,
+        "10": 14,
+        "01": 14,
+        "11": 14
+      },
+      "minilm_configured": {
+        "00": 1,
+        "10": 1,
+        "01": 1,
+        "11": 1
+      },
+      "coach": 24,
+      "loop_after_socket_reset": 2
+    },
+    "installed": 72
+  },
+  "gemini": {
+    "live": "BLOCKED",
+    "calls": 0,
+    "authorized": 0,
+    "estimated_usd": 0,
+    "held": 0,
+    "dry": "dry-run.json"
+  },
+  "experts": {
+    "status": "NOT RUN",
+    "scenarios": 36,
+    "ratings": 0
+  },
+  "evaluation": {
+    "frozen": "evaluation.json",
+    "opened_regression": "regression.json",
+    "disputed": [
+      72
+    ],
+    "graph_increment": "FAIL",
+    "agent_increment": "FAIL",
+    "new_independent_validation": "NOT RUN"
+  },
+  "coverage": {
+    "keyword": "FAIL",
+    "optional_minilm": "PASS",
+    "scope": "internal development only"
+  },
+  "windows": "windows.json",
+  "boots": [
+    {
+      "provider": "offline",
+      "trace": [
+        "chapter",
+        "graph",
+        "verify"
+      ],
+      "health": 200,
+      "page": 200,
+      "lesson": "F04.02",
+      "tools": [
+        "fl-phaser",
+        "fl-chorus"
+      ]
+    },
+    {
+      "provider": "offline",
+      "trace": [
+        "chapter",
+        "graph",
+        "verify"
+      ],
+      "health": 200,
+      "page": 200,
+      "lesson": "F04.02",
+      "tools": [
+        "fl-phaser",
+        "fl-chorus"
+      ]
+    }
+  ]
+}

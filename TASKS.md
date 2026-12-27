@@ -1815,3 +1815,9 @@ Python full13g 3991/3991 qua 595,14 giây trước khi kiểm từng kết quả
 ## 27/12/2026 · 13.0 · từ d264fc1 · đối chiếu bộ đầy đủ và chuyển chủ đề
 
 PASS full13h 3995/3995 trong 566,61 giây. pc-00-77b63422 đạt 953/953 ID trong 111 tệp, 5998,95 giây, không retry, bỏ qua, flaky. tools.verify_pc13 xác nhận 600 ảnh. Bản dựng 5fe141d2, mã Python đã đổi giữa lượt. Kiểm mở rộng matrixD264 cờ 00 trượt hai ca do q.previous chặn đổi công cụ. nextTurnRed trượt 4/4, nextTurnGreen qua 4/4 sau sửa. nextTurnFull13 340/340 trong 54,73 giây. Cờ 10 đã qua hai ca. Xem tools.png 1366, bỏ đoạn giải thích trùng thao tác. PASS finalTurn13 80 qua trong 23,26 giây. Tiếp chạy lại 4 cờ, MiniLM, Python, phiếu, dry và đóng gói. 4 prompt chưa stage.
+
+## 27/12/2026 · 13.0 · ứng viên be80fc8 · giữ ngoại tuyến, chưa phát hành
+
+PASS full13i pytest 3999/3999 712,59 giây, 2 cảnh báo phụ thuộc. Lint, tsc, build, Vitest 257/257. Edge PC 953/953 ID duy nhất trên cùng frontend (mã backend đổi giữa lượt), currentList13 đối chiếu lại đủ ID. Mã chốt matrixBE80 14/14 từng cờ 00/10/01/11, denseBE80 1/1 từng cờ, extraBE80 24/24 có WinError 10054 lúc đóng socket, loopBE80 2/2 không tái hiện. Xem ảnh hai thẻ ở 1366 và 1920 zoom 125%. ev13BE80 239/240 mỗi cờ, nguyên FAIL 72. finalPanelBE transfer 16/16 từng cờ. dryBE80 G1–G3 mô phỏng, nguồn và DOM đạt. Gói kit13d đủ 350 bài. Cài sạch và restore 72/72. bootBE1 và bootBE2 HTTP 200, xem docs/v13/acceptance.json, windows.json và TEST-RESULTS.md. Bốn prompt người dùng ngoài Git. Không push hoặc phát hành.
+
+BLOCKED live13 0 yêu cầu, 0 USD. Chỉ chủ máy cấp qua lệnh trong docs/v13/LIVE-GEMINI.md. NOT RUN hai chuyên gia, phiếu .local-grading/v13/panel-be80fc8. Cần phân xử NewTone, đánh giá ngoài bộ đã mở, đo tiến bộ người học. FAIL FTS 296/350, MiniLM CPU đạt ngưỡng nội bộ 315/350. FAIL lợi ích tăng thêm Graph và Agent. Không nới ngưỡng, không chạy lại live12.
