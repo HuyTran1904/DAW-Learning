@@ -1825,3 +1825,7 @@ BLOCKED live13 0 yêu cầu, 0 USD. Chỉ chủ máy cấp qua lệnh trong docs
 ## 27/12/2026 · 13.0 · nghiệm thu Gemini thật trên 7cf44c3
 
 Chủ máy chạy đủ G1–G3. PASS kết nối, áp dụng và DOM 3/3. Từng ca khớp sổ gốc, preflight, revision và build. Đã xem ảnh. G2 xác nhận hai ô thay đổi trái chiều. G3 bỏ FPC, Graph tra Velocity và EQ, Gemini dùng cả hai. Sổ báo 2.625 token vào, 238 ra, ước tính 0,0057225 USD, không tạm giữ, còn 0 lượt. Không gọi lại. Dùng python -m tools.accept13 và python -m tools.live13 --report chỉ đọc. liveAudit13 91/91 qua trong 21,70 giây, một cảnh báo phụ thuộc. Xem docs/v13/LIVE-GEMINI.md và live-results.json. Bản ứng dụng và gói Windows không đổi. Chưa phát hành. Chờ hai chuyên gia, phân xử NewTone và đánh giá độc lập lợi ích Graph, Agent, độ phủ từ khóa và tiến bộ người học. Bốn prompt chưa stage.
+
+## 27/12/2026 · 14 · Nền 74cd81c
+
+Phụ lục SHA-256 094ecb26ddbf42b4b2e84b381d48a60093392febaf31462af346f11c9af525ba. 60/60 + 19/48, Vitest 257/257, Edge 8/8, eval13 239/240 ×4. Xem BASELINE, TEST-RESULTS và EVAL. Khóa 120 ca phát triển và 300 ca nội bộ trước sửa. Tiếp 13.0.1. Gemini 14 chưa cấp quyền, không gọi.
