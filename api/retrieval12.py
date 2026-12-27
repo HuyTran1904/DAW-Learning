@@ -138,7 +138,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
     from coach.tasks13 import action, operations
     tasks=operations(q.question)
     names=g.topics(q.question,q.daw)
-    if not a.observations and not a.choices and not q.previous and not a.clips:
+    from .teaching import followup
+    # The UI sends the last topic on every turn, even after changing tools.
+    continuing=q.previous and (q.question=="ôn kiến thức" or followup(q))
+    if not a.observations and not a.choices and not continuing and not a.clips:
         from coach.procedures13 import targets,rows_for,linked,exclusions
         request,omitted=exclusions(q.question)
         if omitted:
@@ -203,8 +206,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 if len(rows)>1:
                     from .mix_coach import Claim
                     for chapter,ref in zip(rows,a.sources,strict=True):
-                        for role,value in (("explanation",chapter["beginner"]),
-                                           ("procedure",chapter["note"]),
+                        intro=chapter["beginner"]
+                        action_text=chapter["note"].removeprefix(intro).strip() or chapter["note"]
+                        for role,value in (("explanation",intro),
+                                           ("procedure",action_text),
                                            ("verification",chapter["exercise"]["check"])):
                             a.claims.append(Claim(kind=role,text=value,scope="knowledge",evidence=[ref.id]))
                 a.scope="knowledge"

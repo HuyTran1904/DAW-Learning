@@ -119,6 +119,7 @@ def test_explicit_tools_are_covered_in_order(root: Path,monkeypatch,flags: str) 
             fields={c.kind:c.text for c in answer.claims if c.evidence==[ref.id]}
             assert fields["explanation"] and fields["procedure"] in answer.next_action
             assert fields["verification"] in answer.verify
+            assert not fields["procedure"].startswith(fields["explanation"])
 
 
 def test_linked_procedure_cannot_act_on_negated_tool() -> None:
@@ -160,3 +161,24 @@ def test_midi_recording_is_not_audio_capture(root: Path,monkeypatch,flags: str) 
         assert [s.id.partition(":")[0] for s in a.sources]==["fl-midi","fl-record"]
         assert "Edison" not in a.next_action and "Notes" in a.next_action
         assert a.next_action.index("Enable")<a.next_action.index("Notes")
+
+
+@pytest.mark.parametrize("flags",["00","01","10","11"])
+def test_switch_subject_keeps_both_requests_and_denials(root: Path,monkeypatch,flags: str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    q=Question(question="Không muốn dùng sidechain, làm sao nghe kick trên bass?",
+               guided=True,daw="FL Studio")
+    a=coach(q,root=root)
+    assert a.topic
+    for prompt,expected in [
+        ("So số tầng trên Phaser với độ sâu của Fruity Chorus",["fl-phaser","fl-chorus"]),
+        ("Không dùng Pitcher thì sao?",[]),
+    ]:
+        q=q.model_copy(update=dict(previous=a.topic,conversation=a.conversation,question=prompt))
+        a=coach(q,root=root)
+        assert [s.id.partition(":")[0] for s in a.sources]==expected
+        if expected:
+            assert len(a.claims)==6
+        else:
+            assert a.scope=="missing"
