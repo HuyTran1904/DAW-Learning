@@ -51,3 +51,9 @@ mem14red 3 lỗi trước sửa. mem14b 85/85 trong 9,17 s, gồm test schema 1 
 ## 13.6 · Nội bộ
 
 Sau khóa f7803df, first14 dừng vì nhầm audit off là có gọi. Sửa bộ đo chỉ kiểm số calls rồi chấm first14b, đối chiếu base14. Xem EVAL và internal.json. recheck-red 120 lỗi, recheck-b còn 20. recheck-c 132/132, related14 1282/1282, fixed14 còn Quantizer ở 10/01/11. zone-red lỗi cú pháp -k, zone-red2 3/4 trượt. Sau sửa zone1 136/136, fixed14b 300/300 mỗi cờ hồi quy, examunit 253/253 gồm 108 ca bắt buộc, examDOM 3/3 Edge, exit 0. Đã xuất blind14/forms cho 36 cặp, 35 cặp giống nhau, cần bổ sung tình huống phân biệt. Không điền phiếu. Chưa có chuyên gia hoặc thử nghiệm học viên.
+
+## 14.0 · kiểm gói d36d42f và thay đổi bộ đóng gói
+
+release_windows.py --help exit 0. pack14red thiếu hàm kiểm, pack14green 25/25. kit14a gói 906 tệp, 71/72 pytest vì TASKS.md bị loại nhưng vẫn bắt buộc. boots14a lỗi 422 do script gửi cả trường chỉ đọc, boots14b qua khi chỉ gửi profile và version. Không đổi API. Đã bỏ TASKS khỏi danh mục công khai, sửa nhắc mở launcher. kit14fix 23/23.
+
+kit14b dùng .local-grading/v10-wheels và .local-grading/v2-wheels, install.cmd --no-pause với offline.lock trên thư mục Máy thử. Cảnh báo Tcl/Tk với hai tiện ích cũ, không dùng GUI. 72/72 trong 21,99 s, exit 0. SHA-256 f4950ba009a0333c161124f44bb9c765602af92f2945141a4370bac21cb17546. 906 tệp, 350 bài, kiểm index e9ea89a8065406ee48bcc18a1f74759576ceabac842426c666a2c86618e39037, danh mục hash và các kiểu tệp nhạy cảm. boots14c tools.kit14 chạy FastAPI cổng động bốn lần qua môi trường đã cài, health, /today, lưu bài đầu, Ghost channels, backup và khôi phục riêng, quay về bản ghi ban đầu sau sửa. KB 110306d96f7ea36941930167bb8d677c0a1cfd1d4a5900283701844e91ddd10a. Không chạy Gemini.

@@ -1,6 +1,7 @@
 """Build the local Windows kit from reviewed source paths and locked binary wheels."""
 from argparse import ArgumentParser
-from hashlib import file_digest
+from hashlib import file_digest,sha256
+import json
 from pathlib import Path
 import tomllib
 import re
@@ -41,7 +42,7 @@ terms vocal wording workflows
 FIXED = (
     "app.py", "launch_exports.py", "restore_library.py", "release_windows.py",
     "install.cmd", "start.cmd", "start-exports.cmd", "restore.cmd", ".streamlit/config.toml",
-    "requirements-win311.lock", "pyproject.toml", "README.md", "TASKS.md",
+    "requirements-win311.lock", "pyproject.toml", "README.md",
     "docs/ACCURACY_CHECKS.md", "docs/AUDIO_ANALYSIS_SPEC.md", "docs/CURRICULUM_SPEC.md",
     "docs/ARCHITECTURE.md", "docs/GRADING.md", "docs/FIRST_SESSION_PILOT.md", "docs/TESTING.md",
     "coach/grading_sources.tsv", "coach/lesson_checks.tsv", "coach/lesson_guides.tsv",
@@ -152,13 +153,29 @@ def preview_files(root: Path) -> list[Path]:
     return files + assets
 
 
+PC_HELP = ("SETUP-WINDOWS.md","ARCHITECTURE.md","PRIVACY.md","ROLLBACK.md","RELEASE.md")
+
+
+def check_pc14(path: str, data: bytes) -> None:
+    if (path=="TASKS.md" or path.startswith(("docs/v11/","docs/v12/","docs/v13/","tools/"))
+            or path.startswith("docs/v14/") and path[9:] not in PC_HELP
+            or re.search(r"(?i)(?:^|/)(?:\.env|private\.json|.*\.(?:pem|key|db|log|bak|sqlite3?|mid|wav|flp))$",path)
+            or re.search(rb"AIza[\w-]{35}|-----BEGIN (?:RSA )?PRIVATE KEY-----",data)):
+        raise ValueError("Restricted PC kit content")
+
+
 def build(root: Path, folder: Path, destination: Path, *, preview: Path | None = None) -> Path:
     source_files = sources(root)
     pins, wheels = locked_wheels(root/"requirements-win311.lock", folder)
     version = Version(tomllib.loads((root/"pyproject.toml").read_text(encoding="utf-8"))["project"]["version"])
     name = f"DAW-Learning-{version}-win64"
+    pc14=preview is not None and (root/"api/inspect14.py").is_file()
     if preview is not None:
         source_files += preview_files(root)
+        if pc14:
+            source_files=[f for f in source_files if f.relative_to(root).as_posix()!="TASKS.md"
+                          and not f.relative_to(root).as_posix().startswith(("docs/v11/","docs/v12/","docs/v13/","tools/"))]
+            source_files.extend(root/"docs/v14"/doc for doc in PC_HELP)
         more_pins, extra = locked_wheels(root/"requirements-v2-win311.lock",preview)
         if {file.name for file in wheels}.intersection(file.name for file in extra):
             raise ValueError("Duplicate preview wheel")
@@ -173,8 +190,19 @@ def build(root: Path, folder: Path, destination: Path, *, preview: Path | None =
             entry.compress_type = ZIP_STORED if relative.endswith(".whl") else ZIP_DEFLATED
             archive.writestr(entry, data)
 
+        hashes={}
         for file in source_files:
-            write(file.relative_to(root).as_posix(), file.read_bytes())
+            path=file.relative_to(root).as_posix()
+            data=file.read_bytes()
+            if pc14:
+                if file.resolve()!=file.absolute() or path in hashes:
+                    raise ValueError("Invalid PC kit path")
+                check_pc14(path,data)
+                hashes[path]=sha256(data).hexdigest()
+            write(path,data)
+        if pc14:
+            write("pc14.json",json.dumps(dict(version="14.0-pc-offline",sha256=hashes),
+                                         sort_keys=True,indent=2).encode())
         write("offline.lock", pins)
         for file in wheels:
             write(f"wheels/{file.name}", file.read_bytes())

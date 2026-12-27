@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 14.0 · Ứng viên PC ngoại tuyến
+
+- Làm rõ phạm vi điều khiển FL Studio, tách hỏi ý kiến, nghe tạm và áp dụng. Khóa preview theo phiên.
+- Bổ sung từ vựng tìm bài và bài tự kiểm từ nguồn đã xác minh. Hỏi lại khi thiếu WAV, MIDI hoặc stem phù hợp.
+- Đo cục bộ, cân mức A/B, đọc nhịp và pedal. Hẹn ôn theo số đo, giữ riêng buổi bị lỡ. Sổ cũ được sao lưu trước lần ghi đầu tiên.
+- Giữ nguyên 350 bài. Chưa bật mặc định Graph, Agent hay Gemini 14.
+
 ## 10.0 · Bản phát triển trên PC
 
 - Gói sao lưu ZIP v1 giữ cả lịch sử lớp và sổ dự án. Có xem trước và khôi phục sang thư viện riêng. Tệp SQLite đơn cũ được cảnh báo nếu không mang theo sổ.

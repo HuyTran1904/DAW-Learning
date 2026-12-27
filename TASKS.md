@@ -1853,3 +1853,7 @@ mem14b 85/85, mem-ui1 257 Vitest và 8 Edge. Khóa mã ứng dụng tại commit
 ## 27/12/2026 · 13.6 · sau f7803df
 
 Lần đầu 254/253/223/223 trên 300, FAIL. Đã mở để sửa, hồi quy 300/300 ×4, 253/253 Python và 3 Edge. Xem EVAL và internal.json. Không bật Graph hay Agent. Còn chấm mù và học viên NOT RUN, Gemini BLOCKED. Tiếp kiểm toàn PC, đóng gói và bàn giao.
+
+## 27/12/2026 · 14.0 · bộ cài sau d36d42f
+
+kit14b 72/72, boots14c 4 lần khởi động, 54 tình huống mù. Python python14a và PC 00 baa7fcf5-1a33-431f-9b43-c74366657ce2 từ d36d42f đang chạy. Đang thử thêm truy vấn theo khái niệm trong nhánh Graph tắt mặc định. lex-red trượt 2/15, chưa chốt bảng mới. Tiếp tục xác minh và đóng lại nếu thay đổi.

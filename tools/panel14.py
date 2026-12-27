@@ -3,13 +3,13 @@ from __future__ import annotations
 
 import argparse
 import csv
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import secrets
 from statistics import mean
 
+from .teaching12 import Case
 from .panel13 import CASES, EXTRA, HEADER, SLOTS, GROUPS, fingerprint, read, evaluate, kb
 
 FORMAT="paired-pc14-v1"
@@ -23,17 +23,45 @@ def dump(file: Path, obj: object) -> None:
 def collect(path: Path) -> None:
     kb.build(kb.DEFAULT)
     cases=list(CASES)+EXTRA
+    for kind,texts in {
+        "voices":[
+            "Câu bè R&B đang khô, em muốn thử độ nối bằng Articulate.",
+            "Trên hợp âm bè phụ, cho em một bài thử với Fruity Phaser.",
+            "NewTone làm sao vi chỉnh một nốt hát mà giữ nguyên hai nốt cạnh nó?",
+            "Có thể suy velocity từ bản thu bè dạng WAV không?",
+            "Từ câu hát trong NewTone em muốn chuyển sang MIDI rồi đảo ngang câu đó trong Piano roll.",
+            "Em lỡ Ctrl A trong Piano roll lúc xếp bè, bỏ chọn sao?"
+        ],
+        "hats":[
+            "Hi-hat Trap chìm quá thì em nghe thử gì trước?",
+            "Mình muốn hi hat bớt chói mà tránh EQ.",
+            "Cho em một bài thử với Quantizer Sensitivity để chỉnh nốt sát lưới.",
+            "Đã gõ tay một đoạn nhưng quên ghi, làm sao lấy lại nốt MIDI vừa chơi?",
+            "Chuyển riêng hi hat sang pattern mới, để clap ở lại.",
+            "Đọc mức RMS từ MIDI trống được chứ?"
+        ],
+        "hook":[
+            "Hạ lực đánh nốt đầu hook nhưng giữ nguyên tempo thì làm sao?",
+            "Muốn lưu lại project có nốt MIDI của đoạn hook trong bản Trial.",
+            "Cứ nhìn RMS là chọn được điệp khúc hay hơn à?",
+            "Trong đoạn chuyển sang hook, cho em bài tập với Fruity Filter.",
+            "Muốn gõ hook nhưng phím đàn ngoài im mà bấm chuột lại có tiếng.",
+            "Trong điệp khúc cần kick tách khỏi bass mà không muốn dùng Fruity Limiter, thử sidechain bằng gì?"
+        ]
+    }.items():
+        cases.extend(Case(kind,q,"") for q in texts)
     dump(path,[[c.kind,c.prompt,evaluate(c,"scoped",kb.DEFAULT)[0]] for c in cases])
 
 
 def export(folder: Path, old: list, new: list) -> None:
-    if len(old)!=36 or len(new)!=36 or len({p for _,p,_ in old})!=36:
+    count=len(old)
+    if count not in (36,54) or len(new)!=count or len({p for _,p,_ in old})!=count:
         raise ValueError("count")
     folder.mkdir()
     rng=secrets.SystemRandom()
     pairs=list(zip(old,new,strict=True))
     rng.shuffle(pairs)
-    order=[0,1]*18
+    order=[0,1]*(count//2)
     rng.shuffle(order)
     rows=[]
     key={}
@@ -54,8 +82,8 @@ def export(folder: Path, old: list, new: list) -> None:
             writer=csv.writer(f)
             writer.writerow(HEADER)
             writer.writerows(rows)
-    dump(folder.parent/(folder.name+".private.json"),dict(version=FORMAT,rows=key))
-    dump(folder/"status.json",dict(version=FORMAT,status="NOT RUN",scenarios=36,ratings=0))
+    dump(folder.parent/(folder.name+".private.json"),dict(version=FORMAT,count=count,rows=key))
+    dump(folder/"status.json",dict(version=FORMAT,status="NOT RUN",scenarios=count,ratings=0))
 
 
 def grade(folder: Path) -> dict:
@@ -65,7 +93,10 @@ def grade(folder: Path) -> dict:
     if key["version"]!=FORMAT or json.loads((folder/"status.json").read_bytes())["version"]!=FORMAT:
         raise ValueError("version")
     lookup=key["rows"]
-    if set(lookup)!={f"{i+1:02}{letter}" for i in range(36) for letter in "AB"}:
+    count=key["count"]
+    if count not in (36,54):
+        raise ValueError("count")
+    if set(lookup)!={f"{i+1:02}{letter}" for i in range(count) for letter in "AB"}:
         raise ValueError("ids")
     a,b=[read(folder/(slot+".csv"),lookup,set(lookup)) for slot in SLOTS]
     disputes=[]
@@ -82,7 +113,7 @@ def grade(folder: Path) -> dict:
         results[str(13+m)]={"mean":mean(scores.values()),
             "groups":{g:mean(score for k,score in scores.items() if lookup[k]["group"]==g) for g in GROUPS}}
     status="BLOCKED" if critical or disputes else "PASS" if results["14"]["mean"]>=8 else "FAIL"
-    return dict(status=status,critical=critical,disputes=disputes,ratings=144,results=results)
+    return dict(status=status,critical=critical,disputes=disputes,ratings=4*len(lookup),results=results)
 
 
 if __name__=="__main__":
