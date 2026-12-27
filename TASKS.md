@@ -1865,3 +1865,7 @@ kit14b 72/72, boots14c 4 lần khởi động, 54 tình huống mù. Python pyth
 ## 27/12/2026 · 14.0 · ứng viên sau a6cab37
 
 Tách câu tự kiểm trong MixCoach sau khi xem DOM. Lượt trước đủ 4884 Python và 962 Edge. layoutGreen 11/11, speed14 đạt p95 và giữ điểm 239/240. Tiếp kiểm lại trên bản dựng mới, đóng lại ZIP, chạy kiểm H1–H6 mô phỏng. Không gọi live.
+
+## 27/12/2026 · 14.0 · xử lý ngoại lệ sau e2d7657
+
+e80558c6 đủ ca nhưng còn traceback của asyncio Windows. Đã tái hiện hai launcher, sửa và kiểm closeGreen2 110/110, closePC 8/8. Tiếp kiểm cuối trên mã máy chủ mới, đóng gói lại, không sử dụng biên nhận cũ cho bản mới.

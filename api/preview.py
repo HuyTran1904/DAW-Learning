@@ -13,6 +13,7 @@ from uuid import UUID
 
 import uvicorn
 
+from .server_loop import SERVER_LOOP
 from .main import BUILD, create_app
 
 
@@ -29,7 +30,7 @@ def run(path: Path, port: int, *, launch: bool = False) -> None:
             knowledge.prepare()
         except (OSError, sqlite3.Error, ValueError, KeyError, TypeError):
             print("Không cập nhật được kho Coach. Kiểm tra lại với tools.coach_kb validate.",flush=True)
-        server=uvicorn.Server(uvicorn.Config(create_app(path),host="127.0.0.1",port=port,access_log=False))
+        server=uvicorn.Server(uvicorn.Config(create_app(path),host="127.0.0.1",port=port,access_log=False,loop=SERVER_LOOP))
         url=f"http://127.0.0.1:{sock.getsockname()[1]}/today"
         def open_browser() -> None:
             while not server.started and not server.should_exit:

@@ -7,6 +7,7 @@ import time
 
 import uvicorn
 
+from .server_loop import SERVER_LOOP
 from .main import create_app
 
 
@@ -20,7 +21,7 @@ def main() -> None:
             # The parent still waits for this process to exit before restarting.
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(("127.0.0.1", int(sys.argv[2])))
-        server = uvicorn.Server(uvicorn.Config(create_app(root/"test.sqlite3"), log_level="error"))
+        server = uvicorn.Server(uvicorn.Config(create_app(root/"test.sqlite3"), log_level="error", loop=SERVER_LOOP))
 
         def monitor() -> None:
             while not server.started:

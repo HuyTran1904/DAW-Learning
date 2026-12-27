@@ -17,11 +17,12 @@ import uvicorn
 from pathlib import Path
 from coach import knowledge
 from api.main import create_app
+from api.preview import SERVER_LOOP
 import socket
 knowledge.prepare()
 with socket.socket() as sock:
     sock.bind(("127.0.0.1",0))
-    server=uvicorn.Server(uvicorn.Config(create_app(Path(sys.argv[1])),log_level="warning",access_log=False))
+    server=uvicorn.Server(uvicorn.Config(create_app(Path(sys.argv[1])),log_level="warning",access_log=False,loop=SERVER_LOOP))
     def close():
         import time
         while not server.started:

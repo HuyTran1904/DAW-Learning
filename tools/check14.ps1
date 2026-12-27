@@ -60,6 +60,10 @@ function Invoke-DawCheck([string]$Step,[string]$Program,[string[]]$Arguments) {
  foreach($file in "$prefix.out","$prefix.err"){
   $s=Get-Content -LiteralPath $file -Raw
   if($s){
+   # An uncaught ASGI callback can escape even when all page assertions pass.
+   if($Step -like "edge*" -and $file -eq "$prefix.err" -and $s -match "Exception in callback|Traceback [(]most recent call last[)]"){
+    $code=1
+   }
    $s=$s.Replace($PWD.Path,"<repo>").Replace($env:USERPROFILE,"<home>") -replace 'AIza[\w-]{35}|(?i:x-goog-api-key|authorization|GEMINI_API_KEY)[^\r\n]*','[redacted]'
    Set-Content -LiteralPath $file -Value $s -Encoding UTF8
   }
