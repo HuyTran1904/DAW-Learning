@@ -1000,6 +1000,42 @@
       "scope12": 30,
       "failures": 0
     },
-    "human_review": "NOT RUN"
+    "human_review": "NOT RUN",
+    "kit": {
+      "sha256": "ea80de93f1e4531b11b7e4c3ff536dc73ceecc57efb20165b97b93d28f319bf8",
+      "index": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+      "files": 906,
+      "lessons": 350,
+      "disallowed": 0,
+      "known_secret_patterns": 0
+    },
+    "kit_commit": "2b4ccbc",
+    "kit_tests": 72,
+    "kit_edge": 7,
+    "boot": {
+      "health": 200,
+      "page": 200,
+      "provider": "offline",
+      "tools": [
+        "chapter",
+        "graph",
+        "verify"
+      ]
+    },
+    "python": {
+      "full_run_passed": 3785,
+      "later_additions_passed_separately": 5,
+      "final_collection": 3790,
+      "warnings": 2
+    },
+    "edge": {
+      "affected_files": 65,
+      "passed": 166,
+      "unique": 166,
+      "failed": 0,
+      "skipped": 0
+    },
+    "unit": 233,
+    "additional_provider_calls": 0
   }
 }

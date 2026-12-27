@@ -18,6 +18,21 @@ Những lượt chạy con không cộng dồn vào tổng. Thư mục bằng ch
 - Kiểm API trên 120 câu chính và 30 câu bổ sung đều qua. Bộ contract27b đạt 96/96, pkgtests27 đạt 22/22, lint và typecheck thành công, Vitest 233/233. Giữ nguyên build frontend của lần live. Thư mục log ở .local-grading/v12.
 - Lệnh kiểm biên nhận chỉ đọc là `python -m tools.accept12` từ môi trường đã cài của checkout gốc. Không sử dụng lại runner live.
 
+### Kiểm lại trên Windows
+
+| Phạm vi | Đạt | Trượt | Bỏ qua | Bằng chứng |
+|---|---:|---:|---:|---|
+| pytest toàn bộ tại thời điểm bắt đầu | 3785 | 0 | 0 | full27/pytest.log, 553,54 s, hai cảnh báo phụ thuộc |
+| Kiểm bổ sung sau khi bắt đầu pytest | 5 | 0 | 0 | test_receipt_contract12.py trong contract27b, đã liệt kê 3790 ca ở collect27 |
+| Vitest | 233 | 0 | 0 | front27/test-unit.log |
+| Edge liên quan đến thay đổi | 166 | 0 | 0 | edge27b/coverage.json khớp 166 ID trong 65 tệp |
+| pytest cài sạch | 72 | 0 | 0 | kit27/trial.log |
+| Edge từ gói cài sạch, bật cả hai cờ | 7 | 0 | 0 | kitpc27/test.log, evidence12, loop12 và studies75, 1366×768 và 1920×1080 |
+
+Gói thử nội bộ ở 2b4ccbc, đường dẫn .local-grading/v12/kit27/DAW-Learning-2-preview-win64.zip. SHA-256 `ea80de93f1e4531b11b7e4c3ff536dc73ceecc57efb20165b97b93d28f319bf8`. Có đủ 350 bài, 906 tệp, đối chiếu các tệp api, coach và frontend/dist với checkout. Kiểm tên tệp và mẫu khóa đã biết trong mã không phát hiện DB cá nhân, khóa hoặc log. Không quét nội dung bên trong wheel. Lệnh start-v2.cmd --test đã chạy từ thư mục mới, health và today trả 200, dùng ngoại tuyến, tra chương → graph → kiểm nguồn. Đã dừng phiên thử. Xem kit27/audit.json và boot27/boot.json. Chưa phát hành. Hồ sơ kiểm thử sau khi đóng gói nằm ở checkout.
+
+Không cộng các bộ chạy con hoặc mượn 943 kết quả của 26/12 cho bản sửa. Bộ Edge mới tập trung ở Coach và luồng học liên quan. Không chạy lại toàn bộ giáo trình trên backend sửa ngày 27/12.
+
 ## Bản thử 20c3d47 · kết quả ngày 26/12 trước khi sửa định tuyến
 
 - PASS lệnh `& $py -m pytest -q --tb=short` tại all12, 3748/3748 trong 532,23 giây. Hai cảnh báo phụ thuộc, không có ca bỏ qua. PASS matrix12 với rerank 24/24. PASS qwen2.5:0.5b, một lượt review76.guide thật bằng CPU, ưu tiên b4-grid, 7146 ms gồm tải 4310 ms.

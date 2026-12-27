@@ -55,3 +55,7 @@ PASS 150/150 qua TestClient (confirm12 và scope12), gồm ca nhiều ý và t�
 ## 27/12/2026 · Nghiệm thu tích hợp từ 49729c1
 
 PASS đối soát L1–L3 thật tại c0532ab, so khớp Context sau sửa. PASS confirm27 đủ 124/124 ý, 0/30 nhận sai. PASS finalcards27 cả hai luồng 24/24, lint và typecheck, Vitest 233/233, pkgtests27 22/22. Không gửi lại. Giữ riêng kết quả 943 ca ở bản trước. Đang kiểm thử hồi quy bản sửa và chuẩn bị gói mới.
+
+## 27/12/2026 · Chốt kiểm tra kỹ thuật tại 2b4ccbc
+
+PASS full27 3785/3785 và 5 ca mới riêng, Edge 166/166 ca ảnh hưởng ở 65 tệp, Vitest 233/233. PASS kit27 cài sạch 72/72 và kitpc27 Edge 7/7, kiểm ảnh có đúng shaker, start-v2.cmd --test, checksum và 350 bài. Xem TEST-RESULTS.md và acceptance.json. Gemini thật đã đạt trên c0532ab, không gọi lại, đã dùng hết 3 lượt. Không phát hành hoặc bật cờ mặc định. NOT RUN thẩm định sư phạm độc lập. Ba tài liệu đầu vào chưa theo dõi giữ nguyên.
