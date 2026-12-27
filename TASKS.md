@@ -1771,3 +1771,7 @@ Lần đầu tools.transfer13 đạt 8/16 mặc định, 5/16 khi bật cờ. S�
 ## 27/12/2026 · 13.0 · sau 38cb556 · NewTone
 
 Kiểm tài liệu hãng, tách thao tác theo đường cao độ và màu nguyên âm. Tái hiện newtonetest 9/10 do bộ lọc bỏ công cụ riêng lẻ, sửa ở bước chọn mục, newtonetest2 10/10 qua 2.51s. Vẫn giữ lỗi nhãn 72. Đang chạy final ddb7c28b, cần chạy lại Python và eval13 trên mã sau thay đổi. Bốn prompt ngoài Git.
+
+## 27/12/2026 · 13.0 · từ 15bce30 · lỗi hồi quy kho kiến thức
+
+Bộ Python ddb7c28b đang chạy báo lỗi natural_requests35 và paraphrases35. Tái hiện cả hai nhóm paraphrases và workflows, nguồn mute mới lấn velocity. Sửa compatible trong knowledge, chỉ xét khi có thao tác tắt bật. testFindRC2 2 qua 8.28s, racktest13 18 qua 3.21s. Tiếp chạy lại đầy đủ Python, đợi toàn bộ Edge 1 worker. Không thay dữ liệu hay bộ nhãn. 4 prompt ngoài Git.

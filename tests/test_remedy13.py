@@ -60,3 +60,9 @@ def test_pitch_contour_and_vowel_colour_are_distinct(root:Path) -> None:
         answer=coach(Question(question=f"Chỉnh {param} trong NewTone",guided=True,daw="FL Studio"),root=root)
         assert answer.sources[0].id.startswith(key+":")
         assert action in answer.next_action
+
+
+def test_rack_is_not_a_mute_request(root:Path) -> None:
+    for query in ("Trong Channel Rack, chỉnh độ nhấn từng ô", "Thay đổi độ mạnh trong Channel Rack"):
+        assert not any(hit["id"]=="fl-mute-channel" for hit in kb.search(query,root)[1])
+    assert kb.search("Mute channel trong Channel Rack",root)[1][0]["id"]=="fl-mute-channel"
