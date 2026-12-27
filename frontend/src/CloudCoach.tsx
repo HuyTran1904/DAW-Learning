@@ -40,7 +40,7 @@ export function Receipt({audit:a}:{audit:Audit}){
     unavailable:"Không mở được dữ liệu trên máy.",disabled:"Kết nối bị tắt.",
   };
   return <details className="inference">
-    <summary>{a.status==="applied"?"Gemini chọn cách luyện và câu tự kiểm":a.status==="simulated"?"Mô phỏng":
+    <summary>{a.status==="applied"?(a.applied?.includes("intent")?"Gemini chọn trọng tâm, giả thuyết và cách tự kiểm":"Gemini chọn cách luyện và câu tự kiểm"):a.status==="simulated"?"Mô phỏng":
       "Ngoại tuyến · "+(reason[a.reason??""]||"Không xác minh được phản hồi.")}</summary>
     {a.status==="applied"&&<small>Ứng dụng đã đối chiếu trường sử dụng. Chưa có giáo viên thẩm định.</small>}
     <p>{a.received||a.requested} · {a.calls} lượt · {a.elapsed_ms} ms · {a.input_tokens} token vào · {a.output_tokens} ra · {a.thoughts} suy luận</p>
@@ -102,10 +102,15 @@ export function CoachSettings(){
 }
 
 export function Teaching({lesson:l}:{lesson:Lesson}){
-  return <section className="atelierEvidenceBox">
+  return <section className={"atelierEvidenceBox"+(l.frame13?" teaching13":"")}>
     <h3>{l.direct}</h3>
+    {l.frame13 && <div className="lessonGoal">Mục tiêu · {l.frame13.goal}</div>}
     <p><strong>Thử trước · </strong>{l.action}</p>
     <p><strong>Tự kiểm · </strong>{l.check}</p>
+    {l.frame13 && <div className="lessonContext">
+      <p>{l.frame13.preserve}</p><p>{l.frame13.explanation}</p>
+      <small>Máy giữ số đo, giới hạn và thao tác. Trọng tâm được chọn · {l.frame13.intent}</small>
+    </div>}
     {!!l.hypothesis&&<p>Giả thuyết · {l.hypothesis}</p>}
     {!!l.limit&&<small>{l.limit}</small>}
     {!!l.followup&&<p>{l.followup}</p>}

@@ -9,7 +9,9 @@ async function main(){
   const page=await browser.newPage({viewport:{width:1366,height:768}});
   page.setDefaultTimeout(42000);
   let r,container;
-  if(id==="L2"){
+  const modern=id.startsWith("G");
+ const receiptLabel=mode==="live"?(modern?"Gemini chọn trọng tâm, giả thuyết và cách tự kiểm":"Gemini chọn cách luyện và câu tự kiểm"):"Mô phỏng";
+ if(id==="L2"||id==="G2"){
    await page.goto(url+"/learn/song?style=trap");
    await page.getByLabel("Hồ sơ làm nhạc").fill("PC");
    await page.getByLabel("Tên bài").fill("Listen");
@@ -26,6 +28,7 @@ async function main(){
     assert(response.request().headers()["x-coach-action"]);
     if(response.status()!==200)console.error("HTTP-"+slot+"-"+response.status());
     assert.equal(response.status(),200);
+    if(modern&&slot==="B")r=await response.json();
     await ui.locator(".measured").waitFor();
     if(slot==="A")await ui.getByLabel("Bản MIDI B").waitFor();
    }
@@ -35,10 +38,15 @@ async function main(){
    const text=await box.innerText();
    const check=(await box.locator("p").nth(1).innerText()).replace(/^Tự kiểm · /,"");
    assert(text.includes("b2-grid") && text.includes("xa đích hơn"));
-   assert((await container.innerText()).includes(mode==="live"?"Gemini đã soạn hướng dẫn":"Mô phỏng"));
+   assert((await container.innerText()).includes(receiptLabel));
+   if(modern)assert(text.includes("gần đích hơn") && text.includes("b1-grid"));
    const receipt=container.locator(".inference code");
    const [id,revision]=(await receipt.textContent()).split(" ");
-   console.log(JSON.stringify({dom:true,id,revision,check:require("node:crypto").createHash("sha256").update(check).digest("hex")}));
+   if(modern){
+    await box.scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(folder,"study.png")});
+   }
+   console.log(JSON.stringify({dom:true,id,revision,...(modern?{used:r.lesson11.claims.flatMap(c=>c.evidence_ids),source_ids:(r.sources12||[]).map(x=>x.id.split(":")[0])}:{}),check:require("node:crypto").createHash("sha256").update(check).digest("hex")}));
    return;
   }else{
    await page.goto(url+"/studio/analyze");
@@ -53,6 +61,18 @@ async function main(){
    assert(q.guided && q.cloud);
    r=await response.json();
    assert.equal(response.status(),200);
+   if(modern){
+    assert.equal(r.lesson11.frame13.version,"pc-13.1");
+    assert(r.cloud.applied.includes("check") && r.cloud.applied.includes("intent"));
+    if(id==="G1")assert(r.sources[0].id.startsWith("fl-edit:") && r.lesson11.action.includes("mép phải"));
+    if(id==="G3"){
+     assert.equal(r.trace12[0].result,"conflict");
+     assert(r.trace12.some(t=>t.tool==="graph" && t.ids.length===2));
+     assert.equal(r.lesson11.claims.length,2);
+     assert(/Velocity/.test(r.lesson11.action)&&/EQ/.test(r.lesson11.action));
+     assert(!/swing/i.test(JSON.stringify(r.lesson11)));
+    }
+   }
    if(id==="L1"){
     assert(r.sources.some(s=>s.id.startsWith("trap-potila:")));
     assert(/chưa đo/i.test(r.lesson11.limit));
@@ -72,8 +92,12 @@ async function main(){
   const text=await box.innerText();
   for(const key of ["direct","action","check","limit"])assert(text.includes(r.lesson11[key]));
   assert(!text.includes("toàn bài hay hơn"));
+  if(modern){
+   for(const key of ["hypothesis","followup"])assert(text.includes(r.lesson11[key]));
+   await page.screenshot({path:path.join(folder,"coach.png")});
+  }
   const label=await container.innerText();
-  assert(label.includes(mode==="live"?"Gemini đã soạn hướng dẫn":"Mô phỏng"));
+  assert(label.includes(receiptLabel));
   console.log(JSON.stringify({dom:true,id:r.cloud.request_id,source_ids:(r.sources||[]).map(x=>x.id.split(":")[0]),
     used:r.lesson11.claims.flatMap(c=>c.evidence_ids),trace:r.trace12||[]}));
  }finally{await browser.close()}

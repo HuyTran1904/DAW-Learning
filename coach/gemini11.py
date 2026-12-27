@@ -70,7 +70,7 @@ def payload(context: Context, instruction: str, response: type[Strict], key: str
     text = context.model_dump_json()
     # Inspect each field independently. Reject encoded paths and split credentials,
     # while retaining ordinary A/B notation, 4/4 and technical units.
-    for value in (context.question,context.goal,context.revision,*context.topics,*context.facts,*context.constraints):
+    for value in (context.question,context.goal,context.revision,*context.topics,*context.facts,*context.constraints,*getattr(context,"choices",[])):
         decoded = unquote(unquote(value))
         compact = "".join(decoded.split())
         from .intent import fold
@@ -152,6 +152,11 @@ async def generate(library: Path, action: Action, context: Context, *,
         return reject("missing_key")
     if auto and transport is None:
         from .trials12 import LIBRARY,permission
+        if case in {"G1","G2","G3"}:
+            from .trials13 import permission
+            from .teaching13 import Selection
+            if response is not Selection:
+                return reject("disabled")
         if library.resolve()!=LIBRARY.resolve() or not case or permission():
             return reject("disabled")
     if not re.fullmatch(r"[A-Za-z0-9_\-.]+",key):
@@ -159,13 +164,21 @@ async def generate(library: Path, action: Action, context: Context, *,
     if transport is not None and not isinstance(transport,httpx.MockTransport):
         return reject("disabled")
     if transport is None and (os.getenv("CI") or os.getenv("PYTEST_CURRENT_TEST")
-                              or auto and os.getenv("DAW_GEMINI_LIVE") != "1"):
+                              or auto and not case.startswith("G") and os.getenv("DAW_GEMINI_LIVE") != "1"):
         return reject("disabled")
     if not SLOT.acquire(False):
         return reject("busy")
     try:
         try:
-            body = payload(context, instruction, response, key)
+            try:
+                body = payload(context, instruction, response, key)
+            except ValueError as exc:
+                if str(exc)!="context" or not hasattr(context,"choices"):
+                    raise
+                # The personal goal and style are optional. Never truncate
+                # required observations, constraints, options or source notes.
+                trimmed=context.model_copy(update={"goal":"","style":""})
+                body=payload(trimmed,instruction,response,key)
         except ValueError:
             return reject("privacy")
         if disconnected and await disconnected():

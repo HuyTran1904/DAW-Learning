@@ -17,17 +17,29 @@ if TYPE_CHECKING:
 async def explain(request: Request, report: "Report75 | ReviewResult", context: Context) -> None:
     action=Action.model_validate_json(request.headers["x-coach-action"])
     trial=getattr(request.app.state,"trial12",None)
-    if trial and (trial.case!="L2" or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
+    from coach import teaching13 as t
+    modern=t.enabled() and (not trial or trial.case.startswith("G"))
+    if trial and (trial.case!=("G2" if modern else "L2") or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
         return
     def current() -> None:
         if getattr(report,"graph_generation","") or getattr(report,"trace12",[]):
             graph.checked(kb.DEFAULT,report.index_version,report.graph_generation,
                           tuple(s.id.split(":")[0] for s in report.sources12))
+    if modern:
+        sources=[s.id.split(":")[0] for s in getattr(report,"sources12",())]
+        context,refs=t.prepare(context,sources)
     options=trial.options(context,action.epoch) if trial else {}
     plan=None
-    def validate(choice: LessonChoice) -> None:
+    def validate(choice: LessonChoice | t.Selection) -> None:
         nonlocal plan
         current()
+        if modern:
+            plan=t.assemble(context,refs,choice,summary=context.facts[0].partition("|")[2],
+                action=getattr(report,"advice","") or getattr(report,"action",""),
+                limitation=context.constraints[0][:300],preserve="Giữ cùng đoạn và cùng mốc thời gian.",
+                explanation=" ".join(f.partition("|")[2] for f in context.facts[1:] if f.startswith("M"))
+                    or "Chỉ đối chiếu đúng vị trí này. Nghe trong cả câu trước khi quyết định sửa.")
+            return
         plan=compose(context,choice,summary=context.facts[0].partition("|")[2],
             action=getattr(report,"advice","") or getattr(report,"action",""),
             limitation=context.constraints[0][:300],required={x.split("|")[0] for x in context.facts})
@@ -37,15 +49,16 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
         report.trace12=[]
         report.sources12=[]
         return
-    audit,lesson=await generate(request.app.state.library11,action,context,response=LessonChoice,
-        instruction=CONTRACT,validate=validate,
+    audit,lesson=await generate(request.app.state.library11,action,context,response=t.Selection if modern else LessonChoice,
+        instruction=t.CONTRACT if modern else CONTRACT,validate=validate,
         disconnected=request.is_disconnected,**options)
     if trial:
         trial.result=audit.model_dump()
         rows=report.findings
+        expected=("240 → -17 tick","2160 → +38 tick") if modern else ("240 → +30 tick","2160 → -24 tick")
         if (plan and audit.revision==report.revision
                 and [(r.a,r.b,r.direction) for r in rows]==[(1,0,"closer"),(0,1,"farther"),(0,0,"equal"),(0,0,"equal")]
-                and "240 → +30 tick" in rows[0].detail and "2160 → -24 tick" in rows[1].detail):
+                and expected[0] in rows[0].detail and expected[1] in rows[1].detail):
             from hashlib import sha256
             trial.check=sha256(plan.check.encode()).hexdigest()
             trial.identifier=report.priority
@@ -57,7 +70,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
         report.sources12=[]
         audit.status,audit.reason,audit.applied="fallback","revoked",[]
         return
-    if isinstance(lesson,LessonChoice) and plan:
+    if isinstance(lesson,(LessonChoice,t.Selection)) and plan:
         report.lesson11=plan
 
 
@@ -111,7 +124,11 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
         if other and other.metric:
             facts.append("M1|"+other.metric.describe(report.revision))
             constraints.append("Có vị trí khác thay đổi theo chiều khác. Không suy rộng cho toàn bài.")
-    facts.extend(f"S{i}|{s.note}" for i,s in enumerate(report.sources12))
+    # A request about a single measured position needs only that reading.
+    # Keep the associated practice chapter local in the legacy why flow.
+    from coach.teaching13 import enabled as use_frame
+    if not why or use_frame():
+        facts.extend(f"S{i}|{s.note}" for i,s in enumerate(report.sources12))
     await explain(request,report,Context(question="Vì sao ở vị trí này?" if why else "Nên thử gì trước?",
         style={"hats":"Trap","voices":"Pop R&B","hook":"Modern Pop"}[report.kind],
         facts=facts,goal=report.goal,revision=report.revision,constraints=constraints))

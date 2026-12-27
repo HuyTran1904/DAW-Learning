@@ -91,7 +91,12 @@ class Budget:
             cost = db.execute("SELECT COALESCE(SUM(cost),0) FROM calls WHERE month=?", (month,)).fetchone()[0]
             if cost + HOLD > cap:
                 return "budget"
-            if auto:
+            campaign=auto and case in ("G1","G2","G3")
+            if campaign:
+                from .trials13 import reserve
+                if reason:=reserve(db,uid,epoch,case):
+                    return reason
+            elif auto:
                 n, total = db.execute("SELECT COUNT(*),COALESCE(SUM(cost),0) FROM calls WHERE auto=1").fetchone()
                 if n >= 3 or max(n*HOLD,total) + HOLD > NANO//10:
                     return "test_limit"
@@ -99,7 +104,7 @@ class Budget:
                     if case not in {"L1","L2","L3"} or db.execute("SELECT 1 FROM trials WHERE name=?",(case,)).fetchone():
                         return "duplicate"
                     db.execute("INSERT INTO trials(name,id) VALUES (?,?)",(case,uid))
-            db.execute("INSERT INTO calls VALUES (?,?,?,'held',?,0,0,0)", (uid, month, HOLD, int(auto)))
+            db.execute("INSERT INTO calls VALUES (?,?,?,'held',?,0,0,0)", (uid, month, HOLD, 13 if campaign else int(auto)))
         return ""
 
     def settle(self, uid: str, inputs: int, outputs: int, thoughts: int) -> float:
@@ -132,4 +137,4 @@ class Budget:
                 COALESCE(SUM(CASE WHEN state='held' THEN cost ELSE 0 END),0) FROM calls WHERE auto=1""").fetchone()
             return dict(count=count, committed=spent/NANO, held=held/NANO,
                         remaining=max(0,min(3-count,(NANO//10-max(spent,count*HOLD))//HOLD)),
-                        cases=dict(db.execute("SELECT name,id FROM trials")))
+                        cases=dict(db.execute("SELECT name,id FROM trials WHERE name IN ('L1','L2','L3')")))

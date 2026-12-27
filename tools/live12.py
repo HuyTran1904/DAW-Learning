@@ -26,10 +26,11 @@ QUESTIONS={
 }
 
 
-def fixtures(folder: Path) -> None:
+def fixtures(folder: Path, modern: bool=False) -> None:
     from coach.rubric75 import references
     score=references("hats")[1]
-    for slot,at,delta in (("A",240,30),("B",2160,-24)):
+    edits=(("A",240,-17),("B",2160,38)) if modern else (("A",240,30),("B",2160,-24))
+    for slot,at,delta in edits:
         notes=tuple(replace(n,tick=at+delta) if n.pitch==42 and n.tick==at else n for n in score.notes)
         if sum(x!=y for x,y in zip(score.notes,notes))!=1:
             raise ValueError("fixture")
@@ -59,22 +60,32 @@ def report() -> dict:
 
 def run_ui(case: str, folder: Path, expected: str="") -> dict:
     from api.main import create_app,BUILD
+    modern=case in {"G1","G2","G3"}
+    if modern:
+        from tools.live13 import rehearsal as mock13, QUESTIONS as inputs
+        from coach.trials13 import permission as check, Trial13 as campaign, VERSION
+        from coach.trials12 import model_available as available
+    else:
+        mock13,inputs,check,campaign,available=rehearsal,QUESTIONS,permission,Trial,metadata
     live=bool(expected)
     folder.mkdir(parents=True,exist_ok=True)
     trial_db=folder/"trial.sqlite3"
     ledger=LIBRARY if live else trial_db
     if live:
-        if permission() or not asyncio.run(metadata()):
+        if check() or not asyncio.run(available()):
             return dict(status="BLOCKED",reason="metadata")
         settings=Budget(ledger).status()
     else:
         settings=Budget(ledger).status(Settings(provider="gemini",consent=True))
-    trial=Trial(case,settings["epoch"],expected,None if live else httpx.MockTransport(rehearsal))
+    if modern and not live:
+        from coach.trials13 import authorize
+        authorize(ledger,3,NANO//10)
+    trial=campaign(case,settings["epoch"],expected,None if live else httpx.MockTransport(mock13))
     app=create_app(trial_db)
     app.state.library11=ledger
     app.state.trial12=trial
-    if case=="L2":
-        fixtures(folder)
+    if case in ("L2","G2"):
+        fixtures(folder,modern)
     mode="live" if live else "mock"
     receipt=dict(case=case,mode=mode,time=datetime.now(timezone.utc).isoformat(),
                  sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
@@ -92,11 +103,11 @@ def run_ui(case: str, folder: Path, expected: str="") -> dict:
                 "PATH","SYSTEMROOT","TEMP","TMP","USERPROFILE","LOCALAPPDATA","PROGRAMFILES",
                 "PROGRAMFILES(X86)","PROGRAMDATA","APPDATA","COMSPEC","WINDIR"}}
             proc=subprocess.run(["node","frontend/live12.cjs",f"http://127.0.0.1:{sock.getsockname()[1]}",
-                case,str(folder),mode,QUESTIONS[case]],env=env,cwd=ROOT,timeout=95,
+                case,str(folder),mode,inputs[case]],env=env,cwd=ROOT,timeout=95,
                 capture_output=True,text=True,encoding="utf8",errors="replace")
             if proc.returncode==0 and trial.result:
                 dom=json.loads(proc.stdout)
-                valid=case!="L2" or (trial.check and trial.identifier=="b2-grid" and
+                valid=case not in ("L2","G2") or (trial.check and trial.identifier=="b2-grid" and
                     dom.get("check")==trial.check and dom.get("revision")==trial.result["revision"])
                 if (valid and dom["id"]==trial.result["request_id"] and dom["dom"]
                         and trial.result["status"]==("applied" if live else "simulated")
@@ -112,6 +123,8 @@ def run_ui(case: str, folder: Path, expected: str="") -> dict:
         finally:
             server.should_exit=True
             thread.join(6)
+    if modern:
+        receipt.update(prompt_version=VERSION,campaign="pc13")
     receipt.update(audit=trial.result,digest=trial.digest)
     return receipt
 

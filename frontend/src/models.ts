@@ -469,6 +469,13 @@ export type Lesson = {
   confirmed: boolean;
   reason: string;
 };
+export type LessonFrame = {
+  version: "pc-13.1";
+  goal: string;
+  preserve: string;
+  explanation: string;
+  intent: string;
+};
 export type LevelReport = {
   start: number;
   duration: number;
@@ -969,6 +976,7 @@ export type Target = {
   exports: number;
 };
 export type TeachingPlan = {
+  frame13?: LessonFrame | null;
   direct: string;
   claims: Array<Statement>;
   hypothesis: string;

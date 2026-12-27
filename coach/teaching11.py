@@ -25,7 +25,16 @@ class Statement(Strict):
     evidence_ids: list[str] = Field(min_length=1, max_length=1)
 
 
+class LessonFrame(Strict):
+    version: Literal["pc-13.1"]
+    goal: str = Field(max_length=240)
+    preserve: str = Field(max_length=300)
+    explanation: str = Field(max_length=900)
+    intent: str = Field(max_length=50)
+
+
 class TeachingPlan(Strict):
+    frame13: LessonFrame | None = None
     direct: str = Field(min_length=8, max_length=550)
     claims: list[Statement] = Field(max_length=6)
     hypothesis: str = Field(max_length=280)

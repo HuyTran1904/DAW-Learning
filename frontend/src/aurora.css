@@ -5066,3 +5066,7 @@ main .action10:hover {
 main .drums .atelierCardHead h2 > a {
   white-space: nowrap;
 }
+
+.teaching13 .lessonGoal { color: var(--champagne-light); margin: .5rem 0; }
+.teaching13 .lessonContext { margin-block: .65rem; padding-inline-start: .8rem; border-left: 2px solid var(--gold-border); }
+.teaching13 > p { margin-block: .45rem; line-height: 1.5; }

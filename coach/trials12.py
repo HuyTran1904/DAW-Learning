@@ -34,8 +34,10 @@ def permission() -> str:
 
 
 async def metadata() -> bool:
-    if permission():
-        return False
+    return not permission() and await model_available()
+
+
+async def model_available() -> bool:
     try:
         key=os.environ["GEMINI_API_KEY"].strip()
         async with httpx.AsyncClient(trust_env=False,timeout=8,follow_redirects=False) as client:

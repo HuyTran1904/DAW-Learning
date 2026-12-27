@@ -115,7 +115,9 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         return a
     rev = a.conversation.revision if a.conversation and a.conversation.revision else q.cloud.id.replace("-", "")[:20]
     trial=getattr(getattr(getattr(request,"app",None),"state",None),"trial12",None)
-    if trial and trial.case not in ("L1","L3"):
+    from coach import teaching13 as t
+    modern=t.enabled() and (not trial or trial.case.startswith("G"))
+    if trial and trial.case not in (("G1","G3") if modern else ("L1","L3")):
         return a
     if trial:
         from hashlib import sha256
@@ -138,7 +140,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if enabled():
         if restricted(q.question,q.daw) or a.scope=="missing":
             return a
-    if not a.graph_generation and not a.trace12 and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
+    if not modern and not a.graph_generation and not a.trace12 and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):
         from coach.graph11 import retrieve
         from .coaching import source
         from starlette.concurrency import run_in_threadpool
@@ -170,6 +172,12 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
                 clear(a)
             a.cloud.reason="unavailable"
             return a
+    if facts and not modern and not intents(q.question):
+        # A descriptive measurement does not need a general how-to chapter.
+        notes=[]
+    if modern and (len(notes)!=len(a.sources) or len(a.observations)>len(facts) or len(facts)+len(notes)>6):
+        a.cloud.reason="no_evidence"
+        return a
     if a.graph_generation or a.trace12:
         facts=facts[:6-len(notes)]
     facts.extend(f"S{i}|{s.note}" for i,s in enumerate(notes))
@@ -182,18 +190,32 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if not facts:
         a.cloud.reason="no_evidence"
         return a
+    if modern:
+        if q.conversation and q.conversation.composition:
+            return a
+        from coach.tasks13 import blocked
+        _,denied=blocked(fold(q.question))
+        if "duck" in denied:
+            context.topics=[n for n in context.topics if n!="sidechain"]
+        context,refs=t.prepare(context,[s.id.split(":")[0] for s in notes])
     plan=None
-    def validate(lesson: LessonChoice) -> None:
+    def validate(lesson: LessonChoice | t.Selection) -> None:
         nonlocal plan
-        plan=compose(context,lesson,summary=a.summary,action=a.next_action,
+        if modern:
+            plan=t.assemble(context,refs,lesson,summary=a.summary,action=a.next_action,
+                limitation=next(iter(a.limitations),"Chưa đo bài của bạn."),
+                explanation=a.explanation if q.level=="deep" and a.explanation else a.verify,
+                preserve="Giữ nguyên độ nhún và thời điểm đánh." if "swing" in denied else "Chỉ sửa một yếu tố mỗi lần, giữ bản gốc để đối chiếu.")
+        else:
+            plan=compose(context,lesson,summary=a.summary,action=a.next_action,
                      limitation=next(iter(a.limitations),"Chưa đo bài của bạn."),
                      required={f"S{i}" for i in range(len(notes) if a.graph_generation or a.trace12 else min(len(notes),len(context.topics)))})
         verify(kb.DEFAULT,a)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
     options=trial.options(context,q.cloud.epoch) if trial else {}
-    audit,lesson=await generate(library,q.cloud,context,instruction=CONTRACT,
-                                response=LessonChoice,validate=validate,disconnected=request.is_disconnected,**options)
+    audit,lesson=await generate(library,q.cloud,context,instruction=t.CONTRACT if modern else CONTRACT,
+                                response=t.Selection if modern else LessonChoice,validate=validate,disconnected=request.is_disconnected,**options)
     if trial:
         trial.result=audit.model_dump()
     a.cloud=audit
@@ -205,7 +227,7 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         a.cloud.status="fallback"
         a.cloud.applied=[]
         return a
-    if isinstance(lesson,LessonChoice) and plan:
+    if isinstance(lesson,(LessonChoice,t.Selection)) and plan:
         a.lesson11=plan
         a.mode="Gemini" if audit.status=="applied" else "Mô phỏng"
     return a

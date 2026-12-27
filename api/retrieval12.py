@@ -97,7 +97,7 @@ def contextual(route: g.Route, words: str) -> g.Route:
     if route.sid=="fl-duck" and not re.search(r"\b(kick|bass|808)\b",words):
         return replace(route,
             hypothesis="Nén sidechain dùng tín hiệu từ một kênh để điều khiển độ nén trên kênh khác.",
-            when="Khi một tiếng cần lùi lúc tiếng kia vào",
+            when="Khi một tiếng cần lùi lúc tiếng kia vào, ví dụ bass lùi theo kick",
             check="Tắt rồi bật nén ở cùng mức nghe. Kênh nhận có lùi khi tín hiệu kích đến và trở lại đúng lúc không?")
     return route
 
