@@ -80,14 +80,18 @@ def payload(context: Context, instruction: str, response: type[Strict], key: str
                 r"(?i)\b(?:[a-z]:/|www\.|\w+/(?:\w+/)*[\w.-]+\.[a-z]{2,6}\b)|[\x00-\x1f]", decoded)
                 or re.search(r"[A-Za-z0-9+/_=-]{48,}", decoded)):
             raise ValueError("privacy")
+    from .teaching14 import Selection
+    from .trials14 import MAX_INPUT as IN14, MAX_OUTPUT as OUT14
+    limit=IN14 if response is Selection else MAX_INPUT
+    output=OUT14 if response is Selection else MAX_OUTPUT
     body = {"systemInstruction": {"parts": [{"text": instruction}]},
             "contents": [{"role": "user", "parts": [{"text": text}]}],
             "generationConfig": {"responseMimeType": "application/json",
                                  "responseJsonSchema": response.model_json_schema(),
                                  "thinkingConfig": {"thinkingLevel": "minimal"},
-                                 "maxOutputTokens": MAX_OUTPUT if response != Probe else 128}}
+                                 "maxOutputTokens": output if response != Probe else 128}}
     # Conservative byte envelope for text, including schema and instructions.
-    if len(json.dumps(body, ensure_ascii=False).encode()) + 512 > MAX_INPUT:
+    if len(json.dumps(body, ensure_ascii=False).encode()) + 512 > limit:
         raise ValueError("context")
     return body
 
@@ -150,9 +154,18 @@ async def generate(library: Path, action: Action, context: Context, *,
 
     if not key:
         return reject("missing_key")
+    from .teaching14 import Selection as Selection14, CONTRACT as CONTRACT14, Packet
+    from .trials14 import ORDER, HOLD as HOLD14
+    pc14=case in ORDER
+    if pc14 or response is Selection14:
+        if (not pc14 or not auto or response is not Selection14 or instruction!=CONTRACT14
+                or not isinstance(context,Packet) or validate is None):
+            return reject("disabled")
     if auto and transport is None:
         from .trials12 import LIBRARY,permission
-        if case in {"G1","G2","G3"}:
+        if pc14:
+            from .trials14 import permission
+        elif case in {"G1","G2","G3"}:
             from .trials13 import permission
             from .teaching13 import Selection
             if response is not Selection:
@@ -164,7 +177,7 @@ async def generate(library: Path, action: Action, context: Context, *,
     if transport is not None and not isinstance(transport,httpx.MockTransport):
         return reject("disabled")
     if transport is None and (os.getenv("CI") or os.getenv("PYTEST_CURRENT_TEST")
-                              or auto and not case.startswith("G") and os.getenv("DAW_GEMINI_LIVE") != "1"):
+                              or auto and not pc14 and not case.startswith("G") and os.getenv("DAW_GEMINI_LIVE") != "1"):
         return reject("disabled")
     if not SLOT.acquire(False):
         return reject("busy")
@@ -185,7 +198,7 @@ async def generate(library: Path, action: Action, context: Context, *,
             return reject("cancelled")
         if reason := ledger.reserve(audit.request_id, action.epoch, auto, case):
             return reject(reason)
-        audit.held, audit.usd = True, HOLD/NANO
+        audit.held, audit.usd = True, (HOLD14 if pc14 else HOLD)/NANO
         if ledger.status()["epoch"]!=action.epoch:
             ledger.clear(audit.request_id,"unsent",sha256(("stale:"+action.id).encode()).hexdigest())
             audit.held,audit.usd=False,0.
@@ -204,6 +217,8 @@ async def generate(library: Path, action: Action, context: Context, *,
         if ledger.status()["epoch"] != action.epoch:
             return reject("stale")
         model = data.get("modelVersion", "")
+        if pc14 and not model:
+            return reject("model")
         if model and not re.fullmatch(MODEL+r"(?:-[0-9.]+)?", model):
             return reject("model")
         audit.received = model

@@ -18,10 +18,19 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     action=Action.model_validate_json(request.headers["x-coach-action"])
     trial=getattr(request.app.state,"trial12",None)
     from coach import teaching13 as t
+    from coach import teaching14 as pc
     modern=t.enabled() and (not trial or trial.case.startswith("G"))
-    if trial and (trial.case!=("G2" if modern else "L2") or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
+    version14=pc.enabled() and trial is not None and trial.case.startswith("H")
+    if pc.enabled() and not version14:
+        return
+    if version14:
+        t=pc
+        modern=True
+    if trial and (trial.case!=("H4" if version14 else "G2" if modern else "L2") or getattr(report,"kind",None)!="hats" or report.findings[0].b is None):
         return
     def current() -> None:
+        if version14 and context.revision!=report.revision:
+            raise ValueError("changed")
         if item:=getattr(report,"practice13",None):
             from coach import course13
             if course13.practice(kb.DEFAULT,uid=item.id)!=item:
@@ -29,10 +38,14 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
         if getattr(report,"graph_generation","") or getattr(report,"trace12",[]):
             graph.checked(kb.DEFAULT,report.index_version,report.graph_generation,
                           tuple(s.id.split(":")[0] for s in report.sources12))
+    limits=context.constraints.copy()
     if modern:
         sources=[s.id.split(":")[0] for s in getattr(report,"sources12",())]
         context,refs=t.prepare(context,sources)
-    options=trial.options(context,action.epoch) if trial else {}
+    try:
+        options=trial.options(context,action.epoch) if trial else {}
+    except ValueError:
+        return
     plan=None
     def validate(choice: LessonChoice | t.Selection) -> None:
         nonlocal plan
@@ -40,13 +53,13 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
         if modern:
             plan=t.assemble(context,refs,choice,summary=context.facts[0].partition("|")[2],
                 action=getattr(report,"advice","") or getattr(report,"action",""),
-                limitation=context.constraints[0][:300],preserve="Giữ cùng đoạn và cùng mốc thời gian.",
+                limitation=limits[0][:300],preserve="Giữ cùng đoạn và cùng mốc thời gian.",
                 explanation=" ".join(f.partition("|")[2] for f in context.facts[1:] if f.startswith("M"))
                     or "Chỉ đối chiếu đúng vị trí này. Nghe trong cả câu trước khi quyết định sửa.")
             return
         plan=compose(context,choice,summary=context.facts[0].partition("|")[2],
             action=getattr(report,"advice","") or getattr(report,"action",""),
-            limitation=context.constraints[0][:300],required={x.split("|")[0] for x in context.facts})
+            limitation=limits[0][:300],required={x.split("|")[0] for x in context.facts})
     try:
         current()
     except ERRORS:

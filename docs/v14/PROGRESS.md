@@ -7,3 +7,7 @@ Phụ lục SHA-256 094ecb26ddbf42b4b2e84b381d48a60093392febaf31462af346f11c9af5
 ## 27/12/2026 · 13.0.1 và 13.1 · sau 26701cf
 
 Đã sửa các nhóm lỗi FL, câu hỏi và áp dụng chéo phiên. core14b 942/942, gồm 108 bắt buộc, 120/120 ca phát triển mỗi cấu hình. reg01b giữ 239/240 từng cấu hình, 72 lệch nhãn như cũ. ui14b 257 Vitest và 5 Edge. Các cấu hình Edge bổ sung xem matrix14a. Xem docs/v14/TEST-RESULTS.md. Tiếp 13.2, không có quyền live.
+
+## 27/12/2026 · 13.2 · sau acfbe73
+
+teach14a 1054/1054. Edge dry4 kiểm H1–H6 qua app, 3 lượt tại máy và 3 phản hồi mô phỏng. LIVE BLOCKED, đã đọc sổ v14 với 0 quyền và 0 USD. Không kích hoạt ngân sách. Xem TEST-RESULTS và LIVE-GEMINI. Tiếp 13.3.

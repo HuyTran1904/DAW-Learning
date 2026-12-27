@@ -42,7 +42,7 @@ def boundary(q: Question, root: Path) -> Advice|None:
                     return None
         except ERRORS:
             pass
-    if issue in {"taste","missing"} and not enabled():
+    if issue=="taste" and not enabled():
         return None
     if issue=="evidence" and not enabled() and not re.search(r"\b(midi|note|tick)\b",fold(q.question)):
         return None

@@ -33,8 +33,18 @@ class LessonFrame(Strict):
     intent: str = Field(max_length=50)
 
 
+class Frame14(Strict):
+    version: Literal["pc-14.0"]
+    goal: str = Field(max_length=240)
+    preserve: str = Field(max_length=300)
+    explanation: str = Field(max_length=900)
+    intent: str = Field(max_length=50)
+    transfer: str = Field(max_length=200)
+    uncertainty: str = Field(max_length=220)
+
+
 class TeachingPlan(Strict):
-    frame13: LessonFrame | None = None
+    frame13: LessonFrame | Frame14 | None = None
     direct: str = Field(min_length=8, max_length=550)
     claims: list[Statement] = Field(max_length=6)
     hypothesis: str = Field(max_length=280)

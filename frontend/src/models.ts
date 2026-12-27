@@ -497,7 +497,9 @@ export type Lesson = {
   reason: string;
 };
 export type LessonFrame = {
-  version: "pc-13.1";
+  version: "pc-13.1" | "pc-14.0";
+  transfer?: string;
+  uncertainty?: string;
   goal: string;
   preserve: string;
   explanation: string;

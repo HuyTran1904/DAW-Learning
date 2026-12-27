@@ -116,8 +116,15 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     rev = a.conversation.revision if a.conversation and a.conversation.revision else q.cloud.id.replace("-", "")[:20]
     trial=getattr(getattr(getattr(request,"app",None),"state",None),"trial12",None)
     from coach import teaching13 as t
+    from coach import teaching14 as pc
     modern=t.enabled() and (not trial or trial.case.startswith("G"))
-    if trial and trial.case not in (("G1","G3") if modern else ("L1","L3")):
+    version14=pc.enabled() and trial is not None and trial.case.startswith("H")
+    if pc.enabled() and not version14:
+        return a
+    if version14:
+        t=pc
+        modern=True
+    if trial and trial.case not in (("H2","H5") if version14 else ("G1","G3") if modern else ("L1","L3")):
         return a
     if trial:
         from hashlib import sha256
@@ -190,6 +197,21 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     if not facts:
         a.cloud.reason="no_evidence"
         return a
+    if version14:
+        # Keep editor examples and file data local. Only the requested operation
+        # and verified measurements can enter the trial.
+        if trial.case=="H2":
+            if [s.id.partition(":")[0] for s in notes]!=["fl-edit","fl-velocity"] or a.observations:
+                return a
+            context.facts=["S0|"+a.next_action.partition("Trong Channel Rack")[0].strip(),
+                           "S1|Trong Channel Rack"+a.next_action.partition("Trong Channel Rack")[2]]
+            if "sang phải" not in context.facts[0] or "thấp hơn" not in context.facts[1]:
+                return a
+        elif trial.case=="H5":
+            if not all(any(o.id.startswith(label+".") for o in a.observations) for label in ("A","B")):
+                return a
+            context.facts=[f for f in context.facts if f.startswith("M")]
+        context.constraints=[]
     if modern:
         if q.conversation and q.conversation.composition:
             return a
@@ -213,7 +235,11 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
         verify(kb.DEFAULT,a)
         if notes and (kb.active()!=a.index_version or any(s.id.split(":")[0] in kb.revoked(kb.DEFAULT) for s in notes)):
             raise ValueError("revoked")
-    options=trial.options(context,q.cloud.epoch) if trial else {}
+    try:
+        options=trial.options(context,q.cloud.epoch) if trial else {}
+    except ValueError:
+        a.cloud.reason="stale"
+        return a
     audit,lesson=await generate(library,q.cloud,context,instruction=t.CONTRACT if modern else CONTRACT,
                                 response=t.Selection if modern else LessonChoice,validate=validate,disconnected=request.is_disconnected,**options)
     if trial:

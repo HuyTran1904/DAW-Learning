@@ -60,8 +60,13 @@ def report() -> dict:
 
 def run_ui(case: str, folder: Path, expected: str="") -> dict:
     from api.main import create_app,BUILD
-    modern=case in {"G1","G2","G3"}
-    if modern:
+    pc14=case in {"H1","H2","H3","H4","H5","H6"}
+    modern=pc14 or case in {"G1","G2","G3"}
+    if pc14:
+        from tools.live14 import rehearsal as mock13, QUESTIONS as inputs, tones, LOCAL
+        from coach.trials14 import permission as check, Trial14 as campaign, VERSION
+        from coach.trials12 import model_available as available
+    elif modern:
         from tools.live13 import rehearsal as mock13, QUESTIONS as inputs
         from coach.trials13 import permission as check, Trial13 as campaign, VERSION
         from coach.trials12 import model_available as available
@@ -78,14 +83,20 @@ def run_ui(case: str, folder: Path, expected: str="") -> dict:
     else:
         settings=Budget(ledger).status(Settings(provider="gemini",consent=True))
     if modern and not live:
-        from coach.trials13 import authorize
-        authorize(ledger,3,NANO//10)
+        if pc14:
+            from coach.trials14 import authorize
+            authorize(ledger,6,NANO//10)
+        else:
+            from coach.trials13 import authorize
+            authorize(ledger,3,NANO//10)
     trial=campaign(case,settings["epoch"],expected,None if live else httpx.MockTransport(mock13))
     app=create_app(trial_db)
     app.state.library11=ledger
     app.state.trial12=trial
-    if case in ("L2","G2"):
+    if case in ("L2","G2","H4"):
         fixtures(folder,modern)
+    if case=="H5":
+        tones(folder)
     mode="live" if live else "mock"
     receipt=dict(case=case,mode=mode,time=datetime.now(timezone.utc).isoformat(),
                  sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
@@ -105,9 +116,13 @@ def run_ui(case: str, folder: Path, expected: str="") -> dict:
             proc=subprocess.run(["node","frontend/live12.cjs",f"http://127.0.0.1:{sock.getsockname()[1]}",
                 case,str(folder),mode,inputs[case]],env=env,cwd=ROOT,timeout=95,
                 capture_output=True,text=True,encoding="utf8",errors="replace")
-            if proc.returncode==0 and trial.result:
+            if proc.returncode==0 and pc14 and case in LOCAL and not trial.result:
                 dom=json.loads(proc.stdout)
-                valid=case not in ("L2","G2") or (trial.check and trial.identifier=="b2-grid" and
+                if dom=={"dom":True,"calls":0}:
+                    receipt.update(dom,status="LOCAL")
+            elif proc.returncode==0 and trial.result:
+                dom=json.loads(proc.stdout)
+                valid=case not in ("L2","G2","H4") or (trial.check and trial.identifier=="b2-grid" and
                     dom.get("check")==trial.check and dom.get("revision")==trial.result["revision"])
                 if (valid and dom["id"]==trial.result["request_id"] and dom["dom"]
                         and trial.result["status"]==("applied" if live else "simulated")
@@ -124,7 +139,7 @@ def run_ui(case: str, folder: Path, expected: str="") -> dict:
             server.should_exit=True
             thread.join(6)
     if modern:
-        receipt.update(prompt_version=VERSION,campaign="pc13")
+        receipt.update(prompt_version=VERSION,campaign="pc14" if pc14 else "pc13")
     receipt.update(audit=trial.result,digest=trial.digest)
     return receipt
 

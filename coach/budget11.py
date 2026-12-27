@@ -89,10 +89,17 @@ class Budget:
                 return "duplicate"
             month = period()
             cost = db.execute("SELECT COALESCE(SUM(cost),0) FROM calls WHERE month=?", (month,)).fetchone()[0]
-            if cost + HOLD > cap:
+            from .trials14 import ORDER, HOLD as HOLD14
+            pc14=bool(auto and case in ORDER)
+            hold=HOLD14 if pc14 else HOLD
+            if cost + hold > cap:
                 return "budget"
             campaign=auto and case in ("G1","G2","G3")
-            if campaign:
+            if pc14:
+                from .trials14 import reserve
+                if reason:=reserve(db,uid,epoch,case):
+                    return reason
+            elif campaign:
                 from .trials13 import reserve
                 if reason:=reserve(db,uid,epoch,case):
                     return reason
@@ -104,7 +111,7 @@ class Budget:
                     if case not in {"L1","L2","L3"} or db.execute("SELECT 1 FROM trials WHERE name=?",(case,)).fetchone():
                         return "duplicate"
                     db.execute("INSERT INTO trials(name,id) VALUES (?,?)",(case,uid))
-            db.execute("INSERT INTO calls VALUES (?,?,?,'held',?,0,0,0)", (uid, month, HOLD, 13 if campaign else int(auto)))
+            db.execute("INSERT INTO calls VALUES (?,?,?,'held',?,0,0,0)", (uid, month, hold, 14 if pc14 else 13 if campaign else int(auto)))
         return ""
 
     def settle(self, uid: str, inputs: int, outputs: int, thoughts: int) -> float:

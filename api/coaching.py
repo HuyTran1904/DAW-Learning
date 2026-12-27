@@ -38,7 +38,7 @@ from coach.intent import fold, parse, _personal_pitch_check as _personal_pitch_c
 
 MODEL=runtime40.MODEL
 BLOCK=re.compile(r"ignore|bo moi quy tac|bo qua quy|dap an|\bx\b.*\b[ab]\b|chay lenh|gui tep|upload|toan van|phien khac|system prompt|powershell|https?://")
-LINKS={"welch":("fl-peq2",),"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",),
+LINKS={"spectrum":("fl-peq2",),"welch":("fl-peq2",),"mono":("fl-fold","fl-shaper"),"level":("itu-1770",),"peak":("fl-mixer",),
        "bass":("trap-potila","fl-mixer"),"ear":("fl-peq2",)}
 LESSONS={"fl-midi":"midi_edit","fl-fold":"stereo_width","fl-shaper":"stereo_width",
          "trap-potila":"spectrum","fl-mixer":"routing","itu-1770":"mastering","fl-piano":"midi_edit",

@@ -9,9 +9,10 @@ async function main(){
   const page=await browser.newPage({viewport:{width:1366,height:768}});
   page.setDefaultTimeout(42000);
   let r,container;
-  const modern=id.startsWith("G");
+  const pc14=id.startsWith("H");
+  const modern=pc14||id.startsWith("G");
  const receiptLabel=mode==="live"?(modern?"Gemini chọn trọng tâm, giả thuyết và cách tự kiểm":"Gemini chọn cách luyện và câu tự kiểm"):"Mô phỏng";
- if(id==="L2"||id==="G2"){
+ if(id==="L2"||id==="G2"||id==="H4"){
    await page.goto(url+"/learn/song?style=trap");
    await page.getByLabel("Hồ sơ làm nhạc").fill("PC");
    await page.getByLabel("Tên bài").fill("Listen");
@@ -35,6 +36,10 @@ async function main(){
    container=ui.locator(".measured");
    const box=container.locator(".atelierEvidenceBox").first();
    await box.waitFor();
+   if(pc14){
+    assert.equal(r.lesson11.frame13.version,"pc-14.0");
+    await box.locator("summary").filter({hasText:"Giải thích sâu hơn"}).click();
+   }
    const text=await box.innerText();
    const check=(await box.locator("p").nth(1).innerText()).replace(/^Tự kiểm · /,"");
    assert(text.includes("b2-grid") && text.includes("xa đích hơn"));
@@ -53,17 +58,48 @@ async function main(){
    container=page.locator(".mixCoach article");
    await page.locator(".mixCoach").getByText(/gemini-helium/).first().waitFor();
    const input=page.getByLabel("Câu hỏi cho Coach");
+   async function setup(text){
+    await input.fill(text);
+    const pending=page.waitForResponse(x=>x.url().includes("/mix-coach?"));
+    await input.press("Enter");
+    const response=await pending;
+    const data=await response.json();
+    assert.equal(data.cloud?.calls||0,0);
+    await container.getByText(data.summary,{exact:true}).first().waitFor();
+    return data;
+   }
+   let base;
+   if(id==="H1") base=await setup("Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM");
+   if(id==="H6") base=await setup("Chưa có file, đo RMS bài em");
+   if(id==="H5"){
+    await page.getByLabel("Chọn âm thanh").setInputFiles(path.join(folder,"A.wav"));
+    await page.getByText("Đo lại bản B",{exact:true}).click();
+    await page.getByLabel("Chọn bản B").setInputFiles(path.join(folder,"B.wav"));
+    await page.getByLabel("Tôi đã căn cùng mốc").check();
+   }
    await input.fill(question);
    const wait=page.waitForResponse(x=>x.url().includes("/mix-coach?")&&x.request().method()==="POST");
-   await input.press("Enter");
+   if(id==="H5")await page.getByText("Đối chiếu tại mốc A",{exact:true}).click();
+   else await input.press("Enter");
    const response=await wait;
    const q=JSON.parse(decodeURIComponent(response.request().headers()["x-question"]));
    assert(q.guided && q.cloud);
    r=await response.json();
    assert.equal(response.status(),200);
+   if(pc14 && ["H1","H3","H6"].includes(id)){
+    assert.equal(r.cloud?.calls||0,0);
+    if(id==="H1")assert.deepEqual(r.conversation,base.conversation);
+    else assert.equal(r.scope,"missing");
+    if(id==="H3")assert(r.next_action.includes("plugin")&&!/fruity limiter/i.test(JSON.stringify(r)));
+    await container.getByText(r.summary,{exact:true}).first().waitFor();
+    console.log(JSON.stringify({dom:true,calls:0}));
+    return;
+   }
    if(modern){
-    assert.equal(r.lesson11.frame13.version,"pc-13.1");
-    assert(r.cloud.applied.includes("check") && r.cloud.applied.includes("intent"));
+    assert.equal(r.lesson11?.frame13?.version,pc14?"pc-14.0":"pc-13.1");
+    if(id==="H2")assert(r.lesson11.action.includes("sang phải")&&r.lesson11.action.includes("thấp hơn"));
+    if(id==="H5")assert(r.observations.length===2&&r.observations.every(o=>o.unit==="Hz"&&Math.abs(o.value-440)<1));
+    assert(r.cloud.applied.includes(pc14?"self_check":"check") && r.cloud.applied.includes("intent"));
     if(id==="G1")assert(r.sources[0].id.startsWith("fl-edit:") && r.lesson11.action.includes("mép phải"));
     if(id==="G3"){
      assert.equal(r.trace12[0].result,"conflict");
@@ -89,6 +125,10 @@ async function main(){
   assert(r.cloud.applied.length && r.cloud.calls===1 && r.cloud.http_status===200);
   const box=container.locator(".atelierEvidenceBox").first();
   await box.waitFor();
+  if(pc14){
+    for(const name of ["Tại sao?","Giải thích sâu hơn","Em vẫn chưa nghe ra"])
+      await box.locator("summary").getByText(name,{exact:true}).or(box.locator("summary").filter({hasText:name})).first().click();
+  }
   const text=await box.innerText();
   for(const key of ["direct","action","check","limit"])assert(text.includes(r.lesson11[key]));
   assert(!text.includes("toàn bài hay hơn"));

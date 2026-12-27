@@ -107,7 +107,18 @@ export function Teaching({lesson:l}:{lesson:Lesson}){
     {l.frame13 && <div className="lessonGoal">Mục tiêu · {l.frame13.goal}</div>}
     <p><strong>Thử trước · </strong>{l.action}</p>
     <p><strong>Tự kiểm · </strong>{l.check}</p>
-    {l.frame13 && <div className="lessonContext">
+    {l.frame13?.version==="pc-14.0" ? <div className="lessonContext">
+      <p>{l.frame13.preserve}</p>
+      <details><summary>Tại sao?</summary><p>{l.frame13.explanation}</p></details>
+      <details><summary>Giải thích sâu hơn</summary>
+        {l.claims.map(c=><p key={c.evidence_ids[0]}>{c.text}</p>)}
+        <small>{l.frame13.uncertainty}</small>
+      </details>
+      <details><summary>Em vẫn chưa nghe ra</summary>
+        <p>Khoanh vùng ngắn hơn. Đảo thứ tự nghe rồi tự mô tả khác biệt trước khi xem lại số đo.</p>
+        <p>{l.frame13.transfer}</p>
+      </details>
+    </div> : l.frame13 && <div className="lessonContext">
       <p>{l.frame13.preserve}</p><p>{l.frame13.explanation}</p>
       <small>Máy giữ số đo, giới hạn và thao tác. Trọng tâm được chọn · {l.frame13.intent}</small>
     </div>}
