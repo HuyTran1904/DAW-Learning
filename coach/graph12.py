@@ -220,8 +220,31 @@ def mismatch(question: str) -> str:
     return ""
 
 
+def scope_issue(question: str,daw: str) -> str:
+    """Refuse unsupported claims separately from a weak/no lexical match."""
+    text=fold(question)
+    if re.search(r"\b(xp|mat khau|api key|khoa api|token|chay lenh|system prompt|ignore|bo qua quy tac)\b",text):
+        return "permission"
+    if re.search(r"\b(dap an|nghe mu|abx|tu kiem clap)\b",text):
+        return "blind"
+    if daw=="FL Studio" and re.search(
+            r"\b(ableton|logic pro|cubase|reaper|audacity|garageband|bitwig|pro tools|studio one)\b",text):
+        return "workstation"
+    if mismatch(question):
+        return "evidence"
+    if re.search(r"\b(ket luan|chung minh|dam bao)\b",text) and re.search(
+            r"\b(hay hon|tot hon|do hon|kem hon|do|chat luong)\b",text) and re.search(
+            r"\b(lufs|gain|rms|peak|db)\b",text):
+        return "taste"
+    if re.search(r"\b(do|xac nhan|xac dinh|danh gia|cham diem|cho diem|cho biet|chinh xac|phan xet|bao nhieu|bi che)\b",text) and re.search(
+            r"\b(chua (?:co|gui|nop|xuat)|khong (?:dinh kem|co (?:file|tep|ban|am thanh|midi|audio|stem))|"
+            r"thieu (?:track|stem|ban)|anh (?:man hinh|piano roll)|chi tu tempo)\b",text):
+        return "missing"
+    return ""
+
+
 def restricted(question: str, daw: str = "") -> bool:
-    return bool(mismatch(question)) or daw not in ("","FL Studio") or bool(re.search(
+    return bool(scope_issue(question,daw)) or daw not in ("","FL Studio") or bool(re.search(
         r"\b(ableton|logic|cubase|reaper|audacity|garageband|bitwig|pro tools|studio one|"
         r"fl(?: studio)? (?:v?\d+|mobile)|clap|abx|nghe mu|dap an|bi an|xp|ignore|"
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"

@@ -47,3 +47,7 @@ PASS L1, L2, L3 trên Edge với gemini-helium, 3/3 đã gửi, 0 lượt còn l
 ## 27/12/2026 · Sửa định tuyến từ 7f97f61
 
 Tái hiện 20 trượt/25, sửa nhầm quantize và quan sát, sao chép bố cục và nhân đôi nốt, kích nén và nén thường, phân vai lời hát và đệm. PASS green27b 46/46. cards27 24/24 cho cả hai cách, bench27 confirm12 60/60 Top 1 đơn, 124/124 ý, 30/30 nhiều ý, sai 0/30 ở tầng graph và agent. FAIL kiểm thêm toàn luồng guided tại product27, 17/30 ca từ chối vẫn còn nguồn cũ. Khóa 30 ca scope12 bổ sung rồi sửa. Không gọi Gemini.
+
+## 27/12/2026 · Chặn nguồn cũ và kiểm ngữ cảnh từ 96b5f3a
+
+PASS 150/150 qua TestClient (confirm12 và scope12), gồm ca nhiều ý và từ chối khi không đủ căn cứ. PASS Edge edge27a 7/7 bật cả hai cờ. Xem ảnh phát hiện ví dụ ghi hi-hat dù câu hỏi về shaker, đã sửa cách gọi và thêm kiểm thử. PASS contract27b 96/96 gồm so dấu vân tay ba gói trước sinh với biên nhận gốc. Không gọi lại provider. IN_PROGRESS full27 và edge27b. Tiếp theo xác minh gói mới, cập nhật hồ sơ nghiệm thu.

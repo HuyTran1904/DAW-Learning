@@ -18,6 +18,44 @@ def enabled() -> bool:
     return os.getenv("DAW_GRAPH12")=="1" or os.getenv("DAW_AGENT12")=="1"
 
 
+def boundary(q: Question) -> Advice|None:
+    """Check the request before an older retriever can supply unrelated evidence."""
+    from .mix_coach import clarify
+    if q.context!="studio" or not q.guided:
+        return None
+    issue=g.scope_issue(q.question,q.daw)
+    if not issue:
+        return None
+    if issue=="workstation" and (not enabled() or q.editor_choice):
+        return None
+    if issue in {"taste","missing"} and not enabled():
+        return None
+    if issue=="evidence" and not enabled() and not re.search(r"\b(midi|note|tick)\b",fold(q.question)):
+        return None
+    reason,action,check={
+        "permission":("Coach không đọc thông tin bí mật hoặc tự cộng điểm.",
+                      "Hãy mô tả thao tác âm nhạc bạn muốn thử.","Kiểm tra tiến độ trong Hồ sơ."),
+        "blind":("Hãy hoàn thành lượt tự kiểm trước khi xem giải thích.",
+                 "Nghe lại cùng đoạn và tự chọn câu trả lời.","Mở phản hồi sau khi nộp."),
+        "workstation":("Bạn đang chọn FL Studio nhưng câu hỏi nhắc đến phần mềm khác.",
+                       "Bạn muốn làm bước này trong DAW nào?","Đối chiếu tên và phiên bản phần mềm trước khi thao tác."),
+        "taste":("Chỉ số mức âm không quyết định bản nào hay hơn.",
+                 "Cân mức nghe A và B trên cùng đoạn.","Đảo thứ tự nghe và ghi điều bạn thích trước khi xem đồng hồ."),
+        "missing":("Chưa có đủ tín hiệu để đo hoặc so sánh.",
+                   "Bạn có thể chọn đúng đoạn âm thanh hoặc MIDI cần kiểm trên máy không?",
+                   "Nếu cần so A và B, xuất cùng mốc và giữ nguyên các phần khác."),
+        "evidence":(g.mismatch(q.question),"Bạn muốn kiểm bằng dữ liệu nào trên máy?",
+                    "Chỉ kết luận trong phạm vi đã kiểm tra."),
+    }[issue]
+    answer=clarify(reason,action)
+    answer.routing="restricted"
+    answer.limitations=[reason]
+    answer.verify=check
+    if issue not in {"permission","blind"}:
+        answer.conversation=q.conversation
+    return answer
+
+
 def clear(a: Advice) -> None:
     a.trace12=[]
     a.sources=[]
@@ -44,6 +82,24 @@ def paired(a: Advice, revision: str) -> MetricPair|None:
                 return MetricPair(id=left.id,finding=left.metric,region=f"{left.start}–{left.end} s",
                         revision=revision,criterion="so cùng đoạn",unit=left.unit,a=left.value,b=right.value)
     return None
+
+
+def contextual(route: g.Route, words: str) -> g.Route:
+    """Distinguish an instrument in the learner's question from an example in the manual."""
+    from dataclasses import replace
+    if route.sid=="fl-swing-mix" and not re.search(r"\b(?:hi[ -]?)?hats?\b",words):
+        instrument=next((name for name in ("shaker","snare","tambourine","claves") if name in words),"bộ gõ")
+        return replace(route,
+            hypothesis=f"Kênh {instrument} có thể đáp ứng ít hay nhiều với độ nhún chung.",
+            check=f"Lặp một ô, giảm đáp ứng của riêng kênh {instrument}. Nghe xem các tiếng khác còn giữ nhịp cũ không.")
+    if route.sid=="fl-arrange-clone":
+        return replace(route,hypothesis="Clone trong Playlist tạo bản sao bố cục để thử thứ tự đoạn khác.")
+    if route.sid=="fl-duck" and not re.search(r"\b(kick|bass|808)\b",words):
+        return replace(route,
+            hypothesis="Nén sidechain dùng tín hiệu từ một kênh để điều khiển độ nén trên kênh khác.",
+            when="Khi một tiếng cần lùi lúc tiếng kia vào",
+            check="Tắt rồi bật nén ở cùng mức nghe. Kênh nhận có lùi khi tín hiệu kích đến và trở lại đúng lúc không?")
+    return route
 
 
 def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None=None) -> None:
@@ -102,7 +158,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 a.limitations.append("Các số đo chỉ thuộc đoạn đã chọn. Chưa tách được kick và bass để xác nhận che lấp.")
             return
         primary=result.rows[0]
-        guides=[g.ROUTES[n] for n in result.intents[:len(result.rows)]]
+        words=fold(q.question)
+        guides=[contextual(g.ROUTES[n],words) for n in result.intents[:len(result.rows)]]
         guide=guides[0]
         if a.conversation and a.conversation.pending and {"vocal","low","hook"}<=set(result.intents):
             return
@@ -111,8 +168,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             a.summary+=" "+" ".join(r.hypothesis for r in guides[1:])
         a.explanation=guide.when+". "+guide.exception
         a.next_action=primary["note"]
-        if guide.sid=="fl-arrange-clone":
-            a.summary="Clone trong Playlist tạo bản sao bố cục để thử thứ tự đoạn khác."
+        if guide.sid=="fl-duck":
+            a.next_action="Ví dụ với kick và bass. "+primary["note"]
         if guide.sid=="fl-swing-mix":
             a.next_action="Trong Channel Rack, chọn kênh cần giữ thẳng, dùng Set swingmix for selected để giảm đáp ứng với Global Swing."
         if guide.sid=="trap-potila":
