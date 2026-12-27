@@ -1775,3 +1775,7 @@ Kiểm tài liệu hãng, tách thao tác theo đường cao độ và màu nguy
 ## 27/12/2026 · 13.0 · từ 15bce30 · lỗi hồi quy kho kiến thức
 
 Bộ Python ddb7c28b đang chạy báo lỗi natural_requests35 và paraphrases35. Tái hiện cả hai nhóm paraphrases và workflows, nguồn mute mới lấn velocity. Sửa compatible trong knowledge, chỉ xét khi có thao tác tắt bật. testFindRC2 2 qua 8.28s, racktest13 18 qua 3.21s. Tiếp chạy lại đầy đủ Python, đợi toàn bộ Edge 1 worker. Không thay dữ liệu hay bộ nhãn. 4 prompt ngoài Git.
+
+## 27/12/2026 · 13.0 · gói Windows ứng dụng 89114fb
+
+PASS kit13a SHA trong windows.json, 922 mục, đủ 350 bài. Cài riêng, 72/72 pytest gồm restore 19.59s. boot13a và boot13b HTTP 200 qua start-v2.cmd --test, provider offline. Thiếu Tcl/Tk phụ trợ, giữ chế độ console. PASS pkg13verify 35 ca 10.87s. Xuất phiếu trống .local-grading/v13/panel-89114fb, NOT RUN đánh giá chuyên gia. Chạy lại tools.eval13 ev13locked giữ 79/1 hoặc 50/40/40/30. Sổ 13 --report vẫn 0 lượt, 0 USD. ddb7c28b lint/type/build qua, Vitest 257/257, danh sách 952 Edge 111 tệp, đang chạy Edge 1 worker. Python đầu 3944 đạt 6 trượt. Đang chạy Python lại full13b. Tiếp tools.verify_pc13 và ma trận cờ, dry-run 13, cập nhật kết quả. Bốn prompt riêng không stage.

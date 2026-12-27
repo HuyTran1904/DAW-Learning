@@ -117,6 +117,12 @@ def preview_files(root: Path) -> list[Path]:
             files.append(root/"tools/live11.py")
             if (root/"coach/graph12.py").is_file():
                 files.append(root/"tools/reconcile12.py")
+                if (root/"api/memory13.py").is_file():
+                    # Ship PC help, not campaign runners, blinded forms or answer keys.
+                    files.extend(root/"docs/v13"/name for name in (
+                        "SETUP-WINDOWS.md","ARCHITECTURE.md","MEMORY.md","ROLLBACK.md",
+                        "TEST-RESULTS.md","LIVE-GEMINI.md","EVAL.md","PROGRESS.md","RELEASE.md",
+                    ))
                 files.extend(root/"docs/v12"/name for name in (
                     "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",
                     "LIVE-GEMINI.md", "ARCHITECTURE.md", "ROLLBACK.md", "results.json",

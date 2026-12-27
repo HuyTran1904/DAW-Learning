@@ -1,4 +1,8 @@
-# DAW Learning 12.0 · Ứng viên phát triển PC
+# DAW Learning 13.0 · Bản thử trên Windows PC
+
+Mặc định học ngoại tuyến. Trong Studio → AI Coach, thử hỏi về xếp bè R&B, lực hi-hat hoặc điểm vào hook. Theo liên kết **Thử 4 ô**, chọn hồ sơ riêng, so A/B và tự dựng lại khi đã ẩn mẫu. Nếu muốn hẹn ôn, bật [sổ luyện tập](docs/v13/MEMORY.md) và chọn ghi từng lượt. Xuất sổ riêng khi chuyển máy.
+
+Xem [cài đặt](docs/v13/SETUP-WINDOWS.md), [kiến trúc](docs/v13/ARCHITECTURE.md), [kiểm thử](docs/v13/TEST-RESULTS.md), [đánh giá](docs/v13/EVAL.md), [Gemini](docs/v13/LIVE-GEMINI.md), [khôi phục](docs/v13/ROLLBACK.md), [tiến độ](docs/v13/PROGRESS.md) và [quyết định phát hành](docs/v13/RELEASE.md). Chưa bật các cờ thử nghiệm. Ba lần thử Gemini của bản 12 chỉ là bằng chứng lịch sử.
 
 **FL Studio là DAW mặc định.** Bản phát triển giữ 350 bài, sổ học cũ và cây 65 kỹ năng. Số bài tự kiểm và kỹ năng đã xác nhận được hiển thị riêng. Chưa nghiệm thu âm sắc hay phát hành chính thức.
 
@@ -27,7 +31,7 @@ Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist ch�
 
 Trong Học tập → Làm bài nhạc đầu tiên, chọn một phong cách rồi mở bài MIDI bốn ô. Nộp A, chỉ sửa một điểm trong Piano roll và xuất B từ cùng mốc. Nghe A và B cùng ô, lưu số đo nếu cần rồi chọn **Tự làm lại không xem mẫu**. Lượt này tắt AI. Mục tiêu là tự nhận ra điều mình muốn giữ khi nghe lại.
 
-Bản thử giữ GraphRAG và bộ điều phối sau hai cờ độc lập, mặc định tắt. Gemini thật đã qua 3/3 ca tích hợp trên c0532ab. Đã hết suất thử tự động. Phần sửa tiếp theo được kiểm ngoại tuyến. Xem [thiết lập PC](docs/v12/SETUP-WINDOWS.md), [giới hạn Gemini](docs/v12/LIVE-GEMINI.md), [kiến trúc](docs/v12/ARCHITECTURE.md), [đánh giá](docs/v12/EVAL.md), [kiểm thử](docs/v12/TEST-RESULTS.md), [khôi phục](docs/v12/ROLLBACK.md) và [tiến độ](docs/v12/PROGRESS.md).
+Bản thử giữ GraphRAG và bộ điều phối sau hai cờ độc lập, mặc định tắt. Riêng bản 12, Gemini thật đã qua 3/3 ca tích hợp trên c0532ab. Đã hết suất thử tự động. Phần sửa tiếp theo được kiểm ngoại tuyến. Xem [thiết lập PC](docs/v12/SETUP-WINDOWS.md), [giới hạn Gemini](docs/v12/LIVE-GEMINI.md), [kiến trúc](docs/v12/ARCHITECTURE.md), [đánh giá](docs/v12/EVAL.md), [kiểm thử](docs/v12/TEST-RESULTS.md), [khôi phục](docs/v12/ROLLBACK.md) và [tiến độ](docs/v12/PROGRESS.md).
 
 ### Thiết lập đã có từ 11.5
 

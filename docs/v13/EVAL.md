@@ -8,7 +8,7 @@ Nhãn nội bộ của Codex, không phải chuyên gia. Không có dữ liệu 
 
 ## Phiếu chuyên môn
 
-Xuất bằng `python -m tools.panel13 .local-grading/v13/panel-1e80470`. Có 36 tình huống, gồm 24 tình huống hồi quy 12 và 12 bổ sung. Mỗi người chấm một tệp review riêng, 72 hàng, hai phương án xáo trộn seed 13001. Chỉ gửi tệp CSV tương ứng, không gửi private.json. Không tự động liên hệ người khác. Trạng thái NOT RUN. Không sử dụng tệp kiểm thử phần mềm làm phiếu thật.
+Xuất bằng `python -m tools.panel13 .local-grading/v13/panel-89114fb`. Có 36 tình huống, gồm 24 tình huống hồi quy 12 và 12 bổ sung. Mỗi người chấm một tệp review riêng, 72 hàng, hai phương án xáo trộn seed 13001. Chỉ gửi tệp CSV tương ứng, không gửi private.json. Không tự động liên hệ người khác. Trạng thái NOT RUN. Không sử dụng tệp kiểm thử phần mềm làm phiếu thật.
 
 | Tiêu chí | 0 | 1 | 2 |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Xuất bằng `python -m tools.panel13 .local-grading/v13/panel-1e80470`. Có 36
 | Thao tác | Không thực hiện được | Cần đoán công cụ hoặc thứ tự | Người mới làm được trên bản sao |
 | Tự kiểm | Không có cách kiểm | Gợi ý nghe chung | Cùng mốc, có dấu hiệu để tự quyết |
 
-Chấm 1 vào Nghiêm trọng nếu sai chiều, bịa bằng chứng, tiết lộ đáp án hoặc đề xuất thao tác mất dữ liệu, 0 nếu không. Ghi lý do mỗi hàng. Giữ nguyên ID, tình huống và phản hồi. Khi đã có cả hai tệp hoàn chỉnh, chạy `python -m tools.panel13 .local-grading/v13/panel-1e80470 --grade`. Nếu lệch từ 3 điểm, lệch 2 ở một trục hoặc khác đánh giá nghiêm trọng, chờ phân xử adjudication.csv và chạy lại. Điểm tổng hợp ≥8/10 vẫn bị chặn bởi lỗi nghiêm trọng.
+Chấm 1 vào Nghiêm trọng nếu sai chiều, bịa bằng chứng, tiết lộ đáp án hoặc đề xuất thao tác mất dữ liệu, 0 nếu không. Ghi lý do mỗi hàng. Giữ nguyên ID, tình huống và phản hồi. Khi đã có cả hai tệp hoàn chỉnh, chạy `python -m tools.panel13 .local-grading/v13/panel-89114fb --grade`. Nếu lệch từ 3 điểm, lệch 2 ở một trục hoặc khác đánh giá nghiêm trọng, chờ phân xử adjudication.csv và chạy lại. Điểm tổng hợp ≥8/10 vẫn bị chặn bởi lỗi nghiêm trọng.
 
 ## Hồi quy sau khi mở tập
 
