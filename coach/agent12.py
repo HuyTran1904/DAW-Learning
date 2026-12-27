@@ -7,6 +7,10 @@ from pathlib import Path
 import re
 import sqlite3
 import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as WaitTimeout
+from contextvars import copy_context
+from threading import BoundedSemaphore
+from . import fit13
 from typing import Callable,Literal
 
 from pydantic import BaseModel,ConfigDict,Field
@@ -14,6 +18,8 @@ from . import graph12 as g, hybrid, knowledge as kb
 from .evidence12 import MetricPair
 from .intent import fold
 
+POOL=ThreadPoolExecutor(max_workers=2,thread_name_prefix="pc-reader")
+SLOTS=BoundedSemaphore(2)
 MAX_TOOLS=6
 MAX_REPLANS=2
 DEADLINE=4.0
@@ -30,6 +36,9 @@ class Step(BaseModel):
     ms: int
     next: Literal["expand","verify","lookup","finish","ask","stop"]
     reason: str=""
+    tasks: list[str]=Field(default_factory=list,max_length=6)
+    skipped: list[str]=Field(default_factory=list,max_length=1)
+    object_code: str="other"
 
 
 @dataclass
@@ -57,13 +66,16 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
             revision: str="", finding: MetricPair|None=None,
             current: Callable[[],str]|None=None, cancelled: Callable[[],bool]|None=None,
             timeout: float=DEADLINE) -> Turn:
+    started=time.perf_counter()
     names=g.topics(question,daw)
+    brief=fit13.plan(question,names,daw)
+    rejected=[]
     goal="procedure" if re.search(r"\b(cach|lam|dung|chinh|dat|thu)\b",fold(question)) else "knowledge"
     if finding:
         goal="comparison" if finding.b is not None else "review"
     required={g.ROUTES[n].sid for n in names}
     empty=g.Result("","",names,[],[],[],{})
-    turn=Turn(empty,goal,revision,daw,required.copy(),deadline=time.perf_counter()+min(timeout,DEADLINE))
+    turn=Turn(empty,goal,revision,daw,required.copy(),deadline=started+min(timeout,DEADLINE))
     if not names:
         turn.stop="scope"
         return turn
@@ -82,6 +94,27 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
         if set(kb.revoked(root)) & required:
             raise PermissionError
 
+    def bounded(fn: Callable, *args, **kwargs):
+        if not SLOTS.acquire(False):
+            raise TimeoutError
+        try:
+            future=POOL.submit(copy_context().run,fn,*args,**kwargs)
+        except Exception:
+            SLOTS.release()
+            raise
+        future.add_done_callback(lambda _:SLOTS.release())
+        while True:
+            remaining=turn.deadline-time.perf_counter()
+            if remaining<=0:
+                raise TimeoutError
+            if cancelled and cancelled():
+                raise InterruptedError
+            try:
+                return future.result(timeout=min(remaining,.05))
+            except WaitTimeout:
+                if future.done():
+                    return future.result()
+
     def begin(tool: str,*args: str) -> None:
         nonlocal start
         guard()
@@ -93,7 +126,8 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
 
     def record(tool: str, ids: list[str], action: str, reason: str="") -> None:
         guard()
-        turn.trace.append(Step(goal=goal,tool=tool,ids=ids,
+        turn.trace.append(Step(goal=goal,tool=tool,ids=ids,tasks=list(names),
+            object_code=brief.instrument,skipped=rejected if tool=="chapter" else [],
             result="conflict" if turn.conflict and tool=="chapter" else
                    "empty" if not ids else "partial" if turn.missing else "matched",
             covered=len(required)-len(turn.missing),total=len(required),
@@ -107,30 +141,32 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
             turn.measure=finding.describe(revision)
             record("finding",[finding.id],"lookup")
         begin("chapter",*names)
-        generation,initial=hybrid.search(question,root,daw=daw)
+        generation,initial=bounded(hybrid.search,question,root,daw=daw)
         if not generation:
             raise ValueError("index")
         # Search only nominates one passage. It is never itself authority for sharing.
         best=initial[:1]
         if best and best[0]["id"] in required and not g.safe_note(best[0]):
             raise PermissionError
-        ids=[r["id"] for r in best if r["id"] in required]
+        ids=[r["id"] for r in best if brief.supports(r)]
+        if best and not ids and any(r["id"]==best[0]["id"] for r in kb.catalog()):
+            rejected.append(best[0]["id"])
         turn.conflict=bool(best and not ids)
         turn.missing.difference_update(ids)
-        record("chapter",ids,"expand" if turn.missing else "verify")
+        record("chapter",ids,"expand" if turn.missing else "verify","task_mismatch" if turn.conflict else "")
         paths={sid:[] for sid in ids}
         while turn.missing and turn.replans<MAX_REPLANS:
             turn.replans+=1
             missing=tuple(n for n in names if g.ROUTES[n].sid in turn.missing)
             if graph and not key:
                 begin("graph",*missing)
-                key=g.active(root)
-                more=g.walk(root,key,missing)
+                key=bounded(g.active,root)
+                more=bounded(g.walk,root,key,missing)
                 tool="graph"
             else:
                 begin("refine",*missing)
                 # Exact scoped lookup is independent of graph availability.
-                version,rows=kb.lookup(tuple(g.ROUTES[n].sid for n in missing),root)
+                version,rows=bounded(kb.lookup,tuple(g.ROUTES[n].sid for n in missing),root)
                 if version!=generation or any(not g.safe_note(r) for r in rows):
                     raise PermissionError
                 more={r["id"]:[] for r in rows if r["id"] in turn.missing}
@@ -145,10 +181,12 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
         if turn.missing:
             raise ValueError("limit")
         begin("verify",*sorted(paths))
-        ranked=g.rank(root,generation,key,names,initial,paths)
-        if not ranked.rows or any(not g.safe_note(r) for r in ranked.rows):
+        ranked=bounded(g.rank,root,generation,key,names,initial,paths)
+        if not ranked.rows or any(not brief.supports(r) for r in ranked.rows):
             raise PermissionError
-        record("verify",[r["id"] for r in ranked.rows],"finish","covered" if len(names)<=4 else "partial")
+        used=[r["id"] for r in ranked.rows]
+        turn.missing=required-set(used)
+        record("verify",used,"ask" if turn.missing else "finish","partial" if turn.missing else "covered")
         turn.result=ranked
         turn.stop=turn.trace[-1].reason
     except (TimeoutError,InterruptedError,PermissionError,ValueError,KeyError,TypeError,OSError,sqlite3.Error) as exc:
@@ -157,6 +195,7 @@ def resolve(question: str, root: Path, *,graph: bool,daw: str="FL Studio",
         turn.measure=""
         for step in turn.trace:
             step.ids=[]
+            step.skipped=[]
         if turn.trace:
             turn.trace[-1].next="stop"
             turn.trace[-1].reason=turn.stop

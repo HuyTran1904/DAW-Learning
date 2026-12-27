@@ -147,6 +147,9 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 daw=q.daw,revision=revision,finding=paired(a,revision),cancelled=cancelled,
                 current=lambda:kb.digest([r.model_dump() for r in a.observations])[:20])
             a.trace12=state.trace
+            if state.stop!="covered":
+                clear(a)
+                return
             result=state.result
         else:
             result=g.search(q.question,root,q.daw)
@@ -187,6 +190,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             a.next_action="Trên Insert của nhạc cụ, mở Fruity Parametric EQ 2 và hạ nhẹ một vùng."
         if tasks:
             a.next_action=" ".join(action(n,words,r["note"]) for n,r in zip(tasks,result.rows))
+        elif agent12.on() and len(result.rows)>1:
+            a.next_action+=" "+" ".join(r["note"] for r in result.rows[1:])
         a.verify=" ".join(r.check for r in guides)+" Nếu chưa rõ lợi ích, giữ bản cũ."
         a.topic=kb.reference(primary["id"],primary["section"])
         a.review_topic=a.practice=a.reflection=""
@@ -196,6 +201,12 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         a.claims=[]
         a.missing_inputs=[]
         a.limitations=["Chưa đo bản thu. "+r.exception for r in guides]
+        if agent12.on():
+            from coach.fit13 import plan
+            brief=plan(q.question,result.intents,q.daw)
+            if not brief.complete(a.summary,a.next_action," ".join([a.verify,a.explanation,*a.limitations])):
+                clear(a)
+                return
         if result.graph and not tasks and len(result.intents)==1:
             from coach import course13
             try:

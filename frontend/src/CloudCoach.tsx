@@ -134,7 +134,9 @@ export function EvidenceDetails({steps,sources,limit,check}:{steps?:Step[];sourc
     <summary>Vì sao Coach gợi ý bước này?</summary>
     <ol>{steps?.map((step,i)=><li key={i}>
       {labels[step.tool]} · {step.covered}/{step.total} ý có nguồn
+      {step.reason==="task_mismatch"?" · Đã bỏ nguồn không đúng thao tác":""}
       {step.next==="expand"?" · Cần tìm thêm căn cứ":""}
+      <small> · {step.ms} ms</small>
       {step.ids.length>0&&<small> · {step.ids.join(", ")}</small>}
     </li>)}</ol>
     {sources?.map(s=><p key={s.id}><strong>{s.section}</strong> · {s.note}</p>)}

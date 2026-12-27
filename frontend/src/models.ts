@@ -888,6 +888,9 @@ export type Step = {
   ms: number;
   next: "expand" | "verify" | "lookup" | "finish" | "ask" | "stop";
   reason?: string;
+  tasks?: Array<string>;
+  skipped?: Array<string>;
+  object_code?: string;
 };
 export type StrikeReading = {
   bar: number;

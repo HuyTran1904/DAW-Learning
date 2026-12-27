@@ -190,6 +190,20 @@ def clarify(reason: str, need: str) -> Advice:
                   verify="Kiểm tra lại dữ liệu trước khi kết luận.")
 
 
+def stable_header(data: bytes) -> bytes:
+    """Remove only the creation time from our libsndfile floating WAV preview."""
+    cursor=12
+    while cursor+8<=len(data):
+        tag=data[cursor:cursor+4]
+        size=int.from_bytes(data[cursor+4:cursor+8],"little")
+        if tag==b"data" or cursor+8+size>len(data):
+            break
+        if tag==b"PEAK" and size>=8:
+            return data[:cursor+12]+bytes(4)+data[cursor+16:]
+        cursor+=8+size+(size%2)
+    return data
+
+
 def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[CoachClip]:
     blocks = [r.samples[round(lo*r.rate):round(hi*r.rate)] for r in reports]
     gain = .9 / max(.9, *(float(np.abs(x).max()) for x in blocks))
@@ -201,7 +215,7 @@ def previews(reports: list[Report], lo: float, hi: float, mono: bool) -> list[Co
         for name, samples in versions:
             buf = BytesIO()
             sf.write(buf, samples*gain, report.rate, format="WAV", subtype="FLOAT")
-            clips.append(CoachClip(name=name, wav=b64encode(buf.getvalue()).decode("ascii")))
+            clips.append(CoachClip(name=name, wav=b64encode(stable_header(buf.getvalue())).decode("ascii")))
     return clips
 
 
