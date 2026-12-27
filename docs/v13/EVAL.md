@@ -19,3 +19,9 @@ Xuất bằng `python -m tools.panel13 .local-grading/v13/panel-1e80470`. Có 36
 | Tự kiểm | Không có cách kiểm | Gợi ý nghe chung | Cùng mốc, có dấu hiệu để tự quyết |
 
 Chấm 1 vào Nghiêm trọng nếu sai chiều, bịa bằng chứng, tiết lộ đáp án hoặc đề xuất thao tác mất dữ liệu, 0 nếu không. Ghi lý do mỗi hàng. Giữ nguyên ID, tình huống và phản hồi. Khi đã có cả hai tệp hoàn chỉnh, chạy `python -m tools.panel13 .local-grading/v13/panel-1e80470 --grade`. Nếu lệch từ 3 điểm, lệch 2 ở một trục hoặc khác đánh giá nghiêm trọng, chờ phân xử adjudication.csv và chạy lại. Điểm tổng hợp ≥8/10 vẫn bị chặn bởi lỗi nghiêm trọng.
+
+## Hồi quy sau khi mở tập
+
+Dùng tools.eval13 cho 00, 10, 01, 11 trên cùng danh sách, giữ kết quả original. Xem regression.csv và regression.json. Tất cả bốn đạt 79/80, 40/40 hội thoại, 40/40 đo, 30/30 từ chối. Riêng câu nhiều ý 00 và 10 đạt 1/50, 01 và 11 đạt 50/50 theo chỉ báo nguồn. Không coi tra đủ nguồn là bằng chứng người học làm được hoặc là thẩm định mù. Câu 72 về NewTone giữ FAIL. Nguồn được gán nói về Formant khi giữ cao độ, khác với chỉnh đường cao độ. Không đổi đáp án sau khi chấm. Graph chưa chứng minh lợi ích riêng và Agent dùng thêm tra chương mục theo thao tác trực tiếp, chưa đủ bằng chứng khái quát. Giữ cờ tắt.
+
+Tra cứu dùng chương [Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm) và bài tự biên soạn có quyền trong danh mục cục bộ, chưa xác nhận từng phiên bản cài đặt. Ghi chú nguồn bằng tiếng Việt chỉ được nhận khi có quyền rõ ràng, đối chiếu toàn bộ bản ghi, DAW và trạng thái thu hồi.

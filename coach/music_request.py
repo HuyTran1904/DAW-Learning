@@ -58,6 +58,7 @@ def normalize(raw: str) -> str:
 
 
 def key_values(raw: str) -> list[tuple[str,Mode]]:
+    raw=re.sub(r"\bson(?=\s+(?:thứ|trưởng|thu|truong|major|minor)\b)","Sol",raw,flags=re.I)
     raw=raw.replace("Âm","sound").replace("âm","sound")
     words=re.sub(r"\b(?:em|am)\b",lambda m:m[0] if
                  re.search(r"\b(?:giong|key|sang|tu|tonality|tone)\s*$",fold(raw[:m.start()]))
@@ -137,7 +138,7 @@ def clause_intent(text: str) -> str:
     # A relation to a proposed value can follow the value itself. A polite
     # request ("giúp ... được không") still has an imperative head.
     if re.search(r"\b(?:phan van|can nhac|hoi y|xin (?:loi khuyen|y kien)|muon (?:biet|hieu)|"
-                 r"chi hoi|co nghi|lo rang|lo la|so (?:la|rang|tang|giam|doi|chuyen|ha|nhanh|cham)|ngai|chua quyet|khong chac|"
+                 r"chi hoi|uu nhuoc|so sanh|co nghi|lo rang|lo la|so (?:la|rang|tang|giam|doi|chuyen|ha|nhanh|cham)|ngai|chua quyet|khong chac|"
                  r"co nen|lieu|gia su|gia nhu|neu|khuyen|nhan rang|bao rang|"
                  r"theo (?:ban|anh|chi|em)|(?:se|nghe|thi) (?:nhu )?the nao|"
                  r"co (?:bi )?(?:hop|on|nen|qua|nhanh|cham|gap|dai|ngan|kho|du|mat|cao|thap|sang|toi)|"
@@ -145,7 +146,7 @@ def clause_intent(text: str) -> str:
                  r"(?:hoi|noi|bao|nghi) (?:em |minh |toi )?(?:co |nen |tang|ha|doi|giam|chuyen)|"
                  r"tai sao|vi sao|giai thich|phan tich|nen (?:doi|chuyen|tang|giam|ha))\b", text):
         return "consult"
-    verbs={"doi","tang","giam","ha","nang","chuyen","sua","phat","nghe","bat","play","them","bot","tru","cong","luu","use"}
+    verbs={"keo","cat","rut","dat","chot","doi","tang","giam","ha","nang","chuyen","sua","phat","nghe","bat","play","them","bot","tru","cong","luu","use"}
     edit=next((i for i,t in enumerate(tokens) if t in verbs),None)
     if edit is None:
         return "other"
@@ -200,6 +201,9 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
         suggested,_=quantity(normalize(raw),"tempo",None)
         return MusicRequest(action="explain",daw=daw,tempo=suggested,preserve=tuple(prior or {}))
     raw,refused=scoped(raw)
+    if old:
+        raw=re.sub(r"\b(?:chậm hơn|cham hon)\b(?=\s+\d+\s*bpm)","giảm ",raw,flags=re.I)
+        raw=re.sub(r"\b(?:nhanh hơn|nhanh hon)\b(?=\s+\d+\s*bpm)","tăng ",raw,flags=re.I)
     raw=re.sub(r"\bở\b","tại",raw,flags=re.I)
     text=normalize(raw)
     if old:
@@ -273,11 +277,11 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
             action="project"
         elif old and re.search(r"\b(vi sao|tai sao|ly do|giai thich)\b",text) and (re.search("hop am|vong|chord",text) or text.strip(" ?.!" ) in ("tai sao","vi sao")):
             action="explain"
-        elif old and re.search(r"\b(nghe try|nghe thu|thu nghe|try nghe|nghe vi du a/b|phat try|phat thu|cho em nghe|cho minh nghe)\b",text):
+        elif old and re.search(r"\b(nghe try|nghe thu|thu nghe|try nghe|try phat|thu phat|nghe tam|nghe vi du a/b|phat try|phat thu|cho em nghe|cho minh nghe)\b",text):
             action="listen"
         elif re.search(r"\b(viet|tao|goi y|cho em|cho minh)\b",text) and re.search("hop am|chord progression",text):
             action="compose"
-        elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|ha|chuyen|qua|len|xuong|sua|giu|sang|thanh|muon|them|bot)\b",edit)
+        elif (explicit or missing) and (re.search(r"\b(doi|tang|giam|ha|chuyen|qua|len|xuong|sua|giu|sang|thanh|muon|them|bot|chot|dat lai|dat tempo)\b",edit)
                  or old and re.fullmatch(r"(?:(?:giong|tempo) )?(?:\d+ ?(?:bpm|o|bars?)|[a-z# ]+(?:thu|truong|minor|major|m))[.! ]*",text)):
             action="change"
             if editing and not old and not re.search(r"hop am|chord|\b(?:lam|viet|tao|cho em|goi y)\b",text) and (bpm or bars or key):

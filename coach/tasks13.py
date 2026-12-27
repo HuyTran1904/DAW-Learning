@@ -35,7 +35,7 @@ def operations(text: str) -> tuple[str,...]:
         names.append("input")
     if has("thu (?:am |lai )?(?:giong|hat|vocal|mic|micro|loi)|ghi am|record") and has("giong|hat|vocal|mic|micro") and not has("ban thu|edison|midi|sau khi thu"):
         names.append("recording")
-    if has("reverb|reeverb|vang|pre ?delay") and has("vocal|giong|loi hat|r&b") and not has("l.cut|sep|width|thap|am tram"):
+    if has("reverb|reeverb|vang|pre ?delay") and has("vocal|giong|loi hat|r&b") and not has("l.cut|sep|width|thap|am tram|giam u|duc|low cut"):
         names.append("space")
     if has("lufs") and has("la gi|giai thich|nghia|hieu|khai niem") and not has("fabfilter|pro l|true peak"):
         names.append("lufs")

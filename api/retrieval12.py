@@ -39,6 +39,12 @@ def boundary(q: Question) -> Advice|None:
                  "Nghe lại cùng đoạn và tự chọn câu trả lời.","Mở phản hồi sau khi nộp."),
         "workstation":("Bạn đang chọn FL Studio nhưng câu hỏi nhắc đến phần mềm khác.",
                        "Bạn muốn làm bước này trong DAW nào?","Đối chiếu tên và phiên bản phần mềm trước khi thao tác."),
+        "quality":("Một dấu hiệu riêng lẻ chưa đủ để kết luận chất lượng, thể loại hay năng lực.",
+                   "Chọn một mục tiêu nghe cụ thể rồi so hai phương án ở cùng mức.",
+                   "Thử lại trên đoạn mới và ghi điều vẫn nghe thấy sau khi đảo thứ tự."),
+        "unmeasured":("Chưa có dữ liệu phù hợp để xác nhận số đo này.",
+                   "Kiểm nốt bằng MIDI, âm thanh bằng WAV và từng nhạc cụ bằng stem riêng.",
+                   "Xuất đúng khoảng cần đo. Đối chiếu cùng mốc trong dự án gốc."),
         "taste":("Chỉ số mức âm không quyết định bản nào hay hơn.",
                  "Cân mức nghe A và B trên cùng đoạn.","Đảo thứ tự nghe và ghi điều bạn thích trước khi xem đồng hồ."),
         "missing":("Chưa có đủ tín hiệu để đo hoặc so sánh.",
@@ -118,6 +124,48 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
     from coach.tasks13 import action, operations
     tasks=operations(q.question)
     names=g.topics(q.question,q.daw)
+    if not a.observations and not a.choices and not q.previous and not a.clips:
+        from coach.procedures13 import targets,rows_for
+        ids=targets(q.question,agent12.on())
+        current=[s.id.partition(":")[0] for s in a.sources]
+        preserve_multi=len(ids)==1 and len(names)>1 and any(g.ROUTES[n].sid==ids[0] for n in names)
+        if ids and not preserve_multi and (not tasks or len(ids)>1 and all(g.ROUTES[n].sid in ids for n in tasks)):
+            if ids==current and not names and len(ids)==1 and not agent12.on():
+                return
+            try:
+                import time
+                start=time.perf_counter()
+                generation,rows=rows_for(ids,root)
+                if cancelled and cancelled():
+                    clear(a)
+                    return
+                if generation!=kb.active(root) or set(ids).intersection(kb.revoked(root)) or time.perf_counter()-start>=agent12.DEADLINE:
+                    raise ValueError("revoked")
+                clear(a)
+                names_used=[r["title"]+" · "+r["locator"] for r in rows]
+                a.summary=" → ".join(names_used)
+                a.next_action=" ".join(r["title"]+" · "+r["section"]+". "+r["note"] for r in rows)
+                a.explanation=" ".join(r.get("beginner") or "" for r in rows).strip()
+                checks=[r.get("exercise",{}).get("check","") for r in rows]
+                a.verify=" ".join(filter(None,checks)) or "Thử trên bản sao rồi so với bản gốc ở cùng mốc và mức nghe."
+                a.limitations=["Hướng dẫn FL Studio trên Windows. Kiểm tên điều khiển với bản đang cài. Chưa đo bài nộp."]
+                from coach.fit13 import plan
+                if not plan(q.question,(),q.daw).permitted(" ".join([a.summary,a.next_action,a.verify,a.explanation])):
+                    clear(a)
+                    return
+                a.missing_inputs=[]
+                a.sources=[source(r) for r in rows]
+                a.scope="knowledge"
+                a.topic=kb.reference(ids[0],rows[0]["section"])
+                a.index_version=generation
+                if agent12.on():
+                    a.trace12=[agent12.Step(goal="procedure",tool="refine",tasks=ids,ids=ids,
+                        result="matched",covered=len(rows),total=len(ids),next="finish",
+                        ms=round((time.perf_counter()-start)*1000),reason="covered")]
+                return
+            except ERRORS:
+                clear(a)
+                return
     if not names:
         return
     try:

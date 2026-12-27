@@ -193,8 +193,9 @@ def summary(folder: Path) -> None:
             raw[group]=data
         report[mode]=raw
         print(mode,[raw[k]["ok"] for k in ("single","multi","dialogue","measure","abstain")])
-    (DOC/"evaluation.json").write_text(json.dumps(report,indent=2)+"\n","utf8")
-    with (DOC/"cases.csv").open("w",encoding="utf8",newline="") as f:
+    destination=DOC if folder.parent.name=="ev13a" else folder
+    (destination/"evaluation.json").write_text(json.dumps(report,indent=2)+"\n","utf8")
+    with (destination/"cases.csv").open("w",encoding="utf8",newline="") as f:
         writer=csv.writer(f,lineterminator="\n")
         writer.writerow(["id","group","task",*MODES])
         for i in range(1,241):

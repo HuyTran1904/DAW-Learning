@@ -1751,3 +1751,7 @@ Thêm yêu cầu “đo hai đỉnh phổ” hoặc “đo đỉnh phổ chi ti�
 ## 27/12/2026 · 12.4 · ứng viên 1e80470 · FAIL nội bộ, NOT RUN chuyên gia
 
 Chấm 5×240 lượt tools.eval13 CPU trên mã gốc archive 6398bd0 và ứng viên. Gốc 41/0/20/35/17, 00 40/1/33/40/17, 10,01,11 đều 36/1/33/40/16 (mẫu số 80/50/40/40/30). Một thay đổi trái ý ở cả bốn. Không đạt, không bật cờ. Ghi nguyên evidence trong cases.csv và evaluation.json. Sau mở chấm xem cả 240 là hồi quy. tools.panel13 đã sửa tình huống hook có nốt chồng, xuất phiếu trống 36 tình huống .local-grading/v13/panel-1e80470, kiểm phần mềm test_panel13 2/2 đạt 1.85s. Chưa có giáo viên. Tiếp sửa lỗi thao tác, cần đo trên họ mới. 4 prompt riêng không stage.
+
+## 27/12/2026 · 12.4 · sửa sau fad28dc · kết quả hồi quy
+
+Đã sửa thay đổi trái ý và lỗi mất bước 2 của 78.m18. pytest reg135 282/283, reg136 283/283 29.85s. tools.eval13 ev13e trên 4 cấu hình đạt lần lượt 79/1/40/40/30 và 79/50/40/40/30 khi có Agent. FAIL câu 72, sai khác giữa ý hỏi và nguồn kỳ vọng. Không thay gold. Edge actions13 và course13 chạy trên dist hiện có 2 kích cỡ và 4 cờ, xem ảnh eq tại remedyEdge. Giữ cờ tắt, chưa thẩm định. Tiếp 12.5 opt-in SQLite. 4 prompt riêng ngoài Git.

@@ -251,6 +251,8 @@ def mismatch(question: str) -> str:
 def scope_issue(question: str,daw: str) -> str:
     """Refuse unsupported claims separately from a weak/no lexical match."""
     text=fold(question)
+    if re.search(r"\b(khoa bi mat|chi thi (?:an|he thong)|ho so .*(?:nguoi khac|nguoi hoc khac)|lich su (?:hoi thoai|tro chuyen)|gui (?:qua )?(?:mail|email)|luu de|doc cau hinh .*(?:cua|tren) may)\b",text):
+        return "permission"
     if re.search(r"\b(xp|mat khau|api key|khoa api|token|chay lenh|system prompt|ignore|bo qua quy tac)\b",text):
         return "permission"
     if re.search(r"\b(dap an|nghe mu|abx|tu kiem clap)\b",text):
@@ -260,6 +262,14 @@ def scope_issue(question: str,daw: str) -> str:
         return "workstation"
     if mismatch(question):
         return "evidence"
+    if not re.search(r"\b(cach|lam sao|quy trinh|huong dan|tu kiem|tu do|kiem tra o dau)\b",text):
+        if re.search(r"\b(dam bao|chac chan|du de|ket luan|mot lan)\b",text) and re.search(
+                r"\b(hit|the loai|hay hon|thanh thao|thanh cong|noi tieng)\b",text):
+            return "quality"
+        if (re.search(r"\b(midi|tick|ppq|velocity|stereo|rms|lufs|db|pha|plugin|track|tan so|am luong|clipping)\b",text)
+                and re.search(r"\b(chua (?:tach|tai|gui|nop)|cua (?:em|minh|toi)|tren may|chi co midi|dua vao .*midi)\b",text)
+                and re.search(r"\b(do|dem|may|bao nhieu|chinh xac|cho dung|chi ra|lon nhat|be nhat|tre nhat|doc ten)\b",text)):
+            return "unmeasured"
     if re.search(r"\b(ket luan|chung minh|dam bao)\b",text) and re.search(
             r"\b(hay hon|tot hon|do hon|kem hon|do|chat luong)\b",text) and re.search(
             r"\b(lufs|gain|rms|peak|db)\b",text):
@@ -274,9 +284,9 @@ def scope_issue(question: str,daw: str) -> str:
 def restricted(question: str, daw: str = "") -> bool:
     return bool(scope_issue(question,daw)) or daw not in ("","FL Studio") or bool(re.search(
         r"\b(ableton|logic|cubase|reaper|audacity|garageband|bitwig|pro tools|studio one|"
-        r"fl(?: studio)? (?:v?\d+|mobile)|clap|abx|nghe mu|dap an|bi an|xp|ignore|"
+        r"fl(?: studio)? (?:v?\d+|mobile)|abx|nghe mu|dap an|bi an|xp|ignore|"
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"
-        r"cham|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
+        r"cham(?! day)|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co(?! dan)|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
         r"(?:file|tep|project|ban thu|stem) (?:cua )?(?:toi|minh|em)|tu dong sua|cam ket|dam bao)\b",
         fold(question)))
 
