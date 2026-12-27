@@ -99,3 +99,52 @@ def test_specific_editor_and_accent_beat_generic_graph(root:Path,monkeypatch,fla
     assert result("Chèn một tiếng gõ nhẹ ngay trước snare trong Ableton").topic=="ref-live-midi-ornament"
     assert not result("Cho biết vị trí nút ducking trong Ableton Live").sources
     assert result("Đổi lực hi-hat có tạo điểm nhấn khi giữ nguyên lưới?").sources[0].id.startswith("fl-velocity:")
+
+
+@pytest.mark.parametrize("flags",["00","10","01","11"])
+def test_explicit_tools_are_covered_in_order(root: Path,monkeypatch,flags: str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    for text,expected in [
+        ("So số tầng trên Phaser với độ sâu của Fruity Chorus",["fl-phaser","fl-chorus"]),
+        ("Em chỉnh pan rồi thử đảo cực thì nghe gì?",["fl-pan","fl-polarity"]),
+        ("Chọn độ phân giải tick và tạo track nhạc cụ",["fl-ppq","fl-instrument-track"]),
+        ("Nhập MIDI rồi dùng Strum, không dùng sidechain",["fl-import","fl-strum"]),
+    ]:
+        answer=coach(Question(question=text,daw="FL Studio",guided=True),root=root)
+        assert [s.id.split(":")[0] for s in answer.sources]==expected
+        assert answer.verify and answer.next_action and "sidechain" not in answer.next_action.lower()
+        assert not answer.trace12 or flags[1]=="1"
+        for ref in answer.sources:
+            fields={c.kind:c.text for c in answer.claims if c.evidence==[ref.id]}
+            assert fields["explanation"] and fields["procedure"] in answer.next_action
+            assert fields["verification"] in answer.verify
+
+
+def test_linked_procedure_cannot_act_on_negated_tool() -> None:
+    for expanded in [False,True]:
+        for prompt in ("Chỉnh pan, đừng dùng Phaser rồi thêm chorus",
+                       "So độ sâu của Fruity Chorus và Flanger, tránh dùng Flangus"):
+            assert not targets(prompt,expanded)
+
+
+@pytest.mark.parametrize("flags",["00","10","01","11"])
+def test_no_legacy_fallback_to_excluded_plugin(root: Path,monkeypatch,flags: str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    for prompt in ("Em không muốn dùng Strum", "Không dùng Pitcher thì sao?", "Đừng dùng Fruity Flanger"):
+        a=coach(Question(question=prompt,guided=True,daw="FL Studio"),root=root)
+        assert not a.sources and a.scope=="missing" and "?" in a.next_action
+    a=coach(Question(question="Không dùng Phaser, hướng dẫn chỉnh pan",guided=True,daw="FL Studio"),root=root)
+    assert [s.id.split(":")[0] for s in a.sources]==["fl-pan"]
+    assert "phaser" not in a.next_action.lower()
+
+
+def test_linked_graph_anchor_can_be_revoked(root: Path,monkeypatch) -> None:
+    from coach.procedures13 import linked
+    query="Kết nối đàn và ghi lại nốt trong FL Studio"
+    ids,key,anchors=linked(query,root)
+    assert key and ids==["fl-midi","fl-record"] and anchors==("fl-midi",)
+    monkeypatch.setattr(kb,"revoked",lambda *_:["fl-midi"])
+    with pytest.raises(ValueError):
+        linked(query,root)

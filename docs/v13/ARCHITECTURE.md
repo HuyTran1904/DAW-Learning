@@ -17,3 +17,7 @@ MIDI → api/studies75 → coach/rubric75 → cặp số đo khóa theo vị tr�
 ## Ôn lại
 
 [PracticeMemory và api/memory13](MEMORY.md) ghi vào tệp SQLite riêng, không thay điểm hoặc báo cáo trước. Tên hồ sơ trùng nhau tương ứng cùng phân vùng. Việc ôn độc lập do người học khai và có bộ lọc bản mẫu. Chưa có bằng chứng dọc về hiệu quả học tập.
+
+## Câu nhiều thao tác FL
+
+procedures13 nhận cặp thao tác nêu rõ trong cùng lượt. Mỗi chương được đối chiếu danh mục, phiên bản và quyền, có giải thích, thao tác và phép thử gắn đúng một ID nguồn. Giao diện dùng hai cột so sánh khi đủ ba trường của cả hai chương. Nếu còn một cụm gián tiếp, Graph có thể tìm thêm chương đi kèm khi xác minh được tuyến từ thao tác đến nguồn. Gọi graph12.walk và checked cho tuyến đó, kiểm các chương còn lại bằng rows_for. Phần này dùng chỉ mục chương, không gắn nhãn toàn bộ câu là do Graph tạo. Agent có thể dò thêm biệt danh và từ chung trong cùng câu. Từ chối một plugin phải chặn cả kết quả dự phòng cũ. Trường hợp máy không xác định được mục đích thì hỏi lại.

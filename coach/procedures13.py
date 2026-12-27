@@ -87,9 +87,10 @@ NAMES={
     "stereo":"stereo enhancer","wavecandy":"wave candy","gross":"gross beat",
     "slicer":"fruity slicer","midiout":"midi out","comp":"(?:attack|release).*may nen",
 }
-for name in ("plucked","sawer","harmless","harmor","boobass","minisynth","sakura","gms","morphine",
+PLUGINS=("plucked","sawer","harmless","harmor","boobass","minisynth","sakura","gms","morphine",
              "phaser","flanger","flangus","convolver","maximus","vocodex","slicex","sytrus",
-             "granulizer","kepler","flex","patcher","tuner","notebook","crusher"):
+             "granulizer","kepler","flex","patcher","tuner","notebook","crusher")
+for name in PLUGINS:
     NAMES[name]=name
 
 OTHER={
@@ -107,13 +108,35 @@ def pattern(expr: str) -> re.Pattern:
     return re.compile(r"\b(?:"+expr+r")\b")
 
 
+# A literal device/control is less ambiguous than a general word like "render".
+# In a multi-part request it can be looked up without agent expansion.
+EXPLICIT={"tempo","transport","record-track","midi","mixer","fold","shaper","pattern","edit",
+          "velocity","peq2","audio","render","pitcher","newtone","duck","route"}
+
+
+def exclusions(text: str) -> tuple[str,set[str]]:
+    """Separate an excluded editor from the positive request before legacy fallback."""
+    names="|".join((*PLUGINS,*DEVICES,"strum","arpeggiator","vocoder","chorus","gross beat",
+                    "wave candy","wave ?shaper","fast dist","peak controller","soft clipper"))
+    omitted=set()
+
+    def remove(m: re.Match) -> str:
+        omitted.add(m[1])
+        return " "
+
+    request=fold(re.sub(r"\bđừng\b","tranh",text,flags=re.I)).replace("-"," ")
+    request=pattern(r"(?:khong (?:muon )?(?:dung|su dung|mo|them|can)|tranh(?: dung)?|dung dung) "
+                    r"(?:plugin )?(?:fruity )?("+names+r")").sub(remove,request)
+    return (request if omitted else text),omitted
+
+
 def targets(text: str, expand: bool) -> list[str]:
     from .tasks13 import blocked
     text,_=blocked(fold(text).replace("-"," "))
     snippets=re.split(r"[,;]|\b(?:roi|sau do|tiep theo|dong thoi|va|con)\b",text)
     candidates=[]
     linked=bool(re.search(r"\b(so|voi|ca hai|con|truoc khi|roi|va|sau do|tiep theo|dong thoi)\b",text))
-    if re.search(r"\b(dap an|danh gia|cham diem|tai sao|vi sao|khong muon|dung chinh|tranh dung|khong dung)\b",text):
+    if re.search(r"\b(dap an|danh gia|cham diem|tai sao|vi sao|khong muon|dung chinh|dung dung|tranh dung|khong dung|khong them|dung them|khong mo|dung mo)\b",text):
         return []
     # A style is useful only together with the musical element being practised.
     # Never substitute a creative suggestion for an explicit device operation.
@@ -132,7 +155,8 @@ def targets(text: str, expand: bool) -> list[str]:
             if m:=pattern(expr).search(text):
                 special.add(device)
                 candidates.append((m.start(),name))
-    for name,expr in {**NAMES,**(OTHER if expand and linked else {})}.items():
+    additional={n:v for n,v in OTHER.items() if linked and (expand or n in EXPLICIT)}
+    for name,expr in {**NAMES,**additional}.items():
         if name in special or name=="quant" and "quantizer" in special:
             continue
         if m:=pattern(expr).search(text):
@@ -149,9 +173,41 @@ def targets(text: str, expand: bool) -> list[str]:
         ids.remove("fl-peq2")
     if ids and not special and (len(ids)==1 and ids[0][3:] in OTHER or all(i[3:] in OTHER for i in ids) and len(snippets)==1 and not pattern("so|truoc khi").search(text)):
         return []
-    if len(ids)>1 and not (linked and expand):
-        return []
+    if len(ids)>1:
+        if not linked:
+            return []
+        if not expand and all(s[3:] in PLUGINS for s in ids):
+            # Two bare plugin names alone do not indicate which controls to teach.
+            rest=text
+            for sid in ids:
+                if sid[3:] in NAMES:
+                    rest=pattern(NAMES[sid[3:]]).sub(" ",rest)
+            if not pattern("so|so sanh|the nao|ra sao|lam gi|chi cach|huong dan").search(text) and not (
+                    set(re.findall("[a-z0-9]+",rest))-set("dung mo roi sau do tiep theo va voi tren bang em toi minh muon hay thu them fruity".split())):
+                return []
     return ids if len(ids)<=4 else []
+
+
+def linked(text: str, root: Path) -> tuple[list[str],str,tuple[str,...]]:
+    """Resolve implicit companion controls only with a verified graph anchor."""
+    from . import graph12 as g
+    direct=targets(text,False)
+    if len(direct)>1:
+        return direct,"",()
+    expanded=targets(text,True)
+    if len(expanded)<2 or not set(direct).issubset(expanded):
+        return direct,"",()
+    # Only general chapter aliases can add an implied control. Keep ambiguous
+    # pairs of plugin names out of this route.
+    candidates=tuple(name for name,r in g.ROUTES.items()
+                     if r.sid in expanded and r.sid[3:] in OTHER)
+    if not candidates:
+        return direct,"",()
+    key=g.active(root)
+    anchors=tuple(g.ROUTES[n].sid for n in candidates)
+    if set(g.walk(root,key,candidates))!=set(anchors):
+        raise ValueError("unverified anchor")
+    return expanded,key,anchors
 
 
 def rows_for(ids: list[str],root: Path) -> tuple[str,list[dict]]:

@@ -139,8 +139,22 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
     tasks=operations(q.question)
     names=g.topics(q.question,q.daw)
     if not a.observations and not a.choices and not q.previous and not a.clips:
-        from coach.procedures13 import targets,rows_for
-        ids=targets(q.question,agent12.on())
+        from coach.procedures13 import targets,rows_for,linked,exclusions
+        request,omitted=exclusions(q.question)
+        if omitted:
+            clear(a)
+            a.next_action="Bạn muốn thay đổi điều gì bằng công cụ khác trong FL Studio?"
+            tasks=operations(request)
+            names=g.topics(request,q.daw)
+        key,anchors="",()
+        if os.getenv("DAW_GRAPH12")=="1" and not agent12.on():
+            try:
+                ids,key,anchors=linked(request,root)
+            except ERRORS:
+                clear(a)
+                return
+        else:
+            ids=targets(request,agent12.on())
         current=[s.id.partition(":")[0] for s in a.sources]
         if not ids and len(current)==1 and not tasks and len(names)<=1 and current[0].startswith(("fl-style-","fl-write-")):
             # A verified exercise specific to the requested genre outranks a generic window route.
@@ -154,6 +168,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 import time
                 start=time.perf_counter()
                 generation,rows=rows_for(ids,root)
+                if key:
+                    g.checked(root,generation,key,anchors)
                 if cancelled and cancelled():
                     clear(a)
                     return
@@ -176,10 +192,21 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 if not plan(q.question,(),q.daw).permitted(" ".join([a.summary,a.next_action,a.verify,a.explanation])):
                     clear(a)
                     return
+                if omitted and any(re.search(r"\b"+re.escape(name)+r"\b",
+                        fold(" ".join((a.summary,a.explanation,a.next_action,a.verify)))) for name in omitted):
+                    clear(a)
+                    return
                 if any(r.get("evidence")=="creative-option" for r in rows):
                     a.limitations=["Đây là một phương án sáng tác. Giữ lựa chọn khác nếu phù hợp câu nhạc. Chưa nghe bản thu."]
                 a.missing_inputs=[]
                 a.sources=[source(r) for r in rows]
+                if len(rows)>1:
+                    from .mix_coach import Claim
+                    for chapter,ref in zip(rows,a.sources,strict=True):
+                        for role,value in (("explanation",chapter["beginner"]),
+                                           ("procedure",chapter["note"]),
+                                           ("verification",chapter["exercise"]["check"])):
+                            a.claims.append(Claim(kind=role,text=value,scope="knowledge",evidence=[ref.id]))
                 a.scope="knowledge"
                 a.topic=kb.reference(ids[0],rows[0]["section"])
                 a.index_version=generation
@@ -197,6 +224,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             except ERRORS:
                 clear(a)
                 return
+        if omitted:
+            return
     if not names:
         return
     try:
@@ -305,6 +334,10 @@ def verify(root: Path, a: Advice) -> None:
         if course13.practice(root,uid=a.practice13.id)!=a.practice13:
             raise ValueError("practice changed")
     if not a.graph_generation and not a.trace12 and not a.practice13:
+        if a.scope=="knowledge" and a.index_version and len(a.sources)>1:
+            version,rows=kb.lookup(tuple(s.id.partition(":")[0] for s in a.sources),root)
+            if version!=a.index_version or [source(r) for r in rows]!=a.sources:
+                raise ValueError("chapters changed")
         return
     ids=tuple(s.id.partition(":")[0] for s in a.sources)
     rows=g.checked(root,a.index_version,a.graph_generation,ids)

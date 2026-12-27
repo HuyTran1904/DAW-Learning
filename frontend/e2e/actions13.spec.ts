@@ -50,6 +50,26 @@ for (const [width,height,zoom] of [[1366,768,1],[1920,1080,1.25]]) {
       expect(await article.evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(2);
       if(i===4) await page.screenshot({path:info.outputPath("eq.png")});
     }
+    const paired=await ask("So số tầng trên Phaser với độ sâu của Fruity Chorus");
+    const cards=article.getByRole("group",{name:"So sánh từng công cụ"}).locator(":scope > div");
+    await expect(cards).toHaveCount(2);
+    for(const [i,source] of (paired.sources??[]).entries()){
+      const row=cards.nth(i);
+      await expect(row.getByRole("link")).toHaveAttribute("href",source.url);
+      for(const claim of paired.claims??[]){
+        if(claim.evidence[0]===source.id) await expect(row).toContainText(claim.text);
+      }
+    }
+    expect(await article.evaluate(n=>n.scrollWidth-n.clientWidth)).toBeLessThanOrEqual(2);
+    await page.screenshot({path:info.outputPath("tools.png")});
+    const denied=await ask("Không dùng Pitcher thì sao?");
+    expect(denied.scope).toBe("missing");
+    await expect(article.locator(".firstAction")).toContainText("công cụ khác");
+    const force=await ask("Chỉnh lực từng nốt trống trong Piano roll");
+    if(process.env.DAW_GRAPH12==="1"){
+      expect(force.practice13?.id).toBe("F04.02");
+      await expect(article.getByRole("link",{name:/Tự luyện · Dùng lực đánh/})).toHaveAttribute("href","/learn/self/F04.02");
+    } else expect(force.practice13).toBeFalsy();
     const base=await ask("Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM");
     expect((await ask("Tăng lên 100 BPM có nhanh quá không?")).conversation).toEqual(base.conversation);
     const prompt="Cho mình nghe thử ở 98 BPM";
