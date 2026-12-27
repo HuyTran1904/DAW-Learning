@@ -53,3 +53,10 @@ def test_import_before_window_and_genre_before_grid(root:Path,monkeypatch,flags:
         a=coach(Question(question=question,guided=True,daw="FL Studio"),root=root)
         assert a.sources and a.sources[0].id.startswith(key+":")
         assert a.limitations and a.verify and a.next_action
+
+
+def test_pitch_contour_and_vowel_colour_are_distinct(root:Path) -> None:
+    for param,key,action in [("Pitch variation","fl-newtone","Pitch variation"),("màu nguyên âm","fl-tune-vowel","điều khiển Formant")]:
+        answer=coach(Question(question=f"Chỉnh {param} trong NewTone",guided=True,daw="FL Studio"),root=root)
+        assert answer.sources[0].id.startswith(key+":")
+        assert action in answer.next_action

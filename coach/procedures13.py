@@ -14,6 +14,7 @@ from .intent import fold
 # where the same operation exists in several different editors.
 DEVICES={
     "newtone":{
+        "newtone":"pitch variation|bien thien|dao dong|duong (?:di )?cao do|cao do (?:trong|ben trong)|ramp in|ramp out",
         "tune-note":"fine tune|cent|nua cung|vi chinh|cao do mot",
         "tune-join":"transition|luot|luyen|noi.*(?:not|chu)",
         "tune-vowel":"formant|cong huong|mau nguyen am",
@@ -145,7 +146,7 @@ def targets(text: str, expand: bool) -> list[str]:
     ids=["fl-"+name for _,name in sorted(candidates)]
     if "fl-peq2" in ids and any(s in ids for s in ("fl-eq-width","fl-eq-slope","fl-solo-band")):
         ids.remove("fl-peq2")
-    if ids and (len(ids)==1 and ids[0][3:] in OTHER or all(i[3:] in OTHER for i in ids) and len(snippets)==1 and not pattern("so|truoc khi").search(text)):
+    if ids and not special and (len(ids)==1 and ids[0][3:] in OTHER or all(i[3:] in OTHER for i in ids) and len(snippets)==1 and not pattern("so|truoc khi").search(text)):
         return []
     if len(ids)>1 and not (linked and expand):
         return []

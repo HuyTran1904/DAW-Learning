@@ -45,3 +45,7 @@ PASS lint typecheck build jourBuild2 (sửa TS18048), 54/54 pytest jourTests 7.9
 ## 27/12/2026 · 13.0 · sau 1b9e1cb · mở thêm 16 họ kiểm nội bộ
 
 Lần đầu tools.transfer13 đạt 8/16 mặc định, 5/16 khi bật cờ. Sửa định tuyến nhập MIDI, bài riêng theo phong cách và lời. Tái hiện trượt 79.m19 do mất ý thứ hai, sửa giữ các ý cũ. pytest transfer4 74/74 17.20s gồm fingerprint ban đầu. transfer5 sau sửa 16/16 mỗi cờ. Đã mở tất cả, không tuyên bố độc lập. Đang chạy tools/check13.ps1 final 00 ddb7c28b trên Windows, phiên Python khởi động trước thay đổi này, cần chạy lại. Tiếp đóng gói và kiểm 4 cấu hình. Bốn prompt người dùng ngoài Git.
+
+## 27/12/2026 · 13.0 · sau 38cb556 · NewTone
+
+Kiểm tài liệu hãng, tách thao tác theo đường cao độ và màu nguyên âm. Tái hiện newtonetest 9/10 do bộ lọc bỏ công cụ riêng lẻ, sửa ở bước chọn mục, newtonetest2 10/10 qua 2.51s. Vẫn giữ lỗi nhãn 72. Đang chạy final ddb7c28b, cần chạy lại Python và eval13 trên mã sau thay đổi. Bốn prompt ngoài Git.

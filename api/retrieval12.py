@@ -134,7 +134,7 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         preserve_multi=len(ids)==1 and len(names)>1 and (ids[0].startswith(("fl-write-","fl-style-")) or
             any(g.ROUTES[n].sid==ids[0] for n in names))
         if ids and not preserve_multi and (not tasks or len(ids)>1 and all(g.ROUTES[n].sid in ids for n in tasks)):
-            if ids==current and not names and len(ids)==1 and not agent12.on():
+            if ids==current and not names and len(ids)==1 and not agent12.on() and ids!=["fl-newtone"]:
                 return
             try:
                 import time
@@ -149,6 +149,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 names_used=[r["title"]+" · "+r["locator"] for r in rows]
                 a.summary=" → ".join(names_used)
                 a.next_action=" ".join(r["title"]+" · "+r["section"]+". "+r["note"] for r in rows)
+                if ids==["fl-newtone"]:
+                    a.next_action=("Trong NewTone, bật Advanced Edit rồi nhấp đúp nốt ngân. "
+                                   "Thử thay đổi nhẹ Pitch variation của riêng nốt này. "
+                                   "Giữ nguyên Formant và so độ rung với bản gốc ở cùng mức nghe.")
                 a.explanation=" ".join(r.get("beginner") or "" for r in rows).strip()
                 checks=[r.get("exercise",{}).get("check","") for r in rows]
                 a.verify=" ".join(filter(None,checks)) or "Thử trên bản sao rồi so với bản gốc ở cùng mốc và mức nghe."
