@@ -31,3 +31,7 @@ Lần đầu 254/253/223/223 trên 300, FAIL. Đã mở để sửa, hồi quy 3
 ## 27/12/2026 · 14.0 · bộ cài sau d36d42f
 
 kit14b 72/72, boots14c 4 lần khởi động, 54 tình huống mù. Python python14a và PC 00 baa7fcf5-1a33-431f-9b43-c74366657ce2 từ d36d42f đang chạy. Đang thử thêm truy vấn theo khái niệm trong nhánh Graph tắt mặc định. lex-red trượt 2/15, chưa chốt bảng mới. Tiếp tục xác minh và đóng lại nếu thay đổi.
+
+## 27/12/2026 · 14.0 · sau 758e178
+
+33/34 hụt chung trở lại, FTS 342/350, MiniLM 349/350. Xem RETRIEVAL và TEST-RESULTS. Không ép I08.10. Bản Graph tắt mặc định. Edge 00 baa7fcf5-1a33-431f-9b43-c74366657ce2 đang chạy từ d36d42f trên cùng dist. Từ vựng thay đổi chỉ được dùng ở đường gợi ý Graph. Tiếp chạy full Python, gói mới, matrix, p95 và bàn giao.

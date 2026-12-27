@@ -4,13 +4,13 @@ Ngày 27/12/2026. Bộ câu hỏi nội bộ đã dùng để phát triển từ
 
 |Tìm bài toàn khóa|FTS|MiniLM tùy chọn CPU|
 |---|---:|---:|
-|Top 1|260/350|264/350|
+|Top 1|275/350|277/350|
 |Top 3 cũ|296/350|315/350|
-|Top 3 mới|328/350|347/350|
-|Top 3 thêm / mất|32 / 0|32 / 0|
-|MRR@5|0,83748|0,85905|
+|Top 3 mới|342/350|349/350|
+|Top 3 thêm / mất|46 / 0|34 / 0|
+|MRR@5|0,87352|0,88381|
 
-Cả hai cách xếp hạng đều mất một Top 1 ở I03.03. Từ về đầu chữ kéo kết quả về I04.07 thay cho câu bè đối đáp. Bài vẫn có trong ba gợi ý. Ở 00 và 01 API gợi ý giáo trình trả danh sách trống theo cờ. Ở 10 và 11 kiểm 350 câu mỗi cấu hình khớp cách xếp hạng trên máy. Không dùng MiniLM ngầm khi chọn FTS. Khi model lỗi vẫn có FTS.
+Đã khôi phục Top 1 I03.03 bằng ngữ cảnh câu bè nhường đầu chữ. So với v13 không mất Top 1 hay Top 3. FTS giảm từ 2 xuống 3 ở A02.02, A06.10, A07.03. MiniLM giảm từ 2 xuống 3 ở A06.10 và P03.02. 33/34 bài từng hụt chung nay nằm trong Top 3 cả hai chế độ. FTS còn hụt A08.01, F03.07, I03.02, I06.01, I07.10, I08.10, P06.07, R02.06. MiniLM chỉ hụt I08.10. Ở 00 và 01 API gợi ý giáo trình trả danh sách trống theo cờ. Ở 10 và 11 kiểm 350 câu mỗi cấu hình khớp cách xếp hạng trên máy. Không dùng MiniLM ngầm khi chọn FTS. Khi model lỗi vẫn có FTS.
 
 ## Rà soát các ca cùng hụt
 
@@ -30,11 +30,11 @@ Bài học có tiêu đề thiên về mục đích, câu hỏi thường chỉ 
 |P05.06, P05.07, P05.10|Chuyển động nền, chồng lớp và đổi màu cả đoạn cùng nhắc độ dày. Xét số lớp và vai trò câu.|
 |P06.01, P07.08|Lặp thêm vòng khác phát triển phần mới. Phản hồi tăng giọng cần tách nguyên nhân khỏi yêu cầu.|
 |R01.02, R01.08, R01.10|Điểm tham gia của người nghe, phạm vi sửa lead và bản duyệt dễ lẫn câu hỏi về phối khí.|
-|R02.03, R02.09|R02.03 vẫn hụt, monitor trực tiếp bị xếp sau tuyến mixer, vang và đường thu. Tên take và mốc đầu giúp tìm biên bản.|
+|R02.03, R02.09|R02.03 từng xếp sau mixer, vang và đường thu. Tách nghe trực tiếp khỏi tiếng trễ qua máy đã khôi phục Top 3. Tên take và mốc đầu giúp tìm biên bản.|
 |R03.07, R04.05|Bản xuất cũ không đi theo thay đổi dự án. Tách duyệt đoạn thử khỏi sửa vượt phạm vi.|
 |R05.08, R05.10|Phân biệt bằng chứng đóng góp trong nhóm và tính thống nhất cả EP.|
 
-MiniLM giữ cả 20 bài từng tìm thêm. Chi tiết từng hàng dense gain ghi rõ đối thủ. A02.05, F03.07, I03.02, I06.01 liên quan vai trò bè và khoảng ngắt. A04.04, A07.05, A07.06 liên quan đường tín hiệu và nghe kiểm. A04.10, A08.01, I04.03, I07.10, P06.05, P06.07 liên quan mục tiêu phiên thu hoặc cấu trúc. P07.02, P07.03, P07.07, R01.09, R02.06, R03.04, R04.04 liên quan quyết định khi bàn giao. MiniLM vẫn hụt I01.07, nơi đổi chức năng dưới nốt chung dễ bị hiểu là giữ riêng giai điệu. FTS vẫn có bài này.
+MiniLM giữ cả 20 bài từng tìm thêm. Chi tiết từng hàng dense gain ghi rõ đối thủ. A02.05, F03.07, I03.02, I06.01 liên quan vai trò bè và khoảng ngắt. A04.04, A07.05, A07.06 liên quan đường tín hiệu và nghe kiểm. A04.10, A08.01, I04.03, I07.10, P06.05, P06.07 liên quan mục tiêu phiên thu hoặc cấu trúc. P07.02, P07.03, P07.07, R01.09, R02.06, R03.04, R04.04 liên quan quyết định khi bàn giao. Đổi chức năng dưới nốt chung từng bị hiểu là giữ riêng giai điệu. I01.07 nay đứng đầu ở cả hai.
 
 ## Truy vết nhánh Agent
 

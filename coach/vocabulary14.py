@@ -28,6 +28,22 @@ def idea(label: str, *phrases: str) -> Concept:
 
 
 VOCAB=(
+    idea("ban nghe trong tai|monitor","may tinh|daw|software|giao dien|card am thanh","nghe doi|tieng doi|toi sau|hai duong|hai tieng"),
+    idea("chuc nang|not chung","nen|hop am|dem|hoa thanh","giu|cung|nguyen","not|cao do|pitch","vi tri|cam giac|vai tro|chuc nang"),
+    idea("doi dap|call and response","be phu|be dap|cau dap|hat dap","cuoi|nhuong|tat|lan","dau chu|dau cau|phach mot|am tiet"),
+    idea("be tren|giai dieu phu","be cao|be tren|doi am","vai|chiem|lan|tranh","giong|lead|vocal"),
+    idea("song song|parallel","kenh phu|duong phu|nhanh|parallel","goc|nguon|mau|khac","keo|tat|bat|mute|solo"),
+    idea("truy vet|thu vien","preset|tieng|am sac|patch","tao|dung lai|phuc hoi|tai tao|luu lai","ten|ghi|so|ghi chep"),
+    idea("limiter|gioi han muc","limiter|gioi han (?:lam viec|can thiep|am luong|tin hieu)","dinh|peak|cu lon|bet|do dong|transient"),
+    idea("qua thiet bi|kiem phong","vi tri|ngoi|di chuyen|cho ngoi|doi phong","u|phinh|bass|tram|room mode|cong huong","master|mix bus|toan bai|tong the"),
+    idea("nhieu luot|chon take","thu them|thu lai|nhieu lan|nhieu luot","giong nhau|chon|tot hon|co hoi"),
+    idea("doan dan|pre chorus","dan|pre chorus|lay da","diep khuc|chorus","can|bo|them|truoc"),
+    idea("so lop|vai tro cua lop","kenh|lop|layer","vai|nhiem vu|chuc nang","mot|hai|nhieu|may"),
+    idea("lead tam|lay hoi","hat|vocal|giong","tho|lay hoi|ngat hoi","not|cau|khe|khoang trong"),
+    idea("xin nhan xet|cach hoi","hoi|khao sat|phan hoi","trung lap|thien lech|dan dat|khach quan","nguoi nghe|khach|khan gia"),
+    idea("het thoi gian|han giao","xuat|render|ban giao","han|thoi gian|kip|tre","con lai|het|gap|cuoi"),
+    idea("nhat ky thay doi|quay lui","phien|version|lan lap|phien ban","sua|thay doi|chinh","mo lai|quay lai|phuc hoi|rollback"),
+    idea("khong giong|instrumental","lead|vocal|giong|loi","tat|bo|tach|mute","sot|van nghe|con nghe|con vang"),
     idea("luc danh|velocity","velocity|luc go|nhan phim|cuong do phim|luc danh","nhan phim|chi tiet|trong|kenh|chinh|cach|hat"),
     idea("hoi tho","hoi tho|lay hoi|got hoi|cat hoi|tieng hoi|het hoi|breath","giu|cat|got|dau chu|tieng|xu ly|xoa|tap am"),
     idea("bien ban","bien ban|tong ket|session log|nhat ky|ten clip|ten phien","thu|take|luot|phien|clip"),

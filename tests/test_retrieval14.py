@@ -9,6 +9,11 @@ def engine():
 
 
 @pytest.mark.parametrize("query,topic",[
+    ("Nghe đôi khi vừa monitor trực tiếp vừa qua phần mềm trên máy tính","trong tai"),
+    ("Đường phụ thay màu nguồn khi bật song song", "song song"),
+    ("Bè đáp bị lấn, nghe không trọn đầu chữ sau nốt cuối", "đối đáp"),
+    ("Giữ cao độ cùng vị trí khi đổi hợp âm, chức năng của nốt đổi thế nào?", "nốt chung"),
+    ("Tìm lại cách tạo tiếng đã mất tên preset nhờ sổ ghi chép", "truy vết"),
     ("Tại sao tai nghe của ca sĩ bị tiếng đôi lúc monitor trực tiếp?", "trong tai"),
     ("Đuôi 808 dính nhau dù MIDI đã ngắt", "808 chồng"),
     ("Lấy hơi của người hát có nên giữ không?", "hơi thở"),

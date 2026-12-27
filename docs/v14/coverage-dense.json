@@ -6,25 +6,25 @@
       "count": 350,
       "hit": 0,
       "different": [],
-      "seconds": 0.64
+      "seconds": 0.69
     },
     "01": {
       "count": 350,
       "hit": 0,
       "different": [],
-      "seconds": 0.55
+      "seconds": 0.64
     },
     "10": {
       "count": 350,
-      "hit": 347,
+      "hit": 349,
       "different": [],
-      "seconds": 24.89
+      "seconds": 26.91
     },
     "11": {
       "count": 350,
-      "hit": 347,
+      "hit": 349,
       "different": [],
-      "seconds": 25.91
+      "seconds": 26.61
     }
   }
 }

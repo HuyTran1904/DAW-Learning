@@ -261,7 +261,9 @@ class Index:
             if cues:
                 for uid,tags in self.labels.items():
                     if uid.startswith(module) and tags & cues:
-                        scores[uid]=scores.get(uid,0)+.94
+                        # Multiple concepts reinforce each other, bounded below
+                        # the +2 bonus for an explicitly named operation.
+                        scores[uid]=scores.get(uid,0)+(.94 if len(tags & cues)==1 else 1.35)
             if dense and len(scores)>1:
                 shortlist=sorted(scores,key=lambda uid:(-scores[uid],uid))[:SHORTLIST]
                 scores={uid:scores[uid] for uid in shortlist}
