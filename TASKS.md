@@ -1705,3 +1705,7 @@ PASS Edge nguồn 943/943 ID duy nhất (106 tệp, 0 bỏ qua, 0 trượt), kit
 ## 27/12/2026 · Đối soát Gemini thật tại c0532ab
 
 PASS L1, L2, L3 trên Edge với gemini-helium, 3/3 đã gửi, 0 lượt còn lại, 0,0053865 USD theo usage, giữ 0 USD. Không gọi lại. tools.accept12 đọc sổ ở mode=ro, kiểm ngữ cảnh và DOM cùng biên nhận. 35/35 pytest accept12 và followup115. 12 câu sai trong sealed12 chuyển sang misses12, khóa confirm12 gồm 108 câu cũ và 12 câu thay thế trước khi sửa. Tiếp theo sửa luồng mặc định 17/24 và phân biệt ngữ cảnh nhiều ý. Chưa có thẩm định người dạy. Ba prompt chưa theo dõi giữ riêng.
+
+## 27/12/2026 · Sửa định tuyến từ 7f97f61
+
+Tái hiện 20 trượt/25, sửa nhầm quantize và quan sát, sao chép bố cục và nhân đôi nốt, kích nén và nén thường, phân vai lời hát và đệm. PASS green27b 46/46. cards27 24/24 cho cả hai cách, bench27 confirm12 60/60 Top 1 đơn, 124/124 ý, 30/30 nhiều ý, sai 0/30 ở tầng graph và agent. FAIL kiểm thêm toàn luồng guided tại product27, 17/30 ca từ chối vẫn còn nguồn cũ. Khóa 30 ca scope12 bổ sung rồi sửa. Không gọi Gemini.

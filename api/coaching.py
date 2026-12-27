@@ -211,7 +211,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         if _blocked(q.question,q.genre) and q.context=="studio":
             result.routing="restricted"
         from .retrieval12 import attach, enabled
-        if q.guided and enabled() and not private_text(q) and not _blocked(q.goal):
+        if q.guided and (enabled() or not (a or b)) and not private_text(q) and not _blocked(q.goal):
             attach(q,result,root,(lambda:client.cancelled) if client else None)
             if result.trace12:
                 trace.retrieval="Agent 12"

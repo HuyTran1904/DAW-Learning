@@ -1,0 +1,290 @@
+{
+  "seed": 1201,
+  "simulation": true,
+  "index": "b6d03e050216f597e143bf2d8c40b982069fb23727911e8311e9c384825605fe",
+  "graph": "37d760303125f5d38f1c89744b3806aef7d60baa244e6f14493e5a0d28d9a270",
+  "retrieval": "rerank",
+  "peak_MiB": 627.6,
+  "summary": [
+    {
+      "mode": "fts",
+      "set": "graph11",
+      "cold_ms": 157.92,
+      "p50": 24.91,
+      "p95": 157.92,
+      "max_bytes": 1029,
+      "recall3": [
+        5,
+        12
+      ],
+      "mrr5": 0.2222,
+      "single": {
+        "n": 12,
+        "top1": 1,
+        "recall3": [
+          5,
+          12
+        ],
+        "candidates": 5,
+        "ranked": 5,
+        "payload": 5,
+        "used": 5
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 2
+      }
+    },
+    {
+      "mode": "hybrid",
+      "set": "graph11",
+      "cold_ms": 1583.45,
+      "p50": 46.39,
+      "p95": 1583.45,
+      "max_bytes": 1029,
+      "recall3": [
+        5,
+        12
+      ],
+      "mrr5": 0.2639,
+      "single": {
+        "n": 12,
+        "top1": 2,
+        "recall3": [
+          5,
+          12
+        ],
+        "candidates": 5,
+        "ranked": 5,
+        "payload": 5,
+        "used": 5
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 2
+      }
+    },
+    {
+      "mode": "graph",
+      "set": "graph11",
+      "cold_ms": 0.79,
+      "p50": 26.6,
+      "p95": 59.85,
+      "max_bytes": 442,
+      "recall3": [
+        12,
+        12
+      ],
+      "mrr5": 1.0,
+      "single": {
+        "n": 12,
+        "top1": 12,
+        "recall3": [
+          12,
+          12
+        ],
+        "candidates": 12,
+        "ranked": 12,
+        "payload": 12,
+        "used": 12
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "agent",
+      "set": "graph11",
+      "cold_ms": 2.47,
+      "p50": 30.99,
+      "p95": 56.19,
+      "max_bytes": 442,
+      "recall3": [
+        12,
+        12
+      ],
+      "mrr5": 1.0,
+      "single": {
+        "n": 12,
+        "top1": 12,
+        "recall3": [
+          12,
+          12
+        ],
+        "candidates": 12,
+        "ranked": 12,
+        "payload": 12,
+        "used": 12
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "fts",
+      "set": "confirm12",
+      "cold_ms": 24.09,
+      "p50": 23.5,
+      "p95": 27.75,
+      "max_bytes": 1003,
+      "recall3": [
+        62,
+        124
+      ],
+      "mrr5": 0.4566,
+      "single": {
+        "n": 60,
+        "top1": 29,
+        "recall3": [
+          34,
+          60
+        ],
+        "candidates": 34,
+        "ranked": 34,
+        "payload": 34,
+        "used": 34
+      },
+      "multi": {
+        "n": 30,
+        "top1": 23,
+        "recall3": [
+          28,
+          64
+        ],
+        "candidates": 3,
+        "ranked": 3,
+        "payload": 2,
+        "used": 2
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 15
+      }
+    },
+    {
+      "mode": "hybrid",
+      "set": "confirm12",
+      "cold_ms": 24.2,
+      "p50": 26.45,
+      "p95": 53.51,
+      "max_bytes": 1003,
+      "recall3": [
+        62,
+        124
+      ],
+      "mrr5": 0.4526,
+      "single": {
+        "n": 60,
+        "top1": 28,
+        "recall3": [
+          34,
+          60
+        ],
+        "candidates": 34,
+        "ranked": 34,
+        "payload": 34,
+        "used": 34
+      },
+      "multi": {
+        "n": 30,
+        "top1": 23,
+        "recall3": [
+          28,
+          64
+        ],
+        "candidates": 3,
+        "ranked": 3,
+        "payload": 2,
+        "used": 2
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 15
+      }
+    },
+    {
+      "mode": "graph",
+      "set": "confirm12",
+      "cold_ms": 28.77,
+      "p50": 26.575000000000003,
+      "p95": 55.02,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "agent",
+      "set": "confirm12",
+      "cold_ms": 26.94,
+      "p50": 28.525,
+      "p95": 60.21,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    }
+  ]
+}

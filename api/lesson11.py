@@ -132,8 +132,10 @@ async def augment(request: Request, q: Question, a: Advice, library: Path) -> Ad
     facts=[f"M{i}|{m.metric} {m.value} {m.unit} từ {m.start} s đến {m.end} s"
            for i,m in enumerate(a.observations[:6]) if m.value is not None]
     from .retrieval12 import verify, clear, ERRORS, enabled
+    from coach.graph12 import mismatch, restricted
+    if mismatch(q.question):
+        return a
     if enabled():
-        from coach.graph12 import restricted
         if restricted(q.question,q.daw) or a.scope=="missing":
             return a
     if not a.graph_generation and not a.trace12 and not facts and q.daw in ("","FL Studio") and (len(intents(q.question))>1 or os.getenv("DAW_GRAPH11")=="1"):

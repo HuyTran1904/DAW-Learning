@@ -234,6 +234,9 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
     if restricted(question,daw):
         return ()
     text=fold(question).replace("-"," ")
+    # An object may be stated before the qualifier in another clause.
+    groove=bool(re.search(r"\b(groove|swing|shuffle|nhun)\b",text))
+    harmony=bool(re.search(r"\b(hop am|voicing|dan be)\b",text))
     found: list[str]=[]
     for part in re.split(r"[,;?!.\n]|\b(?:nhung|dong thoi|tiep den|sau do|con ve)\b",text):
         part=re.sub(r"\b(?:dung|khong|chua) (?:muon |can )?(?:chinh |hoi |doi |ban ve )?"
@@ -244,14 +247,18 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
             return bool(re.search(r"\b(?:"+pattern+r")\b",part))
 
         route=has(r"dinh tuyen|routing|chia kenh|chia duong|hai kenh|mixer rieng|insert|tach (?:kenh|duong|rieng)|hai duong|kenh rieng|nghe rieng|gui rieng|duong rieng|chia nguon")
-        duck=has(r"side ?chain|duck(?:ing)?|fruity limiter|nguon kich|kick dieu khien|nguon dieu khien|kenh kich|kich hoat|tin hieu dieu khien|trigger|tu lui|nen theo|ne kick|comp")
+        duck=has(r"side ?chain|duck(?:ing)?|fruity limiter|nguon kich|tin hieu kich|kich nen|kick dieu khien|nguon dieu khien|kenh kich|kich hoat|tin hieu dieu khien|trigger|tu lui|nen theo|ne kick|comp")
         low=has(r"kick|trong tram|cu da|trong cai") and has(r"bass|808|tram|sub")
         swing=has(r"swing(?:mix)?|nhun|shuffle|lac lu|channel rack|hi ?hats?|hat le|hihat|lay dong|tung kenh.*nhay")
+        swing |= groove and has(r"lac|dao phach|nhay|shaker|phach yeu")
         zone=has(r"sensitivity|do nhay|pham vi|vung anh huong|not nao.*dich")
-        quant=has(r"quantiz\w*|quantis\w*|luong tu hoa|can gio|bam luoi|start time|keo.*luoi|can (?:not|luoi|thang)|nan (?:not|thoi)|chinh thoi diem")
+        quant=has(r"quantiz\w*|quantis\w*|luong tu hoa|can gio|bam luoi|start time|keo.*luoi|(?:luc |do )?can (?:dau not|not|luoi|thang|theo luoi)|nan (?:not|thoi)|chinh thoi diem")
         grid=has(r"piano roll|grid|luoi|click|dau (?:tung )?(?:not|note)|onset|dau midi|vi tri bat dau|diem vao|vi tri not|moc vao|thoi diem|timing")
-        comp=has(r"threshold|nguong|compression|compressor|may nen|bo nen|nen dong|nen am|do dong|dynamics")
+        comp=has(r"threshold|nguong|compression|compressor|may nen|bo nen|nen dong|nen (?:am|giong|vocal|trong|dan|tieng|tin hieu|loi)|do dong|dynamics")
         jazz=has(r"maj7|cmaj7|bay truong|jazz")
+        vocal=has(r"vocal|ca tu|be cao|be thap|lead hat|be phoi|chorus hat|giong (?:hat|chinh)|loi (?:hat|ca)|hat be|be (?:hat|dem|phu)|backing|mat chu|mat loi|nghe loi|nuot chu|ro loi")
+        if (vocal or "vocal" in found) and not has(r"insert|tach kenh|routing|dinh tuyen|tach duong|chia kenh|chia duong"):
+            route=False
         if route:
             found.append("route")
         if duck:
@@ -261,22 +268,26 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
         if zone and (quant or grid or has("sensitivity")):
             found.append("zone")
         elif quant:
+            if grid and has(r"xem|kiem|so|doi chieu|quan sat") and has(r"dau (?:not|note)|diem vao|onset|vi tri not"):
+                found.append("grid")
             found.append("quant")
-        elif grid and not (swing and has("giu thang")):
+        elif grid and not (swing and has("giu thang")) and not (
+                has("hook|chorus|diep khuc|verse") and not has("note|not|luoi|midi|grid|click|piano roll")):
             found.append("grid")
         if swing:
             found.append("swing")
-        if has(r"eq|equalizer|can bang am sac|parametric|tan so|pho|masking|loc am|dai tan"):
+        if has(r"eq|equalizer|can bang am sac|parametric|tan so|pho|masking|loc am|dai tan|dai (?:thap|cao|trung|tram)|loc (?:bot )?(?:tram|bass|treble)"):
             found.append("eq")
-        if comp and not duck:
+        if comp and (not duck or has("phan biet|so sanh|khac nhau|doi chieu|chinh kenh")):
             found.append("comp")
-        if has(r"vocal|lead hat|be phoi|chorus hat|giong (?:hat|chinh)|loi (?:hat|ca)|hat be|be (?:hat|dem|phu)|backing|mat chu|mat loi|nghe loi|nuot chu|ro loi"):
+        if vocal:
             found.append("vocal")
         if jazz:
             found.append("jazz")
-        elif has(r"voicings?|xep (?:be|hop am)|dan be|the (?:gan|rong|hop am)|cach be|phan bo not|dao be|doi cach xep|gian be|nhan doi not|hoa am|dao hop am|quang|be tren|giu hop am|chuyen be"):
+        elif (harmony and has(r"the bam|gan va mo|mo va gan|doi the|the dao|giong tren|nhan doi (?:mot )?not|xep lai")) or has(r"voicings?|xep (?:be|hop am)|dan be|the (?:gan|rong|hop am)|cach be|phan bo not|dao be|doi cach xep|gian be|nhan doi not|hoa am|dao hop am|quang|be tren|giu hop am|chuyen be"):
             found.append("voices")
-        if has(r"arrangements?|clone|bo cuc|ban sao playlist|nhan doi|sao chep|nhan ban|sap xep (?:doan|clip)"):
+        if has(r"arrangements?|clone|bo cuc|ban sao playlist|sap xep (?:doan|clip)") or (
+                has("nhan doi|sao chep|nhan ban") and not has("not|note|hop am|be|giong")):
             found.append("clone")
         if has(r"hook|diep khuc|doan lap|cau moc|doan chinh|khuc lap|chorus|verse|doan ke|cau nho|doan cao trao"):
             found.append("hook")

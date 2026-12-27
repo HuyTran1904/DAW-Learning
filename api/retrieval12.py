@@ -2,6 +2,8 @@
 from pathlib import Path
 from typing import Callable
 from coach import agent12
+from coach.intent import fold
+import re
 from coach.evidence12 import MetricPair
 import os
 import sqlite3
@@ -56,10 +58,31 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         return
     if a.clips and not a.observations or g.restricted(q.question,q.daw):
         return
-    if not g.topics(q.question,q.daw):
+    names=g.topics(q.question,q.daw)
+    if not names:
         return
     try:
-        if agent12.on():
+        if not enabled():
+            # A single, explicit FL operation can go straight to its approved chapter.
+            # Keep the richer composition, practice, multi-topic and audio flows intact.
+            if len(names)!=1 or a.observations or a.first_song or a.choices or q.previous and q.question=="ôn kiến thức":
+                return
+            name=names[0]
+            cues={
+                "jazz":r"maj7|cmaj7|bay truong",
+                "swing":r"swing|nhun|shuffle|swingmix",
+                "grid":r"dau (?:tung )?(?:not|note)|onset|vi tri not|moc vao",
+                "clone":r"clone|arrangements?|ban sao playlist",
+            }
+            if name not in cues or not re.search(r"\b(?:"+cues[name]+r")\b",fold(q.question)):
+                return
+            sid=g.ROUTES[name].sid
+            version,rows=kb.lookup((sid,),root)
+            if len(rows)!=1 or not g.safe_note(rows[0]):
+                clear(a)
+                return
+            result=g.Result(version,"",names,[sid],[sid],rows,{})
+        elif agent12.on():
             revision=kb.digest([r.model_dump() for r in a.observations])[:20]
             state=agent12.resolve(q.question,root,graph=os.getenv("DAW_GRAPH12")=="1",
                 daw=q.daw,revision=revision,finding=paired(a,revision),cancelled=cancelled,
@@ -88,6 +111,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             a.summary+=" "+" ".join(r.hypothesis for r in guides[1:])
         a.explanation=guide.when+". "+guide.exception
         a.next_action=primary["note"]
+        if guide.sid=="fl-arrange-clone":
+            a.summary="Clone trong Playlist tạo bản sao bố cục để thử thứ tự đoạn khác."
+        if guide.sid=="fl-swing-mix":
+            a.next_action="Trong Channel Rack, chọn kênh cần giữ thẳng, dùng Set swingmix for selected để giảm đáp ứng với Global Swing."
         if guide.sid=="trap-potila":
             a.next_action="Trong Mixer, giữ kick cố định và giảm nhẹ bass trên bản sao."
         if guide.sid=="fl-peq2":
@@ -101,7 +128,7 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         a.claims=[]
         a.missing_inputs=[]
         a.limitations=["Chưa đo bản thu. "+r.exception for r in guides]
-        if q.level=="deep":
+        if q.level=="deep" and enabled():
             a.explanation+=" "+str(g.lessons()[guide.lesson]["exercise"])[:240]
     except ERRORS:
         clear(a)
