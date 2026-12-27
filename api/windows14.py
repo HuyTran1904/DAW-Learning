@@ -58,6 +58,12 @@ LEVEL=Guide("balance","Tách âm lượng khỏi âm sắc hi-hat",
 def choose(words: str, subject: str) -> Guide | None:
     def has(expr: str) -> bool:
         return bool(re.search(r"\b(?:"+expr+r")\b",words))
+    if subject=="compose" and re.fullmatch(
+            r"(?:lam sao |cach |em muon )?mo (?:cua so )?piano ?roll(?: the nao| ra sao| nhu the nao)?",words.strip(" !?.")):
+        return Guide("piano","Mở Piano roll của nhạc cụ đã chọn.",
+            "Trong Channel Rack, chọn kênh nhạc cụ rồi nhấn F7 để mở Piano roll.",
+            "Cửa sổ này hiển thị nốt của kênh đang chọn.",
+            "Kiểm tên kênh trên thanh tiêu đề rồi nghe một nốt. Vòng trước vẫn được giữ.")
     if has("piano ?roll") and has(r"ctrl *\+? *a|control *\+? *a") and has("lo|nham|bo chon|huy chon|deselect"):
         return SELECT
     if has("phim dan|dan ngoai|ban phim midi|midi keyboard|controller") and has(

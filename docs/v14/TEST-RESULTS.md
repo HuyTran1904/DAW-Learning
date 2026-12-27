@@ -47,3 +47,7 @@ inspectred thiếu module, inspect1 lỗi cú pháp đã sửa. inspect-http 62/
 ## 13.5 · Sổ và lịch ôn
 
 mem14red 3 lỗi trước sửa. mem14b 85/85 trong 9,17 s, gồm test schema 1 → 2 khi ghi lần đầu, giao dịch lỗi rồi thử lại, tách bản sao trước nâng cấp, xóa cả bản sao, đồng hồ UTC, 409, bản nhập, không nhân mốc và kiểm riêng 5 tiêu chí. mem-ui1 lint, typecheck, build, 257 Vitest. Edge 8/8 trong 46,8 s gồm ba hành trình cũ, ba bài mới, sổ và lỗi đọc ban đầu. Chưa có bằng chứng học thật sau 2/7 ngày. Hồ sơ trùng tên phải dùng mã riêng. Tự làm do người học khai và chống nộp lại theo đặc trưng, không chứng minh độc lập.
+
+## 13.6 · Nội bộ
+
+Sau khóa f7803df, first14 dừng vì nhầm audit off là có gọi. Sửa bộ đo chỉ kiểm số calls rồi chấm first14b, đối chiếu base14. Xem EVAL và internal.json. recheck-red 120 lỗi, recheck-b còn 20. recheck-c 132/132, related14 1282/1282, fixed14 còn Quantizer ở 10/01/11. zone-red lỗi cú pháp -k, zone-red2 3/4 trượt. Sau sửa zone1 136/136, fixed14b 300/300 mỗi cờ hồi quy, examunit 253/253 gồm 108 ca bắt buộc, examDOM 3/3 Edge, exit 0. Đã xuất blind14/forms cho 36 cặp, 35 cặp giống nhau, cần bổ sung tình huống phân biệt. Không điền phiếu. Chưa có chuyên gia hoặc thử nghiệm học viên.

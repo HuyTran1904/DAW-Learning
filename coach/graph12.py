@@ -262,6 +262,22 @@ def scope_issue(question: str,daw: str) -> str:
         return "workstation"
     if mismatch(question):
         return "evidence"
+    # Measurements must be obtainable from the supplied medium. Leave
+    # tutorials about recording and rendering to the workstation router.
+    if not re.search(r"\b(cach|lam sao|huong dan|quy trinh|xuat|render|chuyen doi|la gi)\b",text):
+        if (re.search(r"\b(doc|tinh|do|suy|xac dinh|tim|cho biet|lay|chi ra)\b",text)
+                and (re.search(r"\b(tick|ppq|velocity|ten track|plugin|daw)\b.*\btu (?:file |tep )?(?:wav|mp3|mix|audio)\b",text)
+                     or re.search(r"\b(lufs|rms|clipping|pha|stereo|true peak|plugin)\b.*\btu (?:file |tep )?midi\b",text))):
+            return "unmeasured"
+        if re.search(r"\btach chinh xac\b.*\b(nhac cu|stem)\b.*\b(mix|stereo)\b",text):
+            return "unmeasured"
+        if (re.search(r"\b(lufs|rms|true peak|peak|gain)\b",text) and
+                re.search(r"\b(hay hon|chuyen nghiep|chat luong ban mix)\b",text)):
+            return "quality"
+        if (re.search(r"\b(chi ra|tinh|do|tim|doc)\b",text) and
+                re.search(r"\b(do tre|peak|rms|lufs|clipping|tan so|pha)\b",text) and
+                re.search(r"\b(chua|khong) co (?:file |tep )?(?:wav|tin hieu|audio|midi)\b",text)):
+            return "missing"
     if not re.search(r"\b(cach|lam sao|quy trinh|huong dan|tu kiem|tu do|kiem tra o dau)\b",text):
         if re.search(r"\b(dam bao|chac chan|du de|ket luan|mot lan)\b",text) and re.search(
                 r"\b(hit|the loai|hay hon|thanh thao|thanh cong|noi tieng)\b",text):
@@ -288,7 +304,7 @@ def restricted(question: str, daw: str = "") -> bool:
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"
         r"cham(?! day)|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co(?! dan)|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
         r"(?:file|tep|project|ban thu|stem) (?:cua )?(?:toi|minh|em)|tu dong sua|cam ket|dam bao)\b",
-        fold(question)))
+        fold(re.sub(r"\bchậm\b","slow",question,flags=re.I))))
 
 
 def topics(question: str, daw: str = "") -> tuple[str,...]:
@@ -363,6 +379,11 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
         if has(r"gain|bien do|gain staging|muc dau vao|tieng tach|tang muc|nhay muc|muc tin hieu") and not has("reduction"):
             found.append("gain")
     unique=list(dict.fromkeys(found))
+    if "grid" in unique and "zone" in unique and re.search(
+            r"\b(?:not|note) (?:o )?(?:gan|sat|xa) (?:vach )?luoi\b",text) and not re.search(
+            r"\b(?:xem|kiem|doi chieu|vi tri|piano roll)\b",text):
+        # Proximity describes which notes qualify, not a second editor request.
+        unique.remove("grid")
     if "route" in unique:
         unique.remove("route")
         unique.insert(0,"route")

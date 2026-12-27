@@ -1849,3 +1849,7 @@ inspect-http 62/62, inspect-ui2 257/257 Vitest và 3/3 Edge. Nghe bằng tai NOT
 ## 27/12/2026 · 13.5 · sau 7444354
 
 mem14b 85/85, mem-ui1 257 Vitest và 8 Edge. Khóa mã ứng dụng tại commit này trước mở đề nội bộ. Tiếp 13.6. Hai chuyên gia, học viên và ngân sách Gemini còn thiếu.
+
+## 27/12/2026 · 13.6 · sau f7803df
+
+Lần đầu 254/253/223/223 trên 300, FAIL. Đã mở để sửa, hồi quy 300/300 ×4, 253/253 Python và 3 Edge. Xem EVAL và internal.json. Không bật Graph hay Agent. Còn chấm mù và học viên NOT RUN, Gemini BLOCKED. Tiếp kiểm toàn PC, đóng gói và bàn giao.

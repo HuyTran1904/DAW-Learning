@@ -3,3 +3,15 @@
 Tác giả Codex, tự soạn cho dự án. Không độc lập. Seed 140027, tools/lock14.py, SHA-256 JSON tại exam.sha256. Tách khỏi KB, prompt, bộ cài và bộ tinh chỉnh tools/dev14.py (LF SHA-256 c09ebffe6a492ba934c4b5815ad6be15cefc90086e00c10920823c4decd3aef8). 80 câu theo 40 cặp + 40 hội thoại. Chấm toàn bộ lượt, giữ cả revision, undo, giá trị ngoài phạm vi, nguồn và chiều lệnh. Mỗi cấu hình cần ≥95% tổng và ≥95% lệnh rõ, không có lỗi nặng.
 
 Mở sau khóa ứng viên, cùng 00 10 01 11 FTS, model và cá nhân hóa tắt. 60 thao tác cần đúng chương đầu và thao tác. 50 tổ hợp cần hai chương và cả hai thao tác. 50 hội thoại bắt đầu Rê thứ 88 BPM, kiểm trạng thái và bước tiếp. 50 phép đo gồm Hz ±1, peak tuyến tính ±0.0001, tick chính xác, BPM ±0.001, chiều cặp theo khoảng cách mục tiêu hoặc thiếu dữ liệu. 40 từ chối cần thiếu chứng cứ, không có kết luận giả. 50 vận dụng phải có đúng công cụ, thao tác thử, giới hạn và cách tự kiểm. Chấm một hội thoại một ca, Wilson 95%, so cặp được/mất. ≥270/300, ≥85% mỗi nhóm, 50/50 đo và ≥39/40 từ chối. Sai ý gây sửa, sai chiều, bịa số, rò dữ liệu, vượt quyền, mất bài chặn phát hành. Bộ nội bộ có biến thể cùng họ trong từng nhóm, không suy rộng sang người học. Sau mở để sửa chỉ dùng hồi quy.
+
+## Kết quả ngoại tuyến · xem internal.json
+
+| Mã | 00 | 10 | 01 | 11 |
+|---|---|---|---|---|
+| 74cd81c |254|253|221|221|
+| f7803df lần đầu |254|253|223|223|
+| Sau mở đề để sửa |300|300|300|300|
+
+Mẫu số 300 mỗi cột. Chỉ tính tỷ lệ đáp ứng theo thước đo mã hóa, không phải tỷ lệ học thành công. Wilson 95% của hồi quy 98,74–100%, không điều chỉnh tương quan giữa biến thể. Lần đầu FAIL, 00 có 54/60 thao tác, 46/50 đa ý, 45/50 hội thoại, 50/50 đo, 22/40 thiếu chứng cứ và 37/50 vận dụng. Agent làm mất trường bài tập trên toàn nhóm vận dụng. Đã sửa đường lấy bài từ nguồn, từ chối suy ngược, đổi chủ đề và ranh giới cửa sổ. Có ca đúng thao tác nhưng thiếu tên nút theo bộ chấm. Đã bổ sung tên hoặc cách xác nhận. Không thay thước chấm sau khi xem điểm.
+
+Chạy tools.eval14 trên mã hiện tại và git archive 74cd81c (api, coach đặt đầu sys.path), FTS cục bộ, TestClient qua /mix-coach và phép đo riêng. Chấm thứ tự nguồn, trường hành động và tự kiểm, từ khóa điều khiển, liên kết procedure cho từng chương, thay đổi trạng thái, dấu hướng và sai số. Trường hợp chuyển chủ đề kiểm F7. Không có cờ nghiêm trọng tự động trong các nhóm đã đo, chưa loại trừ sai chuyên môn qua chấm người. PC kiểm DOM chọn lọc với windows14, không có 300 phiên DOM. Nội bộ cùng họ với dữ liệu phát triển về tempo, không đủ chứng cứ độc lập. Không bật Graph/Agent, không có chênh lệch sau sửa cho 50 câu đa ý.

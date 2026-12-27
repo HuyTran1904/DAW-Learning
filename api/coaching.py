@@ -223,6 +223,21 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
         from .retrieval12 import attach, enabled
         if q.guided and (enabled() or not (a or b)) and not private_text(q) and not _blocked(q.goal):
             attach(q,result,root,(lambda:client.cancelled) if client else None)
+            if (not a and not b and result.scope=="knowledge" and len(result.sources)==1
+                    and result.sources[0].id.startswith("fl-") and not result.missing_inputs
+                    and not result.practice and result.verify and result.next_action
+                    and re.search(r"\b(bai thu|bai tap|thuc hanh|tu luyen)\b",fold(q.question))):
+                from coach.procedures13 import rows_for
+                from .retrieval12 import ERRORS
+                try:
+                    source_id=result.sources[0].id.partition(":")[0]
+                    generation,rows=rows_for([source_id],root)
+                    if generation==result.index_version==kb.active(root) and source_id not in kb.revoked(root):
+                        task=rows[0]["exercise"]
+                        result.practice="Dự đoán trước khi thử. "+task["condition"]
+                        result.reflection=task["check"]+" Thử lại trên đoạn mới, không nhìn hướng dẫn."
+                except ERRORS:
+                    pass
             if result.trace12:
                 trace.retrieval="Agent 12"
             elif result.graph_generation:

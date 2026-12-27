@@ -170,6 +170,11 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 scoped,unresolved=separate(request)
                 if scoped:
                     ids=scoped
+        if len(ids)>2 and not key:
+            from coach.procedures13 import separate
+            local,missing=separate(request)
+            if len(local)>=2 and not missing and set(local)<set(ids):
+                ids=local
         current=[s.id.partition(":")[0] for s in a.sources]
         if not ids and len(current)==1 and not tasks and len(names)<=1 and current[0].startswith(("fl-style-","fl-write-")):
             # A verified exercise specific to the requested genre outranks a generic window route.
@@ -177,7 +182,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         preserve_multi=len(ids)==1 and len(names)>1 and (ids[0].startswith(("fl-write-","fl-style-")) or
             any(g.ROUTES[n].sid==ids[0] for n in names))
         if ids and not preserve_multi and (not tasks or len(ids)>len(tasks) and all(g.ROUTES[n].sid in ids for n in tasks)):
-            if ids==current and not names and len(ids)==1 and not agent12.on() and ids!=["fl-newtone"]:
+            if (ids==current and not names and len(ids)==1 and not agent12.on()
+                    and ids!=["fl-newtone"] and not ids[0].startswith(("fl-tune-","fl-strum","fl-eq-slope","fl-polarity"))):
                 return
             try:
                 import time
@@ -195,6 +201,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 a.summary=" → ".join(names_used)
                 a.next_action=" ".join((r["section"] if r["title"] in r["section"] else r["title"]+" · "+r["section"])
                                        +". "+r["note"] for r in rows)
+                if "fl-tune-ref" in ids:
+                    a.next_action+=" Chọn L nếu kênh trái là tín hiệu tham chiếu."
+                if "fl-tune-score" in ids:
+                    a.next_action+=" Kiểm các nốt MIDI trong Piano roll bằng cách nghe cùng câu hát gốc."
                 if ids==["fl-newtone"]:
                     a.next_action=("Trong NewTone, bật Advanced Edit rồi nhấp đúp nốt ngân. "
                                    "Thử thay đổi nhẹ Pitch variation của riêng nốt này. "

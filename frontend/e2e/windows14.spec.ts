@@ -26,6 +26,11 @@ for(const [width,height,zoom] of [[1366,768,1],[1536,864,1.25],[1920,1080,1]]) {
       return a;
     }
     for(const [question,cue] of [
+      ["Đọc tick từ file WAV","MIDI"],
+      ["Tính RMS từ MIDI","WAV"],
+      ["Muốn đảo cực tín hiệu trên Mixer","Invert phase"],
+      ["Trong NewTone dịch vài cent với Fine tune","Fine tune"],
+      ["Cho em bài tập với Quantizer sensitivity để sửa nốt gần lưới","Sensitivity"],
       ["Lo Ctrl A trong Piano roll, bo chon sao?","Ctrl+D"],
       ["Chuột có tiếng, phím đàn im","MIDI activity"],
       ["Lưu nốt MIDI vừa chơi quên ghi","Dump score log"],
