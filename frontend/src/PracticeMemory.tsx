@@ -1,0 +1,127 @@
+import {useEffect,useRef,useState} from "react";
+import type {Archive,Command13,Report75,View13} from "./models";
+import {saveBlob} from "./song";
+
+const path="/api/v1/practice-memory";
+const labels={voices:"Dẫn bè",hats:"Đúng phách",hook:"Mốc vào hook",dynamics:"Lực đánh"};
+const modes={independent:"Tự làm · tự khai",guided:"Có hướng dẫn",sample:"Trùng mẫu",imported:"Nhập lại · chưa xác minh",expressive:"Khác biệt có chủ ý"};
+type Props={profile:string;report?:Report75;a?:File;b?:File;independent:boolean;swing:boolean;locked:boolean};
+const stamp=(value:number)=>new Date(value).toLocaleString("vi");
+export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Props){
+  const [owner,identify]=useState("");
+  const [data,set]=useState<View13>();
+  const [message,say]=useState("");
+  const [busy,wait]=useState(false);
+  const [intentional,mark]=useState(false);
+  const [remove,ask]=useState(false);
+  const [open,toggle]=useState(false);
+  const controller=useRef<AbortController|null>(null);
+  const book=data?.book, plan=data?.plan;
+  const entries=book?.attempts??[];
+  useEffect(()=>{
+    if(!open||!profile.trim()||!crypto.subtle)return;
+    let active=true;
+    crypto.subtle.digest("SHA-256",new TextEncoder().encode("practice13/"+profile.trim().normalize("NFC").toLowerCase())).then(raw=>{
+      if(!active)return;
+      const id=Array.from(new Uint8Array(raw),v=>v.toString(16).padStart(2,"0")).join("");
+      identify(id);
+      void send({action:"read"},id);
+    });
+    return ()=>{active=false;controller.current?.abort()};
+    // The component is keyed by profile. Load a fresh copy whenever the drawer opens.
+  },[open,profile]);
+  async function send(command:Omit<Command13,"owner">|"record",id=owner){
+    controller.current?.abort();
+    const abort=new AbortController();
+    controller.current=abort;
+    wait(true);say("");ask(false);
+    try{
+      let url=path;
+      let body:BodyInit;
+      const headers:Record<string,string>={"x-classroom":"1"};
+      if(command==="record"){
+        if(!a||!report||locked)return;
+        url+="/"+report.kind+"?size="+a.size+"&revision="+report.revision+"&independent="+independent+"&expressive="+(swing||intentional);
+        headers["x-owner"]=id;headers["x-version"]=book?.token??"";
+        body=b?new Blob([a,b]):a;
+      }else{
+        headers["content-type"]="application/json";
+        body=JSON.stringify({...command,owner:id,token:book?.token??""});
+      }
+      const res=await fetch(url,{method:"POST",headers,body,signal:abort.signal});
+      if(abort.signal.aborted)return;
+      if(!res.ok){
+        set(undefined);
+        say(res.status===409?"Sổ hoặc bản đo đã đổi. Tải lại trước khi lưu.":"Kiểm tra định dạng và chủ hồ sơ.");
+        return;
+      }
+      const next:View13=await res.json();
+      if(abort.signal.aborted)return;
+      set(next);
+      if(command==="record")say(next.book.token===book?.token?"Đã có lượt này.":"Đã lưu số đo trên máy.");
+      else if(command.action==="erase")say("Đã xóa sổ trên máy.");
+    }catch{if(!abort.signal.aborted){set(undefined);say("Chưa kết nối được sổ luyện tập.")}}
+    finally{if(controller.current===abort)wait(false)}
+  }
+  async function restore(file:File){
+    try{
+      if(file.size>1024*1024)throw Error();
+      const backup:Archive=JSON.parse(await file.text());
+      await send({action:"restore",backup});
+    }catch{say("Bản sao không hợp lệ.")}
+  }
+  function exportBook(){
+    if(!book)return;
+    const {version,owner,preference,attempts}=book;
+    saveBlob(new Blob([JSON.stringify({version,owner,preference,attempts})],{type:"application/json"}),"so-luyen-tap.json");
+  }
+  if(independent&&!report)return null;
+  return <details className="memory13" onToggle={e=>{toggle(e.currentTarget.open);if(!e.currentTarget.open){set(undefined);ask(false);say("")}}}>
+    <summary>Sổ luyện tập trên máy · {profile}</summary>
+    {open&&<>
+      <small>Chỉ lưu khi bạn chọn ghi lượt. Sổ riêng này không lưu MIDI hay gửi dữ liệu cho Gemini. Dùng tên hồ sơ riêng trên máy dùng chung.</small>
+      <div className="tools">
+        <button type="button" disabled={busy||!owner} onClick={()=>void send({action:"read"})}>Tải lại sổ</button>
+        {book&&<button type="button" disabled={busy} onClick={()=>void send({action:book.saving?"stop":"start"})}>{book.saving?"Tắt lưu sổ":"Bật lưu sổ"}</button>}
+      </div>
+      {book?.saving&&<>
+        <label><input type="checkbox" disabled={busy} checked={!!book.personalize} onChange={e=>{const checked=e.target.checked;set({book:{...book,personalize:checked},plan:null});void send({action:checked?"suggest":"pause"})}}/> Gợi ý theo sổ luyện tập</label>
+        <label>Mục tiêu tự chọn
+          <select value={book.preference??""} disabled={busy} onChange={e=>void send({action:"choose",skill:(e.target.value||null) as Command13["skill"]})}>
+            <option value="">Theo lượt tự làm</option>
+            {Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}
+          </select>
+        </label>
+        {plan&&<section>
+          <strong>{labels[plan.skill]} · {plan.independent} lượt tự làm khác nhau</strong>
+          <p>{plan.exercise}</p><p>{plan.check}</p>
+          <small>{plan.reason} Kết quả chỉ áp dụng cho bài này.</small>
+          {plan.due.map(t=><p key={t}>{Date.now()>=t?"Đến hạn ôn":"Hẹn ôn"} · {stamp(t)}</p>)}
+          <button type="button" disabled={busy} onClick={()=>void send({action:"skip"})}>Bỏ qua trong 24 giờ</button>
+        </section>}
+        {!plan&&book.personalize&&<button type="button" disabled={busy} onClick={()=>void send({action:"suggest"})}>Xem lại đề xuất</button>}
+        {report&&a&&<div className="tools">
+          <label><input type="checkbox" checked={intentional||swing} disabled={busy||swing} onChange={e=>mark(e.target.checked)}/> Khác biệt có chủ ý</label>
+          <button type="button" disabled={busy||locked} onClick={()=>void send("record")}>Ghi lượt {b?"B":"A"} vào sổ</button>
+        </div>}
+        <label>Nhập bản sao cùng hồ sơ · chỉ để tham khảo
+          <input type="file" accept=".json" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value="";if(file)void restore(file)}}/>
+        </label>
+      </>}
+      {book?.token&&<>
+        <details>
+          <summary>Xem và quản lý {entries.length} lượt</summary>
+          {entries.slice().reverse().map(r=><p key={r.fingerprint}>{stamp(r.at)} · {labels[r.kind]} · {modes[r.mode]} · {r.finding} · {r.value} {r.unit}</p>)}
+          <div className="tools">
+            <button type="button" disabled={busy} onClick={exportBook}>Xuất bản sao sổ</button>
+            {Array.from(new Set([...entries.map(r=>r.kind),...(book.preference?[book.preference]:[])])).map(skill=>
+              <button type="button" disabled={busy} key={skill} onClick={()=>void send({action:"forget",skill})}>Quên kỹ năng · {labels[skill]}</button>)}
+            <button type="button" disabled={busy} onClick={()=>ask(true)}>Xóa sổ hồ sơ</button>
+            {remove&&<><button type="button" disabled={busy} onClick={()=>void send({action:"erase"})}>Xác nhận xóa sổ</button><button type="button" onClick={()=>ask(false)}>Giữ lại</button></>}
+          </div>
+        </details>
+      </>}
+      <span aria-live="polite">{busy?"Đang cập nhật sổ…":message}</span>
+    </>}
+  </details>;
+}

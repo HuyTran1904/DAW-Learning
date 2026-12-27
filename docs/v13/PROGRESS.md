@@ -33,3 +33,7 @@ Chấm 5×240 lượt tools.eval13 CPU trên mã gốc archive 6398bd0 và ứng
 ## 27/12/2026 · 12.4 · sửa sau fad28dc · kết quả hồi quy
 
 Đã sửa thay đổi trái ý và lỗi mất bước 2 của 78.m18. pytest reg135 282/283, reg136 283/283 29.85s. tools.eval13 ev13e trên 4 cấu hình đạt lần lượt 79/1/40/40/30 và 79/50/40/40/30 khi có Agent. FAIL câu 72, sai khác giữa ý hỏi và nguồn kỳ vọng. Không thay gold. Edge actions13 và course13 chạy trên dist hiện có 2 kích cỡ và 4 cờ, xem ảnh eq tại remedyEdge. Giữ cờ tắt, chưa thẩm định. Tiếp 12.5 opt-in SQLite. 4 prompt riêng ngoài Git.
+
+## 27/12/2026 · 12.5 · từ d99b1da · lưu và khôi phục sổ
+
+PASS pytest tests/test_memory13.py 5/5 3.21s, hai hồ sơ, UTC 48h/7d, stale revision/tab, gửi lại B, bản mẫu, phục hồi SQLite, nhập lặp. lint ban đầu lỗi chỉ thị ESLint thiếu plugin, đã bỏ. buildMem2 lint typecheck build qua. Edge memEdge 2 loop qua, 1 lỗi checkbox chưa cập nhật, đã sửa, build và chạy lại memory13 1/1 6.2s, xem memory.png 1366. Chỉ dùng sổ nếu chủ động bật, chưa truyền dữ liệu sổ mới ra cloud. Giới hạn ở MEMORY.md. Tiếp 12.6. Bốn prompt riêng không stage.

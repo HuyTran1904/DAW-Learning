@@ -103,7 +103,7 @@ def create_app(path: Path) -> FastAPI:
                     limit=1024*1024
                 if item.kind in {"groove","voicing"}:
                     limit=512*1024
-            if request.url.path.startswith("/api/v1/studies/") or request.url.path=="/api/v1/self/groove":
+            if request.url.path.startswith(("/api/v1/studies/","/api/v1/practice-memory")) or request.url.path=="/api/v1/self/groove":
                 limit=1024*1024
             if request.url.path in {"/api/v1/clap/take", "/api/v1/self/keys"}:
                 limit=512*1024
@@ -448,6 +448,9 @@ def create_app(path: Path) -> FastAPI:
     api.include_router(song_router(path))
     api.include_router(self_router(path))
     api.include_router(clap_router(path))
+    from .memory13 import router as practice_router
+    app.state.practice_library = path
+    api.include_router(practice_router)
     api.include_router(studies_router)
     app.include_router(api)
     if BUILD.is_dir():

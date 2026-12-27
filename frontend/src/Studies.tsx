@@ -5,6 +5,7 @@ import {useEffect,useRef,useState} from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { Book, CoachClip, Report75 } from "./models";
 import "./studies.css";
+import {PracticeMemory} from "./PracticeMemory";
 import {saveBlob} from "./song";
 
 type Identity = Pick<Book,"profile"|"project"|"style">;
@@ -212,6 +213,8 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       {busy&&<button type="button" onClick={()=>{controller.current?.abort();wait(false);say("Đã hủy. Giữ bản trước.")}}>Hủy</button>}
     </div>
     <p role="status">{status}</p>
+    <PracticeMemory key={String(independent)} profile={profile} a={a} b={b} report={reply} independent={independent}
+      swing={swing} locked={busy||intentChanged}/>
     {(!independent||reply)&&<><label>Phục hồi lịch ôn của bài này
       <input type="file" disabled={!key||busy} accept=".json" onChange={e=>{
         const file=e.target.files?.[0];e.target.value="";if(file)void restoreSchedule(file)

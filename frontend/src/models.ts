@@ -72,11 +72,30 @@ export type ApplyPreview = {
   revision: string;
   prompt: string;
 };
+export type Archive = {
+  version?: 1;
+  owner: string;
+  preference?: "hats" | "voices" | "hook" | "dynamics" | null;
+  attempts?: Array<Attempt>;
+};
 export type ArrangementMap = {
   bpm: number;
   bars: number;
   tracks: Array<string>;
   peaks: Array<Array<number>>;
+};
+export type Attempt = {
+  kind: "voices" | "hats" | "hook";
+  at: number;
+  revision: string;
+  fingerprint: string;
+  mode: "guided" | "independent" | "sample" | "imported" | "expressive";
+  finding: string;
+  value: number;
+  unit: "b\u00e1n \u00e2m" | "nh\u00e1t l\u1ec7ch, thi\u1ebfu ho\u1eb7c th\u1eeba" | "tick";
+  review: "new" | "48h" | "7d";
+  confidence: "measured" | "unverified";
+  code: "different" | "match" | "describe";
 };
 export type Audit = {
   request_id: string;
@@ -230,6 +249,13 @@ export type CoachQuestion = {
   device?: "auto" | "cpu";
   rerank?: boolean | null;
   context?: "studio" | "ear";
+};
+export type Command13 = {
+  owner: string;
+  token?: string;
+  action: "read" | "start" | "stop" | "suggest" | "pause" | "skip" | "choose" | "forget" | "erase" | "restore";
+  skill?: "hats" | "voices" | "hook" | "dynamics" | null;
+  backup?: Archive | null;
 };
 export type Comparison = {
   stems: Array<Track>;
@@ -614,6 +640,14 @@ export type Plan = {
   vocal: number;
   goal: string;
 };
+export type Plan13 = {
+  skill: "hats" | "voices" | "hook" | "dynamics";
+  reason: string;
+  exercise: string;
+  check: string;
+  due: Array<number>;
+  independent: number;
+};
 export type Playback = {
   source: "A" | "B" | "X";
   milliseconds: number;
@@ -626,6 +660,16 @@ export type Practice = {
   check: string;
   limitation: string;
   generation: string;
+};
+export type PracticeBook13 = {
+  version?: 1;
+  owner: string;
+  preference?: "hats" | "voices" | "hook" | "dynamics" | null;
+  attempts?: Array<Attempt>;
+  token?: string;
+  saving?: boolean;
+  personalize?: boolean;
+  skip_until?: number;
 };
 export type PracticeStep = {
   action: string;
@@ -1062,6 +1106,10 @@ export type Version = {
   version: string;
   saved: string;
   metrics: Array<Metric>;
+};
+export type View13 = {
+  book: PracticeBook13;
+  plan: Plan13 | null;
 };
 export type VoiceScore = {
   melody: Array<string>;
