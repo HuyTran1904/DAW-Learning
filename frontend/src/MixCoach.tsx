@@ -418,6 +418,11 @@ export function MixCoach({
   const [rated, setRated] = useState(false);
   const skill = answer?.review_topic || answer?.topic;
   const comparison = answer && comparisonSteps(answer);
+  // When the listening check is already visible, show only the follow-up.
+  const reflection = answer?.verify && !comparison && !answer.lesson11 &&
+    answer.reflection?.startsWith(answer.verify + " ")
+    ? answer.reflection.slice(answer.verify.length).trim()
+    : answer?.reflection;
   const guide = answer && practiceGuide(answer);
   function record(repeat: boolean) {
     if (!skill || rated) return;
@@ -1028,7 +1033,7 @@ export function MixCoach({
           {answer.fallback && <p role="status">{answer.fallback}</p>}
           {!blind && !answer.first_song && answer.scope==="knowledge" && <StudyLink source={answer.sources?.[0]?.id.split(":")[0]}/>}
           {!blind && answer.practice13 && <Link to={"/learn/self/"+answer.practice13.id}>Tự luyện · {answer.practice13.goal}</Link>}
-          {answer.reflection && <b>{answer.reflection}</b>}
+          {reflection && <p className="coachFollowUp"><strong>{reflection}</strong></p>}
           {!blind && answer.practice && (
             <details>
               <summary>Bài tập và lịch ôn</summary>

@@ -61,3 +61,9 @@ kit14b dùng .local-grading/v10-wheels và .local-grading/v2-wheels, install.cmd
 ## 14.0 · kiểm thêm tìm kiếm, sau 758e178
 
 python14a 4870/4870, exit 0, 715,57 s, cảnh báo Altair và Starlette. Bắt đầu từ d36d42f, đã thêm kiểm đóng gói và sửa từ vựng tắt mặc định khi lượt này đang chạy nên sẽ chạy full lại. Thử ngoài checkout bằng bản sao d36d42f. vocabexp1 FTS 336 nhưng mất ba bài, không dùng. vocabexp2 đạt 342, dense 349, giảm R03.06 do hiểu giới hạn đỉnh là bộ limiter. lex-red 2 lỗi/15, sau sửa lex-green 142/142 trong 15,21 s gồm 108 bắt buộc. lex5 và dense5 coverage13 --api exit 0 và course_delta14, 350 ×4 mỗi cấu hình khớp. Bảng trong RETRIEVAL.md.
+
+## 14.0 · a6cab37 và sửa hiển thị sau kiểm
+
+- python14final exit 0, pytest -q --tb=short 4884/4884, 824,36 s, hai cảnh báo phụ thuộc. confirmed14 tools.eval14 exit 0, hồi quy 300/300 từng cấu hình. speed14 tools.eval13 xem EVAL.md.
+- baa7fcf5-1a33-431f-9b43-c74366657ce2 tools/check14.ps1 -Suite pc. 962/962 trong 114 tệp, 611 ảnh, 6125,65 s, 0 retry/skip/flaky/mất ID. Dist e9ea89a8065406ee48bcc18a1f74759576ceabac842426c666a2c86618e39037. Trong lượt này nâng từ điển gợi ý chỉ dùng khi bật Graph, mã mặc định không thay đổi. kit14c SHA-256 43a92feeda3fddf1e49b7354b154c106590627af873ffe1afa958b26b1b0de6c, cài sạch 72/72, boots14d qua. Gói này đã cũ sau sửa bố cục.
+- dom13 và dom14a node tools/dom14.cjs, mã 74cd81c git archive + build frontend cùng lockfile và mã a6cab37. 250/250 từng cấu hình thấy bước thao tác, không tràn ngang hay lỗi console. Không phải điểm dạy. 50 đo có phép kiểm riêng trong eval14. Xem ảnh câu 33 thấy FTS5 dính vào câu sau. layoutRed dùng câu cố định không phù hợp, layoutRed2 đo hình học trượt tại 1366. Tách đoạn và bỏ tiền tố tự kiểm đã hiển thị. layoutGreen lint, typecheck, build, Vitest 257/257, Edge windows14 và coach351 11/11 trong 46,1 s. Đã xem ảnh separation.png.

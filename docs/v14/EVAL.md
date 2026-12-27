@@ -21,3 +21,16 @@ Chạy tools.eval14 trên mã hiện tại và git archive 74cd81c (api, coach �
 Đã xuất thêm 18 tình huống phân biệt, tổng 54 (18 mỗi nhóm) với tools.panel14 collect trên từng bản, cùng phương pháp scoped. 14 cặp có thay đổi nội dung, 40 cặp giống nhau được giữ làm đối chứng. Hai phiếu trống 108 hàng nằm tại .local-grading/v14/blind14b/forms, khóa riêng ở cấp trên. Chỉ đưa từng tệp CSV tương ứng cho mỗi người chấm. Các cặp đảo thứ tự cân bằng. Không công bố bản nào trước khi khóa điểm. Mỗi chuyên gia chấm độc lập 0–2 cho kỹ thuật, đúng ý, căn cứ và giới hạn, thao tác, tự kiểm. 0 là sai hoặc thiếu, 1 có ích nhưng cần bổ sung, 2 đúng và đủ để thử. Ghi cờ nghiêm trọng 0/1 và lý do. Cấm sửa bốn cột đầu. Yêu cầu ≥8/10, mọi lỗi nặng hay bất đồng lớn đều chặn đến khi hai chuyên gia đối chiếu và xác nhận lại. Đối chiếu lý do bằng ID trên hai phiếu. Kiểm đủ hàng, khoảng điểm, phiên bản và chống tráo nội dung trước tính trung bình theo nhóm.
 
 Thử người mới trên PC chỉ khi tự nguyện. Cấp ID ngẫu nhiên không liên kết hồ sơ học, cho phép rút lui và xóa theo ID. Không thu project, âm thanh hay lịch sử riêng. Chọn một bài bốn ô. Ghi có tự hoàn thành từ trống đến xuất hay không và số lượt gợi ý. Đổi đầu vào, ẩn mẫu và hỏi người học xác định sai khác, tự sửa, tự kiểm khi đảo A/B. Mốc 48 giờ và 7 ngày lặp trên đầu vào mới không gợi ý, ghi riêng bỏ buổi. Báo tổng người tham dự, số có mặt từng mốc, tỷ lệ tự hoàn thành, phân bố số gợi ý, tỷ lệ tự sửa và nhớ lại theo mốc. Chưa thu dữ liệu.
+
+## Hiệu năng API trên cùng PC
+
+Lượt speed14, tools.eval13 tại a6cab37, không có lượt kiểm khác chạy đồng thời. So với before trên 74cd81c, cùng seed và chỉ số phần tử thứ 228 khi sắp tăng 239 lượt nóng. Cột RAM là working set cuối. Từng cấu hình 239/240, chỉ còn ca 72 do nhãn Formant lệch câu hỏi đường cao độ. Xem BASELINE.md.
+
+| Graph Agent | Nguội ms | p50 ms | p95 ms cũ → mới | MiB |
+|---|---:|---:|---:|---:|
+|00|306,23|45,76|75,77 → 64,40|138,7|
+|10|321,62|45,96|82,39 → 80,04|179,7|
+|01|301,33|46,50|71,10 → 70,54|137,7|
+|11|305,81|46,20|80,45 → 77,60|185,0|
+
+Không vượt ngưỡng tăng 20%. Đây là độ trễ xử lý ngoại tuyến, không bao gồm mạng, trình duyệt hay Gemini. Giữ riêng tốc độ gọi thật NOT RUN.

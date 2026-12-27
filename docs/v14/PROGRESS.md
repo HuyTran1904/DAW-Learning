@@ -35,3 +35,7 @@ kit14b 72/72, boots14c 4 lần khởi động, 54 tình huống mù. Python pyth
 ## 27/12/2026 · 14.0 · sau 758e178
 
 33/34 hụt chung trở lại, FTS 342/350, MiniLM 349/350. Xem RETRIEVAL và TEST-RESULTS. Không ép I08.10. Bản Graph tắt mặc định. Edge 00 baa7fcf5-1a33-431f-9b43-c74366657ce2 đang chạy từ d36d42f trên cùng dist. Từ vựng thay đổi chỉ được dùng ở đường gợi ý Graph. Tiếp chạy full Python, gói mới, matrix, p95 và bàn giao.
+
+## 27/12/2026 · 14.0 · ứng viên sau a6cab37
+
+Tách câu tự kiểm trong MixCoach sau khi xem DOM. Lượt trước đủ 4884 Python và 962 Edge. layoutGreen 11/11, speed14 đạt p95 và giữ điểm 239/240. Tiếp kiểm lại trên bản dựng mới, đóng lại ZIP, chạy kiểm H1–H6 mô phỏng. Không gọi live.

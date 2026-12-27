@@ -54,6 +54,17 @@ for(const [width,height,zoom] of [[1366,768,1],[1536,864,1.25],[1920,1080,1]]) {
         await article.screenshot({path:info.outputPath("direction.png")});
       }
     }
+    await ui.getByRole("button",{name:"Cuộc trò chuyện mới"}).press("Enter");
+    const lesson=await ask("Cho em một bài thử với Fruity Phaser để tạo chuyển động chậm.");
+    expect(lesson.practice).toBeTruthy();
+    const cue=lesson.reflection?.startsWith(lesson.verify+" ")?
+      lesson.reflection.slice(lesson.verify.length).trim():lesson.reflection;
+    expect(cue).toBeTruthy();
+    const prompt=article.getByText(cue!,{exact:true});
+    await expect(prompt).toBeVisible();
+    expect(await prompt.evaluate(el=>el.getBoundingClientRect().top >=
+      (el.closest("article")?.querySelector(":scope > small:last-of-type")?.getBoundingClientRect().bottom??0))).toBeTruthy();
+    await article.screenshot({path:info.outputPath("separation.png")});
     const base=await ask("Viết vòng hợp âm R&B 4 ô Rê thứ 88 BPM");
     expect((await ask("Tăng lên 105 BPM ổn ko?")).conversation).toEqual(base.conversation);
     const demo=await ask("Nghe thử ở 96 BPM");
