@@ -1,0 +1,343 @@
+{
+  "seed": 1201,
+  "simulation": true,
+  "index": "110306d96f7ea36941930167bb8d677c0a1cfd1d4a5900283701844e91ddd10a",
+  "graph": "685a69882f0447f7c69b9dadc061b1632e4e09376a555f7237e174403f90f693",
+  "retrieval": "fts",
+  "peak_MiB": 133.0,
+  "summary": [
+    {
+      "mode": "fts",
+      "set": "confirm12",
+      "cold_ms": 160.2,
+      "p50": 25.915,
+      "p95": 31.76,
+      "max_bytes": 1003,
+      "recall3": [
+        62,
+        124
+      ],
+      "mrr5": 0.4566,
+      "single": {
+        "n": 60,
+        "top1": 29,
+        "recall3": [
+          34,
+          60
+        ],
+        "candidates": 34,
+        "ranked": 34,
+        "payload": 34,
+        "used": 34
+      },
+      "multi": {
+        "n": 30,
+        "top1": 23,
+        "recall3": [
+          28,
+          64
+        ],
+        "candidates": 3,
+        "ranked": 3,
+        "payload": 2,
+        "used": 2
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 15
+      }
+    },
+    {
+      "mode": "graph",
+      "set": "confirm12",
+      "cold_ms": 41.63,
+      "p50": 29.880000000000003,
+      "p95": 39.59,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "agent",
+      "set": "confirm12",
+      "cold_ms": 45.18,
+      "p50": 35.1,
+      "p95": 45.71,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "fts",
+      "set": "sealed12",
+      "cold_ms": 29.78,
+      "p50": 26.84,
+      "p95": 31.57,
+      "max_bytes": 1003,
+      "recall3": [
+        61,
+        124
+      ],
+      "mrr5": 0.4337,
+      "single": {
+        "n": 60,
+        "top1": 25,
+        "recall3": [
+          33,
+          60
+        ],
+        "candidates": 33,
+        "ranked": 33,
+        "payload": 33,
+        "used": 33
+      },
+      "multi": {
+        "n": 30,
+        "top1": 23,
+        "recall3": [
+          28,
+          64
+        ],
+        "candidates": 3,
+        "ranked": 3,
+        "payload": 2,
+        "used": 2
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 15
+      }
+    },
+    {
+      "mode": "graph",
+      "set": "sealed12",
+      "cold_ms": 41.24,
+      "p50": 26.62,
+      "p95": 33.79,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "agent",
+      "set": "sealed12",
+      "cold_ms": 33.25,
+      "p50": 32.15,
+      "p95": 40.59,
+      "max_bytes": 596,
+      "recall3": [
+        124,
+        124
+      ],
+      "mrr5": 0.8575,
+      "single": {
+        "n": 60,
+        "top1": 60,
+        "recall3": [
+          60,
+          60
+        ],
+        "candidates": 60,
+        "ranked": 60,
+        "payload": 60,
+        "used": 60
+      },
+      "multi": {
+        "n": 30,
+        "top1": 30,
+        "recall3": [
+          64,
+          64
+        ],
+        "candidates": 30,
+        "ranked": 30,
+        "payload": 30,
+        "used": 30
+      },
+      "reject": {
+        "n": 30,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "fts",
+      "set": "graph11",
+      "cold_ms": 24.5,
+      "p50": 25.54,
+      "p95": 29.12,
+      "max_bytes": 1029,
+      "recall3": [
+        5,
+        12
+      ],
+      "mrr5": 0.2222,
+      "single": {
+        "n": 12,
+        "top1": 1,
+        "recall3": [
+          5,
+          12
+        ],
+        "candidates": 5,
+        "ranked": 5,
+        "payload": 5,
+        "used": 5
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 2
+      }
+    },
+    {
+      "mode": "graph",
+      "set": "graph11",
+      "cold_ms": 0.52,
+      "p50": 30.18,
+      "p95": 41.5,
+      "max_bytes": 442,
+      "recall3": [
+        12,
+        12
+      ],
+      "mrr5": 1.0,
+      "single": {
+        "n": 12,
+        "top1": 12,
+        "recall3": [
+          12,
+          12
+        ],
+        "candidates": 12,
+        "ranked": 12,
+        "payload": 12,
+        "used": 12
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 0
+      }
+    },
+    {
+      "mode": "agent",
+      "set": "graph11",
+      "cold_ms": 0.59,
+      "p50": 34.53,
+      "p95": 42.88,
+      "max_bytes": 442,
+      "recall3": [
+        12,
+        12
+      ],
+      "mrr5": 1.0,
+      "single": {
+        "n": 12,
+        "top1": 12,
+        "recall3": [
+          12,
+          12
+        ],
+        "candidates": 12,
+        "ranked": 12,
+        "payload": 12,
+        "used": 12
+      },
+      "reject": {
+        "n": 3,
+        "wrong": 0
+      }
+    }
+  ]
+}

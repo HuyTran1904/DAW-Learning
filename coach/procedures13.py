@@ -114,9 +114,20 @@ EXPLICIT={"tempo","transport","record-track","midi","mixer","fold","shaper","pat
           "velocity","peq2","audio","render","pitcher","newtone","duck","route"}
 
 
+# For generic terms require both an operation and a specific object locally.
+# A standalone mention of a mixer insert or a note isn't an export/record request.
+CONTROL_PAIRS={
+    "record":r"ghi (?:lai )?(?:cac |tung |nhung )?(?:not|notes?)",
+    "export":r"(?:xuat|render|export) (?:rieng |tach |theo |cac |tung |moi |mixer )*(?:inserts?|mixer tracks?)",
+    "limiter":r"(?:chan|gioi han) (?:muc )?dinh (?:bang |voi |trong |tren )?(?:fruity )?limiter",
+    "piano":r"(?:vi tri|thoi diem|moc) (?:vao|dau) (?:tung )?not",
+    "automation":r"(?:ve|tao) (?:duong|automation) (?:tang |giam |doi |thay doi )?(?:muc|volume|am luong)",
+}
+
+
 def exclusions(text: str) -> tuple[str,set[str]]:
     """Separate an excluded editor from the positive request before legacy fallback."""
-    names="|".join((*PLUGINS,*DEVICES,"strum","arpeggiator","vocoder","chorus","gross beat",
+    names="|".join((*PLUGINS,*DEVICES,"strum","arpeggiator","vocoder","chorus","gross beat","edison",
                     "wave candy","wave ?shaper","fast dist","peak controller","soft clipper"))
     omitted=set()
 
@@ -125,7 +136,7 @@ def exclusions(text: str) -> tuple[str,set[str]]:
         return " "
 
     request=fold(re.sub(r"\bđừng\b","tranh",text,flags=re.I)).replace("-"," ")
-    request=pattern(r"(?:khong (?:muon )?(?:dung|su dung|mo|them|can)|tranh(?: dung)?|dung dung) "
+    request=pattern(r"(?:khong (?:muon )?(?:dung|su dung|mo|them|can|(?:ghi|thu)(?: am)? (?:qua|bang|voi|trong))|tranh(?: dung)?|dung dung) "
                     r"(?:plugin )?(?:fruity )?("+names+r")").sub(remove,request)
     return (request if omitted else text),omitted
 
@@ -156,6 +167,9 @@ def targets(text: str, expand: bool) -> list[str]:
                 special.add(device)
                 candidates.append((m.start(),name))
     additional={n:v for n,v in OTHER.items() if linked and (expand or n in EXPLICIT)}
+    if linked:
+        for name,expr in CONTROL_PAIRS.items():
+            additional[name]=expr+"|"+OTHER[name] if expand else expr
     for name,expr in {**NAMES,**additional}.items():
         if name in special or name=="quant" and "quantizer" in special:
             continue
@@ -192,13 +206,11 @@ def linked(text: str, root: Path) -> tuple[list[str],str,tuple[str,...]]:
     """Resolve implicit companion controls only with a verified graph anchor."""
     from . import graph12 as g
     direct=targets(text,False)
-    if len(direct)>1:
-        return direct,"",()
-    expanded=targets(text,True)
+    expanded=direct if len(direct)>1 else targets(text,True)
     if len(expanded)<2 or not set(direct).issubset(expanded):
         return direct,"",()
-    # Only general chapter aliases can add an implied control. Keep ambiguous
-    # pairs of plugin names out of this route.
+    # Check direct anchors too. A revoked route must not be reintroduced
+    # by the general chapter fallback.
     candidates=tuple(name for name,r in g.ROUTES.items()
                      if r.sid in expanded and r.sid[3:] in OTHER)
     if not candidates:

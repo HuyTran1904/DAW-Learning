@@ -148,3 +148,15 @@ def test_linked_graph_anchor_can_be_revoked(root: Path,monkeypatch) -> None:
     monkeypatch.setattr(kb,"revoked",lambda *_:["fl-midi"])
     with pytest.raises(ValueError):
         linked(query,root)
+
+
+@pytest.mark.parametrize("flags",["00","01","10","11"])
+def test_midi_recording_is_not_audio_capture(root: Path,monkeypatch,flags: str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    for prompt in ["Kết nối đàn và ghi lại nốt, không thu qua Edison.",
+                   "Không dùng Edison, em muốn kết nối đàn rồi ghi các nốt vào pattern"]:
+        a=coach(Question(question=prompt,daw="FL Studio",guided=True),root=root)
+        assert [s.id.partition(":")[0] for s in a.sources]==["fl-midi","fl-record"]
+        assert "Edison" not in a.next_action and "Notes" in a.next_action
+        assert a.next_action.index("Enable")<a.next_action.index("Notes")

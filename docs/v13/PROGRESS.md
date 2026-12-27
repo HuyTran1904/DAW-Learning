@@ -85,3 +85,7 @@ Tái hiện hai kiểm chỉ mục thiếu, sáu ca tìm thao tác ra sai bài. 
 ## 27/12/2026 · 12.3–12.4 · từ 7c181df · câu có nhiều điều khiển FL
 
 full13f 3981/3981 qua 586,51 giây trước sửa này. Tái hiện linkedRed 3 trượt và excludeRed13 4 trượt. Thêm kiểm tại Coach, ngăn trả Strum, Pitcher đã loại. Tra hai chương có thao tác rõ và kiểm liên kết graph nếu phải tra thêm. ev13linked trên tập đã mở đạt 46/50 nhiều ý mặc định, 50/50 ở 10,01,11. Còn 72 NewTone sai nhãn, không sửa bộ gốc. 16/16 transfer từng cờ. Gắn 3 trường theo nguồn, linkedClaims 332/332 pytest qua 45,52 giây, typeLinked tsc và lint 0. Bổ sung kiểm vào hai ca actions13 cùng tên, cần chạy lại với bốn cờ sau bộ PC. Đang chạy Edge 00 qua ca 408, nguyên hash frontend. Tiếp kiểm toàn bộ Python, đánh giá, gói thử, dry, Edge. 4 prompt ngoài Git.
+
+## 27/12/2026 · 12.3–12.4 · từ 1a9e1a2 · chặn hướng dẫn Edison trái ý
+
+Python full13g 3991/3991 qua 595,14 giây trước khi kiểm từng kết quả ev13claims. Mặc định còn 1 vi phạm trên 50 câu. midiRed13 tái hiện 4/4 cờ, sửa nhận diện ghi nốt, xuất Insert, điểm vào, đường mức và limiter. PASS midiGreen13 59/59 20,22 giây. tools.eval13 ev13midi mỗi cờ 79/80, 50/50, 40/40, 40/40, 30/30 trên tập đã mở. 0 vi phạm nhóm nhiều ý. Giữ FAIL NewTone và ngưỡng lợi ích tăng thêm của Graph/Agent. transfer13midi 16/16 mỗi cờ. confirmClaims tools.eval12 xác nhận 0,4566 và 0,8575. Frontend giữ nguyên. Tiếp Python, phiếu, dry và gói. Edge 00 vẫn đang chạy sau 519. 4 prompt ngoài Git.
