@@ -128,6 +128,12 @@ def continue_turn(raw: str, previous: str, state: Conversation | None, genre: st
     return Continuation(raw)
 
 
+def preview_id(turn: Continuation, state: Conversation | None) -> str:
+    if not state or not turn.preview or not turn.plan or not turn.listen or turn.clarify:
+        return ""
+    return sha256(("preview:"+state.model_dump_json()+turn.plan.model_dump_json()).encode()).hexdigest()[:20]
+
+
 def audition(plan: Composition) -> tuple[list[str],tuple[str,str],float,tuple[str,str]]:
     a,b=progression_pair(plan.key,plan.bars,plan.easy,plan.tempo,plan.mode=="major")
     first,second=wav_pair(a,b)
@@ -145,6 +151,9 @@ def finish_turn(turn: Continuation, state: Conversation | None, result: "Advice"
     elif turn.plan and result.sources and result.sources[0].section=="The Best-Seller Progression":
         plan=turn.plan
         audition_state=turn.advance(state)
+        result.keep_playing=turn.intent=="explain" and carry==plan
+        if turn.preview:
+            audition_state=audition_state.model_copy(update={"revision":preview_id(turn,state)})
         result.conversation=state if turn.preview else audition_state
         if turn.focus:
             result.conversation=audition_state.model_copy(update={"focus":turn.focus})

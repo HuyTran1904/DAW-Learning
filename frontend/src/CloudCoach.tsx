@@ -40,7 +40,7 @@ export function Receipt({audit:a}:{audit:Audit}){
     unavailable:"Không mở được dữ liệu trên máy.",disabled:"Kết nối bị tắt.",
   };
   return <details className="inference">
-    <summary>{a.status==="applied"?"Gemini đã soạn hướng dẫn":a.status==="simulated"?"Mô phỏng":
+    <summary>{a.status==="applied"?"Gemini chọn cách luyện và câu tự kiểm":a.status==="simulated"?"Mô phỏng":
       "Ngoại tuyến · "+(reason[a.reason??""]||"Không xác minh được phản hồi.")}</summary>
     {a.status==="applied"&&<small>Ứng dụng đã đối chiếu trường sử dụng. Chưa có giáo viên thẩm định.</small>}
     <p>{a.received||a.requested} · {a.calls} lượt · {a.elapsed_ms} ms · {a.input_tokens} token vào · {a.output_tokens} ra · {a.thoughts} suy luận</p>

@@ -24081,5 +24081,37 @@
       "exception": "Nếu đuôi âm dài là chủ ý, có thể dựng lại phần chuyển thay vì cắt đúng giữa âm."
     },
     "evidence": "creative-option"
+  },
+  {
+    "publisher": "Image-Line",
+    "url": "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm",
+    "author": "Image-Line",
+    "version": null,
+    "published": null,
+    "retrieved_at": "2026-12-22T09:06:48.443567+00:00",
+    "checksum": "2b621b319ecfe510cebe94ae2f2ee4b432a3096b21ae80df9761378d5aa2d83b",
+    "language": "en",
+    "daw": "FL Studio",
+    "skill": "FL Studio",
+    "genres": [],
+    "rights": {
+      "basis": "original exercise and factual metadata only",
+      "store_original": false,
+      "index_note": true,
+      "quote_original": false,
+      "link": true,
+      "training": false,
+      "embed": false,
+      "redistribute_original": false
+    },
+    "status": "editorial",
+    "id": "fl-mute-channel",
+    "locator": "Mute",
+    "section": "Channel Rack · Mute",
+    "title": "Channel Rack & Step Sequencer",
+    "topics": "mute channel tắt tiếng kênh Channel Rack bật lại",
+    "note": "Trong Channel Rack, nhấp nút Mute ở đầu trái hàng kênh. Nhấp lại để bật tiếng. Lặp cùng Pattern và nghe xem chỉ kênh đó biến mất hay không.",
+    "review": "Codex · original exercise, shared Channel Rack snapshot, no expert review",
+    "revision": "08fd311f3c61744938614b2278da649fa43332edb195362f97d30a6e3c5c999c"
   }
 ]

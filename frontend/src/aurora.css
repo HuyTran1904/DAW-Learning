@@ -4540,6 +4540,18 @@ main .atelierCoachDesk .coachTitleInline h2 {
   color: #9e9ea8;
 }
 
+.atelierCoachMicroConsole .microRow:has(.growField) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+.atelierCoachMicroConsole .microRow:has(.growField) .microField {
+  min-width: 0;
+}
+.atelierCoachMicroConsole .microRow:has(.growField) .microField input {
+  flex: 1;
+  min-width: 0 !important;
+  width: 0 !important;
+}
 .microField.growField {
   flex: 1 1 180px;
 }

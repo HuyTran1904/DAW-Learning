@@ -114,6 +114,8 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         return
     if a.clips and not a.observations or g.restricted(q.question,q.daw):
         return
+    from coach.tasks13 import action, operations
+    tasks=operations(q.question)
     names=g.topics(q.question,q.daw)
     if not names:
         return
@@ -121,7 +123,7 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         if not enabled():
             # A single, explicit FL operation can go straight to its approved chapter.
             # Keep the richer composition, practice, multi-topic and audio flows intact.
-            if len(names)!=1 or a.observations or a.first_song or a.choices or q.previous and q.question=="ôn kiến thức":
+            if (not tasks and len(names)!=1) or a.observations or a.first_song or a.choices or q.previous and q.question=="ôn kiến thức":
                 return
             name=names[0]
             cues={
@@ -130,14 +132,14 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
                 "grid":r"dau (?:tung )?(?:not|note)|onset|vi tri not|moc vao",
                 "clone":r"clone|arrangements?|ban sao playlist",
             }
-            if name not in cues or not re.search(r"\b(?:"+cues[name]+r")\b",fold(q.question)):
+            if not tasks and (name not in cues or not re.search(r"\b(?:"+cues[name]+r")\b",fold(q.question))):
                 return
-            sid=g.ROUTES[name].sid
-            version,rows=kb.lookup((sid,),root)
-            if len(rows)!=1 or not g.safe_note(rows[0]):
+            ids=[g.ROUTES[n].sid for n in names[:4]]
+            version,rows=kb.lookup(tuple(ids),root)
+            if [r["id"] for r in rows]!=ids or not all(g.safe_note(r) for r in rows):
                 clear(a)
                 return
-            result=g.Result(version,"",names,[sid],[sid],rows,{})
+            result=g.Result(version,"",names,ids,ids,rows,{})
         elif agent12.on():
             revision=kb.digest([r.model_dump() for r in a.observations])[:20]
             state=agent12.resolve(q.question,root,graph=os.getenv("DAW_GRAPH12")=="1",
@@ -163,6 +165,12 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         guide=guides[0]
         if a.conversation and a.conversation.pending and {"vocal","low","hook"}<=set(result.intents):
             return
+        if "grid" in tasks:
+            from dataclasses import replace
+            guides=[replace(r,hypothesis="Mở Piano roll của đúng kênh nhạc cụ.",when="Khi cần viết nốt",
+                            exception="F7 đóng cửa sổ nếu đang mở.",check="Đối chiếu tên kênh trên cửa sổ rồi thử một phím ảo.")
+                    if r.sid=="fl-piano" else r for r in guides]
+            guide=guides[0]
         a.summary=guide.hypothesis
         if len(guides)>1:
             a.summary+=" "+" ".join(r.hypothesis for r in guides[1:])
@@ -176,7 +184,9 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             a.next_action="Trong Mixer, giữ kick cố định và giảm nhẹ bass trên bản sao."
         if guide.sid=="fl-peq2":
             a.next_action="Trên Insert của nhạc cụ, mở Fruity Parametric EQ 2 và hạ nhẹ một vùng."
-        a.verify=guide.check+" Nếu chưa rõ lợi ích, giữ bản cũ."
+        if tasks:
+            a.next_action=" ".join(action(n,words,r["note"]) for n,r in zip(tasks,result.rows))
+        a.verify=" ".join(r.check for r in guides)+" Nếu chưa rõ lợi ích, giữ bản cũ."
         a.topic=kb.reference(primary["id"],primary["section"])
         a.review_topic=a.practice=a.reflection=""
         a.scope="knowledge"

@@ -23,7 +23,13 @@ from coach.teaching11 import TeachingPlan
 from coach.agent12 import Step
 
 
+class ApplyPreview(Model):
+    revision: str = Field(pattern=r"^[a-f0-9]{20}$")
+    prompt: str = Field(min_length=1, max_length=500)
+
+
 class CoachQuestion(Model):
+    apply_preview: ApplyPreview | None = None
     cloud: Action | None = None
     conversation: Conversation | None = None
     question: str = Field(min_length=1, max_length=500)
@@ -135,6 +141,7 @@ class Advice(Model):
     lesson11: TeachingPlan | None = None
     inference: Inference | None = None
     preview_revision: str = ''
+    keep_playing: bool = False
     style_focus: int = 0
     style_solo: bool = False
     routing: str = "offline"

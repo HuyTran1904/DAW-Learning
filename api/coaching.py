@@ -255,6 +255,16 @@ def _coach(q: Question, a: bytes, b: bytes, start: float, duration: float|None,
         return clarify("Chưa rõ phần mềm cần thao tác.", "Bạn đang muốn làm bước này trong ứng dụng nào?")
     rules=interpret(raw,prior)
     turn=continue_turn(raw,q.previous,state,q.genre,q.daw)
+    if q.apply_preview:
+        from dataclasses import replace
+        from .turn36 import preview_id
+        pending=continue_turn(q.apply_preview.prompt,q.previous,state,q.genre,q.daw)
+        if (not old or words!="ap dung ban thu" or q.apply_preview.revision!=preview_id(pending,state)
+                or a or b or q.cloud):
+            stale=clarify("Bản thử không còn khớp với vòng này.", "Hãy nghe thử lại trước khi áp dụng.")
+            stale.conversation=state
+            return stale
+        turn=replace(pending,listen=False,preview=False,intent="change")
     used=False
     route="offline"
     # Reserve the normal lesson-planner call for conceptual questions.

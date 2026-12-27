@@ -140,6 +140,7 @@ export function MixCoach({
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
   const bInput = useRef<HTMLInputElement>(null);
+  const previewPrompt = useRef("");
   const pending = useRef<AbortController | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(blank);
   const [reviewKey, review] = useState<string>();
@@ -183,13 +184,14 @@ export function MixCoach({
     choose(undefined);
     confirm(false);
   }
-  function reset() {
+  function reset(keepPlayer = false) {
     review(undefined);
     pending.current?.abort();
     pending.current = null;
-    window.dispatchEvent(new Event("stopcoach"));
+    if (!keepPlayer) window.dispatchEvent(new Event("stopcoach"));
     wait(false);
     say("");
+    if (keepPlayer) return;
     setBlind(false);
     show(undefined);
   }
@@ -272,7 +274,8 @@ export function MixCoach({
       say("Hãy hoàn tất lượt tự kiểm clap hoặc mở hướng dẫn trước khi hỏi Coach.");
       return;
     }
-    reset();
+    const keepPlayer = !!answer?.conversation?.composition && !!answer.clips?.length && !picked && !b && !shortcut;
+    reset(keepPlayer);
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
     if (!card && !shortcut && !b && recall()) return;
     const prompt = card?.prompt ?? shortcut ?? question;
@@ -303,6 +306,8 @@ export function MixCoach({
     try {
       const body = JSON.stringify({
         question: card?.symbol ? "Nghe ví dụ A/B" : card ? "ôn kiến thức" : prompt,
+        apply_preview: shortcut === "Áp dụng bản thử" && answer?.preview_revision ?
+          {revision: answer.preview_revision, prompt: previewPrompt.current} : undefined,
         goal: prefs.goal || prefs.longTerm,
         level: prefs.level,
         daw: ear ? "" : daw,
@@ -374,6 +379,13 @@ export function MixCoach({
           show(result);
           say("");
           return;
+        }
+        if (keepPlayer && result.keep_playing && answer?.conversation?.revision === result.conversation?.revision) {
+          Object.assign(result, {clips: answer.clips, demo_seconds:answer.demo_seconds,
+            preview_revision:answer.preview_revision, style_focus:answer.style_focus, style_solo:answer.style_solo});
+        } else {
+          if (keepPlayer) window.dispatchEvent(new Event("stopcoach"));
+          previewPrompt.current = result.preview_revision ? prompt : "";
         }
         session.current = {
           previous: result.topic ?? "",
@@ -518,7 +530,7 @@ export function MixCoach({
               maxLength={500}
               value={question}
               onChange={(e) => {
-                reset();
+                reset(!!answer?.conversation?.composition && !!answer.clips?.length);
                 setSelection(undefined);
                 ask(e.target.value);
               }}
@@ -761,44 +773,10 @@ export function MixCoach({
           {!blind&&!!answer.conversation?.pending?.length&&<p>Còn lại · {answer.conversation.pending.map(t=>({
             vocal:"độ rõ lời hát",bass:"kick và bass",timing:"độ nhún",section:"chênh lệch giữa các đoạn"
           })[t]).join(" · ")} <button type="button" disabled={busy} onClick={()=>void submit(undefined,"Còn phần kia thì sao?")}>Tiếp tục ý sau</button></p>}
-          {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
-          {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
-            <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}
           {!blind && answer.lesson11 && <Teaching lesson={answer.lesson11}/>}
-          {!blind && !!answer.trace12?.length && <EvidenceDetails steps={answer.trace12}
-            sources={answer.sources} limit={answer.limitations?.[0]} check={answer.verify}/>}
-          {!answer.cloud && answer.inference && <details className="inference">
-            <summary>{{off:"AI tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
-            <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
-            <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
-            <code style={{overflowWrap:"anywhere"}}>{answer.inference.request_id} {answer.inference.digest}</code>
-          </details>}
-          {answer.retrieval && <small> · {answer.retrieval}</small>}
-          {answer.fallback && <p role="status">{answer.fallback}</p>}
           {prefs.goal && <p>Mục tiêu · {prefs.goal}</p>}
           {answer.lesson11 ? <details><summary>Hướng dẫn tại máy</summary>{answer.summary}</details> : <h3>{answer.summary}</h3>}
           {answer.first_song && <Link className="cta" to={"/learn/song"+(answer.song_style?"?style="+answer.song_style:"")}>Làm bài nhạc đầu tiên →</Link>}
-          {!ear && skill && answer.scope !== "missing" && (
-            <div className="tools">
-              {[
-                "Giải thích đơn giản hơn",
-                "Tại sao lại như vậy?",
-                "Ngày mai em nên học gì?",
-              ].map((x) => (
-                <button
-                  type="button"
-                  key={x}
-                  onClick={() => {
-                    reset();
-                    setSelection(undefined);
-                    ask(x);
-                  }}
-                >
-                  {x}
-                </button>
-              ))}
-            </div>
-          )}
           {answer.lesson11 ? null : comparison ? (
             <div
               className="coachComparison"
@@ -822,19 +800,6 @@ export function MixCoach({
             </div>
           ) : (
             <>
-              {answer.explanation && (
-                <div className="atelierEvidenceBox">
-                  <small className="evidenceEyebrow" aria-hidden="true">
-                    {answer.observations?.length?"BẰNG CHỨNG ĐO & GIỚI HẠN ÂM HỌC":"GIẢI THÍCH"}
-                  </small>
-                  <p>{answer.explanation}</p>
-                  {!!(answer.limitations ?? []).length && (
-                    <small className="evidenceLimitPreview" aria-hidden="true">
-                      Giới hạn: {answer.limitations![0]}
-                    </small>
-                  )}
-                </div>
-              )}
               {answer.scope !== "missing" && (
                 <div className="atelierActionHeader">
                   <small>
@@ -845,7 +810,7 @@ export function MixCoach({
               <div className="atelierKeycapActionRow">
                 {!blind && answer.scope !== "missing" && daw === "FL Studio" && (
                   <span className="flKeycapsCol" aria-hidden="true">
-                    {/playlist|pattern|clip/i.test(answer.next_action) && (
+                    {/\bF4\b/i.test(answer.next_action) ? <kbd>F4</kbd> : /playlist|pattern|clip/i.test(answer.next_action) && (
                       <kbd>F5</kbd>
                     )}
                     {/channel rack|step/i.test(answer.next_action) && (
@@ -870,6 +835,19 @@ export function MixCoach({
                       : answer.next_action}
                 </p>
               </div>
+              {answer.explanation && (
+                <div className="atelierEvidenceBox">
+                  <small className="evidenceEyebrow" aria-hidden="true">
+                    {answer.observations?.length?"BẰNG CHỨNG ĐO & GIỚI HẠN ÂM HỌC":"GIẢI THÍCH"}
+                  </small>
+                  <p>{answer.explanation}</p>
+                  {!!(answer.limitations ?? []).length && (
+                    <small className="evidenceLimitPreview" aria-hidden="true">
+                      Giới hạn: {answer.limitations![0]}
+                    </small>
+                  )}
+                </div>
+              )}
             </>
           )}
           {(answer.listen_window ?? []).length > 0 && (
@@ -882,6 +860,10 @@ export function MixCoach({
           {answer.conversation?.subject === "compose" && answer.conversation.composition && (
             <div className="tools">
               <strong>{answer.conversation.composition.key}{answer.conversation.composition.mode==="major"?" trưởng":"m"} · {answer.conversation.composition.tempo} BPM · {answer.conversation.composition.bars} ô</strong>
+              {!!answer.preview_revision && !blind && <>
+                <button disabled={busy} type="button" onClick={()=>void submit(undefined,"Áp dụng bản thử")}>Áp dụng bản thử</button>
+                <button disabled={busy} type="button" onClick={()=>void submit(undefined,"Giữ bản hiện tại")}>Bỏ bản thử</button>
+              </>}
               {!answer.preview_revision && <button type="button" onClick={() => {
                 setPrefs(p=>({...p,loop:answer.conversation?.composition ?? undefined}));
                 say("Đã thêm vòng vào bản nháp. Bấm Lưu mục tiêu và bài ôn trong Ghi nhớ trên máy để giữ cho buổi sau.");
@@ -1017,6 +999,41 @@ export function MixCoach({
               <p>{answer.verify}</p>
             </>
           )}
+          {!ear && skill && answer.scope !== "missing" && (
+            <div className="tools">
+              {[
+                "Giải thích đơn giản hơn",
+                "Tại sao lại như vậy?",
+                "Ngày mai em nên học gì?",
+              ].map((x) => (
+                <button
+                  type="button"
+                  key={x}
+                  onClick={() => {
+                    reset();
+                    setSelection(undefined);
+                    ask(x);
+                  }}
+                >
+                  {x}
+                </button>
+              ))}
+            </div>
+          )}
+          {!blind && answer.cloud && <Receipt audit={answer.cloud}/>}
+          {!blind && answer.cloud?.status==="fallback" && !version && ["busy","timeout","network","http_429","http_503"].includes(answer.cloud.reason??"") &&
+            <button type="button" disabled={busy} onClick={()=>void submit()}>Thử lại · có thể tính phí</button>}
+          {!blind && !!answer.trace12?.length && <EvidenceDetails steps={answer.trace12}
+            sources={answer.sources} limit={answer.limitations?.[0]} check={answer.verify}/>}
+          {!answer.cloud && answer.inference && <details className="inference">
+            <summary>{{off:"Ollama tắt",rules:"Đã dùng quy tắc",ask:"Cần hỏi lại",applied:"AI đã hỗ trợ",fallback:"Đã quay về ngoại tuyến"}[answer.inference.status ?? 'off']}</summary>
+            <small>{answer.inference.calls} lần suy luận · {answer.inference.elapsed_ms} ms · {answer.inference.input_tokens} token vào · {answer.inference.output_tokens} token ra</small>
+            <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
+            <code style={{overflowWrap:"anywhere"}}>{answer.inference.request_id} {answer.inference.digest}</code>
+          </details>}
+          {!answer.cloud && !cloud && <small>Gemini tắt · </small>}
+          {answer.retrieval && <small>Tra cứu trên máy · {answer.retrieval === "Agent 12" ? "kiểm tra và tìm bổ sung" : answer.retrieval === "Graph 12" ? "liên kết bài học" : answer.retrieval}</small>}
+          {answer.fallback && <p role="status">{answer.fallback}</p>}
           {answer.reflection && <b>{answer.reflection}</b>}
           {!blind && answer.practice && (
             <details>

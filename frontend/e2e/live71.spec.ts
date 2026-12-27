@@ -17,7 +17,7 @@ if(process.env.DAW_LIVE==="1") test("PC local lesson, contribution vs offline @p
   }
   const off=await send();
   expect(off.inference).toMatchObject({status:"off",calls:0});
-  await expect(ui.locator(".inference")).toContainText("AI tắt");
+  await expect(ui.locator(".inference")).toContainText("Ollama tắt");
   await ui.getByLabel("Dùng Ollama trên máy").check();
   await ui.getByRole("combobox",{name:"Mô hình",exact:true}).selectOption(model);
   await expect(ui.getByRole("combobox",{name:"Thiết bị",exact:true})).toHaveValue("cpu");

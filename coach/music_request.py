@@ -134,6 +134,17 @@ def clause_intent(text: str) -> str:
     tokens=text.split()
     if not tokens:
         return "other"
+    # A relation to a proposed value can follow the value itself. A polite
+    # request ("giúp ... được không") still has an imperative head.
+    if re.search(r"\b(?:phan van|can nhac|hoi y|xin (?:loi khuyen|y kien)|muon (?:biet|hieu)|"
+                 r"chi hoi|co nghi|lo rang|lo la|so (?:la|rang|tang|giam|doi|chuyen|ha|nhanh|cham)|ngai|chua quyet|khong chac|"
+                 r"co nen|lieu|gia su|gia nhu|neu|khuyen|nhan rang|bao rang|"
+                 r"theo (?:ban|anh|chi|em)|(?:se|nghe|thi) (?:nhu )?the nao|"
+                 r"co (?:bi )?(?:hop|on|nen|qua|nhanh|cham|gap|dai|ngan|kho|du|mat|cao|thap|sang|toi)|"
+                 r"(?:bpm|bars?|o|truong|thu|minor|major) (?:co|se|thi|lieu|nghe|.+ qua\b)|"
+                 r"(?:hoi|noi|bao|nghi) (?:em |minh |toi )?(?:co |nen |tang|ha|doi|giam|chuyen)|"
+                 r"tai sao|vi sao|giai thich|phan tich|nen (?:doi|chuyen|tang|giam|ha))\b", text):
+        return "consult"
     verbs={"doi","tang","giam","ha","nang","chuyen","sua","phat","nghe","bat","play","them","bot","tru","cong","luu","use"}
     edit=next((i for i,t in enumerate(tokens) if t in verbs),None)
     if edit is None:
@@ -179,7 +190,13 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
                 re.search(r"\b(?:bao|noi|dan|khuyen) (?:dung|khong|nen)\b",fold(raw))):
         # Quoted or reported instructions are evidence for discussion only.
         return MusicRequest(action="explain",daw=daw,preserve=tuple(prior or {}))
-    if old and clause_intent(normalize(raw).strip(" .!?"))=="consult":
+    speech=normalize(raw).strip(" .!?")
+    # Limit the guard to discussions of a musical edit. Other questions
+    # (including FL help) should still reach the corresponding lesson.
+    discusses=bool(re.search(r"\b(?:bpm|tempo|toc do|so o|doi|chuyen|tang|giam|vong|hop am|nghe|phat|\d+ (?:bars?|o)|truong|thu)\b",speech))
+    if old and discusses and (clause_intent(speech)=="consult" or
+            (raw.rstrip().endswith("?") and re.search(r"\b(?:khong|nhi|sao|chu|a)$",speech)
+             and not re.search(r"\b(?:giup|ho|dum|gium|duoc|vui long|lam on)\b",speech))):
         suggested,_=quantity(normalize(raw),"tempo",None)
         return MusicRequest(action="explain",daw=daw,tempo=suggested,preserve=tuple(prior or {}))
     raw,refused=scoped(raw)
@@ -279,6 +296,9 @@ def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=N
     if old and (re.search(r"\b(?:phat lai|play lai|nghe lai|cho nghe|replay)\b",text)
                 or preview and re.search(r"\b(?:try|nghe|phat)\b",text)):
         action="listen"
+    if old and action=="listen" and re.search(r"\b(?:(?:phat|nghe) (?:try|thu|tam)|(?:try|thu) (?:phat|nghe))\b",text):
+        preview |= any(fields.get(k) and fields[k]!=prior.get(k) for k in explicit) and not re.search(
+            r"\b(?:roi|va|sau do) (?:cho )?(?:phat|nghe)\b",text)
     return MusicRequest(action=action,preview=preview,daw=daw,**fields,explicit=explicit,missing=tuple(missing),
                         preserve=absent if old else (),inferred=() if old else absent,
                         skill="arrangement" if action=="project" else "harmony",

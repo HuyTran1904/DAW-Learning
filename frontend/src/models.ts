@@ -8,6 +8,7 @@ export type Advice = {
   lesson11?: TeachingPlan | null;
   inference?: Inference | null;
   preview_revision?: string;
+  keep_playing?: boolean;
   style_focus?: number;
   style_solo?: boolean;
   routing?: string;
@@ -65,6 +66,10 @@ export type Answer = {
   topic: string;
   index: number;
   choice: string;
+};
+export type ApplyPreview = {
+  revision: string;
+  prompt: string;
 };
 export type ArrangementMap = {
   bpm: number;
@@ -201,6 +206,7 @@ export type CoachClip = {
   pitches?: Array<Array<number>> | null;
 };
 export type CoachQuestion = {
+  apply_preview?: ApplyPreview | null;
   cloud?: Action | null;
   conversation?: Conversation | null;
   question: string;

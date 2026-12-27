@@ -1,0 +1,64 @@
+"""FL actions with positive evidence; a window name alone is not an instruction."""
+import re
+from .intent import fold
+
+DENIAL = re.compile(r"\b(?:khong|chua|khoan|tranh|dung (?:dung|doi|chinh)) "
+                    r"(?:(?:muon|can|dung|dung den|chinh|doi|thu|them|hoi|su dung|lam|ban ve) )*"
+                    r"(side ?chain|ducking|swing|eq|velocity|quantize|gain|nen|tempo|voicing)\b")
+PROHIBITED = {"sidechain":"duck","ducking":"duck","swing":"swing","velocity":"force",
+              "quantize":"quant","eq":"eq","gain":"gain","nen":"comp","voicing":"voices"}
+
+
+def blocked(text: str) -> tuple[str,set[str]]:
+    keys={PROHIBITED.get(m[1].replace(" ",""),m[1]) for m in DENIAL.finditer(text)}
+    return DENIAL.sub(" ",text),keys
+
+
+def operations(text: str) -> tuple[str,...]:
+    text,denied=blocked(fold(re.sub(r"\bthử\b","try",text,flags=re.I)).replace("-"," "))
+    def has(pattern: str) -> bool:
+        return bool(re.search(r"\b(?:"+pattern+r")\b",text))
+    names=[]
+    if has("not|notes?|piano roll") and has("rut ngan|ngan lai|do dai not|keo dai|cat ngan|note length|duoi not") and not has("quantizer|quantize|gate"):
+        names.append("length")
+    if has("pattern") and has("tao|them|tao moi|mau trong|pattern (?:moi|trong)|empty|f4") and not has("playlist|clip|copy|clone|nhan doi|ghi|thu am"):
+        names.append("empty")
+    if has("limiter|gioi han dinh") and has("peak|dinh|tran|ceil|master|limit") and not has("side ?chain|duck|comp"):
+        names.append("limit")
+    if has("velocity|luc danh|luc go|luc nhan") and has("hi ?hats?|not|notes?|chinh|doi|dan|tang|giam") and not has("fpc|pad|scale levels"):
+        names.append("force")
+    if has("mo|vao|hien|bat|goi") and has("piano roll") and not has("dau not|luoi|onset|vi tri|timing|not mo|ghost|quantize") and not names:
+        names.append("grid")
+    if has("mute|tat tieng|tat tam") and has("kenh|channel") and not has("insert|mixer|clip|playlist"):
+        names.append("mute")
+    if has("midi") and has("khong keu|im|khong co tieng|khong (?:phat|ra|nghe|len)(?: duoc)? (?:am thanh|tieng)") and not has("file|tep|midi out"):
+        names.append("input")
+    if has("thu (?:am |lai )?(?:giong|hat|vocal|mic|micro|loi)|ghi am|record") and has("giong|hat|vocal|mic|micro") and not has("ban thu|edison|midi|sau khi thu"):
+        names.append("recording")
+    if has("reverb|reeverb|vang|pre ?delay") and has("vocal|giong|loi hat|r&b") and not has("l.cut|sep|width|thap|am tram"):
+        names.append("space")
+    if has("lufs") and has("la gi|giai thich|nghia|hieu|khai niem") and not has("fabfilter|pro l|true peak"):
+        names.append("lufs")
+    if has("eq|eq2|equalizer") and has("choi|gat|harsh|hi ?hats?|sang qua"):
+        names.append("eq")
+        if has("compressor|compression|may nen"):
+            names.append("comp")
+    if "duck" in denied and has("kick|cu da") and has("bass|808|sub"):
+        names.append("low")
+    return tuple(name for name in names if name not in denied)
+
+
+def action(name: str, words: str, note: str) -> str:
+    if name=="length":
+        direction="phải" if "keo dai" in words else "trái" if "ngan" in words else "vị trí mong muốn"
+        return f"Trong Piano roll, chọn Draw rồi kéo mép phải của nốt sang {direction}. Giữ nguyên đầu nốt và kiểm tra Snap."
+    if name=="force":
+        order="cao dần" if "tang" in words or "manh dan" in words else "thấp dần" if "giam" in words or "nhe dan" in words else "cao hơn ở nhát cần nhấn"
+        return f"Trong Channel Rack, mở Graph Editor → Velocity. Kéo các cột lực {order} theo thứ tự nốt. Trong Piano roll, dùng hàng Velocity dưới lưới."
+    return {
+        "empty":"Chọn Patterns → Find next empty (F4). Đặt tên cho Pattern trống vừa chọn rồi viết nhịp trong Channel Rack.",
+        "limit":"Trên Master, mở Fruity Limiter → LIMIT. Kiểm tra CEIL rồi hạ trần từng ít một trên bản sao.",
+        "grid":"Trong Channel Rack, chọn kênh nhạc cụ rồi nhấn F7 để mở Piano roll.",
+        "eq":"Mở Fruity Parametric EQ 2 trên Insert của nhạc cụ. Thử hạ nhẹ một vùng gây chói rồi bật tắt EQ ở cùng mức nghe.",
+        "low":"Giữ nguyên mức kick, hạ nhẹ bass trong Mixer trên bản sao.",
+    }.get(name,note)

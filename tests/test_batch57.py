@@ -59,7 +59,7 @@ def test_real_catalog_rejects_export(tmp_path: Path,monkeypatch: pytest.MonkeyPa
     folder=tmp_path/"review"
     manifest=corpus53.build(folder,tmp_path/"kb")
     report=train5.audit(folder)
-    assert len(report["decisions"])==report["rows"]==510
+    assert len(report["decisions"])==report["rows"]==511  # includes the new Channel Rack Mute note
     assert report["eligible"]==0 and not report["split_ready"]
     assert report["issues"]["no_teacher"]==manifest["pending"]
     assert not report["issues"].get("invalid_schema")

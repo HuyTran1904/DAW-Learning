@@ -29,6 +29,34 @@ class Route:
 
 
 ROUTES = {
+    "length": Route("fl-edit","F04.04","Khi cần thêm khoảng nghỉ giữa hai nốt",
+        "Đổi độ dài bằng mép cuối để giữ vị trí đầu nốt.","Tiếng có đuôi ngân dài vẫn có thể lấn nốt sau.",
+        "Lặp hai nốt trước và sau khi kéo. Đầu nốt có còn đúng vạch và khoảng nghỉ đã nghe rõ chưa?"),
+    "empty": Route("fl-pattern","Z02.01","Khi muốn viết nhịp mới",
+        "Dùng một Pattern trống để giữ nguyên mẫu cũ.","Số Pattern trống tiếp theo tùy dự án.",
+        "Thêm một bước rồi chuyển về Pattern cũ. Mẫu cũ có còn nguyên không?"),
+    "limit": Route("fl-limiter","I07.02","Khi cần chặn đỉnh trên đường tổng",
+        "Trang LIMIT đặt trần mức tín hiệu.","Trần này chưa bảo đảm mức true peak của tệp xuất.",
+        "Cân mức nghe rồi bật tắt hiệu ứng. Quan sát đỉnh và nghe xem đầu trống còn rõ không."),
+    "force": Route("fl-velocity","I02.10","Khi nhạc cụ đáp ứng lực đánh",
+        "Velocity thay đổi lực của từng nốt, giữ nguyên thời điểm đánh.","Có tiếng đổi màu hoặc không phản ứng với velocity.",
+        "Lặp một ô, so từng nhát với mẫu lực đều. Cường độ có đi đúng hướng mà nhịp vẫn như cũ không?"),
+    "mute": Route("fl-mute-channel","Z02.01","Khi nghe các kênh riêng trong Channel Rack",
+        "Mute tạm tắt tiếng một kênh mà vẫn giữ nốt.","Đuôi hiệu ứng trên đường gửi có thể còn ngân.",
+        "Bật lại nút đó. Kênh có phát lại ở cùng nhịp không?"),
+    "input": Route("fl-midi","Z02.01","Khi kết nối bàn phím ngoài",
+        "Kiểm tín hiệu MIDI đến trước khi chỉnh âm thanh.","Đèn báo MIDI chưa chứng minh đường ra loa hoạt động.",
+        "Thử phím ảo trên cùng nhạc cụ. Nếu cả hai im, kiểm tra Mixer và ngõ ra âm thanh."),
+    "recording": Route("fl-record-track","P04.06","Khi cần thu micro vào Playlist",
+        "Thu giọng vào một Audio track riêng.","Thiết bị và phiên bản FL quyết định đầu vào khả dụng.",
+        "Thu thử một câu, dừng ghi và nghe lại đúng track. Kiểm đỉnh và tiếng nền trước khi thu cả bài."),
+    "space": Route("fl-room-delay","P04.06","Khi muốn lời R&B rõ mà vẫn có không gian",
+        "Tách lúc vang bắt đầu khỏi đầu chữ bằng pre-delay.","Quá dài có thể nghe thành tiếng nhắc lại.",
+        "Bật tắt vang ở cùng mức nghe trong bản phối. Phụ âm đầu còn rõ và đuôi có lấn chữ sau không?"),
+    "lufs": Route("itu-1770","A07.01","Khi so độ lớn của hai bản",
+        "LUFS là đơn vị đo độ lớn có trọng số. Integrated tổng hợp trên khoảng phát.",
+        "Độ lớn không quyết định chất lượng âm nhạc.",
+        "Đặt lại đồng hồ, đo cùng đoạn trên A và B rồi cân mức trước khi nghe lại."),
     "low": Route("trap-potila","P03.04","Khi kick và bass cùng vào",
         "Đầu kick có thể bị bass che.", "Nếu tắt bass mà kick vẫn mờ, hãy kiểm chính tiếng kick.",
         "Tắt rồi bật bass cùng một ô, giữ mức kick. Đầu kick có rõ hơn khi bớt bass không?"),
@@ -257,6 +285,11 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
     if restricted(question,daw):
         return ()
     text=fold(question).replace("-"," ")
+    from .tasks13 import operations, blocked
+    tasks=operations(question)
+    if tasks:
+        return tasks
+    text=blocked(text)[0]
     # An object may be stated before the qualifier in another clause.
     groove=bool(re.search(r"\b(groove|swing|shuffle|nhun)\b",text))
     harmony=bool(re.search(r"\b(hop am|voicing|dan be)\b",text))

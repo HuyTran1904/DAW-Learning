@@ -2,12 +2,18 @@ import { expect, test } from "vitest";
 import { drum, kits, padNames } from "./drums10";
 import { inspectPcm } from "./pcm10";
 
-test.each([44100, 48000])("drum bank at %i Hz", (rate) => {
-  expect(Object.keys(kits)).toHaveLength(12);
-  for (const [name, kit] of Object.entries(kits)) {
+for (const rate of [44100, 48000]) {
+  test("drum bank at " + rate + " Hz", () => {
+    expect(Object.keys(kits)).toHaveLength(12);
+  });
+  // Pads 7–12 use no kit selectors. Synthesize their PCM once per rate,
+  // still check all 12 signatures for every bank.
+  const shared = new Map<number, Float32Array>();
+  test.each(Object.entries(kits))("drums " + rate + " Hz %s", (name, kit) => {
     const signatures = new Set<string>();
     for (let i = 0; i < 12; i++) {
-      const pcm = drum(i, rate, kit);
+      const pcm = shared.get(i) ?? drum(i, rate, kit);
+      if (i >= 6) shared.set(i, pcm);
       const { rms, peak, dc } = inspectPcm(pcm);
       const label = name + "/" + padNames[i];
       expect(peak, label).toBeLessThan(0.99);
@@ -17,8 +23,8 @@ test.each([44100, 48000])("drum bank at %i Hz", (rate) => {
       signatures.add([rms.toFixed(5), peak.toFixed(4), pcm.length].join("-"));
     }
     expect(signatures.size, name).toBe(12);
-  }
-});
+  });
+}
 test("Repeatable timing and controllable velocity", () => {
   for (let i = 0; i < 12; i++) {
     const hard = drum(i, 48000, kits.Pop, 1);
