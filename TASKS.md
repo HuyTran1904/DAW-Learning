@@ -1743,3 +1743,7 @@ pytest course134 133 đạt 18.26s, map135 MiniLM test_course13 6 đạt 10.16s,
 ## 27/12/2026 · 12.3 · từ 57c3eaf · kiểm phản chứng
 
 PASS phản chứng đổi nguồn và đổi tác vụ, chặn nguồn sai, không lộ câu hỏi trong trace, kiểm đầu ra, công cụ chậm và hủy. tools/check13.ps1 stage 11 (3a4c70e7) 60 review, Python 213 qua 1 trượt. Tái hiện PEAK trong WAV FLOAT đổi byte 60 sau 1.03s. Chỉ chuẩn hóa timestamp, kiểm PCM bit-exact. Chạy lại Python theo danh sách status.jsonl agent132 215 qua 29.36s. eval12, lint/typecheck/build, Vitest và 6 Edge qua (43s), tools.live13 --dry-run 3/3 mô phỏng xem ảnh G3. Tác vụ đọc đã chạy có thể hoàn tất nền sau hủy, chặn kết quả muộn, giới hạn hai luồng. Chưa có bằng chứng lợi ích so graph đơn. Giữ cờ tắt. Bốn prompt riêng ngoài Git. Tiếp 12.4 khóa ứng viên và chấm, không gọi trả phí.
+
+## 27/12/2026 · 12.4 · khóa ứng viên trên 5810848
+
+Thêm yêu cầu “đo hai đỉnh phổ” hoặc “đo đỉnh phổ chi tiết” dùng cửa sổ Hann giới hạn 1–8 s, bước 1/T Hz, ngưỡng và giới hạn hiển thị. Giữ Welch mặc định. PASS freeze13 64 ca Python 14.68s, kiểm cặp 406/417 Hz, một đỉnh, vùng quá ngắn, im lặng và fingerprint cũ. SHA của commit này là mốc trước mở chấm 240 câu. Không sửa tập đã chốt. Bốn prompt cá nhân chưa stage.

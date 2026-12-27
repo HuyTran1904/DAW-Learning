@@ -267,6 +267,24 @@ def measure(q: Question, a: bytes, b: bytes, start: float, duration: float | Non
         result.observations.append(Observation(id="A.peak",metric="Đỉnh mẫu",value=0.,unit="FS",start=start,end=end))
         return result
     if any(term in fold(q.question) for term in ("dinh pho","pho welch","spectral peak","tan so manh nhat")):
+        if any(cue in fold(q.question) for cue in ("hai dinh","2 dinh","chi tiet")):
+            from coach.audio import tonal_peaks
+            count=2 if "hai dinh" in fold(q.question) or "2 dinh" in fold(q.question) else 1
+            detail=Advice(scope="spectrum",lesson_id="spectrum",summary="Cực đại phổ trên vùng chọn ổn định.",
+                limitations=[f"Cửa sổ Hann, bước {1/length:.3g} Hz. Chỉ xét đỉnh cách nhau ít nhất ba ô phổ và không thấp hơn 20 dB so với cực đại. Một nguồn có thể có nhiều họa âm."],
+                next_action="Lặp cùng đoạn và so vị trí các đỉnh trên EQ của Insert.",
+                verify="Đổi độ dài vùng đo rồi kiểm xem các đỉnh có còn ở cùng tần số không.")
+            for label,x in zip("AB",reports):
+                try:
+                    peaks=tonal_peaks(x,count)
+                except ValueError as exc:
+                    return clarify(str(exc),"Chọn đoạn ngắn giữ nguyên âm.")
+                if len(peaks)<count:
+                    return clarify("Chưa tách được đủ đỉnh phổ trên đoạn này.","Chọn đoạn ổn định dài hơn rồi thử lại.")
+                for i,hz in enumerate(peaks,1):
+                    detail.observations.append(Observation(algorithm="hann-13",id=f"{label}.peakHz{i}",metric=f"{label} · Đỉnh phổ {i}",
+                        value=hz,unit="Hz",start=start,end=end))
+            return detail
         result=Advice(scope="welch",lesson_id="spectrum",summary="Đỉnh phổ Welch của đoạn đang chọn.",
             limitations=["Đỉnh có thể là họa âm. Chưa xác định được cao độ cơ bản, nguồn âm hay mức EQ cần chỉnh."],
             next_action="Trong Mixer, solo từng Insert ở mức nhỏ và đối chiếu cùng đoạn trong Fruity Parametric EQ 2.",

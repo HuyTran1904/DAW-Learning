@@ -199,3 +199,17 @@ def _measure(samples: np.ndarray, rate: int, subtype: str, container: str) -> Re
         bands[band] = float(100 * power[bins].sum() / total) if total and bins.any() else None
     return Report(samples, rate, subtype, rms, peak, hits, lufs, frequencies, power, bands, container,
                   (frame, channel) if peak else None)
+
+
+def tonal_peaks(report: Report, count: int=2) -> list[float]:
+    """Dominant local maxima over one stationary selection, independent of Welch."""
+    from scipy.signal import find_peaks
+    n=len(report.samples)
+    if not 1<=count<=2 or n<report.rate or n>min(report.rate*8,2_000_000):
+        raise ValueError("Chọn đoạn ổn định dài từ 1 đến 8 giây.")
+    taper=np.hanning(n)
+    power=np.zeros(n//2+1)
+    for x in report.samples.T:
+        power+=np.abs(np.fft.rfft(x*taper))**2
+    peaks,_=find_peaks(power,height=power.max()*.01,distance=3)
+    return [float(i*report.rate/n) for i in sorted(peaks,key=lambda k:-power[k])[:count]]
