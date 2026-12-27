@@ -1779,3 +1779,7 @@ Bộ Python ddb7c28b đang chạy báo lỗi natural_requests35 và paraphrases3
 ## 27/12/2026 · 13.0 · gói Windows ứng dụng 89114fb
 
 PASS kit13a SHA trong windows.json, 922 mục, đủ 350 bài. Cài riêng, 72/72 pytest gồm restore 19.59s. boot13a và boot13b HTTP 200 qua start-v2.cmd --test, provider offline. Thiếu Tcl/Tk phụ trợ, giữ chế độ console. PASS pkg13verify 35 ca 10.87s. Xuất phiếu trống .local-grading/v13/panel-89114fb, NOT RUN đánh giá chuyên gia. Chạy lại tools.eval13 ev13locked giữ 79/1 hoặc 50/40/40/30. Sổ 13 --report vẫn 0 lượt, 0 USD. ddb7c28b lint/type/build qua, Vitest 257/257, danh sách 952 Edge 111 tệp, đang chạy Edge 1 worker. Python đầu 3944 đạt 6 trượt. Đang chạy Python lại full13b. Tiếp tools.verify_pc13 và ma trận cờ, dry-run 13, cập nhật kết quả. Bốn prompt riêng không stage.
+
+## 27/12/2026 · 13.0 · từ 7fe515c · lỗi Edge 783
+
+PASS full13b 3956/3956 Python 607.48s trước sửa Ghost. Edge đã qua 350 bài liên kết, thấy 1 ca trượt tại fl-main35. Tái hiện 4/4 cờ ở ghostRed, sửa yêu cầu hiện nốt kênh khác, ghostGreen 145 qua 23.65s. Edge ddb7c28b đang chạy, thay đổi Python sau ca 799, frontend nguyên hash. Cần chạy lại luồng liên quan, toàn bộ Python, gói mới và 3 ca dry. Phiếu chuyên gia và live thật chưa có. Bốn prompt ngoài Git.

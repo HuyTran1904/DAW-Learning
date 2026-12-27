@@ -66,3 +66,18 @@ def test_rack_is_not_a_mute_request(root:Path) -> None:
     for query in ("Trong Channel Rack, chỉnh độ nhấn từng ô", "Thay đổi độ mạnh trong Channel Rack"):
         assert not any(hit["id"]=="fl-mute-channel" for hit in kb.search(query,root)[1])
     assert kb.search("Mute channel trong Channel Rack",root)[1][0]["id"]=="fl-mute-channel"
+
+
+@pytest.mark.parametrize("flags",["00","10","01","11"])
+def test_ghost_notes_are_not_a_window_request(root:Path,monkeypatch,flags:str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    for text,key,cue in [
+        ("Làm sao hiện nốt kênh khác trong Piano roll?","fl-ghost","Alt+V"),
+        ("Cách xem nốt của kênh kia trong Piano roll?","fl-ghost","Alt+V"),
+        ("Hien ghost channels o Piano roll","fl-ghost","Alt+V"),
+        ("Mở Piano roll để viết nốt","fl-piano","F7"),
+    ]:
+        answer=coach(Question(question=text,guided=True,daw="FL Studio"),root=root)
+        assert answer.sources[0].id.startswith(key+":")
+        assert cue in answer.next_action and answer.verify

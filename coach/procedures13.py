@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from . import knowledge as kb
 from .intent import fold
+from .tasks13 import GHOST
 
 # Short FL terminology pairs. Require the device as well as the parameter
 # where the same operation exists in several different editors.
@@ -66,7 +67,7 @@ NAMES={
     "performance":"performance mode|kich.*clip","sync":"master sync|dong bo.*(?:may trong|hop nhip|thiet bi ngoai)",
     "typing":"typing keyboard|phim chu","midi-export":"xuat .*midi|export as midi|dinh dang not",
     "sampler":"(?:duoi|chieu dai).*sample|sample.*(?:dinh|chieu dai|do dai)",
-    "ghost":"ghost notes?|not mo","slide":"not truot|slide note","transpose":"dich cao do|transpose",
+    "ghost":GHOST,"slide":"not truot|slide note","transpose":"dich cao do|transpose",
     "glue":"noi hai not|glue","rack-group":"gom kenh|nhom kenh","loop-steps":"so buoc lap",
     "swing-trim":"(?:cat duoi|truncate).*swing","swing-mix":"huong.*swing|swing tung kenh",
     "slip":"slip|dich noi dung","consolidate":"consolidate|ket xuat gop",
