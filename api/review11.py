@@ -48,6 +48,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     except ERRORS:
         report.trace12=[]
         report.sources12=[]
+        report.practice13=None
         return
     audit,lesson=await generate(request.app.state.library11,action,context,response=t.Selection if modern else LessonChoice,
         instruction=t.CONTRACT if modern else CONTRACT,validate=validate,
@@ -68,6 +69,7 @@ async def explain(request: Request, report: "Report75 | ReviewResult", context: 
     except ERRORS:
         report.trace12=[]
         report.sources12=[]
+        report.practice13=None
         audit.status,audit.reason,audit.applied="fallback","revoked",[]
         return
     if isinstance(lesson,(LessonChoice,t.Selection)) and plan:
@@ -96,6 +98,11 @@ async def study(request: Request, report: "Report75", selected: str, why: bool, 
             else:
                 result=await run_in_threadpool(graph.search,query,kb.DEFAULT)
             if result.rows:
+                from coach import course13
+                try:
+                    report.practice13=await run_in_threadpool(course13.practice,kb.DEFAULT,uid=graph.ROUTES[result.intents[0]].lesson)
+                except course13.ERR:
+                    report.practice13=None
                 report.sources12=[source(r) for r in result.rows]
                 report.index_version=result.generation
                 report.graph_generation=result.graph

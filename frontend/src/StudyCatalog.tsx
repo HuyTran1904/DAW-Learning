@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState, useEffect } from "react";
 import {Duration} from "./StudyHome";
 import {useSearchParams} from "react-router-dom";
 import { Link } from "react-router-dom";
@@ -6,7 +6,7 @@ import { searchText, symptoms } from "./studyReview";
 import { root, modes, phases, scales } from "./studyLabels";
 import { styleBriefs, gear } from "./styleBriefs";
 import { StudyProgress } from "./StudyPortfolio";
-import type { RecordEntry, UnitCard } from "./models";
+import type { Practice, RecordEntry, UnitCard } from "./models";
 import { WaveFormat } from "./StudyMedia";
 const diagnoses = [
   [
@@ -66,6 +66,23 @@ export function Index({
       }
     }catch{/* storage is optional */}
   },[]);
+  const [section,scope]=useState("");
+  const [links,suggest]=useState<Practice[]>([]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    const timer=setTimeout(async()=>{
+      if(q.trim().length<4) return;
+      try{
+        const res=await fetch("/api/v1/self/practice",{method:"POST",signal:controller.signal,
+          headers:{"content-type":"application/json","x-classroom":"1"},
+          body:JSON.stringify({question:q,module:section})});
+        if(!res.ok)return;
+        const found:Practice[]=await res.json();
+        if(!controller.signal.aborted)suggest(found);
+      }catch{ /* The text filter stays available offline. */ }
+    },320);
+    return ()=>{clearTimeout(timer);controller.abort();};
+  },[q,section]);
   const recent = rows.at(-1);
   const time=Number(params.get("minutes"))||180;
   const kit=params.get("gear")??"",style=params.get("genre")??"";
@@ -119,7 +136,7 @@ export function Index({
       <div className="snav">
         <label>
           Tìm theo mục tiêu
-          <input value={q} onChange={(e) => update("search",e.target.value)} />
+          <input value={q} onChange={(e) => {suggest([]);update("search",e.target.value)}} />
         </label>
         <label>
           Thể loại
@@ -151,6 +168,13 @@ export function Index({
           </select>
         </label>
       </div>
+      {q.length>=4 && (!!links.length || !!section) && <section aria-label="Gợi ý theo tình huống">
+        <label>Giới hạn gợi ý trong học phần <select value={section} onChange={e=>{suggest([]);scope(e.target.value)}}>
+          <option value="">Toàn bộ giáo trình</option>
+          {units.filter(u=>u.id.endsWith(".01")).map(u=><option key={u.id} value={u.id.slice(0,3)}>{u.module}</option>)}
+        </select></label>
+        {links.map(l=><p key={l.id}><Link to={root+"/"+l.id}>{l.goal}</Link> · {l.check}</p>)}
+      </section>}
       <StudyProgress rows={rows} />
       {rows.length > 0 && (
         <details>
@@ -181,7 +205,7 @@ export function Index({
           bạn hoặc nguồn được phép.
         </p>
       )}
-      {!filtered.length && <p>Không có bài khớp. Thử bỏ một điều kiện lọc.</p>}
+      {!filtered.length && !links.length && <p>Không có bài khớp. Thử bỏ một điều kiện lọc.</p>}
       {Array.from(new Set(filtered.map((t) => t.module))).map((m) => {
         const list = filtered.filter((t) => t.module === m);
         return (

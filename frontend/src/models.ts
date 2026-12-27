@@ -4,6 +4,7 @@ export type Action = {
   epoch: string;
 };
 export type Advice = {
+  practice13?: Practice | null;
   cloud?: Audit | null;
   lesson11?: TeachingPlan | null;
   inference?: Inference | null;
@@ -508,6 +509,10 @@ export type Log = {
   score: number;
   csv: string;
 };
+export type Lookup = {
+  question: string;
+  module?: string;
+};
 export type Measure = {
   label: string;
   recorded: number;
@@ -613,6 +618,15 @@ export type Playback = {
   source: "A" | "B" | "X";
   milliseconds: number;
 };
+export type Practice = {
+  id: string;
+  goal: string;
+  skill: string;
+  action: string;
+  check: string;
+  limitation: string;
+  generation: string;
+};
 export type PracticeStep = {
   action: string;
   check: string;
@@ -663,6 +677,7 @@ export type Region75 = {
   clips: Array<CoachClip>;
 };
 export type Report75 = {
+  practice13?: Practice | null;
   sources12?: Array<Source>;
   trace12?: Array<Step>;
   graph_generation?: string;

@@ -1034,6 +1034,7 @@ export function MixCoach({
           {!answer.cloud && !cloud && <small>Gemini tắt · </small>}
           {answer.retrieval && <small>Tra cứu trên máy · {answer.retrieval === "Agent 12" ? "kiểm tra và tìm bổ sung" : answer.retrieval === "Graph 12" ? "liên kết bài học" : answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
+          {!blind && answer.practice13 && <Link to={"/learn/self/"+answer.practice13.id}>Tự luyện · {answer.practice13.goal}</Link>}
           {answer.reflection && <b>{answer.reflection}</b>}
           {!blind && answer.practice && (
             <details>

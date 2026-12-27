@@ -1,3 +1,4 @@
+import {Link} from "react-router-dom";
 import {coachHeaders,ReviewTeaching,useProvider} from "./CloudCoach";
 import {reviewAt,localDate} from "./studyReview";
 import {useEffect,useRef,useState} from "react";
@@ -239,6 +240,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         }}>Lưu số đo để ôn</button>
       </div>
       <small>Chỉ lưu tối đa 12 lượt trên trình duyệt theo hồ sơ và bài. Không lưu MIDI, không dùng để train, không cộng XP.</small>
+      {!intentChanged && reply.practice13 && <Link to={"/learn/self/"+reply.practice13.id}>Tự luyện · {reply.practice13.goal}</Link>}
       <strong className="matchCount">{matched}/{reply.findings.length} vị trí khớp mục tiêu · {b?"B":"A"}</strong>
       <p>{matched===reply.findings.length?"Đã khớp bài này. Lần sau, hãy thử tự đếm phách.":"Chọn từng vị trí để nghe lại và kiểm tra số đo."}</p>
       <div className="tools">{reply.findings.map(m=><button type="button" key={m.id} aria-pressed={selected===m.id}

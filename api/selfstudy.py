@@ -15,7 +15,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import Field
 
-from coach import abx_history, curriculum
+from coach import abx_history, curriculum, course13
 from .song38 import Notebook, Model
 from .depth91 import DeepLesson, ids, lesson
 from .spectrum91 import BandReport, LevelReport, measure_bands, measure_levels
@@ -369,6 +369,10 @@ def self_router(path: Path) -> APIRouter:
     @router.post("/wave")
     async def wave(request: Request, slot: Literal["A", "B", "C"]) -> WaveProof:
         return await run_in_threadpool(proof, await request.body(), slot)
+
+    @router.post("/practice")
+    def related(query: course13.Lookup) -> list[course13.Practice]:
+        return course13.suggest(course13.kb.DEFAULT,query)
 
     @router.get("/index")
     def index() -> list[UnitCard]:

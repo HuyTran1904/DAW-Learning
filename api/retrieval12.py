@@ -57,6 +57,7 @@ def boundary(q: Question) -> Advice|None:
 
 
 def clear(a: Advice) -> None:
+    a.practice13=None
     a.trace12=[]
     a.sources=[]
     a.claims=[]
@@ -195,6 +196,12 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
         a.claims=[]
         a.missing_inputs=[]
         a.limitations=["Chưa đo bản thu. "+r.exception for r in guides]
+        if result.graph and not tasks and len(result.intents)==1:
+            from coach import course13
+            try:
+                a.practice13=course13.practice(root,uid=guide.lesson)
+            except course13.ERR:
+                a.practice13=None
         if q.level=="deep" and enabled():
             a.explanation+=" "+str(g.lessons()[guide.lesson]["exercise"])[:240]
     except ERRORS:

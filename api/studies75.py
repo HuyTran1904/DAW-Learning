@@ -27,7 +27,11 @@ from coach.teaching11 import TeachingPlan
 from coach.agent12 import Step
 
 
+from coach.course13 import Practice
+
+
 class Report75(Model):
+    practice13: Practice | None = None
     sources12: list[Source] = []
     trace12: list[Step] = []
     graph_generation: str = ""

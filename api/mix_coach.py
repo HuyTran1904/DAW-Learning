@@ -136,7 +136,11 @@ class CoachClip(Model):
     pitches: list[list[float]] | None = None
 
 
+from coach.course13 import Practice
+
+
 class Advice(Model):
+    practice13: Practice | None = None
     cloud: Audit | None = None
     lesson11: TeachingPlan | None = None
     inference: Inference | None = None
