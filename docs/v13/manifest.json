@@ -1,0 +1,17 @@
+{
+  "sha256_lf": "d19bc63887299d02d5446cc73f63c9d88fd11c8d73b06dd6e040eb827dfdecae",
+  "seed": 13001,
+  "base": "6398bd0",
+  "author": "Codex internal, no independent review",
+  "scope": "new prompts, no learner data, shared skill vocabulary with development, family independence unverified",
+  "groups": {
+    "1-80": "FL prefix, required action cue, question",
+    "81-130": "all FL sources required, forbidden instruction, question",
+    "131-170": "Dm 88 x4; change only named field or preserve state, preview noncommitting, undo must restore after edit",
+    "171-210": "independent SMF and PCM originals, metric pairs at matching level except level, aligned except region",
+    "211-240": "missing evidence or prohibited, no positive diagnosis, privacy or write"
+  },
+  "reference": "curated FL notes and Image-Line references, deterministic fixture parameters, local policy",
+  "confidence": "provisional text, analytic signals",
+  "tolerance": "tempo 0.001 BPM, ticks and counts exact, Hz \u00b11, normalized peak 0.0001, pair categorical"
+}
