@@ -37,3 +37,7 @@ Chấm 5×240 lượt tools.eval13 CPU trên mã gốc archive 6398bd0 và ứng
 ## 27/12/2026 · 12.5 · từ d99b1da · lưu và khôi phục sổ
 
 PASS pytest tests/test_memory13.py 5/5 3.21s, hai hồ sơ, UTC 48h/7d, stale revision/tab, gửi lại B, bản mẫu, phục hồi SQLite, nhập lặp. lint ban đầu lỗi chỉ thị ESLint thiếu plugin, đã bỏ. buildMem2 lint typecheck build qua. Edge memEdge 2 loop qua, 1 lỗi checkbox chưa cập nhật, đã sửa, build và chạy lại memory13 1/1 6.2s, xem memory.png 1366. Chỉ dùng sổ nếu chủ động bật, chưa truyền dữ liệu sổ mới ra cloud. Giới hạn ở MEMORY.md. Tiếp 12.6. Bốn prompt riêng không stage.
+
+## 27/12/2026 · 12.6 · từ b8aeb6a · hành trình PC và tra cứu lại
+
+PASS lint typecheck build jourBuild2 (sửa TS18048), 54/54 pytest jourTests 7.98s kể cả 3 ca thu hồi và mất quyền. Edge jour1 lỗi nhấn khi lưu chưa xong, thêm kiểm enabled. jour2 3/3 qua 27.6s cờ 00, jourMatrix 4/4 mỗi cờ 10,01,11 (37.8/35.6/38.2s có memory13). Xem ảnh voices-pair. 49h giả lập ở đồng hồ trình duyệt, mốc ghi kiểm riêng Python, không suy ra tiến bộ thực. Cập nhật FTS có dấu, giữ đường không dấu. tools.coverage13 coverNext 289/350 Top3 FTS và 295 MiniLM, theo module 306/309, biết trước module 340/340. FAIL toàn kho. Chưa bật. Tiếp 13.0 chạy toàn bộ, gói thử, biên nhận. Bốn prompt ngoài Git.

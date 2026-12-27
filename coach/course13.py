@@ -124,16 +124,25 @@ def terms(text: str) -> list[str]:
             if t not in set("la va em mot nay minh toi bai hoc lam sao khi co gi the nao cua thi voi nhu de duoc ban hay cho tim".split())]
 
 
+STOP=frozenset("nhưng là và em một này mình tôi bài học làm sao khi có gì thế nào của thì với như để được bạn hay cho tìm tại vì nếu không nên muốn phải cũng còn cứ chỉ chưa cần lại biết luôn trong rồi".split())
+
+
+def accented(text: str) -> list[str]:
+    return [t for t in re.findall(r"\w+",text.lower()) if t not in STOP]
+
+
 class Index:
     def __init__(self,raw: bytes):
         self.nodes=json.loads(raw)["nodes"]
         self.db=sqlite3.connect(":memory:",check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE passages USING fts5(uid UNINDEXED,headline,body)")
+        self.db.execute("CREATE VIRTUAL TABLE viet USING fts5(uid UNINDEXED,top,body,tokenize='unicode61 remove_diacritics 0')")
         self.labels=[]
         for uid,n in self.nodes.items():
             top=" ".join(n[k] for k in ("skill","goal","listen","problem","method","exercise","action","check"))
             self.labels.append(top)
             body=" ".join(n["content"])
+            self.db.execute("INSERT INTO viet VALUES(?,?,?)",(uid," ".join(accented(top))," ".join(accented(body))))
             self.db.execute("INSERT INTO passages VALUES(?,?,?)",(uid," ".join(terms(top))," ".join(terms(body))))
         self.vectors: dict[str,np.ndarray]={}
 
@@ -146,9 +155,25 @@ class Index:
         expr+="".join(" OR "+g for g in grams)
         with LOCK:
             found=self.db.execute("SELECT uid,bm25(passages,0,1.25,1) FROM passages WHERE passages MATCH ? AND (?='' OR substr(uid,1,3)=?) ORDER BY 2,uid LIMIT 30",(expr,module,module)).fetchall()
-            if not found:
-                return []
             scores={uid:-v for uid,v in found}
+            # Distinguish e.g. bè / bé. Keep the folded index for English terms and
+            # keyboards without accents. Preserve repeated words for phrase order.
+            original=accented(text)[:50]
+            if original and not text.isascii():
+                exact={}
+                for parts,weight in ((original,1.),([a+" "+b for a,b in zip(original,original[1:])],.45)):
+                    if not parts:
+                        continue
+                    query=" OR ".join('"'+w+'"' for w in dict.fromkeys(parts))
+                    sql="SELECT uid,bm25(viet,0,2,1) FROM viet WHERE viet MATCH ? AND (?='' OR substr(uid,1,3)=?) ORDER BY 2,uid LIMIT 90"
+                    for uid,score in self.db.execute(sql,(query,module,module)):
+                        exact[uid]=exact.get(uid,0)-score*weight
+                if exact:
+                    for uid,score in scores.items():
+                        exact[uid]=exact.get(uid,0)+.1*score
+                    scores=exact
+            if not scores:
+                return []
             if dense:
                 model=hybrid.minilm(dense)
                 if model.revision not in self.vectors:

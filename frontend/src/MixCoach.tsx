@@ -1034,6 +1034,7 @@ export function MixCoach({
           {!answer.cloud && !cloud && <small>Gemini tắt · </small>}
           {answer.retrieval && <small>Tra cứu trên máy · {answer.retrieval === "Agent 12" ? "kiểm tra và tìm bổ sung" : answer.retrieval === "Graph 12" ? "liên kết bài học" : answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
+          {!blind && !answer.first_song && answer.scope==="knowledge" && <StudyLink source={answer.sources?.[0]?.id.split(":")[0]}/>}
           {!blind && answer.practice13 && <Link to={"/learn/self/"+answer.practice13.id}>Tự luyện · {answer.practice13.goal}</Link>}
           {answer.reflection && <b>{answer.reflection}</b>}
           {!blind && answer.practice && (
@@ -1306,4 +1307,15 @@ export function MixCoach({
       )}
     </section>
   );
+}
+
+function StudyLink({source}:{source?:string}){
+  const next:Record<string,[string,string]>={
+    "rb-voicing":["rnb","Dẫn bè R&B"],
+    "fl-velocity":["trap","Hi-hat Trap · tách lực và nhịp"],
+    "fl-swing-mix":["trap","Hi-hat Trap · giữ độ nhún"],
+    "pop-verse":["pop","Pop · mốc vào hook"]
+  };
+  const path=source&&next[source];
+  return path?<Link className="studyLink" to={"/learn/song?style="+path[0]}>Thử 4 ô · {path[1]} →</Link>:null;
 }

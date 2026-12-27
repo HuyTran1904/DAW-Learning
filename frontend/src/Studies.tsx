@@ -36,6 +36,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
   const [reply,setReply]=useState<Report75>();
   const [status,say]=useState("");
   const [busy,wait]=useState(false);
+  const [failed,retry]=useState<{a:File;b?:File;why:boolean}>();
   const provider=useProvider();
   const [override,enable]=useState<boolean>();
   const local=!independent&&(override??provider?.provider==="ollama");
@@ -112,7 +113,8 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       .catch(()=>{if(!load.signal.aborted)say("Chưa tải được mẫu. Đóng rồi mở lại bài.")});
     return ()=>{load.abort();controller.current?.abort()};
   },[url]);
-  async function send(first:File,second?:File,why=false){
+  async function send(first:File,second?:File,why=false,offline=false){
+    retry(undefined);
     if(first.size===0||second?.size===0||Math.max(first.size,second?.size??0)>524288){
       say("Mỗi tệp cần MIDI có dữ liệu, tối đa 512 KiB."+(reply?" Đang xem bản trước.":""));return;
     }
@@ -122,7 +124,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
     controller.current=abort;
     wait(true);showWhy(undefined);say(local?"Đang xử lý cục bộ · CPU":"Đang đo tại máy…");
     try{
-      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why+"&swing="+swing,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(cloud?provider:undefined)},
+      const res=await fetch(url+"?size="+first.size+"&local="+local+"&why="+why+"&swing="+swing,{method:"POST",headers:{"x-classroom":"1",...coachHeaders(cloud&&!offline?provider:undefined)},
         signal:abort.signal,body:second?new Blob([first,second]):first});
       const data=await res.json();
       if(abort.signal.aborted)return;
@@ -134,7 +136,10 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       }
       setIntentChanged(false);setA(first);setB(second);setReply(report);manual(false);explain('');select(report.priority);
       say(second?"Đã so cùng vị trí trên A và B.":"Đã đo A. Nghe lại trước khi sửa và nộp B.");
-    }catch{if(!abort.signal.aborted)say("Chưa nhận được kết quả. Bản trước vẫn được giữ.")}
+    }catch{if(!abort.signal.aborted){
+      retry({a:first,b:second,why});
+      say("Chưa nhận được kết quả. Bản trước vẫn được giữ.");
+    }}
     finally{if(controller.current===abort)wait(false)}
   }
   const [picked,manual]=useState(false);
@@ -193,6 +198,9 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       <p>Dự đoán trước rồi nộp bản mới vào A. Lượt này chạy trên máy và tắt AI.</p>
       <button type="button" disabled={busy} onClick={()=>{setIndependent(false);confirm(false)}}>Xem lại mẫu</button>
     </section>}
+    {!independent&&<p>{kind==="voices"?"Hát riêng bè trên trước khi sửa. Đừng bỏ nốt cọ chỉ vì nó khác mẫu.":
+      kind==="hats"?"Đổi lực bằng Velocity, giữ nguyên đầu nốt. Muốn thử Swing, giữ lực và nghe khoảng cách giữa các nhát.":
+      "Cân mức verse và chorus. Thử đổi mốc vào, rồi ngân lại hook sau khi tắt nhạc."}</p>}
     {!independent&&sample.length===2&&<>
       <CoachPlayer clips={sample} range={[0,8]} say={say}/>
       <div className="tools">{sample.map((c,i)=><a key={c.name} href={"data:audio/midi;base64,"+c.midi}
@@ -213,6 +221,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
       {busy&&<button type="button" onClick={()=>{controller.current?.abort();wait(false);say("Đã hủy. Giữ bản trước.")}}>Hủy</button>}
     </div>
     <p role="status">{status}</p>
+    {failed&&ready&&!busy&&<button type="button" onClick={()=>void send(failed.a,failed.b,failed.why,true)}>Thử lại bản MIDI trên máy</button>}
     <PracticeMemory key={String(independent)} profile={profile} a={a} b={b} report={reply} independent={independent}
       swing={swing} locked={busy||intentChanged}/>
     {(!independent||reply)&&<><label>Phục hồi lịch ôn của bài này
@@ -266,7 +275,7 @@ function Workshop({kind,profile,project,style}:Identity & {kind:Goal}){
         <p>Một vị trí khớp đích chưa nói lên toàn bài. Hãy lưu số đo nếu muốn xem lại trước khi bắt đầu lượt mới.</p>
         {!independent&&<button type="button" disabled={busy} onClick={()=>{
           window.dispatchEvent(new Event("stopcoach"));
-          setA(undefined);setB(undefined);setReply(undefined);showWhy(undefined);
+          retry(undefined);setA(undefined);setB(undefined);setReply(undefined);showWhy(undefined);
           manual(false);explain("");select("");confirm(false);say("");setIndependent(true);
         }}>Tự làm lại không xem mẫu</button>}
       </section>}

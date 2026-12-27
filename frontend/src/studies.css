@@ -28,3 +28,6 @@
 .memory13 select{margin-left:12px}
 .memory13 section{border-left:2px solid #daba84;padding:10px 16px;background:#242328;margin-block:14px}
 .memory13 strong{color:#a9dfcc}
+
+.mixCoach .studyLink{display:block;margin:12px 0;padding:10px 14px;border:1px solid #66553e;color:#f1d2a4;border-radius:10px;text-decoration:none}
+.mixCoach .studyLink:hover,.mixCoach .studyLink:focus-visible{background:#302a23;color:#fff1d5}
