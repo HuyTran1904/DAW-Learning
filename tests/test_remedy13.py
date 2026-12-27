@@ -88,3 +88,14 @@ def test_drum_ghost_is_not_a_display_command(root:Path,text:str) -> None:
     answer=coach(Question(question=text,guided=True,daw="FL Studio"),root=root)
     assert not any(s.id.startswith("fl-ghost:") for s in answer.sources)
     assert "Alt+V" not in answer.next_action
+
+
+@pytest.mark.parametrize("flags",["10","01","11"])
+def test_specific_editor_and_accent_beat_generic_graph(root:Path,monkeypatch,flags:str) -> None:
+    monkeypatch.setenv("DAW_GRAPH12",flags[0])
+    monkeypatch.setenv("DAW_AGENT12",flags[1])
+    def result(text:str):
+        return coach(Question(question=text,guided=True,daw="FL Studio"),root=root)
+    assert result("Chèn một tiếng gõ nhẹ ngay trước snare trong Ableton").topic=="ref-live-midi-ornament"
+    assert not result("Cho biết vị trí nút ducking trong Ableton Live").sources
+    assert result("Đổi lực hi-hat có tạo điểm nhấn khi giữ nguyên lưới?").sources[0].id.startswith("fl-velocity:")

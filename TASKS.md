@@ -1787,3 +1787,7 @@ PASS full13b 3956/3956 Python 607.48s trước sửa Ghost. Edge đã qua 350 b�
 ## 27/12/2026 · 13.0 · từ 821554a · kiểm ngoài bộ câu
 
 Tái hiện nhầm ghost kick và ghost snare thành Alt+V. Đã giới hạn ngữ cảnh, bỏ tên chương lặp ở hướng dẫn. ghostDrumCheck 93/93 qua 10.79s. Chạy lại Python cuối, luồng Coach liên quan, đóng gói lại và kiểm dry. Frontend giữ nguyên, thay đổi sau ca 823 của lượt Edge. Bốn prompt ngoài Git.
+
+## 27/12/2026 · 13.0 · từ 7ad3be1 · kiểm chế độ nâng cao
+
+PASS full13d 3963 qua 622.08s, kit13b 72/72 và khởi động 2 lần, xem windows.json. Lượt đầy đủ Edge ddb7c28b 951/952 5774.59s, 1 lỗi ghost đã sửa và qua 27/27 edgeAfterGhost gồm ca 783, kiểm cùng hash frontend. Cờ 10 trượt 2 và 01 trượt 1 ở fl-main35, tái hiện flagRed cả 3 cờ. Sửa xung đột DAW có chương hỗ trợ và lực hi-hat. flagGreen 306 đạt 1 trượt giảm lực căn nốt, thu hẹp theo nhạc cụ. PASS flagGreen2 307/307 37.73s. Tiếp chạy đủ ma trận cuối, Python, đóng gói và dry. Không gọi Gemini thật. 4 prompt riêng chưa stage.

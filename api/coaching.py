@@ -158,7 +158,7 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
           root: Path=kb.DEFAULT, *,client: LocalOllama|None=None) -> Advice:
     if not a and not b and q.guided:
         from .retrieval12 import boundary
-        refusal=boundary(q)
+        refusal=boundary(q,root)
         if refusal:
             refusal.inference=Inference(requested=q.model if q.local else "")
             return refusal

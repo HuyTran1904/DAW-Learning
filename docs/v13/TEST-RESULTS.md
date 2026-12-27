@@ -30,3 +30,9 @@ Dùng `npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 actions13.spec c
 PASS cài sạch ở kit13a/trial bằng install.cmd --no-pause ngoại tuyến. Thiếu Tcl/Tk cho tiện ích cũ, có thể dùng restore.cmd --console và start-exports.cmd --console. 72 pytest trong gói qua 19.59s gồm classroom, v2_baseline, classroom_rewards, classroom_starter, classroom_daily, install, backup10, release_windows, question_routing35. Hai lượt start-v2.cmd --test cổng 4173 riêng, HTTP 200 /today và /api/v1/health, offline, trả fl-swing-mix và trap-potila với trace chapter/graph/verify. Lần thứ hai kiểm thêm index-CbuvNHBH.js. Không thay đổi phiên cá nhân. Chưa phát hành.
 
 Lần chạy lại full13b trên mã ứng dụng 89114fb đạt 3.956/3.956 trong 607,48 giây, hai cảnh báo phụ thuộc. Edge có lỗi 783 về Ghost channels khi câu nhắc đồng thời việc hiện nốt kênh khác và cửa sổ Piano roll. Kiểm hồi quy mới trượt 4/4 cấu hình trước sửa, sau sửa ghostGreen 145/145 ca Python đạt 23,65 giây. Gói kit13a được xây trước thay đổi này, không chọn làm bản cuối.
+
+## Mã ứng dụng sau kiểm Ghost channels
+
+7ad3be1 tách tín hiệu kích và nốt trống nhẹ khỏi lệnh hiện nốt mờ. Giữ nguyên frontend. tools.eval13 ev13last cho kết quả phân loại giống ev13locked trên toàn bộ 240 dòng ở từng cờ, thời gian và bộ nhớ cập nhật trong regression.json. Dùng gói kit13b khi kiểm lại. Hạn chế của kiểm thử và quyết định chưa phát hành vẫn giữ nguyên.
+
+**Gói dùng kiểm cuối** nằm trong .local-grading/v13/kit13b. SHA-256 55cd7aee44317eb7855d3eccb690a69cbfc1a30c09bf04877126bc0845822e5e. PASS cài mới, 72/72 trong 20,98 giây, kiểm SHA, 922 mục gồm 350 bài, hai lượt khởi động riêng bootLast1 và bootLast2 với DB thử. Cả hai lượt đều xác nhận hash tài nguyên, HTTP 200, hai chương cho câu nhiều ý và Alt+V thuộc fl-ghost. File trợ giúp trong ZIP được chụp lúc đóng gói trước khi có kết quả cuối. Dùng báo cáo checkout khi quyết định phát hành.

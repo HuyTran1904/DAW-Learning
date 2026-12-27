@@ -18,7 +18,7 @@ def enabled() -> bool:
     return os.getenv("DAW_GRAPH12")=="1" or os.getenv("DAW_AGENT12")=="1"
 
 
-def boundary(q: Question) -> Advice|None:
+def boundary(q: Question, root: Path) -> Advice|None:
     """Check the request before an older retriever can supply unrelated evidence."""
     from .mix_coach import clarify
     if q.context!="studio" or not q.guided:
@@ -28,6 +28,20 @@ def boundary(q: Question) -> Advice|None:
         return None
     if issue=="workstation" and (not enabled() or q.editor_choice):
         return None
+    if issue=="workstation" and not g.scope_issue(q.question,""):
+        # The FL graph is inapplicable, but the local library may already have
+        # a specific, verified procedure for the explicitly requested editor.
+        try:
+            _,hits=kb.search(q.question,root,daw=q.daw)
+            if hits:
+                row=hits[0]
+                editor=row.get("daw","")
+                signals=set(row.get("reason",()))-{"ableton","live","audacity"}
+                if (editor in ("Ableton Live","Audacity") and fold(editor.split()[0]) in fold(q.question)
+                        and (len(signals)>=2 or "exercise" in signals) and g.safe_note(row)):
+                    return None
+        except ERRORS:
+            pass
     if issue in {"taste","missing"} and not enabled():
         return None
     if issue=="evidence" and not enabled() and not re.search(r"\b(midi|note|tick)\b",fold(q.question)):
