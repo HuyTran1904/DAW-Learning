@@ -808,23 +808,11 @@ export function MixCoach({
                 </div>
               )}
               <div className="atelierKeycapActionRow">
-                {!blind && answer.scope !== "missing" && daw === "FL Studio" && (
+                {!blind && answer.scope !== "missing" && daw === "FL Studio" &&
+                  /\b(?:F[4-9]|Ctrl\+[ADCVX])\b/i.test(answer.next_action) && (
                   <span className="flKeycapsCol" aria-hidden="true">
-                    {/\bF4\b/i.test(answer.next_action) ? <kbd>F4</kbd> : /playlist|pattern|clip/i.test(answer.next_action) && (
-                      <kbd>F5</kbd>
-                    )}
-                    {/channel rack|step/i.test(answer.next_action) && (
-                      <kbd>F6</kbd>
-                    )}
-                    {/piano roll|nốt|hợp âm|velocity/i.test(
-                      answer.next_action,
-                    ) && <kbd>F7</kbd>}
-                    {/mixer|insert|eq|fader|mono|kênh/i.test(
-                      answer.next_action,
-                    ) && <kbd>F9</kbd>}
-                    {!/playlist|pattern|clip|channel rack|step|piano roll|nốt|hợp âm|velocity|mixer|insert|eq|fader|mono|kênh/i.test(
-                      answer.next_action,
-                    ) && <kbd>FL</kbd>}
+                    {[...new Set(answer.next_action.match(/\b(?:F[4-9]|Ctrl\+[ADCVX])\b/gi))].map(key=>
+                      <kbd key={key}>{key}</kbd>)}
                   </span>
                 )}
                 <p className="firstAction">

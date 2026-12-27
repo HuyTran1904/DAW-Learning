@@ -276,7 +276,7 @@ export type Conversation = {
   revision?: string;
   undo?: Composition | null;
   composition?: Composition | null;
-  subject?: "compose" | "drums" | "recover" | "trim" | "clear" | "export" | "other";
+  subject?: "compose" | "drums" | "recover" | "trim" | "clear" | "export" | "duck_alt" | "tone" | "other";
 };
 export type Count = {
   title: string;

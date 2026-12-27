@@ -159,6 +159,10 @@ def coach(q: Question, a: bytes=b"", b: bytes=b"", start: float=0, duration: flo
     if not a and not b and q.guided:
         from .retrieval12 import boundary
         refusal=boundary(q,root)
+        if (refusal is None and q.context=="studio" and not private_text(q)
+                and not _blocked(q.question,q.genre) and not _blocked(q.goal)):
+            from .windows14 import focused
+            refusal=focused(q,root)
         if refusal:
             refusal.inference=Inference(requested=q.model if q.local else "")
             return refusal

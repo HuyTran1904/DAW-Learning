@@ -1,0 +1,15 @@
+# FL Studio trên Windows · Đối chiếu ngày 27/12/2026
+
+Manual trực tuyến của Image-Line. Không suy đoán phiên bản đang cài. Chưa thao tác trực tiếp trong FL Studio hoặc nghe qua thiết bị của chủ máy. Kiểm Help tại cửa sổ tương ứng nếu bản cài khác.
+
+|Vấn đề|Căn cứ và phép thử trên bản sao|Ca và mã|
+|---|---|---|
+|Xin ý kiến, phủ định, xem trước|Kiểm từng trường, revision và undo. Hai phiên cùng nội dung phải từ chối bản thử của nhau.|test_pair, test_three, test_session14, actions13 và windows14 → music_request, clauses14, turn36|
+|Trường độ và lực|[Piano roll, thao tác nốt](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll.htm) và [Graph Editor](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/channelrack.htm). So đầu, đuôi và cột lực trước/sau. Nhạc cụ có thể không phản ứng với lực.|test_clauses14, test_pair → tasks13, retrieval12|
+|Loại công cụ|[Fruity Limiter, COMP](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Limiter.htm). So tín hiệu kích với gain cố định. Hỏi plugin khi chưa có giải pháp đã xác minh.|test_constraint_lifetime → windows14, procedures13|
+|Bỏ chọn|[Phím tắt Piano roll](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_shortcuts.htm). Đặt đúng tiêu điểm rồi Ctrl+D, kiểm nốt vẫn còn. Có thể giữ Ctrl và nhấp lưới trống.|test_windows → windows14.SELECT|
+|Thiết bị vào|[Controller/MIDI Settings, Input](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_midi.htm). Đèn báo cả dữ liệu điều khiển. So phím đàn với cùng nốt trên phím ảo.|test_windows → INPUT|
+|Ghi và khôi phục MIDI|[Recording Notes và Score Logger](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/recording_scores.htm), [File](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_file.htm), [Trial](https://support.image-line.com/action/knowledgebase?ans=296&id=208). Đối chiếu đúng kênh và Pattern. Bộ đệm có hạn. Trial thông thường hạn chế mở lại.|test_windows → CAPTURE, RECOVER, SAVE|
+|Hi-hat và Clap|[Split by channel](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/menu_patterns.htm) tách mọi kênh hoạt động. Nếu cùng kênh, [Edit, Paste](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_menu.htm) theo ô trái đang thấy. Kiểm lại nốt, mute và trùng tiếng.|test_windows → SEPARATE|
+|Âm sắc hay mức|[Sampler](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/chansettings_sampler.htm) và [Balance](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Fruity%20Balance.htm). So mẫu cùng mức, thử riêng gain, bỏ sửa nếu không giúp trong cả bản phối.|test_windows → TONE, LEVEL|
+|NewTone|[Advanced Edit](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm). Xem đối chiếu 72 trong BASELINE.|test_windows, test_remedy13 → procedures13 và retrieval12|

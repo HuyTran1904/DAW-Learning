@@ -1,6 +1,7 @@
 """FL actions with positive evidence; a window name alone is not an instruction."""
 import re
 from .intent import fold
+from .clauses14 import movement, normalized
 
 GHOST = r"ghost channels?|ghost notes?(?= (?:trong|o|tai) piano roll)|piano roll.*ghost notes?|not mo|(?:not|notes?) (?:cua |tu )?(?:kenh|channel) (?:khac|kia)"
 DENIAL = re.compile(r"\b(?:khong|chua|khoan|tranh|dung (?:dung|doi|chinh)) "
@@ -16,7 +17,7 @@ def blocked(text: str) -> tuple[str,set[str]]:
 
 
 def operations(text: str) -> tuple[str,...]:
-    text,denied=blocked(fold(re.sub(r"\bthử\b","try",text,flags=re.I)).replace("-"," "))
+    text,denied=blocked(normalized(re.sub(r"\bthử\b","try",text,flags=re.I)).replace("use ","dung ").replace("-"," "))
     def has(pattern: str) -> bool:
         return bool(re.search(r"\b(?:"+pattern+r")\b",text))
     names=[]
@@ -50,12 +51,18 @@ def operations(text: str) -> tuple[str,...]:
 
 
 def action(name: str, words: str, note: str) -> str:
+    clause=movement(words,name) if name in ("length","force") else None
     if name=="length":
-        direction="phải" if "keo dai" in words else "trái" if "ngan" in words else "vị trí mong muốn"
+        direction="phải" if clause and clause.direction>0 else "trái" if clause and clause.direction<0 else "vị trí mong muốn"
         return f"Trong Piano roll, chọn Draw rồi kéo mép phải của nốt sang {direction}. Giữ nguyên đầu nốt và kiểm tra Snap."
     if name=="force":
-        order="cao dần" if "tang" in words or "manh dan" in words else "thấp dần" if "giam" in words or "nhe dan" in words else "cao hơn ở nhát cần nhấn"
-        return f"Trong Channel Rack, mở Graph Editor → Velocity. Kéo các cột lực {order} theo thứ tự nốt. Trong Piano roll, dùng hàng Velocity dưới lưới."
+        target=clause.target.replace("hi hat","hi-hat") if clause and clause.target!="notes" else "nhạc cụ"
+        if clause and clause.direction:
+            level="cao" if clause.direction>0 else "thấp"
+            order=level+(" dần theo thứ tự nốt" if clause.scope=="ramp" else " hơn cùng một lượng ở những nốt đã chọn")
+        else:
+            order="đến mức muốn thử"
+        return f"Trong Channel Rack, chọn kênh {target}, mở Graph Editor → Velocity (lực đánh). Kéo các cột lực {order}. Trong Piano roll, dùng hàng Velocity dưới lưới."
     return {
         "empty":"Chọn Patterns → Find next empty (F4). Đặt tên cho Pattern trống vừa chọn rồi viết nhịp trong Channel Rack.",
         "limit":"Trên Master, mở Fruity Limiter → LIMIT. Kiểm tra CEIL rồi hạ trần từng ít một trên bản sao.",

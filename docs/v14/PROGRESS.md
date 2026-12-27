@@ -3,3 +3,7 @@
 ## 27/12/2026 · 14 · Nền 74cd81c
 
 Phụ lục SHA-256 094ecb26ddbf42b4b2e84b381d48a60093392febaf31462af346f11c9af525ba. 60/60 + 19/48, Vitest 257/257, Edge 8/8, eval13 239/240 ×4. Xem BASELINE, TEST-RESULTS và EVAL. Khóa 120 ca phát triển và 300 ca nội bộ trước sửa. Tiếp 13.0.1. Gemini 14 chưa cấp quyền, không gọi.
+
+## 27/12/2026 · 13.0.1 và 13.1 · sau 26701cf
+
+Đã sửa các nhóm lỗi FL, câu hỏi và áp dụng chéo phiên. core14b 942/942, gồm 108 bắt buộc, 120/120 ca phát triển mỗi cấu hình. reg01b giữ 239/240 từng cấu hình, 72 lệch nhãn như cũ. ui14b 257 Vitest và 5 Edge. Các cấu hình Edge bổ sung xem matrix14a. Xem docs/v14/TEST-RESULTS.md. Tiếp 13.2, không có quyền live.

@@ -3,6 +3,7 @@ from base64 import b64encode
 from dataclasses import dataclass
 from hashlib import sha256
 import re
+from secrets import token_hex
 from typing import Literal, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -32,7 +33,7 @@ class Conversation(Model):
     revision: str = Field(default="",pattern=r"^(?:[a-f0-9]{20})?$")
     undo: Composition | None = None
     composition: Composition | None = None
-    subject: Literal["compose","drums","recover","trim","clear","export","other"] = "other"
+    subject: Literal["compose","drums","recover","trim","clear","export","duck_alt","tone","other"] = "other"
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,8 @@ class Continuation:
         if state and state.subject=="compose" and state.composition==self.plan and self.intent!="create":
             return state
         prior=state.composition if state and self.intent not in ("create","undo") else None
-        parent=state.revision if state and self.intent!="create" else ""
+        # Identical musical content in two tabs must not authorize cross-session previews.
+        parent=state.revision if state and self.intent!="create" else token_hex(16)
         revision=sha256((parent+self.plan.model_dump_json()).encode()).hexdigest()[:20]
         return Conversation(subject="compose",composition=self.plan,undo=prior,revision=revision)
 

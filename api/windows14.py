@@ -1,0 +1,117 @@
+"""Focused FL Studio guidance issued only after the shared safety gate."""
+from dataclasses import dataclass
+from pathlib import Path
+import re
+import sqlite3
+
+from coach import knowledge as kb, graph12
+from coach.clauses14 import normalized
+from coach.procedures13 import rows_for
+from .mix_coach import Advice, Question, clarify
+from .turn36 import Conversation
+
+
+@dataclass(frozen=True)
+class Guide:
+    chapter: str
+    summary: str
+    step: str
+    why: str
+    check: str
+    subject: str = "other"
+
+
+SELECT=Guide("edit","Bỏ chọn nốt mà vẫn giữ phần vừa viết",
+    "Đưa tiêu điểm về Piano roll rồi nhấn Ctrl+D để bỏ chọn. Cũng có thể giữ Ctrl và nhấp vùng lưới trống.",
+    "Ctrl+A chỉ chọn các nốt. Bạn không cần xóa hay di chuyển chúng.",
+    "Kiểm tra màu chọn đã mất và tất cả nốt vẫn nằm ở vị trí cũ.", "clear")
+INPUT=Guide("midi","Tách đường vào MIDI khỏi đường phát âm thanh",
+    "Ở Options → MIDI Settings → Input, chọn đúng tên đàn ngoài và bật Enable. Khi bấm một phím trên đàn, đèn MIDI activity có nháy không?",
+    "Chuột phát được tiếng cho thấy kênh đó có thể phát âm. Đèn chỉ cho biết có dữ liệu đến, kể cả dữ liệu núm xoay.",
+    "Nếu đèn im, kiểm tra cáp và xem tên thiết bị đã xuất hiện chưa. Nếu đèn nháy, chọn đúng kênh nhạc cụ trong Channel Rack rồi so cùng nốt với phím ảo. Kiểm tra vùng phím và kênh nhận MIDI.")
+CAPTURE=Guide("record","Ghi phần sắp chơi thành nốt MIDI",
+    "Chọn đúng kênh nhạc cụ và một Pattern trống. Nhấp phải Record, bật Notes. Bật Record, bấm Play, chơi một ô rồi Stop.",
+    "Notes ghi sự kiện nốt để bạn sửa tiếp. Phần âm thanh nghe được còn tùy nhạc cụ.",
+    "Mở Piano roll của chính kênh và Pattern đó. Đếm số nốt và phát lại khi đã tắt Record. Lưu project sau khi kiểm tra.")
+RECOVER=Guide("score-log","Tìm lại nốt vừa đàn khi chưa bật ghi",
+    "Chọn Pattern trống và đúng kênh nhạc cụ. Vào Tools → Dump score log to selected pattern, chọn khoảng vừa chơi nếu có.",
+    "Chỉ lấy lại được sự kiện nốt FL đã nhận từ bộ điều khiển hoặc bàn phím gõ nốt và còn trong bộ đệm. Giọng thu qua micro không nằm trong bộ đệm này.",
+    "Xem Piano roll đúng kênh trong Pattern vừa chọn, kiểm tra đầu và cuối câu rồi nghe lại trước khi cắt phần thừa.", "recover")
+SAVE=Guide("zip","Giữ project để chỉnh tiếp",
+    "Kiểm các nốt trong Piano roll đúng kênh và Pattern. Dùng File → Save as, đặt tên mới và chọn FL Studio project (.FLP).",
+    "FLP lưu bố cục và nốt, mẫu âm bên ngoài vẫn cần có trên máy. Bản Trial thông thường cho lưu nhưng chưa mở lại được project đã lưu nếu chưa mở khóa.",
+    "Kiểm tên và thư mục tệp. Nếu dùng Trial, xuất thêm WAV trước khi đóng. Với bản đã mở khóa, mở bản sao và nghe lại đúng Pattern.")
+SEPARATE=Guide("pattern","Giữ Clap, tách riêng phần hi-hat",
+    "Làm trên bản sao project. Ghi lại vị trí đầu và tên Pattern. Nếu hai tiếng ở hai kênh riêng, dùng Patterns → Split by channel. Lệnh này tách mọi kênh đang có nốt.",
+    "Nếu cùng một kênh, chỉ chọn hàng nốt hi-hat trong Piano roll rồi Ctrl+X. Dùng F4 lấy Pattern trống. Vào đúng kênh cũ và Ctrl+V. Căn lại vị trí theo bản gốc vì điểm dán phụ thuộc ô đang hiện.",
+    "Đặt các Pattern trong Playlist cùng mốc thay phần cũ. So vị trí, độ dài, velocity. Thử mute riêng hi-hat, Clap phải còn nguyên. Bật lại, kiểm không phát trùng với clip gốc.")
+TONE=Guide("sampler","Hi-hat sắc ở đầu hay đuôi tiếng?",
+    "Tạo bản sao, giữ nguyên nốt. Thử A/B với một mẫu hi-hat mềm hơn ở cùng mức nghe. Nếu chỉ phần đuôi gây rát, quay lại mẫu cũ và thử rút đuôi trong Sampler.",
+    "Hai mẫu có thể khác độ sáng dù to ngang nhau. Đây là lựa chọn âm sắc, chưa có bản thu để kết luận.",
+    "Đảo thứ tự A/B trong cả nhịp trống. Nghe xem phụ âm giọng hát có rõ hơn mà nhịp vẫn dễ theo không.", "tone")
+LEVEL=Guide("balance","Tách âm lượng khỏi âm sắc hi-hat",
+    "Trên bản sao, tăng nhẹ gain (mức tín hiệu) của riêng hi-hat trong Mixer, giữ phần còn lại. Nghe cả nhịp và kiểm tra dư địa đỉnh.",
+    "Nếu chỉ cần nâng mức để nghe rõ, giữ mẫu cũ. Nếu vẫn bị che, hoàn lại gain rồi thử mẫu khác.",
+    "So hai mẫu A/B ở cùng mức nghe để xét âm sắc. Đổi thứ tự và kiểm tra tiếng có còn nổi khi giọng hát vào không.")
+
+
+def choose(words: str, subject: str) -> Guide | None:
+    def has(expr: str) -> bool:
+        return bool(re.search(r"\b(?:"+expr+r")\b",words))
+    if has("piano ?roll") and has(r"ctrl *\+? *a|control *\+? *a") and has("lo|nham|bo chon|huy chon|deselect"):
+        return SELECT
+    if has("phim dan|dan ngoai|ban phim midi|midi keyboard|controller") and has(
+        "im|khong (?:keu|nghe|ra|phat|co)|mat tieng") and has("chuot|phim ao|click"):
+        return INPUT
+    if has("midi|not|dan") and not has("ket noi|xuat|export|midi out|edison|micro|vocal|import"):
+        if has("luu|save") and has("project|du an|flp"):
+            return SAVE
+        if has("vua (?:choi|dan|danh|bam)|quen (?:bam |bat )?(?:record|ghi)|lay lai|score log") and has("quen|ghi|not|lay|luu"):
+            return RECOVER
+        if has("ghi|thu|luu|record") and has("not|midi") and has("bay gio|tu gio|sap|pattern|bat dau"):
+            return CAPTURE
+    if has("hi ?hats?|hat kin|hat dong"):
+        if has("tach|chuyen|dua|doi rieng") and has("clap|pattern") and not has("wav|stem"):
+            return SEPARATE
+        if has("choi|gat|rat|harsh|sac qua") and (has("khong (?:muon )?(?:(?:use|dung|su dung|chinh|them) )?(?:eq|equalizer)|tranh eq|dung (?:use|dung) eq") or subject=="tone"):
+            return TONE
+        if has("nho|chim|yeu|be qua|qua be") and not has("velocity|luc danh|khong (?:use |dung )?gain"):
+            return LEVEL
+    if subject=="tone" and has("cach khac|lam tiep|thu gi|roi sao|con nua"):
+        return TONE
+    return None
+
+
+def focused(q: Question,root: Path) -> Advice | None:
+    from .coaching import source
+    if q.daw not in ("","FL Studio") or q.apply_preview or graph12.restricted(q.question,q.daw):
+        return None
+    words=normalized(q.question)
+    subject=q.conversation.subject if q.conversation else ""
+    deny=bool(re.search(r"\b(?:khong (?:muon )?|tranh |dung )(?:(?:use|dung|su dung|mo|them|can) )?(?:plugin )?(?:fruity )?limiter\b",words))
+    related=bool(re.search(r"\b(?:bass|kick|side ?chain|ducking|plugin|may nen|compressor|808)\b",words)
+                 or re.search(r"^(?:(?:the|vay|roi|gio|em|minh|con|lam|buoc|thu|cach|dung|use) )*(?:tiep|khac|sao|gi|nao|the nao)",words))
+    if (deny and related or subject=="duck_alt" and related) and not re.search(r"\b(?:master|peak|chan dinh|bai moi)\b",words):
+        a=clarify("Cần máy nén nhận tín hiệu điều khiển riêng từ kick.",
+            "Bạn đang có plugin nén nào hỗ trợ đầu vào sidechain ngoài?")
+        a.explanation="Hạ gain bằng tay làm bass nhỏ cả đoạn. Với nén sidechain, kick điều khiển lúc máy nén hạ mức bass."
+        a.verify="Kiểm phần đầu vào của plugin. Khi nghe thử, theo dõi giảm mức theo từng cú kick và mức hồi giữa hai cú."
+        a.limitations=["Chưa xác minh công cụ thay thế trên máy nên chưa chỉ cách nối cụ thể."]
+        a.conversation=Conversation(subject="duck_alt")
+        return a
+    guide=choose(words,subject)
+    if not guide:
+        return None
+    try:
+        chapter="fl-"+guide.chapter
+        version,rows=rows_for([chapter],root)
+        if version!=kb.active(root) or chapter in kb.revoked(root):
+            raise ValueError("source changed")
+        ref=source(rows[0])
+    except (ValueError,KeyError,OSError,TypeError,sqlite3.Error):
+        return clarify("Chưa xác minh được tài liệu đang dùng.","Bạn có thể kiểm lại mục Help của cửa sổ đang mở không?")
+    return Advice(scope="knowledge",summary=guide.summary,next_action=guide.step,
+        explanation=guide.why,verify=guide.check,sources=[ref],index_version=version,
+        topic=kb.reference(chapter,ref.section),conversation=Conversation(subject=guide.subject,
+            composition=q.conversation.composition if q.conversation else None),
+        limitations=["Chưa kiểm tra project hoặc phiên bản cài đặt. Đối chiếu Help trong FL Studio trên Windows."])

@@ -108,6 +108,12 @@ def paired(a: Advice, revision: str) -> MetricPair|None:
 def contextual(route: g.Route, words: str) -> g.Route:
     """Distinguish an instrument in the learner's question from an example in the manual."""
     from dataclasses import replace
+    if route.sid=="fl-edit":
+        from coach.clauses14 import movement
+        clause=movement(words,"length")
+        if clause and clause.direction>0:
+            return replace(route,when="Khi muốn kéo dài phần ngân mà vẫn giữ đầu nốt",
+                check="Lặp hai nốt. Phần ngân đã dài hơn mà đầu nốt sau vẫn nghe rõ chưa?")
     if route.sid=="fl-swing-mix" and not re.search(r"\b(?:hi[ -]?)?hats?\b",words):
         instrument=next((name for name in ("shaker","snare","tambourine","claves") if name in words),"bộ gõ")
         return replace(route,
@@ -164,7 +170,7 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             ids=current
         preserve_multi=len(ids)==1 and len(names)>1 and (ids[0].startswith(("fl-write-","fl-style-")) or
             any(g.ROUTES[n].sid==ids[0] for n in names))
-        if ids and not preserve_multi and (not tasks or len(ids)>1 and all(g.ROUTES[n].sid in ids for n in tasks)):
+        if ids and not preserve_multi and (not tasks or len(ids)>len(tasks) and all(g.ROUTES[n].sid in ids for n in tasks)):
             if ids==current and not names and len(ids)==1 and not agent12.on() and ids!=["fl-newtone"]:
                 return
             try:
@@ -301,8 +307,10 @@ def attach(q: Question, a: Advice, root: Path, cancelled: Callable[[],bool]|None
             a.next_action="Trong Mixer, giữ kick cố định và giảm nhẹ bass trên bản sao."
         if guide.sid=="fl-peq2":
             a.next_action="Trên Insert của nhạc cụ, mở Fruity Parametric EQ 2 và hạ nhẹ một vùng."
+        if tasks and set(tasks)<= {"force","length"}:
+            a.explanation=" ".join(r.when+"." for r in guides)
         if tasks:
-            a.next_action=" ".join(action(n,words,r["note"]) for n,r in zip(tasks,result.rows))
+            a.next_action=" ".join(action(n,q.question,r["note"]) for n,r in zip(tasks,result.rows))
         elif agent12.on() and len(result.rows)>1:
             a.next_action+=" "+" ".join(r["note"] for r in result.rows[1:])
         a.verify=" ".join(r.check for r in guides)+" Nếu chưa rõ lợi ích, giữ bản cũ."

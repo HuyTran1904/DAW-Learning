@@ -41,7 +41,7 @@ DIGITS="khong mot hai ba bon nam sau bay tam chin".split()
 
 
 def normalize(raw: str) -> str:
-    text=" ".join(fold(raw.replace("♭","b").replace("♯","#").replace("thử","try")).split())
+    text=" ".join(fold(raw.replace("♭","b").replace("♯","#").replace("thử","try").replace("Thử","try")).split())
     def number(m: re.Match) -> str:
         parts=m[0].split()
         n=0
@@ -64,7 +64,7 @@ def key_values(raw: str) -> list[tuple[str,Mode]]:
                  re.search(r"\b(?:giong|key|sang|tu|tonality|tone)\s*$",fold(raw[:m.start()]))
                  or raw.strip()==m[0] else "toi",raw)
     words=re.sub(r"^(\s*)Em(?=\s+(?!major|minor))",r"\1Tôi",words)
-    plain=" ".join(fold(words.replace("âm","sound").replace("thử","try").replace("♭","b").replace("♯","#")).split())
+    plain=" ".join(fold(words.replace("âm","sound").replace("thử","try").replace("Thử","try").replace("♭","b").replace("♯","#")).split())
     result=[]
     for m in KEY.finditer(plain):
         if re.search(r"\b(?:khong phai|dung dung|khong dung)\s*$",plain[:m.start()]):
@@ -186,6 +186,13 @@ def scoped(raw: str) -> tuple[str,bool]:
 
 
 def slots(raw: str,daw: str,style: Style="",*,old: bool=False,prior: dict|None=None) -> MusicRequest:
+    if old:
+        from .clauses14 import advice_only, correction
+        if advice_only(raw) and re.search(r"\b(?:bpm|tempo|doi|chuyen|tang|giam|vong|giu|o|bars?|truong|thu)\b",fold(raw)):
+            suggested,_=quantity(normalize(raw),"tempo",None)
+            return MusicRequest(action="explain",daw=daw,tempo=suggested,preserve=tuple(prior or {}))
+        raw=correction(raw)
+        raw=re.sub(r"\b(?:thử nghe|thu nghe)\b","nghe thử",raw,flags=re.I)
     preview=bool(old and re.search(r"\b(?:đừng|không|dung|khong) (?:cần )?(?:lưu|luu)\b",raw,re.I))
     if old and (re.search(r"""["“‘'][^"”’']+["”’']""",raw) or
                 re.search(r"\b(?:bao|noi|dan|khuyen) (?:dung|khong|nen)\b",fold(raw))):

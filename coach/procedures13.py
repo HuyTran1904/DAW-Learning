@@ -127,7 +127,7 @@ CONTROL_PAIRS={
 
 def exclusions(text: str) -> tuple[str,set[str]]:
     """Separate an excluded editor from the positive request before legacy fallback."""
-    names="|".join((*PLUGINS,*DEVICES,"strum","arpeggiator","vocoder","chorus","gross beat","edison",
+    names="|".join(("limiter",*PLUGINS,*DEVICES,"strum","arpeggiator","vocoder","chorus","gross beat","edison",
                     "wave candy","wave ?shaper","fast dist","peak controller","soft clipper"))
     omitted=set()
 
