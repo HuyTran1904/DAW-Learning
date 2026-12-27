@@ -92,6 +92,8 @@ def create_app(path: Path) -> FastAPI:
                 return error(403, "local_only")
             size = request.headers.get("content-length", "")
             limit=MAX_UPLOAD_BYTES if request.url.path in {"/api/v1/analyze","/api/v1/stems"} else 65536
+            if request.url.path == "/api/v1/inspect14":
+                limit=64*1024**2
             if request.url.path in {"/api/v1/pair","/api/v1/mix-coach","/api/v1/studio-review"}:
                 limit=2*MAX_UPLOAD_BYTES
             if request.url.path=="/api/v1/studio-review":
@@ -450,6 +452,8 @@ def create_app(path: Path) -> FastAPI:
     api.include_router(clap_router(path))
     from .memory13 import router as practice_router
     app.state.practice_library = path
+    from .inspect14 import router as inspection_router
+    api.include_router(inspection_router)
     api.include_router(practice_router)
     api.include_router(studies_router)
     app.include_router(api)

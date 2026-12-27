@@ -2,6 +2,7 @@ import {inCheck} from "./ClapCheck";
 import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Inspection14 } from "./Inspection14";
 import { CoachPlayer } from "./CoachPlayer";
 import { ListeningComparison } from "./ListeningComparison";
 import { CoachMemory, blank, type Prefs } from "./CoachMemory";
@@ -691,6 +692,7 @@ export function MixCoach({
           </div>
         )}
       </form>
+      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop}/> }
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
         <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
           <strong>Bắt đầu với FL Studio</strong>

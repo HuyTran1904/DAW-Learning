@@ -15,3 +15,7 @@ teach14a 1054/1054. Edge dry4 kiểm H1–H6 qua app, 3 lượt tại máy và 3
 ## 27/12/2026 · 13.3 · sau ec8d2b3
 
 FTS 328/350, MiniLM 347/350 Top 3. Hai nhánh đều thêm 32 và mất 0 ở Top 3, mất Top 1 I03.03. Đã lưu đối chiếu 350 dòng. phr2 100/100 ×4, r14b 1083/1083, Edge 6/6. Chưa mở đề 300, chưa đủ bằng chứng bật Graph hay Agent. Tiếp 13.4.
+
+## 27/12/2026 · 13.4 · sau 1709d2d
+
+inspect-http 62/62, inspect-ui2 257/257 Vitest và 3/3 Edge. Nghe bằng tai NOT RUN. Chưa cấp Gemini. Tiếp 13.5, mem14red tái hiện ba ca chưa đạt về lịch ôn, vận dụng và migration.

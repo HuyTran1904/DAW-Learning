@@ -1,0 +1,12 @@
+.inspection14 { margin: 1rem 0; background: #121e2b; border: 1px solid #3a5065; border-radius: 12px; color: #d6e3ef; overflow-wrap: anywhere }
+.inspection14 summary { padding: .85rem; cursor: pointer; color: #b3dbfb; font-weight: 600 }
+.inspection14 section { display: grid; grid-template-columns: minmax(0,1fr); padding: 0 1rem 1rem; gap:.8rem; line-height: 1.55 }
+.inspection14 details { background: #192939; border-radius: 8px }
+.inspection14 details p { padding: 0 .85rem .6rem }
+.inspection14 .inspectInputs { display: flex; flex-wrap: wrap; gap: .8rem }
+.inspection14 label { display:block; min-width:0 }
+.inspection14 :is(input:not([type=checkbox]),select,textarea) { display:block; margin-top:.25rem; max-width:100% }
+.inspection14 textarea { width:100%; min-height:5rem }
+.inspection14 :focus-visible { outline: 2px solid #88dbff; outline-offset: 2px }
+.inspection14 ol { max-height: 20rem; overflow:auto }
+.inspection14 section>button { justify-self:start }

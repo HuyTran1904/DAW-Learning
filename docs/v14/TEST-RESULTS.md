@@ -39,3 +39,7 @@ matrix14a cùng build ui14b chạy actions13.spec windows14.spec lần lượt 1
 - python -m tools.coverage13 --output DIR [--dense DIR_MODEL] [--api]. lex1 325, lex2 324, dense2 343, lex3 327. lex4 và dense4 exit 0, 328 và 347/350. Đối chiếu HTTP cả bốn chế độ, thời gian và chi tiết trong coverage-*.json. python -m tools.course_delta14 exit 0. Xem RETRIEVAL.
 - python -m tools.phrasing14, ghi JSON từng cờ. phr1 exit 0 nhưng chỉ 96/100 đúng hành động cả bốn chế độ. Sửa bỏ sót hạ lực snare, đưa giới hạn Trial và nhánh cùng kênh vào thao tác đầu. phr2 100/100 mỗi cờ theo kiểm chương đầu, dấu hiệu thao tác, có giới hạn, có cách kiểm. MRR@5 chương 1, từ chối sai 0. p95 60.08/112.39/92.27/117.13 ms khi cùng chạy hồi quy, không dùng làm baseline.
 - reg03 tools.eval13 vẫn 239/240 ×4. r14ui build ui14c cờ 11, windows14.spec course13.spec evidence12.spec 6/6 (32.3 s), exit 0. Ảnh evidence.png xác nhận 2/2 ý có nguồn, bước kiểm lại sau mở rộng.
+
+## 13.4 · Đo trên máy
+
+inspectred thiếu module, inspect1 lỗi cú pháp đã sửa. inspect-http 62/62 (2,39 s) gồm 20 + 20 + 20 ca giải tích khóa trước mã và hai kiểm tra ánh xạ, HTTP, lệch một mẫu. inspect-ui2 build, lint, typecheck, Vitest 257/257. Edge 3/3, 1366×768, 1536×864 CSS 125%, 1920×1080. Kiểm tín hiệu 400 Hz, chênh −6,0206 dB, chuyển A → B → A, trùng byte và phát tự động. Đã xem ảnh 1366. Nghe bằng tai NOT RUN. Chưa xác nhận bằng stem. Cùng đoạn do người học xác nhận và kiểm tương quan bảo thủ, có thể từ chối thay đổi lớn hoặc bỏ lọt tín hiệu tuần hoàn. Bản C đổi gain chưa chứng minh tự làm.
