@@ -39,3 +39,7 @@ PASS all12 3748 ca Python, 2 cảnh báo. PASS matrix12 24 ca rerank. PASS cài 
 ## 12.0 handoff · từ df24afa
 
 PASS Edge nguồn 943/943 ID duy nhất (106 tệp, 0 bỏ qua, 0 trượt), kitpc12 11/11, L1–3 mô phỏng df24afa đúng build. Xem docs/v12/acceptance.json và TEST-RESULTS.md. Luồng đối chứng cũ đạt 17/24, graph 24/24 theo tiêu chí máy. NOT RUN thẩm định người dạy. BLOCKED Gemini thật 0/3 do thiếu cờ và đồng ý, chưa gửi, không giữ tiền. Không phát hành. Phiên sau kiểm git status và tools.live12 --report trước, chỉ chạy --run --resume khi chủ máy đã cấp quyền, không cấp lại suất. Giữ mặc định ngoại tuyến. Cây làm việc giữ riêng ba prompt không theo dõi, không stage dữ liệu cá nhân.
+
+## 27/12/2026 · Đối soát Gemini thật tại c0532ab
+
+PASS L1, L2, L3 trên Edge với gemini-helium, 3/3 đã gửi, 0 lượt còn lại, 0,0053865 USD theo usage, giữ 0 USD. Không gọi lại. tools.accept12 đọc sổ ở mode=ro, kiểm ngữ cảnh và DOM cùng biên nhận. 35/35 pytest accept12 và followup115. 12 câu sai trong sealed12 chuyển sang misses12, khóa confirm12 gồm 108 câu cũ và 12 câu thay thế trước khi sửa. Tiếp theo sửa luồng mặc định 17/24 và phân biệt ngữ cảnh nhiều ý. Chưa có thẩm định người dạy. Ba prompt chưa theo dõi giữ riêng.

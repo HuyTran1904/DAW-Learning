@@ -1,0 +1,12 @@
+duck|fl-duck|Cần lấy tín hiệu kích từ kênh trống để nén đàn nền trong FL
+swing|fl-swing-mix|Groove chung nghe ổn nhưng shaker lắc mạnh quá, giảm riêng sao?
+quant|fl-quant|Muốn giảm lực căn đầu nốt thay vì sửa cứng toàn bộ MIDI
+eq|fl-peq2|Lọc bớt dải thấp của pad, so màu tiếng trong bản phối bằng cách nào?
+comp|web-comp|Làm sao biết nén giọng có khiến câu hát bị phẳng?
+vocal|pop-bvs|Ca từ mờ khi mở bè cao, nên nghe riêng rồi nghe cùng ra sao?
+voice|rb-voicing,mt-jazzchordvoicings|Đổi thế bấm hợp âm R&B để giọng trên đi ít hơn
+voice|rb-voicing|So tiếng hợp âm gần và mở trong một đoạn RnB
+voice|rb-voicing|Giữ bass, nhân đôi một nốt trong hợp âm có đổi chất bè không?
+form|pop-verse|Sắp xếp điểm vào hook để người nghe nhận ra phần chính
+m14|fl-quant+fl-piano|Xem đầu nốt MIDI trên lưới rồi quantize một phần
+m16|web-comp+fl-duck|Phân biệt nén bằng threshold của chính kênh và nén sidechain

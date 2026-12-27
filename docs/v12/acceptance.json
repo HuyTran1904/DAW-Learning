@@ -519,10 +519,153 @@
     }
   ],
   "live": {
-    "status": "BLOCKED",
-    "cases": [],
-    "calls": 0,
+    "status": "PASS",
+    "cases": [
+      {
+        "case": "L1",
+        "sha": "c0532ab38f2ec0ca412516358b45f5b5586ecaf9",
+        "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+        "time": "2026-12-27T03:16:17.204364+00:00",
+        "digest": "6934e7a2fadebec706bf956a2e2709addc2df0c74b97d0f64280568154210250",
+        "request_id": "25107bca-aaa7-47b4-9f14-5281cb9cb063",
+        "revision": "9a8a67a76544ed94fe8b",
+        "model": "gemini-helium",
+        "tokens": [
+          849,
+          62,
+          0
+        ],
+        "nano_usd": 1738500,
+        "elapsed_ms": 2500,
+        "http_status": 200,
+        "calls": 1,
+        "fields": [
+          "check",
+          "evidence_ids",
+          "method"
+        ],
+        "provider": "gemini",
+        "status": "applied",
+        "dom": true,
+        "held": false,
+        "source_ids": [
+          "trap-potila",
+          "fl-mixer"
+        ],
+        "used": [
+          "S1",
+          "S0"
+        ]
+      },
+      {
+        "case": "L2",
+        "sha": "c0532ab38f2ec0ca412516358b45f5b5586ecaf9",
+        "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+        "time": "2026-12-27T03:16:10.926681+00:00",
+        "digest": "13918f73f3ef12a661734fd7b6c3153dca6de69e36343390151bd090c41f1af2",
+        "request_id": "0c2db05e-b2c6-4a29-951c-43adb5108f13",
+        "revision": "a372c117e78ff247b550",
+        "model": "gemini-helium",
+        "tokens": [
+          987,
+          44,
+          0
+        ],
+        "nano_usd": 1810500,
+        "elapsed_ms": 2390,
+        "http_status": 200,
+        "calls": 1,
+        "fields": [
+          "check",
+          "evidence_ids",
+          "method"
+        ],
+        "provider": "gemini",
+        "status": "applied",
+        "dom": true,
+        "held": false,
+        "finding": "b2-grid",
+        "check_digest": "0bf4d860766e36287488a7ee0de5f909a25db6d66cf9ec033b994bef69a7d4e5"
+      },
+      {
+        "case": "L3",
+        "sha": "c0532ab38f2ec0ca412516358b45f5b5586ecaf9",
+        "build": "94021ba94c6a856894ea0e89723f03edc5d6c563bb6c285dd2eb49adc3f6e22d",
+        "time": "2026-12-27T03:16:04.214402+00:00",
+        "digest": "6bd2361f482410eebf78b2b61e30048298d069952ee95af2751133c14401ffa8",
+        "request_id": "8a105f61-349c-4bf7-95dd-5a7d23b76b4d",
+        "revision": "0153776a33d51d56c581",
+        "model": "gemini-helium",
+        "tokens": [
+          910,
+          63,
+          0
+        ],
+        "nano_usd": 1837500,
+        "elapsed_ms": 2359,
+        "http_status": 200,
+        "calls": 1,
+        "fields": [
+          "check",
+          "evidence_ids",
+          "method"
+        ],
+        "provider": "gemini",
+        "status": "applied",
+        "dom": true,
+        "held": false,
+        "source_ids": [
+          "fl-swing-mix",
+          "trap-potila"
+        ],
+        "used": [
+          "S1",
+          "S0"
+        ],
+        "trace": [
+          {
+            "tool": "chapter",
+            "ids": [],
+            "result": "conflict",
+            "covered": 0,
+            "total": 2,
+            "ms": 25,
+            "next": "expand",
+            "reason": ""
+          },
+          {
+            "tool": "graph",
+            "ids": [
+              "fl-swing-mix",
+              "trap-potila"
+            ],
+            "result": "matched",
+            "covered": 2,
+            "total": 2,
+            "ms": 1,
+            "next": "verify",
+            "reason": ""
+          },
+          {
+            "tool": "verify",
+            "ids": [
+              "fl-swing-mix",
+              "trap-potila"
+            ],
+            "result": "matched",
+            "covered": 2,
+            "total": 2,
+            "ms": 15,
+            "next": "finish",
+            "reason": "covered"
+          }
+        ]
+      }
+    ],
+    "calls": 3,
     "held": 0,
+    "estimated_usd": 0.0053865,
+    "remaining_calls": 0,
     "invoice": null
   }
 }

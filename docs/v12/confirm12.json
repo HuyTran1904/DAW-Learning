@@ -1,0 +1,21 @@
+{
+  "sha256": "b7563b3b1c364544b1c6b611d7b7af012ed4e190b68c57d6df106600d54be08a",
+  "labels": "Codex, tạm thời. Chưa có người dạy chấm độc lập.",
+  "criteria": "family|approved alternatives per intent (+ separates intents, comma separates IDs), - means abstain|prompt. Directed paths must start at a matched topic and reach a listed approved source within two steps. Same DAW, source section and generation only. No diagnosis from missing evidence.",
+  "replaced": [
+    12,
+    17,
+    24,
+    29,
+    36,
+    39,
+    43,
+    46,
+    47,
+    52,
+    74,
+    76
+  ],
+  "retained": 108,
+  "parent": "sealed12"
+}

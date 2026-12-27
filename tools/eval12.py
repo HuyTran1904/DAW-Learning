@@ -105,7 +105,7 @@ def measure(mode: str, name: str, root: Path, seed: int) -> tuple[dict,list[dict
 
 def main() -> None:
     parser=argparse.ArgumentParser()
-    parser.add_argument("--sets",nargs="+",choices=["dev12","hold12","sealed12","graph11"],default=["dev12"])
+    parser.add_argument("--sets",nargs="+",choices=["dev12","hold12","sealed12","confirm12","graph11"],default=["dev12"])
     parser.add_argument("--modes",nargs="+",choices=["fts","hybrid","graph","agent"],default=["fts","hybrid","graph"])
     parser.add_argument("--seed",type=int,default=1201)
     args=parser.parse_args()
