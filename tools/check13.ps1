@@ -1,5 +1,5 @@
 param(
- [ValidateSet("baseline","stage","final","drums")] [string]$Suite="stage",
+ [ValidateSet("baseline","stage","final","pc","drums")] [string]$Suite="stage",
  [ValidateSet("00","01","10","11")] [string]$Flags="00",
  [string[]]$Cases=@("coach12.spec","evidence12.spec","loop12.spec")
 )
@@ -51,6 +51,7 @@ if($Suite -eq "drums"){
   }
  }
 } else {
+ if($Suite -ne "pc"){
  Invoke-DawCheck "review" $py @("-m","pytest","-q","tests/test_review120.py","--tb=short")
  $tests=@("followup115","agent12","graph12","accept12","receipt_contract12","routing120","teaching12","gemini11")
  $files=@($tests|ForEach-Object {"tests/test_$_.py"})
@@ -58,15 +59,20 @@ if($Suite -eq "drums"){
  if($Suite -eq "final"){$files=@()}
  Invoke-DawCheck "python" $py (@("-m","pytest","-q","--tb=short")+$files)
  Invoke-DawCheck "retrieval" $py @("-m","tools.eval12","--sets","confirm12","--modes","fts","graph","agent","--seed","1201")
+ }
  foreach($job in "lint","typecheck","build"){Invoke-DawCheck $job $npm @("--prefix","frontend","run",$job)}
  Invoke-DawCheck "unit" $npm @("--prefix","frontend","run","test:unit","--","--maxWorkers=2")
  $pc=@("--prefix","frontend","run","test:e2e:pc","--","--workers=1")
- if($Suite -eq "final"){
+ if($Suite -in "final","pc"){
   $Cases=@()
   Invoke-DawCheck "list" $npm ($pc+@("--list"))
  }
  if((Test-Path frontend/dist/index.html) -and (Select-String -Path "$env:DAW_RUN/status.jsonl" -Pattern '"step":"build","exit":0')){
   Invoke-DawCheck "edge" $npm ($pc+$Cases+@("--output="+(Join-Path $env:DAW_RUN "results")))
+ }
+ if($Suite -in "final","pc"){
+  if(!(Test-Path "$env:DAW_RUN/edge.out")){$script:failures++}
+  else{Invoke-DawCheck "ids" $py @("-m","tools.verify_pc13",$env:DAW_RUN)}
  }
  Invoke-DawCheck "diff" "git" @("diff","--check")
 }

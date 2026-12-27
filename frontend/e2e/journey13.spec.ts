@@ -20,8 +20,14 @@ print(json.dumps([base64.b64encode(sample("${kind}",i)).decode() for i in offset
     await page.setViewportSize(kind==="hats"?{width:1920,height:1080}:{width:1366,height:768});
     await page.goto(server.url+"/today");
     for(const tab of ["learn","studio"]){
-      await page.locator('nav a[href="/'+tab+'"]').first().press("Enter");
+      const item=page.locator('nav a[href="/'+tab+'"]').first();
+      await item.focus();
+      await expect(item).toBeFocused();
+      await page.keyboard.press("Enter");
       await expect(page).toHaveURL(server.url+"/"+tab);
+      // History can change before the route layout effect moves keyboard focus.
+      await expect(item).toHaveAttribute("aria-current","page");
+      await expect(page.locator("main").first()).toBeFocused();
     }
     await page.getByRole("link",{name:"AI Coach · Phân tích bài của tôi"}).press("Enter");
     if(kind==="hats")await page.evaluate(()=>document.documentElement.style.zoom="1.25");
@@ -117,3 +123,17 @@ print(json.dumps([base64.b64encode(sample("${kind}",i)).decode() for i in offset
     await page.screenshot({path:info.outputPath(kind+"-recall.png")});
   });
 }
+
+
+test("PC 13 reopen the local library after a failed initial read @pc",async({page,server})=>{
+  await page.route("**/api/v1/home",route=>route.abort());
+  await page.goto(server.url+"/today");
+  const retry=page.getByRole("button",{name:"Không mở được thư viện · Thử lại"});
+  await expect(retry).toBeVisible();
+  await page.unroute("**/api/v1/home");
+  const ready=page.waitForResponse(r=>r.url().endsWith("/api/v1/home")&&r.ok());
+  await retry.press("Enter");
+  await ready;
+  await expect(page.locator('nav a[href="/learn"]').first()).toBeVisible();
+  await expect(retry).toHaveCount(0);
+});

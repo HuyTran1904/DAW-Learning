@@ -1,4 +1,4 @@
-# Kết quả ứng viên PC 13 · 89114fb
+# Kết quả ứng viên PC 13 · b95049f
 
 Thư mục kiểm độc lập nằm dưới .local-grading/v13. Đọc [tiến độ](PROGRESS.md) để biết các lượt trượt trước khi sửa. Không cộng dồn lượt kiểm lại vào số ca.
 
@@ -35,4 +35,14 @@ Lần chạy lại full13b trên mã ứng dụng 89114fb đạt 3.956/3.956 tro
 
 7ad3be1 tách tín hiệu kích và nốt trống nhẹ khỏi lệnh hiện nốt mờ. Giữ nguyên frontend. tools.eval13 ev13last cho kết quả phân loại giống ev13locked trên toàn bộ 240 dòng ở từng cờ, thời gian và bộ nhớ cập nhật trong regression.json. Dùng gói kit13b khi kiểm lại. Hạn chế của kiểm thử và quyết định chưa phát hành vẫn giữ nguyên.
 
-**Gói dùng kiểm cuối** nằm trong .local-grading/v13/kit13b. SHA-256 55cd7aee44317eb7855d3eccb690a69cbfc1a30c09bf04877126bc0845822e5e. PASS cài mới, 72/72 trong 20,98 giây, kiểm SHA, 922 mục gồm 350 bài, hai lượt khởi động riêng bootLast1 và bootLast2 với DB thử. Cả hai lượt đều xác nhận hash tài nguyên, HTTP 200, hai chương cho câu nhiều ý và Alt+V thuộc fl-ghost. File trợ giúp trong ZIP được chụp lúc đóng gói trước khi có kết quả cuối. Dùng báo cáo checkout khi quyết định phát hành.
+**Gói trước sửa DAW** nằm trong .local-grading/v13/kit13b. SHA-256 55cd7aee44317eb7855d3eccb690a69cbfc1a30c09bf04877126bc0845822e5e. PASS cài mới, 72/72 trong 20,98 giây, kiểm SHA, 922 mục gồm 350 bài, hai lượt khởi động riêng bootLast1 và bootLast2 với DB thử. Cả hai lượt đều xác nhận hash tài nguyên, HTTP 200, hai chương cho câu nhiều ý và Alt+V thuộc fl-ghost. File trợ giúp trong ZIP được chụp lúc đóng gói trước khi có kết quả cuối. Dùng báo cáo checkout khi quyết định phát hành.
+
+## Ứng viên b95049f
+
+Lượt Edge ban đầu ddb7c28b mất 5.774,59 giây, 951/952 qua, 1 lỗi Ghost channels, 0 bỏ qua, 0 retry, 0 flaky. Công cụ verify_pc13 đối chiếu 952 ID duy nhất, 111 tệp, 600 ảnh. Sau sửa, edgeAfterGhost trên 7ad3be1 qua 27/27 có ca 783. Python full13d 3.963 qua 622,08 giây. Mở thêm kiểm fl-main35 với cờ 10 trượt hai ca, 01 trượt một ca do từ chối chương thuộc DAW được chỉ định rõ và nhận nhầm lực hi-hat. Đã sửa, giới hạn theo nhạc cụ để giữ đúng Quantizer, 307/307 kiểm Python liên quan qua. Các gói kit13a và kit13b trước sửa chỉ dùng đối chiếu lịch sử.
+
+Chạy lại tools.eval13 ev13seal cùng 4 cờ giữ nguyên phân loại và lớp đo, kiểm 16 tác vụ bổ sung với tools.transfer13 đạt 16/16 mỗi cấu hình trên tập đã mở. Xuất phiếu mới cho b95049f vào .local-grading/v13/panel-b95049f. Trạng thái thẩm định NOT RUN.
+
+PASS full13e, 3.966 ca Python trong 693,97 giây, 0 trượt, hai cảnh báo thư viện. matched13 có ba cấu hình 13/13, cấu hình 11 có 11/13. Một lần chuyển trang còn ở /learn, một lần mở thư viện bị lỗi chưa rõ nguyên nhân. Thêm kiểm focus và aria-current cho từng trang trước khi nhấn phím tiếp, giữ timeout. Thêm ca cố ý mất kết nối rồi mở lại. Chạy Edge riêng confirmed13 đạt 14/14 mỗi cấu hình 00, 10, 01, 11 với fl-main35, actions13, course13, journey13, memory13, coach12 và evidence12. Không cộng với lượt đầy đủ. G1–G3 qua dry-run, xem dry-run.json, không có lượt thật cho 13.
+
+Gói sau sửa DAW nằm trong .local-grading/v13/kit13c, cùng hash index và mã ứng dụng b95049f. SHA-256 079c329de84624da54011adcc0644eb3b7c24224a61065cc9045c8e7130fb4be. PASS kiểm 922 mục, 350 bài, cài độc lập, 72/72 trong 24,71 giây và khởi động hai lần smoke13c1, smoke13c2. Tcl/Tk vẫn thiếu cho trình phụ cũ. Xem windows.json. Không gửi bản này ra ngoài.

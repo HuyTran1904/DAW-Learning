@@ -1,0 +1,202 @@
+{
+  "evidence": "SIMULATION ONLY, no real requests, no real usage or cost",
+  "cases": [
+    {
+      "case": "G1",
+      "mode": "mock",
+      "time": "2026-12-27T08:37:10.239055+00:00",
+      "sha": "b95049f0a58f7aa28779561a5d91afab0a56a4ec",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "status": "PASS",
+      "dom": true,
+      "id": "59e8d599-8c82-463c-9810-711bd4af8ca1",
+      "source_ids": [
+        "fl-edit"
+      ],
+      "used": [
+        "S0"
+      ],
+      "trace": [],
+      "finding": "",
+      "prompt_version": "pc-13.1",
+      "campaign": "pc13",
+      "audit": {
+        "request_id": "59e8d599-8c82-463c-9810-711bd4af8ca1",
+        "revision": "1263fd9aab6add3e5162",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "intent",
+          "evidence_ids",
+          "hypothesis",
+          "exercise",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 15,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "20824ecfdefcea0318717acbc0be13872c7c0a2f8be9567220578724f9d579c4"
+    },
+    {
+      "case": "G2",
+      "mode": "mock",
+      "time": "2026-12-27T08:37:12.224958+00:00",
+      "sha": "b95049f0a58f7aa28779561a5d91afab0a56a4ec",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "status": "PASS",
+      "dom": true,
+      "id": "64f3784b-21d8-48ed-9467-c16b1346eba4",
+      "revision": "3030dab2fff3f4d47f48",
+      "used": [
+        "M0",
+        "M1"
+      ],
+      "source_ids": [],
+      "check": "2c6e1e07b0639491b0d9e67c2309384eb39c291e28ebb0e45c10eb98d680a940",
+      "finding": "b2-grid",
+      "prompt_version": "pc-13.1",
+      "campaign": "pc13",
+      "audit": {
+        "request_id": "64f3784b-21d8-48ed-9467-c16b1346eba4",
+        "revision": "3030dab2fff3f4d47f48",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "intent",
+          "evidence_ids",
+          "hypothesis",
+          "exercise",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 0,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "cd8569172bb3eec7f6d1d368584cd3bc0140abddeaa7803f26c5ee6c8f9d4a83"
+    },
+    {
+      "case": "G3",
+      "mode": "mock",
+      "time": "2026-12-27T08:37:14.367634+00:00",
+      "sha": "b95049f0a58f7aa28779561a5d91afab0a56a4ec",
+      "build": "5fe141d2aa15e4129967d5ee1642610cbe8d9443d231cbbf930e2be5668fa882",
+      "status": "PASS",
+      "dom": true,
+      "id": "26fb5523-2dfe-4c8e-8387-24436cfc4c71",
+      "source_ids": [
+        "fl-velocity",
+        "fl-peq2"
+      ],
+      "used": [
+        "S0",
+        "S1"
+      ],
+      "trace": [
+        {
+          "goal": "procedure",
+          "tool": "chapter",
+          "ids": [],
+          "result": "conflict",
+          "covered": 0,
+          "total": 2,
+          "ms": 16,
+          "next": "expand",
+          "reason": "task_mismatch",
+          "tasks": [
+            "force",
+            "eq"
+          ],
+          "skipped": [
+            "fl-fpc"
+          ],
+          "object_code": "hi hat"
+        },
+        {
+          "goal": "procedure",
+          "tool": "graph",
+          "ids": [
+            "fl-velocity",
+            "fl-peq2"
+          ],
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "ms": 106,
+          "next": "verify",
+          "reason": "",
+          "tasks": [
+            "force",
+            "eq"
+          ],
+          "skipped": [],
+          "object_code": "hi hat"
+        },
+        {
+          "goal": "procedure",
+          "tool": "verify",
+          "ids": [
+            "fl-velocity",
+            "fl-peq2"
+          ],
+          "result": "matched",
+          "covered": 2,
+          "total": 2,
+          "ms": 13,
+          "next": "finish",
+          "reason": "covered",
+          "tasks": [
+            "force",
+            "eq"
+          ],
+          "skipped": [],
+          "object_code": "hi hat"
+        }
+      ],
+      "finding": "",
+      "prompt_version": "pc-13.1",
+      "campaign": "pc13",
+      "audit": {
+        "request_id": "26fb5523-2dfe-4c8e-8387-24436cfc4c71",
+        "revision": "4ea2d522dcfc8e7e56c0",
+        "provider": "mock",
+        "requested": "gemini-helium",
+        "received": "gemini-helium",
+        "status": "simulated",
+        "reason": "",
+        "applied": [
+          "intent",
+          "evidence_ids",
+          "hypothesis",
+          "exercise",
+          "check"
+        ],
+        "calls": 1,
+        "elapsed_ms": 15,
+        "input_tokens": 100,
+        "output_tokens": 24,
+        "thoughts": 2,
+        "usd": 0.000345,
+        "held": false,
+        "http_status": 200
+      },
+      "digest": "3c534e1d96a530954bede85282effdcc0a18f17395c83c5950bb6714fcf3a14d"
+    }
+  ]
+}
