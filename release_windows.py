@@ -120,7 +120,7 @@ def preview_files(root: Path) -> list[Path]:
                 files.extend(root/"docs/v12"/name for name in (
                     "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",
                     "LIVE-GEMINI.md", "ARCHITECTURE.md", "ROLLBACK.md", "results.json",
-                    "first.json", "errors.json",
+                    "first.json", "errors.json", "confirmed-results.json",
                 ))
             files.extend(root/"docs/v11"/name for name in (
                 "SETUP-WINDOWS.md", "TEST-RESULTS.md", "EVAL.md", "PROGRESS.md",

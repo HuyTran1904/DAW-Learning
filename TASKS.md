@@ -1713,3 +1713,7 @@ Tái hiện 20 trượt/25, sửa nhầm quantize và quan sát, sao chép bố 
 ## 27/12/2026 · Chặn nguồn cũ và kiểm ngữ cảnh từ 96b5f3a
 
 PASS 150/150 qua TestClient (confirm12 và scope12), gồm ca nhiều ý và từ chối khi không đủ căn cứ. PASS Edge edge27a 7/7 bật cả hai cờ. Xem ảnh phát hiện ví dụ ghi hi-hat dù câu hỏi về shaker, đã sửa cách gọi và thêm kiểm thử. PASS contract27b 96/96 gồm so dấu vân tay ba gói trước sinh với biên nhận gốc. Không gọi lại provider. IN_PROGRESS full27 và edge27b. Tiếp theo xác minh gói mới, cập nhật hồ sơ nghiệm thu.
+
+## 27/12/2026 · Nghiệm thu tích hợp từ 49729c1
+
+PASS đối soát L1–L3 thật tại c0532ab, so khớp Context sau sửa. PASS confirm27 đủ 124/124 ý, 0/30 nhận sai. PASS finalcards27 cả hai luồng 24/24, lint và typecheck, Vitest 233/233, pkgtests27 22/22. Không gửi lại. Giữ riêng kết quả 943 ca ở bản trước. Đang kiểm thử hồi quy bản sửa và chuẩn bị gói mới.

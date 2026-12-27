@@ -24,4 +24,4 @@ Lệnh biên dịch in hash snapshot. Vào Studio → Phân tích. Thử hỏi c
 
 ## Gemini
 
-Chỉ dùng runner từ **checkout gốc** với phụ thuộc frontend đã cài. Gói cài thử không có bộ chạy Edge. Xem [LIVE-GEMINI](LIVE-GEMINI.md) để biết quyền, mức giữ và lệnh tiếp tục. Không dùng cửa sổ PowerShell đang đặt DAW_LIBRARY cho test. Không dán khóa vào file cấu hình, terminal log hoặc Git.
+Chỉ dùng runner từ **checkout gốc** với phụ thuộc frontend đã cài. Gói cài thử không có bộ chạy Edge. Ba suất thử thật đã dùng hết. Kiểm lại bằng lệnh chỉ đọc trong [LIVE-GEMINI](LIVE-GEMINI.md). Không dùng cửa sổ PowerShell đang đặt DAW_LIBRARY cho test. Không dán khóa vào file cấu hình, terminal log hoặc Git.

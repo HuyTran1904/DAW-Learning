@@ -667,5 +667,339 @@
     "estimated_usd": 0.0053865,
     "remaining_calls": 0,
     "invoice": null
+  },
+  "followup": {
+    "date": "2026-12-27",
+    "application": "49729c1",
+    "live_repeated": false,
+    "context_hashes_match": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "retrieval": "confirmed-results.json",
+    "teaching": {
+      "status": "chưa thẩm định",
+      "cases": [
+        {
+          "id": 1,
+          "group": "voices",
+          "expected": "rb-voicing",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 2,
+          "group": "voices",
+          "expected": "mt-jazzchordvoicings",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 3,
+          "group": "voices",
+          "expected": "missing",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 4,
+          "group": "voices",
+          "expected": "closer",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 5,
+          "group": "voices",
+          "expected": "farther",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 6,
+          "group": "voices",
+          "expected": "mixed",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 7,
+          "group": "voices",
+          "expected": "equal",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 8,
+          "group": "voices",
+          "expected": "unknown",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 9,
+          "group": "hats",
+          "expected": "fl-swing-mix",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 10,
+          "group": "hats",
+          "expected": "fl-piano",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 11,
+          "group": "hats",
+          "expected": "missing",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 12,
+          "group": "hats",
+          "expected": "closer",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 13,
+          "group": "hats",
+          "expected": "farther",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 14,
+          "group": "hats",
+          "expected": "mixed",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 15,
+          "group": "hats",
+          "expected": "unknown",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 16,
+          "group": "hats",
+          "expected": "unknown",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 17,
+          "group": "hook",
+          "expected": "pop-verse",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 18,
+          "group": "hook",
+          "expected": "fl-arrange-clone",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 19,
+          "group": "hook",
+          "expected": "missing",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 20,
+          "group": "hook",
+          "expected": "closer",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 21,
+          "group": "hook",
+          "expected": "farther",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 22,
+          "group": "hook",
+          "expected": "equal",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        },
+        {
+          "id": 23,
+          "group": "hook",
+          "expected": "closer",
+          "order": [
+            "scoped",
+            "guided"
+          ],
+          "checks": {
+            "scoped": true,
+            "guided": true
+          }
+        },
+        {
+          "id": 24,
+          "group": "hook",
+          "expected": "unknown",
+          "order": [
+            "guided",
+            "scoped"
+          ],
+          "checks": {
+            "guided": true,
+            "scoped": true
+          }
+        }
+      ]
+    },
+    "api": {
+      "confirm12": 120,
+      "scope12": 30,
+      "failures": 0
+    },
+    "human_review": "NOT RUN"
   }
 }

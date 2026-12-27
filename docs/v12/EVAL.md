@@ -39,3 +39,20 @@ $env:DAW_RETRIEVAL="rerank"
 ```
 
 Nếu không có MiniLM trong thư mục trên, giữ fts và ghi nhận đường lui. Không tải model tự động. Phiếu blind.csv trộn thứ tự hai cách trình bày, để trống năm tiêu chí cho người chấm. Với MIDI, so hướng dẫn luyện nghe với hướng dẫn đo. Với câu hỏi, so luồng cũ và graph. Đối chiếu số đo, dấu, phạm vi, thao tác và nguồn là kiểm tra tự động một phần. Không coi chúng là ý kiến giáo viên.
+
+## Đo lại ngày 27/12 sau sửa định tuyến
+
+Ở 7f97f61 đã tách 12 câu sai khỏi sealed12 để làm hồi quy trong misses12.tsv và khóa confirm12. Trong 120 câu có 108 câu giữ nguyên và 12 câu thay thế. Đây là đánh giá nội bộ, chưa đủ để khẳng định khả năng tổng quát hóa với câu hỏi mới của học viên.
+
+Cùng seed và cấu hình với lần trước, thay sealed12 bằng confirm12 trong lệnh tools.eval12. Kết quả máy đọc trong [confirmed-results.json](confirmed-results.json). Peak của tiến trình 612,8 MiB.
+
+| Cách tìm | Top 1 đơn /60 | Recall@3 theo ý /124 | MRR@5 | Đủ sau cắt /30 | Nhận sai /30 | p50 / p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| FTS |29|62|0,4566|2|15|24,43 / 29,28|
+| Hybrid |28|62|0,4526|2|15|27,59 / 57,28|
+| Graph |60|124|0,8575|30|0|27,43 / 56,84|
+| Agent |60|124|0,8575|30|0|29,84 / 58,36|
+
+Hạng tính riêng từng ý, nên MRR có thể nhỏ hơn 1 cả khi đủ mọi ý trong ba nguồn đầu. Agent vẫn tắt mặc định vì chưa đo được lợi ích thêm so với graph một lượt. Graph giữ dạng tùy chọn để bảo toàn hành vi cho câu hỏi ngoài phạm vi và các DAW khác.
+
+Kiểm thêm phản hồi đầy đủ trước sửa cho thấy 17 ca từ chối còn nguồn từ luồng cũ. Đã sửa ngay trước truy xuất, kiểm lại cả 120 ca confirm12 và 30 ca giới hạn scope12 qua TestClient. Cả 150 đều đạt kiểm tra nguồn, phạm vi và dấu vết. Bộ bổ sung cùng nhóm với tập chính, không cộng vào chỉ số trên. Luồng học mặc định hiện đạt 24/24 thay cho 17/24. Chưa có chấm điểm người dạy.

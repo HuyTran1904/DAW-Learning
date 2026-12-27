@@ -1,6 +1,6 @@
 # Ứng viên PC 12.0
 
-Bản kiểm tra kỹ thuật nội bộ, chưa phát hành. Gemini thật BLOCKED L1, L2, L3. Thẩm định giáo viên NOT RUN. Xem [bảng truy xuất](EVAL.md), [lịch sử](PROGRESS.md) và [hợp đồng live](LIVE-GEMINI.md).
+Bản kiểm tra kỹ thuật nội bộ, chưa phát hành. Gemini thật PASS 3/3 trên c0532ab. Xem [biên nhận và giới hạn](LIVE-GEMINI.md). Thẩm định giáo viên NOT RUN. Xem [bảng truy xuất](EVAL.md), [lịch sử](PROGRESS.md) và [hợp đồng live](LIVE-GEMINI.md).
 
 - PASS 11.5.1 sau khi tái hiện 2 đạt, 7 trượt ở phụ lục. Kiểm sai chiều A/B, giải thích EQ sai dù trích dẫn hợp lệ, phủ định và bảo toàn trạng thái.
 - PASS 11.8 py8 181 ca, pc8b 8 ca sau khi sửa nội dung trùng.
@@ -9,7 +9,16 @@ Bản kiểm tra kỹ thuật nội bộ, chưa phát hành. Gemini thật BLOCK
 
 Những lượt chạy con không cộng dồn vào tổng. Thư mục bằng chứng riêng .local-grading/v12.
 
-## Bản thử 20c3d47
+## Nghiệm thu bổ sung 27/12/2026
+
+**PASS tích hợp Gemini thật.** Cả ba biên nhận ở c0532ab khớp với sổ chi phí, bản dựng Edge và digest preflight. L3 dùng cả GraphRAG và quyết định đổi hướng của agent. Không gửi thêm bất kỳ yêu cầu Gemini nào. Sau sửa, ba Context vẫn khớp digest gốc trong kiểm tra ngoại tuyến tại tests/test_receipt_contract12.py. Không coi đó là lần live trên backend mới.
+
+- 49729c1 sửa định tuyến theo mục đích, chặn lấy nguồn khi thiếu dữ liệu, tách hướng dẫn theo nhạc cụ trong câu hỏi với ví dụ ở tài liệu. Luồng mặc định và graph đều qua 24/24 tiêu chí xác định ở finalcards27. Chưa có người dạy chấm phiếu.
+- Graph và agent từng đạt 60/60 Top 1 đơn, 124/124 Recall@3 theo ý, 30/30 đủ nguồn nhiều ý và 0/30 nhận sai. Xem [điều kiện và hạn chế của tập kiểm](EVAL.md).
+- Kiểm API trên 120 câu chính và 30 câu bổ sung đều qua. Bộ contract27b đạt 96/96, pkgtests27 đạt 22/22, lint và typecheck thành công, Vitest 233/233. Giữ nguyên build frontend của lần live. Thư mục log ở .local-grading/v12.
+- Lệnh kiểm biên nhận chỉ đọc là `python -m tools.accept12` từ môi trường đã cài của checkout gốc. Không sử dụng lại runner live.
+
+## Bản thử 20c3d47 · kết quả ngày 26/12 trước khi sửa định tuyến
 
 - PASS lệnh `& $py -m pytest -q --tb=short` tại all12, 3748/3748 trong 532,23 giây. Hai cảnh báo phụ thuộc, không có ca bỏ qua. PASS matrix12 với rerank 24/24. PASS qwen2.5:0.5b, một lượt review76.guide thật bằng CPU, ưu tiên b4-grid, 7146 ms gồm tải 4310 ms.
 - PASS gói .local-grading/v12/kit12/DAW-Learning-2-preview-win64.zip. SHA-256 `c984940ea18507721e09bf18ce24bf8f9e060ec4e372a6a8aab71d6a7af498e5`. 905 tệp, 350 bài, index đúng SHA. Kiểm tên tệp và mẫu khóa đã biết trong mã, không thấy khóa, sổ thật, DB, log hay phiên cá nhân. Không quét bên trong wheel. Gói dùng hai thư mục wheel v10-wheels và v2-wheels, không phát hành.
@@ -36,4 +45,4 @@ npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 --output=../.local-grad
 git diff --check
 ~~~
 
-[Biên bản máy đọc được](acceptance.json) tách mô phỏng và live. Quyết định giữ bản thử nội bộ. Chưa nghiệm thu Gemini thật, thẩm định sư phạm hoặc phát hành.
+[Biên bản máy đọc được](acceptance.json) tách mô phỏng và live. Quyết định giữ bản thử nội bộ. Kết quả live được cập nhật riêng ngày 27/12. Chưa có thẩm định sư phạm hoặc phát hành.

@@ -27,7 +27,7 @@ Gói thử ngoại tuyến có sẵn wheels, offline.lock và frontend/dist ch�
 
 Trong Học tập → Làm bài nhạc đầu tiên, chọn một phong cách rồi mở bài MIDI bốn ô. Nộp A, chỉ sửa một điểm trong Piano roll và xuất B từ cùng mốc. Nghe A và B cùng ô, lưu số đo nếu cần rồi chọn **Tự làm lại không xem mẫu**. Lượt này tắt AI. Mục tiêu là tự nhận ra điều mình muốn giữ khi nghe lại.
 
-Bản thử giữ GraphRAG và bộ điều phối sau hai cờ độc lập, mặc định tắt. Gemini thật còn chờ cấp quyền và nghiệm thu. Xem [thiết lập PC](docs/v12/SETUP-WINDOWS.md), [giới hạn Gemini](docs/v12/LIVE-GEMINI.md), [kiến trúc](docs/v12/ARCHITECTURE.md), [đánh giá](docs/v12/EVAL.md), [kiểm thử](docs/v12/TEST-RESULTS.md), [khôi phục](docs/v12/ROLLBACK.md) và [tiến độ](docs/v12/PROGRESS.md).
+Bản thử giữ GraphRAG và bộ điều phối sau hai cờ độc lập, mặc định tắt. Gemini thật đã qua 3/3 ca tích hợp trên c0532ab. Đã hết suất thử tự động. Phần sửa tiếp theo được kiểm ngoại tuyến. Xem [thiết lập PC](docs/v12/SETUP-WINDOWS.md), [giới hạn Gemini](docs/v12/LIVE-GEMINI.md), [kiến trúc](docs/v12/ARCHITECTURE.md), [đánh giá](docs/v12/EVAL.md), [kiểm thử](docs/v12/TEST-RESULTS.md), [khôi phục](docs/v12/ROLLBACK.md) và [tiến độ](docs/v12/PROGRESS.md).
 
 ### Thiết lập đã có từ 11.5
 
