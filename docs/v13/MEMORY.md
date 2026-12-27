@@ -9,3 +9,5 @@ Mỗi lần ghi dùng BEGIN IMMEDIATE và mã phiên bản mới. Lỗi 409 cầ
 Bài tự làm dựa trên chế độ do người học lựa chọn. B, bản sao mẫu, đổi velocity đơn thuần, bản nhập và khác biệt có chủ ý không tạo bằng chứng tự làm mới. Hai mốc 48 giờ và 168 giờ tính từ lần tự làm đầu cho từng kỹ năng, hiển thị theo múi giờ máy. Chỉ lần tự làm khác sau hạn mới đóng mốc. Khớp mẫu vẫn có thể do chép, nên cách tính này bỏ sót cả người chơi đúng hoàn toàn. Lực đánh hiện là mục tiêu tự chọn. Sổ không suy ra mức thành thạo.
 
 Giữ nguyên lịch 12 lượt cũ trong trình duyệt. Không tự nhập và không gửi sổ SQLite cho model. Tùy chọn chia sẻ dấu hiệu lặp của lịch cũ là cơ chế riêng, mặc định tắt. Không bật Gemini để kiểm thử sổ.
+
+Khi có nhiều kỹ năng, mục tiêu tự chọn được ưu tiên. Nếu chưa chọn, sổ nhắc mốc đến hạn sớm nhất trước kỹ năng mới nhất. Khi lỗi hi-hat lặp, kiểm vị trí trong đúng ô. Ở 480 tick mỗi phách, ô 1–3 có hai nhát mỗi phách cách 240 tick. Riêng phách cuối ô 4 có bốn nhát cách 120 tick. Chỉ áp dụng cho mẫu của bài này. Dùng Solo và click để phân biệt sai vị trí với độ nhún có chủ ý.

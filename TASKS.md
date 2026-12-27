@@ -1795,3 +1795,7 @@ PASS full13d 3963 qua 622.08s, kit13b 72/72 và khởi động 2 lần, xem wind
 ## 27/12/2026 · 13.0 · b95049f ứng dụng đã chốt · kiểm cuối
 
 full13e 3966/3966 Python 693.97s. matched13 hai timeout cờ 11 ở thao tác bàn phím và mở thư viện. Không nới timeout. Thêm kiểm focus và trường hợp khởi động mất kết nối, confirmed13 14/14 mỗi cờ 00 10 01 11, tách khỏi lượt đầy đủ. Gói mới kit13c đã kiểm 72/72 sau cài riêng, xác nhận HTTP 200 hai lần và kiểm hash. Phiếu trống panel-b95049f. Dry 3/3 mô phỏng 1798360628620142300, live BLOCKED 0 USD. tools/check13.ps1 -Suite pc -Flags 00 chạy lại toàn bộ từ bản dựng mới pc-00-77b63422, lint/type/build/Vitest 257 đạt, 953 ca được liệt kê, đang chạy 1 worker. Tiếp đối chiếu log, kết luận. Bốn prompt cá nhân ngoài Git.
+
+## 27/12/2026 · 12.5 · từ f7e99fe · ôn theo đúng ô và lịch
+
+Hai lỗi mới tái hiện ở reviewDrillRed 5 qua 2 trượt. So sánh với lưới MIDI rubric75. Sửa ưu tiên lịch khi xen kỹ năng, giữ mục tiêu tự chọn, chỉ xét lượt đo độc lập. Nhắc đúng số nhát mỗi phách và vị trí bè. PASS reviewDrillGreen 10/10 trong 7,34 giây, pytest tests/test_memory13.py tests/test_journey13.py. Không thay SQLite, phép đo hoặc bản dựng. Kiểm Edge pc-00-77b63422 đang chạy. Các tệp sửa về tìm bài và báo cáo độ phủ đang kiểm riêng. Bốn prompt ngoài Git.

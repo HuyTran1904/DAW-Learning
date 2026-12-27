@@ -116,3 +116,38 @@ def test_two_tabs_and_revision(tmp_path: Path,kind: str) -> None:
             assert len(result["attempts"])==1 and result["attempts"][0]["mode"]=="imported"
         assert change("suggest",token).json()["plan"]["independent"]==0
         assert b"MThd" not in (tmp_path/"test.db.practice13.sqlite3").read_bytes()
+
+
+def test_hats_drill_respects_the_measured_bar(tmp_path: Path) -> None:
+    path=tmp_path/"book"
+    current=act(path,"suggest",act(path,"start").book)
+    for offset in (-15,20):
+        raw=sample("hats",(offset,))
+        trial=m.measure("hats",raw,b"",assess("hats",raw,b"").revision,True,False)
+        cmd=m.Command13(owner=OWNER,token=current.book.token,action="read")
+        current=m.execute(path,cmd,trial)
+    plan=current.plan
+    assert "ô 1" in plan.exercise and "hai nhát mỗi phách" in plan.exercise
+    assert "bốn nhát" not in plan.exercise
+    assert "240 tick" in plan.check and "ô 1" in plan.reason
+    assert "b1-grid" not in plan.reason
+    late=[r.model_copy(update={"finding":"b4-grid"}) for r in current.book.attempts]
+    fourth=m.advice(current.book.model_copy(update={"attempts":late}),late[-1].at)
+    assert "ô 4" in fourth.exercise and "bốn nhát" in fourth.exercise
+    assert "120 tick" in fourth.check
+
+
+def test_review_due_over_newer_skill_and_manual_override(tmp_path: Path,monkeypatch) -> None:
+    now=1800000000000
+    monkeypatch.setattr(m.time,"time",lambda:now/1000)
+    path=tmp_path/"db"
+    current=act(path,"suggest",act(path,"start").book)
+    for kind in ("voices","hats"):
+        raw=sample(kind,(1,))
+        trial=m.measure(kind,raw,b"",assess(kind,raw,b"").revision,True,False)
+        current=m.execute(path,m.Command13(owner=OWNER,token=current.book.token,action="read"),trial)
+        now+=m.DAY
+    assert current.plan.skill=="hats"
+    due=act(path,"read")
+    assert due.plan.skill=="voices" and "48 giờ" in due.plan.reason
+    assert act(path,"choose",due.book,skill="dynamics").plan.skill=="dynamics"

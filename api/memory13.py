@@ -72,7 +72,7 @@ class Command13(Model):
 
 
 DRILLS = {
-    "hats": ("Tắt Snap trên bản sao. Gõ bốn nhát ở phách cuối với lực đều, rồi bật lưới để kiểm.",
+    "hats": ("Gõ hai nhát mỗi phách ở ba ô đầu. Riêng phách cuối ô 4, chia thành bốn nhát. Giữ lực đều.",
              "Solo hi-hat, so đầu nốt ở 120 BPM. Giữ độ nhún nếu đó là chủ ý."),
     "voices": ("Giữ bass và hát riêng bè trên trước khi đặt ba nốt mỗi ô.",
                "Nghe nối hai ô rồi kiểm khoảng di chuyển từng bè. Giữ nốt cọ nếu có chủ ý."),
@@ -93,9 +93,15 @@ def schedule(entries: list[Attempt]) -> list[int]:
 def advice(book: PracticeBook13, now: int) -> Plan13 | None:
     if not book.saving or not book.personalize or book.skip_until>now:
         return None
-    history = [r for r in book.attempts if r.mode=="independent" and r.at<=now]
-    skill = book.preference or (history[-1].kind if history else "hats")
-    selected = [r for r in history if r.kind==skill]
+    history = sorted((r for r in book.attempts if r.mode=="independent"
+                      and r.confidence=="measured" and r.at<=now),key=lambda r:r.at)
+    by_skill: dict[Skill,list[Attempt]]={}
+    for r in history:
+        by_skill.setdefault(r.kind,[]).append(r)
+    overdue=min(((t,k) for k,entries in by_skill.items() for t in schedule(entries) if t<=now),
+                default=None)
+    skill = book.preference or (overdue[1] if overdue else history[-1].kind if history else "hats")
+    selected = by_skill.get(skill,[])
     exercise, check = DRILLS[skill]
     due = schedule(selected)
     recurring = len(selected)>1 and selected[-1].finding==selected[-2].finding and all(
@@ -104,14 +110,30 @@ def advice(book: PracticeBook13, now: int) -> Plan13 | None:
                  and abs(selected[-1].value)<abs(selected[-2].value))
     if recurring and not improving:
         last=selected[-1]
-        reason=f"Hai lượt tự làm khác mẫu ở {last.finding}. Gần nhất {last.value} {last.unit}."
-        exercise="Tập riêng ô "+last.finding[1]+" trong 5 phút. "+exercise
+        bar=last.finding[1]
+        where=f"ô {bar}"
+        if skill=="voices":
+            voice=last.finding[-1]
+            where+=f", bè {voice} tính từ thấp lên"
+            exercise=f"Giữ bass, hát riêng bè {voice} rồi thử lại chỗ nối với hợp âm bên cạnh."
+        elif skill=="hats":
+            exercise="Gõ hai nhát mỗi phách, giữ lực đều."
+            check="Ở 120 BPM, đối chiếu khoảng cách 240 tick trên lưới 480 tick mỗi phách."
+            if bar=="4":
+                exercise+=" Riêng phách cuối chia thành bốn nhát."
+                check+=" Phách cuối cách nhau 120 tick."
+            check+=" Solo hi-hat rồi nghe cùng click. Nếu độ nhún là chủ ý, giữ bản gốc để so."
+        reason=f"Hai lượt tự làm khác mẫu ở {where}. Gần nhất {last.value} {last.unit}."
+        exercise=f"Tập riêng ô {bar} trong 5 phút. "+exercise
     elif improving or len(selected)>1 and all(r.code=="match" for r in selected[-2:]):
         reason="Sai khác đã giảm hoặc hai lượt gần nhất khớp tiêu chí đo. Cần thử trên đoạn mới sau khoảng nghỉ."
         exercise="10 phút trong FL Studio. Dựng một đoạn mới ở 96 BPM, sau đó quay về 120 BPM cho bài nộp. "+exercise
     else:
         reason="Chưa đủ lượt tự làm lặp lại cùng dấu hiệu."
         exercise="Thử 5 phút, chưa xem mẫu. "+exercise
+    if due and due[0]<=now:
+        interval="48 giờ" if due[0]==selected[0].at+2*DAY else "7 ngày"
+        reason=f"Đến hạn ôn sau {interval}. "+reason
     if book.preference:
         reason="Theo mục tiêu bạn tự chọn. "+reason
     return Plan13(skill=skill,reason=reason,exercise=exercise,check=check,due=due,independent=len(selected))
