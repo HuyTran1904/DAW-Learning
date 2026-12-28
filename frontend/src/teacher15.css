@@ -8,3 +8,8 @@
 .lesson15 strong{color:#9ce4cf}
 .tutor15 p{margin:6px 0 10px}
 .tutor15 button:focus-visible,.teacherControls button:focus-visible{outline:2px solid #e7c498}
+
+.tutor15 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:14rem;overflow:auto;background:#10131c;padding:.8rem;font:13px/1.5 Consolas,monospace}
+.tutor15 .hint15{border-left:3px solid #9ce4cf;padding-left:12px}
+.follow15{display:flex;gap:8px;flex-wrap:wrap}
+.tutor15 strong:focus{outline:2px solid #9ce4cf;outline-offset:3px}

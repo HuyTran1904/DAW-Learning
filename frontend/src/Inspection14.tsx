@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { CoachClip } from "./models";
-import {Tutor,type Ticket} from "./Teacher15";
+import {Tutor,studyHeader,type Ticket} from "./Teacher15";
 import "./inspection14.css";
 
 type Reading={rate:number;channels:number;length:number;peak:number;at:number;rail:number;rms:number;
@@ -85,7 +85,7 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
     mapping.current?.querySelectorAll("input").forEach(i=>{if(i.value)q.set(i.name,i.value)});
     if(b){q.set("expected",result?.source??"");q.set("aligned",String(aligned))}
     try{
-      const response=await fetch("/api/v1/inspect14?"+q,{method:"POST",headers:{"x-classroom":"1",...(teacher?{"x-teacher15":"preview"}:{})},
+      const response=await fetch("/api/v1/inspect14?"+q,{method:"POST",headers:{"x-classroom":"1",...(teacher?studyHeader("inspect"):{})},
         body:b?new Blob([a,b]):a,signal:ctl.signal});
       const value=await response.json();
       if(ctl.signal.aborted)return;

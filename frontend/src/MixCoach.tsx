@@ -1,4 +1,4 @@
-import {TeacherControls,Tutor,stopDaily} from "./Teacher15";
+import {TeacherControls,Tutor,stopDaily,studyHeader} from "./Teacher15";
 import {inCheck} from "./ClapCheck";
 import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
@@ -358,7 +358,7 @@ export function MixCoach({
         signal: abort.signal,
         headers: {
           "x-classroom": "1",
-          ...(teacher&&!blind&&!demo&&!card&&!shortcut?{"x-teacher15":"preview"}:{}),
+          ...(teacher&&!blind&&!demo&&!card&&!shortcut?studyHeader("chat"):{}),
           "x-question": encodeURIComponent(body),
         },
         body: new Blob([...(a ? [a] : []), ...(b ? [b] : [])]),
@@ -1115,7 +1115,7 @@ export function MixCoach({
           )}
         </article>
       )}
-      {!ear && !blind && !focus && <Inspection14 key={"inspection-"+scope} stop={stop} teacher={teacher}/> }
+      {!ear && !blind && !focus && <Inspection14 key={JSON.stringify(["inspection",scope,prefs.goal,prefs.level,genre,epoch])} stop={stop} teacher={teacher}/> }
       {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
       {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       {!ear && !blind && !focus && <div className="atelierCoachMicroConsole"><div className="tools microRow">

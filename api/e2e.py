@@ -21,7 +21,12 @@ def main() -> None:
             # The parent still waits for this process to exit before restarting.
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(("127.0.0.1", int(sys.argv[2])))
-        server = uvicorn.Server(uvicorn.Config(create_app(root/"test.sqlite3"), log_level="error", loop=SERVER_LOOP))
+        app=create_app(root/"test.sqlite3")
+        if sys.argv[3:]==["--mock-teacher"]:
+            import httpx
+            from tools.live15 import rehearsal
+            app.state.mock15=httpx.MockTransport(rehearsal)
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error", loop=SERVER_LOOP))
 
         def monitor() -> None:
             while not server.started:

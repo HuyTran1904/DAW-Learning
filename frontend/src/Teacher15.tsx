@@ -15,9 +15,14 @@ const errors:Record<string,string>={
   model:"Phiên bản model chưa đúng.",revoked:"Nguồn không còn hiệu lực.",refused:"Model từ chối trả lời.",
   stale:"Lượt đã cũ.",cancelled:"Đã hủy.",disabled:"Đã tắt kết nối.",
 };
-async function call<T>(route:string,data?:object,signal?:AbortSignal):Promise<T>{
+// Each tab has separate question and file contexts. Never persist the tokens.
+const contexts={chat:crypto.randomUUID().replaceAll("-",""),inspect:crypto.randomUUID().replaceAll("-","")};
+export function studyHeader(source:keyof typeof contexts){
+  return {"x-teacher15":"preview","x-study15":contexts[source]};
+}
+async function call<T>(route:string,data?:object,signal?:AbortSignal,owner?:string):Promise<T>{
   const r=await fetch("/api/v1/teacher15"+route,{method:data?"POST":"GET",signal,
-    headers:{"x-classroom":"1","content-type":"application/json"},body:data?JSON.stringify(data):undefined});
+    headers:{"x-classroom":"1",...(owner?{"x-study15":owner}:{}),"content-type":"application/json"},body:data?JSON.stringify(data):undefined});
   if(!r.ok)throw Error();
   return r.json();
 }
@@ -61,6 +66,19 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
   const [s,set]=useState<Status>(),[msg,say]=useState(""),[result,show]=useState<Answer>();
   const [draft,preview]=useState(ticket),[busy,wait]=useState(false);
   const pending=useRef<AbortController|null>(null);
+  const current=useRef(ticket?.id);
+  const owner=["MIDI","WAV"].includes(ticket?.preview.intent??"")?contexts.inspect:contexts.chat;
+  const first=useRef<HTMLElement>(null);
+  const mounted=useRef(false);
+  useEffect(()=>{
+    mounted.current=true;
+    return ()=>{
+      mounted.current=false;
+      // StrictMode runs a synchronous setup/cleanup pair on mount.
+      queueMicrotask(()=>{if(!mounted.current&&current.current)
+        void call("/close",{id:current.current},undefined,owner).catch(()=>{})});
+    };
+  },[owner]);
   useEffect(()=>{
     const c=new AbortController();
     call<Status>("",undefined,c.signal).then(set).catch(()=>{if(!c.signal.aborted)say("Không đọc được hạn mức.")});
@@ -74,7 +92,7 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
     try{
       const g=s.active?s:await call<Status>("/grant",{scope:"daily",operation:"approve"},c.signal);
       if(c.signal.aborted)return;
-      const a=await call<Answer>("/send",{epoch:g.epoch,id},c.signal);
+      const a=await call<Answer>("/send",{epoch:g.epoch,id},c.signal,owner);
       if(c.signal.aborted||a.audit.id!==id||a.audit.revision!==p.revision)return;
       const balance=await call<Status>("",undefined,c.signal).catch(()=>undefined);
       if(c.signal.aborted)return;
@@ -84,25 +102,41 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
     }catch{if(!c.signal.aborted)say("Đã chuyển về ngoại tuyến · mất kết nối hoặc lượt đã hết hạn. Kiểm tra chi phí trước khi hỏi mới.")}
     finally{if(pending.current===c){pending.current=null;wait(false)}}
   }
-  async function simpler(){
+  async function follow(choice:string){
+    if(pending.current)return;
+    const c=new AbortController();pending.current=c;wait(true);
     try{
-      const next=await call<Ticket>("/follow",{id});
+      const next=await call<Ticket>("/follow",{id,choice},c.signal,owner);
+      if(c.signal.aborted||next.preview.revision!==p.revision)return;
+      current.current=next.id;
       preview(next);show(undefined);say("");
-    }catch{say("Hãy đo hoặc hỏi lại để làm mới bằng chứng.")}
+      requestAnimationFrame(()=>first.current?.focus());
+    }catch{if(!c.signal.aborted)say("Hãy đo hoặc hỏi lại để làm mới bằng chứng.")}
+    finally{if(pending.current===c){pending.current=null;wait(false)}}
   }
+  const targets=p.steps.filter(v=>v.startsWith("force ")).map(v=>v.split(" ")[1]);
+  const more=!busy&&!msg&&p.reported.length<2&&<div className="follow15">
+    {p.follow!=="easier"&&<button type="button" onClick={()=>void follow("easier")}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
+    {targets.length>=2&&!p.focus&&<button type="button" onClick={()=>void follow("second")}>Cái sau em vẫn chưa nghe ra</button>}
+    {(p.focus||targets.length===1)&&!p.tried.length&&<button type="button" onClick={()=>void follow("masked")}>Em đã solo rồi, nghe chung vẫn bị chìm</button>}
+    {["gain","pair"].includes(p.basis)&&!p.tried.length&&<button type="button" onClick={()=>void follow("reversed")}>Em đã đảo thứ tự, vẫn nghe giống nhau</button>}
+  </div>;
+  const hint=p.follow==="second"?"Nghe riêng "+p.focus+" trong một ô. Gõ theo từng tiếng, rồi mở cả nhịp và gõ lại cùng chỗ.":
+    p.follow==="masked"?"Lần này giữ cả nhịp. Đổi qua lại giữa bản gốc và bản chỉ sửa lực "+(p.focus||targets[0])+". Gõ theo điểm vào. Nếu vẫn như cũ, kiểm tra nhạc cụ có phản ứng với lực đánh không.":
+    p.follow==="reversed"?"Che nhãn, lặp một đoạn ngắn cùng mốc sau cân mức. Nếu vẫn giống nhau, ghi nhận điều đó. Không cần đoán bản hay hơn.":
+    p.follow==="easier"?(p.basis==="gain"?"Hình dung cùng một câu nói được phát to rồi nhỏ. Cân mức và nghe lại cùng từ đầu câu.":"Chỉ thử bước đầu trên bản sao rồi so lại đúng vị trí đó."):"";
   const a=result?.lesson;
   return <div className="tutor15">
     {!result&&<>
-      <strong>{p.follow?"Giải thích dễ hơn · cùng dữ kiện":"Trả lời trên máy · mời Gemini giảng thêm"}</strong>
+      <strong tabIndex={-1} ref={first}>{p.follow==="easier"?"Giải thích dễ hơn · cùng dữ kiện":p.follow?"Thử cách khác trên máy":"Trả lời trên máy · mời Gemini giảng thêm"}</strong>
+      {hint&&<p className="hint15">{hint}</p>}
       <p>{p.facts.join(" · ")}</p>
       <details><summary>Xem dữ liệu gửi Google</summary>
-        <p>{p.intent} · {p.level} · {p.goal} · {p.style} · {p.confidence} · {p.follow}</p>
-        <p>{p.steps.map((v,i)=>p.actions[i]+" · "+v).join(" / ")}</p>
-        <p>{p.constraints.join(" · ")} · {p.ids.join(", ")} · mã lượt {p.revision}</p>
+        <pre>{JSON.stringify(p,null,2)}</pre>
         <small>Không gửi câu gốc, tệp hoặc sổ học. Nội dung ở gói miễn phí có thể được Google dùng để cải thiện dịch vụ.</small>
       </details>
       {s&&<small>{s.active?s.remaining+" lượt còn lại · hết hạn "+new Date(s.expires*1000).toLocaleString("vi-VN"):"Tối đa 6 lượt trong 24 giờ · trần 0,10 USD"} · dự phòng {s.estimate.toFixed(6)} USD mỗi lượt, chịu hạn mức tháng.</small>}
-      {!p.follow&&!busy&&<button type="button" onClick={()=>void simpler()}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
+      {more}
       {busy?<button type="button" onClick={()=>{pending.current?.abort();pending.current=null;wait(false);say("Đã dừng chờ. Lượt đã gửi có thể tính phí.")}}>Hủy gửi</button>:
         s&&(s.configured||s.simulation)?<button className="cta" type="button" disabled={!!msg||s.active&&!s.remaining||!s.active&&s.scope==="matrix"} onClick={()=>void submit()}>
           {s.active?"Xác nhận gửi Gemini":"Duyệt dùng hằng ngày và gửi"}</button>:<small>Chưa có khóa · tiếp tục học trên máy.</small>}
@@ -111,7 +145,7 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
       <strong>{result.audit.provider==="gemini"?"Gemini đã trả lời":"Mô phỏng · chưa gọi Gemini"}</strong>
       <p>{a.explanation}</p><p>{a.hypothesis}</p><b>Thử trên bản sao</b><p>{a.exercise}</p>
       <p>{a.self_check} {a.follow_up}</p><small>{a.uncertainty} · Căn cứ {p.ids.join(", ")} · thao tác và số đo từ máy</small>
-      {!p.follow&&<button type="button" onClick={()=>void simpler()}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
+      {more}
     </section>}
     {result&&<small>{result.audit.ms} ms · {result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · {s?"còn "+s.remaining+" lượt":"chưa cập nhật được số lượt"}</small>}
     <span role="status">{msg}</span>

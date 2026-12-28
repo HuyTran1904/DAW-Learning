@@ -426,6 +426,11 @@ export type EvidencePreview15 = {
   style: string;
   revision: string;
   follow: string;
+  focus: string;
+  tried: Array<string>;
+  reported: Array<string>;
+  taught: Array<string>;
+  basis: string;
 };
 export type Exercise = {
   draft: Draft;
@@ -448,6 +453,10 @@ export type Finding = {
   check: string;
   direction?: "closer" | "farther" | "equal" | "unknown";
   metric?: MetricPair | null;
+};
+export type Follow = {
+  id: string;
+  choice?: "easier" | "second" | "masked" | "reversed";
 };
 export type Foundation = {
   id: string;

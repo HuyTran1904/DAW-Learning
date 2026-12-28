@@ -14,6 +14,7 @@ from pydantic import Field
 
 from coach import knowledge as kb, quota15 as quota, teacher15 as teacher
 from coach.budget11 import Budget
+from coach.intent import fold
 from coach.clauses14 import normalized
 from coach.gemini11 import PRIVATE,Strict
 from .mix_coach import Advice,Question,TeacherTicket15
@@ -30,8 +31,21 @@ class Ticket(Strict):
     id:str=Field(pattern="^[a-f0-9]{32}$")
 
 
+class Follow(Ticket):
+    choice:Literal["easier","second","masked","reversed"]="easier"
+
+
 class Send(Ticket):
     epoch:str=Field(pattern="^[a-f0-9]{32}$")
+
+
+@dataclass
+class Session:
+    original:teacher.Packet
+    owner:str
+    expires:float
+    latest:str=""
+    prior:tuple[str,...]=()
 
 
 @dataclass
@@ -42,6 +56,7 @@ class Pending:
     expires:float
     used:bool=False
     applied:bool=False
+    session:str=""
 
     def current(self) -> bool:
         if time.monotonic()>=self.expires:
@@ -121,23 +136,59 @@ def draft(q:Question,a:Advice) -> Pending|None:
     return Pending(p,a.index_version,ids,time.monotonic()+600)
 
 
+def owner(request:Request) -> str:
+    value=request.headers.get("x-study15","")
+    if value and not re.fullmatch("[a-f0-9]{32}",value):
+        raise HTTPException(422)
+    return value
+
+
+def forget(request:Request,sid:str) -> None:
+    state=request.app.state
+    if session:=state.sessions15.pop(sid,None):
+        state.tickets15.pop(session.latest,None)
+
+
 def register(request:Request,item:Pending|None) -> TeacherTicket15|None:
-    if not item:
-        return None
-    tickets:OrderedDict=request.app.state.tickets15
-    while tickets and (len(tickets)>=64 or next(iter(tickets.values())).expires<=time.monotonic()):
-        tickets.popitem(last=False)
-    uid=uuid4().hex
-    tickets[uid]=item
+    state=request.app.state
+    sessions:OrderedDict[str,Session]=state.sessions15
+    tab=owner(request)
+    if not item or not item.session:
+        for sid,session in list(sessions.items()):
+            if session.expires<=time.monotonic() or tab and session.owner==tab:
+                forget(request,sid)
+        if not item:
+            return None
+        while len(sessions)>=64:
+            forget(request,next(iter(sessions)))
+        item.session=uuid4().hex
+        sessions[item.session]=Session(item.packet,tab,item.expires)
+    session=sessions[item.session]
+    state.tickets15.pop(session.latest,None)
+    uid=session.latest=uuid4().hex
+    state.tickets15[uid]=item
     preview={k:list(v) if isinstance(v,tuple) else v for k,v in item.packet.preview().items()}
     return TeacherTicket15(id=uid,preview=preview)
 
 
+def active(request:Request,item:Pending,uid:str) -> bool:
+    session=request.app.state.sessions15.get(item.session)
+    return bool(session and session.latest==uid and session.owner==owner(request) and item.current())
+
+
 def pending(request:Request,uid:str) -> Pending:
     item=request.app.state.tickets15.get(uid)
-    if not item or not item.current():
+    if not item or not active(request,item,uid):
         raise HTTPException(409,"Dữ kiện đã thay đổi. Hãy hỏi hoặc đo lại.")
     return item
+
+
+@router.post("/close")
+async def close(request:Request,item:Ticket) -> dict:
+    current=request.app.state.tickets15.get(item.id)
+    if current and active(request,current,item.id):
+        forget(request,current.session)
+    return {}
 
 
 def ledger(request:Request) -> Budget:
@@ -152,12 +203,15 @@ def status(request:Request) -> dict:
 
 
 @router.post("/grant")
-def grant(request:Request,item:Grant) -> dict:
+async def grant(request:Request,item:Grant) -> dict:
     if getattr(request.app.state,"trial12",None) or getattr(request.app.state,"matrix15",""):
         raise HTTPException(403)
     b=ledger(request)
     if item.operation=="stop":
         quota.revoke(b,item.scope)
+        if item.scope=="daily":
+            for sid in list(request.app.state.sessions15):
+                forget(request,sid)
     else:
         if not os.getenv("GEMINI_API_KEY","").strip() and not getattr(request.app.state,"mock15",None):
             raise HTTPException(403,"Chưa có khóa.")
@@ -166,13 +220,36 @@ def grant(request:Request,item:Grant) -> dict:
 
 
 @router.post("/follow")
-async def follow(request:Request,item:Ticket) -> TeacherTicket15:
+async def follow(request:Request,item:Follow) -> TeacherTicket15:
     old=pending(request,item.id)
-    if old.used and not old.applied or old.packet.follow:
+    p=old.packet
+    if old.used and not old.applied or len(p.reported)>=2 or item.choice==p.follow:
         raise HTTPException(409)
-    old.used=True
-    old.applied=False
-    result=register(request,replace(old,packet=replace(old.packet,follow="easier",level="new"),used=False,applied=False))
+    targets=[s.split()[1] for s in p.steps if s.startswith("force ")]
+    target=p.focus
+    tried=p.tried
+    if item.choice=="second":
+        if len(targets)<2:
+            raise HTTPException(409,"Cần hai kênh để chọn kênh thứ hai.")
+        target=targets[1]
+        report="unclear"
+    elif item.choice=="masked":
+        if not target and len(targets)!=1:
+            raise HTTPException(409,"Bạn đã nghe riêng kênh nào?")
+        target=target or targets[0]
+        tried+=("solo "+target,)
+        report="masked in mix"
+    elif item.choice=="reversed":
+        if p.intent!="WAV" or p.basis not in ("gain","pair"):
+            raise HTTPException(409,"Cần so hai bản cùng đoạn.")
+        tried+=("reverse AB",)
+        report="indistinct"
+    else:
+        report="needs simpler example"
+    taught=p.taught+((p.follow or "initial",) if old.applied else ())
+    updated=replace(p,follow=item.choice,focus=target,tried=tried,
+                    reported=p.reported+(report,),taught=taught)
+    result=register(request,replace(old,packet=updated,used=False,applied=False))
     assert result is not None
     return result
 
@@ -185,7 +262,10 @@ async def send(request:Request,item:Send) -> dict:
     if ticket.used:
         raise HTTPException(409)
     ticket.used=True
-    result=await teacher.generate(ledger(request),ticket.packet,item.id,item.epoch,ticket.current,
-        request.is_disconnected,getattr(request.app.state,"matrix15",""),getattr(request.app.state,"mock15",None))
+    session=request.app.state.sessions15[ticket.session]
+    result=await teacher.generate(ledger(request),ticket.packet,item.id,item.epoch,lambda:active(request,ticket,item.id),
+        request.is_disconnected,getattr(request.app.state,"matrix15",""),getattr(request.app.state,"mock15",None),session.prior)
     ticket.applied=result["lesson"] is not None
+    if ticket.applied:
+        session.prior+=tuple(fold(result["lesson"][key]) for key in ("exercise","explanation"))
     return result

@@ -1,15 +1,7 @@
 import { test } from "./server";
 import { expect } from "@playwright/test";
 
-function calibration(gain:number){
-  const b=Buffer.alloc(44+96000);
-  b.write("RIFF");b.writeUInt32LE(b.length-8,4);b.write("WAVEfmt ",8);
-  b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
-  b.writeUInt32LE(48000,24);b.writeUInt32LE(96000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);
-  b.write("data",36);b.writeUInt32LE(96000,40);
-  for(let i=0;i<48000;i++)b.writeInt16LE(gain*Math.round(4000*Math.sin(i*Math.PI/60)),44+2*i);
-  return {name:"test.wav",mimeType:"audio/wav",buffer:b};
-}
+import {calibration} from "./signal151";
 for(const [width,height,zoom] of [[1366,768,1],[1536,864,1.25],[1920,1080,1]]) {
   test("PC inspection "+width+" @pc",async({page,server},info)=>{
     const errors:string[]=[];

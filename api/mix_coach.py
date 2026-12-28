@@ -162,6 +162,11 @@ class EvidencePreview15(Model):
     style: str
     revision: str
     follow: str
+    focus: str
+    tried: list[str]
+    reported: list[str]
+    taught: list[str]
+    basis: str
 
 
 class TeacherTicket15(Model):

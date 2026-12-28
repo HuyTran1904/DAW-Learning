@@ -31,6 +31,11 @@ class Packet:
     constraints: tuple[str,...]=()
     confidence: str="explicit"
     follow: str=""
+    focus: str=""
+    tried: tuple[str,...]=()
+    reported: tuple[str,...]=()
+    taught: tuple[str,...]=()
+    basis: str="procedure"
 
     def preview(self) -> dict:
         return {**asdict(self),"actions":["A"+str(i) for i in range(len(self.steps))]}
@@ -90,6 +95,16 @@ def instruction(p:Packet) -> str:
         focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
     if p.follow=="easier":
         focus+=" Lần này dùng ví dụ đời thường thật ngắn. Đếm nhịp hoặc ngân theo khi nghe, như đang chỉ cho người mới."
+    if p.follow=="second":
+        focus=("Chỉ tập trung vào kênh đang được nhắc ở focus. Cho nghe riêng và gõ tay theo tiếng đó "
+               "rồi nghe trên nền nhịp. Chưa biết nhạc cụ có đáp ứng lực đánh không.")
+    elif p.follow=="masked":
+        focus=("Học viên đã nghe riêng rồi nhưng vẫn thấy chìm khi nghe chung. Không lặp cách nghe riêng. "
+               "Giữ nguyên nền, đối chiếu hai bản chỉ khác lực kênh focus. Gõ theo điểm vào để kiểm lại. "
+               "Không quy nguyên nhân cho một nhạc cụ cụ thể.")
+    elif p.follow=="reversed":
+        focus+=(" Học viên đã đảo thứ tự mà chưa phân biệt được. Không lặp phép đảo. "
+                "Khoanh cùng một đoạn ngắn, che nhãn và thử lại ở cùng mức, chấp nhận nghe giống nhau.")
     return CONTRACT+"\n"+focus
 
 
@@ -196,7 +211,8 @@ async def metadata() -> str:
 
 async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool],
                    disconnected:Callable[[],Awaitable[bool]],case:str="",
-                   transport:httpx.MockTransport|None=None) -> dict:
+                   transport:httpx.MockTransport|None=None,
+                   prior:tuple[str,...]=()) -> dict:
     start=time.monotonic()
     scope:q.Scope="matrix" if case else "daily"
     mock=transport is not None
@@ -265,12 +281,14 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         part,=[x for x in parts if "text" in x and not x.get("thought")]
         try:
             lesson=validate(p,json.loads(part["text"]))
+            if fold(lesson.exercise) in prior or fold(lesson.explanation) in prior:
+                raise ValueError("repeated")
         except ValueError as exc:
             if (len(exc.args)==3 and exc.args[0]=="claim" and type(exc.args[1]) is int and
                 exc.args[2] in ("length","private","characters","instruction","assumption")):
                 audit.update(gate="claim",field=exc.args[1],category=exc.args[2])
             else:
-                audit["gate"]=next((gate for gate in ("grounding","hypothesis","scope") if exc.args==(gate,)),"schema")
+                audit["gate"]=next((gate for gate in ("grounding","hypothesis","scope","repeated") if exc.args==(gate,)),"schema")
             return finish("format")
         if not allowed() or await disconnected():
             return finish("stale")

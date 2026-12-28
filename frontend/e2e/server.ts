@@ -7,13 +7,15 @@ import { tmpdir } from "node:os";
 import { createInterface } from "node:readline";
 
 export const test = base.extend<{
+  simulateTeacher: boolean;
   server: {
     url: string;
     restart: () => Promise<void>;
     stop: () => Promise<void>;
   };
 }>({
-  server: async ({}, use) => {
+  simulateTeacher: [false, {option:true}],
+  server: async ({simulateTeacher}, use) => {
     const root = await mkdtemp(join(tmpdir(), "daw-react-"));
     let port = "0";
     const start = async () => {
@@ -21,7 +23,7 @@ export const test = base.extend<{
         process.platform === "win32"
           ? ".venv/Scripts/python.exe"
           : ".venv/bin/python",
-        ["-u", "-m", "api.e2e", root, port],
+        ["-u", "-m", "api.e2e", root, port, ...(simulateTeacher?["--mock-teacher"]:[])],
         {
           cwd: process.env.DAW_TEST_ROOT || "..",
           // Keep the index across restarts of this test only. An inherited

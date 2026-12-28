@@ -35,6 +35,17 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
         explanation="Hãy hình dung tiếng bước chân đều khi đếm thầm." if p["follow"] else "So từng chỗ giúp tai nhận ra sự khác biệt.",
         exercise="Thử ngân theo một đoạn ngắn.",self_check="Đảo thứ tự nghe rồi kiểm lại.",
         follow_up="Bạn nhận ra điểm khác ở đâu?",uncertainty="Cảm giác còn tùy đoạn nhạc.")
+    if p["follow"]=="second":
+        example.update(explanation="Gõ tay theo tiếng riêng giúp nhớ lúc tiếng đó xuất hiện.",
+                       exercise="Thử gõ theo từng tiếng rồi nghe lại cả nhịp.")
+    if p["follow"]=="masked":
+        example.update(explanation="Giữ nguyên nền giúp bạn so điểm nhấn trong cả câu.",
+                       exercise="Thử gõ theo lúc tiếng trống xuất hiện trên nền nhịp.")
+    if p["follow"]=="reversed":
+        example.update(explanation="Che tên bản nghe giúp bạn tập trung vào cùng một chỗ.",
+                       exercise="Thử nghe một đoạn ngắn khi chưa nhìn tên bản.")
+    if p["follow"]=="easier":
+        example.update(exercise="Thử đếm thầm khi nghe cùng một đoạn ngắn.")
     return httpx.Response(200,json=dict(modelVersion=quota.MODEL,
         candidates=[dict(finishReason="STOP",content=dict(parts=[dict(text=json.dumps(example))]))],
         usageMetadata=dict(promptTokenCount=140,candidatesTokenCount=110,thoughtsTokenCount=10,totalTokenCount=260)))

@@ -311,6 +311,7 @@ def create_app(path: Path) -> FastAPI:
     from collections import OrderedDict
     from . import teacher15
     app.state.tickets15=OrderedDict()
+    app.state.sessions15=OrderedDict()
     api.include_router(teacher15.router)
     app.state.library11 = path
 
