@@ -23,3 +23,8 @@ t2/test.log exit 0, 293/293 gồm ba review và test_teacher15, gemini11, teachi
 ## 28/12/2026 · 14.3 kỹ thuật sau f2711e1
 
 ux2/ui* lint, typecheck, build, 257 Vitest, 10/10 Edge. r3/test.log 298/298 trong 24,86 s gồm 165, eval.log 300/300 mỗi cờ, exit 0. tools.live15 --report chỉ đọc. --preflight xác minh metadata Google nhưng BLOCKED permission. --dry-run --cases G1 G2 G3 qua cả ba, đối chiếu biên nhận và nội dung hiển thị, ảnh G2 trong dry-1798439567555953300. Không gọi sinh thật. Tiếp 14.4 và G4–G6, fred/red.log thiếu focus15.
+
+
+## 28/12/2026 · 14.4 sau 1116716
+
+f1/test.log 303/303 trong 18,62 s gồm 165 và 49 test_focus15. ux4 lint, typecheck, 257 Vitest, build, 5/5 Edge. dry-1798439862202110000 kiểm UI và sổ bằng transport mô phỏng G1–G6, đã xem G4.png. Các lệnh exit 0. Đã nhận quyền chủ máy tối đa 6 lượt G1–G6 trong 24 giờ sau kích hoạt, trần 0,10 USD tổng, chỉ dữ kiện thử, chưa kích hoạt. Không cấp quyền dùng hằng ngày. Tiếp kiểm 12 hành trình 14.5.

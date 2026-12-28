@@ -98,6 +98,7 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
         <small>Không gửi câu gốc, tệp hoặc sổ học. Nội dung ở gói miễn phí có thể được Google dùng để cải thiện dịch vụ.</small>
       </details>
       {s&&<small>{s.active?s.remaining+" lượt còn lại · hết hạn "+new Date(s.expires*1000).toLocaleString("vi-VN"):"Tối đa 6 lượt trong 24 giờ · trần 0,10 USD"} · dự phòng {s.estimate.toFixed(6)} USD mỗi lượt, chịu hạn mức tháng.</small>}
+      {!p.follow&&!busy&&<button type="button" onClick={()=>void simpler()}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
       {busy?<button type="button" onClick={()=>{pending.current?.abort();pending.current=null;wait(false);say("Đã dừng chờ. Lượt đã gửi có thể tính phí.")}}>Hủy gửi</button>:
         s&&(s.configured||s.simulation)?<button className="cta" type="button" disabled={!!msg||s.active&&!s.remaining||!s.active&&s.scope==="matrix"} onClick={()=>void submit()}>
           {s.active?"Xác nhận gửi Gemini":"Duyệt dùng hằng ngày và gửi"}</button>:<small>Chưa có khóa · tiếp tục học trên máy.</small>}

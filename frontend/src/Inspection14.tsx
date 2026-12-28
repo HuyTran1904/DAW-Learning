@@ -10,13 +10,10 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
   seconds:number;duration:number;ticks:number;sustain:number};
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
-type Result={teacher15?:Ticket;source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
+type Result={teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
+  card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
-const tips={
-  "R&B":"Tắt một bè trong khoảng nghỉ của vocal. Hát lại câu chính, giữ bản thưa nếu nghe rõ lời hơn mà vẫn liền câu.",
-  Trap:"Solo hi-hat rồi thêm 808 và kick. Thử rút một đuôi 808 trước kick kế. Hoàn tác nếu mất độ nảy.",
-  Pop:"Đặt đoạn cuối verse cạnh đầu chorus. Thử bỏ một lớp trước hook rồi hát qua điểm nối. Hoàn tác nếu giọng bị hụt điểm tựa."
-};
+const styles=["R&B","Pop R&B","Neo-Soul","Trap","Trap Soul","Pop","V-Pop","Ballad","Mix"];
 const num=(v:number)=>v.toFixed(4);
 function Notes({m}:{m:Map14}){
   const n=m.notes.find(x=>x.offset!==0)??m.notes[0];
@@ -38,7 +35,7 @@ function Notes({m}:{m:Map14}){
 function Signals({r,stop,say}:{r:Result;stop?:()=>void;say:(s:string)=>void}){
   const p=r.pair, x=r.rows[0];
   return <>
-    <CoachPlayer key={p?.revision||r.source} clips={r.clips} range={[0,x.length]} say={say} stop={stop}/>
+    <CoachPlayer key={p?.revision||r.source} clips={r.clips} cue={r.card?.at} range={[0,x.length]} say={say} stop={stop}/>
     {p?<><strong>{p.uncertain?"Chưa đủ chắc chắn vì tín hiệu gần mức nhiễu lượng tử.":p.same_shape?"Hai dạng sóng trùng sau cân mức trong sai số đo. Chưa có bằng chứng tiến bộ.":"Nghe lại hai nửa sau khi cân RMS."}</strong>
       <p>B trừ A · {num(p.delta)} dB RMS gốc. Khi bật cân RMS, bù A {num(p.trim[0])} dB, B {num(p.trim[1])} dB.
       Mốc chia {num(Math.ceil(x.length*x.rate/2)/x.rate)} s. RMS tuyến tính nửa đầu thay đổi {num(p.changes[0])}, nửa sau {num(p.changes[1])}. To hơn chưa chắc tốt hơn.</p></>:
@@ -67,6 +64,7 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   const [previous,remember]=useState<string[]>([]);
   const [a,setA]=useState<File>(),[b,setB]=useState<File>(),[result,set]=useState<Result>();
   const [status,say]=useState(""),[busy,wait]=useState(false),[aligned,confirm]=useState(false);
+  const [goal,aim]=useState("auto"),[role,assign]=useState("unknown");
   const [style,choose]=useState(""),[why,explain]=useState(""),[round,next]=useState(0);
   const pending=useRef<AbortController|null>(null);
   const ext=a?.name.split(".").pop()?.toLowerCase(), midi=ext==="mid"||ext==="midi";
@@ -77,12 +75,12 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   }
   async function run(){
     if(!a)return;
-    if(!ext||!["mid","midi","wav"].includes(ext)||b&&!b.name.toLowerCase().endsWith(".wav")||
-        !a.size||a.size>(midi?524288:33554432)||b&&(!b.size||b.size>33554432)){
+    if(!ext||!["mid","midi","wav"].includes(ext)||b&&!(midi?/\.midi?$/i:/\.wav$/i).test(b.name)||
+        !a.size||a.size>(midi?524288:33554432)||b&&(!b.size||b.size>(midi?524288:33554432))){
       say("Kiểm tra định dạng và dung lượng tệp.");return;
     }
     const ctl=new AbortController(); pending.current=ctl;wait(true);say("Đang đo…");
-    const q=new URLSearchParams({ext,size:String(a.size)});
+    const q=new URLSearchParams({ext,size:String(a.size),style,goal,role});
     mapping.current?.querySelectorAll("input").forEach(i=>{if(i.value)q.set(i.name,i.value)});
     if(b){q.set("expected",result?.source??"");q.set("aligned",String(aligned))}
     try{
@@ -101,27 +99,43 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
     <p>{round?"C · Tự làm trên đoạn mới, không xem mẫu.":"Dự đoán điểm cần sửa rồi xuất cùng đoạn từ FL Studio."} WAV 0,5–30 s, tối đa 32 MiB hoặc MIDI 512 KiB. Đóng bảng để bỏ dữ liệu tạm.</p>
     <div className="inspectInputs">
       <label>{round?"Đoạn C":"Nguồn A"}<input key={round} type="file" accept=".wav,.mid,.midi" onChange={e=>{clear();setA(e.target.files?.[0])}}/></label>
-      <label>Phong cách thử<select value={style} onChange={e=>choose(e.target.value)}><option value="">Tự chọn</option>{Object.keys(tips).map(k=><option key={k}>{k}</option>)}</select></label>
+      <label>Phong cách thử<select value={style} onChange={e=>{clear();choose(e.target.value)}}><option value="">Tự chọn</option>{styles.map(k=><option key={k}>{k}</option>)}</select></label>
+    </div>
+    <div className="inspectInputs">
+      <label>Vai trò<select value={role} onChange={e=>{clear();assign(e.target.value)}}>
+        <option value="unknown">Chưa biết</option><option value="mix">Bản phối</option><option value="stem">Stem riêng</option>
+      </select></label>
+      <label>Mục tiêu nghe<select value={goal} onChange={e=>{clear();aim(e.target.value)}}>
+        <option value="auto">Theo đoạn đã chọn</option><option value="timing">Vị trí đầu nốt</option>
+        <option value="space">Khoảng thở giọng hát</option><option value="groove">Độ nhún</option>
+        <option value="mono">Độ rõ khi gộp mono</option><option value="hook">Tương phản trước hook</option>
+      </select></label>
     </div>
     {midi&&<div ref={mapping} className="inspectInputs" onChange={clear}>
       {["Kênh kick","Nốt kick","Kênh bass","Ô vào hook"].map((label,i)=><label key={i}>{label}<input type="number" name={["channel","pitch","bass","hook"][i]} min={i===1?0:1} max={[16,127,16,65536][i]}/></label>)}
     </div>}
+    {result?.card&&<div className="tutor15">
+      <strong>Đo được · {result.card.method}</strong>
+      <p>{result.card.measured}</p><small>{result.card.limit}</small>
+      <p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
+      <small>{result.card.check}</small>
+    </div>}
     {result&&(result.midi?<Notes m={result.midi}/>:<Signals r={result} stop={stop} say={say}/>)}
     {teacher&&result&&<Tutor key={result.teacher15?.id??"none"} ticket={result.teacher15}/>}
-    {result&&style&&<p>Thử trên đoạn vừa đo · {tips[style as keyof typeof tips]}</p>}
-    {result&&!midi&&!round&&<>
-      <label>Bản sửa B<input type="file" accept=".wav" onChange={e=>{
+
+    {result&&!round&&<>
+      <label>Bản sửa B<input type="file" accept={midi?".mid,.midi":".wav"} onChange={e=>{
         pending.current?.abort();wait(false);say("");explain("");confirm(false);setB(e.target.files?.[0]);
-        set({...result,teacher15:undefined,pair:undefined,rows:result.rows.slice(0,1),clips:result.clips.slice(0,1)});
+        set({...result,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
       }}/></label>
-      {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
+      {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair||!!result.midi_b} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
     </>}
     {busy?<button onClick={()=>{pending.current?.abort();wait(false);say("Đã hủy.")}}>Hủy đo</button>:
-      (!result||b&&!result.pair)&&<button disabled={!a||!!b&&!aligned} onClick={()=>void run()}>{b?"So A với B":round?"Đo C":"Đo A"}</button>}
+      (!result||b&&!result.pair&&!result.midi_b)&&<button disabled={!a||!!b&&!aligned} onClick={()=>void run()}>{b?"So A với B":round?"Đo C":"Đo A"}</button>}
     <div role="status">{status}</div>
     {(result?.pair||result?.midi)&&!round&&<>
       <label>Bạn đổi gì, nghe thấy gì và khi nào sẽ hoàn tác?<textarea value={why} onChange={e=>explain(e.target.value)}/></label>
-      <button disabled={!why.trim()} onClick={()=>{remember([result.source,result.pair?.revision??""]);clear();setA(undefined);next(1)}}>Tự thử đoạn C</button>
+      <button disabled={!why.trim()} onClick={()=>{remember([result.source,result.pair?.revision??result.revision_b??""]);clear();setA(undefined);next(1)}}>Tự thử đoạn C</button>
     </>}
   </section>;
 }

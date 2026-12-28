@@ -55,7 +55,9 @@ export function CoachPlayer({
   say,
   blind = false,
   onHeard,
+  cue,
 }: {
+  cue?: number;
   clips: CoachClip[];
   range: number[];
   stop?: () => void;
@@ -261,6 +263,9 @@ export function CoachPlayer({
               {clip.name}
             </button>
           ))}
+          {cue!==undefined&&clips.map((clip,i)=><button key={"mark"+i} onClick={()=>listen(i,Math.max(0,cue-.25))}>
+            Nghe {clip.name.charAt(0)} quanh {cue.toFixed(3)} s
+          </button>)}
           <button
             onClick={() => {
               window.dispatchEvent(new Event("stopcoach"));

@@ -154,8 +154,9 @@ def grant(request:Request,item:Grant) -> dict:
 @router.post("/follow")
 async def follow(request:Request,item:Ticket) -> dict:
     old=pending(request,item.id)
-    if not old.applied or old.packet.follow:
+    if old.used and not old.applied or old.packet.follow:
         raise HTTPException(409)
+    old.used=True
     old.applied=False
     return register(request,replace(old,packet=replace(old.packet,follow="easier",level="new"),used=False,applied=False))
 

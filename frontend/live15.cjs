@@ -38,6 +38,10 @@ const hash=x=>createHash("sha256").update(x).digest("hex");
   const tutor=box.locator(".tutor15").last();
   const submit=button(tutor,"Xác nhận gửi Gemini");
   await submit.waitFor();
+  if(code==="G6"){
+   await button(tutor,"Em vẫn chưa nghe ra, giải thích dễ hơn").click();
+   await tutor.getByText(/Giải thích dễ hơn · cùng dữ kiện/).waitFor();
+  }
   await tutor.locator("summary").click();
   const r=page.waitForResponse(r=>r.url().endsWith("/teacher15/send"),{timeout:45000});
   await submit.click();
