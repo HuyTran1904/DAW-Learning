@@ -14,7 +14,7 @@ from pydantic import Field
 
 from coach import knowledge as kb, quota15 as quota, teacher15 as teacher
 from coach.budget11 import Budget
-from coach.clauses14 import normalized,parse,correction
+from coach.clauses14 import normalized
 from coach.gemini11 import PRIVATE,Strict
 from .mix_coach import Advice,Question,TeacherTicket15
 
@@ -72,19 +72,25 @@ def draft(q:Question,a:Advice) -> Pending|None:
         or a.routing=="restricted" or a.choices or a.clips or q.apply_preview or q.cloud or q.local
         or a.first_song or a.preview_revision or a.conversation and a.conversation.composition
         or any(_blocked(s,"") or PRIVATE.search(s) for s in (q.question,q.goal,q.genre))
-        or re.search(r"\b(?:clap|abx|dap an|nghe mu|cham diem|tep rieng|mat khau)\b",normalized(q.question))):
+        or re.search(r"\b(?:abx|dap an|nghe mu|cham diem|bai thi|kiem tra tai|tep rieng|mat khau)\b",normalized(" ".join((q.question,q.goal,q.genre))))):
         return None
     alt=a.conversation and a.conversation.subject=="duck_alt"
     ids=tuple(dict.fromkeys(s.id.partition(":")[0] for s in a.sources[:4]))
     # Re-fetch only public editorial metadata. Never send the full note or question.
     if not alt and (not ids or a.scope not in ("knowledge","guide")):
         return None
-    parts=parse(correction(q.question))
+    parts=q.clauses()
+    if re.search(r"\bclap\b",normalized(q.question)) and not (
+            ids==("fl-velocity",) and a.conversation and a.conversation.drum_moves or
+            ids==("fl-pattern",) and "Ctrl+X" in a.next_action):
+        return None
     if parts and all(p.preserve for p in parts) and not alt:
         return None
     style=next((x for x in ("R&B","Pop R&B","Trap","Pop","Modern Pop","Ballad","V-Pop","Neo-Soul")
                 if x.casefold()==q.genre.strip().casefold()),"")
     constraints=tuple(p.operation+" "+p.field+" "+p.target for p in parts if p.preserve)
+    if any(p.preserve and p.field=="grid" for p in parts):
+        constraints+=("keep tempo loop","keep position notes")
     if alt:
         facts=("Không có bộ nén đã xác nhận nhận tín hiệu điều khiển ngoài.",)
         steps=("Hỏi về khả năng nhận tín hiệu điều khiển từ kick.",)

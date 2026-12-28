@@ -93,10 +93,14 @@ def choose(words: str, subject: str) -> Guide | None:
 
 
 def focused(q: Question,root: Path) -> Advice | None:
-    from .coaching import source
     if q.daw not in ("","FL Studio") or q.apply_preview or graph12.restricted(q.question,q.daw):
         return None
     words=normalized(q.question)
+    from coach.clauses14 import cancelled
+    if cancelled(q.question):
+        a=clarify("Đã hủy yêu cầu vừa rồi.","Giữ nguyên bản đang làm.")
+        a.conversation=q.conversation
+        return a
     subject=q.conversation.subject if q.conversation else ""
     deny=bool(re.search(r"\b(?:khong (?:(?:muon|co|duoc|ho tro|cai) )?|chua (?:cai|co) |tranh |dung )(?:(?:use|dung|su dung|mo|them|can) )?(?:plugin )?(?:fruity )?limiter\b",words))
     related=bool(re.search(r"\b(?:bass|kick|side ?chain|ducking|plugin|may nen|compressor|808)\b",words)
@@ -115,6 +119,11 @@ def focused(q: Question,root: Path) -> Advice | None:
     guide=choose(words,subject)
     if not guide:
         return None
+    return ground(guide,q,root)
+
+
+def ground(guide: Guide,q: Question,root: Path) -> Advice:
+    from .coaching import source
     try:
         chapter="fl-"+guide.chapter
         version,rows=rows_for([chapter],root)

@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sqlite3
 from coach import knowledge as kb
-from coach.clauses14 import advice_only, correction, normalized, parse
+from coach.clauses14 import advice_only, normalized
 from coach.procedures13 import rows_for
 from .mix_coach import Advice, Question, clarify
 from .turn36 import Conversation, DrumMove
@@ -16,14 +16,30 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     state=q.conversation
     previous=state.drum_moves if state else []
     words=normalized(q.question).strip(" ?!.")
-    parts=parse(correction(q.question))
+    parts=q.clauses()
+    lengths=[p for p in parts if p.field=="length" and p.operation=="edit"]
+    if (len(lengths)==1 and lengths[0].target in CHANNELS and lengths[0].direction and
+            any(p.field=="force" and p.preserve for p in parts) and not advice_only(q.question)
+            and all(p.field=="length" or p.preserve for p in parts)):
+        from .windows14 import Guide,ground
+        target=CHANNELS[lengths[0].target]
+        direction="phải" if lengths[0].direction>0 else "trái"
+        return ground(Guide("edit",f"Chỉ đổi độ dài nốt {target}",
+            f"Trên bản sao, mở Piano roll của {target}. Dùng Draw kéo mép phải nốt sang {direction}, giữ đầu nốt và velocity.",
+            "Độ dài ô nốt quyết định lúc nhả phím. Mẫu phát trọn một lần (one-shot) có thể vẫn vang hết.",
+            "So cùng một nốt trước và sau ở cùng mức. Nếu đuôi âm không đổi, kiểm tra nhạc cụ có ngắt tiếng khi nhả phím không."),q,root)
     moves=[]
     check=False
+    if not previous and re.search(r"\b(?:cai sau|cai truoc|cai dau|cai thu hai)\b",words):
+        return clarify("Chưa xác định được kênh trước.","Bạn đang nói về kênh nào?")
     if previous and re.fullmatch(r"(?:lam )?(?:giong (?:vay|the)|tuong tu|nhu cu)(?: nhung)? cho (kick|hi hat|snare|clap|hat)",words):
         target=next(v for k,v in CHANNELS.items() if words.endswith(" "+k))
         moves=[previous[-1].model_copy(update={"target":target})]
     elif previous and re.fullmatch(r"(?:(?:con|vay) )?(?:cai sau|y sau|cai thu hai|cai truoc|cai dau)",words):
         moves=[previous[0 if words.endswith(("truoc","dau")) else -1]]
+    elif previous and re.search(r"\b(?:cai sau|cai thu hai)\b",words) and re.search(r"chua nghe|khong nghe",words):
+        moves=[previous[-1]]
+        check=True
     elif previous and re.search(r"^(?:vay |em |minh )?(?:lam tiep|chua hieu|van chua|lam roi|khong duoc|nghe khong)",words):
         moves=previous
         check=True
@@ -32,6 +48,8 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
         for p in parts:
             if p.field!="force" or p.operation!="edit":
                 continue
+            if p.target=="notes" and any(c.target in CHANNELS for c in parts):
+                return clarify("Chưa rõ đích của từng hướng.","Bạn muốn chỉnh lực trên kênh nào?")
             if p.target not in CHANNELS or not p.direction:
                 return None
             moves.append(DrumMove(target=CHANNELS[p.target],direction=p.direction,ramp=p.scope=="ramp"))
@@ -54,6 +72,11 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
         level="cao" if m.direction>0 else "thấp"
         change=" dần theo thứ tự nốt" if m.ramp else " hơn cùng một lượng"
         steps.append(f"Trong Channel Rack, chọn kênh {m.target}, mở Graph Editor → Velocity. Kéo các cột lực {level}{change}.")
+    held=list(dict.fromkeys(CHANNELS[p.target] for p in parts if p.preserve and p.target in CHANNELS))
+    if held:
+        steps.append("Giữ nguyên kênh "+" và ".join(held)+".")
+    if any(p.field=="grid" and p.preserve for p in parts):
+        steps.append("Giữ tempo và vị trí nốt trên lưới.")
     if check:
         names=" và ".join(m.target for m in moves)
         steps=[f"Solo {names}. Cho phát lặp một ô rồi so nốt đã chỉnh với nốt gốc ở cùng mức nghe. Cột Velocity có đổi mà âm thanh vẫn như cũ không?"]

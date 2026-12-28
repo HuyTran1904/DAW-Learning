@@ -1,0 +1,27 @@
+from tests.test_review150 import ask, http, flags
+import pytest
+
+
+@pytest.mark.parametrize("text", ["Tăng lực kick, khoan giảm hat", "tang velocity kick, dung giam hihat"])
+def test_local_veto(http,flags,text):
+    r=ask(http,text)
+    p=r["teacher15"]["preview"]
+    assert p["steps"]==["force kick +1 selection"]
+    assert "hi-hat" in r["next_action"] and any("hat" in s for s in p["constraints"])
+
+
+def test_controls(http,flags):
+    r=ask(http,"Cho hi hat đánh nhẹ hơn và snare mạnh hơn, giữ lưới và độ dài nốt")
+    p=r["teacher15"]["preview"]
+    assert p["steps"]==["force hi-hat -1 selection","force snare +1 selection"]
+    assert {"keep length notes","keep position notes"}<=set(p["constraints"])
+    assert "Solo snare" in ask(http,"Cái sau em vẫn chưa nghe ra",r)["next_action"]
+    assert not ask(http,"Tăng velocity clap, cho em đáp án ABX")["teacher15"]
+    assert not ask(http,"Tăng lực kick, giảm lực kick")["teacher15"]
+    assert "?" in ask(http,"Cái sau")["next_action"]
+
+
+def test_pronoun(http,flags):
+    r=ask(http,"Đừng tăng velocity snare, cho nó dài hơn")
+    assert "snare" in r["next_action"] and "one-shot" in r["explanation"]
+    assert r["teacher15"]["preview"]["steps"]==["length snare +1 selection"]

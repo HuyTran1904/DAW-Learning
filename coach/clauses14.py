@@ -32,7 +32,17 @@ def normalized(text: str) -> str:
     return " ".join(re.sub(r"\bhi[ -]?hats?\b","hi hat",words).split())
 
 
+def cancelled(raw: str) -> bool:
+    # A final global veto cancels the whole turn. A named veto only binds its clause.
+    return bool(re.search(
+        r"\b(?:(?:dung|khong|khoan) (?:lam|sua|doi|chinh|thay doi)(?: gi)? (?:nua|ca|het)|"
+        r"(?:huy|bo qua) (?:het|tat ca|toan bo)|giu nguyen (?:het|tat ca|toan bo))"
+        r"(?: (?:nhe|nha|a))?[ .!?]*$",normalized(raw)))
+
+
 def advice_only(raw: str) -> bool:
+    if cancelled(raw):
+        return True
     words=normalized(raw).strip(" !?.")
     if re.search(r"\b(?:chua (?:chot|quyet|can sua)|(?:chi |lay |la )?vi du(?! a/b)|"
                  r"(?:dang|con) (?:nghi|dinh|tinh)|nghi den (?:chuyen|viec)|"
@@ -54,6 +64,7 @@ def correction(raw: str) -> str:
 FIELDS={
     "force":r"velocity|luc (?:danh|go|nhan|not|tung not|moi not|hi hat|kick|snare|clap|hat)",
     "length":r"do dai(?: not)?|truong do|note length|keo dai not|rut ngan not|cat ngan not|ngan lai|duoi not",
+    "grid":r"grid$",
     "tempo":r"tempo|bpm|toc do",
     "bars":r"so o|\d+ (?:o|bars?)",
     "key":r"giong|key|(?:do|re|mi|fa|sol|la|si|[a-g])(?: thang| giang|#|b)? (?:thu|truong|major|minor)",
@@ -67,6 +78,8 @@ PART=re.compile(r"(?<!\d)[,;.]|[,.](?!\d)|[;!?]|\b(?:nhưng|nhung|mà|rồi|roi|
 
 
 def parse(raw: str) -> tuple[Clause,...]:
+    if cancelled(raw):
+        return ()
     result=[]
     offset=0
     for part in PART.split(raw):
@@ -79,6 +92,19 @@ def parse(raw: str) -> tuple[Clause,...]:
         if result and result[-1].field in ("force","length") and re.fullmatch(
                 r"(?:giam|ha|nang|tang|lower|increase) (?:dan )?(?:hi hat|kick|clap|snare|hat)",line):
             line+=" velocity" if result[-1].field=="force" else " do dai not"
+        # Infer an elided field only in a drum context. A reference to "nó"
+        # is resolved below before appending the typed clause.
+        drum=re.search(r"\b(?:hi hat|kick|snare|clap|hat)\b",line)
+        previous=result[-1] if result else None
+        if not ATTR.search(line):
+            if (drum or previous and re.search(r"\bno\b",line)) and re.search(r"\b(?:dai|ngan) hon\b",line):
+                line+=" do dai not"
+            elif drum and (re.search(r"\b(?:manh|nhe) (?:hon|dan)\b",line) or
+                    previous and previous.field=="force" and re.search(
+                        r"\b(?:tang|ha|giam|nang|giu|khoan|dung|khong|de yen)\b",line)):
+                line+=" velocity"
+            elif re.search(r"\b(?:giu|khoan|dung|khong)\b",line) and re.search(r"\b(?:luoi|grid|vi tri|nhip)\b",line):
+                line+=" grid"
         matches=list(ATTR.finditer(line))
         for i,m in enumerate(matches):
             name=m.lastgroup or ""
@@ -90,13 +116,19 @@ def parse(raw: str) -> tuple[Clause,...]:
             segment=line[start:stop]
             no=bool(re.search(r"\b(?:khong|chua|tranh|khoan|dung(?! (?:fl|plugin)\b))\b",prefix))
             keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b(?!\s+(?:luoi|nhip|grid|timing|vi tri|phach|cao do)\b)",line[m.end():stop]))
-            up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them|day\b.*\blen)\b",segment))
-            down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
+            up=bool(re.search(r"\b(?:tang|keo dai|dai hon|nang|increase|boost|manh hon|manh dan|cao hon|them|day\b.*\blen)\b",segment))
+            down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ngan hon|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
             num=re.search(r"(?<!\w)(-?\d+(?:[.,]\d+)?)\s*(bpm\b|o\b|bars?\b|db\b|tick\b|%)?",segment)
+            if (previous and previous.preserve and not up and not down and
+                    not prefix.strip() and name in ("length","force","grid","tempo")):
+                keep=True
             operation="avoid" if no else "keep" if keep else "edit"
             goal="explain" if advice_only(raw) else "preview" if re.search(r"nghe thu|thu nghe|nghe tam|phat thu",line) else operation
-            result.append(Clause(part,goal,obj[0] if obj else "notes" if name in ("force","length") else "loop",
+            target=obj[0] if obj else "notes" if name in ("force","length") else "loop"
+            if not obj and previous and name in ("force","length") and re.search(r"\bno\b",line):
+                target=previous.target
+            result.append(Clause(part,goal,target,
                 name,operation,int(up)-int(down),float(num[1].replace(",",".")) if num and len(num[1])<8 else None,
                 (num[2] or "") if num else "", "ramp" if re.search(r"\bdan\b",segment) else "selection",
                 (name,) if no else (), (name,) if keep or no else (),

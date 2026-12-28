@@ -2,6 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 from math import log10
+from coach.clauses14 import Clause
 from coach.intent import fold, Intent, request_intent, window
 from coach.acoustics import INTERPOLATION_GUARD, db, interpolated_peak
 from typing import Literal
@@ -53,6 +54,15 @@ class CoachQuestion(Model):
     rerank: bool | None = None
     context: Literal["studio", "ear"] = "studio"
 
+
+    def clauses(self) -> tuple[Clause,...]:
+        from coach.clauses14 import correction,parse
+        # Cache per request only. Rewritten turns can inherit a different question.
+        prior=self.__dict__.get("_parsed_turn")
+        if not prior or prior[0]!=self.question:
+            prior=(self.question,parse(correction(self.question)))
+            self.__dict__["_parsed_turn"]=prior
+        return prior[1]
 
     def intent(self) -> Intent:
         return request_intent(self.question,self.goal,tempo=self.tempo,beats=self.beats,
