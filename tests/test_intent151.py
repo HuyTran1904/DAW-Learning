@@ -56,7 +56,7 @@ def test_pattern_roles(http,move,keep):
     p=r["teacher15"]["preview"]
     for line in (r["next_action"],p["steps"][0]):
         assert "Pattern 3" in line and "Pattern 5" in line and f"giữ {keep}" in line.lower()
-    assert r["next_action"].index("Kiểm vùng") < r["next_action"].index("Ctrl+X")
+    assert r["next_action"].index("Split by channel") < r["next_action"].index("Kiểm vùng") < r["next_action"].index("Ctrl+X")
     assert "dừng" in r["next_action"] and "khác kênh" in r["next_action"]
     assert "không đảm bảo" in r["next_action"] and "chung kênh" in r["next_action"]
 
@@ -139,3 +139,14 @@ def test_description_does_not_edit_other_channel(http,text):
     assert "Chỉ đổi độ dài nốt" not in r["summary"]
     if r["teacher15"]:
         assert all(not s.startswith("length ") for s in r["teacher15"]["preview"]["steps"])
+
+@pytest.mark.parametrize("text",[
+    "Tôi thu nó bị dài hơn rồi bây giờ cắt ngắn lại phần thừa như nào",
+    "Em thu âm bị dài, muốn cắt ngắn nó thì làm thế nào?",
+])
+def test_guided_recording_trim_keeps_the_media_choice(http,flags,text):
+    result=ask(http,text)
+    view=" ".join([result["summary"],result["next_action"],*result["choices"]])
+    assert "MIDI" in view and "Playlist" in view and result["choices"]
+    assert "đuôi nốt trên kênh" not in view
+    assert not result["teacher15"]

@@ -117,9 +117,10 @@ def focused(q: Question,root: Path) -> Advice | None:
             f"Trên bản sao, mở {plan.source}, giữ {held} tại đây. Kiểm tra {plan.destination} trước. "
             "Nếu đã có nốt, dừng và chọn một Pattern trống khác. F4 tìm ô trống kế tiếp, không đảm bảo đúng số. "
             f"Trở lại {plan.source}. Nếu chung kênh, trong Piano roll chỉ chọn hàng nốt {moving} sau khi nghe kiểm. "
-            f"Nếu khác kênh, chỉ chọn các nốt trên kênh {moving}. Kiểm vùng sáng không có {held}. "
+            f"Nếu khác kênh, chỉ chọn nốt trên kênh {moving}. Tránh Split by channel vì nó tách mọi kênh có nốt. "
+            f"Kiểm vùng sáng không có {held}. "
             "Khi đúng vùng mới Ctrl+X, mở Pattern đích đã xác nhận trống rồi Ctrl+V trên cùng kênh.",
-            "Split by channel tách mọi kênh có nốt. Dán có thể làm đổi vị trí nếu điểm bắt đầu đang hiển thị khác.",
+            "Khi dán, căn lại theo ô và phách gốc vì vị trí có thể phụ thuộc phần đang hiển thị.",
             f"Căn hai Pattern cùng mốc trong Playlist. So vị trí, độ dài, velocity. Thử mute riêng {moving}, "
             f"{held} phải còn nguyên. Kiểm không phát trùng với clip gốc. Nếu sai, quay lại bản gốc."),q,root)
     from .drums15 import coach_drums

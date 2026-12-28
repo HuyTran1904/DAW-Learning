@@ -2064,3 +2064,19 @@ daaf7ab, 1d1f561e-54bb-4b00-997a-2db363db346a, exit 1 (623,20 s). 5684/5685 Pyth
 ## 2026-12-29T01:34:29 · PC 15.0.1 · Sửa ràng buộc trường độ và khóa lại
 
 daaf7ab + diff. Trước sửa 3/3 đối chứng mô tả đuôi bass, 808, giọng hát trượt (b21972cd-8d0a-474c-95d8-6dbd6f2fc23b). Chỉ suy trường độ khi động từ đi đúng với đối tượng. Sau sửa test_full_route cùng ba đối chứng 4/4 và nhóm trực tiếp 150/150 tại cf753174-8abc-4fd6-a1cf-cc7d6cfd2e69 (35,66 s). Focus intent e859fdd9-d994-426e-b5af-cf7fc3a51d25 577 Python, 7 Vitest, 7 Edge đều qua (70,67 s). Tại 99ca9b09-d893-4506-94b4-ac3c4270ce45 pytest 241/241 (14,35 s), transfer 12/12 (2,35 s), eval bốn cấu hình 239/240 gốc và 240/240 bổ sung (30,24 s). Danh sách 996 ca có đủ 991 cũ. git diff --check đạt. Tất cả exit 0. Tiếp theo -Suite final với GUID mới.
+
+## 2026-12-29T01:56:43 · PC 15.0.1 · Sửa phân luồng cắt bản thu trong bản sao
+
+Lượt b8a574e0-d954-4c03-8def-55e0d048a5f0 trên 7a88939 đạt 5688/5688 Python, 258 Vitest, build đạt. Edge phát hiện lỗi coach351.spec.ts câu thứ 9. Giữ log và theo dõi đến hết. Trong overnight/repair, đã tái hiện 8/8 ca trượt do nhận chữ “nó” từ vế khác và lấy nhầm tác vụ cắt đoạn thu. Ưu tiên chọn MIDI hay âm thanh theo studio_task, giới hạn đại từ ở mệnh đề trường độ. Sau sửa pytest tests/test_intent151.py -k guided_recording 8/8 (3,12 s), nhóm trực tiếp 572/572 (44,60 s), exit 0, overnight/trim-red, trim-fix, trim-control. Chưa sửa checkout đang kiểm. Khi kết thúc, đồng bộ api/drums15.py, tests/test_intent151.py và nhật ký từ repair. Kiểm lại coach351, intent và kiểm trước khóa rồi -Suite final trên SHA mới.
+
+## 2026-12-29T03:27:12 · PC 15.0.1 · Cảnh báo trước khi cắt nốt
+
+Bản 7a88939 trượt windows14 ở 1366, 1536 và 1920. Cảnh báo Split by channel nằm ở phần giải thích. Bản sao repair đặt cảnh báo ngay trước kiểm vùng chọn và Ctrl+X. pytest tests/test_intent151.py tests/test_review140.py tests/test_review150.py tests/test_overnight151.py trong overnight/split-fix đạt 193/193 (12,48 s, exit 0), gồm kiểm thứ tự hướng dẫn. Chờ ma trận kết thúc trước khi đồng bộ và kiểm lại cả hai spec.
+
+## 2026-12-29T03:37:43 · PC 15.0.1 · Lượt tổng 7a88939 · FAIL
+
+b8a574e0-d954-4c03-8def-55e0d048a5f0, exit 1 (7364,40 s). 5688 Python, lint, 258 Vitest và build qua. 992/996 Edge, 54/57 trong từng nhóm 00, 10, 01, 11. Log chỉ ra câu thứ chín trong coach351 và cảnh báo trong windows14 trên ba kích thước. Đã đối chiếu 5 tệp sửa với archive, đồng bộ sau khi tất cả tiến trình kiểm dừng. Tiếp theo kiểm lại intent, dialogue, hai spec, kiểm trước khóa và chạy toàn bộ trên SHA mới.
+
+## 2026-12-29T03:42:25 · PC 15.0.1 · Kiểm lại sau hai lỗi Edge
+
+7a88939 + diff. -Suite focus intent 27f08ccb-9eda-4667-a358-35b54c82ccaa đạt 585 Python, 7 Vitest, 7 Edge (70,56 s). Dialogue f4e43510-9bcc-4149-bdfe-022c88d0021b 70 Python, 3 Vitest, 21 Edge (105,44 s). Edge coach351.spec và windows14.spec 57eb2e1c-4df0-48ee-8d94-8ff69e2f7742 11/11 (41,17 s). Kiểm trước khóa 43507e3d-9604-403d-b76a-ad475dbfde87 đạt 241/241 Python (14,01 s), transfer 12/12 (2,35 s), eval (30,15 s) giữ đúng ID, 239/240 gốc và 240/240 khi thêm source151 cho Quantizer ID 3 ở cả 00, 10, 01, 11. Danh sách Edge 996 gồm đủ 991 cũ và 5 mới. Các lệnh đều exit 0, git diff --check sạch. Tiếp theo chốt SHA, -Suite final với GUID mới, giữ nguyên dist và mã đến khi kết thúc.

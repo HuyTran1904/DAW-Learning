@@ -18,7 +18,13 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     words=normalized(q.question).strip(" ?!.")
     parts=q.clauses()
     lengths=[p for p in parts if p.field=="length" and p.operation=="edit"]
-    if lengths and any(p.target=="notes" for p in lengths) and re.search(r"\bn[oó]\b",words):
+    if any(p.target=="notes" and re.search(r"\bno\b",normalized(p.raw)) for p in lengths):
+        # A recorded clip can be audio or MIDI. Keep the media choice and
+        # never treat a pronoun in a different clause as a drum reference.
+        from coach.studio_task import studio_task
+        task=studio_task(q.question,q.genre,q.daw)
+        if task and task.action in ("choose-trim","trim-audio","trim-clip","trim-note"):
+            return None
         return clarify("Chưa rõ nốt cần đổi độ dài.","Bạn muốn sửa đuôi nốt trên kênh nào?")
     if any(p.target in CHANNELS and (p.certainty=="ambiguous" or any(
             other.field=="length" and (other.target=="notes" or CHANNELS.get(other.target)==CHANNELS[p.target])
