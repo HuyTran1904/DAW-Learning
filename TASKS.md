@@ -1954,3 +1954,8 @@ Mã 15.0-text-3, đủ sáu lượt thật qua HTTP, hợp đồng và DOM. Đ�
 ## 28/12/2026 · Kết quả cuối trên mã 4aed897, sau d294856
 
 RunId 8a56e9b4-d7f2-47e7-9f41-a7b55a062695, tools/check15.ps1 -Suite final exit 0. Python 5481/5481, lint, typecheck, build, 257/257 Vitest, Edge 979/979, 0 retry hoặc thiếu ID, 40/40 từng cờ. ZIP kit15g đã đối chiếu checksum, 1699/1699. Hai cổng đã đóng. Gemini thật 6/6 hiển thị trên đúng runtime. Cả ba đợt 16 lượt, 0,008467 USD ước tính, không giữ chỗ. Quyền kiểm thử và sử dụng hằng ngày đã tắt. Không gọi lại. Xem docs/v15/TEST-RESULTS.md và validation.json. Chưa có đánh giá độc lập, nghe người thật, FL Studio trực tiếp, Alt+Tab thật, thử người học 48 giờ và 7 ngày. Giữ nguyên 239/240 nội bộ. Rà chất lượng giả thuyết G6 và phạm vi G5 trước phát hành. Không push, merge hoặc phát hành.
+
+
+## 28/12/2026 · 15.0.1 · Mốc 0 trên 202f76bb
+
+Python 3.11.9, Node 22.22, npm 10.9.4. DB, KB riêng dưới `.local-grading/v151/base`, bỏ key và cờ live. `pytest -q tests/test_review{120,130,140}.py --tb=short` 165/165 (13,56 s), `pytest -q tests/test_review150.py --tb=short` 12/38 (6,86 s), đúng 26 lỗi dự kiến. `npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 windows15.spec journeys15.spec` 17/17 (60,76 s). `python -m tools.transfer151` nội bộ 6/12 (2,94 s), trượt M0–M4 và D0. SHA-256 12426828fcabdbd08e760c37df3f8e63fba427b9993380c8cd766647379f7573. Tiếp theo sửa ý định, rồi phiên, bằng chứng, bài thực hành và runner. Quyền live cũ đã đóng.
