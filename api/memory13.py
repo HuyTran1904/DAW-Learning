@@ -27,9 +27,9 @@ class Attempt(Model):
     revision: str = Field(pattern="^[a-f0-9]{20}$")
     fingerprint: str = Field(pattern="^[a-f0-9]{32}$")
     mode: Literal["guided","independent","sample","imported","expressive"]
-    finding: str = Field(pattern="^b[1-4]-(v[123]|grid|entry|accent|contact|mono|density)$")
+    finding: str = Field(pattern="^(b[1-4]-(v[123]|grid|entry|accent|contact|mono|density)|studio-(manual|midi|wav))$")
     value: float = Field(ge=-131072,le=131072)
-    unit: Literal["bán âm","nhát lệch, thiếu hoặc thừa","tick","velocity","nhát","%","nốt"]
+    unit: Literal["bán âm","nhát lệch, thiếu hoặc thừa","tick","velocity","nhát","%","nốt","lượt tự khai"]
     review: Literal["new","48h","7d"]
     confidence: Literal["measured","unverified"]
     code: Literal["different","match","describe"]
@@ -68,7 +68,9 @@ class View13(Model):
 class Command13(Model):
     owner: str = Field(pattern="^[a-f0-9]{64}$")
     token: str = Field(default="",pattern="^(?:[a-f0-9]{32})?$")
-    action: Literal["read","start","stop","suggest","pause","skip","choose","forget","erase","restore"]
+    practice: Literal["manual","wav","midi"] | None = None
+    nonce: str = Field(default="",pattern="^(?:[a-f0-9]{32})?$")
+    action: Literal["reflect","read","start","stop","suggest","pause","skip","choose","forget","erase","restore"]
     skill: Skill | None = None
     backup: Archive | None = None
 
@@ -184,6 +186,14 @@ def measure(kind: Goal, left: bytes, right: bytes, revision: str, independent: b
 def execute(library: Path, cmd: Command13, attempt: Attempt | None = None) -> View13:
     path=library.with_name(library.name+".practice13.sqlite3")
     now=int(time.time()*1000)
+    if cmd.action=="reflect":
+        if (cmd.skill not in ("hook","voices","dynamics") or not cmd.nonce or not cmd.practice or
+                cmd.practice!="manual" and (cmd.skill=="dynamics")!=(cmd.practice=="midi")):
+            raise HTTPException(422,"Kiểm tra bài và cách thực hành.")
+        ref=sha256((cmd.owner+cmd.skill+cmd.nonce).encode()).hexdigest()
+        attempt=Attempt(kind=cmd.skill,at=0,revision=ref[:20],fingerprint=ref[:32],mode="guided",
+                        finding="studio-"+cmd.practice,value=1,unit="lượt tự khai",review="new",
+                        confidence="unverified",code="describe")
     book=PracticeBook13(owner=cmd.owner)
     if not path.exists() and cmd.action=="read" and attempt is None:
         return View13(book=book,plan=None)
@@ -239,7 +249,10 @@ def execute(library: Path, cmd: Command13, attempt: Attempt | None = None) -> Vi
                 raise HTTPException(409,"Sổ đầy. Xuất bản sao và xóa bớt trước khi lưu.")
             prior=[r for r in book.attempts if r.mode=="independent" and r.kind==attempt.kind]
             attempt.at=now
-            if attempt.mode=="independent" and prior:
+            if cmd.action=="reflect":
+                prior=[r for r in book.attempts if r.finding.startswith("studio-") and r.kind==attempt.kind
+                       and r.mode=="guided"]
+            if (attempt.mode=="independent" or cmd.action=="reflect") and prior:
                 due=[d for d in schedule(prior,now) if now>=d]
                 if due:
                     attempt.review="7d" if due[-1]==prior[0].at+7*DAY else "48h"

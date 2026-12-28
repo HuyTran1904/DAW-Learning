@@ -93,7 +93,7 @@ export type Attempt = {
   mode: "guided" | "independent" | "sample" | "imported" | "expressive";
   finding: string;
   value: number;
-  unit: "b\u00e1n \u00e2m" | "nh\u00e1t l\u1ec7ch, thi\u1ebfu ho\u1eb7c th\u1eeba" | "tick" | "velocity" | "nh\u00e1t" | "%" | "n\u1ed1t";
+  unit: "b\u00e1n \u00e2m" | "nh\u00e1t l\u1ec7ch, thi\u1ebfu ho\u1eb7c th\u1eeba" | "tick" | "velocity" | "nh\u00e1t" | "%" | "n\u1ed1t" | "l\u01b0\u1ee3t t\u1ef1 khai";
   review: "new" | "48h" | "7d";
   confidence: "measured" | "unverified";
   code: "different" | "match" | "describe";
@@ -254,7 +254,9 @@ export type CoachQuestion = {
 export type Command13 = {
   owner: string;
   token?: string;
-  action: "read" | "start" | "stop" | "suggest" | "pause" | "skip" | "choose" | "forget" | "erase" | "restore";
+  practice?: "manual" | "wav" | "midi" | null;
+  nonce?: string;
+  action: "reflect" | "read" | "start" | "stop" | "suggest" | "pause" | "skip" | "choose" | "forget" | "erase" | "restore";
   skill?: "hats" | "voices" | "hook" | "dynamics" | "timing" | "kickbass" | "balance" | "structure" | null;
   backup?: Archive | null;
 };

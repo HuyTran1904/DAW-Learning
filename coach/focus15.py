@@ -106,3 +106,28 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
     return dict(at=at,note=note if m else None,measured=measured,limit=limit,hypothesis=why,action=action,
                 check="Đảo thứ tự nghe và thử trên ô khác. Nếu mất nhịp nhún hoặc câu chính kém rõ, quay về bản gốc.",
                 method="MIDI · lưới 1/16 theo PPQ" if m else "WAV · biên độ tuyến tính và RMS toàn đoạn")
+
+
+def drum_check(a:dict,b:dict) -> dict:
+    """Only for the explicitly selected channel-10 exercise mapping."""
+    changes={36:[],42:[],38:[]}
+    fixed=True
+    for left,right in zip(a["notes"],b["notes"],strict=True):
+        fixed &= all(left[k]==right[k] for k in ("channel","pitch","tick","ticks","sustain"))
+        diff=right["velocity"]-left["velocity"]
+        if left["channel"]==10 and left["pitch"] in changes:
+            changes[left["pitch"]].append(diff)
+        elif diff:
+            fixed=False
+    if not all(changes.values()):
+        return dict(ok=False,why="Thiếu nốt 36, 42 hoặc 38 trên kênh 10. Kiểm ánh xạ hoặc dùng cách tự nghe.")
+    if not fixed or any(changes[38]):
+        return dict(ok=False,why="So lại snare, thời điểm, độ dài và các nốt ngoài bài. Giữ nguyên cả độ nhún có chủ ý.")
+    up,down=changes[36],changes[42]
+    def spread(values:list[int]) -> str:
+        low,high=min(values),max(values)
+        return f"{low:+d}" if low==high else f"{low:+d} đến {high:+d}"
+    stats=f"Chênh lực B trừ A · kick {spread(up)}, hi-hat {spread(down)}. Snare và vị trí không đổi."
+    ok=min(up)>=0 and max(up)>0 and max(down)<=0 and min(down)<0
+    return dict(ok=ok,why=stats+(" Nghe lại trong cả nhịp. MIDI chưa cho biết âm thanh." if ok else
+                " Chỉ tăng lực ít nhất một kick và giảm lực ít nhất một hi-hat, rồi xuất B lại."))

@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import random
 from statistics import mean
 
 from .teaching12 import Case
@@ -53,12 +54,13 @@ def collect(path: Path) -> None:
     dump(path,[[c.kind,c.prompt,evaluate(c,"scoped",kb.DEFAULT)[0]] for c in cases])
 
 
-def export(folder: Path, old: list, new: list) -> None:
+def export(folder: Path, old: list, new: list, *, seed:int|None=None,
+           versions:tuple[str,str]=("13","14"),fmt:str=FORMAT) -> None:
     count=len(old)
     if count not in (36,54) or len(new)!=count or len({p for _,p,_ in old})!=count:
         raise ValueError("count")
     folder.mkdir()
-    rng=secrets.SystemRandom()
+    rng=secrets.SystemRandom() if seed is None else random.Random(seed)
     pairs=list(zip(old,new,strict=True))
     rng.shuffle(pairs)
     order=[0,1]*(count//2)
@@ -82,15 +84,16 @@ def export(folder: Path, old: list, new: list) -> None:
             writer=csv.writer(f)
             writer.writerow(HEADER)
             writer.writerows(rows)
-    dump(folder.parent/(folder.name+".private.json"),dict(version=FORMAT,count=count,rows=key))
-    dump(folder/"status.json",dict(version=FORMAT,status="NOT RUN",scenarios=count,ratings=0))
+    dump(folder.parent/(folder.name+".private.json"),dict(version=fmt,count=count,rows=key,versions=versions,seed=seed))
+    dump(folder/"status.json",dict(version=fmt,status="NOT RUN",scenarios=count,ratings=0))
 
 
-def grade(folder: Path) -> dict:
+def grade(folder: Path, *, versions:tuple[str,str]=("13","14"),fmt:str=FORMAT) -> dict:
     if any(p.name not in {"status.json","review-1.csv","review-2.csv"} for p in folder.iterdir()):
         raise ValueError("unexpected file or private key")
     key=json.loads((folder.parent/(folder.name+".private.json")).read_bytes())
-    if key["version"]!=FORMAT or json.loads((folder/"status.json").read_bytes())["version"]!=FORMAT:
+    if (key["version"]!=fmt or json.loads((folder/"status.json").read_bytes())["version"]!=fmt or
+            tuple(key.get("versions",("13","14")))!=versions):
         raise ValueError("version")
     lookup=key["rows"]
     count=key["count"]
@@ -110,9 +113,9 @@ def grade(folder: Path) -> dict:
             disputes.append(k)
     for m in range(2):
         scores={k:(sum(a[k][0])+sum(b[k][0]))/2 for k in lookup if lookup[k]["method"]==m}
-        results[str(13+m)]={"mean":mean(scores.values()),
+        results[versions[m]]={"mean":mean(scores.values()),
             "groups":{g:mean(score for k,score in scores.items() if lookup[k]["group"]==g) for g in GROUPS}}
-    status="BLOCKED" if critical or disputes else "PASS" if results["14"]["mean"]>=8 else "FAIL"
+    status="BLOCKED" if critical or disputes else "PASS" if results[versions[1]]["mean"]>=8 else "FAIL"
     return dict(status=status,critical=critical,disputes=disputes,ratings=4*len(lookup),results=results)
 
 

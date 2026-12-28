@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { CoachClip } from "./models";
 import {Tutor,studyHeader,type Ticket} from "./Teacher15";
+import {studioLessons,Manual151,Reflection151,type Lesson} from "./Workshop151";
 import "./inspection14.css";
 
 type Reading={rate:number;channels:number;length:number;peak:number;at:number;rail:number;rms:number;
@@ -10,17 +11,17 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
   seconds:number;duration:number;ticks:number;sustain:number};
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
-type Result={teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
+type Result={drums?:{ok:boolean;why:string};teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
   card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number;note?:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const styles=["R&B","Pop R&B","Neo-Soul","Trap","Trap Soul","Pop","V-Pop","Ballad","Mix"];
 const num=(v:number)=>v.toFixed(4);
-function Notes({m,note}:{m:Map14;note?:number}){
+function Notes({m,note,keep}:{m:Map14;note?:number;keep?:boolean}){
   const n=m.notes[note??0];
   return <>
     <strong>{m.notes.length} nốt · {m.ppq} tick mỗi nốt đen</strong>
     <p>Ô {n.bar}, phách {n.beat} ({num(n.seconds)} s) · nốt {n.pitch} cách lưới 1/16 {n.offset} tick.
-      Đây có phải độ nhún chủ ý? Solo cùng click, thử dịch riêng nốt này trên bản sao. Giữ bản gốc nếu mất nhịp nhún.</p>
+      {keep?"Nghe với click. Giữ đầu nốt, chỉ so độ nhấn.":"Đây có phải độ nhún chủ ý? Solo cùng click, thử dịch riêng nốt này trên bản sao. Giữ bản gốc nếu mất nhịp nhún."}</p>
     {m.hook&&<p>Đầu nốt đầu tiên trong ô hook đã chọn · {num(m.hook.seconds)} s, phách {m.hook.beat}.</p>}
     <p>{m.contacts===null?"Kênh nào là kick và bass? Điền ánh xạ rồi đo lại.":"Kick vào lúc bass đang giữ phím tại tick "+(m.contacts.join(", ")||"—")+". Chưa tính đuôi âm."}</p>
     <details><summary>Vị trí, lực và cách xếp bè</summary>
@@ -55,27 +56,47 @@ function Signals({r,stop,say}:{r:Result;stop?:()=>void;say:(s:string)=>void}){
 
 export function Inspection14({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   const [open,show]=useState(false);
+  const [lesson,select]=useState<Lesson|"">("");
+  const [manual,mode]=useState(false);
   return <details className="inspection14" onToggle={e=>show(e.currentTarget.open)}>
     <summary>Đo trên máy · WAV A/B hoặc MIDI</summary>
-    {open&&<Desk stop={stop} teacher={teacher}/>}
+    {open&&<>
+      <div className="picker151">
+        <label>Bài thực hành
+          <select value={lesson} onChange={e=>{select(e.target.value as Lesson|"");mode(false)}}>
+            <option value="">Tự đo WAV hoặc MIDI</option>
+            {Object.entries(studioLessons).map(([id,c])=><option key={id} value={id}>{c.label}</option>)}
+          </select>
+        </label>
+        {lesson&&<button type="button" onClick={()=>mode(!manual)}>{manual?"Quay về đo tệp":"Chưa xuất được tệp · tập bằng tay"}</button>}
+      </div>
+      {manual&&lesson?<Manual151 key={lesson} lesson={lesson}/>:<Desk key={lesson} lesson={lesson} stop={stop} teacher={teacher}/>}
+    </>}
   </details>;
 }
-function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
+function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Lesson|""}){
+  const course=lesson?studioLessons[lesson]:undefined;
+  const [draft,keep]=useState("");
+  const [listened,heard]=useState(false);
+  const [help,tip]=useState(false);
   const [prediction,predict]=useState("");
   const [previous,remember]=useState<string[]>([]);
   const [a,setA]=useState<File>(),[b,setB]=useState<File>(),[result,set]=useState<Result>();
   const [status,say]=useState(""),[busy,wait]=useState(false),[aligned,confirm]=useState(false);
-  const [goal,aim]=useState("auto"),[role,assign]=useState("unknown");
-  const [style,choose]=useState(""),[why,explain]=useState(""),[round,next]=useState(0);
+  const [goal,aim]=useState<string>(course?.goal??"auto"),[role,assign]=useState(course?"mix":"unknown");
+  const [style,choose]=useState<string>(course?.style??""),[why,explain]=useState(""),[round,next]=useState(0);
   const pending=useRef<AbortController|null>(null);
   const ext=a?.name.split(".").pop()?.toLowerCase(), midi=ext==="mid"||ext==="midi";
   const mapping=useRef<HTMLDivElement>(null);
   useEffect(()=>()=>pending.current?.abort(),[]);
   function clear(){
-    pending.current?.abort(); wait(false);say("");set(undefined);setB(undefined);confirm(false);explain("");
+    heard(false);tip(false);pending.current?.abort(); wait(false);say("");set(undefined);setB(undefined);confirm(false);explain("");
   }
   async function run(){
     if(!a)return;
+    if(course&&(!round&&!prediction.trim()||midi!==(lesson==="dynamics"))){
+      say(!round&&!prediction.trim()?"Ghi dự đoán trước khi đo A.":lesson==="dynamics"?"Bài này dùng MIDI kênh 10.":"Bài này cần WAV. Bạn có thể chọn tập bằng tay.");return;
+    }
     if(!ext||!["mid","midi","wav"].includes(ext)||b&&!(midi?/\.midi?$/i:/\.wav$/i).test(b.name)||
         !a.size||a.size>(midi?524288:33554432)||b&&(!b.size||b.size>(midi?524288:33554432))){
       say("Kiểm tra định dạng và dung lượng tệp.");return;
@@ -96,40 +117,54 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
     }catch{if(!ctl.signal.aborted)say("Chưa kết nối được. Giữ tệp và thử lại.")}
     finally{if(pending.current===ctl)wait(false)}
   }
+  const compared=!!(result?.pair||result?.midi_b);
+  const blocked=lesson==="dynamics"?result?.drums?.ok===false:lesson==="hook"&&compared&&!result?.pair?.same_shape;
   return <section>
+    {course&&<div className="study151" aria-live="polite">
+      <strong>{round?"C · Tự vận dụng":compared?"So A/B và giải thích":result?"B · Một thay đổi":prediction.trim()?"A · Tìm mốc nghe":"Dự đoán trước khi thử"}</strong>
+      <p>{round?course.transfer:compared?course.check:result?course.edit:prediction.trim()?course.hear:course.predict}</p>
+      {lesson==="dynamics"&&<small>Quy ước bài MIDI · kênh 10, kick 36, hi-hat 42, snare 38. Dùng cách tập bằng tay nếu ánh xạ khác.</small>}
+      {result?.drums&&<p>{result.drums.why}</p>}
+      {lesson==="hook"&&blocked&&<p>Chưa xác nhận chỉ khác mức. Kiểm lại bản sao rồi chọn lại B.</p>}
+      {lesson==="voices"&&result?.pair?.same_shape&&<p>Hai bản trùng sau cân mức trong sai số. Chưa xác nhận có lớp nào được tắt.</p>}
+      {result&&<button type="button" onClick={()=>tip(true)}>Chưa nghe ra</button>}
+      {help&&<p>{course.retry}</p>}
+    </div>}
+    {round===1&&draft&&<details><summary>Xem tự nhận xét A/B</summary><p>{draft}</p></details>}
     <p>{round?"C · Tự làm trên đoạn mới, không xem mẫu.":"Dự đoán điểm cần sửa rồi xuất cùng đoạn từ FL Studio."} WAV 0,5–30 s, tối đa 32 MiB hoặc MIDI 512 KiB. Đóng bảng để bỏ dữ liệu tạm.</p>
-    {!round&&<label>Dự đoán trước khi nghe · tùy chọn
-      <input value={prediction} maxLength={180} placeholder="Mình sẽ nghe rõ điểm nhấn nào?" onChange={e=>predict(e.target.value)}/>
+    {!round&&<label>Dự đoán trước khi nghe · {course?"ghi trước khi đo":"tùy chọn"}
+      <input readOnly={!!course&&!!result} value={prediction} maxLength={180} placeholder="Mình sẽ nghe rõ điểm nhấn nào?" onChange={e=>predict(e.target.value)}/>
     </label>}
     <div className="inspectInputs">
       <label>{round?"Đoạn C":"Nguồn A"}<input key={round} type="file" accept=".wav,.mid,.midi" onChange={e=>{clear();setA(e.target.files?.[0])}}/></label>
-      <label>Phong cách thử<select value={style} onChange={e=>{clear();choose(e.target.value)}}><option value="">Tự chọn</option>{styles.map(k=><option key={k}>{k}</option>)}</select></label>
+      <label>Phong cách thử<select disabled={!!course} value={style} onChange={e=>{clear();choose(e.target.value)}}><option value="">Tự chọn</option>{styles.map(k=><option key={k}>{k}</option>)}</select></label>
     </div>
     <div className="inspectInputs">
-      <label>Vai trò<select value={role} onChange={e=>{clear();assign(e.target.value)}}>
+      <label>Vai trò<select disabled={!!course} value={role} onChange={e=>{clear();assign(e.target.value)}}>
         <option value="unknown">Chưa biết</option><option value="mix">Bản phối</option><option value="stem">Stem riêng</option>
       </select></label>
-      <label>Mục tiêu nghe<select value={goal} onChange={e=>{clear();aim(e.target.value)}}>
+      <label>Mục tiêu nghe<select disabled={!!course} value={goal} onChange={e=>{clear();aim(e.target.value)}}>
         <option value="auto">Theo đoạn đã chọn</option><option value="timing">Vị trí đầu nốt</option>
         <option value="space">Khoảng thở giọng hát</option><option value="groove">Độ nhún</option>
         <option value="mono">Độ rõ khi gộp mono</option><option value="hook">Tương phản trước hook</option>
       </select></label>
     </div>
-    {midi&&<div ref={mapping} className="inspectInputs" onChange={clear}>
+    {midi&&!course&&<div ref={mapping} className="inspectInputs" onChange={clear}>
       {["Kênh kick","Nốt kick","Kênh bass","Ô vào hook"].map((label,i)=><label key={i}>{label}<input type="number" name={["channel","pitch","bass","hook"][i]} min={i===1?0:1} max={[16,127,16,65536][i]}/></label>)}
     </div>}
     {result?.card&&<div className="tutor15">
       <strong>Đo được · {result.card.method}</strong>
       <p>{result.card.measured}</p><small>{result.card.limit}</small>
-      <p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
-      <small>{result.card.check}</small>
+      {!course&&<><p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
+      <small>{result.card.check}</small></>}
+      {course&&result.pair?.same_shape&&<p>{result.card.hypothesis}</p>}
     </div>}
-    {result&&(result.midi?<Notes m={result.midi} note={result.card?.note}/>:<Signals r={result} stop={stop} say={say}/>)}
+    {result&&(result.midi?<Notes keep={!!course} m={result.midi} note={result.card?.note}/>:<Signals r={result} stop={stop} say={say}/>)}
     {teacher&&result&&<Tutor key={result.teacher15?.id??"none"} ticket={result.teacher15}/>}
 
     {result&&!round&&<>
       <label>Bản sửa B<input type="file" accept={midi?".mid,.midi":".wav"} onChange={e=>{
-        pending.current?.abort();wait(false);say("");explain("");confirm(false);setB(e.target.files?.[0]);
+        pending.current?.abort();wait(false);say("");explain("");heard(false);tip(false);confirm(false);setB(e.target.files?.[0]);
         set({...result,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
       }}/></label>
       {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair||!!result.midi_b} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
@@ -137,10 +172,12 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
     {busy?<button onClick={()=>{pending.current?.abort();wait(false);say("Đã hủy.")}}>Hủy đo</button>:
       (!result||b&&!result.pair&&!result.midi_b)&&<button disabled={!a||!!b&&!aligned} onClick={()=>void run()}>{b?"So A với B":round?"Đo C":"Đo A"}</button>}
     <div role="status">{status}</div>
-    {(result?.pair||result?.midi)&&!round&&<>
+    {round===1&&result&&lesson&&<Reflection151 key={result.source} lesson={lesson} method={midi?"midi":"wav"}/>}
+    {(course?compared:result?.pair||result?.midi)&&!round&&<>
+      {course&&<label><input type="checkbox" checked={listened} onChange={e=>heard(e.target.checked)}/> Tôi đã so cùng mốc, kể cả khi chưa nghe ra</label>}
       {prediction&&<p>Dự đoán ban đầu · {prediction}</p>}
       <label>Bạn đổi gì, nghe thấy gì và khi nào sẽ hoàn tác?<textarea value={why} onChange={e=>explain(e.target.value)}/></label>
-      <button disabled={!why.trim()} onClick={()=>{remember([result.source,result.pair?.revision??result.revision_b??""]);clear();predict("");setA(undefined);next(1)}}>Tự thử đoạn C</button>
+      <button disabled={!why.trim()||!!course&&(!listened||blocked)} onClick={()=>{if(course)keep(prediction+" · "+why);remember([result!.source,result!.pair?.revision??result!.revision_b??""]);clear();predict("");setA(undefined);next(1)}}>Tự thử đoạn C</button>
     </>}
   </section>;
 }

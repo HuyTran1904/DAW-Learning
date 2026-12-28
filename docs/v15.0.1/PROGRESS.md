@@ -18,3 +18,8 @@ Hợp đồng 15.0.1-text-1, phiên RAM 64 × 600 s, hai lượt hỏi tiếp, t
 ## 28/12/2026 · 15.0.1 · Mốc 3
 
 `pytest tests/test_review150.py -k "wav_gain_only or midi_focus"` lần đầu 1/2 do lẫn hãy/hay, sau sửa 2/2 (3,35 s), toàn phụ lục 38/38 (4,47 s). `pytest tests/test_{gain15,focus15,teacher15,evidence151}` 160/160 (6,71 s). Build 10,62 s, Edge `inspect14 dialogue151` 9/9 (40,96 s), `evidence151` 1/1 (6,17 s) và ảnh ô 3 khớp mốc A, chưa nghe bằng tai. `python -m tools.eval15` 35,37 s phát hiện 10 có ưu tiên nhầm Start time. Sửa graph, 42/42 kiểm bằng chứng, chạy lại 34,09 s, từng ID khớp lịch sử 239/240 cả bốn mode. Chấm riêng `source151` 240/240 cả bốn, giữ đề cũ. [Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm) phân biệt Sensitivity và Start time. Tiếp theo ba vòng tự luyện và phiếu mù.
+
+
+## 28/12/2026 · 15.0.1 · Mốc 4
+
+Studio có ba lộ trình A/B/C, chế độ thao tác tay, sổ tự khai tách khỏi thành thạo, lịch 48 giờ/7 ngày bằng đồng hồ giả. `pytest tests/test_{memory13,memory14,panel13,panel14,teaching151}` 25/25 (5,65 s), build 11,01 s, lint 3,49 s, Vitest 258/258 (10,89 s), Edge `teaching151 inspect14 memory14` 10/10 (37,36 s). Xem ảnh, bỏ chỉ dẫn dời nốt ngược mục tiêu Trap, gọn số đo và giữ ghi chú. Chạy lại build 10,64 s, 258/258 (10,18 s), 25/25 (5,81 s), Edge `teaching151 inspect14` 7/7 (28,76 s). `tools.panel15 collect` trên lưu trữ Git 202f76bb và bản sửa, `tools.panel151 export` 36 cặp, 2 × 72 dòng trống, tách đáp án. Chấm người và thực hành FL Studio thật NOT RUN. Tiếp theo tối ưu công cụ, kiểm bản khóa và kit.

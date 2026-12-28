@@ -5,9 +5,10 @@ import {saveBlob} from "./song";
 const path="/api/v1/practice-memory";
 const labels={voices:"Dẫn bè",hats:"Đúng phách",hook:"Mốc vào hook",dynamics:"Lực đánh",timing:"Thời điểm vào nốt",kickbass:"Kick và bass",balance:"Cân bằng mono",structure:"Mật độ hai ô"};
 const modes={independent:"Tự làm · tự khai",guided:"Có hướng dẫn",sample:"Trùng mẫu",imported:"Nhập lại · chưa xác minh",expressive:"Khác biệt có chủ ý"};
-type Props={profile:string;report?:Report75;a?:File;b?:File;independent:boolean;swing:boolean;locked:boolean};
+export type Reflection={skill:"voices"|"hook"|"dynamics";practice:"manual"|"wav"|"midi";nonce:string};
+type Props={reflection?:Reflection;profile:string;report?:Report75;a?:File;b?:File;independent:boolean;swing:boolean;locked:boolean};
 const stamp=(value:number)=>new Date(value).toLocaleString("vi");
-export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Props){
+export function PracticeMemory({reflection,profile,report,a,b,independent,swing,locked}:Props){
   const [owner,identify]=useState("");
   const [data,set]=useState<View13>();
   const [message,say]=useState("");
@@ -71,6 +72,7 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       set(next);
       declareSolo(false);
       if(command==="record"||command instanceof File)say(next.book.token===book?.token?"Đã có lượt này.":"Đã lưu số đo trên máy.");
+      else if(command.action==="reflect")say(next.book.token===book?.token?"Đã có lượt này.":"Đã ghi tự nhận xét. Chưa đánh giá thành thạo.")
       else if(command.action==="erase")say("Đã xóa sổ trên máy.");
     }catch{if(!abort.signal.aborted){set(undefined);say("Chưa kết nối được sổ luyện tập.")}}
     finally{if(controller.current===abort)wait(false)}
@@ -129,6 +131,9 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
           <button type="button" disabled={busy} onClick={()=>void send({action:"skip"})}>Bỏ qua trong 24 giờ</button>
         </section>}
         {!plan&&book.personalize&&<button type="button" disabled={busy} onClick={()=>void send({action:"suggest"})}>Xem lại đề xuất</button>}
+        {reflection&&<button type="button" disabled={busy} onClick={()=>void send({action:"reflect",...reflection})}>
+          Ghi lượt A/B/C vào sổ · {profile}
+        </button>}
         {report&&a&&<div className="tools">
           <label><input type="checkbox" checked={intentional||swing} disabled={busy||swing} onChange={e=>mark(e.target.checked)}/> Khác biệt có chủ ý</label>
           <button type="button" disabled={busy||locked} onClick={()=>void send("record")}>Ghi lượt {b?"B":"A"} vào sổ</button>
@@ -140,6 +145,15 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
       {book?.token&&<>
         <details>
           <summary>Xem và quản lý {entries.length} lượt</summary>
+          {(["voices","dynamics","hook"] as const).map(skill=>{
+            const rows=entries.filter(e=>e.finding.startsWith("studio-")&&e.kind===skill&&e.mode==="guided");
+            if(!rows.length)return null;
+            const start=rows[0].at;
+            return <p key={skill}>Tự nhận xét · {labels[skill]} · chưa chấm kỹ năng
+              {!rows.some(e=>e.review==="48h")&&<span> · {Date.now()>=start+7*86400000?"Đã lỡ":"Ôn"} 48 giờ · {stamp(start+2*86400000)}</span>}
+              {!rows.some(e=>e.review==="7d")&&<span> · Ôn 7 ngày · {stamp(start+7*86400000)}</span>}
+            </p>
+          })}
           {entries.slice().reverse().map(r=><p key={r.fingerprint}>{stamp(r.at)} · {labels[r.kind]} · {modes[r.mode]} · {r.review==="new"?"Lượt mới":r.review==="48h"?"Ôn 48 giờ":"Ôn 7 ngày"} · {r.finding} · {r.value} {r.unit}</p>)}
           <div className="tools">
             <button type="button" disabled={busy} onClick={exportBook}>Xuất bản sao sổ</button>
@@ -156,11 +170,11 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
 }
 
 
-export function CoachBook14(){
+export function CoachBook14({reflection}:{reflection?:Reflection}){
   const [profile,set]=useState("");
   return <details className="memory13" onToggle={e=>{if(!e.currentTarget.open)set("")}}>
-    <summary>Chọn bài tiếp theo từ sổ trên máy</summary>
+    <summary>{reflection?"Lưu lượt tự nhận xét vào sổ trên máy":"Chọn bài tiếp theo từ sổ trên máy"}</summary>
     <label>Tên hồ sơ kèm mã nếu có<input value={profile} maxLength={48} onChange={e=>set(e.target.value)}/></label>
-    {!!profile.trim()&&<PracticeMemory key={profile} profile={profile} independent={false} swing={false} locked={false}/>}
+    {!!profile.trim()&&<PracticeMemory reflection={reflection} key={profile} profile={profile} independent={false} swing={false} locked={false}/>}
   </details>;
 }

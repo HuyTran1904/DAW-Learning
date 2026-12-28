@@ -53,6 +53,9 @@ async def inspect_local(request: Request, size: int, ext: Literal["wav","mid","m
         result=await run_in_threadpool(inspect,await request.body(),size,ext,expected,aligned,channel,pitch,bass,hook)
         card=focus(result,style,role,goal)
         result["card"]=card
+        if result.get("midi_b") and goal=="groove":
+            from coach.focus15 import drum_check
+            result["drums"]=drum_check(result["midi"],result["midi_b"])
         if request.headers.get("x-teacher15")=="preview":
             from .teacher15 import register,Pending,teacher
             from time import monotonic
