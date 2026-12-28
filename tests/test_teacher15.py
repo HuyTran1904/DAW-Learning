@@ -118,3 +118,27 @@ def test_context_bound_teaching() -> None:
         t.validate(p,dict(valid(p),exercise="Cho tiếng kick nhỏ hơn và tiếng gõ cao to lên."))
     assert instructions(replace(p,intent="WAV"))!=instructions(replace(p,intent="MIDI"))
     assert instructions(replace(p,intent="WAV",follow="easier"))!=instructions(replace(p,intent="WAV"))
+
+
+@pytest.mark.parametrize("line",[
+    "So năng lượng giữa hai bản sau khi cân mức.",
+    "Tầng âm trầm có thể làm nhịp nghe nặng hơn.",
+    "Bạn có thể nghe lại phần chính của câu nhạc.",
+    "Đổi thứ tự nghe giúp tránh nhầm lẫn khi so sắc thái.",
+])
+def test_vietnamese_descriptions_are_not_actions(line:str) -> None:
+    import unicodedata
+    for form in ("NFC","NFD"):
+        p=packet()
+        assert t.validate(p,dict(valid(p),explanation=unicodedata.normalize(form,line))).explanation==line
+
+
+@pytest.mark.parametrize("line",[
+    "Năng lượng chưa đủ, nâng tiếng kick.", "Tầng trầm nhỏ nên tăng lực đánh.", "Nang tieng hat len.",
+    "Chỉnh âm lượng câu chính.", "Hạ nhạc nền cho tiếng chính.", "Thử đổi hướng bằng cách tắt kênh kick.",
+    "Người nghe nhận thấy âm trầm mờ đi mỗi khi nhịp trống xuất hiện sau bài thử này.",
+])
+def test_vietnamese_description_does_not_hide_command(line:str) -> None:
+    p=packet()
+    with pytest.raises(ValueError):
+        t.validate(p,dict(valid(p),self_check=line))

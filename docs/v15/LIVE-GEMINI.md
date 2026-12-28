@@ -46,3 +46,18 @@ Chỉ chạy sau khi có quyền dành riêng cho đúng hợp đồng và build
 ```
 
 Hợp đồng 15.0-text-2 giữ chung tổng 0,10 USD cho phần kiểm thử kể cả tiền đã chi ở hợp đồng trước. count và cases theo hợp đồng, spent và held cho toàn bộ chiến dịch kiểm thử. Phải phê duyệt lại khi thay đổi bản dựng. Lệnh --report chỉ đọc.
+
+## Đợt hai · d6dc7c4
+
+Chủ máy duyệt tối đa 6 lượt cho bản sửa, 24 giờ, trần chung 0,10 USD. Trước khi gửi, thay đổi khóa React để đóng được hộp thoại Workshop, kiểm lại preflight trên ef75214a21c903a640bd28f17c0f8c856120550d597247db4a0ff7911c873c94, giữ hạn hết quyền ban đầu. Không gửi lại ca trượt trong cùng đợt.
+
+|Ca|HTTP|Token vào / ra|ms|USD ước tính|Kết quả|
+|---|---:|---|---:|---:|---|
+|G1|200|402 / 249|3219|0,00047400|Loại lời giảng, không áp dụng.|
+|G2|200|404 / 231|2062|0,00044750|Loại ở câu giải thích. Khớp chuỗi tang sau bỏ dấu.|
+|G3|200|434 / 238|2281|0,00046550|Hiện đủ sáu trường, còn hỏi về bộ nén thay vì xác định công cụ hiện có. Câu tự kiểm ngầm giả định kết quả nghe.|
+|G4|200|530 / 271|2453|0,00053900|Hiện đủ sáu trường, đề nghị gõ và đếm, chỉ hai ô ở thẻ.|
+|G5|200|539 / 331|2515|0,00063125|Loại ở câu giải thích. Khớp chuỗi nang sau bỏ dấu.|
+|G6|—|—|—|—|BLOCKED sau G5.|
+
+Tổng đợt 0,00255725 USD. Cộng cả hai 0,00525275 USD. Đã thu hồi quyền, không bật sử dụng hằng ngày. Xem live-1798449967681636100, live-1798449999060388800, live-1798450012804467700. Hai chuỗi mất dấu không đủ xác định từ gốc. Kiểm bằng câu độc lập tái hiện được từ đồng hình khi bỏ dấu. Không lưu lời giảng bị loại. Bản 15.0-text-3 phân biệt một số danh từ có dấu, kiểm lệnh sau đoạn miêu tả và chặn việc đoán người học đã nghe ra. Chỉ lưu mã lỗi theo loại, chỉ số trường và biên nhận đã lọc. Không áp dụng biên nhận đợt hai cho đợt ba.

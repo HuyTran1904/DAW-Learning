@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 from typing import Callable,Awaitable
 
 import httpx
@@ -56,15 +57,18 @@ Sáu trường còn lại là lời nói tự nhiên tiếng Việt, mỗi trư�
 Ứng dụng hiển thị riêng thao tác và phép đo. Chỉ nêu lý do, bài thử và điều cần tự quan sát.
 Không nhắc tên thiết bị, phím tắt, đơn vị, số, lệnh phần mềm, số đo, ký hiệu hoặc phán xét hay dở.
 Chỉ dùng chữ cái, dấu cách và dấu chấm hoặc phẩy. Riêng follow_up kết thúc bằng dấu hỏi.
-Tránh các từ chính, chỉnh, tăng, giảm, hạ, nâng, kéo, xóa, bỏ qua, chắc chắn, chính xác, lệnh và các từ viết tắt.
+Dùng giọng nói chuyện với bạn mới học. Không dự đoán người học đã nghe ra điều gì.
+Mỗi câu chỉ có một ý. Bắt đầu exercise bằng Thử, self_check bằng Hãy hoặc So, follow_up bằng Bạn.
+Giải thích cách chú ý vào đúng chi tiết. Tránh miêu tả kết quả đã xảy ra, tránh hứa hẹn kết quả.
+Tránh các từ chỉnh, tăng, giảm, hạ, nâng, kéo, xóa, bỏ qua, chắc chắn, chính xác, lệnh và các từ viết tắt.
 Không đưa lời khuyên về bất kỳ vấn đề nào khác. Mỗi câu từ tám đến hai mươi từ, tự nhiên và dễ hiểu."""
 
 
 def instruction(p:Packet) -> str:
     if p.intent=="sidechain":
         focus=("Học viên cần tiếng trầm lùi khi trống vào nhưng chưa biết công cụ thay thế. "
-               "Giải thích khác biệt giữa mức cố định và mức phản ứng theo nhịp. "
-               "Chỉ hỏi xem có bộ nén nhận tín hiệu ngoài trong follow_up. Gọi nó là bộ nén. "
+               "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
+               "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
                "Bài thử chỉ nghe sự chồng lấn. Không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
     elif p.intent=="MIDI":
         focus=("Hãy giúp học viên nghe vị trí đầu nốt theo tiếng đếm. "
@@ -76,7 +80,7 @@ def instruction(p:Packet) -> str:
                "Chỉ cách đảo thứ tự để tự kiểm. Không đoán âm sắc, nhạc cụ hoặc giọng hát.")
     elif any(x.startswith("Bỏ chọn") for x in p.steps):
         focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
-               "Cho quan sát màu nốt và vị trí trước và sau trên bản sao. Hỏi về vùng chọn. "
+               "Dùng các từ vùng sáng, màu nốt và vị trí. Cho quan sát trước và sau trên bản sao. Hỏi về vùng chọn. "
                "Không cần bài nghe hay chỉ phím tắt.")
     elif any(x.startswith("force ") for x in p.steps):
         focus=("Chỉ giảng về lực đánh và điểm nhấn của tiếng trống trên nền nhịp đều. "
@@ -97,17 +101,41 @@ UNSAFE=re.compile(r"\b(?:tang|giam|nang|ha|giam dan|day len|keo|rut ngan|keo dai
     r"increase|lower|decrease|raise|boost|louder|quieter|vao menu|toi hon|hay hon)\b")
 
 
+# Strip accents only after distinguishing Vietnamese nouns from commands.
+# These are local substitutions for matching. Never rewrite what the tutor said.
+_DESCRIPTIONS=re.compile(
+    r"\b(?:năng (?=lượng|lực|suất)|khả năng|kỹ năng|kĩ năng|chức năng|tính năng|"
+    r"tầng (?=âm|trầm|cao|thấp|giữa|nhạc)|nặng (?=hơn|nhẹ|nề|ở)|"
+    r"chính (?=mình|bạn|là|nó)|(?:câu|phần|nhịp|ý|tiếng|giọng|giai điệu|âm) chính(?! xác)|"
+    r"(?:tăng|nâng cao) khả năng (?=nhận|nghe|phân biệt|tập trung)|giảm (?=nhầm lẫn|nguy cơ nhầm))\b",re.I)
+
+
+def blocked_claim(text:str) -> str:
+    if not 8<=len(text.strip())<=320:
+        return "length"
+    if re.search(r"\w\.\w",text) or PRIVATE.search(text):
+        return "private"
+    if not all(ch.isalpha() or ch in " ,.!?…’“”‘’–—-:;()" for ch in text):
+        return "characters"
+    words=fold(_DESCRIPTIONS.sub(" chi tiet ",text))
+    if UNSAFE.search(words) or re.search(r"\b(?:tat|bat|mo|doi|dich|cat|nhan doi) (?:kenh|insert|not|track|filter|hieu ung|nut|phim)\b",words):
+        return "instruction"
+    if re.search(r"\b(?:nguoi (?:hoc|nghe)|ban|em) (?:da |se )?(?:nhan thay|nghe thay ro|chac chan|da nghe ra)\b",words) and "?" not in text:
+        return "assumption"
+    return ""
+
+
 def validate(packet:Packet, data:dict) -> Lesson:
-    lesson=Lesson.model_validate(data)
+    lesson=Lesson.model_validate({k:unicodedata.normalize("NFC",v) if isinstance(v,str) else v
+                                  for k,v in data.items()} if isinstance(data,dict) else data)
     if (lesson.revision!=packet.revision or lesson.interpreted_intent!=packet.intent or
         lesson.evidence_ids!=list(packet.ids) or lesson.claims!=list(packet.facts) or
         lesson.action_ids!=packet.preview()["actions"]):
         raise ValueError("grounding")
     texts=[lesson.explanation,lesson.hypothesis,lesson.exercise,lesson.self_check,lesson.follow_up,lesson.uncertainty]
-    for text in texts:
-        if (not 8<=len(text.strip())<=320 or re.search(r"\w\.\w",text) or PRIVATE.search(text) or UNSAFE.search(fold(text))
-            or not all(ch.isalpha() or ch in " ,.!?…’“”‘’–—-:;()" for ch in text)):
-            raise ValueError("claim")
+    for index,text in enumerate(texts):
+        if reason:=blocked_claim(text):
+            raise ValueError("claim",index,reason)
     words=fold(" ".join(texts))
     if (packet.intent!="sidechain" and re.search(r"\b(tin hieu (?:ben )?ngoai|dau vao ngoai|bo nen|may nen|kich nen)\b",words)
         or re.search(r"\b(?:to|nho|manh|nhe|lon|cao|thap) (?:hon|len|di|xuong)\b",words)
@@ -238,7 +266,11 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         try:
             lesson=validate(p,json.loads(part["text"]))
         except ValueError as exc:
-            audit["gate"]=next((gate for gate in ("claim","grounding","hypothesis","scope") if exc.args==(gate,)),"schema")
+            if (len(exc.args)==3 and exc.args[0]=="claim" and type(exc.args[1]) is int and
+                exc.args[2] in ("length","private","characters","instruction","assumption")):
+                audit.update(gate="claim",field=exc.args[1],category=exc.args[2])
+            else:
+                audit["gate"]=next((gate for gate in ("grounding","hypothesis","scope") if exc.args==(gate,)),"schema")
             return finish("format")
         if not allowed() or await disconnected():
             return finish("stale")

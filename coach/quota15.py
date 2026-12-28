@@ -12,7 +12,7 @@ from uuid import uuid4
 from .budget11 import Budget, NANO, period
 
 MODEL="gemini-3.1-flash-lite"
-VERSION="15.0-text-2"
+VERSION="15.0-text-3"
 INPUT,OUTPUT=250,1500
 IN_MAX,OUT_MAX=16000,2048
 HOLD=INPUT*IN_MAX+OUTPUT*OUT_MAX

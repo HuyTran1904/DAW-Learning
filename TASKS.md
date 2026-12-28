@@ -1940,3 +1940,8 @@ python15b 5467/5470, exit 1 trước sửa lưới. python15c trên bản chốt
 ## 28/12/2026 · 15.0 sửa Edge sau 826da42
 
 RunId 160e2c29-e847-4fab-83f3-bd7623d92093 exit 1. 974/979 trong 6800 giây, 5 thể loại workshops37.spec hết thời gian. Bốn ma trận 40/40 từng cờ. Ảnh chụp trạng thái DOM có nhiều dialog cùng tên. Key React bị trùng. Đã tách khóa và kiểm số dialog trước và sau khi đóng. keys15 165/165, lint, typecheck, 257 Vitest. workshop15 build và 5/5 Edge trong 26,8 giây, xem final.png. dry-1798449907932023400 mô phỏng 6/6. Đã khôi phục khả năng chạy trong sandbox sau lỗi 1909. Giao diện đổi hash, hợp đồng 15.0-text-2 và backend giữ nguyên. Chưa gửi lượt nào ở đợt 2. Phải giữ nguyên thời hạn cũ, trần và dữ kiện, kiểm thử lại trên build cuối.
+
+
+## 28/12/2026 · 15.0 sau d6dc7c4
+
+Đợt hai dùng 5 lượt. G3, G4 được áp dụng. G1, G2, G5 bị loại. G6 bị chặn. Chi lũy kế dự tính 0,00525275 USD, đã thu hồi quyền. Không suy đoán nội dung bị loại. Đã tái hiện 6 lỗi với câu tự kiểm độc lập ở meaning-red. Sửa bộ kiểm danh từ tiếng Việt có dấu và câu tự suy diễn kết quả. meaning15 56/56, meaninglock 221/221 gồm 165, dry-1798450165377239700 mô phỏng 6/6. Chủ máy duyệt một đợt cuối tối đa 6 lượt trong 24 giờ, trần cả ba đợt 0,10 USD, chỉ gửi dữ kiện thử. Hợp đồng 15.0-text-3, hash a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c. Đang kiểm lại eval14, kit15g, tiếp ma trận thật và toàn bộ kiểm thử.
