@@ -24,7 +24,9 @@ for(const style of ["Pop R&B","Neo-Soul","Modern Pop","Trap","Pop Ballad"]){
       if(i<7)await button("Bài sau").click();
     }
     await button("Cần tập lại").click();
+    await expect(lab).toHaveCount(1);
     await button("Trở về Coach").click();
+    await expect(page.locator("dialog.genreLab")).toHaveCount(0);
     await page.getByText(/Lịch ôn · 1 kỹ năng/).click();
     await page.getByRole("button",{name:/Ôn ngay ·/}).click();
     await expect(lab.locator(".labBody > small:first-child")).toContainText("Bài 7");

@@ -489,7 +489,7 @@ export function MixCoach({
           <div className="sessionActions tools atelierSessionPills">
             <StudyShelf
               workshops={()=>openLab("")}
-              key={scope}
+              key={"shelf-"+scope}
               daw={daw === "other" ? "" : daw}
               disabled={busy}
               choose={chooseCard}
@@ -701,7 +701,7 @@ export function MixCoach({
       <span ref={notice} role={status ? "status" : undefined} aria-live="polite" style={{scrollMarginTop: 76}}>
         {status || (answer && <span className="coachAnnounce">Coach đã trả lời. Xem hướng dẫn bên dưới.</span>)}
       </span>
-      {!ear && openKey!==undefined && <Workshops key={scope} initial={openKey} stop={stop}
+      {!ear && openKey!==undefined && <Workshops key={"workshops-"+scope} initial={openKey} stop={stop}
         close={()=>{openLab(undefined);review(undefined)}}
         rate={(lesson,repeat)=>setPrefs(p=>({...p,attempts:[
           {skill:"ref-lab-"+lesson.id,title:lesson.title,date:Date.now(),repeat},...p.attempts
@@ -1115,7 +1115,7 @@ export function MixCoach({
           )}
         </article>
       )}
-      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop} teacher={teacher}/> }
+      {!ear && !blind && !focus && <Inspection14 key={"inspection-"+scope} stop={stop} teacher={teacher}/> }
       {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
       {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       {!ear && !blind && !focus && <div className="atelierCoachMicroConsole"><div className="tools microRow">
@@ -1180,7 +1180,7 @@ export function MixCoach({
         )}
         {!ear && (
           <StudioReview
-            key={scope}
+            key={"review-"+scope}
             genre={genre || prefs.genre}
             stop={stop}
             history={prefs.submissions}

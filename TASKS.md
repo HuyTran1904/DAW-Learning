@@ -1935,3 +1935,8 @@ lock2 đã xong 23/23 Edge, xem pc-1366-1.25.png, dry-1798441409735727000 qua 6 
 ## 28/12/2026 · 15.0 kiểm bản 8f7163e
 
 python15b 5467/5470, exit 1 trước sửa lưới. python15c trên bản chốt 5470/5470 exit 0, 903,10 giây, stderr rỗng. kit15f 1699/1699, 4 lượt HTTP và khôi phục thành công. boot15f qua hai lần mở start-v2.cmd. Lưu hash trong build.json. Chủ máy đã duyệt lại tối đa sáu lượt cho hợp đồng sửa, trần gộp hai đợt 0,10 USD. Đã kích hoạt quyền riêng tại 14:23 ngày 28/12, metadata ready, daily tắt. Chưa sinh thêm. Chỉ chạy sau khi Edge một worker 160e2c29-e847-4fab-83f3-bd7623d92093 kết thúc. Kiểm --report trước lệnh live trong LIVE-GEMINI.
+
+
+## 28/12/2026 · 15.0 sửa Edge sau 826da42
+
+RunId 160e2c29-e847-4fab-83f3-bd7623d92093 exit 1. 974/979 trong 6800 giây, 5 thể loại workshops37.spec hết thời gian. Bốn ma trận 40/40 từng cờ. Ảnh chụp trạng thái DOM có nhiều dialog cùng tên. Key React bị trùng. Đã tách khóa và kiểm số dialog trước và sau khi đóng. keys15 165/165, lint, typecheck, 257 Vitest. workshop15 build và 5/5 Edge trong 26,8 giây, xem final.png. dry-1798449907932023400 mô phỏng 6/6. Đã khôi phục khả năng chạy trong sandbox sau lỗi 1909. Giao diện đổi hash, hợp đồng 15.0-text-2 và backend giữ nguyên. Chưa gửi lượt nào ở đợt 2. Phải giữ nguyên thời hạn cũ, trần và dữ kiện, kiểm thử lại trên build cuối.
