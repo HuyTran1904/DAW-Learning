@@ -27,7 +27,14 @@ class Composition(Model):
     tempo: int = Field(default=120,ge=40,le=220)
 
 
+class DrumMove(Model):
+    target: Literal["kick","snare","clap","hi-hat"]
+    direction: Literal[-1,1]
+    ramp: bool = False
+
+
 class Conversation(Model):
+    drum_moves: list[DrumMove] = Field(default_factory=list,max_length=4)
     pending: list[Literal["vocal","bass","section","timing"]] = Field(default_factory=list,max_length=4)
     focus: int = Field(default=0,ge=0,le=3)
     revision: str = Field(default="",pattern=r"^(?:[a-f0-9]{20})?$")

@@ -109,6 +109,9 @@ def focused(q: Question,root: Path) -> Advice | None:
         a.limitations=["Chưa xác minh công cụ thay thế trên máy nên chưa chỉ cách nối cụ thể."]
         a.conversation=Conversation(subject="duck_alt")
         return a
+    from .drums15 import coach_drums
+    if answer:=coach_drums(q,root):
+        return answer
     guide=choose(words,subject)
     if not guide:
         return None

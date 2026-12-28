@@ -8,3 +8,8 @@ before/test.log exit 1, 130/165. base14 exit 0, 300/300 ×4, FTS 342/350. Xem do
 ## 28/12/2026 · 14.0.1 sau 148d34c
 
 fix1/test.log pytest -v --tb=short review120/130/140 actions14 clauses14 inspection14 retrieval14, 781/781 trong 62,52 s gồm 165. gain1 22/22 test_gain15 và tools.eval14 300/300 mỗi cờ. ux1/ui0–4 npm lint, typecheck, Vitest 257, build và Edge một worker windows14/15, inspect14, workspace35 12/12. Exit 0. Ảnh two.png thấy thao tác trong 1366×768. Chưa nghe bằng tai. Tiếp 14.1, ired/red.log còn thiếu đối tượng thứ hai khi lược từ velocity. Không gọi Gemini.
+
+
+## 28/12/2026 · 14.1 sau b311ca1
+
+ired/red.log -x trượt sau 10 lượt do lược thuộc tính. intent1/test.log exit 0, 1124/1124 trong 111,22 s gồm 165 hồi quy, test_intent15, actions14, clauses14, session14, retrieval14. Mỗi cờ 60/60 lệnh hai kênh, 40/40 hội thoại ba lượt theo đối tượng, chiều và dốc lực, không hỏi lại ở 60 lệnh rõ. Tập này tập trung vào trống. eval.log 300/300 mỗi cờ. edge.log 5/5 windows14 và windows15, đã xem two.png. Tiếp hoàn thiện hợp đồng 14.2, tred thiếu module, t1 trượt 1/23 khi phát hiện dạng tên tệp.

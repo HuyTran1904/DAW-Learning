@@ -13,13 +13,16 @@ class Clause:
     field: str
     operation: str
     direction: int
-    value: int | None
+    value: float | None
     unit: str
     scope: str
     forbidden: tuple[str,...]
     preserve: tuple[str,...]
     reference: str
     certainty: str
+    start: int = 0
+    end: int = 0
+    relative: bool = False
 
 
 def normalized(text: str) -> str:
@@ -65,11 +68,17 @@ PART=re.compile(r"(?<!\d)[,;.]|[,.](?!\d)|[;!?]|\b(?:nhưng|nhung|mà|rồi|roi|
 
 def parse(raw: str) -> tuple[Clause,...]:
     result=[]
+    offset=0
     for part in PART.split(raw):
         part=part.strip()
         if not part:
             continue
+        pos=raw.index(part,offset)
+        offset=pos+len(part)
         line=normalized(part)
+        if result and result[-1].field in ("force","length") and re.fullmatch(
+                r"(?:giam|ha|nang|tang|lower|increase) (?:dan )?(?:hi hat|kick|clap|snare|hat)",line):
+            line+=" velocity" if result[-1].field=="force" else " do dai not"
         matches=list(ATTR.finditer(line))
         for i,m in enumerate(matches):
             name=m.lastgroup or ""
@@ -84,15 +93,16 @@ def parse(raw: str) -> tuple[Clause,...]:
             up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them)\b",segment))
             down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
-            num=re.search(r"(?<!\w)(-?\d+)\s*(bpm|o|bars?|db|tick)?\b",segment)
+            num=re.search(r"(?<!\w)(-?\d+(?:[.,]\d+)?)\s*(bpm\b|o\b|bars?\b|db\b|tick\b|%)?",segment)
             operation="avoid" if no else "keep" if keep else "edit"
             goal="explain" if advice_only(raw) else "preview" if re.search(r"nghe thu|thu nghe|nghe tam|phat thu",line) else operation
             result.append(Clause(part,goal,obj[0] if obj else "notes" if name in ("force","length") else "loop",
-                name,operation,int(up)-int(down),int(num[1]) if num and len(num[1])<8 else None,
+                name,operation,int(up)-int(down),float(num[1].replace(",",".")) if num and len(num[1])<8 else None,
                 (num[2] or "") if num else "", "ramp" if re.search(r"\bdan\b",segment) else "selection",
                 (name,) if no else (), (name,) if keep or no else (),
                 "previous" if re.search(r"\b(?:cu|truoc|vua|nay|do)\b",line) else "",
-                "ambiguous" if up and down else "explicit"))
+                "ambiguous" if up and down else "explicit",pos,offset,
+                bool(num and (num[2]=="%" or re.search(r"\b(?:them|bot|by)\b",segment)))))
     return tuple(result)
 
 
