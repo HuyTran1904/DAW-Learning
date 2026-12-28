@@ -30,3 +30,35 @@ for(const mode of ["Hỏi kiến thức","Phân tích bài"]){
   expect(errors).toEqual([]);
  });
 }
+
+
+for(const [width,height] of [[1366,768],[1536,864],[1920,1080]]){
+ test("PC offline teaching keyboard at both CSS zoom levels "+width+" @pc",async({page,server,context},info)=>{
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+  await page.setViewportSize({width,height});
+  await page.goto(server.url+"/studio/analyze");
+  const field=page.getByLabel("Câu hỏi cho Coach");
+  const first=page.locator("article.auroraCoachReply .firstAction").first();
+  const other=await context.newPage();
+  for(const scale of [1,1.25]){
+    await page.evaluate(z=>{document.documentElement.style.zoom=String(z)},scale);
+    const q=scale===1?"Tăng velocity kick còn giảm clap":"Chưa có Fruity Limiter, cần nén bass theo kick";
+    await field.fill(q);
+    await other.bringToFront();
+    await page.bringToFront();
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue(q);
+    await field.press("Enter");
+    await expect(first).toContainText(scale===1?"clap":"plugin");
+    await expect(first).toBeInViewport();
+    if(scale===1)await expect(first).toContainText("kick");
+    await expect(page.locator("body")).not.toHaveCSS("display","none");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
+    await page.screenshot({path:info.outputPath("pc-"+width+"-"+scale+".png")});
+  }
+  await other.close();
+  expect(errors).toEqual([]);
+ });
+}

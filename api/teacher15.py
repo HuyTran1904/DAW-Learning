@@ -16,7 +16,7 @@ from coach import knowledge as kb, quota15 as quota, teacher15 as teacher
 from coach.budget11 import Budget
 from coach.clauses14 import normalized,parse,correction
 from coach.gemini11 import PRIVATE,Strict
-from .mix_coach import Advice,Question
+from .mix_coach import Advice,Question,TeacherTicket15
 
 router=APIRouter(prefix="/teacher15")
 
@@ -114,7 +114,7 @@ def draft(q:Question,a:Advice) -> Pending|None:
     return Pending(p,a.index_version,ids,time.monotonic()+600)
 
 
-def register(request:Request,item:Pending|None) -> dict|None:
+def register(request:Request,item:Pending|None) -> TeacherTicket15|None:
     if not item:
         return None
     tickets:OrderedDict=request.app.state.tickets15
@@ -122,7 +122,8 @@ def register(request:Request,item:Pending|None) -> dict|None:
         tickets.popitem(last=False)
     uid=uuid4().hex
     tickets[uid]=item
-    return {"id":uid,"preview":item.packet.preview()}
+    preview={k:list(v) if isinstance(v,tuple) else v for k,v in item.packet.preview().items()}
+    return TeacherTicket15(id=uid,preview=preview)
 
 
 def pending(request:Request,uid:str) -> Pending:
@@ -158,13 +159,15 @@ def grant(request:Request,item:Grant) -> dict:
 
 
 @router.post("/follow")
-async def follow(request:Request,item:Ticket) -> dict:
+async def follow(request:Request,item:Ticket) -> TeacherTicket15:
     old=pending(request,item.id)
     if old.used and not old.applied or old.packet.follow:
         raise HTTPException(409)
     old.used=True
     old.applied=False
-    return register(request,replace(old,packet=replace(old.packet,follow="easier",level="new"),used=False,applied=False))
+    result=register(request,replace(old,packet=replace(old.packet,follow="easier",level="new"),used=False,applied=False))
+    assert result is not None
+    return result
 
 
 @router.post("/send")

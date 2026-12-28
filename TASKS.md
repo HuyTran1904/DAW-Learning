@@ -1915,3 +1915,8 @@ jred 12/12, journey1 359/359 Python gồm 165, lint, typecheck, 257 Vitest, buil
 ## 28/12/2026 · 14.6 sau bbe3a53
 
 Gốc base15 125/240. first15 219/240, có lỗi Limiter nghiêm trọng. red146 10 lỗi tái hiện. second15 pytest 213/213 và 239/240 mỗi cờ, một lỗi khớp ID Quantizer. candidate15 pytest 690/690 gồm 165, eval14 đạt 300/300 từng cờ, lint, typecheck, build, 257 Vitest và 14 Edge, exit 0. Xem EVAL cho 350 bài, p95 và trạng thái chấm mù. coverage15 FTS 342, thiếu onnxruntime ở lần thử đầu MiniLM. dense15 bằng deps CPU riêng 349/350, không mất bài. Gói 36 cặp blind15 đã tạo, chưa có phiếu chấm. Tiếp kiểm đóng gói và khóa đường Gemini.
+
+
+## 28/12/2026 · 15.0 khóa sau 0efdfc4
+
+lock15 exit 0 với 217/217 pytest, 257 Vitest, lint, typecheck, build, 20/20 Edge, dry-1798441111061537500 G1–G6 mô phỏng khớp cả số dư. Trước đó dry-1798440862106429500 có ảnh G1 còn 6 lượt do đọc sổ trễ. Đã sửa. Gói đầu sai lệnh gọi install trong shell, thấy thêm hướng dẫn sai launcher, đã sửa. kit15b và kit15c phát hiện lỗi test_contract_types vì schema dict. Tạo model Preview và Ticket, sinh lại models.ts. lock2 đã qua 228 pytest gồm 165 và test_contract_types, 257 Vitest, lint, typecheck và build. Đang kiểm 23 ca Edge, bộ mô phỏng, cài kit15d và bộ toàn dự án. Runtime SHA-256 f58fe83839ea1401c7a554c35d00ca9dadb110b679d5ed95550aacd7ef97a832. boot15b kiểm sổ 14 → 15 → 14 và hai lần mở launcher thành công, cần xác nhận lại trên kit15d. Tiếp kiểm live bằng quyền đã duyệt khi đối chiếu build.

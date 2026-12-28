@@ -3,10 +3,7 @@ import "./teacher15.css";
 
 type Status={configured:boolean;active:boolean;simulation:boolean;scope:string;epoch:string;expires:number;
   remaining:number;estimate:number;held:number;spent:number;model:string};
-export type Ticket={id:string;preview:{
-  intent:string;ids:string[];actions:string[];facts:string[];steps:string[];goal:string;confidence:string;
-  constraints:string[];level:string;style:string;revision:string;follow:string;
-}};
+export type Ticket=import("./models").TeacherTicket15;
 type Answer={audit:{provider:string;reason:string;ms:number;held?:boolean;usd?:number;id:string;revision:string};
   lesson?:{explanation:string;hypothesis:string;exercise:string;self_check:string;follow_up:string;uncertainty:string}};
 const errors:Record<string,string>={
@@ -27,6 +24,12 @@ async function call<T>(route:string,data?:object,signal?:AbortSignal):Promise<T>
 
 export function TeacherControls({stop}:{stop:()=>void}){
   const [s,set]=useState<Status>(),[msg,say]=useState("");
+  useEffect(()=>{
+    const refresh=()=>{call<Status>("").then(set).catch(()=>{})};
+    window.addEventListener("teacher15:usage",refresh);
+    window.addEventListener("focus",refresh);
+    return ()=>{window.removeEventListener("teacher15:usage",refresh);window.removeEventListener("focus",refresh)};
+  },[]);
   useEffect(()=>{const c=new AbortController();
     call<Status>("",undefined,c.signal).then(set).catch(()=>{if(!c.signal.aborted)say("Chưa đọc được quyền.")});
     return ()=>c.abort();
@@ -73,10 +76,11 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
       if(c.signal.aborted)return;
       const a=await call<Answer>("/send",{epoch:g.epoch,id},c.signal);
       if(c.signal.aborted||a.audit.id!==id||a.audit.revision!==p.revision)return;
-      show(a);
+      const balance=await call<Status>("",undefined,c.signal).catch(()=>undefined);
+      if(c.signal.aborted)return;
+      set(balance);show(a);window.dispatchEvent(new Event("teacher15:usage"));
       const reason=a.audit.reason;
       say(a.lesson?"":"Đã chuyển về ngoại tuyến · "+(errors[reason]??(reason.startsWith("http_5")?"Máy chủ Gemini đang lỗi.":"Chưa xác minh được lời giảng.")));
-      call<Status>("",undefined,c.signal).then(set).catch(()=>{});
     }catch{if(!c.signal.aborted)say("Đã chuyển về ngoại tuyến · mất kết nối hoặc lượt đã hết hạn. Kiểm tra chi phí trước khi hỏi mới.")}
     finally{if(pending.current===c){pending.current=null;wait(false)}}
   }
@@ -109,7 +113,7 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
       <p>{a.self_check} {a.follow_up}</p><small>{a.uncertainty} · Căn cứ {p.ids.join(", ")} · thao tác và số đo từ máy</small>
       {!p.follow&&<button type="button" onClick={()=>void simpler()}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
     </section>}
-    {result&&<small>{result.audit.ms} ms · {result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · còn {s?.remaining} lượt</small>}
+    {result&&<small>{result.audit.ms} ms · {result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · {s?"còn "+s.remaining+" lượt":"chưa cập nhật được số lượt"}</small>}
     <span role="status">{msg}</span>
   </div>;
 }

@@ -54,6 +54,8 @@ const hash=x=>createHash("sha256").update(x).digest("hex");
    result.displayed=await lesson.getAttribute("data-request")===audit.id &&
       Object.values(answer.lesson).every(s=>text.includes(s)) &&
       text.includes(audit.provider==="mock"?"Mô phỏng":"Gemini đã trả lời") && errors.length===0;
+   const balance=(await tutor.innerText()).match(/còn (\d+) lượt/);
+   result.remaining=balance?Number(balance[1]):null;
    result.digest=hash(JSON.stringify(answer.lesson));
    result.explanation=hash(answer.lesson.explanation);
   }

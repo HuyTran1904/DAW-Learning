@@ -1,3 +1,7 @@
+# DAW Learning 15 · Windows PC
+
+Mở `.\start-v2.cmd` rồi vào Studio → AI Coach. Nhấn **Gemini · gia sư** trước khi hỏi hoặc đo để xem thông tin có thể chia sẻ. Chỉ xác nhận khi đồng ý. Có thể học hoàn toàn ngoại tuyến. So bản WAV hoặc MIDI qua **Đo trên máy**. Hướng dẫn [Windows](docs/v15/SETUP-WINDOWS.md), [quyền riêng tư](docs/v15/PRIVACY.md) và [khôi phục](docs/v15/ROLLBACK.md).
+
 # DAW Learning 14.0 · Ứng viên PC ngoại tuyến
 
 Dùng FL Studio làm DAW chính. Trong **Studio → AI Coach**, mở **Đo trên máy** để kiểm một WAV hoặc MIDI. Muốn so hai bản, đo A trước, chọn bản B cùng đoạn rồi cân RMS khi nghe. Chọn bài tiếp theo từ sổ nếu bạn đã bật lưu và gợi ý. Sổ chỉ ghi số đo khi bạn chọn ghi.

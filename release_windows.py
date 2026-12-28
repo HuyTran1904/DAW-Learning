@@ -158,7 +158,7 @@ PC_HELP = ("SETUP-WINDOWS.md","ARCHITECTURE.md","PRIVACY.md","ROLLBACK.md","RELE
 
 def check_pc14(path: str, data: bytes) -> None:
     if (path=="TASKS.md" or path.startswith(("docs/v11/","docs/v12/","docs/v13/","tools/"))
-            or path.startswith("docs/v14/") and path[9:] not in PC_HELP
+            or path.startswith(("docs/v14/","docs/v15/")) and path[9:] not in PC_HELP
             or re.search(r"(?i)(?:^|/)(?:\.env|private\.json|.*\.(?:pem|key|db|log|bak|sqlite3?|mid|wav|flp))$",path)
             or re.search(rb"AIza[\w-]{35}|-----BEGIN (?:RSA )?PRIVATE KEY-----",data)):
         raise ValueError("Restricted PC kit content")
@@ -170,12 +170,13 @@ def build(root: Path, folder: Path, destination: Path, *, preview: Path | None =
     version = Version(tomllib.loads((root/"pyproject.toml").read_text(encoding="utf-8"))["project"]["version"])
     name = f"DAW-Learning-{version}-win64"
     pc14=preview is not None and (root/"api/inspect14.py").is_file()
+    pc15=pc14 and (root/"api/teacher15.py").is_file()
     if preview is not None:
         source_files += preview_files(root)
         if pc14:
             source_files=[f for f in source_files if f.relative_to(root).as_posix()!="TASKS.md"
                           and not f.relative_to(root).as_posix().startswith(("docs/v11/","docs/v12/","docs/v13/","tools/"))]
-            source_files.extend(root/"docs/v14"/doc for doc in PC_HELP)
+            source_files.extend(root/("docs/v15" if pc15 else "docs/v14")/doc for doc in PC_HELP)
         more_pins, extra = locked_wheels(root/"requirements-v2-win311.lock",preview)
         if {file.name for file in wheels}.intersection(file.name for file in extra):
             raise ValueError("Duplicate preview wheel")
@@ -201,7 +202,7 @@ def build(root: Path, folder: Path, destination: Path, *, preview: Path | None =
                 hashes[path]=sha256(data).hexdigest()
             write(path,data)
         if pc14:
-            write("pc14.json",json.dumps(dict(version="14.0-pc-offline",sha256=hashes),
+            write("pc15.json" if pc15 else "pc14.json",json.dumps(dict(version="15.0-pc" if pc15 else "14.0-pc-offline",sha256=hashes),
                                          sort_keys=True,indent=2).encode())
         write("offline.lock", pins)
         for file in wheels:

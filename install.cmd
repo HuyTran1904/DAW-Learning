@@ -48,7 +48,9 @@ echo [3/3] Kiem tra thu vien, audio va tai lieu...
 if errorlevel 1 goto failed
 "%PY%" -m coach.check_install
 if errorlevel 1 goto failed
-if exist pc14.json (
+if exist pc15.json (
+    echo Cai dat thanh cong. Mo start-v2.cmd de bat dau.
+) else if exist pc14.json (
     echo Cai dat thanh cong. Mo start-v2.cmd de bat dau.
 ) else (
     echo Cai dat thanh cong. Mo start.cmd de bat dau.

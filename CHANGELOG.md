@@ -1,3 +1,8 @@
+## 15.0 · Ứng viên PC
+- Ý định từng kênh, so WAV theo sai số lượng tử, kiểm A/B MIDI từng vị trí.
+- Lời giảng Gemini có xem trước, xác nhận, hạn mức, thu hồi và chế độ dự phòng.
+- Sổ học schema 2 tương thích 14, giữ riêng bộ nhớ ngắn và quyền chia sẻ.
+
 # Nhật ký thay đổi
 
 ## 14.0 · Ứng viên PC ngoại tuyến

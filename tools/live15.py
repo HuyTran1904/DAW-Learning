@@ -65,14 +65,20 @@ def receipt(b:Budget,case:str,dom:dict,live:bool) -> dict:
     if not row or not row[0]:
         return dict(case=case,status="FAIL",reason="unverified")
     a=json.loads(row[0])
+    # Recheck the display at the time of the request even after other cases
+    # consumed their slots or the operator closed the grant.
+    with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        count=db.execute("""SELECT COUNT(*) FROM requests15 WHERE scope='matrix'
+            AND rowid <= (SELECT rowid FROM requests15 WHERE id=?)""",(dom.get("id"),)).fetchone()[0]
     valid=(a["provider"]==("gemini" if live else "mock") and a["build"]==row[2]==quota.build()
         and a.get("received")==quota.MODEL and a["version"]==quota.VERSION and a["calls"]==1
         and a.get("http")==200 and row[3]=="measured" and a.get("applied") and a.get("digest")
+        and dom.get("remaining")==len(quota.CASES)-count
         and a["digest"]==dom.get("digest") and a["id"]==dom.get("id") and dom.get("displayed") is True)
     return dict(case=case,status="PASS" if valid else "FAIL",audit=a,dom=dom,created=row[1],nano_usd=row[4])
 
 
-def run(work:Path,b:Budget,live:bool,cases:list[str]) -> int:
+def run(work:Path,b:Budget,live:bool,cases:list[str],question:str="") -> int:
     from api.main import create_app,BUILD
     from api.server_loop import SERVER_LOOP
     from coach import knowledge
@@ -105,7 +111,7 @@ def run(work:Path,b:Budget,live:bool,cases:list[str]) -> int:
                      "SYSTEMDRIVE","TEMP","TMP","USERPROFILE","HOMEDRIVE","HOMEPATH","COMSPEC","APPDATA",
                      "LOCALAPPDATA","PROGRAMFILES","PROGRAMFILES(X86)","PROGRAMDATA"}}
                 proc=subprocess.run(["node","frontend/live15.cjs",f"http://127.0.0.1:{sock.getsockname()[1]}",
-                    str(work),case,QUESTIONS.get(case,"")],env=env,cwd=ROOT,capture_output=True,timeout=95)
+                    str(work),case,question if question and case=="G1" else QUESTIONS.get(case,"")],env=env,cwd=ROOT,capture_output=True,timeout=95)
                 item=receipt(b,case,json.loads(proc.stdout),live) if not proc.returncode else dict(case=case,status="FAIL",reason="browser")
                 item.update(mode="live" if live else "mock",sha=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                             frontend=sha256((BUILD/"index.html").read_bytes()).hexdigest())
@@ -135,6 +141,7 @@ def main() -> int:
     for flag in ("report","preflight","dry-run","run","resume"):
         mode.add_argument("--"+flag,action="store_true")
     parser.add_argument("--cases",nargs="+",choices=quota.CASES)
+    parser.add_argument("--g1-question",help="Public practice question typed locally into the regular Studio field")
     args=parser.parse_args()
     b=Budget(LIBRARY)
     live=args.run or args.resume
@@ -169,7 +176,7 @@ def main() -> int:
     if not cases:
         print("No unsent case")
         return 2
-    return run(work,b,live,cases)
+    return run(work,b,live,cases,args.g1_question or "")
 
 
 if __name__=="__main__":

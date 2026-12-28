@@ -4,7 +4,7 @@ export type Action = {
   epoch: string;
 };
 export type Advice = {
-  teacher15?:import("./Teacher15").Ticket|null;
+  teacher15?: TeacherTicket15 | null;
   practice13?: Practice | null;
   cloud?: Audit | null;
   lesson11?: TeachingPlan | null;
@@ -272,6 +272,7 @@ export type Composition = {
   tempo?: number;
 };
 export type Conversation = {
+  drum_moves?: Array<DrumMove>;
   pending?: Array<"vocal" | "bass" | "section" | "timing">;
   focus?: number;
   revision?: string;
@@ -403,9 +404,28 @@ export type Draft = {
   score: Score;
   step: number;
 };
+export type DrumMove = {
+  target: "kick" | "snare" | "clap" | "hi-hat";
+  direction: -1 | 1;
+  ramp?: boolean;
+};
 export type Entry = {
   project: string;
   profile: Profile | null;
+};
+export type EvidencePreview15 = {
+  intent: string;
+  ids: Array<string>;
+  actions: Array<string>;
+  facts: Array<string>;
+  steps: Array<string>;
+  constraints: Array<string>;
+  goal: string;
+  confidence: string;
+  level: string;
+  style: string;
+  revision: string;
+  follow: string;
 };
 export type Exercise = {
   draft: Draft;
@@ -442,6 +462,10 @@ export type Frame14 = {
   intent: string;
   transfer: string;
   uncertainty: string;
+};
+export type Grant = {
+  scope: "daily" | "matrix";
+  operation: "approve" | "stop";
 };
 export type Guidance = {
   listen: string;
@@ -837,6 +861,10 @@ export type SectionLevel = {
   delta: number | null;
   levels: Array<number | null>;
 };
+export type Send = {
+  id: string;
+  epoch: string;
+};
 export type Settings = {
   provider?: "offline" | "ollama" | "gemini";
   limit?: number;
@@ -1049,6 +1077,10 @@ export type Target = {
   quiz: number;
   exports: number;
 };
+export type TeacherTicket15 = {
+  id: string;
+  preview: EvidencePreview15;
+};
 export type TeachingPlan = {
   frame13?: LessonFrame | Frame14 | null;
   direct: string;
@@ -1058,6 +1090,9 @@ export type TeachingPlan = {
   action: string;
   check: string;
   followup: string;
+};
+export type Ticket = {
+  id: string;
 };
 export type Track = {
   name: string;

@@ -58,7 +58,12 @@ không nhắc tên công cụ, tham số, phím tắt, đơn vị, chữ số, l
 Giải thích lý do nghe so sánh theo mục tiêu. Nêu khả năng bằng câu mở đầu Có thể.
 Bài nghe thử trên bản sao, cách tự kiểm, đúng một câu hỏi ở follow_up, giới hạn cảm nhận.
 Nếu follow là easier, đổi ví dụ, chỉ cách nghe ngắn bằng đếm nhịp hoặc ngân theo.
-Nếu thiếu công cụ, hỏi điều kiện bằng follow_up, không suy đoán. Chỉ dùng dấu chấm, phẩy và dấu hỏi trong sáu câu. Tránh dùng từ tăng, giảm, chỉnh, kéo, hạ, nâng, hay hơn, luôn luôn, chắc chắn, kỹ thuật cụ thể hoặc nhắc lại số đo. Không khẳng định kết quả hay hứa hẹn."""
+Nếu thiếu công cụ, chỉ hỏi người học có bộ nén nào nhận tín hiệu ngoài ở follow_up, không đoán tên.
+Khi so đầu nốt, phân biệt ô đầu và ô sau, đừng xem bám lưới là thước đo hay dở.
+Nếu chỉ khác mức, hướng dẫn so sau cân mức và chấp nhận nghe như nhau. Không đoán giọng hát hay nhạc cụ trong âm thanh.
+Với lực đánh, thử nghe riêng tiếng trầm và tiếng gõ cao rồi nghe cả nhịp.
+Không dùng từ chính, chỉnh, plugin, sidechain, velocity, gain, MIDI, tempo, RMS, EQ trong sáu câu.
+ Chỉ dùng dấu chấm, phẩy và dấu hỏi trong sáu câu. Tránh dùng từ tăng, giảm, chỉnh, kéo, hạ, nâng, hay hơn, luôn luôn, chắc chắn, kỹ thuật cụ thể hoặc nhắc lại số đo. Không khẳng định kết quả hay hứa hẹn."""
 UNSAFE=re.compile(r"\b(?:tang|giam|nang|ha|giam dan|day len|keo|rut ngan|keo dai|doi tempo|chinh|nen bass|"
     r"mo (?:menu|shell|limiter)|plugin|limiter|fruity|ctrl|alt|shift|eq|db|hz|bpm|lufs|rms|ms|tick|"
     r"velocity|gain|midi|pitch|tempo|export|solo bus|compressor|filter|sidechain|quantize|"
@@ -86,6 +91,15 @@ def validate(packet:Packet, data:dict) -> Lesson:
 def payload(p:Packet) -> dict:
     schema=Lesson.model_json_schema()
     props=schema["properties"]
+    for k,description in {
+        "explanation":"Nói lý do của bài thử, không mô tả lại kỹ thuật hay số đo.",
+        "hypothesis":"Mở đầu đúng hai từ Có thể rồi nêu một khả năng để kiểm.",
+        "exercise":"Một việc rất ngắn có thể thử trên bản sao, không ra lệnh sửa.",
+        "self_check":"Chỉ cách tự so lại bằng câu trần thuật.",
+        "follow_up":"Chỉ một câu hỏi tiếng Việt kết thúc bằng dấu hỏi.",
+        "uncertainty":"Giới hạn của nhận xét. Không đặt câu hỏi.",
+    }.items():
+        props[k]["description"]=description
     for k,v in (("interpreted_intent",p.intent),("revision",p.revision)):
         props[k]["enum"]=[v]
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):
@@ -130,7 +144,8 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
     mock=transport is not None
     key="fixture" if mock else os.getenv("GEMINI_API_KEY","").strip()
     audit=dict(id=uid,scope=scope,model=q.MODEL,version=q.VERSION,revision=p.revision,
-               evidence=p.ids,provider="mock" if mock else "offline",calls=0,applied=[],build=q.build())
+               evidence=p.ids,sources=[x.partition(" · ")[0] for x in p.facts if x.startswith("fl-")],
+               follow=p.follow,provider="mock" if mock else "offline",calls=0,applied=[],build=q.build())
     def finish(reason:str,lesson:Lesson|None=None) -> dict:
         audit.update(reason=reason,ms=round(1000*(time.monotonic()-start)))
         if lesson:

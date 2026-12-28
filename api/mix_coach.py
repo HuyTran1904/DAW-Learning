@@ -139,8 +139,28 @@ class CoachClip(Model):
 from coach.course13 import Practice
 
 
+class EvidencePreview15(Model):
+    intent: str
+    ids: list[str]
+    actions: list[str]
+    facts: list[str]
+    steps: list[str]
+    constraints: list[str]
+    goal: str
+    confidence: str
+    level: str
+    style: str
+    revision: str
+    follow: str
+
+
+class TeacherTicket15(Model):
+    id: str
+    preview: EvidencePreview15
+
+
 class Advice(Model):
-    teacher15: dict | None = None
+    teacher15: TeacherTicket15 | None = None
     practice13: Practice | None = None
     cloud: Audit | None = None
     lesson11: TeachingPlan | None = None
