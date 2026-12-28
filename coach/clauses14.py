@@ -90,6 +90,8 @@ def parse(raw: str) -> tuple[Clause,...]:
         offset=pos+len(part)
         # Preserve explicitly accented singing before folding "hát" to "hat".
         line=normalized(re.sub(r"\bhát\b","vocal",part,flags=re.I))
+        if re.search(r"\b(?:luc|khi|cho|doan) (?:giong|vocal)(?: chinh)? (?:vao|cat len|bat dau)\b",line):
+            line=re.sub(r"\bgiong\b","vocal",line)
         if result and result[-1].field in ("force","length") and re.fullmatch(
                 r"(?:giam|ha|nang|tang|lower|increase) (?:dan )?(?:hi hat|kick|clap|snare|hat)",line):
             line+=" velocity" if result[-1].field=="force" else " do dai not"

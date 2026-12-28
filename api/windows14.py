@@ -116,6 +116,25 @@ def focused(q: Question,root: Path) -> Advice | None:
     from .drums15 import coach_drums
     if answer:=coach_drums(q,root):
         return answer
+    if (re.search(r"\b(?:ban tong|stereo mix|ban mix tong)\b",words)
+            and re.search(r"\b(?:be|vocal|giong hat|giong chinh)\b",words)
+            and re.search(r"\b(?:phu am|mat chu|mat loi|nuot chu|che loi|che giong)\b",words)):
+        # This is listening guidance, never an allegation about an unheard mix.
+        from .coaching import source
+        try:
+            version,rows=kb.lookup(("pop-bvs",),root)
+            row,=rows
+            if version!=kb.active(root) or row["id"]!="pop-bvs" or not graph12.safe_note(row):
+                raise ValueError("source")
+            ref=source(row)
+        except (ValueError,KeyError,OSError,TypeError,sqlite3.Error):
+            return clarify("Chưa kiểm tra được nguồn về bè hát.","Bạn có bản giọng riêng để so với bản tổng không?")
+        return Advice(scope="knowledge",summary="Kiểm một chữ trên bản tổng",
+            next_action="Trong Playlist, lặp hai ô quanh chữ dễ mất. Ghi mốc phụ âm cuối rồi nghe lại cả câu ở cùng mức.",
+            explanation="Một phụ âm mờ có thể do cách nhả chữ hoặc do nhiều tiếng cùng lúc. Chỉ ghi điều nghe được.",
+            verify="Nếu có project hoặc stem, thử tắt riêng một bè trên bản sao. Đảo thứ tự A/B sau cân mức và so đúng chữ đó. Nếu chỉ có bản tổng, đối chiếu chữ lặp ở câu khác và để ngỏ nguyên nhân.",
+            limitations=["Chưa nghe tệp. Bản tổng không xác định được kênh nào che giọng."],
+            sources=[ref],index_version=version,topic=kb.reference("pop-bvs",ref.section))
     guide=choose(words,subject)
     if not guide:
         return None

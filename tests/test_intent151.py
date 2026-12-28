@@ -40,3 +40,12 @@ def test_singing_is_not_a_drum(http,flags):
     r=ask(http,"Tại sao compressor tác động mạnh hơn lên chữ hát lớn?")
     assert "hi-hat" not in r["next_action"] and all(not row["id"].startswith("fl-velocity:") for row in r["sources"])
     assert "hi-hat" in ask(http,"Cho hat nhẹ hơn")["next_action"]
+
+
+def test_vocal_context_is_not_a_key_edit(http,flags):
+    r=ask(http,"Lúc giọng vào, cho kick đánh nhẹ hơn, còn hi hat thì mạnh hơn, giữ nhịp.")
+    assert r["teacher15"]["preview"]["steps"]==["force kick -1 selection","force hi-hat +1 selection"]
+    r=ask(http,"Bè che phụ âm cuối câu, em chỉ có bản tổng, làm sao kiểm tra?")
+    assert "phụ âm" in r["next_action"] and "chưa" in r["limitations"][0].lower()
+    assert any(s["id"].startswith("pop-bvs:") for s in r["sources"])
+    assert not r["observations"] and "đảo" in r["verify"].lower()

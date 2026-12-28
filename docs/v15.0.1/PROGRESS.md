@@ -33,3 +33,8 @@ Bộ chạy `check15.ps1 -Suite focus -Slice teaching -Cases teaching151.spec` 4
 ## 28/12/2026 · 15.0.1 · Sửa hồi quy trước khi khóa lại
 
 `check15.ps1 -Suite final` trên 4df1694 trượt 2/5586 Python (626,22 s), 258/258 Vitest, build qua. Dừng đúng tiến trình test sau 11 Edge, không tính kết quả dở. Ca giữ vòng bị bắt nhầm bởi ‘cái trước’, chữ ‘hát’ của câu compressor bị hiểu thành hi-hat. Tách theo ngữ cảnh và giữ dấu trước khi chuẩn hóa. `pytest tests/test_intent72.py::test_keep_loop tests/test_receipt_contract12.py::test_full_route` 8/8 (15,27 s), nhóm trực tiếp cùng phụ lục 76/76 (19,19 s), `intent151.spec` 1/1 (6,85 s). `tools.eval15` 35,78 s bốn mode giữ 239/240 lịch sử, thêm tiêu chí nguồn đạt 240/240. Tiếp theo chạy lại toàn bộ từ đầu trên SHA mới.
+
+
+## 28/12/2026 · 15.0.1 · Bổ sung sau rà soát
+
+`check15.ps1 -Suite final` trên 749a1c1 qua 5590/5590 Python, 258/258 Vitest, Edge 991/991 và 208/208 ma trận trong 9440,78 s. `tools.live15 --dry-run` 6/6 mô phỏng. Kit 1699/1699 (299,29 s), 4 lần mở, sao lưu và phục hồi. Khi đọc phiếu cũ thấy 36 cặp giống nhau, bổ sung tập đối chiếu có 18 câu đích, 18 đối chứng. `pytest tests/test_intent151.py -k vocal_context` trượt 4/4 rồi đạt 4/4 sau khi phân biệt lúc giọng vào với chuyển giọng, giới hạn nhận xét về bè trên bản tổng. Nhóm intent151, panel13, panel14, teaching151, review150 đạt 79/79 (8,99 s), Edge intent151 1/1 (6,38 s), `tools.eval15` 35,21 s giữ 239/240 và 240/240 theo nguồn cả bốn mode. 14 cặp khác, 22 cặp giống. Chưa có người chấm. Tiếp theo khóa lại, kiểm toàn bộ, kit mới và nâng cấp. LIVE BLOCKED.
