@@ -1,3 +1,4 @@
+import {TeacherControls,Tutor,stopDaily} from "./Teacher15";
 import {inCheck} from "./ClapCheck";
 import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
@@ -137,7 +138,8 @@ export function MixCoach({
   const settings=useProvider();
   const [override, enable] = useState<boolean>();
   const local=override ?? (!ear && settings?.provider==="ollama");
-  const cloud=!ear && !local && settings?.provider==="gemini";
+  const [teacher,useTeacherMode]=useState(false);
+  const cloud=!teacher && !ear && !local && settings?.provider==="gemini";
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
@@ -354,6 +356,7 @@ export function MixCoach({
         signal: abort.signal,
         headers: {
           "x-classroom": "1",
+          ...(teacher&&!blind&&!demo&&!card&&!shortcut?{"x-teacher15":"preview"}:{}),
           "x-question": encodeURIComponent(body),
         },
         body: new Blob([...(a ? [a] : []), ...(b ? [b] : [])]),
@@ -619,6 +622,8 @@ export function MixCoach({
                   />
                 </label>
               )}
+              {!blind&&!inCheck()&&<button type="button" aria-pressed={teacher}
+                onClick={()=>{reset();enable(false);useTeacherMode(!teacher)}}>Gemini · gia sư</button>}
               <label className="microField">
                 Cách giải thích{" "}
                 <select
@@ -668,6 +673,10 @@ export function MixCoach({
           </div>
         )}
       </form>
+      {teacher&&!blind&&<TeacherControls stop={()=>{
+        reset();useTeacherMode(false);
+        void stopDaily().then(()=>say("Đã thu hồi quyền hằng ngày.")).catch(()=>say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."));
+      }}/>}
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
         <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
           <strong>Bắt đầu với FL Studio</strong>
@@ -800,6 +809,7 @@ export function MixCoach({
                       : answer.next_action}
                 </p>
               </div>
+              {teacher&&!blind&&<Tutor key={answer.teacher15?.id??"none"} ticket={answer.teacher15}/>}
               {answer.explanation && (
                 <div className="atelierEvidenceBox">
                   <small className="evidenceEyebrow" aria-hidden="true">
@@ -996,7 +1006,7 @@ export function MixCoach({
             <p>{answer.inference.received} {answer.inference.device} · {answer.inference.applied_field || answer.inference.reason}</p>
             <code style={{overflowWrap:"anywhere"}}>{answer.inference.request_id} {answer.inference.digest}</code>
           </details>}
-          {!answer.cloud && !cloud && <small>Gemini tắt · </small>}
+          {!answer.cloud && !cloud && !teacher && <small>Gemini tắt · </small>}
           {answer.retrieval && <small>Tra cứu trên máy · {answer.retrieval === "Agent 12" ? "kiểm tra và tìm bổ sung" : answer.retrieval === "Graph 12" ? "liên kết bài học" : answer.retrieval}</small>}
           {answer.fallback && <p role="status">{answer.fallback}</p>}
           {!blind && !answer.first_song && answer.scope==="knowledge" && <StudyLink source={answer.sources?.[0]?.id.split(":")[0]}/>}
@@ -1103,13 +1113,14 @@ export function MixCoach({
           )}
         </article>
       )}
-      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop}/> }
+      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop} teacher={teacher}/> }
       {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
       {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       {!ear && !blind && !focus && <div className="atelierCoachMicroConsole"><div className="tools microRow">
               <label className="microCheck">
                 <input
                   type="checkbox"
+                  disabled={teacher}
                   checked={local}
                   onChange={(e) => {
                     reset();

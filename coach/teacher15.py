@@ -127,7 +127,10 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
     def finish(reason:str,lesson:Lesson|None=None) -> dict:
         audit.update(reason=reason,ms=round(1000*(time.monotonic()-start)))
         if lesson:
+            from hashlib import sha256
             audit["applied"]=["explanation","hypothesis","exercise","self_check","follow_up","uncertainty"]
+            output=lesson.model_dump(include=set(audit["applied"]))
+            audit["digest"]=sha256(json.dumps(output,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
         if audit["calls"]:
             with b.transaction() as db:
                 db.execute("UPDATE requests15 SET receipt=? WHERE id=? AND receipt IS NULL",(json.dumps(audit),uid))

@@ -127,7 +127,7 @@ def pending(request:Request,uid:str) -> Pending:
 
 
 def ledger(request:Request) -> Budget:
-    return Budget(request.app.state.library11)
+    return getattr(request.app.state,"quota15",None) or Budget(request.app.state.library11)
 
 
 @router.get("")

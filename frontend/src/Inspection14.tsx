@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CoachPlayer } from "./CoachPlayer";
 import type { CoachClip } from "./models";
+import {Tutor,type Ticket} from "./Teacher15";
 import "./inspection14.css";
 
 type Reading={rate:number;channels:number;length:number;peak:number;at:number;rail:number;rms:number;
@@ -9,7 +10,7 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
   seconds:number;duration:number;ticks:number;sustain:number};
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
-type Result={source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
+type Result={teacher15?:Ticket;source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const tips={
   "R&B":"Tắt một bè trong khoảng nghỉ của vocal. Hát lại câu chính, giữ bản thưa nếu nghe rõ lời hơn mà vẫn liền câu.",
@@ -55,14 +56,14 @@ function Signals({r,stop,say}:{r:Result;stop?:()=>void;say:(s:string)=>void}){
   </>;
 }
 
-export function Inspection14({stop}:{stop?:()=>void}){
+export function Inspection14({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   const [open,show]=useState(false);
   return <details className="inspection14" onToggle={e=>show(e.currentTarget.open)}>
     <summary>Đo trên máy · WAV A/B hoặc MIDI</summary>
-    {open&&<Desk stop={stop}/>}
+    {open&&<Desk stop={stop} teacher={teacher}/>}
   </details>;
 }
-function Desk({stop}:{stop?:()=>void}){
+function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   const [previous,remember]=useState<string[]>([]);
   const [a,setA]=useState<File>(),[b,setB]=useState<File>(),[result,set]=useState<Result>();
   const [status,say]=useState(""),[busy,wait]=useState(false),[aligned,confirm]=useState(false);
@@ -85,7 +86,7 @@ function Desk({stop}:{stop?:()=>void}){
     mapping.current?.querySelectorAll("input").forEach(i=>{if(i.value)q.set(i.name,i.value)});
     if(b){q.set("expected",result?.source??"");q.set("aligned",String(aligned))}
     try{
-      const response=await fetch("/api/v1/inspect14?"+q,{method:"POST",headers:{"x-classroom":"1"},
+      const response=await fetch("/api/v1/inspect14?"+q,{method:"POST",headers:{"x-classroom":"1",...(teacher?{"x-teacher15":"preview"}:{})},
         body:b?new Blob([a,b]):a,signal:ctl.signal});
       const value=await response.json();
       if(ctl.signal.aborted)return;
@@ -106,11 +107,12 @@ function Desk({stop}:{stop?:()=>void}){
       {["Kênh kick","Nốt kick","Kênh bass","Ô vào hook"].map((label,i)=><label key={i}>{label}<input type="number" name={["channel","pitch","bass","hook"][i]} min={i===1?0:1} max={[16,127,16,65536][i]}/></label>)}
     </div>}
     {result&&(result.midi?<Notes m={result.midi}/>:<Signals r={result} stop={stop} say={say}/>)}
+    {teacher&&result&&<Tutor key={result.teacher15?.id??"none"} ticket={result.teacher15}/>}
     {result&&style&&<p>Thử trên đoạn vừa đo · {tips[style as keyof typeof tips]}</p>}
     {result&&!midi&&!round&&<>
       <label>Bản sửa B<input type="file" accept=".wav" onChange={e=>{
         pending.current?.abort();wait(false);say("");explain("");confirm(false);setB(e.target.files?.[0]);
-        set({...result,pair:undefined,rows:result.rows.slice(0,1),clips:result.clips.slice(0,1)});
+        set({...result,teacher15:undefined,pair:undefined,rows:result.rows.slice(0,1),clips:result.clips.slice(0,1)});
       }}/></label>
       {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
     </>}

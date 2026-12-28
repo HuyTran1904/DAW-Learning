@@ -1,0 +1,10 @@
+.teacherControls,.tutor15{padding:12px 14px;border-radius:12px;border:1px solid #475064;background:#191c24;color:#e3e5ed;line-height:1.55;overflow-wrap:anywhere}
+.teacherControls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.teacherControls details[open]{flex-basis:100%}
+.tutor15{margin:12px 0;max-width:75ch}
+.tutor15 small,.teacherControls span{color:#c9cedb}
+.tutor15 button,.tutor15 small{display:block;margin-top:8px}
+.tutor15 summary,.teacherControls summary{cursor:pointer;color:#eccb99}
+.lesson15 strong{color:#9ce4cf}
+.tutor15 p{margin:6px 0 10px}
+.tutor15 button:focus-visible,.teacherControls button:focus-visible{outline:2px solid #e7c498}

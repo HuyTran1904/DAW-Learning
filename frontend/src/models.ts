@@ -4,6 +4,7 @@ export type Action = {
   epoch: string;
 };
 export type Advice = {
+  teacher15?:import("./Teacher15").Ticket|null;
   practice13?: Practice | null;
   cloud?: Audit | null;
   lesson11?: TeachingPlan | null;
