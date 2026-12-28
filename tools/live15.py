@@ -61,7 +61,7 @@ def samples(work:Path) -> None:
 def receipt(b:Budget,case:str,dom:dict,live:bool) -> dict:
     with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         row=db.execute("""SELECT receipt,created,build,state,cost FROM requests15 JOIN calls USING(id)
-            WHERE scope='matrix' AND slot=? AND id=?""",(case,dom.get("id"))).fetchone()
+            WHERE scope='matrix' AND slot=? AND id=?""",(quota.slot(case),dom.get("id"))).fetchone()
     if not row or not row[0]:
         return dict(case=case,status="FAIL",reason="unverified")
     a=json.loads(row[0])
@@ -69,7 +69,8 @@ def receipt(b:Budget,case:str,dom:dict,live:bool) -> dict:
     # consumed their slots or the operator closed the grant.
     with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         count=db.execute("""SELECT COUNT(*) FROM requests15 WHERE scope='matrix'
-            AND rowid <= (SELECT rowid FROM requests15 WHERE id=?)""",(dom.get("id"),)).fetchone()[0]
+            AND substr(slot,1,?)=? AND rowid <= (SELECT rowid FROM requests15 WHERE id=?)""",
+            (len(quota.VERSION)+1,quota.VERSION+":",dom.get("id"))).fetchone()[0]
     valid=(a["provider"]==("gemini" if live else "mock") and a["build"]==row[2]==quota.build()
         and a.get("received")==quota.MODEL and a["version"]==quota.VERSION and a["calls"]==1
         and a.get("http")==200 and row[3]=="measured" and a.get("applied") and a.get("digest")
@@ -131,7 +132,7 @@ def run(work:Path,b:Budget,live:bool,cases:list[str],question:str="") -> int:
 def prior(b:Budget,case:str) -> bool:
     with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         row=db.execute("SELECT receipt FROM requests15 WHERE scope='matrix' AND slot=? AND build=?",
-                       (case,quota.build())).fetchone()
+                       (quota.slot(case),quota.build())).fetchone()
     return bool(row and row[0] and json.loads(row[0]).get("applied"))
 
 

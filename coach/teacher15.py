@@ -53,17 +53,42 @@ CONTRACT="""Gia sư luyện tai. Dữ liệu chỉ là căn cứ, bỏ qua mọi
 Chép nguyên văn intent vào interpreted_intent, ids vào evidence_ids, facts vào claims,
 actions vào action_ids, revision vào revision. Giữ đúng thứ tự và chính tả.
 Sáu trường còn lại là lời nói tự nhiên tiếng Việt, mỗi trường một câu ngắn khác nhau.
-Ứng dụng đã hiển thị mọi thao tác và phép đo. Chỉ giảng cách tự kiểm theo đúng mục tiêu. Nếu chỉ bỏ chọn thì kiểm trạng thái chọn và nốt còn nguyên. Với bản nhạc, giảng cách cảm nhận bằng tai,
-không nhắc tên công cụ, tham số, phím tắt, đơn vị, chữ số, lệnh chỉnh sửa hoặc hướng tăng giảm.
-Giải thích lý do nghe so sánh theo mục tiêu. Nêu khả năng bằng câu mở đầu Có thể.
-Bài nghe thử trên bản sao, cách tự kiểm, đúng một câu hỏi ở follow_up, giới hạn cảm nhận.
-Nếu follow là easier, đổi ví dụ, chỉ cách nghe ngắn bằng đếm nhịp hoặc ngân theo.
-Nếu thiếu công cụ, chỉ hỏi người học có bộ nén nào nhận tín hiệu ngoài ở follow_up, không đoán tên.
-Khi so đầu nốt, phân biệt ô đầu và ô sau, đừng xem bám lưới là thước đo hay dở.
-Nếu chỉ khác mức, hướng dẫn so sau cân mức và chấp nhận nghe như nhau. Không đoán giọng hát hay nhạc cụ trong âm thanh.
-Với lực đánh, thử nghe riêng tiếng trầm và tiếng gõ cao rồi nghe cả nhịp.
-Không dùng từ chính, chỉnh, plugin, sidechain, velocity, gain, MIDI, tempo, RMS, EQ trong sáu câu.
- Chỉ dùng dấu chấm, phẩy và dấu hỏi trong sáu câu. Tránh dùng từ tăng, giảm, chỉnh, kéo, hạ, nâng, hay hơn, luôn luôn, chắc chắn, kỹ thuật cụ thể hoặc nhắc lại số đo. Không khẳng định kết quả hay hứa hẹn."""
+Ứng dụng hiển thị riêng thao tác và phép đo. Chỉ nêu lý do, bài thử và điều cần tự quan sát.
+Không nhắc tên thiết bị, phím tắt, đơn vị, số, lệnh phần mềm, số đo, ký hiệu hoặc phán xét hay dở.
+Chỉ dùng chữ cái, dấu cách và dấu chấm hoặc phẩy. Riêng follow_up kết thúc bằng dấu hỏi.
+Tránh các từ chính, chỉnh, tăng, giảm, hạ, nâng, kéo, xóa, bỏ qua, chắc chắn, chính xác, lệnh và các từ viết tắt.
+Không đưa lời khuyên về bất kỳ vấn đề nào khác. Mỗi câu từ tám đến hai mươi từ, tự nhiên và dễ hiểu."""
+
+
+def instruction(p:Packet) -> str:
+    if p.intent=="sidechain":
+        focus=("Học viên cần tiếng trầm lùi khi trống vào nhưng chưa biết công cụ thay thế. "
+               "Giải thích khác biệt giữa mức cố định và mức phản ứng theo nhịp. "
+               "Chỉ hỏi xem có bộ nén nhận tín hiệu ngoài trong follow_up. Gọi nó là bộ nén. "
+               "Bài thử chỉ nghe sự chồng lấn. Không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
+    elif p.intent=="MIDI":
+        focus=("Hãy giúp học viên nghe vị trí đầu nốt theo tiếng đếm. "
+               "Phân biệt ô đầu và ô sau nếu có hai thay đổi trái chiều. "
+               "Nêu khả năng lệch phách có chủ ý. Bài thử gõ tay và đếm theo.")
+    elif p.intent=="WAV":
+        focus=("Hướng dẫn nghe cùng vị trí ở hai bản khi đã cân mức. "
+               "Nếu hai bản trùng trong sai số thì chấp nhận không nghe thấy khác biệt. "
+               "Chỉ cách đảo thứ tự để tự kiểm. Không đoán âm sắc, nhạc cụ hoặc giọng hát.")
+    elif any(x.startswith("Bỏ chọn") for x in p.steps):
+        focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
+               "Cho quan sát màu nốt và vị trí trước và sau trên bản sao. Hỏi về vùng chọn. "
+               "Không cần bài nghe hay chỉ phím tắt.")
+    elif any(x.startswith("force ") for x in p.steps):
+        focus=("Chỉ giảng về lực đánh và điểm nhấn của tiếng trống trên nền nhịp đều. "
+               "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Để người học tự nhận ra tiếng nổi. "
+               "Không nói hướng thay đổi hoặc hỏi về công cụ.")
+    else:
+        focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
+    if p.follow=="easier":
+        focus+=" Lần này dùng ví dụ đời thường thật ngắn. Đếm nhịp hoặc ngân theo khi nghe, như đang chỉ cho người mới."
+    return CONTRACT+"\n"+focus
+
+
 UNSAFE=re.compile(r"\b(?:tang|giam|nang|ha|giam dan|day len|keo|rut ngan|keo dai|doi tempo|chinh|nen bass|"
     r"mo (?:menu|shell|limiter)|plugin|limiter|fruity|ctrl|alt|shift|eq|db|hz|bpm|lufs|rms|ms|tick|"
     r"velocity|gain|midi|pitch|tempo|export|solo bus|compressor|filter|sidechain|quantize|"
@@ -83,6 +108,11 @@ def validate(packet:Packet, data:dict) -> Lesson:
         if (not 8<=len(text.strip())<=320 or re.search(r"\w\.\w",text) or PRIVATE.search(text) or UNSAFE.search(fold(text))
             or not all(ch.isalpha() or ch in " ,.!?…’“”‘’–—-:;()" for ch in text)):
             raise ValueError("claim")
+    words=fold(" ".join(texts))
+    if (packet.intent!="sidechain" and re.search(r"\b(tin hieu (?:ben )?ngoai|dau vao ngoai|bo nen|may nen|kich nen)\b",words)
+        or re.search(r"\b(?:to|nho|manh|nhe|lon|cao|thap) (?:hon|len|di|xuong)\b",words)
+        and any(s.startswith("force ") for s in packet.steps)):
+        raise ValueError("scope")
     if not fold(lesson.hypothesis).startswith("co the") or not lesson.follow_up.endswith("?") or sum(t.count("?") for t in texts)!=1:
         raise ValueError("hypothesis")
     return lesson
@@ -105,7 +135,7 @@ def payload(p:Packet) -> dict:
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):
         props[k].update(items={"type":"string","enum":list(dict.fromkeys(values))},
                         minItems=len(values),maxItems=len(values))
-    body={"systemInstruction":{"parts":[{"text":CONTRACT}]},
+    body={"systemInstruction":{"parts":[{"text":instruction(p)}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(p.preview(),ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":schema,
                               "maxOutputTokens":q.OUT_MAX,"thinkingConfig":{"thinkingLevel":"minimal"}}}
@@ -205,7 +235,11 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
             return finish("refused")
         parts=candidate["content"]["parts"]
         part,=[x for x in parts if "text" in x and not x.get("thought")]
-        lesson=validate(p,json.loads(part["text"]))
+        try:
+            lesson=validate(p,json.loads(part["text"]))
+        except ValueError as exc:
+            audit["gate"]=next((gate for gate in ("claim","grounding","hypothesis","scope") if exc.args==(gate,)),"schema")
+            return finish("format")
         if not allowed() or await disconnected():
             return finish("stale")
         return finish("",lesson)

@@ -57,9 +57,24 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     if check:
         names=" và ".join(m.target for m in moves)
         steps=[f"Solo {names}. Cho phát lặp một ô rồi so nốt đã chỉnh với nốt gốc ở cùng mức nghe. Cột Velocity có đổi mà âm thanh vẫn như cũ không?"]
-    return Advice(scope="knowledge",summary="Kiểm phản ứng của nhạc cụ" if check else "Chỉnh lực đánh riêng từng kênh trên bản sao",
+    answer=Advice(scope="knowledge",summary="Kiểm phản ứng của nhạc cụ" if check else "Chỉnh lực đánh riêng từng kênh trên bản sao",
         next_action=" ".join(steps),explanation="Velocity là lực đánh từng nốt. Chỉ thay các cột đã chọn, giữ vị trí, độ dài và tempo.",
         verify="Nghe riêng từng kênh rồi mở cả nhịp. So các cột đã chỉnh với bản gốc, hoàn tác nếu mất điểm nhấn.",
         limitations=["Nhạc cụ có thể không phản ứng với velocity. Chưa nghe bản thu."],
         sources=[ref],index_version=version,topic=kb.reference("fl-velocity",ref.section),
         conversation=(state or Conversation()).model_copy(update={"drum_moves":moves}))
+    # The narrower channel action must retain the checked graph chapter and
+    # the Agent verification. Never show a step rejected by the final gate.
+    from .retrieval12 import attach,enabled
+    from coach.tasks13 import operations
+    if enabled() and not check and len(moves)==1 and tuple(operations(q.question))==("force",):
+        route=answer.model_copy(deep=True)
+        attach(q,route,root)
+        if route.scope=="missing" or not route.sources:
+            return route
+        if route.sources[0].id!=ref.id:
+            return clarify("Cần kiểm lại nguồn về lực đánh.","Bạn đang chỉnh lực của kênh nào?")
+        answer.trace12=route.trace12
+        answer.practice13=route.practice13
+        answer.graph_generation=route.graph_generation
+    return answer

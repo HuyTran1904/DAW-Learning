@@ -109,8 +109,9 @@ def draft(q:Question,a:Advice) -> Pending|None:
         steps=tuple(edits[:4]) or tuple("Kiểm thao tác "+i for i in ids)
         if any(PRIVATE.search(f) for f in facts):
             return None
+    objective="selection" if any(s.startswith("Bỏ chọn") for s in steps) else goal(q.goal+" "+q.question)
     p=teacher.Packet(intent,tuple("S"+str(i) for i in range(len(facts))),steps,facts,q.level,
-        style,goal(q.goal+" "+q.question),uuid4().hex[:20],constraints,"uncertain" if alt else "explicit")
+        style,objective,uuid4().hex[:20],constraints,"uncertain" if alt else "explicit")
     return Pending(p,a.index_version,ids,time.monotonic()+600)
 
 

@@ -59,6 +59,7 @@ const hash=x=>createHash("sha256").update(x).digest("hex");
    result.digest=hash(JSON.stringify(answer.lesson));
    result.explanation=hash(answer.lesson.explanation);
   }
+  if(!answer.lesson)await tutor.getByText(/Đã chuyển về ngoại tuyến/).waitFor();
   await tutor.screenshot({path:join(work,code+".png")});
   console.log(JSON.stringify(result));
  }finally{await browser.close()}

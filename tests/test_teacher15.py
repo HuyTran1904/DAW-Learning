@@ -99,3 +99,22 @@ def test_delivery(tmp_path:Path,status:int|str) -> None:
         assert q.report(b,"daily")["held"]==q.HOLD/q.NANO
     if status==200:
         assert q.report(b,"daily")["spent"]==(150*250+68*1500)/1e9
+
+
+def test_context_bound_teaching() -> None:
+    from dataclasses import replace
+    p=replace(packet(),intent="FL Studio",steps=("force kick +1 selection","force hi-hat -1 selection"))
+    other=replace(p,intent="sidechain",constraints=("avoid limiter",))
+    def instructions(x:t.Packet) -> str:
+        return t.payload(x)["systemInstruction"]["parts"][0]["text"]
+    assert "tín hiệu ngoài" not in instructions(p)
+    assert "tín hiệu ngoài" in instructions(other)
+    assert "lực đánh" in instructions(p)
+    assert "bỏ chọn" not in instructions(other)
+    with pytest.raises(ValueError):
+        t.validate(p,dict(valid(p),follow_up="Bạn có công cụ nào cho phép nhận tín hiệu ngoài để điều khiển âm lượng không?"))
+    assert t.validate(other,dict(valid(other),follow_up="Bạn có bộ nén nào nhận tín hiệu ngoài không?"))
+    with pytest.raises(ValueError):
+        t.validate(p,dict(valid(p),exercise="Cho tiếng kick nhỏ hơn và tiếng gõ cao to lên."))
+    assert instructions(replace(p,intent="WAV"))!=instructions(replace(p,intent="MIDI"))
+    assert instructions(replace(p,intent="WAV",follow="easier"))!=instructions(replace(p,intent="WAV"))

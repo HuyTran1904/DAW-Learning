@@ -12,7 +12,7 @@ from uuid import uuid4
 from .budget11 import Budget, NANO, period
 
 MODEL="gemini-3.1-flash-lite"
-VERSION="15.0-text-1"
+VERSION="15.0-text-2"
 INPUT,OUTPUT=250,1500
 IN_MAX,OUT_MAX=16000,2048
 HOLD=INPUT*IN_MAX+OUTPUT*OUT_MAX
@@ -31,6 +31,11 @@ def build() -> str:
     return digest.hexdigest()
 
 
+def slot(case:str) -> str:
+    """Distinct contracts require new consent. Old rows stay charged to the cap."""
+    return VERSION+":"+case
+
+
 def init(db:sqlite3.Connection) -> None:
     db.execute("""CREATE TABLE IF NOT EXISTS grant15(
       scope TEXT PRIMARY KEY,epoch TEXT,expires INTEGER,build TEXT,contract TEXT)""")
@@ -46,8 +51,8 @@ def approve(b:Budget,scope:Scope) -> str:
     signature=build()
     with b.transaction() as db:
         init(db)
-        previous=db.execute("SELECT epoch,expires,build FROM grant15 WHERE scope=?",(scope,)).fetchone()
-        if previous and previous[1]>now and previous[2]==signature:
+        previous=db.execute("SELECT epoch,expires,build,contract FROM grant15 WHERE scope=?",(scope,)).fetchone()
+        if previous and previous[1]>now and previous[2]==signature and previous[3]==VERSION:
             return previous[0]
         epoch=uuid4().hex
         db.execute("INSERT OR REPLACE INTO grant15 VALUES(?,?,?,?,?)",
@@ -78,9 +83,12 @@ def report(b:Budget,scope:Scope) -> dict:
         monthly=db.execute("SELECT COALESCE(SUM(cost),0) FROM calls WHERE month=?",(period(),)).fetchone()[0]
     cost=sum(r[1] for r in rows)
     held=sum(r[1] for r in rows if r[2]=="held")
-    remaining=max(0,min(6-len(rows),(CAP-cost)//HOLD,(cap-monthly)//HOLD))
-    out.update(count=len(rows),spent=(cost-held)/NANO,held=held/NANO,
-               remaining=remaining if out["active"] else 0,cases=[r[0] for r in rows if scope=="matrix"])
+    current={slot(case):case for case in CASES}
+    cases=[current[r[0]] for r in rows if r[0] in current]
+    count=len(cases) if scope=="matrix" else len(rows)
+    remaining=max(0,min(6-count,(CAP-cost)//HOLD,(cap-monthly)//HOLD))
+    out.update(count=count,spent=(cost-held)/NANO,held=held/NANO,
+               remaining=remaining if out["active"] else 0,cases=cases)
     return out
 
 
@@ -93,18 +101,20 @@ def reserve(b:Budget,scope:Scope,epoch:str,uid:str,case:str) -> str:
         if not epoch or not db.execute("SELECT 1 FROM grant15 WHERE scope=? AND epoch=? AND expires>? AND build=? AND contract=?",
                  (scope,epoch,time.time(),signature,VERSION)).fetchone():
             return "consent"
+        name=slot(case) if case else uid
         if db.execute("SELECT 1 FROM calls WHERE id=?",(uid,)).fetchone() or db.execute(
-                "SELECT 1 FROM requests15 WHERE scope=? AND slot=?",(scope,case or uid)).fetchone():
+                "SELECT 1 FROM requests15 WHERE scope=? AND slot=?",(scope,name)).fetchone():
             return "duplicate"
-        count,cost=db.execute("""SELECT COUNT(*),COALESCE(SUM(cost),0) FROM requests15 JOIN calls USING(id)
-            WHERE scope=? AND (?='matrix' OR epoch=?)""",(scope,scope,epoch)).fetchone()
+        count,cost=db.execute("""SELECT COUNT(CASE WHEN scope='daily' OR substr(slot,1,?)=? THEN 1 END),
+            COALESCE(SUM(cost),0) FROM requests15 JOIN calls USING(id)
+            WHERE scope=? AND (?='matrix' OR epoch=?)""",(len(VERSION)+1,VERSION+":",scope,scope,epoch)).fetchone()
         cap=db.execute("SELECT cap FROM config WHERE id=1").fetchone()[0]
         month=period()
         total=db.execute("SELECT COALESCE(SUM(cost),0) FROM calls WHERE month=?",(month,)).fetchone()[0]
         if count>=6 or cost+HOLD>CAP or total+HOLD>cap:
             return "budget"
         db.execute("INSERT INTO calls VALUES (?,?,?,'held',?,0,0,0)",(uid,month,HOLD,15 if case else 0))
-        db.execute("INSERT INTO requests15 VALUES (?,?,?,?,?,?,NULL)",(uid,scope,epoch,case or uid,int(time.time()),signature))
+        db.execute("INSERT INTO requests15 VALUES (?,?,?,?,?,?,NULL)",(uid,scope,epoch,name,int(time.time()),signature))
     return ""
 
 

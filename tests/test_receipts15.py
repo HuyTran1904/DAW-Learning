@@ -34,3 +34,21 @@ def test_expiry_and_cancel(tmp_path:Path,monkeypatch) -> None:
     monkeypatch.setattr(q.time,"time",lambda:expire)
     assert q.reserve(b,"matrix",grant,"2"*32,"G2")=="consent"
     assert not q.report(b,"matrix")["active"]
+
+
+def test_revised_contract_requires_new_grant_and_combines_spend(tmp_path:Path,monkeypatch) -> None:
+    b=Budget(tmp_path/"copy")
+    old=q.approve(b,"matrix")
+    assert q.reserve(b,"matrix",old,"1"*32,"G1")==""
+    monkeypatch.setattr(q,"VERSION","second-contract")
+    monkeypatch.setattr(q,"build",lambda:"new-build")
+    assert q.reserve(b,"matrix",old,"2"*32,"G1")=="consent"
+    assert not q.report(b,"matrix")["active"]
+    fresh=q.approve(b,"matrix")
+    assert fresh!=old
+    assert not q.report(b,"matrix")["cases"]
+    assert q.reserve(b,"matrix",fresh,"2"*32,"G1")==""
+    state=q.report(b,"matrix")
+    assert state["count"]==1 and state["cases"]==["G1"]
+    assert state["held"]==2*q.HOLD/q.NANO and state["remaining"]==5
+    assert q.reserve(b,"matrix",fresh,"3"*32,"G1")=="duplicate"

@@ -1920,3 +1920,8 @@ Gốc base15 125/240. first15 219/240, có lỗi Limiter nghiêm trọng. red146
 ## 28/12/2026 · 15.0 khóa sau 0efdfc4
 
 lock15 exit 0 với 217/217 pytest, 257 Vitest, lint, typecheck, build, 20/20 Edge, dry-1798441111061537500 G1–G6 mô phỏng khớp cả số dư. Trước đó dry-1798440862106429500 có ảnh G1 còn 6 lượt do đọc sổ trễ. Đã sửa. Gói đầu sai lệnh gọi install trong shell, thấy thêm hướng dẫn sai launcher, đã sửa. kit15b và kit15c phát hiện lỗi test_contract_types vì schema dict. Tạo model Preview và Ticket, sinh lại models.ts. lock2 đã qua 228 pytest gồm 165 và test_contract_types, 257 Vitest, lint, typecheck và build. Đang kiểm 23 ca Edge, bộ mô phỏng, cài kit15d và bộ toàn dự án. Runtime SHA-256 f58fe83839ea1401c7a554c35d00ca9dadb110b679d5ed95550aacd7ef97a832. boot15b kiểm sổ 14 → 15 → 14 và hai lần mở launcher thành công, cần xác nhận lại trên kit15d. Tiếp kiểm live bằng quyền đã duyệt khi đối chiếu build.
+
+
+## 28/12/2026 · 15.0 sau 76d70d2
+
+lock2 đã xong 23/23 Edge, xem pc-1366-1.25.png, dry-1798441409735727000 qua 6 mô phỏng. Chiến dịch thật 15.0-text-1 tại 76d70d2 gửi đúng 5 lượt. G1, G3, G5 bị loại, G2 hiện nhưng lệch câu hỏi, G4 hiện, G6 bị chặn. Đã thu hồi quyền. Ước tính 0,00269550 USD, không có khoản giữ chỗ. Xem LIVE-GEMINI. Không chạy lại theo quyền cũ. Bản sửa 15.0-text-2 chỉ kiểm offline khi chưa có phê duyệt mới. context-red 2 trượt. Phát hiện 3 lỗi route ở lượt toàn dự án 160e2c29-e847-4fab-83f3-bd7623d92093, tái hiện context2. Sau sửa context3 77/77, context4 653/653 gồm 165, dry-1798441803014737900 6/6 mô phỏng. Runtime eb6876419c1db57227ce3f5e89b6d66e9d99e2abe9ec0c79cc9433e6ae36b39e. Đang kiểm eval14 và eval15, cài kit15e, cần chạy lại toàn bộ Python sau khi sửa.

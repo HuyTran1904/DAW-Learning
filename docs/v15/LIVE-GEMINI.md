@@ -19,3 +19,30 @@ Duyệt tại **Gemini · gia sư → Quyền và chi phí → Duyệt riêng G1
 ```
 
 `--run` dành riêng cho chiến dịch đã duyệt chưa gửi. `--resume` chỉ xét ca chưa gửi. Hai lệnh này có thể phát sinh chi phí. Không chạy trong CI. Nếu preflight báo BLOCKED thì không có nghiệm thu thật. Chỉ đọc báo cáo đã lọc tại .local-grading/v15. Chỉ chấp nhận biên nhận có lượt thực, khớp sổ, build, usage, lời giảng và DOM.
+
+
+## Lượt đầu · 76d70d2
+
+Quyền riêng 24 giờ, 6 lần sinh, tổng 0,10 USD do chủ máy phê duyệt. Khóa runtime f58fe83839ea1401c7a554c35d00ca9dadb110b679d5ed95550aacd7ef97a832. Chạy trên Edge headless bằng cổng ứng dụng tạm, cùng màn hình và API gửi thường ngày. G1 nhập câu ngoài danh mục cố định về bỏ chọn nốt sau Ctrl+A. Chỉ gửi ý định, thao tác và phép đo thử. Chạy qua sổ kiểm thử riêng. Chưa kiểm chi thật bằng sổ hằng ngày.
+
+|Ca|HTTP|Token vào / ra|ms|USD ước tính|DOM và rà soát|
+|---|---:|---|---:|---:|---|
+|G1|200|540 / 250|3375|0,00051000|FAIL format, không áp dụng. Ảnh chụp lúc còn đang chờ nên không dùng làm bằng chứng fallback.|
+|G2|200|544 / 229|2296|0,00047950|Hiện đủ sáu trường, khớp sổ. FAIL sư phạm vì hỏi về tín hiệu ngoài khi bài là lực trống.|
+|G3|200|549 / 231|2156|0,00048375|FAIL ở bước kiểm lời văn, giữ ngoại tuyến.|
+|G4|200|669 / 294|3500|0,00060825|Hiện sáu trường, nói về hai vị trí MIDI. Chênh lệch từng ô nằm ở thẻ đo cục bộ.|
+|G5|200|680 / 296|3469|0,00061400|FAIL ở bước kiểm lời văn, thấy thông báo chuyển ngoại tuyến.|
+|G6|—|—|—|—|BLOCKED vì G5 không áp dụng được.|
+
+Tổng 5 lần gọi, 3 lần chuyển ngoại tuyến, 2 lần hiển thị, 0,00269550 USD theo token. Cả năm có ID phản hồi và đúng phiên bản model. Không có trường token suy luận riêng trong biên nhận. Tổng token khớp. Không còn khoản giữ chỗ, đã thu hồi quyền. ID, chi phí và digest ở các thư mục riêng live-1798441450125067600, live-1798441506303716200, live-1798441522638730700, live-1798441538776778500. Không lưu nội dung bị loại. Chưa kết luận từ cụ thể nào gây lỗi G3 hoặc G5. Không suy diễn kết quả thử sang hợp đồng khác.
+
+## Lệnh của người kiểm thử
+
+Chỉ chạy sau khi có quyền dành riêng cho đúng hợp đồng và build. Xem --report và --preflight trước mỗi đợt. Nếu bị ngắt, kiểm lại sổ và chỉ chạy --resume cho các ca chưa gửi. Không dùng --run để thử lại lỗi.
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.live15 --run --cases G1 --g1-question "Trong Piano roll em lỡ bấm Ctrl+A, làm sao bỏ chọn mà vẫn giữ đủ nốt vừa gõ?"
+.\.venv\Scripts\python.exe -m tools.live15 --resume --cases G2 G3 G4 G5 G6
+```
+
+Hợp đồng 15.0-text-2 giữ chung tổng 0,10 USD cho phần kiểm thử kể cả tiền đã chi ở hợp đồng trước. count và cases theo hợp đồng, spent và held cho toàn bộ chiến dịch kiểm thử. Phải phê duyệt lại khi thay đổi bản dựng. Lệnh --report chỉ đọc.
