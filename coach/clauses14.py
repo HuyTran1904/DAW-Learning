@@ -1,5 +1,5 @@
 """Local Vietnamese speech acts. Keep spelling and attach modifiers to one field."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 
 from .intent import fold
@@ -36,7 +36,8 @@ def cancelled(raw: str) -> bool:
     # A final global veto cancels the whole turn. A named veto only binds its clause.
     return bool(re.search(
         r"\b(?:(?:dung|khong|khoan) (?:lam|sua|doi|chinh|thay doi)(?: gi)? (?:nua|ca|het)|"
-        r"(?:huy|bo qua) (?:het|tat ca|toan bo)|giu nguyen (?:het|tat ca|toan bo))"
+        r"(?:huy|bo|bo qua) (?:het|tat ca|toan bo)|giu nguyen (?:het|tat ca|toan bo|ca hai)|"
+        r"huy (?:lenh|yeu cau)(?: vua roi| vua noi| nay| do)?|(?:thoi )?bo di|de y nhu cu)"
         r"(?: (?:nhe|nha|a))?[ .!?]*$",normalized(raw)))
 
 
@@ -82,7 +83,14 @@ def parse(raw: str) -> tuple[Clause,...]:
         return ()
     result=[]
     offset=0
-    for part in PART.split(raw):
+    # A shared field may appear before or after the list of drum channels.
+    drum_intent=bool(re.search(r"\b(?:velocity|luc (?:danh|go|nhan|kick|snare|clap|hi hat|hat)|"
+                               r"(?:manh|nhe) (?:hon|dan))\b",normalized(raw)))
+    segments=PART.split(raw)
+    if drum_intent:
+        segments=[piece for seg in segments for piece in re.split(
+            r"\b(?:với|voi|cùng|cung)\s+(?=(?:snare|clap|hi[ -]?hat|hat|kick)\b)",seg,flags=re.I)]
+    for part in segments:
         part=part.strip()
         if not part:
             continue
@@ -92,17 +100,22 @@ def parse(raw: str) -> tuple[Clause,...]:
         line=normalized(re.sub(r"\bhát\b","vocal",part,flags=re.I))
         if re.search(r"\b(?:luc|khi|cho|doan) (?:giong|vocal)(?: chinh)? (?:vao|cat len|bat dau)\b",line):
             line=re.sub(r"\bgiong\b","vocal",line)
-        if result and result[-1].field in ("force","length") and re.fullmatch(
+        # Bare coordinated nouns share the governing action, including a veto.
+        if result and result[-1].field=="force" and re.fullmatch(r"(?:hi hat|kick|snare|clap|hat)",line):
+            result.append(replace(result[-1],target=line,raw=part,start=pos,end=offset))
+            continue
+        if (drum_intent or result and result[-1].field in ("force","length")) and re.fullmatch(
                 r"(?:giam|ha|nang|tang|lower|increase) (?:dan )?(?:hi hat|kick|clap|snare|hat)",line):
-            line+=" velocity" if result[-1].field=="force" else " do dai not"
+            line+=" velocity" if not result or result[-1].field!="length" else " do dai not"
         # Infer an elided field only in a drum context. A reference to "nó"
         # is resolved below before appending the typed clause.
         drum=re.search(r"\b(?:hi hat|kick|snare|clap|hat)\b",line)
         previous=result[-1] if result else None
         if not ATTR.search(line):
-            if (drum or previous and re.search(r"\bno\b",line)) and re.search(r"\b(?:dai|ngan) hon\b",line):
+            if (drum or re.search(r"\bno\b",line)) and re.search(r"\b(?:(?:dai|ngan) hon|(?:rut|cat) ngan|keo dai)\b",line):
                 line+=" do dai not"
             elif drum and (re.search(r"\b(?:manh|nhe) (?:hon|dan)\b",line) or
+                    drum_intent and re.search(r"\b(?:giu|dung|khoan|de yen|de nguyen|thi sao|thi the nao)\b",line) or
                     previous and previous.field=="force" and re.search(
                         r"\b(?:tang|ha|giam|nang|giu|khoan|dung|khong|de yen)\b",line)):
                 line+=" velocity"
@@ -118,7 +131,7 @@ def parse(raw: str) -> tuple[Clause,...]:
             prefix=line[start:m.start()]
             segment=line[start:stop]
             no=bool(re.search(r"\b(?:khong|chua|tranh|khoan|dung(?! (?:fl|plugin)\b))\b",prefix))
-            keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b(?!\s+(?:luoi|nhip|grid|timing|vi tri|phach|cao do)\b)",line[m.end():stop]))
+            keep=bool(re.search(r"\b(?:giu(?: nguyen)?|de nguyen|de yen)\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b(?!\s+(?:luoi|nhip|grid|timing|vi tri|phach|cao do)\b)",line[m.end():stop]))
             up=bool(re.search(r"\b(?:tang|keo dai|dai hon|nang|increase|boost|manh hon|manh dan|cao hon|them|day\b.*\blen)\b",segment))
             down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ngan hon|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
@@ -130,7 +143,9 @@ def parse(raw: str) -> tuple[Clause,...]:
             goal="explain" if advice_only(raw) else "preview" if re.search(r"nghe thu|thu nghe|nghe tam|phat thu",line) else operation
             target=obj[0] if obj else "notes" if name in ("force","length") else "loop"
             if not obj and previous and name in ("force","length") and re.search(r"\bno\b",line):
-                target=previous.target
+                candidates={p.target for p in result if p.field in ("force","length")}
+                if len(candidates)==1:
+                    target=next(iter(candidates))
             result.append(Clause(part,goal,target,
                 name,operation,int(up)-int(down),float(num[1].replace(",",".")) if num and len(num[1])<8 else None,
                 (num[2] or "") if num else "", "ramp" if re.search(r"\bdan\b",segment) else "selection",
@@ -143,3 +158,52 @@ def parse(raw: str) -> tuple[Clause,...]:
 
 def movement(text: str,field: str) -> Clause | None:
     return next((item for item in parse(text) if item.field==field and item.operation=="edit"),None)
+
+
+@dataclass(frozen=True)
+class PatternMove:
+    moving: str
+    held: str
+    source: str
+    destination: str
+    question: str = ""
+
+    def step(self) -> str:
+        return (f"Tách riêng {self.moving} từ {self.source} sang {self.destination}, "
+                f"giữ {self.held} tại {self.source}. Kiểm vùng trên bản sao, không ghi đè Pattern có nốt.")
+
+
+def pattern_move(raw: str) -> PatternMove | None:
+    line=normalized(correction(raw))
+    if (not re.search(r"\b(?:clap|hi hat|hat)\b",line)
+            or not re.search(r"\b(?:clap|pattern)\b",line)
+            or re.search(r"\b(?:wav|stem)\b",line)):
+        return None
+    verb=r"\b(?:tach|chuyen|dua|doi rieng)\b"
+    if not re.search(verb,line):
+        return None
+    drum=r"(clap|hi hat|hat|snare|kick)\b"
+    def name(s: str) -> str:
+        return "hi-hat" if s in ("hat","hi hat") else "Clap" if s=="clap" else s
+    moves=re.findall(verb+r"(?: rieng| kenh| phan| tieng| not| cac)* "+drum,line)
+    held=re.findall(r"\b(?:giu|khoi|de lai|dung chuyen|dung tach)(?: nguyen| rieng| kenh| not| tieng)* "+drum,line)
+    targets=set(map(name,moves))
+    keep=set(map(name,held))
+    if len(targets)==1 and not keep:
+        keep={name(s) for s in re.findall(r"\b"+drum,line)}-targets
+    def ask(text: str) -> PatternMove:
+        return PatternMove("","","","",text)
+    if (len(targets)!=1 or len(keep)!=1 or targets & keep
+            or re.search(r"\b(?:dung|khong|khoan)(?: muon)? "+verb,line)
+            or re.search(verb+r"(?: rieng)? "+drum+r" (?:va|voi) "+drum,line)):
+        return ask("Bạn muốn chuyển tiếng nào và giữ tiếng nào ở Pattern gốc?")
+    src,dst=set(),set()
+    for m in re.finditer(r"\bpattern *(\d+)\b",line):
+        if len(m[1])>3 or not int(m[1]):
+            return ask("Bạn kiểm lại số Pattern nguồn và đích trong Channel Rack được không?")
+        bag=dst if re.search(r"\b(?:sang|ra|vao|qua|den)\s*$",line[:m.start()]) else src
+        bag.add("Pattern "+str(int(m[1])))
+    if len(src)>1 or len(dst)>1 or src & dst:
+        return ask("Bạn chọn Pattern nguồn và Pattern đích khác nhau nào?")
+    return PatternMove(targets.pop(),keep.pop(),next(iter(src),"Pattern hiện tại"),
+                       next(iter(dst),"một Pattern trống khác"))

@@ -41,10 +41,6 @@ SAVE=Guide("zip","Giữ project để chỉnh tiếp",
     "Kiểm các nốt trong Piano roll đúng kênh và Pattern. Dùng File → Save as, đặt tên mới và chọn FL Studio project (.FLP). Nếu dùng Trial, xuất thêm WAV trước khi đóng.",
     "FLP lưu bố cục và nốt, mẫu âm bên ngoài vẫn cần có trên máy. Bản Trial thông thường cho lưu nhưng chưa mở lại được project đã lưu nếu chưa mở khóa.",
     "Kiểm tên và thư mục tệp. Với bản đã mở khóa, mở bản sao và nghe lại đúng Pattern.")
-SEPARATE=Guide("pattern","Giữ Clap, tách riêng phần hi-hat",
-    "Trên bản sao project, kiểm tra hai tiếng có chung kênh không. Nếu chung, trong Piano roll chọn riêng nốt hi-hat, Ctrl+X, lấy Pattern trống bằng F4 rồi Ctrl+V trên cùng kênh. Nếu khác kênh, chuyển riêng nốt ở kênh hi-hat, hoặc dùng Patterns → Split by channel khi muốn tách tất cả. Chỉ dùng Pattern đích khi còn trống. Nếu đã có nốt, giữ bản tách riêng trong Playlist.",
-    "Khi dán, căn lại vị trí theo bản gốc vì điểm dán phụ thuộc ô đang hiện. Split by channel tách mọi kênh đang có nốt.",
-    "Đặt các Pattern trong Playlist cùng mốc thay phần cũ. So vị trí, độ dài, velocity. Thử mute riêng hi-hat, Clap phải còn nguyên. Bật lại, kiểm không phát trùng với clip gốc. Nếu sai, hoàn tác hoặc quay lại bản gốc.")
 TONE=Guide("sampler","Hi-hat sắc ở đầu hay đuôi tiếng?",
     "Tạo bản sao, giữ nguyên nốt. Thử A/B với một mẫu hi-hat mềm hơn ở cùng mức nghe. Nếu chỉ phần đuôi gây rát, quay lại mẫu cũ và thử rút đuôi trong Sampler.",
     "Hai mẫu có thể khác độ sáng dù to ngang nhau. Đây là lựa chọn âm sắc, chưa có bản thu để kết luận.",
@@ -81,8 +77,6 @@ def choose(words: str, subject: str) -> Guide | None:
                 "Bạn muốn ghi từ bây giờ, lấy nốt đã chơi hay lưu project đang có nốt?",
                 "Ghi mới và lấy nốt trong bộ đệm là hai việc khác nhau.", "Trước tiên kiểm tra đúng kênh và Pattern trong Piano roll.")
     if has("hi ?hats?|hat kin|hat dong") or has("hat") and has("clap") :
-        if has("tach|chuyen|dua|doi rieng") and has("clap|pattern") and not has("wav|stem"):
-            return SEPARATE
         if has("choi|gat|rat|harsh|sac qua") and (has("khong (?:muon )?(?:(?:use|dung|su dung|chinh|them) )?(?:eq|equalizer)|tranh eq|dung (?:use|dung) eq") or subject=="tone"):
             return TONE
         if has("nho|chim|yeu|be qua|qua be") and not has("velocity|luc danh|khong (?:use |dung )?gain"):
@@ -113,6 +107,21 @@ def focused(q: Question,root: Path) -> Advice | None:
         a.limitations=["Chưa xác minh công cụ thay thế trên máy nên chưa chỉ cách nối cụ thể."]
         a.conversation=Conversation(subject="duck_alt")
         return a
+    if plan:=q.pattern():
+        if plan.question:
+            a=clarify("Chưa xác định được vùng cần chuyển.",plan.question)
+            a.conversation=q.conversation
+            return a
+        moving,held=plan.moving,plan.held
+        return ground(Guide("pattern",f"Chuyển {moving}, giữ {held}",
+            f"Trên bản sao, mở {plan.source}, giữ {held} tại đây. Kiểm tra {plan.destination} trước. "
+            "Nếu đã có nốt, dừng và chọn một Pattern trống khác. F4 tìm ô trống kế tiếp, không đảm bảo đúng số. "
+            f"Trở lại {plan.source}. Nếu chung kênh, trong Piano roll chỉ chọn hàng nốt {moving} sau khi nghe kiểm. "
+            f"Nếu khác kênh, chỉ chọn các nốt trên kênh {moving}. Kiểm vùng sáng không có {held}. "
+            "Khi đúng vùng mới Ctrl+X, mở Pattern đích đã xác nhận trống rồi Ctrl+V trên cùng kênh.",
+            "Split by channel tách mọi kênh có nốt. Dán có thể làm đổi vị trí nếu điểm bắt đầu đang hiển thị khác.",
+            f"Căn hai Pattern cùng mốc trong Playlist. So vị trí, độ dài, velocity. Thử mute riêng {moving}, "
+            f"{held} phải còn nguyên. Kiểm không phát trùng với clip gốc. Nếu sai, quay lại bản gốc."),q,root)
     from .drums15 import coach_drums
     if answer:=coach_drums(q,root):
         return answer

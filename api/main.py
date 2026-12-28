@@ -349,6 +349,9 @@ def create_app(path: Path) -> FastAPI:
             raise ValueError("size")
         question=mix_coach.Question.model_validate_json(unquote(request.headers.get("x-question","")))
         from coach.agent12 import on
+        prior=None
+        if not raw and request.headers.get("x-teacher15")=="preview":
+            question,prior=teacher15.written(request,question)
         if (question.local or on()) and question.context=="studio":
             result=await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
         else:
@@ -356,7 +359,7 @@ def create_app(path: Path) -> FastAPI:
         if request.headers.get("x-teacher15")=="preview" and not question.cloud:
             try:
                 ticket=await run_in_threadpool(teacher15.draft,question,result)
-                result.teacher15=teacher15.register(request,ticket)
+                result.teacher15=teacher15.chat_preview(request,question,result,ticket,prior)
             except (ValueError,OSError,KeyError,sqlite3.Error,TypeError):
                 result.teacher15=None
         if question.cloud:

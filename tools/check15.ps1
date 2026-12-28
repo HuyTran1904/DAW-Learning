@@ -36,7 +36,7 @@ $env:DAW_LESSON13="0"
 $env:DAW_OPEN_BROWSER="0"
 $env:OMP_NUM_THREADS="1"
 $env:OPENBLAS_NUM_THREADS="1"
-Remove-Item Env:GEMINI_API_KEY,Env:DAW_GEMINI_LIVE,Env:DAW_LIVE13,Env:DAW_LIVE14,Env:DAW_LIVE15 -ErrorAction SilentlyContinue
+Remove-Item Env:GEMINI_API_KEY,Env:GOOGLE_API_KEY,Env:DAW_GEMINI_LIVE,Env:DAW_LIVE13,Env:DAW_LIVE14,Env:DAW_LIVE15 -ErrorAction SilentlyContinue
 $py=".\.venv\Scripts\python.exe"
 $npm="npm.cmd"
 Remove-Item Env:DAW_PC_TIMING,Env:DAW_PC_INDEX,Env:DAW_TEST_ROOT -ErrorAction SilentlyContinue
@@ -135,6 +135,13 @@ if($Suite -notin "list","pc","matrix"){
    "teaching" {"memory13","memory14","panel13","panel14","teaching151"}
   }
   $tests=@($names|ForEach-Object {"tests/test_$_.py"})
+  $extra=switch($Slice){
+   "intent" {"draft","targets","split","length"}
+   "dialogue" {"written_follow"}
+   "evidence" {"gain_scope","trap_feedback"}
+   "teaching" {"trap_feedback"}
+  }
+  $tests+=@($extra|ForEach-Object {"tests/test_overnight151.py::test_night_$_"})
  }elseif($Suite -ne "baseline"){
   $tests+="tests/test_review150.py"
   $tests+=@(Get-ChildItem tests/test_*.py | Where-Object {$_.BaseName -match "(?:13|14|15|151)$"} | ForEach-Object {"tests/"+$_.Name})
@@ -159,6 +166,11 @@ if($Suite -notin "python","list"){
   $vitest=@("--prefix","frontend","exec","--","vitest","run","--root","frontend","--maxWorkers=1")+@($files|ForEach-Object {"src/"+$_+".test"})
  }
  Invoke-DawCheck "unit" $npm $vitest
+ # Retain all failed logs and collect fast diagnostics, then stop before build and Edge.
+ if($script:failures){
+  Write-Output "Failed prerequisites. See status.jsonl in $env:DAW_RUN."
+  exit 1
+ }
  Invoke-DawCheck "build" $npm @("--prefix","frontend","run","build")
  if($script:success -and (Test-Path frontend/dist/index.html)){
   $script:buildId=(Get-ChildItem frontend/dist -File -Recurse | Sort-Object FullName | Get-FileHash | ForEach-Object {$_.Hash}) -join "-"

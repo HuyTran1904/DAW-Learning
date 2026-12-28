@@ -2,7 +2,7 @@
 from base64 import b64encode
 from io import BytesIO
 from math import log10
-from coach.clauses14 import Clause
+from coach.clauses14 import Clause, PatternMove, pattern_move
 from coach.intent import fold, Intent, request_intent, window
 from coach.acoustics import INTERPOLATION_GUARD, db, interpolated_peak
 from typing import Literal
@@ -54,6 +54,13 @@ class CoachQuestion(Model):
     rerank: bool | None = None
     context: Literal["studio", "ear"] = "studio"
 
+
+    def pattern(self) -> PatternMove | None:
+        prior=self.__dict__.get("_pattern_turn")
+        if not prior or prior[0]!=self.question:
+            prior=(self.question,pattern_move(self.question))
+            self.__dict__["_pattern_turn"]=prior
+        return prior[1]
 
     def clauses(self) -> tuple[Clause,...]:
         from coach.clauses14 import correction,parse

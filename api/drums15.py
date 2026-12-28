@@ -18,8 +18,16 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     words=normalized(q.question).strip(" ?!.")
     parts=q.clauses()
     lengths=[p for p in parts if p.field=="length" and p.operation=="edit"]
+    if lengths and any(p.target=="notes" for p in lengths) and re.search(r"\bn[oó]\b",words):
+        return clarify("Chưa rõ nốt cần đổi độ dài.","Bạn muốn sửa đuôi nốt trên kênh nào?")
+    if any(p.target in CHANNELS and (p.certainty=="ambiguous" or any(
+            other.field=="length" and (other.target=="notes" or CHANNELS.get(other.target)==CHANNELS[p.target])
+            and (other.preserve or other.direction!=p.direction) for other in parts)) for p in lengths):
+        a=clarify("Hai yêu cầu về đuôi nốt chưa khớp.","Bạn muốn giữ, kéo dài hay rút ngắn nốt nào?")
+        a.conversation=state
+        return a
     if (len(lengths)==1 and lengths[0].target in CHANNELS and lengths[0].direction and
-            any(p.field=="force" and p.preserve for p in parts) and not advice_only(q.question)
+            not advice_only(q.question)
             and all(p.field=="length" or p.preserve for p in parts)):
         from .windows14 import Guide,ground
         target=CHANNELS[lengths[0].target]
@@ -32,6 +40,8 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     check=False
     masked=bool(re.search(r"\b(?:da |vua )?(?:solo|nghe rieng)\b",words) and
                 re.search(r"\b(?:chim|khong ro|bi che|khong nghe)\b",words))
+    if masked and not previous:
+        return clarify("Chưa xác định được tiếng vừa nghe riêng.","Bạn vừa solo kênh nào?")
     if masked and previous and len(previous)!=1:
         return clarify("Cần xác định tiếng bị chìm.","Bạn vừa nghe riêng kênh nào?")
     if not state and re.search(r"\b(?:cai sau|cai truoc|cai dau|cai thu hai)\b",words):
@@ -63,6 +73,8 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
                     moves.append(DrumMove(target=previous[0].target,direction=p.direction,ramp=p.scope=="ramp"))
                     continue
                 return clarify("Chưa rõ đích của từng hướng.","Bạn muốn chỉnh lực trên kênh nào?")
+            if p.target in CHANNELS and not p.direction and any(c.direction for c in parts if c.field=="force"):
+                return clarify("Thiếu hướng cho một kênh.",f"Bạn muốn tăng, giảm hay giữ lực {CHANNELS[p.target]}?")
             if p.target not in CHANNELS or not p.direction:
                 return None
             moves.append(DrumMove(target=CHANNELS[p.target],direction=p.direction,ramp=p.scope=="ramp"))
@@ -88,6 +100,8 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     held=list(dict.fromkeys(CHANNELS[p.target] for p in parts if p.preserve and p.target in CHANNELS))
     if held:
         steps.append("Giữ nguyên kênh "+" và ".join(held)+".")
+    if any(p.field=="tempo" and p.preserve for p in parts):
+        steps.append("Giữ nguyên tempo.")
     if any(p.field=="grid" and p.preserve for p in parts):
         steps.append("Giữ tempo và vị trí nốt trên lưới.")
     if check:

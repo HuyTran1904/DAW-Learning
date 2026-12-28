@@ -1,4 +1,7 @@
 ## 15.0.1 · Ứng viên Windows PC
+- Chuyển Pattern đúng chiều, hỏi lại khi chưa rõ, giữ nháp khi hủy. Gõ câu hỏi tiếp và bấm nút dùng chung phiên.
+- Bài Trap cần xác nhận ánh xạ trước khi chấm lực. Phiếu và thẻ cùng chỉ ra nốt bị đổi ngoài mục tiêu. WAV chỉ khác mức có giới hạn riêng cho cả sáu trường giảng.
+- Kiểm đủ các tình huống chuyển bài và dừng trước khi chạy Edge nếu bước tiền kiểm gặp lỗi.
 - Coach phân biệt hủy toàn bộ và giữ một kênh. Phiếu xem trước hỗ trợ hai lượt hỏi tiếp trong cùng phiên, mỗi lượt xác nhận riêng.
 - Thẻ WAV giới hạn nhận xét khi chỉ khác mức. Thẻ MIDI dùng cùng vị trí chính với danh sách nốt. Quantizer phân biệt vùng tác động và mức dịch.
 - Studio có ba bài A/B/C và cách tập bằng tay. Sổ lưu lượt tự khai riêng, không tự chấm thành thạo.

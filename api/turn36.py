@@ -33,6 +33,20 @@ class DrumMove(Model):
     ramp: bool = False
 
 
+def drum_follow(raw:str) -> Literal["second","masked"] | None:
+    """Only classify a listening report. New edits and cancellations start a turn."""
+    from coach.clauses14 import normalized
+    words=normalized(raw).strip(".?! ")
+    if re.fullmatch(r"(?:(?:con|voi) )?(?:cai sau|cai thu hai|y sau)[ ,]+"
+                    r"(?:(?:em|minh|toi|van) )*(?:chua|khong) nghe(?: ra| ro)?(?: nhe| a)?",words):
+        return "second"
+    if re.fullmatch(r"(?:(?:em|minh|toi|da|vua) )*(?:solo|nghe rieng)(?: roi)?[ ,]+"
+                    r"(?:(?:ma|nhung|khi|luc|nghe|chung|lai|van|bi|ca|nhip) )*"
+                    r"(?:chim|khong ro|che|khong nghe(?: ra)?)(?: nua| a)?",words):
+        return "masked"
+    return None
+
+
 class Conversation(Model):
     drum_moves: list[DrumMove] = Field(default_factory=list,max_length=4)
     pending: list[Literal["vocal","bass","section","timing"]] = Field(default_factory=list,max_length=4)

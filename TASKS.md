@@ -2004,3 +2004,55 @@ Nhánh `fix/daw-learning-15-0-1-coach-pc`, mã ứng dụng `b1b1b62`. Đã tri�
 - `python -m tools.eval15` (38,61 s) giữ nguyên từng ID 239/240 ở cả bốn cấu hình, 240/240 khi chấm bổ sung nguồn. Bộ nội bộ chuyển tình huống 6/12 → 12/12. Cùng 17 ID Edge tiết kiệm 4,65 s sau tính chi phí dựng chỉ mục.
 - Kiểm tiếp tiến trình 50470 và 37183 hoặc log tương ứng trước khi chạy mới. Kit mới ở `.local-grading/v151/kit3`, đã cài, đang kiểm. Còn đối chiếu ID, ảnh, lỗi, tiến trình, kiểm G1–G6 bằng `tools.live15 --dry-run` đúng build, xác minh kit, sao lưu và nâng cấp sổ tạm. Chỉ ghi kết quả cho SHA thực chạy. Không dùng lại GUID sau khi đổi HEAD.
 - LIVE BLOCKED, chưa có quyền mới và không phát sinh chi phí. Đánh giá người học NOT RUN. Hai phiếu mù cho 36 cặp đã sẵn sàng tại `.local-grading/v151/blind3/forms`. Không đưa phiếu, log, thư viện hay khóa lên GitHub.
+
+## 2026-12-29T00:13:56 · PC 15.0.1 · Tiếp quản và kiểm ban đầu
+
+HEAD 2f1442c chỉ thêm tài liệu. Edge trên b1b1b62 còn chạy ở 4f3f2427-2cfb-4a61-832b-02bc77ae8158 (phiên 50470). Kit3 1699/1699, 297,61 s, 4 lần mở, sao lưu, khôi phục, exit 0. Tách mã git archive và venv ở .local-grading/v151/overnight/src. Giữ 8 tệp Markdown của chủ máy. Trích nguyên phụ lục, SHA-256 2219f4f7403ada76a8a140ecdbad7d37f50b581fe8a5d7a9378c79c59f535cd2. pytest -q tests/test_overnight151.py --tb=short đạt 8/38, exit 1, 18,34 s, xem overnight/red/night.log. Tiếp theo sửa A và chạy -k "draft or targets or split or length". Gemini thật BLOCKED.
+
+## 2026-12-29T00:16:09 · PC 15.0.1 · A · Ý định và Pattern trong bản sao
+
+2f1442c + diff tạm. Tách Pattern theo kênh, kiểm vùng và đích, giữ toàn bộ khi hủy, kế thừa động từ và trường độ đúng kênh. pytest tests/test_overnight151.py -k "draft or targets or split or length" 32/32 (4,29 s), nhóm intent, packets, actions14, review 1057/1057 (73,53 s), thêm đối chứng test_intent151 37/37 (6,71 s), exit 0, overnight/a1 và a2. Ca Edge hai chiều đã viết, chờ lượt cũ 4f3f2427-2cfb-4a61-832b-02bc77ae8158 kết thúc. Tiếp theo pytest -k "gain_scope or trap_feedback".
+
+## 2026-12-29T00:18:19 · PC 15.0.1 · B · Lực nốt và phạm vi WAV
+
+2f1442c + diff tạm. Thêm exercise và mapping có kiểm tra, phân biệt bài xác nhận kênh 10 với phân tích chung và đường cũ chưa xác nhận. Chênh lực, vị trí, độ dài, nốt khác và điều kiện sang C lấy từ server. Hợp đồng 15.0.1-text-2, sáu trường WAV chỉ nhận ngôn ngữ thuộc phạm vi phép đo. pytest -k "gain_scope or trap_feedback" 2/2 (2,87 s), gain, focus, teacher, review150, evidence151 199/199 (7,86 s). Bổ sung đối chứng 61/61 (3,20 s), exit 0, overnight/b1 và b2. Chờ kiểm Edge sau 4f3f2427-2cfb-4a61-832b-02bc77ae8158. Tiếp theo -k written_follow.
+
+## 2026-12-29T00:20:50 · PC 15.0.1 · C · Câu gõ và nút hỏi tiếp
+
+2f1442c + diff tạm. Dùng phiếu và ngữ cảnh do server giữ theo tab và revision, phục hồi đúng kênh, dùng chung hàm xử lý lượt hỏi lại. pytest -k written_follow 4/4 (3,28 s), trực tiếp 92/92 (12,54 s). Thử phối hợp nút và câu gõ lần đầu trượt 3/46, tái hiện với audit reason budget do dùng chung sổ thử. Tách sổ mô phỏng theo từng ca, giữ nguyên hạn mức. pytest nhóm hội thoại, intent151, teacher, receipts, packets và phụ lục 139/139 (17,78 s), exit 0, overnight/c1–c4. Tiếp theo kiểm runner, tools.transfer151 và các spec mới sau lượt 4f3f2427-2cfb-4a61-832b-02bc77ae8158.
+
+## 2026-12-29T00:23:48 · PC 15.0.1 · D · Bộ chạy và kiểm chéo
+
+2f1442c + diff tạm. Mỗi focus chọn đúng test mới. Dừng sớm sau khi lưu log nếu lỗi bước tiền kiểm. tools.transfer151 kiểm đủ 12 ID duy nhất, từng dòng True, exit 0 (2,93 s). Hai ca tạo lỗi npm ban đầu không kích hoạt do dấu nháy tham số cmd, sửa fixture, pytest tests/test_runner151.py 4/4 (5,73 s). Bắt lỗi TypeScript toBeDisabled, sửa rồi npm run typecheck, lint và test:unit 258/258, exit 0 (7,15 + 3,19 + 33,20 s), overnight/d1–d3. Đối chiếu source15 với 755 tệp từ git archive 202f76bb. tools.upgrade15 kit3 trong a945b4fe-5177-4805-8f17-77780e4f0304 exit 0 (9,96 s) gồm sổ cũ đọc lại và 2 lần start-v2. Chỉ áp dụng cho kit cũ. Chờ Edge 4f3f2427-2cfb-4a61-832b-02bc77ae8158 trước khi đồng bộ diff và kiểm focus trên checkout chính.
+
+## 2026-12-29T00:27:38 · PC 15.0.1 · Đối chứng bổ sung trước tích hợp
+
+2f1442c + diff tạm. Thử thêm đổi vị trí điều kiện giữ kênh, nhiều đích và đại từ chưa rõ. Ban đầu 8/10 trượt. Sau sửa còn 1 ca do “chạm vào” bị nhận là “chấm”. Phân biệt có dấu, giữ chặn chấm điểm và ABX. pytest nhóm liên quan đạt 603/603 (33,30 s) trong overnight/extra-check. Lỗi giảng vượt bằng chứng trả thẻ local kèm lý do, ẩn đề nghị điền bass không liên quan khi luyện Trap. Bổ sung kiểm công cụ trên kết quả sai, thiếu và trùng tình huống. 8/8 runner, Playwright --list phát hiện 996 ca. 114/114 qua (14,43 s, exit 0) trên diff cuối trong overnight/d5. Edge 4f3f2427-2cfb-4a61-832b-02bc77ae8158 vẫn chạy. Tiếp theo xác minh log, đồng bộ diff, chạy 4 focus.
+
+## 2026-12-29T00:29:37 · PC 15.0.1 · Chặn thao tác mâu thuẫn và phiên sai mục tiêu
+
+Hai đối chứng tự bổ sung đều trượt trên diff tạm của 2f1442c. Đã hỏi lại nếu vừa giữ vừa sửa trường độ, nêu giữ lực và đầu nốt trên phiếu, thu hồi phiên không còn đúng ngữ cảnh. pytest -k "length_conflict or typed_invalidated" 2/2, nhóm trực tiếp 142/142 (17,62 s), exit 0, overnight/edgecases-fix. Chờ lượt 4f3f2427-2cfb-4a61-832b-02bc77ae8158 hoàn thành. Không ghi đè checkout trước khi đối chiếu.
+
+## 2026-12-29T01:07:22 · PC 15.0.1 · Chốt lượt cũ, đồng bộ bản sửa
+
+Lượt 4f3f2427-2cfb-4a61-832b-02bc77ae8158 trên b1b1b62, -Suite final exit 0 sau 7526,30 s. Xác minh marker, log và build, 5594/5594 Python, 258/258 Vitest, Edge 991/991 và 4 × 52. Chỉ dùng làm mốc trước sửa. Dữ liệu tổng hợp trong overnight/old.json. Tiếp theo đồng bộ 30 tệp đã kiểm từ bản sao và chạy focus intent, evidence, dialogue, teaching trong checkout 2f1442c.
+
+## 2026-12-29T01:09:06 · PC 15.0.1 · Focus intent
+
+HEAD 2f1442c + diff. check15.ps1 -Suite focus -Slice intent -RunId dec31509-8dec-478b-97cb-45a2cae93ec3 exit 0 (78,14 s), 574/574 Python, 7/7 Vitest, 7/7 Edge. Hai chiều Pattern cùng phiếu đúng và chưa gửi. Tiếp theo focus evidence, dialogue, teaching.
+
+## 2026-12-29T01:12:45 · PC 15.0.1 · Focus evidence và hồi quy hội thoại
+
+2f1442c + diff. focus evidence 33f280e0-f206-47fc-803d-7ef8abc94e63 exit 0 (41,82 s), 218 Python, 8 Vitest, 4 Edge. Focus dialogue 31478485-4696-4619-9f67-0fe240a47a39 69 Python, 3 Vitest, Edge 18/21, exit 1 (122,31 s). Ba độ phân giải ở 125% trượt tại lượt hai do ví dụ tiếng bước chân vượt phạm vi cân mức. Tái hiện pytest -k gain_rehearsal exit 1 ở 765f6c18-20af-4905-bb87-5166ea2dbf2b. Sửa lời mô phỏng theo đúng tình huống, giữ bộ lọc. 1/1 và 107/107 qua (12,64 s, exit 0) tại 75336122-1df6-41fa-882a-0708f9abe1c8. Tiếp theo kiểm lại dialogue và teaching.
+
+## 2026-12-29T01:16:25 · PC 15.0.1 · Focus dialogue và teaching
+
+HEAD 2f1442c + diff. focus dialogue 78f85bb5-bbb2-462f-90c7-63729bc6c47e 70/70 Python, 3/3 Vitest, 21/21 Edge (113,60 s). focus teaching f91a42fd-6c1a-437b-9880-52419035f820 26/26 Python, 13/13 Vitest, 8/8 Edge (80,92 s). Hai lệnh exit 0. Ảnh cho thấy cần đưa hướng chuyển và số đo bài lực lên ngay cạnh quyết định của người học. Tiếp theo kiểm giao diện đã chỉnh trên intent và teaching.
+
+## 2026-12-29T01:19:25 · PC 15.0.1 · Kiểm lại sau khi xem ảnh
+
+HEAD 2f1442c + diff. Ba lượt -Suite focus đều qua. Intent 8b472c3a-7fb4-40cd-8a86-12fc0e9717c7 574 Python, 7 Vitest, 7 Edge (70,71 s), teaching 3ebb45b1-208c-4e3d-991b-926e8c7654ed 26 Python, 13 Vitest, 8 Edge (50,71 s), evidence dc780f0a-f75f-4211-9c3e-5ca711c2088b 218 Python, 8 Vitest, 4 Edge (41,06 s). Ảnh xác nhận hai chiều Pattern, cảnh báo tránh ghi đè và chỉ rõ snare −6 trên dữ liệu khác. Tiếp theo 241 lượt gốc, transfer, eval, đối chiếu ID và khóa mã.
+
+## 2026-12-29T01:20:27 · PC 15.0.1 · Đủ điều kiện khóa mã
+
+2f1442c + diff. Kiểm trước khóa 016c606e-5c8b-479a-89e9-c81958026d44 exit 0. pytest -q tests/test_review{120,130,140,150}.py tests/test_overnight151.py 241/241 (14,31 s). tools.transfer151 12/12 ID đúng và duy nhất (2,33 s), tools.eval15 30,46 s đối chiếu từng dòng lịch sử, 239/240 theo điểm cũ, 240/240 bổ sung ở 00, 10, 01, 11. Playwright --list 996 ID, giữ 991 thêm 5. git diff --check sạch. Tiếp theo commit cục bộ, -Suite final -RunId mới, theo dõi STATE.md và đóng gói riêng. Không gọi live.

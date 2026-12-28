@@ -37,3 +37,30 @@ test("PC giữ đúng nháp và duyệt riêng thao tác với clap @pc",async({
   await expect(ticket).toHaveCount(0);
   expect(sends).toBe(0);
 });
+
+test("PC Pattern preserves the other channel in both directions @pc",async({page,server},info)=>{
+  await page.goto(server.url+"/studio/analyze");
+  let requests=0;
+  page.on("request",r=>{if(r.url().endsWith("/teacher15/send"))requests++});
+  await page.getByRole("button",{name:"Gemini · gia sư",exact:true}).press("Enter");
+  await page.getByRole("button",{name:"Hỏi kiến thức",exact:true}).press("Enter");
+  const input=page.getByLabel("Câu hỏi cho Coach");
+  for(const [moving,held] of [["clap","hi-hat"],["hi-hat","clap"]]){
+    await input.fill("Chuyển riêng "+moving+" ra Pattern 5, giữ "+held+" trong Pattern 3");
+    const next=page.waitForResponse(r=>r.url().includes("/mix-coach?"));
+    await input.press("Enter");
+    const data=await (await next).json();
+    const action=page.locator("article.auroraCoachReply .firstAction").first();
+    await expect(action).toContainText("giữ "+held,{ignoreCase:true});
+    await expect(action).toContainText("hàng nốt "+moving,{ignoreCase:true});
+    await expect(action).toContainText("Pattern 5");
+    const box=page.locator(".tutor15").last();
+    if(!await box.locator("pre").isVisible())await box.locator("summary").press("Enter");
+    const packet=JSON.parse(await box.locator("pre").innerText());
+    expect(packet).toEqual(data.teacher15.preview);
+    await expect(box.locator(".hint15")).toHaveText(packet.steps[0]);
+    expect(packet.steps[0].toLowerCase()).toContain("tách riêng "+moving+" từ pattern 3 sang pattern 5, giữ "+held);
+    await box.screenshot({path:info.outputPath(moving+".png")});
+  }
+  expect(requests).toBe(0);
+});

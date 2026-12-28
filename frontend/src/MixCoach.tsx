@@ -1,4 +1,4 @@
-import {TeacherControls,Tutor,stopDaily,studyHeader} from "./Teacher15";
+import {TeacherControls,Tutor,stopDaily,studyHeader,closeChat} from "./Teacher15";
 import {inCheck} from "./ClapCheck";
 import {useProvider,action,Teaching,Receipt,EvidenceDetails} from "./CloudCoach";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
@@ -153,6 +153,8 @@ export function MixCoach({
   const daw = editingDaw ? "other" : mainDaw(prefs.daw);
   const [knowledge, readOnly] = useState(false);
   const [selection, setSelection] = useState<ReviewCard>();
+  // The composer owns the active chat ticket while typing hides the tutor panel.
+  const chatTicket=useRef<string|null>(null);
   const session = useRef<{ previous: string; marker: number[]; symbol?: string; conversation?: CoachQuestion["conversation"] }>({
     previous: "",
     marker: [],
@@ -190,7 +192,8 @@ export function MixCoach({
     choose(undefined);
     confirm(false);
   }
-  function reset(keepPlayer = false) {
+  function reset(keepPlayer = false, writing = false) {
+    if(!writing)closeChat(chatTicket);
     review(undefined);
     pending.current?.abort();
     pending.current = null;
@@ -203,6 +206,7 @@ export function MixCoach({
   }
   useEffect(() => {
     return () => {
+      closeChat(chatTicket);
       pending.current?.abort();
     };
   }, []);
@@ -281,7 +285,7 @@ export function MixCoach({
       return;
     }
     const keepPlayer = !!answer?.conversation?.composition && !!answer.clips?.length && !picked && !b && !shortcut;
-    reset(keepPlayer);
+    reset(keepPlayer,teacher&&!picked&&!shortcut&&!b);
     const card = picked ?? (!shortcut && !b && selection?.prompt === question ? selection : undefined);
     if (!card && !shortcut && !b && recall()) return;
     const prompt = card?.prompt ?? shortcut ?? question;
@@ -549,7 +553,7 @@ export function MixCoach({
               maxLength={500}
               value={question}
               onChange={(e) => {
-                reset(!!answer?.conversation?.composition && !!answer.clips?.length);
+                reset(!!answer?.conversation?.composition && !!answer.clips?.length,teacher);
                 setSelection(undefined);
                 ask(e.target.value);
               }}
@@ -811,7 +815,7 @@ export function MixCoach({
                       : answer.next_action}
                 </p>
               </div>
-              {teacher&&!blind&&<Tutor key={answer.teacher15?.id??"none"} ticket={answer.teacher15}/>}
+              {teacher&&!blind&&<Tutor key={answer.teacher15?.id??"none"} ticket={answer.teacher15} chat={chatTicket}/>}
               {answer.explanation && (
                 <div className="atelierEvidenceBox">
                   <small className="evidenceEyebrow" aria-hidden="true">

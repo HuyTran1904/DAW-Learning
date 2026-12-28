@@ -11,7 +11,7 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
   seconds:number;duration:number;ticks:number;sustain:number};
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
-type Result={drums?:{ok:boolean;why:string};teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
+type Result={drums?:{ok:boolean;why:string;confirmed:boolean};teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
   card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number;note?:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const styles=["R&B","Pop R&B","Neo-Soul","Trap","Trap Soul","Pop","V-Pop","Ballad","Mix"];
@@ -23,7 +23,7 @@ function Notes({m,note,keep}:{m:Map14;note?:number;keep?:boolean}){
     <p>Ô {n.bar}, phách {n.beat} ({num(n.seconds)} s) · nốt {n.pitch} cách lưới 1/16 {n.offset} tick.
       {keep?"Nghe với click. Giữ đầu nốt, chỉ so độ nhấn.":"Đây có phải độ nhún chủ ý? Solo cùng click, thử dịch riêng nốt này trên bản sao. Giữ bản gốc nếu mất nhịp nhún."}</p>
     {m.hook&&<p>Đầu nốt đầu tiên trong ô hook đã chọn · {num(m.hook.seconds)} s, phách {m.hook.beat}.</p>}
-    <p>{m.contacts===null?"Kênh nào là kick và bass? Điền ánh xạ rồi đo lại.":"Kick vào lúc bass đang giữ phím tại tick "+(m.contacts.join(", ")||"—")+". Chưa tính đuôi âm."}</p>
+    {!keep&&<p>{m.contacts===null?"Kênh nào là kick và bass? Điền ánh xạ rồi đo lại.":"Kick vào lúc bass đang giữ phím tại tick "+(m.contacts.join(", ")||"—")+". Chưa tính đuôi âm."}</p>}
     <details><summary>Vị trí, lực và cách xếp bè</summary>
       <p>Tempo (tick → BPM) · {m.tempo.map(v=>v.join(" → ")).join(", ")}</p>
       <p>Nhịp · {m.meter.map(([t,a,b])=>t+" → "+a+"/"+b).join(", ")}</p>
@@ -87,6 +87,7 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
   const [style,choose]=useState<string>(course?.style??""),[why,explain]=useState(""),[round,next]=useState(0);
   const pending=useRef<AbortController|null>(null);
   const ext=a?.name.split(".").pop()?.toLowerCase(), midi=ext==="mid"||ext==="midi";
+  const [mapped,confirmMap]=useState(false);
   const mapping=useRef<HTMLDivElement>(null);
   useEffect(()=>()=>pending.current?.abort(),[]);
   function clear(){
@@ -103,6 +104,9 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
     }
     const ctl=new AbortController(); pending.current=ctl;wait(true);say("Đang đo…");
     const q=new URLSearchParams({ext,size:String(a.size),style,goal,role});
+    if(lesson==="dynamics"&&!mapped){wait(false);say("Xác nhận ánh xạ kênh 10 trước, hoặc chọn tập bằng tay.");return}
+    q.set("exercise",lesson==="dynamics"?"dynamics":"free");
+    if(lesson==="dynamics")q.set("mapping","gm10");
     mapping.current?.querySelectorAll("input").forEach(i=>{if(i.value)q.set(i.name,i.value)});
     if(b){q.set("expected",result?.source??"");q.set("aligned",String(aligned))}
     try{
@@ -118,13 +122,16 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
     finally{if(pending.current===ctl)wait(false)}
   }
   const compared=!!(result?.pair||result?.midi_b);
-  const blocked=lesson==="dynamics"?result?.drums?.ok===false:lesson==="hook"&&compared&&!result?.pair?.same_shape;
+  const blocked=lesson==="dynamics"?!(result?.drums?.confirmed&&result.drums.ok):lesson==="hook"&&compared&&!result?.pair?.same_shape;
   return <section>
     {course&&<div className="study151" aria-live="polite">
       <strong>{round?"C · Tự vận dụng":compared?"So A/B và giải thích":result?"B · Một thay đổi":prediction.trim()?"A · Tìm mốc nghe":"Dự đoán trước khi thử"}</strong>
       <p>{round?course.transfer:compared?course.check:result?course.edit:prediction.trim()?course.hear:course.predict}</p>
       {lesson==="dynamics"&&<small>Quy ước bài MIDI · kênh 10, kick 36, hi-hat 42, snare 38. Dùng cách tập bằng tay nếu ánh xạ khác.</small>}
-      {result?.drums&&<p>{result.drums.why}</p>}
+      {result?.drums&&result.card&&<>
+        <strong>{result.card.measured}</strong>
+        <p>{result.card.action}</p>
+      </>}
       {lesson==="hook"&&blocked&&<p>Chưa xác nhận chỉ khác mức. Kiểm lại bản sao rồi chọn lại B.</p>}
       {lesson==="voices"&&result?.pair?.same_shape&&<p>Hai bản trùng sau cân mức trong sai số. Chưa xác nhận có lớp nào được tắt.</p>}
       {result&&<button type="button" onClick={()=>tip(true)}>Chưa nghe ra</button>}
@@ -136,7 +143,7 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
       <input readOnly={!!course&&!!result} value={prediction} maxLength={180} placeholder="Mình sẽ nghe rõ điểm nhấn nào?" onChange={e=>predict(e.target.value)}/>
     </label>}
     <div className="inspectInputs">
-      <label>{round?"Đoạn C":"Nguồn A"}<input key={round} type="file" accept=".wav,.mid,.midi" onChange={e=>{clear();setA(e.target.files?.[0])}}/></label>
+      <label>{round?"Đoạn C":"Nguồn A"}<input key={round} type="file" accept=".wav,.mid,.midi" onChange={e=>{clear();confirmMap(false);setA(e.target.files?.[0])}}/></label>
       <label>Phong cách thử<select disabled={!!course} value={style} onChange={e=>{clear();choose(e.target.value)}}><option value="">Tự chọn</option>{styles.map(k=><option key={k}>{k}</option>)}</select></label>
     </div>
     <div className="inspectInputs">
@@ -149,14 +156,16 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
         <option value="mono">Độ rõ khi gộp mono</option><option value="hook">Tương phản trước hook</option>
       </select></label>
     </div>
+    {lesson==="dynamics"&&midi&&<label><input type="checkbox" checked={mapped} onChange={e=>{clear();confirmMap(e.target.checked)}}/> Tôi xác nhận kênh 10 dùng kick 36, hi-hat 42 và snare 38 cho đoạn này</label>}
     {midi&&!course&&<div ref={mapping} className="inspectInputs" onChange={clear}>
       {["Kênh kick","Nốt kick","Kênh bass","Ô vào hook"].map((label,i)=><label key={i}>{label}<input type="number" name={["channel","pitch","bass","hook"][i]} min={i===1?0:1} max={[16,127,16,65536][i]}/></label>)}
     </div>}
     {result?.card&&<div className="tutor15">
       <strong>Đo được · {result.card.method}</strong>
-      <p>{result.card.measured}</p><small>{result.card.limit}</small>
+      {!result.drums&&<p>{result.card.measured}</p>}<small>{result.card.limit}</small>
       {!course&&<><p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
       <small>{result.card.check}</small></>}
+      {lesson==="dynamics"&&<p>{result.card.hypothesis} {result.card.check}</p>}
       {course&&result.pair?.same_shape&&<p>{result.card.hypothesis}</p>}
     </div>}
     {result&&(result.midi?<Notes keep={!!course} m={result.midi} note={result.card?.note}/>:<Signals r={result} stop={stop} say={say}/>)}
@@ -165,7 +174,7 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
     {result&&!round&&<>
       <label>Bản sửa B<input type="file" accept={midi?".mid,.midi":".wav"} onChange={e=>{
         pending.current?.abort();wait(false);say("");explain("");heard(false);tip(false);confirm(false);setB(e.target.files?.[0]);
-        set({...result,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
+        set({...result,drums:undefined,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
       }}/></label>
       {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair||!!result.midi_b} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
     </>}

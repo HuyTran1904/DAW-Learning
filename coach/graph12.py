@@ -313,7 +313,9 @@ def restricted(question: str, daw: str = "") -> bool:
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"
         r"cham(?! day)|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co(?! dan| (?:plugin )?(?:fruity )?limiter\b)|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
         r"(?:file|tep|project|ban thu|stem) (?:cua )?(?:toi|minh|em)|tu dong sua|cam ket|dam bao)\b",
-        fold(re.sub(r"\bchậm\b","slow",question,flags=re.I))))
+        fold(re.sub(r"\bchậm\b","slow",
+                    re.sub(r"\bchạm(?= vào (?:kick|snare|hi[ -]?hat|clap)\b)","touch",question,flags=re.I),
+                    flags=re.I))))
 
 
 def topics(question: str, daw: str = "") -> tuple[str,...]:

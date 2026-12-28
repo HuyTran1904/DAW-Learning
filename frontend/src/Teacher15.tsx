@@ -4,7 +4,7 @@ import "./teacher15.css";
 type Status={configured:boolean;active:boolean;simulation:boolean;scope:string;epoch:string;expires:number;
   remaining:number;estimate:number;held:number;spent:number;model:string};
 export type Ticket=import("./models").TeacherTicket15;
-type Answer={audit:{provider:string;reason:string;ms:number;held?:boolean;usd?:number;id:string;revision:string};
+type Answer={audit:{provider:string;reason:string;gate?:string;ms:number;held?:boolean;usd?:number;id:string;revision:string};
   lesson?:{explanation:string;hypothesis:string;exercise:string;self_check:string;follow_up:string;uncertainty:string}};
 const errors:Record<string,string>={
   missing_key:"Chưa cấu hình khóa Gemini trên máy.",budget:"Đã hết lượt hoặc chạm hạn mức tháng.",
@@ -62,7 +62,13 @@ export async function stopDaily(){
   await call("/grant",{scope:"daily",operation:"stop"});
 }
 
-export function Tutor({ticket}:{ticket?:Ticket|null}){
+export function closeChat(chat:{current:string|null}){
+  const id=chat.current;
+  chat.current=null;
+  if(id)void call("/close",{id},undefined,contexts.chat).catch(()=>{});
+}
+
+export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|null}}){
   const [s,set]=useState<Status>(),[msg,say]=useState(""),[result,show]=useState<Answer>();
   const [draft,preview]=useState(ticket),[busy,wait]=useState(false);
   const pending=useRef<AbortController|null>(null);
@@ -72,13 +78,14 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
   const mounted=useRef(false);
   useEffect(()=>{
     mounted.current=true;
+    if(chat)chat.current=current.current??null;
     return ()=>{
       mounted.current=false;
       // StrictMode runs a synchronous setup/cleanup pair on mount.
-      queueMicrotask(()=>{if(!mounted.current&&current.current)
+      queueMicrotask(()=>{if(!chat&&!mounted.current&&current.current)
         void call("/close",{id:current.current},undefined,owner).catch(()=>{})});
     };
-  },[owner]);
+  },[owner,chat]);
   useEffect(()=>{
     const c=new AbortController();
     call<Status>("",undefined,c.signal).then(set).catch(()=>{if(!c.signal.aborted)say("Không đọc được hạn mức.")});
@@ -98,7 +105,9 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
       if(c.signal.aborted)return;
       set(balance);show(a);window.dispatchEvent(new Event("teacher15:usage"));
       const reason=a.audit.reason;
-      say(a.lesson?"":"Đã chuyển về ngoại tuyến · "+(errors[reason]??(reason.startsWith("http_5")?"Máy chủ Gemini đang lỗi.":"Chưa xác minh được lời giảng.")));
+      const fallback=a.audit.gate==="scope"?"Lời giảng vượt quá dữ kiện đã kiểm. Giữ hướng dẫn trên máy.":
+        errors[reason]??(reason.startsWith("http_5")?"Máy chủ Gemini đang lỗi.":"Chưa xác minh được lời giảng.");
+      say(a.lesson?"":"Đã chuyển về ngoại tuyến · "+fallback);
     }catch{if(!c.signal.aborted)say("Đã chuyển về ngoại tuyến · mất kết nối hoặc lượt đã hết hạn. Kiểm tra chi phí trước khi hỏi mới.")}
     finally{if(pending.current===c){pending.current=null;wait(false)}}
   }
@@ -109,6 +118,7 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
       const next=await call<Ticket>("/follow",{id,choice},c.signal,owner);
       if(c.signal.aborted||next.preview.revision!==p.revision)return;
       current.current=next.id;
+      if(chat)chat.current=next.id;
       preview(next);show(undefined);say("");
       requestAnimationFrame(()=>first.current?.focus());
     }catch{if(!c.signal.aborted)say("Hãy đo hoặc hỏi lại để làm mới bằng chứng.")}
@@ -130,6 +140,8 @@ export function Tutor({ticket}:{ticket?:Ticket|null}){
     {!result&&<>
       <strong tabIndex={-1} ref={first}>{p.follow==="easier"?"Giải thích dễ hơn · cùng dữ kiện":p.follow?"Thử cách khác trên máy":"Trả lời trên máy · mời Gemini giảng thêm"}</strong>
       {hint&&<p className="hint15">{hint}</p>}
+      {p.steps.filter(step=>step.startsWith("Tách riêng ")).map(step=>
+        <p className="hint15" key={step}>{step}</p>)}
       <p>{p.facts.join(" · ")}</p>
       <details><summary>Xem dữ liệu gửi Google</summary>
         <pre>{JSON.stringify(p,null,2)}</pre>

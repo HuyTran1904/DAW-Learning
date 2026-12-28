@@ -75,6 +75,11 @@ def instruction(p:Packet) -> str:
                "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
                "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
                "Bài thử chỉ nghe sự chồng lấn. Không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
+    elif p.basis in ("dynamics","unmapped"):
+        focus=("Chỉ luyện tương phản lực, đối chiếu cột lực trên bản sao và nghe lại cả nhịp. "
+               "Không đổi vị trí, độ dài, tốc độ hay phối khí. Dữ liệu nốt không cho biết âm thanh. "
+               +("Chưa xác nhận ánh xạ. Chỉ hỏi cách kiểm ánh xạ, không đặt tên nhạc cụ." if p.basis=="unmapped" else
+                 "Giữ nguyên snare. Giải thích cách tự kiểm theo kết quả đo, không tự chấm học viên."))
     elif p.intent=="MIDI":
         focus=("Hãy giúp học viên nghe vị trí đầu nốt theo tiếng đếm. "
                "Phân biệt ô đầu và ô sau nếu có hai thay đổi trái chiều. "
@@ -98,7 +103,9 @@ def instruction(p:Packet) -> str:
                "Không suy ra thay đổi nội dung hay khả năng nghe. "
                +("Mức rất thấp nên chưa thể xác nhận trùng." if p.basis=="uncertain" else
                  "Dạng sóng trùng trong sai số sau cân mức. Nghe giống nhau là hợp lệ."))
-    if p.follow=="easier":
+    if p.follow=="easier" and p.basis in ("gain","uncertain"):
+        focus+=" Cho thử lại cùng đoạn ngắn, cùng mức và cùng vị trí."
+    elif p.follow=="easier":
         focus+=" Lần này dùng ví dụ đời thường thật ngắn. Đếm nhịp hoặc ngân theo khi nghe, như đang chỉ cho người mới."
     if p.follow=="second":
         focus=("Chỉ tập trung vào kênh đang được nhắc ở focus. Cho nghe riêng và gõ tay theo tiếng đó "
@@ -150,23 +157,32 @@ def blocked_claim(text:str) -> str:
 _GAIN_TOPIC=re.compile(r"\b(?:muc|am luong|do to|tieng|nghe|thu tu|dao|doi cho|so sanh|"
                        r"so tung|nhan ra|cam (?:giac|nhan)|sai so|nhu nhau|giong nhau|"
                        r"phan biet|khac biet|moc|doan|phach|dem|nhip|che ten|che nhan)\b")
-_GAIN_OUTSIDE=re.compile(
-    r"\b(?:lop|be|phoi|sap xep|phoi khi|nhac cu|giong|vocal|hat|day hon|mong hon|mau|"
-    r"am sac|chat am|sang hon|toi hon|do sang|do am|am tram|tram|bong hon|dai tan|tan so|"
-    r"pho|nen|vang|reverb|layer|trong|bass|kick|snare|clap|synth|dan|giai dieu|hoa am|"
-    r"choi hon|sach hon|ro hon|hay|te hon|tot hon|ky nang|kha nang|trinh do|thoi quen|"
-    r"tai kem|kem hon|gioi hon|nhay hon|tien bo|thanh thao|khong du|thua|thieu|che lap|"
-    r"meo|vo tieng|chat luong|nhac tinh|dao pha|doi pha|doi toc do|thay doi noi dung)\b")
+# Closed Vietnamese vocabulary. Folding alone conflates e.g. giọng / giống
+# and trống / trong. Abstain on any unrecognized subject, even in a question.
+_LEVEL_WORDS=frozenset("""
+a b bạn em mình hãy thử có thể khi nếu sau trước rồi vì do nên thì còn nhưng dù để và hoặc hay
+đã đang vẫn chưa sẽ chỉ lại lần nữa cùng hai một mỗi cả ở trong vào đến từ giữa với qua theo
+bản đoạn ngắn này kia đó chỗ mốc đầu cuối thời điểm vị trí phạm vi câu nhạc phách nhịp đếm ngân
+nghe tai cảm nhận giác sự chú ý tập trung giúp tìm ra thấy dễ khó lệch làm bị thay đổi ảnh hưởng
+mức phát âm lượng độ to nhỏ lớn hơn ngang bằng cân đều chênh nhau giống trùng như tương tự
+dạng sóng sai số đo giới hạn quá thấp đủ tín hiệu rõ kết luận cho biết chắc dữ liệu
+phụ thuộc vào tùy lựa chọn khác biệt phân đảo thứ tự so sánh kiểm tra đối chiếu
+riêng từng che tên nhãn nhìn thầm đâu sao gì không nào thế còn có phải đúng phần lặp
+""".split())
 
 
 def supported_level(text:str,uncertain:bool) -> bool:
-    # Distinguish giống (alike) from giọng (voice), trong (in) from trống (drum).
-    raw=re.sub(r"\b(?:giống|trong|nên|hãy)\b",
-               lambda m:"tuong tu" if m[0]=="giống" else " ",text.lower())
-    words=fold(raw)
-    return bool((_GAIN_TOPIC.search(words) or "tuong tu" in words) and not _GAIN_OUTSIDE.search(words)
-                and not re.search(r"\b(?:ban|em) (?:da|se|khong the|khong biet|chua biet) (?:nghe|phan biet|nhan ra)",words)
-                and not (uncertain and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac)\b",words)))
+    tokens=re.findall(r"[^\W\d_]+",text.casefold())
+    if not set(tokens)<=_LEVEL_WORDS:
+        return False
+    words=fold(re.sub(r"\bgiống\b","tuong tu",text.lower()))
+    if re.search(r"\b(?:ban|em) (?:da|se|khong the|khong biet|chua biet) (?:nghe|phan biet|nhan ra)",words):
+        return False
+    if uncertain and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac|bang nhau)\b",words):
+        return False
+    if re.search(r"\b(?:them|mat) tieng|(?:ban|doan) (?:sau|truoc|a|b) (?:nghe )?(?:to|nho|lon) hon\b",words):
+        return False
+    return bool(_GAIN_TOPIC.search(words) or "tuong tu" in words)
 
 
 def validate(packet:Packet, data:dict) -> Lesson:
@@ -183,6 +199,11 @@ def validate(packet:Packet, data:dict) -> Lesson:
         if reason:=blocked_claim(text):
             raise ValueError("claim",index,reason)
     words=fold(" ".join(texts))
+    if packet.basis in ("dynamics","unmapped") and (
+            re.search(r"\b(?:dich|doi|doi cho|can|day|keo|sua|di chuyen) (?:rieng |lai )?(?:dau|duoi|vi tri|thoi diem|do dai|phach|luoi|nhip)\b",words)
+            or re.search(r"\b(?:am sac|am luong|do rong|luoi|am thanh (?:hay|tot|ro) hon)\b",words)
+            or packet.basis=="unmapped" and re.search(r"\b(?:kick|hat|snare|trong con|trong cai)\b",words)):
+        raise ValueError("scope")
     if (packet.intent!="sidechain" and re.search(r"\b(tin hieu (?:ben )?ngoai|dau vao ngoai|bo nen|may nen|kich nen)\b",words)
         or re.search(r"\b(?:to|nho|manh|nhe|lon|cao|thap) (?:hon|len|di|xuong)\b",words)
         and any(s.startswith("force ") for s in packet.steps)):

@@ -108,26 +108,78 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
                 method="MIDI · lưới 1/16 theo PPQ" if m else "WAV · biên độ tuyến tính và RMS toàn đoạn")
 
 
-def drum_check(a:dict,b:dict) -> dict:
-    """Only for the explicitly selected channel-10 exercise mapping."""
-    changes={36:[],42:[],38:[]}
-    fixed=True
+def drum_check(a:dict,b:dict,confirmed:bool=True) -> dict:
+    """Compare all aligned events. Only a confirmed mapping licenses role labels."""
+    changes:dict[int,list[int]]={36:[],42:[],38:[]}
+    position=length=others=True
     for left,right in zip(a["notes"],b["notes"],strict=True):
-        fixed &= all(left[k]==right[k] for k in ("channel","pitch","tick","ticks","sustain"))
+        position &= left["tick"]==right["tick"]
+        length &= left["ticks"]==right["ticks"] and left["sustain"]==right["sustain"]
         diff=right["velocity"]-left["velocity"]
         if left["channel"]==10 and left["pitch"] in changes:
             changes[left["pitch"]].append(diff)
         elif diff:
-            fixed=False
+            others=False
+    result=dict(confirmed=confirmed,position=position,length=length,others=others)
     if not all(changes.values()):
-        return dict(ok=False,why="Thiếu nốt 36, 42 hoặc 38 trên kênh 10. Kiểm ánh xạ hoặc dùng cách tự nghe.")
-    if not fixed or any(changes[38]):
-        return dict(ok=False,why="So lại snare, thời điểm, độ dài và các nốt ngoài bài. Giữ nguyên cả độ nhún có chủ ý.")
-    up,down=changes[36],changes[42]
+        return dict(**result,ok=False,why="Thiếu nốt 36, 42 hoặc 38 trên kênh 10. Kiểm ánh xạ hoặc tập bằng tay.")
+    up,down,snare=changes[36],changes[42],changes[38]
     def spread(values:list[int]) -> str:
         low,high=min(values),max(values)
         return f"{low:+d}" if low==high else f"{low:+d} đến {high:+d}"
-    stats=f"Chênh lực B trừ A · kick {spread(up)}, hi-hat {spread(down)}. Snare và vị trí không đổi."
-    ok=min(up)>=0 and max(up)>0 and max(down)<=0 and min(down)<0
-    return dict(ok=ok,why=stats+(" Nghe lại trong cả nhịp. MIDI chưa cho biết âm thanh." if ok else
-                " Chỉ tăng lực ít nhất một kick và giảm lực ít nhất một hi-hat, rồi xuất B lại."))
+    stats=", ".join(f"{name} {spread(values)}" for name,values in
+        zip(("kick","hi-hat","snare") if confirmed else ("36","42","38"),changes.values(),strict=True))
+    faults=[]
+    if any(snare):
+        faults.append("snare" if confirmed else "nốt 38")
+    if not position:
+        faults.append("vị trí đầu nốt")
+    if not length:
+        faults.append("độ dài hoặc thời gian ngân")
+    if not others:
+        faults.append("lực các nốt ngoài bài")
+    ok=not faults and min(up)>=0 and max(up)>0 and max(down)<=0 and min(down)<0
+    why="Chênh lực B trừ A · "+stats+". "
+    if faults:
+        why+="So lại "+", ".join(faults)+" với A."
+    else:
+        why+=("Snare" if confirmed else "Nốt 38")+" và vị trí không đổi. Độ dài và các nốt khác được giữ."
+    return dict(**result,ok=ok,why=why,snare_changed=any(snare))
+
+
+def dynamics_card(data:dict,confirmed:bool) -> dict:
+    m=data["midi"]
+    required={36,42,38}
+    selected=[i for i,n in enumerate(m["notes"]) if n["channel"]==10 and n["pitch"] in required]
+    if confirmed and {m["notes"][i]["pitch"] for i in selected}!=required:
+        raise ValueError("Cần đủ nốt 36, 42 và 38 ở kênh 10. Kiểm ánh xạ hoặc tập bằng tay.")
+    note=next((i for i in selected if m["notes"][i]["pitch"]==38),0)
+    if "midi_b" in data:
+        for i,(left,right) in enumerate(zip(m["notes"],data["midi_b"]["notes"],strict=True)):
+            if (left["tick"]!=right["tick"] or left["ticks"]!=right["ticks"] or left["sustain"]!=right["sustain"]
+                    or (left["velocity"]!=right["velocity"] and not (left["channel"]==10 and left["pitch"] in (36,42)))):
+                note=i
+                break
+    limit="Giữ snare, vị trí, độ dài và các nốt khác. MIDI chưa cho biết âm thanh hay độ rõ của từng tiếng."
+    action="Trên bản sao, chỉ đổi Velocity. Tăng lực kick và giảm lực hi-hat, giữ nguyên snare và độ nhún."
+    measured="Kênh 10 · "+", ".join(f'{len([i for i in selected if m["notes"][i]["pitch"]==k])} nốt {k}' for k in sorted(required))+"."
+    if "drums" in data:
+        outcome=data["drums"]
+        measured=outcome["why"]
+        if not confirmed:
+            limit="Chưa xác nhận ánh xạ nhạc cụ. Chỉ so số nốt kênh 10, chưa đánh giá âm thanh."
+            action="Kiểm lại ánh xạ trước khi gọi tên kick, hi-hat hoặc snare. Chọn bài lực đánh hoặc tự tập bằng tay."
+        elif outcome["ok"]:
+            action="Giữ bản B. So hai bản trong cả nhịp rồi giải thích điểm nhấn trước khi thử C."
+        else:
+            restore=[]
+            if outcome["snare_changed"]:
+                restore.append("lực snare")
+            for key,label in (("position","vị trí"),("length","độ dài"),("others","các nốt khác")):
+                if not outcome[key]:
+                    restore.append(label)
+            action=("Khôi phục "+", ".join(restore)+" theo A. " if restore else "")
+            action+="Chỉ tăng lực kick, giảm lực hi-hat rồi xuất lại B."
+    return dict(note=note,at=m["notes"][note]["seconds"],method="MIDI · lực nốt kênh 10",measured=measured,
+                limit=limit,hypothesis="Nhạc cụ có thể phản ứng khác nhau với cùng mức lực.",
+                action=action,check="Nghe cùng ô trong FL Studio và so từng cột Velocity ở cùng vị trí.")

@@ -38,9 +38,17 @@ def ask(c: TestClient, text: str, old: dict | None = None) -> dict:
     return r.json()
 
 
-def run() -> None:
+def complete(rows:list[tuple[str,int,bool]]) -> bool:
+    """Every frozen case must occur once and pass, even when collection is partial."""
+    expected={("M",i) for i in range(8)}|{("D",i) for i in range(4)}
+    return (len(rows)==len(expected) and {(group,index) for group,index,_ in rows}==expected
+            and all(ok is True for _,_,ok in rows))
+
+
+def run() -> int:
     if os.getenv("GEMINI_API_KEY") or os.getenv("DAW_DISABLE_LOCAL_MODEL") != "1":
         raise ValueError("offline only")
+    rows=[]
     kb.build(kb.DEFAULT)
     with TestClient(create_app(Path(os.environ["DAW_RUN"])/"transfer.db"),
                     base_url="http://127.0.0.1", headers={"x-classroom": "1"}) as c:
@@ -50,12 +58,17 @@ def run() -> None:
             moves = p["preview"]["steps"] if p else []
             ok = (moves == ["force "+x+"1 selection" for x in expected] if expected
                   else not p and "?" in fold(r["next_action"]))
+            rows.append(("M",i,ok))
             print("M", i, ok, moves, r["next_action"][:120])
         first = ask(c, "Viết vòng hợp âm R&B 4 ô La thứ 82 BPM")
         for i, (text, expected_bpm) in enumerate(DRAFT):
             d = ask(c, text, first)["conversation"]["composition"]
-            print("D", i, d["key"] == "A" and d["tempo"] == expected_bpm, d["tempo"])
+            ok=d["key"]=="A" and d["tempo"]==expected_bpm
+            rows.append(("D",i,ok))
+            print("D",i,ok,d["tempo"])
+    prompts=[fold(text) for text,_ in (*MOVES,*DRAFT)]
+    return int(not complete(rows) or len(set(prompts))!=len(prompts))
 
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(run())

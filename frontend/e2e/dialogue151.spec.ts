@@ -62,3 +62,49 @@ for(const [width,height] of [[1366,768],[1536,864],[1920,1080]])for(const zoom o
     await expect(page.locator(".tutor15")).toHaveCount(0);
   });
 }
+
+for(const method of ["typed","button first","typed first"]){
+  test("PC three connected drum turns "+method+" @pc",async({page,server},info)=>{
+    await page.goto(server.url+"/studio/analyze");
+    await page.getByRole("button",{name:"Gemini · gia sư",exact:true}).press("Enter");
+    await page.getByRole("button",{name:"Hỏi kiến thức",exact:true}).press("Enter");
+    const input=page.getByLabel("Câu hỏi cho Coach");
+    const box=page.locator(".tutor15").last();
+    const sent:string[]=[];
+    page.on("request",r=>{if(r.url().endsWith("/teacher15/send"))sent.push(r.postDataJSON().id)});
+    let revision="";
+    for(const [i,line] of ["Cho kick mạnh hơn và hi-hat nhẹ hơn, giữ snare, giữ nguyên nhịp.",
+      "Cái sau em vẫn chưa nghe ra","Em đã solo rồi, nghe chung vẫn bị chìm"].entries()){
+      if(i===1&&method==="button first"||i===2&&method==="typed first"){
+        await box.getByRole("button",{name:i===1?/Cái sau/:/đã solo/}).press("Enter");
+        await expect(box.locator(".lesson15")).toHaveCount(0);
+      }else{
+        await input.fill(line);
+        const response=page.waitForResponse(r=>r.url().includes("/mix-coach?"));
+        await input.press("Enter");
+        const data=await (await response).json();
+        expect(data.teacher15).toBeTruthy();
+        if(i===2)expect(data.next_action.toLowerCase()).not.toContain("solo");
+      }
+      const preview=box.locator("pre");
+      if(!await preview.isVisible())await box.locator("summary").press("Enter");
+      const p=JSON.parse(await preview.innerText());
+      if(!i)revision=p.revision;
+      expect(p.revision).toBe(revision);
+      expect(p.taught).toHaveLength(i);
+      expect(p.constraints).toEqual(expect.arrayContaining(["keep force snare","keep tempo loop"]));
+      if(i)expect(p.focus).toBe("hi-hat");
+      if(i===2){
+        expect(p.tried).toEqual(["solo hi-hat"]);
+        expect(p.reported).toEqual(["unclear","masked in mix"]);
+        await expect(box.locator(".hint15")).toContainText("giữ cả nhịp");
+        await box.screenshot({path:info.outputPath("last.png")});
+      }
+      expect(sent).toHaveLength(i);
+      await box.getByRole("button",{name:i?/Xác nhận gửi Gemini/:/Duyệt dùng hằng ngày/}).press("Enter");
+      await expect(box.locator(".lesson15")).toContainText("Mô phỏng");
+      await expect(box.locator(".lesson15")).toHaveAttribute("data-request",sent[i]);
+    }
+    expect(new Set(sent).size).toBe(3);
+  });
+}
