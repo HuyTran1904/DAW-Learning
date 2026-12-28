@@ -68,3 +68,8 @@ RunId 160e2c29-e847-4fab-83f3-bd7623d92093 exit 1. 974/979 trong 6800 giây, 5 t
 ## 28/12/2026 · 15.0 sau d6dc7c4
 
 Đợt hai dùng 5 lượt. G3, G4 được áp dụng. G1, G2, G5 bị loại. G6 bị chặn. Chi lũy kế dự tính 0,00525275 USD, đã thu hồi quyền. Không suy đoán nội dung bị loại. Đã tái hiện 6 lỗi với câu tự kiểm độc lập ở meaning-red. Sửa bộ kiểm danh từ tiếng Việt có dấu và câu tự suy diễn kết quả. meaning15 56/56, meaninglock 221/221 gồm 165, dry-1798450165377239700 mô phỏng 6/6. Chủ máy duyệt một đợt cuối tối đa 6 lượt trong 24 giờ, trần cả ba đợt 0,10 USD, chỉ gửi dữ kiện thử. Hợp đồng 15.0-text-3, hash a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c. Đang kiểm lại eval14, kit15g, tiếp ma trận thật và toàn bộ kiểm thử.
+
+
+## 28/12/2026 · 15.0 nghiệm thu Gemini thật ở 4aed897
+
+Mã 15.0-text-3, đủ sáu lượt thật qua HTTP, hợp đồng và DOM. Đối chiếu cùng revision G5/G6 và hai cách giảng khác nhau. Đã xem cả 6 ảnh. Có giả thuyết yếu trong G6, xem LIVE-GEMINI, chưa chấm độc lập. Sáu lượt cuối 0,00321425 USD ước tính. Tổng ba đợt 0,008467 USD, không giữ chỗ, cả hai quyền tắt, không được gửi thêm. meaninglock 300/300 từng cờ. Kit15g cài sạch, test 1699/1699 trong 296,69 giây, exit 0. tools.kit14 bốn lần trên HTTP, tools.upgrade15 hai lần qua launcher và sổ thử khứ hồi tốt. Kiểm tổng đang chạy RunId 8a56e9b4-d7f2-47e7-9f41-a7b55a062695. Không gửi lại G1–G6.

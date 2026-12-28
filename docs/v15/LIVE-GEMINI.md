@@ -61,3 +61,24 @@ Chủ máy duyệt tối đa 6 lượt cho bản sửa, 24 giờ, trần chung 0
 |G6|—|—|—|—|BLOCKED sau G5.|
 
 Tổng đợt 0,00255725 USD. Cộng cả hai 0,00525275 USD. Đã thu hồi quyền, không bật sử dụng hằng ngày. Xem live-1798449967681636100, live-1798449999060388800, live-1798450012804467700. Hai chuỗi mất dấu không đủ xác định từ gốc. Kiểm bằng câu độc lập tái hiện được từ đồng hình khi bỏ dấu. Không lưu lời giảng bị loại. Bản 15.0-text-3 phân biệt một số danh từ có dấu, kiểm lệnh sau đoạn miêu tả và chặn việc đoán người học đã nghe ra. Chỉ lưu mã lỗi theo loại, chỉ số trường và biên nhận đã lọc. Không áp dụng biên nhận đợt hai cho đợt ba.
+
+## Đợt cuối · 4aed897
+
+Chủ máy cho phép đợt cuối tối đa 6 lượt, 24 giờ, cùng trần 0,10 USD cho cả ba đợt. Phiên bản 15.0-text-3. Đã xác minh 6 ID ứng dụng, 6 ID nhà cung cấp khác nhau, sáu trường của mỗi phản hồi khớp DOM và chi phí SQLite, model yêu cầu và model trả về cùng là gemini-3.1-flash-lite, HTTP 200, không fallback. Không có trường token suy luận riêng. Dùng tổng usage trả về. Sổ xác nhận không còn chi phí dự phòng. Đã thu hồi quyền sau G6. Cả hai quyền đều tắt khi hoàn tất.
+
+|Ca|Token vào / ra|ms|USD ước tính|Lượt còn lại|Đã quan sát trong Edge|
+|---|---:|---:|---:|---:|---|
+|G1|490 / 227|1937|0,00046300|5|Câu mới về Ctrl+A. Nguồn fl-edit, hướng dẫn tự kiểm màu và vùng chọn. Ví dụ khá chung.|
+|G2|484 / 236|2531|0,00047500|4|Nguồn fl-velocity. Kênh kick lên, hi-hat xuống và giữ tempo do máy chỉ. Lời giảng nêu nghe riêng rồi nghe chung.|
+|G3|518 / 229|2281|0,00047300|3|Hỏi đang có bộ nén nào nhận tín hiệu ngoài. Không yêu cầu mở Limiter.|
+|G4|610 / 276|2172|0,00056650|2|MIDI hai vị trí 24 → 8 và 6 → 18 tick ở thẻ cục bộ. Model đề nghị gõ theo nhịp và lưu ý độ nhún.|
+|G5|619 / 308|2969|0,00061675|1|A/B WAV ở cùng mốc sau cân mức, nghe đổi thứ tự. Không kết luận bản to hơn hay hơn.|
+|G6|650 / 305|2484|0,00062000|0|Cùng phép đo, giải thích khác, gõ nhịp rồi nghe lại. Giới hạn sư phạm ở dưới.|
+
+Nguồn thử là dữ liệu tổng hợp trên máy. Mỗi ca mở một phiên Edge riêng. G6 tái lập đúng cặp thử và tùy chọn của G5, nhấn yêu cầu dễ hơn bằng giao diện. Kiểm cùng revision và hash giải thích khác nhau. Không suy ra model nhớ lịch sử hội thoại. G1 qua giao diện hỏi thường ngày với quyền của chiến dịch. Không cấp quyền gửi từ sổ sử dụng hằng ngày.
+
+Đợt cuối 3371 token vào, 1581 token ra, tổng 0,00321425 USD theo giá chuẩn. Cả ba đợt gửi 16 lượt, 6 lần bị loại về ngoại tuyến ở hai đợt đầu, 10 lần áp dụng. Tổng 0,008467 USD ước tính, không phải hóa đơn. Không mở thêm quyền. Xem receipts.json chỉ có hash ID và trường kiểm chứng, build.json cho SHA, KB và tài sản. Biên nhận riêng và ảnh nằm tại live-1798450230602788300 và live-1798450245179510000. Không đưa vào gói.
+
+### Giới hạn khi học
+
+G6 đưa ra giả thuyết về cách xếp lớp dù bản thử chỉ khác gain. Không có dữ kiện xác nhận thay đổi phối khí. G5 dùng cách nói tuyệt đối về thói quen nghe, không dùng làm đánh giá năng lực học viên. Khi thẻ đo cho biết hai dạng sóng trùng trong sai số, hãy cân mức, đổi thứ tự A/B ngay cùng mốc và chấp nhận có thể không nghe ra khác biệt. Để kiểm việc đổi lớp nhạc, tạo bản mới chỉ tắt một lớp trong FL rồi xuất cùng khoảng, cân mức và so lại. Kết quả live xác nhận đường gửi và hiển thị. Chất lượng giảng dạy độc lập vẫn cần chấm.

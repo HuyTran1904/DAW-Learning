@@ -1,0 +1,213 @@
+[
+  {
+    "case": "G1",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450234,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 490,
+      "candidatesTokenCount": 227,
+      "totalTokenCount": 717
+    },
+    "ms": 1937,
+    "nano_usd": 463000,
+    "provider_hash": "1304f65cce3b482ca21754471d7ad1ac6b2a0ec61b4e0c8c466ba988b7cdc0c6",
+    "request_hash": "fe66f0765f3695d3a93957fb6de3f1e7412533877f8e2a1cfd56e78ceaf23be9",
+    "revision_hash": "27b9b816053989e45129ec4f59125e9c4f79287a621765fab44ddbb91913023d",
+    "response_hash": "35fd043c825a0af4b92569bea299a9054f7953c7abfa622c37490ef48596cada",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "S0"
+    ],
+    "sources": [
+      "fl-edit"
+    ],
+    "follow": "",
+    "explanation_hash": "049cfaee327a8f9a18ebd551dec72ea130e05a124a54dc3917fe9cbc5af42cec"
+  },
+  {
+    "case": "G2",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450248,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 484,
+      "candidatesTokenCount": 236,
+      "totalTokenCount": 720
+    },
+    "ms": 2531,
+    "nano_usd": 475000,
+    "provider_hash": "6d8db11b2293916182e44d34b4a69ac3087247aa47382803440232d52e121649",
+    "request_hash": "09429a6e217a946d32cb4cbd59b4dd4015f8ad405b97777a0d5dbc25c9f611fc",
+    "revision_hash": "a1cf30cf7c05cfb9a496acf7046cfea86cc8e17e87dbc3db951a5b1c1b74414d",
+    "response_hash": "fd1c0577b635be7a6b566d014ddd202ff235b1271c221e6d3156d5c9ac2b1108",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "S0"
+    ],
+    "sources": [
+      "fl-velocity"
+    ],
+    "follow": "",
+    "explanation_hash": "5652c20cadc1fb752802ca4a5ff7e3707967f01ad107c65bbd4f9bfeb08cbd52"
+  },
+  {
+    "case": "G3",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450252,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 518,
+      "candidatesTokenCount": 229,
+      "totalTokenCount": 747
+    },
+    "ms": 2281,
+    "nano_usd": 473000,
+    "provider_hash": "021ae9cee358686d7000f066f2509c9130b6d308a799574b6524e1a3bb29f8c9",
+    "request_hash": "e86958756d4dd5fb5fed19fe665730568af65dce201864b805c682338dd04f97",
+    "revision_hash": "efe661521c3d8c1efcd1fc9984828c6799f2b4cc29a59c327dd4df0e1b4df328",
+    "response_hash": "7e5cff59ab99ec2cfab95caf54680a09305e63e7390d3fcea2976bc20c001db9",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "S0"
+    ],
+    "sources": [],
+    "follow": "",
+    "explanation_hash": "a91968d1fc8a5d90c4d43199310af66268991235a4e0e9f204995750335b7a62"
+  },
+  {
+    "case": "G4",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450256,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 610,
+      "candidatesTokenCount": 276,
+      "totalTokenCount": 886
+    },
+    "ms": 2172,
+    "nano_usd": 566500,
+    "provider_hash": "fb60a2ca4dbb7a9bbd002cbc8f0bbae46a5270f15bfe005b0aa5bde28d2a24c2",
+    "request_hash": "274e70254e7a81f179197d8246cfd7e74c850d6d2ea25c3dea7bfdb5c1df0dac",
+    "revision_hash": "9b4db934a28bbe025e6b4ff3322e49153ca1389704230c236d7e6a5f55b24e6c",
+    "response_hash": "db5b081d8d8ad36576612acb60a686bed95ce07af1f4c943c2fb489c655b0063",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "M0",
+      "M1"
+    ],
+    "sources": [],
+    "follow": "",
+    "explanation_hash": "84344dd0809ec205f362411296eb008565b72ab07e850f8527e52b8512f529a1"
+  },
+  {
+    "case": "G5",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450260,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 619,
+      "candidatesTokenCount": 308,
+      "totalTokenCount": 927
+    },
+    "ms": 2969,
+    "nano_usd": 616750,
+    "provider_hash": "18e719777f563327357164ceaefc010e3b8ecf3b17bb0e5b1a036df67ff4c67d",
+    "request_hash": "4ea7a0b82b349acba9434dcfce5eea87799ab2161419483a0cd391cee271c1b6",
+    "revision_hash": "ccb55d18300161a09f527a506c5f4e7d5fc57cefbfa5e97a6a8226cf554b47b9",
+    "response_hash": "c79f3bb655db968b1278a29ec963585971ca4a54f88e4e577131844ecb4ce1bc",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "M0",
+      "M1"
+    ],
+    "sources": [],
+    "follow": "",
+    "explanation_hash": "6913aa142c74878397272f0773af68f6b5b84a34dfedc7e1a37dfb6611d8a2f5"
+  },
+  {
+    "case": "G6",
+    "version": "15.0-text-3",
+    "build": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+    "timestamp": 1798450265,
+    "model": "gemini-3.1-flash-lite",
+    "http": 200,
+    "usage": {
+      "promptTokenCount": 650,
+      "candidatesTokenCount": 305,
+      "totalTokenCount": 955
+    },
+    "ms": 2484,
+    "nano_usd": 620000,
+    "provider_hash": "62bfb1550897d9465dd8e5aa904c9466a5e304a8c88c3eea4e8de493d821d742",
+    "request_hash": "596198b11368c0054e023c86e76710f885008fd3e6cf4c668a6b6dd63790f158",
+    "revision_hash": "ccb55d18300161a09f527a506c5f4e7d5fc57cefbfa5e97a6a8226cf554b47b9",
+    "response_hash": "9fdbaedc5a6a52def3e15a92a648c9b6061070cee16590fda626f3cff53cde88",
+    "applied": [
+      "explanation",
+      "hypothesis",
+      "exercise",
+      "self_check",
+      "follow_up",
+      "uncertainty"
+    ],
+    "dom": true,
+    "evidence": [
+      "M0",
+      "M1"
+    ],
+    "sources": [],
+    "follow": "easier",
+    "explanation_hash": "6a29ad4fc2bbba9df7e5aa5e37aff8282f1a5a55095b1fe4ec59f94a24565f4e"
+  }
+]
