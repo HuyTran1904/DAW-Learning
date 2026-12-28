@@ -17,6 +17,8 @@ def compare_midi(left:dict,right:dict) -> list[dict]:
         if x["offset"]!=y["offset"]:
             change=abs(y["offset"])-abs(x["offset"])
             label="gần lưới hơn" if change<0 else "xa lưới hơn" if change>0 else "đổi phía"
+            if x["offset"]*y["offset"]<0 and change:
+                label+=", đổi phía"
             rows.append(dict(n=i,change=change,at=x["seconds"],text=(
                 f'Ô {x["bar"]}, phách {x["beat"]}, nốt {x["pitch"]} · {x["offset"]:g} → {y["offset"]:g} tick, {label}')))
     return rows
@@ -34,12 +36,18 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
     if m:
         a=max(m["notes"],key=lambda v:abs(v["offset"]))
         at=a["seconds"]
+        note=m["notes"].index(a)
         measured=f'Ô {a["bar"]}, phách {a["beat"]} · đầu nốt lệch {a["offset"]:g} tick so với lưới 1/16.'
         if changes:
-            chosen=[next((r for r in changes if op(r["change"])),None)
-                    for op in (lambda d:d<0,lambda d:d>0,lambda d:d==0)]
-            measured=". ".join(x["text"] for x in chosen if x)
-            at=max(changes,key=lambda r:r["change"])["at"]
+            # Stable ties select the earliest note. Time is always in reference A.
+            primary=max(changes,key=lambda r:abs(r["change"]))
+            at,note=primary["at"],primary["n"]
+            measured=f'Mốc chính A {at:.4f} s · '+primary["text"]
+            for sign in (-1,1,0):
+                candidates=[r for r in changes if (r["change"]>0)-(r["change"]<0)==sign]
+                if candidates and primary not in candidates:
+                    row=max(candidates,key=lambda r:abs(r["change"]))
+                    measured+=f'. Đối chiếu A {row["at"]:.4f} s · '+row["text"]
         elif data.get("midi_b"):
             measured+=" A và B không đổi độ lệch đầu nốt."
         if m["hook"]:
@@ -83,6 +91,18 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
         action+=" Nghe hi-hat với click. Khi đã xác định kênh, thử rút đuôi 808 trước một cú kick."
     elif goal=="hook" or (goal=="auto" and pop):
         action+=" Đánh dấu chỗ vào hook trước. Tắt một lớp cuối verse rồi so độ tương phản khi đã cân mức."
-    return dict(at=at,measured=measured,limit=limit,hypothesis=why,action=action,
+    if pair and (pair["same_shape"] or pair["uncertain"]):
+        action="Bật cân RMS, nghe cùng mốc rồi đảo thứ tự A và B."
+        if goal=="timing":
+            action+=" Đếm cùng click để giữ mốc."
+        if pair["same_shape"]:
+            why="Có thể mức phát làm lệch lựa chọn. Nghe giống nhau sau cân mức là một kết quả hợp lệ."
+            check="Che tên hai bản rồi thử lại. Nếu vẫn khác, kiểm tra mốc xuất và mức phát trước khi kết luận."
+        else:
+            why="Chênh lệch nhỏ có thể nằm trong nhiễu lượng tử. Chưa xác nhận được hai dạng sóng trùng nhau."
+            check="Xuất lại cả hai bản ở mức đủ rõ, tránh chạm trần và đo cùng đoạn."
+        return dict(at=at,measured=measured,limit=limit,hypothesis=why,action=action,check=check,
+                    method="WAV · RMS toàn đoạn và sai số lượng tử")
+    return dict(at=at,note=note if m else None,measured=measured,limit=limit,hypothesis=why,action=action,
                 check="Đảo thứ tự nghe và thử trên ô khác. Nếu mất nhịp nhún hoặc câu chính kém rõ, quay về bản gốc.",
                 method="MIDI · lưới 1/16 theo PPQ" if m else "WAV · biên độ tuyến tính và RMS toàn đoạn")

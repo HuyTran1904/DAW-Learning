@@ -388,6 +388,12 @@ def topics(question: str, daw: str = "") -> tuple[str,...]:
         if has(r"gain|bien do|gain staging|muc dau vao|tieng tach|tang muc|nhay muc|muc tin hieu") and not has("reduction"):
             found.append("gain")
     unique=list(dict.fromkeys(found))
+    # A proximity qualifier narrows quantization to the sensitivity zone.
+    # Preserve explicit comparisons with the independent Start time control.
+    if "zone" in unique and "quant" in unique and re.search(
+            r"\b(?:not|note) (?:o )?(?:quanh|gan|sat|xa) (?:vach )?luoi\b",text) and not re.search(
+            r"\b(?:start time|luong dich|do dich|muc dich|do manh|luc can|muc can)\b",text):
+        unique.remove("quant")
     if "grid" in unique and "zone" in unique and re.search(
             r"\b(?:not|note) (?:o )?(?:gan|sat|xa) (?:vach )?luoi\b",text) and not re.search(
             r"\b(?:xem|kiem|doi chieu|vi tri|piano roll)\b",text):

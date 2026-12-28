@@ -58,9 +58,9 @@ async def inspect_local(request: Request, size: int, ext: Literal["wav","mid","m
             from time import monotonic
             from hashlib import sha256
             right=result.get("revision_b") or (result.get("pair") or {}).get("revision","")
-            rev=sha256((result["source"]+right+style+role+goal).encode()).hexdigest()[:20]
+            rev=sha256((result["source"]+right+style+role+goal+str((channel,pitch,bass,hook))).encode()).hexdigest()[:20]
             basis=("midi" if "midi" in result else "single" if not result.get("pair") else
-                   "gain" if result["pair"].get("same_shape") else "pair")
+                   "gain" if result["pair"].get("same_shape") else "uncertain" if result["pair"].get("uncertain") else "pair")
             packet=teacher.Packet("MIDI" if "midi" in result else "WAV",("M0","M1"),(card["action"],),
                     (card["measured"],card["method"]),"new",style,goal,rev,(role,card["limit"]),basis=basis)
             result["teacher15"]=register(request,Pending(packet,"",(),monotonic()+600))

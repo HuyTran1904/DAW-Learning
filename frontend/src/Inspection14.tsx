@@ -11,12 +11,12 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
 type Result={teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
-  card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
+  card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number;note?:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const styles=["R&B","Pop R&B","Neo-Soul","Trap","Trap Soul","Pop","V-Pop","Ballad","Mix"];
 const num=(v:number)=>v.toFixed(4);
-function Notes({m}:{m:Map14}){
-  const n=m.notes.find(x=>x.offset!==0)??m.notes[0];
+function Notes({m,note}:{m:Map14;note?:number}){
+  const n=m.notes[note??0];
   return <>
     <strong>{m.notes.length} nốt · {m.ppq} tick mỗi nốt đen</strong>
     <p>Ô {n.bar}, phách {n.beat} ({num(n.seconds)} s) · nốt {n.pitch} cách lưới 1/16 {n.offset} tick.
@@ -124,7 +124,7 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
       <p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
       <small>{result.card.check}</small>
     </div>}
-    {result&&(result.midi?<Notes m={result.midi}/>:<Signals r={result} stop={stop} say={say}/>)}
+    {result&&(result.midi?<Notes m={result.midi} note={result.card?.note}/>:<Signals r={result} stop={stop} say={say}/>)}
     {teacher&&result&&<Tutor key={result.teacher15?.id??"none"} ticket={result.teacher15}/>}
 
     {result&&!round&&<>

@@ -1969,3 +1969,8 @@ Dùng chung mệnh đề cho chỉ dẫn và phiếu, tách hủy toàn cục, g
 ## 28/12/2026 · 15.0.1 · Mốc 2
 
 Hợp đồng 15.0.1-text-1, phiên RAM 64 × 600 s, hai lượt hỏi tiếp, tách tab và tệp, so JSON đã gửi với preview. `python -m api.contracts`, `npm.cmd --prefix frontend run build` 10,56 s. `pytest tests/test_{teacher15,packets15,receipts15}.py` 56/56 (8,73 s), `pytest tests/test_dialogue151.py` 2/2 (3,68 s). `test:unit` 258/258 (10,01 s). Edge `dialogue151 intent151 journeys15` 19/19 (75,69 s) ở ba kích thước 100/125%, có 3 lượt cùng A/B. Xem ảnh nút xác nhận còn rõ khi phóng. Mô phỏng trong app thử cách ly. LIVE BLOCKED. Tiếp theo kiểm căn cứ WAV/MIDI và nguồn Quantizer.
+
+
+## 28/12/2026 · 15.0.1 · Mốc 3
+
+`pytest tests/test_review150.py -k "wav_gain_only or midi_focus"` lần đầu 1/2 do lẫn hãy/hay, sau sửa 2/2 (3,35 s), toàn phụ lục 38/38 (4,47 s). `pytest tests/test_{gain15,focus15,teacher15,evidence151}` 160/160 (6,71 s). Build 10,62 s, Edge `inspect14 dialogue151` 9/9 (40,96 s), `evidence151` 1/1 (6,17 s) và ảnh ô 3 khớp mốc A, chưa nghe bằng tai. `python -m tools.eval15` 35,37 s phát hiện 10 có ưu tiên nhầm Start time. Sửa graph, 42/42 kiểm bằng chứng, chạy lại 34,09 s, từng ID khớp lịch sử 239/240 cả bốn mode. Chấm riêng `source151` 240/240 cả bốn, giữ đề cũ. [Image-Line](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm) phân biệt Sensitivity và Start time. Tiếp theo ba vòng tự luyện và phiếu mù.

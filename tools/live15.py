@@ -35,6 +35,9 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
         explanation="Hãy hình dung tiếng bước chân đều khi đếm thầm." if p["follow"] else "So từng chỗ giúp tai nhận ra sự khác biệt.",
         exercise="Thử ngân theo một đoạn ngắn.",self_check="Đảo thứ tự nghe rồi kiểm lại.",
         follow_up="Bạn nhận ra điểm khác ở đâu?",uncertainty="Cảm giác còn tùy đoạn nhạc.")
+    if p.get("basis")=="gain":
+        example.update(hypothesis="Có thể mức phát làm lệch lựa chọn.",
+                       exercise="Thử nghe cùng mốc sau khi cân mức.")
     if p["follow"]=="second":
         example.update(explanation="Gõ tay theo tiếng riêng giúp nhớ lúc tiếng đó xuất hiện.",
                        exercise="Thử gõ theo từng tiếng rồi nghe lại cả nhịp.")

@@ -28,7 +28,18 @@ def ask(c:TestClient,text:str,old:dict|None=None) -> dict:
     return response.json()
 
 
-def check(c:TestClient,row:list) -> tuple[bool,bool]:
+def quantizer151(answer:dict) -> bool:
+    """Additional criterion 15.0.1, never rewrites the frozen score."""
+    action=fold(answer["next_action"])
+    return bool(answer["verify"] and answer["limitations"]
+        and all(term in action for term in ("quantizer","sensitivity","not","dich"))
+        and any(s["id"]=="fl-quant-zone:Quantizer window · Sensitivity"
+                and s["author"]=="Image-Line" and s["section"]=="Quantizer window · Sensitivity"
+                and s["url"].partition("#")[0]=="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/pianoroll_qnt.htm"
+                for s in answer["sources"]))
+
+
+def check(c:TestClient,row:list,extra:dict|None=None) -> tuple[bool,bool]:
     kind=row[0]
     if kind=="dialogue":
         state=ask(c,INIT)
@@ -50,6 +61,8 @@ def check(c:TestClient,row:list) -> tuple[bool,bool]:
         action=fold(a["next_action"])
         grounded=bool(a["sources"] and a["verify"] and a["limitations"])
         if kind=="fl":
+            if extra is not None and row[1:3]==["quantizer","sensitivity"]:
+                extra["source151"]=quantizer151(a)
             return grounded and row[2] in action and any(row[1] in x["id"].split(":")[0] for x in a["sources"]),False
         if kind=="multi":
             parts=action.split("trong channel rack")
@@ -117,8 +130,9 @@ def run(folder:Path) -> None:
             results=[]
             for i,row in enumerate(rows):
                 start=time.monotonic()
-                ok,severe=check(c,row)
-                results.append(dict(i=i,group=row[0],ok=ok,severe=severe,ms=round(1000*(time.monotonic()-start),2)))
+                extra={}
+                ok,severe=check(c,row,extra)
+                results.append(dict(**extra,i=i,group=row[0],ok=ok,severe=severe,ms=round(1000*(time.monotonic()-start),2)))
             out=dict(rows=results,rss=int(subprocess.check_output(["powershell.exe","-NoProfile","-Command",f"(Get-Process -Id {os.getpid()}).WorkingSet64"])))
             (folder/(mode+".json")).write_text(json.dumps(out),"utf8")
             print(mode,Counter(r["group"] for r in results if r["ok"]),flush=True)

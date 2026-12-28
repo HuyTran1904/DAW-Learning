@@ -93,6 +93,11 @@ def instruction(p:Packet) -> str:
                "Không nói hướng thay đổi hoặc hỏi về công cụ.")
     else:
         focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
+    if p.basis in ("gain","uncertain"):
+        focus=("Chỉ nói về mức phát, cùng mốc, thứ tự nghe, sai số và giới hạn so sánh. "
+               "Không suy ra thay đổi nội dung hay khả năng nghe. "
+               +("Mức rất thấp nên chưa thể xác nhận trùng." if p.basis=="uncertain" else
+                 "Dạng sóng trùng trong sai số sau cân mức. Nghe giống nhau là hợp lệ."))
     if p.follow=="easier":
         focus+=" Lần này dùng ví dụ đời thường thật ngắn. Đếm nhịp hoặc ngân theo khi nghe, như đang chỉ cho người mới."
     if p.follow=="second":
@@ -140,6 +145,30 @@ def blocked_claim(text:str) -> str:
     return ""
 
 
+# For gain-only pairs unknown topics fall back to the measured local card.
+# Require an affirmative link to the listening task in every free text field.
+_GAIN_TOPIC=re.compile(r"\b(?:muc|am luong|do to|tieng|nghe|thu tu|dao|doi cho|so sanh|"
+                       r"so tung|nhan ra|cam (?:giac|nhan)|sai so|nhu nhau|giong nhau|"
+                       r"phan biet|khac biet|moc|doan|phach|dem|nhip|che ten|che nhan)\b")
+_GAIN_OUTSIDE=re.compile(
+    r"\b(?:lop|be|phoi|sap xep|phoi khi|nhac cu|giong|vocal|hat|day hon|mong hon|mau|"
+    r"am sac|chat am|sang hon|toi hon|do sang|do am|am tram|tram|bong hon|dai tan|tan so|"
+    r"pho|nen|vang|reverb|layer|trong|bass|kick|snare|clap|synth|dan|giai dieu|hoa am|"
+    r"choi hon|sach hon|ro hon|hay|te hon|tot hon|ky nang|kha nang|trinh do|thoi quen|"
+    r"tai kem|kem hon|gioi hon|nhay hon|tien bo|thanh thao|khong du|thua|thieu|che lap|"
+    r"meo|vo tieng|chat luong|nhac tinh|dao pha|doi pha|doi toc do|thay doi noi dung)\b")
+
+
+def supported_level(text:str,uncertain:bool) -> bool:
+    # Distinguish giống (alike) from giọng (voice), trong (in) from trống (drum).
+    raw=re.sub(r"\b(?:giống|trong|nên|hãy)\b",
+               lambda m:"tuong tu" if m[0]=="giống" else " ",text.lower())
+    words=fold(raw)
+    return bool((_GAIN_TOPIC.search(words) or "tuong tu" in words) and not _GAIN_OUTSIDE.search(words)
+                and not re.search(r"\b(?:ban|em) (?:da|se|khong the|khong biet|chua biet) (?:nghe|phan biet|nhan ra)",words)
+                and not (uncertain and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac)\b",words)))
+
+
 def validate(packet:Packet, data:dict) -> Lesson:
     lesson=Lesson.model_validate({k:unicodedata.normalize("NFC",v) if isinstance(v,str) else v
                                   for k,v in data.items()} if isinstance(data,dict) else data)
@@ -149,6 +178,8 @@ def validate(packet:Packet, data:dict) -> Lesson:
         raise ValueError("grounding")
     texts=[lesson.explanation,lesson.hypothesis,lesson.exercise,lesson.self_check,lesson.follow_up,lesson.uncertainty]
     for index,text in enumerate(texts):
+        if packet.basis in ("gain","uncertain") and not supported_level(text,packet.basis=="uncertain"):
+            raise ValueError("scope")
         if reason:=blocked_claim(text):
             raise ValueError("claim",index,reason)
     words=fold(" ".join(texts))
