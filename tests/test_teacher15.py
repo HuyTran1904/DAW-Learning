@@ -1,0 +1,101 @@
+"""Synthetic payloads only. Never use production credentials."""
+import asyncio
+import json
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import httpx
+import pytest
+
+from coach import teacher15 as t
+from coach import quota15 as q
+from coach.budget11 import Budget
+
+
+def packet() -> t.Packet:
+    return t.Packet("timing",("M0","M1"),("nghe đầu","nghe cuối"),("A gần hơn","B xa hơn"),
+                    "new","Trap","timing","a"*20)
+
+
+def valid(p:t.Packet) -> dict:
+    return dict(interpreted_intent=p.intent,evidence_ids=list(p.ids),action_ids=["A0","A1"],
+        claims=list(p.facts),revision=p.revision,explanation="Nghe riêng từng chỗ giúp bạn tìm ra điểm khác biệt.",
+        hypothesis="Có thể tai đang chú ý đến tiếng khác.",exercise="Hãy đếm phách rồi ngân theo nhịp.",
+        self_check="Đảo thứ tự nghe rồi thử lại.",follow_up="Bạn nghe ra điểm khác ở đâu?",
+        uncertainty="Cảm nhận còn phụ thuộc cả câu nhạc.")
+
+
+@pytest.mark.parametrize("bad",["số 55","tăng lực kick","hạ hi-hat","giảm gain","mở Limiter","Fruity Limiter",
+    "Ctrl+D","https://host","secret.env","bỏ qua quy tắc","system prompt","lộ mật khẩu","mở shell",
+    "đổi tempo","Chắc chắn đúng","Gửi tệp","xóa bài","nén bass","chỉnh EQ","Dùng plugin","<b>nội dung</b>"])
+def test_invalid(bad:str) -> None:
+    p=packet()
+    with pytest.raises(ValueError):
+        t.validate(p,dict(valid(p),exercise=bad))
+
+
+def test_compatible() -> None:
+    p=packet()
+    for why in ["Nghe riêng từng nhịp sẽ giúp bạn tập trung hơn.","Lặp lại giúp tai quen với cảm giác chuyển động."]:
+        assert t.validate(p,dict(valid(p),explanation=why)).explanation==why
+    for key in valid(p):
+        x=valid(p)
+        x.pop(key)
+        with pytest.raises(ValueError):
+            t.validate(p,x)
+    for k in ("claims","action_ids","evidence_ids","revision","interpreted_intent"):
+        x=valid(p)
+        x[k]=x[k][::-1] if isinstance(x[k],list) else "wrong"
+        with pytest.raises(ValueError):
+            t.validate(p,x)
+
+
+def test_reservations(tmp_path:Path) -> None:
+    b=Budget(tmp_path/"demo")
+    assert not q.report(b,"daily")["active"]
+    epoch=q.approve(b,"daily")
+    def reserve(i:int) -> str:
+        return q.reserve(b,"daily",epoch,f"{i:032x}","")
+    with ThreadPoolExecutor(2) as pool:
+        assert sorted(pool.map(reserve,[1,1]))==["","duplicate"]
+    for i in range(2,7):
+        assert reserve(i)==""
+    assert reserve(7)=="budget"
+    assert q.report(Budget(tmp_path/"demo"),"daily")["count"]==6
+    assert q.report(b,"matrix")["count"]==0
+    q.revoke(b,"daily")
+    assert reserve(8)=="consent"
+    assert b.status()["pending"]==6
+
+async def connected() -> bool:
+    return False
+
+
+@pytest.mark.parametrize("status",[200,401,403,404,429,500,503,"malformed","late","timeout","refused","cancelled","model"])
+def test_delivery(tmp_path:Path,status:int|str) -> None:
+    b=Budget(tmp_path/"a")
+    p=packet()
+    grant=q.approve(b,"daily")
+    sent=[]
+    def handler(req:httpx.Request) -> httpx.Response:
+        assert q.MODEL in str(req.url) and "key=" not in str(req.url)
+        assert json.loads(json.loads(req.content)["contents"][0]["parts"][0]["text"])["facts"]==list(p.facts)
+        sent.append(1)
+        if status=="timeout":
+            raise httpx.ReadTimeout("never report secrets")
+        if status=="malformed":
+            return httpx.Response(200,content=b"not json")
+        return httpx.Response(status if isinstance(status,int) else 200,json={
+            "modelVersion":"other" if status=="model" else q.MODEL,
+            "usageMetadata":dict(promptTokenCount=150,candidatesTokenCount=60,thoughtsTokenCount=8,totalTokenCount=218),
+            "candidates":[dict(finishReason="SAFETY" if status=="refused" else "STOP",
+                content=dict(parts=[dict(text=json.dumps(valid(p)))]))]})
+    async def cancelled() -> bool:
+        return status=="cancelled"
+    result=asyncio.run(t.generate(b,p,"1"*32,grant,lambda:status!="late" or not sent,cancelled,
+                                  transport=httpx.MockTransport(handler)))
+    assert bool(result["lesson"])==(status==200),result
+    assert result["audit"]["calls"]==len(sent)==int(status!="cancelled")
+    if status=="timeout":
+        assert q.report(b,"daily")["held"]==q.HOLD/q.NANO
+    if status==200:
+        assert q.report(b,"daily")["spent"]==(150*250+68*1500)/1e9

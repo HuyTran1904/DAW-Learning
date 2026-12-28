@@ -308,6 +308,10 @@ def create_app(path: Path) -> FastAPI:
         return study_cards(knowledge.DEFAULT, include_terms=include_terms, include_daw=include_daw,
                            include_listening=include_listening)
 
+    from collections import OrderedDict
+    from . import teacher15
+    app.state.tickets15=OrderedDict()
+    api.include_router(teacher15.router)
     app.state.library11 = path
 
     @api.get("/coach-settings")
@@ -321,6 +325,8 @@ def create_app(path: Path) -> FastAPI:
         if settings.provider == "gemini" and not settings.consent:
             raise HTTPException(422, "Cần đồng ý trước khi chọn Gemini.")
         Budget(path).status(settings)
+        if settings.provider!="gemini":
+            teacher15.quota.revoke(Budget(path),"daily")
         return coach_settings()
 
     @api.post("/coach-check")
@@ -346,6 +352,12 @@ def create_app(path: Path) -> FastAPI:
             result=await cancellable_coach(request,question,raw[:size],raw[size:],start,duration)
         else:
             result=await run_in_threadpool(coaching.coach,question,raw[:size],raw[size:],start,duration)
+        if request.headers.get("x-teacher15")=="preview" and not question.cloud:
+            try:
+                ticket=await run_in_threadpool(teacher15.draft,question,result)
+                result.teacher15=teacher15.register(request,ticket)
+            except (ValueError,OSError,KeyError,sqlite3.Error,TypeError):
+                result.teacher15=None
         if question.cloud:
             from .lesson11 import augment
             return await augment(request,question,result,app.state.library11)

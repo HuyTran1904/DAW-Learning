@@ -140,6 +140,7 @@ from coach.course13 import Practice
 
 
 class Advice(Model):
+    teacher15: dict | None = None
     practice13: Practice | None = None
     cloud: Audit | None = None
     lesson11: TeachingPlan | None = None

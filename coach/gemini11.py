@@ -109,11 +109,15 @@ def reconcile(data: dict, ledger: Budget, audit: Audit) -> None:
 
 
 async def receive(body: dict, key: str, transport: httpx.AsyncBaseTransport | None,
-                  disconnected: Callable[[], Awaitable[bool]] | None) -> tuple[int,bytes]:
+                  disconnected: Callable[[], Awaitable[bool]] | None, *, pc15: bool=False) -> tuple[int,bytes]:
+    endpoint=URL
+    if pc15:
+        from .quota15 import MODEL as MODEL15
+        endpoint=URL.rsplit("/",1)[0]+"/"+MODEL15
     async def send() -> tuple[int,bytes]:
         async with httpx.AsyncClient(transport=transport, trust_env=False, follow_redirects=False,
                                      timeout=httpx.Timeout(22, connect=5)) as client:
-            async with client.stream("POST", URL+":generateContent", json=body,
+            async with client.stream("POST", endpoint+":generateContent", json=body,
                                      headers={"x-goog-api-key": key}) as result:
                 if result.status_code != 200:
                     return result.status_code,b""

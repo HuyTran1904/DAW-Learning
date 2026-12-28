@@ -1890,3 +1890,8 @@ fix1/test.log pytest -v --tb=short review120/130/140 actions14 clauses14 inspect
 ## 28/12/2026 · 14.1 sau b311ca1
 
 ired/red.log -x trượt sau 10 lượt do lược thuộc tính. intent1/test.log exit 0, 1124/1124 trong 111,22 s gồm 165 hồi quy, test_intent15, actions14, clauses14, session14, retrieval14. Mỗi cờ 60/60 lệnh hai kênh, 40/40 hội thoại ba lượt theo đối tượng, chiều và dốc lực, không hỏi lại ở 60 lệnh rõ. Tập này tập trung vào trống. eval.log 300/300 mỗi cờ. edge.log 5/5 windows14 và windows15, đã xem two.png. Tiếp hoàn thiện hợp đồng 14.2, tred thiếu module, t1 trượt 1/23 khi phát hiện dạng tên tệp.
+
+
+## 28/12/2026 · 14.2 sau 7e5d8b9
+
+t2/test.log exit 0, 293/293 gồm ba review và test_teacher15, gemini11, teaching13/14, eval14 300/300 từng cờ. pack1/log API sau ghép ticket 5/5, 5,63 s. Đã chặn dạng tên tệp từng lọt bộ kiểm. Xác minh sổ riêng chỉ đọc, matrix và daily chưa cấp. Tiếp nối UI và đo kiểm lại đường ghép API, chưa nghiệm thu live.
