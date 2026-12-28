@@ -89,7 +89,7 @@ def parse(raw: str) -> tuple[Clause,...]:
             prefix=line[start:m.start()]
             segment=line[start:stop]
             no=bool(re.search(r"\b(?:khong|chua|tranh|khoan|dung(?! (?:fl|plugin)\b))\b",prefix))
-            keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b",line[m.end():stop]))
+            keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b(?!\s+(?:luoi|nhip|grid|timing|vi tri|phach|cao do)\b)",line[m.end():stop]))
             up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them|day\b.*\blen)\b",segment))
             down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
