@@ -38,3 +38,13 @@ Bộ chạy `check15.ps1 -Suite focus -Slice teaching -Cases teaching151.spec` 4
 ## 28/12/2026 · 15.0.1 · Bổ sung sau rà soát
 
 `check15.ps1 -Suite final` trên 749a1c1 qua 5590/5590 Python, 258/258 Vitest, Edge 991/991 và 208/208 ma trận trong 9440,78 s. `tools.live15 --dry-run` 6/6 mô phỏng. Kit 1699/1699 (299,29 s), 4 lần mở, sao lưu và phục hồi. Khi đọc phiếu cũ thấy 36 cặp giống nhau, bổ sung tập đối chiếu có 18 câu đích, 18 đối chứng. `pytest tests/test_intent151.py -k vocal_context` trượt 4/4 rồi đạt 4/4 sau khi phân biệt lúc giọng vào với chuyển giọng, giới hạn nhận xét về bè trên bản tổng. Nhóm intent151, panel13, panel14, teaching151, review150 đạt 79/79 (8,99 s), Edge intent151 1/1 (6,38 s), `tools.eval15` 35,21 s giữ 239/240 và 240/240 theo nguồn cả bốn mode. 14 cặp khác, 22 cặp giống. Chưa có người chấm. Tiếp theo khóa lại, kiểm toàn bộ, kit mới và nâng cấp. LIVE BLOCKED.
+
+
+## 28/12/2026 · 15.0.1 · Bàn giao trước khi push, 23:55 giờ Việt Nam
+
+Nhánh `fix/daw-learning-15-0-1-coach-pc`, mã ứng dụng `b1b1b62`. Đã triển khai ý định tiếng Việt theo kênh, hai lượt hỏi tiếp, giới hạn nhận xét WAV/MIDI, nguồn Quantizer, ba bài tự luyện FL Studio và bốn nhóm kiểm nhanh. Xem `docs/v15.0.1/REVIEW.md` để lấy lệnh, mã kiểm và thứ tự tiếp tục. Đợt này chỉ ghi tài liệu, chưa đẩy hoặc phát hành.
+
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\check15.ps1 -Suite final` đang chạy tại `.local-grading/v151/4f3f2427-2cfb-4a61-832b-02bc77ae8158`. Python 5594/5594 (640,33 s) gồm 165 cũ và 38 phụ lục, lint qua, Vitest 258/258 (30,31 s), build qua (10,40 s). Khi ghi sổ, Edge qua 434/991, chưa có ca trượt. Còn 4 × 52 lượt cấu hình sau nhóm chính. Chưa cấp PASS toàn bộ.
+- `python -m tools.eval15` (38,61 s) giữ nguyên từng ID 239/240 ở cả bốn cấu hình, 240/240 khi chấm bổ sung nguồn. Bộ nội bộ chuyển tình huống 6/12 → 12/12. Cùng 17 ID Edge tiết kiệm 4,65 s sau tính chi phí dựng chỉ mục.
+- Kiểm tiếp tiến trình 50470 và 37183 hoặc log tương ứng trước khi chạy mới. Kit mới ở `.local-grading/v151/kit3`, đã cài, đang kiểm. Còn đối chiếu ID, ảnh, lỗi, tiến trình, kiểm G1–G6 bằng `tools.live15 --dry-run` đúng build, xác minh kit, sao lưu và nâng cấp sổ tạm. Chỉ ghi kết quả cho SHA thực chạy. Không dùng lại GUID sau khi đổi HEAD.
+- LIVE BLOCKED, chưa có quyền mới và không phát sinh chi phí. Đánh giá người học NOT RUN. Hai phiếu mù cho 36 cặp đã sẵn sàng tại `.local-grading/v151/blind3/forms`. Không đưa phiếu, log, thư viện hay khóa lên GitHub.
