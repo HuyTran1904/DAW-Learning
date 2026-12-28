@@ -34,7 +34,7 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
                 re.search(r"\b(?:chim|khong ro|bi che|khong nghe)\b",words))
     if masked and previous and len(previous)!=1:
         return clarify("Cần xác định tiếng bị chìm.","Bạn vừa nghe riêng kênh nào?")
-    if not previous and re.search(r"\b(?:cai sau|cai truoc|cai dau|cai thu hai)\b",words):
+    if not state and re.search(r"\b(?:cai sau|cai truoc|cai dau|cai thu hai)\b",words):
         return clarify("Chưa xác định được kênh trước.","Bạn đang nói về kênh nào?")
     if masked and previous:
         moves=previous
@@ -51,7 +51,7 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
         moves=previous
         check=True
     elif (parts and all(p.field=="force" or p.operation!="edit" for p in parts)
-          and not advice_only(q.question) and not re.search(r"\b(?:fpc|pad|swing|quantize|scale levels|pitch|gain|mixer|bai moi|plugin)\b",words)):
+          and not advice_only(q.question) and not re.search(r"\b(?:fpc|pad|compressor|may nen|swing|quantize|scale levels|pitch|gain|mixer|bai moi|plugin)\b",words)):
         for p in parts:
             if p.field!="force" or p.operation!="edit":
                 continue

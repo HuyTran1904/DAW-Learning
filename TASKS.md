@@ -1984,3 +1984,8 @@ Studio có ba lộ trình A/B/C, chế độ thao tác tay, sổ tự khai tách
 ## 28/12/2026 · 15.0.1 · Mốc 5 trước kiểm toàn bộ
 
 Bộ chạy `check15.ps1 -Suite focus -Slice teaching -Cases teaching151.spec` 42,69 s, 25/25 Python, 13/13 Vitest, 4/4 Edge. Sửa Vitest quét nhầm bản lưu và đối chiếu danh sách số ít. `python -m tools.resume151` 44,51 s, kiểm cache đúng và từ chối thay cờ, tệp, log, marker dở, lọc 0 ca. Tách chỉ mục từng ứng dụng. Cùng 17 ID Edge qua hết, 60,76 → 63,76 s lúc trùng đo phụ thuộc → 55,56 s khi đo riêng, cộng 0,54 s dựng KB. Đã bỏ lượt typecheck riêng 7,74 s vì build kiểm lại. Khi gõ tiếp đã solo, giữ đúng kênh, kiểm thêm thu hồi nguồn và trả lời muộn. `pytest tests/test_{intent151,dialogue151,review150}.py` 61/61 (9,72 s), chuyển tình huống 12/12 (2,88 s), `test_release_windows` 7/7 (0,67 s). Tiếp theo khóa và chạy `-Suite final`, dry-run, kit và đối chiếu ID. LIVE BLOCKED.
+
+
+## 28/12/2026 · 15.0.1 · Sửa hồi quy trước khi khóa lại
+
+`check15.ps1 -Suite final` trên 4df1694 trượt 2/5586 Python (626,22 s), 258/258 Vitest, build qua. Dừng đúng tiến trình test sau 11 Edge, không tính kết quả dở. Ca giữ vòng bị bắt nhầm bởi ‘cái trước’, chữ ‘hát’ của câu compressor bị hiểu thành hi-hat. Tách theo ngữ cảnh và giữ dấu trước khi chuẩn hóa. `pytest tests/test_intent72.py::test_keep_loop tests/test_receipt_contract12.py::test_full_route` 8/8 (15,27 s), nhóm trực tiếp cùng phụ lục 76/76 (19,19 s), `intent151.spec` 1/1 (6,85 s). `tools.eval15` 35,78 s bốn mode giữ 239/240 lịch sử, thêm tiêu chí nguồn đạt 240/240. Tiếp theo chạy lại toàn bộ từ đầu trên SHA mới.

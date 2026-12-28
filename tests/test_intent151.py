@@ -34,3 +34,9 @@ def test_written_follow(http,flags):
     assert "hi-hat" in c["next_action"] and "cả nhịp" in c["next_action"]
     assert "solo" not in (c["next_action"]+c["verify"]).lower()
     assert not ask(http,"Tăng velocity cho nó")["teacher15"]
+
+
+def test_singing_is_not_a_drum(http,flags):
+    r=ask(http,"Tại sao compressor tác động mạnh hơn lên chữ hát lớn?")
+    assert "hi-hat" not in r["next_action"] and all(not row["id"].startswith("fl-velocity:") for row in r["sources"])
+    assert "hi-hat" in ask(http,"Cho hat nhẹ hơn")["next_action"]
