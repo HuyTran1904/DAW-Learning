@@ -1,0 +1,2178 @@
+{
+  "version": "15.0.1-pc",
+  "branch": "fix/daw-learning-15-0-1-coach-pc",
+  "started": "2026-12-29T00:11:24+07:00",
+  "reported": "2026-12-29T05:51:25+07:00",
+  "environment": {
+    "platform": "Windows PC x64",
+    "browser": "Microsoft Edge headless",
+    "workers": 1,
+    "local_model": false,
+    "retrieval": "fts",
+    "private_library": false,
+    "graph_agent": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "paid_calls": 0
+  },
+  "tested_commit": "a1ad174a2097444cf743b2e7b2e871ac7cad2b26",
+  "documentation_after_run": true,
+  "base": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+  "tests_sha256": {
+    "tests/test_review150.py": "2f2362a25d4fdef901956abdb9711c28b3a37315c90ed8d18518af90d375425e",
+    "tests/test_overnight151.py": "2219f4f7403ada76a8a140ecdbad7d37f50b581fe8a5d7a9378c79c59f535cd2"
+  },
+  "historical": {
+    "pc": {
+      "run": "4f3f2427-2cfb-4a61-832b-02bc77ae8158",
+      "sha": "b1b1b629a86d784d776a2f7f844e6cc0758b3f23",
+      "checkout_sha256": "b6569bc39c6143311370672835d7b75405416dcc31eb064e3fed065b63864b02",
+      "inputs": "a11f241a5386328e8755909b697dc274c047597ae6aa712f13c7da25d0199212",
+      "runtime": "7ebce143602948657a62a5ca3eb3e15559f6c6ccec175a82b674df87e406f622",
+      "frontend": "5e6a139221517e3865790cb8c68b33d8d71346b9d16e80fb86a37aafdae89099",
+      "contract": "15.0.1-text-1",
+      "wall_seconds": 7526.2952695,
+      "assets": 35,
+      "dist_manifest": "cf133d3cff26543a250ad444971187ff1ff1dac52ff1dfccf0a4236eeaafa830",
+      "steps": {
+        "list": {
+          "flags": "00",
+          "seconds": 3.0776,
+          "exit": 0,
+          "out": "dde5d21b04ac3e4139d671d3f182fa0aacd28e1f86c7e2d8eb63abbc397a8df8",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false,
+          "retained": 991,
+          "new": [],
+          "missing": [],
+          "duplicate": []
+        },
+        "python": {
+          "flags": "00",
+          "seconds": 640.326,
+          "exit": 0,
+          "out": "685cb1783ef4d39459e33e9d0e39c4a90a048c0c13f92be058473e7f0f92a7e2",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false,
+          "passed": 5594,
+          "suites": {
+            "tests/test_review120.py": 60,
+            "tests/test_review130.py": 48,
+            "tests/test_review140.py": 57,
+            "tests/test_review150.py": 38
+          }
+        },
+        "lint": {
+          "flags": "00",
+          "seconds": 3.528,
+          "exit": 0,
+          "out": "399ffefef45afc338fb2beb3f32be9b3e0508212fef8cd8fecc6533361fcd8c9",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "unit": {
+          "flags": "00",
+          "seconds": 30.3136,
+          "exit": 0,
+          "out": "ce5387d3286f80fbc79787ce86d24f5ae73b6809edf8c3dd853744343831d895",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false,
+          "passed": 258
+        },
+        "build": {
+          "flags": "00",
+          "seconds": 10.3994,
+          "exit": 0,
+          "out": "f7180177dc888fb112b18631cbadbf002e9377144d1c1296f867f17a64555974",
+          "err": "95c08edc9e6e7796c2b6698d7de06e11aacc8589e3c6e4bb25b7ffdae5f64fcd",
+          "stderr": true
+        },
+        "index": {
+          "flags": "00",
+          "seconds": 0.5073,
+          "exit": 0,
+          "out": "f1cbf79eb5228a9afa092622ba88266e9f550cc3d04e37c07c6fd3d4afe876f8",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "edge": {
+          "flags": "00",
+          "seconds": 6028.8906,
+          "exit": 0,
+          "out": "5f7029eb01b1a76673327a0cb4e580772030f5f8bc9fe79225b921f88ae85a10",
+          "err": "cad37573381abc3b57ae599810a6e93160d6b96904baf41b66f19954382b6555",
+          "stderr": true,
+          "coverage": {
+            "status": "PASS",
+            "project": "msedge",
+            "workers": 1,
+            "files": 120,
+            "listed": 991,
+            "unique": 991,
+            "passed": 991,
+            "missing": [],
+            "unexpected": [],
+            "retries": 0,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "did not run": 0,
+            "interrupted": 0,
+            "log_sha256": "5f7029eb01b1a76673327a0cb4e580772030f5f8bc9fe79225b921f88ae85a10",
+            "images": 634
+          },
+          "time_sha256": "f9c59dd527a894a833342b479fd1fb61bf394ea3888e92beed4becd9f410f026",
+          "metrics_ms": {
+            "ms": 6017694,
+            "appMs": 184556,
+            "backendMs": 2565550.3,
+            "indexMs": 13169,
+            "browserFixtureMs": 665
+          }
+        },
+        "ids": {
+          "flags": "00",
+          "seconds": 0.2212,
+          "exit": 0,
+          "out": "963bad9edd9e73d34650628b088d1bbd2dd1e3b34f0e69df030cd61e746e6f71",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "selection": {
+          "flags": "00",
+          "seconds": 2.1899,
+          "exit": 0,
+          "out": "29cb12afe6b56be28b64ee32b9af80b82f8385b9149d04869130de32991c5901",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false,
+          "retained": 52,
+          "new": [],
+          "missing": [],
+          "duplicate": []
+        },
+        "edge-00": {
+          "flags": "00",
+          "seconds": 186.2135,
+          "exit": 0,
+          "out": "931c151ec4d4fcaa4aad5bd758c92906c96b1ba42d956ec1a9889b2a4203ba81",
+          "err": "4f74562f20548fcf67b62a5958ff9b81ade921d88d3c45e023e6c1c75322c042",
+          "stderr": true,
+          "coverage": {
+            "status": "PASS",
+            "project": "msedge",
+            "workers": 1,
+            "files": 16,
+            "listed": 52,
+            "unique": 52,
+            "passed": 52,
+            "missing": [],
+            "unexpected": [],
+            "retries": 0,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "did not run": 0,
+            "interrupted": 0,
+            "log_sha256": "931c151ec4d4fcaa4aad5bd758c92906c96b1ba42d956ec1a9889b2a4203ba81",
+            "images": 53
+          },
+          "time_sha256": "1a809323eff6107210385fbc791e66eabe1eb3de9be05525e596e0325ab005cd",
+          "metrics_ms": {
+            "ms": 183504,
+            "appMs": 7360,
+            "backendMs": 98286.8,
+            "indexMs": 638,
+            "browserFixtureMs": 357
+          }
+        },
+        "ids-00": {
+          "flags": "00",
+          "seconds": 0.0988,
+          "exit": 0,
+          "out": "9733b1e1acc45e357942b46fbe0cc204ff15fa2b58b30b275d4f2635cc2a6193",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "edge-10": {
+          "flags": "10",
+          "seconds": 218.9252,
+          "exit": 0,
+          "out": "bed95b00515b52206003261952ae8c7b620f33439c0851547f0ac42c81c814a4",
+          "err": "d08c13fa079001198a092e1eae122aba786d04287b45faecfd489a70260c2395",
+          "stderr": true,
+          "coverage": {
+            "status": "PASS",
+            "project": "msedge",
+            "workers": 1,
+            "files": 16,
+            "listed": 52,
+            "unique": 52,
+            "passed": 52,
+            "missing": [],
+            "unexpected": [],
+            "retries": 0,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "did not run": 0,
+            "interrupted": 0,
+            "log_sha256": "bed95b00515b52206003261952ae8c7b620f33439c0851547f0ac42c81c814a4",
+            "images": 54
+          },
+          "time_sha256": "fb7cce0714430c7dcbdd755c03d9debbbcb604cb926974859ebadeb72a9a46ff",
+          "metrics_ms": {
+            "ms": 216140,
+            "appMs": 7345,
+            "backendMs": 98729.7,
+            "indexMs": 611,
+            "browserFixtureMs": 365
+          }
+        },
+        "ids-10": {
+          "flags": "10",
+          "seconds": 0.0964,
+          "exit": 0,
+          "out": "2c59ba04b5436200200b261c11ee060af5f9c277ec7241f45b0d3cef235c67a1",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "edge-01": {
+          "flags": "01",
+          "seconds": 189.7483,
+          "exit": 0,
+          "out": "4989da8d457a5c5605fcb37d217d4a0ac48ea979b7183ac02d608faf866dc21f",
+          "err": "ed92ea0ea8b3e63f7cf3a546b1f4caa98248567da38c9b49af3d58b6f46151cf",
+          "stderr": true,
+          "coverage": {
+            "status": "PASS",
+            "project": "msedge",
+            "workers": 1,
+            "files": 16,
+            "listed": 52,
+            "unique": 52,
+            "passed": 52,
+            "missing": [],
+            "unexpected": [],
+            "retries": 0,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "did not run": 0,
+            "interrupted": 0,
+            "log_sha256": "4989da8d457a5c5605fcb37d217d4a0ac48ea979b7183ac02d608faf866dc21f",
+            "images": 55
+          },
+          "time_sha256": "e6e72fd110b8185a3f6ce2dbceccf79db3f5df8b44df0ee31e1dda841f1772bd",
+          "metrics_ms": {
+            "ms": 187034,
+            "appMs": 7464,
+            "backendMs": 98742.9,
+            "indexMs": 654,
+            "browserFixtureMs": 345
+          }
+        },
+        "ids-01": {
+          "flags": "01",
+          "seconds": 0.0993,
+          "exit": 0,
+          "out": "1ec56ec638ffc905ce3788b14b10a7cd86a93d5f92b0fda38922b745ca5c445e",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        },
+        "edge-11": {
+          "flags": "11",
+          "seconds": 207.3056,
+          "exit": 0,
+          "out": "198dc04bd4309e125adcf9b2902fbc9e498e519cb146122fbedbbc20afa1ca9c",
+          "err": "66db871b2b39f8e01e474f2f8884b35ddba7a85f2fb8d73e3c6f28b20172bc53",
+          "stderr": true,
+          "coverage": {
+            "status": "PASS",
+            "project": "msedge",
+            "workers": 1,
+            "files": 16,
+            "listed": 52,
+            "unique": 52,
+            "passed": 52,
+            "missing": [],
+            "unexpected": [],
+            "retries": 0,
+            "failed": 0,
+            "skipped": 0,
+            "flaky": 0,
+            "did not run": 0,
+            "interrupted": 0,
+            "log_sha256": "198dc04bd4309e125adcf9b2902fbc9e498e519cb146122fbedbbc20afa1ca9c",
+            "images": 56
+          },
+          "time_sha256": "fd86a46bc3135bbcfd60f98e8deea1035fdc4c17764ad48b7d93fb621d0e06c2",
+          "metrics_ms": {
+            "ms": 204566,
+            "appMs": 7406,
+            "backendMs": 98622.8,
+            "indexMs": 544,
+            "browserFixtureMs": 368
+          }
+        },
+        "ids-11": {
+          "flags": "11",
+          "seconds": 0.0942,
+          "exit": 0,
+          "out": "4eda0c5d37e1b3842adfef870e97bba3ec1eed2bf8cd11d6230ee68d9984b9b1",
+          "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": false
+        }
+      },
+      "total_seconds": 7522.0348,
+      "callbacks": 0,
+      "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\tools\\check15.ps1 -Suite final -RunId 4f3f2427-2cfb-4a61-832b-02bc77ae8158",
+      "exit": 0,
+      "status": "PASS"
+    },
+    "kit": {
+      "run": "kit3",
+      "runtime": "7ebce143602948657a62a5ca3eb3e15559f6c6ccec175a82b674df87e406f622",
+      "zip_sha256": "2a58c6ef26bb0f0099b1c7bb5261ed8bc05a5fe19a77f4ae4010c80bedc46227",
+      "tests": {
+        "passed": 1699,
+        "warnings": 2,
+        "seconds": 297.61,
+        "log_sha256": "1ef64f5044740f21441ed81e17d78b675897d4c2b480a887006dd2eeed88091c"
+      },
+      "starts": 4,
+      "backup_restore": true,
+      "upgrade_run": "a945b4fe-5177-4805-8f17-77780e4f0304",
+      "upgrade": {
+        "oldUpgrade": {
+          "exit": 0,
+          "seconds": 9.9595882,
+          "log_sha256": "b6ff02753841c7bff1c22ebb453217ac5318c5f1dd860255a0f9434810aae357"
+        }
+      }
+    }
+  },
+  "isolated_checks": {
+    "before_lock": true,
+    "working_diff": true,
+    "commands": {
+      "red": "python -m pytest -q tests/test_overnight151.py --tb=short",
+      "a1": "pytest tests/test_overnight151.py -k \"draft or targets or split or length\"",
+      "b1": "pytest tests/test_overnight151.py -k \"gain_scope or trap_feedback\"",
+      "c1": "pytest tests/test_overnight151.py -k written_follow",
+      "runner": "pytest tests/test_runner151.py",
+      "split-fix": "pytest tests/test_intent151.py tests/test_review140.py tests/test_review150.py tests/test_overnight151.py",
+      "trim-fix": "pytest tests/test_intent151.py -k guided_recording"
+    },
+    "runs": {
+      "a1": {
+        "fix": {
+          "exit": 0,
+          "seconds": 4.2899582,
+          "log_sha256": "84d9b394de8494d2fb8409f1538c7c47f0d80a447492ad83b420c343eb8627ac",
+          "passed": 32,
+          "deselected": 6
+        },
+        "intent": {
+          "exit": 0,
+          "seconds": 73.534873,
+          "log_sha256": "002c33e1d17da50be1e1c59d1bdd8f3e9ae4ac1b7b4cc3489212f1a8b3797082",
+          "passed": 1057
+        }
+      },
+      "a2": {
+        "control": {
+          "exit": 0,
+          "seconds": 6.7070315,
+          "log_sha256": "f8db6d01fbaa8c13693229dd98e9569661424e2b197559c02b3ae4c2e1049fd7",
+          "passed": 37
+        }
+      },
+      "b1": {
+        "fix": {
+          "exit": 0,
+          "seconds": 2.8679168,
+          "log_sha256": "4d5df97e383a8a81e804ff94c159e331e149d91d0cdecd51565a31c322ecc6b3",
+          "passed": 2,
+          "deselected": 36
+        },
+        "group": {
+          "exit": 0,
+          "seconds": 7.8628542,
+          "log_sha256": "0473c140c467367c5b13990ccaa5a7cafc472a9080290d04746049d96ebf47da",
+          "passed": 199
+        }
+      },
+      "b2": {
+        "evidence": {
+          "exit": 0,
+          "seconds": 3.196612,
+          "log_sha256": "4942f159b8ee0ff61dc56458f404e8ff58a8aea67693d6003877f4471712470b",
+          "passed": 61
+        }
+      },
+      "c1": {
+        "fix": {
+          "exit": 0,
+          "seconds": 3.2757904,
+          "log_sha256": "2e41c12d81b21f2725b8c0ceec5ce69e567061a9858f720aaac7db3783968aae",
+          "passed": 4,
+          "deselected": 34
+        },
+        "direct": {
+          "exit": 0,
+          "seconds": 12.5426366,
+          "log_sha256": "9bc15d1c4954eec6de3527b30d6899a25bf5bc78ae8503a6178e401c01660bab",
+          "passed": 92
+        }
+      },
+      "c2": {
+        "dialog": {
+          "exit": 1,
+          "seconds": 8.1038496,
+          "log_sha256": "4ef773e036f4a3237da5a4d160020961a4a188f05c8dba8910afa67c29cd3e52",
+          "passed": 43,
+          "failed": 3
+        }
+      },
+      "c3": {
+        "repro": {
+          "exit": 1,
+          "seconds": 6.4065631,
+          "log_sha256": "5c6831fc9e9413ed63f66b3bd173fe4b56a29b6bf87182cf66c5623b9ad9a568",
+          "passed": 5,
+          "failed": 3
+        }
+      },
+      "c4": {
+        "dialog": {
+          "exit": 0,
+          "seconds": 17.7779355,
+          "log_sha256": "b45b67ad771c621ecf7d1c1f846c43be8341374d53f213fdbb9e057b7945694f",
+          "passed": 139
+        }
+      },
+      "d1": {
+        "runner": {
+          "exit": 1,
+          "seconds": 5.5526946,
+          "log_sha256": "9aeeded7d8dd9dd3b2aee3a83c059f79598c6d33f6eaeaab93b5e2208bace273",
+          "passed": 2,
+          "failed": 2
+        },
+        "transfer": {
+          "exit": 0,
+          "seconds": 2.9261313,
+          "log_sha256": "82df75b04aece3a2fdeb72028b3408f8ceaf54fe6c2a7406b153639eec068c2a"
+        }
+      },
+      "d2": {
+        "runner": {
+          "exit": 0,
+          "seconds": 5.7272853,
+          "log_sha256": "741bfbf95292a83896d576ac38693252b68ffd5d7d9daa2eeca14b9a0c27372e",
+          "passed": 4
+        }
+      },
+      "d3": {
+        "ts": {
+          "exit": 0,
+          "seconds": 7.1537246,
+          "log_sha256": "6ee13f15916108faa58011f64353837b9ba6cd2d3599c631d3952129f2c61465"
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.1926232,
+          "log_sha256": "cddb356bd5bf74f4a2e4267e182929074e69558fe6aed0374c67a3de9cdc7a38"
+        },
+        "vitest": {
+          "exit": 0,
+          "seconds": 33.1998418,
+          "log_sha256": "840c93819e2a727b95bfea0238a1b6535f98880ba07e44896897ec36e6a31c4c",
+          "passed": 258
+        }
+      },
+      "d4": {
+        "runner": {
+          "exit": 0,
+          "seconds": 7.2845223,
+          "log_sha256": "6fb2f4e63573eb5f63ee3516f83678cb6ce36b1fc58ca95f96d25c10b3ca886a",
+          "passed": 8
+        },
+        "cases": {
+          "exit": 0,
+          "seconds": 3.6351078,
+          "log_sha256": "18e2debaa5fc75bb3f792ba2eba8d99c216be650ce5c7ea86025b7ad960f9a16"
+        }
+      },
+      "d5": {
+        "checked": {
+          "exit": 0,
+          "seconds": 14.4259197,
+          "log_sha256": "bce2d885c0263abbbe0bd61cc2b84fc819b8b4e9354773d11a29137b8605d520",
+          "passed": 114
+        }
+      },
+      "edgecases-fix": {
+        "control": {
+          "exit": 0,
+          "seconds": 3.3798855,
+          "log_sha256": "c728eca464759d4be22e07f2ad2e55e7782096205abb1ce4692a6532ecec96ef",
+          "passed": 2,
+          "deselected": 56
+        },
+        "affected": {
+          "exit": 0,
+          "seconds": 17.6209885,
+          "log_sha256": "e750b01bbd01171f413577523423e306ee71bcc47408d8355151fe980681b98a",
+          "passed": 142
+        }
+      },
+      "edgecases-red": {
+        "control": {
+          "exit": 1,
+          "seconds": 3.6855283,
+          "log_sha256": "cffc42fa13996cd7d7f691fa691f460e34534dc8b1580bac9275dbd13d2aefe0",
+          "failed": 2,
+          "deselected": 56
+        }
+      },
+      "extra-check": {
+        "failed": {
+          "exit": 0,
+          "seconds": 3.0099202,
+          "log_sha256": "8da152cc6024c39845b062b346b2212e4550f266b76dd863266e6fc731929b5b",
+          "passed": 4,
+          "deselected": 44
+        },
+        "group": {
+          "exit": 0,
+          "seconds": 33.3039586,
+          "log_sha256": "adce9ac0fa3bafefde3cd5c22c0f6738e4170b036b54c6dcfc1630dd04f1452a",
+          "passed": 603
+        },
+        "ts": {
+          "exit": 0,
+          "seconds": 7.0748624,
+          "log_sha256": "6ee13f15916108faa58011f64353837b9ba6cd2d3599c631d3952129f2c61465"
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.1835012,
+          "log_sha256": "cddb356bd5bf74f4a2e4267e182929074e69558fe6aed0374c67a3de9cdc7a38"
+        }
+      },
+      "extra-fix": {
+        "drum": {
+          "exit": 1,
+          "seconds": 3.4806947,
+          "log_sha256": "dc285c40c7a31d91732584d75fdb111c0a2f7824968219562ca7760c9797dda0",
+          "passed": 9,
+          "failed": 1,
+          "deselected": 37
+        },
+        "intent": {
+          "exit": 1,
+          "seconds": 32.6245074,
+          "log_sha256": "5541f77d28825cb3e32d77321ae1511d52224cf09613ae31f018807b211b7828",
+          "passed": 591,
+          "failed": 1
+        }
+      },
+      "extra-red": {
+        "drum": {
+          "exit": 1,
+          "seconds": 3.536154,
+          "log_sha256": "d032497a9586229fbd5284438b2a474bd3f4088729e2dae2ed9808a9ff1140ae",
+          "passed": 2,
+          "failed": 8,
+          "deselected": 37
+        }
+      },
+      "red": {
+        "night": {
+          "exit": 1,
+          "seconds": 18.3356295,
+          "log_sha256": "ee6f7693578ca8adf6c93ddc14ba9ed5bcdc0c0e48bac7f59da4e7e516c11964",
+          "passed": 8,
+          "failed": 30
+        }
+      },
+      "split-fix": {
+        "pattern": {
+          "exit": 0,
+          "seconds": 12.482231,
+          "log_sha256": "65eb13748459c315d7f465f10d6534fb5f75378358e33745eaa5c20195e3140e",
+          "passed": 193
+        }
+      },
+      "trim-control": {
+        "regression": {
+          "exit": 0,
+          "seconds": 44.6030727,
+          "log_sha256": "854e3f3d90872df00aad5030678d77ae710d738b642fdd69c80a1ad51a3f6afd",
+          "passed": 572
+        }
+      },
+      "trim-fix": {
+        "trim": {
+          "exit": 0,
+          "seconds": 3.123238,
+          "log_sha256": "f29fbc21fd03b729a2af72fe88059ed1afc1ca4f93eac639f0de82558a308235",
+          "passed": 8,
+          "deselected": 52
+        }
+      },
+      "trim-red": {
+        "trim": {
+          "exit": 1,
+          "seconds": 4.7415109,
+          "log_sha256": "0f9e5abab08ffd0f35cbf5904f6a403ae33bf1d521f7c4e03a2c8c755a332616",
+          "failed": 8,
+          "deselected": 52
+        }
+      }
+    }
+  },
+  "focus": [
+    {
+      "run": "dec31509-8dec-478b-97cb-45a2cae93ec3",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "f36ef9775f20d355ff072f422cbc14ba94fd61b05fce4ed5f91c9373265e36ad",
+      "inputs": "ac81f873a93839be019777dcb20a85be677a2c504ffe00eaab8e4aa022947b5b",
+      "exit": 0,
+      "seconds": 78.1350037,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 28.65,
+          "passed": 574
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.9884
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 4.6112,
+          "passed": 7
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.572
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4202
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0952
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 22.3678,
+          "listed": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0939
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice intent -RunId dec31509-8dec-478b-97cb-45a2cae93ec3",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "33f280e0-f206-47fc-803d-7ef8abc94e63",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "75bdf765d66abaec85b635f550c227ffd2fc1eec5ce1e21fab42707de50c1a97",
+      "inputs": "efad115374e476f3714b24b150615a44ad6bf6e0903a8622c01e37d52f013ccc",
+      "exit": 0,
+      "seconds": 41.8174648,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 8.1951,
+          "passed": 218
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 2.9805
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 2.1065,
+          "passed": 8
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.5187
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4211
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0613
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 14.2309,
+          "listed": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.106
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice evidence -RunId 33f280e0-f206-47fc-803d-7ef8abc94e63",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "31478485-4696-4619-9f67-0fe240a47a39",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "75bdf765d66abaec85b635f550c227ffd2fc1eec5ce1e21fab42707de50c1a97",
+      "inputs": "eb5c905d59943cfe2ccd71019aa47f16f34c1ea13cb0ac41cfec6e77eff008b6",
+      "exit": 1,
+      "seconds": 122.3077579,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 12.7813,
+          "passed": 69
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.0306
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 4.964,
+          "passed": 3
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.4477
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4155
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.1317
+        },
+        "edge-00": {
+          "exit": 1,
+          "seconds": 87.2619,
+          "listed": 21,
+          "passed": 18,
+          "failed": 3,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "dialogue151.spec.ts:7:3 › Three turns in one PC session 1366 1.25",
+            "dialogue151.spec.ts:7:3 › Three turns in one PC session 1536 1.25",
+            "dialogue151.spec.ts:7:3 › Three turns in one PC session 1920 1.25"
+          ]
+        },
+        "ids-00": {
+          "exit": 1,
+          "seconds": 0.0963
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice dialogue -RunId 31478485-4696-4619-9f67-0fe240a47a39",
+      "working_diff": true,
+      "status": "FAIL"
+    },
+    {
+      "run": "78f85bb5-bbb2-462f-90c7-63729bc6c47e",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "2ff19031865fb226ea10aa60eb6cd9f7e2595790cb4848408cd738c1d4065c14",
+      "inputs": "fcb28346f8e5bca7a365c1af0c22d69deea136ed9d02a49ca265a1d7498be9e4",
+      "exit": 0,
+      "seconds": 113.5971459,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 13.8785,
+          "passed": 70
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.0245
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 4.3294,
+          "passed": 3
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.5693
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4144
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0266
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 77.9497,
+          "listed": 21,
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.1106
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice dialogue -RunId 78f85bb5-bbb2-462f-90c7-63729bc6c47e",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "f91a42fd-6c1a-437b-9880-52419035f820",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "2ff19031865fb226ea10aa60eb6cd9f7e2595790cb4848408cd738c1d4065c14",
+      "inputs": "ae5482ddcf6ce26cb258dcecc81c343f87ec9f93dc63c05b9995ce02ac8459e6",
+      "exit": 0,
+      "seconds": 80.9222598,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 7.2732,
+          "passed": 26
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 7.675
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 7.4835,
+          "passed": 13
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 15.5574
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4512
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.2476
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 26.2701,
+          "listed": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.1021
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice teaching -RunId f91a42fd-6c1a-437b-9880-52419035f820",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "8b472c3a-7fb4-40cd-8a86-12fc0e9717c7",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "3dea45fd200a09cfb39bbacd5351f7d879354ba1401f4306655c9675a6f3d503",
+      "inputs": "95a45dc3daf5c70fae95e1f8a07b6b2c341dadc5d748083c9a3c4caead52de85",
+      "exit": 0,
+      "seconds": 70.7116047,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 28.6647,
+          "passed": 574
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 2.9622
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 1.9069,
+          "passed": 7
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.6571
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.435
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0963
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 22.4915,
+          "listed": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0951
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice intent -RunId 8b472c3a-7fb4-40cd-8a86-12fc0e9717c7",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "3ebb45b1-208c-4e3d-991b-926e8c7654ed",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "3dea45fd200a09cfb39bbacd5351f7d879354ba1401f4306655c9675a6f3d503",
+      "inputs": "5addc72402f27206904396211bb33256ab26f8557028a50d73b78a51557e9cf1",
+      "exit": 0,
+      "seconds": 50.7108899,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 5.2687,
+          "passed": 26
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.004
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 2.0621,
+          "passed": 13
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.5
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4295
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.1399
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 25.9874,
+          "listed": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0953
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice teaching -RunId 3ebb45b1-208c-4e3d-991b-926e8c7654ed",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "dc780f0a-f75f-4211-9c3e-5ca711c2088b",
+      "head": "2f1442cc77683173b6f0d7dae2059f079bc5f281",
+      "checkout_sha256": "3dea45fd200a09cfb39bbacd5351f7d879354ba1401f4306655c9675a6f3d503",
+      "inputs": "1df1d522d8dee9dc50a771699bc9916a3816ec8bafef836e2d3de07e6450f61e",
+      "exit": 0,
+      "seconds": 41.0607628,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 7.6201,
+          "passed": 218
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.0506
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 2.1033,
+          "passed": 8
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.4685
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4245
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.025
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 14.0782,
+          "listed": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0963
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice evidence -RunId dc780f0a-f75f-4211-9c3e-5ca711c2088b",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "e859fdd9-d994-426e-b5af-cf7fc3a51d25",
+      "head": "daaf7aba55248ecbd138849ec832920bcf927535",
+      "checkout_sha256": "7b1b9f96812c712afe041d06342bb55dbda16b085c0bfe0ac742c642addb4641",
+      "inputs": "092da01e252c3eec2da8d3d2378198d860d22abf74f69aad4b78b94e35652c33",
+      "exit": 0,
+      "seconds": 70.6743235,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 28.7619,
+          "passed": 577
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 2.9724
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 1.9224,
+          "passed": 7
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.5266
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4446
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0163
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 22.6963,
+          "listed": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0935
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice intent -RunId e859fdd9-d994-426e-b5af-cf7fc3a51d25",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "27f08ccb-9eda-4667-a358-35b54c82ccaa",
+      "head": "7a889397deff6981bf2987ccd8819b7908fcb60a",
+      "checkout_sha256": "60c02c3c17856ec733fb26c4988f7eb7eb2ea6fce857612aa16aa1d6bbc8b581",
+      "inputs": "0f2ba9ecdc8022d2d9ec930052dabc9d9fc3ebbc04b4bbedf7e87cdf0eb141d2",
+      "exit": 0,
+      "seconds": 70.5614643,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 28.6829,
+          "passed": 585
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.1485
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 1.8841,
+          "passed": 7
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.421
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4484
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0159
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 22.4705,
+          "listed": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0994
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice intent -RunId 27f08ccb-9eda-4667-a358-35b54c82ccaa",
+      "working_diff": true,
+      "status": "PASS"
+    },
+    {
+      "run": "f4e43510-9bcc-4149-bdfe-022c88d0021b",
+      "head": "7a889397deff6981bf2987ccd8819b7908fcb60a",
+      "checkout_sha256": "60c02c3c17856ec733fb26c4988f7eb7eb2ea6fce857612aa16aa1d6bbc8b581",
+      "inputs": "6eaa44302f01be413197e3138fe31a9c55805b680ec28e22e173c5d17ec5162a",
+      "exit": 0,
+      "seconds": 105.4362776,
+      "steps": {
+        "python": {
+          "exit": 0,
+          "seconds": 13.2168,
+          "passed": 70
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 2.9241
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 4.3521,
+          "passed": 3
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.5976
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4318
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.0499
+        },
+        "edge-00": {
+          "exit": 0,
+          "seconds": 70.5685,
+          "listed": 21,
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": []
+        },
+        "ids-00": {
+          "exit": 0,
+          "seconds": 0.0989
+        }
+      },
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite focus -Slice dialogue -RunId f4e43510-9bcc-4149-bdfe-022c88d0021b",
+      "working_diff": true,
+      "status": "PASS"
+    }
+  ],
+  "failed_candidates": [
+    {
+      "run": "1d1f561e-54bb-4b00-997a-2db363db346a",
+      "head": "daaf7aba55248ecbd138849ec832920bcf927535",
+      "checkout_sha256": "bb9f33c90265eede4a4e29d26cd33097e385cb9f4fbd10eff14cdf7863ae9420",
+      "inputs": "edca67a8f3431a4c9ae3332b7cc57137602d7e80eca4384031f0782c993c0eb6",
+      "exit": 1,
+      "seconds": 623.1972374,
+      "steps": {
+        "list": {
+          "exit": 0,
+          "seconds": 2.9446
+        },
+        "python": {
+          "exit": 1,
+          "seconds": 584.7067,
+          "passed": 5684
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 3.0546
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 29.6289,
+          "passed": 258
+        }
+      },
+      "reason": "test_receipt_contract12::test_full_route / 1.low",
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite final -RunId 1d1f561e-54bb-4b00-997a-2db363db346a",
+      "status": "FAIL"
+    },
+    {
+      "run": "b8a574e0-d954-4c03-8def-55e0d048a5f0",
+      "head": "7a889397deff6981bf2987ccd8819b7908fcb60a",
+      "checkout_sha256": "f384817bc513048595f7db3fc8f48e62748f80b634ff707f9f0cd9c671251bde",
+      "inputs": "5766e7f65fa43afb27166254b28f5780e471c56a827873819a65afa8d3ce7e02",
+      "exit": 1,
+      "seconds": 7364.3964533,
+      "steps": {
+        "list": {
+          "exit": 0,
+          "seconds": 2.8735
+        },
+        "python": {
+          "exit": 0,
+          "seconds": 584.2095,
+          "passed": 5688
+        },
+        "lint": {
+          "exit": 0,
+          "seconds": 2.9806
+        },
+        "unit": {
+          "exit": 0,
+          "seconds": 28.7386,
+          "passed": 258
+        },
+        "build": {
+          "exit": 0,
+          "seconds": 9.4799
+        },
+        "index": {
+          "exit": 0,
+          "seconds": 0.4248
+        },
+        "edge": {
+          "exit": 1,
+          "seconds": 5791.1467,
+          "listed": 996,
+          "passed": 992,
+          "failed": 4,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "coach351.spec.ts:55:1 › PC asks all twelve studio requests",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1366",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1536",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1920"
+          ]
+        },
+        "ids": {
+          "exit": 1,
+          "seconds": 0.2055
+        },
+        "selection": {
+          "exit": 0,
+          "seconds": 1.2385
+        },
+        "edge-00": {
+          "exit": 1,
+          "seconds": 221.3148,
+          "listed": 57,
+          "passed": 54,
+          "failed": 3,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1366",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1536",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1920"
+          ]
+        },
+        "ids-00": {
+          "exit": 1,
+          "seconds": 0.1016
+        },
+        "edge-10": {
+          "exit": 1,
+          "seconds": 254.31,
+          "listed": 57,
+          "passed": 54,
+          "failed": 3,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1366",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1536",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1920"
+          ]
+        },
+        "ids-10": {
+          "exit": 1,
+          "seconds": 0.1003
+        },
+        "edge-01": {
+          "exit": 1,
+          "seconds": 223.5076,
+          "listed": 57,
+          "passed": 54,
+          "failed": 3,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1366",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1536",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1920"
+          ]
+        },
+        "ids-01": {
+          "exit": 1,
+          "seconds": 0.0996
+        },
+        "edge-11": {
+          "exit": 1,
+          "seconds": 240.2021,
+          "listed": 57,
+          "passed": 54,
+          "failed": 3,
+          "skipped": 0,
+          "retries": 0,
+          "flaky": 0,
+          "missing": [
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1366",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1536",
+            "windows14.spec.ts:6:3 › PC FL Studio decisions and cancellation 1920"
+          ]
+        },
+        "ids-11": {
+          "exit": 1,
+          "seconds": 0.101
+        }
+      },
+      "reason": "coach351 and windows14",
+      "command": "powershell.exe -NoProfile -File .\\tools\\check15.ps1 -Suite final -RunId b8a574e0-d954-4c03-8def-55e0d048a5f0",
+      "status": "FAIL",
+      "runtime": "afe7afa7cd90a19de35737c7f53850f61440a4b2eec2a0c36db38caf58ed8348"
+    }
+  ],
+  "targeted_edge": {
+    "run": "57eb2e1c-4df0-48ee-8d94-8ff69e2f7742",
+    "command": "npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 coach351.spec windows14.spec --output=<results>",
+    "working_diff": true,
+    "exit": 0,
+    "seconds": 41.1713188,
+    "log_sha256": "412bc5c82b1eda77a8c0bd90624a080f5bc156a7702fc9e2eb2b30587f2182f1",
+    "passed": 11
+  },
+  "before_lock": {
+    "commands": {
+      "review": "python -m pytest -q tests/test_review120.py tests/test_review130.py tests/test_review140.py tests/test_review150.py tests/test_overnight151.py --tb=short",
+      "transfer": "python -m tools.transfer151",
+      "eval": "python -m tools.eval15 \"$env:DAW_RUN/score\"",
+      "listing": "npm.cmd --prefix frontend run test:e2e:pc -- --workers=1 --list"
+    },
+    "runs": [
+      {
+        "run": "016c606e-5c8b-479a-89e9-c81958026d44",
+        "subsequent_code_commit": "daaf7aba55248ecbd138849ec832920bcf927535",
+        "steps": {
+          "review": {
+            "exit": 0,
+            "seconds": 14.3089298,
+            "log_sha256": "e10693d534bc0041e532889d52f42c564d259f52b81f0c4a9d2635f8c9361e65",
+            "passed": 241
+          },
+          "transfer": {
+            "exit": 0,
+            "seconds": 2.3273684,
+            "log_sha256": "82df75b04aece3a2fdeb72028b3408f8ceaf54fe6c2a7406b153639eec068c2a"
+          },
+          "eval": {
+            "exit": 0,
+            "seconds": 30.4608761,
+            "log_sha256": "07f7db0aa41c832d4eb26d96c6bdbba4c4d4c52b58da8324aaa6427a720d4685"
+          },
+          "listing": {
+            "exit": 0,
+            "seconds": 2.901075,
+            "log_sha256": "2ba86b3a388c2265b667568785f071673f396e6ef461b722b56756fcaea8cb39"
+          }
+        },
+        "transfer_unique_true": 12,
+        "graph_agent": {
+          "00": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "02ef7c73c8e61dbca190abf0a09479c2314f4d0258fd18f1fa074a171b66ab7c"
+          },
+          "01": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "df31f9e2ad33f762a131b183b5103cdb258892dc252cb0dfd3d287b2439e86f1"
+          },
+          "10": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "f0401757ad1a22096e102e17c2fd4ef58a2544f8a74c0b276c422698d22840c3"
+          },
+          "11": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "098e12b97e5a4f4219f870e478f7e175f7e02e5167389ad88a627f9061d8c649"
+          }
+        }
+      },
+      {
+        "run": "99ca9b09-d893-4506-94b4-ac3c4270ce45",
+        "subsequent_code_commit": "7a889397deff6981bf2987ccd8819b7908fcb60a",
+        "steps": {
+          "review": {
+            "exit": 0,
+            "seconds": 14.3508305,
+            "log_sha256": "5094a957ec782e143fca2e657a1536c4e7b96a7a7ec876d89afeb80b8278f0fe",
+            "passed": 241
+          },
+          "transfer": {
+            "exit": 0,
+            "seconds": 2.3492643,
+            "log_sha256": "82df75b04aece3a2fdeb72028b3408f8ceaf54fe6c2a7406b153639eec068c2a"
+          },
+          "eval": {
+            "exit": 0,
+            "seconds": 30.2415746,
+            "log_sha256": "07f7db0aa41c832d4eb26d96c6bdbba4c4d4c52b58da8324aaa6427a720d4685"
+          },
+          "listing": {
+            "exit": 0,
+            "seconds": 2.9218156,
+            "log_sha256": "2ba86b3a388c2265b667568785f071673f396e6ef461b722b56756fcaea8cb39"
+          }
+        },
+        "transfer_unique_true": 12,
+        "graph_agent": {
+          "00": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "26c175b20013bcbb37e4b33b9439f61c861c5610c2dcf7252e0a7172e1ea73d8"
+          },
+          "01": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "0fda517c49c87a380e82345e0fe26f8ec726eab5bf5575f0e72229431ce027a2"
+          },
+          "10": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "22c513439bc254ce9581aa93404755e415bdb5debcb58e95a3f2a707e0628adf"
+          },
+          "11": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "9a51c64b16c56b51d3163363961ddaf044127d5033d9235d1c930127a64d76e1"
+          }
+        }
+      },
+      {
+        "run": "43507e3d-9604-403d-b76a-ad475dbfde87",
+        "subsequent_code_commit": "a1ad174a2097444cf743b2e7b2e871ac7cad2b26",
+        "steps": {
+          "review": {
+            "exit": 0,
+            "seconds": 14.0113423,
+            "log_sha256": "61f137d04637dd0f12de7afc10d94b5a52bfdec45e05bb2d56e1b35c6013e7bd",
+            "passed": 241
+          },
+          "transfer": {
+            "exit": 0,
+            "seconds": 2.3486791,
+            "log_sha256": "82df75b04aece3a2fdeb72028b3408f8ceaf54fe6c2a7406b153639eec068c2a"
+          },
+          "eval": {
+            "exit": 0,
+            "seconds": 30.1497769,
+            "log_sha256": "07f7db0aa41c832d4eb26d96c6bdbba4c4d4c52b58da8324aaa6427a720d4685"
+          },
+          "listing": {
+            "exit": 0,
+            "seconds": 2.9764471,
+            "log_sha256": "2ba86b3a388c2265b667568785f071673f396e6ef461b722b56756fcaea8cb39"
+          }
+        },
+        "transfer_unique_true": 12,
+        "graph_agent": {
+          "00": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "24518b556087b708a22a6c8b64dfe20332ee442d130ede7a7103c6408a3c3cdf"
+          },
+          "01": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "304ea2058b7f2110303d15c22896407e00cd460e7e81a294a08ceaf0c7d84290"
+          },
+          "10": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "efd26021f6193bc1ea0b8797581466c7b4e86c373fcee0247033f92166232ba7"
+          },
+          "11": {
+            "rows": 240,
+            "unchanged": 240,
+            "original": 239,
+            "original_missed": [
+              3
+            ],
+            "source151": 240,
+            "sha256": "fb4782c1143febf49cf54a3b906d6597a3bf2ced792acbd5cfd7c4c8ee1c5801"
+          }
+        }
+      }
+    ]
+  },
+  "final": {
+    "run": "30c4bf03-48a8-496a-9441-0e16f4063980",
+    "sha": "a1ad174a2097444cf743b2e7b2e871ac7cad2b26",
+    "checkout_sha256": "aed9041d0d632dd6af17c4b932d916d09d11aca1033f327c17d01f417a303331",
+    "inputs": "b0088f50da186e09648aa8c955f38e7b72f3050f6a3937fa2f38cecfed2d918e",
+    "runtime": "86c04a03d4591800d093fe0d8626fd81a85d42e90b9911b35bdcf632402f2613",
+    "frontend": "1f14b2ccf1fdffb192079525107a68d954341df96b7bcdcf8a5116c27c26ca6d",
+    "contract": "15.0.1-text-2",
+    "wall_seconds": 7285.4747827,
+    "assets": 35,
+    "dist_manifest": "e74a58cee5830a9ab69fe92c5fcf38d067b4ce994dcaaeca3aacda69cb8d683f",
+    "steps": {
+      "list": {
+        "flags": "00",
+        "seconds": 2.9543,
+        "exit": 0,
+        "out": "2c385d3857bf79f5515e15a6c93b855ffcc2cb0912d61f179869aceefda87c15",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false,
+        "retained": 991,
+        "new": [
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns button first"
+          ],
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns typed"
+          ],
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns typed first"
+          ],
+          [
+            "intent151.spec.ts",
+            "PC Pattern preserves the other channel in both directions"
+          ],
+          [
+            "teaching151.spec.ts",
+            "PC confirmed Trap velocities and Gemini preview stay aligned"
+          ]
+        ],
+        "missing": [],
+        "duplicate": []
+      },
+      "python": {
+        "flags": "00",
+        "seconds": 584.8182,
+        "exit": 0,
+        "out": "8d037ff901346bdef67a28c1b7e22321aa993fec96e292dda2992d3c0e749826",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false,
+        "passed": 5696,
+        "suites": {
+          "tests/test_overnight151.py": 38,
+          "tests/test_review120.py": 60,
+          "tests/test_review130.py": 48,
+          "tests/test_review140.py": 57,
+          "tests/test_review150.py": 38,
+          "tests/test_runner151.py": 8
+        }
+      },
+      "lint": {
+        "flags": "00",
+        "seconds": 2.9518,
+        "exit": 0,
+        "out": "399ffefef45afc338fb2beb3f32be9b3e0508212fef8cd8fecc6533361fcd8c9",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "unit": {
+        "flags": "00",
+        "seconds": 28.5049,
+        "exit": 0,
+        "out": "525aee42215227169d429c43ec5235a529152469b706a0d02aabb18830b5294f",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false,
+        "passed": 258
+      },
+      "build": {
+        "flags": "00",
+        "seconds": 9.5994,
+        "exit": 0,
+        "out": "5b0a9d1cea948fe571b1ea9e90bec423c2d0cc90b88e7589624925f0847af07a",
+        "err": "95c08edc9e6e7796c2b6698d7de06e11aacc8589e3c6e4bb25b7ffdae5f64fcd",
+        "stderr": true
+      },
+      "index": {
+        "flags": "00",
+        "seconds": 0.4467,
+        "exit": 0,
+        "out": "f1cbf79eb5228a9afa092622ba88266e9f550cc3d04e37c07c6fd3d4afe876f8",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "edge": {
+        "flags": "00",
+        "seconds": 5777.6835,
+        "exit": 0,
+        "out": "cc877e9f898258894935d5c333c88ca1a2d52239268cfe5d5d477448ca21d0c1",
+        "err": "19a059758d13f97a7eec5859806116ae1ffab1410b60f224c1e9b19118c3a7f4",
+        "stderr": true,
+        "coverage": {
+          "status": "PASS",
+          "project": "msedge",
+          "workers": 1,
+          "files": 120,
+          "listed": 996,
+          "unique": 996,
+          "passed": 996,
+          "missing": [],
+          "unexpected": [],
+          "retries": 0,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "did not run": 0,
+          "interrupted": 0,
+          "log_sha256": "cc877e9f898258894935d5c333c88ca1a2d52239268cfe5d5d477448ca21d0c1",
+          "images": 641
+        },
+        "time_sha256": "1d4bd37e66eea435beaa30885deae6e68f2f13977990ebf12b050ca19950bc10",
+        "metrics_ms": {
+          "ms": 5766944,
+          "appMs": 177235,
+          "backendMs": 2367223.3,
+          "indexMs": 12467,
+          "browserFixtureMs": 346
+        }
+      },
+      "ids": {
+        "flags": "00",
+        "seconds": 0.2042,
+        "exit": 0,
+        "out": "16f6570cb58e87e31ded77276010a610a2dbd6cd22a0f6f8e74e75e271f0d78a",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "selection": {
+        "flags": "00",
+        "seconds": 1.2635,
+        "exit": 0,
+        "out": "a9ce48535d1f45d291d44db7c3f6d9c04896e1c904675456855d65222a28fa78",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false,
+        "retained": 52,
+        "new": [
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns button first"
+          ],
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns typed"
+          ],
+          [
+            "dialogue151.spec.ts",
+            "PC three connected drum turns typed first"
+          ],
+          [
+            "intent151.spec.ts",
+            "PC Pattern preserves the other channel in both directions"
+          ],
+          [
+            "teaching151.spec.ts",
+            "PC confirmed Trap velocities and Gemini preview stay aligned"
+          ]
+        ],
+        "missing": [],
+        "duplicate": []
+      },
+      "edge-00": {
+        "flags": "00",
+        "seconds": 204.2289,
+        "exit": 0,
+        "out": "231ce0bddbf4471a59d75c75df5c5ed733031dfaefdab6a1944086e0785f41a0",
+        "err": "3811a74060a73b8465412cd2e8636049704273af30aed8c50d06c174f2be5c37",
+        "stderr": true,
+        "coverage": {
+          "status": "PASS",
+          "project": "msedge",
+          "workers": 1,
+          "files": 16,
+          "listed": 57,
+          "unique": 57,
+          "passed": 57,
+          "missing": [],
+          "unexpected": [],
+          "retries": 0,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "did not run": 0,
+          "interrupted": 0,
+          "log_sha256": "231ce0bddbf4471a59d75c75df5c5ed733031dfaefdab6a1944086e0785f41a0",
+          "images": 60
+        },
+        "time_sha256": "ce086673edf4b706e2900552f5caaac500d73131cdadd480fca9aa1b3d1bffb3",
+        "metrics_ms": {
+          "ms": 201523,
+          "appMs": 7937,
+          "backendMs": 107433.7,
+          "indexMs": 671,
+          "browserFixtureMs": 350
+        }
+      },
+      "ids-00": {
+        "flags": "00",
+        "seconds": 0.0996,
+        "exit": 0,
+        "out": "966929a7c30ca2a324af95e052216d23b954b7dcb90b101da588665928748906",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "edge-10": {
+        "flags": "10",
+        "seconds": 235.6931,
+        "exit": 0,
+        "out": "e803811ac4a98c113a096cb6a412526b502166295e52f128cf8ed30a3aa0c4da",
+        "err": "d042aeefa0fd098bb1ef1c8b56403c3f894b07a2367416989fd5bbd339c01a71",
+        "stderr": true,
+        "coverage": {
+          "status": "PASS",
+          "project": "msedge",
+          "workers": 1,
+          "files": 16,
+          "listed": 57,
+          "unique": 57,
+          "passed": 57,
+          "missing": [],
+          "unexpected": [],
+          "retries": 0,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "did not run": 0,
+          "interrupted": 0,
+          "log_sha256": "e803811ac4a98c113a096cb6a412526b502166295e52f128cf8ed30a3aa0c4da",
+          "images": 61
+        },
+        "time_sha256": "458e3ded746b372441b6a28141b290def506e8faa16a72e4ae91addf1f85cfb4",
+        "metrics_ms": {
+          "ms": 232868,
+          "appMs": 7998,
+          "backendMs": 107790.8,
+          "indexMs": 738,
+          "browserFixtureMs": 347
+        }
+      },
+      "ids-10": {
+        "flags": "10",
+        "seconds": 0.1,
+        "exit": 0,
+        "out": "3df19512dee0d94bd414b9ae3948aac94ffd954d13e164f9f050fa2a17cf6386",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "edge-01": {
+        "flags": "01",
+        "seconds": 208.5974,
+        "exit": 0,
+        "out": "4c9da357416db973b3164aaf3599d3799cb9a6ecf953e914aa378a91f1ab17c7",
+        "err": "1e203c5c679af95c4655622d9df04819662e0543e7dc8727278a9e3d6f9ecc7e",
+        "stderr": true,
+        "coverage": {
+          "status": "PASS",
+          "project": "msedge",
+          "workers": 1,
+          "files": 16,
+          "listed": 57,
+          "unique": 57,
+          "passed": 57,
+          "missing": [],
+          "unexpected": [],
+          "retries": 0,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "did not run": 0,
+          "interrupted": 0,
+          "log_sha256": "4c9da357416db973b3164aaf3599d3799cb9a6ecf953e914aa378a91f1ab17c7",
+          "images": 62
+        },
+        "time_sha256": "7d0eab647abf289f53c95b1e25ed50ae17fe3d57d57b500d2f41d78e1dbb9a37",
+        "metrics_ms": {
+          "ms": 205852,
+          "appMs": 8096,
+          "backendMs": 107600.7,
+          "indexMs": 650,
+          "browserFixtureMs": 358
+        }
+      },
+      "ids-01": {
+        "flags": "01",
+        "seconds": 0.1045,
+        "exit": 0,
+        "out": "8ff0b52c2ecb9d71d420bf31d98f5613eb974f5558be2e9499a84fa635cfbd8f",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      },
+      "edge-11": {
+        "flags": "11",
+        "seconds": 224.3912,
+        "exit": 0,
+        "out": "e6648bb255186fcbb28243709d753d104cf9e7f8e4ca8fb4756d4248e2e71fb1",
+        "err": "1b070e2f8afad34adceda2392bd292cab681b7c0ffc329c95eb0a33d71b44668",
+        "stderr": true,
+        "coverage": {
+          "status": "PASS",
+          "project": "msedge",
+          "workers": 1,
+          "files": 16,
+          "listed": 57,
+          "unique": 57,
+          "passed": 57,
+          "missing": [],
+          "unexpected": [],
+          "retries": 0,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "did not run": 0,
+          "interrupted": 0,
+          "log_sha256": "e6648bb255186fcbb28243709d753d104cf9e7f8e4ca8fb4756d4248e2e71fb1",
+          "images": 63
+        },
+        "time_sha256": "160f6f75756730428cc0392d2c34890a842e175c1d9efc13ed4b718a700adb89",
+        "metrics_ms": {
+          "ms": 221652,
+          "appMs": 8050,
+          "backendMs": 107347.0,
+          "indexMs": 649,
+          "browserFixtureMs": 348
+        }
+      },
+      "ids-11": {
+        "flags": "11",
+        "seconds": 0.1008,
+        "exit": 0,
+        "out": "c9239bdf97aa4f564a4cfddd0281caa15ab37cb47c012418660f43ee8e746ed4",
+        "err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": false
+      }
+    },
+    "total_seconds": 7281.742,
+    "callbacks": 0,
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\tools\\check15.ps1 -Suite final -RunId 30c4bf03-48a8-496a-9441-0e16f4063980",
+    "exit": 0,
+    "status": "PASS"
+  },
+  "visual_review": {
+    "keyboard": "Enter",
+    "focus": true,
+    "third_turn": {
+      "1366x768@125%": "3e9383ac1442052343a0e489d6e8841553f912c3261d013ef03238afa1140d50",
+      "1366x768@100%": "45c1e917a13e88e8e6ad171684f0e65a113fd4afa98e14a7646ff9090db79d33",
+      "1536x864@125%": "b0544b7f79dab5a4276b5343c8ca11b3980e5ed90771fa169adf25aef9fac70b",
+      "1536x864@100%": "c0b8efca49948c9e3ce8b7ca775aabc1f7db8610fd24a467a6ac11c19640598b",
+      "1920x1080@125%": "0b9864692383dbc19c9650e089e4a6a5cd9ec4832bc4105573a0a5f0345faa60",
+      "1920x1080@100%": "19361a8c547695b001117dac7ff1fda09d91da538081a354627d2f63d76eab0d"
+    },
+    "pattern_both_directions": true,
+    "velocity_snare": [
+      -6,
+      0
+    ],
+    "note": "1536x864@100% focus near lower edge"
+  },
+  "warnings": [
+    "Starlette anyio alias",
+    "Altair deprecation",
+    "React Router use client",
+    "Node NO_COLOR",
+    "Tcl/Tk unavailable for legacy dialogs"
+  ],
+  "gemini": {
+    "mock": {
+      "status": "MOCK PASS",
+      "command": "python -m tools.live15 --dry-run",
+      "run": "dry-1798497863555342100",
+      "sha": "a1ad174a2097444cf743b2e7b2e871ac7cad2b26",
+      "runtime": "86c04a03d4591800d093fe0d8626fd81a85d42e90b9911b35bdcf632402f2613",
+      "frontend": "1f14b2ccf1fdffb192079525107a68d954341df96b7bcdcf8a5116c27c26ca6d",
+      "contract": "15.0.1-text-2",
+      "exit": 0,
+      "seconds": 13.601266,
+      "log_sha256": "917f795971eb6cef5997e662c39f7fb807f36101551a8a5c421d2b1359c47124",
+      "fields": [
+        "exercise",
+        "explanation",
+        "follow_up",
+        "hypothesis",
+        "self_check",
+        "uncertainty"
+      ],
+      "cases": {
+        "G1": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 5,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "ed65214dd3cb2c9f20af1f4b3cbad90ab2d3fc20f0cb204809e021943570c45e"
+        },
+        "G2": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 4,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "d10ed82042c67927a2252e4552b463253005a31f119c915971c2c36cc444fe8f"
+        },
+        "G3": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 3,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "284571abd9b070bc716c97f8ffc7abd8bc111e167ffb9618ffac65523fc18a71"
+        },
+        "G4": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 2,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "b31644197c3c70d0d3112d56c46a7049cce3910e16babfbadac5140cc8d0969b"
+        },
+        "G5": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 1,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "bce670d75dce9ae4ea1a941f5d97f6739e49effa8bddab153b1c5abd0701d4ea"
+        },
+        "G6": {
+          "status": "PASS",
+          "calls": 1,
+          "http": 200,
+          "remaining": 0,
+          "fields": 6,
+          "displayed": true,
+          "trace_sha256": "a78a4b813af4ed1a87b22ce049c04d5d211a97bc13aee1b52335f208cc813f8c"
+        }
+      },
+      "session_tests": "dialogue151.spec.ts",
+      "fallback": "test_gain_gate_returns_local_card_and_no_unverified_text"
+    },
+    "live": {
+      "status": "LIVE BLOCKED",
+      "authorized": 0,
+      "requests": 0,
+      "additional_usd": 0,
+      "prior_estimated_usd": 0.008467,
+      "command": "python -m tools.live15 --report",
+      "exit": 0
+    }
+  },
+  "kit": {
+    "status": "PASS",
+    "run": "4946fa26-02ae-4c8d-9f54-99a73c545b20",
+    "sha": "a1ad174a2097444cf743b2e7b2e871ac7cad2b26",
+    "runtime": "86c04a03d4591800d093fe0d8626fd81a85d42e90b9911b35bdcf632402f2613",
+    "integrity": {
+      "sha256": "0016686907b3a30fc84d9040dc58a7fe478ccac4bfc140b545180f2849a5db18",
+      "pc15": "15.0.1-pc",
+      "wheels": 60,
+      "files": 912,
+      "lessons": 350,
+      "manifest": 850,
+      "manifest_sha256": "477fa11458791b269e96d87e11648dbd1cfdf849c65a4032aacbccb36daf51e2",
+      "offline_lock_sha256": "4b48cb16d721352752c46161aafc09ddbd7e8289c5e103828f7f506f52ce72b5",
+      "zip_bytes": 138328237
+    },
+    "exit": 0,
+    "total_seconds": 347.718047,
+    "commands": [
+      "python release_windows.py --wheels .local-grading/v10-wheels --preview-wheels .local-grading/v2-wheels --output <new-run>",
+      "install.cmd --no-pause",
+      "python -m pip check",
+      "python -m pytest -q --tb=short"
+    ],
+    "tcl_tk": false,
+    "pip_check": true,
+    "install_log_sha256": "c6938f48fe371acf5bd89f6134079851f047b3150fcfb8ea2f494ea1b2fc6aaa",
+    "tests": {
+      "passed": 1699,
+      "warnings": 2,
+      "seconds": 262.3,
+      "log_sha256": "e455f76c81c0e865cd77bb296e2db474b2b6815451978dbd4633ae87f02bb12b"
+    },
+    "persistence": {
+      "run": "accc5e01-4133-403c-8874-2caf3df866eb",
+      "exit": 0,
+      "seconds": 10.7086152,
+      "log_sha256": "2d2f26b2870c046ecbe9b95c237efcc67bc8be3f66f3c9e2498469fa9d399af7",
+      "command": "python -m tools.kit14 <kit>",
+      "starts": 4,
+      "persistence": true,
+      "backup_restore": true,
+      "original_unchanged": true
+    },
+    "upgrade": {
+      "run": "42bf8044-84b2-42de-958a-bcfca647d761",
+      "exit": 0,
+      "seconds": 9.4917994,
+      "log_sha256": "b6ff02753841c7bff1c22ebb453217ac5318c5f1dd860255a0f9434810aae357",
+      "command": "python -m tools.upgrade15 <kit>",
+      "starts": 2,
+      "schema": 2,
+      "unchanged": true,
+      "source": "202f76bb2531254b1a20725503d735879ee3311d",
+      "files_checked": 755,
+      "port": 8765
+    }
+  },
+  "learners": {
+    "run": "c0beac9a-fb0f-4c07-a1c7-faff60970346",
+    "command": "python -m tools.panel151 collect (15.0, 15.0.1) + export",
+    "seconds": 8.0917373,
+    "exit": 0,
+    "status": "NOT RUN",
+    "pairs": 36,
+    "changed": 15,
+    "same": 21,
+    "changes_vs_blind3": 1,
+    "forms": 2,
+    "rows_each": 72,
+    "ratings": 0
+  },
+  "fl_studio_human": "NOT RUN"
+}

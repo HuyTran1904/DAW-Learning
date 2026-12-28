@@ -124,3 +124,15 @@ b8a574e0-d954-4c03-8def-55e0d048a5f0, exit 1 (7364,40 s). 5688 Python, lint, 258
 ## 2026-12-29T03:42:25 · PC 15.0.1 · Kiểm lại sau hai lỗi Edge
 
 7a88939 + diff. -Suite focus intent 27f08ccb-9eda-4667-a358-35b54c82ccaa đạt 585 Python, 7 Vitest, 7 Edge (70,56 s). Dialogue f4e43510-9bcc-4149-bdfe-022c88d0021b 70 Python, 3 Vitest, 21 Edge (105,44 s). Edge coach351.spec và windows14.spec 57eb2e1c-4df0-48ee-8d94-8ff69e2f7742 11/11 (41,17 s). Kiểm trước khóa 43507e3d-9604-403d-b76a-ad475dbfde87 đạt 241/241 Python (14,01 s), transfer 12/12 (2,35 s), eval (30,15 s) giữ đúng ID, 239/240 gốc và 240/240 khi thêm source151 cho Quantizer ID 3 ở cả 00, 10, 01, 11. Danh sách Edge 996 gồm đủ 991 cũ và 5 mới. Các lệnh đều exit 0, git diff --check sạch. Tiếp theo chốt SHA, -Suite final với GUID mới, giữ nguyên dist và mã đến khi kết thúc.
+
+## 2026-12-29T05:52:08 · PC 15.0.1 · Nghiệm thu Windows · PASS
+
+Lượt kiểm toàn bộ 30c4bf03-48a8-496a-9441-0e16f4063980 trên mã a1ad174a2097444cf743b2e7b2e871ac7cad2b26 kết thúc lúc 05:43:58. Exit 0 sau 7285,47 s. Đối chiếu đủ marker, fingerprint, runtime, log và ID. Python 5696/5696 gồm 241 ca gốc và phụ lục. Lint, 258/258 Vitest, TypeScript, build và index qua. Edge 996/996 và 4 × 57/57, giữ toàn bộ ID cũ. Không retry, skip, flaky hoặc lỗi callback. Xem sáu ảnh focus ở 100% và 125%, hai hướng Pattern và hai kết quả snare. Runtime 86c04a03d4591800d093fe0d8626fd81a85d42e90b9911b35bdcf632402f2613. Bằng chứng trong docs/v15.0.1/validation.json.
+
+MOCK PASS. tools.live15 --dry-run dry-1798497863555342100 exit 0 (13,60 s), G1–G6 trên đúng mã, sáu biên nhận và 36 trường hiển thị. Có kiểm riêng ba lượt trong cùng phiên và quay về offline khi vượt căn cứ. LIVE BLOCKED, không gọi Gemini thật và không phát sinh phí.
+
+## 2026-12-29T05:52:09 · PC 15.0.1 · Bộ cài · PASS và bàn giao
+
+Bộ cài 4946fa26-02ae-4c8d-9f54-99a73c545b20 dựng mới, cài ngoại tuyến và kiểm xong lúc 05:50. Exit 0 (347,72 s). SHA-256 0016686907b3a30fc84d9040dc58a7fe478ccac4bfc140b545180f2849a5db18. 350 bài, 60 wheel, 850 tệp kiểm theo manifest, runtime trùng a1ad174, 1699/1699 pytest (262,30 s). Thiếu Tcl/Tk cho hai hộp thoại cũ, dùng --console. tools.kit14 accc5e01-4133-403c-8874-2caf3df866eb exit 0 sau 10,71 s, bốn lần khởi động và khôi phục trên thư viện riêng. Đối chiếu đủ 755 tệp nguồn 202f76bb. tools.upgrade15 42bf8044-84b2-42de-958a-bcfca647d761 exit 0 sau 9,49 s, sổ 15.0 → 15.0.1 → 15.0 không đổi, start-v2.cmd qua hai lần. Cổng 8765 trống sau kiểm.
+
+Học viên NOT RUN. Hai phiếu trống 36 cặp tại .local-grading/v151/c0beac9a-fb0f-4c07-a1c7-faff60970346/forms, giữ nguyên blind3. Chỉ tổng hợp sau khi có hai đánh giá độc lập. Xem docs/v15.0.1/REVIEW.md. Bản bàn giao chỉ cập nhật tài liệu, không nối lại lượt kiểm đã kết thúc, không push hoặc phát hành.
