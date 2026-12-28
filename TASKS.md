@@ -1875,3 +1875,8 @@ e80558c6 đủ ca nhưng còn traceback của asyncio Windows. Đã tái hiện 
 Lượt fbf54635-91ac-454c-a462-b386f4d2d765 kết thúc mã 0, 4.886 pytest, lint, typecheck, 257 Vitest, build, 962/962 Edge và cùng 23/23 mỗi cấu hình, hết traceback. Đã kiểm 12 hash log đầu ra, KB, hash đề 48 và gói kit14e. 72/72 sau cài và rollback14e đọc được sổ ở cả 74cd81c và 97da8f8. Xem docs/v14/build.json và TEST-RESULTS.md. Không còn tiến trình thử. Chỉ thay đổi hồ sơ bàn giao sau ứng viên. Mở từ nguồn bằng `.\start-v2.cmd`.
 
 Giữ Graph và Agent tắt mặc định, còn I08.10, ca 72 bộ cũ. Chưa kết luận dạy tốt hơn. LIVE BLOCKED, 0 USD, không tự chạy lại. Nếu xem xét tiếp, kiểm quyền bằng `.\.venv\Scripts\python.exe -m tools.live14 --report` rồi đối chiếu LIVE-GEMINI.md. Chờ chấm độc lập theo EVAL.md với phiếu trống blind14b/forms, nghe thực tế và học viên tự nguyện ở 48 giờ, 7 ngày. Chưa phát hành. Năm tài liệu đầu vào chưa theo dõi vẫn nằm ngoài commit.
+
+
+## 28/12/2026 · Mốc 0 từ 5b5da67
+
+before/test.log exit 1, 130/165. base14 exit 0, 300/300 ×4, FTS 342/350. Xem docs/v15/BASELINE.md và EVAL.md. Model list HTTP 200, không gọi sinh. Tiếp sửa 14.0.1.
