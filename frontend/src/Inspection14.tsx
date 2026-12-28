@@ -61,6 +61,7 @@ export function Inspection14({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   </details>;
 }
 function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
+  const [prediction,predict]=useState("");
   const [previous,remember]=useState<string[]>([]);
   const [a,setA]=useState<File>(),[b,setB]=useState<File>(),[result,set]=useState<Result>();
   const [status,say]=useState(""),[busy,wait]=useState(false),[aligned,confirm]=useState(false);
@@ -97,6 +98,9 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
   }
   return <section>
     <p>{round?"C · Tự làm trên đoạn mới, không xem mẫu.":"Dự đoán điểm cần sửa rồi xuất cùng đoạn từ FL Studio."} WAV 0,5–30 s, tối đa 32 MiB hoặc MIDI 512 KiB. Đóng bảng để bỏ dữ liệu tạm.</p>
+    {!round&&<label>Dự đoán trước khi nghe · tùy chọn
+      <input value={prediction} maxLength={180} placeholder="Mình sẽ nghe rõ điểm nhấn nào?" onChange={e=>predict(e.target.value)}/>
+    </label>}
     <div className="inspectInputs">
       <label>{round?"Đoạn C":"Nguồn A"}<input key={round} type="file" accept=".wav,.mid,.midi" onChange={e=>{clear();setA(e.target.files?.[0])}}/></label>
       <label>Phong cách thử<select value={style} onChange={e=>{clear();choose(e.target.value)}}><option value="">Tự chọn</option>{styles.map(k=><option key={k}>{k}</option>)}</select></label>
@@ -134,8 +138,9 @@ function Desk({stop,teacher}:{stop?:()=>void;teacher?:boolean}){
       (!result||b&&!result.pair&&!result.midi_b)&&<button disabled={!a||!!b&&!aligned} onClick={()=>void run()}>{b?"So A với B":round?"Đo C":"Đo A"}</button>}
     <div role="status">{status}</div>
     {(result?.pair||result?.midi)&&!round&&<>
+      {prediction&&<p>Dự đoán ban đầu · {prediction}</p>}
       <label>Bạn đổi gì, nghe thấy gì và khi nào sẽ hoàn tác?<textarea value={why} onChange={e=>explain(e.target.value)}/></label>
-      <button disabled={!why.trim()} onClick={()=>{remember([result.source,result.pair?.revision??result.revision_b??""]);clear();setA(undefined);next(1)}}>Tự thử đoạn C</button>
+      <button disabled={!why.trim()} onClick={()=>{remember([result.source,result.pair?.revision??result.revision_b??""]);clear();predict("");setA(undefined);next(1)}}>Tự thử đoạn C</button>
     </>}
   </section>;
 }

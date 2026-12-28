@@ -100,6 +100,12 @@ def draft(q:Question,a:Advice) -> Pending|None:
                if p.operation=="edit" and p.direction and p.field in ("force","length","gain","tempo")]
         if a.conversation and a.conversation.drum_moves:
             edits=[f"force {m.target} {m.direction:+d} "+("ramp" if m.ramp else "selection") for m in a.conversation.drum_moves]
+        if "fl-edit" in ids and "Ctrl+D" in a.next_action:
+            edits=["Bỏ chọn các nốt Piano roll. Giữ nguyên vị trí và trường độ."]
+        if "fl-score-log" in ids:
+            edits=["Tìm nốt đã chơi còn trong bộ đệm, kiểm trên Pattern trống."]
+        if "fl-pattern" in ids and "Ctrl+X" in a.next_action:
+            edits=["Tách riêng hi-hat và giữ clap, không ghi đè mẫu có nốt."]
         steps=tuple(edits[:4]) or tuple("Kiểm thao tác "+i for i in ids)
         if any(PRIVATE.search(f) for f in facts):
             return None

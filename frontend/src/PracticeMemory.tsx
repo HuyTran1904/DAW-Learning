@@ -107,6 +107,10 @@ export function PracticeMemory({profile,report,a,b,independent,swing,locked}:Pro
         {plan&&<section>
           <strong>{labels[plan.skill]} · {plan.independent} lượt tự làm khác nhau</strong>
           <p>{plan.exercise}</p><p>{plan.check}</p>
+          <details><summary>Em làm rồi mà chưa đạt</summary>
+            <p>Solo phần đang tập, đếm phách rồi bật lại nền. So cùng một ô trước và sau khi thay đúng một yếu tố.</p>
+            <p>{plan.skill==="balance"?"Mở bản xuất stereo và kiểm từng kênh trước khi gộp mono.":plan.skill==="dynamics"?"Kiểm nốt và kênh MIDI. Nếu cột lực đổi mà tai không nghe khác, thử nhạc cụ có phản ứng với lực đánh.":"Kiểm đúng kênh, PPQ và mốc đầu ô khi xuất MIDI. Nếu là độ nhún có chủ ý, giữ bản gốc."}</p>
+          </details>
           <small>{plan.reason} Kết quả chỉ áp dụng cho bài này.</small>
           <p>{plan.transfer?"Đã vận dụng lại đúng tiêu chí trên đầu vào khác.":"Chưa đủ dữ liệu để xác nhận vận dụng lại."}</p>
           {plan.missed.map(t=><p key={t}>Lỡ mốc 48 giờ · {stamp(t)}</p>)}

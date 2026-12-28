@@ -138,8 +138,9 @@ export function MixCoach({
   const settings=useProvider();
   const [override, enable] = useState<boolean>();
   const local=override ?? (!ear && settings?.provider==="ollama");
-  const [teacher,useTeacherMode]=useState(false);
-  const cloud=!teacher && !ear && !local && settings?.provider==="gemini";
+  const [teacher,setTeacher]=useState(false);
+  const [manual,selectManual]=useState(false);
+  const cloud=!manual && !teacher && !ear && !local && settings?.provider==="gemini";
   const [version, choose] = useState<File>();
   const [expanded, expand] = useState(false);
   const [aligned, confirm] = useState(false);
@@ -177,6 +178,7 @@ export function MixCoach({
     advance((n) => n + 1);
     clearAttachment?.();
     clearTurn();
+    setTeacher(false);
     setEditingDaw(false);
     setPrefs(blank);
     style("");
@@ -623,7 +625,7 @@ export function MixCoach({
                 </label>
               )}
               {!blind&&!inCheck()&&<button type="button" aria-pressed={teacher}
-                onClick={()=>{reset();enable(false);useTeacherMode(!teacher)}}>Gemini · gia sư</button>}
+                onClick={()=>{reset();enable(false);selectManual(true);setTeacher(!teacher)}}>Gemini · gia sư</button>}
               <label className="microField">
                 Cách giải thích{" "}
                 <select
@@ -674,7 +676,7 @@ export function MixCoach({
         )}
       </form>
       {teacher&&!blind&&<TeacherControls stop={()=>{
-        reset();useTeacherMode(false);
+        reset();setTeacher(false);
         void stopDaily().then(()=>say("Đã thu hồi quyền hằng ngày.")).catch(()=>say("Đã dừng tại đây. Chưa xác nhận thu hồi ở máy chủ."));
       }}/>}
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
