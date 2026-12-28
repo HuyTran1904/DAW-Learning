@@ -119,7 +119,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
         </p>
       </div>
 
-      <div className="atelierAnalyzeDesk">
+      <div className={"atelierAnalyzeDesk"+(!file?" waitingForFile":"")}>
         <div className="atelierInspectorCol">
           <fieldset
             className="room dropAudio atelierDropBay"
@@ -149,7 +149,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
                   <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
                 </svg>
               </span>
-              <span className="dropPrimaryCopy">Kéo thả tệp WAV / FLAC vào đây</span>
+              <span className="dropPrimaryCopy">{file?"Kéo thả tệp WAV / FLAC vào đây":"Thêm tệp"}</span>
               <input
                 className="srOnlyFile"
                 aria-label="Chọn âm thanh"
@@ -334,7 +334,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               </section>
             </>
           ) : (
-            <StandbyInspectorShell status={busy ? "Đang đo phổ…" : file ? "Chọn Đo âm thanh để xem phổ." : "Chưa chọn tệp âm thanh."} />
+            file && <StandbyInspectorShell status={busy ? "Đang đo phổ…" : "Chọn Đo âm thanh để xem phổ."} />
           )}
         </div>
 

@@ -10,7 +10,7 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
 type Result={source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
-  pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean}};
+  pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const tips={
   "R&B":"Tắt một bè trong khoảng nghỉ của vocal. Hát lại câu chính, giữ bản thưa nếu nghe rõ lời hơn mà vẫn liền câu.",
   Trap:"Solo hi-hat rồi thêm 808 và kick. Thử rút một đuôi 808 trước kick kế. Hoàn tác nếu mất độ nảy.",
@@ -38,7 +38,7 @@ function Signals({r,stop,say}:{r:Result;stop?:()=>void;say:(s:string)=>void}){
   const p=r.pair, x=r.rows[0];
   return <>
     <CoachPlayer key={p?.revision||r.source} clips={r.clips} range={[0,x.length]} say={say} stop={stop}/>
-    {p?<><strong>{p.same_shape?"Hai dạng sóng trùng sau cân mức. Chưa có bằng chứng tiến bộ.":"Nghe lại hai nửa sau khi cân RMS."}</strong>
+    {p?<><strong>{p.uncertain?"Chưa đủ chắc chắn vì tín hiệu gần mức nhiễu lượng tử.":p.same_shape?"Hai dạng sóng trùng sau cân mức trong sai số đo. Chưa có bằng chứng tiến bộ.":"Nghe lại hai nửa sau khi cân RMS."}</strong>
       <p>B trừ A · {num(p.delta)} dB RMS gốc. Khi bật cân RMS, bù A {num(p.trim[0])} dB, B {num(p.trim[1])} dB.
       Mốc chia {num(Math.ceil(x.length*x.rate/2)/x.rate)} s. RMS tuyến tính nửa đầu thay đổi {num(p.changes[0])}, nửa sau {num(p.changes[1])}. To hơn chưa chắc tốt hơn.</p></>:
       <p>{x.rail?"Nghi chạm trần. Hạ gain trước khâu xuất trên bản sao và so lại. Nếu tiếng vỡ vẫn còn, kiểm tra từng tầng.":"Đỉnh mẫu còn dưới trần. Nghe lại quanh đỉnh rồi thử đúng một thay đổi trên bản sao."}</p>}

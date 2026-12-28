@@ -25,8 +25,8 @@ class Clause:
 def normalized(text: str) -> str:
     words=fold(re.sub(r"\b(?:dùng|đúng)\b","use",text,flags=re.I))
     words=re.sub(r"\b(?:ko|k|hong|khg|khum)\b","khong",words)
-    words=re.sub(r"\b(?:veloci ty|veloctiy|velociti|velocty)\b","velocity",words)
-    return " ".join(words.replace("hi-hat","hi hat").split())
+    words=re.sub(r"\b(?:veloci ty|veloctiy|velociti|velocty|vel|velocitiy)\b","velocity",words)
+    return " ".join(re.sub(r"\bhi[ -]?hats?\b","hi hat",words).split())
 
 
 def advice_only(raw: str) -> bool:
@@ -34,6 +34,7 @@ def advice_only(raw: str) -> bool:
     if re.search(r"\b(?:chua (?:chot|quyet|can sua)|(?:chi |lay |la )?vi du(?! a/b)|"
                  r"(?:dang|con) (?:nghi|dinh|tinh)|nghi den (?:chuyen|viec)|"
                  r"(?:thay|nghi) (?:sao|the nao)|(?:on|hop|duoc|nen|hay|qua) (?:hay )?khong|"
+                 r"(?:chi la |la )(?:mot )?(?:phuong an|y tuong|goi y)|chua muon (?:doi|sua|chuyen)|khoan (?:da|doi|sua)|a thoi|"
                  r"hoi thu|chi hoi|tham khao|gia dinh|thoi giu (?:nhu )?cu)\b",words):
         return not ("duoc khong" in words and re.search(r"\b(?:giup|ho|dum|gium|vui long|lam on|cho (?:minh|em|toi) (?:doi|chuyen|tang|giam))\b",words)
                     and not re.search(r"\b(?:chua|vi du|chi hoi|can nhac)\b",words))
@@ -48,8 +49,8 @@ def correction(raw: str) -> str:
 
 
 FIELDS={
-    "force":r"velocity|luc (?:danh|go|nhan|not|tung not|moi not|hi hat|kick|snare)",
-    "length":r"do dai not|note length|keo dai not|rut ngan not|cat ngan not|ngan lai|duoi not",
+    "force":r"velocity|luc (?:danh|go|nhan|not|tung not|moi not|hi hat|kick|snare|clap|hat)",
+    "length":r"do dai(?: not)?|truong do|note length|keo dai not|rut ngan not|cat ngan not|ngan lai|duoi not",
     "tempo":r"tempo|bpm|toc do",
     "bars":r"so o|\d+ (?:o|bars?)",
     "key":r"giong|key|(?:do|re|mi|fa|sol|la|si|[a-g])(?: thang| giang|#|b)? (?:thu|truong|major|minor)",
@@ -79,9 +80,9 @@ def parse(raw: str) -> tuple[Clause,...]:
             prefix=line[start:m.start()]
             segment=line[start:stop]
             no=bool(re.search(r"\b(?:khong|chua|tranh|khoan|dung(?! (?:fl|plugin)\b))\b",prefix))
-            keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix))
-            up=bool(re.search(r"\b(?:tang|keo dai|nang|manh dan|cao hon|them)\b",segment))
-            down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|nhe dan|thap hon|bot)\b",segment))
+            keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b",line[m.end():stop]))
+            up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them)\b",segment))
+            down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
             num=re.search(r"(?<!\w)(-?\d+)\s*(bpm|o|bars?|db|tick)?\b",segment)
             operation="avoid" if no else "keep" if keep else "edit"

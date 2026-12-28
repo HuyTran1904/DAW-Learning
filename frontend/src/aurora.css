@@ -4439,7 +4439,7 @@ main .atelierCoachDesk .coachTitleInline h2 {
   min-width: 0;
 }
 
-.atelierCoachDesk .atelierPillInputBox input {
+.atelierCoachDesk .atelierPillInputBox textarea {
   width: 100%;
   margin: 0 !important;
   padding: 6px 4px !important;
@@ -5070,3 +5070,12 @@ main .drums .atelierCardHead h2 > a {
 .teaching13 .lessonGoal { color: var(--champagne-light); margin: .5rem 0; }
 .teaching13 .lessonContext { margin-block: .65rem; padding-inline-start: .8rem; border-left: 2px solid var(--gold-border); }
 .teaching13 > p { margin-block: .45rem; line-height: 1.5; }
+
+.atelierAnalyzeDesk.waitingForFile {grid-template-columns:minmax(0,1fr);gap:10px}
+.waitingForFile .atelierDropStatusBar {display:none}
+.waitingForFile main .atelierDropBay, main .waitingForFile .atelierDropBay {padding:0 !important;border:none !important;background:none !important}
+.waitingForFile .atelierDropZoneLabel {flex-direction:row;padding:5px 12px;justify-content:flex-start}
+.waitingForFile .dropTrayGlyph {width:22px;height:22px}
+.waitingForFile .dropPrimaryCopy::after {content:"  ·  thả WAV, FLAC hoặc MP3 để phân tích trên máy";font-size:12px;color:#b3b3bf;font-weight:400}
+.atelierCoachDesk .atelierPillInputBox textarea {font-family:inherit;line-height:1.4;min-height:52px;resize:vertical}
+.atelierCoachDesk .atelierPillInputBox textarea:focus-visible {outline:2px solid var(--champagne) !important}

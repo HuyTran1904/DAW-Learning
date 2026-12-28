@@ -42,9 +42,9 @@ SAVE=Guide("zip","Giữ project để chỉnh tiếp",
     "FLP lưu bố cục và nốt, mẫu âm bên ngoài vẫn cần có trên máy. Bản Trial thông thường cho lưu nhưng chưa mở lại được project đã lưu nếu chưa mở khóa.",
     "Kiểm tên và thư mục tệp. Với bản đã mở khóa, mở bản sao và nghe lại đúng Pattern.")
 SEPARATE=Guide("pattern","Giữ Clap, tách riêng phần hi-hat",
-    "Trên bản sao project, kiểm tra hai tiếng có chung kênh không. Nếu chung, trong Piano roll chọn riêng nốt hi-hat, Ctrl+X, lấy Pattern trống bằng F4 rồi Ctrl+V trên cùng kênh. Nếu khác kênh, dùng Patterns → Split by channel.",
+    "Trên bản sao project, kiểm tra hai tiếng có chung kênh không. Nếu chung, trong Piano roll chọn riêng nốt hi-hat, Ctrl+X, lấy Pattern trống bằng F4 rồi Ctrl+V trên cùng kênh. Nếu khác kênh, chuyển riêng nốt ở kênh hi-hat, hoặc dùng Patterns → Split by channel khi muốn tách tất cả. Chỉ dùng Pattern đích khi còn trống. Nếu đã có nốt, giữ bản tách riêng trong Playlist.",
     "Khi dán, căn lại vị trí theo bản gốc vì điểm dán phụ thuộc ô đang hiện. Split by channel tách mọi kênh đang có nốt.",
-    "Đặt các Pattern trong Playlist cùng mốc thay phần cũ. So vị trí, độ dài, velocity. Thử mute riêng hi-hat, Clap phải còn nguyên. Bật lại, kiểm không phát trùng với clip gốc.")
+    "Đặt các Pattern trong Playlist cùng mốc thay phần cũ. So vị trí, độ dài, velocity. Thử mute riêng hi-hat, Clap phải còn nguyên. Bật lại, kiểm không phát trùng với clip gốc. Nếu sai, hoàn tác hoặc quay lại bản gốc.")
 TONE=Guide("sampler","Hi-hat sắc ở đầu hay đuôi tiếng?",
     "Tạo bản sao, giữ nguyên nốt. Thử A/B với một mẫu hi-hat mềm hơn ở cùng mức nghe. Nếu chỉ phần đuôi gây rát, quay lại mẫu cũ và thử rút đuôi trong Sampler.",
     "Hai mẫu có thể khác độ sáng dù to ngang nhau. Đây là lựa chọn âm sắc, chưa có bản thu để kết luận.",
@@ -72,11 +72,15 @@ def choose(words: str, subject: str) -> Guide | None:
     if has("midi|not|dan") and not has("ket noi|xuat|export|midi out|edison|micro|vocal|import"):
         if has("luu|save") and has("project|du an|flp"):
             return SAVE
-        if has("vua (?:choi|dan|danh|bam)|quen (?:bam |bat )?(?:record|ghi)|lay lai|score log") and has("quen|ghi|not|lay|luu"):
+        if has("(?:vua|da) (?:choi|dan|danh|bam)|quen (?:bam |bat )?(?:record|ghi)|lay lai|score log") and has("quen|ghi|not|lay|luu"):
             return RECOVER
         if has("ghi|thu|luu|record") and has("not|midi") and has("bay gio|tu gio|sap|pattern|bat dau"):
             return CAPTURE
-    if has("hi ?hats?|hat kin|hat dong"):
+        if has("luu|ghi|thu") and has("midi") and has("not") and not has("file|tep|xuat"):
+            return Guide("record","Xác định bước cần lưu nốt MIDI.",
+                "Bạn muốn ghi từ bây giờ, lấy nốt đã chơi hay lưu project đang có nốt?",
+                "Ghi mới và lấy nốt trong bộ đệm là hai việc khác nhau.", "Trước tiên kiểm tra đúng kênh và Pattern trong Piano roll.")
+    if has("hi ?hats?|hat kin|hat dong") or has("hat") and has("clap") :
         if has("tach|chuyen|dua|doi rieng") and has("clap|pattern") and not has("wav|stem"):
             return SEPARATE
         if has("choi|gat|rat|harsh|sac qua") and (has("khong (?:muon )?(?:(?:use|dung|su dung|chinh|them) )?(?:eq|equalizer)|tranh eq|dung (?:use|dung) eq") or subject=="tone"):
@@ -94,7 +98,7 @@ def focused(q: Question,root: Path) -> Advice | None:
         return None
     words=normalized(q.question)
     subject=q.conversation.subject if q.conversation else ""
-    deny=bool(re.search(r"\b(?:khong (?:muon )?|tranh |dung )(?:(?:use|dung|su dung|mo|them|can) )?(?:plugin )?(?:fruity )?limiter\b",words))
+    deny=bool(re.search(r"\b(?:khong (?:(?:muon|co|duoc|ho tro|cai) )?|chua (?:cai|co) |tranh |dung )(?:(?:use|dung|su dung|mo|them|can) )?(?:plugin )?(?:fruity )?limiter\b",words))
     related=bool(re.search(r"\b(?:bass|kick|side ?chain|ducking|plugin|may nen|compressor|808)\b",words)
                  or re.search(r"^(?:(?:the|vay|roi|gio|em|minh|con|lam|buoc|thu|cach|dung|use) )*(?:tiep|khac|sao|gi|nao|the nao)",words))
     if (deny and related or subject=="duck_alt" and related) and not re.search(r"\b(?:master|peak|chan dinh|bai moi)\b",words):

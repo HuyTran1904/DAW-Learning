@@ -1,7 +1,7 @@
 """FL actions with positive evidence; a window name alone is not an instruction."""
 import re
 from .intent import fold
-from .clauses14 import movement, normalized
+from .clauses14 import movement, normalized, parse
 
 GHOST = r"ghost channels?|ghost notes?(?= (?:trong|o|tai) piano roll)|piano roll.*ghost notes?|not mo|(?:not|notes?) (?:cua |tu )?(?:kenh|channel) (?:khac|kia)"
 DENIAL = re.compile(r"\b(?:khong|chua|khoan|tranh|dung (?:dung|doi|chinh)) "
@@ -17,6 +17,7 @@ def blocked(text: str) -> tuple[str,set[str]]:
 
 
 def operations(text: str) -> tuple[str,...]:
+    intent=parse(text)
     text,denied=blocked(normalized(re.sub(r"\bthử\b","try",text,flags=re.I)).replace("use ","dung ").replace("-"," "))
     def has(pattern: str) -> bool:
         return bool(re.search(r"\b(?:"+pattern+r")\b",text))
@@ -47,16 +48,25 @@ def operations(text: str) -> tuple[str,...]:
             names.append("comp")
     if "duck" in denied and has("kick|cu da") and has("bass|808|sub"):
         names.append("low")
+    for field in ("length","force"):
+        edits=[i for i in intent if i.field==field]
+        if edits and not any(i.operation=="edit" for i in edits):
+            denied.add(field)
     return tuple(name for name in names if name not in denied)
 
 
 def action(name: str, words: str, note: str) -> str:
-    clause=movement(words,name) if name in ("length","force") else None
+    moves=[x for x in parse(words) if x.field==name and x.operation=="edit"] if name in ("force","length") else []
+    if len(moves)>1:
+        if any(x.direction*y.direction<0 and x.target==y.target for x in moves for y in moves):
+            return "Cùng một đối tượng có hai hướng trái nhau. Bạn muốn tăng hay giảm?"
+        return " ".join(action(name,x.raw,note) for x in moves) if all(x.raw!=words for x in moves) else "Bạn muốn chỉnh hướng nào cho từng kênh?"
+    clause=moves[0] if moves else None
     if name=="length":
         direction="phải" if clause and clause.direction>0 else "trái" if clause and clause.direction<0 else "vị trí mong muốn"
         return f"Trong Piano roll, chọn Draw rồi kéo mép phải của nốt sang {direction}. Giữ nguyên đầu nốt và kiểm tra Snap."
     if name=="force":
-        target=clause.target.replace("hi hat","hi-hat") if clause and clause.target!="notes" else "nhạc cụ"
+        target=("hi-hat" if clause.target in ("hat","hi hat") else clause.target) if clause and clause.target!="notes" else "nhạc cụ"
         if clause and clause.direction:
             level="cao" if clause.direction>0 else "thấp"
             order=level+(" dần theo thứ tự nốt" if clause.scope=="ramp" else " hơn cùng một lượng ở những nốt đã chọn")

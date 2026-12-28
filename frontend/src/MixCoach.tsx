@@ -510,7 +510,6 @@ export function MixCoach({
       </div>
 
       {cloud&&<small>Gửi câu hỏi đã lọc và căn cứ tới {settings.model} · dự phòng {settings.estimate} USD/lượt. <Link to="/profile">Cài đặt</Link></small>}
-      {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
       <form
         className="askDesk atelierAskForm"
         onSubmit={(e) => {
@@ -532,7 +531,15 @@ export function MixCoach({
           </span>
           <label className="questionBox atelierPillInputBox">
             <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
-            <input
+            <textarea
+              rows={2}
+              placeholder="Hỏi về FL Studio · Shift + Enter để xuống dòng"
+              onKeyDown={e=>{
+                if(e.key==="Enter" && !e.shiftKey && !e.nativeEvent.isComposing){
+                  e.preventDefault();
+                  if(!busy)e.currentTarget.form?.requestSubmit();
+                }
+              }}
               required
               maxLength={500}
               value={question}
@@ -657,49 +664,10 @@ export function MixCoach({
                   placeholder={prefs.genre || "Trap / R&B"}
                 />
               </label>
-              <label className="microCheck">
-                <input
-                  type="checkbox"
-                  checked={local}
-                  onChange={(e) => {
-                    reset();
-                    enable(e.target.checked);
-                  }}
-                />{" "}
-                <span>Dùng Ollama trên máy</span>
-              </label>
-              <label className="microCheck">
-                <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
-                <span>Thử xếp hạng MiniLM</span>
-              </label>
             </div>
-
-            {local && (
-              <div className="tools microRow">
-                <label className="microField">Mô hình
-                  <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
-                    <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
-                  </select>
-                </label>
-                <label className="microField">Thiết bị
-                  <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
-                    <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
-                  </select>
-                </label>
-                <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
-                {device==="auto" && model.startsWith("qwen3:8b") && (
-                  <div className="modelWarning" role="status">
-                    <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
-                    <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         )}
       </form>
-      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop}/> }
-      {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
       {!ear && !file && !focus && daw === "FL Studio" && !turns.length && !busy && !answer && (
         <div className="flStarters" role="group" aria-label="Bắt đầu với FL Studio">
           <strong>Bắt đầu với FL Studio</strong>
@@ -1135,6 +1103,49 @@ export function MixCoach({
           )}
         </article>
       )}
+      {!ear && !blind && !focus && <Inspection14 key={scope} stop={stop}/> }
+      {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
+      {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
+      {!ear && !blind && !focus && <div className="atelierCoachMicroConsole"><div className="tools microRow">
+              <label className="microCheck">
+                <input
+                  type="checkbox"
+                  checked={local}
+                  onChange={(e) => {
+                    reset();
+                    enable(e.target.checked);
+                  }}
+                />{" "}
+                <span>Dùng Ollama trên máy</span>
+              </label>
+              <label className="microCheck">
+                <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
+                <span>Thử xếp hạng MiniLM</span>
+              </label>
+            </div>
+
+            {local && (
+              <div className="tools microRow">
+                <label className="microField">Mô hình
+                  <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
+                    <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
+                  </select>
+                </label>
+                <label className="microField">Thiết bị
+                  <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
+                    <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
+                  </select>
+                </label>
+                <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
+                {device==="auto" && model.startsWith("qwen3:8b") && (
+                  <div className="modelWarning" role="status">
+                    <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
+                    <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
+                  </div>
+                )}
+              </div>
+            )}
+      </div>}
       <div hidden={focus} className="coachPanels">
         {!ear && (
           <div className="memoryBox">

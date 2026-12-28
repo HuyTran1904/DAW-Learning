@@ -89,9 +89,20 @@ def inspect_pair(left: bytes, right: bytes, expected: str, confirmed: bool) -> t
         raise ValueError("Không xác nhận được hai bản khác nhau và thẳng thời gian. Xuất lại cùng mốc, kênh và tần số.")
     delta = 20*log10(b.rms/a.rms)
     changes = [rms(y)-rms(x) for x,y in zip(np.array_split(a.samples,2),np.array_split(b.samples,2),strict=True)]
-    same = rms(a.samples/a.rms-b.samples/b.rms) < 1e-5
+    # Integer PCM has a fixed quantization step. After normalization the
+    # quieter export contributes more noise. Allow independent TPDF dither
+    # plus truncation, with a finite-window margin, but reject local spikes.
+    def uncertainty(r: Report) -> float:
+        bits={"PCM_U8":8,"PCM_16":16,"PCM_24":24,"PCM_32":32}.get(r.subtype)
+        return 2.**(1-bits)/r.rms if bits else 2.**-23
+    scale=float(np.hypot(uncertainty(a),uncertainty(b)))
+    margin=scale*(.8+5/np.sqrt(a.samples.size))
+    diff=a.samples/a.rms-b.samples/b.rms
+    residual=rms(diff)
+    uncertain=bool(margin>.01)
+    same=bool(not uncertain and residual<=margin and np.max(np.abs(diff))<=4*scale)
     return [a,b], dict(delta=delta, trim=[min(delta,0.), min(-delta,0.)],
-                       revision=revision(right), changes=changes, same_shape=same)
+                       revision=revision(right), changes=changes, same_shape=same, uncertain=uncertain, residual=residual, tolerance=float(margin))
 
 
 def compare(left: bytes, right: bytes, expected: str, confirmed: bool) -> dict[str, Any]:
