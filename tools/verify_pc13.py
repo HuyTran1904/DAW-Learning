@@ -22,7 +22,7 @@ def compare(listing:str,log:str) -> dict:
     expected=Counter(normalize(item) for item in re.findall(r"^  "+pattern+r"$",listing,re.M))
     actual=Counter(normalize(item) for item in re.findall(
         r"^  ok\s+\d+\s+e2e[\\/]" +pattern+r" \([^)]+\)\s*$",log,re.M))
-    total=re.search(r"Total: (\d+) tests in (\d+) files",listing)
+    total=re.search(r"Total: (\d+) tests? in (\d+) files?\b",listing)
     passed=re.search(r"^  (\d+) passed\b",log,re.M)
     files=len({label.split(":")[0] for label in expected})
     if not total:
@@ -42,11 +42,13 @@ def compare(listing:str,log:str) -> dict:
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("directory",type=Path)
+    parser.add_argument("--suffix",choices=["-00","-10","-01","-11",""],default="")
     args=parser.parse_args()
     root=args.directory
-    result=compare(read(root/"list.out"),read(root/"edge.out"))
-    result.update(log_sha256=hashlib.sha256((root/"edge.out").read_bytes()).hexdigest(),
-                  images=sum(1 for _ in (root/"results").rglob("*.png")))
-    (root/"coverage.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),"utf8")
+    suffix=args.suffix
+    result=compare(read(root/("selection.out" if suffix else "list.out")),read(root/("edge"+suffix+".out")))
+    result.update(log_sha256=hashlib.sha256((root/("edge"+suffix+".out")).read_bytes()).hexdigest(),
+                  images=sum(1 for _ in (root/("results"+suffix)).rglob("*.png")))
+    (root/("coverage"+suffix+".json")).write_text(json.dumps(result,ensure_ascii=False,indent=2),"utf8")
     print({k:v for k,v in result.items() if not isinstance(v,list)})
     raise SystemExit(int(result["status"]!="PASS"))

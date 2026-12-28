@@ -23,3 +23,8 @@ Hợp đồng 15.0.1-text-1, phiên RAM 64 × 600 s, hai lượt hỏi tiếp, t
 ## 28/12/2026 · 15.0.1 · Mốc 4
 
 Studio có ba lộ trình A/B/C, chế độ thao tác tay, sổ tự khai tách khỏi thành thạo, lịch 48 giờ/7 ngày bằng đồng hồ giả. `pytest tests/test_{memory13,memory14,panel13,panel14,teaching151}` 25/25 (5,65 s), build 11,01 s, lint 3,49 s, Vitest 258/258 (10,89 s), Edge `teaching151 inspect14 memory14` 10/10 (37,36 s). Xem ảnh, bỏ chỉ dẫn dời nốt ngược mục tiêu Trap, gọn số đo và giữ ghi chú. Chạy lại build 10,64 s, 258/258 (10,18 s), 25/25 (5,81 s), Edge `teaching151 inspect14` 7/7 (28,76 s). `tools.panel15 collect` trên lưu trữ Git 202f76bb và bản sửa, `tools.panel151 export` 36 cặp, 2 × 72 dòng trống, tách đáp án. Chấm người và thực hành FL Studio thật NOT RUN. Tiếp theo tối ưu công cụ, kiểm bản khóa và kit.
+
+
+## 28/12/2026 · 15.0.1 · Mốc 5 trước kiểm toàn bộ
+
+Bộ chạy `check15.ps1 -Suite focus -Slice teaching -Cases teaching151.spec` 42,69 s, 25/25 Python, 13/13 Vitest, 4/4 Edge. Sửa Vitest quét nhầm bản lưu và đối chiếu danh sách số ít. `python -m tools.resume151` 44,51 s, kiểm cache đúng và từ chối thay cờ, tệp, log, marker dở, lọc 0 ca. Tách chỉ mục từng ứng dụng. Cùng 17 ID Edge qua hết, 60,76 → 63,76 s lúc trùng đo phụ thuộc → 55,56 s khi đo riêng, cộng 0,54 s dựng KB. Đã bỏ lượt typecheck riêng 7,74 s vì build kiểm lại. Khi gõ tiếp đã solo, giữ đúng kênh, kiểm thêm thu hồi nguồn và trả lời muộn. `pytest tests/test_{intent151,dialogue151,review150}.py` 61/61 (9,72 s), chuyển tình huống 12/12 (2,88 s), `test_release_windows` 7/7 (0,67 s). Tiếp theo khóa và chạy `-Suite final`, dry-run, kit và đối chiếu ID. LIVE BLOCKED.

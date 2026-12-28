@@ -1,3 +1,9 @@
+## 15.0.1 · Ứng viên Windows PC
+- Coach phân biệt hủy toàn bộ và giữ một kênh. Phiếu xem trước hỗ trợ hai lượt hỏi tiếp trong cùng phiên, mỗi lượt xác nhận riêng.
+- Thẻ WAV giới hạn nhận xét khi chỉ khác mức. Thẻ MIDI dùng cùng vị trí chính với danh sách nốt. Quantizer phân biệt vùng tác động và mức dịch.
+- Studio có ba bài A/B/C và cách tập bằng tay. Sổ lưu lượt tự khai riêng, không tự chấm thành thạo.
+- Bộ kiểm PC có bốn nhóm nhanh, đo thời gian và đối chiếu danh sách ca cho từng cấu hình. Xem docs/v15.0.1/REVIEW.md để biết giới hạn nghiệm thu.
+
 ## 15.0 · Ứng viên PC
 - Ý định từng kênh, so WAV theo sai số lượng tử, kiểm A/B MIDI từng vị trí.
 - Lời giảng Gemini có xem trước, xác nhận, hạn mức, thu hồi và chế độ dự phòng.

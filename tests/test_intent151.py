@@ -25,3 +25,12 @@ def test_pronoun(http,flags):
     r=ask(http,"Đừng tăng velocity snare, cho nó dài hơn")
     assert "snare" in r["next_action"] and "one-shot" in r["explanation"]
     assert r["teacher15"]["preview"]["steps"]==["length snare +1 selection"]
+
+
+def test_written_follow(http,flags):
+    a=ask(http,"Cho snare mạnh hơn và hi-hat nhẹ hơn")
+    b=ask(http,"Cái sau em vẫn chưa nghe ra",a)
+    c=ask(http,"Em đã solo rồi, nghe chung vẫn bị chìm",b)
+    assert "hi-hat" in c["next_action"] and "cả nhịp" in c["next_action"]
+    assert "solo" not in (c["next_action"]+c["verify"]).lower()
+    assert not ask(http,"Tăng velocity cho nó")["teacher15"]

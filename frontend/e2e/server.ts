@@ -1,4 +1,5 @@
 import { test as base } from "@playwright/test";
+import { appendFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -19,6 +20,7 @@ export const test = base.extend<{
     const root = await mkdtemp(join(tmpdir(), "daw-react-"));
     let port = "0";
     const start = async () => {
+      const startTime=performance.now();
       const child = spawn(
         process.platform === "win32"
           ? ".venv/Scripts/python.exe"
@@ -39,12 +41,16 @@ export const test = base.extend<{
           throw Error("startup");
         }),
       ]);
-      port = line;
+      const ready=JSON.parse(line);
+      port=String(ready.port??ready);
+      if(process.env.DAW_PC_TIMING)appendFileSync(process.env.DAW_PC_TIMING,
+        JSON.stringify({backendMs:performance.now()-startTime,indexMs:ready.indexMs,appMs:ready.appMs})+"\n");
       return async () => {
         if (child.exitCode === null) {
           const done = once(child, "exit");
           child.stdin.end();
-          await done;
+          const [exit,signal]=await done;
+          if(exit!==0||signal)throw Error("server exit "+exit+" "+signal);
         }
       };
     };

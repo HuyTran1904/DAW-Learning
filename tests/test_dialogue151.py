@@ -58,3 +58,19 @@ def test_invalidate(http,monkeypatch):
     http.post(ROOT+"/grant",json=dict(scope="daily",operation="stop"))
     assert http.post(ROOT+"/follow",json=stale).status_code==409
     assert not http.get(ROOT).json()["count"]
+
+
+def test_revoked_and_late(http,monkeypatch):
+    from coach import knowledge
+    t=draft(http,"Giảm velocity hi-hat")
+    with monkeypatch.context() as patch:
+        patch.setattr(knowledge,"lookup",lambda *args:("",[]))
+        assert http.post(ROOT+"/follow",json={"id":t["id"]}).status_code==409
+    def after_close(req):
+        http.app.state.sessions15.clear()
+        return rehearsal(req)
+    monkeypatch.setattr(http.app.state,"mock15",httpx.MockTransport(after_close),raising=False)
+    g=http.post(ROOT+"/grant",json=dict(scope="daily",operation="approve")).json()
+    answer=http.post(ROOT+"/send",json={"epoch":g["epoch"],"id":t["id"]}).json()
+    assert not answer["lesson"] and answer["audit"]["reason"]=="stale"
+    assert http.get(ROOT).json()["count"]==1

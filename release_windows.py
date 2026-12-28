@@ -202,7 +202,7 @@ def build(root: Path, folder: Path, destination: Path, *, preview: Path | None =
                 hashes[path]=sha256(data).hexdigest()
             write(path,data)
         if pc14:
-            write("pc15.json" if pc15 else "pc14.json",json.dumps(dict(version="15.0-pc" if pc15 else "14.0-pc-offline",sha256=hashes),
+            write("pc15.json" if pc15 else "pc14.json",json.dumps(dict(version="15.0.1-pc" if pc15 else "14.0-pc-offline",sha256=hashes),
                                          sort_keys=True,indent=2).encode())
         write("offline.lock", pins)
         for file in wheels:

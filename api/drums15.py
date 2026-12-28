@@ -30,9 +30,16 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
             "So cùng một nốt trước và sau ở cùng mức. Nếu đuôi âm không đổi, kiểm tra nhạc cụ có ngắt tiếng khi nhả phím không."),q,root)
     moves=[]
     check=False
+    masked=bool(re.search(r"\b(?:da |vua )?(?:solo|nghe rieng)\b",words) and
+                re.search(r"\b(?:chim|khong ro|bi che|khong nghe)\b",words))
+    if masked and previous and len(previous)!=1:
+        return clarify("Cần xác định tiếng bị chìm.","Bạn vừa nghe riêng kênh nào?")
     if not previous and re.search(r"\b(?:cai sau|cai truoc|cai dau|cai thu hai)\b",words):
         return clarify("Chưa xác định được kênh trước.","Bạn đang nói về kênh nào?")
-    if previous and re.fullmatch(r"(?:lam )?(?:giong (?:vay|the)|tuong tu|nhu cu)(?: nhung)? cho (kick|hi hat|snare|clap|hat)",words):
+    if masked and previous:
+        moves=previous
+        check=True
+    elif previous and re.fullmatch(r"(?:lam )?(?:giong (?:vay|the)|tuong tu|nhu cu)(?: nhung)? cho (kick|hi hat|snare|clap|hat)",words):
         target=next(v for k,v in CHANNELS.items() if words.endswith(" "+k))
         moves=[previous[-1].model_copy(update={"target":target})]
     elif previous and re.fullmatch(r"(?:(?:con|vay) )?(?:cai sau|y sau|cai thu hai|cai truoc|cai dau)",words):
@@ -48,7 +55,13 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
         for p in parts:
             if p.field!="force" or p.operation!="edit":
                 continue
-            if p.target=="notes" and any(c.target in CHANNELS for c in parts):
+            if p.certainty=="ambiguous":
+                return clarify("Hai hướng điều chỉnh chưa khớp.","Bạn muốn tăng hay giảm lực đánh?")
+            if p.target=="notes" and (any(c.target in CHANNELS for c in parts) or
+                    re.search(r"\b(?:cho no|cua no|kenh do|kenh kia)\b",words)):
+                if len(previous)==1 and p.direction:
+                    moves.append(DrumMove(target=previous[0].target,direction=p.direction,ramp=p.scope=="ramp"))
+                    continue
                 return clarify("Chưa rõ đích của từng hướng.","Bạn muốn chỉnh lực trên kênh nào?")
             if p.target not in CHANNELS or not p.direction:
                 return None
@@ -80,12 +93,16 @@ def coach_drums(q: Question, root: Path) -> Advice | None:
     if check:
         names=" và ".join(m.target for m in moves)
         steps=[f"Solo {names}. Cho phát lặp một ô rồi so nốt đã chỉnh với nốt gốc ở cùng mức nghe. Cột Velocity có đổi mà âm thanh vẫn như cũ không?"]
+    if masked and check:
+        steps=[f"Giữ cả nhịp, chỉ thay lực {moves[0].target} trên bản sao. Gõ tay theo điểm vào khi đảo A và B ở cùng mức nghe."]
     answer=Advice(scope="knowledge",summary="Kiểm phản ứng của nhạc cụ" if check else "Chỉnh lực đánh riêng từng kênh trên bản sao",
         next_action=" ".join(steps),explanation="Velocity là lực đánh từng nốt. Chỉ thay các cột đã chọn, giữ vị trí, độ dài và tempo.",
         verify="Nghe riêng từng kênh rồi mở cả nhịp. So các cột đã chỉnh với bản gốc, hoàn tác nếu mất điểm nhấn.",
         limitations=["Nhạc cụ có thể không phản ứng với velocity. Chưa nghe bản thu."],
         sources=[ref],index_version=version,topic=kb.reference("fl-velocity",ref.section),
         conversation=(state or Conversation()).model_copy(update={"drum_moves":moves}))
+    if masked and check:
+        answer.verify="Nếu vẫn chìm, so lại cột lực cùng một nốt và kiểm nhạc cụ có phản ứng với velocity không. Giữ bản gốc nếu mất độ nhún."
     # The narrower channel action must retain the checked graph chapter and
     # the Agent verification. Never show a step rejected by the final gate.
     from .retrieval12 import attach,enabled

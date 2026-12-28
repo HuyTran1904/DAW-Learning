@@ -61,7 +61,7 @@ def drill(root:Path,folder:Path)->None:
     assert root.is_relative_to(folder.parent.resolve())
     current=(root/"pc15.json").is_file()
     manifest=json.loads((root/("pc15.json" if current else "pc14.json")).read_bytes())
-    assert manifest["version"]==("15.0-pc" if current else "14.0-pc-offline")
+    assert manifest["version"] in ({"15.0-pc","15.0.1-pc"} if current else {"14.0-pc-offline"})
     for name,digest in manifest["sha256"].items():
         assert (root/name).resolve().is_relative_to(root)
         assert sha256((root/name).read_bytes()).hexdigest()==digest,name

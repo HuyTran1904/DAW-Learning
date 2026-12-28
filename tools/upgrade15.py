@@ -30,7 +30,7 @@ print(execute(Path(sys.argv[1]),cmd).book.model_dump_json())
     assert check(kit,"copy","read")==book
     shutil.copyfile(upgraded,folder/"rollback.practice13.sqlite3")
     assert check(old,"rollback","read")==book and backup.read_bytes()==data
-    print("PC14 -> PC15 -> PC14 practice schema 2, book unchanged",flush=True)
+    print(old.name, "->",json.loads((kit/"pc15.json").read_bytes())["version"],"->",old.name,"schema 2, book unchanged",flush=True)
 
 
 def free(port:int) -> bool:
@@ -89,9 +89,10 @@ if __name__=="__main__":
     if os.getenv("GEMINI_API_KEY") or os.getenv("DAW_DISABLE_LOCAL_MODEL")!="1" or os.name!="nt":
         raise SystemExit("Windows offline only")
     folder=Path(os.environ["DAW_RUN"]).resolve()
-    root=Path(__file__).resolve().parents[1]/".local-grading/v15"
+    base=Path(__file__).resolve().parents[1]/".local-grading"
+    root=base/("v151" if folder.parent==base/"v151" else "v15")
     kit=Path(sys.argv[1]).resolve()
     assert folder.parent==root and kit.is_relative_to(root) and (kit/"pc15.json").is_file()
     assert not (folder/"before.practice13.sqlite3").exists() and not (folder/"isolated.sqlite3").exists()
-    notebook(root/"source14",kit,folder)
+    notebook(root/("source15" if root.name=="v151" else "source14"),kit,folder)
     launch(kit,folder)
