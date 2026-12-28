@@ -100,3 +100,11 @@ HEAD 2f1442c + diff. Ba lượt -Suite focus đều qua. Intent 8b472c3a-7fb4-40
 ## 2026-12-29T01:20:27 · PC 15.0.1 · Đủ điều kiện khóa mã
 
 2f1442c + diff. Kiểm trước khóa 016c606e-5c8b-479a-89e9-c81958026d44 exit 0. pytest -q tests/test_review{120,130,140,150}.py tests/test_overnight151.py 241/241 (14,31 s). tools.transfer151 12/12 ID đúng và duy nhất (2,33 s), tools.eval15 30,46 s đối chiếu từng dòng lịch sử, 239/240 theo điểm cũ, 240/240 bổ sung ở 00, 10, 01, 11. Playwright --list 996 ID, giữ 991 thêm 5. git diff --check sạch. Tiếp theo commit cục bộ, -Suite final -RunId mới, theo dõi STATE.md và đóng gói riêng. Không gọi live.
+
+## 2026-12-29T01:31:22 · PC 15.0.1 · Kiểm toàn bộ lần đầu · FAIL
+
+daaf7ab, 1d1f561e-54bb-4b00-997a-2db363db346a, exit 1 (623,20 s). 5684/5685 Python, lint và 258/258 Vitest đạt, bộ chạy dừng trước build và Edge đúng dự kiến. test_receipt_contract12::test_full_route lỗi 1.low. Câu mô tả đuôi 808 bị suy thành yêu cầu kéo dài kick. Không nối GUID này. Tiếp theo thêm đối chứng và kiểm lại đường Graph/Agent. Bộ phiếu 1d923fb4-f46f-4600-a7f8-c1b3ca18f36e chỉ gắn với daaf7ab.
+
+## 2026-12-29T01:34:29 · PC 15.0.1 · Sửa ràng buộc trường độ và khóa lại
+
+daaf7ab + diff. Trước sửa 3/3 đối chứng mô tả đuôi bass, 808, giọng hát trượt (b21972cd-8d0a-474c-95d8-6dbd6f2fc23b). Chỉ suy trường độ khi động từ đi đúng với đối tượng. Sau sửa test_full_route cùng ba đối chứng 4/4 và nhóm trực tiếp 150/150 tại cf753174-8abc-4fd6-a1cf-cc7d6cfd2e69 (35,66 s). Focus intent e859fdd9-d994-426e-b5af-cf7fc3a51d25 577 Python, 7 Vitest, 7 Edge đều qua (70,67 s). Tại 99ca9b09-d893-4506-94b4-ac3c4270ce45 pytest 241/241 (14,35 s), transfer 12/12 (2,35 s), eval bốn cấu hình 239/240 gốc và 240/240 bổ sung (30,24 s). Danh sách 996 ca có đủ 991 cũ. git diff --check đạt. Tất cả exit 0. Tiếp theo -Suite final với GUID mới.

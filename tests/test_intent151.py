@@ -127,3 +127,15 @@ def test_length_conflict_and_pronoun_target(http):
     p=ask(http,"Đừng tăng velocity clap, chỉ muốn nó ngắn hơn")["teacher15"]["preview"]
     assert p["steps"]==["length clap -1 selection"]
     assert {"keep force clap","keep position notes"}<=set(p["constraints"])
+
+
+@pytest.mark.parametrize("text",[
+    "808 kéo dài làm mờ cú kick đầu vòng, nên cân âm lượng hay lọc?",
+    "Bass kéo dài làm chìm kick, kiểm mức thế nào?",
+    "Câu hát kéo dài qua tiếng hi-hat, em nên nghe lại ở đâu?",
+])
+def test_description_does_not_edit_other_channel(http,text):
+    r=ask(http,text)
+    assert "Chỉ đổi độ dài nốt" not in r["summary"]
+    if r["teacher15"]:
+        assert all(not s.startswith("length ") for s in r["teacher15"]["preview"]["steps"])

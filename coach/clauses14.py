@@ -112,7 +112,10 @@ def parse(raw: str) -> tuple[Clause,...]:
         drum=re.search(r"\b(?:hi hat|kick|snare|clap|hat)\b",line)
         previous=result[-1] if result else None
         if not ATTR.search(line):
-            if (drum or re.search(r"\bno\b",line)) and re.search(r"\b(?:(?:dai|ngan) hon|(?:rut|cat) ngan|keo dai)\b",line):
+            # A sustained bass or vocal can mask a later drum. Only infer a
+            # duration edit when the length expression governs the target.
+            if re.search(r"\b(?:(?:rut ngan|cat ngan|keo dai) (?:cho |tieng )?(?:hi hat|kick|snare|clap|hat|no)"
+                         r"|(?:hi hat|kick|snare|clap|hat|no) (?:thi )?(?:dai|ngan) hon)\b",line):
                 line+=" do dai not"
             elif drum and (re.search(r"\b(?:manh|nhe) (?:hon|dan)\b",line) or
                     drum_intent and re.search(r"\b(?:giu|dung|khoan|de yen|de nguyen|thi sao|thi the nao)\b",line) or
