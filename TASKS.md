@@ -1910,3 +1910,8 @@ f1/test.log 303/303 trong 18,62 s gồm 165 và 49 test_focus15. ux4 lint, typec
 ## 28/12/2026 · 14.5 sau c36f766
 
 jred 12/12, journey1 359/359 Python gồm 165, lint, typecheck, 257 Vitest, build và 21/21 Edge, đã xem adapt.png. dry-1798440195686680700 qua sáu ca mô phỏng. Không đổi schema 2 của sổ 14. Dự đoán và trao đổi chỉ trong RAM. Đã khóa bộ nội bộ 240 và chạy base15 trên git archive 5b5da67, API/coach riêng. Trước chạy phát hiện thiếu psutil, dùng WorkingSet64 giống eval13. Tiếp chấm bản hiện tại rồi điều tra từng ca trượt. Chưa cấp quyền sổ v15 trên máy.
+
+
+## 28/12/2026 · 14.6 sau bbe3a53
+
+Gốc base15 125/240. first15 219/240, có lỗi Limiter nghiêm trọng. red146 10 lỗi tái hiện. second15 pytest 213/213 và 239/240 mỗi cờ, một lỗi khớp ID Quantizer. candidate15 pytest 690/690 gồm 165, eval14 đạt 300/300 từng cờ, lint, typecheck, build, 257 Vitest và 14 Edge, exit 0. Xem EVAL cho 350 bài, p95 và trạng thái chấm mù. coverage15 FTS 342, thiếu onnxruntime ở lần thử đầu MiniLM. dense15 bằng deps CPU riêng 349/350, không mất bài. Gói 36 cặp blind15 đã tạo, chưa có phiếu chấm. Tiếp kiểm đóng gói và khóa đường Gemini.

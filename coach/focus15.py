@@ -77,11 +77,11 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
     elif goal=="mono" or (not m and a["channels"]==2 and a["mono"]<a["rms"]*.4):
         action="Trên bản sao trong Mixer, thử nghe mono rồi trả lại stereo ở cùng mức. Câu chính còn rõ không?"
         why="Có thể hai kênh triệt tiêu một phần khi gộp. Cần kiểm từng lớp."
-    elif goal=="space" or vocal:
+    elif goal=="space" or (goal=="auto" and vocal):
         action+=" Đánh dấu chỗ lấy hơi của giọng. Nếu có bè, thử tắt một bè ở chỗ ấy rồi hát qua."
-    elif goal=="groove" or traps:
+    elif goal=="groove" or (goal=="auto" and traps):
         action+=" Nghe hi-hat với click. Khi đã xác định kênh, thử rút đuôi 808 trước một cú kick."
-    elif goal=="hook" or pop:
+    elif goal=="hook" or (goal=="auto" and pop):
         action+=" Đánh dấu chỗ vào hook trước. Tắt một lớp cuối verse rồi so độ tương phản khi đã cân mức."
     return dict(at=at,measured=measured,limit=limit,hypothesis=why,action=action,
                 check="Đảo thứ tự nghe và thử trên ô khác. Nếu mất nhịp nhún hoặc câu chính kém rõ, quay về bản gốc.",

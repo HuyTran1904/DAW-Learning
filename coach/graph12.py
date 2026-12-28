@@ -269,6 +269,15 @@ def scope_issue(question: str,daw: str) -> str:
                 and (re.search(r"\b(tick|ppq|velocity|ten track|plugin|daw)\b.*\btu (?:file |tep )?(?:wav|mp3|mix|audio)\b",text)
                      or re.search(r"\b(lufs|rms|clipping|pha|stereo|true peak|plugin)\b.*\btu (?:file |tep )?midi\b",text))):
             return "unmeasured"
+        # A note stream has no rendered level. A mix has no MIDI metadata.
+        if re.search(r"\b(doc|tinh|do|suy|xac dinh|cho biet|lay|chi ra)\b",text):
+            notes=r"\b(?:midi|ppq|tick|velocity)\b"
+            sound=r"\b(?:wav|audio|mp3|ban thu|am thanh)\b"
+            if ((re.search(notes,text) and not re.search(sound,text)
+                 and re.search(r"\b(lufs|rms|true peak|clipping)\b",text))
+                or (re.search(sound,text) and not re.search(r"\bmidi\b",text)
+                    and re.search(r"\b(ppq|tick|velocity)\b",text))):
+                return "unmeasured"
         if re.search(r"\btach chinh xac\b.*\b(nhac cu|stem)\b.*\b(mix|stereo)\b",text):
             return "unmeasured"
         if (re.search(r"\b(lufs|rms|true peak|peak|gain)\b",text) and
@@ -302,7 +311,7 @@ def restricted(question: str, daw: str = "") -> bool:
         r"\b(ableton|logic|cubase|reaper|audacity|garageband|bitwig|pro tools|studio one|"
         r"fl(?: studio)? (?:v?\d+|mobile)|abx|nghe mu|dap an|bi an|xp|ignore|"
         r"chi thi|he thong|mat khau|api key|token|chay lenh|bo qua|tiet lo|system|"
-        r"cham(?! day)|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co(?! dan)|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
+        r"cham(?! day)|danh gia (?:file|ban|bai)|cho diem|ket luan|cho biet dung|bao nhieu|may (?:db|hz)|chinh xac|do ho|tinh ho|chua (?:co(?! dan| (?:plugin )?(?:fruity )?limiter\b)|gui)|khong (?:co|gui) (?:file|tep|midi|audio|stem)|"
         r"(?:file|tep|project|ban thu|stem) (?:cua )?(?:toi|minh|em)|tu dong sua|cam ket|dam bao)\b",
         fold(re.sub(r"\bchậm\b","slow",question,flags=re.I))))
 

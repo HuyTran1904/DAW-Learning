@@ -63,7 +63,7 @@ FIELDS={
     "gain":r"gain",
 }
 ATTR=re.compile(r"\b(?:"+"|".join(f"(?P<{k}>{v})" for k,v in FIELDS.items())+r")\b")
-PART=re.compile(r"(?<!\d)[,;.]|[,.](?!\d)|[;!?]|\b(?:nhưng|nhung|mà|rồi|roi|và|va|chứ|sau đó|đồng thời)\b",re.I)
+PART=re.compile(r"(?<!\d)[,;.]|[,.](?!\d)|[;!?]|\b(?:nhưng|nhung|mà|rồi|roi|và|va|chứ|sau đó|đồng thời|(?:còn|con)(?=\s+(?:tăng|tang|giảm|giam|hạ|ha|nâng|nang|giữ|giu)\b))\b",re.I)
 
 
 def parse(raw: str) -> tuple[Clause,...]:
@@ -90,7 +90,7 @@ def parse(raw: str) -> tuple[Clause,...]:
             segment=line[start:stop]
             no=bool(re.search(r"\b(?:khong|chua|tranh|khoan|dung(?! (?:fl|plugin)\b))\b",prefix))
             keep=bool(re.search(r"\bgiu(?: nguyen)?\b",prefix) or re.search(r"\b(?:giu nguyen|dung doi|khong doi|de yen)\b",line[m.end():stop]))
-            up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them)\b",segment))
+            up=bool(re.search(r"\b(?:tang|keo dai|nang|increase|boost|manh hon|manh dan|cao hon|them|day\b.*\blen)\b",segment))
             down=bool(re.search(r"\b(?:giam|rut ngan|cat ngan|ngan lai|ha|decrease|lower|nhe hon|nhe dan|thap hon|bot)\b",segment))
             obj=re.search(r"\b(?:hi hat|kick|snare|clap|bass|hat|vocal)\b",segment)
             num=re.search(r"(?<!\w)(-?\d+(?:[.,]\d+)?)\s*(bpm\b|o\b|bars?\b|db\b|tick\b|%)?",segment)
