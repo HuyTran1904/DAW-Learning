@@ -31,3 +31,25 @@ Mã chạy 8f7163e. Hợp đồng 15.0-text-2, FTS, Graph và Agent mặc địn
 ## Ứng viên 4aed897
 
 Mã ứng dụng, mã frontend và KB ở build.json. Biên nhận đợt cuối và giới hạn ở LIVE-GEMINI.md. Bộ 221 kiểm thử bắt buộc và liên quan ở meaninglock qua, không dùng key. Gói hiện hành .local-grading/v15/kit15g/DAW-Learning-2-preview-win64.zip, SHA-256 409c34031c0a2397b1f8840271291f2ce9434c459700d04a769feba7f88766af. 912 mục, đối chiếu 850 hash nguồn trên đĩa, 60 wheel và 350 bài. Đã kiểm hai lần start-v2.cmd, khôi phục sổ 14 và trạng thái tắt cloud ở boot15g.
+
+### Lượt cuối trên PC
+
+RunId 8a56e9b4-d7f2-47e7-9f41-a7b55a062695, powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\check15.ps1 -Suite final. Exit tổng 0. Đối chiếu hash và mã thoát từng bước trong validation.json. Source 4aed897 giữ nguyên đến cuối, chỉ cập nhật báo cáo. Hash runtime và index.html sau dựng lại vẫn khớp biên nhận thật.
+
+|Bước|Kết quả|
+|---|---|
+|pytest|5481/5481, 630,27 giây trong pytest, stderr rỗng, 2 cảnh báo phụ thuộc|
+|Lint, TypeScript, build|Exit 0 từng lệnh|
+|Vitest|257/257 ở 29 tệp|
+|Edge Windows|979/979, 116 tệp, 623 ảnh, 6334,99 giây|
+|Đối chiếu ID|979 ID riêng, 0 lần retry, 0 bỏ qua, 0 flaky, 0 thiếu hoặc thừa|
+|Graph/Agent 00, 10, 01, 11|40/40 ở từng cấu hình, kiểm riêng|
+|Bộ cài kit15g|1699/1699, 296,69 giây, 4 lần mở HTTP, sao lưu và phục hồi sang thư viện riêng|
+
+Có cảnh báo cờ màu của Node, chỉ thị use client của React Router khi đóng gói, cảnh báo thư viện Python và thiếu Tcl/Tk cho tiện ích cũ. Không phát hiện traceback hay lỗi callback trong stderr. Cổng 4173 và 8765 từ chối kết nối sau kiểm. Windows từng báo 1909 khi tạo shell kiểm thử cách ly. Các lệnh cần thiết đã thực hiện được trong tiến trình được phép. Không sửa tài khoản, Registry hoặc driver.
+
+### Quyết định
+
+- Ngoại tuyến và cài sạch trên máy thử đạt kiểm kỹ thuật. Giữ FL Studio, FTS và 00 mặc định. Graph và Agent chưa chứng minh đủ lợi ích để đổi mặc định.
+- Tích hợp Gemini và ma trận kỹ thuật G1–G6 đạt trên cùng bản dựng. Xem LIVE-GEMINI.md và receipts.json. Chỉ sử dụng quyền riêng cho bộ thử. Người dùng tự quyết định về quyền dùng hằng ngày tại Studio. Đã đóng chiến dịch. Không gọi thêm khi tiếp tục công việc.
+- Không kết luận đã đạt toàn bộ tiêu chí giảng dạy. Bộ nội bộ mở đề có 239/240 sau sửa. Câu G6 về phối khí chỉ là giả thuyết, không suy ra đã thay đổi phối khí từ hai WAV chỉ khác mức. G5 có nhận xét quá tuyệt đối về khả năng nghe. Hai phiếu chấm độc lập và kiểm học viên sau 48 giờ, 7 ngày chưa có người tham gia. Chưa kiểm bằng tai người, Alt+Tab vật lý và FL Studio thật. Vì vậy giữ nhãn ứng viên Windows PC, chưa phát hành.

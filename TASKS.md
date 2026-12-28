@@ -1950,3 +1950,7 @@ RunId 160e2c29-e847-4fab-83f3-bd7623d92093 exit 1. 974/979 trong 6800 giây, 5 t
 ## 28/12/2026 · 15.0 nghiệm thu Gemini thật ở 4aed897
 
 Mã 15.0-text-3, đủ sáu lượt thật qua HTTP, hợp đồng và DOM. Đối chiếu cùng revision G5/G6 và hai cách giảng khác nhau. Đã xem cả 6 ảnh. Có giả thuyết yếu trong G6, xem LIVE-GEMINI, chưa chấm độc lập. Sáu lượt cuối 0,00321425 USD ước tính. Tổng ba đợt 0,008467 USD, không giữ chỗ, cả hai quyền tắt, không được gửi thêm. meaninglock 300/300 từng cờ. Kit15g cài sạch, test 1699/1699 trong 296,69 giây, exit 0. tools.kit14 bốn lần trên HTTP, tools.upgrade15 hai lần qua launcher và sổ thử khứ hồi tốt. Kiểm tổng đang chạy RunId 8a56e9b4-d7f2-47e7-9f41-a7b55a062695. Không gửi lại G1–G6.
+
+## 28/12/2026 · Kết quả cuối trên mã 4aed897, sau d294856
+
+RunId 8a56e9b4-d7f2-47e7-9f41-a7b55a062695, tools/check15.ps1 -Suite final exit 0. Python 5481/5481, lint, typecheck, build, 257/257 Vitest, Edge 979/979, 0 retry hoặc thiếu ID, 40/40 từng cờ. ZIP kit15g đã đối chiếu checksum, 1699/1699. Hai cổng đã đóng. Gemini thật 6/6 hiển thị trên đúng runtime. Cả ba đợt 16 lượt, 0,008467 USD ước tính, không giữ chỗ. Quyền kiểm thử và sử dụng hằng ngày đã tắt. Không gọi lại. Xem docs/v15/TEST-RESULTS.md và validation.json. Chưa có đánh giá độc lập, nghe người thật, FL Studio trực tiếp, Alt+Tab thật, thử người học 48 giờ và 7 ngày. Giữ nguyên 239/240 nội bộ. Rà chất lượng giả thuyết G6 và phạm vi G5 trước phát hành. Không push, merge hoặc phát hành.

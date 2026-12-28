@@ -1,0 +1,110 @@
+{
+  "run": "8a56e9b4-d7f2-47e7-9f41-a7b55a062695",
+  "sha": "4aed89748e84dbc892bf83173ce1cf6e05455dde",
+  "runtime": "a968723838aa293d6c7528aa1a52aaf17553156e6690506c521900352121162c",
+  "steps": [
+    {
+      "step": "list",
+      "exit": 0,
+      "seconds": 3.1470655,
+      "flags": "00",
+      "log_sha256": "fae541bd564c5b0a1d200b6399e7f3310103e0c94d3da51c463111ac54bb13f8"
+    },
+    {
+      "step": "python",
+      "exit": 0,
+      "seconds": 632.4896093,
+      "flags": "00",
+      "log_sha256": "d478c5275134dd485c308417d8ca29e9faa2888da3fad7e8126e6f92e783ff71"
+    },
+    {
+      "step": "lint",
+      "exit": 0,
+      "seconds": 3.5498632,
+      "flags": "00",
+      "log_sha256": "399ffefef45afc338fb2beb3f32be9b3e0508212fef8cd8fecc6533361fcd8c9"
+    },
+    {
+      "step": "typecheck",
+      "exit": 0,
+      "seconds": 7.3591117,
+      "flags": "00",
+      "log_sha256": "7fb23131905aba0e66a161fb62f4689fc8d6e0dddb344b617e808958be2f4a0f"
+    },
+    {
+      "step": "unit",
+      "exit": 0,
+      "seconds": 32.5743693,
+      "flags": "00",
+      "log_sha256": "84a46c4de70d484074b9a6b364ff0562cca3465e1940c009807fdc8764f4d435"
+    },
+    {
+      "step": "build",
+      "exit": 0,
+      "seconds": 11.364338,
+      "flags": "00",
+      "log_sha256": "1f0806798c9c90872bcb15ad92795d2a0f6ece158f2ae8fa5bdd895a8fbffb12"
+    },
+    {
+      "step": "edge",
+      "exit": 0,
+      "seconds": 6334.987320499999,
+      "flags": "00",
+      "log_sha256": "3de8d56313cc0087a130848f0d3a59dbdda3228af06fa47604561e72c5a979e3"
+    },
+    {
+      "step": "ids",
+      "exit": 0,
+      "seconds": 0.22752429999999998,
+      "flags": "00",
+      "log_sha256": "c5a0dd8615273b8927043e8c242a109a4dbd73eec0960a4b5b3f53a3bf572333"
+    },
+    {
+      "step": "edge-00",
+      "exit": 0,
+      "seconds": 163.07372719999998,
+      "flags": "00",
+      "log_sha256": "0bca4b22e4f5a891cbe2e5e5ea30aeb37d1cefa683d2d4f0cc4bb6c465f05480"
+    },
+    {
+      "step": "edge-10",
+      "exit": 0,
+      "seconds": 196.4576994,
+      "flags": "10",
+      "log_sha256": "185c9d6e949d86e87ebf19f46f61b00a0cd90565e199b091d1921a1ba0dd08f2"
+    },
+    {
+      "step": "edge-01",
+      "exit": 0,
+      "seconds": 167.4201654,
+      "flags": "01",
+      "log_sha256": "ccca0f5f9e89ade75360920d457f3392ecda1a69029e30cb69241d5d0f120a97"
+    },
+    {
+      "step": "edge-11",
+      "exit": 0,
+      "seconds": 185.35706209999998,
+      "flags": "11",
+      "log_sha256": "f151e5acc80d03c63953f6dffef0f87a430171cb1236223510bd39aab94f37ad"
+    }
+  ],
+  "coverage": {
+    "status": "PASS",
+    "project": "msedge",
+    "workers": 1,
+    "files": 116,
+    "listed": 979,
+    "unique": 979,
+    "passed": 979,
+    "missing": [],
+    "unexpected": [],
+    "retries": 0,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "did not run": 0,
+    "interrupted": 0,
+    "log_sha256": "3de8d56313cc0087a130848f0d3a59dbdda3228af06fa47604561e72c5a979e3",
+    "images": 623
+  }
+}
