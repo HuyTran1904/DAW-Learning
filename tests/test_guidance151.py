@@ -257,6 +257,7 @@ def test_selection_highlight_does_not_imply_occlusion(line:str):
     "Hai tiếng thường cạnh tranh nhau ở vùng tần số thấp.",
     "Có thể tần số trầm của tiếng trống lấn át bass.",
     "Có thể dải trầm đang bị chồng lên nhau.",
+    "Có thể sự tương đồng trong dải âm khiến tiếng trầm bị lấp.",
 ])
 def test_no_unmeasured_frequency_diagnosis(line:str):
     p=replace(packet(),intent="sidechain")
@@ -275,6 +276,9 @@ def test_two_bar_contrast_requires_direction_in_score_order(a:str,b:str):
     p=replace(packet(),intent="MIDI",basis="midi",facts=(measured,"MIDI"))
     desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["explanation"]["description"]
     assert f"ô trước {a}" in desc and f"ô sau {b}" in desc
+    prompt=instruction(p)
+    assert f"ô trước {a}" in prompt and f"ô sau {b}" in prompt
+    assert "ô nhịp nào" in prompt
     assert validate(p,dict(valid(p),explanation=f"So với A ở ô đầu B {a} lưới hơn còn ở ô sau B {b} lưới hơn."))
     for line in ["Hai ô đều lệch một chút so với lưới.",
                  f"Ở ô đầu B {b} lưới hơn còn ô sau B {a} lưới hơn."]:

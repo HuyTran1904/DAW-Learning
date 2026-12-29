@@ -345,6 +345,9 @@ def test_word_protocol_does_not_fall_back_to_unstructured_provider_text(tmp_path
 def test_compact_wire_retains_word_lists_and_local_length_limits(turn:str):
     p=wav(follow=turn)
     body=teacher15.provider_payload(p)
+    guide=body["systemInstruction"]["parts"][0]["text"]
+    assert "thứ tự nghe" in guide and "cùng mốc" in guide
+    assert ("thử lặp" if turn=="easier" else "thử nghe") in guide
     schema=body["generationConfig"]["responseJsonSchema"]["properties"]
     local=teacher15.payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
     for field in teacher15.FIELDS:

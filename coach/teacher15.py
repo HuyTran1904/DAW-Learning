@@ -82,10 +82,12 @@ def instruction(p:Packet) -> str:
                "Không chẩn đoán che lấp. Chỉ nêu giả thuyết trong hypothesis. "
                "Dùng lời cụ thể về lúc tiếng trống vào và lúc giữa hai cú. "
                "Không suy đoán dải tần, không dùng ẩn dụ hay gán nguyên nhân. "
+               "Trong hypothesis chỉ nêu khả năng khó phân biệt hai tiếng lúc chúng vào cùng lúc. "
+               "Không nói về phổ, dải âm, độ dày hay tần số. "
                "Thử nghe riêng tiếng trầm rồi nghe cùng trống ở cùng đoạn và cùng mức. "
                "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
                "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
-               "Trong exercise hãy mô tả thứ tự nghe. Trong uncertainty nêu thông tin còn thiếu. "
+               "Trong exercise hãy mô tả thứ tự nghe. Trong uncertainty chỉ nêu thiếu bản thu và loại bộ nén. "
                "Chỉ hỏi về loại bộ nén, không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
     elif p.basis in ("dynamics","unmapped"):
         focus=("Chỉ luyện tương phản lực, đối chiếu cột lực trên bản sao và nghe lại cả nhịp. "
@@ -102,6 +104,11 @@ def instruction(p:Packet) -> str:
                "Không đoán âm sắc, chất lượng âm thanh hay cảm giác của người nghe. "
                "Trong uncertainty chỉ nêu điều cần nghe lại để biết ý đồ nhịp. "
                "Với mục tiêu sát lưới, phân biệt tiến gần và lùi xa. Với độ nhún, để người học tự so.")
+        focus+=" Trong follow_up chỉ hỏi bạn muốn gõ theo phách ở ô nhịp nào trước."
+        if p.basis=="midi" and (directions:=bar_contrast(p.facts)):
+            focus+=(" Riêng explanation phải nêu hai hướng đo, so B với A. Viết hai vế trong một câu, "
+                    f"vế một chứa ô trước {directions[0]} lưới hơn, vế hai chứa ô sau {directions[1]} lưới hơn. "
+                    "Đây là thứ tự thời gian, không xếp theo độ lệch. Không nhận định tốt xấu.")
     elif p.intent=="WAV":
         focus=("Hướng dẫn nghe cùng vị trí ở hai bản khi đã cân mức. "
                "Nếu hai bản trùng trong sai số thì chấp nhận không nghe thấy khác biệt. "
@@ -451,7 +458,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
             r"(?:tao|gay|mang lai) cam giac|nghe co ve|tieng (?:sang|duc|day|mong|am ap))\b",words):
             raise ScopeViolation(field,"midi_audio",rule="tone")
     if p.intent=="sidechain":
-        if re.search(r"\b(?:tan so|dai (?:tram|thap|cao)|canh tranh|pho am)\b",words):
+        if re.search(r"\b(?:tan so|dai (?:tram|thap|cao|am|tan)|canh tranh|pho am)\b",words):
             raise ScopeViolation(field,"unmeasured_frequency")
         if re.fullmatch(r"(?:chua du (?:du lieu|bang chung)|chua co ban thu) de ket luan "
                         r"(?:co che lap|hai tieng che nhau|tieng nao lan tieng nao)[.!]?",words):
@@ -610,7 +617,14 @@ def payload(p:Packet) -> dict:
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):
         props[k].update(items={"type":"string","enum":list(dict.fromkeys(values))},
                         minItems=len(values),maxItems=len(values))
-    body={"systemInstruction":{"parts":[{"text":instruction(p)}]},
+    guide=instruction(p)
+    if p.basis in ("gain","uncertain"):
+        # These cues contain only trusted vocabulary, never user-provided facts.
+        guide+=("\nTrong hypothesis mở đầu bằng có thể. Trong self_check mở đầu bằng hãy hoặc so. "
+                "Trong follow_up mở đầu bằng bạn và có nào hoặc không. "
+                "Giữ câu ngắn, khoảng tám đến mười hai tiếng. Ưu tiên cụm từ theo từng trường.")
+        guide+="".join(f"\n{key} · {groups}" for key,groups in cues.items())
+    body={"systemInstruction":{"parts":[{"text":guide}]},
           "contents":[{"role":"user","parts":[{"text":json.dumps(p.preview(),ensure_ascii=False)}]}],
           "generationConfig":{"responseMimeType":"application/json","responseJsonSchema":schema,
                               "maxOutputTokens":q.OUT_MAX,"thinkingConfig":{"thinkingLevel":"minimal"}}}

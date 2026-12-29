@@ -2250,3 +2250,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 - ff6f945 qua 525 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge MIDI và 6/6 mô phỏng. Đợt thật 16:06:53–16:07:25 UTC+7 đã thu hồi. Biên nhận tại .local-grading/v151/gemini-151-t8-ff6f945e3e/verification.json.
 - G1–G2 qua tích hợp. G3 HTTP 200 bị chặn tại uncertainty / unmeasured_masking. Không lưu câu bị chặn, chưa xác định khẳng định sai hay phủ định chưa nhận diện. Dừng trước G4–G6. Chi thêm 0,00151675 USD ước tính. Tổng toàn sổ kể cả dự phòng của G5 cũ là 0,04333750 USD.
 - Yêu cầu phần giới hạn chỉ nêu bản thu và loại bộ nén chưa biết. Với HTTP 400 chỉ phân loại theo mã có sẵn, không ghi phản hồi gốc hoặc giải tỏa tiền giữ chỗ. 7 ca mới trượt trước sửa, 300/300 ca Python sau sửa qua tại 2e2c7400-0711-4693-9962-e91997325ffc.
+
+## 29/12/2026 · text-9 thật và sửa cho text-10
+
+- b608e92 qua 528 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt 16:09:58–16:10:35 UTC+7 tại .local-grading/v151/gemini-151-t9-b608e9282f/verification.json đã thu hồi. G1–G3 qua tích hợp, G4 bị chặn ở explanation / midi_contrast, dừng trước G5–G6. Ước tính thêm 0,00233575 USD. Toàn sổ gồm dự phòng 0,04567325 USD.
+- Bổ sung hướng của cả hai mốc đo vào chỉ dẫn hệ thống, kiểm đối chứng đảo hướng. Đưa cụm từ gợi ý WAV vào cùng chỉ dẫn. Giới hạn giả thuyết G3 vào lúc hai tiếng cùng phát, không gán nguyên nhân theo dải âm. 6 lỗi trước sửa, sau sửa 252/252 Python qua tại e4a7fc80-6143-42d3-8c2f-a76ea3c80468.
