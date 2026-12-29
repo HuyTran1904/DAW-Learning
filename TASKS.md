@@ -2255,3 +2255,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - b608e92 qua 528 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt 16:09:58–16:10:35 UTC+7 tại .local-grading/v151/gemini-151-t9-b608e9282f/verification.json đã thu hồi. G1–G3 qua tích hợp, G4 bị chặn ở explanation / midi_contrast, dừng trước G5–G6. Ước tính thêm 0,00233575 USD. Toàn sổ gồm dự phòng 0,04567325 USD.
 - Bổ sung hướng của cả hai mốc đo vào chỉ dẫn hệ thống, kiểm đối chứng đảo hướng. Đưa cụm từ gợi ý WAV vào cùng chỉ dẫn. Giới hạn giả thuyết G3 vào lúc hai tiếng cùng phát, không gán nguyên nhân theo dải âm. 6 lỗi trước sửa, sau sửa 252/252 Python qua tại e4a7fc80-6143-42d3-8c2f-a76ea3c80468.
+
+## 29/12/2026 · 6/6 thật trên text-10, tiếp tục sửa câu tiếng Việt
+
+- ce0d3ca qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt 16:13:13–16:14:09 UTC+7 ở .local-grading/v151/gemini-151-t10-ce0d3ca055/verification.json đã thu hồi. G1–G6 đều có HTTP 200, đúng model, đúng sáu trường và giao diện. G5 và G6 cùng căn cứ, khác lời giảng và bài tập. 4.706 token vào, 1.880 token ra, thêm 0,00399650 USD ước tính. Toàn sổ gồm dự phòng 0,04966975 USD.
+- Rà ảnh thấy G5 ghép hai danh từ, trộn hai dạng câu hỏi và liệt kê ý thiếu từ nối. Tách mục đích tự kiểm và giới hạn cho mỗi lượt. Bổ sung đối chứng G4 đảo nhãn ô trước với ô sau, G5 câu đúng và câu cụt. 6 lỗi trước sửa, sau sửa 363/363 Python qua tại c9fc057e-e9d6-4e2c-8abe-0827e83330da. Không dùng lại biên nhận cũ cho bản thay đổi.

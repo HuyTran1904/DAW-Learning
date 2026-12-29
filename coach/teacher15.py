@@ -356,7 +356,7 @@ def word_limit(packet:Packet,field:str) -> int:
 
 
 LEVEL_RULES=frozenset(("count","item","outside_list","repetition","collocation","incomplete",
-                       "opening","question","limit","array_required"))
+                       "opening","question","limit","array_required","grammar"))
 MIDI_RULES=frozenset(("phase","tone"))
 HTTP_CATEGORIES=("schema_complexity","schema_invalid","unknown")
 
@@ -388,6 +388,12 @@ def level_sentence(packet:Packet,field:str,parts:list[str]) -> str:
 def check_level_role(packet:Packet,field:str,text:str) -> None:
     """Minimal role checks after the same evidence checks as a plain sentence."""
     line=text.casefold().rstrip(".?")
+    # Word-level decoding can concatenate two noun phrases without a link.
+    if (re.search(r"\b(?:lựa chọn cảm nhận|cảm nhận lựa chọn|mức phát thứ tự|thứ tự nghe sai số|"
+                  r"thứ tự nghe mức phát|sai số thứ tự nghe)\b",line)
+            or (field=="follow_up" and re.search(r"\b(?:nào|đâu)\b.* không$",line)
+                and not line.startswith("bạn có "))):
+        raise ScopeViolation(field,"level_shape",rule="grammar")
     if re.search(r"\b(?:và|ở|khi|với|để|vì|từ|nên|rồi|thì|giúp|đến|của|từng|vào)$",line):
         raise ScopeViolation(field,"level_shape",rule="incomplete")
     if field=="exercise" and not line.startswith("thử "):
@@ -430,7 +436,9 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         if field=="explanation" and p.basis=="midi" and (directions:=bar_contrast(p.facts)):
             line=text.casefold()
             actual=re.findall(r"\b(gần|xa)\b",line)
+            bars=re.findall(r"\bô (?:nhịp )?(đầu(?: tiên)?|trước|sau|thứ nhất|thứ hai)\b",line)
             if (tuple(actual)!=directions or "lưới" not in line or
+                    len(bars)!=2 or bars[0] in ("sau","thứ hai") or bars[1] not in ("sau","thứ hai") or
                     len(re.findall(r"\bô\b",line))<2 or re.search(r"\b(?:chưa|không)\b",line)):
                 raise ScopeViolation(field,"midi_contrast")
         # A note's position relative to a beat is not an audio phase measurement.
@@ -580,7 +588,7 @@ def payload(p:Packet) -> dict:
         # Keep the six fields free-form. Distinct tasks guide a second explanation
         # without copying any previous private text into the provider request.
         easier=p.follow=="easier"
-        props["follow_up"]["description"]="Một câu hỏi bắt đầu bằng bạn và có nào, đâu, hay hoặc không."
+        props["follow_up"]["description"]="Một câu hỏi mở bắt đầu bằng bạn và có nào. Chỉ hỏi một điều."
         props["explanation"]["description"]+=(
             " Giải thích ngắn vì sao cần nghe cùng chỗ." if easier else
             " Bắt đầu bằng Cân mức phát. Nói mục đích so sánh hai bản.")
@@ -589,7 +597,7 @@ def payload(p:Packet) -> dict:
             " Bắt đầu bằng Thử nghe, dùng cùng mức và cùng mốc.")
         props["uncertainty"]["description"]+=(
             " Giới hạn do tín hiệu quá thấp." if p.basis=="uncertain" else
-            " Phân biệt sai số đo và cảm nhận, không dự đoán kết quả.")
+            " Không dự đoán cảm nhận. Chỉ nêu một giới hạn của phép đo có sai số.")
         if easier:
             props["self_check"]["description"]+=" So từng bản ở cùng mốc, không thêm bước mới."
             props["follow_up"]["description"]+=" Hỏi học viên muốn lặp từ mốc nào."
@@ -598,15 +606,19 @@ def payload(p:Packet) -> dict:
         # Give the tutor short, domain-specific word groups per field. These
         # are not answers. The provider still writes and owns every sentence.
         cues={
-            "explanation":("nghe cùng một chỗ, giúp, so, hai bản" if easier else "cân mức phát, giúp, so sánh, hai bản, cùng một mức"),
+            "explanation":("nghe cùng một chỗ, giúp bạn, so sánh, hai bản" if easier else
+                           "cân mức phát, giúp bạn, tập trung vào, cùng một đoạn"),
             "hypothesis":("có thể, mốc nghe, ảnh hưởng đến, cảm nhận" if easier else
-                          "có thể, thứ tự nghe, ảnh hưởng đến, lựa chọn, cảm nhận"),
-            "exercise":("thử lặp, đoạn ngắn, cùng mốc" if easier else "thử nghe, cùng đoạn, sau khi, cân mức"),
-            "self_check":("che nhãn, nghe lại, cùng mốc" if p.follow=="reversed" else
-                          "so, từng bản, cùng mốc, cùng mức" if easier else "đảo thứ tự, nghe lại, so, cùng đoạn"),
-            "follow_up":("bạn, lặp lại, đoạn ngắn, từ mốc nào" if easier else "bạn, nghe, bản nào, trước, cùng mốc"),
+                          "có thể, thứ tự nghe, ảnh hưởng đến, lựa chọn"),
+            "exercise":("thử lặp lại, một đoạn ngắn, ở cùng mốc" if easier else
+                        "thử nghe, hai bản, ở cùng mốc, sau khi cân mức"),
+            "self_check":("che nhãn, rồi nghe lại, ở cùng mốc" if p.follow=="reversed" else
+                          "so từng bản, ở cùng mốc, và cùng mức" if easier else
+                          "hãy đảo thứ tự, rồi nghe lại, cùng một đoạn"),
+            "follow_up":("bạn, lặp lại, đoạn ngắn, từ mốc nào" if easier else "bạn, nghe, bản nào, trước"),
             "uncertainty":("mức quá thấp, chưa đủ, dữ liệu, để kết luận" if p.basis=="uncertain" else
-                           "cảm nhận, còn, phụ thuộc, mức phát, thứ tự nghe, sai số"),
+                           "cảm nhận, phụ thuộc vào, thứ tự nghe" if easier else
+                           "hai dạng sóng, trùng nhau, trong sai số, sau khi cân mức"),
         }
         for key,groups in cues.items():
             props[key]["description"]+=" Chọn cụm từ phù hợp và chỉ nối bằng từ trong danh sách. Gợi ý gồm "+groups+"."
@@ -621,7 +633,8 @@ def payload(p:Packet) -> dict:
     if p.basis in ("gain","uncertain"):
         # These cues contain only trusted vocabulary, never user-provided facts.
         guide+=("\nTrong hypothesis mở đầu bằng có thể. Trong self_check mở đầu bằng hãy hoặc so. "
-                "Trong follow_up mở đầu bằng bạn và có nào hoặc không. "
+                "Trong follow_up mở đầu bằng bạn muốn, chỉ hỏi một ý với từ nào. Không thêm từ không. "
+                "Nối các cụm bằng từ thích hợp để thành câu tự nhiên, không liệt kê. "
                 "Giữ câu ngắn, khoảng tám đến mười hai tiếng. Ưu tiên cụm từ theo từng trường.")
         guide+="".join(f"\n{key} · {groups}" for key,groups in cues.items())
     body={"systemInstruction":{"parts":[{"text":guide}]},

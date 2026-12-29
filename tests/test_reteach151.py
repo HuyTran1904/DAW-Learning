@@ -320,6 +320,26 @@ def test_no_list_of_valid_words_in_place_of_a_teaching_point(field:str,words:str
     assert (err.value.field,err.value.category)==(field,"level_shape")
 
 
+@pytest.mark.parametrize("field,bad,good",[
+    ("hypothesis","có thể thứ tự nghe ảnh hưởng đến lựa chọn cảm nhận",
+     "có thể thứ tự nghe ảnh hưởng đến cảm nhận"),
+    ("follow_up","bạn nghe bản nào trước cùng mốc không",
+     "bạn muốn nghe bản nào trước"),
+    ("uncertainty","cảm nhận còn phụ thuộc mức phát thứ tự nghe sai số",
+     "cảm nhận còn phụ thuộc vào thứ tự nghe"),
+    ("uncertainty","cảm nhận còn phụ thuộc vào mức phát thứ tự nghe",
+     "hai dạng sóng trùng nhau trong sai số sau khi cân mức"),
+])
+def test_word_protocol_rejects_stacked_nouns_and_double_questions(field:str,bad:str,good:str):
+    p=wav()
+    assert set(bad.split()+good.split())<=set(teacher15.level_words(p,field))
+    with pytest.raises(teacher15.ScopeViolation) as failure:
+        teacher15.validate(p,dict(comparison(p),**{field:bad.split()}))
+    assert failure.value.rule=="grammar"
+    lesson=teacher15.validate(p,dict(comparison(p),**{field:good.split()}))
+    assert getattr(lesson,field).casefold().rstrip(".?")==good
+
+
 def test_word_protocol_does_not_fall_back_to_unstructured_provider_text(tmp_path:Path):
     b=Budget(tmp_path/"no_downgrade")
     epoch=quota15.approve(b,"matrix")

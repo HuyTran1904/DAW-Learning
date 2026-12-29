@@ -281,6 +281,7 @@ def test_two_bar_contrast_requires_direction_in_score_order(a:str,b:str):
     assert "ô nhịp nào" in prompt
     assert validate(p,dict(valid(p),explanation=f"So với A ở ô đầu B {a} lưới hơn còn ở ô sau B {b} lưới hơn."))
     for line in ["Hai ô đều lệch một chút so với lưới.",
+                 f"Ô sau {a} lưới hơn còn ô trước {b} lưới hơn.",
                  f"Ở ô đầu B {b} lưới hơn còn ô sau B {a} lưới hơn."]:
         with pytest.raises(ValueError,match="scope"):
             validate(p,dict(valid(p),explanation=line))
