@@ -108,10 +108,14 @@ def instruction(p:Packet) -> str:
                "Chỉ cách đảo thứ tự để tự kiểm. Không đoán âm sắc, nhạc cụ hoặc giọng hát.")
     elif p.goal=="selection":
         focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
+               "Màu đánh dấu thay đổi, vị trí và số nốt vẫn giữ nguyên. Không có dữ liệu nốt bị che hoặc ẩn. "
+               "Giả thuyết chỉ nêu sự nhầm lẫn giữa màu đánh dấu và tình trạng còn nốt. "
                "Dùng các từ vùng sáng, màu nốt và vị trí. Cho quan sát trước và sau trên bản sao. Hỏi về vùng chọn. "
                "Chỉ hướng dẫn quan sát, không hướng dẫn nhấp chuột, dùng phím hay sửa nốt. Thao tác đã có ở thẻ.")
     elif any(x.startswith("force ") for x in p.steps):
         focus=("Chỉ giảng về lực đánh và điểm nhấn của tiếng trống trên nền nhịp đều. "
+               "Chưa biết nhạc cụ đáp ứng ra sao. Tránh mô tả âm sắc hay sắc thái. "
+               "Nêu mục đích so từng kênh để nhận biết vị trí điểm nhấn, không khẳng định kết quả. "
                "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Đặt câu hỏi về điểm nhấn để người học tự so. "
                "Trong uncertainty nhắc rằng chưa biết nhạc cụ có phản ứng với lực đánh. "
                "Không hứa hẹn cải thiện cảm xúc, không nói hướng thay đổi hoặc hỏi về công cụ.")
@@ -346,6 +350,7 @@ def word_limit(packet:Packet,field:str) -> int:
 
 LEVEL_RULES=frozenset(("count","item","outside_list","repetition","collocation","incomplete",
                        "opening","question","limit","array_required"))
+MIDI_RULES=frozenset(("phase","tone"))
 
 
 class ScopeViolation(ValueError):
@@ -392,6 +397,11 @@ def check_level_role(packet:Packet,field:str,text:str) -> None:
 
 def guidance_scope(p:Packet,field:str,text:str) -> None:
     words=" ".join(fold(text).split())
+    if p.goal=="selection" and re.search(r"\b(?:che (?:mat|khuat|lap)|lam an|an di|bi an)\b",words):
+        raise ScopeViolation(field,"selection_visibility")
+    if any(s.startswith("force ") for s in p.steps) and re.search(
+            r"\b(?:sac thai|(?:doi|co|tao|thay doi) (?:ve )?am sac|am sac (?:se |da )?(?:thay doi|doi))\b",words):
+        raise ScopeViolation(field,"drum_target")
     if p.goal=="selection" and re.search(
             r"\b(?:nhap|bam|click|chuot|phim|delete|del|backspace|cut|paste|quet|keo|cham|cat|"
             r"chon lai|them not|boi den|(?:an|nhan) (?:vao|trai|phai|len|vung|cho))\b",words):
@@ -401,7 +411,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         # A note's position relative to a beat is not an audio phase measurement.
         # Match whole words so that "phách" and "phải" remain valid.
         if re.search(r"\b(?:pha|phase)\b",text.casefold()):
-            raise ScopeViolation(field,"midi_audio")
+            raise ScopeViolation(field,"midi_audio",rule="phase")
         # Only a complete question about *where* to count or tap. The word
         # "hay" can mean "or". Neither a trailing claim nor a comparison of
         # audio quality is covered by these two bounded constructions.
@@ -421,7 +431,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
             r"nghe (?:rat |co ve |da |se )?(?:hay|do|ro|tot|kem|te|am|sang|duc|muot|khoe|de chiu)\b|"
             r"(?:am|sang|duc|day|mong|sach|muot(?: ma)?|trong treo|chac|hay|tot|te|kem|ro net) hon|"
             r"(?:tao|gay|mang lai) cam giac|nghe co ve|tieng (?:sang|duc|day|mong|am ap))\b",words):
-            raise ScopeViolation(field,"midi_audio")
+            raise ScopeViolation(field,"midi_audio",rule="tone")
     if p.intent=="sidechain":
         if re.fullmatch(r"(?:chua du (?:du lieu|bang chung)|chua co ban thu) de ket luan "
                         r"(?:co che lap|hai tieng che nhau|tieng nao lan tieng nao)[.!]?",words):
@@ -508,14 +518,17 @@ def payload(p:Packet) -> dict:
     }.items():
         props[k]["description"]=description
     if any(s.startswith("force ") for s in p.steps):
+        props["explanation"]["description"]+=" Vì sao nên so điểm nhấn từng kênh khi nhịp không đổi."
+        props["hypothesis"]["description"]+=" Nêu khả năng điểm nhấn khó nhận ra khi các kênh cùng phát."
         props["self_check"]["description"]+=(
             " So điểm nhấn khi nghe từng kênh rồi nghe chung. Không so độ dày hay độ đầy của tiếng.")
     if p.intent=="MIDI" and p.basis=="midi":
         props["explanation"]["description"]+=(
             " Nếu có hai bản, giải thích từng ô theo khoảng cách tới lưới. Chỉ so cùng nốt giữa hai bản.")
         props["follow_up"]["description"]=(
-            "Hỏi người học muốn chọn ô nhịp nào để đếm hoặc gõ phách trước. "
-            "Bắt đầu bằng Bạn muốn. Chỉ hỏi về vị trí theo nhịp, không hỏi về âm thanh.")
+            "Chỉ mời chọn một ô để thực hành. Mở đầu bằng Bạn muốn. "
+            "Chọn một hành động đếm nhịp hoặc gõ theo phách. Kết thúc bằng ở ô nhịp nào trước và dấu hỏi. "
+            "Không dùng từ nghe, không so sánh, không giải thích thêm.")
         props["self_check"]["description"]+=" Gõ theo phách để so đầu nốt sớm hay muộn trong từng ô."
     if p.basis in ("gain","uncertain"):
         # Keep the six fields free-form. Distinct tasks guide a second explanation
@@ -772,7 +785,7 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
             audit.update(gate="scope",field=FIELDS.index(exc.field),field_name=exc.field,category=exc.category)
             if exc.vocabulary in VOCABULARY_CLASSES:
                 audit["vocabulary_class"]=exc.vocabulary
-            if exc.rule in LEVEL_RULES:
+            if exc.rule in LEVEL_RULES or exc.rule in MIDI_RULES:
                 audit["rule"]=exc.rule
             return finish("format")
         except ValueError as exc:

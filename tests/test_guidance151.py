@@ -228,7 +228,32 @@ def test_midi_prompt_asks_for_a_bar_not_tone():
     p=replace(packet(),intent="MIDI",basis="midi")
     desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]
     assert "ô nhịp" in desc["description"] and "enum" not in desc
+    assert "gõ theo phách" in desc["description"] and "ô nhịp nào" in desc["description"]
+    assert "không dùng từ nghe" in desc["description"].lower()
     assert "ô nhịp" not in payload(replace(p,intent="WAV",basis="gain"))["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]["description"]
+
+
+@pytest.mark.parametrize("line",[
+    "Có thể nốt đang chọn che mất các nốt khác ở xung quanh.",
+    "Có thể vùng chọn che khuất nốt bên cạnh.",
+    "Có thể nốt được chọn làm ẩn những nốt khác.",
+])
+def test_selection_highlight_does_not_imply_occlusion(line:str):
+    p=replace(packet(),intent="FL Studio",goal="selection")
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),hypothesis=line))
+    assert validate(p,dict(valid(p),hypothesis="Có thể màu nốt khiến bạn nhầm trạng thái chọn với vị trí."))
+
+
+@pytest.mark.parametrize("line",[
+    "Mỗi tiếng trống thể hiện một sắc thái riêng khi thay đổi lực đánh.",
+    "Tiếng trống sẽ đổi âm sắc theo lực đánh.",
+])
+def test_velocity_requires_listening_before_a_tone_claim(line:str):
+    p=replace(packet(),intent="FL Studio",steps=("force kick +1 selection","force hi-hat -1 selection"))
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),explanation=line))
+    assert validate(p,dict(valid(p),uncertainty="Chưa biết nhạc cụ có đáp ứng lực đánh hay không."))
 
 
 @pytest.mark.parametrize("field",["explanation","hypothesis","exercise","self_check","follow_up","uncertainty"])

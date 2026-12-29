@@ -196,7 +196,7 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
     """Describe stored decisions only. Never infer the missing text of a rejection."""
     sent=quota.report(b,"matrix")["cases"]
     categories=("level_vocabulary","level_shape","listener_assumption","uncertain_match","level_direction",
-                "level_mismatch","signal_content","level_topic","selection_gesture","midi_audio",
+                "level_mismatch","signal_content","level_topic","selection_gesture","selection_visibility","midi_audio",
                 "unmeasured_masking","simplify_length","drum_target","unrelated_action",
                 "cross_field_drum_target","cross_field_unrelated_action",
                 "length","private","characters","instruction","assumption")
@@ -229,6 +229,8 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
                 rule=a.get("rule")
                 if (matched and category in ("level_vocabulary","level_shape")
                         and isinstance(rule,str) and rule in teacher15.LEVEL_RULES):
+                    item["rule"]=rule
+                if matched and category=="midi_audio" and isinstance(rule,str) and rule in teacher15.MIDI_RULES:
                     item["rule"]=rule
             result[case]=item
         else:

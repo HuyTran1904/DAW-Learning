@@ -2231,3 +2231,9 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 - Kiểm sổ ban đầu có 41 lượt đã đo, 0,03020000 USD ước tính gồm 0,01909100 USD của 35 lượt ma trận. Không giữ chỗ hoặc cấp quyền nào. Dùng tổng toàn sổ khi so với 0,10 USD.
 - Hạn DAW_MATRIX15_UNTIL chỉ rút ngắn cửa sổ kiểm, không kéo dài 24 giờ. Bổ sung mã kiểm định dạng và cụm từ cố định, không lưu văn bản bị loại. Định dạng WAV từ c791e6e được gán mã hợp đồng mới.
 - Kiểm liên quan 258/258 Python qua, thư mục 4e17fcbf-5e7b-4aae-99fc-addaff574b37. Chưa gọi thật bản này.
+
+## 29/12/2026 · text-6 thật và sửa cho text-7
+
+- e13cf67 qua 120 Python, 4 Vitest, lint, TypeScript, build, 15/15 Edge và 6/6 mô phỏng. Studio mở 15:58:11 và đóng 15:58:52 UTC+7. Đối soát tại .local-grading/v151/gemini-151-t6-e13cf67aab/verification.json.
+- 4 HTTP 200, G1–G3 qua tích hợp. G4 bị chặn ở follow_up / midi_audio. Không có câu thô để xác định nhánh chi tiết. G5–G6 chưa gửi. Ước tính thêm 0,00221850 USD, ma trận 0,02130950 USD, toàn sổ 0,03241850 USD, treo 0. Không thay đổi quyền hằng ngày.
+- Rà ảnh thấy G1 gợi ý nốt có thể che nhau và G2 mô tả sắc thái khi chưa biết đáp ứng lực đánh. Thêm chặn hai cách nói, hướng dẫn so trạng thái chọn và điểm nhấn. G4 chỉ mời đếm hoặc gõ theo phách ở ô nhịp do người học chọn. Giữ nguyên bộ lọc âm thanh, thêm phân loại phase và tone. Trước sửa 6 ca mới trượt. Sau sửa 401/401 Python qua (d87ec1a0-0e99-46fb-afc6-4d25f71766d7). Chưa nghiệm thu thật text-7.
