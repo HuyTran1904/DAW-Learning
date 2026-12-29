@@ -76,6 +76,8 @@ def instruction(p:Packet) -> str:
     if p.intent=="sidechain":
         focus=("Mục tiêu là để tiếng trầm nhường chỗ lúc trống vào. Chưa có bản thu. "
                "Không chẩn đoán che lấp. Chỉ nêu giả thuyết trong hypothesis. "
+               "Dùng lời cụ thể về lúc tiếng trống vào và lúc giữa hai cú. "
+               "Không suy đoán dải tần, không dùng ẩn dụ hay gán nguyên nhân. "
                "Thử nghe riêng tiếng trầm rồi nghe cùng trống ở cùng đoạn và cùng mức. "
                "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
                "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
@@ -103,8 +105,9 @@ def instruction(p:Packet) -> str:
                "Chỉ hướng dẫn quan sát, không hướng dẫn nhấp chuột, dùng phím hay sửa nốt. Thao tác đã có ở thẻ.")
     elif any(x.startswith("force ") for x in p.steps):
         focus=("Chỉ giảng về lực đánh và điểm nhấn của tiếng trống trên nền nhịp đều. "
-               "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Để người học tự nhận ra tiếng nổi. "
-               "Không nói hướng thay đổi hoặc hỏi về công cụ.")
+               "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Đặt câu hỏi về điểm nhấn để người học tự so. "
+               "Trong uncertainty nhắc rằng chưa biết nhạc cụ có phản ứng với lực đánh. "
+               "Không hứa hẹn cải thiện cảm xúc, không nói hướng thay đổi hoặc hỏi về công cụ.")
     else:
         focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
     if p.basis in ("gain","uncertain"):
@@ -268,6 +271,14 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         # All selection gestures come from the verified local guide.
         raise ScopeViolation(field,"selection_gesture")
     if p.intent=="MIDI":
+        # Only a complete question about *where* to count or tap. The word
+        # "hay" can mean "or". Neither a trailing claim nor a comparison of
+        # audio quality is covered by these two bounded constructions.
+        if field=="follow_up" and re.fullmatch(
+                r"bạn (?:có )?(?:nghe rõ (?:phách|tiếng đếm|đầu nốt|nhịp) ở ô (?:nhịp )?"
+                r"(?:nào|đầu hay ô (?:nhịp )?sau)|nghe hay gõ theo (?:phách|nhịp) trước)\?",
+                " ".join(text.casefold().split())):
+            return
         # A statement of the measurement limit is not a claim about tone.
         if re.fullmatch(r"(?:chua the suy ra am sac tu vi tri dau not|"
                         r"chua co am thanh de danh gia (?:am sac|chat luong am thanh)|"
@@ -275,6 +286,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
             return
         if re.search(
             r"\b(?:am sac|mau am|chat luong am thanh|am thanh .{0,36}cai thien|"
+            r"(?:bot|het|con|them) (?:duc|mong|sang|muot|am ap|trong treo)|"
             r"nghe (?:rat |co ve |da |se )?(?:hay|do|ro|tot|kem|te|am|sang|duc|muot|khoe|de chiu)\b|"
             r"(?:am|sang|duc|day|mong|sach|muot(?: ma)?|trong treo|chac|hay|tot|te|kem|ro net) hon|"
             r"(?:tao|gay|mang lai) cam giac|nghe co ve|tieng (?:sang|duc|day|mong|am ap))\b",words):
@@ -353,6 +365,11 @@ def payload(p:Packet) -> dict:
         "uncertainty":"Giới hạn của nhận xét. Không đặt câu hỏi.",
     }.items():
         props[k]["description"]=description
+    if p.intent=="MIDI" and p.basis=="midi":
+        props["follow_up"]["description"]=(
+            "Hỏi người học muốn chọn ô nhịp nào để đếm hoặc gõ phách trước. "
+            "Bắt đầu bằng Bạn muốn. Chỉ hỏi về vị trí theo nhịp, không hỏi về âm thanh.")
+        props["self_check"]["description"]+=" Đối chiếu vị trí đầu nốt từng ô với cùng mốc."
     if p.basis in ("gain","uncertain"):
         # Keep the six fields free-form. Distinct tasks guide a second explanation
         # without copying any previous private text into the provider request.
@@ -368,6 +385,19 @@ def payload(p:Packet) -> dict:
             " Phân biệt sai số đo và cảm nhận, không dự đoán kết quả.")
         if p.follow!="reversed":
             props["self_check"]["description"]+=" Kiểm lại khi đảo thứ tự nghe."
+        # Give the tutor short, domain-specific word groups per field. These
+        # are not answers. The provider still writes and owns every sentence.
+        cues={
+            "explanation":("cùng một chỗ, để so, hai bản" if easier else "cân mức phát, giúp, so sánh, hai bản"),
+            "hypothesis":"có thể, thứ tự nghe, ảnh hưởng, lựa chọn, cảm nhận",
+            "exercise":("thử lặp, đoạn ngắn, cùng mốc" if easier else "thử nghe, cùng đoạn, sau khi, cân mức"),
+            "self_check":("che nhãn, nghe lại, cùng mốc" if p.follow=="reversed" else "đảo thứ tự, nghe lại, so, cùng đoạn"),
+            "follow_up":"bạn, nghe, bản nào, trước, cùng mốc, chỗ nào",
+            "uncertainty":("mức quá thấp, chưa đủ, dữ liệu, để kết luận" if p.basis=="uncertain" else
+                           "cảm nhận, còn, phụ thuộc, mức phát, thứ tự nghe, sai số"),
+        }
+        for key,groups in cues.items():
+            props[key]["description"]+=" Chọn cụm từ phù hợp và chỉ nối bằng từ trong danh sách. Gợi ý gồm "+groups+"."
     for k,v in (("interpreted_intent",p.intent),("revision",p.revision)):
         props[k]["enum"]=[v]
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):

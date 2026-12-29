@@ -62,8 +62,30 @@ Nhóm hội thoại qua 97/97 Python, 3/3 Vitest, lint, TypeScript, build và 16
 - SHA-256 mã chạy `55e61b2f7d771e36283f8f8cee5fb40f5ea39e4abb91be154c53d33bcecc26f5`.
 - SHA-256 trang vào frontend `4f9810e94099e522bb729a9fc9b9d73e6ceed637f390d0fad25cc4a7c690ff7c`.
 
+## Đợt thật ngày 29/12/2026, hợp đồng 15.0.1-text-3
+
+**Đợt kiểm trên `e3d49ab` dừng tại G4.** Không áp dụng trạng thái của bản cũ ở trên cho đợt này. Model thực nhận `gemini-3.1-flash-lite` khớp cả bốn yêu cầu. Mỗi mã đã gửi đúng một lần. Quyền kiểm riêng kích hoạt qua Studio lúc 11:46:35 và đã xác minh thu hồi lúc 11:47:06 giờ Việt Nam. Không đổi quyền hằng ngày. Chỉ gửi phiếu thử tổng hợp.
+
+| Ca | Tích hợp | HTTP | Token vào / ra | ms | USD ước tính | Rà hướng dẫn |
+|---|---|---|---|---|---|---|
+| G1 | LIVE PASS | 200 | 545 / 234 | 1.828 | 0,00048725 | Thẻ hiển thị đầy đủ giữ Ctrl, nhấp lưới trống và thả Ctrl. Lời giảng hướng dẫn quan sát vùng chọn. |
+| G2 | LIVE PASS | 200 | 506 / 183 | 1.516 | 0,00040100 | Thử nghe kênh riêng, chú ý điểm nhấn. Phần giải thích còn chung chung. |
+| G3 | LIVE PASS | 200 | 660 / 264 | 2.109 | 0,00056100 | Nêu giả thuyết và cách nghe bass riêng rồi cùng kick. Nên dùng từ cụ thể hơn về thời điểm kick vào. |
+| G4 | FAIL | 200 | 755 / 354 | 1.937 | 0,00071975 | `scope / follow_up / midi_audio`. Không áp dụng trường nào, giữ thẻ MIDI. Không có câu bị loại để xác định từ hay ý cụ thể. |
+| G5 và G6 | NOT RUN | — | — | — | 0 | Dừng sau G4. |
+
+Theo [bảng giá Standard của Google](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite), 2.466 token vào và 1.035 token ra tương ứng khoảng 0,002169 USD. Không có trường token suy luận riêng. Tổng sổ 0,01327025 USD, không có khoản treo. Đây là chi phí ước tính theo token. Đã đọc ảnh và đối chiếu SQLite, mã bản dựng, sáu trường cùng dấu vân tay giao diện ở G1–G3. Xem `.local-grading/v151/gemini-151-t3-92159fe2-c941-49e8-884f-fd3ea7ac20c5/verification.json` và `REVIEW.md` cục bộ.
+
+Trước khi gửi, 279 ca liên quan qua. Bản khóa qua 98 Python, 3 Vitest, lint, TypeScript, build và 16/16 Edge headless, sau đó 6/6 ca mô phỏng với `dry-1798519557495033100`. Hai phiếu 36 cặp mới ở `.local-grading/v151/d960728d-9656-450d-b96c-6f0f81ce2592/forms` chưa có điểm người chấm.
+
+## Sửa tiếp sau khi đóng đợt text-3
+
+Đối chứng tự tạo cho thấy có thể chặn nhầm câu hỏi xác định phách, ví dụ khi “hay” dùng để hỏi lựa chọn, đồng thời có thể bỏ lọt câu ngầm kết luận âm thanh bớt đục. Trước sửa 6/12 ca trượt, gồm 4 câu hỏi trung tính, 1 kết luận thiếu căn cứ và 1 lỗi hướng dẫn model. Không suy ra câu bị loại của G4 từ các ví dụ này.
+
+Giới hạn ngoại lệ ở câu hỏi hoàn chỉnh về vị trí hoặc cách đếm phách. Câu ghép kèm phán xét âm sắc vẫn bị chặn. Câu hỏi tiếp theo ưu tiên chọn ô để gõ. Bổ sung hướng dẫn từ vựng theo mục cho WAV, giữ nguyên danh sách từ và để model tự viết cả sáu câu. Sau sửa, hai nhóm kiểm tra liên quan qua 335/335 và 284/284, có ca trùng giữa hai nhóm.
+
 ## Điều kiện kiểm thật tiếp theo
 
-**Bản sửa chưa được nghiệm thu bằng Gemini thật.** Kết quả đợt thật trước vẫn là FAIL. Mô phỏng kiểm được đường đi của dữ liệu, bộ lọc và giao diện. Chất lượng câu thực tế của Gemini, nhất là khả năng giảng lại tự nhiên, vẫn cần đánh giá riêng.
+**Bản sửa sau G4 chưa được nghiệm thu bằng Gemini thật.** Kết quả đợt thật trước vẫn là FAIL. Mô phỏng kiểm được đường đi của dữ liệu, bộ lọc và giao diện. Chất lượng câu thực tế của Gemini, nhất là khả năng giảng lại tự nhiên, vẫn cần đánh giá riêng.
 
-Đọc `tools.live15 --report` trước và sau mô phỏng cho cùng trạng thái. Model cấu hình `gemini-3.1-flash-lite`, quyền ma trận tắt, còn 0 lượt được phép, tổng lịch sử ước tính 0,01110125 USD, khoản treo 0 USD. Quyền hằng ngày giữ nguyên. G1–G5 đã dùng mã ca trên hợp đồng cũ. Không thể dùng `--resume` để gửi lại G5. G6 cần G5 hợp lệ trong cùng đợt trên cùng bản dựng. Cần chốt bản sửa và có phê duyệt riêng cho đợt kiểm mới, với mã hợp đồng kiểm thử được phép, trước khi gửi. Không đặt lại sổ hay ngân sách.
+Ở đợt text-2, đọc `tools.live15 --report` trước và sau mô phỏng cho cùng trạng thái. Model cấu hình `gemini-3.1-flash-lite`, quyền ma trận tắt, còn 0 lượt được phép, tổng lịch sử ước tính 0,01110125 USD, khoản treo 0 USD. Quyền hằng ngày giữ nguyên. G1–G5 đã dùng mã ca trên hợp đồng cũ. Không thể dùng `--resume` để gửi lại G5. G6 cần G5 hợp lệ trong cùng đợt trên cùng bản dựng. Cần chốt bản sửa và có phê duyệt riêng cho đợt kiểm mới, với mã hợp đồng kiểm thử được phép, trước khi gửi. Không đặt lại sổ hay ngân sách.

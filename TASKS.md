@@ -2163,3 +2163,13 @@ Lượt 79a4e088-1554-4991-87ef-8d3ea95aec76 qua 97/97 Python, 3/3 Vitest, lint,
 ## 2026-12-29 · 15.0.1 PC · Chuẩn bị đợt kiểm riêng 15.0.1-text-3
 
 Chủ máy đã cho phép một đợt mới tối đa 6 lần gửi trong 24 giờ cho G1–G6, tổng gồm lịch sử dưới 0,10 USD. Giữ model cũ, chỉ dữ kiện thử tổng hợp. Đối chiếu biểu phí Standard và sổ trước kích hoạt, 0,01110125 USD lịch sử, không khoản treo. Tách hướng dẫn giảng ban đầu và giảng lại, không chép lời trước, sáu trường vẫn do model tự viết. 279/279 kiểm thử Python qua (655e8a88-73ad-4983-a59f-80e76287533b). Lượt mới chưa kích hoạt. Đợt text-2 đã đóng và không gửi lại.
+
+
+## 2026-12-29 · 15.0.1 PC · Gemini thật trên e3d49ab · 15.0.1-text-3 · FAIL
+
+Đợt duyệt riêng 11:46:35 đến 11:47:06. 5addb066-1f49-4320-a018-78f118eb987f qua 98 Python, 3 Vitest, lint, build và 16/16 Edge, dry-1798519557495033100 qua 6/6 mô phỏng. G1–G3 LIVE PASS. G4 HTTP 200 nhưng bị loại follow_up / midi_audio, không lưu lời bị loại. G5–G6 NOT RUN. Đã dừng ngay và thu hồi quyền, không gửi lại, giữ nguyên quyền hằng ngày. Chi mới 0,002169 USD, lịch sử 0,01327025 USD, treo 0. Báo cáo và biên nhận tại .local-grading/v151/gemini-151-t3-92159fe2-c941-49e8-884f-fd3ea7ac20c5/REVIEW.md và verification.json. Đã tạo phiếu riêng 36 cặp tại .local-grading/v151/d960728d-9656-450d-b96c-6f0f81ce2592/forms, có một câu đổi, hai phiếu chưa chấm.
+
+
+## 2026-12-29 · 15.0.1 PC · Hỏi về phách sau khi đóng đợt kiểm thật
+
+Trước sửa 6/12 kiểm thử đối chứng trượt (09f57e61-41e0-4e94-a1f7-e402e33a6716). Sau sửa 335/335 (e96213d8-8321-4234-8e9b-dde316f7a077) và 284/284 (287771d8-cd07-4d33-913b-9265f9fbe482) qua. Giới hạn ngoại lệ ở câu hỏi cụ thể về vị trí phách. Chặn nhận định bớt đục chưa có âm thanh. Hướng dẫn chọn ô luyện tập và chọn cụm từ theo bằng chứng WAV. Không nới danh sách từ. Không thể biết câu G4 bị loại là gì. Xem docs/v15.0.1/POST-LIVE.md.

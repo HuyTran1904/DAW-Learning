@@ -194,3 +194,38 @@ def test_limit_does_not_license_verdict(intent:str,limit:str,verdict:str):
     for join in (". ",", nhưng "," và "):
         with pytest.raises(ValueError,match="scope"):
             validate(p,dict(valid(p),uncertainty=limit[:-1]+join+verdict))
+
+@pytest.mark.parametrize("question",[
+    "Bạn nghe rõ phách ở ô đầu hay ô sau?",
+    "Bạn nghe rõ tiếng đếm ở ô nào?",
+    "Bạn nghe hay gõ theo phách trước?",
+    "Bạn nghe rõ đầu nốt ở ô nhịp nào?",
+    "Bạn muốn gõ theo ô nào trước?",
+])
+def test_midi_timing_question_is_not_a_quality_claim(question:str):
+    p=replace(packet(),intent="MIDI",basis="midi")
+    assert validate(p,dict(valid(p),follow_up=question)).follow_up==question
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),follow_up=question[:-1]+", vì bản này nghe sáng hơn?"))
+
+
+@pytest.mark.parametrize("question",[
+    "Bạn thấy âm sắc ở ô sau tốt hơn không?",
+    "Bạn có nghe rõ hơn ở bản sau không?",
+    "Bạn thấy ô nhịp nào nghe hay hơn?",
+    "Bạn nghe rõ phách ở ô đầu hay ô sau vì âm thanh đã hay hơn?",
+    "Bạn nghe ra âm nào sáng hơn?",
+    "Bạn có thấy tiếng trống đã bớt đục không?",
+])
+def test_no_leading_midi_sound_verdict(question:str):
+    p=replace(packet(),intent="MIDI",basis="midi")
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),follow_up=question))
+
+
+def test_midi_prompt_asks_for_a_bar_not_tone():
+    from coach.teacher15 import payload
+    p=replace(packet(),intent="MIDI",basis="midi")
+    desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]
+    assert "ô nhịp" in desc["description"] and "enum" not in desc
+    assert "ô nhịp" not in payload(replace(p,intent="WAV",basis="gain"))["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]["description"]

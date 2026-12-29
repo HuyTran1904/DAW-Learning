@@ -173,3 +173,14 @@ def test_gain_reteach_keeps_evidence_and_changes_the_guiding_task():
     for field in ("explanation","exercise"):
         assert a[field]["description"]!=b[field]["description"]
     assert "đảo thứ tự" not in descriptions(replace(first,follow="reversed"))["self_check"]["description"]
+
+@pytest.mark.parametrize("basis,follow",[("gain",""),("gain","easier"),("gain","reversed"),("uncertain","")])
+def test_word_groups_stay_in_existing_scope_without_prescribing_answers(basis:str,follow:str):
+    schema=teacher15.payload(wav(basis,follow))["generationConfig"]["responseJsonSchema"]
+    for field in teacher15.FIELDS:
+        prop=schema["properties"][field]
+        assert "enum" not in prop and "const" not in prop
+        cue=prop["description"].split("Gợi ý gồm ")[1].rstrip(".")
+        assert set(cue.replace(",","").split())<=teacher15._LEVEL_WORDS
+        if basis=="uncertain":
+            assert "giống nhau" not in cue
