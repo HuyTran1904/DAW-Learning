@@ -2275,3 +2275,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - 1f2942d, đủ lint, TypeScript, build, Edge 3/3 và 6/6 mô phỏng. Đợt 16:22:50–16:23:29 UTC+7 ở .local-grading/v151/gemini-151-t13-1f2942d4c8/verification.json đã thu hồi. G1–G3 qua, G4 bị chặn explanation / midi_contrast. Dừng trước G5–G6. Thêm 0,00237975 USD, tổng toàn sổ gồm dự phòng 0,05708375 USD.
 - Tách đối tượng so và hai hướng theo thứ tự thời gian khi có hai mốc ở hai ô trái chiều. Gemini chọn cả hai hướng, chủ ngữ, đối tượng và các cụm từ. Không tráo hoặc điền thay khi sai. Giữ giao diện và sáu trường văn bản. Thử đảo hướng trước sửa 2 ca mới trượt, sau sửa 421/421 Python qua tại 517edc1a-5700-4836-8e4a-403be5efa7ae. Duyệt tích Descartes của từ vựng trên phiếu hai ô. Cả 3.888 tổ hợp đúng hướng qua, 11.664 tổ hợp sai hướng bị chặn. Không tính các tổ hợp là mẫu học hay phản hồi thật.
+
+## 29/12/2026 · text-14 thật và giới hạn G3 vào mục đích phép so
+
+- efe73db qua lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:26:30–16:27:01 UTC+7 tại .local-grading/v151/gemini-151-t14-efe73db2b0/verification.json đã thu hồi. G1–G2 qua, G3 bị chặn explanation / unmeasured_masking. Dừng trước G4–G6. Thêm 0,00161275 USD, dự toán toàn sổ 0,05869650 USD.
+- Đưa mục đích kiểm mức bass theo nhịp vào chỉ dẫn hệ thống và mô tả trường. Chặn thêm câu khẳng định hai tiếng tranh nhau khi chưa có bản thu. 4 ca trượt trước sửa, sau sửa 263/263 Python qua tại 7b0ce6d2-3e59-4a43-bd3d-84b00cf6a6c3. Mỗi lần gửi kiểm tổng đã đo toàn lịch sử, giữ chỗ cũ và dự phòng trọn lượt kế tiếp dưới 0,10 USD theo mục ngân sách của tài liệu. Không cấp đồng thời hai lượt.

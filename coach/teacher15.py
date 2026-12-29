@@ -85,7 +85,8 @@ def instruction(p:Packet) -> str:
                "Trong hypothesis chỉ nêu khả năng khó phân biệt hai tiếng lúc chúng vào cùng lúc. "
                "Không nói về phổ, dải âm, độ dày hay tần số. "
                "Thử nghe riêng tiếng trầm rồi nghe cùng trống ở cùng đoạn và cùng mức. "
-               "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
+               "Trong explanation mở đầu bằng So và giải thích mục đích so hai thời điểm. "
+               "Chỉ nói về cách kiểm mức đều hoặc mức thay đổi theo nhịp, không mô tả vấn đề của bản thu. "
                "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
                "Trong exercise hãy mô tả thứ tự nghe. Trong uncertainty chỉ nêu thiếu bản thu và loại bộ nén. "
                "Chỉ hỏi về loại bộ nén, không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
@@ -509,7 +510,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         for clause in re.split(r"[.!?;:]+|\b(?:nhung|thuc te|nen|vi vay|do do|ro rang)\b",words):
             if field=="hypothesis" and clause.strip().startswith("co the "):
                 continue
-            if re.search(r"\b(?:lan at|lan nhau|lan tieng|che (?:lap|mat|khuat|nhau|bass|tieng)|"
+            if re.search(r"\b(?:lan at|lan nhau|lan tieng|tranh nhau|mat (?:di )?do net|che (?:lap|mat|khuat|nhau|bass|tieng)|"
                          r"bi che|bi chim|mat (?:su )?ro|masking|at (?:bass|tieng)|chong lan|khong con ro|"
                          r"(?:kick|trong|bass|tram) (?:da |dang )?(?:bi mat|bien mat|mo di|nho di|khong nghe ro|"
                          r"(?:khien|lam) (?:cho )?.{0,24}(?:kho nghe|chim|nho di|mo di))|"
@@ -596,8 +597,8 @@ def payload(p:Packet) -> dict:
         props["follow_up"]["description"]="Hỏi vùng sáng còn quanh nốt nào trên lưới không."
     if p.intent=="sidechain":
         props["explanation"]["description"]=(
-            "Giải thích mục tiêu cho tiếng trầm nhường chỗ lúc trống vào thay vì nhỏ suốt đoạn. "
-            "Chỉ nói về thời điểm và mức, chưa có bản thu.")
+            "So lúc trống vào với khoảng giữa hai cú để kiểm mức đều hay biến đổi theo nhịp. "
+            "Nêu lý do của phép so, chưa có kết quả.")
         props["hypothesis"]["description"]+=" Chỉ nêu khả năng khó phân biệt hai tiếng lúc trống vào."
         props["self_check"]["description"]+=" So mức của tiếng trầm lúc trống vào và giữa hai lần trống."
         props["uncertainty"]["description"]=(

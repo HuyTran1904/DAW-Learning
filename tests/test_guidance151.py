@@ -32,6 +32,12 @@ def test_conditional_sidechain(http,flags):
            exercise="Thử nghe riêng tiếng trầm rồi nghe cùng tiếng trống.")
     assert validate(p,x)
     props=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
+    assert "mức đều" in props["explanation"]["description"]
+    assert "theo nhịp" in props["explanation"]["description"]
+    assert "trong explanation" in instruction(p).lower()
+    assert validate(p,dict(x,explanation="So lúc trống vào với giữa hai cú giúp kiểm mức tiếng trầm."))
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(x,explanation="Hai tiếng đang tranh nhau và làm bass mất đi độ nét."))
     assert "bản thu" in props["uncertainty"]["description"]
     assert "bộ nén" in props["uncertainty"]["description"]
     assert validate(p,dict(x,uncertainty="Chưa có bản thu và chưa biết bộ nén nhận được tín hiệu nào."))
