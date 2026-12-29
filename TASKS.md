@@ -2183,3 +2183,8 @@ Qua 413/413 Python, 8/8 Vitest, lint, TypeScript, build, 5/5 Edge headless trong
 ## 2026-12-29 · 15.0.1 PC · Chuẩn bị 15.0.1-text-4
 
 Chủ máy cho phép riêng G1–G6 trên bản sửa 4d17006, gồm kiểm lại G4. Tối đa 6 lượt trong 24 giờ, tổng chi gồm lịch sử dưới 0,10 USD, chỉ dữ kiện thử tổng hợp, không dùng quyền hằng ngày. Đối chiếu giá Standard với Google. Lịch sử 0,01327025 USD, không khoản treo. Trần dự phòng sáu lượt cộng lịch sử 0,05570225 USD. Chỉ đổi mã hợp đồng từ text-3 sang text-4. 293/293 Python qua (2798f9cf-fa1d-4f2d-8035-ec25de36361c). Chưa bật quyền thật tại mốc này.
+
+
+## 2026-12-29 · 15.0.1 PC · Gemini thật · 15.0.1-text-4 · FAIL
+
+Bản khóa 58c908e. Trước khi bật quyền đã qua 102 Python, 3 Vitest, lint, build và 16/16 Edge (7d6b5f3b-5989-406b-b153-72811e93d0ae), 6/6 MOCK PASS (dry-1798530655050272400). Duyệt riêng 14:51:34, đã xác minh thu hồi lúc 14:52:23. G1–G4 LIVE PASS. G5 HTTP 200, format / scope / explanation / level_vocabulary, không trường nào hiển thị, giữ thẻ ngoại tuyến. Dừng ngay, không tự gửi lại. G6 NOT RUN. Năm mã yêu cầu khác nhau, 3.482 token vào, 1.368 token ra, ước tính 0,00292250 USD. Cộng dồn 0,01619275 USD, treo 0, quyền hằng ngày giữ nguyên. Rà ảnh thấy G4 còn dùng từ lệch pha cho thời điểm đầu nốt. Báo cáo docs/v15.0.1/GEMINI-TEXT-4.md, đối chiếu .local-grading/v151/gemini-151-t4-52f245ba-0194-4971-b79e-44d26fb47619/verification.json.
