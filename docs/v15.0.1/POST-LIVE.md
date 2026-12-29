@@ -84,8 +84,14 @@ Trước khi gửi, 279 ca liên quan qua. Bản khóa qua 98 Python, 3 Vitest, 
 
 Giới hạn ngoại lệ ở câu hỏi hoàn chỉnh về vị trí hoặc cách đếm phách. Câu ghép kèm phán xét âm sắc vẫn bị chặn. Câu hỏi tiếp theo ưu tiên chọn ô để gõ. Bổ sung hướng dẫn từ vựng theo mục cho WAV, giữ nguyên danh sách từ và để model tự viết cả sáu câu. Sau sửa, hai nhóm kiểm tra liên quan qua 335/335 và 284/284, có ca trùng giữa hai nhóm.
 
+Trên commit `4d17006`, qua 413/413 Python, 8/8 Vitest, lint, TypeScript, build và 5/5 Edge headless liên quan. Đã xem ảnh hai ô MIDI thay đổi trái chiều và đường dự phòng khi bài giảng lặp lại. `dry-1798519877323066100` qua 6/6 MOCK PASS, gồm đối chiếu biên nhận, sáu trường hiển thị và kiểm G6 giữ nguyên bằng chứng G5. Mã chạy `4ae331089171519d1dfb164f2d4612b2e207da4a297709469f092a24a2c9c6ff`. Kết quả đối chiếu tại `.local-grading/v151/7936fffd-b5b6-4146-99a5-eea0cc8456c3/post-live-checks.json`.
+
 ## Điều kiện kiểm thật tiếp theo
 
 **Bản sửa sau G4 chưa được nghiệm thu bằng Gemini thật.** Kết quả đợt thật trước vẫn là FAIL. Mô phỏng kiểm được đường đi của dữ liệu, bộ lọc và giao diện. Chất lượng câu thực tế của Gemini, nhất là khả năng giảng lại tự nhiên, vẫn cần đánh giá riêng.
+
+Đợt text-3 đã đóng sau G4. Sổ còn 0 lượt được phép, tổng ước tính 0,01327025 USD và khoản treo 0 USD. Không dùng hai lượt chưa gửi để tiếp tục đợt đã thu hồi. Nghiệm thu thật trên bản sửa cần quyền riêng cho đợt mới. Chưa có điểm chấm của học viên hoặc kiểm bằng tai trên FL Studio.
+
+### Mốc lịch sử trước khi mở text-3
 
 Ở đợt text-2, đọc `tools.live15 --report` trước và sau mô phỏng cho cùng trạng thái. Model cấu hình `gemini-3.1-flash-lite`, quyền ma trận tắt, còn 0 lượt được phép, tổng lịch sử ước tính 0,01110125 USD, khoản treo 0 USD. Quyền hằng ngày giữ nguyên. G1–G5 đã dùng mã ca trên hợp đồng cũ. Không thể dùng `--resume` để gửi lại G5. G6 cần G5 hợp lệ trong cùng đợt trên cùng bản dựng. Cần chốt bản sửa và có phê duyệt riêng cho đợt kiểm mới, với mã hợp đồng kiểm thử được phép, trước khi gửi. Không đặt lại sổ hay ngân sách.

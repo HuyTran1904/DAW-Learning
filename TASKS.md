@@ -2173,3 +2173,8 @@ Chủ máy đã cho phép một đợt mới tối đa 6 lần gửi trong 24 gi
 ## 2026-12-29 · 15.0.1 PC · Hỏi về phách sau khi đóng đợt kiểm thật
 
 Trước sửa 6/12 kiểm thử đối chứng trượt (09f57e61-41e0-4e94-a1f7-e402e33a6716). Sau sửa 335/335 (e96213d8-8321-4234-8e9b-dde316f7a077) và 284/284 (287771d8-cd07-4d33-913b-9265f9fbe482) qua. Giới hạn ngoại lệ ở câu hỏi cụ thể về vị trí phách. Chặn nhận định bớt đục chưa có âm thanh. Hướng dẫn chọn ô luyện tập và chọn cụm từ theo bằng chứng WAV. Không nới danh sách từ. Không thể biết câu G4 bị loại là gì. Xem docs/v15.0.1/POST-LIVE.md.
+
+
+## 2026-12-29 · 15.0.1 PC · Kiểm lại bản sửa G4 · 4d17006
+
+Qua 413/413 Python, 8/8 Vitest, lint, TypeScript, build, 5/5 Edge headless trong 7936fffd-b5b6-4146-99a5-eea0cc8456c3. Đối chiếu đủ 6 biên nhận MOCK PASS trong dry-1798519877323066100, G6 giữ bằng chứng, giải thích và bài tập khác G5. Chỉ chạy ngoại tuyến trên bản sau sửa. Đợt thật text-3 đã thu hồi sau G4. Không chạy lại hoặc sử dụng quyền hằng ngày. Bản sửa chưa có kết quả thật, hai phiếu độc lập còn trống.
