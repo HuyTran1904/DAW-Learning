@@ -1,0 +1,175 @@
+"""A second PC browser must not turn G6 into an unrelated first request."""
+import asyncio
+from dataclasses import replace
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+
+from coach import quota15, teacher15
+from coach.budget11 import Budget
+from tests.test_scope151 import wav
+from tests.test_teacher15 import connected
+from tools.live15 import rehearsal
+
+
+def test_context_required_before_call(tmp_path: Path):
+    b=Budget(tmp_path/"budget")
+    epoch=quota15.approve(b,"matrix")
+    sent=[]
+    def capture(req):
+        sent.append(req)
+        return rehearsal(req)
+    def send(p,case):
+        uid=("5" if case=="G5" else "6")*32
+        return asyncio.run(teacher15.generate(b,p,uid,epoch,lambda:True,connected,case,
+                                             httpx.MockTransport(capture)))
+    p=replace(wav(),facts=("Cùng dạng sóng sau cân mức.","Đo RMS."),goal="auto",style="R&B")
+    simpler=replace(p,follow="easier",reported=("needs simpler example",))
+    assert send(simpler,"G6")["audit"]["calls"]==0 and not sent
+    first=send(p,"G5")
+    assert first["lesson"]
+    for invalid in [p,replace(simpler,revision="b"*20),replace(simpler,facts=("Đổi mốc","Đo RMS.")),
+                    replace(simpler,goal="timing"),replace(simpler,constraints=("khác",))]:
+        r=send(invalid,"G6")
+        assert not r["lesson"] and r["audit"]["calls"]==0 and len(sent)==1
+    second=send(simpler,"G6")
+    assert second["lesson"] and len(sent)==2
+    assert first["audit"]["context_hash"]==second["audit"]["context_hash"]
+    for key in ("exercise","explanation"):
+        assert first["lesson"][key]!=second["lesson"][key]
+        assert len(second["lesson"][key].split())<=16
+    assert "mốc" in " ".join(second["lesson"].values())
+    assert "mức" in " ".join(second["lesson"].values())
+    assert all(text not in sent[1].content.decode() for text in first["lesson"].values())
+
+
+@pytest.mark.parametrize("part",["explanation","exercise"])
+def test_repeated_line_rejected_even_across_sessions(tmp_path:Path,part:str):
+    b=Budget(tmp_path/"repeat")
+    epoch=quota15.approve(b,"matrix")
+    def call(p,case,transport):
+        return asyncio.run(teacher15.generate(b,p,case[1]*32,epoch,lambda:True,connected,case,
+                                             httpx.MockTransport(transport)))
+    first=call(wav(),"G5",rehearsal)
+    def repeat(req):
+        result=rehearsal(req).json()
+        bit=result["candidates"][0]["content"]["parts"][0]
+        text=json.loads(bit["text"])
+        text[part]=first["lesson"][part].upper().rstrip(".")+"!"
+        bit["text"]=json.dumps(text)
+        return httpx.Response(200,json=result)
+    response=call(replace(wav(),follow="easier",reported=("needs simpler example",)),"G6",repeat)
+    assert response["lesson"] is None and response["audit"]["gate"]=="repeated"
+    assert not response["audit"]["applied"]
+
+@pytest.mark.parametrize("basis",["gain","uncertain"])
+def test_reteach_without_new_observations(basis:str):
+    # The real HTTP endpoint is deliberately never involved.
+    p=wav(basis)
+    def reply(turn:teacher15.Packet) -> dict:
+        req=httpx.Request("POST","https://example.invalid",json=teacher15.payload(turn))
+        res=rehearsal(req).json()["candidates"][0]["content"]["parts"][0]["text"]
+        return teacher15.validate(turn,json.loads(res)).model_dump()
+    first=reply(p)
+    second=reply(replace(p,follow="easier",reported=("needs simpler example",)))
+    assert first["claims"]==second["claims"]==list(p.facts)
+    assert all(first[key]!=second[key] for key in teacher15.FIELDS)
+    if basis=="uncertain":
+        assert "thấp" in first["uncertainty"] and "thấp" in second["uncertainty"]
+    for key in ("explanation","exercise"):
+        assert len(second[key].split())<=16
+
+
+@pytest.mark.parametrize("field",["explanation","exercise"])
+def test_simplification_limits_do_not_apply_to_initial_answer(field:str):
+    from tests.test_scope151 import comparison
+    p=wav()
+    line="Thử nghe lại cùng một đoạn ngắn ở cùng một mốc rồi đảo thứ tự nghe và so lại."
+    assert teacher15.validate(p,dict(comparison(p),**{field:line}))
+    with pytest.raises(teacher15.ScopeViolation) as exc:
+        teacher15.validate(replace(p,follow="easier"),dict(comparison(p),**{field:line}))
+    assert (exc.value.field,exc.value.category)==(field,"simplify_length")
+
+@pytest.mark.parametrize("fault",["missing","wrong_total","negative","wrong_type","over_limit","not_an_object"])
+def test_unreconciled_usage_never_applied(tmp_path:Path,fault:str):
+    b=Budget(tmp_path/"synthetic")
+    epoch=quota15.approve(b,"matrix")
+    def invalid(req:httpx.Request) -> httpx.Response:
+        body=rehearsal(req).json()
+        usage=body["usageMetadata"]
+        if fault=="missing":
+            del body["usageMetadata"]
+        elif fault=="wrong_total":
+            usage["totalTokenCount"]+=1
+        elif fault=="negative":
+            usage.update(thoughtsTokenCount=-1,totalTokenCount=249)
+        elif fault=="wrong_type":
+            usage["totalTokenCount"]=260.0
+        elif fault=="over_limit":
+            usage.update(promptTokenCount=16001,totalTokenCount=16121)
+        else:
+            body["usageMetadata"]=None
+        return httpx.Response(200,json=body)
+    result=asyncio.run(teacher15.generate(b,wav(),"5"*32,epoch,lambda:True,connected,
+                       "G5",httpx.MockTransport(invalid)))
+    a=result["audit"]
+    assert not result["lesson"] and a["reason"]=="usage"
+    assert a["held"] is True and not a["applied"] and "line_hashes" not in a
+    assert quota15.report(b,"matrix")["held"]==quota15.HOLD/quota15.NANO
+    simpler=replace(wav(),follow="easier",reported=("needs simpler example",))
+    assert not teacher15.previous_wav(b,simpler,epoch,True)
+
+
+@pytest.mark.parametrize("fault",["usage","id","build","version","scope","held","reason","hashes",
+                                  "invalid_json","cost","tokens","state","digest"])
+def test_inconsistent_receipt_blocks_next_turn(tmp_path:Path,fault:str):
+    import sqlite3
+    from tools.live15 import receipt
+    b=Budget(tmp_path/"isolated")
+    epoch=quota15.approve(b,"matrix")
+    uid="5"*32
+    answer=asyncio.run(teacher15.generate(b,wav(),uid,epoch,lambda:True,connected,
+                       "G5",httpx.MockTransport(rehearsal)))
+    a=answer["audit"]
+    dom=dict(id=uid,digest=a["digest"],displayed=True,remaining=5)
+    simpler=replace(wav(),follow="easier",reported=("needs simpler example",))
+    assert receipt(b,"G5",dom,False)["status"]=="PASS"
+    assert teacher15.previous_wav(b,simpler,epoch,True)
+    with sqlite3.connect(b.file) as db:
+        if fault=="cost":
+            db.execute("UPDATE calls SET cost=cost+1")
+        elif fault=="tokens":
+            db.execute("UPDATE calls SET inputs=inputs+1")
+        elif fault=="state":
+            db.execute("UPDATE calls SET state='held'")
+        elif fault=="invalid_json":
+            db.execute("UPDATE requests15 SET receipt='{'")
+        else:
+            if fault=="usage":
+                a["usage"]["totalTokenCount"]+=1
+            elif fault=="hashes":
+                a["line_hashes"]=[]
+            elif fault=="held":
+                a["held"]=True
+            else:
+                a[fault]="unexpected"
+            db.execute("UPDATE requests15 SET receipt=?",(json.dumps(a),))
+    assert receipt(b,"G5",dom,False)["status"]=="FAIL"
+    assert not teacher15.previous_wav(b,simpler,epoch,True)
+    assert quota15.report(b,"matrix")["count"]==1
+
+def test_gain_reteach_keeps_evidence_and_changes_the_guiding_task():
+    first=wav()
+    second=replace(first,follow="easier",reported=("needs simpler example",))
+    def descriptions(p:teacher15.Packet) -> dict:
+        body=teacher15.payload(p)
+        props=body["generationConfig"]["responseJsonSchema"]["properties"]
+        assert all("enum" not in props[k] for k in teacher15.FIELDS)
+        return props
+    a,b=descriptions(first),descriptions(second)
+    assert a["claims"]==b["claims"] and a["evidence_ids"]==b["evidence_ids"]
+    for field in ("explanation","exercise"):
+        assert a[field]["description"]!=b[field]["description"]
+    assert "đảo thứ tự" not in descriptions(replace(first,follow="reversed"))["self_check"]["description"]

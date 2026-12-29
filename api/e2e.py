@@ -43,10 +43,34 @@ def main() -> None:
             kb.verify(kb.DEFAULT,kb.active(kb.DEFAULT))
         prepared=time.monotonic()
         app=create_app(root/"test.sqlite3")
-        if sys.argv[3:]==["--mock-teacher"]:
+        if sys.argv[3:4]==["--mock-teacher"]:
             import httpx
             from tools.live15 import rehearsal
-            app.state.mock15=httpx.MockTransport(rehearsal)
+            fault=sys.argv[4] if len(sys.argv)>4 else ""
+            if fault not in ("","usage","scope","repeat"):
+                raise ValueError("unknown test fixture")
+            # Each private browser server owns its synthetic turn. The real
+            # validator, local fallback and UI all run without route stubs.
+            initial=""
+            def simulate(req:httpx.Request) -> httpx.Response:
+                nonlocal initial
+                reply=rehearsal(req)
+                if not fault:
+                    return reply
+                doc=reply.json()
+                part=doc["candidates"][0]["content"]["parts"][0]
+                lesson=json.loads(part["text"])
+                if fault=="usage":
+                    doc.pop("usageMetadata")
+                elif fault=="scope":
+                    lesson["exercise"]="Thử nghe tiếng đàn mới ở cùng mốc."
+                elif initial:
+                    lesson["exercise"]=initial
+                else:
+                    initial=lesson["exercise"]
+                part["text"]=json.dumps(lesson)
+                return httpx.Response(200,json=doc)
+            app.state.mock15=httpx.MockTransport(simulate)
         server = uvicorn.Server(uvicorn.Config(app, log_level="error", loop=SERVER_LOOP))
 
         def monitor() -> None:

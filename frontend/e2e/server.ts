@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { createInterface } from "node:readline";
 
 export const test = base.extend<{
-  simulateTeacher: boolean;
+  simulateTeacher: boolean | "scope" | "usage" | "repeat";
   server: {
     url: string;
     restart: () => Promise<void>;
@@ -25,7 +25,7 @@ export const test = base.extend<{
         process.platform === "win32"
           ? ".venv/Scripts/python.exe"
           : ".venv/bin/python",
-        ["-u", "-m", "api.e2e", root, port, ...(simulateTeacher?["--mock-teacher"]:[])],
+        ["-u", "-m", "api.e2e", root, port, ...(simulateTeacher===true?["--mock-teacher"]:simulateTeacher?["--mock-teacher",simulateTeacher]:[])],
         {
           cwd: process.env.DAW_TEST_ROOT || "..",
           // Keep the index across restarts of this test only. An inherited

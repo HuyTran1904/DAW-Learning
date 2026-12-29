@@ -6,10 +6,10 @@ param(
  [guid]$RunId=[guid]::NewGuid()
 )
 $matrixCases=@("actions13.spec","course13.spec","memory13.spec","journey13.spec","windows14.spec","memory14.spec","inspect14.spec","fl-main35.spec","coach12.spec","evidence12.spec","windows15.spec","journeys15.spec",
- "intent151.spec","dialogue151.spec","evidence151.spec","teaching151.spec")
+ "intent151.spec","dialogue151.spec","fallback151.spec","evidence151.spec","teaching151.spec")
 $focus=@{
  intent=@("intent151.spec","windows15.spec")
- dialogue=@("journeys15.spec","dialogue151.spec")
+ dialogue=@("journeys15.spec","dialogue151.spec","fallback151.spec")
  evidence=@("inspect14.spec","evidence151.spec")
  teaching=@("teaching151.spec","memory14.spec")
 }
@@ -129,9 +129,9 @@ if($Suite -notin "list","pc","matrix"){
  if($Suite -eq "final"){$tests=@()}
  elseif($Suite -eq "focus"){
   $names=switch($Slice){
-   "intent" {"review150","intent15","intent151","packets15","transfer15","remedy13"}
-   "dialogue" {"teacher15","packets15","receipts15","dialogue151"}
-   "evidence" {"review150","gain15","focus15","teacher15","evidence151"}
+   "intent" {"review150","intent15","intent151","packets15","transfer15","remedy13","guidance151"}
+   "dialogue" {"teacher15","packets15","receipts15","dialogue151","reteach151"}
+   "evidence" {"review150","gain15","focus15","teacher15","evidence151","scope151","guidance151"}
    "teaching" {"memory13","memory14","panel13","panel14","teaching151"}
   }
   $tests=@($names|ForEach-Object {"tests/test_$_.py"})

@@ -1,4 +1,7 @@
 ## 15.0.1 · Ứng viên Windows PC
+- Bài bỏ chọn trong Piano roll hướng dẫn giữ Ctrl và nhấp vùng trống. Khi chưa có bản thu, Coach hướng dẫn kiểm tra giả thuyết kick và bass che nhau.
+- So MIDI theo từng ô nhịp, phân biệt hướng dịch thật và khoảng cách tới đường lưới gần nhất.
+- Chẩn đoán từ chối lời giảng theo trường, giữ riêng dữ liệu và kiểm tra biên nhận khi giảng lại. Xem [kết quả kiểm sau sửa](docs/v15.0.1/POST-LIVE.md).
 - Chuyển Pattern đúng chiều, hỏi lại khi chưa rõ, giữ nháp khi hủy. Gõ câu hỏi tiếp và bấm nút dùng chung phiên.
 - Bài Trap cần xác nhận ánh xạ trước khi chấm lực. Phiếu và thẻ cùng chỉ ra nốt bị đổi ngoài mục tiêu. WAV chỉ khác mức có giới hạn riêng cho cả sáu trường giảng.
 - Kiểm đủ các tình huống chuyển bài và dừng trước khi chạy Edge nếu bước tiền kiểm gặp lỗi.

@@ -16,9 +16,19 @@ def compare_midi(left:dict,right:dict) -> list[dict]:
             raise ValueError("Nốt đã đổi vùng lưới. Không thể đối chiếu từng đầu nốt.")
         if x["offset"]!=y["offset"]:
             change=abs(y["offset"])-abs(x["offset"])
-            label="gần lưới hơn" if change<0 else "xa lưới hơn" if change>0 else "đổi phía"
-            if x["offset"]*y["offset"]<0 and change:
-                label+=", đổi phía"
+            direction="gần lưới hơn" if change<0 else "xa lưới hơn"
+            label=f"{direction} {abs(change):g} tick" if change else "khoảng cách không đổi"
+            # A small shift across the midpoint switches the nearest sixteenth.
+            # A sign flip need not be a crossing of the same grid line.
+            anchor_a=x["tick"]-x["offset"]
+            anchor_b=y["tick"]-y["offset"]
+            if anchor_a!=anchor_b:
+                label+=f". Mốc lưới gần nhất chuyển từ tick {anchor_a:g} sang tick {anchor_b:g}"
+            elif x["offset"]*y["offset"]<0:
+                label=label+", đổi phía" if change else "đổi phía, "+label
+            shift=y["tick"]-x["tick"]
+            movement="sớm" if shift<0 else "muộn"
+            label+=f". B {movement} hơn A {abs(shift):g} tick"
             rows.append(dict(n=i,change=change,at=x["seconds"],text=(
                 f'Ô {x["bar"]}, phách {x["beat"]}, nốt {x["pitch"]} · {x["offset"]:g} → {y["offset"]:g} tick, {label}')))
     return rows
@@ -52,7 +62,8 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
             measured+=" A và B không đổi độ lệch đầu nốt."
         if m["hook"]:
             measured+=f' Mốc hook do bạn chọn ở ô {m["hook"]["bar"]}.'
-        limit="Lệch lưới có thể là độ nhún chủ ý. Không tự căn tất cả nốt."
+        limit=("Lệch lưới có thể là độ nhún chủ ý. Không tự căn tất cả nốt. "
+               "MIDI cho biết vị trí nốt, chưa cho biết âm sắc hay chất lượng âm thanh.")
         if m["contacts"] is None:
             limit+=" Chưa xác nhận kênh kick và bass."
         else:
@@ -80,6 +91,19 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
             else:
                 measured+=" Chênh RMS tuyến tính hai nửa trước cân mức "+", ".join(f"{v:+.5f}" for v in pair["changes"])+"."
             action="Bật cân RMS, đổi A và B ở cùng vị trí rồi đảo thứ tự nghe."
+    if m and changes:
+        # Keep every comparison local. Only the representative measurements above
+        # enter the bounded teaching packet. Never infer a drum role from style.
+        check=("Nếu mục tiêu là sát lưới, gần hơn là tiến về mục tiêu, xa hơn là lùi. "
+               "Cùng khoảng cách thì chưa sát lưới hơn, kể cả khi mốc gần nhất thay đổi.")
+        if goal=="groove" or (goal=="auto" and traps):
+            check=("Với mục tiêu giữ độ nhún, lặp từng ô với click rồi tắt click. "
+                   "Giữ bản giúp bạn gõ đúng điểm nhấn định trước. Gần lưới hơn chưa chắc hợp ý.")
+        action=("So A và B từng ô với cùng tiếng đếm. Nghe riêng đầu nốt đã đổi, "
+                "rồi nghe cả câu và đảo thứ tự. Dấu âm là sớm, dấu dương là muộn so với lưới.")
+        why="Nếu muốn bám lưới, xem riêng từng nốt tiến gần hay lùi xa mốc. Không gộp các thay đổi trái chiều."
+        return dict(at=at,note=note,measured=measured,limit=limit,hypothesis=why,action=action,check=check,
+                    method="MIDI · lưới 1/16 theo PPQ")
     if goal=="timing":
         action="Đếm phách ở mốc đã đo. Bật click trên bản sao trong FL, nghe trước và sau mốc rồi tắt click."
     elif goal=="mono" or (not m and a["channels"]==2 and a["mono"]<a["rms"]*.4):
@@ -88,7 +112,8 @@ def focus(data:dict[str,Any],style:str,role:str,goal:str) -> dict:
     elif goal=="space" or (goal=="auto" and vocal):
         action+=" Đánh dấu chỗ lấy hơi của giọng. Nếu có bè, thử tắt một bè ở chỗ ấy rồi hát qua."
     elif goal=="groove" or (goal=="auto" and traps):
-        action+=" Nghe hi-hat với click. Khi đã xác định kênh, thử rút đuôi 808 trước một cú kick."
+        action+=" Gõ theo điểm nhấn với click rồi thử lại khi tắt click." if m else (
+            " Nghe hi-hat với click. Khi đã xác định kênh, thử rút đuôi 808 trước một cú kick.")
     elif goal=="hook" or (goal=="auto" and pop):
         action+=" Đánh dấu chỗ vào hook trước. Tắt một lớp cuối verse rồi so độ tương phản khi đã cân mức."
     if pair and (pair["same_shape"] or pair["uncertain"]):

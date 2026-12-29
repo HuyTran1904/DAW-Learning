@@ -13,6 +13,8 @@ const errors:Record<string,string>={
   http_401:"Khóa chưa hợp lệ.",http_403:"Không đủ quyền cho model.",http_404:"Model không khả dụng.",
   http_429:"Đã chạm hạn ngạch.",format:"Lời giảng chưa khớp dữ kiện hoặc sai định dạng.",
   model:"Phiên bản model chưa đúng.",revoked:"Nguồn không còn hiệu lực.",refused:"Model từ chối trả lời.",
+  usage:"Chưa đối soát được số token. Giữ hướng dẫn trên máy và kiểm tra khoản dự phòng trước khi hỏi tiếp.",
+  context:"Dữ kiện không khớp lượt trước. Hãy kiểm lại cặp A và B.",
   stale:"Lượt đã cũ.",cancelled:"Đã hủy.",disabled:"Đã tắt kết nối.",
 };
 // Each tab has separate question and file contexts. Never persist the tokens.
@@ -105,7 +107,8 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
       if(c.signal.aborted)return;
       set(balance);show(a);window.dispatchEvent(new Event("teacher15:usage"));
       const reason=a.audit.reason;
-      const fallback=a.audit.gate==="scope"?"Lời giảng vượt quá dữ kiện đã kiểm. Giữ hướng dẫn trên máy.":
+      const fallback=a.audit.gate==="scope"?"Chưa xác minh được lời giảng từ dữ kiện hiện có. Giữ hướng dẫn trên máy.":
+        a.audit.gate==="repeated"?"Lời giảng trùng với lượt trước. Giữ cách thử trên máy.":
         errors[reason]??(reason.startsWith("http_5")?"Máy chủ Gemini đang lỗi.":"Chưa xác minh được lời giảng.");
       say(a.lesson?"":"Đã chuyển về ngoại tuyến · "+fallback);
     }catch{if(!c.signal.aborted)say("Đã chuyển về ngoại tuyến · mất kết nối hoặc lượt đã hết hạn. Kiểm tra chi phí trước khi hỏi mới.")}
@@ -126,7 +129,9 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
   }
   const targets=p.steps.filter(v=>v.startsWith("force ")).map(v=>v.split(" ")[1]);
   const more=!busy&&!msg&&p.reported.length<2&&<div className="follow15">
-    {p.follow!=="easier"&&<button type="button" onClick={()=>void follow("easier")}>Em vẫn chưa nghe ra, giải thích dễ hơn</button>}
+    {p.follow!=="easier"&&<button type="button" onClick={()=>void follow("easier")}>
+      {p.goal==="selection"?"Giải thích cách bỏ chọn dễ hơn":"Em vẫn chưa nghe ra, giải thích dễ hơn"}
+    </button>}
     {targets.length>=2&&!p.focus&&<button type="button" onClick={()=>void follow("second")}>Cái sau em vẫn chưa nghe ra</button>}
     {(p.focus||targets.length===1)&&!p.tried.length&&<button type="button" onClick={()=>void follow("masked")}>Em đã solo rồi, nghe chung vẫn bị chìm</button>}
     {["gain","pair"].includes(p.basis)&&!p.tried.length&&<button type="button" onClick={()=>void follow("reversed")}>Em đã đảo thứ tự, vẫn nghe giống nhau</button>}
@@ -134,6 +139,7 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
   const hint=p.follow==="second"?"Nghe riêng "+p.focus+" trong một ô. Gõ theo từng tiếng, rồi mở cả nhịp và gõ lại cùng chỗ.":
     p.follow==="masked"?"Lần này giữ cả nhịp. Đổi qua lại giữa bản gốc và bản chỉ sửa lực "+(p.focus||targets[0])+". Gõ theo điểm vào. Nếu vẫn như cũ, kiểm tra nhạc cụ có phản ứng với lực đánh không.":
     p.follow==="reversed"?"Che nhãn, lặp một đoạn ngắn cùng mốc sau cân mức. Nếu vẫn giống nhau, ghi nhận điều đó. Không cần đoán bản hay hơn.":
+    p.follow==="easier"&&p.goal==="selection"?"Đếm số nốt trước khi bỏ chọn. "+p.steps[0]+" Đếm lại. Chỉ vùng sáng biến mất.":
     p.follow==="easier"?(p.basis==="gain"?"Hình dung cùng một câu nói được phát to rồi nhỏ. Cân mức và nghe lại cùng từ đầu câu.":"Chỉ thử bước đầu trên bản sao rồi so lại đúng vị trí đó."):"";
   const a=result?.lesson;
   return <div className="tutor15">
@@ -153,13 +159,19 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
         s&&(s.configured||s.simulation)?<button className="cta" type="button" disabled={!!msg||s.active&&!s.remaining||!s.active&&s.scope==="matrix"} onClick={()=>void submit()}>
           {s.active?"Xác nhận gửi Gemini":"Duyệt dùng hằng ngày và gửi"}</button>:<small>Chưa có khóa · tiếp tục học trên máy.</small>}
     </>}
+    {result&&!a&&hint&&p.goal!=="selection"&&<p className="hint15">{hint}</p>}
+    {result&&p.goal==="selection"&&<p className="hint15">{p.steps[0]}</p>}
     {a&&<section className="lesson15" data-request={id}>
       <strong>{result.audit.provider==="gemini"?"Gemini đã trả lời":"Mô phỏng · chưa gọi Gemini"}</strong>
-      <p>{a.explanation}</p><p>{a.hypothesis}</p><b>Thử trên bản sao</b><p>{a.exercise}</p>
-      <p>{a.self_check} {a.follow_up}</p><small>{a.uncertainty} · Căn cứ {p.ids.join(", ")} · thao tác và số đo từ máy</small>
+      {p.intent==="sidechain"&&<p><b>Dữ kiện đã có</b> · {p.facts.join(" ")}</p>}
+      <p>{a.explanation}</p>
+      <p><b>Giả thuyết</b> · {a.hypothesis}</p>
+      <b>Thử trên bản sao</b><p>{a.exercise}</p>
+      <p><b>Tự kiểm</b> · {a.self_check} {a.follow_up}</p>
+      <small>Giới hạn · {a.uncertainty} · Căn cứ {p.ids.join(", ")}</small>
       {more}
     </section>}
-    {result&&<small>{result.audit.ms} ms · {result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · {s?"còn "+s.remaining+" lượt":"chưa cập nhật được số lượt"}</small>}
+    {result&&<small>{result.audit.ms} ms · {result.audit.provider==="mock"?"Mô phỏng, không tính phí":result.audit.held?"Đang giữ dự phòng":"Ước tính "+(result.audit.usd??0).toFixed(6)+" USD"} · {s?"còn "+s.remaining+" lượt":"chưa cập nhật được số lượt"}</small>}
     <span role="status">{msg}</span>
   </div>;
 }

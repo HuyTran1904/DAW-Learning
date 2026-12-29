@@ -35,11 +35,37 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
         explanation="Hãy hình dung tiếng bước chân đều khi đếm thầm." if p["follow"] else "So từng chỗ giúp tai nhận ra sự khác biệt.",
         exercise="Thử ngân theo một đoạn ngắn.",self_check="Đảo thứ tự nghe rồi kiểm lại.",
         follow_up="Bạn nhận ra điểm khác ở đâu?",uncertainty="Cảm giác còn tùy đoạn nhạc.")
-    if p.get("basis")=="gain":
+    if p.get("goal")=="selection":
+        example.update(explanation="Vùng sáng chỉ cho biết những nốt đang được chọn.",
+                       hypothesis="Có thể màu nốt làm bạn tưởng các nốt đã mất.",
+                       exercise="Thử so màu và vị trí các nốt trên bản sao.",
+                       self_check="Hãy đếm lại để chắc rằng số nốt vẫn giữ nguyên.",
+                       follow_up="Bạn còn thấy vùng sáng nào quanh các nốt không?",
+                       uncertainty="Màu hiển thị còn tùy cách bạn đặt giao diện.")
+    elif p["intent"]=="sidechain":
+        example.update(explanation="Mức đều cả đoạn khác với mức thay đổi theo nhịp trống.",
+                       hypothesis="Có thể hai tiếng che nhau khi vang cùng lúc.",
+                       exercise="Thử nghe riêng tiếng trầm rồi nghe cùng tiếng trống.",
+                       self_check="Hãy so lúc trống vào với khoảng giữa hai nhịp.",
+                       follow_up="Bạn có bộ nén nào nhận tín hiệu ngoài không?",
+                       uncertainty="Chưa có bản thu để kết luận về đoạn này.")
+    elif p.get("basis")=="midi":
+        example.update(explanation="Mỗi ô cần được so với cùng một tiếng đếm.",
+                       hypothesis="Có thể vị trí lệch nhịp là điểm nhấn có chủ ý.",
+                       exercise="Thử gõ theo phách ở từng ô rồi nghe cả câu.",
+                       self_check="Hãy đối chiếu ô đầu với ô sau trên lưới.",
+                       follow_up="Bạn muốn bám lưới hay muốn giữ độ nhún?",
+                       uncertainty="Vị trí nốt chưa cho biết bạn nghe được gì.")
+    if p.get("basis") in ("gain","uncertain"):
         example.update(hypothesis="Có thể mức phát làm lệch lựa chọn.",
-                       exercise="Thử nghe cùng mốc sau khi cân mức.")
-        if p["follow"]=="easier":
-            example.update(explanation="Nghe lại cùng mốc giúp bạn so mức phát giữa hai bản.")
+                       explanation="Cân mức giúp bạn so hai bản ở cùng một mốc.",
+                       exercise="Thử nghe cùng mốc sau khi cân mức.",
+                       self_check="Hãy đảo thứ tự nghe rồi so lại cùng đoạn.",
+                       follow_up="Bạn có nghe giống nhau khi đảo thứ tự không?",
+                       uncertainty="Hai bản có thể nghe giống nhau sau khi cân mức.")
+    if p.get("basis")=="uncertain":
+        example.update(follow_up="Bạn so hai bản ở cùng mốc nào?",
+                       uncertainty="Mức phát quá thấp nên chưa thể kết luận.")
     if p["follow"]=="second":
         example.update(explanation="Gõ tay theo tiếng riêng giúp nhớ lúc tiếng đó xuất hiện.",
                        exercise="Thử gõ theo từng tiếng rồi nghe lại cả nhịp.")
@@ -51,6 +77,18 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
                        exercise="Thử nghe một đoạn ngắn khi chưa nhìn tên bản.")
     if p["follow"]=="easier":
         example.update(exercise="Thử đếm thầm khi nghe cùng một đoạn ngắn.")
+        if p.get("goal")=="selection":
+            example.update(explanation="Vùng sáng cho biết nốt nào đang được chọn.",
+                           exercise="Thử đếm số nốt trước và sau trên bản sao.")
+        if p.get("basis") in ("gain","uncertain"):
+            example.update(explanation="Nghe cùng chỗ để so hai bản đã cân mức.",
+                           hypothesis="Có thể thứ tự nghe ảnh hưởng đến lựa chọn.",
+                           exercise="Thử lặp một đoạn ngắn ở cùng mốc.",
+                           self_check="Hãy nghe lại đoạn đó với thứ tự khác.",
+                           follow_up="Bạn nghe bản nào trước khi so lại?",
+                           uncertainty="Nghe giống nhau cũng là một kết quả hợp lệ.")
+            if p.get("basis")=="uncertain":
+                example.update(uncertainty="Mức quá thấp nên chưa đủ dữ liệu để so.")
     return httpx.Response(200,json=dict(modelVersion=quota.MODEL,
         candidates=[dict(finishReason="STOP",content=dict(parts=[dict(text=json.dumps(example))]))],
         usageMetadata=dict(promptTokenCount=140,candidatesTokenCount=110,thoughtsTokenCount=10,totalTokenCount=260)))
@@ -75,24 +113,21 @@ def samples(work:Path) -> None:
 
 
 def receipt(b:Budget,case:str,dom:dict,live:bool) -> dict:
-    with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
-        row=db.execute("""SELECT receipt,created,build,state,cost FROM requests15 JOIN calls USING(id)
-            WHERE scope='matrix' AND slot=? AND id=?""",(quota.slot(case),dom.get("id"))).fetchone()
-    if not row or not row[0]:
+    item=teacher15.matrix_entry(b,case)
+    if not item or item.row["id"]!=dom.get("id"):
         return dict(case=case,status="FAIL",reason="unverified")
-    a=json.loads(row[0])
+    a=item.audit
     # Recheck the display at the time of the request even after other cases
     # consumed their slots or the operator closed the grant.
     with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
         count=db.execute("""SELECT COUNT(*) FROM requests15 WHERE scope='matrix'
             AND substr(slot,1,?)=? AND rowid <= (SELECT rowid FROM requests15 WHERE id=?)""",
             (len(quota.VERSION)+1,quota.VERSION+":",dom.get("id"))).fetchone()[0]
-    valid=(a["provider"]==("gemini" if live else "mock") and a["build"]==row[2]==quota.build()
-        and a.get("received")==quota.MODEL and a["version"]==quota.VERSION and a["calls"]==1
-        and a.get("http")==200 and row[3]=="measured" and a.get("applied") and a.get("digest")
+    valid=(item.verified(mock=not live)
         and dom.get("remaining")==len(quota.CASES)-count
-        and a["digest"]==dom.get("digest") and a["id"]==dom.get("id") and dom.get("displayed") is True)
-    return dict(case=case,status="PASS" if valid else "FAIL",audit=a,dom=dom,created=row[1],nano_usd=row[4])
+        and a["digest"]==dom.get("digest") and dom.get("displayed") is True)
+    return dict(case=case,status="PASS" if valid else "FAIL",audit=a,dom=dom,
+                created=item.row["created"],nano_usd=item.row["cost"])
 
 
 def run(work:Path,b:Budget,live:bool,cases:list[str],question:str="") -> int:
@@ -120,7 +155,7 @@ def run(work:Path,b:Budget,live:bool,cases:list[str],question:str="") -> int:
                 time.sleep(.04)
             for case in cases:
                 app.state.matrix15=case
-                if case=="G6" and not prior(b,"G5"):
+                if case=="G6" and not prior(b,"G5",live):
                     print("G6 BLOCKED G5")
                     failed=True
                     continue
@@ -145,22 +180,62 @@ def run(work:Path,b:Budget,live:bool,cases:list[str],question:str="") -> int:
     return int(failed)
 
 
-def prior(b:Budget,case:str) -> bool:
-    with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
-        row=db.execute("SELECT receipt FROM requests15 WHERE scope='matrix' AND slot=? AND build=?",
-                       (quota.slot(case),quota.build())).fetchone()
-    return bool(row and row[0] and json.loads(row[0]).get("applied"))
+def prior(b:Budget,case:str,live:bool) -> bool:
+    entry=teacher15.matrix_entry(b,case)
+    return bool(entry and entry.verified(mock=not live)
+                and entry.row["epoch"]==quota.report(b,"matrix")["epoch"])
+
+
+def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
+    """Describe stored decisions only. Never infer the missing text of a rejection."""
+    sent=quota.report(b,"matrix")["cases"]
+    categories=("level_vocabulary","listener_assumption","uncertain_match","level_direction",
+                "level_mismatch","signal_content","level_topic","selection_gesture","midi_audio",
+                "unmeasured_masking","simplify_length","drum_target","unrelated_action",
+                "cross_field_drum_target","cross_field_unrelated_action",
+                "length","private","characters","instruction","assumption")
+    gates=("scope","claim","repeated","schema","hypothesis","grounding")
+    result={}
+    for case in quota.CASES:
+        if case not in sent:
+            result[case]={"status":"not_sent"}
+            continue
+        entry=teacher15.matrix_entry(b,case)
+        if not entry:
+            result[case]={"status":"unverified"}
+            continue
+        a=entry.audit
+        if entry.row["state"]=="held":
+            result[case]={"status":"held"}
+        elif a.get("reason")=="format":
+            gate=a.get("gate")
+            item={"status":"rejected","gate":gate if gate in gates else "unknown"}
+            if gate in ("scope","claim"):
+                name,idx=a.get("field_name"),a.get("field")
+                matched=(type(idx) is int and 0<=idx<len(teacher15.FIELDS)
+                         and teacher15.FIELDS[idx]==name)
+                category=a.get("category")
+                item.update(field=name if matched else "unknown",
+                            category=category if category in categories else "unknown")
+            result[case]=item
+        else:
+            # Even a stored lesson may be on an earlier build. This is not a DOM check.
+            result[case]={"status":"recorded" if a.get("applied")==list(teacher15.FIELDS) else "unverified"}
+    return result
 
 
 def main() -> int:
     parser=argparse.ArgumentParser()
     mode=parser.add_mutually_exclusive_group()
-    for flag in ("report","preflight","dry-run","run","resume"):
+    for flag in ("report","diagnostics","preflight","dry-run","run","resume"):
         mode.add_argument("--"+flag,action="store_true")
     parser.add_argument("--cases",nargs="+",choices=quota.CASES)
     parser.add_argument("--g1-question",help="Public practice question typed locally into the regular Studio field")
     args=parser.parse_args()
     b=Budget(LIBRARY)
+    if args.diagnostics:
+        print(json.dumps(diagnostics(b),indent=2))
+        return 0
     live=args.run or args.resume
     if not args.dry_run:
         state=quota.report(b,"matrix")

@@ -1,5 +1,7 @@
 # DAW Learning 15.0.1 · Báo cáo sáng 29/12/2026
 
+**Phạm vi lịch sử** · Các kết quả dưới đây thuộc bản khóa qua đêm. Xem [các thay đổi và nghiệm thu sau đợt Gemini thật](POST-LIVE.md) để kiểm tra bản tiếp theo.
+
 **Bản PC đã qua nghiệm thu kỹ thuật trên Windows.** Các ca G1–G6 dùng mô phỏng nội bộ. Chi phí Gemini phát sinh bằng 0. Chưa có điểm của người học hay đánh giá chất lượng giảng của Gemini thật trên bản này.
 
 Nhánh `fix/daw-learning-15-0-1-coach-pc` · mã đã kiểm `a1ad174a2097444cf743b2e7b2e871ac7cad2b26`. Từ 00:11:24 đến 05:51:25 giờ Việt Nam, mất khoảng 5 giờ 40 phút để kiểm và đối chiếu kết quả. Commit bàn giao sau bản khóa chỉ cập nhật tài liệu. Xem [số liệu theo từng lượt](validation.json), [nhật ký sửa lỗi](PROGRESS.md) và [hướng dẫn Windows, FL Studio](../v15/SETUP-WINDOWS.md).

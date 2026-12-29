@@ -11,7 +11,7 @@ type Note={bar:number;beat:number;tick:number;pitch:number;channel:number;offset
   seconds:number;duration:number;ticks:number;sustain:number};
 type Map14={ppq:number;notes:Note[];tempo:number[][];meter:number[][];voices:[number,number,number[]][];
   overlaps:number[];contacts:number[]|null;hook:Note|null};
-type Result={drums?:{ok:boolean;why:string;confirmed:boolean};teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
+type Result={positions?:{n:number;at:number;change:number;text:string}[];drums?:{ok:boolean;why:string;confirmed:boolean};teacher15?:Ticket;revision_b?:string;midi_b?:Map14;
   card?:{measured:string;action:string;limit:string;hypothesis:string;check:string;method:string;at:number;note?:number};source:string;midi?:Map14;rows:Reading[];clips:CoachClip[];
   pair?:{revision:string;delta:number;trim:number[];changes:number[];same_shape:boolean;uncertain?:boolean}};
 const styles=["R&B","Pop R&B","Neo-Soul","Trap","Trap Soul","Pop","V-Pop","Ballad","Mix"];
@@ -163,6 +163,11 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
     {result?.card&&<div className="tutor15">
       <strong>Đo được · {result.card.method}</strong>
       {!result.drums&&<p>{result.card.measured}</p>}<small>{result.card.limit}</small>
+      {!result.drums&&result.midi_b&&!!result.positions?.length&&<details className="timing151">
+        <summary>So từng đầu nốt đã đổi ({result.positions.length})</summary>
+        <ol aria-label="Thay đổi vị trí theo ô nhịp">{result.positions.map(row=>
+          <li key={row.n}>{row.text} · mốc A {num(row.at)} s</li>)}</ol>
+      </details>}
       {!course&&<><p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
       <small>{result.card.check}</small></>}
       {lesson==="dynamics"&&<p>{result.card.hypothesis} {result.card.check}</p>}
@@ -174,7 +179,7 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
     {result&&!round&&<>
       <label>Bản sửa B<input type="file" accept={midi?".mid,.midi":".wav"} onChange={e=>{
         pending.current?.abort();wait(false);say("");explain("");heard(false);tip(false);confirm(false);setB(e.target.files?.[0]);
-        set({...result,drums:undefined,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
+        set({...result,positions:undefined,drums:undefined,card:undefined,midi_b:undefined,revision_b:undefined,teacher15:undefined,pair:undefined,rows:result.rows?.slice(0,1),clips:result.clips?.slice(0,1)});
       }}/></label>
       {b&&<label><input type="checkbox" checked={aligned} disabled={busy||!!result.pair||!!result.midi_b} onChange={e=>confirm(e.target.checked)}/> Cùng dự án, cùng đoạn và mốc xuất</label>}
     </>}

@@ -19,3 +19,6 @@
 .inspection14 .study151 small{display:block;color:#c9d3e1;margin-bottom:.5rem}
 .inspection14 .picker151 label{font-weight:600}
 .inspection14 .picker151 select{width:100%;min-height:40px}
+
+.inspection14 .timing151 ol { max-height: 15rem; overflow: auto; padding: 0 1rem .6rem 2.5rem; font-variant-numeric: tabular-nums }
+.inspection14 .timing151 li + li { margin-top: .45rem }

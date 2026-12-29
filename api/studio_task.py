@@ -43,7 +43,9 @@ def present(task: Task, answer: Advice) -> None:
         lines=progression(task)
     elif task.action.startswith("clear-"):
         editor="Piano roll" if task.action.endswith("roll") else "Playlist"
-        lines=(f"Bỏ chọn trong {editor}",f"Đưa {editor} lên trước và nhấn Ctrl+D để bỏ chọn.",
+        from .windows14 import SELECT
+        lines=(SELECT.summary,SELECT.step,SELECT.why,SELECT.check) if editor=="Piano roll" else (
+               f"Bỏ chọn trong {editor}",f"Đưa {editor} lên trước và nhấn Ctrl+D để bỏ chọn.",
                "Ctrl+A chọn tất cả. Bạn chỉ cần hủy vùng chọn, không cần xóa nội dung.",
                "Kiểm tra màu chọn biến mất và các nốt hoặc clip vẫn còn nguyên.")
     elif task.action=="meter":

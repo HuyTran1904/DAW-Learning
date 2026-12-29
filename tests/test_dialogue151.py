@@ -170,13 +170,23 @@ def test_gain_rehearsal_scope_in_a_single_session(http,monkeypatch,tmp_path):
     t=http.post("/api/v1/inspect14",params=dict(ext="wav",size=len(a),expected=revision(a),aligned=True),
                 content=a+b,headers={"x-teacher15":"preview"}).json()["teacher15"]
     epoch=http.post(ROOT+"/grant",json=dict(scope="daily",operation="approve")).json()["epoch"]
-    rev=t["preview"]["revision"]
+    first=t["preview"]
+    rev=first["revision"]
     seen=set()
+    exercises=set()
     for choice in ("","easier","reversed"):
         if choice:
             t=http.post(ROOT+"/follow",json=dict(id=t["id"],choice=choice)).json()
         assert t["preview"]["revision"]==rev and t["preview"]["basis"]=="gain"
         response=http.post(ROOT+"/send",json=dict(id=t["id"],epoch=epoch)).json()
         assert response["lesson"] and response["audit"]["calls"]==1, (choice,response["audit"].get("gate"))
+        for key in ("intent","facts","ids","steps","actions","constraints","level","style","goal"):
+            assert t["preview"][key]==first[key]
+        if choice=="easier":
+            assert t["preview"]["reported"]==["needs simpler example"]
+            assert t["preview"]["taught"]==["initial"]
+            assert len(response["lesson"]["explanation"].split())<=16
+        assert response["lesson"]["exercise"] not in exercises
+        exercises.add(response["lesson"]["exercise"])
         seen.add(response["lesson"]["explanation"])
     assert len(seen)==3 and http.get(ROOT).json()["count"]==3

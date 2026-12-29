@@ -2092,3 +2092,74 @@ MOCK PASS. tools.live15 --dry-run dry-1798497863555342100 exit 0 (13,60 s), G1�
 Bộ cài 4946fa26-02ae-4c8d-9f54-99a73c545b20 dựng mới, cài ngoại tuyến và kiểm xong lúc 05:50. Exit 0 (347,72 s). SHA-256 0016686907b3a30fc84d9040dc58a7fe478ccac4bfc140b545180f2849a5db18. 350 bài, 60 wheel, 850 tệp kiểm theo manifest, runtime trùng a1ad174, 1699/1699 pytest (262,30 s). Thiếu Tcl/Tk cho hai hộp thoại cũ, dùng --console. tools.kit14 accc5e01-4133-403c-8874-2caf3df866eb exit 0 sau 10,71 s, bốn lần khởi động và khôi phục trên thư viện riêng. Đối chiếu đủ 755 tệp nguồn 202f76bb. tools.upgrade15 42bf8044-84b2-42de-958a-bcfca647d761 exit 0 sau 9,49 s, sổ 15.0 → 15.0.1 → 15.0 không đổi, start-v2.cmd qua hai lần. Cổng 8765 trống sau kiểm.
 
 Học viên NOT RUN. Hai phiếu trống 36 cặp tại .local-grading/v151/c0beac9a-fb0f-4c07-a1c7-faff60970346/forms, giữ nguyên blind3. Chỉ tổng hợp sau khi có hai đánh giá độc lập. Xem docs/v15.0.1/REVIEW.md. Bản bàn giao chỉ cập nhật tài liệu, không nối lại lượt kiểm đã kết thúc, không push hoặc phát hành.
+
+## 2026-12-29 · PC 15.0.1 · Gemini thật G1–G6 · FAIL
+
+Bản 06dfe14 trên mã a1ad174, hợp đồng 15.0.1-text-2, Edge headless. tools.live15 --report, --dry-run (6/6 MOCK PASS) và --preflight đều exit 0. Duyệt riêng trong Studio lúc 08:28:16. G1 bằng --run, từng ca G2 đến G5 bằng --resume riêng. G1–G4 LIVE PASS exit 0. G5 HTTP 200, exit 1, format / scope, không áp dụng lời giảng, giao diện giữ hướng dẫn ngoại tuyến. Dừng tại đây, không gửi lại. G6 NOT RUN do thiếu G5 hợp lệ. Thu hồi trong Studio, --report exit 0 xác nhận active=False. Giữ nguyên quyền hằng ngày.
+
+5 yêu cầu khác nhau, đúng gemini-3.1-flash-lite, 2.833 token vào và 1.284 token ra. Không có số suy luận riêng. Chi mới ước tính 0,00263425 USD, sổ cộng dồn 0,01110125 USD, không có khoản treo. Rà lời giảng thấy G1 thiếu điều kiện Ctrl khi nhấp lưới và G3 khẳng định lấn âm dù thiếu bản thu. G5 không giữ lời bị loại, chưa thể xác định câu gây lỗi. Xem báo cáo và biên nhận lọc cục bộ tại .local-grading/v151/gemini-151-20261229-0825/REVIEW.md và verification.json. Đợt đã đóng. Không tái kích hoạt hoặc gửi G6 từ đợt này.
+
+
+## 2026-12-29 · 15.0.1 PC · G1 và G3 sau kiểm thật
+
+Đối chiếu Image-Line Piano roll, công cụ Draw và mục Deselect. Dùng chung thao tác Ctrl + nhấp vùng trống và Ctrl+D cho thẻ, đường dự phòng và phiếu. Bảo vệ cả sáu trường khỏi hướng dẫn nhấp sai và nhận định che lấp thiếu căn cứ. Nghe bass riêng rồi cùng kick để kiểm giả thuyết. Trước sửa 42/42 ca mới trượt (e598dbac-cd73-49af-82f5-af6438d81c7c). Lượt đầu còn 7 lỗi ở câu ngắn và cách viết. Sau sửa pytest nhóm guidance151, actions14, teacher15, packets15, transfer15 qua 633/633 (da5778c5-2fe9-49f3-8fd9-8e205e5209a0, 51,75 s). Chỉ dùng dữ liệu thử trên PC, không gọi Gemini.
+
+
+## 2026-12-29 · 15.0.1 PC · G4 · Đối chiếu vị trí MIDI
+
+Tái hiện 8 ca trượt và 1 đối chứng qua trong 2e721023-3e5d-43da-9e4c-816f3bfa4116. Bổ sung khoảng cách tới lưới cho từng thay đổi, mục tiêu bám lưới và độ nhún, giữ mốc A và cảnh báo giới hạn MIDI. Không gán 808 cho MIDI chưa xác nhận vai trò. Sau sửa 235/235 Python nhóm hướng dẫn, tiêu điểm, bằng chứng và hai phụ lục (5f128604-a594-4ae1-9862-b99e3f84667c, 9,08 s). Kiểm trình duyệt sau khi ghép các thay đổi.
+
+
+## 2026-12-29 · 15.0.1 PC · G5 · Mã chẩn đoán theo trường
+
+Ca thật cũ chỉ lưu format / scope, không xác định từ hoặc trường bị chặn. Đối chứng mô phỏng 21c85fdf-2ef5-4b97-b503-67927674d184 cho thấy 5 câu hợp lệ bị loại và 5 câu thiếu căn cứ lọt qua. Giới hạn cụm tương đương theo đúng ngữ cảnh, tách “tập trung” khỏi “trùng”, chặn phán đoán hướng mức, tín hiệu và năng lực nghe. Chỉ lưu chỉ số, tên trường và mã nhóm lỗi, không lưu câu bị loại. 288/288 Python liên quan qua (83ecad3a-a012-432d-8bba-e179778eff11, 29,71 s), gồm kiểm cả sáu trường và biên nhận SQLite riêng.
+
+
+## 2026-12-29 · 15.0.1 PC · G6 · Cùng phép đo khi giảng lại
+
+Trước sửa 3/3 ca kiểm ngữ cảnh, hoa thường và dấu câu trượt (55b9fef2-2db4-4605-8842-6a5a9d92f98a). Sau sửa 140/140 ca Python liên quan qua (9be040f4-f6bb-4242-9714-81ec3b3609dc, 20,78 s). Kiểm tra biên nhận G5 cùng build, đúng ngữ cảnh trước G6 ở cửa sổ mới. Chỉ đối chiếu dấu vân tay câu giải thích và bài thử đã áp dụng. Không chuyển lời trước ra ngoài. Tiếp theo kiểm giao diện và dry-run G1–G6.
+
+
+## 2026-12-29 · 15.0.1 PC · Kiểm tra giao diện và biến thể diễn đạt
+
+Lượt 05af09d6-5e47-4161-a460-d4414ea72304 qua 342 Python, lint, 8 Vitest, build và 43 Edge trên PC. Rà ảnh thẻ G1, G3, G4. Sau đó thêm 17 câu về thao tác, kết luận và phủ định. Trước sửa 13 trượt, 4 qua (733a8769-2a3b-41df-8ee3-ce1cd5c47df7). Sau sửa 210/210 kiểm thử liên quan qua (a6653b66-6e1f-40f7-a36b-8e7769e833f8). Bổ sung nhãn dữ kiện, giả thuyết, tự kiểm và giới hạn. Chưa dùng kết quả Edge cũ để kết luận cho giao diện vừa sửa.
+
+
+## 2026-12-29 · 15.0.1 PC · Kiểm lại cách giảng dễ hiểu
+
+Bổ sung đối chứng cùng phiên, đổi phiên, tín hiệu nhỏ, câu ghép và độ dài. Trước sửa 10 trượt, 5 qua (ddaed36c-d1d0-47b7-885c-9a39a722b4b2). Lượt tiếp còn 6 lỗi (f63db086-f86f-4535-8cad-3ce7853bd788) do hai câu mô phỏng dùng từ ngoài danh sách. Giữ nguyên danh sách từ, sửa câu mô phỏng, kiểm cả sáu trường đều diễn đạt mới ở lượt giảng lại. Sau sửa qua 168/168 (de2363ad-b152-46d1-8ef4-0f87981d2bba). Tất cả dùng sổ thử riêng.
+
+
+## 2026-12-29 · 15.0.1 PC · Hồi quy PC sau khi gắn nhãn
+
+Qua 369/369 Python, 8/8 Vitest, lint, TypeScript, build, 43/43 Edge headless trong 8 tệp (fe5f3494-d2a7-4c2d-85c0-cd340cca5f6f). Nhóm bổ sung 1.160/1.160 Python (bbbe50e4-2844-4bfa-b7d4-b11bacfabc87). Xem ảnh G1, G3 và G4. Khi thử thêm thay đổi nhỏ qua trung điểm lưới, phát hiện độ lệch đổi dấu có thể do mốc gần nhất thay đổi. Năm ca hồi quy mới trượt (3bccdcab-74f5-4952-b9d8-1bae7cf724ca). Tiếp theo phân biệt hướng dịch thật với mốc lưới, cập nhật lời nhắc thị giác ở G1 và nhãn phí mô phỏng.
+
+
+## 2026-12-29 · 15.0.1 PC · Kết quả ngoại tuyến và mô phỏng sau sửa
+
+Qua 374/374 Python gồm 5 đối chứng về đổi mốc, 8/8 Vitest, lint, TypeScript, build và 16/16 Edge headless kiểm lại 3 tệp liên quan (06dbe8c6-d9cc-4e34-9507-f70a753071dc). Đã xem ảnh và đối chiếu đủ 6 biên nhận với giao diện. G1–G6 MOCK PASS (dry-1798517906126781600). G5 và G6 giữ nguyên bằng chứng, đổi lời giải thích và bài thử. Xem docs/v15.0.1/POST-LIVE.md và .local-grading/v151/06dbe8c6-d9cc-4e34-9507-f70a753071dc/post-live-checks.json. Kết quả Gemini thật của bản sửa là NOT RUN. Quyền matrix tắt, chi mới 0 USD, không thay đổi sổ, model hay hợp đồng. Không suy ra nguyên nhân câu G5 bị loại trước đây. Đợt cũ đã đóng.
+
+
+## 2026-12-29 · 15.0.1 PC · Bổ sung đối chứng cho các diễn đạt dễ nhầm
+
+Trước sửa 24/26 ca mới trượt (7335814d-5dcb-4bd7-adf7-b2a5677ff400). Sau sửa 307/307 ca liên quan qua (60d0b197-0837-418f-aee3-6f8ef9e52a14). Chặn chỉ dẫn Delete và cắt nốt khi chỉ bỏ chọn, kết luận bass bị mờ, đánh giá chất lượng bản MIDI và nhận định thay người nghe. Chấp nhận câu nêu rõ thiếu dữ liệu nhưng vẫn chặn nếu nối thêm kết luận. Bổ sung mã level_mismatch. Chỉ dùng câu tự tạo. Không suy diễn nội dung G5 đã bị loại trước đây.
+
+
+## 2026-12-29 · 15.0.1 PC · Đối soát biên nhận trước lượt giảng lại
+
+Bộ thử riêng phát hiện 18/19 trường hợp thiếu số liệu, lệch số token, sai bản dựng hoặc biên nhận hỏng không được chặn đầy đủ (0fa11f08-3eae-40bf-bf52-64031d592745). Dùng cùng phép kiểm cho biên nhận và bước nối G5 sang G6. Không áp dụng lời giảng hoặc cấp lượt tiếp từ phản hồi không đối soát được. Lượt đầu 179 qua, 1 lỗi do mẫu thành công chưa có usage (9d636b73-22ef-4671-b2a4-3c5c6e19908a). Giữ nguyên kiểm tra cũ, thêm số liệu thử đối soát được và ca từ chối thiếu số liệu. Sau sửa 181/181 qua (97f81d98-50c6-4a2d-9ce6-42d3a78edba6). Không sửa quota hay sổ thực.
+
+
+## 2026-12-29 · 15.0.1 PC · Đọc mã chẩn đoán ngoại tuyến
+
+Thêm tools.live15 --diagnostics chỉ đọc. Trước triển khai lệnh chưa có (8b94fc25-85a2-4b42-a2da-b3148c652a53). Sau triển khai 100/100 ca qua (ca154b55-f889-480b-9feb-58cfc5bda35c), gồm kiểm không gọi metadata, không thay đổi tệp SQLite và chỉ trả mã đã biết. Sổ thật cho biết G5 rejected / scope với field và category đều unknown, G6 not_sent. Kiểm Edge trước chỉnh thông báo cho thấy 1/3 qua, hai ca còn hiện thông báo chung khi thiếu số token hoặc lặp bài (34c9c696-0dd3-41f2-a7ae-22e6b3d212db).
+
+
+## 2026-12-29 · 15.0.1 PC · Chốt kiểm thử PC sau đối soát G5 và G6
+
+Lượt 79a4e088-1554-4991-87ef-8d3ea95aec76 qua 97/97 Python, 3/3 Vitest, lint, TypeScript, build, 16/16 Edge headless. Xem ảnh 3 ca từ chối phản hồi trong fallback151.spec. Đã giữ cách thử cục bộ và số đo, không hiển thị lời bị loại hoặc tự gửi lại. dry-1798518736779139900 đạt 6/6 MOCK PASS, kiểm lại từng ID, dấu vân tay DOM và biên nhận SQLite. G5/G6 cùng dữ kiện, lời giải thích và bài thử khác nhau. Lưu post-live-checks.json trong thư mục kiểm và cập nhật docs/v15.0.1/POST-LIVE.md. Sổ thật không đổi, active=False, held=0, phát sinh 0 USD. Chưa có nghiệm thu Gemini thật cho bản sửa.
+
+
+## 2026-12-29 · 15.0.1 PC · Chuẩn bị đợt kiểm riêng 15.0.1-text-3
+
+Chủ máy đã cho phép một đợt mới tối đa 6 lần gửi trong 24 giờ cho G1–G6, tổng gồm lịch sử dưới 0,10 USD. Giữ model cũ, chỉ dữ kiện thử tổng hợp. Đối chiếu biểu phí Standard và sổ trước kích hoạt, 0,01110125 USD lịch sử, không khoản treo. Tách hướng dẫn giảng ban đầu và giảng lại, không chép lời trước, sáu trường vẫn do model tự viết. 279/279 kiểm thử Python qua (655e8a88-73ad-4983-a59f-80e76287533b). Lượt mới chưa kích hoạt. Đợt text-2 đã đóng và không gửi lại.

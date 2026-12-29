@@ -22,9 +22,10 @@ class Guide:
 
 
 SELECT=Guide("edit","Bỏ chọn nốt mà vẫn giữ phần vừa viết",
-    "Đưa tiêu điểm về Piano roll rồi nhấn Ctrl+D để bỏ chọn. Cũng có thể giữ Ctrl và nhấp vùng lưới trống.",
-    "Ctrl+A chỉ chọn các nốt. Bạn không cần xóa hay di chuyển chúng.",
-    "Kiểm tra màu chọn đã mất và tất cả nốt vẫn nằm ở vị trí cũ.", "clear")
+    "Trong Piano roll, giữ Ctrl và nhấp vào vùng trống trên lưới, rồi thả Ctrl. "
+    "Bạn cũng có thể nhấn Ctrl+D để bỏ chọn.",
+    "Ctrl+A chọn tất cả nốt. Nhấp trái khi không giữ Ctrl có thể thêm nốt trong chế độ Draw.",
+    "Vùng sáng phải biến mất. So với bản gốc để kiểm số nốt, vị trí và độ dài không đổi.", "clear")
 INPUT=Guide("midi","Tách đường vào MIDI khỏi đường phát âm thanh",
     "Ở Options → MIDI Settings → Input, chọn đúng tên đàn ngoài và bật Enable. Khi bấm một phím trên đàn, đèn MIDI activity có nháy không?",
     "Chuột phát được tiếng cho thấy kênh đó có thể phát âm. Đèn chỉ cho biết có dữ liệu đến, kể cả dữ liệu núm xoay.",
@@ -60,6 +61,9 @@ def choose(words: str, subject: str) -> Guide | None:
             "Trong Channel Rack, chọn kênh nhạc cụ rồi nhấn F7 để mở Piano roll.",
             "Cửa sổ này hiển thị nốt của kênh đang chọn.",
             "Kiểm tên kênh trên thanh tiêu đề rồi nghe một nốt. Vòng trước vẫn được giữ.")
+    if re.fullmatch(r"(?:(?:cach|em muon|lam sao) )?(?:bo chon|huy chon|deselect)(?: tat ca)?(?: not)? "
+                    r"(?:(?:trong|o|tren) )?piano ?roll(?: the nao| ra sao)?",words.strip(" !?.")):
+        return SELECT
     if has("piano ?roll") and has(r"ctrl *\+? *a|control *\+? *a") and has("lo|nham|bo chon|huy chon|deselect"):
         return SELECT
     if has("phim dan|dan ngoai|ban phim midi|midi keyboard|controller") and has(
@@ -100,11 +104,14 @@ def focused(q: Question,root: Path) -> Advice | None:
     related=bool(re.search(r"\b(?:bass|kick|side ?chain|ducking|plugin|may nen|compressor|808)\b",words)
                  or re.search(r"^(?:(?:the|vay|roi|gio|em|minh|con|lam|buoc|thu|cach|dung|use) )*(?:tiep|khac|sao|gi|nao|the nao)",words))
     if (deny and related or subject=="duck_alt" and related) and not re.search(r"\b(?:master|peak|chan dinh|bai moi)\b",words):
-        a=clarify("Cần máy nén nhận tín hiệu điều khiển riêng từ kick.",
+        a=clarify("Muốn bass nhường kick, chưa biết hai tiếng có che nhau không.",
             "Bạn đang có plugin nén nào hỗ trợ đầu vào sidechain ngoài?")
-        a.explanation="Hạ gain bằng tay làm bass nhỏ cả đoạn. Với nén sidechain, kick điều khiển lúc máy nén hạ mức bass."
-        a.verify="Kiểm phần đầu vào của plugin. Khi nghe thử, theo dõi giảm mức theo từng cú kick và mức hồi giữa hai cú."
-        a.limitations=["Chưa xác minh công cụ thay thế trên máy nên chưa chỉ cách nối cụ thể."]
+        a.explanation=("Nếu bass khó nghe khi kick vào, có thể hai tiếng che nhau. Hạ gain cố định làm bass nhỏ cả đoạn. "
+                       "Với nén sidechain, kick điều khiển lúc máy nén hạ mức bass.")
+        a.verify=("Trên bản sao, lặp cùng một ô. Nghe bass riêng rồi thêm kick, giữ nguyên mức bass. "
+                  "So lúc kick vào với khoảng giữa hai cú. Nếu vẫn nghe rõ cả hai thì chưa cần nén. "
+                  "Kiểm đầu vào sidechain của plugin trước khi thử.")
+        a.limitations=["Chưa có bản thu để kết luận tiếng nào lấn tiếng nào. Chưa xác nhận máy nén phù hợp."]
         a.conversation=Conversation(subject="duck_alt")
         return a
     if plan:=q.pattern():

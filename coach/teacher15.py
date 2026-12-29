@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import asyncio
-from dataclasses import dataclass,asdict
+from contextlib import closing
+from dataclasses import dataclass,asdict,replace
+from hashlib import sha256
+import sqlite3
 import json
 import os
 import re
@@ -71,10 +74,13 @@ Không đưa lời khuyên về bất kỳ vấn đề nào khác. Mỗi câu t�
 
 def instruction(p:Packet) -> str:
     if p.intent=="sidechain":
-        focus=("Học viên cần tiếng trầm lùi khi trống vào nhưng chưa biết công cụ thay thế. "
+        focus=("Mục tiêu là để tiếng trầm nhường chỗ lúc trống vào. Chưa có bản thu. "
+               "Không chẩn đoán che lấp. Chỉ nêu giả thuyết trong hypothesis. "
+               "Thử nghe riêng tiếng trầm rồi nghe cùng trống ở cùng đoạn và cùng mức. "
                "Giải thích khác biệt giữa mức đều và mức phản ứng theo nhịp. "
                "Trong follow_up, hỏi bạn có sẵn bộ nén nào nhận tín hiệu ngoài. Chưa có thiết bị được xác nhận. "
-               "Bài thử chỉ nghe sự chồng lấn. Không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
+               "Trong exercise hãy mô tả thứ tự nghe. Trong uncertainty nêu thông tin còn thiếu. "
+               "Chỉ hỏi về loại bộ nén, không nói tên thiết bị hay dùng thuật ngữ tiếng Anh.")
     elif p.basis in ("dynamics","unmapped"):
         focus=("Chỉ luyện tương phản lực, đối chiếu cột lực trên bản sao và nghe lại cả nhịp. "
                "Không đổi vị trí, độ dài, tốc độ hay phối khí. Dữ liệu nốt không cho biết âm thanh. "
@@ -83,15 +89,18 @@ def instruction(p:Packet) -> str:
     elif p.intent=="MIDI":
         focus=("Hãy giúp học viên nghe vị trí đầu nốt theo tiếng đếm. "
                "Phân biệt ô đầu và ô sau nếu có hai thay đổi trái chiều. "
-               "Nêu khả năng lệch phách có chủ ý. Bài thử gõ tay và đếm theo.")
+               "Nêu khả năng lệch phách có chủ ý. Bài thử gõ tay và đếm theo. "
+               "Không đoán âm sắc, chất lượng âm thanh hay cảm giác của người nghe. "
+               "Trong uncertainty chỉ nêu điều cần nghe lại để biết ý đồ nhịp. "
+               "Với mục tiêu sát lưới, phân biệt tiến gần và lùi xa. Với độ nhún, để người học tự so.")
     elif p.intent=="WAV":
         focus=("Hướng dẫn nghe cùng vị trí ở hai bản khi đã cân mức. "
                "Nếu hai bản trùng trong sai số thì chấp nhận không nghe thấy khác biệt. "
                "Chỉ cách đảo thứ tự để tự kiểm. Không đoán âm sắc, nhạc cụ hoặc giọng hát.")
-    elif any(x.startswith("Bỏ chọn") for x in p.steps):
+    elif p.goal=="selection":
         focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
                "Dùng các từ vùng sáng, màu nốt và vị trí. Cho quan sát trước và sau trên bản sao. Hỏi về vùng chọn. "
-               "Không cần bài nghe hay chỉ phím tắt.")
+               "Chỉ hướng dẫn quan sát, không hướng dẫn nhấp chuột, dùng phím hay sửa nốt. Thao tác đã có ở thẻ.")
     elif any(x.startswith("force ") for x in p.steps):
         focus=("Chỉ giảng về lực đánh và điểm nhấn của tiếng trống trên nền nhịp đều. "
                "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Để người học tự nhận ra tiếng nổi. "
@@ -100,11 +109,16 @@ def instruction(p:Packet) -> str:
         focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
     if p.basis in ("gain","uncertain"):
         focus=("Chỉ nói về mức phát, cùng mốc, thứ tự nghe, sai số và giới hạn so sánh. "
+               "Mỗi trường phải bám vào một trong các ý nghe cùng mốc, cân mức phát, thứ tự nghe hoặc sai số. "
+               "Dùng từ đơn giản. Không nói bản nào to hơn, không đoán người nghe đã phân biệt được. "
                "Không suy ra thay đổi nội dung hay khả năng nghe. "
                +("Mức rất thấp nên chưa thể xác nhận trùng." if p.basis=="uncertain" else
                  "Dạng sóng trùng trong sai số sau cân mức. Nghe giống nhau là hợp lệ."))
     if p.follow=="easier" and p.basis in ("gain","uncertain"):
-        focus+=" Cho thử lại cùng đoạn ngắn, cùng mức và cùng vị trí."
+        focus+=(" Giảng lại bằng từ ngắn, không lặp câu cũ. Mỗi câu giải thích và bài thử tối đa mười sáu từ. "
+                "Chỉ cho một việc mỗi lần. Nghe lại cùng đoạn ngắn, cùng mức và cùng mốc.")
+    elif p.follow=="easier" and p.goal=="selection":
+        focus+=" Chỉ cho so vùng sáng và số nốt bằng mắt, mỗi lần một việc."
     elif p.follow=="easier":
         focus+=" Lần này dùng ví dụ đời thường thật ngắn. Đếm nhịp hoặc ngân theo khi nghe, như đang chỉ cho người mới."
     if p.follow=="second":
@@ -117,6 +131,17 @@ def instruction(p:Packet) -> str:
     elif p.follow=="reversed":
         focus+=(" Học viên đã đảo thứ tự mà chưa phân biệt được. Không lặp phép đảo. "
                 "Khoanh cùng một đoạn ngắn, che nhãn và thử lại ở cùng mức, chấp nhận nghe giống nhau.")
+    if p.basis in ("gain","uncertain"):
+        # The same domain vocabulary is used at both ends. A suggestion alone
+        # never authorizes a claim; each field is checked independently below.
+        focus+=("\nTừ cho sáu câu tự do, chỉ dùng các từ phù hợp trong danh sách này, "
+                "giữ dấu tiếng Việt. Chữ đầu câu có thể viết hoa. "
+                "Không dùng lại câu giải thích hay bài thử. "
+                "Không khẳng định kết quả người học. "
+                "Ưu tiên cụm từ tự nhiên như cân mức phát, cùng một mốc, thứ tự nghe, "
+                "đảo thứ tự, chú ý, cảm nhận, lựa chọn, so lại, trong sai số. "
+                "Trước khi trả lời, đối chiếu từng từ với danh sách, kể cả từ nối.\n"
+                +" ".join(sorted(_LEVEL_WORDS)))
     return CONTRACT+"\n"+focus
 
 
@@ -171,18 +196,103 @@ riêng từng che tên nhãn nhìn thầm đâu sao gì không nào thế còn c
 """.split())
 
 
+# Accept phrases only in their measurement context. Keep the original sentence
+# for the remaining instruction, privacy, numeric and grounding checks.
+_LEVEL_PHRASES=(
+    (re.compile(r"\bgiữ nguyên (?=(?:mức (?:phát|nghe)|vị trí|mốc|thứ tự nghe)\b)"),"cùng "),
+    (re.compile(r"\btại (?=cùng (?:một )?(?:mốc|vị trí|thời điểm|chỗ)\b)"),"ở "),
+    (re.compile(r"\bcùng điểm bắt đầu\b"),"cùng mốc đầu"),
+    (re.compile(r"\btập trung\b"),"chú ý"),
+    (re.compile(r"^nghe (giống|như) nhau cũng là một kết quả hợp lệ[.!]?$"),r"nghe \1 nhau"),
+)
+
+
+def level_violation(text:str,uncertain:bool) -> str:
+    """Return a stable reason, never a token or fragment of rejected text."""
+    line=" ".join(unicodedata.normalize("NFC",text).casefold().split())
+    for pattern,substitution in _LEVEL_PHRASES:
+        line=pattern.sub(substitution,line)
+    if not set(re.findall(r"[^\W\d_]+",line))<=_LEVEL_WORDS:
+        return "level_vocabulary"
+    # Keep listener (bạn) distinct from recording (bản) and similarity
+    # (giống) distinct from a voice (giọng). No timbre inference from gain.
+    if re.search(r"\b(?:bạn|em) (?:(?:vẫn |đã |sẽ |không |chưa |không thể |không biết |chưa biết |đang )+"
+                 r"(?:nghe|phân biệt|nhận ra|thấy)|nghe (?:rõ|thấy rõ))\b",line):
+        return "listener_assumption"
+    if not line.rstrip().endswith("?") and re.search(
+            r"\b(?:bạn|em) nghe (?:thấy|ra|giống|khác|như nhau)\b",line):
+        return "listener_assumption"
+    words=fold(re.sub(r"\bgiống\b","tuong tu",line))
+    if uncertain:
+        # A complete statement of insufficient evidence cannot qualify a second clause.
+        limit=re.fullmatch(r"chưa đủ (?:tín hiệu|dữ liệu) để kết luận hai bản (?:giống|như) nhau[.!]?",line)
+        if not limit and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac|bang nhau|"
+                                   r"khong (?:co )?khac (?:nhau|biet))\b",words):
+            return "uncertain_match"
+    # Before matching, the samples may have very different levels. Never report
+    # residual differences without a measurement at the matched level.
+    if (not uncertain and re.search(r"\b(?:muc phat|am luong|do to) (?:van )?khac (?:nhau|ban)|"
+            r"\b(?:van (?:con )?chenh|van lech) (?:nhau|muc)\b",words)
+            and not re.fullmatch(r"(?:hay |thu )?so (?:muc phat|am luong|do to) khac nhau truoc khi can muc[.!]?",words)):
+        return "level_mismatch"
+    if re.search(r"\b(?:to|nho|lon|ro) hon\b",words):
+        return "level_direction"
+    if re.search(r"\b(?:them|mat) tieng\b|\b(?:dang song|tin hieu) (?:da |van |co )?"
+                 r"(?:(?:hai )?ban (?:a |b )?)?(?:da |van )?(?:khac|thay doi|khong (?:trung|tuong tu))\b",words):
+        return "signal_content"
+    if not (_GAIN_TOPIC.search(words) or "tuong tu" in words):
+        return "level_topic"
+    return ""
+
+
 def supported_level(text:str,uncertain:bool) -> bool:
-    tokens=re.findall(r"[^\W\d_]+",text.casefold())
-    if not set(tokens)<=_LEVEL_WORDS:
-        return False
-    words=fold(re.sub(r"\bgiống\b","tuong tu",text.lower()))
-    if re.search(r"\b(?:ban|em) (?:da|se|khong the|khong biet|chua biet) (?:nghe|phan biet|nhan ra)",words):
-        return False
-    if uncertain and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac|bang nhau)\b",words):
-        return False
-    if re.search(r"\b(?:them|mat) tieng|(?:ban|doan) (?:sau|truoc|a|b) (?:nghe )?(?:to|nho|lon) hon\b",words):
-        return False
-    return bool(_GAIN_TOPIC.search(words) or "tuong tu" in words)
+    return not level_violation(text,uncertain)
+
+
+FIELDS=("explanation","hypothesis","exercise","self_check","follow_up","uncertainty")
+
+
+class ScopeViolation(ValueError):
+    """Only server-defined codes may cross the boundary to a receipt."""
+    def __init__(self, field:str, category:str) -> None:
+        super().__init__("scope")
+        self.field=field
+        self.category=category
+
+
+def guidance_scope(p:Packet,field:str,text:str) -> None:
+    words=" ".join(fold(text).split())
+    if p.goal=="selection" and re.search(
+            r"\b(?:nhap|bam|click|chuot|phim|delete|del|backspace|cut|paste|quet|keo|cham|cat|"
+            r"chon lai|them not|boi den|(?:an|nhan) (?:vao|trai|phai|len|vung|cho))\b",words):
+        # All selection gestures come from the verified local guide.
+        raise ScopeViolation(field,"selection_gesture")
+    if p.intent=="MIDI":
+        # A statement of the measurement limit is not a claim about tone.
+        if re.fullmatch(r"(?:chua the suy ra am sac tu vi tri dau not|"
+                        r"chua co am thanh de danh gia (?:am sac|chat luong am thanh)|"
+                        r"vi tri (?:dau )?not (?:chua|khong) cho biet (?:am sac|chat luong am thanh))[.!]?",words):
+            return
+        if re.search(
+            r"\b(?:am sac|mau am|chat luong am thanh|am thanh .{0,36}cai thien|"
+            r"nghe (?:rat |co ve |da |se )?(?:hay|do|ro|tot|kem|te|am|sang|duc|muot|khoe|de chiu)\b|"
+            r"(?:am|sang|duc|day|mong|sach|muot(?: ma)?|trong treo|chac|hay|tot|te|kem|ro net) hon|"
+            r"(?:tao|gay|mang lai) cam giac|nghe co ve|tieng (?:sang|duc|day|mong|am ap))\b",words):
+            raise ScopeViolation(field,"midi_audio")
+    if p.intent=="sidechain":
+        if re.fullmatch(r"(?:chua du (?:du lieu|bang chung)|chua co ban thu) de ket luan "
+                        r"(?:co che lap|hai tieng che nhau|tieng nao lan tieng nao)[.!]?",words):
+            return
+        # A hedge may qualify one hypothesis, never a second assertion.
+        for clause in re.split(r"[.!?;:]+|\b(?:nhung|thuc te|nen|vi vay|do do|ro rang)\b",words):
+            if field=="hypothesis" and clause.strip().startswith("co the "):
+                continue
+            if re.search(r"\b(?:lan at|lan nhau|lan tieng|che (?:lap|mat|khuat|nhau|bass|tieng)|"
+                         r"bi che|bi chim|mat (?:su )?ro|masking|at (?:bass|tieng)|chong lan|khong con ro|"
+                         r"(?:kick|trong|bass|tram) (?:da |dang )?(?:bi mat|bien mat|mo di|nho di|khong nghe ro|"
+                         r"(?:khien|lam) (?:cho )?.{0,24}(?:kho nghe|chim|nho di|mo di))|"
+                         r"(?:kick|trong|bass|tram) (?:dang |da )?(?:lan|che|chim|at|bi|qua|gay))\b",clause):
+                raise ScopeViolation(field,"unmeasured_masking")
 
 
 def validate(packet:Packet, data:dict) -> Lesson:
@@ -192,25 +302,43 @@ def validate(packet:Packet, data:dict) -> Lesson:
         lesson.evidence_ids!=list(packet.ids) or lesson.claims!=list(packet.facts) or
         lesson.action_ids!=packet.preview()["actions"]):
         raise ValueError("grounding")
-    texts=[lesson.explanation,lesson.hypothesis,lesson.exercise,lesson.self_check,lesson.follow_up,lesson.uncertainty]
+    texts=[getattr(lesson,key) for key in FIELDS]
     for index,text in enumerate(texts):
-        if packet.basis in ("gain","uncertain") and not supported_level(text,packet.basis=="uncertain"):
-            raise ValueError("scope")
+        guidance_scope(packet,FIELDS[index],text)
+        if packet.basis in ("gain","uncertain"):
+            if category:=level_violation(text,packet.basis=="uncertain"):
+                raise ScopeViolation(FIELDS[index],category)
         if reason:=blocked_claim(text):
             raise ValueError("claim",index,reason)
-    words=fold(" ".join(texts))
+    for index,text in enumerate(texts):
+        if reason:=action_violation(packet,fold(text)):
+            raise ScopeViolation(FIELDS[index],reason)
+    # Preserve the whole-answer check when a disallowed instruction is split
+    # across a field boundary.
+    if reason:=action_violation(packet,fold(" ".join(texts))):
+        for end in range(2,len(texts)+1):
+            if action_violation(packet,fold(" ".join(texts[:end]))):
+                raise ScopeViolation(FIELDS[end-1],"cross_field_"+reason)
+    if packet.follow=="easier" and packet.basis in ("gain","uncertain"):
+        for field in ("explanation","exercise"):
+            if len(getattr(lesson,field).split())>16:
+                raise ScopeViolation(field,"simplify_length")
+    if not fold(lesson.hypothesis).startswith("co the") or not lesson.follow_up.endswith("?") or sum(t.count("?") for t in texts)!=1:
+        raise ValueError("hypothesis")
+    return lesson
+
+
+def action_violation(packet:Packet,words:str) -> str:
     if packet.basis in ("dynamics","unmapped") and (
             re.search(r"\b(?:dich|doi|doi cho|can|day|keo|sua|di chuyen) (?:rieng |lai )?(?:dau|duoi|vi tri|thoi diem|do dai|phach|luoi|nhip)\b",words)
             or re.search(r"\b(?:am sac|am luong|do rong|luoi|am thanh (?:hay|tot|ro) hon)\b",words)
             or packet.basis=="unmapped" and re.search(r"\b(?:kick|hat|snare|trong con|trong cai)\b",words)):
-        raise ValueError("scope")
+        return "drum_target"
     if (packet.intent!="sidechain" and re.search(r"\b(tin hieu (?:ben )?ngoai|dau vao ngoai|bo nen|may nen|kich nen)\b",words)
         or re.search(r"\b(?:to|nho|manh|nhe|lon|cao|thap) (?:hon|len|di|xuong)\b",words)
         and any(s.startswith("force ") for s in packet.steps)):
-        raise ValueError("scope")
-    if not fold(lesson.hypothesis).startswith("co the") or not lesson.follow_up.endswith("?") or sum(t.count("?") for t in texts)!=1:
-        raise ValueError("hypothesis")
-    return lesson
+        return "unrelated_action"
+    return ""
 
 
 def payload(p:Packet) -> dict:
@@ -225,6 +353,21 @@ def payload(p:Packet) -> dict:
         "uncertainty":"Giới hạn của nhận xét. Không đặt câu hỏi.",
     }.items():
         props[k]["description"]=description
+    if p.basis in ("gain","uncertain"):
+        # Keep the six fields free-form. Distinct tasks guide a second explanation
+        # without copying any previous private text into the provider request.
+        easier=p.follow=="easier"
+        props["explanation"]["description"]+=(
+            " Giải thích ngắn vì sao cần nghe cùng chỗ." if easier else
+            " Giải thích ảnh hưởng của mức phát lên việc so sánh.")
+        props["exercise"]["description"]+=(
+            " Bắt đầu bằng Thử lặp, chỉ một đoạn ở cùng mốc." if easier else
+            " Bắt đầu bằng Thử nghe, dùng cùng mức và cùng mốc.")
+        props["uncertainty"]["description"]+=(
+            " Giới hạn do tín hiệu quá thấp." if p.basis=="uncertain" else
+            " Phân biệt sai số đo và cảm nhận, không dự đoán kết quả.")
+        if p.follow!="reversed":
+            props["self_check"]["description"]+=" Kiểm lại khi đảo thứ tự nghe."
     for k,v in (("interpreted_intent",p.intent),("revision",p.revision)):
         props[k]["enum"]=[v]
     for k,values in (("action_ids",p.preview()["actions"]),("evidence_ids",p.ids),("claims",p.facts)):
@@ -261,6 +404,95 @@ async def metadata() -> str:
     return "unsupported"
 
 
+def line_hash(text:str) -> str:
+    """Compare approved teaching lines despite case, whitespace or punctuation."""
+    words=" ".join(re.findall(r"[a-z]+",fold(text)))
+    return sha256(words.encode()).hexdigest()
+
+
+def context_hash(p:Packet) -> str:
+    base=replace(p,follow="",reported=(),taught=())
+    return sha256(json.dumps(base.preview(),sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+
+
+def usage_counts(usage:object) -> tuple[int,int,int]|None:
+    """A missing separate thoughts field is allowed if the total reconciles."""
+    if not isinstance(usage,dict):
+        return None
+    values=(usage.get("promptTokenCount"),usage.get("candidatesTokenCount"),
+            usage.get("thoughtsTokenCount",0))
+    total=usage.get("totalTokenCount")
+    if type(total) is not int or any(type(n) is not int or n<0 for n in values):
+        return None
+    inputs,outputs,thoughts=values
+    if not inputs or not outputs or total!=sum(values) or inputs>q.IN_MAX or outputs+thoughts>q.OUT_MAX:
+        return None
+    return inputs,outputs,thoughts
+
+
+def fingerprint(value:object) -> bool:
+    return isinstance(value,str) and bool(re.fullmatch("[0-9a-f]{64}",value))
+
+
+@dataclass(frozen=True)
+class MatrixEntry:
+    """Read-only evidence for a single test case, without any lesson text."""
+    case:str
+    row:sqlite3.Row
+    audit:dict
+
+    def verified(self,mock:bool) -> bool:
+        a=self.audit
+        row=self.row
+        counts=usage_counts(a.get("usage"))
+        if not counts or counts!=(row["inputs"],row["outputs"],row["thoughts"]):
+            return False
+        cost=q.INPUT*counts[0]+q.OUTPUT*sum(counts[1:])
+        if (row["state"]!="measured" or cost!=row["cost"] or a.get("usd")!=cost/q.NANO or
+                a.get("held") is not False or a.get("reason")!="" or a.get("gate")):
+            return False
+        if self.case in ("G5","G6"):
+            hashes=a.get("line_hashes")
+            if (not fingerprint(a.get("context_hash")) or not isinstance(hashes,list)
+                    or len(hashes)!=2 or not all(map(fingerprint,hashes))
+                    or a.get("follow")!=("easier" if self.case=="G6" else "")):
+                return False
+        return (a.get("scope")=="matrix" and a.get("id")==row["id"]
+                and a.get("provider")==("mock" if mock else "gemini")
+                and a.get("model")==a.get("received")==q.MODEL and a.get("version")==q.VERSION
+                and a.get("calls")==1 and a.get("http")==200 and a.get("applied")==list(FIELDS)
+                and fingerprint(a.get("digest")) and a.get("build")==row["build"]==q.build())
+
+
+def matrix_entry(b:Budget,case:str) -> MatrixEntry|None:
+    if case not in q.CASES or not b.file.is_file():
+        return None
+    try:
+        with closing(sqlite3.connect(b.file.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+            db.row_factory=sqlite3.Row
+            row=db.execute("""SELECT id,epoch,build,created,receipt,state,cost,inputs,outputs,thoughts
+                FROM requests15 JOIN calls USING(id) WHERE scope='matrix' AND slot=?""",
+                (q.slot(case),)).fetchone()
+        if row and row["receipt"]:
+            audit=json.loads(row["receipt"])
+            if isinstance(audit,dict):
+                return MatrixEntry(case,row,audit)
+    except (sqlite3.Error,ValueError,TypeError):
+        pass
+    return None
+
+
+def previous_wav(b:Budget,p:Packet,epoch:str,mock:bool) -> tuple[str,...]:
+    """G6 opens a fresh PC browser. Bind it to the approved G5 without replaying text."""
+    if p.intent!="WAV" or p.basis!="gain" or p.follow!="easier" or p.reported!=("needs simpler example",):
+        return ()
+    previous=matrix_entry(b,"G5")
+    if (not previous or previous.row["epoch"]!=epoch or not previous.verified(mock)
+            or previous.audit["context_hash"]!=context_hash(p) or previous.audit.get("revision")!=p.revision):
+        return ()
+    return tuple(previous.audit["line_hashes"])
+
+
 async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool],
                    disconnected:Callable[[],Awaitable[bool]],case:str="",
                    transport:httpx.MockTransport|None=None,
@@ -275,8 +507,10 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
     def finish(reason:str,lesson:Lesson|None=None) -> dict:
         audit.update(reason=reason,ms=round(1000*(time.monotonic()-start)))
         if lesson:
-            from hashlib import sha256
-            audit["applied"]=["explanation","hypothesis","exercise","self_check","follow_up","uncertainty"]
+            audit["applied"]=list(FIELDS)
+            if case in ("G5","G6"):
+                audit.update(context_hash=context_hash(p),line_hashes=[
+                    line_hash(lesson.explanation),line_hash(lesson.exercise)])
             output=lesson.model_dump(include=set(audit["applied"]))
             audit["digest"]=sha256(json.dumps(output,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
         if audit["calls"]:
@@ -291,6 +525,11 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         return finish("disabled")
     if not p.facts or not p.steps or not current():
         return finish("revoked")
+    if case=="G6":
+        previous=previous_wav(b,p,epoch,mock)
+        if not previous:
+            return finish("context")
+        prior+=previous
     try:
         body=payload(p)
         if not mock and key in json.dumps(body):
@@ -303,7 +542,6 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
             grant=q.report(b,scope)
             return grant["active"] and grant["epoch"]==epoch and current()
         if not allowed() or await disconnected():
-            from hashlib import sha256
             b.clear(uid,"unsent",sha256(("cancel15"+uid).encode()).hexdigest())
             return finish("cancelled")
         audit.update(calls=1,provider="mock" if mock else "gemini",held=True)
@@ -316,10 +554,13 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         audit["http"]=status
         data=json.loads(raw)
         usage=data.get("usageMetadata",{})
+        if not usage_counts(usage):
+            return finish("usage")
         cost=q.settle(b,uid,usage)
-        if cost is not None:
-            audit.update(usd=cost,held=False,usage={k:v for k,v in usage.items() if k in (
-                "promptTokenCount","candidatesTokenCount","thoughtsTokenCount","totalTokenCount")})
+        if cost is None:
+            return finish("usage")
+        audit.update(usd=cost,held=False,usage={k:v for k,v in usage.items() if k in (
+            "promptTokenCount","candidatesTokenCount","thoughtsTokenCount","totalTokenCount")})
         model=data["modelVersion"]
         if model!=q.MODEL:
             return finish("model")
@@ -333,12 +574,15 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         part,=[x for x in parts if "text" in x and not x.get("thought")]
         try:
             lesson=validate(p,json.loads(part["text"]))
-            if fold(lesson.exercise) in prior or fold(lesson.explanation) in prior:
+            if line_hash(lesson.exercise) in prior or line_hash(lesson.explanation) in prior:
                 raise ValueError("repeated")
+        except ScopeViolation as exc:
+            audit.update(gate="scope",field=FIELDS.index(exc.field),field_name=exc.field,category=exc.category)
+            return finish("format")
         except ValueError as exc:
             if (len(exc.args)==3 and exc.args[0]=="claim" and type(exc.args[1]) is int and
                 exc.args[2] in ("length","private","characters","instruction","assumption")):
-                audit.update(gate="claim",field=exc.args[1],category=exc.args[2])
+                audit.update(gate="claim",field=exc.args[1],field_name=FIELDS[exc.args[1]],category=exc.args[2])
             else:
                 audit["gate"]=next((gate for gate in ("grounding","hypothesis","scope","repeated") if exc.args==(gate,)),"schema")
             return finish("format")

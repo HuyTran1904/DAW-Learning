@@ -15,7 +15,6 @@ from pydantic import Field
 
 from coach import knowledge as kb, quota15 as quota, teacher15 as teacher
 from coach.budget11 import Budget
-from coach.intent import fold
 from coach.clauses14 import normalized, cancelled
 from coach.gemini11 import PRIVATE,Strict
 from .mix_coach import Advice,Question,TeacherTicket15
@@ -89,6 +88,7 @@ def context_id(q:Question) -> bytes:
 
 def draft(q:Question,a:Advice) -> Pending|None:
     from .lesson_plan import private_text
+    from .windows14 import SELECT
     from .coaching import _blocked
     if (cancelled(q.question) or not q.guided or q.context!="studio" or q.daw not in ("FL Studio","") or private_text(q)
         or a.routing=="restricted" or a.choices or a.clips or q.apply_preview or q.cloud or q.local
@@ -117,8 +117,8 @@ def draft(q:Question,a:Advice) -> Pending|None:
     if any(p.field=="tempo" and p.preserve for p in parts) and "keep tempo loop" not in constraints:
         constraints+=("keep tempo loop",)
     if alt:
-        facts=("Không có bộ nén đã xác nhận nhận tín hiệu điều khiển ngoài.",)
-        steps=("Hỏi về khả năng nhận tín hiệu điều khiển từ kick.",)
+        facts=("Chưa xác nhận bộ nén có đầu vào ngoài. Chưa có bản thu để kết luận về che lấp.",)
+        steps=(a.next_action,a.verify)
         constraints=("avoid limiter",)
         intent="sidechain"
     else:
@@ -134,8 +134,8 @@ def draft(q:Question,a:Advice) -> Pending|None:
         if "fl-edit" in ids and any(s.startswith("length ") for s in edits):
             constraints=tuple(dict.fromkeys((*constraints,"keep position notes",
                                              *("keep force "+s.split()[1] for s in edits if s.startswith("length ")))))
-        if "fl-edit" in ids and "Ctrl+D" in a.next_action:
-            edits=["Bỏ chọn các nốt Piano roll. Giữ nguyên vị trí và trường độ."]
+        if "fl-edit" in ids and a.next_action==SELECT.step:
+            edits=[SELECT.step]
         if "fl-score-log" in ids:
             edits=["Tìm nốt đã chơi còn trong bộ đệm, kiểm trên Pattern trống."]
         if "fl-pattern" in ids and (plan:=q.pattern()):
@@ -146,7 +146,7 @@ def draft(q:Question,a:Advice) -> Pending|None:
         steps=tuple(edits[:4]) or tuple("Kiểm thao tác "+i for i in ids)
         if any(PRIVATE.search(f) for f in facts):
             return None
-    objective="selection" if any(s.startswith("Bỏ chọn") for s in steps) else goal(q.goal+" "+q.question)
+    objective="selection" if not alt and steps==(SELECT.step,) else goal(q.goal+" "+q.question)
     p=teacher.Packet(intent,tuple("S"+str(i) for i in range(len(facts))),steps,facts,q.level,
         style,objective,uuid4().hex[:20],constraints,"uncertain" if alt else "explicit")
     return Pending(p,a.index_version,ids,time.monotonic()+600,context=context_id(q))
@@ -337,5 +337,5 @@ async def send(request:Request,item:Send) -> dict:
         request.is_disconnected,getattr(request.app.state,"matrix15",""),getattr(request.app.state,"mock15",None),session.prior)
     ticket.applied=result["lesson"] is not None
     if ticket.applied:
-        session.prior+=tuple(fold(result["lesson"][key]) for key in ("exercise","explanation"))
+        session.prior+=tuple(teacher.line_hash(result["lesson"][key]) for key in ("exercise","explanation"))
     return result

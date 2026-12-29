@@ -108,3 +108,39 @@ for(const method of ["typed","button first","typed first"]){
     expect(new Set(sent).size).toBe(3);
   });
 }
+
+
+for(const [name,question] of [
+  ["selection","Lỡ Ctrl+A chọn sạch nốt trong Piano roll, bỏ chọn để chỉ sửa đuôi một nốt ra sao?"],
+  ["sidechain","Muốn bass nhường kick mà máy không có Fruity Limiter, nén thế nào?"],
+]){
+  test("PC checked guidance and lesson "+name+" @pc",async({page,server},info)=>{
+    await page.setViewportSize({width:1366,height:768});
+    await page.goto(server.url+"/studio/analyze");
+    await page.getByRole("button",{name:"Gemini · gia sư",exact:true}).press("Enter");
+    await page.getByRole("button",{name:"Hỏi kiến thức",exact:true}).press("Enter");
+    const input=page.getByLabel("Câu hỏi cho Coach");
+    await input.fill(question);
+    await input.press("Enter");
+    const reply=page.locator("article.auroraCoachReply"),box=page.locator(".tutor15").last();
+    const selection=name==="selection";
+    await expect(reply).toContainText(selection?"giữ Ctrl và nhấp vào vùng trống":"chưa biết hai tiếng");
+    await box.getByRole("button",{name:/Duyệt dùng hằng ngày/}).press("Enter");
+    await expect(box.locator(".lesson15")).toContainText("Mô phỏng");
+    await expect(box).toContainText(selection?"giữ Ctrl và nhấp vào vùng trống":"Thử nghe riêng tiếng trầm");
+    if(selection)await expect(box.locator(".lesson15")).not.toContainText(/nhấp|bấm|click/i);
+    else {
+      await expect(box).toContainText("Chưa có bản thu");
+      for(const label of ["Dữ kiện đã có","Giả thuyết","Tự kiểm","Giới hạn"])
+        await expect(box.locator(".lesson15")).toContainText(label);
+    }
+    await expect(box).toContainText("Mô phỏng, không tính phí");
+    await box.screenshot({path:info.outputPath(name+".png")});
+    if(selection){
+      await box.getByRole("button",{name:"Giải thích cách bỏ chọn dễ hơn"}).press("Enter");
+      await expect(box.locator(".hint15")).toContainText("giữ Ctrl và nhấp vào vùng trống");
+      await expect(box.locator(".hint15")).toContainText("Đếm lại");
+      await expect(box).not.toContainText("Em vẫn chưa nghe ra");
+    }
+  });
+}
