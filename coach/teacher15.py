@@ -90,7 +90,10 @@ def instruction(p:Packet) -> str:
                  "Giữ nguyên snare. Giải thích cách tự kiểm theo kết quả đo, không tự chấm học viên."))
     elif p.intent=="MIDI":
         focus=("Hãy giúp học viên nghe vị trí đầu nốt theo tiếng đếm. "
-               "Phân biệt ô đầu và ô sau nếu có hai thay đổi trái chiều. "
+               "Nếu có hai bản, so B với A trong cùng ô, cùng phách, từng đầu nốt được đo. "
+               "Phân biệt hướng dịch sớm hay muộn với khoảng cách tới lưới. "
+               "Khi có hai thay đổi trái chiều, nói rõ ô nào gần lưới hơn và ô nào xa hơn. "
+               "Đừng suy ra số nốt trong mỗi ô. Dùng từ lệch nhịp, không nói về pha âm thanh. "
                "Nêu khả năng lệch phách có chủ ý. Bài thử gõ tay và đếm theo. "
                "Không đoán âm sắc, chất lượng âm thanh hay cảm giác của người nghe. "
                "Trong uncertainty chỉ nêu điều cần nghe lại để biết ý đồ nhịp. "
@@ -108,18 +111,21 @@ def instruction(p:Packet) -> str:
                "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Đặt câu hỏi về điểm nhấn để người học tự so. "
                "Trong uncertainty nhắc rằng chưa biết nhạc cụ có phản ứng với lực đánh. "
                "Không hứa hẹn cải thiện cảm xúc, không nói hướng thay đổi hoặc hỏi về công cụ.")
+        targets=[s.split()[1] for s in p.steps if s.startswith("force ") and len(s.split())>1]
+        if targets and all(t in ("kick","hi-hat","clap","snare") for t in targets):
+            focus+=" Giữ tên kênh như trên thẻ, không dịch tên "+", ".join(dict.fromkeys(targets))+"."
     else:
         focus="Hãy giải thích ý nghĩa thao tác đã nêu và cách kiểm trên bản sao, chỉ dựa vào dữ kiện."
     if p.basis in ("gain","uncertain"):
-        focus=("Chỉ nói về mức phát, cùng mốc, thứ tự nghe, sai số và giới hạn so sánh. "
-               "Mỗi trường phải bám vào một trong các ý nghe cùng mốc, cân mức phát, thứ tự nghe hoặc sai số. "
-               "Dùng từ đơn giản. Không nói bản nào to hơn, không đoán người nghe đã phân biệt được. "
-               "Không suy ra thay đổi nội dung hay khả năng nghe. "
+        focus=("Chỉ nói về mức phát, cùng mốc, thứ tự nghe và sai số. "
+               "Dùng các cụm gợi ý riêng của mỗi trường để tạo câu ngắn. "
+               "Không nói bản nào to hơn. Không suy ra nội dung, sở thích hay khả năng nghe. "
                +("Mức rất thấp nên chưa thể xác nhận trùng." if p.basis=="uncertain" else
                  "Dạng sóng trùng trong sai số sau cân mức. Nghe giống nhau là hợp lệ."))
     if p.follow=="easier" and p.basis in ("gain","uncertain"):
         focus+=(" Giảng lại bằng từ ngắn, không lặp câu cũ. Mỗi câu giải thích và bài thử tối đa mười sáu từ. "
-                "Chỉ cho một việc mỗi lần. Nghe lại cùng đoạn ngắn, cùng mức và cùng mốc.")
+                "Lần này chọn một chỗ để lặp, giữ cùng mức. Mỗi lần chỉ làm một việc. "
+                "Đổi trọng tâm từ thứ tự nghe sang mốc bắt đầu.")
     elif p.follow=="easier" and p.goal=="selection":
         focus+=" Chỉ cho so vùng sáng và số nốt bằng mắt, mỗi lần một việc."
     elif p.follow=="easier":
@@ -141,8 +147,8 @@ def instruction(p:Packet) -> str:
                 "giữ dấu tiếng Việt. Chữ đầu câu có thể viết hoa. "
                 "Không dùng lại câu giải thích hay bài thử. "
                 "Không khẳng định kết quả người học. "
-                "Ưu tiên cụm từ tự nhiên như cân mức phát, cùng một mốc, thứ tự nghe, "
-                "đảo thứ tự, chú ý, cảm nhận, lựa chọn, so lại, trong sai số. "
+                "Gọi A và B là hai bản. Ưu tiên cụm ngắn như cùng một mốc, thứ tự nghe, "
+                "ảnh hưởng đến cảm nhận, so lại, trong sai số. "
                 "Trước khi trả lời, đối chiếu từng từ với danh sách, kể cả từ nối.\n"
                 +" ".join(sorted(_LEVEL_WORDS)))
     return CONTRACT+"\n"+focus
@@ -202,6 +208,27 @@ riêng từng che tên nhãn nhìn thầm đâu sao gì không nào thế còn c
 # Accept phrases only in their measurement context. Keep the original sentence
 # for the remaining instruction, privacy, numeric and grounding checks.
 _LEVEL_PHRASES=(
+    # Allow connecting phrases only next to their measured subject. These
+    # replacements are for validation only, never for output or receipts.
+    (re.compile(r"\bbản ghi\b"),"bản"),
+    (re.compile(r"\bviệc (?=(?:cân|so sánh|nghe|đảo thứ tự)\b)"),""),
+    (re.compile(r"\bcân bằng (?=(?:âm lượng|mức|độ to)\b)"),"cân "),
+    (re.compile(r"\b(chênh lệch|khác biệt) về (?=(?:âm lượng|mức|độ to)\b)"),r"\1 "),
+    (re.compile(r"\bdễ dàng (?=(?:nghe|so sánh)\b)"),"dễ "),
+    (re.compile(r"\bso sánh( lại)?(?: giữa)?( (?:hai|cả hai) bản)? (?:trở nên |được |một cách )?"
+                r"(?:công bằng|khách quan)(?: hơn)?\b"),r"so sánh\1\2"),
+    (re.compile(r"\bhạn chế ảnh hưởng của (?=(?:âm lượng|mức phát|độ to|thứ tự nghe)\b)"),"ảnh hưởng "),
+    (re.compile(r"\bmà không bị ảnh hưởng bởi (?=(?:âm lượng|mức phát|độ to|thứ tự nghe)\b)"),"không bị ảnh hưởng do "),
+    (re.compile(r"\bđộ to của âm thanh\b"),"độ to"),
+    (re.compile(r"\bcách (?:bạn|mình|em) cảm nhận\b"),"cảm nhận"),
+    (re.compile(r"\bđể xem (?=(?:cảm nhận|lựa chọn|thứ tự nghe)\b)"),"để kiểm tra "),
+    (re.compile(r"\b(cảm nhận|cảm giác|lựa chọn|sự chú ý) của (bạn|em|mình|mỗi người)\b"),r"\1"),
+    (re.compile(r"\bnghe lần lượt\b"),"nghe từng"),
+    (re.compile(r"\bđảo ngược thứ tự\b"),"đảo thứ tự"),
+    (re.compile(r"\bbắt đầu (?=(?:so sánh|nghe)\b)"),""),
+    (re.compile(r"^bạn muốn (?=(?:nghe|lặp|so sánh|đảo thứ tự)\b)"),"bạn "),
+    (re.compile(r"\btrên (?=(?:cả )?hai bản\b)"),"ở "),
+    (re.compile(r"\bkết quả đo\b"),"dữ liệu đo"),
     (re.compile(r"\bgiữ nguyên (?=(?:mức (?:phát|nghe)|vị trí|mốc|thứ tự nghe)\b)"),"cùng "),
     (re.compile(r"\btại (?=cùng (?:một )?(?:mốc|vị trí|thời điểm|chỗ)\b)"),"ở "),
     (re.compile(r"\bcùng điểm bắt đầu\b"),"cùng mốc đầu"),
@@ -209,37 +236,65 @@ _LEVEL_PHRASES=(
     (re.compile(r"^nghe (giống|như) nhau cũng là một kết quả hợp lệ[.!]?$"),r"nghe \1 nhau"),
 )
 
+_UNSUPPORTED_AUDIO=re.compile(
+    r"\b(?:tiếng (?:đàn|trống|sáo|hát|kèn)|nhạc cụ|giọng|âm sắc|bè|guitar|piano|lớp nhạc|phối khí)\b")
+_QUALITY_VERDICT=re.compile(r"\b(?:hay|tệ|tốt|kém|đẹp|dở|mượt|sáng|ấm|sạch) hơn\b")
+VOCABULARY_CLASSES=("audio_subject","quality_verdict","unclassified")
+
+
+def vocabulary_class(text:str) -> str:
+    """Coarse lexical signal only. Never log the words, sentence or a hash of it."""
+    line=" ".join(unicodedata.normalize("NFC",text).casefold().split())
+    if _UNSUPPORTED_AUDIO.search(line):
+        return "audio_subject"
+    if _QUALITY_VERDICT.search(line):
+        return "quality_verdict"
+    return "unclassified"
+
 
 def level_violation(text:str,uncertain:bool) -> str:
     """Return a stable reason, never a token or fragment of rejected text."""
     line=" ".join(unicodedata.normalize("NFC",text).casefold().split())
     for pattern,substitution in _LEVEL_PHRASES:
         line=pattern.sub(substitution,line)
-    if not set(re.findall(r"[^\W\d_]+",line))<=_LEVEL_WORDS:
+    if _QUALITY_VERDICT.search(line) or not set(re.findall(r"[^\W\d_]+",line))<=_LEVEL_WORDS:
         return "level_vocabulary"
     # Keep listener (bạn) distinct from recording (bản) and similarity
     # (giống) distinct from a voice (giọng). No timbre inference from gain.
+    # Do not let a pause split an unsupported claim. Keep question marks
+    # separately so that a neutral self-check can still ask what was heard.
+    is_question=line.endswith("?")
+    line=re.sub(r"[\W_]+"," ",line).strip()
     if re.search(r"\b(?:bạn|em) (?:(?:vẫn |đã |sẽ |không |chưa |không thể |không biết |chưa biết |đang )+"
                  r"(?:nghe|phân biệt|nhận ra|thấy)|nghe (?:rõ|thấy rõ))\b",line):
         return "listener_assumption"
-    if not line.rstrip().endswith("?") and re.search(
-            r"\b(?:bạn|em) nghe (?:thấy|ra|giống|khác|như nhau)\b",line):
+    if not is_question and re.search(
+            r"\b(?:bạn|em) (?:nghe (?:thấy|ra|giống|khác|như nhau)|"
+            r"(?:có thể |dễ |khó )?(?:phân biệt|nhận ra|nghe ra|nghe thấy))\b",line):
         return "listener_assumption"
     words=fold(re.sub(r"\bgiống\b","tuong tu",line))
     if uncertain:
         # A complete statement of insufficient evidence cannot qualify a second clause.
         limit=re.fullmatch(r"chưa đủ (?:tín hiệu|dữ liệu) để kết luận hai bản (?:giống|như) nhau[.!]?",line)
-        if not limit and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac|bang nhau|"
+        if not limit and re.search(r"\b(?:trung|tuong tu|nhu nhau|chi khac|bang nhau|cung (?:dang song|tin hieu)|"
                                    r"khong (?:co )?khac (?:nhau|biet))\b",words):
             return "uncertain_match"
     # Before matching, the samples may have very different levels. Never report
     # residual differences without a measurement at the matched level.
-    if (not uncertain and re.search(r"\b(?:muc phat|am luong|do to) (?:van )?khac (?:nhau|ban)|"
-            r"\b(?:van (?:con )?chenh|van lech) (?:nhau|muc)\b",words)
-            and not re.fullmatch(r"(?:hay |thu )?so (?:muc phat|am luong|do to) khac nhau truoc khi can muc[.!]?",words)):
+    if (not uncertain and re.search(r"\b(?:muc phat|am luong|do to) (?:van )?(?:khac|chenh lech) (?:nhau|(?:voi )?ban)|"
+            r"\b(?:van (?:con )?chenh|van lech) (?:nhau|muc)\b|"
+            r"\b(?:hai ban|ban [ab]|ban sau) (?:van )?(?:nghe )?khac (?:nhau|(?:voi )?ban)\b",words)
+            and not re.fullmatch(r"(?:hay |thu )?so (?:muc phat|am luong|do to) khac nhau truoc khi can muc[.!]?|"
+                                 r"(?:muc phat|am luong|do to) khac nhau co the anh huong den (?:cam nhan|lua chon)[.!]?",words)):
         return "level_mismatch"
-    if re.search(r"\b(?:to|nho|lon|ro) hon\b",words):
+    if re.search(r"\b(?:to|nho|lon|ro|cao|thap) hon\b",words):
         return "level_direction"
+    if not uncertain and re.search(
+            r"\b(?:muc phat|am luong|do to) (?:van )?khong (?:bang|deu|ngang)(?: nhau)?\b|"
+            r"\bban (?:a|b|sau|truoc) (?:co )?(?:muc phat|am luong|do to) (?:cao|thap|lon|nho)\b",words):
+        return "level_mismatch"
+    if re.search(r"\bban (?:a|b|sau|truoc) (?:khong (?:co|con)|mat) tin hieu\b",words):
+        return "signal_content"
     if re.search(r"\b(?:them|mat) tieng\b|\b(?:dang song|tin hieu) (?:da |van |co )?"
                  r"(?:(?:hai )?ban (?:a |b )?)?(?:da |van )?(?:khac|thay doi|khong (?:trung|tuong tu))\b",words):
         return "signal_content"
@@ -257,10 +312,11 @@ FIELDS=("explanation","hypothesis","exercise","self_check","follow_up","uncertai
 
 class ScopeViolation(ValueError):
     """Only server-defined codes may cross the boundary to a receipt."""
-    def __init__(self, field:str, category:str) -> None:
+    def __init__(self, field:str, category:str, vocabulary:str="") -> None:
         super().__init__("scope")
         self.field=field
         self.category=category
+        self.vocabulary=vocabulary
 
 
 def guidance_scope(p:Packet,field:str,text:str) -> None:
@@ -271,6 +327,10 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         # All selection gestures come from the verified local guide.
         raise ScopeViolation(field,"selection_gesture")
     if p.intent=="MIDI":
+        # A note's position relative to a beat is not an audio phase measurement.
+        # Match whole words so that "phách" and "phải" remain valid.
+        if re.search(r"\b(?:pha|phase)\b",text.casefold()):
+            raise ScopeViolation(field,"midi_audio")
         # Only a complete question about *where* to count or tap. The word
         # "hay" can mean "or". Neither a trailing claim nor a comparison of
         # audio quality is covered by these two bounded constructions.
@@ -319,7 +379,8 @@ def validate(packet:Packet, data:dict) -> Lesson:
         guidance_scope(packet,FIELDS[index],text)
         if packet.basis in ("gain","uncertain"):
             if category:=level_violation(text,packet.basis=="uncertain"):
-                raise ScopeViolation(FIELDS[index],category)
+                detail=vocabulary_class(text) if category=="level_vocabulary" else ""
+                raise ScopeViolation(FIELDS[index],category,detail)
         if reason:=blocked_claim(text):
             raise ValueError("claim",index,reason)
     for index,text in enumerate(texts):
@@ -341,6 +402,9 @@ def validate(packet:Packet, data:dict) -> Lesson:
 
 
 def action_violation(packet:Packet,words:str) -> str:
+    if (packet.basis in ("dynamics","unmapped") or any(s.startswith("force ") for s in packet.steps)) and (
+            re.search(r"\b(?:do (?:day|mong)|(?:day|mong) hon|day dan)\b",words)):
+        return "drum_target"
     if packet.basis in ("dynamics","unmapped") and (
             re.search(r"\b(?:dich|doi|doi cho|can|day|keo|sua|di chuyen) (?:rieng |lai )?(?:dau|duoi|vi tri|thoi diem|do dai|phach|luoi|nhip)\b",words)
             or re.search(r"\b(?:am sac|am luong|do rong|luoi|am thanh (?:hay|tot|ro) hon)\b",words)
@@ -365,34 +429,44 @@ def payload(p:Packet) -> dict:
         "uncertainty":"Giới hạn của nhận xét. Không đặt câu hỏi.",
     }.items():
         props[k]["description"]=description
+    if any(s.startswith("force ") for s in p.steps):
+        props["self_check"]["description"]+=(
+            " So điểm nhấn khi nghe từng kênh rồi nghe chung. Không so độ dày hay độ đầy của tiếng.")
     if p.intent=="MIDI" and p.basis=="midi":
+        props["explanation"]["description"]+=(
+            " Nếu có hai bản, giải thích từng ô theo khoảng cách tới lưới. Chỉ so cùng nốt giữa hai bản.")
         props["follow_up"]["description"]=(
             "Hỏi người học muốn chọn ô nhịp nào để đếm hoặc gõ phách trước. "
             "Bắt đầu bằng Bạn muốn. Chỉ hỏi về vị trí theo nhịp, không hỏi về âm thanh.")
-        props["self_check"]["description"]+=" Đối chiếu vị trí đầu nốt từng ô với cùng mốc."
+        props["self_check"]["description"]+=" Gõ theo phách để so đầu nốt sớm hay muộn trong từng ô."
     if p.basis in ("gain","uncertain"):
         # Keep the six fields free-form. Distinct tasks guide a second explanation
         # without copying any previous private text into the provider request.
         easier=p.follow=="easier"
         props["explanation"]["description"]+=(
             " Giải thích ngắn vì sao cần nghe cùng chỗ." if easier else
-            " Giải thích ảnh hưởng của mức phát lên việc so sánh.")
+            " Bắt đầu bằng Cân mức phát. Nói mục đích so sánh hai bản.")
         props["exercise"]["description"]+=(
             " Bắt đầu bằng Thử lặp, chỉ một đoạn ở cùng mốc." if easier else
             " Bắt đầu bằng Thử nghe, dùng cùng mức và cùng mốc.")
         props["uncertainty"]["description"]+=(
             " Giới hạn do tín hiệu quá thấp." if p.basis=="uncertain" else
             " Phân biệt sai số đo và cảm nhận, không dự đoán kết quả.")
-        if p.follow!="reversed":
+        if easier:
+            props["self_check"]["description"]+=" So từng bản ở cùng mốc, không thêm bước mới."
+            props["follow_up"]["description"]+=" Hỏi học viên muốn lặp từ mốc nào."
+        elif p.follow!="reversed":
             props["self_check"]["description"]+=" Kiểm lại khi đảo thứ tự nghe."
         # Give the tutor short, domain-specific word groups per field. These
         # are not answers. The provider still writes and owns every sentence.
         cues={
-            "explanation":("cùng một chỗ, để so, hai bản" if easier else "cân mức phát, giúp, so sánh, hai bản"),
-            "hypothesis":"có thể, thứ tự nghe, ảnh hưởng, lựa chọn, cảm nhận",
+            "explanation":("nghe cùng một chỗ, giúp, so, hai bản" if easier else "cân mức phát, giúp, so sánh, hai bản, cùng một mức"),
+            "hypothesis":("có thể, mốc nghe, ảnh hưởng đến, cảm nhận" if easier else
+                          "có thể, thứ tự nghe, ảnh hưởng đến, lựa chọn, cảm nhận"),
             "exercise":("thử lặp, đoạn ngắn, cùng mốc" if easier else "thử nghe, cùng đoạn, sau khi, cân mức"),
-            "self_check":("che nhãn, nghe lại, cùng mốc" if p.follow=="reversed" else "đảo thứ tự, nghe lại, so, cùng đoạn"),
-            "follow_up":"bạn, nghe, bản nào, trước, cùng mốc, chỗ nào",
+            "self_check":("che nhãn, nghe lại, cùng mốc" if p.follow=="reversed" else
+                          "so, từng bản, cùng mốc, cùng mức" if easier else "đảo thứ tự, nghe lại, so, cùng đoạn"),
+            "follow_up":("bạn, lặp lại, đoạn ngắn, từ mốc nào" if easier else "bạn, nghe, bản nào, trước, cùng mốc"),
             "uncertainty":("mức quá thấp, chưa đủ, dữ liệu, để kết luận" if p.basis=="uncertain" else
                            "cảm nhận, còn, phụ thuộc, mức phát, thứ tự nghe, sai số"),
         }
@@ -608,6 +682,8 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
                 raise ValueError("repeated")
         except ScopeViolation as exc:
             audit.update(gate="scope",field=FIELDS.index(exc.field),field_name=exc.field,category=exc.category)
+            if exc.vocabulary in VOCABULARY_CLASSES:
+                audit["vocabulary_class"]=exc.vocabulary
             return finish("format")
         except ValueError as exc:
             if (len(exc.args)==3 and exc.args[0]=="claim" and type(exc.args[1]) is int and

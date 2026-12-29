@@ -1,4 +1,6 @@
 ## 15.0.1 · Ứng viên Windows PC
+- Bài lực trống tự kiểm điểm nhấn. Mỗi đầu nốt MIDI cho biết A hay B sát lưới hơn, kể cả khi khoảng cách bằng nhau. Coach chặn suy diễn pha từ vị trí nốt.
+- Khi nghe hai bản WAV chỉ khác mức, Coach hiểu thêm các cụm tiếng Việt về so sánh công bằng và chặn kết luận thiếu căn cứ. Lượt giảng lại tập trung vào cùng mốc. Nếu lời giảng bị loại, thẻ ngoại tuyến gợi ý cách tự kiểm theo dữ kiện.
 - Bài bỏ chọn trong Piano roll hướng dẫn giữ Ctrl và nhấp vùng trống. Khi chưa có bản thu, Coach hướng dẫn kiểm tra giả thuyết kick và bass che nhau.
 - So MIDI theo từng ô nhịp, phân biệt hướng dịch thật và khoảng cách tới đường lưới gần nhất.
 - Chẩn đoán từ chối lời giảng theo trường, giữ riêng dữ liệu và kiểm tra biên nhận khi giảng lại. Xem [kết quả kiểm sau sửa](docs/v15.0.1/POST-LIVE.md).

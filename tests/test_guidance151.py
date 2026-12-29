@@ -229,3 +229,40 @@ def test_midi_prompt_asks_for_a_bar_not_tone():
     desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]
     assert "ô nhịp" in desc["description"] and "enum" not in desc
     assert "ô nhịp" not in payload(replace(p,intent="WAV",basis="gain"))["generationConfig"]["responseJsonSchema"]["properties"]["follow_up"]["description"]
+
+
+@pytest.mark.parametrize("field",["explanation","hypothesis","exercise","self_check","follow_up","uncertainty"])
+@pytest.mark.parametrize("phrase",["lệch pha","sai pha","độ lệch về pha","ngược pha","phase shift"])
+def test_note_onset_does_not_measure_phase(field:str,phrase:str):
+    from coach.teacher15 import ScopeViolation
+    p=replace(packet(),intent="MIDI",basis="midi")
+    line=f"Có thể đầu nốt bị {phrase} so với tiếng đếm"+("?" if field=="follow_up" else ".")
+    with pytest.raises(ScopeViolation) as fault:
+        validate(p,dict(valid(p),**{field:line}))
+    assert (fault.value.field,fault.value.category)==(field,"midi_audio")
+
+
+def test_g4_compares_versions_within_the_same_bar():
+    from coach.teacher15 import payload
+    p=replace(packet(),intent="MIDI",basis="midi")
+    correct="Ô đầu gần lưới hơn, ô sau xa lưới hơn khi so B với A."
+    assert validate(p,dict(valid(p),explanation=correct)).explanation==correct
+    assert validate(p,dict(valid(p),hypothesis="Có thể đầu nốt lệch phách để tạo độ nhún."))
+    prompt=instruction(p)
+    assert "B với A trong cùng ô" in prompt and "pha âm thanh" in prompt
+    desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
+    assert "sớm hay muộn" in desc["self_check"]["description"]
+    assert "từng ô" in desc["explanation"]["description"]
+
+
+def test_velocity_listening_check_targets_accents_not_thickness():
+    from coach.teacher15 import payload
+    p=replace(packet(),intent="FL Studio",steps=("force kick +1 selection","force hi-hat -1 selection"))
+    desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
+    assert "điểm nhấn" in desc["self_check"]["description"]
+    assert "kick" in instruction(p) and "hi-hat" in instruction(p)
+    assert validate(p,dict(valid(p),self_check="Hãy gõ theo điểm nhấn khi nghe cả nhịp."))
+    for line in ("Hãy nghe tiếng nào đầy hơn khi phát cùng nhau.",
+                 "Hãy so xem tiếng nào nghe dày hơn khi nghe chung."):
+        with pytest.raises(ValueError,match="scope"):
+            validate(p,dict(valid(p),self_check=line))

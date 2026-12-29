@@ -9,9 +9,11 @@ import pytest
 
 from coach import quota15, teacher15
 from coach.budget11 import Budget
+from coach.inspection14 import revision
+from tests.test_review140 import http
 from tests.test_scope151 import wav
 from tests.test_teacher15 import connected
-from tools.live15 import rehearsal
+from tools.live15 import rehearsal, samples
 
 
 def test_context_required_before_call(tmp_path: Path):
@@ -184,3 +186,67 @@ def test_word_groups_stay_in_existing_scope_without_prescribing_answers(basis:st
         assert set(cue.replace(",","").split())<=teacher15._LEVEL_WORDS
         if basis=="uncertain":
             assert "giống nhau" not in cue
+
+
+@pytest.mark.parametrize("basis",["gain","uncertain"])
+def test_simpler_turn_sets_a_new_listening_task_without_sending_the_first(basis:str):
+    first=wav(basis)
+    second=replace(first,follow="easier",reported=("needs simpler example",))
+    def guidance(p:teacher15.Packet) -> dict[str,str]:
+        body=teacher15.payload(p)
+        props=body["generationConfig"]["responseJsonSchema"]["properties"]
+        return {field:props[field]["description"] for field in teacher15.FIELDS}
+    a,b=guidance(first),guidance(second)
+    assert all(a[k]!=b[k] for k in ("explanation","exercise","follow_up","self_check"))
+    assert "mốc" in b["follow_up"] and "đoạn ngắn" in b["exercise"]
+    assert "đảo thứ tự" in a["self_check"] and "cùng mốc" in b["self_check"]
+    limit="mức quá thấp" if basis=="uncertain" else "sai số"
+    assert limit in b["uncertainty"]
+    assert teacher15.context_hash(first)==teacher15.context_hash(second)
+
+
+def test_natural_comparison_then_shorter_example_across_sessions(tmp_path:Path,http):
+    """Six distinct fields each turn, including connectors that once blocked the first."""
+    b=Budget(tmp_path/"independent")
+    epoch=quota15.approve(b,"matrix")
+    samples(tmp_path)
+    left,right=(tmp_path/"A.wav").read_bytes(),(tmp_path/"B.wav").read_bytes()
+    response=http.post("/api/v1/inspect14",params=dict(ext="wav",size=len(left),aligned=True,
+                       expected=revision(left),style="R&B"),content=left+right,headers={"x-teacher15":"preview"})
+    assert response.status_code==200 and response.json()["pair"]["same_shape"]
+    p=http.app.state.tickets15[response.json()["teacher15"]["id"]].packet
+    assert p.basis=="gain" and "-6.0206" in p.facts[0]
+    first=dict(
+        explanation="Việc cân mức giúp bạn so sánh hai bản ghi một cách công bằng.",
+        hypothesis="Có thể thứ tự nghe làm thay đổi lựa chọn của bạn.",
+        exercise="Thử nghe lần lượt hai bản tại cùng một mốc.",
+        self_check="Hãy đảo ngược thứ tự nghe rồi so sánh lại cảm nhận của mình.",
+        follow_up="Bạn muốn nghe bản nào trước để bắt đầu so sánh?",
+        uncertainty="Kết quả đo chỉ cho biết hai dạng sóng trùng nhau trong sai số.",
+    )
+    second=dict(
+        explanation="Nghe cùng chỗ giúp bạn so đúng đoạn ở hai bản.",
+        hypothesis="Có thể mốc nghe ảnh hưởng đến cảm nhận của bạn.",
+        exercise="Thử lặp lại cùng một đoạn ngắn ở hai bản.",
+        self_check="So từng bản ở cùng mốc và cùng mức phát.",
+        follow_up="Bạn muốn lặp lại đoạn ngắn từ mốc nào?",
+        uncertainty="Cảm nhận còn phụ thuộc vào thứ tự nghe.",
+    )
+    requests=[]
+    def simulate(req:httpx.Request) -> httpx.Response:
+        requests.append(req.content.decode())
+        body=rehearsal(req).json()
+        part=body["candidates"][0]["content"]["parts"][0]
+        lesson=json.loads(part["text"])
+        lesson.update(first if len(requests)==1 else second)
+        part["text"]=json.dumps(lesson)
+        return httpx.Response(200,json=body)
+    audits=[]
+    for case,turn,reply in [("G5",p,first),("G6",replace(p,follow="easier",reported=("needs simpler example",)),second)]:
+        result=asyncio.run(teacher15.generate(b,turn,case[1]*32,epoch,lambda:True,connected,
+                                              case,httpx.MockTransport(simulate)))
+        assert result["lesson"]==reply and result["audit"]["applied"]==list(teacher15.FIELDS)
+        audits.append(result["audit"])
+    assert len(requests)==2 and not any(s in requests[1] for s in first.values())
+    assert audits[0]["context_hash"]==audits[1]["context_hash"]
+    assert set(audits[0]["line_hashes"]).isdisjoint(audits[1]["line_hashes"])

@@ -165,8 +165,12 @@ function Desk({stop,teacher,lesson}:{stop?:()=>void;teacher?:boolean;lesson:Less
       {!result.drums&&<p>{result.card.measured}</p>}<small>{result.card.limit}</small>
       {!result.drums&&result.midi_b&&!!result.positions?.length&&<details className="timing151">
         <summary>So từng đầu nốt đã đổi ({result.positions.length})</summary>
+        <p>So B với A trong cùng ô. Nếu muốn bám lưới, xem bản nào gần vạch hơn.
+          Nếu muốn giữ độ nhún, thử gõ theo từng bản khi tắt click.</p>
         <ol aria-label="Thay đổi vị trí theo ô nhịp">{result.positions.map(row=>
-          <li key={row.n}>{row.text} · mốc A {num(row.at)} s</li>)}</ol>
+          <li key={row.n}>{row.text} · mốc A {num(row.at)} s
+            <br/><strong>{row.change===0?"Hai bản cách lưới như nhau.":row.change<0
+              ?"B bám lưới sát hơn A.":"A bám lưới sát hơn B."}</strong></li>)}</ol>
       </details>}
       {!course&&<><p>{result.card.hypothesis}</p><b>Thử nghe</b><p>{result.card.action}</p>
       <small>{result.card.check}</small></>}

@@ -60,7 +60,25 @@ test("PC hai ô MIDI thay đổi trái chiều @pc",async({page,server},info)=>{
   await expect(changes.nth(1)).toContainText("6 → 18 tick, xa lưới hơn 12 tick");
   await expect(changes.nth(0)).toContainText("B sớm hơn A 16 tick");
   await expect(changes.nth(1)).toContainText("B muộn hơn A 12 tick");
+  await expect(changes.nth(0)).toContainText("B bám lưới sát hơn A");
+  await expect(changes.nth(1)).toContainText("A bám lưới sát hơn B");
+  await expect(card).toContainText("So B với A trong cùng ô");
   await expect(card).toContainText("giữ độ nhún");
   await expect(card).not.toContainText("808");
   await card.screenshot({path:info.outputPath("opposite.png")});
+});
+
+test("PC MIDI đổi phía không nhất thiết sát lưới hơn @pc",async({page,server})=>{
+  await page.goto(server.url+"/studio/analyze");
+  const desk=page.locator(".inspection14");
+  await desk.locator(":scope > summary").press("Enter");
+  await desk.getByLabel("Nguồn A").setInputFiles(midi([55,65]));
+  await desk.getByText("Đo A",{exact:true}).press("Enter");
+  await desk.getByLabel("Bản sửa B").setInputFiles(midi([65,55]));
+  await desk.getByLabel(/Cùng dự án/).check();
+  await desk.getByText("So A với B").press("Enter");
+  await desk.locator(".timing151 summary").press("Enter");
+  const changes=desk.getByRole("list",{name:"Thay đổi vị trí theo ô nhịp"});
+  await expect(changes.getByText(/Hai bản cách lưới như nhau/)).toHaveCount(2);
+  await expect(changes).not.toContainText("sát hơn");
 });

@@ -177,3 +177,126 @@ def test_offline_scope_diagnostics_do_not_guess_or_expose_text(tmp_path:Path,mon
         assert report["G6"]["status"]=="not_sent"
         assert report["G5"]["field"]==("exercise" if mode=="current" else "unknown")
         assert report["G5"]["category"]==("level_vocabulary" if mode=="current" else "unknown")
+
+
+@pytest.mark.parametrize("field,line",[
+    ("explanation","Cân mức giúp bạn so sánh hai bản công bằng hơn."),
+    ("explanation","Việc cân bằng mức phát giúp so sánh hai bản một cách công bằng."),
+    ("explanation","Cân mức giúp bạn so sánh hai bản ghi một cách khách quan hơn."),
+    ("explanation","Cân âm lượng giúp bạn tập trung vào cùng một đoạn khi nghe."),
+    ("explanation","Cân mức phát giúp việc so sánh giữa hai bản được công bằng hơn."),
+    ("explanation","Cân mức phát giúp bạn dễ dàng so sánh hai bản ở cùng một mức âm lượng."),
+    ("explanation","Cân mức phát giúp bạn tập trung vào đoạn nhạc thay vì độ to của âm thanh."),
+    ("explanation","Cân mức phát giúp bạn so sánh hai bản mà không bị ảnh hưởng bởi độ to."),
+    ("explanation","Cân mức giúp bạn dễ dàng so sánh hai bản ở cùng mức."),
+    ("explanation","Cân mức giúp chú ý đến đoạn nhạc thay vì độ to của âm thanh."),
+    ("explanation","So hai bản cùng mức mà không bị ảnh hưởng bởi độ to."),
+    ("hypothesis","Có thể sự khác biệt về mức phát ảnh hưởng đến cảm nhận của bạn."),
+    ("hypothesis","Có thể thứ tự nghe ảnh hưởng đến cách bạn cảm nhận hai bản."),
+    ("self_check","Hãy đảo thứ tự nghe để xem cảm nhận của bạn có thay đổi không."),
+    ("follow_up","Bạn muốn lặp lại đoạn ngắn từ mốc nào?"),
+    ("explanation","Nghe cùng mốc giúp việc so sánh trở nên khách quan hơn."),
+    ("explanation","Cân bằng âm lượng giúp hạn chế ảnh hưởng của độ to khi so sánh."),
+    ("explanation","Mức phát khác nhau có thể ảnh hưởng đến cảm nhận của bạn."),
+    ("hypothesis","Có thể sự chênh lệch về âm lượng làm thay đổi lựa chọn của bạn."),
+    ("hypothesis","Có thể mức phát ảnh hưởng đến sự chú ý của bạn khi nghe."),
+    ("exercise","Thử nghe lần lượt hai bản tại cùng một mốc."),
+    ("exercise","Thử nghe cùng một đoạn ở cả hai bản sau khi cân bằng âm lượng."),
+    ("self_check","Hãy đảo ngược thứ tự nghe rồi so sánh lại cảm nhận của mình."),
+    ("follow_up","Bạn muốn nghe bản nào trước để bắt đầu so sánh?"),
+    ("follow_up","Bạn muốn bắt đầu nghe từ mốc nào trên cả hai bản?"),
+    ("uncertainty","Cảm nhận của mỗi người có thể phụ thuộc vào thứ tự nghe."),
+    ("uncertainty","Kết quả đo chỉ cho biết hai dạng sóng trùng nhau trong sai số."),
+])
+def test_gain_phrases_keep_original_sentence_and_evidence(field:str,line:str):
+    import unicodedata
+    for follow in ("","easier"):
+        p=wav("gain",follow)
+        candidate=dict(comparison(p),**{field:unicodedata.normalize("NFD",line)})
+        assert teacher.level_violation(line,False)==""
+        if follow=="easier" and field in ("explanation","exercise") and len(line.split())>16:
+            with pytest.raises(teacher.ScopeViolation) as fault:
+                teacher.validate(p,candidate)
+            assert (fault.value.field,fault.value.category)==(field,"simplify_length")
+            continue
+        answer=teacher.validate(p,candidate)
+        assert getattr(answer,field)==line
+        assert answer.claims==list(p.facts)
+
+
+@pytest.mark.parametrize("basis,line",[
+    ("gain","Cân mức giúp so sánh công bằng hơn nhưng bản sau có thêm tiếng đàn."),
+    ("gain","Bạn đã phân biệt hai bản sau khi so sánh công bằng hơn."),
+    ("gain","Cảm nhận của bạn cho thấy bản sau có âm lượng lớn hơn."),
+    ("gain","Bản sau nghe công bằng hơn khi đã cân mức."),
+    ("gain","Cân bằng âm lượng giúp so sánh công bằng hơn, bản sau rõ hơn."),
+    ("gain","Cân mức giúp so sánh khách quan hơn và bạn nghe thấy rõ sự khác biệt."),
+    ("gain","Hãy đảo ngược thứ tự nghe rồi thêm tiếng trống."),
+    ("gain","Sau khi cân mức hai bản vẫn có âm lượng khác nhau."),
+    ("gain","Hai bản vẫn khác nhau sau khi cân mức."),
+    ("gain","Sau khi cân mức, bản B vẫn khác bản A."),
+    ("gain","Bản B có mức phát khác với bản A sau khi cân mức."),
+    ("gain","Hai dạng sóng không giống nhau ở cùng mốc."),
+    ("gain","Dạng sóng của hai bản không trùng nhau sau khi cân mức."),
+    ("gain","Sau khi cân mức bạn có thể phân biệt hai bản."),
+    ("gain","Bạn luôn nhận ra sự khác biệt khi nghe cùng mức."),
+    ("gain","Bạn đã, nghe ra khác biệt sau khi cân mức."),
+    ("gain","Sau khi cân mức, hai bản ghi có mức phát chênh lệch nhau."),
+    ("gain","Khi đã cân mức, âm lượng của hai bản vẫn khác nhau."),
+    ("gain","Âm lượng của bản B thấp hơn bản A sau cân mức."),
+    ("gain","Dạng sóng của hai bản ghi đã thay đổi sau khi cân mức."),
+    ("gain","Hai bản có cùng mức phát, nhưng dạng sóng đã thay đổi."),
+    ("gain","Mức phát đã cân nhưng bản B nghe khác bản A."),
+    ("gain","Hai bản có mức phát không bằng nhau khi đã cân mức."),
+    ("gain","Bản B có mức phát thấp hơn sau khi đã cân mức."),
+    ("gain","Cùng mốc nghe bản A còn tín hiệu nhưng bản B không có tín hiệu."),
+    ("gain","Bản A có âm lượng cao hơn bản B sau khi cân mức."),
+    ("gain","Sau khi cân mức, bản A có mức phát cao còn bản B có mức phát thấp."),
+    ("gain","Bạn muốn lặp lại tiếng đàn ở cùng mốc không?"),
+    ("gain","Cân mức phát giúp bạn so sánh hai bản mà không bị ảnh hưởng bởi giọng hát."),
+    ("gain","Cảm nhận của bạn cho biết hai bản có mức phát không đều nhau."),
+    ("gain","Sự khác biệt về âm lượng cho biết bản sau có thêm tiếng đàn."),
+    ("gain","Hãy đảo thứ tự nghe để xem bạn đã phân biệt hai bản."),
+    ("gain","Cân mức giúp so sánh công bằng hơn, bạn đã nghe thấy rõ."),
+    ("uncertain","Kết quả đo cho thấy hai dạng sóng trùng nhau trong sai số."),
+    ("uncertain","Sau khi cân mức, hai bản có cùng dạng sóng."),
+    ("uncertain","Hai bản có dạng sóng như nhau sau khi cân bằng âm lượng."),
+    ("uncertain","Hai bản ghi có cùng tín hiệu khi nghe tại cùng mốc."),
+    ("uncertain","Hai bản đã khớp nhau sau khi cân mức."),
+])
+def test_measurement_phrases_never_license_extra_conclusions(basis:str,line:str):
+    for follow in ("","easier","reversed"):
+        p=wav(basis,follow)
+        for field in teacher.FIELDS:
+            with pytest.raises(teacher.ScopeViolation) as error:
+                teacher.validate(p,dict(comparison(p),**{field:line}))
+            assert error.value.field==field and error.value.category!="simplify_length"
+
+
+@pytest.mark.parametrize("text,detail",[
+    ("Có thể nghe thấy tiếng đàn dây ở cùng mốc.","audio_subject"),
+    ("Bản sau có thêm bè khi nghe lại.","audio_subject"),
+    ("Hãy nghe lại vì bản sau hay hơn.","quality_verdict"),
+    ("Hãy nghe cẩn thận khi so cùng một mốc.","unclassified"),
+])
+def test_only_bounded_vocabulary_diagnostics_are_recorded(tmp_path:Path,text:str,detail:str):
+    from tools.live15 import diagnostics
+    b=Budget(tmp_path/"fixture")
+    epoch=quota15.approve(b,"matrix")
+    def handle(req:httpx.Request) -> httpx.Response:
+        data=rehearsal(req).json()
+        part=data["candidates"][0]["content"]["parts"][0]
+        part["text"]=json.dumps(dict(json.loads(part["text"]),explanation=text))
+        return httpx.Response(200,json=data)
+    result=asyncio.run(teacher.generate(b,wav(),"5"*32,epoch,lambda:True,connected,
+                        "G5",httpx.MockTransport(handle)))
+    assert not result["lesson"] and not result["audit"]["applied"]
+    assert result["audit"]["category"]=="level_vocabulary"
+    row=teacher.matrix_entry(b,"G5")
+    assert row and row.audit["vocabulary_class"]==detail
+    assert diagnostics(b)["G5"]["vocabulary_class"]==detail
+    assert text not in json.dumps([result,row.audit,diagnostics(b)],ensure_ascii=False)
+    assert not teacher.previous_wav(b,replace(wav(),follow="easier",reported=("needs simpler example",)),epoch,True)
+    with sqlite3.connect(b.file) as db:
+        db.execute("UPDATE requests15 SET receipt=?",(json.dumps(dict(row.audit,vocabulary_class=text)),))
+    assert text not in json.dumps(diagnostics(b),ensure_ascii=False)

@@ -37,9 +37,11 @@ for(const fault of ["scope","usage","repeat"] as const){
       await expect(box.locator(".lesson15")).toHaveCount(0);
       await expect(box.getByRole("button")).toHaveCount(0);
       if(fault==="scope"){
-        expect(result.audit).toMatchObject({gate:"scope",field_name:"exercise",category:"level_vocabulary"});
+        expect(result.audit).toMatchObject({gate:"scope",field_name:"exercise",category:"level_vocabulary",
+          vocabulary_class:"audio_subject"});
         expect(JSON.stringify(result)).not.toContain("tiếng đàn mới");
         await expect(desk).not.toContainText("tiếng đàn mới");
+        await expect(box.getByRole("status")).toContainText("bật cân RMS, nghe cùng mốc rồi đảo thứ tự");
       }else if(fault==="usage"){
         expect(result.audit).toMatchObject({reason:"usage",held:true});
         await expect(box.getByRole("status")).toContainText("số token");

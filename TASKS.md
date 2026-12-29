@@ -2188,3 +2188,15 @@ Chủ máy cho phép riêng G1–G6 trên bản sửa 4d17006, gồm kiểm lạ
 ## 2026-12-29 · 15.0.1 PC · Gemini thật · 15.0.1-text-4 · FAIL
 
 Bản khóa 58c908e. Trước khi bật quyền đã qua 102 Python, 3 Vitest, lint, build và 16/16 Edge (7d6b5f3b-5989-406b-b153-72811e93d0ae), 6/6 MOCK PASS (dry-1798530655050272400). Duyệt riêng 14:51:34, đã xác minh thu hồi lúc 14:52:23. G1–G4 LIVE PASS. G5 HTTP 200, format / scope / explanation / level_vocabulary, không trường nào hiển thị, giữ thẻ ngoại tuyến. Dừng ngay, không tự gửi lại. G6 NOT RUN. Năm mã yêu cầu khác nhau, 3.482 token vào, 1.368 token ra, ước tính 0,00292250 USD. Cộng dồn 0,01619275 USD, treo 0, quyền hằng ngày giữ nguyên. Rà ảnh thấy G4 còn dùng từ lệch pha cho thời điểm đầu nốt. Báo cáo docs/v15.0.1/GEMINI-TEXT-4.md, đối chiếu .local-grading/v151/gemini-151-t4-52f245ba-0194-4971-b79e-44d26fb47619/verification.json.
+
+## 2026-12-29 · 15.0.1 PC · Sửa giảng lực đánh và thời điểm đầu nốt sau text-4
+
+Trước sửa 32 ca mới trượt (4f2df0d5-5879-4b46-b84d-2ba73caacd34). Chặn suy diễn pha từ vị trí MIDI trong cả sáu trường. Yêu cầu so cùng nốt của B với A trong mỗi ô và tự gõ theo phách. Tách lực đánh khỏi độ đầy, giữ tên kênh trống. Sau sửa 251/251 Python liên quan qua (bf536f2b-3a62-4905-ac20-fc30aa5c8548). Thêm nhãn so khoảng cách tới lưới theo từng nốt trên PC, chờ kiểm Edge cả hai chiều và trường hợp bằng nhau. Chưa gọi Gemini thật.
+
+## 2026-12-29 · 15.0.1 PC · Bộ lọc WAV và giảng lại
+
+Trước sửa 20/34 ca WAV mới trượt (d371c46a-4b5d-4c2e-99a0-07a57114b849), sau lượt đầu 213/213 qua. Bổ sung đối chứng, còn 7 lỗi trong nhóm 46 ca (bf8fc66d-92fb-4d4f-983e-8a00b607ae30). Sau sửa 425/425 qua (dac8dbdf-f512-46f6-9af6-b7b0328b272c). So khớp cụm tiếng Việt trong ngữ cảnh so mức, giữ nguyên câu hiển thị. Chặn khẳng định nghe ra, sai khác sau cân mức và kết luận trùng khi tín hiệu quá nhỏ. Phân loại từ vựng bằng mã cố định, không ghi câu bị loại. G6 hướng dẫn nghe lại từ cùng mốc. Không suy ngược nguyên nhân G5 cũ. Sổ thật text-4 vẫn đóng.
+
+## 2026-12-29 · 15.0.1 PC · Rà giao diện và câu ghép
+
+Bản trung gian edac8af7-ccf3-4e5e-8d25-b5c800f08f92 qua 493 Python, 9 Vitest, lint, TypeScript, build và 20/20 Edge. Đã xem ảnh hai ô MIDI và thẻ WAV dự phòng. Thử thêm câu Việt ngoài nhóm đầu, 12/62 ca trượt (f8feebd5-8f66-4df9-ac56-787be0344b05). Sau sửa còn ba câu dài hơn 16 từ bị chặn đúng ở G6. Kiểm riêng chúng được nhận ở G5, bị từ chối đúng mã simplify_length ở G6 và thêm câu ngắn tương đương. 191/191 kiểm thử scope và giảng lại qua (7b1ac210-93da-4a35-a34f-3dd584351054). Đang rà lần cuối trước khi chốt.

@@ -217,6 +217,9 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
                 category=a.get("category")
                 item.update(field=name if matched else "unknown",
                             category=category if category in categories else "unknown")
+                if matched and category=="level_vocabulary":
+                    detail=a.get("vocabulary_class")
+                    item["vocabulary_class"]=detail if detail in teacher15.VOCABULARY_CLASSES else "unknown"
             result[case]=item
         else:
             # Even a stored lesson may be on an earlier build. This is not a DOM check.

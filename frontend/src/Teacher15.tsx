@@ -4,7 +4,7 @@ import "./teacher15.css";
 type Status={configured:boolean;active:boolean;simulation:boolean;scope:string;epoch:string;expires:number;
   remaining:number;estimate:number;held:number;spent:number;model:string};
 export type Ticket=import("./models").TeacherTicket15;
-type Answer={audit:{provider:string;reason:string;gate?:string;ms:number;held?:boolean;usd?:number;id:string;revision:string};
+type Answer={audit:{provider:string;reason:string;gate?:string;category?:string;ms:number;held?:boolean;usd?:number;id:string;revision:string};
   lesson?:{explanation:string;hypothesis:string;exercise:string;self_check:string;follow_up:string;uncertainty:string}};
 const errors:Record<string,string>={
   missing_key:"Chưa cấu hình khóa Gemini trên máy.",budget:"Đã hết lượt hoặc chạm hạn mức tháng.",
@@ -17,6 +17,16 @@ const errors:Record<string,string>={
   context:"Dữ kiện không khớp lượt trước. Hãy kiểm lại cặp A và B.",
   stale:"Lượt đã cũ.",cancelled:"Đã hủy.",disabled:"Đã tắt kết nối.",
 };
+
+export function scopeHint(basis:string,category?:string):string{
+  if(category==="midi_audio")
+    return "Vị trí nốt MIDI chưa cho biết âm sắc hay pha của âm thanh. Hãy gõ theo phách ở ô đã đo.";
+  if(basis==="gain")
+    return "Chưa xác minh được lời giảng. Hãy bật cân RMS, nghe cùng mốc rồi đảo thứ tự. Nghe giống nhau cũng là kết quả hợp lệ.";
+  if(basis==="uncertain")
+    return "Tín hiệu quá nhỏ để kết luận. Hãy xuất lại cùng đoạn ở mức đủ rõ rồi đo lại.";
+  return "Chưa xác minh được lời giảng từ dữ kiện hiện có. Giữ hướng dẫn trên máy.";
+}
 // Each tab has separate question and file contexts. Never persist the tokens.
 const contexts={chat:crypto.randomUUID().replaceAll("-",""),inspect:crypto.randomUUID().replaceAll("-","")};
 export function studyHeader(source:keyof typeof contexts){
@@ -107,7 +117,7 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
       if(c.signal.aborted)return;
       set(balance);show(a);window.dispatchEvent(new Event("teacher15:usage"));
       const reason=a.audit.reason;
-      const fallback=a.audit.gate==="scope"?"Chưa xác minh được lời giảng từ dữ kiện hiện có. Giữ hướng dẫn trên máy.":
+      const fallback=a.audit.gate==="scope"?scopeHint(p.basis,a.audit.category):
         a.audit.gate==="repeated"?"Lời giảng trùng với lượt trước. Giữ cách thử trên máy.":
         errors[reason]??(reason.startsWith("http_5")?"Máy chủ Gemini đang lỗi.":"Chưa xác minh được lời giảng.");
       say(a.lesson?"":"Đã chuyển về ngoại tuyến · "+fallback);
