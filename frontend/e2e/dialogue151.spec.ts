@@ -3,6 +3,46 @@ import {expect} from "@playwright/test";
 import {calibration} from "./signal151";
 
 test.use({simulateTeacher:true});
+
+test("PC quick focus on follow-up confirmation survives the next frame @pc",async({page,server})=>{
+  await page.goto(server.url+"/studio/analyze");
+  await page.getByRole("button",{name:"Gemini · gia sư",exact:true}).press("Enter");
+  const desk=page.locator(".inspection14");
+  await desk.locator(":scope > summary").press("Enter");
+  await desk.getByLabel("Nguồn A").setInputFiles(calibration(2));
+  await desk.getByText("Đo A",{exact:true}).press("Enter");
+  await desk.getByLabel("Bản sửa B").setInputFiles(calibration(1));
+  await desk.getByLabel(/Cùng dự án/).check();
+  await desk.getByText("So A với B").press("Enter");
+  const box=desk.locator(".tutor15").last();
+  await box.getByRole("button",{name:/Duyệt dùng hằng ngày/}).press("Enter");
+  await expect(box.locator(".lesson15")).toContainText("Mô phỏng");
+  // Reproduce an immediate keyboard focus change as soon as the new controls
+  // mount, before any delayed focus callback can steal the next Enter.
+  await box.evaluate(el=>{
+    const observer=new MutationObserver(()=>{
+      const confirm=el.querySelector<HTMLButtonElement>("button.cta");
+      if(!confirm || !el.querySelector(".hint15"))return;
+      observer.disconnect();
+      el.dataset.firstFocus=String(document.activeElement===el.querySelector("strong"));
+      confirm.focus();
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        el.dataset.keptFocus=String(document.activeElement===confirm);
+      }));
+    });
+    observer.observe(el,{childList:true,subtree:true});
+  });
+  await box.getByRole("button",{name:/giải thích dễ hơn/}).press("Enter");
+  await expect(box).toHaveAttribute("data-kept-focus","true");
+  await expect(box).toHaveAttribute("data-first-focus","true");
+  await expect(box.getByRole("button",{name:/Xác nhận gửi Gemini/})).toBeFocused();
+  const received=page.waitForResponse(r=>r.url().endsWith("/teacher15/send"));
+  await page.keyboard.press("Enter");
+  const response=await (await received).json();
+  expect(response.audit).toMatchObject({provider:"mock",calls:1,follow:"easier"});
+  await expect(box.locator(".lesson15")).toHaveAttribute("data-request",response.audit.id);
+});
+
 for(const [width,height] of [[1366,768],[1536,864],[1920,1080]])for(const zoom of [1,1.25]){
   test("Three turns in one PC session "+width+" "+zoom+" @pc",async({page,server},info)=>{
     const audio=zoom===1.25;

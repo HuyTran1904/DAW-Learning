@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import "./teacher15.css";
 
 type Status={configured:boolean;active:boolean;simulation:boolean;scope:string;epoch:string;expires:number;
@@ -87,6 +87,11 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
   const current=useRef(ticket?.id);
   const owner=["MIDI","WAV"].includes(ticket?.preview.intent??"")?contexts.inspect:contexts.chat;
   const first=useRef<HTMLElement>(null);
+  // Move focus on a successful follow-up commit, before the learner can
+  // tab to a new control. A deferred callback can steal their next Enter.
+  useLayoutEffect(()=>{
+    if(draft?.id && draft.id!==ticket?.id)first.current?.focus();
+  },[draft?.id,ticket?.id]);
   const mounted=useRef(false);
   useEffect(()=>{
     mounted.current=true;
@@ -133,7 +138,6 @@ export function Tutor({ticket,chat}:{ticket?:Ticket|null;chat?:{current:string|n
       current.current=next.id;
       if(chat)chat.current=next.id;
       preview(next);show(undefined);say("");
-      requestAnimationFrame(()=>first.current?.focus());
     }catch{if(!c.signal.aborted)say("Hãy đo hoặc hỏi lại để làm mới bằng chứng.")}
     finally{if(pending.current===c){pending.current=null;wait(false)}}
   }

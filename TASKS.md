@@ -2208,3 +2208,7 @@ Bản 97094f2 qua 514/514 Python, 9/9 Vitest, lint, TypeScript, build và 20/20 
 Đã nhận quyền riêng cho một đợt 15.0.1-text-5 sau khi kiểm ngoại tuyến đạt. Đổi duy nhất định danh hợp đồng so với 97094f2, giữ gemini-3.1-flash-lite và toàn bộ lịch sử. Tối đa 6 lần G1–G6 trong 24 giờ, chỉ dữ kiện tổng hợp, dừng khi lỗi, không gửi lại, không dùng quyền hằng ngày, thu hồi khi kết thúc. Đã đối chiếu giá Standard. Lịch sử 0,01619275 USD, không khoản treo. Cộng dự phòng 6 lượt thành 0,05862475 USD, dưới 0,10 USD. Chưa kích hoạt tại mốc này.
 
 Trên text-5 trước khi chốt, 243/243 Python về quyền, biên nhận, nội dung và giảng lại qua (06a70a43-6679-4c2e-ad03-83dc91343768).
+
+## 2026-12-29 · 15.0.1 PC · Tiêu điểm khi xác nhận hỏi tiếp
+
+Trước cấp quyền thật, 681abd2 qua 105 Python, 4 Vitest, lint và build nhưng trượt Edge 19/20 (9e19fc68-7e40-4b23-9b60-953e668015df). Ca repeat hết 30 giây chờ lượt gửi thứ hai. Snapshot cho thấy tiêu đề nhận tiêu điểm khi nút xác nhận đã hiện. Lệnh dò đầu đứng sai thư mục, chưa chạy ca nào. Bài kiểm mới tại a508dadf-9f7c-44fc-afcc-0e22c249f439 chứng minh callback trễ lấy lại tiêu điểm của nút. Chuyển tiêu điểm ngay sau khi gắn nội dung lượt mới, trước khung hình đầu tiên. Cả hai ca qua ba lần liên tiếp 6/6, một worker (ff552409-4378-41ec-8337-2210fced6a8f), không đổi timeout. Chưa kích hoạt text-5, chưa gửi yêu cầu thật nào. Cần kiểm lại bản mới trước khi duyệt.
