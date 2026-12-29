@@ -106,9 +106,10 @@ def instruction(p:Packet) -> str:
                "Với mục tiêu sát lưới, phân biệt tiến gần và lùi xa. Với độ nhún, để người học tự so.")
         focus+=" Trong follow_up chỉ hỏi bạn muốn gõ theo phách ở ô nhịp nào trước."
         if p.basis=="midi" and (directions:=bar_contrast(p.facts)):
-            focus+=(" Riêng explanation phải nêu hai hướng đo, so B với A. Viết hai vế trong một câu, "
-                    f"vế một chứa ô trước {directions[0]} lưới hơn, vế hai chứa ô sau {directions[1]} lưới hơn. "
-                    "Đây là thứ tự thời gian, không xếp theo độ lệch. Không nhận định tốt xấu.")
+            focus+=(" Riêng explanation mở đầu bằng So với A. Chủ ngữ là đầu nốt ở bản B. "
+                    "So vị trí cùng nốt giữa hai bản, không so với vạch nhịp hay giữa hai ô. "
+                    f"Hướng theo thời gian bắt buộc gồm ô trước {directions[0]} lưới hơn, ô sau {directions[1]} lưới hơn. "
+                    "Dùng hai vế trong một câu. Không nhận định tốt xấu.")
     elif p.intent=="WAV":
         focus=("Hướng dẫn nghe cùng vị trí ở hai bản khi đã cân mức. "
                "Nếu hai bản trùng trong sai số thì chấp nhận không nghe thấy khác biệt. "
@@ -116,6 +117,8 @@ def instruction(p:Packet) -> str:
     elif p.goal=="selection":
         focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
                "Chỉ màu đánh dấu thay đổi, vị trí và số nốt vẫn giữ nguyên. "
+               "Chỉ có hướng dẫn bằng chữ, không xem được màn hình. "
+               "Trong uncertainty chỉ nói màu nốt có thể khác tùy giao diện. "
                "Giả thuyết chỉ nêu sự nhầm lẫn giữa màu đánh dấu và tình trạng còn nốt. "
                "Dùng các từ vùng sáng, màu nốt và vị trí. Cho quan sát trước và sau trên bản sao. Hỏi về vùng chọn. "
                "Chỉ hướng dẫn quan sát, không hướng dẫn nhấp chuột, dùng phím hay sửa nốt. Thao tác đã có ở thẻ.")
@@ -423,6 +426,11 @@ def bar_contrast(facts:tuple[str,...]) -> tuple[str,str] | None:
 
 def guidance_scope(p:Packet,field:str,text:str) -> None:
     words=" ".join(fold(text).split())
+    if p.goal=="selection" and re.search(
+            r"\b(?:(?:dua (?:tren|vao)|qua|tu|theo) (?:hinh anh|anh chup|man hinh)|"
+            r"(?:anh chup|hinh anh|man hinh) (?:cho thay|cho biet)|"
+            r"(?:toi|minh) (?:nhin |quan sat )?thay .{0,60}tren man hinh)\b",words):
+        raise ScopeViolation(field,"selection_source")
     if p.goal=="selection" and re.search(r"\b(?:che (?:mat|khuat|lap)|lam (?:an|mo)|an di|bi an)\b",words):
         raise ScopeViolation(field,"selection_visibility")
     if any(s.startswith("force ") for s in p.steps) and re.search(
@@ -440,7 +448,7 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
             bars=re.findall(r"\bô (?:nhịp )?(đầu(?: tiên)?|trước|sau|thứ nhất|thứ hai)\b",line)
             if (tuple(actual)!=directions or "lưới" not in line or
                     len(bars)!=2 or bars[0] in ("sau","thứ hai") or bars[1] not in ("sau","thứ hai") or
-                    len(re.findall(r"\bô\b",line))<2 or re.search(r"\b(?:chưa|không)\b",line)):
+                    re.search(r"\b(?:chưa|không|hơn (?:so với )?(?:vạch|mốc|phách|đường lưới))\b",line)):
                 raise ScopeViolation(field,"midi_contrast")
         # A note's position relative to a beat is not an audio phase measurement.
         # Match whole words so that "phách" and "phải" remain valid.
@@ -556,6 +564,7 @@ def payload(p:Packet) -> dict:
     if p.goal=="selection":
         props["explanation"]["description"]=(
             "Nói rõ màu nốt biểu thị trạng thái chọn còn vị trí nốt vẫn giữ nguyên.")
+        props["uncertainty"]["description"]="Nêu sự khác nhau về màu hiển thị tùy giao diện."
         props["follow_up"]["description"]="Hỏi vùng sáng còn quanh nốt nào trên lưới không."
     if p.intent=="sidechain":
         props["explanation"]["description"]=(

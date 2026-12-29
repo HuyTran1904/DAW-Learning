@@ -2265,3 +2265,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - 9bc7427 qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:16:53–16:17:14 UTC+7 ở .local-grading/v151/gemini-151-t11-9bc74278e6/verification.json đã thu hồi. G1 qua tích hợp. G2 bị chặn claim / uncertainty / instruction. Dừng trước G3–G6, chưa kiểm thật câu hỏi WAV trên bản này. Thêm 0,00096675 USD, tổng toàn sổ gồm giữ chỗ cũ 0,05063650 USD.
 - Bổ sung chỉ dẫn riêng phần giới hạn về đáp ứng lực của nhạc cụ, giữ nguyên bộ chặn lệnh phần mềm và thay lực. 1 ca trượt trước sửa, sau sửa 260/260 Python qua tại 141d176b-611d-408e-9429-1bcebe7207d1.
+
+## 29/12/2026 · 6/6 thật trên text-12 và sửa nguồn nhận xét
+
+- 91aa84f qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:19:25–16:20:21 UTC+7 ở .local-grading/v151/gemini-151-t12-91aa84f7ac/verification.json đã thu hồi. 6/6 LIVE PASS. G5 hỏi chọn bản nào trước, G6 hỏi lặp từ mốc nào, giữ cùng bằng chứng. Thêm 0,00406750 USD, tổng toàn sổ gồm dự phòng 0,05470400 USD.
+- Rà ảnh phát hiện G1 nhắc căn cứ hình ảnh khi chỉ có văn bản, G4 có hai hướng đúng nhưng so với vạch nhịp dễ gây nhầm. Thêm kiểm căn cứ và đối tượng so sánh. 5 ca mới trượt trước sửa, sau sửa 421/421 Python qua tại e3db10ff-5fbc-415f-9f40-9d5c13c8ce3a.

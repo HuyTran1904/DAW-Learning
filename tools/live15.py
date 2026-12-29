@@ -198,7 +198,7 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
     """Describe stored decisions only. Never infer the missing text of a rejection."""
     sent=quota.report(b,"matrix")["cases"]
     categories=("level_vocabulary","level_shape","listener_assumption","uncertain_match","level_direction",
-                "level_mismatch","signal_content","level_topic","selection_gesture","selection_visibility","midi_audio",
+                "level_mismatch","signal_content","level_topic","selection_gesture","selection_visibility","selection_source","midi_audio",
                 "unmeasured_masking","unmeasured_frequency","midi_contrast","simplify_length","drum_target","unrelated_action",
                 "cross_field_drum_target","cross_field_unrelated_action",
                 "length","private","characters","instruction","assumption")

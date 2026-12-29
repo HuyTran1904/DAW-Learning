@@ -254,6 +254,19 @@ def test_selection_highlight_does_not_imply_occlusion(line:str):
 
 
 @pytest.mark.parametrize("line",[
+    "Nhận xét dựa trên hình ảnh thay vì thao tác trực tiếp trên giao diện của bạn.",
+    "Từ ảnh chụp có thể thấy vùng chọn.",
+    "Tôi thấy các nốt qua màn hình của bạn.",
+])
+def test_selection_text_does_not_provide_screen_access(line:str):
+    p=replace(packet(),intent="FL Studio",goal="selection")
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),uncertainty=line))
+    assert validate(p,dict(valid(p),uncertainty="Màu sắc có thể khác tùy giao diện."))
+    assert validate(p,dict(valid(p),exercise="Thử nhìn màu của các nốt trên màn hình."))
+
+
+@pytest.mark.parametrize("line",[
     "Hai tiếng thường cạnh tranh nhau ở vùng tần số thấp.",
     "Có thể tần số trầm của tiếng trống lấn át bass.",
     "Có thể dải trầm đang bị chồng lên nhau.",
@@ -281,6 +294,7 @@ def test_two_bar_contrast_requires_direction_in_score_order(a:str,b:str):
     assert "ô nhịp nào" in prompt
     assert validate(p,dict(valid(p),explanation=f"So với A ở ô đầu B {a} lưới hơn còn ở ô sau B {b} lưới hơn."))
     for line in ["Hai ô đều lệch một chút so với lưới.",
+                 f"Ô đầu nằm {a} lưới hơn vạch nhịp, còn ô sau xuất hiện {b} lưới hơn mốc này.",
                  f"Ô sau {a} lưới hơn còn ô trước {b} lưới hơn.",
                  f"Ở ô đầu B {b} lưới hơn còn ô sau B {a} lưới hơn."]:
         with pytest.raises(ValueError,match="scope"):
