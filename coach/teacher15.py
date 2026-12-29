@@ -344,26 +344,31 @@ def word_limit(packet:Packet,field:str) -> int:
     return 16 if packet.follow=="easier" and field in ("explanation","exercise") else 20
 
 
+LEVEL_RULES=frozenset(("count","item","outside_list","repetition","collocation","incomplete",
+                       "opening","question","limit","array_required"))
+
+
 class ScopeViolation(ValueError):
     """Only server-defined codes may cross the boundary to a receipt."""
-    def __init__(self, field:str, category:str, vocabulary:str="") -> None:
+    def __init__(self, field:str, category:str, vocabulary:str="", *, rule:str="") -> None:
         super().__init__("scope")
         self.field=field
         self.category=category
         self.vocabulary=vocabulary
+        self.rule=rule
 
 
 def level_sentence(packet:Packet,field:str,parts:list[str]) -> str:
     """Render exactly the model's words. Never repair, drop or supply a word."""
     if not 6<=len(parts)<=word_limit(packet,field):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="count")
     if not all(isinstance(v,str) and len(v)<=32 for v in parts):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="item")
     allowed=set(level_words(packet,field))
     if any(v not in allowed for v in parts):
-        raise ScopeViolation(field,"level_vocabulary",vocabulary_class(" ".join(parts)))
+        raise ScopeViolation(field,"level_vocabulary",vocabulary_class(" ".join(parts)),rule="outside_list")
     if len(set(parts))<4 or any(a==b for a,b in zip(parts,parts[1:])):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="repetition")
     return " ".join(parts).capitalize()+("?" if field=="follow_up" else ".")
 
 
@@ -371,18 +376,18 @@ def check_level_role(packet:Packet,field:str,text:str) -> None:
     """Minimal role checks after the same evidence checks as a plain sentence."""
     line=text.casefold().rstrip(".?")
     if re.search(r"\b(?:và|ở|khi|với|để|vì|từ|nên|rồi|thì|giúp|đến|của|từng|vào)$",line):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="incomplete")
     if field=="exercise" and not line.startswith("thử "):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="opening")
     if field=="self_check" and not line.startswith(("hãy ","so ")):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="opening")
     if field=="follow_up" and (not line.startswith("bạn ") or not re.search(r"\b(?:nào|đâu|không|hay)\b",line)):
-        raise ScopeViolation(field,"level_shape")
+        raise ScopeViolation(field,"level_shape",rule="question")
     if field=="uncertainty":
         expected=(r"\b(?:thấp|chưa đủ|chưa thể)\b" if packet.basis=="uncertain" else
                   r"\b(?:sai số|cảm nhận|phụ thuộc|có thể|giới hạn|hợp lệ)\b")
         if not re.search(expected,line):
-            raise ScopeViolation(field,"level_shape")
+            raise ScopeViolation(field,"level_shape",rule="limit")
 
 
 def guidance_scope(p:Packet,field:str,text:str) -> None:
@@ -450,7 +455,8 @@ def validate(packet:Packet, data:dict) -> Lesson:
         if packet.basis in ("gain","uncertain"):
             if category:=level_violation(text,packet.basis=="uncertain"):
                 detail=vocabulary_class(text) if category=="level_vocabulary" else ""
-                raise ScopeViolation(FIELDS[index],category,detail)
+                rule="collocation" if FIELDS[index] in structured and detail=="unclassified" else ""
+                raise ScopeViolation(FIELDS[index],category,detail,rule=rule)
             if FIELDS[index] in structured:
                 check_level_role(packet,FIELDS[index],text)
         if reason:=blocked_claim(text):
@@ -761,11 +767,13 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
             if p.basis in ("gain","uncertain"):
                 for field in FIELDS:
                     if not isinstance(document[field],list):
-                        raise ScopeViolation(field,"level_shape")
+                        raise ScopeViolation(field,"level_shape",rule="array_required")
         except ScopeViolation as exc:
             audit.update(gate="scope",field=FIELDS.index(exc.field),field_name=exc.field,category=exc.category)
             if exc.vocabulary in VOCABULARY_CLASSES:
                 audit["vocabulary_class"]=exc.vocabulary
+            if exc.rule in LEVEL_RULES:
+                audit["rule"]=exc.rule
             return finish("format")
         except ValueError as exc:
             if (len(exc.args)==3 and exc.args[0]=="claim" and type(exc.args[1]) is int and

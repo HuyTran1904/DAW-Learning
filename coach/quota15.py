@@ -4,6 +4,7 @@ from __future__ import annotations
 from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
+import os
 import sqlite3
 import time
 from typing import Literal
@@ -12,7 +13,7 @@ from uuid import uuid4
 from .budget11 import Budget, NANO, period
 
 MODEL="gemini-3.1-flash-lite"
-VERSION="15.0.1-text-5"
+VERSION="15.0.1-text-6"
 INPUT,OUTPUT=250,1500
 IN_MAX,OUT_MAX=16000,2048
 HOLD=INPUT*IN_MAX+OUTPUT*OUT_MAX
@@ -48,15 +49,23 @@ def approve(b:Budget,scope:Scope) -> str:
     if scope not in ("daily","matrix"):
         raise ValueError("scope")
     now=int(time.time())
+    expires=now+86400
+    if scope=="matrix" and "DAW_MATRIX15_UNTIL" in os.environ:
+        # A sequence of independently approved fixes can share a shorter window.
+        expires=min(expires,int(os.environ["DAW_MATRIX15_UNTIL"]))
+        if expires<=now:
+            raise ValueError("expired matrix window")
     signature=build()
     with b.transaction() as db:
         init(db)
         previous=db.execute("SELECT epoch,expires,build,contract FROM grant15 WHERE scope=?",(scope,)).fetchone()
         if previous and previous[1]>now and previous[2]==signature and previous[3]==VERSION:
+            if expires<previous[1]:
+                db.execute("UPDATE grant15 SET expires=? WHERE scope=?",(expires,scope))
             return previous[0]
         epoch=uuid4().hex
         db.execute("INSERT OR REPLACE INTO grant15 VALUES(?,?,?,?,?)",
-                   (scope,epoch,now+86400,signature,VERSION))
+                   (scope,epoch,expires,signature,VERSION))
     return epoch
 
 

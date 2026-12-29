@@ -334,5 +334,8 @@ def test_word_protocol_does_not_fall_back_to_unstructured_provider_text(tmp_path
                                          "G5",httpx.MockTransport(send)))
     assert result["lesson"] is None and not result["audit"]["applied"]
     assert result["audit"]["category"]=="level_shape"
+    assert result["audit"]["rule"]=="array_required"
+    from tools.live15 import diagnostics
+    assert diagnostics(b)["G5"]["rule"]=="array_required"
     assert result["audit"]["field_name"]=="exercise" and result["audit"]["calls"]==1
     assert "Thử nghe" not in json.dumps(result,ensure_ascii=False)

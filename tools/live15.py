@@ -226,6 +226,10 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
                 if matched and category=="level_vocabulary":
                     detail=a.get("vocabulary_class")
                     item["vocabulary_class"]=detail if detail in teacher15.VOCABULARY_CLASSES else "unknown"
+                rule=a.get("rule")
+                if (matched and category in ("level_vocabulary","level_shape")
+                        and isinstance(rule,str) and rule in teacher15.LEVEL_RULES):
+                    item["rule"]=rule
             result[case]=item
         else:
             # Even a stored lesson may be on an earlier build. This is not a DOM check.

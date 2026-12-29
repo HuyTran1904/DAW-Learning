@@ -2224,3 +2224,10 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 ## 2026-12-29 · 15.0.1 PC · c791e6e · Kiểm ngoại tuyến sau text-5
 
 119/119 Python hội thoại, 4/4 Vitest, lint, TypeScript, build, 15/15 Edge headless với một worker (4fcca3a1-10b7-45c1-8267-03fe1a54a02c). Không retry hoặc bỏ qua. 8 phiếu WAV kiểm độc lập theo JSON Schema và bộ lọc máy, 48/48 biến thể tự thêm tên nhạc cụ bị chặn. dry-1798533040699633700 đạt 6/6 MOCK PASS. Đã đối chiếu SQLite, ảnh Edge, sáu trường, mã bản dựng và lời giảng khác nhau cùng bằng chứng G5–G6. Xem docs/v15.0.1/WAV-AFTER-TEXT-5.md. Quyền thật đã đóng, 0 lượt, 0 treo, 0,019091 USD tổng ước tính. Không gọi lại Gemini sau G5. Chưa nghiệm thu thật định dạng mới, cần phê duyệt riêng cho lần sau.
+
+## 29/12/2026 · 15.0.1-text-6 · chuẩn bị kiểm Gemini nhiều đợt
+
+- Người dùng cho phép nhiều đợt trong cùng 24 giờ. Chốt hạn bảo thủ 15:50 ngày 30/12/2026 (UTC+7) cho toàn bộ các bản sửa. Chỉ G1–G6 tổng hợp, model gemini-3.1-flash-lite. Mỗi bản được duyệt và thu hồi riêng tại Studio. Không thay đổi quyền hằng ngày. Không gửi lại mã đã gửi trên cùng hợp đồng.
+- Kiểm sổ ban đầu có 41 lượt đã đo, 0,03020000 USD ước tính gồm 0,01909100 USD của 35 lượt ma trận. Không giữ chỗ hoặc cấp quyền nào. Dùng tổng toàn sổ khi so với 0,10 USD.
+- Hạn DAW_MATRIX15_UNTIL chỉ rút ngắn cửa sổ kiểm, không kéo dài 24 giờ. Bổ sung mã kiểm định dạng và cụm từ cố định, không lưu văn bản bị loại. Định dạng WAV từ c791e6e được gán mã hợp đồng mới.
+- Kiểm liên quan 258/258 Python qua, thư mục 4e17fcbf-5e7b-4aae-99fc-addaff574b37. Chưa gọi thật bản này.

@@ -2,6 +2,7 @@
 import asyncio
 from pathlib import Path
 import httpx
+import pytest
 from coach import quota15 as q,teacher15 as t
 from coach.budget11 import Budget
 from tools.live15 import receipt,rehearsal
@@ -34,6 +35,27 @@ def test_expiry_and_cancel(tmp_path:Path,monkeypatch) -> None:
     monkeypatch.setattr(q.time,"time",lambda:expire)
     assert q.reserve(b,"matrix",grant,"2"*32,"G2")=="consent"
     assert not q.report(b,"matrix")["active"]
+
+
+def test_matrix_window_only_shortens_across_builds(tmp_path:Path,monkeypatch) -> None:
+    b=Budget(tmp_path/"copy")
+    now=int(q.time.time())
+    monkeypatch.setattr(q.time,"time",lambda:now)
+    monkeypatch.setenv("DAW_MATRIX15_UNTIL",str(now+200000))
+    first=q.approve(b,"matrix")
+    assert q.report(b,"matrix")["expires"]==now+86400
+    monkeypatch.setenv("DAW_MATRIX15_UNTIL",str(now+600))
+    assert q.approve(b,"matrix")==first
+    assert q.report(b,"matrix")["expires"]==now+600
+    q.approve(b,"daily")
+    assert q.report(b,"daily")["expires"]==now+86400
+    monkeypatch.setattr(q,"build",lambda:"fix")
+    second=q.approve(b,"matrix")
+    assert second!=first and q.report(b,"matrix")["expires"]==now+600
+    monkeypatch.setattr(q.time,"time",lambda:now+600)
+    assert q.reserve(b,"matrix",second,"1"*32,"G5")=="consent"
+    with pytest.raises(ValueError):
+        q.approve(b,"matrix")
 
 
 def test_revised_contract_requires_new_grant_and_combines_spend(tmp_path:Path,monkeypatch) -> None:
