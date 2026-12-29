@@ -1,6 +1,6 @@
 # DAW Learning 15.0.1 · Báo cáo sáng 29/12/2026
 
-**Phạm vi lịch sử** · Các kết quả dưới đây thuộc bản khóa qua đêm. Xem [thay đổi sau nghiệm thu](POST-LIVE.md), [Gemini thật text-5](GEMINI-TEXT-5.md) và [kiểm ngoại tuyến trên bản sửa WAV](WAV-AFTER-TEXT-5.md).
+**Phạm vi lịch sử** · Các kết quả dưới đây thuộc bản khóa qua đêm. Xem [nghiệm thu Gemini thật G1–G6 trên bản mới](GEMINI-LIVE-PC.md), [thay đổi sau nghiệm thu](POST-LIVE.md), [Gemini thật text-5](GEMINI-TEXT-5.md) và [kiểm ngoại tuyến trên bản sửa WAV](WAV-AFTER-TEXT-5.md).
 
 **Bản PC đã qua nghiệm thu kỹ thuật trên Windows.** Các ca G1–G6 dùng mô phỏng nội bộ. Chi phí Gemini phát sinh bằng 0. Chưa có điểm của người học hay đánh giá chất lượng giảng của Gemini thật trên bản này.
 

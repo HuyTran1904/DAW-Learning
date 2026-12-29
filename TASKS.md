@@ -2280,3 +2280,11 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - efe73db qua lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:26:30–16:27:01 UTC+7 tại .local-grading/v151/gemini-151-t14-efe73db2b0/verification.json đã thu hồi. G1–G2 qua, G3 bị chặn explanation / unmeasured_masking. Dừng trước G4–G6. Thêm 0,00161275 USD, dự toán toàn sổ 0,05869650 USD.
 - Đưa mục đích kiểm mức bass theo nhịp vào chỉ dẫn hệ thống và mô tả trường. Chặn thêm câu khẳng định hai tiếng tranh nhau khi chưa có bản thu. 4 ca trượt trước sửa, sau sửa 263/263 Python qua tại 7b0ce6d2-3e59-4a43-bd3d-84b00cf6a6c3. Mỗi lần gửi kiểm tổng đã đo toàn lịch sử, giữ chỗ cũ và dự phòng trọn lượt kế tiếp dưới 0,10 USD theo mục ngân sách của tài liệu. Không cấp đồng thời hai lượt.
+
+## 29/12/2026 · DAW Learning 15.0.1 · kết quả G1–G6 trên db9878a
+
+- 15.0.1-text-15, nhánh fix/daw-learning-15-0-1-coach-pc. Đạt 6/6 LIVE PASS trên cùng bản dựng lúc 16:29:24–16:30:16 UTC+7. Đã thu hồi. Cả matrix và daily đều inactive, không có grant còn lưu. Dừng gửi. Không push. [Báo cáo tiếng Việt và biên nhận từng đợt](docs/v15.0.1/GEMINI-LIVE-PC.md).
+- Đủ 6 HTTP 200, 36 trường hiển thị, 4.891 token vào, 1.925 token ra, 0,00411025 USD ước tính. So ảnh, DOM, sổ, mã model, ngữ cảnh G5 và G6, dấu vân tay câu giảng và bài thử. Đọc lại tệp tổng hợp cho thấy B sớm 16 tick ở ô đầu và muộn 12 tick ở ô sau, WAV −6,020612 dB RMS. Không có phép đo từ tệp cá nhân.
+- 10 đợt được cấp trong một cửa sổ. 43 lượt mới gồm 42 có token và một HTTP 400 đã xác định ở G5 text-7. Toàn sổ 83 lượt có số đo 0,05573475 USD, giữ 0,007072 USD cũ, tổng 0,06280675 USD dưới 0,10 USD. Không xóa dự phòng khi thiếu chứng từ. Không tái sử dụng quyền.
+- Mốc cuối check15.ps1 -Suite focus -Slice evidence -Flags 00 -Cases evidence151.spec qua 532 Python, 9 Vitest, lint, TypeScript, build, Edge 3/3. tools.live15 --dry-run 6/6, --report và --diagnostics đã đối chiếu. Sau đóng, 650/650 Python liên quan qua trong 31,69 giây, thư mục cf4f3054-2f33-45ac-8c0d-9571062b2b33. Chi tiết lệnh trong báo cáo.
+- Giới hạn còn ghi nhận là cách diễn đạt về sai số ở cuối G6, một khoản giữ chỗ và chưa có đánh giá từ người học độc lập. Kết quả áp dụng cho sáu tình huống tổng hợp, không suy ra năng lực sư phạm chung.

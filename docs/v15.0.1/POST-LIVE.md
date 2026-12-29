@@ -1,6 +1,6 @@
 # DAW Learning 15.0.1 trên PC · Sửa sau lượt Gemini ngày 29/12/2026
 
-**Cập nhật sau cùng** · [Gemini thật text-5](GEMINI-TEXT-5.md) đã giảng đúng hai hướng ở G4. G5 vẫn bị từ chối, G6 chưa gửi. Đã thu hồi quyền. [Bản sửa WAV sau text-5](WAV-AFTER-TEXT-5.md) qua kiểm ngoại tuyến và mô phỏng, chưa có kết quả thật. Xem thêm [nghiệm thu text-4](GEMINI-TEXT-4.md). Các mốc bên dưới thuộc những đợt trước.
+**Nghiệm thu sau sửa** · [Kết quả Gemini thật trên PC](GEMINI-LIVE-PC.md) ghi 6/6 ca đạt tích hợp trên `db9878a`. Đã thu hồi quyền. Báo cáo có các lần trượt, chi phí gồm khoản dự phòng cũ và giới hạn diễn đạt ở G6. Các mốc dưới đây thuộc đợt trước. Xem thêm [text-4](GEMINI-TEXT-4.md), [text-5](GEMINI-TEXT-5.md) và [bản sửa WAV](WAV-AFTER-TEXT-5.md).
 
 **Phạm vi nghiệm thu lần này là ngoại tuyến và mô phỏng.** Không gọi Gemini, không kiểm metadata qua mạng và không gửi tệp cá nhân. Không sửa quyền, ngân sách, model hoặc hợp đồng `15.0.1-text-2`. Sổ thật tiếp tục ghi G1–G5 của lượt trước, không có khoản treo. Chi phí API phát sinh trong lần sửa là 0 USD.
 

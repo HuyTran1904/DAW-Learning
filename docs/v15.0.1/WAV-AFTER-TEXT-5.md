@@ -1,5 +1,7 @@
 # DAW Learning 15.0.1 · Sửa WAV sau đợt text-5
 
+**Mốc lịch sử** · Bản sau đã [kiểm G5 và G6 với Gemini thật](GEMINI-LIVE-PC.md). Phần dưới chỉ mô tả việc chuẩn bị trên bản cũ.
+
 [Kết quả thật trên 9516da9](GEMINI-TEXT-5.md) vẫn là G1–G4 đạt tích hợp, G5 bị loại ở phần giải thích, G6 chưa gửi. Máy không lưu phản hồi bị loại. Không có căn cứ xác định câu đó sai chuyên môn hay bộ lọc thiếu từ.
 
 **Bản sửa `c791e6e` mới được kiểm ngoại tuyến.** Chưa có phản hồi Gemini thật theo định dạng mới. Không dùng biên nhận text-5 làm bằng chứng cho bản sửa.
