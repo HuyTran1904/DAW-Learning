@@ -237,12 +237,44 @@ def test_midi_prompt_asks_for_a_bar_not_tone():
     "Có thể nốt đang chọn che mất các nốt khác ở xung quanh.",
     "Có thể vùng chọn che khuất nốt bên cạnh.",
     "Có thể nốt được chọn làm ẩn những nốt khác.",
+    "Có thể vùng sáng làm mờ đi vị trí nốt.",
 ])
 def test_selection_highlight_does_not_imply_occlusion(line:str):
     p=replace(packet(),intent="FL Studio",goal="selection")
     with pytest.raises(ValueError,match="scope"):
         validate(p,dict(valid(p),hypothesis=line))
     assert validate(p,dict(valid(p),hypothesis="Có thể màu nốt khiến bạn nhầm trạng thái chọn với vị trí."))
+
+
+@pytest.mark.parametrize("line",[
+    "Hai tiếng thường cạnh tranh nhau ở vùng tần số thấp.",
+    "Có thể tần số trầm của tiếng trống lấn át bass.",
+    "Có thể dải trầm đang bị chồng lên nhau.",
+])
+def test_no_unmeasured_frequency_diagnosis(line:str):
+    p=replace(packet(),intent="sidechain")
+    assert validate(p,dict(valid(p),hypothesis="Có thể hai tiếng khó tách ra lúc trống vào."))
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(valid(p),hypothesis=line))
+
+
+@pytest.mark.parametrize("a,b",[("gần","xa"),("xa","gần")])
+def test_two_bar_contrast_requires_direction_in_score_order(a:str,b:str):
+    from coach.teacher15 import payload
+    early="1 → 0" if a=="gần" else "0 → 1"
+    late="2 → 0" if b=="gần" else "0 → 2"
+    measured=(f"Mốc chính A 3.0 s · Ô 8, phách 1, nốt 42 · {late} tick, {b} lưới hơn 2 tick. "
+              f"Đối chiếu A 0.5 s · Ô 4, phách 2, nốt 48 · {early} tick, {a} lưới hơn 1 tick.")
+    p=replace(packet(),intent="MIDI",basis="midi",facts=(measured,"MIDI"))
+    desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["explanation"]["description"]
+    assert f"ô trước {a}" in desc and f"ô sau {b}" in desc
+    assert validate(p,dict(valid(p),explanation=f"So với A ở ô đầu B {a} lưới hơn còn ở ô sau B {b} lưới hơn."))
+    for line in ["Hai ô đều lệch một chút so với lưới.",
+                 f"Ở ô đầu B {b} lưới hơn còn ô sau B {a} lưới hơn."]:
+        with pytest.raises(ValueError,match="scope"):
+            validate(p,dict(valid(p),explanation=line))
+    one=replace(p,facts=(measured.replace("Ô 8","Ô 4"),"MIDI"))
+    assert validate(one,valid(one))
 
 
 @pytest.mark.parametrize("line",[

@@ -2237,3 +2237,10 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 - e13cf67 qua 120 Python, 4 Vitest, lint, TypeScript, build, 15/15 Edge và 6/6 mô phỏng. Studio mở 15:58:11 và đóng 15:58:52 UTC+7. Đối soát tại .local-grading/v151/gemini-151-t6-e13cf67aab/verification.json.
 - 4 HTTP 200, G1–G3 qua tích hợp. G4 bị chặn ở follow_up / midi_audio. Không có câu thô để xác định nhánh chi tiết. G5–G6 chưa gửi. Ước tính thêm 0,00221850 USD, ma trận 0,02130950 USD, toàn sổ 0,03241850 USD, treo 0. Không thay đổi quyền hằng ngày.
 - Rà ảnh thấy G1 gợi ý nốt có thể che nhau và G2 mô tả sắc thái khi chưa biết đáp ứng lực đánh. Thêm chặn hai cách nói, hướng dẫn so trạng thái chọn và điểm nhấn. G4 chỉ mời đếm hoặc gõ theo phách ở ô nhịp do người học chọn. Giữ nguyên bộ lọc âm thanh, thêm phân loại phase và tone. Trước sửa 6 ca mới trượt. Sau sửa 401/401 Python qua (d87ec1a0-0e99-46fb-afc6-4d25f71766d7). Chưa nghiệm thu thật text-7.
+
+## 29/12/2026 · text-7 thật và sửa cho text-8
+
+- c82bfea qua 519 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge MIDI và 6/6 mô phỏng. Đợt thật 16:02:00–16:02:44 UTC+7 đã thu hồi. Biên nhận đã lọc ở .local-grading/v151/gemini-151-t7-c82bfea71d/verification.json.
+- G1–G4 qua tích hợp, 4 HTTP 200. G5 HTTP 400, không có token hay model trả về. Dừng trước G6. Đã đo thêm 0,00233025 USD. Toàn sổ đã đo 0,03474875 USD và giữ riêng 0,007072 USD của G5, dự toán 0,04182075 USD. Không xóa dự phòng hoặc coi HTTP 400 là bằng chứng miễn phí. Xác minh riêng mã băm yêu cầu, slot, số tiền và lỗi này trước mỗi lượt tiếp theo. Không tiếp tục nếu có thêm khoản chưa xác định.
+- Rà ảnh thấy G1 nói mờ vị trí, G3 suy đoán dải tần và G4 thiếu hướng từng ô. Đã sửa yêu cầu và kiểm nội dung. Với hai mốc trái chiều ở hai ô, so hướng theo thời gian dù mốc chính nằm sau. Rút gọn ràng buộc sinh WAV, giữ danh sách từ và toàn bộ giới hạn trên PC. Chưa đủ bằng chứng kết luận nguyên nhân HTTP 400.
+- 9 ca mới ban đầu trượt. Lần sau 417 qua, 3 lỗi import trong test mới. Sau sửa 420/420 Python qua tại c48fa049-2015-44b5-a670-73a6eacd491f. Chưa nghiệm thu thật text-8.

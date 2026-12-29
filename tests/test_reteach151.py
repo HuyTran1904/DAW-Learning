@@ -12,7 +12,7 @@ from coach.budget11 import Budget
 from coach.inspection14 import revision
 from tests.test_review140 import http
 from tests.test_scope151 import comparison, wav
-from tests.test_teacher15 import connected
+from tests.test_teacher15 import connected, packet
 from tools.live15 import rehearsal, samples
 
 
@@ -339,3 +339,21 @@ def test_word_protocol_does_not_fall_back_to_unstructured_provider_text(tmp_path
     assert diagnostics(b)["G5"]["rule"]=="array_required"
     assert result["audit"]["field_name"]=="exercise" and result["audit"]["calls"]==1
     assert "Thử nghe" not in json.dumps(result,ensure_ascii=False)
+
+
+@pytest.mark.parametrize("turn",["","easier","reversed"])
+def test_compact_wire_retains_word_lists_and_local_length_limits(turn:str):
+    p=wav(follow=turn)
+    body=teacher15.provider_payload(p)
+    schema=body["generationConfig"]["responseJsonSchema"]["properties"]
+    local=teacher15.payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
+    for field in teacher15.FIELDS:
+        assert schema[field]["items"]==local[field]["items"]
+        assert "maxItems" not in schema[field] and "minItems" not in schema[field]
+        for count in (5,local[field]["maxItems"]+1):
+            with pytest.raises(teacher15.ScopeViolation) as exc:
+                teacher15.level_sentence(p,field,schema[field]["items"]["enum"][:count])
+            assert exc.value.rule=="count"
+    for field in ("evidence_ids","claims","action_ids","revision","interpreted_intent"):
+        assert schema[field]==local[field]
+    assert teacher15.provider_payload(packet())==teacher15.payload(packet())

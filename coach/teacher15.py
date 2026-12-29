@@ -108,7 +108,7 @@ def instruction(p:Packet) -> str:
                "Chỉ cách đảo thứ tự để tự kiểm. Không đoán âm sắc, nhạc cụ hoặc giọng hát.")
     elif p.goal=="selection":
         focus=("Học viên chỉ muốn bỏ chọn các nốt. Phân biệt trạng thái được chọn với việc nốt còn tồn tại. "
-               "Màu đánh dấu thay đổi, vị trí và số nốt vẫn giữ nguyên. Không có dữ liệu nốt bị che hoặc ẩn. "
+               "Chỉ màu đánh dấu thay đổi, vị trí và số nốt vẫn giữ nguyên. "
                "Giả thuyết chỉ nêu sự nhầm lẫn giữa màu đánh dấu và tình trạng còn nốt. "
                "Dùng các từ vùng sáng, màu nốt và vị trí. Cho quan sát trước và sau trên bản sao. Hỏi về vùng chọn. "
                "Chỉ hướng dẫn quan sát, không hướng dẫn nhấp chuột, dùng phím hay sửa nốt. Thao tác đã có ở thẻ.")
@@ -395,9 +395,20 @@ def check_level_role(packet:Packet,field:str,text:str) -> None:
             raise ScopeViolation(field,"level_shape",rule="limit")
 
 
+def bar_contrast(facts:tuple[str,...]) -> tuple[str,str] | None:
+    """Two measured examples on distinct bars, in score order, never salience order."""
+    if not facts or facts[0].count(" · Ô ")!=2:
+        return None
+    rows=re.findall(r" · Ô (\d+), phách [^·]+ · [^·]+? tick, (gần|xa) lưới hơn ",facts[0])
+    if len(rows)!=2 or rows[0][0]==rows[1][0] or rows[0][1]==rows[1][1]:
+        return None
+    first,second=sorted(rows,key=lambda x:int(x[0]))
+    return first[1],second[1]
+
+
 def guidance_scope(p:Packet,field:str,text:str) -> None:
     words=" ".join(fold(text).split())
-    if p.goal=="selection" and re.search(r"\b(?:che (?:mat|khuat|lap)|lam an|an di|bi an)\b",words):
+    if p.goal=="selection" and re.search(r"\b(?:che (?:mat|khuat|lap)|lam (?:an|mo)|an di|bi an)\b",words):
         raise ScopeViolation(field,"selection_visibility")
     if any(s.startswith("force ") for s in p.steps) and re.search(
             r"\b(?:sac thai|(?:doi|co|tao|thay doi) (?:ve )?am sac|am sac (?:se |da )?(?:thay doi|doi))\b",words):
@@ -408,6 +419,12 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
         # All selection gestures come from the verified local guide.
         raise ScopeViolation(field,"selection_gesture")
     if p.intent=="MIDI":
+        if field=="explanation" and p.basis=="midi" and (directions:=bar_contrast(p.facts)):
+            line=text.casefold()
+            actual=re.findall(r"\b(gần|xa)\b",line)
+            if (tuple(actual)!=directions or "lưới" not in line or
+                    len(re.findall(r"\bô\b",line))<2 or re.search(r"\b(?:chưa|không)\b",line)):
+                raise ScopeViolation(field,"midi_contrast")
         # A note's position relative to a beat is not an audio phase measurement.
         # Match whole words so that "phách" and "phải" remain valid.
         if re.search(r"\b(?:pha|phase)\b",text.casefold()):
@@ -433,6 +450,8 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
             r"(?:tao|gay|mang lai) cam giac|nghe co ve|tieng (?:sang|duc|day|mong|am ap))\b",words):
             raise ScopeViolation(field,"midi_audio",rule="tone")
     if p.intent=="sidechain":
+        if re.search(r"\b(?:tan so|dai (?:tram|thap|cao)|canh tranh|pho am)\b",words):
+            raise ScopeViolation(field,"unmeasured_frequency")
         if re.fullmatch(r"(?:chua du (?:du lieu|bang chung)|chua co ban thu) de ket luan "
                         r"(?:co che lap|hai tieng che nhau|tieng nao lan tieng nao)[.!]?",words):
             return
@@ -517,6 +536,16 @@ def payload(p:Packet) -> dict:
         "uncertainty":"Giới hạn của nhận xét. Không đặt câu hỏi.",
     }.items():
         props[k]["description"]=description
+    if p.goal=="selection":
+        props["explanation"]["description"]=(
+            "Nói rõ màu nốt biểu thị trạng thái chọn còn vị trí nốt vẫn giữ nguyên.")
+        props["follow_up"]["description"]="Hỏi vùng sáng còn quanh nốt nào trên lưới không."
+    if p.intent=="sidechain":
+        props["explanation"]["description"]=(
+            "Giải thích mục tiêu cho tiếng trầm nhường chỗ lúc trống vào thay vì nhỏ suốt đoạn. "
+            "Chỉ nói về thời điểm và mức, chưa có bản thu.")
+        props["hypothesis"]["description"]+=" Chỉ nêu khả năng khó phân biệt hai tiếng lúc trống vào."
+        props["self_check"]["description"]+=" So mức của tiếng trầm lúc trống vào và giữa hai lần trống."
     if any(s.startswith("force ") for s in p.steps):
         props["explanation"]["description"]+=" Vì sao nên so điểm nhấn từng kênh khi nhịp không đổi."
         props["hypothesis"]["description"]+=" Nêu khả năng điểm nhấn khó nhận ra khi các kênh cùng phát."
@@ -525,6 +554,11 @@ def payload(p:Packet) -> dict:
     if p.intent=="MIDI" and p.basis=="midi":
         props["explanation"]["description"]+=(
             " Nếu có hai bản, giải thích từng ô theo khoảng cách tới lưới. Chỉ so cùng nốt giữa hai bản.")
+        if directions:=bar_contrast(p.facts):
+            props["explanation"]["description"]=(
+                "Bắt buộc nêu hướng từng ô theo thời gian. So B với A ở hai mốc đo, "
+                f"ô trước {directions[0]} lưới hơn, ô sau {directions[1]} lưới hơn. "
+                "Nêu rõ cả hai ô, không phán xét hay dở.")
         props["follow_up"]["description"]=(
             "Chỉ mời chọn một ô để thực hành. Mở đầu bằng Bạn muốn. "
             "Chọn một hành động đếm nhịp hoặc gõ theo phách. Kết thúc bằng ở ô nhịp nào trước và dấu hỏi. "
@@ -578,6 +612,20 @@ def payload(p:Packet) -> dict:
     # Conservative byte bound for uncached input, including schema and envelopes.
     if len(json.dumps(body,ensure_ascii=False).encode())+2048>q.IN_MAX:
         raise ValueError("size")
+    return body
+
+
+def provider_payload(p:Packet) -> dict:
+    """Avoid expanding six large word enums at every possible array index.
+
+    The PC validates the complete schema, including the original per-field
+    counts, before accepting any sentence. Evidence arrays stay fixed-length.
+    """
+    body=payload(p)
+    if p.basis in ("gain","uncertain"):
+        props=body["generationConfig"]["responseJsonSchema"]["properties"]
+        for field in FIELDS:
+            del props[field]["minItems"],props[field]["maxItems"]
     return body
 
 
@@ -731,7 +779,7 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
             return finish("context")
         prior+=previous
     try:
-        body=payload(p)
+        body=provider_payload(p)
         if not mock and key in json.dumps(body):
             return finish("private")
         if await disconnected():

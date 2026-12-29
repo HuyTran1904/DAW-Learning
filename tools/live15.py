@@ -56,6 +56,8 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
                        self_check="Hãy đối chiếu ô đầu với ô sau trên lưới.",
                        follow_up="Bạn muốn bám lưới hay muốn giữ độ nhún?",
                        uncertainty="Vị trí nốt chưa cho biết bạn nghe được gì.")
+        if directions:=teacher15.bar_contrast(tuple(p["facts"])):
+            example.update(explanation=f"So với A ở ô trước B {directions[0]} lưới hơn còn ô sau B {directions[1]} lưới hơn.")
     if p.get("basis") in ("gain","uncertain"):
         example.update(hypothesis="Có thể mức phát làm lệch lựa chọn.",
                        explanation="Cân mức giúp bạn so hai bản ở cùng một mốc.",
@@ -197,7 +199,7 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
     sent=quota.report(b,"matrix")["cases"]
     categories=("level_vocabulary","level_shape","listener_assumption","uncertain_match","level_direction",
                 "level_mismatch","signal_content","level_topic","selection_gesture","selection_visibility","midi_audio",
-                "unmeasured_masking","simplify_length","drum_target","unrelated_action",
+                "unmeasured_masking","unmeasured_frequency","midi_contrast","simplify_length","drum_target","unrelated_action",
                 "cross_field_drum_target","cross_field_unrelated_action",
                 "length","private","characters","instruction","assumption")
     gates=("scope","claim","repeated","schema","hypothesis","grounding")
