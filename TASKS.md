@@ -2260,3 +2260,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - ce0d3ca qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt 16:13:13–16:14:09 UTC+7 ở .local-grading/v151/gemini-151-t10-ce0d3ca055/verification.json đã thu hồi. G1–G6 đều có HTTP 200, đúng model, đúng sáu trường và giao diện. G5 và G6 cùng căn cứ, khác lời giảng và bài tập. 4.706 token vào, 1.880 token ra, thêm 0,00399650 USD ước tính. Toàn sổ gồm dự phòng 0,04966975 USD.
 - Rà ảnh thấy G5 ghép hai danh từ, trộn hai dạng câu hỏi và liệt kê ý thiếu từ nối. Tách mục đích tự kiểm và giới hạn cho mỗi lượt. Bổ sung đối chứng G4 đảo nhãn ô trước với ô sau, G5 câu đúng và câu cụt. 6 lỗi trước sửa, sau sửa 363/363 Python qua tại c9fc057e-e9d6-4e2c-8abe-0827e83330da. Không dùng lại biên nhận cũ cho bản thay đổi.
+
+## 29/12/2026 · text-11 thật và sửa cho text-12
+
+- 9bc7427 qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:16:53–16:17:14 UTC+7 ở .local-grading/v151/gemini-151-t11-9bc74278e6/verification.json đã thu hồi. G1 qua tích hợp. G2 bị chặn claim / uncertainty / instruction. Dừng trước G3–G6, chưa kiểm thật câu hỏi WAV trên bản này. Thêm 0,00096675 USD, tổng toàn sổ gồm giữ chỗ cũ 0,05063650 USD.
+- Bổ sung chỉ dẫn riêng phần giới hạn về đáp ứng lực của nhạc cụ, giữ nguyên bộ chặn lệnh phần mềm và thay lực. 1 ca trượt trước sửa, sau sửa 260/260 Python qua tại 141d176b-611d-408e-9429-1bcebe7207d1.

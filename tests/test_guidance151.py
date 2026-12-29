@@ -330,6 +330,14 @@ def test_velocity_listening_check_targets_accents_not_thickness():
     desc=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
     assert "điểm nhấn" in desc["self_check"]["description"]
     assert "kick" in instruction(p) and "hi-hat" in instruction(p)
+    assert "chưa biết" in desc["uncertainty"]["description"].lower()
+    assert "nhạc cụ" in desc["uncertainty"]["description"]
+    assert "lực đánh" in desc["uncertainty"]["description"]
+    assert "bắt đầu bằng chưa biết" in instruction(p).lower()
+    assert validate(p,dict(valid(p),uncertainty="Chưa biết nhạc cụ có phản ứng với lực đánh hay không."))
+    for unsafe in ("Chưa biết bạn có tăng lực đánh không.","Chưa biết phải chỉnh plugin hay không."):
+        with pytest.raises(ValueError,match="claim"):
+            validate(p,dict(valid(p),uncertainty=unsafe))
     assert validate(p,dict(valid(p),self_check="Hãy gõ theo điểm nhấn khi nghe cả nhịp."))
     for line in ("Hãy nghe tiếng nào đầy hơn khi phát cùng nhau.",
                  "Hãy so xem tiếng nào nghe dày hơn khi nghe chung."):

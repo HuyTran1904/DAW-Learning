@@ -124,7 +124,8 @@ def instruction(p:Packet) -> str:
                "Chưa biết nhạc cụ đáp ứng ra sao. Tránh mô tả âm sắc hay sắc thái. "
                "Nêu mục đích so từng kênh để nhận biết vị trí điểm nhấn, không khẳng định kết quả. "
                "Nghe từng kênh được nhắc rồi nghe khi cùng phát. Đặt câu hỏi về điểm nhấn để người học tự so. "
-               "Trong uncertainty nhắc rằng chưa biết nhạc cụ có phản ứng với lực đánh. "
+               "Trong uncertainty bắt đầu bằng Chưa biết và chỉ nêu giới hạn về phản ứng của nhạc cụ với lực đánh. "
+               "Dùng các từ nhạc cụ, phản ứng, lực đánh. Không đề xuất hành động, tên công cụ hay thuật ngữ tiếng Anh. "
                "Không hứa hẹn cải thiện cảm xúc, không nói hướng thay đổi hoặc hỏi về công cụ.")
         targets=[s.split()[1] for s in p.steps if s.startswith("force ") and len(s.split())>1]
         if targets and all(t in ("kick","hi-hat","clap","snare") for t in targets):
@@ -569,6 +570,8 @@ def payload(p:Packet) -> dict:
     if any(s.startswith("force ") for s in p.steps):
         props["explanation"]["description"]+=" Vì sao nên so điểm nhấn từng kênh khi nhịp không đổi."
         props["hypothesis"]["description"]+=" Nêu khả năng điểm nhấn khó nhận ra khi các kênh cùng phát."
+        props["uncertainty"]["description"]=(
+            "Mở đầu bằng Chưa biết. Chỉ nói về cách nhạc cụ đáp ứng lực đánh. Không hướng dẫn thao tác.")
         props["self_check"]["description"]+=(
             " So điểm nhấn khi nghe từng kênh rồi nghe chung. Không so độ dày hay độ đầy của tiếng.")
     if p.intent=="MIDI" and p.basis=="midi":
