@@ -1,4 +1,5 @@
 ## 15.0.1 · Ứng viên Windows PC
+- Giữ tiêu điểm trên nút xác nhận khi chuyển nhanh bằng bàn phím. Với cặp WAV cùng dạng sóng hoặc quá yếu, giới hạn từ vựng ngay khi tạo câu và kiểm nghĩa trước khi hiển thị. [Bản sửa sau text-5](docs/v15.0.1/WAV-AFTER-TEXT-5.md) mới được kiểm ngoại tuyến.
 - Bài lực trống tự kiểm điểm nhấn. Mỗi đầu nốt MIDI cho biết A hay B sát lưới hơn, kể cả khi khoảng cách bằng nhau. Coach chặn suy diễn pha từ vị trí nốt.
 - Khi nghe hai bản WAV chỉ khác mức, Coach hiểu thêm các cụm tiếng Việt về so sánh công bằng và chặn kết luận thiếu căn cứ. Lượt giảng lại tập trung vào cùng mốc. Nếu lời giảng bị loại, thẻ ngoại tuyến gợi ý cách tự kiểm theo dữ kiện.
 - Bài bỏ chọn trong Piano roll hướng dẫn giữ Ctrl và nhấp vùng trống. Khi chưa có bản thu, Coach hướng dẫn kiểm tra giả thuyết kick và bass che nhau.
