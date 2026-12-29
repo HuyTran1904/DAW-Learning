@@ -2200,3 +2200,11 @@ Trước sửa 20/34 ca WAV mới trượt (d371c46a-4b5d-4c2e-99a0-07a57114b849
 ## 2026-12-29 · 15.0.1 PC · Rà giao diện và câu ghép
 
 Bản trung gian edac8af7-ccf3-4e5e-8d25-b5c800f08f92 qua 493 Python, 9 Vitest, lint, TypeScript, build và 20/20 Edge. Đã xem ảnh hai ô MIDI và thẻ WAV dự phòng. Thử thêm câu Việt ngoài nhóm đầu, 12/62 ca trượt (f8feebd5-8f66-4df9-ac56-787be0344b05). Sau sửa còn ba câu dài hơn 16 từ bị chặn đúng ở G6. Kiểm riêng chúng được nhận ở G5, bị từ chối đúng mã simplify_length ở G6 và thêm câu ngắn tương đương. 191/191 kiểm thử scope và giảng lại qua (7b1ac210-93da-4a35-a34f-3dd584351054). Đang rà lần cuối trước khi chốt.
+
+## 2026-12-29 · 15.0.1 PC · Chốt sửa 97094f2 và chuẩn bị text-5
+
+Bản 97094f2 qua 514/514 Python, 9/9 Vitest, lint, TypeScript, build và 20/20 Edge không retry, không skip (e0a610c7-5d2a-4de3-a6de-7412d7e0252c). Nhóm hội thoại tách riêng có lần đầu 56/57 khi dựng frontend đồng thời (ac299935-0852-442d-9810-42abbc95b12f). G5 được ghi, G6 chưa gửi. Bản ổn định chạy lại 57/57 (09a6fd2d-2477-49b4-ba5a-dfb1098cd1e9), ca G6 riêng thêm ba lần đều qua (0ef3681a-025c-40d9-ae6f-575f4a8054e4). Đối chứng tạm eca151d9-971d-4904-b1b1-e09bdbde52cd xác nhận thiếu hoặc thay trang vào giữa hai lượt chặn G6 đúng mã context. Lần trượt chưa ghi mã từ chối nên chưa xác định chắc nguyên nhân. Tách bước build và kiểm biên nhận.
+
+Đã nhận quyền riêng cho một đợt 15.0.1-text-5 sau khi kiểm ngoại tuyến đạt. Đổi duy nhất định danh hợp đồng so với 97094f2, giữ gemini-3.1-flash-lite và toàn bộ lịch sử. Tối đa 6 lần G1–G6 trong 24 giờ, chỉ dữ kiện tổng hợp, dừng khi lỗi, không gửi lại, không dùng quyền hằng ngày, thu hồi khi kết thúc. Đã đối chiếu giá Standard. Lịch sử 0,01619275 USD, không khoản treo. Cộng dự phòng 6 lượt thành 0,05862475 USD, dưới 0,10 USD. Chưa kích hoạt tại mốc này.
+
+Trên text-5 trước khi chốt, 243/243 Python về quyền, biên nhận, nội dung và giảng lại qua (06a70a43-6679-4c2e-ad03-83dc91343768).
