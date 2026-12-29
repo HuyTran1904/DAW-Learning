@@ -120,6 +120,28 @@ def test_context_bound_teaching() -> None:
     assert instructions(replace(p,intent="WAV",follow="easier"))!=instructions(replace(p,intent="WAV"))
 
 
+@pytest.mark.parametrize("reason,expected",[
+    ("Response schema has too many states for serving","schema_complexity"),
+    ("Invalid JSON payload received. Unknown name in responseSchema","schema_invalid"),
+    ("invalid request","unknown"),
+])
+def test_http_400_only_retains_category_and_full_hold(tmp_path:Path,reason:str,expected:str):
+    from tools.live15 import diagnostics
+    b=Budget(tmp_path/"error")
+    grant=q.approve(b,"matrix")
+    def reject(req:httpx.Request) -> httpx.Response:
+        return httpx.Response(400,json={"error":{"message":reason+" sensitive-example.wav",
+                                               "status":"INVALID_ARGUMENT"}})
+    result=asyncio.run(t.generate(b,packet(),"7"*32,grant,lambda:True,connected,
+                                  "G1",httpx.MockTransport(reject)))
+    assert result["lesson"] is None and result["audit"]["reason"]=="http_400"
+    assert result["audit"]["http_category"]==expected and result["audit"]["held"]
+    assert diagnostics(b)["G1"]=={"status":"held","http":400,"http_category":expected}
+    assert "sensitive-example" not in json.dumps(result)
+    assert "sensitive-example" not in json.dumps(t.matrix_entry(b,"G1").audit)
+    assert q.report(b,"matrix")["held"]==q.HOLD/q.NANO
+
+
 @pytest.mark.parametrize("line",[
     "So năng lượng giữa hai bản sau khi cân mức.",
     "Tầng âm trầm có thể làm nhịp nghe nặng hơn.",

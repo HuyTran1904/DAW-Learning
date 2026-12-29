@@ -215,6 +215,9 @@ def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
         a=entry.audit
         if entry.row["state"]=="held":
             result[case]={"status":"held"}
+            if a.get("http")==400:
+                code=a.get("http_category")
+                result[case].update(http=400,http_category=code if code in teacher15.HTTP_CATEGORIES else "unknown")
         elif a.get("reason")=="format":
             gate=a.get("gate")
             item={"status":"rejected","gate":gate if gate in gates else "unknown"}

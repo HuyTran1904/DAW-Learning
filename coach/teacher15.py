@@ -351,6 +351,7 @@ def word_limit(packet:Packet,field:str) -> int:
 LEVEL_RULES=frozenset(("count","item","outside_list","repetition","collocation","incomplete",
                        "opening","question","limit","array_required"))
 MIDI_RULES=frozenset(("phase","tone"))
+HTTP_CATEGORIES=("schema_complexity","schema_invalid","unknown")
 
 
 class ScopeViolation(ValueError):
@@ -546,6 +547,10 @@ def payload(p:Packet) -> dict:
             "Chỉ nói về thời điểm và mức, chưa có bản thu.")
         props["hypothesis"]["description"]+=" Chỉ nêu khả năng khó phân biệt hai tiếng lúc trống vào."
         props["self_check"]["description"]+=" So mức của tiếng trầm lúc trống vào và giữa hai lần trống."
+        props["uncertainty"]["description"]=(
+            "Chỉ nêu hai dữ kiện còn thiếu là bản thu và loại bộ nén đang dùng. "
+            "Không nhắc lại giả thuyết hay mô tả âm thanh.")
+        props["follow_up"]["description"]="Hỏi xem bộ nén đang dùng có nhận tín hiệu ngoài không."
     if any(s.startswith("force ") for s in p.steps):
         props["explanation"]["description"]+=" Vì sao nên so điểm nhấn từng kênh khi nhịp không đổi."
         props["hypothesis"]["description"]+=" Nêu khả năng điểm nhấn khó nhận ra khi các kênh cùng phát."
@@ -798,6 +803,8 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         if status!=200:
             if status>0:
                 audit["http"]=status
+            if status==400:
+                audit["http_category"]=next((code for code in HTTP_CATEGORIES if raw==code.encode()),"unknown")
             return finish(f"http_{status}" if status>0 else "cancelled" if status==0 else "format")
         audit["http"]=status
         data=json.loads(raw)

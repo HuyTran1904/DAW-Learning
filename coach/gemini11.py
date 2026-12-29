@@ -108,6 +108,24 @@ def reconcile(data: dict, ledger: Budget, audit: Audit) -> None:
     audit.held = False
 
 
+async def _request_error(result:httpx.Response) -> bytes:
+    """Return only a fixed diagnostic. Error messages may echo private input."""
+    raw=bytearray()
+    try:
+        async for chunk in result.aiter_bytes():
+            if len(raw)+len(chunk)>16384:
+                return b"unknown"
+            raw.extend(chunk)
+        message=json.loads(raw)["error"]["message"]
+    except (httpx.HTTPError,KeyError,ValueError,TypeError,RecursionError):
+        return b"unknown"
+    if isinstance(message,str) and "schema" in message.casefold():
+        if re.search(r"too many states|complexity|too complex|too many constraints",message,re.I):
+            return b"schema_complexity"
+        return b"schema_invalid"
+    return b"unknown"
+
+
 async def receive(body: dict, key: str, transport: httpx.AsyncBaseTransport | None,
                   disconnected: Callable[[], Awaitable[bool]] | None, *, pc15: bool=False) -> tuple[int,bytes]:
     endpoint=URL
@@ -119,6 +137,8 @@ async def receive(body: dict, key: str, transport: httpx.AsyncBaseTransport | No
                                      timeout=httpx.Timeout(22, connect=5)) as client:
             async with client.stream("POST", endpoint+":generateContent", json=body,
                                      headers={"x-goog-api-key": key}) as result:
+                if pc15 and result.status_code==400:
+                    return 400,await _request_error(result)
                 if result.status_code != 200:
                     return result.status_code,b""
                 raw = bytearray()

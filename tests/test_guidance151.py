@@ -21,6 +21,7 @@ def test_selection_has_one_verified_instruction(http,flags,text):
 
 
 def test_conditional_sidechain(http,flags):
+    from coach.teacher15 import payload
     r=ask(http,QUESTIONS["G3"])
     assert "chưa" in r["summary"].lower() and "?" in r["next_action"]
     assert "nếu" in r["explanation"].lower() and "bass riêng" in r["verify"].lower()
@@ -30,6 +31,12 @@ def test_conditional_sidechain(http,flags):
     x=dict(valid(p),action_ids=p.preview()["actions"],hypothesis="Có thể tiếng trống che một phần tiếng trầm.",
            exercise="Thử nghe riêng tiếng trầm rồi nghe cùng tiếng trống.")
     assert validate(p,x)
+    props=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]
+    assert "bản thu" in props["uncertainty"]["description"]
+    assert "bộ nén" in props["uncertainty"]["description"]
+    assert validate(p,dict(x,uncertainty="Chưa có bản thu và chưa biết bộ nén nhận được tín hiệu nào."))
+    with pytest.raises(ValueError,match="scope"):
+        validate(p,dict(x,uncertainty="Chưa có bản thu nhưng tiếng trống che mất bass."))
 
 
 @pytest.mark.parametrize("key",["exercise","self_check","hypothesis","follow_up","uncertainty","explanation"])

@@ -2244,3 +2244,9 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 - G1–G4 qua tích hợp, 4 HTTP 200. G5 HTTP 400, không có token hay model trả về. Dừng trước G6. Đã đo thêm 0,00233025 USD. Toàn sổ đã đo 0,03474875 USD và giữ riêng 0,007072 USD của G5, dự toán 0,04182075 USD. Không xóa dự phòng hoặc coi HTTP 400 là bằng chứng miễn phí. Xác minh riêng mã băm yêu cầu, slot, số tiền và lỗi này trước mỗi lượt tiếp theo. Không tiếp tục nếu có thêm khoản chưa xác định.
 - Rà ảnh thấy G1 nói mờ vị trí, G3 suy đoán dải tần và G4 thiếu hướng từng ô. Đã sửa yêu cầu và kiểm nội dung. Với hai mốc trái chiều ở hai ô, so hướng theo thời gian dù mốc chính nằm sau. Rút gọn ràng buộc sinh WAV, giữ danh sách từ và toàn bộ giới hạn trên PC. Chưa đủ bằng chứng kết luận nguyên nhân HTTP 400.
 - 9 ca mới ban đầu trượt. Lần sau 417 qua, 3 lỗi import trong test mới. Sau sửa 420/420 Python qua tại c48fa049-2015-44b5-a670-73a6eacd491f. Chưa nghiệm thu thật text-8.
+
+## 29/12/2026 · text-8 thật và sửa cho text-9
+
+- ff6f945 qua 525 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge MIDI và 6/6 mô phỏng. Đợt thật 16:06:53–16:07:25 UTC+7 đã thu hồi. Biên nhận tại .local-grading/v151/gemini-151-t8-ff6f945e3e/verification.json.
+- G1–G2 qua tích hợp. G3 HTTP 200 bị chặn tại uncertainty / unmeasured_masking. Không lưu câu bị chặn, chưa xác định khẳng định sai hay phủ định chưa nhận diện. Dừng trước G4–G6. Chi thêm 0,00151675 USD ước tính. Tổng toàn sổ kể cả dự phòng của G5 cũ là 0,04333750 USD.
+- Yêu cầu phần giới hạn chỉ nêu bản thu và loại bộ nén chưa biết. Với HTTP 400 chỉ phân loại theo mã có sẵn, không ghi phản hồi gốc hoặc giải tỏa tiền giữ chỗ. 7 ca mới trượt trước sửa, 300/300 ca Python sau sửa qua tại 2e2c7400-0711-4693-9962-e91997325ffc.
