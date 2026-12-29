@@ -2212,3 +2212,7 @@ Trên text-5 trước khi chốt, 243/243 Python về quyền, biên nhận, n�
 ## 2026-12-29 · 15.0.1 PC · Tiêu điểm khi xác nhận hỏi tiếp
 
 Trước cấp quyền thật, 681abd2 qua 105 Python, 4 Vitest, lint và build nhưng trượt Edge 19/20 (9e19fc68-7e40-4b23-9b60-953e668015df). Ca repeat hết 30 giây chờ lượt gửi thứ hai. Snapshot cho thấy tiêu đề nhận tiêu điểm khi nút xác nhận đã hiện. Lệnh dò đầu đứng sai thư mục, chưa chạy ca nào. Bài kiểm mới tại a508dadf-9f7c-44fc-afcc-0e22c249f439 chứng minh callback trễ lấy lại tiêu điểm của nút. Chuyển tiêu điểm ngay sau khi gắn nội dung lượt mới, trước khung hình đầu tiên. Cả hai ca qua ba lần liên tiếp 6/6, một worker (ff552409-4378-41ec-8337-2210fced6a8f), không đổi timeout. Chưa kích hoạt text-5, chưa gửi yêu cầu thật nào. Cần kiểm lại bản mới trước khi duyệt.
+
+## 2026-12-29 · 15.0.1 PC · Kết quả thật text-5 trên 9516da9
+
+105 Python, 4 Vitest, lint, build và 21/21 Edge qua (87cdb0aa-6466-469e-b674-2d85734f1e5f). 6/6 MOCK PASS, đối chiếu dry-1798532449065131500. Kích hoạt 15:21:32, G1–G4 LIVE PASS. G4 giảng đúng hướng ở cả hai ô. G5 HTTP 200 nhưng FAIL ở scope / explanation / level_vocabulary / unclassified. Giữ hướng dẫn nghe trên máy. Dừng tại đây, không tự gửi lại. G6 NOT RUN. Thu hồi lúc 15:22:22, không còn lượt, treo 0, không đổi quyền hằng ngày. Đợt này 0,00289825 USD ước tính, tổng 0,019091 USD. Báo cáo docs/v15.0.1/GEMINI-TEXT-5.md và .local-grading/v151/gemini-151-t5-e7d197f3-a207-42fb-ad54-4ccf7c560ee9/verification.json. Không dùng lại quyền text-5.
