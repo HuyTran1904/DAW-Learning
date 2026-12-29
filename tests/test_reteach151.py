@@ -11,7 +11,7 @@ from coach import quota15, teacher15
 from coach.budget11 import Budget
 from coach.inspection14 import revision
 from tests.test_review140 import http
-from tests.test_scope151 import wav
+from tests.test_scope151 import comparison, wav
 from tests.test_teacher15 import connected
 from tools.live15 import rehearsal, samples
 
@@ -124,7 +124,7 @@ def test_unreconciled_usage_never_applied(tmp_path:Path,fault:str):
     assert not teacher15.previous_wav(b,simpler,epoch,True)
 
 
-@pytest.mark.parametrize("fault",["usage","id","build","version","scope","held","reason","hashes",
+@pytest.mark.parametrize("fault",["usage","id","build","version","scope","held","reason","hashes","wire",
                                   "invalid_json","cost","tokens","state","digest"])
 def test_inconsistent_receipt_blocks_next_turn(tmp_path:Path,fault:str):
     import sqlite3
@@ -238,7 +238,8 @@ def test_natural_comparison_then_shorter_example_across_sessions(tmp_path:Path,h
         body=rehearsal(req).json()
         part=body["candidates"][0]["content"]["parts"][0]
         lesson=json.loads(part["text"])
-        lesson.update(first if len(requests)==1 else second)
+        lines=first if len(requests)==1 else second
+        lesson.update({k:v.lower().rstrip(".?").split() for k,v in lines.items()})
         part["text"]=json.dumps(lesson)
         return httpx.Response(200,json=body)
     audits=[]
@@ -246,7 +247,92 @@ def test_natural_comparison_then_shorter_example_across_sessions(tmp_path:Path,h
         result=asyncio.run(teacher15.generate(b,turn,case[1]*32,epoch,lambda:True,connected,
                                               case,httpx.MockTransport(simulate)))
         assert result["lesson"]==reply and result["audit"]["applied"]==list(teacher15.FIELDS)
+        assert result["audit"]["wire"]=="level_words_v1"
         audits.append(result["audit"])
     assert len(requests)==2 and not any(s in requests[1] for s in first.values())
     assert audits[0]["context_hash"]==audits[1]["context_hash"]
     assert set(audits[0]["line_hashes"]).isdisjoint(audits[1]["line_hashes"])
+
+
+@pytest.mark.parametrize("basis",["gain","uncertain"])
+@pytest.mark.parametrize("turn",["","easier","reversed"])
+def test_level_generation_constrains_words_not_sentences(basis:str,turn:str):
+    p=wav(basis,turn)
+    body=teacher15.payload(p)
+    assert "kết thúc bằng dấu hỏi" not in body["systemInstruction"]["parts"][0]["text"]
+    props=body["generationConfig"]["responseJsonSchema"]["properties"]
+    response=rehearsal(httpx.Request("POST","https://example.invalid",json=body)).json()
+    output=json.loads(response["candidates"][0]["content"]["parts"][0]["text"])
+    lesson=teacher15.validate(p,output)
+    for field in teacher15.FIELDS:
+        schema=props[field]
+        assert "kết thúc bằng dấu hỏi" not in schema["description"]
+        assert schema["type"]=="array" and "enum" not in schema
+        choices=schema["items"]["enum"]
+        assert len(set(choices))==len(choices)>=20 and all(len(w.split())==1 for w in choices)
+        assert not {"piano","giọng","guitar","bè","trống","đàn","pha","plugin"}.intersection(choices)
+        if basis=="uncertain":
+            assert not {"trùng","giống"}.intersection(choices)
+        assert isinstance(output[field],list) and set(output[field])<=set(choices)
+        assert schema["minItems"]<=len(output[field])<=schema["maxItems"]<=20
+        assert getattr(lesson,field).lower().rstrip(".?").split()==output[field]
+    assert len(json.dumps(body,ensure_ascii=False).encode())+2048<=quota15.IN_MAX
+
+
+def test_word_only_protocol_still_checks_meaning_and_handles_malformed_input():
+    p=wav()
+    body=teacher15.payload(p)
+    props=body["generationConfig"]["responseJsonSchema"]["properties"]
+    result=rehearsal(httpx.Request("POST","https://example.invalid",json=body)).json()
+    data=json.loads(result["candidates"][0]["content"]["parts"][0]["text"])
+    for sentence in ("Cân mức giúp bạn so sánh hai bản ở cùng mốc.",
+                     "Nghe hai bản cùng mức giúp bạn so lại cùng đoạn."):
+        words=sentence.lower().rstrip(".").split()
+        assert teacher15.validate(p,dict(data,explanation=words)).explanation==sentence
+    unsupported="bạn đã nghe thấy hai bản khác nhau".split()
+    assert set(unsupported)<=set(props["explanation"]["items"]["enum"])
+    with pytest.raises(teacher15.ScopeViolation) as fault:
+        teacher15.validate(p,dict(data,explanation=unsupported))
+    assert fault.value.category=="listener_assumption"
+    for invalid in [[],[None],["nghe"]*21,["nghe"]*9,["tự ý thêm nội dung"]*8,
+                    ["nghe","từng","bản",True,"ở","cùng","mốc","này"]]:
+        with pytest.raises(ValueError):
+            teacher15.validate(p,dict(data,explanation=invalid))
+    for other in (replace(p,basis="pair"),replace(p,basis="single"),replace(p,intent="MIDI",basis="midi")):
+        schema=teacher15.payload(other)["generationConfig"]["responseJsonSchema"]["properties"]
+        assert all(schema[f]["type"]=="string" for f in teacher15.FIELDS)
+        with pytest.raises(ValueError):
+            teacher15.validate(other,data)
+
+
+@pytest.mark.parametrize("field,words",[
+    ("explanation","nghe mức này hai bản đoạn để và"),
+    ("follow_up","bạn nghe hai bản ở cùng mốc"),
+    ("exercise","một đoạn ở mốc này với hai bản"),
+    ("self_check","thứ tự nghe hai bản ở cùng mốc"),
+    ("uncertainty","hai bản ở cùng mốc với mức phát"),
+])
+def test_no_list_of_valid_words_in_place_of_a_teaching_point(field:str,words:str):
+    p=wav()
+    assert set(words.split())<=set(teacher15.level_words(p,field))
+    with pytest.raises(teacher15.ScopeViolation) as err:
+        teacher15.validate(p,dict(comparison(p),**{field:words.split()}))
+    assert (err.value.field,err.value.category)==(field,"level_shape")
+
+
+def test_word_protocol_does_not_fall_back_to_unstructured_provider_text(tmp_path:Path):
+    b=Budget(tmp_path/"no_downgrade")
+    epoch=quota15.approve(b,"matrix")
+    def send(req:httpx.Request) -> httpx.Response:
+        payload=rehearsal(req).json()
+        part=payload["candidates"][0]["content"]["parts"][0]
+        document=json.loads(part["text"])
+        document["exercise"]="Thử nghe hai bản cùng mốc sau khi cân mức."
+        part["text"]=json.dumps(document)
+        return httpx.Response(200,json=payload)
+    result=asyncio.run(teacher15.generate(b,wav(),"5"*32,epoch,lambda:True,connected,
+                                         "G5",httpx.MockTransport(send)))
+    assert result["lesson"] is None and not result["audit"]["applied"]
+    assert result["audit"]["category"]=="level_shape"
+    assert result["audit"]["field_name"]=="exercise" and result["audit"]["calls"]==1
+    assert "Thử nghe" not in json.dumps(result,ensure_ascii=False)

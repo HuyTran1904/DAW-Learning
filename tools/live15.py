@@ -75,6 +75,9 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
     if p["follow"]=="reversed":
         example.update(explanation="Che tên bản nghe giúp bạn tập trung vào cùng một chỗ.",
                        exercise="Thử nghe một đoạn ngắn khi chưa nhìn tên bản.")
+        if p.get("basis") in ("gain","uncertain"):
+            example.update(self_check="Hãy so từng bản ở cùng mốc khi che nhãn.",
+                           follow_up="Bạn muốn lặp lại đoạn nào ở cùng mức?")
     if p["follow"]=="easier":
         example.update(exercise="Thử đếm thầm khi nghe cùng một đoạn ngắn.")
         if p.get("goal")=="selection":
@@ -89,6 +92,9 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
                            uncertainty="Nghe giống nhau cũng là một kết quả hợp lệ.")
             if p.get("basis")=="uncertain":
                 example.update(uncertainty="Mức quá thấp nên chưa đủ dữ liệu để so.")
+    if p.get("basis") in ("gain","uncertain"):
+        for field in teacher15.FIELDS:
+            example[field]=example[field].lower().rstrip(".?").split()
     return httpx.Response(200,json=dict(modelVersion=quota.MODEL,
         candidates=[dict(finishReason="STOP",content=dict(parts=[dict(text=json.dumps(example))]))],
         usageMetadata=dict(promptTokenCount=140,candidatesTokenCount=110,thoughtsTokenCount=10,totalTokenCount=260)))
@@ -189,7 +195,7 @@ def prior(b:Budget,case:str,live:bool) -> bool:
 def diagnostics(b:Budget) -> dict[str,dict[str,str]]:
     """Describe stored decisions only. Never infer the missing text of a rejection."""
     sent=quota.report(b,"matrix")["cases"]
-    categories=("level_vocabulary","listener_assumption","uncertain_match","level_direction",
+    categories=("level_vocabulary","level_shape","listener_assumption","uncertain_match","level_direction",
                 "level_mismatch","signal_content","level_topic","selection_gesture","midi_audio",
                 "unmeasured_masking","simplify_length","drum_target","unrelated_action",
                 "cross_field_drum_target","cross_field_unrelated_action",
