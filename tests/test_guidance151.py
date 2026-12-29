@@ -301,6 +301,21 @@ def test_two_bar_contrast_requires_direction_in_score_order(a:str,b:str):
             validate(p,dict(valid(p),explanation=line))
     one=replace(p,facts=(measured.replace("Ô 8","Ô 4"),"MIDI"))
     assert validate(one,valid(one))
+    parts=dict(reference="So với A",subject="đầu nốt",version="ở bản B",early=a,
+               anchor="lưới hơn",first="ở ô trước",link="nhưng",late=b,
+               second_anchor="lưới hơn",second="ở ô sau")
+    prop=payload(p)["generationConfig"]["responseJsonSchema"]["properties"]["explanation"]
+    assert prop["type"]=="object" and set(parts)==set(prop["required"])
+    for key in ("early","late"):
+        assert set(prop["properties"][key]["enum"])=={"gần","xa"}
+    lesson=validate(p,dict(valid(p),explanation=parts))
+    assert lesson.explanation==f"So với A, đầu nốt ở bản B {a} lưới hơn ở ô trước nhưng {b} lưới hơn ở ô sau."
+    for bad in (dict(parts,early=b),dict(parts,late=a),dict(parts,subject="nốt sáng hơn"),
+                dict(parts,first="ở ô sau"),dict(parts,extra="x"),dict(parts,reference=None)):
+        with pytest.raises(ValueError,match="scope"):
+            validate(p,dict(valid(p),explanation=bad))
+    with pytest.raises(ValueError):
+        validate(one,dict(valid(one),explanation=parts))
 
 
 @pytest.mark.parametrize("line",[

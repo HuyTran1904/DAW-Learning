@@ -57,7 +57,9 @@ def rehearsal(req:httpx.Request) -> httpx.Response:
                        follow_up="Bạn muốn bám lưới hay muốn giữ độ nhún?",
                        uncertainty="Vị trí nốt chưa cho biết bạn nghe được gì.")
         if directions:=teacher15.bar_contrast(tuple(p["facts"])):
-            example.update(explanation=f"So với A ở ô trước B {directions[0]} lưới hơn còn ô sau B {directions[1]} lưới hơn.")
+            example.update(explanation=dict(reference="So với A",subject="đầu nốt",version="ở bản B",
+                early=directions[0],anchor="lưới hơn",first="ở ô trước",link="nhưng",
+                late=directions[1],second_anchor="lưới hơn",second="ở ô sau"))
     if p.get("basis") in ("gain","uncertain"):
         example.update(hypothesis="Có thể mức phát làm lệch lựa chọn.",
                        explanation="Cân mức giúp bạn so hai bản ở cùng một mốc.",

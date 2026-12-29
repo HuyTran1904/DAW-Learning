@@ -2270,3 +2270,8 @@ Hai lần thử thật dừng ở từ vựng phần giải thích. Chưa xác �
 
 - 91aa84f qua 529 Python, 9 Vitest, lint, TypeScript, build, 3/3 Edge và 6/6 mô phỏng. Đợt thật 16:19:25–16:20:21 UTC+7 ở .local-grading/v151/gemini-151-t12-91aa84f7ac/verification.json đã thu hồi. 6/6 LIVE PASS. G5 hỏi chọn bản nào trước, G6 hỏi lặp từ mốc nào, giữ cùng bằng chứng. Thêm 0,00406750 USD, tổng toàn sổ gồm dự phòng 0,05470400 USD.
 - Rà ảnh phát hiện G1 nhắc căn cứ hình ảnh khi chỉ có văn bản, G4 có hai hướng đúng nhưng so với vạch nhịp dễ gây nhầm. Thêm kiểm căn cứ và đối tượng so sánh. 5 ca mới trượt trước sửa, sau sửa 421/421 Python qua tại e3db10ff-5fbc-415f-9f40-9d5c13c8ce3a.
+
+## 29/12/2026 · text-13 thật và đối chiếu hai hướng độc lập
+
+- 1f2942d, đủ lint, TypeScript, build, Edge 3/3 và 6/6 mô phỏng. Đợt 16:22:50–16:23:29 UTC+7 ở .local-grading/v151/gemini-151-t13-1f2942d4c8/verification.json đã thu hồi. G1–G3 qua, G4 bị chặn explanation / midi_contrast. Dừng trước G5–G6. Thêm 0,00237975 USD, tổng toàn sổ gồm dự phòng 0,05708375 USD.
+- Tách đối tượng so và hai hướng theo thứ tự thời gian khi có hai mốc ở hai ô trái chiều. Gemini chọn cả hai hướng, chủ ngữ, đối tượng và các cụm từ. Không tráo hoặc điền thay khi sai. Giữ giao diện và sáu trường văn bản. Thử đảo hướng trước sửa 2 ca mới trượt, sau sửa 421/421 Python qua tại 517edc1a-5700-4836-8e4a-403be5efa7ae. Duyệt tích Descartes của từ vựng trên phiếu hai ô. Cả 3.888 tổ hợp đúng hướng qua, 11.664 tổ hợp sai hướng bị chặn. Không tính các tổ hợp là mẫu học hay phản hồi thật.

@@ -106,9 +106,10 @@ def instruction(p:Packet) -> str:
                "Với mục tiêu sát lưới, phân biệt tiến gần và lùi xa. Với độ nhún, để người học tự so.")
         focus+=" Trong follow_up chỉ hỏi bạn muốn gõ theo phách ở ô nhịp nào trước."
         if p.basis=="midi" and (directions:=bar_contrast(p.facts)):
-            focus+=(" Riêng explanation mở đầu bằng So với A. Chủ ngữ là đầu nốt ở bản B. "
+            focus+=(" Riêng explanation viết bằng các cụm từ theo thứ tự đọc, mở đầu bằng So với A. Chủ ngữ là đầu nốt ở bản B. "
                     "So vị trí cùng nốt giữa hai bản, không so với vạch nhịp hay giữa hai ô. "
                     f"Hướng theo thời gian bắt buộc gồm ô trước {directions[0]} lưới hơn, ô sau {directions[1]} lưới hơn. "
+                    "early là hướng của ô trước và late là hướng của ô sau, không phải thời điểm sớm hay muộn. "
                     "Dùng hai vế trong một câu. Không nhận định tốt xấu.")
     elif p.intent=="WAV":
         focus=("Hướng dẫn nghe cùng vị trí ở hai bản khi đã cân mức. "
@@ -424,6 +425,30 @@ def bar_contrast(facts:tuple[str,...]) -> tuple[str,str] | None:
     return first[1],second[1]
 
 
+# A position is compared to its own counterpart. The model supplies all
+# words, including both independently generated directions. Never swap them.
+_CONTRAST_PARTS={
+    "reference":("So với A","So với bản A","Khi so với A"),
+    "subject":("đầu nốt","vị trí đầu nốt","điểm bắt đầu nốt"),
+    "version":("ở B","ở bản B","trong bản B","của bản B"),
+    "early":("gần","xa"),
+    "anchor":("lưới hơn","mốc lưới hơn"),
+    "first":("ở ô trước","tại ô trước","trong ô trước"),
+    "link":("nhưng","và","nhưng lại"),
+    "late":("gần","xa"),
+    "second_anchor":("lưới hơn","mốc lưới hơn"),
+    "second":("ở ô sau","tại ô sau","trong ô sau"),
+}
+
+
+def contrast_sentence(parts:dict,directions:tuple[str,str]) -> str:
+    if (parts.keys()!=_CONTRAST_PARTS.keys()
+            or any(parts[k] not in choices for k,choices in _CONTRAST_PARTS.items())
+            or (parts["early"],parts["late"])!=directions):
+        raise ScopeViolation("explanation","midi_contrast")
+    return parts["reference"]+", "+" ".join(parts[k] for k in _CONTRAST_PARTS if k!="reference")+"."
+
+
 def guidance_scope(p:Packet,field:str,text:str) -> None:
     words=" ".join(fold(text).split())
     if p.goal=="selection" and re.search(
@@ -494,6 +519,9 @@ def guidance_scope(p:Packet,field:str,text:str) -> None:
 
 def validate(packet:Packet, data:dict) -> Lesson:
     structured=set()
+    if (packet.intent=="MIDI" and packet.basis=="midi" and isinstance(data,dict)
+            and isinstance(data.get("explanation"),dict) and (directions:=bar_contrast(packet.facts))):
+        data=dict(data,explanation=contrast_sentence(data["explanation"],directions))
     if packet.basis in ("gain","uncertain") and isinstance(data,dict):
         structured={k for k in FIELDS if isinstance(data.get(k),list)}
         data={k:level_sentence(packet,k,v) if k in structured else v for k,v in data.items()}
@@ -587,6 +615,9 @@ def payload(p:Packet) -> dict:
         props["explanation"]["description"]+=(
             " Nếu có hai bản, giải thích từng ô theo khoảng cách tới lưới. Chỉ so cùng nốt giữa hai bản.")
         if directions:=bar_contrast(p.facts):
+            props["explanation"].update(type="object",additionalProperties=False,
+                properties={key:{"type":"string","enum":list(values)} for key,values in _CONTRAST_PARTS.items()},
+                required=list(_CONTRAST_PARTS))
             props["explanation"]["description"]=(
                 "Bắt buộc nêu hướng từng ô theo thời gian. So B với A ở hai mốc đo, "
                 f"ô trước {directions[0]} lưới hơn, ô sau {directions[1]} lưới hơn. "
@@ -869,6 +900,9 @@ async def generate(b:Budget,p:Packet,uid:str,epoch:str,current:Callable[[],bool]
         try:
             document=json.loads(part["text"])
             lesson=validate(p,document)
+            if (p.intent=="MIDI" and p.basis=="midi" and bar_contrast(p.facts)
+                    and not isinstance(document["explanation"],dict)):
+                raise ScopeViolation("explanation","midi_contrast")
             if line_hash(lesson.exercise) in prior or line_hash(lesson.explanation) in prior:
                 raise ValueError("repeated")
             if p.basis in ("gain","uncertain"):
