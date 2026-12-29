@@ -2178,3 +2178,8 @@ Trước sửa 6/12 kiểm thử đối chứng trượt (09f57e61-41e0-4e94-a1f
 ## 2026-12-29 · 15.0.1 PC · Kiểm lại bản sửa G4 · 4d17006
 
 Qua 413/413 Python, 8/8 Vitest, lint, TypeScript, build, 5/5 Edge headless trong 7936fffd-b5b6-4146-99a5-eea0cc8456c3. Đối chiếu đủ 6 biên nhận MOCK PASS trong dry-1798519877323066100, G6 giữ bằng chứng, giải thích và bài tập khác G5. Chỉ chạy ngoại tuyến trên bản sau sửa. Đợt thật text-3 đã thu hồi sau G4. Không chạy lại hoặc sử dụng quyền hằng ngày. Bản sửa chưa có kết quả thật, hai phiếu độc lập còn trống.
+
+
+## 2026-12-29 · 15.0.1 PC · Chuẩn bị 15.0.1-text-4
+
+Chủ máy cho phép riêng G1–G6 trên bản sửa 4d17006, gồm kiểm lại G4. Tối đa 6 lượt trong 24 giờ, tổng chi gồm lịch sử dưới 0,10 USD, chỉ dữ kiện thử tổng hợp, không dùng quyền hằng ngày. Đối chiếu giá Standard với Google. Lịch sử 0,01327025 USD, không khoản treo. Trần dự phòng sáu lượt cộng lịch sử 0,05570225 USD. Chỉ đổi mã hợp đồng từ text-3 sang text-4. 293/293 Python qua (2798f9cf-fa1d-4f2d-8035-ec25de36361c). Chưa bật quyền thật tại mốc này.
