@@ -1,0 +1,750 @@
+/* ==========================================================================
+   PRO-AUDIO STUDIO APP SHELL (100vh Locked DAW Grid)
+   Left Icon Rail (68px) + Top Transport/Session Bar (52px) + Stage + Strip (30px)
+   ========================================================================== */
+
+html,
+body {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-ui) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Root 2-Column DAW Frame: 68px Icon Rail + Flexible Main Studio Column */
+#root:has(aside.studioRail) {
+  display: grid !important;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr) !important;
+  min-height: 100vh !important;
+  max-width: 100vw !important;
+  background: var(--bg-canvas) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. LEFT ICON RAIL (68px)
+   -------------------------------------------------------------------------- */
+aside.sidebar.studioRail {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  width: var(--rail-w) !important;
+  min-width: var(--rail-w) !important;
+  max-width: var(--rail-w) !important;
+  padding: 10px 6px 10px !important;
+  background: linear-gradient(180deg, #0d111a 0%, var(--bg-rail) 100%) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+  z-index: 40 !important;
+  overflow: visible !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Brand Emblem inside 68px Rail */
+aside.studioRail .studioRailBrand {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgba(6, 182, 212, 0.16), rgba(168, 85, 247, 0.14)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  flex-shrink: 0 !important;
+}
+
+aside.studioRail .studioRailBrand svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+aside.studioRail .studioRailBrand span {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+}
+
+/* Primary 5-Item Navigation Rail */
+aside.studioRail nav.studioRailNav {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+aside.studioRail nav.studioRailNav a {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 54px !important;
+  height: 50px !important;
+  padding: 4px 2px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  transition:
+    background var(--motion-tactile),
+    color var(--motion-tactile),
+    border-color var(--motion-tactile),
+    box-shadow var(--motion-tactile) !important;
+}
+
+aside.studioRail nav.studioRailNav a::after {
+  display: none !important;
+}
+
+aside.studioRail nav.studioRailNav a svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.9 !important;
+  flex-shrink: 0 !important;
+}
+
+aside.studioRail nav.studioRailNav a:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Domain-Coded Active Glow on Rail Items */
+aside.studioRail nav.studioRailNav a.active {
+  background: rgba(6, 182, 212, 0.14) !important;
+  color: #e0f7ff !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+aside.studioRail nav.studioRailNav a.active::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -6px !important;
+  top: 10px !important;
+  bottom: 10px !important;
+  width: 3px !important;
+  border-radius: 0 3px 3px 0 !important;
+  background: var(--accent-harmony-bright) !important;
+  box-shadow: 0 0 10px var(--accent-harmony) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="rhythm"].active {
+  background: var(--accent-rhythm-soft) !important;
+  color: #fef3c7 !important;
+  border-color: var(--accent-rhythm-border) !important;
+  box-shadow: var(--accent-rhythm-glow) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="rhythm"].active::before {
+  background: var(--accent-rhythm-bright) !important;
+  box-shadow: 0 0 10px var(--accent-rhythm) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="mix"].active {
+  background: var(--accent-mix-soft) !important;
+  color: #f5d0fe !important;
+  border-color: var(--accent-mix-border) !important;
+  box-shadow: var(--accent-mix-glow) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="mix"].active::before {
+  background: var(--accent-mix-bright) !important;
+  box-shadow: 0 0 10px var(--accent-mix) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="vault"].active {
+  background: var(--signal-safe-soft) !important;
+  color: #d1fae5 !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.22) !important;
+}
+
+aside.studioRail nav.studioRailNav a[data-domain="vault"].active::before {
+  background: var(--signal-safe-bright) !important;
+  box-shadow: 0 0 10px var(--signal-safe) !important;
+}
+
+/* Compact Tool Dock (.practiceExtras — preserved visible for E2E & quick access) */
+aside.studioRail .practiceExtras {
+  margin-top: 4px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  flex: 1 !important;
+}
+
+aside.studioRail .practiceExtras .railToolLabel {
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 2px !important;
+}
+
+aside.studioRail .practiceExtras > a:not(.timeToday) {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  transition:
+    background var(--motion-tactile),
+    color var(--motion-tactile),
+    border-color var(--motion-tactile) !important;
+}
+
+aside.studioRail .practiceExtras > a:not(.timeToday) svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+aside.studioRail .practiceExtras > a:not(.timeToday) .railTooltipText {
+  position: absolute !important;
+  left: 52px !important;
+  top: 50% !important;
+  transform: translateY(-50%) translateX(-4px) !important;
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  background: #1d2536 !important;
+  border: 1px solid var(--border-active) !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  transition: opacity 120ms ease-out, transform 120ms ease-out !important;
+  z-index: 60 !important;
+}
+
+aside.studioRail .practiceExtras > a:not(.timeToday):hover,
+aside.studioRail .practiceExtras > a:not(.timeToday):focus-visible {
+  background: var(--bg-elevated) !important;
+  color: var(--accent-harmony-bright) !important;
+  border-color: var(--border-medium) !important;
+}
+
+aside.studioRail .practiceExtras > a:not(.timeToday):hover .railTooltipText,
+aside.studioRail .practiceExtras > a:not(.timeToday):focus-visible .railTooltipText {
+  opacity: 1 !important;
+  transform: translateY(-50%) translateX(0) !important;
+}
+
+/* Bottom Daily Timer Pill inside 68px Rail */
+aside.studioRail a.timeToday {
+  margin-top: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  width: 54px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  max-height: 50px !important;
+  flex: 0 0 auto !important;
+  padding: 5px 4px !important;
+  border-radius: 10px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+aside.studioRail a.timeToday:hover {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  background: var(--bg-elevated) !important;
+}
+
+aside.studioRail a.timeToday svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--signal-safe-bright) !important;
+}
+
+aside.studioRail a.timeToday strong {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.1 !important;
+}
+
+aside.studioRail a.timeToday small {
+  font-size: 8.5px !important;
+  color: var(--text-muted) !important;
+  line-height: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN STAGE WRAPPER & TOP STUDIO TRANSPORT BAR (52px)
+   -------------------------------------------------------------------------- */
+#root:has(aside.studioRail) > main.studioMain {
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 18px calc(var(--strip-h) + 12px) !important;
+  background:
+    radial-gradient(900px 340px at 18% 0%, rgba(6, 182, 212, 0.065), transparent 65%),
+    radial-gradient(760px 320px at 86% 0%, rgba(168, 85, 247, 0.065), transparent 65%),
+    var(--bg-canvas) !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Lock 100vh strictly on Practice Lab & Mix Studio routes */
+#root:has(aside.studioRail) > main.studioMain.lockedStage {
+  box-sizing: border-box !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-bottom: calc(var(--strip-h) + 8px) !important;
+}
+
+main.studioMain > header.studioTopBar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  height: var(--topbar-h) !important;
+  min-height: var(--topbar-h) !important;
+  margin: 0 -18px 10px !important;
+  padding: 0 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: rgba(11, 14, 20, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+}
+
+header.studioTopBar .chapter {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+header.studioTopBar .module {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+header.studioTopBar .module > svg {
+  width: 28px !important;
+  height: 28px !important;
+  padding: 5px !important;
+  border-radius: 8px !important;
+  background: rgba(6, 182, 212, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+  color: var(--accent-harmony-bright) !important;
+  flex-shrink: 0 !important;
+}
+
+header.studioTopBar .module > span {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.2 !important;
+}
+
+header.studioTopBar .module small {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+header.studioTopBar progress {
+  width: 84px !important;
+  height: 5px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  appearance: none !important;
+  background: var(--bg-control) !important;
+  border: none !important;
+}
+
+header.studioTopBar progress::-webkit-progress-bar {
+  background: var(--bg-control) !important;
+  border-radius: 999px !important;
+}
+
+header.studioTopBar progress::-webkit-progress-value {
+  background: var(--grad-harmony) !important;
+  border-radius: 999px !important;
+}
+
+/* Telemetry Pill (BPM · Key · DSP State) */
+header.studioTopBar .studioTelemetryBar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+  white-space: nowrap !important;
+}
+
+header.studioTopBar .studioTelemetryBar .teleDot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--signal-safe) !important;
+  box-shadow: 0 0 8px var(--signal-safe) !important;
+}
+
+header.studioTopBar .studioTelemetryBar strong {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+header.studioTopBar .studioTelemetryBar .teleSep {
+  color: var(--text-muted) !important;
+}
+
+/* Live Audio Active Pill */
+header.studioTopBar .liveAudioPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.45) !important;
+  color: #a7f3d0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.22) !important;
+}
+
+/* Command Palette Trigger inside Top Bar */
+header.studioTopBar .paletteTrigger {
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  gap: 7px !important;
+  transition: border-color var(--motion-tactile), color var(--motion-tactile) !important;
+}
+
+header.studioTopBar .paletteTrigger:hover {
+  border-color: var(--accent-harmony-border) !important;
+  color: var(--text-primary) !important;
+}
+
+header.studioTopBar .paletteTrigger kbd {
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Streak & XP Readouts */
+header.studioTopBar .scoreline {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+header.studioTopBar .scoreline > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+header.studioTopBar .scoreline > span:first-child {
+  background: var(--accent-rhythm-soft) !important;
+  border: 1px solid var(--accent-rhythm-border) !important;
+  color: #fde68a !important;
+}
+
+header.studioTopBar .scoreline > span:first-child svg {
+  width: 13px !important;
+  height: 13px !important;
+  color: var(--accent-rhythm-bright) !important;
+}
+
+header.studioTopBar .scoreline > span:last-child {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(168, 85, 247, 0.22)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.42) !important;
+  color: #e0f2fe !important;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.14) !important;
+}
+
+header.studioTopBar .scoreline > span:last-child svg {
+  width: 13px !important;
+  height: 13px !important;
+  color: var(--accent-harmony-bright) !important;
+}
+
+/* Primary Quick Action CTA in Top Bar */
+header.studioTopBar a.topQuickAction {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  background: var(--grad-harmony) !important;
+  color: #06131a !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 12px rgba(6, 182, 212, 0.28) !important;
+  transition: filter var(--motion-tactile), transform var(--motion-tactile) !important;
+}
+
+header.studioTopBar a.topQuickAction:hover {
+  filter: brightness(1.08) !important;
+}
+
+header.studioTopBar a.topQuickAction svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+/* Profile Link */
+header.studioTopBar a.topProfileBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+header.studioTopBar a.topProfileBtn:hover {
+  border-color: var(--border-active) !important;
+  color: var(--text-primary) !important;
+}
+
+header.studioTopBar a.topProfileBtn svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOTTOM UTILITY & KEYBOARD SHORTCUT STRIP (30px)
+   -------------------------------------------------------------------------- */
+footer.studioShortcutStrip {
+  position: fixed !important;
+  left: var(--rail-w) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: var(--strip-h) !important;
+  padding: 0 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  background: rgba(9, 12, 17, 0.96) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  z-index: 35 !important;
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+}
+
+footer.studioShortcutStrip .shortcutGroup {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  overflow: hidden !important;
+}
+
+footer.studioShortcutStrip .shortcutItem {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+
+footer.studioShortcutStrip kbd {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 20px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  border-radius: 4px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+footer.studioShortcutStrip .localDspPill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: var(--signal-safe-bright) !important;
+  white-space: nowrap !important;
+}
+
+footer.studioShortcutStrip .localDspPill::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--signal-safe) !important;
+  box-shadow: 0 0 8px var(--signal-safe) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE COMPACT / MOBILE BREAKPOINTS (Preserve <= scrollWidth!)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  header.studioTopBar .studioTelemetryBar,
+  header.studioTopBar a.topQuickAction {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #root:has(aside.studioRail) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  aside.sidebar.studioRail {
+    position: sticky !important;
+    top: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 6px 10px !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+
+  aside.studioRail .studioRailBrand {
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+  }
+
+  aside.studioRail nav.studioRailNav {
+    flex-direction: row !important;
+    width: auto !important;
+    flex: 1 !important;
+    justify-content: center !important;
+    gap: 2px !important;
+  }
+
+  aside.studioRail nav.studioRailNav a {
+    width: auto !important;
+    height: 36px !important;
+    padding: 4px 8px !important;
+    flex-direction: row !important;
+    font-size: 11px !important;
+  }
+
+  aside.studioRail nav.studioRailNav a.active::before {
+    display: none !important;
+  }
+
+  aside.studioRail .practiceExtras {
+    display: none !important;
+  }
+
+  #root:has(aside.studioRail) > main.studioMain,
+  #root:has(aside.studioRail) > main.studioMain.lockedStage {
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 10px 18px !important;
+  }
+
+  main.studioMain > header.studioTopBar {
+    margin: 0 -10px 10px !important;
+    padding: 0 10px !important;
+    height: auto !important;
+    min-height: 46px !important;
+    flex-wrap: wrap !important;
+  }
+
+  footer.studioShortcutStrip {
+    display: none !important;
+  }
+}

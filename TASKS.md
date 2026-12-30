@@ -15,6 +15,13 @@
   - Xóa 2 hàm dead code xác minh 100% (`coach/music_request.py:needs_classifier`, `coach/teacher15.py:supported_level`).
   - **Kiểm chứng:** `python -m api.contracts` đạt; `pytest` `32` tệp (nhóm CI lõi + toàn bộ module vừa sửa) đạt **`1.024/1.024`** (`0` lỗi, `206,94 s`). Giới hạn: đo cold-start trên 1 máy Windows cục bộ; chưa chạy toàn bộ `6.081` ca pytest hay Playwright Edge vì không thay đổi frontend/UI.
 
+- **Đợt 1 nâng cấp UI/UX V2 (Pro-Audio Studio Shell + Daily + MixCoach) — Hoàn tất (30/12/2026):**
+  - Tạo [tokens.css](frontend/src/styles/tokens.css) (Pro-Audio Vibrant Dark `#0B0E14`/`#121722`/`#1A2130`, mã màu miền `#F59E0B` Rhythm / `#06B6D4`–`#3B82F6` Harmony / `#A855F7`–`#EC4899` Mix / `#10B981`–`#EF4444` Signal, nhúng cục bộ `@fontsource/jetbrains-mono` + `tabular-nums`, tắt inline font `assetsInlineLimit: 0` trong `vite.config.ts` để đạt 0 lỗi CSP `font-src 'self'`).
+  - Tách [StudioShell.tsx](frontend/src/StudioShell.tsx) + [studio-shell.css](frontend/src/styles/studio-shell.css) (`68px` Left Icon Rail 5 mục + dock công cụ nhanh có tooltip, `52px` Top Session/Transport Bar, `30px` Bottom Shortcut Strip).
+  - Tách [DailyDrums.tsx](frontend/src/DailyDrums.tsx) + [DailyEqualizer.tsx](frontend/src/DailyEqualizer.tsx) + [practice-lab.css](frontend/src/styles/practice-lab.css) cho `Daily.tsx` (`100vh` locked grid 6 khối đạt 100% viewport ở `1344×756`, `1366×768`, `1440×900`).
+  - Tách [CoachEngineBar.tsx](frontend/src/CoachEngineBar.tsx) + nâng cấp [Analyzer.tsx](frontend/src/Analyzer.tsx), [AudioInspector.tsx](frontend/src/AudioInspector.tsx), [MixCoach.tsx](frontend/src/MixCoach.tsx) + [mix-studio.css](frontend/src/styles/mix-studio.css) (giữ cố định 2 cột DAW với Standby Meter Bridge & Spectrum 20Hz–20kHz, lưới drawer 2×2, không nhồi thêm vào `aurora.css`).
+  - **Kiểm chứng:** `eslint src` 0 lỗi, `tsc --noEmit && vite build` đạt, `vitest run src` **`274/274`** pass, `python -m api.contracts` đạt, Playwright E2E `@pc` (`visual`, `daily`, `daily-controls`, `mix-coach`, `analyzer`) **`10/10`** pass, đối chiếu ảnh `.tmp-ui-review/before/` vs `.tmp-ui-review/after/` (0 lỗi console) và đã hoàn tất vòng tinh chỉnh.
+
 ## 2. Backlog ưu tiên sắp tới
 
 ### Ưu tiên 1 — Chốt kiểm chéo v17

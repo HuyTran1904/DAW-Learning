@@ -1,0 +1,931 @@
+/* ==========================================================================
+   MIX STUDIO (/studio/analyze — Analyzer.tsx + MixCoach.tsx)
+   Pro-Audio Vibrant Dark 2-Column DAW Workstation (Signal Inspector + AI Coach)
+   ========================================================================== */
+
+.studioMixPage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: calc(100vh - 96px);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Top Compact Studio Header Bar */
+.studioMixHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.14) 0%, var(--bg-panel) 48%, rgba(6, 182, 212, 0.1) 100%);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.studioMixHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.studioMixHeader a.backPillLink {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.studioMixHeader a.backPillLink:hover {
+  border-color: var(--accent-mix-border);
+  color: var(--text-primary);
+}
+
+.studioMixHeader h1.studioTitle {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  letter-spacing: -0.01em !important;
+}
+
+.studioMixHeader .analyzeSpecSub {
+  margin: 0 !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Permanent 2-Column DAW Workstation Grid (Never collapses on desktop!) */
+.studioMixDesk {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.92fr) minmax(0, 1.18fr);
+  gap: 12px;
+  align-items: start;
+  flex: 1;
+  min-width: 0;
+}
+
+.studioInspectorCol,
+.studioCoachCol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT COLUMN: AUDIO DROP BAY + METER BRIDGE + WELCH SPECTRUM
+   -------------------------------------------------------------------------- */
+.studioMixPage fieldset.studioDropBay {
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border-radius: var(--radius-md) !important;
+  background: linear-gradient(180deg, #161c2a 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid rgba(168, 85, 247, 0.7) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+
+.studioMixPage .studioDropZoneLabel {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 92px !important;
+  padding: 14px 16px !important;
+  border-radius: 9px !important;
+  border: 1.5px dashed rgba(168, 85, 247, 0.45) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 72%),
+    var(--bg-inset) !important;
+  cursor: pointer !important;
+  transition: border-color var(--motion-tactile), background var(--motion-tactile) !important;
+}
+
+.studioMixPage .studioDropZoneLabel:hover {
+  border-color: #c084fc !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24), transparent 72%),
+    #111624 !important;
+}
+
+.studioMixPage .dropTrayGlyph {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-mix-soft);
+  border: 1px solid var(--accent-mix-border);
+  color: #e9d5ff;
+}
+
+.studioMixPage .dropTrayGlyph svg {
+  width: 18px;
+  height: 18px;
+}
+
+.studioMixPage .dropPrimaryCopy {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioMixPage .dropSubCopy {
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioMixPage .srOnlyFile,
+.studioMixPage .srOnlyStatus {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+.studioMixPage .studioDropStatusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.studioMixPage .dropFileStatusText {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studioMixPage .dropBarActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.studioMixPage .dropBarActions button {
+  height: 27px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.studioMixPage .dropBarActions button.compactMeasureCta {
+  background: var(--grad-mix) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: var(--accent-mix-glow) !important;
+}
+
+.studioMixPage .measureRangeRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioMixPage .measureRangeRow label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+}
+
+.studioMixPage .measureRangeRow input {
+  width: 68px !important;
+  height: 26px !important;
+  padding: 0 6px !important;
+  border-radius: 6px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+}
+
+.studioMixPage .analyzeStatusBanner {
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border-radius: 7px !important;
+  background: var(--accent-harmony-soft) !important;
+  border: 1px solid var(--accent-harmony-border) !important;
+  color: #e0f2fe !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* 4-Tile Pro Meter Bridge (Live & Standby) */
+.studioMixPage dl.atelierMeterBridge,
+.studioMixPage .standbyMetersGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.studioMixPage .meterTile {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 10px 12px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #161d2b 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioMixPage .meterTile dt {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-muted) !important;
+  text-transform: uppercase !important;
+}
+
+.studioMixPage .meterTile dd {
+  margin: 0 !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.15 !important;
+}
+
+.studioMixPage .meterTile .meterBarTrack {
+  display: block !important;
+  width: 100% !important;
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: var(--bg-inset) !important;
+  overflow: hidden !important;
+}
+
+.studioMixPage .meterTile .meterBarFill {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: var(--grad-harmony) !important;
+}
+
+.studioMixPage .meterTile .meterBarFill.gold {
+  background: var(--grad-rhythm) !important;
+}
+
+.studioMixPage .meterTile .meterBarFill.coral {
+  background: linear-gradient(90deg, #f59e0b, #ef4444) !important;
+}
+
+.studioMixPage .meterTile .meterBarFill.neutral {
+  background: var(--grad-mix) !important;
+}
+
+/* Spectrum Card (FabFilter Pro-Q Style) */
+.studioMixPage .spectrumFrame {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 12px 14px !important;
+  border-radius: var(--radius-md) !important;
+  background: linear-gradient(180deg, #151c29 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  margin: 0 !important;
+}
+
+.studioMixPage .spectrumCardHead {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.studioMixPage .spectrumCardHead strong {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioMixPage .bandToggleBtn,
+.studioMixPage .standbyReadyChip {
+  height: 23px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--accent-mix-soft) !important;
+  border: 1px solid var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.studioMixPage .zoneTabsBar {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+
+.studioMixPage .zoneTabsBar span {
+  text-align: center !important;
+  padding: 3px 4px !important;
+  border-radius: 5px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  color: var(--text-muted) !important;
+}
+
+.studioMixPage .zoneTabsBar span.activeZone {
+  background: var(--accent-mix-soft) !important;
+  border-color: var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+  font-weight: 700 !important;
+}
+
+.studioMixPage svg.auroraSpectrumPlot,
+.studioMixPage svg.standbySpectrumSvg {
+  width: 100% !important;
+  height: 218px !important;
+  border-radius: 8px !important;
+  background: #0a0d14 !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  display: block !important;
+}
+
+.studioMixPage .axisSvgTick {
+  fill: #79839b !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+}
+
+.studioMixPage .standbyStatusNote {
+  margin: 0 !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+.studioMixPage .standbyStatusNote .studioMono {
+  white-space: nowrap !important;
+  color: var(--signal-safe-bright) !important;
+  font-size: 10.5px !important;
+}
+
+.studioMixPage .measuredClipStrip {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--accent-harmony-border) !important;
+}
+
+.studioMixPage .measuredClipStrip b {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 11.5px !important;
+  color: #bae6fd !important;
+}
+
+.studioMixPage .atelierAnalysisSummaryCard,
+.studioMixPage .atelierSaveVersionCard {
+  padding: 11px 13px !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: AI MIXCOACH WORKSTATION DOCK
+   -------------------------------------------------------------------------- */
+section.mixCoach.studioCoachDesk {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 13px 15px !important;
+  border-radius: var(--radius-md) !important;
+  background: linear-gradient(180deg, #151c2a 0%, var(--bg-panel) 100%) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid rgba(6, 182, 212, 0.7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  margin: 0 !important;
+}
+
+.studioCoachDesk .coachTopHeader {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioCoachDesk .coachTitleGroup {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  flex: 1 1 240px !important;
+  overflow: hidden !important;
+}
+
+.studioCoachDesk .coachTitleGroup h2 {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  white-space: nowrap !important;
+}
+
+.studioCoachDesk .coachClipContext {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: var(--text-muted) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.studioCoachDesk .sessionActions {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+.studioCoachDesk .sessionActions button {
+  height: 27px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioCoachDesk .sessionActions button:hover,
+.studioCoachDesk .sessionActions button[aria-pressed="true"] {
+  border-color: var(--accent-harmony-border) !important;
+  color: var(--text-primary) !important;
+  background: var(--accent-harmony-soft) !important;
+}
+
+/* Glowing Prompt Capsule */
+.studioCoachDesk form.askDesk {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+.studioCoachDesk .proPromptCapsule {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 10px 8px 12px !important;
+  border-radius: 11px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid rgba(168, 85, 247, 0.34) !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.1) !important;
+}
+
+.studioCoachDesk .proPromptCapsule:focus-within {
+  border-color: var(--accent-harmony-bright) !important;
+  box-shadow: var(--accent-harmony-glow) !important;
+}
+
+.studioCoachDesk .proPromptCapsule .pillWaveGlyph {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-mix-soft);
+  flex-shrink: 0;
+}
+
+.studioCoachDesk .proPromptCapsule .pillWaveGlyph svg {
+  width: 20px;
+  height: 16px;
+}
+
+.studioCoachDesk .proPromptCapsule .questionBox {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.studioCoachDesk .proPromptCapsule textarea {
+  width: 100% !important;
+  min-height: 40px !important;
+  max-height: 88px !important;
+  padding: 4px 2px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  resize: vertical !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.studioCoachDesk .proPromptCapsule button.proSubmitBtn {
+  height: 36px !important;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  background: var(--grad-mix) !important;
+  background-image: var(--grad-mix) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  box-shadow: var(--accent-mix-glow) !important;
+}
+
+.studioCoachDesk .proPromptCapsule button.proSubmitBtn:hover {
+  filter: brightness(1.09) !important;
+}
+
+.studioCoachDesk .proPromptCapsule .pillCancelBtn {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  background: var(--signal-clip-soft) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  color: #fecaca !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+/* Compact Mode / DAW / Goal Strip */
+.studioCoachDesk .proMicroConsole {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  padding: 9px 10px !important;
+  border-radius: 9px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioCoachDesk .proMicroConsole .microRow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioCoachDesk .proMicroConsole button {
+  height: 27px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioCoachDesk .proMicroConsole button[aria-pressed="true"] {
+  background: var(--accent-mix-soft) !important;
+  border-color: var(--accent-mix-border) !important;
+  color: #f5d0fe !important;
+}
+
+.studioCoachDesk .microField {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: 11px !important;
+  color: var(--text-secondary) !important;
+  white-space: nowrap !important;
+}
+
+.studioCoachDesk .microField.growField {
+  flex: 1 1 210px !important;
+}
+
+.studioCoachDesk .microField:not(.growField):has(input) {
+  flex: 1 1 170px !important;
+}
+
+.studioCoachDesk .microField select,
+.studioCoachDesk .microField input {
+  box-sizing: border-box !important;
+  height: 27px !important;
+  padding: 0 8px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border-radius: 6px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 11.5px !important;
+}
+
+.studioCoachDesk .microField input {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+}
+
+/* Quick Starter Chips */
+.studioCoachDesk .flStarters {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  background: rgba(6, 182, 212, 0.07) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+}
+
+.studioCoachDesk .flStarters strong {
+  font-size: 11.5px !important;
+  color: var(--text-primary) !important;
+}
+
+.studioCoachDesk .flStarters a {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--accent-harmony-bright) !important;
+  text-decoration: none !important;
+}
+
+.studioCoachDesk .flStarters button {
+  height: 25px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.studioCoachDesk .flStarters button:hover {
+  border-color: var(--accent-harmony-border) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Structured Coach Reply Card */
+.studioCoachDesk article.auroraCoachReply {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  padding: 13px 14px !important;
+  border-radius: 10px !important;
+  background: #101622 !important;
+  border: 1px solid var(--accent-mix-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+.studioCoachDesk .coachMetaBar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.studioCoachDesk .coachScopePill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: var(--accent-harmony-soft) !important;
+  border: 1px solid var(--accent-harmony-border) !important;
+  color: #bae6fd !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+.studioCoachDesk .coachScopePill.measured {
+  background: var(--signal-safe-soft) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #a7f3d0 !important;
+}
+
+.studioCoachDesk .coachScopePill.blind {
+  background: var(--accent-rhythm-soft) !important;
+  border-color: var(--accent-rhythm-border) !important;
+  color: #fde68a !important;
+}
+
+.studioCoachDesk .atelierEvidenceBox {
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 3px solid var(--accent-mix) !important;
+}
+
+.studioCoachDesk .flKeycapsCol kbd {
+  padding: 2px 6px !important;
+  border-radius: 5px !important;
+  background: var(--bg-control) !important;
+  border: 1px solid var(--accent-harmony-border) !important;
+  color: #bae6fd !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+/* Compact 2-Column Tool Drawers Grid (Eliminates wide empty accordion strips!) */
+.studioCoachDesk .coachDrawersGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: start !important;
+}
+
+.studioCoachDesk .coachDrawersGrid details,
+.studioCoachDesk .coachPanels details {
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  background: var(--bg-inset) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.studioCoachDesk .coachDrawersGrid details[open],
+.studioCoachDesk .coachPanels details[open] {
+  grid-column: 1 / -1 !important;
+  border-color: var(--accent-harmony-border) !important;
+  background: #101622 !important;
+}
+
+.studioCoachDesk .coachDrawersGrid summary,
+.studioCoachDesk .coachPanels summary {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  cursor: pointer !important;
+  list-style-position: inside !important;
+}
+
+.studioCoachDesk .coachPanels {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.studioCoachDesk .coachPanels .memoryBox {
+  margin: 0 !important;
+}
+
+/* Sleek Bottom Hardware Engine Strip (Ollama / MiniLM switches) */
+.studioCoachDesk .coachEngineStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(11, 14, 20, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.studioCoachDesk .engineStripRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.studioCoachDesk .engineStripLabel {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.studioCoachDesk .engineTogglePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.studioCoachDesk .engineTogglePill.isOn {
+  background: var(--signal-safe-soft);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+
+.studioCoachDesk .engineTogglePill input {
+  width: 13px !important;
+  height: 13px !important;
+  accent-color: #10b981;
+  margin: 0 !important;
+}
+
+.studioCoachDesk .engineLocalConfig {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.studioCoachDesk .enginePresetBtn {
+  height: 26px !important;
+  padding: 0 9px !important;
+  border-radius: 6px !important;
+  background: var(--bg-control) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* Responsive Stacking for Narrow / Mobile Viewports */
+@media (max-width: 1120px) {
+  .studioMixDesk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .studioCoachDesk .coachDrawersGrid,
+  .studioCoachDesk .coachPanels {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

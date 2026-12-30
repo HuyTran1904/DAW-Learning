@@ -20,7 +20,9 @@ import { StudyShelf } from "./StudyShelf";
 import { StudioReview } from "./StudioReview";
 import { practiceGuide, reviewTitle } from "./practiceGuide";
 import { sourceLabel } from "./sourceLabel";
+import { CoachEngineBar } from "./CoachEngineBar";
 import "./mix.css";
+import "./styles/mix-studio.css";
 
 type ReviewCard = StudyCard & { chapter?: string; symbol?: string };
 
@@ -469,15 +471,17 @@ export function MixCoach({
   return (
     <section
       className={
-        "mixCoach atelierCoachDesk" +
+        "mixCoach studioCoachDesk" +
         (ear ? "" : " teacherDesk") +
         (focus ? " focusMode" : "")
       }
       aria-label="Trợ lý học nhạc"
     >
-      <div className="atelierCoachTopHead">
-        <div className="coachTitleInline">
-          <small>{ear ? "BÀI NGHE · EQ" : "STUDIO / COACH"}</small>
+      <div className="coachTopHeader">
+        <div className="coachTitleGroup">
+          <span className="domainPill harmony" aria-hidden="true">
+            {ear ? "EQ COACH" : "AI MIXCOACH"}
+          </span>
           <h2>{ear ? "Hỏi về bài này" : "AI Coach · Phân tích bài của tôi"}</h2>
           {!ear && (
             <span className="coachClipContext">
@@ -485,12 +489,12 @@ export function MixCoach({
                 ? data
                   ? `· Đoạn ${data.start.toFixed(3)}s (${data.duration.toFixed(3)}s)`
                   : `· Bản A: ${file.name.slice(0, 32)}`
-                : "· Hỏi kiến thức hoặc đo tệp A"}
+                : "· Sẵn sàng hỏi kiến thức hoặc đo tệp"}
             </span>
           )}
         </div>
         {!ear && (
-          <div className="sessionActions tools atelierSessionPills">
+          <div className="sessionActions tools">
             <StudyShelf
               workshops={()=>openLab("")}
               key={"shelf-"+scope}
@@ -520,25 +524,25 @@ export function MixCoach({
 
       {cloud&&<small>Gửi câu hỏi đã lọc và căn cứ tới {settings.model} · dự phòng {settings.estimate} USD/lượt. <Link to="/profile">Cài đặt</Link></small>}
       <form
-        className="askDesk atelierAskForm"
+        className="askDesk"
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
         }}
       >
-        <div className="atelierPromptPillCard">
+        <div className="proPromptCapsule">
           <span className="pillWaveGlyph" aria-hidden="true">
             <svg viewBox="0 0 28 22" fill="none">
-              <line x1="2" y1="10" x2="2" y2="12" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="6" y1="7" x2="6" y2="15" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="10" y1="3" x2="10" y2="19" stroke="#f0d5a6" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="14" y1="5" x2="14" y2="17" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="18" y1="2" x2="18" y2="20" stroke="#f0d5a6" strokeWidth="1.9" strokeLinecap="round" />
-              <line x1="22" y1="7" x2="22" y2="15" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
-              <line x1="26" y1="9.5" x2="26" y2="12.5" stroke="#d6b27c" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="2" y1="10" x2="2" y2="12" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="6" y1="7" x2="6" y2="15" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="10" y1="3" x2="10" y2="19" stroke="#c084fc" strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="14" y1="5" x2="14" y2="17" stroke="#c084fc" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="18" y1="2" x2="18" y2="20" stroke="#ec4899" strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="22" y1="7" x2="22" y2="15" stroke="#a855f7" strokeWidth="1.9" strokeLinecap="round" />
+              <line x1="26" y1="9.5" x2="26" y2="12.5" stroke="#38bdf8" strokeWidth="1.9" strokeLinecap="round" />
             </svg>
           </span>
-          <label className="questionBox atelierPillInputBox">
+          <label className="questionBox">
             <span className="srOnlyFieldLabel">Câu hỏi cho Coach</span>
             <textarea
               rows={2}
@@ -567,14 +571,14 @@ export function MixCoach({
               Hủy
             </button>
           ) : (
-            <button className="cta atelierPillSubmitBtn" type="submit">
+            <button className="proSubmitBtn" type="submit">
               Hỏi Coach
             </button>
           )}
         </div>
 
         {!ear && (
-          <div className="atelierCoachMicroConsole">
+          <div className="proMicroConsole">
             <div className="tools microRow">
               <button
                 type="button"
@@ -1119,50 +1123,44 @@ export function MixCoach({
           )}
         </article>
       )}
-      {!ear && !blind && !focus && <Inspection14 key={JSON.stringify(["inspection",scope,prefs.goal,prefs.level,genre,epoch])} stop={stop} teacher={teacher}/> }
-      {!ear && !blind && !focus && <CoachBook14 key={"book"+scope}/> }
-      {!ear&&!blind&&!focus&&<CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>}
-      {!ear && !blind && !focus && <div className="atelierCoachMicroConsole"><div className="tools microRow">
-              <label className="microCheck">
-                <input
-                  type="checkbox"
-                  disabled={teacher}
-                  checked={local}
-                  onChange={(e) => {
-                    reset();
-                    enable(e.target.checked);
-                  }}
-                />{" "}
-                <span>Dùng Ollama trên máy</span>
-              </label>
-              <label className="microCheck">
-                <input type="checkbox" checked={rerank} onChange={e=>{reset();rank(e.target.checked)}}/>
-                <span>Thử xếp hạng MiniLM</span>
-              </label>
-            </div>
-
-            {local && (
-              <div className="tools microRow">
-                <label className="microField">Mô hình
-                  <select value={model} onChange={e=>{reset();chooseModel(e.target.value as typeof model)}}>
-                    <option>qwen2.5:0.5b</option><option>qwen3:4b-instruct-2507-q4_K_M</option><option>qwen3:8b-q4_K_M</option>
-                  </select>
-                </label>
-                <label className="microField">Thiết bị
-                  <select value={device} onChange={e=>{reset();place(e.target.value as typeof device)}}>
-                    <option value="auto">Tự động · GPU nếu có</option><option value="cpu">Chỉ CPU</option>
-                  </select>
-                </label>
-                <button type="button" onClick={()=>{reset();chooseModel("qwen2.5:0.5b");place("cpu");rank(false)}}>Cấu hình 4.0</button>
-                {device==="auto" && model.startsWith("qwen3:8b") && (
-                  <div className="modelWarning" role="status">
-                    <p>8B cần nhiều bộ nhớ GPU. Nếu màn hình từng chớp đen, hãy chọn CPU. Phản hồi sẽ chậm hơn.</p>
-                    <button type="button" onClick={()=>{reset();place("cpu")}}>Dùng 8B trên CPU</button>
-                  </div>
-                )}
-              </div>
-            )}
-      </div>}
+      {!ear && !blind && !focus && (
+        <div className="coachDrawersGrid">
+          <Inspection14 key={JSON.stringify(["inspection",scope,prefs.goal,prefs.level,genre,epoch])} stop={stop} teacher={teacher}/>
+          <CoachBook14 key={"book"+scope}/>
+          <CoachNotebook data={data} genre={genre||prefs.genre||""} previous={turns.at(-1)?.summary}/>
+        </div>
+      )}
+      {!ear && !blind && !focus && (
+        <CoachEngineBar
+          teacher={teacher}
+          local={local}
+          rerank={rerank}
+          model={model}
+          device={device}
+          onToggleLocal={(checked) => {
+            reset();
+            enable(checked);
+          }}
+          onToggleRerank={(checked) => {
+            reset();
+            rank(checked);
+          }}
+          onChangeModel={(m) => {
+            reset();
+            chooseModel(m);
+          }}
+          onChangeDevice={(d) => {
+            reset();
+            place(d);
+          }}
+          onApplyPreset40={() => {
+            reset();
+            chooseModel("qwen2.5:0.5b");
+            place("cpu");
+            rank(false);
+          }}
+        />
+      )}
       <div hidden={focus} className="coachPanels">
         {!ear && (
           <div className="memoryBox">

@@ -2,11 +2,11 @@ import { useMemo, useState } from "react";
 import type { Analysis, Metric } from "./models";
 
 const ACOUSTIC_BANDS = [
-  { name: "Sub", from: 20, to: 60, color: "rgba(214, 178, 124, 0.045)", tip: "Lực rung siêu trầm (808 sub, đáy kick)" },
-  { name: "Bass", from: 60, to: 250, color: "rgba(255, 255, 255, 0.02)", tip: "Thân trầm & độ ấm nền của bản phối" },
-  { name: "Low-Mid", from: 250, to: 500, color: "rgba(214, 178, 124, 0.045)", tip: "Độ dày hộp âm · Dư dễ gây đục (mud)" },
-  { name: "Mid / Vocal", from: 500, to: 4000, color: "rgba(255, 255, 255, 0.02)", tip: "Độ rõ lời hát, nhạc cụ chính & transient" },
-  { name: "Air", from: 4000, to: 20000, color: "rgba(214, 178, 124, 0.045)", tip: "Độ sáng, chi tiết hi-hat & không khí (air)" },
+  { name: "Sub", from: 20, to: 60, color: "rgba(56, 189, 248, 0.055)", tip: "Lực rung siêu trầm (808 sub, đáy kick)" },
+  { name: "Bass", from: 60, to: 250, color: "rgba(255, 255, 255, 0.015)", tip: "Thân trầm & độ ấm nền của bản phối" },
+  { name: "Low-Mid", from: 250, to: 500, color: "rgba(168, 85, 247, 0.055)", tip: "Độ dày hộp âm · Dư dễ gây đục (mud)" },
+  { name: "Mid / Vocal", from: 500, to: 4000, color: "rgba(255, 255, 255, 0.015)", tip: "Độ rõ lời hát, nhạc cụ chính & transient" },
+  { name: "Air", from: 4000, to: 20000, color: "rgba(236, 72, 153, 0.05)", tip: "Độ sáng, chi tiết hi-hat & không khí (air)" },
 ] as const;
 
 const FREQ_TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000];
@@ -122,8 +122,104 @@ export function MeterBridge({
   );
 }
 
-export function StandbyInspectorShell({status}: {status: string}) {
-  return <p role="status" className="spectrumFrame">{status}</p>;
+export function StandbyInspectorShell({ status }: { status: string }) {
+  const standbyMeters = [
+    { label: "SAMPLE PEAK", val: "— dBFS", pct: 18, tone: "cyan" },
+    { label: "INTEGRATED", val: "— LUFS", pct: 26, tone: "cyan" },
+    { label: "RMS", val: "— dBFS", pct: 22, tone: "neutral" },
+    { label: "CREST FACTOR", val: "— dB", pct: 32, tone: "gold" },
+  ];
+  return (
+    <>
+      <dl className="metrics standbyMetersGrid" aria-hidden="true">
+        {standbyMeters.map((m) => (
+          <div key={m.label} className={"meterTile " + m.tone}>
+            <dt>{m.label}</dt>
+            <dd>{m.val}</dd>
+            <span className="meterBarTrack">
+              <span
+                className={"meterBarFill " + m.tone}
+                style={{ width: `${m.pct}%`, opacity: 0.35 }}
+              />
+            </span>
+          </div>
+        ))}
+      </dl>
+
+      <div className="spectrumFrame">
+        <div className="spectrumCardHead">
+          <strong>Phân tích phổ tần · Logarithmic Spectrum</strong>
+          <span className="standbyReadyChip">20 Hz – 20 kHz · Sẵn sàng</span>
+        </div>
+        <div className="zoneTabsBar" aria-hidden="true">
+          {ACOUSTIC_BANDS.map((b) => (
+            <span key={b.name}>{b.name}</span>
+          ))}
+        </div>
+        <svg
+          className="standbySpectrumSvg"
+          viewBox="0 0 680 190"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="standbyProGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.28" />
+              <stop offset="60%" stopColor="#06b6d4" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="standbyStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
+              <stop offset="50%" stopColor="#c084fc" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#ec4899" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          {[22, 54, 86, 118, 150].map((y, idx) => (
+            <g key={y}>
+              <line
+                x1="16"
+                x2="638"
+                y1={y}
+                y2={y}
+                stroke="rgba(255,255,255,0.06)"
+              />
+              <text x="672" y={y + 3} textAnchor="end" className="axisSvgTick">
+                {[-6, -18, -30, -42, -54][idx]}
+              </text>
+            </g>
+          ))}
+          {[16, 110, 210, 320, 440, 550, 638].map((x, idx) => (
+            <g key={x}>
+              <line
+                x1={x}
+                x2={x}
+                y1="16"
+                y2="164"
+                stroke="rgba(255,255,255,0.045)"
+              />
+              <text x={x} y="180" textAnchor="middle" className="axisSvgTick">
+                {["20", "60", "200", "500", "2k", "8k", "20kHz"][idx]}
+              </text>
+            </g>
+          ))}
+          <path
+            d="M16 142 C90 120, 145 106, 220 116 C305 126, 375 96, 455 104 C535 112, 595 126, 638 148 L638 164 L16 164 Z"
+            fill="url(#standbyProGrad)"
+          />
+          <path
+            d="M16 142 C90 120, 145 106, 220 116 C305 126, 375 96, 455 104 C535 112, 595 126, 638 148"
+            fill="none"
+            stroke="url(#standbyStroke)"
+            strokeWidth="1.6"
+            strokeDasharray="4 3"
+          />
+        </svg>
+        <p role="status" className="standbyStatusNote">
+          <span>{status}</span>
+          <span className="studioMono">Welch FFT · 100% cục bộ</span>
+        </p>
+      </div>
+    </>
+  );
 }
 
 export function AudioCharts({
@@ -243,9 +339,14 @@ export function AudioCharts({
         >
           <defs>
             <linearGradient id="atelierWelchGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e8cb9a" stopOpacity="0.38" />
-              <stop offset="65%" stopColor="#d6b27c" stopOpacity="0.11" />
-              <stop offset="100%" stopColor="#d6b27c" stopOpacity="0" />
+              <stop offset="0%" stopColor="#a855f7" stopOpacity="0.46" />
+              <stop offset="55%" stopColor="#ec4899" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id="proWelchStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#38bdf8" />
+              <stop offset="50%" stopColor="#c084fc" />
+              <stop offset="100%" stopColor="#ec4899" />
             </linearGradient>
           </defs>
 
@@ -317,8 +418,8 @@ export function AudioCharts({
             <path
               d={linePath}
               fill="none"
-              stroke="#e5c592"
-              strokeWidth="1.95"
+              stroke="url(#proWelchStroke)"
+              strokeWidth="2.1"
             />
           )}
 
@@ -329,21 +430,21 @@ export function AudioCharts({
                 x2={hzToX(activeHz)}
                 y1={padT}
                 y2={padT + plotH}
-                stroke="rgba(214, 178, 124, 0.5)"
+                stroke="rgba(56, 189, 248, 0.55)"
               />
               <line
                 x1={padL}
                 x2={W - padR}
                 y1={dbToY(activeDb)}
                 y2={dbToY(activeDb)}
-                stroke="rgba(214, 178, 124, 0.28)"
+                stroke="rgba(168, 85, 247, 0.35)"
               />
               <circle
                 cx={hzToX(activeHz)}
                 cy={dbToY(activeDb)}
-                r={4.6}
-                fill="#f5e2c0"
-                stroke="#0c0c0f"
+                r={4.8}
+                fill="#38bdf8"
+                stroke="#0b0e14"
                 strokeWidth={1.6}
               />
               <g
@@ -353,16 +454,16 @@ export function AudioCharts({
                   width="154"
                   height="23"
                   rx="6"
-                  fill="#15151a"
-                  stroke="rgba(214, 178, 124, 0.42)"
+                  fill="#121722"
+                  stroke="rgba(56, 189, 248, 0.5)"
                 />
                 <text
                   x="77"
                   y="15"
                   textAnchor="middle"
-                  fill="#f4f4f6"
+                  fill="#f3f5f8"
                   fontSize="10.5"
-                  fontFamily="ui-monospace, Consolas, monospace"
+                  fontFamily="JetBrains Mono, monospace"
                 >
                   {activeHz.toFixed(1)} Hz · {activeDb.toFixed(1)} dB/Hz
                 </text>
@@ -397,7 +498,7 @@ export function AudioCharts({
                 x2={x}
                 y1={38 - h}
                 y2={38 + h}
-                stroke={isPeak ? "#f5e2c0" : "#d6b27c"}
+                stroke={isPeak ? "#ec4899" : "#38bdf8"}
                 strokeWidth={isPeak ? 2.1 : 1.4}
               />
             );

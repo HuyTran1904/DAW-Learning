@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { Analysis, Version, Lesson } from "./models";
 import { request } from "./http";
 import { MeterBridge, AudioCharts, StandbyInspectorShell } from "./AudioInspector";
+import "./styles/mix-studio.css";
 
 export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
   const [search] = useSearchParams();
@@ -110,19 +111,22 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
       .catch(() => say("Trình duyệt không phát được định dạng này."));
   }
   return (
-    <div className="atelierAnalyzePage">
-      <div className="atelierAnalyzeTopStrip">
-        <Link className="backPillLink" to="/studio">← Studio</Link>
-        <h1 className="studioTitle">Phân tích âm thanh</h1>
+    <div className="studioMixPage">
+      <div className="studioMixHeader">
+        <div className="studioMixHeaderLeft">
+          <Link className="backPillLink" to="/studio">← Studio</Link>
+          <span className="domainPill mix" aria-hidden="true">ANALYZER</span>
+          <h1 className="studioTitle">Phân tích âm thanh</h1>
+        </div>
         <p className="analyzeSpecSub">
-          WAV, FLAC hoặc MP3 trên máy · tối đa 96 MiB, 300 giây · Âm thanh ở lại 100% cục bộ.
+          WAV / FLAC / MP3 · tối đa 96 MiB · 300s · 100% cục bộ
         </p>
       </div>
 
-      <div className={"atelierAnalyzeDesk"+(!file?" waitingForFile":"")}>
-        <div className="atelierInspectorCol">
+      <div className="studioMixDesk">
+        <div className="studioInspectorCol">
           <fieldset
-            className="room dropAudio atelierDropBay"
+            className="room dropAudio studioDropBay"
             disabled={busy}
             onDragOver={(e) => {
               e.preventDefault();
@@ -141,7 +145,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               input.current.dispatchEvent(new Event("change", { bubbles: true }));
             }}
           >
-            <label className="atelierDropZoneLabel">
+            <label className="studioDropZoneLabel">
               <span className="dropTrayGlyph" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 15V4" />
@@ -149,7 +153,10 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
                   <path d="M20 16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2" />
                 </svg>
               </span>
-              <span className="dropPrimaryCopy">{file?"Kéo thả tệp WAV / FLAC vào đây":"Thêm tệp"}</span>
+              <span className="dropPrimaryCopy">{file ? "Kéo thả tệp WAV / FLAC vào đây" : "Thêm tệp"}</span>
+              <span className="dropSubCopy" aria-hidden="true">
+                {file ? file.name : "Kéo thả hoặc bấm để chọn tệp WAV, FLAC, MP3 trên máy"}
+              </span>
               <input
                 className="srOnlyFile"
                 aria-label="Chọn âm thanh"
@@ -173,7 +180,7 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               />
             </label>
 
-            <div className="atelierDropStatusBar">
+            <div className="studioDropStatusBar">
               <span className="dropFileStatusText" aria-hidden="true">
                 {file
                   ? `${busy ? "Đang đo" : data ? "Đã đo" : "Đã chọn"} · ${file.name} · ${data ? data.format : `${(file.size / (1024 * 1024)).toFixed(2)} MiB`}`
@@ -334,11 +341,19 @@ export function Analyzer({ lessons = [] }: { lessons?: Lesson[] }) {
               </section>
             </>
           ) : (
-            file && <StandbyInspectorShell status={busy ? "Đang đo phổ…" : "Chọn Đo âm thanh để xem phổ."} />
+            <StandbyInspectorShell
+              status={
+                !file
+                  ? "Chọn tệp WAV/FLAC/MP3 để đo LUFS, Peak và phổ Welch."
+                  : busy
+                    ? "Đang đo phổ…"
+                    : "Chọn Đo âm thanh để xem phổ."
+              }
+            />
           )}
         </div>
 
-        <div className="atelierCoachCol" hidden={busy || custom}>
+        <div className="studioCoachCol" hidden={busy || custom}>
           <MixCoach
             lessons={lessons}
             openHistory={search.get("history") === "1"}

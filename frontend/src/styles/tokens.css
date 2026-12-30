@@ -1,0 +1,128 @@
+/* ==========================================================================
+   DAW LEARNING · PRO-AUDIO VIBRANT DARK DESIGN TOKENS
+   Single source of truth for V2 Studio surfaces, semantic audio accents,
+   typography (Be Vietnam Pro + JetBrains Mono tabular-nums), and motion.
+   ========================================================================== */
+
+:root {
+  /* Layered Studio Surfaces */
+  --bg-canvas: #0b0e14;
+  --bg-rail: #090c11;
+  --bg-panel: #121722;
+  --bg-elevated: #1a2130;
+  --bg-control: #222b3e;
+  --bg-control-hover: #2b364e;
+  --bg-inset: #0e121b;
+
+  /* Hardware Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-active: rgba(255, 255, 255, 0.24);
+
+  /* Typography Hierarchy */
+  --text-primary: #f3f5f8;
+  --text-secondary: #9ca6b8;
+  --text-muted: #667085;
+
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Semantic Audio Domain Accents */
+  --accent-rhythm: #f59e0b;
+  --accent-rhythm-bright: #fbbf24;
+  --accent-rhythm-soft: rgba(245, 158, 11, 0.16);
+  --accent-rhythm-border: rgba(245, 158, 11, 0.44);
+  --accent-rhythm-glow: 0 0 18px rgba(245, 158, 11, 0.24);
+
+  --accent-harmony: #06b6d4;
+  --accent-harmony-2: #3b82f6;
+  --accent-harmony-bright: #38bdf8;
+  --accent-harmony-soft: rgba(6, 182, 212, 0.16);
+  --accent-harmony-border: rgba(56, 189, 248, 0.45);
+  --accent-harmony-glow: 0 0 18px rgba(6, 182, 212, 0.25);
+
+  --accent-mix: #a855f7;
+  --accent-mix-2: #ec4899;
+  --accent-mix-bright: #c084fc;
+  --accent-mix-soft: rgba(168, 85, 247, 0.17);
+  --accent-mix-border: rgba(168, 85, 247, 0.46);
+  --accent-mix-glow: 0 0 18px rgba(168, 85, 247, 0.28);
+
+  /* Signal / Metering / Feedback */
+  --signal-safe: #10b981;
+  --signal-safe-bright: #34d399;
+  --signal-safe-soft: rgba(16, 185, 129, 0.16);
+  --signal-warn: #f59e0b;
+  --signal-clip: #ef4444;
+  --signal-clip-soft: rgba(239, 68, 68, 0.16);
+
+  /* Gradients */
+  --grad-harmony: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --grad-mix: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --grad-rhythm: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  --grad-meter: linear-gradient(90deg, #10b981 0%, #34d399 60%, #f59e0b 84%, #ef4444 100%);
+
+  /* Studio Shell Geometry */
+  --rail-w: 68px;
+  --topbar-h: 52px;
+  --strip-h: 30px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion Budget (Instrument-Grade) */
+  --motion-tactile: 40ms ease-out;
+  --motion-ui: 160ms ease-out;
+
+  /* Bridge legacy variable names so untouched screens inherit Pro-Audio Dark cleanly */
+  --bg: var(--bg-canvas);
+  --sidebar: var(--bg-rail);
+  --panel: var(--bg-panel);
+  --raised: var(--bg-elevated);
+  --ink: var(--text-primary);
+  --sub: var(--text-secondary);
+  --line: var(--border-subtle);
+  --a: var(--accent-harmony-bright);
+  --lav: var(--accent-mix-bright);
+  --peach: var(--accent-rhythm);
+  --mint: var(--signal-safe);
+  --reward: var(--accent-rhythm);
+  --focus: var(--accent-harmony-bright);
+  --surface-low: var(--bg-panel);
+  --surface-mid: var(--bg-elevated);
+  --surface-high: var(--bg-control);
+}
+
+html,
+body {
+  background-color: #0b0e14 !important;
+  background: #0b0e14 !important;
+  color: var(--text-primary) !important;
+}
+
+.studioMono,
+output,
+kbd,
+[data-mono] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision Studio Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
